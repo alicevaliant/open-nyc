@@ -18,12 +18,13 @@ test('deep links use decimal WGS84 latitude then longitude, never pass unrelated
   assert.equal(localRoute(link).highlight, true)
   assert.equal(localRoute(''), null)
   assert.equal(localRoute('#lat=40.6811&lon=-73.9051').error, undefined)
+  assert.equal(localRoute('#lat=40.6811&lon=-73.8751').error, undefined)
   for (const hash of [
     '#lat=40',
     '#lon=12',
     link + '&lat=40.71',
     '#lat=-73.985656&lon=40.748441',
-    '#lat=40.6811&lon=-73.8751',
+    '#lat=40.6811&lon=-73.60',
   ])
     assert.ok(localRoute(hash).error)
 })
@@ -37,7 +38,7 @@ test('coordinate lookup uses a local footprint, missing coverage cannot trigger 
   })
   const r = await localRecord(base, -73.985656, 40.748441)
   assert.equal(r.bin, 1015862)
-  await assert.rejects(loadTile(base, 14, 4832, 6157, true), /Outside local map/)
+  await assert.rejects(loadTile(base, 14, 4838, 6157, true), /Outside local map/)
   assert.equal(requests.mock.callCount(), 2)
 })
 

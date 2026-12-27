@@ -5,6 +5,10 @@ import { TILE } from './geo.js'
 export const side = TILE / 8
 export const cellKey = (x, z) => `${Math.floor(x / side)},${Math.floor(z / side)}`
 
+// A hydrant-only sector spans one z14 tile. The prefix keeps its key
+// distinct from a shop cell at the same (possibly negative) grid index.
+export const sectorKey = (i, j) => `h${Math.floor(i / 8)},${Math.floor(j / 8)}`
+
 export async function fetchCell(file, signal) {
   const res = await fetch(new URL(file, document.baseURI), {
     signal: AbortSignal.any([signal, AbortSignal.timeout(12000)]),
@@ -49,6 +53,8 @@ export function detailWindow(index, install, invalidate, load = fetchCell) {
           for (const dz of [0, -1, 1]) {
             const key = `${i + dx},${j + dz}`
             if (index[key]) wanted.add(key)
+            const sector = sectorKey(i + dx, j + dz)
+            if (index[sector]) wanted.add(sector)
           }
       }
       for (const [key, entry] of entries)

@@ -5,7 +5,17 @@ import { loadBytes } from './data.js'
 import { readPark } from './relief.js'
 import { terrainDistanceSquared, terrainEye, terrainRange, terrainSectors } from './terrain.js'
 import { parkLandmarks } from './park-landmarks.js'
+import { indexSurface } from './surfaces.js'
+import mapped from './park-fixtures.json' with { type: 'json' }
 import { parkFixtures } from './park-fixtures.js'
+import { parkWalk } from './park-walk.js'
+import { belvedere } from './belvedere.js'
+import { needle, needleClearing } from './needle.js'
+import { bethesda } from './bethesda.js'
+import { balto } from './balto.js'
+import { northgarden } from './northgarden.js'
+import { mallart } from './mallart.js'
+import { bethesdaClearing } from './bethesda-grade.js'
 import { grove } from './grove.js'
 
 // RGB is leaf-on land cover, alpha distinguishes the lake, paving, grass
@@ -41,13 +51,35 @@ export async function buildPark(material, limit) {
     parkSurvey(),
     new THREE.TextureLoader().loadAsync(new URL('foliage.png', base).href),
   ])
-  const { ground, trees } = survey
+  const { ground } = survey
+  const trees = survey.trees.filter(({ x, z }) => !bethesdaClearing(x, z) && !needleClearing(x, z))
+  const castle = belvedere(ground)
+  const batches = [
+    castle,
+    mallart(ground),
+    needle(ground),
+    bethesda(ground),
+    balto(ground),
+    northgarden(ground),
+  ]
+  const art = batches.map((batch) => {
+    const object = mesh(batch, material)
+    object.geometry.computeBoundingSphere()
+    return object
+  })
+  const walk = parkWalk(survey, batches)
   const group = new THREE.Group()
   material.uniforms.parkMap.value = texture(survey, limit)
   const details = new Batch()
   parkLandmarks(details, ground)
   const fixtures = new Batch()
-  parkFixtures(fixtures, ground)
+  // Seat court lamps on the modeled masonry instead of burying their
+  // bases in the hill. Omit one mapped light inside the SW pavilion.
+  const court = indexSurface(castle.position, castle.walkIndex)
+  parkFixtures(fixtures, (x, z) => court(x, z, ground(x, z)), {
+    ...mapped,
+    lamps: mapped.lamps.filter(([lon, lat]) => lon !== -73.9691939 || lat !== 40.7794166),
+  })
   const furniture = mesh(fixtures.pack(), material)
   // The long axis spans over four kilometres. Use separate bounds so the
   // renderer can skip whole sectors behind or beyond a low camera.
@@ -78,11 +110,15 @@ export async function buildPark(material, limit) {
     }
   }
   const buildings = mesh(details.pack(), material)
-  group.add(buildings, furniture, canopy)
+  group.add(buildings, furniture, canopy, ...art)
   function update(p) {
     const distance = Math.hypot(p.x - 3231, p.z + 7628)
     group.visible = distance < 5400
     if (!group.visible) return
+    for (const object of art) {
+      const { center, radius } = object.geometry.boundingSphere
+      object.visible = Math.hypot(center.x - p.x, center.z - p.z) < radius + 825
+    }
     const eye = terrainEye(p)
     for (const { surface, sector } of terrain) {
       const range = terrainRange(sector, eye)
@@ -109,5 +145,5 @@ export async function buildPark(material, limit) {
   const shadows = {
     userData: { crowns: Float32Array.from(trees.flatMap((t) => [t.x, t.y, t.z, t.height])) },
   }
-  return { group, ground, update, canopy, shadows, buildings }
+  return { group, ground, update, canopy, shadows, buildings, art, walk, surface: survey.surface }
 }

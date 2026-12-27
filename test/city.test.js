@@ -230,3 +230,26 @@ test('at most three fetches and one installation per draw, nine active cells reg
   update({ ...at(0), y: 500 })
   assert.equal(installed, 0)
 })
+
+test('the street window shares one hydrant sector across adjacent cells and keeps signs separate', async () => {
+  const city = reviewed(),
+    { index, assets } = compile(city, true)
+  assert.ok(assets.size < 2000)
+  const rows = Array.from(assets.values(), (file) => JSON.parse(file))
+  assert.equal(
+    rows.reduce((n, o) => n + o.hydrants.length, 0),
+    city.areas.reduce((n, o) => n + o.hydrants.length, 0),
+  )
+  const update = detailWindow(
+    { 'h-1,0': 'west', 'h0,0': 'east', '-1,0': 'sign' },
+    () => {},
+    () => {},
+    async (id) => (id === 'sign' ? cell(id) : { hydrants: [id], signs: [], curbs: [] }),
+  )
+  update(at(-1))
+  await setImmediate()
+  for (let i = 0; i < 3; i++) update(at(-1))
+  assert.deepEqual(update(at(-1)).hydrants.sort(), ['east', 'west'])
+  assert.deepEqual(update(at(-1)).signs, ['sign'])
+  assert.deepEqual(update(at(2 * side)).hydrants, ['east'])
+})

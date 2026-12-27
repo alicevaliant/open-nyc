@@ -106,8 +106,18 @@ def model(g,t,m,mask):
         hit = labels[box]==i
         if hit.sum()>20:
             g[box][hit] = np.median(g[box][hit])
-    edge = np.minimum(1,nd.distance_transform_edt(surface!=0)/18)
-    field = np.maximum(.5,g-3)*edge**2*(3-2*edge)
+    # The street model uses a flat datum. Blend that offset over a full
+    # approach, not just the first few metres of path. End the blend at
+    # the bank if it is closer: a single lake must keep one level.
+    inside = surface != 0
+    inside[884:979,389:] = False  # steps and plaza supplied by the Met model
+    distance = nd.distance_transform_edt(inside) * 2
+    basins = np.bincount(labels.ravel()) > 300
+    basins[0] = False
+    bank = nd.distance_transform_edt(~basins[labels]) * 2
+    run = np.clip(distance + bank - 3, 16, 140)
+    ramp = np.minimum(1, distance / run)
+    field = np.maximum(.5, g - 3) * (ramp + ramp*ramp*(1-ramp))
     grid = np.mgrid[0:L+1:4,0:W+1:4]/2-.5
     relief = nd.map_coordinates(field,grid,order=1,mode='nearest')
     # Multiple laser returns are a strong indicator of foliage. Local maxima

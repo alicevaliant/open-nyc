@@ -1,4 +1,5 @@
-import { TILE as meters, project } from './geo.js'
+import { ORIGIN, TILE as meters, project } from './geo.js'
+import { boroughRecords, findBin } from './borough-records.js'
 import { validBin } from './roofs.js'
 import { classifyRings } from '@mapbox/vector-tile'
 
@@ -10,7 +11,7 @@ const TILE = 4096
 const CELL = 64
 const key = (x, y) => y * 4096 + x
 const empty = () => null
-let cachedBase, pending
+let cached
 
 async function index(base) {
   const [rows, extra] = await Promise.all([
@@ -86,7 +87,7 @@ function record([bin, bbl, year, dm, floors, address, name]) {
 
 // Match the occupied part of the OSM feature rather than its bbox center.
 // A setback or tower may be much smaller than the city's ground footprint.
-function match(cells, rings, scale, x0, y0) {
+function match(layers, rings, scale, x0, y0) {
   let left = Infinity,
     top = Infinity,
     right = -Infinity,
@@ -97,7 +98,9 @@ function match(cells, rings, scale, x0, y0) {
     right = Math.max(right, x)
     bottom = Math.max(bottom, y)
   }
-  const counts = new Map()
+  // Sample once, keeping the original extracts ahead of supplemental
+  // outlines. Two strong matches in the same layer remain ambiguous.
+  const counts = layers.map(() => new Map())
   let samples = 0
   for (let i = 0; i < 7; i++) {
     const y = top + ((i + 0.5) * (bottom - top)) / 7
@@ -119,66 +122,88 @@ function match(cells, rings, scale, x0, y0) {
       samples++
       const u = x0 + x * scale,
         v = y0 + y * scale
-      const candidates = cells.get(key(Math.floor(u / CELL), Math.floor(v / CELL)))
-      if (!candidates) continue
-      for (const row of candidates) {
-        if (inside(row, u, v)) counts.set(row, (counts.get(row) || 0) + 1)
+      const id = key(Math.floor(u / CELL), Math.floor(v / CELL))
+      for (let n = 0; n < layers.length; n++) {
+        const candidates = layers[n].get(id)
+        if (!candidates) continue
+        const votes = counts[n]
+        for (const row of candidates) {
+          if (inside(row, u, v)) votes.set(row, (votes.get(row) || 0) + 1)
+        }
       }
     }
   }
   if (samples < 4) return null
-  let winner
-  for (const [row, count] of counts) {
-    if (count < samples * 0.6) continue
-    if (winner) return null // Ambiguous overlapping city outlines.
-    winner = row
+  for (const votes of counts) {
+    let winner
+    for (const [row, count] of votes) {
+      if (count < samples * 0.6) continue
+      if (winner) return null
+      winner = row
+    }
+    if (winner) return record(winner)
   }
-  return winner ? record(winner) : null
+  return null
 }
 
-async function getIndex(base) {
-  if (!pending || cachedBase !== base) {
-    cachedBase = base
-    pending = index(base).catch(() => null) // Missing supplements must not break the basemap.
+function records(base) {
+  if (!cached || cached.base !== base) {
+    cached = {
+      base,
+      primary: index(base).catch(() => null),
+      shards: boroughRecords(async (name) => footprintIndex(await readRows(base, name))),
+    }
   }
-  return pending
+  return cached
 }
 
-// The snapshot is sorted by unique BIN. A wall tap needs no second index.
-export async function buildingRecord(base, bin) {
+// The main thread doesn't share the tile worker's cache. Pass the wall hit
+// in local metres to find a cold shard without scanning the whole city.
+export async function buildingRecord(base, bin, hit) {
   if (!validBin(bin)) return null
-  const { rows } = (await getIndex(base)) || {}
-  let lo = 0,
-    hi = rows?.length || 0
-  while (lo < hi) {
-    const i = (lo + hi) >>> 1
-    if (rows[i][0] === bin) return record(rows[i])
-    if (rows[i][0] < bin) lo = i + 1
-    else hi = i
+  const { primary, shards } = records(base)
+  const known = findBin(await primary, bin) || shards.cachedBin(bin)
+  if (known) return record(known)
+  if (hit) {
+    for (const shard of await Promise.all(shards.nearby(hit.x, hit.z, 15))) {
+      const row = findBin(shard, bin)
+      if (row) return record(row)
+    }
   }
   return null
 }
 
 export async function localRecord(base, lon, lat) {
-  const { cells } = (await getIndex(base)) || {}
-  return recordAt(cells, project(lon, lat))
+  const p = project(lon, lat)
+  const { primary, shards } = records(base)
+  const [main, extra] = await Promise.all([primary, ...shards.nearby(p.x, p.z)])
+  return recordAt(main?.cells, p, extra?.cells)
 }
 
-export function recordAt(cells, p) {
+export function recordAt(cells, p, extra) {
   const x = (p.x * TILE) / meters,
     y = (p.z * TILE) / meters
-  const rows = cells?.get(key(Math.floor(x / CELL), Math.floor(y / CELL))) || []
-  const matches = rows.filter((row) => inside(row, x, y))
-  return matches.length === 1 ? record(matches[0]) : null
+  const id = key(Math.floor(x / CELL), Math.floor(y / CELL))
+  for (const layer of [cells, extra]) {
+    const rows = layer?.get(id)
+    if (!rows) continue
+    const matches = rows.filter((row) => inside(row, x, y))
+    if (matches.length) return matches.length === 1 ? record(matches[0]) : null
+  }
+  return null
 }
 
 export async function loadRecords(base, x, y) {
   if (x < 4811 || x > 4838 || y < 6145 || y > 6176) return empty
-  const { cells } = (await getIndex(base)) || {}
-  if (!cells) return empty
-  return tileMatcher(cells, x, y)
+  const { primary, shards } = records(base)
+  const [main, extra] = await Promise.all([primary, shards.tile(x, y)])
+  if (!main && !extra) return empty
+  return tileMatcher(main?.cells, x, y, extra?.cells)
 }
-export function tileMatcher(cells, x, y) {
+export function tileMatcher(cells, x, y, extra) {
+  const layers = [cells, extra].filter(Boolean)
+  const x0 = (x - ORIGIN[0]) * TILE,
+    y0 = (y - ORIGIN[1]) * TILE
   return (feature, rings) => {
     if (!rings) {
       // OpenMapTiles often groups independent buildings of the same height.
@@ -186,23 +211,30 @@ export function tileMatcher(cells, x, y) {
       if (polygons.length !== 1) return null
       rings = polygons[0]
     }
-    return match(cells, rings, TILE / feature.extent, (x - 4824) * TILE, (y - 6160) * TILE)
+    return match(layers, rings, TILE / feature.extent, x0, y0)
   }
 }
 
 // Read only the index buckets touching the atlas window. A large footprint can
 // cross many buckets; emit its exterior once, in the viewer's local metres.
 export async function blockRecords(base, x, z, radius = 128) {
-  const { cells } = (await getIndex(base)) || {}
-  if (!cells) return []
+  if (![x, z, radius].every(Number.isFinite)) return []
+  const { primary, shards } = records(base)
+  const indexes = await Promise.all([primary, ...shards.nearby(x, z, radius)])
   const bucket = (m) => Math.floor((m * TILE) / meters / CELL)
-  const unique = new Set()
-  for (let i = bucket(x - radius); i <= bucket(x + radius); i++)
-    for (let j = bucket(z - radius); j <= bucket(z + radius); j++) {
-      for (const row of cells.get(key(i, j)) || []) unique.add(row)
-    }
+  const unique = new Map()
+  for (const index of indexes) {
+    if (!index) continue
+    for (let i = bucket(x - radius); i <= bucket(x + radius); i++)
+      for (let j = bucket(z - radius); j <= bucket(z + radius); j++) {
+        for (const row of index.cells.get(key(i, j)) || []) {
+          const id = validBin(row[0]) ? row[0] : row
+          if (!unique.has(id)) unique.set(id, row)
+        }
+      }
+  }
   const out = []
-  for (const row of unique) {
+  for (const row of unique.values()) {
     const ring = []
     for (let i = FIRST; i < row.length; i += 2)
       ring.push({ x: (row[i] * meters) / TILE, z: (row[i + 1] * meters) / TILE })

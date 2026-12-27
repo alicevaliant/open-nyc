@@ -1,3 +1,4 @@
+import { areas } from './neighborhoods.js'
 import { properties } from './park-directory.js'
 import { geosearch } from './address.js'
 import { places } from './geo.js'
@@ -127,7 +128,7 @@ function typoMatch(field, terms) {
 }
 
 const catalog = places.map(entry)
-const directory = properties.map(entry)
+const directory = [...areas, ...properties].map(entry)
 const authored = new Set(catalog.map(({ item, names }) => item.borough + ':' + names[0]))
 function landmarks(key, localOnly) {
   if (!key) return catalog.map(({ item }) => ({ item, rank: 0 }))
@@ -152,6 +153,8 @@ function landmarks(key, localOnly) {
           !key.includes(names[1])
         )
           continue
+        // Keep an exact landmark alias ahead of an NTA with the same name.
+        if (item.polygons && rank === 0 && names[1] !== key) rank = 0.5
         direct.push({ item, rank })
       }
     }

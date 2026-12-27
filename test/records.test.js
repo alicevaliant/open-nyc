@@ -17,13 +17,21 @@ test('shared local extracts match Manhattan and Brooklyn polygons, not just OSM 
   const base = 'https://example.org/app/'
   const fetch = t.mock.method(globalThis, 'fetch', async (url) => {
     const path = url.href.slice(base.length)
-    assert.ok(url.href.startsWith(base) && ['records/nyc.gz', 'records/districts.gz'].includes(path))
+    assert.ok(
+      url.href.startsWith(base) &&
+        [
+          'records/nyc.gz',
+          'records/districts.gz',
+          'records/bins/4824-6161.gz',
+          'records/bins/4828-6160.gz',
+        ].includes(path),
+    )
     return new Response(readFileSync(new URL('../public/' + path, import.meta.url)))
   })
   const [mn, bk] = await Promise.all([loadRecords(base, 4823, 6160), loadRecords(base, 4824, 6161)])
   assert.equal((await buildingRecord(base, 4083323))?.bin, 4083323)
   assert.equal((await localRecord(base, -73.90315928114131, 40.70407272757143))?.bin, 4083323)
-  assert.equal(fetch.mock.callCount(), 2)
+  assert.equal(fetch.mock.callCount(), 4)
   const downtown = buildings(4823, 6160)
   const wtc = mn(downtown(2410292472))
   assert.equal(wtc.bin, 1088469)
@@ -56,5 +64,5 @@ test('uncovered and missing data yield a null matcher without blocking tile buil
   assert.equal(fetch.mock.callCount(), 0)
   const missing = await loadRecords(base, 4824, 6161)
   assert.equal(missing({}), null)
-  assert.equal(fetch.mock.callCount(), 2)
+  assert.equal(fetch.mock.callCount(), 3)
 })

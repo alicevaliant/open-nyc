@@ -1,10 +1,10 @@
 import { createHash } from 'node:crypto'
 import { reviewed } from './frontages.js'
-import { cellKey } from '../src/detail-cells.js'
+import { cellKey, sectorKey } from '../src/detail-cells.js'
 
 // A frontage has exactly one owner even when its awning overhangs a seam.
 // A curb segment is <=50 m; its midpoint cell covers it with a 25 m apron.
-export function compile({ areas, signs, tasks }) {
+export function compile({ areas, signs, tasks }, packHydrants = false) {
   const cells = new Map()
   function at(x, z) {
     if (!Number.isFinite(x) || !Number.isFinite(z)) throw Error('Invalid detail location')
@@ -34,6 +34,19 @@ export function compile({ areas, signs, tasks }) {
         at((x + u) / 2, (z + v) / 2).curbs.push([line[i - 1], line[i]])
       }
   }
+  // Keep the small street cells intact for the census. At runtime avoid
+  // emitting thousands of tiny files containing only a few hydrants each.
+  if (packHydrants) {
+    const groups = new Map()
+    for (const [key, cell] of cells) {
+      if (cell.signs.length || cell.curbs.length) continue
+      const sector = sectorKey(...key.split(',').map(Number))
+      if (!groups.has(sector)) groups.set(sector, { hydrants: [], signs: [], curbs: [] })
+      groups.get(sector).hydrants.push(...cell.hydrants)
+      cells.delete(key)
+    }
+    for (const [key, cell] of groups) cells.set(key, cell)
+  }
   const index = {},
     assets = new Map()
   for (const [key, cell] of cells) {
@@ -57,7 +70,7 @@ export function cityPlugin() {
   const names = ['virtual:city', 'virtual:shops']
   let data
   function ready() {
-    return (data ??= compile(reviewed()))
+    return (data ??= compile(reviewed(), true))
   }
   return {
     name: 'city-detail',

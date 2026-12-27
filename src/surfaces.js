@@ -92,7 +92,7 @@ export function citySurface(view) {
     const tile = view.tileAt(x, z)
     if (!tile) return null
     const terrain = view.ground(x, z)
-    let h = terrain > 0 ? terrain : -2
+    let h = terrain || -2
     for (const mesh of tile) h = sample(mesh, x, z, h)
     const { paving, cars } = view.street
     if (paving && paving.parent.visible && h < 2) {

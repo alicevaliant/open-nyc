@@ -119,7 +119,7 @@ https://api.mta.info/  https://www.mta.info/developers/terms-and-conditions
 Independent visualization. Train positions, station interiors, track layouts,
 platforms and elevations are estimates or illustrations. Not for navigation.
 
-Central Park relief, canopy and surface map (central-park.gz):
+Central Park relief, canopy and surface map (central-park.gz and park-guide.png):
 - USGS public LiDAR, NY_NewYorkCity EPT, sampled through depth 7. Ground
   smoothed, water levelled, elevations eased to the city plane at the edge.
   Crown peaks estimated from multiple returns, not a current tree inventory.
@@ -509,3 +509,48 @@ https://tmarch.com/poe
 Playground equipment is illustrative, fitted to mapped playground polygons.
 Landscape, grade changes, plants, sculpture, lighting, finishes and summer
 water effects are interpretations, not inventories or operating conditions.
+
+Five boroughs and Central Park (2026-12-27)
+331 OpenFreeMap / OpenMapTiles tiles, © OpenStreetMap contributors (ODbL).
+The additional citywide records use NYC Building Footprints, Address Points,
+PLUTO, Forestry Tree Points and DEP hydrants credited above. Area boundaries
+are simplified from NYC DCP 2020 Neighborhood Tabulation Areas:
+https://data.cityofnewyork.us/d/9nt8-h7nd
+
+Original modeled exteriors, sculpture and landscape. Positions and ground
+plans use the mapped features above. Dimensions, descriptions and visual
+references include the following; no third-party meshes or photos bundled:
+https://data.cityofnewyork.us/d/6rrm-vxj9  Parks monuments
+https://npgallery.nps.gov/pdfhost/docs/NRHP/Text/100003133.pdf  Columbus
+https://nycgovparks.org/parks/central-park/highlights/7738
+https://watershapes.com/the-heart-of-the-city/
+https://www.centralparknyc.org/locations/william-shakespeare
+https://www.centralparknyc.org/locations/robert-burns
+https://www.centralparknyc.org/locations/sir-walter-scott
+https://www.centralparknyc.org/locations/fitz-greene-halleck
+https://www.centralparknyc.org/locations/balto-statue
+https://www.centralparknyc.org/locations/group-of-bears
+https://www.centralparknyc.org/locations/bethesda-fountain
+https://www.centralparknyc.org/locations/bethesda-terrace
+https://evergreene.com/projects/central-parks-bethesda-terrace-arcade/
+https://www.centralparknyc.org/locations/bow-bridge
+https://www.centralparknyc.org/restoration/belvedere-castle
+https://oldstructures.com/portfolio/belvedere-castle/
+https://www.centralparknyc.org/locations/obelisk
+https://www.centralparknyc.org/locations/alexander-hamilton
+https://www.centralparknyc.org/locations/untermyer-fountain
+https://s3.amazonaws.com/assets.centralparknyc.org/media/images/ConservatoryGardenMap_2025.pdf
+https://www.nyc.gov/html/dot/downloads/pdf/dot_bridgereport14.pdf  High Bridge
+https://www.lisaltzman.com/high-bridge
+https://littleisland.org/design
+https://www.heatherwick.com/project/little-island/
+https://www.swagroup.com/projects/gantry-plaza-state-park/
+https://gantrypark.org/default-8
+https://s-media.nyc.gov/agencies/lpc/lp/1638.pdf  Parachute Jump
+https://s-media.nyc.gov/agencies/lpc/lp/2583.pdf  Boardwalk
+https://nycgovparks.org/parks/grand-army-plaza/monuments/1463
+https://nycgovparks.org/parks/grand-army-plaza/highlights/11636
+https://www.historicrichmondtown.org/historic-houses/2018/11/19/third-county-court-house-1
+https://www.historicrichmondtown.org/historic-houses/2018/11/19/historical-museum-former-county-clerks-and-surrogates-office-2
+https://en.wikipedia.org/wiki/Enid_A._Haupt_Conservatory
+https://commons.wikimedia.org/wiki/File:Haupt_Conservatory,_Mar_2019.jpg

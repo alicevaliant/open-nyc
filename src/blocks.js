@@ -49,6 +49,14 @@ export function walkSurface(name, { position, index, walkIndex = index }) {
       schurz: 12,
       prospect: 3.6,
       marcus: 22.5,
+      columbus: 5,
+      armyp: 15.5,
+      little: 20,
+      nybg: Infinity,
+      richmond: Infinity,
+      coney: 4.1,
+      gantry: 3,
+      highwalk: 26,
     }[name] ?? 1.65
   const low = []
   for (let i = 0; i < walkIndex.length; i += 3) {

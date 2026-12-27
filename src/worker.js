@@ -1,3 +1,4 @@
+import { tileTrees } from './canopy.js'
 import { TILE, ORIGIN } from './geo.js'
 import { parkDetail } from './park-detail.js'
 import { partition } from './districts.js'
@@ -17,17 +18,19 @@ const parking = inventory('parking'),
 self.onmessage = async ({ data: { x, y, key, base, localOnly } }) => {
   try {
     const local = bundled(14, x, y)
-    const [data, match, walls, uses, lots, trees, southern, additional, fixtures] = await Promise.all([
-      loadTile(base, 14, x, y, localOnly),
-      loadRecords(base, x, y),
-      exteriors(base),
-      lotUses(base),
-      local ? parking(base, key) : null,
-      local && x >= 4824 && x <= 4827 && y >= 6153 && y <= 6157 ? canopy(base, key) : null,
-      local && x >= 4823 && x <= 4826 && y >= 6156 && y <= 6160 ? south(base, key) : null,
-      local && x >= 4825 && x <= 4829 && y >= 6152 && y <= 6162 ? districts(base, key) : null,
-      amenities(base, key),
-    ])
+    const [data, match, walls, uses, lots, trees, southern, additional, fixtures, cityTrees] =
+      await Promise.all([
+        loadTile(base, 14, x, y, localOnly),
+        loadRecords(base, x, y),
+        exteriors(base),
+        lotUses(base),
+        local ? parking(base, key) : null,
+        local && x >= 4824 && x <= 4827 && y >= 6153 && y <= 6157 ? canopy(base, key) : null,
+        local && x >= 4823 && x <= 4826 && y >= 6156 && y <= 6160 ? south(base, key) : null,
+        local && x >= 4825 && x <= 4829 && y >= 6152 && y <= 6162 ? districts(base, key) : null,
+        amenities(base, key),
+        local ? tileTrees(base, key) : null,
+      ])
     const layers = decode(data)
     const batches = buildLayers(layers, x, y, match, walls, uses, {
       lots,
@@ -36,7 +39,7 @@ self.onmessage = async ({ data: { x, y, key, base, localOnly } }) => {
     })
     batches[0].crowns = mergeTrees(
       batches[0].crowns,
-      [trees, southern, additional].filter(Boolean).flat(),
+      [trees, southern, additional, cityTrees].filter(Boolean).flat(),
     )
     if (key === '4823,6160') batches[0].crowns = outsidePlaza(batches[0].crowns)
     const names = streetNames(layers, x, y)

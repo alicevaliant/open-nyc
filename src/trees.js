@@ -1,3 +1,4 @@
+import { surveyed } from './canopy.js'
 import { project, clamp } from './geo.js'
 import { cityRows } from './address.js'
 import { manhattan } from './manhattan-region.js'
@@ -18,7 +19,8 @@ export async function streetTrees({ lon, lat }, signal, ground = () => 0) {
   for (const { location, dbh, objectid } of trees) {
     if (!location) continue
     const { x, z } = project(...location.coordinates)
-    if (uptown(x, z) || manhattan(x, z) || districtAt(x, z) || ground(x, z) > 0) continue // The park survey already supplies canopy here.
+    if (surveyed(x, z) || uptown(x, z) || manhattan(x, z) || districtAt(x, z) || ground(x, z) > 0)
+      continue // The park survey already supplies canopy here.
     const diameter = clamp(Number(dbh) || 8, 2, 42) * 0.0254
     const r = clamp(1 + diameter * 5.5, 1.4, 4.6)
     const color = [0x798544, 0x546939, 0x677d4c, 0x707947, 0x566849][objectid % 5]

@@ -17,6 +17,26 @@ export default {
           three: ['three'],
           // Keep the large survey arrays out of the viewer logic chunk.
           campus: ['./src/wtc-north.js', './src/plaza.js', './src/liberty-park.js'],
+          neighborhoods: ['./src/boroughs.json'],
+          centralPark: [
+            './src/park-landmarks.js',
+            './src/belvedere.js',
+            './src/bethesda.js',
+            './src/mallart.js',
+            './src/balto.js',
+            './src/needle.js',
+            './src/northgarden.js',
+          ],
+          cityParks: [
+            './src/columbus.js',
+            './src/little.js',
+            './src/highwalk.js',
+            './src/armyp.js',
+            './src/coney.js',
+            './src/nybg.js',
+            './src/gantry.js',
+            './src/richmond.js',
+          ],
           boroughParks: [
             './src/prospect.js',
             './src/unisphere.js',

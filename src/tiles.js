@@ -68,6 +68,8 @@ const bridgePiers = new Set([
   10164340342, 10164340352, 10164340362,
 ])
 const deckIds = new Set([
+  // High Bridge and Little Island, including both entrance bridges
+  10166527442, 3937671612, 602515300, 13657365222, 8333355292, 11692347962, 11692347972, 9754595870,
   5805163902, 172337463, 3751572622, 2255235690, 461792182, 3572606312, 461893052, 463402370, 5265033480,
   8943217312, 197260662, 329351092, 12553539972, 10166409442, 15789418622, 461218762, 12620016722,
   // Queensboro Bridge
@@ -246,7 +248,13 @@ export function buildLayers(layers, tx, ty, match, walls, uses, { lots, replacem
   for (const f of features(layers.water))
     if (
       f.type === 3 &&
+      !(
+        ty === 6156 &&
+        (tx === 4824 || tx === 4825) &&
+        [11131172542, 11131172602, 11131172652].includes(f.id)
+      ) &&
       !(snug && [9235072652, 9235072662, 9235072682].includes(f.id)) &&
+      !(tx === 4825 && ty === 6162 && f.id === 1092777252) &&
       f.id !== 9599296172 &&
       f.id !== 6977221782 &&
       f.id !== 6977221812
@@ -266,7 +274,12 @@ export function buildLayers(layers, tx, ty, match, walls, uses, { lots, replacem
     if (brunnel === 'tunnel' || deckIds.has(f.id)) continue
     if (f.id === 8047149132 || f.id === 8047149142 || f.id === 14943873890 || f.id === 14943873850)
       continue // Kosciuszko St
-    const raised = brunnel === 'bridge' || type === 'pier'
+    // The LiDAR ground already carries these two crossings. A second,
+    // flat bridge deck would leave a vertical ledge at each park entrance.
+    const onGrade =
+      (tx === 4825 && ty === 6156 && (f.id === 7605148862 || f.id === 7607003902)) ||
+      (tx === 4826 && ty === 6154 && (f.id === 3882431242 || f.id === 1043438582))
+    const raised = !onGrade && (brunnel === 'bridge' || type === 'pier')
     if (f.type === 3 && raised) {
       polygon(f, main, 1, 0xd0c7bb, 6)
       continue

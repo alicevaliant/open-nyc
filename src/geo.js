@@ -43,8 +43,27 @@ function sidewalk(walk, name, x, z, yaw, pitch, deck, borough = 'Manhattan') {
     streetView: { yaw: yaw * rad, pitch: pitch * rad, entry: true, deck },
   }
 }
+function garden(...args) {
+  const stop = sidewalk(...args)
+  stop.streetView.garden = true
+  return stop
+}
 export const places = [
   place('Lower Manhattan', 'Manhattan', -74.0106, 40.7055, 21, 700, 1610, 0),
+  garden('needle', 'Cleopatra’s Needle · Obelisk', 3265.06, -7312.71, 276, -27, 28.54),
+  garden('hamilton', 'Alexander Hamilton · East Drive', 3324.62, -7466.5, 300, -9, 31.85),
+  garden('untermyer', 'Conservatory Garden · Untermyer Fountain', 4389.61, -8940.76, -61, -1, 0.58),
+  garden('bow', 'Bow Bridge · Lake crossing', 2700.63, -6900.126, 148.73, 1, 16.4),
+  garden('balto', 'Balto', 2782.04, -6239.02, 248, 1, 17.18),
+  garden('bears', 'Group of Bears', 3370.2, -7068.8, 13, -2.65, 4.34),
+  garden('arcade', 'Bethesda Terrace · Minton Tile Arcade', 2772.415, -6659.513, 16.21, -15, 14.72),
+  garden('terrace', 'Bethesda Terrace · Grand Stair', 2780.526, -6687.407, 196.21, -7, 14.68),
+  garden('belvedere', 'Belvedere Castle', 2939.639, -7284.448, 104, -16, 39.54),
+  garden('shakespeare', 'Literary Walk · William Shakespeare', 2667.86, -6214.89, -62, -11, 20.8),
+  garden('burns', 'Literary Walk · Robert Burns', 2651.71, -6260.21, -73, -8, 20.8),
+  garden('scott', 'Literary Walk · Sir Walter Scott', 2655.42, -6259.01, 107, -11, 20.8),
+  garden('halleck', 'Literary Walk · Fitz-Greene Halleck', 2672.58, -6317.27, 106, -7, 20.4),
+
   place('One World Trade Center', 'Manhattan', -74.013187, 40.713, 78, 410, 1200, 542),
   {
     ...place('Brooklyn Bridge', 'Brooklyn', -73.99636, 40.70569, -62, 215, 915, 46),
@@ -91,6 +110,56 @@ export const places = [
     'Staten Island',
   ),
   sidewalk('fortgreene', 'Fort Greene Park · Monument', 2320.4, 2380.21, 139.6, -12, -0.78, 'Brooklyn'),
+  sidewalk(
+    'nybg',
+    'New York Botanical Garden · Palm House',
+    10285.406,
+    -16659.812,
+    5.63,
+    -12,
+    -0.78,
+    'The Bronx',
+  ),
+  sidewalk('columbus', 'Columbus Circle', 1837.38, -6008.79, 49, -22, -0.69),
+  {
+    name: 'Columbus Monument · Marble figure',
+    borough: 'Manhattan',
+    slug: 'columbus',
+    x: 1857,
+    z: -6025.85,
+    height: 22.48,
+    view: {
+      x: 1854.4,
+      z: -6018.29,
+      y: 20.5,
+      yaw: Math.atan2(1857 - 1854.4, 6025.85 - 6018.29),
+      pitch: 0.02,
+    },
+  },
+  sidewalk(
+    'armyp',
+    'Grand Army Plaza · Soldiers’ and Sailors’ Arch',
+    2868.78,
+    4560,
+    0,
+    -5,
+    -0.88,
+    'Brooklyn',
+  ),
+  sidewalk('little', 'Little Island · South Bridge', -505.292, -3069.569, -61, -6, 2.64),
+  sidewalk('highwalk', 'High Bridge · Aqueduct', 6240.085, -14300.307, 275, 6, 21, 'The Bronx'),
+  sidewalk('coney', 'Coney Island · Parachute Jump', 1780.527, 15694.023, -82.11, -12, 1.59, 'Brooklyn'),
+  sidewalk('gantry', 'Gantry Plaza State Park', 3837.882, -3424.754, -76, -11, -0.7, 'Queens'),
+  sidewalk(
+    'richmond',
+    'Historic Richmond Town · Third County Courthouse',
+    -11964.254,
+    15861.872,
+    170,
+    -10.5,
+    undefined,
+    'Staten Island',
+  ),
   sidewalk('prospect', 'Prospect Park · Boathouse', 3208.44, 5934.65, 64, -2, 1.94, 'Brooklyn'),
   sidewalk(
     'unisphere',

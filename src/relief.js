@@ -1,3 +1,4 @@
+import { gradeBethesda } from './bethesda-grade.js'
 // Aligned along Central Park's long axis; see scripts/park.py for the EPT transform.
 const W = 864,
   L = 4136,
@@ -19,7 +20,7 @@ export function parkIndex(x, z) {
   return i < 0 || i >= W || j < 0 || j >= L ? -1 : j * W + i
 }
 export function readPark(bytes) {
-  const field = bytes.subarray(0, cols * rows)
+  const field = Float32Array.from(bytes.subarray(0, cols * rows))
   const offset = cols * rows + W * L
   if (bytes.length < offset || (bytes.length - offset) % 6) throw Error('Invalid park survey')
   const surface = bytes.subarray(field.length, offset)
@@ -28,6 +29,11 @@ export function readPark(bytes) {
   // as cutting out the 1m ground cover, so walking and drawing agree.
   for (let v = 1768; v <= 1956; v++) surface.fill(0, v * W + 778, (v + 1) * W)
   for (let j = 1768 / 4; j <= 1956 / 4; j++) field.fill(0, j * cols + 194, (j + 1) * cols)
+  gradeBethesda(field, cols, parkPoint)
+  // City paths lie at -0.9 m, sidewalks at -1.02 m. Ease the last
+  // metre of the approach into their grade in both drawing and walking.
+  // Heights in the mesh field are in fifths of a metre.
+  for (let k = 0; k < field.length; k++) if (field[k] < 20) field[k] = field[k] * 1.25 - 5
   const data = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength)
   function ground(x, z) {
     const u = ((x - X) * c + (z - Z) * s + W / 2) / 4,
@@ -41,11 +47,13 @@ export function readPark(bytes) {
     // Triangles share a diagonal from lower left to upper right in grid indices.
     const h = field[k],
       d = field[k + cols + 1]
-    return (
+    const level =
       (a > b
         ? h * (1 - a) + field[k + 1] * (a - b) + d * b
         : h * (1 - b) + field[k + cols] * (b - a) + d * a) / 5
-    )
+    // Flat, empty cells surround the textured survey. Don't raise roads
+    // or move buildings that have no park ground beneath them.
+    return level <= -0.999999 ? 0 : level || Number.EPSILON
   }
   const trees = []
   for (let i = offset; i < bytes.length; i += 6) {

@@ -14,8 +14,12 @@ import { pickBuilding } from './pick.js'
 import { exteriors, exteriorFacts } from './exteriors.js'
 import { search } from './search.js'
 import shops from 'virtual:shops'
+import { surveyed } from './canopy.js'
 import { streetTrees } from './trees.js'
 import { survey, outline } from './block.js'
+import './park-guide.css'
+import { parkGuide } from './park-guide.js'
+import { neighborhood, directory } from './neighborhoods.js'
 import { property } from './park-directory.js'
 import { minimap } from './map.js'
 
@@ -27,6 +31,7 @@ const base = new URL('.', document.baseURI).href
 const initial = localRoute(location.hash),
   localOnly = !!initial
 function linkedPlace() {
+  if (!localOnly && location.hash.startsWith('#area=')) return neighborhood(location.hash.slice(6))
   if (!localOnly && location.hash.startsWith('#park=')) return property(location.hash.slice(6))
   // A shop link carries just the fitted wall frame, never contributor text.
   const match =
@@ -199,7 +204,7 @@ async function select(r) {
       : r.ring
         ? 'Local footprint'
         : 'Map model'
-  if (localOnly) return
+  if (localOnly || surveyed(focus.x, focus.z)) return
   streetTrees(focus, AbortSignal.any([signal, AbortSignal.timeout(8000)]), view.ground)
     .then((trees) => {
       if (!signal.aborted) view.setTrees(trees)
@@ -319,6 +324,48 @@ $('#help').onclick = () => {
   guide.showModal()
 }
 
+function destination(place) {
+  const hash =
+    !localOnly &&
+    (place.walk
+      ? '#walk=' + place.walk
+      : place.slug
+        ? '#place=' + place.slug
+        : place.id && (place.polygons ? '#area=' : '#park=') + place.id)
+  if (hash && location.hash !== hash) location.hash = hash
+  else {
+    visit(place)
+    if (place.walk) toggleWalk()
+  }
+}
+const guideButton = $('#park-switch')
+const gardenGuide = $('#park-guide')
+function switchGuide(on) {
+  $('#area-guide').hidden = on
+  gardenGuide.hidden = !on
+  guideButton.textContent = on ? '← All areas' : 'Central Park guide →'
+  guideButton.setAttribute('aria-pressed', on)
+  $('#areas-heading').textContent = on ? 'Central Park' : 'Five boroughs'
+  if (on && !gardenGuide.childElementCount) {
+    const stops = places.filter(
+      (s) => s.park || s.streetView?.garden || s.walk === 'columbus' || s.slug === 'columbus',
+    )
+    parkGuide(gardenGuide, stops, (stop) => {
+      $('#boroughs').close()
+      destination(stop)
+    })
+  }
+}
+guideButton.onclick = () => switchGuide(gardenGuide.hidden)
+const openCity = directory($('#boroughs'), destination)
+$('#open-city').hidden = localOnly
+$('#open-city').onclick = () => {
+  releaseControls()
+  cruise(false)
+  closeMenus()
+  switchGuide(false)
+  openCity()
+}
 const closeSearch = search({
   input: $('#query'),
   popup: $('#places'),
@@ -338,10 +385,7 @@ const closeSearch = search({
     releaseControls()
     cruise(false)
   },
-  visit(place) {
-    if (place.id && location.hash !== '#park=' + place.id) location.hash = 'park=' + place.id
-    else visit(place)
-  },
+  visit: destination,
   select,
 })
 function closeMenus() {
@@ -407,7 +451,7 @@ async function inspectBuilding(x, y) {
   building.querySelector('.architecture').textContent = ''
   building.hidden = false
   const [r, walls, uses] = await Promise.all([
-    buildingRecord(base, hit.bin),
+    buildingRecord(base, hit.bin, hit),
     exteriors(base),
     lotUses(base),
   ])
@@ -597,15 +641,17 @@ function tryLanding(pending) {
 $('#walk').onclick = toggleWalk
 function streetReadout() {
   $('#street-name').textContent =
-    Math.hypot(p.x - 545, p.z + 1878) < 60
-      ? 'Washington Square Park'
-      : walker.label() ||
-        (Math.hypot(p.x - 1164, p.z + 2472) < 45 ? 'Union Square Park' : 'Street level')
+    selected.walk && Math.hypot(p.x - selected.x, p.z - selected.z) < 18
+      ? selected.name
+      : Math.hypot(p.x - 545, p.z + 1878) < 60
+        ? 'Washington Square Park'
+        : walker.label() ||
+          (Math.hypot(p.x - 1164, p.z + 2472) < 45 ? 'Union Square Park' : 'Street level')
   $('#height span').textContent = boosted ? 'Running' : 'On foot'
 }
 const motionKeys = ['w', 'a', 's', 'd', 'q', 'e', 'arrowleft', 'arrowright', 'arrowup', 'arrowdown']
 addEventListener('keydown', (e) => {
-  if (guide.open || $('#atlas').open || e.metaKey || e.ctrlKey || e.altKey) return
+  if (guide.open || $('#boroughs').open || $('#atlas').open || e.metaKey || e.ctrlKey || e.altKey) return
   const k = e.key.toLowerCase()
   if (rail?.below && [' ', '=', '+', '-', 'b', 'e', 'q'].includes(k)) return
   if (k === 'escape') {
@@ -721,6 +767,7 @@ function showLabels() {
   for (const { btn, l, pos } of markers) {
     btn.hidden = true
     if (
+      (selected.slug === 'columbus' && Math.hypot(p.x - selected.x, p.z - selected.z) < 40) ||
       (l.slug && l === selected) ||
       (selected.entranceWalk && l.walk === selected.entranceWalk) ||
       locked ||

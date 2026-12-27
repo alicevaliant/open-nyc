@@ -43,6 +43,34 @@ const campusParts = new Set([
 // under the park models, including the buffered copy of Poe Cottage.
 const gardenShells = new Map([
   [
+    '4823,6158',
+    [
+      [207808750, 2951, 1255],
+      [207808750, 2956, 1272],
+      [207808750, 2935, 1232],
+      [207808750, 2823, 1228],
+    ],
+  ],
+  [
+    '4817,6168',
+    [
+      [11137695090, 2265, 2346],
+      [2462438400, 2241, 2391],
+      [2462438400, 2250, 2348],
+      [2462437800, 2223, 2308],
+    ],
+  ],
+  ['4824,6168', [[2484747422, 3618, 1870]]],
+  [
+    '4826,6158',
+    [
+      [2651590730, 232, 602],
+      [2651592470, 73, 779],
+    ],
+  ],
+  ['4825,6158', [[2478642500, 4160, 777]]],
+
+  [
     '4825,6161',
     [
       [2961575762, 1193, 1345],
@@ -76,9 +104,51 @@ const gardenShells = new Map([
       [2751235120, 4079, 3652],
     ],
   ],
-  ['4829,6150', [[2763011900, -17, 3652]]],
 ])
+// The Conservatory straddles the seam by Poe Cottage. Keep the buffered
+// copies in both tiles in sync without hiding other buildings in the feature.
+const palmHouse = new Set([
+  2848357392, 3349630490, 3349613770, 3339332470, 3349591640, 3349603332, 3355874772,
+])
+function circleShell(id, a, offset) {
+  return (
+    Math.abs(a.x - offset) < 8 &&
+    a.y >= 3058 &&
+    a.y <= 3069 &&
+    [2598881012, 2598880992, 2598880982, 2598880972, 2598880962, 2598880952, 6089474522].includes(id)
+  )
+}
 export function shellFor(key) {
+  if (key === '4829,6150' || key === '4829,6151') {
+    const edge = key === '4829,6150' ? 4096 : 0
+    return (id, a, extent) =>
+      extent === 4096 &&
+      ((edge === 4096 && id === 2763011900 && a.x === -17 && a.y === 3652) ||
+        (palmHouse.has(id) && a.x >= 2070 && a.x <= 2310 && Math.abs(a.y - edge) <= 180))
+        ? false
+        : null
+  }
+  // Columbus Circle crosses the tile edge; both copies are in the apron.
+  if (key === '4824,6156' || key === '4825,6156') {
+    if (key === '4825,6156')
+      return (id, a, extent) =>
+        extent === 4096 &&
+        ([13170004490, 13170004480, 13170004510, 2783630232].includes(id) || circleShell(id, a, 0))
+          ? false
+          : null
+    const offset = 4096
+    return (id, a, extent) => (extent === 4096 && circleShell(id, a, offset) ? false : null)
+  }
+  if (key === '4825,6162')
+    return (id, a, extent) =>
+      extent === 4096 &&
+      a.x >= 2216 &&
+      a.x <= 2259 &&
+      a.y >= 1866 &&
+      a.y <= 1892 &&
+      [2961575950, 2961575780, 2961575990, 5535993660, 5535993680, 206795030].includes(id)
+        ? false
+        : null
   const cuts = gardenShells.get(key)
   if (cuts)
     return (id, a, extent) =>

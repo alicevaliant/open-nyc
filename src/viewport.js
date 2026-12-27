@@ -30,6 +30,14 @@ import { broadwayEl } from './broadway-el.js'
 import { jTrain } from './j-train.js'
 import { wonderville } from './wonderville.js'
 import { heisser } from './heisser.js'
+import { little } from './little.js'
+import { highwalk } from './highwalk.js'
+import { armyp } from './armyp.js'
+import { coney } from './coney.js'
+import { nybg } from './nybg.js'
+import { gantry } from './gantry.js'
+import { richmond } from './richmond.js'
+import { columbus } from './columbus.js'
 import { prospect } from './prospect.js'
 import { unisphere } from './unisphere.js'
 import { poe } from './poe.js'
@@ -95,6 +103,16 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     invalidate,
   )
   const scenes = [
+    { garden: true, area: { x: 1857, z: -6026 }, models: { columbus } },
+
+    { garden: true, area: { x: -566, z: -3123 }, models: { little } },
+    { garden: true, area: { x: 6303, z: -14292 }, models: { highwalk } },
+    { garden: true, area: { x: 2869, z: 4510 }, models: { armyp } },
+    { garden: true, area: { x: 1646, z: 15675 }, models: { coney } },
+    { garden: true, area: { x: 10291, z: -16713 }, models: { nybg } },
+    { garden: true, area: { x: 3809, z: -3432 }, models: { gantry } },
+    { garden: true, area: { x: -11960, z: 15886 }, models: { richmond } },
+
     { garden: true, area: { x: 3259, z: 5912 }, models: { prospect } },
     { garden: true, area: { x: 13401, z: -3612 }, models: { unisphere } },
     { garden: true, area: { x: 9251, z: -16889 }, models: { poe } },
@@ -156,7 +174,7 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
       if (district.train) district.train.visible = !uniforms.cutaway.value
     }
   }
-  function walkGrade(x, z, h) {
+  function walkGrade(x, z, h, previous) {
     if (x < -730 && x > -830 && z > 160 && z < 365 && inPool(x, z, 27.9)) return 2
     if (underOculus(x, z)) h = -0.68
     if (underBridge(x, z)) return -0.65
@@ -164,7 +182,7 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     for (const { area, surfaces } of scenes)
       if (surfaces && Math.abs(x - area.x) < 630 && Math.abs(z - area.z) < 630)
         for (const sample of surfaces) h = sample(x, z, h)
-    return h
+    return park ? park.walk(x, z, h, previous) : h
   }
   function pickStation(ray) {
     for (const { station, group } of scenes) {
@@ -182,6 +200,7 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
   }
   let park,
     loadingPark = false,
+    parkFailed = false,
     showTrees = true
   function requestPark() {
     loadingPark = true
@@ -193,7 +212,11 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
         map.setGround(park.ground)
         invalidate()
       })
-      .catch((error) => console.warn('Park relief unavailable', error))
+      .catch((error) => {
+        parkFailed = true
+        console.warn('Park relief unavailable', error)
+        invalidate()
+      })
   }
   const resolution = adaptiveResolution(invalidate)
   let resizePending = false,
@@ -273,12 +296,17 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
       if (nearSquare) casters.push(square)
       if (park?.group.visible) {
         casters.push(park.buildings)
+        for (const art of park.art) if (art.visible) casters.push(art)
         if (showTrees) casters.push(park.shadows)
       }
     }
     sun.update(p, casters, cast, mode === 'sunset')
     renderer.render(scene, sectionCamera ?? camera)
-    return { ...status, photos }
+    return {
+      ...status,
+      photos,
+      pending: status.pending || (!park && loadingPark && !parkFailed && !!target?.streetView?.garden),
+    }
   }
   let square,
     trees = null
@@ -323,6 +351,7 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     bridges,
     street,
     walkGrade,
+    parkSurface: (i) => park?.surface[i],
     pickStation,
     tileAt: map.tileAt,
     nearbyBuildings: map.nearbyBuildings,

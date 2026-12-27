@@ -1,15 +1,17 @@
+import { parkIndex } from './relief.js'
 import { angle, clamp } from './geo.js'
 import { citySurface } from './surfaces.js'
-import { landing, stride } from './walk.js'
+import { eye, landing, stride } from './walk.js'
 import { locationLabel } from './wayfinding.js'
 
 // No new loader or animation loop. While landing, the viewport prioritizes
 // this target and its existing tile callbacks wake the next frame.
 export function pedestrian(view, p) {
   const ground = citySurface(view)
+  let arriving = false
   function surface(x, z) {
     const y = ground(x, z)
-    return y === null || !view.walkGrade ? y : view.walkGrade(x, z, y)
+    return y === null || !view.walkGrade ? y : view.walkGrade(x, z, y, arriving ? undefined : p.y - eye)
   }
   function nearby(point, reach) {
     const tiles = new Set()
@@ -25,9 +27,27 @@ export function pedestrian(view, p) {
     const roads = nearby(target, 200)
       .map((t) => t.roads)
       .filter((r) => r.length)
-    if (!roads.length) return false
+    const i = parkIndex(target.x, target.z)
+    const garden = i >= 0 && view.parkSurface?.(i)
+    if (target.streetView?.garden && !garden) return false
+    if (!roads.length && !garden) return false
     view.street.update(target, roads)
-    const entry = landing(roads, target, surface)
+    // The interior of the park can be far beyond the sidewalk search
+    // radius. Prefer the aimed ground here, never a roof or open water.
+    arriving = true
+    let entry
+    if (garden && !target.streetView && garden !== 8) {
+      const deck = view.ground(target.x, target.z)
+      const h = surface(target.x, target.z)
+      if (h !== null && Math.abs(h - deck) < 0.35)
+        entry = landing(
+          [],
+          { ...target, streetView: { entry: true, yaw: target.yaw, pitch: target.pitch, deck: h } },
+          surface,
+        )
+    }
+    entry ??= landing(roads, target, surface)
+    arriving = false
     if (!entry) return false
     Object.assign(p, entry)
     view.setWalking(true)

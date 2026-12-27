@@ -68,7 +68,7 @@ export function minimap(p, go, invalidate, localOnly = false) {
   let parcels,
     loading = false
   return (site) => {
-    if (site && !loading) {
+    if (site && !site.polygons && !loading) {
       loading = true
       loadBytes(new URL('records/parks.gz', document.baseURI))
         .then((data) => {
@@ -144,7 +144,7 @@ export function minimap(p, go, invalidate, localOnly = false) {
     }
     if (site) {
       ctx.beginPath()
-      for (const poly of parcels?.get(site.id) ?? [])
+      for (const poly of site.polygons ?? parcels?.get(site.id) ?? [])
         for (const ring of poly) {
           for (let i = 0; i < ring.length; i += 2)
             ctx[i ? 'lineTo' : 'moveTo']((ring[i] - p.x) * scale, (ring[i + 1] - p.z) * scale)

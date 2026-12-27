@@ -2,7 +2,7 @@ import { clamp } from './geo.js'
 import { parkIndex } from './relief.js'
 import { blocks } from './road-network.js'
 
-const eye = 1.68
+export const eye = 1.68
 const radius = 0.28
 const reach = 180
 const landingBudget = 96
@@ -36,6 +36,7 @@ export function landing(tiles, target, surface) {
       })
     )
       return { x, z, y: h + eye, yaw, pitch }
+    if (target.streetView.garden) return null
   }
   if (target.streetView?.plaza) {
     const { x, z } = target

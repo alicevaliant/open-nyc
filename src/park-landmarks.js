@@ -41,21 +41,62 @@ function model(m, center, angle, y = 0) {
   return { vertex, quad, turn, world }
 }
 
-function bowBridge(m, ground) {
-  // Midpoint and direction of OpenFreeMap footway 442255870, deck polygon 5805163902.
-  const center = project(-73.9717707, 40.7757602)
-  const { vertex, quad, turn, world } = model(m, center, Math.atan2(38.01, 23.08))
-  const half = 22.24,
-    edge = 2.51,
-    span = 14.5
-  const north = ground(...world(-half, 0)),
-    south = ground(...world(half, 0))
-  const lake = ground(center.x, center.z)
+// Midpoint and direction of OpenFreeMap footway 442255870, deck polygon 5805163902.
+const bow = project(-73.9717707, 40.7757602)
+const angle = Math.atan2(38.01, 23.08),
+  dx = Math.cos(angle),
+  dz = Math.sin(angle)
+const half = 22.24,
+  edge = 2.51,
+  span = 14.5,
+  endPost = 21.7,
+  ledge = 0.1,
+  rail = 1.09
+
+// Both the wood deck and the walking surface continue beyond the iron arch
+// to the ends of the masonry ramps, where they meet the paths on dry land.
+function bowProfile(ground) {
+  const north = ground(bow.x - dx * half, bow.z - dz * half),
+    south = ground(bow.x + dx * half, bow.z + dz * half)
+  const lake = ground(bow.x, bow.z)
   const rise = Math.max(2.45, lake + 3.75 - (north + south) / 2)
   function deck(x) {
     const k = x / half
     return (north + south + k * (south - north)) / 2 + rise * (1 - k * k) + 0.1
   }
+  return { deck, lake }
+}
+
+export function bowWalk(ground) {
+  const { deck } = bowProfile(ground)
+  return (x, z, h) => {
+    x -= bow.x
+    z -= bow.z
+    const along = dx * x + dz * z,
+      end = Math.abs(along)
+    // Include the boundary despite roundoff in the inverse transform.
+    const epsilon = 1e-8
+    if (end > half + epsilon) return h
+    const side = Math.abs(dx * z - dz * x) - edge
+    if (side > 0.48 + epsilon) return h
+    // The projecting urns and their ledges are octagonal. Measure from
+    // the nearer post, using its elevation rather than the sloping deck.
+    const post = end < (span + endPost) / 2 ? span : endPost
+    const u = Math.abs(end - post),
+      v = Math.abs(side)
+    const r = Math.max(u, v) + (Math.SQRT2 - 1) * Math.min(u, v)
+    if (r <= 0.48 + epsilon) {
+      const top = r <= 0.43 + epsilon ? 1.95 - (0.24 * r) / 0.43 : 1.23 - (0.03 * r) / 0.48
+      return Math.max(h, deck(Math.sign(along) * post) + top)
+    }
+    if (side > ledge + epsilon) return h
+    return Math.max(h, deck(along) + (side >= -ledge - epsilon ? rail : 0))
+  }
+}
+
+function bowBridge(m, ground) {
+  const { vertex, quad, turn } = model(m, bow, angle)
+  const { deck, lake } = bowProfile(ground)
   const iron = 0xe5ddc7,
     trim = 0xf1e9d6,
     planks = [0xad8864, 0xa17d5e, 0xb08e6c, 0xa78161, 0xb39779, 0xaa8565, 0xa6866a]
@@ -131,20 +172,26 @@ function bowBridge(m, ground) {
         const k = (j + 1) % 16
         m.quad(border[j], opening[j], opening[k], border[k])
       }
-      for (const h of [0.19, 1.09]) {
-        const ledge = out * 0.1
-        quad(
-          point(-1, h, ledge),
-          point(-1, h - 0.22, ledge * 0.65),
-          point(1, h - 0.22, ledge * 0.65),
-          point(1, h, ledge),
-          iron,
-          0.89,
-        )
-        quad(point(-1, h, ledge), point(-1, h, -ledge), point(1, h, -ledge), point(1, h, ledge), trim)
+    }
+    // Continuous rails including the inside faces seen from the walkway.
+    // A section every two panels stays within 5 mm of the arch.
+    for (const height of [0.19, rail]) {
+      const lip = Math.sign(z) * ledge
+      let prev
+      for (let i = -12; i <= 12; i++) {
+        const x = (half * i) / 12,
+          h = deck(x) + height
+        const section = [
+          vertex([x, h - 0.22, z + lip * 0.65], iron, 0.82),
+          vertex([x, h, z + lip], trim, 1),
+          vertex([x, h, z - lip], trim, 1),
+          vertex([x, h - 0.22, z - lip * 0.65], iron, 0.82),
+        ]
+        if (prev) for (let j = 0; j < 3; j++) m.quad(prev[j], prev[j + 1], section[j + 1], section[j])
+        prev = section
       }
     }
-    for (const x of [-21.7, -span, span, 21.7]) {
+    for (const x of [-endPost, -span, span, endPost]) {
       const h = deck(x)
       turn(
         x,
@@ -344,66 +391,183 @@ function bethesda(m, ground) {
       h,
       r * Math.sin(a) + width * Math.cos(a),
     ]
-    quad(
-      jet(1.45, 5.16, -0.05),
-      jet(1.45, 5.16, 0.05),
-      jet(1.68, 2.8, 0.022),
-      jet(1.68, 2.8, -0.022),
-      foam,
-    )
-    if (i % 3 === 0) {
+    // A bright arc spills over the lip, thinning into a shadowed ribbon.
+    function cascade(r, h, width, run, bottom) {
+      const bend = r + run * 0.6,
+        drop = h - (h - bottom) * 0.25
       quad(
-        jet(2.7, 2.78, -0.1),
-        jet(2.7, 2.78, 0.1),
-        jet(3.13, 0.5, 0.032),
-        jet(3.13, 0.5, -0.032),
+        jet(r, h, -width),
+        jet(r, h, width),
+        jet(bend, drop, width * 0.65),
+        jet(bend, drop, -width * 0.65),
         foam,
+      )
+      quad(
+        jet(bend, drop, -width * 0.65),
+        jet(bend, drop, width * 0.65),
+        jet(r + run, bottom, width * 0.4),
+        jet(r + run, bottom, -width * 0.4),
+        0x88bcb8,
+      )
+    }
+    cascade(1.495, 5.15, 0.05, 0.285, 2.8)
+    if (i % 3 === 0) {
+      cascade(2.72, 2.79, 0.1, 0.41, 0.5)
+      turn(
+        3.13 * Math.cos(a),
+        3.13 * Math.sin(a),
+        [
+          [0.5, 0.21],
+          [0.57, 0],
+        ],
+        foam,
+        5,
       )
     }
   }
 
-  // Angel of the Waters: stepped robe, outstretched right hand and swept wings.
+  // Angel of the Waters. A small rock breaks the surface below the trailing hem.
   turn(
     0,
     0,
     [
-      [5.15, 0.4],
-      [5.53, 0.31],
-      [5.6, 0.48, -0.12, -0.18],
-      [6.38, 0.37, -0.08],
-      [6.93, 0.22],
-      [7.29, 0.34, 0, 0.06],
-      [7.4, 0.12, 0, 0.11],
-      [7.63, 0.21, 0, 0.17],
-      [7.89, 0, 0, 0.12],
+      [5.15, 0.57],
+      [5.36, 0.38],
+      [5.46, 0],
     ],
-    bronze,
+    0x648274,
+    9,
+  )
+  // Offset the folds around the leading knee. Alternate ridges and shadow
+  // lines, gathering them into the sash and spreading over the shoulders.
+  let hem
+  for (const [h, cx, cz, width, depth, fold, twist] of [
+    [5.32, 0, 0.01, 0.3, 0.32, 0.03, 0],
+    [5.54, 0.05, -0.15, 0.44, 0.47, 0.08, 0.17],
+    [6.14, -0.09, 0.06, 0.34, 0.41, 0.05, 0.48],
+    [6.63, 0, -0.02, 0.32, 0.29, 0.04, 0.34],
+    [6.9, 0, 0, 0.24, 0.19, 0.01, 0],
+    [6.96, 0, 0, 0.25, 0.2, 0.01, 0],
+    [7.18, 0, 0.03, 0.33, 0.24, 0.035, -0.24],
+    [7.29, 0, 0.02, 0.36, 0.18, 0.02, -0.38],
+    [7.4, 0, 0.08, 0.1, 0.1, 0, 0],
+  ]) {
+    const band = Array.from({ length: 16 }, (_, i) => {
+      const a = (i * tau) / 16 + twist
+      const ridge = i % 2 ? fold : -fold
+      const x = cx + (width + ridge) * Math.cos(a)
+      const z = cz + (depth + ridge) * Math.sin(a)
+      return vertex([x, h - twist * x * 0.45, z], bronze, (i % 2 ? 1.1 : 0.73) - 0.12 * Math.cos(a))
+    })
+    if (hem)
+      for (let i = 0; i < band.length; i++) {
+        const j = (i + 1) % band.length
+        m.quad(hem[i], hem[j], band[j], band[i])
+      }
+    hem = band
+  }
+
+  // Inclined chin, brow and swept-back hair above the nape.
+  const patina = 0x5c8777,
+    hair = 0x345649
+  turn(
+    0,
+    0,
+    [
+      [7.34, 0.11, 0, 0.07],
+      [7.51, 0.1, -0.02, 0.11],
+      [7.48, 0.08, -0.06, 0.23],
+      [7.59, 0.165, -0.05, 0.195],
+      [7.71, 0.18, -0.04, 0.18],
+      [7.81, 0.09, -0.03, 0.14],
+    ],
+    patina,
+    8,
+  )
+  turn(
+    -0.09,
+    0.33,
+    [
+      [7.565, 0],
+      [7.58, 0.049],
+      [7.68, 0],
+    ],
+    patina,
+    5,
   )
   turn(
     0,
     0,
     [
-      [6.74, 0.05, 1.1, 0.61],
-      [6.84, 0.12, 0.73, 0.29],
-      [7.26, 0.17, 0.22, 0.04],
+      [7.51, 0.105, 0, 0.02],
+      [7.68, 0.213, -0.025, 0.085],
+      [7.78, 0.185, -0.045, 0.17],
+      [7.86, 0.135, -0.025, 0.11],
+      [7.895, 0, 0, 0.06],
+    ],
+    hair,
+    8,
+  )
+  turn(
+    0.01,
+    -0.12,
+    [
+      [7.63, 0],
+      [7.76, 0.13],
+      [7.88, 0],
     ],
     bronze,
-    8,
+    7,
+  )
+
+  // The right hand reaches over the water; the left holds the lily.
+  turn(
+    0,
+    0,
+    [
+      [6.68, 0, -1.1, 0.65],
+      [6.77, 0.075, -1, 0.54],
+      [6.8, 0.055, -0.91, 0.46],
+      [6.91, 0.1, -0.69, 0.26],
+      [6.99, 0.095, -0.59, 0.17],
+      [7.19, 0.165, -0.37, 0.05],
+      [7.32, 0.115, -0.265, 0.02],
+      [7.35, 0, -0.19, 0.02],
+    ],
+    bronze,
+    7,
   )
   turn(
     0,
     0,
     [
-      [6.37, 0.07, -0.39, 0.32],
-      [6.77, 0.15, -0.42, 0.16],
-      [7.26, 0.16, -0.23, 0.04],
+      [6.31, 0, 0.46, 0.35],
+      [6.41, 0.086, 0.46, 0.34],
+      [6.52, 0.059, 0.48, 0.28],
+      [6.81, 0.107, 0.52, 0.09],
+      [7.04, 0.125, 0.45, 0.015],
+      [7.25, 0.155, 0.305, 0.03],
+      [7.36, 0, 0.215, 0.03],
     ],
     bronze,
-    8,
+    7,
+  )
+  turn(
+    0,
+    0,
+    [
+      [6.12, 0.015, 0.25, 0.25],
+      [6.4, 0.02, 0.46, 0.35],
+      [6.75, 0.02, 0.71, 0.42],
+      [6.91, 0.115, 0.8, 0.46],
+      [6.79, 0, 0.73, 0.44],
+    ],
+    patina,
+    5,
   )
   for (const s of [-1, 1]) {
     for (let i = 0; i < 8; i++) {
-      const feather = (k) => [s * (0.33 + 1.3 * k), 7.25 + 1.01 * k - 0.23 * k * k, -0.18 - k * 0.67]
+      const feather = (k) => [s * (0.18 + 1.45 * k), 7.25 + 1.01 * k - 0.23 * k * k, -0.06 - k * 0.79]
       const tip = (k) => [s * (0.54 + 1.36 * k), 6.52 + 1.49 * k, -0.58 - k * 0.51]
       const a = i / 8,
         b = (i + 1) / 8

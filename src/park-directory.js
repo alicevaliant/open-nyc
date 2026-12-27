@@ -23,6 +23,9 @@ const walks = new Map(
     M008: 'bryant',
     M098: 'washington-square',
     B395: 'knoll',
+    B040: 'armyp',
+    B169: 'coney',
+    M010: 'arcade',
   }),
 )
 const names = { B: 'Brooklyn', Q: 'Queens', R: 'Staten Island', X: 'The Bronx', M: 'Manhattan' }

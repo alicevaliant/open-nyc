@@ -266,3 +266,15 @@ test('NYC Parks accepts IDs and leaves duplicate names to the visitor', (t) => {
   local.type('B032')
   assert.deepEqual(local.titles(), [])
 })
+
+test('planning areas are searchable by code or name without geocoding', (t) => {
+  const s = widget(t)
+  s.type('BK0101')
+  s.input.key('Enter')
+  assert.deepEqual(s.visits, ['Greenpoint'])
+  s.type('Claremont Village')
+  assert.ok(s.titles().some((name) => name.includes('Claremont Village')))
+  const offline = widget(t, true)
+  offline.type('BK0101')
+  assert.deepEqual(offline.titles(), [])
+})

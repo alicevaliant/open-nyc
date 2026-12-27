@@ -19,7 +19,7 @@
         ><input
           id="query"
           type="search"
-          aria-label="Search NYC addresses, landmarks and parks"
+          aria-label="Search NYC addresses, neighborhoods, landmarks and parks"
           aria-controls="destinations"
           placeholder="Search NYC"
           autocomplete="off"
@@ -135,6 +135,9 @@
     </dialog>
     <div class="panel" id="map">
       <canvas id="overview" aria-label="Map, north up. Choose a point to move there."></canvas>
+      <button id="open-city" aria-label="Browse neighborhoods" title="Browse neighborhoods">
+        Areas
+      </button>
       <button id="expand" aria-label="Expand map" title="Toggle map size">
         <i data-icon="expand"></i>
       </button>
@@ -184,6 +187,30 @@
       <a href="https://openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>
     </div>
     <div id="message" role="status">Loading New York…</div>
+    <dialog class="panel" id="boroughs" aria-labelledby="areas-heading">
+      <form method="dialog">
+        <h2 id="areas-heading">Five boroughs</h2>
+        <button aria-label="Close neighborhoods" autofocus>×</button>
+      </form>
+      <button id="park-switch" aria-pressed="false">Central Park guide →</button>
+      <div id="park-guide" hidden></div>
+      <div id="area-guide">
+        <div class="filters">
+          <input type="search" aria-label="Filter areas" placeholder="Neighborhood or code" /><select
+            aria-label="Borough"
+          >
+            <option value="">All boroughs</option>
+          </select>
+        </div>
+        <div class="directory">
+          <figure>
+            <svg viewBox="-24000 -24000 52500 51000" aria-hidden="true"></svg><output></output>
+          </figure>
+          <section aria-label="Neighborhood destinations"></section>
+        </div>
+        <p></p>
+      </div>
+    </dialog>
     <dialog id="guide" class="panel">
       <form method="dialog">
         <button aria-label="Close"><i data-icon="close"></i></button>

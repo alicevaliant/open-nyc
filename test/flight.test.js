@@ -70,7 +70,8 @@ test('phone through widescreen opening views and the overview are local', () => 
     }
   assert.equal(bundled(14, 4824, 6157), true)
   assert.equal(bundled(14, 4831, 6157), true)
-  assert.equal(bundled(14, 4832, 6157), false)
+  assert.equal(bundled(14, 4832, 6157), true)
+  assert.equal(bundled(14, 4838, 6157), false)
 })
 
 test('mesh indices and attributes are valid for the skyline, bridges and harbor', () => {

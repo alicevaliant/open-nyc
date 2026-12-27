@@ -1,0 +1,148 @@
+.park-guide {
+  --pine: #164e42;
+  --rust: #b63f18;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  height: clamp(330px, 65dvh, 420px);
+  max-width: 760px;
+  margin: 0 auto;
+  gap: 6px;
+}
+.park-plate {
+  color: var(--pine);
+  background: #f2efdf;
+  border-radius: 13px;
+  padding: 46px 24px 10px;
+  font:
+    11px Plex,
+    monospace;
+}
+.park-illustration {
+  position: relative;
+  margin-bottom: 46px;
+}
+.park-illustration img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.park-illustration::before,
+.park-illustration::after {
+  position: absolute;
+  top: 50%;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  font-size: 10px;
+  letter-spacing: 0.6px;
+  transform: translateY(-50%);
+}
+.park-illustration::before {
+  content: '59 ST';
+  right: calc(100% + 6px);
+}
+.park-illustration::after {
+  content: '110 ST';
+  left: calc(100% + 6px);
+}
+.park-illustration svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  stroke-width: 1.5;
+  pointer-events: none;
+  filter: drop-shadow(0 0 1px #fff);
+}
+.park-illustration circle {
+  fill: currentColor;
+  stroke: white;
+}
+.park-illustration g.current {
+  color: var(--rust);
+  stroke: currentColor;
+  stroke-width: 3;
+}
+.park-illustration button,
+.park-stops span {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--pine);
+  color: white;
+  font:
+    12px Plex,
+    monospace;
+}
+.park-illustration button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  outline-color: var(--rust);
+  border: 2px solid white;
+  box-shadow: 0 1px 2px #13302340;
+}
+.park-caption {
+  display: grid;
+  grid-template-columns: 12.09% minmax(0, 1fr) 12.09%; /* 500 of 4136 metres */
+  text-align: center;
+  align-items: end;
+  gap: 6px;
+}
+.park-caption span {
+  border: solid currentColor;
+  border-width: 0 1px 2px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+.park-caption strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font:
+    650 13px Inter,
+    sans-serif;
+}
+.park-caption b::after {
+  content: '➤';
+  display: inline-block;
+  margin-left: 3px;
+  transform: rotate(-29deg);
+}
+.park-stops {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr));
+  align-content: start;
+  column-gap: 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.park-stops button {
+  min-height: 44px;
+  padding: 6px;
+  white-space: normal;
+  justify-content: start;
+  text-align: left;
+  border-bottom: 1px solid #164e421f;
+  font-size: 13px;
+  outline-offset: -2px;
+}
+.park-stops span {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+.park-stops small {
+  margin-left: auto;
+  color: #4b5b6a;
+  font-weight: 450;
+}
+.park-stops button.current {
+  color: var(--ink);
+  background: #faf0e6;
+}
+.park-stops .current span,
+.park-illustration button.current {
+  background: var(--rust);
+}

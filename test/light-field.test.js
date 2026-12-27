@@ -77,6 +77,7 @@ test('displays leaving the window remove their light even when the lamps stay pu
 test('mapped shopfronts, Union Square globes and elevated Central Park fixtures light their own ground', () => {
   const field = lightField()
   for (const { shops } of sources()) {
+    if (!shops.length) continue
     const signs = shops.map((s) => s.sign)
     const [x, z, angle] = signs[0]
     field.update({ x, z, y: 1 }, undefined, true, undefined, signs)

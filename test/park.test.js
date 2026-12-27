@@ -33,7 +33,8 @@ test('peak estimates land above ground, off water, buildings, roads and paths', 
   assert.ok(park.trees.length > 12000)
   for (const { x, y, z, height } of park.trees) {
     assert.ok([1, 2, 3, 4].includes(park.surface[parkIndex(x, z)]))
-    assert.ok(y >= 0 && y < 50 && height >= 4 && height <= 36)
+    assert.equal(y, park.ground(x, z))
+    assert.ok(y >= -1 && y < 50 && height >= 4 && height <= 36)
   }
   assert.throws(() => readPark(new Uint8Array(10)), /Invalid park/)
 })

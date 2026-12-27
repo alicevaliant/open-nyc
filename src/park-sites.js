@@ -1,3 +1,11 @@
+import { littleClearing } from './little.js'
+import { highwalkClearing } from './highwalk.js'
+import { armypClearing } from './armyp.js'
+import { coneyClearing } from './coney.js'
+import { nybgClearing } from './nybg.js'
+import { gantryClearing } from './gantry.js'
+import { richmondClearing } from './richmond.js'
+import { columbusClearing } from './columbus.js'
 import { inSnug } from './snug.js'
 import { prospectClearing } from './prospect.js'
 import { inFortGreene } from './fortgreene.js'
@@ -31,6 +39,15 @@ function grover(x, z) {
   return inside
 }
 export function replanted(x, z) {
+  if (Math.abs(x - 1857) < 500 && Math.abs(z + 6026) < 500 && columbusClearing(x, z)) return true
+  if (Math.abs(x + 566) < 500 && Math.abs(z + 3123) < 500 && littleClearing(x, z)) return true
+  if (Math.abs(x - 6303) < 500 && Math.abs(z + 14292) < 500 && highwalkClearing(x, z)) return true
+  if (Math.abs(x - 2869) < 500 && Math.abs(z - 4510) < 500 && armypClearing(x, z)) return true
+  if (Math.abs(x - 1646) < 500 && Math.abs(z - 15675) < 500 && coneyClearing(x, z)) return true
+  if (Math.abs(x - 10291) < 500 && Math.abs(z + 16713) < 500 && nybgClearing(x, z)) return true
+  if (Math.abs(x - 3809) < 500 && Math.abs(z + 3432) < 500 && gantryClearing(x, z)) return true
+  if (Math.abs(x + 11960) < 500 && Math.abs(z - 15886) < 500 && richmondClearing(x, z)) return true
+
   if (z > 2150) {
     if (z > 7500) return x < -8300 && inSnug(x, z)
     if (z > 5500) return x > 2900 && x < 3600 && prospectClearing(x, z)

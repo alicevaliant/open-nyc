@@ -1077,3 +1077,178 @@ dd {
   max-width: 68vw;
   text-align: center;
 }
+
+#open-city {
+  position: absolute;
+  left: 6px;
+  top: 7px;
+  height: 26px;
+  background: white;
+  padding: 0 8px;
+  border-radius: 7px;
+  font-size: 12px;
+  box-shadow: 0 1px 5px #0002;
+}
+#open-city:hover {
+  color: #bf4516;
+}
+#boroughs {
+  width: min(830px, 96vw);
+  padding: 20px;
+  color: var(--ink);
+  max-height: 95dvh;
+}
+#boroughs::backdrop {
+  background: #1c344862;
+}
+#boroughs form,
+.filters,
+.directory {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#boroughs form {
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+#boroughs h2 {
+  font-size: 24px;
+  letter-spacing: -0.8px;
+  margin: 0;
+}
+#boroughs form button {
+  font-size: 24px;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  background: #e9eef2;
+}
+.filters input,
+.filters select {
+  background: #fff;
+  border: 1px solid #ccd4da;
+  padding: 10px;
+  border-radius: 10px;
+  font: inherit;
+  color: inherit;
+  min-width: 0;
+}
+.filters input {
+  flex: 1;
+}
+.directory {
+  margin-top: 14px;
+  align-items: stretch;
+  height: min(460px, 60dvh);
+}
+.directory section {
+  width: 40%;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.directory figure {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: #dbebf0;
+  margin: 0;
+  border-radius: 13px;
+  overflow: hidden;
+}
+.directory output {
+  text-align: center;
+  padding: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 48px;
+}
+.directory svg {
+  display: block;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  fill-rule: evenodd;
+  padding: 12px 6px 0;
+  stroke: white;
+  stroke-width: 65;
+  stroke-linejoin: round;
+}
+.directory path {
+  cursor: pointer;
+}
+.directory path.dim {
+  fill: #9dabb355;
+  pointer-events: none;
+}
+.directory path.current {
+  fill: #1e3047;
+}
+.directory button {
+  display: block;
+  text-align: left;
+  white-space: normal;
+  padding: 8px 10px;
+  width: 100%;
+  border-left: 4px solid var(--area);
+  line-height: 1.25;
+  margin-bottom: 3px;
+}
+.directory button.current {
+  background: #e3edf3;
+}
+.directory small {
+  display: block;
+  color: #4b5b6a;
+  margin-top: 3px;
+  font-weight: 450;
+}
+#boroughs p {
+  margin: 12px 0 0;
+  color: #405569;
+  font-size: 12px;
+}
+@media (max-width: 600px) {
+  #boroughs {
+    padding: 12px;
+  }
+  .filters select {
+    max-width: 41%;
+  }
+  .directory {
+    flex-direction: column;
+    height: 64dvh;
+  }
+  .directory section {
+    height: 46%;
+    width: 100%;
+  }
+  .directory output {
+    padding: 4px;
+    min-height: 22px;
+  }
+  .directory svg {
+    padding-top: 4px;
+  }
+}
+
+#park-switch {
+  background: #e3f0e7;
+  color: #20614c;
+  border-radius: 20px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 650;
+  margin-bottom: 10px;
+}
+#park-switch:hover {
+  background: #cde6d6;
+}
+@media (min-width: 580px) {
+  #park-switch {
+    position: absolute;
+    top: 20px;
+    right: 74px;
+  }
+}
