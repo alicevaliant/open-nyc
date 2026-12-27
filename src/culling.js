@@ -33,7 +33,7 @@ export function districts(object, ranges) {
   let boxes, version
   // Three draws only the listed groups. A rejected cell costs no uploads,
   // and picking and the chase camera still see the complete geometry.
-  object.userData.cull = (frustum, eye) => {
+  object.userData.cull = (frustum) => {
     if (version !== g.attributes.position.version) {
       boxes = bounds(g, ranges)
       version = g.attributes.position.version
@@ -42,8 +42,7 @@ export function districts(object, ranges) {
     let start = 0
     for (let i = 0; i < boxes.length; i++) {
       const box = boxes[i]
-      // Fully enveloped geometry samples exactly the same cloud as the sky.
-      if (frustum.intersectsBox(box) && box.distanceToPoint(eye) <= 3350) continue
+      if (frustum.intersectsBox(box)) continue
       if (ranges[i] > start) g.addGroup(start, ranges[i] - start, 0)
       start = ranges[i + 1]
     }

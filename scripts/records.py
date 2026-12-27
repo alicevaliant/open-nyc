@@ -1,5 +1,6 @@
 """Refresh public/records/nyc.gz with Python 3.10+ (no dependencies)."""
 
+import argparse
 import csv
 import gzip
 import io
@@ -91,8 +92,29 @@ def records(region, lots):
         yield [int(bid), bbl, int(year or 0), height, floors, address, names.get(bid), *outline(geom)]
 
 
+def additional_footprints(data):
+    # Outside the detailed extract, fetch only footprints that can carry
+    # a facade record. Never transfer a material by lot or street address.
+    exterior = json.loads(gzip.decompress(TARGET.with_name('exteriors.gz').read_bytes()))
+    bins = sorted({row[0] for row in exterior} - {row[0] for row in data})
+    fields = 'bin,base_bbl,mappluto_bbl,construction_year,height_roof,name,the_geom'
+    for start in range(0, len(bins), 500):
+        where = 'bin in (' + ','.join(map(str, bins[start:start+500])) + ')'
+        for bid, base, pluto, year, feet, name, geom in rows('5zhs-2jue', fields, where):
+            height = round(float(feet or 0) * 3.048)
+            yield [int(bid), int(pluto or base or 0), int(year or 0), height,
+                   None, None, name or None, *outline(geom)]
+
+
 if __name__ == '__main__':
-    data = sorted([*records(MANHATTAN, "borough='MN'"), *records(BROOKLYN, LOT_BK)])
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--extend', action='store_true', help='Only add missing exterior footprints')
+    if parser.parse_args().extend:
+        data = json.loads(gzip.decompress(TARGET.read_bytes()))
+    else:
+        data = [*records(MANHATTAN, "borough='MN'"), *records(BROOKLYN, LOT_BK)]
+    data.extend(list(additional_footprints(data)))
+    data.sort(key=lambda row: row[0])
     TARGET.parent.mkdir(exist_ok=True)
     raw = json.dumps(data, separators=(',', ':')).encode()
     TARGET.write_bytes(gzip.compress(raw, mtime=0))

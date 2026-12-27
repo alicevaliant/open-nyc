@@ -305,7 +305,7 @@ export function atlas(view, select, fly) {
           describe(
             'Selected point',
             'No bundled footprints here',
-            'The local index covers Manhattan and part of Brooklyn. No outlines does not mean no buildings.',
+            'Footprint coverage is partial, especially beyond Manhattan and Downtown Brooklyn.',
           )
         button.textContent = 'Fly here in 3D'
         button.onclick = () => {

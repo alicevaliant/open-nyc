@@ -8,7 +8,9 @@ import { dolly, wheelDelta, wheelZoom } from './zoom.js'
 import { icon } from './icons.js'
 import { places, move, interpolate, constrain, rad } from './geo.js'
 import { localRoute, profile, frameAddress, orbit } from './address.js'
-import { localRecord } from './records.js'
+import { buildingRecord, localRecord } from './records.js'
+import { pickBuilding } from './pick.js'
+import { exteriors, exteriorFacts } from './exteriors.js'
 import { search } from './search.js'
 import { streetTrees } from './trees.js'
 import { survey, outline } from './block.js'
@@ -18,6 +20,7 @@ const $ = (selector) => document.querySelector(selector)
 const canvas = $('#city'),
   message = $('#message'),
   guide = $('#guide')
+const base = new URL('.', document.baseURI).href
 const initial = localRoute(location.hash),
   localOnly = !!initial
 if (localOnly) for (const link of document.querySelectorAll('a[href="./glide.html"]')) link.hidden = true
@@ -110,16 +113,21 @@ function turn(yaw, pitch, zoom = 1) {
   Object.assign(p, orbit(focus, yaw, pitch, distance * zoom))
   invalidate()
 }
-function facts(r) {
-  $('#address').textContent = r.address || 'Selected location'
-  $('#area').textContent = [r.name, r.neighbourhood, r.borough, r.postalcode].filter(Boolean).join(' · ')
-  $('#facts').textContent = [
+function buildingSummary(r) {
+  return [
     r.year && `Built ${r.year}`,
     r.floors && `${r.floors} floors`,
     r.height && `${Math.round(r.height)} m roof`,
   ]
     .filter(Boolean)
     .join(' · ')
+}
+function facts(r) {
+  const row = r.walls?.get(r.bin)
+  $('#architecture').textContent = row ? exteriorFacts(row).join('\n') : ''
+  $('#address').textContent = r.address || 'Selected location'
+  $('#area').textContent = [r.name, r.neighbourhood, r.borough, r.postalcode].filter(Boolean).join(' · ')
+  $('#facts').textContent = buildingSummary(r)
 }
 async function select(r) {
   wheel.stop()
@@ -134,13 +142,17 @@ async function select(r) {
   $('#highlight').checked = r.highlight
   $('#highlight').disabled = true
   $('#source').textContent = 'Looking up building…'
-  const details = localOnly
-    ? await localRecord(new URL('.', document.baseURI).href, r.lon, r.lat)
-    : await profile(r, AbortSignal.any([signal, AbortSignal.timeout(4500)]))
+  const [details, walls] = await Promise.all([
+    localOnly
+      ? localRecord(base, r.lon, r.lat)
+      : profile(r, AbortSignal.any([signal, AbortSignal.timeout(4500)])),
+    exteriors(base),
+  ])
   if (signal.aborted) return
   focus = {
     ...r,
     ...details,
+    walls,
     polys: details?.record ? outline(details.record) : r.ring ? [[r.ring]] : [],
   }
   if (r.ring) {
@@ -327,6 +339,40 @@ for (const item of document.querySelectorAll('[data-mode],[data-speed]')) {
   }
 }
 
+// Inspect only on a deliberate tap, never as part of a camera update. A new
+// pick or leaving the sidewalk supersedes a pending local record read.
+const building = $('#building')
+let pickId = 0,
+  tap
+function closeBuilding() {
+  pickId++
+  building.hidden = true
+}
+$('#close-building').onclick = closeBuilding
+async function inspectBuilding(x, y) {
+  closeBuilding()
+  const hit = pickBuilding(
+    view.camera,
+    { x: (2 * x) / innerWidth - 1, y: 1 - (2 * y) / innerHeight },
+    view.nearbyBuildings(),
+  )
+  if (!hit) return
+  if (cruising) cruise(false)
+  const id = pickId
+  building.querySelector('h2').textContent = 'Reading building…'
+  building.querySelector('.summary').textContent = ''
+  building.querySelector('.architecture').textContent = ''
+  building.hidden = false
+  const [r, walls] = await Promise.all([buildingRecord(base, hit.bin), exteriors(base)])
+  if (id !== pickId || !walking) return
+  const exterior = walls.get(hit.bin)
+  building.querySelector('h2').textContent =
+    r?.address || r?.name || (hit.bin ? `Building ${hit.bin}` : 'Unidentified building')
+  building.querySelector('.summary').textContent = r ? buildingSummary(r) : ''
+  building.querySelector('.architecture').textContent = exterior
+    ? exteriorFacts(exterior).join('\n')
+    : 'Illustrated façade · No matched exterior record'
+}
 const pointers = new Map()
 function zoom(x, y, scale) {
   dolly(p, view.camera, view.ground, (2 * x) / innerWidth - 1, 1 - (2 * y) / innerHeight, scale)
@@ -339,13 +385,23 @@ canvas.onpointerdown = (e) => {
   wheel.stop()
   canvas.setPointerCapture(e.pointerId)
   pointers.set(e.pointerId, e)
+  if (!building.hidden) closeBuilding()
+  tap = walking && pointers.size === 1 && e.button === 0 ? e : null
   travel = null
 }
-canvas.onlostpointercapture = (e) => pointers.delete(e.pointerId)
+canvas.onpointerup = (e) => {
+  if (walking && tap?.pointerId === e.pointerId && Math.hypot(tap.x - e.x, tap.y - e.y) < 6)
+    inspectBuilding(e.x, e.y)
+}
+canvas.onlostpointercapture = (e) => {
+  if (tap?.pointerId === e.pointerId) tap = null
+  pointers.delete(e.pointerId)
+}
 canvas.onpointermove = (e) => {
   if (dropTarget) return
   const prev = pointers.get(e.pointerId)
   if (!prev) return
+  if (tap && Math.hypot(tap.x - e.x, tap.y - e.y) >= 6) tap = null
   const pinch = pointers.size === 2 ? separation() : 0
   pointers.set(e.pointerId, e)
   if (pinch) {
@@ -425,6 +481,7 @@ function walkUI() {
   cruise(false)
 }
 function leaveWalk() {
+  closeBuilding()
   walkNotice = null
   clearTimeout(noticeTimer)
   if (!flight) return
@@ -455,7 +512,8 @@ function tryLanding(pending) {
     walking = true
     locked = false
     dropTarget = null
-    $('#hint').textContent = 'Drag to look  ·  WASD to walk  ·  Shift to run  ·  G to return'
+    $('#hint').textContent =
+      'Tap a building  ·  Drag to look  ·  WASD to walk  ·  Shift to run  ·  G to return'
     walkUI()
   } else if (!pending) {
     leaveWalk()
@@ -476,6 +534,7 @@ addEventListener('keydown', (e) => {
   if (guide.open || $('#atlas').open || e.metaKey || e.ctrlKey || e.altKey) return
   const k = e.key.toLowerCase()
   if (k === 'escape') {
+    if (!building.hidden) return closeBuilding()
     if (flight) leaveWalk()
     wheel.stop()
     closeMenus()
@@ -491,6 +550,7 @@ addEventListener('keydown', (e) => {
     return
   if (k === 'shift' || e.shiftKey) setBoost(true)
   if (motionKeys.includes(k)) {
+    if (!building.hidden) closeBuilding()
     if (dropTarget || (walking && (k === 'q' || k === 'e'))) return
     wheel.stop()
     if (!walking) unlock()
@@ -507,6 +567,8 @@ addEventListener('keydown', (e) => {
   } else if (k === ' ') {
     if (e.target.matches('button:focus-visible') && e.target !== $('#play')) return
     if (!e.repeat) play()
+  } else if (walking && k === 'i') {
+    if (!e.repeat) inspectBuilding(innerWidth / 2, innerHeight / 2)
   } else if (k === 'g') {
     if (!e.repeat) toggleWalk()
   } else if (k === 'b') $('#open-atlas').click()

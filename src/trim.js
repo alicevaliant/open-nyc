@@ -1,6 +1,7 @@
 // Decorative geometry projected in front of the wall; the tile still owns the building shell.
 const sidewalk = -0.68
 const palettes = {
+  lobby: [0xcac0ad, 0x796956],
   shop: [0xd3b697, 0x805443],
   loft: [0xbb9076, 0x916c52],
   glass: [0x697f82, 0x385657],
@@ -29,7 +30,16 @@ export function trim(m, wall, budget) {
     story = (height - sidewalk) / floors
   const seed = Math.abs(Math.imul(Math.round(x * 8), 214013) ^ Math.imul(Math.round(z * 8), 2531011))
   const [stone, base] = palettes[style]
-  const masonry = color == null || style === 'glass' ? stone : mix(stone, color, 0.62)
+  const finish = wall.finish || 0
+  const accent = (finish >> 3) & 3
+  const masonry =
+    finish >= 64
+      ? 0xe8ddc5
+      : finish >= 32
+        ? 0xa6785e
+        : color == null || style === 'glass'
+          ? stone
+          : mix(stone, color, 0.62)
   const shade = color == null || style === 'glass' ? base : mix(base, color, 0.28)
   const sun = -dz * 0.86 - dx * 0.51
   const light = 0.74 + 0.25 * Math.max(0, sun) + 0.09 * sun
@@ -238,6 +248,20 @@ export function trim(m, wall, budget) {
       row ? masonry : 0xb8996b,
     )
   }
+  if (accent === 2 && used + 30 <= budget) {
+    // Greek Revival: a broad entablature and a shallow projecting crown.
+    const cap = jamb + 0.19
+    box(entry - cap, entry + cap, head + 0.12, head + 0.28, 0.028, 0.223, masonry)
+    box(entry - cap - 0.07, entry + cap + 0.07, head + 0.28, head + 0.35, 0.027, 0.315, shade)
+  }
+  if (accent === 3) {
+    // Paired brackets below the Italianate cornice.
+    for (let j = 0; j < Math.min(bays, 6) && used + 20 <= budget; j++) {
+      const mid = (j + 0.5) * bay
+      for (const u of [mid - 0.17, mid + 0.17])
+        box(u - 0.054, u + 0.054, height - 0.66, height - 0.34, 0.022, 0.2, masonry)
+    }
+  }
   // Long prewar blocks have a series of shop windows under separate
   // shades. Leave breaks along the block instead of one continuous stripe.
   if (style === 'loft' && bays >= 5 && story >= 3.04) {
@@ -335,8 +359,16 @@ export function trim(m, wall, budget) {
   const limit = Math.min(bays, 13)
   for (let j = 1; j < limit && used + 10 <= budget; j++) {
     const u = Math.round((j * bays) / limit) * bay
-    const half = style === 'glass' ? 0.046 : 0.095
-    box(u - half, u + half, at(1, 0.04), height - (style === 'glass' ? 0.15 : 0.34), 0.019, 0.083, shade)
+    const half = style === 'glass' ? 0.046 : accent === 1 ? 0.15 : 0.095
+    box(
+      u - half,
+      u + half,
+      at(1, 0.04),
+      height - (style === 'glass' ? 0.15 : 0.34),
+      0.019,
+      accent === 1 ? 0.19 : 0.083,
+      accent === 1 ? masonry : shade,
+    )
   }
 
   // Sills line up with the shader's upper-floor window centers, not the street entrance.

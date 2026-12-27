@@ -115,6 +115,13 @@ export function stream(scene, material, onChange, localOnly = false) {
   }
   return {
     select,
+    nearbyBuildings() {
+      const objects = detail ? [detail] : []
+      for (const t of wanted) {
+        if (t.distance <= TILE * 0.71 + 130 && tiles.has(t.key)) objects.push(...tiles.get(t.key))
+      }
+      return objects
+    },
     tileAt(x, z) {
       const tx = ORIGIN[0] + Math.floor(x / TILE)
       const ty = ORIGIN[1] + Math.floor(z / TILE)
@@ -138,7 +145,7 @@ export function stream(scene, material, onChange, localOnly = false) {
       const frustum = frustumFor(camera)
       for (const objects of tiles.values())
         for (const o of objects) {
-          if (o.visible) o.userData.cull?.(frustum, camera.position)
+          if (o.visible) o.userData.cull?.(frustum)
         }
       return {
         pending: pending.size > 0,
@@ -155,7 +162,6 @@ export function stream(scene, material, onChange, localOnly = false) {
                 .map((t) => tiles.get(t.key)?.[0].userData.roads)
                 .filter((r) => r?.length)
             : [],
-        loaded: wanted.filter((t) => tiles.has(t.key)),
         outside: localOnly && !wanted.some((t) => t.distance < 1550),
         missing: wanted.filter((t) => t.distance < 3300 && !tiles.has(t.key)).length,
         failed: wanted.some((t) => failures.has(t.key) && t.distance < 4500),

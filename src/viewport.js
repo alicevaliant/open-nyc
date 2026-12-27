@@ -20,7 +20,7 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
   const scene = new THREE.Scene()
   const camera = new THREE.PerspectiveCamera(44, 1, options.near ?? 2, 10000)
   const imagery = aerial(invalidate, localOnly)
-  const { sky, material, uniforms, coverage } = paint(imagery)
+  const { sky, material, uniforms } = paint(imagery)
   const landmarks = mesh(harbor(new Batch()), material)
   scene.add(sky, landmarks)
   const fronts = streetFronts(scene, material, mesh)
@@ -82,7 +82,6 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     const status = map.updateView(p, (camera.fov * rad) / 2, camera.aspect, target, camera)
     street.update(p, status.streets)
     fronts(p, status.facades)
-    coverage.update(status.loaded)
     uniforms.dusk.value = Number(mode === 'sunset')
     uniforms.night.value = Number(mode === 'night')
     uniforms.time.value = now * 0.001
@@ -129,6 +128,7 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     landmarks,
     street,
     tileAt: map.tileAt,
+    nearbyBuildings: map.nearbyBuildings,
     select,
     highlight,
     setTrees,

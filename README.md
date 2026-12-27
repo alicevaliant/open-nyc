@@ -19,9 +19,11 @@ Landmark search includes local aliases like **FiDi**, **5th & 34th** and **ESB**
 
 ## Walk the block
 
-Try [Fifth Avenue at 34th Street](http://127.0.0.1:5180/#walk=fifth) or [Hudson Avenue in Vinegar Hill](http://127.0.0.1:5180/#walk=brooklyn). From flight or an address, choose **Walk** (G) to look for a clear sidewalk within 180 m. Drag or use the arrows to look around. WASD moves, Shift runs, and **Move** or Space walks forward until paused. **Back** or G restores the previous view. The street readout uses nearby named map lines, so it can miss an intersection or name a parallel road.
+Try [Fifth Avenue at 34th Street](http://127.0.0.1:5180/#walk=fifth) or compare [Hudson Avenue storefronts](http://127.0.0.1:5180/#walk=brooklyn) with [Pacific Street brownstones](http://127.0.0.1:5180/#walk=brownstones). From flight or an address, choose **Walk** (G) to look for a clear sidewalk within 180 m. Drag or use the arrows to look around. WASD moves, Shift runs, and **Move** or Space walks forward until paused. **Back** or G restores the previous view. The street readout uses nearby named map lines, so it can miss an intersection or name a parallel road.
 
-The city fits whole window bays between footprint corners and uses plausible floor counts from matching city records where available. Reversed edges shared by neighboring footprints get blank walls. Street direction, wall size and building age suggest where to put storefronts, stoops, awnings and fire escapes. These are illustrations, not a survey of materials, businesses or entrances. The separate 2014 survey meshes keep their own wall geometry. Collision uses the underlying map footprint, not every projection, step or pole.
+Tap a building on foot, or press **I** to inspect the center of the view. The card shows available city records for the building you hit, up to 130 m away. Try 52 Hudson Avenue: the Landmarks Preservation Commission (LPC) lists brick, brownstone and Greek Revival. **Esc** closes the card.
+
+The city fits whole window bays between footprint corners and uses plausible floor counts from matching city records where available. Reversed edges shared by neighboring footprints get blank walls. Street direction, wall size, age and recorded building type suggest where to put storefronts, stoops, awnings and fire escapes. These are illustrations, not a survey of businesses or entrances. The separate 2014 survey meshes keep their own wall geometry. Collision uses the underlying map footprint, not every projection, step or pole.
 
 ## Updraft
 
@@ -29,7 +31,7 @@ The city fits whole window bays between footprint corners and uses plausible flo
 
 [Start on Fifth Avenue](http://127.0.0.1:5180/glide.html#street) or select **Fifth Ave · street** in the game. W walks, A/D turn, and Shift runs. In the map, search for **Fifth Avenue & 34th Street**. Both 3D views add nearby street detail below 125 m. The roads follow OpenStreetMap centerlines and one-way tags. Lane markings, crosswalks, sidewalk widths, shop windows and street furniture are illustrative. Cars and signals are static, not live traffic.
 
-The game treats the top surface as solid, including water and bridges. You can land on car roofs. Trees and small street fixtures are not obstacles. The city mask uses loaded map tiles and the bundled detail footprint as proxies for coverage, not a completeness rating. Fog obscures missing scenery and distant areas outside that footprint. It clears near the camera on loaded tiles.
+The game treats the top surface as solid, including water and bridges. You can land on car roofs. Trees and small street fixtures are not obstacles. In both the game and viewer, low clouds fill gaps where no scenery was drawn. Loaded scenery stays clear regardless of distance or whether the tile was bundled or streamed.
 
 ## Explore a block
 
@@ -39,7 +41,7 @@ The atlas shows a north-up 256 m square around the selected address or landmark,
 
 ### How this compares with Open Cambridge
 
-[Open Cambridge](https://github.com/burhanazeem/open-cambridge) starts at the street: [walk between buildings](https://burhanazeem.github.io/open-cambridge/walk.html), [check the evidence for a block](https://burhanazeem.github.io/open-cambridge/grid/) and [compare Central Square across eras](https://burhanazeem.github.io/open-cambridge/journey/central/). Open NYC starts above the city. You can search across five boroughs, but the local atlas covers only Manhattan and part of Brooklyn, and only Central Park has a detailed terrain model. A matching building ID and roofline say nothing about the storefront, entrance or bus stop outside. Those still need street-level checks. There is no historical reconstruction.
+[Open Cambridge](https://github.com/burhanazeem/open-cambridge) starts at the street: [walk between buildings](https://burhanazeem.github.io/open-cambridge/walk.html), [check the evidence for a block](https://burhanazeem.github.io/open-cambridge/grid/) and [compare Central Square across eras](https://burhanazeem.github.io/open-cambridge/journey/central/). Open NYC starts above the city. You can search across five boroughs, but the local atlas is most complete in Manhattan and part of Brooklyn, and only Central Park has a detailed terrain model. A matching building ID and roofline say nothing about the storefront, entrance or bus stop outside. Those still need street-level checks. There is no historical reconstruction.
 
 ## Local-only links for Parkside
 
@@ -55,7 +57,8 @@ This route uses only local assets. It disables online address search, aerial ima
 
 ## What is measured
 
-- **Building shapes:** OpenStreetMap via [OpenFreeMap](https://openfreemap.org/). A local NYC footprint index adds roof heights to low-rise massing and helps identify buildings. It includes Manhattan and part of Brooklyn. Joins use sampled overlap and can miss adjoining structures or setbacks. City year and floor counts can be estimates or lot-level records. Roof height excludes spires.
+- **Building shapes:** OpenStreetMap via [OpenFreeMap](https://openfreemap.org/). A local NYC footprint index adds roof heights to low-rise massing and helps identify buildings. It includes Manhattan, part of Brooklyn and additional buildings with exterior records across all five boroughs. Joins use sampled overlap and can miss adjoining structures or setbacks. City year and floor counts can be estimates or lot-level records. Roof height excludes spires.
+- **Exteriors:** The [LPC landmark and historic district database](https://data.cityofnewyork.us/d/gpmc-yuvp) and [Department of Buildings (DOB) façade filings](https://data.cityofnewyork.us/d/xubg-57si) link to 49,754 footprints by building identification number (BIN) in this snapshot. Not every footprint matches a rendered building. LPC materials and styles guide the palette, joints and trim. The latest eligible dated DOB filing can provide broader categories. Multiple materials in a filing are not ranked. These records describe buildings, not individual walls. Paint colors, windows and exact material placement are inferred.
 - **Address detail:** where the building ID, footprint bounds, age and height agree, the viewer loads the city’s 2014 survey triangles for the address and matching neighbors in the same scene tile. The survey is not a current reconstruction. If no compatible mesh is available the map model stays in place.
 - **Textures:** NYC OTI’s 2024 aerial imagery is projected onto roofs and the ground. Capture dates, perspective and changes since the survey can cause misalignment. Vertical façades and windows are procedural, not photographs. Street trees around searched addresses use NYC Parks locations and trunk measurements; crown shapes are illustrative. Terrain is flat outside Central Park. The bridges, Statue of Liberty, ferries and One World Trade Center taper include hand-modeled details.
 
@@ -71,4 +74,4 @@ To rebuild, install the Node dependencies and use Python 3.11+ with `numpy`, `sc
 
 ## Checks and build
 
-`npm test` runs offline checks. `npm run build` produces `dist/`. The compressed map subset is from December 20, 2026. `python3 scripts/records.py` refreshes the local records from NYC Building Footprints, Address Points and PLUTO. The bundled snapshot uses December 2026 footprints, July 2026 address points and PLUTO 26v3. See [source and license notices](public/NOTICE.txt).
+`npm test` runs offline checks. `npm run build` produces `dist/`. The compressed map subset is from December 20, 2026. Run `python3 scripts/exteriors.py` to refresh LPC and DOB records, then `python3 scripts/records.py` to refresh the local records from NYC Building Footprints, Address Points and PLUTO. The bundled snapshot uses December 2026 footprints, July 2026 address points and PLUTO 26v3. See [source and license notices](public/NOTICE.txt).

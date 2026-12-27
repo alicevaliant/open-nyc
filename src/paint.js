@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { mist, coverageMask } from './fog.js'
+import { skyColor } from './fog.js'
 import { samplePhoto } from './aerial.js'
 
 export const air = `
@@ -19,11 +19,9 @@ float noise(vec2 p){
   f=f*f*(3.-2.*f);
   return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);
 }
-${mist}
 `
 
 export function paint(imagery) {
-  const coverage = coverageMask()
   const uniforms = {
     ...imagery.uniforms,
     dusk: { value: 0 },
@@ -32,7 +30,6 @@ export function paint(imagery) {
     highlight: { value: 0 },
     story: { value: 0 },
     parkMap: { value: null },
-    coverageMap: { value: coverage.map },
   }
   const skyMaterial = new THREE.ShaderMaterial({
     uniforms,
@@ -44,7 +41,7 @@ export function paint(imagery) {
       gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
       gl_Position.z=gl_Position.w;
     }`,
-    fragmentShader: air + `void main(){gl_FragColor=vec4(skyColor(normalize(world)),1.);}`,
+    fragmentShader: air + skyColor + `void main(){gl_FragColor=vec4(skyColor(normalize(world)),1.);}`,
   })
   const sky = new THREE.Mesh(new THREE.SphereGeometry(8000, 32, 16), skyMaterial)
   // Same opaque pass, but reject fragments already covered by city depth.
@@ -104,10 +101,6 @@ export function paint(imagery) {
         land=textureGrad(parkMap,info.xy,parkDx,parkDy);
         if(land.a<.14)discard;
       }
-      if(d>=fullFogDistance){
-        gl_FragColor=vec4(skyColor(normalize(view)),1.);
-        return;
-      }
       vec3 col=color;
       float light=info.y;
       vec4 photo=vec4(0.);
@@ -149,28 +142,44 @@ export function paint(imagery) {
         float glow=0.;
         if(info.z>.5 && info.z<2.5){
           bool glass=info.z>1.5;
+          // Interpolate the light inside the same two-unit band on a wall.
+          float finish=floor(light*.5);
+          light-=2.*finish;
+          float family=mod(finish,8.);
+          bool deco=mod(floor(finish/8.),4.)==1.;
           // Palette colors are constant per wall but perspective interpolation
           // can straddle an integer hash boundary (e.g. 204/255 * 145).
           float style=hash(floor(color.rg*192.+.001));
           float role=floor(facade.x+.5);
-          bool loft=role==4., row=role==5.;
+          bool loft=role==4., row=role==5., lobby=role==7.;
           float floorHeight=role>0. ? facade.y : (selected>.5 && story>0. ? story : (glass?3.95:3.28));
           vec2 spacing=vec2(role>0.?1.:(glass?2.1:2.45+style*.94),floorHeight);
           vec2 grid=vec2(info.x+facade.z,world.y+.68)/spacing;
-          col=mix(col,glass ? vec3(.29,.405,.51) : vec3(.58,.51,.45),.43);
-          if(!glass) col*=.85+.29*style;
-          if(row) col*=vec3(.86,.66,.55);
-          if(loft) col*=mix(vec3(.78,.54,.47),vec3(.97,.94,.9),style);
+          if(family==0.){
+            col=mix(col,glass ? vec3(.29,.405,.51) : vec3(.58,.51,.45),.43);
+            if(!glass) col*=.85+.29*style;
+            if(row) col*=vec3(.86,.66,.55);
+            if(loft) col*=mix(vec3(.78,.54,.47),vec3(.97,.94,.9),style);
+          }
           if(role==1.)col*=vec3(.76,.65,.59);
           vec2 cell=fract(grid);
           vec2 delta=abs(cell-.5);
           vec2 aa=max(vec2(.001),facadeWidth*.56/spacing);
           vec2 extent=glass?vec2(.45,.29+style*.15):vec2(.255,.29);
-          if(loft)extent.x=.33;
+          if(loft || family==3.)extent.x=.33;
+          if(deco)extent.x=.286;
           if(role==2. && !glass)extent.x=.18;
           vec2 mask=1.-smoothstep(extent-aa,extent+aa,delta);
           mask=mix(mask,extent*2.,smoothstep(.25,.75,aa));
           float panes=role==1. || grid.y<0. || (role==2. && grid.y<1.) ? 0. : mask.x*mask.y;
+          if(deco || family==3.){
+            // Pale vertical piers with darker fluted reveals between bays.
+            float rib=smoothstep(.33-aa.x,.39+aa.x,delta.x);
+            vec3 accent=finish>=64.?vec3(.92,.865,.745):color;
+            float flute=1.-smoothstep(.008,.024+aa.x,abs(delta.x-.409));
+            col=mix(col,accent*(1.12-.32*flute),rib*(1.-smoothstep(.16,.55,aa.x)));
+            if(deco)col*=1.-.32*(1.-rib)*step(.84,cell.y)*(1.-smoothstep(.09,.4,aa.y));
+          }
           float lit=hash(floor(grid)+floor(color.rg*145.+.001));
           float footprint=max(aa.x,aa.y);
           float unresolved=smoothstep(.12,.55,footprint);
@@ -197,12 +206,16 @@ export function paint(imagery) {
             if(role!=1. && (role!=2. || grid.y>=1.))
               col+=closeup*((jamb*.14+sash*.18)*panes+(.13*sill-.085*reveal)*step(delta.x,extent.x+.045));
             col*=1.-.28*smoothstep(.54,.83,cell.y)*panes*closeup;
-            vec2 brick=grid*vec2(11.,41.);
-            brick.x+=mod(floor(brick.y),2.)*.5;
-            if(d<60.){
-              vec2 seam=abs(fract(brick)-.5);
-              float mortar=smoothstep(.43,.49,max(seam.x,seam.y));
-              col+=(.088*(hash(floor(brick))-.5)+.057*mortar)*(1.-panes)*(1.-smoothstep(.002,.012,aa.y))*(1.-smoothstep(38.,60.,d));
+            if(d<90. && (family<=2. || family==5.)){
+              bool stone=family==2., boards=family==5.;
+              vec2 units=stone?vec2(3.,7.):(boards?vec2(0.,20.):vec2(11.,41.));
+              vec2 block=grid*units;
+              block.x+=mod(floor(block.y),2.)*.5;
+              vec2 seam=abs(fract(block)-.5);
+              float mortar=smoothstep(stone?.463:.43,.497,boards?seam.y:max(seam.x,seam.y));
+              float clear=1.-smoothstep(.11,.49,max(aa.x*units.x,aa.y*units.y));
+              float joint=stone?-.128:boards?-.17:.089;
+              col+=(.088*(hash(floor(block))-.5)+joint*mortar)*(1.-panes)*clear*(1.-smoothstep(60.,90.,d));
             }
           }
           col+=.06*band*(1.-unresolved);
@@ -236,7 +249,10 @@ export function paint(imagery) {
             vec3 frame=mix(vec3(.095,.093,.09),pane,stile*transom);
             frame+=.5*door*step(abs(abs(u)-.065),.012)*step(abs(h-1.1),.25);
             vec3 ground=mix(color*.62,frame,bay);
-            if(row){
+            if(lobby){
+              if(abs(u)>.38)ground=col;
+              else ground=mix(color*.68,frame,door*bay);
+            }else if(row){
               if(abs(u)>.32)ground=col;
               else {
                 vec3 wood=style>.55?vec3(.23,.073,.045):vec3(.06,.15,.135);
@@ -253,7 +269,7 @@ export function paint(imagery) {
             }
             float retreat=smoothstep(68.,110.,d);
             col=mix(ground,col,retreat);
-            if(!row || abs(u)<.32)glow=mix(bay*stile*transom*(.16+.24*lit+.26*warm+.27*lamp),glow,retreat);
+            if((!row && !lobby) || abs(u)<.32)glow=mix(bay*stile*transom*(.16+.24*lit+.26*warm+.27*lamp),glow,retreat);
           }
         }
         vec3 shaded=col*light+vec3(.065,.085,.145)*max(0.,1.-light);
@@ -267,8 +283,8 @@ export function paint(imagery) {
         col=palette(shaded,evening,dark)+glow*vec3(1.,.77,.47)*(night*.80+dusk*.24);
       }
       col=mix(col,vec3(1.,.39,.08),.19*selected*highlight);
-      gl_FragColor=vec4(mist(col,d),1.);
+      gl_FragColor=vec4(col,1.);
     }`,
   })
-  return { sky, material, uniforms, coverage }
+  return { sky, material, uniforms }
 }

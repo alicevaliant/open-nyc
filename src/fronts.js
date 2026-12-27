@@ -56,6 +56,7 @@ export function nearbyTrim(geometries, p) {
         bays,
         floors,
         style,
+        finish: Math.floor(info[a + 1] / 2),
         color,
         distance,
       })

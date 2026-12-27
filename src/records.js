@@ -46,7 +46,7 @@ async function index(base) {
       }
     }
   }
-  return cells
+  return { cells, rows }
 }
 
 function inside(row, x, y) {
@@ -131,8 +131,23 @@ async function getIndex(base) {
   return pending
 }
 
+// The snapshot is sorted by unique BIN. A wall tap needs no second index.
+export async function buildingRecord(base, bin) {
+  if (!validBin(bin)) return null
+  const { rows } = (await getIndex(base)) || {}
+  let lo = 0,
+    hi = rows?.length || 0
+  while (lo < hi) {
+    const i = (lo + hi) >>> 1
+    if (rows[i][0] === bin) return record(rows[i])
+    if (rows[i][0] < bin) lo = i + 1
+    else hi = i
+  }
+  return null
+}
+
 export async function localRecord(base, lon, lat) {
-  const cells = await getIndex(base)
+  const { cells } = (await getIndex(base)) || {}
   const p = project(lon, lat),
     x = (p.x * TILE) / meters,
     y = (p.z * TILE) / meters
@@ -142,8 +157,8 @@ export async function localRecord(base, lon, lat) {
 }
 
 export async function loadRecords(base, x, y) {
-  if (x < 4822 || x > 4828 || y < 6150 || y > 6162) return empty
-  const cells = await getIndex(base)
+  if (x < 4811 || x > 4838 || y < 6145 || y > 6176) return empty
+  const { cells } = (await getIndex(base)) || {}
   if (!cells) return empty
   return (feature, rings) => {
     if (!rings) {
@@ -159,7 +174,7 @@ export async function loadRecords(base, x, y) {
 // Read only the index buckets touching the atlas window. A large footprint can
 // cross many buckets; emit its exterior once, in the viewer's local metres.
 export async function blockRecords(base, x, z, radius = 128) {
-  const cells = await getIndex(base)
+  const { cells } = (await getIndex(base)) || {}
   if (!cells) return []
   const bucket = (m) => Math.floor((m * TILE) / meters / CELL)
   const unique = new Set()

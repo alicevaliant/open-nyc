@@ -1,7 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { pixelRatio, pixelBudget, frameLoop } from '../src/budget.js'
-import { coverageMask } from '../src/fog.js'
 
 test('large, high DPI and ultrawide backbuffers stay bounded', () => {
   for (const [w, h] of [
@@ -123,15 +122,3 @@ for (const fault of ['stalled', 'wait failed', 'no fence'])
     assert.deepEqual(drawn, [0])
     assert.equal(frames.length, 0)
   })
-test('fog distinguishes local, streamed and evicted tiles', () => {
-  const { map, update } = coverageMask()
-  const bytes = map.image.data
-  update([
-    { x: 4824, y: 6160, key: '4824,6160' },
-    { x: 4830, y: 6160, key: '4830,6160' },
-  ])
-  assert.ok(bytes.includes(255))
-  assert.ok(bytes.some((v) => v > 0 && v < 255))
-  update([])
-  assert.ok(bytes.every((v) => !v))
-})

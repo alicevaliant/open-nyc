@@ -33,6 +33,7 @@
       <h2 id="address"></h2>
       <div id="area"></div>
       <div id="facts"></div>
+      <div id="architecture" class="architecture"></div>
       <span id="source"></span>
       <div class="info-actions">
         <button id="center"><i data-icon="pin"></i>Recenter</button>
@@ -76,6 +77,14 @@
       </button>
     </div>
     <div id="street-name" hidden></div>
+    <section class="panel" id="building" aria-label="Building details" hidden>
+      <button id="close-building" aria-label="Close building details"><i data-icon="close"></i></button>
+      <div aria-live="polite">
+        <h2></h2>
+        <div class="summary"></div>
+        <div class="architecture"></div>
+      </div>
+    </section>
     <dialog class="panel" id="atlas" aria-labelledby="atlas-heading">
       <form method="dialog">
         <button aria-label="Close atlas"><i data-icon="close"></i></button>
@@ -173,6 +182,8 @@
       <dl>
         <dt>Walk / back to flight</dt>
         <dd>G</dd>
+        <dt>Inspect on foot</dt>
+        <dd>Tap building · I</dd>
         <dt>Look around</dt>
         <dd>Drag or arrow keys</dd>
         <dt>Move forward / back</dt>
@@ -194,8 +205,9 @@
       </dl>
       <p>
         NYC’s 2024 aerial imagery covers streets and roofs. Building massing comes from OpenStreetMap and
-        city records. At searched addresses, compatible 2014 survey meshes add roof details. Walls,
-        windows, tree crowns and lighting are modeled, not measured. City records can be approximate.
+        city records. At searched addresses, compatible 2014 survey meshes add roof details. Where
+        available, exterior records come from NYC Landmarks (LPC) and the Department of Buildings (DOB).
+        Colors, windows, entrances and ornament are illustrations.
       </p>
       <p>
         Address searches go to NYC GeoSearch. Coordinate links use only the bundled map and records, with

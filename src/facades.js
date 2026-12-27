@@ -53,15 +53,15 @@ export function frontage(roads) {
 // The same fitted bay coordinates drive both the wall shader and the local
 // trim mesh. Store the role and pitch in the unused fraction of the kind
 // channel. Binary fractions survive the +10 selection marker in Float32.
-export const roles = ['plain', 'blank', 'side', 'shop', 'loft', 'row', 'glass']
-export function wallPlan(length, height, kind, width, floors, year) {
+export const roles = ['plain', 'blank', 'side', 'shop', 'loft', 'row', 'glass', 'lobby']
+export function wallPlan(length, height, kind, width, floors, year, front) {
   const total = height + 0.68
   const reported = total / Math.round(floors)
   const n =
     reported >= 2.65 && reported <= 5.5
       ? Math.round(floors)
       : Math.max(1, Math.round(total / (kind === 2 ? 3.95 : 3.28)))
-  const role =
+  let role =
     length < 1.9
       ? 1
       : !width || length < 4 || n < 2
@@ -73,6 +73,7 @@ export function wallPlan(length, height, kind, width, floors, year) {
             : (year && year < 1940) || (n <= 8 && length >= 10)
               ? 4
               : 3
+  if (role >= 3 && front && kind !== 2) role = roles.indexOf(front)
   const bays = Math.max(1, Math.round(length / (kind === 2 ? 2.15 : role === 5 ? 2.45 : 2.85)))
   const pitch = clamp(Math.round((256 * total) / n), 512, 2047)
   const left = role === 5 ? 0 : -bays * 0.5

@@ -7,7 +7,7 @@ const spacing = 4,
   strip = 128,
   close = 120,
   middle = 620,
-  fog = 3332 // mist is opaque at 3330 m; allow for coordinate rounding.
+  maxRelief = 3332 // beyond this use the base park surface
 
 function topology(cols, rows) {
   const w = cols - 1,
@@ -124,8 +124,8 @@ export function terrainDistanceSquared(sector, eye, headroom = 0) {
 
 export function terrainRange(sector, eye) {
   const d2 = planarDistanceSquared(sector, eye)
-  // Only the fog cull uses altitude: directly below an overhead camera the
+  // Only the relief cutoff uses altitude: directly below an overhead camera the
   // terrain is still exact, including water and the surveyed ground sampler.
-  if (terrainDistanceSquared(sector, eye) > fog * fog) return null
+  if (terrainDistanceSquared(sector, eye) > maxRelief * maxRelief) return null
   return sector.ranges[d2 < close * close ? 0 : d2 < middle * middle ? 1 : 2]
 }

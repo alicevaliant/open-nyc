@@ -66,7 +66,7 @@ test('every LOD exactly tiles the strip and retains the full shared edge', () =>
   }
 })
 
-test('terrain keeps 4 m indices for ground-level detail and skips only fully fogged strips', () => {
+test('terrain keeps 4 m indices for ground-level detail and falls back to base land cover in the distance', () => {
   const p = { ...parkPoint(300, 500), y: 19 }
   const eye = terrainEye(p)
   assert.equal(terrainRange(sectors[0], eye), sectors[0].ranges[0])

@@ -1035,3 +1035,52 @@ dd {
     font-size: 13px;
   }
 }
+
+#building {
+  position: fixed;
+  z-index: 2;
+  top: calc(var(--pad) + 115px);
+  left: var(--pad);
+  width: min(290px, 100vw - 2 * var(--pad));
+  padding: 15px 17px;
+  border-radius: 16px;
+}
+#building h2 {
+  font-size: 17px;
+  letter-spacing: -0.5px;
+  margin: 0 21px 0 0;
+}
+#building .summary:not(:empty) {
+  margin-top: 5px;
+  font-size: 12px;
+  color: #546273;
+}
+#close-building {
+  position: absolute;
+  right: 4px;
+  top: 5px;
+  width: 34px;
+  height: 34px;
+}
+#close-building svg {
+  width: 16px;
+  height: 16px;
+}
+.architecture:not(:empty) {
+  padding-top: 8px;
+  margin-top: 9px;
+  border-top: 1px solid #18233120;
+  font-size: 12px;
+  line-height: 1.52;
+  color: #44556b;
+  white-space: pre-line;
+}
+.architecture::first-line {
+  font-weight: 620;
+  color: #273c51;
+}
+#building,
+#info {
+  max-height: min(50dvh, 100dvh - 160px);
+  overflow: auto;
+}

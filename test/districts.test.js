@@ -69,7 +69,7 @@ test('draw groups merge and recover after a height edit or survey replacement, n
   obj.userData.cull({ intersectsBox: () => true }, new Vector3())
   assert.deepEqual(
     geo.groups.map((g) => g.count),
-    [6],
+    [9], // Even the farthest visible buildings are clear, not hidden by fog.
   )
   obj.userData.cull({ intersectsBox: () => true }, new Vector3(2000, 0, 0))
   assert.deepEqual(

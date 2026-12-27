@@ -3,6 +3,7 @@ import Pbf from 'pbf'
 import { tradeCenter } from './landmarks.js'
 import earcut from 'earcut'
 import { TILE, ORIGIN } from './geo.js'
+import { wallFinish } from './exteriors.js'
 import { frontage, wallPlan } from './facades.js'
 import { addRoad } from './road-network.js'
 import { greenery, surface } from './greens.js'
@@ -98,7 +99,7 @@ export function buildTile(data, tx, ty, match = () => null) {
   return buildLayers(decode(data), tx, ty, match)
 }
 
-export function buildLayers(layers, tx, ty, match) {
+export function buildLayers(layers, tx, ty, match, walls) {
   const main = new Batch(),
     near = new Batch(),
     mid = new Batch()
@@ -127,6 +128,7 @@ export function buildLayers(layers, tx, ty, match) {
     const {
       cover,
       record,
+      exterior,
       base = null,
       groups = classifyRings(feature.loadGeometry()),
       bin = 0,
@@ -172,7 +174,7 @@ export function buildLayers(layers, tx, ty, match) {
           if (base < 0 && (kind === 1 || kind === 2)) {
             const width =
               ring === rings[0] && len >= 4 ? roadWidth((x + X) / 2, (z + Z) / 2, dx / len, dz / len) : 0
-            const plan = wallPlan(len, y, kind, width, record?.floors, record?.year)
+            const plan = wallPlan(len, y, kind, width, record?.floors, record?.year, exterior?.front)
             left = plan.left
             right = left + plan.bays
             code = plan.code
@@ -189,11 +191,13 @@ export function buildLayers(layers, tx, ty, match) {
               } else edges.set(`${u}:${v}`, { detail: m.detail, first: m.detail.length + 2 })
             }
           }
+          // Light stays in [0,2), so a constant finish survives interpolation.
+          const offset = 2 * (exterior?.finish || 0)
           m.quad(
-            m.vertex(x, base, z, color, dark, code, left),
-            m.vertex(X, base, Z, color, dark, code, right),
-            m.vertex(X, y, Z, color, light, code, right),
-            m.vertex(x, y, z, color, light, code, left),
+            m.vertex(x, base, z, color, offset + dark, code, left),
+            m.vertex(X, base, Z, color, offset + dark, code, right),
+            m.vertex(X, y, Z, color, offset + light, code, right),
+            m.vertex(x, y, z, color, offset + light, code, left),
           )
         }
       }
@@ -316,12 +320,22 @@ export function buildLayers(layers, tx, ty, match) {
       const tint = /^#[0-9a-f]{6}$/i.test(colour)
         ? Number.parseInt(colour.slice(1), 16)
         : choose(modern ? glass : masonry)
-      polygon(f, h < 16 ? near : h < 45 ? mid : main, h, tint, modern ? 2 : 1, {
-        base,
-        groups: [rings],
-        record,
-        bin: record?.bin,
-      })
+      const row = walls?.get(record?.bin)
+      const exterior = row && wallFinish(row)
+      polygon(
+        f,
+        h < 16 ? near : h < 45 ? mid : main,
+        h,
+        exterior?.color ?? tint,
+        exterior?.kind ?? (modern ? 2 : 1),
+        {
+          exterior,
+          base,
+          groups: [rings],
+          record,
+          bin: record?.bin,
+        },
+      )
     }
   }
   return [

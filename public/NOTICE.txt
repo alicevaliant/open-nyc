@@ -14,6 +14,14 @@ https://data.cityofnewyork.us/d/hn5i-inap
 https://www.nyc.gov/home/terms-of-use.page
 NYC Planning GeoSearch (Property Address Directory, Pelias): https://geosearch.planninglabs.nyc/
 
+City of New York: building exterior attributes, matched by BIN (December 2026).
+- Landmarks Preservation Commission, Individual Landmark and Historic District
+  Building Database: https://data.cityofnewyork.us/d/gpmc-yuvp
+- DOB NOW: Safety – Facades Compliance Filings: https://data.cityofnewyork.us/d/xubg-57si
+  Material/type fields from the latest eligible dated filing, not a safety assessment.
+Empire State Building limestone facing: https://www.esbnyc.com/about/architecture-design
+Colors and architectural details are interpretations, not city-provided images.
+
 Central Park relief, canopy and surface map (central-park.gz):
 - USGS public LiDAR, NY_NewYorkCity EPT, sampled through depth 7. Ground
   smoothed, water levelled, elevations eased to the city plane at the edge.

@@ -62,6 +62,11 @@ export const places = [
     walk: 'brooklyn',
     streetView: { yaw: -102 * rad, pitch: -13 * rad },
   },
+  {
+    ...place('Pacific Street · Boerum Hill', 'Brooklyn', -73.98645616, 40.68670888, 27, 35, 54, 12),
+    walk: 'brownstones',
+    streetView: { yaw: 46 * rad, pitch: -14 * rad },
+  },
   place('Bryant Park', 'Manhattan', -73.9836, 40.7536, 29, 242, 240),
   place('Flushing Meadows Corona Park', 'Queens', -73.8448, 40.7464, 23, 280, 740),
   place('Van Cortlandt Park', 'The Bronx', -73.8937, 40.8975, 44, 290, 750),
@@ -108,7 +113,7 @@ export function visible(p, vertical, aspect) {
     p.pitch + vertical >= Math.PI / 2
       ? Math.PI
       : Math.atan2(side, Math.cos(p.pitch) - Math.sin(p.pitch) * Math.tan(vertical)) + 0.1
-  // Once even the top corners face down, the visible ground ends well before the fog.
+  // Once even the top corners face down, limit requests to the visible ground.
   const range =
     p.pitch > vertical ? ((p.y + 5) * Math.hypot(1, side)) / Math.sin(p.pitch - vertical) : Infinity
   const limit = Math.min(5530, range) + TILE * 0.71

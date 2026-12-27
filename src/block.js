@@ -1,3 +1,4 @@
+import { wallFinish } from './exteriors.js'
 import { project } from './geo.js'
 import { cityRows } from './address.js'
 import { Batch } from './tiles.js'
@@ -28,10 +29,14 @@ export function contains(polys, x, z) {
 export function surveyBatch(entries, selection, ground) {
   const m = new Batch()
   for (const [bin, { model, row }] of entries) {
+    const first = m.indices.length
+    const exterior = selection.walls?.get(bin)
+    const finish = exterior && wallFinish(exterior)
     const a = model.positions,
       modern = Number(row.construction_year) > 1960 && model.height > 32
     const base = ground?.(a[0], a[2]) || 0
-    const tint = modern ? 0x879dac : 0xcdb79e
+    const tint = finish?.color ?? (modern ? 0x879dac : 0xcdb79e)
+    const kind = finish?.kind ?? (modern ? 2 : 1)
     const active = bin === selection.bin ? 10 : 0
     for (let i = 0; i < a.length; i += 9) {
       const dx = a[i + 3] - a[i],
@@ -55,13 +60,14 @@ export function surveyBatch(entries, selection, ground) {
             a[j + 1] + base,
             a[j + 2],
             roof ? 0xc8c1b8 : tint,
-            roof ? 1 : light,
-            active + (roof ? 5 : modern ? 2 : 1),
+            roof ? 1 : light + 2 * (finish?.finish || 0),
+            active + (roof ? 5 : kind),
             u,
           ),
         )
       }
     }
+    if (m.indices.length > first) m.buildings.push(a[0], a[2], first, m.indices.length, bin)
   }
   return m.pack()
 }
