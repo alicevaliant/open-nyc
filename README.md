@@ -1,0 +1,68 @@
+# Open NYC
+
+Search an address in any of the five boroughs and orbit a 3D model of the block. Try **350 5th Avenue, Manhattan** for a tower or **462 1st Street, Brooklyn** for a row house. The viewer is inspired by [Open Cambridge](https://github.com/burhanazeem/open-cambridge).
+
+## Run locally
+
+Use Node.js 22.12+ and a browser with WebGL 2. No map key is needed. The map opens directly in 3D.
+
+**Rendering:** The viewer and game share a renderer. They limit rendering to about 30 fps, 900,000 pixels, ten city tiles and a single render pass, and use a nonblocking WebGL fence before submitting another frame. They stop on context loss, failed synchronization, or a fence still pending after two seconds. This cannot interrupt a draw already executing on the device. These limits do not guarantee driver stability.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open http://127.0.0.1:5180/. Pick the correct borough and ZIP from the results. Drag to orbit the building and scroll or pinch to zoom. **Fly** or WASD leaves orbit. Press **R** or **Recenter** to return. In free flight, drag to steer, use E/Q to climb or descend, and press Space to cruise or pause. Flight starts at 2×. Hold Shift to triple the selected speed and release it to slow back down. The camera can pass through buildings.
+
+Landmark search includes local aliases like **FiDi**, **5th & 34th** and **ESB**. Use the arrow keys and Enter to pick a result. The normal viewer sends unmatched address queries to NYC Planning GeoSearch. It requests nearby building and tree records from NYC Open Data, city imagery and survey geometry from ArcGIS, and vector map tiles from OpenFreeMap beyond the bundled area. These services can infer the area being viewed.
+
+## Updraft
+
+[Updraft](http://127.0.0.1:5180/glide.html) is a separate entry point. It uses the city renderer, but the map never loads the game. Start on a Midtown roof or on Fifth Avenue. Press Space to jump, hold to glide, release to dive. Steer with A/D or drag, move or brake with W/S and hold Shift for speed. Jump again against a wall to kick away. R restarts. On touchscreens, hold Jump and steer with the arrow buttons or drag. There are no missions or time limits.
+
+[Start on Fifth Avenue](http://127.0.0.1:5180/glide.html#street) or select **Fifth Ave · street** in the game. W walks, A/D turn, and Shift runs. In the map, search for **Fifth Avenue & 34th Street**. Both 3D views add nearby street detail below 125 m. The roads follow OpenStreetMap centerlines and one-way tags. Lane markings, crosswalks, sidewalk widths, shop windows and street furniture are illustrative. Cars and signals are static, not live traffic.
+
+The game treats the top surface as solid, including water and bridges. You can land on car roofs. Trees and small street fixtures are not obstacles. The city mask uses loaded map tiles and the bundled detail footprint as proxies for coverage, not a completeness rating. Fog obscures missing scenery and distant areas outside that footprint. It clears near the camera on loaded tiles.
+
+## Explore a block
+
+[Fly to Central Park](http://127.0.0.1:5180/#place=central-park). Choose **Bow Bridge** to get down to the lake, or search **Bethesda Fountain**, **Great Lawn** or **Sheep Meadow**. Open **Block atlas** (B) and uncheck **Show park canopy in 3D** to trace the paths beneath the trees. Green dots in the atlas are estimated canopy peaks. Pick one to see its height.
+
+The atlas shows a north-up 256 m square around the selected address or landmark, or toward the center of the flight view. The arrows step one square. Try **350 5th Avenue** in Manhattan, then pick a neighboring footprint and choose **Inspect building**. The atlas uses the bundled city index, not a live parcel search. Its simplified exteriors omit courtyards. Gray buildings lack a year; blank space can mean missing coverage.
+
+### How this compares with Open Cambridge
+
+[Open Cambridge](https://github.com/burhanazeem/open-cambridge) starts at the street: [walk between buildings](https://burhanazeem.github.io/open-cambridge/walk.html), [check the evidence for a block](https://burhanazeem.github.io/open-cambridge/grid/) and [compare Central Square across eras](https://burhanazeem.github.io/open-cambridge/journey/central/). Open NYC starts above the city. You can search across five boroughs, but the local atlas covers only Manhattan and part of Brooklyn, and only Central Park has a detailed terrain model. A matching building ID and roofline say nothing about the storefront, entrance or bus stop outside. Those still need street-level checks. There is no historical reconstruction.
+
+## Local-only links for Parkside
+
+```text
+http://127.0.0.1:5180/#lat=40.748441&lon=-73.985656&highlight=1
+```
+
+Pass WGS84 latitude and longitude as named decimal degrees, west negative. Send no building ID, unit, listing, note or photo. Parkside keeps the association. The viewer processes the fragment on first load and `hashchange`. Update the URL of the same tab to select a different building. No separate JavaScript API is required.
+
+`highlight=1` (default) adds a pin and tints matched building parts. `highlight=0` disables both. The camera chooses its own height and bearing. A coordinate outside a footprint may show just the location rather than a building record.
+
+This route uses only local assets. It disables online address search, aerial imagery and live data, including on subsequent flights. Coverage is centered on Manhattan and Downtown Brooklyn; missing tiles stay unavailable. Invalid coordinates and out-of-coverage links show an error instead of falling back to a network request. The URL fragment stays out of HTTP requests but is visible in browser history. Open the root URL without a fragment for the normal viewer.
+
+## What is measured
+
+- **Building shapes:** OpenStreetMap via [OpenFreeMap](https://openfreemap.org/). A local NYC footprint index adds roof heights to low-rise massing and helps identify buildings. It includes Manhattan and part of Brooklyn. Joins use sampled overlap and can miss adjoining structures or setbacks. City year and floor counts can be estimates or lot-level records. Roof height excludes spires.
+- **Address detail:** where the building ID, footprint bounds, age and height agree, the viewer loads the city’s 2014 survey triangles for the address and matching neighbors in the same scene tile. The survey is not a current reconstruction. If no compatible mesh is available the map model stays in place.
+- **Textures:** NYC OTI’s 2024 aerial imagery is projected onto roofs and the ground. Capture dates, perspective and changes since the survey can cause misalignment. Vertical façades and windows are procedural, not photographs. Street trees around searched addresses use NYC Parks locations and trunk measurements; crown shapes are illustrative. Terrain is flat outside Central Park. The bridges, Statue of Liberty, ferries and One World Trade Center taper include hand-modeled details.
+
+### Central Park data
+
+The park combines the NYC Parks boundary, OpenStreetMap land cover and [USGS laser returns](https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NY_NewYorkCity/ept.json). Heights on a 4 m grid follow smoothed ground returns, with leveled lakes and a transition to the flat streets. These are relative heights, not elevations above sea level. The model shades the aerial texture with a summer palette. It does not depict a single survey date.
+
+Beyond Central Park, the viewer uses mapped land cover, paths and playing fields. Tree clumps are estimated from the mapped vegetation, not surveyed tree positions. Try The Battery or Prospect Park.
+
+The 12,459 Central Park crown estimates are local peaks above the ground, not individual trees. Adjacent crowns can merge and a large tree can contribute several peaks. The model excludes mapped water, paths, roads and buildings at the peak location. The 455 benches and 121 lights are mapped point features, not a complete inventory. Facing, dimensions, foliage and the two hand-built landmarks are interpretations.
+
+To rebuild, install the Node dependencies and use Python 3.11+ with `numpy`, `scipy`, `pillow`, `requests` and `laspy[lazrs]`. Run `python3 scripts/park.py /tmp/nyc-park-cache` from the repository root. The script caches survey returns and reads the bundled map tiles through `scripts/park-map.js`. Use `python3 scripts/foliage.py` for the leaf texture and `python3 scripts/park-fixtures.py` to refresh mapped furniture from Overpass. The data sources can change on refresh.
+
+## Checks and build
+
+`npm test` runs offline checks. `npm run build` produces `dist/`. The compressed map subset is from December 20, 2026. `python3 scripts/records.py` refreshes the local records from NYC Building Footprints, Address Points and PLUTO. The bundled snapshot uses December 2026 footprints, July 2026 address points and PLUTO 26v3. See [source and license notices](public/NOTICE.txt).

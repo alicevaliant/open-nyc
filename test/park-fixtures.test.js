@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { Batch } from '../src/tiles.js'
+import { project } from '../src/geo.js'
+import { parkFixtures } from '../src/park-fixtures.js'
+import fixtures from '../src/park-fixtures.json' with { type: 'json' }
+
+test('park fixtures append a bounded detail mesh at mapped locations', () => {
+  const m = new Batch()
+  m.vertex(0, 0, 0, 0)
+  const samples = new Set()
+  parkFixtures(m, (x, z) => {
+    samples.add(`${x},${z}`)
+    return 10 + Math.sin(x / 30)
+  })
+  for (const [lon, lat] of [...fixtures.benches, ...fixtures.lamps]) {
+    assert.ok(lon > -73.982 && lon < -73.949 && lat > 40.764 && lat < 40.801)
+    const { x, z } = project(lon, lat)
+    assert.ok(samples.has(`${x},${z}`))
+  }
+  const { position, index, detail } = m.pack()
+  assert.ok(index.length > 0 && index.length <= 70000 * 3)
+  assert.ok(index.every((i) => i > 0 && i * 3 < position.length))
+  assert.ok(position.every(Number.isFinite))
+  assert.ok(detail.every((v, i) => i % 3 !== 2 || v === 0))
+  for (let i = 3; i < position.length; i += 3) {
+    const h = position[i + 1] - 10 - Math.sin(position[i] / 30)
+    assert.ok(h > -0.25 && h < 7)
+  }
+})

@@ -1,0 +1,199 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { search } from '../src/search.js'
+
+function widget(t, localOnly = false) {
+  let active
+  class Element {
+    constructor(tag, parent) {
+      this.tag = tag
+      this.parent = parent
+      this.children = []
+      this.attributes = new Map()
+    }
+    get firstElementChild() {
+      return this.children[0]
+    }
+    get previousElementSibling() {
+      return this.parent.children[this.parent.children.indexOf(this) - 1]
+    }
+    get nextElementSibling() {
+      return this.parent.children[this.parent.children.indexOf(this) + 1]
+    }
+    setAttribute(name, value) {
+      this.attributes.set(name, value)
+    }
+    contains(node) {
+      return node === this || this.children.includes(node)
+    }
+    matches(tag) {
+      return this.tag === tag
+    }
+    append(...nodes) {
+      for (const node of nodes) {
+        if (typeof node !== 'string') node.parent = this
+        this.children.push(node)
+      }
+    }
+    insertBefore(node, other) {
+      node.parent = this
+      this.children.splice(this.children.indexOf(other), 0, node)
+    }
+    remove() {
+      this.parent.children.splice(this.parent.children.indexOf(this), 1)
+    }
+    key(key) {
+      const event = {
+        key,
+        target: this,
+        preventDefault() {
+          this.defaultPrevented = true
+        },
+        stopPropagation() {
+          this.stopped = true
+        },
+      }
+      ;(this.onkeydown || this.parent?.onkeydown)?.(event)
+      return event
+    }
+    focus() {
+      if (active === this) return
+      const previous = active
+      active = this
+      previous?.blur(this)
+      this.onfocus?.()
+    }
+    blur(relatedTarget = null) {
+      if (active === this) active = null
+      ;(this.onfocusout || this.parent?.onfocusout)?.({ relatedTarget })
+    }
+  }
+  t.mock.method(globalThis, 'fetch', async () => {
+    throw Error('Unexpected network request')
+  })
+  globalThis.document = { createElement: (tag) => new Element(tag) }
+  t.after(() => delete globalThis.document)
+  const input = new Element('input'),
+    popup = new Element('section'),
+    list = new Element('div', popup)
+  input.value = ''
+  popup.hidden = true
+  const visits = [],
+    addresses = []
+  const close = search({
+    input,
+    popup,
+    list,
+    localOnly,
+    onOpen() {},
+    visit: (item) => visits.push(item.name),
+    select: (address) => addresses.push(address.address),
+  })
+  t.after(close)
+  return {
+    input,
+    popup,
+    list,
+    visits,
+    addresses,
+    close,
+    active: () => active,
+    type(value) {
+      input.focus()
+      input.value = value
+      input.oninput({})
+    },
+    titles: () => list.children.filter((el) => el.tag === 'button').map((el) => el.children[0]),
+  }
+}
+
+test('local aliases and word order resolve immediately without sending a geocode', (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] })
+  const s = widget(t)
+  for (const [query, name] of [
+    ['1 W.T.C.', 'One World Trade Center'],
+    ['D.U.M.B.O.', 'DUMBO'],
+    ['Saint George, SI', 'St. George'],
+    ['Fort Greene, BKLYN', 'Fort Greene Park'],
+    ['34th St. at 5 Ave', 'Fifth Avenue & 34th Street'],
+    ['Times Sq.', 'Times Square'],
+    ['Central Park, Manhattan', 'Central Park'],
+    ['Bethseda Fountain, Central Park', 'Bethesda Fountain'],
+    ['Governors’ Island', 'Governors Island'],
+  ]) {
+    s.type(query)
+    assert.equal(s.titles()[0], name, query)
+    t.mock.timers.tick(350)
+    s.input.key('Enter')
+    assert.equal(s.visits.at(-1), name, query)
+    assert.equal(s.popup.hidden, true)
+  }
+  assert.equal(fetch.mock.callCount(), 0)
+})
+
+test('local-only address attempts stay offline; ambiguous results are not auto-selected', (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] })
+  const s = widget(t, true)
+  s.type('350 5th Ave, Manhattan')
+  s.input.key('Enter')
+  assert.deepEqual(s.titles(), [])
+  t.mock.timers.tick(9000)
+  assert.equal(fetch.mock.callCount(), 0)
+  s.type('Queens')
+  assert.ok(s.titles().length > 1)
+  const first = s.list.firstElementChild
+  first.focus()
+  first.key('ArrowUp')
+  assert.equal(s.active(), s.input)
+  assert.equal(s.list.firstElementChild, first, 'returning to the field preserves rendered results')
+  s.input.key('ArrowUp')
+  assert.equal(s.active(), s.list.children.at(-2))
+  assert.equal(s.active().key('Escape').stopped, true)
+  assert.equal(s.active(), s.input)
+  assert.equal(s.input.value, 'Queens')
+  assert.equal(s.popup.hidden, true)
+  s.input.key('Enter')
+  assert.equal(s.active(), s.list.firstElementChild)
+  assert.deepEqual(s.visits, [])
+})
+
+test('address submit keeps raw spelling and stale geocoder responses cannot replace local results', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] })
+  const s = widget(t)
+  const pending = []
+  fetch.mock.mockImplementation(
+    (url, { signal }) => new Promise((resolve) => pending.push({ url, signal, resolve })),
+  )
+  const response = {
+    ok: true,
+    json: () => ({
+      features: [
+        {
+          geometry: { coordinates: [-73.98566, 40.74844] },
+          properties: { name: '350 5 AVENUE', borough: 'Manhattan' },
+        },
+      ],
+    }),
+  }
+  s.type('350 5th Ave., Manhattan')
+  t.mock.timers.tick(349)
+  assert.equal(pending.length, 0)
+  t.mock.timers.tick(1)
+  assert.equal(pending.length, 1)
+  s.type('ESB')
+  assert.equal(pending[0].signal.aborted, true)
+  pending[0].resolve(response)
+  await new Promise(setImmediate)
+  assert.deepEqual(s.titles(), ['Empire State Building'])
+  s.type('350 5th Ave., Manhattan')
+  s.input.key('Enter')
+  t.mock.timers.tick(1)
+  assert.equal(pending.length, 2)
+  const url = new URL(pending[1].url)
+  assert.equal(url.pathname, '/v2/search')
+  assert.equal(url.searchParams.get('text'), '350 5th Ave., Manhattan')
+  pending[1].resolve(response)
+  await new Promise(setImmediate)
+  assert.deepEqual(s.addresses, ['350 5th Avenue'])
+  assert.equal(s.popup.hidden, true)
+})

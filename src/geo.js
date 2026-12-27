@@ -1,0 +1,122 @@
+// Local x east, z south, y up. A fixed NYC latitude keeps model units in meters.
+export const TILE = (40075016.686 * Math.cos((40.72 * Math.PI) / 180)) / 16384
+export const ORIGIN = [4824, 6160]
+export const rad = Math.PI / 180
+export const clamp = (x, min, max) => Math.max(min, Math.min(max, x))
+export const angle = (a) => Math.atan2(Math.sin(a), Math.cos(a))
+
+export function project(lon, lat) {
+  return {
+    x: (((lon + 180) / 360) * 16384 - ORIGIN[0]) * TILE,
+    z: ((1 - Math.asinh(Math.tan(lat * rad)) / Math.PI) * 8192 - ORIGIN[1]) * TILE,
+  }
+}
+
+export function geographic(x, z) {
+  const lon = ((x / TILE + ORIGIN[0]) * 360) / 16384 - 180
+  const lat = Math.atan(Math.sinh(Math.PI * (1 - (z / TILE + ORIGIN[1]) / 8192))) / rad
+  return { lon, lat }
+}
+
+// Longitude, latitude, bearing, altitude, horizontal approach distance, marker height.
+function place(name, borough, lon, lat, bearing, alt, distance, height = 10) {
+  const { x, z } = project(lon, lat)
+  const yaw = bearing * rad
+  const pitch = Math.atan2(alt - height * 0.38, distance)
+  const view = { x: x - Math.sin(yaw) * distance, z: z + Math.cos(yaw) * distance, y: alt, yaw, pitch }
+  if (!height) view.pitch = 0.351
+  return { name, borough, x, z, height, view }
+}
+function parkStop(name, lon, lat, bearing, alt, distance, height) {
+  const p = place(name, 'Manhattan', lon, lat, bearing, alt, distance, height)
+  p.view.pitch = Math.atan2(alt - height, distance)
+  p.slug = name.toLowerCase().replaceAll(' ', '-')
+  return p
+}
+
+export const places = [
+  place('Lower Manhattan', 'Manhattan', -74.0106, 40.7055, 21, 700, 1610, 0),
+  place('One World Trade Center', 'Manhattan', -74.013187, 40.713, 78, 410, 1200, 542),
+  place('Brooklyn Bridge', 'Brooklyn', -73.99636, 40.70569, -62, 215, 915, 46),
+  place('Empire State Building', 'Manhattan', -73.98566, 40.74844, 30, 410, 1070, 444),
+  parkStop('Central Park', -73.97145, 40.7765, 29, 435, 795, 18),
+  place('Statue of Liberty', 'Manhattan', -74.04453, 40.68925, -32, 101, 300, 93),
+  place('DUMBO', 'Brooklyn', -73.9903, 40.7035, 150, 240, 900, 45),
+  place('Long Island City', 'Queens', -73.9417, 40.748, 82, 330, 1250, 210),
+  place('Yankee Stadium', 'The Bronx', -73.9263, 40.82964, 45, 235, 710, 50),
+  place('St. George', 'Staten Island', -74.074, 40.6433, 211, 220, 940, 24),
+  place('The Battery', 'Manhattan', -74.0169, 40.703, 55, 190, 750),
+  place('Governors Island', 'Manhattan', -74.0169, 40.6895, -8, 300, 960),
+  place('Chrysler Building', 'Manhattan', -73.97537, 40.75162, -52, 330, 960, 319),
+  place('Hudson Yards', 'Manhattan', -74.0018, 40.754, 97, 410, 1350, 387),
+  place('Times Square', 'Manhattan', -73.9855, 40.758, 29, 330, 1040, 110),
+  place('Williamsburg', 'Brooklyn', -73.9624, 40.7174, 127, 260, 1140, 60),
+  place('Prospect Park', 'Brooklyn', -73.969, 40.66, 14, 360, 1210),
+  place('Fort Greene Park', 'Brooklyn', -73.9746, 40.6914, 28, 158, 375),
+  place('Fifth Avenue & 34th Street', 'Manhattan', -73.9845462, 40.7484516, 26, 15, 33, 4),
+  place('Bryant Park', 'Manhattan', -73.9836, 40.7536, 29, 242, 240),
+  place('Flushing Meadows Corona Park', 'Queens', -73.8448, 40.7464, 23, 280, 740),
+  place('Van Cortlandt Park', 'The Bronx', -73.8937, 40.8975, 44, 290, 750),
+  place('Clove Lakes Park', 'Staten Island', -74.1139, 40.6202, 12, 230, 620),
+  place('Citi Field', 'Queens', -73.8458, 40.7571, 120, 230, 780, 44),
+  place('Coney Island', 'Brooklyn', -73.979, 40.573, 5, 210, 870, 34),
+  parkStop('Bow Bridge', -73.9717707, 40.7757602, -59, 25, 62, 16),
+  parkStop('Bethesda Fountain', -73.970832, 40.774315, 17, 26, 33, 17),
+  parkStop('Sheep Meadow', -73.9745, 40.7716, 206, 64, 220, 21),
+  parkStop('Great Lawn', -73.9666, 40.7812, 27, 213, 405, 30),
+]
+
+const nw = project(-74.27, 40.93),
+  se = project(-73.69, 40.49)
+export function constrain(p) {
+  p.x = clamp(p.x, nw.x, se.x)
+  p.z = clamp(p.z, nw.z, se.z)
+  p.y = clamp(p.y, 15, 1550)
+  p.pitch = clamp(p.pitch, -12 * rad, 88 * rad)
+  p.yaw = angle(p.yaw)
+  return p
+}
+
+export function move(p, forward, sideways) {
+  p.x += Math.sin(p.yaw) * forward + Math.cos(p.yaw) * sideways
+  p.z += -Math.cos(p.yaw) * forward + Math.sin(p.yaw) * sideways
+  return constrain(p)
+}
+
+export function interpolate(a, b, t) {
+  const u = t * t * (3 - 2 * t)
+  const p = {}
+  for (const k of ['x', 'y', 'z', 'pitch']) p[k] = a[k] + (b[k] - a[k]) * u
+  p.yaw = a.yaw + angle(b.yaw - a.yaw) * u
+  p.y += Math.min(Math.hypot(a.x - b.x, a.z - b.z) * 0.2, 680) * Math.sin(Math.PI * u)
+  return constrain(p)
+}
+
+// Closest tiles first; allow a half-diagonal at the edge of the view cone.
+export function visible(p, vertical, aspect) {
+  const list = []
+  const side = Math.tan(vertical) * aspect
+  const halfFov =
+    p.pitch + vertical >= Math.PI / 2
+      ? Math.PI
+      : Math.atan2(side, Math.cos(p.pitch) - Math.sin(p.pitch) * Math.tan(vertical)) + 0.1
+  // Once even the top corners face down, the visible ground ends well before the fog.
+  const range =
+    p.pitch > vertical ? ((p.y + 5) * Math.hypot(1, side)) / Math.sin(p.pitch - vertical) : Infinity
+  const limit = Math.min(5530, range) + TILE * 0.71
+  const cx = Math.floor(p.x / TILE),
+    cz = Math.floor(p.z / TILE)
+  for (let i = cx - 4; i <= cx + 4; i++)
+    for (let j = cz - 4; j <= cz + 4; j++) {
+      const dx = (i + 0.5) * TILE - p.x,
+        dz = (j + 0.5) * TILE - p.z
+      const distance = Math.hypot(dx, dz)
+      const delta = Math.abs(angle(Math.atan2(dx, -dz) - p.yaw))
+      const extra = Math.asin(Math.min(1, (TILE * 0.71) / distance))
+      if (distance > limit || (distance > TILE * 0.71 && delta > halfFov + extra)) continue
+      const x = i + ORIGIN[0],
+        y = j + ORIGIN[1]
+      list.push({ key: `${x},${y}`, x, y, distance, priority: distance * (1 + 0.24 * delta) })
+    }
+  return list.sort((a, b) => a.priority - b.priority)
+}

@@ -1,0 +1,544 @@
+import './style.css'
+import { frameLoop } from './budget.js'
+import { atlas } from './atlas.js'
+import { Vector3 } from 'three'
+import { viewport } from './viewport.js'
+import { dolly, wheelDelta, wheelZoom } from './zoom.js'
+import { icon } from './icons.js'
+import { places, move, interpolate, constrain, rad } from './geo.js'
+import { localRoute, profile, frameAddress, orbit } from './address.js'
+import { localRecord } from './records.js'
+import { search } from './search.js'
+import { streetTrees } from './trees.js'
+import { survey, outline } from './block.js'
+import { minimap } from './map.js'
+
+const $ = (selector) => document.querySelector(selector)
+const canvas = $('#city'),
+  message = $('#message'),
+  guide = $('#guide')
+const initial = localRoute(location.hash),
+  localOnly = !!initial
+if (localOnly) for (const link of document.querySelectorAll('a[href="./glide.html"]')) link.hidden = true
+function linkedPlace() {
+  return places.find((l) => l.slug && location.hash === `#place=${l.slug}`)
+}
+let selected = linkedPlace() || places[0]
+const p = initial && !initial.error ? frameAddress(initial) : { ...selected.view },
+  keys = new Set()
+let travel = null,
+  cruising = false,
+  speed = Number($('[data-speed][aria-pressed="true"]').dataset.speed),
+  boosted = false,
+  mode = 'day'
+let requested = false,
+  last = 0,
+  failed = false
+const schedule = frameLoop(canvas, frame, () => view.gl)
+function invalidate() {
+  requested = true
+  schedule()
+}
+let view
+try {
+  view = viewport(canvas, invalidate, localOnly)
+} catch (error) {
+  message.textContent = 'This view needs WebGL 2. Try a browser with hardware acceleration enabled.'
+  throw error
+}
+let focus = null,
+  locked = false,
+  request,
+  routeError = initial?.error
+const drawMap = minimap(
+  p,
+  (x, z) => {
+    unlock()
+    jump({ ...p, x, z })
+  },
+  invalidate,
+  localOnly,
+)
+const hint = $('#hint').innerHTML
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+const wheel = wheelZoom()
+let wheelX, wheelY, wheelTime
+function unlock() {
+  if (locked) $('#hint').innerHTML = hint
+  locked = false
+  $('#up').ariaLabel = 'Ascend'
+  $('#down').ariaLabel = 'Descend'
+  $('#up').title = 'Ascend (E)'
+  $('#down').title = 'Descend (Q)'
+}
+function clearSelection() {
+  request?.abort()
+  unlock()
+  focus = null
+  routeError = null
+  $('#info').hidden = true
+  $('#pin').hidden = true
+  view.select(null)
+  view.setTrees(null)
+  invalidate()
+}
+function recenter() {
+  if (!focus) return
+  $('#up').ariaLabel = $('#up').title = 'Zoom in'
+  $('#down').ariaLabel = $('#down').title = 'Zoom out'
+  locked = true
+  $('#hint').textContent = 'Drag to orbit  ·  Scroll or pinch to zoom  ·  WASD to fly'
+  jump(frameAddress(focus))
+}
+function turn(yaw, pitch, zoom = 1) {
+  travel = null
+  const distance = Math.hypot(p.x - focus.x, p.z - focus.z) / Math.max(0.02, Math.cos(p.pitch))
+  Object.assign(p, orbit(focus, yaw, pitch, distance * zoom))
+  invalidate()
+}
+function facts(r) {
+  $('#address').textContent = r.address || 'Selected location'
+  $('#area').textContent = [r.name, r.neighbourhood, r.borough, r.postalcode].filter(Boolean).join(' · ')
+  $('#facts').textContent = [
+    r.year && `Built ${r.year}`,
+    r.floors && `${r.floors} floors`,
+    r.height && `${Math.round(r.height)} m roof`,
+  ]
+    .filter(Boolean)
+    .join(' · ')
+}
+async function select(r) {
+  wheel.stop()
+  clearSelection()
+  closeMenus()
+  cruise(false)
+  travel = null
+  request = new AbortController()
+  const { signal } = request
+  $('#info').hidden = false
+  facts(r)
+  $('#highlight').checked = r.highlight
+  $('#highlight').disabled = true
+  $('#source').textContent = 'Looking up building…'
+  const details = localOnly
+    ? await localRecord(new URL('.', document.baseURI).href, r.lon, r.lat)
+    : await profile(r, AbortSignal.any([signal, AbortSignal.timeout(4500)]))
+  if (signal.aborted) return
+  focus = {
+    ...r,
+    ...details,
+    polys: details?.record ? outline(details.record) : r.ring ? [[r.ring]] : [],
+  }
+  if (r.ring) {
+    for (const k of ['floors', 'height', 'year', 'name']) focus[k] ??= r[k]
+    focus.address = r.address
+  }
+  focus.base = view.ground(r.x, r.z)
+  facts(focus)
+  $('#highlight').disabled = false
+  view.select(focus)
+  recenter()
+  $('#source').textContent = localOnly
+    ? 'Local model'
+    : focus.record
+      ? 'NYC footprint'
+      : r.ring
+        ? 'Local footprint'
+        : 'Map model'
+  if (localOnly) return
+  streetTrees(focus, AbortSignal.any([signal, AbortSignal.timeout(8000)]), view.ground)
+    .then((trees) => {
+      if (!signal.aborted) view.setTrees(trees)
+    })
+    .catch(() => {}) // Parks coverage is optional
+  const models = await survey(focus, AbortSignal.any([signal, AbortSignal.timeout(12000)])).catch(
+    () => null,
+  )
+  if (signal.aborted || !models) return
+  view.select(focus, models)
+  if (models.has(focus.bin)) {
+    focus.tip = models.get(focus.bin).model.height
+    $('#source').textContent = '2014 survey mesh'
+  }
+}
+$('#highlight').onchange = (e) => {
+  if (!focus) return
+  focus.highlight = e.target.checked
+  view.highlight(focus.highlight)
+}
+$('#center').onclick = recenter
+$('#dismiss').onclick = clearSelection
+$('#oti').textContent = localOnly ? 'Local model · NYC OTI' : 'NYC OTI · 2024 textures'
+addEventListener('hashchange', () => {
+  const next = localRoute(location.hash)
+  if (localOnly !== !!next) {
+    location.reload()
+    return
+  }
+  if (!next) {
+    visit(linkedPlace() || places[0])
+    return
+  }
+  if (next.error) {
+    clearSelection()
+    routeError = next.error
+    return
+  }
+  select(next)
+})
+
+function flightSpeed() {
+  return speed * (boosted ? 3 : 1)
+}
+function setBoost(on) {
+  boosted = on
+  $('#speed span').textContent = `${flightSpeed()}×`
+  $('#speed').classList.toggle('boosted', boosted)
+}
+function releaseControls() {
+  wheel.stop()
+  keys.clear()
+  setBoost(false)
+}
+function cruise(on) {
+  cruising = on
+  icon($('#play i'), on ? 'pause' : 'play')
+  $('#play span').textContent = on ? 'Pause' : 'Fly'
+  invalidate()
+}
+function jump(to) {
+  wheel.stop()
+  cruise(false)
+  const distance = Math.hypot(to.x - p.x, to.z - p.z)
+  const duration = reducedMotion.matches ? 0 : Math.min(3600, 750 + distance * 0.26)
+  travel = { from: { ...p }, to, start: performance.now(), duration }
+}
+function visit(place) {
+  closeMenus()
+  selected = place
+  clearSelection()
+  jump(place.view)
+}
+function play() {
+  wheel.stop()
+  travel = null
+  unlock()
+  cruise(!cruising)
+}
+$('#play').onclick = play
+$('#home').onclick = () => visit(places[0])
+$('#reset').onclick = () => (focus ? recenter() : visit(selected))
+$('#north').onclick = () => (locked ? turn(0, p.pitch) : jump({ ...p, yaw: 0 }))
+function rise(amount) {
+  wheel.stop()
+  if (locked) {
+    turn(p.yaw, p.pitch, amount > 0 ? 0.8 : 1.25)
+    return
+  }
+  travel = null
+  p.y += amount
+  constrain(p)
+  invalidate()
+}
+$('#up').onclick = () => rise(50)
+$('#down').onclick = () => rise(-50)
+$('#labels').onclick = (e) => {
+  const hidden = ($('#markers').hidden = !$('#markers').hidden)
+  e.currentTarget.setAttribute('aria-pressed', String(!hidden))
+  invalidate()
+}
+$('#help').onclick = () => {
+  releaseControls()
+  cruise(false)
+  guide.showModal()
+}
+
+const closeSearch = search({
+  input: $('#query'),
+  popup: $('#places'),
+  list: $('#destinations'),
+  localOnly,
+  onOpen() {
+    releaseControls()
+    cruise(false)
+  },
+  visit,
+  select,
+})
+function closeMenus() {
+  closeSearch()
+  for (const el of document.querySelectorAll('[data-menu]')) {
+    $('#' + el.dataset.menu).hidden = true
+    el.setAttribute('aria-expanded', 'false')
+  }
+}
+closeMenus()
+for (const el of document.querySelectorAll('[data-menu]')) {
+  el.onclick = () => {
+    const menu = $('#' + el.dataset.menu),
+      open = menu.hidden
+    closeMenus()
+    if (open) {
+      el.setAttribute('aria-expanded', 'true')
+      menu.hidden = false
+    }
+  }
+}
+document.addEventListener('pointerdown', (e) => {
+  if (!e.target.closest('.menu,[data-menu],#searchbox')) closeMenus()
+})
+for (const item of document.querySelectorAll('[data-mode],[data-speed]')) {
+  item.onclick = () => {
+    for (const other of item.parentElement.children)
+      other.setAttribute('aria-pressed', String(other === item))
+    if (item.dataset.mode) {
+      mode = item.dataset.mode
+      icon($('#light i'), mode)
+      $('#light span').textContent = item.textContent
+    } else {
+      speed = Number(item.dataset.speed)
+      setBoost(boosted)
+    }
+    closeMenus()
+    invalidate()
+  }
+}
+
+const pointers = new Map()
+function zoom(x, y, scale) {
+  dolly(p, view.camera, view.ground, (2 * x) / innerWidth - 1, 1 - (2 * y) / innerHeight, scale)
+}
+function separation() {
+  const [a, b] = pointers.values()
+  return Math.max(8, Math.hypot(a.x - b.x, a.y - b.y))
+}
+canvas.onpointerdown = (e) => {
+  wheel.stop()
+  canvas.setPointerCapture(e.pointerId)
+  pointers.set(e.pointerId, e)
+  travel = null
+}
+canvas.onlostpointercapture = (e) => pointers.delete(e.pointerId)
+canvas.onpointermove = (e) => {
+  const prev = pointers.get(e.pointerId)
+  if (!prev) return
+  const pinch = pointers.size === 2 ? separation() : 0
+  pointers.set(e.pointerId, e)
+  if (pinch) {
+    const scale = pinch / separation()
+    if (locked) return turn(p.yaw, p.pitch, scale)
+    const [a, b] = pointers.values()
+    zoom((a.x + b.x) / 2, (a.y + b.y) / 2, scale)
+  } else if (locked) {
+    const scale = 2.8 / innerHeight
+    return turn(p.yaw - (e.x - prev.x) * scale, p.pitch - (e.y - prev.y) * scale)
+  } else {
+    const sensitivity = (view.camera.fov * rad) / innerHeight
+    p.yaw -= (e.x - prev.x) * sensitivity
+    p.pitch -= (e.y - prev.y) * sensitivity
+    constrain(p)
+  }
+  invalidate()
+}
+canvas.addEventListener(
+  'wheel',
+  (e) => {
+    e.preventDefault()
+    const delta = wheelDelta(e)
+    if (!delta) return
+    if (locked) {
+      turn(p.yaw, p.pitch, Math.exp(delta))
+      return
+    }
+    travel = null
+    wheelX = e.clientX
+    wheelY = e.clientY
+    if (!wheel.active) wheelTime = performance.now()
+    wheel.add(delta)
+    invalidate()
+  },
+  { passive: false },
+)
+const showAtlas = atlas(view, select, ({ x, z }) => {
+  clearSelection()
+  jump(constrain({ x, z: z + 145, y: 230, yaw: 0, pitch: Math.atan2(230 - view.ground(x, z), 145) }))
+})
+$('#open-atlas').onclick = () => {
+  releaseControls()
+  cruise(false)
+  closeMenus()
+  const point = travel?.to || p
+  const atStop = Math.hypot(point.x - selected.view.x, point.z - selected.view.z) < 1
+  let range = Math.min(1500, point.y / Math.max(0.01, Math.tan(point.pitch)))
+  const aim = () => ({
+    x: point.x + Math.sin(point.yaw) * range,
+    z: point.z - Math.cos(point.yaw) * range,
+  })
+  for (let i = 0; i < 3; i++) {
+    const { x, z } = aim()
+    range = Math.min(
+      1500,
+      Math.max(0, point.y - view.ground(x, z)) / Math.max(0.01, Math.tan(point.pitch)),
+    )
+  }
+  showAtlas(locked && focus ? focus : atStop ? selected : aim())
+}
+const motionKeys = ['w', 'a', 's', 'd', 'q', 'e', 'arrowleft', 'arrowright', 'arrowup', 'arrowdown']
+addEventListener('keydown', (e) => {
+  if (guide.open || $('#atlas').open || e.metaKey || e.ctrlKey || e.altKey) return
+  const k = e.key.toLowerCase()
+  if (k === 'escape') {
+    wheel.stop()
+    closeMenus()
+    cruise(false)
+    travel = null
+    return
+  }
+  if (
+    e.defaultPrevented ||
+    e.target.matches('input[type=search]') ||
+    (k === ' ' && e.target.matches('input'))
+  )
+    return
+  if (k === 'shift' || e.shiftKey) setBoost(true)
+  if (motionKeys.includes(k)) {
+    wheel.stop()
+    unlock()
+    travel = null
+    if (!keys.has(k)) {
+      keys.add(k)
+      // A tap can begin and end before the next animation frame.
+      if (!requested) {
+        advance(0.035)
+        last = performance.now()
+      }
+    }
+    invalidate()
+  } else if (k === ' ') {
+    if (e.target.matches('button:focus-visible') && e.target !== $('#play')) return
+    if (!e.repeat) play()
+  } else if (k === 'b') $('#open-atlas').click()
+  else if (k === 'r') $('#reset').click()
+  else if (k === '+' || k === '=') rise(50)
+  else if (k === '-') rise(-50)
+  else if (k === '?') $('#help').click()
+  else return
+  e.preventDefault()
+})
+addEventListener('keyup', (e) => {
+  keys.delete(e.key.toLowerCase())
+  if (e.key === 'Shift') setBoost(e.shiftKey)
+})
+addEventListener('blur', releaseControls)
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    releaseControls()
+    cruise(false)
+  }
+})
+
+const markers = places
+  .filter((l) => l.height)
+  .map((l) => {
+    const btn = document.createElement('button')
+    btn.className = 'marker'
+    btn.textContent = l.name
+    btn.onclick = () => visit(l)
+    btn.hidden = true
+    $('#markers').append(btn)
+    const pos = new Vector3(l.x, l.height, l.z)
+    if (l.name === 'Brooklyn Bridge') pos.set(470, 83, 744)
+    return { btn, l, pos }
+  })
+function showLabels() {
+  const pin = $('#pin')
+  pin.hidden = true
+  if (focus?.highlight) {
+    const v = new Vector3(
+      focus.x,
+      (focus.tip || focus.height || 10) + (focus.base || 0),
+      focus.z,
+    ).project(view.camera)
+    pin.hidden = Math.abs(v.z) > 1 || Math.abs(v.x) > 1 || Math.abs(v.y) > 1
+    pin.style.left = `${(v.x + 1) * 50}%`
+    pin.style.top = `${(1 - v.y) * 50}%`
+  }
+  if ($('#markers').hidden) return
+  const shown = []
+  for (const { btn, l, pos } of markers) {
+    btn.hidden = true
+    if (
+      (l.slug && l === selected) ||
+      locked ||
+      shown.length >= 4 ||
+      pos.distanceTo(view.camera.position) > 3650
+    )
+      continue
+    const ndc = pos.clone().project(view.camera)
+    const x = ((1 + ndc.x) * innerWidth) / 2,
+      y = ((1 - ndc.y) * innerHeight) / 2
+    const width = 10 + l.name.length * (innerWidth <= 745 ? 3.1 : 3.45)
+    if (Math.abs(ndc.z) > 1 || x < 10 || x > innerWidth - 10 || y < 100 || y > innerHeight - 96) continue
+    const short = y < 145
+    if (y < 121 && (x < 400 + width || x > innerWidth - 250 - width)) continue
+    const shift = Math.min(innerWidth - width - 4, Math.max(width + 4, x)) - x
+    btn.style.setProperty('--shift', shift + 'px')
+    btn.classList.toggle('short', short)
+    if (y > innerHeight - 188 && (x < 190 + width || x > innerWidth - 84 - width)) continue
+    if (shown.some((a) => Math.abs(x - a.x) < width + a.width && Math.abs(y - a.y) < 76)) continue
+    shown.push({ x, y, width })
+    btn.style.left = x + shift + 'px'
+    btn.style.top = y + 'px'
+    btn.hidden = false
+  }
+}
+const axis = (a, b) => Number(keys.has(a)) - Number(keys.has(b))
+function advance(dt) {
+  p.yaw += axis('arrowright', 'arrowleft') * dt * 1.15
+  p.pitch += axis('arrowdown', 'arrowup') * dt * 0.78
+  const step = dt * flightSpeed()
+  p.y += axis('e', 'q') * step * 125
+  const amount = step * (55 + p.y * 0.14)
+  move(p, amount * (axis('w', 's') + (cruising ? 0.64 : 0)), amount * axis('d', 'a'))
+}
+function frame(t) {
+  requested = false
+  const dt = Math.min(0.12, (t - last) / 1000)
+  last = t
+  if (travel) {
+    const progress = travel.duration ? Math.max(0, Math.min(1, (t - travel.start) / travel.duration)) : 1
+    Object.assign(p, interpolate(travel.from, travel.to, progress))
+    if (progress === 1) travel = null
+  } else if (keys.size || cruising) {
+    advance(Math.max(0, dt))
+  }
+  if (wheel.active) {
+    const elapsed = reducedMotion.matches ? Infinity : Math.max(0.004, (t - wheelTime) / 1000)
+    wheelTime = t
+    zoom(wheelX, wheelY, wheel.step(elapsed))
+  }
+  const moving = cruising || keys.size > 0 || wheel.active
+  const status = view.draw(p, t, travel?.to, mode, moving)
+  failed = status.failed || status.photos.failed
+  message.hidden = !routeError && !status.outside && !failed && (!status.missing || !!travel || moving)
+  message.classList.toggle('warning', !!failed)
+  message.textContent =
+    routeError ||
+    (status.outside
+      ? 'Outside local map coverage'
+      : status.photos.failed && !status.failed
+        ? 'Some city textures unavailable'
+        : failed
+          ? 'Some map tiles are unavailable. Retrying…'
+          : 'Loading New York…')
+  $('#height span').textContent = Math.round(p.y) + ' m'
+  $('#north b').style.transform = `rotate(${-p.yaw}rad)`
+  drawMap()
+  showLabels()
+  if (travel || moving) invalidate()
+}
+setInterval(() => {
+  if (failed) invalidate()
+}, 5000)
+if (initial && !initial.error) select(initial)
+invalidate()

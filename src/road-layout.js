@@ -1,0 +1,203 @@
+import { blocks } from './road-network.js'
+import { Batch } from './tiles.js'
+
+// The centerlines and one-way tags are mapped; lane counts, curb widths,
+// parked vehicles and signal locations are illustrations, not DOT records.
+export const maxProps = 160
+const pavingLimit = 36000 - 6
+const detailLimit = pavingLimit - maxProps * 12 // leave two ground quads per retained prop
+const curbSetback = 0.25
+const parkingWidth = 2.35
+const asphalt = -0.86,
+  pavement = -0.68,
+  stripe = -0.834
+const paint = 0xfff6dc,
+  yellow = 0xffbe32
+export const fleet = [
+  ['taxi', 0xffae0a],
+  ['suv', 0x263141],
+  ['sedan', 0xf2eee8],
+  ['sedan', 0x48718c],
+  ['van', 0xeae6df],
+  ['suv', 0x98a2a3],
+  ['sedan', 0xa33e36],
+  ['sedan', 0x363945],
+]
+const mix = (n) => {
+  n = Math.imul(n ^ (n >>> 16), 0x45d9f3b)
+  return (n ^ (n >>> 16)) >>> 0
+}
+export function layout(tiles, p) {
+  const { roads, runs } = blocks(tiles, p)
+  const m = new Batch(),
+    props = []
+  let limit = detailLimit
+  function frame({ x, z, dx, dz }) {
+    // s along the road, t to the right of its forward direction.
+    function point(s, t) {
+      return [x + dx * s - dz * t, z + dz * s + dx * t]
+    }
+    function vertex(s, t, y, color, kind) {
+      const [a, b] = point(s, t)
+      return m.vertex(a, y, b, color, kind === -2 ? t : 1, kind, s)
+    }
+    function rect(a, b, l, r, y, color, kind = 0) {
+      if (m.indices.length >= limit) return
+      m.quad(
+        vertex(a, l, y, color, kind),
+        vertex(b, l, y, color, kind),
+        vertex(b, r, y, color, kind),
+        vertex(a, r, y, color, kind),
+      )
+    }
+    return { point, rect, vertex }
+  }
+  function curb({ rect, vertex }, w, side, start, end, cap = true) {
+    const l = side * w
+    const outer = side * (w + (w >= 6 ? 9.5 : 5.35))
+    rect(start, end, l, outer, pavement, 0xc8c3b9, -2)
+    rect(start, end, l, l + 0.23 * side, pavement + 0.015, 0xe6dfd1)
+    rect(start, end, l, l - 0.29 * side, asphalt + 0.009, 0x393c45)
+    function face(a, b, c, d) {
+      if (m.indices.length >= limit) return
+      const v = (s, t, h) => vertex(s, t, h, 0x918c84, 0)
+      m.quad(v(a, b, pavement), v(c, d, pavement), v(c, d, -1.03), v(a, b, -1.03))
+    }
+    face(start, l, end, l)
+    face(start, outer, end, outer)
+    if (cap) {
+      face(start, l, start, outer)
+      face(end, l, end, outer)
+    }
+  }
+  // Pave straight through the junction. Keep striping out of the box.
+  for (const road of roads) {
+    const { w, length, along, distance } = road
+    if (distance > 205) continue
+    const { rect } = frame(road)
+    rect(Math.max(0, along - 222), Math.min(length, along + 222), -w, w, asphalt, 0x535762, -1)
+  }
+  for (const road of roads) {
+    const { w, length, along, distance, cuts } = road
+    if (distance > 205 || m.indices.length >= detailLimit) break
+    let f
+    for (const { lo, hi, sides } of cuts) {
+      if (sides === 3) continue
+      const start = Math.max(0, lo - curbSetback, along - 222)
+      const end = Math.min(length, hi + curbSetback, along + 222)
+      if (start >= end) continue
+      f ??= frame(road)
+      if (!(sides & 1)) curb(f, w, -1, start, end, false)
+      if (!(sides & 2)) curb(f, w, 1, start, end, false)
+    }
+  }
+  for (const r of runs) {
+    if (m.indices.length >= detailLimit) break
+    const { x, z, dx, dz, w, oneWay, lo, hi, begin, finish } = r
+    const f = frame(r)
+    const { point, rect } = f
+    const seed = mix(Math.round(x * 17) + Math.imul(Math.round(z * 17), 7237))
+    const angle = Math.atan2(-dx, -dz)
+    const signal = Math.abs(dx) > Math.abs(dz) ? 'red' : 'green'
+    const span = hi - lo
+    const zebra = span >= 16
+    const a = lo + (begin && zebra ? 5 : 0),
+      b = hi - (finish && zebra ? 5 : 0)
+    function prop(type, s, t, y, rotation) {
+      const [px, pz] = point(s, t)
+      const dist = Math.hypot(px - p.x, pz - p.z)
+      if (dist > 175) return
+      props.push({ type, x: px, z: pz, y, rotation, dist })
+    }
+    function car(variant, s, t, dir) {
+      prop(variant, s, t, asphalt, angle + (dir < 0 ? Math.PI : 0))
+    }
+    if (!oneWay) {
+      for (const t of [-0.145, 0.145]) rect(a, b, t - 0.065, t + 0.065, stripe, yellow)
+    }
+    // Don't stripe a second travel lane unless it fits between centerline
+    // and parking; the narrow stripe near each curb isn't another lane.
+    if (w >= 5) {
+      const travel = (w - parkingWidth) * (oneWay ? 2 : 1)
+      const lanes = Math.floor(travel / 2.8)
+      function dashes(t) {
+        for (let s = Math.ceil(a / 8) * 8; s < b - 0.2; s += 8)
+          rect(s, Math.min(s + 3, b), t - 0.075, t + 0.075, stripe, paint)
+      }
+      for (let i = 1; i < lanes; i++) {
+        const t = (travel * i) / lanes
+        dashes(oneWay ? t - travel / 2 : t)
+        if (!oneWay) dashes(-t)
+      }
+    }
+    for (const side of [-1, 1]) {
+      const l = side * w
+      curb(f, w, side, lo + (begin ? curbSetback : 0), hi - (finish ? curbSetback : 0))
+      if (w >= 5) {
+        const edge = l - side * parkingWidth
+        rect(a, b, edge - 0.045, edge + 0.045, stripe, 0xeee4cc)
+      }
+      const pole = (type, s, offset = 0.68) =>
+        prop(type, s, l + side * offset, pavement, angle + (side * Math.PI) / 2)
+      // One corner per arm, with the lamp head reaching over the carriageway.
+      const at = side === 1 ? hi : lo
+      if (zebra && (side === 1 ? finish : begin)) {
+        const spacing = 1.15,
+          bar = 0.56
+        const count = Math.floor((2 * w - 0.8 - bar) / spacing) + 1
+        for (let i = 0; i < count; i++) {
+          const t = (i - (count - 1) / 2) * spacing
+          rect(at - side * 0.6, at - side * 3.95, t - bar / 2, t + bar / 2, stripe, paint)
+        }
+        if (!oneWay || side === 1) {
+          rect(
+            at - side * 4.55,
+            at - side * 4.98,
+            oneWay ? -w + 0.38 : side * 0.3,
+            l - side * 0.38,
+            stripe,
+            paint,
+          )
+          if (w >= 5 && signal === 'red' && span > 24) car(0, at - side * 8.6, side * 1.6, side)
+        }
+        pole(w >= 4.5 ? signal : 'lamp', at - side * 1.05)
+        pole('bin', at - side * 5.5, 0.9)
+        pole('hydrant', at - side * 9.5)
+      }
+      for (let s = Math.ceil((a + 7) / 32) * 32 + (side > 0 ? 0 : 13); s < b - 7; s += 32)
+        pole('lamp', s)
+      if (w < 4 && (!oneWay || side === -1)) continue
+      // Fixed slots relative to the source line, never relative to the camera.
+      for (let s = Math.ceil((a + 4) / 8) * 8 + (side > 0 ? 0 : 2); s < b - 4; s += 8) {
+        const k = mix(seed + s * 7793 + side * 37)
+        if (k % 9 < 3) continue
+        car(k % 10 === 1 ? 0 : k % fleet.length, s, l - side * 1.36, oneWay ? 1 : side)
+      }
+    }
+  }
+  // Sort to retain the closest details under load. Cull overlapping cars on
+  // short bends and duplicate corner poles where several ways meet.
+  const items = []
+  for (const item of props.sort((a, b) => a.dist - b.dist)) {
+    const car = typeof item.type === 'number'
+    if (
+      items.some(
+        (o) =>
+          (o.x - item.x) ** 2 + (o.z - item.z) ** 2 <
+          (car && typeof o.type === 'number' ? 5.35 : 1.22) ** 2,
+      )
+    )
+      continue
+    items.push(item)
+    if (items.length === maxProps) break
+  }
+  limit = pavingLimit
+  for (const { type, x, z, y, rotation } of items) {
+    const { rect } = frame({ x, z, dx: -Math.sin(rotation), dz: -Math.cos(rotation) })
+    if (typeof type === 'number') {
+      rect(-2.36, 2.2, -1.06, 1.06, y + 0.015, 0x32353e)
+      rect(-2, 2, -0.94, 0.94, y + 0.022, 0x20222b)
+    } else rect(-0.24, 0.24, -0.25, 0.25, y + 0.01, 0x857f78)
+  }
+  return { paving: m.pack(), items }
+}

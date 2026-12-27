@@ -1,0 +1,25 @@
+const paths = {
+  atlas: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+  pin: 'M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
+  down: 'm6 9 6 6 6-6',
+  search: 'M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2 6 6 6',
+  day: 'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M20 4l-1.5 1.5m-13 13L4 20',
+  sunset: 'M7 17a5 5 0 1 1 10 0M2 17h20M6 21h12M12 2v6m-3-3 3 3 3-3M3 9l2 2m14 0 2-2',
+  night: 'M20.8 14A9.2 9.2 0 0 1 10 3.2 9.3 9.3 0 1 0 20.8 14Z',
+  tags: 'M4 4h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-5l-3 4-3-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM7 10h10',
+  help: 'M9 8a3.2 3.2 0 1 1 5 2.7c-1.5 1-2 1.4-2 3M12 18v.2M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0Z',
+  expand: 'M14 4h6v6M20 4l-7 7M10 20H4v-6m0 6 7-7',
+  close: 'M6 6l12 12M6 18 18 6',
+  plus: 'M12 4v16M4 12h16',
+  minus: 'M4 12h16',
+  game: 'M7 6h10c3 0 4 3 5 10 .45 3-2.3 4-4 2l-3-3H9l-3 3c-1.7 2-4.45 1-4-2C3 9 4 6 7 6ZM6 11h4M8 9v4m7-1h.01M18 10h.01',
+  play: 'M6 4 20 12 6 20Z',
+  pause: 'M6 5h4v14H6ZM15 5h4v14h-4Z',
+  gauge: 'M3 19a10 10 0 1 1 18 0H3Zm9-5 5-6M13 14a1 1 0 1 1-2 0 1 1 0 1 1 2 0Z',
+  height: 'M12 2v20m-4-4 4 4 4-4M8 6l4-4 4 4M3 12h3m12 0h3',
+  reset: 'M3 11a9 9 0 1 1 2.3 7M3 4v7h7',
+}
+export function icon(el, name) {
+  el.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[name]}"/></svg>`
+}
+for (const el of document.querySelectorAll('[data-icon]')) icon(el, el.dataset.icon)

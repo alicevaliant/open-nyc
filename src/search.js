@@ -1,0 +1,266 @@
+import { geosearch } from './address.js'
+import { places } from './geo.js'
+
+const aliases = {
+  'Lower Manhattan': ['Downtown Manhattan', 'Financial District', 'FiDi'],
+  'One World Trade Center': [
+    '1 World Trade Center',
+    'World Trade Center',
+    '1 WTC',
+    'One WTC',
+    'WTC',
+    'Freedom Tower',
+  ],
+  'Empire State Building': ['Empire State', 'ESB'],
+  'Statue of Liberty': ['Lady Liberty'],
+  'Long Island City': ['LIC'],
+  'Yankee Stadium': ['Yankees Stadium'],
+  'The Battery': ['Battery Park'],
+  'Governors Island': ['Governor Island'],
+  'Fifth Avenue & 34th Street': [
+    'Fifth & 34th',
+    '5th Avenue & West 34th Street',
+    '5th Avenue & East 34th Street',
+  ],
+  'Flushing Meadows Corona Park': ['Flushing Meadows Park', 'Flushing Meadow Park'],
+  'Bethesda Fountain': ['Bethesda Terrace'],
+}
+const boroughAliases = {
+  Brooklyn: ['bk', 'bklyn'],
+  Queens: ['qns'],
+  'The Bronx': ['bx'],
+  'Staten Island': ['si'],
+}
+const wordAliases = new Map([
+  ['fifth', '5'],
+  ['avenue', 'ave'],
+  ['av', 'ave'],
+  ['street', 'st'],
+  ['saint', 'st'],
+  ['fort', 'ft'],
+  ['east', 'e'],
+  ['west', 'w'],
+  ['square', 'sq'],
+  ['ctr', 'center'],
+])
+function normalize(text) {
+  const words =
+    text
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/\p{M}/gu, '')
+      .replace(/\b(?:[a-z]\.)+[a-z]\b/g, (s) => s.replaceAll('.', ''))
+      .replace(/['’]/g, '')
+      .match(/[a-z0-9]+/g) || []
+  return words
+    .filter((word) => word !== 'and' && word !== 'at')
+    .map((word) => wordAliases.get(word) || word.replace(/^(\d+)(?:st|nd|rd|th)$/, '$1'))
+    .join(' ')
+}
+
+// Normalize only the small, bundled catalog ahead of time. Original place records go to visit().
+const catalog = places.map((item) => {
+  const names = [item.name, ...(aliases[item.name] || [])].map(normalize)
+  const fields = names.map((name) => name.split(' '))
+  const context = [item.borough, ...(boroughAliases[item.borough] || [])]
+  if (item.slug && item.slug !== 'central-park') context.push('Central Park')
+  const areas = context.map(normalize)
+  const qualified = names.flatMap((name) =>
+    areas.flatMap((area) => [`${name} ${area}`, `${area} ${name}`]),
+  )
+  const areaWords = areas.join(' ').split(' ')
+  return { item, names, fields, qualified, withArea: fields.map((field) => [...field, ...areaWords]) }
+})
+
+const matchesWords = (field, terms, match) =>
+  terms.every((term) => field.some((word) => match(word, term)))
+const sameWord = (word, term) => word === term
+const startsWord = (word, term) => word.startsWith(term)
+
+// Match one insertion, deletion, substitution or adjacent transposition in a longer word.
+function nearWord(word, term) {
+  if (term.length < 5 || Math.abs(word.length - term.length) > 1 || !/^[a-z]+$/.test(term)) return false
+  if (word.length < term.length) [word, term] = [term, word]
+  let i = 0
+  while (i < term.length && word[i] === term[i]) i++
+  if (word.length !== term.length) return word.slice(i + 1) === term.slice(i)
+  if (word.slice(i + 1) === term.slice(i + 1)) return true
+  return word[i] === term[i + 1] && word[i + 1] === term[i] && word.slice(i + 2) === term.slice(i + 2)
+}
+function typoMatch(field, terms) {
+  let typo = false
+  for (const term of terms) {
+    if (field.some((word) => startsWord(word, term))) continue
+    if (typo || !field.some((word) => nearWord(word, term))) return false
+    typo = true
+  }
+  return typo
+}
+
+function landmarks(key) {
+  if (!key) return catalog.map(({ item }) => ({ item, rank: 0 }))
+  const terms = key.split(' ')
+  const direct = []
+  const nearby = []
+  for (const { item, names, fields, qualified, withArea } of catalog) {
+    let rank = Infinity
+    if (names.includes(key) || qualified.includes(key)) rank = 0
+    else if (names.some((name) => name.startsWith(key))) rank = 1
+    else if (fields.some((field) => matchesWords(field, terms, sameWord))) rank = 2
+    else if (fields.some((field) => matchesWords(field, terms, startsWord))) rank = 3
+    else if (withArea.some((field) => matchesWords(field, terms, startsWord))) rank = 4
+    if (rank < Infinity) direct.push({ item, rank })
+  }
+  if (direct.length) return direct.sort((a, b) => a.rank - b.rank)
+  for (const { item, fields, withArea } of catalog) {
+    if (fields.some((field) => typoMatch(field, terms))) nearby.push({ item, rank: 5 })
+    else if (withArea.some((field) => typoMatch(field, terms))) nearby.push({ item, rank: 6 })
+  }
+  return nearby.sort((a, b) => a.rank - b.rank)
+}
+
+export function search({ input, popup, list, localOnly, onOpen, visit, select }) {
+  let timer, controller
+  const status = document.createElement('p')
+  status.setAttribute('role', 'status')
+  status.hidden = true
+  list.setAttribute('role', 'group')
+  list.setAttribute('aria-label', 'Search results')
+  list.append(status)
+
+  function cancel() {
+    clearTimeout(timer)
+    timer = undefined
+    controller?.abort()
+    controller = undefined
+  }
+  function close() {
+    cancel()
+    popup.hidden = true
+    input.setAttribute('aria-expanded', 'false')
+  }
+  function choose(action) {
+    close()
+    input.blur()
+    input.value = ''
+    action()
+  }
+  function row(title, subtitle, action) {
+    const button = document.createElement('button')
+    const small = document.createElement('small')
+    button.type = 'button'
+    small.textContent = subtitle
+    button.append(title, small)
+    button.onclick = () => choose(action)
+    list.insertBefore(button, status)
+  }
+  function note(text = '') {
+    status.hidden = !text
+    status.textContent = text
+  }
+  function clear() {
+    while (list.firstElementChild !== status) list.firstElementChild.remove()
+    list.scrollTop = 0
+    note()
+  }
+  function show(complete = false, composing = false) {
+    cancel()
+    if (popup.hidden) onOpen()
+    popup.hidden = false
+    input.setAttribute('aria-expanded', 'true')
+    clear()
+    const q = input.value.trim()
+    const key = normalize(q)
+    const matches = q && !key ? [] : landmarks(key)
+    if (matches.length) {
+      const first = matches[0]
+      if (complete && key && (matches.length === 1 || (first.rank === 0 && matches[1].rank > 0))) {
+        choose(() => visit(first.item))
+        return
+      }
+      for (const { item } of matches) {
+        const area = item.slug && item.slug !== 'central-park' ? 'Central Park' : item.borough
+        row(item.name, area, () => visit(item))
+      }
+      if (complete) list.firstElementChild.focus()
+      return
+    }
+    if (localOnly || q.length < 3 || !/[\p{L}\p{N}]/u.test(q) || composing) {
+      note(localOnly ? 'No matching landmarks. Try a name or borough.' : 'Enter an NYC street address.')
+      return
+    }
+    note('Searching NYC GeoSearch…')
+    controller = new AbortController()
+    const { signal } = controller
+    timer = setTimeout(
+      async () => {
+        try {
+          const results = await geosearch(
+            q,
+            complete,
+            AbortSignal.any([signal, AbortSignal.timeout(8500)]),
+          )
+          if (signal.aborted) return
+          if (complete && results.length === 1) {
+            choose(() => select(results[0]))
+            return
+          }
+          for (const r of results)
+            row(r.address, [r.borough, r.postalcode].filter(Boolean).join(' · '), () => select(r))
+          note(results.length ? '' : 'No matches. Try a house number, street and borough.')
+        } catch {
+          if (!signal.aborted) note('NYC GeoSearch is unavailable. Try again.')
+        }
+      },
+      complete ? 0 : 350,
+    )
+  }
+  if (localOnly) {
+    input.placeholder = 'Local map · find a landmark'
+    input.setAttribute('aria-label', input.placeholder)
+  }
+  function open() {
+    if (popup.hidden) show()
+  }
+  function exit(e) {
+    // Some browsers don't move focus to a button on click; leave null targets to pointer dismissal.
+    if (e.relatedTarget && e.relatedTarget !== input && !list.contains(e.relatedTarget)) close()
+  }
+  function escape(e) {
+    e.preventDefault()
+    e.stopPropagation()
+    input.focus()
+    close()
+  }
+  input.onfocus = input.onclick = open
+  input.onfocusout = list.onfocusout = exit
+  input.oninput = (e) => show(false, e.isComposing)
+  input.onkeydown = (e) => {
+    if (e.isComposing || e.altKey || e.ctrlKey || e.metaKey) return
+    if (e.key === 'Enter') {
+      e.preventDefault()
+      if (!e.repeat) show(true)
+    } else if (e.key === 'Escape' && !popup.hidden) {
+      escape(e)
+    } else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && !popup.hidden) {
+      const result = e.key === 'ArrowDown' ? list.firstElementChild : status.previousElementSibling
+      if (result?.matches('button')) {
+        e.preventDefault()
+        result.focus()
+      }
+    }
+  }
+  list.onkeydown = (e) => {
+    if (!e.target.matches('button')) return
+    e.stopPropagation()
+    if (e.key === 'Escape') {
+      escape(e)
+    } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault()
+      const next = e.key === 'ArrowDown' ? e.target.nextElementSibling : e.target.previousElementSibling
+      if (next?.matches('button')) next.focus()
+      else input.focus()
+    }
+  }
+  return close
+}

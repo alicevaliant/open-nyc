@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Open NYC — Fly New York City</title>
+    <link rel="icon" href="/skyline.svg" />
+  </head>
+  <body>
+    <canvas id="city" aria-label="3D view of New York City" tabindex="0"></canvas>
+    <div id="markers"></div>
+    <header class="panel">
+      <button id="home" title="Return to New York Harbor">
+        <img src="/skyline.svg" alt="" />Open NYC
+      </button>
+      <span class="divider"></span>
+      <div id="searchbox">
+        <i data-icon="search"></i
+        ><input
+          id="query"
+          type="search"
+          aria-label="Search NYC addresses and landmarks"
+          aria-controls="destinations"
+          placeholder="Search NYC"
+          autocomplete="off"
+          spellcheck="false"
+        />
+      </div>
+    </header>
+    <div id="pin" hidden></div>
+    <section class="panel" id="info" hidden>
+      <button id="dismiss" aria-label="Clear selection"><i data-icon="close"></i></button>
+      <h2 id="address"></h2>
+      <div id="area"></div>
+      <div id="facts"></div>
+      <span id="source"></span>
+      <div class="info-actions">
+        <button id="center"><i data-icon="pin"></i>Recenter</button>
+        <label><input id="highlight" type="checkbox" checked /> Highlight</label>
+      </div>
+    </section>
+    <section id="places" class="panel menu" hidden>
+      <div id="destinations"></div>
+    </section>
+    <div id="tools">
+      <a class="panel" id="updraft" href="./glide.html" aria-label="Play Updraft" title="Play Updraft">
+        <i data-icon="game"></i>
+      </a>
+      <button class="panel" id="light" data-menu="lighting" aria-label="Time of day">
+        <i data-icon="day"></i><span>Day</span><i data-icon="down"></i>
+      </button>
+      <button
+        class="panel"
+        id="labels"
+        aria-label="Landmark labels"
+        aria-pressed="true"
+        title="Toggle landmarks"
+      >
+        <i data-icon="tags"></i>
+      </button>
+      <button class="panel" id="help" aria-label="Flight controls" title="Flight controls (?)">
+        <i data-icon="help"></i>
+      </button>
+    </div>
+    <section id="lighting" class="panel menu" hidden>
+      <button data-mode="day" aria-pressed="true"><i data-icon="day"></i>Day</button>
+      <button data-mode="sunset"><i data-icon="sunset"></i>Sunset</button>
+      <button data-mode="night"><i data-icon="night"></i>Night</button>
+    </section>
+    <button class="panel" id="open-atlas" title="Inspect a 256 m block (B)">
+      <i data-icon="atlas"></i>Block atlas
+    </button>
+    <dialog class="panel" id="atlas" aria-labelledby="atlas-heading">
+      <form method="dialog">
+        <button aria-label="Close atlas"><i data-icon="close"></i></button>
+      </form>
+      <h2 id="atlas-heading">Block atlas</h2>
+      <div class="atlas-body">
+        <div>
+          <canvas
+            id="sheet"
+            width="512"
+            height="512"
+            aria-label="256 metre square, north up. Pick a footprint or tree."
+          ></canvas>
+          <div class="atlas-nav">
+            <button data-step="-1,0" aria-label="West">←</button
+            ><button data-step="0,-1" aria-label="North">↑</button>
+            <span>256 m · N ↑</span>
+            <button data-step="0,1" aria-label="South">↓</button
+            ><button data-step="1,0" aria-label="East">→</button>
+          </div>
+        </div>
+        <div class="atlas-detail">
+          <b id="coords"></b>
+          <div id="readout" aria-live="polite"></div>
+          <button id="fly-block">Fly here</button>
+          <label id="canopy-control" hidden
+            ><input type="checkbox" id="canopy" checked />Show park canopy in 3D</label
+          >
+          <p id="basis"></p>
+          <a href="./NOTICE.txt" target="_blank">Data sources ↗</a>
+        </div>
+      </div>
+    </dialog>
+    <div class="panel" id="map">
+      <canvas id="overview" aria-label="Map, north up. Choose a point to move there."></canvas>
+      <button id="expand" aria-label="Expand map" title="Toggle map size">
+        <i data-icon="expand"></i>
+      </button>
+    </div>
+    <aside>
+      <button class="panel" id="north" aria-label="Face north" title="Face north">
+        <span>N</span><b></b>
+      </button>
+      <div class="panel" id="altitude">
+        <button id="up" title="Ascend (E)" aria-label="Ascend"><i data-icon="plus"></i></button>
+        <button id="down" title="Descend (Q)" aria-label="Descend"><i data-icon="minus"></i></button>
+      </div>
+    </aside>
+    <footer>
+      <section id="speeds" class="panel menu" hidden>
+        <button data-speed="0.5">0.5×</button><button data-speed="1">1×</button>
+        <button data-speed="2" aria-pressed="true">2×</button><button data-speed="4">4×</button>
+      </section>
+      <div id="deck" class="panel">
+        <button id="play" title="Start or pause flight (Space)">
+          <i data-icon="play"></i><span>Fly</span>
+        </button>
+        <button id="speed" data-menu="speeds" title="Flight speed (hold Shift to boost)">
+          <i data-icon="gauge"></i><span>2×</span><i data-icon="down"></i>
+        </button>
+        <span class="divider"></span>
+        <div id="height" title="Altitude"><i data-icon="height"></i><span>700 m</span></div>
+        <span class="divider"></span>
+        <button id="reset" title="Reset view (R)" aria-label="Reset view">
+          <i data-icon="reset"></i>
+        </button>
+      </div>
+      <div id="hint">
+        Drag to look <em>·</em> Scroll to zoom <em>·</em> WASD to fly <em>·</em> Shift to boost
+      </div>
+    </footer>
+    <div id="credits">
+      <a
+        id="oti"
+        href="https://nyc.maps.arcgis.com/home/item.html?id=423f15185bd04f8dad8d99fba736772f"
+        target="_blank"
+        >NYC OTI · 2024 textures</a
+      ><span id="sep"> · </span>
+
+      <a href="https://openfreemap.org/" target="_blank">OpenFreeMap</a>
+      <a href="https://openmaptiles.org/" target="_blank">© OpenMapTiles</a> Data from
+      <a href="https://openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>
+    </div>
+    <div id="message" role="status">Loading New York…</div>
+    <dialog id="guide" class="panel">
+      <form method="dialog">
+        <button aria-label="Close"><i data-icon="close"></i></button>
+      </form>
+      <h2>Flight controls</h2>
+      <a href="./glide.html">Play Updraft · a rooftop gliding game ↗</a>
+      <p>
+        Search an NYC address. Drag to orbit it and scroll or pinch to zoom. Fly or use WASD to leave
+        orbit. Recenter to return.
+      </p>
+      <dl>
+        <dt>Look around</dt>
+        <dd>Drag or arrow keys</dd>
+        <dt>Move forward / back</dt>
+        <dd>W S</dd>
+        <dt>Zoom in / out</dt>
+        <dd>Scroll · Pinch</dd>
+        <dt>Move sideways</dt>
+        <dd>A D</dd>
+        <dt>Ascend / descend</dt>
+        <dd>E Q · + −</dd>
+        <dt>Triple flight speed</dt>
+        <dd>Hold Shift</dd>
+        <dt>Fly / pause</dt>
+        <dd>Space</dd>
+        <dt>Block atlas</dt>
+        <dd>B</dd>
+        <dt>Reset view</dt>
+        <dd>R</dd>
+      </dl>
+      <p>
+        NYC’s 2024 aerial imagery covers streets and roofs. Building massing comes from OpenStreetMap and
+        city records. At searched addresses, compatible 2014 survey meshes add roof details. Walls,
+        windows, tree crowns and lighting are modeled, not measured. City records can be approximate.
+      </p>
+      <p>
+        Address searches go to NYC GeoSearch. Coordinate links use only the bundled map and records, with
+        no online lookups or aerial textures.
+      </p>
+      <a href="https://github.com/burhanazeem/open-cambridge" target="_blank"
+        >Inspired by Open Cambridge ↗</a
+      >
+      · <a href="./NOTICE.txt" target="_blank">Data &amp; licenses</a>
+    </dialog>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

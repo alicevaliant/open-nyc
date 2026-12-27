@@ -1,0 +1,63 @@
+import { Box3, Frustum, Matrix4 } from 'three'
+
+// A tile can span the whole screen while most of its buildings are behind
+// the camera. Bound the actual vertices, not just the roof's anchor point.
+function bounds(geometry, ranges) {
+  const pos = geometry.attributes.position
+  const idx = geometry.userData.original || geometry.index.array
+  const boxes = []
+  for (let i = 1; i < ranges.length; i++) {
+    const box = new Box3()
+    for (let j = ranges[i - 1]; j < ranges[i]; j++) {
+      const k = idx[j] * 3,
+        p = pos.array
+      const x = p[k],
+        y = p[k + 1],
+        z = p[k + 2]
+      box.min.x = Math.min(box.min.x, x)
+      box.max.x = Math.max(box.max.x, x)
+      box.min.y = Math.min(box.min.y, y)
+      box.max.y = Math.max(box.max.y, y)
+      box.min.z = Math.min(box.min.z, z)
+      box.max.z = Math.max(box.max.z, z)
+    }
+    boxes.push(box)
+  }
+  return boxes
+}
+
+export function districts(object, ranges) {
+  if (!ranges) return
+  object.material = [object.material]
+  const g = object.geometry
+  let boxes, version
+  // Three draws only the listed groups. A rejected cell costs no uploads,
+  // and picking and the chase camera still see the complete geometry.
+  object.userData.cull = (frustum, eye) => {
+    if (version !== g.attributes.position.version) {
+      boxes = bounds(g, ranges)
+      version = g.attributes.position.version
+    }
+    g.clearGroups()
+    let start = 0
+    for (let i = 0; i < boxes.length; i++) {
+      const box = boxes[i]
+      // Fully enveloped geometry samples exactly the same cloud as the sky.
+      if (frustum.intersectsBox(box) && box.distanceToPoint(eye) <= 3350) continue
+      if (ranges[i] > start) g.addGroup(start, ranges[i] - start, 0)
+      start = ranges[i + 1]
+    }
+    if (start < g.index.count) g.addGroup(start, g.index.count - start, 0)
+  }
+}
+
+export function cameraFrustum() {
+  const frustum = new Frustum(),
+    matrix = new Matrix4()
+  return (camera) => {
+    camera.updateMatrixWorld()
+    return frustum.setFromProjectionMatrix(
+      matrix.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse),
+    )
+  }
+}
