@@ -25,9 +25,8 @@ const canvas = $('#city'),
 const base = new URL('.', document.baseURI).href
 const initial = localRoute(location.hash),
   localOnly = !!initial
-if (localOnly) for (const link of document.querySelectorAll('a[href="./glide.html"]')) link.hidden = true
 function linkedPlace() {
-  // A review link carries just the fitted wall frame, never contributor text.
+  // A shop link carries just the fitted wall frame, never contributor text.
   const match =
     /^#walk=shop:(-?\d{1,5}(?:\.\d{1,2})?),(-?\d{1,5}(?:\.\d{1,2})?),(-?\d(?:\.\d{1,4})?)$/.exec(
       location.hash,
@@ -323,6 +322,9 @@ const closeSearch = search({
   popup: $('#places'),
   list: $('#destinations'),
   shops,
+  play() {
+    location.assign('./roof.html')
+  },
   walkShop(hash) {
     if (location.hash === hash) {
       visit(linkedPlace())

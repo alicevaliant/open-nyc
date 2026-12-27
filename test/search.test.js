@@ -87,6 +87,7 @@ function widget(t, localOnly = false, shops = []) {
     localOnly,
     onOpen() {},
     shops,
+    play: () => visits.push('play'),
     walkShop: (hash) => visits.push(hash),
     visit: (item) => visits.push(item.name),
     select: (address) => addresses.push(address.address),
@@ -108,6 +109,25 @@ function widget(t, localOnly = false, shops = []) {
     titles: () => list.children.filter((el) => el.tag === 'button').map((el) => el.children[0]),
   }
 }
+
+test('the rooftop shortcut is exact, opt-in and unavailable on local-only links', (t) => {
+  const s = widget(t, false)
+  s.type('updra')
+  assert.deepEqual(s.titles(), [])
+  s.type(' Updraft ')
+  assert.deepEqual(s.titles(), ['Updraft'])
+  assert.deepEqual(s.visits, [])
+  s.input.key('Enter')
+  s.type('updraft')
+  s.list.firstElementChild.onclick()
+  assert.deepEqual(s.visits, ['play', 'play'])
+  const local = widget(t, true)
+  local.type('updraft')
+  local.input.key('Enter')
+  assert.deepEqual(local.titles(), [])
+  assert.deepEqual(local.visits, [])
+  assert.equal(fetch.mock.callCount(), 0)
+})
 
 test('shop search disambiguates streets, keeps local-only mode offline and opens a fitted walk', (t) => {
   const shops = [

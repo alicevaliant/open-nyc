@@ -82,10 +82,10 @@ test('two independent JSON changes compose without displacing a neighbor or leak
   assert.equal(both.index['0,0'], one.index['0,0'])
   assert.equal(both.index['-1,0'], undefined)
   assert.deepEqual(
-    both.board.map((t) => t.done),
+    reviewed(root).tasks.map((t) => t.done),
     [true, false],
   )
-  assert.equal(JSON.stringify(both.board).includes(e.source), false)
+  assert.equal(JSON.stringify(both.shops).includes(e.source), false)
   assert.deepEqual(both.shops, [{ name: 'Cafe', street: 'B Street', hash: '#walk=shop:0,0,0' }])
   assert.deepEqual(JSON.parse(both.assets.get(both.index['0,0'])).signs, [
     [...shops[1].sign, style],
@@ -117,13 +117,16 @@ test('a fresh contributor can prepare and check a face but cannot scaffold over 
   assert.deepEqual(JSON.parse(readFileSync(path)), [edit])
 })
 
-test('the packed review board preserves neighborhood ownership, status and walk links', async () => {
+test('the viewer gets only searchable shop names, streets and walk links', async () => {
   const plugin = cityPlugin()
-  const code = plugin.load(plugin.resolveId('virtual:tasks'))
-  const { default: tasks } = await import(
+  assert.equal(plugin.resolveId('virtual:tasks'), undefined)
+  const code = plugin.load(plugin.resolveId('virtual:shops'))
+  const { default: links } = await import(
     'data:text/javascript;base64,' + Buffer.from(code).toString('base64')
   )
-  assert.deepEqual(tasks, compile(reviewed()).board)
+  assert.deepEqual(links, compile(reviewed()).shops)
+  assert.ok(links.length > 0)
+  for (const link of links) assert.deepEqual(Object.keys(link).sort(), ['hash', 'name', 'street'])
 })
 
 test('compiled cells own each sign and all fixtures once, even across negative grid lines', () => {

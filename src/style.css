@@ -962,23 +962,6 @@ dd {
   }
 }
 
-#updraft {
-  display: grid;
-  place-items: center;
-  color: #df481c;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-}
-#updraft:hover {
-  background: #fff0e9;
-}
-@media (max-width: 745px) {
-  #updraft {
-    width: 39px;
-    height: 39px;
-  }
-}
 @media (max-width: 350px) {
   #searchbox i,
   #height i {
@@ -988,14 +971,6 @@ dd {
     min-width: 65px;
   }
 }
-@media (max-width: 535px) {
-  #updraft {
-    position: fixed;
-    right: var(--pad);
-    bottom: calc(var(--bottom) + 172px);
-  }
-}
-
 #walk {
   color: #cc4319;
 }

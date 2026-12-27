@@ -133,7 +133,18 @@ function landmarks(key) {
   return nearby.sort((a, b) => a.rank - b.rank)
 }
 
-export function search({ input, popup, list, localOnly, onOpen, visit, select, shops = [], walkShop }) {
+export function search({
+  input,
+  popup,
+  list,
+  localOnly,
+  onOpen,
+  visit,
+  select,
+  shops = [],
+  walkShop,
+  play,
+}) {
   const storefronts = shops.map((shop) => ({ ...shop, key: normalize(shop.name) }))
   let timer, controller
   const status = document.createElement('p')
@@ -185,6 +196,11 @@ export function search({ input, popup, list, localOnly, onOpen, visit, select, s
     input.setAttribute('aria-expanded', 'true')
     clear()
     const q = input.value.trim()
+    if (!localOnly && !composing && play && q.toLowerCase() === 'updraft') {
+      if (complete) choose(play)
+      else row('Updraft', 'Play · Midtown rooftops', play)
+      return
+    }
     const key = normalize(q)
     const matches = q && !key ? [] : landmarks(key)
     const doors =

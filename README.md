@@ -2,7 +2,7 @@
 
 Search an address in any of the five boroughs and orbit a 3D model of the block. Try **350 5th Avenue, Manhattan** for a tower or **462 1st Street, Brooklyn** for a row house. The viewer is inspired by [Open Cambridge](https://github.com/burhanazeem/open-cambridge).
 
-**[Fly over New York City](https://alicevaliant.github.io/open-nyc/)** · [Play Updraft](https://alicevaliant.github.io/open-nyc/glide.html) · [Review storefronts](https://alicevaliant.github.io/open-nyc/contribute.html)
+**[Fly over New York City](https://alicevaliant.github.io/open-nyc/)**
 
 | Lower Manhattan at sunset | Central Park |
 | :---: | :---: |
@@ -18,7 +18,7 @@ Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright
 
 Use Node.js 22.12+ and a browser with WebGL 2. No map key is needed. The map opens directly in 3D.
 
-**Rendering:** The viewer and game share a renderer. They limit rendering to about 30 fps, 900,000 pixels, ten city tiles and a single render pass, and use a nonblocking WebGL fence before submitting another frame. They stop on context loss, failed synchronization, or a fence still pending after two seconds. This cannot interrupt a draw already executing on the device. These limits do not guarantee driver stability.
+**Rendering:** The viewer limits rendering to about 30 fps, 900,000 pixels, ten city tiles and a single render pass, and uses a nonblocking WebGL fence before submitting another frame. It stops on context loss, failed synchronization, or a fence still pending after two seconds. This cannot interrupt a draw already executing on the device. These limits do not guarantee driver stability.
 
 The camera can climb to 1,550 m. Distance reduces detail rather than adding fog: nearby façades have individual panes and trim, distant ones use floor bands and then an average window tint. At street level, solid walls can hide whole blocks from the renderer. Walking, picking and landings still use the full local building index. The renderer installs at most one completed city tile per frame. During sustained slow movement it can reduce each image dimension to 87.5% and then 75% of the normal budget. Stopping restores full resolution.
 
@@ -31,35 +31,23 @@ Open http://127.0.0.1:5180/. Pick the correct borough and ZIP from the results. 
 
 Landmark search includes local aliases like **FiDi**, **5th & 34th** and **ESB**. Use the arrow keys and Enter to pick a result. The normal viewer sends unmatched address queries to NYC Planning GeoSearch. It requests nearby building and tree records from NYC Open Data, city imagery and survey geometry from ArcGIS, and vector map tiles from OpenFreeMap beyond the bundled area. These services can infer the area being viewed.
 
-## Help model a storefront
-
-Open the [storefront task board](https://alicevaliant.github.io/open-nyc/contribute.html#task=100543-macdougal-street). Each task covers one side of a street on a tax block. Click **Walk** to face a shop in 3D. You can check a single door or awning by hand or give the research brief to your own agent. No shared account, model provider or data download is required for the brief.
-
-```sh
-npm run blocks -- list           # open tasks
-npm run blocks -- list 1/4       # worker one of four
-npm run blocks -- brief 100543-macdougal-street
-```
-
-[How to contribute](CONTRIBUTING.md) covers claiming a task, citing photos and sending one JSON file for review. The board counts reviewed storefronts, not all buildings. A building address may cover several doors.
-
 ## At street level
+
+Below 125 m, the map adds detail along OpenStreetMap road centerlines. Crosswalks, lane markings and sidewalk widths are illustrative. Cars and signals are static.
 
 Surface parking lots follow the city’s 2022 outlines. Fly low to see painted bays, access aisles, wheel stops and parked cars. Those details are generated, not a record of accessible spaces or live availability. Some lots predate the buildings now standing on them.
 
-Search for **Generation Records** or **Caffe Reggio** and select the result marked **Walk** to face its storefront. The viewer lists reviewed shops by street. A review can cover just one detail, and an older photo doesn’t establish what’s there today.
+Search for **Generation Records** or **Caffe Reggio** and select the result marked **Walk** to face its storefront. The viewer lists selected shops by street. Older photos may not reflect what’s there today.
 
 Shop windows have displays based on the kind of business. A bakery might have trays of bread; a grocery might have fruit crates. Like the stoops, ironwork and fire escapes on nearby buildings, these are illustrations unless a specific detail is documented in `blocks/`.
 
 ## Uptown Manhattan
 
-From 59th to 125th Street, the [task board](https://alicevaliant.github.io/open-nyc/contribute.html) tracks storefront reviews in three areas. Choose a neighborhood to see its progress, or search for **UWS** or **UES** in the 3D viewer.
+Explore the streets from 59th to 125th. Search for **UWS** or **UES** in the 3D viewer to jump to either side of Central Park.
 
 - **Upper West Side:** Visit [the Natural History Museum](https://alicevaliant.github.io/open-nyc/#walk=amnh), search for **City Diner**, or [look down on the Columbus Avenue lots](https://alicevaliant.github.io/open-nyc/#place=parking).
 - **Upper East Side:** Climb [the Met steps](https://alicevaliant.github.io/open-nyc/#walk=met), then compare [the Guggenheim](https://alicevaliant.github.io/open-nyc/#walk=guggenheim) with [Yorkville Bank](https://alicevaliant.github.io/open-nyc/#walk=yorkville).
 - **Harlem & Morningside Heights:** Try [the Apollo](https://alicevaliant.github.io/open-nyc/#walk=apollo) at night. Visit [Tom’s Restaurant](https://alicevaliant.github.io/open-nyc/#walk=toms), [Low Library](https://alicevaliant.github.io/open-nyc/#walk=low) and [St. John the Divine](https://alicevaliant.github.io/open-nyc/#walk=st-john).
-
-The queues divide near West 110th and East 96th. These are working boundaries, not official neighborhood lines.
 
 The landmark exteriors are hand-built. Most shop signs are map names fitted to likely walls, not individually checked façades. The street layer uses city hydrants, curbs and tree points where they fit. It streams nearby details as you move. Streets and buildings can differ from the survey; some trees and fixtures are still generated.
 
@@ -95,14 +83,6 @@ Try [Fifth Avenue at 34th Street](https://alicevaliant.github.io/open-nyc/#walk=
 Tap a building on foot, or press **I** to inspect the center of the view. The card shows available city records for the building you hit, up to 130 m away. Try 52 Hudson Avenue: the Landmarks Preservation Commission (LPC) lists brick, brownstone and Greek Revival. **Esc** closes the card.
 
 The city fits whole window bays between footprint corners and uses plausible floor counts from matching city records where available. Reversed edges shared by neighboring footprints get blank walls. Street direction, wall size, age and recorded building type suggest where to put storefronts, stoops, awnings and fire escapes. These are illustrations, not a survey of businesses or entrances. The separate 2014 survey meshes keep their own wall geometry. Collision uses the underlying map footprint, not every projection, step or pole.
-
-## Updraft
-
-[Updraft](https://alicevaliant.github.io/open-nyc/glide.html) is a separate entry point. It uses the city renderer, but the map never loads the game. Start on a Midtown roof or on Fifth Avenue. Press Space to jump, hold to glide, release to dive. Steer with A/D or drag, move or brake with W/S and hold Shift for speed. Jump again against a wall to kick away. R restarts. On touchscreens, hold Jump and steer with the arrow buttons or drag. There are no missions or time limits.
-
-[Start on Fifth Avenue](https://alicevaliant.github.io/open-nyc/glide.html#street) or select **Fifth Ave · street** in the game. W walks, A/D turn, and Shift runs. In the map, search for **Fifth Avenue & 34th Street**. Both 3D views add nearby street detail below 125 m. The roads follow OpenStreetMap centerlines and one-way tags. Lane markings, crosswalks, sidewalk widths, shop windows and street furniture are illustrative. Cars and signals are static, not live traffic.
-
-The game treats the top surface as solid, including water and bridges. You can land on car roofs. Trees and small street fixtures are not obstacles. In both the game and viewer, low clouds fill gaps where no scenery was drawn. Loaded scenery stays clear regardless of distance or whether the tile was bundled or streamed.
 
 ## Explore a block
 
