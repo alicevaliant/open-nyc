@@ -278,3 +278,23 @@ test('planning areas are searchable by code or name without geocoding', (t) => {
   offline.type('BK0101')
   assert.deepEqual(offline.titles(), [])
 })
+
+test('quick picks, avenue aliases and the storefront resolve without geocoding', (t) => {
+  const s = widget(t)
+  s.type('')
+  assert.deepEqual(s.titles().slice(0, 3), ['Central Park West', 'Fifth Avenue', 'Kings Kolache'])
+  assert.ok(s.titles().length <= 10)
+  for (const [text, place] of [
+    ['CPW', 'Central Park West'],
+    ['Central Park East', 'Fifth Avenue'],
+    ['5th Avenue', 'Fifth Avenue'],
+    ['321 Starr Street', 'Kings Kolache'],
+    ['Kings Kolache', 'Kings Kolache'],
+  ]) {
+    s.type(text)
+    assert.equal(s.titles()[0], place, text)
+    s.input.key('Enter')
+    assert.equal(s.visits.at(-1), place)
+  }
+  assert.equal(fetch.mock.callCount(), 0)
+})

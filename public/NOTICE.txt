@@ -554,3 +554,31 @@ https://www.historicrichmondtown.org/historic-houses/2018/11/19/third-county-cou
 https://www.historicrichmondtown.org/historic-houses/2018/11/19/historical-museum-former-county-clerks-and-surrogates-office-2
 https://en.wikipedia.org/wiki/Enid_A._Haupt_Conservatory
 https://commons.wikimedia.org/wiki/File:Haupt_Conservatory,_Mar_2019.jpg
+
+Central Park flybys and Starr Street
+Original geometry and lettering on the map and building data credited above.
+The route previews (east.webp and west.webp) are renders of the model without
+orthophotos. Elevations, materials, window patterns, reflections, wall and
+gate spacing, storefronts and painted details are illustrative. No reference
+photographs or floor plans are distributed. Architectural and design references:
+- The Eldorado, NYC LPC LP-1521, pp. 4–6
+  https://s-media.nyc.gov/agencies/lpc/lp/1521.pdf
+  https://en.wikipedia.org/wiki/The_El_Dorado
+- Andrew Carnegie Mansion, NYC LPC LP-0674; Cooper Hewitt garden
+  https://s-media.nyc.gov/agencies/lpc/lp/0674.pdf
+  https://www.cooperhewitt.org/garden/
+  https://en.wikipedia.org/wiki/Andrew_Carnegie_Mansion
+- Central Park walls, gates and elm form
+  https://www.nyc.gov/html/records/pdf/govpub/4085annual_report_manhattan_central_park_1863.pdf
+  https://www.centralparknyc.org/articles/portals-in-time-the-story-of-central-parks-named-gates
+  https://www.centralparknyc.org/plants/american-elm
+- NYC roadway markings and facade treatments
+  https://www.nyc.gov/html/dot/downloads/pdf/nycdot_highwaydesign_typicalmarkings.pdf
+  https://www.nyc.gov/assets/planning/download/pdf/about/cpc/900730.pdf
+  https://s-media.nyc.gov/agencies/lpc/lp/0955.pdf
+  https://s-media.nyc.gov/agencies/lpc/lp/1051.pdf
+- Kings Kolache, 321 Starr Street, Unit F, and nearby industrial buildings
+  https://www.kingskolache.com/contact
+  https://www.plaskyretailgroup.com/321-starr-street
+  https://static1.squarespace.com/static/5ac3e01b25bf0221b5ed2cfa/t/614385689b59a4556ee598a0/1631815017785/321%2BStarr%2BStreet%2BRooftop%2BRestaurant%2BSetup.pdf
+  https://rew-online.com/design-build-lab-makes-move-to-bushwick-flex-space/

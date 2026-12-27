@@ -1,9 +1,13 @@
 import { areas } from './neighborhoods.js'
 import { properties } from './park-directory.js'
 import { geosearch } from './address.js'
-import { places } from './geo.js'
+import { tours } from './flyby.js'
+import { places, featured } from './geo.js'
 
 const aliases = {
+  'Central Park West': ['West flyby', 'CPW', 'Central Park West flyby'],
+  'Fifth Avenue': ['East flyby', 'Central Park East', 'Central Park East flyby', 'Museum Mile'],
+  'Kings Kolache': ['321 Starr Street', '321 Starr Street Unit F', 'Kings Kolache Bushwick'],
   'Fort Greene Park': ['Fort Greene'],
   'World Trade Center · Memorial Plaza': ['WTC Plaza', 'World Trade Center campus', '9/11 Plaza'],
   'Perelman Performing Arts Center': ['PAC', 'PAC NYC'],
@@ -127,11 +131,10 @@ function typoMatch(field, terms) {
   return typo
 }
 
-const catalog = places.map(entry)
+const catalog = [...places, ...tours].map(entry)
 const directory = [...areas, ...properties].map(entry)
 const authored = new Set(catalog.map(({ item, names }) => item.borough + ':' + names[0]))
 function landmarks(key, localOnly) {
-  if (!key) return catalog.map(({ item }) => ({ item, rank: 0 }))
   const terms = key.split(' ')
   const direct = []
   const nearby = []
@@ -178,7 +181,9 @@ export function search({
   walkShop,
   play,
 }) {
-  const storefronts = shops.map((shop) => ({ ...shop, key: normalize(shop.name) }))
+  const storefronts = shops
+    .filter((shop) => shop.hash !== '#walk=shop:7063.94,643.76,2.2296')
+    .map((shop) => ({ ...shop, key: normalize(shop.name) }))
   let timer, controller
   const status = document.createElement('p')
   status.setAttribute('role', 'status')
@@ -235,7 +240,15 @@ export function search({
       return
     }
     const key = normalize(q)
-    const matches = q && !key ? [] : landmarks(key, localOnly)
+    if (!q) {
+      for (const tour of tours) row(tour.name, 'Flyby · Central Park', () => visit(tour))
+      for (const stop of featured.slice(0, 6)) {
+        row(stop.name, 'Walk · ' + stop.borough, () => visit(stop))
+      }
+      if (complete) list.firstElementChild.focus()
+      return
+    }
+    const matches = key ? landmarks(key, localOnly) : []
     const doors =
       key.length >= 3 && /[a-z]/.test(key) && !localOnly
         ? storefronts.filter((s) => s.key.includes(key))
@@ -258,7 +271,13 @@ export function search({
       }
       for (const { item } of key ? matches.slice(0, 48) : matches) {
         const area = item.park && item.slug !== 'central-park' ? 'Central Park' : item.borough
-        row(item.name, item.id ? `${area} · ${item.type} · ${item.id}` : area, () => visit(item))
+        row(
+          item.name,
+          item.id
+            ? `${area} · ${item.type} · ${item.id}`
+            : `${item.tour ? 'Flyby' : item.walk ? 'Walk' : 'Fly'} · ${area}`,
+          () => visit(item),
+        )
       }
       for (const s of doors) row(s.name, `Walk · ${s.street}`, () => walkShop(s.hash))
       if (complete) list.firstElementChild.focus()

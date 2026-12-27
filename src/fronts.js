@@ -25,6 +25,23 @@ function candidates(g) {
   fronts.set(g, { version: g.index.version, offsets: packed })
   return packed
 }
+// Hand-built commercial fronts on Starr and Cypress. Match wall midpoints,
+// not whole buffered tile features that also contain neighboring buildings.
+export function starrFront(x, z) {
+  if (Math.abs(x - 7060) > 120 || Math.abs(z - 660) > 118) return false
+  const dx = x - 7083.11,
+    dz = z - 634.99,
+    along = -0.615 * dx + 0.789 * dz,
+    side = 0.789 * dx + 0.615 * dz
+  return (
+    Math.hypot(x - 7046.9, z - 665.77) < 0.25 ||
+    Math.hypot(x - 7057.31, z - 628.88) < 0.25 ||
+    Math.hypot(x - 7094.2, z - 657.62) < 1 ||
+    (along > 11 && along < 104 && Math.abs(side - 10.3) < 0.6) ||
+    (along > 81 && along < 140 && (Math.abs(side + 9.45) < 0.6 || Math.abs(side + 15.7) < 0.6))
+  )
+}
+
 export function nearbyTrim(geometries, p, signs) {
   const local = []
   for (const g of geometries) {
@@ -46,6 +63,7 @@ export function nearbyTrim(geometries, p, signs) {
         Math.hypot(x + u / 2 - 2220.88, z + v / 2 + 4263.44) < 56
       )
         continue
+      if (starrFront(x + u / 2, z + v / 2)) continue
       // The custom Wonderville frontage occupies just this edge, not its whole tile feature.
       if (Math.hypot(x + u / 2 - 6447.21, z + v / 2 - 2392.19) < 0.2) continue
       const length = Math.hypot(u, v),

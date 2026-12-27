@@ -96,6 +96,7 @@ export const places = [
   { ...place('Bushwick', 'Brooklyn', -73.9207, 40.695, 32, 210, 295), slug: 'bushwick' },
   { ...place('Ridgewood', 'Queens', -73.904, 40.7058, 38, 194, 275), slug: 'ridgewood' },
   { ...place('Harlem', 'Manhattan', -73.945, 40.809, 29, 220, 340), slug: 'harlem' },
+  sidewalk('kolache', 'Kings Kolache', 7064.17, 652.42, -25.28, -6, -0.68, 'Brooklyn'),
   sidewalk('bushwick', 'Suydam Street · Bushwick', 6799.91, 1261.96, 48, -5, undefined, 'Brooklyn'),
   sidewalk('fresh-pond', 'Fresh Pond Road · Ridgewood', 8876.55, 527.68, 149, -4, undefined, 'Queens'),
   sidewalk('west-145', 'West 145th Street · Harlem', 4736.53, -12415.15, 98, -5),
@@ -305,6 +306,28 @@ export const places = [
 
 const nw = project(-74.27, 40.93),
   se = project(-73.69, 40.49)
+const picks = [
+  'kolache',
+  'bow',
+  'fifth',
+  'arcade',
+  'unisphere',
+  'met',
+  'coney',
+  'highwalk',
+  'richmond',
+  'gantry',
+  'grand-central',
+  'belvedere',
+  'bushwick',
+  'guggenheim',
+  'times-square',
+  'apollo',
+  'nybg',
+  'kosciuszko',
+]
+export const featured = picks.map((key) => places.find((p) => p.walk === key))
+
 export function constrain(p) {
   p.x = clamp(p.x, nw.x, se.x)
   p.z = clamp(p.z, nw.z, se.z)

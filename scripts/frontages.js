@@ -128,7 +128,9 @@ export function reviewed(root = '.') {
     areas,
     tasks: [...tasks.values()].sort((a, b) => (a.id < b.id ? -1 : 1)),
     signs: signs
-      .filter(({ shop }) => !shop.edit?.remove)
+      // Starr and Cypress share one purpose-built, lettered storefront model.
+      // Retain the records for review and search, not a second awning layer.
+      .filter(({ shop }) => shop.bin !== 3072636 && !shop.edit?.remove)
       .map(({ sign, shop }) => {
         const e = shop.edit
         if (!e) return sign

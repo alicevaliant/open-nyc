@@ -46,42 +46,49 @@ function skeleton() {
     }
   }
   limb(
-    7,
+    6,
     null,
     [0, -0.24, 0, 0.018],
     [0, -0.002, 0, 0.022, 0.025],
     [-0.002, 0.039, 0.003, 0.017, 0.003],
     [0.009, 0.18, -0.004, 0.015],
     [-0.014, 0.34, 0.018, 0.011],
-    [0.056, 0.69, 0.042, 0],
+    [0.038, 0.71, 0.066, 0],
   )
-  // Stagger the crotches. Each elbow also sends a finer spur into a gap
-  // between neighbouring leaf clumps.
-  function fork(base, elbow, wrist, tip, spur) {
+  // Three unequal arches support the stepped skirts of the crown. Spend
+  // fewer sides on the finest wood so each arch can fork twice.
+  function fork(base, elbow, wrist, tip, spur, twig) {
     limb(4, base, [...base, 0.012], [...elbow, 0.009], [...wrist, 0.005], [...tip, 0])
-    limb(4, base, [...elbow, 0.006], [...spur, 0])
+    limb(3, base, [...elbow, 0.006], [...spur, 0])
+    limb(3, base, [...wrist, 0.004], [...twig, 0])
   }
   fork(
     [0.009, 0.18, -0.004],
-    [0.083, 0.273, 0.011],
-    [0.178, 0.34, -0.028],
-    [0.248, 0.553, -0.048],
-    [0.117, 0.435, 0.113],
+    [0.061, 0.276, -0.009],
+    [0.166, 0.315, 0.024],
+    [0.26, 0.482, -0.04],
+    [0.108, 0.476, -0.126],
+    [0.257, 0.387, 0.104],
   )
   fork(
-    [0.001, 0.23, 0.003],
-    [-0.068, 0.285, 0.084],
-    [-0.099, 0.398, 0.156],
-    [-0.21, 0.55, 0.183],
-    [-0.19, 0.404, 0.049],
+    [-0.001, 0.25, 0.006],
+    [-0.088, 0.317, 0.065],
+    [-0.088, 0.435, 0.167],
+    [-0.178, 0.562, 0.236],
+    [-0.224, 0.451, 0.02],
+    [0.044, 0.535, 0.257],
   )
   fork(
-    [-0.007, 0.29, 0.011],
-    [-0.063, 0.349, -0.085],
-    [-0.077, 0.424, -0.162],
-    [-0.155, 0.578, -0.241],
-    [0.043, 0.481, -0.176],
+    [-0.014, 0.34, 0.018],
+    [-0.054, 0.407, -0.071],
+    [-0.124, 0.528, -0.118],
+    [-0.141, 0.653, -0.254],
+    [0.054, 0.523, -0.218],
+    [-0.236, 0.572, -0.127],
   )
+  const leader = [-0.014, 0.34, 0.018]
+  limb(3, leader, [...leader, 0.008], [0.137, 0.551, 0.109, 0])
+  limb(3, leader, [...leader, 0.006], [-0.054, 0.573, 0.221, 0])
   const geometry = new THREE.BufferGeometry()
   geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3))
   geometry.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3))

@@ -1,4 +1,7 @@
 import './style.css'
+import './finder.css'
+import { finder } from './finder.js'
+import { flyby, tours } from './flyby.js'
 import { motionKeys, motion } from './keyboard.js'
 import { frameLoop } from './budget.js'
 import { atlas } from './atlas.js'
@@ -32,6 +35,9 @@ const base = new URL('.', document.baseURI).href
 const initial = localRoute(location.hash),
   localOnly = !!initial
 function linkedPlace() {
+  if (location.hash.startsWith('#tour=')) return tours.find((t) => t.tour === location.hash.slice(6))
+  if (location.hash === '#walk=shop:7063.94,643.76,2.2296')
+    return places.find((p) => p.walk === 'kolache')
   if (!localOnly && location.hash.startsWith('#area=')) return neighborhood(location.hash.slice(6))
   if (!localOnly && location.hash.startsWith('#park=')) return property(location.hash.slice(6))
   // A shop link carries just the fitted wall frame, never contributor text.
@@ -117,6 +123,7 @@ function unlock() {
   $('#down').title = 'Descend (Q)'
 }
 function clearSelection() {
+  tour.stop()
   leaveWalk()
   request?.abort()
   unlock()
@@ -270,6 +277,7 @@ function cruise(on) {
   invalidate()
 }
 function jump(to) {
+  tour.stop()
   wheel.stop()
   cruise(false)
   const distance = Math.hypot(to.x - p.x, to.z - p.z)
@@ -281,9 +289,16 @@ function visit(place) {
   closeMenus()
   selected = place
   clearSelection()
-  jump(place.view)
+  if (place.tour) {
+    releaseControls()
+    cruise(false)
+    travel = null
+    canvas.focus()
+    tour.start(place.tour)
+  } else jump(place.view)
 }
 function play() {
+  if (tour.active) return tour.toggle()
   if (dropTarget) return
   wheel.stop()
   travel = null
@@ -301,6 +316,7 @@ $('#north').onclick = () => {
   else jump({ ...p, yaw: 0 })
 }
 function rise(amount) {
+  tour.stop()
   if (walking || dropTarget) return
   wheel.stop()
   if (locked) {
@@ -322,23 +338,27 @@ $('#labels').onclick = (e) => {
 $('#help').onclick = () => {
   releaseControls()
   cruise(false)
+  tour.pause()
   guide.showModal()
 }
 
 function destination(place) {
   const hash =
     !localOnly &&
-    (place.walk
-      ? '#walk=' + place.walk
-      : place.slug
-        ? '#place=' + place.slug
-        : place.id && (place.polygons ? '#area=' : '#park=') + place.id)
+    (place.tour
+      ? '#tour=' + place.tour
+      : place.walk
+        ? '#walk=' + place.walk
+        : place.slug
+          ? '#place=' + place.slug
+          : place.id && (place.polygons ? '#area=' : '#park=') + place.id)
   if (hash && location.hash !== hash) location.hash = hash
   else {
     visit(place)
     if (place.walk) toggleWalk()
   }
 }
+const tour = flyby($('#tour'), p, invalidate, reducedMotion, destination)
 const guideButton = $('#park-switch')
 const gardenGuide = $('#park-guide')
 function switchGuide(on) {
@@ -360,12 +380,22 @@ function switchGuide(on) {
 guideButton.onclick = () => switchGuide(gardenGuide.hidden)
 const openCity = directory($('#boroughs'), destination)
 $('#open-city').hidden = localOnly
-$('#open-city').onclick = () => {
+function openAreas(park) {
+  tour.pause()
   releaseControls()
   cruise(false)
   closeMenus()
-  switchGuide(false)
+  switchGuide(park)
   openCity()
+}
+$('#open-city').onclick = () => openAreas(false)
+const openFinder = finder($('#finder'), p, destination, openAreas, localOnly)
+$('#browse').onclick = () => {
+  releaseControls()
+  cruise(false)
+  tour.pause()
+  closeMenus()
+  openFinder()
 }
 const closeSearch = search({
   input: $('#query'),
@@ -383,6 +413,7 @@ const closeSearch = search({
   },
   localOnly,
   onOpen() {
+    tour.pause()
     releaseControls()
     cruise(false)
   },
@@ -483,11 +514,13 @@ async function inspectBuilding(x, y) {
     ? buildingSummary({ ...r, lotUse: uses.get(r.bbl) })
     : ''
   building.querySelector('.architecture').textContent =
-    hit.bin === 3043688
-      ? 'Wonderville · 1186 Broadway\nShared building · illustrated from 2019–23 photos'
-      : exterior
-        ? exteriorFacts(exterior).join('\n')
-        : 'Illustrated façade · No matched exterior record'
+    hit.bin === 3072636
+      ? 'Kings Kolache · 321 Starr Street, Unit F\nShared building · illustrated storefronts on Starr and Cypress'
+      : hit.bin === 3043688
+        ? 'Wonderville · 1186 Broadway\nShared building · illustrated from 2019–23 photos'
+        : exterior
+          ? exteriorFacts(exterior).join('\n')
+          : 'Illustrated façade · No matched exterior record'
 }
 const pointers = new Map()
 function zoom(x, y, scale) {
@@ -499,6 +532,7 @@ function separation() {
   return Math.max(8, Math.hypot(a.x - b.x, a.y - b.y))
 }
 canvas.onpointerdown = (e) => {
+  tour.stop()
   wheel.stop()
   canvas.setPointerCapture(e.pointerId)
   pointers.set(e.pointerId, e)
@@ -553,6 +587,7 @@ canvas.addEventListener(
       turn(p.yaw, p.pitch, Math.exp(delta))
       return
     }
+    tour.stop()
     travel = null
     wheelX = e.clientX
     wheelY = e.clientY
@@ -567,6 +602,7 @@ const showAtlas = atlas(view, select, ({ x, z }) => {
   jump(constrain({ x, z: z + 145, y: 230, yaw: 0, pitch: Math.atan2(230 - view.ground(x, z), 145) }))
 })
 $('#open-atlas').onclick = () => {
+  tour.pause()
   releaseControls()
   cruise(false)
   closeMenus()
@@ -593,7 +629,7 @@ function aimPoint() {
 function walkUI() {
   document.body.classList.toggle('walking', walking)
   $('#walk').setAttribute('aria-pressed', String(walking))
-  $('#walk span').textContent = walking ? 'Back' : dropTarget ? 'Cancel' : 'Walk'
+  $('#walk span').textContent = walking ? 'Fly up' : dropTarget ? 'Cancel' : 'Walk'
   $('#walk').title = walking ? 'Return to flight (G)' : 'Walk nearby (G)'
   $('#play').title = walking ? 'Walk or pause (Space)' : 'Start or pause flight (Space)'
   $('#street-name').hidden = !walking
@@ -616,6 +652,7 @@ function leaveWalk() {
   walkUI()
 }
 function toggleWalk() {
+  tour.stop()
   closeSubway()
   closeMenus()
   canvas.focus()
@@ -668,10 +705,23 @@ function streetReadout() {
   $('#height span').textContent = boosted ? 'Running' : 'On foot'
 }
 addEventListener('keydown', (e) => {
-  if (guide.open || $('#boroughs').open || $('#atlas').open || e.metaKey || e.ctrlKey || e.altKey) return
+  if (
+    $('#finder').open ||
+    guide.open ||
+    $('#boroughs').open ||
+    $('#atlas').open ||
+    e.metaKey ||
+    e.ctrlKey ||
+    e.altKey
+  )
+    return
   const k = e.key.toLowerCase()
   if (rail?.below && [' ', '=', '+', '-', 'b', 'e', 'q'].includes(k)) return
   if (k === 'escape') {
+    if (tour.active) {
+      closeMenus()
+      return tour.stop()
+    }
     if (rail?.below) {
       releaseControls()
       return rail.surface()
@@ -691,8 +741,20 @@ addEventListener('keydown', (e) => {
     (k === ' ' && e.target.matches('input'))
   )
     return
+  if (k === '/' || k === 'x') {
+    e.preventDefault()
+    if (!e.repeat) {
+      if (k === '/') {
+        $('#query').focus()
+        $('#query').click()
+      } else $('#browse').click()
+    }
+    return
+  }
+  if (e.target.matches('input[type=range]') && k.startsWith('arrow')) return
   if (k === 'shift' || e.shiftKey) setBoost(true)
   if (motionKeys.includes(k)) {
+    tour.stop()
     if (!building.hidden) closeBuilding()
     if (dropTarget || (walking && (k === 'q' || k === 'e'))) return
     wheel.stop()
@@ -733,6 +795,7 @@ addEventListener('keyup', (e) => {
 addEventListener('blur', releaseControls)
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) {
+    tour.pause()
     releaseControls()
     cruise(false)
   }
@@ -827,7 +890,8 @@ function frame(t) {
   requested = false
   const dt = Math.min(0.12, (t - last) / 1000)
   last = t
-  if (travel) {
+  if (tour.active) tour.tick(dt)
+  else if (travel) {
     const progress = travel.duration ? Math.max(0, Math.min(1, (t - travel.start) / travel.duration)) : 1
     Object.assign(p, interpolate(travel.from, travel.to, progress))
     if (progress === 1) travel = null
@@ -839,7 +903,7 @@ function frame(t) {
     wheelTime = t
     zoom(wheelX, wheelY, wheel.step(elapsed))
   }
-  const moving = cruising || keys.size > 0 || wheel.active
+  const moving = tour.playing || cruising || keys.size > 0 || wheel.active
   const status = view.draw(p, t, dropTarget || travel?.to, mode, moving)
   if (dropTarget) tryLanding(status.pending)
   failed = status.failed || status.photos.failed
@@ -865,8 +929,10 @@ function frame(t) {
   if (walking) streetReadout()
   else $('#height span').textContent = Math.round(p.y) + ' m'
   $('#north b').style.transform = `rotate(${-p.yaw}rad)`
-  drawMap(selected?.id ? selected : null)
-  if (!walking) showLabels()
+  if (!tour.active) {
+    drawMap(selected?.id ? selected : null)
+    if (!walking) showLabels()
+  }
   if (travel || moving) invalidate()
 }
 setInterval(() => {
@@ -949,5 +1015,6 @@ async function showSubway(id, platform = false) {
 $('#subway').onclick = () => ($('#rail-panel').hidden ? showSubway() : closeSubway())
 if (subwayLink()) showSubway(subwayLink())
 else if (initial && !initial.error) select(initial)
+else if (!initial && selected.tour) tour.start(selected.tour)
 else if (!initial && selected.walk) toggleWalk()
 invalidate()

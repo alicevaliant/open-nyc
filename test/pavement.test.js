@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { layout } from '../src/road-layout.js'
 import { pavement } from '../src/pavement.js'
+import { indexSurface } from '../src/surfaces.js'
 
 const origin = { x: 0, z: 0 }
 
@@ -51,6 +52,30 @@ test('joints stay in street metres on both curbs across camera crops and a tile 
         assert.ok(Math.abs(detail[i + 1] - (across - edge)) < 0.0001)
       }
       assert.equal(sides.size, 2)
+    }
+  }
+})
+
+test('skip lines retain their 10 ft / 30 ft cadence through a split stripe and camera crops', () => {
+  for (const tiles of [
+    [[-500, 0, 500, 0, 7, 1]],
+    [
+      [-500, 0, 13, 0, 7, 1],
+      [13, 0, 500, 0, 7, 1],
+    ],
+  ]) {
+    for (const eye of [origin, { x: 200, z: 0 }]) {
+      const { position, index, detail } = layout(tiles, eye).paving
+      const height = indexSurface(position, index)
+      for (const t of [-1.55, 1.55]) {
+        for (const x of [12.2, 12.9, 13.1, 15.2, 24.4]) assert.ok(height(x, t) > -0.84)
+        for (const x of [12.1, 15.3, 20, 24.3]) assert.ok(height(x, t) < -0.84)
+      }
+      for (let i = 0; i < detail.length; i += 3) {
+        if (detail[i + 2] !== -6) continue
+        assert.equal(detail[i], 3)
+        assert.ok(Math.abs(detail[i + 1] - (1.5 + position[i + 2] / 3.1)) < 1e-5)
+      }
     }
   }
 })

@@ -7,6 +7,7 @@ import { oculus } from './oculus.js'
 import { cathedral } from './cathedral.js'
 import { flatiron } from './flatiron.js'
 import { parkHouse } from './park-house.js'
+import { eldorado } from './eldorado.js'
 import { spiral } from './spiral.js'
 
 // Share optional inventories across this worker's tile requests, not the
@@ -119,6 +120,9 @@ function circleShell(id, a, offset) {
   )
 }
 export function shellFor(key) {
+  if (key === '4825,6155')
+    return (id, a, extent) =>
+      extent === 4096 && id === 2708795642 && a.x === 2648 && a.y === 2094 ? eldorado : null
   if (key === '4829,6150' || key === '4829,6151') {
     const edge = key === '4829,6150' ? 4096 : 0
     return (id, a, extent) =>

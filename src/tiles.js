@@ -417,7 +417,19 @@ export function buildLayers(layers, tx, ty, match, walls, uses, { lots, replacem
       const record = match(f, rings)
       // Keep setbacks and spires. Only replace low, ground-based massing when
       // there's a city height; don't turn a neighboring podium into a tower.
-      const h = base <= 0 && y <= 15 && record?.height > 2 && record.height < 50 ? record.height : y
+      // 321 Starr has a low shop roof and a taller setback, not one full-height slab.
+      const bakery =
+        tx === 4827 &&
+        ty === 6160 &&
+        f.extent === 4096 &&
+        f.id === 33647440 &&
+        origin.x === 3234 &&
+        origin.y === 1533
+      const h = bakery
+        ? 4.68
+        : base <= 0 && y <= 15 && record?.height > 2 && record.height < 50
+          ? record.height
+          : y
       const modern = record?.year
         ? record.year >= 1960 && h > 35
         : h > 75 && (colour?.startsWith('#') || random() < 0.42)

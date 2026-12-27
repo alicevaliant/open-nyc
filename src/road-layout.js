@@ -20,11 +20,14 @@ const slab = -2,
   roadBed = -5,
   marking = -6
 const parkingWidth = 2.35
+// NYC DOT Typical Pavement Markings, TSC-1: 10 ft stripe, 30 ft skip.
+const dash = 3.048,
+  period = dash * 4
 const asphalt = -0.86,
   pavement = -0.68,
   stripe = -0.834
-const paint = 0xfff6dc,
-  yellow = 0xffbe32
+const paint = 0xfffbef,
+  yellow = 0xffc134
 export const fleet = [
   ['taxi', 0xffae0a],
   ['suv', 0x263141],
@@ -110,7 +113,7 @@ export function layout(tiles, p, municipal) {
   const m = new Batch(),
     props = []
   let limit = detailLimit
-  function frame(road) {
+  function frame(road, travel, lanes) {
     const { x, z, dx, dz } = road
     // Project onto the street axis, not the start of this tile or camera crop.
     const station = x * dx + z * dz
@@ -125,6 +128,12 @@ export function layout(tiles, p, municipal) {
         const edge = road.w + (kind === slab ? curbWidth : 0)
         return m.vertex(a, y, b, color, t - Math.sign(t) * edge, kind, station + s)
       }
+      if (kind === marking) {
+        // Fractional lane position lets tires scour the bars of a crosswalk
+        // without painting wheel tracks through overlapping intersection beds.
+        const left = road.w < 4 && road.oneWay ? -road.w : -travel / 2
+        return m.vertex(a, y, b, color, ((t - left) * lanes) / travel, kind, lanes)
+      }
       return m.vertex(a, y, b, color, 1, kind, s)
     }
     function rect(a, b, l, r, y, color, kind = 0) {
@@ -136,7 +145,7 @@ export function layout(tiles, p, municipal) {
         vertex(a, r, y, color, kind),
       )
     }
-    return { point, rect, vertex, road }
+    return { point, rect, vertex, road, station }
   }
   function curb({ rect, vertex, road }, w, side, start, end, cap = true) {
     if (m.indices.length >= limit) return
@@ -144,11 +153,11 @@ export function layout(tiles, p, municipal) {
     const l = side * w
     const outer = side * (w + sidewalkWidth(w))
     rect(start, end, l, outer, pavement, 0xc8c3b9, slab)
-    rect(start, end, l, l + curbWidth * side, pavement + 0.015, 0xe6dfd1, curbStone)
-    rect(start, end, l, l - 0.29 * side, asphalt + 0.009, 0x393c45, gutter)
+    rect(start, end, l, l + curbWidth * side, pavement + 0.015, 0xdad9d3, curbStone)
+    rect(start, end, l, l - 0.29 * side, asphalt + 0.009, 0x505257, gutter)
     function face(a, b, c, d) {
       if (m.indices.length >= limit) return
-      const v = (s, t, h) => vertex(s, t, h, 0x918c84, b === d ? curbStone : 0)
+      const v = (s, t, h) => vertex(s, t, h, 0x9d9d99, b === d ? curbStone : 0)
       m.quad(v(a, b, pavement), v(c, d, pavement), v(c, d, footing), v(a, b, footing))
     }
     face(start, l, end, l)
@@ -163,7 +172,7 @@ export function layout(tiles, p, municipal) {
     const { w, length, along, distance } = road
     if (distance > 205) continue
     const { rect } = frame(road)
-    rect(Math.max(0, along - 222), Math.min(length, along + 222), -w, w, asphalt, 0x535762, roadBed)
+    rect(Math.max(0, along - 222), Math.min(length, along + 222), -w, w, asphalt, 0x696b70, roadBed)
   }
   for (const road of roads) {
     const { w, length, along, distance, cuts } = road
@@ -182,8 +191,11 @@ export function layout(tiles, p, municipal) {
   for (const r of runs) {
     if (m.indices.length >= detailLimit) break
     const { x, z, dx, dz, w, oneWay, lo, hi, begin, finish } = r
-    const f = frame(r)
-    const { point, rect } = f
+    const parking = w < 4 && oneWay ? parkingWidth : parkingWidth * 2
+    const travel = Math.max(oneWay ? 2.8 : 5.6, 2 * w - parking)
+    const lanes = oneWay ? Math.floor(travel / 2.8) : 2 * Math.floor(travel / 5.6)
+    const f = frame(r, travel, lanes)
+    const { point, rect, station } = f
     const seed = mix(Math.round(x * 17) + Math.imul(Math.round(z * 17), 7237))
     const angle = Math.atan2(-dx, -dz)
     const signal = Math.abs(dx) > Math.abs(dz) ? 'red' : 'green'
@@ -201,21 +213,19 @@ export function layout(tiles, p, municipal) {
       prop(variant, s, t, asphalt, angle + (dir < 0 ? Math.PI : 0))
     }
     if (!oneWay) {
-      for (const t of [-0.145, 0.145]) rect(a, b, t - 0.065, t + 0.065, stripe, yellow, marking)
+      for (const t of [-0.11, 0.11]) rect(a, b, t - 0.052, t + 0.052, stripe, yellow, marking)
     }
     // Don't stripe a second travel lane unless it fits between centerline
     // and parking; the narrow stripe near each curb isn't another lane.
     if (w >= 5) {
-      const travel = (w - parkingWidth) * (oneWay ? 2 : 1)
-      const lanes = Math.floor(travel / 2.8)
-      function dashes(t) {
-        for (let s = Math.ceil(a / 8) * 8; s < b - 0.2; s += 8)
-          rect(s, Math.min(s + 3, b), t - 0.075, t + 0.075, stripe, paint, marking)
-      }
+      const first = Math.floor((station + a) / period) * period - station
       for (let i = 1; i < lanes; i++) {
-        const t = (travel * i) / lanes
-        dashes(oneWay ? t - travel / 2 : t)
-        if (!oneWay) dashes(-t)
+        if (!oneWay && i === lanes / 2) continue
+        const t = travel * (i / lanes - 0.5)
+        for (let s = first; s < b; s += period) {
+          if (s + dash <= a) continue
+          rect(Math.max(a, s), Math.min(s + dash, b), t - 0.076, t + 0.076, stripe, paint, marking)
+        }
       }
     }
     for (const side of [-1, 1]) {

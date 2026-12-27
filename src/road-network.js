@@ -1,5 +1,6 @@
 import { TILE, clamp } from './geo.js'
 import { parkIndex } from './relief.js'
+import { terrainEye } from './terrain.js'
 
 // OpenMapTiles has buffered linework. Clip each road to its owning tile
 // before joining adjacent tiles, otherwise the same curb gets two rows of cars.
@@ -54,6 +55,15 @@ function intersect(a, b) {
   cut(b, u, a, t, -det)
 }
 
+// The survey rectangle extends past the terrain. CPW and Fifth lie up to
+// five metres inside its blank margins. Keep the whole avenue and its city
+// approaches, but not roads that continue into the surveyed park interior.
+function parkMargin(x, z, dx, dz) {
+  const a = terrainEye({ x, z }).u,
+    b = terrainEye({ x: x + dx, z: z + dz }).u
+  return Math.max(a, b) < 7 || Math.min(a, b) > 864 - 7
+}
+
 export function blocks(tiles, p) {
   const nearby = []
   for (const data of tiles)
@@ -69,7 +79,11 @@ export function blocks(tiles, p) {
       const along = (p.x - x) * dx + (p.z - z) * dz
       const t = clamp(along, 0, length)
       const distance = Math.hypot(x + dx * t - p.x, z + dz * t - p.z)
-      if (distance > 255 || parkIndex(x + dx * t, z + dz * t) >= 0) continue
+      if (distance > 255) continue
+      // A transverse can end just outside the survey at Fifth. Looking only
+      // at the closest point would spawn its lamps in the park as we pass.
+      const inPark = parkIndex(x + dx * t, z + dz * t) >= 0 || parkIndex(x + u / 2, z + v / 2) >= 0
+      if (inPark && !parkMargin(x, z, u, v)) continue
       nearby.push({
         x,
         z,

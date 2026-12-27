@@ -83,3 +83,27 @@ test('changing stand membership does not change a tree’s pose, palette or redu
     assert.deepEqual(color, other)
   }
 })
+
+test('the distant layer keeps the tree height; lower clumps reach the forks but clear the walk', () => {
+  const trees = Array.from({ length: 48 }, (_, i) => point(i * 4.3, i * 0.51, [4, 6, 16, 31][i % 4]))
+  const [, crowns] = plant(trees)
+  const widths = []
+  const matrix = new THREE.Matrix4()
+  for (const [i, { y, height }] of trees.entries()) {
+    crowns.getMatrixAt(i, matrix)
+    const peak = matrix.elements[13] - y
+    const top = peak + matrix.elements[5] / 2
+    assert.ok(top >= height && top <= 1.05 * height)
+    if (height === 16) widths.push(matrix.elements[0])
+    let low = peak
+    for (let j = 0; j < 4; j++) {
+      crowns.getMatrixAt(i + j * trees.length, matrix)
+      const center = matrix.elements[13] - y
+      const radius = matrix.elements[5] / 2
+      assert.ok(center - radius >= 2.4 && center + radius <= top + 1e-5)
+      low = Math.min(low, center)
+    }
+    if (height >= 16) assert.ok(peak - low > 0.18 * height)
+  }
+  assert.ok(Math.max(...widths) > 1.3 * Math.min(...widths))
+})

@@ -9,6 +9,7 @@ import { parkLandmarks } from './park-landmarks.js'
 import { indexSurface } from './surfaces.js'
 import mapped from './park-fixtures.json' with { type: 'json' }
 import { parkFixtures } from './park-fixtures.js'
+import { parkEdge } from './park-edge.js'
 import { parkWalk } from './park-walk.js'
 import { belvedere } from './belvedere.js'
 import { needle, needleClearing } from './needle.js'
@@ -67,6 +68,7 @@ export async function buildPark(material, limit) {
     bethesda(ground),
     balto(ground),
     northgarden(ground),
+    ...parkEdge(survey),
   ]
   const art = batches.map((batch) => {
     const object = mesh(batch, material)

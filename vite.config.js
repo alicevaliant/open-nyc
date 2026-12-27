@@ -21,6 +21,7 @@ export default {
           centralPark: [
             './src/park-landmarks.js',
             './src/park-finish.js',
+            './src/park-edge.js',
             './src/belvedere.js',
             './src/bethesda.js',
             './src/mallart.js',
@@ -57,6 +58,16 @@ export default {
             './src/marcus.js',
           ],
           grove: ['./src/plaza.json', './src/branches.js'],
+          streetscapes: [
+            './src/amnh.js',
+            './src/metsteps.js',
+            './src/yorkville.js',
+            './src/apollo.js',
+            './src/starr.js',
+            './src/kolache.js',
+            './src/carnegie.js',
+            './src/tower-finish.js',
+          ],
           bridges: [
             './src/brooklyn-bridge.js',
             './src/manhattan-bridge.js',

@@ -6,6 +6,9 @@ import { stream, mesh } from './world.js'
 import { aerial } from './aerial.js'
 import { paint } from './paint.js'
 import { low } from './low.js'
+import { kolache } from './kolache.js'
+import { starr } from './starr.js'
+import { carnegie } from './carnegie.js'
 import { amnh } from './amnh.js'
 import { metsteps } from './metsteps.js'
 import { yorkville } from './yorkville.js'
@@ -139,6 +142,8 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     { area: { x: 2221, z: -4263 }, models: { terminal } },
     { area: { x: -601, z: 794 }, models: { exchange } },
     { area: { x: 3549, z: -10501 }, models: { low } },
+    { area: { x: 7064, z: 649 }, models: { kolache, starr } },
+    { area: { x: 3880, z: -7826 }, models: { carnegie } },
     { area: { x: 2614, z: -7453 }, models: { amnh } },
     { area: { x: 3480, z: -7255 }, models: { metsteps } },
     { area: { x: 4190, z: -7148 }, models: { yorkville } },

@@ -7,8 +7,22 @@ import { indexSurface } from './surfaces.js'
 export function parkWalk({ ground, surface }, batches) {
   const bridge = bowWalk(ground)
   const layers = batches.map(({ position, walkIndex, topIndex }) => {
+    // Keep distant wall sectors out of both collision setup and queries.
+    let west = Infinity,
+      east = -Infinity,
+      north = Infinity,
+      south = -Infinity
+    for (const index of walkIndex) {
+      const x = position[index * 3],
+        z = position[index * 3 + 2]
+      west = Math.min(west, x)
+      east = Math.max(east, x)
+      north = Math.min(north, z)
+      south = Math.max(south, z)
+    }
     let floor, upper
     return (x, z, h, previous) => {
+      if (!topIndex && (x < west || x > east || z < north || z > south)) return h
       floor ??= indexSurface(position, walkIndex)
       h = floor(x, z, h)
       if (topIndex && previous > 19.5) {
