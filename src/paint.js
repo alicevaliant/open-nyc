@@ -28,6 +28,7 @@ export function paint(imagery) {
     night: { value: 0 },
     time: { value: 0 },
     highlight: { value: 0 },
+    cutaway: { value: 0 },
     story: { value: 0 },
     parkMap: { value: null },
   }
@@ -69,7 +70,7 @@ export function paint(imagery) {
       air +
       samplePhoto +
       `
-    uniform float time, highlight, story;
+    uniform float time, highlight, story, cutaway;
     varying float selected;
     uniform sampler2D parkMap;
     varying vec3 info,color,facade;
@@ -129,6 +130,15 @@ export function paint(imagery) {
         if(info.z>7.5){
           col*=.85+.19*noise(world.xz*.061)+.11*noise(world.xz*.54);
           col=mix(col,photo.rgb,photo.a*.25);
+          // Illustrate joints in the plaza paving, not the lawns and planting beds.
+          if(d<45. && world.y> -1.08 && distance(world.xz,vec2(1138.,-2430.))<142.){
+            vec2 slab=mat2(.875,-.485,.485,.875)*world.xz/vec2(.62,.38);
+            slab.x+=.5*mod(floor(slab.y),2.);
+            vec2 joint=abs(fract(slab)-.5);
+            float line=smoothstep(.47,.497,max(joint.x,joint.y));
+            vec3 paver=vec3(.73,.655,.58)*(.94+.12*hash(floor(slab))-.24*line);
+            col=mix(paver,col,smoothstep(8.,45.,d));
+          }
         }else if(park){
           float grain=noise(world.xz*.071)*.13+noise(world.xz*.54)*.055-.09;
           if(parkWater){
@@ -316,6 +326,7 @@ export function paint(imagery) {
         col=palette(shaded,evening,dark)+glow*vec3(1.,.77,.47)*(night*.80+dusk*.24);
       }
       col=mix(col,vec3(1.,.39,.08),.19*selected*highlight);
+      if(cutaway>.5)col=vec3(.035,.083,.14)+vec3(.21,.32,.41)*dot(col,vec3(.25,.6,.15));
       gl_FragColor=vec4(col,1.);
     }`,
   })

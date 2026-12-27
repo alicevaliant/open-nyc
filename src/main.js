@@ -47,9 +47,11 @@ function invalidate() {
   requested = true
   schedule()
 }
-let view
+let view, rail, loadingRail
 try {
-  view = viewport(canvas, invalidate, localOnly)
+  view = viewport(canvas, invalidate, localOnly, {
+    beforeRender: (point, roads) => rail?.update(point, roads),
+  })
 } catch (error) {
   message.textContent = 'This view needs WebGL 2. Try a browser with hardware acceleration enabled.'
   throw error
@@ -130,6 +132,7 @@ function facts(r) {
   $('#facts').textContent = buildingSummary(r)
 }
 async function select(r) {
+  closeSubway()
   wheel.stop()
   clearSelection()
   closeMenus()
@@ -202,11 +205,13 @@ addEventListener('hashchange', () => {
     return
   }
   if (!next) {
+    if (subwayLink()) return showSubway(subwayLink())
     visit(linkedPlace() || places[0])
     if (selected.walk) toggleWalk()
     return
   }
   if (next.error) {
+    closeSubway()
     clearSelection()
     routeError = next.error
     return
@@ -241,6 +246,7 @@ function jump(to) {
   travel = { from: { ...p }, to, start: performance.now(), duration }
 }
 function visit(place) {
+  closeSubway()
   closeMenus()
   selected = place
   clearSelection()
@@ -351,11 +357,10 @@ function closeBuilding() {
 $('#close-building').onclick = closeBuilding
 async function inspectBuilding(x, y) {
   closeBuilding()
-  const hit = pickBuilding(
-    view.camera,
-    { x: (2 * x) / innerWidth - 1, y: 1 - (2 * y) / innerHeight },
-    view.nearbyBuildings(),
-  )
+  const ndc = { x: (2 * x) / innerWidth - 1, y: 1 - (2 * y) / innerHeight }
+  const station = rail?.pick(ndc)
+  if (station) return showSubway(station, true)
+  const hit = pickBuilding(view.camera, ndc, view.nearbyBuildings())
   if (!hit) return
   if (cruising) cruise(false)
   const id = pickId
@@ -375,6 +380,7 @@ async function inspectBuilding(x, y) {
 }
 const pointers = new Map()
 function zoom(x, y, scale) {
+  if (rail?.below) return
   dolly(p, view.camera, view.ground, (2 * x) / innerWidth - 1, 1 - (2 * y) / innerHeight, scale)
 }
 function separation() {
@@ -415,6 +421,10 @@ canvas.onpointermove = (e) => {
     return turn(p.yaw - (e.x - prev.x) * scale, p.pitch - (e.y - prev.y) * scale)
   } else {
     const sensitivity = (view.camera.fov * rad) / innerHeight
+    if (rail?.below) {
+      rail.move(0, 0, (prev.x - e.x) * sensitivity, (prev.y - e.y) * sensitivity)
+      return invalidate()
+    }
     p.yaw -= (e.x - prev.x) * sensitivity
     p.pitch -= (e.y - prev.y) * sensitivity
     if (walking) walker.look()
@@ -427,7 +437,7 @@ canvas.addEventListener(
   (e) => {
     e.preventDefault()
     const delta = wheelDelta(e)
-    if (!delta || walking || dropTarget) return
+    if (!delta || walking || dropTarget || rail?.below) return
     if (locked) {
       turn(p.yaw, p.pitch, Math.exp(delta))
       return
@@ -449,6 +459,7 @@ $('#open-atlas').onclick = () => {
   releaseControls()
   cruise(false)
   closeMenus()
+  closeSubway()
   showAtlas(walking ? p : aimPoint())
 }
 function aimPoint() {
@@ -494,6 +505,7 @@ function leaveWalk() {
   walkUI()
 }
 function toggleWalk() {
+  closeSubway()
   closeMenus()
   canvas.focus()
   if (flight) return leaveWalk()
@@ -508,12 +520,21 @@ function toggleWalk() {
 }
 function tryLanding(pending) {
   if (walker.drop(dropTarget)) {
-    if (dropTarget.streetView) Object.assign(p, dropTarget.streetView)
+    if (dropTarget.entrance) {
+      const e = dropTarget.entrance
+      p.yaw = Math.atan2(e.x - p.x, p.z - e.z)
+      p.pitch = 0.065
+    }
+    if (dropTarget.streetView) {
+      const { yaw, pitch } = dropTarget.streetView
+      Object.assign(p, { yaw, pitch })
+    }
     walking = true
+    loadSubway().catch((error) => console.warn('Subway stairs unavailable', error))
     locked = false
     dropTarget = null
     $('#hint').textContent =
-      'Tap a building  ·  Drag to look  ·  WASD to walk  ·  Shift to run  ·  G to return'
+      'Tap a building or subway stair  ·  Drag to look  ·  WASD to walk  ·  G to return'
     walkUI()
   } else if (!pending) {
     leaveWalk()
@@ -526,14 +547,21 @@ function tryLanding(pending) {
 }
 $('#walk').onclick = toggleWalk
 function streetReadout() {
-  $('#street-name').textContent = walker.label() || 'Street level'
+  $('#street-name').textContent =
+    walker.label() || (Math.hypot(p.x - 1164, p.z + 2472) < 45 ? 'Union Square Park' : 'Street level')
   $('#height span').textContent = boosted ? 'Running' : 'On foot'
 }
 const motionKeys = ['w', 'a', 's', 'd', 'q', 'e', 'arrowleft', 'arrowright', 'arrowup', 'arrowdown']
 addEventListener('keydown', (e) => {
   if (guide.open || $('#atlas').open || e.metaKey || e.ctrlKey || e.altKey) return
   const k = e.key.toLowerCase()
+  if (rail?.below && [' ', '=', '+', '-', 'b', 'e', 'q'].includes(k)) return
   if (k === 'escape') {
+    if (rail?.below) {
+      releaseControls()
+      return rail.surface()
+    }
+    if (!$('#rail-panel').hidden) return closeSubway()
     if (!building.hidden) return closeBuilding()
     if (flight) leaveWalk()
     wheel.stop()
@@ -544,7 +572,7 @@ addEventListener('keydown', (e) => {
   }
   if (
     e.defaultPrevented ||
-    e.target.matches('input[type=search]') ||
+    e.target.matches('input[type=search],select') ||
     (k === ' ' && e.target.matches('input'))
   )
     return
@@ -571,6 +599,8 @@ addEventListener('keydown', (e) => {
     if (!e.repeat) inspectBuilding(innerWidth / 2, innerHeight / 2)
   } else if (k === 'g') {
     if (!e.repeat) toggleWalk()
+  } else if (k === 't') {
+    if (!e.repeat) $('#subway').click()
   } else if (k === 'b') $('#open-atlas').click()
   else if (k === 'r') $('#reset').click()
   else if (k === '+' || k === '=') rise(50)
@@ -648,6 +678,15 @@ function showLabels() {
 }
 const axis = (a, b) => Number(keys.has(a)) - Number(keys.has(b))
 function advance(dt) {
+  if (rail?.below) {
+    const step = dt * (boosted ? 4 : 1.95)
+    return rail.move(
+      axis('w', 's') * step,
+      axis('d', 'a') * step,
+      axis('arrowright', 'arrowleft') * dt * 1.15,
+      axis('arrowdown', 'arrowup') * dt * 0.78,
+    )
+  }
   p.yaw += axis('arrowright', 'arrowleft') * dt * 1.15
   p.pitch += axis('arrowdown', 'arrowup') * dt * 0.78
   if (walking) return walker.move(axis('w', 's') + (cruising ? 1 : 0), axis('d', 'a'), dt, boosted)
@@ -705,6 +744,77 @@ function frame(t) {
 setInterval(() => {
   if (failed) invalidate()
 }, 5000)
-if (initial && !initial.error) select(initial)
+function subwayLink() {
+  return /^#subway=([A-Z0-9]+|union-square)$/.exec(location.hash)?.[1]
+}
+function goToStation(to) {
+  clearSelection()
+  releaseControls()
+  cruise(false)
+  travel = null
+  Object.assign(p, to)
+  canvas.focus()
+}
+function stationWalk(point) {
+  closeSubway()
+  clearSelection()
+  travel = null
+  toggleWalk()
+  if (dropTarget)
+    Object.assign(dropTarget, {
+      x: point.x + 5.25,
+      z: point.z + 2.91,
+      yaw: -1.06,
+      entrance: point,
+      streetView: null,
+    })
+}
+async function loadSubway() {
+  loadingRail ??= import('./subway.js')
+    .then((m) => m.subway(view, localOnly, invalidate, goToStation, stationWalk))
+    .then((result) => {
+      rail = result
+      invalidate()
+      return rail
+    })
+    .catch((error) => {
+      loadingRail = null
+      throw error
+    })
+  return loadingRail
+}
+let railRequest = 0
+function closeSubway() {
+  if ($('#rail-panel').hidden) return
+  railRequest++
+  $('#rail-panel').hidden = true
+  $('#subway').setAttribute('aria-pressed', 'false')
+  rail?.close()
+  releaseControls()
+}
+async function showSubway(id, platform = false) {
+  const point = walking ? { ...p } : aimPoint(),
+    request = ++railRequest
+  closeMenus()
+  clearSelection()
+  cruise(false)
+  releaseControls()
+  $('#rail-status').textContent = 'Loading subway…'
+  $('#rail-panel').hidden = false
+  $('#subway').setAttribute('aria-pressed', 'true')
+  try {
+    const layer = await loadSubway()
+    if (request === railRequest) {
+      layer.open(point, id)
+      if (platform) layer.enter()
+    }
+  } catch (error) {
+    console.warn(error)
+    $('#rail-status').textContent = 'Subway unavailable. Toggle to retry.'
+  }
+}
+$('#subway').onclick = () => ($('#rail-panel').hidden ? showSubway() : closeSubway())
+if (subwayLink()) showSubway(subwayLink())
+else if (initial && !initial.error) select(initial)
 else if (!initial && selected.walk) toggleWalk()
 invalidate()

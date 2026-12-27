@@ -67,6 +67,16 @@ export const places = [
     walk: 'brownstones',
     streetView: { yaw: 46 * rad, pitch: -14 * rad },
   },
+  {
+    ...place('Union Square · 14th Street', 'Manhattan', -73.99025855, 40.73451546, -61, 59, 90, 9),
+    walk: 'union-square',
+    streetView: { yaw: -69 * rad, pitch: 4 * rad },
+  },
+  {
+    ...place('Union Square Park', 'Manhattan', -73.99010984, 40.73616049, 35, 100, 136, 12),
+    walk: 'union-park',
+    streetView: { yaw: 83 * rad, pitch: -0.035, plaza: true },
+  },
   place('Bryant Park', 'Manhattan', -73.9836, 40.7536, 29, 242, 240),
   place('Flushing Meadows Corona Park', 'Queens', -73.8448, 40.7464, 23, 280, 740),
   place('Van Cortlandt Park', 'The Bronx', -73.8937, 40.8975, 44, 290, 750),

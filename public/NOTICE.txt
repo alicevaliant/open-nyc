@@ -22,6 +22,23 @@ City of New York: building exterior attributes, matched by BIN (December 2026).
 Empire State Building limestone facing: https://www.esbnyc.com/about/architecture-design
 Colors and architectural details are interpretations, not city-provided images.
 
+Union Square Park: © OpenStreetMap contributors, ODbL 1.0, via Overpass
+2026-12-27 UTC. Selected benches, lamps, fence and path runs and flagstaff.
+Fixture profiles, elevations, paving and decorative details are illustrative.
+Independence Flagstaff: https://www.nycgovparks.org/parks/union-square-park/monuments/766
+
+Subway: data obtained from the Metropolitan Transportation Authority (MTA).
+Station coordinates, schedule and representative shapes: GTFS subway feed,
+20261028-fall-2026-pick-with-long-term-supplements.
+https://rrgtfsfeeds.s3.amazonaws.com/gtfs_subway.zip
+MTA Subway Stations: https://data.ny.gov/d/39hk-dx4f
+MTA Subway Entrances and Exits: https://data.ny.gov/d/i9wp-a4ja
+GTFS Realtime subway reports (seven unmodified feed samples, 2026-12-27 UTC;
+local dev and preview servers can also relay updated feeds):
+https://api.mta.info/  https://www.mta.info/developers/terms-and-conditions
+Independent visualization. Train positions, station interiors, track layouts,
+platforms and elevations are estimates or illustrations. Not for navigation.
+
 Central Park relief, canopy and surface map (central-park.gz):
 - USGS public LiDAR, NY_NewYorkCity EPT, sampled through depth 7. Ground
   smoothed, water levelled, elevations eased to the city plane at the edge.

@@ -1,4 +1,11 @@
+import { relay } from './scripts/relay.js'
+
+function subway(server) {
+  server.middlewares.use(relay())
+}
+
 export default {
+  plugins: [{ name: 'subway', configureServer: subway, configurePreviewServer: subway }],
   base: './',
   server: { host: '127.0.0.1', port: 5180, strictPort: true },
   build: {

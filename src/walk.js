@@ -18,6 +18,14 @@ const footprint = [
 const sidewalk = (h) => (h >= -1.04 && h <= -0.98) || (h >= -0.71 && h <= -0.64)
 
 export function landing(tiles, target, surface) {
+  // The mapped plaza is a pedestrian path, not a vehicle curb. Prefer the
+  // surveyed stop only while the whole footprint still sits on that path.
+  if (target.streetView?.plaza) {
+    const { x, z } = target
+    const path = (x, z) => Math.abs(surface(x, z) + 1.05) < 0.01
+    if (path(x, z) && footprint.every(([a, b]) => path(x + 2 * a, z + 2 * b)))
+      return { x, z, y: eye - 1.05, yaw: target.streetView.yaw, pitch: target.streetView.pitch }
+  }
   const { runs } = blocks(tiles, target)
   const candidates = []
   const aimX = Math.sin(target.yaw ?? 0),

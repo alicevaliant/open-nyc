@@ -5,11 +5,11 @@ import { air } from './paint.js'
 // camera so top-down flights don't see edge-on cards. Pack the top and one
 // side layer first; the park can draw that complete lower-density canopy by
 // reducing the instance count, without a new buffer or draw call.
-export function grove(trees, leaf, { night, dusk }) {
+export function grove(trees, leaf, { night, dusk, cutaway }) {
   const group = new THREE.Group()
   leaf.premultiplyAlpha = true
   const leaves = new THREE.ShaderMaterial({
-    uniforms: { leaf: { value: leaf }, night, dusk },
+    uniforms: { leaf: { value: leaf }, night, dusk, cutaway: cutaway ?? { value: 0 } },
     vertexShader: `
   varying vec3 world,tint;
   varying vec2 tc;
@@ -27,6 +27,7 @@ export function grove(trees, leaf, { night, dusk }) {
       air +
       `
   uniform sampler2D leaf;
+  uniform float cutaway;
   varying vec3 tint;
   varying vec2 tc;
   void main(){
@@ -35,6 +36,7 @@ export function grove(trees, leaf, { night, dusk }) {
     float shade=.31+sampleLeaf.r/sampleLeaf.a*(.54+tc.y*.63);
     vec3 col=tint*shade;
     col=palette(col,col*vec3(1.1,.84,.64)+vec3(.05,.015,.06),col*vec3(.12,.19,.29)+vec3(.012,.018,.048));
+    if(cutaway>.5)col=vec3(.03,.07,.12)+vec3(.12,.23,.3)*col.g;
     gl_FragColor=vec4(col,1.);
   }`,
   })

@@ -72,10 +72,28 @@
       <button class="panel" id="walk" title="Walk nearby (G)" aria-pressed="false">
         <i data-icon="walk"></i><span>Walk</span>
       </button>
+      <button class="panel" id="subway" title="Subway cutaway (T)" aria-pressed="false">
+        <i data-icon="train"></i>Subway
+      </button>
       <button class="panel" id="open-atlas" title="Inspect a 256 m block (B)">
         <i data-icon="atlas"></i>Block atlas
       </button>
     </div>
+    <div id="rail-tags"></div>
+    <section id="rail-panel" class="panel" aria-label="Subway cutaway" hidden>
+      <div id="rail-status" role="status">Loading subway…</div>
+      <div id="rail-detail" hidden>
+        <button id="junction">Union Square · All lines ↗</button>
+        <select id="station" aria-label="Choose a station"></select>
+        <div id="rail-service"></div>
+        <div id="rail-actions">
+          <button id="platform">Platform</button><button id="street-exit">Street</button
+          ><button id="find-train">Train</button>
+        </div>
+        <div id="train-status"></div>
+        <small>MTA data · Positions and depths estimated</small>
+      </div>
+    </section>
     <div id="street-name" hidden></div>
     <section class="panel" id="building" aria-label="Building details" hidden>
       <button id="close-building" aria-label="Close building details"><i data-icon="close"></i></button>
@@ -182,6 +200,8 @@
       <dl>
         <dt>Walk / back to flight</dt>
         <dd>G</dd>
+        <dt>Subway cutaway</dt>
+        <dd>T</dd>
         <dt>Inspect on foot</dt>
         <dd>Tap building · I</dd>
         <dt>Look around</dt>

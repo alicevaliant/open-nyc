@@ -4,6 +4,7 @@ import { harbor } from './landmarks.js'
 import { stream, mesh } from './world.js'
 import { aerial } from './aerial.js'
 import { paint } from './paint.js'
+import { unionPark } from './union-park.js'
 import { buildPark } from './park.js'
 import { streetFronts } from './fronts.js'
 import { streets } from './streets.js'
@@ -98,10 +99,18 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     uniforms.dusk.value = Number(mode === 'sunset')
     uniforms.night.value = Number(mode === 'night')
     uniforms.time.value = now * 0.001
-    renderer.render(scene, camera)
+    const nearSquare = p.y < 220 && Math.hypot(p.x - 1130, p.z + 2420) < 475
+    if (nearSquare && !square) {
+      square = mesh(unionPark(), material)
+      scene.add(square)
+    }
+    if (square) square.visible = nearSquare
+    const sectionCamera = options.beforeRender?.(p, status.streets)
+    renderer.render(scene, sectionCamera ?? camera)
     return { ...status, photos }
   }
-  let trees = null
+  let square,
+    trees = null
   function setTrees(batch) {
     if (trees) {
       scene.remove(trees)
@@ -138,6 +147,7 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     gl: renderer.getContext(),
     camera,
     scene,
+    cityMaterial: material,
     landmarks,
     street,
     tileAt: map.tileAt,

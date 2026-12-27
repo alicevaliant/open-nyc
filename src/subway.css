@@ -1,0 +1,134 @@
+#rail-panel {
+  position: fixed;
+  max-height: calc(100dvh - 165px);
+  overflow: auto;
+  top: calc(var(--pad) + 64px);
+  left: var(--pad);
+  padding: 14px;
+  width: 282px;
+  max-width: calc(100vw - 24px);
+  z-index: 2;
+  color: #152a3e;
+}
+#rail-status {
+  font-size: 11px;
+  color: #345665;
+  font-weight: 600;
+}
+#station {
+  font:
+    700 16px Inter,
+    sans-serif;
+  width: 100%;
+  padding: 5px 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  text-overflow: ellipsis;
+  letter-spacing: -0.45px;
+}
+#rail-actions {
+  display: flex;
+  gap: 4px;
+  margin: 10px 0;
+}
+#rail-actions button {
+  background: #193449;
+  color: white;
+  padding: 8px 11px;
+  border-radius: 9px;
+  flex: 1;
+  font-size: 12px;
+}
+#rail-actions button:hover {
+  background: #305570;
+}
+#rail-actions button:disabled {
+  opacity: 0.5;
+}
+#rail-panel small,
+#rail-service {
+  font-size: 11px;
+  color: #47606e;
+}
+#train-status:not(:empty) {
+  font-size: 13px;
+  margin-bottom: 5px;
+  font-weight: 630;
+}
+#subway[aria-pressed='true'] {
+  background: #112e43;
+  color: #fff;
+  border-color: #28495b;
+}
+.xray :is(#markers, #pin, #info) {
+  display: none;
+}
+#rail-tags button {
+  position: fixed;
+  transform: translate(-50%, -100%);
+  color: white;
+  border-radius: 7px;
+  background: #11293ced;
+  padding: 6px 9px;
+  font:
+    600 12px Inter,
+    sans-serif;
+  max-width: 180px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px #142b3b55;
+}
+#rail-tags .run {
+  background: #fff3b3;
+  color: #192938;
+  font:
+    bold 13px Plex,
+    monospace;
+  padding: 5px 9px;
+  border: 1px solid #fff;
+}
+#rail-tags button:hover {
+  background: white;
+  color: #142b3b;
+}
+@media (max-width: 745px) {
+  #rail-panel {
+    top: 61px;
+    padding: 10px;
+    width: 265px;
+  }
+  #rail-actions {
+    margin: 6px 0;
+  }
+}
+@media (max-height: 530px) {
+  .xray #map {
+    display: none;
+  }
+  .xray #explore {
+    bottom: 95px;
+  }
+  #rail-panel {
+    top: 63px;
+    padding: 8px;
+  }
+}
+
+#junction {
+  color: #bd4217;
+  margin: 8px 0 2px;
+  font-size: 12px;
+}
+.on-platform :is(#deck, #map, #hint, aside, #rail-tags, #walk, #open-atlas, #labels, #light) {
+  display: none;
+}
+.on-platform #explore {
+  bottom: 32px;
+}
+.on-platform #rail-panel {
+  max-height: calc(100dvh - 158px);
+  overflow: auto;
+}
+.on-platform #platform {
+  background: var(--accent);
+}

@@ -1,5 +1,5 @@
 import { project, rad } from './geo.js'
-import fixtures from './park-fixtures.json' with { type: 'json' }
+import mappedFixtures from './park-fixtures.json' with { type: 'json' }
 
 const iron = 0x354643
 const finishes = { green: 0x3e6450, brown: 0x855739, gray: 0x93938b, stone: 0xb0a48f }
@@ -11,7 +11,7 @@ function finishColor(finish) {
 
 // Point fixtures © OpenStreetMap contributors (ODbL). The extractor estimates
 // facing from footways. Profiles, finishes and dimensions are illustrative.
-export function parkFixtures(m, ground) {
+export function parkFixtures(m, ground, fixtures = mappedFixtures) {
   function frame([lon, lat, angle]) {
     const { x, z } = project(lon, lat)
     const y = ground(x, z)

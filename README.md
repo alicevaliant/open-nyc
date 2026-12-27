@@ -19,6 +19,16 @@ Open http://127.0.0.1:5180/. Pick the correct borough and ZIP from the results. 
 
 Landmark search includes local aliases like **FiDi**, **5th & 34th** and **ESB**. Use the arrow keys and Enter to pick a result. The normal viewer sends unmatched address queries to NYC Planning GeoSearch. It requests nearby building and tree records from NYC Open Data, city imagery and survey geometry from ArcGIS, and vector map tiles from OpenFreeMap beyond the bundled area. These services can infer the area being viewed.
 
+## Union Square and the subway
+
+[Start on East 14th Street](http://127.0.0.1:5180/#walk=union-square). Tap the subway sign to step onto the Lexington Avenue platform. Drag to look around and use WASD to walk along the platform edge. **Cutaway** or Esc brings you back above it. **Street** finds a nearby sidewalk. For benches, lamps and ironwork, try the [park plaza](http://127.0.0.1:5180/#walk=union-park).
+
+[See the three lines together](http://127.0.0.1:5180/#subway=union-square). **Subway** (T) opens or closes the cutaway anywhere. Choose a station, tap a route tag or use **Train** to find a nearby report. At 14 St–Union Square the [Broadway](http://127.0.0.1:5180/#subway=R20) and [Lexington Avenue](http://127.0.0.1:5180/#subway=635) lines each have two island platforms above the [L](http://127.0.0.1:5180/#subway=L03). Other stops use a generic platform. Track curves, depths, transfers, car lengths, track assignments and stair orientation are illustrations, not surveyed geometry or directions for travel.
+
+**Train data:** `npm run dev` and `npm run preview` relay seven MTA GTFS Realtime feeds through the local server. The cutaway requests them about every 25 seconds while visible. No key is needed. A static `dist/` or a local-only coordinate link uses a frozen December 27, 2026 sample instead. Check the time and status on the panel. Positions are estimates, **not GPS**. Stopped trains use the reported station; moving trains use the predicted arrival, representative scheduled travel time and a plausible approach. Reports can jump, lag or disappear. Ambiguous approaches, expired reports and unsupported routes are omitted.
+
+`python3 scripts/subway.py` refreshes the local network from MTA subway schedules and NY State station and entrance records. It excludes Staten Island Railway. The station selector counts separate line stops at a transfer complex, not unique complexes. `python3 scripts/union-fixtures.py` refreshes park fixtures using Overpass, the subway entrance file, Node and the local map tile. See [data sources and terms](public/NOTICE.txt).
+
 ## Walk the block
 
 Try [Fifth Avenue at 34th Street](http://127.0.0.1:5180/#walk=fifth) or compare [Hudson Avenue storefronts](http://127.0.0.1:5180/#walk=brooklyn) with [Pacific Street brownstones](http://127.0.0.1:5180/#walk=brownstones). From flight or an address, choose **Walk** (G) to look for a clear sidewalk within 180 m. Drag or use the arrows to look around. WASD moves, Shift runs, and **Move** or Space walks forward until paused. **Back** or G restores the previous view. The street readout uses nearby named map lines, so it can miss an intersection or name a parallel road.
