@@ -16,23 +16,28 @@ test('spatial sorting preserves every original face and points each BIN at the s
     const { index, buildings, position } = batch
     const old = buildings.slice()
     partition(batch, 0, -3 * TILE)
-    const prefix = batch.ranges[0]
-    assert.ok(batch.ranges.length <= 17)
+    const prefix = batch.surfaceEnd
+    assert.ok(batch.ranges.includes(prefix))
+    assert.ok(batch.ranges.length <= 513)
+    const ground = []
+    const tri = (indices, k) => indices.slice(k, k + 3).join(',')
     assert.equal(batch.ranges.at(-1), index.length)
     assert.equal(batch.index.BYTES_PER_ELEMENT, position.length / 3 <= 65535 ? 2 : 4)
     let cursor = 0,
       prev = 0
     for (let i = 0; i < old.length; i += 5) {
       assert.equal(old[i + 4], buildings[i + 4])
-      for (let j = prev; j < old[i + 2]; j++) assert.equal(index[j], batch.index[cursor++])
+      for (let j = prev; j < old[i + 2]; j += 3) ground.push(tri(index, j))
       assert.ok(buildings[i + 2] >= prefix)
       assert.equal(old[i + 3] - old[i + 2], buildings[i + 3] - buildings[i + 2])
       for (let k = 0; k < old[i + 3] - old[i + 2]; k++)
         assert.equal(index[old[i + 2] + k], batch.index[buildings[i + 2] + k])
       prev = old[i + 3]
     }
-    for (let j = prev; j < index.length; j++) assert.equal(index[j], batch.index[cursor++])
-    assert.equal(cursor, prefix)
+    for (let j = prev; j < index.length; j += 3) ground.push(tri(index, j))
+    const sorted = []
+    for (; cursor < prefix; cursor += 3) sorted.push(tri(batch.index, cursor))
+    assert.deepEqual(sorted.sort(), ground.sort())
   }
 })
 

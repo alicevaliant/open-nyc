@@ -2,6 +2,8 @@ import * as THREE from 'three'
 import TileWorker from './worker.js?worker&inline'
 import { applySelection, surveyBatch } from './block.js'
 import { cameraFrustum, districts } from './culling.js'
+import { shell } from './shell.js'
+import { streetShadows } from './occlusion.js'
 import { maxTiles } from './budget.js'
 import { grove } from './grove.js'
 import { bundled } from './data.js'
@@ -18,6 +20,10 @@ export function mesh(batch, material) {
   return new THREE.Mesh(geometry, material)
 }
 
+function display(object) {
+  return object.userData.shell?.mesh ?? object
+}
+
 export function stream(scene, material, onChange, localOnly = false) {
   let ground = null
   let selection = null,
@@ -31,7 +37,15 @@ export function stream(scene, material, onChange, localOnly = false) {
     failures = new Map()
   let wanted = []
   const base = new URL('.', document.baseURI).href
-  worker.onmessage = ({ data: { key, batches, names, error } }) => {
+  // Completed tiles still occupy one of the two request slots. Admit at
+  // most one per fenced draw; discard stale results before allocating meshes.
+  const ready = new Map()
+  worker.onmessage = ({ data }) => {
+    ready.set(data.key, data)
+    onChange()
+  }
+  function install({ key, batches, names, error }) {
+    ready.delete(key)
     pending.delete(key)
     if (error) {
       failures.set(key, performance.now() + 15000)
@@ -40,7 +54,10 @@ export function stream(scene, material, onChange, localOnly = false) {
       failures.delete(key)
       const objects = batches.map((batch) => {
         const object = mesh(batch, material)
-        districts(object, batch.ranges)
+        if (batch.ranges) {
+          object.userData.shell = shell(object, batch.surfaceEnd)
+          districts(object, batch.ranges, batch.surfaceEnd)
+        }
         return object
       })
       for (const o of objects) {
@@ -52,17 +69,25 @@ export function stream(scene, material, onChange, localOnly = false) {
         const trees = []
         for (let i = 0; i < points.length; i += 4)
           trees.push({ x: points[i], y: points[i + 1], z: points[i + 2], height: points[i + 3] })
-        objects[0].add(grove(trees, leaf, material.uniforms))
+        display(objects[0]).add(grove(trees, leaf, material.uniforms))
       }
       objects[0].userData.roads = batches[0].roads
       objects[0].userData.names = names
       tiles.set(key, objects)
-      scene.add(...objects)
+      scene.add(...objects.map(display))
     }
-    update()
-    onChange()
   }
-  function update() {
+  function update(p) {
+    if (ready.size) {
+      for (const key of ready.keys())
+        if (!wanted.some((t) => t.key === key)) {
+          ready.delete(key)
+          pending.delete(key)
+        }
+      const next = wanted.find((t) => ready.has(t.key))
+      if (next) install(ready.get(next.key))
+      if (ready.size) onChange()
+    }
     const now = performance.now()
     for (const [key, until] of failures) if (now >= until) failures.delete(key)
     for (const pair of tiles.values()) for (const obj of pair) obj.visible = false
@@ -70,9 +95,15 @@ export function stream(scene, material, onChange, localOnly = false) {
       const pair = tiles.get(t.key)
       if (pair) {
         pair[0].visible = true
-        for (const trees of pair[0].children) {
+        for (const trees of display(pair[0]).children) {
           trees.visible = t.distance < 2650
-          trees.children[0].visible = t.distance < 1600
+          const [trunks, crowns] = trees.children
+          const dx = Math.max(0, Math.abs((t.x - ORIGIN[0] + 0.5) * TILE - p.x) - TILE * 0.5)
+          const dz = Math.max(0, Math.abs((t.y - ORIGIN[1] + 0.5) * TILE - p.z) - TILE * 0.5)
+          const range = Math.hypot(dx, dz, p.y)
+          trunks.visible = t.distance < 1600 && range < 350
+          if (!crowns.boundingSphere) crowns.computeBoundingSphere()
+          crowns.count = crowns.instanceMatrix.count / (range < 600 ? 1 : range < 1500 ? 2 : 4)
         }
         pair[1].visible = t.distance < 2250
         pair[2].visible = t.distance < 3050
@@ -85,9 +116,9 @@ export function stream(scene, material, onChange, localOnly = false) {
     }
     while (tiles.size > maxTiles) {
       const [key, objects] = tiles.entries().next().value
-      scene.remove(...objects)
+      scene.remove(...objects.map(display))
       for (const obj of objects)
-        obj.traverse((o) => {
+        display(obj).traverse((o) => {
           o.geometry?.dispose()
           if (o.isInstancedMesh) {
             o.dispose()
@@ -141,13 +172,29 @@ export function stream(scene, material, onChange, localOnly = false) {
       }
       if (localOnly) wanted = wanted.filter((t) => bundled(14, t.x, t.y))
       wanted = wanted.slice(0, maxTiles)
-      update()
+      update(p)
       const frustum = frustumFor(camera)
+      const shadows = streetShadows(camera)
+      if (shadows) {
+        for (const objects of tiles.values())
+          for (const o of objects) if (o.visible) o.userData.blockers?.(shadows, camera.position)
+        shadows.merge()
+      }
       for (const objects of tiles.values())
         for (const o of objects) {
-          if (o.visible) o.userData.cull?.(frustum)
+          const proxy = o.userData.shell
+          if (!proxy) continue
+          proxy.mesh.visible = o.visible
+          if (o.visible) {
+            o.userData.cull(frustum, shadows)
+            proxy.update(camera.position)
+            // Keep the parent of a visible stand even if no ground survives.
+            if (!proxy.mesh.geometry.drawRange.count && !proxy.mesh.children.length)
+              proxy.mesh.visible = false
+          }
         }
       return {
+        frustum,
         pending: pending.size > 0,
         facades:
           p.y < 55

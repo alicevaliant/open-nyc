@@ -8,6 +8,8 @@ Use Node.js 22.12+ and a browser with WebGL 2. No map key is needed. The map ope
 
 **Rendering:** The viewer and game share a renderer. They limit rendering to about 30 fps, 900,000 pixels, ten city tiles and a single render pass, and use a nonblocking WebGL fence before submitting another frame. They stop on context loss, failed synchronization, or a fence still pending after two seconds. This cannot interrupt a draw already executing on the device. These limits do not guarantee driver stability.
 
+The camera can climb to 1,550 m. Distance reduces detail rather than adding fog: nearby façades have individual panes and trim, distant ones use floor bands and then an average window tint. At street level, solid walls can hide whole blocks from the renderer. Walking, picking and landings still use the full local building index. The renderer installs at most one completed city tile per frame. During sustained slow movement it can reduce each image dimension to 87.5% and then 75% of the normal budget. Stopping restores full resolution.
+
 ```sh
 npm ci
 npm run dev

@@ -2,9 +2,18 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { gunzipSync } from 'node:zlib'
-import { BufferAttribute, BufferGeometry, Mesh, Scene } from 'three'
+import {
+  BufferAttribute,
+  BufferGeometry,
+  Matrix4,
+  Mesh,
+  OrthographicCamera,
+  Scene,
+  Vector3,
+} from 'three'
+import { cameraFrustum } from '../src/culling.js'
 import { citySurface } from '../src/surfaces.js'
-import { maxProps } from '../src/road-layout.js'
+import { layout, maxProps } from '../src/road-layout.js'
 import { streets } from '../src/streets.js'
 import { buildTile } from '../src/tiles.js'
 
@@ -61,6 +70,111 @@ test('street refresh dirties only live matrices, including when a culled batch s
   assert.deepEqual(
     objects.map((o) => o.instanceMatrix.version),
     versions,
+  )
+})
+
+// Two intersections and their props, well separated on either side of the camera.
+function testStreets() {
+  const p = { x: 1633.4, z: -3840.7, y: 15 }
+  const roads = []
+  for (const side of [-1, 1]) {
+    const z = p.z + side * 75
+    roads.push(p.x - 65, z, p.x + 65, z, 6.5, 0, p.x, z - 35, p.x, z + 35, 6.5, 0)
+  }
+  return { p, tiles: [roads] }
+}
+
+function liveMatrices({ count, instanceMatrix: { array, itemSize } }) {
+  return Array.from({ length: count }, (_, i) => [...array.slice(i * itemSize, (i + 1) * itemSize)])
+}
+
+test('rotation compacts live matrices without refreshing layout or dropping offscreen collision', () => {
+  const { p, tiles } = testStreets()
+  const scene = new Scene()
+  const street = streets(scene, undefined, mesh)
+  street.update(p, tiles)
+  const { paving, cars, furniture } = street
+  const objects = scene.children[0].children.filter((o) => o.isInstancedMesh)
+  const full = objects.map(liveMatrices)
+  const camera = new OrthographicCamera(-150, 150, 80, -80, 2, 200)
+  camera.position.set(p.x, p.y, p.z)
+  const frustumFor = cameraFrustum()
+  const frustum = frustumFor(camera)
+  const surface = citySurface({ tileAt: () => [], ground: () => 0, landmarks: mesh(), street })
+  const behind = [cars.find((o) => o.z > p.z), furniture.find((o) => o.z > p.z)]
+
+  function face(side, turn = 0) {
+    camera.lookAt(p.x + turn, p.y, p.z + side)
+    assert.equal(frustumFor(camera), frustum, 'camera updates use the same frustum object')
+    street.update(p, tiles, frustum)
+    assert.deepEqual(
+      objects.map(liveMatrices),
+      full.map((matrices) => matrices.filter((m) => Math.sign(m[14] - p.z) === side)),
+    )
+    assert.ok(objects.some((o) => o.visible) && objects.some((o, i) => o.count < full[i].length))
+    assert.equal(street.paving, paving)
+    assert.equal(street.cars, cars)
+    assert.equal(street.furniture, furniture)
+  }
+  face(-1)
+  for (const o of behind) {
+    assert.ok(o, 'offscreen vehicle and furniture are present in the layout')
+    assert.equal(surface(o.x, o.z), o.top)
+  }
+  // Simulate the renderer consuming any queued upload.
+  for (const o of objects) o.instanceMatrix.clearUpdateRanges()
+  const versions = objects.map((o) => o.instanceMatrix.version)
+  face(-1, 0.03)
+  assert.deepEqual(
+    objects.map((o) => o.instanceMatrix.version),
+    versions,
+  )
+  assert.ok(objects.every((o) => o.instanceMatrix.updateRanges.length === 0))
+
+  face(1)
+  for (const o of objects) o.instanceMatrix.clearUpdateRanges()
+  const beforeEmpty = objects.map((o) => o.instanceMatrix.version)
+  camera.lookAt(p.x, p.y + 1, p.z)
+  street.update(p, tiles, frustumFor(camera))
+  assert.ok(objects.every((o) => o.count === 0 && !o.visible))
+  assert.deepEqual(
+    objects.map((o) => o.instanceMatrix.version),
+    beforeEmpty,
+  )
+  face(-1)
+  for (const o of objects.filter((o) => o.visible)) {
+    assert.deepEqual(o.instanceMatrix.updateRanges, [{ start: 0, count: o.count * 16 }])
+  }
+  street.update(p, tiles)
+  assert.deepEqual(objects.map(liveMatrices), full, 'callers without a frustum see the full layout')
+})
+
+test('a rotated signal stays visible when its suspended head enters before its post', () => {
+  const { p, tiles } = testStreets()
+  const signal = layout(tiles, p).items.find((o) => o.type === 'red' && Math.cos(o.rotation) < -0.9)
+  assert.ok(signal)
+  const matrix = new Matrix4().makeRotationY(signal.rotation).setPosition(signal.x, signal.y, signal.z)
+  const head = new Vector3(0.21, 6.19, -4).applyMatrix4(matrix) // center of the red lens
+  const camera = new OrthographicCamera(-0.2, 0.2, 0.2, -0.2, 0.1, 3)
+  camera.position.copy(head).add(new Vector3(0, 2, 0))
+  camera.up.set(0, 0, -1)
+  camera.lookAt(head)
+  const frustum = cameraFrustum()(camera)
+  assert.ok(frustum.containsPoint(head))
+  assert.ok(!frustum.containsPoint(new Vector3(signal.x, head.y, signal.z)))
+
+  const scene = new Scene()
+  const street = streets(scene, undefined, mesh)
+  street.update(p, tiles, frustum)
+  const objects = scene.children[0].children.filter((o) => o.isInstancedMesh)
+  assert.ok(objects.some((o) => !o.visible && o.count === 0 && o.instanceMatrix.version === 0))
+  assert.ok(
+    objects.some(
+      (o) =>
+        o.visible &&
+        liveMatrices(o).some((m) => m[12] === Math.fround(signal.x) && m[14] === Math.fround(signal.z)),
+    ),
+    'the overhanging signal must not be culled by its origin or unrotated extent',
   )
 })
 

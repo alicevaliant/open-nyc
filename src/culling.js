@@ -26,23 +26,32 @@ function bounds(geometry, ranges) {
   return boxes
 }
 
-export function districts(object, ranges) {
+export function districts(object, ranges, surfaceEnd = 0) {
   if (!ranges) return
   object.material = [object.material]
   const g = object.geometry
   let boxes, version
-  // Three draws only the listed groups. A rejected cell costs no uploads,
-  // and picking and the chase camera still see the complete geometry.
-  object.userData.cull = (frustum) => {
+  function refresh() {
     if (version !== g.attributes.position.version) {
       boxes = bounds(g, ranges)
       version = g.attributes.position.version
     }
+  }
+  object.userData.blockers = (shadows, eye) => {
+    refresh()
+    for (let i = 0; i < boxes.length; i++) {
+      if (ranges[i] >= surfaceEnd && boxes[i].distanceToPoint(eye) <= shadows.reach)
+        shadows.add(g, ranges[i], ranges[i + 1])
+    }
+  }
+  // Drawing a subset leaves the collision and selection indices intact.
+  object.userData.cull = (frustum, shadows) => {
+    refresh()
     g.clearGroups()
     let start = 0
     for (let i = 0; i < boxes.length; i++) {
       const box = boxes[i]
-      if (frustum.intersectsBox(box)) continue
+      if (frustum.intersectsBox(box) && !shadows?.hidden?.(box)) continue
       if (ranges[i] > start) g.addGroup(start, ranges[i] - start, 0)
       start = ranges[i + 1]
     }

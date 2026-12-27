@@ -52,11 +52,20 @@ export async function buildPark(material, limit) {
   // The long axis spans over four kilometres. Use separate bounds so the
   // renderer can skip whole sectors behind or beyond a low camera.
   const canopy = new THREE.Group()
+  // Only the relief needs alpha cutouts. Leaving discard in the shared city
+  // shader can force late depth testing even on opaque street fragments.
+  const relief = new THREE.ShaderMaterial({
+    vertexShader: material.vertexShader,
+    fragmentShader: material.fragmentShader,
+    side: material.side,
+    uniforms: material.uniforms,
+    defines: { PARK_RELIEF: 1 },
+  })
   const terrain = [],
     groves = [],
     indices = new Map()
   for (const sector of terrainSectors(survey)) {
-    const surface = mesh(sector, material)
+    const surface = mesh(sector, relief)
     if (indices.has(sector.index)) surface.geometry.setIndex(indices.get(sector.index))
     else indices.set(sector.index, surface.geometry.index)
     terrain.push({ surface, sector })
@@ -88,11 +97,11 @@ export async function buildPark(material, limit) {
         stand.visible = distance < 3000
         if (!stand.visible) continue
         const nearby = terrainDistanceSquared(sector, eye, 40) // canopy reaches above the ground
-        trunks.visible = distance < 1150 && nearby < 520 * 520
+        trunks.visible = distance < 1150 && nearby < 320 * 320
         // Establish full bounds before dropping cards; Three.js otherwise
         // bounds the reduced instance set, then reuses it at full density.
         if (!crowns.boundingSphere) crowns.computeBoundingSphere()
-        crowns.count = count * (nearby < 730 * 730 ? 4 : 2)
+        crowns.count = count * (nearby < 730 * 730 ? 4 : nearby < 1600 * 1600 ? 2 : 1)
       }
     furniture.visible = distance < 3000 && p.y < 260
   }

@@ -123,9 +123,8 @@ export function terrainDistanceSquared(sector, eye, headroom = 0) {
 }
 
 export function terrainRange(sector, eye) {
-  const d2 = planarDistanceSquared(sector, eye)
-  // Only the relief cutoff uses altitude: directly below an overhead camera the
-  // terrain is still exact, including water and the surveyed ground sampler.
-  if (terrainDistanceSquared(sector, eye) > maxRelief * maxRelief) return null
+  // A high flight can use a coarser interior without changing the survey sampler.
+  const d2 = terrainDistanceSquared(sector, eye)
+  if (d2 > maxRelief * maxRelief) return null
   return sector.ranges[d2 < close * close ? 0 : d2 < middle * middle ? 1 : 2]
 }

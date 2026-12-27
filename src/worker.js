@@ -19,7 +19,11 @@ self.onmessage = async ({ data: { x, y, key, base, localOnly } }) => {
     for (const batch of batches) partition(batch, (x - ORIGIN[0]) * TILE, (y - ORIGIN[1]) * TILE)
     self.postMessage({ key, batches, names }, [
       names.segments.buffer,
-      ...batches.flatMap((b) => Object.values(b).map((a) => a.buffer)),
+      ...batches.flatMap((b) =>
+        Object.values(b)
+          .filter(ArrayBuffer.isView)
+          .map((a) => a.buffer),
+      ),
     ])
   } catch (error) {
     self.postMessage({ key, error: error.message })

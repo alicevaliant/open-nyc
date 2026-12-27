@@ -7,7 +7,7 @@ import { paint } from './paint.js'
 import { buildPark } from './park.js'
 import { streetFronts } from './fronts.js'
 import { streets } from './streets.js'
-import { pixelRatio } from './budget.js'
+import { adaptiveResolution, renderSize } from './resolution.js'
 import { rad } from './geo.js'
 
 export function viewport(canvas, invalidate, localOnly = false, options = {}) {
@@ -41,8 +41,10 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
       })
       .catch((error) => console.warn('Park relief unavailable', error))
   }
+  const resolution = adaptiveResolution(invalidate)
   let resizePending = false,
-    walking = false
+    walking = false,
+    scale = 1
   function optics() {
     camera.near = walking ? 0.14 : (options.near ?? 2)
     camera.aspect = innerWidth / innerHeight
@@ -54,6 +56,7 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
   function resize() {
     optics()
     resizePending = true
+    resolution.resetCadence()
     canvas.style.width = `${innerWidth}px`
     canvas.style.height = `${innerHeight}px`
     invalidate()
@@ -61,26 +64,36 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
   addEventListener('resize', resize)
   resize()
   function draw(p, now, target, mode, moving) {
-    // Only reallocate the drawing buffer when the previous frame is done.
-    if (resizePending) {
-      const ratio = pixelRatio(innerWidth, innerHeight, devicePixelRatio)
-      const width = Math.max(1, Math.floor(innerWidth * ratio))
-      const height = Math.max(1, Math.floor(innerHeight * ratio))
-      if (canvas.width !== width || canvas.height !== height) renderer.setSize(width, height, false)
-      resizePending = false
-    }
     if (!loadingPark && [p, target].some((t) => t && Math.hypot(t.x - 3231, t.z + 7628) < 5400))
       requestPark()
     if (park) {
       park.update(p)
       if (!walking && options.clampGround !== false) p.y = Math.max(p.y, park.ground(p.x, p.z) + 3)
     }
-    camera.position.set(p.x, p.y, p.z)
-    sky.position.copy(camera.position)
-    camera.rotation.set(-p.pitch, -p.yaw, p.roll ?? 0, 'YXZ')
+    const { position, rotation } = camera
+    const roll = p.roll ?? 0
+    // Drag and some camera transitions change the pose without setting moving.
+    const poseChanged =
+      position.x !== p.x ||
+      position.y !== p.y ||
+      position.z !== p.z ||
+      rotation.x !== -p.pitch ||
+      rotation.y !== -p.yaw ||
+      rotation.z !== roll
+    const nextScale = resolution.sample(now, moving, poseChanged)
+    // The frame loop has retired the previous submission before calling draw.
+    if (resizePending || nextScale !== scale) {
+      const { width, height } = renderSize(innerWidth, innerHeight, devicePixelRatio, nextScale)
+      if (canvas.width !== width || canvas.height !== height) renderer.setSize(width, height, false)
+      resizePending = false
+      scale = nextScale
+    }
+    position.set(p.x, p.y, p.z)
+    sky.position.copy(position)
+    rotation.set(-p.pitch, -p.yaw, roll, 'YXZ')
     const photos = localOnly ? {} : imagery.update(p, camera, moving, !!target)
     const status = map.updateView(p, (camera.fov * rad) / 2, camera.aspect, target, camera)
-    street.update(p, status.streets)
+    street.update(p, status.streets, status.frustum)
     fronts(p, status.facades)
     uniforms.dusk.value = Number(mode === 'sunset')
     uniforms.night.value = Number(mode === 'night')
