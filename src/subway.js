@@ -68,7 +68,7 @@ export async function subway(view, localOnly, invalidate, go, exit) {
     platform.enter(station)
     below = true
     $('platform').textContent = 'Cutaway'
-    $('rail-service').textContent = 'Platform · Drag to look · WASD to walk'
+    $('rail-service').textContent = 'Platform · Drag to look · W/S walk · A/D turn'
     document.body.classList.add('on-platform')
   }
   const union = ['R20', '635', 'L03']

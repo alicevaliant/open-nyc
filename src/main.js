@@ -1,4 +1,5 @@
 import './style.css'
+import { motionKeys, motion } from './keyboard.js'
 import { frameLoop } from './budget.js'
 import { atlas } from './atlas.js'
 import { Vector3 } from 'three'
@@ -133,7 +134,7 @@ function recenter() {
   $('#up').ariaLabel = $('#up').title = 'Zoom in'
   $('#down').ariaLabel = $('#down').title = 'Zoom out'
   locked = true
-  $('#hint').textContent = 'Drag to orbit  ·  Scroll or pinch to zoom  ·  WASD to fly'
+  $('#hint').textContent = 'Drag to orbit  ·  Scroll or pinch to zoom  ·  W/S fly  ·  A/D turn'
   jump(frameAddress(focus))
 }
 function turn(yaw, pitch, zoom = 1) {
@@ -627,7 +628,7 @@ function tryLanding(pending) {
     locked = false
     dropTarget = null
     $('#hint').textContent =
-      'Tap a building or subway stair  ·  Drag to look  ·  WASD to walk  ·  G to return'
+      'Tap a building or subway stair  ·  Drag to look  ·  W/S walk  ·  A/D turn  ·  G to return'
     walkUI()
   } else if (!pending) {
     leaveWalk()
@@ -649,7 +650,6 @@ function streetReadout() {
           (Math.hypot(p.x - 1164, p.z + 2472) < 45 ? 'Union Square Park' : 'Street level')
   $('#height span').textContent = boosted ? 'Running' : 'On foot'
 }
-const motionKeys = ['w', 'a', 's', 'd', 'q', 'e', 'arrowleft', 'arrowright', 'arrowup', 'arrowdown']
 addEventListener('keydown', (e) => {
   if (guide.open || $('#boroughs').open || $('#atlas').open || e.metaKey || e.ctrlKey || e.altKey) return
   const k = e.key.toLowerCase()
@@ -793,24 +793,16 @@ function showLabels() {
     btn.hidden = false
   }
 }
-const axis = (a, b) => Number(keys.has(a)) - Number(keys.has(b))
 function advance(dt) {
-  if (rail?.below) {
-    const step = dt * (boosted ? 4 : 1.95)
-    return rail.move(
-      axis('w', 's') * step,
-      axis('d', 'a') * step,
-      axis('arrowright', 'arrowleft') * dt * 1.15,
-      axis('arrowdown', 'arrowup') * dt * 0.78,
-    )
-  }
-  p.yaw += axis('arrowright', 'arrowleft') * dt * 1.15
-  p.pitch += axis('arrowdown', 'arrowup') * dt * 0.78
-  if (walking) return walker.move(axis('w', 's') + (cruising ? 1 : 0), axis('d', 'a'), dt, boosted)
+  const { forward, climb, turn, tilt } = motion(keys, dt)
+  if (rail?.below) return rail.move(forward * dt * (boosted ? 4 : 1.95), 0, turn, tilt)
+  p.yaw += turn
+  p.pitch += tilt
+  if (walking) return walker.move(forward + (cruising ? 1 : 0), 0, dt, boosted)
   const step = dt * flightSpeed()
-  p.y += axis('e', 'q') * step * 125
+  p.y += climb * step * 125
   const amount = step * (55 + p.y * 0.14)
-  move(p, amount * (axis('w', 's') + (cruising ? 0.64 : 0)), amount * axis('d', 'a'))
+  move(p, amount * (forward + (cruising ? 0.64 : 0)), 0)
 }
 function frame(t) {
   requested = false

@@ -27,7 +27,7 @@ npm ci
 npm run dev
 ```
 
-Open http://127.0.0.1:5180/. Pick the correct borough and ZIP from the results. Drag to orbit the building and scroll or pinch to zoom. **Fly** or WASD leaves orbit. Press **R** or **Recenter** to return. In free flight, drag to steer, use E/Q to climb or descend, and press Space to cruise or pause. Flight starts at 2×. Hold Shift to triple the selected speed and release it to slow back down. The camera can pass through buildings.
+Open http://127.0.0.1:5180/. Pick the correct borough and ZIP from the results. Drag to orbit the building and scroll or pinch to zoom. **Fly** or WASD leaves orbit. Press **R** or **Recenter** to return. In free flight, use W/S to move forward or back, A/D to turn left or right, use E/Q to climb or descend, and press Space to cruise or pause. Flight starts at 2×. Hold Shift to triple the selected speed and release it to slow back down. The camera can pass through buildings.
 
 Landmark search includes local aliases like **FiDi**, **5th & 34th** and **ESB**. Use the arrow keys and Enter to pick a result. The normal viewer sends unmatched address queries to NYC Planning GeoSearch. It requests nearby building and tree records from NYC Open Data, city imagery and survey geometry from ArcGIS, and vector map tiles from OpenFreeMap beyond the bundled area. These services can infer the area being viewed.
 
@@ -93,7 +93,7 @@ To refresh the local layers, run `node scripts/neighborhoods.js`, `node scripts/
 
 ## Neighborhood walks
 
-Drag to look, walk with WASD, or press **Move** and steer. Press **G** to fly back up.
+Drag to look, walk with W/S and turn with A/D, or press **Move** and steer. Press **G** to fly back up.
 
 - [Washington Square Park](https://alicevaliant.github.io/open-nyc/#walk=washington-square): round the fountain and walk under the Arch. [Look back from Fifth Avenue](https://alicevaliant.github.io/open-nyc/#walk=arch) to see the sculptures.
 - In the park, try the [chess plaza](https://alicevaliant.github.io/open-nyc/#walk=chess) or [picnic tables](https://alicevaliant.github.io/open-nyc/#walk=picnic). Walk under the curved trellis at the [Park House](https://alicevaliant.github.io/open-nyc/#walk=park-house), then look for the [large dog run](https://alicevaliant.github.io/open-nyc/#walk=dog-run) and the [Robin Kovary Run for Small Dogs](https://alicevaliant.github.io/open-nyc/#walk=small-dogs). The fences follow mapped outlines with openings at the gates. The dogs are illustrations, not live sightings.
@@ -107,7 +107,7 @@ Around Washington Square, the viewer fits NYC hydrant points to the modeled side
 
 ## Union Square and the subway
 
-[Start on East 14th Street](https://alicevaliant.github.io/open-nyc/#walk=union-square). Tap the subway sign to step onto the Lexington Avenue platform. Drag to look around and use WASD to walk along the platform edge. **Cutaway** or Esc brings you back above it. **Street** finds a nearby sidewalk. For benches, lamps and ironwork, try the [park plaza](https://alicevaliant.github.io/open-nyc/#walk=union-park).
+[Start on East 14th Street](https://alicevaliant.github.io/open-nyc/#walk=union-square). Tap the subway sign to step onto the Lexington Avenue platform. Drag to look around and use W/S to walk along the platform and A/D to turn. **Cutaway** or Esc brings you back above it. **Street** finds a nearby sidewalk. For benches, lamps and ironwork, try the [park plaza](https://alicevaliant.github.io/open-nyc/#walk=union-park).
 
 [See the three lines together](https://alicevaliant.github.io/open-nyc/#subway=union-square). **Subway** (T) opens or closes the cutaway anywhere. Choose a station, tap a route tag or use **Train** to find a nearby report. At 14 St–Union Square the [Broadway](https://alicevaliant.github.io/open-nyc/#subway=R20) and [Lexington Avenue](https://alicevaliant.github.io/open-nyc/#subway=635) lines each have two island platforms above the [L](https://alicevaliant.github.io/open-nyc/#subway=L03). Other stops use a generic platform. Track curves, depths, transfers, car lengths, track assignments and stair orientation are illustrations, not surveyed geometry or directions for travel.
 
@@ -117,7 +117,7 @@ Around Washington Square, the viewer fits NYC hydrant points to the modeled side
 
 ## Walk the block
 
-Try [Fifth Avenue at 34th Street](https://alicevaliant.github.io/open-nyc/#walk=fifth) or compare [Hudson Avenue storefronts](https://alicevaliant.github.io/open-nyc/#walk=brooklyn) with [Pacific Street brownstones](https://alicevaliant.github.io/open-nyc/#walk=brownstones). From flight or an address, choose **Walk** (G) to look for a clear sidewalk within 180 m. Drag or use the arrows to look around. WASD moves, Shift runs, and **Move** or Space walks forward until paused. **Back** or G restores the previous view. The street readout uses nearby named map lines, so it can miss an intersection or name a parallel road.
+Try [Fifth Avenue at 34th Street](https://alicevaliant.github.io/open-nyc/#walk=fifth) or compare [Hudson Avenue storefronts](https://alicevaliant.github.io/open-nyc/#walk=brooklyn) with [Pacific Street brownstones](https://alicevaliant.github.io/open-nyc/#walk=brownstones). From flight or an address, choose **Walk** (G) to look for a clear sidewalk within 180 m. Drag or use the arrows to look around. W/S moves forward or back, A/D turns, Shift runs, and **Move** or Space walks forward until paused. **Back** or G restores the previous view. The street readout uses nearby named map lines, so it can miss an intersection or name a parallel road.
 
 Tap a building on foot, or press **I** to inspect the center of the view. The card shows available city records for the building you hit, up to 130 m away. Try 52 Hudson Avenue: the Landmarks Preservation Commission (LPC) lists brick, brownstone and Greek Revival. **Esc** closes the card.
 
