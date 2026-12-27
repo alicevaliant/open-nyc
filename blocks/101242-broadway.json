@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1033684-267431--887641",
+    "expected": "Manhattan Diner",
+    "source": "https://manhattandiner.nyc/",
+    "date": "2026-12-27",
+    "note": "The gallery at 2532 Broadway shows raised red letters on an orange fascia, no awning and a porthole door between mosaic piers. The wider view in the 2019 guide https://www.ilovetheupperwestside.com/upper-west-side-diners/ places that orange door left of the broad window, beside the separate numbered entrance.",
+    "style": {
+      "base": "#f28b46",
+      "ink": "#bd1325",
+      "door": "left",
+      "awning": "none"
+    }
+  }
+]

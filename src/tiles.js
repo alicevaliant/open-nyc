@@ -1,5 +1,6 @@
 import { VectorTile, classifyRings } from '@mapbox/vector-tile'
 import Pbf from 'pbf'
+import { parking } from './parking.js'
 import { tradeCenter } from './landmarks.js'
 import earcut from 'earcut'
 import { TILE, ORIGIN } from './geo.js'
@@ -99,7 +100,7 @@ export function buildTile(data, tx, ty, match = () => null) {
   return buildLayers(decode(data), tx, ty, match)
 }
 
-export function buildLayers(layers, tx, ty, match, walls, uses) {
+export function buildLayers(layers, tx, ty, match, walls, uses, { lots, replacement } = {}) {
   const main = new Batch(),
     near = new Batch(),
     mid = new Batch()
@@ -298,6 +299,7 @@ export function buildLayers(layers, tx, ty, match, walls, uses) {
         )
       }
   }
+  const bays = parking(main, near, lots, plants)
   roadWidth = frontage(roads)
   for (const f of features(layers.building)) {
     const { hide_3d, render_height, render_min_height, colour } = f.properties
@@ -339,26 +341,37 @@ export function buildLayers(layers, tx, ty, match, walls, uses) {
       const tint = /^#[0-9a-f]{6}$/i.test(colour)
         ? Number.parseInt(colour.slice(1), 16)
         : choose(modern ? glass : masonry)
+      const layer = h < 16 ? near : h < 45 ? mid : main
+      // Insert the sculpted shell in place of one polygon, keeping the tile's
+      // lifetime, BIN picking, flight collision and district visibility bounds.
+      if (replacement) {
+        const build = replacement(f.id, rings[0][0], f.extent)
+        if (build) {
+          polygon(f, null, y, 0, 0, { groups: [rings] })
+          const { position, index, tint, detail } = build()
+          const start = layer.pos.length / 3,
+            first = layer.indices.length
+          for (const v of position) layer.pos.push(v)
+          for (const v of detail) layer.detail.push(v)
+          for (const v of tint) layer.colors.push(v)
+          for (const v of index) layer.indices.push(start + v)
+          layer.buildings.push(position[0], position[2], first, layer.indices.length, record?.bin || 0)
+          continue
+        }
+      }
       const row = walls?.get(record?.bin)
       const exterior = row && wallFinish(row)
-      polygon(
-        f,
-        h < 16 ? near : h < 45 ? mid : main,
-        h,
-        exterior?.color ?? tint,
-        exterior?.kind ?? (modern ? 2 : 1),
-        {
-          exterior,
-          base,
-          groups: [rings],
-          record,
-          bin: record?.bin,
-        },
-      )
+      polygon(f, layer, h, exterior?.color ?? tint, exterior?.kind ?? (modern ? 2 : 1), {
+        exterior,
+        base,
+        groups: [rings],
+        record,
+        bin: record?.bin,
+      })
     }
   }
   return [
-    { ...main.pack(), crowns: plants.crowns(), roads: new Float32Array(roads) },
+    { ...main.pack(), crowns: plants.crowns(), bays, roads: new Float32Array(roads) },
     near.pack(),
     mid.pack(),
   ]

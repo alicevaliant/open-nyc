@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1008268-39923--157184",
+    "expected": "GMT Tavern",
+    "source": "https://gmtnyc.com/new-york-greenwich-village-gmt-tavern-about",
+    "date": "2026-12-27",
+    "note": "The tavern’s photo at 142 Bleecker and LaGuardia shows gold letters on black and red pinstriped awnings. The door is on the angled corner, approximated at the right end when facing the Bleecker side. Photo undated.",
+    "style": {
+      "base": "#1e1b1a",
+      "ink": "#f4cb67",
+      "door": "right",
+      "awning": "striped"
+    }
+  }
+]

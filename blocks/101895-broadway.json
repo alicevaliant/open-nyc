@@ -1,0 +1,28 @@
+[
+  {
+    "id": "1057337-322150--1024579",
+    "expected": "Community Food & Juice",
+    "source": "https://s7.localdatacdn.com/ny/new-york/3679301/original/XhQRc9DtcK.jpg",
+    "date": "2026-12-27",
+    "note": "The undated photo shows 2893 beside the open glass door, between windows under the middle awning. Solid dusty red fabric carries white lettering. This is the Broadway storefront, not the building’s 600 W 113 St address.",
+    "style": {
+      "base": "#905d5d",
+      "ink": "#fffdf8",
+      "door": "center",
+      "awning": "flat"
+    }
+  },
+  {
+    "id": "1057337-323043--1026203",
+    "expected": "Wu + Nussbaum",
+    "source": "https://wuandnussbaumnyc.com/wp-content/uploads/2024/05/1-1024x768.jpg",
+    "date": "2026-12-27",
+    "note": "The restaurant’s exterior photo shows 2897 beside a centered glass door on Broadway, not the building’s W 113th Street address. The solid cream awning has red and dark lettering. The photo is undated.",
+    "style": {
+      "base": "#e8e5da",
+      "ink": "#39353b",
+      "door": "center",
+      "awning": "flat"
+    }
+  }
+]

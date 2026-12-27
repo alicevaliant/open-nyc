@@ -15,6 +15,8 @@ const uses = new Map(read('uses'))
 const exteriors = new Map(read('exteriors').map((row) => [row[0], row]))
 import { indexSurface } from '../src/surfaces.js'
 
+import { uptown, reserved, neighborhood } from '../src/uptown.js'
+import bundled from '../src/local-tiles.json' with { type: 'json' }
 const places = {
   village: [-73.9972, 40.73082],
   broadway: [-73.92746, 40.69237],
@@ -38,47 +40,57 @@ async function trees(key, lon, lat) {
   if (!res.ok) throw Error(res.statusText)
   return res.json()
 }
-const output = {}
-for (const [key, [lon, lat]] of Object.entries(places)) {
-  const center = project(lon, lat)
-  const nearby = (x, z) => Math.hypot(x - center.x, z - center.z) < radius
+// Keep one indexing pass and one set of wall candidates per z14 tile.
+// The vector buffer supplies cross-boundary walls. Owner is the POI, not the sign.
+const output = {},
+  uptownShops = [],
+  seen = new Set()
+const extra = new Set([
+  'clothing_store',
+  'alcohol_shop',
+  'butcher',
+  'bicycle',
+  'art_gallery',
+  'veterinary',
+])
+function fit(key, nearby, tiles) {
   const names = []
   const points = new Map(),
     batches = [],
     roads = []
-  for (let i = Math.floor((center.x - radius) / TILE); i <= Math.floor((center.x + radius) / TILE); i++)
-    for (
-      let j = Math.floor((center.z - radius) / TILE);
-      j <= Math.floor((center.z + radius) / TILE);
-      j++
-    ) {
-      const tx = ORIGIN[0] + i,
-        ty = ORIGIN[1] + j
-      const layers = decode(gunzipSync(readFileSync(`public/harbor/14-${tx}-${ty}.gz`)))
-      for (const f of features(layers.poi)) {
-        const { name, class: kind } = f.properties
-        if (
-          !name ||
-          !/\p{Letter}/u.test(name) ||
-          ['area', 'Bleecker', 'Wonderville'].includes(name) ||
-          name.length > 38 ||
-          !businesses.has(kind)
-        )
-          continue
-        const [a, b] = f.bbox(),
-          x = (i + a / f.extent) * TILE,
-          z = (j + b / f.extent) * TILE
-        if (nearby(x, z)) points.set(f.id, { x, z, name, kind })
-      }
-      const data = streetNames(layers, tx, ty)
-      for (let i = 0; i < data.segments.length; i += 6) {
-        const [x, z, a, b, k, kind] = data.segments.subarray(i, i + 6)
-        if (!kind) names.push({ x, z, u: a - x, v: b - z, name: data.names[k] })
-      }
-      const tile = buildLayers(layers, tx, ty, tileMatcher(cells, tx, ty), exteriors, uses)
-      roads.push(...tile[0].roads)
-      batches.push(...tile)
+  for (const [i, j] of tiles) {
+    const tx = ORIGIN[0] + i,
+      ty = ORIGIN[1] + j
+    const layers = decode(gunzipSync(readFileSync(`public/harbor/14-${tx}-${ty}.gz`)))
+    for (const f of features(layers.poi)) {
+      const { name, class: kind } = f.properties
+      if (
+        !name ||
+        !/\p{Letter}/u.test(name) ||
+        ['area', 'Bleecker', 'Wonderville'].includes(name) ||
+        name.length > 38 ||
+        (!businesses.has(kind) && !(key === 'uptown' && extra.has(kind)))
+      )
+        continue
+      const [a, b] = f.bbox(),
+        x = (i + a / f.extent) * TILE,
+        z = (j + b / f.extent) * TILE
+      if (
+        key === 'uptown' &&
+        (a < 0 || b < 0 || a >= f.extent || b >= f.extent || seen.has(f.id) || reserved(x, z))
+      )
+        continue
+      if (nearby(x, z)) points.set(f.id, { x, z, name, kind })
     }
+    const data = streetNames(layers, tx, ty)
+    for (let i = 0; i < data.segments.length; i += 6) {
+      const [x, z, a, b, k, kind] = data.segments.subarray(i, i + 6)
+      if (!kind) names.push({ x, z, u: a - x, v: b - z, name: data.names[k] })
+    }
+    const tile = buildLayers(layers, tx, ty, tileMatcher(cells, tx, ty), exteriors, uses)
+    roads.push(...tile[0].roads)
+    batches.push(...tile)
+  }
   const walls = [],
     surfaces = []
   for (const { position: p, index, detail, buildings: registry } of batches) {
@@ -101,6 +113,7 @@ for (const [key, [lon, lat]] of Object.entries(places)) {
         !['shop', 'loft', 'glass'].includes(wallStyle(detail[a + 2]).style)
       )
         continue
+      if (reserved(x + u / 2, z + v / 2)) continue
       if (Math.hypot(x + u / 2 - 6447.21, z + v / 2 - 2392.19) < 0.2) continue
       while (row < registry.length && registry[row + 3] <= k) row += 5
       const bin = registry[row + 2] <= k ? registry[row + 4] : 0
@@ -110,20 +123,24 @@ for (const [key, [lon, lat]] of Object.entries(places)) {
   const ground = (x, z) => surfaces.reduce((h, s) => s(x, z, h), -2)
   // Across from 1186, use the photographed / licensed door numbers instead
   // of snapping a point to the nearest available wall across Broadway.
+  const prior = key === 'uptown' ? uptownShops.map((s) => s.sign) : []
   const signs =
-      key === 'broadway'
-        ? [
-            [6455.1, 2369.3, -2.49, 7.12, "Rafy's Home Appliances", 'shop'],
-            [6461, 2373.9, -2.49, 7.12, "Marthita's", 'bar'],
-            [6467.1, 2378.4, -2.52, 7.12, 'El Monumento', 'restaurant'],
-          ]
-        : [],
-    plants = []
-  for (const { x, z, name, kind } of points.values()) {
+    key === 'broadway'
+      ? [
+          [6455.1, 2369.3, -2.49, 7.12, "Rafy's Home Appliances", 'shop'],
+          [6461, 2373.9, -2.49, 7.12, "Marthita's", 'bar'],
+          [6467.1, 2378.4, -2.52, 7.12, 'El Monumento', 'restaurant'],
+        ]
+      : []
+  for (const [id, { x, z, name, kind }] of points) {
+    if (key === 'uptown') seen.add(id)
     if (signs.some((s) => s[4] === name && Math.hypot(s[0] - x, s[1] - z) < 25)) continue
     let best = 11,
       slot
     for (const w of walls) {
+      // City Diner occupies the Broadway end of the Cornwall, not its blank
+      // W 90th St wall. See Commons: File:The_Cornwall_(55466790305).jpg.
+      if (id === 18210159591 && (w.bin !== 1033555 || w.dz < 0.8)) continue
       if ((x - w.x) * w.dz - (z - w.z) * w.dx > 2) continue
       const { len, dx, dz } = w,
         width = Math.min(len - 0.6, clamp(name.length * 0.38 + 1, 4, 7.5))
@@ -134,6 +151,7 @@ for (const [key, [lon, lat]] of Object.entries(places)) {
         d = Math.hypot(a - x, b - z)
       if (
         d >= best ||
+        (key === 'uptown' && reserved(a, b)) ||
         [0, -1, 1].some(
           (i) =>
             ground(a + dx * i * width * 0.49 + dz * 0.65, b + dz * i * width * 0.49 - dx * 0.65) > 0,
@@ -152,6 +170,7 @@ for (const [key, [lon, lat]] of Object.entries(places)) {
     }
     if (
       slot &&
+      !prior.some(([a, b, , w]) => Math.hypot(a - slot[0], b - slot[1]) < (w + slot[3]) / 2 + 0.18) &&
       !signs.some(([a, b, , w]) => Math.hypot(a - slot[0], b - slot[1]) < (w + slot[3]) / 2 + 0.18)
     )
       signs.push(slot)
@@ -190,11 +209,29 @@ for (const [key, [lon, lat]] of Object.entries(places)) {
     }
     return { sign, bin, address, block: bbl ? String(Math.floor(bbl / 10000)) : undefined, street }
   })
+  return { shops, ground, roads }
+}
+function save(key, shops) {
   mkdirSync(`city/${key}`, { recursive: true })
   writeFileSync(
     `city/${key}/frontages.json`,
     '[\n' + shops.map((s) => '  ' + JSON.stringify(s)).join(',\n') + '\n]\n',
   )
+}
+for (const [key, [lon, lat]] of Object.entries(places)) {
+  const center = project(lon, lat)
+  const nearby = (x, z) => Math.hypot(x - center.x, z - center.z) < radius
+  const tiles = []
+  for (let i = Math.floor((center.x - radius) / TILE); i <= Math.floor((center.x + radius) / TILE); i++)
+    for (
+      let j = Math.floor((center.z - radius) / TILE);
+      j <= Math.floor((center.z + radius) / TILE);
+      j++
+    )
+      tiles.push([i, j])
+  const { shops, ground, roads } = fit(key, nearby, tiles)
+  save(key, shops)
+  const plants = []
   const streets = []
   for (let k = 0; k < roads.length; k += 6) {
     const [x, z, a, b, w] = roads.slice(k, k + 5)
@@ -219,7 +256,15 @@ for (const [key, [lon, lat]] of Object.entries(places)) {
     if (curb < 0.6) continue
     plants.push([x, z, round(h), Math.round(clamp(4 + Math.sqrt(Number(row.dbh) || 5) * 2.25, 6, 21))])
   }
-  console.log(key, signs.length, plants.length)
+  console.log(key, shops.length, plants.length)
   output[key] = { x: round(center.x), z: round(center.z), radius, plants }
 }
+for (const tile of bundled) {
+  const [x, y] = tile.split(',').map(Number)
+  if (x < 4824 || x > 4827 || y < 6153 || y > 6157) continue
+  const { shops } = fit('uptown', uptown, [[x - ORIGIN[0], y - ORIGIN[1]]])
+  uptownShops.push(...shops.filter((s) => s.block?.startsWith('1')))
+}
+for (const [area, shops] of Map.groupBy(uptownShops, (s) => neighborhood(...s.sign))) save(area, shops)
+console.log('Uptown total', uptownShops.length)
 writeFileSync('src/neighborhoods.json', JSON.stringify(output) + '\n')

@@ -1,3 +1,4 @@
+import { reserved } from './uptown.js'
 import { Batch } from './tiles.js'
 import { wallStyle } from './facades.js'
 import { trim } from './trim.js'
@@ -38,7 +39,7 @@ export function nearbyTrim(geometries, p, signs) {
         v = pos[a + 5] - z
       const t = clamp(((p.x - x) * u + (p.z - z) * v) / (u * u + v * v), 0, 1)
       const distance = Math.hypot(p.x - x - t * u, p.z - z - t * v)
-      if (distance > 96) continue
+      if (distance > 96 || reserved(x + u / 2, z + v / 2)) continue
       // The custom Wonderville frontage occupies just this edge, not its whole tile feature.
       if (Math.hypot(x + u / 2 - 6447.21, z + v / 2 - 2392.19) < 0.2) continue
       const length = Math.hypot(u, v),

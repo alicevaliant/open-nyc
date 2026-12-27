@@ -1,0 +1,41 @@
+[
+  {
+    "id": "1056627-305722--967341",
+    "expected": "Mama’s TOO!",
+    "source": "https://www.westsiderag.com/2025/01/23/mamas-too-popular-uws-pizzeria-expanding-storefront-and-adding-seating",
+    "date": "2026-12-27",
+    "note": "The January 2025 photo shows the original 2750 Broadway bay: red and white on black, no awning. The order sign points left and pickup is on the right. The single modeled door represents ordering, not the later seating expansion next door at 2752.",
+    "style": {
+      "base": "#202225",
+      "ink": "#ef6456",
+      "door": "left",
+      "awning": "none"
+    }
+  },
+  {
+    "id": "1056627-305826--968079",
+    "expected": "Classic Scissors II",
+    "source": "https://s10.localdatacdn.com/ny/new-york/5794789/original/AerIGyzkNh.jpg",
+    "date": "2026-12-27",
+    "note": "The sign reads 2752, not the building record’s 2750. Gold script on a dark sign, a solid black awning and a glass door on the left. This undated photo shows the former nail salon next door, before Mama’s expanded.",
+    "style": {
+      "base": "#343b36",
+      "ink": "#f6d464",
+      "door": "left",
+      "awning": "flat"
+    }
+  },
+  {
+    "id": "1056627-305946--968935",
+    "expected": "Columns Wine Bar",
+    "source": "https://www.ilovetheupperwestside.com/inside-columns-a-new-wine-and-tapas-bar-opens-on-the-upper-west-side/",
+    "date": "2026-12-27",
+    "note": "January 2025 opening photo at 2756 Broadway near W 106th. Black-framed double doors between unequal glazed bays, no awning. The only visible sign is a small illuminated panel beside the entrance, with dark text on a pale background.",
+    "style": {
+      "base": "#e7ecf0",
+      "ink": "#293442",
+      "door": "center",
+      "awning": "none"
+    }
+  }
+]

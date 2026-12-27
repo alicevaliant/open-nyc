@@ -22,6 +22,185 @@ function mix(a, b, t) {
   return result
 }
 
+// The shell still supplies the windows, transom and night light. Keep the
+// stones around the opening, including on short stories with little headroom.
+function surround({ box, front, quad, masonry, shade, light }, entry, jamb, sill, head, arch, accent) {
+  for (const side of [-1, 1]) {
+    const u = entry + side * (jamb + 0.14)
+    box(u - 0.08, u + 0.08, sill, head, 0.021, 0.179, masonry)
+    front(u - 0.034, u + 0.034, sill + 0.3, head - 0.18, 0.185, shade)
+    box(u - 0.11, u + 0.11, sill, sill + 0.29, 0.019, 0.215, shade)
+    box(u - 0.128, u + 0.128, head - 0.17, head, 0.019, 0.238, masonry)
+  }
+  if (accent === 2) return // The Greek Revival entablature is already in place.
+  if (!arch) {
+    const half = jamb + 0.29
+    box(entry - half, entry + half, head + 0.12, head + 0.23, 0.019, 0.305, masonry)
+    if (accent === 1) {
+      for (const i of [-1, 0, 1]) {
+        const u = entry + i * 0.16
+        front(u - 0.062, u + 0.062, head - 0.05, head + (i ? 0.225 : 0.26), 0.312, 0xc39a5d)
+      }
+    }
+    return
+  }
+  // Nine radiating voussoirs, including a proud keystone. The soffit
+  // follows the inner curve rather than hanging a flat arch in midair.
+  const rise = Math.min(0.44, (head - sill) * 0.17)
+  for (let i = 0; i < 9; i++) {
+    const key = i === 4
+    const d = key ? 0.32 : 0.266
+    function point(j, outer, depth = d) {
+      const t = (2 * j - 9) / 9
+      return [
+        entry + t * (jamb + (outer ? 0.24 : -0.04)),
+        head + (outer ? (key ? 0.25 : 0.19) : -0.028) - rise * t * t,
+        depth,
+      ]
+    }
+    quad(
+      [point(i + 1, false), point(i, false), point(i, true), point(i + 1, true)],
+      key ? shade : masonry,
+      light * (i % 2 ? 0.89 : 1),
+    )
+    quad(
+      [point(i, false, 0.022), point(i + 1, false, 0.022), point(i + 1, false), point(i, false)],
+      shade,
+      0.64,
+    )
+  }
+}
+
+// A shallow light well above the uncut sidewalk. Its split sash, black
+// grate and slender pickets remain separate when seen obliquely on foot.
+function areaway({ front, top, quad, box, shade, light }, a, b, height, spikes, count) {
+  const mid = (a + b) / 2
+  const gap = Math.min(0.55, (b - a) * 0.36)
+  const curb = sidewalk + 0.13
+  const rail = sidewalk + 0.89
+  front(mid - gap, mid + gap, curb, height, 0.034, iron)
+  for (const side of [-1, 1]) {
+    const u = mid + side * gap * 0.5
+    front(u - gap * 0.43, u + gap * 0.43, curb + 0.04, height - 0.035, 0.051, 0x536060)
+  }
+  top(a, b, sidewalk + 0.044, 0.025, 0.87, 0x1b2224, 0.74)
+  for (let i = 1; i <= 4; i++) top(a, b, sidewalk + 0.054, i * 0.17, i * 0.17 + 0.04, iron, 0.91)
+  box(a, b, sidewalk, curb, 0.85, 1.04, shade)
+  front(a, b, rail - 0.048, rail, 0.96, iron)
+  top(a, b, rail, 0.91, 0.96, iron)
+  front(a, b, rail - 0.18, rail - 0.15, 0.96, iron)
+  for (const u of [a + 0.04, b - 0.04]) {
+    box(u - 0.037, u + 0.037, curb, rail + 0.08, 0.9, 0.985, iron)
+    top(u - 0.053, u + 0.053, rail + 0.083, 0.889, 0.996, iron)
+  }
+  for (let i = 1; i < count; i++) {
+    const u = a + 0.04 + ((b - a - 0.08) * i) / count
+    front(u - 0.016, u + 0.016, curb, rail - 0.01, 0.933, iron)
+    if (spikes && i % 2) {
+      quad(
+        [
+          [u, rail, 0.938],
+          [u - 0.045, rail + 0.06, 0.938],
+          [u, rail + 0.16, 0.938],
+          [u + 0.045, rail + 0.06, 0.938],
+        ],
+        iron,
+        light,
+      )
+    }
+  }
+}
+
+// Reserve the entire run before drawing. A landing has a rear walk and
+// two end pads, leaving a real stair opening between the pads.
+function fireEscape({ at, top, quad, front, light }, a, b, floors) {
+  const left = a + 0.76,
+    right = b - 0.76
+  function diagonal(u, v, l, h, width, d) {
+    quad(
+      [
+        [u, l, d],
+        [v, h, d],
+        [v, h + width, d],
+        [u, l + width, d],
+      ],
+      iron,
+      light,
+    )
+  }
+  for (let f = 1; f < floors; f++) {
+    const y = at(f, 0.18)
+    top(a, b, y, 0.024, 0.49, iron, 0.84)
+    top(a, left, y, 0.49, 1.08, iron, 0.84)
+    top(right, b, y, 0.49, 1.08, iron, 0.84)
+    front(a, b, y - 0.1, y, 1.08, iron)
+    front(a, b, y + 0.78, y + 0.84, 1.08, iron)
+    front(a, b, y + 0.53, y + 0.56, 1.08, iron)
+    for (let i = 0; i <= 10; i++) {
+      const u = a + 0.03 + ((b - a - 0.06) * i) / 10
+      front(u - 0.023, u + 0.023, y, y + 0.79, 1.055, iron)
+    }
+    for (const u of [a, b]) {
+      quad(
+        [
+          [u, y + 0.78, 0.022],
+          [u, y + 0.78, 1.08],
+          [u, y + 0.84, 1.08],
+          [u, y + 0.84, 0.022],
+        ],
+        iron,
+        light,
+      )
+      quad(
+        [
+          [u, y - 0.68, 0.022],
+          [u, y - 0.58, 0.022],
+          [u, y, 1.08],
+          [u, y - 0.1, 1.08],
+        ],
+        iron,
+        light,
+      )
+    }
+    if (f === 1) {
+      // Raised drop ladder, above pedestrians and off the lobby door axis.
+      const low = y - 0.94
+      for (const u of [a + 0.1, a + 0.64]) front(u - 0.025, u + 0.025, low, y + 0.8, 1.14, iron)
+      for (let i = 0; i < 6; i++)
+        front(a + 0.1, a + 0.64, low + 0.1 + i * 0.29, low + 0.14 + i * 0.29, 1.13, iron)
+      continue
+    }
+    const [u, v] = f % 2 ? [left, right] : [right, left]
+    const lo = at(f - 1, 0.18)
+    for (const d of [0.5, 1]) diagonal(u, v, lo - 0.085, y - 0.085, 0.085, d)
+    diagonal(u, v, lo + 0.68, y + 0.68, 0.05, 1)
+    for (let j = 1; j <= 9; j++) {
+      const x = u + ((v - u) * j) / 10
+      top(x - 0.102, x + 0.102, lo + ((y - lo) * j) / 10, 0.5, 1, iron, 0.88)
+    }
+  }
+}
+
+function hood({ front, top, quad, light, masonry, shade }, a, b, y, keystone) {
+  top(a, b, y, 0.021, 0.148, shade, 0.55)
+  front(a, b, y, y + 0.155, 0.148, masonry)
+  top(a - 0.046, b + 0.046, y + 0.196, 0.021, 0.223, masonry)
+  front(a - 0.046, b + 0.046, y + 0.155, y + 0.196, 0.223, shade)
+  if (keystone) {
+    const mid = (a + b) / 2
+    quad(
+      [
+        [mid + 0.08, y - 0.045, 0.238],
+        [mid - 0.08, y - 0.045, 0.238],
+        [mid - 0.15, y + 0.24, 0.238],
+        [mid + 0.15, y + 0.24, 0.238],
+      ],
+      masonry,
+      light * 1.17,
+    )
+  }
+}
+
 // Returns triangles appended, including when the remaining budget is too small for the next part.
 export function trim(m, wall, budget) {
   const { x, z, dx, dz, length, height, bays, floors, style, color } = wall
@@ -130,6 +309,8 @@ export function trim(m, wall, budget) {
       return along + width / 2 > a && along - width / 2 < b
     })
   }
+  // A mapped display takes precedence over a guessed residential entrance.
+  if ((style === 'row' || style === 'lobby') && covered(0, length)) return 0
   if (style === 'row') {
     // Four sandstone treads leading to the first-bay door, with thin iron handrails.
     const center = bay / 2,
@@ -387,6 +568,99 @@ export function trim(m, wall, budget) {
     box(0.04, length - 0.04, height - 0.14, height - 0.02, 0.018, 0.16, shade)
   }
 
+  // PLUTO classifies many subdivided row houses as apartments. Give low,
+  // narrow lobbies the same architectural scale, but not the raised stoop.
+  const home = row || style === 'lobby'
+  const family = finish % 8
+  const low = home && floors <= 6 && bays <= 4 && family <= 2 && accent !== 1
+  const tools = { box, front, top, quad, at, masonry, shade, light }
+  const walkup =
+    style === 'lobby' &&
+    family <= 1 &&
+    !accent &&
+    floors >= 4 &&
+    floors <= 6 &&
+    bays >= 3 &&
+    bays <= 6 &&
+    story >= 2.7 &&
+    story <= 4.3 &&
+    seed % 3 === 0
+  // One landing per window level, a flight between each, and a drop ladder.
+  const stairs = walkup && used + 42 * (floors - 1) + 24 * (floors - 2) + 16 <= budget
+  if (stairs) fireEscape(tools, 0.34, 2 * bay - 0.34, floors)
+
+  if (close && home && used + 100 <= budget) {
+    const arch = low && (accent === 3 || (!accent && seed % 2 === 0))
+    surround(tools, entry, jamb, sill, head, arch, accent)
+    if (!low && !row && !stairs && family !== 5) {
+      if (accent === 1 || seed % 2) {
+        // Bronze-edged lobby marquee and two stretcher rods.
+        const half = jamb + 0.38
+        box(entry - half, entry + half, head + 0.025, head + 0.177, 0.021, 1.19, iron)
+        front(entry - half, entry + half, head + 0.056, head + 0.089, 1.202, 0xccaa72)
+        for (const u of [entry - jamb, entry + jamb]) {
+          quad(
+            [
+              [u, head + 0.177, 1.12],
+              [u, head + 0.63, 0.034],
+              [u, head + 0.67, 0.034],
+              [u, head + 0.217, 1.12],
+            ],
+            iron,
+            light,
+          )
+          top(u - 0.16, u + 0.16, head + 0.012, 0.65, 0.76, 0xfde7b0)
+        }
+      } else if (used + 32 <= budget) {
+        // Frosted lanterns with bronze collars, on the outer pilasters.
+        const y = sill + 1.71
+        for (const side of [-1, 1]) {
+          const u = entry + side * (jamb + 0.14)
+          box(u - 0.081, u + 0.081, y, y + 0.39, 0.181, 0.346, 0xf4dc9b)
+          front(u - 0.018, u + 0.018, y, y + 0.39, 0.357, iron)
+          for (const h of [y - 0.028, y + 0.375])
+            front(u - 0.108, u + 0.108, h, h + 0.052, 0.368, 0x896443)
+        }
+      }
+    }
+    if (low && !stairs && bays >= 2 && bays <= 3) {
+      const a = row ? bay + 0.06 : entry + jamb + 0.34
+      const b = length - 0.1
+      const spikes = accent === 3 || seed % 3 === 0
+      const count = Math.ceil((b - a) / 0.17)
+      const cost = 56 + 2 * (count - 1) + (spikes ? 2 * Math.floor(count / 2) : 0)
+      if (b - a >= 0.85 && used + cost * (row ? 1 : 2) <= budget) {
+        const height = at(0, 0.21) - 0.136
+        areaway(tools, a, b, height, spikes, count)
+        if (!row) areaway(tools, length - b, length - a, height, spikes, count)
+      }
+    }
+    // The shell clips the middle pair of parlor windows on even-bay
+    // lobbies to make room for the door. Stop the trim at the casing too.
+    if (!stairs && (!row || bays <= 3)) {
+      const first = Math.max(0, Math.floor((bays - 10) / 2))
+      for (let j = first; j < Math.min(bays, first + 10) && used + 20 <= budget; j++) {
+        const u = (j + 0.5) * bay
+        if (Math.abs(u - entry) < 0.1) continue
+        const a = Math.max(u - bay * 0.3, u > entry ? entry + jamb + 0.34 : 0)
+        const b = Math.min(u + bay * 0.3, u < entry ? entry - jamb - 0.34 : length)
+        if (b - a < 0.55) continue
+        const y = at(0, 0.21)
+        box(a, b, y - 0.1, y, 0.02, 0.22, masonry)
+        hood(tools, a, b, at(0, 0.79), low)
+      }
+    }
+  }
+  if (low && !stairs && accent !== 3 && bays <= 3 && used + (bays + 1) * 14 <= budget) {
+    // End modillions and deep shaded dentils under the cornice.
+    for (let i = 0; i <= bays; i++) {
+      const u = 0.14 + ((length - 0.28) * i) / bays
+      box(u - 0.093, u + 0.093, height - 0.62, height - 0.34, 0.019, 0.205, shade)
+      front(u - 0.116, u + 0.116, height - 0.43, height - 0.34, 0.215, masonry)
+      front(u - 0.052, u + 0.052, height - 0.57, height - 0.44, 0.212, masonry)
+    }
+  }
+
   // Iron platforms replace the two affected sill projections. Keep this treatment occasional.
   const fire = style === 'loft' && floors >= 3 && bays >= 2 && seed % 3 !== 1 && used + 84 <= budget
   if (fire) {
@@ -434,7 +708,7 @@ export function trim(m, wall, budget) {
   }
 
   // Pillars between window bays, never over the ground floor entrance.
-  const limit = Math.min(bays, 13)
+  const limit = (low && !accent) || stairs ? 0 : Math.min(bays, 13)
   for (let j = 1; j < limit && used + 10 <= budget; j++) {
     const u = Math.round((j * bays) / limit) * bay
     const half = style === 'glass' ? 0.046 : accent === 1 ? 0.15 : 0.095
@@ -460,10 +734,13 @@ export function trim(m, wall, budget) {
     }
     for (let j = 0; j < span && used + 10 <= budget; j++) {
       const column = Math.floor(((j + 0.5) * bays) / span)
+      if (stairs && column < 2) continue
       if (fire && ((f === 2 && column === 0) || (f === 1 && column <= 1))) continue
       const center = (column + 0.5) * bay,
         half = bay * 0.3
       box(center - half, center + half, y - 0.089, y, 0.018, style === 'row' ? 0.23 : 0.19, masonry)
+      if (home && close && used + 10 <= budget)
+        hood(tools, center - half, center + half, at(f, 0.79), low && f === 1)
     }
   }
   return used

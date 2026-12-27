@@ -7,7 +7,7 @@ import { mkdtempSync, readFileSync, mkdirSync, writeFileSync, rmSync } from 'nod
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { catalog, review, reviewed, shard } from '../scripts/frontages.js'
-import { compile } from '../scripts/city.js'
+import { cityPlugin, compile } from '../scripts/city.js'
 import { detailWindow, side, cellKey } from '../src/detail-cells.js'
 
 const wall = (x, block) => ({
@@ -48,6 +48,9 @@ test('wrong owners, stale names, duplicate edits, malformed evidence and unsuppo
     { style: { door: 'behind' } },
     { style: { base: 'red' } },
     { style: { depth: 8 } },
+    { style: { canopy: 'round', awning: 'striped' } },
+    { style: { canopy: 'square' } },
+    { style: { rail: 'yes' } },
     { date: '2026-02-30' },
     { source: 'local.jpg' },
     { source: 'https://user:secret@example.org/' },
@@ -83,6 +86,7 @@ test('two independent JSON changes compose without displacing a neighbor or leak
     [true, false],
   )
   assert.equal(JSON.stringify(both.board).includes(e.source), false)
+  assert.deepEqual(both.shops, [{ name: 'Cafe', street: 'B Street', hash: '#walk=shop:0,0,0' }])
   assert.deepEqual(JSON.parse(both.assets.get(both.index['0,0'])).signs, [
     [...shops[1].sign, style],
     shops[2].sign,
@@ -111,6 +115,15 @@ test('a fresh contributor can prepare and check a face but cannot scaffold over 
   assert.match(cli('brief').stdout, /"reviewed":true/)
   assert.equal(cli('start').status, 1)
   assert.deepEqual(JSON.parse(readFileSync(path)), [edit])
+})
+
+test('the packed review board preserves neighborhood ownership, status and walk links', async () => {
+  const plugin = cityPlugin()
+  const code = plugin.load(plugin.resolveId('virtual:tasks'))
+  const { default: tasks } = await import(
+    'data:text/javascript;base64,' + Buffer.from(code).toString('base64')
+  )
+  assert.deepEqual(tasks, compile(reviewed()).board)
 })
 
 test('compiled cells own each sign and all fixtures once, even across negative grid lines', () => {

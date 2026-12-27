@@ -1,0 +1,28 @@
+[
+  {
+    "id": "1030190-207659--752635",
+    "expected": "Levain Bakery",
+    "source": "https://www.alamy.com/levain-bakery-351-amsterdam-avenue-new-york-ny-exterior-storefront-of-a-cookie-shop-in-the-upper-west-side-neighborhood-of-manhattan-image332636507.html",
+    "date": "2026-12-27",
+    "note": "November 2019: 351 Amsterdam, with Tessa visible at right. Gold lettering on a dark beam under lamps, no awning. The center door between fluted posts represents one of several glass doors.",
+    "style": {
+      "base": "#302622",
+      "ink": "#d5ab51",
+      "door": "center",
+      "awning": "none"
+    }
+  },
+  {
+    "id": "1030191-207261--751887",
+    "expected": "Tessa",
+    "source": "https://www.homedoo.com/tessa-bates-masi-architects-usa/",
+    "date": "2026-12-27",
+    "note": "The 2016 design feature shows a recessed entrance at left under dark lettering on gold diamonds set into a metal grille, without an awning. The same grille is visible next to 351 in the Levain Bakery photo.",
+    "style": {
+      "base": "#d7b275",
+      "ink": "#2b231f",
+      "door": "left",
+      "awning": "none"
+    }
+  }
+]

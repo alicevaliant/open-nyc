@@ -1,0 +1,40 @@
+[
+  {
+    "id": "1032681-223225--787121",
+    "expected": "Orwashers Bakery",
+    "source": "https://www.alamy.com/orwashers-bakery-440-amsterdam-avenue-new-york-nyc-storefront-photo-of-a-bakery-cafe-in-the-upper-west-side-neighborhood-of-manhattan-image359201977.html",
+    "date": "2026-12-27",
+    "note": "The May 2020 photo shows 440 on the Amsterdam Avenue awning. The recessed corner entrance is on the left. Dark letters sit on a pale fascia above the black-and-white stripes.",
+    "style": {
+      "base": "#eeeef0",
+      "ink": "#272933",
+      "door": "left",
+      "awning": "striped"
+    }
+  },
+  {
+    "id": "1032686-225485--791208",
+    "expected": "Senn Thai Comfort Food",
+    "source": "https://www.westsiderag.com/2024/11/27/openings-4-corners-marketplace-st-james-gate-mimi-chengs-kancil-capital-one-cafe-senn-heather-mac-cleaners",
+    "date": "2026-12-27",
+    "note": "The November 2024 reopening photo shows the renovated shop beside the building door marked 452. The restaurant has its own glass door on the left, a display window on the right and raised gold-toned letters on pale wood slats. No fabric awning remains.",
+    "style": {
+      "base": "#d8ba94",
+      "ink": "#82592e",
+      "door": "left",
+      "awning": "none"
+    }
+  },
+  {
+    "id": "1032687-225847--791887",
+    "expected": "82nd Street Grocery",
+    "source": "https://www.westsiderag.com/2024/11/27/openings-4-corners-marketplace-st-james-gate-mimi-chengs-kancil-capital-one-cafe-senn-heather-mac-cleaners",
+    "date": "2026-12-27",
+    "note": "At the right edge of the November 2024 photo, the shop next to Senn has 454 in the window and a solid red awning with white lettering beginning “82nd”. The entrance and rest of the sign are not visible.",
+    "style": {
+      "base": "#b02e39",
+      "ink": "#fff3ea",
+      "awning": "flat"
+    }
+  }
+]

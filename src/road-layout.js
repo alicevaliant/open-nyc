@@ -27,6 +27,12 @@ export const fleet = [
   ['sedan', 0xa33e36],
   ['sedan', 0x363945],
 ]
+// The worker transfers packed bays separately. Associate them with the
+// road buffer already shared by the renderer and walking collision.
+const bays = new WeakMap()
+export function bindBays(roads, slots) {
+  if (slots?.length) bays.set(roads, slots)
+}
 const mix = (n) => {
   n = Math.imul(n ^ (n >>> 16), 0x45d9f3b)
   return (n ^ (n >>> 16)) >>> 0
@@ -35,7 +41,8 @@ const mix = (n) => {
 const large = (t) => t === 'cart' || t === 'boxes'
 function overlaps(a, b) {
   const cars = typeof a.type === 'number' && typeof b.type === 'number'
-  const gap = cars ? 5.35 : large(a.type) || large(b.type) ? 1.85 : 1.22
+  // Marked bays can be side by side; curbside cars need a full car length.
+  const gap = a.bay && b.bay ? 2.6 : cars ? 5.35 : large(a.type) || large(b.type) ? 1.85 : 1.22
   return (a.x - b.x) ** 2 + (a.z - b.z) ** 2 < gap ** 2
 }
 
@@ -83,7 +90,8 @@ function fitHydrants({ hydrants, curbs = [] }, edges, p) {
       pz = road.z + dz * s + dx * t
     const dist = Math.hypot(px - p.x, pz - p.z)
     const rotation = Math.atan2(-dx, -dz) + (side * Math.PI) / 2
-    if (dist <= propRange) mapped.push({ type: 'hydrant', id, x: px, z: pz, y: pavement, rotation, dist })
+    if (dist <= propRange)
+      mapped.push({ type: 'hydrant', id, x: px, z: pz, y: pavement, rotation, dist })
   }
   return mapped
 }
@@ -255,14 +263,28 @@ export function layout(tiles, p, municipal) {
       }
     }
   }
+  for (const tile of tiles) {
+    const slots = bays.get(tile)
+    if (!slots) continue
+    for (let i = 0; i < slots.length; i += 4) {
+      const x = slots[i],
+        z = slots[i + 1],
+        dist = Math.hypot(x - p.x, z - p.z)
+      if (dist > 110) continue
+      const type = Math.min(fleet.length - 1, 1 + Math.floor(slots[i + 3] * (fleet.length - 1)))
+      props.push({ type, x, z, y: -0.807, rotation: slots[i + 2], dist, bay: true })
+    }
+  }
   const mapped = edges ? fitHydrants(municipal, edges, p) : []
   for (const hydrant of mapped) props.push(hydrant)
   // Sort to retain the closest details under load. Cull overlapping cars on
   // short bends and duplicate corner poles where several ways meet.
   const items = []
+  let parked = 0
   let carts = 0,
     boxes = 0
   for (const item of props.sort((a, b) => a.dist - b.dist)) {
+    if (item.bay && parked >= 56) continue
     if ((item.type === 'cart' && carts >= 4) || (item.type === 'boxes' && boxes >= 6)) continue
     // Reserve space for mapped fixtures even when a bin or lamp is closer
     // to the camera. Retain illustrative hydrants outside the mapped area.
@@ -285,6 +307,7 @@ export function layout(tiles, p, municipal) {
     if (items.some((o) => overlaps(item, o))) continue
     if (item.type === 'cart') carts++
     if (item.type === 'boxes') boxes++
+    if (item.bay) parked++
     items.push(item)
     if (items.length === maxProps) break
   }

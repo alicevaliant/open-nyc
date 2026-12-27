@@ -32,12 +32,15 @@ function inside(x, z, angle, w, d) {
   return Math.abs(x * c + z * s) < w / 2 && Math.abs(z * c - x * s) < d / 2
 }
 export function walkSurface(name, { position, index }) {
+  // Retain the entire run up to the raised entrances, but not the vaulted roof.
+  const ceiling = name === 'low' ? 8.45 : name === 'metsteps' || name === 'amnh' ? 4.05 : 1.65
   const low = []
   for (let i = 0; i < index.length; i += 3) {
     const a = index[i],
       b = index[i + 1],
       c = index[i + 2]
-    if (Math.max(position[a * 3 + 1], position[b * 3 + 1], position[c * 3 + 1]) < 1.65) low.push(a, b, c)
+    if (Math.max(position[a * 3 + 1], position[b * 3 + 1], position[c * 3 + 1]) < ceiling)
+      low.push(a, b, c)
   }
   const sample = indexSurface(position, low)
   return (x, z, h) => {

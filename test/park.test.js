@@ -10,7 +10,7 @@ import { bowPath, features, decode } from '../src/tiles.js'
 import * as THREE from 'three'
 const load = (path) => readFileSync(new URL('../public/' + path, import.meta.url))
 const park = readPark(gunzipSync(load('central-park.gz')))
-const stops = places.filter((p) => p.slug)
+const stops = places.filter((p) => p.park)
 test('survey ground, shore and approach cameras agree at the five park stops', () => {
   assert.equal(stops.length, 5)
   for (const { x, z, view, slug } of stops) {

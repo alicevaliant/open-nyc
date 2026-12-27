@@ -76,6 +76,16 @@ export function lightField() {
         }
       }
     }
+    // Marquee spill along the Apollo box office and the two diner windows.
+    for (const [x, z] of [
+      [4530, -10687],
+      [4534, -10684],
+      [4538, -10682],
+      [4542, -10680],
+    ])
+      pool(x, z, 7, 156, 65, 35)
+    pool(3243, -10194, 6, 134, 74, 55)
+    pool(3246, -10185, 6, 125, 74, 53)
     // Arcade screens, incandescent bulbs under the awning, then the deli.
     // Same Broadway wall frame as wonderville.js, in sidewalk metres.
     function broadway(u, depth, ...light) {

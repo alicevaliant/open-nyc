@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1008839-78103--182640",
+    "expected": "White Oak Tavern",
+    "source": "https://commons.wikimedia.org/wiki/File:White_Oak_Tavern_(50296388612).jpg",
+    "date": "2026-12-27",
+    "note": "The September 2020 photo shows the Waverly Place side to the right of the Greene Street corner. At No. 21, pale lettering spans a dark, gold-edged fascia. The red tents are separate sidewalk seating, not a shop awning. The night lighting makes the colors approximate.",
+    "style": {
+      "base": "#241f23",
+      "ink": "#fff4df",
+      "door": "left",
+      "awning": "none"
+    }
+  }
+]

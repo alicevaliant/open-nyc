@@ -1,0 +1,28 @@
+[
+  {
+    "id": "1045223-413207--649685",
+    "expected": "Orwashers",
+    "source": "https://www.theinfatuation.com/new-york/reviews/orwashers-bakery",
+    "date": "2026-12-27",
+    "note": "Undated photo: 308 East 78th is printed on the gray valance, next to Tiny Doll House at 314. White name below a striped slope; paired doors in the middle, with railings at the window wells.",
+    "style": {
+      "base": "#505b60",
+      "ink": "#f8faf3",
+      "door": "center",
+      "awning": "striped",
+      "rail": true
+    }
+  },
+  {
+    "id": "1045222-413793--649361",
+    "expected": "Tiny dollhouse",
+    "source": "https://www.theinfatuation.com/new-york/reviews/orwashers-bakery",
+    "date": "2026-12-27",
+    "note": "At the left edge of the undated bakery photo, the Tiny Doll House hanging sign and No. 314 identify the neighbor. Solid green awning with white numbers; door out of view.",
+    "style": {
+      "base": "#006454",
+      "ink": "#f6fff7",
+      "awning": "flat"
+    }
+  }
+]

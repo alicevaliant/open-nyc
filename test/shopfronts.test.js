@@ -8,8 +8,8 @@ const wall = [0, 0, 0, 5.4, 'Corner Cafe', 'cafe']
 function render(signs) {
   const letters = []
   const ctx = {
-    fillRect() {
-      this.base = this.fillStyle
+    fillRect(x, y, width) {
+      if (width === 256) this.base = this.fillStyle
     },
     strokeRect() {},
     fillText(text) {
@@ -39,6 +39,20 @@ test('one label atlas per occupied cell, bounded for sparse and dense blocks', (
     assert.ok(labels.geometry.attributes.uv.array.every((v) => v > 0 && v < 1))
   }
   assert.throws(() => render(Array(257).fill(wall)), RangeError)
+})
+
+test('long lettering wraps within one label without dropping words', () => {
+  const name = 'The Shop Around the Corner'
+  const { letters, labels } = render([[...wall.slice(0, 4), name, 'shop']])
+  assert.equal(letters.length, 2)
+  assert.equal(
+    letters
+      .map((row) => row[3])
+      .join(' ')
+      .toUpperCase(),
+    name.toUpperCase(),
+  )
+  assert.equal(labels.geometry.index.count, 6)
 })
 
 test('inserting a neighbor does not restyle an existing wall', () => {
@@ -100,5 +114,77 @@ test('canvas slopes below the sign, inset from both edges, in the selected color
     const expected = ['18,52,86']
     if (awning === 'striped') expected.push('254,220,186')
     assert.deepEqual([...colors], expected)
+  }
+})
+
+test('fitted glass is recessed behind the jambs, sills and distinct displays by use', () => {
+  const fixtures = new Set()
+  for (const use of [
+    'shop',
+    'cafe',
+    'bakery',
+    'restaurant',
+    'bar',
+    'grocery',
+    'hairdresser',
+    'laundry',
+    'clothing_store',
+  ]) {
+    const { position, tint } = render([[0, 0, 0, 4, 'Corner', use, { door: 'center', awning: 'none' }]])
+    const display = []
+    for (let i = 0; i < position.length; i += 3) {
+      const [x, y, z] = position.subarray(i, i + 3)
+      // Ignore the door, signage and shell. Compare the goods, not the awning or lettering.
+      if (Math.abs(x) > 0.6 && y > -0.149 && y < 1.7 && -z > 0.19 && -z < 0.3)
+        display.push(x, y, z, ...tint.subarray(i, i + 3))
+    }
+    assert.ok(display.length > 0, use)
+    fixtures.add(display.join(','))
+    // On the sill line each window runs from the glass to the front lip.
+    const depths = position.filter((_, i) => i % 3 === 2 && Math.abs(position[i - 1] + 0.15) < 0.001)
+    assert.ok(Math.max(...depths) - Math.min(...depths) > 0.17)
+  }
+  assert.equal(fixtures.size, 9)
+})
+
+test('a reviewed barrel fits above the chosen doorway and its guard stays on the window side', () => {
+  for (const door of ['left', 'center', 'right']) {
+    const { position } = render([[...wall, { door, canopy: 'round', rail: true }]])
+    const [left, right] = xAtHeight(position, -0.58)
+    const barrel = [],
+      guard = []
+    for (let i = 0; i < position.length; i += 3) {
+      const [x, y, z] = position.subarray(i, i + 3)
+      if (z < -1) {
+        assert.ok(y > 1.9 && y < 2.55)
+        barrel.push(x)
+      }
+      if (z < -0.6 && y < 1) guard.push(x)
+    }
+    assert.ok(Math.abs(Math.max(...barrel) + Math.min(...barrel) - left - right) < 0.001)
+    assert.ok(new Set(barrel).size >= 7)
+    assert.ok(guard.length > 0)
+    assert.ok(Math.min(...guard) > left || Math.max(...guard) < right)
+  }
+})
+
+test('only unstyled walls get generated shades; a review can always suppress them', () => {
+  const projects = (sign) => render([sign]).position.some((v, i) => i % 3 === 2 && v < -1)
+  assert.ok(projects(wall))
+  assert.ok(!projects([...wall, { awning: 'none' }]))
+  assert.ok(!projects([...wall, { base: '#112233' }]))
+})
+
+test('ordinary frontages stay within 160 triangles including labels and reviewed additions', () => {
+  for (const kind of ['shop', 'grocery', 'cafe', 'bakery', 'ice_cream', 'restaurant', 'beer']) {
+    for (const style of [
+      { awning: 'striped' },
+      { awning: 'striped', rail: true },
+      { canopy: 'round', rail: true },
+    ]) {
+      const { index, position, labels } = render([[19, -2, -0.49, 7.5, 'Example', kind, style]])
+      assert.ok(position.every(Number.isFinite))
+      assert.ok((index.length + labels.geometry.index.count) / 3 <= 160, kind)
+    }
   }
 })

@@ -2,6 +2,15 @@ import { geosearch } from './address.js'
 import { places } from './geo.js'
 
 const aliases = {
+  'American Museum of Natural History': ['AMNH', 'Natural History Museum', 'Upper West Side', 'UWS'],
+  'Columbia University · Low Library': ['Columbia University', 'Low Memorial Library'],
+  'Apollo Theater': ['Harlem', 'Apollo Theatre', '125th Street'],
+  'Guggenheim Museum': ['Guggenheim', 'Solomon R. Guggenheim Museum'],
+  'Metropolitan Museum of Art': ['The Met', 'Met Museum', 'Met steps'],
+  'Cathedral of St. John the Divine': ['St John the Divine', 'Morningside Heights'],
+  'Tom’s Restaurant': ['Toms', "Tom's Restaurant", 'Broadway and 112th'],
+  'Yorkville Bank': ['Yorkville', 'Upper East Side', 'UES'],
+
   'Washington Square Park': ['Greenwich Village', 'NYU', 'WSP'],
   'Kosciuszko Street · J': ['Kosciuszko St', 'J train'],
   'Wonderville · Broadway': ['Wonderville', '1186 Broadway', 'Bushwick', 'Bed Stuy'],
@@ -68,7 +77,7 @@ const catalog = places.map((item) => {
   const names = [item.name, ...(aliases[item.name] || [])].map(normalize)
   const fields = names.map((name) => name.split(' '))
   const context = [item.borough, ...(boroughAliases[item.borough] || [])]
-  if (item.slug && item.slug !== 'central-park') context.push('Central Park')
+  if (item.park && item.slug !== 'central-park') context.push('Central Park')
   const areas = context.map(normalize)
   const qualified = names.flatMap((name) =>
     areas.flatMap((area) => [`${name} ${area}`, `${area} ${name}`]),
@@ -124,7 +133,8 @@ function landmarks(key) {
   return nearby.sort((a, b) => a.rank - b.rank)
 }
 
-export function search({ input, popup, list, localOnly, onOpen, visit, select }) {
+export function search({ input, popup, list, localOnly, onOpen, visit, select, shops = [], walkShop }) {
+  const storefronts = shops.map((shop) => ({ ...shop, key: normalize(shop.name) }))
   let timer, controller
   const status = document.createElement('p')
   status.setAttribute('role', 'status')
@@ -177,16 +187,31 @@ export function search({ input, popup, list, localOnly, onOpen, visit, select })
     const q = input.value.trim()
     const key = normalize(q)
     const matches = q && !key ? [] : landmarks(key)
-    if (matches.length) {
+    const doors =
+      key.length >= 3 && /[a-z]/.test(key) && !localOnly
+        ? storefronts.filter((s) => s.key.includes(key))
+        : []
+    if (matches.length || doors.length) {
+      if (complete && !matches.length && doors.length === 1) {
+        choose(() => walkShop(doors[0].hash))
+        return
+      }
       const first = matches[0]
-      if (complete && key && (matches.length === 1 || (first.rank === 0 && matches[1].rank > 0))) {
+      if (
+        complete &&
+        key &&
+        first &&
+        !doors.length &&
+        (matches.length === 1 || (first.rank === 0 && matches[1].rank > 0))
+      ) {
         choose(() => visit(first.item))
         return
       }
       for (const { item } of matches) {
-        const area = item.slug && item.slug !== 'central-park' ? 'Central Park' : item.borough
+        const area = item.park && item.slug !== 'central-park' ? 'Central Park' : item.borough
         row(item.name, area, () => visit(item))
       }
+      for (const s of doors) row(s.name, `Walk · ${s.street}`, () => walkShop(s.hash))
       if (complete) list.firstElementChild.focus()
       return
     }

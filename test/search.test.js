@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { search } from '../src/search.js'
 
-function widget(t, localOnly = false) {
+function widget(t, localOnly = false, shops = []) {
   let active
   class Element {
     constructor(tag, parent) {
@@ -86,6 +86,8 @@ function widget(t, localOnly = false) {
     list,
     localOnly,
     onOpen() {},
+    shops,
+    walkShop: (hash) => visits.push(hash),
     visit: (item) => visits.push(item.name),
     select: (address) => addresses.push(address.address),
   })
@@ -107,6 +109,25 @@ function widget(t, localOnly = false) {
   }
 }
 
+test('shop search disambiguates streets, keeps local-only mode offline and opens a fitted walk', (t) => {
+  const shops = [
+    { name: 'Blue Café', street: '6th Avenue', hash: '#walk=shop:1,-2,0' },
+    { name: 'Blue Coffee', street: 'Broadway', hash: '#walk=shop:2,3,0' },
+  ]
+  const s = widget(t, false, shops)
+  s.type('Blue')
+  s.input.key('Enter')
+  assert.equal(s.visits.length, 0)
+  assert.equal(s.titles().length, 2)
+  s.type('Blue Café')
+  s.input.key('Enter')
+  assert.deepEqual(s.visits, [shops[0].hash])
+  assert.equal(fetch.mock.callCount(), 0)
+  const offline = widget(t, true, shops)
+  offline.type('Blue Coffee')
+  assert.deepEqual(offline.titles(), [])
+})
+
 test('local aliases and word order resolve immediately without sending a geocode', (t) => {
   t.mock.timers.enable({ apis: ['setTimeout'] })
   const s = widget(t)
@@ -117,6 +138,10 @@ test('local aliases and word order resolve immediately without sending a geocode
     ['Fort Greene, BKLYN', 'Fort Greene Park'],
     ['34th St. at 5 Ave', 'Fifth Avenue & 34th Street'],
     ['Times Sq.', 'Times Square'],
+    ['UWS', 'American Museum of Natural History'],
+    ['Upper West Side', 'American Museum of Natural History'],
+    ['UES', 'Yorkville Bank'],
+    ['Upper East Side', 'Yorkville Bank'],
     ['Central Park, Manhattan', 'Central Park'],
     ['Bethseda Fountain, Central Park', 'Bethesda Fountain'],
     ['Governors’ Island', 'Governors Island'],

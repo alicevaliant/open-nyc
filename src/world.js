@@ -6,6 +6,7 @@ import { shell } from './shell.js'
 import { streetShadows } from './occlusion.js'
 import { maxTiles } from './budget.js'
 import { streetCanopy } from './blocks.js'
+import { bindBays } from './road-layout.js'
 import { grove } from './grove.js'
 import { bundled } from './data.js'
 import { liftBuildings } from './relief.js'
@@ -73,6 +74,7 @@ export function stream(scene, material, onChange, localOnly = false) {
         display(objects[0]).add(grove(trees, leaf, material.uniforms))
       }
       objects[0].userData.roads = batches[0].roads
+      bindBays(batches[0].roads, batches[0].bays)
       objects[0].userData.names = names
       tiles.set(key, objects)
       scene.add(...objects.map(display))

@@ -31,6 +31,28 @@ npm run blocks -- brief 100543-macdougal-street
 
 [How to contribute](CONTRIBUTING.md) covers claiming a task, citing photos and sending one JSON file for review. The board counts reviewed storefronts, not all buildings. A building address may cover several doors.
 
+## At street level
+
+Surface parking lots follow the city’s 2022 outlines. Fly low to see painted bays, access aisles, wheel stops and parked cars. Those details are generated, not a record of accessible spaces or live availability. Some lots predate the buildings now standing on them.
+
+Search for **Generation Records** or **Caffe Reggio** and select the result marked **Walk** to face its storefront. The viewer lists reviewed shops by street. A review can cover just one detail, and an older photo doesn’t establish what’s there today.
+
+Shop windows have displays based on the kind of business. A bakery might have trays of bread; a grocery might have fruit crates. Like the stoops, ironwork and fire escapes on nearby buildings, these are illustrations unless a specific detail is documented in `blocks/`.
+
+## Uptown Manhattan
+
+From 59th to 125th Street, the [task board](http://127.0.0.1:5180/contribute.html) tracks storefront reviews in three areas. Choose a neighborhood to see its progress, or search for **UWS** or **UES** in the 3D viewer.
+
+- **Upper West Side:** Visit [the Natural History Museum](http://127.0.0.1:5180/#walk=amnh), search for **City Diner**, or [look down on the Columbus Avenue lots](http://127.0.0.1:5180/#place=parking).
+- **Upper East Side:** Climb [the Met steps](http://127.0.0.1:5180/#walk=met), then compare [the Guggenheim](http://127.0.0.1:5180/#walk=guggenheim) with [Yorkville Bank](http://127.0.0.1:5180/#walk=yorkville).
+- **Harlem & Morningside Heights:** Try [the Apollo](http://127.0.0.1:5180/#walk=apollo) at night. Visit [Tom’s Restaurant](http://127.0.0.1:5180/#walk=toms), [Low Library](http://127.0.0.1:5180/#walk=low) and [St. John the Divine](http://127.0.0.1:5180/#walk=st-john).
+
+The queues divide near West 110th and East 96th. These are working boundaries, not official neighborhood lines.
+
+The landmark exteriors are hand-built. Most shop signs are map names fitted to likely walls, not individually checked façades. The street layer uses city hydrants, curbs and tree points where they fit. It streams nearby details as you move. Streets and buildings can differ from the survey; some trees and fixtures are still generated.
+
+To refresh the local layers, run `node scripts/neighborhoods.js`, `node scripts/parking.js`, `node scripts/uptown-streets.js` and then `node scripts/uptown-trees.js`. Check the resulting shop IDs with `npm run blocks -- check` before accepting changes.
+
 ## Neighborhood walks
 
 Drag to look, walk with WASD, or press **Move** and steer. Press **G** to fly back up.
@@ -38,7 +60,7 @@ Drag to look, walk with WASD, or press **Move** and steer. Press **G** to fly ba
 - [Washington Square Park](http://127.0.0.1:5180/#walk=washington-square): round the fountain and walk under the Arch. [Look back from Fifth Avenue](http://127.0.0.1:5180/#walk=arch) to see the sculptures.
 - [Wonderville](http://127.0.0.1:5180/#walk=wonderville): try Night for the window glow and the bulbs under the awning, then follow Broadway northwest to the [Kosciuszko Street stairs](http://127.0.0.1:5180/#walk=kosciuszko). Tap the stairs to enter the subway viewer.
 
-Each walk adds detail within about 380 m of its center. Tap a building to see its tax lot’s use where available. A single lot can include several tenants: Wonderville and the deli next door share a roof. The Broadway storefront draws on 2019–23 photos, not a current survey. Night and Sunset add pools of light around nearby lamps and shop windows.
+The original neighborhood walks add detail within about 380 m of their centers. Tap a building to see its tax lot’s use where available. A single lot can include several tenants: Wonderville and the deli next door share a roof. The Broadway storefront draws on 2019–23 photos, not a current survey. Night and Sunset add pools of light around nearby lamps and shop windows.
 
 `python3 scripts/records.py --wonderville` refreshes building records within 650 m of 1186 Broadway. `python3 scripts/uses.py` estimates housing, retail and other uses from PLUTO for Manhattan and the two Brooklyn extracts. Run both before regenerating the walks. `node scripts/neighborhoods.js` fits mapped shop names to nearby street walls and filters NYC Forestry trees against the bundled streets and buildings. `python3 scripts/washington.py` refreshes the park fixtures. Shop placements, tree heights, architecture and the parked J train are illustrations, not live observations.
 

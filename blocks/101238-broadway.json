@@ -1,0 +1,64 @@
+[
+  {
+    "id": "1033560-251863--859402",
+    "expected": "Carmine's",
+    "source": "https://www.westsiderag.com/2026/08/25/imposing-uws-sidewalk-shed-connected-to-multiple-popular-restaurants-comes-down-revealing-old-big-daddys-sign",
+    "date": "2026-12-27",
+    "note": "The August 2026 Broadway photos show 2450 between Virgil’s and Tal Bagels. A cream sign with dark red lettering spans the entrance on the left and the windows to its right. The burgundy awnings are shallow.",
+    "style": {
+      "base": "#e4d7bd",
+      "ink": "#813035",
+      "door": "left",
+      "awning": "flat"
+    }
+  },
+  {
+    "id": "1033560-252285--860180",
+    "expected": "Virgil's Real Barbecue",
+    "source": "https://www.westsiderag.com/2026/08/25/imposing-uws-sidewalk-shed-connected-to-multiple-popular-restaurants-comes-down-revealing-old-big-daddys-sign",
+    "date": "2026-12-27",
+    "note": "The August 2026 photos show a faded pale sign with red lettering immediately left of Carmine’s, between 2450 and Dagon. It advertises takeout, delivery and catering; a separate dining room is not established.",
+    "style": {
+      "base": "#c2b6a5",
+      "ink": "#94483b",
+      "awning": "none"
+    }
+  },
+  {
+    "id": "1033560-252760--861056",
+    "expected": "Dagon",
+    "source": "https://www.westsiderag.com/2026/08/25/imposing-uws-sidewalk-shed-connected-to-multiple-popular-restaurants-comes-down-revealing-old-big-daddys-sign",
+    "date": "2026-12-27",
+    "note": "West Side Rag gives 2454 Broadway for Dagon, not the shared building address 2450. Its August 2026 Broadway view shows double doors right of the main windows, no awning and a green fascia with traces of the former restaurant’s lettering.",
+    "style": {
+      "door": "right",
+      "awning": "none",
+      "base": "#456560"
+    }
+  },
+  {
+    "id": "1033556-251174--858275",
+    "expected": "Tal Bagels",
+    "source": "https://www.westsiderag.com/2026/08/25/imposing-uws-sidewalk-shed-connected-to-multiple-popular-restaurants-comes-down-revealing-old-big-daddys-sign",
+    "date": "2026-12-27",
+    "note": "The August 2026 photo of Carmine’s also shows Tal Bagels immediately to its right. The number 2446 is visible on a striped awning under red letters on a dark sign. The entrance is outside the frame.",
+    "style": {
+      "base": "#28242a",
+      "ink": "#ff3531",
+      "awning": "striped"
+    }
+  },
+  {
+    "id": "1033555-246144--858458",
+    "expected": "City Diner",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Cornwall_(55466790305).jpg",
+    "date": "2026-12-27",
+    "note": "August 2026: 2441 is on the left door facing Broadway, not on the blank W 90th wall. Pale outline letters above it, dark metal frames, no awning. The building record says 2447. This models just the entrance bay, not the full run of windows.",
+    "style": {
+      "base": "#222b32",
+      "ink": "#e2f7f6",
+      "door": "left",
+      "awning": "none"
+    }
+  }
+]

@@ -84,14 +84,20 @@ export function review(task, edits) {
     if ('remove' in e && (e.remove !== true || 'name' in e || 'style' in e))
       throw Error('use remove:true by itself')
     if ('style' in e) {
-      fields(e.style, ['base', 'ink', 'door', 'awning'])
+      fields(e.style, ['base', 'ink', 'door', 'awning', 'canopy', 'rail'])
+      if (e.style.canopy && e.style.awning && e.style.awning !== 'none')
+        throw Error('choose one awning or canopy')
       for (const [k, v] of Object.entries(e.style)) {
         const ok =
-          k === 'door'
-            ? ['left', 'center', 'right'].includes(v)
-            : k === 'awning'
-              ? ['none', 'flat', 'striped'].includes(v)
-              : typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v)
+          k === 'canopy'
+            ? v === 'round'
+            : k === 'rail'
+              ? v === true
+              : k === 'door'
+                ? ['left', 'center', 'right'].includes(v)
+                : k === 'awning'
+                  ? ['none', 'flat', 'striped'].includes(v)
+                  : typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v)
         if (!ok) throw Error(`invalid style.${k}`)
       }
     }

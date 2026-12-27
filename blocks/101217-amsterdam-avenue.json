@@ -1,0 +1,28 @@
+[
+  {
+    "id": "1032218-247345--824444",
+    "expected": "Barney Greengrass",
+    "source": "https://www.alamy.com/barney-greengrass-541-amsterdam-ave-new-york-ny-exterior-of-a-jewish-comfort-food-cafe-in-the-upper-west-side-neighborhood-of-manhattan-image227450109.html",
+    "date": "2026-12-27",
+    "note": "December 2018: the deli at 541 Amsterdam (555 is the building address in the brief) has red lettering on white, two solid green awnings and a doorway between the display windows. Colors describe the main sign, not the awnings.",
+    "style": {
+      "base": "#edeae2",
+      "ink": "#ba211a",
+      "door": "center",
+      "awning": "flat"
+    }
+  },
+  {
+    "id": "1032218-248620--826715",
+    "expected": "Hudson & Charles",
+    "source": "https://www.westsiderag.com/2017/04/10/openings-closings-hudson-charles-sugar-factory-club-monaco-amelie-wine-bar",
+    "date": "2026-12-27",
+    "note": "April 2017 opening photo at 555 Amsterdam: pale lettering repeated on two large window panes, charcoal trim, left entry and no awning. The dark base approximates the glass and frame.",
+    "style": {
+      "base": "#35383b",
+      "ink": "#eee6d8",
+      "door": "left",
+      "awning": "none"
+    }
+  }
+]

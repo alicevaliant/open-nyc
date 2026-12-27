@@ -38,6 +38,29 @@ and OpenStreetMap shop names from OpenFreeMap. Tree heights and storefront
 sign locations are estimates. Storefront corrections are interpretations of
 public references cited per entry in blocks/*.json; no source photos included.
 
+Parking: NYC OTI, NYC Planimetric Database: Parking Lots, 2022 update.
+https://data.cityofnewyork.us/d/7cgt-uhhz (NYC Open Data, accessed 2026-12-27).
+scripts/parking.js projects and simplifies surface footprints in bundled tiles.
+Striping, wheel stops, access aisles, vehicles and occupancy are illustrative.
+
+Uptown Manhattan, 59th–125th Streets (2026-12-27): scripts/uptown-streets.js
+uses the DEP hydrant and OTI curb datasets listed below. scripts/uptown-trees.js
+fits NYC Parks Forestry Tree Points (hn5i-inap) to streets and lots. Neither
+visibility nor estimated crown size represents a complete or current census.
+
+Uptown architecture: original interpretations fitted to © OpenStreetMap
+contributors’ geometry via OpenFreeMap. Exterior studies, not surveyed models.
+References for proportions and details (no source photography included):
+- Apollo Theater: NYC LPC LP-1299 and Commons File:Apollo_Theater_Harlem,_NYC.jpg.
+  Earlier marquee appearance; the billing is illustrative, not a schedule.
+- St. John the Divine: NYC LPC LP-2585; https://www.stjohndivine.org/
+- Yorkville Bank: NYC LPC LP-2510; https://bonelevine.net/yorkville-1511-third/
+- Metropolitan Museum of Art: https://toposmagazine.com/david-h-koch-plaza-metropolitan-museum-art/
+- American Museum of Natural History: https://www.landmarkwest.org/theodore-roosevelt-memorial-hall/
+- Low Library: https://commons.wikimedia.org/wiki/Category:Low_Memorial_Library_facade
+- Tom’s Restaurant: Commons File:Tom%27s_Restaurant_on_2880_Broadway,_New_York.JPG
+- Solomon R. Guggenheim Museum: Commons File:Solomon_R._Guggenheim_Museum_(48059131351).jpg
+
 Greenwich Village pilot, NYC Open Data, accessed 2026-12-27:
 - DEP, Hydrants, updated 2025-12-18. Points fitted to rendered sidewalks.
   https://data.cityofnewyork.us/d/5bgh-vtsn

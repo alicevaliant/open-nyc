@@ -30,10 +30,19 @@ function place(name, borough, lon, lat, bearing, alt, distance, height = 10) {
 function parkStop(name, lon, lat, bearing, alt, distance, height) {
   const p = place(name, 'Manhattan', lon, lat, bearing, alt, distance, height)
   p.view.pitch = Math.atan2(alt - height, distance)
+  p.park = true
   p.slug = name.toLowerCase().replaceAll(' ', '-')
   return p
 }
 
+function sidewalk(walk, name, x, z, yaw, pitch) {
+  const { lon, lat } = geographic(x, z)
+  return {
+    ...place(name, 'Manhattan', lon, lat, yaw, 58, 78, 12),
+    walk,
+    streetView: { yaw: yaw * rad, pitch: pitch * rad, entry: true },
+  }
+}
 export const places = [
   place('Lower Manhattan', 'Manhattan', -74.0106, 40.7055, 21, 700, 1610, 0),
   place('One World Trade Center', 'Manhattan', -74.013187, 40.713, 78, 410, 1200, 542),
@@ -68,6 +77,18 @@ export const places = [
     walk: 'arch',
     streetView: { yaw: 213 * rad, pitch: -18 * rad, entry: true },
   },
+  {
+    ...place('Columbus Avenue parking lots', 'Manhattan', -73.9653735, 40.794278, 29, 84, 45, 1),
+    slug: 'parking',
+  },
+  sidewalk('low', 'Columbia University · Low Library', 3503.92, -10419.04, 29, -13),
+  sidewalk('amnh', 'American Museum of Natural History', 2647.62, -7434.47, 299, -22),
+  sidewalk('apollo', 'Apollo Theater', 4538.69, -10655.93, -11, -18),
+  sidewalk('guggenheim', 'Guggenheim Museum', 3752.79, -7696.6, 98, -21),
+  sidewalk('met', 'Metropolitan Museum of Art', 3528.05, -7228.29, 299, -13),
+  sidewalk('st-john', 'Cathedral of St. John the Divine', 3468.56, -10049.09, 119, -16),
+  sidewalk('toms', 'Tom’s Restaurant', 3237.2, -10187.7, 73, -8),
+  sidewalk('yorkville', 'Yorkville Bank', 4157.32, -7145.68, 85, -15),
   {
     ...place('Kosciuszko Street · J', 'Brooklyn', -73.9278445, 40.692852, 326, 33, 64, 14),
     walk: 'kosciuszko',

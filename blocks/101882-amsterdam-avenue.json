@@ -1,0 +1,66 @@
+[
+  {
+    "id": "1056908-337517--993985",
+    "expected": "1020 Bar",
+    "source": "https://www.1020bar.com/",
+    "date": "2026-12-27",
+    "note": "The bar’s undated night photo shows a solid dark awning marked 1020 in pale letters. The line reaches the door on the right, next to the cleaners.",
+    "style": {
+      "base": "#171d24",
+      "ink": "#f6f0d9",
+      "door": "right",
+      "awning": "flat"
+    }
+  },
+  {
+    "id": "1056908-337851--994589",
+    "expected": "Amsterdam Dry Cleaners",
+    "source": "https://www.1020bar.com/files/stacks-image-1b6e6ed.jpg",
+    "date": "2026-12-27",
+    "note": "The undated night photo at 1020 shows the neighboring Amsterdam Cleaners lettering in light type on a dark green curved awning, before the pizzeria. The queue hides the door and the broad curved awning is not a small entry canopy.",
+    "style": {
+      "base": "#195449",
+      "ink": "#fff5e2"
+    }
+  },
+  {
+    "id": "1056908-338401--995581",
+    "expected": "V&T Pizzeria",
+    "source": "https://www.theinfatuation.com/new-york/reviews/v-and-t-restaurant-and-pizzeria",
+    "date": "2026-12-27",
+    "note": "Exterior photo at 1024: the door is between the two windows under the Pizzeria awning. White lettering on solid terracotta fabric; colors follow the awning rather than the separate red and green sign above. Photo date uncertain.",
+    "style": {
+      "base": "#9f5541",
+      "ink": "#fff5e9",
+      "door": "center",
+      "awning": "flat"
+    }
+  },
+  {
+    "id": "1056909-338878--996462",
+    "expected": "Hula Poké",
+    "source": "https://s6.localdatacdn.com/images/4994622/d_hula_poke_photo.jpg",
+    "date": "2026-12-27",
+    "note": "The upper-right photo on the 1028 Amsterdam listing (building address 1030) shows a glass door left of the windows and pale letters on a multicolor panel above a metal shutter housing. No fabric awning visible. Photo undated; colors simplified.",
+    "style": {
+      "base": "#595148",
+      "ink": "#fffbef",
+      "door": "left",
+      "awning": "none"
+    }
+  },
+  {
+    "id": "1056909-339733--998048",
+    "expected": "Hungarian Pastry Shop",
+    "source": "https://new-affiliates.us/Hungarian-Pastry-Shop-Storefront",
+    "date": "2026-12-27",
+    "note": "The architects’ 2025 project photo shows 1030 and the full name in white on red beneath two striped awnings. The open glass entrance is on the right of the combined frontage, well beyond the separate frosted door in the mosaic.",
+    "name": "The Hungarian Pastry Shop",
+    "style": {
+      "base": "#b00934",
+      "ink": "#fff8f1",
+      "door": "right",
+      "awning": "striped"
+    }
+  }
+]

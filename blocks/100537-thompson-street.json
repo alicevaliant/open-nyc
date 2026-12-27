@@ -1,0 +1,29 @@
+[
+  {
+    "id": "1077839-39898--166175",
+    "expected": "Generation Records",
+    "source": "https://www.alamy.com/generation-records-210-thompson-st-new-york-nyc-storefront-photo-of-a-record-store-in-the-greenwich-village-neighborhood-in-manhattan-image484601609.html",
+    "date": "2026-12-27",
+    "note": "September 2022 photo: rounded red canopy marked 210 over the slightly left-of-center door, not the building record’s 214 Thompson. Colors follow the red band and white type below the illuminated name. Ananda has a separate 210 sign; exact wall alignment is uncertain.",
+    "style": {
+      "base": "#b9222e",
+      "ink": "#faf5ed",
+      "door": "center",
+      "awning": "none",
+      "canopy": "round"
+    }
+  },
+  {
+    "id": "1077838-39165--165049",
+    "expected": "Ananda",
+    "source": "https://whereyoueat.com/Ananda-34602.html",
+    "date": "2026-12-27",
+    "note": "Undated Thompson Street photo: Ananda and 210 on the brown awning, pale lettering, glass entry on the left and broad windows to the right. Distinct from the record shop’s red 210 canopy.",
+    "style": {
+      "base": "#775646",
+      "ink": "#fff4dd",
+      "door": "left",
+      "awning": "flat"
+    }
+  }
+]

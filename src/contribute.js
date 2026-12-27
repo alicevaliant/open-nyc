@@ -8,7 +8,13 @@ const area = $('#area'),
   canvas = $('canvas')
 const repo = 'https://github.com/alicevaliant/open-nyc'
 const areaName = (name) =>
-  ({ village: 'Greenwich Village', broadway: 'Broadway, Brooklyn' })[name] ?? name
+  ({
+    uws: 'Upper West Side',
+    ues: 'Upper East Side',
+    harlem: 'Harlem & Morningside Heights',
+    village: 'Greenwich Village',
+    broadway: 'Broadway, Brooklyn',
+  })[name] ?? name
 const initial = new URLSearchParams(location.hash.slice(1)).get('task')
 let selected = tasks.find((t) => t.id === initial) ?? tasks.find((t) => !t.done) ?? tasks[0]
 let active,
@@ -17,11 +23,6 @@ let active,
   status = 'all',
   extent = 'area'
 const buttons = new Map()
-const shops = tasks.flatMap((t) => t.shops)
-const done = shops.filter((s) => s.reviewed).length
-$('progress').max = shops.length || 1
-$('progress').value = done
-$('#progress').textContent = `${done} of ${shops.length} storefronts reviewed`
 for (const name of new Set(tasks.map((t) => t.area))) area.add(new Option(areaName(name), name))
 if (selected) area.value = selected.area
 
@@ -54,14 +55,19 @@ $('#clear').onclick = () => {
 }
 
 function filter() {
+  const local = tasks.filter((t) => t.area === area.value)
+  const shops = local.flatMap((t) => t.shops)
+  const done = shops.filter((s) => s.reviewed).length
+  $('progress').max = shops.length || 1
+  $('progress').value = done
+  $('#progress').textContent = `${areaName(area.value)}: ${done} of ${shops.length} reviewed`
   const term = query.value.trim().toLowerCase()
   const includes = (field) => String(field).toLowerCase().includes(term)
   const choose = (t) =>
     term ? t.shops.find(shopMatches) : status === 'done' ? t.shops.find((s) => s.reviewed) : undefined
   const shopMatches = (s) => [s.address, s.name, s.bin, s.id].some(includes)
-  matches = tasks.filter(
+  matches = local.filter(
     (t) =>
-      t.area === area.value &&
       (status === 'all' || (status === 'done' ? t.shops.some((s) => s.reviewed) : !t.done)) &&
       ([t.id, t.street, t.block].some(includes) || t.shops.some(shopMatches)),
   )

@@ -23,6 +23,11 @@ export function readPark(bytes) {
   const offset = cols * rows + W * L
   if (bytes.length < offset || (bytes.length - offset) % 6) throw Error('Invalid park survey')
   const surface = bytes.subarray(field.length, offset)
+  // The survey includes the roof and a steep skirt over the Met steps. The
+  // masonry and plaza now supply that grade. Flatten the 4m nodes as well
+  // as cutting out the 1m ground cover, so walking and drawing agree.
+  for (let v = 1768; v <= 1956; v++) surface.fill(0, v * W + 778, (v + 1) * W)
+  for (let j = 1768 / 4; j <= 1956 / 4; j++) field.fill(0, j * cols + 194, (j + 1) * cols)
   const data = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength)
   function ground(x, z) {
     const u = ((x - X) * c + (z - Z) * s + W / 2) / 4,

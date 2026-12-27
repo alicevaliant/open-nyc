@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1056479-284645--929548",
+    "expected": "Metro Diner",
+    "source": "https://metrodiner.nyc/",
+    "date": "2026-12-27",
+    "note": "The diner’s gallery shows white letters on a red wraparound sign and red awnings striped in black and white. The 2011 corner view at https://www.flickr.com/photos/mateox/5588350905 shows the long window wall on W 100th. The entrance is around the corner on Broadway, so no door position is specified.",
+    "style": {
+      "base": "#991e25",
+      "ink": "#fff9ed",
+      "awning": "striped"
+    }
+  }
+]

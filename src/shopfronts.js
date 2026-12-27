@@ -9,6 +9,248 @@ const palettes = [
   ['#212529', '#faf0d9'],
   ['#39605e', '#ffd28e'],
 ]
+const generatedPaint = [
+  ...palettes,
+  ['#9f452c', '#fff3c8'],
+  ['#e0b471', '#302937'],
+  ['#462b3b', '#ffdec2'],
+  ['#edece6', '#194d56'],
+  ['#26556a', '#f3cc7f'],
+  ['#28292c', '#e6b787'],
+]
+
+const customPaint = new Map([
+  ["Rafy's Home Appliances", ['#203775', '#ff9039']],
+  ["Marthita's", ['#1b191b', '#f1efdc']],
+])
+const dining = new Set(['cafe', 'restaurant', 'fast_food', 'bar', 'bakery', 'ice_cream'])
+
+function lettering(ctx, left, top, base, ink, name, type) {
+  ctx.fillStyle = base
+  ctx.fillRect(left, top, 256, 64)
+  ctx.fillStyle = ctx.strokeStyle = ink
+  ctx.lineWidth = 1.5
+  if (type === 1 || type === 2) ctx.strokeRect(left + 6, top + 6, 244, 52)
+  if (type === 3) {
+    for (const y of [8, 56]) ctx.fillRect(left + 18, top + y, 220, 1.5)
+  }
+
+  const italic = type === 4
+  const serif = type === 1 || italic
+  const text = serif ? name : name.toUpperCase()
+  // Long names get two balanced lines instead of squeezing every letter to a sliver.
+  const split = text.length > 20 && text.slice(0, -6).lastIndexOf(' ', Math.floor(text.length / 2) + 4)
+  const lines = split > 5 ? [text.slice(0, split), text.slice(split + 1)] : [text]
+  const height = lines.length === 2 ? 20 : text.length < 10 ? 37 : 31
+  ctx.font = `${italic ? 'italic ' : ''}bold ${height}px ${serif ? 'Georgia,serif' : 'Arial,sans-serif'}`
+  ctx.letterSpacing = type === 3 ? '3px' : type === 0 ? '1px' : '0px'
+  lines.forEach((line, i) =>
+    ctx.fillText(line, left + 128, top + (lines.length === 1 ? 33 : 22 + i * 22), 228),
+  )
+}
+
+// All objects sit between the back glass (0.16) and the outside of the frame
+// (0.32). Keep two different displays, even on the narrowest fitted frontage.
+function displayCase(quad, panel, a, b, kind, seed, second, trim) {
+  const mid = (a + b) / 2,
+    w = b - a
+  const wood = seed & 1 ? 0xb37246 : 0x865038
+  const ivory = 0xffedc8
+  function tapered(x, y, h, base, top, depth, color, glow = 0) {
+    quad(
+      [
+        [x - base / 2, y, depth],
+        [x + base / 2, y, depth],
+        [x + top / 2, y + h, depth],
+        [x - top / 2, y + h, depth],
+      ],
+      color,
+      1,
+      glow,
+    )
+  }
+  function shelf(y) {
+    quad(
+      [
+        [a, y, 0.2],
+        [b, y, 0.2],
+        [b, y, 0.29],
+        [a, y, 0.29],
+      ],
+      0xd5a674,
+      1.08,
+    )
+    panel(a, b, y - 0.075, y, 0.29, wood)
+  }
+  function pendant(x) {
+    const y = 1.11 + (seed % 4) * 0.055
+    panel(x - 0.009, x + 0.009, y, 1.73, 0.195, 0x25201f)
+    tapered(x, y, 0.18, 0.37, 0.11, 0.21, trim)
+    panel(x - 0.13, x + 0.13, y - 0.045, y, 0.21, 0xffcd75, 9)
+  }
+  if (kind === 'grocery') {
+    // Tilted wooden produce bins, each with a second, higher row of fruit.
+    const fruit = [0xda5337, 0x9aba53, 0xffb23c, 0x659458]
+    for (let i = 0; i < 3; i++) {
+      const x = a + (w * (i + 0.5)) / 3,
+        y = i === 1 ? 0.46 : 0.34
+      const color = fruit[(i + seed) % fruit.length]
+      tapered(x, -0.15, y + 0.15, w * 0.26, w * 0.31, 0.28, wood)
+      tapered(x, y, 0.13, w * 0.3, w * 0.23, 0.27, color)
+      tapered(x - 0.03, y + 0.13, 0.08, w * 0.17, w * 0.1, 0.225, color)
+      panel(x - 0.075, x + 0.075, y - 0.09, y - 0.02, 0.295, ivory)
+    }
+  } else if (kind === 'bakery' && !second) {
+    // Fanned baguettes in a paper-lined basket.
+    for (let j = -2; j <= 2; j++) {
+      const x = mid + j * 0.12,
+        tip = mid + j * 0.21,
+        y = 0.99 - Math.abs(j) * 0.12
+      quad(
+        [
+          [x - 0.05, 0.28, 0.23],
+          [x + 0.05, 0.28, 0.23],
+          [tip + 0.05, y, 0.23],
+          [tip - 0.05, y + 0.04, 0.23],
+        ],
+        j % 2 ? 0xe2953e : 0xf6be6e,
+        1,
+      )
+      panel(tip - 0.035, tip + 0.035, y - 0.055, y - 0.034, 0.245, ivory)
+    }
+    tapered(mid, -0.15, 0.54, 0.5, 0.75, 0.26, wood)
+    panel(mid - 0.4, mid + 0.4, 0.34, 0.43, 0.28, ivory)
+  } else if (kind === 'cafe' && !second) {
+    // Espresso machine, brew heads and a pair of porcelain cups on a counter.
+    pendant(mid - w * 0.24)
+    shelf(0.28)
+    panel(mid - 0.37, mid + 0.37, 0.28, 0.79, 0.21, 0x9da6a3)
+    panel(mid - 0.32, mid + 0.32, 0.32, 0.59, 0.226, 0x413434)
+    panel(mid - 0.39, mid + 0.39, 0.7, 0.76, 0.24, trim)
+    for (const x of [mid - 0.15, mid + 0.15]) {
+      panel(x - 0.023, x + 0.023, 0.49, 0.59, 0.25, 0xd8bea0)
+      tapered(x, 0.32, 0.115, 0.11, 0.16, 0.27, ivory)
+    }
+  } else if (kind === 'ice_cream' || kind === 'bakery' || (kind === 'fast_food' && !second)) {
+    // Two glass-case trays, in pastel or toasted colors.
+    for (const y of [0.09, 0.56]) {
+      shelf(y)
+      for (let j = 0; j < 4; j++) {
+        const colors =
+          kind === 'ice_cream' ? [0xe49692, 0x9fc89d, ivory] : [0xd88c49, 0xeeb16c, 0xa45434]
+        tapered(
+          a + (w * (j + 0.5)) / 4,
+          y,
+          0.1 + 0.05 * ((seed + j) % 2),
+          w * 0.2,
+          w * 0.13,
+          0.24,
+          colors[(seed + j) % 3],
+        )
+      }
+    }
+  } else if (kind === 'alcohol_shop' || kind === 'beer' || (kind === 'bar' && !second)) {
+    shelf(0.38)
+    for (let j = 0; j < 5; j++) {
+      const x = a + (w * (j + 0.5)) / 5,
+        y = 0.68 + ((j + seed) % 3) * 0.045
+      tapered(x, 0.38, y - 0.38, 0.15, 0.105, 0.23, [0x578169, 0xbc713e, 0x963d46][(seed + j) % 3])
+      panel(x - 0.029, x + 0.029, y, y + 0.12, 0.23, ivory)
+    }
+  } else if (kind === 'restaurant' && second && seed & 4) {
+    // Linen half-curtain with a flower arrangement above the rod.
+    panel(a, b, -0.15, 0.51, 0.265, ivory)
+    panel(a, b, 0.49, 0.54, 0.28, wood)
+    panel(a, b, 0.36, 0.39, 0.28, trim)
+    tapered(mid, 0.54, 0.19, 0.2, 0.14, 0.235, 0x66a698)
+    for (const offset of [-0.13, 0, 0.13]) {
+      const h = offset === 0 ? 1.11 : 1.02
+      const x = mid + offset
+      quad(
+        [
+          [mid - 0.015, 0.69, 0.21],
+          [mid + 0.015, 0.69, 0.21],
+          [x + 0.015, h, 0.21],
+          [x - 0.015, h, 0.21],
+        ],
+        0x7a995a,
+        1,
+      )
+      tapered(x, h - 0.04, 0.11, 0.08, 0.14, 0.23, offset === 0 ? 0xffcc58 : 0xe56951)
+    }
+  } else if (dining.has(kind)) {
+    // Pendant, pedestal table, candle and the two backs of a café banquette.
+    pendant(mid)
+    for (const x of [mid - w * 0.32, mid + w * 0.32]) {
+      tapered(x, -0.15, 0.59, w * 0.21, w * 0.29, 0.2, wood)
+      panel(x - w * 0.14, x + w * 0.14, 0.31, 0.42, 0.215, trim)
+    }
+    panel(mid - 0.05, mid + 0.05, -0.15, 0.24, 0.24, 0xad9179)
+    panel(mid - w * 0.31, mid + w * 0.31, 0.18, 0.25, 0.27, ivory)
+    tapered(mid, 0.25, 0.155, 0.08, 0.12, 0.245, 0xffae51, 9)
+  } else if (kind === 'clothing_store') {
+    panel(a, b, 1.32, 1.35, 0.22, 0xe2d0ad)
+    for (let i = 0; i < 3; i++) {
+      const x = a + (w * (i + 0.5)) / 3,
+        coat = [0xab5042, 0xdcb775, 0x6c9d97][(seed + i) % 3]
+      panel(x - 0.012, x + 0.012, 1.15, 1.32, 0.22, ivory)
+      tapered(x, 0.22, 0.91, w * 0.27, w * 0.195, 0.235, coat)
+      tapered(x, 0.87, 0.32, w * 0.32, w * 0.14, 0.25, coat)
+    }
+  } else if (kind === 'hairdresser') {
+    // Gilt mirror, two sconces and an upholstered chair on its chrome foot.
+    panel(mid - 0.4, mid + 0.4, 0.3, 1.47, 0.19, 0xb9986b)
+    panel(mid - 0.36, mid + 0.36, 0.34, 1.43, 0.2, 0x94acb4)
+    for (const x of [mid - 0.48, mid + 0.48]) panel(x - 0.03, x + 0.03, 0.84, 1.25, 0.215, ivory, 9)
+    panel(mid - 0.24, mid + 0.24, -0.15, -0.09, 0.225, 0xb5b8b7)
+    panel(mid - 0.05, mid + 0.05, -0.09, 0.23, 0.23, 0x878d92)
+    tapered(mid, 0.21, 0.52, 0.5, 0.65, 0.255, 0x48242b)
+    panel(mid - 0.38, mid + 0.38, 0.18, 0.31, 0.275, 0x824048)
+  } else if (kind === 'laundry') {
+    panel(a + 0.045, b - 0.045, -0.15, 0.62, 0.22, 0xe0ddd2)
+    for (const x of [mid - w * 0.23, mid + w * 0.23]) {
+      tapered(x, 0, 0.21, 0.22, 0.44, 0.245, 0x425b6a)
+      tapered(x, 0.21, 0.21, 0.44, 0.22, 0.245, 0x395062)
+      panel(x - 0.12, x + 0.12, 0.52, 0.58, 0.25, 0x313133)
+    }
+  } else if (kind === 'shop' && (seed >>> 3) % 3 === 1 && !second) {
+    // Single feature piece on a plinth under a spotlight.
+    pendant(mid)
+    panel(mid - 0.3, mid + 0.3, -0.15, 0.24, 0.26, ivory)
+    tapered(mid, 0.24, 0.22, 0.17, 0.4, 0.22, 0x619794)
+    tapered(mid, 0.46, 0.2, 0.4, 0.14, 0.22, 0x71afaa)
+    tapered(mid, 0.66, 0.14, 0.14, 0.21, 0.22, 0x7cbeb7)
+  } else if (second || kind === 'books' || kind === 'pharmacy') {
+    shelf(0.37)
+    const colors = kind === 'pharmacy' ? [ivory, 0x6fbbbd] : [trim, 0x69988e, 0xc37956, 0x7c8fa8, ivory]
+    for (let j = 0; j < 8; j++) {
+      const x = a + ((j + 0.15) * w) / 8,
+        y = 0.59 + 0.065 * ((j * 7 + seed) % 5)
+      panel(x, x + w * 0.1, 0.37, y, 0.235, colors[(j + seed) % colors.length])
+    }
+  } else {
+    // A splayed plant in a tapered terracotta pot.
+    const x = mid + w * ((seed % 3) - 1) * 0.09
+    for (let i = -2; i <= 2; i++) {
+      const depth = 0.225 + i * 0.01,
+        tip = x + i * 0.19,
+        y = 1.12 - 0.13 * Math.abs(i)
+      quad(
+        [
+          [x - 0.04, 0.24, depth],
+          [x + 0.04, 0.24, depth],
+          [tip + 0.08, y, depth - 0.02],
+          [tip - 0.065, y - 0.08, depth - 0.02],
+        ],
+        i % 2 ? 0x4b8558 : 0x81a65f,
+        1,
+      )
+    }
+    tapered(x, -0.15, 0.45, 0.37, 0.52, 0.26, 0xbc6343)
+    panel(x - 0.285, x + 0.285, 0.21, 0.32, 0.28, 0xe69764)
+  }
+}
+
 // One canvas atlas and one text draw per cell. The painted faces and cases
 // are original designs, not reproductions of business logos.
 export function shopfronts(signs, mesh, material) {
@@ -26,7 +268,7 @@ export function shopfronts(signs, mesh, material) {
     indices = []
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
-  for (const [i, [x, z, angle, width, name, kind, style = {}]] of signs.entries()) {
+  for (const [i, [x, z, angle, width, name, kind, style]] of signs.entries()) {
     const dx = Math.cos(angle),
       dz = Math.sin(angle),
       half = width / 2
@@ -35,24 +277,26 @@ export function shopfronts(signs, mesh, material) {
     // The same wall can land in a different atlas slot after a neighboring edit.
     const hash = Math.imul(Math.round(x * 100), 73856093) ^ Math.imul(Math.round(z * 100), 19349663)
     const seed = (hash ^ (hash >>> 16)) >>> 0
-    const type = (seed >>> 4) % 3
-    const [paint, letters] = appliances
-      ? ['#203775', '#ff9039']
-      : name === "Marthita's"
-        ? ['#1b191b', '#f1efdc']
-        : palettes[seed % palettes.length]
-    const { base = paint, ink = letters, awning = 'none' } = style
+    const type = (seed >>> 4) % 5
+    // A partial review may rely on the original contrasting color for the
+    // unspecified half of a pair. Expand the palette on generated shops only.
+    const choices = style ? palettes : generatedPaint
+    const [paint, letters] = customPaint.get(name) ?? choices[seed % choices.length]
+    // Only improvise shades on unstyled walls. An explicit 'none' or
+    // even a palette-only review leaves the original silhouette alone.
+    const shade = (seed >>> 13) % 8
+    const fabric =
+      !style && !customPaint.has(name) && shade < (dining.has(kind) || kind === 'grocery' ? 5 : 2)
+    const {
+      base = paint,
+      ink = letters,
+      awning = fabric ? (shade === 0 ? 'striped' : 'flat') : 'none',
+    } = style ?? {}
     const tone = parseInt(base.slice(1), 16),
       trim = parseInt(ink.slice(1), 16)
     const left = (i % columns) * 256,
       top = Math.floor(i / columns) * 64
-    ctx.fillStyle = base
-    ctx.fillRect(left, top, 256, 64)
-    ctx.fillStyle = ctx.strokeStyle = ink
-    ctx.lineWidth = 1.8
-    if (type) ctx.strokeRect(left + 6, top + 6, 244, 52)
-    ctx.font = type === 1 ? 'bold 32px Georgia,serif' : 'bold 32px Arial,sans-serif'
-    ctx.fillText(type === 1 ? name : name.toUpperCase(), left + 128, top + 33, 228)
+    lettering(ctx, left, top, base, ink, name, type)
     function label(...corners) {
       const a = pos.length / 3
       for (const corner of corners) pos.push(...point(corner))
@@ -65,8 +309,8 @@ export function shopfronts(signs, mesh, material) {
         uv.push((s + left) / canvas.width, 1 - (t + top) / canvas.height)
       indices.push(a, a + 1, a + 2, a, a + 2, a + 3)
     }
-    function quad(points, color, light, kind = 0) {
-      m.quad(...points.map((p) => m.vertex(...point(p), color, light, kind)))
+    function quad(points, color, light, kind = 0, topColor = color) {
+      m.quad(...points.map((p, j) => m.vertex(...point(p), j < 2 ? color : topColor, light, kind)))
     }
     const d = appliances ? 0.95 : 0.34,
       bottom = 2.55,
@@ -86,54 +330,158 @@ export function shopfronts(signs, mesh, material) {
         kind,
       )
     }
-    panel(-half, half, -0.68, bottom, 0.12, tone)
-    // Positive u runs to the right seen from the sidewalk. Use an odd number
-    // of bays for a centered entrance so the door straddles the midpoint.
-    const entry = style.door ?? (appliances ? 'center' : undefined)
-    const bays = Math.max(3, Math.round(width / 1.35))
-    const panes = entry === 'center' && bays % 2 === 0 ? bays + 1 : bays
-    const door = { left: 0, center: (panes - 1) / 2, right: panes - 1 }[entry] ?? (seed >>> 8) % panes
-    const step = (width - 0.16) / panes
-    for (let j = 0; j < panes; j++) {
-      const a = -half + 0.12 + j * step,
-        b = a + step - 0.08
-      panel(a, b, 1.85, bottom - 0.09, 0.14, 0x425058)
-      panel(a, b, j === door ? -0.59 : -0.26, 1.77, 0.14, [0x243642, 0x35303a, 0x2c4345][(j + seed) % 3])
-      panel(a + 0.08, b - 0.08, 1.53, 1.58, 0.16, trim, 9)
-      if (j === door) {
-        panel(a + 0.11, a + 0.15, 0.18, 0.78, 0.19, 0xe5c58c)
-        panel(a, b, -0.58, -0.45, 0.17, 0x92908b)
+    // Project the frame out from the wall. Each stile has a pair of reveals
+    // so the recessed glass and window furniture read in a side-on walk too.
+    panel(-half, half, -0.68, bottom, 0.15, tone)
+    panel(-half, half, 1.73, bottom, 0.25, 0x495c62)
+    panel(-half, half, 1.7, 1.8, 0.315, tone)
+    panel(-half, half, bottom - 0.095, bottom, 0.315, tone)
+    function side(u, lo, hi, back, front, color) {
+      quad(
+        [
+          [u, lo, back],
+          [u, lo, front],
+          [u, hi, front],
+          [u, hi, back],
+        ],
+        color,
+        0.65,
+      )
+    }
+    // Positive u runs to the right seen from the sidewalk. A fixed-width door
+    // leaves the remainder for two picture windows, not extra-wide doors.
+    const entry = style?.door ?? (appliances ? 'center' : undefined)
+    const door = { left: 0, center: 1, right: 2 }[entry] ?? (seed >>> 8) % 3
+    const stile = 0.1 + (seed % 3) * 0.015
+    const doorWidth = 1.08 + ((seed >>> 10) % 4) * 0.04
+    const windowWidth = (width - 4 * stile - doorWidth) / 2
+    const doorCenter = -half + stile + door * (windowWidth + stile) + doorWidth / 2
+    const warm = dining.has(kind)
+    const lit = warm || (seed & 32) !== 0
+    const glass = warm ? [0x4c3331, 0x554036, 0x3d3536] : [0x1f3541, 0x243636, 0x313142]
+    let edge = -half,
+      display = 0
+    for (let j = 0; j <= 3; j++) {
+      const a = edge + stile
+      panel(edge, a, -0.68, bottom, 0.32, tone)
+      side(edge, -0.68, bottom, j === 0 ? 0 : 0.15, 0.32, tone)
+      side(a, -0.68, bottom, j === 3 ? 0 : 0.15, 0.32, tone)
+      if (j === 3) break
+      const isDoor = j === door
+      const b = a + (isDoor ? doorWidth : windowWidth)
+      edge = b
+      const lo = isDoor ? -0.59 : -0.15
+      quad(
+        [
+          [a, lo, 0.16],
+          [b, lo, 0.16],
+          [b, 1.73, 0.16],
+          [a, 1.73, 0.16],
+        ],
+        glass[seed % 3],
+        1,
+        lit ? 9 : 0,
+        warm ? 0x796454 : 0x58717e,
+      )
+      if (isDoor) {
+        panel(a, b, -0.58, -0.44, 0.19, 0x988f7d)
+        panel(a, b, 0.1, 0.17, 0.2, tone)
+        panel(a + 0.11, a + 0.16, 0.17, 0.78, 0.24, 0xe5c58c)
+        panel(a, b, 1.45, 1.49, 0.2, trim, 9)
       } else {
-        panel(a, b, -0.26, -0.19, 0.17, 0xb7aa95)
-        const food = ['cafe', 'bakery', 'restaurant', 'fast_food', 'bar'].includes(kind)
-        for (let k = 0; k < 4; k++) {
-          const u = a + 0.06 + k * step * 0.21
-          panel(
-            u,
-            u + step * 0.14,
-            -0.18,
-            0.02 + 0.28 * Math.sin((seed % 100) + j + k) ** 2,
-            0.16,
-            food ? 0xcb8848 : 0x77888c,
+        panel(a, b, -0.68, -0.15, 0.305, tone)
+        quad(
+          [
+            [a, -0.15, 0.16],
+            [b, -0.15, 0.16],
+            [b, -0.15, 0.335],
+            [a, -0.15, 0.335],
+          ],
+          0xd9c9ac,
+          1.12,
+        )
+        panel(a, b, -0.23, -0.15, 0.335, 0xa59b85)
+        // Soft diagonal reflections on the back glass. On other blocks, a
+        // contrasting transom bead instead. Keep room for reviewed railings.
+        if (!style?.rail && seed & 128) {
+          quad(
+            [
+              [a + 0.16, 1.04, 0.173],
+              [a + 0.31, 1.04, 0.173],
+              [a + 0.76, 1.69, 0.173],
+              [a + 0.43, 1.69, 0.173],
+            ],
+            warm ? 0x755e51 : 0x526b74,
+            1,
+            lit ? 9 : 0,
+            warm ? 0x988373 : 0x80969d,
           )
+          panel((a + b) / 2 - 0.026, (a + b) / 2 + 0.026, 1.8, bottom - 0.095, 0.285, tone)
+        } else if (!style?.rail) {
+          panel(a, b, 1.805, 1.85, 0.27, trim)
         }
+        if (!appliances)
+          displayCase(quad, panel, a, b, kind, seed + display, display !== ((seed >>> 11) & 1), trim)
+        display++
       }
     }
     if (appliances) {
-      const doorCenter = (door + 0.5) * step - half + 0.08
       for (const x of [-2.72, -1.95, 2.44]) {
-        if (Math.abs(x) + 0.34 > half || Math.abs(x - doorCenter) < step / 2 + 0.34) continue
+        if (Math.abs(x) + 0.34 > half || Math.abs(x - doorCenter) < doorWidth / 2 + 0.34) continue
         panel(x - 0.34, x + 0.34, -0.64, 1.19, 0.24, 0xb0b2b5)
         panel(x - 0.34, x + 0.34, 0.59, 0.625, 0.26, 0x393a41)
         panel(x - 0.3, x - 0.28, 0.22, 0.87, 0.27, 0x777980)
+      }
+    }
+    if (style?.rail) {
+      // Short guard on the window side; never cross the entry.
+      const a = door === 2 ? -half + stile : half - stile - windowWidth,
+        b = a + windowWidth
+      const iron = 0x272d2e
+      for (const y of [-0.45, 0.26]) panel(a, b, y, y + 0.05, 0.66, iron)
+      for (const u of [a, b]) side(u, 0.26, 0.31, 0.32, 0.66, iron)
+      for (let j = 0; j <= 4; j++) {
+        const u = a + ((b - a - 0.035) * j) / 4
+        panel(u, u + 0.035, -0.68, 0.3, 0.64, iron)
+      }
+    }
+    if (style?.canopy === 'round') {
+      const radius = doorWidth / 2 + 0.05
+      function rib(j) {
+        const angle = (Math.PI * j) / 6
+        return [doorCenter + radius * Math.cos(angle), 2.01 + 0.51 * Math.sin(angle)]
+      }
+      for (let j = 0; j < 6; j++) {
+        const [a, y] = rib(j),
+          [b, h] = rib(j + 1)
+        quad(
+          [
+            [a, y, 0.32],
+            [b, h, 0.32],
+            [b, h, 1.62],
+            [a, y, 1.62],
+          ],
+          tone,
+          0.62 + 0.2 * Math.min(j, 5 - j),
+        )
+        quad(
+          [
+            [a, y, 1.62],
+            [b, h, 1.62],
+            [b, h - 0.065, 1.62],
+            [a, y - 0.065, 1.62],
+          ],
+          trim,
+          0.92,
+        )
       }
     }
     if (awning !== 'none') {
       // Inset the canvas at both ends. Continue each stripe down the valance,
       // finishing with one narrow contrasting binding below the fold.
       const span = width - 0.28,
-        strips = awning === 'striped' ? 2 * Math.round(span / 0.64) + 1 : 1,
-        reach = 1.32
+        strips = awning !== 'striped' ? 1 : style?.rail || span < 6 ? 5 : 7,
+        reach = 1.19 + ((seed >>> 18) % 4) * 0.11
       for (let j = 0; j < strips; j++) {
         const a = span * (j / strips - 0.5),
           b = span * ((j + 1) / strips - 0.5),
@@ -151,6 +499,17 @@ export function shopfronts(signs, mesh, material) {
         panel(a, b, 2.06, 2.21, reach, color)
       }
       panel(-span / 2, span / 2, 2.03, 2.06, reach, trim)
+      for (const u of [-span / 2, span / 2])
+        quad(
+          [
+            [u, bottom, d],
+            [u, bottom - 0.09, d],
+            [u, 2.06, reach],
+            [u, 2.21, reach],
+          ],
+          tone,
+          0.7,
+        )
     }
     label([-half, bottom, d], [half, bottom, d], [half, high, d], [-half, high, d])
     for (const h of [bottom, high])

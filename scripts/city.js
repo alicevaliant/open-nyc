@@ -49,11 +49,16 @@ export function compile({ areas, signs, tasks }) {
     ...t,
     shops: t.shops.map(({ edit, ...shop }) => ({ ...shop, name: edit?.name ?? shop.name })),
   }))
-  return { index, assets, board }
+  const shops = tasks.flatMap(({ street, shops }) =>
+    shops
+      .filter((s) => s.reviewed && !s.edit?.remove)
+      .map((s) => ({ name: s.edit?.name ?? s.name, street, hash: s.preview.slice(2) })),
+  )
+  return { index, assets, board, shops }
 }
 
 export function cityPlugin() {
-  const names = ['virtual:city', 'virtual:tasks']
+  const names = ['virtual:city', 'virtual:tasks', 'virtual:shops']
   let data
   function ready() {
     return (data ??= compile(reviewed()))
@@ -65,7 +70,22 @@ export function cityPlugin() {
     },
     load(id) {
       if (id === '\0virtual:city') return `export default ${JSON.stringify(ready().index)}`
-      if (id === '\0virtual:tasks') return `export default ${JSON.stringify(ready().board)}`
+      if (id === '\0virtual:shops') return `export default ${JSON.stringify(ready().shops)}`
+      if (id === '\0virtual:tasks') {
+        // Avoid repeating keys across thousands of doors and block faces.
+        const rows = ready().board.map((t) => [
+          t.id,
+          t.area,
+          t.street,
+          t.block,
+          t.done,
+          t.shops.map((s) => [s.id, s.bin, s.address, s.name, s.x, s.z, s.reviewed, s.preview]),
+        ])
+        return `export default ${JSON.stringify(rows)}.map(([id,area,street,block,done,doors])=>({
+          id,area,street,block,done,
+          shops:doors.map(([id,bin,address,name,x,z,reviewed,preview])=>({id,bin,address,name,x,z,reviewed,preview}))
+        }))`
+      }
     },
     buildStart() {
       data = null

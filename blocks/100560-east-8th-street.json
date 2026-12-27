@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1009092-90514--189888",
+    "expected": "Brooklyn Bagel & Coffee Company",
+    "source": "https://whereyoueat.com/Brooklyn-Bagel-&-Coffee-Company-34924.html",
+    "date": "2026-12-27",
+    "note": "Undated photo of the East 8th Street side: 63 above the central glass double doors, dark green letters against pale tan brick and no awning. The awning at left belongs to the next entrance.",
+    "style": {
+      "base": "#ddc1a6",
+      "ink": "#00563c",
+      "door": "center",
+      "awning": "none"
+    }
+  }
+]

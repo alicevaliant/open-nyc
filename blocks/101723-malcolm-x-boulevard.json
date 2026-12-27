@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1053495-496951--1047602",
+    "expected": "Red Rooster Harlem",
+    "source": "https://www.alamy.com/red-rooster-310-malcolm-x-blvd-new-york-ny-exterior-storefront-of-a-soul-food-restaurant-and-sidewalk-cafe-in-harlem-in-manhattan-image181732141.html",
+    "date": "2026-12-27",
+    "note": "April 2018 photo: two solid red awnings read Red Rooster Harlem in white and show 310, not the building address 308. Each bay has a centered pair of doors; one bay represents the pair here.",
+    "style": {
+      "base": "#dd2331",
+      "ink": "#fff8ed",
+      "door": "center",
+      "awning": "flat"
+    }
+  }
+]

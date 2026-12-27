@@ -1,0 +1,28 @@
+[
+  {
+    "id": "1081044-204745--788130",
+    "expected": "Zabar's Cafe",
+    "source": "https://www.zabars.com/zabars-cafe-pickup.html",
+    "date": "2026-12-27",
+    "note": "The undated cafe pickup photo shows the Broadway corner bay with orange letters on a pale arched panel, no fabric awning and a recessed door on the left. Cafe posters distinguish it from the main store, listed at 2245 Broadway.",
+    "style": {
+      "base": "#e6dfce",
+      "ink": "#ea591d",
+      "door": "left",
+      "awning": "none"
+    }
+  },
+  {
+    "id": "1070992-210399--788866",
+    "expected": "Staples",
+    "source": "https://www.westsiderag.com/2026/05/06/openings-neuhaus-luckin-coffee-west-side-wok-party-city-aritzia-madewell-powerhouse-books-royal-cathay-tea",
+    "date": "2026-12-27",
+    "note": "May 2026 coverage gives 2248 Broadway for the store (2250 in the building record). The photo shows white letters on a red panel, no fabric awning and glass doors at the right end of the storefront.",
+    "style": {
+      "base": "#9b2330",
+      "ink": "#fcfaf6",
+      "door": "right",
+      "awning": "none"
+    }
+  }
+]

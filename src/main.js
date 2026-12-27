@@ -13,6 +13,7 @@ import { buildingRecord, localRecord } from './records.js'
 import { pickBuilding } from './pick.js'
 import { exteriors, exteriorFacts } from './exteriors.js'
 import { search } from './search.js'
+import shops from 'virtual:shops'
 import { streetTrees } from './trees.js'
 import { survey, outline } from './block.js'
 import { minimap } from './map.js'
@@ -321,6 +322,13 @@ const closeSearch = search({
   input: $('#query'),
   popup: $('#places'),
   list: $('#destinations'),
+  shops,
+  walkShop(hash) {
+    if (location.hash === hash) {
+      visit(linkedPlace())
+      toggleWalk()
+    } else location.hash = hash
+  },
   localOnly,
   onOpen() {
     releaseControls()

@@ -1,0 +1,41 @@
+[
+  {
+    "id": "1056917-318242--1007943",
+    "expected": "Koronet Pizza",
+    "source": "https://www.alamy.com/koronet-pizza-2848-broadway-new-york-ny-exterior-of-a-pizzeria-in-the-morningside-heights-neighborhood-of-manhattan-image230947710.html",
+    "date": "2026-12-27",
+    "note": "The December 2018 photo shows 2848 on the solid orange awning, white lettering and the entrance open on the left. The counter windows extend to the right. Current colors are unconfirmed.",
+    "style": {
+      "base": "#ef702e",
+      "ink": "#fffdf3",
+      "door": "left",
+      "awning": "flat"
+    }
+  },
+  {
+    "id": "1056917-318557--1008533",
+    "expected": "Raising Cane's",
+    "source": "https://www.westsiderag.com/2025/08/06/openings-nuts-factory-raising-canes-summer-for-the-city-delacorte-theater-district-75-early-childhood-learning-center",
+    "date": "2026-12-27",
+    "note": "August 2025 pre-opening photo at 2850 Broadway, north of Koronet in the building listed as 2848. White letters stand above wood panels. Red double doors sit between the windows under a rigid overhang, not a fabric awning.",
+    "style": {
+      "base": "#695342",
+      "ink": "#fafafa",
+      "door": "center",
+      "awning": "none"
+    }
+  },
+  {
+    "id": "1056916-319110--1009527",
+    "expected": "Panda Express",
+    "source": "https://www.alamy.com/panda-express-2852-broadway-new-york-nyc-storefront-photo-of-a-fast-casual-american-chinese-restaurant-in-manhattans-morningside-heights-image345654729.html",
+    "date": "2026-12-27",
+    "note": "February 2020 view beside the 2852 Broadway building entrance. White lettering on dark trim, a rigid projection rather than a fabric awning, and the glass shop door on the right. The metal rail follows a raised landing.",
+    "style": {
+      "base": "#343740",
+      "ink": "#fffef9",
+      "door": "right",
+      "awning": "none"
+    }
+  }
+]

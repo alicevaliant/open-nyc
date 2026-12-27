@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1087920-423832--718723",
+    "expected": "Papaya",
+    "source": "https://eastsidefeed.com/food-and-drink/papaya-king-returns-to-the-upper-east-side/",
+    "date": "2026-12-27",
+    "note": "July 2024 reopening photo shows 206B above the central glass door, with PAPAYA in red on a yellow banner, no projecting awning. This is the new storefront, not the former corner location.",
+    "style": {
+      "base": "#ffdc65",
+      "ink": "#bf2331",
+      "door": "center",
+      "awning": "none"
+    }
+  }
+]

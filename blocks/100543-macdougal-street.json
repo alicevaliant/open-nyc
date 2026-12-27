@@ -4,12 +4,13 @@
     "expected": "Caffe Reggio",
     "source": "https://www.nyctourism.com/restaurants/caffe-reggio-greenwich-village/",
     "date": "2026-12-27",
-    "note": "NYC Tourism’s photo at 119 MacDougal shows a gap in the railing leading to the right-hand entrance under a rounded canopy, left of No. 121. Flat represents the longer window awning. Daylight view of the green fabric and pale lettering: https://commons.wikimedia.org/wiki/File:Caffe_Reggio_2015.jpg",
+    "note": "NYC Tourism’s photo at 119 MacDougal shows a gap in the railing leading to the right-hand entrance under a rounded canopy, left of No. 121. The smaller rounded door canopy is modeled instead of the long flat window awning. Daylight view of the green fabric and pale lettering: https://commons.wikimedia.org/wiki/File:Caffe_Reggio_2015.jpg",
     "style": {
       "base": "#103d31",
       "ink": "#fff3df",
       "door": "right",
-      "awning": "flat"
+      "canopy": "round",
+      "rail": true
     }
   },
   {

@@ -4,6 +4,13 @@ import { harbor } from './landmarks.js'
 import { stream, mesh } from './world.js'
 import { aerial } from './aerial.js'
 import { paint } from './paint.js'
+import { low } from './low.js'
+import { amnh } from './amnh.js'
+import { metsteps } from './metsteps.js'
+import { yorkville } from './yorkville.js'
+import { apollo } from './apollo.js'
+import { toms } from './toms.js'
+import { underBridge } from './spiral.js'
 import { washington } from './washington.js'
 import { broadwayEl } from './broadway-el.js'
 import { jTrain } from './j-train.js'
@@ -55,6 +62,12 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     invalidate,
   )
   const scenes = [
+    { area: { x: 3549, z: -10501 }, models: { low } },
+    { area: { x: 2614, z: -7453 }, models: { amnh } },
+    { area: { x: 3480, z: -7255 }, models: { metsteps } },
+    { area: { x: 4190, z: -7148 }, models: { yorkville } },
+    { area: { x: 4536, z: -10687 }, models: { apollo } },
+    { area: { x: 3245, z: -10190 }, models: { toms } },
     { area: districts.village, models: { washington } },
     { area: districts.broadway, models: { broadwayEl, wonderville, jTrain } },
   ]
@@ -80,6 +93,7 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     }
   }
   function walkGrade(x, z, h) {
+    if (underBridge(x, z)) return -0.65
     for (const { area, surfaces } of scenes)
       if (surfaces && Math.abs(x - area.x) < 500 && Math.abs(z - area.z) < 500)
         for (const sample of surfaces) h = sample(x, z, h)

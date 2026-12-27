@@ -52,6 +52,8 @@ Evidence alone can confirm an existing sign. To change it, add only supported fi
 | `style.base`, `style.ink` | Background and lettering colors in `#rrggbb` |
 | `style.door` | `left`, `center` or `right` **as you face the shop from the sidewalk** |
 | `style.awning` | `none`, `flat` (solid fabric on a slope) or `striped` |
+| `style.canopy` | `round` above the door, instead of a flat or striped awning |
+| `style.rail` | `true` for a railing below the display windows |
 | `remove` | `true` to hide a demonstrably incorrect sign; do not combine with `name` or `style` |
 
 ## Preview and submit

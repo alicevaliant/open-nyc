@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1087201-410785--1013183",
+    "expected": "Levain Bakery",
+    "source": "https://www.fdballiance.org/members/levain-bakery",
+    "date": "2026-12-27",
+    "note": "The Alliance’s undated exterior photo shows white lettering on a navy board, no awning and a glass entrance right of the display window. The door reads 2167, not the building address 2169. The separate door to the left is marked for deliveries.",
+    "style": {
+      "base": "#233348",
+      "ink": "#fafaff",
+      "door": "right",
+      "awning": "none"
+    }
+  }
+]

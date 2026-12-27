@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1010274-31710--213160",
+    "expected": "Waverly Diner",
+    "source": "https://alamy.com/waverly-diner-385-6th-ave-new-york-ny-image240924620.html",
+    "date": "2026-12-27",
+    "note": "The March 2019 view of 385 Sixth Avenue shows the door at the left end beside the subway stairs, with curtained windows to its right. Red-orange RESTAURANT neon dominates the dark fascia. The projecting sign also says Waverly.",
+    "style": {
+      "base": "#282328",
+      "ink": "#ff633b",
+      "door": "left",
+      "awning": "none"
+    }
+  }
+]

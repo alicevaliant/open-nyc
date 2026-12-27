@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1009095-84308--205711",
+    "expected": "Bagel Bob's",
+    "source": "https://sreebakers.com/find-bakers/bagel-bob-s",
+    "date": "2026-12-27",
+    "note": "The undated gallery for 51 University Place shows a glass door left of the counter window and cream letters on a solid green awning. The second photo reads “Bagel Bob’s on University” on the glass.",
+    "style": {
+      "base": "#306359",
+      "ink": "#fff3d6",
+      "door": "left",
+      "awning": "flat"
+    }
+  }
+]
