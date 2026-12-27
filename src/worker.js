@@ -6,24 +6,30 @@ import { exteriors } from './exteriors.js'
 import { lotUses } from './uses.js'
 import { loadRecords } from './records.js'
 import { loadTile, bundled } from './data.js'
-import { inventory, shellFor, mergeTrees } from './inventory.js'
+import { inventory, shellFor, mergeTrees, outsidePlaza } from './inventory.js'
 const parking = inventory('parking'),
-  canopy = inventory('trees')
+  canopy = inventory('trees'),
+  south = inventory('southern-trees')
 
 self.onmessage = async ({ data: { x, y, key, base, localOnly } }) => {
   try {
     const local = bundled(14, x, y)
-    const [data, match, walls, uses, lots, trees] = await Promise.all([
+    const [data, match, walls, uses, lots, trees, southern] = await Promise.all([
       loadTile(base, 14, x, y, localOnly),
       loadRecords(base, x, y),
       exteriors(base),
       lotUses(base),
       local ? parking(base, key) : null,
       local && x >= 4824 && x <= 4827 && y >= 6153 && y <= 6157 ? canopy(base, key) : null,
+      local && x >= 4823 && x <= 4826 && y >= 6156 && y <= 6160 ? south(base, key) : null,
     ])
     const layers = decode(data)
     const batches = buildLayers(layers, x, y, match, walls, uses, { lots, replacement: shellFor(key) })
-    batches[0].crowns = mergeTrees(batches[0].crowns, trees)
+    batches[0].crowns = mergeTrees(
+      batches[0].crowns,
+      southern && trees ? trees.concat(southern) : southern || trees,
+    )
+    if (key === '4823,6160') batches[0].crowns = outsidePlaza(batches[0].crowns)
     const names = streetNames(layers, x, y)
     for (const batch of batches) partition(batch, (x - ORIGIN[0]) * TILE, (y - ORIGIN[1]) * TILE)
     self.postMessage({ key, batches, names }, [

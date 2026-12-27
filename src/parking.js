@@ -211,6 +211,38 @@ function car({ m, section, band, vertex, rect }, random) {
   }
 }
 
+// Continue each asphalt edge below the -2 m terrain, through any intervening
+// road or planting surface. Flare the footing outward a few centimetres so
+// abutting lots don't have coplanar walls, even across independently loaded tiles.
+function footing(m, rings, top) {
+  for (const ring of rings) {
+    // The source stores open rings. Use signed area to handle either winding.
+    let area = 0
+    const normals = ring.map(([x, z], i) => {
+      const [a, b] = ring.at(i - 1)
+      area += a * z - b * x
+      const length = Math.hypot(x - a, z - b)
+      return [(z - b) / length, (a - x) / length, length]
+    })
+    const side = Math.sign(area) * (ring === rings[0] ? 1 : -1)
+    const base = m.pos.length / 3
+    for (let i = 0; i < ring.length; i++) {
+      const j = (i + 1) % ring.length
+      const [x, z] = ring[i]
+      const [u, v, a] = normals[i],
+        [U, V, b] = normals[j]
+      // Average the two outward normals; limit the spread at short corners.
+      const spread = side * Math.min(0.02, a * 0.1, b * 0.1)
+      m.vertex(x + (u + U) * spread, -2.05, z + (v + V) * spread, 0x817669, 0.46, -1)
+    }
+    for (let i = 0; i < ring.length; i++) {
+      const j = (i + 1) % ring.length
+      m.quad(top + i, top + j, base + j, base + i)
+    }
+    top += ring.length
+  }
+}
+
 export function parking(main, near, lots, plants) {
   if (!lots?.length) return
   const rows = []
@@ -229,6 +261,7 @@ export function parking(main, near, lots, plants) {
     for (let i = 0; i < vertices.length; i += 2)
       main.vertex(vertices[i], grade, vertices[i + 1], tint, 1, -1)
     for (const j of triangles) main.indices.push(start + j)
+    footing(main, rings, start)
     layout(rings).forEach((row, rank) => rows.push({ ...row, rank }))
   }
 

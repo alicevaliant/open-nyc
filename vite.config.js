@@ -12,7 +12,21 @@ export default {
   build: {
     rollupOptions: {
       input: ['index.html', 'roof.html'],
-      output: { manualChunks: { three: ['three'] } },
+      output: {
+        manualChunks: {
+          three: ['three'],
+          // Keep the large survey arrays out of the viewer logic chunk.
+          campus: ['./src/wtc-north.js', './src/plaza.js', './src/liberty-park.js'],
+          grove: ['./src/plaza.json'],
+          bridges: [
+            './src/brooklyn-bridge.js',
+            './src/manhattan-bridge.js',
+            './src/williamsburg-bridge.js',
+            './src/queensboro-bridge.js',
+          ],
+          square: ['./src/square-grounds.json', './src/square-seats.json', './src/dog-runs.json'],
+        },
+      },
     },
   },
 }

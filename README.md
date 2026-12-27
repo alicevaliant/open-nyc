@@ -41,6 +41,16 @@ Search for **Generation Records** or **Caffe Reggio** and select the result mark
 
 Shop windows have displays based on the kind of business. A bakery might have trays of bread; a grocery might have fruit crates. Like the stoops, ironwork and fire escapes on nearby buildings, these are illustrations unless a specific detail is documented in `blocks/`.
 
+## Midtown, Downtown and the East River
+
+Climb the [red steps at Duffy Square](https://alicevaliant.github.io/open-nyc/#walk=duffy), cross [Bryant Park](https://alicevaliant.github.io/open-nyc/#walk=bryant) or look up at [Grand Central](https://alicevaliant.github.io/open-nyc/#walk=grand-central) and the [Flatiron](https://alicevaliant.github.io/open-nyc/#walk=flatiron). The billboards are original illustrations, best seen in Night mode.
+
+Start above the [World Trade Center plaza](https://alicevaliant.github.io/open-nyc/#place=memorial-plaza). Walk to the [North Pool](https://alicevaliant.github.io/open-nyc/#walk=memorial), [South Pool](https://alicevaliant.github.io/open-nyc/#walk=south-pool), [museum](https://alicevaliant.github.io/open-nyc/#walk=museum), [Survivor Tree](https://alicevaliant.github.io/open-nyc/#walk=survivor-tree) or [Memorial Glade](https://alicevaliant.github.io/open-nyc/#walk=glade). The bronze edges use abstract incisions, not names. Nearby, explore the [Oculus](https://alicevaliant.github.io/open-nyc/#walk=oculus), [Perelman Performing Arts Center](https://alicevaliant.github.io/open-nyc/#walk=pac), [Liberty Park](https://alicevaliant.github.io/open-nyc/#walk=liberty-park) and [New York Stock Exchange](https://alicevaliant.github.io/open-nyc/#walk=exchange). The worksite at 2 World Trade Center illustrates construction, not current progress.
+
+Fly over the [Brooklyn](https://alicevaliant.github.io/open-nyc/#place=brooklyn-bridge), [Manhattan](https://alicevaliant.github.io/open-nyc/#place=manhattan-bridge), [Williamsburg](https://alicevaliant.github.io/open-nyc/#place=williamsburg-bridge) and [Queensboro](https://alicevaliant.github.io/open-nyc/#place=queensboro-bridge) bridges. Their approaches meet a simplified, mostly flat street grid. The map is not a routing guide.
+
+To inspect coverage, run `node scripts/cells.js > cells.csv`. Add `2`, `4` or `8` before the redirect to subdivide each cell along both axes. The counts describe source data, not verified buildings or current tenants.
+
 ## Uptown Manhattan
 
 Explore the streets from 59th to 125th. Search for **UWS** or **UES** in the 3D viewer to jump to either side of Central Park.

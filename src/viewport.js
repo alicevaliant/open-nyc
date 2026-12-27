@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import { Batch } from './tiles.js'
+import { crossings } from './bridges.js'
 import { harbor } from './landmarks.js'
 import { stream, mesh } from './world.js'
 import { aerial } from './aerial.js'
@@ -15,6 +16,15 @@ import { squareGrounds, fenceSurface } from './square-grounds.js'
 import { squareSeats } from './square-seats.js'
 import { dogRuns, dogRunFences } from './dog-runs.js'
 import { parkHouseContains } from './park-house.js'
+import { exchange } from './exchange.js'
+import { times } from './times.js'
+import { bryant } from './bryant.js'
+import { plaza } from './plaza.js'
+import { pac, oneWTC } from './wtc-north.js'
+import { libertyPark } from './liberty-park.js'
+import { inPool } from './memorial.js'
+import { underOculus } from './oculus.js'
+import { terminal } from './terminal.js'
 import { washington } from './washington.js'
 import { broadwayEl } from './broadway-el.js'
 import { jTrain } from './j-train.js'
@@ -42,7 +52,12 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
   const imagery = aerial(invalidate, localOnly)
   const { sky, material, uniforms, lights } = paint(imagery)
   const landmarks = mesh(harbor(new Batch()), material)
-  scene.add(sky, landmarks)
+  const bridges = crossings().map((batch) => {
+    const span = mesh(batch, material)
+    span.geometry.computeBoundingBox()
+    return span
+  })
+  scene.add(sky, landmarks, ...bridges)
   const fronts = streetFronts(scene, material, mesh)
   const street = streets(scene, material, mesh)
   const map = stream(scene, material, invalidate, localOnly)
@@ -66,6 +81,11 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     invalidate,
   )
   const scenes = [
+    { area: { x: -772, z: 242 }, campus: true, models: { pac, oneWTC, libertyPark, plaza } },
+    { area: { x: 1580, z: -4980 }, models: { times } },
+    { area: { x: 1718, z: -4431 }, models: { bryant } },
+    { area: { x: 2221, z: -4263 }, models: { terminal } },
+    { area: { x: -601, z: 794 }, models: { exchange } },
     { area: { x: 3549, z: -10501 }, models: { low } },
     { area: { x: 2614, z: -7453 }, models: { amnh } },
     { area: { x: 3480, z: -7255 }, models: { metsteps } },
@@ -78,7 +98,11 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
   function updateDistricts(p, target) {
     for (const district of scenes) {
       const { area, models } = district
-      const near = (q) => q && q.y < 300 && Math.hypot(q.x - area.x, q.z - area.z) < 650
+      const near = (q) =>
+        q &&
+        (district.campus
+          ? Math.hypot(q.x - area.x, q.z - area.z) < 2200
+          : q.y < 300 && Math.hypot(q.x - area.x, q.z - area.z) < 650)
       if (!district.group && (near(p) || near(target))) {
         const group = (district.group = new THREE.Group())
         scene.add(group)
@@ -89,7 +113,8 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
           if (name === 'broadwayEl') district.station = object
           if (name === 'jTrain') district.train = object
           group.add(object)
-          if (name !== 'jTrain') district.surfaces.push(walkSurface(name, batch))
+          if (!['jTrain', 'terminal', 'oneWTC'].includes(name))
+            district.surfaces.push(walkSurface(name, batch))
         }
       }
       if (district.group) district.group.visible = near(p)
@@ -97,6 +122,8 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     }
   }
   function walkGrade(x, z, h) {
+    if (x < -730 && x > -830 && z > 160 && z < 365 && inPool(x, z, 27.9)) return 2
+    if (underOculus(x, z)) h = -0.68
     if (underBridge(x, z)) return -0.65
     if (parkHouseContains(x, z)) h = -0.845
     for (const { area, surfaces } of scenes)
@@ -243,6 +270,7 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     scene,
     cityMaterial: material,
     landmarks,
+    bridges,
     street,
     walkGrade,
     pickStation,

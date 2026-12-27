@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import * as THREE from 'three'
 import { parking } from '../src/parking.js'
 import { bindBays, layout, maxProps } from '../src/road-layout.js'
 import { Batch } from '../src/tiles.js'
@@ -21,19 +22,58 @@ test('asphalt fills the measured outline, including narrow lots but excluding is
   const cleared = []
   parking(main, near, lots, { triangles: (p, t) => cleared.push(t.length) })
   assert.equal(cleared.length, lots.length)
-  assert.equal(cleared[0] + cleared[1], main.indices.length)
   const { position: p, index, detail } = main.pack()
-  let area = 0
+  let area = 0,
+    surface = 0
   for (let i = 0; i < index.length; i += 3) {
     const [a, b, c] = Array.from(index.subarray(i, i + 3), (j) => j * 3)
     assert.ok(a && b && c)
     assert.equal(detail[a + 2], -1)
-    assert.ok(p[a + 1] > -0.86 && p[a + 1] < -0.68)
+    if ([a, b, c].some((j) => p[j + 1] < -2)) continue
+    for (const j of [a, b, c]) assert.equal(p[j + 1], Math.fround(-0.807))
+    surface += 3
     area += Math.abs((p[b] - p[a]) * (p[c + 2] - p[a + 2]) - (p[b + 2] - p[a + 2]) * (p[c] - p[a])) / 2
   }
+  assert.equal(cleared[0] + cleared[1], surface)
   assert.equal(area, 48 * 37 - 8 * 3 + 42 * 3)
   assert.ok(near.indices.length > 0)
   for (let i = 0; i < near.pos.length; i += 3) assert.ok(near.pos[i] > 0, 'no detailing in the sliver')
+})
+
+test('outer and island faces extend below uneven grades and diverge at shared edges', () => {
+  const main = new Batch()
+  // Even a reversed neighbor or same-winding island should flare away from the asphalt.
+  const lots = [[box(0, 0, 20, 20), box(5, 5, 10, 10)], [box(20, 0, 10, 20).reverse()]]
+  parking(main, new Batch(), lots)
+  const { position, index } = main.pack()
+  const geometry = new THREE.BufferGeometry()
+  geometry.setAttribute('position', new THREE.BufferAttribute(position, 3))
+  geometry.setIndex(new THREE.BufferAttribute(index, 1))
+  const mesh = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }))
+  function across(x, y, z, dx, dz) {
+    const start = new THREE.Vector3(x - dx, y, z - dz)
+    return new THREE.Raycaster(start, new THREE.Vector3(dx, 0, dz), 0, 2).intersectObject(mesh)
+  }
+  // Probe from the exposed side just under the lip, at road and planting levels,
+  // and below bare terrain. No gap or protrusion wider than a few centimetres.
+  for (const y of [-0.81, -0.9, -1.35, -2.01]) {
+    for (const [x, z, dx, dz] of [
+      [0, 10, 1, 0],
+      [30, 10, -1, 0],
+      [10, 0, 0, 1],
+      [10, 20, 0, -1],
+      [5, 10, -1, 0],
+      [15, 10, 1, 0],
+      [10, 5, 0, -1],
+      [10, 15, 0, 1],
+    ]) {
+      const [hit] = across(x, y, z, dx, dz)
+      assert.ok(hit && hit.distance > 0.95 && hit.distance < 1, `edge ${x},${z} at ${y}`)
+    }
+    const hits = across(20, y, 10, 1, 0)
+    assert.equal(hits.length, 2)
+    assert.ok(hits[0].distance < 1 && hits[1].distance > 1)
+  }
 })
 
 test('entire runs fit a rotated lot without bridging a thin notch or island', () => {
@@ -101,7 +141,9 @@ test('detail is deterministic and capped per tile, without starving later lots',
     const main = new Batch(),
       near = new Batch()
     parking(main, near, lots)
-    assert.equal(main.indices.length, 6 * lots.length)
+    // Per rectangular lot: two asphalt triangles, four side quads and eight vertices.
+    assert.equal(main.indices.length, 30 * lots.length)
+    assert.equal(main.pos.length, 24 * lots.length)
     assert.ok(near.indices.length <= 5120 * 3 && near.pos.length <= 9000 * 3)
     const seen = new Set()
     for (let i = 0; i < near.pos.length; i += 3)

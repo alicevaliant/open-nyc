@@ -56,78 +56,6 @@ function model(m, x, z, angle = 0, scale = 1) {
   return { point, quad, box, lathe }
 }
 
-// Two masonry portals per Brooklyn Bridge tower. The pointed soffit is cut
-// through the full depth of the tower, rather than painted on a crossbeam.
-const archProfile = [
-  [-1, 0],
-  [-0.94, 0.32],
-  [-0.76, 0.6],
-  [-0.45, 0.82],
-  [0, 1],
-  [0.45, 0.82],
-  [0.76, 0.6],
-  [0.94, 0.32],
-  [1, 0],
-]
-function gothicPortal({ quad }, a, b, w, h, stone) {
-  const left = a - 4.99,
-    right = a + 4.99,
-    soffit = 0xbda183
-  for (let i = 1; i < archProfile.length; i++) {
-    const [u, y] = archProfile[i - 1],
-      [v, t] = archProfile[i],
-      z0 = b + u * (w / 2 - 2),
-      z1 = b + v * (w / 2 - 2),
-      y0 = h - 28 + y * 19,
-      y1 = h - 28 + t * 19
-    quad([left, y0, z0], [left, y1, z1], [left, h - 2, z1], [left, h - 2, z0], stone, 0.93)
-    quad([right, y0, z0], [right, y1, z1], [right, h - 2, z1], [right, h - 2, z0], stone, 0.68)
-    quad([left, y0, z0], [right, y0, z0], [right, y1, z1], [left, y1, z1], soffit, 0.75)
-  }
-}
-
-function crossing(m, x, z, dx, dz, brooklyn) {
-  const forms = model(m, x, z, Math.atan2(dz, dx))
-  const { box, quad } = forms
-  const span = Math.hypot(dx, dz),
-    w = brooklyn ? 13 : 17,
-    h = brooklyn ? 83 : 102
-  const color = brooklyn ? 0xd4b692 : 0x698aab,
-    rope = brooklyn ? 0x6f6457 : 0x435d79
-  box(0, 36, 0, span + 490, 4, w * 2, 0xa59a8a)
-  for (const a of [-span / 2, span / 2]) {
-    box(a, 0, 0, 18, 39, w * 2 + 6, color)
-    for (const side of [-1, 0, 1]) {
-      const b = side * w
-      box(a, 39, b, 10, h - 39, 4, color)
-      box(a, h - 1, b, 11, 2, 5, color)
-    }
-    if (brooklyn) {
-      box(a, 34, 0, 19, 2, w * 2 + 7, 0xc7ad8b)
-      box(a, h - 2, 0, 10.4, 1.4, 2 * w + 4.4, 0xe0c7a6)
-      for (const side of [-1, 1]) gothicPortal(forms, a, (side * w) / 2, w, h, color)
-    } else {
-      box(a, h - 10, 0, 10, 9, 2 * w + 3, color)
-    }
-  }
-  for (const b of [-w, w]) {
-    box(0, 40, b, span + 490, 1.6, 1, rope)
-    function height(a) {
-      const k = Math.abs((2 * a) / span)
-      return k <= 1 ? 45 + (h - 45) * k * k : 40 + (h - 40) * Math.max(0, 2 - k) ** 2
-    }
-    for (let i = -48; i < 48; i++) {
-      const a = (i * span) / 48,
-        c = ((i + 1) * span) / 48,
-        y = height(a),
-        t = height(c)
-      quad([a, y, b], [c, t, b], [c, t - 1.55, b], [a, y - 1.55, b], rope)
-      // The cable hides the pole tops, and the dead ends need no hangers.
-      if (y > 40.25) box(a, 40, b, 0.55, y - 40, 0.55, rope, false)
-    }
-  }
-}
-
 function liberty(m) {
   const { lathe, box, point } = model(m, (-2 + 619 / 4096) * TILE, (1 + 1978 / 4096) * TILE, -0.68)
   const copper = 0x68b59f
@@ -303,8 +231,6 @@ function ferry(m, x, z, angle, k, paint, doubleEnded = false) {
   }
 }
 export function harbor(m) {
-  crossing(m, 638, 920, 336, 352, true)
-  crossing(m, 1134, 778, 173, 411, false)
   liberty(m)
   ferry(m, -497, 1720, -1.97, 1.07, 0xff7828, true)
   ferry(m, -1300, 1630, 0.78, 0.63, 0xf7fbfc)

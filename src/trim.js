@@ -1,4 +1,5 @@
 // Decorative geometry projected in front of the wall; the tile still owns the building shell.
+import { footing } from './grade.js'
 const sidewalk = -0.68
 const palettes = {
   lobby: [0xcac0ad, 0x796956],
@@ -261,6 +262,9 @@ export function trim(m, wall, budget) {
   }
   function box(a, b, l, h, c, d, tint) {
     if (used + 10 > budget) return
+    // Sink every ground-bearing box through the lowest possible setback,
+    // including the bottom riser, areaway curb and door jambs.
+    if (l === sidewalk) l = footing
     front(a, b, l, h, d, tint)
     quad(
       [

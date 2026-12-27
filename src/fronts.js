@@ -40,6 +40,12 @@ export function nearbyTrim(geometries, p, signs) {
       const t = clamp(((p.x - x) * u + (p.z - z) * v) / (u * u + v * v), 0, 1)
       const distance = Math.hypot(p.x - x - t * u, p.z - z - t * v)
       if (distance > 96 || reserved(x + u / 2, z + v / 2)) continue
+      // Keep generic trim off the two sculpted porticos.
+      if (
+        Math.hypot(x + u / 2 + 601.72, z + v / 2 - 793.62) < 22 ||
+        Math.hypot(x + u / 2 - 2220.88, z + v / 2 + 4263.44) < 56
+      )
+        continue
       // The custom Wonderville frontage occupies just this edge, not its whole tile feature.
       if (Math.hypot(x + u / 2 - 6447.21, z + v / 2 - 2392.19) < 0.2) continue
       const length = Math.hypot(u, v),

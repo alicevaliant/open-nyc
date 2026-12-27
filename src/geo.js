@@ -35,18 +35,33 @@ function parkStop(name, lon, lat, bearing, alt, distance, height) {
   return p
 }
 
-function sidewalk(walk, name, x, z, yaw, pitch) {
+function sidewalk(walk, name, x, z, yaw, pitch, deck) {
   const { lon, lat } = geographic(x, z)
   return {
     ...place(name, 'Manhattan', lon, lat, yaw, 58, 78, 12),
     walk,
-    streetView: { yaw: yaw * rad, pitch: pitch * rad, entry: true },
+    streetView: { yaw: yaw * rad, pitch: pitch * rad, entry: true, deck },
   }
 }
 export const places = [
   place('Lower Manhattan', 'Manhattan', -74.0106, 40.7055, 21, 700, 1610, 0),
   place('One World Trade Center', 'Manhattan', -74.013187, 40.713, 78, 410, 1200, 542),
-  place('Brooklyn Bridge', 'Brooklyn', -73.99636, 40.70569, -62, 215, 915, 46),
+  {
+    ...place('Brooklyn Bridge', 'Brooklyn', -73.99636, 40.70569, -62, 215, 915, 46),
+    slug: 'brooklyn-bridge',
+  },
+  {
+    ...place('Manhattan Bridge', 'Manhattan', -73.99037, 40.7068, 112, 174, 680, 50),
+    slug: 'manhattan-bridge',
+  },
+  {
+    ...place('Williamsburg Bridge', 'Brooklyn', -73.97214, 40.71358, -15, 220, 810, 102),
+    slug: 'williamsburg-bridge',
+  },
+  {
+    ...place('Queensboro Bridge', 'Queens', -73.95401, 40.75662, 12, 166, 566, 58),
+    slug: 'queensboro-bridge',
+  },
   place('Empire State Building', 'Manhattan', -73.98566, 40.74844, 30, 410, 1070, 444),
   parkStop('Central Park', -73.97145, 40.7765, 29, 435, 795, 18),
   place('Statue of Liberty', 'Manhattan', -74.04453, 40.68925, -32, 101, 300, 93),
@@ -86,6 +101,32 @@ export const places = [
   sidewalk('park-house', 'Washington Square Park House', 486.1, -1882.6, 235, -4),
   sidewalk('dog-run', 'Washington Square Dog Run', 452.8, -1874.3, 187, 16),
   sidewalk('small-dogs', 'Robin Kovary Run for Small Dogs', 538.9, -1811.68, 184, 18),
+  sidewalk('grand-central', 'Grand Central Terminal', 2225.36, -4230.55, -9, -41),
+  sidewalk('exchange', 'New York Stock Exchange', -575.95, 802.03, -64.84, -32),
+  sidewalk('flatiron', 'Flatiron Building', 1215.2, -3100.5, 180, -28),
+  sidewalk('times-square', 'Times Square · Broadway', 1546, -4919, 22, -11),
+  sidewalk('duffy', 'Duffy Square · Red Steps', 1587, -5005, 27, -9),
+  sidewalk('bryant', 'Bryant Park', 1658.691, -4456.904, 100, 3),
+  sidewalk('pac', 'Perelman Performing Arts Center', -726.79, 179.9, 14.23, -23),
+  sidewalk('liberty-park', 'Liberty Park · St. Nicholas', -811.42, 410, 119, -20, 7.92),
+  {
+    ...place(
+      'World Trade Center · Memorial Plaza',
+      'Manhattan',
+      ...Object.values(geographic(-773, 266)),
+      29,
+      185,
+      223,
+      14,
+    ),
+    slug: 'memorial-plaza',
+  },
+  sidewalk('museum', '9/11 Memorial Museum', -737, 253, 173, -28),
+  sidewalk('glade', 'Memorial Glade', -837.71, 310.62, 21.28, 4),
+  sidewalk('survivor-tree', 'Survivor Tree', -810.5, 298, 210, -12),
+  sidewalk('memorial', '9/11 Memorial', -787.4374, 231.6182, 10.36, 16),
+  sidewalk('south-pool', 'South Pool · 9/11 Memorial', -789, 354, 27, 17),
+  sidewalk('oculus', 'The Oculus', -698, 211, 137, -17.5),
   sidewalk('low', 'Columbia University · Low Library', 3503.92, -10419.04, 29, -13),
   sidewalk('amnh', 'American Museum of Natural History', 2647.62, -7434.47, 299, -22),
   sidewalk('apollo', 'Apollo Theater', 4538.69, -10655.93, -11, -18),

@@ -38,7 +38,7 @@ for (const style of ['row', 'lobby']) {
         const pull = entry + side * bay * 0.065
         assert.ok(corner(m, pull + bay * 0.012, sill + 1.35, 0.115))
         assert.ok(!corner(far, pull + bay * 0.012, sill + 1.35, 0.115))
-        assert.ok(corner(far, entry + side * jamb + 0.055, sill, 0.147))
+        assert.ok(corner(far, entry + side * jamb + 0.055, row ? sill : -2.05, 0.147))
       }
       if (row) {
         assert.ok(corner(m, entry - bay * 0.108 - 0.13, sill + 0.56, 0.072), 'letter slot')

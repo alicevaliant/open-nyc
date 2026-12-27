@@ -10,10 +10,13 @@ import {
   Vector3,
 } from 'three'
 import { Batch } from '../src/tiles.js'
+import { crossings } from '../src/bridges.js'
 import { harbor } from '../src/landmarks.js'
 import { indexSurface } from '../src/surfaces.js'
 
-const { position, index } = harbor(new Batch())
+const spans = crossings()
+const { position, index } = spans[0]
+const boats = harbor(new Batch())
 
 test('Brooklyn Bridge towers have two open, pointed portals below a solid header', () => {
   const geometry = new BufferGeometry()
@@ -39,7 +42,7 @@ test('Brooklyn Bridge towers have two open, pointed portals below a solid header
 })
 
 test('the double-ended ferry has solid bows and pilothouses on both ends', () => {
-  const surface = indexSurface(position, index)
+  const surface = indexSurface(boats.position, boats.index)
   const k = 1.07,
     c = Math.cos(-1.97) * k,
     s = Math.sin(-1.97) * k
@@ -51,6 +54,9 @@ test('the double-ended ferry has solid bows and pilothouses on both ends', () =>
   assert.equal(height(31, 7), -2)
 })
 
-test('the always-resident harbor detail stays within its pre-polish triangle count', () => {
-  assert.ok(index.length / 3 <= 5718)
+test('bridges cull separately within a bounded budget, without enlarging the harbor draw', () => {
+  assert.equal(spans.length, 4)
+  assert.ok(spans.every((span) => span.index.length / 3 < 15000))
+  assert.ok(spans.reduce((n, span) => n + span.index.length / 3, 0) < 43000)
+  assert.ok(boats.index.length / 3 <= 5718)
 })

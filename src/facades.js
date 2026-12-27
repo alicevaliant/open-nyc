@@ -2,7 +2,7 @@ import { clamp } from './geo.js'
 
 // MVT exteriors run clockwise on the map: (dz,-dx) points outward. Only admit a shop on an exposed wall
 // parallel to a nearby street. A wall facing across a courtyard is not a shop.
-export function frontage(roads) {
+export function frontage(roads, fit) {
   const buckets = new Map(),
     cell = 48,
     key = (i, j) => i * 65536 + j
@@ -32,7 +32,8 @@ export function frontage(roads) {
   return (x, z, dx, dz) => {
     const nearby = buckets.get(key(Math.floor(x / cell), Math.floor(z / cell)))
     let best = Infinity,
-      width = 0
+      width = 0,
+      slope = 0
     if (nearby)
       for (const r of nearby) {
         const parallel = r.dx * dx + r.dz * dz
@@ -45,7 +46,12 @@ export function frontage(roads) {
         if (distance < r.w + 1.2 || distance > r.w + 15 || distance >= best) continue
         width = r.w * 2
         best = distance
+        slope = (r.dx * dz - r.dz * dx) / parallel
       }
+    if (width && fit) {
+      fit.depth = best - width / 2
+      fit.slope = slope
+    }
     return width
   }
 }

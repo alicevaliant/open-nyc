@@ -71,7 +71,12 @@ test('walk-up fire escapes are complete or omitted even with the last wall’s r
       assert.ok(
         p.every(
           ([x, y, d]) =>
-            x > 0 && x < wall.length && y >= -0.68 && y <= wall.height && d > 0.015 && d <= 1.25,
+            x > 0 &&
+            x < wall.length &&
+            (y === -2.05 || y >= -0.68) &&
+            y <= wall.height &&
+            d > 0.015 &&
+            d <= 1.25,
         ),
       )
     }

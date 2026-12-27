@@ -2,6 +2,12 @@ import { geosearch } from './address.js'
 import { places } from './geo.js'
 
 const aliases = {
+  'World Trade Center · Memorial Plaza': ['WTC Plaza', 'World Trade Center campus', '9/11 Plaza'],
+  'Perelman Performing Arts Center': ['PAC', 'PAC NYC'],
+  'Liberty Park · St. Nicholas': ['St Nicholas', 'Liberty Park'],
+  '9/11 Memorial': ['9/11', 'North Pool', 'WTC Memorial', 'September 11 Memorial', 'Reflecting Absence'],
+  'The Oculus': ['Oculus', 'WTC Transportation Hub'],
+  'Duffy Square · Red Steps': ['Red Steps', 'Duffy Square'],
   'American Museum of Natural History': ['AMNH', 'Natural History Museum', 'Upper West Side', 'UWS'],
   'Columbia University · Low Library': ['Columbia University', 'Low Memorial Library'],
   'Apollo Theater': ['Harlem', 'Apollo Theatre', '125th Street'],
@@ -28,6 +34,10 @@ const aliases = {
     'WTC',
     'Freedom Tower',
   ],
+  'Queensboro Bridge': ['Ed Koch Queensboro Bridge', '59th Street Bridge'],
+  'Grand Central Terminal': ['Grand Central', 'Grand Central Station', 'GCT'],
+  'Flatiron Building': ['Flatiron', 'Fuller Building'],
+  'New York Stock Exchange': ['NYSE', 'Wall Street', 'Broad Street'],
   'Empire State Building': ['Empire State', 'ESB'],
   'Statue of Liberty': ['Lady Liberty'],
   'Long Island City': ['LIC'],

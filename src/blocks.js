@@ -33,7 +33,8 @@ function inside(x, z, angle, w, d) {
 }
 export function walkSurface(name, { position, index }) {
   // Retain the entire run up to the raised entrances, but not the vaulted roof.
-  const ceiling = name === 'low' ? 8.45 : name === 'metsteps' || name === 'amnh' ? 4.05 : 1.65
+  const ceiling =
+    { low: 8.45, metsteps: 4.05, amnh: 4.05, times: 5.55, pac: 5.8, libertyPark: 9.65 }[name] ?? 1.65
   const low = []
   for (let i = 0; i < index.length; i += 3) {
     const a = index[i],

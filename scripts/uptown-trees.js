@@ -28,7 +28,7 @@ async function inventory() {
 
 const asset = (name) => new URL(`../public/${name}.gz`, import.meta.url)
 const round = (n) => Math.round(n * 100) / 100
-function candidates(rows) {
+function candidates(rows, include) {
   const points = []
   for (const { location, dbh } of rows) {
     if (
@@ -41,7 +41,7 @@ function candidates(rows) {
     const p = project(...location.coordinates)
     const x = round(p.x),
       z = round(p.z)
-    if (!uptown(x, z) || parkIndex(x, z) >= 0 || reserved(x, z)) continue
+    if (!include(x, z) || parkIndex(x, z) >= 0) continue
     const key = `${ORIGIN[0] + Math.floor(x / TILE)},${ORIGIN[1] + Math.floor(z / TILE)}`
     // Same silhouette estimate as scripts/neighborhoods.js, not a surveyed height.
     const height = Math.round(clamp(4 + 2.25 * Math.sqrt(dbh > 0 ? dbh : 5), 6, 21))
@@ -105,8 +105,8 @@ function fitTile(key, points, lots) {
   }
 }
 
-export function fitTrees(rows) {
-  const points = candidates(rows)
+export function fitTrees(rows, include = (x, z) => uptown(x, z) && !reserved(x, z)) {
+  const points = candidates(rows, include)
   const parking = JSON.parse(gunzipSync(readFileSync(asset('records/parking'))))
   for (const key of new Set(points.map((p) => p.key))) fitTile(key, points, parking[key])
   // Check 2.5 m spacing across tile seams, scanning only the last strip of x.

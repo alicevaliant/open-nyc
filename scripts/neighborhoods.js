@@ -1,4 +1,5 @@
 // node scripts/neighborhoods.js [directory of cached Forestry Tree Points JSON]
+// node scripts/neighborhoods.js --manhattan  (offline: Midtown and Downtown frontages only)
 // Shop names: © OpenStreetMap contributors (ODbL), from bundled OpenFreeMap tiles.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
@@ -7,21 +8,29 @@ import { decode, features, buildLayers } from '../src/tiles.js'
 import { footprintIndex, tileMatcher, recordAt } from '../src/records.js'
 import { wallStyle } from '../src/facades.js'
 import { streetNames } from '../src/wayfinding.js'
+import { indexSurface } from '../src/surfaces.js'
+import { uptown, reserved, neighborhood } from '../src/uptown.js'
+import { validBin } from '../src/roofs.js'
+import {
+  manhattan,
+  villageDisk,
+  villageLocation,
+  villageRadius as radius,
+} from '../src/manhattan-region.js'
+import bundled from '../src/local-tiles.json' with { type: 'json' }
+
+if (process.argv[2]?.startsWith('--') && process.argv[2] !== '--manhattan')
+  throw Error('Expected --manhattan or a cached Forestry Tree Points directory')
 
 const read = (name) => JSON.parse(gunzipSync(readFileSync(`public/records/${name}.gz`)))
 const { cells, rows } = footprintIndex(read('nyc'))
 const buildings = new Map(rows.map((r) => [r[0], r]))
 const uses = new Map(read('uses'))
 const exteriors = new Map(read('exteriors').map((row) => [row[0], row]))
-import { indexSurface } from '../src/surfaces.js'
-
-import { uptown, reserved, neighborhood } from '../src/uptown.js'
-import bundled from '../src/local-tiles.json' with { type: 'json' }
 const places = {
-  village: [-73.9972, 40.73082],
+  village: villageLocation,
   broadway: [-73.92746, 40.69237],
 }
-const radius = 380
 const round = (n) => Math.round(n * 100) / 100
 const businesses = new Set(
   'bar beer bank shop cafe restaurant fast_food ice_cream pharmacy grocery theatre cinema laundry books clothing bakery hairdresser music lodging florist'.split(
@@ -43,7 +52,6 @@ async function trees(key, lon, lat) {
 // Keep one indexing pass and one set of wall candidates per z14 tile.
 // The vector buffer supplies cross-boundary walls. Owner is the POI, not the sign.
 const output = {},
-  uptownShops = [],
   seen = new Set()
 const extra = new Set([
   'clothing_store',
@@ -53,7 +61,9 @@ const extra = new Set([
   'art_gallery',
   'veterinary',
 ])
-function fit(key, nearby, tiles) {
+function fit(key, nearby, tiles, prior = []) {
+  const south = key === 'manhattan'
+  const district = key === 'uptown' || south
   const names = []
   const points = new Map(),
     batches = [],
@@ -63,20 +73,23 @@ function fit(key, nearby, tiles) {
       ty = ORIGIN[1] + j
     const layers = decode(gunzipSync(readFileSync(`public/harbor/14-${tx}-${ty}.gz`)))
     for (const f of features(layers.poi)) {
-      const { name, class: kind } = f.properties
+      const { class: kind, level, layer, indoor } = f.properties
+      const name = south ? f.properties.name?.trim() : f.properties.name
+      // A mall tenant or rooftop bar may map very close to a street wall.
+      if (south && (level || layer || indoor || /\brooftop\b/i.test(name))) continue
       if (
         !name ||
         !/\p{Letter}/u.test(name) ||
         ['area', 'Bleecker', 'Wonderville'].includes(name) ||
         name.length > 38 ||
-        (!businesses.has(kind) && !(key === 'uptown' && extra.has(kind)))
+        (!businesses.has(kind) && !(district && extra.has(kind)))
       )
         continue
       const [a, b] = f.bbox(),
         x = (i + a / f.extent) * TILE,
         z = (j + b / f.extent) * TILE
       if (
-        key === 'uptown' &&
+        district &&
         (a < 0 || b < 0 || a >= f.extent || b >= f.extent || seen.has(f.id) || reserved(x, z))
       )
         continue
@@ -123,7 +136,6 @@ function fit(key, nearby, tiles) {
   const ground = (x, z) => surfaces.reduce((h, s) => s(x, z, h), -2)
   // Across from 1186, use the photographed / licensed door numbers instead
   // of snapping a point to the nearest available wall across Broadway.
-  const prior = key === 'uptown' ? uptownShops.map((s) => s.sign) : []
   const signs =
     key === 'broadway'
       ? [
@@ -133,7 +145,7 @@ function fit(key, nearby, tiles) {
         ]
       : []
   for (const [id, { x, z, name, kind }] of points) {
-    if (key === 'uptown') seen.add(id)
+    if (district) seen.add(id)
     if (signs.some((s) => s[4] === name && Math.hypot(s[0] - x, s[1] - z) < 25)) continue
     let best = 11,
       slot
@@ -151,7 +163,7 @@ function fit(key, nearby, tiles) {
         d = Math.hypot(a - x, b - z)
       if (
         d >= best ||
-        (key === 'uptown' && reserved(a, b)) ||
+        (district && reserved(a, b)) ||
         [0, -1, 1].some(
           (i) =>
             ground(a + dx * i * width * 0.49 + dz * 0.65, b + dz * i * width * 0.49 - dx * 0.65) > 0,
@@ -168,12 +180,15 @@ function fit(key, nearby, tiles) {
       ]
       best = d
     }
-    if (
-      slot &&
-      !prior.some(([a, b, , w]) => Math.hypot(a - slot[0], b - slot[1]) < (w + slot[3]) / 2 + 0.18) &&
-      !signs.some(([a, b, , w]) => Math.hypot(a - slot[0], b - slot[1]) < (w + slot[3]) / 2 + 0.18)
-    )
-      signs.push(slot)
+    if (!slot || (south && !nearby(slot[0], slot[1]))) continue
+    const occupied = ([a, b, , w, n]) => {
+      const distance = Math.hypot(a - slot[0], b - slot[1])
+      return (
+        distance < (w + slot[3]) / 2 + 0.18 ||
+        (south && distance < 25 && n.toLowerCase() === name.toLowerCase())
+      )
+    }
+    if (!prior.some(occupied) && !signs.some(occupied)) signs.push(slot)
   }
   // Group the fitted walls by NYC tax block and the street they actually
   // face (a corner shop may have its postal address on the cross street).
@@ -181,19 +196,23 @@ function fit(key, nearby, tiles) {
     const [x, z, angle] = sign,
       dx = Math.cos(angle),
       dz = Math.sin(angle)
-    const wall = walls.find(
-      (w) =>
-        w.dx * dx + w.dz * dz > 0.999 &&
-        Math.abs((x - w.x) * dz - (z - w.z) * dx) < 0.1 &&
-        Math.hypot(x - w.x, z - w.z) + Math.hypot(x - w.x - w.dx * w.len, z - w.z - w.dz * w.len) <
-          w.len + 0.1,
-    )
     // MVT sometimes merges multiple buildings of equal height. Prefer
     // the unique footprint immediately behind this door, not the whole ring.
     const inward = [1.5, 3, 5]
       .map((d) => recordAt(cells, { x: x - d * dz, z: z + d * dx }))
       .find((r) => r?.bin)
-    const [bin, bbl, , , , address] = buildings.get(inward?.bin ?? wall?.bin) || []
+    // Preserve earlier walks' fallback IDs; for new areas insist that the
+    // exact sign has an unambiguous building behind it.
+    let owner = inward?.bin
+    if (!owner && !south)
+      owner = walls.find(
+        (w) =>
+          w.dx * dx + w.dz * dz > 0.999 &&
+          Math.abs((x - w.x) * dz - (z - w.z) * dx) < 0.1 &&
+          Math.hypot(x - w.x, z - w.z) + Math.hypot(x - w.x - w.dx * w.len, z - w.z - w.dz * w.len) <
+            w.len + 0.1,
+      )?.bin
+    const [bin, bbl, , , , address] = buildings.get(owner) || []
     let street,
       distance = 36
     for (const r of names) {
@@ -218,7 +237,7 @@ function save(key, shops) {
     '[\n' + shops.map((s) => '  ' + JSON.stringify(s)).join(',\n') + '\n]\n',
   )
 }
-for (const [key, [lon, lat]] of Object.entries(places)) {
+async function walk(key, [lon, lat]) {
   const center = project(lon, lat)
   const nearby = (x, z) => Math.hypot(x - center.x, z - center.z) < radius
   const tiles = []
@@ -259,12 +278,68 @@ for (const [key, [lon, lat]] of Object.entries(places)) {
   console.log(key, shops.length, plants.length)
   output[key] = { x: round(center.x), z: round(center.z), radius, plants }
 }
-for (const tile of bundled) {
-  const [x, y] = tile.split(',').map(Number)
-  if (x < 4824 || x > 4827 || y < 6153 || y > 6157) continue
-  const { shops } = fit('uptown', uptown, [[x - ORIGIN[0], y - ORIGIN[1]]])
-  uptownShops.push(...shops.filter((s) => s.block?.startsWith('1')))
+
+// Keep the original village disk and hand-modeled fronts (Grand Central,
+// NYSE) clear even when an adjacent POI snaps across a boundary.
+function available(x, z) {
+  return (
+    manhattan(x, z) &&
+    !villageDisk(x, z) &&
+    Math.hypot(x - 2220.88, z + 4263.44) > 70 &&
+    Math.hypot(x + 601.725, z - 793.625) > 25
+  )
 }
-for (const [area, shops] of Map.groupBy(uptownShops, (s) => neighborhood(...s.sign))) save(area, shops)
-console.log('Uptown total', uptownShops.length)
-writeFileSync('src/neighborhoods.json', JSON.stringify(output) + '\n')
+
+function manhattanFrontages() {
+  // Reserve all prior slots (even hidden ones so a review can be reverted).
+  // Never use previous Midtown or Downtown output to generate the next pass.
+  const occupied = ['village', 'ues', 'uws', 'harlem'].flatMap((area) =>
+    JSON.parse(readFileSync(`city/${area}/frontages.json`)).map((s) => s.sign),
+  )
+  const districts = { midtown: [], downtown: [] }
+  for (const tile of bundled) {
+    const [x, y] = tile.split(',').map(Number)
+    if (x < 4823 || x > 4826 || y < 6156 || y > 6160) continue
+    const i = x - ORIGIN[0],
+      j = y - ORIGIN[1]
+    // Allow for the POI's search radius and duplicate-name check at seams.
+    const prior = occupied.filter(
+      ([a, b]) =>
+        a > i * TILE - 40 && a < (i + 1) * TILE + 40 && b > j * TILE - 40 && b < (j + 1) * TILE + 40,
+    )
+    const { shops } = fit('manhattan', available, [[i, j]], prior)
+    for (const shop of shops) {
+      const { sign, bin, block, street } = shop
+      if (
+        !validBin(bin) ||
+        bin >= 2000000 ||
+        [1016278, 1035381, 1078981].includes(bin) || // Flatiron, Grand Central, NYSE
+        !/^1\d{5}$/.test(block) ||
+        !street
+      )
+        continue
+      districts[manhattan(...sign)].push(shop)
+      occupied.push(sign)
+    }
+  }
+  for (const [area, shops] of Object.entries(districts)) {
+    save(area, shops)
+    console.log(area, shops.length, 'frontages')
+  }
+}
+
+if (process.argv[2] === '--manhattan') manhattanFrontages()
+else {
+  for (const [key, coordinates] of Object.entries(places)) await walk(key, coordinates)
+  const uptownShops = []
+  for (const tile of bundled) {
+    const [x, y] = tile.split(',').map(Number)
+    if (x < 4824 || x > 4827 || y < 6153 || y > 6157) continue
+    const prior = uptownShops.map((s) => s.sign)
+    const { shops } = fit('uptown', uptown, [[x - ORIGIN[0], y - ORIGIN[1]]], prior)
+    uptownShops.push(...shops.filter((s) => s.block?.startsWith('1')))
+  }
+  for (const [area, shops] of Map.groupBy(uptownShops, (s) => neighborhood(...s.sign))) save(area, shops)
+  console.log('Uptown total', uptownShops.length)
+  writeFileSync('src/neighborhoods.json', JSON.stringify(output) + '\n')
+}

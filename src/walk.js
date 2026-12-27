@@ -24,13 +24,12 @@ export function landing(tiles, target, surface) {
     const {
         x,
         z,
-        streetView: { yaw, pitch },
+        streetView: { yaw, pitch, deck },
       } = target,
       h = surface(x, z)
     if (
       h !== null &&
-      h >= -1.1 &&
-      h <= -0.6 &&
+      (deck == null ? h >= -1.1 && h <= -0.6 : Math.abs(h - deck) < 0.05) &&
       footprint.every(([a, b]) => {
         const y = surface(x + a, z + b)
         return y !== null && Math.abs(y - h) < 0.38

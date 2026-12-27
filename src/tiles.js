@@ -1,6 +1,9 @@
 import { VectorTile, classifyRings } from '@mapbox/vector-tile'
 import Pbf from 'pbf'
+import { approaches } from './grade.js'
 import { parking } from './parking.js'
+import { memorial } from './memorial.js'
+import { excavate } from './pool-cuts.js'
 import { tradeCenter } from './landmarks.js'
 import earcut from 'earcut'
 import { TILE, ORIGIN } from './geo.js'
@@ -37,6 +40,13 @@ export class Batch {
   flat(points, y, color, kind = 0) {
     this.quad(...points.map(([x, z]) => this.vertex(x, y, z, color, 1, kind)))
   }
+  append({ position, detail, tint, index }) {
+    const start = this.pos.length / 3
+    for (const v of position) this.pos.push(v)
+    for (const v of detail) this.detail.push(v)
+    for (const v of tint) this.colors.push(v)
+    for (const v of index) this.indices.push(start + v)
+  }
   pack() {
     return {
       position: new Float32Array(this.pos),
@@ -52,10 +62,24 @@ const masonry = [
   0xe6b897, 0xe7caba, 0xf4e0c3, 0xf0d8b9, 0xe3a68b, 0xffedcf, 0xffe6c7, 0xd8baa5, 0xe0cfc8, 0xf8e5d7,
 ]
 const glass = [0x97c2cd, 0xb4d1d9, 0x91b2c6, 0xcee2e7, 0xc3d7da, 0xb3ced7]
-// The bundled East River tile also contains flat water-level copies of the two decks.
+// Remove flat, water-level duplicates of the modeled bridge decks and piers.
+const bridgePiers = new Set([
+  3173527080, 3173520330, 10175073802, 12553539982, 12553639840, 8887590022, 12556929472, 8887590082,
+  10164340342, 10164340352, 10164340362,
+])
 const deckIds = new Set([
   5805163902, 172337463, 3751572622, 2255235690, 461792182, 3572606312, 461893052, 463402370, 5265033480,
-  9312230870, 461792102, 461792172, 461771522, 4325502552, 3751572610,
+  8943217312, 197260662, 329351092, 12553539972, 10166409442, 15789418622, 461218762, 12620016722,
+  // Queensboro Bridge
+  1989246282, 12783874872, 5479368392, 5009060082, 10164958572, 10164958632, 329472932, 5446167162,
+  5446167172, 329475590, 463721582, 329475172, 329472892, 1985955072, 1989246252, 1989246262, 1989246302,
+  1989246310, 1989246322, 1989246272, 329472902, 1989246312, 1989246332, 57065872, 1989246292,
+  8085074702, 57018612, 57005710, 2201409282, 3870403132, 329583202, 5479368282, 463721522, 463721542,
+  15748365812, 464202932, 464202942, 5479368322, 5479368432, 5479368462,
+  // Williamsburg Bridge
+  5332129102, 403376652, 5213582792, 403387772, 403376152, 463599222, 5213582842, 5463648582, 403387932,
+  2065833282, 463599262, 10879743562, 403387930, 2065833280, 3579458952, 9312230870, 461792102,
+  461792172, 461771522, 4325502552, 3751572610,
 ])
 // OpenMapTiles groups multiple footbridges in one feature. Only Bow Bridge
 // has a custom deck and railings; keep every other centerline.
@@ -112,7 +136,9 @@ export function buildLayers(layers, tx, ty, match, walls, uses, { lots, replacem
   const choose = (list) => list[Math.floor(random() * list.length)]
   const x0 = (tx - ORIGIN[0]) * TILE,
     z0 = (ty - ORIGIN[1]) * TILE
+  const campus = tx === 4823 && ty === 6160
   const roads = []
+  const aprons = approaches(lots)
   let roadWidth
   const edges = new Map()
   const blind = (code) => 1 + (4096 + (Math.round(code * 65536) % 4096)) / 65536
@@ -175,6 +201,7 @@ export function buildLayers(layers, tx, ty, match, walls, uses, { lots, replacem
           if (base < 0 && (kind === 1 || kind === 2)) {
             const width =
               ring === rings[0] && len >= 4 ? roadWidth((x + X) / 2, (z + Z) / 2, dx / len, dz / len) : 0
+            if (width) aprons.add(m, x, z, X, Z, len, width)
             const plan = wallPlan(
               len,
               y,
@@ -216,10 +243,12 @@ export function buildLayers(layers, tx, ty, match, walls, uses, { lots, replacem
   }
 
   for (const f of features(layers.water))
-    if (f.type === 3 && f.id !== 9599296172) polygon(f, main, 0, 0x499ebb, 3)
+    if (f.type === 3 && f.id !== 9599296172 && f.id !== 6977221782 && f.id !== 6977221812)
+      polygon(f, main, 0, 0x499ebb, 3)
   for (const layer of ['park', 'landcover', 'landuse']) {
     for (const f of features(layers[layer])) {
       if (f.type !== 3) continue
+      if (campus && f.id === 229266622) continue
       const style = surface(layer, f.properties)
       if (style) polygon(f, main, style.y, style.color, 8, style)
       else if (f.properties.class === 'sand') polygon(f, main, -1.35, 0xf4dfb7, 6)
@@ -283,7 +312,7 @@ export function buildLayers(layers, tx, ty, match, walls, uses, { lots, replacem
             ],
             -1.02,
             0xc6bfb4,
-            6,
+            -0.75, // concrete grain, not a drivable asphalt surface
           )
         }
         m.flat(
@@ -299,15 +328,19 @@ export function buildLayers(layers, tx, ty, match, walls, uses, { lots, replacem
         )
       }
   }
+  if (campus) {
+    for (const layer of [main, near, mid]) excavate(layer)
+    main.append(memorial())
+  }
   const bays = parking(main, near, lots, plants)
-  roadWidth = frontage(roads)
+  roadWidth = frontage(roads, aprons.fit)
   for (const f of features(layers.building)) {
     const { hide_3d, render_height, render_min_height, colour } = f.properties
     const y = render_height || 8,
       base = render_min_height || -2
     if (f.type !== 3) continue
     // Suppressed footprints and custom bridge towers still occupy the ground.
-    if (hide_3d || y <= base || f.id === 3173527080 || f.id === 3173520330) {
+    if (hide_3d || y <= base || bridgePiers.has(f.id)) {
       polygon(f, null)
       continue
     }
@@ -324,12 +357,29 @@ export function buildLayers(layers, tx, ty, match, walls, uses, { lots, replacem
       continue
     }
     for (const rings of classifyRings(f.loadGeometry())) {
-      // The Arch shares a tile feature with unrelated buildings. Omit only its ring.
-      if (f.id === 33574370) {
+      const origin = rings[0][0]
+      if (
+        f.id === 524889980 &&
+        Math.hypot(
+          x0 + (origin.x * TILE) / f.extent - 3537.9,
+          z0 + (origin.y * TILE) / f.extent + 5118.4,
+        ) < 3
+      )
+        continue
+      if (tx === 4824 && ty === 6157 && f.id === 2586192400 && origin.x === 3557 && origin.y === 1159)
+        continue // Duffy stairs
+      if (
+        (f.id === 2418222150 || f.id === 33140830) &&
+        Math.hypot(x0 + (origin.x * TILE) / f.extent - 804, z0 + (origin.y * TILE) / f.extent + 5) < 40
+      )
+        continue
+      // Both the Arch and Williamsburg anchorage share features with unrelated buildings.
+      if (f.id === 33574370 || f.id === 2411592910) {
         const a = rings[0][0],
           x = x0 + (a.x * TILE) / f.extent,
           z = z0 + (a.y * TILE) / f.extent
-        if (Math.hypot(x - 574, z + 1924) < 14) continue
+        if (f.id === 33574370 ? Math.hypot(x - 574, z + 1924) < 14 : Math.hypot(x - 3089, z - 229) < 2)
+          continue
       }
       const record = match(f, rings)
       // Keep setbacks and spires. Only replace low, ground-based massing when
@@ -346,15 +396,13 @@ export function buildLayers(layers, tx, ty, match, walls, uses, { lots, replacem
       // lifetime, BIN picking, flight collision and district visibility bounds.
       if (replacement) {
         const build = replacement(f.id, rings[0][0], f.extent)
+        if (build === false) continue
         if (build) {
           polygon(f, null, y, 0, 0, { groups: [rings] })
-          const { position, index, tint, detail } = build()
-          const start = layer.pos.length / 3,
-            first = layer.indices.length
-          for (const v of position) layer.pos.push(v)
-          for (const v of detail) layer.detail.push(v)
-          for (const v of tint) layer.colors.push(v)
-          for (const v of index) layer.indices.push(start + v)
+          const batch = build(),
+            { position } = batch
+          const first = layer.indices.length
+          layer.append(batch)
           layer.buildings.push(position[0], position[2], first, layer.indices.length, record?.bin || 0)
           continue
         }
@@ -370,6 +418,7 @@ export function buildLayers(layers, tx, ty, match, walls, uses, { lots, replacem
       })
     }
   }
+  aprons.finish(near)
   return [
     { ...main.pack(), crowns: plants.crowns(), bays, roads: new Float32Array(roads) },
     near.pack(),

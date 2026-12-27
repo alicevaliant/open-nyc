@@ -49,6 +49,21 @@ https://data.cityofnewyork.us/d/7cgt-uhhz (NYC Open Data, accessed 2026-12-27).
 scripts/parking.js projects and simplifies surface footprints in bundled tiles.
 Striping, wheel stops, access aisles, vehicles and occupancy are illustrative.
 
+Midtown and Downtown (2026-12-27). Fitted storefronts from OpenFreeMap
+(© OpenStreetMap contributors, ODbL; scripts/neighborhoods.js --manhattan).
+NYC Open Data: DEP hydrants 5bgh-vtsn, OTI planimetric curbs 5xvt-8cbk,
+Parks Forestry tree points hn5i-inap (scripts/southern-streets.js,
+scripts/southern-trees.js). Storefront assignments, tree forms and paving
+are estimates. The East River bridges, Times Square, Grand Central, Bryant
+Park, Flatiron, NYSE and World Trade Center models are original studies
+fitted to the same OSM geometry. Billboard illustrations are fictional.
+Memorial plaza detail in src/plaza.json: © OpenStreetMap contributors,
+ODbL, https://www.openstreetmap.org/copyright (scripts/plaza.py).
+Design references include 911memorial.org (pools, Glade, Survivor Tree),
+wtc.com, PANYNJ, REX, Calatrava, Snøhetta, SOM, Maki and Associates, RSHP,
+NYC DOT bridge profiles, NYC Landmarks, TDF and Bryant Park Corporation.
+No photographs, memorial name lists or advertising artwork reproduced.
+
 Uptown Manhattan, 59th–125th Streets (2026-12-27): scripts/uptown-streets.js
 uses the DEP hydrant and OTI curb datasets listed below. scripts/uptown-trees.js
 fits NYC Parks Forestry Tree Points (hn5i-inap) to streets and lots. Neither

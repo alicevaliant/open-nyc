@@ -114,6 +114,11 @@ export function citySurface(view) {
             h = Math.max(h, car.top)
         }
     }
+    if (view.bridges)
+      for (const bridge of view.bridges) {
+        const { min, max } = bridge.geometry.boundingBox
+        if (x >= min.x && z >= min.z && x <= max.x && z <= max.z) h = sample(bridge, x, z, h)
+      }
     return sample(view.landmarks, x, z, h)
   }
 }

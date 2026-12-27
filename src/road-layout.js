@@ -1,3 +1,4 @@
+import { footing, sidewalkWidth } from './grade.js'
 import { clamp } from './geo.js'
 import { blocks } from './road-network.js'
 import { Batch } from './tiles.js'
@@ -127,14 +128,14 @@ export function layout(tiles, p, municipal) {
     if (m.indices.length >= limit) return
     if (edges && end - start >= 0.7) edges.push({ road, side, start, end })
     const l = side * w
-    const outer = side * (w + (w >= 6 ? 9.5 : 5.35))
+    const outer = side * (w + sidewalkWidth(w))
     rect(start, end, l, outer, pavement, 0xc8c3b9, -2)
     rect(start, end, l, l + 0.23 * side, pavement + 0.015, 0xe6dfd1)
     rect(start, end, l, l - 0.29 * side, asphalt + 0.009, 0x393c45)
     function face(a, b, c, d) {
       if (m.indices.length >= limit) return
       const v = (s, t, h) => vertex(s, t, h, 0x918c84, 0)
-      m.quad(v(a, b, pavement), v(c, d, pavement), v(c, d, -1.03), v(a, b, -1.03))
+      m.quad(v(a, b, pavement), v(c, d, pavement), v(c, d, footing), v(a, b, footing))
     }
     face(start, l, end, l)
     face(start, outer, end, outer)

@@ -4,6 +4,7 @@ import { gunzipSync } from 'node:zlib'
 import { readFileSync } from 'node:fs'
 import { TILE, ORIGIN } from '../src/geo.js'
 import { Batch, buildTile } from '../src/tiles.js'
+import { crossings } from '../src/bridges.js'
 import { harbor } from '../src/landmarks.js'
 import { spawn, starts, step, chase } from '../glide/flight.js'
 import { indexSurface } from '../src/surfaces.js'
@@ -21,7 +22,7 @@ test('all game starts are supported by real local geometry', () => {
       tx = Math.floor(x / TILE) + ORIGIN[0],
       ty = Math.floor(z / TILE) + ORIGIN[1]
     const bytes = gunzipSync(readFileSync(`public/harbor/14-${tx}-${ty}.gz`))
-    const meshes = [...buildTile(bytes, tx, ty), harbor(new Batch())]
+    const meshes = [...buildTile(bytes, tx, ty), harbor(new Batch()), ...crossings()]
     const samples = meshes.map((m) => indexSurface(m.position, m.index))
     const h = samples.reduce((h, f) => f(x, z, h), -2)
     assert.ok(Math.abs(h - y) < 1, `${start.name}: ${h}`)

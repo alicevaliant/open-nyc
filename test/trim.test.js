@@ -41,7 +41,7 @@ for (const style of styles) {
       assert.ok(m.detail.slice(12).every((x, j) => Number.isFinite(x) && (j % 3 !== 2 || x === 0)))
       for (const [u, y, n] of local(m, wall).slice(4)) {
         assert.ok(u >= -0.001 && u <= wall.length + 0.001)
-        assert.ok(y >= -0.681 && y <= wall.height + 0.001)
+        assert.ok((near(y, -2.05) || y >= -0.681) && y <= wall.height + 0.001)
         assert.ok(n > 0.015 && n <= 1.25)
       }
     }
