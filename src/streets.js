@@ -2,6 +2,7 @@ import * as THREE from 'three'
 import { Batch } from './tiles.js'
 import { layout, fleet, maxProps } from './road-layout.js'
 import { vehicle } from './vehicles.js'
+import { cart, boxes } from './vendors.js'
 import { fixture } from './curbside.js'
 
 // Shared by map and game. Only local geometry is drawn, in one paving
@@ -18,6 +19,8 @@ export function streets(scene, material, mesh) {
     if (!models.has(type)) {
       const m = new Batch()
       if (typeof type === 'number') vehicle(m, ...fleet[type])
+      else if (type === 'cart') cart(m)
+      else if (type === 'boxes') boxes(m)
       else fixture(m, type)
       const object = new THREE.InstancedMesh(mesh(m.pack(), material).geometry, material, maxProps)
       object.count = 0
@@ -50,13 +53,25 @@ export function streets(scene, material, mesh) {
     state.paving = mesh(paving, material)
     root.add(state.paving)
     state.cars = []
+    state.furniture = []
     for (const object of models.values()) object.count = 0
     for (const item of items) {
       const { type, x, y, z, rotation } = item
       const object = instance(type)
       transform.makeRotationY(rotation).setPosition(x, y, z)
       object.setMatrixAt(object.count++, transform)
-      if (typeof type === 'number') {
+      if (type === 'cart' || type === 'boxes') {
+        const cart = type === 'cart'
+        state.furniture.push({
+          x,
+          z,
+          dx: -transform.elements[8],
+          dz: -transform.elements[10],
+          depth: cart ? 0.82 : 0.4,
+          width: cart ? 1.18 : 0.89,
+          top: y + (cart ? 3 : 1.18),
+        })
+      } else if (typeof type === 'number') {
         const [body] = fleet[type]
         const height = body === 'suv' ? 1.78 : body === 'van' ? 2.24 : 1.48
         // Vehicle forward is local -Z: use the rotation already in the matrix.

@@ -1,0 +1,102 @@
+import { Batch } from './tiles.js'
+import { wallStyle } from './facades.js'
+import { trim } from './trim.js'
+import { clamp } from './geo.js'
+
+const budget = 6500
+const fronts = new WeakMap()
+// Index only the first triangle of each fitted frontage quad. Geometry can
+// be masked by an address survey, in which case the base trim must go too.
+function candidates(g) {
+  const old = fronts.get(g)
+  if (old?.version === g.index.version) return old.offsets
+  const idx = g.index.array,
+    info = g.attributes.detail.array,
+    pos = g.attributes.position.array
+  const offsets = []
+  for (let k = 0; k < idx.length; k += 3) {
+    const a = idx[k] * 3,
+      code = info[a + 2] % 10
+    if (code < 1 || code >= 2.5 || code % 1 < 3 / 16 || pos[a + 1] >= 0) continue
+    offsets.push(a)
+  }
+  const packed = Uint32Array.from(offsets)
+  fronts.set(g, { version: g.index.version, offsets: packed })
+  return packed
+}
+export function nearbyTrim(geometries, p) {
+  const local = []
+  for (const g of geometries) {
+    const { position, detail, tint } = g.attributes
+    const pos = position.array,
+      info = detail.array,
+      c = tint.array
+    for (const a of candidates(g)) {
+      const x = pos[a],
+        z = pos[a + 2],
+        u = pos[a + 3] - x,
+        v = pos[a + 5] - z
+      const t = clamp(((p.x - x) * u + (p.z - z) * v) / (u * u + v * v), 0, 1)
+      const distance = Math.hypot(p.x - x - t * u, p.z - z - t * v)
+      if (distance > 96) continue
+      const length = Math.hypot(u, v),
+        height = pos[a + 7],
+        bays = info[a + 3] - info[a]
+      const { style, pitch } = wallStyle(info[a + 2])
+      const floors = Math.round((height + 0.68) / pitch)
+      if (floors < 2 || Math.abs(floors * pitch - height - 0.68) > 0.5) continue
+      const color = c[a] * 65536 + c[a + 1] * 256 + c[a + 2]
+      local.push({
+        x,
+        z,
+        dx: u / length,
+        dz: v / length,
+        length,
+        height,
+        bays,
+        floors,
+        style,
+        color,
+        distance,
+      })
+    }
+  }
+  const m = new Batch()
+  let left = budget
+  for (const wall of local.sort((a, b) => a.distance - b.distance)) {
+    if (left < 32) break
+    left -= trim(m, wall, Math.min(480, left))
+  }
+  return m.pack()
+}
+
+export function streetFronts(scene, material, mesh) {
+  let anchor,
+    object,
+    sources = []
+  return (p, geometries) => {
+    if (
+      anchor &&
+      Math.hypot(p.x - anchor.x, p.z - anchor.z) < 18 &&
+      sources.length === geometries.length &&
+      sources.every(
+        ({ g, version, y }) =>
+          geometries.includes(g) && version === g.index.version && y === g.attributes.position.version,
+      )
+    )
+      return
+    if (object) {
+      scene.remove(object)
+      object.geometry.dispose()
+      object = null
+    }
+    sources = geometries.map((g) => ({ g, version: g.index.version, y: g.attributes.position.version }))
+    anchor = { x: p.x, z: p.z }
+    if (!geometries.length) return
+    const batch = nearbyTrim(geometries, p)
+    if (batch.index.length) {
+      object = mesh(batch, material)
+      scene.add(object)
+    }
+  }
+}

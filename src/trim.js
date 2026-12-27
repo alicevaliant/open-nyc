@@ -1,0 +1,360 @@
+// Decorative geometry projected in front of the wall; the tile still owns the building shell.
+const sidewalk = -0.68
+const palettes = {
+  shop: [0xd3b697, 0x805443],
+  loft: [0xbb9076, 0x916c52],
+  glass: [0x697f82, 0x385657],
+  row: [0xc69372, 0x9c6850],
+}
+const canvas = [
+  [0x416857, 0xc5bf92], // faded bottle green
+  [0x854740, 0xd1bb97], // oxblood
+  [0x4d6578, 0xc3c5b5], // storm blue
+]
+const iron = 0x333a39
+
+function mix(a, b, t) {
+  let result = 0
+  for (const shift of [0, 8, 16]) {
+    result |= Math.round(((a >> shift) & 255) * (1 - t) + ((b >> shift) & 255) * t) << shift
+  }
+  return result
+}
+
+// Returns triangles appended, including when the remaining budget is too small for the next part.
+export function trim(m, wall, budget) {
+  const { x, z, dx, dz, length, height, bays, floors, style, color } = wall
+  if (!(budget >= 2) || !Object.hasOwn(palettes, style)) return 0
+  const bay = length / bays,
+    story = (height - sidewalk) / floors
+  const seed = Math.abs(Math.imul(Math.round(x * 8), 214013) ^ Math.imul(Math.round(z * 8), 2531011))
+  const [stone, base] = palettes[style]
+  const masonry = color == null || style === 'glass' ? stone : mix(stone, color, 0.62)
+  const shade = color == null || style === 'glass' ? base : mix(base, color, 0.28)
+  const sun = -dz * 0.86 - dx * 0.51
+  const light = 0.74 + 0.25 * Math.max(0, sun) + 0.09 * sun
+  let used = 0
+  function quad(points, tint, exposure) {
+    if (used + 2 > budget) return
+    m.quad(
+      ...points.map(([u, y, n]) =>
+        m.vertex(x + dx * u + dz * n, y, z + dz * u - dx * n, tint, exposure, 0),
+      ),
+    )
+    used += 2
+  }
+  // Local coordinates (along, up, out) are left-handed. Wind outer faces accordingly.
+  function front(a, b, l, h, d, tint, exposure = light) {
+    quad(
+      [
+        [b, l, d],
+        [a, l, d],
+        [a, h, d],
+        [b, h, d],
+      ],
+      tint,
+      exposure,
+    )
+  }
+  function top(a, b, y, c, d, tint, exposure = 1.04) {
+    quad(
+      [
+        [a, y, c],
+        [b, y, c],
+        [b, y, d],
+        [a, y, d],
+      ],
+      tint,
+      exposure,
+    )
+  }
+  function box(a, b, l, h, c, d, tint) {
+    if (used + 10 > budget) return
+    front(a, b, l, h, d, tint)
+    quad(
+      [
+        [a, l, d],
+        [a, l, c],
+        [a, h, c],
+        [a, h, d],
+      ],
+      tint,
+      0.78 - dx * 0.13 + dz * 0.08,
+    )
+    quad(
+      [
+        [b, l, c],
+        [b, l, d],
+        [b, h, d],
+        [b, h, c],
+      ],
+      tint,
+      0.78 + dx * 0.13 - dz * 0.08,
+    )
+    top(a, b, h, c, d, tint)
+    quad(
+      [
+        [a, l, d],
+        [b, l, d],
+        [b, l, c],
+        [a, l, c],
+      ],
+      tint,
+      0.54,
+    )
+  }
+  function at(floor, part) {
+    return sidewalk + (floor + part) * story
+  }
+
+  if (style === 'row') {
+    // Four sandstone treads leading to the first-bay door, with thin iron handrails.
+    const center = bay / 2,
+      half = Math.min(0.82, bay * 0.42)
+    const a = center - half,
+      b = center + half
+    for (let i = 0; i < 4 && used + 10 <= budget; i++) {
+      const y = sidewalk + i * 0.14,
+        d = 1.22 - i * 0.28
+      box(a, b, y, y + 0.14, 0.018, d, i % 2 ? masonry : shade)
+    }
+    for (const u of [a + 0.07, b - 0.07]) {
+      if (used + 12 > budget) break
+      box(u - 0.025, u + 0.025, sidewalk + 0.14, sidewalk + 0.89, 1.115, 1.17, iron)
+      quad(
+        [
+          [u, sidewalk + 0.84, 1.17],
+          [u, sidewalk + 1.27, 0.05],
+          [u, sidewalk + 1.33, 0.05],
+          [u, sidewalk + 0.9, 1.17],
+        ],
+        iron,
+        0.83,
+      )
+    }
+  } else if (style === 'shop') {
+    const count = Math.min(3, Math.max(1, Math.round(length / 5.1)))
+    const width = Math.min(length / count - 0.54, 5.15)
+    const y = at(0, 0.96),
+      d = 1.02
+    const [cloth, stripe] = canvas[seed % canvas.length]
+    if (used + 28 > budget) return used
+    for (let i = 0; i < count && used + 28 <= budget; i++) {
+      const a = ((i + 0.5) * length) / count - width / 2,
+        b = a + width
+      for (let j = 0; j < 7; j++) {
+        const u = a + (width * j) / 7,
+          v = a + (width * (j + 1)) / 7
+        const tint = j % 2 ? stripe : cloth
+        quad(
+          [
+            [u, y, 0.03],
+            [v, y, 0.03],
+            [v, y - 0.38, d],
+            [u, y - 0.38, d],
+          ],
+          tint,
+          1.05,
+        )
+        front(u, v, y - 0.56, y - 0.38, d, tint)
+      }
+      if (used + 4 <= budget) {
+        quad(
+          [
+            [a, y, 0.03],
+            [a, y - 0.38, d],
+            [a, y - 0.53, d],
+            [a, y - 0.06, 0.03],
+          ],
+          cloth,
+          0.75,
+        )
+        quad(
+          [
+            [b, y, 0.03],
+            [b, y - 0.06, 0.03],
+            [b, y - 0.53, d],
+            [b, y - 0.38, d],
+          ],
+          cloth,
+          0.86,
+        )
+      }
+    }
+  } else if (style === 'glass') {
+    const half = Math.min(length / 2 - 0.35, Math.max(1.55, bay * 0.84))
+    const a = length / 2 - half,
+      b = length / 2 + half,
+      y = at(0, 0.9)
+    if (used + 10 > budget) return used
+    box(a, b, y, y + 0.11, 0.018, 1.24, shade)
+    for (let j = 0; j < 3; j++) {
+      const u = a + ((b - a) * j) / 3,
+        v = a + ((b - a) * (j + 1)) / 3
+      top(u + 0.05, v - 0.05, y + 0.12, 0.08, 1.12, masonry)
+      // Underside light inset; its warm tint reads against the shaded soffit.
+      quad(
+        [
+          [u + 0.2, y - 0.01, 0.72],
+          [v - 0.2, y - 0.01, 0.72],
+          [v - 0.2, y - 0.01, 0.65],
+          [u + 0.2, y - 0.01, 0.65],
+        ],
+        0xe1d6b1,
+        0.98,
+      )
+    }
+    for (const u of [a + 0.13, b - 0.13])
+      quad(
+        [
+          [u, y + 0.12, 1.15],
+          [u, y + 0.58, 0.035],
+          [u, y + 0.62, 0.035],
+          [u, y + 0.16, 1.15],
+        ],
+        shade,
+        light,
+      )
+  }
+
+  // Brass reveals and a projecting lintel mark the actual doorway, even
+  // on a long facade. Keep the stoop entrance centered on the first bay.
+  const row = style === 'row'
+  const entry = row ? bay / 2 : length / 2
+  const jamb = (row ? 0.24 : 0.33) * bay
+  const head = sidewalk + Math.min(story * 0.88, row ? 3.71 : 3.15)
+  if (used + 30 <= budget) {
+    for (const side of [-1, 1]) {
+      const u = entry + side * jamb
+      box(u - 0.055, u + 0.055, sidewalk + (row ? 0.56 : 0), head, 0.022, 0.147, row ? masonry : iron)
+    }
+    box(
+      entry - jamb - 0.13,
+      entry + jamb + 0.13,
+      head,
+      head + 0.12,
+      0.021,
+      0.24,
+      row ? masonry : 0xb8996b,
+    )
+  }
+  // Long prewar blocks have a series of shop windows under separate
+  // shades. Leave breaks along the block instead of one continuous stripe.
+  if (style === 'loft' && bays >= 5 && story >= 3.04) {
+    const count = Math.min(7, Math.ceil(bays / 3))
+    const y = at(0, 0.92)
+    const colors = [0x1f544e, 0xa34637, 0x253b55, 0xd3ae67, 0x663843]
+    for (let i = 0; i < count && used + 10 <= budget; i++) {
+      if (count > 2 && (i + seed) % 4 === 0) continue
+      const first = Math.round((i * bays) / count),
+        last = Math.round(((i + 1) * bays) / count)
+      const a = first * bay + 0.19,
+        b = last * bay - 0.19
+      const cloth = colors[(seed + i) % colors.length]
+      quad(
+        [
+          [a, y, 0.03],
+          [b, y, 0.03],
+          [b, y - 0.39, 1.18],
+          [a, y - 0.39, 1.18],
+        ],
+        cloth,
+        1.16,
+      )
+      front(a, b, y - 0.61, y - 0.39, 1.18, cloth)
+      front(a, b, y - 0.64, y - 0.61, 1.18, 0xf0d4a4)
+      for (const u of [a, b])
+        quad(
+          [
+            [u, y, 0.03],
+            [u, y - 0.39, 1.18],
+            [u, y - 0.64, 1.18],
+            [u, y - 0.64, 0.03],
+          ],
+          cloth,
+          0.72,
+        )
+    }
+  }
+  if (style !== 'glass') {
+    // Layered cap and stringcourse: depth steps, not lines painted onto the facade.
+    box(0.07, length - 0.07, height - 0.34, height - 0.15, 0.018, 0.22, shade)
+    box(0.045, length - 0.045, height - 0.15, height, 0.021, 0.33, masonry)
+    box(0.08, length - 0.08, at(0, 0.99), at(0, 0.99) + 0.105, 0.018, 0.13, masonry)
+  } else {
+    box(0.04, length - 0.04, height - 0.14, height - 0.02, 0.018, 0.16, shade)
+  }
+
+  // Iron platforms replace the two affected sill projections. Keep this treatment occasional.
+  const fire = style === 'loft' && floors >= 3 && bays >= 2 && seed % 3 !== 1 && used + 84 <= budget
+  if (fire) {
+    const a = bay * 0.1,
+      b = bay * 0.9,
+      far = bay * 1.78
+    for (const i of [1, 2]) {
+      const y = at(i, 0.18)
+      const end = i === 1 ? far + 0.16 : b
+      box(a, end, y - 0.08, y, 0.018, 1.01, iron)
+      box(a, end, y + 0.65, y + 0.71, 0.94, 1.01, iron)
+      for (let j = 0; j <= 5; j++) {
+        const u = a + 0.03 + (j * (end - a - 0.06)) / 5
+        front(u - 0.023, u + 0.023, y, y + 0.65, 0.99, iron)
+      }
+    }
+    // Diagonal stair beside the platforms with suspended treads and an outside handrail.
+    const y0 = at(1, 0.18),
+      y1 = at(2, 0.18)
+    for (let j = 0; j < 8; j++) {
+      const u = b + ((far - b) * j) / 8,
+        y = y1 - ((y1 - y0) * j) / 8
+      top(u, u + (far - b) * 0.092, y, 0.44, 0.99, iron, 0.84)
+    }
+    quad(
+      [
+        [far, y0, 0.99],
+        [b, y1, 0.99],
+        [b, y1 - 0.08, 0.99],
+        [far, y0 - 0.08, 0.99],
+      ],
+      iron,
+      light,
+    )
+    quad(
+      [
+        [far, y0 + 0.59, 0.99],
+        [b, y1 + 0.65, 0.99],
+        [b, y1 + 0.71, 0.99],
+        [far, y0 + 0.65, 0.99],
+      ],
+      iron,
+      light,
+    )
+  }
+
+  // Pillars between window bays, never over the ground floor entrance.
+  const limit = Math.min(bays, 13)
+  for (let j = 1; j < limit && used + 10 <= budget; j++) {
+    const u = Math.round((j * bays) / limit) * bay
+    const half = style === 'glass' ? 0.046 : 0.095
+    box(u - half, u + half, at(1, 0.04), height - (style === 'glass' ? 0.15 : 0.34), 0.019, 0.083, shade)
+  }
+
+  // Sills line up with the shader's upper-floor window centers, not the street entrance.
+  const levels = Math.min(floors - 1, 7)
+  const span = Math.min(bays, 16)
+  for (let f = 1; f <= levels && used + 10 <= budget; f++) {
+    const y = at(f, 0.21)
+    if (style === 'glass') {
+      box(0.06, length - 0.06, y - 0.048, y, 0.02, 0.104, masonry)
+      continue
+    }
+    for (let j = 0; j < span && used + 10 <= budget; j++) {
+      const column = Math.floor(((j + 0.5) * bays) / span)
+      if (fire && ((f === 2 && column === 0) || (f === 1 && column <= 1))) continue
+      const center = (column + 0.5) * bay,
+        half = bay * 0.3
+      box(center - half, center + half, y - 0.089, y, 0.018, style === 'row' ? 0.23 : 0.19, masonry)
+    }
+  }
+  return used
+}

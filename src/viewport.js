@@ -5,6 +5,7 @@ import { stream, mesh } from './world.js'
 import { aerial } from './aerial.js'
 import { paint } from './paint.js'
 import { buildPark } from './park.js'
+import { streetFronts } from './fronts.js'
 import { streets } from './streets.js'
 import { pixelRatio } from './budget.js'
 import { rad } from './geo.js'
@@ -22,6 +23,7 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
   const { sky, material, uniforms, coverage } = paint(imagery)
   const landmarks = mesh(harbor(new Batch()), material)
   scene.add(sky, landmarks)
+  const fronts = streetFronts(scene, material, mesh)
   const street = streets(scene, material, mesh)
   const map = stream(scene, material, invalidate, localOnly)
   let park,
@@ -39,11 +41,18 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
       })
       .catch((error) => console.warn('Park relief unavailable', error))
   }
-  let resizePending = false
-  function resize() {
+  let resizePending = false,
+    walking = false
+  function optics() {
+    camera.near = walking ? 0.14 : (options.near ?? 2)
     camera.aspect = innerWidth / innerHeight
-    camera.fov = options.fov?.(camera.aspect) ?? Math.max(43, Math.min(71, 52 / camera.aspect))
+    camera.fov = walking
+      ? Math.max(60, Math.min(80, 70 / camera.aspect))
+      : (options.fov?.(camera.aspect) ?? Math.max(43, Math.min(71, 52 / camera.aspect)))
     camera.updateProjectionMatrix()
+  }
+  function resize() {
+    optics()
     resizePending = true
     canvas.style.width = `${innerWidth}px`
     canvas.style.height = `${innerHeight}px`
@@ -64,7 +73,7 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
       requestPark()
     if (park) {
       park.update(p)
-      if (options.clampGround !== false) p.y = Math.max(p.y, park.ground(p.x, p.z) + 3)
+      if (!walking && options.clampGround !== false) p.y = Math.max(p.y, park.ground(p.x, p.z) + 3)
     }
     camera.position.set(p.x, p.y, p.z)
     sky.position.copy(camera.position)
@@ -72,6 +81,7 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     const photos = localOnly ? {} : imagery.update(p, camera, moving, !!target)
     const status = map.updateView(p, (camera.fov * rad) / 2, camera.aspect, target, camera)
     street.update(p, status.streets)
+    fronts(p, status.facades)
     coverage.update(status.loaded)
     uniforms.dusk.value = Number(mode === 'sunset')
     uniforms.night.value = Number(mode === 'night')
@@ -109,6 +119,10 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
   }
   return {
     draw,
+    setWalking(enabled) {
+      walking = enabled
+      optics()
+    },
     gl: renderer.getContext(),
     camera,
     scene,

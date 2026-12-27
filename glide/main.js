@@ -4,7 +4,7 @@ import { frameLoop } from '../src/budget.js'
 import { angle, clamp } from '../src/geo.js'
 import { createRider } from './rider.js'
 import { starts, spawn, step, chase } from './flight.js'
-import { citySurface } from './surfaces.js'
+import { citySurface } from '../src/surfaces.js'
 
 const $ = (q) => document.querySelector(q)
 const canvas = $('#world'),

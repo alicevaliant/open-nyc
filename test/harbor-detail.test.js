@@ -11,7 +11,7 @@ import {
 } from 'three'
 import { Batch } from '../src/tiles.js'
 import { harbor } from '../src/landmarks.js'
-import { indexSurface } from '../glide/surfaces.js'
+import { indexSurface } from '../src/surfaces.js'
 
 const { position, index } = harbor(new Batch())
 

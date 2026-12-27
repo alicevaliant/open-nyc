@@ -829,16 +829,21 @@ dd {
   }
 }
 
-#open-atlas {
+#explore {
+  display: flex;
+  gap: 6px;
+  align-items: center;
   position: fixed;
   bottom: calc(var(--bottom) + 154px);
   left: var(--pad);
+}
+#explore button {
   padding: 9px 12px;
   font-size: 12px;
   gap: 7px;
 }
-#open-atlas i,
-#open-atlas svg {
+#explore i,
+#explore svg {
   width: 15px;
   height: 15px;
 }
@@ -926,13 +931,15 @@ dd {
   margin: 0;
 }
 @media (max-width: 900px) {
-  #open-atlas {
+  #explore {
     bottom: calc(var(--bottom) + 129px);
   }
 }
 @media (max-width: 745px) {
-  #open-atlas {
+  #explore {
     bottom: calc(var(--bottom) + 105px);
+  }
+  #explore button {
     padding: 8px 10px;
   }
 }
@@ -986,5 +993,45 @@ dd {
     position: fixed;
     right: var(--pad);
     bottom: calc(var(--bottom) + 172px);
+  }
+}
+
+#walk {
+  color: #cc4319;
+}
+#walk[aria-pressed='true'],
+#street-name {
+  background: #142331ed;
+  color: white;
+  border-color: #ffffff55;
+}
+#street-name {
+  position: fixed;
+  top: calc(var(--pad) + 64px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 9px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  pointer-events: none;
+  text-align: center;
+  width: max-content;
+  max-width: 90vw;
+  box-shadow: 0 2px 12px #1121342b;
+}
+.walking :is(#info, #altitude, #markers, #pin, #speed, #speed + .divider) {
+  display: none;
+}
+.walking #height {
+  font:
+    600 13px Inter,
+    sans-serif;
+}
+@media (max-width: 745px) {
+  #street-name {
+    top: 68px;
+    font-size: 13px;
   }
 }

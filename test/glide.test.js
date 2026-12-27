@@ -6,7 +6,7 @@ import { TILE, ORIGIN } from '../src/geo.js'
 import { Batch, buildTile } from '../src/tiles.js'
 import { harbor } from '../src/landmarks.js'
 import { spawn, starts, step, chase } from '../glide/flight.js'
-import { indexSurface } from '../glide/surfaces.js'
+import { indexSurface } from '../src/surfaces.js'
 import { createRider } from '../glide/rider.js'
 import { Vector3 } from 'three'
 

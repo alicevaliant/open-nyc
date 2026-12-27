@@ -2,6 +2,7 @@ import './style.css'
 import { frameLoop } from './budget.js'
 import { atlas } from './atlas.js'
 import { Vector3 } from 'three'
+import { pedestrian } from './pedestrian.js'
 import { viewport } from './viewport.js'
 import { dolly, wheelDelta, wheelZoom } from './zoom.js'
 import { icon } from './icons.js'
@@ -21,7 +22,11 @@ const initial = localRoute(location.hash),
   localOnly = !!initial
 if (localOnly) for (const link of document.querySelectorAll('a[href="./glide.html"]')) link.hidden = true
 function linkedPlace() {
-  return places.find((l) => l.slug && location.hash === `#place=${l.slug}`)
+  return places.find(
+    (l) =>
+      (l.walk && location.hash === `#walk=${l.walk}`) ||
+      (l.slug && location.hash === `#place=${l.slug}`),
+  )
 }
 let selected = linkedPlace() || places[0]
 const p = initial && !initial.error ? frameAddress(initial) : { ...selected.view },
@@ -50,9 +55,16 @@ let focus = null,
   locked = false,
   request,
   routeError = initial?.error
+const walker = pedestrian(view, p)
+let walking = false,
+  dropTarget = null,
+  flight = null,
+  walkNotice,
+  noticeTimer
 const drawMap = minimap(
   p,
   (x, z) => {
+    leaveWalk()
     unlock()
     jump({ ...p, x, z })
   },
@@ -72,6 +84,7 @@ function unlock() {
   $('#down').title = 'Descend (Q)'
 }
 function clearSelection() {
+  leaveWalk()
   request?.abort()
   unlock()
   focus = null
@@ -83,6 +96,7 @@ function clearSelection() {
   invalidate()
 }
 function recenter() {
+  leaveWalk()
   if (!focus) return
   $('#up').ariaLabel = $('#up').title = 'Zoom in'
   $('#down').ariaLabel = $('#down').title = 'Zoom out'
@@ -177,6 +191,7 @@ addEventListener('hashchange', () => {
   }
   if (!next) {
     visit(linkedPlace() || places[0])
+    if (selected.walk) toggleWalk()
     return
   }
   if (next.error) {
@@ -203,7 +218,7 @@ function releaseControls() {
 function cruise(on) {
   cruising = on
   icon($('#play i'), on ? 'pause' : 'play')
-  $('#play span').textContent = on ? 'Pause' : 'Fly'
+  $('#play span').textContent = on ? 'Pause' : walking ? 'Move' : 'Fly'
   invalidate()
 }
 function jump(to) {
@@ -220,16 +235,24 @@ function visit(place) {
   jump(place.view)
 }
 function play() {
+  if (dropTarget) return
   wheel.stop()
   travel = null
-  unlock()
+  if (!walking) unlock()
   cruise(!cruising)
 }
 $('#play').onclick = play
 $('#home').onclick = () => visit(places[0])
 $('#reset').onclick = () => (focus ? recenter() : visit(selected))
-$('#north').onclick = () => (locked ? turn(0, p.pitch) : jump({ ...p, yaw: 0 }))
+$('#north').onclick = () => {
+  if (walking) {
+    p.yaw = 0
+    invalidate()
+  } else if (locked) turn(0, p.pitch)
+  else jump({ ...p, yaw: 0 })
+}
 function rise(amount) {
+  if (walking || dropTarget) return
   wheel.stop()
   if (locked) {
     turn(p.yaw, p.pitch, amount > 0 ? 0.8 : 1.25)
@@ -320,11 +343,13 @@ canvas.onpointerdown = (e) => {
 }
 canvas.onlostpointercapture = (e) => pointers.delete(e.pointerId)
 canvas.onpointermove = (e) => {
+  if (dropTarget) return
   const prev = pointers.get(e.pointerId)
   if (!prev) return
   const pinch = pointers.size === 2 ? separation() : 0
   pointers.set(e.pointerId, e)
   if (pinch) {
+    if (walking) return
     const scale = pinch / separation()
     if (locked) return turn(p.yaw, p.pitch, scale)
     const [a, b] = pointers.values()
@@ -336,7 +361,8 @@ canvas.onpointermove = (e) => {
     const sensitivity = (view.camera.fov * rad) / innerHeight
     p.yaw -= (e.x - prev.x) * sensitivity
     p.pitch -= (e.y - prev.y) * sensitivity
-    constrain(p)
+    if (walking) walker.look()
+    else constrain(p)
   }
   invalidate()
 }
@@ -345,7 +371,7 @@ canvas.addEventListener(
   (e) => {
     e.preventDefault()
     const delta = wheelDelta(e)
-    if (!delta) return
+    if (!delta || walking || dropTarget) return
     if (locked) {
       turn(p.yaw, p.pitch, Math.exp(delta))
       return
@@ -367,6 +393,9 @@ $('#open-atlas').onclick = () => {
   releaseControls()
   cruise(false)
   closeMenus()
+  showAtlas(walking ? p : aimPoint())
+}
+function aimPoint() {
   const point = travel?.to || p
   const atStop = Math.hypot(point.x - selected.view.x, point.z - selected.view.z) < 1
   let range = Math.min(1500, point.y / Math.max(0.01, Math.tan(point.pitch)))
@@ -381,13 +410,73 @@ $('#open-atlas').onclick = () => {
       Math.max(0, point.y - view.ground(x, z)) / Math.max(0.01, Math.tan(point.pitch)),
     )
   }
-  showAtlas(locked && focus ? focus : atStop ? selected : aim())
+  return locked && focus ? focus : atStop ? selected : aim()
+}
+function walkUI() {
+  document.body.classList.toggle('walking', walking)
+  $('#walk').setAttribute('aria-pressed', String(walking))
+  $('#walk span').textContent = walking ? 'Back' : dropTarget ? 'Cancel' : 'Walk'
+  $('#walk').title = walking ? 'Return to flight (G)' : 'Walk nearby (G)'
+  $('#play').title = walking ? 'Walk or pause (Space)' : 'Start or pause flight (Space)'
+  $('#street-name').hidden = !walking
+  $('#height').title = walking ? 'Walking pace' : 'Altitude'
+  $('#height i').hidden = walking
+  releaseControls()
+  cruise(false)
+}
+function leaveWalk() {
+  walkNotice = null
+  clearTimeout(noticeTimer)
+  if (!flight) return
+  Object.assign(p, flight.camera)
+  locked = flight.locked
+  $('#hint').innerHTML = flight.hint
+  flight = dropTarget = null
+  walking = false
+  view.setWalking(false)
+  walkUI()
+}
+function toggleWalk() {
+  closeMenus()
+  canvas.focus()
+  if (flight) return leaveWalk()
+  if ((!focus && !$('#info').hidden) || routeError) return
+  walkNotice = null
+  const { x, z, streetView } = aimPoint()
+  const camera = { ...(travel?.to || p) }
+  flight = { camera, locked, hint: $('#hint').innerHTML }
+  travel = null
+  dropTarget = { x, z, y: 1, yaw: camera.yaw, pitch: 0.025, streetView }
+  walkUI()
+}
+function tryLanding(pending) {
+  if (walker.drop(dropTarget)) {
+    if (dropTarget.streetView) Object.assign(p, dropTarget.streetView)
+    walking = true
+    locked = false
+    dropTarget = null
+    $('#hint').textContent = 'Drag to look  ·  WASD to walk  ·  Shift to run  ·  G to return'
+    walkUI()
+  } else if (!pending) {
+    leaveWalk()
+    walkNotice = 'No clear sidewalk nearby. Try another block.'
+    noticeTimer = setTimeout(() => {
+      walkNotice = null
+      invalidate()
+    }, 3800)
+  }
+}
+$('#walk').onclick = toggleWalk
+function streetReadout() {
+  $('#street-name').textContent = walker.label() || 'Street level'
+  $('#height span').textContent = boosted ? 'Running' : 'On foot'
 }
 const motionKeys = ['w', 'a', 's', 'd', 'q', 'e', 'arrowleft', 'arrowright', 'arrowup', 'arrowdown']
 addEventListener('keydown', (e) => {
   if (guide.open || $('#atlas').open || e.metaKey || e.ctrlKey || e.altKey) return
   const k = e.key.toLowerCase()
   if (k === 'escape') {
+    if (flight) leaveWalk()
     wheel.stop()
     closeMenus()
     cruise(false)
@@ -402,8 +491,9 @@ addEventListener('keydown', (e) => {
     return
   if (k === 'shift' || e.shiftKey) setBoost(true)
   if (motionKeys.includes(k)) {
+    if (dropTarget || (walking && (k === 'q' || k === 'e'))) return
     wheel.stop()
-    unlock()
+    if (!walking) unlock()
     travel = null
     if (!keys.has(k)) {
       keys.add(k)
@@ -417,6 +507,8 @@ addEventListener('keydown', (e) => {
   } else if (k === ' ') {
     if (e.target.matches('button:focus-visible') && e.target !== $('#play')) return
     if (!e.repeat) play()
+  } else if (k === 'g') {
+    if (!e.repeat) toggleWalk()
   } else if (k === 'b') $('#open-atlas').click()
   else if (k === 'r') $('#reset').click()
   else if (k === '+' || k === '=') rise(50)
@@ -496,6 +588,7 @@ const axis = (a, b) => Number(keys.has(a)) - Number(keys.has(b))
 function advance(dt) {
   p.yaw += axis('arrowright', 'arrowleft') * dt * 1.15
   p.pitch += axis('arrowdown', 'arrowup') * dt * 0.78
+  if (walking) return walker.move(axis('w', 's') + (cruising ? 1 : 0), axis('d', 'a'), dt, boosted)
   const step = dt * flightSpeed()
   p.y += axis('e', 'q') * step * 125
   const amount = step * (55 + p.y * 0.14)
@@ -518,11 +611,20 @@ function frame(t) {
     zoom(wheelX, wheelY, wheel.step(elapsed))
   }
   const moving = cruising || keys.size > 0 || wheel.active
-  const status = view.draw(p, t, travel?.to, mode, moving)
+  const status = view.draw(p, t, dropTarget || travel?.to, mode, moving)
+  if (dropTarget) tryLanding(status.pending)
   failed = status.failed || status.photos.failed
-  message.hidden = !routeError && !status.outside && !failed && (!status.missing || !!travel || moving)
+  message.hidden =
+    !walkNotice &&
+    !dropTarget &&
+    !routeError &&
+    !status.outside &&
+    !failed &&
+    (!status.missing || !!travel || moving)
   message.classList.toggle('warning', !!failed)
   message.textContent =
+    walkNotice ||
+    (dropTarget && 'Finding a sidewalk…') ||
     routeError ||
     (status.outside
       ? 'Outside local map coverage'
@@ -531,14 +633,16 @@ function frame(t) {
         : failed
           ? 'Some map tiles are unavailable. Retrying…'
           : 'Loading New York…')
-  $('#height span').textContent = Math.round(p.y) + ' m'
+  if (walking) streetReadout()
+  else $('#height span').textContent = Math.round(p.y) + ' m'
   $('#north b').style.transform = `rotate(${-p.yaw}rad)`
   drawMap()
-  showLabels()
+  if (!walking) showLabels()
   if (travel || moving) invalidate()
 }
 setInterval(() => {
   if (failed) invalidate()
 }, 5000)
 if (initial && !initial.error) select(initial)
+else if (!initial && selected.walk) toggleWalk()
 invalidate()

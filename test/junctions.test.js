@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { indexSurface } from '../glide/surfaces.js'
+import { indexSurface } from '../src/surfaces.js'
 import { layout, maxProps } from '../src/road-layout.js'
 
 const center = { x: 0, z: 0 }

@@ -163,6 +163,21 @@ export function layout(tiles, p) {
         pole(w >= 4.5 ? signal : 'lamp', at - side * 1.05)
         pole('bin', at - side * 5.5, 0.9)
         pole('hydrant', at - side * 9.5)
+        // Keep the walking lane clear; cluster occasional vendors and
+        // newspaper boxes in the furniture strip of wider sidewalks.
+        if (w >= 5 && span >= 36) {
+          const k = mix(seed ^ Math.round(at * 16) ^ (side + 1))
+          if (k % 3 !== 0) {
+            const cart = w >= 6 && k % 2 === 0
+            prop(
+              cart ? 'cart' : 'boxes',
+              at - side * 13.2,
+              l + side * (cart ? 1.08 : 0.7),
+              pavement,
+              angle - (side * Math.PI) / 2,
+            )
+          }
+        }
       }
       for (let s = Math.ceil((a + 7) / 32) * 32 + (side > 0 ? 0 : 13); s < b - 7; s += 32)
         pole('lamp', s)
@@ -178,16 +193,23 @@ export function layout(tiles, p) {
   // Sort to retain the closest details under load. Cull overlapping cars on
   // short bends and duplicate corner poles where several ways meet.
   const items = []
+  const large = (t) => t === 'cart' || t === 'boxes'
+  let carts = 0,
+    boxes = 0
   for (const item of props.sort((a, b) => a.dist - b.dist)) {
+    if ((item.type === 'cart' && carts >= 4) || (item.type === 'boxes' && boxes >= 6)) continue
     const car = typeof item.type === 'number'
     if (
       items.some(
         (o) =>
           (o.x - item.x) ** 2 + (o.z - item.z) ** 2 <
-          (car && typeof o.type === 'number' ? 5.35 : 1.22) ** 2,
+          (car && typeof o.type === 'number' ? 5.35 : large(o.type) || large(item.type) ? 1.85 : 1.22) **
+            2,
       )
     )
       continue
+    if (item.type === 'cart') carts++
+    if (item.type === 'boxes') boxes++
     items.push(item)
     if (items.length === maxProps) break
   }
@@ -197,7 +219,9 @@ export function layout(tiles, p) {
     if (typeof type === 'number') {
       rect(-2.36, 2.2, -1.06, 1.06, y + 0.015, 0x32353e)
       rect(-2, 2, -0.94, 0.94, y + 0.022, 0x20222b)
-    } else rect(-0.24, 0.24, -0.25, 0.25, y + 0.01, 0x857f78)
+    } else if (type === 'cart') rect(-0.8, 0.8, -1.22, 1.22, y + 0.015, 0x726e68)
+    else if (type === 'boxes') rect(-0.39, 0.38, -0.88, 0.88, y + 0.015, 0x77756e)
+    else rect(-0.24, 0.24, -0.25, 0.25, y + 0.01, 0x857f78)
   }
   return { paving: m.pack(), items }
 }

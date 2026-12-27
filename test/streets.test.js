@@ -8,7 +8,7 @@ import { buildTile } from '../src/tiles.js'
 import { addRoad } from '../src/road-network.js'
 import { layout, maxProps, fleet } from '../src/road-layout.js'
 import { streets } from '../src/streets.js'
-import { citySurface } from '../glide/surfaces.js'
+import { citySurface } from '../src/surfaces.js'
 import { spawn, starts, step } from '../glide/flight.js'
 
 const batches = buildTile(gunzipSync(readFileSync('public/harbor/14-4824-6157.gz')), 4824, 6157)

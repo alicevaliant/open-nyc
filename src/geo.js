@@ -53,7 +53,15 @@ export const places = [
   place('Williamsburg', 'Brooklyn', -73.9624, 40.7174, 127, 260, 1140, 60),
   place('Prospect Park', 'Brooklyn', -73.969, 40.66, 14, 360, 1210),
   place('Fort Greene Park', 'Brooklyn', -73.9746, 40.6914, 28, 158, 375),
-  place('Fifth Avenue & 34th Street', 'Manhattan', -73.9845462, 40.7484516, 26, 15, 33, 4),
+  {
+    ...place('Fifth Avenue & 34th Street', 'Manhattan', -73.9845462, 40.7484516, 26, 15, 33, 4),
+    walk: 'fifth',
+  },
+  {
+    ...place('Hudson Avenue · Vinegar Hill', 'Brooklyn', -73.981038, 40.7034848, 7, 33, 49, 10),
+    walk: 'brooklyn',
+    streetView: { yaw: -102 * rad, pitch: -13 * rad },
+  },
   place('Bryant Park', 'Manhattan', -73.9836, 40.7536, 29, 242, 240),
   place('Flushing Meadows Corona Park', 'Queens', -73.8448, 40.7464, 23, 280, 740),
   place('Van Cortlandt Park', 'The Bronx', -73.8937, 40.8975, 44, 290, 750),

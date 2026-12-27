@@ -17,6 +17,12 @@ Open http://127.0.0.1:5180/. Pick the correct borough and ZIP from the results. 
 
 Landmark search includes local aliases like **FiDi**, **5th & 34th** and **ESB**. Use the arrow keys and Enter to pick a result. The normal viewer sends unmatched address queries to NYC Planning GeoSearch. It requests nearby building and tree records from NYC Open Data, city imagery and survey geometry from ArcGIS, and vector map tiles from OpenFreeMap beyond the bundled area. These services can infer the area being viewed.
 
+## Walk the block
+
+Try [Fifth Avenue at 34th Street](http://127.0.0.1:5180/#walk=fifth) or [Hudson Avenue in Vinegar Hill](http://127.0.0.1:5180/#walk=brooklyn). From flight or an address, choose **Walk** (G) to look for a clear sidewalk within 180 m. Drag or use the arrows to look around. WASD moves, Shift runs, and **Move** or Space walks forward until paused. **Back** or G restores the previous view. The street readout uses nearby named map lines, so it can miss an intersection or name a parallel road.
+
+The city fits whole window bays between footprint corners and uses plausible floor counts from matching city records where available. Reversed edges shared by neighboring footprints get blank walls. Street direction, wall size and building age suggest where to put storefronts, stoops, awnings and fire escapes. These are illustrations, not a survey of materials, businesses or entrances. The separate 2014 survey meshes keep their own wall geometry. Collision uses the underlying map footprint, not every projection, step or pole.
+
 ## Updraft
 
 [Updraft](http://127.0.0.1:5180/glide.html) is a separate entry point. It uses the city renderer, but the map never loads the game. Start on a Midtown roof or on Fifth Avenue. Press Space to jump, hold to glide, release to dive. Steer with A/D or drag, move or brake with W/S and hold Shift for speed. Jump again against a wall to kick away. R restarts. On touchscreens, hold Jump and steer with the arrow buttons or drag. There are no missions or time limits.

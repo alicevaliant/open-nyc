@@ -31,7 +31,7 @@ export function stream(scene, material, onChange, localOnly = false) {
     failures = new Map()
   let wanted = []
   const base = new URL('.', document.baseURI).href
-  worker.onmessage = ({ data: { key, batches, error } }) => {
+  worker.onmessage = ({ data: { key, batches, names, error } }) => {
     pending.delete(key)
     if (error) {
       failures.set(key, performance.now() + 15000)
@@ -55,6 +55,7 @@ export function stream(scene, material, onChange, localOnly = false) {
         objects[0].add(grove(trees, leaf, material.uniforms))
       }
       objects[0].userData.roads = batches[0].roads
+      objects[0].userData.names = names
       tiles.set(key, objects)
       scene.add(...objects)
     }
@@ -140,6 +141,13 @@ export function stream(scene, material, onChange, localOnly = false) {
           if (o.visible) o.userData.cull?.(frustum, camera.position)
         }
       return {
+        pending: pending.size > 0,
+        facades:
+          p.y < 55
+            ? wanted
+                .filter((t) => t.distance < TILE * 0.71 + 130)
+                .flatMap((t) => tiles.get(t.key)?.map((o) => o.geometry) ?? [])
+            : [],
         streets:
           p.y < 125
             ? wanted

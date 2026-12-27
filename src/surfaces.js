@@ -1,4 +1,4 @@
-// Only the tile under the player (or chase camera) needs collision data.
+// Build collision data only for tiles sampled by a walker or glider.
 // Index the rendered triangles, not a second approximate city. Cache by mesh
 // lifetime and rebuild if a terrain adjustment moved the positions.
 const cell = 32
@@ -19,9 +19,9 @@ const carHalfLength = 2.38,
   carHalfWidth = 1.07
 // The orientation is a unit vector; pad past the corner for roundoff.
 const carReach = Math.hypot(carHalfLength, carHalfWidth) + 1e-6
-function indexCars(cars) {
+function indexCars(cars, furniture = []) {
   const buckets = new Map()
-  for (const car of cars)
+  for (const car of [...cars, ...furniture])
     insert(buckets, car.x - carReach, car.x + carReach, car.z - carReach, car.z + carReach, car)
   return buckets
 }
@@ -79,8 +79,11 @@ export function citySurface(view) {
   function sample({ geometry }, x, z, h) {
     const pos = geometry.attributes.position
     let record = cache.get(geometry)
-    if (record?.version !== pos.version) {
-      record = { version: pos.version, query: indexSurface(pos.array, geometry.index.array) }
+    // Survey roofs temporarily mask the base model. Keep the footprint solid
+    // even if a replacement loads or is cleared in the middle of a walk.
+    const indices = geometry.userData?.original ?? geometry.index.array
+    if (record?.version !== pos.version || record.indices !== indices) {
+      record = { version: pos.version, indices, query: indexSurface(pos.array, indices) }
       cache.set(geometry, record)
     }
     return record.query(x, z, h)
@@ -97,7 +100,7 @@ export function citySurface(view) {
       // streets publishes a new array when it refreshes the instances.
       if (cars !== carSnapshot) {
         carSnapshot = cars
-        carBuckets = indexCars(cars)
+        carBuckets = indexCars(cars, view.street.furniture)
       }
       const nearby = carBuckets.get(key(Math.floor(x / cell), Math.floor(z / cell)))
       if (nearby)
@@ -105,8 +108,8 @@ export function citySurface(view) {
           const u = x - car.x,
             v = z - car.z
           if (
-            Math.abs(u * car.dx + v * car.dz) < carHalfLength &&
-            Math.abs(v * car.dx - u * car.dz) < carHalfWidth
+            Math.abs(u * car.dx + v * car.dz) < (car.depth ?? carHalfLength) &&
+            Math.abs(v * car.dx - u * car.dz) < (car.width ?? carHalfWidth)
           )
             h = Math.max(h, car.top)
         }

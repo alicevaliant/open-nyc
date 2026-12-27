@@ -3,6 +3,7 @@ import Pbf from 'pbf'
 import { tradeCenter } from './landmarks.js'
 import earcut from 'earcut'
 import { TILE, ORIGIN } from './geo.js'
+import { frontage, wallPlan } from './facades.js'
 import { addRoad } from './road-network.js'
 import { greenery, surface } from './greens.js'
 
@@ -14,7 +15,7 @@ export function* features(layer) {
   for (let i = 0; i < (layer?.length || 0); i++) yield layer.feature(i)
 }
 
-// detail = distance along facade, directional light, surface kind.
+// detail = fitted bays or distance along facade, directional light, surface kind.
 // -2 paving, -1 asphalt, 0 details, 1 masonry, 2 glass, 3 water, 4 streets, 5 roofs, 6 terrain, 7 survey, 8 park.
 export class Batch {
   buildings = []
@@ -94,7 +95,10 @@ function register(m, first, xy, tris, bin) {
 }
 
 export function buildTile(data, tx, ty, match = () => null) {
-  const layers = decode(data)
+  return buildLayers(decode(data), tx, ty, match)
+}
+
+export function buildLayers(layers, tx, ty, match) {
   const main = new Batch(),
     near = new Batch(),
     mid = new Batch()
@@ -107,6 +111,9 @@ export function buildTile(data, tx, ty, match = () => null) {
   const x0 = (tx - ORIGIN[0]) * TILE,
     z0 = (ty - ORIGIN[1]) * TILE
   const roads = []
+  let roadWidth
+  const edges = new Map()
+  const blind = (code) => 1 + (4096 + (Math.round(code * 65536) % 4096)) / 65536
   const plants = greenery(x0, z0, seed)
   const square = [
     [x0, z0],
@@ -117,7 +124,13 @@ export function buildTile(data, tx, ty, match = () => null) {
   main.flat(square, -2, 0xe2dbcb, 6)
 
   function polygon(feature, m, y, color, kind = 0, options = {}) {
-    const { cover, base = null, groups = classifyRings(feature.loadGeometry()), bin = 0 } = options
+    const {
+      cover,
+      record,
+      base = null,
+      groups = classifyRings(feature.loadGeometry()),
+      bin = 0,
+    } = options
     const scale = TILE / feature.extent
     for (const rings of groups) {
       const first = m?.indices.length
@@ -153,11 +166,34 @@ export function buildTile(data, tx, ty, match = () => null) {
           const sun = (-dz * 0.86 - dx * 0.51) / len
           const light = 0.74 + 0.25 * Math.max(0, sun) + 0.09 * sun
           const dark = light * (base > 5 ? 0.96 : 0.75)
+          let code = kind,
+            left = 0,
+            right = len
+          if (base < 0 && (kind === 1 || kind === 2)) {
+            const width =
+              ring === rings[0] && len >= 4 ? roadWidth((x + X) / 2, (z + Z) / 2, dx / len, dz / len) : 0
+            const plan = wallPlan(len, y, kind, width, record?.floors, record?.year)
+            left = plan.left
+            right = left + plan.bays
+            code = plan.code
+            // Exact reversed footprint edges are party walls. Leave the
+            // exposed part above a shorter neighbor blind, not glazed.
+            if (len >= 1.9) {
+              const u = a.x * 65536 + a.y,
+                v = b.x * 65536 + b.y
+              const other = edges.get(`${v}:${u}`)
+              if (other) {
+                code = blind(code)
+                for (let j = other.first; j < other.first + 12; j += 3)
+                  other.detail[j] = blind(other.detail[j])
+              } else edges.set(`${u}:${v}`, { detail: m.detail, first: m.detail.length + 2 })
+            }
+          }
           m.quad(
-            m.vertex(x, base, z, color, dark, kind),
-            m.vertex(X, base, Z, color, dark, kind, len),
-            m.vertex(X, y, Z, color, light, kind, len),
-            m.vertex(x, y, z, color, light, kind),
+            m.vertex(x, base, z, color, dark, code, left),
+            m.vertex(X, base, Z, color, dark, code, right),
+            m.vertex(X, y, Z, color, light, code, right),
+            m.vertex(x, y, z, color, light, code, left),
           )
         }
       }
@@ -246,6 +282,7 @@ export function buildTile(data, tx, ty, match = () => null) {
         )
       }
   }
+  roadWidth = frontage(roads)
   for (const f of features(layers.building)) {
     const { hide_3d, render_height, render_min_height, colour } = f.properties
     const y = render_height || 8,
@@ -282,6 +319,7 @@ export function buildTile(data, tx, ty, match = () => null) {
       polygon(f, h < 16 ? near : h < 45 ? mid : main, h, tint, modern ? 2 : 1, {
         base,
         groups: [rings],
+        record,
         bin: record?.bin,
       })
     }

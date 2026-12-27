@@ -67,9 +67,15 @@
       <button data-mode="sunset"><i data-icon="sunset"></i>Sunset</button>
       <button data-mode="night"><i data-icon="night"></i>Night</button>
     </section>
-    <button class="panel" id="open-atlas" title="Inspect a 256 m block (B)">
-      <i data-icon="atlas"></i>Block atlas
-    </button>
+    <div id="explore">
+      <button class="panel" id="walk" title="Walk nearby (G)" aria-pressed="false">
+        <i data-icon="walk"></i><span>Walk</span>
+      </button>
+      <button class="panel" id="open-atlas" title="Inspect a 256 m block (B)">
+        <i data-icon="atlas"></i>Block atlas
+      </button>
+    </div>
+    <div id="street-name" hidden></div>
     <dialog class="panel" id="atlas" aria-labelledby="atlas-heading">
       <form method="dialog">
         <button aria-label="Close atlas"><i data-icon="close"></i></button>
@@ -165,6 +171,8 @@
         orbit. Recenter to return.
       </p>
       <dl>
+        <dt>Walk / back to flight</dt>
+        <dd>G</dd>
         <dt>Look around</dt>
         <dd>Drag or arrow keys</dd>
         <dt>Move forward / back</dt>
@@ -177,7 +185,7 @@
         <dd>E Q · + −</dd>
         <dt>Triple flight speed</dt>
         <dd>Hold Shift</dd>
-        <dt>Fly / pause</dt>
+        <dt>Fly or walk / pause</dt>
         <dd>Space</dd>
         <dt>Block atlas</dt>
         <dd>B</dd>
