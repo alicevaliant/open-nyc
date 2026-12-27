@@ -421,13 +421,6 @@
   }
 }
 @media (max-width: 355px) {
-  .finder-filter select {
-    max-width: none;
-    width: 100%;
-  }
-  .finder-filter div {
-    width: 100%;
-  }
   #query::placeholder {
     color: transparent;
   }
@@ -439,5 +432,23 @@
   }
   #searchbox {
     width: calc(100vw - 258px);
+  }
+}
+@media (max-width: 480px) {
+  .finder-filter div {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .finder-filter select {
+    width: 100%;
+    max-width: none;
+  }
+  .finder-filter button {
+    padding: 0 7px;
+  }
+}
+@media (max-width: 345px) {
+  .finder-filter button {
+    padding: 0 5px;
   }
 }

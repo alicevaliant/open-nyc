@@ -43,7 +43,7 @@ Below 125 m, the map adds detail along OpenStreetMap road centerlines. Crosswalk
 
 Surface parking lots follow the city’s 2022 outlines. Fly low to see painted bays, access aisles, wheel stops and parked cars. Those details are generated, not a record of accessible spaces or live availability. Some lots predate the buildings now standing on them.
 
-Search for **Generation Records** or **Caffe Reggio** and select the result marked **Walk** to face its storefront. The viewer lists selected shops by street. Older photos may not reflect what’s there today.
+Choose **Explore → Shops** for street views. Start at [Caffe Reggio](https://alicevaliant.github.io/open-nyc/#walk=reggio) on MacDougal Street and walk along the block to [Mamoun’s Falafel](https://alicevaliant.github.io/open-nyc/#walk=mamouns). For a view across the street, try [Ben’s Pizzeria](https://alicevaliant.github.io/open-nyc/#walk=bens). Around the corner on Thompson Street, look for the record sleeves under the red lights at [Generation Records](https://alicevaliant.github.io/open-nyc/#walk=generation). These are illustrated exteriors, not a survey of current tenants.
 
 Shop windows have displays based on the kind of business. A bakery might have trays of bread; a grocery might have fruit crates. Like the stoops, ironwork and fire escapes on nearby buildings, these are illustrations unless a specific detail is documented in `blocks/`.
 

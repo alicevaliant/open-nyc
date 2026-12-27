@@ -144,7 +144,7 @@ function elevation(batch, dx, dz) {
       kind,
     )
   }
-  function word(text, x, y, d, h, color, weight = 0.115) {
+  function word(text, x, y, d, h, color, weight = 0.115, kind = 0) {
     const k = h / 6
     const advance = (c) => (c === 'I' ? 3 : c === ' ' ? 4 : 6.4)
     let pen = x - ([...text].reduce((s, c) => s + advance(c), 0) * k) / 2
@@ -161,6 +161,7 @@ function elevation(batch, dx, dz) {
               d,
               weight * h,
               color,
+              kind,
             )
         }
       pen += advance(c) * k
@@ -185,9 +186,9 @@ function elevation(batch, dx, dz) {
     for (let i = 0; i < n; i++) {
       const a = x + (i - (n - 1) / 2) * step
       const bottom = i === door ? 0.15 : 0.27
-      panel(a, bottom, 0.118, step - 0.068, 3 - bottom, [0x283437, 0x253037, 0x2e3538][i % 3])
-      panel(a, 1.65, 0.121, step - 0.075, 1.34, 0x35454b)
-      panel(a, 2.33, 0.123, step - 0.081, 0.65, i % 2 ? 0x49595d : 0x455458)
+      panel(a, bottom, 0.118, step - 0.068, 3 - bottom, [0x283437, 0x253037, 0x2e3538][i % 3], 0, 9.25)
+      panel(a, 1.65, 0.121, step - 0.075, 1.34, 0x35454b, 0, 9.25)
+      panel(a, 2.33, 0.123, step - 0.081, 0.65, i % 2 ? 0x49595d : 0x455458, 0, 9.25)
       const glint = 1.67 + 0.08 * Math.sin(a)
       stroke(a - step * 0.32, glint, a + step * 0.29, glint + 0.119, 0.127, 0.016, 0x647778)
       stroke(a - step * 0.302, glint + 0.045, a - step * 0.099, glint + 0.088, 0.127, 0.012, 0x576869)
@@ -214,10 +215,10 @@ function bakery({ panel, stroke, shop, word }) {
     chrome = 0xbcb9ad,
     paper = [0xeabf9b, cream, 0x88c3be, 0xb07b8c, 0xb7c57b]
   shop(center, 6, 6, 5, '')
-  word('KINGS KOLACHE', center, 3.268, 0.23, 0.28, cream, 0.16)
+  word('KINGS KOLACHE', center, 3.268, 0.23, 0.28, cream, 0.16, 0.25)
   for (let i = 0; i < 4; i++) {
     const x = center - 2.5 + i
-    panel(x, 2.1, 0.139, 0.92, 0.218, 0xdeeee4)
+    panel(x, 2.1, 0.139, 0.92, 0.218, 0xdeeee4, 0, 0.25)
     word(['KOLACHE', 'PASTRIES', 'TACOS', 'COFFEE'][i], x, 2.164, 0.15, 0.097, enamel, 0.16)
     panel(x, 2.68, 0.143, 0.118, 0.3, iron)
     panel(x, 2.64, 0.148, 0.2, 0.065, 0xffcb80, 0, light)
@@ -233,8 +234,8 @@ function bakery({ panel, stroke, shop, word }) {
       panel(x, y, 0.132, 0.85, 0.045, chrome)
       for (let j = 0; j < 5; j++) {
         const a = x + (j - 2) * 0.157
-        panel(a, y + 0.053, 0.138, 0.13, 0.061, 0xc47e3e)
-        panel(a, y + 0.097, 0.141, 0.11, 0.037, 0xe8ac56)
+        panel(a, y + 0.053, 0.138, 0.13, 0.061, 0xc47e3e, 0, 0.25)
+        panel(a, y + 0.097, 0.141, 0.11, 0.037, 0xe8ac56, 0, 0.25)
         panel(a, y + 0.115, 0.145, 0.05, 0.022, j % 2 ? scarlet : cream)
       }
     }
@@ -256,7 +257,7 @@ function bakery({ panel, stroke, shop, word }) {
     panel(x, y + 0.023, 0.143, 0.086, 0.062, [enamel, scarlet, black][i % 3])
   }
   panel(center + 2.56, 1.54, 0.153, 0.52, 0.21, azure)
-  word('OPEN', center + 2.56, 1.593, 0.16, 0.098, cream, 0.15)
+  word('OPEN', center + 2.56, 1.593, 0.16, 0.098, cream, 0.15, light)
   panel(center + 2.56, 1.16, 0.149, 0.29, 0.24, cream)
   for (let i = 0; i < 4; i++) panel(center + 2.56, 1.2 + i * 0.045, 0.153, 0.18, 0.012, enamel)
   // Café furniture set tight to the wall, not in the walking lane.

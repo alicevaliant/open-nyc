@@ -306,3 +306,19 @@ test('quick picks, avenue aliases and the storefront resolve without geocoding',
   }
   assert.equal(fetch.mock.callCount(), 0)
 })
+
+test('a hand-built storefront replaces its old search row, but not a branch on another street', (t) => {
+  const name = "Mamoun's Falafel"
+  const s = widget(t, false, [
+    { name, street: 'MacDougal Street', hash: '#walk=shop:295.47,-1811.18,2.1588' },
+    { name, street: 'Saint Marks Place', hash: '#walk=shop:1301.17,-1654.48,0.4636' },
+  ])
+  s.type(name)
+  assert.deepEqual(s.titles(), [name, name])
+  s.input.key('Enter')
+  const first = s.active()
+  assert.equal(first.children[1].textContent, 'Walk · MacDougal Street')
+  assert.equal(first.nextElementSibling.children[1].textContent, 'Walk · Saint Marks Place')
+  first.onclick()
+  assert.deepEqual(s.visits, [name])
+})

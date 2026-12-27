@@ -1,5 +1,6 @@
 import './style.css'
 import './finder.css'
+import { storefronts } from './storefronts.js'
 import { finder } from './finder.js'
 import { flyby, tours } from './flyby.js'
 import { motionKeys, motion } from './keyboard.js'
@@ -36,8 +37,8 @@ const initial = localRoute(location.hash),
   localOnly = !!initial
 function linkedPlace() {
   if (location.hash.startsWith('#tour=')) return tours.find((t) => t.tour === location.hash.slice(6))
-  if (location.hash === '#walk=shop:7063.94,643.76,2.2296')
-    return places.find((p) => p.walk === 'kolache')
+  const shop = storefronts.find((s) => s.hash === location.hash)
+  if (shop) return shop.stop
   if (!localOnly && location.hash.startsWith('#area=')) return neighborhood(location.hash.slice(6))
   if (!localOnly && location.hash.startsWith('#park=')) return property(location.hash.slice(6))
   // A shop link carries just the fitted wall frame, never contributor text.

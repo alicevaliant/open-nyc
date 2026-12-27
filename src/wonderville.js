@@ -238,16 +238,17 @@ export function wonderville() {
           0.042,
           0.175,
           cream,
+          0.25,
         )
     pen += ch === 'W' ? 0.34 : ch === 'I' ? 0.16 : 0.277
   }
-  stroke(mid - 1.32, 5.093, mid + 1.47, 5.093, 0.04, 0.175, cream)
+  stroke(mid - 1.32, 5.093, mid + 1.47, 5.093, 0.04, 0.175, cream, 0.25)
   // Painted bay, wired glass and video screens seen through it. A new
   // illustration in the two-tone space theme, not a scan of the artwork.
   const start = -11.35
   for (let j = 0; j < 3; j++) {
     const x = start + 2.075 + j * 1.25
-    panel(x, 1.32, 0.101, 1.2, 1.47, j === 2 ? 0x434249 : 0x31323b)
+    panel(x, 1.32, 0.101, 1.2, 1.47, j === 2 ? 0x434249 : 0x31323b, 0, 9.375)
     panel(x, 2.28, 0.102, 1.19, 0.48, 0x48474d)
     if (j === 2) continue
     panel(x, 1.43, 0.104, 0.82, 1.11, ink)

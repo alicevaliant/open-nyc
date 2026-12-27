@@ -1,4 +1,5 @@
 import { places, featured } from './geo.js'
+import { storefronts } from './storefronts.js'
 import { tours } from './flyby.js'
 import { icon } from './icons.js'
 
@@ -28,7 +29,8 @@ export function finder(dialog, camera, visit, guide, localOnly) {
   const distance = (place) => Math.hypot(place.x - camera.x, place.z - camera.z)
   function render() {
     for (const tab of tabs) tab.setAttribute('aria-pressed', String(tab.dataset.list === mode))
-    const source = mode === 'picks' ? featured : sorted
+    const source =
+      mode === 'shops' ? storefronts.map((s) => s.stop) : mode === 'picks' ? featured : sorted
     let rows = source.filter(
       (p) =>
         (!filter.value || p.borough === filter.value) &&
@@ -47,7 +49,8 @@ export function finder(dialog, camera, visit, guide, localOnly) {
         mode === 'near'
           ? (d < 1000 ? Math.round(d) + ' m' : (d / 1000).toFixed(1) + ' km') + ' away'
           : place.borough
-      small.textContent = (place.walk ? 'Walk' : 'Fly') + ' · ' + where
+      const front = storefronts.find((s) => s.stop === place)
+      small.textContent = (front ? front.type : place.walk ? 'Walk' : 'Fly') + ' · ' + where
       label.append(place.name, small)
       button.append(symbol, label)
       button.onclick = () => choose(place)

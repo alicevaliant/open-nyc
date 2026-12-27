@@ -592,3 +592,19 @@ photographs or floor plans are distributed. Architectural and design references:
   https://www.ferry.nyc/press-and-media/images/
   The vessels are illustrations at fixed positions, not live service data.
   Water highlights and reflections are stylized, not a second skyline render.
+
+Greenwich Village storefronts — original illustrated exteriors. Reference
+photographs informed the shapes, colors and lettering. The displays, posters,
+record sleeves, doorways and ironwork are interpretations, not exact copies.
+No reference photographs are distributed.
+- Caffe Reggio, MacDougal Street and the upper façade
+  blocks/100543-macdougal-street.json
+  https://www.brian-coffee-spot.com/2014/10/02/caffe-reggio/
+  https://media.villagepreservation.org/wp-content/uploads/2020/03/15123018/South-Village-Historic-District-NYC-LPC-Designation-Report.pdf#page=129
+- Ben's Pizzeria and Mamoun's Falafel
+  https://commons.wikimedia.org/wiki/File:Ben%27s_Pizzeria,_MacDougal_Street,_New_York_City,_October_2024.jpg
+  https://www.mamouns.com/news-item/where-to-get-hummus-greenwich-village/
+- Generation Records
+  blocks/100537-thompson-street.json
+  https://generationrecords.com/contact
+  https://www.huckmag.com/article/new-york-city-best-independent-record-stores-vinyl-nyc-book-interview

@@ -35,6 +35,13 @@ function lettering(ctx, left, top, base, ink, name, type) {
     for (const y of [8, 56]) ctx.fillRect(left + 18, top + y, 220, 1.5)
   }
 
+  if (type === 2) {
+    ctx.strokeRect(left + 9, top + 9, 238, 46)
+    for (const x of [12, 241]) for (const y of [12, 49]) ctx.fillRect(left + x, top + y, 3, 3)
+  }
+  if (type === 0) {
+    for (const x of [6, 245]) for (const y of [6, 53]) ctx.fillRect(left + x, top + y, 5, 5)
+  }
   const italic = type === 4
   const serif = type === 1 || italic
   const text = serif ? name : name.toUpperCase()
@@ -206,6 +213,46 @@ function displayCase(quad, panel, a, b, kind, seed, second, trim) {
     panel(mid - 0.05, mid + 0.05, -0.09, 0.23, 0.23, 0x878d92)
     tapered(mid, 0.21, 0.52, 0.5, 0.65, 0.255, 0x48242b)
     panel(mid - 0.38, mid + 0.38, 0.18, 0.31, 0.275, 0x824048)
+  } else if (kind === 'art_gallery' || kind === 'cinema' || kind === 'theatre') {
+    // A framed print under a picture light: two colour fields, a diagonal
+    // and a small sun. Vary the composition across adjacent windows.
+    const r = Math.min(0.57, w * 0.4),
+      c = seed % 2 ? 0x265f71 : 0x924046
+    panel(mid - r, mid + r, 0.13, 1.5, 0.201, 0x211f24)
+    panel(mid - r + 0.042, mid + r - 0.042, 0.172, 1.458, 0.212, ivory)
+    panel(mid - r * 0.78, mid + r * 0.78, 0.29, 1.32, 0.223, c)
+    const l = mid - r * 0.78,
+      b = mid + r * 0.78,
+      y = second ? 0.48 : 0.94
+    quad(
+      [
+        [l, 0.29, 0.234],
+        [b, 0.29, 0.234],
+        [b, 1.43 - y, 0.234],
+        [l, y, 0.234],
+      ],
+      trim,
+      1,
+    )
+    const sun = mid + (second ? -0.29 : 0.29) * r
+    tapered(sun, 1, 0.09, 0.11, 0.27, 0.241, 0xff9e49)
+    tapered(sun, 1.09, 0.09, 0.27, 0.11, 0.241, 0xffc659)
+    panel(mid - 0.24, mid + 0.24, 1.56, 1.6, 0.25, ivory, 9)
+    panel(mid + r - 0.14, mid + r, 0.018, 0.081, 0.215, ivory)
+  } else if (kind === 'music' && !second) {
+    // A record sliding out of its jacket.
+    shelf(0.21)
+    const r = Math.min(0.4, 0.3 * w),
+      x = mid + 0.48 * r
+    tapered(x, 0.21, r, r, 2 * r, 0.218, 0x232831)
+    tapered(x, 0.21 + r, r, 2 * r, r, 0.218, 0x1a1c24)
+    panel(x - 0.09, x + 0.09, 0.12 + r, 0.3 + r, 0.229, 0xf6ae4d)
+    panel(mid - 1.48 * r, mid + 0.52 * r, 0.21, 0.21 + 2 * r, 0.24, trim)
+    for (let i = 0; i < 3; i++) {
+      const y = 0.24 + r * i * 0.42
+      tapered(mid - 0.48 * r, y, r * 0.36, r * 1.52, r * 0.62, 0.25, 0x356683)
+    }
+    panel(mid - 1.24 * r, mid + 0.26 * r, 0.21 + 1.6 * r, 0.21 + 1.74 * r, 0.25, ivory)
   } else if (kind === 'laundry') {
     panel(a + 0.045, b - 0.045, -0.15, 0.62, 0.22, 0xe0ddd2)
     for (const x of [mid - w * 0.23, mid + w * 0.23]) {
@@ -277,6 +324,7 @@ export function shopfronts(signs, mesh, material) {
     // The same wall can land in a different atlas slot after a neighboring edit.
     const hash = Math.imul(Math.round(x * 100), 73856093) ^ Math.imul(Math.round(z * 100), 19349663)
     const seed = (hash ^ (hash >>> 16)) >>> 0
+    const start = m.indices.length
     const type = (seed >>> 4) % 5
     // A partial review may rely on the original contrasting color for the
     // unspecified half of a pair. Expand the palette on generated shops only.
@@ -312,9 +360,10 @@ export function shopfronts(signs, mesh, material) {
     function quad(points, color, light, kind = 0, topColor = color) {
       m.quad(...points.map((p, j) => m.vertex(...point(p), j < 2 ? color : topColor, light, kind)))
     }
-    const d = appliances ? 0.95 : 0.34,
+    const generated = !style && !customPaint.has(name)
+    const d = appliances ? 0.95 : generated ? 0.34 + ((seed >>> 23) % 3) * 0.05 : 0.34,
       bottom = 2.55,
-      high = bottom + 0.83
+      high = bottom + (generated ? 0.64 + 0.08 * ((seed >>> 19) % 5) : 0.83)
     // A shop point need not coincide with a procedural door bay. Give each
     // named shop a framed display and entrance directly below its sign.
     function panel(a, b, lo, hi, out, color, kind = 0) {
@@ -380,7 +429,7 @@ export function shopfronts(signs, mesh, material) {
         ],
         glass[seed % 3],
         1,
-        lit ? 9 : 0,
+        lit ? 9.25 : 9.375,
         warm ? 0x796454 : 0x58717e,
       )
       if (isDoor) {
@@ -509,6 +558,40 @@ export function shopfronts(signs, mesh, material) {
           ],
           tone,
           0.7,
+        )
+    }
+    // Reuse the name's atlas slot on both sides of a bracket sign. Separate
+    // faces make the text readable from either direction along the sidewalk.
+    // Reserve ten triangles for the fascia and its four returns.
+    const spare = 150 - (m.indices.length - start) / 3
+    if (generated && awning === 'none' && seed & 16 && spare >= 12) {
+      const a = door === 2 ? half - 0.22 : -half + 0.22,
+        b = a + 0.082
+      const y = bottom - 0.27,
+        h = y + 0.48,
+        back = d + 0.095,
+        tip = 1.69
+      side(a, h, h + 0.052, 0.18, tip + 0.06, 0x292930)
+      side(a, y + 0.11, y + 0.17, 0.18, back, tone)
+      panel(a, b, y, h, tip, tone)
+      panel(a, b, y, h, back, tone)
+      label([a, y, back], [a, y, tip], [a, h, tip], [a, h, back])
+      label([b, y, tip], [b, y, back], [b, h, back], [b, h, tip])
+    } else if (generated && spare >= 8) {
+      // A projecting painted cornice and fine metal pinstripe.
+      const lip = d + 0.07
+      panel(-half, half, high - 0.035, high + 0.068, lip, tone)
+      panel(-half, half, high - 0.027, high - 0.008, lip + 0.006, trim)
+      for (const h of [high - 0.035, high + 0.068])
+        quad(
+          [
+            [-half, h, d],
+            [half, h, d],
+            [half, h, lip],
+            [-half, h, lip],
+          ],
+          tone,
+          h > high ? 1.08 : 0.58,
         )
     }
     label([-half, bottom, d], [half, bottom, d], [half, high, d], [-half, high, d])

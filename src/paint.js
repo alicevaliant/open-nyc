@@ -66,7 +66,7 @@ export function paint(imagery) {
     vertexShader: `
     attribute vec3 detail, tint;
     varying float selected;
-    varying vec3 world, info, color;
+    varying vec3 world, info, color, view;
     varying vec4 facade;
     void main(){
       vec4 local=vec4(position,1.);
@@ -79,7 +79,8 @@ export function paint(imagery) {
       facade=vec4(floor(bits/4096.),mod(bits,2048.)/256.,step(2048.,mod(bits,4096.))*.5,step(0.,position.y));
       // Subtract before rotation/projection. A combined city-scale matrix
       // loses the depth differences between nearby millimetre paint layers.
-      vec3 eye=mat3(viewMatrix)*(world-cameraPosition);
+      view=world-cameraPosition;
+      vec3 eye=mat3(viewMatrix)*view;
       gl_Position=projectionMatrix*vec4(eye,1.);
     }`,
     fragmentShader:
@@ -96,16 +97,16 @@ export function paint(imagery) {
       uniform bool hasTrails;
     #endif
     uniform vec2 streetOrigin;
-    varying vec3 info,color;
+    varying vec3 info,color,view;
     varying vec4 facade;
     ${towerFinish}
     ${tide}
     void main(){
-      vec3 view=world-cameraPosition;
       float d=length(view);
       // Derivatives must execute across the entire fragment quad, before
       // branching on materials or discarding pixels at the park boundary.
-      vec3 dx=dFdx(world),dy=dFdy(world);
+      // Camera-relative coordinates keep close glass normals stable in outer boroughs.
+      vec3 dx=dFdx(view),dy=dFdy(view);
       vec2 facadeWidth=fwidth(vec2(info.x,world.y));
       vec2 parkDx=dFdx(info.xy),parkDy=dFdy(info.xy);
       #ifdef PARK_RELIEF
@@ -150,7 +151,28 @@ export function paint(imagery) {
       bool openWater=info.z>2.5&&info.z<3.5;
       bool parkWater=park&&land.b>land.r;
       if(info.z>2.5 && info.z<8.5 && !parkWater && !openWater)photo=photoAt(world.xz);
-      if(info.z>8.5) col=color*(1.+.25*night);
+      // 9 is a lamp; 9.25 and 9.375 are lit and dark shop glass. Reflect
+      // an illustrated row across the street, without another scene pass.
+      if(info.z>9.125){
+        bool lit=info.z<9.32;
+        col=color*(lit?1.+night*.13:1.-night*.72);
+        if(d<54.){
+          vec3 normal=cross(dx,dy);
+          normal/=max(.0000000001,length(normal));
+          vec3 dir=view/max(d,.001);
+          float facing=abs(dot(dir,normal));
+          vec3 other=world+reflect(dir,normal)*(12./max(.28,facing));
+          vec2 grid=vec2(dot(other.xz,vec2(normal.z,-normal.x)),other.y)/vec2(2.4,3.25);
+          vec2 pane=abs(fract(grid)-.5);
+          float windowMask=1.-smoothstep(.21,.245,max(pane.x,.82*pane.y));
+          vec3 brick=vec3(.64,.44,.34);
+          vec3 reflected=mix(brick,vec3(.24,.44,.57),windowMask);
+          reflected=mix(reflected,vec3(.69,.84,.94),smoothstep(9.,12.,other.y));
+          reflected=palette(reflected,reflected*vec3(1.34,.86,.63),vec3(.13,.19,.29)+vec3(.73,.46,.18)*windowMask*step(.69,hash(floor(grid))));
+          float fresnel=.16+.52*pow(1.-min(1.,facing),3.);
+          col=mix(col,reflected,fresnel*(1.-smoothstep(22.,54.,d)));
+        }
+      }else if(info.z>8.5) col=color*(1.+.25*night);
       else if(openWater) col=water(view/max(d,.001),dx,dy);
       else {
         if(info.z>7.5){
@@ -361,7 +383,7 @@ export function paint(imagery) {
         vec3 shaded=col*light+vec3(.065,.085,.145)*max(0.,1.-light);
         vec3 evening=shaded*vec3(1.10,.80,.63)+vec3(.055,.026,.083);
         vec3 dark=shaded*vec3(.16,.23,.34)+vec3(.014,.022,.05);
-        // Monument floodlights: retain the facets of the carved stone and copper.
+        // Soft floodlighting for sculpted landmarks and painted storefront signs.
         if(abs(info.z-.25)<.01)dark+=shaded*vec3(.63,.59,.47);
         if(info.z>3.5 && info.z<4.5) dark+=vec3(.31,.19,.07);
         #ifdef USE_INSTANCING

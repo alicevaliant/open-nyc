@@ -1,6 +1,7 @@
 import { areas } from './neighborhoods.js'
 import { properties } from './park-directory.js'
 import { geosearch } from './address.js'
+import { storefronts as modeled } from './storefronts.js'
 import { tours } from './flyby.js'
 import { places, featured } from './geo.js'
 
@@ -15,6 +16,8 @@ const aliases = {
   ],
   'Central Park West': ['West flyby', 'CPW', 'Central Park West flyby'],
   'Fifth Avenue': ['East flyby', 'Central Park East', 'Central Park East flyby', 'Museum Mile'],
+  'Generation Records': ['Generation Records Thompson Street', 'Record store'],
+  'Caffe Reggio': ['Caffe Reggio MacDougal Street', 'Coffeehouse'],
   'Kings Kolache': ['321 Starr Street', '321 Starr Street Unit F', 'Kings Kolache Bushwick'],
   'Fort Greene Park': ['Fort Greene'],
   'World Trade Center · Memorial Plaza': ['WTC Plaza', 'World Trade Center campus', '9/11 Plaza'],
@@ -189,8 +192,9 @@ export function search({
   walkShop,
   play,
 }) {
+  const replaced = new Set(modeled.map((s) => s.hash).filter(Boolean))
   const storefronts = shops
-    .filter((shop) => shop.hash !== '#walk=shop:7063.94,643.76,2.2296')
+    .filter((shop) => !replaced.has(shop.hash))
     .map((shop) => ({ ...shop, key: normalize(shop.name) }))
   let timer, controller
   const status = document.createElement('p')
@@ -278,7 +282,10 @@ export function search({
         return
       }
       for (const { item } of key ? matches.slice(0, 48) : matches) {
-        const area = item.park && item.slug !== 'central-park' ? 'Central Park' : item.borough
+        const area =
+          item.park && item.slug !== 'central-park'
+            ? 'Central Park'
+            : (modeled.find((s) => s.stop === item)?.street ?? item.borough)
         row(
           item.name,
           item.id

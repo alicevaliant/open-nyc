@@ -94,3 +94,15 @@ test('a fitted sign blocks overlapping generic awnings but keeps adjacent bays',
   assert.ok(canvas.length)
   assert.ok(canvas.every(([u]) => u > 5))
 })
+
+test('a fitted shop also clears loft awnings, without stripping the whole wall', () => {
+  const loft = { ...wall, style: 'loft', bays: 6, length: 18, height: 15.12 }
+  function canopy(signs) {
+    const m = new Batch()
+    trim(m, { ...loft, signs }, 480)
+    return local(m, loft).filter(([, h, d]) => h < 3 && near(d, 1.18))
+  }
+  assert.ok(canopy([]).some(([u]) => u < 9))
+  const remaining = canopy([[wall.x + 2.7, wall.z + 3.6, 0, 6]])
+  assert.ok(remaining.length && remaining.every(([u]) => u > 9))
+})

@@ -129,6 +129,8 @@ test('fitted glass is recessed behind the jambs, sills and distinct displays by 
     'hairdresser',
     'laundry',
     'clothing_store',
+    'music',
+    'art_gallery',
   ]) {
     const { position, tint } = render([[0, 0, 0, 4, 'Corner', use, { door: 'center', awning: 'none' }]])
     const display = []
@@ -144,7 +146,7 @@ test('fitted glass is recessed behind the jambs, sills and distinct displays by 
     const depths = position.filter((_, i) => i % 3 === 2 && Math.abs(position[i - 1] + 0.15) < 0.001)
     assert.ok(Math.max(...depths) - Math.min(...depths) > 0.17)
   }
-  assert.equal(fixtures.size, 9)
+  assert.equal(fixtures.size, 11)
 })
 
 test('a reviewed barrel fits above the chosen doorway and its guard stays on the window side', () => {
@@ -187,4 +189,18 @@ test('ordinary frontages stay within 160 triangles including labels and reviewed
       assert.ok((index.length + labels.geometry.index.count) / 3 <= 160, kind)
     }
   }
+})
+
+test('both sides of a projecting sign read left to right from the sidewalk, from one atlas entry', () => {
+  const { index, labels, letters } = render([[3, 0, 0, 6, 'Market', 'shop']])
+  const { position, uv } = labels.geometry.attributes
+  assert.equal(letters.length, 1)
+  assert.equal(position.count, 12)
+  assert.ok((index.length + labels.geometry.index.count) / 3 <= 160)
+  // At angle zero the wall faces -Z. On the right (+X) face the text runs towards -Z.
+  assert.ok(position.getX(0) > position.getX(4))
+  assert.ok(position.getZ(0) > position.getZ(1))
+  assert.ok(position.getZ(4) < position.getZ(5))
+  for (const first of [0, 4, 8]) assert.ok(uv.getX(first) < uv.getX(first + 1))
+  for (let i = 0; i < 8; i++) assert.ok(position.getZ(i) < position.getZ(8) && position.getY(i) > 1.5)
 })

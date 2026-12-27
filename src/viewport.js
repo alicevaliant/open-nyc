@@ -6,6 +6,10 @@ import { stream, mesh } from './world.js'
 import { aerial } from './aerial.js'
 import { paint } from './paint.js'
 import { low } from './low.js'
+import { genericSign } from './storefronts.js'
+import { macdougal } from './macdougal.js'
+import { generationFront } from './generation-front.js'
+import { reggioFront } from './reggio-front.js'
 import { kolache } from './kolache.js'
 import { starr } from './starr.js'
 import { carnegie } from './carnegie.js'
@@ -95,7 +99,9 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     cellIndex,
     (signs) => {
       if (!signs.length) return
-      const body = shopfronts(signs, mesh, material)
+      const generic = signs.filter(genericSign)
+      if (!generic.length) return
+      const body = shopfronts(generic, mesh, material)
       shops.add(body)
       return () => {
         shops.remove(body)
@@ -150,7 +156,18 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     { area: { x: 4190, z: -7148 }, models: { yorkville } },
     { area: { x: 4536, z: -10687 }, models: { apollo } },
     { area: { x: 3245, z: -10190 }, models: { toms } },
-    { area: districts.village, models: { washington, squareGrounds, squareSeats, dogRuns } },
+    {
+      area: districts.village,
+      models: {
+        reggioFront,
+        generationFront,
+        macdougal,
+        washington,
+        squareGrounds,
+        squareSeats,
+        dogRuns,
+      },
+    },
     { area: districts.broadway, models: { broadwayEl, wonderville, jTrain } },
   ]
   function updateDistricts(p, target) {

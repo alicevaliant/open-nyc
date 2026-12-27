@@ -114,7 +114,7 @@ function areaway({ front, top, quad, box, shade, light }, a, b, height, spikes, 
 
 // Reserve the entire run before drawing. A landing has a rear walk and
 // two end pads, leaving a real stair opening between the pads.
-function fireEscape({ at, top, quad, front, light }, a, b, floors) {
+export function fireEscape({ at, top, quad, front, light }, a, b, floors) {
   const left = a + 0.76,
     right = b - 0.76
   function diagonal(u, v, l, h, width, d) {
@@ -537,6 +537,7 @@ export function trim(m, wall, budget) {
         last = Math.round(((i + 1) * bays) / count)
       const a = first * bay + 0.19,
         b = last * bay - 0.19
+      if (covered(a, b)) continue
       const cloth = colors[(seed + i) % colors.length]
       quad(
         [
