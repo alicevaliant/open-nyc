@@ -5,6 +5,14 @@ import { tours } from './flyby.js'
 import { places, featured } from './geo.js'
 
 const aliases = {
+  'East River': ['East River flyby', 'Three bridges', 'Bridge flyby', 'East River bridges'],
+  'New York Harbor': [
+    'Harbor flyby',
+    'New York Harbour',
+    'Liberty flyby',
+    'Staten Island Ferry',
+    'NY Harbor',
+  ],
   'Central Park West': ['West flyby', 'CPW', 'Central Park West flyby'],
   'Fifth Avenue': ['East flyby', 'Central Park East', 'Central Park East flyby', 'Museum Mile'],
   'Kings Kolache': ['321 Starr Street', '321 Starr Street Unit F', 'Kings Kolache Bushwick'],
@@ -241,7 +249,7 @@ export function search({
     }
     const key = normalize(q)
     if (!q) {
-      for (const tour of tours) row(tour.name, 'Flyby · Central Park', () => visit(tour))
+      for (const tour of tours) row(tour.name, 'Flyby · ' + tour.borough, () => visit(tour))
       for (const stop of featured.slice(0, 6)) {
         row(stop.name, 'Walk · ' + stop.borough, () => visit(stop))
       }

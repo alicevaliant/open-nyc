@@ -12,6 +12,8 @@ Search an address in any of the five boroughs and orbit a 3D model of the block.
 
 Open **Explore** (X) for nearby stops or filter walks and flights by borough. Press **/** to search. Try [Kings Kolache](https://alicevaliant.github.io/open-nyc/#walk=kolache) at 321 Starr Street in Bushwick, Brooklyn. The shop windows, signs and neighboring industrial buildings are illustrations, not a current tenant directory.
 
+Try the [East River](https://alicevaliant.github.io/open-nyc/#tour=river) at **Sunset**. Fly over the Williamsburg Bridge, then drop below the decks of the Manhattan and Brooklyn bridges. The [New York Harbor](https://alicevaliant.github.io/open-nyc/#tour=harbor) flight circles past the Statue of Liberty and climbs over the Staten Island Ferry toward Lower Manhattan.
+
 Fly north along [Central Park West](https://alicevaliant.github.io/open-nyc/#tour=west) or south along [Fifth Avenue](https://alicevaliant.github.io/open-nyc/#tour=east). Each flight takes 1 minute 50 seconds. Pick a landmark in the player to pause at a view, or drag the slider. Press **Esc** or drag the scene to take over the camera. With reduced motion enabled, press **Play** to start.
 
 Select a screenshot to open that view. Use the sun menu for **Sunset** or **Night**. The hosted subway view uses a saved sample; run locally for live feeds.

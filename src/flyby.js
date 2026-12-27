@@ -1,3 +1,4 @@
+import { waterfrontCamera } from './waterfront.js'
 import { parkPoint } from './relief.js'
 import { clamp, rad } from './geo.js'
 
@@ -5,39 +6,76 @@ import { clamp, rad } from './geo.js'
 // Travel above the park side, looking obliquely out at the facades. Give
 // the Met roof room, and pull back for the Eldorado's pair of towers.
 const duration = 110
-// Chapters: start distance in metres, label and optional best shot in seconds.
+// Chapters: start time, label and optional best shot, in seconds.
+const parkTime = (metres) => (metres / 4060) * duration
 const routes = {
   west: {
     name: 'Central Park West',
+    pair: 'east',
+    shortcut: 'West side',
     direction: 'Northbound',
     chapters: [
       [0, 'Columbus Circle'],
-      [530, 'Upper West Side', 22],
-      [1300, 'Museum of Natural History', 39],
-      [1890, 'Reservoir', 54],
-      [2270, 'The Eldorado', 65.8],
-      [2700, 'North Meadow', 82],
-      [3390, 'North Woods', 95],
-      [3790, 'Frederick Douglass Circle', 107],
+      [parkTime(530), 'Upper West Side', 22],
+      [parkTime(1300), 'Museum of Natural History', 39],
+      [parkTime(1890), 'Reservoir', 54],
+      [parkTime(2270), 'The Eldorado', 65.8],
+      [parkTime(2700), 'North Meadow', 82],
+      [parkTime(3390), 'North Woods', 95],
+      [parkTime(3790), 'Frederick Douglass Circle', 107],
     ],
   },
   east: {
     name: 'Fifth Avenue',
+    pair: 'west',
+    shortcut: 'East side',
     direction: 'Southbound',
     chapters: [
       [0, 'Duke Ellington Circle'],
-      [290, 'Conservatory Garden', 15],
-      [810, 'Museum Mile', 27],
-      [1370, 'Cooper Hewitt', 40],
-      [1610, 'Guggenheim Museum', 45],
-      [1960, 'The Met', 58],
-      [2450, 'Upper East Side', 76],
-      [3250, 'Central Park Zoo', 94],
-      [3800, 'Grand Army Plaza', 107],
+      [parkTime(290), 'Conservatory Garden', 15],
+      [parkTime(810), 'Museum Mile', 27],
+      [parkTime(1370), 'Cooper Hewitt', 40],
+      [parkTime(1610), 'Guggenheim Museum', 45],
+      [parkTime(1960), 'The Met', 58],
+      [parkTime(2450), 'Upper East Side', 76],
+      [parkTime(3250), 'Central Park Zoo', 94],
+      [parkTime(3800), 'Grand Army Plaza', 107],
+    ],
+  },
+  river: {
+    name: 'East River',
+    pair: 'harbor',
+    shortcut: 'River',
+    direction: 'Southbound',
+    chapters: [
+      [0, 'Williamsburg'],
+      [8, 'Williamsburg Bridge', 12],
+      [23, 'East River bend', 29],
+      [36, 'Manhattan Bridge', 47],
+      [53, 'Brooklyn Bridge', 58],
+      [68, 'South Street Seaport', 74],
+      [80, 'The Battery', 89],
+      [96, 'Lower Manhattan', 107],
+    ],
+  },
+  harbor: {
+    name: 'New York Harbor',
+    pair: 'river',
+    shortcut: 'Harbor',
+    direction: 'Inbound',
+    chapters: [
+      [0, 'Liberty Island'],
+      [10, 'Statue of Liberty', 17],
+      [27, 'Upper Bay', 38],
+      [48, 'Harbor crossing', 60],
+      [67, 'East River mouth', 72],
+      [84, 'Staten Island Ferry', 95],
+      [100, 'One World Trade Center', 110],
     ],
   },
 }
 export function routeCamera(side, fraction) {
+  if (side === 'river' || side === 'harbor') return waterfrontCamera(side, fraction * duration)
   const west = side === 'west'
   const along = 4060 * clamp(fraction, 0, 1)
   const v = west ? 15 + along : 4120 - along
@@ -64,7 +102,14 @@ export function routeCamera(side, fraction) {
 }
 export const tours = Object.entries(routes).map(([side, route]) => {
   const view = routeCamera(side, 0)
-  return { tour: side, name: route.name, borough: 'Manhattan', x: view.x, z: view.z, view }
+  return {
+    tour: side,
+    name: route.name,
+    borough: side === 'west' || side === 'east' ? 'Central Park' : 'Waterfront',
+    x: view.x,
+    z: view.z,
+    view,
+  }
 })
 
 // One clock: the existing frame loop supplies dt and caps long gaps. No
@@ -93,7 +138,7 @@ export function flyby(panel, camera, invalidate, reducedMotion, visit) {
     const progress = elapsed / duration
     Object.assign(camera, routeCamera(side, progress))
     range.value = elapsed
-    const index = routes[side].chapters.findLastIndex(([offset]) => offset <= 4060 * progress)
+    const index = routes[side].chapters.findLastIndex(([offset]) => offset <= elapsed)
     if (chapter.selectedIndex !== index) chapter.selectedIndex = index
     if (elapsed === duration) pause()
   }
@@ -108,7 +153,7 @@ export function flyby(panel, camera, invalidate, reducedMotion, visit) {
   play.onclick = toggle
   panel.querySelector('[data-exit]').onclick = stop
   const flip = panel.querySelector('[data-flip]')
-  flip.onclick = () => visit(tours.find((t) => t.tour !== side))
+  flip.onclick = () => visit(tours.find((t) => t.tour === routes[side].pair))
   chapter.onpointerdown = pause
   chapter.onfocus = pause
   chapter.onchange = () => {
@@ -126,12 +171,10 @@ export function flyby(panel, camera, invalidate, reducedMotion, visit) {
     start(route) {
       side = route
       chapter.replaceChildren(
-        ...routes[side].chapters.map(
-          ([offset, name, shot]) => new Option(name, shot ?? (offset / 4060) * duration),
-        ),
+        ...routes[side].chapters.map(([offset, name, shot]) => new Option(name, shot ?? offset)),
       )
       title.textContent = routes[side].name + ' · ' + routes[side].direction
-      flip.textContent = side === 'west' ? 'East side' : 'West side'
+      flip.textContent = routes[routes[side].pair].shortcut
       panel.hidden = false
       document.body.classList.add('touring')
       seek(0)

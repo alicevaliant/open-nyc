@@ -77,6 +77,7 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
   const imagery = aerial(invalidate, localOnly)
   const { sky, material, uniforms, lights, sun } = paint(imagery)
   const landmarks = mesh(harbor(new Batch()), material)
+  landmarks.geometry.computeBoundingBox()
   const bridges = crossings().map((batch) => {
     const span = mesh(batch, material)
     span.geometry.computeBoundingBox()
@@ -309,6 +310,7 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     const cast = illustrated && !sectionCamera && mode !== 'night' && p.y < 175
     const casters = cast ? map.sunCasters(p.x, p.z) : []
     if (cast) {
+      if (landmarks.geometry.boundingBox.distanceToPoint(position) < 335) casters.push(landmarks)
       for (const bridge of bridges)
         if (bridge.geometry.boundingBox.distanceToPoint(position) < 335) casters.push(bridge)
       for (const district of scenes)

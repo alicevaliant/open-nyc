@@ -4,7 +4,7 @@ import { flyby, routeCamera, tours } from '../src/flyby.js'
 import { terrainEye } from '../src/terrain.js'
 import { places, featured, constrain } from '../src/geo.js'
 
-for (const { tour: side, view } of tours) {
+for (const { tour: side, view } of tours.filter((t) => ['west', 'east'].includes(t.tour))) {
   test(`${side} pass stays on the park side and looks out across its own avenue`, () => {
     const west = side === 'west'
     assert.deepEqual(routeCamera(side, -0.5), view)
@@ -64,15 +64,18 @@ test('reduced motion starts paused, scrubbing stops motion and free flight retai
     delete globalThis.document
     delete globalThis.Option
   })
+  let next
   const player = flyby(
     panel,
     pose,
     () => {},
     { matches: true },
-    () => {},
+    (t) => (next = t.tour),
   )
   for (const { tour, view } of tours) {
     player.start(tour)
+    panel.querySelector('[data-flip]').onclick()
+    assert.equal(next, { east: 'west', west: 'east', river: 'harbor', harbor: 'river' }[tour])
     player.tick(5)
     assert.equal(player.playing, false)
     assert.deepEqual(pose, view)

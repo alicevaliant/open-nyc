@@ -20,7 +20,16 @@ vec3 skyColor(vec3 dir){
    vec2 uv=dir.xz/(dir.y+.024);
    float cloud=noise(uv*.85)*.73+noise(uv*2.9)*.27;
    vec3 cloudTint=mix(vec3(1.,.99,.97),vec3(1.,.76,.64),dusk);
-   col=mix(col,cloudTint,smoothstep(.53,.79,cloud)*smoothstep(0.,.06,dir.y)*.42*(1.-night));
+   float veil=smoothstep(.53,.79,cloud)*smoothstep(0.,.06,dir.y);
+   col=mix(col,cloudTint,veil*.42*(1.-night));
+   // Same west-southwest bearing as the sunset glints on the river.
+   // Only sky pixels see the sun; the bridge cables stay in silhouette.
+   if(dusk>0.){
+     float r=distance(dir,normalize(vec3(-.952,.137,.306)));
+     col+=vec3(.34,.17,.046)*exp(-r*7.5)*dusk;
+     col+=vec3(.32,.27,.14)*exp(-r*35.)*dusk;
+     col=mix(col,vec3(1.,.984,.78),dusk*(1.-smoothstep(.016,.0185,r))*(1.-veil*.29));
+   }
  }
  return col;
 }

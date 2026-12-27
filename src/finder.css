@@ -103,6 +103,12 @@
 .postcards button:hover {
   box-shadow: inset 0 0 0 3px #ff7846;
 }
+.postcards [data-tour='river'] {
+  --image: url('/river.webp');
+}
+.postcards [data-tour='harbor'] {
+  --image: url('/harbor.webp');
+}
 .postcards [data-tour='west'] {
   --image: url('/west.webp');
 }
@@ -378,6 +384,7 @@
   }
   .postcards span {
     font-size: 10px;
+    letter-spacing: 0;
   }
   .finder-guides button {
     font-size: 12px;

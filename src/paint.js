@@ -1,3 +1,4 @@
+import { tide } from './tide.js'
 import * as THREE from 'three'
 import { sunField, sunlight } from './sun.js'
 import { lightField } from './light-field.js'
@@ -98,20 +99,7 @@ export function paint(imagery) {
     varying vec3 info,color;
     varying vec4 facade;
     ${towerFinish}
-    vec3 water(vec3 dir){
-      float slant=clamp(-dir.y,0.,1.);
-      vec3 deep=palette(vec3(.08,.51,.62),vec3(.26,.39,.56),vec3(.025,.095,.16));
-      vec3 pale=palette(vec3(.53,.79,.88),vec3(.93,.68,.57),vec3(.11,.19,.32));
-      vec2 plane=world.xz+vec2(310.,140.);
-      vec2 uv=vec2(dot(plane,vec2(.87,.5)),dot(plane,vec2(-.5,.87)));
-      float swell=noise(uv/vec2(210.,130.));
-      float ripple=noise(uv/vec2(18.,3.)+time*vec2(.04,.35));
-      float wave=noise(uv/vec2(8.,1.6)-time*vec2(.14,.28));
-      float glitter=smoothstep(.76,.95,wave*.62+ripple*.38)*.36;
-      vec3 col=mix(pale,deep,smoothstep(.04,.55,slant)*.78+.12);
-      col+=(swell-.5)*.075+(ripple-.5)*.055+glitter*(1.-night*.85);
-      return col;
-    }
+    ${tide}
     void main(){
       vec3 view=world-cameraPosition;
       float d=length(view);
@@ -161,9 +149,9 @@ export function paint(imagery) {
       }else ${pavement}
       bool openWater=info.z>2.5&&info.z<3.5;
       bool parkWater=park&&land.b>land.r;
-      if(info.z>2.5 && info.z<8.5 && !parkWater && (!openWater || night<1.))photo=photoAt(world.xz);
+      if(info.z>2.5 && info.z<8.5 && !parkWater && !openWater)photo=photoAt(world.xz);
       if(info.z>8.5) col=color*(1.+.25*night);
-      else if(openWater) col=mix(water(view/max(d,.001)),photo.rgb,photo.a*(1.-night)*.94);
+      else if(openWater) col=water(view/max(d,.001),dx,dy);
       else {
         if(info.z>7.5){
           col*=.85+.19*noise(world.xz*.061)+.11*noise(world.xz*.54);
@@ -181,7 +169,7 @@ export function paint(imagery) {
           float grain=noise(world.xz*.071)*.13+noise(world.xz*.54)*.055-.09;
           if(parkWater){
             light=1.;
-            col=mix(land.rgb,water(view/max(d,.001)),.35)+grain*.34;
+            col=mix(land.rgb,water(view/max(d,.001),dx,dy),.35)+grain*.34;
           }else{
             vec3 normal=cross(dx,dy);
             vec3 n=normal/max(length(normal),1.e-10);
@@ -373,6 +361,8 @@ export function paint(imagery) {
         vec3 shaded=col*light+vec3(.065,.085,.145)*max(0.,1.-light);
         vec3 evening=shaded*vec3(1.10,.80,.63)+vec3(.055,.026,.083);
         vec3 dark=shaded*vec3(.16,.23,.34)+vec3(.014,.022,.05);
+        // Monument floodlights: retain the facets of the carved stone and copper.
+        if(abs(info.z-.25)<.01)dark+=shaded*vec3(.63,.59,.47);
         if(info.z>3.5 && info.z<4.5) dark+=vec3(.31,.19,.07);
         #ifdef USE_INSTANCING
           // The lenses and street lamp diffusers keep their own light.
@@ -386,6 +376,10 @@ export function paint(imagery) {
           float pool=(1.-smoothstep(1.4,7.6,h))*(1.-smoothstep(64.,94.,d));
           col+=spill.rgb*(.16+.75*shaded)*pool*(night+.22*dusk);
         }
+      }
+      // The spans and hulls cast into the same local sun map as the quays.
+      if(openWater && sunStrength>0. && d<245. && cutaway<.5){
+        col*=1.-.37*shade(world)*sunStrength*(1.-smoothstep(165.,245.,d));
       }
       col=mix(col,vec3(1.,.39,.08),.19*selected*highlight);
       if(cutaway>.5)col=vec3(.035,.083,.14)+vec3(.21,.32,.41)*dot(col,vec3(.25,.6,.15));

@@ -582,3 +582,13 @@ photographs or floor plans are distributed. Architectural and design references:
   https://www.plaskyretailgroup.com/321-starr-street
   https://static1.squarespace.com/static/5ac3e01b25bf0221b5ed2cfa/t/614385689b59a4556ee598a0/1631815017785/321%2BStarr%2BStreet%2BRooftop%2BRestaurant%2BSetup.pdf
   https://rew-online.com/design-build-lab-makes-move-to-bushwick-flex-space/
+- Statue of Liberty, Richard Morris Hunt's pedestal and Fort Wood
+  https://www.nps.gov/stli/learn/historyculture/statue-statistics.htm
+  https://www.nps.gov/stli/learn/historyculture/richard-morris-hunt.htm
+  https://www.nps.gov/places/000/pedestal.htm
+  https://home.nps.gov/stli/learn/news/stli-infrastructure-improvement.htm
+- Ferry shapes and deck details
+  https://www.nyc.gov/html/dot/html/ferrybus/ferry-facts.shtml
+  https://www.ferry.nyc/press-and-media/images/
+  The vessels are illustrations at fixed positions, not live service data.
+  Water highlights and reflections are stylized, not a second skyline render.

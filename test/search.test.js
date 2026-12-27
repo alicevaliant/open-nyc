@@ -282,9 +282,17 @@ test('planning areas are searchable by code or name without geocoding', (t) => {
 test('quick picks, avenue aliases and the storefront resolve without geocoding', (t) => {
   const s = widget(t)
   s.type('')
-  assert.deepEqual(s.titles().slice(0, 3), ['Central Park West', 'Fifth Avenue', 'Kings Kolache'])
+  assert.deepEqual(s.titles().slice(0, 5), [
+    'Central Park West',
+    'Fifth Avenue',
+    'East River',
+    'New York Harbor',
+    'Kings Kolache',
+  ])
   assert.ok(s.titles().length <= 10)
   for (const [text, place] of [
+    ['Bridge flyby', 'East River'],
+    ['Staten Island Ferry', 'New York Harbor'],
     ['CPW', 'Central Park West'],
     ['Central Park East', 'Fifth Avenue'],
     ['5th Avenue', 'Fifth Avenue'],

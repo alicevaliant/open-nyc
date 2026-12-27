@@ -26,7 +26,7 @@ function road(a) {
   return 29 - ((x - anchor) / ((a < 0 ? 950 : 818) - anchor)) * 27.4
 }
 
-function frame(m) {
+function frame(m, floodlit = false) {
   function vertex([a, y, b], tint, light, kind) {
     return m.vertex(
       638 + (168 * a - 176 * b) / tower,
@@ -34,7 +34,7 @@ function frame(m) {
       920 + (176 * a + 168 * b) / tower,
       tint,
       light,
-      kind,
+      floodlit && !kind && tint !== iron ? 0.25 : kind,
     )
   }
   function quad(p, q, r, s, tint, light = 1, kind = 0) {
@@ -450,7 +450,8 @@ function approaches({ block, quad }) {
 
 export function brooklynBridge(m) {
   const f = frame(m)
-  for (const side of ends) masonry(f, side * tower)
+  const towers = frame(m, true)
+  for (const side of ends) masonry(towers, side * tower)
   deck(f)
   promenade(f)
   cables(f)

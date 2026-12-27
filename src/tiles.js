@@ -4,6 +4,7 @@ import { approaches } from './grade.js'
 import { parking } from './parking.js'
 import { memorial } from './memorial.js'
 import { excavate } from './pool-cuts.js'
+import { fortId, fortWood, pedestalParts } from './fort-wood.js'
 import { tradeCenter } from './landmarks.js'
 import earcut from 'earcut'
 import { TILE, ORIGIN } from './geo.js'
@@ -384,10 +385,14 @@ export function buildLayers(layers, tx, ty, match, walls, uses, { lots, replacem
       main.buildings.push(-783, 106, first, main.indices.length, 1088469)
       continue
     }
-    const pedestal = tx === 4822 && ty === 6161 && y >= 14 && f.bbox()[2] < 670 && f.bbox()[0] > 510
-    if (pedestal) {
-      polygon(f, main, y, 0xdecfb2, 0, { base })
-      continue
+    if (tx === 4822 && ty === 6161 && f.extent === 4096) {
+      if (f.id === fortId) {
+        const rings = f.loadGeometry()
+        polygon(f, null)
+        fortWood(main, rings[0], match(f, rings)?.bin || 0)
+        continue
+      }
+      if (pedestalParts.has(f.id)) continue
     }
     for (const rings of classifyRings(f.loadGeometry())) {
       const origin = rings[0][0]
