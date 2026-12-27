@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { sunField, sunlight } from './sun.js'
 import { lightField } from './light-field.js'
 import { skyColor } from './fog.js'
 import { samplePhoto } from './aerial.js'
@@ -23,9 +24,11 @@ float noise(vec2 p){
 `
 
 export function paint(imagery) {
-  const lights = lightField()
+  const lights = lightField(),
+    sun = sunField()
   const uniforms = {
     ...lights.uniforms,
+    ...sun.uniforms,
     ...imagery.uniforms,
     dusk: { value: 0 },
     night: { value: 0 },
@@ -75,6 +78,7 @@ export function paint(imagery) {
     fragmentShader:
       air +
       samplePhoto +
+      sunlight +
       `
     uniform float time, highlight, story, cutaway;
     varying float selected;
@@ -331,6 +335,11 @@ export function paint(imagery) {
           float gap=smoothstep(.1,.27,abs(fract(el.x)-.5))*(1.-smoothstep(10.,32.,d));
           light*=1.-span*rail*(.39-.12*gap)*(1.-night)*(1.-smoothstep(160.,220.,d));
         }
+        if(sunStrength>0. && cutaway<.5 && d<245. && !parkWater){
+          float shadow=shade(world)*sunStrength*(1.-smoothstep(165.,245.,d));
+          light*=1.-shadow*mix(.36,.43,dusk);
+          col*=mix(vec3(1.),vec3(.87,.94,1.03),shadow);
+        }
         vec3 shaded=col*light+vec3(.065,.085,.145)*max(0.,1.-light);
         vec3 evening=shaded*vec3(1.10,.80,.63)+vec3(.055,.026,.083);
         vec3 dark=shaded*vec3(.16,.23,.34)+vec3(.014,.022,.05);
@@ -353,5 +362,5 @@ export function paint(imagery) {
       gl_FragColor=vec4(col,1.);
     }`,
   })
-  return { sky, material, uniforms, lights }
+  return { sky, material, uniforms, lights, sun }
 }

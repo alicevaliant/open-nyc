@@ -1059,3 +1059,11 @@ dd {
   max-height: min(50dvh, 100dvh - 160px);
   overflow: auto;
 }
+
+#park-label {
+  --shift: 0px;
+  background: #195942;
+  pointer-events: none;
+  max-width: 68vw;
+  text-align: center;
+}

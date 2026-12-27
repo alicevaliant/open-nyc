@@ -52,5 +52,5 @@ test('1186 shares a retail shell; 1190 and 1181 have mixed uses and ground-floor
     assert.ok(shop, `missing shop ${id}`)
   }
   assert.equal(await lotUses(base), uses)
-  assert.equal(get.mock.callCount(), 2)
+  assert.equal(get.mock.callCount(), 3)
 })

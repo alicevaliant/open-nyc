@@ -1,3 +1,4 @@
+import { properties } from './park-directory.js'
 import { geosearch } from './address.js'
 import { places } from './geo.js'
 
@@ -10,7 +11,7 @@ const aliases = {
   'Duffy Square · Red Steps': ['Red Steps', 'Duffy Square'],
   'American Museum of Natural History': ['AMNH', 'Natural History Museum', 'Upper West Side', 'UWS'],
   'Columbia University · Low Library': ['Columbia University', 'Low Memorial Library'],
-  'Apollo Theater': ['Harlem', 'Apollo Theatre', '125th Street'],
+  'Apollo Theater': ['Apollo Theatre', '125th Street'],
   'Guggenheim Museum': ['Guggenheim', 'Solomon R. Guggenheim Museum'],
   'Metropolitan Museum of Art': ['The Met', 'Met Museum', 'Met steps'],
   'Cathedral of St. John the Divine': ['St John the Divine', 'Morningside Heights'],
@@ -86,8 +87,8 @@ function normalize(text) {
 }
 
 // Normalize only the small, bundled catalog ahead of time. Original place records go to visit().
-const catalog = places.map((item) => {
-  const names = [item.name, ...(aliases[item.name] || [])].map(normalize)
+function entry(item) {
+  const names = [item.name, ...(item.id ? [item.id] : aliases[item.name] || [])].map(normalize)
   const fields = names.map((name) => name.split(' '))
   const context = [item.borough, ...(boroughAliases[item.borough] || [])]
   if (item.park && item.slug !== 'central-park') context.push('Central Park')
@@ -97,7 +98,7 @@ const catalog = places.map((item) => {
   )
   const areaWords = areas.join(' ').split(' ')
   return { item, names, fields, qualified, withArea: fields.map((field) => [...field, ...areaWords]) }
-})
+}
 
 const matchesWords = (field, terms, match) =>
   terms.every((term) => field.some((word) => match(word, term)))
@@ -124,20 +125,35 @@ function typoMatch(field, terms) {
   return typo
 }
 
-function landmarks(key) {
+const catalog = places.map(entry)
+const directory = properties.map(entry)
+const authored = new Set(catalog.map(({ item, names }) => item.borough + ':' + names[0]))
+function landmarks(key, localOnly) {
   if (!key) return catalog.map(({ item }) => ({ item, rank: 0 }))
   const terms = key.split(' ')
   const direct = []
   const nearby = []
-  for (const { item, names, fields, qualified, withArea } of catalog) {
-    let rank = Infinity
-    if (names.includes(key) || qualified.includes(key)) rank = 0
-    else if (names.some((name) => name.startsWith(key))) rank = 1
-    else if (fields.some((field) => matchesWords(field, terms, sameWord))) rank = 2
-    else if (fields.some((field) => matchesWords(field, terms, startsWord))) rank = 3
-    else if (withArea.some((field) => matchesWords(field, terms, startsWord))) rank = 4
-    if (rank < Infinity) direct.push({ item, rank })
-  }
+  for (const source of !localOnly && key.length >= 3 ? [catalog, directory] : [catalog])
+    for (const { item, names, fields, qualified, withArea } of source) {
+      let rank = Infinity
+      if (names.includes(key) || qualified.includes(key)) rank = 0
+      else if (names.some((name) => name.startsWith(key))) rank = 1
+      else if (fields.some((field) => matchesWords(field, terms, sameWord))) rank = 2
+      else if (fields.some((field) => matchesWords(field, terms, startsWord))) rank = 3
+      else if (withArea.some((field) => matchesWords(field, terms, startsWord))) rank = 4
+      if (rank < Infinity) {
+        // A modeled park has both an authored view and a property record.
+        // Keep the authored result on a name match and the GIS ID on direct lookup.
+        if (
+          item.id &&
+          authored.has(item.borough + ':' + names[0]) &&
+          !names[1].startsWith(key) &&
+          !key.includes(names[1])
+        )
+          continue
+        direct.push({ item, rank })
+      }
+    }
   if (direct.length) return direct.sort((a, b) => a.rank - b.rank)
   for (const { item, fields, withArea } of catalog) {
     if (fields.some((field) => typoMatch(field, terms))) nearby.push({ item, rank: 5 })
@@ -215,7 +231,7 @@ export function search({
       return
     }
     const key = normalize(q)
-    const matches = q && !key ? [] : landmarks(key)
+    const matches = q && !key ? [] : landmarks(key, localOnly)
     const doors =
       key.length >= 3 && /[a-z]/.test(key) && !localOnly
         ? storefronts.filter((s) => s.key.includes(key))
@@ -236,9 +252,9 @@ export function search({
         choose(() => visit(first.item))
         return
       }
-      for (const { item } of matches) {
+      for (const { item } of key ? matches.slice(0, 48) : matches) {
         const area = item.park && item.slug !== 'central-park' ? 'Central Park' : item.borough
-        row(item.name, area, () => visit(item))
+        row(item.name, item.id ? `${area} · ${item.type} · ${item.id}` : area, () => visit(item))
       }
       for (const s of doors) row(s.name, `Walk · ${s.street}`, () => walkShop(s.hash))
       if (complete) list.firstElementChild.focus()

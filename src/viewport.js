@@ -29,6 +29,14 @@ import { washington } from './washington.js'
 import { broadwayEl } from './broadway-el.js'
 import { jTrain } from './j-train.js'
 import { wonderville } from './wonderville.js'
+import { heisser } from './heisser.js'
+import { grange } from './grange.js'
+import { farm } from './farm.js'
+import { maria } from './maria.js'
+import { grover } from './grover.js'
+import { jackie } from './jackie.js'
+import { marcus } from './marcus.js'
+import { morningside } from './morningside.js'
 import { districts, walkSurface } from './blocks.js'
 import cellIndex from 'virtual:city'
 import { detailWindow } from './detail-cells.js'
@@ -50,7 +58,7 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
   const scene = new THREE.Scene()
   const camera = new THREE.PerspectiveCamera(44, 1, options.near ?? 2, 10000)
   const imagery = aerial(invalidate, localOnly)
-  const { sky, material, uniforms, lights } = paint(imagery)
+  const { sky, material, uniforms, lights, sun } = paint(imagery)
   const landmarks = mesh(harbor(new Batch()), material)
   const bridges = crossings().map((batch) => {
     const span = mesh(batch, material)
@@ -81,6 +89,15 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     invalidate,
   )
   const scenes = [
+    { area: { x: 7255, z: 1695 }, models: { heisser } },
+    { area: { x: 4639, z: -11506 }, models: { grange } },
+    { area: { x: 5886, z: -10950 }, models: { farm } },
+    { area: { x: 6753, z: 1199 }, models: { maria } },
+    { area: { x: 7819, z: 337 }, models: { grover } },
+    { area: { x: 5154, z: -12285 }, models: { jackie } },
+    { area: { x: 5088, z: -10042 }, models: { marcus } },
+    { area: { x: 3788, z: -9999 }, models: { morningside } },
+
     { area: { x: -772, z: 242 }, campus: true, models: { pac, oneWTC, libertyPark, plaza } },
     { area: { x: 1580, z: -4980 }, models: { times } },
     { area: { x: 1718, z: -4431 }, models: { bryant } },
@@ -127,7 +144,7 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     if (underBridge(x, z)) return -0.65
     if (parkHouseContains(x, z)) h = -0.845
     for (const { area, surfaces } of scenes)
-      if (surfaces && Math.abs(x - area.x) < 500 && Math.abs(z - area.z) < 500)
+      if (surfaces && Math.abs(x - area.x) < 630 && Math.abs(z - area.z) < 630)
         for (const sample of surfaces) h = sample(x, z, h)
     return h
   }
@@ -227,6 +244,21 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     }
     if (square) square.visible = nearSquare
     const sectionCamera = options.beforeRender?.(p, status.streets)
+    const cast = !sectionCamera && mode !== 'night' && p.y < 175
+    const casters = cast ? map.sunCasters(p.x, p.z) : []
+    if (cast) {
+      for (const bridge of bridges)
+        if (bridge.geometry.boundingBox.distanceToPoint(position) < 335) casters.push(bridge)
+      for (const district of scenes)
+        if (district.group?.visible)
+          for (const o of district.group.children) if (o !== district.train) casters.push(o)
+      if (nearSquare) casters.push(square)
+      if (park?.group.visible) {
+        casters.push(park.buildings)
+        if (showTrees) casters.push(park.shadows)
+      }
+    }
+    sun.update(p, casters, cast, mode === 'sunset')
     renderer.render(scene, sectionCamera ?? camera)
     return { ...status, photos }
   }

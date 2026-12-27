@@ -1,5 +1,6 @@
 // node scripts/neighborhoods.js [directory of cached Forestry Tree Points JSON]
 // node scripts/neighborhoods.js --manhattan  (offline: Midtown and Downtown frontages only)
+// node scripts/neighborhoods.js --districts  (offline: Bushwick, Ridgewood and Harlem frontages)
 // Shop names: © OpenStreetMap contributors (ODbL), from bundled OpenFreeMap tiles.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
@@ -17,13 +18,19 @@ import {
   villageLocation,
   villageRadius as radius,
 } from '../src/manhattan-region.js'
+import { districtAt, districtCells } from '../src/district-areas.js'
+import { side } from '../src/detail-cells.js'
 import bundled from '../src/local-tiles.json' with { type: 'json' }
 
-if (process.argv[2]?.startsWith('--') && process.argv[2] !== '--manhattan')
-  throw Error('Expected --manhattan or a cached Forestry Tree Points directory')
+const expand = process.argv[2] === '--districts'
+if (process.argv[2]?.startsWith('--') && process.argv[2] !== '--manhattan' && !expand)
+  throw Error('Expected --manhattan, --districts or a cached Forestry Tree Points directory')
 
 const read = (name) => JSON.parse(gunzipSync(readFileSync(`public/records/${name}.gz`)))
-const { cells, rows } = footprintIndex(read('nyc'))
+const nyc = read('nyc')
+const { cells, rows } = footprintIndex(
+  expand ? nyc.concat(read('districts')).sort((a, b) => a[0] - b[0]) : nyc,
+)
 const buildings = new Map(rows.map((r) => [r[0], r]))
 const uses = new Map(read('uses'))
 const exteriors = new Map(read('exteriors').map((row) => [row[0], row]))
@@ -62,8 +69,8 @@ const extra = new Set([
   'veterinary',
 ])
 function fit(key, nearby, tiles, prior = []) {
-  const south = key === 'manhattan'
-  const district = key === 'uptown' || south
+  const strict = key === 'manhattan' || key === 'districts'
+  const district = key === 'uptown' || strict
   const names = []
   const points = new Map(),
     batches = [],
@@ -74,9 +81,9 @@ function fit(key, nearby, tiles, prior = []) {
     const layers = decode(gunzipSync(readFileSync(`public/harbor/14-${tx}-${ty}.gz`)))
     for (const f of features(layers.poi)) {
       const { class: kind, level, layer, indoor } = f.properties
-      const name = south ? f.properties.name?.trim() : f.properties.name
+      const name = strict ? f.properties.name?.trim() : f.properties.name
       // A mall tenant or rooftop bar may map very close to a street wall.
-      if (south && (level || layer || indoor || /\brooftop\b/i.test(name))) continue
+      if (strict && (level || layer || indoor || /\brooftop\b/i.test(name))) continue
       if (
         !name ||
         !/\p{Letter}/u.test(name) ||
@@ -180,12 +187,12 @@ function fit(key, nearby, tiles, prior = []) {
       ]
       best = d
     }
-    if (!slot || (south && !nearby(slot[0], slot[1]))) continue
+    if (!slot || (strict && !nearby(slot[0], slot[1]))) continue
     const occupied = ([a, b, , w, n]) => {
       const distance = Math.hypot(a - slot[0], b - slot[1])
       return (
         distance < (w + slot[3]) / 2 + 0.18 ||
-        (south && distance < 25 && n.toLowerCase() === name.toLowerCase())
+        (strict && distance < 25 && n.toLowerCase() === name.toLowerCase())
       )
     }
     if (!prior.some(occupied) && !signs.some(occupied)) signs.push(slot)
@@ -204,7 +211,7 @@ function fit(key, nearby, tiles, prior = []) {
     // Preserve earlier walks' fallback IDs; for new areas insist that the
     // exact sign has an unambiguous building behind it.
     let owner = inward?.bin
-    if (!owner && !south)
+    if (!owner && !strict)
       owner = walls.find(
         (w) =>
           w.dx * dx + w.dz * dz > 0.999 &&
@@ -290,16 +297,35 @@ function available(x, z) {
   )
 }
 
-function manhattanFrontages() {
-  // Reserve all prior slots (even hidden ones so a review can be reverted).
-  // Never use previous Midtown or Downtown output to generate the next pass.
-  const occupied = ['village', 'ues', 'uws', 'harlem'].flatMap((area) =>
+// Derive z14 coverage from the survey, including cells with just a sliver
+// inside the boundary. A missing source tile should fail the refresh.
+function districtTiles() {
+  const perTile = TILE / side
+  const tiles = new Set()
+  for (const key of Object.values(districtCells).flat()) {
+    const [i, j] = key.split(',').map(Number)
+    const x = ORIGIN[0] + Math.floor(i / perTile)
+    const y = ORIGIN[1] + Math.floor(j / perTile)
+    tiles.add(`${x},${y}`)
+  }
+  return [...tiles].sort()
+}
+
+function frontages() {
+  // Reserve all prior slots, even hidden ones so a review can be reverted.
+  // Never use a survey's own output to generate its next pass.
+  const earlier = ['village', 'ues', 'uws', 'harlem']
+  if (expand) earlier.push('broadway', 'midtown', 'downtown')
+  const occupied = earlier.flatMap((area) =>
     JSON.parse(readFileSync(`city/${area}/frontages.json`)).map((s) => s.sign),
   )
-  const districts = { midtown: [], downtown: [] }
-  for (const tile of bundled) {
+  const key = expand ? 'districts' : 'manhattan'
+  const nearby = expand ? districtAt : available
+  const owner = expand ? districtAt : manhattan
+  const districts = expand ? { bushwick: [], ridgewood: [], harlem: [] } : { midtown: [], downtown: [] }
+  for (const tile of expand ? districtTiles() : bundled) {
     const [x, y] = tile.split(',').map(Number)
-    if (x < 4823 || x > 4826 || y < 6156 || y > 6160) continue
+    if (!expand && (x < 4823 || x > 4826 || y < 6156 || y > 6160)) continue
     const i = x - ORIGIN[0],
       j = y - ORIGIN[1]
     // Allow for the POI's search radius and duplicate-name check at seams.
@@ -307,28 +333,32 @@ function manhattanFrontages() {
       ([a, b]) =>
         a > i * TILE - 40 && a < (i + 1) * TILE + 40 && b > j * TILE - 40 && b < (j + 1) * TILE + 40,
     )
-    const { shops } = fit('manhattan', available, [[i, j]], prior)
+    const { shops } = fit(key, nearby, [[i, j]], prior)
     for (const shop of shops) {
       const { sign, bin, block, street } = shop
+      const area = owner(...sign)
+      const borough = area === 'bushwick' ? 3 : area === 'ridgewood' ? 4 : 1
       if (
         !validBin(bin) ||
-        bin >= 2000000 ||
+        Math.floor(bin / 1000000) !== borough ||
         [1016278, 1035381, 1078981].includes(bin) || // Flatiron, Grand Central, NYSE
-        !/^1\d{5}$/.test(block) ||
+        !/^\d{6}$/.test(block) ||
+        Number(block[0]) !== borough ||
         !street
       )
         continue
-      districts[manhattan(...sign)].push(shop)
+      districts[area].push(shop)
       occupied.push(sign)
     }
   }
   for (const [area, shops] of Object.entries(districts)) {
-    save(area, shops)
-    console.log(area, shops.length, 'frontages')
+    const directory = area === 'harlem' ? 'harlem-north' : area
+    save(directory, shops)
+    console.log(directory, shops.length, 'frontages')
   }
 }
 
-if (process.argv[2] === '--manhattan') manhattanFrontages()
+if (expand || process.argv[2] === '--manhattan') frontages()
 else {
   for (const [key, coordinates] of Object.entries(places)) await walk(key, coordinates)
   const uptownShops = []

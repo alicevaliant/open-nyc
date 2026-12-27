@@ -1,5 +1,5 @@
 import { ORIGIN, TILE, project } from './geo.js'
-import { loadTile } from './data.js'
+import { loadBytes, loadTile } from './data.js'
 import { decode, features } from './tiles.js'
 
 const labels = [
@@ -65,7 +65,20 @@ export function minimap(p, go, invalidate, localOnly = false) {
       p.z + (e.offsetY - canvas.clientHeight / 2) / scale,
     )
   }
-  return () => {
+  let parcels,
+    loading = false
+  return (site) => {
+    if (site && !loading) {
+      loading = true
+      loadBytes(new URL('records/parks.gz', document.baseURI))
+        .then((data) => {
+          parcels = new Map(
+            JSON.parse(new TextDecoder().decode(data)).map(([id, , , rings]) => [id, rings]),
+          )
+          invalidate()
+        })
+        .catch(() => {})
+    }
     const w = canvas.clientWidth,
       h = canvas.clientHeight
     if (canvas.width !== 2 * w || canvas.height !== 2 * h) {
@@ -128,6 +141,28 @@ export function minimap(p, go, invalidate, localOnly = false) {
         ctx.strokeText(l.name, u, v)
         ctx.fillText(l.name, u, v)
       }
+    }
+    if (site) {
+      ctx.beginPath()
+      for (const poly of parcels?.get(site.id) ?? [])
+        for (const ring of poly) {
+          for (let i = 0; i < ring.length; i += 2)
+            ctx[i ? 'lineTo' : 'moveTo']((ring[i] - p.x) * scale, (ring[i + 1] - p.z) * scale)
+          ctx.closePath()
+        }
+      ctx.fillStyle = '#19a36265'
+      ctx.strokeStyle = '#126548'
+      ctx.lineWidth = 1.6
+      ctx.fill('evenodd')
+      ctx.stroke()
+      const x = (site.x - p.x) * scale,
+        y = (site.z - p.z) * scale
+      ctx.beginPath()
+      ctx.arc(x, y, 4, 0, Math.PI * 2)
+      ctx.fillStyle = '#147953'
+      ctx.strokeStyle = 'white'
+      ctx.fill()
+      ctx.stroke()
     }
     ctx.rotate(p.yaw)
     const gradient = ctx.createLinearGradient(0, 0, 0, -58)

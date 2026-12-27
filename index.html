@@ -8,7 +8,7 @@
   </head>
   <body>
     <canvas id="city" aria-label="3D view of New York City" tabindex="0"></canvas>
-    <div id="markers"></div>
+    <div id="markers"><span id="park-label" class="marker" hidden></span></div>
     <header class="panel">
       <button id="home" title="Return to New York Harbor">
         <img src="/skyline.svg" alt="" />Open NYC
@@ -19,7 +19,7 @@
         ><input
           id="query"
           type="search"
-          aria-label="Search NYC addresses and landmarks"
+          aria-label="Search NYC addresses, landmarks and parks"
           aria-controls="destinations"
           placeholder="Search NYC"
           autocomplete="off"

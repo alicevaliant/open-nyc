@@ -16,6 +16,7 @@ import { search } from './search.js'
 import shops from 'virtual:shops'
 import { streetTrees } from './trees.js'
 import { survey, outline } from './block.js'
+import { property } from './park-directory.js'
 import { minimap } from './map.js'
 
 const $ = (selector) => document.querySelector(selector)
@@ -26,6 +27,7 @@ const base = new URL('.', document.baseURI).href
 const initial = localRoute(location.hash),
   localOnly = !!initial
 function linkedPlace() {
+  if (!localOnly && location.hash.startsWith('#park=')) return property(location.hash.slice(6))
   // A shop link carries just the fitted wall frame, never contributor text.
   const match =
     /^#walk=shop:(-?\d{1,5}(?:\.\d{1,2})?),(-?\d{1,5}(?:\.\d{1,2})?),(-?\d(?:\.\d{1,4})?)$/.exec(
@@ -336,7 +338,10 @@ const closeSearch = search({
     releaseControls()
     cruise(false)
   },
-  visit,
+  visit(place) {
+    if (place.id && location.hash !== '#park=' + place.id) location.hash = 'park=' + place.id
+    else visit(place)
+  },
   select,
 })
 function closeMenus() {
@@ -696,6 +701,18 @@ function showLabels() {
   }
   if ($('#markers').hidden) return
   const shown = []
+  const label = $('#park-label')
+  label.hidden = true
+  if (selected.id && !walking && !locked) {
+    const ndc = new Vector3(selected.x, 4, selected.z).project(view.camera)
+    if (Math.abs(ndc.z) < 1 && Math.abs(ndc.x) < 0.72 && Math.abs(ndc.y) < 0.55) {
+      label.textContent = selected.name + ' · ' + selected.id
+      label.style.left = `${50 * (1 + ndc.x)}%`
+      label.style.top = `${50 * (1 - ndc.y)}%`
+      label.hidden = false
+      shown.push({ x: ((1 + ndc.x) * innerWidth) / 2, y: ((1 - ndc.y) * innerHeight) / 2, width: 114 })
+    }
+  }
   for (const { btn, l, pos } of markers) {
     btn.hidden = true
     if (
@@ -784,7 +801,7 @@ function frame(t) {
   if (walking) streetReadout()
   else $('#height span').textContent = Math.round(p.y) + ' m'
   $('#north b').style.transform = `rotate(${-p.yaw}rad)`
-  drawMap()
+  drawMap(selected?.id ? selected : null)
   if (!walking) showLabels()
   if (travel || moving) invalidate()
 }

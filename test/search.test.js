@@ -138,7 +138,11 @@ test('shop search disambiguates streets, keeps local-only mode offline and opens
   s.type('Blue')
   s.input.key('Enter')
   assert.equal(s.visits.length, 0)
-  assert.equal(s.titles().length, 2)
+  assert.deepEqual(
+    s.titles().slice(-2),
+    shops.map((shop) => shop.name),
+  )
+  assert.ok(s.titles().includes('Blue Heron Park'))
   s.type('Blue Café')
   s.input.key('Enter')
   assert.deepEqual(s.visits, [shops[0].hash])
@@ -241,4 +245,24 @@ test('address submit keeps raw spelling and stale geocoder responses cannot repl
   await new Promise(setImmediate)
   assert.deepEqual(s.addresses, ['350 5th Avenue'])
   assert.equal(s.popup.hidden, true)
+})
+
+test('NYC Parks accepts IDs and leaves duplicate names to the visitor', (t) => {
+  const s = widget(t)
+  s.type('b032')
+  s.input.key('Enter')
+  assert.deepEqual(s.visits, ['Fort Greene Park'])
+  s.type('Bushwick Playground')
+  s.input.key('Enter')
+  assert.equal(s.titles().filter((x) => x === 'Bushwick Playground').length, 2)
+  assert.equal(s.visits.length, 1)
+  s.type('b310')
+  s.input.key('Enter')
+  assert.equal(s.visits[1], 'Bushwick Playground')
+  s.type('Harlem')
+  s.input.key('Enter')
+  assert.equal(s.visits[2], 'Harlem')
+  const local = widget(t, true)
+  local.type('B032')
+  assert.deepEqual(local.titles(), [])
 })

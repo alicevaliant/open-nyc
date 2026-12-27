@@ -13,14 +13,22 @@ const empty = () => null
 let cachedBase, pending
 
 async function index(base) {
-  const res = await fetch(new URL('records/nyc.gz', base), { signal: AbortSignal.timeout(10000) })
+  const [rows, extra] = await Promise.all([
+    readRows(base, 'nyc'),
+    readRows(base, 'districts').catch(() => []),
+  ])
+  // buildingRecord uses binary search. Sort before in-place expansion.
+  return footprintIndex(extra.length ? rows.concat(extra).sort((a, b) => a[0] - b[0]) : rows)
+}
+async function readRows(base, name) {
+  const res = await fetch(new URL(`records/${name}.gz`, base), { signal: AbortSignal.timeout(10000) })
   if (!res.ok) throw Error(`City records: ${res.status}`)
   const bytes = new Uint8Array(await res.arrayBuffer())
   const stream = new Blob([bytes]).stream()
   const rows = await new Response(
     bytes[0] === 31 && bytes[1] === 139 ? stream.pipeThrough(new DecompressionStream('gzip')) : stream,
   ).json()
-  return footprintIndex(rows)
+  return rows
 }
 
 // Expand delta-encoded outlines in place, also used by the offline shop fitter.

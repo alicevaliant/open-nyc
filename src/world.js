@@ -56,6 +56,7 @@ export function stream(scene, material, onChange, localOnly = false) {
       failures.delete(key)
       const objects = batches.map((batch) => {
         const object = mesh(batch, material)
+        object.userData.tileLayer = true
         if (batch.ranges) {
           object.userData.shell = shell(object, batch.surfaceEnd)
           districts(object, batch.ranges, batch.surfaceEnd)
@@ -68,6 +69,7 @@ export function stream(scene, material, onChange, localOnly = false) {
       }
       const points = streetCanopy(key, batches[0].crowns)
       if (points?.length) {
+        objects[0].userData.crowns = points
         const trees = []
         for (let i = 0; i < points.length; i += 4)
           trees.push({ x: points[i], y: points[i + 1], z: points[i + 2], height: points[i + 3] })
@@ -149,6 +151,16 @@ export function stream(scene, material, onChange, localOnly = false) {
   }
   return {
     select,
+    sunCasters(x, z) {
+      const nearby = []
+      // Include off-camera tiles to the southwest, even behind the viewer.
+      for (let a = x - 1200; a <= x + 300 + TILE; a += TILE)
+        for (let b = z - 300; b <= z + 730 + TILE; b += TILE) {
+          const tile = this.tileAt(a, b)
+          if (tile) nearby.push(...tile)
+        }
+      return nearby
+    },
     nearbyBuildings() {
       const objects = detail ? [detail] : []
       for (const t of wanted) {

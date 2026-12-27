@@ -86,6 +86,7 @@ test('local atlas distinguishes building inspection from point flight and ignore
   let finishFetch
   const payload = readFileSync(new URL('../public/records/nyc.gz', import.meta.url))
   const fetch = t.mock.method(globalThis, 'fetch', async (url) => {
+    if (String(url) === 'http://127.0.0.1:5180/records/districts.gz') return new Response('[]')
     assert.equal(String(url), 'http://127.0.0.1:5180/records/nyc.gz')
     await new Promise((resolve) => {
       finishFetch = resolve
@@ -116,7 +117,7 @@ test('local atlas distinguishes building inspection from point flight and ignore
   const latest = open(point)
   finishFetch()
   await Promise.all([old, latest])
-  assert.equal(fetch.mock.callCount(), 1)
+  assert.equal(fetch.mock.callCount(), 2)
   assert.equal(paintCount(), 1)
   assert.equal(sheet.tabIndex, 0)
   assert.equal(button.textContent, 'Inspect building in 3D')

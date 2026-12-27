@@ -22,7 +22,7 @@ test('a real Brooklyn footprint gets its own material and style while survey pic
   assert.equal((await buildingRecord(base, bin)).address, '52 HUDSON AVE')
   assert.equal(await buildingRecord(base, 3000000), null)
   assert.equal(await exteriors(base), walls)
-  assert.equal(get.mock.callCount(), 2)
+  assert.equal(get.mock.callCount(), 3)
   const row = walls.get(bin)
   assert.deepEqual(row.slice(1, 4), ['Brick', 'Brownstone', 'Greek Revival'])
   assert.match(exteriorFacts(row).join(' '), /LPC · Brick · Brownstone/)

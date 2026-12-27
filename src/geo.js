@@ -35,10 +35,10 @@ function parkStop(name, lon, lat, bearing, alt, distance, height) {
   return p
 }
 
-function sidewalk(walk, name, x, z, yaw, pitch, deck) {
+function sidewalk(walk, name, x, z, yaw, pitch, deck, borough = 'Manhattan') {
   const { lon, lat } = geographic(x, z)
   return {
-    ...place(name, 'Manhattan', lon, lat, yaw, 58, 78, 12),
+    ...place(name, borough, lon, lat, yaw, 58, 78, 12),
     walk,
     streetView: { yaw: yaw * rad, pitch: pitch * rad, entry: true, deck },
   }
@@ -74,6 +74,29 @@ export const places = [
   place('Chrysler Building', 'Manhattan', -73.97537, 40.75162, -52, 330, 960, 319),
   place('Hudson Yards', 'Manhattan', -74.0018, 40.754, 97, 410, 1350, 387),
   place('Times Square', 'Manhattan', -73.9855, 40.758, 29, 330, 1040, 110),
+  { ...place('Bushwick', 'Brooklyn', -73.9207, 40.695, 32, 210, 295), slug: 'bushwick' },
+  { ...place('Ridgewood', 'Queens', -73.904, 40.7058, 38, 194, 275), slug: 'ridgewood' },
+  { ...place('Harlem', 'Manhattan', -73.945, 40.809, 29, 220, 340), slug: 'harlem' },
+  sidewalk('bushwick', 'Suydam Street · Bushwick', 6799.91, 1261.96, 48, -5, undefined, 'Brooklyn'),
+  sidewalk('fresh-pond', 'Fresh Pond Road · Ridgewood', 8876.55, 527.68, 149, -4, undefined, 'Queens'),
+  sidewalk('west-145', 'West 145th Street · Harlem', 4736.53, -12415.15, 98, -5),
+  sidewalk('maria', 'María Hernández Park', 6761.8, 1189.3, 216.87, 5, undefined, 'Brooklyn'),
+  sidewalk('jackie', 'Jackie Robinson Park · Bandshell', 5229.275, -12376.246, -81, -9, 1.61),
+  sidewalk(
+    'heisser',
+    'Heisser Triangle · War Memorial',
+    7253.22,
+    1702.843,
+    18,
+    -4,
+    undefined,
+    'Brooklyn',
+  ),
+  sidewalk('farm', 'Harlem River Park · Waterfront', 5880, -10866, -22, 7),
+  sidewalk('grange', 'St. Nicholas Park · Hamilton Grange', 4779.408, -11990.115, 188, -8, -0.369),
+  sidewalk('grover', 'Grover Cleveland Playground', 7835.165, 305.048, -56, -8, undefined, 'Queens'),
+  sidewalk('morningside', 'Morningside Park · Waterfall', 3809.203, -10015.932, -70, -4, 0.28),
+  sidewalk('marcus', 'Marcus Garvey Park · Fire Watchtower', 5083.887, -10059.429, 163.55, -15, 20.45),
   place('Williamsburg', 'Brooklyn', -73.9624, 40.7174, 127, 260, 1140, 60),
   place('Prospect Park', 'Brooklyn', -73.969, 40.66, 14, 360, 1210),
   place('Fort Greene Park', 'Brooklyn', -73.9746, 40.6914, 28, 158, 375),

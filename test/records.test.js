@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
 import { VectorTile, classifyRings } from '@mapbox/vector-tile'
 import Pbf from 'pbf'
-import { loadRecords } from '../src/records.js'
+import { loadRecords, buildingRecord, localRecord } from '../src/records.js'
 
 function buildings(x, y) {
   const file = new URL(`../public/harbor/14-${x}-${y}.gz`, import.meta.url)
@@ -13,14 +13,17 @@ function buildings(x, y) {
   return (id) => features.find((f) => f.id === id)
 }
 
-test('one shared extract matches Manhattan and Brooklyn polygons, not just OSM feature IDs', async (t) => {
+test('shared local extracts match Manhattan and Brooklyn polygons, not just OSM feature IDs', async (t) => {
   const base = 'https://example.org/app/'
   const fetch = t.mock.method(globalThis, 'fetch', async (url) => {
-    assert.equal(url.href, `${base}records/nyc.gz`)
-    return new Response(readFileSync(new URL('../public/records/nyc.gz', import.meta.url)))
+    const path = url.href.slice(base.length)
+    assert.ok(url.href.startsWith(base) && ['records/nyc.gz', 'records/districts.gz'].includes(path))
+    return new Response(readFileSync(new URL('../public/' + path, import.meta.url)))
   })
   const [mn, bk] = await Promise.all([loadRecords(base, 4823, 6160), loadRecords(base, 4824, 6161)])
-  assert.equal(fetch.mock.callCount(), 1)
+  assert.equal((await buildingRecord(base, 4083323))?.bin, 4083323)
+  assert.equal((await localRecord(base, -73.90315928114131, 40.70407272757143))?.bin, 4083323)
+  assert.equal(fetch.mock.callCount(), 2)
   const downtown = buildings(4823, 6160)
   const wtc = mn(downtown(2410292472))
   assert.equal(wtc.bin, 1088469)
@@ -53,5 +56,5 @@ test('uncovered and missing data yield a null matcher without blocking tile buil
   assert.equal(fetch.mock.callCount(), 0)
   const missing = await loadRecords(base, 4824, 6161)
   assert.equal(missing({}), null)
-  assert.equal(fetch.mock.callCount(), 1)
+  assert.equal(fetch.mock.callCount(), 2)
 })

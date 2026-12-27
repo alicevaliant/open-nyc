@@ -3,15 +3,17 @@ import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
 import { cellKey, side } from '../src/detail-cells.js'
 import { TILE, geographic } from '../src/geo.js'
+import { districtAt } from '../src/district-areas.js'
 import { manhattan } from '../src/manhattan-region.js'
 import { reviewed } from './frontages.js'
 import { compile } from './city.js'
 
+const areaAt = (x, z) => manhattan(x, z) || districtAt(x, z)
 export function census(buildings, { index, assets }, trees, divisions = 1) {
   if (![1, 2, 4, 8].includes(divisions)) throw new Error('Use 1, 2, 4 or 8 subdivisions per side')
   const rows = new Map()
   function at(x, z) {
-    const region = manhattan(x, z)
+    const region = areaAt(x, z)
     if (!region) return
     const id = cellKey(x * divisions, z * divisions)
     if (!rows.has(id)) {
@@ -22,7 +24,7 @@ export function census(buildings, { index, assets }, trees, divisions = 1) {
       const sub = divisions === 1 ? '' : `/${divisions}:${pos(u)}.${pos(v)}`
       rows.set(id, {
         cell: label + sub,
-        area: manhattan(((u + 0.5) * side) / divisions, ((v + 0.5) * side) / divisions) ?? region,
+        area: areaAt(((u + 0.5) * side) / divisions, ((v + 0.5) * side) / divisions) ?? region,
         lat: +lat.toFixed(6),
         lon: +lon.toFixed(6),
         buildings: 0,
@@ -35,8 +37,7 @@ export function census(buildings, { index, assets }, trees, divisions = 1) {
     return rows.get(id)
   }
   // First footprint vertex owns a BIN; delta decoding is unnecessary there.
-  for (const [, bbl, , , , , , u, v] of buildings) {
-    if (!String(bbl).startsWith('1')) continue
+  for (const [, , , , , , , u, v] of buildings) {
     const row = at((u * TILE) / 4096, (v * TILE) / 4096)
     if (row) row.buildings++
   }
@@ -63,13 +64,15 @@ export function census(buildings, { index, assets }, trees, divisions = 1) {
 }
 if (import.meta.main) {
   const records = (name) => JSON.parse(gunzipSync(readFileSync(`public/records/${name}.gz`)))
-  const village = JSON.parse(readFileSync('src/neighborhoods.json')).village.plants.map(
-    ([x, z, y, h]) => [x, y, z, h],
-  )
+  const village = Object.values(JSON.parse(readFileSync('src/neighborhoods.json')))
+    .flatMap((area) => area.plants)
+    .map(([x, z, y, h]) => [x, y, z, h])
   const rows = census(
-    records('nyc'),
+    records('nyc').concat(records('districts')),
     compile(reviewed()),
-    village.concat(...Object.values(records('southern-trees'))),
+    village.concat(
+      ...['trees', 'southern-trees', 'district-trees'].flatMap((name) => Object.values(records(name))),
+    ),
     Number(process.argv[2] ?? 1),
   )
   console.log(Object.keys(rows[0]).join(','))

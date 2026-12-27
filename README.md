@@ -51,6 +51,18 @@ Fly over the [Brooklyn](https://alicevaliant.github.io/open-nyc/#place=brooklyn-
 
 To inspect coverage, run `node scripts/cells.js > cells.csv`. Add `2`, `4` or `8` before the redirect to subdivide each cell along both axes. The counts describe source data, not verified buildings or current tenants.
 
+## Park walks and the five boroughs
+
+Start on [Suydam Street](https://alicevaliant.github.io/open-nyc/#walk=bushwick) in Bushwick. Cross [María Hernández Park](https://alicevaliant.github.io/open-nyc/#walk=maria) or look through the iron fence at [Heisser Triangle](https://alicevaliant.github.io/open-nyc/#walk=heisser). In Ridgewood, try [Fresh Pond Road](https://alicevaliant.github.io/open-nyc/#walk=fresh-pond) and the rope bridges at [Grover Cleveland Playground](https://alicevaliant.github.io/open-nyc/#walk=grover).
+
+From [West 145th Street](https://alicevaliant.github.io/open-nyc/#walk=west-145) in Harlem, visit the [Jackie Robinson Park bandshell](https://alicevaliant.github.io/open-nyc/#walk=jackie), climb the steps at [Hamilton Grange](https://alicevaliant.github.io/open-nyc/#walk=grange), or follow the [Harlem River promenade](https://alicevaliant.github.io/open-nyc/#walk=farm). For a change in elevation, try the [Marcus Garvey Park watchtower](https://alicevaliant.github.io/open-nyc/#walk=marcus) and [Morningside Park waterfall](https://alicevaliant.github.io/open-nyc/#walk=morningside). These walks model particular parts of the parks. Slopes are compressed and the plantings, finishes and artwork are interpretations.
+
+Search by park name or NYC Parks ID, for example [B032](https://alicevaliant.github.io/open-nyc/#park=B032) for Fort Greene Park. The 2,061 property outlines in the directory are management boundaries, not an inventory of public entrances or grass. A property can include water, buildings or an operations yard. The inset highlights the selected property; the camera aims at its largest piece. Beyond the hand-built walks, detail depends on available map tiles and records. Court equipment follows mapped sports fields. Fountains, baskets and a small sample of benches use city point records where they fit the ground, not a guarantee of access or working equipment.
+
+Near the street, buildings, bridges and trees cast shadows. **Sunset** lengthens them; **Night** switches to local lights. The viewer projects nearby geometry into a 320 m depth map on the CPU. This keeps one city rendering pass. Shadows fade near the map edge and at altitude. Neither the sun angle nor canopy density simulates a specific date.
+
+The Bushwick, Ridgewood and Harlem surveys follow groups of 2020 NYC neighborhood tabulation areas, including overlap with the uptown work. They cover mapped features, not an individual review of every building. To rebuild after the base inventories, run `python3 scripts/district-areas.py`, `python3 scripts/district-records.py`, `node scripts/neighborhoods.js --districts`, `node scripts/district-streets.js` and `node scripts/district-trees.js`. For park records run `python3 scripts/parks-index.py`, `node scripts/park-views.js` and `python3 scripts/amenities.py` in that order. See [source notes](public/NOTICE.txt).
+
 ## Uptown Manhattan
 
 Explore the streets from 59th to 125th. Search for **UWS** or **UES** in the 3D viewer to jump to either side of Central Park.

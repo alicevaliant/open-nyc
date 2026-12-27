@@ -1,3 +1,4 @@
+import { outsideGardens } from './park-sites.js'
 import districts from './neighborhoods.json' with { type: 'json' }
 import { TILE, ORIGIN, rad, project } from './geo.js'
 import { indexSurface } from './surfaces.js'
@@ -21,7 +22,7 @@ export function streetCanopy(key, points) {
         next.push(tree[0], tree[2], tree[1], tree[3])
     points = new Float32Array(next)
   }
-  return points
+  return outsideGardens(points)
 }
 // Ignore overhead structure for walkers, not for aircraft. A box with no
 // horizontal faces at walking height needs its own solid footprint.
@@ -31,15 +32,26 @@ function inside(x, z, angle, w, d) {
     s = Math.sin(angle * rad)
   return Math.abs(x * c + z * s) < w / 2 && Math.abs(z * c - x * s) < d / 2
 }
-export function walkSurface(name, { position, index }) {
+export function walkSurface(name, { position, index, walkIndex = index }) {
   // Retain the entire run up to the raised entrances, but not the vaulted roof.
   const ceiling =
-    { low: 8.45, metsteps: 4.05, amnh: 4.05, times: 5.55, pac: 5.8, libertyPark: 9.65 }[name] ?? 1.65
+    {
+      low: 8.45,
+      metsteps: 4.05,
+      amnh: 4.05,
+      times: 5.55,
+      pac: 5.8,
+      libertyPark: 9.65,
+      morningside: 15.5,
+      jackie: 5.4,
+      grange: 14,
+      marcus: 22.5,
+    }[name] ?? 1.65
   const low = []
-  for (let i = 0; i < index.length; i += 3) {
-    const a = index[i],
-      b = index[i + 1],
-      c = index[i + 2]
+  for (let i = 0; i < walkIndex.length; i += 3) {
+    const a = walkIndex[i],
+      b = walkIndex[i + 1],
+      c = walkIndex[i + 2]
     if (Math.max(position[a * 3 + 1], position[b * 3 + 1], position[c * 3 + 1]) < ceiling)
       low.push(a, b, c)
   }

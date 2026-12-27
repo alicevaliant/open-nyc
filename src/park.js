@@ -77,7 +77,8 @@ export async function buildPark(material, limit) {
       groves.push({ stand, sector, count: peaks.length })
     }
   }
-  group.add(mesh(details.pack(), material), furniture, canopy)
+  const buildings = mesh(details.pack(), material)
+  group.add(buildings, furniture, canopy)
   function update(p) {
     const distance = Math.hypot(p.x - 3231, p.z + 7628)
     group.visible = distance < 5400
@@ -105,5 +106,8 @@ export async function buildPark(material, limit) {
       }
     furniture.visible = distance < 3000 && p.y < 260
   }
-  return { group, ground, update, canopy }
+  const shadows = {
+    userData: { crowns: Float32Array.from(trees.flatMap((t) => [t.x, t.y, t.z, t.height])) },
+  }
+  return { group, ground, update, canopy, shadows, buildings }
 }

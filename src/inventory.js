@@ -81,6 +81,9 @@ export function shellFor(key) {
         : null
     }
   }
+  if (key === '4826,6153')
+    return (id, a, extent) =>
+      id === 2718146290 && extent === 4096 && a.x === 2366 && a.y === 2221 ? false : null
   if (key === '4826,6155')
     return (id, a, extent) =>
       id === 2669159600 && extent === 4096 && a.x === 218 && a.y === 3548 ? spiral : null

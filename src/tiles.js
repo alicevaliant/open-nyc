@@ -124,7 +124,7 @@ export function buildTile(data, tx, ty, match = () => null) {
   return buildLayers(decode(data), tx, ty, match)
 }
 
-export function buildLayers(layers, tx, ty, match, walls, uses, { lots, replacement } = {}) {
+export function buildLayers(layers, tx, ty, match, walls, uses, { lots, replacement, gardens } = {}) {
   const main = new Batch(),
     near = new Batch(),
     mid = new Batch()
@@ -419,6 +419,7 @@ export function buildLayers(layers, tx, ty, match, walls, uses, { lots, replacem
     }
   }
   aprons.finish(near)
+  gardens?.(main, near, mid)
   return [
     { ...main.pack(), crowns: plants.crowns(), bays, roads: new Float32Array(roads) },
     near.pack(),

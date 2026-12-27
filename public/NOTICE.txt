@@ -460,3 +460,32 @@ SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
 CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+Bushwick, Ridgewood and Harlem (2026-12-27): NYC DCP 2020 Neighborhood
+Tabulation Areas, projected to local coordinates for inventory selection.
+https://data.cityofnewyork.us/d/9nt8-h7nd
+Additional records use the same Building Footprints, Address Points, PLUTO,
+Forestry, DEP hydrant and curb datasets cited above. Shop names, walls and
+pitches use © OpenStreetMap contributors via OpenFreeMap / OpenMapTiles.
+
+City of New York, public property and amenity records (2026-12-27):
+https://data.cityofnewyork.us/d/enfh-gkve  NYC Parks Properties
+https://data.cityofnewyork.us/d/qnv7-p7a2  NYC Parks Drinking Fountains
+https://data.cityofnewyork.us/d/8znf-7b2c  DSNY Parks Baskets
+https://data.cityofnewyork.us/d/esmy-s8q5  DOT CityBench
+Boundaries projected and quantized; camera targets, fixture orientation,
+shapes and colors inferred. Reference: https://www.nycstreetdesign.info/furniture/benches
+
+Park walks are original illustrations from map geometry, city orthos and
+public architectural references. © OpenStreetMap contributors, ODbL:
+https://www.openstreetmap.org/copyright
+María Hernández Park (way 154374795; scripts/maria.py), Grover Cleveland
+Playground (way 113757309), Heisser Triangle (way 1067240167), Morningside
+Park pond (way 22129633), St. Nicholas Park (way 108239589) and Harlem
+River promenade (way 226007056). Architectural and landscape references:
+https://www.nps.gov/hagr/index.htm
+https://s-media.nyc.gov/agencies/lpc/lp/2238.pdf
+https://parks.ny.gov/documents/shpo/national-register/MarcusGarveyPark.pdf
+https://www.nycgovparks.org/parks/morningside-park/highlights/19582
+https://harlemriverpark.weebly.com/gallery.html
+https://www.bridgeandtunnelclub.com/bigmap/brooklyn/bushwick/heissertriangle/index.htm

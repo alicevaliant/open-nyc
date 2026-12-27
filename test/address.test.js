@@ -17,12 +17,13 @@ test('deep links use decimal WGS84 latitude then longitude, never pass unrelated
   assert.equal(r.x, project(-73.985656, 40.748441).x)
   assert.equal(localRoute(link).highlight, true)
   assert.equal(localRoute(''), null)
+  assert.equal(localRoute('#lat=40.6811&lon=-73.9051').error, undefined)
   for (const hash of [
     '#lat=40',
     '#lon=12',
     link + '&lat=40.71',
     '#lat=-73.985656&lon=40.748441',
-    '#lat=40.6811&lon=-73.9051',
+    '#lat=40.6811&lon=-73.8751',
   ])
     assert.ok(localRoute(hash).error)
 })
@@ -30,13 +31,14 @@ test('deep links use decimal WGS84 latitude then longitude, never pass unrelated
 test('coordinate lookup uses a local footprint, missing coverage cannot trigger external tile fallback', async (t) => {
   const base = 'http://127.0.0.1:5180/'
   const requests = t.mock.method(globalThis, 'fetch', async (url) => {
-    assert.equal(String(url), base + 'records/nyc.gz')
-    return new Response(readFileSync(new URL('../public/records/nyc.gz', import.meta.url)))
+    const path = url.href.slice(base.length)
+    assert.ok(url.href.startsWith(base) && ['records/nyc.gz', 'records/districts.gz'].includes(path))
+    return new Response(readFileSync(new URL('../public/' + path, import.meta.url)))
   })
   const r = await localRecord(base, -73.985656, 40.748441)
   assert.equal(r.bin, 1015862)
   await assert.rejects(loadTile(base, 14, 4831, 6157, true), /Outside local map/)
-  assert.equal(requests.mock.callCount(), 1)
+  assert.equal(requests.mock.callCount(), 2)
 })
 
 test('GeoSearch is GeoJSON lon/lat, keeps borough and BIN and formats NYC ordinals', () => {
