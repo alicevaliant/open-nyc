@@ -2,6 +2,18 @@
 
 Search an address in any of the five boroughs and orbit a 3D model of the block. Try **350 5th Avenue, Manhattan** for a tower or **462 1st Street, Brooklyn** for a row house. The viewer is inspired by [Open Cambridge](https://github.com/burhanazeem/open-cambridge).
 
+**[Fly over New York City](https://alicevaliant.github.io/open-nyc/)** · [Play Updraft](https://alicevaliant.github.io/open-nyc/glide.html) · [Review storefronts](https://alicevaliant.github.io/open-nyc/contribute.html)
+
+| Lower Manhattan at sunset | Central Park |
+| :---: | :---: |
+| [![The harbor, One World Trade Center and Brooklyn Bridge at sunset](docs/screenshots/lower-manhattan.webp)](https://alicevaliant.github.io/open-nyc/) | [![Looking north across the lake, Bow Bridge and the park canopy](docs/screenshots/central-park.webp)](https://alicevaliant.github.io/open-nyc/#place=central-park) |
+| **Apollo Theater at night** | **Union Square subway cutaway** |
+| [![The illuminated Apollo marquee and taxis on 125th Street](docs/screenshots/apollo.webp)](https://alicevaliant.github.io/open-nyc/#walk=apollo) | [![Three subway lines and their platforms under Union Square](docs/screenshots/union-square.webp)](https://alicevaliant.github.io/open-nyc/#subway=union-square) |
+
+Select a screenshot to open that view. Use the sun menu for **Sunset** or **Night**. The hosted subway view uses a saved sample; run locally for live feeds.
+
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) via OpenFreeMap. Aerial textures adapted from NYC OTI, 2024 (CC BY 4.0). [Sources and licenses](public/NOTICE.txt).
+
 ## Run locally
 
 Use Node.js 22.12+ and a browser with WebGL 2. No map key is needed. The map opens directly in 3D.
@@ -21,7 +33,7 @@ Landmark search includes local aliases like **FiDi**, **5th & 34th** and **ESB**
 
 ## Help model a storefront
 
-Open the [storefront task board](http://127.0.0.1:5180/contribute.html#task=100543-macdougal-street) after starting the dev server. Each task covers one side of a street on a tax block. Click **Walk** to face a shop in 3D. You can check a single door or awning by hand or give the research brief to your own agent. No shared account, model provider or data download is required for the brief.
+Open the [storefront task board](https://alicevaliant.github.io/open-nyc/contribute.html#task=100543-macdougal-street). Each task covers one side of a street on a tax block. Click **Walk** to face a shop in 3D. You can check a single door or awning by hand or give the research brief to your own agent. No shared account, model provider or data download is required for the brief.
 
 ```sh
 npm run blocks -- list           # open tasks
@@ -41,11 +53,11 @@ Shop windows have displays based on the kind of business. A bakery might have tr
 
 ## Uptown Manhattan
 
-From 59th to 125th Street, the [task board](http://127.0.0.1:5180/contribute.html) tracks storefront reviews in three areas. Choose a neighborhood to see its progress, or search for **UWS** or **UES** in the 3D viewer.
+From 59th to 125th Street, the [task board](https://alicevaliant.github.io/open-nyc/contribute.html) tracks storefront reviews in three areas. Choose a neighborhood to see its progress, or search for **UWS** or **UES** in the 3D viewer.
 
-- **Upper West Side:** Visit [the Natural History Museum](http://127.0.0.1:5180/#walk=amnh), search for **City Diner**, or [look down on the Columbus Avenue lots](http://127.0.0.1:5180/#place=parking).
-- **Upper East Side:** Climb [the Met steps](http://127.0.0.1:5180/#walk=met), then compare [the Guggenheim](http://127.0.0.1:5180/#walk=guggenheim) with [Yorkville Bank](http://127.0.0.1:5180/#walk=yorkville).
-- **Harlem & Morningside Heights:** Try [the Apollo](http://127.0.0.1:5180/#walk=apollo) at night. Visit [Tom’s Restaurant](http://127.0.0.1:5180/#walk=toms), [Low Library](http://127.0.0.1:5180/#walk=low) and [St. John the Divine](http://127.0.0.1:5180/#walk=st-john).
+- **Upper West Side:** Visit [the Natural History Museum](https://alicevaliant.github.io/open-nyc/#walk=amnh), search for **City Diner**, or [look down on the Columbus Avenue lots](https://alicevaliant.github.io/open-nyc/#place=parking).
+- **Upper East Side:** Climb [the Met steps](https://alicevaliant.github.io/open-nyc/#walk=met), then compare [the Guggenheim](https://alicevaliant.github.io/open-nyc/#walk=guggenheim) with [Yorkville Bank](https://alicevaliant.github.io/open-nyc/#walk=yorkville).
+- **Harlem & Morningside Heights:** Try [the Apollo](https://alicevaliant.github.io/open-nyc/#walk=apollo) at night. Visit [Tom’s Restaurant](https://alicevaliant.github.io/open-nyc/#walk=toms), [Low Library](https://alicevaliant.github.io/open-nyc/#walk=low) and [St. John the Divine](https://alicevaliant.github.io/open-nyc/#walk=st-john).
 
 The queues divide near West 110th and East 96th. These are working boundaries, not official neighborhood lines.
 
@@ -57,8 +69,8 @@ To refresh the local layers, run `node scripts/neighborhoods.js`, `node scripts/
 
 Drag to look, walk with WASD, or press **Move** and steer. Press **G** to fly back up.
 
-- [Washington Square Park](http://127.0.0.1:5180/#walk=washington-square): round the fountain and walk under the Arch. [Look back from Fifth Avenue](http://127.0.0.1:5180/#walk=arch) to see the sculptures.
-- [Wonderville](http://127.0.0.1:5180/#walk=wonderville): try Night for the window glow and the bulbs under the awning, then follow Broadway northwest to the [Kosciuszko Street stairs](http://127.0.0.1:5180/#walk=kosciuszko). Tap the stairs to enter the subway viewer.
+- [Washington Square Park](https://alicevaliant.github.io/open-nyc/#walk=washington-square): round the fountain and walk under the Arch. [Look back from Fifth Avenue](https://alicevaliant.github.io/open-nyc/#walk=arch) to see the sculptures.
+- [Wonderville](https://alicevaliant.github.io/open-nyc/#walk=wonderville): try Night for the window glow and the bulbs under the awning, then follow Broadway northwest to the [Kosciuszko Street stairs](https://alicevaliant.github.io/open-nyc/#walk=kosciuszko). Tap the stairs to enter the subway viewer.
 
 The original neighborhood walks add detail within about 380 m of their centers. Tap a building to see its tax lot’s use where available. A single lot can include several tenants: Wonderville and the deli next door share a roof. The Broadway storefront draws on 2019–23 photos, not a current survey. Night and Sunset add pools of light around nearby lamps and shop windows.
 
@@ -68,9 +80,9 @@ Around Washington Square, the viewer fits NYC hydrant points to the modeled side
 
 ## Union Square and the subway
 
-[Start on East 14th Street](http://127.0.0.1:5180/#walk=union-square). Tap the subway sign to step onto the Lexington Avenue platform. Drag to look around and use WASD to walk along the platform edge. **Cutaway** or Esc brings you back above it. **Street** finds a nearby sidewalk. For benches, lamps and ironwork, try the [park plaza](http://127.0.0.1:5180/#walk=union-park).
+[Start on East 14th Street](https://alicevaliant.github.io/open-nyc/#walk=union-square). Tap the subway sign to step onto the Lexington Avenue platform. Drag to look around and use WASD to walk along the platform edge. **Cutaway** or Esc brings you back above it. **Street** finds a nearby sidewalk. For benches, lamps and ironwork, try the [park plaza](https://alicevaliant.github.io/open-nyc/#walk=union-park).
 
-[See the three lines together](http://127.0.0.1:5180/#subway=union-square). **Subway** (T) opens or closes the cutaway anywhere. Choose a station, tap a route tag or use **Train** to find a nearby report. At 14 St–Union Square the [Broadway](http://127.0.0.1:5180/#subway=R20) and [Lexington Avenue](http://127.0.0.1:5180/#subway=635) lines each have two island platforms above the [L](http://127.0.0.1:5180/#subway=L03). Other stops use a generic platform. Track curves, depths, transfers, car lengths, track assignments and stair orientation are illustrations, not surveyed geometry or directions for travel.
+[See the three lines together](https://alicevaliant.github.io/open-nyc/#subway=union-square). **Subway** (T) opens or closes the cutaway anywhere. Choose a station, tap a route tag or use **Train** to find a nearby report. At 14 St–Union Square the [Broadway](https://alicevaliant.github.io/open-nyc/#subway=R20) and [Lexington Avenue](https://alicevaliant.github.io/open-nyc/#subway=635) lines each have two island platforms above the [L](https://alicevaliant.github.io/open-nyc/#subway=L03). Other stops use a generic platform. Track curves, depths, transfers, car lengths, track assignments and stair orientation are illustrations, not surveyed geometry or directions for travel.
 
 **Train data:** `npm run dev` and `npm run preview` relay seven MTA GTFS Realtime feeds through the local server. The cutaway requests them about every 25 seconds while visible. No key is needed. A static `dist/` or a local-only coordinate link uses a frozen December 27, 2026 sample instead. Check the time and status on the panel. Positions are estimates, **not GPS**. Stopped trains use the reported station; moving trains use the predicted arrival, representative scheduled travel time and a plausible approach. Reports can jump, lag or disappear. Ambiguous approaches, expired reports and unsupported routes are omitted.
 
@@ -78,7 +90,7 @@ Around Washington Square, the viewer fits NYC hydrant points to the modeled side
 
 ## Walk the block
 
-Try [Fifth Avenue at 34th Street](http://127.0.0.1:5180/#walk=fifth) or compare [Hudson Avenue storefronts](http://127.0.0.1:5180/#walk=brooklyn) with [Pacific Street brownstones](http://127.0.0.1:5180/#walk=brownstones). From flight or an address, choose **Walk** (G) to look for a clear sidewalk within 180 m. Drag or use the arrows to look around. WASD moves, Shift runs, and **Move** or Space walks forward until paused. **Back** or G restores the previous view. The street readout uses nearby named map lines, so it can miss an intersection or name a parallel road.
+Try [Fifth Avenue at 34th Street](https://alicevaliant.github.io/open-nyc/#walk=fifth) or compare [Hudson Avenue storefronts](https://alicevaliant.github.io/open-nyc/#walk=brooklyn) with [Pacific Street brownstones](https://alicevaliant.github.io/open-nyc/#walk=brownstones). From flight or an address, choose **Walk** (G) to look for a clear sidewalk within 180 m. Drag or use the arrows to look around. WASD moves, Shift runs, and **Move** or Space walks forward until paused. **Back** or G restores the previous view. The street readout uses nearby named map lines, so it can miss an intersection or name a parallel road.
 
 Tap a building on foot, or press **I** to inspect the center of the view. The card shows available city records for the building you hit, up to 130 m away. Try 52 Hudson Avenue: the Landmarks Preservation Commission (LPC) lists brick, brownstone and Greek Revival. **Esc** closes the card.
 
@@ -86,15 +98,15 @@ The city fits whole window bays between footprint corners and uses plausible flo
 
 ## Updraft
 
-[Updraft](http://127.0.0.1:5180/glide.html) is a separate entry point. It uses the city renderer, but the map never loads the game. Start on a Midtown roof or on Fifth Avenue. Press Space to jump, hold to glide, release to dive. Steer with A/D or drag, move or brake with W/S and hold Shift for speed. Jump again against a wall to kick away. R restarts. On touchscreens, hold Jump and steer with the arrow buttons or drag. There are no missions or time limits.
+[Updraft](https://alicevaliant.github.io/open-nyc/glide.html) is a separate entry point. It uses the city renderer, but the map never loads the game. Start on a Midtown roof or on Fifth Avenue. Press Space to jump, hold to glide, release to dive. Steer with A/D or drag, move or brake with W/S and hold Shift for speed. Jump again against a wall to kick away. R restarts. On touchscreens, hold Jump and steer with the arrow buttons or drag. There are no missions or time limits.
 
-[Start on Fifth Avenue](http://127.0.0.1:5180/glide.html#street) or select **Fifth Ave · street** in the game. W walks, A/D turn, and Shift runs. In the map, search for **Fifth Avenue & 34th Street**. Both 3D views add nearby street detail below 125 m. The roads follow OpenStreetMap centerlines and one-way tags. Lane markings, crosswalks, sidewalk widths, shop windows and street furniture are illustrative. Cars and signals are static, not live traffic.
+[Start on Fifth Avenue](https://alicevaliant.github.io/open-nyc/glide.html#street) or select **Fifth Ave · street** in the game. W walks, A/D turn, and Shift runs. In the map, search for **Fifth Avenue & 34th Street**. Both 3D views add nearby street detail below 125 m. The roads follow OpenStreetMap centerlines and one-way tags. Lane markings, crosswalks, sidewalk widths, shop windows and street furniture are illustrative. Cars and signals are static, not live traffic.
 
 The game treats the top surface as solid, including water and bridges. You can land on car roofs. Trees and small street fixtures are not obstacles. In both the game and viewer, low clouds fill gaps where no scenery was drawn. Loaded scenery stays clear regardless of distance or whether the tile was bundled or streamed.
 
 ## Explore a block
 
-[Fly to Central Park](http://127.0.0.1:5180/#place=central-park). Choose **Bow Bridge** to get down to the lake, or search **Bethesda Fountain**, **Great Lawn** or **Sheep Meadow**. Open **Block atlas** (B) and uncheck **Show park canopy in 3D** to trace the paths beneath the trees. Green dots in the atlas are estimated canopy peaks. Pick one to see its height.
+[Fly to Central Park](https://alicevaliant.github.io/open-nyc/#place=central-park). Choose **Bow Bridge** to get down to the lake, or search **Bethesda Fountain**, **Great Lawn** or **Sheep Meadow**. Open **Block atlas** (B) and uncheck **Show park canopy in 3D** to trace the paths beneath the trees. Green dots in the atlas are estimated canopy peaks. Pick one to see its height.
 
 The atlas shows a north-up 256 m square around the selected address or landmark, or toward the center of the flight view. The arrows step one square. Try **350 5th Avenue** in Manhattan, then pick a neighboring footprint and choose **Inspect building**. The atlas uses the bundled city index, not a live parcel search. Its simplified exteriors omit courtyards. Gray buildings lack a year; blank space can mean missing coverage.
 
@@ -132,5 +144,7 @@ The 12,459 Central Park crown estimates are local peaks above the ground, not in
 To rebuild, install the Node dependencies and use Python 3.11+ with `numpy`, `scipy`, `pillow`, `requests` and `laspy[lazrs]`. Run `python3 scripts/park.py /tmp/nyc-park-cache` from the repository root. The script caches survey returns and reads the bundled map tiles through `scripts/park-map.js`. Use `python3 scripts/foliage.py` for the leaf texture and `python3 scripts/park-fixtures.py` to refresh mapped furniture from Overpass. The data sources can change on refresh.
 
 ## Checks and build
+
+[GitHub Pages](.github/workflows/pages.yml) publishes `dist/` after checks pass on `main`. To redeploy the current version, run **Deploy to GitHub Pages** from the Actions tab. For a fork, choose **Settings → Pages → Source → GitHub Actions** first.
 
 `npm test` runs offline checks. `npm run build` produces `dist/`. The compressed map subset is from December 20, 2026. Run `python3 scripts/exteriors.py` to refresh LPC and DOB records, then `python3 scripts/records.py` to refresh the local records from NYC Building Footprints, Address Points and PLUTO. The bundled snapshot uses December 2026 footprints, July 2026 address points and PLUTO 26v3. See [source and license notices](public/NOTICE.txt).
