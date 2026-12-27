@@ -119,7 +119,7 @@ https://api.mta.info/  https://www.mta.info/developers/terms-and-conditions
 Independent visualization. Train positions, station interiors, track layouts,
 platforms and elevations are estimates or illustrations. Not for navigation.
 
-Central Park relief, canopy and surface map (central-park.gz and park-guide.png):
+Central Park relief, canopy and surface map (central-park.gz, park-trails.gz and park-guide.png):
 - USGS public LiDAR, NY_NewYorkCity EPT, sampled through depth 7. Ground
   smoothed, water levelled, elevations eased to the city plane at the edge.
   Crown peaks estimated from multiple returns, not a current tree inventory.

@@ -93,6 +93,8 @@ To refresh the local layers, run `node scripts/neighborhoods.js`, `node scripts/
 
 ## Neighborhood walks
 
+Press **V** to switch between **Illustrated** and **Geometry** without moving. On smaller screens, open the sun or moon menu to switch views. Geometry shows the same model in flat light, without the aerial photos, tree canopy layer or storefront signs. It still includes modeled details and estimated heights. Pick a time of day to return to Illustrated.
+
 Drag to look, walk with W/S and turn with A/D, or press **Move** and steer. Press **G** to fly back up.
 
 - [Washington Square Park](https://alicevaliant.github.io/open-nyc/#walk=washington-square): round the fountain and walk under the Arch. [Look back from Fifth Avenue](https://alicevaliant.github.io/open-nyc/#walk=arch) to see the sculptures.
@@ -116,6 +118,8 @@ Around Washington Square, the viewer fits NYC hydrant points to the modeled side
 `python3 scripts/subway.py` refreshes the local network from MTA subway schedules and NY State station and entrance records. It excludes Staten Island Railway. The station selector counts separate line stops at a transfer complex, not unique complexes. `python3 scripts/union-fixtures.py` refreshes park fixtures using Overpass, the subway entrance file, Node and the local map tile. See [data sources and terms](public/NOTICE.txt).
 
 ## Walk the block
+
+In Illustrated, green signs use the name of a nearby street running parallel to the sign. Where the map gives no clear match, the pole has no sign. The signs and their locations are illustrations, not a city sign inventory.
 
 Try [Fifth Avenue at 34th Street](https://alicevaliant.github.io/open-nyc/#walk=fifth) or compare [Hudson Avenue storefronts](https://alicevaliant.github.io/open-nyc/#walk=brooklyn) with [Pacific Street brownstones](https://alicevaliant.github.io/open-nyc/#walk=brownstones). From flight or an address, choose **Walk** (G) to look for a clear sidewalk within 180 m. Drag or use the arrows to look around. W/S moves forward or back, A/D turns, Shift runs, and **Move** or Space walks forward until paused. **Back** or G restores the previous view. The street readout uses nearby named map lines, so it can miss an intersection or name a parallel road.
 
@@ -154,7 +158,7 @@ This route uses only local assets. It disables online address search, aerial ima
 
 ### Central Park data
 
-The park combines the NYC Parks boundary, OpenStreetMap land cover and [USGS laser returns](https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NY_NewYorkCity/ept.json). Heights on a 4 m grid follow smoothed ground returns, with leveled lakes and a transition to the flat streets over as much as 140 m. Short approaches near water can still be steep. These are relative heights, not elevations above sea level. The model shades the aerial texture with a summer palette. It does not depict a single survey date.
+The park combines the NYC Parks boundary, OpenStreetMap land cover and [USGS laser returns](https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NY_NewYorkCity/ept.json). Heights on a 4 m grid follow smoothed ground returns, with leveled lakes and a transition to the flat streets over as much as 140 m. Short approaches near water can still be steep. These are relative heights, not elevations above sea level. In Illustrated, nearby paths follow mapped outlines where available. For lines, the viewer estimates widths by path type, from 2.25 m for a trail to 4.5 m for a pedestrian way. Branches and patches of sunlight are illustrative. The model shades the aerial texture with a summer palette. It does not depict a single survey date.
 
 Beyond Central Park, the viewer uses mapped land cover, paths and playing fields. Vegetation clumps are estimates, separate from the 558,825 fitted street tree points. The citywide street inventory also contains 109,725 hydrants. Fitting, spacing and visibility rules mean that not every point appears in 3D. Try The Battery or Prospect Park.
 

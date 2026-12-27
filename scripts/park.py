@@ -89,11 +89,45 @@ def surfaces():
     kinds = dict(wood=2,grass=3,pitch=3,sand=4,rock=4,playground=4,water=5,
                  path=6,minor=7,service=7,secondary=7,tertiary=7,primary=7,building=8)
     widths = dict(path=3,minor=6,service=4,primary=12,secondary=9,tertiary=8)
-    for k,lines,groups in sorted(shapes,key=lambda s:kinds[s[0]]):
+    for k,lines,groups,_ in sorted(shapes,key=lambda s:kinds[s[0]]):
         for index,g in enumerate(groups):
             if lines: draw.line(pixels(g),kinds[k],width=widths.get(k,2))
             else: draw.polygon(pixels(g),1 if index else kinds[k])
+    trails(shapes, inside)
     return np.where(inside,np.array(img),0)
+
+def trails(shapes, inside):
+    # Separate from the one-metre collision/cover raster. Preserve mapped
+    # plazas and estimate only line widths. Filter a 4x coverage mask once,
+    # offline: the close shader can then resolve a continuous paving edge.
+    import gzip
+    scale = 4
+    widths = dict(footway=2.75, path=2.25, bridleway=4, pedestrian=4.5,
+                  cycleway=3, steps=2.5)
+    img = Image.new('L',(W*scale,L*scale))
+    draw = ImageDraw.Draw(img)
+    def pixels(points):
+        coords = (np.asarray(points)-center)@axes.T+[W/2,L/2]
+        return list(map(tuple,np.floor(coords*scale).astype(int)))
+    for k,lines,groups,subclass in sorted(shapes,key=lambda s:s[1]):
+        if k != 'path': continue
+        if lines:
+            w = round(widths.get(subclass,3)*scale)
+            for g in groups:
+                points = pixels(g)
+                draw.line(points,255,width=w,joint='curve')
+                for x,y in [points[0],points[-1]]:
+                    draw.ellipse((x-w//2,y-w//2,x+w//2,y+w//2),255)
+        else:
+            for i,g in enumerate(groups):
+                draw.polygon(pixels(g),0 if i else 255)
+    mask = np.asarray(img.resize((W,L),Image.Resampling.BOX))
+    coverage = nd.gaussian_filter(np.where(inside,mask,0),.55)
+    # WebGL 2 supports textures up to at least 2048 in either dimension.
+    # Devices with a 2048 limit average adjacent rows in the loader.
+    packed = Image.fromarray(coverage).resize((W,4096),Image.Resampling.BILINEAR)
+    quantized = (np.asarray(packed,dtype=np.uint16)+8)//17*17
+    Path('public/park-trails.gz').write_bytes(gzip.compress(quantized.astype('u1').tobytes(),mtime=0))
 
 
 def model(g,t,m,mask):

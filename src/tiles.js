@@ -21,7 +21,7 @@ export function* features(layer) {
 }
 
 // detail = fitted bays or distance along facade, directional light, surface kind.
-// -2 paving, -1 asphalt, 0 details, 1 masonry, 2 glass, 3 water, 4 streets, 5 roofs, 6 terrain, 7 survey, 8 park, 9 luminous lettering.
+// -7 timber, -6 paint, -5 asphalt, -4 gutter, -3 curb, -2 paving, -1 grain, 0 details, 1 masonry, 2 glass, 3 water, 4 streets, 5 roofs, 6 terrain, 7 survey, 8 park, 9 luminous lettering.
 export class Batch {
   buildings = []
   pos = []

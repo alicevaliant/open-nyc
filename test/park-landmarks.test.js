@@ -46,7 +46,9 @@ test('landmarks append a bounded, valid detail mesh and follow terrain elevation
   parkLandmarks(raised, () => 6)
   assert.ok(m.indices.length < 30000)
   assert.ok(m.indices.every((i) => i >= 1 && i < m.pos.length / 3))
-  assert.ok(m.detail.every((v, i) => i % 3 !== 2 || v === 0))
+  const tags = m.detail.filter((_, i) => i % 3 === 2)
+  assert.equal(tags.filter((v) => v === -7).length, 144 * 4)
+  assert.ok(tags.every((v) => v === 0 || v === -7))
   for (let i = 0; i < raised.pos.length; i++) {
     const delta = raised.pos[i] - m.pos[i + 3]
     assert.ok(Math.abs(delta - (i % 3 === 1 ? 6 : 0)) < 1e-6)

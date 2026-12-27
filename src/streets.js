@@ -4,9 +4,18 @@ import { layout, fleet, maxProps } from './road-layout.js'
 import { vehicle } from './vehicles.js'
 import { cart, boxes } from './vendors.js'
 import { fixture } from './curbside.js'
+import { streetBlades } from './blades.js'
 
-// Shared by map and game. Only local geometry is drawn, in one paving
-// batch and one instanced draw per model. Lamp heads follow the full layout,
+const empty = []
+
+function sameTiles(before, after) {
+  if (before.length !== after.length) return false
+  for (let i = 0; i < after.length; i++) if (!before.includes(after[i])) return false
+  return true
+}
+
+// Shared by map and game. One paving batch, one sign atlas and instanced
+// draws per model. Lamp heads and street names follow the full layout,
 // not the view-dependent subset of visible poles.
 export function streets(scene, material, mesh) {
   const models = new Map(),
@@ -14,6 +23,9 @@ export function streets(scene, material, mesh) {
   const state = { paving: null, cars: [], update }
   const root = new THREE.Group()
   scene.add(root)
+  const blades = streetBlades(root, material?.uniforms)
+  const poles = []
+  let namedTiles = empty
   let anchor,
     sources = []
   function model(type) {
@@ -39,10 +51,8 @@ export function streets(scene, material, mesh) {
   }
   function sameLayout(p, tiles, municipal) {
     if (anchor?.municipal !== municipal) return false
-    if (!anchor || Math.hypot(anchor.x - p.x, anchor.z - p.z) >= 32 || sources.length !== tiles.length)
-      return false
-    for (let i = 0; i < tiles.length; i++) if (!sources.includes(tiles[i])) return false
-    return true
+    if (!anchor || Math.hypot(anchor.x - p.x, anchor.z - p.z) >= 32) return false
+    return sameTiles(sources, tiles)
   }
   function refresh(p, tiles, municipal) {
     anchor = { x: p.x, z: p.z, municipal }
@@ -58,7 +68,10 @@ export function streets(scene, material, mesh) {
     state.cars = []
     state.furniture = []
     for (const batch of batches) batch.items.length = 0
-    for (const { type, x, y, z, rotation } of items) {
+    poles.length = 0
+    for (const item of items) {
+      const { type, x, y, z, rotation } = item
+      if (type === 'red' || type === 'green') poles.push(item)
       const batch = model(type)
       const matrix = new THREE.Matrix4().makeRotationY(rotation).setPosition(x, y, z)
       // Bound the rotated geometry, not the pole base or car center. Leave a
@@ -94,14 +107,22 @@ export function streets(scene, material, mesh) {
       }
     }
   }
-  function update(p, tiles, frustum, municipal) {
+  function update(p, tiles, frustum, municipal, names = empty, illustrated = true) {
     root.visible = p.y < 125 && tiles.length > 0
     if (!root.visible) {
+      if (namedTiles.length) blades(poles, empty)
+      namedTiles = empty
       anchor = null
       state.lamps = undefined
       return
     }
-    if (!sameLayout(p, tiles, municipal)) refresh(p, tiles, municipal)
+    const changed = !sameLayout(p, tiles, municipal)
+    if (changed) refresh(p, tiles, municipal)
+    const labels = illustrated ? names : empty
+    if (changed || !sameTiles(namedTiles, labels)) {
+      blades(poles, labels)
+      namedTiles = labels
+    }
     for (let i = 0; i < batches.length; i++) {
       const { object, items, range } = batches[i]
       // A supplied frustum replaces Three's coarser aggregate sphere test.

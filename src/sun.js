@@ -128,18 +128,22 @@ export const sunlight = `
 uniform sampler2D sunMap;
 uniform vec2 sunOrigin,sunRay;
 uniform float sunStrength;
-float caster(ivec2 cell,float y){
+vec2 caster(ivec2 cell,float y){
  vec3 depth=texelFetch(sunMap,cell,0).rgb;
- return smoothstep(.52,1.6,dot(depth.rg,vec2(65280.,255.))/64.-32.-y)*depth.b;
+ // Only crowns use partial opacity. Split before interpolation so
+ // building edges stay solid even when adjacent to foliage.
+ float weight=smoothstep(.52,1.6,dot(depth.rg,vec2(65280.,255.))/64.-32.-y)*depth.b;
+ return vec2(weight,weight*(1.-step(.99,depth.b)));
 }
-float shade(vec3 p){
+vec2 shadowLayers(vec3 p){
  vec2 uv=(p.xz+p.y*sunRay-sunOrigin)/${step}-.5;
  vec2 a=abs(uv-vec2(${size / 2 - 0.5}));
  float edge=1.-smoothstep(188.,251.,max(a.x,a.y));
- if(edge<=0.)return 0.;
+ if(edge<=0.)return vec2(0.);
  ivec2 i=ivec2(floor(uv));vec2 f=fract(uv);
- float l=mix(caster(i,p.y),caster(i+ivec2(1,0),p.y),f.x);
- float r=mix(caster(i+ivec2(0,1),p.y),caster(i+ivec2(1,1),p.y),f.x);
+ vec2 l=mix(caster(i,p.y),caster(i+ivec2(1,0),p.y),f.x);
+ vec2 r=mix(caster(i+ivec2(0,1),p.y),caster(i+ivec2(1,1),p.y),f.x);
  return edge*mix(l,r,f.y);
 }
+float shade(vec3 p){return shadowLayers(p).x;}
 `

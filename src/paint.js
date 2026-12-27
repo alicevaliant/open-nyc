@@ -1,6 +1,8 @@
 import * as THREE from 'three'
 import { sunField, sunlight } from './sun.js'
 import { lightField } from './light-field.js'
+import { pavement } from './pavement.js'
+import { parkFinish } from './park-finish.js'
 import { skyColor } from './fog.js'
 import { samplePhoto } from './aerial.js'
 
@@ -37,6 +39,9 @@ export function paint(imagery) {
     cutaway: { value: 0 },
     story: { value: 0 },
     parkMap: { value: null },
+    trailMap: { value: null },
+    hasTrails: { value: false },
+    geometryView: { value: false },
   }
   const skyMaterial = new THREE.ShaderMaterial({
     uniforms,
@@ -82,7 +87,12 @@ export function paint(imagery) {
       `
     uniform float time, highlight, story, cutaway;
     varying float selected;
+    uniform bool geometryView;
     uniform sampler2D parkMap, streetMap;
+    #ifdef PARK_RELIEF
+      uniform sampler2D trailMap;
+      uniform bool hasTrails;
+    #endif
     uniform vec2 streetOrigin;
     varying vec3 info,color,facade;
     vec3 water(vec3 dir){
@@ -117,22 +127,35 @@ export function paint(imagery) {
         land=textureGrad(parkMap,info.xy,parkDx,parkDy);
         if(land.a<.14)discard;
       #endif
+      // Inspect the same meshes, including walkable bridges and stairs.
+      // Flat faces come from screen derivatives, not decorative wall normals.
+      if(geometryView){
+        vec3 face=cross(dx,dy);
+        vec3 n=face/max(length(face),1.e-10);
+        float sun=dot(n,normalize(vec3(-.75,.85,.41)));
+        vec3 stone=vec3(.88,.87,.82);
+        if(info.z>4.5 && info.z<5.5)stone=vec3(.79,.80,.80);
+        if(info.z>5.5 || info.z<-.5)stone=mix(vec3(.61,.65,.65),color,.27);
+        if(park)stone=mix(vec3(.61,.71,.65),land.rgb,.42);
+        if((park && land.b>land.r) || (info.z>2.5 && info.z<3.5))stone=vec3(.42,.69,.77);
+        vec3 matte=stone*(.77+.24*sun+.08*n.y)+vec3(.0,.018,.047)*(1.-sun);
+        if(cutaway>.5)matte*=vec3(.31,.42,.55);
+        gl_FragColor=vec4(mix(matte,vec3(1.,.44,.11),selected*highlight*.58),1.);
+        return;
+      }
       vec3 col=color;
       float light=info.y;
       vec4 photo=vec4(0.);
-      if(info.z<-.5){
-        // Vary the pavement at walking scale instead of magnifying the
-        // orthophoto (including its frozen cars) onto the carriageway.
-        float grain=(noise(world.xz*21.)-.5)*.19+(noise(world.xz*.78)-.5)*.095;
-        col*=1.+grain;
-        if(info.z< -1.5){
-          vec2 slab=info.xy/1.65;
-          vec2 edge=abs(fract(slab+.5)-.5);
-          float joint=1.-smoothstep(.004,.014,min(edge.x,edge.y));
-          col*=.96+.08*hash(floor(slab))-.29*joint*(1.-smoothstep(12.,36.,d));
-          light=1.;
+      if(info.z< -6.5){
+        // Local across/along coordinates for the timber deck.
+        light=1.;
+        if(d<40.){
+          float px=abs(parkDx.x)+abs(parkDy.x);
+          float seam=1.-smoothstep(.006,.017+px,min(info.x,1.-info.x));
+          float grain=noise(info.xy*vec2(9.,.73))-.5;
+          col*=1.+(.22*grain-.56*seam*.03/(.03+px))*(1.-smoothstep(.04,.24,px));
         }
-      }
+      }else ${pavement}
       bool openWater=info.z>2.5&&info.z<3.5;
       bool parkWater=park&&land.b>land.r;
       if(info.z>2.5 && info.z<8.5 && !parkWater && (!openWater || night<1.))photo=photoAt(world.xz);
@@ -163,6 +186,7 @@ export function paint(imagery) {
             float exposure=dot(photo.rgb,vec3(.27,.57,.16));
             col=land.rgb*(1.+grain+(exposure-.44)*photo.a*.61);
             if(land.a>.8)col=mix(col,photo.rgb,photo.a*.42);
+            ${parkFinish}
           }
         } else if(info.z>2.5) col=mix(col,photo.rgb,photo.a);
         float glow=0.;
@@ -336,7 +360,14 @@ export function paint(imagery) {
           light*=1.-span*rail*(.39-.12*gap)*(1.-night)*(1.-smoothstep(160.,220.,d));
         }
         if(sunStrength>0. && cutaway<.5 && d<245. && !parkWater){
-          float shadow=shade(world)*sunStrength*(1.-smoothstep(165.,245.,d));
+          vec2 layers=shadowLayers(world);
+          if(layers.y>0. && d<60.){
+            // Project the leaf gaps along the same ray as the shadow map.
+            vec2 uv=world.xz+world.y*sunRay;
+            float holes=noise(uv*2.2)*.67+noise(uv*6.1)*.33;
+            layers.x+=layers.y*(.43-1.31*smoothstep(.48,.69,holes))*(1.-smoothstep(22.,60.,d));
+          }
+          float shadow=layers.x*sunStrength*(1.-smoothstep(165.,245.,d));
           light*=1.-shadow*mix(.36,.43,dusk);
           col*=mix(vec3(1.),vec3(.87,.94,1.03),shadow);
         }

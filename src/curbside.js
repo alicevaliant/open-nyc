@@ -328,22 +328,4 @@ export function fixture(m, type) {
     stroke(-2, -2, 13, -16, 6, white)
     stroke(-2, -2, -11, -16, 6, white)
   }
-
-  // Neighborhood-neutral street blade: no invented road name at mapped corners.
-  box(0.735, 3.83, 0, 1.45, 0.43, 0.052, 0xeff2de)
-  for (const s of both) {
-    function stripe(x, y, w, h, lean = 0, bg = false) {
-      const p = (a, b) => [0.735 + s * (a - 0.5), 3.83 + b, s * (bg ? 0.032 : 0.039)]
-      panel([p(x, y), p(x + w, y), p(x + w + lean, y + h), p(x + lean, y + h)], bg ? 0x087045 : 0xf7ffec)
-    }
-    stripe(-0.205, -0.195, 1.41, 0.39, 0, true)
-    stripe(0.06, -0.127, 0.05, 0.254)
-    stripe(0.24, -0.127, 0.05, 0.254)
-    stripe(0.24, -0.127, 0.05, 0.254, -0.18)
-    stripe(0.475, 0, 0.05, 0.127, -0.09)
-    stripe(0.475, 0, 0.05, 0.127, 0.09)
-    stripe(0.475, -0.127, 0.05, 0.127)
-    stripe(0.71, -0.127, 0.05, 0.254)
-    for (const y of [-0.127, 0.077]) stripe(0.71, y, 0.22, 0.05)
-  }
 }

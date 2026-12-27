@@ -44,7 +44,15 @@
       <div id="destinations"></div>
     </section>
     <div id="tools">
-      <button class="panel" id="light" data-menu="lighting" aria-label="Time of day">
+      <div id="styles" class="panel" role="group" aria-label="Map style">
+        <button data-style="illustrated" aria-pressed="true" title="Trees, textures and light (V)">
+          Illustrated
+        </button>
+        <button data-style="geometry" aria-pressed="false" title="Inspect shapes without textures (V)">
+          Geometry
+        </button>
+      </div>
+      <button class="panel" id="light" data-menu="lighting" aria-label="Map style and time of day">
         <i data-icon="day"></i><span>Day</span><i data-icon="down"></i>
       </button>
       <button
@@ -234,6 +242,8 @@
         <dd>W S</dd>
         <dt>Zoom in / out</dt>
         <dd>Scroll · Pinch</dd>
+        <dt>Illustrated / Geometry</dt>
+        <dd>V · Sun or moon menu on mobile</dd>
         <dt>Turn left / right</dt>
         <dd>A D</dd>
         <dt>Ascend / descend</dt>

@@ -85,16 +85,11 @@ function index(tile) {
   return cached
 }
 
-export function locationLabel(tiles, p) {
-  if (!p || !Number.isFinite(p.x) || !Number.isFinite(p.z)) return ''
+function nearbySegments(tiles, p) {
   const x = Math.floor(p.x / cell),
     z = Math.floor(p.z / cell),
     key = `${x},${z}`
-  const forwardX = Number.isFinite(p.yaw) ? Math.sin(p.yaw) : 0
-  const forwardZ = Number.isFinite(p.yaw) ? -Math.cos(p.yaw) : 0
   const nearby = []
-  let primary,
-    primaryScore = Infinity
   for (const tile of tiles) {
     if (!tile?.segments?.length) continue
     const { bounds, buckets } = index(tile)
@@ -117,14 +112,46 @@ export function locationLabel(tiles, p) {
         kind = data[i + 5]
       if (kind === 2 && distance > 12) continue
       const name = tile.names[data[i + 4]]
-      const s = { ax, az, dx: dx / len, dz: dz / len, len, distance, kind, name }
-      nearby.push(s)
-      // Heading is only a small tie-breaker near a junction, never a look-ahead.
-      const score = distance + 5 * kind - 4 * Math.abs(s.dx * forwardX + s.dz * forwardZ)
-      if (score < primaryScore || (score === primaryScore && name > primary.name)) {
-        primary = s
-        primaryScore = score
-      }
+      nearby.push({ ax, az, dx: dx / len, dz: dz / len, len, distance, kind, name })
+    }
+  }
+  return nearby
+}
+
+// A signal's local +X runs along the curb; its arm reaches over the road on -Z.
+// Intersect that ray with the named line, not just its infinite extension (the
+// other side of a junction can change name). Allow 1 m at simplified endpoints.
+export function signalName(tiles, pole) {
+  const c = Math.cos(pole.rotation),
+    s = Math.sin(pole.rotation)
+  let match = ''
+  for (const { ax, az, dx, dz, len, kind, name } of nearbySegments(tiles, pole)) {
+    const alignment = dx * c - dz * s
+    if (kind !== 0 || Math.abs(alignment) < 0.985) continue // within 10°
+    const t = -(ax * c - az * s) / alignment
+    if (t < -1 || t > len + 1) continue
+    // Half-width plus setback is 5.18–8.68 m on signalized roads.
+    const reach = -(ax + t * dx) * s - (az + t * dz) * c
+    if (reach < 4.2 || reach > 9.7) continue
+    if (match && name !== match) return ''
+    match = name
+  }
+  return match
+}
+
+export function locationLabel(tiles, p) {
+  if (!p || !Number.isFinite(p.x) || !Number.isFinite(p.z)) return ''
+  const forwardX = Number.isFinite(p.yaw) ? Math.sin(p.yaw) : 0
+  const forwardZ = Number.isFinite(p.yaw) ? -Math.cos(p.yaw) : 0
+  const nearby = nearbySegments(tiles, p)
+  let primary,
+    primaryScore = Infinity
+  for (const s of nearby) {
+    // Heading is only a small tie-breaker near a junction, never a look-ahead.
+    const score = s.distance + 5 * s.kind - 4 * Math.abs(s.dx * forwardX + s.dz * forwardZ)
+    if (score < primaryScore || (score === primaryScore && s.name > primary.name)) {
+      primary = s
+      primaryScore = score
     }
   }
   if (!primary) return ''

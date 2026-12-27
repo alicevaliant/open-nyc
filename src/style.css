@@ -152,6 +152,37 @@ aside button {
   border-radius: 25px;
   padding: 0 15px;
 }
+#styles {
+  display: flex;
+  border-radius: 24px;
+  padding: 4px;
+  gap: 2px;
+}
+#styles button {
+  width: auto;
+  height: 36px;
+  border-radius: 20px;
+  padding: 0 13px;
+  font-size: 13px;
+  font-weight: 600;
+  justify-content: center;
+}
+#styles button[aria-pressed='true'] {
+  color: white;
+  background: var(--ink);
+}
+#lighting:has(#styles) {
+  width: 226px;
+}
+#lighting #styles {
+  background: #eff1f3;
+  box-shadow: none;
+  border: none;
+  margin: 2px 0 6px;
+}
+#lighting #styles button {
+  flex: 1;
+}
 #labels[aria-pressed='false'] {
   color: #848e9b;
 }

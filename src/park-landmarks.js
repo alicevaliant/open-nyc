@@ -95,7 +95,7 @@ export function bowWalk(ground) {
 }
 
 function bowBridge(m, ground) {
-  const { vertex, quad, turn } = model(m, bow, angle)
+  const { vertex, quad, turn, world } = model(m, bow, angle)
   const { deck, lake } = bowProfile(ground)
   const iron = 0xe5ddc7,
     trim = 0xf1e9d6,
@@ -103,13 +103,12 @@ function bowBridge(m, ground) {
   for (let i = 0; i < 144; i++) {
     const a = half * (i / 72 - 1),
       b = a + half / 72
-    quad(
-      [a, deck(a), -edge],
-      [a, deck(a), edge],
-      [b, deck(b), edge],
-      [b, deck(b), -edge],
-      planks[(i * 19 + Math.floor(i / 9)) % planks.length],
-    )
+    const color = planks[(i * 19 + Math.floor(i / 9)) % planks.length]
+    function timber(x, z, u) {
+      const [east, south] = world(x, z)
+      return m.vertex(east, deck(x), south, color, z + i * 3, -7, u)
+    }
+    m.quad(timber(a, -edge, 0), timber(a, edge, 0), timber(b, edge, 1), timber(b, -edge, 1))
   }
   // Intrados falls away faster than the deck. Solid masonry beyond the springings.
   const crown = deck(0) - 0.57

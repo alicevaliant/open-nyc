@@ -52,7 +52,7 @@ for (let tx = 4824; tx <= 4826; tx++)
               r.some(([x, z]) => Math.abs(x - 3231) < 1650 && Math.abs(z + 7628) < 2250),
             )
           )
-            shapes.push([kind, lines, points])
+            shapes.push([kind, lines, points, f.properties.subclass])
         }
       }
     }

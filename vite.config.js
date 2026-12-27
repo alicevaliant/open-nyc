@@ -20,6 +20,7 @@ export default {
           neighborhoods: ['./src/boroughs.json'],
           centralPark: [
             './src/park-landmarks.js',
+            './src/park-finish.js',
             './src/belvedere.js',
             './src/bethesda.js',
             './src/mallart.js',
@@ -55,7 +56,7 @@ export default {
             './src/morningside.js',
             './src/marcus.js',
           ],
-          grove: ['./src/plaza.json'],
+          grove: ['./src/plaza.json', './src/branches.js'],
           bridges: [
             './src/brooklyn-bridge.js',
             './src/manhattan-bridge.js',

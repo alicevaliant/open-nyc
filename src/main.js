@@ -396,6 +396,22 @@ function closeMenus() {
     el.setAttribute('aria-expanded', 'false')
   }
 }
+const styles = $('#styles')
+const compact = matchMedia('(max-width: 1050px)')
+function placeStyles() {
+  const parent = compact.matches ? $('#lighting') : $('#tools')
+  parent.prepend(styles)
+}
+placeStyles()
+compact.addEventListener('change', placeStyles)
+function setStyle(style) {
+  const illustrated = style === 'illustrated'
+  for (const button of styles.children)
+    button.setAttribute('aria-pressed', String(button.dataset.style === style))
+  view.setIllustrated(illustrated)
+  closeMenus()
+}
+for (const button of styles.children) button.onclick = () => setStyle(button.dataset.style)
 closeMenus()
 for (const el of document.querySelectorAll('[data-menu]')) {
   el.onclick = () => {
@@ -413,10 +429,11 @@ document.addEventListener('pointerdown', (e) => {
 })
 for (const item of document.querySelectorAll('[data-mode],[data-speed]')) {
   item.onclick = () => {
-    for (const other of item.parentElement.children)
+    for (const other of item.parentElement.querySelectorAll('[data-mode],[data-speed]'))
       other.setAttribute('aria-pressed', String(other === item))
     if (item.dataset.mode) {
       mode = item.dataset.mode
+      setStyle('illustrated')
       icon($('#light i'), mode)
       $('#light span').textContent = item.textContent
     } else {
@@ -697,6 +714,8 @@ addEventListener('keydown', (e) => {
     if (!e.repeat) inspectBuilding(innerWidth / 2, innerHeight / 2)
   } else if (k === 'g') {
     if (!e.repeat) toggleWalk()
+  } else if (k === 'v') {
+    if (!e.repeat) setStyle(styles.querySelector('[aria-pressed=false]').dataset.style)
   } else if (k === 't') {
     if (!e.repeat) $('#subway').click()
   } else if (k === 'b') $('#open-atlas').click()

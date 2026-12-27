@@ -4,6 +4,7 @@ import { mesh } from './world.js'
 import { loadBytes } from './data.js'
 import { readPark } from './relief.js'
 import { terrainDistanceSquared, terrainEye, terrainRange, terrainSectors } from './terrain.js'
+import { trailTexture } from './park-finish.js'
 import { parkLandmarks } from './park-landmarks.js'
 import { indexSurface } from './surfaces.js'
 import mapped from './park-fixtures.json' with { type: 'json' }
@@ -31,7 +32,7 @@ function texture({ surface, width, length }, limit) {
     rgba[i * 4] = rgb >> 16
     rgba[i * 4 + 1] = rgb >> 8
     rgba[i * 4 + 2] = rgb
-    rgba[i * 4 + 3] = !k ? 0 : k === 5 ? 80 : k <= 3 ? 170 : 255
+    rgba[i * 4 + 3] = !k ? 0 : k === 5 ? 80 : k <= 3 ? 170 : k === 6 ? 255 : 193
   }
   const map = new THREE.DataTexture(rgba, width, h)
   map.generateMipmaps = true
@@ -44,6 +45,11 @@ let pending
 export function parkSurvey() {
   pending ??= loadBytes(new URL('central-park.gz', document.baseURI)).then(readPark)
   return pending
+}
+export async function parkTrails(uniforms, limit) {
+  const data = await loadBytes(new URL('park-trails.gz', document.baseURI))
+  uniforms.trailMap.value = trailTexture(data, limit)
+  uniforms.hasTrails.value = true
 }
 export async function buildPark(material, limit) {
   const base = new URL('.', document.baseURI)
@@ -111,7 +117,7 @@ export async function buildPark(material, limit) {
   }
   const buildings = mesh(details.pack(), material)
   group.add(buildings, furniture, canopy, ...art)
-  function update(p) {
+  function update(p, illustrated = true) {
     const distance = Math.hypot(p.x - 3231, p.z + 7628)
     group.visible = distance < 5400
     if (!group.visible) return
@@ -135,12 +141,13 @@ export async function buildPark(material, limit) {
         if (!stand.visible) continue
         const nearby = terrainDistanceSquared(sector, eye, 40) // canopy reaches above the ground
         trunks.visible = distance < 1150 && nearby < 320 * 320
+        if (trunks.visible) trunks.userData.near?.(p)
         // Establish full bounds before dropping cards; Three.js otherwise
         // bounds the reduced instance set, then reuses it at full density.
         if (!crowns.boundingSphere) crowns.computeBoundingSphere()
         crowns.count = count * (nearby < 730 * 730 ? 4 : nearby < 1600 * 1600 ? 2 : 1)
       }
-    furniture.visible = distance < 3000 && p.y < 260
+    furniture.visible = illustrated && distance < 3000 && p.y < 260
   }
   const shadows = {
     userData: { crowns: Float32Array.from(trees.flatMap((t) => [t.x, t.y, t.z, t.height])) },

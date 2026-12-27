@@ -56,7 +56,7 @@ import cellIndex from 'virtual:city'
 import { detailWindow } from './detail-cells.js'
 import { shopfronts } from './shopfronts.js'
 import { unionPark } from './union-park.js'
-import { buildPark } from './park.js'
+import { buildPark, parkTrails } from './park.js'
 import { streetFronts } from './fronts.js'
 import { streets } from './streets.js'
 import { adaptiveResolution, renderSize } from './resolution.js'
@@ -83,14 +83,18 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
   const fronts = streetFronts(scene, material, mesh)
   const street = streets(scene, material, mesh)
   const map = stream(scene, material, invalidate, localOnly)
+  // The sign atlas has its own material. Hide the parent even when a
+  // pending cell finishes loading while inspecting the geometry.
+  const shops = new THREE.Group()
+  scene.add(shops)
   const nearby = detailWindow(
     cellIndex,
     (signs) => {
       if (!signs.length) return
       const body = shopfronts(signs, mesh, material)
-      scene.add(body)
+      shops.add(body)
       return () => {
-        scene.remove(body)
+        shops.remove(body)
         body.traverse((part) => {
           part.geometry?.dispose()
           if (part.material && part.material !== material) {
@@ -200,14 +204,15 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
   }
   let park,
     loadingPark = false,
+    loadingTrails = false,
     parkFailed = false,
+    illustrated = true,
     showTrees = true
   function requestPark() {
     loadingPark = true
     buildPark(material, Math.min(2048, renderer.capabilities.maxTextureSize))
       .then((model) => {
         park = model
-        park.canopy.visible = showTrees
         scene.add(park.group)
         map.setGround(park.ground)
         invalidate()
@@ -244,7 +249,16 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     if (!loadingPark && [p, target].some((t) => t && Math.hypot(t.x - 3231, t.z + 7628) < 5400))
       requestPark()
     if (park) {
-      park.update(p)
+      park.canopy.visible = illustrated && showTrees
+      park.update(p, illustrated)
+      if (!loadingTrails && illustrated && p.y < 145 && park.ground(p.x, p.z)) {
+        loadingTrails = true
+        parkTrails(uniforms, renderer.capabilities.maxTextureSize)
+          .then(invalidate)
+          .catch((error) => {
+            console.warn('Using base park paving', error)
+          })
+      }
       if (!walking && options.clampGround !== false) p.y = Math.max(p.y, park.ground(p.x, p.z) + 3)
     }
     const { position, rotation } = camera
@@ -268,16 +282,18 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     position.set(p.x, p.y, p.z)
     sky.position.copy(position)
     rotation.set(-p.pitch, -p.yaw, roll, 'YXZ')
-    const photos = localOnly ? {} : imagery.update(p, camera, moving, !!target)
-    const status = map.updateView(p, (camera.fov * rad) / 2, camera.aspect, target, camera)
+    if (trees) trees.visible = illustrated
+    const photos = localOnly || !illustrated ? {} : imagery.update(p, camera, moving, !!target)
+    const status = map.updateView(p, (camera.fov * rad) / 2, camera.aspect, target, camera, illustrated)
     const detail = nearby(p)
-    street.update(p, status.streets, status.frustum, detail)
-    fronts(p, status.facades, detail.signs)
+    street.update(p, status.streets, status.frustum, detail, status.streetNames, illustrated)
+    fronts(p, illustrated ? status.facades : [], detail.signs)
     uniforms.dusk.value = Number(mode === 'sunset')
     uniforms.night.value = Number(mode === 'night')
     uniforms.time.value = now * 0.001
     updateDistricts(p, target)
-    lights.update(p, street.lamps, mode === 'night' || mode === 'sunset', park?.ground, detail.signs)
+    if (illustrated)
+      lights.update(p, street.lamps, mode === 'night' || mode === 'sunset', park?.ground, detail.signs)
     const nearSquare = p.y < 220 && Math.hypot(p.x - 1130, p.z + 2420) < 475
     if (nearSquare && !square) {
       square = mesh(unionPark(), material)
@@ -285,7 +301,7 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     }
     if (square) square.visible = nearSquare
     const sectionCamera = options.beforeRender?.(p, status.streets)
-    const cast = !sectionCamera && mode !== 'night' && p.y < 175
+    const cast = illustrated && !sectionCamera && mode !== 'night' && p.y < 175
     const casters = cast ? map.sunCasters(p.x, p.z) : []
     if (cast) {
       for (const bridge of bridges)
@@ -334,11 +350,17 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
   }
   function setCanopy(visible) {
     showTrees = visible
-    if (park) park.canopy.visible = visible
     invalidate()
   }
   return {
     draw,
+    setIllustrated(enabled) {
+      illustrated = enabled
+      uniforms.geometryView.value = !enabled
+      shops.visible = sky.visible = enabled
+      scene.background = enabled ? null : new THREE.Color(0xe3edf2)
+      invalidate()
+    },
     setWalking(enabled) {
       walking = enabled
       optics()

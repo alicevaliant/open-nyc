@@ -82,7 +82,7 @@ export function stream(scene, material, onChange, localOnly = false) {
       scene.add(...objects.map(display))
     }
   }
-  function update(p) {
+  function update(p, canopy) {
     if (ready.size) {
       for (const key of ready.keys())
         if (!wanted.some((t) => t.key === key)) {
@@ -101,12 +101,14 @@ export function stream(scene, material, onChange, localOnly = false) {
       if (pair) {
         pair[0].visible = true
         for (const trees of display(pair[0]).children) {
-          trees.visible = t.distance < 2650
+          trees.visible = canopy && t.distance < 2650
+          if (!trees.visible) continue
           const [trunks, crowns] = trees.children
           const dx = Math.max(0, Math.abs((t.x - ORIGIN[0] + 0.5) * TILE - p.x) - TILE * 0.5)
           const dz = Math.max(0, Math.abs((t.y - ORIGIN[1] + 0.5) * TILE - p.z) - TILE * 0.5)
           const range = Math.hypot(dx, dz, p.y)
           trunks.visible = t.distance < 1600 && range < 350
+          if (trunks.visible) trunks.userData.near?.(p)
           if (!crowns.boundingSphere) crowns.computeBoundingSphere()
           crowns.count = crowns.instanceMatrix.count / (range < 600 ? 1 : range < 1500 ? 2 : 4)
         }
@@ -178,7 +180,7 @@ export function stream(scene, material, onChange, localOnly = false) {
       for (const group of tiles.values()) for (const o of group) liftBuildings(o.geometry, ground)
       if (entries) select(selection, entries)
     },
-    updateView(p, vertical, aspect, target, camera) {
+    updateView(p, vertical, aspect, target, camera, canopy = true) {
       wanted = visible(p, vertical, aspect)
       if (target) {
         // Prioritize the landing site over scenery passed at high speed.
@@ -187,7 +189,7 @@ export function stream(scene, material, onChange, localOnly = false) {
       }
       if (localOnly) wanted = wanted.filter((t) => bundled(14, t.x, t.y))
       wanted = wanted.slice(0, maxTiles)
-      update(p)
+      update(p, canopy)
       const frustum = frustumFor(camera)
       const shadows = streetShadows(camera)
       if (shadows) {
@@ -208,6 +210,13 @@ export function stream(scene, material, onChange, localOnly = false) {
               proxy.mesh.visible = false
           }
         }
+      const streets =
+        p.y < 125
+          ? wanted
+              .filter((t) => t.distance < TILE * 0.71 + 260)
+              .map((t) => tiles.get(t.key)?.[0].userData)
+              .filter((data) => data?.roads?.length)
+          : []
       return {
         frustum,
         pending: pending.size > 0,
@@ -217,13 +226,8 @@ export function stream(scene, material, onChange, localOnly = false) {
                 .filter((t) => t.distance < TILE * 0.71 + 130)
                 .flatMap((t) => tiles.get(t.key)?.map((o) => o.geometry) ?? [])
             : [],
-        streets:
-          p.y < 125
-            ? wanted
-                .filter((t) => t.distance < TILE * 0.71 + 260)
-                .map((t) => tiles.get(t.key)?.[0].userData.roads)
-                .filter((r) => r?.length)
-            : [],
+        streets: streets.map((t) => t.roads),
+        streetNames: streets.map((t) => t.names),
         outside: localOnly && !wanted.some((t) => t.distance < 1550),
         missing: wanted.filter((t) => t.distance < 3300 && !tiles.has(t.key)).length,
         failed: wanted.some((t) => failures.has(t.key) && t.distance < 4500),
