@@ -1,4 +1,5 @@
 import test from 'node:test'
+import mapped from '../src/washington-data.json' with { type: 'json' }
 import assert from 'node:assert/strict'
 import {
   BufferAttribute,
@@ -21,7 +22,14 @@ test('Washington Square is a bounded static city detail batch', () => {
   assert.equal(position.length, detail.length)
   assert.ok(position.every(Number.isFinite))
   assert.ok(index.every((i) => i * 3 < position.length))
-  assert.ok(detail.every((v, i) => i % 3 !== 2 || v === 0))
+  const lenses = mapped.lamps.reduce((sum, lamp) => sum + (lamp[3] ? 4 : 18), 0)
+  assert.equal(detail.filter((v, i) => i % 3 === 2 && v !== 0).length, lenses)
+  for (let i = 0; i < index.length; i += 3) {
+    const material = detail[3 * index[i] + 2]
+    assert.ok(material === 0 || material === 9)
+    assert.equal(detail[3 * index[i + 1] + 2], material)
+    assert.equal(detail[3 * index[i + 2] + 2], material)
+  }
 })
 
 test('The passage is open between solid marble piers; the vault spans overhead', () => {

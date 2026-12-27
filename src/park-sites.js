@@ -1,3 +1,7 @@
+import { inSnug } from './snug.js'
+import { prospectClearing } from './prospect.js'
+import { inFortGreene } from './fortgreene.js'
+import { inSchurz } from './schurz.js'
 import { inGrange } from './grange.js'
 import { marcusClearing } from './marcus.js'
 
@@ -27,6 +31,17 @@ function grover(x, z) {
   return inside
 }
 export function replanted(x, z) {
+  if (z > 2150) {
+    if (z > 7500) return x < -8300 && inSnug(x, z)
+    if (z > 5500) return x > 2900 && x < 3600 && prospectClearing(x, z)
+    return x > 2100 && x < 2750 && z < 2850 && inFortGreene(x, z)
+  }
+  if (z > -7200 && z < -6400 && x > 4800 && x < 5500) return inSchurz(x, z)
+  if (x > 13000) return (x - 13400.8) ** 2 + (z + 3611.9) ** 2 < 93 ** 2
+  if (z < -16000)
+    return (
+      x > 9155 && x < 9272 && z > -16920 && z < -16727 && Math.abs(x - 9215 + 0.43 * (z + 16820)) < 48
+    )
   if (z > 0) {
     const a = x - 6753,
       b = z - 1199

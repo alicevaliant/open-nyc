@@ -673,6 +673,9 @@ document.addEventListener('visibilitychange', () => {
   }
 })
 
+$('#park-label').onclick = () => {
+  if (selected.entranceWalk) location.hash = 'walk=' + selected.entranceWalk
+}
 const markers = places
   .filter((l) => l.height)
   .map((l) => {
@@ -706,7 +709,9 @@ function showLabels() {
   if (selected.id && !walking && !locked) {
     const ndc = new Vector3(selected.x, 4, selected.z).project(view.camera)
     if (Math.abs(ndc.z) < 1 && Math.abs(ndc.x) < 0.72 && Math.abs(ndc.y) < 0.55) {
-      label.textContent = selected.name + ' · ' + selected.id
+      label.disabled = !selected.entranceWalk
+      label.textContent =
+        selected.name + ' · ' + selected.id + (selected.entranceWalk ? '  ·  Walk →' : '')
       label.style.left = `${50 * (1 + ndc.x)}%`
       label.style.top = `${50 * (1 - ndc.y)}%`
       label.hidden = false
@@ -717,6 +722,7 @@ function showLabels() {
     btn.hidden = true
     if (
       (l.slug && l === selected) ||
+      (selected.entranceWalk && l.walk === selected.entranceWalk) ||
       locked ||
       shown.length >= 4 ||
       pos.distanceTo(view.camera.position) > 3650

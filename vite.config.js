@@ -17,6 +17,14 @@ export default {
           three: ['three'],
           // Keep the large survey arrays out of the viewer logic chunk.
           campus: ['./src/wtc-north.js', './src/plaza.js', './src/liberty-park.js'],
+          boroughParks: [
+            './src/prospect.js',
+            './src/unisphere.js',
+            './src/poe.js',
+            './src/snug.js',
+            './src/schurz.js',
+            './src/fortgreene.js',
+          ],
           gardens: [
             './src/farm.js',
             './src/grange.js',

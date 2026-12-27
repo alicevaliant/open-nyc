@@ -57,6 +57,16 @@ Start on [Suydam Street](https://alicevaliant.github.io/open-nyc/#walk=bushwick)
 
 From [West 145th Street](https://alicevaliant.github.io/open-nyc/#walk=west-145) in Harlem, visit the [Jackie Robinson Park bandshell](https://alicevaliant.github.io/open-nyc/#walk=jackie), climb the steps at [Hamilton Grange](https://alicevaliant.github.io/open-nyc/#walk=grange), or follow the [Harlem River promenade](https://alicevaliant.github.io/open-nyc/#walk=farm). For a change in elevation, try the [Marcus Garvey Park watchtower](https://alicevaliant.github.io/open-nyc/#walk=marcus) and [Morningside Park waterfall](https://alicevaliant.github.io/open-nyc/#walk=morningside). These walks model particular parts of the parks. Slopes are compressed and the plantings, finishes and artwork are interpretations.
 
+### A park walk in each borough
+
+- **Brooklyn:** Look across the Lullwater at the [Prospect Park Boathouse](https://alicevaliant.github.io/open-nyc/#walk=prospect), climb the northwest stairs at [Fort Greene](https://alicevaliant.github.io/open-nyc/#walk=fortgreene), or try the [Green Central Knoll playground](https://alicevaliant.github.io/open-nyc/#walk=knoll).
+- **Queens:** Walk around the [Unisphere](https://alicevaliant.github.io/open-nyc/#walk=unisphere). The fountain jets show a summer scene, not live conditions.
+- **The Bronx:** Start at [Poe Cottage](https://alicevaliant.github.io/open-nyc/#walk=poe) and follow the path south to the bandstand.
+- **Staten Island:** Cross the pond bridges in the [Chinese Scholar’s Garden](https://alicevaliant.github.io/open-nyc/#walk=snug) at Snug Harbor.
+- **Manhattan:** Visit the [Hoop Stairs](https://alicevaliant.github.io/open-nyc/#walk=schurz) at sunset or see [Gracie Mansion](https://alicevaliant.github.io/open-nyc/#walk=gracie) from John Finley Walk.
+
+A green label with **Walk →** takes you from an aerial property view to a checked starting point. Playground outlines come from the map; the slides, swings and tunnels inside them are illustrative. Lamp heads in the modeled gardens cast small pools of light after dark.
+
 Search by park name or NYC Parks ID, for example [B032](https://alicevaliant.github.io/open-nyc/#park=B032) for Fort Greene Park. The 2,061 property outlines in the directory are management boundaries, not an inventory of public entrances or grass. A property can include water, buildings or an operations yard. The inset highlights the selected property; the camera aims at its largest piece. Beyond the hand-built walks, detail depends on available map tiles and records. Court equipment follows mapped sports fields. Fountains, baskets and a small sample of benches use city point records where they fit the ground, not a guarantee of access or working equipment.
 
 Near the street, buildings, bridges and trees cast shadows. **Sunset** lengthens them; **Night** switches to local lights. The viewer projects nearby geometry into a 320 m depth map on the CPU. This keeps one city rendering pass. Shadows fade near the map edge and at altitude. Neither the sun angle nor canopy density simulates a specific date.

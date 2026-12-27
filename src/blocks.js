@@ -45,6 +45,9 @@ export function walkSurface(name, { position, index, walkIndex = index }) {
       morningside: 15.5,
       jackie: 5.4,
       grange: 14,
+      fortgreene: 16.5,
+      schurz: 12,
+      prospect: 3.6,
       marcus: 22.5,
     }[name] ?? 1.65
   const low = []

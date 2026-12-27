@@ -18,6 +18,27 @@ export function lightField() {
   const origin = new THREE.Vector2()
   const streetMap = { value: null }
   let data, sources, terrain, displays
+  const gardens = []
+  let changed = false
+  // The near park meshes are built once. Group luminous vertices into
+  // lamp heads; a cage, globe and lens should light the path only once.
+  function addGarden({ position, detail }) {
+    const heads = []
+    for (let i = 0; i < position.length && heads.length < 128; i += 3) {
+      if (detail[i + 2] !== 9) continue
+      const x = position[i],
+        y = position[i + 1],
+        z = position[i + 2]
+      const head = heads.at(-1)
+      if (head && (x - head.x) ** 2 + (z - head.z) ** 2 < 1.44) continue
+      if (heads.some((p) => (x - p.x) ** 2 + (z - p.z) ** 2 < 4)) continue
+      heads.push({ x, y, z })
+    }
+    if (heads.length) {
+      gardens.push(...heads)
+      changed = true
+    }
+  }
 
   // Add compact, smooth pools in RGB. Alpha stores the local park grade in
   // fifths of a metre, matching the relief survey; city streets are flat.
@@ -47,6 +68,7 @@ export function lightField() {
     if (!enabled || p.y >= 125) return
     if (
       data &&
+      !changed &&
       sources === lamps &&
       terrain === ground &&
       displays === signs &&
@@ -59,11 +81,13 @@ export function lightField() {
       texture.minFilter = texture.magFilter = THREE.LinearFilter
       streetMap.value = texture
     } else data.fill(0)
+    changed = false
     displays = signs
     sources = lamps
     terrain = ground
     origin.set(Math.round(p.x) - size / 2, Math.round(p.z) - size / 2)
     if (lamps) for (const { x, z } of lamps) pool(x, z, 16, 158, 102, 48)
+    for (const { x, y, z } of gardens) pool(x, z, 9, 152, 108, 55, Math.max(0, y - 3.8))
     if (signs) {
       // Two overlapping patches along the actual display, offset toward
       // the sidewalk using the sign's outward normal (shopfronts).
@@ -100,5 +124,5 @@ export function lightField() {
       for (const { x, z, mast } of lanterns) pool(x, z, mast ? 14 : 10, 154, 107, 52, ground(x, z))
     streetMap.value.needsUpdate = true
   }
-  return { uniforms: { streetMap, streetOrigin: { value: origin } }, update }
+  return { uniforms: { streetMap, streetOrigin: { value: origin } }, update, addGarden }
 }

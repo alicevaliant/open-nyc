@@ -16,6 +16,25 @@ function sample({ uniforms }, x, z) {
   return [...data.slice(k, k + 4)]
 }
 
+test('a garden added after dark lights its own grade once per lamp, even without street sources', () => {
+  const field = lightField(),
+    p = { x: 9245.5, y: 13, z: -16875.5 }
+  const map = field.uniforms.streetMap
+  field.update(p, undefined, true)
+  const { version } = map.value
+  const { x, z } = p
+  field.addGarden({
+    position: [x, 14.8, z, x + 0.2, 15, z, x + 15, 15, z],
+    detail: [0, 1, 9, 0, 1, 9, 0, 1, 0],
+  })
+  field.update(p, undefined, true)
+  assert.equal(map.value.version, version + 1)
+  assert.deepEqual(sample(field, x, z), [152, 108, 55, 55])
+  assert.deepEqual(sample(field, x + 15, z), [0, 0, 0, 0])
+  field.update(p, undefined, true)
+  assert.equal(map.value.version, version + 1)
+})
+
 test('street pools stay on world texels and reuse one bounded upload across layout changes', () => {
   const field = lightField()
   const p = { x: -1000.2, z: 0.9, y: 2 }

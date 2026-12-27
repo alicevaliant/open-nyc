@@ -1060,6 +1060,16 @@ dd {
   overflow: auto;
 }
 
+#park-label:enabled {
+  pointer-events: auto;
+  cursor: pointer;
+}
+#park-label:enabled:hover {
+  background: #0e4232;
+}
+#park-label:disabled {
+  opacity: 1;
+}
 #park-label {
   --shift: 0px;
   background: #195942;

@@ -3,6 +3,7 @@ import { geosearch } from './address.js'
 import { places } from './geo.js'
 
 const aliases = {
+  'Fort Greene Park': ['Fort Greene'],
   'World Trade Center · Memorial Plaza': ['WTC Plaza', 'World Trade Center campus', '9/11 Plaza'],
   'Perelman Performing Arts Center': ['PAC', 'PAC NYC'],
   'Liberty Park · St. Nicholas': ['St Nicholas', 'Liberty Park'],

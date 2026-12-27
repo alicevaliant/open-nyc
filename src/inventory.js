@@ -39,7 +39,52 @@ const campusParts = new Set([
 
 // These are specific to the checked-in vector tile revision. The museum is
 // one of eight buildings encoded as a single multipolygon, not the whole ID.
+// A feature can carry hundreds of unrelated buildings. Only the rings
+// under the park models, including the buffered copy of Poe Cottage.
+const gardenShells = new Map([
+  [
+    '4825,6161',
+    [
+      [2961575762, 1193, 1345],
+      [2961575822, 1196, 1351],
+      [2961575832, 1195, 1353],
+    ],
+  ],
+  [
+    '4826,6156',
+    [
+      [2646223080, 3289, 979],
+      [2668643170, 3199, 1109],
+    ],
+  ],
+  ['4825,6163', [[2418103790, 3114, 810]]],
+  [
+    '4819,6164',
+    [
+      [2441615150, 1772, 1273],
+      [555759590, 1668, 1196],
+      [555759590, 1775, 1146],
+      [555759590, 1801, 1125],
+      [2441608630, 1753, 1277],
+      [2441607740, 1762, 1317],
+    ],
+  ],
+  [
+    '4828,6150',
+    [
+      [2751235120, 3977, 3776],
+      [2751235120, 4079, 3652],
+    ],
+  ],
+  ['4829,6150', [[2763011900, -17, 3652]]],
+])
 export function shellFor(key) {
+  const cuts = gardenShells.get(key)
+  if (cuts)
+    return (id, a, extent) =>
+      extent === 4096 && cuts.some(([feature, x, y]) => feature === id && x === a.x && y === a.y)
+        ? false
+        : null
   if (key === '4823,6159') return (id) => (id === 15307404182 || id === 15473517342 ? false : null) // 7 WTC in tile buffer
   if (key === '4823,6160')
     return (id, a, extent) => {

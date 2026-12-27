@@ -242,8 +242,15 @@ export function buildLayers(layers, tx, ty, match, walls, uses, { lots, replacem
     }
   }
 
+  const snug = tx === 4819 && ty === 6164
   for (const f of features(layers.water))
-    if (f.type === 3 && f.id !== 9599296172 && f.id !== 6977221782 && f.id !== 6977221812)
+    if (
+      f.type === 3 &&
+      !(snug && [9235072652, 9235072662, 9235072682].includes(f.id)) &&
+      f.id !== 9599296172 &&
+      f.id !== 6977221782 &&
+      f.id !== 6977221812
+    )
       polygon(f, main, 0, 0x499ebb, 3)
   for (const layer of ['park', 'landcover', 'landuse']) {
     for (const f of features(layers[layer])) {
@@ -282,7 +289,19 @@ export function buildLayers(layers, tx, ty, match, walls, uses, { lots, replacem
     if (f.type !== 2 || !w) continue
     const m = w < 7 && !raised ? near : mid,
       s = TILE / f.extent
-    for (const line of f.loadGeometry())
+    for (const line of f.loadGeometry()) {
+      // Only the three crossings replaced in the Chinese Scholar’s Garden.
+      if (
+        snug &&
+        f.id === 10685758060 &&
+        f.extent === 4096 &&
+        [
+          [1698, 1277],
+          [1732, 1254],
+          [1727, 1303],
+        ].some(([x, y]) => line[0].x === x && line[0].y === y)
+      )
+        continue
       for (let i = 1; i < line.length; i++) {
         let a = line[i - 1],
           b = line[i]
@@ -327,6 +346,7 @@ export function buildLayers(layers, tx, ty, match, walls, uses, { lots, replacem
           path ? 8 : 4,
         )
       }
+    }
   }
   if (campus) {
     for (const layer of [main, near, mid]) excavate(layer)

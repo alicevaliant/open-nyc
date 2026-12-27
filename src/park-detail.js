@@ -1,3 +1,4 @@
+import { playYards } from './play-yards.js'
 import { courts } from './courts.js'
 import { furnish } from './amenities.js'
 import { replanted } from './park-sites.js'
@@ -12,14 +13,16 @@ export function parkDetail(rows, layers, tx, ty) {
     const points = rows?.filter(
       ([x, z, , , id]) => !furnished.has(id) && parkIndex(x, z) < 0 && !replanted(x, z),
     )
-    if (!points?.length) return
     // Sample before adding the furniture. In particular the bench cannot
     // raise its own back feet or the base of a neighbouring litter basket.
-    const surfaces = [main, near, mid].map((m) => indexSurface(m.pos, m.indices))
-    furnish(near, points, (x, z) => {
+    let surfaces
+    function ground(x, z) {
+      surfaces ??= [main, near, mid].map((m) => indexSurface(m.pos, m.indices))
       let h = -Infinity
       for (const sample of surfaces) h = sample(x, z, h)
       return h >= -2 && h < -0.5 ? h : null
-    })
+    }
+    playYards(near, layers, tx, ty, (x, z) => parkIndex(x, z) >= 0 || replanted(x, z), ground)
+    if (points?.length) furnish(near, points, ground)
   }
 }

@@ -37,7 +37,7 @@ test('coordinate lookup uses a local footprint, missing coverage cannot trigger 
   })
   const r = await localRecord(base, -73.985656, 40.748441)
   assert.equal(r.bin, 1015862)
-  await assert.rejects(loadTile(base, 14, 4831, 6157, true), /Outside local map/)
+  await assert.rejects(loadTile(base, 14, 4832, 6157, true), /Outside local map/)
   assert.equal(requests.mock.callCount(), 2)
 })
 

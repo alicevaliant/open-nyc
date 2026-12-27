@@ -18,8 +18,8 @@ export function parkFixtures(m, ground, fixtures = mappedFixtures) {
     const c = Math.cos(angle * rad),
       s = Math.sin(angle * rad)
     // Local +u runs along the seat, +v faces the path.
-    function vertex(u, h, v, color, light) {
-      return m.vertex(x + c * u - s * v, y + h, z + s * u + c * v, color, light)
+    function vertex(u, h, v, color, light, kind = 0) {
+      return m.vertex(x + c * u - s * v, y + h, z + s * u + c * v, color, light, kind)
     }
 
     // Extrude a rectangular section between two elevations, optionally raked.
@@ -101,12 +101,12 @@ export function parkFixtures(m, ground, fixtures = mappedFixtures) {
     // Revolve a stepped plinth, tapered shaft and acorn lantern. Angled
     // masts get a projecting street-light head instead of a park globe.
     let prev
-    function ring(h, radius, color = iron) {
+    function ring(h, radius, color = iron, kind = 0) {
       const next = []
       for (let i = 0; i < 6; i++) {
         const a = (i * Math.PI) / 3
         const light = 0.88 - 0.2 * Math.cos(a + bearing)
-        next.push(vertex(radius * Math.cos(a), h, radius * Math.sin(a), color, light))
+        next.push(vertex(radius * Math.cos(a), h, radius * Math.sin(a), color, light, kind))
       }
       if (prev) {
         for (let i = 0; i < 6; i++) {
@@ -126,13 +126,18 @@ export function parkFixtures(m, ground, fixtures = mappedFixtures) {
       board(0, 0, 0.09, 0.09, 5.98, 6.5, iron, 1.2)
       board(0, 1.45, 0.31, 0.65, 6.4, 6.54, 0x7d827d)
       board(0, 1.45, 0.28, 0.59, 6.36, 6.4, 0xe3d5b7, 0, false)
-      const lens = (u, v) => vertex(u, 6.36, v, 0xf3e1b9, 1)
+      const lens = (u, v) => vertex(u, 6.36, v, 0xf3e1b9, 1, 9)
       m.quad(lens(-0.14, 1.155), lens(0.14, 1.155), lens(0.14, 1.745), lens(-0.14, 1.745))
     } else {
       ring(3.48, 0.053)
-      ring(3.67, 0.145)
       ring(3.72, 0.158, 0xd9ccb0)
-      ring(3.93, 0.225, 0xf3e4c0)
+      // Duplicate the rims: never interpolate an emissive material ID
+      // into the iron cap or the shaft underneath.
+      prev = null
+      ring(3.72, 0.158, 0xd9ccb0, 9)
+      ring(3.93, 0.225, 0xf3e4c0, 9)
+      ring(4.065, 0.225, 0xf1dfab, 9)
+      prev = null
       ring(4.065, 0.225, 0xf1dfab)
       ring(4.1, 0.236)
       ring(4.24, 0.061)

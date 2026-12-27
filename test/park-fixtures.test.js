@@ -22,7 +22,14 @@ test('park fixtures append a bounded detail mesh at mapped locations', () => {
   assert.ok(index.length > 0 && index.length <= 70000 * 3)
   assert.ok(index.every((i) => i > 0 && i * 3 < position.length))
   assert.ok(position.every(Number.isFinite))
-  assert.ok(detail.every((v, i) => i % 3 !== 2 || v === 0))
+  const lenses = fixtures.lamps.reduce((sum, lamp) => sum + (lamp[3] ? 4 : 18), 0)
+  assert.equal(detail.filter((v, i) => i % 3 === 2 && v !== 0).length, lenses)
+  for (let i = 0; i < index.length; i += 3) {
+    const material = detail[3 * index[i] + 2]
+    assert.ok(material === 0 || material === 9)
+    assert.equal(detail[3 * index[i + 1] + 2], material)
+    assert.equal(detail[3 * index[i + 2] + 2], material)
+  }
   for (let i = 3; i < position.length; i += 3) {
     const h = position[i + 1] - 10 - Math.sin(position[i] / 30)
     assert.ok(h > -0.25 && h < 7)

@@ -6,8 +6,18 @@ import { properties, property } from '../src/park-directory.js'
 import { parkDetail } from '../src/park-detail.js'
 import { Batch, buildLayers, decode } from '../src/tiles.js'
 import { partition } from '../src/districts.js'
-import { TILE } from '../src/geo.js'
+import { TILE, places } from '../src/geo.js'
 const bytes = (name) => gunzipSync(readFileSync(new URL('../public/' + name + '.gz', import.meta.url)))
+test('park walk shortcuts lead to a single authored stop in the same borough', () => {
+  assert.equal(property('Q099').entranceWalk, 'unisphere')
+  assert.equal(property('B001').entranceWalk, undefined)
+  for (const p of properties)
+    if (p.entranceWalk) {
+      const matches = places.filter((q) => q.walk === p.entranceWalk)
+      assert.equal(matches.length, 1, p.id)
+      assert.equal(matches[0].borough, p.borough, p.id)
+    }
+})
 test('all five boroughs have unique, aimed, finite aerial targets even at the city boundary', () => {
   const ids = new Set(properties.map((p) => p.id))
   assert.equal(ids.size, 2061)

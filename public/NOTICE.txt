@@ -485,7 +485,27 @@ Park pond (way 22129633), St. Nicholas Park (way 108239589) and Harlem
 River promenade (way 226007056). Architectural and landscape references:
 https://www.nps.gov/hagr/index.htm
 https://s-media.nyc.gov/agencies/lpc/lp/2238.pdf
-https://parks.ny.gov/documents/shpo/national-register/MarcusGarveyPark.pdf
+https://parks.ny.gov/documents/shpo/national-register/MarcusGarveyParkManhattanNewYorkCo.pdf
+https://www.thorntontomasetti.com/project/harlem-fire-watchtower
 https://www.nycgovparks.org/parks/morningside-park/highlights/19582
 https://harlemriverpark.weebly.com/gallery.html
 https://www.bridgeandtunnelclub.com/bigmap/brooklyn/bushwick/heissertriangle/index.htm
+
+Additional walks use the same OpenMapTiles / OpenFreeMap geometry and
+© OpenStreetMap contributors (ODbL). The Chinese Scholar’s Garden includes
+OSM paths, walls and footprints near way 55576393. Fort Greene uses the
+mapped northwest stair alignment (1803324270). Historic dimensions, site
+plans and photo references informed the original modeled exteriors:
+https://snug-harbor.org/things-to-do/outdoor-exploration/chinese-scholars-garden/
+https://nycgovparks.org/parks/fort-greene-park/monuments/1222
+https://archive.org/details/programofdedicat00unse_0
+https://www.carlschurzparknyc.org/hoopstairs
+https://commons.wikimedia.org/wiki/File:Gracie_East_front_summer_jeh.jpg
+https://s-media.nyc.gov/agencies/lpc/lp/0004.pdf (Prospect Park Boathouse)
+https://historicbridges.org/bridges/browser/?bridgebrowser=newyork/pplullwaterbridge/
+https://s-media.nyc.gov/agencies/lpc/lp/1925.pdf (Unisphere)
+https://historichousetrust.org/houses/edgar-allan-poe-cottage/
+https://tmarch.com/poe
+Playground equipment is illustrative, fitted to mapped playground polygons.
+Landscape, grade changes, plants, sculpture, lighting, finishes and summer
+water effects are interpretations, not inventories or operating conditions.

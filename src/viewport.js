@@ -30,6 +30,12 @@ import { broadwayEl } from './broadway-el.js'
 import { jTrain } from './j-train.js'
 import { wonderville } from './wonderville.js'
 import { heisser } from './heisser.js'
+import { prospect } from './prospect.js'
+import { unisphere } from './unisphere.js'
+import { poe } from './poe.js'
+import { snug } from './snug.js'
+import { schurz } from './schurz.js'
+import { fortgreene } from './fortgreene.js'
 import { grange } from './grange.js'
 import { farm } from './farm.js'
 import { maria } from './maria.js'
@@ -89,14 +95,21 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     invalidate,
   )
   const scenes = [
-    { area: { x: 7255, z: 1695 }, models: { heisser } },
-    { area: { x: 4639, z: -11506 }, models: { grange } },
-    { area: { x: 5886, z: -10950 }, models: { farm } },
-    { area: { x: 6753, z: 1199 }, models: { maria } },
-    { area: { x: 7819, z: 337 }, models: { grover } },
-    { area: { x: 5154, z: -12285 }, models: { jackie } },
-    { area: { x: 5088, z: -10042 }, models: { marcus } },
-    { area: { x: 3788, z: -9999 }, models: { morningside } },
+    { garden: true, area: { x: 3259, z: 5912 }, models: { prospect } },
+    { garden: true, area: { x: 13401, z: -3612 }, models: { unisphere } },
+    { garden: true, area: { x: 9251, z: -16889 }, models: { poe } },
+    { garden: true, area: { x: -8480, z: 7970 }, models: { snug } },
+    { garden: true, area: { x: 5094, z: -6816 }, models: { schurz } },
+    { garden: true, area: { x: 2394, z: 2467 }, models: { fortgreene } },
+
+    { garden: true, area: { x: 7255, z: 1695 }, models: { heisser } },
+    { garden: true, area: { x: 4639, z: -11506 }, models: { grange } },
+    { garden: true, area: { x: 5886, z: -10950 }, models: { farm } },
+    { garden: true, area: { x: 6753, z: 1199 }, models: { maria } },
+    { garden: true, area: { x: 7819, z: 337 }, models: { grover } },
+    { garden: true, area: { x: 5154, z: -12285 }, models: { jackie } },
+    { garden: true, area: { x: 5088, z: -10042 }, models: { marcus } },
+    { garden: true, area: { x: 3788, z: -9999 }, models: { morningside } },
 
     { area: { x: -772, z: 242 }, campus: true, models: { pac, oneWTC, libertyPark, plaza } },
     { area: { x: 1580, z: -4980 }, models: { times } },
@@ -119,13 +132,18 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
         q &&
         (district.campus
           ? Math.hypot(q.x - area.x, q.z - area.z) < 2200
-          : q.y < 300 && Math.hypot(q.x - area.x, q.z - area.z) < 650)
+          : district.garden
+            ? // The base shells under these models are removed even in flight.
+              // Keep their replacements in view as a park fills the frame.
+              Math.hypot(q.x - area.x, q.z - area.z) < Math.max(650, 1.22 * q.y)
+            : q.y < 300 && Math.hypot(q.x - area.x, q.z - area.z) < 650)
       if (!district.group && (near(p) || near(target))) {
         const group = (district.group = new THREE.Group())
         scene.add(group)
         district.surfaces = models.washington ? [fenceSurface(dogRunFences)] : []
         for (const [name, build] of Object.entries(models)) {
           const batch = build()
+          if (district.garden || name === 'washington') lights.addGarden(batch)
           const object = mesh(batch, material)
           if (name === 'broadwayEl') district.station = object
           if (name === 'jTrain') district.train = object
@@ -235,8 +253,8 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     uniforms.dusk.value = Number(mode === 'sunset')
     uniforms.night.value = Number(mode === 'night')
     uniforms.time.value = now * 0.001
-    lights.update(p, street.lamps, mode === 'night' || mode === 'sunset', park?.ground, detail.signs)
     updateDistricts(p, target)
+    lights.update(p, street.lamps, mode === 'night' || mode === 'sunset', park?.ground, detail.signs)
     const nearSquare = p.y < 220 && Math.hypot(p.x - 1130, p.z + 2420) < 475
     if (nearSquare && !square) {
       square = mesh(unionPark(), material)
