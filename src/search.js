@@ -11,6 +11,9 @@ const aliases = {
   'Tom’s Restaurant': ['Toms', "Tom's Restaurant", 'Broadway and 112th'],
   'Yorkville Bank': ['Yorkville', 'Upper East Side', 'UES'],
 
+  'Washington Square Dog Run': ['Dog park', 'Dog run', 'WSP dogs'],
+  'Robin Kovary Run for Small Dogs': ['Small dog run'],
+  'Washington Square Chess Tables': ['Chess', 'Chess plaza'],
   'Washington Square Park': ['Greenwich Village', 'NYU', 'WSP'],
   'Kosciuszko Street · J': ['Kosciuszko St', 'J train'],
   'Wonderville · Broadway': ['Wonderville', '1186 Broadway', 'Bushwick', 'Bed Stuy'],

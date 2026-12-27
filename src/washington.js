@@ -522,6 +522,6 @@ export function washington() {
   lettering(arch)
   mapped.wells.forEach((well, i) => treeWell(frame(m, well), i))
   fountain(frame(m, mapped.fountain), m)
-  parkFixtures(m, () => grade + 0.018, mapped)
+  parkFixtures(m, () => grade + 0.018, { lamps: mapped.lamps, benches: [] })
   return m.pack()
 }

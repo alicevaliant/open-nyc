@@ -11,6 +11,10 @@ import { yorkville } from './yorkville.js'
 import { apollo } from './apollo.js'
 import { toms } from './toms.js'
 import { underBridge } from './spiral.js'
+import { squareGrounds, fenceSurface } from './square-grounds.js'
+import { squareSeats } from './square-seats.js'
+import { dogRuns, dogRunFences } from './dog-runs.js'
+import { parkHouseContains } from './park-house.js'
 import { washington } from './washington.js'
 import { broadwayEl } from './broadway-el.js'
 import { jTrain } from './j-train.js'
@@ -68,7 +72,7 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     { area: { x: 4190, z: -7148 }, models: { yorkville } },
     { area: { x: 4536, z: -10687 }, models: { apollo } },
     { area: { x: 3245, z: -10190 }, models: { toms } },
-    { area: districts.village, models: { washington } },
+    { area: districts.village, models: { washington, squareGrounds, squareSeats, dogRuns } },
     { area: districts.broadway, models: { broadwayEl, wonderville, jTrain } },
   ]
   function updateDistricts(p, target) {
@@ -78,7 +82,7 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
       if (!district.group && (near(p) || near(target))) {
         const group = (district.group = new THREE.Group())
         scene.add(group)
-        district.surfaces = []
+        district.surfaces = models.washington ? [fenceSurface(dogRunFences)] : []
         for (const [name, build] of Object.entries(models)) {
           const batch = build()
           const object = mesh(batch, material)
@@ -94,6 +98,7 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
   }
   function walkGrade(x, z, h) {
     if (underBridge(x, z)) return -0.65
+    if (parkHouseContains(x, z)) h = -0.845
     for (const { area, surfaces } of scenes)
       if (surfaces && Math.abs(x - area.x) < 500 && Math.abs(z - area.z) < 500)
         for (const sample of surfaces) h = sample(x, z, h)

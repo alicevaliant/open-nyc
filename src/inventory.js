@@ -1,5 +1,6 @@
 import { loadBytes } from './data.js'
 import { cathedral } from './cathedral.js'
+import { parkHouse } from './park-house.js'
 import { spiral } from './spiral.js'
 
 // Share optional inventories across this worker's tile requests, not the
@@ -20,6 +21,17 @@ export function inventory(name) {
 // These are specific to the checked-in vector tile revision. The museum is
 // one of eight buildings encoded as a single multipolygon, not the whole ID.
 export function shellFor(key) {
+  // This building crosses a tile edge. Both clipped halves need the same shell.
+  if (key === '4824,6158' || key === '4824,6159') {
+    const north = key === '4824,6158'
+    return (id, a, extent) =>
+      id === (north ? 2478507060 : 75976580) &&
+      extent === 4096 &&
+      a.x === 1037 &&
+      a.y === (north ? 4066 : -30)
+        ? parkHouse
+        : null
+  }
   if (key === '4826,6155')
     return (id, a, extent) =>
       id === 2669159600 && extent === 4096 && a.x === 218 && a.y === 3548 ? spiral : null

@@ -29,7 +29,13 @@ Independence Flagstaff: https://www.nycgovparks.org/parks/union-square-park/monu
 
 Neighborhood walks: © OpenStreetMap contributors (ODbL 1.0), via Overpass
 2026-12-27 UTC. Mapped features include:
-- Washington Square Park: arch, fountain, benches and lamps (scripts/washington.py).
+- Washington Square Park: arch, fountain and lamps (scripts/washington.py).
+  Benches, chess and picnic tables, planted beds and railings: Overpass out geom
+  (scripts/square-grounds.py and scripts/square-seats.py, 2026-12-27).
+  Park House way 248166302; dog runs 336863051 and 1232818504, gates and
+  fences. Geometry © OpenStreetMap contributors, ODbL. Furniture, dogs,
+  finishes and proportions are illustrative. Park House reference: BKSK,
+  https://bkskarch.com/work/washington-square-park-house/
   Arch inscriptions: NYC Parks, https://www.nycgovparks.org/parks/washington-square-park/monuments/1657
 - BMT Jamaica Line tracks and Kosciuszko Street platforms and entrances.
 
