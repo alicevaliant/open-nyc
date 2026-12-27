@@ -39,6 +39,8 @@ export function nearbyTrim(geometries, p) {
       const t = clamp(((p.x - x) * u + (p.z - z) * v) / (u * u + v * v), 0, 1)
       const distance = Math.hypot(p.x - x - t * u, p.z - z - t * v)
       if (distance > 96) continue
+      // The custom Wonderville frontage occupies just this edge, not its whole tile feature.
+      if (Math.hypot(x + u / 2 - 6447.21, z + v / 2 - 2392.19) < 0.2) continue
       const length = Math.hypot(u, v),
         height = pos[a + 7],
         bays = info[a + 3] - info[a]

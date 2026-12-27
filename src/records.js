@@ -20,6 +20,11 @@ async function index(base) {
   const rows = await new Response(
     bytes[0] === 31 && bytes[1] === 139 ? stream.pipeThrough(new DecompressionStream('gzip')) : stream,
   ).json()
+  return footprintIndex(rows)
+}
+
+// Expand delta-encoded outlines in place, also used by the offline shop fitter.
+export function footprintIndex(rows) {
   const cells = new Map()
   for (const row of rows) {
     let x = 0,
@@ -160,6 +165,9 @@ export async function loadRecords(base, x, y) {
   if (x < 4811 || x > 4838 || y < 6145 || y > 6176) return empty
   const { cells } = (await getIndex(base)) || {}
   if (!cells) return empty
+  return tileMatcher(cells, x, y)
+}
+export function tileMatcher(cells, x, y) {
   return (feature, rings) => {
     if (!rings) {
       // OpenMapTiles often groups independent buildings of the same height.

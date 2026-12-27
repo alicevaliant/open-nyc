@@ -5,6 +5,7 @@ import { cameraFrustum, districts } from './culling.js'
 import { shell } from './shell.js'
 import { streetShadows } from './occlusion.js'
 import { maxTiles } from './budget.js'
+import { streetCanopy } from './blocks.js'
 import { grove } from './grove.js'
 import { bundled } from './data.js'
 import { liftBuildings } from './relief.js'
@@ -64,7 +65,7 @@ export function stream(scene, material, onChange, localOnly = false) {
         if (ground) liftBuildings(o.geometry, ground)
         applySelection(o.geometry, selection, entries)
       }
-      const points = batches[0].crowns
+      const points = streetCanopy(key, batches[0].crowns)
       if (points?.length) {
         const trees = []
         for (let i = 0; i < points.length; i += 4)

@@ -77,6 +77,7 @@ export async function subway(view, localOnly, invalidate, go, exit) {
       union.includes(station.id)
         ? graph.stops.get('635').entries[0]
         : station.entries.find((e) => e.type === 'Stair') || station,
+      station.id,
     )
   function square() {
     choose(graph.stops.get('R20'))

@@ -6,7 +6,11 @@ import { locationLabel } from './wayfinding.js'
 // No new loader or animation loop. While landing, the viewport prioritizes
 // this target and its existing tile callbacks wake the next frame.
 export function pedestrian(view, p) {
-  const surface = citySurface(view)
+  const ground = citySurface(view)
+  function surface(x, z) {
+    const y = ground(x, z)
+    return y === null || !view.walkGrade ? y : view.walkGrade(x, z, y)
+  }
   function nearby(point, reach) {
     const tiles = new Set()
     for (const dx of [-reach, 0, reach])

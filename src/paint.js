@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { lightField } from './light-field.js'
 import { skyColor } from './fog.js'
 import { samplePhoto } from './aerial.js'
 
@@ -22,7 +23,9 @@ float noise(vec2 p){
 `
 
 export function paint(imagery) {
+  const lights = lightField()
   const uniforms = {
+    ...lights.uniforms,
     ...imagery.uniforms,
     dusk: { value: 0 },
     night: { value: 0 },
@@ -60,11 +63,14 @@ export function paint(imagery) {
       #ifdef USE_INSTANCING
         local=instanceMatrix*local;
       #endif
-      world=(modelMatrix*local).xyz; info=detail; selected=step(9.,detail.z); info.z-=10.*selected; color=tint;
+      world=(modelMatrix*local).xyz; info=detail; selected=step(9.5,detail.z); info.z-=10.*selected; color=tint;
       // Decode the fitted layout before interpolation (see wallPlan).
       float bits=fract(info.z)*65536.;
       facade=vec3(floor(bits/4096.),mod(bits,2048.)/256.,step(2048.,mod(bits,4096.))*.5);
-      gl_Position=projectionMatrix*viewMatrix*vec4(world,1.);
+      // Subtract before rotation/projection. A combined city-scale matrix
+      // loses the depth differences between nearby millimetre paint layers.
+      vec3 eye=mat3(viewMatrix)*(world-cameraPosition);
+      gl_Position=projectionMatrix*vec4(eye,1.);
     }`,
     fragmentShader:
       air +
@@ -72,7 +78,8 @@ export function paint(imagery) {
       `
     uniform float time, highlight, story, cutaway;
     varying float selected;
-    uniform sampler2D parkMap;
+    uniform sampler2D parkMap, streetMap;
+    uniform vec2 streetOrigin;
     varying vec3 info,color,facade;
     vec3 water(vec3 dir){
       float slant=clamp(-dir.y,0.,1.);
@@ -124,8 +131,9 @@ export function paint(imagery) {
       }
       bool openWater=info.z>2.5&&info.z<3.5;
       bool parkWater=park&&land.b>land.r;
-      if(info.z>2.5 && !parkWater && (!openWater || night<1.))photo=photoAt(world.xz);
-      if(openWater) col=mix(water(view/max(d,.001)),photo.rgb,photo.a*(1.-night)*.94);
+      if(info.z>2.5 && info.z<8.5 && !parkWater && (!openWater || night<1.))photo=photoAt(world.xz);
+      if(info.z>8.5) col=color*(1.+.25*night);
+      else if(openWater) col=mix(water(view/max(d,.001)),photo.rgb,photo.a*(1.-night)*.94);
       else {
         if(info.z>7.5){
           col*=.85+.19*noise(world.xz*.061)+.11*noise(world.xz*.54);
@@ -315,6 +323,14 @@ export function paint(imagery) {
           col=mix(col,shellColor,fade);
           glow=mix(glow,shellGlow,fade);
         }
+        // Broad, broken shadow of the Jamaica Line. No shadow-map pass.
+        if(world.y<6. && abs(world.x-6446.)<365. && d<220.){
+          vec2 el=mat2(.8,-.6,.6,.8)*(world.xz-vec2(6445.79,2376.28));
+          float span=1.-smoothstep(413.,420.,abs(el.x));
+          float rail=1.-smoothstep(5.7,8.2,abs(el.y-.2));
+          float gap=smoothstep(.1,.27,abs(fract(el.x)-.5))*(1.-smoothstep(10.,32.,d));
+          light*=1.-span*rail*(.39-.12*gap)*(1.-night)*(1.-smoothstep(160.,220.,d));
+        }
         vec3 shaded=col*light+vec3(.065,.085,.145)*max(0.,1.-light);
         vec3 evening=shaded*vec3(1.10,.80,.63)+vec3(.055,.026,.083);
         vec3 dark=shaded*vec3(.16,.23,.34)+vec3(.014,.022,.05);
@@ -324,11 +340,18 @@ export function paint(imagery) {
           dark=mix(dark,shaded,smoothstep(1.19,1.34,light));
         #endif
         col=palette(shaded,evening,dark)+glow*vec3(1.,.77,.47)*(night*.80+dusk*.24);
+        // One local diffuse lookup, after material detail and before selection.
+        if(night+dusk>0. && cutaway<.5 && !parkWater && cameraPosition.y<125. && d<94.){
+          vec4 spill=textureLod(streetMap,(world.xz-streetOrigin)/256.,0.);
+          float h=world.y-spill.a*51.;
+          float pool=(1.-smoothstep(1.4,7.6,h))*(1.-smoothstep(64.,94.,d));
+          col+=spill.rgb*(.16+.75*shaded)*pool*(night+.22*dusk);
+        }
       }
       col=mix(col,vec3(1.,.39,.08),.19*selected*highlight);
       if(cutaway>.5)col=vec3(.035,.083,.14)+vec3(.21,.32,.41)*dot(col,vec3(.25,.6,.15));
       gl_FragColor=vec4(col,1.);
     }`,
   })
-  return { sky, material, uniforms }
+  return { sky, material, uniforms, lights }
 }

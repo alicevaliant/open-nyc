@@ -19,6 +19,17 @@ Open http://127.0.0.1:5180/. Pick the correct borough and ZIP from the results. 
 
 Landmark search includes local aliases like **FiDi**, **5th & 34th** and **ESB**. Use the arrow keys and Enter to pick a result. The normal viewer sends unmatched address queries to NYC Planning GeoSearch. It requests nearby building and tree records from NYC Open Data, city imagery and survey geometry from ArcGIS, and vector map tiles from OpenFreeMap beyond the bundled area. These services can infer the area being viewed.
 
+## Neighborhood walks
+
+Drag to look, walk with WASD, or press **Move** and steer. Press **G** to fly back up.
+
+- [Washington Square Park](http://127.0.0.1:5180/#walk=washington-square): round the fountain and walk under the Arch. [Look back from Fifth Avenue](http://127.0.0.1:5180/#walk=arch) to see the sculptures.
+- [Wonderville](http://127.0.0.1:5180/#walk=wonderville): try Night for the window glow and the bulbs under the awning, then follow Broadway northwest to the [Kosciuszko Street stairs](http://127.0.0.1:5180/#walk=kosciuszko). Tap the stairs to enter the subway viewer.
+
+Each walk adds detail within about 380 m of its center. Tap a building to see its tax lot’s use where available. A single lot can include several tenants: Wonderville and the deli next door share a roof. The Broadway storefront draws on 2019–23 photos, not a current survey. Night and Sunset add pools of light around nearby lamps and shop windows.
+
+`python3 scripts/records.py --wonderville` refreshes building records within 650 m of 1186 Broadway. `python3 scripts/uses.py` estimates housing, retail and other uses from PLUTO for Manhattan and the two Brooklyn extracts. Run both before regenerating the walks. `node scripts/neighborhoods.js` fits mapped shop names to nearby street walls and filters NYC Forestry trees against the bundled streets and buildings. `python3 scripts/washington.py` refreshes the park fixtures. Shop placements, tree heights, architecture and the parked J train are illustrations, not live observations.
+
 ## Union Square and the subway
 
 [Start on East 14th Street](http://127.0.0.1:5180/#walk=union-square). Tap the subway sign to step onto the Lexington Avenue platform. Drag to look around and use WASD to walk along the platform edge. **Cutaway** or Esc brings you back above it. **Street** finds a nearby sidewalk. For benches, lamps and ironwork, try the [park plaza](http://127.0.0.1:5180/#walk=union-park).

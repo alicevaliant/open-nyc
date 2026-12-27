@@ -54,7 +54,7 @@ export function frontage(roads) {
 // trim mesh. Store the role and pitch in the unused fraction of the kind
 // channel. Binary fractions survive the +10 selection marker in Float32.
 export const roles = ['plain', 'blank', 'side', 'shop', 'loft', 'row', 'glass', 'lobby']
-export function wallPlan(length, height, kind, width, floors, year, front) {
+export function wallPlan(length, height, kind, width, floors, year, front, use) {
   const total = height + 0.68
   const reported = total / Math.round(floors)
   const n =
@@ -74,6 +74,14 @@ export function wallPlan(length, height, kind, width, floors, year, front) {
               ? 4
               : 3
   if (role >= 3 && front && kind !== 2) role = roles.indexOf(front)
+  // Tax-lot use overrides guessed shop windows, not party walls or courtyards.
+  // A mixed lot can have shops downstairs and residential windows above.
+  if (width && length >= 4 && total >= 2.65) {
+    if (use === 'house') role = 5
+    if (use === 'apartment' || use === 'office') role = 7
+    if (use === 'mixed' || use === 'retail') role = 3
+    if (use === 'other') role = 2
+  }
   const bays = Math.max(1, Math.round(length / (kind === 2 ? 2.15 : role === 5 ? 2.45 : 2.85)))
   const pitch = clamp(Math.round((256 * total) / n), 512, 2047)
   const left = role === 5 ? 0 : -bays * 0.5

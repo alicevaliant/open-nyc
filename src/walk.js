@@ -20,6 +20,24 @@ const sidewalk = (h) => (h >= -1.04 && h <= -0.98) || (h >= -0.71 && h <= -0.64)
 export function landing(tiles, target, surface) {
   // The mapped plaza is a pedestrian path, not a vehicle curb. Prefer the
   // surveyed stop only while the whole footprint still sits on that path.
+  if (target.streetView?.entry) {
+    const {
+        x,
+        z,
+        streetView: { yaw, pitch },
+      } = target,
+      h = surface(x, z)
+    if (
+      h !== null &&
+      h >= -1.1 &&
+      h <= -0.6 &&
+      footprint.every(([a, b]) => {
+        const y = surface(x + a, z + b)
+        return y !== null && Math.abs(y - h) < 0.38
+      })
+    )
+      return { x, z, y: h + eye, yaw, pitch }
+  }
   if (target.streetView?.plaza) {
     const { x, z } = target
     const path = (x, z) => Math.abs(surface(x, z) + 1.05) < 0.01

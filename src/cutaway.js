@@ -306,9 +306,11 @@ export function subwayModel(view, graph) {
   const entrances = [],
     surface = citySurface(view)
   function pick(ndc) {
-    if (!stairs.visible) return
     const ray = new T.Raycaster()
     ray.setFromCamera(ndc, view.camera)
+    ray.far = 28
+    const station = view.pickStation(ray)
+    if (station || !stairs.visible) return station
     ray.far = 14
     const hit = ray.intersectObject(stairs, false)[0]
     return hit && entrances[hit.instanceId]
@@ -322,6 +324,7 @@ export function subwayModel(view, graph) {
         for (const e of s.entries) {
           if (
             stairs.count >= 24 ||
+            s.id === 'J31' ||
             !e.type.startsWith('Stair') ||
             Math.hypot(e.x - p.x, e.z - p.z) > 170
           )

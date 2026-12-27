@@ -30,6 +30,8 @@ export function trim(m, wall, budget) {
     story = (height - sidewalk) / floors
   const seed = Math.abs(Math.imul(Math.round(x * 8), 214013) ^ Math.imul(Math.round(z * 8), 2531011))
   const [stone, base] = palettes[style]
+  // Save triangles for the next frontage when the hardware is too small to see.
+  const close = (wall.distance ?? 0) < 40
   const finish = wall.finish || 0
   const accent = (finish >> 3) & 3
   const masonry =
@@ -128,6 +130,8 @@ export function trim(m, wall, budget) {
         d = 1.22 - i * 0.28
       box(a, b, y, y + 0.14, 0.018, d, i % 2 ? masonry : shade)
     }
+    // Prioritize both handrails and the door surround over extra ironwork.
+    const spindles = close && used + 2 * (12 + 6) + 30 <= budget
     for (const u of [a + 0.07, b - 0.07]) {
       if (used + 12 > budget) break
       box(u - 0.025, u + 0.025, sidewalk + 0.14, sidewalk + 0.89, 1.115, 1.17, iron)
@@ -141,6 +145,24 @@ export function trim(m, wall, budget) {
         iron,
         0.83,
       )
+      if (spindles) {
+        // One iron spindle on each remaining tread, up to the sloped rail.
+        for (let i = 1; i <= 3; i++) {
+          const d = 1.14 - i * 0.28
+          const foot = sidewalk + (i + 1) * 0.14
+          const tip = sidewalk + 0.87 + i * 0.1075
+          quad(
+            [
+              [u, foot, d - 0.018],
+              [u, foot, d + 0.018],
+              [u, tip, d + 0.018],
+              [u, tip, d - 0.018],
+            ],
+            iron,
+            light,
+          )
+        }
+      }
     }
   } else if (style === 'shop') {
     const count = Math.min(3, Math.max(1, Math.round(length / 5.1)))
@@ -232,11 +254,12 @@ export function trim(m, wall, budget) {
   const row = style === 'row'
   const entry = row ? bay / 2 : length / 2
   const jamb = (row ? 0.24 : 0.33) * bay
+  const sill = sidewalk + (row ? 0.56 : 0)
   const head = sidewalk + Math.min(story * 0.88, row ? 3.71 : 3.15)
   if (used + 30 <= budget) {
     for (const side of [-1, 1]) {
       const u = entry + side * jamb
-      box(u - 0.055, u + 0.055, sidewalk + (row ? 0.56 : 0), head, 0.022, 0.147, row ? masonry : iron)
+      box(u - 0.055, u + 0.055, sill, head, 0.022, 0.147, row ? masonry : iron)
     }
     box(
       entry - jamb - 0.13,
@@ -247,6 +270,49 @@ export function trim(m, wall, budget) {
       0.24,
       row ? masonry : 0xb8996b,
     )
+  }
+  if (close && (row || style === 'lobby') && used + 32 <= budget) {
+    // Follow paint.js's transom and paired pulls, leaving the lit glass exposed.
+    const rail = sill + Math.min(2.21, (head - sill) * 0.79)
+    const brass = 0xd6ad67
+    const wood = seed % 2 ? 0x743d31 : 0x28564f
+    const frame = row ? wood : iron
+    box(entry - jamb, entry + jamb, rail - 0.033, rail + 0.033, 0.018, 0.09, frame)
+    front(entry - 0.036, entry + 0.036, sill, head, 0.048, frame)
+    for (const side of [-1, 1]) {
+      const u = entry + side * bay * 0.065
+      const w = bay * 0.012
+      box(u - w, u + w, sill + 0.85, sill + 1.35, 0.018, 0.115, brass)
+    }
+    if (row && used + 18 <= budget) {
+      // Raised timber panels with a recessed border and one brass letter slot.
+      front(entry - jamb, entry + jamb, sill, sill + 0.86, 0.026, wood)
+      for (const side of [-1, 1]) {
+        const u = entry + side * bay * 0.108
+        const w = bay * 0.076
+        front(u - w, u + w, sill + 0.1, sill + 0.77, 0.04, wood, light * 0.48)
+        front(u - w + 0.035, u + w - 0.035, sill + 0.14, sill + 0.73, 0.058, wood)
+        top(u - w + 0.035, u + w - 0.035, sill + 0.73, 0.04, 0.058, wood)
+      }
+      const slot = entry - bay * 0.108
+      front(slot - 0.13, slot + 0.13, sill + 0.56, sill + 0.64, 0.072, brass)
+      front(slot - 0.11, slot + 0.11, sill + 0.58, sill + 0.61, 0.082, iron)
+    } else if (!row && used + 32 <= budget) {
+      // Kick plates and a bank of buzzers mounted on the outer jamb.
+      for (const side of [-1, 1]) {
+        const u = entry + side * jamb * 0.5
+        const w = jamb * 0.5 - 0.05
+        front(u - w, u + w, sill + 0.02, sill + 0.19, 0.045, 0x967449)
+      }
+      const u = entry - jamb
+      box(u - 0.1, u + 0.1, sill + 1.02, sill + 1.47, 0.14, 0.21, 0xa9a392)
+      front(u - 0.075, u + 0.075, sill + 1.34, sill + 1.44, 0.22, iron)
+      for (let i = 0; i < 4; i++) {
+        const y = sill + 1.06 + i * 0.07
+        front(u - 0.075, u + 0.02, y, y + 0.033, 0.22, 0xf3e8cd)
+        front(u + 0.04, u + 0.075, y, y + 0.033, 0.23, iron)
+      }
+    }
   }
   if (accent === 2 && used + 30 <= budget) {
     // Greek Revival: a broad entablature and a shallow projecting crown.

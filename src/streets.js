@@ -6,7 +6,8 @@ import { cart, boxes } from './vendors.js'
 import { fixture } from './curbside.js'
 
 // Shared by map and game. Only local geometry is drawn, in one paving
-// batch and one instanced draw per model. No extra passes or textures.
+// batch and one instanced draw per model. Lamp heads follow the full layout,
+// not the view-dependent subset of visible poles.
 export function streets(scene, material, mesh) {
   const models = new Map(),
     batches = []
@@ -52,6 +53,7 @@ export function streets(scene, material, mesh) {
     const { paving, items } = layout(tiles, p)
     state.paving = mesh(paving, material)
     root.add(state.paving)
+    state.lamps = []
     state.cars = []
     state.furniture = []
     for (const batch of batches) batch.items.length = 0
@@ -63,7 +65,10 @@ export function streets(scene, material, mesh) {
       const bounds = batch.object.geometry.boundingBox.clone().applyMatrix4(matrix)
       bounds.expandByScalar(0.05)
       batch.items.push({ matrix, bounds, slot: -1 })
-      if (type === 'cart' || type === 'boxes') {
+      if (type === 'lamp') {
+        // Centre of the diffuser in curbside.js is 1.8 m along local -Z.
+        state.lamps.push({ x: x - 1.8 * matrix.elements[8], z: z - 1.8 * matrix.elements[10] })
+      } else if (type === 'cart' || type === 'boxes') {
         const cart = type === 'cart'
         state.furniture.push({
           x,
@@ -78,7 +83,13 @@ export function streets(scene, material, mesh) {
         const [body] = fleet[type]
         const height = body === 'suv' ? 1.78 : body === 'van' ? 2.24 : 1.48
         // Vehicle forward is local -Z: use the rotation already in the matrix.
-        state.cars.push({ x, z, top: y + height, dx: -matrix.elements[8], dz: -matrix.elements[10] })
+        state.cars.push({
+          x,
+          z,
+          top: y + height,
+          dx: -matrix.elements[8],
+          dz: -matrix.elements[10],
+        })
       }
     }
   }
@@ -86,6 +97,7 @@ export function streets(scene, material, mesh) {
     root.visible = p.y < 125 && tiles.length > 0
     if (!root.visible) {
       anchor = null
+      state.lamps = undefined
       return
     }
     if (!sameLayout(p, tiles)) refresh(p, tiles)

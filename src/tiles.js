@@ -17,7 +17,7 @@ export function* features(layer) {
 }
 
 // detail = fitted bays or distance along facade, directional light, surface kind.
-// -2 paving, -1 asphalt, 0 details, 1 masonry, 2 glass, 3 water, 4 streets, 5 roofs, 6 terrain, 7 survey, 8 park.
+// -2 paving, -1 asphalt, 0 details, 1 masonry, 2 glass, 3 water, 4 streets, 5 roofs, 6 terrain, 7 survey, 8 park, 9 luminous lettering.
 export class Batch {
   buildings = []
   pos = []
@@ -99,7 +99,7 @@ export function buildTile(data, tx, ty, match = () => null) {
   return buildLayers(decode(data), tx, ty, match)
 }
 
-export function buildLayers(layers, tx, ty, match, walls) {
+export function buildLayers(layers, tx, ty, match, walls, uses) {
   const main = new Batch(),
     near = new Batch(),
     mid = new Batch()
@@ -174,7 +174,16 @@ export function buildLayers(layers, tx, ty, match, walls) {
           if (base < 0 && (kind === 1 || kind === 2)) {
             const width =
               ring === rings[0] && len >= 4 ? roadWidth((x + X) / 2, (z + Z) / 2, dx / len, dz / len) : 0
-            const plan = wallPlan(len, y, kind, width, record?.floors, record?.year, exterior?.front)
+            const plan = wallPlan(
+              len,
+              y,
+              kind,
+              width,
+              record?.floors,
+              record?.year,
+              exterior?.front,
+              uses?.get(record?.bbl),
+            )
             left = plan.left
             right = left + plan.bays
             code = plan.code
@@ -205,7 +214,8 @@ export function buildLayers(layers, tx, ty, match, walls) {
     }
   }
 
-  for (const f of features(layers.water)) if (f.type === 3) polygon(f, main, 0, 0x499ebb, 3)
+  for (const f of features(layers.water))
+    if (f.type === 3 && f.id !== 9599296172) polygon(f, main, 0, 0x499ebb, 3)
   for (const layer of ['park', 'landcover', 'landuse']) {
     for (const f of features(layers[layer])) {
       if (f.type !== 3) continue
@@ -217,6 +227,8 @@ export function buildLayers(layers, tx, ty, match, walls) {
   for (const f of features(layers.transportation)) {
     const { class: type, brunnel } = f.properties
     if (brunnel === 'tunnel' || deckIds.has(f.id)) continue
+    if (f.id === 8047149132 || f.id === 8047149142 || f.id === 14943873890 || f.id === 14943873850)
+      continue // Kosciuszko St
     const raised = brunnel === 'bridge' || type === 'pier'
     if (f.type === 3 && raised) {
       polygon(f, main, 1, 0xd0c7bb, 6)
@@ -310,6 +322,13 @@ export function buildLayers(layers, tx, ty, match, walls) {
       continue
     }
     for (const rings of classifyRings(f.loadGeometry())) {
+      // The Arch shares a tile feature with unrelated buildings. Omit only its ring.
+      if (f.id === 33574370) {
+        const a = rings[0][0],
+          x = x0 + (a.x * TILE) / f.extent,
+          z = z0 + (a.y * TILE) / f.extent
+        if (Math.hypot(x - 574, z + 1924) < 14) continue
+      }
       const record = match(f, rings)
       // Keep setbacks and spires. Only replace low, ground-based massing when
       // there's a city height; don't turn a neighboring podium into a tower.

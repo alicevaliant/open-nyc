@@ -4,6 +4,12 @@ import { harbor } from './landmarks.js'
 import { stream, mesh } from './world.js'
 import { aerial } from './aerial.js'
 import { paint } from './paint.js'
+import { washington } from './washington.js'
+import { broadwayEl } from './broadway-el.js'
+import { jTrain } from './j-train.js'
+import { wonderville } from './wonderville.js'
+import { districts, walkSurface } from './blocks.js'
+import { shopfronts } from './shopfronts.js'
 import { unionPark } from './union-park.js'
 import { buildPark } from './park.js'
 import { streetFronts } from './fronts.js'
@@ -21,12 +27,58 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
   const scene = new THREE.Scene()
   const camera = new THREE.PerspectiveCamera(44, 1, options.near ?? 2, 10000)
   const imagery = aerial(invalidate, localOnly)
-  const { sky, material, uniforms } = paint(imagery)
+  const { sky, material, uniforms, lights } = paint(imagery)
   const landmarks = mesh(harbor(new Batch()), material)
   scene.add(sky, landmarks)
   const fronts = streetFronts(scene, material, mesh)
   const street = streets(scene, material, mesh)
   const map = stream(scene, material, invalidate, localOnly)
+  const scenes = [
+    { area: districts.village, models: { washington } },
+    { area: districts.broadway, models: { broadwayEl, wonderville, jTrain } },
+  ]
+  function updateDistricts(p, target) {
+    for (const district of scenes) {
+      const { area, models } = district
+      const near = (q) => q && q.y < 300 && Math.hypot(q.x - area.x, q.z - area.z) < 650
+      if (!district.group && (near(p) || near(target))) {
+        const group = (district.group = new THREE.Group())
+        scene.add(group)
+        district.surfaces = []
+        for (const [name, build] of Object.entries(models)) {
+          const batch = build()
+          const object = mesh(batch, material)
+          if (name === 'broadwayEl') district.station = object
+          if (name === 'jTrain') district.train = object
+          group.add(object)
+          if (name !== 'jTrain') district.surfaces.push(walkSurface(name, batch))
+        }
+        group.add(shopfronts(area.signs, mesh, material))
+      }
+      if (district.group) district.group.visible = near(p)
+      if (district.train) district.train.visible = !uniforms.cutaway.value
+    }
+  }
+  function walkGrade(x, z, h) {
+    for (const { area, surfaces } of scenes)
+      if (surfaces && Math.abs(x - area.x) < 500 && Math.abs(z - area.z) < 500)
+        for (const sample of surfaces) h = sample(x, z, h)
+    return h
+  }
+  function pickStation(ray) {
+    for (const { station, group } of scenes) {
+      if (!station || !group.visible) continue
+      const hit = ray.intersectObject(station, false)[0]
+      if (!hit || hit.point.y < -0.25) continue
+      const { x, z, y } = hit.point
+      const u = x - 6445.79,
+        v = z - 2376.28,
+        s = 0.8 * u + 0.6 * v,
+        t = -0.6 * u + 0.8 * v
+      if (y < 5 && Math.abs(s + (t < 0 ? 55 : 72)) < 5 && Math.abs(Math.abs(t) - 8.76) < 1.4)
+        return 'J31'
+    }
+  }
   let park,
     loadingPark = false,
     showTrees = true
@@ -99,6 +151,8 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     uniforms.dusk.value = Number(mode === 'sunset')
     uniforms.night.value = Number(mode === 'night')
     uniforms.time.value = now * 0.001
+    lights.update(p, street.lamps, mode === 'night' || mode === 'sunset', park?.ground)
+    updateDistricts(p, target)
     const nearSquare = p.y < 220 && Math.hypot(p.x - 1130, p.z + 2420) < 475
     if (nearSquare && !square) {
       square = mesh(unionPark(), material)
@@ -150,6 +204,8 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     cityMaterial: material,
     landmarks,
     street,
+    walkGrade,
+    pickStation,
     tileAt: map.tileAt,
     nearbyBuildings: map.nearbyBuildings,
     select,

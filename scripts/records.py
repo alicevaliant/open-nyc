@@ -14,6 +14,8 @@ from pathlib import Path
 MANHATTAN = "bin between 1000000 and 1999999"
 BROOKLYN = "bin between 3000000 and 3999999 and within_box(the_geom,40.709,-74.006,40.676,-73.969)"
 LOT_BK = "borough='BK' and latitude between 40.675 and 40.710 and longitude between -74.007 and -73.968"
+WONDERVILLE = "bin between 3000000 and 3999999 and within_circle(the_geom,40.6924,-73.92746,650)"
+LOT_WONDERVILLE = "borough='BK' and latitude between 40.686 and 40.699 and longitude between -73.936 and -73.919"
 TARGET = Path(__file__).resolve().parents[1] / 'public' / 'records' / 'nyc.gz'
 
 
@@ -108,12 +110,22 @@ def additional_footprints(data):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--extend', action='store_true', help='Only add missing exterior footprints')
-    if parser.parse_args().extend:
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--extend', action='store_true', help='Only add missing exterior footprints')
+    mode.add_argument('--wonderville', action='store_true', help='Only refresh buildings within 650 m of Wonderville')
+    args = parser.parse_args()
+    if args.extend or args.wonderville:
         data = json.loads(gzip.decompress(TARGET.read_bytes()))
     else:
         data = [*records(MANHATTAN, "borough='MN'"), *records(BROOKLYN, LOT_BK)]
-    data.extend(list(additional_footprints(data)))
+    if not args.extend:
+        # Replace sparse exterior-only rows with detailed records for the same BIN.
+        by_bin = {row[0]: row for row in data}
+        for row in records(WONDERVILLE, LOT_WONDERVILLE):
+            by_bin[row[0]] = row
+        data = list(by_bin.values())
+    if not args.wonderville:
+        data.extend(list(additional_footprints(data)))
     data.sort(key=lambda row: row[0])
     TARGET.parent.mkdir(exist_ok=True)
     raw = json.dumps(data, separators=(',', ':')).encode()

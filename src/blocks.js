@@ -1,0 +1,51 @@
+import districts from './neighborhoods.json' with { type: 'json' }
+import { TILE, ORIGIN, rad, project } from './geo.js'
+import { indexSurface } from './surfaces.js'
+
+export { districts }
+// The original grove already owns the instancing and distance limits. Replace
+// estimated crowns within each inventory disk, once, in the owning tile.
+export function streetCanopy(key, points) {
+  const [tx, ty] = key.split(',').map(Number)
+  const x = (tx - ORIGIN[0]) * TILE,
+    z = (ty - ORIGIN[1]) * TILE
+  for (const area of Object.values(districts)) {
+    const { radius: r, plants } = area
+    if (area.x + r < x || area.x - r >= x + TILE || area.z + r < z || area.z - r >= z + TILE) continue
+    const next = []
+    for (let i = 0; i < points.length; i += 4)
+      if ((points[i] - area.x) ** 2 + (points[i + 2] - area.z) ** 2 > r * r)
+        next.push(points[i], points[i + 1], points[i + 2], points[i + 3])
+    for (const tree of plants)
+      if (tree[0] >= x && tree[0] < x + TILE && tree[1] >= z && tree[1] < z + TILE)
+        next.push(tree[0], tree[2], tree[1], tree[3])
+    points = new Float32Array(next)
+  }
+  return points
+}
+// Ignore overhead structure for walkers, not for aircraft. A box with no
+// horizontal faces at walking height needs its own solid footprint.
+const arch = project(-73.9971025, 40.7312347)
+function inside(x, z, angle, w, d) {
+  const c = Math.cos(angle * rad),
+    s = Math.sin(angle * rad)
+  return Math.abs(x * c + z * s) < w / 2 && Math.abs(z * c - x * s) < d / 2
+}
+export function walkSurface(name, { position, index }) {
+  const low = []
+  for (let i = 0; i < index.length; i += 3) {
+    const a = index[i],
+      b = index[i + 1],
+      c = index[i + 2]
+    if (Math.max(position[a * 3 + 1], position[b * 3 + 1], position[c * 3 + 1]) < 1.65) low.push(a, b, c)
+  }
+  const sample = indexSurface(position, low)
+  return (x, z, h) => {
+    if (name === 'washington') {
+      const u = x - arch.x,
+        v = z - arch.z
+      if (Math.abs(u * 0.843 + v * 0.538) > 4.4 && inside(u, v, 32.56, 20, 7.6)) return 3
+    }
+    return sample(x, z, h)
+  }
+}

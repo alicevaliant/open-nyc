@@ -27,6 +27,30 @@ Union Square Park: © OpenStreetMap contributors, ODbL 1.0, via Overpass
 Fixture profiles, elevations, paving and decorative details are illustrative.
 Independence Flagstaff: https://www.nycgovparks.org/parks/union-square-park/monuments/766
 
+Neighborhood walks: © OpenStreetMap contributors (ODbL 1.0), via Overpass
+2026-12-27 UTC. Mapped features include:
+- Washington Square Park: arch, fountain, benches and lamps (scripts/washington.py).
+  Arch inscriptions: NYC Parks, https://www.nycgovparks.org/parks/washington-square-park/monuments/1657
+- BMT Jamaica Line tracks and Kosciuszko Street platforms and entrances.
+
+scripts/neighborhoods.js uses NYC Forestry Tree Points (hn5i-inap, above)
+and OpenStreetMap shop names from OpenFreeMap. Tree heights and storefront
+sign locations are estimates.
+
+Tax-lot uses inferred from NYC PLUTO 26v3 (scripts/uses.py). A lot's use
+is not evidence of a particular tenant, entrance or occupied floor.
+Wonderville, 1186 Broadway: based on exterior photos, including Ruwan J.
+(Yelp, Feb 2023), the mural installation and a night view via Restaurantji.
+Original space illustration; no photographs or mural scans embedded.
+https://www.yelp.com/biz/wonderville-brooklyn
+https://holamimi.com/mural-collaboration-wonderville-nyc/
+https://www.restaurantji.com/ny/brooklyn/wonderville-/photos/
+Broadway tenant references: NYC restaurant inspections, NYS retail food
+store licenses and storefront photographs (Rafy's Home Appliances via
+BusinessYab). Names may have changed. Models and lighting are illustrative.
+https://data.cityofnewyork.us/d/43nn-pn8j
+https://data.ny.gov/d/9a8c-vfzj
+
 Subway: data obtained from the Metropolitan Transportation Authority (MTA).
 Station coordinates, schedule and representative shapes: GTFS subway feed,
 20261028-fall-2026-pick-with-long-term-supplements.
@@ -62,6 +86,7 @@ Vector tiles from OpenFreeMap, © OpenMapTiles.
 https://openfreemap.org/  https://openmaptiles.org/
 Bundled subset: https://tiles.openfreemap.org/planet/20261220_080001_pt/{z}/{x}/{y}.pbf
 Files in harbor/ are gzipped vector tiles named {z}-{x}-{y}.gz.
+The Brooklyn walk adds tiles 14/4827/6160 and 14/4827/6161.
 
 
 three 0.180.0

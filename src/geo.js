@@ -54,6 +54,26 @@ export const places = [
   place('Prospect Park', 'Brooklyn', -73.969, 40.66, 14, 360, 1210),
   place('Fort Greene Park', 'Brooklyn', -73.9746, 40.6914, 28, 158, 375),
   {
+    ...place('Washington Square Park', 'Manhattan', -73.99746988, 40.73065836, 26, 82, 98, 18),
+    walk: 'washington-square',
+    streetView: { yaw: 26 * rad, pitch: -7 * rad, entry: true },
+  },
+  {
+    ...place('Wonderville · Broadway', 'Brooklyn', -73.92740259, 40.69252364, -155, 35, 51, 10),
+    walk: 'wonderville',
+    streetView: { yaw: -155 * rad, pitch: -7 * rad, entry: true },
+  },
+  {
+    ...place('Washington Square Arch', 'Manhattan', -73.99692157, 40.73144555, 213, 43, 64, 22),
+    walk: 'arch',
+    streetView: { yaw: 213 * rad, pitch: -18 * rad, entry: true },
+  },
+  {
+    ...place('Kosciuszko Street · J', 'Brooklyn', -73.9278445, 40.692852, 326, 33, 64, 14),
+    walk: 'kosciuszko',
+    streetView: { yaw: 326 * rad, pitch: -10 * rad, entry: true },
+  },
+  {
     ...place('Fifth Avenue & 34th Street', 'Manhattan', -73.9845462, 40.7484516, 26, 15, 33, 4),
     walk: 'fifth',
   },

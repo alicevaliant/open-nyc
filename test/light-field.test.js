@@ -1,0 +1,89 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { Scene, Mesh, BufferAttribute, BufferGeometry } from 'three'
+import { streets } from '../src/streets.js'
+import { layout } from '../src/road-layout.js'
+import { lightField } from '../src/light-field.js'
+import { districts } from '../src/blocks.js'
+import { project } from '../src/geo.js'
+import central from '../src/park-fixtures.json' with { type: 'json' }
+import union from '../src/union-fixtures.json' with { type: 'json' }
+
+function sample({ uniforms }, x, z) {
+  const origin = uniforms.streetOrigin.value
+  const { data, width } = uniforms.streetMap.value.image
+  const k = (Math.floor(x - origin.x) + Math.floor(z - origin.y) * width) * 4
+  return [...data.slice(k, k + 4)]
+}
+
+test('street pools stay on world texels and reuse one bounded upload across layout changes', () => {
+  const field = lightField()
+  const p = { x: -1000.2, z: 0.9, y: 2 }
+  const heads = [{ x: -998.5, z: 0.5 }]
+  const map = field.uniforms.streetMap
+  field.update(p, heads, false)
+  field.update({ ...p, y: 180 }, heads, true)
+  assert.equal(map.value, null)
+  field.update(p, heads, true)
+  const { image, version } = map.value
+  assert.equal(image.data.byteLength, 256 * 256 * 4)
+  const centre = sample(field, -998.5, 0.5)
+  const shoulder = sample(field, -992, 3)
+  assert.ok(centre[0] > centre[1] && centre[1] > centre[2] && centre[2] > 0)
+  assert.ok(centre[0] > shoulder[0] && shoulder[0] > 0)
+  assert.equal(sample(field, -970, 3)[0], 0)
+  field.update({ ...p, x: p.x + 31 }, heads, true)
+  field.update(p, [], false)
+  assert.equal(map.value.version, version)
+  field.update({ ...p, x: p.x + 32.9 }, [...heads], true)
+  assert.equal(map.value.version, version + 1)
+  assert.equal(map.value.image, image)
+  assert.deepEqual(sample(field, -992, 3), shoulder)
+  field.update(p, [...heads, ...heads], true)
+  assert.equal(sample(field, -998.5, 0.5)[0], 255)
+  field.update(p, undefined, true)
+  assert.equal(sample(field, -998.5, 0.5)[0], 0)
+})
+
+test('mapped shopfronts, Union Square globes and elevated Central Park fixtures light their own ground', () => {
+  const field = lightField()
+  for (const { signs } of Object.values(districts)) {
+    const [x, z, angle] = signs[0]
+    field.update({ x, z, y: 1 }, undefined, true)
+    assert.ok(sample(field, x + Math.sin(angle), z - Math.cos(angle))[0] > 0)
+  }
+  const square = project(...union.lamps[0])
+  field.update({ ...square, y: 1 }, undefined, true)
+  assert.ok(sample(field, square.x, square.z)[0] > 0)
+  const park = { ...project(...central.lamps[0]), y: 16 }
+  field.update(park, undefined, true)
+  assert.equal(sample(field, park.x, park.z)[3], 0)
+  field.update(park, undefined, true, () => 15)
+  const [r, , , grade] = sample(field, park.x, park.z)
+  assert.ok(r > 0)
+  assert.equal(grade, 75)
+})
+
+test('pools follow rotated lamp heads even when the pole leaves the frustum', () => {
+  const tiles = [[-80, -80, 80, 80, 6.5, 0]]
+  const p = { x: 0, y: 1, z: 0 }
+  const street = streets(
+    new Scene(),
+    undefined,
+    ({ position }) =>
+      new Mesh(new BufferGeometry().setAttribute('position', new BufferAttribute(position, 3))),
+  )
+  street.update(p, tiles)
+  const lamps = street.lamps
+  const poles = layout(tiles, p).items.filter(({ type }) => type === 'lamp')
+  assert.ok(poles.length > 0)
+  assert.equal(lamps.length, poles.length)
+  for (const [i, { x, z, rotation }] of poles.entries()) {
+    assert.ok(Math.abs(lamps[i].x - x + 1.8 * Math.sin(rotation)) < 1e-6)
+    assert.ok(Math.abs(lamps[i].z - z + 1.8 * Math.cos(rotation)) < 1e-6)
+  }
+  street.update(p, tiles, { intersectsBox: () => false })
+  assert.equal(street.lamps, lamps)
+  street.update(p, [])
+  assert.equal(street.lamps, undefined)
+})

@@ -62,9 +62,12 @@ export function grove(trees, leaf, { night, dusk, cutaway }) {
         offset = top ? 0.12 * r : r * (0.47 + 0.14 * Math.sin(x + j))
       const span = r * (top ? 1.74 : 1.61)
       const cy = top ? 0.74 : 0.52 + 0.064 * Math.sin(z + j * 4)
+      // Keep the bottom of a small street tree above the walking camera.
+      const depth = h * (top ? 0.63 : 0.59)
+      const center = Math.max(h * cy, Math.min(2.65, h * 0.39) + depth / 2)
       matrix
-        .makeScale(span, h * (top ? 0.63 : 0.59), 1)
-        .setPosition(x + offset * Math.cos(angle), y + h * cy, z + offset * Math.sin(angle))
+        .makeScale(span, depth, 1)
+        .setPosition(x + offset * Math.cos(angle), y + center, z + offset * Math.sin(angle))
       const layer = top ? 0 : 1 + ((j - (i % 3) + 3) % 3)
       const instance = layer * trees.length + i
       crown.setMatrixAt(instance, matrix)

@@ -198,6 +198,17 @@ export function layout(tiles, p) {
     boxes = 0
   for (const item of props.sort((a, b) => a.dist - b.dist)) {
     if ((item.type === 'cart' && carts >= 4) || (item.type === 'boxes' && boxes >= 6)) continue
+    // Leave both landings of the Kosciuszko St stairs clear, including
+    // the waiting space at the foot of each flight.
+    const u = item.x - 6445.79,
+      v = item.z - 2376.28,
+      s = 0.8 * u + 0.6 * v,
+      t = -0.6 * u + 0.8 * v
+    if (
+      Math.abs(Math.abs(t) - 8.76) < 3.6 &&
+      (Math.abs(s + 222) < 9 || Math.abs(s + (t < 0 ? 55 : 72)) < 12)
+    )
+      continue
     const car = typeof item.type === 'number'
     if (
       items.some(

@@ -8,6 +8,7 @@ import { dolly, wheelDelta, wheelZoom } from './zoom.js'
 import { icon } from './icons.js'
 import { places, move, interpolate, constrain, rad } from './geo.js'
 import { localRoute, profile, frameAddress, orbit } from './address.js'
+import { lotUses, lotLabels } from './uses.js'
 import { buildingRecord, localRecord } from './records.js'
 import { pickBuilding } from './pick.js'
 import { exteriors, exteriorFacts } from './exteriors.js'
@@ -117,8 +118,9 @@ function turn(yaw, pitch, zoom = 1) {
 }
 function buildingSummary(r) {
   return [
+    r.lotUse && `Lot: ${lotLabels[r.lotUse]}`,
     r.year && `Built ${r.year}`,
-    r.floors && `${r.floors} floors`,
+    r.floors && `${r.floors} ${r.floors === 1 ? 'floor' : 'floors'}`,
     r.height && `${Math.round(r.height)} m roof`,
   ]
     .filter(Boolean)
@@ -145,16 +147,18 @@ async function select(r) {
   $('#highlight').checked = r.highlight
   $('#highlight').disabled = true
   $('#source').textContent = 'Looking up building…'
-  const [details, walls] = await Promise.all([
+  const [details, walls, uses] = await Promise.all([
     localOnly
       ? localRecord(base, r.lon, r.lat)
       : profile(r, AbortSignal.any([signal, AbortSignal.timeout(4500)])),
     exteriors(base),
+    lotUses(base),
   ])
   if (signal.aborted) return
   focus = {
     ...r,
     ...details,
+    lotUse: uses.get(details?.bbl || r.bbl),
     walls,
     polys: details?.record ? outline(details.record) : r.ring ? [[r.ring]] : [],
   }
@@ -368,15 +372,26 @@ async function inspectBuilding(x, y) {
   building.querySelector('.summary').textContent = ''
   building.querySelector('.architecture').textContent = ''
   building.hidden = false
-  const [r, walls] = await Promise.all([buildingRecord(base, hit.bin), exteriors(base)])
+  const [r, walls, uses] = await Promise.all([
+    buildingRecord(base, hit.bin),
+    exteriors(base),
+    lotUses(base),
+  ])
   if (id !== pickId || !walking) return
   const exterior = walls.get(hit.bin)
   building.querySelector('h2').textContent =
-    r?.address || r?.name || (hit.bin ? `Building ${hit.bin}` : 'Unidentified building')
-  building.querySelector('.summary').textContent = r ? buildingSummary(r) : ''
-  building.querySelector('.architecture').textContent = exterior
-    ? exteriorFacts(exterior).join('\n')
-    : 'Illustrated façade · No matched exterior record'
+    hit.bin === 3043688
+      ? '1182–1188 Broadway'
+      : r?.address || r?.name || (hit.bin ? `Building ${hit.bin}` : 'Unidentified building')
+  building.querySelector('.summary').textContent = r
+    ? buildingSummary({ ...r, lotUse: uses.get(r.bbl) })
+    : ''
+  building.querySelector('.architecture').textContent =
+    hit.bin === 3043688
+      ? 'Wonderville · 1186 Broadway\nShared building · illustrated from 2019–23 photos'
+      : exterior
+        ? exteriorFacts(exterior).join('\n')
+        : 'Illustrated façade · No matched exterior record'
 }
 const pointers = new Map()
 function zoom(x, y, scale) {
@@ -548,7 +563,10 @@ function tryLanding(pending) {
 $('#walk').onclick = toggleWalk
 function streetReadout() {
   $('#street-name').textContent =
-    walker.label() || (Math.hypot(p.x - 1164, p.z + 2472) < 45 ? 'Union Square Park' : 'Street level')
+    Math.hypot(p.x - 545, p.z + 1878) < 60
+      ? 'Washington Square Park'
+      : walker.label() ||
+        (Math.hypot(p.x - 1164, p.z + 2472) < 45 ? 'Union Square Park' : 'Street level')
   $('#height span').textContent = boosted ? 'Running' : 'On foot'
 }
 const motionKeys = ['w', 'a', 's', 'd', 'q', 'e', 'arrowleft', 'arrowright', 'arrowup', 'arrowdown']
@@ -755,11 +773,16 @@ function goToStation(to) {
   Object.assign(p, to)
   canvas.focus()
 }
-function stationWalk(point) {
+function stationWalk(point, id) {
   closeSubway()
   clearSelection()
   travel = null
   toggleWalk()
+  if (id === 'J31' && dropTarget) {
+    const { x, z, streetView } = places.find((place) => place.walk === 'kosciuszko')
+    Object.assign(dropTarget, { x, z, streetView })
+    return
+  }
   if (dropTarget)
     Object.assign(dropTarget, {
       x: point.x + 5.25,

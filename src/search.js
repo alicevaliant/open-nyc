@@ -2,6 +2,9 @@ import { geosearch } from './address.js'
 import { places } from './geo.js'
 
 const aliases = {
+  'Washington Square Park': ['Greenwich Village', 'NYU', 'WSP'],
+  'Kosciuszko Street · J': ['Kosciuszko St', 'J train'],
+  'Wonderville · Broadway': ['Wonderville', '1186 Broadway', 'Bushwick', 'Bed Stuy'],
   'Union Square · 14th Street': ['14 St-Union Sq', '14th Street Union Square', 'Union Square'],
   'Pacific Street · Boerum Hill': ['Brownstones', 'Italianate brownstones', 'Pacific Street'],
   'Lower Manhattan': ['Downtown Manhattan', 'Financial District', 'FiDi'],
