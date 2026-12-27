@@ -546,8 +546,7 @@ export function grange() {
     [68, 367],
   ])
 
-  // Uneven rings avoid repeating the same silhouette in the grove. Darken
-  // the undersides to distinguish the overlapping crowns at walking height.
+  // Irregular rings for the rock outcrops and low planted beds.
   function lens(u, v, y, r, d, high, low, color, n) {
     const ring = []
     for (let i = 0; i < n; i++) {
@@ -602,22 +601,12 @@ export function grange() {
       face(rect(x - 0.13, x + 0.13, z - 0.11, z + 0.11, y + 0.66), [0xf0b076, 0xc46b80, 0xffe7cf][i % 3])
     }
   }
-  const trees = []
   function tree(u, v, height) {
     const h = ground(u, v),
-      r = 0.24 * height
-    trees.push({ u, v, h, r })
-    const p = frame(u, v, rand() * 3, h)
-    const w = r * 0.055
-    face(
-      [p(-w, -w, -0.55), p(w, w, -0.55), p(0.07, 0.08, height * 0.68), p(-0.07, -0.08, height * 0.68)],
-      0x5a4938,
-    )
-    face(
-      [p(-w, w, -0.55), p(w, -w, -0.55), p(0.07, -0.08, height * 0.68), p(-0.07, 0.08, height * 0.68)],
-      0x79654c,
-    )
-    face(rect(u - w, u + w, v - w, v + w, h + 1), 0x695442)
+      w = Math.max(0.16, 0.01 * height)
+    // Keep a solid footprint at pedestrian height inside each trunk.
+    post(u, v, w, h - 0.55, h + 0.7, 0x695442)
+    m.tree(x0 + c * u - s * v, h, z0 + s * u + c * v, height, 0.8 + rand() * 0.2)
   }
   for (let v = -20; v < 989; v += 12)
     for (let u = -22; u < 205; u += 12) {
@@ -637,17 +626,10 @@ export function grange() {
     [4, 30, 16],
   ])
     tree(x, z, h)
-  const walkEnd = m.indices.length
-  for (const { u, v, h, r } of trees) {
-    const color = [0x547d3c, 0x678c3d, 0x839f40, 0x588242, 0x466f43][Math.floor(rand() * 5)]
-    lens(u, v, h + r * 3, r, r, r * 1.35, r * 1.48, color, 7)
-    lens(u - r * 0.62, v + r * 0.28, h + r * 2.65, r * 0.74, r * 0.86, r, r * 0.94, color, 5)
-    lens(u + r * 0.56, v - r * 0.39, h + r * 2.68, r * 0.78, r * 0.76, r, r * 0.85, color, 5)
-  }
-  // Preserve the porch landing and foundation, not the roof or tree crowns.
+  // Preserve the porch landing and foundation, not the roof.
   const packed = m.pack(),
     walk = []
-  for (let i = 0; i < walkEnd; i += 3) {
+  for (let i = 0; i < m.indices.length; i += 3) {
     const a = m.indices[i],
       b = m.indices[i + 1],
       c = m.indices[i + 2]

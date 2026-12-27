@@ -4,16 +4,18 @@ export const pavement = `
       if(info.z<-.5){
         bool street=info.z< -1.5;
         if(street)light=1.;
-        if(d<(street?96.:64.)){
+        // Patched asphalt, including in the unstriped corners of parking lots.
+        bool lot=!street && abs(world.y+.807)<.001;
+        if(d<(lot?245.:street?96.:64.)){
           vec2 span=abs(dx.xz)+abs(dy.xz);
           float pixel=max(span.x,span.y);
-          float fade=1.-(street?smoothstep(44.,96.,d):smoothstep(26.,64.,d));
-          float wear=(noise(world.xz*(street?.61:.83))-.5)*(1.-smoothstep(.28,.9,pixel));
+          float fade=1.-(lot?smoothstep(155.,245.,d):street?smoothstep(44.,96.,d):smoothstep(26.,64.,d));
+          float wear=(noise(world.xz*(lot?.23:street?.61:.83))-.5)*(1.-smoothstep(.28,.9,pixel));
           float grit=0.;
           if(pixel<.037){
             grit=(noise(world.xz*29.)-.5)*(1.-smoothstep(.01,.037,pixel));
           }
-          float value=.135*wear+.19*grit;
+          float value=(lot?.43:.135)*wear+.19*grit;
           vec2 aa=.6*(abs(parkDx)+abs(parkDy));
           if(info.z< -5.5){
             // A pair of rubbed paths in each lane. Skip parking strips and

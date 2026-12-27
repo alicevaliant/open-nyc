@@ -25,6 +25,11 @@ export function* features(layer) {
 // -7 timber, -6 paint, -5 asphalt, -4 gutter, -3 curb, -2 paving, -1 grain, 0 details, 1 masonry, 2 glass, 3 water, 4 streets, 5 roofs, 6 terrain, 7 survey, 8 park, 9 luminous lettering.
 export class Batch {
   buildings = []
+  // Hand-planted park trees use the same instanced models as the city inventory.
+  tree(x, y, z, height, spread = 1) {
+    this.trees ??= []
+    this.trees.push({ x, y, z, height, spread })
+  }
   pos = []
   detail = []
   colors = []
@@ -55,6 +60,7 @@ export class Batch {
       tint: new Uint8Array(this.colors),
       index: new Uint32Array(this.indices),
       buildings: new Float32Array(this.buildings),
+      ...(this.trees && { trees: this.trees }),
     }
   }
 }

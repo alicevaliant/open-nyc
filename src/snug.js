@@ -601,7 +601,14 @@ export function snug() {
 
   const pine = 0x447350,
     maple = 0xb74935
+  const roots = []
   function tree(x, z, h, color = pine) {
+    // Retain the red maples and low, cloud-pruned specimens in the courts.
+    if (color === pine && h >= 6) {
+      roots.push([x, z])
+      m.tree(-8470 + x * c - z * s, -1.1, 7980 + x * s + z * c, h + 0.32)
+      return
+    }
     box(x, z, 0.38, 0.38, -0.32, 0.59, 0x665947)
     box(x, z, 0.28, 0.28, 0.59, h * 0.8, 0x6b5040)
     for (let i = 0; i < 3; i++) {
@@ -786,10 +793,11 @@ export function snug() {
     }
   }
 
-  // Hung above eye level but below the generic ceiling cutoff.
+  // Include solid trunk caps only for walking; hanging lanterns only for drawing.
   const end = m.indices.length
+  for (const [x, z] of roots) face(rect(x, z, 0.38, 0.38), 0.59, 0x665947)
+  const walkIndex = new Uint32Array(m.indices)
+  m.indices.length = end
   for (const p of hanging) lantern(...p)
-  const batch = m.pack()
-  batch.walkIndex = batch.index.subarray(0, end)
-  return batch
+  return { ...m.pack(), walkIndex }
 }

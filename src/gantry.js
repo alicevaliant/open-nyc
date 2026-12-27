@@ -726,10 +726,8 @@ export function gantry() {
     post(x, z, 0.34, y + 3.73, y + 3.84, iron)
     post(x, z, 0.048, y + 3.84, y + 4.05, steel)
   }
-  const trees = []
-  function garden(x, z, y, r = 1.9) {
-    trees.push([x, z, y, r])
-    post(x, z, 0.19, -1.86, y + 3.8, 0x654734)
+  function garden(x, z, y) {
+    m.tree(3785 + x * c - z * s, y + 0.3, -3440 + z * c + x * s, 7.7 + random())
     post(x, z, 1.38, -1.84, y + 0.24, granite)
     post(x, z, 1.29, y + 0.24, y + 0.3, 0x706046)
     for (let i = 0; i < 8; i++) {
@@ -783,26 +781,11 @@ export function gantry() {
       post(u, v, 0.13, 1.61, 4.34, zinc)
     }
   const end = m.indices.length
-  // Keep the pergola slats and shade crowns out of the walking surface.
+  // Keep the pergola slats out of the walking surface.
   for (const v of [27.55, 34.55]) box(-25, -9, v - 0.1, v + 0.1, 4.18, 4.42, zinc)
   for (let i = 0; i < 27; i++) {
     const u = -25 + i * 0.62
     box(u, u + 0.16, 27.2, 35, 4.42, 4.57, granite)
-  }
-  for (const [x, z, y, r] of trees) {
-    const h = y + 4.95 + random()
-    leaf(x, z, h, r * 1.21, r * 1.64, 0x709744)
-    for (let i = 0; i < 5; i++) {
-      const a = i * Math.PI * 0.4
-      leaf(
-        x + 1.37 * Math.cos(a),
-        z + 1.37 * Math.sin(a),
-        h - 0.56 + random(),
-        r * 0.87,
-        r * 1.11,
-        i % 2 ? 0x548346 : 0x89a54d,
-      )
-    }
   }
   const batch = m.pack()
   batch.walkIndex = batch.index.slice(walkStart, end)

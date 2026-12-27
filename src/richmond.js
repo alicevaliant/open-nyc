@@ -308,27 +308,16 @@ export function richmond() {
     [7.3, 30, 11],
     [-11, 28, 13],
   ]
-  for (const [x, z, h] of trees) drum(x, z, -1.2, 1.36, h * 0.026, h * 0.018, oak, 8)
+  for (const [x, z, h] of trees) {
+    m.tree(-11960 + c * x + s * z, -0.99, 15886 - s * x + c * z, h + 1, 0.78)
+  }
   for (let i = 0; i <= 48; i++) post(-36 + 0.32 * i, -29, 0.023, -0.99, 0.4, iron)
   for (const y of [-0.74, 0.18]) box(-36, -20.64, -29.04, -28.96, y, y + 0.05, iron)
   // Keep the masonry, trunks, lamps and fence solid, excluding overhead work.
   const walkEnd = m.indices.length
-  for (const [x, z, h] of trees) {
-    const color = [0x618139, 0x819936, 0x568441, 0x68914a][Math.floor(4 * rand())]
-    drum(x, z, 1.36, h * 0.72, h * 0.018, 0.06, oak, 8)
-    crown(x, z, h * 0.75, h * 0.27, h * 0.304, color, 9)
-    for (let j = 0; j < 7; j++) {
-      const a = (j * tau) / 7,
-        dx = Math.cos(a),
-        dz = Math.sin(a),
-        p = frame(x, z, dx, dz)
-      const r = h * 0.146,
-        y = h * (0.49 + rand() * 0.31)
-      face([p(0, -0.18, 2), p(0, 0.18, 2), p(r, 0.09, y), p(r, -0.09, y)], oak)
-      face([p(-0.17, 0, 2.2), p(0.17, 0, 2.2), p(r + 0.09, 0, y), p(r - 0.09, 0, y)], oak)
-      crown(x + r * dx, z + r * dz, y, r * 1.14, r * 1.4, color, 7)
-    }
-  }
+  for (const [x, z, h] of trees) drum(x, z, -1.2, 1.36, h * 0.026, h * 0.018, oak, 8)
+  const walkIndex = new Uint32Array(m.indices)
+  m.indices.length = walkEnd
 
   // Wall frames run along the facade, with negative depth toward the viewer.
   function panel(p, x, X, h, H, depth, color, light) {
@@ -566,7 +555,5 @@ export function richmond() {
     post(x, z, 0.39, 7.31, 9.76, trap)
     post(x, z, 0.46, 9.76, 9.94, warm)
   }
-  const packed = m.pack()
-  packed.walkIndex = packed.index.subarray(0, walkEnd)
-  return packed
+  return { ...m.pack(), walkIndex }
 }

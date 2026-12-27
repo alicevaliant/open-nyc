@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { crowns } from './crown.js'
 import { air } from './paint.js'
 import { sunlight } from './sun.js'
 import { branches, nearbyTrunks, stemLimit } from './branches.js'
@@ -96,7 +97,8 @@ export function grove(trees, leaf, uniforms) {
   void main(){
     vec3 center=instanceMatrix[3].xyz;
     vec2 span=vec2(instanceMatrix[0].x,instanceMatrix[1].y);
-    vec2 local=span*position.xy;
+    // The solid tree fades into the shared far crown, clump by clump.
+    vec2 local=span*position.xy*smoothstep(55.,88.,distance(cameraPosition,center));
     vec3 eye=mat3(viewMatrix)*(center-cameraPosition);
     gl_Position=projectionMatrix*vec4(eye+vec3(local,0.),1.);
     sun=mat3(viewMatrix)*normalize(vec3(-sunRay.x,1.,-sunRay.y));
@@ -162,23 +164,26 @@ export function grove(trees, leaf, uniforms) {
   const palette = [0x62853f, 0x527844, 0x779045, 0x5d803e, 0x758e4c, 0x4d703d, 0x84984c, 0x447447]
   const crown = new THREE.InstancedMesh(new THREE.PlaneGeometry(), leaves, trees.length * 4)
   const trunks = new THREE.InstancedMesh(branches.clone(), bark(uniforms), trees.length)
+  const foliage = crowns(trees.length, leaves.uniforms)
   const matrix = new THREE.Matrix4(),
     scale = new THREE.Vector3(),
     color = new THREE.Color(),
     shaded = new THREE.Color()
   for (let i = 0; i < trees.length; i++) {
-    const { x, y, z, height: h } = trees[i]
+    const { x, y, z, height: h, spread = 1 } = trees[i]
     const phase = x * 17 + z * 11
     const variant = Math.floor((1 + Math.sin(phase * 0.79)) * 65535)
     // Spreading trees lift their lower boughs; narrow leaders carry longer,
     // hanging sprays. Scale the supporting wood to the same habit.
     const habit = Math.sin(x + z)
-    const r = Math.min(9.5, h * (0.345 + 0.078 * habit))
+    const r = Math.min(9.5, h * (0.345 + 0.078 * habit) * spread)
     const clearance = Math.min(2.5, h * 0.61)
     const w = r / 0.345
     matrix.makeRotationY(-phase).scale(scale.set(w, h, w * (1 + 0.11 * Math.cos(phase))))
     trunks.setMatrixAt(i, matrix.setPosition(x, y, z))
     color.setHex(palette[variant % palette.length], THREE.LinearSRGBColorSpace)
+    foliage.setMatrixAt(i, matrix)
+    foliage.setColorAt(i, color)
     for (let j = 0; j < 4; j++) {
       const top = j === 3
       const sway = Math.sin(phase + j * 4)
@@ -202,7 +207,12 @@ export function grove(trees, leaf, uniforms) {
       )
     }
   }
-  nearbyTrunks(trunks)
+  if (trees.length) {
+    nearbyTrunks(trunks, foliage)
+    // Like the bark, a moving subset must keep the full stand bounds.
+    foliage.computeBoundingSphere()
+    trunks.add(foliage)
+  }
   group.add(trunks, crown)
   return group
 }

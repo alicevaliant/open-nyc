@@ -559,13 +559,20 @@ export function schurz() {
     [-39, 224],
   ])
     lamp(x, z)
-  const trees = []
-  function tree(x, z, r, cherry = false) {
+  function tree(x, z, r) {
     const h = ground(x, z)
-    post(x, z, r * 0.057, h - 0.25, h + 1.85 * r, bark)
-    trees.push([x, z, h, r, cherry])
+    post(x, z, Math.max(0.16, r * 0.034), h - 0.25, h + 0.7, bark)
+    m.tree(5094 + c * x - s * z, h, -6816 + s * x + c * z, r * 3.25)
   }
-  for (const x of [-50, -41, -32, -23, -14, -5]) for (const z of [68.6, 75.4]) tree(x, z, 3.25, true)
+  // Keep the pink blossoms of the paired cherry rows on the promenade.
+  const cherries = []
+  for (const x of [-50, -41, -32, -23, -14, -5])
+    for (const z of [68.6, 75.4]) {
+      const h = ground(x, z),
+        r = 3.25
+      post(x, z, r * 0.057, h - 0.25, h + 1.85 * r, bark)
+      cherries.push([x, z, h, r])
+    }
   for (let z = -193; z < 219; z += 13)
     for (let x = -61; x < 42; x += 12) {
       const u = x + 8 * rand(),
@@ -634,8 +641,8 @@ export function schurz() {
     }
   }
   const end = m.indices.length
-  for (const [x, z, h, r, cherry] of trees) {
-    const color = cherry ? 0xe9b8b6 : [0x4c7846, 0x659246, 0x779940, 0x487045][Math.floor(rand() * 4)]
+  for (const [x, z, h, r] of cherries) {
+    const color = 0xe9b8b6
     mound(x, z, h + 2 * r, r, r, 1.25 * r, color, 8)
     for (const k of [-1, 1])
       mound(x + 0.59 * k * r, z + 0.43 * k * r, h + 1.82 * r, r * 0.68, r * 0.72, r * 0.82, color)

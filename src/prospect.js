@@ -668,43 +668,28 @@ export function prospect() {
       }
     }
   }
-  // Low, multi-lobed crowns and understory. Trunks have a solid base
-  // below the walk ceiling, canopies rise above it.
+  // x, z, height, root elevation sampled on the banks and tile below.
   const trees = [
-    [3187, 5912, 16],
-    [3196, 5921, 12],
-    [3199, 5902, 14],
-    [3205, 5909, 10],
-    [3204, 5949, 13],
-    [3210, 5961, 14],
-    [3223, 5949, 9],
-    [3232, 5946, 13],
-    [3243, 5941, 9],
-    [3252, 5938, 13],
-    [3273, 5937, 14],
-    [3278, 5925, 16],
-    [3279, 5908, 13],
-    [3281, 5896, 15],
-    [3251, 5883, 12],
-    [3259, 5880, 11],
-    [3247, 5874, 15],
-    [3253, 5867, 13],
+    [3187, 5912, 16, -1.42],
+    [3196, 5921, 12, -1.42],
+    [3199, 5902, 14, -0.1],
+    [3205, 5909, 10, -0.21],
+    [3204, 5949, 13, -1.78],
+    [3210, 5961, 14, -1.78],
+    [3223, 5949, 9, -0.33],
+    [3232, 5946, 13, 0.01],
+    [3243, 5941, 9, -0.17],
+    [3252, 5938, 13, -0.37],
+    [3273, 5937, 14, -0.46],
+    [3278, 5925, 16, -1.1],
+    [3279, 5908, 13, -0.82],
+    [3281, 5896, 15, -0.99],
+    [3251, 5883, 12, 0.09],
+    [3259, 5880, 11, -0.54],
+    [3247, 5874, 15, -0.05],
+    [3253, 5867, 13, -0.77],
   ]
   function planting() {
-    for (const [x, z, h] of trees) {
-      world.post(x, z, 0.021 * h, -1.84, 1.65, 0x5e4333)
-      world.turn(
-        x,
-        z,
-        7,
-        [
-          [1.65, 0.021 * h],
-          [0.34 * h, 0.016 * h],
-          [0.65 * h, 0.065],
-        ],
-        0x624b37,
-      )
-    }
     for (const [x, z, dx, dz] of [
       [3217.9, 5938.9, 13.2, 2.3],
       [3234.7, 5935.8, 5.9, -5.5],
@@ -780,47 +765,6 @@ export function prospect() {
       }
     }
   }
-  function canopy() {
-    for (const [x, z, h] of trees) {
-      for (let j = 0; j < 5; j++) {
-        const a = x + j * 2.4,
-          r = h * (j === 4 ? 0.25 : 0.205),
-          u = x + (j === 4 ? 0 : r * Math.sin(a)),
-          v = z + (j === 4 ? 0 : r * Math.cos(a)),
-          y = h * (j === 4 ? 0.8 : 0.54 + 0.09 * Math.cos(a * 7))
-        if (j !== 4) {
-          const fork = Math.max(2.3, 0.29 * h)
-          world.quad(
-            [x - 0.1, z, fork],
-            [x + 0.1, z, fork],
-            [u + 0.06, v, y],
-            [u - 0.06, v, y],
-            0x5c4833,
-          )
-          world.quad(
-            [x, z - 0.1, fork],
-            [x, z + 0.1, fork],
-            [u, v + 0.06, y],
-            [u, v - 0.06, y],
-            0x665039,
-          )
-        }
-        world.turn(
-          u,
-          v,
-          6,
-          [
-            [Math.max(3.71, y - r), 0.1],
-            [Math.max(3.83, y - r * 0.54), r * 0.92],
-            [y + 0.18 * r, r * 1.19],
-            [y + r * 0.83, r * 0.72],
-            [y + r, 0.09],
-          ],
-          [0x466833, 0x5c803a, 0x527539, 0x6f913c, 0x72974a][j],
-        )
-      }
-    }
-  }
   boathouse()
   bridge()
   trails()
@@ -828,6 +772,19 @@ export function prospect() {
   gardens()
   planting()
   lilies()
-  canopy()
-  return m.pack()
+  // The trunks are instanced. Keep their solid caps only in the walk mesh.
+  const renderEnd = m.indices.length
+  for (const [x, z, h, y] of trees) {
+    m.tree(x, y, z, h)
+    const r = 0.021 * h
+    world.quad(
+      [x - r, z - r, 1.65],
+      [x - r, z + r, 1.65],
+      [x + r, z + r, 1.65],
+      [x + r, z - r, 1.65],
+      0x5e4333,
+    )
+  }
+  const batch = m.pack()
+  return { ...batch, index: batch.index.subarray(0, renderEnd), walkIndex: batch.index }
 }

@@ -153,6 +153,11 @@ export function stream(scene, material, onChange, localOnly = false) {
   }
   return {
     select,
+    stand(points) {
+      const stand = grove(points, leaf, material.uniforms)
+      stand.userData.crowns = Float32Array.from(points.flatMap((t) => [t.x, t.y, t.z, t.height]))
+      return stand
+    },
     sunCasters(x, z) {
       const nearby = []
       // Include off-camera tiles to the southwest, even behind the viewer.
@@ -221,9 +226,9 @@ export function stream(scene, material, onChange, localOnly = false) {
         frustum,
         pending: pending.size > 0,
         facades:
-          p.y < 55
+          canopy && p.y < 200
             ? wanted
-                .filter((t) => t.distance < TILE * 0.71 + 130)
+                .filter((t) => t.distance < TILE * 0.71 + 225)
                 .flatMap((t) => tiles.get(t.key)?.map((o) => o.geometry) ?? [])
             : [],
         streets: streets.map((t) => t.roads),

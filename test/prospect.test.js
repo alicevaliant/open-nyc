@@ -27,6 +27,17 @@ const angle = Math.atan2(3.62, 31),
   s = Math.sin(angle)
 const at = (u, v) => [3258.9 + c * u - s * v, 5911.9 + s * u + c * v]
 
+test('Boathouse trunks block walkers without drawing duplicate caps', () => {
+  const { trees, position, index } = site
+  const rendered = indexSurface(position, index)
+  assert.equal(trees.length, 18)
+  for (const { x, y, z } of trees) {
+    assert.ok(Math.abs(rendered(x, z, base(x, z)) - y) < 0.01)
+    assert.ok(Math.abs(sample(x, z) - 1.65) < 0.01)
+    assert.ok(rendered(x, z) < 1.65 - 0.1)
+  }
+})
+
 test('Boathouse replaces its own shell; keep open water, adjacent buildings and the bridle path', () => {
   const { position, tint, detail, index } = site
   assert.equal(position.length, tint.length)

@@ -1,11 +1,13 @@
 import { areas } from './neighborhoods.js'
 import { properties } from './park-directory.js'
 import { geosearch } from './address.js'
-import { storefronts as modeled } from './storefronts.js'
+import { fitted as modeled } from './storefronts.js'
 import { tours } from './flyby.js'
 import { places, featured } from './geo.js'
 
 const aliases = {
+  'NYC Resistor': ['Resistor NYC', 'NYCR', '87 Third Avenue', '87 3rd Avenue'],
+  'NYC Resistor · Rooftop': ['Resistor roof', 'N2YCR'],
   'East River': ['East River flyby', 'Three bridges', 'Bridge flyby', 'East River bridges'],
   'New York Harbor': [
     'Harbor flyby',
@@ -18,7 +20,6 @@ const aliases = {
   'Fifth Avenue': ['East flyby', 'Central Park East', 'Central Park East flyby', 'Museum Mile'],
   'Generation Records': ['Generation Records Thompson Street', 'Record store'],
   'Caffe Reggio': ['Caffe Reggio MacDougal Street', 'Coffeehouse'],
-  'Kings Kolache': ['321 Starr Street', '321 Starr Street Unit F', 'Kings Kolache Bushwick'],
   'Fort Greene Park': ['Fort Greene'],
   'World Trade Center · Memorial Plaza': ['WTC Plaza', 'World Trade Center campus', '9/11 Plaza'],
   'Perelman Performing Arts Center': ['PAC', 'PAC NYC'],
@@ -40,7 +41,6 @@ const aliases = {
   'Washington Square Chess Tables': ['Chess', 'Chess plaza'],
   'Washington Square Park': ['Greenwich Village', 'NYU', 'WSP'],
   'Kosciuszko Street · J': ['Kosciuszko St', 'J train'],
-  'Wonderville · Broadway': ['Wonderville', '1186 Broadway', 'Bushwick', 'Bed Stuy'],
   'Union Square · 14th Street': ['14 St-Union Sq', '14th Street Union Square', 'Union Square'],
   'Pacific Street · Boerum Hill': ['Brownstones', 'Italianate brownstones', 'Pacific Street'],
   'Lower Manhattan': ['Downtown Manhattan', 'Financial District', 'FiDi'],

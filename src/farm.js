@@ -334,62 +334,10 @@ export function farm() {
   }
   function tree(t, u) {
     const x = river(t) - u,
-      h = 8.7 + 2 * Math.cos(5 * t),
-      bark = 0x655143
-    box(x, t, 0.38, 0.38, -0.86, 1, bark)
-    box(x, t, 0.33, 0.33, 0.98, h * 0.47, bark)
-    for (let i = 0; i < 3; i++) {
-      const a = t + (i * tau) / 3,
-        dx = Math.cos(a) * 1.6,
-        dz = Math.sin(a) * 1.6
-      const X = x + dx,
-        Z = t + dz,
-        H = h * (i === 2 ? 0.78 : 0.59)
-      quad(
-        [
-          [x - 0.16, t, 1],
-          [x + 0.16, t, 1],
-          [X + 0.08, Z, H],
-          [X - 0.08, Z, H],
-        ],
-        bark,
-      )
-      quad(
-        [
-          [x, t - 0.16, 1],
-          [x, t + 0.16, 1],
-          [X, Z + 0.08, H],
-          [X, Z - 0.08, H],
-        ],
-        bark,
-        0.72,
-      )
-      let last
-      const tint = [0x618344, 0x7f9b42, 0x587e4c, 0x91a947][(Math.floor(t) + i) % 4]
-      for (const [r, y, light] of [
-        [0.42, -2, 0.52],
-        [1, -0.5, 0.76],
-        [0.82, 1, 0.92],
-        [0.21, 1.93, 1.14],
-        [0, 2, 1.19],
-      ]) {
-        const row = []
-        for (let j = 0; j < 6; j++) {
-          const b = a + (j * tau) / 6 + y * 0.18,
-            R = r * (2.18 + 0.35 * Math.sin(j * 17 + t))
-          row.push(
-            vertex([X + R * Math.cos(b), Z + R * Math.sin(b), H + y], tint, light - 0.11 * Math.cos(b)),
-          )
-        }
-        if (last)
-          for (let j = 0; j < 6; j++) {
-            const k = (j + 1) % 6
-            if (r) m.quad(last[j], last[k], row[k], row[j])
-            else m.indices.push(last[j], last[k], row[j])
-          }
-        last = row
-      }
-    }
+      height = 9.5 + 1.56 * Math.cos(5 * t)
+    // Keep the root collar wider than a 30 cm stride substep.
+    box(x, t, 0.32, 0.32, -0.86, ground + 0.65, 0x655143)
+    m.tree(x, ground, -10800 - t, height)
   }
   function plant() {
     for (const t of [

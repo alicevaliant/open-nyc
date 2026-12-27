@@ -84,7 +84,12 @@ function frame(batch) {
       }
     }
   }
-  return { face, panel, box, arc }
+  function tree(x, d) {
+    box(x, 1.3, d - 0.65, d + 0.65, 0.06, 0.09, bronze)
+    const p = parkPoint(830 + d, 1862.5 + x)
+    batch.tree(p.x, grade + 0.09, p.z, 6.41 + Math.cos(x + d) * 0.6, 0.78)
+  }
+  return { face, panel, box, arc, tree }
 }
 
 function entrance({ box, panel, face }) {
@@ -583,26 +588,6 @@ function fountain({ face, box, panel }, side) {
   }
 }
 
-function tree({ box, face }, x, d) {
-  box(x, 1.3, d - 0.65, d + 0.65, 0.06, 0.09, bronze)
-  box(x, 0.24, d - 0.12, d + 0.12, 0.09, 4.8, 0x7e6247)
-  const top = 6.5 + Math.cos(x + d) * 0.6
-  function p(i, h, r) {
-    const theta = (i * Math.PI) / 4
-    return [x + Math.cos(theta) * r, h, d + Math.sin(theta) * r]
-  }
-  for (let i = 0; i < 8; i++) {
-    const r = 1.86 + 0.21 * Math.cos(x + d)
-    face([[x, 2.5, d], p(i, 4.2, r), p(i + 1, 4.2, r)], 0x557348, i % 2 ? 0.86 : 1)
-    face(
-      [p(i, 4.2, r), p(i + 1, 4.2, r), p(i + 1, top - 0.92, 1.34), p(i, top - 0.92, 1.34)],
-      0x749653,
-      i % 2 ? 1 : 0.95,
-    )
-    face([p(i, top - 0.92, 1.34), p(i + 1, top - 0.92, 1.34), [x, top, d]], 0x92ac69)
-  }
-}
-
 function plaza(m) {
   const { box } = m
   box(0, 189, -4.6, 24.5, -1.46, 0, 0xc3b7aa)
@@ -614,7 +599,7 @@ function plaza(m) {
       // Paved tree courts north and south of the basins.
       box(x * side, 13.75, 4.52, 16.66, 0, 0.04, cream)
       box(x * side, 13.33, 4.73, 16.45, 0.04, 0.06, 0xa7998a)
-      for (const i of [-4.4, 0, 4.4]) for (const d of [6.7, 14.32]) tree(m, x * side + i, d)
+      for (const i of [-4.4, 0, 4.4]) for (const d of [6.7, 14.32]) m.tree(x * side + i, d)
     }
   }
 }

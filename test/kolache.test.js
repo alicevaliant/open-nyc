@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { gunzipSync } from 'node:zlib'
-import { places, TILE } from '../src/geo.js'
+import { unlisted, TILE } from '../src/geo.js'
 import { kolache } from '../src/kolache.js'
 import { layout } from '../src/road-layout.js'
 import { indexSurface } from '../src/surfaces.js'
@@ -57,7 +57,7 @@ test('321 Starr wraps both edges; the tall hall stays back from the low shop roo
 })
 
 test('Kings Kolache stop lands on actual paving and looks into Unit F, not the corner unit', () => {
-  const place = places.find((p) => p.walk === 'kolache')
+  const place = unlisted.find((p) => p.walk === 'kolache')
   const [{ roads }, near] = buildLayers(tile, 4827, 6160, () => null)
   const { paving } = layout([roads], place)
   const surfaces = [near, model, paving].map((m) => indexSurface(m.position, m.index))

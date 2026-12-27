@@ -287,7 +287,7 @@ test('quick picks, avenue aliases and the storefront resolve without geocoding',
     'Fifth Avenue',
     'East River',
     'New York Harbor',
-    'Kings Kolache',
+    'NYC Resistor',
   ])
   assert.ok(s.titles().length <= 10)
   for (const [text, place] of [
@@ -296,8 +296,7 @@ test('quick picks, avenue aliases and the storefront resolve without geocoding',
     ['CPW', 'Central Park West'],
     ['Central Park East', 'Fifth Avenue'],
     ['5th Avenue', 'Fifth Avenue'],
-    ['321 Starr Street', 'Kings Kolache'],
-    ['Kings Kolache', 'Kings Kolache'],
+    ['NYC Resistor', 'NYC Resistor'],
   ]) {
     s.type(text)
     assert.equal(s.titles()[0], place, text)
@@ -321,4 +320,19 @@ test('a hand-built storefront replaces its old search row, but not a branch on a
   assert.equal(first.nextElementSibling.children[1].textContent, 'Walk · Saint Marks Place')
   first.onclick()
   assert.deepEqual(s.visits, [name])
+})
+
+test('unlisted street bookmarks are absent from markers, quick picks, shops and local suggestions', async (t) => {
+  const { places, unlisted, featured } = await import('../src/geo.js')
+  const { storefronts } = await import('../src/storefronts.js')
+  const s = widget(t, true, [
+    { name: 'Kings Kolache', street: 'Starr Street', hash: '#walk=shop:7063.94,643.76,2.2296' },
+  ])
+  for (const walk of ['kolache', 'wonderville']) {
+    const link = unlisted.find((p) => p.walk === walk)
+    assert.ok(link.streetView)
+    assert.ok(![...places, ...featured, ...storefronts.map((s) => s.stop)].some((p) => p.walk === walk))
+    s.type(link.name.split(' · ')[0])
+    assert.deepEqual(s.titles(), [])
+  }
 })

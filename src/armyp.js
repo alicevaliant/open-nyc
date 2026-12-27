@@ -30,8 +30,7 @@ const granite = 0xc9c0ad,
   lawn = 0x93b95f,
   path = 0xb7b0a3,
   pathLight = 0xc6bfb2,
-  water = 0x3f7f9e,
-  trunk = 0x594737
+  water = 0x3f7f9e
 
 // Fountain center (world 2852.7, 4457.9) in local frame.
 const fu = -16.3,
@@ -500,11 +499,8 @@ export function armyp() {
     box(hu - 0.5, hu + 0.5, hv - 0.5, hv + 0.5, base + 0.06, base + 0.7, 0x4c7846)
   }
 
-  const trees = []
-  function tree(u, v, r) {
-    const h = base + 0.06
-    post(u, v, r * 0.057, h - 0.25, h + 1.85 * r, trunk)
-    trees.push([u, v, h, r])
+  function tree(u, v, r, y = base + 0.06) {
+    m.tree(X(u, v), y, Z(u, v), 3.2 * r)
   }
   // Dense ring of trees around the oval.
   for (let i = 0; i < 48; i++) {
@@ -522,11 +518,11 @@ export function armyp() {
   }
   // Trees flanking the arch approach.
   for (const side of [-1, 1]) {
-    tree(side * 17, -8, 3.6)
-    tree(side * 17, 8, 3.6)
-    tree(side * 20, 0, 3.8)
-    tree(side * 15, -16, 3.4)
-    tree(side * 15, 16, 3.4)
+    tree(side * 17, -8, 3.6, -1.05)
+    tree(side * 17, 8, 3.6, -1.05)
+    tree(side * 20, 0, 3.8, -1.05)
+    tree(side * 15, -16, 3.4, -1.05)
+    tree(side * 15, 16, 3.4, -1.05)
   }
   // Scattered trees in the grass ring.
   for (let i = 0; i < 20; i++) {
@@ -543,31 +539,9 @@ export function armyp() {
     tree(u, v, 2.8 + rand() * 1.5)
   }
 
-  for (const [u, v, h, r] of trees) {
-    const color = [0x4c7846, 0x659246, 0x779940, 0x487045][Math.floor(rand() * 4)]
-    // Layered canopy: a central crown and two side lobes, each a fuller cone.
-    for (const [cu, cv, cr, cy] of [
-      [u, v, r, h + 2 * r],
-      [u + 0.59 * r, v + 0.43 * r, r * 0.68, h + 1.82 * r],
-      [u - 0.59 * r, v - 0.43 * r, r * 0.68, h + 1.82 * r],
-    ]) {
-      const n = 8
-      const at = (i) => [
-        cu + cr * Math.cos((i * 2 * Math.PI) / n),
-        cv + cr * Math.sin((i * 2 * Math.PI) / n),
-        cy,
-      ]
-      for (let i = 0; i < n; i++) {
-        const a = at(i),
-          b = at(i + 1)
-        face([a, [cu, cv, cy + 1.25 * cr], b], color, 0.9 + 0.21 * rand(), 8)
-        face([a, b, [cu, cv, cy - 0.5 * cr]], color, 0.68 + 0.14 * rand(), 8)
-      }
-    }
-  }
   const packed = m.pack()
   // Only the ground, grass and basin rim are walkable; the fountain
-  // pedestal, arch, quadriga and tree canopies are structures.
+  // pedestal, arch and quadriga are structures.
   packed.walkIndex = packed.index.subarray(0, walkEnd)
   return packed
 }

@@ -730,32 +730,9 @@ export function marcus() {
       )
   }
   function tree([x, z, h]) {
-    const r = 3 + 2.9 * random(),
-      color = [0x6a913f, 0x4d783c, 0x8da548, 0x608746, 0x587343][Math.floor(random() * 5)]
-    post(x, z, h - 0.48, h + r * 1.89, r * 0.051, 0x594737)
-    for (const side of [-1, 1]) {
-      const center = [x + side * r * 0.4, z + side * r * 0.29, h + 2 * r + (side < 0 ? 0 : 0.42 * r)]
-      const top = vertex(raise(center, r), color, 1.18),
-        bottom = vertex(raise(center, -r), color, 0.59)
-      let previous
-      for (let j = 0; j <= 5; j++) {
-        const a = (j * tau) / 5,
-          w = 0.87 + 0.11 * Math.sin(3 * a + x)
-        const point = (k, dy, l) =>
-          vertex(
-            ring(center[0], center[1], r * w * k, a, center[2] + dy * r),
-            color,
-            l - 0.09 * Math.cos(a),
-          )
-        const upper = point(0.83, 0.54, 0.99),
-          lower = point(1, -0.41, 0.77)
-        if (previous) {
-          m.indices.push(top, previous[0], upper, bottom, lower, previous[1])
-          m.quad(previous[0], previous[1], lower, upper)
-        }
-        previous = [upper, lower]
-      }
-    }
+    const height = 10 + 10 * random()
+    post(x, z, h - 0.48, h + 0.7, Math.max(0.16, 0.01 * height), 0x594737)
+    m.tree(5063 + c * x - s * z, h, -10063 + s * x + c * z, height, 0.91 + random() * 0.15)
   }
   terrain()
   for (const route of routes) flight(route)
@@ -774,11 +751,10 @@ export function marcus() {
     [-71, -10],
   ])
     lamp(x, z, grade)
-  // Keep overhead canopies out of the pedestrian index even where the
-  // amphitheater roof is lower than the Acropolis walkway.
+  trees.forEach(tree)
+  // Keep the amphitheater roof out of the pedestrian index below the Acropolis walkway.
   const walkEnd = m.indices.length
   canopy()
-  trees.forEach(tree)
   const batch = m.pack()
   return { ...batch, walkIndex: batch.index.subarray(0, walkEnd) }
 }

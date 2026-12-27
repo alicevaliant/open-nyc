@@ -10,6 +10,13 @@ import { genericSign } from './storefronts.js'
 import { macdougal } from './macdougal.js'
 import { generationFront } from './generation-front.js'
 import { reggioFront } from './reggio-front.js'
+import { circo } from './circo.js'
+import { lemon } from './lemon.js'
+import { nonna } from './nonna.js'
+import { valentino } from './valentino.js'
+import { resistor } from './resistor.js'
+import { radioRoof } from './radioRoof.js'
+import { boerum } from './boerum.js'
 import { kolache } from './kolache.js'
 import { starr } from './starr.js'
 import { carnegie } from './carnegie.js'
@@ -149,6 +156,9 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     { area: { x: 2221, z: -4263 }, models: { terminal } },
     { area: { x: -601, z: 794 }, models: { exchange } },
     { area: { x: 3549, z: -10501 }, models: { low } },
+    { area: { x: 6934, z: 1490 }, models: { circo, lemon } },
+    { area: { x: 8985, z: 725 }, models: { nonna, valentino } },
+    { illustration: true, area: { x: 1884, z: 3385 }, models: { resistor, radioRoof, boerum } },
     { area: { x: 7064, z: 649 }, models: { kolache, starr } },
     { area: { x: 3880, z: -7826 }, models: { carnegie } },
     { area: { x: 2614, z: -7453 }, models: { amnh } },
@@ -190,14 +200,22 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
           const batch = build()
           if (district.garden || name === 'washington') lights.addGarden(batch)
           const object = mesh(batch, material)
+          if (batch.trees?.length) {
+            const grove = map.stand(batch.trees)
+            object.add(grove)
+            object.userData.crowns = grove.userData.crowns
+            ;(district.groves ??= []).push(grove)
+          }
           if (name === 'broadwayEl') district.station = object
           if (name === 'jTrain') district.train = object
           group.add(object)
-          if (!['jTrain', 'terminal', 'oneWTC'].includes(name))
+          if (!['jTrain', 'terminal', 'oneWTC', 'radioRoof'].includes(name))
             district.surfaces.push(walkSurface(name, batch))
         }
       }
-      if (district.group) district.group.visible = near(p)
+      if (district.group) district.group.visible = near(p) && (!district.illustration || illustrated)
+      if (district.group?.visible && district.groves)
+        for (const stand of district.groves) updateStand(stand, p)
       if (district.train) district.train.visible = !uniforms.cutaway.value
     }
   }
@@ -305,12 +323,12 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     position.set(p.x, p.y, p.z)
     sky.position.copy(position)
     rotation.set(-p.pitch, -p.yaw, roll, 'YXZ')
-    if (trees) trees.visible = illustrated
+    if (trees) updateStand(trees, p)
     const photos = localOnly || !illustrated ? {} : imagery.update(p, camera, moving, !!target)
     const status = map.updateView(p, (camera.fov * rad) / 2, camera.aspect, target, camera, illustrated)
     const detail = nearby(p)
     street.update(p, status.streets, status.frustum, detail, status.streetNames, illustrated)
-    fronts(p, illustrated ? status.facades : [], detail.signs)
+    const roofDetails = fronts(p, illustrated ? status.facades : [], detail.signs)
     uniforms.dusk.value = Number(mode === 'sunset')
     uniforms.night.value = Number(mode === 'night')
     uniforms.time.value = now * 0.001
@@ -333,6 +351,8 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
       for (const district of scenes)
         if (district.group?.visible)
           for (const o of district.group.children) if (o !== district.train) casters.push(o)
+      if (roofDetails) casters.push(roofDetails)
+      if (trees) casters.push(trees)
       if (nearSquare) casters.push(square)
       if (park?.group.visible) {
         casters.push(park.buildings)
@@ -350,14 +370,26 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
   }
   let square,
     trees = null
+  function updateStand(stand, p) {
+    stand.visible = illustrated
+    const trunks = stand.children[0]
+    trunks.visible = p.y < 250
+    if (illustrated && trunks.visible) trunks.userData.near(p)
+  }
   function setTrees(batch) {
     if (trees) {
       scene.remove(trees)
-      trees.geometry.dispose()
+      trees.traverse((o) => {
+        if (o.isInstancedMesh) {
+          o.geometry.dispose()
+          o.material.dispose()
+          o.dispose()
+        }
+      })
       trees = null
     }
-    if (batch?.index.length) {
-      trees = mesh(batch, material)
+    if (batch?.length) {
+      trees = map.stand(batch)
       scene.add(trees)
     }
     invalidate()

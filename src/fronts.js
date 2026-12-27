@@ -1,6 +1,9 @@
+import { modeledFront } from './front-masks.js'
+export { starrFront } from './front-masks.js'
 import { reserved } from './uptown.js'
 import { Batch } from './tiles.js'
 import { wallStyle } from './facades.js'
+import { roofscape } from './roofscape.js'
 import { trim } from './trim.js'
 import { clamp } from './geo.js'
 
@@ -25,23 +28,6 @@ function candidates(g) {
   fronts.set(g, { version: g.index.version, offsets: packed })
   return packed
 }
-// Hand-built commercial fronts on Starr and Cypress. Match wall midpoints,
-// not whole buffered tile features that also contain neighboring buildings.
-export function starrFront(x, z) {
-  if (Math.abs(x - 7060) > 120 || Math.abs(z - 660) > 118) return false
-  const dx = x - 7083.11,
-    dz = z - 634.99,
-    along = -0.615 * dx + 0.789 * dz,
-    side = 0.789 * dx + 0.615 * dz
-  return (
-    Math.hypot(x - 7046.9, z - 665.77) < 0.25 ||
-    Math.hypot(x - 7057.31, z - 628.88) < 0.25 ||
-    Math.hypot(x - 7094.2, z - 657.62) < 1 ||
-    (along > 11 && along < 104 && Math.abs(side - 10.3) < 0.6) ||
-    (along > 81 && along < 140 && (Math.abs(side + 9.45) < 0.6 || Math.abs(side + 15.7) < 0.6))
-  )
-}
-
 export function nearbyTrim(geometries, p, signs) {
   const local = []
   for (const g of geometries) {
@@ -63,9 +49,7 @@ export function nearbyTrim(geometries, p, signs) {
         Math.hypot(x + u / 2 - 2220.88, z + v / 2 + 4263.44) < 56
       )
         continue
-      if (starrFront(x + u / 2, z + v / 2)) continue
-      // The custom Wonderville frontage occupies just this edge, not its whole tile feature.
-      if (Math.hypot(x + u / 2 - 6447.21, z + v / 2 - 2392.19) < 0.2) continue
+      if (modeledFront(x + u / 2, z + v / 2)) continue
       const length = Math.hypot(u, v),
         height = pos[a + 7],
         bays = info[a + 3] - info[a]
@@ -99,7 +83,9 @@ export function nearbyTrim(geometries, p, signs) {
   return m.pack()
 }
 
-export function streetFronts(scene, material, mesh) {
+// Both layers track edits to a tile index (a survey can mask the base
+// building) and to the terrain elevation. Keep their motion gates separate.
+function layer(scene, material, mesh, build, step) {
   let anchor,
     object,
     sources = []
@@ -107,14 +93,14 @@ export function streetFronts(scene, material, mesh) {
     if (
       anchor &&
       anchor.signs === signs &&
-      Math.hypot(p.x - anchor.x, p.z - anchor.z) < 18 &&
+      Math.hypot(p.x - anchor.x, p.z - anchor.z) < step &&
       sources.length === geometries.length &&
       sources.every(
         ({ g, version, y }) =>
           geometries.includes(g) && version === g.index.version && y === g.attributes.position.version,
       )
     )
-      return
+      return object
     if (object) {
       scene.remove(object)
       object.geometry.dispose()
@@ -123,10 +109,20 @@ export function streetFronts(scene, material, mesh) {
     sources = geometries.map((g) => ({ g, version: g.index.version, y: g.attributes.position.version }))
     anchor = { x: p.x, z: p.z, signs }
     if (!geometries.length) return
-    const batch = nearbyTrim(geometries, p, signs)
+    const batch = build(geometries, p, signs)
     if (batch.index.length) {
       object = mesh(batch, material)
       scene.add(object)
+      return object
     }
+  }
+}
+
+export function streetFronts(scene, material, mesh) {
+  const walls = layer(scene, material, mesh, nearbyTrim, 18)
+  const roofs = layer(scene, material, mesh, roofscape, 23)
+  return (p, geometries, signs) => {
+    walls(p, p.y < 55 ? geometries : [], signs)
+    return roofs(p, geometries)
   }
 }

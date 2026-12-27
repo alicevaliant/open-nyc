@@ -401,51 +401,8 @@ export function unisphere() {
     }
   }
   function tree(a, r) {
-    const [x, , z] = polar(r, a, 0),
-      h = 10 + 8 * random(),
-      bark = 0x685646
-    lathe(x, z, 4, [
-      [0.49, -0.86, bark],
-      [0.3, 0.25, bark],
-      [0.2, h * 0.51, bark],
-    ])
-    // Cap below walkSurface's ceiling so a trunk has a solid footprint.
-    quad(
-      [
-        [x - 0.21, 0.24, z],
-        [x, 0.24, z - 0.21],
-        [x + 0.21, 0.24, z],
-        [x, 0.24, z + 0.21],
-      ],
-      bark,
-    )
-    const tint = [0x598535, 0x78983c, 0x527839, 0x728f40][Math.floor(random() * 4)]
-    foliage(x, h * 0.74, z, h * 0.31, h * 0.37, 7, tint)
-    for (let i = 0; i < 3; i++) {
-      const dir = (i * turn) / 3 + a
-      const u = x + h * 0.21 * cos(dir),
-        v = z + h * 0.21 * sin(dir),
-        y = h * (0.48 + 0.18 * random())
-      quad(
-        [
-          [x - 0.14, h * 0.26, z],
-          [x + 0.14, h * 0.26, z],
-          [u + 0.09, y, v],
-          [u - 0.09, y, v],
-        ],
-        bark,
-      )
-      quad(
-        [
-          [x, h * 0.26, z - 0.14],
-          [x, h * 0.26, z + 0.14],
-          [u, y, v + 0.09],
-          [u, y, v - 0.09],
-        ],
-        bark,
-      )
-      foliage(u, y, v, h * 0.23, h * 0.27, 5, tint)
-    }
+    const [x, , z] = polar(r, a, 0)
+    m.tree(13400.8 + x, -0.72, -3611.9 + z, 11 + 8 * random())
   }
   function gardens() {
     // Furniture and planting illustrate the restored landscape; not an inventory.
@@ -473,5 +430,12 @@ export function unisphere() {
   fountain()
   plaza()
   gardens()
-  return m.pack()
+  // Include trunk footprints in the walk mesh without rendering a second stem.
+  const renderEnd = m.indices.length
+  for (const { x, z } of m.trees) {
+    const cap = (dx, dz) => m.vertex(x + dx, 0.24, z + dz, 0x685646)
+    m.quad(cap(-0.3, 0), cap(0, -0.3), cap(0.3, 0), cap(0, 0.3))
+  }
+  const batch = m.pack()
+  return { ...batch, index: batch.index.subarray(0, renderEnd), walkIndex: batch.index }
 }

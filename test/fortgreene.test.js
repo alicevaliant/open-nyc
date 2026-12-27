@@ -23,11 +23,12 @@ const sample = (x, z) => walk(x, z, base(x, z))
 const solid = indexSurface(batch.position, batch.index)
 
 test('Fort Greene stays inside the tile park, preserving street trees, courts and visitor center', () => {
-  const { position, index, tint, detail, walkIndex } = batch
+  const { position, index, tint, detail, trees } = batch
   assert.equal(position.length, tint.length)
   assert.equal(position.length, detail.length)
   assert.ok(index.length / 3 < 32000)
-  assert.ok(walkIndex.length < index.length)
+  assert.equal(trees.length, 148)
+  for (const { x, y, z } of trees) assert.ok(Math.abs(walk(x, z) - y) < 0.01)
   assert.ok(index.every((i) => i * 3 + 2 < position.length))
   const park = map.landcover.feature(7)
   assert.equal(park.id, 205121382)
@@ -130,7 +131,9 @@ test('Corner eagles and canopy sit above the walkable plaza', () => {
     assert.ok(solid(x, z) > 18)
     assert.ok(Math.abs(sample(x, z) - 15.11) < 0.02)
   }
-  assert.ok(solid(2422.62, 2461.36) > 20)
+  const tree = batch.trees.find(({ x, z }) => Math.hypot(x - 2422.62, z - 2461.36) < 0.01)
+  assert.ok(tree && tree.y + tree.height > 20)
+  assert.ok(Math.abs(solid(tree.x, tree.z) - tree.y) < 0.01)
   assert.ok(Math.abs(sample(2422.62, 2461.36) - 14.61) < 0.02)
 })
 

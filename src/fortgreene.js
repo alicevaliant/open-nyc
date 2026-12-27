@@ -180,8 +180,7 @@ const granite = 0xc9c0ad,
   lawn = 0x93b95f,
   lawnDark = 0x769a4e,
   path = 0xb7b0a3,
-  pathLight = 0xc6bfb2,
-  trunk = 0x594737
+  pathLight = 0xc6bfb2
 
 const along = (a, b, t) => a + (b - a) * t
 const ring = (x, z, r, a, h) => [x + r * Math.cos(a), z + r * Math.sin(a), h]
@@ -596,47 +595,11 @@ export function fortgreene() {
     }
   }
 
-  function tree([x, z, h]) {
-    const r = 3 + 2.9 * random(),
-      color = [0x6a913f, 0x4d783c, 0x8da548, 0x608746, 0x587343][Math.floor(random() * 5)]
-    post(x, z, Math.max(-2, h - 0.48), h + r * 1.89, r * 0.051, trunk)
-    for (const side of [-1, 1]) {
-      const center = [x + side * r * 0.4, z + side * r * 0.29, h + 2 * r + (side < 0 ? 0 : 0.42 * r)]
-      const top = vertex([center[0], center[1], center[2] + r], color, 1.18),
-        bottom = vertex([center[0], center[1], center[2] - r], color, 0.59)
-      let previous
-      for (let j = 0; j <= 5; j++) {
-        const a = (j * tau) / 5,
-          w = 0.87 + 0.11 * Math.sin(3 * a + x)
-        const point = (k, dy, l) =>
-          vertex(
-            [
-              center[0] + r * w * k * Math.cos(a),
-              center[1] + r * w * k * Math.sin(a),
-              center[2] + dy * r,
-            ],
-            color,
-            l - 0.09 * Math.cos(a),
-          )
-        const upper = point(0.83, 0.54, 0.99),
-          lower = point(1, -0.41, 0.77)
-        if (previous) {
-          m.indices.push(top, previous[0], upper, bottom, lower, previous[1])
-          m.quad(previous[0], previous[1], lower, upper)
-        }
-        previous = [upper, lower]
-      }
-    }
-  }
-
   const trees = hillside()
   staircase()
   terrace()
   column()
   for (const u of [-23, 24]) for (const v of [-18, 17]) trees.push([u, v, summit + 0.15])
-  // Exclude the canopy from walkSurface even where it dips below the 16.5 m ceiling.
-  const walkEnd = m.indices.length
-  trees.forEach(tree)
-  const batch = m.pack()
-  return { ...batch, walkIndex: batch.index.subarray(0, walkEnd) }
+  for (const [u, v, y] of trees) m.tree(X(u, v), y, Z(u, v), 10 + 10 * random())
+  return m.pack()
 }

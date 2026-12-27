@@ -335,17 +335,9 @@ export function maria() {
   function plant() {
     const greens = [0x5e893d, 0x75964b, 0x588346, 0x608f4f, 0x467345]
     for (const [i, p] of map.trees.entries()) {
-      const size = 3.7 + 1.72 * Math.sin(i * 1.71) ** 2,
-        h = size * 2.15,
-        q = frame(p, i * 2.4)
-      post(p, 0.58, -0.09, 2.24, 0x685443)
-      post(p, 0.48, 2.24, h, 0x745e4a)
-      crown(p, size, h + 1.1, greens[i % 5], 7)
-      for (const s of [-1, 1]) {
-        const end = q(s * size * 0.68, s * 0.7)
-        strut(p, end, 0.38, 2.7, h - 0.52, 0x605140)
-        crown(end, size * 0.68, h - 0.6 + s * 0.66, greens[(i + s + 5) % 5], 5)
-      }
+      const size = 3.7 + 1.72 * Math.sin(i * 1.71) ** 2
+      post(p, 0.46, -0.09, 0.9, 0x685443)
+      m.tree(6753 + p[0], -0.8, 1200 + p[1], size * 3.15 + 1.1)
     }
     for (const [i, bed] of map.beds.entries()) {
       for (let j = 1; j < bed.length; j++) {

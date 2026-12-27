@@ -608,3 +608,37 @@ No reference photographs are distributed.
   blocks/100537-thompson-street.json
   https://generationrecords.com/contact
   https://www.huckmag.com/article/new-york-city-best-independent-record-stores-vinyl-nyc-book-interview
+
+Brooklyn and Queens — original exterior illustrations. Signs, displays,
+prices, lighting, colors and window layouts are interpretations, not a
+current business directory. No reference photographs are redistributed.
+
+Circo’s Pastry Shop, 312 Knickerbocker Avenue at Hart Street
+  https://circospastryshop.com/pages/about-us
+  https://forgotten-ny.com/2025/09/bushwick-and-knickerbocker/
+  https://jamesandkarlamurray.blogspot.com/2018/02/circos-pastry-shop-in-bushwick-brooklyn.html
+Mr. Lemon, 410 Knickerbocker Avenue at Himrod Street (2019 photograph)
+  https://independent.marketreportblog.com/2020/04/snapshot-mr-lemon-bushwick-brooklyn-ny.html
+Valentino Food Market, 66-64 Fresh Pond Road
+  https://qns.com/2020/04/ridgewoods-valentino-food-market-temporarily-closes/
+Flowers by Nonna, 66-33R Fresh Pond Road — historical directory entry.
+  Storefront imagined from the site and later building; no verified period photograph.
+  https://archive.diggingfortruth.org/article/3711/testimonials/ridgewood-redpages-business-directory/fresh-pond-road.html
+  https://qns.com/2026/11/ridgewood-cannabis-dispensary-happy-alta/
+
+Third Avenue, Brooklyn, between Dean and Bergen streets. The scene keeps
+buildings in the map snapshot, including the industrial block opposite 87.
+NYC Resistor: brick loft, loading dock, fire escape and cornice from public
+exterior views. Sign, graphics and lighting imagined. Roof fitted to the
+map outline (BIN 3329450); finish informed by NYC OTI 2024 aerial imagery.
+Equipment illustrative; dipole inspired by the June 2010 account, not a
+claim about current conditions.
+  https://www.nycresistor.com/participate/
+  https://www.nycresistor.com/2010/06/15/weve-got-ham/
+  https://hackaday.com/2014/06/13/nyc-resistor-interactive-show-2014/
+  https://data.cityofnewyork.us/resource/5zhs-2jue.json?bin=3329450
+  J3K exterior view of 83 and 87 Third Avenue:
+  https://cdn.prod.website-files.com/62c33c61d648a71a901baade/63d30ae761107bf7f9816ec7_attachment%20%2820%29.webp
+  https://esd.ny.gov/sites/default/files/AYCDC-07-Cultural.pdf (Fig. 7-31)
+  https://naftaligroup.com/316-bergen-st/
+  https://a856-cityrecord.nyc.gov/RequestDetail/20230511003

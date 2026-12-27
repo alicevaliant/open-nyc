@@ -22,6 +22,16 @@ const point = (theta, r) => ({
   z: -3611.9 + r * Math.sin(theta * rad),
 })
 
+test('Unisphere trunks block walkers without drawing duplicate caps', () => {
+  const { trees, position, index } = batch
+  const rendered = indexSurface(position, index)
+  assert.equal(trees.length, 52)
+  for (const { x, z } of trees) {
+    assert.ok(Math.abs(sample(x, z) - 0.24) < 0.01)
+    assert.ok(rendered(x, z) < 0.24 - 0.1)
+  }
+})
+
 test('Unisphere fits the mapped clearing and neither caps nor replaces a neighboring building', () => {
   const { position, index, detail, tint } = batch
   assert.equal(position.length, detail.length)

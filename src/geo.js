@@ -35,6 +35,13 @@ function parkStop(name, lon, lat, bearing, alt, distance, height) {
   return p
 }
 
+function rooftop(slug, name, borough, x, z, bearing, alt, distance, height) {
+  const { lon, lat } = geographic(x, z)
+  const stop = place(name, borough, lon, lat, bearing, alt, distance, height)
+  stop.slug = slug
+  stop.view.pitch = Math.atan2(alt - height, distance)
+  return stop
+}
 function sidewalk(walk, name, x, z, yaw, pitch, deck, borough = 'Manhattan') {
   const { lon, lat } = geographic(x, z)
   return {
@@ -48,6 +55,40 @@ function garden(...args) {
   stop.streetView.garden = true
   return stop
 }
+// Retain older shared camera links without advertising these as landmarks.
+export const unlisted = [
+  sidewalk('kolache', 'Kings Kolache', 7064.17, 652.42, -25.28, -6, -0.68, 'Brooklyn'),
+  {
+    ...place('Wonderville · Broadway', 'Brooklyn', -73.92740259, 40.69252364, -155, 35, 51, 10),
+    walk: 'wonderville',
+    streetView: { yaw: -155 * rad, pitch: -7 * rad, entry: true },
+  },
+]
+// The two stops have distinct map targets, but G should switch directly
+// between them without dropping a walker onto the building footprint.
+const resistor = sidewalk(
+  'resistor',
+  'NYC Resistor',
+  1858.944,
+  3361.043,
+  147.001,
+  -16,
+  -0.68,
+  'Brooklyn',
+)
+const radio = rooftop(
+  'resistor-roof',
+  'NYC Resistor · Rooftop',
+  'Brooklyn',
+  1886.55,
+  3385.84,
+  18,
+  45,
+  23,
+  19,
+)
+radio.landing = resistor
+resistor.returnView = radio.view
 export const places = [
   place('Lower Manhattan', 'Manhattan', -74.0106, 40.7055, 21, 700, 1610, 0),
   garden('needle', 'Cleopatra’s Needle · Obelisk', 3265.06, -7312.71, 276, -27, 28.54),
@@ -100,7 +141,14 @@ export const places = [
   sidewalk('bens', "Ben's Pizzeria", 315.001, -1818.393, -47.722, -3, -0.68),
   sidewalk('reggio', 'Caffe Reggio', 307.813, -1823.475, -110.884, -11, -0.68),
   sidewalk('generation', 'Generation Records', 399.145, -1668.564, 175.179, -10, -0.68),
-  sidewalk('kolache', 'Kings Kolache', 7064.17, 652.42, -25.28, -6, -0.68, 'Brooklyn'),
+  resistor,
+  radio,
+  rooftop('ridgewood-roofs', 'Ridgewood · Backyard roofs', 'Queens', 8785, 710, 33, 52, 55, 7),
+  rooftop('bushwick-roofs', 'Bushwick · Knickerbocker rooftops', 'Brooklyn', 6851, 1410, 58, 64, 61, 12),
+  sidewalk('circo', "Circo's Pastry Shop", 6801.35, 1380.04, -141.84, -7, -0.68, 'Brooklyn'),
+  sidewalk('lemon', 'Mr. Lemon', 7069.77, 1582.71, 180, -5, -0.68, 'Brooklyn'),
+  sidewalk('nonna', 'Flowers by Nonna', 8970.568, 669.858, 61.39, -4, -0.68, 'Queens'),
+  sidewalk('valentino', 'Valentino Food Market', 9000.146, 785.524, -70.028, -7, -0.68, 'Queens'),
   sidewalk('bushwick', 'Suydam Street · Bushwick', 6799.91, 1261.96, 48, -5, undefined, 'Brooklyn'),
   sidewalk('fresh-pond', 'Fresh Pond Road · Ridgewood', 8876.55, 527.68, 149, -4, undefined, 'Queens'),
   sidewalk('west-145', 'West 145th Street · Harlem', 4736.53, -12415.15, 98, -5),
@@ -215,11 +263,6 @@ export const places = [
     streetView: { yaw: 26 * rad, pitch: -7 * rad, entry: true },
   },
   {
-    ...place('Wonderville · Broadway', 'Brooklyn', -73.92740259, 40.69252364, -155, 35, 51, 10),
-    walk: 'wonderville',
-    streetView: { yaw: -155 * rad, pitch: -7 * rad, entry: true },
-  },
-  {
     ...place('Washington Square Arch', 'Manhattan', -73.99692157, 40.73144555, 213, 43, 64, 22),
     walk: 'arch',
     streetView: { yaw: 213 * rad, pitch: -18 * rad, entry: true },
@@ -311,7 +354,7 @@ export const places = [
 const nw = project(-74.27, 40.93),
   se = project(-73.69, 40.49)
 const picks = [
-  'kolache',
+  'resistor',
   'bow',
   'fifth',
   'arcade',

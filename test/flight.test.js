@@ -88,3 +88,14 @@ test('mesh indices and attributes are valid for the skyline, bridges and harbor'
   }
   assert.ok(skyline[0].position.some((v, i) => i % 3 === 1 && v === 541))
 })
+
+test('the Third Avenue walk and rooftop share a return camera but keep distinct targets', () => {
+  const stop = places.find((p) => p.walk === 'resistor')
+  const flight = places.find((p) => p.slug === 'resistor-roof')
+  assert.equal(flight.landing, stop)
+  assert.deepEqual(stop.returnView, flight.view)
+  const { yaw } = stop.streetView
+  const toward = move({ ...stop, yaw }, Math.hypot(stop.x - 1870.8, stop.z - 3379.3), 0)
+  assert.ok(Math.hypot(toward.x - 1870.8, toward.z - 3379.3) < 0.05)
+  assert.ok(Math.hypot(flight.x - 1886.55, flight.z - 3385.84) < 0.01)
+})

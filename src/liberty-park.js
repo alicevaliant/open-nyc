@@ -390,6 +390,7 @@ export function libertyPark() {
 
   // Adapt the garden outlines (684936386–419) to the terrace, keeping a
   // pair of through paths around the four large geometric planters.
+  const roots = []
   function bed(points, trees) {
     block(points, 0, 0.57, pale, 0x839950)
     for (let i = 0; i < points.length; i++) {
@@ -400,39 +401,10 @@ export function libertyPark() {
       const t = 0.15 / Math.hypot(dx, dz)
       flat([a, b, [b[0] - dz * t, b[1] + dx * t], [a[0] - dz * t, a[1] + dx * t]], 0.58, pale)
     }
-    for (const [x, z, r] of trees) tree(x, z, r)
-  }
-  function tree(x, z, r) {
-    const color = leaves[1 + (Math.floor(x * 13) % 5)]
-    const ring = (j, radius) => {
-      const a = (j * Math.PI) / 3 + x
-      return [x + radius * Math.cos(a), z + radius * Math.sin(a)]
-    }
-    const center = 2.6 + r
-    box(x - 0.12, z - 0.12, 0.24, 0.24, 0.57, 1.26, 0x635344)
-    box(x - 0.12, z - 0.12, 0.24, 0.24, 1.26, center, 0x635344)
-    for (let i = 0; i < 6; i++) {
-      const a = ring(i, r),
-        b = ring(i + 1, r)
-      const u = ring(i, r * 0.72),
-        v = ring(i + 1, r * 0.72)
-      const h = center + 0.81 * r
-      mesh.indices.push(
-        vertex([x, z], center - r, color, 0.58),
-        vertex(a, center, color, 0.79),
-        vertex(b, center, color, 0.79),
-      )
-      mesh.quad(
-        vertex(a, center, color, 0.84),
-        vertex(b, center, color, 0.82),
-        vertex(v, h, color, 1.04),
-        vertex(u, h, color, 1.04),
-      )
-      mesh.indices.push(
-        vertex(u, h, color),
-        vertex(v, h, color),
-        vertex([x + 0.29, z - 0.32], h + 0.52 * r, color, 1.18),
-      )
+    for (const [x, z, r] of trees) {
+      const height = 2.03 + 2.33 * r
+      roots.push([x, z])
+      mesh.tree(-873 + c * x - s * z, deck + 0.57, 353 + s * x + c * z, height, r / (0.37 * height))
     }
   }
   bed(
@@ -715,5 +687,9 @@ export function libertyPark() {
     teak,
   )
 
-  return mesh.pack()
+  // Solid caps belong only to the walking mesh beneath the instanced trees.
+  const end = mesh.indices.length
+  for (const [x, z] of roots) flat(rect(x - 0.12, z - 0.12, 0.24, 0.24), 1.26, 0x635344)
+  const batch = mesh.pack()
+  return { ...batch, index: batch.index.subarray(0, end), walkIndex: batch.index }
 }

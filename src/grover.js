@@ -638,27 +638,12 @@ export function grover() {
     box(x, z, 0.71, 0.71, 1.71, 1.84, stone)
   }
 
-  // Plane trees in loose rows along the yards. Forked trunks support
-  // asymmetric crowns with shaded undersides and brighter terminal growth.
-  function crown(u, v, h, r, a, color) {
-    const point = (i, k, b) => polar(u, v, r * k, a + (i * tau) / 6, h + b * r)
-    for (let i = 0; i < 6; i++) {
-      const p = point(i, 1, 0),
-        q = point(i + 1, 1, 0),
-        P = point(i + 0.3, 0.72, 0.74),
-        Q = point(i + 1.3, 0.72, 0.74)
-      face([p, q, [u, v, h - r * 0.75]], color, 0.59)
-      face([p, q, Q, P], color, 0.83 + 0.14 * Math.sin(i + a))
-      face([P, Q, [u, v, h + r * 1.13]], color, 1.14)
-    }
-  }
+  // Plane trees in loose rows along the yards.
   let tree = 0
   function plane(u, v) {
     const a = tree++ * 2.4,
       r = 3.4 + 0.72 * Math.sin(a),
       h = r * 2.12 + 1.6 + Math.cos(a * 4)
-    const leaves = [0x729447, 0x55834a, 0x709545, 0x698853, 0x819b4d]
-    const fork = [u, v, h * 0.37]
     // Rounded soil collar slopes into both the lawn and the paved areas.
     for (let i = 0; i < 9; i++) {
       const a = (tau * i) / 9,
@@ -674,13 +659,8 @@ export function grover() {
       )
     }
     disc(u, v, 0.85, 0.117, 0x856f52, 9)
-    box(u, v, 0.49, 0.49, 0, 1.25, 0x776853)
-    beam([u, v, 1.15], fork, 0.32, 0x98876b)
-    for (const d of [-1, 1]) {
-      const [x, z, y] = polar(u, v, d * r * 0.58, a, h + d * 0.78)
-      beam(fork, [x, z, y], 0.235, 0xac9b7b)
-      crown(x, z, y, r, a + d, leaves[(tree + d) % 5])
-    }
+    box(u, v, 0.36, 0.36, 0, 0.85, 0x776853)
+    m.tree(7727.601 + c * u - s * v, -0.73, 388.774 + s * u + c * v, h + r * 1.13)
   }
   for (const v of [-192, -178, -157, -148, -136, -124, -111, -99, -85, -72, -59])
     plane(v > -120 ? -0.7 : -2.3, v)

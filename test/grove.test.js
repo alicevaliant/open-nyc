@@ -6,7 +6,7 @@ import { grove } from '../src/grove.js'
 const point = (x, z, height = 16) => ({ x, y: 2, z, height })
 const plant = (trees) => grove(trees, new THREE.Texture(), {}).children
 
-test('a two-draw stand shares a finite, outward-wound skeleton with tapered forks and root flare', () => {
+test('a layered stand shares a finite, outward-wound skeleton with tapered forks and root flare', () => {
   const trees = [point(0, 0), point(10, 12), point(-30, 60)]
   const [trunks, crowns, ...rest] = plant(trees)
   assert.equal(rest.length, 0)
@@ -106,4 +106,60 @@ test('the distant layer keeps the tree height; lower clumps reach the forks but 
     if (height >= 16) assert.ok(peak - low > 0.18 * height)
   }
   assert.ok(Math.max(...widths) > 1.3 * Math.min(...widths))
+})
+
+test('near foliage has solid cores and fixed sprays around the forks, not view-facing planes', () => {
+  const [wood] = plant([point(0, 0)])
+  const leaves = wood.children[0]
+  assert.ok(leaves.isInstancedMesh)
+  const {
+    index,
+    attributes: { position, normal, uv },
+  } = leaves.geometry
+  assert.ok(index.count / 3 <= 600)
+  const sides = new Set()
+  let solid = 0,
+    edge = 0
+  const v = (i) => new THREE.Vector3().fromBufferAttribute(position, index.getX(i))
+  for (let i = 0; i < index.count; i += 3) {
+    const a = v(i),
+      b = v(i + 1),
+      c = v(i + 2)
+    assert.ok(new THREE.Triangle(a, b, c).getArea() > 1e-6)
+    assert.ok(a.y > 0.18 && a.y < 1.12 && Math.hypot(a.x, a.z) < 0.52)
+    if (a.x !== 0 && a.z !== 0) sides.add(`${Math.sign(a.x)}:${Math.sign(a.z)}`)
+    const j = index.getX(i)
+    assert.ok(Math.abs(new THREE.Vector3().fromBufferAttribute(normal, j).length() - 1) < 1e-6)
+    if (uv.getX(j) < 0) solid++
+    else edge++
+  }
+  assert.equal(sides.size, 4)
+  assert.ok(solid > 0 && edge > 0)
+})
+
+test('near crowns keep the correct bark transform and tint across cell jumps and empty ranges', () => {
+  const trees = [point(332, -76), point(-31, 21), point(529, 20), point(108, 0)]
+  const [wood] = plant(trees),
+    leaves = wood.children[0]
+  const matrices = leaves.instanceMatrix.array.slice(),
+    colors = leaves.instanceColor.array.slice()
+  for (const x of [0, 512, 2000, -1, 335, 0]) {
+    wood.userData.near({ x, z: 0 })
+    if (x === 2000) assert.equal(leaves.count, 0)
+    const visible = new Set()
+    for (let i = 0; i < leaves.count; i++) {
+      const m = leaves.instanceMatrix.array.slice(16 * i, 16 * i + 16)
+      const k = trees.findIndex((t) => t.x === m[12])
+      visible.add(k)
+      assert.deepEqual(m, matrices.slice(16 * k, 16 * k + 16))
+      assert.deepEqual(
+        leaves.instanceColor.array.slice(3 * i, 3 * i + 3),
+        colors.slice(3 * k, 3 * k + 3),
+      )
+    }
+    assert.equal(visible.size, leaves.count)
+    trees.forEach((p, k) => {
+      if (Math.hypot(x - p.x, p.z) <= 108) assert.ok(visible.has(k))
+    })
+  }
 })

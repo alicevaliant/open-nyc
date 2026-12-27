@@ -42,8 +42,13 @@ test('both rotated openings are unobstructed and paving runs up to the parapets'
 test('mapped trees have canopies above walking height, seating and service sites are solid', () => {
   assert.ok(site.oaks.length >= 400)
   assert.ok(Math.hypot(site.pear[0] + 814.16, site.pear[1] - 304.37) < 0.1)
-  for (const p of [site.pear, ...site.oaks]) {
-    assert.ok(top(...p) > 6)
+  assert.ok(top(...site.pear) > 6 && floor(...site.pear) < 0)
+  assert.equal(mesh.trees.length, site.oaks.length)
+  for (const [i, p] of site.oaks.entries()) {
+    const { x, y, z, height } = mesh.trees[i]
+    assert.deepEqual([x, z], p)
+    assert.equal(y, -0.715)
+    assert.ok(y + height > 6 && y + height < 15)
     assert.ok(floor(...p) < 0)
   }
   assert.ok(site.benches.length >= 50)

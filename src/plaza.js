@@ -89,8 +89,7 @@ function branch(m, [x, z], y, angle, span, rise, r) {
   )
 }
 
-// Stagger the two belts to break up the outline; keep the long sight lines
-// under the high crowns open in both directions down the planting rows.
+// Stagger the pear's two belts to break up the outline.
 function crown(m, [x, z], low, h, r, angle, color) {
   const foot = m.vertex(x, grade + low, z, color, 0.44)
   const tip = m.vertex(x + r * 0.18 * Math.sin(angle), grade + low + h, z, color, 1.17)
@@ -121,7 +120,6 @@ function crown(m, [x, z], low, h, r, angle, color) {
 }
 
 function grove(m) {
-  const oaks = [0x798d46, 0x698347, 0x819550, 0x768545, 0x627d45]
   for (const i of site.grates) {
     const p = site.oaks[i]
     m.flat(rectangle(p, 0.66, 0.66), grade + 0.019, 0x757267)
@@ -129,14 +127,9 @@ function grove(m) {
       m.flat(rectangle(offset(p, 0, v), 0.54, 0.038), grade + 0.032, 0x41403a)
     }
   }
-  for (const [i, p] of site.oaks.entries()) {
-    const a = i * 2.39996,
-      r = 3.12 + 0.43 * Math.sin(i * 19.4)
-    const fork = 2.75 + 0.36 * Math.sin(a)
-    trunk(m, p, 0.21, fork + 1.8, a)
-    branch(m, p, fork, a, 1.25, 2, 0.105)
-    branch(m, p, fork + 0.26, a + 2.8, 1.47, 1.94, 0.09)
-    crown(m, p, fork + 1.07, r * 2.12, r, a, oaks[i % oaks.length])
+  // Narrow crowns keep the planting rows and pool approaches open.
+  for (const [i, [x, z]] of site.oaks.entries()) {
+    m.tree(x, grade, z, 10.44 + 0.91 * Math.sin(i * 19.4) + 0.36 * Math.sin(i * 2.39996), 0.81)
   }
 }
 

@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { crownLimit } from './crown.js'
 
 // Cross sections run from buried roots to the leader, then out along each
 // limb. Coordinates and radii are fractions of tree height. Build one indexed
@@ -106,7 +107,10 @@ export const stemLimit = 175
 const cell = 32,
   reach = Math.ceil(stemLimit / cell)
 const key = (x, z) => x * 65536 + z
-export function nearbyTrunks(mesh) {
+export function nearbyTrunks(mesh, leaves) {
+  const colors = leaves.instanceColor.clone()
+  leaves.instanceMatrix.setUsage(THREE.DynamicDrawUsage)
+  leaves.instanceColor.setUsage(THREE.DynamicDrawUsage)
   const target = mesh.instanceMatrix,
     all = target.clone(),
     cells = new Map()
@@ -127,7 +131,8 @@ export function nearbyTrunks(mesh) {
     previous = key(x, z)
     const cx = (x + 0.5) * cell,
       cz = (z + 0.5) * cell
-    let count = 0
+    let count = 0,
+      close = 0
     for (let i = x - reach; i <= x + reach; i++)
       for (let j = z - reach; j <= z + reach; j++) {
         const indices = cells.get(key(i, j))
@@ -135,14 +140,26 @@ export function nearbyTrunks(mesh) {
         for (const k of indices) {
           const dx = Math.max(0, Math.abs(all.array[k * 16 + 12] - cx) - cell / 2)
           const dz = Math.max(0, Math.abs(all.array[k * 16 + 14] - cz) - cell / 2)
-          if (dx * dx + dz * dz <= stemLimit * stemLimit) target.copyAt(count++, all, k)
+          const d2 = dx * dx + dz * dz
+          if (d2 <= stemLimit * stemLimit) target.copyAt(count++, all, k)
+          if (d2 <= crownLimit * crownLimit) {
+            leaves.instanceMatrix.copyAt(close, all, k)
+            leaves.instanceColor.copyAt(close++, colors, k)
+          }
         }
       }
     mesh.count = count
-    target.clearUpdateRanges()
-    if (count) {
-      target.addUpdateRange(0, count * 16)
-      target.needsUpdate = true
+    leaves.count = close
+    for (const [attr, n] of [
+      [target, count],
+      [leaves.instanceMatrix, close],
+      [leaves.instanceColor, close],
+    ]) {
+      attr.clearUpdateRanges()
+      if (n) {
+        attr.addUpdateRange(0, n * attr.itemSize)
+        attr.needsUpdate = true
+      }
     }
   }
 }

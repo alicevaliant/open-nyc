@@ -510,39 +510,10 @@ export function jackie() {
     }
   }
 
-  // A collection of irregular overlapping, faceted crowns. Keep the lowest
-  // branch well above both the path and the walkSurface headroom filter.
   function tree(u, v, y, i) {
-    const k = Math.sin(13.37 * i),
-      h = 7.4 + 1.65 * k
-    post(u, v, y, y + 1.24, 0.24, 0x594739)
-    round(u, v, y + 1.2, y + h, 0.24, 0x67503c, 6, 0.12)
-    for (let j = 0; j < 3; j++) {
-      const t = i + (tau * j) / 3,
-        w = 3.48 + 0.65 * Math.cos(i + j * 4.13)
-      const a = u + 1.75 * Math.cos(t),
-        b = v + 1.75 * Math.sin(t),
-        top = y + h + 1.24 + j * 1.18
-      const col = [0x64893f, 0x557d42, 0x76994b, 0x88a850, 0x4b7547][(i + j) % 5]
-      // Paired facets fork the trunk into the lower boughs.
-      const start = y + h * 0.53 + 0.36 * j
-      const tip = Math.max(5.75, top - w * 0.58)
-      quad([u - 0.14, v, start], [u + 0.14, v, start], [a + 0.07, b, tip], [a - 0.07, b, tip], 0x594739)
-      quad([u, v - 0.14, start], [u, v + 0.14, start], [a, b + 0.07, tip], [a, b - 0.07, tip], 0x725039)
-      const apex = point([a - 0.52, b + 0.26, top + w], col, 1.05)
-      const root = point([u, v, Math.max(5.58, top - w + 0.42)], col, 0.53)
-      const ring = []
-      for (let k = 0; k < 7; k++)
-        ring.push(
-          point(
-            polar(a, b, w + 0.23 * Math.sin(i + k), t + (tau * k) / 7, top + 0.51 * Math.sin(2 * k)),
-            col,
-            0.82 + 0.14 * Math.sin(t + k),
-          ),
-        )
-      for (let k = 0; k < 7; k++)
-        m.indices.push(root, ring[k], ring[(k + 1) % 7], apex, ring[(k + 1) % 7], ring[k])
-    }
+    const height = 14.4 + 1.65 * Math.sin(13.37 * i)
+    post(u, v, y, y + 0.7, 0.17, 0x594739)
+    m.tree(5154 + c * u - s * v, y, -12285 + s * u + c * v, height, 0.94)
   }
   function garden(u, v, y, i) {
     box(u - 1.32, u + 1.32, v - 1.34, v + 1.34, y, y + 0.14, slate)

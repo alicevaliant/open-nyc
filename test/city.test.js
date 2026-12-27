@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { catalog, review, reviewed, shard } from '../scripts/frontages.js'
 import { cityPlugin, compile } from '../scripts/city.js'
-import { storefronts, genericSign } from '../src/storefronts.js'
+import { fitted as storefronts, genericSign } from '../src/storefronts.js'
 import { detailWindow, side, cellKey } from '../src/detail-cells.js'
 
 const wall = (x, block) => ({
@@ -259,7 +259,7 @@ test('each custom shop replaces only its own fitted sign and keeps its old walk 
   const { signs } = reviewed()
   assert.ok(storefronts.every((s) => s.stop?.walk))
   const covered = signs.filter((s) => !genericSign(s))
-  assert.equal(covered.length, 4)
+  assert.equal(covered.length, 8)
   for (const [x, z, angle, , name] of covered) {
     const matches = storefronts.filter((s) => s.hash === `#walk=shop:${x},${z},${angle}`)
     assert.deepEqual(

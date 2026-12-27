@@ -353,28 +353,6 @@ export function morningside() {
     }
   }
 
-  function crown(p, r, h, color, phase) {
-    // Upper and lower rims offset in plan; vary highlights across the crown.
-    const top = vertex(offset(p, -0.18 * r, 0.16 * r, h), color, 1.19),
-      bottom = vertex(offset(p, 0.12 * r, -0.23 * r, -h), color, 0.48)
-    const rim = (shift, y, light) =>
-      Array.from({ length: 6 }, (_, i) => {
-        const a = phase + (i * tau) / 6 + shift,
-          w = r * (0.8 + random() * 0.22)
-        return vertex(
-          offset(p, w * Math.cos(a), w * Math.sin(a), h * (y + random() * 0.22)),
-          color,
-          light + 0.09 * Math.cos(a),
-        )
-      })
-    const hi = rim(0, 0.32, 1.03),
-      lo = rim(0.47, -0.49, 0.76)
-    for (let i = 0; i < 6; i++) {
-      const j = (i + 1) % 6
-      m.indices.push(hi[i], hi[j], top, lo[j], lo[i], bottom)
-      m.quad(lo[i], hi[i], hi[j], lo[j])
-    }
-  }
   function copses() {
     // Restore the canopy over the regraded hollow. Leave the water,
     // routes, and the sight line from the eastern bank clear.
@@ -392,24 +370,16 @@ export function morningside() {
       if (clear < 5 || occupied.some(({ x, z }) => Math.hypot(x - u, z - v) < 7)) continue
 
       const r = Math.min(clear - 1.8, 3.6 + random() * 2.1),
-        h = 7 + random() * 6,
-        p = [u, v, y]
+        height = 9 + random() * 6 + r * 0.91,
+        spread = Math.min(1.1, (1.2 * r) / (0.37 * height))
+      occupied.push({ x: u, z: v, clear, y })
       const root = Math.max(-1.98, y - 1.65)
-      occupied.push({ x: u, z: v, p, r, h, clear })
-      post([u, v, root], 0.21, 1.75, 0x584636)
+      post([u, v, root], 0.16, y + 0.7 - root, 0x584636)
+      m.tree(3900 + u * c - v * s, y, -10200 + u * s + v * c, height, spread)
     }
     const walkEnd = m.indices.length
-    for (const { p, r, h, clear } of occupied) {
-      post(p, 0.18, h, 0x584636)
-      for (let k = 0; k < 4; k++) {
-        const a = k * 2.09
-        const center =
-          k === 3
-            ? offset(p, 0, 0, h + 2)
-            : offset(p, r * 0.48 * Math.cos(a), r * 0.48 * Math.sin(a), h - 1.6 * random())
-        crown(center, r * 0.84, r * (0.72 + 0.19 * Math.cos(a)), pick(leaves), a)
-      }
-      if (clear > 7 && p[2] > -0.9) oval(offset(p, 0.8, 1, 0.45), 2.2, 1.7, 1.35, pick(leaves))
+    for (const { x, z, y, clear } of occupied) {
+      if (clear > 7 && y > -0.9) oval([x + 0.8, z + 1, y + 0.45], 2.2, 1.7, 1.35, pick(leaves))
     }
     return walkEnd
   }
@@ -788,7 +758,7 @@ export function morningside() {
   promenade()
   fountain()
   gates()
-  // Keep walkable ground under the canopy without making crown tops solid.
+  // Keep low undergrowth out of the walk surface.
   const walkEnd = copses()
   const batch = m.pack()
   batch.walkIndex = batch.index.subarray(0, walkEnd)

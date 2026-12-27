@@ -1,6 +1,6 @@
 import './style.css'
 import './finder.css'
-import { storefronts } from './storefronts.js'
+import { fitted as storefronts } from './storefronts.js'
 import { finder } from './finder.js'
 import { flyby, tours } from './flyby.js'
 import { motionKeys, motion } from './keyboard.js'
@@ -11,7 +11,7 @@ import { pedestrian } from './pedestrian.js'
 import { viewport } from './viewport.js'
 import { dolly, wheelDelta, wheelZoom } from './zoom.js'
 import { icon } from './icons.js'
-import { places, move, interpolate, constrain, rad } from './geo.js'
+import { places, unlisted, move, interpolate, constrain, rad } from './geo.js'
 import { localRoute, profile, frameAddress, orbit } from './address.js'
 import { lotUses, lotLabels } from './uses.js'
 import { buildingRecord, localRecord } from './records.js'
@@ -60,7 +60,7 @@ function linkedPlace() {
       view: { ...entry, y: 18, pitch: 1.1 },
     }
   }
-  return places.find(
+  return [...places, ...unlisted].find(
     (l) =>
       (l.walk && location.hash === `#walk=${l.walk}`) ||
       (l.slug && location.hash === `#place=${l.slug}`),
@@ -514,14 +514,9 @@ async function inspectBuilding(x, y) {
   building.querySelector('.summary').textContent = r
     ? buildingSummary({ ...r, lotUse: uses.get(r.bbl) })
     : ''
-  building.querySelector('.architecture').textContent =
-    hit.bin === 3072636
-      ? 'Kings Kolache · 321 Starr Street, Unit F\nShared building · illustrated storefronts on Starr and Cypress'
-      : hit.bin === 3043688
-        ? 'Wonderville · 1186 Broadway\nShared building · illustrated from 2019–23 photos'
-        : exterior
-          ? exteriorFacts(exterior).join('\n')
-          : 'Illustrated façade · No matched exterior record'
+  building.querySelector('.architecture').textContent = exterior
+    ? exteriorFacts(exterior).join('\n')
+    : 'Illustrated façade · No matched exterior record'
 }
 const pointers = new Map()
 function zoom(x, y, scale) {
@@ -612,7 +607,8 @@ $('#open-atlas').onclick = () => {
 }
 function aimPoint() {
   const point = travel?.to || p
-  const atStop = Math.hypot(point.x - selected.view.x, point.z - selected.view.z) < 1
+  const at = (view) => Math.hypot(point.x - view.x, point.z - view.z) < 1
+  const atStop = at(selected.view) || (selected.returnView && at(selected.returnView))
   let range = Math.min(1500, point.y / Math.max(0.01, Math.tan(point.pitch)))
   const aim = () => ({
     x: point.x + Math.sin(point.yaw) * range,
@@ -660,8 +656,9 @@ function toggleWalk() {
   if (flight) return leaveWalk()
   if ((!focus && !$('#info').hidden) || routeError) return
   walkNotice = null
-  const { x, z, streetView } = aimPoint()
-  const camera = { ...(travel?.to || p) }
+  const target = aimPoint()
+  const { x, z, streetView } = target.landing ?? target
+  const camera = { ...(target.returnView ?? travel?.to ?? p) }
   flight = { camera, locked, hint: $('#hint').innerHTML }
   travel = null
   dropTarget = { x, z, y: 1, yaw: camera.yaw, pitch: 0.025, streetView }
@@ -696,9 +693,10 @@ function tryLanding(pending) {
 }
 $('#walk').onclick = toggleWalk
 function streetReadout() {
+  const landing = selected.landing ?? selected
   $('#street-name').textContent =
-    selected.walk && Math.hypot(p.x - selected.x, p.z - selected.z) < 18
-      ? selected.name
+    landing.walk && Math.hypot(p.x - landing.x, p.z - landing.z) < 18
+      ? landing.name
       : Math.hypot(p.x - 545, p.z + 1878) < 60
         ? 'Washington Square Park'
         : walker.label() ||
@@ -851,7 +849,7 @@ function showLabels() {
     btn.hidden = true
     if (
       (selected.slug === 'columbus' && Math.hypot(p.x - selected.x, p.z - selected.z) < 40) ||
-      (l.slug && l === selected) ||
+      (l.slug && (l === selected || l.landing === selected)) ||
       (selected.entranceWalk && l.walk === selected.entranceWalk) ||
       locked ||
       shown.length >= 4 ||

@@ -201,7 +201,17 @@ export function paint(imagery) {
             if(land.a>.8)col=mix(col,photo.rgb,photo.a*.42);
             ${parkFinish}
           }
-        } else if(info.z>2.5) col=mix(col,photo.rgb,photo.a);
+        } else if(info.z>2.5) {
+          if(info.z>4.5 && info.z<5.5 && photo.a<.999){
+            // Faint roofing membrane under aerial coverage, also offline.
+            vec2 sheet=world.xz/vec2(1.16,5.75);
+            vec2 joint=abs(fract(sheet+.5)-.5);
+            float seam=1.-smoothstep(.004,.024,min(joint.x,joint.y));
+            float age=noise(world.xz*.52);
+            col=vec3(.64,.63,.60)+.09*hash(floor(sheet))+.095*age-.082*seam*(1.-smoothstep(38.,100.,d));
+          }
+          col=mix(col,photo.rgb,photo.a);
+        }
         float glow=0.;
         vec3 lampTint=vec3(1.,.77,.47);
         if(info.z>.5 && info.z<2.5){
@@ -241,7 +251,9 @@ export function paint(imagery) {
           // oblique angles; retain floor bands until they too are unresolved.
           vec2 cell=fract(grid),delta=abs(cell-.5);
           vec2 mask=d<3000. ? paneCoverage(delta,extent,aa,d) : 2.*extent;
-          float panes=role==1. || grid.y<0. || (role==2. && grid.y<1.) ? 0. : mask.x*mask.y;
+          // Exposed yard walls have windows down to the garden level.
+          // The tile fitter still marks shared party walls blind (role 1).
+          float panes=role==1. || grid.y<0. ? 0. : mask.x*mask.y;
           vec3 ray=view/max(d,.001);
           vec3 windowColor=vec3(.18,.21,.245)+.045*smoothstep(12.,180.,world.y);
           if(glass){
@@ -285,7 +297,7 @@ export function paint(imagery) {
               float rail=strip(delta.y-extent.y,.016,aa.y);
               col+=closeup*(.15*cap-.18*gasket-.115*rail+.08*strip(cell.y-.033,.013,aa.y));
             }else{
-              if(role!=1. && (role!=2. || grid.y>=1.)){
+              if(role!=1.){
                 float jamb=strip(loft?delta.x-.11:delta.x,.017,aa.x);
                 float sash=strip(cell.y-.48,.022,aa.y);
                 float reveal=strip(delta.x-extent.x,.029,aa.x)*step(delta.y,extent.y+.025);
@@ -306,6 +318,14 @@ export function paint(imagery) {
                 col+=(.088*(hash(floor(block))-.5)+joint*mortar)*(1.-panes)*clear*(1.-smoothstep(60.,90.,d));
               }
             }
+          }
+          if(role==2. && !glass && d<175.){
+            float visible=(1.-smoothstep(108.,175.,d))*(1.-smoothstep(.07,.23,footprint));
+            float lintel=strip(delta.y-.30,.031,aa.y)*(1.-smoothstep(.20,.24+aa.x,delta.x));
+            float band=strip(cell.y-.04,.021,aa.y);
+            float foundation=1.-smoothstep(.12,.17+aa.y,grid.y);
+            float pipe=strip(delta.x-.445,.017,aa.x)*step(.81,style);
+            col+=visible*(vec3(.21,.184,.155)*lintel+.085*band-.125*foundation-.17*pipe);
           }
           col*=.81+.19*smoothstep(0.,40.,world.y);
           // Street-facing shop bays: recessed doors, transoms and lintels.

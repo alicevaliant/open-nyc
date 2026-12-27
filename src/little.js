@@ -382,9 +382,16 @@ export function little() {
       continue
     const p = at(x, z)
     trees.push(p)
-    box(lift(p, -0.33), 0.32, 0.32, 3.8, 0x654632)
   }
+  // Keep the original trunk footprints in the walking mesh only.
   const end = m.indices.length
+  for (const [x, z, h] of trees) {
+    m.tree(east(x, z), h, south(x, z), 6.8 + 2.4 * rand(), 0.9)
+    const cap = (a, b) => [x + a, z + b, h + 0.66]
+    face([cap(-0.16, -0.16), cap(-0.16, 0.16), cap(0.16, 0.16), cap(0.16, -0.16)], 0x654632)
+  }
+  const walkIndex = new Uint32Array(m.indices)
+  m.indices.length = end
   for (const [x, z] of tables) {
     box([x, z, 5.68], 0.065, 0.065, 1.97, steel)
     const rim = (i) => [x + 1.74 * Math.cos(i * 36 * rad), z + 1.74 * Math.sin(i * 36 * rad), 7.23]
@@ -403,14 +410,6 @@ export function little() {
       face([a, b, [x, z, h - height]], color, 0.67 + rand() * 0.17)
     }
   }
-  for (const [x, z, h] of trees) {
-    const r = 1.55 + 1.11 * rand(),
-      y = h + 3.46 + r * 0.83
-    const green = pick([0x426b3b, 0x749f47, 0x558644, 0x97ac47, 0x6a903a, 0xe4afae])
-    bloom([x, z, y], r, r * 1.34, green, 7)
-    for (const u of [-1, 1])
-      bloom([x + 0.52 * r * u, z + 0.32 * r * u, y - 0.39 * r], r * 0.75, r * 0.82, green, 5)
-  }
   for (let i = 0; i < 298; i++) {
     const x = rand() * 94 - 47,
       z = rand() * 94 - 47
@@ -419,7 +418,5 @@ export function little() {
     bloom(at(x, z, 0.19), 0.65 + 0.52 * rand(), 0.57, pick([0x658a4b, 0x46804a, 0x9eb03d]), 5)
     for (const d of [-0.38, 0.38]) bloom(at(x + d, z, 0.61), 0.33, 0.29, color, 4)
   }
-  const packed = m.pack()
-  packed.walkIndex = packed.index.slice(0, end)
-  return packed
+  return { ...m.pack(), walkIndex }
 }
