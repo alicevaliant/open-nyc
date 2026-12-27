@@ -26,6 +26,25 @@ const initial = localRoute(location.hash),
   localOnly = !!initial
 if (localOnly) for (const link of document.querySelectorAll('a[href="./glide.html"]')) link.hidden = true
 function linkedPlace() {
+  // A review link carries just the fitted wall frame, never contributor text.
+  const match =
+    /^#walk=shop:(-?\d{1,5}(?:\.\d{1,2})?),(-?\d{1,5}(?:\.\d{1,2})?),(-?\d(?:\.\d{1,4})?)$/.exec(
+      location.hash,
+    )
+  if (match) {
+    const [x, z, angle] = match.slice(1).map(Number)
+    const yaw = angle + Math.PI,
+      dx = Math.sin(yaw),
+      dz = -Math.cos(yaw)
+    const entry = constrain({ x: x - 5.6 * dx, z: z - 5.6 * dz, y: 1, yaw, pitch: -0.12 })
+    return {
+      walk: 'shop',
+      x: entry.x,
+      z: entry.z,
+      streetView: { yaw, pitch: -0.12, entry: true },
+      view: { ...entry, y: 18, pitch: 1.1 },
+    }
+  }
   return places.find(
     (l) =>
       (l.walk && location.hash === `#walk=${l.walk}`) ||

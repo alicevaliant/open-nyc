@@ -35,7 +35,19 @@ Neighborhood walks: © OpenStreetMap contributors (ODbL 1.0), via Overpass
 
 scripts/neighborhoods.js uses NYC Forestry Tree Points (hn5i-inap, above)
 and OpenStreetMap shop names from OpenFreeMap. Tree heights and storefront
-sign locations are estimates.
+sign locations are estimates. Storefront corrections are interpretations of
+public references cited per entry in blocks/*.json; no source photos included.
+
+Greenwich Village pilot, NYC Open Data, accessed 2026-12-27:
+- DEP, Hydrants, updated 2025-12-18. Points fitted to rendered sidewalks.
+  https://data.cityofnewyork.us/d/5bgh-vtsn
+- OTI, NYC Planimetric Database: Curbs, updated 2024-04-24. Projected,
+  clipped and simplified for hydrant setbacks. Not surveyed sidewalk meshes.
+  https://data.cityofnewyork.us/d/5xvt-8cbk
+- DOHMH, Restaurant Inspection Results (2025-12-28 through 2026-12-27).
+  Offline leads by building only; not evidence of current tenants or doors.
+  https://data.cityofnewyork.us/d/43nn-pn8j
+https://www.nyc.gov/home/terms-of-use.page
 
 Tax-lot uses inferred from NYC PLUTO 26v3 (scripts/uses.py). A lot's use
 is not evidence of a particular tenant, entrance or occupied floor.

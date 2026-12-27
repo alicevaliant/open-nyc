@@ -1,0 +1,1004 @@
+[
+  {
+    "bin": 1008266,
+    "name": "LUCKIN COFFEE",
+    "address": "154 BLEECKER STREET",
+    "date": "2026-10-06"
+  },
+  {
+    "bin": 1008266,
+    "name": "MADAM JI",
+    "address": "154 BLEECKER STREET",
+    "date": "2026-05-27"
+  },
+  {
+    "bin": 1008266,
+    "name": "XING FU TANG",
+    "address": "154 BLEECKER STREET",
+    "date": "2026-01-28"
+  },
+  {
+    "bin": 1008319,
+    "name": "SING NYC",
+    "address": "182 BLEECKER STREET",
+    "date": "2026-09-17"
+  },
+  {
+    "bin": 1008629,
+    "name": "DIG INN",
+    "address": "691 BROADWAY",
+    "date": "2026-11-05"
+  },
+  {
+    "bin": 1008629,
+    "name": "SPRING CAFE ASPEN",
+    "address": "14 WEST 4 STREET",
+    "date": "2026-08-31"
+  },
+  {
+    "bin": 1008629,
+    "name": "THINK COFFEE",
+    "address": "248 MERCER STREET",
+    "date": "2026-10-07"
+  },
+  {
+    "bin": 1008631,
+    "name": "OKINII",
+    "address": "216 THOMPSON STREET",
+    "date": "2026-06-04"
+  },
+  {
+    "bin": 1008632,
+    "name": "BROWN BAG SANDWICH CO.",
+    "address": "218 THOMPSON STREET",
+    "date": "2026-11-10"
+  },
+  {
+    "bin": 1008636,
+    "name": "KARAKATTA",
+    "address": "230 THOMPSON STREET",
+    "date": "2026-03-19"
+  },
+  {
+    "bin": 1008636,
+    "name": "THE UNCOMMONS",
+    "address": "230 THOMPSON STREET",
+    "date": "2026-06-23"
+  },
+  {
+    "bin": 1008637,
+    "name": "DUNKIN",
+    "address": "72 WEST 3 STREET",
+    "date": "2026-10-21"
+  },
+  {
+    "bin": 1008637,
+    "name": "THE HALF PINT / ERNIE'S BAR",
+    "address": "234 THOMPSON STREET",
+    "date": "2026-07-21"
+  },
+  {
+    "bin": 1008639,
+    "name": "SPICY MOON VEGETARIAN SZECHUAN",
+    "address": "68 WEST 3 STREET",
+    "date": "2026-04-22"
+  },
+  {
+    "bin": 1008640,
+    "name": "TRE GIOVANI",
+    "address": "548 LAGUARDIA PLACE",
+    "date": "2026-11-18"
+  },
+  {
+    "bin": 1008648,
+    "name": "THE BITTER END",
+    "address": "147 BLEECKER STREET",
+    "date": "2026-11-17"
+  },
+  {
+    "bin": 1008649,
+    "name": "TERRA BLUES",
+    "address": "149 BLEEKER STREET",
+    "date": "2026-03-26"
+  },
+  {
+    "bin": 1008649,
+    "name": "WICKED WILLY'S",
+    "address": "149 BLEECKER STREET",
+    "date": "2026-12-14"
+  },
+  {
+    "bin": 1008650,
+    "name": "CHIHIRO TEA",
+    "address": "552 LAGUARDIA PLACE",
+    "date": "2026-01-12"
+  },
+  {
+    "bin": 1008650,
+    "name": "GENKI OMAKASE",
+    "address": "552 LAGUARDIA PLACE",
+    "date": "2026-03-04"
+  },
+  {
+    "bin": 1008650,
+    "name": "MILLE-FEUILLE BAKERY CAFE",
+    "address": "552 LAGUARDIA PLACE",
+    "date": "2026-03-31"
+  },
+  {
+    "bin": 1008662,
+    "name": "KIMMEL MARKET PLACE @ NYU( 3rd Floor)",
+    "address": "60 WASHINGTON SQUARE SOUTH",
+    "date": "2026-03-31"
+  },
+  {
+    "bin": 1008662,
+    "name": "PEET'S COFFEE @ NYU",
+    "address": "60 WASHINGTON SQUARE SOUTH",
+    "date": "2026-11-18"
+  },
+  {
+    "bin": 1008666,
+    "name": "ALL'ANTICO VINAIO",
+    "address": "225 SULLIVAN STREET",
+    "date": "2026-03-02"
+  },
+  {
+    "bin": 1008669,
+    "name": "SOHO SUSHI",
+    "address": "231 SULLIVAN STREET",
+    "date": "2026-10-06"
+  },
+  {
+    "bin": 1008670,
+    "name": "TOP THAI",
+    "address": "235 SULLIVAN STREET",
+    "date": "2026-11-23"
+  },
+  {
+    "bin": 1008671,
+    "name": "SHADE",
+    "address": "241 SULLIVAN STREET",
+    "date": "2026-03-04"
+  },
+  {
+    "bin": 1008674,
+    "name": "ZINC",
+    "address": "82 WEST 3 STREET",
+    "date": "2026-03-19"
+  },
+  {
+    "bin": 1008675,
+    "name": "AMITY HALL",
+    "address": "80 WEST 3 STREET",
+    "date": "2026-03-26"
+  },
+  {
+    "bin": 1008676,
+    "name": "IRVING FARM NEW YORK",
+    "address": "78 WEST 3 STREET",
+    "date": "2026-02-19"
+  },
+  {
+    "bin": 1008676,
+    "name": "TARTINERY",
+    "address": "78 WEST 3 STREET",
+    "date": "2026-07-09"
+  },
+  {
+    "bin": 1008681,
+    "name": "LITTLE HEN",
+    "address": "155 BLEECKER STREET",
+    "date": "2026-02-04"
+  },
+  {
+    "bin": 1008682,
+    "name": "YESTERDAY'S",
+    "address": "157 BLEECKER STREET",
+    "date": "2026-10-24"
+  },
+  {
+    "bin": 1008687,
+    "name": "SUPER BURRITO",
+    "address": "169 BLEECKER STREET",
+    "date": "2025-12-29"
+  },
+  {
+    "bin": 1008690,
+    "name": "BUTTER SMASHBURGERS",
+    "address": "106 MACDOUGAL STREET",
+    "date": "2026-07-08"
+  },
+  {
+    "bin": 1008691,
+    "name": "PLAYA BOWLS",
+    "address": "108 MACDOUGAL STREET",
+    "date": "2026-10-21"
+  },
+  {
+    "bin": 1008692,
+    "name": "CREPERIE NYC",
+    "address": "112 MACDOUGAL STREET",
+    "date": "2026-05-01"
+  },
+  {
+    "bin": 1008692,
+    "name": "THELEWALA",
+    "address": "112 MACDOUGAL STREET",
+    "date": "2026-05-19"
+  },
+  {
+    "bin": 1008694,
+    "name": "THE UP & UP",
+    "address": "116 MACDOUGAL STREET",
+    "date": "2026-11-10"
+  },
+  {
+    "bin": 1008695,
+    "name": "ANTARES",
+    "address": "118 MACDOUGAL STREET",
+    "date": "2026-03-19"
+  },
+  {
+    "bin": 1008696,
+    "name": "TAQUERIA EL CHATO",
+    "address": "120 MACDOUGAL STREET",
+    "date": "2026-05-01"
+  },
+  {
+    "bin": 1008696,
+    "name": "VAN LEEUWEN ICE CREAM",
+    "address": "120 MACDOUGAL STREET",
+    "date": "2026-09-16"
+  },
+  {
+    "bin": 1008698,
+    "name": "124 OLD RABBIT CLUB",
+    "address": "124 MACDOUGAL STREET",
+    "date": "2026-08-06"
+  },
+  {
+    "bin": 1008698,
+    "name": "MESKEREM",
+    "address": "124 MACDOUGAL STREET",
+    "date": "2026-09-09"
+  },
+  {
+    "bin": 1008698,
+    "name": "PASTAGASM",
+    "address": "124 MACDOUGAL STREET",
+    "date": "2026-10-07"
+  },
+  {
+    "bin": 1008699,
+    "name": "SURREAL CREAMERY",
+    "address": "126 MACDOUGAL STREET",
+    "date": "2026-05-07"
+  },
+  {
+    "bin": 1008700,
+    "name": "POMMES FRITES",
+    "address": "128 MACDOUGAL STREET",
+    "date": "2026-06-01"
+  },
+  {
+    "bin": 1008704,
+    "name": "BING & NOODLES BY CHOW HOUSE",
+    "address": "240 SULLIVAN STREET",
+    "date": "2026-09-10"
+  },
+  {
+    "bin": 1008704,
+    "name": "THIRD RAIL COFFEE",
+    "address": "240 SULLIVAN STREET",
+    "date": "2026-11-16"
+  },
+  {
+    "bin": 1008713,
+    "name": "CHOW HOUSE",
+    "address": "181 BLEECKER STREET",
+    "date": "2026-10-22"
+  },
+  {
+    "bin": 1008715,
+    "name": "CHLOE'S",
+    "address": "185 BLEECKER STREET",
+    "date": "2026-11-24"
+  },
+  {
+    "bin": 1008715,
+    "name": "MAESTRO",
+    "address": "102 MACDOUGAL STREET",
+    "date": "2026-12-15"
+  },
+  {
+    "bin": 1008715,
+    "name": "RANDY'S DONUTS",
+    "address": "185 BLEECKER STREET",
+    "date": "2026-09-24"
+  },
+  {
+    "bin": 1008716,
+    "name": "GOLDING CAFE",
+    "address": "40 WASHINGTON SQUARE SOUTH",
+    "date": "2026-08-25"
+  },
+  {
+    "bin": 1008728,
+    "name": "ARTICHOKE BASILLE'S",
+    "address": "111 MACDOUGAL STREET",
+    "date": "2026-11-16"
+  },
+  {
+    "bin": 1008728,
+    "name": "MINETTA TAVERN",
+    "address": "113 MACDOUGAL STREET",
+    "date": "2026-08-27"
+  },
+  {
+    "bin": 1008729,
+    "name": "OFF THE WAGON",
+    "address": "109 MACDOUGAL STREET",
+    "date": "2026-10-22"
+  },
+  {
+    "bin": 1008732,
+    "name": "CHOCOLATE DIP",
+    "address": "101 MACDOUGAL STREET",
+    "date": "2026-06-30"
+  },
+  {
+    "bin": 1008732,
+    "name": "CHOPPED",
+    "address": "101 MACDOUGAL STREET",
+    "date": "2026-07-23"
+  },
+  {
+    "bin": 1008733,
+    "name": "GREENWICH VILLAGE COMEDY CLUB",
+    "address": "99 MACDOUGAL STREET",
+    "date": "2026-12-01"
+  },
+  {
+    "bin": 1008733,
+    "name": "GYRO CITY",
+    "address": "99 MACDOUGAL STREET",
+    "date": "2026-08-31"
+  },
+  {
+    "bin": 1008733,
+    "name": "THE KATI ROLL COMPANY",
+    "address": "99 MAC DOUGAL STREET",
+    "date": "2026-12-17"
+  },
+  {
+    "bin": 1008734,
+    "name": "MONTE'S TRATTORIA",
+    "address": "97 MACDOUGAL STREET",
+    "date": "2026-09-22"
+  },
+  {
+    "bin": 1008735,
+    "name": "MINT MASALA",
+    "address": "95 MACDOUGAL STREET",
+    "date": "2026-12-14"
+  },
+  {
+    "bin": 1008740,
+    "name": "COMEDY CELLAR THEATER",
+    "address": "136 WEST 3 STREET",
+    "date": "2026-12-22"
+  },
+  {
+    "bin": 1008741,
+    "name": "3 SHEETS SALOON",
+    "address": "134 WEST 3 STREET",
+    "date": "2026-03-02"
+  },
+  {
+    "bin": 1008742,
+    "name": "FAT BLACK PUSSYCAT",
+    "address": "130 WEST 3 STREET",
+    "date": "2026-05-05"
+  },
+  {
+    "bin": 1008742,
+    "name": "VILLAGE UNDERGROUND",
+    "address": "130 WEST 3 STREET",
+    "date": "2026-06-30"
+  },
+  {
+    "bin": 1008744,
+    "name": "HEY YOGURT",
+    "address": "120 WEST 3 STREET",
+    "date": "2026-03-31"
+  },
+  {
+    "bin": 1008744,
+    "name": "ME CHICKEN RICE",
+    "address": "120 WEST 3 STREET",
+    "date": "2026-11-23"
+  },
+  {
+    "bin": 1008746,
+    "name": "BEN'S PIZZA",
+    "address": "123 MACDOUGAL STREET",
+    "date": "2026-10-19"
+  },
+  {
+    "bin": 1008746,
+    "name": "CAFFE REGGIO",
+    "address": "119 MAC DOUGAL STREET",
+    "date": "2026-07-15"
+  },
+  {
+    "bin": 1008746,
+    "name": "MAMOUN'S FALAFEL",
+    "address": "119 MACDOUGAL STREET",
+    "date": "2026-01-15"
+  },
+  {
+    "bin": 1008747,
+    "name": "OLIVE TREE CAFE & COMEDY CELLAR",
+    "address": "117 MAC DOUGAL STREET",
+    "date": "2026-05-26"
+  },
+  {
+    "bin": 1008748,
+    "name": "CAFE WHA",
+    "address": "115 MACDOUGAL STREET",
+    "date": "2026-07-24"
+  },
+  {
+    "bin": 1008750,
+    "name": "MINETTA LANE THEATRE",
+    "address": "18 MINETTA LANE",
+    "date": "2026-10-06"
+  },
+  {
+    "bin": 1008752,
+    "name": "WASHINGTON SQUARE DINER",
+    "address": "150 WEST 4 STREET",
+    "date": "2026-12-18"
+  },
+  {
+    "bin": 1008754,
+    "name": "W4 NOODLE HOUSE",
+    "address": "144 WEST 4 STREET",
+    "date": "2026-10-01"
+  },
+  {
+    "bin": 1008755,
+    "name": "SOFIA'S BAGEL",
+    "address": "140 WEST 4 STREET",
+    "date": "2026-09-03"
+  },
+  {
+    "bin": 1008762,
+    "name": "LA LANTERNA DI VITTORIO",
+    "address": "129 MACDOUGAL STREET",
+    "date": "2026-07-21"
+  },
+  {
+    "bin": 1008763,
+    "name": "TOKYO RECORD BAR",
+    "address": "127 MACDOUGAL STREET",
+    "date": "2026-08-06"
+  },
+  {
+    "bin": 1008764,
+    "name": "GROOVE",
+    "address": "125 MACDOUGAL STREET",
+    "date": "2026-09-17"
+  },
+  {
+    "bin": 1008766,
+    "name": "ARVACI COFFEE",
+    "address": "123 WEST 3 STREET",
+    "date": "2026-06-30"
+  },
+  {
+    "bin": 1008815,
+    "name": "SANUKI UDON",
+    "address": "31 WEST 4 STREET",
+    "date": "2026-05-13"
+  },
+  {
+    "bin": 1008832,
+    "name": "COLOMBA BAKERY",
+    "address": "29 WAVERLY PLACE",
+    "date": "2026-05-12"
+  },
+  {
+    "bin": 1008832,
+    "name": "HELLO YUMMY",
+    "address": "29 WAVERLY PLACE",
+    "date": "2026-07-01"
+  },
+  {
+    "bin": 1008832,
+    "name": "KUNG FU TEA",
+    "address": "27 WAVERLY PLACE",
+    "date": "2026-09-08"
+  },
+  {
+    "bin": 1008834,
+    "name": "UNCLE TED'S",
+    "address": "38 EAST 8 STREET",
+    "date": "2026-09-10"
+  },
+  {
+    "bin": 1008837,
+    "name": "CHOJI",
+    "address": "46 E 8TH ST",
+    "date": "2026-05-20"
+  },
+  {
+    "bin": 1008837,
+    "name": "DUNKIN",
+    "address": "52 EAST 8 STREET",
+    "date": "2026-04-22"
+  },
+  {
+    "bin": 1008837,
+    "name": "LAO MA SPICY",
+    "address": "58 EAST 8 STREET",
+    "date": "2026-06-16"
+  },
+  {
+    "bin": 1008837,
+    "name": "ROKSTAR CHICKEN",
+    "address": "52 EAST 8 STREET",
+    "date": "2026-10-14"
+  },
+  {
+    "bin": 1008838,
+    "name": "NATA",
+    "address": "11 WAVERLY PLACE",
+    "date": "2026-01-08"
+  },
+  {
+    "bin": 1008838,
+    "name": "SUSHI 295 MERCER",
+    "address": "295 MERCER STREET",
+    "date": "2026-10-14"
+  },
+  {
+    "bin": 1008839,
+    "name": "APOLLO BAGELS",
+    "address": "19 WAVERLY PLACE",
+    "date": "2026-10-07"
+  },
+  {
+    "bin": 1008839,
+    "name": "THE BOIL",
+    "address": "17 WAVERLY PLACE",
+    "date": "2026-06-03"
+  },
+  {
+    "bin": 1008839,
+    "name": "WHISTLE & FIZZ",
+    "address": "254 GREENE STREET",
+    "date": "2026-02-19"
+  },
+  {
+    "bin": 1008839,
+    "name": "WHITE OAK TAVERN",
+    "address": "21 WAVERLY PLACE",
+    "date": "2026-12-22"
+  },
+  {
+    "bin": 1008840,
+    "name": "FRESH & CO",
+    "address": "729 BROADWAY",
+    "date": "2026-07-22"
+  },
+  {
+    "bin": 1008840,
+    "name": "THE FAMOUS COZY SOUP 'N BURGER",
+    "address": "739 BROADWAY",
+    "date": "2026-03-17"
+  },
+  {
+    "bin": 1008847,
+    "name": "GOLDEN STEER AT ONE FIFTH",
+    "address": "1 5 AVENUE",
+    "date": "2026-06-23"
+  },
+  {
+    "bin": 1008859,
+    "name": "AMELIE",
+    "address": "22 WEST 8 STREET",
+    "date": "2026-03-05"
+  },
+  {
+    "bin": 1008859,
+    "name": "DOMINO'S",
+    "address": "16A WEST 8 STREET",
+    "date": "2026-02-19"
+  },
+  {
+    "bin": 1008859,
+    "name": "SOUTH OF THE CLOUDS",
+    "address": "16 WEST 8 STREET",
+    "date": "2026-08-17"
+  },
+  {
+    "bin": 1008883,
+    "name": "DEAR STRANGERS",
+    "address": "147 WEST 4 STREET",
+    "date": "2026-10-06"
+  },
+  {
+    "bin": 1008889,
+    "name": "BABBO",
+    "address": "110 WAVERLY PLACE",
+    "date": "2026-04-30"
+  },
+  {
+    "bin": 1008898,
+    "name": "BLUE HILL",
+    "address": "75 WASHINGTON PLACE",
+    "date": "2026-09-08"
+  },
+  {
+    "bin": 1008902,
+    "name": "PUBKEY",
+    "address": "85 WASHINGTON PLACE",
+    "date": "2026-01-15"
+  },
+  {
+    "bin": 1008904,
+    "name": "SALTWATER COFFEE",
+    "address": "126 WAVERLY PLACE",
+    "date": "2026-08-27"
+  },
+  {
+    "bin": 1009090,
+    "name": "COFFEE RX ROASTERS",
+    "address": "33 EAST 8 STREET",
+    "date": "2026-03-26"
+  },
+  {
+    "bin": 1009090,
+    "name": "JIN NOODLE AND SUSHI",
+    "address": "49 EAST 8 STREET",
+    "date": "2026-09-22"
+  },
+  {
+    "bin": 1009090,
+    "name": "KNICKERBOCKER BAR & GRILL",
+    "address": "33 UNIVERSITY PLACE",
+    "date": "2026-12-02"
+  },
+  {
+    "bin": 1009090,
+    "name": "SUBWAY",
+    "address": "29 EAST 8 STREET",
+    "date": "2026-06-16"
+  },
+  {
+    "bin": 1009091,
+    "name": "AMBO",
+    "address": "55C EAST 8 STREET",
+    "date": "2026-10-18"
+  },
+  {
+    "bin": 1009091,
+    "name": "CHIPOTLE MEXICAN GRILL",
+    "address": "55 EAST 8 STREET",
+    "date": "2026-04-29"
+  },
+  {
+    "bin": 1009092,
+    "name": "BROOKLYN BAGEL & COFFEE COMPANY",
+    "address": "63 EAST 8 STREET",
+    "date": "2026-07-24"
+  },
+  {
+    "bin": 1009222,
+    "name": "PANINERIA",
+    "address": "9 EAST 8 STREET",
+    "date": "2026-09-15"
+  },
+  {
+    "bin": 1009238,
+    "name": "HE HE CHA",
+    "address": "42 UNIVERSITY PLACE",
+    "date": "2026-08-06"
+  },
+  {
+    "bin": 1009238,
+    "name": "MADMAN BAKERY",
+    "address": "42 UNIVERSITY PLACE",
+    "date": "2026-08-31"
+  },
+  {
+    "bin": 1009238,
+    "name": "MADMAN ESPRESSO",
+    "address": "54 UNIVERSITY PLACE",
+    "date": "2026-05-27"
+  },
+  {
+    "bin": 1009240,
+    "name": "ARTE",
+    "address": "21 EAST 9 STREET",
+    "date": "2026-09-15"
+  },
+  {
+    "bin": 1009265,
+    "name": "AMORINO",
+    "address": "60 UNIVERSITY PLACE",
+    "date": "2026-09-08"
+  },
+  {
+    "bin": 1009404,
+    "name": "ANDIAMO PIZZA",
+    "address": "402 6 AVENUE",
+    "date": "2026-09-29"
+  },
+  {
+    "bin": 1009411,
+    "name": "& SON",
+    "address": "62 WEST 9 STREET",
+    "date": "2026-09-01"
+  },
+  {
+    "bin": 1009432,
+    "name": "CARMELA",
+    "address": "10 5 AVENUE",
+    "date": "2026-03-26"
+  },
+  {
+    "bin": 1009433,
+    "name": "CHEZ NOUS",
+    "address": "5 WEST 8 STREET",
+    "date": "2026-09-30"
+  },
+  {
+    "bin": 1009438,
+    "name": "ANALOGUE",
+    "address": "19 WEST 8 STREET",
+    "date": "2026-09-01"
+  },
+  {
+    "bin": 1009442,
+    "name": "CLASSIC ARREPAS",
+    "address": "31 WEST 8 STREET",
+    "date": "2026-06-03"
+  },
+  {
+    "bin": 1009444,
+    "name": "MACE",
+    "address": "35 WEST 8 STREET",
+    "date": "2026-04-30"
+  },
+  {
+    "bin": 1009449,
+    "name": "MEMBERS ONLY",
+    "address": "53 WEST 8 STREET",
+    "date": "2026-09-18"
+  },
+  {
+    "bin": 1009482,
+    "name": "CLAUDETTE",
+    "address": "24 5 AVENUE",
+    "date": "2026-10-20"
+  },
+  {
+    "bin": 1010072,
+    "name": "IFC CENTER",
+    "address": "323 6 AVENUE",
+    "date": "2026-09-23"
+  },
+  {
+    "bin": 1010073,
+    "name": "FAY DA BAKERY",
+    "address": "321 6 AVENUE",
+    "date": "2026-10-01"
+  },
+  {
+    "bin": 1010077,
+    "name": "ADOBO MEXICAN GRILL",
+    "address": "313 6 AVENUE",
+    "date": "2026-07-21"
+  },
+  {
+    "bin": 1010081,
+    "name": "POPEYES",
+    "address": "305 6 AVENUE",
+    "date": "2026-02-04"
+  },
+  {
+    "bin": 1010086,
+    "name": "$1 PIZZA",
+    "address": "333B AVENUE OF THE AMERICAS",
+    "date": "2026-05-07"
+  },
+  {
+    "bin": 1010086,
+    "name": "CHANTA CASA DE EMPANADAS",
+    "address": "333 6 AVENUE",
+    "date": "2026-10-21"
+  },
+  {
+    "bin": 1010147,
+    "name": "POKE RICE",
+    "address": "162 WEST 4 STREET",
+    "date": "2026-08-13"
+  },
+  {
+    "bin": 1010147,
+    "name": "TACOS 1986 / MIXTECA",
+    "address": "162 WEST 4 STREET",
+    "date": "2026-04-08"
+  },
+  {
+    "bin": 1010217,
+    "name": "FUKU OMAKASE",
+    "address": "104 WASHINGTON PLACE",
+    "date": "2026-11-10"
+  },
+  {
+    "bin": 1010219,
+    "name": "SUSHI KATSUI",
+    "address": "357 6 AVENUE",
+    "date": "2026-06-10"
+  },
+  {
+    "bin": 1010268,
+    "name": "CHIPOTLE MEXICAN GRILL",
+    "address": "405 6 AVENUE",
+    "date": "2026-02-11"
+  },
+  {
+    "bin": 1010269,
+    "name": "ASKILI ORCHARD",
+    "address": "401 AVENUE OF THE AMERICAS",
+    "date": "2026-02-04"
+  },
+  {
+    "bin": 1010274,
+    "name": "WAVERLY DINER",
+    "address": "385 6 AVENUE",
+    "date": "2026-03-09"
+  },
+  {
+    "bin": 1076067,
+    "name": "KOKE",
+    "address": "173 BLEECKER STREET",
+    "date": "2026-09-18"
+  },
+  {
+    "bin": 1076069,
+    "name": "STARBUCKS",
+    "address": "45 WEST 4 STREET",
+    "date": "2026-05-04"
+  },
+  {
+    "bin": 1076793,
+    "name": "CARVEL / CINNABON",
+    "address": "301 6 AVENUE",
+    "date": "2026-05-19"
+  },
+  {
+    "bin": 1076794,
+    "name": "FAT RONNIE'S",
+    "address": "303 6 AVENUE",
+    "date": "2026-06-24"
+  },
+  {
+    "bin": 1077112,
+    "name": "7TH STREET BURGER",
+    "address": "110 MACDOUGAL STREET",
+    "date": "2026-08-26"
+  },
+  {
+    "bin": 1077275,
+    "name": "MOONRISE BAGELS",
+    "address": "58 WEST 8 STREET",
+    "date": "2026-01-22"
+  },
+  {
+    "bin": 1077797,
+    "name": "COURT STREET GROCERS",
+    "address": "540 LAGUARDIA PLACE",
+    "date": "2026-10-01"
+  },
+  {
+    "bin": 1077799,
+    "name": "THE RED LION",
+    "address": "151 BLEECKER STREET",
+    "date": "2026-06-02"
+  },
+  {
+    "bin": 1077800,
+    "name": "MOTEK",
+    "address": "184 BLEECKER STREET",
+    "date": "2026-04-29"
+  },
+  {
+    "bin": 1077802,
+    "name": "THE GRISLY PEAR",
+    "address": "107 MACDOUGAL STREET",
+    "date": "2026-12-14"
+  },
+  {
+    "bin": 1077822,
+    "name": "FREVO",
+    "address": "48 WEST 8 STREET",
+    "date": "2026-01-20"
+  },
+  {
+    "bin": 1077838,
+    "name": "ANANDA",
+    "address": "210 THOMPSON STREET",
+    "date": "2026-10-01"
+  },
+  {
+    "bin": 1077840,
+    "name": "MARUMI",
+    "address": "546 LAGUARDIA PLACE",
+    "date": "2026-12-14"
+  },
+  {
+    "bin": 1080092,
+    "name": "POTBELLY SANDWICH SHOP",
+    "address": "740 BROADWAY",
+    "date": "2026-05-11"
+  },
+  {
+    "bin": 1080092,
+    "name": "THE DONUT PUB",
+    "address": "740 BROADWAY",
+    "date": "2026-07-10"
+  },
+  {
+    "bin": 1080105,
+    "name": "DOWNSTEIN DINING HALL @ NYU",
+    "address": "5 UNIVERSITY PLACE",
+    "date": "2026-12-07"
+  },
+  {
+    "bin": 1080114,
+    "name": "STUMPTOWN COFFEE ROASTERS",
+    "address": "30 WEST 8 STREET",
+    "date": "2026-12-18"
+  },
+  {
+    "bin": 1080139,
+    "name": "MOSHAVA",
+    "address": "47 WEST 8 STREET",
+    "date": "2026-10-08"
+  },
+  {
+    "bin": 1083154,
+    "name": "SHAH'S HALAL FOOD",
+    "address": "133 WEST 3 STREET",
+    "date": "2026-07-08"
+  },
+  {
+    "bin": 1083512,
+    "name": "MITSURU",
+    "address": "149 WEST 4 STREET",
+    "date": "2026-12-01"
+  },
+  {
+    "bin": 1084928,
+    "name": "JOE COFFEE COMPANY",
+    "address": "550 LAGUARDIA PLACE",
+    "date": "2026-12-11"
+  },
+  {
+    "bin": 1084932,
+    "name": "DENINO'S",
+    "address": "93 MACDOUGAL STREET",
+    "date": "2026-02-04"
+  },
+  {
+    "bin": 1088447,
+    "name": "MADMAN ESPRESSO",
+    "address": "721 BROADWAY",
+    "date": "2026-11-12"
+  }
+]

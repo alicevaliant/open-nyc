@@ -119,6 +119,17 @@ export function trim(m, wall, budget) {
     return sidewalk + (floor + part) * story
   }
 
+  // Do not let a generated canopy stick through a fitted display on the
+  // same plane. Preserve adjacent unclaimed bays on a long shared wall.
+  function covered(a, b) {
+    return wall.signs?.some(([sx, sz, , width]) => {
+      const u = sx - x,
+        v = sz - z
+      if (Math.abs(u * dz - v * dx) > 0.08) return false
+      const along = u * dx + v * dz
+      return along + width / 2 > a && along - width / 2 < b
+    })
+  }
   if (style === 'row') {
     // Four sandstone treads leading to the first-bay door, with thin iron handrails.
     const center = bay / 2,
@@ -174,6 +185,7 @@ export function trim(m, wall, budget) {
     for (let i = 0; i < count && used + 28 <= budget; i++) {
       const a = ((i + 0.5) * length) / count - width / 2,
         b = a + width
+      if (covered(a, b)) continue
       for (let j = 0; j < 7; j++) {
         const u = a + (width * j) / 7,
           v = a + (width * (j + 1)) / 7
@@ -213,7 +225,7 @@ export function trim(m, wall, budget) {
         )
       }
     }
-  } else if (style === 'glass') {
+  } else if (style === 'glass' && !covered(0, length)) {
     const half = Math.min(length / 2 - 0.35, Math.max(1.55, bay * 0.84))
     const a = length / 2 - half,
       b = length / 2 + half,

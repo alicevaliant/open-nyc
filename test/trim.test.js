@@ -85,3 +85,12 @@ test('shop awning is pitched and loft selection is deterministic', () => {
   trim(replay, fire, 400)
   assert.deepEqual(loft.pack(), replay.pack())
 })
+
+test('a fitted sign blocks overlapping generic awnings but keeps adjacent bays', () => {
+  const shop = { ...wall, style: 'shop', signs: [[wall.x + 1.5, wall.z + 2, 0, 4]] }
+  const m = new Batch()
+  trim(m, shop, 480)
+  const canvas = local(m, wall).filter(([, h, d]) => h < 3 && near(d, 1.02))
+  assert.ok(canvas.length)
+  assert.ok(canvas.every(([u]) => u > 5))
+})

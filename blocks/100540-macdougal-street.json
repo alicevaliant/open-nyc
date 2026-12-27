@@ -1,0 +1,13 @@
+[
+  {
+    "id": "1008693-27553--175161",
+    "expected": "Saigon Shack",
+    "source": "https://www.saigonshack.com/",
+    "date": "2026-12-27",
+    "note": "The restaurant lists 114 MacDougal St. Its exterior photo (Saigon Shack-37.jpg) shows the open entrance on the left, beside the window with the neon sign. A solid awning spans both bays. The photo shows distancing notices, so the current layout is unconfirmed.",
+    "style": {
+      "door": "left",
+      "awning": "flat"
+    }
+  }
+]

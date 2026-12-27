@@ -19,6 +19,18 @@ Open http://127.0.0.1:5180/. Pick the correct borough and ZIP from the results. 
 
 Landmark search includes local aliases like **FiDi**, **5th & 34th** and **ESB**. Use the arrow keys and Enter to pick a result. The normal viewer sends unmatched address queries to NYC Planning GeoSearch. It requests nearby building and tree records from NYC Open Data, city imagery and survey geometry from ArcGIS, and vector map tiles from OpenFreeMap beyond the bundled area. These services can infer the area being viewed.
 
+## Help model a storefront
+
+Open the [storefront task board](http://127.0.0.1:5180/contribute.html#task=100543-macdougal-street) after starting the dev server. Each task covers one side of a street on a tax block. Click **Walk** to face a shop in 3D. You can check a single door or awning by hand or give the research brief to your own agent. No shared account, model provider or data download is required for the brief.
+
+```sh
+npm run blocks -- list           # open tasks
+npm run blocks -- list 1/4       # worker one of four
+npm run blocks -- brief 100543-macdougal-street
+```
+
+[How to contribute](CONTRIBUTING.md) covers claiming a task, citing photos and sending one JSON file for review. The board counts reviewed storefronts, not all buildings. A building address may cover several doors.
+
 ## Neighborhood walks
 
 Drag to look, walk with WASD, or press **Move** and steer. Press **G** to fly back up.
@@ -29,6 +41,8 @@ Drag to look, walk with WASD, or press **Move** and steer. Press **G** to fly ba
 Each walk adds detail within about 380 m of its center. Tap a building to see its tax lot’s use where available. A single lot can include several tenants: Wonderville and the deli next door share a roof. The Broadway storefront draws on 2019–23 photos, not a current survey. Night and Sunset add pools of light around nearby lamps and shop windows.
 
 `python3 scripts/records.py --wonderville` refreshes building records within 650 m of 1186 Broadway. `python3 scripts/uses.py` estimates housing, retail and other uses from PLUTO for Manhattan and the two Brooklyn extracts. Run both before regenerating the walks. `node scripts/neighborhoods.js` fits mapped shop names to nearby street walls and filters NYC Forestry trees against the bundled streets and buildings. `python3 scripts/washington.py` refreshes the park fixtures. Shop placements, tree heights, architecture and the parked J train are illustrations, not live observations.
+
+Around Washington Square, the viewer fits NYC hydrant points to the modeled sidewalk, using nearby mapped curbs for setback. It skips placements that do not fit. Sidewalks themselves are still generated. `node scripts/curbs.js` and `node scripts/hydrants.js` refresh the 380 m pilot. `python3 scripts/inspections.py` refreshes restaurant research leads for the date range in the script. These downloads are for maintainers, not part of a normal build.
 
 ## Union Square and the subway
 

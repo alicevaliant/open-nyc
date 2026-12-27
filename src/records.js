@@ -153,8 +153,11 @@ export async function buildingRecord(base, bin) {
 
 export async function localRecord(base, lon, lat) {
   const { cells } = (await getIndex(base)) || {}
-  const p = project(lon, lat),
-    x = (p.x * TILE) / meters,
+  return recordAt(cells, project(lon, lat))
+}
+
+export function recordAt(cells, p) {
+  const x = (p.x * TILE) / meters,
     y = (p.z * TILE) / meters
   const rows = cells?.get(key(Math.floor(x / CELL), Math.floor(y / CELL))) || []
   const matches = rows.filter((row) => inside(row, x, y))

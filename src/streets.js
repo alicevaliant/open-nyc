@@ -37,20 +37,21 @@ export function streets(scene, material, mesh) {
     }
     return batch
   }
-  function sameLayout(p, tiles) {
+  function sameLayout(p, tiles, municipal) {
+    if (anchor?.municipal !== municipal) return false
     if (!anchor || Math.hypot(anchor.x - p.x, anchor.z - p.z) >= 32 || sources.length !== tiles.length)
       return false
     for (let i = 0; i < tiles.length; i++) if (!sources.includes(tiles[i])) return false
     return true
   }
-  function refresh(p, tiles) {
-    anchor = { x: p.x, z: p.z }
+  function refresh(p, tiles, municipal) {
+    anchor = { x: p.x, z: p.z, municipal }
     sources = tiles
     if (state.paving) {
       root.remove(state.paving)
       state.paving.geometry.dispose()
     }
-    const { paving, items } = layout(tiles, p)
+    const { paving, items } = layout(tiles, p, municipal)
     state.paving = mesh(paving, material)
     root.add(state.paving)
     state.lamps = []
@@ -93,14 +94,14 @@ export function streets(scene, material, mesh) {
       }
     }
   }
-  function update(p, tiles, frustum) {
+  function update(p, tiles, frustum, municipal) {
     root.visible = p.y < 125 && tiles.length > 0
     if (!root.visible) {
       anchor = null
       state.lamps = undefined
       return
     }
-    if (!sameLayout(p, tiles)) refresh(p, tiles)
+    if (!sameLayout(p, tiles, municipal)) refresh(p, tiles, municipal)
     for (let i = 0; i < batches.length; i++) {
       const { object, items, range } = batches[i]
       // A supplied frustum replaces Three's coarser aggregate sphere test.

@@ -1,0 +1,28 @@
+[
+  {
+    "id": "1008746-30167--182048",
+    "expected": "Caffe Reggio",
+    "source": "https://www.nyctourism.com/restaurants/caffe-reggio-greenwich-village/",
+    "date": "2026-12-27",
+    "note": "NYC Tourism’s photo at 119 MacDougal shows a gap in the railing leading to the right-hand entrance under a rounded canopy, left of No. 121. Flat represents the longer window awning. Daylight view of the green fabric and pale lettering: https://commons.wikimedia.org/wiki/File:Caffe_Reggio_2015.jpg",
+    "style": {
+      "base": "#103d31",
+      "ink": "#fff3df",
+      "door": "right",
+      "awning": "flat"
+    }
+  },
+  {
+    "id": "1008762-32522--185772",
+    "expected": "La Lanterna di Vittorio",
+    "source": "https://lovelynyc.com/eat-drink/la-lanterna-di-vittorio/",
+    "date": "2026-12-27",
+    "note": "The front photo shows No. 129 beside a posted menu. Steps rise to a recessed door on the right of the broad window. The solid teal-green awning carries the name in white.",
+    "style": {
+      "base": "#18565b",
+      "ink": "#faf8ee",
+      "door": "right",
+      "awning": "flat"
+    }
+  }
+]

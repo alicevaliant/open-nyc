@@ -4,7 +4,7 @@ import { Scene, Mesh, BufferAttribute, BufferGeometry } from 'three'
 import { streets } from '../src/streets.js'
 import { layout } from '../src/road-layout.js'
 import { lightField } from '../src/light-field.js'
-import { districts } from '../src/blocks.js'
+import { sources } from '../scripts/frontages.js'
 import { project } from '../src/geo.js'
 import central from '../src/park-fixtures.json' with { type: 'json' }
 import union from '../src/union-fixtures.json' with { type: 'json' }
@@ -45,11 +45,22 @@ test('street pools stay on world texels and reuse one bounded upload across layo
   assert.equal(sample(field, -998.5, 0.5)[0], 0)
 })
 
+test('displays leaving the window remove their light even when the lamps stay put', () => {
+  const field = lightField(),
+    lamps = [],
+    p = { x: -1300, z: -100, y: 1 }
+  field.update(p, lamps, true, undefined, [[p.x, p.z, 0, 4, 'Shop', 'shop']])
+  assert.ok(sample(field, p.x, p.z - 1)[0] > 0)
+  field.update(p, lamps, true, undefined, [])
+  assert.equal(sample(field, p.x, p.z - 1)[0], 0)
+})
+
 test('mapped shopfronts, Union Square globes and elevated Central Park fixtures light their own ground', () => {
   const field = lightField()
-  for (const { signs } of Object.values(districts)) {
+  for (const { shops } of sources()) {
+    const signs = shops.map((s) => s.sign)
     const [x, z, angle] = signs[0]
-    field.update({ x, z, y: 1 }, undefined, true)
+    field.update({ x, z, y: 1 }, undefined, true, undefined, signs)
     assert.ok(sample(field, x + Math.sin(angle), z - Math.cos(angle))[0] > 0)
   }
   const square = project(...union.lamps[0])

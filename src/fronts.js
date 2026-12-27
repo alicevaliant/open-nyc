@@ -24,7 +24,7 @@ function candidates(g) {
   fronts.set(g, { version: g.index.version, offsets: packed })
   return packed
 }
-export function nearbyTrim(geometries, p) {
+export function nearbyTrim(geometries, p, signs) {
   const local = []
   for (const g of geometries) {
     const { position, detail, tint } = g.attributes
@@ -58,6 +58,7 @@ export function nearbyTrim(geometries, p) {
         bays,
         floors,
         style,
+        signs,
         finish: Math.floor(info[a + 1] / 2),
         color,
         distance,
@@ -77,9 +78,10 @@ export function streetFronts(scene, material, mesh) {
   let anchor,
     object,
     sources = []
-  return (p, geometries) => {
+  return (p, geometries, signs) => {
     if (
       anchor &&
+      anchor.signs === signs &&
       Math.hypot(p.x - anchor.x, p.z - anchor.z) < 18 &&
       sources.length === geometries.length &&
       sources.every(
@@ -94,9 +96,9 @@ export function streetFronts(scene, material, mesh) {
       object = null
     }
     sources = geometries.map((g) => ({ g, version: g.index.version, y: g.attributes.position.version }))
-    anchor = { x: p.x, z: p.z }
+    anchor = { x: p.x, z: p.z, signs }
     if (!geometries.length) return
-    const batch = nearbyTrim(geometries, p)
+    const batch = nearbyTrim(geometries, p, signs)
     if (batch.index.length) {
       object = mesh(batch, material)
       scene.add(object)

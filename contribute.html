@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Storefront tasks — Open NYC</title>
+    <link rel="icon" href="/skyline.svg" />
+    <link rel="stylesheet" href="./src/contribute.css" />
+  </head>
+  <body>
+    <header>
+      <a href="./"><img src="/skyline.svg" alt="" />Open NYC</a>
+      <a href="./">Back to the city ↗</a>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <h1>Storefront tasks</h1>
+          <p>Pick a block face. Walk past the shops, then help get the details right.</p>
+        </div>
+        <div class="total">
+          <span id="progress"></span><progress aria-label="Storefronts reviewed"></progress>
+        </div>
+      </div>
+      <div class="board">
+        <section class="directory" aria-label="Find a task">
+          <div class="filters">
+            <select id="area" aria-label="Neighborhood"></select>
+            <label
+              ><i data-icon="search"></i
+              ><input
+                type="search"
+                id="query"
+                aria-label="Find a street, shop, address or ID"
+                placeholder="Street, shop, address or ID"
+            /></label>
+            <div class="tabs" aria-label="Task status" role="group">
+              <button value="all" aria-pressed="true">All</button>
+              <button value="open" aria-pressed="false">Open</button>
+              <button value="done" aria-pressed="false">Reviewed</button>
+            </div>
+            <span id="count" role="status"></span>
+          </div>
+          <nav id="tasks" aria-label="Matching tasks"></nav>
+        </section>
+        <div id="empty" hidden>
+          <p>No matching tasks in this neighborhood.</p>
+          <button id="clear">Clear filters</button>
+        </div>
+        <article hidden>
+          <div class="heading">
+            <div>
+              <h2 id="street" tabindex="-1"></h2>
+              <p id="block"></p>
+            </div>
+            <span id="status"></span>
+          </div>
+          <div class="plot">
+            <div class="toolbar">
+              <span class="key">↑ N</span>
+              <div class="tabs" role="group" aria-label="Diagram extent">
+                <button value="area" aria-pressed="true">Neighborhood</button>
+                <button value="block" aria-pressed="false">Block</button>
+              </div>
+            </div>
+            <canvas
+              aria-label="North-up diagram of storefront positions. Choose a task from the list or select a shop below."
+            ></canvas>
+            <div class="legend"><span>Selected</span><span>Open</span><span>Reviewed</span></div>
+          </div>
+          <section class="shop-list" aria-label="Shops on this block face">
+            <div id="shops"></div>
+          </section>
+          <section class="steps">
+            <h3>Work on <code id="id"></code></h3>
+            <p>
+              <a id="search" target="_blank" rel="noopener noreferrer"
+                >Search GitHub issues &amp; PRs ↗</a
+              >
+              for this ID first. If nobody’s working on it,
+              <a id="claim" target="_blank" rel="noopener noreferrer">open an issue ↗</a> or a draft PR
+              to claim it.
+            </p>
+            <p>
+              Run the brief in your checkout and give its output to your agent, or work by hand. Edit <code id="file"></code> with your own tools, then
+              check it before opening a PR. Never include secrets.
+            </p>
+            <div class="command">
+              <code id="brief"></code><button aria-label="Copy brief command">Copy</button>
+            </div>
+            <div class="command">
+              <code id="start"></code><button aria-label="Copy start command">Copy</button>
+            </div>
+            <div class="command">
+              <code id="check"></code><button aria-label="Copy check command">Copy</button>
+            </div>
+            <small role="status" id="feedback"></small>
+          </section>
+        </article>
+      </div>
+      <footer>
+        Local snapshot, not live claims. Shop positions are estimates.
+        <a href="./NOTICE.txt">© OpenStreetMap contributors &amp; sources</a>
+      </footer>
+    </main>
+    <script type="module" src="./src/contribute.js"></script>
+  </body>
+</html>

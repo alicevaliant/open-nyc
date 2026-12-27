@@ -1,3 +1,4 @@
+import { clamp } from './geo.js'
 import { blocks } from './road-network.js'
 import { Batch } from './tiles.js'
 
@@ -6,6 +7,9 @@ import { Batch } from './tiles.js'
 export const maxProps = 160
 const pavingLimit = 36000 - 6
 const detailLimit = pavingLimit - maxProps * 12 // leave two ground quads per retained prop
+const propRange = 175
+const fixtureOffset = 0.68
+const maxCurbShift = 4
 const curbSetback = 0.25
 const parkingWidth = 2.35
 const asphalt = -0.86,
@@ -27,12 +31,71 @@ const mix = (n) => {
   n = Math.imul(n ^ (n >>> 16), 0x45d9f3b)
   return (n ^ (n >>> 16)) >>> 0
 }
-export function layout(tiles, p) {
+
+const large = (t) => t === 'cart' || t === 'boxes'
+function overlaps(a, b) {
+  const cars = typeof a.type === 'number' && typeof b.type === 'number'
+  const gap = cars ? 5.35 : large(a.type) || large(b.type) ? 1.85 : 1.22
+  return (a.x - b.x) ** 2 + (a.z - b.z) ** 2 < gap ** 2
+}
+
+// Transfer the measured setback, not the absolute curb position: the drawn
+// road follows a different centerline and has an illustrative width.
+function setback(x, z, curbs) {
+  let best = 2.5 ** 2
+  for (const line of curbs) {
+    for (let i = 1; i < line.length; i++) {
+      const [a, b] = line[i - 1]
+      const dx = line[i][0] - a,
+        dz = line[i][1] - b
+      const length2 = dx * dx + dz * dz
+      if (!length2) continue
+      const t = clamp(((x - a) * dx + (z - b) * dz) / length2, 0, 1)
+      best = Math.min(best, (x - a - t * dx) ** 2 + (z - b - t * dz) ** 2)
+    }
+  }
+  return best < 2.5 ** 2 ? clamp(Math.sqrt(best), 0.5, 1.15) : fixtureOffset
+}
+
+function fitHydrants({ hydrants, curbs = [] }, edges, p) {
+  const mapped = []
+  for (const [x, z, id] of hydrants) {
+    if ((x - p.x) ** 2 + (z - p.z) ** 2 > (propRange + maxCurbShift + 1.15) ** 2) continue
+    let best = maxCurbShift,
+      match
+    for (const { road, side, start, end } of edges) {
+      const { dx, dz, w } = road
+      const u = x - road.x,
+        v = z - road.z
+      const s = u * dx + v * dz
+      // Never drag a point out of an intersection or across the centerline.
+      const t = side * (v * dx - u * dz)
+      const shift = Math.abs(t - w)
+      if (s < start || s > end || t <= 0 || shift >= best) continue
+      best = shift
+      match = { road, side, s: clamp(s, start + 0.35, end - 0.35) }
+    }
+    if (!match) continue
+    const { road, side, s } = match
+    const { dx, dz, w } = road
+    const t = side * (w + setback(x, z, curbs))
+    const px = road.x + dx * s - dz * t,
+      pz = road.z + dz * s + dx * t
+    const dist = Math.hypot(px - p.x, pz - p.z)
+    const rotation = Math.atan2(-dx, -dz) + (side * Math.PI) / 2
+    if (dist <= propRange) mapped.push({ type: 'hydrant', id, x: px, z: pz, y: pavement, rotation, dist })
+  }
+  return mapped
+}
+
+export function layout(tiles, p, municipal) {
+  const edges = municipal?.hydrants?.length ? [] : null
   const { roads, runs } = blocks(tiles, p)
   const m = new Batch(),
     props = []
   let limit = detailLimit
-  function frame({ x, z, dx, dz }) {
+  function frame(road) {
+    const { x, z, dx, dz } = road
     // s along the road, t to the right of its forward direction.
     function point(s, t) {
       return [x + dx * s - dz * t, z + dz * s + dx * t]
@@ -50,9 +113,11 @@ export function layout(tiles, p) {
         vertex(a, r, y, color, kind),
       )
     }
-    return { point, rect, vertex }
+    return { point, rect, vertex, road }
   }
-  function curb({ rect, vertex }, w, side, start, end, cap = true) {
+  function curb({ rect, vertex, road }, w, side, start, end, cap = true) {
+    if (m.indices.length >= limit) return
+    if (edges && end - start >= 0.7) edges.push({ road, side, start, end })
     const l = side * w
     const outer = side * (w + (w >= 6 ? 9.5 : 5.35))
     rect(start, end, l, outer, pavement, 0xc8c3b9, -2)
@@ -106,7 +171,7 @@ export function layout(tiles, p) {
     function prop(type, s, t, y, rotation) {
       const [px, pz] = point(s, t)
       const dist = Math.hypot(px - p.x, pz - p.z)
-      if (dist > 175) return
+      if (dist > propRange) return
       props.push({ type, x: px, z: pz, y, rotation, dist })
     }
     function car(variant, s, t, dir) {
@@ -137,7 +202,7 @@ export function layout(tiles, p) {
         const edge = l - side * parkingWidth
         rect(a, b, edge - 0.045, edge + 0.045, stripe, 0xeee4cc)
       }
-      const pole = (type, s, offset = 0.68) =>
+      const pole = (type, s, offset = fixtureOffset) =>
         prop(type, s, l + side * offset, pavement, angle + (side * Math.PI) / 2)
       // One corner per arm, with the lamp head reaching over the carriageway.
       const at = side === 1 ? hi : lo
@@ -190,14 +255,22 @@ export function layout(tiles, p) {
       }
     }
   }
+  const mapped = edges ? fitHydrants(municipal, edges, p) : []
+  for (const hydrant of mapped) props.push(hydrant)
   // Sort to retain the closest details under load. Cull overlapping cars on
   // short bends and duplicate corner poles where several ways meet.
   const items = []
-  const large = (t) => t === 'cart' || t === 'boxes'
   let carts = 0,
     boxes = 0
   for (const item of props.sort((a, b) => a.dist - b.dist)) {
     if ((item.type === 'cart' && carts >= 4) || (item.type === 'boxes' && boxes >= 6)) continue
+    // Reserve space for mapped fixtures even when a bin or lamp is closer
+    // to the camera. Retain illustrative hydrants outside the mapped area.
+    if (mapped.length && item.id === undefined) {
+      if (item.type === 'hydrant') {
+        if (mapped.some((o) => (o.x - item.x) ** 2 + (o.z - item.z) ** 2 < 35 ** 2)) continue
+      } else if (mapped.some((o) => overlaps(item, o))) continue
+    }
     // Leave both landings of the Kosciuszko St stairs clear, including
     // the waiting space at the foot of each flight.
     const u = item.x - 6445.79,
@@ -209,16 +282,7 @@ export function layout(tiles, p) {
       (Math.abs(s + 222) < 9 || Math.abs(s + (t < 0 ? 55 : 72)) < 12)
     )
       continue
-    const car = typeof item.type === 'number'
-    if (
-      items.some(
-        (o) =>
-          (o.x - item.x) ** 2 + (o.z - item.z) ** 2 <
-          (car && typeof o.type === 'number' ? 5.35 : large(o.type) || large(item.type) ? 1.85 : 1.22) **
-            2,
-      )
-    )
-      continue
+    if (items.some((o) => overlaps(item, o))) continue
     if (item.type === 'cart') carts++
     if (item.type === 'boxes') boxes++
     items.push(item)

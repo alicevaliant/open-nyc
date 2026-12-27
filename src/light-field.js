@@ -1,6 +1,5 @@
 import * as THREE from 'three'
 import { project, rad } from './geo.js'
-import { districts } from './blocks.js'
 import central from './park-fixtures.json' with { type: 'json' }
 import union from './union-fixtures.json' with { type: 'json' }
 
@@ -18,7 +17,7 @@ const lanterns = central.lamps.map(([lon, lat, angle, mast]) => {
 export function lightField() {
   const origin = new THREE.Vector2()
   const streetMap = { value: null }
-  let data, sources, terrain
+  let data, sources, terrain, displays
 
   // Add compact, smooth pools in RGB. Alpha stores the local park grade in
   // fifths of a metre, matching the relief survey; city streets are flat.
@@ -44,12 +43,13 @@ export function lightField() {
     }
   }
 
-  function update(p, lamps, enabled, ground) {
+  function update(p, lamps, enabled, ground, signs) {
     if (!enabled || p.y >= 125) return
     if (
       data &&
       sources === lamps &&
       terrain === ground &&
+      displays === signs &&
       Math.hypot(p.x - origin.x - size / 2, p.z - origin.y - size / 2) < 33
     )
       return
@@ -59,11 +59,12 @@ export function lightField() {
       texture.minFilter = texture.magFilter = THREE.LinearFilter
       streetMap.value = texture
     } else data.fill(0)
+    displays = signs
     sources = lamps
     terrain = ground
     origin.set(Math.round(p.x) - size / 2, Math.round(p.z) - size / 2)
     if (lamps) for (const { x, z } of lamps) pool(x, z, 16, 158, 102, 48)
-    for (const { signs } of Object.values(districts)) {
+    if (signs) {
       // Two overlapping patches along the actual display, offset toward
       // the sidewalk using the sign's outward normal (shopfronts).
       for (const [x, z, angle, width, , kind] of signs) {

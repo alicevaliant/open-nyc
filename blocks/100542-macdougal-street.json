@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1008735-24141--172678",
+    "expected": "Mint Masala",
+    "source": "https://s6.localdatacdn.com/images/4907269/d_mint_masala_photo.jpg",
+    "date": "2026-12-27",
+    "note": "The center photo on the 95 MacDougal Street listing shows Mint Masala in gold on a dark hanging sign, a solid dark awning and the restaurant name on the glass door. The crop cuts off the right edge of the storefront, so door position is omitted.",
+    "style": {
+      "base": "#272629",
+      "ink": "#dbbc8c",
+      "awning": "flat"
+    }
+  }
+]

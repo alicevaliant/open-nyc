@@ -9,6 +9,8 @@ import { broadwayEl } from './broadway-el.js'
 import { jTrain } from './j-train.js'
 import { wonderville } from './wonderville.js'
 import { districts, walkSurface } from './blocks.js'
+import cellIndex from 'virtual:city'
+import { detailWindow } from './detail-cells.js'
 import { shopfronts } from './shopfronts.js'
 import { unionPark } from './union-park.js'
 import { buildPark } from './park.js'
@@ -33,6 +35,25 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
   const fronts = streetFronts(scene, material, mesh)
   const street = streets(scene, material, mesh)
   const map = stream(scene, material, invalidate, localOnly)
+  const nearby = detailWindow(
+    cellIndex,
+    (signs) => {
+      if (!signs.length) return
+      const body = shopfronts(signs, mesh, material)
+      scene.add(body)
+      return () => {
+        scene.remove(body)
+        body.traverse((part) => {
+          part.geometry?.dispose()
+          if (part.material && part.material !== material) {
+            part.material.map?.dispose()
+            part.material.dispose()
+          }
+        })
+      }
+    },
+    invalidate,
+  )
   const scenes = [
     { area: districts.village, models: { washington } },
     { area: districts.broadway, models: { broadwayEl, wonderville, jTrain } },
@@ -53,7 +74,6 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
           group.add(object)
           if (name !== 'jTrain') district.surfaces.push(walkSurface(name, batch))
         }
-        group.add(shopfronts(area.signs, mesh, material))
       }
       if (district.group) district.group.visible = near(p)
       if (district.train) district.train.visible = !uniforms.cutaway.value
@@ -146,12 +166,13 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     rotation.set(-p.pitch, -p.yaw, roll, 'YXZ')
     const photos = localOnly ? {} : imagery.update(p, camera, moving, !!target)
     const status = map.updateView(p, (camera.fov * rad) / 2, camera.aspect, target, camera)
-    street.update(p, status.streets, status.frustum)
-    fronts(p, status.facades)
+    const detail = nearby(p)
+    street.update(p, status.streets, status.frustum, detail)
+    fronts(p, status.facades, detail.signs)
     uniforms.dusk.value = Number(mode === 'sunset')
     uniforms.night.value = Number(mode === 'night')
     uniforms.time.value = now * 0.001
-    lights.update(p, street.lamps, mode === 'night' || mode === 'sunset', park?.ground)
+    lights.update(p, street.lamps, mode === 'night' || mode === 'sunset', park?.ground, detail.signs)
     updateDistricts(p, target)
     const nearSquare = p.y < 220 && Math.hypot(p.x - 1130, p.z + 2420) < 475
     if (nearSquare && !square) {

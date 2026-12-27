@@ -1,14 +1,16 @@
 // node scripts/neighborhoods.js [directory of cached Forestry Tree Points JSON]
 // Shop names: © OpenStreetMap contributors (ODbL), from bundled OpenFreeMap tiles.
-import { readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
 import { project, clamp, TILE, ORIGIN } from '../src/geo.js'
 import { decode, features, buildLayers } from '../src/tiles.js'
-import { footprintIndex, tileMatcher } from '../src/records.js'
+import { footprintIndex, tileMatcher, recordAt } from '../src/records.js'
 import { wallStyle } from '../src/facades.js'
+import { streetNames } from '../src/wayfinding.js'
 
 const read = (name) => JSON.parse(gunzipSync(readFileSync(`public/records/${name}.gz`)))
-const { cells } = footprintIndex(read('nyc'))
+const { cells, rows } = footprintIndex(read('nyc'))
+const buildings = new Map(rows.map((r) => [r[0], r]))
 const uses = new Map(read('uses'))
 const exteriors = new Map(read('exteriors').map((row) => [row[0], row]))
 import { indexSurface } from '../src/surfaces.js'
@@ -40,6 +42,7 @@ const output = {}
 for (const [key, [lon, lat]] of Object.entries(places)) {
   const center = project(lon, lat)
   const nearby = (x, z) => Math.hypot(x - center.x, z - center.z) < radius
+  const names = []
   const points = new Map(),
     batches = [],
     roads = []
@@ -67,14 +70,20 @@ for (const [key, [lon, lat]] of Object.entries(places)) {
           z = (j + b / f.extent) * TILE
         if (nearby(x, z)) points.set(f.id, { x, z, name, kind })
       }
+      const data = streetNames(layers, tx, ty)
+      for (let i = 0; i < data.segments.length; i += 6) {
+        const [x, z, a, b, k, kind] = data.segments.subarray(i, i + 6)
+        if (!kind) names.push({ x, z, u: a - x, v: b - z, name: data.names[k] })
+      }
       const tile = buildLayers(layers, tx, ty, tileMatcher(cells, tx, ty), exteriors, uses)
       roads.push(...tile[0].roads)
       batches.push(...tile)
     }
   const walls = [],
     surfaces = []
-  for (const { position: p, index, detail } of batches) {
+  for (const { position: p, index, detail, buildings: registry } of batches) {
     surfaces.push(indexSurface(p, index))
+    let row = 0
     for (let k = 0; k < index.length; k += 3) {
       const a = index[k] * 3,
         x = p[a],
@@ -93,7 +102,9 @@ for (const [key, [lon, lat]] of Object.entries(places)) {
       )
         continue
       if (Math.hypot(x + u / 2 - 6447.21, z + v / 2 - 2392.19) < 0.2) continue
-      walls.push({ x, z, len, dx, dz })
+      while (row < registry.length && registry[row + 3] <= k) row += 5
+      const bin = registry[row + 2] <= k ? registry[row + 4] : 0
+      walls.push({ x, z, len, dx, dz, bin })
     }
   }
   const ground = (x, z) => surfaces.reduce((h, s) => s(x, z, h), -2)
@@ -145,6 +156,45 @@ for (const [key, [lon, lat]] of Object.entries(places)) {
     )
       signs.push(slot)
   }
+  // Group the fitted walls by NYC tax block and the street they actually
+  // face (a corner shop may have its postal address on the cross street).
+  const shops = signs.map((sign) => {
+    const [x, z, angle] = sign,
+      dx = Math.cos(angle),
+      dz = Math.sin(angle)
+    const wall = walls.find(
+      (w) =>
+        w.dx * dx + w.dz * dz > 0.999 &&
+        Math.abs((x - w.x) * dz - (z - w.z) * dx) < 0.1 &&
+        Math.hypot(x - w.x, z - w.z) + Math.hypot(x - w.x - w.dx * w.len, z - w.z - w.dz * w.len) <
+          w.len + 0.1,
+    )
+    // MVT sometimes merges multiple buildings of equal height. Prefer
+    // the unique footprint immediately behind this door, not the whole ring.
+    const inward = [1.5, 3, 5]
+      .map((d) => recordAt(cells, { x: x - d * dz, z: z + d * dx }))
+      .find((r) => r?.bin)
+    const [bin, bbl, , , , address] = buildings.get(inward?.bin ?? wall?.bin) || []
+    let street,
+      distance = 36
+    for (const r of names) {
+      const dot = dx * r.u + dz * r.v
+      if (Math.abs(dot) < 0.85 * Math.hypot(r.u, r.v)) continue
+      const t = clamp(((x - r.x) * dx + (z - r.z) * dz) / dot, 0, 1)
+      const u = r.x + t * r.u - x,
+        v = r.z + t * r.v - z
+      if (u * dz - v * dx > 0 && Math.hypot(u, v) < distance) {
+        street = r.name
+        distance = Math.hypot(u, v)
+      }
+    }
+    return { sign, bin, address, block: bbl ? String(Math.floor(bbl / 10000)) : undefined, street }
+  })
+  mkdirSync(`city/${key}`, { recursive: true })
+  writeFileSync(
+    `city/${key}/frontages.json`,
+    '[\n' + shops.map((s) => '  ' + JSON.stringify(s)).join(',\n') + '\n]\n',
+  )
   const streets = []
   for (let k = 0; k < roads.length; k += 6) {
     const [x, z, a, b, w] = roads.slice(k, k + 5)
@@ -170,6 +220,6 @@ for (const [key, [lon, lat]] of Object.entries(places)) {
     plants.push([x, z, round(h), Math.round(clamp(4 + Math.sqrt(Number(row.dbh) || 5) * 2.25, 6, 21))])
   }
   console.log(key, signs.length, plants.length)
-  output[key] = { x: round(center.x), z: round(center.z), radius, signs, plants }
+  output[key] = { x: round(center.x), z: round(center.z), radius, plants }
 }
 writeFileSync('src/neighborhoods.json', JSON.stringify(output) + '\n')
