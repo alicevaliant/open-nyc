@@ -94,3 +94,35 @@ test('the inside wing drops on either bank without collapsing the glider span', 
     assert.ok(left.distanceTo(right) > 5)
   }
 })
+
+test('backing up reverses the stride so the planted boot stays still', () => {
+  const r = rig()
+  let previous = r.boots(), planted = 0
+  for (let i = 0; i < 90; i++) {
+    r.root.position.z += 2.7 * r.dt
+    r.frame({ speed: -2.7 })
+    const boots = r.boots()
+    if (boots.some(({ sole, ankle }, j) => sole < 0.002 && Math.abs(ankle - previous[j].ankle) < 0.002))
+      planted++
+    previous = boots
+  }
+  assert.ok(planted > 45)
+})
+
+test('boost sweeps the wings aft, a roof levels the bank and reset clears the flight pose', () => {
+  const r = rig()
+  const fly = (speed, turn, clearance) => {
+    for (let i = 0; i < 30; i++)
+      r.frame({ grounded: false, gliding: true, speed, turn, clearance, vy: -6 })
+    return r.tips[0].getWorldPosition(new Vector3())
+  }
+  const cruise = fly(46, 0, 50)
+  assert.ok(fly(95, 0, 50).z > cruise.z + 0.4)
+  fly(95, 1, 50)
+  assert.ok(r.hips.rotation.z < -0.3)
+  fly(95, 1, 0.05)
+  assert.ok(Math.abs(r.hips.rotation.z) < 0.02)
+  r.reset()
+  assert.ok(r.tips.every((tip) => !tip.parent.visible))
+  assert.ok(r.boots().every(({ sole }) => Math.abs(sole) < 0.002))
+})

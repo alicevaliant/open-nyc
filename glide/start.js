@@ -14,10 +14,12 @@ function syncStart() {
 syncStart()
 addEventListener('hashchange', syncStart)
 
-// Let the native restart button handle Space instead of the global jump shortcut.
-document.querySelector('#reset').addEventListener('keydown', (event) => {
-  if (event.key === ' ') event.stopPropagation()
-})
+// Space activates focused native controls, not the global jump shortcut.
+for (const button of document.querySelectorAll('#reset, #range')) {
+  button.addEventListener('keydown', (event) => {
+    if (event.key === ' ') event.stopPropagation()
+  })
+}
 
 start.onclick = async () => {
   start.disabled = presets.disabled = true
@@ -32,7 +34,7 @@ start.onclick = async () => {
     launch.remove()
     document.querySelector('#world').focus()
   } catch (error) {
-    status.textContent = 'Could not start 3D.'
+    status.textContent = 'Could not start 3D. Reload to try again or return to Open NYC.'
     console.error(error)
   }
 }

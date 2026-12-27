@@ -103,3 +103,46 @@ test('glide deployment at the same speed does not jump the camera arm', () => {
   p.gliding = true
   assert.equal(chase(p, flat, 0, 1.75).z, 9)
 })
+
+test('a dive carries momentum and reopening trades lost height for one short pull-up', () => {
+  for (const fps of [10, 30, 60]) {
+    const p = { ...airborne(0), y: 200, speed: 46, gliding: true, vy: -5.8 }
+    for (let i = 0; i < 1.3 * fps; i++) move(p, {}, flat, 1 / fps)
+    assert.ok(p.speed > 30 && p.vy < -50)
+    for (let i = 0; i < fps / 2; i++) move(p, { held: true }, flat, 1 / fps)
+    assert.ok(p.gliding && p.vy > 6 && p.speed > 60)
+    assert.ok(p.y < 165 && p.clearance === p.y)
+    for (let i = 0; i < 2 * fps; i++) move(p, { held: true }, flat, 1 / fps)
+    assert.equal(p.flare, 0)
+    assert.ok(p.gliding && p.vy < -5 && p.speed < 47)
+    move(p)
+    move(p, { held: true })
+    assert.equal(p.flare, 0, 'tapping cannot farm lift')
+  }
+})
+
+test('braking overrides boost, tightens turns and cannot pull through a landing', () => {
+  const p = { ...airborne(0), speed: 95, gliding: true, vy: -6 }
+  const keys = { steer: 1, forward: -1, boost: true, held: true }
+  for (let i = 0; i < 5; i++) move(p, keys, flat, 0.1)
+  assert.ok(p.speed < 18 && p.yaw > 0.85)
+  p.vy = -55
+  p.y = 0.2
+  p.gliding = false
+  move(p, keys)
+  assert.ok(p.grounded && !p.gliding && p.clearance === 0 && p.flare === 0)
+})
+
+test('camera snaps clear of obstructions and finishes easing back with no idle work', () => {
+  const p = spawn(start)
+  let camera = chase(p, flat, 0.2, 1.5)
+  const next = (surface) => (camera = chase(p, surface, 0.2, 1.5, camera, 1 / 30))
+  next((x, z) => (z > 1 ? 35 : 0))
+  assert.ok(camera.z < 1)
+  const near = camera.z
+  next(flat)
+  assert.ok(camera.z > near && camera.z < 3 && camera.settling)
+  for (let i = 0; i < 40; i++) next(flat)
+  assert.equal(camera.z, 6.3)
+  assert.equal(camera.settling, false)
+})

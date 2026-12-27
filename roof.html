@@ -12,16 +12,17 @@
       <div class="launch-layout">
         <div class="launch-copy">
           <div class="launch-kicker">
-            <a href="./" title="Back to the map">Open NYC</a> <span>/</span> Game
+            <a href="./" title="Back to the map">Open NYC</a> <span>/</span> Free flight
           </div>
-          <h1 id="launch-title">Updraft</h1>
+          <h1 id="launch-title">
+            <svg viewBox="0 0 48 34" aria-hidden="true">
+              <path fill="#ff784d" d="M0 5 47 0 25 33 19 17 39 5 16 14Z" /></svg
+            >Updraft
+          </h1>
           <p class="launch-tagline">Jump, glide, and find your next roof.</p>
         </div>
         <figure class="launch-preview">
-          <img
-            src="./fifth-ave.jpg"
-            alt="A courier beside a parked car and a crosswalk on Fifth Avenue"
-          />
+          <img src="./fifth-ave.jpg" alt="A courier beside a parked car and a crosswalk on Fifth Avenue" />
           <figcaption>Fifth Avenue <span>Street-level preview</span></figcaption>
         </figure>
         <div class="launch-actions">
@@ -30,7 +31,7 @@
             <div class="preset-options">
               <label
                 ><input type="radio" name="preset" value="roof" checked /><span
-                  ><b>Midtown</b>Rooftop</span
+                  ><b>Midtown</b>Rooftop · 237 m</span
                 ></label
               >
               <label
@@ -40,12 +41,12 @@
               >
             </div>
           </fieldset>
-          <button id="launch-game">Start game <span aria-hidden="true">↗</span></button>
+          <button id="launch-game">Start flight <span aria-hidden="true">↗</span></button>
           <p id="launch-status" role="status"></p>
           <p class="launch-tip">
             <span class="keyboard-tip">Press <kbd>Space</kbd> to jump.</span>
             <span class="touch-tip">Tap <b>Jump</b> to take off.</span>
-            Hold to glide; release to dive.
+            Hold to glide. Release to dive.
           </p>
         </div>
       </div>
@@ -65,9 +66,26 @@
     </header>
     <section id="instruments" aria-label="Flight instruments">
       <b id="state">Loading…</b>
+      <span id="heading" aria-label="Heading">—</span>
       <span class="reading">Alt <span id="alt">—</span></span>
       <span class="reading">Speed <span id="speed">—</span></span>
     </section>
+    <aside id="locator" aria-label="Flight map">
+      <button id="range" aria-label="Wide map view" aria-pressed="false" title="Toggle map range">
+        <canvas id="radar" width="440" height="288" aria-hidden="true"></canvas>
+        <svg id="pilot" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M32 32 9 0H55Z" fill="#ff9f6566" />
+          <path d="M32 21 40 40 32 36 24 40Z" stroke="white" stroke-width="2" fill="#ff602e" />
+        </svg>
+        <span class="compass" aria-hidden="true">↑ N</span>
+        <span id="scale">500 m</span>
+        <svg class="zoom" viewBox="0 0 20 20" aria-hidden="true">
+          <path stroke="currentColor" stroke-width="2" d="M4 10H16" />
+          <path stroke="currentColor" stroke-width="2" d="M10 4V16" />
+        </svg>
+      </button>
+      <div id="nearby"></div>
+    </aside>
     <div id="prompt" role="status">Loading the block…</div>
     <footer>
       <div id="keys">
@@ -79,6 +97,7 @@
         <div class="touch-group">
           <button data-hold="a" aria-label="Steer left" tabindex="-1">←</button>
           <button data-hold="d" aria-label="Steer right" tabindex="-1">→</button>
+          <button data-hold="shift" tabindex="-1">Boost</button>
         </div>
         <div class="touch-group">
           <button data-hold="w" tabindex="-1">Move</button>

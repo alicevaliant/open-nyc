@@ -2,6 +2,7 @@ import * as THREE from 'three'
 import { viewport } from '../src/viewport.js'
 import { frameLoop } from '../src/budget.js'
 import { angle, clamp } from '../src/geo.js'
+import { updateMap } from './minimap.js'
 import { createRider } from './rider.js'
 import { starts, spawn, step, chase } from './flight.js'
 import { citySurface } from '../src/surfaces.js'
@@ -29,38 +30,67 @@ view.scene.add(shadow)
 
 function trail(tip) {
   const positions = new THREE.BufferAttribute(new Float32Array(14 * 3), 3)
-  const geometry = new THREE.BufferGeometry().setAttribute('position', positions)
+  const colors = new THREE.BufferAttribute(new Float32Array(positions.count * 4).fill(1), 4)
+  const geometry = new THREE.BufferGeometry()
+    .setAttribute('position', positions)
+    .setAttribute('color', colors)
   const line = new THREE.Line(
     geometry,
-    new THREE.LineBasicMaterial({ color: 0xfff8d1, transparent: true, opacity: 0.65 }),
+    new THREE.LineBasicMaterial({
+      color: 0xfff8d1,
+      vertexColors: true,
+      transparent: true,
+      depthWrite: false,
+    }),
   )
   line.frustumCulled = false
   view.scene.add(line)
   const point = new THREE.Vector3()
-  let count = 0
-  return (active) => {
-    line.visible = active
-    if (!active) {
-      count = 0
-      return
+  let count = 0,
+    emitting = false
+  return (active, dt) => {
+    if (!dt || !rider.root.visible || (active && !emitting)) count = 0
+    emitting = active
+    if (active) {
+      tip.getWorldPosition(point)
+      positions.array.copyWithin(3, 0)
+      positions.setXYZ(0, point.x, point.y, point.z)
+      positions.needsUpdate = true
+      colors.array.copyWithin(4, 0)
+      colors.setW(0, clamp(p.speed / 85, 0.18, 0.95))
+      count = Math.min(count + 1, positions.count)
     }
-    tip.getWorldPosition(point)
-    positions.array.copyWithin(3, 0)
-    positions.setXYZ(0, point.x, point.y, point.z)
-    positions.needsUpdate = true
-    geometry.setDrawRange(0, Math.min(++count, positions.count))
+    // Fade in seconds, not frames, including after the wings fold.
+    for (let i = active ? 1 : 0; i < count; i++) {
+      const alpha = colors.getW(i) - dt * 2.3
+      colors.setW(i, Math.max(0, alpha))
+      if (alpha <= 0) {
+        count = i + 1
+        break
+      }
+    }
+    line.visible = count > 1
+    if (line.visible) colors.needsUpdate = true
+    geometry.setDrawRange(0, count)
   }
 }
 const trails = rider.tips.map(trail)
 const keys = new Set()
 let p,
+  camera,
   pitch,
   jump = false,
   last = 0,
   drag,
+  dragLean = 0,
   settle = 0
 function reset() {
   p = spawn(starts[select.selectedIndex])
+  camera = undefined
+  dragLean = 0
+  settle = 0
+  rider.reset()
+  for (const update of trails) update(false, 0)
   pitch = p.street ? 0.135 : 0.235
   keys.clear()
   jump = false
@@ -112,13 +142,26 @@ canvas.onpointerdown = (e) => {
 }
 canvas.onpointermove = (e) => {
   if (drag?.pointerId !== e.pointerId) return
-  p.yaw = angle(p.yaw - (e.clientX - drag.clientX) * 0.006)
+  const delta = (drag.clientX - e.clientX) * 0.006
+  p.yaw = angle(p.yaw + delta)
+  if (!p.grounded) dragLean = clamp(dragLean + delta * 4.5, -1, 1)
   pitch = clamp(pitch - (e.clientY - drag.clientY) * 0.004, -0.32, 1.05)
   drag = e
   invalidate()
 }
 canvas.onlostpointercapture = () => (drag = null)
 const axis = (key, arrow) => Number(keys.has(key) || keys.has('arrow' + arrow))
+function flightState(moving, input) {
+  if (!p.ready) return 'Loading'
+  if (p.grounded) {
+    if (!moving) return 'Ready'
+    return p.y < 3 && Math.abs(p.speed) < 3 ? 'Walk' : 'Run'
+  }
+  if (!p.gliding) return p.vy > 0 ? 'Jump' : 'Dive'
+  if (input.forward < 0) return 'Brake'
+  if (p.flare > 0.1) return 'Swoop'
+  return input.boost ? 'Boost' : 'Glide'
+}
 function frame(now) {
   const dt = last ? Math.min((now - last) * 0.001, 0.14) : 0.035
   last = now
@@ -132,28 +175,22 @@ function frame(now) {
   settle -= dt
   const moving =
     !p.grounded || Math.abs(p.speed) > 0.1 || Math.abs(p.turn) > 0.01 || !!steer || !!forward
-  const camera = chase(p, surface, pitch, view.camera.aspect)
-  rider.root.visible = p.ready && Math.hypot(camera.x - p.x, camera.z - p.z) > 1.35
+  const pose = { ...p, dt, time: now * 0.001, turn: clamp(p.turn + dragLean, -1, 1) }
+  dragLean = p.grounded ? 0 : dragLean * Math.exp(-8 * dt)
+  camera = chase(pose, surface, pitch, view.camera.aspect, camera, dt)
+  rider.root.visible = p.ready && camera.range > 1.35
   rider.root.position.set(p.x, p.y, p.z)
-  rider.root.rotation.set(0, -p.yaw, -p.turn * (p.gliding ? 0.48 : 0.1), 'YXZ')
-  rider.pose({ ...p, dt, time: now * 0.001, speed: Math.abs(p.speed) })
-  for (const update of trails) update(rider.root.visible && p.gliding)
-  shadow.visible = p.ready && p.grounded
-  shadow.position.set(p.x, p.y + 0.06, p.z)
+  rider.root.rotation.y = -p.yaw
+  rider.pose(pose)
+  for (const update of trails) update(rider.root.visible && p.gliding, dt)
+  const proximity = clamp(1 - p.clearance / 14, 0, 1)
+  shadow.visible = p.ready && proximity > 0
+  shadow.material.opacity = 0.4 * proximity
+  shadow.scale.setScalar(1.7 - 0.7 * proximity)
+  shadow.position.set(p.x, p.y - p.clearance + 0.06, p.z)
   const status = view.draw(camera, now, null, 'day', moving)
-  $('#state').textContent = !p.ready
-    ? 'Loading'
-    : p.grounded
-      ? moving
-        ? p.y < 3 && Math.abs(p.speed) < 3
-          ? 'Walk'
-          : 'Run'
-        : 'Ready'
-      : p.gliding
-        ? 'Glide'
-        : p.vy > 0
-          ? 'Jump'
-          : 'Dive'
+  updateMap(p, now)
+  $('#state').textContent = flightState(moving, input)
   $('#speed').textContent = `${Math.abs(Math.round(p.speed * 3.6))} km/h`
   $('#alt').textContent = `${Math.max(0, Math.round(p.y))} m`
   $('#prompt').textContent = !p.ready
@@ -162,8 +199,10 @@ function frame(now) {
       : 'Loading the block…'
     : p.wall
       ? 'Jump to kick off the wall'
-      : ''
-  if (moving || settle > 0) invalidate()
+      : p.vy < -26 && !p.gliding
+        ? 'Hold jump to pull up'
+        : ''
+  if (moving || settle > 0 || camera.settling) invalidate()
   else last = 0
 }
 reset()

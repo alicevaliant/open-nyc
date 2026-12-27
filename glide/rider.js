@@ -322,12 +322,23 @@ export function createRider() {
     landingForce = 0,
     lastVy = 0,
     wasGrounded = true
-  function pose({ dt, time, grounded, gliding, speed, vy, turn }) {
+  function pose({
+    dt,
+    time,
+    grounded,
+    gliding,
+    speed: velocity,
+    vy,
+    turn,
+    clearance = Infinity,
+    flare = 0,
+  }) {
+    const speed = Math.abs(velocity)
     drive = damp(drive, grounded ? min(speed / walkSpeed, 1) : 0, 12, dt)
     sprint = damp(sprint, grounded ? clamp((speed - walkSpeed) / 8.3, 0, 1) : 0, 10, dt)
     air = damp(air, grounded ? 0 : 1, 19, dt)
     open = damp(open, gliding ? 1 : 0, gliding ? 10 : 15, dt)
-    if (grounded) stride = (stride + dt * min(speed / strideLength, 2.85)) % 1
+    if (grounded) stride = (stride + dt * clamp(velocity / strideLength, -2.85, 2.85) + 1) % 1
     if (grounded && !wasGrounded) {
       landing = 0
       landingForce = clamp(-lastVy / 28, 0.22, 1)
@@ -340,6 +351,10 @@ export function createRider() {
     const rush = clamp(vy / 32, 0, 1)
     const push = rush * (1 - air)
     const dive = clamp(-vy / 24, 0, 1)
+    const approach = grounded ? 1 : vy < 0 ? clamp(1 - clearance / max(2.5, -vy * 0.21), 0, 1) : 0
+    const tuck = clamp((-vy - 5) / 31, 0, 1) * (1 - approach)
+    const sweep = clamp((speed - 48) / 38, 0, 1)
+    const brake = clamp((30 - speed) / 16, 0, 1)
     const angle = 2 * Math.PI * stride
     const bob = sin(time * 2.8)
     const weight = 0.5 - 0.5 * cos(2 * angle)
@@ -347,15 +362,18 @@ export function createRider() {
       lerp(0.85, 0.753 - 0.045 * sprint + 0.065 * weight, drive) + 0.007 * bob - 0.23 * impact
     // Boot contact returns as soon as the root meets the roof; the torso and fabric
     // can still be coming out of the flight pose.
-    const legAir = grounded ? 0 : air,
-      legOpen = grounded ? 0 : open
+    const legAir = air * (1 - approach),
+      legOpen = lerp(tuck, 1 - 0.45 * brake, open) * (1 - approach)
     hips.position.y = lerp(height + sole, 0.98, legAir) + 0.08 * push
     const twist = -drive * cos(angle + 0.15)
-    const bank = turn * open
+    // Roll about the hips rather than the feet. Level out before the inside
+    // wing touches down, keeping the boot contact solver vertical on foot.
+    const bank = turn * open * (1 - approach)
+    hips.rotation.z = grounded ? 0 : -0.45 * bank - 0.08 * turn * air * (1 - open)
     chest.rotation.set(
       lerp(
-        -0.045 - 0.1 * drive - 0.19 * sprint - 0.49 * impact - 0.12 * air - 0.42 * push,
-        -1.23 + 0.17 * rush,
+        -0.045 - 0.1 * drive - 0.19 * sprint - 0.49 * impact - 0.12 * air - 0.42 * push - 1.56 * tuck,
+        -1.23 - 0.16 * sweep + 0.34 * brake + 0.26 * flare + 0.56 * approach,
         open,
       ),
       -0.16 * twist - 0.14 * turn + 0.29 * bank,
@@ -374,7 +392,9 @@ export function createRider() {
     const support = lerp(walkSupport, 0.41, sprint)
     const halfStep = drive * lerp(strideLength * walkSupport * 0.5, 0.49, sprint)
     const swingHeight = drive * (0.17 + 0.19 * sprint)
-    const wingFlutter = sin(6 * time) * (0.014 + 0.012 * dive) * open
+    const wingFlutter = sin(6 * time) * (0.014 + 0.012 * dive + 0.013 * sweep) * open
+    const wingSweep = 0.99 * (1 - open) + open * (0.27 * sweep - 0.09 * brake)
+    const flex = open * (0.45 * (1 - open) + 0.09 * flare)
     for (const { s, thigh, shin, shoe, arm, forearm, wing } of limbs) {
       const phase = (stride + (s > 0 ? 0.5 : 0)) % 1
       let forward, lift, pitch
@@ -424,7 +444,12 @@ export function createRider() {
           (1 - open) -
           0.36 * push,
         0,
-        s * lerp(0.17 + 0.02 * bob + impact * 0.48, 1.31 - rush * 0.62 + s * 0.14 * turn * open, air),
+        s *
+          lerp(
+            0.17 + 0.02 * bob + impact * 0.48,
+            1.31 - rush * 0.62 + s * 0.14 * bank - 0.97 * tuck * (1 - open),
+            air,
+          ),
         'ZXY',
       )
       forearm.rotation.x = lerp(
@@ -436,11 +461,17 @@ export function createRider() {
       wing.scale.set(s * open, open, open)
       wing.rotation.set(
         s * (wingFlutter - 0.04 * dive * open),
-        0.088 * bank + s * (wingFlutter - 0.075 * dive * open),
-        -s * 0.99 * (1 - open) - 0.09 * bank + s * wingFlutter,
+        0.088 * bank + s * (wingFlutter - 0.075 * dive * open - flex),
+        -s * wingSweep - 0.09 * bank + s * wingFlutter,
       )
     }
   }
-  pose({ dt: 0, time: 0, grounded: true, gliding: false, speed: 0, vy: 0, turn: 0 })
-  return { root, pose, tips: limbs.map((limb) => limb.tip) }
+  function reset() {
+    stride = drive = sprint = air = open = landingForce = lastVy = 0
+    landing = 1
+    wasGrounded = true
+    pose({ dt: 0, time: 0, grounded: true, gliding: false, speed: 0, vy: 0, turn: 0 })
+  }
+  reset()
+  return { root, pose, reset, tips: limbs.map((limb) => limb.tip) }
 }

@@ -18,6 +18,8 @@ export function spawn(start) {
     ready: false,
     grounded: true,
     gliding: false,
+    flare: 0,
+    clearance: 0,
     wall: 0,
     wallYaw: 0,
     grace: 0,
@@ -45,27 +47,44 @@ function integrate(p, { steer, forward, held, boost }, surface, dt) {
       p.yaw = p.wallYaw
       p.turn = 0
     }
+    p.gliding = false
     p.vy = 48
     p.speed = Math.max(17, p.speed)
     p.grounded = false
     p.buffer = p.wall = p.grace = 0
   }
   p.buffer = Math.max(0, p.buffer - dt)
-  p.gliding = !p.grounded && held && p.vy <= 5
+  // Catch a dive by reopening the wings. Only the incoming descent earns lift;
+  // don't let the resulting short climb trip the jump's deployment threshold.
+  const deploy = !p.grounded && held && (p.gliding || p.vy <= 5)
+  if (!deploy) p.flare = 0
+  else if (!p.gliding) p.flare = clamp((-p.vy - 14) / 38, 0, 1)
+  else p.flare = Math.max(0, p.flare - dt * 0.85)
+  p.gliding = !!deploy
   // On foot, release should not leave a long tail of unintended turning.
   const turnResponse = p.grounded ? (steer ? 19 : 26) : steer ? 13 : 16
   p.turn += (steer - p.turn) * (1 - Math.exp(-dt * turnResponse))
-  p.yaw = angle(p.yaw + p.turn * dt * (p.grounded ? 2.55 : p.gliding ? 1.52 : 1.86))
+  const braking = forward < 0
+  const rate = p.grounded ? 2.55 : p.gliding ? (braking ? 2.12 : 1.52) : 1.86
+  p.yaw = angle(p.yaw + p.turn * dt * rate)
   const runSpeed = p.y < 3 ? (boost ? 11 : 2.7) : boost ? 26 : 14
-  const target = p.grounded
-    ? forward * runSpeed
-    : p.gliding
-      ? (boost ? 81 : 46) + forward * 14
-      : 19 + forward * 14
-  const speedResponse = p.grounded ? (forward && p.speed * target >= 0 ? 15 : 24) : p.gliding ? 3.8 : 1.7
-  p.speed += (target - p.speed) * (1 - Math.exp(-dt * speedResponse))
-  if (p.gliding) p.vy += (-5.8 - forward * 3.4 - p.vy) * (1 - Math.exp(-dt * 5))
-  else p.vy = Math.max(-68, p.vy - 35 * dt)
+  let target, response
+  if (p.grounded) {
+    target = forward * runSpeed
+    response = forward && p.speed * target >= 0 ? 15 : 24
+  } else if (p.gliding) {
+    // Brake overrides boost for precise approaches to short roofs.
+    target = braking ? 14 : Math.min(95, (boost ? 81 : 46) + forward * 14 + 30 * p.flare)
+    response = braking ? 7 : 3.8
+    const lift = -5.8 - forward * 3.4 + p.flare * 23
+    p.vy += (lift - p.vy) * (1 - Math.exp(-dt * (5 + 4 * p.flare)))
+  } else {
+    target = 19 + forward * 14
+    // Carry speed into a dive instead of hitting the brakes as the wing folds.
+    response = braking ? 4 : p.vy < 0 && p.speed > target ? 0.55 : 1.7
+  }
+  p.speed += (target - p.speed) * (1 - Math.exp(-dt * response))
+  if (!p.gliding) p.vy = Math.max(-68, p.vy - 35 * dt)
   const dx = Math.sin(p.yaw) * p.speed * dt,
     dz = -Math.cos(p.yaw) * p.speed * dt
   const ground = advance(p, surface, dx, dz)
@@ -77,8 +96,10 @@ function integrate(p, { steer, forward, held, boost }, surface, dt) {
     p.vy = 0
     p.grounded = true
     p.gliding = false
+    p.flare = 0
     p.wall = 0
   } else p.grounded = false
+  p.clearance = Math.max(0, p.y - ground)
 }
 
 function traversable(p, h) {
@@ -130,9 +151,18 @@ function advance(p, surface, dx, dz) {
 }
 
 // Sweep only to the requested camera position, then refine the first hit.
-export function chase(p, surface, pitch, aspect) {
+export function chase(p, surface, pitch, aspect, previous, dt = 1 / 30) {
+  const ease = (from, to) => {
+    if (from === undefined || Math.abs(from - to) < 0.001) return to
+    return to + (from - to) * Math.exp(-10 * dt)
+  }
+  // Follow steep dives without adding lag to the player's manual aim.
+  const dip = ease(previous?.dip, 0.32 * clamp((-p.vy - 10) / 48, 0, 1))
+  pitch = Math.min(1.05, pitch + dip)
+  const roll = ease(previous?.roll, p.gliding ? p.turn * 0.075 : 0)
   // Frame faster movement wider without jolting every time the wing opens or folds.
-  const reach = 6.3 + 2.7 * clamp((Math.abs(p.speed) - 22) / 24, 0, 1)
+  const targetReach = 6.3 + 2.7 * clamp((Math.abs(p.speed) - 22) / 24, 0, 1)
+  const reach = ease(previous?.reach, targetReach)
   const arm = reach * clamp(1.05 / aspect, 1, 1.65)
   const dx = -Math.sin(p.yaw),
     dz = Math.cos(p.yaw),
@@ -160,12 +190,19 @@ export function chase(p, surface, pitch, aspect) {
     range = Math.max(0, clear - 0.22)
     break
   }
+  // Always retract immediately. Ease only outwards, along the tested ray.
+  const safe = range
+  range = Math.min(safe, ease(previous?.range, safe))
   return {
+    range,
+    reach,
+    dip,
+    settling: range < safe || reach !== targetReach || (p.grounded && (dip !== 0 || roll !== 0)),
     x: p.x + dx * range,
     z: p.z + dz * range,
     y: y + slope * range,
     yaw: p.yaw,
     pitch,
-    roll: p.turn * (p.gliding ? 0.075 : 0),
+    roll,
   }
 }
