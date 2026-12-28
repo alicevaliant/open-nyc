@@ -157,6 +157,10 @@
           <p id="plan-caption"></p>
           <h3>Present-day layers</h3>
           <div id="plan-checks"></div>
+          <div id="plan-transit" hidden>
+            <div id="plan-routes" role="group" aria-label="Focus a subway line"></div>
+            <p>MTA scheduled paths · Daytime stops. Tap a station to see its lines.</p>
+          </div>
           <p>
             ZIP areas are Census approximations, not postal routes. Districts can differ near simplified
             edges. Check official maps for exact boundaries.
@@ -170,7 +174,12 @@
             <button id="plan-reset">Start</button><button id="plan-all">All NYC</button>
           </div>
           <div id="plan-readout">
-            <div><strong id="plan-name"></strong><span id="plan-at"></span></div>
+            <div aria-live="polite">
+              <strong id="plan-name"></strong>
+              <span id="plan-stop" hidden></span>
+              <span id="plan-at"></span>
+            </div>
+            <button id="plan-enter" hidden>Cutaway</button>
             <button id="plan-fly">Fly here</button>
           </div>
           <div id="plan-status" role="status"></div>
@@ -181,14 +190,35 @@
     <section id="rail-panel" class="panel" aria-label="Subway cutaway" hidden>
       <div id="rail-status" role="status">Loading subway…</div>
       <div id="rail-detail" hidden>
-        <button id="junction">Union Square · All lines ↗</button>
-        <select id="station" aria-label="Choose a station"></select>
-        <div id="rail-service"></div>
+        <div id="rail-station">
+          <strong id="rail-station-name"></strong>
+          <div id="rail-station-routes" aria-label="Daytime routes"></div>
+          <div id="rail-service"></div>
+        </div>
         <div id="rail-actions">
           <button id="platform">Platform</button><button id="street-exit">Street</button
           ><button id="find-train">Train</button>
         </div>
         <div id="train-status"></div>
+        <details id="rail-finder">
+          <summary>Find a station</summary>
+          <input
+            id="station-search"
+            type="search"
+            aria-label="Search subway stations"
+            placeholder="Name, borough or ID"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <div id="route-filters" role="group" aria-label="Filter stations by daytime route"></div>
+          <div id="station-count" aria-live="polite"></div>
+          <div id="station-list" role="group" aria-label="Matching stations"></div>
+          <label id="station-all"
+            ><span>All stations</span
+            ><select id="station" aria-label="Choose a station"></select
+          ></label>
+        </details>
+        <button id="junction">Union Square · All lines ↗</button>
         <small>MTA data · Positions and depths estimated</small>
       </div>
     </section>

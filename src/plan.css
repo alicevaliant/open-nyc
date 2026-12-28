@@ -148,6 +148,41 @@
 #plan-checks label:nth-child(3) span {
   border-top-style: dotted;
 }
+#plan-checks label:has([value='subway']) span {
+  height: 5px;
+  border: 0;
+  border-radius: 3px;
+  background: linear-gradient(to right, #c92836 33%, #007a47 33% 66%, #0057a8 66%);
+}
+#plan-transit {
+  padding: 14px 0 2px;
+  border-bottom: 1px solid #e6e4df;
+}
+#plan-routes {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  justify-items: center;
+  row-gap: 8px;
+}
+.plan-badge {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-weight: 760;
+  background: #dde4e9;
+  color: var(--ink);
+}
+#plan-routes button:hover {
+  box-shadow: 0 0 0 2px #90a2b3;
+}
+#plan-routes [aria-pressed='true'] {
+  box-shadow:
+    0 0 0 2px #fffcf7,
+    0 0 0 4px var(--ink);
+}
 #plan-checks input {
   margin: 0;
   width: 16px;
@@ -203,6 +238,12 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+#plan-map .plan-label.leaflet-interactive span {
+  pointer-events: auto;
+}
+#plan-map .plan-label.leaflet-interactive span:hover {
+  box-shadow: 0 0 0 2px #183449;
 }
 #plan-marker {
   pointer-events: none;
@@ -275,12 +316,43 @@
   color: #526477;
   line-height: 1.35;
 }
+#plan-stop {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 5px;
+  font-size: 12px;
+  color: #526477;
+}
+#plan-stop .plan-badge {
+  width: 21px;
+  height: 21px;
+}
+#plan-enter,
 #plan-fly {
   color: white;
   background: #19364b;
   border-radius: 10px;
   padding: 11px 14px;
   font-size: 13px;
+}
+#plan-readout:has(#plan-enter:not([hidden])) #plan-fly {
+  background: #e4ecf1;
+  color: #19364b;
+}
+@media (max-width: 760px) {
+  #plan-readout:has(#plan-enter:not([hidden])) {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  #plan-readout:has(#plan-enter:not([hidden])) div {
+    width: 100%;
+  }
+  #plan-readout button {
+    flex: 1;
+    padding: 9px 10px;
+  }
 }
 @media (max-width: 680px) {
   #plan-head {
@@ -310,6 +382,9 @@
     grid-template-columns: 1fr 1fr;
     column-gap: 14px;
   }
+  #plan-routes {
+    grid-template-columns: repeat(8, 1fr);
+  }
   #plan-checks span {
     display: none;
   }
@@ -329,6 +404,11 @@
   }
   #plan-map .leaflet-control-attribution {
     font-size: 9px;
+  }
+}
+@media (max-width: 349px), (max-height: 500px) {
+  #plan-routes {
+    grid-template-columns: repeat(6, 1fr);
   }
 }
 @media (max-height: 500px) {

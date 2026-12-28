@@ -698,7 +698,8 @@ async function openPlan(year) {
   $('#plan-status').textContent = 'Opening map…'
   try {
     const { openMap } = await import('./plan.js')
-    if (plan.open && session === mapSession) disposeMap = openMap(plan, start, localOnly, year, flyAbove)
+    if (plan.open && session === mapSession)
+      disposeMap = openMap(plan, start, localOnly, year, flyAbove, (id) => showSubway(id))
   } catch (error) {
     console.warn(error)
     $('#plan-status').textContent = 'Map unavailable. Close and reopen to retry.'

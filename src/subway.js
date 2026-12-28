@@ -4,8 +4,18 @@ import { railGraph, nearestStation, heading } from './rail.js'
 import { subwayModel, trainPose } from './cutaway.js'
 import { subscribe } from './subway-feed.js'
 import { loadBytes } from './data.js'
+import { allRoutes, routeColor, routeInk } from './metro-routes.js'
+import {
+  boroughName,
+  finderResults,
+  routeCounts,
+  stationInfo,
+  stationRoutes,
+  toggleRoute,
+} from './station-finder.js'
 import './subway.css'
 const $ = (id) => document.getElementById(id)
+const RESULT_LIMIT = 80
 
 function camera(point, yaw, rise, distance) {
   return {
@@ -24,7 +34,8 @@ export async function subway(view, localOnly, invalidate, go, exit) {
   const select = $('station'),
     labels = $('rail-tags')
   const stations = [...graph.stops.values()].filter((s) => s.path)
-  for (const s of stations.sort((a, b) => a.name.localeCompare(b.name))) {
+  const sorted = [...stations].sort((a, b) => a.name.localeCompare(b.name))
+  for (const s of sorted) {
     select.add(new Option(`${s.name} · ${s.routes} (${s.borough})`, s.id))
   }
   let active = false,
@@ -34,32 +45,156 @@ export async function subway(view, localOnly, invalidate, go, exit) {
     watch,
     platform,
     below = false
+  let query = '',
+    selectedRoutes = []
+
+  function bullet(route, small = false) {
+    const span = document.createElement('span')
+    span.className = small ? 'route-bullet small' : 'route-bullet'
+    span.textContent = route
+    span.style.background = routeColor(route)
+    span.style.color = routeInk(route)
+    return span
+  }
+  function renderStation(s) {
+    const info = stationInfo(s)
+    const name = $('rail-station-name')
+    name.textContent = info.name
+    name.title = `MTA station ID ${info.id}`
+    $('rail-station-routes').replaceChildren(...info.routes.map((route) => bullet(route)))
+    $('rail-service').textContent = info.summary
+  }
+  const finder = $('rail-finder'),
+    routeBar = $('route-filters'),
+    search = $('station-search'),
+    list = $('station-list'),
+    count = $('station-count')
+  const counts = routeCounts(sorted),
+    chips = new Map()
+  function routeChip(route, text, title) {
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.className = 'route-chip'
+    button.textContent = text
+    button.title = title
+    if (route) {
+      button.style.background = routeColor(route)
+      button.style.color = routeInk(route)
+    }
+    button.onclick = () => {
+      selectedRoutes = route ? toggleRoute(selectedRoutes, route) : []
+      syncChips()
+      renderFinder()
+      invalidate()
+    }
+    return button
+  }
+  const allChip = routeChip('', 'All', 'Show all routes')
+  allChip.classList.add('all')
+  routeBar.append(allChip)
+  for (const route of allRoutes(network)) {
+    const chip = routeChip(route, route, `${route} · ${counts[route] ?? 0} stations`)
+    chips.set(route, chip)
+    routeBar.append(chip)
+  }
+  function syncChips() {
+    allChip.setAttribute('aria-pressed', String(!selectedRoutes.length))
+    for (const [route, chip] of chips) {
+      chip.setAttribute('aria-pressed', String(selectedRoutes.includes(route)))
+    }
+  }
+  function renderFinder() {
+    if (!finder.open) return
+    const result = finderResults(sorted, {
+      query,
+      routes: selectedRoutes,
+      selectedId: station?.id ?? '',
+      limit: RESULT_LIMIT,
+    })
+    list.replaceChildren(
+      ...result.rows.map((s) => {
+        const button = document.createElement('button')
+        button.type = 'button'
+        button.className = 'station-row'
+        button.setAttribute('aria-current', String(s === station))
+        const name = document.createElement('span')
+        name.className = 'station-row-name'
+        name.textContent = s.name
+        const meta = document.createElement('span')
+        meta.className = 'station-row-meta'
+        for (const route of stationRoutes(s)) meta.append(bullet(route, true))
+        const place = document.createElement('span')
+        place.className = 'station-row-borough'
+        place.textContent = boroughName(s.borough)
+        meta.append(place)
+        button.append(name, meta)
+        button.onclick = () => center(s)
+        return button
+      }),
+    )
+    if (!result.total && (query.trim() || selectedRoutes.length)) {
+      const empty = document.createElement('p')
+      empty.className = 'station-empty'
+      empty.textContent = 'No stations match this filter.'
+      list.append(empty)
+    }
+    count.textContent =
+      `${result.total} station${result.total === 1 ? '' : 's'}` +
+      (result.truncated ? ` · showing ${result.rows.length}` : '') +
+      (result.mismatch ? ' · current stop outside filter' : '')
+    list.scrollTop = 0
+  }
+  finder.ontoggle = () => {
+    renderFinder()
+    invalidate()
+  }
+  syncChips()
+  search.oninput = () => {
+    query = search.value
+    renderFinder()
+  }
+  search.onkeydown = (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault()
+      list.querySelector('button')?.click()
+    }
+    if (e.key === 'Escape') {
+      e.preventDefault()
+      e.stopPropagation()
+      if (!query) finder.open = false
+      search.value = ''
+      query = ''
+      renderFinder()
+    }
+  }
+
   function surface() {
     if (!below) return
     below = false
     document.body.classList.remove('on-platform')
     $('platform').textContent = 'Platform'
-    service(station)
+    if (station) renderStation(station)
     invalidate()
-  }
-  function service(s) {
-    $('rail-service').textContent =
-      `${s.structure === 'Subway' ? 'Underground' : s.structure} · ${s.entries.length} mapped entrances`
   }
   function choose(s) {
     surface()
     station = s
     select.value = s.id
-    service(s)
+    renderStation(s)
     watch = null
     $('train-status').textContent = ''
+    finder.open = false
+    $('rail-panel').scrollTop = 0
   }
   function center(s, wide = false) {
     choose(s)
     const yaw = 0.98 - heading(s)
     go(camera(s, yaw, wide ? 275 : 73, wide ? 250 : 86))
   }
-  select.onchange = () => center(graph.stops.get(select.value))
+  select.onchange = () => {
+    const s = graph.stops.get(select.value)
+    if (s) center(s)
+  }
   $('platform').onclick = enter
   function enter() {
     if (below) return center(station)
@@ -75,7 +210,7 @@ export async function subway(view, localOnly, invalidate, go, exit) {
   $('street-exit').onclick = () =>
     exit(
       union.includes(station.id)
-        ? graph.stops.get('635').entries[0]
+        ? (graph.stops.get('635')?.entries[0] ?? station)
         : station.entries.find((e) => e.type === 'Stair') || station,
       station.id,
     )
@@ -150,12 +285,19 @@ export async function subway(view, localOnly, invalidate, go, exit) {
       const x = ((1 + pos.x) * innerWidth) / 2,
         y = ((1 - pos.y) * innerHeight) / 2 - 15
       const w = isTrain ? 26 : Math.min(90, 12 + text.length * 3.5)
+      const left = x - w,
+        right = x + w,
+        top = y - 30,
+        bottom = y
       if (
-        x < w ||
-        x > innerWidth - w ||
-        y < 92 ||
-        y > innerHeight - 118 ||
-        (x - w < panel.right + 6 && y < panel.bottom + 26)
+        left < 4 ||
+        right > innerWidth - 4 ||
+        top < 78 ||
+        bottom > innerHeight - 112 ||
+        (left < panel.right + 6 &&
+          right > panel.left - 6 &&
+          top < panel.bottom + 6 &&
+          bottom > panel.top - 6)
       )
         return
       if (rects.some((r) => Math.abs(r.x - x) < r.w + w + 5 && Math.abs(r.y - y) < 33)) return

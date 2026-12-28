@@ -4,8 +4,9 @@ import './plan.css'
 import { geographic, project } from './geo.js'
 import { areas } from './neighborhoods.js'
 import { loadBytes } from './data.js'
+import { subwayData, subwayLayer, stationAt, searchPlaces, badge } from './plan-subway.js'
 import { streets } from './plan-streets.js'
-import { shape, district, searchMap } from './plan-data.js'
+import { shape, district } from './plan-data.js'
 
 const city = [
   [40.49, -74.27],
@@ -33,7 +34,7 @@ const overlays = {
   council: ['Council districts', '#8835aa', '3 4'],
   area: ['Neighborhoods', '#016b72'],
   parks: ['Park properties', '#247735'],
-  subway: ['Subway stations', '#212f45'],
+  subway: ['Subway stations & lines', '#212f45'],
 }
 const settings = { year: 'streets', opacity: 1, checked: new Set() }
 const credit =
@@ -42,37 +43,17 @@ async function records(path) {
   const bytes = await loadBytes(new URL(path, document.baseURI))
   return JSON.parse(new TextDecoder().decode(bytes))
 }
-async function rowsFor(kind) {
+async function dataFor(kind) {
   let features
   if (kind === 'area') features = areas.map((a) => shape(a.id, a.name, a.polygons))
   else if (kind === 'parks')
     features = (await records('records/parks.gz')).map(([id, name, , polys]) => shape(id, name, polys))
-  else if (kind === 'subway') {
-    const data = await records('subway/network.gz')
-    return Object.entries(data.stations).map(([id, [name, x, y, , routes]]) => ({
-      id,
-      kind,
-      label: name + ' · ' + routes,
-      point: [y, x],
-    }))
-  } else features = (await records(`layers/${kind}.geojson`)).features
-  return features.map((f) => district(f, kind))
+  else if (kind === 'subway') return subwayData(await records('subway/network.gz'))
+  else features = (await records(`layers/${kind}.geojson`)).features
+  return { rows: features.map((f) => district(f, kind)) }
 }
 function vectors(kind, rows) {
   const [, color, dashArray] = overlays[kind]
-  if (kind === 'subway')
-    return L.layerGroup(
-      rows.map((r) =>
-        L.circleMarker(r.point, {
-          radius: 4,
-          color: 'white',
-          weight: 1.5,
-          fillColor: color,
-          fillOpacity: 1,
-          interactive: false,
-        }),
-      ),
-    )
   return L.geoJSON(
     rows.map((r) => r.feature),
     {
@@ -86,14 +67,18 @@ function vectors(kind, rows) {
 }
 
 // Cull labels at the current zoom and keep them upright on a separate pane.
-function labelPlaces(map, group, rows) {
+function labelPlaces(map, group, rows, selectStation) {
   group.clearLayers()
   const { x: w, y: h } = map.getSize()
   const occupied = [{ x: w / 2, y: h / 2, half: 12 }]
   if (map.getZoom() < 11) return
-  for (const { point, label, kind } of rows) {
-    if (!point || !label || (kind === 'subway' && map.getZoom() < 15)) continue
-    const { x, y } = map.latLngToContainerPoint(point),
+  for (const row of rows) {
+    const { point, label, kind } = row,
+      stop = kind === 'subway'
+    if (!point || !label || (stop && map.getZoom() < 14)) continue
+    const pos = map.latLngToContainerPoint(point),
+      x = pos.x,
+      y = pos.y - (stop ? 20 : 0),
       half = Math.min(95, label.length * 3.4 + 8)
     if (
       x < half ||
@@ -107,12 +92,18 @@ function labelPlaces(map, group, rows) {
     const span = document.createElement('span')
     span.textContent = label
     span.style.color = overlays[kind][1]
-    const icon = L.divIcon({ className: 'plan-label', html: span, iconSize: [0, 0] })
-    L.marker(point, { icon, interactive: false, keyboard: false }).addTo(group)
+    const icon = L.divIcon({
+      className: 'plan-label',
+      html: span,
+      iconSize: [0, 0],
+      iconAnchor: [0, stop ? 20 : 0],
+    })
+    const marker = L.marker(point, { icon, interactive: stop, keyboard: false }).addTo(group)
+    if (stop) marker.on('click', () => selectStation(row))
   }
 }
 
-export function openMap(dialog, start, localOnly, year, fly) {
+export function openMap(dialog, start, localOnly, year, fly, openStation) {
   const $ = (s) => dialog.querySelector(s),
     status = $('#plan-status')
   $('#plan-options').hidden = false
@@ -134,10 +125,16 @@ export function openMap(dialog, start, localOnly, year, fly) {
     loaded = new Map(),
     pending = new Set()
   const search = $('#plan-search input'),
-    results = $('#plan-results')
+    results = $('#plan-results'),
+    transit = $('#plan-transit'),
+    routes = $('#plan-routes')
+  transit.hidden = true
+  routes.replaceChildren()
   $('#plan-options').scrollTop = 0
   $('#plan-toggle').setAttribute('aria-expanded', 'true')
-  let closed = false,
+  let focus = '',
+    station,
+    closed = false,
     sheet,
     timer
   const observer = new ResizeObserver(() => map.invalidateSize({ pan: true, animate: false }))
@@ -224,14 +221,22 @@ export function openMap(dialog, start, localOnly, year, fly) {
   )
   showYear(choices.find((r) => r[0] === (year || settings.year)) || choices[0])
   function enabled() {
-    return [...settings.checked].flatMap((k) => loaded.get(k)?.rows || [])
+    return [...settings.checked].flatMap((k) => {
+      const entry = loaded.get(k)
+      return entry?.shown || entry?.rows || []
+    })
   }
   function locate() {
     const { lat, lng } = map.getCenter(),
       rows = enabled()
     const containing = rows.filter((r) => r.contains?.(lat, lng)).map((r) => r.label)
     const area = loaded.get('area')?.rows.find((r) => r.contains(lat, lng))
-    $('#plan-name').textContent = area?.label || `${lat.toFixed(5)}, ${lng.toFixed(5)}`
+    if (station && map.latLngToContainerPoint(station.point).distanceTo(map.getSize().divideBy(2)) > 2)
+      station = null
+    $('#plan-name').textContent = station?.name || area?.label || `${lat.toFixed(5)}, ${lng.toFixed(5)}`
+    $('#plan-enter').hidden = !station || !openStation
+    $('#plan-stop').hidden = !station
+    if (station) $('#plan-stop').replaceChildren(...station.routes.map((r) => badge(r)), station.borough)
     const info = containing.filter((s) => s !== area?.label).join(' · ')
     const edge = rows.some(
       (r) => ['zip', 'community', 'council'].includes(r.kind) && r.nearEdge(lat, lng),
@@ -240,35 +245,80 @@ export function openMap(dialog, start, localOnly, year, fly) {
     $('#plan-at').textContent =
       [outside ? 'Outside 1898 coverage' : '', edge ? 'Near a simplified boundary' : '', info]
         .filter(Boolean)
-        .join(' · ') || 'Tap to center · Drag to move'
+        .join(' · ') || (station ? '' : 'Tap to center · Drag to move')
     labelPlaces(
       map,
       labels,
       rows.length ? rows : settings.year === 'streets' ? loaded.get('area')?.rows || [] : [],
+      selectStation,
     )
   }
-  function styleLayer(kind, layer) {
+  function selectStation(row) {
+    if (focus && !row.routes.includes(focus)) focusRoute('')
+    station = row
+    map.setView(row.point, Math.max(map.getZoom(), 16), { animate: false })
+    locate()
+  }
+  $('#plan-enter').onclick = () => {
+    if (!station) return
+    dialog.close()
+    openStation(station.id)
+  }
+  function focusRoute(route) {
+    focus = route
+    if (route && !station?.routes.includes(route)) station = null
+    const entry = loaded.get('subway')
+    entry.layer?.remove()
+    entry.layer = null
+    toggle('subway')
+    if (route && entry.shown.length)
+      map.fitBounds(
+        entry.shown.map((r) => r.point),
+        { padding: [32, 64], maxZoom: 15, animate: false },
+      )
+  }
+  function legend(entry) {
+    if (!routes.childElementCount) {
+      for (const route of ['', ...entry.routes]) {
+        const b = badge(route, 'button')
+        b.dataset.route = route
+        b.setAttribute('aria-label', route ? `Line ${route}` : 'All lines')
+        b.onclick = () => focusRoute(focus === route ? '' : route)
+        routes.append(b)
+      }
+    }
+    for (const b of routes.children) b.setAttribute('aria-pressed', b.dataset.route === focus)
+  }
+  function styleLayer(kind, entry) {
     const overview = map.getZoom() < 13
-    if (kind === 'subway')
-      layer.eachLayer((m) => {
-        m.setRadius(overview ? 1.5 : 4)
-        m.setStyle({ weight: overview ? 0.5 : 1.5 })
+    if (kind === 'subway') {
+      entry.lines.resize(map.getZoom())
+      entry.markers.eachLayer((m) => {
+        m.setRadius(overview ? 1.75 : 4.5)
+        m.setStyle({ weight: overview ? 1 : 1.8 })
       })
-    else layer.setStyle({ weight: overview ? 0.75 : kind === 'parks' ? 1.3 : 2 })
+    } else entry.layer.setStyle({ weight: overview ? 0.75 : kind === 'parks' ? 1.3 : 2 })
   }
   map.on('zoomend', () => {
     for (const k of settings.checked) {
-      const layer = loaded.get(k)?.layer
-      if (layer) styleLayer(k, layer)
+      const entry = loaded.get(k)
+      if (entry?.layer) styleLayer(k, entry)
     }
   })
   function toggle(kind) {
     const entry = loaded.get(kind)
     if (entry) {
-      if (settings.checked.has(kind)) {
-        entry.layer ??= vectors(kind, entry.rows)
+      const on = settings.checked.has(kind)
+      if (kind === 'subway') {
+        transit.hidden = !on
+        if (on) legend(entry)
+        else station = null
+      }
+      if (on) {
+        entry.layer ??=
+          kind === 'subway' ? subwayLayer(L, entry, focus, map.getZoom()) : vectors(kind, entry.rows)
         entry.layer.addTo(map)
-        styleLayer(kind, entry.layer)
+        styleLayer(kind, entry)
       } else entry.layer?.remove()
     }
     locate()
@@ -276,10 +326,10 @@ export function openMap(dialog, start, localOnly, year, fly) {
   function load(kind) {
     if (pending.has(kind) || loaded.has(kind)) return
     pending.add(kind)
-    rowsFor(kind)
-      .then((rows) => {
+    dataFor(kind)
+      .then((entry) => {
         if (closed) return
-        loaded.set(kind, { rows })
+        loaded.set(kind, entry)
         toggle(kind)
       })
       .catch(() => {
@@ -318,7 +368,7 @@ export function openMap(dialog, start, localOnly, year, fly) {
   search.value = ''
   results.replaceChildren()
   function matches() {
-    const rows = searchMap(
+    const rows = searchPlaces(
       [...loaded.values()].flatMap((d) => d.rows),
       search.value,
       map.getCenter(),
@@ -335,7 +385,7 @@ export function openMap(dialog, start, localOnly, year, fly) {
           council: 'Council district',
           community: `Community area · ${r.id}`,
           zip: 'ZIP area',
-          subway: 'Subway station',
+          subway: `Subway station · ${r.borough}`,
         }[r.kind]
         b.append(detail)
         b.onclick = () => {
@@ -344,7 +394,8 @@ export function openMap(dialog, start, localOnly, year, fly) {
           search.blur()
           $(`[value="${r.kind}"]`).checked = true
           set(r.kind, true)
-          map.setView(r.point, r.kind === 'parks' || r.kind === 'subway' ? 16 : 14, { animate: false })
+          if (r.kind === 'subway') selectStation(r)
+          else map.setView(r.point, r.kind === 'parks' ? 16 : 14, { animate: false })
         }
         return b
       }),
@@ -369,7 +420,12 @@ export function openMap(dialog, start, localOnly, year, fly) {
     dialog.close()
     fly(project(lng, lat))
   }
-  map.on('moveend', locate).on('click', (e) => map.panTo(e.latlng))
+  map.on('moveend', locate).on('click', (e) => {
+    const shown = settings.checked.has('subway') && loaded.get('subway')?.shown
+    const row = shown && stationAt(shown, map, map.mouseEventToContainerPoint(e.originalEvent))
+    if (row) selectStation(row)
+    else map.panTo(e.latlng)
+  })
   for (const kind of Object.keys(overlays)) load(kind)
   locate()
   return dispose
