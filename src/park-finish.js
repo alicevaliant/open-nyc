@@ -4,10 +4,10 @@ import * as THREE from 'three'
 // the orthophoto: leaf-on imagery frequently hides the entire path.
 export const parkFinish = `
           #ifdef PARK_RELIEF
-          if(hasTrails && d<175. && land.a>.57){
-            float cover=textureGrad(trailMap,info.xy,parkDx,parkDy).r;
-            vec2 footprint=abs(dx.xz)+abs(dy.xz);
-            float px=max(footprint.x,footprint.y);
+          bool nearTrail=hasTrails && d<175. && land.a>.57;
+          float cover=nearTrail?textureGrad(trailMap,info.xy,parkDx,parkDy).r:0.;
+          // Away from the trail edge, lawns already have their own finish.
+          if(nearTrail && (cover>0. || lawn<1.)){
             float close=1.-smoothstep(90.,175.,d);
             float mottling=(noise(world.xz*.85)-.5)*(1.-smoothstep(.3,1.,px));
             float blades=0., chips=0.;
@@ -24,8 +24,11 @@ export const parkFinish = `
             // Extend the grass up to the new edge rather than leaving a
             // fringe of the coarse tan line. Retain exposed soil and drives.
             float oldPath=smoothstep(.77,.98,land.a);
-            vec3 grass=mix(col,vec3(.48,.56,.30)*(1.+grain),oldPath);
-            grass*=1.+.24*mottling+.42*blades+.28*chips;
+            vec3 grass=col*(1.+(1.-lawn)*(.24*mottling+.42*blades+.28*chips));
+            if(oldPath>0. && verge<1.){
+              vec3 bank=lawnFinish(vec3(.48,.56,.30),swath,patchy,px);
+              grass=mix(grass,bank,oldPath);
+            }
             vec3 finish=grass;
             if(verge>0.){
               // Weathering varies over metres. Resolve the pale aggregate and

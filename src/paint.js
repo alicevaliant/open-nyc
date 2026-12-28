@@ -5,6 +5,7 @@ import { lightField } from './light-field.js'
 import { pathFinish } from './path-finish.js'
 import { pavement } from './pavement.js'
 import { towerFinish } from './tower-finish.js'
+import { grass } from './grass.js'
 import { parkFinish } from './park-finish.js'
 import { skyColor } from './fog.js'
 import { samplePhoto } from './aerial.js'
@@ -100,6 +101,7 @@ export function paint(imagery) {
     uniform vec2 streetOrigin;
     varying vec3 info,color,view;
     varying vec4 facade;
+    ${grass}
     ${towerFinish}
     ${tide}
     void main(){
@@ -193,22 +195,29 @@ export function paint(imagery) {
       }else if(info.z>8.5) col=color*(1.+.25*night);
       else if(openWater) col=water(view/max(d,.001),dx,dy);
       else {
-        if(info.z>7.5){
-          col*=.85+.19*noise(world.xz*.061)+.11*noise(world.xz*.54);
-          col=mix(col,photo.rgb,photo.a*.25);
-        }else if(park){
-          float grain=noise(world.xz*.071)*.13+noise(world.xz*.54)*.055-.09;
+        if(info.z>7.5 || park){
+          float swath=noise(world.xz*(park?.071:.061))-.5;
+          float patchy=noise(world.xz*.54)-.5;
+          float grain=.13*swath+.055*patchy+.0025;
           if(parkWater){
             light=1.;
             col=mix(land.rgb,water(view/max(d,.001),dx,dy),.35)+grain*.34;
           }else{
-            vec3 normal=cross(dx,dy);
-            vec3 n=normal/max(length(normal),1.e-10);
-            light=clamp(.53+.63*dot(n,normalize(vec3(-.88,1.,.52))),.56,1.12);
-            float exposure=dot(photo.rgb,vec3(.27,.57,.16));
-            col=land.rgb*(1.+grain+(exposure-.44)*photo.a*.61);
-            if(land.a>.8)col=mix(col,photo.rgb,photo.a*.42);
-            ${parkFinish}
+            vec2 span=abs(dx.xz)+abs(dy.xz);
+            float px=max(span.x,span.y);
+            vec3 base=park?land.rgb:color;
+            float lawn=lawnMask(base);
+            col=base*(1.+(park?grain:.19*swath+.11*patchy));
+            if(lawn>0.)col=mix(col,lawnFinish(base,swath,patchy,px),lawn);
+            if(park){
+              vec3 normal=cross(dx,dy);
+              vec3 n=normal/max(length(normal),1.e-10);
+              light=clamp(.53+.63*dot(n,normalize(vec3(-.88,1.,.52))),.56,1.12);
+              float exposure=dot(photo.rgb,vec3(.27,.57,.16));
+              col+=land.rgb*(exposure-.44)*photo.a*.61;
+              if(land.a>.8)col=mix(col,photo.rgb,photo.a*.42);
+              ${parkFinish}
+            }else col=mix(col,photo.rgb,photo.a*.25);
           }
         } else if(info.z>2.5) {
           if(info.z>4.5 && info.z<5.5 && photo.a<.999){
