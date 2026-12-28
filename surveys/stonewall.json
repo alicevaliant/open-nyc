@@ -1,0 +1,67 @@
+{
+  "site": "53 and 51 Christopher Street, Manhattan",
+  "reader": "AI-assisted visual reading, 2026-12-28",
+  "method": "Dated Wikimedia Commons thumbnails, unrectified. Pixel notes at 1100 px width measured from top left. Map corners in tile 14/4824/6158 grid units viewed from Christopher Park, left to right. Height is the city record top in the viewer; paving at −0.68 m.",
+  "fronts": [
+    {
+      "number": 53,
+      "bin": 1082221,
+      "feature": 2478580190,
+      "edge": [
+        [319, 3317],
+        [337, 3314]
+      ],
+      "height": 6
+    },
+    {
+      "number": 51,
+      "bin": 1079183,
+      "feature": 2478580320,
+      "edge": [
+        [337, 3314],
+        [352, 3311]
+      ],
+      "height": 7.4
+    }
+  ],
+  "photographs": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Greenwich_Village_Manhattan_Sep_2025_126.jpg",
+      "date": "2025-09-10",
+      "credit": "Epicgenius",
+      "license": "CC BY-SA 4.0",
+      "pixels": [3840, 2880],
+      "thumbnailSha256": "7610f52eaeffc7641afcff0a49d52be2712bb0467e7bede7384ae8d2d19e6d43",
+      "observed": "Across Christopher Street: 51 has its own higher parapet, four tall divided casements and projecting curved black guards below them. At 1100 px width the party line runs at x≈561, the brick band starts near y≈528, the visitor display spans x≈603–811 and its arched entrance begins near x≈851. Scaffolding obscures part of 53."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Stonewall_was_a_riot!.jpg",
+      "date": "2025-09-30",
+      "credit": "BakedintheHole",
+      "license": "CC0",
+      "pixels": [3840, 2891],
+      "thumbnailSha256": "923f4a32ce6ac04ab1449c9f4155e39cdb404ba714bb41d6104749cc808e2ad4",
+      "observed": "Inn: three dark paired upper sashes, miniature rainbow flags and longer hanging cloths, blue/pink/white on the middle rack. Narrow arched door, window with three-line red neon, plaques, paired glazed door with radial transom. At 1100 px width the window spans x≈332–694 and the paired doorway spans x≈790–1010. People and chairs obscure the foot of the wall."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Stonewall_Inn,_October_2025.jpg",
+      "date": "2025-10-15",
+      "credit": "TheCatalyst31",
+      "license": "CC BY-SA 4.0",
+      "pixels": [3840, 2560],
+      "thumbnailSha256": "0e30e7034b390202f8b09771a22b2ad90e58c9ae12d2fcb1ab279f8c5910d05f",
+      "observed": "Oblique from the east confirms flag arrangement and projection, notices and strings of colored points of light in the picture window, lanterns, paired plaques and brick threshold. Scaffolding at west."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Stonewall_National_Monument_Visitors_Center,_October_2025.jpg",
+      "date": "2025-10-15",
+      "credit": "TheCatalyst31",
+      "license": "CC BY-SA 4.0",
+      "pixels": [3840, 2560],
+      "thumbnailSha256": "68cb1a85382fdc781aaf8d5c78b351eb60b62e19aa2377102bd96d73ba3fd87c",
+      "observed": "Visitor window: white STONEWALL NATIONAL MONUMENT above VISITOR CENTER; three lines of purple lit text, a rainbow reflection and small notices below. Upper storey and pavement are cropped out."
+    }
+  ],
+  "inferred": "Proportions and color from street views, fitted separately to each actual edge. Scored pale facing steps up at 51, continuous red brick band until the narrow side entrance. Simplified joint spacing and flag count for distance, lettering from visible shapes, notice graphics and illumination illustrative. Both existing roof heights retained.",
+  "unknown": "Exact depths, night lighting, interiors, rear and roof details, changes after October 2025. Street furniture, temporary scaffold and people excluded."
+}

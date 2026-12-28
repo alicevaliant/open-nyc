@@ -62,6 +62,7 @@ export class Batch {
       index: new Uint32Array(this.indices),
       buildings: new Float32Array(this.buildings),
       ...(this.studies && { studies: this.studies }),
+      ...(this.walkIndex && { walkIndex: new Uint32Array(this.walkIndex) }),
       ...(this.trees && { trees: this.trees }),
     }
   }

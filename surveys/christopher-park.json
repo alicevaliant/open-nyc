@@ -1,0 +1,30 @@
+{
+  "site": "Christopher Park, Stonewall National Monument, Manhattan",
+  "sources": [
+    {
+      "source": "https://irma.nps.gov/DataStore/FileSource/Get/2288652?filename=STON_Stonewall+NM+Landscape_+CLI+Update+Park+Report_2026.pdf.pdf",
+      "credit": "National Park Service, Olmsted Center for Landscape Preservation, Stonewall National Monument Cultural Landscapes Inventory (2020, revised June 2026)",
+      "date": "2020",
+      "reading": "Drawing 2, Existing Conditions (PDF page 11): west brick plaza with three entrances, curved bed ends, eastern enclosed planting and maintenance path. This is an approximate plan, not the 1983 design proposal or a cadastral survey."
+    },
+    {
+      "source": "https://irma.nps.gov/DataStore/FileSource/Get/2288652?filename=STON_Stonewall+NM+Landscape_+CLI+Update+Park+Report_2026.pdf.pdf#page=84",
+      "credit": "NPS OCLP, figures 39, 40, 43–45 (PDF pages 84–85, 89 and 94), DSC-5521, 5575, 5520, 5576–5577 and 5578",
+      "date": "2019",
+      "reading": "Iron perimeter on low granite edging, pointed finials, arch with climbing growth and brown sign to left of West Fourth entrance; pink blossoms, evergreen shrubs, tall iron across east semicircle with small flags. Four lanterns and backed dark slatted benches flank brick court. Two seated and two standing white figures on north side of court. Bronze soldier on pale base in planting beyond the semicircle. Text describes 5-foot perimeter and semicircle versus 3-foot inner fencing."
+    },
+    {
+      "source": "https://www.nyclgbtsites.org/site/elmer-ephraim-ellsworth-flagpole/",
+      "credit": "NYC LGBTQ Historic Sites Project, Amanda Davis, plaque photograph; NPS inventory printed pages 86–87",
+      "date": "2019",
+      "reading": "Ellsworth pole outside the east end of the fence, bronze plaque and rainbow flag added to pole display by 2017. Flags evoke the survey period, not today's configuration."
+    },
+    {
+      "source": "https://www.openstreetmap.org/way/30657456",
+      "credit": "© OpenStreetMap contributors; OpenFreeMap 14/4824/6158",
+      "reading": "Landcover 306574562, three garden rings from ways 1184669612–14, pedestrian polygon 160138813. Gate nodes 6855861091, 6855861002, 6855861046. Monument anchors 4672280505, 4672274964 and 6855861028."
+    }
+  ],
+  "fit": "Approximate walk in viewer metres, south offset from z = -2180. Pulled the Christopher Street rail roughly one metre inward to clear the model road and lamps and shifted the north benches and seated group into the court to miss two inventory trees. Level entrances follow the NPS inventory; north threshold details uncertain. Brick tone on the shared paving pattern, vegetation, flag sizes, lamp and bench spacing and heights except documented rails are interpretations. The monuments are original abstract massing, not reproductions.",
+  "check": "node --test test/christopher-park.test.js"
+}

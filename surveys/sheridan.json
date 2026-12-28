@@ -1,0 +1,60 @@
+{
+  "site": "Christopher Street–Stonewall Station, southwest corner of Christopher Street and Seventh Avenue South",
+  "map": {
+    "source": "https://data.ny.gov/d/i9wp-a4ja",
+    "station": "133",
+    "stairLonLat": [
+      [-74.0031819, 40.7335094],
+      [-74.0030886, 40.7334528]
+    ],
+    "tile": [4824, 6158],
+    "corner": {
+      "feature": 2478571420,
+      "bin": 1010202,
+      "ring": [
+        [143, -4806],
+        [155, -4809],
+        [156, -4805],
+        [151, -4792]
+      ]
+    },
+    "check": "The Christopher Street MTA point lies 5.9 m west of OpenFreeMap entrance 75790691601; the avenue point projects just inside the corner building. Use the points to identify the two stairs, not as physical centers. Fit outside the adjoining ring, not across the corner. Retain the building shell and add the door on the short return only."
+  },
+  "views": [
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:Christopher_Street-Stonewall.jpg",
+      "credit": "Transitsylveonkpop",
+      "captured": "2024-06-29",
+      "size": [1280, 721],
+      "sha256": "04338c29f78179132d24933291bd5f7c219e9416178d976c4d79533367fc910b",
+      "observed": "Across the southwest corner. The two downtown boards face the junction on either side of the corner door. Landscape screens above both, split green-over-opal globes on outer rails. The point of the sidewalk triangle faces the camera. Door crop x391–856, y0–560: 110 over dark framed glazing, pale-edged red uprights and two stacked air conditioners."
+    },
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:Christopher_Street_1_-_SW_stairs.jpg",
+      "credit": "Harrison Leong",
+      "captured": "2015-12-26",
+      "size": [500, 333],
+      "sha256": "4a88d33bfa1b6f2a724ce9959303337c4b7ee99b02b1865029ed3cb055f8d442",
+      "observed": "Same corner looking along Christopher. Two lamps on the street side of each flight, green rails and straight pickets. Earlier boards, before the station renaming."
+    },
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:Christopher_St_Stonewall_vc.jpg",
+      "credit": "Marc A. Hermann / MTA",
+      "captured": "2024-06-28",
+      "size": [500, 344],
+      "sha256": "343d02dbd51a425383d5ef1b1ff76d4e1840c880d73c3e130f2ff363690e45b2",
+      "observed": "Close-up of the renamed downtown board: white hairline above two lines of station name, direction, single red 1. Raised points along the rail cap. Exact corner not identified from this crop."
+    },
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:Hesstriangle.jpg",
+      "credit": "Protobowladdict",
+      "captured": "2024-08-17",
+      "size": [500, 499],
+      "sha256": "cce2e7c5eb3930c00a5bbc42de8fad8c3b0aef63eae60d79f11d44ae8e88d77d",
+      "observed": "Hess triangle: narrow pale rim, dark border, six rows of dark lettering on cream, smaller triangle at the foot."
+    }
+  ],
+  "inferred": "Board centers [68.99, -2177.55] and [71.85, -2174.73] face the intersection. Rail axes follow Christopher Street and the 5:13 slope of the corner return. The Hess triangle is close to mapped POI 13083909182. Widths, lengths, picket spacing and lamp heights are illustrative. Compress the treads above solid paving as at 14th Street. The door depth, hardware, vent dimensions and trim colors are approximate.",
+  "limits": "The other three station entrances retain their existing treatment. No interior, tenant signs or advertising content. Station lettering is set in capitals, and the mosaic is simplified to bands and type.",
+  "check": "node --test test/sheridan.test.js test/ace14.test.js test/entrance.test.js"
+}

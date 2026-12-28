@@ -9,7 +9,7 @@
   <body>
     <canvas id="city" aria-label="3D view of New York City" tabindex="0"></canvas>
     <div id="landing-ring" aria-hidden="true" hidden></div>
-    <div id="markers"><button id="park-label" class="marker" hidden disabled></button></div>
+    <div id="markers" hidden><button id="park-label" class="marker" hidden disabled></button></div>
     <header class="panel">
       <button id="home" title="Return to New York Harbor">
         <img src="/skyline.svg" alt="" />Open NYC
@@ -37,7 +37,7 @@
         <button autofocus aria-label="Close Explore"><i data-icon="close"></i></button>
       </form>
       <div class="finder-body">
-        <div class="postcards" aria-label="City flybys">
+        <div class="postcards" aria-label="City views">
           <button data-tour="river"><span>Bridges</span>East River</button>
           <button data-tour="harbor"><span>Liberty</span>New York Harbor</button>
           <button data-tour="west"><span>North</span>Central Park West</button>
@@ -77,7 +77,14 @@
       <div id="destinations"></div>
     </section>
     <div id="tools">
-      <button class="panel" id="controls" aria-label="View controls" title="View controls" aria-expanded="false" aria-controls="explore map instruments deck labels help">
+      <button
+        class="panel"
+        id="controls"
+        aria-label="View controls"
+        title="View controls"
+        aria-expanded="false"
+        aria-controls="explore map instruments deck labels help"
+      >
         <i data-icon="sliders"></i>
       </button>
       <button class="panel" id="light" data-menu="lighting" aria-label="Map style and time of day">
@@ -87,7 +94,7 @@
         class="panel"
         id="labels"
         aria-label="Landmark labels"
-        aria-pressed="true"
+        aria-pressed="false"
         title="Toggle landmarks"
       >
         <i data-icon="tags"></i>
@@ -290,13 +297,13 @@
         <button data-speed="0.5">0.5×</button><button data-speed="1">1×</button>
         <button data-speed="2" aria-pressed="true">2×</button><button data-speed="4">4×</button>
       </section>
-      <section id="tour" class="panel" aria-label="City flyby" hidden>
+      <section id="tour" class="panel" aria-label="City views" hidden>
         <div>
           <strong></strong
           ><select aria-label="Jump to a landmark"></select>
         </div>
         <button data-flip></button
-        ><button data-exit title="Free flight (Esc)" aria-label="Exit flyby">
+        ><button data-exit title="Free flight (Esc)" aria-label="Exit city views">
           <i data-icon="close"></i>
         </button>
         <input type="range" min="0" step="0.1" aria-label="View along the route" />
@@ -365,7 +372,7 @@
       </form>
       <h2>Getting around</h2>
       <p>
-        Choose Explore for walks and flybys, or search an NYC address. Drag to orbit it and scroll or
+        Choose Explore for walks and city views, or search an NYC address. Drag to orbit it and scroll or
         pinch to zoom. Use WASD to leave orbit. Recenter to return.
       </p>
       <dl>

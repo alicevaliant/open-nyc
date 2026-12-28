@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import { Batch } from './tiles.js'
 import { crossings } from './bridges.js'
+import { villageScenes } from './village.js'
 import { harbor } from './landmarks.js'
 import { stream, mesh } from './world.js'
 import { aerial } from './aerial.js'
@@ -126,7 +127,9 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     },
     invalidate,
   )
+  const village = villageScenes()
   const scenes = [
+    ...village.districts,
     { garden: true, area: { x: 5444, z: -13453 }, models: { sylvan } },
     { garden: true, area: { x: 1857, z: -6026 }, models: { columbus } },
 
@@ -212,7 +215,11 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
             object.userData.crowns = grove.userData.crowns
             ;(district.groves ??= []).push(grove)
           }
-          if (name === 'broadwayEl') district.station = object
+          if (name === 'broadwayEl' || name === district.stationName) district.station = object
+          if (name === 'eighthCorner') {
+            village.corner = object
+            object.geometry.userData.record = village.filing
+          }
           if (name === 'jTrain') district.train = object
           if (batch.dayCount != null)
             district.nightOverlay = { geometry: object.geometry, dayCount: batch.dayCount }
@@ -236,16 +243,22 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     if (underOculus(x, z)) h = -0.68
     if (underBridge(x, z)) return -0.65
     if (parkHouseContains(x, z)) h = -0.845
-    for (const { area, surfaces } of scenes)
-      if (surfaces && Math.abs(x - area.x) < 630 && Math.abs(z - area.z) < 630)
+    for (const { area, surfaces, illustration } of scenes)
+      if (
+        (!illustration || illustrated) &&
+        surfaces &&
+        Math.abs(x - area.x) < 630 &&
+        Math.abs(z - area.z) < 630
+      )
         for (const sample of surfaces) h = sample(x, z, h)
     return park ? park.walk(x, z, h, previous) : h
   }
   function pickStation(ray) {
-    for (const { station, group } of scenes) {
+    for (const { station, stationId, group } of scenes) {
       if (!station || !group.visible) continue
       const hit = ray.intersectObject(station, false)[0]
       if (!hit || hit.point.y < -0.25) continue
+      if (stationId) return stationId
       const { x, z, y } = hit.point
       const u = x - 6445.79,
         v = z - 2376.28,
@@ -452,8 +465,13 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     walkGrade,
     parkSurface: (i) => park?.surface[i],
     pickStation,
+    modeledStair: village.modeledStair,
     tileAt: map.tileAt,
-    nearbyBuildings: map.nearbyBuildings,
+    nearbyBuildings() {
+      const objects = map.nearbyBuildings()
+      if (village.corner?.parent.visible) objects.push(village.corner)
+      return objects
+    },
     select,
     highlight,
     setTrees,

@@ -1,0 +1,122 @@
+{
+  "map": "OpenFreeMap z14, grid relative to 4824/6160; © OpenStreetMap contributors. Building matches and heights: NYC footprint index. Independent decorative overlay; no roof or occupancy claims.",
+  "row": {
+    "walls": [
+      {
+        "tile": [4824, 6158],
+        "feature": 2418449530,
+        "bin": 1082554,
+        "height": 11.3,
+        "address": "52 8 AVE",
+        "ring": [
+          [86, -6019],
+          [67, -6036],
+          [74, -6045],
+          [93, -6028]
+        ]
+      },
+      {
+        "tile": [4824, 6158],
+        "feature": 2418449530,
+        "bin": 1082611,
+        "height": 11.7,
+        "address": "50 8 AVE",
+        "ring": [
+          [77, -6008],
+          [57, -6025],
+          [67, -6036],
+          [86, -6019]
+        ]
+      },
+      {
+        "tile": [4824, 6158],
+        "feature": 2418449530,
+        "bin": 1011065,
+        "height": 11.6,
+        "address": "48 8 AVE",
+        "ring": [
+          [73, -6004],
+          [60, -6004],
+          [48, -6015],
+          [57, -6025],
+          [77, -6008]
+        ]
+      },
+      {
+        "tile": [4823, 6158],
+        "feature": 2496653160,
+        "bin": 1082611,
+        "height": 11.7,
+        "address": "50 8 AVE",
+        "ring": [
+          [64, -6019],
+          [57, -6025],
+          [64, -6033]
+        ]
+      },
+      {
+        "tile": [4823, 6158],
+        "feature": 2496653160,
+        "bin": 1011065,
+        "height": 11.6,
+        "address": "48 8 AVE",
+        "ring": [
+          [64, -6004],
+          [60, -6004],
+          [48, -6015],
+          [57, -6025],
+          [64, -6019]
+        ]
+      }
+    ],
+    "source": {
+      "url": "https://commons.wikimedia.org/wiki/File:Horatio_St_W_4th_St_8th_Av_td_(2019-01-03)_15_-_48-52_8th_Avenue.jpg",
+      "credit": "Tdorante10",
+      "capture": "2019-01-03",
+      "thumbnailSHA256": "41f2751317f353a7750e296f9d4d2dc354697c5143be511b156a145a5dec7dcd"
+    },
+    "observed": "Looking southeast across Eighth. Three low red-brick fronts between taller wings. Left entries, center fanlight at 50, pairs of three-bay upper stories, dark split sashes and projecting lintels. Air conditioners below middle panes at 52 (upper) and 50 (both).",
+    "inferred": "Openings, colors and depths scaled by eye. Keep existing tenant overlays; no signs inferred. Only the 4824 copy supplies dimensions; 4823 clips 50."
+  },
+  "jacksonSquare": {
+    "tile": [4824, 6158],
+    "park": 229618172,
+    "walk": 229866700,
+    "beds": [8886955402, 8886955412, 8886955422],
+    "sources": [
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Jackson_Square_(52740785476).jpg",
+        "credit": "Eden, Janine and Jim",
+        "capture": "2023-03-05",
+        "thumbnailSHA256": "4295f24ed423110a3f41e9c310168209639f5d4abc76cd7c8d9ef0d11715b503"
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Greenwich_Av_W_13th_St_8th_Av_td_(2019-01-03)_07_-_Jackson_Square_Park.jpg",
+        "credit": "Tdorante10",
+        "capture": "2019-01-03",
+        "thumbnailSHA256": "1f9c81603d03bc0aa92947e043bb02d12aeef811f1ff525faab1103016540b1e"
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:JSP_snow_fountain_2.jpg",
+        "credit": "Bjeffway",
+        "capture": "2011-01-26",
+        "thumbnailSHA256": "0d6ba767a2c0b0de22c3c26fe0b9ddf38df3d91e68efdbf2696da476d01b261f"
+      }
+    ],
+    "observed": "Tiered dark fountain, planted beds behind a raised picket fence, gates under a tapering iron arch with open circles. Temporary construction fencing omitted.",
+    "inferred": "Fountain center from the circular path, not the POI. Fence inset for usable walks, gate positions aligned to path cuts. Repeat the visible arch at the other two entrances. Rail spacing, basin profile, planting and paving are illustrative; canopy by the existing inventory."
+  },
+  "jane": {
+    "tile": [4824, 6158],
+    "garden": 8938200592,
+    "source": {
+      "url": "https://commons.wikimedia.org/wiki/File:Horatio_St_W_4th_St_8th_Av_td_(2019-01-03)_12.jpg",
+      "credit": "Tdorante10",
+      "capture": "2019-01-03",
+      "thumbnailSHA256": "57bf7d6bf7dd11bf0988bb022c8380f9e518626801660a9ca29ea0b3832dfa03"
+    },
+    "observed": "Small planted refuge at Jane in the distance, right of the long Eighth Avenue frontage.",
+    "inferred": "Compact shrub mass and low edge fitted inside the garden, not a species or fixture survey."
+  },
+  "held": "W4 townhouse photos geolocate south of W12. No 327 or 329 W4 details transferred from that row."
+}

@@ -1,0 +1,55 @@
+{
+  "address": "281 West 12th Street at West 4th Street",
+  "bin": 1011062,
+  "slot": "1011062-1381--263507",
+  "reader": "AI-assisted visual reading, 2026-12-28",
+  "images": [
+    {
+      "source": "https://www.nyclgbtsites.org/site/cubbyhole/",
+      "credit": "Christopher D. Brazee / NYC LGBTQ Historic Sites Project",
+      "taken": "2017",
+      "size": [1200, 800],
+      "sha256": "9fc14b90a4ee13adef4240e384fee4fc56e0275a7d491fecfb767fce77d99bec",
+      "observed": "Nearly square to West 12th. Left to right: green corner post, recessed nine-light door and sidelight under an air conditioner, pier, single display window, then exposed brick and a separate black double door. A planter obscures much of the bulkhead.",
+      "points": "At mid-height: corner x≈280, entrance reveal x≈356–540, window x≈580–818, end post to x≈840, right edge of building x≈1120. Ground to fascia top ≈555 px at corner, ≈475 px at far edge.",
+      "pixels": "https://www.nyclgbtsites.org/wp-content/uploads/2021/06/Cubbyhole_003.jpeg"
+    },
+    {
+      "source": "https://www.nyclgbtsites.org/site/cubbyhole/",
+      "credit": "@cubbyholebar via NYC LGBTQ Historic Sites Project",
+      "taken": "2020",
+      "size": [1108, 606],
+      "sha256": "52601b9d67c42de31ac6efa9ec3f6139401080ec2f2326725294918fcff02414",
+      "observed": "West 4th close-up. Broad pane divided from a narrower one near the corner by a thick post. Flower band across both. Purple circular neon in corner pane. Tree and letter box obscure part of the view.",
+      "points": "Near y=300 the glass spans roughly x=145–626 and x=694–924; use a wider left pane. The shot crops out most of the fascia.",
+      "pixels": "https://www.nyclgbtsites.org/wp-content/uploads/2021/06/Cubbyhole6.jpeg"
+    },
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:281_W12_Cubbyhole_2021_jeh.jpg",
+      "credit": "Jim.henderson / Wikimedia Commons",
+      "taken": "2021-06-18",
+      "size": [4213, 2369],
+      "sha256": "5448b1514e5b7b9407b38b8bd3c3701898d486b9f4cf761fd502b46145860218",
+      "observed": "Across West 4th, looking north at both faces. Green wraparound fascia, scalloped valance with pastel name on West 12th, two strings of small rainbow flags, horizontal blinds and pin lights. West 4th: rectangular OPEN and round purple name in separate panes. Open door, outdoor tables and sail."
+    },
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:281_W12_St_%26_W4_2021_jeh.jpg",
+      "credit": "Jim.henderson / Wikimedia Commons",
+      "taken": "2021-06-18",
+      "size": [3770, 3016],
+      "sha256": "4cbf399b8b9cf0f9779aa76b587fbbd2ae95c1de3c1e70ea61608934d2b32d73",
+      "observed": "Full corner: three rows of three hooded sashes on West 12th. Red brick, bracketed light cornice, pale mansard, two front dormers. West 4th: red metal fire escape, painted lower wall, projecting vent and pipe. Trees hide several bays and most of the side attic."
+    },
+    {
+      "source": "https://www.flickr.com/photos/jimandkarlamurray/52492490391/",
+      "credit": "James and Karla Murray / Flickr",
+      "taken": "2022-11-06",
+      "size": [911, 911],
+      "sha256": "9d357c7f4e7810acd29412d96b3010c8d011401d9137517078b895d6efeda4ec",
+      "observed": "West 12th. Closed green door, two lower panels and notices on upper glazing; seven painted flowers; lights and multicoloured awning lettering. Straight rather than scalloped valance. Bunting absent."
+    }
+  ],
+  "map": "14/4824/6158 feature 35566600, also 14/4823/6158 feature 2496655010 (x +4096). Anchor at the SW corner (22,2371), not the sign or city record centroid. West 12th runs to (37,2369), 6.85 m; West 4th to (22,2343), 12.67 m. Retain the full shell and its world roof elevation of 16 m.",
+  "fit": "Illustration centered on June 2021, with the door closed. Use the 2017 relative heights at the two edges to allow for perspective along West 12th. From the corner, the entrance spans roughly 0.5–1.9 m and the display 2.2–4.2 m. West 4th window sizes are estimated. Three stacked rows of sash with decreasing heights and a white cornice fit under the existing roof. Roof slope suggested by light cladding only.",
+  "limits": "Not a current tenant survey. Estimate hidden West 4th bays and dormers, floor levels, ironwork, vent and canopy depth. Notices and decorations simplified; no interior, seasonal seating, roadway shed or temporary sails. No roof, rear or party-wall replacement."
+}

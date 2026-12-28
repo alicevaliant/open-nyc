@@ -1,0 +1,34 @@
+{
+  "site": "14 St / 8 Av, southeast stair on West 14th Street beside 76 Eighth Avenue",
+  "map": {
+    "source": "https://data.ny.gov/d/i9wp-a4ja",
+    "year": 2024,
+    "complex": 618,
+    "stair": "L01",
+    "routes": "A C E L",
+    "lonLat": [-74.002379, 40.7395548],
+    "check": "The bundled MTA point is 0.51 m from OpenStreetMap node 402614163, feature 4026141631 in tile 4824/6158. A31 is the A/C/E stop in this complex; its closest own stair is across 14th Street."
+  },
+  "views": [
+    {
+      "source": "https://newyorkyimby.com/2023/01/76-eighth-avenue-completes-construction-in-greenwich-village-manhattan.html",
+      "image": "https://newyorkyimby.com/wp-content/uploads/2023/01/image00007-2-scaled.jpg",
+      "credit": "Michael Young, New York YIMBY",
+      "published": "2023-01-08",
+      "size": [1920, 2560],
+      "sha256": "2b3b86da8ae035bcc18a62ce1ed43d09ec3395f7f4bda97670ec661e4faf6f37",
+      "observed": "Bottom 1000 pixels, looking toward the southeast corner from Eighth Avenue. West-facing black 14 Street Station board low in the end rail, three blue route circles and one gray L. Dark green metal base, amber-lit lower globe with a green cap. The rail nearly touches the dark storefront mullion."
+    },
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:14th_St_8th_Av_td_(2019-01-03)_09_-_77_8th_Avenue_IND.jpg",
+      "credit": "Tdorante10, Wikimedia Commons",
+      "captured": "2019-01-03",
+      "size": [960, 640],
+      "sha256": "8d3548a69e2f271fe92c74944ffc15682e76a21f6a4a42d6ee60ccdd3371ce11",
+      "observed": "Southwest stair, not the modeled corner. From Eighth looking west beside the former bank: two lamps on the street rail, three bays of vertical pickets with raised tips and a Subway panel."
+    }
+  ],
+  "inferred": "Treat the MTA point as the open end and fit a 5.8 m stair parallel to 14th toward the photographed station board at the corner. Approximate the unseen side using the opposite entrance. The treads darken above a solid walking surface, not a cut through the street.",
+  "limits": "Not measured: stair depth, exact lamp spacing, side panel and far railing. Advertising frame and small elevator directions omitted.",
+  "check": "node --test test/ace14.test.js test/entrance.test.js"
+}

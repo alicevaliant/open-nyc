@@ -1,0 +1,55 @@
+{
+  "address": "256 West 14th Street / 76 Eighth Avenue",
+  "bin": 1080217,
+  "bbl": 1006180005,
+  "reader": "AI-assisted visual reading and separate footprint check, 2026-12-28",
+  "tile": [4824, 6158],
+  "plan": {
+    "lot": "https://data.cityofnewyork.us/resource/64uk-42ks.json?bbl=1006180005",
+    "permit": "https://data.cityofnewyork.us/resource/ic3t-wcy2.json?job__=121192690",
+    "legacy": "https://data.cityofnewyork.us/resource/5zhs-2jue.json?base_bbl=1006180005",
+    "section": "https://plusrealestategroup.com/project/76-8th-street/",
+    "observed": "PLUTO 26v3: 74 8 Avenue, 46 × 80 ft, 10 floors. DOB NB job 121192690, doc 01: 256 West 14 Street, BIN 1080217, 10 stories, 120 ft. Project description gives a 12 ft setback at the sixth floor.",
+    "conflict": "City footprints still show three 1930 structures (1080215/16/17); the old corner address maps to 1080215. Use the new-building permit, not the corner alias or old roof heights. The combined outline bounds the parcel, not the new construction.",
+    "fit": "No corresponding polygon in bundled OpenFreeMap. Anchor to [318,-6274] on 33574330 and [303,-6247] on 2478615690, 13.98 m apart in the 4096 grid relative to 4824/6160. Carry that edge 24.384 m west. This translates the old parcel roughly 0.9 m south to align with the neighboring buildings and clear the station stair.",
+    "aerial": "NYC OTI NYC_Orthos_2024, ArcGIS level 20, column 308740 row 394141 and adjacent tiles. Rotated into street axes at the subway stair: terrace along the north and west, upper roof about 3.5–4 m inside both street walls. Roof equipment and shadows obscure the exact edges."
+  },
+  "images": {
+    "source": "https://newyorkyimby.com/2023/01/76-eighth-avenue-completes-construction-in-greenwich-village-manhattan.html",
+    "published": "2023-01-08",
+    "credit": "Michael Young / New York YIMBY. Capture date unknown. Reference only.",
+    "views": [
+      {
+        "frame": "image00006",
+        "size": [2560, 2252],
+        "sha256": "cf25c9b85757357b8b4298cf62801159ed63986e6a39e5e52f2025661fc2437a",
+        "observed": "North from across 14th. Crop [816,110,2140,2100] scaled to 838 × 1260. Seven bays between lower posts x≈34,147,259,372,486,598,710,821; six above between x≈60,163,264,365,465,566,669. Terrace edge y≈626. Lobby spans two eastern bays and two floors. Open diagonals above roof; dark block at east end."
+      },
+      {
+        "frame": "image00001",
+        "size": [2560, 2381],
+        "sha256": "5463c5da8bb7484fa65bc78fc57e74baee19e22e2b2c79bed26171e5a94a1d43",
+        "observed": "Oblique from northwest. Four bays on Eighth below the glass terrace rail; three on the recessed tier. Distinct projecting black uprights and dark horizontal bands."
+      },
+      {
+        "frame": "IMG-9834",
+        "size": [1920, 2560],
+        "sha256": "abec94e8c1850aa2733e7d55e1ac00e7378ca8c1bf85c36efa872d8e0ccdf3ee",
+        "observed": "Pair of lobby doors below projecting canopy with central spine, transverse bars and large steel X."
+      },
+      {
+        "frame": "image00007",
+        "size": [1920, 2560],
+        "sha256": "2b3b86da8ae035bcc18a62ce1ed43d09ec3395f7f4bda97670ec661e4faf6f37",
+        "observed": "At the NW building corner facing the station blade: dark raised plinth, pale diagonals behind glazing, projecting flanges."
+      },
+      {
+        "frame": "image00008",
+        "size": [2560, 1920],
+        "sha256": "0e818418d595e433e14d16eec99170009f08daff460003d6d2134fbe1356bfd8",
+        "observed": "Looking up Eighth façade: horizontal grille at south end above ground-floor opening."
+      }
+    ]
+  },
+  "estimates": "Place the step halfway up the reported 120 ft height; use five floor intervals above and below. Four full upper window rows are visible head-on, the lowermost obscured by the terrace. Steel depths, balcony glass, doors, canopy, roof frame and bulkhead dimensions are illustrative. The east and south party walls, roof furnishings and interiors are unresolved."
+}

@@ -326,7 +326,8 @@ export function subwayModel(view, graph) {
             stairs.count >= 24 ||
             s.id === 'J31' ||
             !e.type.startsWith('Stair') ||
-            Math.hypot(e.x - p.x, e.z - p.z) > 170
+            Math.hypot(e.x - p.x, e.z - p.z) > 170 ||
+            view.modeledStair(e)
           )
             continue
           const y = surface(e.x, e.z)

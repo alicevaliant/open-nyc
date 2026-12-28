@@ -18,6 +18,17 @@ export function starrFront(x, z) {
 // Match midpoint, not lot: a shop and its neighbors can share a BIN.
 // Bridge tile seams with the same world-space center on either copy.
 const modeled = [
+  // Christopher Street: the inn and the adjoining visitor center.
+  [148.451, -2207.078],
+  [155.919, -2208.436],
+  // 281 West 12th and the West 4th return
+  [13.352, -2635.007],
+  [9.957, -2640.891],
+  // 48–52 Eighth Avenue
+  [31.908, -2733.899],
+  [28.061, -2729.373],
+  [27.382, -2728.694], // Clipped copy of No. 50 in 4823/6158
+  [23.761, -2724.621],
   // 828 Broadway and East 12th Street
   [1091.885, -2153.22],
   [1111.347, -2134.437],

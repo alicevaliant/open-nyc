@@ -280,6 +280,7 @@ function jump(to) {
   const distance = Math.hypot(to.x - p.x, to.z - p.z)
   const duration = reducedMotion.matches ? 0 : Math.min(3600, 750 + distance * 0.26)
   travel = { from: { ...p }, to, start: performance.now(), duration }
+  invalidate()
 }
 function visit(place) {
   closeSubway()
@@ -300,6 +301,7 @@ $('#reset').onclick = () => {
   closeBuilding()
   Object.assign(p, flight.start)
   magnify(view.camera, view.camera.zoom)
+  invalidate()
 }
 $('#north').onclick = () => {
   if (walking) {
@@ -524,6 +526,13 @@ async function inspectBuilding(x, y, allowMove = false) {
     invalidate()
     return
   }
+  if (hit.record) {
+    building.querySelector('h2').textContent = hit.record.address
+    building.querySelector('.summary').textContent = buildingSummary(hit.record)
+    building.querySelector('.architecture').textContent = hit.record.source
+    building.hidden = false
+    return
+  }
   const id = pickId
   building.querySelector('h2').textContent = 'Reading building…'
   building.querySelector('.summary').textContent = ''
@@ -699,6 +708,7 @@ function walkUI() {
   $('#lens').hidden = !walking
   $('#height').hidden = walking
   releaseControls()
+  invalidate()
 }
 function leaveWalk() {
   closeBuilding()
@@ -1029,8 +1039,9 @@ function stationWalk(point, id) {
   clearSelection()
   travel = null
   toggleWalk()
-  if (id === 'J31' && dropTarget) {
-    const { x, z, streetView } = places.find((place) => place.walk === 'kosciuszko')
+  const exit = { J31: 'kosciuszko', A31: 'ace-14', L01: 'ace-14', 133: 'sheridan' }[id]
+  if (exit && dropTarget) {
+    const { x, z, streetView } = [...places, ...unlisted].find((place) => place.walk === exit)
     Object.assign(dropTarget, { x, z, streetView })
     return
   }

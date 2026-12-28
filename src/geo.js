@@ -59,6 +59,11 @@ function garden(...args) {
 }
 // Retain older shared camera links without advertising these as landmarks.
 export const unlisted = [
+  sidewalk('stonewall', 'Stonewall Inn', 152.9, -2195.5, -16, -8, -0.68),
+  sidewalk('sheridan', 'Christopher Street · Seventh Avenue', 74.3, -2179.5, -129, 8, -0.68),
+  sidewalk('christopher-park', 'Christopher Park', 131.4, -2182.1, -60, 6, -0.665),
+  sidewalk('ace-14', '14 Street · Eighth Avenue', 121.414, -2855.732, 143, 11, -0.68),
+  sidewalk('cubbyhole', 'Cubbyhole', 7.7, -2630.7, 49, -9, -0.68),
   {
     name: 'Columbus Monument · Marble figure',
     borough: 'Manhattan',

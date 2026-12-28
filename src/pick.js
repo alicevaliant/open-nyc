@@ -32,7 +32,10 @@ export function pickBuilding(camera, ndc, objects) {
     // After district partitioning, registry ranges need not be in index order.
     for (let i = 0; i < buildings.length; i += 5) {
       if (offset >= buildings[i + 2] && offset < buildings[i + 3]) {
-        return { bin: buildings[i + 4], x: hit.point.x, z: hit.point.z }
+        const result = { bin: buildings[i + 4], x: hit.point.x, z: hit.point.z }
+        const record = geometry.userData.record
+        if (record?.bin === result.bin) result.record = record
+        return result
       }
     }
     // An unregistered surface (ground, etc.) still occludes the buildings.
