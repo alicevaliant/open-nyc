@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1010082-15374--184758",
+    "expected": "Joe's Pizza",
+    "source": "https://commons.wikimedia.org/wiki/File:Joe%27s_Pizza_2022_jeh.jpg",
+    "date": "2026-12-28",
+    "note": "Jim.henderson, Commons, photographed 23 July 2022 (EXIF). At 7 Carmine the door is left of the window. The model uses the burgundy awning with light lettering for its palette. The separate board above has red letters on white. Later changes unknown.",
+    "style": {
+      "base": "#803c35",
+      "ink": "#fff3db",
+      "door": "left",
+      "awning": "flat"
+    }
+  }
+]

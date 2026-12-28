@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1005382-134995--67464",
+    "expected": "Economy Candy",
+    "source": "https://commons.wikimedia.org/wiki/File:Economy_Candy_2023_jeh.jpg",
+    "date": "2026-12-28",
+    "note": "Jim.henderson, 10 Feb 2023: red letters on white at 108 Rivington, with the entrance between two display windows. The green-and-white striped awning is not modeled; the shared palette would make its stripes red.",
+    "style": {
+      "base": "#f3f4f1",
+      "ink": "#b32224",
+      "door": "center"
+    }
+  }
+]

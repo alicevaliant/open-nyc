@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1080232--18853--241959",
+    "expected": "White Horse Tavern",
+    "source": "https://commons.wikimedia.org/wiki/File:White_Horse_Tavern_(55380945818).jpg",
+    "date": "2026-12-28",
+    "note": "Ajay Suresh, Commons, photographed 16 June 2026. Looking across Hudson at W 11th, the tavern’s projecting sign appears pink-red on dark blue. The model borrows those colors for the fascia and places the door near the right corner, where umbrellas partly obscure the opening.",
+    "style": {
+      "base": "#122747",
+      "ink": "#ff9190",
+      "door": "right",
+      "awning": "none"
+    }
+  }
+]

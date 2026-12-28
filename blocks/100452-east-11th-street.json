@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1006448-163960--172842",
+    "expected": "Veniero's Pasticceria & Caffé",
+    "source": "https://commons.wikimedia.org/wiki/File:Veniero%27s_Pasticceria_%2851938941563%29.jpg",
+    "date": "2026-12-28",
+    "note": "Eden, Janine and Jim’s evening photo of 14 March 2022 shows 342 East 11th Street. The shop door is right of the pastry window below a straight burgundy awning with pale lettering. The rounded hood at left covers a separate gate. Color is approximate in the neon light.",
+    "style": {
+      "base": "#772334",
+      "ink": "#f4e4cb",
+      "awning": "flat",
+      "door": "right"
+    }
+  }
+]

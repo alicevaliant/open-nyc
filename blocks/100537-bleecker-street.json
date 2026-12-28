@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1008648-39437--159846",
+    "expected": "The Bitter End",
+    "source": "https://commons.wikimedia.org/wiki/File:WSTM_Three_Blind_Mice_0048.JPG",
+    "date": "2026-12-28",
+    "note": "Three Blind Mice, Wikis Take Manhattan (Commons), photographed 4 Oct 2008: a blue barrel canopy with pale side lettering covers the right-hand door at 147 Bleecker. The model uses those colors throughout; the real surround was wood. Not evidence of present condition.",
+    "style": {
+      "base": "#225ba0",
+      "ink": "#fffaf1",
+      "door": "right",
+      "canopy": "round"
+    }
+  }
+]

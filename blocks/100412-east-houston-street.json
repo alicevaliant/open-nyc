@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1005399-139744--93547",
+    "expected": "Katz's Delicatessen",
+    "source": "https://commons.wikimedia.org/wiki/File:Katz%E2%80%99s_Delicatessen_%282024%29-L1005652.jpg",
+    "date": "2026-12-28",
+    "note": "Frank Schulenburg, 19 Jun 2024: red neon on a dark horizontal sign at 205 E Houston, distinct from the pale vertical sign at Ludlow. A shallow metal lip runs above the glass, not a deployed striped awning. Colors approximate the neon.",
+    "style": {
+      "base": "#40232b",
+      "ink": "#ff877b",
+      "awning": "none"
+    }
+  }
+]

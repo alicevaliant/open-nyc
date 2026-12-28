@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1006695-119757--164654",
+    "expected": "McSorley's Old Ale House",
+    "source": "https://commons.wikimedia.org/wiki/File:McSorley%27s_Old_Ale_House_%2855380948843%29.jpg",
+    "date": "2026-12-28",
+    "note": "ajay_suresh’s 24 June 2026 photo at 15 East 7th Street shows a central entrance flanked by two large windows. The pale name spans a dark fascia with no awning. Its color is approximate in shadow. The mesh covers the glass rather than projecting onto the sidewalk.",
+    "style": {
+      "base": "#293732",
+      "ink": "#f5f4ec",
+      "awning": "none",
+      "door": "center"
+    }
+  }
+]

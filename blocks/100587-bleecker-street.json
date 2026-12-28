@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1009950-4994--196621",
+    "expected": "John's of Bleecker Street",
+    "source": "https://commons.wikimedia.org/wiki/File:John%27s_of_Bleecker_Street_(55379881492).jpg",
+    "date": "2026-12-28",
+    "note": "Ajay Suresh, Commons, photographed 16 June 2026. At 278 Bleecker the red awning reads John’s Of Bleecker Street in white. The model follows the awning, not the separate projecting sign with green and red lettering. Door position not fitted.",
+    "style": {
+      "base": "#ae263f",
+      "ink": "#fffaf1",
+      "awning": "flat"
+    }
+  }
+]
