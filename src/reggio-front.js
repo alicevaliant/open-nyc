@@ -411,7 +411,7 @@ function displays(e) {
 
 // The little terrace stops short of both the door and walking lane.
 function terrace(e) {
-  const { panel, pen, taper, word } = e
+  const { panel, pen, taper } = e
   for (const x of [-2.428, -0.127]) {
     panel(x, 0, 0.833, 0.334, 0.038, iron, 0.29)
     panel(x, 0.038, 0.729, 0.067, 0.682, iron, 0.067)
@@ -438,6 +438,8 @@ function terrace(e) {
       taper(a, y + 0.053, 0.744, 0.099, 0.029, 0.047, i ? red : 0xf77b63)
     }
   }
+}
+function terraceRail({ panel, word }) {
   for (const x of [-3.393, -1.287, 0.819]) {
     panel(x, 0, 1.133, 0.063, 0.848, pine, 0.061)
     panel(x, 0.837, 1.142, 0.087, 0.054, brass, 0.09)
@@ -462,5 +464,9 @@ export function reggioFront() {
   fascia(e)
   canvas(e)
   terrace(e)
-  return m.pack()
+  const end = m.indices.length
+  terraceRail(e)
+  const batch = m.pack()
+  batch.walkIndex = batch.index.subarray(0, end)
+  return batch
 }

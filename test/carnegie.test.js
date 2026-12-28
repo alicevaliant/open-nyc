@@ -38,9 +38,10 @@ test('Mansion chimneys rise above the mapped roof, leaving Fifth Avenue and both
     assert.equal(at(u, v, roof), -Infinity)
 })
 
-test('Both gates open at grade, with headroom beneath the suspended canopy', () => {
+test('Gates and railings pass at grade, with headroom beneath the suspended canopy', () => {
   for (let v = 2525; v < 2554; v += 0.5) assert.ok(Math.abs(at(906, v) + 0.78) < 0.05)
-  assert.ok(at(899, 2526.4) > -0.2)
+  assert.ok(at(899, 2526.4, roof) > -0.2)
+  assert.ok(Math.abs(at(899, 2526.4) + 0.78) < 0.01)
   assert.ok(Math.abs(at(902.4, 2586) + 0.78) < 0.01)
   assert.ok(at(902.4, 2586, roof) > 5)
 })

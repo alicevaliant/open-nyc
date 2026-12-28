@@ -68,5 +68,6 @@ test('the sidewalk remains level past the terrace and up to the right-hand thres
     for (let d = 0.49; d < 2; d += 0.1) assert.ok(Math.abs(height(a, d) + 0.68) < 0.01)
     assert.ok(Math.abs(height(a, 0.36) + 0.621) < 0.01)
   }
-  assert.ok(height(-1.287, 1.09) > 0, 'terrace rail is solid')
+  assert.ok(Math.abs(height(-1.287, 1.09) + 0.68) < 0.01, 'terrace rail is passable')
+  assert.ok(height(-2.428, 0.737) > 0, 'terrace table is solid')
 })

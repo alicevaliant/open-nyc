@@ -1,4 +1,5 @@
 import { Batch } from './tiles.js'
+import { openFences } from './fences.js'
 import earcut from 'earcut'
 
 // Metres along the cemetery wall (+u toward Stanhope, −v toward Grandview).
@@ -575,6 +576,7 @@ export function grover() {
       }
     })
   }
+  const fenceStart = m.indices.length
   fence(3.6, [102, -56], [103, -2], [1, -2], [1, -56], [40, -56])
   fence(3.6, [45, -56], [80, -56])
   fence(3.6, [84, -56], [93, -56])
@@ -588,6 +590,7 @@ export function grover() {
   fence(1.15, [99, -165], [91, -167], [80, -173], [68, -182], [56, -192])
   fence(1.15, [45, -199], [37, -202], [27, -204], [-2, -203])
   fence(1.15, [-6, -192], [-2, -126])
+  const fenceEnd = m.indices.length
   function bench(u, v, along = false) {
     function piece(x, z, w, d, lo, hi, tint) {
       if (along) box(u + z, v + x, d, w, lo, hi, tint)
@@ -716,5 +719,5 @@ export function grover() {
   ])
     plane(x, z)
 
-  return m.pack()
+  return openFences(m.pack(), [[fenceStart, fenceEnd]])
 }

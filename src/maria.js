@@ -1,5 +1,6 @@
 import earcut from 'earcut'
 import { Batch } from './tiles.js'
+import { openFences } from './fences.js'
 import { rad } from './geo.js'
 import map from './maria.json' with { type: 'json' }
 
@@ -347,9 +348,10 @@ export function maria() {
       }
     }
   }
-  // A continuous waist rail has a horizontal face for walkSurface. Leave
-  // explicit openings rather than draping railings across paths and gates.
+  // Leave explicit openings at paths and gates.
+  const fences = []
   function fence(pts, h, gates = [], picket = 0) {
+    const start = m.indices.length
     function run(a, b) {
       const d = Math.hypot(a[0] - b[0], a[1] - b[1]),
         n = Math.ceil(d / 3.4)
@@ -380,6 +382,7 @@ export function maria() {
         run(mix(a, b, 1 - t), b)
       }
     }
+    fences.push([start, m.indices.length])
   }
   function boundaries() {
     const p = map.park
@@ -599,5 +602,5 @@ export function maria() {
   boundaries()
   sports()
   playground()
-  return m.pack()
+  return openFences(m.pack(), fences)
 }

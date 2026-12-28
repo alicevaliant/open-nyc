@@ -28,9 +28,9 @@ import { yorkville } from './yorkville.js'
 import { apollo } from './apollo.js'
 import { toms } from './toms.js'
 import { underBridge } from './spiral.js'
-import { squareGrounds, fenceSurface } from './square-grounds.js'
+import { squareGrounds } from './square-grounds.js'
 import { squareSeats } from './square-seats.js'
-import { dogRuns, dogRunFences } from './dog-runs.js'
+import { dogRuns } from './dog-runs.js'
 import { parkHouseContains } from './park-house.js'
 import { exchange } from './exchange.js'
 import { times } from './times.js'
@@ -201,7 +201,7 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
       if (!district.group && (near(p) || near(target))) {
         const group = (district.group = new THREE.Group())
         scene.add(group)
-        district.surfaces = models.washington ? [fenceSurface(dogRunFences)] : []
+        district.surfaces = []
         for (const [name, build] of Object.entries(models)) {
           const batch = build()
           if (district.garden || name === 'washington') lights.addGarden(batch)

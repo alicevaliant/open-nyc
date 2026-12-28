@@ -1,4 +1,5 @@
 import { Batch } from './tiles.js'
+import { openFences } from './fences.js'
 import { rad } from './geo.js'
 
 // Center Street east and Court Place south, from their intersection. Harbor
@@ -311,9 +312,10 @@ export function richmond() {
   for (const [x, z, h] of trees) {
     m.tree(-11960 + c * x + s * z, -0.99, 15886 - s * x + c * z, h + 1, 0.78)
   }
+  const fenceStart = m.indices.length
   for (let i = 0; i <= 48; i++) post(-36 + 0.32 * i, -29, 0.023, -0.99, 0.4, iron)
   for (const y of [-0.74, 0.18]) box(-36, -20.64, -29.04, -28.96, y, y + 0.05, iron)
-  // Keep the masonry, trunks, lamps and fence solid, excluding overhead work.
+  // Keep the masonry, trunks and lamps solid, excluding the fence and overhead work.
   const walkEnd = m.indices.length
   for (const [x, z, h] of trees) drum(x, z, -1.2, 1.36, h * 0.026, h * 0.018, oak, 8)
   const walkIndex = new Uint32Array(m.indices)
@@ -555,5 +557,5 @@ export function richmond() {
     post(x, z, 0.39, 7.31, 9.76, trap)
     post(x, z, 0.46, 9.76, 9.94, warm)
   }
-  return { ...m.pack(), walkIndex }
+  return openFences({ ...m.pack(), walkIndex }, [[fenceStart, walkEnd]])
 }

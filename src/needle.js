@@ -6,6 +6,7 @@ import { Batch } from './tiles.js'
 // square in pedestrian area 78961043 set the alignment, not the street grid.
 const obelisk = project(-73.9653951, 40.7796356)
 const hamilton = project(-73.9645743, 40.7810329)
+const curb = 0xafa79b
 const tau = Math.PI * 2
 const sides = [-1, 1]
 
@@ -136,10 +137,8 @@ function frame(m, ground, center, angle) {
 
 // Octagonal brick field, diagonal stone dividers and grey apron. Drape each
 // radial course on the surveyed knoll; keep the central staircase level.
-function plaza({ quad, grade, square, rod }) {
-  const step = 0xd8cbb6,
-    curb = 0xafa79b,
-    iron = 0x3f4344
+function plaza({ quad, grade, square }) {
+  const step = 0xd8cbb6
   for (let i = 0; i < 8; i++) {
     const a = ((i + 0.5) * tau) / 8,
       b = a + tau / 8
@@ -188,7 +187,11 @@ function plaza({ quad, grade, square, rod }) {
     [2.54, 1.56],
     [2.6, 1.51],
   ])
-  // Mould's rail enclosure: low double pipes between urn-capped corner piers.
+}
+
+// Mould's rail enclosure: low double pipes between urn-capped corner piers.
+function enclosure({ square, rod }) {
+  const iron = 0x3f4344
   for (let i = 0; i < 4; i++) {
     const point = (x, y, z = 4.08) => face(i, x, y, z)
     const [x, , z] = point(4.08, 0)
@@ -759,6 +762,7 @@ export function needle(ground) {
   plaza(knoll)
   pedestal(lawn)
   const end = m.indices.length
+  enclosure(knoll)
   // Inferred lamp positions around the octagon, clear of the mapped seats.
   const lamps = [0, 2, 4, 6].map((i) => {
     const t = 16 * rad + ((i + 0.5) * tau) / 8

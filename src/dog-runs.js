@@ -2,6 +2,7 @@ import earcut from 'earcut'
 import { parkFixtures } from './park-fixtures.js'
 import { geographic, project, rad } from './geo.js'
 import { Batch } from './tiles.js'
+import { openFences } from './fences.js'
 import mapped from './dog-runs.json' with { type: 'json' }
 
 // Washington Square dog runs, © OpenStreetMap contributors, ODbL, 2026-12-27.
@@ -14,7 +15,6 @@ const runs = [
   enclosure(1232818504, [18], 1),
 ]
 
-// Share the same gate clearances with the pedestrian collision model.
 export const dogRunFences = runs.flatMap(({ spans }) => spans.map(({ start, end }) => [start, end]))
 
 function enclosure(id, gates, height, wallEdges = 0) {
@@ -302,12 +302,15 @@ function treeSeats(m) {
 
 export function dogRuns() {
   const m = new Batch()
+  const fences = []
   for (const { ring, spans, height } of runs) {
     const start = m.pos.length / 3
     // The pavement shader lends fine grain to the granite sand, without slab joints.
     for (const [x, z] of ring) m.vertex(x, grade, z, 0xd4bfa2, 1, -1)
     for (const i of earcut(ring.flat())) m.indices.push(start + i)
+    const fenceStart = m.indices.length
     for (const panel of spans) fence(m, panel, height)
+    fences.push([fenceStart, m.indices.length])
   }
   treeSeats(m)
   bubbler(m, 450.5, -1874.7)
@@ -332,5 +335,5 @@ export function dogRuns() {
   dog(m, 540.6, -1806.3, 200, 0.52, chocolate)
   dog(m, 542.2, -1804.1, 238, 0.48, collie, 'run')
   dog(m, 532.7, -1810.2, 5, 0.59, retriever)
-  return m.pack()
+  return openFences(m.pack(), fences)
 }

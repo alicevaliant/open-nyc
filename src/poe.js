@@ -1,5 +1,6 @@
 import earcut from 'earcut'
 import { Batch } from './tiles.js'
+import { openFences } from './fences.js'
 import { rad } from './geo.js'
 
 // Local metres from the cottage's NW corner; +v runs down Grand Concourse.
@@ -93,7 +94,9 @@ export function poe() {
       Array.from({ length: n }, (_, i) => polar(u, v, r, (tau * i) / n, h)),
       color,
     )
+  const fences = []
   function fence(points, h, bars = false) {
+    const start = m.indices.length
     for (let j = 1; j < points.length; j++) {
       const [x, z] = points[j - 1],
         [X, Z] = points[j],
@@ -115,6 +118,7 @@ export function poe() {
           )
       }
     }
+    fences.push([start, m.indices.length])
   }
   function grounds() {
     const perimeter = [
@@ -1052,5 +1056,5 @@ export function poe() {
   play()
   garden()
   furniture()
-  return m.pack()
+  return openFences(m.pack(), fences)
 }

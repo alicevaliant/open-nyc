@@ -1,4 +1,5 @@
 import { Batch } from './tiles.js'
+import { openFences } from './fences.js'
 import { parkPoint } from './relief.js'
 import { lettering } from './lettering.js'
 
@@ -500,12 +501,14 @@ export function carnegie() {
   elevation(north, false, true)
   ivy(garden)
   grounds(garden)
+  const fenceStart = batch.indices.length
   railing(west, 24, [-16.55, -8, 0, 8, 16, 24, 32, 39, 45])
   railing(garden, 45, [-24, -15, -7, 1, 6, 13, 20, 27], 3, true)
   railing(north, 16.55, [24, 13, 3, -3, -12, -21], 2, true)
   banner(west, -4, 24.12)
   banner(west, 12, 24.12)
+  const fenceEnd = batch.indices.length
   roof(garden)
   conservatory(garden)
-  return batch.pack()
+  return openFences(batch.pack(), [[fenceStart, fenceEnd]])
 }

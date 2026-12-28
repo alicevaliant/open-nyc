@@ -1,5 +1,6 @@
 import { TILE } from './geo.js'
 import { Batch } from './tiles.js'
+import { openFences } from './fences.js'
 import { cosmos } from './cosmos.js'
 import { lettering } from './lettering.js'
 
@@ -285,6 +286,7 @@ export function wonderville() {
     }
   panel(door + 0.56, 0.87, 0.29, 0.044, 0.31, 0xbfa479, 0.104)
   panel(door, 0, 0.27, 1.29, 0.065, silver, 0.16)
+  const fenceStart = m.indices.length
   // Thin square-picket fence; leave the actual entrance gap passable.
   for (const [a, b] of [
     [left, -0.24],
@@ -301,6 +303,7 @@ export function wonderville() {
           panel(x + ((b - a) * j) / (11 * n), 0.12, 1.852, 0.018, 0.99, ink, 0.023)
     }
   }
+  const fenceEnd = m.indices.length
   // 1184 is separately licensed. Its sign design and display are illustrative.
   panel(7.7, 0, 0.102, 8.02, 4.12, 0x394047, 0.062)
   panel(7.7, 2.97, 0.4, 7.95, 1.17, 0x26443e, 0.32)
@@ -333,5 +336,5 @@ export function wonderville() {
         )
     }
   }
-  return m.pack()
+  return openFences(m.pack(), [[fenceStart, fenceEnd]])
 }

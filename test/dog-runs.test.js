@@ -42,7 +42,7 @@ test('granite sand covers the large and small OSM footprints at path level', () 
   assert.ok(Math.abs(areas[1] - 135.6) < 1)
 })
 
-test('all three mapped entrances are open in the mesh and in pedestrian collision', () => {
+test('all three mapped entrances are visibly open with room beside their gate leaves', () => {
   // Center of gate, then a unit vector into the run from the joining path.
   for (const [x, z, dx, dz] of [
     [452.97, -1876.55, -0.1, 0.995],

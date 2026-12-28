@@ -1,4 +1,5 @@
 import { Batch } from './tiles.js'
+import { openFences } from './fences.js'
 import { geographic, rad } from './geo.js'
 import { parkFixtures } from './park-fixtures.js'
 
@@ -183,7 +184,6 @@ export function heisser() {
       const a = bed[i],
         b = bed[(i + 1) % bed.length]
       const count = Math.round(Math.hypot(a[0] - b[0], a[1] - b[1]) / 1.89)
-      // Continuous coping, wider than a walking substep even between pickets.
       rail([...a, 0.477], [...b, 0.477], 0.325, 0.428, 0x9f9484)
       rail([...a, 0.509], [...b, 0.509], 0.342, 0.048, 0xbeb5a4)
       for (const h of [0.558, 1.13, 1.24]) rail([...a, h], [...b, h], 0.063, 0.052, iron)
@@ -609,11 +609,13 @@ export function heisser() {
     }
   }
   plaza()
+  const fenceStart = m.indices.length
   fence()
+  const fenceEnd = m.indices.length
   granite()
   doughboy()
   wreath(-1)
   wreath(1)
   garden()
-  return m.pack()
+  return openFences(m.pack(), [[fenceStart, fenceEnd]])
 }

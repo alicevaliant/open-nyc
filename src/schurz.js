@@ -491,6 +491,7 @@ export function schurz() {
     ],
     4.4,
   )
+  const fenceStart = m.indices.length
   const fence = [
     [-45, -102],
     [-25, -88],
@@ -521,6 +522,8 @@ export function schurz() {
       for (const h of [0.62, 1.76]) rail(a, b, h)
     }
   }
+
+  const fences = new Map([[fenceStart, m.indices.length]])
 
   // The walk index has one height per point. Keep the overpass and open
   // its parapets at the Peter Pan Circle crosswalk instead of a tunnel.
@@ -636,8 +639,10 @@ export function schurz() {
         b = p(i + 1)
       face([a, b, at(x, z, 0.12)], 0xc49d78)
       if (i === 8 || i === 9) continue
+      const start = m.indices.length
       post(a[0], a[1], 0.045, a[2] - 0.13, a[2] + 1.31, iron)
       for (const h of [0.14, 0.66, 1.23]) rail(a, b, h)
+      fences.set(start, m.indices.length)
     }
   }
   const end = m.indices.length
@@ -651,6 +656,10 @@ export function schurz() {
   // Do not turn the veranda roof or tree canopies into walking ground.
   const walk = []
   for (let i = 0; i < end; i += 3) {
+    if (fences.has(i)) {
+      i = fences.get(i) - 3
+      continue
+    }
     const a = m.indices[i],
       b = m.indices[i + 1],
       d = m.indices[i + 2]

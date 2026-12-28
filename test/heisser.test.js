@@ -83,16 +83,17 @@ test('Enter and leave at the Bleecker and Knickerbocker curbs', () => {
   }
 })
 
-test('The iron enclosure and the seats block walking at street level', () => {
+test('Walk through the iron enclosure, but not through the seats or memorial', () => {
   for (const [x, z] of [
     [7248.805, 1697.14],
     [7261.05, 1696.157],
-    [7252.919, 1698.946],
   ])
     assert.ok(sample(x, z) > -0.26)
+  assert.ok(indexSurface(site.position, site.index)(7252.919, 1698.946) > 0.5)
+  assert.ok(Math.abs(sample(7252.919, 1698.946) + 0.66) < 0.01)
   const p = landing([], entry, sample)
   approach(p, 7251.419, 1701.381)
   approach(p, 7255.51, 1694.74)
   const distance = Math.hypot(p.x - 7255.51, p.z - 1694.74)
-  assert.ok(distance > 5 && distance < 5.8)
+  assert.ok(distance < 4.94 && distance > 1) // inside the bed, still outside the plinth
 })

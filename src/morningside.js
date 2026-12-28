@@ -1,4 +1,5 @@
 import { Batch } from './tiles.js'
+import { openFences } from './fences.js'
 import { clamp } from './geo.js'
 import earcut from 'earcut'
 
@@ -730,6 +731,7 @@ export function morningside() {
       oval(p(u, v, h + 0.08), 0.27, 0.27, 0.056, 0x89aba0, 10)
     }
   }
+  const fences = []
   function gates() {
     // Sandstone piers and iron wings set back clear of the avenue sidewalks.
     for (const [x, z, angle] of [
@@ -750,8 +752,10 @@ export function morningside() {
           post(at(3, 0.33 + 0.36 * j), j % 2 ? 0.44 : 0.47, 0.36, j % 2 ? 0x967f6c : 0xb5a089)
         post(at(3, 1.77), 0.57, 0.12, coping)
         post(at(3, 1.89), 0.49, 0.14, granite)
+        const start = m.indices.length
         for (let j = 0; j < 19; j++) post(at(3.56 + j * 0.17, -0.99), 0.021, 2.16, iron)
         for (const h of [0.2, 1.06]) strip(at(3.36, h), at(6.71, h), 0.06, iron)
+        fences.push([start, m.indices.length])
       }
     }
   }
@@ -767,5 +771,5 @@ export function morningside() {
   const walkEnd = copses()
   const batch = m.pack()
   batch.walkIndex = batch.index.subarray(0, walkEnd)
-  return batch
+  return openFences(batch, fences)
 }

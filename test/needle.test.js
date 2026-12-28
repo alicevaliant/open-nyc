@@ -24,7 +24,7 @@ const sites = [
     top: 23.63,
     plinth: 2.6,
     approach: [3265.06, -7312.71, 276, -27, 28.54],
-    stop: 4.45,
+    stop: 1.96, // through the low rails and up the steps to the plinth
   },
   {
     name: 'Hamilton',
@@ -74,7 +74,7 @@ for (const { name, x, z, top, plinth, approach, stop } of sites) {
     assert.ok(Math.abs(high - ground(x, z) - top) < 0.035)
     assert.ok(Math.abs(surface(x, z) - ground(x, z) - plinth) < 0.01)
   })
-  test(`${name}: walk from the surveyed approach to the enclosure or plinth`, () => {
+  test(`${name}: walk from the surveyed approach to the plinth`, () => {
     const [a, b, yaw, pitch, deck] = approach
     const eye = landing(
       [],

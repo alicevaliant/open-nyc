@@ -1,5 +1,4 @@
 import earcut from 'earcut'
-import { indexSurface } from './surfaces.js'
 import { Batch } from './tiles.js'
 import { project } from './geo.js'
 import mapped from './square-grounds.json' with { type: 'json' }
@@ -45,7 +44,6 @@ function panel(m, [x, z], [a, b], height) {
     m.quad(v(u, y, 0, color), v(t, y, 0, color), v(t, h, 0, color), v(u, h, 0, color))
   strip(0, length, 0.1, 0.145)
   strip(0, length, height - 0.085, height - 0.032)
-  // Narrow handrail cap; the collision strip below accounts for stride length.
   m.quad(v(0, height, -0.03), v(length, height, -0.03), v(length, height, 0.03), v(0, height, 0.03))
   const panels = Math.ceil(length / 2.15),
     n = Math.max(panels, Math.round(length / (panels * 0.18)) * panels)
@@ -63,28 +61,9 @@ export function squareGrounds() {
   pave(m, mapped.border, -0.88, 0xa59f96, -8)
   for (const lawn of mapped.grass) pave(m, lawn, -0.858, 0x9cb865, 8)
   for (const garden of mapped.gardens) pave(m, garden, -0.834, 0x799b54, 8)
+  const walkEnd = m.indices.length
   for (const span of railings()) panel(m, ...span)
-  return m.pack()
-}
-
-// Index horizontal strips once. Wider than a single 30 cm stride, but
-// still leave more than a metre of clear passage through each open gate.
-export function fenceSurface(dogFences) {
-  const mesh = new Batch()
-  for (const [[x, z], [a, b]] of [...railings(), ...dogFences]) {
-    const k = 0.16 / Math.hypot(a - x, b - z),
-      u = (b - z) * k,
-      v = (x - a) * k
-    mesh.flat(
-      [
-        [x + u, z + v],
-        [a + u, b + v],
-        [a - u, b - v],
-        [x - u, z - v],
-      ],
-      0.05,
-      0,
-    )
-  }
-  return indexSurface(mesh.pos, mesh.indices)
+  const batch = m.pack()
+  batch.walkIndex = batch.index.subarray(0, walkEnd)
+  return batch
 }

@@ -538,6 +538,7 @@ export function grange() {
     }
   }
 
+  const fenceStart = m.indices.length
   fence([
     [72, 364],
     [79, 348],
@@ -547,6 +548,7 @@ export function grange() {
     [64, 374],
     [68, 367],
   ])
+  const fenceEnd = m.indices.length
 
   // Irregular rings for the rock outcrops and low planted beds.
   function lens(u, v, y, r, d, high, low, color, n) {
@@ -632,6 +634,7 @@ export function grange() {
   const packed = m.pack(),
     walk = []
   for (let i = 0; i < m.indices.length; i += 3) {
+    if (i >= fenceStart && i < fenceEnd) continue
     const a = m.indices[i],
       b = m.indices[i + 1],
       c = m.indices[i + 2]
