@@ -56,7 +56,7 @@ export function platformStock(group, graph) {
   }
 }
 
-function tunnel(box, width, islands) {
+function tunnel(box, width, islands, through) {
   box(0, 0, 5.43, width * 2, 86, 0.5, 0x172530)
   for (const side of [-1, 1]) {
     box(0, side * 65.5, 5.43, width * 2, 19, 0.5, 0x172530)
@@ -78,7 +78,7 @@ function tunnel(box, width, islands) {
   for (const side of [-1, 1]) {
     for (const d of [0.5, 1, 1.5]) box(side * (width - d), 0, 4.69, 0.15, 144, 0.15, 0x385061)
     for (const y of [0.8, 0.94, 1.08]) box(side * (width - 0.3), 0, y, 0.12, 146, 0.1, 0x151b22)
-    box(0, side * 74, 3, width * 2 + 4, 0.4, 10, 0x070d13)
+    if (!through) box(0, side * 74, 3, width * 2 + 4, 0.4, 10, 0x070d13)
   }
 }
 
@@ -94,18 +94,19 @@ function canopy(box, cut) {
     box(side * 2.73, 0, 4.71, 0.17, 80, 0.065, 0xdfd8aa)
     box(side * 6.45, 0, cut ? 3 : 0.84, 0.2, 214, cut ? 6 : 1.8, 0x435460)
     box(side * 6.45, 0, cut ? 6 : 1.77, 0.32, 214, 0.12, 0xb6c4c4)
-    for (let z = -96; z <= 96; z += 4) box(side * 6.33, z, cut ? 3 : 0.9, 0.22, 0.16, cut ? 6 : 1.8, 0x293b45)
+    for (let z = -96; z <= 96; z += 4)
+      box(side * 6.33, z, cut ? 3 : 0.9, 0.22, 0.16, cut ? 6 : 1.8, 0x293b45)
   }
 }
 
-export function stationSection(batch, stop, finish) {
+export function stationSection(batch, stop, finish, through = false) {
   batch.reset()
   const box = batch.frame({ x: 0, y: 0, z: 0, dx: 0, dz: 1 })
   const underground = stop.structure === 'Subway'
   const islands = stop.islands === 2 ? [-6.3, 6.3] : [0]
   const width = islands.length === 2 ? 12.7 : 6.4
   const accent = parseInt(routeColor(routesFor(stop.routes)[0]).slice(1), 16)
-  if (underground) tunnel(box, width, islands)
+  if (underground) tunnel(box, width, islands, through)
   else canopy(box, stop.structure === 'Open Cut')
   box(0, 0, -0.52, width * 2 + 0.2, 214, 1, 0x14202a)
   for (const x of islands) {
@@ -123,6 +124,6 @@ export function stationSection(batch, stop, finish) {
       }
     }
   }
-  finish(stop, width, islands, box)
+  finish(stop, width, islands, box, through)
   batch.commit()
 }

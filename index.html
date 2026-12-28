@@ -211,6 +211,18 @@
     <section id="rail-panel" class="panel" aria-label="Subway cutaway" hidden>
       <button id="rail-close" aria-label="Close subway"><i data-icon="close"></i></button>
       <div id="rail-status" role="status">Loading subway…</div>
+      <div id="ride-controls">
+        <strong id="ride-title"></strong>
+        <div><input type="range" min="0" step="0.1" value="0" id="ride-time" aria-label="Trip time" />
+          <span id="ride-clock"></span></div>
+        <div>
+          <button id="ride-play">Play</button>
+          <select id="ride-speed" aria-label="Playback speed">
+            <option value="1">1×</option><option value="4">4×</option><option value="10">10×</option>
+          </select>
+          <button id="ride-volume">Mute</button><button id="ride-exit">Return</button>
+        </div>
+      </div>
       <div id="rail-detail" hidden>
         <div id="rail-station">
           <strong id="rail-station-name"></strong>
@@ -221,6 +233,10 @@
           <button id="platform">Platform</button><button id="street-exit">Street</button
           ><button id="find-train">Train</button>
           <button id="platform-more" aria-expanded="false">More</button>
+        </div>
+        <div id="ride-options">
+          <select id="ride-next" aria-label="Next stop"></select>
+          <button id="ride-board">Board</button>
         </div>
         <div id="train-status"></div>
         <details id="rail-finder">

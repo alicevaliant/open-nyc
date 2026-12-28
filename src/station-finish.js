@@ -83,7 +83,7 @@ function tablet(ctx, name, glaze) {
 }
 
 export function stationFinish(group) {
-  const black = board(group, 3.22, 0.63, 20)
+  const black = board(group, 3.22, 0.63, 22)
   const names = board(group, 5.32, 1.04, 12)
   const tile = new T.ShaderMaterial({
     uniforms: { glaze: { value: new T.Color() } },
@@ -115,7 +115,7 @@ export function stationFinish(group) {
     group.add(wall)
     return { wall, side }
   })
-  return (stop, width, islands, box) => {
+  return (stop, width, islands, box, through) => {
     const routes = routesFor(stop.routes)
     const glaze = routeColor(routes[0])
     const underground = stop.structure === 'Subway'
@@ -126,9 +126,18 @@ export function stationFinish(group) {
       wall.visible = underground
       if (!underground) continue
       wall.position.set(side * width, 2.6, 0)
-      for (const z of [-56, -32, -8, 8, 32, 56]) names.put(side * (width - 0.04), 3.08, z, wall.rotation.y)
+      for (const z of [-56, -32, -8, 8, 32, 56])
+        names.put(side * (width - 0.04), 3.08, z, wall.rotation.y)
     }
     for (const island of islands) {
+      if (through) {
+        // Face the window between the columns, below the hanging boards.
+        for (const z of [-24, 0, 24]) {
+          black.put(island - 0.33, 3.12, z, -Math.PI / 2)
+          box(island - 0.26, z, 3.12, 0.12, 3.28, 0.67, 0x151e26)
+          for (const edge of [-1, 1]) box(island - 0.22, z + 1.39 * edge, 3, 0.065, 0.065, 3, 0x364754)
+        }
+      }
       const x = island + (island > 0 ? -0.84 : 0.84)
       for (const z of [-32, -8, 8, 32]) {
         for (const side of [-1, 1]) {

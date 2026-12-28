@@ -8,7 +8,7 @@ import { platformStock, stationSection } from './platform-section.js'
 
 // Deliberately schematic skyline outside the section, not a second city map.
 // Keep the background behind every platform object even at the ends of the walk.
-function sky(scene, uniforms) {
+export function sky(scene, uniforms) {
   const dome = new T.Mesh(
     new T.SphereGeometry(170, 32, 16),
     new T.ShaderMaterial({
@@ -112,5 +112,14 @@ export function platformView(scene, graph, uniforms) {
     camera.rotation.set(-pitch, -yaw, 0, 'YXZ')
     return camera
   }
-  return { enter, move, draw, reset, zoom: (scale) => magnify(camera, scale) }
+  return {
+    show: (visible) => {
+      shell.visible = visible
+    },
+    enter,
+    move,
+    draw,
+    reset,
+    zoom: (scale) => magnify(camera, scale),
+  }
 }

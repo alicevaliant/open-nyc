@@ -1,3 +1,4 @@
+import { ridePanel } from './ride-panel.js'
 import { platformView } from './platform.js'
 import { Vector3 } from 'three'
 import { railGraph, nearestStation, heading } from './rail.js'
@@ -44,6 +45,7 @@ export async function subway(view, localOnly, invalidate, go, exit) {
     station,
     watch,
     platform,
+    ride,
     below = false
   let query = '',
     selectedRoutes = []
@@ -178,6 +180,7 @@ export async function subway(view, localOnly, invalidate, go, exit) {
   more.onclick = () => expand(more.getAttribute('aria-expanded') !== 'true')
   function surface() {
     if (!below) return
+    ride.leave()
     below = false
     document.body.classList.remove('on-platform', 'open-air')
     $('platform').textContent = 'Platform'
@@ -203,11 +206,15 @@ export async function subway(view, localOnly, invalidate, go, exit) {
     const s = graph.stops.get(select.value)
     if (s) center(s)
   }
-  $('platform').onclick = enter
-  function enter() {
+  $('platform').onclick = () => enter()
+  function enter(key) {
     if (below) return center(station)
     center(station)
     platform ??= platformView(view.scene, graph, view.cityMaterial.uniforms)
+    ride ??= ridePanel(view, graph, platform, invalidate, (stop) => {
+      choose(stop)
+      enter()
+    })
     platform.enter(station)
     below = true
     $('platform').textContent = 'Cutaway'
@@ -217,6 +224,7 @@ export async function subway(view, localOnly, invalidate, go, exit) {
       : 'Drag to look · Scroll to zoom · W/S walk · A/D turn · R reset'
     document.body.classList.add('on-platform')
     document.body.classList.toggle('open-air', station.structure !== 'Subway')
+    ride.prepare(station.id, key)
   }
   const union = ['R20', '635', 'L03']
   $('street-exit').onclick = () =>
@@ -335,6 +343,7 @@ export async function subway(view, localOnly, invalidate, go, exit) {
     for (; n < buttons.length; n++) buttons[n].hidden = true
   }
   function update(p, roads) {
+    if (ride?.active) return ride.draw(view.camera.aspect)
     if (below) return platform.draw(view.camera.aspect, trains)
     model.update(p, roads, active, trains)
     if (active) tags(p)
@@ -349,8 +358,8 @@ export async function subway(view, localOnly, invalidate, go, exit) {
       return below
     },
     surface,
-    zoom: (scale) => platform.zoom(scale),
-    reset: () => platform.reset(),
-    move: (...args) => platform.move(...args),
+    zoom: (scale) => ride.controls.zoom(scale),
+    reset: () => ride.controls.reset(),
+    move: (...args) => ride.controls.move(...args),
   }
 }

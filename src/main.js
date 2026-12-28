@@ -28,6 +28,7 @@ import './park-guide.css'
 import { parkGuide } from './park-guide.js'
 import { neighborhood, directory } from './neighborhoods.js'
 import { property } from './park-directory.js'
+import { rideLink } from './ride.js'
 import { minimap } from './map.js'
 
 const $ = (selector) => document.querySelector(selector)
@@ -247,7 +248,7 @@ addEventListener('hashchange', () => {
   if (!next) {
     if (mapLink()) return openPlan(mapLink())
     const station = subwayLink()
-    if (station) return showSubway(station.id, station.platform)
+    if (station) return showSubway(station.id, station.platform, station.ride)
     visit(linkedPlace() || places[0])
     if (selected.walk) toggleWalk()
     return
@@ -1047,6 +1048,8 @@ setInterval(() => {
   if (failed) invalidate()
 }, 5000)
 function subwayLink() {
+  const trip = rideLink(location.hash)
+  if (trip) return trip
   const cutaway = /^#subway=([A-Z0-9]+|union-square)$/.exec(location.hash)
   if (cutaway) return { id: cutaway[1], platform: false }
   const platform = /^#platform=([A-Z0-9]+)$/.exec(location.hash)
@@ -1102,7 +1105,7 @@ function closeSubway() {
   rail?.close()
   releaseControls()
 }
-async function showSubway(id, platform = false) {
+async function showSubway(id, platform = false, ride) {
   const point = walking ? { ...p } : aimPoint(),
     request = ++railRequest
   closeMenus()
@@ -1115,7 +1118,7 @@ async function showSubway(id, platform = false) {
     const layer = await loadSubway()
     if (request === railRequest) {
       layer.open(point, id)
-      if (platform) layer.enter()
+      if (platform || ride) layer.enter(ride)
     }
   } catch (error) {
     console.warn(error)
@@ -1132,7 +1135,7 @@ const releaseFlight = phoneControls({
 })
 const initialStation = subwayLink()
 if (mapLink()) openPlan(mapLink())
-else if (initialStation) showSubway(initialStation.id, initialStation.platform)
+else if (initialStation) showSubway(initialStation.id, initialStation.platform, initialStation.ride)
 else if (initial && !initial.error) select(initial)
 else if (!initial && selected.tour) tour.start(selected.tour)
 else if (!initial && selected.walk) toggleWalk()

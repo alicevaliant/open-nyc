@@ -386,7 +386,8 @@
 body:not(.on-platform) #platform-more {
   display: none;
 }
-.on-platform #rail-panel:has(#platform-more[aria-expanded='false'])
+.on-platform
+  #rail-panel:has(#platform-more[aria-expanded='false'])
   :is(#rail-service, #rail-finder, #junction, #train-status, #find-train, small) {
   display: none;
 }
@@ -404,4 +405,84 @@ body:not(.on-platform) #platform-more {
 .on-platform #rail-actions button {
   min-height: 42px;
   padding-inline: 7px;
+}
+body.riding :is(header, #dock, #phone-tools, #controls, #instruments, #explore),
+body:not(.on-platform) #ride-options,
+body:not(.riding) #ride-controls,
+.riding :is(#rail-detail, #rail-status) {
+  display: none;
+}
+#ride-options,
+#ride-controls > div {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+#ride-next,
+#ride-time {
+  flex: 1;
+  min-width: 0;
+  width: 0;
+}
+#ride-options :is(button, select),
+#ride-controls :is(button, select) {
+  color: white;
+  background: #193449;
+  min-height: 42px;
+  border: 0;
+  border-radius: 9px;
+  padding: 6px;
+  font:
+    600 13px Inter,
+    sans-serif;
+}
+#ride-options select,
+#ride-controls select {
+  color: #193449;
+  background: #dee9ee;
+}
+#ride-options button,
+#ride-controls #ride-play {
+  background: #087966;
+  padding-inline: 12px;
+}
+body.riding #rail-panel {
+  top: auto;
+  bottom: calc(33px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(390px, calc(100vw - 20px));
+  padding: 11px;
+  max-height: 50dvh;
+}
+#ride-title {
+  display: block;
+  font-size: 14px;
+  line-height: 1.25;
+  padding-right: 34px;
+}
+#ride-clock {
+  font-size: 12px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+#ride-time {
+  height: 36px;
+  accent-color: #087966;
+  margin: 0;
+}
+#ride-controls button {
+  flex: 1;
+}
+@media (max-height: 500px) {
+  body.riding #rail-panel {
+    bottom: 4px;
+    left: 8px;
+    transform: none;
+    width: 314px;
+    padding: 7px;
+  }
+  #ride-time {
+    height: 26px;
+  }
 }
