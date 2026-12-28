@@ -244,7 +244,9 @@ addEventListener('hashchange', () => {
     location.reload()
     return
   }
+  if (plan.open) plan.close()
   if (!next) {
+    if (mapLink()) return openPlan(mapLink())
     if (subwayLink()) return showSubway(subwayLink())
     visit(linkedPlace() || places[0])
     if (selected.walk) toggleWalk()
@@ -663,10 +665,46 @@ canvas.addEventListener(
   },
   { passive: false },
 )
-const showAtlas = atlas(view, select, ({ x, z }) => {
+function flyAbove({ x, z }) {
+  closeSubway()
   clearSelection()
   jump(constrain({ x, z: z + 145, y: 230, yaw: 0, pitch: Math.atan2(230 - view.ground(x, z), 145) }))
-})
+}
+const plan = $('#plan')
+let mapSession = 0
+let disposeMap
+function cleanMap() {
+  mapSession++
+  disposeMap?.()
+  disposeMap = undefined
+}
+plan.onclose = () => {
+  if (!plan.open) cleanMap()
+}
+const mapLink = () => /^#map=(streets|1898|1924|1951|1996|2024)$/.exec(location.hash)?.[1]
+$('#open-plan').onclick = () => openPlan()
+$('#plan-close').onclick = () => plan.close()
+async function openPlan(year) {
+  if (plan.open) return
+  cleanMap()
+  const session = mapSession
+  const start = walking ? { ...p } : aimPoint()
+  tour.pause()
+  releaseControls()
+  cancelGlide()
+  cruise(false)
+  closeMenus()
+  plan.showModal()
+  $('#plan-status').textContent = 'Opening map…'
+  try {
+    const { openMap } = await import('./plan.js')
+    if (plan.open && session === mapSession) disposeMap = openMap(plan, start, localOnly, year, flyAbove)
+  } catch (error) {
+    console.warn(error)
+    $('#plan-status').textContent = 'Map unavailable. Close and reopen to retry.'
+  }
+}
+const showAtlas = atlas(view, select, flyAbove)
 $('#open-atlas').onclick = () => {
   tour.pause()
   releaseControls()
@@ -789,6 +827,7 @@ addEventListener('keydown', (e) => {
     guide.open ||
     $('#boroughs').open ||
     $('#atlas').open ||
+    plan.open ||
     e.metaKey ||
     e.ctrlKey ||
     e.altKey
@@ -864,6 +903,7 @@ addEventListener('keydown', (e) => {
   else if (k === 'r') $('#reset').click()
   else if (k === '+' || k === '=') rise(50)
   else if (k === '-') rise(-50)
+  else if (k === 'm' && !e.repeat) openPlan()
   else if (k === '?') $('#help').click()
   else return
   e.preventDefault()
@@ -1097,7 +1137,8 @@ async function showSubway(id, platform = false) {
   }
 }
 $('#subway').onclick = () => ($('#rail-panel').hidden ? showSubway() : closeSubway())
-if (subwayLink()) showSubway(subwayLink())
+if (mapLink()) openPlan(mapLink())
+else if (subwayLink()) showSubway(subwayLink())
 else if (initial && !initial.error) select(initial)
 else if (!initial && selected.tour) tour.start(selected.tour)
 else if (!initial && selected.walk) toggleWalk()

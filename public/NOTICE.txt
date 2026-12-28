@@ -720,3 +720,43 @@ https://www.sciencebase.gov/catalog/item/5a8a32d3e4b00f54eb3d5e89
 https://www.sciencebase.gov/catalog/item/5a8a338ae4b00f54eb3d7440
 https://www.sciencebase.gov/catalog/item/5a8a2620e4b00f54eb3c191e
 https://www.sciencebase.gov/catalog/item/5a8a263de4b00f54eb3c1cb5
+
+Aerial imagery streamed on the top-down map from NYC ArcGIS services.
+Coverage varies; approximate alignment, gaps and seams are possible.
+1924 NYC OTI via Department of City Planning
+https://nyc.maps.arcgis.com/home/item.html?id=afbb5db6b3fd494384357923e6c72622
+1951 NYS Department of State via NYC Municipal Archives
+https://nyc.maps.arcgis.com/home/item.html?id=bca6c3f866f844b490925cc9c26d2e40
+1996 City of New York
+https://nyc.maps.arcgis.com/home/item.html?id=bf7f000f52ad405bb49a55b578d7a2ee
+2024 NYC OTI
+https://nyc.maps.arcgis.com/home/item.html?id=423f15185bd04f8dad8d99fba736772f
+https://www.nyc.gov/home/terms-of-use.page
+
+Leaflet 1.9.4 · https://leafletjs.com/
+BSD 2-Clause License
+
+Copyright (c) 2010-2023, Volodymyr Agafonkin
+Copyright (c) 2010-2011, CloudMade
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.

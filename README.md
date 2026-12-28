@@ -147,6 +147,12 @@ Fly low over [Ridgewood’s backyards](https://alicevaliant.github.io/open-nyc/#
 
 At street level, look up in [María Hernández Park](https://alicevaliant.github.io/open-nyc/#walk=maria). Nearby trees have branching trunks, solid crowns and clusters of leaves. Distant trees use simpler silhouettes. The same models serve street inventories, park canopy estimates and 1,908 hand-placed trees across 19 sites. Some distinctive specimens keep their own shapes.
 
+## See the city from above
+
+Press **M** or choose **Map** to pan and zoom independently of the 3D view. Search for a ZIP area, community district (try **Brooklyn 2**), park or station. Stack today’s districts, neighborhoods, park properties and subway stops. The orange dot marks the center: tap to move it, choose **Fly here** to visit in 3D, or **Back** to return without moving.
+
+[Open the 1898 map](https://alicevaliant.github.io/open-nyc/#map=1898) and slide toward **Streets** to compare the waterfront. Four USGS sheets cover most of NYC. The 1924, 1951, 1996 and 2024 aerials stream from NYC and need a connection. Coverage and alignment vary. All outlines and station dots are present-day overlays, even on old maps. ZIP areas are Census approximations, not a postal lookup. Don’t use the simplified lines to decide an address’s district.
+
 ## Explore a block
 
 [Fly to Central Park](https://alicevaliant.github.io/open-nyc/#place=central-park). Choose **Bow Bridge** to get down to the lake, or search **Bethesda Fountain**, **Great Lawn** or **Sheep Meadow**. Open **Block atlas** (B) and uncheck **Show park canopy in 3D** to trace the paths beneath the trees. Green dots in the atlas are estimated canopy peaks. Pick one to see its height.

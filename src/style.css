@@ -1305,3 +1305,18 @@ dd {
     right: 74px;
   }
 }
+
+@media (max-width: 540px) {
+  #explore {
+    gap: 4px;
+  }
+  #explore button {
+    padding: 9px 8px;
+    gap: 5px;
+  }
+}
+@media (max-width: 390px) {
+  #explore button i {
+    display: none;
+  }
+}

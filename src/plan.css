@@ -1,0 +1,357 @@
+#plan {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: none;
+  padding: 0;
+  background: #fffcf7;
+  color: var(--ink);
+  margin: 0;
+  overflow: hidden;
+}
+#plan[open] {
+  display: flex;
+  flex-direction: column;
+}
+#plan-head,
+#plan-readout,
+#plan-actions,
+#plan-search,
+#plan-blend label,
+#plan-checks label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+#plan-head {
+  padding: 10px 16px;
+  justify-content: space-between;
+  border-bottom: 1px solid #d7dedf;
+}
+#plan-head strong {
+  font-size: 17px;
+  letter-spacing: -0.55px;
+}
+#plan-head button,
+#plan-actions button {
+  font-size: 13px;
+  padding: 9px 12px;
+  background: white;
+  border: 1px solid #d9dee2;
+  border-radius: 10px;
+}
+#plan-head button[aria-expanded='true'],
+#plan-years button[aria-pressed='true'] {
+  background: #19364b;
+  color: #fff;
+  border-color: #19364b;
+}
+#plan-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+#plan-options {
+  flex: none;
+  width: 286px;
+  overflow: auto;
+  padding: 18px 19px 24px;
+  border-right: 1px solid #dddcd6;
+  overscroll-behavior: contain;
+}
+#plan-options a {
+  font-size: 12px;
+  color: #386375;
+}
+#plan-options h3 {
+  font-size: 15px;
+  letter-spacing: -0.3px;
+  margin: 20px 0 10px;
+}
+#plan-options p {
+  font-size: 12px;
+  line-height: 1.45;
+  color: #586576;
+  margin: 10px 0;
+}
+#plan-search {
+  background: white;
+  border: 1px solid #cbd3d8;
+  padding: 9px 11px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+#plan-search input {
+  min-width: 0;
+  flex: 1;
+}
+#plan-search:focus-within {
+  outline: 2px solid #17718f;
+}
+#plan-search input:focus {
+  outline: 0;
+}
+#plan-results {
+  font-size: 13px;
+  line-height: 1.5;
+  max-height: 165px;
+  overflow: auto;
+}
+#plan-results button {
+  display: block;
+  text-align: left;
+  white-space: normal;
+  padding: 7px 4px;
+  width: 100%;
+  border-bottom: 1px solid #dee4e6;
+}
+#plan-years {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+#plan-years button {
+  background: white;
+  font-size: 13px;
+  padding: 10px 6px;
+  border-radius: 9px;
+  border: 1px solid #d4dbde;
+}
+#plan-blend label {
+  margin-top: 13px;
+  font-size: 12px;
+  font-weight: 580;
+  font-variant-numeric: tabular-nums;
+}
+#plan-blend input {
+  min-width: 55px;
+  width: 100%;
+  accent-color: #da4719;
+  cursor: ew-resize;
+  flex: 1;
+}
+#plan-checks label {
+  cursor: pointer;
+  font-size: 13px;
+  min-height: 35px;
+  border-bottom: 1px solid #e6e4df;
+}
+#plan-checks span {
+  margin-left: auto;
+  width: 18px;
+  border-top: 3px solid;
+}
+#plan-checks label:nth-child(2) span {
+  border-top-style: dashed;
+}
+#plan-checks label:nth-child(3) span {
+  border-top-style: dotted;
+}
+#plan-checks input {
+  margin: 0;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+#plan-view {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  isolation: isolate;
+}
+#plan-map {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: #e7e5dc;
+  font-family: Inter, Arial, sans-serif;
+}
+#plan-map .leaflet-control-attribution {
+  font-size: 10px;
+  text-align: right;
+}
+#plan-map .leaflet-control-zoom {
+  box-shadow: 0 2px 10px #17354630;
+  border: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: white;
+}
+#plan-map .leaflet-control-zoom a {
+  width: 38px;
+  height: 38px;
+  line-height: 38px;
+  color: var(--ink);
+}
+#plan-map .plan-label span {
+  display: block;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font:
+    650 12px/1.15 Inter,
+    Arial,
+    sans-serif;
+  background: #fffffff0;
+  border-radius: 5px;
+  padding: 3px 5px;
+  width: max-content;
+  max-width: 190px;
+  box-shadow: 0 1px 4px #2f42502e;
+  pointer-events: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#plan-marker {
+  pointer-events: none;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #ee5027;
+  border: 3px solid white;
+  box-shadow:
+    0 0 0 1px #4e3d35,
+    0 1px 8px #372b2c66;
+}
+#plan-actions {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  gap: 6px;
+}
+#plan-actions button,
+#plan-readout {
+  box-shadow: 0 2px 10px #17354624;
+}
+#plan-status {
+  position: absolute;
+  top: 62px;
+  left: 10px;
+  max-width: calc(100% - 76px);
+  pointer-events: none;
+  background: #182b38;
+  color: white;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 12px;
+}
+#plan-status:empty {
+  display: none;
+}
+#plan-readout {
+  justify-content: space-between;
+  position: absolute;
+  bottom: 27px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fffefaef;
+  backdrop-filter: blur(10px);
+  border: 1px solid white;
+  border-radius: 14px;
+  padding: 9px 10px 9px 14px;
+  max-width: calc(100% - 22px);
+  width: 410px;
+}
+#plan-readout div {
+  min-width: 0;
+}
+#plan-readout strong {
+  display: block;
+  letter-spacing: -0.35px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#plan-at {
+  display: block;
+  font-size: 12px;
+  margin-top: 3px;
+  color: #526477;
+  line-height: 1.35;
+}
+#plan-fly {
+  color: white;
+  background: #19364b;
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-size: 13px;
+}
+@media (max-width: 680px) {
+  #plan-head {
+    padding: 7px 10px;
+  }
+  #plan-head strong {
+    font-size: 15px;
+  }
+  #plan-head button {
+    padding: 8px;
+    gap: 4px;
+  }
+  #plan-body {
+    flex-direction: column-reverse;
+  }
+  #plan-options {
+    width: auto;
+    max-height: 43%;
+    padding: 12px 15px 25px;
+    border-top: 1px solid #d9dee2;
+  }
+  #plan-options h3 {
+    margin: 12px 0 8px;
+  }
+  #plan-checks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 14px;
+  }
+  #plan-checks span {
+    display: none;
+  }
+  #plan-years {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 4px;
+  }
+  #plan-years button {
+    padding: 9px 3px;
+    font-size: 12px;
+  }
+  #plan-search input {
+    font-size: 16px;
+  }
+  #plan-readout {
+    bottom: 24px;
+  }
+  #plan-map .leaflet-control-attribution {
+    font-size: 9px;
+  }
+}
+@media (max-height: 500px) {
+  #plan-body {
+    flex-direction: row;
+  }
+  #plan-options {
+    width: 245px;
+    max-height: none;
+  }
+  #plan-checks {
+    display: block;
+  }
+  #plan-years {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+#plan-results small {
+  display: block;
+  font-weight: 450;
+  color: #616d79;
+}
+#plan-years:has(:nth-child(2):last-child) {
+  grid-template-columns: repeat(2, 1fr);
+}

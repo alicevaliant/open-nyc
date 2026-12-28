@@ -113,10 +113,70 @@
       <button class="panel" id="subway" title="Subway cutaway (T)" aria-pressed="false">
         <i data-icon="train"></i>Subway
       </button>
+      <button
+        class="panel"
+        id="open-plan"
+        aria-haspopup="dialog"
+        aria-controls="plan"
+        title="Top-down map & layers (M)"
+      >
+        <i data-icon="layers"></i>Map
+      </button>
       <button class="panel" id="open-atlas" title="Inspect a 256 m block (B)">
         <i data-icon="atlas"></i>Block atlas
       </button>
     </div>
+    <dialog id="plan" aria-label="Top-down map and layers">
+      <div id="plan-head">
+        <button id="plan-close" autofocus><i data-icon="close"></i>Back</button
+        ><strong>Top-down map</strong>
+        <button id="plan-toggle" aria-controls="plan-options" aria-expanded="true">
+          <i data-icon="layers"></i>Layers
+        </button>
+      </div>
+      <div id="plan-body">
+        <div id="plan-options">
+          <form id="plan-search" role="search">
+            <input
+              type="search"
+              aria-label="Find a ZIP area, district, neighborhood, park or subway station"
+              placeholder="ZIP, district, park or station"
+              autocomplete="off"
+            />
+            <button aria-label="Find on map"><i data-icon="search"></i></button>
+          </form>
+          <div id="plan-results"></div>
+          <h3>Map year</h3>
+          <div id="plan-years"></div>
+          <div id="plan-blend" hidden>
+            <label
+              >Streets <input type="range" value="100" aria-label="Historical map opacity" />
+              <span></span
+            ></label>
+          </div>
+          <p id="plan-caption"></p>
+          <h3>Present-day layers</h3>
+          <div id="plan-checks"></div>
+          <p>
+            ZIP areas are Census approximations, not postal routes. Districts can differ near simplified
+            edges. Check official maps for exact boundaries.
+          </p>
+          <a href="./NOTICE.txt" target="_blank" rel="noopener noreferrer">Sources &amp; dates ↗</a>
+        </div>
+        <div id="plan-view">
+          <div id="plan-map" aria-label="North-up NYC map"></div>
+          <div id="plan-marker" aria-hidden="true"></div>
+          <div id="plan-actions">
+            <button id="plan-reset">Start</button><button id="plan-all">All NYC</button>
+          </div>
+          <div id="plan-readout">
+            <div><strong id="plan-name"></strong><span id="plan-at"></span></div>
+            <button id="plan-fly">Fly here</button>
+          </div>
+          <div id="plan-status" role="status"></div>
+        </div>
+      </div>
+    </dialog>
     <div id="rail-tags"></div>
     <section id="rail-panel" class="panel" aria-label="Subway cutaway" hidden>
       <div id="rail-status" role="status">Loading subway…</div>
@@ -284,6 +344,8 @@
         <dd>X / slash</dd>
         <dt>Walk / back to flight</dt>
         <dd>G</dd>
+        <dt>Top-down map &amp; layers</dt>
+        <dd>M</dd>
         <dt>Subway cutaway</dt>
         <dd>T</dd>
         <dt>Glide to a nearby spot</dt>
@@ -306,6 +368,8 @@
         <dd>Hold Shift</dd>
         <dt>Fly or walk / pause</dt>
         <dd>Space</dd>
+        <dt>Top-down map &amp; layers</dt>
+        <dd>M</dd>
         <dt>Block atlas</dt>
         <dd>B</dd>
         <dt>Reset view</dt>
