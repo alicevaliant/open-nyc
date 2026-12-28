@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1009015-132124--209155",
+    "expected": "Classic Stage Company",
+    "source": "https://commons.wikimedia.org/wiki/File:Classic_Stage_Company_(51709398691).jpg",
+    "date": "2026-12-28",
+    "note": "ajay_suresh (2021): The blue projecting sign carries the company name in white. At 136, open doors are to the right of the window. Only the sign colors transfer to the flat panel. The round blue canopy is marked 134, not 136.",
+    "style": {
+      "base": "#174473",
+      "ink": "#f7f7f2",
+      "awning": "none",
+      "door": "right"
+    }
+  }
+]

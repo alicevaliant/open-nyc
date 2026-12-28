@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1008118--4031--160999",
+    "expected": "Film Forum",
+    "source": "https://commons.wikimedia.org/wiki/File:Film_Forum_(48072659326).jpg",
+    "date": "2026-12-28",
+    "note": "Ajay Suresh, Wikimedia Commons, 2019: At 209 West Houston, dark letters spell Film Forum across grey panels over two banks of doors. The model combines the panels into one sign. It does not reproduce the projecting metal marquee above the left doors.",
+    "style": {
+      "base": "#a5a29c",
+      "ink": "#211f21",
+      "awning": "none"
+    }
+  }
+]

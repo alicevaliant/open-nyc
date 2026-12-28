@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1003865-104248--19856",
+    "expected": "Scarr's Pizza",
+    "source": "https://commons.wikimedia.org/wiki/File:Scarr%27s_Pizza_(50209p).jpg",
+    "date": "2026-12-28",
+    "note": "Rhododendrites (2024): Glass entry doors sit left of the serving window. The transom shows blue and orange neon. The illustration uses the pale blue of the first word throughout and combines the doors into one opening.",
+    "style": {
+      "base": "#252b38",
+      "ink": "#bceaff",
+      "door": "left"
+    }
+  }
+]

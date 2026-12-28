@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1018026-170121--278004",
+    "expected": "The Globe",
+    "source": "https://commons.wikimedia.org/wiki/File:Globe_Bar_(52641306148).jpg",
+    "date": "2026-12-28",
+    "note": "Eden, Janine and Jim from New York City, 2023: The Globe appears in pale script on burgundy fabric above dark wood and glass. A separate projecting sign is not modeled. The small 160 marker is off to the left, not an address read from the pub sign.",
+    "style": {
+      "base": "#712a39",
+      "ink": "#f6e8dc",
+      "awning": "flat"
+    }
+  }
+]

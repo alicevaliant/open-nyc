@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1016264-128911--291712",
+    "expected": "COQODAQ",
+    "source": "https://commons.wikimedia.org/wiki/File:Coqodaq_NYC.jpg",
+    "date": "2026-12-28",
+    "note": "Transpoman (2024): Black-framed glazed doors stand left of a stone pier with brass-colored COQODAQ lettering. A dark solid cover projects above; a glazed bay extends right. The letters sit on stone, not a full-width panel. The extent of the cover and glazing is cropped.",
+    "style": {
+      "base": "#1b2028",
+      "ink": "#d8a76e",
+      "door": "left",
+      "awning": "flat"
+    }
+  }
+]

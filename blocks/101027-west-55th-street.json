@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1024867-172320--572540",
+    "expected": "Soup Kitchen",
+    "source": "https://commons.wikimedia.org/wiki/File:Soup_kitchen.jpg",
+    "date": "2026-12-28",
+    "note": "יאיר הנווט, 2024: The Soup Kitchen beside Nocello on West 55th has dark letters on a cream, round-ended canopy. The model uses the color of the front panel; it does not distinguish the darker roof or reproduce the graphics.",
+    "style": {
+      "base": "#f1e4c4",
+      "ink": "#453426",
+      "canopy": "round"
+    }
+  }
+]

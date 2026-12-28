@@ -11,5 +11,18 @@
       "door": "right",
       "canopy": "round"
     }
+  },
+  {
+    "id": "1008647-40177--159375",
+    "expected": "Peculier Pub",
+    "source": "https://commons.wikimedia.org/wiki/File:Peculier_Pub_(4682757495).jpg",
+    "date": "2026-12-28",
+    "note": "Tony Hisgett, Wikimedia Commons, 2010: At 145 Bleecker, tan letters sit on dark wood above a central entrance. The red awning serves the restaurant upstairs, not the pub. The model omits the descending entrance and its handrails. This is a historical view.",
+    "style": {
+      "base": "#281917",
+      "ink": "#d09b78",
+      "door": "center",
+      "awning": "none"
+    }
   }
 ]

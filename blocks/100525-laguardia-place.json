@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1008270-37575--152777",
+    "expected": "Lord's",
+    "source": "https://commons.wikimedia.org/wiki/File:Lord%27s_NYC.jpg",
+    "date": "2026-12-28",
+    "note": "Transpoman, Wikimedia Commons, 2024: The solid deep green awning at 506 carries white lettering. The European Wax Center sign appears to its right. The model gives the frame the awning colors; the real doors are wood, and the main entrance is hard to distinguish.",
+    "style": {
+      "base": "#00665f",
+      "ink": "#faf7ed",
+      "awning": "flat"
+    }
+  }
+]

@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1077744-61807--72932",
+    "expected": "Coffee For Sasquatch",
+    "source": "https://commons.wikimedia.org/wiki/File:Coffee_for_Sasquatch_(53428626904).jpg",
+    "date": "2026-12-28",
+    "note": "Eden, Janine and Jim from New York City (2023): The Broome Street cafe has a right-hand glass door and no awning. The upper Coffee For line is gold on green. The illustration uses this pair for the whole name rather than copying the separate illuminated squares below.",
+    "style": {
+      "base": "#104538",
+      "ink": "#efb84c",
+      "awning": "none",
+      "door": "right"
+    }
+  }
+]

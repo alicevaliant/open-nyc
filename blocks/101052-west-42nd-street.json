@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1083745-91815--498914",
+    "expected": "West Bank Cafe",
+    "source": "https://commons.wikimedia.org/wiki/File:West-bank-cafe.jpg",
+    "date": "2026-12-28",
+    "note": "Americasroof, 2008: The West Bank Cafe pavilion has red fabric over the long glazed front, with a door at its right end. Pale lettering comes from the cafe’s vertical sign, not the theatre name on the return. This is the 2008 arrangement.",
+    "style": {
+      "base": "#aa2034",
+      "ink": "#ffe6cd",
+      "awning": "flat",
+      "door": "right"
+    }
+  }
+]

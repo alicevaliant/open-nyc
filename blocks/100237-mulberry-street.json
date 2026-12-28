@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1066508-52818--50094",
+    "expected": "Umberto’s Clam House",
+    "source": "https://commons.wikimedia.org/wiki/File:Umbertos_Clam_House_and_Il_Fornaio_(12669747164).jpg",
+    "date": "2026-12-28",
+    "note": "Paul Sableman (2014): The blue and white striped awning reads 132 Mulberry Street, beside the green 132A awning. The building record covers multiple shops under 134. Only the blue sign and striped shade are represented, not a new entrance layout.",
+    "style": {
+      "base": "#007dbd",
+      "ink": "#f7f8ff",
+      "awning": "striped"
+    }
+  }
+]

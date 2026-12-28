@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1019509-153507--210079",
+    "expected": "Coyote Ugly Saloon",
+    "source": "https://commons.wikimedia.org/wiki/File:Coyote_Ugly_Saloon_(51688711741).jpg",
+    "date": "2026-12-28",
+    "note": "Eden, Janine and Jim from New York City, 2021: The 233 marker and IHOP to the right identify the bay. Orange-red letters stand out on a black fascia above a shallow black shade. The door is centered between narrow panes. Outdoor dining screens hide the threshold.",
+    "style": {
+      "base": "#19191b",
+      "ink": "#ff682d",
+      "door": "center",
+      "awning": "flat"
+    }
+  }
+]

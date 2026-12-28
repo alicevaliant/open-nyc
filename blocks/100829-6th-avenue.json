@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1088723-112414--352972",
+    "expected": "Luckin Coffee",
+    "source": "https://commons.wikimedia.org/wiki/File:Luckin_Coffee_on_Sixth_Avenue_Manhattan_September_2025.jpg",
+    "date": "2026-12-28",
+    "note": "4300streetcar (2025): At 800 Sixth Avenue, white letters stand out on a brown-charcoal band above central double doors flanked by glass. There is no fabric shade. A pickup obscures the threshold, and the number is from the caption.",
+    "style": {
+      "base": "#493f39",
+      "ink": "#f2f8ff",
+      "door": "center",
+      "awning": "none"
+    }
+  }
+]

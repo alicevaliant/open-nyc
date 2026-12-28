@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1008303-20740--167398",
+    "expected": "Dame",
+    "source": "https://commons.wikimedia.org/wiki/File:Dame_NYC.jpg",
+    "date": "2026-12-28",
+    "note": "Transpoman, Wikimedia Commons, 2024: Dame and 87 appear in white on navy fabric. The recessed door sits between wide wood-framed glazing and a narrower display. The model centers the door and uses a plain navy awning without scallops or a projecting sign.",
+    "style": {
+      "base": "#182d59",
+      "ink": "#f9f6ec",
+      "awning": "flat",
+      "door": "center"
+    }
+  }
+]

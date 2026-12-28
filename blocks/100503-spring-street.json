@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1007794-7962--124625",
+    "expected": "Dominique Ansel Bakery",
+    "source": "https://commons.wikimedia.org/wiki/File:Dominique_Ansel_Bakery.jpg",
+    "date": "2026-12-28",
+    "note": "LittleT889, Wikimedia Commons, 2021: Dark lettering runs along a plain yellow shade. The open glass door is at the right of the bakery glazing, just before the wine shop at 187 Spring. Pedestrians obscure part of the sill. The model uses the shade colors on the frame too.",
+    "style": {
+      "base": "#e8b943",
+      "ink": "#392d22",
+      "awning": "flat",
+      "door": "right"
+    }
+  }
+]

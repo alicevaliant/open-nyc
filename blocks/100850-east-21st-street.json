@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1080768-130500--284216",
+    "expected": "Cosme",
+    "source": "https://commons.wikimedia.org/wiki/File:Cosme_NYC.jpg",
+    "date": "2026-12-28",
+    "note": "Transpoman (2026): Small pale Cosme lettering crosses the glass of a black entrance enclosure. A dark solid shade projects above it. Glare affects color. The enclosure obscures the permanent doorway and may be seasonal.",
+    "style": {
+      "base": "#252827",
+      "ink": "#f2f1eb",
+      "awning": "flat"
+    }
+  }
+]

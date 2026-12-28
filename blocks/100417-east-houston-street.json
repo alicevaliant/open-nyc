@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1005548-133375--96027",
+    "expected": "Ankara #3",
+    "source": "https://commons.wikimedia.org/wiki/File:Ankara_-3.jpg",
+    "date": "2026-12-28",
+    "note": "Eden, Janine and Jim (2025): Ankara #3 appears in red against a dark fascia on East Houston. The post marked 183 stands beside the door at left. The palette reflects the nighttime view, not a measurement of the unlit sign.",
+    "style": {
+      "base": "#211f23",
+      "ink": "#ff665f",
+      "awning": "none",
+      "door": "left"
+    }
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1016122-113307--259506",
+    "expected": "Pret A Manger",
+    "source": "https://commons.wikimedia.org/wiki/File:Union_Square_td_11_-_Pret_A_Manger.jpg",
+    "date": "2026-12-28",
+    "note": "Tdorante10 (2017): White Pret lettering appears against a very dark field with red detail at the chamfer. The name repeats on East 17th Street below the transoms, without a fabric shade. The street signs read Broadway and E 17 St. The corner and street bays are separate. The distant view does not settle the exact doorway or current occupancy.",
+    "style": {
+      "base": "#361d1e",
+      "ink": "#fffaf2",
+      "awning": "none"
+    }
+  }
+]

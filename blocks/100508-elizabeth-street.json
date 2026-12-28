@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1007896-85562--110837",
+    "expected": "The Musket Room",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Musket_Room_NYC.jpg",
+    "date": "2026-12-28",
+    "note": "Transpoman, Wikimedia Commons, 2023: The Musket Room at 265 Elizabeth has pale letters on a weathered wooden hanging sign. No fabric shade projects above the white double doors. The model applies the sign colors to the whole frame and omits the steps and hanging bracket.",
+    "style": {
+      "base": "#735e4c",
+      "ink": "#f1ebdd",
+      "awning": "none"
+    }
+  }
+]

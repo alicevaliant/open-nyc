@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1008898-35636--200945",
+    "expected": "Blue Hill",
+    "source": "https://commons.wikimedia.org/wiki/File:Blue_Hill_(restaurant).jpg",
+    "date": "2026-12-28",
+    "note": "LittleT889 (2021): The grade card and small dark Blue Hill letters are at the lower level of No. 75. The entrance is left of the window. Brownstone supplies the sign background; the steps, tiny type and cover over the stoop are not reproduced.",
+    "style": {
+      "base": "#bb9079",
+      "ink": "#272021",
+      "awning": "none",
+      "door": "left"
+    }
+  }
+]

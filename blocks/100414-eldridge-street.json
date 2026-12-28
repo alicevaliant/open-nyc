@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1005452-104847--55231",
+    "expected": "Attaboy",
+    "source": "https://commons.wikimedia.org/wiki/File:Attaboy_NYC.jpg",
+    "date": "2026-12-28",
+    "note": "Transpoman (2024): AB and 134 mark the door on the right. Pale yellow trim surrounds it, with no awning. The large name in the illustration is a map label. The screened window still carries tailoring text.",
+    "style": {
+      "base": "#ecd197",
+      "ink": "#312c25",
+      "door": "right",
+      "awning": "none"
+    }
+  }
+]

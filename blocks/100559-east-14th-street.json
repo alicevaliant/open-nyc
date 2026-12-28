@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1080125-137359--215550",
+    "expected": "Joe's Pizza",
+    "source": "https://commons.wikimedia.org/wiki/File:Joe%27s_Pizza_(49271571998).jpg",
+    "date": "2026-12-28",
+    "note": "Eden, Janine and Jim from New York City (2019): The solid dark red awning reads 150 and carries pale lettering above a door between two windows. This is the East 14th Street branch. The higher lightbox reverses the colors; the illustration follows the awning.",
+    "style": {
+      "base": "#79212a",
+      "ink": "#fff8eb",
+      "awning": "flat",
+      "door": "center"
+    }
+  }
+]

@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1009961--5284--197874",
+    "expected": "Sushi Nakazawa",
+    "source": "https://commons.wikimedia.org/wiki/File:Sushi_nakazawa_jeh.jpg",
+    "date": "2026-12-28",
+    "note": "Jim.henderson (2018): Pale lettering names the restaurant on the dark left door beside frosted glass. A solid dark fabric edge spans the front. Glare obscures the depth of the cover; no individual door number is legible.",
+    "style": {
+      "base": "#222126",
+      "ink": "#f8f2e5",
+      "awning": "flat",
+      "door": "left"
+    }
+  }
+]

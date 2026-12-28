@@ -1,0 +1,13 @@
+[
+  {
+    "id": "1002687-31907--56981",
+    "expected": "Le Coucou",
+    "source": "https://commons.wikimedia.org/wiki/File:Le_Coucou_NYC.jpg",
+    "date": "2026-12-28",
+    "note": "Transpoman (2024): At the Lafayette entrance, red wire lettering and a bird stand out against pale brick next to the doors. The colors are approximate. The illustration uses the usual sign above the door, not the wire design.",
+    "style": {
+      "base": "#e8deca",
+      "ink": "#962f31"
+    }
+  }
+]

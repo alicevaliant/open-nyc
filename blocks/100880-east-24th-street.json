@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1018069-161292--295413",
+    "expected": "Asylum NYC",
+    "source": "https://commons.wikimedia.org/wiki/File:Asylum_NYC.jpg",
+    "date": "2026-12-28",
+    "note": "Transpoman, 2025: A black cover with white Asylum NYC lettering projects above doors to the left of the broad window bank. The caption gives 123 East 24th Street on the frontage recorded as 121. The long rectangular cover and posts are not reproduced.",
+    "style": {
+      "base": "#17191b",
+      "ink": "#f8f8f6",
+      "door": "left"
+    }
+  }
+]

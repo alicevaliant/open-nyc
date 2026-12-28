@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1025014-127097--513464",
+    "expected": "Frankie and Johnie's Steakhouse",
+    "source": "https://commons.wikimedia.org/wiki/File:Frankie_%26_Johnnie%27s_Steakhouse_NYC.jpg",
+    "date": "2026-12-28",
+    "note": "Transpoman, 2023: The canopy at 320 West 46th reads Frankie & Johnnie’s Steakhouse in white on burgundy. Its rounded profile covers the door, not the whole frontage. The model retains the catalog spelling and approximates the canopy width.",
+    "style": {
+      "base": "#97233d",
+      "ink": "#fff6ef",
+      "canopy": "round"
+    }
+  }
+]

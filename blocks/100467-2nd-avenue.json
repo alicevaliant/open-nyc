@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1006837-147223--184737",
+    "expected": "Kanoyama",
+    "source": "https://commons.wikimedia.org/wiki/File:Kanoyama_NYC.jpg",
+    "date": "2026-12-28",
+    "note": "Transpoman (2023): The Kanoyama awning gives 175 Second Avenue and shows white lettering on a near-black ground on both faces. The street enclosure hides the entrance and the exact fabric extension is uncertain.",
+    "style": {
+      "base": "#111b24",
+      "ink": "#f8f6ee",
+      "awning": "flat"
+    }
+  }
+]

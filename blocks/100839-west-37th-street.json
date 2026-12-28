@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1015957-152516--418682",
+    "expected": "Cafe China",
+    "source": "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_China_NYC_2023.jpg",
+    "date": "2026-12-28",
+    "note": "Transpoman (2023): A small round Cafe China light with dark lettering sits on honey-colored wood. The paired doors to its right are marked 59. A broad fascia is an approximation of the small light and surrounding wood. The left window is cropped.",
+    "style": {
+      "base": "#d6ad78",
+      "ink": "#34211c",
+      "door": "right"
+    }
+  }
+]

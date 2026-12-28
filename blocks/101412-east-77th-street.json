@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1043195-373337--664802",
+    "expected": "Pick-A-Bagel",
+    "source": "https://commons.wikimedia.org/wiki/File:Pick-a-Bagel_(51431005759).jpg",
+    "date": "2026-12-28",
+    "note": "Eden, Janine and Jim from New York City (2021): Pick-A-Bagel beside the subway stairs has a solid black awning, light outlined letters and a door at the right on East 77th Street. The green rail belongs to the subway, not the shop.",
+    "style": {
+      "base": "#1c1c1e",
+      "ink": "#efece4",
+      "awning": "flat",
+      "door": "right"
+    }
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1009019-134545--206427",
+    "expected": "Yellow Rose",
+    "source": "https://commons.wikimedia.org/wiki/File:Yellow_Rose_(51406297662).jpg",
+    "date": "2026-12-28",
+    "note": "Eden, Janine and Jim from New York City (2021): The green sign with pale letters is on the brick wall above a striped awning. The model borrows the sign colors for the light and dark stripes. The pink lettering is on a separate dining shed that hides the entry.",
+    "style": {
+      "base": "#196751",
+      "ink": "#fff5df",
+      "awning": "striped"
+    }
+  }
+]

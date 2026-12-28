@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1010152-5386--199187",
+    "expected": "Blind Tiger",
+    "source": "https://commons.wikimedia.org/wiki/File:Blind_Tiger_(53916656824).jpg",
+    "date": "2026-12-28",
+    "note": "Eden, Janine and Jim from New York City (2024): Pale letters and 281 identify the black awning on Bleecker. The glazed doors are at the right end, beside a menu board. The shade is limited to the existing frontage and does not wrap the corner.",
+    "style": {
+      "base": "#202125",
+      "ink": "#f4f2ea",
+      "awning": "flat",
+      "door": "right"
+    }
+  }
+]

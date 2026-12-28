@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1003860-104101--10612",
+    "expected": "Dimes",
+    "source": "https://commons.wikimedia.org/wiki/File:Dimes_NYC.jpg",
+    "date": "2026-12-28",
+    "note": "Transpoman (2024): The Canal Street entrance is on the right, with small white letters on the glass, charcoal brick and a dark scalloped shade. The illustrated sign borrows that contrast. The shade has a straight edge here.",
+    "style": {
+      "base": "#302f2e",
+      "ink": "#f1ede3",
+      "door": "right",
+      "awning": "flat"
+    }
+  }
+]

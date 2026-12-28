@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1003073-52734--59890",
+    "expected": "John Jovino",
+    "source": "https://commons.wikimedia.org/wiki/File:John_Jovino_gun_shop_183_Grand_St_sunny_morn_jeh.JPG",
+    "date": "2026-12-28",
+    "note": "Jim.henderson (2015): The 183 Grand Street fascia has red lettering on white above a closed shutter, next to Baz. This is a historical view. It does not show the shop door or establish present occupancy.",
+    "style": {
+      "base": "#f1eee7",
+      "ink": "#bd2932",
+      "awning": "none"
+    }
+  }
+]

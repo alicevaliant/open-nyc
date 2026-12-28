@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1010157-4053--202971",
+    "expected": "Bleecker Street Pizza",
+    "source": "https://commons.wikimedia.org/wiki/File:Bleecker_Street_Pizza_jeh.jpg",
+    "date": "2026-12-28",
+    "note": "Jim.henderson (2018): Both green valances read 69 7th Ave. South. White lettering also spans the dark green board above. A single solid shade stands for the fitted section, not the full pair of awnings or the red shade around the corner.",
+    "style": {
+      "base": "#153e33",
+      "ink": "#f6f7ed",
+      "awning": "flat"
+    }
+  }
+]

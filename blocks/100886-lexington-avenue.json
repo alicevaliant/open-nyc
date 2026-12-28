@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1018335-190768--339575",
+    "expected": "Vezzo",
+    "source": "https://commons.wikimedia.org/wiki/File:Vezzo_Pizza,_178_Lexington_Avenue,_Manhattan.jpg",
+    "date": "2026-12-28",
+    "note": "Jeffrey Zeldman, 2015: The view at 178 Lexington shows red awnings on both sides of the corner recorded as 130 East 31st. Pale Vezzo lettering is clearest on the longer side. The projecting oval and café screens are separate.",
+    "style": {
+      "base": "#a52737",
+      "ink": "#ffedcd",
+      "awning": "flat"
+    }
+  }
+]

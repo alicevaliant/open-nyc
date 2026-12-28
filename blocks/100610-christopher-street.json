@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1076915-28360--223244",
+    "expected": "Greenwich Letterpress",
+    "source": "https://commons.wikimedia.org/wiki/File:Greenwich_Letterpress_(28980544184).jpg",
+    "date": "2026-12-28",
+    "note": "Paul Sableman (2016): White lettering on glass and muted teal trim identify the brick-separated windows. No projecting awning crosses them. The model borrows the trim for the sign background; the oblique view does not establish the shop door.",
+    "style": {
+      "base": "#325953",
+      "ink": "#f8f8ef",
+      "awning": "none"
+    }
+  }
+]

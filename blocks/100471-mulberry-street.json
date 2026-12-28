@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1006963-58506--71702",
+    "expected": "Grotta Azzurra",
+    "source": "https://commons.wikimedia.org/wiki/File:Grotta_Azzurra_restaurant.jpg",
+    "date": "2026-12-28",
+    "note": "BruceSchaff (2024): The corner awning names Grotta Azzurra and gives 177 Mulberry despite the building’s Broome Street address. A single red slope with pale lettering stands for several awnings at different extensions.",
+    "style": {
+      "base": "#a53439",
+      "ink": "#f1d197",
+      "awning": "flat"
+    }
+  }
+]

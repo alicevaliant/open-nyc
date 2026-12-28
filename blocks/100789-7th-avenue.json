@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1014502-132170--451859",
+    "expected": "Frame Gourmet Eatery",
+    "source": "https://commons.wikimedia.org/wiki/File:2025-10-16_21.38.35.40_Frame_Gourmet_Eatery_552_Fashion_Ave,_New_York.jpg",
+    "date": "2026-12-28",
+    "note": "Choikwangmo25 (2025): The fascia reads Frame and 552 Fashion Ave in white on nearly black. The uncovered glass doorway sits near the middle between two windows. Its position is approximate; no window graphics are copied.",
+    "style": {
+      "base": "#242329",
+      "ink": "#faf9f4",
+      "door": "center",
+      "awning": "none"
+    }
+  }
+]

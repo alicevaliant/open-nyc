@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1003600-113060--4603",
+    "expected": "Tolo",
+    "source": "https://commons.wikimedia.org/wiki/File:Tolo_NYC.jpg",
+    "date": "2026-12-28",
+    "note": "Transpoman (2024): A plaque identifies Tolo on the brass-colored door at left. A burgundy awning spans the windows. The illustration uses a straight edge instead of scallops and takes the lettering color from the plaque.",
+    "style": {
+      "base": "#853345",
+      "ink": "#fbf4ea",
+      "door": "left",
+      "awning": "flat"
+    }
+  }
+]

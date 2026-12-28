@@ -1,0 +1,13 @@
+[
+  {
+    "id": "1024895-194610--575728",
+    "expected": "Brooklyn Diner",
+    "source": "https://commons.wikimedia.org/wiki/File:57th_St_7th_Av_td_(2018-08-16)_24_-_Brooklyn_Diner.jpg",
+    "date": "2026-12-28",
+    "note": "Tdorante10, 2018: The West 57th Street diner under the 888 tower has a black marquee over glass, not a sloping cloth awning. Gold approximates the Brooklyn outlines; the red DINER letters and edge lights are not separately modeled.",
+    "style": {
+      "base": "#181619",
+      "ink": "#f6cf52"
+    }
+  }
+]

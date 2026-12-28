@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1008889-39842--205273",
+    "expected": "Babbo",
+    "source": "https://commons.wikimedia.org/wiki/File:Babbo_NYC.jpg",
+    "date": "2026-12-28",
+    "note": "Transpoman (2024): At 110 Waverly Place a menu separates the numbered door from the left-hand restaurant entry. Dark and red letters sit on tan stucco. The dark awning is drawn up against its rail; the model omits that fold and uses one ink.",
+    "style": {
+      "base": "#e1bf94",
+      "ink": "#302f35",
+      "awning": "none",
+      "door": "left"
+    }
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1090554-133759--48129",
+    "expected": "Dhamaka",
+    "source": "https://commons.wikimedia.org/wiki/File:Dhamaka_NYC.jpg",
+    "date": "2026-12-28",
+    "note": "Transpoman (2024): The Dhamaka sign has red bulb letters against a dark band above an enclosure on Delancey Street. The stripes belong to the enclosure, not a fabric awning. The entrance itself is out of view.",
+    "style": {
+      "base": "#24272e",
+      "ink": "#ff6a5e",
+      "awning": "none"
+    }
+  }
+]

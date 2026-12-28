@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1079727-134486--108006",
+    "expected": "Bungalow",
+    "source": "https://commons.wikimedia.org/wiki/File:Bungalow_NYC.jpg",
+    "date": "2026-12-28",
+    "note": "Transpoman (2024): The Bungalow sign below 24 First Avenue is pale on green above central doors. The building record uses East 2nd Street. The flower garlands are not an awning; the illustration omits them.",
+    "style": {
+      "base": "#105332",
+      "ink": "#f8f1dc",
+      "awning": "none",
+      "door": "center"
+    }
+  }
+]

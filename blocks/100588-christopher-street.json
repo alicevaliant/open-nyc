@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1084948--14184--213380",
+    "expected": "Red Paper Clip",
+    "source": "https://commons.wikimedia.org/wiki/File:Red_Paper_Clip_NYC.jpg",
+    "date": "2026-12-28",
+    "note": "Transpoman (2024): Between Village Square Pizza and the separate door marked 120, a glazed entry sits to the right of the display. The brown frame has no awning. The illustration takes its colors from the woodwork and neon clip, not a painted name sign.",
+    "style": {
+      "base": "#423632",
+      "ink": "#ff9072",
+      "awning": "none",
+      "door": "right"
+    }
+  }
+]

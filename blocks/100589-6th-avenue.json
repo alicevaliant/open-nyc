@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1010081-17187--186721",
+    "expected": "Popeyes",
+    "source": "https://commons.wikimedia.org/wiki/File:6th_Av_Carmine_Minetta_td_(2022-11-02)_02_-_Popeyes_(305_6th_Avenue).jpg",
+    "date": "2026-12-28",
+    "note": "Tdorante10 (2022): The number 305 sits above the glass doors to the left of the display. Orange letters run across a dark fascia with no fabric awning. The illustration leaves out the tall peaked window surround.",
+    "style": {
+      "base": "#20232b",
+      "ink": "#f57632",
+      "awning": "none",
+      "door": "left"
+    }
+  }
+]

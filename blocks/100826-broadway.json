@@ -1,0 +1,13 @@
+[
+  {
+    "id": "1015602-123154--321238",
+    "expected": "Citibank",
+    "source": "https://commons.wikimedia.org/wiki/File:Broken_Citibank_Window_New_York_City.jpg",
+    "date": "2026-12-28",
+    "note": "edenpictures (2020): Citibank in pale lettering against deep blue behind glass. The transom reads 1107; a notice reports a temporary closure. Reflections affect the color. The view crops the entry and does not establish current occupancy.",
+    "style": {
+      "base": "#142449",
+      "ink": "#f1f3f5"
+    }
+  }
+]
