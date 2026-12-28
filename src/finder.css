@@ -450,18 +450,8 @@
   background: var(--ink);
   color: white;
 }
-body:not(.instruments) :is(#map, #explore, #hint, #labels, #help, #instruments),
-body:not(.instruments, .walking) #deck {
+body:not(.instruments) :is(#map, #explore, #hint, #labels, #help, #instruments, #deck) {
   display: none;
-}
-body:not(.instruments).walking #deck {
-  padding: 4px;
-  border-radius: 18px;
-}
-body:not(.instruments).walking #lens button,
-body:not(.instruments).walking #reset {
-  height: 36px;
-  width: 38px;
 }
 @media (max-width: 745px) {
   .instruments #tools {
