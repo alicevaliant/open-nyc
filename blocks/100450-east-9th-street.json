@@ -10,5 +10,18 @@
       "ink": "#f7d378",
       "awning": "flat"
     }
+  },
+  {
+    "id": "1006378-155194--160433",
+    "expected": "9th St. Vintage",
+    "source": "https://commons.wikimedia.org/wiki/File:9th_St._Vintage_shop_front,_East_Village,_New_York_City,_October_2025.jpg",
+    "date": "2026-12-28",
+    "note": "NevinThompson (2025): The number 346 runs down the left jamb. The display sits left of an open doorway under an air conditioner. Dark lettering on a weathered board is simplified to charcoal on warm gray; the rust and uneven lettering are omitted.",
+    "style": {
+      "base": "#bcb4a3",
+      "ink": "#242327",
+      "awning": "none",
+      "door": "right"
+    }
   }
 ]

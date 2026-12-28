@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1056505-294123--935911",
+    "expected": "Silver Moon Bakery",
+    "source": "https://www.westsiderag.com/2025/09/16/large-silver-moon-bakery-sign-goes-up-at-new-upper-west-side-home",
+    "date": "2026-12-28",
+    "note": "Tracy Zwick, West Side Rag, published 2025-09-16 (capture date unknown). At the new 2664 Broadway shop, not West 105th, two blue shades carry white lettering above the shared storefront. One solid shade and a roughly central entrance simplify the Silver Moon and Buttercup frontage.",
+    "style": {
+      "base": "#244e92",
+      "ink": "#f4f5f7",
+      "awning": "flat",
+      "door": "center"
+    }
+  }
+]

@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1006455-163603--167123",
+    "expected": "Hags",
+    "source": "https://commons.wikimedia.org/wiki/File:HAGS_NYC.jpg",
+    "date": "2026-12-28",
+    "note": "Transpoman (2024): At 163 First Avenue, HAGS appears on the glass of a yellow-green left door in a charcoal recess. The right window repeats that trim. The sign palette stands for these wall and trim colors, not a separate painted sign; the rounded openings are simplified.",
+    "style": {
+      "base": "#272e35",
+      "ink": "#e2e34b",
+      "awning": "none",
+      "door": "left"
+    }
+  }
+]

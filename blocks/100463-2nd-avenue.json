@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1006678-134494--161543",
+    "expected": "Taqueria Diana",
+    "source": "https://commons.wikimedia.org/wiki/File:Misoya_Taqueria_Diana_(51231547644).jpg",
+    "date": "2026-12-28",
+    "note": "Eden, Janine and Jim from New York City (2021): To the right of the 129 entrance, Taqueria Diana has a weathered name board above a red awning with white menu text. The opening is on the right. The model uses the awning palette, not the separate board or Misoya sign.",
+    "style": {
+      "base": "#a42d38",
+      "ink": "#fcf5ee",
+      "awning": "flat",
+      "door": "right"
+    }
+  }
+]

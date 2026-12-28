@@ -1,0 +1,13 @@
+[
+  {
+    "id": "1049839-423371--678403",
+    "expected": "Comic Strip Live",
+    "source": "https://commons.wikimedia.org/wiki/File:Comic_Strip_Live_1568_2d_Av_jeh.jpg",
+    "date": "2026-12-28",
+    "note": "Jim.henderson, 2020-08-30 (Wikimedia Commons): at 1568 Second Avenue a dark, pale-lettered canopy projects from the recessed entry between a poster and a framed window. A short round canopy over the center bay approximates the longer covered walk; the separate wall lettering is not reproduced.",
+    "style": {
+      "door": "center",
+      "canopy": "round"
+    }
+  }
+]

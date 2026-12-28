@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1077374-500821--1054641",
+    "expected": "Sylvia's Restaurant",
+    "source": "https://commons.wikimedia.org/wiki/File:Harlem_-_Sylvia%27s_Restaurant_%2848555310372%29.jpg",
+    "date": "2026-12-28",
+    "note": "Ajay Suresh, 2019-08-16 (Wikimedia Commons): on Lenox, to the right of 332, solid dark shades with small pale lettering run over the stone-faced restaurant bays. Only the shade and palette at 328 are approximated. Diners and planters obscure the lower storefront; the tall signs are separate.",
+    "style": {
+      "base": "#332f36",
+      "ink": "#f4eaf1",
+      "awning": "flat"
+    }
+  }
+]

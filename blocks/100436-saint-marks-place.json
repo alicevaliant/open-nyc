@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1005885-169823--145761",
+    "expected": "Crif Dogs",
+    "source": "https://commons.wikimedia.org/wiki/File:Crif_Dogs_entrance.jpg",
+    "date": "2026-12-28",
+    "note": "Tom Page (2022): Cream lettering crosses a near-black sloping awning above the low entrance. The tight night view does not establish the full stair or doorway layout; the kit keeps the entrance at grade.",
+    "style": {
+      "base": "#191714",
+      "ink": "#e4c78d",
+      "awning": "flat"
+    }
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1005977-188305--166899",
+    "expected": "Foxface Natural",
+    "source": "https://commons.wikimedia.org/wiki/File:Foxface_Natural_NYC.jpg",
+    "date": "2026-12-28",
+    "note": "Transpoman (2024): At 189 Avenue A the gray fascia bears the address in orange, not the restaurant name. The photo caption identifies Foxface Natural. The illustration darkens the orange for contrast and omits the generated awning. The green vestibule is not modeled.",
+    "style": {
+      "base": "#babbb6",
+      "ink": "#9b3d0d",
+      "awning": "none"
+    }
+  }
+]

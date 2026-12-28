@@ -1,0 +1,13 @@
+[
+  {
+    "id": "1035053-249638--543579",
+    "expected": "Chanel",
+    "source": "https://www.nyc.gov/assets/lpc/downloads/pdf/presentation-materials/20261110/730-Fifth-Avenue.pdf#page=6",
+    "date": "2026-12-28",
+    "note": "Crown Building master plan, NYC LPC, sheet 5 (PDF p. 6), dated 14 Oct 2026. The existing Fifth Avenue photo shows gold letters on black between Chopard and Mikimoto at 730 Fifth. Capture date unknown; the small sign represents only the lettering panel, not the full gold screen.",
+    "style": {
+      "base": "#101214",
+      "ink": "#bf965d"
+    }
+  }
+]

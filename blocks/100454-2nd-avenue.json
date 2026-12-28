@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1082514-153767--190176",
+    "expected": "12th Street Ale House",
+    "source": "https://commons.wikimedia.org/wiki/File:12th_Street_Ale_House_(54254125114).jpg",
+    "date": "2026-12-28",
+    "note": "Eden, Janine and Jim from New York City (2025): Both faces have pale letters on dark boards. The shorter entrance wall has a large window left and a door right, with no awning. The model uses the board colors, not the warm wall color or window neon.",
+    "style": {
+      "base": "#201f1d",
+      "ink": "#f3e8ce",
+      "awning": "none",
+      "door": "right"
+    }
+  }
+]

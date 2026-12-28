@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1006417-161039--165743",
+    "expected": "Apollo Bagels",
+    "source": "https://commons.wikimedia.org/wiki/File:Apollo_Bagels_(53716360259).jpg",
+    "date": "2026-12-28",
+    "note": "Eden, Janine and Jim from New York City (2024): The East Village view shows Apollo Bagels in white on a red sloping awning numbered 242. The slot faces East 10th beside 240, though the building record uses First Avenue. The fire escape notch and separate openings are not reproduced.",
+    "style": {
+      "base": "#aa223c",
+      "ink": "#fff6e9",
+      "awning": "flat"
+    }
+  }
+]

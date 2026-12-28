@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1006477-155666--186720",
+    "expected": "John's of 12th Street",
+    "source": "https://commons.wikimedia.org/wiki/File:John%27s_of_12th_Street_(51998554523).jpg",
+    "date": "2026-12-28",
+    "note": "Eden, Janine and Jim from New York City (2022): Bright red lettering identifies the restaurant above a projecting red-orange canopy with a rounded end numbered 302. The model adds the curved hood but simplifies the elevated neon to a fascia. Parked cars hide the threshold.",
+    "style": {
+      "base": "#bc3525",
+      "ink": "#ffefce",
+      "awning": "none",
+      "canopy": "round"
+    }
+  }
+]

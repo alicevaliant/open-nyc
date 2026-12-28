@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1077696-155167--154156",
+    "expected": "Electric Burrito",
+    "source": "https://commons.wikimedia.org/wiki/File:Electric_Burrito_(52338143565).jpg",
+    "date": "2026-12-28",
+    "note": "Eden, Janine and Jim from New York City (2022): The St Marks storefront has a glass entry below a pale box sign, without a fabric awning. Red script and green capitals share the sign; only the red is used here. The narrow bay does not establish a door position for the full wall.",
+    "style": {
+      "base": "#eeeade",
+      "ink": "#b32e24",
+      "awning": "none"
+    }
+  }
+]

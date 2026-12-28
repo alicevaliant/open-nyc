@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1005897-164558--162457",
+    "expected": "Sabor A Mexico",
+    "source": "https://commons.wikimedia.org/wiki/File:Sabor_a_Mexico_(52366419600).jpg",
+    "date": "2026-12-28",
+    "note": "Eden, Janine and Jim from New York City (2022): The yellow hood names Sabor A Mexico in red and gives 160 First Ave. A glass entry opens left of the dining window. A solid slope approximates the curved hood; the indoor wood barrier is not a sidewalk rail.",
+    "style": {
+      "base": "#f4d424",
+      "ink": "#a52215",
+      "awning": "flat",
+      "door": "left"
+    }
+  }
+]

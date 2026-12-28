@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1006341-152450--146875",
+    "expected": "Tile Bar",
+    "source": "https://commons.wikimedia.org/wiki/File:Tile_Bar_(52338143500).jpg",
+    "date": "2026-12-28",
+    "note": "Eden, Janine and Jim from New York City (2022): White TILE BAR letters sit on a blue edge with narrow white stripes. The entry is left of the paired windows on the avenue. The striped awning approximates the projecting edge, not its material or exact stripe spacing.",
+    "style": {
+      "base": "#155caa",
+      "ink": "#fcfcf6",
+      "awning": "striped",
+      "door": "left"
+    }
+  }
+]

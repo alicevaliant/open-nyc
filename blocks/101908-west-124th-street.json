@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1057790-485847--1038084",
+    "expected": "Harlem Shake",
+    "source": "https://www.flickr.com/photos/im1rob/21382095623/",
+    "date": "2026-12-28",
+    "note": "RobJH82, 2015-09-28 (Flickr): the storefront marked 100 on the West 124th return has a pale name on a dark band, striped canvas and an entrance at the Lenox end, left of the display. The shared palette simplifies the trim and the narrow slot cannot reproduce every stripe or step.",
+    "style": {
+      "base": "#1d3334",
+      "ink": "#f6f1e4",
+      "door": "left",
+      "awning": "striped"
+    }
+  }
+]

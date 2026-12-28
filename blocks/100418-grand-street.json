@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1005575-97915--42636",
+    "expected": "Ben Meat Market",
+    "source": "https://commons.wikimedia.org/wiki/File:Ben_Meat_Market.jpg",
+    "date": "2026-12-28",
+    "note": "Kenneth C. Zirkel (2025): At 288 Grand by Eldridge, red letters on a yellow band sit over centered glass doors. One solid awning stands in for the faded red slope and pale lower shade, using the sign color.",
+    "style": {
+      "base": "#f1d339",
+      "ink": "#a51e2c",
+      "door": "center",
+      "awning": "flat"
+    }
+  }
+]

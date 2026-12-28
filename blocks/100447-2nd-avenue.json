@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1006224-129273--145892",
+    "expected": "Wonderland Bar",
+    "source": "https://commons.wikimedia.org/wiki/File:Wonderland_Bar_(53928228338).jpg",
+    "date": "2026-12-28",
+    "note": "Eden, Janine and Jim from New York City (2024): Wonderland Bar has white letters on a black band, with no shade extended. A white door opens at the right of the wide bar bay, before the separate entrance marked 96. The model simplifies the open front.",
+    "style": {
+      "base": "#292831",
+      "ink": "#f4f3f5",
+      "door": "right",
+      "awning": "none"
+    }
+  }
+]

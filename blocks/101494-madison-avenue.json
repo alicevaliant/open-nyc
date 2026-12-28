@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1046749-364782--719194",
+    "expected": "William Greenberg Desserts",
+    "source": "https://eastsidefeed.com/food-and-drink/william-greenberg-desserts-expands/",
+    "date": "2026-12-28",
+    "note": "East Side Feed, Bobby Panza, published 2021-10-07 (photo date unknown): at 1100 Madison Avenue the expanded bakery has a continuous red awning with white valance lettering. The entry sits between the displays. One bay represents the wider shop; vehicles hide the threshold.",
+    "style": {
+      "base": "#cd2438",
+      "ink": "#fff7ee",
+      "awning": "flat",
+      "door": "center"
+    }
+  }
+]

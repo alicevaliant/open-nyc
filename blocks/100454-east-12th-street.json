@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1006499-168944--181466",
+    "expected": "Thai Terminal",
+    "source": "https://commons.wikimedia.org/wiki/File:Thai_Terminal_(52578019407).jpg",
+    "date": "2026-12-28",
+    "note": "Eden, Janine and Jim from New York City (2022): The sign repeats over a glass front with a dark and cream striped awning. A hanging panel has blue and red lettering on a pale ground. The illustration pairs the pale field with dark blue; it omits the second ink and bulb lights.",
+    "style": {
+      "base": "#f3e8d1",
+      "ink": "#20283d",
+      "awning": "striped"
+    }
+  }
+]
