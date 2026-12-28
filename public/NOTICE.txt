@@ -24,6 +24,18 @@ https://creativecommons.org/licenses/by-sa/3.0/
 The photograph is not distributed or used as a texture. Trim, lighting and
 occluded details are interpretations.
 
+Sylvan Terrace, Washington Heights. Footprints: OpenStreetMap contributors
+via OpenFreeMap, ODbL. Building identification numbers: City of New York.
+Roof and sidewalk samples: USGS NY_NewYorkCity EPT through depth 8, as above.
+Photographic references (CC BY-SA 3.0):
+Beyond My Ken, 2014-06-16, odd row and sample opening positions:
+https://commons.wikimedia.org/wiki/File:Jumel_Terrace_Historic_District_3-19_Sylvan_Terrace_from_west.jpg
+Sailko, 2010-09-23, opposite row and street details:
+https://commons.wikimedia.org/wiki/File:NYC,_Sylvan_Terrace.JPG
+https://creativecommons.org/licenses/by-sa/3.0/
+The photos are not distributed or used as textures. Trim, colours, paving,
+fixtures, lighting and the repetition of one frontage are interpretations.
+
 City of New York: building exterior attributes, matched by BIN (December 2026).
 - Landmarks Preservation Commission, Individual Landmark and Historic District
   Building Database: https://data.cityofnewyork.us/d/gpmc-yuvp

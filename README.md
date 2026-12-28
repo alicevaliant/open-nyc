@@ -127,6 +127,8 @@ Around Washington Square, the viewer fits NYC hydrant points to the modeled side
 
 ## Walk the block
 
+On [Sylvan Terrace](https://alicevaliant.github.io/open-nyc/#walk=sylvan), the stoops rise to the right on one side of the lane and to the left on the other. Tap a house for its city record, or switch to **Night** to see the lamps along the cobbles. All 20 houses have their own footprints and roof fits. They share [one photographed façade pattern](surveys/method.md#sylvan-terrace).
+
 At [Hamilton Grange Library](https://alicevaliant.github.io/open-nyc/#walk=grange-library), look for the curved pediment between two triangular ones. Switch to **Geometry** to compare the original box with the reconstruction in **Illustrated**. The roof profile comes from USGS laser returns. The 15 street openings follow a 2009 photograph, with estimates where trees and cars obscure the wall. [How to reproduce the fit](surveys/method.md).
 
 In Illustrated, green signs use the name of a nearby street running parallel to the sign. Where the map gives no clear match, the pole has no sign. The signs and their locations are illustrations, not a city sign inventory.

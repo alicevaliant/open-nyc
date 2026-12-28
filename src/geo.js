@@ -153,6 +153,7 @@ export const places = [
   rooftop('bushwick-roofs', 'Bushwick · Knickerbocker rooftops', 'Brooklyn', 6851, 1410, 58, 64, 61, 12),
   sidewalk('bushwick', 'Suydam Street · Bushwick', 6799.91, 1261.96, 48, -5, undefined, 'Brooklyn'),
   sidewalk('fresh-pond', 'Fresh Pond Road · Ridgewood', 8876.55, 527.68, 149, -4, undefined, 'Queens'),
+  sidewalk('sylvan', 'Sylvan Terrace', 5420.566, -13466.328, 119.21, -8, -0.83),
   sidewalk('grange-library', 'Hamilton Grange Library', 4694.25, -12415.382, 36.03, -16.65),
   sidewalk('west-145', 'West 145th Street · Harlem', 4736.53, -12415.15, 98, -5),
   sidewalk(

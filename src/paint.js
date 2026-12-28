@@ -163,7 +163,11 @@ export function paint(imagery) {
           vec3 dir=view/max(d,.001);
           float facing=abs(dot(dir,normal));
           vec3 other=world+reflect(dir,normal)*(12./max(.28,facing));
-          vec2 grid=vec2(dot(other.xz,vec2(normal.z,-normal.x)),other.y)/vec2(2.4,3.25);
+          // A small normal error times a kilometre-scale coordinate makes
+          // reflections shimmer. Row panes supply a local horizontal anchor.
+          vec2 tangent=vec2(normal.z,-normal.x);
+          float across=info.x<0.?-info.x+dot(other.xz-world.xz,tangent):dot(other.xz,tangent);
+          vec2 grid=vec2(across,other.y)/vec2(2.4,3.25);
           vec2 pane=abs(fract(grid)-.5);
           float windowMask=1.-smoothstep(.21,.245,max(pane.x,.82*pane.y));
           vec3 brick=vec3(.64,.44,.34);

@@ -2,7 +2,7 @@
 
 [Hamilton Grange Library](https://alicevaliant.github.io/open-nyc/#walk=grange-library) is the first fit. Look at the three ground-floor arches and the window hoods above them. Press **V** to see the original map extrusion. Both views pick the same building. A loaded 2014 city survey mesh takes precedence over both.
 
-This method fits one nearly rectangular building with a stone front, three horizontal courses and roof planes that slope or step along the depth of the lot. It cannot recover cross slopes, towers, courtyards or a second elevation from the same photo. Leave the base building in place when the evidence or the kit doesn't fit. The workflow follows [Open Cambridge’s separation of visual reading and model building](https://github.com/burhanazeem/open-cambridge/tree/3520a93b744b36f7e1c4584be092c7e73622b715/building-models).
+The library kit fits one nearly rectangular building with a stone front, three horizontal courses and roof planes that slope or step along the depth of the lot. It cannot recover cross slopes, towers, courtyards or a second elevation from the same photo. Leave the base building in place when the evidence or the kit doesn't fit. The workflow follows [Open Cambridge’s separation of visual reading and model building](https://github.com/burhanazeem/open-cambridge/tree/3520a93b744b36f7e1c4584be092c7e73622b715/building-models).
 
 ## Reproduce the library
 
@@ -26,3 +26,26 @@ Inspect both images on every pass. `overlay.png` marks openings in turquoise and
 2. Record the source, credit, date, reader, image size used for measurements and limits of visibility. Read pixels from the top left after EXIF orientation and resizing. Mark wall corners clockwise from top left. For each opening, give `[type, left, top, right, bottom]` at the edge midpoints. Include the arch but exclude decorative surrounds. Use `window`, `arch`, `entry` (arched door), `gable` or `bow` (triangular or curved hood). For each course, bottom to top, mark two endpoints and reserve a third point for `holdout`. Specify the palette, inscription and ornament switches separately. Do not write modeling code for one address.
 3. Review the fit. The script estimates grade from sidewalk returns, then fits half-metre depth strips with robust slopes and a penalty for extra planes. It requires coverage across the lot and at least 90% of strips. On a fixed 20% split, at least 50 returns must be available, median absolute height error must be at most 25 cm and at least 75% must fall within 50 cm. These checks describe the sampled roof, not the accuracy of individual windows. The front width and eave anchor a planar photo transformation. The three reserved course points must land within six pixels. A pass still needs visual review.
 4. After review, copy only the candidate JSON into `src/studies/`, register the spec in `src/study.js`, and test the tile match, camera, inspection and both modes. The worker only builds on an exact BIN, tile, feature and ring match. The compact specifications are bundled, so check worker size before expanding coverage.
+
+## Sylvan Terrace
+
+[Stand at the west end](https://alicevaliant.github.io/open-nyc/#walk=sylvan) and look toward Jumel Terrace. The two rows share a pattern, but the houses differ in width and roof height. Press **V** to return to the map extrusions. The lane stays in place so you can compare the houses from the same spot.
+
+The [lot list](sylvan-lots.json) separates two map features into 20 polygons on tile 4826/6152. Each starts at the left corner as seen from the lane. Match by BIN and ring, not by street number: positions 1, 2 and 19 have cross-street addresses in the city records. The small rear wing at No. 11 belongs to the same building.
+
+Use the library prerequisites above. Save the original [2014 photograph by Beyond My Ken](https://commons.wikimedia.org/wiki/File:Jumel_Terrace_Historic_District_3-19_Sylvan_Terrace_from_west.jpg) as `odd.jpg` (3,195 × 2,364) in a separate scratch directory. The [reading](sylvan-front.json) includes a checksum, the points measured on No. 5 and a [2010 view by Sailko](https://commons.wikimedia.org/wiki/File:NYC,_Sylvan_Terrace.JPG) for checking the opposite row.
+
+```sh
+work="$HOME/nyc-sylvan"
+python3 -B scripts/row_roofs_checks.py
+python3 -B scripts/row_front_checks.py
+python3 -B scripts/row_roofs.py surveys/sylvan-lots.json "$work" --fetch > "$work/roofs.json"
+python3 -B scripts/row_front.py surveys/sylvan-front.json "$work/odd.jpg" "$work" --roofs "$work/roofs.json" > "$work/front.json"
+diff -u src/studies/sylvan-roofs.json "$work/roofs.json"
+diff -u src/studies/sylvan-front.json "$work/front.json"
+node --test test/row-*.test.js test/sylvan.test.js
+```
+
+**Check the openings.** Inspect `front-overlay.png` and `front-rectified.png`. The two lower windows come before the door on No. 5. The opposite row reverses this order. A separate point on the brick line and all 24 fitted opening edges must project within six pixels of the marks. The upper left corner is outside the photograph and the stoop hides the foot of the wall. Compare the candidate mesh with the source in `compare.png`, then inspect the steps and projecting hoods in the street view. Neither photo establishes the details of every house or their condition today.
+
+**Check the roof heights.** Each row has its own sidewalk reference, rising roughly 3% eastward. The viewer uses heights relative to that sidewalk on a flat lane. For each main roof, leave a metre around the perimeter and divide the remaining depth into five bands. Fit a slope on four bands and predict the fifth, rotating until each return has been scored once. Then refit with all the samples. The per-house median absolute errors range from 2.1 to 6.9 cm across 1,420 predictions. This tests the roof interiors, not the street grade, extrapolated eaves or cornices. The 2.78 m rear wing at No. 11 uses the median of 24 separate returns without a holdout. Isolated high points at Nos. 19 and 20 and low points at No. 8 are not modeled separately.

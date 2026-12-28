@@ -225,7 +225,8 @@ def compare(record, reference, photo, root):
     axis = (b - a) / width
     offset = points[:, [0, 2]] - a
     distance = offset @ [-axis[1], axis[0]]
-    transform = np.linalg.inv(rectify(reference['corners'], width, record['planes'][0][2]))
+    height = record['height'] if 'height' in record else record['planes'][0][2]
+    transform = np.linalg.inv(rectify(reference['corners'], width, height))
     image = ImageOps.exif_transpose(Image.open(photo)).convert('RGB').resize(reference['size'])
     model = Image.new('RGB', image.size, '#27282a')
     draw = ImageDraw.Draw(model)

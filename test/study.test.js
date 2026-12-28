@@ -22,7 +22,7 @@ test('a study needs the correct tile, BIN, complete part and revision of the foo
   const feature = [...features(layers.building)].find((f) => f.id === spec.feature)
   const ring = feature.loadGeometry().find((r) => fit(feature, [r], spec.bin))
   assert.ok(ring)
-  assert.equal(studiesFor('4826,6152'), undefined)
+  assert.equal(studiesFor('4826,6152')(feature, [ring], spec.bin), undefined)
   assert.equal(fit(feature, [ring], 1061937), undefined)
   assert.equal(fit(feature, [ring, ring], spec.bin), undefined)
   ring[2].x++

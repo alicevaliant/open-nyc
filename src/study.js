@@ -1,11 +1,13 @@
 import { ORIGIN, TILE } from './geo.js'
+import { rowHouse } from './row-house.js'
+import terrace from './studies/sylvan-roofs.json' with { type: 'json' }
 import { lettering } from './lettering.js'
 import library from './studies/1061938.json' with { type: 'json' }
 
 // An OFM feature may contain many buildings. Never transfer a survey to
 // another part, a buffered copy, or a different revision of the frontage.
 const byTile = new Map()
-for (const spec of [library]) {
+for (const spec of [library, ...terrace]) {
   const key = spec.tile.join(',')
   if (!byTile.has(key)) byTile.set(key, new Map())
   byTile.get(key).set(spec.bin, spec)
@@ -18,18 +20,22 @@ export function studiesFor(key) {
     const spec = local.get(bin)
     if (!spec || feature.id !== spec.feature || feature.extent !== 4096 || rings.length !== 1) return
     const points = rings[0].slice(0, -1)
-    if (points.length !== 4) return
+    if (points.length !== spec.ring.length) return
     const match = (p, [x, z]) =>
       p.x + (tx - ORIGIN[0]) * 4096 === x && p.y + (ty - ORIGIN[1]) * 4096 === z
     const start = points.findIndex((p) => match(p, spec.ring[0]))
-    if (start >= 0 && spec.ring.every((pair, i) => match(points[(start + 4 - i) % 4], pair)))
+    if (
+      start >= 0 &&
+      spec.ring.every((pair, i) => match(points[(start + points.length - i) % points.length], pair))
+    )
       return (m) => drawStudy(m, spec)
   }
 }
 
-// The photo constrains just the street plane. Carry the laser profile back
-// along the two mapped side walls, interpolating the small taper of the lot.
 export function drawStudy(m, spec) {
+  if (spec.fit?.rearHeight != null) return rowHouse(m, spec)
+  // The library photo constrains just the street plane. Carry the laser profile
+  // back along both mapped side walls, interpolating the small taper of the lot.
   const [a, b, c, d] = spec.ring.map((p) => p.map((v) => (v * TILE) / 4096))
   const w = Math.hypot(b[0] - a[0], b[1] - a[1])
   const u = (b[0] - a[0]) / w,

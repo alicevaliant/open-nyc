@@ -1,0 +1,26 @@
+{
+  "sampleBin": 1062571,
+  "sample": "5 Sylvan Terrace, BIN 1062571; bay group, after the stoop marked 3",
+  "photo": {
+    "source": "https://commons.wikimedia.org/wiki/File:Jumel_Terrace_Historic_District_3-19_Sylvan_Terrace_from_west.jpg",
+    "credit": "Beyond My Ken, 2014-06-16, CC BY-SA 3.0",
+    "sha256": "600ebf80309f5688cdcfd02c2c7abf4ea021c2f42ff5cdec4fc8236364ddd13b",
+    "size": [3195, 2364],
+    "corners": [[1255, -48], [1905, 451], [1954, 1946], [1165, 2075]],
+    "reader": "AI-assisted visual reading, 2026-12-28"
+  },
+  "reading": "Source pixels from top left. Clockwise wall corners inferred by following the white vertical seam strips to the roof and pavement. Each opening gives left, top, right and bottom at opposite edge midpoints, including sash but not hood or shutters. Door includes the transom. Base is the underside of the cream board above brick; holdout is a separate luminance edge reading between the two marks.",
+  "door": [1804, 1134, 1902, 1602],
+  "windows": [[1317, 974, 1446, 1445], [1594, 1057, 1688, 1478]],
+  "upper": [[1327, 348, 1448, 720], [1593, 508, 1681, 831], [1798, 625, 1872, 916]],
+  "base": [[1450, 1642], [1720, 1653]],
+  "holdout": [1600, 1648.7],
+  "crossCheck": {
+    "source": "https://commons.wikimedia.org/wiki/File:NYC,_Sylvan_Terrace.JPG",
+    "credit": "Sailko, 2010-09-23, CC BY-SA 3.0",
+    "size": [2592, 1944],
+    "sha256": "f6be7570c236fe6e68ca38a2175b8d35e54e32629649bce23da28f8ad68837ad",
+    "reading": "View down both rows from the west. On the right, white seam strips near x=2040 and 2440 bracket a door then two windows. Mirror the odd-row profile on the even side. Individual numbers not legible here."
+  },
+  "limits": "One repeated type, not a measurement of all twenty. Roof at the left seam is outside the image; sidewalk behind stoops, some jambs and sills behind projecting trim, rails and lamp are inferred. No depth, absolute height or current condition from this photograph."
+}

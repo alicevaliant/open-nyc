@@ -357,7 +357,19 @@ export function buildLayers(
         const u = (Z - z) * factor,
           v = (x - X) * factor
         if (street) {
-          addRoad(roads, x0, z0, x, z, X, Z, w, f.properties.oneway)
+          // Sylvan Terrace has a surveyed lane just 8.5 m between façades.
+          // Keep its foundation, not the 9 m carriageway, traffic and curbs.
+          // The same feature also carries six unrelated lines.
+          const terrace =
+            tx === 4826 &&
+            ty === 6152 &&
+            f.extent === 4096 &&
+            f.id === 4004564940 &&
+            line[i - 1].x === 3914 &&
+            line[i - 1].y === 3086 &&
+            line[i].x === 3782 &&
+            line[i].y === 3013
+          if (!terrace) addRoad(roads, x0, z0, x, z, X, Z, w, f.properties.oneway)
           // A continuous foundation between curb and building. The near
           // streetscape adds the raised paving, curbstones and joint lines.
           const outer = 1 + (w >= 12 ? 20 : 11) / w

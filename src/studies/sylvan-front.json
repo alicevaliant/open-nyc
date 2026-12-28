@@ -1,0 +1,21 @@
+{
+  "door": 0.846,
+  "windows": [
+    0.183,
+    0.507
+  ],
+  "upper": [
+    0.171,
+    0.504,
+    0.839
+  ],
+  "sill": 0.26,
+  "head": 0.49,
+  "topSill": 0.624,
+  "topHead": 0.827,
+  "landing": 0.201,
+  "doorHeight": 0.287,
+  "windowWidth": 0.141,
+  "doorWidth": 0.177,
+  "base": 0.171
+}

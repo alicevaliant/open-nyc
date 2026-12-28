@@ -5,6 +5,7 @@ import { harbor } from './landmarks.js'
 import { stream, mesh } from './world.js'
 import { aerial } from './aerial.js'
 import { paint } from './paint.js'
+import { sylvan } from './sylvan.js'
 import { low } from './low.js'
 import { genericSign } from './storefronts.js'
 import { macdougal } from './macdougal.js'
@@ -126,6 +127,7 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     invalidate,
   )
   const scenes = [
+    { garden: true, area: { x: 5444, z: -13453 }, models: { sylvan } },
     { garden: true, area: { x: 1857, z: -6026 }, models: { columbus } },
 
     { garden: true, area: { x: -566, z: -3123 }, models: { little } },
