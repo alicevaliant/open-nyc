@@ -697,3 +697,26 @@ https://snadisplays.com/projects/the-square/
 https://www.outfront.com/times-square
 https://www.kci.com/projects/tsx-broadway-engineering/
 The Skyscraper Center, One Times Square. Library of Congress, 98510256.
+
+Top-down map: local layers
+--------------------------
+ZIP areas are Census Bureau ZIP Code Tabulation Areas (ZCTAs), via NYC OTI,
+not USPS routes or address assignments. City extract updated 2026-04-10.
+Eight fringe pieces with <2% of their ZCTA's area in the extract omitted.
+https://data.cityofnewyork.us/d/35j5-n34v
+Community Districts (including 12 Joint Interest Areas) and City Council
+Districts: NYC Department of City Planning, 26c, updated 2026-11-02.
+Shoreline clipped. Joint Interest Area names follow DCP's CDTA names.
+https://data.cityofnewyork.us/d/5crt-au7u
+https://data.cityofnewyork.us/d/872g-cjhh
+https://data.cityofnewyork.us/d/xn3r-zk6y
+Boundaries simplified for display (8 m tolerance). Not legal boundaries.
+
+1898 USGS Historical Topographic Map Collection, public domain. Brooklyn,
+Harlem, Paterson and Staten Island, 1:62,500. Cropped and reprojected for
+display. Approximate alignment; small mismatches at joins. Some modern
+neighborhoods lie outside these sheets. Source editions:
+https://www.sciencebase.gov/catalog/item/5a8a32d3e4b00f54eb3d5e89
+https://www.sciencebase.gov/catalog/item/5a8a338ae4b00f54eb3d7440
+https://www.sciencebase.gov/catalog/item/5a8a2620e4b00f54eb3c191e
+https://www.sciencebase.gov/catalog/item/5a8a263de4b00f54eb3c1cb5
