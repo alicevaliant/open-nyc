@@ -64,6 +64,33 @@
           530
         ],
         "observed": "Courtyard opens toward the west; paired crowns and lower crossbar visible behind the wings."
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Central_Park_West_Mar_2022_04.jpg",
+        "sha256": "f2d3545e99f6a45ccdc1f0447b2d7f660dd7f8e6426f5d9ed611fd1ff7d24311",
+        "size": [
+          960,
+          1440
+        ],
+        "observed": "Looking northwest. On the shaded 62nd Street wall, the first two stacks west of the corner glazing are plain; the next two have dark panels between rows."
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Central_Park_West_Mar_2022_08.jpg",
+        "sha256": "0dfe1b4b40144735ed7921447a92807ae50e7d9ea16589d53dc9555ed414144f",
+        "size": [
+          960,
+          1440
+        ],
+        "observed": "Oblique along the return confirms the order of the two dark stacks relative to the corner, not precise bay widths."
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Central_Park_West_Mar_2022_06.jpg",
+        "sha256": "56fbacee67f83d23f7abc86c1cd9ee365476ad1001e560995cc5da99f4272856",
+        "size": [
+          960,
+          640
+        ],
+        "observed": "The dark bands stop above the pale base. The base and corner glazing should not move."
       }
     ]
   },
@@ -79,5 +106,5 @@
   },
   "interpretation": "Centered granite surround, width 6.24 m, scaled by treating the photographed stone story as 4.43 m high. So a center window is about 2.1 m wide. Typical bow 2.30 m, floor increment 3.03 m, center spacing 4.20 m. These are proportions fitted to an inferred floor module, not surveyed widths. Bow offsets 6.20, 10.40 and 22.70 m from center; 14, 14 and 16 rows. South and north crowns centered 14.64 m from either end; four horizontal fins, seven vertical ribs on each principal face.",
   "limits": "Level probes constrain heights, not precise setback outlines. Towers and upper wings squared and mirrored; small rooftop equipment, corner arches, minor setbacks, some railings, most court details, service gates and changes to glazing omitted. Side and rear bays, storefront spacing and infill, canopy depth, planter shapes, colors and lights are illustrative. No lettering or tenants modeled.",
-  "review": "CPU depth projections of front, oblique side and entrance checked against the photographs. Corrected exposed court windows, recess contrast at the crown and corner blade extents. No in-city render in this reading."
+  "review": "CPU depth projections of front, oblique side and entrance checked against the photographs. Corrected exposed court windows, recess contrast at the crown and corner blade extents. No in-city render in this reading. Follow-up: compared 62nd Street obliques in the city model before and after moving the first two dark stacks west. Window positions and the 63rd Street wall are unchanged."
 }

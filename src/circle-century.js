@@ -259,7 +259,9 @@ function wing(f, side, north) {
     pane(frame, u(1.22), y, 2.4, z, 3)
     for (let j = 0; j < (lower ? 22 : 14); j++) {
       const a = u(4.12 + j * 3.16)
-      if (j % 8 < 2) panel(frame, a - 0.81, a + 0.81, y - 0.57, y + 2.23, z - 0.016, rust)
+      // On 62nd the wrap is followed by two plain stacks, then two dark ones.
+      const spandrel = !north && j < 4 && i < 16 ? i > 0 && j >= 2 : j % 8 < 2
+      if (spandrel) panel(frame, a - 0.81, a + 0.81, y - 0.57, y + 2.23, z - 0.016, rust)
       pane(frame, a, y, j % 3 ? 1.4 : 1.71, z)
     }
     if (!lower) windows(back, north ? -20 : 0, north ? 0 : 20, y, 6)
