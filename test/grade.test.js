@@ -44,3 +44,8 @@ test('pavement meeting a parking court stays below the parking surface', () => {
   )
   assert.equal(h(4, -2), -0.985)
 })
+
+test('a door return meeting a second street stays below the roadbed', () => {
+  const h = apron([-5, -13, 15, -13, 4, 0, 12, -20, 12, 20, 4, 0])
+  assert.ok(h(9, -2) < -0.86)
+})

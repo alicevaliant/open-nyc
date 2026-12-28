@@ -49,6 +49,7 @@ export function frontage(roads, fit) {
         slope = (r.dx * dz - r.dz * dx) / parallel
       }
     if (width && fit) {
+      fit.nearby = nearby
       fit.depth = best - width / 2
       fit.slope = slope
     }

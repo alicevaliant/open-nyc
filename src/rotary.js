@@ -18,8 +18,10 @@ export function cutCircle(road) {
   const half2 = join * join - (x * road.dz - z * road.dx) ** 2
   if (half2 <= 0) return
   const span = Math.sqrt(half2)
-  if (along + span > 0 && along - span < road.length)
-    road.cuts.push({ lo: along - span, hi: along + span, sides: 3 })
+  if (along + span > 0 && along - span < road.length) {
+    road.circle = { lo: along - span, hi: along + span }
+    road.cuts.push({ ...road.circle, sides: 3 })
+  }
 }
 
 // Angular openings for Broadway, CPW, Central Park South, Eighth and 59th.

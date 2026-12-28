@@ -32,11 +32,12 @@ test('the rotary covers the photo layer across both tile orders and all four app
     }
 })
 
-test('street sweep flags overlapping carriageways without leaving vehicles in the raised pavement', () => {
+test('street sweep finds clear carriageways and parking around the Circle', () => {
   const row = inspectStreet(tiles, 7, -27)
-  assert.ok(row.cars > 10 && row.samples > 100 && row.blocked > 0)
+  assert.ok(row.cars > 10 && row.samples > 100)
+  assert.equal(row.blocked, 0)
   assert.equal(row.conflicts, 0)
-  assert.ok(row.example.every(Number.isFinite))
+  assert.equal(row.example, undefined)
   assert.equal(inspectStreet([], 7, -27), undefined)
 })
 

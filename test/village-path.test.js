@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { auditVillage } from '../scripts/village-path.js'
+import { auditVillage, auditLanes } from '../scripts/village-path.js'
+
+test('the sidewalk never continues through the Village carriageways', () => {
+  assert.ok(auditLanes() > 18000)
+})
 
 test('both Village landings connect on foot, with and without illustrated detail', () => {
   const rows = auditVillage()

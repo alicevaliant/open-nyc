@@ -1,3 +1,4 @@
+import { strip, priority, exposed, overlaps as overlapsStrip } from './paving-cuts.js'
 import { footing, sidewalkWidth } from './grade.js'
 import { clamp } from './geo.js'
 import { nearCircle, rotary } from './rotary.js'
@@ -13,7 +14,6 @@ const detailLimit = pavingLimit - maxProps * 12 // leave two ground quads per re
 const propRange = 175
 const fixtureOffset = 0.68
 const maxCurbShift = 4
-const curbSetback = 0.25
 const curbWidth = 0.23
 // Surface tags consumed by pavement.js. Keep -1 for generic grain (lots, paths).
 const slab = -2,
@@ -109,10 +109,9 @@ function fitHydrants({ hydrants, curbs = [] }, edges, p) {
   return mapped
 }
 
-// An angled join or the opposite carriageway can lay a second sidewalk
-// over a valid parking slot. Test the finished curb mesh once per refresh,
-// before adding shadows or collision boxes. Don't move a car into traffic.
-function carClearance(m) {
+// Poles must still have a sidewalk after clipping; cars need clear wheels.
+// Sample the finished curb mesh before adding shadows or collision boxes.
+function propClearance(m) {
   const tops = []
   for (let i = 0; i < m.indices.length; i += 3) {
     const a = m.indices[i],
@@ -120,7 +119,8 @@ function carClearance(m) {
     if (kind === slab || kind === curbStone) tops.push(a, m.indices[i + 1], m.indices[i + 2])
   }
   const surface = indexSurface(m.pos, tops)
-  return ({ x, z, rotation }) => {
+  return ({ x, z, rotation, type }) => {
+    if (typeof type !== 'number') return surface(x, z) > -0.76
     if (surface(x, z) > -0.76) return false
     const dx = Math.sin(rotation),
       dz = Math.cos(rotation)
@@ -166,7 +166,7 @@ export function layout(tiles, p, municipal) {
       return m.vertex(a, y, b, color, 1, kind, s)
     }
     function rect(a, b, l, r, y, color, kind = 0) {
-      if (m.indices.length >= limit) return
+      if (m.indices.length + 6 > limit) return
       m.quad(
         vertex(a, l, y, color, kind),
         vertex(b, l, y, color, kind),
@@ -176,45 +176,60 @@ export function layout(tiles, p, municipal) {
     }
     return { point, rect, vertex, road, station }
   }
-  function curb({ rect, vertex, road }, w, side, start, end, cap = true) {
-    if (m.indices.length >= limit) return
-    if (edges && end - start >= 0.7) edges.push({ road, side, start, end })
-    const l = side * w
-    const outer = side * (w + sidewalkWidth(w))
-    rect(start, end, l, outer, pavement, 0xc8c3b9, slab)
-    rect(start, end, l, l + curbWidth * side, pavement + 0.015, 0xdad9d3, curbStone)
-    rect(start, end, l, l - 0.29 * side, asphalt + 0.009, 0x505257, gutter)
-    function face(a, b, c, d) {
-      if (m.indices.length >= limit) return
-      const v = (s, t, h) => vertex(s, t, h, 0x9d9d99, b === d ? curbStone : 0)
-      m.quad(v(a, b, pavement), v(c, d, pavement), v(c, d, footing), v(a, b, footing))
+  const beds = [],
+    walks = []
+  function curb(f, w, side, start, end) {
+    if (end <= start) return
+    if (edges && end - start >= 0.7) edges.push({ road: f.road, side, start, end })
+    const panel = strip(f.road, start, end, side * w, side * (w + sidewalkWidth(w)))
+    walks.push({ ...panel, f, side })
+  }
+  function pave(panel, masks, drain, drains) {
+    const {
+      f: { vertex },
+      road,
+      side,
+      start,
+      end,
+      left,
+    } = panel
+    function top(points, y, color, kind) {
+      const count = (points.length - 2) * 3
+      if (m.indices.length + count > limit) return
+      const ids = points.map(([s, t]) => vertex(s, t, y, color, kind))
+      for (let i = 2; i < ids.length; i++) m.indices.push(ids[0], ids[i - 1], ids[i])
     }
-    face(start, l, end, l)
-    face(start, outer, end, outer)
-    if (cap) {
-      face(start, l, start, outer)
-      face(end, l, end, outer)
+    for (const poly of exposed(panel, masks)) {
+      top(poly, pavement, 0xc8c3b9, slab)
+      for (let i = 0; i < poly.length; i++) {
+        if (m.indices.length + 6 > limit) return
+        const [a, b] = poly[i],
+          [c, d] = poly[(i + 1) % poly.length]
+        const kind = Math.abs(b - d) < 1e-6 ? curbStone : 0
+        const v = (s, t, h) => vertex(s, t, h, 0x9d9d99, kind)
+        m.quad(v(a, b, pavement), v(c, d, pavement), v(c, d, footing), v(a, b, footing))
+      }
     }
+    const lip = strip(road, start, end, left, left + curbWidth * side)
+    for (const poly of exposed(lip, masks)) top(poly, pavement + 0.015, 0xdad9d3, curbStone)
+    for (const poly of exposed(drain, drains)) top(poly, asphalt + 0.009, 0x505257, gutter)
   }
   // Pave straight through the junction. Keep striping out of the box.
   for (const road of roads) {
     const { w, length, along, distance } = road
     if (distance > 205) continue
-    const { rect } = frame(road)
-    rect(Math.max(0, along - 222), Math.min(length, along + 222), -w, w, asphalt, 0x696b70, roadBed)
-  }
-  for (const road of roads) {
-    const { w, length, along, distance, cuts } = road
-    if (distance > 205 || m.indices.length >= detailLimit) break
-    let f
-    for (const { lo, hi, sides } of cuts) {
-      if (sides === 3) continue
-      const start = Math.max(0, lo - curbSetback, along - 222)
-      const end = Math.min(length, hi + curbSetback, along + 222)
-      if (start >= end) continue
-      f ??= frame(road)
-      if (!(sides & 1)) curb(f, w, -1, start, end, false)
-      if (!(sides & 2)) curb(f, w, 1, start, end, false)
+    const f = frame(road)
+    const start = Math.max(0, along - 222),
+      end = Math.min(length, along + 222)
+    beds.push(strip(road, start, end, -w, w))
+    f.rect(start, end, -w, w, asphalt, 0x696b70, roadBed)
+    // The rotary has its own annular sidewalks. Elsewhere subtract the full
+    // carriageways: a centerline setback leaves gaps at skewed junctions.
+    for (const side of [-1, 1]) {
+      if (road.circle) {
+        curb(f, w, side, start, Math.min(end, road.circle.lo))
+        curb(f, w, side, Math.max(start, road.circle.hi), end)
+      } else curb(f, w, side, start, end)
     }
   }
   for (const r of runs) {
@@ -239,6 +254,21 @@ export function layout(tiles, p, municipal) {
       props.push({ type, x: px, z: pz, y, rotation, dist })
     }
     function car(variant, s, t, dir) {
+      // A trimmed corner is an open approach, not a newly available parking
+      // space. Keep five metres clear of oblique crossing arms too.
+      const [px, pz] = point(s, t)
+      for (const other of roads) {
+        if (Math.abs(dx * other.dz - dz * other.dx) < 0.2) continue
+        const u = px - other.x,
+          v = pz - other.z
+        const along = u * other.dx + v * other.dz
+        if (
+          along >= -2 &&
+          along <= other.length + 2 &&
+          Math.abs(u * other.dz - v * other.dx) < other.w + 5
+        )
+          return
+      }
       prop(variant, s, t, asphalt, angle + (dir < 0 ? Math.PI : 0))
     }
     if (!oneWay) {
@@ -259,7 +289,6 @@ export function layout(tiles, p, municipal) {
     }
     for (const side of [-1, 1]) {
       const l = side * w
-      curb(f, w, side, lo + (begin ? curbSetback : 0), hi - (finish ? curbSetback : 0))
       if (w >= 5) {
         const edge = l - side * parkingWidth
         rect(a, b, edge - 0.045, edge + 0.045, stripe, 0xeee4cc, marking)
@@ -318,6 +347,21 @@ export function layout(tiles, p, municipal) {
       }
     }
   }
+  // Cut order is stable across refreshes. Emit near streets first so a dense
+  // district can exhaust its index budget only on the distant ones.
+  beds.sort(priority)
+  const owners = walks.slice().sort(priority)
+  for (const walk of walks) {
+    if (m.indices.length >= limit) break
+    const masks = beds.filter((b) => b.road !== walk.road && overlapsStrip(b, walk))
+    for (const other of owners) {
+      if (other === walk) break
+      if (overlapsStrip(other, walk)) masks.push(other)
+    }
+    const drain = strip(walk.road, walk.start, walk.end, walk.left, walk.left - 0.29 * walk.side)
+    const drains = beds.filter((b) => b.road !== walk.road && overlapsStrip(b, drain))
+    pave(walk, masks, drain, drains)
+  }
   for (const tile of tiles) {
     const slots = bays.get(tile)
     if (!slots) continue
@@ -334,7 +378,7 @@ export function layout(tiles, p, municipal) {
   for (const hydrant of mapped) props.push(hydrant)
   // Sort to retain the closest details under load. Cull overlapping cars on
   // short bends and duplicate corner poles where several ways meet.
-  const clear = carClearance(m)
+  const clear = propClearance(m)
   const items = []
   let parked = 0
   let carts = 0,
@@ -361,7 +405,7 @@ export function layout(tiles, p, municipal) {
     )
       continue
     if (items.some((o) => overlaps(item, o))) continue
-    if (typeof item.type === 'number' && !clear(item)) continue
+    if (!clear(item)) continue
     if (item.type === 'cart') carts++
     if (item.type === 'boxes') boxes++
     if (item.bay) parked++

@@ -30,10 +30,10 @@ export function approaches(lots) {
     const depth = (d) => Math.max(0, Math.min(13, d - back + 0.65))
     const a = depth(fit.depth - half),
       b = depth(fit.depth + half)
-    pending.push({ layer, offset: layer.detail.length + 2, x, z, X, Z, a, b, len })
+    pending.push({ nearby: fit.nearby, layer, offset: layer.detail.length + 2, x, z, X, Z, a, b, len })
   }
   function finish(m) {
-    for (const { layer, offset, x, z, X, Z, a, b, len } of pending) {
+    for (const { nearby, layer, offset, x, z, X, Z, a, b, len } of pending) {
       // Only now do we know whether a second polygon made this a party wall.
       if (layer.detail[offset] % 1 < 3 / 16) continue
       const dx = (Z - z) / len,
@@ -54,7 +54,24 @@ export function approaches(lots) {
             path.every((p) => p[1] > b)
           ),
       )
-      const y = besideLot ? -0.985 : -0.725
+      // A return measured from one street can run over a second street at a
+      // corner. Keep such paving below the asphalt, as for parking courts.
+      const crosses = nearby?.some((r) => {
+        let min = Infinity,
+          max = -Infinity,
+          left = Infinity,
+          right = -Infinity
+        for (const [u, v] of path) {
+          const s = (u - r.x) * r.dx + (v - r.z) * r.dz
+          const t = (v - r.z) * r.dx - (u - r.x) * r.dz
+          min = Math.min(min, s)
+          max = Math.max(max, s)
+          left = Math.min(left, t)
+          right = Math.max(right, t)
+        }
+        return min < r.length && max > 0 && left < r.w && right > -r.w
+      })
+      const y = besideLot || crosses ? -0.985 : -0.725
       const start = m.pos.length / 3
       for (const [u, v, s, d] of path) m.vertex(u, y, v, 0xb7b0a3, d, -2, s)
       for (let j = 2; j < path.length; j++) m.indices.push(start, start + j - 1, start + j)

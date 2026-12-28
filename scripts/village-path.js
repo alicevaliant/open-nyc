@@ -10,6 +10,7 @@ import { unlisted } from '../src/geo.js'
 import { mergeTrees, shellFor } from '../src/inventory.js'
 import { parkDetail } from '../src/park-detail.js'
 import { bindBays } from '../src/road-layout.js'
+import { blocks } from '../src/road-network.js'
 import { streets } from '../src/streets.js'
 import { citySurface } from '../src/surfaces.js'
 import { Batch, buildLayers, decode } from '../src/tiles.js'
@@ -85,6 +86,29 @@ function district() {
     return h
   }
   return { roads, street, trunks, ground, illustrated }
+}
+
+// Walking over a misplaced slab is possible, so a successful traversal alone
+// doesn't test the carriageway. Check the full drawing, including returns on
+// the building tiles. Cars, structures and furniture are not paving.
+export function auditLanes() {
+  const { roads, street, illustrated } = district()
+  const p = { x: 62, z: -2745, y: 1 }
+  street.update(p, roads)
+  let samples = 0
+  for (const { x, z, dx, dz, length, w } of blocks(roads, p).roads) {
+    for (let s = 0.2; s < length; s += 0.4) {
+      for (const f of [-0.9, -0.5, 0, 0.5, 0.9]) {
+        const u = x + s * dx - f * w * dz,
+          v = z + s * dz + f * w * dx
+        if (u < -26 || u > 160 || v < -2880 || v > -2600) continue
+        samples++
+        const h = illustrated(u, v)
+        if (h > -0.76 && h < -0.61) throw Error(`Sidewalk in roadway at ${u}, ${v}: ${h}`)
+      }
+    }
+  }
+  return samples
 }
 
 export function auditVillage() {

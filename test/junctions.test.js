@@ -47,3 +47,25 @@ test('dense street layouts stay under the paving and prop caps including ground 
   assert.ok(paving.index.length > 34000 && paving.index.length < 36000)
   assert.ok(paving.index.every((i) => i < paving.position.length / 3))
 })
+
+test('a shared corner has exactly one panel with stable joints as the nearer road changes', () => {
+  const side = [0, -60, 0, 60, 5, 0]
+  const corners = []
+  for (const p of [
+    { x: 3, z: 24 },
+    { x: 24, z: 3 },
+  ]) {
+    const { position, index, detail } = layout([avenue, side], p).paving
+    const panels = []
+    for (let k = 0; k < index.length; k += 3) {
+      const a = index[k] * 3
+      if (detail[a + 2] !== -2) continue
+      const sample = indexSurface(position, index.subarray(k, k + 3))
+      if (sample(8.37, 10.21) > -0.7)
+        panels.push([detail[a] - position[a], detail[a + 1] - position[a + 2]])
+    }
+    assert.equal(panels.length, 1)
+    corners.push(panels[0])
+  }
+  assert.deepEqual(corners[0], corners[1])
+})
