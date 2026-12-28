@@ -55,6 +55,20 @@ test('long lettering wraps within one label without dropping words', () => {
   assert.equal(labels.geometry.index.count, 6)
 })
 
+test('frame paint changes the surround without repainting the sign or fabric', () => {
+  const style = { base: '#112233', ink: '#ffeedd', awning: 'flat' }
+  const original = render([[...wall, style]])
+  const green = render([[...wall, { ...style, frame: '#408060' }]])
+  assert.deepEqual(green.letters, original.letters)
+  for (const key of ['position', 'index', 'detail']) assert.deepEqual(green[key], original[key])
+  assert.deepEqual([...green.tint.slice(0, 3)], [64, 128, 96])
+  assert.deepEqual(render([[...wall, { ...style, frame: style.base }]]).tint, original.tint)
+  for (let i = 0; i < green.position.length; i += 3) {
+    if (green.position[i + 1] > 2.55 || green.position[i + 2] > 0.34)
+      assert.deepEqual(green.tint.slice(i, i + 3), original.tint.slice(i, i + 3))
+  }
+})
+
 test('inserting a neighbor does not restyle an existing wall', () => {
   const first = render([wall])
   const second = render([[8, 5, 1.2, 7, 'General Store', 'shop'], wall])

@@ -84,7 +84,7 @@ export function review(task, edits) {
     if ('remove' in e && (e.remove !== true || 'name' in e || 'style' in e))
       throw Error('use remove:true by itself')
     if ('style' in e) {
-      fields(e.style, ['base', 'ink', 'door', 'awning', 'canopy', 'rail'])
+      fields(e.style, ['base', 'ink', 'frame', 'door', 'awning', 'canopy', 'rail'])
       if (e.style.canopy && e.style.awning && e.style.awning !== 'none')
         throw Error('choose one awning or canopy')
       for (const [k, v] of Object.entries(e.style)) {

@@ -341,6 +341,7 @@ export function shopfronts(signs, mesh, material) {
       awning = fabric ? (shade === 0 ? 'striped' : 'flat') : 'none',
     } = style ?? {}
     const tone = parseInt(base.slice(1), 16),
+      frame = style?.frame ? parseInt(style.frame.slice(1), 16) : tone,
       trim = parseInt(ink.slice(1), 16)
     const left = (i % columns) * 256,
       top = Math.floor(i / columns) * 64
@@ -381,10 +382,10 @@ export function shopfronts(signs, mesh, material) {
     }
     // Project the frame out from the wall. Each stile has a pair of reveals
     // so the recessed glass and window furniture read in a side-on walk too.
-    panel(-half, half, -0.68, bottom, 0.15, tone)
+    panel(-half, half, -0.68, bottom, 0.15, frame)
     panel(-half, half, 1.73, bottom, 0.25, 0x495c62)
-    panel(-half, half, 1.7, 1.8, 0.315, tone)
-    panel(-half, half, bottom - 0.095, bottom, 0.315, tone)
+    panel(-half, half, 1.7, 1.8, 0.315, frame)
+    panel(-half, half, bottom - 0.095, bottom, 0.315, frame)
     function side(u, lo, hi, back, front, color) {
       quad(
         [
@@ -412,9 +413,9 @@ export function shopfronts(signs, mesh, material) {
       display = 0
     for (let j = 0; j <= 3; j++) {
       const a = edge + stile
-      panel(edge, a, -0.68, bottom, 0.32, tone)
-      side(edge, -0.68, bottom, j === 0 ? 0 : 0.15, 0.32, tone)
-      side(a, -0.68, bottom, j === 3 ? 0 : 0.15, 0.32, tone)
+      panel(edge, a, -0.68, bottom, 0.32, frame)
+      side(edge, -0.68, bottom, j === 0 ? 0 : 0.15, 0.32, frame)
+      side(a, -0.68, bottom, j === 3 ? 0 : 0.15, 0.32, frame)
       if (j === 3) break
       const isDoor = j === door
       const b = a + (isDoor ? doorWidth : windowWidth)
@@ -434,11 +435,11 @@ export function shopfronts(signs, mesh, material) {
       )
       if (isDoor) {
         panel(a, b, -0.58, -0.44, 0.19, 0x988f7d)
-        panel(a, b, 0.1, 0.17, 0.2, tone)
+        panel(a, b, 0.1, 0.17, 0.2, frame)
         panel(a + 0.11, a + 0.16, 0.17, 0.78, 0.24, 0xe5c58c)
         panel(a, b, 1.45, 1.49, 0.2, trim, 9)
       } else {
-        panel(a, b, -0.68, -0.15, 0.305, tone)
+        panel(a, b, -0.68, -0.15, 0.305, frame)
         quad(
           [
             [a, -0.15, 0.16],
@@ -465,7 +466,7 @@ export function shopfronts(signs, mesh, material) {
             lit ? 9 : 0,
             warm ? 0x988373 : 0x80969d,
           )
-          panel((a + b) / 2 - 0.026, (a + b) / 2 + 0.026, 1.8, bottom - 0.095, 0.285, tone)
+          panel((a + b) / 2 - 0.026, (a + b) / 2 + 0.026, 1.8, bottom - 0.095, 0.285, frame)
         } else if (!style?.rail) {
           panel(a, b, 1.805, 1.85, 0.27, trim)
         }

@@ -28,6 +28,13 @@ const edit = {
   style: { door: 'right' },
 }
 
+test('a reviewed surround can differ from the sign paint', () => {
+  const task = catalog(sample).tasks.get('100002-b-street')
+  const style = { base: '#fbf1de', frame: '#428563' }
+  review(task, [{ ...edit, style }])
+  assert.deepEqual(task.shops.find((shop) => shop.id === edit.id).edit.style, style)
+})
+
 test('workers own disjoint reproducible subsets independent of catalog order and completion', () => {
   const { tasks } = reviewed(),
     all = []
@@ -48,6 +55,7 @@ test('wrong owners, stale names, duplicate edits, malformed evidence and unsuppo
     { expected: 'Old name' },
     { style: { door: 'behind' } },
     { style: { base: 'red' } },
+    { style: { frame: '#123' } },
     { style: { depth: 8 } },
     { style: { canopy: 'round', awning: 'striped' } },
     { style: { canopy: 'square' } },

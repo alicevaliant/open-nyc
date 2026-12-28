@@ -18,6 +18,7 @@ Evidence alone can confirm an existing sign. To change it, add only supported fi
 | --- | --- |
 | `name` | Replacement text, up to 38 characters |
 | `style.base`, `style.ink` | Background and lettering colors in `#rrggbb` |
+| `style.frame` | Window surrounds and door frame in `#rrggbb` when they differ from the sign background. Defaults to `style.base`. |
 | `style.door` | `left`, `center` or `right` **as you face the shop from the sidewalk** |
 | `style.awning` | `none`, `flat` (solid fabric on a slope) or `striped` |
 | `style.canopy` | `round` above the door, instead of a flat or striped awning |
