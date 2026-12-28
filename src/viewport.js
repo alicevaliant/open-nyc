@@ -212,6 +212,8 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
           }
           if (name === 'broadwayEl') district.station = object
           if (name === 'jTrain') district.train = object
+          if (batch.dayCount != null)
+            district.nightOverlay = { geometry: object.geometry, dayCount: batch.dayCount }
           group.add(object)
           if (!['jTrain', 'terminal', 'oneWTC', 'radioRoof'].includes(name))
             district.surfaces.push(walkSurface(name, batch))
@@ -220,6 +222,10 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
       if (district.group) district.group.visible = near(p) && (!district.illustration || illustrated)
       if (district.group?.visible && district.groves)
         for (const stand of district.groves) updateStand(stand, p)
+      if (district.nightOverlay) {
+        const { geometry, dayCount } = district.nightOverlay
+        geometry.setDrawRange(0, uniforms.night.value ? Infinity : dayCount)
+      }
       if (district.train) district.train.visible = !uniforms.cutaway.value
     }
   }

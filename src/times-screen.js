@@ -3,9 +3,9 @@ export const monitor = 9.0625
 
 // Alice Valiant's eye sigil. Mirror the first cubic of the 800-unit master
 // across both axes, with a 52-unit stroke and round joins at the two tips.
-export function eyeScreen({ face }, x, y, w, h) {
-  const scale = Math.min(w, h) / 950
-  const point = (a, b) => [x + a * scale, y + h / 2 + (b - 8) * scale, 0.81]
+export function eyeScreen({ face }, x, y, radius) {
+  const scale = radius / 455
+  const point = (a, b) => [x + a * scale, y + (b - 8) * scale, 0.99]
   const draw = (points) => face(points, 0x171717, monitor)
   for (const side of [-1, 1]) {
     for (const half of [-1, 1]) {

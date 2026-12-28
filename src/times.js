@@ -69,7 +69,6 @@ function poster(f, x, y, w, h, title, bottom, top, accent) {
   panel(x, y - 0.26, 0.72, w + 0.52, h + 0.52, ink, 0.76)
   panel(x, y - 0.16, 0.735, w + 0.32, h + 0.32, steel)
   panel(x, y, 0.77, w, h, [bottom, bottom, top, top], 0, monitor)
-  if (title === 'EYE') return eyeScreen(f, x, y, w, h)
   if (title === 'RAIL' || title === 'VEIL' || title === 'FIZZ')
     return campaign(f, x, y, w, h, title, text)
   const band = (cx, cy, d, width, height, color) => panel(cx, cy, d, width, height, color, 0, monitor)
@@ -144,9 +143,11 @@ function poster(f, x, y, w, h, title, bottom, top, accent) {
       face([[x, cy, 0.83], p(i), p(i + 0.7)], i % 2 ? accent : white, monitor)
     }
     disc(x, cy, 0.88, r * 0.165, pink)
-    disc(x, cy, 0.94, r * 0.122, white)
+    const radius = r * 0.122
+    disc(x, cy, 0.94, radius, 0xffffff)
     screenText(f, title, x, y + h * 0.306, 0.87, w * 0.9, h * 0.162, white, 1.3)
     screenText(f, 'SQUARE', x, y + h * 0.146, 0.87, w * 0.9, h * 0.12, accent)
+    return () => eyeScreen(f, x, cy, radius)
   } else if (title === 'MOON' || title === 'CITY') {
     const cy = y + h * 0.45
     disc(x, cy, 0.83, r * 0.27, accent)
@@ -189,7 +190,7 @@ function poster(f, x, y, w, h, title, bottom, top, accent) {
 function northEnd(wall) {
   const f = wall(3553, 1083, 3591, 1099)
   const x = f.span / 2
-  poster(f, x, 19.7, 17.62, 19, 'TIMES', 0x581668, 0x151a77, aqua)
+  const drawEye = poster(f, x, 19.7, 17.62, 19, 'TIMES', 0x581668, 0x151a77, aqua)
   poster(f, x, 39.8, 17.62, 22.2, 'FIZZ', 0x0789b8, 0xa9f1e8)
   poster(f, x, 63.2, 17.09, 20, 'CITY', 0x3310ae, 0x061545, pink)
   for (const y of [18.4, 39, 62.3, 83.5]) {
@@ -216,14 +217,14 @@ function northEnd(wall) {
     }
   }
   const base = wall(3548, 1105, 3570, 1118)
-  poster(base, base.span / 2, 6.25, base.span - 0.35, 10.6, 'EYE', 0xffffff, 0xffffff)
-  for (const side of [wall(3557, 1085, 3548, 1105), wall(3570, 1118, 3584, 1096)]) {
+  for (const side of [base, wall(3557, 1085, 3548, 1105), wall(3570, 1118, 3584, 1096)]) {
     poster(side, side.span / 2, 6.25, side.span - 0.35, 10.6, 'JAZZ', 0x400936, 0xf03c48, gold)
   }
   for (const y of [5.66, 17.16]) {
     base.panel(base.span / 2, y, 1.42, base.span + 1.12, 0.51, ink, 1.55)
     base.panel(base.span / 2, y + 0.15, 1.46, base.span + 1, 0.14, gold, 0, glow)
   }
+  return drawEye
 }
 
 // TSX: one continuous LED skin around 47th, not a grid of posters. Follow
@@ -377,7 +378,7 @@ function marquees(m) {
   const wide = (f, y, h, ...art) => poster(f, f.span / 2, y, f.span - 0.9, h, ...art)
   seating(wall(3407, 1406, 3414, 1384))
   seating(wall(3463, 1346, 3451, 1365))
-  northEnd(wall)
+  const drawEye = northEnd(wall)
   theater(wall)
   const palace = wall(3579, 1246, 3559, 1282)
   wide(palace, 6.45, 21.55, 'VEIL', 0x120d2e, 0x4b3275)
@@ -488,6 +489,7 @@ function marquees(m) {
       if (j < 3) ball.face([a, c, d], (i + j) % 2 ? 0x4587ff : pink, glow)
     }
   }
+  return drawEye
 }
 
 const grade = -0.672
@@ -674,9 +676,12 @@ function monument(m, a, b, cross) {
 
 export function times() {
   const m = new Batch()
-  marquees(m)
+  const drawEye = marquees(m)
   duffy(m)
   monument(m, 3526, 1192, true)
   monument(m, 3497, 1265, false)
-  return m.pack()
+  // Keep the night overlay last so switching modes needs only a draw range.
+  const dayCount = m.indices.length
+  drawEye()
+  return { ...m.pack(), dayCount }
 }

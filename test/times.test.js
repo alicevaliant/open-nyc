@@ -210,7 +210,7 @@ test('plaza furniture has no stretched faces across the apron or suspended rails
   assert.ok(panels > 500)
 })
 
-test('the small white monitor has only the dark eye outline and circular iris', () => {
+test('only the night range adds the eye to the white sunburst over Duffy Square', () => {
   const points = []
   eyeScreen(
     {
@@ -221,27 +221,25 @@ test('the small white monitor has only the dark eye outline and circular iris', 
       },
     },
     0,
-    -467,
-    950,
-    950,
+    8,
+    455,
   )
   const radii = points.map(([x, y]) => Math.hypot(x, y))
   close(Math.max(...radii), 395)
   close(Math.min(...radii), 97)
   close(Math.max(...points.map(([, y]) => y)), 250)
-  const screen = []
-  for (let i = 0; i < position.length; i += 3)
-    if (
-      detail[i + 2] === monitor &&
-      position[i + 2] < -5050 &&
-      position[i] > 1600 &&
-      position[i] < 1620 &&
-      position[i + 1] < 17
-    ) {
-      if (tint[i] === 23 && tint[i + 1] === 23 && tint[i + 2] === 23) screen.push(i)
-      close(detail[i + 1], position[i + 1])
-    }
-  assert.equal(screen.length, points.length)
+  const night = new Set(index.subarray(batch.dayCount))
+  assert.equal(night.size, points.length)
+  assert.ok(index.subarray(0, batch.dayCount).every((i) => !night.has(i)))
+  const cx = (Math.hypot(38, 16) * unit) / 2
+  for (let i = 0; i < position.length; i += 3) {
+    const eye = detail[i + 2] === monitor && tint[i] === 23 && tint[i + 1] === 23 && tint[i + 2] === 23
+    assert.equal(eye, night.has(i / 3))
+    if (!eye) continue
+    assert.ok(position[i + 2] < -5060 && position[i] > 1610 && position[i] < 1620)
+    close(detail[i + 1], position[i + 1])
+    assert.ok(Math.hypot(detail[i] - cx, detail[i + 1] - 33.57) < 2)
+  }
   function close(a, b) {
     assert.ok(Math.abs(a - b) < 1e-5)
   }
