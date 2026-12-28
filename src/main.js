@@ -246,7 +246,8 @@ addEventListener('hashchange', () => {
   if (plan.open) plan.close()
   if (!next) {
     if (mapLink()) return openPlan(mapLink())
-    if (subwayLink()) return showSubway(subwayLink())
+    const station = subwayLink()
+    if (station) return showSubway(station.id, station.platform)
     visit(linkedPlace() || places[0])
     if (selected.walk) toggleWalk()
     return
@@ -298,6 +299,11 @@ function visit(place) {
 }
 $('#home').onclick = () => visit(places[0])
 $('#reset').onclick = () => {
+  if (rail?.below) {
+    releaseControls()
+    rail.reset()
+    return invalidate()
+  }
   if (!walking) return focus ? recenter() : visit(selected)
   releaseControls()
   closeBuilding()
@@ -561,7 +567,7 @@ async function inspectBuilding(x, y, allowMove = false) {
 }
 const pointers = new Map()
 function zoom(x, y, scale) {
-  if (rail?.below) return
+  if (rail?.below) return rail.zoom(scale)
   if (walking) return magnify(view.camera, scale)
   dolly(p, view.camera, view.ground, (2 * x) / innerWidth - 1, 1 - (2 * y) / innerHeight, scale)
 }
@@ -628,7 +634,7 @@ canvas.addEventListener(
   (e) => {
     e.preventDefault()
     const delta = wheelDelta(e)
-    if (!delta || dropTarget || rail?.below) return
+    if (!delta || dropTarget) return
     cancelGlide()
     if (locked) {
       turn(p.yaw, p.pitch, Math.exp(delta))
@@ -827,7 +833,7 @@ addEventListener('keydown', (e) => {
   )
     return
   const k = e.key.toLowerCase()
-  if (rail?.below && [' ', '=', '+', '-', 'b', 'e', 'q'].includes(k)) return
+  if (rail?.below && [' ', 'b', 'e', 'q'].includes(k)) return
   if (k === 'escape') {
     if (document.querySelector('.menu:not([hidden])')) return closeMenus()
     if (document.body.classList.contains('instruments')) return instruments(false)
@@ -853,6 +859,11 @@ addEventListener('keydown', (e) => {
     (k === ' ' && e.target.matches('input'))
   )
     return
+  if (rail?.below && ['+', '=', '-'].includes(k)) {
+    e.preventDefault()
+    rail.zoom(k === '-' ? 1.25 : 0.8)
+    return invalidate()
+  }
   if (k === '/' || k === 'x') {
     e.preventDefault()
     if (!e.repeat) {
@@ -1036,7 +1047,10 @@ setInterval(() => {
   if (failed) invalidate()
 }, 5000)
 function subwayLink() {
-  return /^#subway=([A-Z0-9]+|union-square)$/.exec(location.hash)?.[1]
+  const cutaway = /^#subway=([A-Z0-9]+|union-square)$/.exec(location.hash)
+  if (cutaway) return { id: cutaway[1], platform: false }
+  const platform = /^#platform=([A-Z0-9]+)$/.exec(location.hash)
+  if (platform) return { id: platform[1], platform: true }
 }
 function goToStation(to) {
   clearSelection()
@@ -1116,8 +1130,9 @@ const releaseFlight = phoneControls({
   start: startMotion,
   stop: (key) => keys.delete(key),
 })
+const initialStation = subwayLink()
 if (mapLink()) openPlan(mapLink())
-else if (subwayLink()) showSubway(subwayLink())
+else if (initialStation) showSubway(initialStation.id, initialStation.platform)
 else if (initial && !initial.error) select(initial)
 else if (!initial && selected.tour) tour.start(selected.tour)
 else if (!initial && selected.walk) toggleWalk()

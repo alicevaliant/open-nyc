@@ -168,10 +168,18 @@ export async function subway(view, localOnly, invalidate, go, exit) {
     }
   }
 
+  const more = $('platform-more')
+  function expand(expanded) {
+    more.setAttribute('aria-expanded', String(expanded))
+    more.textContent = expanded ? 'Less' : 'More'
+    if (!expanded) finder.open = false
+    $('rail-panel').scrollTop = 0
+  }
+  more.onclick = () => expand(more.getAttribute('aria-expanded') !== 'true')
   function surface() {
     if (!below) return
     below = false
-    document.body.classList.remove('on-platform')
+    document.body.classList.remove('on-platform', 'open-air')
     $('platform').textContent = 'Platform'
     if (station) renderStation(station)
     invalidate()
@@ -199,12 +207,16 @@ export async function subway(view, localOnly, invalidate, go, exit) {
   function enter() {
     if (below) return center(station)
     center(station)
-    platform ??= platformView(view.scene)
+    platform ??= platformView(view.scene, graph, view.cityMaterial.uniforms)
     platform.enter(station)
     below = true
     $('platform').textContent = 'Cutaway'
-    $('rail-service').textContent = 'Platform · Drag to look · W/S walk · A/D turn'
+    expand(false)
+    $('rail-service').textContent = document.body.classList.contains('phone')
+      ? 'Drag to look · Pinch to zoom'
+      : 'Drag to look · Scroll to zoom · W/S walk · A/D turn · R reset'
     document.body.classList.add('on-platform')
+    document.body.classList.toggle('open-air', station.structure !== 'Subway')
   }
   const union = ['R20', '635', 'L03']
   $('street-exit').onclick = () =>
@@ -323,8 +335,8 @@ export async function subway(view, localOnly, invalidate, go, exit) {
     for (; n < buttons.length; n++) buttons[n].hidden = true
   }
   function update(p, roads) {
+    if (below) return platform.draw(view.camera.aspect, trains)
     model.update(p, roads, active, trains)
-    if (below) return platform.draw(view.camera.aspect)
     if (active) tags(p)
   }
   return {
@@ -337,6 +349,8 @@ export async function subway(view, localOnly, invalidate, go, exit) {
       return below
     },
     surface,
+    zoom: (scale) => platform.zoom(scale),
+    reset: () => platform.reset(),
     move: (...args) => platform.move(...args),
   }
 }

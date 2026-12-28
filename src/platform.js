@@ -1,119 +1,96 @@
 import * as T from 'three'
-import { heading } from './rail.js'
 import { clamp } from './geo.js'
+import { heading } from './rail.js'
+import { magnify } from './zoom.js'
+import { boxes } from './cutaway.js'
+import { stationFinish } from './station-finish.js'
+import { platformStock, stationSection } from './platform-section.js'
 
-// The section is open from above. Only the platform camera sees the enclosing
-// roof and tiled tunnel walls. Its movement stays on the clear side of the posts.
-export function platformView(scene) {
-  const camera = new T.PerspectiveCamera(65, 1, 0.07, 180)
-  camera.layers.set(1)
-  camera.layers.enable(2)
+// Deliberately schematic skyline outside the section, not a second city map.
+// Keep the background behind every platform object even at the ends of the walk.
+function sky(scene, uniforms) {
+  const dome = new T.Mesh(
+    new T.SphereGeometry(170, 32, 16),
+    new T.ShaderMaterial({
+      side: T.BackSide,
+      depthWrite: false,
+      uniforms: { dusk: uniforms.dusk, night: uniforms.night },
+      vertexShader: `varying vec3 ray;
+      void main(){ ray=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+      fragmentShader: `varying vec3 ray;
+      uniform float dusk, night;
+      float hash(float v){return fract(sin(v*33.7)*413.7);}
+      void main(){
+        vec3 d=normalize(ray);
+        float h=smoothstep(0.,.74,d.y);
+        vec3 c=mix(vec3(.95,.94,.86),vec3(.33,.67,.87),h);
+        c=mix(c,mix(vec3(1.,.65,.42),vec3(.31,.39,.64),h),dusk);
+        c=mix(c,mix(vec3(.18,.26,.36),vec3(.018,.046,.09),h),night);
+        float x=atan(d.z,d.x)/6.2831853+.5;
+        for(int i=0;i<2;i++){
+          float u=x*(i==0?74.:41.);
+          float column=floor(u)+17.*float(i);
+          float roof=hash(column)*.18-.067*float(i);
+          float dx=abs(fract(u)-.5);
+          float y=d.y-roof;
+          float front=fract(u);
+          float tank=abs(front-.69);
+          bool tower=hash(column+6.)>.84;
+          if(tower && y>0. && y<.065 && tank<.13){
+            y*=1.4;
+            if(y<.024 && abs(tank-.08)<.013)c=vec3(.14,.19,.24);
+            if(y>=.024 && y<.075)c=vec3(.38,.30,.26)*(1.-.69*night)*(.8+1.6*tank);
+            if(abs(y-.074)<.003 || (y>.074 && y<.091-.15*tank))c=vec3(.15,.21,.27);
+          }
+          if(dx<.47 && (y<0. || (dx<.17 && y<.017 && !tower))){
+            vec3 paint=mix(vec3(.37,.51,.62),vec3(.6,.46,.38),hash(column+27.));
+            if(i==0) paint=mix(paint,vec3(.8,.84,.86),.55);
+            c=paint*(1.-.68*night-.24*dusk);
+            c*=front<.23?.71:1.;
+            vec2 cell=vec2(u*5.-.24,y*35.);
+            if(y<-.014 && fract(cell.x)<.48 && fract(cell.y)<.57){
+              c*=.66;
+              if(hash(floor(cell.x)+floor(cell.y)*23.)>.69) c=mix(c,vec3(1.,.79,.44),max(dusk,night));
+            }
+            if(y>-.008)c*=.65;
+            if(abs(y+.01)<.002)c*=1.22;
+          }
+        }
+        gl_FragColor=vec4(c,1.);
+      }`,
+    }),
+  )
+  dome.layers.set(2)
+  scene.add(dome)
+  return dome
+}
+
+// The x-ray camera only sees layer 0. The platform camera sees one local
+// station, even where several schematic platforms occupy the same point.
+export function platformView(scene, graph, uniforms) {
+  const camera = new T.PerspectiveCamera(65, 1, 0.07, 200)
+  camera.layers.set(2)
   const shell = new T.Group()
   scene.add(shell)
-  const sheet = document.createElement('canvas')
-  sheet.width = 1024
-  sheet.height = 160
-  const texture = new T.CanvasTexture(sheet)
-  const ctx = sheet.getContext('2d')
-  const sign = new T.MeshBasicMaterial({ map: texture, side: T.DoubleSide })
-  const board = new T.PlaneGeometry(4.8, 0.75)
-  const brick = new T.ShaderMaterial({
-    vertexShader: `varying vec2 xy;
-    void main(){xy=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-    fragmentShader: `varying vec2 xy;
-    void main(){
-      vec2 st=xy*vec2(146./.32,5./.16);
-      st.x+=.5*mod(floor(st.y),2.);
-      vec2 seams=smoothstep(vec2(.43),vec2(.49),abs(fract(st)-.5));
-      vec3 c=abs(xy.y-.092)<.07?vec3(.12,.32,.33):vec3(.71,.70,.63);
-      float lamp=.72+.21*cos((xy.x*146.+4.)*.7854);
-      gl_FragColor=vec4(c*(1.-.32*max(seams.x,seams.y))*lamp*smoothstep(-.55,-.1,xy.y),1.);
-    }`,
-    side: T.DoubleSide,
-  })
-  function add(mesh, x, y, z, turn = 0) {
-    mesh.layers.set(2)
-    mesh.position.set(x, y, z)
-    mesh.rotation.y = turn
-    shell.add(mesh)
-    return mesh
-  }
-  const wall = new T.PlaneGeometry()
-  const ceiling = new T.MeshBasicMaterial({ color: 0x111c25 })
-  const unit = new T.BoxGeometry()
-  const girder = new T.MeshBasicMaterial({ color: 0x385061 })
-  const tubes = new T.InstancedMesh(unit, new T.MeshBasicMaterial({ color: 0xfff4d8 }), 72)
-  add(tubes, 0, 0, 0)
-  const ribs = new T.InstancedMesh(unit, girder, 60)
-  add(ribs, 0, 0, 0)
-  const roof = add(new T.Mesh(unit, ceiling), 0, 5.55, 0)
-  const sides = []
-  for (const side of [-1, 1]) {
-    const face = (-side * Math.PI) / 2
-    const tiles = add(new T.Mesh(wall, brick), 0, 2.5, 0, face)
-    tiles.scale.set(146, 5, 1)
-    sides.push({
-      side,
-      tiles,
-      signs: [-56, -32, -8, 8, 32, 56].map((z) => add(new T.Mesh(board, sign), 0, 3, z, face)),
-    })
-  }
-  const hanging = [-8, 8, 32].map((z) => add(new T.Mesh(board, sign), 0, 4.15, z))
-  let u, v, yaw, pitch, offset
+  const section = boxes(shell, 2400)
+  const stock = platformStock(shell, graph)
+  const finish = stationFinish(shell)
+  const backdrop = sky(shell, uniforms)
+  let station, u, v, yaw, pitch, offset
   function enter(stop) {
-    shell.position.set(stop.x, stop.y, stop.z)
-    shell.rotation.y = heading(stop)
-    const width = stop.islands === 2 ? 12.7 : 6.4
-    roof.scale.set(width * 2, 0.7, 150)
-    for (const { side, tiles, signs } of sides) {
-      tiles.position.x = side * width
-      for (const s of signs) s.position.x = side * (width - 0.04)
-    }
-    ctx.fillStyle = '#071015'
-    ctx.fillRect(0, 0, 1024, 160)
-    ctx.fillStyle = '#ffbb57'
-    ctx.fillRect(0, 0, 1024, 8)
-    ctx.fillStyle = 'white'
-    ctx.font = 'bold 83px sans-serif'
-    ctx.textAlign = 'center'
-    ctx.fillText(stop.name, 512, 113, 956)
-    texture.needsUpdate = true
-    const matrix = new T.Matrix4()
-    let count = 0
-    function beam(x, y, z, w, h, d) {
-      ribs.setMatrixAt(count++, matrix.makeScale(w, h, d).setPosition(x, y, z))
-    }
-    for (let i = -68; i <= 68; i += 8) beam(0, 4.99, i, width * 2, 0.38, 0.32)
-    for (const side of [-1, 1]) {
-      for (const d of [0.5, 1, 1.5]) beam(side * (width - d), 4.69, 0, 0.15, 0.15, 144)
-      for (let i = -68; i <= 68; i += 8) beam(side * (width - 0.13), 2.41, i, 0.28, 4.82, 0.31)
-    }
-    let lights = 0
-    for (const island of stop.islands === 2 ? [-6.3, 6.3] : [0]) {
-      for (const side of [-1, 1])
-        for (let z = -68; z <= 68; z += 8) {
-          tubes.setMatrixAt(
-            lights++,
-            matrix.makeScale(0.28, 0.11, 5.6).setPosition(island + side * 1.68, 4.54, z),
-          )
-        }
-    }
-    tubes.count = lights
-    tubes.instanceMatrix.needsUpdate = true
-    tubes.boundingSphere = null
-    ribs.count = count
-    ribs.instanceMatrix.needsUpdate = true
-    ribs.boundingSphere = null
+    station = stop
+    stationSection(section, stop, finish)
+    backdrop.rotation.y = -heading(stop)
+    backdrop.visible = stop.structure !== 'Subway'
     offset = stop.islands === 2 ? 6.3 : 0
-    for (const label of hanging) {
-      label.position.x = offset + (offset ? -1.42 : 1.42)
-      label.scale.setScalar(0.56)
-    }
+    reset()
+  }
+  function reset() {
+    camera.zoom = 1
     u = offset ? -1.64 : 1.64
-    v = 14
-    yaw = offset ? -0.19 : 0.19
+    v = 15.6
+    yaw = offset ? 0.07 : -0.07
     pitch = 0.035
-    shell.visible = stop.structure === 'Subway'
   }
   function move(forward, right, turn, tilt) {
     u = clamp(
@@ -125,17 +102,15 @@ export function platformView(scene) {
     yaw += turn
     pitch = clamp(pitch + tilt, -1.42, 1.42)
   }
-  function draw(aspect) {
+  function draw(aspect, trains) {
+    stock(station, trains)
     camera.aspect = aspect
     camera.fov = aspect < 1 ? 78 : 62
     camera.updateProjectionMatrix()
-    const a = shell.rotation.y
-    camera.position
-      .set(offset + u, 3.18, v)
-      .applyAxisAngle(new T.Vector3(0, 1, 0), a)
-      .add(shell.position)
-    camera.rotation.set(-pitch, a - yaw, 0, 'YXZ')
+    camera.position.set(offset + u, 3.18, v)
+    backdrop.position.copy(camera.position)
+    camera.rotation.set(-pitch, -yaw, 0, 'YXZ')
     return camera
   }
-  return { enter, move, draw }
+  return { enter, move, draw, reset, zoom: (scale) => magnify(camera, scale) }
 }

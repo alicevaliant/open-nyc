@@ -20,7 +20,7 @@ function stripe(route) {
 
 // A single instanced draw per layer. Draw the section after the opaque city,
 // retaining its color but starting fresh depth for the rails and rolling stock.
-function boxes(group, limit, order) {
+export function boxes(group, limit, order = 0) {
   const material = new T.ShaderMaterial({
     vertexShader: `varying vec3 shade;
       varying vec2 paving;
@@ -57,7 +57,7 @@ function boxes(group, limit, order) {
   const mesh = new T.InstancedMesh(new T.BoxGeometry(), material, limit)
   mesh.count = 0
   mesh.frustumCulled = false
-  mesh.layers.enable(1)
+  if (!order) mesh.layers.set(2)
   mesh.renderOrder = order
   mesh.setColorAt(0, new T.Color())
   if (order === 1)
@@ -72,7 +72,10 @@ function boxes(group, limit, order) {
     color = new T.Color()
   function frame({ x, y, z, dx, dz }) {
     return (u, v, h, width, length, height, rgb) => {
-      if (mesh.count >= limit) return
+      if (mesh.count >= limit) {
+        if (!order) throw new RangeError('Platform instance budget exceeded')
+        return
+      }
       matrix.set(
         dz * width,
         0,
@@ -112,37 +115,60 @@ function boxes(group, limit, order) {
   }
 }
 
-function platform(batch, s, offset) {
+function island(batch, s, offset) {
   const angle = heading(s),
     dx = Math.sin(angle),
     dz = Math.cos(angle)
   const box = batch.frame({ ...s, x: s.x + offset * dz, z: s.z - offset * dx, dx, dz })
+  platform(box, offset, stripe(s.path.route))
+}
+
+export function platform(box, offset, accent, detailed = false) {
   box(0, 0, 0.85, 5.6, 146, 1.3, 0x91a7b6)
   for (const side of [-1, 1]) box(2.61 * side, 0, 1.55, 0.36, 146, 0.1, 0xffdb62)
-  const accent = stripe(s.path.route)
   for (let v = -68; v <= 68; v += 8) {
+    // Leave both stair flights and the headroom above them clear.
+    if (Math.abs(v) === 44 || Math.abs(v) === 52) continue
     box(0, v, 3.1, 0.34, 0.36, 3.2, 0x2b5864)
     box(0, v, 4.7, 4.7, 0.26, 0.24, 0x324f63)
     box(0, v, 4.85, 3.9, 0.16, 0.1, 0xfff1cf)
     box(0, v, 2.9, 0.4, 0.4, 0.78, accent)
-    if (Math.abs(v) <= 36) {
+    if (detailed) {
+      for (const side of [-1, 1]) {
+        box(0, v + side * 0.18, 3.1, 0.43, 0.05, 3.2, 0x204452)
+        box(side * 0.45, v, 4.47, 0.65, 0.26, 0.25, 0x274655)
+      }
+      box(0, v, 1.69, 0.55, 0.55, 0.38, 0x182931)
+      box(0, v, 4.31, 0.54, 0.53, 0.15, 0x54717c)
+    }
+    if (Math.abs(v) <= 36 && detailed) {
+      for (const side of [-1, 1]) {
+        box(0, v + 2 + side, 1.76, 0.85, 0.09, 0.5, 0x182c35)
+        for (let i = 0; i < 4; i++)
+          box(side * (0.1 + i * 0.123), v + 2, 1.98, 0.112, 2.58, 0.085, 0xc58a54)
+      }
+      for (let i = 0; i < 4; i++) box(0, v + 2, 2.09 + i * 0.124, 0.09, 2.58, 0.108, 0xa8663c)
+      for (const d of [-1.19, 0, 1.19]) box(0, v + 2 + d, 2.06, 0.98, 0.06, 0.085, 0x293741)
+    } else if (Math.abs(v) <= 36) {
       box(0, v + 2, 1.77, 0.58, 0.98, 0.44, 0x344753)
       box(0, v + 2, 2, 1.03, 2.58, 0.13, 0xc59969)
       box(0, v + 2, 2.22, 0.09, 2.58, 0.57, 0x935b39)
     }
   }
   for (const side of [-1, 1]) {
-    const steps = offset ? 36 : 16
-    for (let i = 0; i < steps; i++)
-      box(0, side * (42 + i * 0.36), 1.65 + i * 0.18, 2.55, 0.38, 0.32 + i * 0.36, 0xd3dee3)
+    const steps = offset ? 36 : 22
+    for (let i = 0; i < steps; i++) {
+      const height = (i + 1) * 0.18
+      box(0, side * (42 + i * 0.36), 1.5 + height / 2, 2.55, 0.36, height, 0xc6d3d6)
+    }
     for (const edge of [-1, 1]) {
       for (let i = 0; i < steps; i += 3)
         box(edge * 1.3, side * (42 + i * 0.36), 2.72 + i * 0.18, 0.08, 1.12, 0.14, 0x91acbc)
       for (let i = 0; i < steps; i += 9)
         box(edge * 1.3, side * (42 + i * 0.36), 2.12 + i * 0.18, 0.08, 0.08, 1.22, 0x738996)
     }
-    box(0, side * 48, 4.5, 3, 0.15, 1.1, 0x10293d)
-    box(0, side * 48, 5.05, 3, 0.16, 0.15, accent)
+    box(0, side * 41.6, 4.5, 3, 0.15, 0.84, 0x10293d)
+    box(0, side * 41.6, 4.95, 3, 0.16, 0.1, accent)
   }
 }
 
@@ -215,7 +241,7 @@ function infrastructure(batch, graph, p) {
   const nearby = [...graph.stops.values()].filter((s) => s.path && dist(s) < 550)
   if (nearby.some((s) => s.islands === 2)) gallery(batch, graph)
   for (const s of nearby)
-    for (const offset of s.islands === 2 ? [-6.3, 6.3] : [0]) platform(batch, s, offset)
+    for (const offset of s.islands === 2 ? [-6.3, 6.3] : [0]) island(batch, s, offset)
   const seen = new Set()
   const paths = []
   for (const path of graph.paths.values()) {
@@ -239,7 +265,7 @@ function infrastructure(batch, graph, p) {
   batch.commit()
 }
 
-function carriage(box, route, near, first, last) {
+export function carriage(box, route, near, first, last, detailed = false) {
   box(0, 0, 2.12, 2.9, 15.35, 3.16, 0xdde7ee)
   box(0, 0, 0.62, 2.42, 14.9, 0.7, 0x27323c)
   box(0, 0, 3.74, 2.48, 15.1, 0.26, 0xafc3cf)
@@ -249,9 +275,21 @@ function carriage(box, route, near, first, last) {
     for (const v of [-5, 0, 5]) {
       box(0, v, 2.14, 3, 1.38, 2.85, 0x91a8b5)
       for (const side of [-1, 1]) box(0, v + side * 0.33, 2.6, 3.04, 0.47, 0.88, 0x172836)
+      if (detailed) {
+        box(0, v, 2.16, 3.02, 0.035, 2.76, 0x233749)
+        for (const side of [-1, 1]) {
+          box(0, v + side * 0.69, 2.17, 3.01, 0.038, 2.72, 0x364a55)
+          box(0, v + side * 1.62, 2.87, 3, 1.28, 0.09, 0xfff9da)
+          box(0, v + side * 1.98, 2.29, 3, 0.48, 0.25, 0xb28158)
+        }
+      }
       box(0, v, 3.99, 1.6, 2.6, 0.24, 0x768a9d)
       for (const side of [-1, 1]) box(0, v + side * 1.63, 2.56, 2.99, 1.3, 0.81, 0xffeab0)
     }
+  }
+  if (detailed) {
+    for (let i = 0; i < 4; i++) box(0, 0, 1.21 + i * 0.14, 2.95, 15.2, 0.05, 0x8ea4b0)
+    box(0, 0, 3.48, 2.94, 15.2, 0.07, 0xf6fafb)
   }
   if (first || last) {
     const v = first ? 7.71 : -7.71
@@ -295,7 +333,6 @@ function rollingStock(batch, graph, trains, p) {
 
 export function subwayModel(view, graph) {
   const group = new T.Group()
-  group.layers.enable(1)
   group.renderOrder = 20
   group.visible = false
   view.scene.add(group)

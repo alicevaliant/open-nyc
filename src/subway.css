@@ -366,7 +366,10 @@
     max-height: 104px;
   }
 }
-.on-platform :is(#deck, #map, #hint, aside, #rail-tags, #walk, #open-atlas, #labels, #light) {
+.on-platform :is(#message, #deck, #map, #hint, aside, #rail-tags, #walk, #open-atlas, #labels) {
+  display: none;
+}
+.on-platform:not(.open-air) #light {
   display: none;
 }
 .on-platform #explore {
@@ -378,4 +381,27 @@
 }
 .on-platform #platform {
   background: var(--accent);
+}
+
+body:not(.on-platform) #platform-more {
+  display: none;
+}
+.on-platform #rail-panel:has(#platform-more[aria-expanded='false'])
+  :is(#rail-service, #rail-finder, #junction, #train-status, #find-train, small) {
+  display: none;
+}
+.on-platform #rail-station {
+  flex-flow: row wrap;
+  align-items: center;
+  column-gap: 8px;
+}
+.on-platform #rail-station-name {
+  padding-right: 0;
+}
+.on-platform #rail-actions {
+  flex-wrap: wrap;
+}
+.on-platform #rail-actions button {
+  min-height: 42px;
+  padding-inline: 7px;
 }
