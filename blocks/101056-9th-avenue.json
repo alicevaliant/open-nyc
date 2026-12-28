@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1026492-112341--529571",
+    "expected": "Mari",
+    "source": "https://commons.wikimedia.org/wiki/File:Mari_Restaurant_NYC_2023.jpg",
+    "date": "2026-12-28",
+    "note": "Transpoman’s 2023 photo identifies Mari at 679 Ninth Avenue. White script sits on a dark lintel over central glazed doors, with no fabric awning. The model uses those colors, not the script or its exact size. The stair rails and patterned side panels are not modeled.",
+    "style": {
+      "base": "#29292c",
+      "ink": "#fffdf8",
+      "door": "center",
+      "awning": "none"
+    }
+  }
+]

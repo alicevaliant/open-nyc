@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1019487-229576--400648",
+    "expected": "Peter Dillon's",
+    "source": "https://commons.wikimedia.org/wiki/File:Peter_Dillon%27s_Pub,_NYC_(4353924854).jpg",
+    "date": "2026-12-28",
+    "note": "Jazz Guy’s 2010 photograph shows Peter Dillon’s blue woodwork, gold lettering and rounded blue canopy over the entrance between two windows. The canopy reads 130; a nearby plate links East 40th to 353 Lexington. Navy approximates both the blue trim and darker fascia. Canopy length is not measured.",
+    "style": {
+      "base": "#193d77",
+      "ink": "#f3cf8e",
+      "door": "center",
+      "canopy": "round"
+    }
+  }
+]

@@ -1,0 +1,15 @@
+[
+  {
+    "id": "3325275-639711-156772",
+    "expected": "Bushwick Bakery",
+    "source": "https://bushwickdaily.com/restaurants/2814-newly-opened-bushwick-bakery-promises-to-deliver-high-quality-affordable-baked-goods-to-residents-and-restaurants-alike/",
+    "date": "2026-12-28",
+    "note": "Jeremy Nguyen for Bushwick Daily, published 2015. At Central and Starr, blue trim frames a recessed entry between two windows. No extended fabric awning is visible. The blue approximates the upper trim; the photo does not establish fascia lettering or current conditions.",
+    "style": {
+      "base": "#293770",
+      "door": "center",
+      "awning": "none",
+      "frame": "#2148a3"
+    }
+  }
+]

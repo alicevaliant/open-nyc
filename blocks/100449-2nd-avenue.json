@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1006309-135950--157983",
+    "expected": "Crossroads",
+    "source": "https://commons.wikimedia.org/wiki/File:Crossroads_fashion_2d_Av_2024_jeh.jpg",
+    "date": "2026-12-28",
+    "note": "Jim.henderson’s 2024 photo shows white Crossroads lettering on dark blue and a rounded canopy marked 122 2nd Ave. over the door left of the main display. The canopy depth and door offset are approximate. The narrow side sign and graphics are omitted.",
+    "style": {
+      "base": "#242941",
+      "ink": "#f6f6f4",
+      "door": "left",
+      "canopy": "round"
+    }
+  }
+]

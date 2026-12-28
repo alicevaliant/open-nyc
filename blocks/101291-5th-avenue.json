@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1035768-247784--533932",
+    "expected": "Omega",
+    "source": "https://commons.wikimedia.org/wiki/File:Omega_Boutique_(51396233684).jpg",
+    "date": "2026-12-28",
+    "note": "The 2021 photograph by ajay_suresh shows gold letters on a pale stone fascia, a display to the left and recessed doors to the right beside the number 711. The darker gold approximates the metal in shadow. The photo does not give exact dimensions.",
+    "style": {
+      "base": "#e4dac7",
+      "ink": "#755127",
+      "door": "right",
+      "awning": "none"
+    }
+  }
+]
