@@ -31,6 +31,13 @@ export function wheelZoom() {
   }
 }
 
+// At street level use the lens, never a dolly through the scene. Three
+// applies camera.zoom to the projection used for picking as well as drawing.
+export function magnify(camera, scale) {
+  camera.zoom = clamp(camera.zoom / scale, 1, 4)
+  camera.updateProjectionMatrix()
+}
+
 // x and y are normalized device coordinates. Travel down the pointer ray,
 // preserving the projected position of everything on it. For sky and shallow
 // rays, limit lateral travel to four metres per metre of altitude change.

@@ -1,3 +1,5 @@
+import { monitor } from './times-screen.js'
+
 // Fitted architecture and night lighting for One Times Square at the head of
 // the square. Footprint 1092857440 (OFM 14/4824/6157) rises 111 m; the mapped
 // mast at 3230,1912 carries the 131 m ball. The 139 ft mast, 19th-floor
@@ -40,14 +42,14 @@ export function countdown(wall) {
     f.panel(x, 6.1, 0.21, s - 0.28, 1.9, dark)
     f.panel(x, 7.95, 0.24, s - 0.4, 0.16, brass, 0, 0)
     f.panel(x, 10.1, 0.2, s - 0.28, 1.8, ink)
-    f.panel(x, 10.32, 0.235, s - 0.6, 1.32, 0x151a2d)
-    for (const y of [10.17, 11.64]) f.panel(x, y, 0.27, s - 0.46, 0.1, gold, 0, glow)
+    f.panel(x, 10.32, 0.235, s - 0.6, 1.32, 0x151a2d, 0, monitor)
+    for (const y of [10.17, 11.64]) f.panel(x, y, 0.27, s - 0.46, 0.1, gold, 0, monitor)
     const dashes = Math.max(10, Math.floor((s - 0.95) / 0.86))
     for (let i = 0; i < dashes; i++) {
       const color = [gold, white, aqua][(i + index) % 3]
-      f.panel(0.68 + ((s - 1.36) * i) / (dashes - 1), 10.53, 0.28, 0.4, 0.25, color, 0, glow)
+      f.panel(0.68 + ((s - 1.36) * i) / (dashes - 1), 10.53, 0.28, 0.4, 0.25, color, 0, monitor)
       if (i % 2 === index % 2)
-        f.panel(0.68 + ((s - 1.36) * i) / (dashes - 1), 11.04, 0.28, 0.24, 0.22, color, 0, glow)
+        f.panel(0.68 + ((s - 1.36) * i) / (dashes - 1), 11.04, 0.28, 0.24, 0.22, color, 0, monitor)
     }
     f.panel(x, 79.7, 0.2, s - 0.42, 1.15, slate)
     f.panel(x, 80.55, 0.25, s - 0.36, 0.17, brass, 0, 0)
@@ -63,22 +65,22 @@ export function countdown(wall) {
     const s = f.span,
       x = s / 2
     // Integrated LED screen field in a deep steel and brass structural frame.
-    f.panel(x, 82, 0.14, s - 0.74, 24.5, dark)
+    f.panel(x, 82, 0.14, s - 0.74, 24.5, dark, 0, monitor)
     f.panel(x, 81.58, 0.22, s - 0.54, 0.42, steel)
     f.panel(x, 106.5, 0.22, s - 0.54, 0.42, steel)
     for (let i = 0; i <= 4; i++) {
       const px = 0.76 + ((s - 1.52) * i) / 4
       f.panel(px, 82, 0.25, 0.22, 24.5, steel)
       const color = [aqua, white, gold][(i + index) % 3]
-      f.panel(px, 82.8, 0.285, 0.07, 22.9, color, 0, glow)
+      f.panel(px, 82.8, 0.285, 0.07, 22.9, color, 0, monitor)
     }
     for (let row = 0; row < 3; row++) {
       for (let col = 0; col < 4; col++) {
         if ((row * 3 + col + index) % 5 === 3) continue
         const cx = 0.76 + ((s - 1.52) * (col + 0.5)) / 4
         const color = [aqua, white, gold, pink][(row + col * 2 + index) % 4]
-        f.panel(cx, 86.2 + row * 6.8, 0.2, 0.92, 0.22, color, 0, glow)
-        if ((row + col) % 2 === 0) f.panel(cx, 88.6 + row * 6.8, 0.2, 0.55, 0.16, color, 0, glow)
+        f.panel(cx, 86.2 + row * 6.8, 0.2, 0.92, 0.22, color, 0, monitor)
+        if ((row + col) % 2 === 0) f.panel(cx, 88.6 + row * 6.8, 0.2, 0.55, 0.16, color, 0, monitor)
       }
     }
   }

@@ -7,9 +7,10 @@ import { motionKeys, motion } from './keyboard.js'
 import { frameLoop } from './budget.js'
 import { atlas } from './atlas.js'
 import { Vector3 } from 'three'
+import { eye, glide } from './walk.js'
 import { pedestrian } from './pedestrian.js'
 import { viewport } from './viewport.js'
-import { dolly, wheelDelta, wheelZoom } from './zoom.js'
+import { dolly, magnify, wheelDelta, wheelZoom } from './zoom.js'
 import { icon } from './icons.js'
 import { places, unlisted, move, interpolate, constrain, rad } from './geo.js'
 import { localRoute, profile, frameAddress, orbit } from './address.js'
@@ -267,14 +268,17 @@ function setBoost(on) {
   $('#speed').classList.toggle('boosted', boosted)
 }
 function releaseControls() {
+  cancelGlide()
+  tap = null
   wheel.stop()
   keys.clear()
   setBoost(false)
 }
 function cruise(on) {
   cruising = on
+  $('#play').hidden = walking && !on
   icon($('#play i'), on ? 'pause' : 'play')
-  $('#play span').textContent = on ? 'Pause' : walking ? 'Move' : 'Fly'
+  $('#play span').textContent = on ? 'Pause' : 'Fly'
   invalidate()
 }
 function jump(to) {
@@ -299,6 +303,7 @@ function visit(place) {
   } else jump(place.view)
 }
 function play() {
+  cancelGlide()
   if (tour.active) return tour.toggle()
   if (dropTarget) return
   wheel.stop()
@@ -308,9 +313,17 @@ function play() {
 }
 $('#play').onclick = play
 $('#home').onclick = () => visit(places[0])
-$('#reset').onclick = () => (focus ? recenter() : visit(selected))
+$('#reset').onclick = () => {
+  if (!walking) return focus ? recenter() : visit(selected)
+  releaseControls()
+  cruise(false)
+  closeBuilding()
+  Object.assign(p, flight.start)
+  magnify(view.camera, view.camera.zoom)
+}
 $('#north').onclick = () => {
   if (walking) {
+    cancelGlide()
     p.yaw = 0
     invalidate()
   } else if (locked) turn(0, p.pitch)
@@ -457,6 +470,7 @@ for (const el of document.querySelectorAll('[data-menu]')) {
   }
 }
 document.addEventListener('pointerdown', (e) => {
+  cancelGlide()
   if (!e.target.closest('.menu,[data-menu],#searchbox')) closeMenus()
 })
 for (const item of document.querySelectorAll('[data-mode],[data-speed]')) {
@@ -487,14 +501,65 @@ function closeBuilding() {
   building.hidden = true
 }
 $('#close-building').onclick = closeBuilding
-async function inspectBuilding(x, y) {
+// Only preview once the mouse settles. This uses the cheap indexed floors,
+// never a triangle cast against every building on pointermove.
+const targetRing = $('#landing-ring')
+let gliding, previewTimer, targetPoint
+function clearPreview() {
+  clearTimeout(previewTimer)
+  targetRing.hidden = true
+}
+function cancelGlide() {
+  gliding = targetPoint = null
+  clearPreview()
+}
+function groundPath(ndc) {
+  const camera = view.camera
+  return walker.path(new Vector3(ndc.x, ndc.y, 0).unproject(camera).sub(camera.position))
+}
+function showTarget({ x, y, z }) {
+  const point = new Vector3(x, y - eye, z).project(view.camera)
+  targetRing.style.left = `${(1 + point.x) * 50}%`
+  targetRing.style.top = `${(1 - point.y) * 50}%`
+  targetRing.hidden = false
+}
+const screenPoint = (x, y) => ({ x: (2 * x) / innerWidth - 1, y: 1 - (2 * y) / innerHeight })
+canvas.onpointerleave = clearPreview
+addEventListener('resize', clearPreview)
+function preview(e) {
+  clearPreview()
+  if (
+    !walking ||
+    e.pointerType !== 'mouse' ||
+    pointers.size ||
+    gliding ||
+    cruising ||
+    keys.size ||
+    wheel.active
+  )
+    return
+  previewTimer = setTimeout(() => {
+    const path = groundPath(screenPoint(e.x, e.y))
+    if (path) showTarget(path.at(-1))
+  }, 55)
+}
+async function inspectBuilding(x, y, allowMove = false) {
+  cancelGlide()
   closeBuilding()
-  const ndc = { x: (2 * x) / innerWidth - 1, y: 1 - (2 * y) / innerHeight }
+  const ndc = screenPoint(x, y)
   const station = rail?.pick(ndc)
   if (station) return showSubway(station, true)
   const hit = pickBuilding(view.camera, ndc, view.nearbyBuildings())
-  if (!hit) return
   if (cruising) cruise(false)
+  if (!hit) {
+    if (!allowMove || keys.size) return
+    const path = groundPath(ndc)
+    if (!path) return
+    targetPoint = path.at(-1)
+    gliding = glide(p, path, performance.now())
+    invalidate()
+    return
+  }
   const id = pickId
   building.querySelector('h2').textContent = 'Reading building…'
   building.querySelector('.summary').textContent = ''
@@ -521,6 +586,7 @@ async function inspectBuilding(x, y) {
 const pointers = new Map()
 function zoom(x, y, scale) {
   if (rail?.below) return
+  if (walking) return magnify(view.camera, scale)
   dolly(p, view.camera, view.ground, (2 * x) / innerWidth - 1, 1 - (2 * y) / innerHeight, scale)
 }
 function separation() {
@@ -538,7 +604,7 @@ canvas.onpointerdown = (e) => {
 }
 canvas.onpointerup = (e) => {
   if (walking && tap?.pointerId === e.pointerId && Math.hypot(tap.x - e.x, tap.y - e.y) < 6)
-    inspectBuilding(e.x, e.y)
+    inspectBuilding(e.x, e.y, true)
 }
 canvas.onlostpointercapture = (e) => {
   if (tap?.pointerId === e.pointerId) tap = null
@@ -547,12 +613,15 @@ canvas.onlostpointercapture = (e) => {
 canvas.onpointermove = (e) => {
   if (dropTarget) return
   const prev = pointers.get(e.pointerId)
-  if (!prev) return
-  if (tap && Math.hypot(tap.x - e.x, tap.y - e.y) >= 6) tap = null
+  if (!prev) return preview(e)
+  if (tap) {
+    // Don't nudge the view on a slightly unsteady tap.
+    if (Math.hypot(tap.x - e.x, tap.y - e.y) < 6) return
+    tap = null
+  }
   const pinch = pointers.size === 2 ? separation() : 0
   pointers.set(e.pointerId, e)
   if (pinch) {
-    if (walking) return
     const scale = pinch / separation()
     if (locked) return turn(p.yaw, p.pitch, scale)
     const [a, b] = pointers.values()
@@ -561,7 +630,7 @@ canvas.onpointermove = (e) => {
     const scale = 2.8 / innerHeight
     return turn(p.yaw - (e.x - prev.x) * scale, p.pitch - (e.y - prev.y) * scale)
   } else {
-    const sensitivity = (view.camera.fov * rad) / innerHeight
+    const sensitivity = (view.camera.getEffectiveFOV() * rad) / innerHeight
     if (rail?.below) {
       rail.move(0, 0, (prev.x - e.x) * sensitivity, (prev.y - e.y) * sensitivity)
       return invalidate()
@@ -578,7 +647,8 @@ canvas.addEventListener(
   (e) => {
     e.preventDefault()
     const delta = wheelDelta(e)
-    if (!delta || walking || dropTarget || rail?.below) return
+    if (!delta || dropTarget || rail?.below) return
+    cancelGlide()
     if (locked) {
       turn(p.yaw, p.pitch, Math.exp(delta))
       return
@@ -630,8 +700,8 @@ function walkUI() {
   $('#walk').title = walking ? 'Return to flight (G)' : 'Walk nearby (G)'
   $('#play').title = walking ? 'Walk or pause (Space)' : 'Start or pause flight (Space)'
   $('#street-name').hidden = !walking
-  $('#height').title = walking ? 'Walking pace' : 'Altitude'
-  $('#height i').hidden = walking
+  $('#lens').hidden = !walking
+  $('#height').hidden = walking
   releaseControls()
   cruise(false)
 }
@@ -675,12 +745,13 @@ function tryLanding(pending) {
       const { yaw, pitch } = dropTarget.streetView
       Object.assign(p, { yaw, pitch })
     }
+    flight.start = { ...p }
     walking = true
     loadSubway().catch((error) => console.warn('Subway stairs unavailable', error))
     locked = false
     dropTarget = null
     $('#hint').textContent =
-      'Tap a building or subway stair  ·  Drag to look  ·  W/S walk  ·  A/D turn  ·  G to return'
+      'Drag to look  ·  Scroll or pinch to zoom  ·  Tap ground to move  ·  Tap buildings to inspect'
     walkUI()
   } else if (!pending) {
     leaveWalk()
@@ -692,6 +763,15 @@ function tryLanding(pending) {
   }
 }
 $('#walk').onclick = toggleWalk
+function lensStep(scale) {
+  cancelGlide()
+  wheel.stop()
+  magnify(view.camera, scale)
+  invalidate()
+}
+$('#lens-in').onclick = () => lensStep(1 / 1.5)
+$('#lens-out').onclick = () => lensStep(1.5)
+$('#lens-reset').onclick = () => lensStep(view.camera.zoom)
 function streetReadout() {
   const landing = selected.landing ?? selected
   $('#street-name').textContent =
@@ -701,7 +781,7 @@ function streetReadout() {
         ? 'Washington Square Park'
         : walker.label() ||
           (Math.hypot(p.x - 1164, p.z + 2472) < 45 ? 'Union Square Park' : 'Street level')
-  $('#height span').textContent = boosted ? 'Running' : 'On foot'
+  $('#lens-reset').textContent = `${+view.camera.zoom.toFixed(1)}×`
 }
 addEventListener('keydown', (e) => {
   if (
@@ -753,6 +833,7 @@ addEventListener('keydown', (e) => {
   if (e.target.matches('input[type=range]') && k.startsWith('arrow')) return
   if (k === 'shift' || e.shiftKey) setBoost(true)
   if (motionKeys.includes(k)) {
+    cancelGlide()
     tour.stop()
     if (!building.hidden) closeBuilding()
     if (dropTarget || (walking && (k === 'q' || k === 'e'))) return
@@ -877,8 +958,9 @@ function showLabels() {
 function advance(dt) {
   const { forward, climb, turn, tilt } = motion(keys, dt)
   if (rail?.below) return rail.move(forward * dt * (boosted ? 4 : 1.95), 0, turn, tilt)
-  p.yaw += turn
-  p.pitch += tilt
+  const lens = walking ? view.camera.zoom : 1
+  p.yaw += turn / lens
+  p.pitch += tilt / lens
   if (walking) return walker.move(forward + (cruising ? 1 : 0), 0, dt, boosted)
   const step = dt * flightSpeed()
   p.y += climb * step * 125
@@ -894,6 +976,8 @@ function frame(t) {
     const progress = travel.duration ? Math.max(0, Math.min(1, (t - travel.start) / travel.duration)) : 1
     Object.assign(p, interpolate(travel.from, travel.to, progress))
     if (progress === 1) travel = null
+  } else if (gliding) {
+    if (!gliding(reducedMotion.matches ? Infinity : t)) cancelGlide()
   } else if (keys.size || cruising) {
     advance(Math.max(0, dt))
   }
@@ -902,8 +986,9 @@ function frame(t) {
     wheelTime = t
     zoom(wheelX, wheelY, wheel.step(elapsed))
   }
-  const moving = tour.playing || cruising || keys.size > 0 || wheel.active
+  const moving = !!gliding || tour.playing || cruising || keys.size > 0 || wheel.active
   const status = view.draw(p, t, dropTarget || travel?.to, mode, moving)
+  if (gliding) showTarget(targetPoint)
   if (dropTarget) tryLanding(status.pending)
   failed = status.failed || status.photos.failed
   message.hidden =

@@ -1,7 +1,7 @@
 import { parkIndex } from './relief.js'
 import { angle, clamp } from './geo.js'
 import { citySurface } from './surfaces.js'
-import { eye, landing, stride } from './walk.js'
+import { eye, landing, sightline, stride } from './walk.js'
 import { locationLabel } from './wayfinding.js'
 
 // No new loader or animation loop. While landing, the viewport prioritizes
@@ -9,9 +9,9 @@ import { locationLabel } from './wayfinding.js'
 export function pedestrian(view, p) {
   const ground = citySurface(view)
   let arriving = false
-  function surface(x, z) {
+  function surface(x, z, previous = p.y - eye) {
     const y = ground(x, z)
-    return y === null || !view.walkGrade ? y : view.walkGrade(x, z, y, arriving ? undefined : p.y - eye)
+    return y === null || !view.walkGrade ? y : view.walkGrade(x, z, y, arriving ? undefined : previous)
   }
   function nearby(point, reach) {
     const tiles = new Set()
@@ -60,6 +60,7 @@ export function pedestrian(view, p) {
   return {
     drop,
     look,
+    path: (direction) => sightline(p, direction, surface),
     label: () =>
       locationLabel(
         nearby(p, 35).map((t) => t.names),
@@ -67,7 +68,7 @@ export function pedestrian(view, p) {
       ),
     move(forward, right, dt, fast) {
       look()
-      stride(p, surface, forward, right, dt * (fast ? 5.8 : 1.95))
+      if (forward || right) stride(p, surface, forward, right, dt * (fast ? 5.8 : 1.95))
     },
   }
 }

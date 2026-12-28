@@ -5,7 +5,7 @@ import { gunzipSync } from 'node:zlib'
 import { PerspectiveCamera, Vector3 } from 'three'
 import { places, rad } from '../src/geo.js'
 import { readPark } from '../src/relief.js'
-import { dolly, wheelDelta, wheelZoom } from '../src/zoom.js'
+import { dolly, magnify, wheelDelta, wheelZoom } from '../src/zoom.js'
 
 const flat = () => 0
 function camera(p, aspect = 1.6) {
@@ -93,4 +93,23 @@ test('easing settles to the same scale at different frame rates, reverses and ca
   assert.ok(wheel.step(1 / 60) > 1)
   wheel.stop()
   assert.equal(wheel.step(1 / 60), 1)
+})
+
+test('street lens magnifies the view and pick rays without moving the camera', () => {
+  const c = camera({ ...places[0].view, y: 1.2 }),
+    origin = c.position.clone(),
+    fov = c.fov
+  const target = new Vector3(0.2, 0.1, 0).unproject(c)
+  magnify(c, 0.5)
+  closeTo(target.clone().project(c).x, 0.4)
+  magnify(c, 0.01)
+  assert.equal(c.zoom, 4)
+  magnify(c, 10)
+  assert.equal(c.zoom, 1)
+  closeTo(target.clone().project(c).x, 0.2)
+  assert.deepEqual(c.position, origin)
+  assert.equal(c.fov, fov)
+  function closeTo(a, b) {
+    assert.ok(Math.abs(a - b) < 1e-7)
+  }
 })

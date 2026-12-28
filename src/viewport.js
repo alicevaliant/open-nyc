@@ -329,7 +329,14 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     rotation.set(-p.pitch, -p.yaw, roll, 'YXZ')
     if (trees) updateStand(trees, p)
     const photos = localOnly || !illustrated ? {} : imagery.update(p, camera, moving, !!target)
-    const status = map.updateView(p, (camera.fov * rad) / 2, camera.aspect, target, camera, illustrated)
+    const status = map.updateView(
+      p,
+      (camera.getEffectiveFOV() * rad) / 2,
+      camera.aspect,
+      target,
+      camera,
+      illustrated,
+    )
     const detail = nearby(p)
     street.update(p, status.streets, status.frustum, detail, status.streetNames, illustrated)
     const roofDetails = fronts(p, illustrated ? status.facades : [], detail.signs)
@@ -423,6 +430,7 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     },
     setWalking(enabled) {
       walking = enabled
+      camera.zoom = 1
       optics()
     },
     gl: renderer.getContext(),

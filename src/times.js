@@ -1,3 +1,4 @@
+import { eyeScreen, monitor } from './times-screen.js'
 import { lettering as text } from './lettering.js'
 import { TILE } from './geo.js'
 import { countdown } from './times-tower.js'
@@ -26,7 +27,9 @@ function frame(m, [x0, z0], [x1, z1]) {
   function face(points, color, kind = 0, light = 1) {
     const ids = points.map(([x, y, d], i) => {
       const [X, Z] = point(x, d)
-      return m.vertex(X, y, Z, Array.isArray(color) ? color[i] : color, light, kind)
+      const tint = Array.isArray(color) ? color[i] : color
+      if (kind === monitor) return m.vertex(X, y, Z, tint, y, kind, x)
+      return m.vertex(X, y, Z, tint, light, kind)
     })
     if (ids.length === 4) m.quad(...ids)
     else m.indices.push(...ids)
@@ -54,6 +57,10 @@ function frame(m, [x0, z0], [x1, z1]) {
   return { face, panel, point, span }
 }
 
+function screenText(f, word, x, y, d, w, h, color, weight) {
+  text(f, word, x, y, d, w, h, color, weight, monitor)
+}
+
 // Each poster is original vector art in a metric frame. Separate the drawn
 // layers in depth so the long view down Broadway doesn't shimmer at night.
 function poster(f, x, y, w, h, title, bottom, top, accent) {
@@ -61,16 +68,17 @@ function poster(f, x, y, w, h, title, bottom, top, accent) {
   const r = Math.min(w, h)
   panel(x, y - 0.26, 0.72, w + 0.52, h + 0.52, ink, 0.76)
   panel(x, y - 0.16, 0.735, w + 0.32, h + 0.32, steel)
-  panel(x, y, 0.77, w, h, [bottom, bottom, top, top], 0, glow)
+  panel(x, y, 0.77, w, h, [bottom, bottom, top, top], 0, monitor)
+  if (title === 'EYE') return eyeScreen(f, x, y, w, h)
   if (title === 'RAIL' || title === 'VEIL' || title === 'FIZZ')
     return campaign(f, x, y, w, h, title, text)
-  const band = (cx, cy, d, width, height, color) => panel(cx, cy, d, width, height, color, 0, glow)
+  const band = (cx, cy, d, width, height, color) => panel(cx, cy, d, width, height, color, 0, monitor)
   function disc(cx, cy, d, radius, color, n = 36) {
     function p(i) {
       const t = (i * Math.PI * 2) / n
       return [cx + radius * Math.cos(t), cy + radius * Math.sin(t), d]
     }
-    for (let i = 0; i < n; i++) face([[cx, cy, d], p(i), p(i + 1)], color, glow)
+    for (let i = 0; i < n; i++) face([[cx, cy, d], p(i), p(i + 1)], color, monitor)
   }
   function sparkle(cx, cy, radius) {
     for (const a of [-1, 1])
@@ -82,7 +90,7 @@ function poster(f, x, y, w, h, title, bottom, top, accent) {
           [cx, cy - radius * 0.21, 0.85],
         ].map(([u, v, z]) => (a > 0 ? [u, v, z] : [cx + v - cy, cy + u - cx, z])),
         white,
-        glow,
+        monitor,
       )
   }
   if (title === 'BLOOM') {
@@ -101,13 +109,13 @@ function poster(f, x, y, w, h, title, bottom, top, accent) {
         face(
           [petal(0, 0), petal(p * 0.71, 0.05), petal(p, 0), petal(p * 0.71, -0.05)],
           j ? white : accent,
-          glow,
+          monitor,
         )
       }
     }
     disc(x, cy, 0.91, r * 0.1, pink)
     disc(x, cy, 0.96, r * 0.065, gold)
-    text(f, title, x, y + h * 0.05, 0.87, w * 0.81, h * 0.128, white, 1.17)
+    screenText(f, title, x, y + h * 0.05, 0.87, w * 0.81, h * 0.128, white, 1.17)
   } else if (title === 'JAZZ') {
     const key = w / 21
     for (let i = 0; i < 21; i++) {
@@ -123,22 +131,22 @@ function poster(f, x, y, w, h, title, bottom, top, accent) {
         accent,
       )
     }
-    text(f, title, x, y + h * 0.61, 0.87, w * 0.77, h * 0.3, white, 1.25)
+    screenText(f, title, x, y + h * 0.61, 0.87, w * 0.77, h * 0.3, white, 1.25)
   } else if (title === 'TIMES') {
     // The two-line masthead of the north tower. Radial fan of light.
-    const cy = y + h * 0.7
+    const cy = y + h * 0.73
     for (let i = 0; i < 24; i++) {
       const p = (j) => [
-        x + r * 0.26 * Math.cos((j * Math.PI) / 12),
-        cy + r * 0.26 * Math.sin((j * Math.PI) / 12),
+        x + r * 0.24 * Math.cos((j * Math.PI) / 12),
+        cy + r * 0.24 * Math.sin((j * Math.PI) / 12),
         0.83,
       ]
-      face([[x, cy, 0.83], p(i), p(i + 0.7)], i % 2 ? accent : white, glow)
+      face([[x, cy, 0.83], p(i), p(i + 0.7)], i % 2 ? accent : white, monitor)
     }
     disc(x, cy, 0.88, r * 0.165, pink)
     disc(x, cy, 0.94, r * 0.122, white)
-    text(f, title, x, y + h * 0.26, 0.87, w * 0.9, h * 0.162, white, 1.3)
-    text(f, 'SQUARE', x, y + h * 0.08, 0.87, w * 0.9, h * 0.12, accent)
+    screenText(f, title, x, y + h * 0.306, 0.87, w * 0.9, h * 0.162, white, 1.3)
+    screenText(f, 'SQUARE', x, y + h * 0.146, 0.87, w * 0.9, h * 0.12, accent)
   } else if (title === 'MOON' || title === 'CITY') {
     const cy = y + h * 0.45
     disc(x, cy, 0.83, r * 0.27, accent)
@@ -160,7 +168,7 @@ function poster(f, x, y, w, h, title, bottom, top, accent) {
       for (let j = 1; j < 6 && j * h * 0.051 < bh; j++)
         band(cx, y + j * h * 0.044, 0.95, w / 29, h * 0.012, (j + i) % 3 ? bottom : white)
     }
-    text(f, title, x, y + h * 0.76, 0.89, w * 0.78, h * 0.17, white, 1.2)
+    screenText(f, title, x, y + h * 0.76, 0.89, w * 0.78, h * 0.17, white, 1.2)
   } else {
     // A split sunrise. Cut the lower half of the sun into ribbons.
     const a = 0.41 * r,
@@ -171,7 +179,7 @@ function poster(f, x, y, w, h, title, bottom, top, accent) {
       const k = (i + 1) / 8
       band(cx, cy - k * a, 0.89, Math.sqrt(1 - k * k) * a * 2.06, k * a * 0.118, bottom)
     }
-    text(f, title, x + w * 0.2, y + h * 0.31, 0.95, w * 0.52, h * 0.4, white, 1.16)
+    screenText(f, title, x + w * 0.2, y + h * 0.31, 0.95, w * 0.52, h * 0.4, white, 1.16)
   }
 }
 
@@ -197,18 +205,18 @@ function northEnd(wall) {
     for (let i = 0; i < 11; i++)
       f.panel(u, 18.4 + i * 5.94, 1.06, 0.18, 5.35, i % 3 ? white : aqua, 0, glow)
     // The twins wrap onto the two diverging avenue walls. Alternate the
-    // light bars like the levels of the keyboard on the podium below.
+    // light bars like the levels of the keyboards on the side returns.
     const wing = side < 0 ? wall(3562, 1061, 3553, 1083) : wall(3591, 1099, 3600, 1077)
     const w = wing.span
     wing.panel(w / 2, 32.9, 0.74, w, 29.5, ink, 0.84)
-    wing.panel(w / 2, 33, 0.78, w - 0.22, 29.3, [0x39259c, 0x5912bb, 0xfa285b, 0x9c1468], 0, glow)
+    wing.panel(w / 2, 33, 0.78, w - 0.22, 29.3, [0x39259c, 0x5912bb, 0xfa285b, 0x9c1468], 0, monitor)
     for (let i = 0; i < 22; i++) {
       const l = 3 + 5 * Math.sin(i * 0.24) ** 2
-      wing.panel(w / 2, 33.8 + 1.29 * i, 0.84, l, 0.8, [gold, white, white, pink], 0, glow)
+      wing.panel(w / 2, 33.8 + 1.29 * i, 0.84, l, 0.8, [gold, white, white, pink], 0, monitor)
     }
   }
   const base = wall(3548, 1105, 3570, 1118)
-  poster(base, base.span / 2, 6.25, base.span - 0.35, 10.6, 'JAZZ', 0x400936, 0xf03c48, gold)
+  poster(base, base.span / 2, 6.25, base.span - 0.35, 10.6, 'EYE', 0xffffff, 0xffffff)
   for (const side of [wall(3557, 1085, 3548, 1105), wall(3570, 1118, 3584, 1096)]) {
     poster(side, side.span / 2, 6.25, side.span - 0.35, 10.6, 'JAZZ', 0x400936, 0xf03c48, gold)
   }
@@ -235,7 +243,7 @@ function theater(wall) {
     const f = wall(...corners[i - 1], ...corners[i])
     const w = f.span
     f.panel(w / 2, 6, 0, w, 28.45, ink, 1.5)
-    f.panel(w / 2, 6.3, 0.035, w, 27.84, [0xa20b55, 0xa20b55, 0x120735, 0x120735], 0, glow)
+    f.panel(w / 2, 6.3, 0.035, w, 27.84, [0xa20b55, 0xa20b55, 0x120735, 0x120735], 0, monitor)
     // Sweeping music staff drawn in arc length, so the light trails bend
     // around the corner and still register at every seam.
     const n = Math.ceil(w / 1.15)
@@ -250,19 +258,19 @@ function theater(wall) {
         f.face(
           [curve(k, 0), curve(k + 1, 0), curve(k + 1, r), curve(k, r)],
           j === 3 ? gold : j % 2 ? pink : 0xff5268,
-          glow,
+          monitor,
         )
       }
     }
     run += w
-    if (i === 1) text(f, 'ENCORE', w / 2, 27, 0.16, w * 0.82, 4.7, white, 1.2)
+    if (i === 1) screenText(f, 'ENCORE', w / 2, 27, 0.16, w * 0.82, 4.7, white, 1.2)
     if (i !== corners.length - 1) continue
     const x = w / 2
-    text(f, 'OVERTURE', x, 28.5, 0.16, w * 0.89, 3.85, white, 1.18)
+    screenText(f, 'OVERTURE', x, 28.5, 0.16, w * 0.89, 3.85, white, 1.18)
     // Paired curtains, scalloped pools of footlight and splayed wings
     // inside the screen opening. The apron extends 10 ft over the street.
     f.panel(x, 9, 0.17, 10.1, 10.4, ink)
-    f.panel(x, 9.3, 0.23, 9.2, 9.2, [0x663961, 0x663961, 0x10192a, 0x10192a], 0, glow)
+    f.panel(x, 9.3, 0.23, 9.2, 9.2, [0x663961, 0x663961, 0x10192a, 0x10192a], 0, monitor)
     for (const side of [-1, 1]) {
       for (let j = 0; j < 5; j++) {
         const a = x + side * (4.6 - j * 0.48)
@@ -275,7 +283,7 @@ function theater(wall) {
             [b, 9.3, 0.33],
           ],
           [0xfe244c, 0x801337, 0x46091f, 0xca0b35],
-          glow,
+          monitor,
         )
       }
       f.panel(x + side * 5, 9.1, 0.85, 0.34, 10.1, steel, 0.74)
@@ -292,13 +300,13 @@ function theater(wall) {
           [b - 0.68, 9.4, 0.28],
         ],
         [white, white, 0x773575, 0x773575],
-        glow,
+        monitor,
       )
       f.panel(a, 18.2, 0.38, 0.39, 0.27, white, 0, glow)
     }
-    f.panel(x, 7.65, 3.05, 12.8, 1.62, ink, 3.1)
+    f.panel(x, 7.65, 3.05, 12.8, 1.62, ink, 3.1, monitor)
     for (const y of [7.76, 9.04]) f.panel(x, y, 3.09, 12.71, 0.08, gold, 0, glow)
-    text(f, 'LIVE ON BROADWAY', x, 8, 3.12, 10.38, 0.85, white)
+    screenText(f, 'LIVE ON BROADWAY', x, 8, 3.12, 10.38, 0.85, white)
   }
   const crown = wall(3605, 1224, 3589, 1252)
   const x = crown.span / 2
@@ -309,7 +317,7 @@ function theater(wall) {
   }
   for (const f of [crown, wall(3626, 1272, 3589, 1252)]) {
     f.panel(f.span / 2, 140.6, 0.68, f.span, 4.87, ink, 0.73)
-    f.panel(f.span / 2, 140.75, 0.73, f.span, 4.55, [pink, pink, 0x391280, 0x391280], 0, glow)
+    f.panel(f.span / 2, 140.75, 0.73, f.span, 4.55, [pink, pink, 0x391280, 0x391280], 0, monitor)
   }
 }
 
@@ -410,9 +418,9 @@ function marquees(m) {
     for (let j = 0; j < 3; j++) {
       const y = 6.5 + j * 10.3
       const color = [pink, 0x3642f4, 0x0192aa][j]
-      f.panel(x, y, 0.45, f.span + 0.14, 9.8, color, 0, glow)
-      for (const h of [0.2, 9.4]) f.panel(x, y + h, 0.48, f.span + 0.14, 0.11, white, 0, glow)
-      text(
+      f.panel(x, y, 0.45, f.span + 0.14, 9.8, color, 0, monitor)
+      for (const h of [0.2, 9.4]) f.panel(x, y + h, 0.48, f.span + 0.14, 0.11, white, 0, monitor)
+      screenText(
         f,
         ['LIGHTS', 'NYCITY', 'TONITE'][j][i - 1],
         x,

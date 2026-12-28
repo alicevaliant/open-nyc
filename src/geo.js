@@ -284,7 +284,7 @@ export const places = [
   sidewalk('exchange', 'New York Stock Exchange', -575.95, 802.03, -64.84, -32),
   sidewalk('flatiron', 'Flatiron Building', 1215.2, -3100.5, 180, -28),
   sidewalk('times-square', 'Times Square · Broadway', 1559, -4955, 25, -17),
-  sidewalk('duffy', 'Duffy Square · Red Steps', 1587, -4994, 21, -17),
+  sidewalk('duffy', 'Duffy Square · Red Steps', 1586.12, -5009.87, 29.5, -16),
   sidewalk('bryant', 'Bryant Park', 1658.691, -4456.904, 100, 3),
   sidewalk('pac', 'Perelman Performing Arts Center', -726.79, 179.9, 14.23, -23),
   sidewalk('liberty-park', 'Liberty Park · St. Nicholas', -811.42, 410, 119, -20, 7.92),

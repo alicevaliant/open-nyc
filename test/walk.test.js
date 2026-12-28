@@ -8,7 +8,7 @@ import { parkPoint } from '../src/relief.js'
 import { streets } from '../src/streets.js'
 import { citySurface } from '../src/surfaces.js'
 import { buildTile } from '../src/tiles.js'
-import { landing, stride } from '../src/walk.js'
+import { glide, landing, sightline, stride } from '../src/walk.js'
 
 const close = (a, b) => assert.ok(Math.abs(a - b) < 1e-6, `${a} != ${b}`)
 const player = (ground = -0.68) => ({ x: 0, y: ground + 1.68, z: 0, yaw: 0, pitch: 0.2 })
@@ -131,4 +131,70 @@ test('land on actual sidewalks near Fifth & 34th and the Empire State Building',
       )
     }
   }
+})
+
+test('a ground click glides along the ray and preserves gaze at every frame rate', () => {
+  const p = player(),
+    initial = { ...p }
+  const path = sightline(p, { x: 3, y: -1.68, z: -4 }, () => -0.68)
+  assert.deepEqual(p, initial)
+  const advance = glide(p, path, 100)
+  assert.equal(advance(50), true)
+  assert.deepEqual(p, initial)
+  assert.equal(advance(240), true)
+  assert.ok(p.x > 0 && p.x < 3)
+  close(p.x * 4, -3 * p.z)
+  const another = player(),
+    direct = glide(another, path, 100)
+  advance(270)
+  direct(270)
+  assert.deepEqual(another, p)
+  assert.equal(advance(900), false)
+  assert.equal(direct(Infinity), false)
+  assert.deepEqual(another, p)
+  close(p.x, 3)
+  close(p.z, -4)
+  close(p.y, initial.y)
+  assert.equal(p.yaw, initial.yaw)
+  assert.equal(p.pitch, initial.pitch)
+})
+
+test('ground taps reject sky, out-of-range ground, walls, water, ledges and unloaded edges', () => {
+  const p = player(),
+    ray = { x: 0, y: -1.68, z: -9 }
+  for (const y of [1, 0, -0.01, -100]) {
+    let count = 0
+    assert.equal(
+      sightline(p, { ...ray, y }, () => {
+        count++
+        return -0.68
+      }),
+      null,
+    )
+    assert.ok(count <= 640)
+  }
+  for (const h of [2, 0, -2, null])
+    assert.equal(
+      sightline(p, ray, (x, z) => (z < -2 && z > -2.4 ? h : -0.68)),
+      null,
+    )
+  for (const h of [null, 3])
+    assert.equal(
+      sightline(p, ray, (x) => (x > 0.25 ? h : -0.68)),
+      null,
+    )
+  assert.deepEqual(p, player())
+})
+
+test('steps carry the previous floor forward and arrive at standing height', () => {
+  const p = player()
+  const path = sightline(p, { x: 0, y: -0.15, z: -1 }, (x, z, previous) => {
+    const grade = -0.68 + 0.18 * Math.floor(-z)
+    return Math.abs(previous - grade) < 0.38 ? grade : null
+  })
+  assert.ok(path.length > 16)
+  const target = path.at(-1)
+  glide(p, path, 0)(Infinity)
+  close(p.y, 1 + 0.18 * Math.floor(-p.z))
+  close(p.y, target.y)
 })

@@ -4,13 +4,14 @@ import test from 'node:test'
 import { gunzipSync } from 'node:zlib'
 import { walkSurface } from '../src/blocks.js'
 import { indexSurface } from '../src/surfaces.js'
-import { TILE } from '../src/geo.js'
+import { places, TILE } from '../src/geo.js'
 import { buildLayers, decode, features } from '../src/tiles.js'
 import { plaza } from '../src/times-plaza.js'
+import { monitor, eyeScreen } from '../src/times-screen.js'
 import { campaign } from '../src/times-art.js'
 import { lettering } from '../src/lettering.js'
 import { times } from '../src/times.js'
-import { stride } from '../src/walk.js'
+import { sightline, stride } from '../src/walk.js'
 
 const batch = times()
 const { position, index, detail, tint } = batch
@@ -27,7 +28,9 @@ test('Times Square fits one finite opaque batch with luminous artwork', () => {
   assert.ok(position.every(Number.isFinite))
   assert.ok(
     detail.every(
-      (v, i) => Number.isFinite(v) && (i % 3 !== 2 || v === 0 || v === 9 || v === 9.25 || v === 9.375),
+      (v, i) =>
+        Number.isFinite(v) &&
+        (i % 3 !== 2 || v === 0 || v === 9 || v === monitor || v === 9.25 || v === 9.375),
     ),
   )
   for (let i = 0; i < position.length; i += 3) {
@@ -62,7 +65,7 @@ test('Uptown, downtown and both sides have lit screens flush to bundled OFM wall
       min = Infinity,
       max = -Infinity
     for (let i = 0; i < position.length; i += 3) {
-      if (detail[i + 2] !== 9 || position[i + 1] > shell.properties.render_height) continue
+      if (detail[i + 2] !== monitor || position[i + 1] > shell.properties.render_height) continue
       const a = position[i] - x * unit,
         b = position[i + 2] - (y - 12288) * unit
       const u = (a * dx + b * dz) / length,
@@ -129,6 +132,7 @@ test('Long Broadway seats stay on the flanks; both walk approaches are clear', (
   for (const [x, z, angle, grade] of [
     [1559, -4955, 25, -1.05],
     [1587, -4994, 21, -0.672],
+    [1586.12, -5009.87, 29.5, -0.672],
   ]) {
     const yaw = (angle * Math.PI) / 180
     for (let t = 0; t < 12; t += 0.25)
@@ -143,9 +147,9 @@ test('Long Broadway seats stay on the flanks; both walk approaches are clear', (
 })
 
 test('The outdoor stage wraps 47th and the lit mast rises above the ball', () => {
-  function luminous(x, z, y, r) {
+  function luminous(x, z, y, r, kind = monitor) {
     for (let i = 0; i < position.length; i += 3) {
-      if (detail[i + 2] !== 9) continue
+      if (detail[i + 2] !== kind) continue
       if (
         Math.hypot(position[i] - x * unit, position[i + 2] - (z - 12288) * unit, position[i + 1] - y) < r
       )
@@ -161,7 +165,7 @@ test('The outdoor stage wraps 47th and the lit mast rises above the ball', () =>
     assert.ok(luminous(x, z, 6.3, 0.12))
     assert.ok(luminous(x, z, 34.14, 0.12))
   }
-  assert.ok(luminous(3230, 1912, 153.6, 0.2))
+  assert.ok(luminous(3230, 1912, 153.6, 0.2, 9))
 })
 
 test('Artwork stays in its bezel even on translated screens', () => {
@@ -204,4 +208,54 @@ test('plaza furniture has no stretched faces across the apron or suspended rails
     -0.672,
   )
   assert.ok(panels > 500)
+})
+
+test('the small white monitor has only the dark eye outline and circular iris', () => {
+  const points = []
+  eyeScreen(
+    {
+      face(vertices, color, kind) {
+        assert.equal(kind, monitor)
+        assert.equal(color, 0x171717)
+        points.push(...vertices)
+      },
+    },
+    0,
+    -467,
+    950,
+    950,
+  )
+  const radii = points.map(([x, y]) => Math.hypot(x, y))
+  close(Math.max(...radii), 395)
+  close(Math.min(...radii), 97)
+  close(Math.max(...points.map(([, y]) => y)), 250)
+  const screen = []
+  for (let i = 0; i < position.length; i += 3)
+    if (
+      detail[i + 2] === monitor &&
+      position[i + 2] < -5050 &&
+      position[i] > 1600 &&
+      position[i] < 1620 &&
+      position[i + 1] < 17
+    ) {
+      if (tint[i] === 23 && tint[i + 1] === 23 && tint[i + 2] === 23) screen.push(i)
+      close(detail[i + 1], position[i + 1])
+    }
+  assert.equal(screen.length, points.length)
+  function close(a, b) {
+    assert.ok(Math.abs(a - b) < 1e-5)
+  }
+})
+
+test('the Red Steps starting view has a clear ground target down the aisle', () => {
+  const stop = places.find((s) => s.walk === 'duffy'),
+    { yaw } = stop.streetView
+  const floor = walkSurface('times', batch)
+  const path = sightline(
+    { ...stop, y: 1.68 - 0.672 },
+    { x: Math.sin(yaw), z: -Math.cos(yaw), y: -1.68 / 12 },
+    (x, z) => floor(x, z, -1.05),
+  )
+  assert.ok(path)
+  assert.ok(Math.abs(Math.hypot(path.at(-1).x - stop.x, path.at(-1).z - stop.z) - 12) < 0.1)
 })

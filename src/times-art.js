@@ -1,6 +1,4 @@
-// Original luminous billboard art for Times Square marquees. Host geometry and
-// stencil lettering arrive through campaign(), so this module has no imports.
-const glow = 9
+import { monitor } from './times-screen.js'
 const TAU = Math.PI * 2
 
 const mix = (a, b, t) => {
@@ -1099,7 +1097,7 @@ export function campaign(f, x, y, w, h, title, text) {
   const left = x - w / 2
   const X = (u) => left + u * w
   const Y = (v) => y + v * h
-  function shape(points, color, d, kind = glow) {
+  function shape(points, color, d, kind = monitor) {
     f.face(
       points.map(([px, py]) => [px, py, d]),
       color,
@@ -1108,7 +1106,7 @@ export function campaign(f, x, y, w, h, title, text) {
   }
   // Convex polygons are split into quads and a possible triangle because the
   // host frame accepts only triangle and quad faces.
-  function fan(points, color, d, kind = glow) {
+  function fan(points, color, d, kind = monitor) {
     const n = points.length
     if (n < 3) return
     const emit = (idx) =>
@@ -1126,7 +1124,7 @@ export function campaign(f, x, y, w, h, title, text) {
     }
     if (i + 1 < n) emit([0, i, i + 1])
   }
-  function poly(uvs, color, d, kind = glow) {
+  function poly(uvs, color, d, kind = monitor) {
     shape(
       uvs.map(([u, v]) => [X(u), Y(v)]),
       color,
@@ -1134,7 +1132,7 @@ export function campaign(f, x, y, w, h, title, text) {
       kind,
     )
   }
-  function npoly(uvs, color, d, kind = glow) {
+  function npoly(uvs, color, d, kind = monitor) {
     fan(
       uvs.map(([u, v]) => [X(u), Y(v)]),
       color,
@@ -1142,7 +1140,7 @@ export function campaign(f, x, y, w, h, title, text) {
       kind,
     )
   }
-  function nstrip(top, bottom, color, d, kind = glow) {
+  function nstrip(top, bottom, color, d, kind = monitor) {
     for (let i = 0; i < top.length - 1; i++) {
       shape(
         [
@@ -1157,10 +1155,10 @@ export function campaign(f, x, y, w, h, title, text) {
       )
     }
   }
-  function rect(u0, v0, u1, v1, color, d, kind = glow) {
+  function rect(u0, v0, u1, v1, color, d, kind = monitor) {
     f.panel(X((u0 + u1) / 2), Y(v0), d, (u1 - u0) * w, (v1 - v0) * h, color, 0, kind)
   }
-  function oval(cx, cy, rx, ry, n, color, d, kind = glow, rot = 0) {
+  function oval(cx, cy, rx, ry, n, color, d, kind = monitor, rot = 0) {
     const pts = []
     const c = Math.cos(rot),
       s = Math.sin(rot)
@@ -1172,11 +1170,11 @@ export function campaign(f, x, y, w, h, title, text) {
     }
     fan(pts, color, d, kind)
   }
-  function disc(cu, cv, r, n, color, d, kind = glow, rot = 0) {
+  function disc(cu, cv, r, n, color, d, kind = monitor, rot = 0) {
     oval(X(cu), Y(cv), r * h, r * h, n, color, d, kind, rot)
   }
   function letter(word, cx, cy, d, widthAbs, heightAbs, color, weight = 1.2) {
-    text(f, word, cx, cy - heightAbs / 2, d, widthAbs, heightAbs, color, weight, glow)
+    text(f, word, cx, cy - heightAbs / 2, d, widthAbs, heightAbs, color, weight, monitor)
   }
   function script(word, cu, cv, d, wf, hf, color, weight = 1.2) {
     letter(word, X(cu), Y(cv), d, wf * w, hf * h, color, weight)

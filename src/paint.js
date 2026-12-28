@@ -173,6 +173,19 @@ export function paint(imagery) {
           float fresnel=.16+.52*pow(1.-min(1.,facing),3.);
           col=mix(col,reflected,fresnel*(1.-smoothstep(22.,54.,d)));
         }
+      }else if(info.z>9.03){
+        // Video walls (9.0625). Resolve the panel joints and the finer LED
+        // lattice separately; at a distance only the emitted colour remains.
+        vec2 footprint=abs(parkDx)+abs(parkDy);
+        vec2 edge=.5-abs(fract(info.xy)-.5);
+        vec2 joints=(1.-smoothstep(vec2(.004),.015+footprint,edge))
+                   *(.016/(.016+footprint))*(1.-smoothstep(.15,.44,footprint));
+        vec2 leds=cos(62.83185*info.xy)*(1.-smoothstep(.018,.05,footprint));
+        // A row of modules shares a driver. The slight change in
+        // luminance between rows is visible well beyond individual dots.
+        float rows=cos(info.y*15.708)*(1.-smoothstep(.075,.2,footprint.y));
+        float gain=1.04+.10*night-.52*max(joints.x,joints.y)-.11*leds.x-.17*leds.y-.075*rows;
+        col=color*gain;
       }else if(info.z>8.5) col=color*(1.+.25*night);
       else if(openWater) col=water(view/max(d,.001),dx,dy);
       else {

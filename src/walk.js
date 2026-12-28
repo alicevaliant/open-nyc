@@ -105,6 +105,63 @@ const streetSeam = (a, b) => (street(a) && base(b)) || (street(b) && base(a))
 const walkable = (h, prev) =>
   h !== null && ((h >= prev - 0.44 && h <= prev + 0.38) || streetSeam(h, prev))
 
+// Intersect the sightline with the same floors used for walking. Unlike
+// steering, a click must never slide sideways or pick a spot behind a wall.
+// Carry the previous grade along the route for stairs and split levels.
+export function sightline(p, direction, surface) {
+  const run = Math.hypot(direction.x, direction.z)
+  if (!run || direction.y >= 0) return null
+  const dx = direction.x / run,
+    dz = direction.z / run
+  const slope = direction.y / run
+  const path = [{ x: p.x, y: p.y, z: p.z }]
+  let grade = p.y - eye
+  for (let i = 1; i <= 128; i++) {
+    const distance = i * 0.25
+    const x = p.x + distance * dx,
+      z = p.z + distance * dz
+    const h = surface(x, z, grade)
+    // Do not use the temporary street-to-base seam as a shortcut.
+    if (!walkable(h, grade) || streetSeam(h, grade)) return null
+    for (const [a, b] of footprint) {
+      const edge = surface(x + a, z + b, h)
+      if (edge === null || edge > h + 0.38) return null
+    }
+    if (p.y + distance * slope <= h) {
+      // On level ground intersect exactly. At a riser use the tested step,
+      // not a point just in front of it at a different elevation.
+      const end = grade === h ? (h - p.y) / slope : distance
+      if (end < 0.75) return null
+      path.push({ x: p.x + end * dx, y: h + eye, z: p.z + end * dz })
+      return path
+    }
+    grade = h
+    path.push({ x, y: h + eye, z })
+  }
+  return null
+}
+
+// Follow the checked grades without bobbing or changing the direction of
+// gaze. Wall time, not rendered frame count, sets the arrival time.
+export function glide(p, path, start) {
+  const duration = Math.min(620, 180 + 75 * Math.sqrt((path.length - 1) * 0.25))
+  // Blend neighboring heights over half a metre; retain both endpoints.
+  const heights = path.map(({ y }, i) =>
+    i === 0 || i === path.length - 1 ? y : (path[i - 1].y + 2 * y + path[i + 1].y) / 4,
+  )
+  return (now) => {
+    const t = clamp((now - start) / duration, 0, 1)
+    const at = t * t * (3 - 2 * t) * (path.length - 1)
+    const i = Math.min(path.length - 2, Math.floor(at))
+    const a = path[i],
+      b = path[i + 1]
+    p.x = a.x + (b.x - a.x) * (at - i)
+    p.z = a.z + (b.z - a.z) * (at - i)
+    p.y = heights[i] + (heights[i + 1] - heights[i]) * (at - i)
+    return t < 1
+  }
+}
+
 export function stride(p, surface, forward, right, meters) {
   const from = surface(p.x, p.z)
   if (from === null) return
