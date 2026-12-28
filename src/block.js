@@ -131,22 +131,32 @@ export async function survey(place, signal) {
 
 // Building index ranges are independent even if the source tile puts several
 // disjoint buildings in one feature. Undo changes before a subsequent selection.
-export function applySelection(geometry, place, entries) {
+export function applySelection(geometry, place, entries, illustrated = true) {
   const data = geometry.userData
   const { detail } = geometry.attributes
   if (data.original) {
     geometry.index.array.set(data.original)
     geometry.index.needsUpdate = true
-    delete data.original
+    if (!data.studies) delete data.original
   }
   if (data.marked) {
     for (const id of data.marked) detail.array[id] -= 10
     detail.needsUpdate = true
     delete data.marked
   }
-  if (!place || !data.buildings?.length) return
   const { buildings } = data
   const idx = geometry.index.array
+  if (data.studies) {
+    data.original ??= idx.slice()
+    for (const { slot, count } of data.studies) {
+      const first = buildings[slot + 2],
+        split = first + count
+      if (illustrated) idx.fill(0, first, split)
+      else idx.fill(0, split, buildings[slot + 3])
+    }
+    geometry.index.needsUpdate = true
+  }
+  if (!place || !buildings?.length) return
   const nearby = entries ? [...entries] : []
   for (let i = 0; i < buildings.length; i += 5) {
     const x = buildings[i],
@@ -162,7 +172,8 @@ export function applySelection(geometry, place, entries) {
       idx.fill(0, first, end)
     } else if ((id && id === place.bin) || (!id && contains(place.polys, x, z))) {
       data.marked ??= new Set()
-      for (let k = first; k < end; k++) data.marked.add(idx[k] * 3 + 2)
+      const source = data.original ?? idx
+      for (let k = first; k < end; k++) data.marked.add(source[k] * 3 + 2)
     }
   }
   if (data.original) geometry.index.needsUpdate = true

@@ -1,3 +1,4 @@
+import { studiesFor } from './study.js'
 import { tileTrees } from './canopy.js'
 import { TILE, ORIGIN } from './geo.js'
 import { parkDetail } from './park-detail.js'
@@ -35,6 +36,7 @@ self.onmessage = async ({ data: { x, y, key, base, localOnly } }) => {
     const batches = buildLayers(layers, x, y, match, walls, uses, {
       lots,
       replacement: shellFor(key),
+      study: studiesFor(key),
       gardens: parkDetail(fixtures, layers, x, y),
     })
     batches[0].crowns = mergeTrees(

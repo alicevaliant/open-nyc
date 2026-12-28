@@ -14,6 +14,16 @@ https://data.cityofnewyork.us/d/hn5i-inap
 https://www.nyc.gov/home/terms-of-use.page
 NYC Planning GeoSearch (Property Address Directory, Pelias): https://geosearch.planninglabs.nyc/
 
+Hamilton Grange Library, 503 W 145 St (BIN 1061938). Footprint: OpenStreetMap
+contributors via OpenFreeMap, ODbL. Roof profile: USGS NY_NewYorkCity EPT
+through depth 8, https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NY_NewYorkCity/ept.json
+Photographic reference for window and door locations: Mcmillin24 (2009),
+perspective correction by EdwardPan (2017), CC BY-SA 3.0.
+https://commons.wikimedia.org/wiki/File:NYPL_Hamilton_Grange_Branch,_Manhattan.jpg
+https://creativecommons.org/licenses/by-sa/3.0/
+The photograph is not distributed or used as a texture. Trim, lighting and
+occluded details are interpretations.
+
 City of New York: building exterior attributes, matched by BIN (December 2026).
 - Landmarks Preservation Commission, Individual Landmark and Historic District
   Building Database: https://data.cityofnewyork.us/d/gpmc-yuvp

@@ -429,6 +429,7 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     draw,
     setIllustrated(enabled) {
       illustrated = enabled
+      map.setIllustrated(enabled)
       uniforms.geometryView.value = !enabled
       shops.visible = sky.visible = enabled
       scene.background = enabled ? null : new THREE.Color(0xe3edf2)

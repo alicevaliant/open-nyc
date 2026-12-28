@@ -18,6 +18,7 @@ export function mesh(batch, material) {
   geometry.setAttribute('detail', new THREE.BufferAttribute(batch.detail, 3))
   geometry.setAttribute('tint', new THREE.BufferAttribute(batch.tint, 3, true))
   geometry.userData.buildings = batch.buildings
+  if (batch.studies) geometry.userData.studies = batch.studies
   geometry.setIndex(new THREE.BufferAttribute(batch.index, 1))
   return new THREE.Mesh(geometry, material)
 }
@@ -28,6 +29,7 @@ function display(object) {
 
 export function stream(scene, material, onChange, localOnly = false) {
   let ground = null
+  let illustrated = true
   let selection = null,
     entries = null,
     detail = null
@@ -65,7 +67,7 @@ export function stream(scene, material, onChange, localOnly = false) {
       })
       for (const o of objects) {
         if (ground) liftBuildings(o.geometry, ground)
-        applySelection(o.geometry, selection, entries)
+        applySelection(o.geometry, selection, entries, illustrated)
       }
       const points = streetCanopy(key, batches[0].crowns)
       if (points?.length) {
@@ -139,7 +141,7 @@ export function stream(scene, material, onChange, localOnly = false) {
     selection = place
     entries = models
     for (const group of tiles.values())
-      for (const o of group) applySelection(o.geometry, selection, entries)
+      for (const o of group) applySelection(o.geometry, selection, entries, illustrated)
     if (detail) {
       scene.remove(detail)
       detail.geometry.dispose()
@@ -153,6 +155,12 @@ export function stream(scene, material, onChange, localOnly = false) {
   }
   return {
     select,
+    setIllustrated(enabled) {
+      illustrated = enabled
+      for (const group of tiles.values())
+        for (const { geometry } of group)
+          if (geometry.userData.studies) applySelection(geometry, selection, entries, illustrated)
+    },
     stand(points) {
       const stand = grove(points, leaf, material.uniforms)
       stand.userData.crowns = Float32Array.from(points.flatMap((t) => [t.x, t.y, t.z, t.height]))

@@ -1,0 +1,248 @@
+import { ORIGIN, TILE } from './geo.js'
+import { lettering } from './lettering.js'
+import library from './studies/1061938.json' with { type: 'json' }
+
+// An OFM feature may contain many buildings. Never transfer a survey to
+// another part, a buffered copy, or a different revision of the frontage.
+const byTile = new Map()
+for (const spec of [library]) {
+  const key = spec.tile.join(',')
+  if (!byTile.has(key)) byTile.set(key, new Map())
+  byTile.get(key).set(spec.bin, spec)
+}
+export function studiesFor(key) {
+  const local = byTile.get(key)
+  if (!local) return
+  const [tx, ty] = key.split(',').map(Number)
+  return (feature, rings, bin) => {
+    const spec = local.get(bin)
+    if (!spec || feature.id !== spec.feature || feature.extent !== 4096 || rings.length !== 1) return
+    const points = rings[0].slice(0, -1)
+    if (points.length !== 4) return
+    const match = (p, [x, z]) =>
+      p.x + (tx - ORIGIN[0]) * 4096 === x && p.y + (ty - ORIGIN[1]) * 4096 === z
+    const start = points.findIndex((p) => match(p, spec.ring[0]))
+    if (start >= 0 && spec.ring.every((pair, i) => match(points[(start + 4 - i) % 4], pair)))
+      return (m) => drawStudy(m, spec)
+  }
+}
+
+// The photo constrains just the street plane. Carry the laser profile back
+// along the two mapped side walls, interpolating the small taper of the lot.
+export function drawStudy(m, spec) {
+  const [a, b, c, d] = spec.ring.map((p) => p.map((v) => (v * TILE) / 4096))
+  const w = Math.hypot(b[0] - a[0], b[1] - a[1])
+  const u = (b[0] - a[0]) / w,
+    v = (b[1] - a[1]) / w
+  const grade = -0.68
+  const { stone, trim, brick, sash, pane, door } = Object.fromEntries(
+    Object.entries(spec.palette).map(([key, hex]) => [key, parseInt(hex, 16)]),
+  )
+  const height = spec.planes[0][2],
+    depth = spec.planes.at(-1)[1]
+  const edge = (from, to, t, h) => [
+    from[0] + ((to[0] - from[0]) * t) / depth,
+    h + grade,
+    from[1] + ((to[1] - from[1]) * t) / depth,
+  ]
+  const left = (t, h) => edge(a, d, t, h),
+    right = (t, h) => edge(b, c, t, h)
+  const quad = (points, color, light = 1, kind = 0) =>
+    m.quad(...points.map((p) => m.vertex(...p, color, light, kind)))
+  let prev = -1.32
+  for (const [t, T, y, Y] of spec.planes) {
+    quad([left(t, y), right(t, y), right(T, Y), left(T, Y)], 0x756e68, 1.06)
+    quad([left(t, -1.32), left(T, -1.32), left(T, Y), left(t, y)], brick, 0.74)
+    quad([right(t, -1.32), right(T, -1.32), right(T, Y), right(t, y)], brick, 0.89)
+    if (prev !== y)
+      quad(
+        [left(t, prev), right(t, prev), right(t, y), left(t, y)],
+        t === 0 ? stone : brick,
+        t === 0 ? 1 : 0.79,
+        t === 0 ? 0.25 : 0,
+      )
+    prev = Y
+  }
+  quad([left(depth, -1.32), right(depth, -1.32), right(depth, prev), left(depth, prev)], brick, 0.69)
+  const face = (points, color, kind = 0, light = 1) =>
+    quad(
+      points.map(([x, y, z]) => [a[0] + u * x - v * z, grade + y, a[1] + v * x + u * z]),
+      color,
+      light,
+      kind || (color === sash || color === door ? 0 : 0.25),
+    )
+  function panel(l, y, r, h, z, color, back, kind = 0) {
+    const ring = (q) => [
+      [l, y, q],
+      [r, y, q],
+      [r, h, q],
+      [l, h, q],
+    ]
+    const front = ring(z)
+    face(front, color, kind)
+    if (back === undefined) return
+    const rear = ring(back)
+    for (let i = 0; i < 4; i++) {
+      const j = (i + 1) % 4
+      face([front[i], front[j], rear[j], rear[i]], color, 0, [0.49, 0.79, 1.04, 0.66][i])
+    }
+  }
+  // Course spacing, relief, sash subdivisions and colours are illustrative.
+  const [base, , frieze] = spec.levels
+  for (let i = 1; i * 0.48 < frieze; i++) {
+    const y = i * 0.48,
+      joint = y < base ? 0.044 : 0.019
+    panel(0, y, w, y + joint, 0.01, 0x988f80)
+    for (let x = i % 2 ? 0.83 : 1.66; x < w; x += 1.66) panel(x, y - 0.48, x + joint, y, 0.01, 0xaca493)
+  }
+  for (const y of spec.levels) {
+    panel(0, y - 0.09, w, y, 0.09, 0x9a907d, 0)
+    panel(-0.04, y, w + 0.04, y + 0.18, 0.19, trim, 0)
+  }
+  for (const x of [0, w - 0.32]) panel(x, 0, x + 0.32, height - 0.4, 0.09, stone, 0)
+  panel(0, 0, w, 0.59, 0.12, 0x938577, 0)
+  for (let x = 0.16; x < w - 0.12; x += 0.21)
+    panel(x, height - 0.84, x + 0.116, height - 0.57, 0.24, trim, 0.01)
+  for (const [y, z, h] of [
+    [-0.58, 0.29, 0.16],
+    [-0.42, 0.43, 0.25],
+    [-0.17, 0.69, 0.17],
+  ])
+    panel(-z * 0.5, height + y, w + z * 0.5, height + y + h, z, trim, 0)
+  const shadow = 0x958977
+  function oval(cx, cy, rx, ry, z, color) {
+    const at = (i) => [cx + rx * Math.cos((i * Math.PI) / 8), cy + ry * Math.sin((i * Math.PI) / 8), z]
+    for (let i = 0; i < 16; i += 2) face([[cx, cy, z], at(i), at(i + 1), at(i + 2)], color)
+  }
+  if (spec.ornament.frieze) {
+    for (const side of [-1, 1])
+      for (let i = 0; i < 12; i++) {
+        const x = w / 2 + side * w * (0.211 + 0.022 * i)
+        panel(x - 0.11, frieze + 0.24, x + 0.11, frieze + 0.87, 0.06, shadow)
+        face(
+          [
+            [x - 0.13, frieze + 0.53, 0.1],
+            [x, frieze + 0.88, 0.1],
+            [x + 0.13, frieze + 0.53, 0.1],
+            [x, frieze + 0.22, 0.1],
+          ],
+          trim,
+        )
+      }
+  }
+  if (spec.legend)
+    lettering({ face }, spec.legend, w / 2, frieze + 0.4, 0.066, w * 0.385, 0.32, 0x846a46, 1.1, 0)
+
+  for (const [kind, l, y, r, h] of spec.openings) {
+    const cx = (l + r) / 2,
+      rad = (r - l) / 2,
+      entry = kind === 'entry',
+      arch = entry || kind === 'arch'
+    const spring = arch ? h - rad : h
+    panel(l - 0.07, y - 0.07, r + 0.07, spring + 0.025, 0.061, sash)
+    panel(
+      l + 0.04,
+      y + 0.05,
+      r - 0.04,
+      spring - 0.06,
+      0.076,
+      entry ? 0xa78a62 : pane,
+      undefined,
+      entry ? 9.25 : 9.375,
+    )
+    for (const x of [l - 0.18, r + 0.05]) panel(x, y - 0.075, x + 0.13, spring + 0.03, 0.17, stone, 0.01)
+    panel(l - 0.14, y - 0.105, r + 0.14, y, 0.21, trim, 0.01)
+    panel(l - 0.09, spring - 0.085, r + 0.09, spring + 0.04, 0.13, sash)
+    const columns = rad > 0.96 ? 4 : 2
+    for (let j = 1; j < columns; j++) {
+      const x = l + (j * (r - l)) / columns,
+        thickness = j === columns / 2 ? 0.048 : 0.021
+      panel(x - thickness, y, x + thickness, spring, 0.104, sash)
+    }
+    for (let j = 1; j < 4; j++) {
+      const p = y + (spring - y) * [0, 0.19, 0.48, 0.72][j]
+      const bar = j === 3 && h - y > 3 ? 0.103 : 0.025
+      panel(l, p - bar, r, p + bar, 0.108, sash)
+    }
+    if (arch) {
+      const p = (i, r, z) => [
+        cx + r * Math.cos((i * Math.PI) / 24),
+        spring + r * Math.sin((i * Math.PI) / 24),
+        z,
+      ]
+      for (let i = 0; i < 24; i++) {
+        face([p(i, 0, 0.072), p(i, rad, 0.072), p(i + 1, rad, 0.072), p(i + 1, 0, 0.072)], pane, 9.375)
+        for (const [lo, hi, z, color] of [
+          [rad - 0.07, rad + 0.055, 0.12, sash],
+          [rad + 0.055, rad + 0.29, 0.19, trim],
+        ])
+          face([p(i, lo, z), p(i, hi, z), p(i + 1, hi, z), p(i + 1, lo, z)], color)
+        if (i % 2 === 0)
+          face(
+            [
+              p(i, rad + 0.3, 0.05),
+              p(i, rad + 0.75, 0.05),
+              p(i + 0.105, rad + 0.75, 0.05),
+              p(i + 0.105, rad + 0.3, 0.05),
+            ],
+            shadow,
+          )
+        if (i % 4 === 0)
+          face([p(i, 0, 0.1), p(i, rad, 0.1), p(i + 0.28, rad, 0.1), p(i + 0.28, 0, 0.1)], sash)
+      }
+      panel(l - 0.075, spring - 0.095, r + 0.075, spring + 0.065, 0.14, sash)
+      face(
+        [
+          [cx - 0.14, h + 0.25, 0.22],
+          [cx + 0.14, h + 0.25, 0.22],
+          [cx + 0.36, base - 0.09, 0.22],
+          [cx - 0.36, base - 0.09, 0.22],
+        ],
+        trim,
+      )
+      if (entry) {
+        oval(cx, base - 0.77, 0.49, 0.82, 0.225, shadow)
+        oval(cx, base - 0.77, 0.37, 0.68, 0.242, trim)
+        oval(cx, base - 0.77, 0.26, 0.49, 0.253, 0xb5a58f)
+        if (spec.ornament.lanterns)
+          for (const x of [l - 1, r + 1]) {
+            panel(x - 0.075, 2.25, x + 0.075, 2.74, 0.32, sash, 0.04)
+            panel(x - 0.18, 2.62, x + 0.18, 3.32, 0.43, 0xffd99a, 0.13, 9.25)
+            for (const y of [2.57, 3.32]) panel(x - 0.26, y, x + 0.26, y + 0.09, 0.49, sash, 0.01)
+            for (const dx of [-0.195, 0, 0.195])
+              panel(x + dx - 0.024, 2.64, x + dx + 0.024, 3.32, 0.456, sash)
+            panel(x - 0.05, 3.41, x + 0.05, 3.55, 0.32, sash, 0.21)
+          }
+        panel(l - 0.02, 0, r + 0.02, 3.11, 0.118, sash)
+        for (const x of [cx - 0.45, cx + 0.45]) {
+          panel(x - 0.43, 0, x + 0.43, 2.47, 0.141, door)
+          panel(x - 0.32, 0.64, x + 0.32, 2.31, 0.157, 0x273336)
+          panel(x - 0.02, 0.94, x + 0.02, 1.38, 0.18, 0xdfb773)
+        }
+        panel(l - 0.15, 2.92, r + 0.15, 3.03, 0.32, sash, 0.12)
+      }
+    } else if (kind === 'bow' || kind === 'gable') {
+      panel(l - 0.36, h + 0.04, r + 0.36, h + 0.62, 0.18, stone, 0)
+      panel(l - 0.54, h + 0.62, r + 0.54, h + 0.77, 0.33, trim, 0)
+      for (const x of [l - 0.24, r + 0.07]) {
+        panel(x - 0.05, y, x + 0.18, h + 0.59, 0.2, shadow, 0.02)
+        panel(x, y, x + 0.14, h + 0.62, 0.235, trim, 0.19)
+        panel(x - 0.08, h + 0.1, x + 0.2, h + 0.29, 0.28, stone, 0.15)
+      }
+      panel(l - 0.19, h + 0.14, r + 0.19, h + 0.24, 0.222, shadow)
+      panel(l - 0.31, h + 0.52, r + 0.31, h + 0.62, 0.257, shadow)
+      const steps = kind === 'bow' ? 16 : 2
+      function crest(i, off) {
+        const f = (i * 2) / steps - 1
+        return [cx + f * (rad + 0.49), h + 0.77 + off + 0.68 * (1 - f * f), 0.24]
+      }
+      for (let i = 0; i < steps; i++) {
+        const a = crest(i, 0),
+          b = crest(i + 1, 0)
+        face([[a[0], h + 0.77, 0.21], [b[0], h + 0.77, 0.21], b, a], 0xbbae99)
+        face([a, b, crest(i + 1, 0.08), crest(i, 0.08)], shadow)
+        face([crest(i, 0.08), crest(i + 1, 0.08), crest(i + 1, 0.18), crest(i, 0.18)], trim)
+      }
+    }
+  }
+}

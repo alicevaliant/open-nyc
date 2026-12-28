@@ -61,6 +61,7 @@ export class Batch {
       tint: new Uint8Array(this.colors),
       index: new Uint32Array(this.indices),
       buildings: new Float32Array(this.buildings),
+      ...(this.studies && { studies: this.studies }),
       ...(this.trees && { trees: this.trees }),
     }
   }
@@ -143,7 +144,15 @@ export function buildTile(data, tx, ty, match = () => null) {
   return buildLayers(decode(data), tx, ty, match)
 }
 
-export function buildLayers(layers, tx, ty, match, walls, uses, { lots, replacement, gardens } = {}) {
+export function buildLayers(
+  layers,
+  tx,
+  ty,
+  match,
+  walls,
+  uses,
+  { lots, replacement, gardens, study } = {},
+) {
   const main = new Batch(),
     near = new Batch(),
     mid = new Batch()
@@ -475,6 +484,7 @@ export function buildLayers(layers, tx, ty, match, walls, uses, { lots, replacem
           continue
         }
       }
+      const slot = layer.buildings.length
       const row = walls?.get(record?.bin)
       const exterior = row && wallFinish(row)
       polygon(f, layer, h, exterior?.color ?? tint, exterior?.kind ?? (modern ? 2 : 1), {
@@ -484,6 +494,18 @@ export function buildLayers(layers, tx, ty, match, walls, uses, { lots, replacem
         record,
         bin: record?.bin,
       })
+      // Keep both interpretations inside one building range. Partition moves
+      // the range but not its registry slot or the relative split point.
+      if (study && base < 0 && layer.buildings.length === slot + 5) {
+        const draw = study(f, rings, record?.bin)
+        if (draw) {
+          const count = layer.indices.length - layer.buildings[slot + 2]
+          draw(layer)
+          layer.buildings[slot + 3] = layer.indices.length
+          layer.studies ??= []
+          layer.studies.push({ slot, count })
+        }
+      }
     }
   }
   aprons.finish(near)

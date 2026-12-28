@@ -1,0 +1,66 @@
+{
+  "bin": 1061938,
+  "address": "503 W 145 ST",
+  "tile": [4826, 6153],
+  "feature": 36285700,
+  "ring": [
+    [10388, -27488],
+    [10424, -27469],
+    [10456, -27528],
+    [10421, -27547]
+  ],
+  "photo": {
+    "source": "https://commons.wikimedia.org/wiki/File:NYPL_Hamilton_Grange_Branch,_Manhattan.jpg",
+    "credit": "Mcmillin24, 2009-06-29; perspective correction by EdwardPan, 2017-11-21, CC BY-SA 3.0",
+    "sha256": "62b7e906fda833ec508419a2997154df56d8d344e7115766fb1b125f0caf485f",
+    "size": [687, 1152],
+    "corners": [
+      [57, 368],
+      [596, 288],
+      [601, 1046],
+      [54, 1019]
+    ],
+    "reader": "AI-assisted visual reading, 2026-12-28"
+  },
+  "openings": [
+    ["arch", 107, 833, 167, 988],
+    ["window", 204, 871, 229, 987],
+    ["entry", 275, 834, 344, 1032],
+    ["window", 385, 873, 412, 988],
+    ["arch", 463, 833, 537, 998],
+    ["gable", 107, 615, 159, 752],
+    ["window", 199, 616, 230, 749],
+    ["bow", 273, 603, 336, 747],
+    ["window", 383, 602, 416, 746],
+    ["gable", 465, 590, 532, 744],
+    ["window", 114, 436, 150, 515],
+    ["window", 194, 425, 233, 505],
+    ["window", 280, 414, 325, 496],
+    ["window", 375, 403, 419, 486],
+    ["window", 470, 391, 517, 477]
+  ],
+  "legend": "NEW YORK PUBLIC LIBRARY",
+  "palette": {
+    "stone": "d2cbbe",
+    "trim": "ece5d6",
+    "brick": "856555",
+    "sash": "252328",
+    "pane": "415567",
+    "door": "79402a"
+  },
+  "limits": "Right bays behind tree, sill and sidewalk behind cars inferred from repetition. Colours, stone joints, ornament, lamp and molding depths, glazing and unseen walls illustrative. No current condition claim.",
+  "levels": [
+    [63, 767, 582, 752],
+    [68, 525, 575, 477],
+    [66, 434, 580, 371]
+  ],
+  "holdout": [
+    [310, 760],
+    [310, 500],
+    [310, 404]
+  ],
+  "ornament": {
+    "lanterns": true,
+    "frieze": true
+  }
+}

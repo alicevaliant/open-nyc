@@ -95,13 +95,13 @@ Explore the streets from 59th to 125th. Search for **UWS** or **UES** in the 3D 
 - **Upper East Side:** Climb [the Met steps](https://alicevaliant.github.io/open-nyc/#walk=met), then compare [the Guggenheim](https://alicevaliant.github.io/open-nyc/#walk=guggenheim) with [Yorkville Bank](https://alicevaliant.github.io/open-nyc/#walk=yorkville).
 - **Harlem & Morningside Heights:** Try [the Apollo](https://alicevaliant.github.io/open-nyc/#walk=apollo) at night. Visit [Low Library](https://alicevaliant.github.io/open-nyc/#walk=low) and [St. John the Divine](https://alicevaliant.github.io/open-nyc/#walk=st-john).
 
-The landmark exteriors are hand-built. Most shop signs are map names fitted to likely walls, not individually checked façades. The street layer uses city hydrants, curbs and tree points where they fit. It streams nearby details as you move. Streets and buildings can differ from the survey; some trees and fixtures are still generated.
+Most landmark exteriors are hand-built. Most shop signs are map names fitted to likely walls, not individually checked façades. The street layer uses city hydrants, curbs and tree points where they fit. It streams nearby details as you move. Streets and buildings can differ from the survey; some trees and fixtures are still generated.
 
 To refresh the local layers, run `node scripts/neighborhoods.js`, `node scripts/parking.js`, `node scripts/uptown-streets.js` and then `node scripts/uptown-trees.js`. Check the resulting shop IDs with `npm run blocks -- check` before accepting changes.
 
 ## Neighborhood walks
 
-Press **V** to switch between **Illustrated** and **Geometry** without moving. On smaller screens, open the sun or moon menu to switch views. Geometry shows the same model in flat light, without the aerial photos, tree canopy layer or storefront signs. It still includes modeled details and estimated heights. Pick a time of day to return to Illustrated.
+Press **V** to switch between **Illustrated** and **Geometry** without moving. On smaller screens, open the sun or moon menu to switch views. Geometry shows the base city in flat light, without the aerial photos, tree canopy layer or storefront signs. It still includes modeled details and estimated heights. Pick a time of day to return to Illustrated.
 
 Drag to look around. Scroll, pinch or use **− / +** to zoom without moving. Tap clear ground to glide to another viewpoint, or press **R** to return to your starting spot. Press **G** to fly back up.
 
@@ -126,6 +126,8 @@ Around Washington Square, the viewer fits NYC hydrant points to the modeled side
 `python3 scripts/subway.py` refreshes the local network from MTA subway schedules and NY State station and entrance records. It excludes Staten Island Railway. The station selector counts separate line stops at a transfer complex, not unique complexes. `python3 scripts/union-fixtures.py` refreshes park fixtures using Overpass, the subway entrance file, Node and the local map tile. See [data sources and terms](public/NOTICE.txt).
 
 ## Walk the block
+
+At [Hamilton Grange Library](https://alicevaliant.github.io/open-nyc/#walk=grange-library), look for the curved pediment between two triangular ones. Switch to **Geometry** to compare the original box with the reconstruction in **Illustrated**. The roof profile comes from USGS laser returns. The 15 street openings follow a 2009 photograph, with estimates where trees and cars obscure the wall. [How to reproduce the fit](surveys/method.md).
 
 In Illustrated, green signs use the name of a nearby street running parallel to the sign. Where the map gives no clear match, the pole has no sign. The signs and their locations are illustrations, not a city sign inventory.
 
