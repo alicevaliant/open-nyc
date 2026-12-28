@@ -2,7 +2,8 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { Batch } from '../src/tiles.js'
 import { project } from '../src/geo.js'
-import { parkFixtures } from '../src/park-fixtures.js'
+import { terrainEye } from '../src/terrain.js'
+import { fixtureRange, parkFixtures } from '../src/park-fixtures.js'
 import fixtures from '../src/park-fixtures.json' with { type: 'json' }
 
 test('park fixtures append a bounded detail mesh at mapped locations', () => {
@@ -33,5 +34,27 @@ test('park fixtures append a bounded detail mesh at mapped locations', () => {
   for (let i = 3; i < position.length; i += 3) {
     const h = position[i + 1] - 10 - Math.sin(position[i] / 30)
     assert.ok(h > -0.25 && h < 7)
+  }
+})
+
+test('banded furniture preserves all fixture triangles but submits only nearby ranges', () => {
+  const original = new Batch(),
+    banded = new Batch(),
+    ground = () => 0
+  parkFixtures(original, ground)
+  const range = fixtureRange(banded, ground, fixtures)
+  assert.equal(original.indices.length, banded.indices.length)
+  assert.ok(range(0).count < banded.indices.length / 4)
+  assert.equal(range(-1000), null)
+  const { position, index } = banded.pack()
+  for (let v = 0; v <= 4200; v += 128) {
+    const { start, count } = range(v)
+    assert.ok(count < index.length && start + count <= index.length)
+    for (let n = 0; n < index.length; n += 3) {
+      const i = index[n] * 3
+      const d = Math.abs(terrainEye({ x: position[i], z: position[i + 2] }).v - v)
+      if (d < 475) assert.ok(n >= start && n < start + count)
+      if (d > 614) assert.ok(n < start || n >= start + count)
+    }
   }
 })

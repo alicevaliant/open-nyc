@@ -1,4 +1,5 @@
 import { TILE, clamp } from './geo.js'
+import { cutCircle, nearCircle } from './rotary.js'
 import { parkIndex } from './relief.js'
 import { terrainEye } from './terrain.js'
 
@@ -83,7 +84,15 @@ export function blocks(tiles, p) {
       // A transverse can end just outside the survey at Fifth. Looking only
       // at the closest point would spawn its lamps in the park as we pass.
       const inPark = parkIndex(x + dx * t, z + dz * t) >= 0 || parkIndex(x + u / 2, z + v / 2) >= 0
-      if (inPark && !parkMargin(x, z, u, v)) continue
+      // Empty SW corner of the rectangular survey contains the rotary and
+      // the first pieces of Central Park South and Central Park West.
+      if (
+        inPark &&
+        !parkMargin(x, z, u, v) &&
+        !nearCircle(x + dx * t, z + dz * t, 66) &&
+        !nearCircle(x + u / 2, z + v / 2, 66)
+      )
+        continue
       nearby.push({
         x,
         z,
@@ -117,6 +126,7 @@ export function blocks(tiles, p) {
           finish: end < length && hi === end,
         })
     }
+    cutCircle(road)
     cuts.sort((a, b) => a.lo - b.lo)
     // Tile seams and shared centerline nodes can report the same junction
     // twice, once from each arm. Merge before deciding what curb to keep.

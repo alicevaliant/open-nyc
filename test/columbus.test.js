@@ -4,7 +4,7 @@ import test from 'node:test'
 import { gunzipSync } from 'node:zlib'
 import { walkSurface } from '../src/blocks.js'
 import { columbus, columbusClearing } from '../src/columbus.js'
-import { places, rad, TILE } from '../src/geo.js'
+import { places, unlisted, rad, TILE } from '../src/geo.js'
 import { shellFor } from '../src/inventory.js'
 import { indexSurface } from '../src/surfaces.js'
 import { buildLayers, decode, features } from '../src/tiles.js'
@@ -81,7 +81,7 @@ test('A 76-foot monument with three paired rostra and the standing marble figure
 })
 
 test('The portrait faces the statue with one elbow raised and the opposite hand low', () => {
-  const { view } = places.find((p) => p.slug === 'columbus')
+  const { view } = unlisted.find((p) => p.slug === 'columbus')
   const dx = cx - view.x,
     dz = cz - view.z
   const aim = Math.atan2(dx, -dz)

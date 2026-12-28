@@ -59,6 +59,26 @@ function garden(...args) {
 }
 // Retain older shared camera links without advertising these as landmarks.
 export const unlisted = [
+  {
+    name: 'Columbus Monument · Marble figure',
+    borough: 'Manhattan',
+    slug: 'columbus',
+    x: 1857,
+    z: -6025.85,
+    height: 22.48,
+    view: {
+      x: 1854.4,
+      z: -6018.29,
+      y: 20.5,
+      yaw: Math.atan2(1857 - 1854.4, 6025.85 - 6018.29),
+      pitch: 0.02,
+    },
+  },
+  sidewalk('circle-west', 'Columbus Circle · Twin towers', 1924.801, -6020.282, -69.53, -36),
+  sidewalk('arts-design', 'Museum of Arts and Design', 1868.17, -6025.375, -164.83, -21, -0.69),
+  sidewalk('circle-north', 'Columbus Circle · Globe', 1889.167, -6108.634, -96.54, -13),
+  sidewalk('park-61', 'Central Park West · West 61st Street', 1939.826, -6152.585, -4.02, -21),
+  sidewalk('century', 'The Century · Central Park West', 1970.853, -6208.561, 7.36, -41),
   ...westViews.map((row) => sidewalk(...row)),
   sidewalk('mamouns', "Mamoun's Falafel", 301.733, -1814.336, -112.156, -10, -0.68),
   sidewalk('bens', "Ben's Pizzeria", 315.001, -1818.393, -47.722, -3, -0.68),
@@ -181,26 +201,6 @@ export const places = [
     'The Bronx',
   ),
   sidewalk('columbus', 'Columbus Circle', 1837.38, -6008.79, 49, -22, -0.69),
-  sidewalk('circle-west', 'Columbus Circle · Twin towers', 1924.801, -6020.282, -69.53, -36),
-  sidewalk('arts-design', 'Museum of Arts and Design', 1868.17, -6025.375, -164.83, -21, -0.69),
-  sidewalk('circle-north', 'Columbus Circle · Globe', 1889.167, -6108.634, -96.54, -13),
-  sidewalk('park-61', 'Central Park West · West 61st Street', 1939.826, -6152.585, -4.02, -21),
-  sidewalk('century', 'The Century · Central Park West', 1970.853, -6208.561, 7.36, -41),
-  {
-    name: 'Columbus Monument · Marble figure',
-    borough: 'Manhattan',
-    slug: 'columbus',
-    x: 1857,
-    z: -6025.85,
-    height: 22.48,
-    view: {
-      x: 1854.4,
-      z: -6018.29,
-      y: 20.5,
-      yaw: Math.atan2(1857 - 1854.4, 6025.85 - 6018.29),
-      pitch: 0.02,
-    },
-  },
   sidewalk(
     'armyp',
     'Grand Army Plaza · Soldiers’ and Sailors’ Arch',

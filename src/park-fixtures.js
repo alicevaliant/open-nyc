@@ -1,4 +1,5 @@
 import { project, rad } from './geo.js'
+import { terrainEye } from './terrain.js'
 import mappedFixtures from './park-fixtures.json' with { type: 'json' }
 
 const iron = 0x354643
@@ -143,5 +144,36 @@ export function parkFixtures(m, ground, fixtures = mappedFixtures) {
       ring(4.24, 0.061)
       ring(4.43, 0.014)
     }
+  }
+}
+
+// Append whole fixtures in order along the four-kilometre axis. A single
+// contiguous draw range can then skip distant benches and lamps without
+// rebuilding buffers or adding a draw call for every band.
+export function fixtureRange(batch, ground, fixtures) {
+  const bands = new Map(),
+    step = 128,
+    reach = 480
+  for (const kind of ['benches', 'lamps'])
+    for (const item of fixtures[kind]) {
+      const { v } = terrainEye(project(item[0], item[1]))
+      const lo = Math.floor(v / step) * step
+      if (!bands.has(lo)) bands.set(lo, { benches: [], lamps: [] })
+      bands.get(lo)[kind].push(item)
+    }
+  const spans = []
+  for (const lo of [...bands.keys()].sort((a, b) => a - b)) {
+    const start = batch.indices.length
+    parkFixtures(batch, ground, bands.get(lo))
+    spans.push({ lo, start, end: batch.indices.length })
+  }
+  return (v) => {
+    let start, end
+    for (const span of spans) {
+      if (span.lo + step < v - reach || span.lo > v + reach) continue
+      start ??= span.start
+      end = span.end
+    }
+    return start === undefined ? null : { start, count: end - start }
   }
 }

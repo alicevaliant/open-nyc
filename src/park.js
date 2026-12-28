@@ -8,7 +8,7 @@ import { trailTexture } from './park-finish.js'
 import { parkLandmarks } from './park-landmarks.js'
 import { indexSurface } from './surfaces.js'
 import mapped from './park-fixtures.json' with { type: 'json' }
-import { parkFixtures } from './park-fixtures.js'
+import { fixtureRange } from './park-fixtures.js'
 import { parkEdge } from './park-edge.js'
 import { parkWalk } from './park-walk.js'
 import { belvedere } from './belvedere.js'
@@ -84,7 +84,7 @@ export async function buildPark(material, limit) {
   // Seat court lamps on the modeled masonry instead of burying their
   // bases in the hill. Omit one mapped light inside the SW pavilion.
   const court = indexSurface(castle.position, castle.walkIndex)
-  parkFixtures(fixtures, (x, z) => court(x, z, ground(x, z)), {
+  const furnitureRange = fixtureRange(fixtures, (x, z) => court(x, z, ground(x, z)), {
     ...mapped,
     lamps: mapped.lamps.filter(([lon, lat]) => lon !== -73.9691939 || lat !== 40.7794166),
   })
@@ -149,7 +149,9 @@ export async function buildPark(material, limit) {
         if (!crowns.boundingSphere) crowns.computeBoundingSphere()
         crowns.count = count * (nearby < 730 * 730 ? 4 : nearby < 1600 * 1600 ? 2 : 1)
       }
-    furniture.visible = illustrated && distance < 3000 && p.y < 260
+    const range = illustrated && distance < 3000 && p.y < 260 && furnitureRange(eye.v)
+    furniture.visible = !!range
+    if (range) furniture.geometry.setDrawRange(range.start, range.count)
   }
   const shadows = {
     userData: { crowns: Float32Array.from(trees.flatMap((t) => [t.x, t.y, t.z, t.height])) },

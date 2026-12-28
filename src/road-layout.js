@@ -1,6 +1,8 @@
 import { footing, sidewalkWidth } from './grade.js'
 import { clamp } from './geo.js'
+import { nearCircle, rotary } from './rotary.js'
 import { blocks } from './road-network.js'
+import { indexSurface } from './surfaces.js'
 import { Batch } from './tiles.js'
 
 // The centerlines and one-way tags are mapped; lane counts, curb widths,
@@ -107,11 +109,38 @@ function fitHydrants({ hydrants, curbs = [] }, edges, p) {
   return mapped
 }
 
+// An angled join or the opposite carriageway can lay a second sidewalk
+// over a valid parking slot. Test the finished curb mesh once per refresh,
+// before adding shadows or collision boxes. Don't move a car into traffic.
+function carClearance(m) {
+  const tops = []
+  for (let i = 0; i < m.indices.length; i += 3) {
+    const a = m.indices[i],
+      kind = m.detail[a * 3 + 2]
+    if (kind === slab || kind === curbStone) tops.push(a, m.indices[i + 1], m.indices[i + 2])
+  }
+  const surface = indexSurface(m.pos, tops)
+  return ({ x, z, rotation }) => {
+    if (surface(x, z) > -0.76) return false
+    const dx = Math.sin(rotation),
+      dz = Math.cos(rotation)
+    function axle(d, w) {
+      const u = x + d * dx,
+        v = z + d * dz
+      return surface(u + w * dz, v - w * dx) <= -0.76 && surface(u - w * dz, v + w * dx) <= -0.76
+    }
+    // An oblique, short curb can miss the outer corners but catch a wheel.
+    return axle(1.72, 0.96) && axle(-1.72, 0.96) && axle(1.5, 0.8) && axle(-1.5, 0.8)
+  }
+}
+
 export function layout(tiles, p, municipal) {
   const edges = municipal?.hydrants?.length ? [] : null
   const { roads, runs } = blocks(tiles, p)
   const m = new Batch(),
     props = []
+  if (nearCircle(p.x, p.z, 270) && roads.some((r) => nearCircle(r.x, r.z, 46)))
+    rotary(m, p, props, propRange)
   let limit = detailLimit
   function frame(road, travel, lanes) {
     const { x, z, dx, dz } = road
@@ -305,6 +334,7 @@ export function layout(tiles, p, municipal) {
   for (const hydrant of mapped) props.push(hydrant)
   // Sort to retain the closest details under load. Cull overlapping cars on
   // short bends and duplicate corner poles where several ways meet.
+  const clear = carClearance(m)
   const items = []
   let parked = 0
   let carts = 0,
@@ -331,6 +361,7 @@ export function layout(tiles, p, municipal) {
     )
       continue
     if (items.some((o) => overlaps(item, o))) continue
+    if (typeof item.type === 'number' && !clear(item)) continue
     if (item.type === 'cart') carts++
     if (item.type === 'boxes') boxes++
     if (item.bay) parked++
