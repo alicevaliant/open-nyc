@@ -155,6 +155,16 @@ https://api.mta.info/  https://www.mta.info/developers/terms-and-conditions
 Independent visualization. Train positions, station interiors, track layouts,
 platforms and elevations are estimates or illustrations. Not for navigation.
 
+Independent subway mapping references and acknowledgments:
+Sabrina J. Mielke’s scan-based station maps
+https://sjmielke.com/papers/stationmaps-wip/
+Candy Chan’s Project Subway NYC
+https://www.projectsubwaynyc.com/complexes
+Alla Liu’s Underneath
+https://underneath-nyc.pages.dev/making
+Andrew Lynch’s track map (PDF)
+https://www.vanshnookenraggen.com/_index/docs/NYC_full_trackmap.pdf
+
 Central Park relief, canopy and surface map (central-park.gz, park-trails.gz and park-guide.png):
 - USGS public LiDAR, NY_NewYorkCity EPT, sampled through depth 7. Ground
   smoothed, water levelled, elevations eased to the city plane at the edge.
