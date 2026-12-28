@@ -11,12 +11,12 @@
     <div id="landing-ring" aria-hidden="true" hidden></div>
     <div id="markers" hidden><button id="park-label" class="marker" hidden disabled></button></div>
     <header class="panel">
-      <button id="home" title="Return to New York Harbor">
+      <button id="home" aria-label="Open NYC · Return to New York Harbor" title="Return to New York Harbor">
         <img src="/skyline.svg" alt="" />Open NYC
       </button>
       <span class="divider"></span>
       <button id="browse" aria-haspopup="dialog" aria-controls="finder">
-        Explore<i data-icon="down"></i>
+        <i class="phone-only" data-icon="compass"></i>Explore<i data-icon="down"></i>
       </button>
       <div id="searchbox">
         <i data-icon="search"></i
@@ -25,10 +25,12 @@
           type="search"
           aria-label="Search NYC addresses, neighborhoods, landmarks and parks"
           aria-controls="destinations"
+          enterkeyhint="search"
           placeholder="Search NYC"
           autocomplete="off"
           spellcheck="false"
         />
+        <button id="cancel-search">Cancel</button>
       </div>
     </header>
     <dialog id="finder" class="panel" aria-labelledby="finder-name">
@@ -85,7 +87,7 @@
         aria-expanded="false"
         aria-controls="explore map instruments deck labels help"
       >
-        <i data-icon="sliders"></i>
+        <i data-icon="sliders"></i><span class="phone-only">Tools</span>
       </button>
       <button class="panel" id="light" data-menu="lighting" aria-label="Map style and time of day">
         <i data-icon="day"></i><span>Day</span><i data-icon="down"></i>
@@ -97,10 +99,10 @@
         aria-pressed="false"
         title="Toggle landmarks"
       >
-        <i data-icon="tags"></i>
+        <i data-icon="tags"></i><span class="phone-only">Labels</span>
       </button>
       <button class="panel" id="help" aria-label="Flight controls" title="Flight controls (?)">
-        <i data-icon="help"></i>
+        <i data-icon="help"></i><span class="phone-only">Help</span>
       </button>
     </div>
     <section id="lighting" class="panel menu" hidden>
@@ -136,6 +138,15 @@
         <i data-icon="atlas"></i>Block atlas
       </button>
     </div>
+    <nav id="dock" class="panel phone-only" aria-label="Explore and move"></nav>
+    <section id="phone-tools" class="panel phone-only" aria-label="View controls">
+      <div id="shortcuts"></div>
+      <div id="flight-pad">
+        <button id="forward"><i data-icon="ahead"></i>Forward</button>
+        <button id="backward"><i data-icon="ahead"></i>Back</button>
+      </div>
+      <div id="readouts"></div>
+    </section>
     <dialog id="plan" aria-label="Top-down map and layers">
       <div id="plan-head">
         <button id="plan-close" autofocus><i data-icon="close"></i>Back</button
@@ -198,6 +209,7 @@
     </dialog>
     <div id="rail-tags"></div>
     <section id="rail-panel" class="panel" aria-label="Subway cutaway" hidden>
+      <button id="rail-close" aria-label="Close subway"><i data-icon="close"></i></button>
       <div id="rail-status" role="status">Loading subway…</div>
       <div id="rail-detail" hidden>
         <div id="rail-station">
@@ -371,7 +383,18 @@
         <button aria-label="Close"><i data-icon="close"></i></button>
       </form>
       <h2>Getting around</h2>
-      <p>
+      <div class="phone-only">
+        <p>Drag to look around. Pinch to zoom. Use Explore to pick a view, or search for an address.</p>
+        <p>
+          Tap Walk to land. Tap clear ground to move or a building to inspect it. Pinch to look closer
+          without moving. Tap Fly up to return.
+        </p>
+        <p>
+          Open Tools to reset the view or face north. In flight, hold Forward or Back to move and drag
+          with another finger to steer. Use + and − to change altitude or to zoom while orbiting an address.
+        </p>
+      </div>
+      <p class="keyboard-help">
         Choose Explore for walks and city views, or search an NYC address. Drag to orbit it and scroll or
         pinch to zoom. Use WASD to leave orbit. Recenter to return.
       </p>

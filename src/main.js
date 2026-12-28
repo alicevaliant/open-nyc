@@ -1,5 +1,6 @@
 import './style.css'
 import './finder.css'
+import { phoneControls } from './phone.js'
 import { fitted as storefronts } from './storefronts.js'
 import { finder } from './finder.js'
 import { flyby, tours } from './flyby.js'
@@ -268,6 +269,7 @@ function setBoost(on) {
   $('#speed').classList.toggle('boosted', boosted)
 }
 function releaseControls() {
+  releaseFlight()
   cancelGlide()
   tap = null
   wheel.stop()
@@ -418,6 +420,7 @@ function closeMenus() {
 const styles = $('#styles')
 const controls = $('#controls')
 function instruments(show) {
+  if (!show) releaseFlight()
   closeMenus()
   document.body.classList.toggle('instruments', show)
   controls.setAttribute('aria-expanded', String(show))
@@ -579,7 +582,7 @@ canvas.onpointerup = (e) => {
   if (walking && tap?.pointerId === e.pointerId && Math.hypot(tap.x - e.x, tap.y - e.y) < 6)
     inspectBuilding(e.x, e.y, true)
 }
-canvas.onlostpointercapture = (e) => {
+canvas.onpointercancel = canvas.onlostpointercapture = (e) => {
   if (tap?.pointerId === e.pointerId) tap = null
   pointers.delete(e.pointerId)
 }
@@ -604,11 +607,16 @@ canvas.onpointermove = (e) => {
     return turn(p.yaw - (e.x - prev.x) * scale, p.pitch - (e.y - prev.y) * scale)
   } else {
     const sensitivity = (view.camera.getEffectiveFOV() * rad) / innerHeight
+    // A portrait swipe should turn a corner, not require a dozen drags.
+    const horizontal =
+      e.pointerType === 'touch'
+        ? Math.max(sensitivity, 1.9 / (innerWidth * view.camera.zoom))
+        : sensitivity
     if (rail?.below) {
-      rail.move(0, 0, (prev.x - e.x) * sensitivity, (prev.y - e.y) * sensitivity)
+      rail.move(0, 0, (prev.x - e.x) * horizontal, (prev.y - e.y) * sensitivity)
       return invalidate()
     }
-    p.yaw -= (e.x - prev.x) * sensitivity
+    p.yaw -= (e.x - prev.x) * horizontal
     p.pitch -= (e.y - prev.y) * sensitivity
     if (walking) walker.look()
     else constrain(p)
@@ -788,6 +796,24 @@ function streetReadout() {
           (Math.hypot(p.x - 1164, p.z + 2472) < 45 ? 'Union Square Park' : 'Street level')
   $('#lens-reset').textContent = `${+view.camera.zoom.toFixed(1)}×`
 }
+function startMotion(k) {
+  cancelGlide()
+  tour.stop()
+  if (!building.hidden) closeBuilding()
+  if (dropTarget || (walking && (k === 'q' || k === 'e'))) return
+  wheel.stop()
+  if (!walking) unlock()
+  travel = null
+  if (!keys.has(k)) {
+    keys.add(k)
+    // A tap can begin and end before the next animation frame.
+    if (!requested || k === 'forward' || k === 'backward') {
+      advance(0.035)
+      last = performance.now()
+    }
+  }
+  invalidate()
+}
 addEventListener('keydown', (e) => {
   if (
     $('#finder').open ||
@@ -840,22 +866,7 @@ addEventListener('keydown', (e) => {
   if (e.target.matches('input[type=range]') && k.startsWith('arrow')) return
   if (k === 'shift' || e.shiftKey) setBoost(true)
   if (motionKeys.includes(k)) {
-    cancelGlide()
-    tour.stop()
-    if (!building.hidden) closeBuilding()
-    if (dropTarget || (walking && (k === 'q' || k === 'e'))) return
-    wheel.stop()
-    if (!walking) unlock()
-    travel = null
-    if (!keys.has(k)) {
-      keys.add(k)
-      // A tap can begin and end before the next animation frame.
-      if (!requested) {
-        advance(0.035)
-        last = performance.now()
-      }
-    }
-    invalidate()
+    startMotion(k)
   } else if (walking && k === 'i') {
     if (!e.repeat) inspectBuilding(innerWidth / 2, innerHeight / 2)
   } else if (k === 'g') {
@@ -1097,7 +1108,14 @@ async function showSubway(id, platform = false) {
     $('#rail-status').textContent = 'Subway unavailable. Toggle to retry.'
   }
 }
+$('#rail-close').onclick = closeSubway
 $('#subway').onclick = () => ($('#rail-panel').hidden ? showSubway() : closeSubway())
+const releaseFlight = phoneControls({
+  instruments,
+  closeSearch,
+  start: startMotion,
+  stop: (key) => keys.delete(key),
+})
 if (mapLink()) openPlan(mapLink())
 else if (subwayLink()) showSubway(subwayLink())
 else if (initial && !initial.error) select(initial)

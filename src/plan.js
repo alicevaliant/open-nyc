@@ -106,7 +106,8 @@ function labelPlaces(map, group, rows, selectStation) {
 export function openMap(dialog, start, localOnly, year, fly, openStation) {
   const $ = (s) => dialog.querySelector(s),
     status = $('#plan-status')
-  $('#plan-options').hidden = false
+  const collapsed = document.body.classList.contains('phone')
+  $('#plan-options').hidden = collapsed
   const origin = geographic(start.x, start.z),
     home = [origin.lat, origin.lon]
   const map = L.map($('#plan-map'), {
@@ -131,7 +132,7 @@ export function openMap(dialog, start, localOnly, year, fly, openStation) {
   transit.hidden = true
   routes.replaceChildren()
   $('#plan-options').scrollTop = 0
-  $('#plan-toggle').setAttribute('aria-expanded', 'true')
+  $('#plan-toggle').setAttribute('aria-expanded', String(!collapsed))
   let focus = '',
     station,
     closed = false,

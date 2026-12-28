@@ -57,7 +57,9 @@ export function finder(dialog, camera, visit, guide, localOnly) {
       list.append(button)
     }
     if (!rows.length) list.textContent = 'No stops here. Try another borough.'
-    body.scrollTop = 0
+    // On short screens the postcards can push every result below the fold.
+    if (dialog.open) list.scrollIntoView({ block: 'start' })
+    else body.scrollTop = 0
   }
   for (const tab of tabs)
     tab.onclick = () => {

@@ -23,3 +23,18 @@ test('holding both aliases does not accelerate or stop the turn on releasing one
   keys.add('a')
   assert.equal(motion(keys, 0.1).turn, 0)
 })
+
+test('touch movement releases independently of keyboard flight', () => {
+  const held = new Set(['forward'])
+  assert.deepEqual(motion(held, 0.1), motion(new Set(['w']), 0.1))
+  held.add('w')
+  assert.equal(motion(held, 0.1).forward, 1)
+  held.delete('forward')
+  assert.equal(motion(held, 0.1).forward, 1)
+  held.add('backward')
+  assert.equal(motion(held, 0.1).forward, 0)
+  held.delete('w')
+  assert.equal(motion(held, 0.1).forward, -1)
+  held.clear()
+  assert.equal(motion(held, 0.1).forward, 0)
+})

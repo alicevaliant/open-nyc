@@ -301,12 +301,14 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
       : (options.fov?.(camera.aspect) ?? Math.max(43, Math.min(71, 52 / camera.aspect)))
     camera.updateProjectionMatrix()
   }
+  // Let CSS follow rotation before measuring. A stale pixel width can enlarge
+  // the mobile layout viewport, feeding the old landscape width back into resize.
+  canvas.style.width = '100vw'
+  canvas.style.height = '100dvh'
   function resize() {
     optics()
     resizePending = true
     resolution.resetCadence()
-    canvas.style.width = `${innerWidth}px`
-    canvas.style.height = `${innerHeight}px`
     invalidate()
   }
   addEventListener('resize', resize)

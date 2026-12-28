@@ -11,6 +11,17 @@
   z-index: 2;
   color: #152a3e;
 }
+#rail-close {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 44px;
+  height: 44px;
+}
+#rail-station-name,
+#rail-status {
+  padding-right: 32px;
+}
 #rail-status {
   font-size: 11px;
   color: #345665;
