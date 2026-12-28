@@ -191,6 +191,29 @@ test('only unstyled walls get generated shades; a review can always suppress the
   assert.ok(!projects([...wall, { base: '#112233' }]))
 })
 
+test('generic shop stock follows the trade, without guessing over a reviewed wall', () => {
+  const stock = (name, kind, style) => {
+    const { position, index, labels, tint } = render([[0, 0, 0, 4, name, kind, style]])
+    assert.ok((index.length + labels.geometry.index.count) / 3 <= 160, name)
+    const contents = []
+    for (let i = 0; i < position.length; i += 3) {
+      const [x, y, z] = position.subarray(i, i + 3)
+      if (-z > 0.18 && -z < 0.29 && y <= 1.6 && y >= -0.151)
+        contents.push(x, y, z, ...tint.subarray(i, i + 3))
+    }
+    return contents.join(',')
+  }
+  const shop = (name) => stock(name, 'shop')
+  assert.equal(shop('Westside Deli'), shop('Grocery'))
+  assert.equal(shop('Delivery'), shop('Corner'))
+  assert.equal(shop('Nail & Spa'), shop('NAILS'))
+  assert.equal(new Set(['Nails', 'Bodega', 'Corner'].map(shop)).size, 3)
+  const laundry = ['Laundry', 'Dry Cleaning', 'Cleaners & Laundromat']
+  assert.equal(new Set(laundry.map((name) => stock(name, 'laundry'))).size, 3)
+  const style = { base: '#242441' }
+  assert.equal(stock('Nails', 'shop', style), stock('Corner', 'shop', style))
+})
+
 test('ordinary frontages stay within 160 triangles including labels and reviewed additions', () => {
   for (const kind of ['shop', 'grocery', 'cafe', 'bakery', 'ice_cream', 'restaurant', 'beer']) {
     for (const style of [

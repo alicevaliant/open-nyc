@@ -56,6 +56,18 @@ function lettering(ctx, left, top, base, ink, name, type) {
   )
 }
 
+// Only refine generic map categories. These are illustrated window contents,
+// not survey evidence, and must not affect signage, fabric or the doorway.
+function windowUse(kind, name) {
+  if (kind === 'laundry' && /\b(cleaners?|dry cleaning)\b/i.test(name))
+    return /\b(laundromat|laundry)\b/i.test(name) ? 'mixed-laundry' : 'cleaners'
+  if (kind === 'shop') {
+    if (/\bnails?\b/i.test(name)) return 'nails'
+    if (/\b(deli|bodega|grocery)\b/i.test(name)) return 'deli'
+  }
+  return kind
+}
+
 // All objects sit between the back glass (0.16) and the outside of the frame
 // (0.32). Keep two different displays, even on the narrowest fitted frontage.
 function displayCase(quad, panel, a, b, kind, seed, second, trim) {
@@ -95,7 +107,57 @@ function displayCase(quad, panel, a, b, kind, seed, second, trim) {
     tapered(x, y, 0.18, 0.37, 0.11, 0.21, trim)
     panel(x - 0.13, x + 0.13, y - 0.045, y, 0.21, 0xffcd75, 9)
   }
-  if (kind === 'grocery') {
+  if (kind === 'cleaners' || (kind === 'mixed-laundry' && !second)) {
+    // Tapered suit bags, with a ticket on each shoulder, hung from a rail.
+    panel(a, b, 1.49, 1.53, 0.21, 0xc0c4c1)
+    for (let j = 0; j < 2; j++) {
+      const x = a + (w * (j + 0.5)) / 2,
+        color = [0xb5cbd6, 0x637487, 0xe6ddca][(seed + j) % 3]
+      panel(x - 0.014, x + 0.014, 1.32, 1.5, 0.22, ivory)
+      tapered(x, 1.16, 0.2, w * 0.44, w * 0.12, 0.23, color)
+      panel(x - w * 0.22, x + w * 0.22, j * 0.19, 1.16, 0.23, color)
+      panel(x, x + 0.09, 0.99, 1.13, 0.24, 0xffbd6e)
+    }
+  } else if (kind === 'nails' && second) {
+    // A manicure table with a task lamp and a low padded seat.
+    tapered(mid, -0.14, 0.88, w * 0.53, w * 0.68, 0.19, 0xa65c66)
+    panel(mid - w * 0.28, mid + w * 0.28, -0.15, 0.37, 0.23, 0xeaded4)
+    panel(a, b, 0.32, 0.4, 0.27, ivory)
+    panel(mid - 0.1, mid - 0.068, 0.4, 0.87, 0.23, 0xc49a64)
+    tapered(mid - 0.084, 0.78, 0.12, 0.25, 0.1, 0.25, ivory, 9)
+  } else if (kind === 'deli' && second) {
+    // A stack of bread rolls on two trays behind the counter.
+    panel(a, b, -0.15, 0.25, 0.23, 0x8d999d)
+    for (const y of [0.25, 0.62]) {
+      panel(a, b, y - 0.06, y, 0.25, ivory)
+      for (let j = 0; j < 3; j++)
+        tapered(a + (w * (j + 0.5)) / 3, y, 0.15, w * 0.29, w * 0.21, 0.24, 0xe8b06c)
+    }
+    panel(a, b, 0.95, 1, 0.26, 0xffe9ad, 9)
+  } else if (kind === 'nails' || kind === 'deli') {
+    // Polish under a light strip, or stacked cans in a deli cooler.
+    const polish = kind === 'nails'
+    const colors = polish
+      ? [0xf18fa2, 0xb93653, 0xbd83c0, 0xe47757, 0xfad3c9]
+      : [0xdb5334, 0xfbba47, 0x77b485, 0x7dc9db, 0xf2dfbb]
+    panel(a, b, -0.15, 1.34, 0.19, polish ? 0x77414b : 0x162d37)
+    panel(a, b, 1.31, 1.39, 0.215, polish ? 0xffd5d8 : 0xd4f8ff, 9)
+    for (let row = 0; row < 2; row++) {
+      const y = 0.11 + row * 0.58
+      panel(a, b, y - 0.06, y, 0.27, ivory)
+      for (let j = 0; j < 3; j++) {
+        const x = a + (w * (j + 0.5)) / 3,
+          color = colors[(seed + j + row * 2) % colors.length]
+        if (polish) {
+          tapered(x, y, 0.18, 0.23, 0.18, 0.24, color)
+          panel(x - 0.046, x + 0.046, y + 0.18, y + 0.32, 0.24, 0x201927)
+        } else {
+          const r = Math.min(w * 0.145, 0.23)
+          panel(x - r, x + r, y, y + 0.35, 0.24, color)
+        }
+      }
+    }
+  } else if (kind === 'grocery') {
     // Tilted wooden produce bins, each with a second, higher row of fruit.
     const fruit = [0xda5337, 0x9aba53, 0xffb23c, 0x659458]
     for (let i = 0; i < 3; i++) {
@@ -253,7 +315,7 @@ function displayCase(quad, panel, a, b, kind, seed, second, trim) {
       tapered(mid - 0.48 * r, y, r * 0.36, r * 1.52, r * 0.62, 0.25, 0x356683)
     }
     panel(mid - 1.24 * r, mid + 0.26 * r, 0.21 + 1.6 * r, 0.21 + 1.74 * r, 0.25, ivory)
-  } else if (kind === 'laundry') {
+  } else if (kind === 'laundry' || kind === 'mixed-laundry') {
     panel(a + 0.045, b - 0.045, -0.15, 0.62, 0.22, 0xe0ddd2)
     for (const x of [mid - w * 0.23, mid + w * 0.23]) {
       tapered(x, 0, 0.21, 0.22, 0.44, 0.245, 0x425b6a)
@@ -333,8 +395,8 @@ export function shopfronts(signs, mesh, material) {
     // Only improvise shades on unstyled walls. An explicit 'none' or
     // even a palette-only review leaves the original silhouette alone.
     const shade = (seed >>> 13) % 8
-    const fabric =
-      !style && !customPaint.has(name) && shade < (dining.has(kind) || kind === 'grocery' ? 5 : 2)
+    const generated = !style && !customPaint.has(name)
+    const fabric = generated && shade < (dining.has(kind) || kind === 'grocery' ? 5 : 2)
     const {
       base = paint,
       ink = letters,
@@ -361,7 +423,7 @@ export function shopfronts(signs, mesh, material) {
     function quad(points, color, light, kind = 0, topColor = color) {
       m.quad(...points.map((p, j) => m.vertex(...point(p), j < 2 ? color : topColor, light, kind)))
     }
-    const generated = !style && !customPaint.has(name)
+    const use = generated ? windowUse(kind, name) : kind
     const d = appliances ? 0.95 : generated ? 0.34 + ((seed >>> 23) % 3) * 0.05 : 0.34,
       bottom = 2.55,
       high = bottom + (generated ? 0.64 + 0.08 * ((seed >>> 19) % 5) : 0.83)
@@ -471,7 +533,7 @@ export function shopfronts(signs, mesh, material) {
           panel(a, b, 1.805, 1.85, 0.27, trim)
         }
         if (!appliances)
-          displayCase(quad, panel, a, b, kind, seed + display, display !== ((seed >>> 11) & 1), trim)
+          displayCase(quad, panel, a, b, use, seed + display, display !== ((seed >>> 11) & 1), trim)
         display++
       }
     }
