@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1006006-179129--175784",
+    "expected": "Academy Records",
+    "source": "https://villagepreservation.org/2025/08/01/business-of-the-month-academy-records-415-east-12th-street/",
+    "date": "2026-12-28",
+    "note": "Village Preservation, July 25, 2025 (photo metadata): at 415 E 12th St the shop door sits between displays, not under the separate 415 transom to the left. Pale letters on faded blue canvas; a single shade stands in for two. The right valance is cropped.",
+    "style": {
+      "base": "#284f81",
+      "ink": "#f8f6e9",
+      "door": "center",
+      "awning": "flat"
+    }
+  }
+]

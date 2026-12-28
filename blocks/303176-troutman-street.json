@@ -1,0 +1,14 @@
+[
+  {
+    "id": "3072407-678688-87427",
+    "expected": "Company XIV",
+    "source": "https://companyxiv.com/murals/",
+    "date": "2026-12-28",
+    "note": "Company XIV’s Murals post (13 Sep 2025; capture undated), Still003: gold Théâtre XIV lettering on charcoal brick at 383 Troutman, no fabric awning. Colors approximate. The slot represents the theater; it does not trace the left doors or the painted shutter.",
+    "style": {
+      "base": "#2f292b",
+      "ink": "#e6be7e",
+      "awning": "none"
+    }
+  }
+]

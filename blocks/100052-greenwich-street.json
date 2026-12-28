@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1001038--74853-48973",
+    "expected": "O'Hara's Pub",
+    "source": "https://www.flickr.com/photos/pasa/37457686120/",
+    "date": "2026-12-28",
+    "note": "Paul Sableman, Flickr (Oct 7, 2017): the Greenwich Street side of 120 Cedar has a solid green awning with white lettering beside the Courtyard wall. The model uses its colors, not the separate gold fascia or yellow projecting sign. Width is approximate.",
+    "style": {
+      "base": "#174438",
+      "ink": "#f4f4ea",
+      "awning": "flat"
+    }
+  }
+]

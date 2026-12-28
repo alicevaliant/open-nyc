@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1013552-79953--428494",
+    "expected": "AMC 34th Street 14",
+    "source": "https://www.bigscreen.com/PhotoGallery.php?type=theater&id=8057&photo=002-20230620.jpg",
+    "date": "2026-12-28",
+    "note": "SVJ Designs / BigScreen, 20 June 2023: red AMC and 34th Street letters on the dark curved frame above the W 34th St entry. No fabric awning. The flat panel approximates the marquee; traffic obscures much of the doorway.",
+    "style": {
+      "base": "#211f23",
+      "ink": "#ff3638",
+      "awning": "none"
+    }
+  }
+]

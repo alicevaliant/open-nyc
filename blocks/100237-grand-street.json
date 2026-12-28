@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1003089-57852--57633",
+    "expected": "Ferrara",
+    "source": "https://www.theinfatuation.com/new-york/reviews/ferrara-bakery-and-cafe",
+    "date": "2026-12-28",
+    "note": "Alex Staniloff, The Infatuation, published 2024-09-06 (capture date unknown). The Grand Street entrance marked 195 has red neon lettering on a dark-framed marquee. Solid shade approximates its projection; no glass, neon glow, truck or cones reproduced.",
+    "style": {
+      "base": "#392721",
+      "ink": "#ff6954",
+      "awning": "flat"
+    }
+  }
+]

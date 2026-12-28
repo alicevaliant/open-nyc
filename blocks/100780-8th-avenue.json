@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1014332-74545--398084",
+    "expected": "The Molly Wee Pub",
+    "source": "https://www.flickr.com/photos/edenpictures/40575395043/",
+    "date": "2026-12-28",
+    "note": "Eden, Janine and Jim, Flickr, 3 Apr 2019. Beside Gardenia Deli at 404 Eighth Ave, the pub’s open corner doorway is right of the folding windows. Ivory type and wine-red shades; one awning approximates the separate scalloped spans.",
+    "style": {
+      "base": "#781e2a",
+      "ink": "#fff0d7",
+      "door": "right",
+      "awning": "flat"
+    }
+  }
+]

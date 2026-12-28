@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1007656-25132--113479",
+    "expected": "Chanel",
+    "source": "https://www.nyc.gov/assets/lpc/downloads/pdf/presentation-materials/20261020/139-Spring-Street.pdf#page=12",
+    "date": "2026-12-28",
+    "note": "HS2 Architecture, NYC LPC hearing Oct 20, 2026, sheet LPC 10: Spring Street existing photo, not the proposal. Dark frames flank a central entrance beside the separate arch marked 139. The model uses the black and white projecting sign colors on the fascia. Capture date unknown.",
+    "style": {
+      "base": "#202128",
+      "ink": "#f8f6f0",
+      "door": "center"
+    }
+  }
+]

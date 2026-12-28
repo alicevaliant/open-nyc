@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1013620-99086--448740",
+    "expected": "White Castle",
+    "source": "https://www.qsrweb.com/news/white-castle-reopens-in-midtown-manhattan/",
+    "date": "2026-12-28",
+    "note": "QSR Web, published 30 Jan 2023, photo credited “Provided” (capture unknown). At 539–541 Eighth Ave, by the red mosaic at 543, blue letters sit above a white front with a middle door. The narrow black projection is not a fabric awning.",
+    "style": {
+      "base": "#f6f6f4",
+      "ink": "#1250b4",
+      "door": "center",
+      "awning": "none"
+    }
+  }
+]

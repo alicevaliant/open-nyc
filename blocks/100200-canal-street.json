@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1002391-48631--31550",
+    "expected": "Taipan Bakery",
+    "source": "https://commons.wikimedia.org/wiki/File:Ecke_Canal_Street_Mott_Street_in_Chinatown_-_panoramio.jpg",
+    "date": "2026-12-28",
+    "note": "Martin Furtschegger, 2012-06-14, Panoramio via Wikimedia Commons (CC BY 3.0). Canal side at 194, west of the corner jeweler: red on white fascia and blade, no attached striped shade. Umbrellas and cars obscure the doorway. Historical colors; blade not modeled.",
+    "style": {
+      "base": "#efefeb",
+      "ink": "#922b3d",
+      "awning": "none"
+    }
+  }
+]

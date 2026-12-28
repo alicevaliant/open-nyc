@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1002630-47308--38425",
+    "expected": "La Bella Ferrara Bakery",
+    "source": "https://www.nychinatown.org/storefronts/mulberry/108mulberry.html",
+    "date": "2026-12-28",
+    "note": "Robert K. Chin, 2007-05-25, 108 Mulberry (same building as 106). Blue awning with white type and matching sidewalk screen beneath a white, multicolor fascia. The shared palette follows the awning, not the upper sign. Umbrellas hide the doorway; current appearance unknown.",
+    "style": {
+      "base": "#18478a",
+      "ink": "#faf8ee",
+      "awning": "flat"
+    }
+  }
+]

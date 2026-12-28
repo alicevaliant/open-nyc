@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1005123-191443--157438",
+    "expected": "11th Street Bar",
+    "source": "https://villagepreservation.org/2025/03/12/business-of-the-month-11th-street-bar-510-e-11th-st/",
+    "date": "2026-12-28",
+    "note": "Village Preservation, 510 E 11th Street (image EXIF March 4, 2025; published March 12): the wood door sits between two windows under a green projection with white letters. A solid awning approximates it; the side screens and patio rail are not modeled.",
+    "style": {
+      "base": "#236052",
+      "ink": "#f5f6f4",
+      "door": "center",
+      "awning": "flat"
+    }
+  }
+]

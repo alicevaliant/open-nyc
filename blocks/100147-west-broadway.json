@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1001620--33605--33622",
+    "expected": "The Odeon",
+    "source": "https://tribecacitizen.com/2023/05/08/west-broadway-dining-sheds-make-way-for-bike-path/",
+    "date": "2026-12-28",
+    "note": "Tribeca Citizen photo (EXIF May 10, 2023, later than the May 8 article): 145 West Broadway at Thomas has a dark fascia, bright lettering and striped awning. Sign and canvas share a palette here; the red neon glow and exact stripe count are not modeled.",
+    "style": {
+      "base": "#29282a",
+      "ink": "#fff0d9",
+      "awning": "striped"
+    }
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1002376-41075--28711",
+    "expected": "Lung Moon Bakery",
+    "source": "https://i0.wp.com/bonnieytse.com/wp-content/uploads/2020/10/LM-storefront.jpg?resize=2048%2C1365&ssl=1",
+    "date": "2026-12-28",
+    "note": "Lung Moon at 83 Mulberry, photo in Bonnie Y. Tse’s Lung Moon, Thank You, dated 2018-06-18 in the image metadata. Burgundy canopy with white lettering; the white upper panel uses other colors. Broad slope approximates the curved fabric. Historical appearance only; the bakery closed in 2020.",
+    "style": {
+      "base": "#882438",
+      "ink": "#fff8ed",
+      "awning": "flat"
+    }
+  }
+]

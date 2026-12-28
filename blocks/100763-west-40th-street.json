@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1013688-108329--468105",
+    "expected": "Beer Authority",
+    "source": "https://commons.wikimedia.org/wiki/File:Beer_Authority_(52637757478).jpg",
+    "date": "2026-12-28",
+    "note": "Eden, Janine and Jim, 17 Jan 2023 (Commons, CC BY 2.0). At 300 W 40th the small entrance sign between bank windows has gold letters on a dark panel. The entry sits near its middle. Night lighting affects color; the large upper signs are separate.",
+    "style": {
+      "base": "#302d26",
+      "ink": "#ffcf6d",
+      "door": "center",
+      "awning": "none"
+    }
+  }
+]

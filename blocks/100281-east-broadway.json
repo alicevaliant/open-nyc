@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1003483-57367-4112",
+    "expected": "Golden Unicorn",
+    "source": "https://www.bridgeandtunnelclub.com/bigmap/manhattan/lowermanhattan/chinatown/goldenunicorn/index.htm",
+    "date": "2026-12-28",
+    "note": "Bridge and Tunnel Club, 2009-06-05. At 18 East Broadway, beside the bank marked 16-18, lit gold-toned lettering crosses a darker band. Colors follow the night view of the entrance, not the upper wall sign. The solid shade stands in for a rigid stepped marquee.",
+    "style": {
+      "base": "#7c4629",
+      "ink": "#ffdf93",
+      "awning": "flat"
+    }
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1011036-1041--268067",
+    "expected": "Corner bistro",
+    "source": "https://forgotten-ny.com/2019/01/jane-street-west-village/",
+    "date": "2026-12-28",
+    "note": "Kevin Walsh, Forgotten NY (published January 2019; capture date unknown): 331 on both ends of the dark green Corner Bistro valance on W 4th at Jane. White lettering above a left door and right window. Shade depth is approximate; the separate neon blade is not modeled.",
+    "style": {
+      "base": "#123f35",
+      "ink": "#f6f6ee",
+      "awning": "flat"
+    }
+  }
+]

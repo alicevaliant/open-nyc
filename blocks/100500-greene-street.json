@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1087062-34794--118599",
+    "expected": "Dior",
+    "source": "https://www.windowswear.com/dior-men-opens-soho-boutique/",
+    "date": "2026-12-28",
+    "note": "Kristen Pelou, Feb 4, 2020 (EXIF and IPTC), via WindowsWear: 107 Greene is over the left entry to Dior Men. Dark letters sit on a pale transom above the display at right, without an awning. The model simplifies the riveted blue-gray frame and omits the temporary sculpture.",
+    "style": {
+      "base": "#c9cbd0",
+      "ink": "#1e1e26",
+      "door": "left",
+      "awning": "none"
+    }
+  }
+]

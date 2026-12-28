@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1076900-34188--28476",
+    "expected": "Whiskey Tavern",
+    "source": "https://www.nychinatown.org/storefronts/baxter/79baxter.html",
+    "date": "2026-12-28",
+    "note": "Robert K. Chin, 2009-03-26. Whiskey Tavern at 79 Baxter: gold letters and trim on black, two windows and a gold-edged door on their right, distinct from the recessed red door beyond. This is a historical appearance, not a current survey.",
+    "style": {
+      "base": "#171718",
+      "ink": "#edbd65",
+      "door": "right"
+    }
+  }
+]

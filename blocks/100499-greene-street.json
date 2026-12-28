@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1007604-34700--115737",
+    "expected": "Cartier",
+    "source": "https://www.nyc.gov/assets/lpc/downloads/pdf/presentation-materials/20251209/102-Greene-Street.pdf#page=4",
+    "date": "2026-12-28",
+    "note": "ETNA Consulting, NYC LPC hearing Dec 9, 2025, slide 3 (capture date unknown): Cartier lettering over the central door numbered 102 on Greene Street. Two solid white awnings shade the side windows. The model combines them into one slope and simplifies the dark door.",
+    "style": {
+      "base": "#ede7dd",
+      "ink": "#48382d",
+      "door": "center",
+      "awning": "flat"
+    }
+  }
+]

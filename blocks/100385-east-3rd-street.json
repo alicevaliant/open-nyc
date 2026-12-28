@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1004594-189053--89113",
+    "expected": "Rossy's Bakery & Coffee Shop",
+    "source": "https://evgrieve.com/2026/04/a-3rd-street-staple-rossys-bakery-cafe.html",
+    "date": "2026-12-28",
+    "note": "Stacie Joy, EV Grieve, April 18, 2026 (EXIF; published April 27): the red awning still read Rossy’s Bakery and 242 E 3rd in white over a centered door. The bakery had closed. This depicts the surviving storefront, not current occupancy.",
+    "style": {
+      "base": "#b53447",
+      "ink": "#fff8f2",
+      "door": "center",
+      "awning": "flat"
+    }
+  }
+]
