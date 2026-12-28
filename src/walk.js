@@ -21,21 +21,23 @@ export function landing(tiles, target, surface) {
   // The mapped plaza is a pedestrian path, not a vehicle curb. Prefer the
   // surveyed stop only while the whole footprint still sits on that path.
   if (target.streetView?.entry) {
-    const {
-        x,
-        z,
-        streetView: { yaw, pitch, deck },
-      } = target,
-      h = surface(x, z)
-    if (
-      h !== null &&
-      (deck == null ? h >= -1.1 && h <= -0.6 : Math.abs(h - deck) < 0.05) &&
-      footprint.every(([a, b]) => {
-        const y = surface(x + a, z + b)
-        return y !== null && Math.abs(y - h) < 0.38
-      })
-    )
-      return { x, z, y: h + eye, yaw, pitch }
+    const { yaw, pitch, deck, shop } = target.streetView
+    // Parked cars sometimes occupy the 5.6 m shop viewpoint. Try closer
+    // points on the same sightline before falling back to a nearby corner.
+    for (const step of shop ? [0, 1, 1.7, 2.3] : [0]) {
+      const x = target.x + step * Math.sin(yaw),
+        z = target.z - step * Math.cos(yaw),
+        h = surface(x, z)
+      if (
+        h !== null &&
+        (deck == null ? h >= -1.1 && h <= -0.6 : Math.abs(h - deck) < 0.05) &&
+        footprint.every(([a, b]) => {
+          const y = surface(x + a, z + b)
+          return y !== null && Math.abs(y - h) < 0.38
+        })
+      )
+        return { x, z, y: h + eye, yaw, pitch }
+    }
     if (target.streetView.garden) return null
   }
   if (target.streetView?.plaza) {

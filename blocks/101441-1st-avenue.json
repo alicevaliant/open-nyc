@@ -1,0 +1,16 @@
+[
+  {
+    "id": "1044742-380931--560602",
+    "expected": "Bagel Works",
+    "source": "https://eatthisny.com/2024/01/04/bagels/bagels-in-new-york-bagelworks/",
+    "date": "2026-12-28",
+    "note": "Brian Hoffman, Eat This NY, published Jan 4 2024 (capture unknown): red letters on dark fascia, solid navy awning, dark frames and central entry. Text prints 229 but specifies First between E 66th and E 67th; Glenwood’s 2017 guide gives 1229 on this block. One dark tone approximates sign and fabric; no enclosure or raised letters.",
+    "style": {
+      "base": "#202435",
+      "ink": "#f52b40",
+      "frame": "#18203b",
+      "awning": "flat",
+      "door": "center"
+    }
+  }
+]

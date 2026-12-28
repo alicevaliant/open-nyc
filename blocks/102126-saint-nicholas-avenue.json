@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1063014-547432--1424334",
+    "expected": "Tasty Deli",
+    "source": "https://www.theinfatuation.com/new-york/guides/where-to-eat-in-washington-heights",
+    "date": "2026-12-28",
+    "note": "Noah Devereaux, The Infatuation (2023 guide, image uploaded 2022; capture unknown): red light on a dark fascia, dark frames at 4020 by the Broadway fork. The red awning to the north is separate. Keep the fitted bay beside the subway stairs; door obscured.",
+    "style": {
+      "base": "#242628",
+      "ink": "#ff6a5b",
+      "frame": "#24252a",
+      "awning": "none"
+    }
+  }
+]

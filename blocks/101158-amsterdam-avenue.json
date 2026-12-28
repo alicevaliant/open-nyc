@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1030348-177903--705019",
+    "expected": "Ehrlich Wines & Spirits",
+    "source": "https://www.westsiderag.com/2014/01/07/retail-openings-closings-anik-dot-roses-radio-shack-ehrlichs-more",
+    "date": "2026-12-28",
+    "note": "Laura, West Side Rag, published Jan 7, 2014: the red awning wraps the W 70th corner, with pale Ehrlich’s lettering and 222 Amsterdam Ave. visible. Gates down; retain default frame color and entrance. Historical palette, not confirmation after reopening.",
+    "style": {
+      "base": "#981d28",
+      "ink": "#fff1dc",
+      "awning": "flat",
+      "frame": "#28292c"
+    }
+  }
+]

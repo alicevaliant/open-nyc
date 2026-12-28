@@ -62,6 +62,10 @@ function windowUse(kind, name) {
   if (kind === 'laundry' && /\b(cleaners?|dry cleaning)\b/i.test(name))
     return /\b(laundromat|laundry)\b/i.test(name) ? 'mixed-laundry' : 'cleaners'
   if (kind === 'shop') {
+    if (/\b(vintage|thrift)\b/i.test(name)) return 'clothing_store'
+    if (/\b(wireless|phone repair|mobile phones?)\b/i.test(name)) return 'phones'
+    if (/\bhardware\b/i.test(name)) return 'hardware'
+    if (/\btattoos?\b/i.test(name)) return 'flash'
     if (/\bnails?\b/i.test(name)) return 'nails'
     if (/\b(deli|bodega|grocery)\b/i.test(name)) return 'deli'
   }
@@ -156,6 +160,31 @@ function displayCase(quad, panel, a, b, kind, seed, second, trim) {
           panel(x - r, x + r, y, y + 0.35, 0.24, color)
         }
       }
+    }
+  } else if (kind === 'hardware' || kind === 'phones') {
+    const paint = kind === 'hardware'
+    // Paint tins with silver lips, or lit phones on a stepped counter.
+    panel(a, b, -0.15, 0.24, 0.24, paint ? wood : 0xe7e9de)
+    const y = second ? 0.8 : 0.24
+    if (second) panel(a, b, y - 0.06, y, 0.26, 0x506273)
+    for (let i = 0; i < 3; i++) {
+      const x = a + (w * (i + 0.5)) / 3,
+        r = Math.min(w * 0.13, paint ? 0.22 : 0.123),
+        color = [0x65b9bd, 0xf59a3a, 0xe04e37, 0x89a3df][(seed + i + Number(second)) % 4]
+      panel(x - r, x + r, y, y + 0.43, 0.244, paint ? color : 0x191b2a)
+      if (paint) panel(x - r, x + r, y + 0.37, y + 0.43, 0.25, 0xc6ced2)
+      else panel(x - r * 0.85, x + r * 0.85, y + 0.06, y + 0.4, 0.25, color, 9)
+    }
+  } else if (kind === 'flash') {
+    // Two framed sheets of four-point stars, above the sill.
+    panel(a, b, -0.15, 1.65, 0.187, 0x291e29)
+    panel(mid - 0.38 * w, mid + 0.38 * w, 0.24, 1.39, 0.22, ivory)
+    for (const i of [-1, 1]) {
+      const x = mid + w * 0.16 * i,
+        y = i === 1 ? 0.66 : 0.99,
+        ink = second === (i === 1) ? 0xbd3630 : 0x232336
+      tapered(x, y - 0.28, 0.28, 0.01, w * 0.25, 0.24, ink)
+      tapered(x, y, 0.28, w * 0.25, 0.01, 0.24, ink)
     }
   } else if (kind === 'grocery') {
     // Tilted wooden produce bins, each with a second, higher row of fruit.
@@ -627,6 +656,14 @@ export function shopfronts(signs, mesh, material) {
     // faces make the text readable from either direction along the sidewalk.
     // Reserve ten triangles for the fascia and its four returns.
     const spare = 150 - (m.indices.length - start) / 3
+    if (kind === 'bar' && awning === 'flat' && !style?.canopy && spare >= 22) {
+      // A shallow drape of warm bulbs tucked under the shade.
+      for (let j = -5; j <= 5; j++) {
+        const x = j * width * 0.086,
+          y = 1.78 + j * j * 0.008
+        panel(x - 0.047, x + 0.047, y, y + 0.084, 0.62, 0xffc376, 9)
+      }
+    }
     if (generated && awning === 'none' && seed & 16 && spare >= 12) {
       const a = door === 2 ? half - 0.22 : -half + 0.22,
         b = a + 0.082

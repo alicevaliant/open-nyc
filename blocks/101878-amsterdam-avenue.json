@@ -1,0 +1,16 @@
+[
+  {
+    "id": "1056640-323776--969209",
+    "expected": "107 Wine & Spirits",
+    "source": "https://www.columbiaspectator.com/arts-and-culture/2025/09/29/107-wine-and-spirits-brings-community-drinks-and-music-back-to-morningside-heights/",
+    "date": "2026-12-28",
+    "note": "Sydney Kate Yung, Columbia Daily Spectator, published Sept 29, 2025: 948 Amsterdam, gold on burgundy, solid sloped awning and near-black frames. Center door approximates an entrance slightly to the right between unequal windows. The adjacent 952 is separate.",
+    "style": {
+      "base": "#872036",
+      "ink": "#f7c859",
+      "frame": "#262326",
+      "door": "center",
+      "awning": "flat"
+    }
+  }
+]

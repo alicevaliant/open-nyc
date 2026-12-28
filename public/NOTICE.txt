@@ -514,6 +514,16 @@ Additional records use the same Building Footprints, Address Points, PLUTO,
 Forestry, DEP hydrant and curb datasets cited above. Shop names, walls and
 pitches use © OpenStreetMap contributors via OpenFreeMap / OpenMapTiles.
 
+Additional illustrated storefronts (2026-12-28): same city and OpenStreetMap
+sources as above, including the two Washington Heights NTAs. The name and
+building may be mapped separately; the inferred bay is not a door survey.
+Exterior studies credit their references in the individual blocks/ records.
+Cooper Avenue gate: yard-side view credited to Nowadays, published with
+Willa Moore’s April 2025 review in The Infatuation (capture date unknown).
+https://www.theinfatuation.com/new-york/reviews/nowadays
+The pink leaves, pale rails and green fencing are drawn from the photo.
+Which opening, its dimensions, street-facing details and planting are inferred.
+
 City of New York, public property and amenity records (2026-12-27):
 https://data.cityofnewyork.us/d/enfh-gkve  NYC Parks Properties
 https://data.cityofnewyork.us/d/qnv7-p7a2  NYC Parks Drinking Fountains

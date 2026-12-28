@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1077817--22347--190477",
+    "expected": "Henrietta Hudson",
+    "source": "https://s3-media0.fl.yelpcdn.com/bphoto/78rhs-Pib5emSl_znADSHA/l.jpg",
+    "date": "2026-12-28",
+    "note": "Yelp exterior image, indexed December 2025; capture date and photographer unknown. Looking north on Hudson from Morton: a continuous muted shade, slim dark frames and a glazed corner bay. Night lighting affects the colors. Keep the original ink and door order.",
+    "style": {
+      "base": "#b5a99b",
+      "ink": "#194d56",
+      "frame": "#3c3435",
+      "awning": "flat"
+    }
+  }
+]

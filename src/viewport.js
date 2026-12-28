@@ -13,6 +13,7 @@ import { macdougal } from './macdougal.js'
 import { generationFront } from './generation-front.js'
 import { reggioFront } from './reggio-front.js'
 import { strand } from './strand.js'
+import { cooperYard } from './cooper-yard.js'
 import { circo } from './circo.js'
 import { lemon } from './lemon.js'
 import { nonna } from './nonna.js'
@@ -164,6 +165,7 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     { area: { x: -601, z: 794 }, models: { exchange } },
     { area: { x: 3549, z: -10501 }, models: { low } },
     { illustration: true, area: { x: 1100, z: -2140 }, models: { strand } },
+    { illustration: true, area: { x: 8643, z: 2332 }, models: { cooperYard } },
     { area: { x: 6934, z: 1490 }, models: { circo, lemon } },
     { area: { x: 8985, z: 725 }, models: { nonna, valentino } },
     { illustration: true, area: { x: 1884, z: 3385 }, models: { resistor, radioRoof, boerum } },

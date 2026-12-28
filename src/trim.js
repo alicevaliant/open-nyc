@@ -667,7 +667,14 @@ export function trim(m, wall, budget) {
   }
 
   // Iron platforms replace the two affected sill projections. Keep this treatment occasional.
-  const fire = style === 'loft' && floors >= 3 && bays >= 2 && seed % 3 !== 1 && used + 84 <= budget
+  const fire =
+    style === 'loft' &&
+    floors >= 3 &&
+    bays >= 2 &&
+    seed % 3 !== 1 &&
+    used + 84 <= budget &&
+    // The lowest landing must clear the sign, including its upper lip.
+    (at(1, 0.18) - 0.08 > 3.6 || !covered(bay * 0.1, bay * 1.78 + 0.16))
   if (fire) {
     const a = bay * 0.1,
       b = bay * 0.9,

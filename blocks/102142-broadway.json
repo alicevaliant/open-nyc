@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1063514-551088--1475300",
+    "expected": "Malecon",
+    "source": "https://www.theinfatuation.com/new-york/reviews/el-malecon",
+    "date": "2026-12-28",
+    "note": "Emily Schindler, The Infatuation (October 2024 review, capture unknown): orange letters on a dark wraparound fascia at 4141 Broadway and W 175th. Approximate the Broadway side only. The side-street awning and lettering are not reproduced.",
+    "style": {
+      "base": "#24232c",
+      "ink": "#ff9a4d",
+      "frame": "#24252a",
+      "awning": "none"
+    }
+  }
+]

@@ -34,3 +34,20 @@ Evidence alone can confirm an existing sign. To change it, add only supported fi
 `node scripts/neighborhoods.js` fits shop points to eligible street walls and writes `city/<area>/frontages.json` plus the shared tree inventory. The task key combines tax block and facing street; the slot key combines BIN and wall position in centimeters. Signs without a reliable assignment can still render but are not tasks. Keep one owner for each slot and hydrant when adjoining survey areas overlap. Split or clip curb runs at the survey boundary. See the [refresh commands](../README.md#uptown-manhattan) and [source notes](../public/NOTICE.txt). Recheck affected faces after a refresh.
 
 The Vite plugin compiles local data into roughly 232 m cells. Shop centers, hydrant coordinates and curb-segment midpoints determine ownership. Each cell is limited to 256 signs and 256 KiB. The viewer loads up to nine nearby cells; landmarks and continuous rail models stay separate.
+
+## Checking infill after a refresh
+
+The `*-infill`, `park-slope` and `washington-heights` frontage files are
+separate snapshots. Regenerating the older surveys does not move them. Run
+`node --test test/infill.test.js` and `npm run blocks -- check` after a refresh.
+If a new survey reaches an occupied bay, compare both wall segments before
+keeping either record. Do not shift a reviewed style onto the nearest vacancy.
+
+The Washington Heights pass used both NYC neighborhood areas (MN1201 and
+MN1202), not a bounding box. For the neighborhood passes, start within 8 m
+of a mapped business, on a street-facing wall. A narrower bay can fit a gap
+on the same wall; keep the center within 2 m of the point’s projection along
+that wall. Check the building ID at both ends and the middle, each at three
+depths behind the face. This tests the building, not the tenant or the exact
+door. Check the view from the street separately. A short wall on a corner
+can share a building record with a storefront around the bend.

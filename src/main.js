@@ -59,7 +59,7 @@ function linkedPlace() {
       walk: 'shop',
       x: entry.x,
       z: entry.z,
-      streetView: { yaw, pitch: -0.12, entry: true },
+      streetView: { yaw, pitch: -0.12, entry: true, shop: true },
       view: { ...entry, y: 18, pitch: 1.1 },
     }
   }

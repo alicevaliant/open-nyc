@@ -198,3 +198,18 @@ test('steps carry the previous floor forward and arrive at standing height', () 
   close(p.y, 1 + 0.18 * Math.floor(-p.z))
   close(p.y, target.y)
 })
+
+test('an occupied shop viewpoint moves toward the wall without changing the look direction', () => {
+  const streetView = { entry: true, shop: true, yaw: Math.PI / 2, pitch: -0.12 }
+  const target = { x: 10, z: 8, streetView }
+  const open = landing([], target, () => -0.68)
+  assert.equal(open.x, 10)
+  const car = (x) => (x < 11.35 ? 1.2 : -0.68)
+  const adjusted = landing([], target, car)
+  close(adjusted.x, 11.7)
+  close(adjusted.z, 8)
+  assert.equal(adjusted.yaw, streetView.yaw)
+  assert.equal(adjusted.pitch, streetView.pitch)
+  assert.equal(landing([], target, () => 1.2), null)
+  assert.equal(landing([], { ...target, streetView: { ...streetView, shop: false } }, car), null)
+})

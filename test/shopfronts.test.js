@@ -210,7 +210,10 @@ test('generic shop stock follows the trade, without guessing over a reviewed wal
   assert.equal(new Set(['Nails', 'Bodega', 'Corner'].map(shop)).size, 3)
   const laundry = ['Laundry', 'Dry Cleaning', 'Cleaners & Laundromat']
   assert.equal(new Set(laundry.map((name) => stock(name, 'laundry'))).size, 3)
+  const goods = ['Wireless', 'Hardware', 'Tattoo', 'Thrift', 'Corner']
+  assert.equal(new Set(goods.map(shop)).size, goods.length)
   const style = { base: '#242441' }
+  for (const name of goods) assert.equal(stock(name, 'shop', style), stock('Corner', 'shop', style))
   assert.equal(stock('Nails', 'shop', style), stock('Corner', 'shop', style))
 })
 

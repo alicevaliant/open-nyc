@@ -106,3 +106,17 @@ test('a fitted shop also clears loft awnings, without stripping the whole wall',
   const remaining = canopy([[wall.x + 2.7, wall.z + 3.6, 0, 6]])
   assert.ok(remaining.length && remaining.every(([u]) => u > 9))
 })
+
+test('a low loft landing cannot run through a mapped sign on the same bay', () => {
+  const wall = { x: 6001, z: -5500, dx: 0.6, dz: 0.8, length: 10, height: 12.12, bays: 4, floors: 4 }
+  function landing(signs, height = wall.height) {
+    const m = new Batch()
+    trim(m, { ...wall, height, style: 'loft', signs }, 600)
+    return local(m, wall).some(([, y, n]) => y > 2.5 && near(n, 1.01))
+  }
+  const signed = [[wall.x + 1.2, wall.z + 1.6, 0, 4]]
+  assert.ok(landing([]))
+  assert.ok(!landing(signed))
+  assert.ok(landing(signed, 16))
+  assert.ok(landing([[wall.x + 4.8, wall.z + 6.4, 0, 4]]))
+})

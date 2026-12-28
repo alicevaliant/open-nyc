@@ -1,0 +1,17 @@
+[
+  {"sign":[5880.59,1747.6,0.6132,4,"Laundromat","laundry"],"bin":3072012,"address":"596 BUSHWICK AVENUE","block":"303160","street":"Bushwick Avenue"},
+  {"sign":[6210.3,1160.75,-0.9167,4,"Storefront Bushwick (Art Gallery)","art_gallery"],"bin":3071927,"address":"13 WILSON AVE","block":"303155","street":"Noll Street"},
+  {"sign":[6580.92,1221.14,0.6696,4,"Mermaid Laundromat","laundry"],"bin":3072520,"address":"226 KNICKERBOCKER AVE","block":"303186","street":"Knickerbocker Avenue"},
+  {"sign":[5793.23,1871.51,2.2265,4,"Sky Blue Wireless","shop"],"bin":3071999,"address":"9 JEFFERSON ST","block":"303160","street":"Jefferson Street"},
+  {"sign":[5781.77,1867.08,-2.4981,4,"Indika House","restaurant"],"bin":3071999,"address":"9 JEFFERSON ST","block":"303160","street":"Broadway"},
+  {"sign":[6802.28,1899.01,0.6078,4,"Everyday Liquor & Wine","alcohol_shop"],"bin":3074395,"address":"252 CENTRAL AVE","block":"303265","street":"Central Avenue"},
+  {"sign":[7532.59,1659.32,0.6202,4,"Empire Slice Pizza","restaurant"],"bin":3076146,"address":"298 IRVING AVE","block":"303326","street":"Irving Avenue"},
+  {"sign":[7902.29,1670.25,0.6263,4,"Different Cleaners","laundry"],"bin":3076702,"address":"452 WYCKOFF AVE","block":"303354","street":"Wyckoff Avenue"},
+  {"sign":[8070.69,1805.52,2.2143,4,"Troy’s Barbershop","hairdresser"],"bin":3077426,"address":"820 WYCKOFF AVE","block":"303379","street":"Cornelia Street"},
+  {"sign":[7756.47,3345.05,-2.504,4,"Express Phone Experts","shop"],"bin":3397960,"address":"1695 BROADWAY","block":"303432","street":"Broadway"},
+  {"sign":[7511.2,3161.4,-2.5105,4,"Gems Bar & Lounge","bar"],"bin":3425341,"address":"1595 BROADWAY","block":"303408","street":"Broadway"},
+  {"sign":[7775.37,2117.28,0.6494,4,"Thai Ros Thip","restaurant"],"bin":3077296,"address":"660 KNICKERBOCKER AVE","block":"303377","street":"Knickerbocker Avenue"},
+  {"sign":[7523.31,3171.1,-2.4806,4,"Fine Care Pharmacy","pharmacy"],"bin":3400930,"address":"1611 BROADWAY","block":"303408","street":"Broadway"},
+  {"sign":[7746.03,3333.83,-0.9273,4,"Tandoori Masala Indian Cuisine","restaurant"],"bin":3397960,"address":"1695 BROADWAY","block":"303432","street":"Decatur Street"},
+  {"sign":[7950.1,1997.82,-0.9561,4,"The Reyna Beauty Salon","hairdresser"],"bin":3077700,"address":"354 CORNELIA ST","block":"303385","street":"Cornelia Street"}
+]
