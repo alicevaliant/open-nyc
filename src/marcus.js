@@ -271,7 +271,7 @@ export function marcus() {
           b = p(w, t, Y),
           d = p(w, u, Y),
           e = p(-w, u, Y)
-        quad([a, b, d, e], granite, 0.95 + random() * 0.08)
+        quad([a, b, d, e], granite, 0.95 + random() * 0.08, steps === 1 ? -10 : -1)
         if (h < H) face(a, b, (h - H) / steps, slate, 0.78)
       }
       for (const side of [-1, 1]) {

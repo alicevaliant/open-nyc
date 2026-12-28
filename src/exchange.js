@@ -1,4 +1,5 @@
 import { Batch } from './tiles.js'
+import { lettering } from './lettering.js'
 
 // George B. Post's 18 Broad Street. The two overlapping tile shells retain
 // the footprint and roof (3782590822, 3782590832, © OpenStreetMap contributors).
@@ -297,42 +298,22 @@ function colonnade(m) {
   }
 }
 
-// Loose Roman capitals in gilt, cut from strokes and lit at night.
-const glyphs = {
-  N: '00064046',
-  E: '46060040 0333',
-  W: '0610233046',
-  Y: '062346 2320',
-  O: '011030414536160501',
-  R: '00063645443303 2340',
-  K: '0006 0246 1340',
-  S: '453616050413334241301001',
-  T: '0646 2620',
-  C: '4536160501103041',
-  X: '0640 0046',
-  H: '0006 0343 4046',
-  A: '002640 1333',
-  G: '45361605011030414323',
-}
-function inscription({ face, box, panel }) {
-  const name = 'NEW YORK STOCK EXCHANGE'
+function inscription(m) {
+  const { box, panel } = m
   box(0, 17.94, 2.38, 2.57, 26.05, 27.29, granite)
   panel(0, 17.58, 2.59, 26.14, 27.18, shade)
-  for (let j = 0; j < name.length; j++) {
-    if (name[j] === ' ') continue
-    for (const line of glyphs[name[j]].split(' '))
-      for (let k = 2; k < line.length; k += 2) {
-        const dx = (line[k] - line[k - 2]) * 0.121,
-          dy = (line[k + 1] - line[k - 1]) * 0.109,
-          t = 0.042 / Math.hypot(dx, dy)
-        const p = (u, v) => [
-          (j - 11) * 0.689 - 0.242 + line[k - 2] * 0.121 + dx * u + dy * v * t,
-          26.32 + line[k - 1] * 0.109 + dy * u - dx * v * t,
-          2.61,
-        ]
-        face([p(0, 1), p(0, -1), p(1, -1), p(1, 1)], brass, 1, 9)
-      }
-  }
+  lettering(
+    { face: (points, color, kind) => m.face(points, color, 1, kind) },
+    'NEW YORK STOCK EXCHANGE',
+    0,
+    26.32,
+    2.61,
+    15.88,
+    0.68,
+    brass,
+    1,
+    9,
+  )
 }
 
 // Angled silhouettes run down both rakes: standing Integrity, two children,

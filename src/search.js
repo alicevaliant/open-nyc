@@ -19,7 +19,7 @@ const aliases = {
   'Central Park West': ['West flyby', 'CPW', 'Central Park West flyby'],
   'Fifth Avenue': ['East flyby', 'Central Park East', 'Central Park East flyby', 'Museum Mile'],
   'Generation Records': ['Generation Records Thompson Street', 'Record store'],
-  'Caffe Reggio': ['Caffe Reggio MacDougal Street', 'Coffeehouse'],
+  'Strand Book Store': ['The Strand', 'Strand Bookstore', '828 Broadway', '18 miles of books'],
   'Fort Greene Park': ['Fort Greene'],
   'World Trade Center · Memorial Plaza': ['WTC Plaza', 'World Trade Center campus', '9/11 Plaza'],
   'Perelman Performing Arts Center': ['PAC', 'PAC NYC'],
@@ -33,7 +33,6 @@ const aliases = {
   'Guggenheim Museum': ['Guggenheim', 'Solomon R. Guggenheim Museum'],
   'Metropolitan Museum of Art': ['The Met', 'Met Museum', 'Met steps'],
   'Cathedral of St. John the Divine': ['St John the Divine', 'Morningside Heights'],
-  'Tom’s Restaurant': ['Toms', "Tom's Restaurant", 'Broadway and 112th'],
   'Yorkville Bank': ['Yorkville', 'Upper East Side', 'UES'],
 
   'Washington Square Dog Run': ['Dog park', 'Dog run', 'WSP dogs'],

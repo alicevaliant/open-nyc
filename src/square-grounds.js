@@ -60,7 +60,7 @@ function panel(m, [x, z], [a, b], height) {
 }
 export function squareGrounds() {
   const m = new Batch()
-  pave(m, mapped.border, -0.88, 0xd6caba, 6)
+  pave(m, mapped.border, -0.88, 0xa59f96, -8)
   for (const lawn of mapped.grass) pave(m, lawn, -0.858, 0x9cb865, 8)
   for (const garden of mapped.gardens) pave(m, garden, -0.834, 0x799b54, 8)
   for (const span of railings()) panel(m, ...span)

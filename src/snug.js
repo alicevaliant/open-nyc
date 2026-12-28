@@ -100,7 +100,7 @@ export function snug() {
     })
     each(sides, ([a, b], [A, B]) => {
       const strip = (u, v) => [lerp(a, b, u), lerp(a, b, v), lerp(A, B, v), lerp(A, B, u)]
-      face(strip(0, 1), h, chips ? 0xbcb7a9 : 0xd1b894, 1, -1)
+      face(strip(0, 1), h, chips ? 0xbcb7a9 : 0xd1b894, 1, chips ? -8 : -9)
       if (chips) {
         for (const j of [0.02, 0.93]) face(strip(j, j + 0.05), h + 0.012, slate)
         const n = Math.ceil(line(a, A).d / 0.7)

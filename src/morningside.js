@@ -279,7 +279,12 @@ export function morningside() {
             r = p(a, radius),
             L = p(b, -radius, stairs ? -dy : 0),
             R = p(b, radius, stairs ? -dy : 0)
-          face([l, r, R, L], stairs ? coping : path, stairs ? 0.93 + random() * 0.1 : 1, stairs ? 0 : -1)
+          face(
+            [l, r, R, L],
+            stairs ? coping : path,
+            stairs ? 0.93 + random() * 0.1 : 1,
+            stairs ? -1 : -8,
+          )
           if (stairs) {
             strip(L, R, -dy, granite, 0.78)
             const t = b - 0.07 / len
@@ -650,7 +655,7 @@ export function morningside() {
     for (let i = 1; i < edge.length; i++) {
       const a = [...bank[i + 9], 0.27],
         b = [...bank[i + 10], 0.27]
-      face([a, b, [...edge[i], 0.27], [...edge[i - 1], 0.27]], path, 1, -1)
+      face([a, b, [...edge[i], 0.27], [...edge[i - 1], 0.27]], path, 1, -8)
       strip(a, b, 1.5, granite)
     }
     for (const [x, z] of [

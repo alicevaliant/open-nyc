@@ -1,5 +1,6 @@
 import { rad } from './geo.js'
 import { Batch } from './tiles.js'
+import { lettering } from './lettering.js'
 
 // East 42nd Street. Origin is the south door on 14/4825/6157 (2651492860,
 // first point 811,2868); x east along the frontage, d out toward Park Avenue.
@@ -250,7 +251,7 @@ function entrances(m) {
   }
   box(0, 18.7, 0.55, 3.79, 5.26, 6.15, 0x3d514f)
   box(0, 18.92, 0.53, 3.92, 6.15, 6.33, 0x729484)
-  inscription(m, 'GRAND CENTRAL TERMINAL', 5.54, 0.52, 3.85, gold, 9)
+  inscription(m, 'GRAND CENTRAL TERMINAL', 0, 5.54, 3.85, 11.01, 0.45, gold, 9)
   for (let i = -26; i <= 26; i++) panel(i * 0.35, 3.83, 0.14, 5.32, 5.42, lamp, 9)
   for (const x of [-8, -4, 0, 4, 8]) {
     face(
@@ -307,29 +308,19 @@ function entrances(m) {
   box(0, 113, 0.34, 3.56, 8.44, 8.7, cream)
 }
 
-// Monoline inscription, on the same 4 by 6 grid as the museum friezes.
-const letters = {
-  A: '002640 1232',
-  C: '4536160501103041',
-  D: '00063645413000',
-  E: '46060040 0333',
-  G: '45361605011030414323',
-  I: '0040 2026 0646',
-  L: '060040',
-  M: '0006234640',
-  N: '00064046',
-  R: '00063645433303 2340',
-  T: '0646 2620',
-}
-function inscription({ stroke }, text, y, scale = 1, d = 3.64, color = recess, kind = 0) {
-  for (let k = 0; k < text.length; k++) {
-    const x = ((k - text.length / 2) * 0.97 + 0.21) * scale
-    for (const path of letters[text[k]]?.split(' ') ?? [])
-      for (let i = 2; i < path.length; i += 2) {
-        const p = (i) => [x + path[i] * 0.135 * scale, y + path[i + 1] * 0.144 * scale]
-        stroke(...p(i - 2), ...p(i), 0.107 * scale, d, color, kind)
-      }
-  }
+function inscription({ face }, word, x, y, d, width, h, color, kind) {
+  lettering(
+    { face: (points, tone, k) => face(points, tone, 1, k) },
+    word,
+    x,
+    y,
+    d,
+    width,
+    h,
+    color,
+    1,
+    kind,
+  )
 }
 
 function entablature(m) {
@@ -382,8 +373,8 @@ function entablature(m) {
   box(0, 19, 0.35, 3.21, 35.59, 40.17, ashlar)
   box(0, 17.68, 3.12, 3.38, 36.57, 39.63, shadow)
   box(0, 17.29, 3.33, 3.53, 36.72, 39.55, cream)
-  inscription(m, 'GRAND CENTRAL', 38.27)
-  inscription(m, 'TERMINAL', 37.08)
+  inscription(m, 'GRAND CENTRAL', 0, 38.27, 3.64, 12.45, 0.864, recess, 0)
+  inscription(m, 'TERMINAL', 0, 37.08, 3.64, 7.6, 0.864, recess, 0)
   // Standing seams on the oxidized metal roof rising to the bundled mass.
   for (let i = -28; i < 28; i++) {
     const x = i * 2

@@ -201,13 +201,13 @@ export function fortgreene() {
   function face(a, b, d, color, l) {
     quad([a, b, [b[0], b[1], b[2] + d], [a[0], a[1], a[2] + d]], color, l)
   }
-  function pad(points, color, light = 1, depth = 0) {
-    quad(points, color, light)
+  function pad(points, color, light = 1, depth = 0, topKind) {
+    quad(points, color, light, topKind)
     if (depth)
       for (let i = 0; i < 4; i++)
         face(points[i], points[(i + 1) % 4], -depth, color, [0.78, 0.86, 0.62, 0.69][i])
   }
-  function rect(a, b, l, r, h, color, d = 0, light = 1) {
+  function rect(a, b, l, r, h, color, d = 0, light = 1, topKind) {
     pad(
       [
         [a, l, h],
@@ -218,6 +218,7 @@ export function fortgreene() {
       color,
       light,
       d,
+      topKind,
     )
   }
   function post(x, z, y, h, r, color) {
@@ -295,7 +296,7 @@ export function fortgreene() {
             if (poly.length < 3) break
           }
           if (poly.length < 3) continue
-          const ix = poly.map(([x, z, h]) => vertex([x, z, h + 0.07 + 0.009 * (i % 2)], path, 1, -0.75))
+          const ix = poly.map(([x, z, h]) => vertex([x, z, h + 0.07 + 0.009 * (i % 2)], path, 1, -8))
           for (let j = 2; j < ix.length; j++) m.indices.push(ix[0], ix[j - 1], ix[j])
         }
       }
@@ -320,10 +321,10 @@ export function fortgreene() {
 
   function staircase() {
     const landing = (a, b, h) => {
-      rect(-15.05, 15.65, a, b, h, pathLight, 0.15)
+      rect(-15.05, 15.65, a, b, h, pathLight, 0.15, 1, -10)
       for (const x of [-14.6, -9.4, 9.9, 15.1]) rect(x - 0.11, x + 0.11, a, b, h + 0.01, graniteDark)
     }
-    for (const x of [-12, 12.6]) rect(x - 3.05, x + 3.05, -117, -110, base, pathLight, 0.15)
+    for (const x of [-12, 12.6]) rect(x - 3.05, x + 3.05, -117, -110, base, pathLight, 0.15, 1, -10)
     landing(-110, -106.45, base)
     landing(-93.8, -76, spine(-76))
     landing(-62.4, -46.25, spine(-46.25))
@@ -379,11 +380,11 @@ export function fortgreene() {
   }
 
   function terrace() {
-    rect(-33, 34, -33, 33, summit, path, 0.24)
-    rect(-67, -33, -8, 8, summit, path, 0.24)
+    rect(-33, 34, -33, 33, summit, path, 0.24, 1, -10)
+    rect(-67, -33, -8, 8, summit, path, 0.24, 1, -10)
     for (let i = 0; i < 12; i++) {
       const end = (k) => ring(-67, 0, 8, tau * (0.25 + k / 24), summit)
-      m.indices.push(vertex([-67, 0, summit], path), vertex(end(i), path), vertex(end(i + 1), path))
+      m.indices.push(...[[-67, 0, summit], end(i), end(i + 1)].map((p) => vertex(p, path, 1, -10)))
       face(end(i), end(i + 1), -4.6, graniteDark)
       const rim = (k, r) => ring(-67, 0, r, tau * (0.25 + k / 24), summit + 0.64)
       pad([rim(i, 8), rim(i + 1, 8), rim(i + 1, 7.6), rim(i, 7.6)], granite, 1, 0.66)

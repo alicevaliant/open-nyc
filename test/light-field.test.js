@@ -118,3 +118,12 @@ test('pools follow rotated lamp heads even when the pole leaves the frustum', ()
   street.update(p, [])
   assert.equal(street.lamps, undefined)
 })
+
+test('the red steps and cool northern stack cast different pools onto Duffy Square', () => {
+  const field = lightField()
+  field.update({ x: 1591, y: 1, z: -5004 }, [], true)
+  const steps = sample(field, 1596, -5025),
+    stack = sample(field, 1611, -5046)
+  assert.ok(steps[0] > 4 * steps[2] && stack[2] > 2 * stack[0])
+  assert.deepEqual(sample(field, 1511, -5015), [0, 0, 0, 0])
+})

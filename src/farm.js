@@ -113,10 +113,10 @@ export function farm() {
       const west = (t) =>
         t < 45 ? Math.min(5853.5, cycle(t) - 2.3) : t <= 122 ? 5853.5 + 0.129 * (t - 45) : cycle(t) - 2.3
       strip(a, b, west, river, -0.83, 0x8eaf58, 8, 1.15)
-      band(cycle, a, b, -2.25, 2.25, -0.77, 0x777779, -1)
+      band(cycle, a, b, -2.25, 2.25, -0.77, 0x777779, -8)
       for (const u of [-1.35, 1.35]) band(cycle, a, b, u - 0.055, u + 0.055, -0.746, 0x8cdabe)
       for (const u of [-2.2, 2.2]) band(cycle, a, b, u - 0.06, u + 0.06, -0.745, stone)
-      band(river, a, b, -4.5, -0.38, ground, 0xcac3b7, -1)
+      band(river, a, b, -4.5, -0.38, ground, 0xcac3b7, -8)
       band(river, a, b, -0.6, 0.14, 0.09, 0x92877d, 0, 2)
       band(river, a, b, -0.65, 0.19, 0.13, stone, 0, 0.16)
       for (const h of [0.23, 0.65]) band(river, a, b, -0.42, -0.33, h, iron, 0, 0.075)
@@ -165,10 +165,10 @@ export function farm() {
     for (let i = -8; i < 8; i++) {
       const a = t + (i * len) / 11,
         b = a + len / 11
-      strip(a, b, apron, (s) => river(s) - 4.35, -0.708, 0xb8b1a6, -1)
+      strip(a, b, apron, (s) => river(s) - 4.35, -0.708, 0xb8b1a6, -10)
       band(apron, a, b, -0.18, 0.04, -0.665, stone)
     }
-    band(river, t - 1.9, t + 1.9, -(river(t) - cycle(t) - 2.1), -4, -0.675, 0xc7beb0, -1)
+    band(river, t - 1.9, t + 1.9, -(river(t) - cycle(t) - 2.1), -4, -0.675, 0xc7beb0, -10)
     band(
       river,
       t - len / 2 - 0.44,

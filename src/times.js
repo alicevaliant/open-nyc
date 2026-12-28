@@ -1,4 +1,8 @@
+import { lettering as text } from './lettering.js'
 import { TILE } from './geo.js'
+import { countdown } from './times-tower.js'
+import { campaign } from './times-art.js'
+import { plaza } from './times-plaza.js'
 import { Batch } from './tiles.js'
 
 // All anchors are in the bundled OpenFreeMap 14/4824/6157 tile. Walk each
@@ -50,65 +54,6 @@ function frame(m, [x0, z0], [x1, z1]) {
   return { face, panel, point, span }
 }
 
-// Single-line, squared-off theatre type. Pairs are x,y on a 4 by 6 grid,
-// spaces lift the pen. A separate stroke on the diagonal gives the Q its tail.
-const glyph = {
-  A: '002640 1333',
-  B: '00063645433303 3342403000',
-  C: '4536160501103041',
-  D: '00063645413000',
-  E: '46060040 0333',
-  F: '000646 0333',
-  G: '45361605011030414323',
-  H: '0600 4640 0343',
-  I: '0646 2620 0040',
-  J: '4641301001',
-  K: '0006 0246 1340',
-  L: '060040',
-  M: '0006234640',
-  N: '00064046',
-  O: '103041453616050110',
-  Q: '103041453616050110 2240',
-  R: '00063645433303 2340',
-  S: '46160504133342413000',
-  T: '0646 2620',
-  U: '060110304146',
-  V: '062046',
-  W: '0601234146',
-  Y: '062346 2320',
-  Z: '06460040',
-}
-function text({ face }, word, x, y, d, width, h, color, weight = 1, kind = glow) {
-  const u = width / (6 * word.length),
-    v = h / 7
-  for (const [i, letter] of [...word].entries()) {
-    const ox = x - width / 2 + (6 * i + 1) * u,
-      oy = y + v / 2
-    for (const path of glyph[letter].split(' ')) {
-      for (let j = 2; j < path.length; j += 2) {
-        const a = +path[j - 2],
-          b = +path[j - 1],
-          A = +path[j],
-          B = +path[j + 1]
-        const k = (0.5 * weight) / Math.hypot(A - a, B - b)
-        const dx = (A - a) * k,
-          dy = (B - b) * k
-        const p = (x, y) => [ox + x * u, oy + y * v, d]
-        face(
-          [
-            p(a - dx - dy, b - dy + dx),
-            p(a - dx + dy, b - dy - dx),
-            p(A + dx + dy, B + dy - dx),
-            p(A + dx - dy, B + dy + dx),
-          ],
-          color,
-          kind,
-        )
-      }
-    }
-  }
-}
-
 // Each poster is original vector art in a metric frame. Separate the drawn
 // layers in depth so the long view down Broadway doesn't shimmer at night.
 function poster(f, x, y, w, h, title, bottom, top, accent) {
@@ -117,6 +62,8 @@ function poster(f, x, y, w, h, title, bottom, top, accent) {
   panel(x, y - 0.26, 0.72, w + 0.52, h + 0.52, ink, 0.76)
   panel(x, y - 0.16, 0.735, w + 0.32, h + 0.32, steel)
   panel(x, y, 0.77, w, h, [bottom, bottom, top, top], 0, glow)
+  if (title === 'RAIL' || title === 'VEIL' || title === 'FIZZ')
+    return campaign(f, x, y, w, h, title, text)
   const band = (cx, cy, d, width, height, color) => panel(cx, cy, d, width, height, color, 0, glow)
   function disc(cx, cy, d, radius, color, n = 36) {
     function p(i) {
@@ -228,23 +175,208 @@ function poster(f, x, y, w, h, title, bottom, top, accent) {
   }
 }
 
+// 2 Times Square: the hotel tower, paired side screens and low wrap sit on
+// different rings (2586192492/2586192450). Approximate OUTFRONT's Summit,
+// Giant Twins and Cube dimensions, using original campaigns throughout.
+function northEnd(wall) {
+  const f = wall(3553, 1083, 3591, 1099)
+  const x = f.span / 2
+  poster(f, x, 19.7, 17.62, 19, 'TIMES', 0x581668, 0x151a77, aqua)
+  poster(f, x, 39.8, 17.62, 22.2, 'FIZZ', 0x0789b8, 0xa9f1e8)
+  poster(f, x, 63.2, 17.09, 20, 'CITY', 0x3310ae, 0x061545, pink)
+  for (const y of [18.4, 39, 62.3, 83.5]) {
+    // Solid ledges and inset channels, with warm, individually spaced lamps.
+    f.panel(x, y, 1.1, f.span + 0.5, 0.44, steel, 1.2)
+    f.panel(x, y + 0.11, 1.15, f.span, 0.21, ink)
+    for (let j = 0; j < 28; j++)
+      f.panel(((j + 0.5) * f.span) / 28, y + 0.16, 1.19, 0.34, 0.11, gold, 0, glow)
+  }
+  for (const side of [-1, 1]) {
+    const u = x + side * (x + 0.09)
+    f.panel(u, 18.1, 1.02, 0.44, 65.85, steel, 1.08)
+    for (let i = 0; i < 11; i++)
+      f.panel(u, 18.4 + i * 5.94, 1.06, 0.18, 5.35, i % 3 ? white : aqua, 0, glow)
+    // The twins wrap onto the two diverging avenue walls. Alternate the
+    // light bars like the levels of the keyboard on the podium below.
+    const wing = side < 0 ? wall(3562, 1061, 3553, 1083) : wall(3591, 1099, 3600, 1077)
+    const w = wing.span
+    wing.panel(w / 2, 32.9, 0.74, w, 29.5, ink, 0.84)
+    wing.panel(w / 2, 33, 0.78, w - 0.22, 29.3, [0x39259c, 0x5912bb, 0xfa285b, 0x9c1468], 0, glow)
+    for (let i = 0; i < 22; i++) {
+      const l = 3 + 5 * Math.sin(i * 0.24) ** 2
+      wing.panel(w / 2, 33.8 + 1.29 * i, 0.84, l, 0.8, [gold, white, white, pink], 0, glow)
+    }
+  }
+  const base = wall(3548, 1105, 3570, 1118)
+  poster(base, base.span / 2, 6.25, base.span - 0.35, 10.6, 'JAZZ', 0x400936, 0xf03c48, gold)
+  for (const side of [wall(3557, 1085, 3548, 1105), wall(3570, 1118, 3584, 1096)]) {
+    poster(side, side.span / 2, 6.25, side.span - 0.35, 10.6, 'JAZZ', 0x400936, 0xf03c48, gold)
+  }
+  for (const y of [5.66, 17.16]) {
+    base.panel(base.span / 2, y, 1.42, base.span + 1.12, 0.51, ink, 1.55)
+    base.panel(base.span / 2, y + 0.15, 1.46, base.span + 1, 0.14, gold, 0, glow)
+  }
+}
+
+// TSX: one continuous LED skin around 47th, not a grid of posters. Follow
+// the outer envelope of the 20 m podium and its offset upper return. The
+// 27.84 m rise and 12.8 m stage ribbon follow SNA Displays' Square specs.
+function theater(wall) {
+  const corners = [
+    [3652, 1208],
+    [3616, 1187],
+    [3609, 1185],
+    [3606, 1188],
+    [3602, 1201],
+    [3579, 1245],
+  ]
+  let run = 0
+  for (let i = 1; i < corners.length; i++) {
+    const f = wall(...corners[i - 1], ...corners[i])
+    const w = f.span
+    f.panel(w / 2, 6, 0, w, 28.45, ink, 1.5)
+    f.panel(w / 2, 6.3, 0.035, w, 27.84, [0xa20b55, 0xa20b55, 0x120735, 0x120735], 0, glow)
+    // Sweeping music staff drawn in arc length, so the light trails bend
+    // around the corner and still register at every seam.
+    const n = Math.ceil(w / 1.15)
+    for (let j = 0; j < 9; j++) {
+      const curve = (k, r) => {
+        const x = (k * w) / n
+        const t = run + x
+        return [x, 18 + j * 0.7 + (6 - j * 0.43) * Math.sin(t * 0.19 + j * 0.12) + r, 0.09]
+      }
+      for (let k = 0; k < n; k++) {
+        const r = j === 3 ? 0.64 : 0.13
+        f.face(
+          [curve(k, 0), curve(k + 1, 0), curve(k + 1, r), curve(k, r)],
+          j === 3 ? gold : j % 2 ? pink : 0xff5268,
+          glow,
+        )
+      }
+    }
+    run += w
+    if (i === 1) text(f, 'ENCORE', w / 2, 27, 0.16, w * 0.82, 4.7, white, 1.2)
+    if (i !== corners.length - 1) continue
+    const x = w / 2
+    text(f, 'OVERTURE', x, 28.5, 0.16, w * 0.89, 3.85, white, 1.18)
+    // Paired curtains, scalloped pools of footlight and splayed wings
+    // inside the screen opening. The apron extends 10 ft over the street.
+    f.panel(x, 9, 0.17, 10.1, 10.4, ink)
+    f.panel(x, 9.3, 0.23, 9.2, 9.2, [0x663961, 0x663961, 0x10192a, 0x10192a], 0, glow)
+    for (const side of [-1, 1]) {
+      for (let j = 0; j < 5; j++) {
+        const a = x + side * (4.6 - j * 0.48)
+        const b = x + side * (4.6 - j * 0.19)
+        f.face(
+          [
+            [a, 18.5, 0.33],
+            [a - side * 0.49, 18.5, 0.33],
+            [b - side * 0.2, 9.3, 0.33],
+            [b, 9.3, 0.33],
+          ],
+          [0xfe244c, 0x801337, 0x46091f, 0xca0b35],
+          glow,
+        )
+      }
+      f.panel(x + side * 5, 9.1, 0.85, 0.34, 10.1, steel, 0.74)
+      for (let j = 0; j < 10; j++) f.panel(x + side * 5, 9.6 + j * 0.96, 0.9, 0.16, 0.25, gold, 0, glow)
+    }
+    for (let j = -2; j <= 2; j++) {
+      const a = x + j * 1.1,
+        b = x + j * 1.45
+      f.face(
+        [
+          [a - 0.1, 18.5, 0.28],
+          [a + 0.1, 18.5, 0.28],
+          [b + 0.68, 9.4, 0.28],
+          [b - 0.68, 9.4, 0.28],
+        ],
+        [white, white, 0x773575, 0x773575],
+        glow,
+      )
+      f.panel(a, 18.2, 0.38, 0.39, 0.27, white, 0, glow)
+    }
+    f.panel(x, 7.65, 3.05, 12.8, 1.62, ink, 3.1)
+    for (const y of [7.76, 9.04]) f.panel(x, y, 3.09, 12.71, 0.08, gold, 0, glow)
+    text(f, 'LIVE ON BROADWAY', x, 8, 3.12, 10.38, 0.85, white)
+  }
+  const crown = wall(3605, 1224, 3589, 1252)
+  const x = crown.span / 2
+  poster(crown, x, 36, 13.43, 20.88, 'BLOOM', 0x761158, 0x2539bf, 0xff2d79)
+  for (const u of [x - 7, x + 7]) {
+    crown.panel(u, 35, 0.83, 0.41, 109.6, steel, 0.9)
+    crown.panel(u, 57, 0.87, 0.14, 87, aqua, 0, glow)
+  }
+  for (const f of [crown, wall(3626, 1272, 3589, 1252)]) {
+    f.panel(f.span / 2, 140.6, 0.68, f.span, 4.87, ink, 0.73)
+    f.panel(f.span / 2, 140.75, 0.73, f.span, 4.55, [pink, pink, 0x391280, 0x391280], 0, glow)
+  }
+}
+
+// Recessed strips beneath the sign boxes catch the eye on approach from
+// Broadway. Keep the soffits above the walk mesh and out of the poster art.
+function canopy(f) {
+  const w = f.span
+  f.panel(w / 2, 5.62, 2.22, w, 0.43, ink, 2.32)
+  f.panel(w / 2, 5.76, 2.25, w, 0.11, gold, 0, glow)
+  const n = Math.floor(w / 1.4)
+  for (let i = 0; i < n; i++) {
+    const x = ((i + 0.5) * w) / n
+    f.face(
+      [
+        [x - 0.32, 5.59, 1.76],
+        [x + 0.32, 5.59, 1.76],
+        [x + 0.32, 5.59, 0.72],
+        [x - 0.32, 5.59, 0.72],
+      ],
+      white,
+      glow,
+    )
+    f.panel(x, 5.95, 2.27, 0.24, 0.08, white, 0, glow)
+  }
+}
+
+// Snøhetta's long granite benches on the Broadway pedestrian island. Run
+// each flank parallel to its own edge of polygon 149428383, leaving the
+// desire line to the red steps open. Recess the light below the stone lip.
+function seating(f) {
+  const x = f.span / 2
+  f.panel(x, -1.12, 0.37, f.span - 0.5, 0.73, 0x514c50, 0.74)
+  f.panel(x, -0.4, 0.56, f.span, 0.26, 0x888687, 1.12)
+  for (const side of [-1, 1]) {
+    f.panel(x, -0.46, side * 0.39, f.span - 0.56, 0.06, 0xffbc72, 0, glow)
+    for (const u of [1.1, f.span - 1.1]) {
+      f.panel(u, -0.36, side * 0.57, 0.38, 0.18, steel)
+      f.panel(u, -0.32, side * 0.58, 0.24, 0.1, ink)
+    }
+  }
+  for (let j = 1; j < 6; j++) {
+    const u = (j * f.span) / 6
+    f.face(
+      [
+        [u - 0.012, -0.134, -0.56],
+        [u + 0.012, -0.134, -0.56],
+        [u + 0.012, -0.134, 0.56],
+        [u - 0.012, -0.134, 0.56],
+      ],
+      steel,
+    )
+  }
+}
+
 function marquees(m) {
   const wall = (a, b, c, d) => frame(m, at(a, b), at(c, d))
   const wide = (f, y, h, ...art) => poster(f, f.span / 2, y, f.span - 0.9, h, ...art)
-  // Looking uptown: 2 Times Square, flanked by the Palace and the corner at 47th.
-  const north = wall(3553, 1083, 3591, 1099)
-  wide(north, 19.7, 19.0, 'TIMES', 0x581668, 0x151a77, aqua)
-  wide(north, 39.4, 15.7, 'CITY', 0x4e37ff, 0x05154a, pink)
-  wide(wall(3548, 1105, 3570, 1118), 6, 10.6, 'JAZZ', 0x400936, 0xf03c48, gold)
+  seating(wall(3407, 1406, 3414, 1384))
+  seating(wall(3463, 1346, 3451, 1365))
+  northEnd(wall)
+  theater(wall)
   const palace = wall(3579, 1246, 3559, 1282)
-  wide(palace, 6, 22, 'MOON', 0xf43e81, 0x1a075e, white)
+  wide(palace, 6.45, 21.55, 'VEIL', 0x120d2e, 0x4b3275)
   wide(palace, 29, 11, 'JAZZ', 0x081249, 0x264efa, aqua)
-  wide(wall(3559, 1282, 3607, 1309), 6, 11, 'NOVA', 0x251e77, 0xbe3199, gold)
-  wide(wall(3609, 1187, 3586, 1249), 20.5, 13.5, 'SOL', 0xee2057, 0x7f063c, gold)
-  wide(wall(3604, 1202, 3580, 1246), 6, 12.9, 'CITY', 0x5b5aff, 0x0d277d, aqua)
-  wide(wall(3605, 1224, 3589, 1252), 36, 24, 'BLOOM', 0x761158, 0x2539bf, 0xff2d79)
+  wide(wall(3559, 1282, 3607, 1309), 6.45, 10.2, 'NOVA', 0x251e77, 0xbe3199, gold)
   wide(wall(3411, 1152, 3433, 1114), 24, 31, 'BLOOM', 0x891845, 0xe64750, gold)
-  wide(wall(3633, 1152, 3727, 1205), 8, 19, 'NOVA', 0x32136c, 0xfa125a, gold)
+  wide(wall(3633, 1152, 3727, 1205), 8, 19, 'RAIL', 0x0b4a58, 0xf4a43f)
   wide(wall(3438, 1248, 3447, 1215), 6, 13, 'CITY', 0xef5a29, 0xab1a71, gold)
   wide(wall(3451, 1199, 3462, 1156), 6, 7.3, 'SOL', 0x1427a8, 0x2678d4, aqua)
 
@@ -263,6 +395,17 @@ function marquees(m) {
   for (let i = 1; i < arc.length; i++) {
     const f = frame(m, at(...arc[i - 1]), at(...arc[i]))
     const x = f.span / 2
+    // Faceted street window bays under the cylindrical ribbon. Set the
+    // transoms back behind the stainless fins and the projecting light strip.
+    f.panel(x, -0.94, 0.38, f.span + 0.12, 7.1, ink)
+    for (const j of [-1, 1]) {
+      const u = x + j * f.span * 0.25
+      f.panel(u, -0.54, 0.42, f.span * 0.5 - 0.18, 3.71, 0x674339, 0, 9.25)
+      f.panel(u, 3.28, 0.42, f.span * 0.5 - 0.18, 1.93, 0x213342, 0, 9.375)
+      f.panel(u, 2.61, 0.45, f.span * 0.5 - 0.18, 0.048, brass)
+      f.panel(u, 5.65, 0.44, f.span * 0.5 - 0.18, 0.08, white, 0, glow)
+    }
+    f.panel(0.08, -0.9, 0.53, 0.15, 7.05, steel, 0.16)
     f.panel(x, 6.15, 0.41, f.span + 0.22, 31, ink, 0.5)
     for (let j = 0; j < 3; j++) {
       const y = 6.5 + j * 10.3
@@ -282,7 +425,21 @@ function marquees(m) {
       )
     }
   }
-  wide(wall(3519, 1355, 3462, 1461), 6.2, 13, 'DANCE', 0xdb1450, 0x740e96, gold)
+  const east = wall(3519, 1355, 3462, 1461)
+  const split = east.span * 0.61
+  poster(east, split / 2, 6.5, split - 0.85, 13, 'RAIL', 0x0b4a58, 0xf4a43f)
+  poster(
+    east,
+    (split + east.span) / 2,
+    6.5,
+    east.span - split - 0.85,
+    13,
+    'DANCE',
+    0xdb1450,
+    0x740e96,
+    gold,
+  )
+  for (const f of [east, palace, wall(3389, 1415, 3397, 1387), wall(3417, 1317, 3426, 1288)]) canopy(f)
   wide(wall(3520, 1419, 3507, 1443), 20.8, 20, 'CITY', 0x374aff, 0x251771, pink)
   wide(wall(3322, 1573, 3372, 1481), 6.2, 18, 'JAZZ', 0x28153e, 0xd11e52, gold)
   wide(wall(3449, 1497, 3411, 1608), 6.2, 12, 'NOVA', 0x124e93, 0x381bac, aqua)
@@ -306,6 +463,7 @@ function marquees(m) {
   wide(wall(3265, 1849, 3252, 1841), 6, 22, 'CITY', 0xec2084, 0x102476, gold)
   wide(wall(3252, 1898, 3227, 1886), 81, 27, 'TIMES', 0xc71049, 0x291069, gold)
   wide(wall(3252, 1898, 3265, 1849), 6, 16, 'MOON', 0x3567ff, 0x1f2451, white)
+  countdown(wall)
   const ball = wall(3230, 1912, 3231, 1912)
   const point = (i, j) => {
     const a = (i * Math.PI) / 8,
@@ -330,6 +488,7 @@ function duffy(m) {
   // Central apron within transportation polygon 149548743. Long bands of
   // granite inlay lead from Cohan to the foot of the steps.
   const flags = frame(m, at(3497, 1265), at(3508, 1269))
+  plaza(flags, grade)
   flags.panel(0, -1.09, 1.65, 12.8, grade + 1.09, 0xb2b4b6, 58)
   for (let i = 0; i < 37; i++) {
     const z = 1.58 - i * 1.57

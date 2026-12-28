@@ -1,3 +1,5 @@
+import { holley } from './holley.js'
+import { lettering as carve } from './lettering.js'
 import { project, rad } from './geo.js'
 import { Batch } from './tiles.js'
 import { parkFixtures } from './park-fixtures.js'
@@ -12,8 +14,7 @@ const marble = 0xf5ebda,
   shadow = 0xb6ab9f
 const pi = Math.PI
 
-function frame(m, origin) {
-  const { x, z } = project(...origin)
+function frame(m, { x, z }) {
   const c = Math.cos(32.56 * rad),
     s = Math.sin(32.56 * rad)
   function vertex([u, h, v], color, light) {
@@ -59,7 +60,8 @@ function frame(m, origin) {
       prev = ring
     }
   }
-  return { vertex, quad, box, sweep }
+  const face = (points, color) => quad(...points, color)
+  return { vertex, quad, box, sweep, face }
 }
 
 // North face: standing Washington figures, flanked by allegorical attendants.
@@ -307,93 +309,23 @@ function attic({ box, quad }) {
   }
 }
 
-// Letter paths on a 4 x 6 grid. Attic texts after NYC Parks, monument 1657.
-const letters = {
-  A: '002640 1232',
-  C: '46060040',
-  D: '00063645413000',
-  E: '46060040 0333',
-  F: '000646 0333',
-  G: '460600404323',
-  H: '0006 4046 0343',
-  I: '0040 2026 0646',
-  L: '060040',
-  M: '0006234640',
-  N: '00064046',
-  O: '0006464000',
-  P: '0006464303',
-  R: '0006464303 2340',
-  S: '004043030646',
-  T: '0646 2620',
-  U: '06004046',
-  V: '062046',
-  W: '0600234046',
-  Y: '062346 2320',
+// Both faces read from left to right from outside the arch.
+function inscription(arch, side, lines) {
+  const face = (points, color) =>
+    arch.face(
+      points.map(([x, y, d]) => [side * x, y, side * d]),
+      color,
+    )
+  lines.forEach((line, row) =>
+    carve({ face }, line, 0, 20.82 - row * 0.49, 3.816, line.length * 0.221, 0.296, 0x8e8373, 0.69, 0),
+  )
 }
-function inscription({ quad }, side, lines) {
-  lines.forEach((line, row) => {
-    for (let k = 0; k < line.length; k++) {
-      const glyph = letters[line[k]]
-      if (!glyph) continue
-      for (const path of glyph.split(' '))
-        for (let i = 2; i < path.length; i += 2) {
-          const x = (k - line.length / 2) * 0.225 + Number(path[i - 2]) * 0.04
-          const y = 20.82 - row * 0.49 + Number(path[i - 1]) * 0.049
-          const dx = 0.04 * (path[i] - path[i - 2]),
-            dy = 0.049 * (path[i + 1] - path[i - 1])
-          const width = 0.018 / Math.hypot(dx, dy)
-          const p = (t, d) => [
-            side * (x + t * dx - d * dy * width),
-            y + t * dy + d * dx * width,
-            side * 3.816,
-          ]
-          quad(p(0, 1), p(1, 1), p(1, -1), p(0, -1), 0x9a8f82)
-        }
-    }
-  })
-}
-
-function treeWell({ box, sweep }, i) {
-  const bark = 0x605043
+function treeWell(m, well, i) {
+  const p = project(...well)
+  const { box } = frame(m, p)
   box(0, 0, 1.64, 1.64, 0, 0.09, 0x766f5d)
   box(0, 0, 1.47, 1.47, 0.09, 0.106, 0x514735)
-  sweep(
-    [
-      [0, 0, 0, 0.34],
-      [0, 0.54, 0, 0.21],
-      [0.09, 3.35, 0, 0.19],
-      [-0.05, 7, 0.08, 0.1],
-    ],
-    bark,
-  )
-  for (let j = 0; j < 8; j++) {
-    const a = i + j * 2.4,
-      r = 1.94 - 0.18 * j
-    const x = r * Math.cos(a),
-      z = r * Math.sin(a),
-      h = 4.9 + j * 0.72 + Math.sin(5 * i + j) * 0.52
-    sweep(
-      [
-        [0, 2.48 + j * 0.42, 0, 0.127],
-        [x * 0.68, h - 1.14, z * 0.71, 0.085],
-        [x, h, z, 0.056],
-      ],
-      bark,
-      5,
-    )
-    const w = 1.56 + 0.32 * Math.sin(j * i + 1)
-    sweep(
-      [
-        [x, h - 1.83, z, 0.1],
-        [x, h - 1.25, z, w * 0.76],
-        [x + 0.08, h, z, w],
-        [x + 0.21, h + 1.42, z, w * 0.75],
-        [x, h + 2.04, z, 0.04],
-      ],
-      [0x748945, 0x8a9b50, 0x658048, 0x738f46, 0x8da843][(i + 2 * j) % 5],
-      7,
-    )
-  }
+  m.tree(p.x, grade + 0.09, p.z, 11.35 + 0.77 * Math.sin(4 * i), 0.87)
 }
 
 function lettering(arch) {
@@ -514,14 +446,17 @@ function fountain({ quad, vertex, sweep }, m) {
 // One static detail draw for the central axis of Washington Square Park.
 export function washington() {
   const m = new Batch()
-  const arch = frame(m, mapped.arch)
+  const arch = frame(m, project(...mapped.arch))
   plaza(arch)
   abutments(arch)
   vault(arch)
   attic(arch)
   lettering(arch)
-  mapped.wells.forEach((well, i) => treeWell(frame(m, well), i))
-  fountain(frame(m, mapped.fountain), m)
+  mapped.wells.forEach((well, i) => treeWell(m, well, i))
+  fountain(frame(m, project(...mapped.fountain)), m)
+  // The city inventory point is east of the site. Use the OSM point
+  // on the 2024 aerial base, in the gap in the north-east bench arc.
+  holley(m, frame(m, { x: 486.087, z: -1928.959 }))
   parkFixtures(m, () => grade + 0.018, { lamps: mapped.lamps, benches: [] })
   return m.pack()
 }

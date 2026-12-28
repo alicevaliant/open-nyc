@@ -1,4 +1,5 @@
 import { outsideGardens } from './park-sites.js'
+import square from './washington-data.json' with { type: 'json' }
 import districts from './neighborhoods.json' with { type: 'json' }
 import { TILE, ORIGIN, rad, project } from './geo.js'
 import { indexSurface } from './surfaces.js'
@@ -6,6 +7,10 @@ import { indexSurface } from './surfaces.js'
 export { districts }
 // The original grove already owns the instancing and distance limits. Replace
 // estimated crowns within each inventory disk, once, in the owning tile.
+const wells = square.wells.map((p) => project(...p))
+function plantedWell([x, z]) {
+  return wells.some((p) => (x - p.x) ** 2 + (z - p.z) ** 2 < 2.5 ** 2)
+}
 export function streetCanopy(key, points) {
   const [tx, ty] = key.split(',').map(Number)
   const x = (tx - ORIGIN[0]) * TILE,
@@ -18,7 +23,13 @@ export function streetCanopy(key, points) {
       if ((points[i] - area.x) ** 2 + (points[i + 2] - area.z) ** 2 > r * r)
         next.push(points[i], points[i + 1], points[i + 2], points[i + 3])
     for (const tree of plants)
-      if (tree[0] >= x && tree[0] < x + TILE && tree[1] >= z && tree[1] < z + TILE)
+      if (
+        tree[0] >= x &&
+        tree[0] < x + TILE &&
+        tree[1] >= z &&
+        tree[1] < z + TILE &&
+        !(area === districts.village && plantedWell(tree))
+      )
         next.push(tree[0], tree[2], tree[1], tree[3])
     points = new Float32Array(next)
   }

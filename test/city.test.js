@@ -259,12 +259,12 @@ test('each custom shop replaces only its own fitted sign and keeps its old walk 
   const { signs } = reviewed()
   assert.ok(storefronts.every((s) => s.stop?.walk))
   const covered = signs.filter((s) => !genericSign(s))
-  assert.equal(covered.length, 8)
+  assert.equal(covered.length, 9)
   for (const [x, z, angle, , name] of covered) {
     const matches = storefronts.filter((s) => s.hash === `#walk=shop:${x},${z},${angle}`)
     assert.deepEqual(
       matches.map((s) => s.stop.name),
-      [name],
+      [name === 'Cafe Fred' ? 'Strand Book Store' : name],
     )
   }
 })

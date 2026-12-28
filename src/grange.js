@@ -160,13 +160,15 @@ export function grange() {
         }
         if (poly.length < 3) continue
         if (stair) stairs(poly)
-        else
+        else {
+          const gravel = (k === 0 && j < 15) || k === 5 || k === 6
           face(
             poly.map((p) => up(p, 0.036 + (k % 5) * 0.008 + (j % 2) * 0.004)),
-            (k === 0 && j < 15) || k === 5 || k === 6 ? 0xc4b399 : 0xadaba0,
+            gravel ? 0xc4b399 : 0xadaba0,
             0.98,
-            -0.75,
+            gravel ? -9 : -8,
           )
+        }
       }
       paths.push({ u, v, x, z, width, len, k, stair })
     }

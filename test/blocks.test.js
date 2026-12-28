@@ -14,10 +14,21 @@ const tileBounds = (key) => {
   return { x, z, X: x + TILE, Z: z + TILE }
 }
 
-test('streetCanopy owns each inventory plant in exactly one tile across boundaries', () => {
+const wells = washington().trees
+const inventory = (area) =>
+  area === districts.village
+    ? area.plants.filter(([x, z]) => wells.every((t) => Math.hypot(x - t.x, z - t.z) >= 2.5))
+    : area.plants
+test('the eight planted fountain wells replace six overlapping district trees', () => {
+  assert.equal(wells.length, 8)
+  assert.equal(districts.village.plants.length - inventory(districts.village).length, 6)
+  assert.ok(wells.every((p) => p.height > 10 && Math.abs(p.y + 0.755) < 0.01))
+})
+
+test('streetCanopy owns each remaining inventory plant in exactly one tile across boundaries', () => {
   for (const [name, area] of Object.entries(districts)) {
     const byTile = new Map()
-    for (const plant of area.plants) {
+    for (const plant of inventory(area)) {
       const key = tileOf(plant[0], plant[1])
       if (!byTile.has(key)) byTile.set(key, [])
       byTile.get(key).push(plant)
@@ -41,7 +52,9 @@ test('streetCanopy owns each inventory plant in exactly one tile across boundari
       }
     }
     const truth = (a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]
-    const expectedAll = area.plants.map(([px, pz, , ph]) => [px, pz, ph]).sort(truth)
+    const expectedAll = inventory(area)
+      .map(([px, pz, , ph]) => [px, pz, ph])
+      .sort(truth)
     assert.deepEqual(seen.sort(truth), expectedAll, `${name} plants partition once`)
   }
 })
@@ -55,7 +68,7 @@ test('streetCanopy replaces estimated crowns inside a district disk only in the 
   const outside = [Math.min(X - 5, area.x + 700), -1.0, area.z, 12]
   const input = new Float32Array([...inside, ...nearEdge, ...outside])
   const out = streetCanopy(key, input)
-  const owned = area.plants.filter((p) => tileOf(p[0], p[1]) === key)
+  const owned = inventory(area).filter((p) => tileOf(p[0], p[1]) === key)
   assert.equal(out.length, (1 + owned.length) * 4)
   assert.deepEqual(Array.from(out.slice(0, 4)), Array.from(input.slice(8, 12)))
   // Estimated crowns in the disk are gone; they are replaced by owned inventory.

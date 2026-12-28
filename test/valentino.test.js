@@ -11,7 +11,8 @@ test('Valentino keeps the fruit stalls and wraparound signs in one bounded mesh'
   assert.ok(detail.every(Number.isFinite))
   assert.equal(index.length % 3, 0)
   assert.ok(index.every((i) => i * 3 < position.length))
-  assert.ok(index.length / 3 <= 5100)
+  // Includes the curved sign and price lettering.
+  assert.ok(index.length / 3 <= 5350)
 })
 
 test('Fresh Pond stalls flank the doorway; only the canopy reaches over the walk', () => {

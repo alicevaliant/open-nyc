@@ -4,30 +4,53 @@ import * as THREE from 'three'
 // the orthophoto: leaf-on imagery frequently hides the entire path.
 export const parkFinish = `
           #ifdef PARK_RELIEF
-          if(hasTrails && d<95. && land.a>.57){
+          if(hasTrails && d<175. && land.a>.57){
             float cover=textureGrad(trailMap,info.xy,parkDx,parkDy).r;
             vec2 footprint=abs(dx.xz)+abs(dy.xz);
             float px=max(footprint.x,footprint.y);
-            float close=1.-smoothstep(45.,95.,d);
-            float mottling=noise(world.xz*.85)-.5;
-            float chips=0., blades=0.;
+            float close=1.-smoothstep(90.,175.,d);
+            float mottling=(noise(world.xz*.85)-.5)*(1.-smoothstep(.3,1.,px));
+            float blades=0., chips=0.;
             if(px<.15){
               blades=(noise(world.xz*vec2(8.,12.))-.5)*(1.-smoothstep(.04,.15,px));
               if(px<.05)chips=(noise(world.xz*34.)-.5)*(1.-smoothstep(.012,.05,px));
             }
-            float blur=.025+min(.25,px*.45);
-            float edge=cover+.042*blades+.021*mottling;
+            // The mask is filtered coverage, not colour. Reconstruct a narrow
+            // edge and let small chips interrupt it without shifting the path.
+            float blur=.012+min(.25,px*.39);
+            float edge=cover+.042*blades+.021*mottling+.018*chips;
             float paving=smoothstep(.47-blur,.47+blur,edge);
-            float verge=smoothstep(.21-blur,.44+blur,edge);
+            float verge=smoothstep(.27-blur,.42+blur,edge);
             // Extend the grass up to the new edge rather than leaving a
             // fringe of the coarse tan line. Retain exposed soil and drives.
             float oldPath=smoothstep(.77,.98,land.a);
             vec3 grass=mix(col,vec3(.48,.56,.30)*(1.+grain),oldPath);
             grass*=1.+.24*mottling+.42*blades+.28*chips;
-            vec3 soil=vec3(.38,.31,.22)*(1.+.3*mottling+.45*chips);
-            vec3 path=vec3(.405,.405,.39)*(1.+.125*mottling+.24*chips+.08*blades+grain);
-            path+=vec3(.095,.073,.044)*(1.-smoothstep(.50,.78,edge));
-            col=mix(col,mix(mix(grass,soil,verge),path,paving),close);
+            vec3 finish=grass;
+            if(verge>0.){
+              // Weathering varies over metres. Resolve the pale aggregate and
+              // dark pits separately only while the camera can see them.
+              float wear=mottling+.22*blades;
+              float grit=.41*chips+.11*blades;
+              float seal=0.;
+              if(px<.16){
+                float age=noise(world.xz*.31)-.5;
+                float seam=abs(wear+.029*chips);
+                seal=smoothstep(.09,.32,age)*(1.-smoothstep(.003,.013+px,seam));
+                seal*=.014/(.014+px)*(1.-smoothstep(.06,.16,px));
+                wear+=.65*age*(1.-smoothstep(.09,.16,px));
+                if(px<.018){
+                  float pebble=noise(world.xz*96.)-.5;
+                  grit+=(.4*pebble+.24*smoothstep(.21,.36,pebble))*(1.-smoothstep(.004,.018,px));
+                }
+              }
+              vec3 asphalt=vec3(.465,.457,.437)*(1.+grain+.23*wear+grit-.52*seal);
+              float dust=1.-smoothstep(.47,.68,edge+.12*blades+.09*chips);
+              asphalt+=vec3(.12,.083,.041)*dust;
+              vec3 soil=vec3(.425,.348,.244)*(1.+.35*wear+.37*blades+1.45*grit);
+              finish=mix(mix(grass,soil,verge),asphalt,paving);
+            }
+            col=mix(col,finish,close);
           }
           #endif
 `
@@ -50,7 +73,11 @@ export function trailTexture(data, limit) {
     height / step,
     THREE.RedFormat,
   )
-  map.minFilter = map.magFilter = THREE.LinearFilter
+  // Oblique views can cover several mask texels in a pixel. Average
+  // coverage before the edge threshold rather than sampling isolated rows.
+  map.generateMipmaps = true
+  map.minFilter = THREE.LinearMipmapLinearFilter
+  map.magFilter = THREE.LinearFilter
   map.needsUpdate = true
   return map
 }

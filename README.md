@@ -12,7 +12,7 @@ Search an address in any of the five boroughs and orbit a 3D model of the block.
 
 Open **Explore** (X) for nearby stops or filter walks and flights by borough. Press **/** to search. Start across Third Avenue from [NYC Resistor](https://alicevaliant.github.io/open-nyc/#walk=resistor) in Brooklyn. Press **G** or choose **Fly up** for the [roof](https://alicevaliant.github.io/open-nyc/#place=resistor-roof). The wire antenna recalls the club’s [2010 installation](https://www.nycresistor.com/2010/06/15/weve-got-ham/), not necessarily what’s there today.
 
-In **Explore → Shops**, try the pastry cases at [Circo’s](https://alicevaliant.github.io/open-nyc/#walk=circo) and the produce crates at [Mr. Lemon](https://alicevaliant.github.io/open-nyc/#walk=lemon) on Knickerbocker Avenue. In Ridgewood, head to [Valentino Food Market](https://alicevaliant.github.io/open-nyc/#walk=valentino) or the imagined historical storefront of [Flowers by Nonna](https://alicevaliant.github.io/open-nyc/#walk=nonna) on Fresh Pond Road.
+Open **Explore → Shops** for [Strand Book Store](https://alicevaliant.github.io/open-nyc/#walk=strand) and [Generation Records](https://alicevaliant.github.io/open-nyc/#walk=generation). Cross Broadway at East 12th Street to see the book carts under the red awnings, or walk along Thompson Street past the record sleeves.
 
 Try the [East River](https://alicevaliant.github.io/open-nyc/#tour=river) at **Sunset**. Fly over the Williamsburg Bridge, then drop below the decks of the Manhattan and Brooklyn bridges. The [New York Harbor](https://alicevaliant.github.io/open-nyc/#tour=harbor) flight circles past the Statue of Liberty and climbs over the Staten Island Ferry toward Lower Manhattan.
 
@@ -45,13 +45,13 @@ Below 125 m, the map adds detail along OpenStreetMap road centerlines. Crosswalk
 
 Surface parking lots follow the city’s 2022 outlines. Fly low to see painted bays, access aisles, wheel stops and parked cars. Those details are generated, not a record of accessible spaces or live availability. Some lots predate the buildings now standing on them.
 
-Choose **Explore → Shops** for street views. Start at [Caffe Reggio](https://alicevaliant.github.io/open-nyc/#walk=reggio) on MacDougal Street and walk along the block to [Mamoun’s Falafel](https://alicevaliant.github.io/open-nyc/#walk=mamouns). For a view across the street, try [Ben’s Pizzeria](https://alicevaliant.github.io/open-nyc/#walk=bens). Around the corner on Thompson Street, look for the record sleeves under the red lights at [Generation Records](https://alicevaliant.github.io/open-nyc/#walk=generation). These are illustrated exteriors, not a survey of current tenants.
+Other illustrated storefronts are still on their blocks, without landmark pins. The exteriors draw on references from different years and don’t necessarily show current tenants.
 
 Shop windows have displays based on the kind of business. A bakery might have trays of bread; a grocery might have fruit crates. Like the stoops, ironwork and fire escapes on nearby buildings, these are illustrations unless a specific detail is documented in `blocks/`.
 
 ## Midtown, Downtown and the East River
 
-Climb the [red steps at Duffy Square](https://alicevaliant.github.io/open-nyc/#walk=duffy), cross [Bryant Park](https://alicevaliant.github.io/open-nyc/#walk=bryant) or look up at [Grand Central](https://alicevaliant.github.io/open-nyc/#walk=grand-central) and the [Flatiron](https://alicevaliant.github.io/open-nyc/#walk=flatiron). The billboards are original illustrations, best seen in Night mode.
+Start on [Broadway in Times Square](https://alicevaliant.github.io/open-nyc/#walk=times-square) and look for the theater stage projecting from the screens on the right. Climb the [red steps at Duffy Square](https://alicevaliant.github.io/open-nyc/#walk=duffy), cross [Bryant Park](https://alicevaliant.github.io/open-nyc/#walk=bryant) or look up at [Grand Central](https://alicevaliant.github.io/open-nyc/#walk=grand-central) and the [Flatiron](https://alicevaliant.github.io/open-nyc/#walk=flatiron). The billboards are original illustrations, best seen in Night mode.
 
 Start above the [World Trade Center plaza](https://alicevaliant.github.io/open-nyc/#place=memorial-plaza). Walk to the [North Pool](https://alicevaliant.github.io/open-nyc/#walk=memorial), [South Pool](https://alicevaliant.github.io/open-nyc/#walk=south-pool), [museum](https://alicevaliant.github.io/open-nyc/#walk=museum), [Survivor Tree](https://alicevaliant.github.io/open-nyc/#walk=survivor-tree) or [Memorial Glade](https://alicevaliant.github.io/open-nyc/#walk=glade). The bronze edges use abstract incisions, not names. Nearby, explore the [Oculus](https://alicevaliant.github.io/open-nyc/#walk=oculus), [Perelman Performing Arts Center](https://alicevaliant.github.io/open-nyc/#walk=pac), [Liberty Park](https://alicevaliant.github.io/open-nyc/#walk=liberty-park) and [New York Stock Exchange](https://alicevaliant.github.io/open-nyc/#walk=exchange). The worksite at 2 World Trade Center illustrates construction, not current progress.
 
@@ -91,9 +91,9 @@ The Bushwick, Ridgewood and Harlem surveys follow groups of 2020 NYC neighborhoo
 
 Explore the streets from 59th to 125th. Search for **UWS** or **UES** in the 3D viewer to jump to either side of Central Park.
 
-- **Upper West Side:** Visit [the Natural History Museum](https://alicevaliant.github.io/open-nyc/#walk=amnh), search for **City Diner**, or [look down on the Columbus Avenue lots](https://alicevaliant.github.io/open-nyc/#place=parking).
+- **Upper West Side:** Visit [the Natural History Museum](https://alicevaliant.github.io/open-nyc/#walk=amnh) or [look down on the Columbus Avenue lots](https://alicevaliant.github.io/open-nyc/#place=parking).
 - **Upper East Side:** Climb [the Met steps](https://alicevaliant.github.io/open-nyc/#walk=met), then compare [the Guggenheim](https://alicevaliant.github.io/open-nyc/#walk=guggenheim) with [Yorkville Bank](https://alicevaliant.github.io/open-nyc/#walk=yorkville).
-- **Harlem & Morningside Heights:** Try [the Apollo](https://alicevaliant.github.io/open-nyc/#walk=apollo) at night. Visit [Tom’s Restaurant](https://alicevaliant.github.io/open-nyc/#walk=toms), [Low Library](https://alicevaliant.github.io/open-nyc/#walk=low) and [St. John the Divine](https://alicevaliant.github.io/open-nyc/#walk=st-john).
+- **Harlem & Morningside Heights:** Try [the Apollo](https://alicevaliant.github.io/open-nyc/#walk=apollo) at night. Visit [Low Library](https://alicevaliant.github.io/open-nyc/#walk=low) and [St. John the Divine](https://alicevaliant.github.io/open-nyc/#walk=st-john).
 
 The landmark exteriors are hand-built. Most shop signs are map names fitted to likely walls, not individually checked façades. The street layer uses city hydrants, curbs and tree points where they fit. It streams nearby details as you move. Streets and buildings can differ from the survey; some trees and fixtures are still generated.
 
@@ -105,7 +105,7 @@ Press **V** to switch between **Illustrated** and **Geometry** without moving. O
 
 Drag to look, walk with W/S and turn with A/D, or press **Move** and steer. Press **G** to fly back up.
 
-- [Washington Square Park](https://alicevaliant.github.io/open-nyc/#walk=washington-square): round the fountain and walk under the Arch. [Look back from Fifth Avenue](https://alicevaliant.github.io/open-nyc/#walk=arch) to see the sculptures.
+- [Washington Square Park](https://alicevaliant.github.io/open-nyc/#walk=washington-square): round the fountain and walk under the Arch. [Look back from Fifth Avenue](https://alicevaliant.github.io/open-nyc/#walk=arch) to see the sculptures. On the west side of the fountain, the benches at [Holley Plaza](https://alicevaliant.github.io/open-nyc/#walk=holley) curve around a bronze bust. To the east, look for [Garibaldi](https://alicevaliant.github.io/open-nyc/#walk=garibaldi) facing the stage.
 - In the park, try the [chess plaza](https://alicevaliant.github.io/open-nyc/#walk=chess) or [picnic tables](https://alicevaliant.github.io/open-nyc/#walk=picnic). Walk under the curved trellis at the [Park House](https://alicevaliant.github.io/open-nyc/#walk=park-house), then look for the [large dog run](https://alicevaliant.github.io/open-nyc/#walk=dog-run) and the [Robin Kovary Run for Small Dogs](https://alicevaliant.github.io/open-nyc/#walk=small-dogs). The fences follow mapped outlines with openings at the gates. The dogs are illustrations, not live sightings.
 - [Kosciuszko Street](https://alicevaliant.github.io/open-nyc/#walk=kosciuszko): tap the stairs under the elevated tracks to enter the subway viewer.
 
@@ -170,7 +170,7 @@ This route uses only local assets. It disables online address search, aerial ima
 
 ### Central Park data
 
-The park combines the NYC Parks boundary, OpenStreetMap land cover and [USGS laser returns](https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NY_NewYorkCity/ept.json). Heights on a 4 m grid follow smoothed ground returns, with leveled lakes and a transition to the flat streets over as much as 140 m. Short approaches near water can still be steep. These are relative heights, not elevations above sea level. In Illustrated, nearby paths follow mapped outlines where available. For lines, the viewer estimates widths by path type, from 2.25 m for a trail to 4.5 m for a pedestrian way. Branches and patches of sunlight are illustrative. The model shades the aerial texture with a summer palette. It does not depict a single survey date.
+The park combines the NYC Parks boundary, OpenStreetMap land cover and [USGS laser returns](https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NY_NewYorkCity/ept.json). Heights on a 4 m grid follow smoothed ground returns, with leveled lakes and a transition to the flat streets over as much as 140 m. Short approaches near water can still be steep. These are relative heights, not elevations above sea level. In Illustrated, nearby paths follow mapped outlines where available. For lines, the viewer estimates widths by path type, from 2.25 m for a trail to 4.5 m for a pedestrian way. Nearby trails use a filtered path mask for the worn asphalt and grass edges. Elsewhere in the city, mapped footways and plazas use illustrated asphalt, earth or jointed paving. Surface types are estimates where the map doesn’t specify them. Branches and patches of sunlight are illustrative. The model shades the aerial texture with a summer palette. It does not depict a single survey date.
 
 Beyond Central Park, the viewer uses mapped land cover, paths and playing fields. Vegetation clumps are estimates, separate from the 558,825 fitted street tree points. The citywide street inventory also contains 109,725 hydrants. Fitting, spacing and visibility rules mean that not every point appears in 3D. Try The Battery or Prospect Park.
 

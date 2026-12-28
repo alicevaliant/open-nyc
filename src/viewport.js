@@ -10,6 +10,7 @@ import { genericSign } from './storefronts.js'
 import { macdougal } from './macdougal.js'
 import { generationFront } from './generation-front.js'
 import { reggioFront } from './reggio-front.js'
+import { strand } from './strand.js'
 import { circo } from './circo.js'
 import { lemon } from './lemon.js'
 import { nonna } from './nonna.js'
@@ -39,6 +40,7 @@ import { libertyPark } from './liberty-park.js'
 import { inPool } from './memorial.js'
 import { underOculus } from './oculus.js'
 import { terminal } from './terminal.js'
+import { garibaldi } from './garibaldi.js'
 import { washington } from './washington.js'
 import { broadwayEl } from './broadway-el.js'
 import { jTrain } from './j-train.js'
@@ -156,6 +158,7 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     { area: { x: 2221, z: -4263 }, models: { terminal } },
     { area: { x: -601, z: 794 }, models: { exchange } },
     { area: { x: 3549, z: -10501 }, models: { low } },
+    { illustration: true, area: { x: 1100, z: -2140 }, models: { strand } },
     { area: { x: 6934, z: 1490 }, models: { circo, lemon } },
     { area: { x: 8985, z: 725 }, models: { nonna, valentino } },
     { illustration: true, area: { x: 1884, z: 3385 }, models: { resistor, radioRoof, boerum } },
@@ -173,6 +176,7 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
         generationFront,
         macdougal,
         washington,
+        garibaldi,
         squareGrounds,
         squareSeats,
         dogRuns,

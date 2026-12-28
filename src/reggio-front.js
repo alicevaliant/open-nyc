@@ -1,3 +1,4 @@
+import { lettering } from './lettering.js'
 import { Batch } from './tiles.js'
 
 const green = 0x175743,
@@ -114,58 +115,19 @@ function elevation(m) {
       k,
     )
   }
-  // Brush on a six by eight grid. Thin crossbars, heavier downstrokes.
+  const lettersFace = (points, color, kind = 0) => face(points, color, 1, kind)
   function word(text, x, y, d, width, h, color, kind = 0) {
-    const advance = (c) => (c === ' ' ? 5 : c === 'I' ? 6 : 9)
-    const sx = width / [...text].reduce((n, c) => n + advance(c), 0)
-    let left = x - width / 2
-    for (const c of text) {
-      const origin = left + (advance(c) / 2 - 3) * sx
-      if (c !== ' ')
-        for (const line of letters[c].split(' ')) {
-          for (let i = 0; i < line.length - 2; i += 2) {
-            const [a, b, e, f] = [...line.slice(i, i + 4)].map(Number)
-            pen(
-              origin + sx * a,
-              y + (b * h) / 8,
-              origin + sx * e,
-              y + (f * h) / 8,
-              d,
-              Math.min(sx * 1.45, h * (b === f ? 0.094 : 0.151)),
-              color,
-              kind,
-            )
-          }
-        }
-      left += advance(c) * sx
-    }
+    lettering({ face: lettersFace }, text, x, y, d, width, h, color, 1, kind)
   }
   return { face, panel, taper, pen, word }
 }
-const letters = {
-  A: '003860 1353 0020 4060',
-  C: '666858180602105061',
-  E: '675808005061 0454',
-  F: '67580800 0454 0020',
-  G: '6668581806021050616333',
-  I: '183858 3830 1050',
-  L: '08006062',
-  N: '00086068',
-  O: '185867615010010718',
-  P: '00085867655303 0020',
-  R: '00085867655303 3360 0020 4060',
-  U: '080210506268',
-  1: '163830 1050',
-  9: '1050626758180705135365',
-}
-
 // A stepped, bracketed cornice, with dark red letters edged in cream.
 function fascia({ panel, pen, word }) {
   panel(0, 3.04, 0.29, 7.34, 0.83, green, 0.26)
   panel(0, 3.16, 0.3, 7.13, 0.646, pale)
   for (const y of [3.195, 3.75]) panel(0, y, 0.315, 7, 0.018, pine)
-  word('CAFFE REGGIO', 0.021, 3.271, 0.324, 5.57, 0.39, cream, light)
-  word('CAFFE REGGIO', 0, 3.291, 0.337, 5.57, 0.39, wine, light)
+  word('CAFFE REGGIO', 0.021, 3.271, 0.324, 4.25, 0.39, cream, light)
+  word('CAFFE REGGIO', 0, 3.291, 0.337, 4.25, 0.39, wine, light)
   for (const side of [-1, 1]) {
     const x = side * 3.11
     for (let i = 0; i < 8; i++) {
@@ -240,7 +202,7 @@ function canvas({ face, panel, word }) {
       )
     }
   }
-  word('ORIGINAL CAPPUCCINO', left + width / 2, 2.451, 1.04, 3.49, 0.153, cream, light)
+  word('ORIGINAL CAPPUCCINO', left + width / 2, 2.451, 1.04, 2.85, 0.153, cream, light)
   for (const x of [left, left + width]) {
     face(
       [
@@ -277,7 +239,7 @@ function canvas({ face, panel, word }) {
     )
   }
   panel(door, 2.294, 0.941, 1.62, 0.022, brass)
-  word('119', door, 2.416, 0.953, 0.61, 0.242, cream, light)
+  word('119', door, 2.416, 0.953, 0.5, 0.242, cream, light)
   for (const a of [-0.798, 0.798]) panel(door + a, 2.287, 0.93, 0.027, 0.141, pine, 0.734)
 }
 
@@ -295,7 +257,7 @@ function entrance({ panel, pen, word }) {
   for (const x of [door - 0.17, door + 0.17]) panel(x, 0.56, 0.184, 0.038, 1.688, pine, 0.04)
   for (const y of [0.56, 1.096, 1.643, 2.191]) panel(door, y, 0.189, 1.08, 0.049, pine, 0.044)
   panel(door, 1.259, 0.202, 0.491, 0.207, wine, 0.023)
-  word('OPEN', door, 1.303, 0.213, 0.428, 0.112, cream, light)
+  word('OPEN', door, 1.303, 0.213, 0.4, 0.112, cream, light)
   panel(door - 0.575, 0.817, 0.196, 0.089, 0.403, copper, 0.052)
   for (const y of [0.858, 1.136]) panel(door - 0.575, y, 0.29, 0.052, 0.059, brass, 0.1)
   panel(door - 0.575, 0.858, 0.301, 0.034, 0.337, brass, 0.034)
@@ -305,7 +267,7 @@ function entrance({ panel, pen, word }) {
   panel(x, 0.952, 0.267, 0.724, 1.1, brass, 0.079)
   panel(x, 0.99, 0.275, 0.661, 1.024, wood)
   panel(x, 1.033, 0.284, 0.586, 0.938, cream)
-  word('CAFFE', x, 1.78, 0.297, 0.389, 0.075, wine)
+  word('CAFFE', x, 1.78, 0.297, 0.33, 0.075, wine)
   for (let i = 0; i < 12; i++) {
     const y = 1.099 + 0.052 * i
     panel(x - 0.066, y, 0.299, 0.267 + 0.057 * Math.cos(7 * i), i % 4 ? 0.009 : 0.018, wood)
@@ -485,8 +447,8 @@ function terrace(e) {
   for (const y of [0.234, 0.625]) panel(-1.287, y, 1.091, 4.128, 0.012, jade)
   for (const y of [0.156, 0.739]) panel(-1.287, y, 1.113, 4.204, 0.046, green, 0.061)
   for (const x of [-2.867, -1.813, -0.761, 0.293]) {
-    word('CAFFE', x, 0.45, 1.103, 0.613, 0.112, cream)
-    word('REGGIO', x, 0.302, 1.103, 0.761, 0.112, pale)
+    word('CAFFE', x, 0.45, 1.103, 0.49, 0.112, cream)
+    word('REGGIO', x, 0.302, 1.103, 0.58, 0.112, pale)
   }
   for (const x of [-3.393, 0.819]) panel(x, 0.738, 1.094, 0.059, 0.047, green, 0.869)
 }

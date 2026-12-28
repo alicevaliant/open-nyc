@@ -172,7 +172,7 @@ export function schurz() {
         const [a, b] = [-width / 2, width / 2].map((k) =>
           at(x + t * dx - k * dz, z + t * dz + k * dx, 0.085),
         )
-        if (prev) face([...prev, b, a], color, 1, -2)
+        if (prev) face([...prev, b, a], color, 1, -9)
         prev = [a, b]
       }
     }
@@ -205,7 +205,7 @@ export function schurz() {
       const a = point(j, 0, 0.11),
         b = point(j + 1, 0, 0.11)
       face([[a[0], a[1], -1.85], a, b, [b[0], b[1], -1.85]], stone, 0.82)
-      face([a, point(j, -10, 0.11), point(j + 1, -10, 0.11), b], 0xd4c7b5, 1, -2)
+      face([a, point(j, -10, 0.11), point(j + 1, -10, 0.11), b], 0xd4c7b5, 1, -10)
       strip(point(j, -0.29, 0.11), point(j + 1, -0.29, 0.11), 0.6, 0.19, granite)
       for (const y of [0.46, 0.69, 0.92, 1.15]) rail(point(j, -0.29, 0), point(j + 1, -0.29, 0), y)
       const [x, z, h] = point(j, -0.29, 0.11)

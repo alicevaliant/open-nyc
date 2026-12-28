@@ -99,7 +99,7 @@ export function maria() {
     for (let i = 1; i < pairs.length; i++) {
       const [a, b] = pairs[i - 1],
         [c, d] = pairs[i]
-      m.quad(...[a, b, d, c].map((p) => vertex(p, h, color, 1, -1)))
+      m.quad(...[a, b, d, c].map((p) => vertex(p, h, color, 1, -8)))
       for (const [u, v] of [
         [a, c],
         [b, d],
@@ -157,7 +157,7 @@ export function maria() {
     }
     for (const bed of map.beds) fill(bed, 0.016, 0x627a44, 8)
     const center = [0.88, -0.52]
-    fill(circle(center, 23, 56), 0.01, 0xb8b2a9, -1)
+    fill(circle(center, 23, 56), 0.01, 0xb8b2a9, -10)
     ring(center, 22, 0.21, 0.023, 0x83756c, 64)
     // Pale square setts across the darker outer plaza.
     for (let k = 0; k < 6; k++) {

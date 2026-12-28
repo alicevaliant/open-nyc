@@ -137,7 +137,7 @@ export function poe() {
       [3, 172],
       [0.5, 170],
     ]
-    pave(perimeter, 0, walk)
+    pave(perimeter, 0, walk, -10)
     perimeter.forEach((a, i) => {
       const b = perimeter[(i + 1) % perimeter.length]
       face(

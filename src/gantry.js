@@ -123,7 +123,7 @@ export function gantry() {
       )
   }
   const post = (u, v, d, y, h, color, kind) => box(u - d, u + d, v - d, v + d, y, h, color, kind)
-  function beam([a, l, y], [b, r, h], width, depth, color) {
+  function beam([a, l, y], [b, r, h], width, depth, color, topKind) {
     const k = width / (2 * Math.hypot(b - a, r - l)),
       x = (r - l) * k,
       z = (a - b) * k
@@ -132,7 +132,7 @@ export function gantry() {
       t = [b + x, r + z, h],
       w = [a + x, l + z, y]
     const up = ([u, v, Y]) => [u, v, Y + depth]
-    face([up(p), up(q), up(t), up(w)], color)
+    face([up(p), up(q), up(t), up(w)], color, 1, topKind)
     face([p, q, up(q), up(p)], color, 0.82)
     face([t, w, up(w), up(t)], color, 0.72)
   }
@@ -454,9 +454,9 @@ export function gantry() {
     ],
     0xc9b9a7,
     1,
-    -2,
+    -10,
   )
-  flat(45, 59, -18, 22, grade, 0xc9b9a7, -2)
+  flat(45, 59, -18, 22, grade, 0xc9b9a7, -10)
   for (const v of [-27, 31.2])
     face(
       [
@@ -508,9 +508,17 @@ export function gantry() {
     for (let i = 1; i < points.length; i++) {
       const [x, z, y] = points[i - 1],
         [X, Z, Y] = points[i]
-      beam([x, z, y - 0.32], [X, Z, Y - 0.32], width, 0.32, color)
+      beam([x, z, y - 0.32], [X, Z, Y - 0.32], width, 0.32, color, -10)
       if (i < points.length - 1)
-        flat(X - width * 0.42, X + width * 0.42, Z - width * 0.42, Z + width * 0.42, Y - 0.015, color)
+        flat(
+          X - width * 0.42,
+          X + width * 0.42,
+          Z - width * 0.42,
+          Z + width * 0.42,
+          Y - 0.015,
+          color,
+          -10,
+        )
     }
   }
   route(

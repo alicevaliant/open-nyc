@@ -31,10 +31,10 @@ export function bryant() {
       [b, l, h],
     ]
   }
-  function box(a, b, l, r, lo, hi, color) {
+  function box(a, b, l, r, lo, hi, color, topKind) {
     const top = rect(a, b, l, r, hi),
       bottom = rect(a, b, l, r, lo)
-    quad(top, color, 1.05)
+    quad(top, color, 1.05, topKind)
     for (let i = 0; i < 4; i++) {
       const j = (i + 1) % 4
       quad([bottom[i], bottom[j], top[j], top[i]], color, [0.95, 1, 0.7, 0.79][i])
@@ -148,22 +148,22 @@ export function bryant() {
   }
 
   function grounds() {
-    box(-16, 102, -54, 54, -1.25, 0, gravel)
+    box(-16, 102, -54, 54, -1.25, 0, gravel, -9)
     // Extend across the mapped steps to meet the path and sidewalk meshes.
-    box(-32, -16, -10, 10, -1.25, -0.11, limestone)
+    box(-32, -16, -10, 10, -1.25, -0.11, limestone, -10)
     for (const [u, h] of [
       [-29, -0.06],
       [-26, 0],
       [-23, 0.06],
     ])
-      box(u, u + 3, -9.8, 9.8, -0.1, h, limestone)
+      box(u, u + 3, -9.8, 9.8, -0.1, h, limestone, -10)
     for (const side of [-1, 1]) {
       for (const [l, r] of [
         [-2.7, 1.3],
         [28.6, 39.2],
         [88.3, 91.7],
       ]) {
-        box(l, r, side * 54, side * 69.5, -1.25, -0.02, limestone)
+        box(l, r, side * 54, side * 69.5, -1.25, -0.02, limestone, -10)
         for (const v of [56, 62, 67]) quad(rect(l, r, v * side, (v + 0.22) * side, 0.01), shadow)
       }
       box(-28.8, -20, side * 9.45, side * 10, -0.1, 0.57, shadow)
@@ -208,7 +208,7 @@ export function bryant() {
     // Upper Terrace, clear of the Grill and Schwarzman Building footprints.
     for (let i = 0; i < 6; i++)
       box(102 + i * 0.5, 102.5 + i * 0.5, -17, 17, -1.25, 0.15 * (i + 1), limestone)
-    box(105, 115, -20, 20, -1.25, 0.93, limestone)
+    box(105, 115, -20, 20, -1.25, 0.93, limestone, -10)
   }
 
   function border(a, b, side) {
@@ -387,7 +387,7 @@ export function bryant() {
   fountain()
   carousel()
   kiosk(-8.2, -24, 0)
-  box(10, 15.5, 54, 60, -1.25, -0.03, gravel)
+  box(10, 15.5, 54, 60, -1.25, -0.03, gravel, -9)
   kiosk(12.75, 57.46, -0.03)
   for (const side of [-1, 1]) {
     for (const u of [4, 23.6, 30, 60, 66, 94.5]) lights(u, side * 30.6)

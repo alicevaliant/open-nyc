@@ -1,4 +1,5 @@
 import { TILE } from './geo.js'
+import { lettering } from './lettering.js'
 import { Batch } from './tiles.js'
 
 const iron = 0x202228,
@@ -9,36 +10,6 @@ const iron = 0x202228,
   gold = 0xf5b42b,
   scarlet = 0xca4630,
   light = 9
-
-// Condensed painted strokes, 4 by 6, with separate pen lifts for the bars.
-const letters = {
-  A: '002640 1333',
-  B: '00063645443303 3342413000',
-  C: '461605011040',
-  D: '00062645412000',
-  E: '46060040 0333',
-  F: '460600 0333',
-  G: '461605011030414323',
-  H: '0006 0343 4046',
-  I: '2026',
-  K: '0006 0146 1340',
-  L: '060040',
-  M: '0006234640',
-  N: '00064046',
-  O: '103041453616050110',
-  P: '00063645443303',
-  R: '00063645443303 2340',
-  S: '461605041332413000',
-  T: '0646 2620',
-  U: '060110304146',
-  W: '0601234146',
-  Y: '062346 2320',
-  Z: '06460040',
-  3: '063645432343413000',
-  2: '0516364542010040',
-  1: '152620 0040',
-  '-': '0343',
-}
 
 // BIN 3072636, the shared corner at 3330,1409 in 14/4827/6160. Coordinates
 // are metres right from the corner, above the pavement and out toward the curb.
@@ -144,28 +115,9 @@ function elevation(batch, dx, dz) {
       kind,
     )
   }
+  const lettersFace = (points, color, kind = 0) => face(points, color, 1, kind)
   function word(text, x, y, d, h, color, weight = 0.115, kind = 0) {
-    const k = h / 6
-    const advance = (c) => (c === 'I' ? 3 : c === ' ' ? 4 : 6.4)
-    let pen = x - ([...text].reduce((s, c) => s + advance(c), 0) * k) / 2
-    for (const c of text) {
-      const offset = pen + (advance(c) / 2 - 2) * k
-      if (c !== ' ')
-        for (const line of letters[c].split(' ')) {
-          for (let i = 0; i < line.length - 2; i += 2)
-            stroke(
-              offset + line[i] * k,
-              y + line[i + 1] * k,
-              offset + line[i + 2] * k,
-              y + line[i + 3] * k,
-              d,
-              weight * h,
-              color,
-              kind,
-            )
-        }
-      pen += advance(c) * k
-    }
+    lettering({ face: lettersFace }, text, x, y, d, null, h, color, weight / 0.14, kind)
   }
   function wall(a, b) {
     const x = (a + b) / 2,
@@ -215,7 +167,7 @@ function bakery({ panel, stroke, shop, word }) {
     chrome = 0xbcb9ad,
     paper = [0xeabf9b, cream, 0x88c3be, 0xb07b8c, 0xb7c57b]
   shop(center, 6, 6, 5, '')
-  word('KINGS KOLACHE', center, 3.268, 0.23, 0.28, cream, 0.16, 0.25)
+  word('KINGS KOLACHE', center, 3.208, 0.23, 0.38, cream, 0.155, 0.25)
   for (let i = 0; i < 4; i++) {
     const x = center - 2.5 + i
     panel(x, 2.1, 0.139, 0.92, 0.218, 0xdeeee4, 0, 0.25)

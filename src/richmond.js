@@ -40,10 +40,10 @@ export function richmond() {
     (u, v, h) => [x + dx * u - dz * v, z + dz * u + dx * v, h]
   const local = frame(0, 0)
   const rect = (x, X, z, Z, h, p = local) => [p(x, z, h), p(X, z, h), p(X, Z, h), p(x, Z, h)]
-  function box(x, X, z, Z, lo, hi, color, p, kind) {
+  function box(x, X, z, Z, lo, hi, color, p, kind, topKind = kind) {
     const a = rect(x, X, z, Z, lo, p),
       b = rect(x, X, z, Z, hi, p)
-    face(b, color, 1.05, kind)
+    face(b, color, 1.05, topKind)
     for (let i = 0; i < 4; i++) {
       const j = (i + 1) % 4
       face([a[i], a[j], b[j], b[i]], color, [0.85, 0.77, 1, 0.94][i], kind)
@@ -128,7 +128,7 @@ export function richmond() {
   }
   // Continue the mapped north-south allee up the two flights. The narrower
   // upper run fits between the inboard columns and opens onto a deep stoop.
-  box(-1.8, 1.8, 0.3, 2.4, -1.03, -0.86, 0xccbaa2, local, -2)
+  box(-1.8, 1.8, 0.3, 2.4, -1.03, -0.86, 0xccbaa2, local, 0, -10)
   const deck = 1.01
   for (let i = 0; i < 3; i++)
     box(-1.85, 1.85, 2.32 + i * 0.37, 2.69 + i * 0.37, -1.05, -0.69 + i * 0.17, stone)
@@ -162,7 +162,7 @@ export function richmond() {
     ],
     0xd5bf9e,
     1,
-    -2,
+    -9,
   )
   for (const d of [-1, 1]) {
     const x = d * 1.4
@@ -205,7 +205,7 @@ export function richmond() {
   box(-16.9, -8.55, -15.3, -12.5, -1.1, 0.05, stone)
   box(-31.7, -17.9, -24.4, -22.6, -1.1, 0.05, stone)
   box(-20.8, -17.9, -27, -24.4, -1.1, 0.05, stone)
-  box(-28, -24.2, -14, -9.7, -1.03, -0.83, 0xcebaa0, local, -2)
+  box(-28, -24.2, -14, -9.7, -1.03, -0.83, 0xcebaa0, local, 0, -10)
   for (let i = 0; i < 4; i++) box(-27.8, -24.4, -15.3, -13.5 - i * 0.38, -1, -0.65 + i * 0.18, stone)
 
   function bench(x, z, h, width = 2.5) {

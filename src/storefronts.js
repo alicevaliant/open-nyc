@@ -9,6 +9,8 @@ const fronts = [
   ['valentino', 'Market', 8995.53, 786.79, 1.1441, 'Fresh Pond Road'],
 
   ['reggio', 'Coffeehouse', 301.67, -1820.48, 2.1588, 'MacDougal Street'],
+  // The older fitted slot here was named Cafe Fred on the return wall.
+  ['strand', 'Bookstore', 1097.24, -2142.5, -2.6224, 'Broadway'],
   ['generation', 'Record store', 398.98, -1661.75, -0.9936, 'Thompson Street'],
   ['bens', 'Pizzeria', 306.75, -1828.1, 2.1588, 'MacDougal Street'],
   ['mamouns', 'Falafel', 295.47, -1811.18, 2.1588, 'MacDougal Street'],

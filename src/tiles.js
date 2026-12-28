@@ -22,6 +22,7 @@ export function* features(layer) {
 }
 
 // detail = fitted bays or distance along facade, directional light, surface kind.
+// -10 paving stones, -9 earth, -8 paved path,
 // -7 timber, -6 paint, -5 asphalt, -4 gutter, -3 curb, -2 paving, -1 grain, 0 details, 1 masonry, 2 glass, 3 water, 4 streets, 5 roofs, 6 terrain, 7 survey, 8 park, 9 luminous lettering.
 export class Batch {
   buildings = []
@@ -96,6 +97,15 @@ export function bowPath(id, x, z) {
   return id === 442255870 && Math.hypot(x - 2711, z + 6883) < 30
 }
 const streetWidths = { minor: 9, tertiary: 10, secondary: 14, primary: 16 }
+// OpenMapTiles generally reports only paved/unpaved. Stone joints on
+// pedestrian plazas and the asphalt tint on walks are illustrative.
+const earth = { color: 0xc6ad85, kind: -9 }
+const paving = { color: 0xbeb7ad, kind: -10 }
+const asphalt = { color: 0x999490, kind: -8 }
+function pathSurface({ surface, subclass }, area) {
+  if (surface === 'unpaved' || (!surface && subclass === 'bridleway')) return earth
+  return area || subclass === 'pedestrian' ? paving : asphalt
+}
 const widths = {
   motorway: 17,
   trunk: 15,
@@ -272,8 +282,10 @@ export function buildLayers(layers, tx, ty, match, walls, uses, { lots, replacem
       if (f.type !== 3) continue
       if (campus && f.id === 229266622) continue
       const style = surface(layer, f.properties)
-      if (style) polygon(f, main, style.y, style.color, 8, style)
-      else if (f.properties.class === 'sand') polygon(f, main, -1.35, 0xf4dfb7, 6)
+      if (style) {
+        const finish = f.properties.class === 'path' ? pathSurface(f.properties, true) : null
+        polygon(f, main, style.y, finish?.color ?? style.color, finish?.kind ?? 8, style)
+      } else if (f.properties.class === 'sand') polygon(f, main, -1.35, 0xf4dfb7, 6)
     }
   }
   for (const f of features(layers.transportation)) {
@@ -287,16 +299,16 @@ export function buildLayers(layers, tx, ty, match, walls, uses, { lots, replacem
       (tx === 4825 && ty === 6156 && (f.id === 7605148862 || f.id === 7607003902)) ||
       (tx === 4826 && ty === 6154 && (f.id === 3882431242 || f.id === 1043438582))
     const raised = !onGrade && (brunnel === 'bridge' || type === 'pier')
+    const path = type === 'path' ? pathSurface(f.properties, f.type === 3) : null
     if (f.type === 3 && raised) {
-      polygon(f, main, 1, 0xd0c7bb, 6)
+      polygon(f, main, 1, path?.color ?? 0xd0c7bb, path?.kind ?? 6)
       continue
     }
     if (f.type === 3 && type === 'path') {
       const style = surface('transportation', f.properties)
-      polygon(f, near, style.y, style.color, 8, style)
+      polygon(f, near, style.y, path.color, path.kind, style)
       continue
     }
-    const path = type === 'path'
     const street =
       !raised && !f.properties.ramp && !f.properties.layer && Object.hasOwn(streetWidths, type)
     const w = street
@@ -362,8 +374,8 @@ export function buildLayers(layers, tx, ty, match, walls, uses, { lots, replacem
             [x - u, z - v],
           ],
           raised ? 1.5 : -0.9,
-          path ? 0xf1d6a4 : 0xb6b4af,
-          path ? 8 : 4,
+          path?.color ?? 0xb6b4af,
+          path?.kind ?? 4,
         )
       }
     }

@@ -1,5 +1,6 @@
 import { TILE } from './geo.js'
 import { Batch } from './tiles.js'
+import { lettering } from './lettering.js'
 
 // W 125th edge of 35715840 in 14/4826/6154, (1817,955)–(1846,973).
 // Keep the mapped shell. Interpret the pre-renovation facade at its roof height.
@@ -200,55 +201,11 @@ function blade(m, f) {
   diagonal(mid, -2.98, base, -0.25, 8.42, 0, 0.097)
 }
 
-const type = {
-  A: [14, 17, 17, 31, 17, 17, 17],
-  C: [14, 17, 16, 16, 16, 17, 14],
-  K: [17, 18, 20, 24, 20, 18, 17],
-  S: [15, 16, 16, 14, 1, 1, 30],
-  2: [14, 17, 1, 2, 4, 8, 31],
-  5: [31, 16, 16, 30, 1, 1, 30],
-  M: [17, 27, 21, 21, 17, 17, 17],
-  T: [31, 4, 4, 4, 4, 4, 4],
-  E: [31, 16, 16, 30, 16, 16, 31],
-  U: [17, 17, 17, 17, 17, 17, 14],
-  R: [30, 17, 17, 30, 20, 18, 17],
-  N: [17, 25, 25, 21, 19, 19, 17],
-  I: [14, 4, 4, 4, 4, 4, 14],
-  G: [14, 17, 16, 23, 17, 17, 14],
-  H: [17, 17, 17, 31, 17, 17, 17],
-  W: [17, 17, 17, 21, 21, 27, 17],
-  D: [30, 17, 17, 17, 17, 17, 30],
-  P: [30, 17, 17, 30, 16, 16, 16],
-  7: [31, 1, 2, 4, 8, 8, 8],
-  3: [30, 1, 1, 14, 1, 1, 30],
-  0: [14, 17, 17, 17, 17, 17, 14],
-  ':': [0, 4, 4, 0, 4, 4, 0],
+function drawOn(f) {
+  return { face: (points, color, kind) => f.face(points, color, 1, kind) }
 }
-function bill({ panel }, text, x, y, d, w, h, color = ink, kind = 0) {
-  const step = w / (6 * text.length - 1)
-  for (const [i, ch] of [...text].entries()) {
-    if (ch === ' ') continue
-    type[ch].forEach((mask, row) => {
-      for (let j = 0; j < 5;) {
-        if (!(mask & (16 >> j))) {
-          j++
-          continue
-        }
-        const start = j++
-        while (mask & (16 >> j)) j++
-        panel(
-          x - w / 2 + step * (6 * i + (start + j) / 2),
-          y + ((6 - row) * h) / 7,
-          d,
-          step * (j - start),
-          h / 7,
-          color,
-          0,
-          kind,
-        )
-      }
-    })
-  }
+function bill(f, text, x, y, d, w, h, color = ink, kind = 0) {
+  lettering(drawOn(f), text, x, y, d, w, h, color, 1.15, kind)
 }
 
 function marquee(m, f) {
@@ -257,15 +214,15 @@ function marquee(m, f) {
     half = 3.948
   panel(axis, 3.59, reach, 2 * half, 2.27, steel, reach - 0.05)
   // Wrap the front and both returns in matching billboards.
-  function board({ panel, disc }, x, d, w) {
+  function board({ panel, disc, face }, x, d, w) {
     panel(x, 3.88, d + 0.03, w, 1.7, 0xc9def1, 0.042, glow)
     for (const y of [3.63, 5.62]) {
       panel(x, y, d + 0.085, w + 0.3, 0.19, 0x968272, 0.12)
       panel(x, y + 0.023, d + 0.1, w + 0.3, 0.055, blue, 0, glow)
       panel(x, y + 0.114, d + 0.096, w + 0.3, 0.045, cream)
     }
-    bill({ panel }, 'AMATEUR NIGHT', x, 4.8, d + 0.047, w * 0.91, 0.62)
-    bill({ panel }, 'WED 7:30 PM', x, 4.08, d + 0.047, w * 0.65, 0.48)
+    bill({ face }, 'AMATEUR NIGHT', x, 4.8, d + 0.047, w * 0.91, 0.56)
+    bill({ face }, 'WED 7:30 PM', x, 4.08, d + 0.047, w * 0.65, 0.44)
     const n = Math.ceil(w / 0.205)
     for (let i = 0; i < n; i++) {
       const u = x + w * ((i + 0.5) / n - 0.5)

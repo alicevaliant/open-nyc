@@ -642,3 +642,22 @@ claim about current conditions.
   https://esd.ny.gov/sites/default/files/AYCDC-07-Cultural.pdf (Fig. 7-31)
   https://naftaligroup.com/316-bergen-st/
   https://a856-cityrecord.nyc.gov/RequestDetail/20230511003
+
+Washington Square, Broadway and Times Square (2026-12-28)
+Original geometry, lettering, fictional outdoor ads and paving patterns.
+The street views combine different dates. The sculptures use the mapped OSM
+points in the base tiles; dimensions and descriptions from NYC Parks
+Monuments (6rrm-vxj9), Holley 735 and Garibaldi 571. Details of the relief,
+clothing and paving are interpretive. Additional visual references:
+https://diannedurantewriter.com/archives/6367
+https://commons.wikimedia.org/wiki/File:Garibaldi_Washington_Square_Park.jpg
+Strand Book Store, 828 Broadway: NYC Landmarks Preservation Commission,
+LP-2615; opening positions, cart stock and lettering are illustrations.
+https://s-media.nyc.gov/agencies/lpc/lp/2615.pdf
+https://www.strandbooks.com/hours-locations
+Times Square streetscape, signs, outdoor stage and observatory references:
+https://www.snohetta.com/projects/times-square
+https://snadisplays.com/projects/the-square/
+https://www.outfront.com/times-square
+https://www.kci.com/projects/tsx-broadway-engineering/
+The Skyscraper Center, One Times Square. Library of Congress, 98510256.

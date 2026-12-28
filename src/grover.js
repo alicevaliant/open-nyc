@@ -74,21 +74,23 @@ export function grover() {
     }
   }
   const post = (u, v, h, r, color, lo = 0) => beam([u, v, lo], [u, v, h], r, color)
-  function disc(u, v, r, h, color, n = 16) {
+  function disc(u, v, r, h, color, n = 16, kind) {
     face(
       Array.from({ length: n }, (_, i) => polar(u, v, r, (tau * i) / n, h)),
       color,
+      1,
+      kind,
     )
   }
-  function line(a, b, w, h, color) {
+  function line(a, b, w, h, color, kind) {
     const angle = Math.atan2(b[1] - a[1], b[0] - a[0]) + Math.PI / 2
     const p = (a, r) => polar(...a, r, angle, h)
-    face([p(a, w / 2), p(b, w / 2), p(b, -w / 2), p(a, -w / 2)], color)
+    face([p(a, w / 2), p(b, w / 2), p(b, -w / 2), p(a, -w / 2)], color, 1, kind)
   }
   function path(w, ...points) {
     points.forEach((p, i) => {
-      if (i) line(points[i - 1], p, w, 0.085, gravel)
-      if (i > 0 && i < points.length - 1) disc(...p, w / 2, 0.085, gravel, 10)
+      if (i) line(points[i - 1], p, w, 0.085, gravel, -9)
+      if (i > 0 && i < points.length - 1) disc(...p, w / 2, 0.085, gravel, 10, -9)
     })
   }
   const perimeter = [

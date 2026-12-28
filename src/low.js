@@ -1,5 +1,6 @@
 import { Batch } from './tiles.js'
 import { rad } from './geo.js'
+import { lettering } from './lettering.js'
 
 // Low Memorial Library. Overlay the three heights of 36230100 / 36229520 /
 // 2711793220, retaining the tiled library. Distances are interpretations;
@@ -288,58 +289,26 @@ function portico(f) {
   for (const side of sides) box(13.25 * side, 0.91, 35.07, 35.27, 21.71, 24.61, cream)
 }
 
-// Incised Roman capitals on a 4 by 6 grid. The principal frieze and
-// dedication below the statue use a deeper cut than the long attic text.
-const paths = {
-  A: '002640 1232',
-  B: '00063645443303 3342413000',
-  C: '461605011040',
-  D: '00062645412000',
-  E: '46060040 0333',
-  F: '000646 0333',
-  G: '4616050110404323',
-  H: '0006 4046 0343',
-  I: '1030 2026 1636',
-  K: '0006 4602 1340',
-  L: '060040',
-  M: '0006234640',
-  N: '00064046',
-  O: '103041453616050110',
-  P: '00063645443303',
-  R: '00063645443303 2340',
-  S: '46160504133342413000',
-  T: '0646 2620',
-  U: '060110304146',
-  V: '062046',
-  W: '0610233046',
-  X: '0046 0640',
-  Y: '062346 2320',
-  "'": '2614',
-  '.': '2223',
-}
-function lettering({ face }, text, cx, y, d, height, spacing, color) {
-  for (let k = 0; k < text.length; k++) {
-    if (text[k] === ' ') continue
-    const x = cx + (k - (text.length - 1) / 2) * spacing
-    const sx = spacing * 0.15,
-      sy = height / 6
-    for (const path of paths[text[k]].split(' ')) {
-      for (let j = 2; j < path.length; j += 2) {
-        const a = x + (path[j - 2] - 2) * sx,
-          b = y + path[j - 1] * sy
-        const dx = (path[j] - path[j - 2]) * sx,
-          dy = (path[j + 1] - path[j - 1]) * sy
-        const t = ((height > 0.5 ? 0.076 : 0.052) * height) / Math.hypot(dx, dy)
-        const point = (f, s) => [a + dx * f - dy * t * s, b + dy * f + dx * t * s, d]
-        face([point(-t, -1), point(-t, 1), point(1 + t, 1), point(1 + t, -1)], color)
-      }
-    }
-  }
+// Incised Roman capitals: the principal frieze and dedication below the
+// statue use a deeper cut than the long attic text.
+function carved(f, word, x, y, d, width, h, color) {
+  lettering(
+    { face: (points, tone, kind) => f.face(points, tone, 1, kind) },
+    word,
+    x,
+    y,
+    d,
+    width,
+    h,
+    color,
+    h < 0.4 && h > 0.2 ? 0.75 : 1,
+    0,
+  )
 }
 function inscription(f) {
-  lettering(f, 'THE.LIBRARY.OF.COLUMBIA.UNIVERSITY', 0, 20.36, 35.45, 0.55, 0.442, 0x40342c)
-  lettering(f, 'MDCCLIV', -11.86, 20.42, 35.45, 0.38, 0.31, dark)
-  lettering(f, 'MDCCCXCVII', 11.86, 20.42, 35.45, 0.38, 0.31, dark)
+  carved(f, 'THE.LIBRARY.OF.COLUMBIA.UNIVERSITY', 0, 20.36, 35.45, 14.98, 0.55, 0x40342c)
+  carved(f, 'MDCCLIV', -11.86, 20.42, 35.45, 2.14, 0.38, dark)
+  carved(f, 'MDCCCXCVII', 11.86, 20.42, 35.45, 2.76, 0.38, dark)
   const lines = [
     "KING'S COLLEGE FOUNDED IN THE PROVINCE OF NEW YORK",
     'BY ROYAL CHARTER IN THE REIGN OF GEORGE II',
@@ -348,7 +317,16 @@ function inscription(f) {
     'FOR THE ADVANCEMENT OF THE PUBLIC GOOD AND THE GLORY OF ALMIGHTY GOD',
   ]
   lines.forEach((line, i) =>
-    lettering(f, line, 0, 23.99 - i * 0.46, 35.15, i ? 0.31 : 0.37, i ? 0.245 : 0.318, 0xb3a390),
+    carved(
+      f,
+      line,
+      0,
+      23.99 - i * 0.46,
+      35.15,
+      [15.87, 10.27, 17.13, 22.52, 16.64][i],
+      i ? 0.31 : 0.37,
+      0xb3a390,
+    ),
   )
 }
 
@@ -547,7 +525,7 @@ function alma(f) {
   box(0, 3.74, 49.83, 54.07, 4.08, 4.73, warm)
   box(0, 3.13, 50.35, 53.44, 4.73, 5.42, cream)
   box(0, 2.6, 50.68, 53.12, 5.42, 6.32, stone)
-  lettering(f, 'ALMA MATER', 0, 5.73, 53.15, 0.17, 0.147, bronze)
+  carved(f, 'ALMA MATER', 0, 5.73, 53.15, 1.46, 0.17, bronze)
   box(0, 2.43, 50.8, 53, 6.32, 6.48, patina)
   box(0, 1.58, 51.14, 52.54, 6.48, 6.66, bronze)
   box(0, 1.53, 51.2, 51.49, 6.66, 8.35, patina)

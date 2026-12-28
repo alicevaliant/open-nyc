@@ -1,25 +1,7 @@
 import { TILE } from './geo.js'
 import { Batch } from './tiles.js'
 import { cosmos } from './cosmos.js'
-
-const lamps = {
-  H: [17, 17, 17, 31, 17, 17, 17],
-  O: [14, 17, 17, 17, 17, 17, 14],
-  N: [17, 25, 25, 21, 19, 19, 17],
-  D: [30, 17, 17, 17, 17, 17, 30],
-  E: [31, 16, 16, 30, 16, 16, 31],
-  R: [30, 17, 17, 30, 20, 18, 17],
-  I: [31, 4, 4, 4, 4, 4, 31],
-  L: [16, 16, 16, 16, 16, 16, 31],
-  B: [30, 17, 17, 30, 17, 17, 30],
-  A: [14, 17, 17, 31, 17, 17, 17],
-  P: [30, 17, 17, 30, 16, 16, 16],
-  S: [15, 16, 16, 14, 1, 1, 30],
-  T: [31, 4, 4, 4, 4, 4, 4],
-  C: [14, 17, 16, 16, 16, 17, 14],
-  U: [17, 17, 17, 17, 17, 17, 14],
-  J: [7, 2, 2, 2, 2, 18, 12],
-}
+import { lettering } from './lettering.js'
 
 const ink = 0x121117,
   metal = 0x292a30,
@@ -51,6 +33,7 @@ export function wonderville() {
       ),
     )
   }
+  const draw = { face: (points, tint, kind) => face(points, tint, 1, kind) }
   // x is the center, y the bottom and d the front. Flat paint needs only one quad.
   function panel(x, y, d, w, h, color, depth = 0, kind = 0) {
     const a = x - w / 2,
@@ -122,24 +105,7 @@ export function wonderville() {
       )
   }
   function label(text, x, y, d, pitch, color, kind = 0) {
-    const start = x - (3 * text.length - 1) * pitch
-    for (let i = 0; i < text.length; i++) {
-      lamps[text[i]].forEach((mask, row) => {
-        for (let col = 0; col < 5; col++) {
-          if (!(mask & (16 >> col))) continue
-          panel(
-            start + (6 * i + col) * pitch,
-            y + (6 - row) * pitch,
-            d,
-            pitch * 0.94,
-            pitch * 0.94,
-            color,
-            pitch > 0.05 ? 0.07 : 0,
-            kind,
-          )
-        }
-      })
-    }
+    lettering(draw, text, x, y, d, text.length * 5.2 * pitch, 6.9 * pitch, color, 1.15, kind)
   }
 
   // BIN 3043688: ONE 23.4 m retail building, not a 23.4 m bar. The
@@ -209,39 +175,21 @@ export function wonderville() {
       kind,
     )
   }
-  const shapes = {
-    W: [[0, 0.85, 0.4, 0.85, 0.72, 0.14, 0.74, 1.84, 1.02, 1.12, 1.36, 1.12]],
-    O: [[0.2, 0, 0, 0.2, 0, 0.8, 0.2, 1, 0.8, 1, 1, 0.8, 1, 0.2, 0.8, 0, 0.2, 0]],
-    N: [[0, 0, 0, 1, 1, 0, 1, 1]],
-    D: [[0, 0, 0, 1, 0.65, 1, 1, 0.76, 1, 0.24, 0.65, 0, 0, 0]],
-    E: [
-      [1, 0, 0, 0, 0, 1, 1, 1],
-      [0, 0.51, 0.86, 0.51],
-    ],
-    R: [
-      [0, 0, 0, 1, 0.84, 1, 1, 0.88, 1, 0.61, 0.84, 0.5, 0, 0.5],
-      [0.5, 0.5, 1, 0],
-    ],
-    V: [[0, 1, 0, 0, 1, 1]],
-    I: [[0.36, 0, 0.36, 1]],
-    L: [[0, 1, 0, 0, 1, 0]],
+  // The initial doubles as the pulse trace running into the rule.
+  const pulse = [
+    [-1.52, 4.904],
+    [-1.44, 4.904],
+    [-1.376, 4.715],
+    [-1.372, 5.168],
+    [-1.316, 4.976],
+    [-1.248, 4.976],
+  ]
+  for (let i = 1; i < pulse.length; i++) {
+    const [x, y] = pulse[i - 1],
+      [u, v] = pulse[i]
+    stroke(mid + x, y, mid + u, v, 0.042, 0.175, cream, 0.25)
   }
-  let pen = mid - 1.52
-  for (const ch of 'WONDERVILLE') {
-    for (const path of shapes[ch])
-      for (let k = 2; k < path.length; k += 2)
-        stroke(
-          pen + path[k - 2] * 0.2,
-          4.677 + path[k - 1] * 0.267,
-          pen + path[k] * 0.2,
-          4.677 + path[k + 1] * 0.267,
-          0.042,
-          0.175,
-          cream,
-          0.25,
-        )
-    pen += ch === 'W' ? 0.34 : ch === 'I' ? 0.16 : 0.277
-  }
+  lettering(draw, 'ONDERVILLE', mid + 0.148, 4.677, 0.175, 2.636, 0.267, cream, 1.05, 0.25)
   stroke(mid - 1.32, 5.093, mid + 1.47, 5.093, 0.04, 0.175, cream, 0.25)
   // Painted bay, wired glass and video screens seen through it. A new
   // illustration in the two-tone space theme, not a scan of the artwork.

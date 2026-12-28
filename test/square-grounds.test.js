@@ -8,6 +8,7 @@ import { indexSurface } from '../src/surfaces.js'
 import { shellFor } from '../src/inventory.js'
 import { landing } from '../src/walk.js'
 import { walkSurface } from '../src/blocks.js'
+import { garibaldi } from '../src/garibaldi.js'
 import { washington } from '../src/washington.js'
 import { squareSeats } from '../src/square-seats.js'
 import { squareGrounds, fenceSurface, railings } from '../src/square-grounds.js'
@@ -27,10 +28,10 @@ test('ironwork stops a full stride, with three ways into the dog runs', () => {
   ])
     assert.equal(rail(x, z, -1), -1)
 })
-test('both tile halves own the Park House and all five walks land at the requested point', () => {
+test('both tile halves own the Park House and all seven walks land at the requested point', () => {
   const extras = [
     rail,
-    ...Object.entries({ washington, squareGrounds, squareSeats, dogRuns }).map(([k, build]) =>
+    ...Object.entries({ washington, garibaldi, squareGrounds, squareSeats, dogRuns }).map(([k, build]) =>
       walkSurface(k, build()),
     ),
   ]
@@ -54,8 +55,27 @@ test('both tile halves own the Park House and all five walks land at the request
     if (parkHouseContains(x, z)) h = -0.845
     return extras.reduce((h, f) => f(x, z, h), h)
   }
-  for (const id of ['park-house', 'picnic', 'chess', 'dog-run', 'small-dogs']) {
+  for (const id of ['park-house', 'picnic', 'chess', 'dog-run', 'small-dogs', 'holley', 'garibaldi']) {
     const p = places.find((p) => p.walk === id)
     assert.equal(landing([], p, ground)?.x, p.x, `${id}: ${ground(p.x, p.z)}`)
   }
+})
+
+test('the Holley and Garibaldi plazas have solid pedestals on photo-free paving', () => {
+  const plaza = squareGrounds()
+  const ground = indexSurface(plaza.position, plaza.index)
+  for (const [name, batch, x, z, top] of [
+    ['washington', washington(), 486.087, -1928.959, 3.81],
+    ['garibaldi', garibaldi(), 596.52, -1852.018, 6.3],
+  ]) {
+    const base = walkSurface(name, batch)
+    assert.ok(base(x, z, -0.88) > 0.4)
+    let peak = -1
+    for (let i = 0; i < batch.position.length; i += 3)
+      if (Math.hypot(batch.position[i] - x, batch.position[i + 2] - z) < 2)
+        peak = Math.max(peak, batch.position[i + 1])
+    assert.ok(Math.abs(peak + 0.845 - top) < 0.08, `${name}: ${peak}`)
+    assert.ok(Math.abs(ground(x, z, -2) + 0.88) < 0.001)
+  }
+  assert.equal(plaza.detail[2], -8)
 })

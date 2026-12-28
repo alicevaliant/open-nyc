@@ -100,6 +100,26 @@ export function lightField() {
         }
       }
     }
+    // Broad reflected colour from the Times Square LED walls. These pools
+    // sit on the pedestrian side, not at the centre of the buildings.
+    if (p.x > 1260 && p.x < 1860 && p.z > -5250 && p.z < -4510) {
+      pool(1482, -4726, 34, 126, 37, 60) // One Times Square
+      pool(1489, -4796, 31, 148, 33, 91)
+      pool(1514, -4792, 26, 102, 66, 142)
+      pool(1529, -4889, 32, 151, 92, 41)
+      pool(1544, -4927, 32, 158, 43, 115) // Marquis
+      pool(1574, -4926, 33, 94, 63, 147)
+      pool(1553, -4961, 31, 111, 75, 45)
+      pool(1586, -4978, 34, 75, 44, 152) // TSX
+      pool(1569, -5003, 29, 147, 57, 39)
+      pool(1596, -5025, 25, 195, 25, 44) // red steps
+      pool(1611, -5046, 27, 61, 133, 162)
+      pool(1614, -4998, 34, 150, 68, 82)
+    }
+    // Book carts under the two runs of red canvas at Broadway and E 12th.
+    pool(1089, -2156, 8, 159, 74, 39)
+    pool(1094, -2142, 8, 164, 67, 38)
+    pool(1104, -2136, 8, 154, 75, 45)
     // Marquee spill along the Apollo box office and the two diner windows.
     for (const [x, z] of [
       [4530, -10687],

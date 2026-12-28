@@ -157,7 +157,7 @@ export function little() {
     for (let i = 0; i < steps; i++) {
       const t = mix(start, end, i / steps),
         u = mix(start, end, (i + 1) / steps)
-      face([p(t, -4), p(u, -4), p(u, 4), p(t, 4)], i % 2 ? 0xd2c4b5 : 0xd7c9b9, 1, -2)
+      face([p(t, -4), p(u, -4), p(u, 4), p(t, 4)], i % 2 ? 0xd2c4b5 : 0xd7c9b9, 1, -10)
       face(
         [p(t - 0.04, -4), p(t - 0.04, 4), p(t + 0.04, 4), p(t + 0.04, -4)].map((q) => lift(q, 0.01)),
         0x978b7a,
@@ -188,7 +188,7 @@ export function little() {
     [12.2, -76.8, deck],
     [12.2, -68.8, deck],
   ]
-  face(corner, 0xd2c4b5, 1, -2)
+  face(corner, 0xd2c4b5, 1, -10)
   for (let i = 0; i < 2; i++) {
     const a = corner[i],
       b = corner[i + 1]
@@ -220,7 +220,7 @@ export function little() {
         const d = mix(-0.48, len + 0.48, j / n)
         const row = [-w / 2, 0, w / 2].map((k) => at(x + dx * d - dz * k, z + dz * d + dx * k, h))
         if (prev)
-          for (let a = 0; a < 2; a++) face([prev[a], prev[a + 1], row[a + 1], row[a]], paving, 1, -2)
+          for (let a = 0; a < 2; a++) face([prev[a], prev[a + 1], row[a + 1], row[a]], paving, 1, -10)
         prev = row
       }
     }
@@ -295,7 +295,7 @@ export function little() {
     -25 + 15 * r * Math.sin(i * 15 * rad),
     4.86,
   ]
-  for (let i = 0; i < 24; i++) face([circle(i, 0), circle(i, 1), circle(i + 1, 1)], 0xd59a73, 1, -2)
+  for (let i = 0; i < 24; i++) face([circle(i, 0), circle(i, 1), circle(i + 1, 1)], 0xd59a73, 1, -10)
   for (const [x, z] of [
     [25, -42],
     [35.8, -36.8],

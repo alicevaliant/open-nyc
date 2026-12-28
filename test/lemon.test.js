@@ -11,7 +11,8 @@ test('Mr. Lemon packs the complete corner into a bounded mesh', () => {
   assert.ok(detail.every(Number.isFinite))
   assert.equal(index.length % 3, 0)
   assert.ok(index.every((i) => 3 * i < position.length))
-  assert.ok(index.length / 3 <= 5100)
+  // Includes the curved sign and price lettering.
+  assert.ok(index.length / 3 <= 5350)
 })
 
 test('The market turns onto Himrod without closing the sidewalk or the double doors', () => {

@@ -1,4 +1,5 @@
 import { Batch } from './tiles.js'
+import { lettering } from './lettering.js'
 
 const ink = 0x12151e,
   enamel = 0x262932,
@@ -9,31 +10,6 @@ const ink = 0x12151e,
   cherry = 0xf1303b,
   lit = 9,
   door = -0.46
-
-// Narrow channel capitals. Each pair is a bend in a run of tubing, in eighths of cap height.
-const type = {
-  A: '00284860 1252',
-  B: '00085867655404 5463615000',
-  C: '681807011060',
-  D: '00084867614000',
-  E: '68080060 0454',
-  G: '67581807011050616434',
-  I: '3830',
-  L: '080060',
-  N: '00086068',
-  O: '105061675818070110',
-  P: '00085867655404',
-  R: '00085867655404 3460',
-  S: '681807051452615000',
-  T: '0868 3830',
-  U: '080110506168',
-  V: '083068',
-  W: '0810345068',
-  Y: '083468 3430',
-  2: '0718586765010060',
-  1: '173830 1050',
-  0: '105061675818070110',
-}
 
 // The fitted 7.5 m bay on feature 33403970 (859,459 → 887,416). Viewed from Thompson,
 // local coordinates measure right, up from the sidewalk and out towards the curb.
@@ -105,26 +81,18 @@ function elevation(batch) {
     )
   }
   function word(text, x, y, d, width, height, weight, color, kind = 0) {
-    const space = (c) => (c === ' ' ? 5 : c === 'I' ? 4.5 : 10)
-    const pitch = width / [...text].reduce((sum, c) => sum + space(c), 0)
-    let left = x - width / 2
-    for (const c of text) {
-      const start = left + (space(c) / 2 - 3) * pitch
-      if (c !== ' ')
-        for (const line of type[c].split(' '))
-          for (let i = 2; i < line.length; i += 2)
-            stroke(
-              start + line[i - 2] * pitch,
-              y + (line[i - 1] * height) / 8,
-              start + line[i] * pitch,
-              y + (line[i + 1] * height) / 8,
-              d,
-              weight,
-              color,
-              kind,
-            )
-      left += space(c) * pitch
-    }
+    lettering(
+      { face: (points, color, kind) => face(points, color, 1, kind) },
+      text,
+      x,
+      y,
+      d,
+      width,
+      height,
+      color,
+      weight,
+      kind,
+    )
   }
   function disc(x, y, d, r, color, n = 16, kind = 0) {
     const edge = (i) =>
@@ -154,13 +122,13 @@ function fascia({ panel, word, disc }) {
   panel(0, 2.98, 0.4, 7.46, 0.045, enamel, 0.1)
   panel(0, 3.71, 0.406, 7.48, 0.07, enamel, 0.44)
   panel(0, 3.776, 0.425, 7.5, 0.026, steel, 0.45)
-  word('NEW   USED', -2.866, 2.72, 0.36, 1.356, 0.16, 0.032, ivory)
-  word('VINYL   CDS', 2.107, 2.72, 0.36, 1.808, 0.16, 0.032, ivory)
+  word('NEW   USED', -2.866, 2.72, 0.36, 1.356, 0.16, 1.25, ivory)
+  word('VINYL   CDS', 2.107, 2.72, 0.36, 1.808, 0.16, 1.25, ivory)
   for (const x of [-2.946, 2.253]) disc(x, 2.8, 0.36, 0.037, ivory, 8)
   // Deep burgundy shadows, red enamel caps, bright cores.
-  word('GENERATION RECORDS', 0, 3.12, 0.34, 7.2, 0.43, 0.105, 0x731c31)
-  word('GENERATION RECORDS', 0, 3.155, 0.374, 7.2, 0.43, 0.09, cherry, lit)
-  word('GENERATION RECORDS', 0, 3.155, 0.385, 7.2, 0.43, 0.033, 0xff8c62, lit)
+  word('GENERATION RECORDS', 0, 3.12, 0.34, 7.2, 0.43, 1.4, 0x731c31)
+  word('GENERATION RECORDS', 0, 3.155, 0.374, 7.2, 0.43, 1.05, cherry, lit)
+  word('GENERATION RECORDS', 0, 3.155, 0.385, 7.2, 0.43, 0.65, 0xff8c62, lit)
 }
 
 // The September 2022 photo in blocks/100537-thompson-street.json shows a rounded red
@@ -208,7 +176,7 @@ function canopy({ panel, face, word, disc }) {
       disc(door + side * (0.38 + i * 0.11), 2.245, 1.598, 0.018, 0xffdf9b, 8, lit)
   }
   panel(door, 2.15, 1.6, 1.56, 0.017, ivory)
-  word('210', door, 2.235, 1.603, 0.57, 0.19, 0.039, ivory, lit)
+  word('210', door, 2.235, 1.603, 0.57, 0.19, 1.25, ivory, lit)
 }
 
 const paper = [0xf6d59c, 0x80bcc4, 0xf25848, 0xada4cb, 0xedb32e, 0xb9c794]
@@ -315,11 +283,11 @@ function display(g, a, b, n) {
         )
     }
     panel(x, 1.949, 0.19, 0.78, 0.254, ink)
-    word('OPEN', x, 1.996, 0.203, 0.721, 0.164, 0.027, 0xff5249, lit)
+    word('OPEN', x, 1.996, 0.203, 0.721, 0.164, 1.15, 0xff5249, lit)
   } else {
     for (const s of [-1, 1]) panel(x + s * 0.713, 2.244, 0.15, 0.012, 0.312, ink)
     panel(x, 1.881, 0.18, 1.726, 0.397, ink, 0.041)
-    word('WE BUY LPS', x, 2.005, 0.191, 1.543, 0.157, 0.031, 0xffc763, lit)
+    word('WE BUY LPS', x, 2.005, 0.191, 1.543, 0.157, 1.3, 0xffc763, lit)
     for (const y of [1.916, 2.228]) panel(x, y, 0.193, 1.607, 0.012, cherry, 0, lit)
   }
   for (const s of [-1, 1]) panel(x + s * (w / 2 - 0.026), 0.398, 0.278, 0.052, 2.202, enamel, 0.18)

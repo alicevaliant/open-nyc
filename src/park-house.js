@@ -1,3 +1,4 @@
+import { lettering } from './lettering.js'
 import { Batch } from './tiles.js'
 import { rad } from './geo.js'
 
@@ -135,27 +136,22 @@ export function parkHouse() {
     if (door) box(u + 0.95, u + 1.05, 2.09, 2.25, 0, 2.82, black)
   }
   // Vertical brass lettering on the mullions, read from the park side.
-  const letters = {
-    W: [17, 17, 21, 21, 10],
-    O: [14, 17, 17, 17, 14],
-    M: [17, 27, 21, 17, 17],
-    E: [31, 16, 30, 16, 31],
-    N: [17, 25, 21, 19, 17],
-  }
   for (const [u, label] of [
     [10, 'WOMEN'],
     [15, 'MEN'],
   ]) {
     box(u - 0.11, u + 0.11, 2, 2.18, 0.99, 2.35, black)
+    // Looking into the building, right is decreasing u.
+    function face(points, color) {
+      m.quad(
+        ...points.map(([a, h, d]) => {
+          const [x, z] = plan(u - a, d)
+          return m.vertex(x, h + grade, z, color, 1)
+        }),
+      )
+    }
     for (let i = 0; i < label.length; i++) {
-      letters[label[i]].forEach((row, j) => {
-        const h = 2.13 - 0.16 * i - 0.021 * j
-        for (let k = 0; k < 5; k++) {
-          if (!(row & (1 << k))) continue
-          const a = u + 0.022 * (k - 2.5)
-          panel(plan(a, 1.99), plan(a + 0.022, 1.99), h, h + 0.021, 0xf8d58f)
-        }
-      })
+      lettering({ face }, label[i], 0, 2.046 - 0.16 * i, 1.99, 0.13, 0.109, 0xf8d58f, 1, 0)
     }
   }
   for (const end of [0, 28]) {

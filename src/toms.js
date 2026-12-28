@@ -1,5 +1,6 @@
 import { TILE } from './geo.js'
 import { Batch } from './tiles.js'
+import { lettering } from './lettering.js'
 
 // Ground-floor overlay only. The shell remains feature 36229520 in 14/4825/6154.
 // Stand at (3069,2064) and follow each wall left to right from the street.
@@ -123,101 +124,32 @@ function fascia(m, avenue, street) {
   sign(street, 'RESTAURANT', 0, right)
 }
 
-// Bent tube centerlines on a 6 by 10 grid. Each stroke gets its own
-// channel, a broad coral band and a narrower hot core.
-const tubes = {
-  A: [
-    [0, 0, 0, 9, 1, 10, 5, 10, 6, 9, 6, 0],
-    [0, 4, 6, 4],
-  ],
-  E: [
-    [6, 10, 0, 10, 0, 0, 6, 0],
-    [0, 5, 5, 5],
-  ],
-  M: [
-    [0, 0, 0, 10],
-    [0, 9.5, 3, 4, 6, 9.5],
-    [6, 10, 6, 0],
-  ],
-  N: [
-    [0, 0, 0, 10],
-    [0, 9.5, 6, 0.5],
-    [6, 0, 6, 10],
-  ],
-  O: [[3, 0, 1, 0, 0, 1, 0, 9, 1, 10, 5, 10, 6, 9, 6, 1, 5, 0, 3, 0]],
-  R: [
-    [0, 0, 0, 10, 5, 10, 6, 9, 6, 6, 5, 5, 2, 5],
-    [2.1, 5, 0, 5],
-    [3, 5, 6, 0],
-  ],
-  S: [[6, 10, 1, 10, 0, 9, 0, 6, 1, 5, 5, 5, 6, 4, 6, 1, 5, 0, 0, 0]],
-  T: [
-    [0, 10, 6, 10],
-    [3, 10, 3, 0],
-  ],
-  U: [[0, 10, 0, 1, 1, 0, 5, 0, 6, 1, 6, 10]],
-  "'": [[0, 8, 1, 10]],
-  2: [[0, 9, 1, 10, 5, 10, 6, 9, 6, 7, 0, 1, 0, 0, 6, 0]],
-  8: [
-    [3, 0, 1, 0, 0, 1, 0, 9, 1, 10, 5, 10, 6, 9, 6, 1, 5, 0, 3, 0],
-    [0, 5, 6, 5],
-  ],
-}
-
-function channel(face, path, closed) {
-  // Miter successive strokes so neither the metal nor the light breaks at a bend.
-  const normals = path.slice(1).map(([u, v], i) => {
-    const dx = u - path[i][0],
-      dy = v - path[i][1],
-      r = Math.hypot(dx, dy)
-    return [-dy / r, dx / r]
-  })
-  const joins = path.map((_, i) => {
-    const [a, b] = normals[Math.max(i - 1, 0)],
-      [c, d] = normals[Math.min(i, normals.length - 1)]
-    const f = 1 / (1 + a * c + b * d)
-    return [(a + c) * f, (b + d) * f]
-  })
-  return function stroke(width, depth, color, kind, back) {
-    const edge = (i, side, d = depth) => [
-      path[i][0] + side * joins[i][0] * width,
-      path[i][1] + side * joins[i][1] * width,
-      d,
-    ]
-    for (let i = 1; i < path.length; i++) {
-      face([edge(i - 1, -1), edge(i, -1), edge(i, 1), edge(i - 1, 1)], color, 1, kind)
-      if (!back) continue
-      for (const s of [-1, 1])
-        face([edge(i - 1, s), edge(i, s), edge(i, s, back), edge(i - 1, s, back)], color, 0.7)
-    }
-    if (back && !closed)
-      for (const i of [0, path.length - 1])
-        face([edge(i, -1), edge(i, 1), edge(i, 1, back), edge(i, -1, back)], color, 0.83)
-  }
-}
-
+// Channel neon signs over the awning. Stack the dark return, coral tube and hot core.
 function sign({ face }, text, start, end, number = false) {
-  const advance = (ch) => (ch === "'" ? 4 : ch === ' ' ? 5 : 9.5)
-  const pitch = (end - start) / [...text].reduce((n, ch) => n + advance(ch), 0)
-  const unit = number ? 0.009 : 0.05
-  let x = start + 1.75 * pitch
-  for (const ch of text) {
-    const strokes = tubes[ch === '0' ? 'O' : ch] || []
-    strokes.forEach((line, k) => {
-      const path = []
-      for (let i = 0; i < line.length; i += 2)
-        path.push([x + pitch * line[i], (number ? 2.56 : 3.37) + unit * line[i + 1]])
-      const stroke = channel(face, path, ch === 'O')
-      if (number) stroke(0.006, 0.122, ivory, 0)
-      else {
-        const d = 0.476 + k * 0.006
-        stroke(0.062, d, 0xb33d54, 0, 0.425)
-        stroke(0.049, d + 0.014, 0xff6760, glow, d)
-        stroke(0.019, d + 0.028, 0xffdcc0, glow, d + 0.014)
-      }
-    })
-    x += pitch * advance(ch)
+  const draw = { face: (points, color, kind) => face(points, color, 1, kind) }
+  if (number) {
+    lettering(draw, text, (start + end) / 2, 2.57, 0.122, Math.abs(end - start), 0.09, ivory, 1.25, 0)
+    return
   }
+  const x = (start + end) / 2,
+    width = Math.abs(end - start) - 0.55
+  // Return the enamel to the blue backboard; the long edges follow both
+  // sides of a stroke, including the inner and outer rims of curved letters.
+  function enamel(points, color) {
+    face(points, color)
+    const back = ([x, y]) => [x, y, 0.425]
+    for (const [i, j] of [
+      [0, 1],
+      [2, 3],
+    ]) {
+      const a = points[i],
+        b = points[j]
+      face([a, b, back(b), back(a)], color, 0.72)
+    }
+  }
+  lettering({ face: enamel }, text, x, 3.32, 0.478, width, 0.58, 0xb33d54, 1.32, 0)
+  lettering(draw, text, x, 3.32, 0.49, width, 0.58, 0xff6760, 1, glow)
+  lettering(draw, text, x, 3.32, 0.502, width, 0.58, 0xffdcc0, 0.62, glow)
 }
 
 // Modular enamel piers, with a recessed seam at the level of the booth backs.

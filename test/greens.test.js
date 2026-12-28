@@ -59,13 +59,13 @@ test('dense wood has a deterministic, tile-owned, bounded sample across both end
   assert.ok(Math.min(...zs) < TILE / 10 && Math.max(...zs) > TILE * 0.9)
 })
 
-test('Battery lawns and paths use park material and only the main batch carries crowns', () => {
+test('Battery lawns and paths use distinct materials and only the main batch carries crowns', () => {
   const [main, near, mid] = local(4823, 6160)
   assert.ok(main.crowns instanceof Float32Array)
   assert.equal(near.crowns, undefined)
   assert.equal(mid.crowns, undefined)
   assert.ok(main.detail.some((v, i) => i % 3 === 2 && v === 8))
-  assert.ok(near.detail.some((v, i) => i % 3 === 2 && v === 8))
+  assert.ok(near.detail.some((v, i) => i % 3 === 2 && v === -8))
   assert.ok(mid.detail.some((v, i) => i % 3 === 2 && v === 4))
   const { x, z } = project(-74.0169, 40.703)
   const c = main.crowns
@@ -77,4 +77,19 @@ test('Central Park keeps its survey canopy, with estimated crowns only outside',
   const [{ crowns }] = local(4825, 6156)
   assert.ok(crowns.length > 0)
   for (let i = 0; i < crowns.length; i += 4) assert.equal(parkIndex(crowns[i], crowns[i + 2]), -1)
+})
+
+test('park tiles separate sealed walks, earth and paved plazas from the lawn/photo shader', () => {
+  const kinds = new Set()
+  for (const y of [6155, 6156, 6158]) {
+    const [, near] = local(4825, y)
+    for (let i = 2; i < near.detail.length; i += 3) {
+      const k = near.detail[i]
+      if (k <= -8) {
+        kinds.add(k)
+        assert.equal(near.detail[i - 1], 1)
+      }
+    }
+  }
+  assert.deepEqual(kinds, new Set([-8, -9, -10]))
 })

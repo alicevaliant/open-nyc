@@ -307,16 +307,16 @@ test('quick picks, avenue aliases and the storefront resolve without geocoding',
 })
 
 test('a hand-built storefront replaces its old search row, but not a branch on another street', (t) => {
-  const name = "Mamoun's Falafel"
+  const name = 'Generation Records'
   const s = widget(t, false, [
-    { name, street: 'MacDougal Street', hash: '#walk=shop:295.47,-1811.18,2.1588' },
+    { name, street: 'Thompson Street', hash: '#walk=shop:398.98,-1661.75,-0.9936' },
     { name, street: 'Saint Marks Place', hash: '#walk=shop:1301.17,-1654.48,0.4636' },
   ])
   s.type(name)
   assert.deepEqual(s.titles(), [name, name])
   s.input.key('Enter')
   const first = s.active()
-  assert.equal(first.children[1].textContent, 'Walk · MacDougal Street')
+  assert.equal(first.children[1].textContent, 'Walk · Thompson Street')
   assert.equal(first.nextElementSibling.children[1].textContent, 'Walk · Saint Marks Place')
   first.onclick()
   assert.deepEqual(s.visits, [name])
@@ -325,14 +325,36 @@ test('a hand-built storefront replaces its old search row, but not a branch on a
 test('unlisted street bookmarks are absent from markers, quick picks, shops and local suggestions', async (t) => {
   const { places, unlisted, featured } = await import('../src/geo.js')
   const { storefronts } = await import('../src/storefronts.js')
-  const s = widget(t, true, [
+  const s = widget(t, false, [
+    { name: 'Caffe Reggio', street: 'MacDougal Street', hash: '#walk=shop:301.67,-1820.48,2.1588' },
     { name: 'Kings Kolache', street: 'Starr Street', hash: '#walk=shop:7063.94,643.76,2.2296' },
   ])
-  for (const walk of ['kolache', 'wonderville']) {
+  assert.deepEqual(storefronts.map((s) => s.stop.walk).sort(), ['generation', 'strand'])
+  for (const walk of [
+    'kolache',
+    'wonderville',
+    'mamouns',
+    'bens',
+    'reggio',
+    'circo',
+    'lemon',
+    'nonna',
+    'valentino',
+    'toms',
+  ]) {
     const link = unlisted.find((p) => p.walk === walk)
     assert.ok(link.streetView)
     assert.ok(![...places, ...featured, ...storefronts.map((s) => s.stop)].some((p) => p.walk === walk))
     s.type(link.name.split(' · ')[0])
     assert.deepEqual(s.titles(), [])
+  }
+})
+
+test('Broadway bookstore aliases and its landmark open the same local walk', (t) => {
+  const s = widget(t, true)
+  for (const q of ['The Strand', 'Strand Bookstore', '828 Broadway']) {
+    s.type(q)
+    s.input.key('Enter')
+    assert.equal(s.visits.at(-1), 'Strand Book Store')
   }
 })

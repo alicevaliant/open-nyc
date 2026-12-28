@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
+import { LinearFilter, LinearMipmapLinearFilter } from 'three'
 import { readPark } from '../src/relief.js'
 import { trailTexture } from '../src/park-finish.js'
 
@@ -9,6 +10,9 @@ const load = (name) => gunzipSync(readFileSync(new URL(`../public/${name}.gz`, i
 test('fine trail mask follows mapped paths and stays off the lake', () => {
   const { surface, width, length } = readPark(load('central-park'))
   const map = trailTexture(load('park-trails'), 4096)
+  assert.ok(map.generateMipmaps)
+  assert.equal(map.minFilter, LinearMipmapLinearFilter)
+  assert.equal(map.magFilter, LinearFilter)
   const { height, data } = map.image
   assert.equal(map.image.width, width)
   let paths = 0,

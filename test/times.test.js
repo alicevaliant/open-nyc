@@ -6,6 +6,9 @@ import { walkSurface } from '../src/blocks.js'
 import { indexSurface } from '../src/surfaces.js'
 import { TILE } from '../src/geo.js'
 import { buildLayers, decode, features } from '../src/tiles.js'
+import { plaza } from '../src/times-plaza.js'
+import { campaign } from '../src/times-art.js'
+import { lettering } from '../src/lettering.js'
 import { times } from '../src/times.js'
 import { stride } from '../src/walk.js'
 
@@ -22,11 +25,20 @@ test('Times Square fits one finite opaque batch with luminous artwork', () => {
   assert.equal(position.length, tint.length)
   assert.equal(position.length, detail.length)
   assert.ok(position.every(Number.isFinite))
-  assert.ok(detail.every((v, i) => Number.isFinite(v) && (i % 3 !== 2 || v === 0 || v === 9)))
+  assert.ok(
+    detail.every(
+      (v, i) => Number.isFinite(v) && (i % 3 !== 2 || v === 0 || v === 9 || v === 9.25 || v === 9.375),
+    ),
+  )
   for (let i = 0; i < position.length; i += 3) {
     if (position[i + 1] < 5.55) {
-      assert.ok(position[i] > 1574 && position[i] < 1615)
-      assert.ok(position[i + 2] > -5050 && position[i + 2] < -4980)
+      const x = position[i],
+        z = position[i + 2]
+      const duffy = x > 1574 && x < 1615 && z > -5050 && z < -4980
+      const westSeat = x > 1541 && x < 1546 && z > -4936 && z < -4924
+      const eastSeat = x > 1561 && x < 1568 && z > -4953 && z < -4943
+      const ticker = x > 1536 && x < 1549 && z > -4963 && z < -4940
+      assert.ok(ticker || duffy || ((westSeat || eastSeat) && position[i + 1] < 0))
     }
   }
 })
@@ -99,4 +111,97 @@ test('Only the ticket booth ring is omitted; both lanes climb 27 risers to the b
     assert.equal(steps, 27)
     assert.ok(Math.abs(p.y - start - 4.9) < 0.01)
   }
+})
+
+test('Long Broadway seats stay on the flanks; both walk approaches are clear', () => {
+  const surface = walkSurface('times', batch)
+  for (const [x, z] of [
+    [3410.5, 1395],
+    [3457, 1355.5],
+  ]) {
+    const h = surface(x * unit, (z - 12288) * unit, -1.05)
+    assert.ok(h > -0.15 && h < -0.13)
+  }
+  for (let i = 0; i < 45; i++) {
+    const yaw = (22 * Math.PI) / 180
+    assert.equal(surface(1546 + i * Math.sin(yaw), -4919 - i * Math.cos(yaw), -1.05), -1.05)
+  }
+  for (const [x, z, angle, grade] of [
+    [1559, -4955, 25, -1.05],
+    [1587, -4994, 21, -0.672],
+  ]) {
+    const yaw = (angle * Math.PI) / 180
+    for (let t = 0; t < 12; t += 0.25)
+      assert.ok(Math.abs(surface(x + t * Math.sin(yaw), z - t * Math.cos(yaw), -1.05) - grade) < 0.01)
+  }
+  for (const [x, z] of [
+    [1587, -5005],
+    [1591, -5004],
+  ]) {
+    assert.ok(Math.abs(surface(x, z, -1.05) + 0.672) < 0.01)
+  }
+})
+
+test('The outdoor stage wraps 47th and the lit mast rises above the ball', () => {
+  function luminous(x, z, y, r) {
+    for (let i = 0; i < position.length; i += 3) {
+      if (detail[i + 2] !== 9) continue
+      if (
+        Math.hypot(position[i] - x * unit, position[i + 2] - (z - 12288) * unit, position[i + 1] - y) < r
+      )
+        return true
+    }
+    return false
+  }
+  for (const [x, z] of [
+    [3652, 1208],
+    [3609, 1185],
+    [3579, 1245],
+  ]) {
+    assert.ok(luminous(x, z, 6.3, 0.12))
+    assert.ok(luminous(x, z, 34.14, 0.12))
+  }
+  assert.ok(luminous(3230, 1912, 153.6, 0.2))
+})
+
+test('Artwork stays in its bezel even on translated screens', () => {
+  for (const [title, w, h] of [
+    ['RAIL', 32.3, 13],
+    ['VEIL', 17.7, 21.55],
+    ['FIZZ', 17.62, 22.2],
+  ]) {
+    let vertices = 0
+    function face(points) {
+      assert.ok(points.length === 3 || points.length === 4)
+      vertices += points.length
+      for (const [x, y, d] of points)
+        assert.ok(x >= 3 && x <= 3 + w && y >= 19 && y <= 19 + h && d > 0.77 && d < 1.2, title)
+    }
+    function panel(x, y, d, width, height) {
+      face([
+        [x - width / 2, y, d],
+        [x + width / 2, y, d],
+        [x + width / 2, y + height, d],
+      ])
+    }
+    campaign({ face, panel }, 3 + w / 2, 19, w, h, title, lettering)
+    assert.ok(vertices > 0 && vertices < 1500)
+  }
+})
+
+test('plaza furniture has no stretched faces across the apron or suspended rails', () => {
+  let panels = 0
+  plaza(
+    {
+      face(points) {
+        panels++
+        for (const [x, y, z] of points) {
+          assert.ok(Math.abs(x) < 6.4 && y < 4 && z >= -57 && z < 1.65)
+          for (const [u, , v] of points) assert.ok(Math.hypot(x - u, z - v) < 3)
+        }
+      },
+    },
+    -0.672,
+  )
+  assert.ok(panels > 500)
 })

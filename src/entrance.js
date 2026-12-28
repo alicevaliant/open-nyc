@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { lettering } from './lettering.js'
 import { Batch } from './tiles.js'
 
 // Local meters: centered at sidewalk grade (y=0), with the stair mouth at +Z.
@@ -10,14 +11,6 @@ const rail = 0x3d7256
 const trim = 0x548264
 const stone = 0x777970
 const sides = [-1, 1]
-const lettering = [
-  ['.###.', '#...#', '#....', '.###.', '....#', '#...#', '.###.', '.....'],
-  ['.....', '.....', '#...#', '#...#', '#...#', '#..##', '.##.#', '.....'],
-  ['#....', '#....', '#.##.', '##..#', '#...#', '##..#', '#.##.', '.....'],
-  ['.....', '.....', '#...#', '#...#', '#.#.#', '#.#.#', '.#.#.', '.....'],
-  ['.....', '.....', '.###.', '....#', '.####', '#...#', '.####', '.....'],
-  ['.....', '.....', '#...#', '#...#', '#...#', '.####', '....#', '.###.'],
-]
 
 export function entrance() {
   const m = new Batch()
@@ -202,29 +195,41 @@ export function entrance() {
   box(-post, post, 2.018, 2.322, front - 0.038, front + 0.038, 0x111719)
   for (const side of sides) {
     const z = front + side * 0.0395
-    const unit = 0.027
-    for (const [i, glyph] of lettering.entries()) {
-      const x = (6 * i - 17.5) * unit
-      const rows = glyph.map((row) => [...row.matchAll(/#+/g)])
-      for (const [j, row] of rows.entries()) {
-        for (const run of row) {
-          const match = (p) => p.index === run.index && p[0] === run[0]
-          if (rows[j - 1]?.some(match)) continue
-          let n = j + 1
-          while (rows[n]?.some(match)) n++
-          face(
-            x + run.index * unit,
-            x + (run.index + run[0].length) * unit,
-            2.255 - (n - 1) * unit,
-            2.255 - (j - 1) * unit,
-            z,
-            0xf6f4df,
-            1.05,
-            side,
-          )
-        }
-      }
+    const white = 0xf6f4df
+    const sign = {
+      face(points) {
+        panel(
+          points.map(([x, y, d]) => [side * x, y, d]),
+          white,
+          1.05,
+        )
+      },
     }
+    // The Subway legend is mixed case. Set the small bowls at x-height
+    // and add the uprights and descender in the same enamel plane.
+    const set = (letter, x, w, h = 0.148, y = 2.086) =>
+      lettering(sign, letter, x, y, z, w, h, white, 1.1, 0)
+    const stem = (x, y, h) => face(x, x + 0.031, y, y + h, z, white, 1.05, side)
+    set('S', -0.424, 0.154, 0.203)
+    set('U', -0.268, 0.136)
+    stem(-0.231, 2.086, 0.085)
+    set('O', -0.101, 0.149)
+    stem(-0.179, 2.086, 0.203)
+    set('W', 0.091, 0.203)
+    set('O', 0.284, 0.146)
+    stem(0.328, 2.086, 0.148)
+    sign.face([
+      [0.372, 2.234, z],
+      [0.408, 2.234, z],
+      [0.471, 2.093, z],
+      [0.437, 2.093, z],
+    ])
+    sign.face([
+      [0.42, 2.034, z],
+      [0.455, 2.034, z],
+      [0.529, 2.234, z],
+      [0.494, 2.234, z],
+    ])
   }
 
   const { position, detail, tint, index } = m.pack()

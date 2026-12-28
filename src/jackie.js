@@ -521,9 +521,9 @@ export function jackie() {
     tree(u, v, y + 0.15, i)
   }
   function promenade() {
-    box(-19, 29, -140, -76, -1.7, dance, paving, -0.75)
-    box(-19, 26.12, -152, -140, -1.7, dance, paving, -0.75)
-    box(-19, 29, -231, -152, -1.7, dance, paving, -0.75)
+    box(-19, 29, -140, -76, -1.7, dance, paving, -10)
+    box(-19, 26.12, -152, -140, -1.7, dance, paving, -10)
+    box(-19, 29, -231, -152, -1.7, dance, paving, -10)
     stairs(32, -152, -140, grade, dance, 14)
     for (const v of [-152, -140]) {
       box(25.6, 32.14, v - 0.36, v + 0.36, grade, dance + 0.2, brick)
@@ -580,7 +580,7 @@ export function jackie() {
         [b, -231, y],
         u === 10 ? 0x93ad62 : paving,
         1,
-        -0.75,
+        u === 10 ? -0.75 : -10,
       )
       if (u !== 10) quad(edge(-231, y), edge(-304, grade), edge(-304, -1.81), edge(-231, -1.81), brick)
     }
@@ -589,7 +589,7 @@ export function jackie() {
   function slopes() {
     // Stair behind the dance floor and the high walk to 150th. A tapered
     // spur comes back to the (flat, in the base tile) Edgecombe pavement.
-    box(-18, -12.56, -231, -139, -1.76, 4.66, 0xcdb893, -0.75)
+    box(-18, -12.56, -231, -139, -1.76, 4.66, 0xcdb893, -10)
     rail(-12.79, -230, -152, 4.66)
     for (const v of [-217, -187, -157]) lamp(-17.4, v, 4.66)
     for (let i = 0; i < 31; i++)
@@ -677,11 +677,11 @@ export function jackie() {
   }
   function grounds() {
     box(-34.8, 36.8, -308, 83, -1.95, grade, 0x8aa957)
-    box(31.74, 36.8, -307, 83, -1.62, grade + 0.038, paving, -0.75)
-    flat(27.8, 34, -153, -139, grade + 0.056, paving, -0.75)
-    flat(12, 36, -308, -301, grade + 0.073, paving, -0.75)
-    flat(-34, 36, 53, 66, grade + 0.068, paving, -0.75)
-    flat(-7, 8.6, 45, 83, grade + 0.083, paving, -0.75)
+    box(31.74, 36.8, -307, 83, -1.62, grade + 0.038, paving, -10)
+    flat(27.8, 34, -153, -139, grade + 0.056, paving, -10)
+    flat(12, 36, -308, -301, grade + 0.073, paving, -10)
+    flat(-34, 36, 53, 66, grade + 0.068, paving, -10)
+    flat(-7, 8.6, 45, 83, grade + 0.083, paving, -10)
     for (const d of [-1, 1]) {
       const u = d * 17 + 2
       for (const v of [49, 71]) {

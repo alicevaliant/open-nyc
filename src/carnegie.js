@@ -1,5 +1,6 @@
 import { Batch } from './tiles.js'
 import { parkPoint } from './relief.js'
+import { lettering } from './lettering.js'
 
 // Cooper Hewitt. Wrap the 23 m shell in 14/4826/6155 (36231010), retaining
 // its picking and collision. Plan © OpenStreetMap contributors (ODbL).
@@ -43,7 +44,7 @@ function frame(batch, c, s, light) {
       kind,
     )
   }
-  function box(x, w, back, front, a, b, color, kind = 0) {
+  function box(x, w, back, front, a, b, color, kind = 0, topKind = kind) {
     const l = x - w / 2,
       r = x + w / 2
     const corners = (y) => [
@@ -55,7 +56,7 @@ function frame(batch, c, s, light) {
     const lo = corners(a),
       hi = corners(b)
     face(lo, color, 0.64, kind)
-    face(hi, color, 1.06, kind)
+    face(hi, color, 1.06, topKind)
     for (let i = 0; i < 4; i++) {
       const j = (i + 1) % 4
       face([lo[i], lo[j], hi[j], hi[i]], color, [0.87, light, 0.73, 0.76][i], kind)
@@ -344,7 +345,7 @@ function ivy({ face }) {
 function grounds(m) {
   const { box, face, turn } = m
   // Meet the cross-street path (v=2524.5) without leaving a ditch outside the gate.
-  box(1.95, 53.1, -16.7, 46.48, -1.4, 0, 0xd6cabb, -2)
+  box(1.95, 53.1, -16.7, 46.48, -1.4, 0, 0xd6cabb, 0, -10)
   // Stepped entrance at the west end of the south terrace.
   for (const [x, w] of [
     [-15.78, 2.42],
@@ -365,11 +366,11 @@ function grounds(m) {
     box(x, w + 0.12, 14.88, 15.47, 3.29, 3.43, cream)
   }
   // Central lawn and encircling pale walk. Taper beds at both ends.
-  function oval(x, d, w, h, y, color) {
+  function oval(x, d, w, h, y, color, kind = -1) {
     const p = (i) => [x + w * Math.cos((i * Math.PI) / 18), y, d + h * Math.sin((i * Math.PI) / 18)]
-    for (let i = 0; i < 36; i++) face([[x, y, d], p(i), p(i + 1)], color, 1, -1)
+    for (let i = 0; i < 36; i++) face([[x, y, d], p(i), p(i + 1)], color, 1, kind)
   }
-  oval(1.8, 30.98, 24.8, 13.55, 0.02, 0xf1dcca)
+  oval(1.8, 30.98, 24.8, 13.55, 0.02, 0xf1dcca, -9)
   oval(1.8, 30.98, 22.8, 11.59, 0.04, 0x8ead53)
   for (let i = 0; i < 42; i++) {
     const x = -21.62 + i * 1.15
@@ -483,53 +484,10 @@ function railing(m, d, positions, gap, shared = false) {
 
 function banner({ panel, face }, x, d) {
   // Condensed, stacked capitals on a pair of contrasting fence banners.
-  const glyphs = {
-    C: '36060030',
-    O: '0006363000',
-    P: '0006363303',
-    E: '36060030 0333',
-    R: '0006363303 1330',
-    H: '0006 0333 3036',
-    W: '06003036 1410',
-    I: '1610',
-    T: '0636 1610',
-  }
   panel(x, 3.44, d, 0.72, 2.65, 0xc63932)
-  for (const [word, y] of [
-    ['COOPER', 1.77],
-    ['HEWITT', 0.92],
-  ]) {
-    let left = x - 1.47
-    for (const ch of word) {
-      for (const path of glyphs[ch].split(' '))
-        for (let i = 2; i < path.length; i += 2) {
-          const a = left + Number(path[i - 2]) * 0.11,
-            b = y + Number(path[i - 1]) * 0.11
-          const u = left + Number(path[i]) * 0.11,
-            v = y + Number(path[i + 1]) * 0.11
-          if (a !== u && b !== v)
-            face(
-              [
-                [a - 0.051, b, d + 0.035],
-                [a + 0.051, b, d + 0.035],
-                [u + 0.051, v, d + 0.035],
-                [u - 0.051, v, d + 0.035],
-              ],
-              cream,
-            )
-          else
-            panel(
-              (a + u) / 2,
-              Math.abs(u - a) + 0.085,
-              d + 0.035,
-              Math.min(b, v) - 0.043,
-              Math.max(b, v) + 0.043,
-              cream,
-            )
-        }
-      left += 0.51
-    }
-  }
+  const draw = { face: (points, color, kind) => face(points, color, 1, kind) }
+  lettering(draw, 'COOPER', x, 1.77, d + 0.035, 2.9, 0.6, cream, 1, 0)
+  lettering(draw, 'HEWITT', x, 0.92, d + 0.035, 2.9, 0.6, cream, 1, 0)
 }
 
 export function carnegie() {

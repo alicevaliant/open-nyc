@@ -20,7 +20,6 @@ export default {
           neighborhoods: ['./src/boroughs.json'],
           centralPark: [
             './src/park-landmarks.js',
-            './src/park-finish.js',
             './src/park-edge.js',
             './src/belvedere.js',
             './src/bethesda.js',
@@ -57,7 +56,9 @@ export default {
             './src/morningside.js',
             './src/marcus.js',
           ],
-          grove: ['./src/plaza.json', './src/branches.js'],
+          // branches → crown → paint uses the trail shader. Keep it on this side
+          // of the garden model imports rather than creating a chunk cycle.
+          grove: ['./src/plaza.json', './src/branches.js', './src/park-finish.js'],
           streetscapes: [
             './src/amnh.js',
             './src/metsteps.js',
@@ -65,6 +66,8 @@ export default {
             './src/apollo.js',
             './src/starr.js',
             './src/kolache.js',
+            './src/strand.js',
+            './src/times.js',
             './src/reggio-front.js',
             './src/macdougal.js',
             './src/generation-front.js',

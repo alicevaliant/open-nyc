@@ -340,7 +340,15 @@ export function prospect() {
       const row = [-1, -0.92, 0.92, 1].map((k) => [x + (B - b) * f * k, z - (A - a) * f * k, y])
       if (prev)
         for (let j = 0; j < 3; j++) {
-          wall.quad(prev[j], prev[j + 1], row[j + 1], row[j], j === 1 ? 0xcab695 : base, 1, -1)
+          wall.quad(
+            prev[j],
+            prev[j + 1],
+            row[j + 1],
+            row[j],
+            j === 1 ? 0xcab695 : base,
+            1,
+            j === 1 ? -9 : -1,
+          )
         }
       for (const j of [0, 3])
         if (prev) {

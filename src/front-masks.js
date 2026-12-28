@@ -18,6 +18,9 @@ export function starrFront(x, z) {
 // Match midpoint, not lot: a shop and its neighbors can share a BIN.
 // Bridge tile seams with the same world-space center on either copy.
 const modeled = [
+  // 828 Broadway and East 12th Street
+  [1091.885, -2153.22],
+  [1111.347, -2134.437],
   // Knickerbocker, Hart, Himrod
   [6797.97, 1384.26],
   [6791.86, 1398.97],

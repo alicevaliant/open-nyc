@@ -101,7 +101,7 @@ export function armyp() {
   }
 
   // ---- Walkable ground: paved oval, grass ring, walkway, basin rim ----
-  oval(fu, fv, 31.5, 55.5, base, path, -2, 56)
+  oval(fu, fv, 31.5, 55.5, base, path, -10, 56)
   oval(fu, fv, 26, 50, base + 0.06, lawn, 8, 56)
   // Radial paving joints from the fountain across the plaza.
   for (let i = 0; i < 24; i++) {
@@ -120,7 +120,7 @@ export function armyp() {
         a[1] + tt * dz + k * dx,
         base + 0.03,
       ])
-      if (prev) face([...prev, q, p], pathLight, 1, -2)
+      if (prev) face([...prev, q, p], pathLight, 1, -10)
       prev = [p, q]
     }
   }
@@ -141,7 +141,7 @@ export function armyp() {
       for (let j = 0; j <= n; j++) {
         const t = mix(-0.35, l + 0.35, j / n)
         const [p, q] = [-3, 3].map((k) => [a + t * dx - k * dz, b + t * dz + k * dx, base + 0.02])
-        if (prev) face([...prev, q, p], pathLight, 1, -2)
+        if (prev) face([...prev, q, p], pathLight, 1, -10)
         prev = [p, q]
       }
     }
