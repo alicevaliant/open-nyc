@@ -25,8 +25,8 @@ export function landing(tiles, target, surface) {
     // Parked cars sometimes occupy the 5.6 m shop viewpoint. Try closer
     // points on the same sightline before falling back to a nearby corner.
     for (const step of shop ? [0, 1, 1.7, 2.3] : [0]) {
-      const x = target.x + step * Math.sin(yaw),
-        z = target.z - step * Math.cos(yaw),
+      const x = step ? target.x + step * Math.sin(yaw) : target.x,
+        z = step ? target.z - step * Math.cos(yaw) : target.z,
         h = surface(x, z)
       if (
         h !== null &&
