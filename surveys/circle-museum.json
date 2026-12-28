@@ -1,0 +1,77 @@
+{
+  "address": "Museum of Arts and Design, 2 Columbus Circle",
+  "bin": 1024910,
+  "part": 34,
+  "tx": 4824,
+  "id": 1092692972,
+  "reader": "AI-assisted visual reading, 2026-12-28. Pixel coordinates from top left. Edge numbers refer to circle-parts.json, each edge reversed to read from the street.",
+  "photos": [
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:Museum_of_Arts_and_Design_%28MAD%29_-_NYC_%2851395616531%29.jpg",
+      "credit": "ajay_suresh",
+      "date": "2021-08-21",
+      "license": "CC BY 2.0",
+      "size": [
+        3170,
+        4227
+      ],
+      "sha256": "9b76ed1ce0a64a989cc8260aeb6d047e5316ff59fd32b877b3eb7d0c7cda24eb",
+      "reading": "Circle at right, Broadway at left. Four narrow dark slots in the middle of the Circle front: approximate y at x=2020, bottom to top 3308, 2924, 2538, 2160; dining glass from y=940 to 1214. Tile skin top near 540, bottom near 3663, grade inferred near 4020. At grade, transom and darker doors around the center of the Circle facade. East blade sign red with light vertical inscription. Exclude exhibit graphics."
+    },
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:Museum_of_Arts_and_Design_crop.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2011-02-12",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        1158,
+        1718
+      ],
+      "sha256": "9d223e948c8c96dd83c577a307e2c30ba8cdd6c2c9477cd2dd7eaadfdfb42846",
+      "reading": "Circle at left, Eighth at right. Across upper Circle facade count approximately 3 tile columns, 7 glazed, 7 tile, 6 glazed, 7 tile. At the clear dining strip the intervening 7 become glass. At x=375 the four dark slits are around y=1326, 1169, 1004, 849; lowest interrupted by signal. On Eighth the upper run is five panes wide; six short cuts turn at the far edge under a louver."
+    },
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:Museum_of_Arts_%26_Design.jpg",
+      "credit": "Kidfly182",
+      "date": "2024-06-12",
+      "license": "CC BY 4.0",
+      "size": [
+        960,
+        960
+      ],
+      "sha256": "b2e2cd11fac5f1d177b41ac4af078dc02252111c3270b03184a4e6e9968cb0b2",
+      "reading": "Commons display thumbnail. Broadway: from left about ten glazed modules, five tile, three glazed, twelve tile. The three rightmost become windows below the high wraparound slot. Four lower cuts switch back across about 17 modules. Red vertical sign near the corner."
+    },
+    {
+      "source": "https://alliedworks.com/projects/museum-of-arts-and-design/1.5x_MAD_pht_ext_006_vs_XL_o.jpg",
+      "credit": "Allied Works, project gallery; photographer not identified on page",
+      "date": "Undated; project completed 2008",
+      "license": "No reuse license asserted; visual check only",
+      "size": [
+        1500,
+        846
+      ],
+      "sha256": "324f0e2fd598b7c231b5549c43e51bb82e494c4de462d4c50eaf06c8fddb4002",
+      "reading": "Glass around arcade. At right, x=1366 to 1470, circular capital visible through glass. Near x=975 capital above flaring shoulders. Transom about y=603 between y=480 and 743; upper frit occupies 47% of height. About five horizontal tile courses per module width above it."
+    }
+  ],
+  "documentation": [
+    {
+      "source": "https://www.aecinfo.com/cultural-terracotta-wraps-mad-transformation-18055/news.html",
+      "credit": "AECinfo, 2010-02-09",
+      "reading": "6 inches by 2.5 feet, 22,000 terracotta tiles; ground level glass wrap."
+    },
+    {
+      "source": "https://alliedworks.com/projects/museum-of-arts-and-design",
+      "credit": "Allied Works project description",
+      "reading": "22,000 tiles, iridescent glaze."
+    },
+    {
+      "source": "https://www.newyorker.com/magazine/2008/08/25/hello-columbus",
+      "credit": "Paul Goldberger, The New Yorker, 2008-08-18",
+      "reading": "All but one of the original columns retained behind glass."
+    }
+  ],
+  "fit": "Front edges 1 and 0 take 20 and 10 modules. Edge 2 Broadway takes 30, edge 4 Eighth 16. Fit 0.762 m nominal tile width to the actual map runs. Approximate Circle height fractions above grade from 2021 pixels: base 0.103, slot centers 0.205, 0.315, 0.426, 0.534. Model uses base 4.3 and slots 9.2, 14.05, 18.85, 24.1 m with grade -0.68 and ledge 45. Retain separate map part 40. No claim of orthorectification.",
+  "limits": "The map retains two chords, not the true curve. Slot widths and vertical levels approximate. Simulate alternating frit and shadow rather than perforating shell. Every other upper ceramic joint, pale glaze variation instead of actual iridescence. Column allocation, shadows, lighting, door details, lettering, depth and obscured returns inferred. West 58th rear not seen: continue grid and glass base only. No exhibit banners or photo assets. Checked front, west and east Batch triangle projections on CPU; softened joints after viewing in-city screenshot."
+}

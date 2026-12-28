@@ -1,0 +1,117 @@
+{
+  "address": "15 Central Park West, the House (W 61st to W 62nd)",
+  "bin": 1087839,
+  "part": 113,
+  "feature": 2653438612,
+  "tile": 4825,
+  "reader": "AI-assisted visual reading, 2026-12-28",
+  "read": "2026-12-28",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Central_Park_West_Mar_2022_68.jpg",
+      "credit": "Epicgenius",
+      "license": "CC BY-SA 4.0",
+      "date": "2022-03-08",
+      "size": [
+        960,
+        640
+      ],
+      "sha256": "7dc218bd08e284c0f9d674ed9f900f37b132feb644e819a9c95b7a20d6577024",
+      "use": "Portal and lower four-window axis"
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Central_Park_West_Mar_2022_69.jpg",
+      "credit": "Epicgenius",
+      "license": "CC BY-SA 4.0",
+      "date": "2022-03-08",
+      "size": [
+        960,
+        640
+      ],
+      "sha256": "4a22c316f624c0c0c6b8b5aded745aa89dff796bcfaf5a7a2494c12da900b270",
+      "use": "Upper three rows, interrupted vertical bays"
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Central_Park_West_Mar_2022_66.jpg",
+      "credit": "Epicgenius",
+      "license": "CC BY-SA 4.0",
+      "date": "2022-03-08",
+      "size": [
+        500,
+        750
+      ],
+      "sha256": "dbaf2d41ed91db49725e675a229abe85457e4c166f73ed443894f4d4cecc557c",
+      "use": "Six-row corner bay and spandrels"
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Central_Park_West_Mar_2022_64.jpg",
+      "credit": "Epicgenius",
+      "license": "CC BY-SA 4.0",
+      "date": "2022-03-08",
+      "size": [
+        960,
+        1440
+      ],
+      "sha256": "ffa00f22cded7236f2f07940fbbe0e6acd27352de7412b3f335743bdb8a4a2a0",
+      "use": "West 61st Street doors and third-row gallery"
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:15_CPW_from_the_southeast.JPG",
+      "credit": "Thomas Craven",
+      "license": "CC BY-SA 3.0",
+      "date": "2013-02-17",
+      "size": [
+        960,
+        1280
+      ],
+      "sha256": "ceee6889ea99540273c2b28f2ff519d58b02690931ba4ce33e5ef383a6d786a2",
+      "use": "South return counts and CPW corner"
+    },
+    {
+      "url": "https://www.ramsa.com/expertise/project/15-central-park-west",
+      "credit": "Robert A.M. Stern Architects",
+      "license": "Copyright; reference only",
+      "date": "Undated project description, consulted 2026-12-28",
+      "use": "19-storey House, limestone, French balconies, canopied bronze entrance; not the Tower or court pavilion."
+    },
+    {
+      "url": "https://www.ramsa.com/sites/default/files/A04025-ESTO-2008A49.403_0.jpg",
+      "size": [
+        2183,
+        1600
+      ],
+      "credit": "ESTO via RAMSA",
+      "license": "Copyright; reference only",
+      "date": "2008 series per filename, exposure date unverified",
+      "use": "Upper corners change to pairs before first terrace."
+    },
+    {
+      "url": "https://www.ramsa.com/sites/default/files/A04025-ESTO-2008A87.401.jpg",
+      "size": [
+        1061,
+        1600
+      ],
+      "credit": "ESTO via RAMSA",
+      "license": "Copyright; reference only",
+      "date": "2008 series per filename, exposure date unverified",
+      "use": "Check lanterns and size of central windows against a less foreshortened view."
+    }
+  ],
+  "observations": [
+    "Pixels from the top left of the indicated Commons thumbnail or RAMSA image. These are direct visual marks, not orthorectified dimensions.",
+    "68: third row, left to right near y=392: three narrow lights at x≈85/154/222, four at 354/434/515/596, three at 722/790/859. Center widths about 53 px on 81 px centers (0.65). Transom about 20 px down a 91 px opening. Four repeat above, but not on the second row at the entrance.",
+    "68: arch shoulders x≈390–560 at y≈515, apex y≈466, canopy x≈406–553, paired long dark wall lights at 330 and 616. FIFTEEN on valance. Iron railing over a continuous ledge crosses the middle ten lights.",
+    "ESTO 401: center pitch 150 px, window width 99 px, row pitch about 255 px (heads y=1015/760/509/240). Bronze door centered at x≈536, sidewalk y≈1465, canopy span x≈406–674 at y≈1220. Lanterns project at their lower ends, roughly y=1175–1265 of y=1055–1265. Six stone courses per typical row.",
+    "66: between lower rail and lintel, six large three-light units stacked with five ribbed spandrels. Sidelights narrower than the center (mullions near 0.29 and 0.71 span). 69: a break of three punched openings, then three tall units above the next railing. ESTO 403 shows paired lights at the outer ends of the top rows instead.",
+    "2013 southeast: broad bay near the south corner, pairs and narrower openings toward the door. South elevation has about seven major openings across the base and six across much of the shaft. 64: broad central panes with narrow sidelights, separate street doors, slender iron balcony below the first heavy horizontal course."
+  ],
+  "fit": [
+    "From the street up: four base rows, six-row bay, one interrupted row, three to the first terrace. Pitch 3.23 m estimated from those counts; 1.88 m center interval and 1.24 m opening use the ESTO row ratios. Outer offsets rounded and reflected about the axis, not a full-facade perspective fit.",
+    "USGS local height check: first terrace 45.84 m above CPW sidewalk. Use grade -0.68 m. Keep map parts 116/125/128/129/130 with their original bases, roofs and setbacks.",
+    "CPU front projection of the Batch reviewed against 68 and ESTO 401; corrected balcony sill and lamp heights, narrowed the bright portions of the lamps and switched the upper outside lights to pairs."
+  ],
+  "limitations": [
+    "Trees and parked vehicles cover much of the ground floor. The two outer groups, some panes behind branches, basement openings and exact row boundaries are interpolated. The W 62nd return repeats the W 61st rhythm by inference. Courtyard openings are schematic, not surveyed.",
+    "Projection depths, stone joints, colors, lights, letter strokes and simplified ironwork are illustrative. No independent metric fit for the entrance, no upper-part remodeling or claim that historic details are unchanged."
+  ]
+}

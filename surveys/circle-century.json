@@ -1,0 +1,83 @@
+{
+  "building": "The Century Apartments, 25 Central Park West, W 62nd to W 63rd Street",
+  "bin": 1076225,
+  "part": 134,
+  "footprint": "circle-parts.json: 4825, feature 2653438582. Edge 1 to 0 faces Central Park, 62.60 m. x is north from 62nd; depth is west.",
+  "read": "2026-12-28",
+  "reader": "AI-assisted visual reading, 2026-12-28",
+  "photographs": {
+    "credit": "Epicgenius, Wikimedia Commons",
+    "date": "2022-03-08",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "coordinates": "Pixels from top left of resized images, no perspective correction. Used for observation, not textures.",
+    "views": [
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Central_Park_West_Mar_2022_02.jpg",
+        "sha256": "c313020a521cc18d32f8d1edbef5ec8371c073229c82327adc47ca4422db2f6c",
+        "size": [
+          770,
+          1155
+        ],
+        "observed": "Side and corner: four horizontal blades flanking a vertical ribbed recess; narrow windows on the return. Two-story terrace zone below broad tower."
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Central_Park_West_Mar_2022_15.jpg",
+        "sha256": "1ab38537ee72b1533b9ed307e1b294f2a5c9f2ba1e8900a4f1320ea7f683fec0",
+        "size": [
+          850,
+          567
+        ],
+        "observed": "Paired bows. Bottom row x 179–350 and 496–660; center spacing ~314 px or 1.87 mean widths. Five vertical lights, two horizontal rails. Sill y 510 to 283 vs ~135 px glazing: 0.59 of pitch. Bow sill below adjacent band by ~25 px."
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Central_Park_West_Mar_2022_18.jpg",
+        "sha256": "1dc5d89df3fb7a3654ac8a1041be95f266906afbe82682f2c31946647dae3127",
+        "size": [
+          850,
+          567
+        ],
+        "observed": "Portal: granite x 111–582, y 231–562 (width/height 1.42). Casements above x 110–272 and 423–577, each ~0.34 of surround width. White-metal double grille, dark shallow peaked canopy, flanking planters."
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Central_Park_West_Mar_2022_21.jpg",
+        "sha256": "ecb2bfe79a42b5475815e82ec2ae3a871c4264df6c5a6bae77b0ab7e065e34ee",
+        "size": [
+          1100,
+          1650
+        ],
+        "observed": "Looking up along park face. Two inner paired bows and a single end stack on the right; between them two narrow and one wide casement on long brown bands. Chevron rails at staggered setbacks. Four narrow ornamented window stacks on each tower, wider outer bands."
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Central_Park_West_Mar_2022_40.jpg",
+        "sha256": "71170b2ea5cf45c9645f0f08e4c8daf66dcb7a739cbc92803db66b9412b78884",
+        "size": [
+          770,
+          1155
+        ],
+        "observed": "Rear oblique: stepped side street terraces well below the two towers. Fins at side of crown."
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Central_Park_West_Mar_2022_44.jpg",
+        "sha256": "af55c49edf34547e788ad656aed24d2e367cdded9129934f43ae2b58e0b078cc",
+        "size": [
+          353,
+          530
+        ],
+        "observed": "Courtyard opens toward the west; paired crowns and lower crossbar visible behind the wings."
+      }
+    ]
+  },
+  "designation": {
+    "source": "https://s-media.nyc.gov/agencies/lpc/lp/1517.pdf",
+    "credit": "NYC Landmarks Preservation Commission, LP-1517, July 9, 1985, description pp. 6–7",
+    "reading": "19-story base stepping down at back. Two 30-story towers. Ochre stone over rose granite, tan brick and brown ribbon courses, rust spandrels between low bow windows. Six bows, end ones two floors taller. Eight lights in each solarium wrapping onto three on the side. Corner shops and office doors flank lobby."
+  },
+  "roof": {
+    "source": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NY_NewYorkCity/ept.json",
+    "credit": "USGS NY_NewYorkCity, public lidar. See circle-heights.json, BIN 1076225, for samples and blocked validation.",
+    "reading": "2 m cell medians over the U-shaped ring, relative to sidewalk (~23.66 m). Eastern crowns around 105.4 m, rear tower shoulders ~94–95 m; gap 59.07 m. Terraces ~52 and 55 m. Mid wings ~59 m with structures to ~69 m, western wings ~36.5 m with a lower ~33 m apron. The 106 m map height is appropriate for pinnacles, not the entire footprint."
+  },
+  "interpretation": "Centered granite surround, width 6.24 m, scaled by treating the photographed stone story as 4.43 m high. So a center window is about 2.1 m wide. Typical bow 2.30 m, floor increment 3.03 m, center spacing 4.20 m. These are proportions fitted to an inferred floor module, not surveyed widths. Bow offsets 6.20, 10.40 and 22.70 m from center; 14, 14 and 16 rows. South and north crowns centered 14.64 m from either end; four horizontal fins, seven vertical ribs on each principal face.",
+  "limits": "Level probes constrain heights, not precise setback outlines. Towers and upper wings squared and mirrored; small rooftop equipment, corner arches, minor setbacks, some railings, most court details, service gates and changes to glazing omitted. Side and rear bays, storefront spacing and infill, canopy depth, planter shapes, colors and lights are illustrative. No lettering or tenants modeled.",
+  "review": "CPU depth projections of front, oblique side and entrance checked against the photographs. Corrected exposed court windows, recess contrast at the crown and corner blade extents. No in-city render in this reading."
+}

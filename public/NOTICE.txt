@@ -36,6 +36,20 @@ https://creativecommons.org/licenses/by-sa/3.0/
 The photos are not distributed or used as textures. Trim, colours, paving,
 fixtures, lighting and the repetition of one frontage are interpretations.
 
+Columbus Circle and Central Park West to West 63rd Street. Building parts:
+OpenStreetMap contributors via OpenFreeMap, ODbL. Building IDs and block
+plans: City of New York. Height readings: USGS NY_NewYorkCity EPT, as above,
+using the local hierarchy. Photographs are references, not textures.
+Source links, credits, dates and visual readings by site:
+https://github.com/alicevaliant/open-nyc/tree/main/surveys
+- circle-twins.json: Ajay Suresh, NevinThompson, David Shankbone,
+  Björn Söderqvist, Tdorante10 and Anthony Quintano.
+- circle-museum.json: ajay_suresh, Beyond My Ken, Kidfly182, Allied Works.
+- circle-globe.json: Loozrboy, 6sqft, CityRealty. Coastlines adapted from
+  the viewer's Unisphere model.
+- circle-limestone.json: Epicgenius, Thomas Craven and RAMSA.
+- circle-century.json: Epicgenius and NYC Landmarks Preservation Commission.
+
 City of New York: building exterior attributes, matched by BIN (December 2026).
 - Landmarks Preservation Commission, Individual Landmark and Historic District
   Building Database: https://data.cityofnewyork.us/d/gpmc-yuvp

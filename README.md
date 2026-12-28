@@ -127,6 +127,10 @@ Around Washington Square, the viewer fits NYC hydrant points to the modeled side
 
 ## Walk the block
 
+[Upper West Side street index](surveys/west-side.md) · One sidewalk view on every cross street from West 59th to West 110th, plus ten north–south routes.
+
+[Look west across Columbus Circle](https://alicevaliant.github.io/open-nyc/#walk=circle-west). Press **V** to see why there used to be a solid wall between the two glass towers. Turn toward the [Museum of Arts and Design](https://alicevaliant.github.io/open-nyc/#walk=arts-design), then head north past the [silver globe](https://alicevaliant.github.io/open-nyc/#walk=circle-north), [15 Central Park West](https://alicevaliant.github.io/open-nyc/#walk=park-61) and [the Century](https://alicevaliant.github.io/open-nyc/#walk=century). These five [building studies](surveys/method.md#columbus-circle-to-west-63rd-street) use photographs for the street fronts and laser returns to distinguish roof levels.
+
 On [Sylvan Terrace](https://alicevaliant.github.io/open-nyc/#walk=sylvan), the stoops rise to the right on one side of the lane and to the left on the other. Tap a house for its city record, or switch to **Night** to see the lamps along the cobbles. All 20 houses have their own footprints and roof fits. They share [one photographed façade pattern](surveys/method.md#sylvan-terrace).
 
 At [Hamilton Grange Library](https://alicevaliant.github.io/open-nyc/#walk=grange-library), look for the curved pediment between two triangular ones. Switch to **Geometry** to compare the original box with the reconstruction in **Illustrated**. The roof profile comes from USGS laser returns. The 15 street openings follow a 2009 photograph, with estimates where trees and cars obscure the wall. [How to reproduce the fit](surveys/method.md).

@@ -1,0 +1,1157 @@
+{
+  "source": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NY_NewYorkCity/ept.json",
+  "method": "scripts/circle_heights.py",
+  "units": "Metres above frontage ground (ground is EPT Z). Boxes: west, north, east, south in the Circle frame.",
+  "limits": "Overlapping samples. Holdouts test levels within selected areas, not setback edges. Mixed and sparse are not flat fits.",
+  "buildings": [
+    {
+      "bin": 1026318,
+      "sidewalk": {
+        "box": [
+          -68,
+          -11,
+          -64,
+          11
+        ],
+        "returns": 76,
+        "ground": 24.335,
+        "spread90minus10": 0.105
+      },
+      "regions": [
+        {
+          "part": 17,
+          "returns": 5444,
+          "class17": 3830,
+          "p10_50_90": [
+            13.93,
+            14.02,
+            42.37
+          ],
+          "medianError": 0.06,
+          "withinHalfMetre": 0.747,
+          "withinThreeMetres": 0.764,
+          "status": "mixed"
+        },
+        {
+          "part": 17,
+          "site": "west strip",
+          "box": [
+            -164,
+            -35,
+            -161,
+            35
+          ],
+          "returns": 1187,
+          "class17": 648,
+          "p10_50_90": [
+            13.9,
+            14.01,
+            14.08
+          ],
+          "medianError": 0.05,
+          "withinHalfMetre": 0.987,
+          "withinThreeMetres": 0.987,
+          "status": "level"
+        },
+        {
+          "part": 28,
+          "returns": 13537,
+          "class17": 5999,
+          "p10_50_90": [
+            33.57,
+            41.78,
+            42.73
+          ],
+          "medianError": 0.73,
+          "withinHalfMetre": 0.451,
+          "withinThreeMetres": 0.693,
+          "status": "mixed"
+        },
+        {
+          "part": 28,
+          "site": "north apron",
+          "box": [
+            -145,
+            -58,
+            -90,
+            -55
+          ],
+          "returns": 560,
+          "class17": 176,
+          "p10_50_90": [
+            19.29,
+            34.36,
+            34.54
+          ],
+          "medianError": 0.08,
+          "withinHalfMetre": 0.857,
+          "withinThreeMetres": 0.863,
+          "status": "level"
+        },
+        {
+          "part": 28,
+          "site": "south apron",
+          "box": [
+            -145,
+            68,
+            -60,
+            70
+          ],
+          "returns": 928,
+          "class17": 728,
+          "p10_50_90": [
+            33.48,
+            33.62,
+            34.54
+          ],
+          "medianError": 0.205,
+          "withinHalfMetre": 0.571,
+          "withinThreeMetres": 0.907,
+          "status": "mixed"
+        },
+        {
+          "part": 33,
+          "returns": 10028,
+          "class17": 4238,
+          "p10_50_90": [
+            41.72,
+            41.82,
+            42.82
+          ],
+          "medianError": 0.09,
+          "withinHalfMetre": 0.607,
+          "withinThreeMetres": 0.906,
+          "status": "mixed"
+        },
+        {
+          "part": 33,
+          "site": "atrium",
+          "box": [
+            -95,
+            -10,
+            -74,
+            10
+          ],
+          "returns": 1265,
+          "class17": 301,
+          "p10_50_90": [
+            42.64,
+            42.72,
+            42.82
+          ],
+          "medianError": 0.05,
+          "withinHalfMetre": 0.964,
+          "withinThreeMetres": 0.964,
+          "status": "level"
+        },
+        {
+          "part": 33,
+          "site": "northeast",
+          "box": [
+            -82,
+            -37,
+            -70,
+            -23
+          ],
+          "returns": 937,
+          "class17": 559,
+          "p10_50_90": [
+            41.73,
+            41.78,
+            41.93
+          ],
+          "medianError": 0.03,
+          "withinHalfMetre": 0.906,
+          "withinThreeMetres": 1.0,
+          "status": "level"
+        },
+        {
+          "part": 36,
+          "returns": 389,
+          "class17": 274,
+          "p10_50_90": [
+            45.29,
+            45.42,
+            45.5
+          ],
+          "medianError": 0.05,
+          "withinHalfMetre": 0.946,
+          "withinThreeMetres": 0.946,
+          "status": "level"
+        },
+        {
+          "part": 43,
+          "returns": 8049,
+          "class17": 5475,
+          "p10_50_90": [
+            41.79,
+            55.01,
+            56.18
+          ],
+          "medianError": 0.6,
+          "withinHalfMetre": 0.476,
+          "withinThreeMetres": 0.665,
+          "status": "mixed"
+        },
+        {
+          "part": 43,
+          "site": "south podium",
+          "box": [
+            -135,
+            56,
+            -70,
+            64
+          ],
+          "returns": 2642,
+          "class17": 1700,
+          "p10_50_90": [
+            54.92,
+            55.22,
+            56.6
+          ],
+          "medianError": 0.29,
+          "withinHalfMetre": 0.715,
+          "withinThreeMetres": 0.966,
+          "status": "mixed"
+        },
+        {
+          "part": 44,
+          "returns": 11464,
+          "class17": 8043,
+          "p10_50_90": [
+            14.72,
+            55.32,
+            55.82
+          ],
+          "medianError": 0.23,
+          "withinHalfMetre": 0.783,
+          "withinThreeMetres": 0.845,
+          "status": "level"
+        },
+        {
+          "part": 48,
+          "returns": 1334,
+          "class17": 242,
+          "p10_50_90": [
+            33.66,
+            75.4,
+            75.5
+          ],
+          "medianError": 0.383,
+          "withinHalfMetre": 0.504,
+          "withinThreeMetres": 0.521,
+          "status": "mixed"
+        },
+        {
+          "part": 48,
+          "site": "north ledge",
+          "box": [
+            -136,
+            -52,
+            -96,
+            -50
+          ],
+          "returns": 388,
+          "class17": 55,
+          "p10_50_90": [
+            4.34,
+            34.42,
+            75.48
+          ],
+          "medianError": 31.015,
+          "withinHalfMetre": 0.242,
+          "withinThreeMetres": 0.302,
+          "status": "mixed"
+        },
+        {
+          "part": 56,
+          "returns": 5039,
+          "class17": 2397,
+          "p10_50_90": [
+            43.57,
+            102.1,
+            102.22
+          ],
+          "medianError": 0.06,
+          "withinHalfMetre": 0.648,
+          "withinThreeMetres": 0.654,
+          "status": "mixed"
+        },
+        {
+          "part": 56,
+          "site": "south ledge",
+          "box": [
+            -150,
+            46,
+            -106,
+            53
+          ],
+          "returns": 2024,
+          "class17": 1130,
+          "p10_50_90": [
+            50.1,
+            102.1,
+            102.17
+          ],
+          "medianError": 0.05,
+          "withinHalfMetre": 0.724,
+          "withinThreeMetres": 0.724,
+          "status": "mixed"
+        },
+        {
+          "part": 57,
+          "returns": 3560,
+          "class17": 1205,
+          "p10_50_90": [
+            42.71,
+            96.04,
+            96.18
+          ],
+          "medianError": 0.11,
+          "withinHalfMetre": 0.605,
+          "withinThreeMetres": 0.618,
+          "status": "mixed"
+        },
+        {
+          "part": 57,
+          "site": "north inner",
+          "box": [
+            -118,
+            -45,
+            -100,
+            -35
+          ],
+          "returns": 487,
+          "class17": 69,
+          "p10_50_90": [
+            3.52,
+            96.1,
+            96.26
+          ],
+          "medianError": 0.06,
+          "withinHalfMetre": 0.858,
+          "withinThreeMetres": 0.858,
+          "status": "level"
+        },
+        {
+          "part": 58,
+          "returns": 3081,
+          "class17": 1593,
+          "p10_50_90": [
+            3.27,
+            96.02,
+            96.16
+          ],
+          "medianError": 0.11,
+          "withinHalfMetre": 0.652,
+          "withinThreeMetres": 0.661,
+          "status": "mixed"
+        },
+        {
+          "part": 58,
+          "site": "north west",
+          "box": [
+            -155,
+            -29,
+            -149,
+            -17
+          ],
+          "returns": 655,
+          "class17": 355,
+          "p10_50_90": [
+            3.2,
+            96.04,
+            96.14
+          ],
+          "medianError": 0.08,
+          "withinHalfMetre": 0.727,
+          "withinThreeMetres": 0.727,
+          "status": "mixed"
+        },
+        {
+          "part": 60,
+          "returns": 9492,
+          "class17": 6266,
+          "p10_50_90": [
+            4.41,
+            106.34,
+            107.44
+          ],
+          "medianError": 0.25,
+          "withinHalfMetre": 0.547,
+          "withinThreeMetres": 0.686,
+          "status": "mixed"
+        },
+        {
+          "part": 60,
+          "site": "south west",
+          "box": [
+            -151,
+            18,
+            -130,
+            40
+          ],
+          "returns": 3355,
+          "class17": 2318,
+          "p10_50_90": [
+            3.28,
+            106.34,
+            109.84
+          ],
+          "medianError": 0.7,
+          "withinHalfMetre": 0.368,
+          "withinThreeMetres": 0.6,
+          "status": "mixed"
+        },
+        {
+          "part": 80,
+          "returns": 761,
+          "class17": 261,
+          "p10_50_90": [
+            41.79,
+            102.18,
+            192.64
+          ],
+          "medianError": 60.34,
+          "withinHalfMetre": 0.422,
+          "withinThreeMetres": 0.451,
+          "status": "mixed"
+        },
+        {
+          "part": 80,
+          "site": "south shoulder",
+          "box": [
+            -96,
+            45,
+            -79,
+            47
+          ],
+          "returns": 223,
+          "class17": 100,
+          "p10_50_90": [
+            102.07,
+            102.34,
+            218.71
+          ],
+          "medianError": 89.54,
+          "withinHalfMetre": 0.251,
+          "withinThreeMetres": 0.314,
+          "status": "mixed"
+        },
+        {
+          "part": 81,
+          "returns": 452,
+          "class17": 34,
+          "p10_50_90": [
+            75.46,
+            191.88,
+            192.22
+          ],
+          "medianError": 0.725,
+          "withinHalfMetre": 0.48,
+          "withinThreeMetres": 0.535,
+          "status": "mixed"
+        },
+        {
+          "part": 81,
+          "site": "north shoulder",
+          "box": [
+            -148,
+            -48,
+            -132,
+            -46
+          ],
+          "returns": 136,
+          "class17": 0,
+          "p10_50_90": [
+            75.47,
+            191.88,
+            192.26
+          ],
+          "medianError": 0.665,
+          "withinHalfMetre": 0.471,
+          "withinThreeMetres": 0.551,
+          "status": "mixed"
+        },
+        {
+          "part": 82,
+          "returns": 98732,
+          "class17": 57606,
+          "p10_50_90": [
+            14.56,
+            55.4,
+            222.98
+          ],
+          "medianError": 40.58,
+          "withinHalfMetre": 0.188,
+          "withinThreeMetres": 0.216,
+          "status": "mixed",
+          "towerTest": {
+            "excluding": [
+              83,
+              84
+            ],
+            "returns": 78819,
+            "above200": 673
+          }
+        },
+        {
+          "part": 83,
+          "returns": 8860,
+          "class17": 5635,
+          "p10_50_90": [
+            56.09,
+            223.06,
+            227.49
+          ],
+          "medianError": 4.33,
+          "withinHalfMetre": 0.057,
+          "withinThreeMetres": 0.35,
+          "status": "mixed",
+          "towerTest": {
+            "excluding": [],
+            "returns": 8860,
+            "above200": 6153
+          }
+        },
+        {
+          "part": 83,
+          "site": "south crown",
+          "box": [
+            -105,
+            22,
+            -96,
+            36
+          ],
+          "returns": 1335,
+          "class17": 861,
+          "p10_50_90": [
+            42.63,
+            225.3,
+            227.88
+          ],
+          "medianError": 2.65,
+          "withinHalfMetre": 0.074,
+          "withinThreeMetres": 0.604,
+          "status": "mixed"
+        },
+        {
+          "part": 84,
+          "returns": 8680,
+          "class17": 5648,
+          "p10_50_90": [
+            55.08,
+            221.28,
+            227.66
+          ],
+          "medianError": 6.19,
+          "withinHalfMetre": 0.028,
+          "withinThreeMetres": 0.297,
+          "status": "mixed",
+          "towerTest": {
+            "excluding": [],
+            "returns": 8680,
+            "above200": 5789
+          }
+        },
+        {
+          "part": 84,
+          "site": "north crown",
+          "box": [
+            -138,
+            -34,
+            -130,
+            -21
+          ],
+          "returns": 1141,
+          "class17": 779,
+          "p10_50_90": [
+            96.04,
+            223.62,
+            227.86
+          ],
+          "medianError": 5.23,
+          "withinHalfMetre": 0.023,
+          "withinThreeMetres": 0.241,
+          "status": "mixed"
+        }
+      ]
+    },
+    {
+      "bin": 1024910,
+      "sidewalk": {
+        "box": [
+          17,
+          78,
+          44,
+          81
+        ],
+        "returns": 62,
+        "ground": 23.85,
+        "spread90minus10": 0.27
+      },
+      "regions": [
+        {
+          "part": 34,
+          "returns": 1002,
+          "class17": 0,
+          "p10_50_90": [
+            43.34,
+            47.8,
+            48.31
+          ],
+          "medianError": 1.225,
+          "withinHalfMetre": 0.318,
+          "withinThreeMetres": 0.755,
+          "status": "mixed"
+        },
+        {
+          "part": 34,
+          "site": "upper",
+          "box": [
+            27,
+            68,
+            40,
+            75
+          ],
+          "returns": 214,
+          "class17": 0,
+          "p10_50_90": [
+            47.77,
+            48.18,
+            48.94
+          ],
+          "medianError": 0.173,
+          "withinHalfMetre": 0.776,
+          "withinThreeMetres": 0.949,
+          "status": "level"
+        },
+        {
+          "part": 34,
+          "site": "north ledge",
+          "box": [
+            30,
+            58,
+            36,
+            60
+          ],
+          "returns": 29,
+          "class17": 0,
+          "p10_50_90": [
+            43.28,
+            44.42,
+            48.2
+          ],
+          "status": "sparse"
+        }
+      ]
+    },
+    {
+      "bin": 1027191,
+      "sidewalk": {
+        "box": [
+          -16,
+          -131,
+          -13,
+          -106
+        ],
+        "returns": 41,
+        "ground": 23.89,
+        "spread90minus10": 0.14
+      },
+      "regions": [
+        {
+          "part": 170,
+          "returns": 3393,
+          "class17": 210,
+          "p10_50_90": [
+            6.7,
+            173.39,
+            177.82
+          ],
+          "medianError": 0.815,
+          "withinHalfMetre": 0.478,
+          "withinThreeMetres": 0.579,
+          "status": "mixed"
+        },
+        {
+          "part": 170,
+          "site": "east roof",
+          "box": [
+            -24,
+            -135,
+            -20,
+            -101
+          ],
+          "returns": 540,
+          "class17": 50,
+          "p10_50_90": [
+            6.56,
+            173.34,
+            177.46
+          ],
+          "medianError": 0.198,
+          "withinHalfMetre": 0.554,
+          "withinThreeMetres": 0.576,
+          "status": "mixed"
+        },
+        {
+          "part": 170,
+          "site": "south projection",
+          "box": [
+            -38,
+            -98,
+            -27,
+            -92
+          ],
+          "returns": 191,
+          "class17": 22,
+          "p10_50_90": [
+            2.98,
+            173.35,
+            173.63
+          ],
+          "medianError": 0.08,
+          "withinHalfMetre": 0.838,
+          "withinThreeMetres": 0.874,
+          "status": "level"
+        },
+        {
+          "part": 170,
+          "site": "mechanical",
+          "box": [
+            -38,
+            -130,
+            -26,
+            -116
+          ],
+          "returns": 415,
+          "class17": 0,
+          "p10_50_90": [
+            173.53,
+            177.79,
+            177.97
+          ],
+          "medianError": 0.05,
+          "withinHalfMetre": 0.814,
+          "withinThreeMetres": 0.846,
+          "status": "level"
+        }
+      ]
+    },
+    {
+      "bin": 1087839,
+      "sidewalk": {
+        "box": [
+          -14,
+          -222,
+          -11,
+          -162
+        ],
+        "returns": 218,
+        "ground": 23.795,
+        "spread90minus10": 0.19
+      },
+      "regions": [
+        {
+          "part": 113,
+          "returns": 10966,
+          "class17": 5989,
+          "p10_50_90": [
+            45.77,
+            61.28,
+            71.08
+          ],
+          "medianError": 7.125,
+          "withinHalfMetre": 0.042,
+          "withinThreeMetres": 0.154,
+          "status": "mixed"
+        },
+        {
+          "part": 113,
+          "site": "north ledge",
+          "box": [
+            -38,
+            -223,
+            -20,
+            -221
+          ],
+          "returns": 123,
+          "class17": 55,
+          "p10_50_90": [
+            45.74,
+            45.84,
+            46.37
+          ],
+          "medianError": 0.065,
+          "withinHalfMetre": 0.886,
+          "withinThreeMetres": 0.984,
+          "status": "level"
+        },
+        {
+          "part": 113,
+          "site": "east terrace",
+          "box": [
+            -21,
+            -209,
+            -19,
+            -177
+          ],
+          "returns": 159,
+          "class17": 0,
+          "p10_50_90": [
+            53.11,
+            53.18,
+            56.82
+          ],
+          "medianError": 0.06,
+          "withinHalfMetre": 0.755,
+          "withinThreeMetres": 0.849,
+          "status": "level"
+        },
+        {
+          "part": 113,
+          "site": "east inner terrace",
+          "box": [
+            -23,
+            -211,
+            -21,
+            -175
+          ],
+          "returns": 252,
+          "class17": 0,
+          "p10_50_90": [
+            53.32,
+            60.44,
+            63.56
+          ],
+          "medianError": 0.15,
+          "withinHalfMetre": 0.595,
+          "withinThreeMetres": 0.679,
+          "status": "mixed"
+        },
+        {
+          "part": 113,
+          "site": "roof",
+          "box": [
+            -38,
+            -198,
+            -25,
+            -187
+          ],
+          "returns": 1231,
+          "class17": 903,
+          "p10_50_90": [
+            65.28,
+            65.39,
+            66.58
+          ],
+          "medianError": 0.09,
+          "withinHalfMetre": 0.606,
+          "withinThreeMetres": 0.972,
+          "status": "mixed"
+        },
+        {
+          "part": 113,
+          "site": "north cap",
+          "box": [
+            -38,
+            -207,
+            -28,
+            -201
+          ],
+          "returns": 625,
+          "class17": 476,
+          "p10_50_90": [
+            66.48,
+            71.14,
+            71.22
+          ],
+          "medianError": 0.06,
+          "withinHalfMetre": 0.798,
+          "withinThreeMetres": 0.818,
+          "status": "level"
+        },
+        {
+          "part": 113,
+          "site": "south cap",
+          "box": [
+            -38,
+            -185,
+            -28,
+            -179
+          ],
+          "returns": 710,
+          "class17": 543,
+          "p10_50_90": [
+            66.51,
+            71.08,
+            71.21
+          ],
+          "medianError": 0.05,
+          "withinHalfMetre": 0.844,
+          "withinThreeMetres": 0.861,
+          "status": "level"
+        }
+      ]
+    },
+    {
+      "bin": 1076225,
+      "sidewalk": {
+        "box": [
+          -13,
+          -304,
+          -10,
+          -242
+        ],
+        "returns": 93,
+        "ground": 23.66,
+        "spread90minus10": 0.188
+      },
+      "regions": [
+        {
+          "part": 134,
+          "returns": 22033,
+          "class17": 13510,
+          "p10_50_90": [
+            33.55,
+            52.37,
+            69.88
+          ],
+          "medianError": 12.13,
+          "withinHalfMetre": 0.026,
+          "withinThreeMetres": 0.132,
+          "status": "mixed"
+        },
+        {
+          "part": 134,
+          "site": "north rear",
+          "box": [
+            -83,
+            -299,
+            -71,
+            -295
+          ],
+          "returns": 349,
+          "class17": 239,
+          "p10_50_90": [
+            36.34,
+            36.42,
+            42.98
+          ],
+          "medianError": 0.07,
+          "withinHalfMetre": 0.837,
+          "withinThreeMetres": 0.848,
+          "status": "level"
+        },
+        {
+          "part": 134,
+          "site": "south rear",
+          "box": [
+            -83,
+            -251,
+            -71,
+            -247
+          ],
+          "returns": 332,
+          "class17": 224,
+          "p10_50_90": [
+            36.23,
+            36.64,
+            43.11
+          ],
+          "medianError": 0.435,
+          "withinHalfMetre": 0.575,
+          "withinThreeMetres": 0.765,
+          "status": "mixed"
+        },
+        {
+          "part": 134,
+          "site": "north wing",
+          "box": [
+            -59,
+            -297,
+            -53,
+            -285
+          ],
+          "returns": 473,
+          "class17": 328,
+          "p10_50_90": [
+            58.87,
+            58.98,
+            62.99
+          ],
+          "medianError": 0.07,
+          "withinHalfMetre": 0.689,
+          "withinThreeMetres": 0.729,
+          "status": "mixed"
+        },
+        {
+          "part": 134,
+          "site": "south wing",
+          "box": [
+            -59,
+            -261,
+            -53,
+            -248
+          ],
+          "returns": 1285,
+          "class17": 1134,
+          "p10_50_90": [
+            58.93,
+            59.78,
+            62.97
+          ],
+          "medianError": 1.085,
+          "withinHalfMetre": 0.132,
+          "withinThreeMetres": 0.834,
+          "status": "mixed"
+        },
+        {
+          "part": 134,
+          "site": "north machinery",
+          "box": [
+            -52,
+            -296,
+            -46,
+            -293
+          ],
+          "returns": 194,
+          "class17": 156,
+          "p10_50_90": [
+            68.89,
+            69.01,
+            69.15
+          ],
+          "medianError": 0.07,
+          "withinHalfMetre": 0.974,
+          "withinThreeMetres": 0.979,
+          "status": "level"
+        },
+        {
+          "part": 134,
+          "site": "south machinery",
+          "box": [
+            -52,
+            -254,
+            -46,
+            -250
+          ],
+          "returns": 176,
+          "class17": 123,
+          "p10_50_90": [
+            68.95,
+            69.07,
+            69.28
+          ],
+          "medianError": 0.06,
+          "withinHalfMetre": 0.92,
+          "withinThreeMetres": 0.994,
+          "status": "level"
+        },
+        {
+          "part": 134,
+          "site": "north tower",
+          "box": [
+            -33,
+            -295,
+            -19,
+            -285
+          ],
+          "returns": 314,
+          "class17": 0,
+          "p10_50_90": [
+            104.83,
+            105.42,
+            107.49
+          ],
+          "medianError": 0.61,
+          "withinHalfMetre": 0.354,
+          "withinThreeMetres": 1.0,
+          "status": "mixed"
+        },
+        {
+          "part": 134,
+          "site": "south tower",
+          "box": [
+            -33,
+            -260,
+            -19,
+            -250
+          ],
+          "returns": 294,
+          "class17": 0,
+          "p10_50_90": [
+            104.81,
+            105.33,
+            107.37
+          ],
+          "medianError": 0.517,
+          "withinHalfMetre": 0.476,
+          "withinThreeMetres": 1.0,
+          "status": "mixed"
+        },
+        {
+          "part": 134,
+          "site": "between towers",
+          "box": [
+            -31,
+            -275,
+            -21,
+            -267
+          ],
+          "returns": 177,
+          "class17": 0,
+          "p10_50_90": [
+            59.0,
+            59.07,
+            60.52
+          ],
+          "medianError": 0.07,
+          "withinHalfMetre": 0.774,
+          "withinThreeMetres": 1.0,
+          "status": "level"
+        },
+        {
+          "part": 134,
+          "site": "east ledge",
+          "box": [
+            -20,
+            -276,
+            -18,
+            -267
+          ],
+          "returns": 49,
+          "class17": 0,
+          "p10_50_90": [
+            54.88,
+            54.94,
+            55.94
+          ],
+          "status": "sparse"
+        },
+        {
+          "part": 134,
+          "site": "outer ledge",
+          "box": [
+            -18,
+            -276,
+            -16,
+            -267
+          ],
+          "returns": 63,
+          "class17": 0,
+          "p10_50_90": [
+            45.66,
+            51.68,
+            51.88
+          ],
+          "medianError": 0.09,
+          "withinHalfMetre": 0.587,
+          "withinThreeMetres": 0.587,
+          "status": "mixed"
+        }
+      ]
+    }
+  ]
+}

@@ -49,3 +49,33 @@ node --test test/row-*.test.js test/sylvan.test.js
 **Check the openings.** Inspect `front-overlay.png` and `front-rectified.png`. The two lower windows come before the door on No. 5. The opposite row reverses this order. A separate point on the brick line and all 24 fitted opening edges must project within six pixels of the marks. The upper left corner is outside the photograph and the stoop hides the foot of the wall. Compare the candidate mesh with the source in `compare.png`, then inspect the steps and projecting hoods in the street view. Neither photo establishes the details of every house or their condition today.
 
 **Check the roof heights.** Each row has its own sidewalk reference, rising roughly 3% eastward. The viewer uses heights relative to that sidewalk on a flat lane. For each main roof, leave a metre around the perimeter and divide the remaining depth into five bands. Fit a slope on four bands and predict the fifth, rotating until each return has been scored once. Then refit with all the samples. The per-house median absolute errors range from 2.1 to 6.9 cm across 1,420 predictions. This tests the roof interiors, not the street grade, extrapolated eaves or cornices. The 2.78 m rear wing at No. 11 uses the median of 24 separate returns without a holdout. Isolated high points at Nos. 19 and 20 and low points at No. 8 are not modeled separately.
+
+## Columbus Circle to West 63rd Street
+
+[Face west](https://alicevaliant.github.io/open-nyc/#walk=circle-west) and press **V**. The map supplies three 228 m polygons: two towers and a much larger outline around the site. Outside the two towers, only 673 of 78,819 sampled returns in the inset outline rise more than 200 m above the plaza. Inside each tower, more than 60% do. Illustrated omits the tall envelope and keeps the separate towers, lower shoulders and curved base. At [the Century](https://alicevaliant.github.io/open-nyc/#walk=century), the space between the two peaks still has a roof, about 59 m above the sidewalk.
+
+`circle-parts.json` identifies the exact map rings in viewer grid units. A part number is a local reference, not a city identifier. The viewer checks the tile, feature, BIN, height and vertices, including the two buffered copies at the seam. The original extrusion remains available in Geometry. The five site readings (`circle-twins`, `circle-museum`, `circle-globe`, `circle-limestone` and `circle-century` JSON files) list the photographs and distinguish observed details from estimates. Unlike Sylvan Terrace, the models use hand-built components for each site. The photographs do not give exact depths, interiors or complete rear elevations.
+
+To reproduce the height check with the Python dependencies above:
+
+```sh
+work=$(mktemp -d)
+python3 -B scripts/circle_heights.py surveys/circle-parts.json "$work" --fetch > "$work/circle.json"
+diff -u surveys/circle-heights.json "$work/circle.json"
+python3 -B scripts/circle_heights_checks.py
+node --test test/circle*.test.js
+```
+
+The 57 samples overlap. Don't add their counts. A `level` result means a constant roof height predicts held-out 2 m squares within the chosen area: median absolute error at most 25 cm, at least 75% within half a metre. That tests the level, not the boundaries of a setback. The script reports mixed and sparse samples separately.
+
+### Northbound block register
+
+The register groups city building IDs by tax block, from the Circle to roughly Cathedral Parkway. It uses the centre of each outline's bounds in a strip 1,250 m west and 4,133 m north of the monument, plus the five study sites. This is a work area, not a neighborhood boundary. A mailing street need not be the side with the entrance. Addresses, unnamed lots and tax blocks are not a census of street segments.
+
+```sh
+node scripts/west-side.js --plans > "$work/plans.json"
+python3 -B scripts/west_roofs.py "$work/plans.json" "$work" --fetch > "$work/levels.json"
+python3 -B scripts/west_roofs_checks.py
+```
+
+The second pass needs SciPy and downloads about 230 MB on the first run. Join the two outputs by BIN. It estimates grade from ground returns 1–6 m outside each city footprint and tests a single roof level a metre inside it. Where the address matches a nearby mapped street, the ground sample favors that side. Otherwise it uses the full perimeter. It flags insufficient or sloping ground, sparse returns, partial coverage and mixed heights. Trees, courtyards and changes since the scan can still mislead. These are leads for visual review, not automatic changes to the city. Check the actual map parts, dated photographs and street views before accepting a model.

@@ -1,0 +1,57 @@
+{
+  "address": "1 Central Park West / 15 Columbus Circle",
+  "bin": 1027191,
+  "part": 170,
+  "reader": "AI-assisted visual reading, 2026-12-28",
+  "images": [
+    {
+      "source": "https://www.flickr.com/photos/loozrboy/6866858785/",
+      "credit": "Loozrboy, CC BY-SA 2.0",
+      "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "taken": "2011-07-20",
+      "viewedVia": "https://www.6sqft.com/condo-board-at-trumps-central-park-west-building-votes-to-keep-presidents-name-on-signage/",
+      "pixels": "https://thumbs.6sqft.com/wp-content/uploads/2019/08/26104511/Trump-International-Hotel-Tower.jpg?w=1560&format=webp",
+      "size": [
+        1560,
+        1040
+      ],
+      "sha256": "14dc271b94ac4d7e3a579636ab69b921dcaa449aff3fe9861db5a504989da593",
+      "observed": "CPW, oblique from south: six glazed bays, bright mirrored vertical covers, cooler blue spandrels, fine divisions near fifths. Three door groups with a high transom below a single gold canopy; at least three rows of square lights underneath. Projecting stone cheeks, gold handrails, roughly six risers at right. Cars hide parts of stairs.",
+      "points": "Pixels from top left. At y≈50, first full central group between dark cover centres x≈287 and 517, vision x≈312–485: 173/230≈0.75. Next group between centres 517 and 713, vision 551–695: 144/196≈0.73. At x≈161 the light spandrel is y≈28–130, next dark glass to y≈296 plus narrower sash to ≈333: vision fraction ≈0.67. Three door axes near x≈230,680,1010 at y≈700.",
+      "fit": "Repeat 0.76 of pitch inside folds, 0.66 of height glazed, six over three on edge 12. The oblique edges and reflections preclude precision; no perspective calibration. Canopy depth, tread run, underside grid spacing, lobby height, door dimensions and cheek depth estimated."
+    },
+    {
+      "source": "https://www.6sqft.com/20-years-ago-the-city-told-donald-trump-he-couldnt-put-his-name-on-the-columbus-circle-globe/",
+      "credit": "6sqft, lead image attributed to World Travel Images; gallery photograph, reuse license not established. Reference only.",
+      "published": "2016-10-27",
+      "pixels": "https://thumbs.6sqft.com/wp-content/uploads/2016/10/26170411/trump-international-globe.jpg?format=webp",
+      "size": [
+        991,
+        694
+      ],
+      "sha256": "30f2ee6e57d714bc7bb2182ddf90256b341395125ed5fea0e835495b4b7871b8",
+      "observed": "Silver open grid and bright cutout continents on a single polished cylindrical post. Three orbital ribbons read at different angles; pole leans left and South America hangs toward center. Behind, pale mirror strips alternate with dark glass almost to street level.",
+      "points": "Sphere bounds roughly x=240–635, y=147–534. Post x≈418–467 at y=600, width ratio 49/395≈0.12. Outermost arc spans x≈182–654 or ≈1.19 diameters. About five parallel gaps from bottom cap to equatorial region; crossings and perspective make exact interval uncertain.",
+      "fit": "Use published width 30 ft (9.14 m), post width 1.12 m and orbit radii 5.41–5.58 m. Estimated 15° lattice, 19° tilt, globe orientation, orbit angles and hub 8.8 m above pavement. Foot of post hidden. Coast shapes adapt the existing simplified unisphere.json, not a traced sculpture."
+    },
+    {
+      "source": "https://www.cityrealty.com/nyc/central-park-west/one-central-park-west-1-central-park-west/6778",
+      "pixels": "https://thumbs.cityrealty.com/assets/smart/x424/webp/5/5d/5df27a10dbc05d69fab609b3a7c743d342780871/1-central-park-west-00.jpg",
+      "credit": "CityRealty; no open license assumed. Reference only.",
+      "size": [
+        318,
+        424
+      ],
+      "date": "Undated, corroboration only",
+      "observed": "Vertical dark and metallic bands rise from the long CPW entrance canopy to the roof. The north return reads as a further run of the same curtain wall."
+    }
+  ],
+  "map": "OpenFreeMap z14/4825/6156 building 1505204522, same ring as surveys/circle-parts.json. Globe: artwork POI 72141779771 at (38,2894), corresponding to https://www.openstreetmap.org/node/7214177977 near 40.7687861,-73.9817311 on plaza below the south projection.",
+  "roof": "USGS NY_NewYorkCity, circle-heights: local sidewalk elevation 23.89 m; full outline median 173.39 m above sidewalk, south projection 173.35 m, mechanical center 177.79 m. Use 173.4 m and 177.8 m above viewer sidewalk at -0.68. Simplify the latter to a central 14 × 24 m box; omit small cuts and isolated plant.",
+  "otherSources": [
+    "https://en.wikipedia.org/wiki/Trump_International_Hotel_and_Tower_(New_York_City)",
+    "https://www.skyscrapercenter.com/building/building/2435"
+  ],
+  "inferred": "Use 44 physical floors as one lobby plus 43 repeated upper levels, not a photo count. Apply CPW ~4 m group rhythm to other edges rounded to whole groups; the 1–1.6 m returns stay plain. Colors interpret glass, metal, tree reflections and sky rather than sampling pixels. Selective lamps are illustrative. No signage, actual subway void, plaza excavation or claim about current door layout.",
+  "check": "CPU projected Batch position/tint triangles from two directions, without renderer lighting. Increased contrast between continents and ribs, separated crossing orbit angles. node --test test/circle-globe.test.js checks frontage, heights, scale, position and budget."
+}

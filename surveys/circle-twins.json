@@ -1,0 +1,108 @@
+{
+  "bin": 1026318,
+  "site": "Deutsche Bank Center (formerly Time Warner Center), Columbus Circle",
+  "reader": "AI-assisted visual reading, 2026-12-28",
+  "method": "Visual readings from Wikimedia Commons 1280px thumbnails, pixel coordinates from top left. Approximate, not rectified. No images or textures distributed.",
+  "photographs": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Deutsche_Bank_Center_(55283846979).jpg",
+      "credit": "Ajay Suresh",
+      "license": "CC BY 4.0",
+      "date": "2026-05-18",
+      "pixels": [
+        1280,
+        1280
+      ],
+      "thumbnailSha256": "641846fabdf101160085e3ea84c4c3a1fa826ac4fbb3a97bd3cab09abf287f6b",
+      "observed": "From the south: thin, tall glass end with a projecting cap, then five deep openings around the bend. At y≈1025 the five spans run roughly x=353–395, 410–465, 482–534, 546–594 and 606–656. The clearest span has about five vertical lights. A second faceted ribbon stands back above the stone band."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Deutsche_Bank_Center,_Columbus_Circle,_New_York_City,_October_2024.jpg",
+      "credit": "NevinThompson",
+      "license": "CC BY-SA 4.0",
+      "date": "2024-10-31",
+      "pixels": [
+        1280,
+        1707
+      ],
+      "thumbnailSha256": "d3008c0baa2290c048f763627d2a8242ed76b90438ab1c6c648ccb7633487d34",
+      "observed": "North return: two repeated window stacks and a third glass corner. At y≈830, first two openings x=353–454 and 511–615 at pitch ≈158 px: opening/pitch about 0.65. Use 0.70 as a shared compromise with the southern arc. Three lights across each, five rows plus street glazing; unbroken glass entrance on the right below the top two rows. Upper blue ribbon and long horizontal lights on 60th."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Time_Warner_Center_by_David_Shankbone.jpg",
+      "credit": "David Shankbone at English Wikipedia",
+      "license": "CC BY 2.5",
+      "date": "2006-08",
+      "pixels": [
+        1280,
+        960
+      ],
+      "thumbnailSha256": "2ad4cf334c6aa86195e4e456749692cf3161a08e1ab1ff657dd9ed7c9d5ab365",
+      "observed": "At night: bright lower galleries, escalators framing entry, dark top of canopy near y=680, opening roughly x=412–854 at that level. Five dark ribs on the underside of the luminous bridge run toward the viewer at x≈475,560,640,723,806 (near y=345); many small warm lights overhead."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Time_Warner_Center_and_CC.jpg",
+      "credit": "Björn Söderqvist",
+      "license": "CC BY-SA 2.0",
+      "date": "2008-11-04",
+      "pixels": [
+        1280,
+        850
+      ],
+      "thumbnailSha256": "265af4e4fbbd389b5d11f177a39e8d7773b5fa39d2774584c76338a9812595fd",
+      "observed": "Across the Circle: grey rim around recessed entrance, x≈579–689 at y=465. Top truss depth about 18 px for a width of 110 px, or 0.16. Five brilliant vertical lines per tower beneath a luminous cap. Check the gap between the two towers above the entrance."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Columbus_Circle_td_10_-_Time_Warner_Center.jpg",
+      "credit": "Tdorante10",
+      "license": "CC BY-SA 4.0",
+      "date": "2018-04-05",
+      "pixels": [
+        1280,
+        853
+      ],
+      "thumbnailSha256": "314d1a276a6e452639bd89d0dbefe34f9372bd38d45ab56791e665cb380923c2",
+      "observed": "Six blades on the south crown between x=545 and 687. Five internal vertical seams at x≈565,588,612,636,660 near y=75. Similar northern blades, dark recessed slit on the inboard edge. The nearer shoulder projects to the left; north shoulder projects right."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:TimeWarnerCenterMarch2015.jpg",
+      "credit": "Anthony Quintano",
+      "license": "CC BY 2.0",
+      "date": "2015-03-21",
+      "pixels": [
+        1280,
+        853
+      ],
+      "thumbnailSha256": "ea0d4345f843aae4febd00535f48e122fedfe043b993336575d44e2f995cc11a",
+      "observed": "Aerial check: two distinct skewed roof parallelograms, stepped tower aprons facing the Circle, lower roof separating towers and a faceted arc. The lanterns surround roof equipment, not a solid roof plane."
+    }
+  ],
+  "dimensions": [
+    {
+      "source": "https://www.sbp.de/en/project/time-warner-center/",
+      "credit": "schlaich bergermann partner, Time Warner Center",
+      "reading": "Outer cable net 26 × 45 m; laminated panes 2.14 × 1.22 m. Do not confuse this with the inclined inner Jazz Wall."
+    },
+    {
+      "source": "https://www.som.com/projects/deutsche-bank-center/",
+      "credit": "Skidmore, Owings & Merrill, Deutsche Bank Center",
+      "reading": "750 ft overall; entrance aligned with 59th Street."
+    },
+    {
+      "source": "https://www.wsp.com/en-us/projects/time-warner-center",
+      "credit": "WSP, Time Warner Center",
+      "reading": "Each tower ends with a 60 ft lantern (18.3 m)."
+    }
+  ],
+  "fit": {
+    "footprint": "Exact rings in circle-parts.json. Edge numbers are zero-based. Reversed edges 28:28 through 28:24 give a 65.4 m five-chord frontage, divided continuously into five bays. North 28:20 is one bay; 28:19 (also 33:15) is the 33.94 m three-bay corner. 33:23 spans 27.34 m behind the forward stone flanks. Center 26 m of glass between approximately 0.67 m jambs.",
+    "massing": "Suppress part 82, an enclosing ring, not a third tower. Preserve the two 228 m tower volumes and 191 m shoulder steps. See circle-heights.json for USGS NY_NewYorkCity checks: independent levels include 14.01 m west strip, 34.36 m north apron, 42.72 m atrium, 41.78 m northeast, 45.42 m south end, 55.32 m link, 96.10 m north inner. Mixed footprints include 56 (102.10 median) and 60 (106.34 median). Heights simplified to whole-metre viewer ordinates; these are not exact elevations relative to the viewer sidewalk at −0.68 m.",
+    "interpretation": "A nominal 21 columns × 19 rows inferred from the glass module, with a 4.32 m truss to reach 45 m above pavement. Six folded leaves per broad lantern face; five luminous seams extend to the shoulder. Upper volumes use shared curtain glass.",
+    "check": "CPU depth-buffer projection of shell and detail triangles toward the 59th Street axis: five openings on the arc, stair enclosure at the south end, two separate crowns. No scene occluders or material shader in this check."
+  },
+  "limits": [
+    "Galleries, stairs, reflections and illumination are suggestions on opaque panels. No signage, current tenant claims or interior geometry.",
+    "Trim depths, doorway spacing, colors and repeated wrapping bands on less-visible returns are inferred; no complete survey of side or rear elevations.",
+    "Lanterns simplified over flat roofs. Laser data support high roof clusters but do not establish every shoulder, blade or coping. Small map overlaps and internal sliver gaps are not redrawn."
+  ]
+}

@@ -1,3 +1,5 @@
+import westViews from './west-views.json' with { type: 'json' }
+
 // Local x east, z south, y up. A fixed NYC latitude keeps model units in meters.
 export const TILE = (40075016.686 * Math.cos((40.72 * Math.PI) / 180)) / 16384
 export const ORIGIN = [4824, 6160]
@@ -57,6 +59,7 @@ function garden(...args) {
 }
 // Retain older shared camera links without advertising these as landmarks.
 export const unlisted = [
+  ...westViews.map((row) => sidewalk(...row)),
   sidewalk('mamouns', "Mamoun's Falafel", 301.733, -1814.336, -112.156, -10, -0.68),
   sidewalk('bens', "Ben's Pizzeria", 315.001, -1818.393, -47.722, -3, -0.68),
   sidewalk('reggio', 'Caffe Reggio', 307.813, -1823.475, -110.884, -11, -0.68),
@@ -178,6 +181,11 @@ export const places = [
     'The Bronx',
   ),
   sidewalk('columbus', 'Columbus Circle', 1837.38, -6008.79, 49, -22, -0.69),
+  sidewalk('circle-west', 'Columbus Circle · Twin towers', 1924.801, -6020.282, -69.53, -36),
+  sidewalk('arts-design', 'Museum of Arts and Design', 1868.17, -6025.375, -164.83, -21, -0.69),
+  sidewalk('circle-north', 'Columbus Circle · Globe', 1889.167, -6108.634, -96.54, -13),
+  sidewalk('park-61', 'Central Park West · West 61st Street', 1939.826, -6152.585, -4.02, -21),
+  sidewalk('century', 'The Century · Central Park West', 1970.853, -6208.561, 7.36, -41),
   {
     name: 'Columbus Monument · Marble figure',
     borough: 'Manhattan',
