@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1013731-34252--276648",
+    "expected": "The Donut Pub",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Donut_Pub_(51352344186).jpg",
+    "date": "2026-12-28",
+    "note": "Eden, Janine and Jim from New York City (2021): At 203 West 14th Street the sign has cool white letters on a near-black ground. The entry is to the right of the display case. The existing solid shade is retained; umbrellas partly hide the dark band beneath the sign.",
+    "style": {
+      "base": "#191b24",
+      "ink": "#dcf8ff",
+      "awning": "flat"
+    }
+  }
+]

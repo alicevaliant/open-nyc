@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1014272-69566--388942",
+    "expected": "Salumeria Biellese",
+    "source": "https://commons.wikimedia.org/wiki/File:Salumeria_Biellese_HDR_2_2021_jeh.jpg",
+    "date": "2026-12-28",
+    "note": "Jim.henderson (2021): White lettering on deep red fabric by the West 29th Street corner. A straight awning stands in for the curved shade at 378 Eighth Avenue; the separate wholesale panel is outside the fit.",
+    "style": {
+      "base": "#9c1830",
+      "ink": "#fff8ef",
+      "awning": "flat"
+    }
+  }
+]

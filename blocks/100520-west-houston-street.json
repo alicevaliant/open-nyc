@@ -10,5 +10,18 @@
       "ink": "#211f21",
       "awning": "none"
     }
+  },
+  {
+    "id": "1008136-12313--156108",
+    "expected": "Hamburger America",
+    "source": "https://commons.wikimedia.org/wiki/File:Hamburger_America_NYC.jpg",
+    "date": "2026-12-28",
+    "note": "Transpoman (2024): The 155 West Houston doorway sits between black-framed windows with gold lettering. The building record uses 153 for a wall shared by more than one shop. The model uses the window colors for the sign and simplifies the double doors.",
+    "style": {
+      "base": "#16191c",
+      "ink": "#f1cd75",
+      "door": "center",
+      "awning": "none"
+    }
   }
 ]

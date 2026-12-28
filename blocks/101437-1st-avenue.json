@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1044373-366339--534146",
+    "expected": "Sushi Seki",
+    "source": "https://commons.wikimedia.org/wiki/File:Sushi_Seki_UES.jpg",
+    "date": "2026-12-28",
+    "note": "Transpoman (2023): At 1143 First Avenue, Sushi Seki has dark lettering on a pale panel and a recessed entrance between two window groups. A simple solid shade suggests the broad cover; the sidewalk posts and string lights are omitted.",
+    "style": {
+      "base": "#ede7df",
+      "ink": "#25303a",
+      "door": "center",
+      "awning": "flat"
+    }
+  }
+]

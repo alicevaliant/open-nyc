@@ -10,5 +10,18 @@
       "ink": "#fffaf2",
       "awning": "none"
     }
+  },
+  {
+    "id": "1016117-108001--262577",
+    "expected": "Laut",
+    "source": "https://commons.wikimedia.org/wiki/File:Laut_NYC.jpg",
+    "date": "2026-12-28",
+    "note": "Transpoman (2023): Gold LAUT lettering sits above a curtained window, with 15 E17 over the glass door on the right. No awning covers the transoms. The charcoal ground takes its tone from the darker window frames, not the reflective glass.",
+    "style": {
+      "base": "#40464a",
+      "ink": "#dfbd73",
+      "door": "right",
+      "awning": "none"
+    }
   }
 ]

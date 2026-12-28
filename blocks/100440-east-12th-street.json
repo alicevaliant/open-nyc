@@ -11,5 +11,17 @@
       "door": "center",
       "awning": "flat"
     }
+  },
+  {
+    "id": "1083482-174514--178277",
+    "expected": "Hearth",
+    "source": "https://commons.wikimedia.org/wiki/File:Hearth_(52414504509).jpg",
+    "date": "2026-12-28",
+    "note": "Eden, Janine and Jim from New York City (2022): The East 12th Street side has a dark sloping awning with small white Hearth lettering. The corner and further windows have similar shades. Only the color scheme is fitted; their spacing and the entrance remain uncertain.",
+    "style": {
+      "base": "#191921",
+      "ink": "#f5f3ed",
+      "awning": "flat"
+    }
   }
 ]

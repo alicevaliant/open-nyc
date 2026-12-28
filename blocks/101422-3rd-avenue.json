@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1043877-347701--586146",
+    "expected": "Vineyard Vines",
+    "source": "https://commons.wikimedia.org/wiki/File:Vineyard_Vines_Storefront_(48089720291).jpg",
+    "date": "2026-12-28",
+    "note": "Ajay Suresh from New York, NY, USA (2019). At East 67th Street the short Third Avenue front has a dark blue awning with pale lettering over a display window. The entrance is at the right corner. The straight door approximates the angled entry; the broad painted side wall is not the model for this sign.",
+    "style": {
+      "base": "#1b2344",
+      "ink": "#faf5ee",
+      "awning": "flat",
+      "door": "right"
+    }
+  }
+]

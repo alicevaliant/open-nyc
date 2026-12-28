@@ -10,5 +10,15 @@
       "ink": "#ff756a",
       "awning": "none"
     }
+  },
+  {
+    "id": "1006799-140460--172434",
+    "expected": "Downtown Social",
+    "source": "https://commons.wikimedia.org/wiki/File:Downtown_Social_(54206338337).jpg",
+    "date": "2026-12-28",
+    "note": "Eden, Janine and Jim from New York City (2024): The board above the doors at 149 Second Avenue has blue backlighting. A rigid soffit with recessed lights is visible below it, not a striped fabric awning. The lighting effect and neighboring staircase are not modeled.",
+    "style": {
+      "awning": "none"
+    }
   }
 ]

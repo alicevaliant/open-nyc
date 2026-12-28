@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1002825--50020--94000",
+    "expected": "Azabu",
+    "source": "https://commons.wikimedia.org/wiki/File:Sushi_Azabu_NYC.jpg",
+    "date": "2026-12-28",
+    "note": "Transpoman (2024): At 428 Greenwich Street the left doors carry a small light metal nameplate. The dark surround and transoms are uncovered. The illustration uses the trim and metal tones, not the size or placement of the plaque.",
+    "style": {
+      "base": "#202a28",
+      "ink": "#eee5ce",
+      "awning": "none"
+    }
+  }
+]

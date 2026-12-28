@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1072390-363404--528876",
+    "expected": "Treadwell Park",
+    "source": "https://commons.wikimedia.org/wiki/File:Treadwell_Park_(51908973255).jpg",
+    "date": "2026-12-28",
+    "note": "Eden, Janine and Jim from New York City (2022). At the First Avenue corner, white Treadwell Park lettering wraps a dark band. The door sits to the right of the raised windows, below a round plaque. The fit keeps the dark band but does not turn the high window guards into sidewalk rails or model the plaque.",
+    "style": {
+      "base": "#23272a",
+      "ink": "#f3f5f4",
+      "door": "right"
+    }
+  }
+]

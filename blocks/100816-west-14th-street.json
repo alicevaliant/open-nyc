@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1015285-68097--257472",
+    "expected": "Golden Krust",
+    "source": "https://commons.wikimedia.org/wiki/File:14th_St_5th_6th_Avs_Mid_td_(2018-03-22)_09_-_Golden_Krust,_Popeyes.jpg",
+    "date": "2026-12-28",
+    "note": "Tdorante10 (2018): Golden Krust has a yellow rounded hood with red lettering over a shadowed recess left of its window. Popeyes is the separate red awning to the right. The caption gives 47 West 14th; the building record gives 49. The entrance depth is unclear.",
+    "style": {
+      "base": "#ffd338",
+      "ink": "#a8272b",
+      "door": "left",
+      "canopy": "round"
+    }
+  }
+]

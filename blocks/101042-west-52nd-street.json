@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1078890-137042--562668",
+    "expected": "Lucky's Famous Burger",
+    "source": "https://commons.wikimedia.org/wiki/File:Luckys_Famous_Burgers_W52_St_jeh.jpg",
+    "date": "2026-12-28",
+    "note": "Jim.henderson (2020): On West 52nd Street, two red-orange shades carry yellow and white Lucky’s Famous Burgers lettering. The entry sits between a window bank and a service window. One solid shade stands in for both sections; the number is not legible.",
+    "style": {
+      "base": "#cf4026",
+      "ink": "#fff4b0",
+      "door": "center",
+      "awning": "flat"
+    }
+  }
+]

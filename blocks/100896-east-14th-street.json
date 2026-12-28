@@ -11,5 +11,17 @@
       "door": "center",
       "awning": "flat"
     }
+  },
+  {
+    "id": "1019510-154653--209617",
+    "expected": "IHOP",
+    "source": "https://commons.wikimedia.org/wiki/File:IHOP_(53817026668).jpg",
+    "date": "2026-12-28",
+    "note": "Eden, Janine and Jim from New York City (2024): A long blue IHOP awning with white lettering runs along East 14th Street, with The Winslow visible farther right. The illustration fits one section only, without the tall sign, extended hood or an inferred change of door.",
+    "style": {
+      "base": "#1265b1",
+      "ink": "#fcfaf2",
+      "awning": "flat"
+    }
   }
 ]

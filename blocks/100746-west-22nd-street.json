@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1013361-40469--343205",
+    "expected": "Chelsea Florist",
+    "source": "https://commons.wikimedia.org/wiki/File:Chelsea_Florist_(51884752821).jpg",
+    "date": "2026-12-28",
+    "note": "Eden, Janine and Jim from New York City (2022): Dark green fabric with pale lettering wraps the corner at 237 Eighth Avenue. The West 22nd Street side by the bike dock has a full-width shade. A straight awning approximates the curved top.",
+    "style": {
+      "base": "#102720",
+      "ink": "#fff3e2",
+      "awning": "flat"
+    }
+  }
+]

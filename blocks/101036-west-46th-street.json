@@ -10,5 +10,17 @@
       "ink": "#fff6ef",
       "canopy": "round"
     }
+  },
+  {
+    "id": "1025016-125317--514333",
+    "expected": "Joe Allen",
+    "source": "https://commons.wikimedia.org/wiki/File:Joe_Allen_326_W46_jeh.jpg",
+    "date": "2026-12-28",
+    "note": "Jim.henderson (2020): At 326 West 46th Street, the rounded dark green canopy reads Joe Allen on the side and 326 on the end in white. The stoops hide much of the lower entrance. The drawing leaves its depth and steps unmodeled.",
+    "style": {
+      "base": "#1e493c",
+      "ink": "#fcf9ed",
+      "canopy": "round"
+    }
   }
 ]

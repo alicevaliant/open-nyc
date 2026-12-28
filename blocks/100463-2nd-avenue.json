@@ -11,5 +11,17 @@
       "awning": "flat",
       "door": "right"
     }
+  },
+  {
+    "id": "1006677-134847--162194",
+    "expected": "Paul's \"Da Burger Joint\"",
+    "source": "https://commons.wikimedia.org/wiki/File:Paul%27s_Da_Burger_Joint_(50429002573).jpg",
+    "date": "2026-12-28",
+    "note": "Eden, Janine and Jim from New York City (2020): The Second Avenue sign is yellow on red above a bright window and a right-hand entrance. The taqueria is to the left. No full-width striped shade is visible. The boundary with the shutter at right is not measured.",
+    "style": {
+      "base": "#b82124",
+      "ink": "#ffed85",
+      "awning": "none"
+    }
   }
 ]

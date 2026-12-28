@@ -9,5 +9,18 @@
       "base": "#276758",
       "ink": "#f5ce62"
     }
+  },
+  {
+    "id": "1005840-172894--138951",
+    "expected": "Superiority Burger",
+    "source": "https://commons.wikimedia.org/wiki/File:Superiority_Burger_NYC.jpg",
+    "date": "2026-12-28",
+    "note": "Transpoman (2023): At 119 Avenue A the tenant name is dark on white below a larger red word. Two curtained bays sit left of the recessed shop door. No fabric awning is visible. Only the tenant lettering sets the colors.",
+    "style": {
+      "base": "#edf1f1",
+      "ink": "#202327",
+      "awning": "none",
+      "door": "right"
+    }
   }
 ]

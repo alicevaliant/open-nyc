@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1083725-207691--568914",
+    "expected": "Russian Tea Room",
+    "source": "https://commons.wikimedia.org/wiki/File:Russian_Tea_Room_entrance.jpg",
+    "date": "2026-12-28",
+    "note": "Tony Hisgett (2018): The Russian Tea Room has white lettering on a red arched canopy above central glass doors and an ornate door at right. This is the West 57th Street frontage, not the West 56th building address. The sketch narrows the canopy and omits poles. Date from EXIF.",
+    "style": {
+      "base": "#b11a26",
+      "ink": "#fff4df",
+      "door": "center",
+      "canopy": "round"
+    }
+  }
+]

@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1088709-57288--366711",
+    "expected": "the Chelsea Bell",
+    "source": "https://commons.wikimedia.org/wiki/File:26th_St_8th_Av_td_(2018-11-23)_02_-_Chelsea_Bell.jpg",
+    "date": "2026-12-28",
+    "note": "Tdorante10 (2018): The Chelsea Bell name glows gold above dark glazing on Eighth Avenue. The door on the right reads 316; 306 is the building record. The view is at night. This sketch leaves out the blade sign and keeps the original width.",
+    "style": {
+      "base": "#272324",
+      "ink": "#f4cc78",
+      "door": "right",
+      "awning": "none"
+    }
+  }
+]

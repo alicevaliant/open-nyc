@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1023755-231036--574435",
+    "expected": "Pret A Manger",
+    "source": "https://api.kartaview.org/2.0/photo/2481733209",
+    "date": "2026-12-28",
+    "note": "CC BY-SA 4.0 © Grab and KartaView Contributors, 2024: on Sixth Avenue near Central Park South, pale letters sit on a dark band above glass doors. No sloping fabric shade is visible. The sign is in shadow. The model omits the separate brass trim and represents just the signed bay.",
+    "style": {
+      "base": "#231f22",
+      "ink": "#e3dcd1",
+      "awning": "none"
+    }
+  }
+]

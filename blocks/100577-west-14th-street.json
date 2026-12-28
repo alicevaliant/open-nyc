@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1009707-63530--256594",
+    "expected": "Foot Locker",
+    "source": "https://commons.wikimedia.org/wiki/File:14th_St_6th_Av_td_(2018-03-22)_02_-_Foot_Locker_(58_West_14th_Street).jpg",
+    "date": "2026-12-28",
+    "note": "Tdorante10 (2018): Red letters on white over the 58W storefront, without a shade. The neighboring 60 door helps identify the West 14th Street building listed as 60. Cars hide the lower entrance.",
+    "style": {
+      "base": "#f0efeb",
+      "ink": "#bc1729",
+      "door": "center",
+      "awning": "none"
+    }
+  }
+]

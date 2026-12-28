@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1039996-341422--494503",
+    "expected": "Neary’s",
+    "source": "https://commons.wikimedia.org/wiki/File:Neary%27s_NYC.jpg",
+    "date": "2026-12-28",
+    "note": "Transpoman (2024). At 358 East 57th Street a green canopy with white lettering covers paneled double doors to the left of a broad window. The stepped door farther left is separate. The sloped awning approximates the fabric, not its exact reach.",
+    "style": {
+      "base": "#07584d",
+      "ink": "#fffdf4",
+      "awning": "flat",
+      "door": "left"
+    }
+  }
+]

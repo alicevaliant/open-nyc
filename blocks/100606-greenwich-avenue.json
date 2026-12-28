@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1010525-27820--245184",
+    "expected": "Semma",
+    "source": "https://commons.wikimedia.org/wiki/File:Semma_NYC.jpg",
+    "date": "2026-12-28",
+    "note": "Transpoman (2024): At 60 Greenwich Avenue, white trim frames ochre lettering on two windows flanking central doors. No outdoor shade. The generic label represents the window lettering, not a separate observed fascia.",
+    "style": {
+      "base": "#f5f3e9",
+      "ink": "#816114",
+      "door": "center",
+      "awning": "none"
+    }
+  }
+]

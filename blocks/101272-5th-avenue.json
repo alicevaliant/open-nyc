@@ -9,5 +9,18 @@
       "base": "#101214",
       "ink": "#bf965d"
     }
+  },
+  {
+    "id": "1035052-248623--541762",
+    "expected": "Prada",
+    "source": "https://commons.wikimedia.org/wiki/File:Prada_storefront_724_Fifth_ave_jeh.jpg",
+    "date": "2026-12-28",
+    "note": "Jim.henderson (2013): At 724 Fifth Avenue, a central entrance separates two Prada displays. The numbered building door is farther right. The drawing uses gray cladding and the darker shadow of metal letters; this 2013 view does not confirm current finishes.",
+    "style": {
+      "base": "#c3c2be",
+      "ink": "#524c49",
+      "door": "center",
+      "awning": "none"
+    }
   }
 ]

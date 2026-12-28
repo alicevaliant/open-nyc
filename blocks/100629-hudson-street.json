@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1076087--9783--294531",
+    "expected": "Starbucks",
+    "source": "https://commons.wikimedia.org/wiki/File:14th_St_9th_Av_Hudson_St_td_(2022-02-07)_25_-_Starbucks_(678_Hudson_Street).jpg",
+    "date": "2026-12-28",
+    "note": "Tdorante10 (2022): The low shop at 678 Hudson has white letters over a multicolored wall with teal behind the name, and a central door. The illustration uses one background tone and omits the pattern and rigid projecting ledge.",
+    "style": {
+      "base": "#326a70",
+      "ink": "#fffdfa",
+      "door": "center"
+    }
+  }
+]

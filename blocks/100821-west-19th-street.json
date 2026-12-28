@@ -10,5 +10,18 @@
       "ink": "#f2e9ce",
       "awning": "none"
     }
+  },
+  {
+    "id": "1015466-89971--289630",
+    "expected": "Tacos Güey",
+    "source": "https://commons.wikimedia.org/wiki/File:Tacos_Guey_(51340205171).jpg",
+    "date": "2026-12-28",
+    "note": "Eden, Janine and Jim from New York City (2021): Tacos Güey appears in red light above a long counter window beside a dark right-hand door. The crop has no street number. The sign colors suggest the glow rather than copying neon or the mural.",
+    "style": {
+      "base": "#322f30",
+      "ink": "#ff655a",
+      "door": "right",
+      "awning": "none"
+    }
   }
 ]

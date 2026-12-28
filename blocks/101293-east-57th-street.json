@@ -11,5 +11,17 @@
       "awning": "none",
       "door": "left"
     }
+  },
+  {
+    "id": "1036053-259631--543634",
+    "expected": "Burberry",
+    "source": "https://commons.wikimedia.org/wiki/File:Burberry_-_Store_(51396234449).jpg",
+    "date": "2026-12-28",
+    "note": "ajay_suresh (2021): Burberry appears in raised white letters over a recessed doorway marked 9 on East 57th Street. The drawing darkens the pale gray panel for contrast and omits the shallow door ledge. It does not extend across the neighboring storefront.",
+    "style": {
+      "base": "#746f73",
+      "ink": "#fffcfa",
+      "awning": "none"
+    }
   }
 ]

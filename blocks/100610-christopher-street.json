@@ -10,5 +10,17 @@
       "ink": "#f8f8ef",
       "awning": "none"
     }
+  },
+  {
+    "id": "1010674-21662--222021",
+    "expected": "Jeffrey's Grocery",
+    "source": "https://commons.wikimedia.org/wiki/File:Jeffrey%27s_Grocery,_Waverly_Place_at_Christopher_Street,_Greenwich_Village,_NYC_(26912283664).jpg",
+    "date": "2026-12-28",
+    "note": "Spencer Means from New York City, USA (2015): The Christopher Street side shows 172 on a blue awning with fine pale stripes. The name is repeated on the window beside the blue door at the Waverly corner. The modeled stripes are broader and the shade extends over the door.",
+    "style": {
+      "base": "#344878",
+      "ink": "#fff0c6",
+      "awning": "striped"
+    }
   }
 ]

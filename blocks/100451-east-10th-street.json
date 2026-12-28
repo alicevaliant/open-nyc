@@ -10,5 +10,18 @@
       "ink": "#fff6e9",
       "awning": "flat"
     }
+  },
+  {
+    "id": "1006410-152044--170700",
+    "expected": "Shabu-Tatsu",
+    "source": "https://commons.wikimedia.org/wiki/File:Shabu_Tatsu_(53943435038).jpg",
+    "date": "2026-12-28",
+    "note": "Eden, Janine and Jim from New York City (2024): Blue lettering sits in the dark transom of the left display. The entrance is between this display and a timber screen, beneath a lit soffit rather than fabric. The pale storefront farther right and secondary red lettering are excluded.",
+    "style": {
+      "base": "#242229",
+      "ink": "#65bcff",
+      "door": "center",
+      "awning": "none"
+    }
   }
 ]
