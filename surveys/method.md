@@ -79,3 +79,24 @@ python3 -B scripts/west_roofs_checks.py
 ```
 
 The second pass needs SciPy and downloads about 230 MB on the first run. Join the two outputs by BIN. It estimates grade from ground returns 1–6 m outside each city footprint and tests a single roof level a metre inside it. Where the address matches a nearby mapped street, the ground sample favors that side. Otherwise it uses the full perimeter. It flags insufficient or sloping ground, sparse returns, partial coverage and mixed heights. Trees, courtyards and changes since the scan can still mislead. These are leads for visual review, not automatic changes to the city. Check the actual map parts, dated photographs and street views before accepting a model.
+
+## Survey a batch
+
+Start with a clean checkout at the commit you want to survey, after `npm ci`. Put the manifest and reports outside the checkout. To draw 50 scattered leads, run:
+
+```sh
+work=$(mktemp -d)
+node scripts/survey-batch.js queue building 50 "$(git rev-parse HEAD)" > "$work/jobs.json"
+```
+
+Use `frontage` instead of `building` for unreviewed sign slots. The draw spreads the work across cells. It does not verify that a map polygon depicts the right building or a sign is current. For a particular street, supply your own `jobs` array in the same format. Include corner buildings and check both sides of each continuous section. Two jobs can share a cell, but not a BIN or a frontage file. Assign shared model changes together.
+
+Return a JSON array with one report per job, in any order. Copy the complete `job` object and the manifest’s `base` commit into each report. Name the visual `reader` and the separate model `author`. Write down what was `observed`, what was `inferred`, what remains `unknown`, the `check.result` (including why a check could not run), and the `next` step. Set `decision` to `keep` for a supported original, `research` for an unresolved question, or `candidate` for a tested change with independent review. A proposed fix with no render yet belongs in research.
+
+A candidate also needs a public HTTPS `source`, evidence `date` (year, year-month or full ISO date), visible `delta` and full `candidate` commit. Record `command`, `passed: true` and that same `candidate` in `check`. In `review`, identify a third `reviewer`, repeat the `candidate` commit and describe the `identity`, `overlay`, `geometry`, `street` and `fallback` checks. See [the sample reports](../test/survey-batch.test.js) for the exact fields.
+
+```sh
+node scripts/survey-batch.js check "$work/jobs.json" "$work/reports.json"
+```
+
+The checker catches missing reports, conflicting assignments and stale receipts. It neither verifies a source nor accepts a model. Open the evidence, reproduce the checks for the relevant method above and inspect the integrated result before merging.
