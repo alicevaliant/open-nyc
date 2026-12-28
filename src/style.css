@@ -293,26 +293,8 @@ footer {
   height: 42px;
   border-radius: 16px;
 }
-#deck button:hover:not(#play) {
+#deck button:hover {
   background: #1823310a;
-}
-#play {
-  width: 98px;
-  background: var(--accent);
-  color: white;
-  font-size: 16px;
-  font-weight: 635;
-  letter-spacing: -0.3px;
-}
-#play:hover {
-  background: #e94c19;
-}
-#play svg {
-  fill: currentColor;
-  stroke-width: 2.6;
-  width: 17px;
-  height: 17px;
-  margin-top: 1px;
 }
 #speed {
   min-width: 92px;
@@ -573,11 +555,6 @@ dd {
     padding: 5px;
     gap: 2px;
     border-radius: 20px;
-  }
-  #play {
-    width: 84px;
-    font-size: 14px;
-    gap: 6px;
   }
   #speed {
     min-width: 75px;

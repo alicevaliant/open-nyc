@@ -38,10 +38,10 @@
       </form>
       <div class="finder-body">
         <div class="postcards" aria-label="City flybys">
-          <button data-tour="river"><span>Bridges · 1:50</span>East River</button>
-          <button data-tour="harbor"><span>Liberty · 1:50</span>New York Harbor</button>
-          <button data-tour="west"><span>North · 1:50</span>Central Park West</button>
-          <button data-tour="east"><span>South · 1:50</span>Fifth Avenue</button>
+          <button data-tour="river"><span>Bridges</span>East River</button>
+          <button data-tour="harbor"><span>Liberty</span>New York Harbor</button>
+          <button data-tour="west"><span>North</span>Central Park West</button>
+          <button data-tour="east"><span>South</span>Fifth Avenue</button>
         </div>
         <div class="finder-guides">
           <button id="park-link">Central Park guide ↗</button
@@ -77,14 +77,9 @@
       <div id="destinations"></div>
     </section>
     <div id="tools">
-      <div id="styles" class="panel" role="group" aria-label="Map style">
-        <button data-style="illustrated" aria-pressed="true" title="Trees, textures and light (V)">
-          Illustrated
-        </button>
-        <button data-style="geometry" aria-pressed="false" title="Inspect shapes without textures (V)">
-          Geometry
-        </button>
-      </div>
+      <button class="panel" id="controls" aria-label="View controls" title="View controls" aria-expanded="false" aria-controls="explore map instruments deck labels help">
+        <i data-icon="sliders"></i>
+      </button>
       <button class="panel" id="light" data-menu="lighting" aria-label="Map style and time of day">
         <i data-icon="day"></i><span>Day</span><i data-icon="down"></i>
       </button>
@@ -102,6 +97,14 @@
       </button>
     </div>
     <section id="lighting" class="panel menu" hidden>
+      <div id="styles" class="panel" role="group" aria-label="Map style">
+        <button data-style="illustrated" aria-pressed="true" title="Trees, textures and light (V)">
+          Illustrated
+        </button>
+        <button data-style="geometry" aria-pressed="false" title="Inspect shapes without textures (V)">
+          Geometry
+        </button>
+      </div>
       <button data-mode="day" aria-pressed="true"><i data-icon="day"></i>Day</button>
       <button data-mode="sunset"><i data-icon="sunset"></i>Sunset</button>
       <button data-mode="night"><i data-icon="night"></i>Night</button>
@@ -273,7 +276,7 @@
         <i data-icon="expand"></i>
       </button>
     </div>
-    <aside>
+    <aside id="instruments">
       <button class="panel" id="north" aria-label="Face north" title="Face north">
         <span>N</span><b></b>
       </button>
@@ -288,7 +291,6 @@
         <button data-speed="2" aria-pressed="true">2×</button><button data-speed="4">4×</button>
       </section>
       <section id="tour" class="panel" aria-label="City flyby" hidden>
-        <button data-toggle>Pause</button>
         <div>
           <strong></strong
           ><select aria-label="Jump to a landmark"></select>
@@ -297,7 +299,7 @@
         ><button data-exit title="Free flight (Esc)" aria-label="Exit flyby">
           <i data-icon="close"></i>
         </button>
-        <input type="range" min="0" step="0.1" aria-label="Flyby position in seconds" />
+        <input type="range" min="0" step="0.1" aria-label="View along the route" />
       </section>
       <div id="deck" class="panel">
         <div id="lens" hidden>
@@ -305,9 +307,6 @@
           <button id="lens-reset" aria-label="Reset zoom" title="Reset zoom">1×</button>
           <button id="lens-in" aria-label="Zoom in" title="Zoom in"><i data-icon="plus"></i></button>
         </div>
-        <button id="play" title="Start or pause flight (Space)">
-          <i data-icon="play"></i><span>Fly</span>
-        </button>
         <button id="speed" data-menu="speeds" title="Flight speed (hold Shift to boost)">
           <i data-icon="gauge"></i><span>2×</span><i data-icon="down"></i>
         </button>
@@ -367,7 +366,7 @@
       <h2>Getting around</h2>
       <p>
         Choose Explore for walks and flybys, or search an NYC address. Drag to orbit it and scroll or
-        pinch to zoom. Fly or use WASD to leave orbit. Recenter to return.
+        pinch to zoom. Use WASD to leave orbit. Recenter to return.
       </p>
       <dl>
         <dt>Explore / Search</dt>
@@ -389,17 +388,13 @@
         <dt>Zoom in / out</dt>
         <dd>Scroll · Pinch</dd>
         <dt>Illustrated / Geometry</dt>
-        <dd>V · Sun or moon menu on mobile</dd>
+        <dd>V · Sun or moon menu</dd>
         <dt>Turn left / right</dt>
         <dd>A D</dd>
         <dt>Ascend / descend</dt>
         <dd>E Q · + −</dd>
         <dt>Triple flight speed</dt>
         <dd>Hold Shift</dd>
-        <dt>Fly or walk / pause</dt>
-        <dd>Space</dd>
-        <dt>Top-down map &amp; layers</dt>
-        <dd>M</dd>
         <dt>Block atlas</dt>
         <dd>B</dd>
         <dt>Reset view</dt>

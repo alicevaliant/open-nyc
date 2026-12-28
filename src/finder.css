@@ -255,7 +255,7 @@
 }
 #tour {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  grid-template-columns: minmax(0, 1fr) auto auto;
   align-items: center;
   gap: 5px 11px;
   padding: 10px 12px 4px;
@@ -286,11 +286,6 @@
   font-size: 13px;
   border-radius: 11px;
   padding: 0 8px;
-}
-#tour [data-toggle] {
-  background: var(--accent);
-  color: white;
-  width: 68px;
 }
 #tour [data-flip] {
   background: #e0ebe6;
@@ -401,9 +396,6 @@
   #tour button {
     font-size: 11px;
   }
-  #tour [data-toggle] {
-    width: 53px;
-  }
 }
 @media (max-width: 395px) {
   #home {
@@ -450,5 +442,36 @@
 @media (max-width: 345px) {
   .finder-filter button {
     padding: 0 5px;
+  }
+}
+
+/* The view stays clear until the viewer asks for the instruments. */
+#controls[aria-expanded='true'] {
+  background: var(--ink);
+  color: white;
+}
+body:not(.instruments) :is(#map, #explore, #hint, #labels, #help, #instruments),
+body:not(.instruments, .walking) #deck {
+  display: none;
+}
+body:not(.instruments).walking #deck {
+  padding: 4px;
+  border-radius: 18px;
+}
+body:not(.instruments).walking #lens button,
+body:not(.instruments).walking #reset {
+  height: 36px;
+  width: 38px;
+}
+@media (max-width: 745px) {
+  .instruments #tools {
+    flex-wrap: wrap;
+    width: 84px;
+  }
+  .instruments #lighting {
+    top: calc(var(--pad) + 96px);
+  }
+  body:not(.instruments) #searchbox {
+    width: min(245px, 100vw - 260px);
   }
 }

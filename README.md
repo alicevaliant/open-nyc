@@ -16,7 +16,7 @@ Open **Explore → Shops** for [Strand Book Store](https://alicevaliant.github.i
 
 Try the [East River](https://alicevaliant.github.io/open-nyc/#tour=river) at **Sunset**. Fly over the Williamsburg Bridge, then drop below the decks of the Manhattan and Brooklyn bridges. The [New York Harbor](https://alicevaliant.github.io/open-nyc/#tour=harbor) flight circles past the Statue of Liberty and climbs over the Staten Island Ferry toward Lower Manhattan.
 
-Fly north along [Central Park West](https://alicevaliant.github.io/open-nyc/#tour=west) or south along [Fifth Avenue](https://alicevaliant.github.io/open-nyc/#tour=east). Each flight takes 1 minute 50 seconds. Pick a landmark in the player to pause at a view, or drag the slider. Press **Esc** or drag the scene to take over the camera. With reduced motion enabled, press **Play** to start.
+Fly north along [Central Park West](https://alicevaliant.github.io/open-nyc/#tour=west) or south along [Fifth Avenue](https://alicevaliant.github.io/open-nyc/#tour=east). Pick a landmark or drag the slider to choose a view. The camera stays where you leave it. Press **Esc** or drag the scene to take over the camera.
 
 Select a screenshot to open that view. Use the sun menu for **Sunset** or **Night**. The hosted subway view uses a saved sample; run locally for live feeds.
 
@@ -35,7 +35,7 @@ npm ci
 npm run dev
 ```
 
-Open http://127.0.0.1:5180/. Pick the correct borough and ZIP from the results. Drag to orbit the building and scroll or pinch to zoom. **Fly** or WASD leaves orbit. Press **R** or **Recenter** to return. In free flight, use W/S to move forward or back, A/D to turn left or right, use E/Q to climb or descend, and press Space to cruise or pause. Flight starts at 2×. Hold Shift to triple the selected speed and release it to slow back down. The camera can pass through buildings.
+Open http://127.0.0.1:5180/. Pick the correct borough and ZIP from the results. Drag to orbit the building and scroll or pinch to zoom. WASD leaves orbit. Press **R** or **Recenter** to return. In free flight, use W/S to move forward or back, A/D to turn left or right, and E/Q to climb or descend. Flight starts at 2×. Hold Shift to triple the selected speed and release it to slow back down. The camera can pass through buildings.
 
 Landmark search includes local aliases like **FiDi**, **5th & 34th** and **ESB**. Use the arrow keys and Enter to pick a result. The normal viewer sends unmatched address queries to NYC Planning GeoSearch. It requests nearby building and tree records from NYC Open Data, city imagery and survey geometry from ArcGIS, and vector map tiles from OpenFreeMap beyond the bundled area. These services can infer the area being viewed.
 
@@ -137,7 +137,7 @@ At [Hamilton Grange Library](https://alicevaliant.github.io/open-nyc/#walk=grang
 
 In Illustrated, green signs use the name of a nearby street running parallel to the sign. Where the map gives no clear match, the pole has no sign. The signs and their locations are illustrations, not a city sign inventory.
 
-Try [Fifth Avenue at 34th Street](https://alicevaliant.github.io/open-nyc/#walk=fifth) or compare [Hudson Avenue storefronts](https://alicevaliant.github.io/open-nyc/#walk=brooklyn) with [Pacific Street brownstones](https://alicevaliant.github.io/open-nyc/#walk=brownstones). From flight or an address, choose **Walk** (G) to look for a clear sidewalk within 180 m. Drag or use the arrows to look around. W/S moves forward or back, A/D turns, Shift runs, and Space walks forward until paused. **Fly up** or G restores the previous view. The street readout uses nearby named map lines, so it can miss an intersection or name a parallel road.
+Try [Fifth Avenue at 34th Street](https://alicevaliant.github.io/open-nyc/#walk=fifth) or compare [Hudson Avenue storefronts](https://alicevaliant.github.io/open-nyc/#walk=brooklyn) with [Pacific Street brownstones](https://alicevaliant.github.io/open-nyc/#walk=brownstones). From flight or an address, open **View controls** (sliders) and choose **Walk** (G) to look for a clear sidewalk within 180 m. Drag or use the arrows to look around. W/S moves forward or back, A/D turns, and Shift runs. **Fly up** or G restores the previous view. The street readout uses nearby named map lines, so it can miss an intersection or name a parallel road.
 
 Tap a building on foot, or press **I** to inspect the center of the view. The card shows available city records for the building you hit, up to 130 m away. Try 52 Hudson Avenue: the Landmarks Preservation Commission (LPC) lists brick, brownstone and Greek Revival. **Esc** closes the card.
 

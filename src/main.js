@@ -71,7 +71,6 @@ let selected = linkedPlace() || places[0]
 const p = initial && !initial.error ? frameAddress(initial) : { ...selected.view },
   keys = new Set()
 let travel = null,
-  cruising = false,
   speed = Number($('[data-speed][aria-pressed="true"]').dataset.speed),
   boosted = false,
   mode = 'day'
@@ -174,7 +173,6 @@ async function select(r) {
   wheel.stop()
   clearSelection()
   closeMenus()
-  cruise(false)
   travel = null
   request = new AbortController()
   const { signal } = request
@@ -276,17 +274,9 @@ function releaseControls() {
   keys.clear()
   setBoost(false)
 }
-function cruise(on) {
-  cruising = on
-  $('#play').hidden = walking && !on
-  icon($('#play i'), on ? 'pause' : 'play')
-  $('#play span').textContent = on ? 'Pause' : 'Fly'
-  invalidate()
-}
 function jump(to) {
   tour.stop()
   wheel.stop()
-  cruise(false)
   const distance = Math.hypot(to.x - p.x, to.z - p.z)
   const duration = reducedMotion.matches ? 0 : Math.min(3600, 750 + distance * 0.26)
   travel = { from: { ...p }, to, start: performance.now(), duration }
@@ -298,27 +288,15 @@ function visit(place) {
   clearSelection()
   if (place.tour) {
     releaseControls()
-    cruise(false)
     travel = null
     canvas.focus()
     tour.start(place.tour)
   } else jump(place.view)
 }
-function play() {
-  cancelGlide()
-  if (tour.active) return tour.toggle()
-  if (dropTarget) return
-  wheel.stop()
-  travel = null
-  if (!walking) unlock()
-  cruise(!cruising)
-}
-$('#play').onclick = play
 $('#home').onclick = () => visit(places[0])
 $('#reset').onclick = () => {
   if (!walking) return focus ? recenter() : visit(selected)
   releaseControls()
-  cruise(false)
   closeBuilding()
   Object.assign(p, flight.start)
   magnify(view.camera, view.camera.zoom)
@@ -353,8 +331,6 @@ $('#labels').onclick = (e) => {
 }
 $('#help').onclick = () => {
   releaseControls()
-  cruise(false)
-  tour.pause()
   guide.showModal()
 }
 
@@ -374,7 +350,7 @@ function destination(place) {
     if (place.walk) toggleWalk()
   }
 }
-const tour = flyby($('#tour'), p, invalidate, reducedMotion, destination)
+const tour = flyby($('#tour'), p, invalidate, destination)
 const guideButton = $('#park-switch')
 const gardenGuide = $('#park-guide')
 function switchGuide(on) {
@@ -397,9 +373,7 @@ guideButton.onclick = () => switchGuide(gardenGuide.hidden)
 const openCity = directory($('#boroughs'), destination)
 $('#open-city').hidden = localOnly
 function openAreas(park) {
-  tour.pause()
   releaseControls()
-  cruise(false)
   closeMenus()
   switchGuide(park)
   openCity()
@@ -408,8 +382,6 @@ $('#open-city').onclick = () => openAreas(false)
 const openFinder = finder($('#finder'), p, destination, openAreas, localOnly)
 $('#browse').onclick = () => {
   releaseControls()
-  cruise(false)
-  tour.pause()
   closeMenus()
   openFinder()
 }
@@ -429,9 +401,7 @@ const closeSearch = search({
   },
   localOnly,
   onOpen() {
-    tour.pause()
     releaseControls()
-    cruise(false)
   },
   visit: destination,
   select,
@@ -444,13 +414,14 @@ function closeMenus() {
   }
 }
 const styles = $('#styles')
-const compact = matchMedia('(max-width: 1050px)')
-function placeStyles() {
-  const parent = compact.matches ? $('#lighting') : $('#tools')
-  parent.prepend(styles)
+const controls = $('#controls')
+function instruments(show) {
+  closeMenus()
+  document.body.classList.toggle('instruments', show)
+  controls.setAttribute('aria-expanded', String(show))
+  invalidate()
 }
-placeStyles()
-compact.addEventListener('change', placeStyles)
+controls.onclick = () => instruments(!document.body.classList.contains('instruments'))
 function setStyle(style) {
   const illustrated = style === 'illustrated'
   for (const button of styles.children)
@@ -530,15 +501,7 @@ canvas.onpointerleave = clearPreview
 addEventListener('resize', clearPreview)
 function preview(e) {
   clearPreview()
-  if (
-    !walking ||
-    e.pointerType !== 'mouse' ||
-    pointers.size ||
-    gliding ||
-    cruising ||
-    keys.size ||
-    wheel.active
-  )
+  if (!walking || e.pointerType !== 'mouse' || pointers.size || gliding || keys.size || wheel.active)
     return
   previewTimer = setTimeout(() => {
     const path = groundPath(screenPoint(e.x, e.y))
@@ -552,7 +515,6 @@ async function inspectBuilding(x, y, allowMove = false) {
   const station = rail?.pick(ndc)
   if (station) return showSubway(station, true)
   const hit = pickBuilding(view.camera, ndc, view.nearbyBuildings())
-  if (cruising) cruise(false)
   if (!hit) {
     if (!allowMove || keys.size) return
     const path = groundPath(ndc)
@@ -689,10 +651,8 @@ async function openPlan(year) {
   cleanMap()
   const session = mapSession
   const start = walking ? { ...p } : aimPoint()
-  tour.pause()
   releaseControls()
   cancelGlide()
-  cruise(false)
   closeMenus()
   plan.showModal()
   $('#plan-status').textContent = 'Opening map…'
@@ -707,9 +667,7 @@ async function openPlan(year) {
 }
 const showAtlas = atlas(view, select, flyAbove)
 $('#open-atlas').onclick = () => {
-  tour.pause()
   releaseControls()
-  cruise(false)
   closeMenus()
   closeSubway()
   showAtlas(walking ? p : aimPoint())
@@ -737,12 +695,10 @@ function walkUI() {
   $('#walk').setAttribute('aria-pressed', String(walking))
   $('#walk span').textContent = walking ? 'Fly up' : dropTarget ? 'Cancel' : 'Walk'
   $('#walk').title = walking ? 'Return to flight (G)' : 'Walk nearby (G)'
-  $('#play').title = walking ? 'Walk or pause (Space)' : 'Start or pause flight (Space)'
   $('#street-name').hidden = !walking
   $('#lens').hidden = !walking
   $('#height').hidden = walking
   releaseControls()
-  cruise(false)
 }
 function leaveWalk() {
   closeBuilding()
@@ -837,6 +793,8 @@ addEventListener('keydown', (e) => {
   const k = e.key.toLowerCase()
   if (rail?.below && [' ', '=', '+', '-', 'b', 'e', 'q'].includes(k)) return
   if (k === 'escape') {
+    if (document.querySelector('.menu:not([hidden])')) return closeMenus()
+    if (document.body.classList.contains('instruments')) return instruments(false)
     if (tour.active) {
       closeMenus()
       return tour.stop()
@@ -850,7 +808,6 @@ addEventListener('keydown', (e) => {
     if (flight) leaveWalk()
     wheel.stop()
     closeMenus()
-    cruise(false)
     travel = null
     return
   }
@@ -889,9 +846,6 @@ addEventListener('keydown', (e) => {
       }
     }
     invalidate()
-  } else if (k === ' ') {
-    if (e.target.matches('button:focus-visible') && e.target !== $('#play')) return
-    if (!e.repeat) play()
   } else if (walking && k === 'i') {
     if (!e.repeat) inspectBuilding(innerWidth / 2, innerHeight / 2)
   } else if (k === 'g') {
@@ -916,9 +870,7 @@ addEventListener('keyup', (e) => {
 addEventListener('blur', releaseControls)
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) {
-    tour.pause()
     releaseControls()
-    cruise(false)
   }
 })
 
@@ -1002,24 +954,23 @@ function advance(dt) {
   const lens = walking ? view.camera.zoom : 1
   p.yaw += turn / lens
   p.pitch += tilt / lens
-  if (walking) return walker.move(forward + (cruising ? 1 : 0), 0, dt, boosted)
+  if (walking) return walker.move(forward, 0, dt, boosted)
   const step = dt * flightSpeed()
   p.y += climb * step * 125
   const amount = step * (55 + p.y * 0.14)
-  move(p, amount * (forward + (cruising ? 0.64 : 0)), 0)
+  move(p, amount * forward, 0)
 }
 function frame(t) {
   requested = false
   const dt = Math.min(0.12, (t - last) / 1000)
   last = t
-  if (tour.active) tour.tick(dt)
-  else if (travel) {
+  if (travel) {
     const progress = travel.duration ? Math.max(0, Math.min(1, (t - travel.start) / travel.duration)) : 1
     Object.assign(p, interpolate(travel.from, travel.to, progress))
     if (progress === 1) travel = null
   } else if (gliding) {
     if (!gliding(reducedMotion.matches ? Infinity : t)) cancelGlide()
-  } else if (keys.size || cruising) {
+  } else if (keys.size) {
     advance(Math.max(0, dt))
   }
   if (wheel.active) {
@@ -1027,7 +978,7 @@ function frame(t) {
     wheelTime = t
     zoom(wheelX, wheelY, wheel.step(elapsed))
   }
-  const moving = !!gliding || tour.playing || cruising || keys.size > 0 || wheel.active
+  const moving = !!gliding || keys.size > 0 || wheel.active
   const status = view.draw(p, t, dropTarget || travel?.to, mode, moving)
   if (gliding) showTarget(targetPoint)
   if (dropTarget) tryLanding(status.pending)
@@ -1055,7 +1006,7 @@ function frame(t) {
   else $('#height span').textContent = Math.round(p.y) + ' m'
   $('#north b').style.transform = `rotate(${-p.yaw}rad)`
   if (!tour.active) {
-    drawMap(selected?.id ? selected : null)
+    if (document.body.classList.contains('instruments')) drawMap(selected?.id ? selected : null)
     if (!walking) showLabels()
   }
   if (travel || moving) invalidate()
@@ -1069,7 +1020,6 @@ function subwayLink() {
 function goToStation(to) {
   clearSelection()
   releaseControls()
-  cruise(false)
   travel = null
   Object.assign(p, to)
   canvas.focus()
@@ -1121,7 +1071,6 @@ async function showSubway(id, platform = false) {
     request = ++railRequest
   closeMenus()
   clearSelection()
-  cruise(false)
   releaseControls()
   $('#rail-status').textContent = 'Loading subway…'
   $('#rail-panel').hidden = false

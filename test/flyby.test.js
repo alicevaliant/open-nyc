@@ -38,7 +38,7 @@ test('Explore has distinct walkable picks in every borough', () => {
   for (const p of featured) assert.ok(p.walk && Number.isFinite(p.x) && Number.isFinite(p.z))
 })
 
-test('reduced motion starts paused, scrubbing stops motion and free flight retains the exact pose', (t) => {
+test('landmarks and slider select fixed views, free flight retains the exact pose', (t) => {
   const nodes = new Map()
   const panel = {
     querySelector(key) {
@@ -69,15 +69,12 @@ test('reduced motion starts paused, scrubbing stops motion and free flight retai
     panel,
     pose,
     () => {},
-    { matches: true },
     (t) => (next = t.tour),
   )
   for (const { tour, view } of tours) {
     player.start(tour)
     panel.querySelector('[data-flip]').onclick()
     assert.equal(next, { east: 'west', west: 'east', river: 'harbor', harbor: 'river' }[tour])
-    player.tick(5)
-    assert.equal(player.playing, false)
     assert.deepEqual(pose, view)
     for (const [i, option] of chapter.options.entries()) {
       chapter.value = option.value
@@ -85,18 +82,9 @@ test('reduced motion starts paused, scrubbing stops motion and free flight retai
       assert.equal(chapter.selectedIndex, i, option.label)
       assert.deepEqual(pose, routeCamera(tour, Number(option.value) / range.max))
     }
-    player.toggle()
-    player.tick(range.max)
-    assert.equal(player.playing, false)
-    assert.equal(panel.querySelector('[data-toggle]').textContent, 'Replay')
-    player.toggle()
-    assert.deepEqual(pose, view)
     range.value = '55'
     range.oninput()
-    player.tick(1)
-    assert.equal(player.playing, false)
     player.stop()
-    player.tick(1)
     assert.equal(player.active, false)
     assert.deepEqual(pose, routeCamera(tour, 0.5))
   }

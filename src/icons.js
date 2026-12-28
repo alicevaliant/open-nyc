@@ -17,8 +17,8 @@ const paths = {
   close: 'M6 6l12 12M6 18 18 6',
   plus: 'M12 4v16M4 12h16',
   minus: 'M4 12h16',
-  play: 'M6 4 20 12 6 20Z',
-  pause: 'M6 5h4v14H6ZM15 5h4v14h-4Z',
+  sliders:
+    'M3 7h4m5 0h9M3 17h9m5 0h4M7 7a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0M12 17a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0',
   gauge: 'M3 19a10 10 0 1 1 18 0H3Zm9-5 5-6M13 14a1 1 0 1 1-2 0 1 1 0 1 1 2 0Z',
   height: 'M12 2v20m-4-4 4 4 4-4M8 6l4-4 4 4M3 12h3m12 0h3',
   reset: 'M3 11a9 9 0 1 1 2.3 7M3 4v7h7',

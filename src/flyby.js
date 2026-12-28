@@ -112,59 +112,37 @@ export const tours = Object.entries(routes).map(([side, route]) => {
   }
 })
 
-// One clock: the existing frame loop supplies dt and caps long gaps. No
-// timer runs while paused, hidden or inspecting the destination finder.
-export function flyby(panel, camera, invalidate, reducedMotion, visit) {
+// A view changes only when the user picks a landmark, side or slider position.
+export function flyby(panel, camera, invalidate, visit) {
   const range = panel.querySelector('input'),
     title = panel.querySelector('strong'),
     chapter = panel.querySelector('select')
-  const play = panel.querySelector('[data-toggle]')
-  let side,
-    elapsed = 0,
-    playing = false
-  function pause() {
-    playing = false
-    play.textContent = elapsed >= duration ? 'Replay' : 'Play'
-  }
-  function toggle() {
-    if (playing) return pause()
-    if (elapsed >= duration) seek(0)
-    playing = true
-    play.textContent = 'Pause'
-    invalidate()
-  }
+  let side
   function seek(seconds) {
-    elapsed = clamp(seconds, 0, duration)
+    const elapsed = clamp(seconds, 0, duration)
     const progress = elapsed / duration
     Object.assign(camera, routeCamera(side, progress))
     range.value = elapsed
     const index = routes[side].chapters.findLastIndex(([offset]) => offset <= elapsed)
     if (chapter.selectedIndex !== index) chapter.selectedIndex = index
-    if (elapsed === duration) pause()
   }
   function stop() {
     if (!side) return
     side = null
-    playing = false
     panel.hidden = true
     document.body.classList.remove('touring')
     invalidate()
   }
-  play.onclick = toggle
   panel.querySelector('[data-exit]').onclick = stop
   const flip = panel.querySelector('[data-flip]')
   flip.onclick = () => visit(tours.find((t) => t.tour === routes[side].pair))
-  chapter.onpointerdown = pause
-  chapter.onfocus = pause
   chapter.onchange = () => {
     seek(Number(chapter.value))
-    pause()
     invalidate()
   }
   range.max = duration
   range.oninput = () => {
     seek(Number(range.value))
-    pause()
     invalidate()
   }
   return {
@@ -178,21 +156,11 @@ export function flyby(panel, camera, invalidate, reducedMotion, visit) {
       panel.hidden = false
       document.body.classList.add('touring')
       seek(0)
-      pause()
-      if (!reducedMotion.matches) toggle()
       invalidate()
     },
     get active() {
       return !!side
     },
-    get playing() {
-      return playing
-    },
-    tick(dt) {
-      if (playing) seek(elapsed + Math.max(0, dt))
-    },
-    pause,
-    toggle,
     stop,
   }
 }
