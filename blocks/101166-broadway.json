@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1030728-188174--746646",
+    "expected": "Citarella",
+    "source": "https://commons.wikimedia.org/wiki/File:Fairway_Citarella_Bwy_75_jeh.jpg",
+    "date": "2026-12-28",
+    "note": "Jim.henderson, Commons, 10 July 2010. The Broadway face beside Fairway at the mapped 2135 corner has red letters on a light fascia. Only the lettering color is targeted. The awning stays flat and light in the shared model rather than the separate black fabric shown; the entrance is partly hidden.",
+    "style": {
+      "base": "#edece6",
+      "ink": "#bd3725",
+      "awning": "flat"
+    }
+  }
+]

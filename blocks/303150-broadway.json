@@ -1,0 +1,16 @@
+[
+  {
+    "id": "3071867-571900-182057",
+    "expected": "Skytown",
+    "source": "https://toycritic.medium.com/nyc-subway-restaurant-tour-part-v-buntopia-brooklyn-broadway-80f7b0750722",
+    "date": "2026-12-28",
+    "note": "Mark Fleischmann, Medium, published 11 Oct 2024. At 921 Broadway near Melrose, pale Skytown letters appear on a dark solid awning over a centered entrance between warm-toned window frames. Colors estimated in shade. The separate red door finish and sidewalk furniture are not modeled.",
+    "style": {
+      "base": "#423e41",
+      "ink": "#f3e6d1",
+      "frame": "#a27a51",
+      "door": "center",
+      "awning": "flat"
+    }
+  }
+]

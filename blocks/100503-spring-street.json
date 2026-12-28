@@ -11,5 +11,17 @@
       "awning": "flat",
       "door": "right"
     }
+  },
+  {
+    "id": "1007793-8546--124261",
+    "expected": "Spring Street",
+    "source": "https://commons.wikimedia.org/wiki/File:Dominique_Ansel_Bakery.jpg",
+    "date": "2026-12-28",
+    "note": "LittleT889, Wikimedia Commons, 2021: Immediately right of the yellow bakery shade, 187 and the end of “...REET WINE SHOP” appear in white on a solid dark green awning. The bakery shade hides the start of the name. The model approximates the curved fabric with a slope. The doorway is partly obscured.",
+    "style": {
+      "base": "#1f4239",
+      "ink": "#f2f2eb",
+      "awning": "flat"
+    }
   }
 ]

@@ -11,5 +11,17 @@
       "awning": "none",
       "door": "right"
     }
+  },
+  {
+    "id": "1010035--13492--213511",
+    "expected": "Village Square Pizza",
+    "source": "https://commons.wikimedia.org/wiki/File:Red_Paper_Clip_NYC.jpg",
+    "date": "2026-12-28",
+    "note": "Transpoman (2024): The Village Square Pizza neon identifies the left edge of the view beside Red Paper Clip and the door numbered 120 Christopher. The visible fascia has white script on gray and no shade over the window. The entrance at 118 is out of frame; no neon or door detail is inferred.",
+    "style": {
+      "base": "#726f70",
+      "ink": "#fafafa",
+      "awning": "none"
+    }
   }
 ]

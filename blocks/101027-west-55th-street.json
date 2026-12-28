@@ -10,5 +10,17 @@
       "ink": "#453426",
       "canopy": "round"
     }
+  },
+  {
+    "id": "1024889-173137--572068",
+    "expected": "Nocello",
+    "source": "https://commons.wikimedia.org/wiki/File:Soup_kitchen.jpg",
+    "date": "2026-12-28",
+    "note": "יאיר הנווט, Wikimedia Commons, 2024: Nocello appears in pale script on a solid dark brown shade immediately right of Soup Kitchen on West 55th. The adjacent names locate the shop; the number is not visible. The right end is cropped. Color and slope are approximate; the door and frame finish are unclear.",
+    "style": {
+      "base": "#403633",
+      "ink": "#f1e4cf",
+      "awning": "flat"
+    }
   }
 ]

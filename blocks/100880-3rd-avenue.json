@@ -8,5 +8,18 @@
     "style": {
       "base": "#263e79"
     }
+  },
+  {
+    "id": "1018080-181216--290869",
+    "expected": "Dog & Bone",
+    "source": "https://commons.wikimedia.org/wiki/File:25th_St_3rd_Av_01_-_Fitzgerald%27s_Pub.jpg",
+    "date": "2026-12-28",
+    "note": "Tdorante10 (2018), Third Avenue at E 25th: Dog & Bone has a white panel with dark letters, a dark surround and a striped shade right of the blue pub. The corner and neighbor locate the 338 slot; the numeral is not readable. The model simplifies the stripes and omits the side return. No doorway or present-day claim.",
+    "style": {
+      "base": "#efefed",
+      "ink": "#16161c",
+      "frame": "#1c1920",
+      "awning": "striped"
+    }
   }
 ]

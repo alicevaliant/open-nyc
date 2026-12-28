@@ -22,5 +22,18 @@
       "door": "center",
       "awning": "none"
     }
+  },
+  {
+    "id": "1035053-250005--544255",
+    "expected": "Mikimoto",
+    "source": "https://www.nyc.gov/assets/lpc/downloads/pdf/presentation-materials/20261110/730-Fifth-Avenue.pdf#page=6",
+    "date": "2026-12-28",
+    "note": "Photo: Crown Building master plan, NYC LPC, sheet 5 (14 Oct 2026; photographer and capture date not supplied). At 730 Fifth, MIKIMOTO sits between Chanel and BVLGARI. White letters cross a charcoal band above dark glazing and a centered doorway without an awning. The illustration compresses the tall bay.",
+    "style": {
+      "base": "#242426",
+      "ink": "#f8f7f4",
+      "door": "center",
+      "awning": "none"
+    }
   }
 ]
