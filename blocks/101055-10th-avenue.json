@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1026472-87559--535157",
+    "expected": "Kochi",
+    "source": "https://commons.wikimedia.org/wiki/File:Kochi_Restaurant_NYC_2023.jpg",
+    "date": "2026-12-28",
+    "note": "Transpoman (2023): The 652 entry sits between two windows, with white lettering on dark glass and a dark fabric awning above. The model keeps a solid shade rather than copying the folds. The name is on the door, not a full-width sign.",
+    "style": {
+      "base": "#34363a",
+      "ink": "#f2f1ea",
+      "door": "center",
+      "awning": "flat"
+    }
+  }
+]

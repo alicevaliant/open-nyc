@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1088431--11991--128971",
+    "expected": "Vestry",
+    "source": "https://commons.wikimedia.org/wiki/File:Vestry_NYC.jpg",
+    "date": "2026-12-28",
+    "note": "Transpoman, 2024: At 246 Spring Street, gold plaques with dark letters punctuate a navy canopy above gold window lettering. The illustration uses the dominant navy and gold as field and accent, not a copy of the plaques. The canopy depth and door alignment are approximate.",
+    "style": {
+      "base": "#202b49",
+      "ink": "#f2c35d",
+      "awning": "flat"
+    }
+  }
+]

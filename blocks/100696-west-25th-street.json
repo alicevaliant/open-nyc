@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1080311--6282--395462",
+    "expected": "Agora Gallery",
+    "source": "https://commons.wikimedia.org/wiki/File:Agora_storefront_530_W25_jeh.jpg",
+    "date": "2026-12-28",
+    "note": "Jim.henderson, 2017: The 530 West 25th Street view shows a left metal door and uncovered window, with pale lettering on a dark gray projecting sign. The gallery slot adjoins 532 within the larger footprint listed as 516. The number is not visible.",
+    "style": {
+      "base": "#4b505d",
+      "ink": "#faf9f5",
+      "door": "left",
+      "awning": "none"
+    }
+  }
+]

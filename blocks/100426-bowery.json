@@ -1,0 +1,12 @@
+[
+  {
+    "id": "1005712-92638--96915",
+    "expected": "Sunshine Hotel",
+    "source": "https://commons.wikimedia.org/wiki/File:Sunshine_Hotel_jeh.jpg",
+    "date": "2026-12-28",
+    "note": "jim.henderson, 2019: SUNSHINE and 245 mark the far-right door, beside arched windows with a retail lease notice. Only the door position is fitted. The small plaque does not support treating the whole facade as a hotel sign.",
+    "style": {
+      "door": "right"
+    }
+  }
+]

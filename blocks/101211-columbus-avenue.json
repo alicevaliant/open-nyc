@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1031977-244430--768748",
+    "expected": "Patagonia",
+    "source": "https://commons.wikimedia.org/wiki/File:Patagonia_shop_in_Upper_West_Side,_New_York_City_in_2014.jpg",
+    "date": "2026-12-28",
+    "note": "Sam Beebe (2014): The Columbus Avenue shop has white letters on a warm clay-colored arch, with a recessed door between two windows. The straight sign approximates the arch; the recess and later changes are not modeled.",
+    "style": {
+      "base": "#a65841",
+      "ink": "#fffaf3",
+      "door": "center",
+      "awning": "none"
+    }
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1008099-4099--151890",
+    "expected": "King",
+    "source": "https://commons.wikimedia.org/wiki/File:King_NYC.jpg",
+    "date": "2026-12-28",
+    "note": "Transpoman, 2024: The 18 King Street corner has cream fabric over dark green window frames, with KING near the end of the valance. The illustration borrows the green for the lettering. The angled corner door is not fitted.",
+    "style": {
+      "base": "#e9dfce",
+      "ink": "#294539",
+      "awning": "flat"
+    }
+  }
+]

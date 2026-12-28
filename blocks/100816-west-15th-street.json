@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1015296-77285--259651",
+    "expected": "Rent the Runway NYC Flagship",
+    "source": "https://commons.wikimedia.org/wiki/File:Rent_the_Runway_Flagship_(48072711898).jpg",
+    "date": "2026-12-28",
+    "note": "Ajay Suresh (2019): At 30 West 15th Street the number sits above central glass doors between two display windows. Dark letters stand out on a white fascia with no awning. One model entry represents the pair; the photo does not confirm current occupancy.",
+    "style": {
+      "base": "#efeeec",
+      "ink": "#222326",
+      "door": "center",
+      "awning": "none"
+    }
+  }
+]

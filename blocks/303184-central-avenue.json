@@ -1,0 +1,14 @@
+[
+  {
+    "id": "3072484-636903-157409",
+    "expected": "Rosie Pizza Bar",
+    "source": "https://bushwickdaily.com/food-and-drink/rosie-pizza-bar-archies-bushwick/",
+    "date": "2026-12-28",
+    "note": "Bushwick Daily, Don’t Call It Archie’s. Photo dated July 13, 2021 by EXIF, published July 23. At 128 Central the red-orange neon over the central double door reads against dark glass. The shared sign approximates the glow and omits the yellow frame.",
+    "style": {
+      "base": "#291c20",
+      "ink": "#ff6941",
+      "door": "center"
+    }
+  }
+]

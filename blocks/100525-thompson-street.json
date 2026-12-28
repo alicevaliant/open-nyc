@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1008250-31207--155479",
+    "expected": "Popup Bagels",
+    "source": "https://cbmanhattan.cityofnewyork.us/cb2/wp-content/uploads/sites/9/2024/11/20240325010002_PopUp-Bagels_Roadway_CB_11.12.2024_redacted.pdf",
+    "date": "2026-12-28",
+    "note": "Manhattan CB2’s November 2024 filing for 177 Thompson shows white script on the center glass door, dark framing and no extended shade. No. 181 is to the right. Colors approximate the glass lettering and surround; capture date unknown.",
+    "style": {
+      "base": "#252322",
+      "ink": "#faf9f4",
+      "door": "center",
+      "awning": "none"
+    }
+  }
+]

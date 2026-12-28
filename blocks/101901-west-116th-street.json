@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1057398-445063--989574",
+    "expected": "Harlem Pizza Co.",
+    "source": "https://s3.us-east-2.amazonaws.com/media.myelisting.com/listings/11/314496/135west116thst-brochure-q1B-8a1.pdf",
+    "date": "2026-12-28",
+    "note": "135 West 116th listing brochure (TriStateCR, PDF created 2024-07-01). No. 135 and pale letters on a red awning, folding glass left of the door. PDF date bounds the photo; operation is not confirmed.",
+    "style": {
+      "base": "#b83942",
+      "ink": "#fff4e4",
+      "awning": "flat"
+    }
+  }
+]

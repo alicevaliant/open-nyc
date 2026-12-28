@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1052472-536327--889059",
+    "expected": "Brother’s Bakery Cafe",
+    "source": "https://www.restaurantji.com/ny/new-york/brother-s-bakery-caf-/photos/",
+    "date": "2026-12-28",
+    "note": "Restaurantji, 2155 Second Avenue gallery (EXIF 2024-12-01, photographer not listed). Brother’s white letters sit above a dark unstriped awning, with a dance studio to the left. The holiday entrance enclosure hides the permanent door; it is not modeled.",
+    "style": {
+      "base": "#43434d",
+      "ink": "#f5f5f1",
+      "awning": "flat"
+    }
+  }
+]
