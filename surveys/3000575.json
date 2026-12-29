@@ -1,0 +1,128 @@
+{
+  "bin": 3000575,
+  "tile": [
+    4825,
+    6161
+  ],
+  "feature": 32628530,
+  "ring": [
+    [
+      4426,
+      6792
+    ],
+    [
+      4432,
+      6782
+    ],
+    [
+      4430,
+      6781
+    ],
+    [
+      4455,
+      6737
+    ],
+    [
+      4446,
+      6732
+    ],
+    [
+      4445,
+      6733
+    ],
+    [
+      4378,
+      6697
+    ],
+    [
+      4373,
+      6707
+    ],
+    [
+      4376,
+      6709
+    ],
+    [
+      4357,
+      6744
+    ],
+    [
+      4343,
+      6736
+    ],
+    [
+      4336,
+      6748
+    ],
+    [
+      4354,
+      6758
+    ],
+    [
+      4356,
+      6754
+    ]
+  ],
+  "bbl": 3001730023,
+  "address": "360 Schermerhorn Street, Brooklyn",
+  "identity": "Baptist Temple. The Commons description places the view across Third Avenue in Brooklyn. The inscription, the two unlike Third Avenue towers, matching side wing and the measured high square tower at Schermerhorn all locate the photographed elevation on the short east edge of the 1894 city footprint, BIN 3000575, not its Schermerhorn mailing frontage. The dispatched polygon is one part of a grouped feature.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Baptist_Temple_Bklyn_jeh.JPG",
+      "credit": "Jim.henderson (Jim Henderson)",
+      "date": "2008-08-24",
+      "license": "Public domain (author release)",
+      "sha256": "f5228a96fc8b644ea98e71e8599ff53c2880f8b77dcd1e94416c35dedceed41b",
+      "size": [
+        960,
+        768
+      ],
+      "observed": "Looking north along Third Avenue. Two round-headed portals and a wide five-light arched window on the gabled center. The stone tablet reads BAPTIST TEMPLE. Narrow flanking bays, stepped arcading and dark courses. A door under each tower; the closer tower has two tiers of three arched lights on two faces, a grey pyramidal cap and tall stack. The farther tower rises above it with two long openings on the belfry and raised corner piers. Three pairs of windows recede into foliage to the left.",
+      "controls": [
+        [
+          5.25,
+          0,
+          561,
+          750
+        ],
+        [
+          22.9,
+          0,
+          846,
+          728
+        ],
+        [
+          5.25,
+          11.5,
+          555,
+          316
+        ],
+        [
+          22.9,
+          11.5,
+          831,
+          421
+        ],
+        [
+          14,
+          18.9,
+          710,
+          205
+        ],
+        [
+          14,
+          0,
+          730,
+          738
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "roof": "USGS laser heights relative to 12.42 m (median of 68 class 2 points in the 0–39 by −5 to −1 m strip along Schermerhorn from the high tower corner). From that corner, x follows the 4.66 m edge toward the west, t runs back. With X=x+0.03t and T=t−0.03x, the ridge section is the maximum of 18.9−0.744|T−14|, 11.44+0.17 min(T,28−T) and 17.85−0.74|X−20.3|. Across 2,460 returns in 5.7<X<34 and 1<T<26.5, median absolute residual 0.09 m, 99.4% within 0.5 m (in-sample). Tall tower deck 24.43 m, highest return 26.07; near tower hip ~21 m, separate stack cluster ~22.7. Smaller west hip reaches 19.27 m; annex median 9.86 m.",
+    "facade": "Controls [Third Avenue offset in metres, height, image x, image y] follow the recessed central wall, origin on its line at the southern tower edge. Least-squares plane overlay of the opening outlines: after lowering the central spring 0.20 m the crown projects near (717,355) vs (723,355); twin portal crowns near (694,578) and (755,586) vs (690,580) and (757,589). The smaller left arch was lowered 0.25 m, projecting near (598,439) vs (587,441). Approximate: the sill and projecting arches are not coplanar; grade is partially occluded. The near tower was read separately with image corners (439,757), (573,746), (564,215), (452,160) and cap at 16.2 m."
+  },
+  "caveats": [
+    "The photograph dates to 2008. The long Schermerhorn wall and rear are not established; undecorated where hidden. Repeats on hidden tower faces are inferred. Ornamental profiles, setbacks and stair depths are approximations."
+  ]
+}

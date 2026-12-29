@@ -1,0 +1,161 @@
+{
+  "bin": 1073877,
+  "tile": [
+    4826,
+    6156
+  ],
+  "feature": 2668678350,
+  "ring": [
+    [
+      10392,
+      -15549
+    ],
+    [
+      10338,
+      -15580
+    ],
+    [
+      10316,
+      -15542
+    ],
+    [
+      10312,
+      -15544
+    ],
+    [
+      10298,
+      -15517
+    ],
+    [
+      10355,
+      -15486
+    ],
+    [
+      10364,
+      -15502
+    ],
+    [
+      10355,
+      -15507
+    ],
+    [
+      10374,
+      -15540
+    ],
+    [
+      10384,
+      -15534
+    ]
+  ],
+  "bbl": 1015660036,
+  "address": "St. Joseph’s Church, East 87th Street, Manhattan",
+  "identity": "The map POI for Saint Joseph Catholic Church falls inside this one matched ring, between First and York. The Commons caption gives 408; the map number at the POI is 406. The camera geotag projects to (4679.76, −7065.97) m, beyond the street-right end looking obliquely at the north frontage. Both the dome at street left and the pair of aisle roofs flanking a much higher nave agree with the laser profile.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:St._Joseph%27s_Catholic_Church_of_Yorkville_from_west.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2011-03-17",
+      "license": "CC BY-SA 4.0",
+      "sha256": "5f2282d3c9686ec434f4b10e0fe5ab3d21cfb845927cb6276a73419cb46ff37f",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Pale stone, three round-headed portals with darker receding bands and red double leaves above steps. Small blind arches below the cornice and sloping wings. Concentric rose with radial tracery, low relief around it, narrow slots in the cross gable. Paired arched lights with oculi on the right clerestory. Square stages at left carry an open belfry and green dome with lantern."
+    }
+  ],
+  "fit": {
+    "projection": [
+      [
+        6.11964975,
+        2.28568678,
+        19.226166
+      ],
+      [
+        -12.9915152,
+        -14.4068961,
+        633.751552
+      ],
+      [
+        -0.0207374426,
+        0.00749100725,
+        1
+      ]
+    ],
+    "controls": [
+      [
+        5,
+        9.5,
+        75,
+        450
+      ],
+      [
+        28,
+        9.5,
+        435,
+        274
+      ],
+      [
+        10,
+        19.8,
+        132,
+        231
+      ],
+      [
+        23.5,
+        19.8,
+        306,
+        65
+      ],
+      [
+        16.75,
+        25,
+        218,
+        67
+      ],
+      [
+        28,
+        0,
+        459,
+        640
+      ],
+      [
+        5,
+        0,
+        53,
+        632
+      ],
+      [
+        8.25,
+        4,
+        93,
+        547
+      ],
+      [
+        25.25,
+        4,
+        359,
+        494
+      ],
+      [
+        16.75,
+        13.85,
+        205,
+        283
+      ]
+    ],
+    "axes": [
+      8.25,
+      16.75,
+      25.25
+    ],
+    "rose": [
+      16.75,
+      14,
+      3.55
+    ],
+    "roof": "USGS NYC lidar, class 2 ground median 12.17 m (74 points at x 0–28 m, 1–6 m streetward). Relative heights h fitted to x along front: 0.649x+6.01, 0.867x+9.39, −0.909x+39.20, −0.595x+26.29. Samples at x 5.7–9.6, 10.5–16.4, 17.6–23, 24–27.8 m respectively, depth 3–27 m (9–27 for first), h>7. Iterated 45 cm trimming. Median absolute errors over original 234/296/24/275 returns: 0.09/0.11/0.15/0.09 m; right nave slope sparse. Front rake peaks near 25.25 m. Tower interior x 0–7, depth 0–8: returns cluster around 26, 29, 35 and 38–40 m, with seven above 42 and maximum 43.48 m.",
+    "reading": "Planar fit to [x, height, u, v] controls on front only; gable, spring and base levels estimated from rectification and roof edges. Oblique view leaves some uncertainty in the rose proportions."
+  },
+  "caveats": "Trees, cars and perspective hide the stair base and part of the central door. Thresholds, archivolt depths and drum sections estimated; relief simplified, no figural reconstruction. Side pattern extrapolated from visible pairs. Rear roof steps approximate; no survey of unseen rear or interior."
+}

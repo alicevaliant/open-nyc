@@ -1,0 +1,294 @@
+{
+  "bin": 1002347,
+  "tile": [
+    4824,
+    6159
+  ],
+  "feature": 33485360,
+  "ring": [
+    [
+      588,
+      -1091
+    ],
+    [
+      540,
+      -1136
+    ],
+    [
+      500,
+      -1094
+    ],
+    [
+      514,
+      -1084
+    ],
+    [
+      522,
+      -1093
+    ],
+    [
+      532,
+      -1084
+    ],
+    [
+      528,
+      -1083
+    ],
+    [
+      523,
+      -1078
+    ],
+    [
+      532,
+      -1070
+    ],
+    [
+      537,
+      -1075
+    ],
+    [
+      537,
+      -1079
+    ],
+    [
+      546,
+      -1071
+    ],
+    [
+      539,
+      -1063
+    ],
+    [
+      558,
+      -1049
+    ]
+  ],
+  "bbl": 1001960021,
+  "address": "254 Canal Street, Manhattan",
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "x runs northwest from Lafayette along Canal, d inward, metres. Median elevation 4.16 m from 135 class 2 points 0≤x≤29.779 and −6≤d<−1 (p10–90 4.034 to 4.280); the rendered sidewalk is flat.",
+    "plane": [
+      21.873446,
+      -0.002655,
+      -0.054879
+    ],
+    "roof": "Height above sidewalk = intercept + x slope × x + d slope × d. Classes 1 or 17 on 1 to 28.7 x and 1.4 to 18.65 d, extending to d=22.7 inside the three back wings (x ranges 1–6.5, 13.5–16 and 23.5–28.7). Soft L1 with 0.05 m scale. Five folds (floor(x/2)+2 floor(d/2)) mod 5, 910 predictions, median absolute error 0.112 m, 781 within 0.5 m. Refit all for the deck. Front edge check: median 22.05 m across 16 returns above 20 m within first 0.30 m. Higher isolated patches behind the facade not classified.",
+    "rows": [
+      [
+        6,
+        9.1
+      ],
+      [
+        10,
+        12.8
+      ],
+      [
+        14.04,
+        16.46
+      ],
+      [
+        17.57,
+        19.95
+      ]
+    ],
+    "walls": [
+      {
+        "street": "Canal",
+        "count": 16,
+        "first": 1.228,
+        "projection": [
+          35.8401556,
+          1.56800307,
+          410.69913908,
+          11.97503217,
+          -31.18991253,
+          703.45623994,
+          0.01925744,
+          0.00466047
+        ]
+      },
+      {
+        "street": "Lafayette",
+        "count": 12,
+        "first": 1.374,
+        "projection": [
+          10.26149483,
+          1.86574994,
+          31.66331797,
+          -9.83464486,
+          -20.47630563,
+          691.16950837,
+          -0.01464394,
+          0.00483685
+        ]
+      }
+    ],
+    "photoCheck": "Top row marks per street from left to right: arch centre x, crown y, sill y in the preview. Project [distance from left, height above sidewalk, 1] by each row-major matrix ending in 1 and divide by the third component. Perspective fit on each wall uses equal pitches and matching end offsets, estimated wall corners, common crown and sill heights. A first corner warp tilted the Lafayette sills. Corrected the left base and aligned the courses across the corner; checked the projected outlines of all four rows. The offsets include perspective on the reveals, not field dimensions."
+  },
+  "identity": "City footprint 1002347, BBL 1001960021 (254 Canal, 1857, five floors, record height 21.8 m) follows the same two notches in back as the selected shell. The photo names 254–260 Canal at Lafayette. Looking toward the southern corner of the intersection, the long elevation at right follows Canal northwest and the shorter left wall follows Lafayette to the southwest; the adjoining tall brick flank is left of the shorter wall.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:254-260_Canal_Street.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2012-02-15",
+      "license": "CC BY-SA 4.0",
+      "sha256": "85a2af796bd3d8f8f7aabbf2c28d293c93591f78468123af4363dc4af3b833ec",
+      "size": [
+        960,
+        739
+      ],
+      "observed": "Pale painted corner. Sixteen axes on Canal and twelve on Lafayette. Slender columns frame deep dark wood-toned ground glazing and a door close to the corner. Shallow balustrades below a row of tall square-headed windows, then three rows of round heads with dark single transoms, raised rings, projecting keys, narrow shafts and capitals. Strong sill belts; a broad cornice with two scales of teeth. Vehicles and a pole cover much of the ground; some signage but no continuous canopy across the long facade.",
+      "topWindowsPx": [
+        [
+          [
+            434,
+            88,
+            153
+          ],
+          [
+            478,
+            104,
+            167
+          ],
+          [
+            518,
+            120,
+            183
+          ],
+          [
+            558,
+            133,
+            193
+          ],
+          [
+            594,
+            147,
+            205
+          ],
+          [
+            629,
+            158,
+            219
+          ],
+          [
+            662,
+            171,
+            228
+          ],
+          [
+            693,
+            183,
+            239
+          ],
+          [
+            722,
+            193,
+            249
+          ],
+          [
+            751,
+            204,
+            257
+          ],
+          [
+            778,
+            214,
+            267
+          ],
+          [
+            802,
+            224,
+            276
+          ],
+          [
+            825,
+            232,
+            283
+          ],
+          [
+            847,
+            241,
+            290
+          ],
+          [
+            871,
+            248,
+            296
+          ],
+          [
+            891,
+            256,
+            304
+          ]
+        ],
+        [
+          [
+            76,
+            248,
+            299
+          ],
+          [
+            96,
+            238,
+            289
+          ],
+          [
+            119,
+            224,
+            278
+          ],
+          [
+            142,
+            213,
+            268
+          ],
+          [
+            167,
+            200,
+            256
+          ],
+          [
+            192,
+            187,
+            243
+          ],
+          [
+            219,
+            172,
+            229
+          ],
+          [
+            247,
+            157,
+            216
+          ],
+          [
+            278,
+            141,
+            201
+          ],
+          [
+            309,
+            126,
+            185
+          ],
+          [
+            345,
+            109,
+            167
+          ],
+          [
+            381,
+            89,
+            151
+          ]
+        ]
+      ]
+    }
+  ],
+  "caveats": [
+    "The two facade planes are read separately; trim depths, colours and the shape of cast details are approximations. Repeated the visible ground pattern behind obstructions, without reading tenants or reproducing temporary awnings. No interior or independent rear elevation reading.",
+    "The roof is a single fitted slope. Local returns higher than it include mixed clusters around x=6 d=15 and x=28 d=3; no claim for equipment or the concealed back edges."
+  ]
+}

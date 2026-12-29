@@ -1,0 +1,162 @@
+{
+  "bin": 1025013,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 35655970,
+  "ring": [
+    [
+      2864,
+      -11308
+    ],
+    [
+      2841,
+      -11321
+    ],
+    [
+      2844,
+      -11326
+    ],
+    [
+      2821,
+      -11338
+    ],
+    [
+      2800,
+      -11301
+    ],
+    [
+      2819,
+      -11291
+    ],
+    [
+      2807,
+      -11269
+    ],
+    [
+      2838,
+      -11252
+    ],
+    [
+      2862,
+      -11296
+    ],
+    [
+      2867,
+      -11294
+    ],
+    [
+      2875,
+      -11309
+    ],
+    [
+      2867,
+      -11314
+    ]
+  ],
+  "bbl": "1010360037",
+  "address": "308 West 46th Street, Manhattan",
+  "identity": "The 308 address and St. Luke’s Church marker coincide at [2836, −11295] in this single mapped shell. The stepped front parallels the West 46th Street centerline, 12.3–12.6 m from the recessed, 11.96 m middle section. The roof returns place the high tower on its right as seen from that street.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:St_Luke%27s_Lutheran_Church_(Manhattan).JPG",
+      "credit": "Chris06",
+      "license": "CC0 1.0",
+      "date": "2013-07-22",
+      "size": [
+        960,
+        907
+      ],
+      "sha256": "1b2b0e6c803cb8e3888003a2a77c1ce30c38518529c95be31c22ab1ed5aa5073",
+      "observed": "Commons revision 7 June 2022. Pale stone front: left faceted turret and black needle above a small gabled entry, cross at its tip. Recessed middle gable with a second cross, stair, tall lights and dark door bank inside a layered pointed arch. One narrower light at either side between buttresses. On the right, open bell arches between notched shafts; two bays of paired lancets and triple upper lights above separate arches farther right. Cars, foliage and a canopy obscure the base."
+    }
+  ],
+  "fit": {
+    "frame": "x in metres along the first ring edge; d positive into the lot. Heights above USGS NY_NewYorkCity ground: 13 class-2 returns between x=0 and 11.96 and d=−5 to −0.5 have median 13.17 m (quartiles 13.14 and 13.20). Local sidewalk deck −0.68 m.",
+    "roofCheck": "Class 1 returns. Nave h=min(11+0.895x+0.005d,21.7−0.895x−0.01d). At d=1–24, x=0.6–5.5 and 6.5–11.7 respectively, 79 and 168 samples, median absolute errors 0.079 and 0.077 m, 77 and 168 within 0.5 m. Five-fold refits of each robust plane (omit every fifth 1 m depth bin) yield medians 0.079 and 0.081 m. Rear drop to 9.2 m (x=1–10, d=25.4–27, 9 samples, median absolute error 0.03 m). Wing at right x=13–23 d=4–16: median 17.13 m, 94/98 within 0.5 m. Tower x=12–16 d=−2.9 to 1.85: of 43 returns, 15 in 25.5–26.5 m (median 25.97) and six in 23–23.7 (median 23.28). Mixed returns do not establish the exact parapet crest.",
+    "controls": "Rows [x,h,d,px,py], including estimated grade and heights, from a pinhole approximation allowing a vertical crop offset. Street photograph only; not an absolute measurement.",
+    "controlPoints": [
+      [
+        11.9,
+        0,
+        -2.64,
+        582,
+        880
+      ],
+      [
+        11.9,
+        26,
+        -2.64,
+        585,
+        115
+      ],
+      [
+        15.3,
+        26,
+        -2.49,
+        635,
+        160
+      ],
+      [
+        11.95,
+        26,
+        0.55,
+        528,
+        162
+      ],
+      [
+        23.62,
+        14.3,
+        -2.24,
+        769,
+        529
+      ],
+      [
+        23.62,
+        0,
+        -2.24,
+        769,
+        858
+      ],
+      [
+        5.98,
+        18,
+        -0.7,
+        398,
+        294
+      ],
+      [
+        6,
+        1.5,
+        -0.3,
+        390,
+        833
+      ],
+      [
+        -2,
+        0,
+        -2.95,
+        167,
+        900
+      ],
+      [
+        -1.75,
+        14.5,
+        -1.45,
+        183,
+        325
+      ],
+      [
+        15.9,
+        0,
+        -2.5,
+        650,
+        878
+      ]
+    ],
+    "photoFit": "Approximate view from x=−11.52, d=−25.1, h=2.3; yaw 40.5° toward +x from +d, elevation 3.22°, clockwise roll 0.95°, focal length 981 px, principal point [480,752]. Largest control residual about 14 px. Arch crest [383,455], window bottom [378,700], stair head [390,833], side light [249,525] to [245,647], wing bands near [689,715] and [689,778]. Packed projection showed the needle too far left, its base too high and the gable cross low. Moved the needle axis to x=−1.67,d=−0.77, lowered the octagon rim and raised the gable crest. A second overlay retains a small left offset from [184,24].",
+    "wing": "Right front steps down: at x=18–20, d=−2 to −1 the median of seven returns above 9 m is 13.6 m, against 17.6 m just behind at d=−1 to 0. Model the parapet ahead of a setback roof."
+  },
+  "caveats": "One 2013 view, not a current condition survey. Needle, crosses, gable, traceries, turret outlines and step count are photographic approximations. The upper wing behind its parapet is scan-led. Left aisle and rear service roofs simplify sparse mixed returns; unseen walls are plain. Temporary theater graphics, rails, trees and adjoining buildings are not reconstructed here."
+}

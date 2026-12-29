@@ -1,0 +1,221 @@
+{
+  "bin": 2000081,
+  "tile": [
+    4827,
+    6154
+  ],
+  "feature": 2715936130,
+  "ring": [
+    [
+      16136,
+      -23235
+    ],
+    [
+      16161,
+      -23227
+    ],
+    [
+      16172,
+      -23258
+    ],
+    [
+      16180,
+      -23256
+    ],
+    [
+      16186,
+      -23274
+    ],
+    [
+      16195,
+      -23271
+    ],
+    [
+      16194,
+      -23268
+    ],
+    [
+      16210,
+      -23262
+    ],
+    [
+      16211,
+      -23264
+    ],
+    [
+      16247,
+      -23247
+    ],
+    [
+      16246,
+      -23245
+    ],
+    [
+      16261,
+      -23238
+    ],
+    [
+      16273,
+      -23264
+    ],
+    [
+      16221,
+      -23288
+    ],
+    [
+      16222,
+      -23290
+    ],
+    [
+      16194,
+      -23299
+    ],
+    [
+      16191,
+      -23292
+    ],
+    [
+      16159,
+      -23303
+    ],
+    [
+      16156,
+      -23294
+    ],
+    [
+      16149,
+      -23297
+    ],
+    [
+      16140,
+      -23269
+    ],
+    [
+      16146,
+      -23267
+    ]
+  ],
+  "bbl": 2022670044,
+  "address": "Saint Ann’s Episcopal Church, Saint Ann’s Avenue, Bronx",
+  "identity": "The matched 1841 footprint has no address in the city row. The named Saint Ann’s Episcopal Church point is in the connected complex and the graveyard is alongside it. The photographic gable belongs to the 11.88 m south-southwest front, not the avenue end: only this end has both a shallow pitched roof and the inset square tower with a much higher central return. The Commons page camera projects approximately 20 m out from this front. The embedded GPS position is farther out, so neither position is used as a survey control.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:St._Ann%27s_Episcopal_Church_Bronx_2012-09-10_jeh.jpg",
+      "credit": "Jim Henderson",
+      "date": "2012-09-09",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        500,
+        889
+      ],
+      "sha256": "2da9b6761431805d8ef732128563983a958db754e2a303a178ff757dc3a145b6",
+      "observed": "Rough pale stone gable with dark green fascia and a short stack to the left. Two narrow pointed doorways flank a much taller three-column dark pointed light, plaque below its sill. Brick arch bands, painted panels in the left door, railing and broad stone steps. Green square louvered stage over a flared base, faceted lantern with side vents, scaly gray spire and light cross. Shade and foliage obscure the right entrance and corner.",
+      "dateBasis": "EXIF and GPS; Commons file page gives 2012-09-10."
+    }
+  ],
+  "fit": {
+    "laser": "USGS NY_NewYorkCity EPT. Local x across the church front from street left and d back, metres. Median of 45 class-2 ground points at −1 < x < 14 and −8 < d < −1: 9.73 m. Center approach at −2 < d < −1: median +0.995 m on 16 points. Robust planes h = ax + bd + c on 5 < d < 14, x 0.7–5.7 and 6.3–11.3; 138 and 148 points, median absolute residuals 0.056 and 0.058 m. Steeper transverse roof: |d − (26.55 − 0.12(x − 45))| between 0.6 and 5.5 on x 31–50, 345 and 329 returns, residuals 0.075 and 0.080 m. In-sample checks only.",
+    "nave": [
+      [
+        0.3479,
+        -0.002,
+        7.5118
+      ],
+      [
+        -0.3456,
+        0.012,
+        11.5165
+      ]
+    ],
+    "wing": [
+      [
+        0.0956,
+        0.7382,
+        -13.2039
+      ],
+      [
+        -0.096,
+        -0.7483,
+        35.0905
+      ]
+    ],
+    "tower": "Within x 3–9, d 0–4: 35 returns at 12.4–13.5 m, median 12.98; 37 at 15–17 m, median 15.61. One return at (5.88,2.04), 20.88 m high. This does not measure the top. The photographed cross height suggests about 22.25 m.",
+    "projection": "Approximate square-on projection, eye (x,d,h) = (6.2,−20,1.1), 17.47° up, focal length 741 pixels on the 500 × 889 preview. Scaled to landing y 680 and ridge y 375. Observed then projected points below. This check tests opening positions near the middle of the frame. The photo’s left edge does not constrain the wall corner; it projects ≈31 pixels into the frame. Lateral spire position is less reliable.",
+    "checks": {
+      "leftDoorPeak": [
+        [
+          95,
+          542
+        ],
+        [
+          96,
+          542
+        ]
+      ],
+      "rightDoorPeak": [
+        [
+          375,
+          541
+        ],
+        [
+          371,
+          542
+        ]
+      ],
+      "windowPeak": [
+        [
+          236,
+          458
+        ],
+        [
+          236,
+          458
+        ]
+      ],
+      "windowSpringLeft": [
+        [
+          192,
+          512
+        ],
+        [
+          192,
+          511
+        ]
+      ],
+      "windowSpringRight": [
+        [
+          280,
+          512
+        ],
+        [
+          279,
+          511
+        ]
+      ],
+      "windowSill": [
+        [
+          236,
+          645
+        ],
+        [
+          235,
+          643
+        ]
+      ],
+      "spireCrossTop": [
+        [
+          230,
+          74
+        ],
+        [
+          241,
+          74
+        ]
+      ]
+    }
+  },
+  "caveats": [
+    "Commons dates the file 10 September 2012. Embedded camera time and GPS date both indicate 9 September 2012.",
+    "The photograph does not establish the rear elevations or the full stair run. The side and rear wings are roof studies only, with simplified joins. Grade flattened to the entrance vicinity; rail and tread count, ornament, stone pattern and colors interpreted."
+  ]
+}

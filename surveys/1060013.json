@@ -1,0 +1,163 @@
+{
+  "bin": 1060013,
+  "tile": [
+    4826,
+    6153
+  ],
+  "feature": 36292260,
+  "bbl": 1020060052,
+  "address": "132 West 138th Street, Manhattan",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Abyssinian_Baptist_Church_Harlem1.jpg",
+      "credit": "DennisInAmsterdam",
+      "date": "2006-10-18",
+      "license": "CC BY-SA 2.0",
+      "sha256": "3284e80e14be3268121970a83c65154f3af630cdf2d98a874cb6f51341b36638",
+      "size": [
+        960,
+        720
+      ],
+      "observed": "Oblique color view. From left: narrow projecting red-door bay with two paired lattice windows and two slit windows; recessed wing with three groups on each of two levels and five openings in the top strip. Two square castellated towers with corner spires, upper double lancets and red doors under hood moulds. Great pointed window divided into three by two thick projecting piers; six lower lancets. Cars and fence obscure thresholds and basement."
+    }
+  ],
+  "ring": [
+    [
+      11684,
+      -25280
+    ],
+    [
+      11611,
+      -25322
+    ],
+    [
+      11580,
+      -25269
+    ],
+    [
+      11636,
+      -25237
+    ],
+    [
+      11650,
+      -25265
+    ],
+    [
+      11657,
+      -25260
+    ],
+    [
+      11644,
+      -25236
+    ],
+    [
+      11663,
+      -25226
+    ],
+    [
+      11684,
+      -25264
+    ],
+    [
+      11688,
+      -25262
+    ],
+    [
+      11695,
+      -25276
+    ],
+    [
+      11685,
+      -25281
+    ]
+  ],
+  "fit": {
+    "roof": [
+      4.0377,
+      0.6291,
+      34.3112,
+      -0.6219
+    ],
+    "source": "USGS NY_NewYorkCity EPT, levels 0–8. x from first ring point along frontage, d inward, heights above common grade in metres.",
+    "grade": "Median of 204 class 2 points at -5<x<38.118 and -4<d<-0.7: 8.45 m. Fitted slope +2.17% along frontage; viewer grade flattened to -0.68.",
+    "validation": "Class 1 at 1.5<d<25. Fit height intercept + slope*x by Cauchy loss scale 0.15 initialized at (18,0), separately for 17.25<x<23.35 and 24.7<x<30.65. Reserve (floor(x/2)+floor(d/2)) mod 5 = 0. Training planes 4.0541+0.6280x and 34.3575-0.6235x. Median absolute errors 0.120 m on 20 and 0.123 m on 35; 54/55 within 0.5 m. Refit on 91 and 147 returns gives roof coefficients [left intercept, slope, right intercept, slope]. This checks only the interior pitches.",
+    "levels": "Class 1 medians: 14.69 m (58, -4.8<x<-0.5, 0.3<d<6), 12.265 m (250, 0.4<x<9.5, 0.65<d<13), 12.13 and 12.02 m (218 and 200, 10.7<x<16 and 32<x<37 at 8<d<25). Use common lower deck 12.15. Tower interiors at 0.86<d<5.7 and 10.85<x<16.1, or 0.9<d<5.7 and 32<x<37: 20.93 and 20.89 m (61,56); rims around 21.9 and isolated corner peaks 25.1–25.4. Simplified flat decks, not a fit to all projections.",
+    "projection": "Approximate pinhole adjusted to mapped ends, bands and laser tower corners. Camera x,y,d = -15.704,1.496,-18.693 m; yaw toward +x from +d 0.9233, elevation 0.2684, roll 0.0348 radians; principal point [480,360], focal 1101.5 px. Corrected initial tower left edge x=9.12 to 10.35 m and recentered screen on measured ridge. Twelve aperture checks (photo vs projected x,y pairs; median distance 5.4 px) are placement diagnostics, not independent validation. Portal tops checked at door plane, others at wall plane.",
+    "pixels": [
+      [
+        126,
+        555,
+        123,
+        545
+      ],
+      [
+        303,
+        477,
+        303,
+        481
+      ],
+      [
+        386,
+        374,
+        387,
+        375
+      ],
+      [
+        455,
+        362,
+        456,
+        361
+      ],
+      [
+        567,
+        556,
+        564,
+        557
+      ],
+      [
+        571,
+        402,
+        568,
+        398
+      ],
+      [
+        549,
+        133,
+        552,
+        126
+      ],
+      [
+        661,
+        583,
+        658,
+        588
+      ],
+      [
+        694,
+        289,
+        699,
+        281
+      ],
+      [
+        778,
+        602,
+        785,
+        596
+      ],
+      [
+        812,
+        471,
+        814,
+        472
+      ],
+      [
+        821,
+        577,
+        817,
+        581
+      ]
+    ]
+  },
+  "identity": "Abyssinian Baptist Church. The mapped POI and number 132 coincide at [11637,-25272] inside the NYC BIN-matched part of the multi-polygon feature. The 38.12 m long edge from [11684,-25280] faces West 138th, plus the short projecting end on the east. Looking obliquely from that end, the photograph shows this higher annex on the left and twin towers on the right. Both towers and the intervening axial ridge are distinct in laser returns.",
+  "caveats": "One 2006 exposure. Mirrored tower details, colors, tracery, moulding and reveal depth approximate. Sloping street, fence, inscriptions, individual stones, iron lattice, roof equipment and unseen side or rear openings not reconstructed."
+}

@@ -1,0 +1,142 @@
+{
+  "bin": 1008046,
+  "tile": [
+    4824,
+    6159
+  ],
+  "feature": 33633700,
+  "ring": [
+    [
+      455,
+      -3311
+    ],
+    [
+      429,
+      -3269
+    ],
+    [
+      498,
+      -3226
+    ],
+    [
+      503,
+      -3226
+    ],
+    [
+      517,
+      -3218
+    ],
+    [
+      526,
+      -3232
+    ],
+    [
+      529,
+      -3232
+    ],
+    [
+      532,
+      -3237
+    ],
+    [
+      531,
+      -3240
+    ],
+    [
+      536,
+      -3248
+    ],
+    [
+      537,
+      -3247
+    ],
+    [
+      543,
+      -3257
+    ],
+    [
+      533,
+      -3263
+    ],
+    [
+      532,
+      -3261
+    ],
+    [
+      523,
+      -3266
+    ],
+    [
+      524,
+      -3268
+    ]
+  ],
+  "bbl": "1005170011",
+  "address": "155 Sullivan Street, Manhattan",
+  "identity": "Sullivan Street front at the south side of West Houston. The Commons camera (40.727694, −74.001472) is about 26 m left and 17 m out from the first corner. From there the taller gabled front is on the right and the clerestory above the long brick aisle recedes to the left. The two tower returns at the extreme front corners and taller central roof agree with that reading.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Anthony_of_Padua_RCC_cloudy_jeh.jpg",
+      "credit": "Jim.henderson; visibility adjustments by Beyond My Ken",
+      "date": "2011-03-05",
+      "license": "CC0 1.0",
+      "sha256": "d9c0b9bdc25a9580f712f2186a7a703944fcb0173a924931f08ff5138bfb62f5",
+      "size": [
+        960,
+        894
+      ],
+      "observed": "Rough warm-gray stone façade, gable cross and blind arcade, immense radial rose under stepped concentric arches. Octagonal corner turrets with domed caps and small crosses. White figure under a central gable over three arched portals and a railed stair. Seven tall round-headed openings on each of two levels on the brick Houston flank. Pale surround at the upper level, dark sashes, PEACE TO THE WORLD inscription above lower windows and arched basement openings below. Low projecting flat-topped entry partly screens two bays."
+    }
+  ],
+  "fit": {
+    "grade": -0.725,
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "x along first edge on Sullivan, d into lot; metres above 7.11 m (median of 132 class 2 returns at x 0–22, d −7 to −3, 5th–95th percentiles 6.99–7.23 m).",
+    "roof": "Class 1 points at 3 < d < 36. Planes fit with soft L1 loss (scale 0.055 m), withholding metre cells where (floor(x) − 2 floor(−d)) mod 5 = 0. Median absolute errors below compare withheld points with packed roof triangles. The ridge shifts from x=10.74 to 11.56 m. After the first comparison, returns leveling near 23.7 m prompted a narrow shelf along the right eave, reducing error on that face from 0.286 to 0.093 m; the sample thus informed the revision.",
+    "columns": "x min, x max, plane height estimate (m), total, withheld, median absolute mesh error (m), within 0.5 m",
+    "sections": [
+      [
+        0.8,
+        3.5,
+        "14.284 + 0.502x − 0.01165d",
+        268,
+        58,
+        0.056,
+        53
+      ],
+      [
+        5,
+        10.8,
+        "20.541 + 0.788x − 0.01749d",
+        568,
+        117,
+        0.071,
+        116
+      ],
+      [
+        11.5,
+        17.7,
+        "37.548 − 0.796x + 0.01781d",
+        504,
+        104,
+        0.093,
+        104
+      ],
+      [
+        19,
+        21.5,
+        "24.534 − 0.474x + 0.00783d",
+        173,
+        35,
+        0.074,
+        35
+      ]
+    ],
+    "ends": "Elevation maxima near the front corners about 21.4 and 21.3 m, with front gable around 30.4 m; crosses extend above these returns by photographic proportion. Behind d=37 m the roof falls from 29 to about 24 m by d=43; a separate cluster near 24 m occupies the left rear notch. The rear is a simplified hip, low annex and high corner."
+  },
+  "caveats": [
+    "The low brick side entry projects about 5 m outside the matched footprint into an area rendered as roadway. A cluster of 7–8 m high returns there agrees with the photo. Omitted rather than obstruct West Houston Street.",
+    "South and rear elevations left plain. Stone texture, tracery, statue and gable ornaments simplified. The far-side details partly follow the near side by symmetry. Stair count, projections and mullions estimated. No claim that the 2011 inscription remains.",
+    "The oblique view retains the existing light pole and street sign near the right-hand entrance."
+  ]
+}

@@ -1,0 +1,91 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { gunzipSync } from 'node:zlib'
+import { Matrix3, Ray, Triangle, Vector3 } from 'three'
+import { TILE } from '../src/geo.js'
+import { Batch, decode, features } from '../src/tiles.js'
+import { studiesFor } from '../src/study.js'
+import spec from '../surveys/1007227.json' with { type: 'json' }
+
+const file = new URL(`../public/harbor/14-${spec.tile.join('-')}.gz`, import.meta.url)
+const tile = decode(gunzipSync(readFileSync(file)))
+const match = studiesFor(spec.tile.join(','))
+const feature = [...features(tile.building)].find(f => f.id === spec.feature)
+const rings = feature.loadGeometry().filter(r => match(feature, [r], 1007227))
+assert.equal(rings.length, 1)
+assert.equal(match(feature, rings, 0), undefined)
+assert.equal(match(feature, [rings[0].slice(1)], spec.bin), undefined)
+const m = new Batch()
+match(feature, rings, 1007227)(m)
+const { position, index, detail } = m.pack()
+const [a, b] = spec.ring
+const angle = Math.atan2(b[1] - a[1], b[0] - a[0])
+const points = []
+for (let i = 0; i < position.length; i += 3) {
+  const x = position[i] - a[0] * TILE / 4096, z = position[i + 2] - a[1] * TILE / 4096
+  points.push(new Vector3(x, position[i + 1] + 0.68, z).applyAxisAngle(new Vector3(0, 1, 0), angle))
+}
+
+function probe(origin, direction) {
+  const ray = new Ray(new Vector3(...origin), new Vector3(...direction))
+  const p = new Vector3()
+  let nearest = Infinity, hit
+  for (let i = 0; i < index.length; i += 3) {
+    if (!ray.intersectTriangle(points[index[i]], points[index[i + 1]], points[index[i + 2]], false, p)) continue
+    const d = p.distanceTo(ray.origin)
+    if (d < nearest) {
+      nearest = d
+      hit = { x: p.x, y: p.y, z: p.z, kind: detail[3 * index[i] + 2] }
+    }
+  }
+  return hit
+}
+const front = (x, y, z = 3) => probe([x, y, z], [0, 0, -1])
+const top = (x, d) => probe([x, 40, -d], [0, -1, 0])
+const near = (a, b) => assert.ok(Math.abs(a - b) < 0.002, `${a} vs ${b}`)
+
+// Map front-plane metres back to the original preview via the two diagonals.
+function projection(corners, width, height) {
+  const [a, b, c, d] = corners.map(([x, y]) => new Vector3(x, y, 1))
+  const basis = new Matrix3().set(b.x, d.x, a.x, b.y, d.y, a.y, 1, 1, 1)
+  const scale = c.applyMatrix3(basis.invert())
+  a.multiplyScalar(-scale.z)
+  b.multiplyScalar(scale.x).sub(a)
+  d.multiplyScalar(scale.y).sub(a)
+  return (x, y, u, v) => {
+    const q = a.clone().addScaledVector(b, x / width).addScaledVector(d, 1 - y / height)
+    assert.ok(Math.hypot(q.x / q.z - u, q.y / q.z - v) < 6, `missed ${u},${v}`)
+  }
+}
+
+test('1007227 mesh limits its frontage projection, and has no collapsed triangles', () => {
+  assert.ok(index.length <= 36000)
+  for (const p of points) assert.ok(p.z < 2 && p.y > -0.7)
+  for (let i = 0; i < index.length; i += 3) {
+    const tri = new Triangle(points[index[i]], points[index[i + 1]], points[index[i + 2]])
+    assert.ok(tri.getArea() > 1e-9)
+  }
+})
+
+test('Haughwout: both arcades meet at the southwest corner, with the escape on Broome', () => {
+  const { controlsPx, crownChecksPx: marks } = spec.sources[0]
+  const width = i => Math.hypot(...spec.ring[i].map((x, j) => x - spec.ring[i + 1][j])) * TILE / 4096
+  const w = width(0), long = width(1)
+  const check = projection(controlsPx[0], w, 21.55)
+  const pitch = (w - 0.56) / 9
+  for (const [i, j] of [0, 5, 8, 8, 2].entries()) {
+    const x = 0.51 + (j + 0.5) * pitch
+    check(x, (i < 3 ? 21.55 : 8.92) - 0.24, ...marks[i])
+    near(front(x + 0.18, 19.47).z, -0.22)
+    near(front(x + 0.18, 19.47).kind, 9.375)
+  }
+  const side = projection(controlsPx[1], long, 21.55)
+  for (const [i, j] of [0, 4, 13, 0].entries())
+    side(0.12 + (j + 0.5) * (long - 0.97) / 14, (i < 3 ? 21.55 : 8.92) - 0.24, ...marks[i + 5])
+  near(top(10, 4).y, 23.934)
+  near(top(10, 20).y, 22.75)
+  near(top(11.8, 29.1).y, 35.35)
+  near(top(20.85, 4).y, 18.11)
+  assert.equal(top(3, 28), undefined)
+})

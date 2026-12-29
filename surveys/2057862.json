@@ -1,0 +1,129 @@
+{
+  "bin": 2057862,
+  "tile": [
+    4830,
+    6150
+  ],
+  "feature": 2778297310,
+  "ring": [
+    [
+      26295,
+      -40903
+    ],
+    [
+      26285,
+      -40906
+    ],
+    [
+      26280,
+      -40889
+    ],
+    [
+      26289,
+      -40886
+    ]
+  ],
+  "bbl": 2046620045,
+  "address": "740 East 215th Street, Bronx",
+  "identity": "The Commons caption names Lisanti Chapel at 740 East 215th Street. The matched city record and single short shell at that address put East 215th parallel to the north gable. The recorded camera position is 10.8 m out from that edge and 4.3 m across its 4.73 m span. The westward edge (image right) is free of the tall neighbor.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Lisanti_Chapel,_740_E.,_215-th_Street,_Bronx_county,_New_York.JPG",
+      "credit": "ALT55-VictorM",
+      "date": "2014-09-08",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        960,
+        720
+      ],
+      "sha256": "d6622973d4fbcd6d8abbd4507e037a7b54cd8c90198320dfbed5186df1a7fa6f",
+      "observed": "Narrow mottled gray stone chapel, pointed door flanked by two narrow pointed windows. Barred grilles, brown paired leaves, voussoirs, projecting sills. Pale horizontal band, carved bracket, small wheel window with radial grille and two flanking tablets. Open single bellcote with bell and ornate dark metal cross. Photo cuts through the foot of the entry steps. A second, pale cross appears near the right rake but its support is unclear.",
+      "controlsPx": [
+        [
+          409,
+          346
+        ],
+        [
+          828,
+          340
+        ],
+        [
+          837,
+          711
+        ],
+        [
+          409,
+          711
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "grade": "USGS NY_NewYorkCity EPT: 33 ground-class returns 1–6 m outward within projected frontage, median 38.71 m, p10–90 38.604–38.83. Flat viewer walk −0.68.",
+    "roof": "63 returns within 0.25 < x < 4.5, depth 0.3–7 m. Robust soft-L1 fit relative to grade: 6.1585 − 0.8492 |x−2.5| + 0.069 (x−2.5) + 0.0098 depth. Excluding every fifth point, median absolute error 0.137 m on the 13 excluded, 12 within 0.5 m. Interpolate ridge from the near-centered belfry toward the laser axis; adapt to taper. Several high returns near depth 4.5 and a drop near depth 7.5 not resolved into separate features.",
+    "projection": "Estimated foot of facade to spring of gable, 4.725 × 4.11 m. Controls are x, height, image u,v at lancets, main arch, threshold, wheel center, bell, belfry and cross. Apex measured in image; laser includes a 7.14 m return at x=2.16 by the bellcote, not a direct measurement of the cross.",
+    "controls": [
+      [
+        0.865,
+        3.03,
+        486,
+        440
+      ],
+      [
+        0.555,
+        1.72,
+        458,
+        555
+      ],
+      [
+        3.865,
+        3.03,
+        754,
+        438
+      ],
+      [
+        4.175,
+        1.72,
+        783,
+        556
+      ],
+      [
+        2.36,
+        3.06,
+        620,
+        436
+      ],
+      [
+        1.725,
+        0.32,
+        563,
+        680
+      ],
+      [
+        2.36,
+        4.65,
+        617,
+        296
+      ],
+      [
+        2.36,
+        5.99,
+        612,
+        180
+      ],
+      [
+        2.36,
+        6.9,
+        609,
+        103
+      ],
+      [
+        2.36,
+        7.96,
+        610,
+        12
+      ]
+    ]
+  },
+  "caveats": "2014 photograph; no assertion of present condition. Stone bonds, iron ornament, cross filigree and bell profile simplified; plaques left unread. Step run, wall thickness, hidden roof around the bell and rear inferred. The pale cross at image right is not assigned to this roof."
+}

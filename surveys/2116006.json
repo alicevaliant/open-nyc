@@ -1,0 +1,157 @@
+{
+  "bin": 2116006,
+  "tile": [
+    4828,
+    6151
+  ],
+  "feature": 2760829760,
+  "ring": [
+    [
+      20423,
+      -36635
+    ],
+    [
+      20411,
+      -36769
+    ],
+    [
+      20380,
+      -36766
+    ],
+    [
+      20359,
+      -36673
+    ],
+    [
+      20367,
+      -36668
+    ],
+    [
+      20370,
+      -36631
+    ]
+  ],
+  "bbl": 2031540083,
+  "address": "Bronx Library Center, 294 East Kingsbridge Road, Bronx",
+  "identity": "BIN 2116006 and lot 2031540083. Named OSM way 276299869 overlaps the mapped polygon by 98% and 96% in reciprocal comparisons. The 60.89 m east face parallels East Kingsbridge Road; the adjoining lower shop building at the south end, ascending sidewalk, wave roof and tall screened north wing correspond to the named view. The next tile’s west buffer edge is x=20416. Intersecting the long front and south walls with this line gives z≈−36713 and −36634.5, consistent within two grid units of the adjoining unassigned 25 m triangular extrusion, feature 2760554620 on 4829/6151 (corners [20416,−36711], [20423,−36635], [20416,−36635]). Only that exact clip is hidden in Illustrated; otherwise its stock windows cut across the glass and visor.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Bronx_Library_Center.jpg",
+      "credit": "Julian A. Henderson",
+      "date": "2012-05-25",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        852,
+        558
+      ],
+      "sha256": "05e6094b304c9c2e084543f05faf4e13528d29f88eddfa4fa4b89427445d6e82",
+      "observed": "Viewed from the south across East Kingsbridge Road. The blue curtain returns beyond a warm stone wing with a roll-up grille, narrow door and slot window. Alternate rails stand proud. A deep silver visor shades lower glazing on a raised plinth and a bank of doors toward the right. Dark recessed upper glazing under a scooped roof; red hanging standard and high silver screen.",
+      "frontControlsMetres": [
+        [
+          8.4,
+          13.84
+        ],
+        [
+          49.6,
+          13.84
+        ],
+        [
+          49.6,
+          4.48
+        ],
+        [
+          8.4,
+          4.48
+        ]
+      ],
+      "frontControlsPx": [
+        [
+          354,
+          119
+        ],
+        [
+          713,
+          266
+        ],
+        [
+          723,
+          400
+        ],
+        [
+          353,
+          356
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "profile": [
+      [
+        -0.72,
+        18.34
+      ],
+      [
+        0,
+        18.34
+      ],
+      [
+        2,
+        18.25
+      ],
+      [
+        3.6,
+        18.12
+      ],
+      [
+        4.5,
+        18.27
+      ],
+      [
+        5.5,
+        18.44
+      ],
+      [
+        6.5,
+        18.71
+      ],
+      [
+        7.5,
+        19.14
+      ],
+      [
+        8.5,
+        19.72
+      ],
+      [
+        12,
+        21.73
+      ],
+      [
+        15,
+        23.46
+      ],
+      [
+        17.85,
+        25.13
+      ]
+    ],
+    "courses": [
+      4.46,
+      5.16,
+      6.12,
+      7.11,
+      8.1,
+      9.11,
+      10.11,
+      11.12,
+      12.1,
+      13.02,
+      13.84
+    ],
+    "laser": "USGS NYC laser returns, metres relative to 36.30 m (middle of frontage). 681 class 2 points within 9 m ahead of x=0–60 have median 36.21, deciles 35.34/37.27. Profile [depth,height] follows the membrane from overhang to upturned rear lip. At x=10–46, d=0–17.7, 1,718 class 1 returns have 0.04 m median absolute model error, 95.6% within 0.5 m (in-sample, includes some raised plant). Left roof median 9.26 m (215), rear box 26.4 (96); at d=5–13 plant deck 23.41 (164), right screen 26.61 (41).",
+    "projection": "Estimated oblique control quadrilateral on the elevated glass alone. Tested 17 vs 18 equal subdivisions; the latter predicts head joints at u=388,420,449,475 against about 386,417,446,475. Adjusted alternate intermediate rails for the observed v=139,186,236,286,338 at left. Lower glass and door positions estimated separately."
+  },
+  "caveats": [
+    "Street rises about 2 m; levelled at mid-frontage for the city ground. Roof edge thickness, rear terrace outline and screen framing simplified. Trees, parked vehicles and sign obscure part of the doors; lettering, reflections and adjoining commercial fronts not copied."
+  ]
+}

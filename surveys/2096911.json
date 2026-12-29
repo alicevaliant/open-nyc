@@ -1,0 +1,220 @@
+{
+  "bin": 2096911,
+  "bbl": "2035590001",
+  "address": "610 Soundview Avenue, Bronx",
+  "tile": [
+    4830,
+    6153
+  ],
+  "feature": 37456770,
+  "ring": [
+    [
+      26469,
+      -25578
+    ],
+    [
+      26468,
+      -25575
+    ],
+    [
+      26463,
+      -25558
+    ],
+    [
+      26463,
+      -25537
+    ],
+    [
+      26470,
+      -25517
+    ],
+    [
+      26483,
+      -25501
+    ],
+    [
+      26491,
+      -25505
+    ],
+    [
+      26492,
+      -25503
+    ],
+    [
+      26500,
+      -25508
+    ],
+    [
+      26505,
+      -25498
+    ],
+    [
+      26532,
+      -25513
+    ],
+    [
+      26527,
+      -25522
+    ],
+    [
+      26532,
+      -25524
+    ],
+    [
+      26535,
+      -25531
+    ],
+    [
+      26537,
+      -25542
+    ],
+    [
+      26536,
+      -25551
+    ],
+    [
+      26533,
+      -25560
+    ],
+    [
+      26527,
+      -25569
+    ],
+    [
+      26524,
+      -25573
+    ],
+    [
+      26518,
+      -25573
+    ],
+    [
+      26519,
+      -25581
+    ],
+    [
+      26488,
+      -25585
+    ],
+    [
+      26487,
+      -25577
+    ],
+    [
+      26478,
+      -25579
+    ],
+    [
+      26475,
+      -25574
+    ]
+  ],
+  "identity": "The Commons title identifies Holy Cross in Soundview and the street blades read Soundview Avenue and Underhill Avenue. The geotag is 32.88 m along the 35.42 m chord from ring point 0 to 5 and 36.81 m in front. This side of the single matched polygon has the wide curved plan and lower rising vault; a second crest is set well back as in the photograph.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Holy_Cross_Roman_Catholic_Church,_Bronx_IMG_2572_HLG.jpg",
+      "credit": "Hugo L. González",
+      "date": "2017-09-22",
+      "license": "CC BY-SA 4.0",
+      "sha256": "5fb4304ae72dc249beb0930c52ef14450beab9f506b43c28065c1415d49aa207",
+      "size": [
+        960,
+        720
+      ],
+      "observed": "A low warm brick frontage curves toward the corner. Two shaded banks of doors on short stair flights flank two pale decorative screens and a small cross. Wide horizontal canopy, then dark blue glass with close vertical divisions and rising curved sill under a sweeping pale roof lip. The higher glazed band, light-colored end pier, rail and large white cross are visible behind it."
+    }
+  ],
+  "fit": {
+    "frame": "Metres from ring vertex 0 along the chord to vertex 5. Use u = x − 17.71, d positive toward the rear. Reference 8.90 m, median 8.91 m on 105 class 2 USGS NY_NewYorkCity EPT returns at 1 < x < 34 and −11 < d < −7. Model sidewalk at −0.68 m.",
+    "roof": "Class 1 returns. Robust quadratic-in-u sections sampled on a narrowing 30-bay mesh, not an extrusion. Lower leading edge d ≈ −3.44 + 0.0246 u²; high roof begins near 15.2 + 0.063 u² clipped to the rear. Heights relative to grade. Errors below are in-sample for the equations before tessellation; height windows separate roof layers, not a coverage test.",
+    "sections": [
+      {
+        "equation": "10.43 − 0.007 u + 0.099 d − 0.0174 u²",
+        "domain": "2 < x < 34, −4 < d < 18, 6 < h < 13.4",
+        "n": 555,
+        "medianAbsoluteError": 0.1,
+        "withinHalfMetre": 539
+      },
+      {
+        "equation": "11.38 + 0.004 u + 0.20 d + 0.0019 u²",
+        "domain": "6 < x < 29, 15 < d < 28, 14 < h < 18",
+        "n": 385,
+        "medianAbsoluteError": 0.13,
+        "withinHalfMetre": 365
+      },
+      {
+        "equation": "3.86",
+        "domain": "10 < x < 24, −5 < d < −3.75, 3 < h < 5",
+        "n": 22,
+        "medianAbsoluteError": 0.02,
+        "withinHalfMetre": 22
+      }
+    ],
+    "photograph": "Pinhole fit anchored by geotag, canopy and two roof arcs. Approximate camera x 31.88, depth −35.69, eye 1.73, focal length 865 px. Compared projected curves, bars, portal edges and cross against the preview. Moved the right entrance jamb at street left from x 20.25 to 20.50 and the left screen center from 13.28 to 13.58. Assumed equal spacing of 24 main panes including behind foliage. Cross tip extrapolated to 25.04 m at d 24; depth uncertain. Highest scan point on the rear roof about 17.5 m.",
+    "pixelsObservedAndProjected": {
+      "rightDoorUpperLeft": [
+        [
+          485,
+          429
+        ],
+        [
+          483,
+          427
+        ]
+      ],
+      "rightDoorUpperRight": [
+        [
+          655,
+          424
+        ],
+        [
+          653,
+          421
+        ]
+      ],
+      "leftScreenCenter": [
+        [
+          328,
+          464
+        ],
+        [
+          326,
+          466
+        ]
+      ],
+      "rightScreenCenter": [
+        [
+          438,
+          461
+        ],
+        [
+          436,
+          462
+        ]
+      ],
+      "crossTip": [
+        [
+          585,
+          150
+        ],
+        [
+          583,
+          150
+        ]
+      ],
+      "lowerCrown": [
+        [
+          468,
+          266
+        ],
+        [
+          481,
+          267
+        ]
+      ]
+    }
+  },
+  "caveats": [
+    "Foliage obscures the left end. The darker door details, lattice pattern and left stair are approximate. Scan coverage is uneven, particularly the left flank. Side and rear openings and gates are not reconstructed; the large cross is scaled from the image, not a scan return."
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "bin": 3010833,
+  "tile": [
+    4823,
+    6163
+  ],
+  "feature": 2455768140,
+  "ring": [
+    [
+      -699,
+      15561
+    ],
+    [
+      -711,
+      15551
+    ],
+    [
+      -723,
+      15542
+    ],
+    [
+      -727,
+      15547
+    ],
+    [
+      -735,
+      15540
+    ],
+    [
+      -758,
+      15568
+    ],
+    [
+      -752,
+      15573
+    ],
+    [
+      -779,
+      15606
+    ],
+    [
+      -784,
+      15602
+    ],
+    [
+      -807,
+      15631
+    ],
+    [
+      -798,
+      15638
+    ],
+    [
+      -801,
+      15642
+    ],
+    [
+      -777,
+      15661
+    ],
+    [
+      -774,
+      15657
+    ],
+    [
+      -765,
+      15663
+    ],
+    [
+      -743,
+      15634
+    ],
+    [
+      -747,
+      15631
+    ],
+    [
+      -721,
+      15597
+    ],
+    [
+      -717,
+      15601
+    ],
+    [
+      -694,
+      15572
+    ],
+    [
+      -702,
+      15566
+    ]
+  ],
+  "bbl": "3007240001",
+  "address": "4201 Fourth Avenue, Brooklyn",
+  "identity": "Sunset Park Courthouse. The Commons description gives the street address and distinguishes the Municipal Court on 42nd Street from Magistrates Court on 43rd. The pictured inscription, projecting colonnade and recessed Fourth Avenue side match the northwest end. Recorded camera approximately 31 m right and 9 m out in the first edge frame. One ring of grouped map feature 2455768140 matches the 1931 BIN and lot; OSM way 249603531 overlaps 95% both ways. The city BIN record gives no address.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Municipal_Court-Magistrates_Court,_Sunset_Park_Municipal_court_facade_42nd_Street.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2015-03-07",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        716
+      ],
+      "sha256": "9a6f2d79d11346dc4be3b1724584cddce2912e21d921c1b09d8c006f8dbaca81",
+      "observed": "Oblique 42nd Street entrance and Fourth Avenue return. Six pale Ionic shafts with tighter pairs at the outer ends. The stone fascia reads MVNICIPAL COVRT with discs either side. Dentils, green cornice edge and three groups of balusters. Lanterns beside a shadowed entrance, broad stair with dark rails partly hidden by snow, a tree, fencing and vehicles. Rusticated corners, two sizes of multipane window, three principal window axes and small basement lights along the return. Set-back attic and a second wing visible beyond.",
+      "porticoPlane": [
+        [
+          0.7,
+          13.4,
+          123,
+          216
+        ],
+        [
+          12.76,
+          13.4,
+          458,
+          104
+        ],
+        [
+          0.7,
+          2.32,
+          100,
+          557
+        ],
+        [
+          12.76,
+          2.32,
+          465,
+          530
+        ]
+      ],
+      "columnMarks": [
+        [
+          128,
+          328
+        ],
+        [
+          157,
+          320
+        ],
+        [
+          223,
+          303
+        ],
+        [
+          321,
+          282
+        ],
+        [
+          410,
+          262
+        ],
+        [
+          453,
+          246
+        ],
+        [
+          114,
+          556
+        ],
+        [
+          144,
+          552
+        ],
+        [
+          218,
+          545
+        ],
+        [
+          319,
+          537
+        ],
+        [
+          407,
+          528
+        ],
+        [
+          458,
+          524
+        ]
+      ],
+      "wingPlane": [
+        [
+          13.86,
+          13.4,
+          505,
+          156
+        ],
+        [
+          18.68,
+          13.4,
+          675,
+          99
+        ],
+        [
+          13.86,
+          2.3,
+          521,
+          546
+        ],
+        [
+          18.68,
+          2.3,
+          711,
+          536
+        ]
+      ],
+      "wingMarks": [
+        [
+          546,
+          281
+        ],
+        [
+          588,
+          275
+        ],
+        [
+          547,
+          336
+        ],
+        [
+          590,
+          330
+        ],
+        [
+          550,
+          395
+        ],
+        [
+          593,
+          389
+        ],
+        [
+          552,
+          498
+        ],
+        [
+          597,
+          494
+        ]
+      ],
+      "comparison": "Two separate planar homographies; anchors [metres across, height, pixel u, v]. Portico plane uses the full ring[0] to ring[2] chord, with the upper rail and plinth marks treated as co-planar. Six capital and six base axes at estimated heights 9.46 and 2.40 m. Moving from equal intervals to x=1.27,2.49,5.19,8.60,11.27,12.56 reduces median/max miss from 17.06/34.18 to 2.52/4.03 px. Right wing zero at ring[3] plus 13.86 m; two windows TL,TR,BL,BR from upper down, at x=15.44 with width 1.21 m: median 1.58, max 4.06 px. Estimated projection parameters; no correction for relief."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT depths 0–8, metres. x along ring[0] to ring[1], d inward. Grade 19.295 m, median of 150 class 2 returns at −5<x<15 and −9<d<−2. P10–90 18.84–19.79; robust grade slope −0.059 per metre across and +0.033 inward. Viewer pavement flat at −0.68.",
+    "measure": "Rotate to full porch chord: X=x+0.02513d, D=d−0.02513x (ignoring normalization). Classes 1 and 17. For central pitches use X′=x+0.024d, D′=d−0.024x. Soft L1 scale 0.09 m for 18<D′<40: h=19.747+0.4196x+0.0108d on −1.6<X′<5.3 (790 samples), h=25.134−0.412x−0.0072d on 8<X′<14 (614). Front slope h≈14.17+0.367d, rear h≈35.94−0.376d. Low roof around 11.2, narrow bands at 11.75 and 13.4, attic lip near 15.7 and raised roof near 19.44 m.",
+    "check": "Packed roof versus classes 1 and 17: median absolute residual, number within 0.50 m, no holdout. Front (−3.2<X<16.8, 4.6<D<16.8) 0.096 m and 1361/1433 after extending hip and adding raised curb, up from 1204. Rear (−3.4<X<16.6, 42.8<D<53.3) 0.061 and 1193/1272. Centre (−1.5<X<14.2, 18.5<D<40.4) 0.044 and 1635/1679. Portico (2<X<11.8, 1.6<D<2.45) 0.055 and 72/72."
+  },
+  "caveats": [
+    "Street grade flattened. Column profile, stair and door details, basement exposure and return spacing estimated. Snow, fencing and vehicles obscure the foot of the stair.",
+    "Concentrates on 42nd Street; no extrapolated second colonnade or complete secondary elevations. Attic openings and roof intersections simplified; elevated roof shapes do not identify equipment."
+  ]
+}

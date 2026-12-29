@@ -861,18 +861,32 @@ references, not embedded images; individual links, fit limits and credits:
   (surveys/5008392.json).
 - Jacques Marchais Museum of Tibetan Art: Jim.henderson, 2009-11-19, CC0 1.0
   (surveys/5095332.json).
+- 8 State Street: Arun De Joe, 2012-09-30, CC BY-SA 3.0
+  (surveys/1000019.json).
 - The Peck Slip School: DutchTreat / Wikimedia Commons, 2023-08-05, CC BY-SA
   4.0 (surveys/1001363.json).
 - 287 Broadway: Beyond My Ken, 2012-01-31, CC BY-SA 4.0
   (surveys/1001632.json).
+- 254 Canal Street: Beyond My Ken, 2012-02-15, CC BY-SA 4.0
+  (surveys/1002347.json).
 - 149 Mulberry Street: Americasroof, 2009-04-01, CC BY 3.0
   (surveys/1003077.json).
 - Chatham Square Library: Mcmillin24, 2009-07-01, CC BY-SA 3.0
   (surveys/1003424.json).
 - Kehila Kedosha Janina: Harris Graber, 2007-07-22, CC BY-SA 2.0
   (surveys/1005465.json).
+- St. Nicholas of Myra Orthodox Church: Beyond My Ken, 2011-02-22, CC BY-SA
+  4.0 (surveys/1005912.json).
 - The Ukrainian Museum: Jim.henderson, 2010-08-14, CC0 1.0
   (surveys/1006616.json).
+- 440 Broome Street: ajay_suresh, 2022-05-29, CC BY 2.0
+  (surveys/1007227.json).
+- Saint Anthony of Padua Church: Jim.henderson; visibility adjustments by
+  Beyond My Ken, 2011-03-05, CC0 1.0 (surveys/1008046.json).
+- 380 Lafayette Street: Americasroof, 2009-04-01, CC BY 3.0 Unported
+  (surveys/1008509.json).
+- 25 East 10th Street: ComplexRational, 2024-11-26, CC BY-SA 4.0
+  (surveys/1009118.json).
 - Church of the Ascension: David Shankbone; cropped by Beyond My Ken, 2007-07,
   CC BY-SA 3.0 (surveys/1009540.json).
 - 58 Park Avenue: Mvarick; contrast adjustment by Soerfm, 2006, Public domain
@@ -881,22 +895,31 @@ references, not embedded images; individual links, fit limits and credits:
   (surveys/1019078.json).
 - St. Illuminator’s Armenian Apostolic Cathedral: Pandukht, 2012-07-22, CC
   BY-SA 3.0 (surveys/1019876.json).
+- St. Luke’s Lutheran Church: Chris06, 2013-07-22, CC0 1.0
+  (surveys/1025013.json).
 - West-Park Presbyterian Church: James Russiello at English Wikipedia,
   2010-02-26, CC BY-SA 3.0 Unported (surveys/1032188.json).
+- Trinity School: Jim.henderson, 2012-07-25, CC0 1.0 (surveys/1032497.json).
 - All Angels' Church: Jim.henderson, 2010-11-06, CC0 1.0
   (surveys/1032652.json).
 - Saint Ignatius of Antioch Church: Jim.henderson, 2011-02-03, CC0 1.0
   (surveys/1033199.json).
+- B’nai Jeshurun: Americasroof, 2009-03-10, CC BY-SA 3.0
+  (surveys/1033290.json).
 - 11 West 54th Street: Epicgenius, 2021-03-06, CC BY-SA 4.0
   (surveys/1034797.json).
 - 5 West 54th Street: Jim.henderson, 2010-12-10, CC0 1.0
   (surveys/1034799.json).
+- 12 West 56th Street: ajay_suresh, 2021-08-21, CC BY 2.0
+  (surveys/1034835.json).
 - 19 East 54th Street: Beyond My Ken, 2017-02-22, CC BY-SA 4.0
   (surveys/1035743.json).
 - Saint Agnes Church: Jim.henderson, 2011-05-25, CC0 1.0
   (surveys/1036163.json).
 - Central Synagogue: Jim.henderson, 2010-01-22, CC0 1.0
   (surveys/1036488.json).
+- 304 East 44th Street: Jim.henderson, 2011-05-25, CC0 1.0
+  (surveys/1038672.json).
 - 239–241 East 62nd Street: Beyond My Ken, 2013-11-07, CC BY-SA 4.0
   (surveys/1043838.json).
 - Park Avenue Christian Church: Team Headcases, Wikis Take Manhattan; crop and
@@ -907,8 +930,14 @@ references, not embedded images; individual links, fit limits and credits:
   3.0 (surveys/1047011.json).
 - 12 East 96th Street: Clyde Charles Brown, 2025-06-02, CC BY-SA 4.0
   (surveys/1047437.json).
+- 1015 Park Avenue: Jim.henderson, 2023-11-20, CC BY-SA 4.0
+  (surveys/1047698.json).
+- 339 East 84th Street: Jim.henderson, 2009-01-23, Public domain (author
+  release) (surveys/1049964.json).
 - 7 East 96th Street: Beyond My Ken, 2014-08-06, CC BY-SA 4.0
   (surveys/1051438.json).
+- Lucy Drexel Dahlgren House: ajay_suresh, 2022-04-16, CC BY 2.0
+  (surveys/1051440.json).
 - Saint Francis de Sales Church: Jim.henderson, 2020-08-30, CC BY 4.0
   (surveys/1051699.json).
 - Langston Hughes House: Americasroof, 2009-03-18, CC BY 3.0
@@ -919,10 +948,18 @@ references, not embedded images; individual links, fit limits and credits:
   (architects Lawlor & Haase; photographer not identified), scan by New York
   Public Library, 1908, Public domain (US expired; PD-scan)
   (surveys/1055257.json).
+- 164 West 100th Street: Jim.henderson, 2011-04-07, CC0 1.0
+  (surveys/1055907.json).
+- 318 West 100th Street: Deansfa, 2018-01-13, CC BY-SA 4.0
+  (surveys/1057095.json).
 - 329 West 101st Street: Deansfa, 2018-01-13, CC BY-SA 4.0
   (surveys/1057150.json).
+- Mother African Methodist Episcopal Zion Church: DennisinAmsterdam (Flickr);
+  adjustments by Beyond My Ken, 2006, CC BY-SA 2.0 (surveys/1058350.json).
 - St. Joseph of the Holy Family: Beyond My Ken, 2013-08-11, CC BY-SA 4.0
   (https://creativecommons.org/licenses/by-sa/4.0/) (surveys/1059551.json).
+- Abyssinian Baptist Church: DennisInAmsterdam, 2006-10-18, CC BY-SA 2.0
+  (surveys/1060013.json).
 - 221 West 138th Street: Dmadeo, 2007-12-03, CC BY-SA 4.0
   (surveys/1060283.json).
 - Saint Rose of Lima: Beyond My Ken, 2014-06-04, CC BY-SA 4.0
@@ -933,39 +970,109 @@ references, not embedded images; individual links, fit limits and credits:
   (surveys/1064328.json).
 - 208 West 13th Street: David Shankbone at English Wikipedia, 2006-09-03, CC
   BY 2.5 (surveys/1067571.json).
+- St. Joseph’s Church, Yorkville: Beyond My Ken, 2011-03-17, CC BY-SA 4.0
+  (surveys/1073877.json).
+- Islamic Cultural Center of New York: Jim.henderson (2009 perspective
+  correction by Mfield), 2008-06-25, Public domain (surveys/1075642.json).
 - 16 Chittenden Avenue: Beyond My Ken, 2014-04-28, CC BY-SA 4.0
   (surveys/1076761.json).
 - First Chinese Presbyterian Church: Americasroof, 2009-04-03, CC BY 3.0
   (surveys/1078948.json).
+- 393 Lafayette Street: Cornell University Library, A. D. White Architectural
+  Photographs 15/5/3090.00506; crop by Beyond My Ken, ca. 1885–1895, CC BY 2.0
+  (surveys/1080084.json).
 - Calvary Church: Beyond My Ken, 2011-02-24, CC BY-SA 4.0
   (surveys/1080803.json).
+- St. Nicholas Russian Orthodox Cathedral: Chad Husby, corrected by Massalim
+  on 2011-02-23, 2010-12-19, CC BY-SA 1.0 (surveys/1081331.json).
 - Hispanic Society of America: Asaavedra32, 2006-12, CC BY-SA 3.0
   (surveys/1081864.json).
+- Aaron Davis Hall: Americasroof, 2009-03-17, CC BY-SA 3.0
+  (surveys/1084075.json).
 - 135 West 4th Street: Jim.henderson, 2011-03-05, CC0 1.0
   (surveys/1087257.json).
+- Saint Ann’s Episcopal Church: Jim Henderson, 2012-09-09, CC BY-SA 3.0
+  (surveys/2000081.json).
 - St. Barnabas Church: Hugo L. González, 2020-05-22, CC BY-SA 4.0
   (surveys/2019742.json).
+- Lisanti Chapel: ALT55-VictorM, 2014-09-08, CC BY-SA 3.0
+  (surveys/2057862.json).
+- William E. Dodge House: Dmadeo, 2013-06-14, CC BY-SA 3.0 Unported
+  (surveys/2086089.json).
+- Holy Cross Catholic Church: Hugo L. González, 2017-09-22, CC BY-SA 4.0
+  (surveys/2096911.json).
+- Bronx Library Center: Julian A. Henderson, 2012-05-25, CC BY-SA 3.0
+  (surveys/2116006.json).
+- Brooklyn Friends School: Daderot, 2013-10-26, CC0 1.0
+  (surveys/3000261.json).
+- Baptist Temple: Jim.henderson (Jim Henderson), 2008-08-24, Public domain
+  (author release) (surveys/3000575.json).
+- Plymouth Church: Beyond My Ken, 2012-12-30, CC BY-SA 4.0
+  (surveys/3001642.json).
+- Sunset Park Courthouse: Beyond My Ken, 2015-03-07, CC BY-SA 4.0
+  (surveys/3010833.json).
+- Pacific Library: Jim.henderson, 2025-01-14, CC BY-SA 4.0
+  (surveys/3018376.json).
 - Brooklyn Conservatory of Music: Jim.henderson; cropped and adjusted by
   Beyond My Ken in 2013, 2008-11-04, Public domain (released by author)
   (surveys/3019495.json).
+- Park Slope Library: Jim.henderson, 2010-03-02, CC0 1.0
+  (surveys/3022144.json).
+- 41 Eastern Parkway: Thomson200, 2017-09-30, CC0 1.0 (surveys/3029636.json).
+- 770 Eastern Parkway: אבגד, 2007-11-22, CC BY-SA 3.0 (surveys/3033033.json).
 - Jewish Children’s Museum: Jim Henderson, 2008-10-04, CC BY-SA 3.0; also
   released to the public domain by the author (surveys/3033058.json).
 - 1084 Lafayette Avenue: Jim.henderson, 2010-03-26, CC0 1.0
   (surveys/3043654.json).
 - 461 Decatur Street: Smallbones, 2013-09-07, CC BY-SA 3.0 Unported
   (surveys/3047351.json).
+- St. Mary’s Episcopal Church: Jim.henderson, 2012-03-14, CC0 1.0
+  (surveys/3054908.json).
+- Hanson Place Seventh-day Adventist Church: Beyond My Ken, 2013-02-14, CC
+  BY-SA 4.0 (surveys/3057491.json).
+- 30 Lafayette Avenue: Beyond My Ken, 2013-09-27, CC BY-SA 4.0
+  (surveys/3059185.json).
 - Greenpoint Reformed Church: Jim.henderson, 2011-05-26, CC0 1.0
   (surveys/3064901.json).
 - Congregational Church of the Evangel: Onorland (Oskar Norlander),
   2012-09-29, CC BY-SA 3.0 (surveys/3115676.json).
+- Church of the Holy Innocents: Jim.henderson, 2010-06-19, CC0 1.0
+  (surveys/3118485.json).
 - Congregation Magen David: Smallbones, 2013-09-07, CC BY-SA 3.0
   (surveys/3134492.json).
 - Wyckoff-Bennett Homestead: Dmadeo, 2007-12-03, CC BY-SA 4.0
   (surveys/3182645.json).
+- East Midwood Jewish Center: David Shankbone, 2008-08, CC BY-SA 3.0
+  (surveys/3208316.json).
+- Baxter House: Jim.henderson, 2009-05-20, Public domain (PD-self)
+  (surveys/3219819.json).
 - 2202 60th Street: Alvin Mak, 2016-04-27, CC BY-SA 4.0
   (surveys/3329154.json).
+- Sts. Constantine and Helen Greek Orthodox Cathedral: Jim.henderson,
+  2011-02-27, CC0 1.0 (surveys/3329465.json).
+- Coignet Building: CaptJayRuffins, 2021-03-18, CC BY-SA 4.0
+  (surveys/3330521.json).
+- 236 Kane Street: Hank Gans, 2008-08-08, CC BY 3.0 (surveys/3336006.json).
+- Flatbush Dutch Reformed Church: Jim.henderson; rotation and adjustments by
+  Beyond My Ken on 2013-08-08, 2013-02-03, CC0 1.0 (surveys/3381924.json).
+- Frank Sinatra School of the Arts: Jim.henderson, 2011-07-10, CC0 1.0
+  (surveys/4009594.json).
 - Steinway Mansion: NickCPrior, 2011-02-20, CC BY-SA 3.0
   (surveys/4015673.json).
+- Saint Irene Chrysovalantou: Jim.henderson, 2012-12-19, CC0 1.0
+  (surveys/4016337.json).
+- Rabbinical Seminary of America: Danthecan, 2003-01-23, CC BY-SA 4.0
+  (surveys/4144493.json).
+- Trinity Lutheran Church: MrShah2012, 2012-09-30, CC BY-SA 3.0 Unported
+  (surveys/4436902.json).
+- Immanuel Union Church: JERRYE & ROY KLOTZ, M.D., 2018-12-10, CC BY-SA 4.0
+  (https://creativecommons.org/licenses/by-sa/4.0/) (surveys/5010721.json).
+- Saint Paul’s Memorial Church: Jim.henderson, 2010-06-27, CC0 1.0
+  (surveys/5013545.json).
+- St Mary’s Church: Photographer unidentified; scan by New York Public
+  Library, Staten Island post cards, image 104636, b15279351., 2016-07-04
+  (Commons upload only; original undated), Public domain; Commons PD-scan and
+  Public Domain Mark 1.0 (surveys/5042117.json).
 - Voorlezer's House: Dmadeo, 2007-12-03, CC BY-SA 4.0 (surveys/5161873.json).
 
 Photographs above are on Wikimedia Commons unless otherwise noted.

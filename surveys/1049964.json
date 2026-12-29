@@ -1,0 +1,204 @@
+{
+  "bin": 1049964,
+  "address": "339 East 84th Street, Manhattan",
+  "bbl": "1015470017",
+  "tile": [
+    4826,
+    6156
+  ],
+  "feature": 35826980,
+  "ring": [
+    [
+      9827,
+      -15272
+    ],
+    [
+      9849,
+      -15260
+    ],
+    [
+      9881,
+      -15318
+    ],
+    [
+      9860,
+      -15329
+    ],
+    [
+      9834,
+      -15283
+    ],
+    [
+      9833,
+      -15284
+    ]
+  ],
+  "identity": "The Commons file title says 399, but its description names Zion-St Mark's at 339 East 84th, looking north. City BIN and BBL match this address on the north side, with Nos. 333 and 343 to either side. Single matched polygon, frontage 11.34 m and street centerline 10.23 m out. Unusual high ridge and spire on street right confirmed in the laser sections.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Zion_St_Mark%27s_Ev_Ch_399_E84_jeh.JPG",
+      "credit": "Jim.henderson",
+      "date": "2009-01-23",
+      "license": "Public domain (author release)",
+      "sha256": "14756630f5b2e615a9f2c36c7463f3d2f4268c6058a62cb96a80e59515e835b6",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Pale masonry. Low left parapet above blind arches, a pair of narrow lights at least in part and a clipped wheel. Tall middle gable with three dark slots and a centered niche high above a circular six-point rose under pointed mouldings, German inscription over a gabled, recessed red portal. At right a second pointed portal, diamond glazing in a round-headed light, corbelled belt, paired louvres, corner shafts and a green spire with cross. Date per Commons description and upload; original upload comment mentions January 22."
+    }
+  ],
+  "fit": {
+    "eaves": [
+      10.42,
+      10.42
+    ],
+    "ridge": [
+      5.89,
+      0.16,
+      17.52
+    ],
+    "slope": 1.4,
+    "ground": "USGS NY_NewYorkCity EPT: median elevation 19.20 m (median absolute deviation 0.04 m) of 21 class 2 samples 1–5 m in front, within street width of shell. Dimensions in metres from street left, depth positive into lot.",
+    "roofCheck": "Two robust planes in x and depth, 2.5–29 m behind facade. Hold out each of five interleaved sets of 2 m depth bands in turn. Left x 1.15–5.7, 457 returns, median absolute residual 0.080 m, all within 0.5 m. Right x 6.19–10.4, 445 returns, 0.063 m, 444 within 0.5 m. Refit and round to a common 17.52 m peak at x 5.89 drifting 0.16 m right to rear, pitch 1.40 each side. Narrow shoulders near 10.4 m. High patch by front right peaks at 21.54 m (x 9.69 depth 0.56); distinct 18.46 m crest near x 6.12 depth −0.29. Neither included in plane checks.",
+    "spire": 21.54,
+    "controls": [
+      [
+        5.9,
+        18.42,
+        179,
+        129
+      ],
+      [
+        2.45,
+        12.45,
+        74,
+        293
+      ],
+      [
+        8.65,
+        11.25,
+        273,
+        259
+      ],
+      [
+        5.82,
+        6.87,
+        154,
+        446
+      ],
+      [
+        3.62,
+        4.37,
+        72,
+        544
+      ],
+      [
+        8.02,
+        4.37,
+        244,
+        521
+      ],
+      [
+        8.65,
+        14.15,
+        268,
+        179
+      ],
+      [
+        11.11,
+        11.25,
+        372,
+        233
+      ],
+      [
+        11.11,
+        14.15,
+        361,
+        154
+      ],
+      [
+        5.82,
+        1.35,
+        162,
+        664
+      ]
+    ],
+    "details": [
+      [
+        5.91,
+        11.25,
+        170,
+        295
+      ],
+      [
+        4.48,
+        9.82,
+        118,
+        350
+      ],
+      [
+        7.34,
+        9.82,
+        217,
+        332
+      ],
+      [
+        5.91,
+        8.39,
+        170,
+        393
+      ],
+      [
+        5.91,
+        12.95,
+        166,
+        255
+      ],
+      [
+        5.82,
+        5.11,
+        155,
+        507
+      ],
+      [
+        4.812,
+        3.42,
+        122,
+        570
+      ],
+      [
+        6.828,
+        3.42,
+        198,
+        568
+      ],
+      [
+        9.88,
+        8.16,
+        332,
+        355
+      ],
+      [
+        9.29,
+        4.94,
+        315,
+        494
+      ],
+      [
+        10.47,
+        4.94,
+        371,
+        485
+      ],
+      [
+        9.88,
+        3.72,
+        352,
+        541
+      ]
+    ],
+    "photoCheck": "Rows give x, height, u, v (metres then pixels). Fit one effective front homography to ten controls including corners of the porch and belfry; ignore offsets from the wall. Inspect projected packed outlines. Lowering the right light by 0.46 m and recentering the rose brought 12 detail points to 6.83 px median, 9.84 px maximum (in-sample, not a holdout). Spire tip stands behind the front and is not projected by this plane."
+  },
+  "caveats": "One upward view. Left end and feet cut off; width, trim and number of openings at left, door bottoms, threshold, tracery and projections approximate. Spire profile estimated from high returns and silhouette; cross height inferred. Unseen flanks and rear kept plain. No claim of current condition."
+}

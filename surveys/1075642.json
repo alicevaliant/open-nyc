@@ -1,0 +1,205 @@
+{
+  "bin": 1075642,
+  "tile": [
+    4826,
+    6155
+  ],
+  "feature": 35833520,
+  "ring": [
+    [
+      10273,
+      -17608
+    ],
+    [
+      10304,
+      -17556
+    ],
+    [
+      10319,
+      -17565
+    ],
+    [
+      10323,
+      -17557
+    ],
+    [
+      10347,
+      -17570
+    ],
+    [
+      10343,
+      -17577
+    ],
+    [
+      10357,
+      -17585
+    ],
+    [
+      10325,
+      -17639
+    ]
+  ],
+  "address": "1711 Third Avenue, Manhattan",
+  "bbl": 1016460001,
+  "identity": "Islamic Cultural Center of New York. Address and BBL via NYC footprint match to one ring in the grouped map feature. West-facing side oblique to the street grid, southwest view with the detached minaret on the right, distinctive stepped silhouette and single dome agree with the named photograph and laser cloud. Minaret is a separate map part, feature 2712850710, left untouched.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Islamic_Cultural_Center_E96_jeh.JPG",
+      "credit": "Jim.henderson (2009 perspective correction by Mfield)",
+      "date": "2008-06-25",
+      "license": "Public domain",
+      "size": [
+        960,
+        1106
+      ],
+      "sha256": "0e0702dc2ff79fb186a7b478785b7e247ca906f334833890cac6a90ca3ca6fef",
+      "observed": "Looking northeast across East 96th Street. Pale pink stone piers frame two rows of recessed panels, with dark paired leaves above low steps in the middle. Near corner rises to gridded triangular glazing between pale raking fins. Three dark glazed bays across the set-back upper face with pale transoms and diamonds; glimpse of same on right. Three dark reveals under stepped stone coping. Ribbed pale metal dome with a small crescent. Trees and a fence mask much of the ground level. Separate minaret at right.",
+      "controlsPx": [
+        [
+          226,
+          763
+        ],
+        [
+          504,
+          704
+        ],
+        [
+          448,
+          696
+        ],
+        [
+          401,
+          689
+        ],
+        [
+          307,
+          712
+        ],
+        [
+          265,
+          738
+        ],
+        [
+          544,
+          703
+        ],
+        [
+          576,
+          696
+        ],
+        [
+          635,
+          720
+        ],
+        [
+          537,
+          806
+        ],
+        [
+          537,
+          1089
+        ],
+        [
+          439,
+          822
+        ],
+        [
+          439,
+          1090
+        ]
+      ],
+      "marksPx": [
+        [
+          309,
+          971
+        ],
+        [
+          406,
+          963
+        ],
+        [
+          309,
+          854
+        ],
+        [
+          406,
+          843
+        ],
+        [
+          315,
+          775
+        ],
+        [
+          391,
+          763
+        ],
+        [
+          392,
+          841
+        ],
+        [
+          317,
+          854
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8, class 1 returns. Local x from the west corner toward the minaret; d inward along left wall. Metres from 12.31 m class 2 median (148 returns at 1≤x<27, −7≤d<−2). Grounds on the opposite side are appreciably lower: 8.26 m median, 159 returns at 1≤x<27, 30≤d<35. Use the high plaza throughout for the flat city.",
+    "dome": [
+      14.435,
+      13.164,
+      20.756,
+      6.752
+    ],
+    "deck": 19.83,
+    "low": 10.96,
+    "wing": 3.485,
+    "validation": "Within each region divide observed d range in four equal strips; predict each in turn with robust sphere (vertical residual, soft-L1 scale 0.06 m) or median level on the other three. Shape outlines selected on the whole cloud; these are internal height checks, not independent plan checks. Each entry: region, count, median absolute prediction error in metres, count within 0.5 m. r radial and u,v absolute x,d offsets about provisional sphere axis (14.432,13.175); dome gives final x,d,sphere centre height,radius.",
+    "samples": [
+      [
+        "Dome r<6.35",
+        301,
+        0.055,
+        299
+      ],
+      [
+        "Upper deck r>7, max(u,v)<8.4, u+v<11.65",
+        187,
+        0.05,
+        179
+      ],
+      [
+        "Low decks [x1,x2,d1,d2]: [0.8,5,6,20], [6,22,0,3], [6,22,22,26], [23,27,6,20]",
+        555,
+        0.05,
+        515
+      ],
+      [
+        "Projection 29≤x<31, 9≤d<19",
+        50,
+        0.093,
+        50
+      ]
+    ],
+    "slopes": "Near the four corners h approximates 24.85 − max(u,v); in-sample median absolute errors 0.11–0.20 m for the four separate patches x in [0.5,5.6) or [23.3,27.3), d in [0.3,4.2) or [22.1,26.5). Includes scattered low returns. At u+v about 14.4 and 11.6 the central flat roof steps to ~18.87 and 19.83 m; narrow intermediate levels estimated, not held out.",
+    "axes": [
+      4.95,
+      10.32,
+      15.69,
+      21.09
+    ],
+    "camera": [
+      54.566,
+      43.075,
+      0.799,
+      0.670244,
+      1317.216,
+      1212.902,
+      393.355,
+      1071.131
+    ],
+    "projection": "Perspective-corrected view with verticals parallel. Fit from the three pairs of step edges on each visible side (shared near corner), estimated base and eaves of near pier and approximate dome apex. Camera parameters [x,out,y,angle radians,fx,fy,cx,cy]. Read lower belt corners then upper centre glass on their own planes. Inferred left bay and central entrance under tree; side lights carried around the drum by symmetry."
+  },
+  "caveats": "Only the southwest elevation and part of the return photographed. Missing panels and subdivisions, door recess, ribs and crescent simplified. No attempt to restore the fence or trees. Non-photographed low walls plain. Corner glazing and step joins schematic; low side roof and decks simplified. View uses the level of the high plaza, not the drop in real terrain. The independent minaret remains a map extrusion."
+}

@@ -1,0 +1,304 @@
+{
+  "bin": 4016337,
+  "address": "36-07 23rd Avenue, Queens",
+  "bbl": "4008210003",
+  "tile": [
+    4828,
+    6156
+  ],
+  "feature": 2418569210,
+  "ring": [
+    [
+      17506,
+      -14406
+    ],
+    [
+      17524,
+      -14389
+    ],
+    [
+      17528,
+      -14393
+    ],
+    [
+      17529,
+      -14392
+    ],
+    [
+      17554,
+      -14419
+    ],
+    [
+      17552,
+      -14420
+    ],
+    [
+      17565,
+      -14434
+    ],
+    [
+      17561,
+      -14438
+    ],
+    [
+      17561,
+      -14441
+    ],
+    [
+      17555,
+      -14447
+    ],
+    [
+      17551,
+      -14446
+    ],
+    [
+      17547,
+      -14450
+    ],
+    [
+      17535,
+      -14437
+    ],
+    [
+      17533,
+      -14438
+    ],
+    [
+      17509,
+      -14412
+    ],
+    [
+      17510,
+      -14410
+    ]
+  ],
+  "identity": "Saint Irene Chrysovalantou. City footprint on BBL 4008210003 and the 11 m OpenFreeMap shell agree on the long axis, widened aisles and clipped rear. The short southwest end faces 23rd Avenue east of 36th Street. Commons names the church and street; its camera geotag projects across the avenue at x=2.81, d=−23.90. Two high caps in the scan identify this end, not the rear.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Irene_Chrysovalantou_Genuine_Orth_Xtian_Cathedral_23_Av_Astoria_jeh.jpg",
+      "credit": "Jim.henderson",
+      "license": "CC0 1.0",
+      "date": "2012-12-19",
+      "size": [
+        960,
+        1029
+      ],
+      "sha256": "f7072172c6eb880a0b0af9c626c3d8c5a7d6eec0e5be09a5a00339b61096fc99",
+      "observed": "Almost frontal view. Two pale gabled towers edged in alternating dark corner stones. Each has a tall paired rosette screen with seven paired rows and a single top light, a shorter screen and a gold-backed figure below. Cross above a red-edged central gable; dark horizontal band meets a round hood enclosing a taller center and two narrow side lights. Three unequal white arches, gold spandrels with three medallions, recessed wood doors and a wide stair divided by two railings.",
+      "controls": "[x,h,d,u,v] approximate wall/roof, step and post controls with preview pixels from top left.",
+      "frontControls": [
+        [
+          -0.1,
+          0.18,
+          0,
+          84,
+          920
+        ],
+        [
+          11.1,
+          0.18,
+          0,
+          869,
+          911
+        ],
+        [
+          0,
+          12,
+          0,
+          128,
+          192
+        ],
+        [
+          11.1,
+          12,
+          0,
+          806,
+          175
+        ],
+        [
+          1.34,
+          12.62,
+          0,
+          214,
+          154
+        ],
+        [
+          9.76,
+          12.62,
+          0,
+          717,
+          142
+        ],
+        [
+          5.48,
+          10.7,
+          1.24,
+          468,
+          292
+        ],
+        [
+          2.76,
+          9.61,
+          1.24,
+          309,
+          351
+        ],
+        [
+          8.2,
+          9.61,
+          1.24,
+          627,
+          342
+        ],
+        [
+          5.48,
+          7.16,
+          -0.3,
+          474,
+          459
+        ],
+        [
+          5.48,
+          0.01,
+          -3.15,
+          477,
+          943
+        ],
+        [
+          4.23,
+          1.77,
+          -0.31,
+          393,
+          806
+        ],
+        [
+          6.78,
+          1.77,
+          -0.31,
+          569,
+          805
+        ]
+      ],
+      "details": [
+        [
+          1.28,
+          9.22,
+          0,
+          205,
+          345
+        ],
+        [
+          1.28,
+          11.66,
+          0,
+          216,
+          200
+        ],
+        [
+          1.28,
+          5.05,
+          0,
+          202,
+          598
+        ],
+        [
+          1.28,
+          6.58,
+          0,
+          203,
+          490
+        ],
+        [
+          5.48,
+          6.15,
+          -0.32,
+          474,
+          515
+        ],
+        [
+          4.21,
+          4.48,
+          -0.32,
+          391,
+          625
+        ],
+        [
+          5.48,
+          11.42,
+          1.21,
+          470,
+          247
+        ]
+      ],
+      "reading": "Pinhole fit with central principal point: eye (5.65,1.00,−20.29), focal 1340 px, yaw 0.00181 rad left of inward, up 0.25367, clockwise roll −0.02277. Median control error 3.7 px, worst 14.6 px at left base. Eye height reached lower bound, so use for proportions only. Projected packed drawing over the image: raised central arch rise 0.38 m after the first crown landed low. Final detail checks at tower lights, central crown, column spring and cross tip: median 3.5 px, worst 11.3 px. These marks informed the fit."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8, metres. x from street left along ring[0] to ring[1], d perpendicular towards rear, h above class 2 median in 0<x<12, −8<d<−1. Viewer grade −0.68.",
+    "ground": 18.51,
+    "groundCount": 55,
+    "groundP10P90": [
+      18.424,
+      18.57
+    ],
+    "roof": "Returns classified 1 or 17 at 3.4<d<26.8. Each strip fit h = a + b*x + c*d via soft-L1 (0.06 m); median absolute errors on five rotating holdouts (point index in each strip modulo 5). Every prediction within 0.5 m; this does not test edges or projections.",
+    "strips": [
+      {
+        "x": [
+          0.25,
+          1.8
+        ],
+        "count": 96,
+        "abc": [
+          7.0336,
+          0.3849,
+          0.005
+        ],
+        "medianError": 0.029
+      },
+      {
+        "x": [
+          2.7,
+          5
+        ],
+        "count": 130,
+        "abc": [
+          8.4332,
+          0.4015,
+          0.0061
+        ],
+        "medianError": 0.03
+      },
+      {
+        "x": [
+          5.85,
+          8
+        ],
+        "count": 126,
+        "abc": [
+          12.8466,
+          -0.3956,
+          -0.0024
+        ],
+        "medianError": 0.022
+      },
+      {
+        "x": [
+          9.25,
+          10.25
+        ],
+        "count": 57,
+        "abc": [
+          11.4692,
+          -0.4022,
+          -0.0025
+        ],
+        "medianError": 0.022
+      }
+    ],
+    "caps": "Above 11 m at −1<d<3.5, −0.7<x<3.1: 35 returns, median 12.40 m, maximum 12.85. At 7.9<x<11.6: 36, median 12.47 m, maximum 13.12. Not measurements of narrow finials.",
+    "meshCheck": "Vertical rays on packed drawing at all 955 class 1 or 17 points inside the map outline hit 949; median absolute error among hits 0.048 m; 877 within 0.5 m. All 409 strip samples within 0.5 m. Across both cap masks including points outside the ring, 53/71 within 0.5 m; 16 rays miss the drawing, consistent with uncertain overhangs and registration."
+  },
+  "caveats": "One dated view. Ornament, figures, rosettes and door panels simplified, porch depth, steps and handrails estimated. No reproduction of text, flags, seasonal decoration, lamps or planting. Tower caps simplified to gables; narrow finials are not laser measurements. Side and rear walls plain. Roof widths and apse squared locally, not a survey of every wall face."
+}

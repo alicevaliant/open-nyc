@@ -1,0 +1,302 @@
+{
+  "bin": 1055907,
+  "tile": [
+    4825,
+    6155
+  ],
+  "feature": 36068780,
+  "ring": [
+    [
+      6711,
+      -20265
+    ],
+    [
+      6676,
+      -20284
+    ],
+    [
+      6662,
+      -20258
+    ],
+    [
+      6663,
+      -20257
+    ],
+    [
+      6662,
+      -20255
+    ],
+    [
+      6663,
+      -20254
+    ],
+    [
+      6643,
+      -20218
+    ],
+    [
+      6650,
+      -20214
+    ],
+    [
+      6651,
+      -20217
+    ],
+    [
+      6661,
+      -20210
+    ],
+    [
+      6668,
+      -20208
+    ],
+    [
+      6669,
+      -20210
+    ],
+    [
+      6676,
+      -20206
+    ],
+    [
+      6698,
+      -20245
+    ],
+    [
+      6705,
+      -20241
+    ],
+    [
+      6716,
+      -20261
+    ],
+    [
+      6710,
+      -20264
+    ]
+  ],
+  "address": "164 West 100th Street, Manhattan",
+  "bbl": "1018520059",
+  "identity": "The south-side BIN and lot carry the matched Trinity Lutheran footprint (OSM way 271157807). The named Commons view has the same left-hand spire, high central gable and smaller right pinnacles as the scan, looking from across the street. The camera tag projects about 35 m along the front axis and 23 m out, confirming the oblique side. The first 18.02 m edge is the survey baseline; the left wing extends 2.85 m beyond it. The wall sits behind the mapped front.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Trinity_Lutheran_W100th_St_cloudy_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2011-04-07",
+      "license": "CC0 1.0",
+      "size": [
+        500,
+        873
+      ],
+      "sha256": "ca5ae18ed55da76bd9f0b7e9996562c6f46b655a7dbae2d2bec6d76ce98ef88b",
+      "observed": "Trinity Lutheran across West 100th, looking southeast. A slender dark, ribbed spire with a pale green cap rises out of a ring of sharp gables and louver slots. The square brick stage below it is partly hidden by a scaffold. The middle bay has a very tall pointed arch with pale stone edging, visibly covered with boards, under a steep gable. On the right two small pointed windows flank a brick pier, with a single broad rectangular opening lower down. Two crocketed pinnacles frame the smaller gable. A continuous dark red work shed hides nearly all of the entry level.",
+      "projection": [
+        [
+          343.0054856,
+          105.57794852,
+          862.44975495,
+          2801.77076796
+        ],
+        [
+          -620.05450131,
+          -641.97584007,
+          451.71974979,
+          32551.67399366
+        ],
+        [
+          -0.73956169,
+          0.40998891,
+          0.5338142,
+          36.5751497
+        ]
+      ],
+      "marks": [
+        [
+          2.35,
+          47.15,
+          5.6,
+          231,
+          61
+        ],
+        [
+          2.35,
+          44.4,
+          5.6,
+          231,
+          94
+        ],
+        [
+          9.12,
+          19.48,
+          2.83,
+          267,
+          404
+        ],
+        [
+          17.75,
+          19.95,
+          2.72,
+          405,
+          304
+        ],
+        [
+          13.13,
+          19.33,
+          2.72,
+          325,
+          365
+        ],
+        [
+          15.25,
+          16.25,
+          2.75,
+          362,
+          417
+        ],
+        [
+          7.09,
+          6.82,
+          2.8,
+          236,
+          703
+        ],
+        [
+          11.12,
+          6.82,
+          2.8,
+          298,
+          689
+        ],
+        [
+          9.11,
+          14.45,
+          2.8,
+          266,
+          507
+        ],
+        [
+          13.77,
+          8.83,
+          2.8,
+          344,
+          626
+        ],
+        [
+          14.86,
+          8.83,
+          2.8,
+          365,
+          620
+        ],
+        [
+          14.31,
+          11.28,
+          2.8,
+          354,
+          553
+        ],
+        [
+          15.56,
+          8.83,
+          2.8,
+          381,
+          609
+        ],
+        [
+          16.66,
+          8.83,
+          2.8,
+          400,
+          604
+        ],
+        [
+          16.11,
+          11.28,
+          2.8,
+          389,
+          533
+        ],
+        [
+          14.1,
+          5.28,
+          2.8,
+          357,
+          728
+        ],
+        [
+          16.32,
+          5.28,
+          2.8,
+          403,
+          719
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "grade": 28.78,
+    "wall": 2.8,
+    "axis": 8.99,
+    "ridge": 19.16,
+    "slope": 1.158,
+    "spire": [
+      2.35,
+      5.6,
+      47.15
+    ],
+    "method": "Metres above the median of 65 class-2 ground returns 1–6 m in front with 0.5 m end insets. The nave ridge is parallel to depth; roof drops 1.158 m per metre across it. East aisle 10.26 + 0.13x, west aisle 12.77 − 0.138x. Scan diagnostic windows give left, right, near, far, count, median absolute error and fraction within 0.5 m for nave, east aisle, west aisle, short right block (13.25) and street canopy (4.26). In-sample section checks, not independent validation.",
+    "roofWindows": [
+      [
+        4.75,
+        13.12,
+        11.5,
+        31,
+        546,
+        0.1,
+        0.984
+      ],
+      [
+        1.5,
+        4.23,
+        12,
+        30,
+        112,
+        0.03,
+        0.982
+      ],
+      [
+        13.8,
+        16.44,
+        15,
+        30,
+        76,
+        0.04,
+        0.987
+      ],
+      [
+        14.3,
+        17.7,
+        4,
+        12.9,
+        62,
+        0.16,
+        0.952
+      ],
+      [
+        7,
+        17,
+        -1,
+        1.5,
+        69,
+        0.03,
+        1.0
+      ]
+    ],
+    "spireReading": "Peak return 46.58 m at (2.59,5.51). Around (2.34,5.60), median radii 1.79 m for 29 returns at 29–32 m, 1.24 for 15 at 36–40 m and 0.53 for 11 above 44 m. The last fraction of the cap to 47.15 m is extrapolated. Lower returns include staging and a broad group at 22–24 m.",
+    "projection": "Approximate pinhole fit to ridge, tip, cap, belfry and right parapet. Matrix maps [along, up, inward, 1] to homogeneous preview pixels. Marks are control and opening readings [along, up, inward, pixel x, pixel y]. Heights are relative to grade. Depth and focal length are not uniquely determined by this view."
+  },
+  "caveats": [
+    "Dated restoration state, not a claim about current appearance. Boarded opening and plain sidewalk shelter retained; no speculative entrance, signs, netting or tower scaffolding.",
+    "Spire facets, louver spacing, pinpoint heights, slate ribs, finials and window reveals are approximate. The photo does not establish the rear wall, unseen side openings or exact extent of work platforms. The roof fit uses scan returns, not a survey of each edge."
+  ]
+}

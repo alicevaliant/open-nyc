@@ -1,0 +1,235 @@
+{
+  "bin": 4144493,
+  "tile": [
+    4832,
+    6159
+  ],
+  "feature": 2483341580,
+  "ring": [
+    [
+      34828,
+      -2306
+    ],
+    [
+      34792,
+      -2291
+    ],
+    [
+      34810,
+      -2245
+    ],
+    [
+      34803,
+      -2242
+    ],
+    [
+      34801,
+      -2246
+    ],
+    [
+      34789,
+      -2241
+    ],
+    [
+      34787,
+      -2245
+    ],
+    [
+      34775,
+      -2240
+    ],
+    [
+      34777,
+      -2236
+    ],
+    [
+      34765,
+      -2232
+    ],
+    [
+      34789,
+      -2168
+    ],
+    [
+      34870,
+      -2200
+    ]
+  ],
+  "bbl": 4066850001,
+  "address": "76-01 147th Street, Queens",
+  "identity": "Rabbinical Seminary of America. Commons names the seminary; the 76 AV and 147 ST blades in the photograph identify this corner. The 17.65 m end of the teaching block faces 76th Avenue, and its longer stepped face turns across the raised courtyard to the lower scalloped hall along 147th Street. Those successive setbacks and lower wing are also present in the laser cloud.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Rabbinical_Seminary_of_America.jpg",
+      "credit": "Danthecan",
+      "date": "2003-01-23",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        720
+      ],
+      "sha256": "362695be259904df4a239c5f2fafc040313cc5be7326516c9f9e6d36f04ac52a",
+      "observed": "EXIF capture date; Commons upload 2008-04-17. Pale pink brick, inset horizontal bands and narrow coping. Five openings across the short upper end. Four axes across the court, losing the first axis at the highest step, and an arched double door in a projecting surround. Three very tall round heads visible at right, the middle one behind a tree; metal fanlights and several horizontal and vertical bars. Steps, square piers and railings around a raised forecourt.",
+      "marksPx": [
+        [
+          54,
+          352
+        ],
+        [
+          144,
+          294
+        ],
+        [
+          211,
+          246
+        ],
+        [
+          266,
+          203
+        ],
+        [
+          469,
+          251
+        ],
+        [
+          497,
+          285
+        ],
+        [
+          708,
+          456
+        ],
+        [
+          891,
+          475
+        ],
+        [
+          238,
+          349
+        ],
+        [
+          292,
+          355
+        ],
+        [
+          340,
+          363
+        ],
+        [
+          392,
+          369
+        ],
+        [
+          239,
+          289
+        ],
+        [
+          298,
+          245
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "roof": [
+      5.5,
+      15.79,
+      19.11,
+      22.46,
+      9.1
+    ],
+    "terrace": 0.78,
+    "axes": [
+      10.14,
+      13.54,
+      16.94,
+      20.34
+    ],
+    "sills": [
+      1.52,
+      6.27,
+      9.62,
+      12.99,
+      16.43,
+      19.82
+    ],
+    "arches": [
+      24.02,
+      31.45,
+      38.88
+    ],
+    "laser": "USGS NYC. Local x along 76th toward 147th, depth back from 76th; use 20.45 m datum between median grade 20.32 on the 76th side (113 class-2 returns) and 20.70 by 147th (101). Forecourt median 21.23 (329 ground). Roof intervals [x0,x1,d0,d1,n,median absolute m]. First three depth breaks at about 4.8, 8.2 and 11.55 m from half-metre bands. Parapets about 1 m above decks.",
+    "sections": [
+      [
+        1,
+        15,
+        1,
+        4,
+        94,
+        25.945
+      ],
+      [
+        1,
+        16,
+        6,
+        8,
+        69,
+        36.24
+      ],
+      [
+        1,
+        17,
+        9,
+        10,
+        36,
+        39.565
+      ],
+      [
+        6,
+        16,
+        12,
+        24,
+        241,
+        42.91
+      ],
+      [
+        2,
+        21,
+        28,
+        42,
+        508,
+        39.56
+      ],
+      [
+        1,
+        20,
+        44,
+        46,
+        79,
+        36.23
+      ],
+      [
+        27,
+        38,
+        22,
+        48,
+        545,
+        29.55
+      ]
+    ],
+    "photoPose": [
+      68.596,
+      -12.154,
+      1.801,
+      0.908,
+      0.222,
+      0.003,
+      981.533
+    ],
+    "projection": "Estimated photographic camera [x, depth, height, azimuth from depth toward negative x, tilt up, roll (radians), focal px], principal point (480,360). Robust fit to roof and corner marks. The first four marks from left are the corners of the stepped parapets, next the top two right returns, then opening crowns and heads. Reprojected outlines suggested bringing the third hall opening forward about 3 m and raising the two upper classroom rows."
+  },
+  "caveats": [
+    "Capture date from camera clock only. Tree cover limits the hall tracery and middle opening. The far end is cropped; no further tall opening asserted.",
+    "Side returns, entry and parapet depths, hall windows toward the courtyard, stair width and ground treatment are approximate. The exposed back, plant and unseen elevations are simplified."
+  ]
+}

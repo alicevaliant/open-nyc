@@ -1,0 +1,259 @@
+{
+  "bin": 3336006,
+  "tile": [
+    4824,
+    6161
+  ],
+  "feature": 2418209780,
+  "ring": [
+    [
+      1676,
+      6990
+    ],
+    [
+      1652,
+      6980
+    ],
+    [
+      1650,
+      6985
+    ],
+    [
+      1652,
+      6986
+    ],
+    [
+      1638,
+      7025
+    ],
+    [
+      1628,
+      7022
+    ],
+    [
+      1641,
+      6986
+    ],
+    [
+      1643,
+      6987
+    ],
+    [
+      1645,
+      6980
+    ],
+    [
+      1614,
+      6966
+    ],
+    [
+      1615,
+      6963
+    ],
+    [
+      1604,
+      6958
+    ],
+    [
+      1581,
+      7019
+    ],
+    [
+      1645,
+      7043
+    ],
+    [
+      1647,
+      7039
+    ],
+    [
+      1657,
+      7043
+    ]
+  ],
+  "bbl": 3003260028,
+  "address": "236 KANE ST",
+  "identity": "The Commons title, description and entrance lettering identify the Goldman Education Center at Kane Street Synagogue. One matched 236 Kane Street footprint wraps both wings around a court. The eastern 11.77 m street edge matches the single short gable between low returns and has the gap to its right, unlike the much wider roof with tall towers to the west. The Commons camera pin projects opposite the western tower, not in line with the picture, and was not used for alignment.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Baith_Israel_Anshei_Emes_Goldman_Center_1.jpg",
+      "credit": "Hank Gans",
+      "date": "2008-08-08",
+      "license": "CC BY 3.0",
+      "size": [
+        654,
+        720
+      ],
+      "sha256": "9da0a4318cc4b2aea51576619672d8f98e0d1fff96434baaf9173f8a124ef46f",
+      "observed": "Goldman Education Center, nearly straight on. Mottled warm ashlar, dark layered gable trim, narrow arched lights with tall divided sashes, broad arched light with a central casement under multiple stone rolls. Bowed hood and lanterns, fanlight above dark double doors, short stairs, black fence. Leaves in front of left window. The open strip with glass and rails is on the right.",
+      "controlsPx": [
+        [
+          11,
+          129
+        ],
+        [
+          635,
+          128
+        ],
+        [
+          634,
+          667
+        ],
+        [
+          13,
+          665
+        ]
+      ],
+      "marksPx": {
+        "sill": [
+          [
+            270,
+            402
+          ],
+          [
+            375,
+            402
+          ]
+        ],
+        "center": [
+          [
+            269,
+            243
+          ],
+          [
+            375,
+            242
+          ],
+          [
+            322,
+            189
+          ]
+        ],
+        "hood": [
+          [
+            214,
+            239
+          ],
+          [
+            430,
+            238
+          ],
+          [
+            322,
+            130
+          ]
+        ],
+        "left": [
+          [
+            60,
+            577
+          ],
+          [
+            96,
+            579
+          ],
+          [
+            79,
+            214
+          ]
+        ],
+        "right": [
+          [
+            549,
+            584
+          ],
+          [
+            584,
+            584
+          ],
+          [
+            566,
+            214
+          ]
+        ],
+        "door": [
+          [
+            271,
+            631
+          ],
+          [
+            375,
+            631
+          ],
+          [
+            321,
+            469
+          ],
+          [
+            273,
+            503
+          ]
+        ],
+        "peak": [
+          [
+            303,
+            28
+          ],
+          [
+            493,
+            128
+          ],
+          [
+            124,
+            128
+          ]
+        ],
+        "rail": [
+          [
+            241,
+            612
+          ],
+          [
+            405,
+            610
+          ],
+          [
+            256,
+            691
+          ],
+          [
+            384,
+            690
+          ]
+        ]
+      },
+      "controls": "Outside walls at side cornice then estimated grade corners, clockwise. Window sills at left and right edges; center window and stone arch spring points and apex. Side windows and door at bottom corners and apex. Fourth door point is the spring. Peak and edge estimates; foreground rails not on control plane."
+    }
+  ],
+  "fit": {
+    "width": 11.76746,
+    "axes": [
+      1.25,
+      5.88,
+      10.49
+    ],
+    "cornice": 10.98,
+    "crest": 13.02,
+    "deck": 12.297,
+    "tower": 24.432,
+    "sanctuary": [
+      [
+        4.637,
+        0.446,
+        0.023
+      ],
+      [
+        27.293,
+        -0.441,
+        -0.017
+      ]
+    ],
+    "roof": "USGS NY_NewYorkCity EPT, metres from the left of the Goldman front: x toward Tompkins Place, d into lot. Grade 11.44 m (19 ground class 2 returns at x 0–11.7, d −6 to −1, P10–90 11.338–11.542). Soft-L1, 0.1 m scale; hold out squares where floor(x/2) + 3 floor(d/2) divisible by five, report refit on all. Goldman deck x 0.8–9, d 9–21: 388 returns, 79 withheld, median absolute error 0.037 m, all within 0.5 m. Sanctuary slopes h=a+bx+cd, d 7–26; x 16.5–24: 434, 80 withheld, 0.047 m, 100%; x 27–34: 415, 79 withheld, 0.041 m, 97.5%. Tower x 31.5–35, d 0.7–4.5: 33, 7 withheld, 0.022 m, 100%.",
+    "details": "At d 1.3–3.95 the Goldman peak strip x 5.5–6 has median 12.99 m on three returns. A robust line on x 2.8–5.8, d 1.1–3.8 rises 0.536 m/m on 28 points. Other side drops 0.584 m/m on 31 points at x 6.45–8.95. Low returns either side near 8.9 m. The crest sets vertical scale for the photographed cornice; the opening layout follows a planar rectification. Mixed higher groups around (2,6), (9,6), (9,23) and (17,3) represented by simpler boxes."
+  },
+  "caveats": [
+    "This is a photographic reconstruction of the Goldman Center front only. The attached sanctuary, towers, courtyard and rear are massing from footprint and laser sections, without inferred windows or doors.",
+    "Depths, steps, joints and profile of the rolls are estimates. Lettering, carvings and side access ramp omitted. Flat grade; westward drop of about 0.27 m not modeled.",
+    "Sparse roof edges and mixed high groups constrain approximate volumes, not equipment type or exact parapet shapes."
+  ]
+}

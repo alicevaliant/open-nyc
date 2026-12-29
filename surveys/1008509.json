@@ -1,0 +1,137 @@
+{
+  "bin": 1008509,
+  "tile": [
+    4824,
+    6159
+  ],
+  "feature": 33436320,
+  "ring": [
+    [
+      1899,
+      -3318
+    ],
+    [
+      1930,
+      -3366
+    ],
+    [
+      1901,
+      -3385
+    ],
+    [
+      1896,
+      -3377
+    ],
+    [
+      1870,
+      -3393
+    ],
+    [
+      1844,
+      -3354
+    ]
+  ],
+  "bbl": "1005317504",
+  "address": "380 Lafayette Street, Manhattan",
+  "identity": "Schermerhorn Building. The Commons description and category identify 376–380 Lafayette. City records put BIN 1008509 at 380 Lafayette with six levels. A single matching notched tile polygon has 25.86 m along Lafayette and 29.75 m along Great Jones Street. The photo looks northwest into the intersection: four broad bays right, five left, each terminated by a narrower pavilion. Laser peaks at the ends of those two walls corroborate the gable and hip. The taller gabled neighbor at right is separate.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:376-380-lafayette.jpg",
+      "credit": "Americasroof",
+      "date": "2009-04-01",
+      "license": "CC BY 3.0 Unported",
+      "sha256": "e44e5a097d70d6d86ef16478e7ab6795b4e5e65cf3eefeb88f07790b5ee60684",
+      "size": [
+        960,
+        921
+      ],
+      "observed": "Commons date and upload 1 April; EXIF 31 March 2009. Grey tiered bases, glazed segmental arches and three narrow lights above each; pointed plaques and a pale spandrel bisecting each two-storey arch. Paired square heads above and then twice as many round-headed lights as main bays. Pale buff high walls with deep brown cornice and brackets. Black escape over middle Great Jones bay. Arched end entrances below small paired windows; triplet below a slate hip at far left, gable inset at right."
+    }
+  ],
+  "front": {
+    "lafayette": 21.46,
+    "greatJones": 5.16,
+    "escape": 16.95,
+    "lafayettePixels": [
+      [
+        516,
+        27
+      ],
+      [
+        872,
+        264
+      ],
+      [
+        931,
+        841
+      ],
+      [
+        518,
+        883
+      ]
+    ],
+    "greatJonesPixels": [
+      [
+        65,
+        284
+      ],
+      [
+        516,
+        27
+      ],
+      [
+        518,
+        883
+      ],
+      [
+        24,
+        844
+      ]
+    ],
+    "reading": "First controls are clockwise outer bounds in preview pixels; outer feet and eaves estimated. Reconciled separate rectifications at the corner with a joint projection of [x,d,y,1] by rows [35.9413,−16.4857,3.4668,522.42], [16.9640,16.7046,−32.3041,878.59], [0.021919,0.021236,0.007615,1]. Course at 16.91 m projects at [846,435] vs [846,438] at the Lafayette end pier; 8.34 m at the Great Jones end pier [92,643] vs [96,641]. Projected glass outlines showed the second-floor sills too low; raised 5.13 to 5.38 m, widened lights and lifted segmental and two-storey heads. Checks refer to wall planes, not recess depths."
+  },
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "ground": 12.95,
+    "frame": "Metres along Lafayette from the common corner (x), depth inward (d). 104 ground returns, class 2, 0 < x < 25.86 and −6 < d < −1; 12.70–13.10 m, median 12.95 m. Median 0.40 m lower at −6 < x < −1 and 0 < d < 29; flat viewer deck −0.68.",
+    "plane": [
+      24.313,
+      -0.031,
+      0.004
+    ],
+    "validation": "Classes 1 and 17, soft L1 plane against x and d, scale 0.08 m. Use interior strips [xmin,xmax,dmin,dmax] [1.7,20,1.8,6.8], [1.7,7.5,6.8,24.3], [7.5,15.5,18.9,21.8] and [10.6,15.5,23.5,28], avoiding major projections. Rotate five held-out groups by (2 floor(x) + floor(d)) modulo 5: 683 predictions, median absolute error 0.041 m, 662 within 0.5 m.",
+    "rises": [
+      [
+        15.7,
+        25.4,
+        9.85,
+        15.42,
+        27.77
+      ],
+      [
+        21.95,
+        24.85,
+        0.95,
+        6.46,
+        26.77
+      ],
+      [
+        11.35,
+        14.4,
+        11.2,
+        13.52,
+        26.83
+      ],
+      [
+        6,
+        9.95,
+        26,
+        29.22,
+        27.34
+      ]
+    ],
+    "peak": 32.76,
+    "edges": "Medians at [16,24,10,15] (79), [22,24,3,6.5] (19), [11.5,14,11.5,13] (11) and [6,9.9,26,29] (41), respectively. Last three mix heights. At [1.5,5.5,25,29] 29 points between 29.1 and 32.76, with a tight peak above a broader shoulder near 29.8. Extents and profile estimated. Across [0,21,−0.8,1] and [−0.7,1.1,1,24], median of 116 hits above 25.9 m is 26.32 m and 140 between 25 and 25.9 m give 25.465 m."
+  },
+  "caveats": "One oblique view. Corners at grade partly occluded by vehicles, lights and a pole cover the escape. Fenestration and trim depths, relief, obscured glass and ironwork inferred. Hip geometry approximates a mixed return cluster. Not reconstructing tenant details, unseen walls beyond massing, or present-day alterations. Two bases under the current Lafayette display are flattened to preserve its clearance."
+}

@@ -1,0 +1,188 @@
+{
+  "bin": 3330521,
+  "tile": [
+    4824,
+    6162
+  ],
+  "feature": 2418506332,
+  "ring": [
+    [
+      2921,
+      9569
+    ],
+    [
+      2905,
+      9559
+    ],
+    [
+      2890,
+      9584
+    ],
+    [
+      2905,
+      9593
+    ]
+  ],
+  "bbl": 3009780007,
+  "address": "Third Street at Third Avenue, Brooklyn",
+  "identity": "Coignet Building. The city record for BIN 3330521 on lot 3009780007 has no street number. The named Commons view on Third Street is geotagged 19.35 m outside the short street edge and 3.46 m from its left corner along the chord. Third Avenue is on the left, matching the open corner and adjoining building on the right. The record year 1981 is not the circa 1873 construction date in the caption; neither date is used for the fit.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Coignet_building_20210318.jpg",
+      "credit": "CaptJayRuffins",
+      "date": "2021-03-18",
+      "license": "CC BY-SA 4.0",
+      "sha256": "f0d532a9dd4e7d47dab290675d8d5acb20174b8bd63706ae8af8d4d0b6af8eb4",
+      "size": [
+        960,
+        720
+      ],
+      "observed": "Straight-on elevation. Two tiers of three openings in pale gray scored stone, upper tier darker, with alternating corner blocks. Pair of tall round-headed windows either side of a wood door with two tall raised panels above two short ones and a split arch panel. Front columns, triangular pediment and dentil band. Above, two arched windows under straight hoods flank a square-headed center window crowned by a curved pediment and crest. Wide stair between bowed cheeks with decorated end posts, landing above the pavement, iron fence either side. Pole interrupts the left side of the steps.",
+      "marksPx": {
+        "coping": [
+          [
+            337,
+            34
+          ],
+          [
+            726,
+            34
+          ]
+        ],
+        "middleCornice": [
+          [
+            317,
+            280
+          ],
+          [
+            751,
+            280
+          ]
+        ],
+        "windowCentersAndBounds": [
+          [
+            412,
+            339,
+            471
+          ],
+          [
+            651,
+            339,
+            471
+          ],
+          [
+            415,
+            148,
+            255
+          ],
+          [
+            532,
+            149,
+            255
+          ],
+          [
+            648,
+            148,
+            255
+          ]
+        ],
+        "door": [
+          [
+            497,
+            374
+          ],
+          [
+            532,
+            340
+          ],
+          [
+            569,
+            374
+          ],
+          [
+            569,
+            501
+          ],
+          [
+            497,
+            501
+          ]
+        ],
+        "columnHeads": [
+          [
+            478,
+            319
+          ],
+          [
+            587,
+            319
+          ]
+        ],
+        "pediments": [
+          [
+            532,
+            246
+          ],
+          [
+            532,
+            85
+          ]
+        ],
+        "steps": [
+          [
+            477,
+            501
+          ],
+          [
+            587,
+            501
+          ],
+          [
+            442,
+            577
+          ],
+          [
+            636,
+            577
+          ]
+        ],
+        "landing": [
+          [
+            429,
+            580
+          ],
+          [
+            649,
+            580
+          ],
+          [
+            649,
+            621
+          ],
+          [
+            430,
+            621
+          ]
+        ]
+      }
+    }
+  ],
+  "fit": {
+    "plane": [
+      11.117,
+      -0.04829
+    ],
+    "cap": 11.42,
+    "axes": [
+      1.72,
+      4.27,
+      6.78
+    ],
+    "front": "Local x along the 8.54 m Third Street face, d positive inward. Approximate wall-plane projection u=533+48.60(x−4.27)/(1+0.00804h), v=(602−49.33h)/(1+0.00804h) from cornice and base widths and estimated grade behind stairs. This places the outer sills around 2.47 and 6.75 m and door threshold around 1.91 m; the parapet is tied to scan height. Forecourt depths are inferred, not projected on this plane. An initial mesh overlay placed the right sill about 3.5 pixels too far right and the lower arch heads roughly 2 pixels high. The right bay moved 0.04 m left; the lower outer arch heads dropped 0.035 m. The center door retains its own crown height.",
+    "roof": "USGS NY_NewYorkCity EPT. Grade 4.71 m median of 14 class 2 points 0<x<8.5 and 3–8 m in front; points closer to the building rise above this. Fit h = intercept + slope × d to 81 class 1 returns 1.3<x<7.4 and 1<d<11.9 by soft L1 with scale 0.08 m. Reserve floor(x/2)+2 floor(d/2) divisible by five: training plane 11.121−0.04959d predicts 16 held-out heights with median absolute error 0.035 m, all within 0.5 m. Final plane refit to all. Seven edge points 2<x<6, 0<d<1 have median 11.42 m. Six rear edge points 1<x<7.8 and 12<d<13 have median 11.415 m."
+  },
+  "caveats": [
+    "The rear and long elevations are unobserved and have plain walls. The roof slope is measured; parapet widths, stair geometry and carving are estimates.",
+    "Several clusters beyond the wall at approximately 3 m and 8.7 m above street grade are not present in the photograph. They are excluded rather than assumed permanent. Forecourt fences, postings and street signs are omitted."
+  ]
+}

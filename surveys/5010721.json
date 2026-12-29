@@ -1,0 +1,148 @@
+{
+  "bin": 5010721,
+  "tile": [
+    4818,
+    6165
+  ],
+  "feature": 2454870670,
+  "ring": [
+    [
+      -23775,
+      23019
+    ],
+    [
+      -23771,
+      23054
+    ],
+    [
+      -23776,
+      23055
+    ],
+    [
+      -23775,
+      23064
+    ],
+    [
+      -23773,
+      23064
+    ],
+    [
+      -23770,
+      23090
+    ],
+    [
+      -23713,
+      23084
+    ],
+    [
+      -23716,
+      23057
+    ],
+    [
+      -23734,
+      23059
+    ],
+    [
+      -23735,
+      23054
+    ],
+    [
+      -23692,
+      23049
+    ],
+    [
+      -23690,
+      23065
+    ],
+    [
+      -23669,
+      23063
+    ],
+    [
+      -23675,
+      23010
+    ],
+    [
+      -23739,
+      23017
+    ],
+    [
+      -23739,
+      23014
+    ],
+    [
+      -23747,
+      23015
+    ],
+    [
+      -23747,
+      23010
+    ],
+    [
+      -23767,
+      23012
+    ],
+    [
+      -23766,
+      23018
+    ]
+  ],
+  "bbl": 5003760050,
+  "address": "693 Jewett Avenue, Staten Island",
+  "identity": "Immanuel Union Church. The Immanuel Church POI and number 693 coincide inside the mapped outline, between Maine Avenue and number 695. West side faces Jewett Avenue. The city outline has the same staggered front, tower projection and rear notch. City record and production polygon match BIN 5010721, BBL 5003760050. The tower and two unequal front gables also register in the laser sections.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:IMMANUEL_UNION_CHURCH,_RICHMOND_COUNTY,_NY.jpg",
+      "credit": "JERRYE & ROY KLOTZ, M.D.",
+      "date": "2018-12-10",
+      "size": [
+        960,
+        624
+      ],
+      "sha256": "affb784b1f853c5b06b14fc72244b72bd02e9d5e324049c8897e5220a54815a8",
+      "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+      "observed": "Facing the Jewett Avenue elevation from the southwest. Tall pale tower with a slender dark cross rises over a brick base with capped piers, pointed glazed fan and paired brown doors. Long stair with light sloping cheeks and rails. Dark half-timbering in the gables. On the right, a projecting bay with three tall lights under a segmental head, flanked by a small round-headed window and a gabled entry with pale stone trim. Reddish shingled roofs. Trees, utility lines, flag and shrubs obscure much of the left and lower edges."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. x along the long western facade toward the south, d into the building, origin at the northwest corner of the main wall. Heights in metres over median 28.24 m from 28 class 2 returns at 12≤x<24 and −7.5<d<−2.6. Same d interval: 25 returns at 0≤x<4 give 26.26; 21 at 28≤x<32 give 28.77. The viewer flattens the site to −0.68.",
+    "ground": 28.24,
+    "validation": "Class 1, robust least squares with Cauchy scale 0.12 m. Reserve (floor(x)+floor(d)) mod 5 = 0, check before refit on all. Below: training count / holdout count / median absolute error in metres / holdouts within 0.5 m. Gable triples [a,b,c] give h=a−b|u−c|. Final parameters, excluding trim. Checks apply to these patches rather than to all roof edges.",
+    "nave": [
+      13.157,
+      0.937,
+      8.2854,
+      10.8579,
+      1.1002,
+      12.7072
+    ],
+    "cross": "4.3<x<19.8, 0.5<d<15.9 except x>15 and d<2. Maximum of gables (d, x). Training [13.1517,0.936,8.289,10.8635,1.1007,12.7113]. 389 / 95 / 0.066 / 95.",
+    "north": "−2.4<x<3.9, 4.5<d<12.4. Maximum of 5.91+0.94x and a clipped gable min(7.899+0.89x,9.943−0.926|d−8.32|). 83 / 22 / 0.060 / 22. North hip and transition to the tall roof are approximate.",
+    "south": [
+      11.2908,
+      0.9597,
+      26.0101
+    ],
+    "hip": [
+      9.3377,
+      0.5857,
+      26.0952,
+      20.0048,
+      0.5809
+    ],
+    "southCheck": "21.6<x<31.6, −0.8<d<13. Gable in x, 235 / 60 / 0.095 / 54. At 20.6<x<31.5, 14<d<24.2 the lower gable in x is clipped at 20.0048−0.5809d, 177 / 49 / 0.042 / 48.",
+    "rear": [
+      6.8749,
+      0.4143,
+      9.4276
+    ],
+    "wing": [
+      3.0009,
+      0.4635,
+      40.5774
+    ],
+    "rearCheck": "1.5<x<17, 17.4<d<44.8. Gable in x; 677 / 175 / 0.044 / 175. Turned wing at 18.5<x<24.5 and 36.5<d<44.8: gable in d; 77 / 25 / 0.049 / 25.",
+    "tower": "45 returns above 14 m at 15.5<x<20.8 and −3<d<1.8. Median 16.05 m, 90th percentile 16.54 m, max 17.29 m. Tower crown inferred between observed corners and this cluster; no independent holdout."
+  },
+  "caveats": "The grade changes by about 2.5 m across the camera-facing side. Model on a single level; no retaining wall, shrubs or steps up from the street. Brick and wood colors, glazing and timber patterns simplified; depth of projections, stair count and tower crest inferred. North end obscured by tree and left gable screened by the tower. Blind return and rear walls without an opening survey. Small roof intersections and shoulders approximated inside one mapped part."
+}

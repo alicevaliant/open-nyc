@@ -1,0 +1,155 @@
+{
+  "bin": 3381924,
+  "tile": [
+    4826,
+    6163
+  ],
+  "feature": 33617890,
+  "ring": [
+    [
+      8407,
+      15691
+    ],
+    [
+      8404,
+      15678
+    ],
+    [
+      8401,
+      15679
+    ],
+    [
+      8399,
+      15667
+    ],
+    [
+      8347,
+      15677
+    ],
+    [
+      8349,
+      15687
+    ],
+    [
+      8339,
+      15688
+    ],
+    [
+      8335,
+      15693
+    ],
+    [
+      8337,
+      15702
+    ],
+    [
+      8343,
+      15706
+    ],
+    [
+      8352,
+      15704
+    ],
+    [
+      8354,
+      15713
+    ],
+    [
+      8405,
+      15703
+    ],
+    [
+      8403,
+      15692
+    ]
+  ],
+  "bbl": "3051020001",
+  "address": "Flatbush Avenue at Church Avenue, Brooklyn",
+  "identity": "Flatbush Dutch Reformed Church. The photograph looks northwest from across Flatbush Avenue. The church POI lies inside this BIN and the map places its short projecting east front toward the avenue, south of Church Avenue. The square front tower in the photograph corresponds to the concentrated high returns on this projection. City records give the lot but not a street number for this part.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Flatbush_DRC_PM_winter_jeh.jpg",
+      "credit": "Jim.henderson; rotation and adjustments by Beyond My Ken on 2013-08-08",
+      "date": "2013-02-03",
+      "license": "CC0 1.0",
+      "size": [
+        500,
+        737
+      ],
+      "sha256": "fe6f305e038469938ba001aeaa0412bec85267217deb3c6e10857a9977d7d56d",
+      "observed": "Mottled gray-brown stone. Three red arched doors under pale stepped surrounds; central bay projects. Three aligned arched windows and a higher center light, with a roundel at each shoulder. Five arched upper bays on the visible long side, square-headed windows below and two chimneys. Square high louver stage; pale clock stage with dark round faces and a narrow oval on the chamfer, tapering light spire, ball and vane.",
+      "controls": [
+        [
+          10,
+          546
+        ],
+        [
+          39,
+          537
+        ],
+        [
+          74,
+          527
+        ],
+        [
+          113,
+          513
+        ],
+        [
+          161,
+          502
+        ],
+        [
+          270,
+          500
+        ],
+        [
+          366,
+          424
+        ],
+        [
+          368,
+          514
+        ],
+        [
+          415,
+          530
+        ]
+      ],
+      "reading": "Approximate upper glass crowns in preview pixels, left to right. Fitted pinhole from wall and eave corners, tower shoulder and spire: camera (x,d,h) = (-23.334,-22.317,2.234) m, 39.664° from +d toward +x, 22.466° up, clockwise roll 1.874°, focal length 694.74 px about (250,368). Reprojection of packed glass placed the south lights too far toward the front. Moving those bays back and lowering their heads reduced median error over the nine marks from 9.56 to 3.14 px. The farthest is still 14.4 px off; its jamb is constrained by the rear corner. Fit check, not independent validation."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT, levels 0–8",
+    "frame": "Origin at ring[0], x along the tower front toward ring[1], d into the site. Metres above 14.35 m, median of 121 class-2 returns at -5<x<11, -7<d<-2 (5th–95th percentile 14.19–14.62). Median ground rises 0.56 m in the adjoining -2<d<2 strip at -6<x<13, consistent with the raised landing. Viewer grade -0.68 m.",
+    "roof": "Robust linear fits on class-1 returns at 7<d<24.5. Soft L1 scale 0.08 m; reserve metre squares with (floor(x)+2 floor(d)) mod 5 = 2. The two planes meet at a ridge moving from x≈3.4 near the tower to x≈4.1 at the rear gable.",
+    "columns": "x0,x1,height (m),samples,held out,median absolute holdout error (m),held out within 0.5 m",
+    "sections": [
+      [
+        -4,
+        2.8,
+        "12.77 + 0.57576x − 0.01682d",
+        280,
+        49,
+        0.096,
+        49
+      ],
+      [
+        4.6,
+        10.9,
+        "16.457 − 0.58313x + 0.02557d",
+        269,
+        55,
+        0.061,
+        55
+      ]
+    ],
+    "tower": "At -1<x,d<7, level clusters are 20.81 m (45 returns between 20 and 22 m), 25.88 m (43 between 25 and 27) and 27.87 m (5 between 27 and 28), all medians. Scattered taper up to one hit at (3.09,2.80,40.68). The vane above it is from the photo only.",
+    "rear": "At 0.45<x<7.75 and 25.8<d<31.4 a radial estimate h=12.74−0.823 hypot(x−4.05,max(0,d−27.65)) has 0.096 m median absolute residual over 96 class-1 returns without holdout. Approximated with a short ridge and faceted hip."
+  },
+  "caveats": [
+    "No view of the rear or north wall; those elevations are plain. Repetition around the clock, belfry and spire is inferred. Muntins, leaves, stone pattern, cut profiles and vane are simplified. Clock hands are illustrative.",
+    "One return supports the near chimney at (-4.12,6.38,11.98); the far chimney and several lower window edges are estimated from the photograph. Landscaping, stairs and obstructions hide parts of the base. No yard or fence reconstruction.",
+    "Tree and vehicles partly screen the side and steps in the street view. Neither the photograph nor the scan establishes current condition."
+  ]
+}

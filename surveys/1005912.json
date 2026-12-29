@@ -1,0 +1,189 @@
+{
+  "bin": 1005912,
+  "tile": [
+    4824,
+    6159
+  ],
+  "feature": 2478386030,
+  "ring": [
+    [
+      4007,
+      -3411
+    ],
+    [
+      3985,
+      -3424
+    ],
+    [
+      3982,
+      -3418
+    ],
+    [
+      3967,
+      -3427
+    ],
+    [
+      3970,
+      -3432
+    ],
+    [
+      3949,
+      -3444
+    ],
+    [
+      3946,
+      -3438
+    ],
+    [
+      3938,
+      -3442
+    ],
+    [
+      3928,
+      -3424
+    ],
+    [
+      3936,
+      -3420
+    ],
+    [
+      3932,
+      -3413
+    ],
+    [
+      3953,
+      -3401
+    ],
+    [
+      3956,
+      -3407
+    ],
+    [
+      3967,
+      -3401
+    ],
+    [
+      3964,
+      -3395
+    ],
+    [
+      3990,
+      -3381
+    ]
+  ],
+  "bbl": 1004370025,
+  "address": "288 East 10th Street, Manhattan",
+  "identity": "St. Nicholas of Myra Orthodox Church. Commons description gives this address at Avenue A. Tile number 288 and named POI coincide inside this shell. The East 10th wall runs west from Avenue A, with a tower immediately east of the recessed entrance. The scan independently places the square spire, entry gable and broad transept in this order.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:St._Nicholas_of_Myra_Church_1.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2011-02-22",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        755
+      ],
+      "sha256": "aaa2bd4482bbf1f9421acade5ab86f63d0d265096e1677a47d6f804810644700",
+      "observed": "Orange red brick, offset narrow lancets on a square tower, paired lights then an open three-arch belfry on each visible face. Ribbed blue-black pyramidal cap and green cross. Left wing has paired prominent flues and relief over two tiers; right of tower a lower, many-stepped recessed pointed porch with glazed fan and second cross. Tall triplet below blind vents in the next gable. Iron fence across base.",
+      "controlsPx": [
+        [
+          173,
+          109
+        ],
+        [
+          254,
+          167
+        ],
+        [
+          267,
+          757
+        ],
+        [
+          149,
+          770
+        ]
+      ],
+      "marksPx": {
+        "pair crown": [
+          194,
+          225
+        ],
+        "high top": [
+          236,
+          360
+        ],
+        "upper top": [
+          189,
+          404
+        ],
+        "mid top": [
+          237,
+          492
+        ],
+        "low top": [
+          186,
+          547
+        ],
+        "base top": [
+          239,
+          632
+        ],
+        "lower crown": [
+          87,
+          572
+        ],
+        "middle crown": [
+          98,
+          401
+        ],
+        "porch peak": [
+          338,
+          528
+        ],
+        "transept": [
+          429,
+          353
+        ],
+        "gable sill": [
+          464,
+          668
+        ]
+      }
+    }
+  ],
+  "fit": {
+    "frontWidth": 11.56555,
+    "controlHeight": 24.15,
+    "frontPlane": "Four corners of tower wall (eave to estimated grade), x = 7.315 to 11.565 m along first edge. Rectification used for wall axes, not spire, relief or depth. West gable offset ~0.4 m inward.",
+    "lancets": [
+      [
+        10.44,
+        1.58,
+        3.82
+      ],
+      [
+        8.37,
+        4.24,
+        6.34
+      ],
+      [
+        10.44,
+        6.39,
+        8.6
+      ],
+      [
+        8.37,
+        9.14,
+        11.36
+      ],
+      [
+        10.44,
+        11.76,
+        13.88
+      ]
+    ],
+    "laser": "USGS NY_NewYorkCity EPT; class 2 median 5.615 m, 36 samples 1–6 m in front of first edge. Heights relative to this grade, x along street, d inward. Robust soft-L1 fits (0.08 m scale); reserve floor(2x) mod 5 = 2. Nave x 11.8–21.8 d 4.5–11 n=182, refit level 15.80 m, held-out MAE (median absolute) 0.125 m, 26/30 within 0.5 m. West ridge x 22.4–27.2 d 1–14 n=255, refit 19.366−1.460|x−24.85| m, median absolute 0.174 m, 56/58 within 0.5 m. East plateau x 4–7 d 6–14 n=59, 18.67 m, median absolute 0.093 m, 9/9 within 0.5 m. Eastern slope x 0.6–3.5 d 7–14 n=81 refit 14.06+1.35x; mixed, 12/17 within 0.5 m. Square pyramid fit to 67 returns over 23.8 m in x 7.1–11.6 d −0.3–4.9: centre 9.38,2.57; apex 31.60 m; 5 of 7 every-fifth-index holdouts within 0.5 m. Cross tops uncertain, isolated returns reach ~34 m."
+  },
+  "caveats": "Single oblique view. Front ground corners extrapolated behind railings; unseen half of the left gable and the belfry returns are reflected. Side and rear not fenestrated. Masonry, tracery, ironwork, roof junctions, chimney and cross profiles simplified; no interior, icon or inscription reconstructed. Scan and photograph not contemporaneous."
+}

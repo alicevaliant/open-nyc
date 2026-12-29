@@ -1,0 +1,234 @@
+{
+  "bin": 3018376,
+  "tile": [
+    4825,
+    6161
+  ],
+  "feature": 2418205450,
+  "ring": [
+    [
+      4721,
+      7465
+    ],
+    [
+      4696,
+      7515
+    ],
+    [
+      4712,
+      7523
+    ],
+    [
+      4715,
+      7518
+    ],
+    [
+      4730,
+      7524
+    ],
+    [
+      4737,
+      7524
+    ],
+    [
+      4745,
+      7520
+    ],
+    [
+      4750,
+      7515
+    ],
+    [
+      4753,
+      7509
+    ],
+    [
+      4755,
+      7499
+    ],
+    [
+      4753,
+      7492
+    ],
+    [
+      4746,
+      7483
+    ],
+    [
+      4735,
+      7477
+    ],
+    [
+      4737,
+      7473
+    ]
+  ],
+  "bbl": "3009280006",
+  "address": "25 4th Avenue, Brooklyn",
+  "fit": {
+    "frame": "Metres along Fourth Avenue frontage from ring[0], depth positive into the lot; height above a single sidewalk datum.",
+    "laser": {
+      "dataset": "USGS NY_NewYorkCity EPT",
+      "grade": 12.565,
+      "gradeReading": "68 class 2 returns 1–6 m in front, between corners; median elevation, 10–90% 12.25–12.97 m. Street falls toward the right.",
+      "check": "Independent soft-L1 fits (0.05 m scale) on four of five returns per region in EPT traversal order, test indices 0,5,10,... . Fields: region, fit in metres (x along frontage, d depth), samples, held out, held median absolute error m, held within 0.5 m.",
+      "regions": [
+        [
+          "x=1–24.3, d=1–4.3",
+          "11.337 + 0.487 min(x,25.3-x,d)",
+          218,
+          44,
+          0.053,
+          44
+        ],
+        [
+          "x=4–8, d=4.3–6.65",
+          "15.249 - 0.466 d",
+          28,
+          6,
+          0.021,
+          6
+        ],
+        [
+          "x=10.1–15, d=4.3–6.85",
+          "13.178",
+          34,
+          7,
+          0.073,
+          7
+        ],
+        [
+          "d>14, x<9 or x>16, inset 1 m",
+          "12.264",
+          112,
+          23,
+          0.031,
+          23
+        ],
+        [
+          "x=8.2–17.2, d=7–7.9",
+          "17.827",
+          39,
+          8,
+          0.123,
+          5
+        ],
+        [
+          "x=9.7–15.9, d=8.4–13.8",
+          "15.163",
+          85,
+          17,
+          0.068,
+          17
+        ],
+        [
+          "x=9.7–15.9, d=14–19.75",
+          "21.035 - 0.435 d",
+          93,
+          19,
+          0.056,
+          19
+        ]
+      ],
+      "interpretation": "Hipped street block, lower rear deck and sloping raised spine. Mixed returns at the narrow transverse ridge; its upper edge is supported, not its full section. Shorter flank blocks at about 14 m and parapet near 13.3 m taken from local clusters, not fitted planes."
+    },
+    "photo": {
+      "frame": "Controls [x,height,out,u,v], metres from ring[0], preview pixels from top left. Trial pinhole [x,height,out,yaw,pitch,roll,focal px], yaw toward +x from inward normal, pitch up, roll clockwise, radians, centred image.",
+      "camera": [
+        18.543,
+        1.9,
+        8.291,
+        -0.68541,
+        0.25938,
+        -0.02914,
+        687.86
+      ],
+      "controls": [
+        [
+          -0.18,
+          11.34,
+          0.35,
+          143,
+          218
+        ],
+        [
+          0,
+          1.94,
+          0.1,
+          124,
+          547
+        ],
+        [
+          5,
+          7.43,
+          0.08,
+          251,
+          303
+        ],
+        [
+          12.65,
+          8.1,
+          0.16,
+          512,
+          153
+        ],
+        [
+          5,
+          9.23,
+          0,
+          253,
+          230
+        ],
+        [
+          12.65,
+          9.42,
+          0,
+          512,
+          81
+        ],
+        [
+          5,
+          3.37,
+          0.06,
+          245,
+          476
+        ],
+        [
+          12.65,
+          1.9,
+          0.04,
+          531,
+          549
+        ],
+        [
+          12.65,
+          4.13,
+          0,
+          525,
+          387
+        ]
+      ],
+      "check": "First trace placed the left bays too far left. Shifted axis from 4.4 to 5 m and lowered the upper sill there relative to the middle. Reprojected opening traces on preview; control coordinate RMS 3.56 px in sample, largest vertical difference about 8 px by the obscured threshold. The fit uses an eye-height constraint and is not a camera survey.",
+      "openingReading": "Left sill/spring/crown 3.37/5.55/5.91 m, upper light 7.43–9.23. Door 1.9–4.13, transom to 6.25, upper light 8.1–9.42."
+    }
+  },
+  "identity": "Pacific Library. The city ring on BBL 3009280006 matches the flat avenue front and curved rear. The map labels both Brooklyn Public Library and number 25 at [4730,7493] inside that shell. Commons names the Pacific Branch; its reported camera location projects to about 20.9 m along the frontage and 5.5 m out. The photo shows 25 over the door and the start of PACIFIC BRA….",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Pacific_Branch_BPL_2025_jeh.jpg",
+      "credit": "Jim.henderson",
+      "license": "CC BY-SA 4.0",
+      "date": "2025-01-14",
+      "size": [
+        960,
+        720
+      ],
+      "sha256": "d477ad4072ba20fa4f382ae134ce9b17d0649021eb5eb50fe3f3059f5280bfad",
+      "observed": "Looking diagonally across the 4th Avenue entrance. Red brick, raised pale base, projecting brick strips with stone pendants, band at the square upper lights. Left lower light behind iron under a shallow brick arch, emphatic flared key. Broad carved door surround, iron fanlight, dark double doors, steps with slim rails and a pair of white globe lights on dark stems. Tree obscures the right wing. Roof is cropped."
+    }
+  ],
+  "caveats": [
+    "Right wing mirrored from the left. Cropped end of branch inscription inferred from caption. Arch relief, ironwork, lamps and steps simplified, projections and riser count estimated. No surrounding fence.",
+    "Unseen side and rounded rear elevations retained as plain surfaces. Roof colours, junctions and form of the high narrow strip are inferred; laser and photo are not contemporaneous."
+  ]
+}

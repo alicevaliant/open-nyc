@@ -1,0 +1,266 @@
+{
+  "bin": 1032497,
+  "tile": [
+    4825,
+    6155
+  ],
+  "feature": 36207270,
+  "ring": [
+    [
+      6077,
+      -18807
+    ],
+    [
+      6095,
+      -18798
+    ],
+    [
+      6127,
+      -18856
+    ],
+    [
+      6053,
+      -18897
+    ],
+    [
+      6044,
+      -18882
+    ],
+    [
+      6060,
+      -18874
+    ],
+    [
+      6055,
+      -18866
+    ],
+    [
+      6046,
+      -18871
+    ],
+    [
+      6042,
+      -18863
+    ],
+    [
+      6035,
+      -18866
+    ],
+    [
+      6020,
+      -18839
+    ],
+    [
+      6037,
+      -18830
+    ],
+    [
+      6039,
+      -18835
+    ],
+    [
+      6066,
+      -18820
+    ],
+    [
+      6080,
+      -18812
+    ]
+  ],
+  "bbl": 1012220012,
+  "address": "139 West 91st Street, Manhattan",
+  "identity": "The Commons photograph names Trinity School and 139 W91, shows its name over the portal and the return to a forward wing at right. The NYC 1894 record for 139 W 91 ST, BIN 1032497, lot 1012220012, places east front endpoints at [6077,-18809], [6094,-18800]; west tip [6020,-18841]. The tile has the same two short fronts astride a 21.27 m recess, shifted roughly two grid units south. Laser peaks locate the entry gable near the centre of that recess.",
+  "sources": [
+    {
+      "credit": "Jim.henderson",
+      "date": "2012-07-25",
+      "license": "CC0 1.0",
+      "size": [
+        500,
+        695
+      ],
+      "observed": "The name TRINITY SCHOOL cut across the portal; an arch between paired shafts under two stacked five-light windows and four attic lights. A large steep cross-capped gable, smaller paired dormers and ball finials; dark slate, grey block masonry and greenish downpipe. Two arched ground lights and two groups of transomed lights at each level on the right. Left range cropped; trees, iron fence, deep shade and cars hide much of base and right wing.",
+      "url": "https://commons.wikimedia.org/wiki/File:Trinity_School_139_W91_St_jeh.jpg",
+      "sha256": "f5517fc23f05654738a7d381d669de16e409c6be60240d9bda8fd11a39228f8b",
+      "portalQuadPx": [
+        [
+          109,
+          183
+        ],
+        [
+          247,
+          248
+        ],
+        [
+          251,
+          686
+        ],
+        [
+          81,
+          705
+        ]
+      ],
+      "portalSizeMetres": [
+        6.96,
+        15.3
+      ],
+      "openingControlsPx": [
+        [
+          157,
+          189
+        ],
+        [
+          211,
+          216
+        ],
+        [
+          158,
+          230
+        ],
+        [
+          211,
+          259
+        ],
+        [
+          138,
+          273
+        ],
+        [
+          225,
+          308
+        ],
+        [
+          137,
+          345
+        ],
+        [
+          223,
+          373
+        ],
+        [
+          130,
+          399
+        ],
+        [
+          221,
+          426
+        ],
+        [
+          127,
+          478
+        ],
+        [
+          218,
+          498
+        ],
+        [
+          139,
+          611
+        ],
+        [
+          175,
+          542
+        ],
+        [
+          212,
+          609
+        ]
+      ],
+      "modelMetres": [
+        [
+          2.13,
+          15.92
+        ],
+        [
+          4.83,
+          15.92
+        ],
+        [
+          2.13,
+          14.32
+        ],
+        [
+          4.83,
+          14.32
+        ],
+        [
+          1.4,
+          12.55
+        ],
+        [
+          5.56,
+          12.55
+        ],
+        [
+          1.4,
+          10.12
+        ],
+        [
+          5.56,
+          10.12
+        ],
+        [
+          1.4,
+          8.3
+        ],
+        [
+          5.56,
+          8.3
+        ],
+        [
+          1.4,
+          5.89
+        ],
+        [
+          5.56,
+          5.89
+        ],
+        [
+          1.92,
+          2.31
+        ],
+        [
+          3.48,
+          4.27
+        ],
+        [
+          5.04,
+          2.31
+        ]
+      ],
+      "reading": "Approximate entrance plane between gable shoulders and inferred grade; projection ignores depth. Adjusted lower right corner from (257,674) to (251,686) after comparing the two opening tiers. Reprojected model corners of attic and two five-light groups in top-left, top-right, bottom-left, bottom-right order followed by two arch springs and crown (left to right). Median displacement 2.60 px, maximum 5.36 px over 15 registration marks. Apex (187,137) maps to about 18.63 m before finial."
+    }
+  ],
+  "fit": {
+    "eave": 14.42,
+    "shoulder": 18.83,
+    "ridge": 20.61,
+    "hip": 18.66,
+    "rear": 5.91,
+    "west": 13.84,
+    "court": 4.31,
+    "source": "USGS NY_NewYorkCity EPT levels 0–8, metres. x along line from ring[10] to ring[1], d inward perpendicular to it. Heights above 34.75 m grade.",
+    "grade": "Class 2 between x −29 and 9, d −5 and −0.3 in local frame of east wing (ring[0] to ring[1]): 83 returns median 34.75. Along full frontage at d −5 to −1, x 1–9 and 30–38, medians 34.47 and 35.05. Grade flattened to sidewalk.",
+    "profile": [
+      [
+        5.5,
+        18.83
+      ],
+      [
+        13.4,
+        20.61
+      ],
+      [
+        21.8,
+        18.66
+      ]
+    ],
+    "validation": "Classes 1 and 17. Fit main pitches on 10≤x<28 excluding floor(2d) mod 5 = 0, iteratively rejecting residuals above 0.35 m. Slopes +0.227 and −0.234; join at approximate ridge, retain the two slopes as a continuous profile. Held-out median absolute errors for d 5.5–13.4 and 13.4–21.8: 0.062 m (73/79 within 0.5 m), 0.086 m (65/85). Front and rear breaks estimated from all strip medians; not independent boundary checks.",
+    "levels": "Same split. Rear deck x 9.2–37 d 25.5–29.5 median 5.91 m on 277; held-out absolute error median 0.265 m and 36/48 within 0.5 m. West wing x 1.2–7.4 d 23.3–29.4 median 13.84 m on 98, 0.03 m and 18/18. Notch x 4–7.5 d 14.6–17.9 median 4.30 m on 29, 0.09 m and 13/15, represented at 4.31 m.",
+    "gables": "Outer ranges: first 0.3–4 m depth, 1 m x bands rise to medians 18.44 m at 4–5 and 18.41 m at 33–34, falling either side. Join to the shoulder at 18.83. Recessed range d 1.8–3.35: highs 18.70 and 18.94 at x 18–20; about 17.2–17.7 m near x 10, 13, 24, 27. Repeated returns near 14.42 m between. Approximate dormer symmetry and cross size."
+  },
+  "caveats": [
+    "Entrance range only. Partial left bays and cropped dormers repeated from right where consistent with the scan. Mullion profiles, columns, finial and inscribed lettering simplified. No fence or transient equipment. Grilles, steps and the lower arch are mostly hidden.",
+    "Outer gable roofs from laser; plain unobserved fronts with continued belt courses, no invented rear fenestration. Mixed elevations at the wing joins, rear transition and west notch simplified. High isolated returns around the ridge and west eave not identified."
+  ]
+}

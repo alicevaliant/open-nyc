@@ -1,0 +1,200 @@
+{
+  "bin": 3033033,
+  "tile": [
+    4826,
+    6162
+  ],
+  "feature": 33627460,
+  "ring": [
+    [
+      11414,
+      11040
+    ],
+    [
+      11367,
+      11037
+    ],
+    [
+      11366,
+      11045
+    ],
+    [
+      11368,
+      11045
+    ],
+    [
+      11366,
+      11067
+    ],
+    [
+      11365,
+      11067
+    ],
+    [
+      11364,
+      11076
+    ],
+    [
+      11362,
+      11076
+    ],
+    [
+      11361,
+      11085
+    ],
+    [
+      11391,
+      11088
+    ],
+    [
+      11391,
+      11091
+    ],
+    [
+      11414,
+      11092
+    ],
+    [
+      11416,
+      11057
+    ],
+    [
+      11413,
+      11057
+    ]
+  ],
+  "bbl": 3012710031,
+  "address": "770 Eastern Parkway, Brooklyn",
+  "identity": "The Commons caption identifies the right-hand view of 770 on Eastern Parkway. The bundled city footprint for 770 Eastern Pkwy, lot 3012710031, follows the service road on its north and steps back on the west at the passage visible at right. The map feature includes lower construction at east and rear, not just the three-gable front. The city front extends roughly 0.9 m beyond the map edge.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:%D7%9E%D7%A8%D7%9B%D7%96_%D7%97%D7%91-%D7%93_%D7%94%D7%A2%D7%95%D7%9C%D7%9E%D7%99_770.JPG",
+      "credit": "אבגד",
+      "date": "2007-11-22",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        960,
+        720
+      ],
+      "sha256": "15d732ec9eb9f3d378cf6f7d35b0d0a694d63b06163656273e4628f956f8072b",
+      "observed": "North and west. Two broad brick gables with stone diamond panels, three grouped vertical lights each upstairs, shared pale sills, paired lower glazing bars, finials. Smaller recessed gable, raised door with stepped stone surround under projecting dark leaded oriel with a tiled cap. Side chimney with cross-shaped relief, smaller single openings, crenellations, light projecting window, iron balcony on posts, brick apron and steps. Plantings screen the lower bays.",
+      "controlsPx": [
+        [
+          130,
+          338
+        ],
+        [
+          468,
+          212
+        ],
+        [
+          471,
+          568
+        ],
+        [
+          123,
+          570
+        ]
+      ],
+      "crestsPx": [
+        [
+          191,
+          149
+        ],
+        [
+          301,
+          141
+        ],
+        [
+          387,
+          20
+        ]
+      ],
+      "rightHeadPx": [
+        [
+          342,
+          304
+        ],
+        [
+          411,
+          282
+        ]
+      ],
+      "upperHeadsPx": [
+        [
+          157,
+          275
+        ],
+        [
+          195,
+          259
+        ],
+        [
+          275,
+          237
+        ],
+        [
+          310,
+          224
+        ],
+        [
+          347,
+          182
+        ],
+        [
+          414,
+          156
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. Metres along first ring edge, x toward west, d inward. Class 2 median 30.55 m (51 at x=4–22, d=−10 to −5); roofs classes 1 and 17.",
+    "roofs": "Windows [x0,x1,d0,d1,count,median m above grade,held-out median absolute error m,within 0.5 m]; five folds by (floor x + 2 floor d) mod 5, predict held-out returns by the other folds’ median. East lower roof is mixed; 8.08 m median on 44 samples x1–4 d1–6; its shape is not resolved.",
+    "samples": [
+      [
+        14,
+        20,
+        4,
+        11,
+        88,
+        11.1,
+        0.085,
+        88
+      ],
+      [
+        10,
+        21,
+        14,
+        17,
+        68,
+        11.08,
+        0.06,
+        67
+      ],
+      [
+        10,
+        22,
+        18.5,
+        21,
+        78,
+        7.53,
+        0.04,
+        78
+      ],
+      [
+        0,
+        8.6,
+        16,
+        23,
+        160,
+        4.5,
+        0.11,
+        114
+      ]
+    ],
+    "details": "Front ridge x4.8–20.5 d1.35–1.85 median 13.08 m (21). High clusters x10.2–13.5 d4.2–6.1 median 14.85 m (20); x10.4–12.7 d7–9.5 median 13.94 (18). At side balcony x21–23.5 d4.5–8.1 median 4.17 m (18). No holdout for these or gable tips.",
+    "projection": "Approximate outer wing plane controls clockwise from left end of upper sill down to raised paving, x=4.5–21.315, y=8.48–0.77 m. Extrapolated at left. Outer crest pixels map to (8.49,13.84), (18.44,14.07); right second-floor head to (16.63,7.32)–(19.35,7.32). Middle crest appears far right on this plane; allowing 1.3 m recess with approximate side vanishing point (1650,476) moves it from x14.71 to 12.72. Lowering the left upper head and shifting the center upper lights left brings the six upper head marks within 4 px. Three fitted crests project within 3 px. Residuals are in-sample."
+  },
+  "caveats": "One oblique 2007 view. Front setback, narrow center bay depth, masonry relief, glazing, rail spacing, treads and colors approximate. Hidden left openings mirrored where necessary. Rear equipment reduced to envelopes, side return simplified; no invented fenestration on unseen east and rear. Area wells, foliage and temporary fixtures omitted."
+}

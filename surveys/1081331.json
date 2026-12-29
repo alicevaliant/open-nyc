@@ -1,0 +1,164 @@
+{
+  "bin": 1081331,
+  "tile": [
+    4826,
+    6155
+  ],
+  "feature": 36235080,
+  "ring": [
+    [
+      9266,
+      -18275
+    ],
+    [
+      9295,
+      -18259
+    ],
+    [
+      9318,
+      -18302
+    ],
+    [
+      9310,
+      -18306
+    ],
+    [
+      9314,
+      -18312
+    ],
+    [
+      9313,
+      -18316
+    ],
+    [
+      9304,
+      -18321
+    ],
+    [
+      9300,
+      -18320
+    ],
+    [
+      9297,
+      -18314
+    ],
+    [
+      9289,
+      -18318
+    ]
+  ],
+  "bbl": 1016030011,
+  "address": "15 East 97th Street, Manhattan",
+  "identity": "BIN 1081331 matches the single church footprint on lot 1016030011 and mapped way 266941348. The named photograph agrees with the gabled street frontage opposite the faceted apse and the distinctive center and satellite roof returns.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:St_Nicholas_Cathedral_NY-MP.jpg",
+      "credit": "Chad Husby, corrected by Massalim on 2011-02-23",
+      "date": "2010-12-19",
+      "license": "CC BY-SA 1.0",
+      "sha256": "5db40aabf482c61cc8389e6eb8a1e20f45194d7d5e57974a80e75fa5499a9d58",
+      "size": [
+        500,
+        750
+      ],
+      "observed": "Looking up from East 97th: warm red brick and white stone, pale metal over the aisle roofs, steps into three scalloped door heads below three tall dark glazed openings. Middle light taller and wider, paired shafts, diagonal openwork under the gable. Low flanking trios, framed single arches higher up. Slender corner finials in front of two larger drums and a broad metallic central bulb, all with crosses."
+    }
+  ],
+  "fit": {
+    "outerDrums": [
+      [
+        2.25,
+        6.67
+      ],
+      [
+        12.05,
+        6.55
+      ],
+      [
+        2.32,
+        16.4
+      ],
+      [
+        12.01,
+        16.14
+      ]
+    ],
+    "source": "USGS NY_NewYorkCity EPT levels 0–8; distances from ring[0] right and inward in metres.",
+    "grade": "Median 21.28 m of 65 class 2 returns 0–15 right and 0–7 outside. Height relative to this plane; illustrated walk deck -0.68.",
+    "roof": "Porch 1.18 m (6 returns below 2 m within ±0.5 of front, x 4–10). Ridge 15.41 (5 within x 7±0.25, d 0.5–3.5). Nave eave 18.89 (22 at x 1–14, d 4–4.6); rear shoulders 13.16 (41 at d 19.5–21.5, x 1–4 and 11–14). Apse central strip 14.36 (17 at x 6–8, d 22–25). Central cluster 154 returns over 28 m within 3.9 m of (7.3,11.5), mean location (7.21,11.42). Median 30.62 at radius 1.5–2.4 (28), 38.18 inside 0.35 (5). Four satellite clusters have medians 25.96, 25.83, 26.04, 25.87 at radii 0.35–1.1 (14,22,14,12). Approximated stepped and turned profiles, not a plane fit.",
+    "projection": "Soft-L1 homography of front controls in 500×750 preview. M maps [right,height,1] to homogeneous pixels. After moving eave marks from 11.25 m roof trough to outer gable molding at 12.92 m, both eave residuals fell from >44 px to <4 px. Rectified main light axes ≈5.7, 7.5, 9.3, spring ≈12/12.7/12 m. Sill ≈7.3. Side lights ≈2.1 and 12.9. Trim offset and lens distortion remain; largest control residual ≈10 px (left porch band).",
+    "M": [
+      25.6442,
+      2.15479,
+      -19.5345,
+      -8.4387,
+      -27.0796,
+      693.1383,
+      -0.0130141,
+      0.00478,
+      1
+    ],
+    "controlsPx": [
+      [
+        197,
+        661
+      ],
+      [
+        207,
+        191
+      ],
+      [
+        88,
+        310
+      ],
+      [
+        337,
+        266
+      ],
+      [
+        85,
+        502
+      ],
+      [
+        345,
+        485
+      ],
+      [
+        17,
+        284
+      ],
+      [
+        455,
+        206
+      ],
+      [
+        66,
+        657
+      ],
+      [
+        328,
+        657
+      ],
+      [
+        101,
+        542
+      ],
+      [
+        300,
+        527
+      ],
+      [
+        121,
+        467
+      ],
+      [
+        295,
+        453
+      ]
+    ]
+  },
+  "caveats": [
+    "Only the front and silhouettes are read from the photograph. Rear drums inferred from separate laser clusters. Plain party walls, approximate apse and tower profile.",
+    "Tree, parked car and angle obscure some details. Cross sections, stair count and relief depths estimated. Glazing colors and carved motifs simplified; no icon imagery reproduced."
+  ]
+}

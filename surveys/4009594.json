@@ -1,0 +1,213 @@
+{
+  "bin": 4009594,
+  "tile": [
+    4827,
+    6157
+  ],
+  "feature": 2805695600,
+  "ring": [
+    [
+      14763,
+      -10397
+    ],
+    [
+      14655,
+      -10463
+    ],
+    [
+      14588,
+      -10356
+    ],
+    [
+      14702,
+      -10286
+    ],
+    [
+      14759,
+      -10377
+    ],
+    [
+      14753,
+      -10381
+    ]
+  ],
+  "bbl": "4006390016",
+  "address": "35-12 35th Avenue, Queens",
+  "identity": "Frank Sinatra School of the Arts. The caption, geotag across 36th Street and both visible street blades agree with the 35th Avenue city address and notched corner on the single matched map part.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Frank_Sinatra_Sch_of_the_Arts_35-12_35th_Ave_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2011-07-10",
+      "license": "CC0 1.0",
+      "size": [
+        960,
+        1026
+      ],
+      "sha256": "82017e415b7b4d2a58501e82a33c6a0f53ceba6ba5fc154446d5d5fc562c2abe",
+      "observed": "Gray masonry on 36th Street meets a suspended three-storey glass return with six horizontal lights per tier, a taller blue-gray screen facing 35th Avenue, a thin red vertical banner, darker cut in the upper band, recessed two-level glazed base and silver double doors above a stepped landing. Foliage covers much of the far half."
+    }
+  ],
+  "fit": {
+    "frame": "x in metres from the recessed 36th Street corner toward 35th Street along 35th Avenue. d inward, y above the flattened pavement.",
+    "laser": "USGS NY_NewYorkCity EPT. Class 2, x 0–57, d −6 to −1: 271 points at median elevation 11.72 m, rising from 11.52 to 11.99 across the frontage. The median heights of near-screen groups within 0.5 m of 10, 15 and 19 m give 9.95, 14.84 and 19.29. Coping returns over 25 m within d −1 to 0.6, x 0–41: 80 at median 26.335 m. At x 43–54: 31 at 27.15 m.",
+    "samples": "In-sample x limits, d limits, modeled y, count, median absolute residual in m, number within 25 cm. Mixed points include plant and perimeter walls. The central pool of 19.63 m returns is represented by a low oval above the 19.3 m deck.",
+    "levels": [
+      [
+        0,
+        55,
+        1,
+        11,
+        24.31,
+        1513,
+        0.22,
+        842
+      ],
+      [
+        0,
+        8,
+        11,
+        44,
+        24.31,
+        710,
+        0.14,
+        398
+      ],
+      [
+        34,
+        56,
+        16,
+        55,
+        24.31,
+        2333,
+        0.16,
+        1474
+      ],
+      [
+        11,
+        32,
+        14,
+        41,
+        19.3,
+        1360,
+        0.29,
+        642
+      ],
+      [
+        16,
+        26,
+        21,
+        32,
+        19.63,
+        275,
+        0.02,
+        274
+      ],
+      [
+        13,
+        32,
+        46,
+        56,
+        20.17,
+        450,
+        0.04,
+        439
+      ],
+      [
+        8,
+        12,
+        4,
+        6,
+        28.62,
+        19,
+        0.02,
+        17
+      ],
+      [
+        34,
+        46,
+        44,
+        45,
+        27.54,
+        30,
+        0.02,
+        27
+      ],
+      [
+        44,
+        48,
+        12,
+        14,
+        28.79,
+        17,
+        0.02,
+        15
+      ]
+    ],
+    "projection": "Planar screen fit [x,y,u,v] on the 960 × 1026 preview, pixel origin top left. Changed mullion pitch from 4 to 3.75 m and first axis from 0 to −1.3 after overlay. Comparisons are [x,y, observed u,v, projected u,v], not independent. The 7.6 m soffit and far edge of the cut are estimated.",
+    "control": [
+      [
+        -3.3,
+        26.33,
+        344,
+        118
+      ],
+      [
+        -3.3,
+        7.6,
+        348,
+        749
+      ],
+      [
+        40,
+        23.8,
+        688,
+        492
+      ],
+      [
+        40,
+        19.29,
+        690,
+        589
+      ]
+    ],
+    "comparison": [
+      [
+        -1.3,
+        19.29,
+        368,
+        358,
+        369.8,
+        368
+      ],
+      [
+        -1.3,
+        14.84,
+        370,
+        511,
+        370.8,
+        514.1
+      ],
+      [
+        -1.3,
+        9.95,
+        372,
+        675,
+        372,
+        676.8
+      ],
+      [
+        2.45,
+        26.33,
+        409,
+        175,
+        410.1,
+        179.7
+      ]
+    ]
+  },
+  "caveats": [
+    "The angle and trees conceal much of the far entrance and street wall; the far screen repeats the near division. The west and rear walls remain plain.",
+    "Orthogonal shell within about a metre of the mapped edges. Screen relief, glazing, stairs and railings are approximate. Banner inscription omitted; rooftop mechanical shapes simplified."
+  ]
+}

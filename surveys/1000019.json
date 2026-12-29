@@ -1,0 +1,252 @@
+{
+  "bin": 1000019,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 2780535340,
+  "ring": [
+    [
+      -1853,
+      2800
+    ],
+    [
+      -1830,
+      2811
+    ],
+    [
+      -1832,
+      2815
+    ],
+    [
+      -1823,
+      2821
+    ],
+    [
+      -1813,
+      2825
+    ],
+    [
+      -1799,
+      2824
+    ],
+    [
+      -1803,
+      2754
+    ],
+    [
+      -1796,
+      2753
+    ],
+    [
+      -1796,
+      2729
+    ],
+    [
+      -1813,
+      2728
+    ],
+    [
+      -1814,
+      2750
+    ],
+    [
+      -1818,
+      2750
+    ],
+    [
+      -1819,
+      2764
+    ],
+    [
+      -1836,
+      2760
+    ]
+  ],
+  "bbl": 1000090007,
+  "address": "8 State Street, Manhattan",
+  "identity": "The bundled city record for BIN 1000019 gives 8 STATE ST, BBL 1000090007, year 1793. Its outline encompasses both the bowed street end and the adjoining straight front of the shrine. The single tile ring at the bend between 17 State and 1 State has the same change of line and the narrow rear extension. The Watson House name here identifies the house portion, not a separate BIN.",
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "Metres from the left corner of the straight shrine front, x to street right, d inward; heights above 2.21 m, median of 98 class 2 returns at x 0–26, d −7 to −1 (10th–90th percentiles 2.087–2.333).",
+    "roof": "Height = a + b(x−17) + cd + e(x−17)² for the curved street pitch. Soft L1 scale 0.08 on x 12.4–24.5, d −2.7–3.8, all returns. Five folds withholding (floor(x/2)+2 floor(d/2)) mod 5: 164 predictions, median absolute error 0.101 m, 151 within 0.5 m. Roof continues to two deck levels inferred from patches either side of the break.",
+    "slope": [
+      16.12795,
+      -0.036456,
+      0.48012,
+      -0.022834
+    ],
+    "levels": "Samples as [x0,x1,d0,d1,count,median]. Straight-front roof first: same folds, 139/142 within 0.5 m of training median, median absolute error 0.03 m. Remaining patches are descriptive, not independent tests. Three high tower returns at x 5.57–6.25, d 1.15–1.51 reach 20.97–21.07 m over the 17.3 m platform.",
+    "patches": [
+      [
+        0.8,
+        10.7,
+        3,
+        9,
+        142,
+        10.46
+      ],
+      [
+        3.2,
+        5.8,
+        15,
+        18.5,
+        26,
+        12.955
+      ],
+      [
+        4.2,
+        6.9,
+        10.4,
+        13,
+        18,
+        13.765
+      ],
+      [
+        7.1,
+        10,
+        31,
+        37,
+        30,
+        6.665
+      ],
+      [
+        6.8,
+        10.1,
+        23,
+        25.5,
+        15,
+        11.94
+      ],
+      [
+        13,
+        15,
+        18,
+        21,
+        13,
+        1.74
+      ],
+      [
+        12.1,
+        16.9,
+        5,
+        12,
+        63,
+        17.04
+      ],
+      [
+        18.8,
+        21.9,
+        6.5,
+        8.5,
+        13,
+        18.21
+      ],
+      [
+        17.6,
+        20.8,
+        9.25,
+        10.5,
+        9,
+        19.67
+      ]
+    ],
+    "cornice": "38 returns at x 11.4–27.4, d −4.2–1, h 14.07–14.55: least squares d = −3.692 + 0.02979(x−17) + 0.03525(x−17)², in-sample median absolute residual 0.200 m.",
+    "projection": [
+      [
+        48.51954,
+        4.34619,
+        12.90964,
+        66.3845
+      ],
+      [
+        9.89738,
+        -37.22144,
+        40.72601,
+        735.36422
+      ],
+      [
+        0.016,
+        0.01095,
+        0.06292,
+        1
+      ]
+    ],
+    "columns": [
+      12.05,
+      14.45,
+      16.8,
+      19.1
+    ],
+    "capitalPx": [
+      [
+        578,
+        231
+      ],
+      [
+        673,
+        244
+      ],
+      [
+        753,
+        258
+      ],
+      [
+        813,
+        278
+      ]
+    ],
+    "basePx": [
+      [
+        590,
+        495
+      ],
+      [
+        689,
+        493
+      ],
+      [
+        769,
+        496
+      ],
+      [
+        831,
+        501
+      ]
+    ],
+    "shrineSashPx": [
+      [
+        161,
+        490
+      ],
+      [
+        166,
+        413
+      ],
+      [
+        457,
+        505
+      ],
+      [
+        462,
+        439
+      ]
+    ],
+    "reading": "Approximate perspective from shared street corners, chimneys, tower and columns. Multiply [x,h,d,1] by projection, divide by third component for preview pixels. Four projected shaft bases at h 5.62 and capitals at 12.45 m deviate by <6 and <15 px respectively (fit controls, not holdouts). Rechecked packed glass and column corners against the photo, moved the deep doorway onto the exposed return and adjusted the first sash. Ellipses show particularly clearly from the southwest."
+  },
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:James_Watson_House.jpg",
+      "credit": "Arun De Joe",
+      "date": "2012-09-30",
+      "license": "CC BY-SA 3.0",
+      "sha256": "25162b065614073b23f259e84141d8f5b2d82c66d90f5e1b846928a1bfdd5a9b",
+      "size": [
+        960,
+        768
+      ],
+      "observed": "At left, red brick shrine: pediment over central stone niche and raised double entry with banded surround. Separate low left door, statue, flanking reliefs, two lamps, two high sashes. White louvred belfry over curved shoulders, topped with gold cross. Higher brick house at right: four white square piers below four tall round shafts with scroll capitals, iron railings at both levels, bowed white cornice with balustrade and dentils. Three oval windows and a smaller upper oval on left return. Tall paired sash tiers behind colonnade with an inside corner, two further axes at right. Opposed stairs above a dark basement arch. Scaffolding hides right base."
+    }
+  ],
+  "caveats": "One oblique view in 2012. Inferred portico depth and plan of inside corner, stair profiles, obscured windows, cornice and pier detail. Reliefs, sculpture and capitals abbreviated. Rear and party elevations massed from scan only; small roof equipment and the temporary sidewalk shed omitted. Viewer grade is flat. The Commons location is approximate; the projection is a fit to the building, not a camera GPS measurement."
+}

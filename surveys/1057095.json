@@ -1,0 +1,227 @@
+{
+  "bin": 1057095,
+  "ring": [
+    [
+      5867,
+      -20728
+    ],
+    [
+      5825,
+      -20750
+    ],
+    [
+      5815,
+      -20732
+    ],
+    [
+      5825,
+      -20727
+    ],
+    [
+      5816,
+      -20711
+    ],
+    [
+      5807,
+      -20716
+    ],
+    [
+      5799,
+      -20702
+    ],
+    [
+      5840,
+      -20679
+    ],
+    [
+      5848,
+      -20693
+    ],
+    [
+      5838,
+      -20699
+    ],
+    [
+      5847,
+      -20715
+    ],
+    [
+      5857,
+      -20709
+    ]
+  ],
+  "tile": [
+    4825,
+    6154
+  ],
+  "feature": 36254800,
+  "address": "318 West 100th Street, Manhattan",
+  "bbl": "1018887501",
+  "identity": "Commons names 318 West 100th Street. The matched 1910 city record gives eight floors at that address, consistent with the photograph’s two-storey stone base, four brick storeys and two upper tiers. The 21.46 m first edge faces West 100th on its south side, 9.76 m from the mapped street axis; the opposite wing is about 35 m from it. Laser returns echo the centered projecting portico and upper course. Only the specified polygon within the grouped map feature belongs to this study.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:318_West_100th_Street,_Upper_West_Side,_Manhattan,_New_York.jpg",
+      "credit": "Deansfa",
+      "date": "2018-01-13",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Oblique view from street left. Pale base with a pair of wider tripartite windows outside two narrow ones. Dark guards and light spandrels. Central glazed entrance with paired pale shafts on each side, paneled frieze and balustrade above. Five stacks of dark sashes across the gray-brown brick, with broad outer lights, splayed lintels and keystones. Two upper levels separated by light trim, with dark paneling on the uppermost lights. Branches cross the right and central openings, vehicles and hedge hide the foot and the left corner of the crown is cropped.",
+      "sha256": "edcda645caf2cec84f1a33c83b226037f369f26963533a696f47c419014094f0",
+      "controls": [
+        [
+          0,
+          0,
+          92,
+          614
+        ],
+        [
+          21.458912264206717,
+          0,
+          425,
+          578
+        ],
+        [
+          0,
+          28.2,
+          124,
+          -24
+        ],
+        [
+          21.458912264206717,
+          28.2,
+          373,
+          163
+        ],
+        [
+          0,
+          8.3,
+          103,
+          386
+        ],
+        [
+          21.458912264206717,
+          8.3,
+          411,
+          434
+        ],
+        [
+          0,
+          21.5,
+          118,
+          83
+        ],
+        [
+          21.458912264206717,
+          21.5,
+          386,
+          241
+        ]
+      ],
+      "projection": [
+        30.3932826,
+        3.0028968,
+        93.7999101,
+        18.2999801,
+        -23.2765309,
+        619.841867,
+        0.0350776,
+        0.0163119
+      ],
+      "heads": [
+        [
+          1.73,
+          4.12,
+          3.49,
+          140,
+          509,
+          190,
+          509
+        ],
+        [
+          1.73,
+          4.12,
+          7.07,
+          143,
+          417,
+          191,
+          421
+        ],
+        [
+          17.12,
+          19.58,
+          7.07,
+          370,
+          444,
+          394,
+          448
+        ],
+        [
+          1.84,
+          4.24,
+          10.45,
+          147,
+          333,
+          194,
+          343
+        ],
+        [
+          1.84,
+          4.24,
+          13.88,
+          149,
+          256,
+          193,
+          273
+        ],
+        [
+          1.84,
+          4.24,
+          17.29,
+          150,
+          186,
+          193,
+          207
+        ],
+        [
+          1.84,
+          4.24,
+          20.73,
+          153,
+          122,
+          192,
+          143
+        ],
+        [
+          1.84,
+          4.24,
+          24.09,
+          154,
+          63,
+          191,
+          86
+        ],
+        [
+          10.08,
+          11.35,
+          17.29,
+          277,
+          250,
+          293,
+          255
+        ]
+      ],
+      "reading": "Least squares transformation of wall metres to preview pixels, row-major with last entry 1. Controls [x,height,u,v] from estimated feet, upper band and intermediate courses, not the outermost parapet. Adjusted base window spans and heights after rectification. Nine heads [left,right,height,u1,v1,u2,v2] reproject with median absolute coordinate error 0.78 px and maximum 4.31 px. Alignment only; projecting balcony and wall depths not tested by this overlay."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT, levels 0–8",
+    "frame": "Metres from street left, x along first edge and d inward. Class 2 ground in x 0–21.46 and d −5 to −1: 59 returns, median 28.71 m. Left and right halves 29.20 and 28.34 m. Use one horizontal model grade.",
+    "ground": 28.71,
+    "deck": "Classes 1 and 17. Inset boxes [x0,x1,d0,d1]: [1,20.4,1,8], [6.45,15.6,9,17], [1.5,20.5,18.8,23.8]. Predict each of five equal depth strips spanning the sample by median of remaining strips. 808 predictions, median absolute residual 0.07 m; 706 within 0.5 m. Overall median 27.50 m; includes elevated outliers.",
+    "profile": "Same classes, direct samples without holdout. At x 0–21, d 0–0.55, median parapet 28.78 m (47 returns). At x 9.1–11.7, d 1–6 median 30.30 m (38). Two upper clusters slope outward with radius: 17 samples above 33.5 m near (10.98,8), linear fit 34.61 − 0.49r; 25 above 34.8 m near (14.08,13.91), 36.45 − 0.71r. Render as simple capped drums; supports and use unknown. Portico x 8–13.3, d −2 to −0.65: 21 samples above 3 m range from 4.71 to 5.47 m."
+  },
+  "caveats": "Front only. Sash divisions, grille, stone profiles, hidden sill positions and projection depths approximate. Repeated bays behind branches; no hedge or individual air conditioners. Street falls toward right unlike flat game pavement. Courts and rear plain. Raised roof shapes simplified, small attachments omitted. Starting view favors the upper bays; an existing street tree and lamp partly screen the portico, and the very top and foot are cropped."
+}

@@ -1,0 +1,186 @@
+{
+  "bin": 3022144,
+  "tile": [
+    4824,
+    6162
+  ],
+  "feature": 2418288220,
+  "ring": [
+    [
+      3799,
+      11225
+    ],
+    [
+      3791,
+      11238
+    ],
+    [
+      3793,
+      11239
+    ],
+    [
+      3792,
+      11241
+    ],
+    [
+      3800,
+      11245
+    ],
+    [
+      3780,
+      11277
+    ],
+    [
+      3796,
+      11287
+    ],
+    [
+      3809,
+      11267
+    ],
+    [
+      3822,
+      11275
+    ],
+    [
+      3829,
+      11265
+    ],
+    [
+      3840,
+      11272
+    ],
+    [
+      3851,
+      11255
+    ],
+    [
+      3840,
+      11248
+    ],
+    [
+      3846,
+      11237
+    ],
+    [
+      3833,
+      11229
+    ],
+    [
+      3846,
+      11208
+    ],
+    [
+      3830,
+      11198
+    ],
+    [
+      3810,
+      11230
+    ],
+    [
+      3802,
+      11225
+    ],
+    [
+      3801,
+      11226
+    ]
+  ],
+  "bbl": 3010060001,
+  "address": "431 Sixth Avenue, Brooklyn",
+  "identity": "Park Slope Library, historically Prospect Branch. The number 431 and both library titles are visible on the central porch. The street layer gives 6th Avenue; address field in the bundled footprint is empty. The recorded camera is about 18.2 m out and 11.5 m left of this open portico, consistent with the visible left brick return. Dedicated city lot and matching two-wing plan.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:BPL_Prospect_Branch_jeh.JPG",
+      "credit": "Jim.henderson",
+      "date": "2010-03-02",
+      "license": "CC0 1.0",
+      "size": [
+        960,
+        717
+      ],
+      "sha256": "8f628d159ed5eac4ae987ea3405f4c9026c7e3df97fadd07cfae6ec1f5c77cfc",
+      "observed": "The plate reads BROOKLYN PUBLIC LIBRARY; the smaller frame over the entry reads PROSPECT BRANCH. Two pairs of light smooth columns, weather line partway up shafts, layered capitals and square pads. Stepped architrave, relief frieze with fluted dividers, deep projecting cornice with block modillions, raised title panel. Dark glazed doors and transom, 431 in gold. Red brick wings with pale courses, tall dark opening at left with slender sidelights, transom, brick jack arch and carved stone key. Iron fence and posted banner cover steps and bases; car at right. No full wing visible."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0\u20138",
+    "frame": "x along first edge; d inward, metres. Grade 26.85 m: median of 29 class 2 points at 0<x<6.9, -6<d<-1. Grade varies across the lot: class 2 medians relative to this level are -0.30 m at -12<x<-6 and +0.28 m at 11<x<20 for -5<d<-1.",
+    "check": "Class 1, soft-L1 scale 0.08, withhold floor(x) mod 5 in turn on wings and floor(d) mod 5 on other parts. Long gable 11.34 - 0.388 |d\u22129.30+0.010x| (-17<x<24, 5.3<d<13.3): median absolute error 0.06 m, 756/784 within 0.5 m. Rear arm 11.03\u22120.190(d\u221214)\u22120.132|x\u22123.71| (-5<x<12, 14<d<20): 0.18 m, 221/242. Tail 10.06\u22120.214(d\u221222)\u22120.216|x\u22123.74| (0<x<7, 21.5<d<26.5): 0.23 m, 74/81. Rear edges eased slightly to meet walls. Portico 10.20 m (0.4<x<6.4, 0.3<d<4.5): 0.13 m, 56/56. Parapet near edge (0<x<6.8, \u22120.25<d<0.35): 11 returns, median 10.37 m.",
+    "controlsPx": [
+      [
+        450,
+        709
+      ],
+      [
+        886,
+        681
+      ],
+      [
+        889,
+        110
+      ],
+      [
+        466,
+        -6
+      ]
+    ],
+    "columnHeadsPx": [
+      [
+        490,
+        223
+      ],
+      [
+        568,
+        238
+      ],
+      [
+        806,
+        281
+      ],
+      [
+        862,
+        293
+      ]
+    ],
+    "columnJointsPx": [
+      [
+        492,
+        495
+      ],
+      [
+        567,
+        492
+      ],
+      [
+        805,
+        510
+      ],
+      [
+        863,
+        515
+      ]
+    ],
+    "wingPx": [
+      [
+        93,
+        300
+      ],
+      [
+        182,
+        310
+      ],
+      [
+        92,
+        550
+      ],
+      [
+        183,
+        552
+      ]
+    ],
+    "projection": "Front plane x 0\u20136.91 from lower estimated 0.83 m reference to 10.37 m parapet, bottom left via bottom right. Shaft heads near h=7.26 m; lower joints near h=3.64 m. Depth approximation from left brick return. Window at d=5.43, axis about x=\u22123 m, right jamb \u22121.9 m, top 6.18 m and sill ~2.66 m. This suggests a module about 4.5 m; four axes on each 17.08 m wing are an inference, not a count. For the depth check, use the above plane homography normalized to a bottom-right coefficient of 1 and add d \u00d7 [\u221214.7,14.3,0.031] before dividing through. Portico axes at d=0.21 m project within 9 px at the two measured heights. Moving the inner opening 15 cm toward the outside of the wing brings its centreline and right edge to within 8 px of the measured head and sill controls. The photos show only part of that aperture. Fit residuals, not holdouts."
+  },
+  "caveats": "The 2010 photo does not establish present condition. The columns, lettering, frieze relief and window head are simplified. Door depth, hidden stair count and wing rhythm outside the crop are inferred. No evidence for rear openings. Fence, notices, vegetation and vehicle omitted. Laser slopes approximate, grade flattened."
+}

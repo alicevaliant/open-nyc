@@ -1,0 +1,151 @@
+{
+  "bin": 1007227,
+  "tile": [
+    4824,
+    6159
+  ],
+  "feature": 33403920,
+  "ring": [
+    [
+      811,
+      -1966
+    ],
+    [
+      787,
+      -1929
+    ],
+    [
+      848,
+      -1896
+    ],
+    [
+      862,
+      -1918
+    ],
+    [
+      850,
+      -1925
+    ],
+    [
+      857,
+      -1936
+    ]
+  ],
+  "bbl": 1004830001,
+  "address": "440 Broome Street, Manhattan",
+  "identity": "E. V. Haughwout Building: the Broadway and Broome Street lines meet at the southwest corner of the 1857 five-story footprint, BBL 1004830001. The named SoHo view shows nine arches on Broadway and fourteen along Broome, consistent with the 19.96 and 31.39 m edges. A round tank above the long side matches a high laser cluster toward the east. The smaller square-headed extension beyond the main cornice belongs to another ring.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:E.V._Haughwout_Building_(52142427309).jpg",
+      "credit": "ajay_suresh",
+      "date": "2022-05-29",
+      "license": "CC BY 2.0",
+      "size": [
+        960,
+        960
+      ],
+      "sha256": "7b207dd6d8ea4e9cc79b031b6d39378cea78415e18375a8ca622316f9524d2b6",
+      "observed": "Ivory iron fronts meet at a tall corner pier under a deeply shaded, bracketed cornice. Four tiers of round heads, paired shafts, spring blocks, keys and baluster bands above glazed and paneled ground openings. Broadway has a projecting clock and central transomed doors; the eastward return has four lattice landings with diagonal escape stairs and ladder. Tank and metal rim visible above the roof.",
+      "controlsPx": [
+        [
+          [
+            149,
+            384
+          ],
+          [
+            486,
+            149
+          ],
+          [
+            492,
+            917
+          ],
+          [
+            145,
+            896
+          ]
+        ],
+        [
+          [
+            486,
+            149
+          ],
+          [
+            834,
+            488
+          ],
+          [
+            838,
+            881
+          ],
+          [
+            492,
+            917
+          ]
+        ]
+      ],
+      "controls": "Broadway then Broome: wall below frieze at 21.55 m, left to right; estimated pavement right to left. Rectified at 600 \u00d7 660 and 940 \u00d7 660. Broadway crowns lie roughly at x 49 through 568 and Broome at 27 through 873. Corner course undersides around y 763, 590, 432, 278 in the original preview.",
+      "crownChecksPx": [
+        [
+          167,
+          377
+        ],
+        [
+          324,
+          268
+        ],
+        [
+          458,
+          177
+        ],
+        [
+          461,
+          609
+        ],
+        [
+          222,
+          671
+        ],
+        [
+          512,
+          181
+        ],
+        [
+          650,
+          317
+        ],
+        [
+          823,
+          484
+        ],
+        [
+          515,
+          613
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "roof": [
+      24.23,
+      -0.074
+    ],
+    "courses": [
+      4.1,
+      8.92,
+      13.45,
+      17.65,
+      21.55
+    ],
+    "tank": [
+      11.8,
+      29.1,
+      35.35
+    ],
+    "laser": "USGS: median of 138 class 2 returns 1\u20136 m outside Broadway, 7.72 m. Heights relative to this level. For 918 class 1 returns at 1.3 < x < 18 \u2212 .08d and 1.4 < depth d < 30 m from Broadway (x > 7 or d < 23), fit a line starting with d < 20 then trim residuals over .4 m. Held out 2 m cells where floor(x/2) + 2 floor(d/2) is divisible by five: median absolute error .075 m, 82% of 179 within .5 m. Slope rounded for drawing. Thirty-six high returns near the tank, median 34.52 m and maximum about 35.4. Two smaller western high patches around 25.5 and 24.8 m."
+  },
+  "caveats": [
+    "Street vehicles and people obscure grade. Ground divisions, ornament relief, clock, escape and tank supports are simplified; tenant graphics and temporary fabric omitted.",
+    "Roof line extrapolated under equipment; individual vents, party-wall openings and rear details not established."
+  ]
+}

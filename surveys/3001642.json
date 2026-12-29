@@ -1,0 +1,259 @@
+{
+  "bin": 3001642,
+  "tile": [
+    4824,
+    6160
+  ],
+  "feature": 33643630,
+  "ring": [
+    [
+      1971,
+      3656
+    ],
+    [
+      2023,
+      3675
+    ],
+    [
+      2045,
+      3616
+    ],
+    [
+      2043,
+      3611
+    ],
+    [
+      2049,
+      3594
+    ],
+    [
+      2047,
+      3593
+    ],
+    [
+      2062,
+      3552
+    ],
+    [
+      2047,
+      3547
+    ],
+    [
+      2048,
+      3544
+    ],
+    [
+      2038,
+      3540
+    ],
+    [
+      2037,
+      3543
+    ],
+    [
+      2022,
+      3537
+    ],
+    [
+      2020,
+      3544
+    ],
+    [
+      2014,
+      3542
+    ]
+  ],
+  "bbl": 3002210013,
+  "address": "57 Orange Street, Brooklyn",
+  "identity": "The NYC footprint for BIN 3001642 at 57 ORANGE ST, lot 3002210013, matches one ring of a grouped 20 m feature. The photograph identifies Plymouth Church on Orange Street. Its camera coordinates place it about 12.5 m outside the south face and 7.9 m east of its right corner. The open east return and the broad gable above a central projecting porch agree with the map and laser sections.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Plymouth_Church_Brooklyn_Heights.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2012-12-30",
+      "license": "CC BY-SA 4.0",
+      "sha256": "8adb47140167f00f74b1bb4eaa14dd573f934c5679433b3bf28245960ef301de",
+      "size": [
+        960,
+        753
+      ],
+      "observed": "From the southeast: broad red brick gable, dark projecting fascia with regularly spaced brackets and greenish lip. Five tall rectangular leaded lights on one sill course; visible colored roundels, dark crossbars, light reveals and shallow triangular heads. Three much shorter lights and a partly hidden plaque below a broad shallow brick arch. Narrower blind arches above the outer bays. Lower lights flank a low white porch with four round columns, square piers behind, shallow roof and dark doors with transoms. Openings through a dark iron fence. Two upper windows visible on the right return, with a pipe between; ground lights partly cut off.",
+      "wallControlsXYuv": [
+        [
+          0,
+          13.56,
+          95,
+          291
+        ],
+        [
+          25.057,
+          13.75,
+          750,
+          30
+        ],
+        [
+          25.057,
+          0,
+          772,
+          739
+        ],
+        [
+          0,
+          0,
+          58,
+          695
+        ]
+      ],
+      "upperSillsHeadsPx": [
+        [
+          111,
+          502
+        ],
+        [
+          141,
+          502
+        ],
+        [
+          124,
+          389
+        ],
+        [
+          213,
+          487
+        ],
+        [
+          244,
+          487
+        ],
+        [
+          232,
+          361
+        ],
+        [
+          301,
+          478
+        ],
+        [
+          340,
+          478
+        ],
+        [
+          324,
+          344
+        ],
+        [
+          400,
+          465
+        ],
+        [
+          454,
+          462
+        ],
+        [
+          426,
+          310
+        ],
+        [
+          586,
+          434
+        ],
+        [
+          661,
+          427
+        ],
+        [
+          621,
+          262
+        ]
+      ],
+      "upperRightAtticAndGroundPx": [
+        [
+          305,
+          293
+        ],
+        [
+          354,
+          277
+        ],
+        [
+          321,
+          258
+        ],
+        [
+          406,
+          261
+        ],
+        [
+          461,
+          247
+        ],
+        [
+          438,
+          221
+        ],
+        [
+          585,
+          660
+        ],
+        [
+          660,
+          658
+        ],
+        [
+          620,
+          535
+        ]
+      ],
+      "columnHeadsPx": [
+        [
+          120,
+          575
+        ],
+        [
+          203,
+          570
+        ],
+        [
+          305,
+          560
+        ],
+        [
+          431,
+          557
+        ]
+      ],
+      "rightSillEdgesPx": [
+        [
+          812,
+          435
+        ],
+        [
+          852,
+          449
+        ],
+        [
+          912,
+          468
+        ],
+        [
+          934,
+          476
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8, x east along Orange Street, d inward, metres.",
+    "grade": "Class 2, 0≤x<23 and −5≤d<−1: 39 returns, median 20.56 m, p10–90 20.43–20.66 m. Flatten to sidewalk.",
+    "roof": "Class 1 and 17 trimmed planes on x=1–12 and 13.5–24, d=1–28: 13.558+0.397x and 23.717−0.398x. Adopt 18.64−0.3975|x−12.78|. Lower back slopes near +0.448 and −0.425 meet at x≈12.47, h≈16.48; shallow side wings near 13 m and raised rear end near 17.07 m.",
+    "validation": "Classes 1 and 17; floor(2d) mod 5 = 0 strips left out of plane regressions. Rounded envelope x=[1,24), d=[1,28): 399/402 within 0.5 m, median absolute residual 0.048 m. Rear x=[1.4,21.5), d=[34,54): 111/111 within 0.5 m, median 0.079 m. Rear end x=[11,15), d=[55,59): 11/11 within 0.5 m, median 0.060 m. Not a test of roof edges or transition shape. Repeating the same three comparisons against the uppermost packed triangles gives medians 0.048, 0.082 and 0.060 m, with unchanged counts within 0.5 m.",
+    "porch": "Within 6≤x<19 and heights 3–6 m above grade, 30 overhead returns in −2.2≤d<−1.5 give median 4.52 m, nine in −0.5≤d<0 give 4.98 m. Model eave 4.51 m at projection 2.16 m rising to 5.02 m against wall. Avoid overlap with the upper cornice: among 56 returns at −2.15≤d<−0.73, all fall within 0.5 m of the packed surface (median absolute residual 0.106 m).",
+    "rectification": "Front plane controls [x m, height m, u, v]. After correcting estimated left grade and fascia, five upper sills land between 5.78 and 6.05 m, heads 9.48–9.72 m. Regularized to 5.94 and 9.57 m. Side wall depth estimated by projecting through the supplied camera point: visible upper light edges at d≈1.8,3.5,6.7,8.1 m. Porch layout adjusted for projection toward the camera.",
+    "photoCheck": "Projected packed front glazing against preview. The ten marked sill ends differ by up to 4.3 px horizontally and 6.7 px vertically, five head heights by up to 4 px. Head samples not necessarily centered. Branches cross several lights; small transoms and three door positions under the porch are estimates."
+  },
+  "caveats": [
+    "Top of gable out of frame; pitch taken from laser data. Transition to lower roof, small edge offsets, service features and raised end simplified.",
+    "Vegetation, cars and frame hide parts of porch, glazing and fence. Leads and roundels are schematic, not copies of stained glass. Plaque lettering, smaller notices and loose objects omitted.",
+    "Only the first two eastern bays are visible. Other side and rear openings not inferred."
+  ]
+}

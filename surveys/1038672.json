@@ -1,0 +1,193 @@
+{
+  "bin": 1038672,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 2651492910,
+  "ring": [
+    [
+      6194,
+      -9059
+    ],
+    [
+      6154,
+      -9082
+    ],
+    [
+      6137,
+      -9052
+    ],
+    [
+      6147,
+      -9046
+    ],
+    [
+      6131,
+      -9017
+    ],
+    [
+      6161,
+      -9000
+    ]
+  ],
+  "bbl": "1013360047",
+  "address": "304 East 44th Street, Manhattan",
+  "identity": "The 1928 city record for 304 East 44th Street matches the notched six-vertex polygon. The Commons title names this address and the Beaux-Arts Institute of Design; the masonry frieze still carries that name in the 2011 view. The camera location projects 0.54 m along and 2.98 m out from the east end of the 20.88 m street edge, consistent with the severe westward perspective.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Beaux-Arts_Institute_of_Design_304_E44_Egypt_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2011-05-25",
+      "license": "CC0 1.0",
+      "size": [
+        500,
+        724
+      ],
+      "sha256": "dcc47b418d25a2aff622ed6a1f8f55075195a2b8fd87cfd75cade96adf016556",
+      "observed": "Buff running bond on a gray base. A very tall recessed entrance with round dark tiled returns, gray plinths and gold fan-like capitals, barred windows and a second low doorway to the right. Lettering on a pale band stops before the plainer west end. Above, three deep stacks separated by brick piers, contrasting blue-gray and pale framed panels, then at right two separate high openings. A hanging Egyptian flag obscures part of the upper facade."
+    }
+  ],
+  "fit": {
+    "wall": "Projective fit in x along the first edge and height above the median pavement. Use the near joint and far end, extrapolating the near footing below the crop and continuing the frieze level across the plain end. The 25 returns between 6 and 10 m within 0.7 m of this wall have median 8.07 m. Grade falls toward the east.",
+    "controlsXYuv": [
+      [
+        0,
+        8.05,
+        116,
+        13
+      ],
+      [
+        20.883216042852794,
+        8.05,
+        378,
+        455
+      ],
+      [
+        0,
+        -0.35,
+        8,
+        830
+      ],
+      [
+        20.883216042852794,
+        0.2,
+        384,
+        671
+      ]
+    ],
+    "checks": "Projected packed front overlay: corrected the grille heads from a shared 3.89 m to 3.95 and 3.81 m. Eight opening checks below are within 5 pixels on the wall plane, not independent validation of relief.",
+    "openingChecksXY": [
+      [
+        3,
+        3.95
+      ],
+      [
+        4.42,
+        3.95
+      ],
+      [
+        11.76,
+        3.81
+      ],
+      [
+        13.22,
+        1.7
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        10.13,
+        6
+      ],
+      [
+        13.92,
+        2.29
+      ],
+      [
+        15.11,
+        2.29
+      ]
+    ],
+    "observedPx": [
+      [
+        192,
+        419
+      ],
+      [
+        228,
+        444
+      ],
+      [
+        329,
+        529
+      ],
+      [
+        341,
+        614
+      ],
+      [
+        261,
+        358
+      ],
+      [
+        314,
+        428
+      ],
+      [
+        346,
+        596
+      ],
+      [
+        354,
+        599
+      ]
+    ],
+    "roof": "USGS lidar relative to class 2 pavement, 1–6 m out in front: 58 returns, median 17.79 m, p05–p95 17.36–17.99. Patches below use x and inward depth. Test squares where (floor(x/2)+floor(depth/2)) mod 4 = 1 against medians from the other squares; no full-roof accuracy claim.",
+    "patchesXminXmaxDminDmaxTestNTrainingMedianMedianAbsError": [
+      [
+        1,
+        10,
+        1,
+        5,
+        24,
+        24.675,
+        0.025
+      ],
+      [
+        16,
+        19.6,
+        7,
+        14,
+        15,
+        24.665,
+        0.05
+      ],
+      [
+        1,
+        3.5,
+        18,
+        26.5,
+        13,
+        22.235,
+        0.06
+      ],
+      [
+        4.8,
+        9,
+        18,
+        26.5,
+        28,
+        21.295,
+        0.095
+      ]
+    ],
+    "steps": "Raised volumes: 26 returns at median 30.12 m on the front right and 35 at 28.09 m behind the middle. A high cluster at x=2.07, depth=13.87 fits a radial fall from 35.43 m at 0.58 m/m (median residual 0.09 m). The rear strip drops to 4.71 m on 28 returns."
+  },
+  "caveats": [
+    "The photograph crops the upper wall, the near foot and parts of the first stack. Repeated panes and piers, relief, blocked openings, flag folds, device, lettering and colors are interpretive. No claim of current occupancy.",
+    "The side and rear walls are plain. Roof breaks, projections, high cap support and parapets are approximate. Some low front roof returns and rooftop equipment are generalized into the main slab. The street is level in the model."
+  ]
+}

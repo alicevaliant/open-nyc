@@ -1,0 +1,431 @@
+{
+  "bin": 2086089,
+  "tile": [
+    4828,
+    6149
+  ],
+  "feature": 2763463430,
+  "ring": [
+    [
+      16939,
+      -44529
+    ],
+    [
+      16885,
+      -44544
+    ],
+    [
+      16884,
+      -44541
+    ],
+    [
+      16882,
+      -44541
+    ],
+    [
+      16875,
+      -44537
+    ],
+    [
+      16871,
+      -44524
+    ],
+    [
+      16876,
+      -44517
+    ],
+    [
+      16878,
+      -44516
+    ],
+    [
+      16876,
+      -44508
+    ],
+    [
+      16882,
+      -44506
+    ],
+    [
+      16880,
+      -44499
+    ],
+    [
+      16895,
+      -44495
+    ],
+    [
+      16897,
+      -44503
+    ],
+    [
+      16903,
+      -44501
+    ],
+    [
+      16903,
+      -44498
+    ],
+    [
+      16925,
+      -44494
+    ],
+    [
+      16925,
+      -44492
+    ],
+    [
+      16943,
+      -44487
+    ],
+    [
+      16949,
+      -44509
+    ],
+    [
+      16934,
+      -44512
+    ]
+  ],
+  "bbl": 2059250411,
+  "address": "William E. Dodge House, Bronx",
+  "fit": {
+    "grade": "USGS NY_NewYorkCity EPT, median of 216 class 2 points 0–7 m out from the long north face between its two ends, 47.35 m. The slope is flattened: median 47.90 in first 4 m vs 47.03 in x=20–24 m strip.",
+    "method": "x from left end, d inward normal, metres. Fit non-ground points in each box with soft L1 scale 0.1, withhold floor(x)+3 floor(d) divisible by 5. Rows: x range, d range, fitted intercept, slope in named axis, total, withheld, median absolute error, percent within 0.5 m. These test interiors of selected planes, not ridge positions or ornament.",
+    "planes": {
+      "central cap": [
+        [
+          5,
+          18
+        ],
+        [
+          7.5,
+          11
+        ],
+        13.482,
+        0,
+        83,
+        14,
+        0.105,
+        78.6
+      ],
+      "left gable east": [
+        [
+          0.5,
+          3.7
+        ],
+        [
+          0.7,
+          8
+        ],
+        8.324,
+        {
+          "x": 1.401
+        },
+        43,
+        9,
+        0.098,
+        100
+      ],
+      "left gable west": [
+        [
+          4.1,
+          7
+        ],
+        [
+          0.7,
+          6
+        ],
+        17.706,
+        {
+          "x": -1.259
+        },
+        28,
+        7,
+        0.189,
+        85.7
+      ],
+      "north": [
+        [
+          8,
+          17.5
+        ],
+        [
+          3.3,
+          6.7
+        ],
+        3.746,
+        {
+          "d": 1.434
+        },
+        67,
+        14,
+        0.204,
+        85.7
+      ],
+      "west": [
+        [
+          18.7,
+          21.9
+        ],
+        [
+          3.5,
+          12
+        ],
+        39.923,
+        {
+          "x": -1.434
+        },
+        48,
+        8,
+        0.108,
+        100
+      ],
+      "north porch": [
+        [
+          7.5,
+          23
+        ],
+        [
+          0.3,
+          2.8
+        ],
+        4.615,
+        {
+          "d": 0.384
+        },
+        75,
+        15,
+        0.04,
+        93.3
+      ],
+      "west porch": [
+        [
+          25,
+          28.8
+        ],
+        [
+          4,
+          10
+        ],
+        10.309,
+        {
+          "x": -0.196
+        },
+        38,
+        8,
+        0.024,
+        100
+      ]
+    },
+    "limits": "Rear gable slopes about 1.35 m/m in x; 27 and 25 returns each side, only 3 and 7 held out. Mixed east wing: 14 points at x .8–5 d 12.2–14.5 fit 11.43 m with median error .44 on 3 held out. Secondary ridges, junctions and chimneys simplified."
+  },
+  "identity": "The Dmadeo photograph identifies the William E Dodge House. Its tagged camera, 40.895139, −73.912889, is about 43 m out from the long north wall of this one matched shell on BBL 2059250411. The lone projecting gable at left, shallow apron turning around the west end and ridge above a recessed right gable all coincide with the returns. No street number in the matched city record.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:William_E_Dodge_House,_Bronx_NY.JPG",
+      "credit": "Dmadeo",
+      "date": "2013-06-14",
+      "license": "CC BY-SA 3.0 Unported",
+      "size": [
+        960,
+        720
+      ],
+      "sha256": "5e17e714625c15f2cb8cac45f56b95bac386eaf7156b8d43ba4891a2fff43773",
+      "observed": "Grey stone, left gable largely screened by a tree, wide divided lower window. Slate with a canted dormer, tall capped stacks and clipped right gable above paired and four-part pointed lights. Pale divided bay and smaller pair in the middle. Seamed porch roof wrapping the right end, pierced white balustrades and brackets flanking a heavy arched portal, steps and metal rails.",
+      "projection": {
+        "matrix": [
+          [
+            1111.214016,
+            -50.18582,
+            78.122156,
+            13160.663377
+          ],
+          [
+            241.932181,
+            458.421148,
+            -934.846056,
+            25789.461348
+          ],
+          [
+            0.459995,
+            0.873009,
+            0.162051,
+            53.137568
+          ]
+        ],
+        "checks": [
+          [
+            1.89,
+            0.0,
+            4.86,
+            285.0,
+            396.0
+          ],
+          [
+            5.07,
+            0.0,
+            2.04,
+            339.0,
+            450.0
+          ],
+          [
+            9.95,
+            0.0,
+            2.06,
+            420.0,
+            451.0
+          ],
+          [
+            14.455,
+            -0.327,
+            3.83,
+            489.0,
+            426.0
+          ],
+          [
+            19.29,
+            0.0,
+            4.21,
+            557.0,
+            423.0
+          ],
+          [
+            18.74,
+            3.0,
+            8.23,
+            526.0,
+            365.0
+          ],
+          [
+            19.7,
+            3.0,
+            9.6,
+            539.0,
+            346.0
+          ],
+          [
+            17.78,
+            3.0,
+            10.68,
+            513.0,
+            331.0
+          ],
+          [
+            14.02,
+            3.0,
+            7.89,
+            461.0,
+            369.0
+          ],
+          [
+            10.85,
+            3.0,
+            5.94,
+            413.0,
+            391.0
+          ],
+          [
+            12.05,
+            4.53,
+            12.58,
+            423.0,
+            292.0
+          ]
+        ],
+        "controls": [
+          [
+            0.0,
+            0.0,
+            1.1,
+            248.0,
+            464.0
+          ],
+          [
+            7.3,
+            0.0,
+            1.1,
+            376.0,
+            466.0
+          ],
+          [
+            7.3,
+            0.0,
+            8.05,
+            381.0,
+            350.0
+          ],
+          [
+            15.0,
+            3.0,
+            8.05,
+            479.0,
+            366.0
+          ],
+          [
+            18.5,
+            4.4,
+            13.25,
+            514.0,
+            293.0
+          ],
+          [
+            22.0,
+            3.0,
+            8.05,
+            573.0,
+            375.0
+          ],
+          [
+            28.88,
+            4.25,
+            4.7,
+            640.0,
+            421.0
+          ],
+          [
+            22.0,
+            0.0,
+            4.6,
+            592.0,
+            418.0
+          ],
+          [
+            7.3,
+            0.0,
+            4.6,
+            376.0,
+            408.0
+          ],
+          [
+            7.3,
+            0.0,
+            0.67,
+            376.0,
+            474.0
+          ],
+          [
+            18.8,
+            10.7,
+            15.8,
+            465.0,
+            281.0
+          ],
+          [
+            9.55,
+            9.0,
+            15.8,
+            360.0,
+            255.0
+          ]
+        ]
+      },
+      "method": "Approximate pinhole fit from stepped wall ends, ridge, porch and stack controls. Rows x, inward d, elevation, image u,v; multiply matrix by [x,d,h,1] and divide by last component. Opening and trim checks used to guide placement, not independent accuracy estimates. The fitted camera differs from the geotag, particularly in distance."
+    }
+  ],
+  "caveats": [
+    "Grade changes by nearly a metre across this face. Plinth, stair and porch landings estimated on a level site.",
+    "Left upper gable, behind porch, lower left sash divisions and far end obscured. Door and framing simplified; no interior. Unseen walls left plain.",
+    "Wing junctions, back gables, chimney forms and the flank of the veranda are approximations; low returns interpreted as an open porch, not an enclosed floor."
+  ]
+}

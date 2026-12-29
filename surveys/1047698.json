@@ -1,0 +1,206 @@
+{
+  "bin": 1047698,
+  "bbl": "1015130069",
+  "address": "1015 Park Avenue, Manhattan",
+  "tile": [
+    4826,
+    6156
+  ],
+  "feature": 35831350,
+  "ring": [
+    [
+      8645,
+      -16086
+    ],
+    [
+      8637,
+      -16070
+    ],
+    [
+      8684,
+      -16044
+    ],
+    [
+      8693,
+      -16059
+    ],
+    [
+      8681,
+      -16066
+    ],
+    [
+      8677,
+      -16058
+    ],
+    [
+      8668,
+      -16063
+    ],
+    [
+      8670,
+      -16065
+    ],
+    [
+      8666,
+      -16067
+    ],
+    [
+      8669,
+      -16073
+    ]
+  ],
+  "identity": "Caption and file title identify 1015 Park Avenue. The city record matches the single indented tile outline on the southeast corner of East 85th and Park. The Commons camera coordinate projects 1.39 m along and 19.98 m out from the selected 8.10 m avenue edge. The lower house in front of a much taller neighbor on the right and the gable crest are consistent with the laser section.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:1015_Park_Avenue_2023_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2023-11-20",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "5cdb21065e2e4dfeb9e84650a8624a08780ba701837ba57710502b5e0d1bc1b0",
+      "observed": "Park Avenue face in warm, variegated brick. Two barred base openings seen above traffic, light belt, three double ranks of white multi-pane frames. Tall middle pair behind an iron balcony with round motifs. Pale keys, a fine dark course and small rectangular plaque at left. Two quarter-circle fans with radial and arced tracery; pale coping steps up the gable to a square neck with a small round-headed opening. Camera left is the cross street; the much taller neighbor on the right touches the party wall.",
+      "controlsPx": [
+        [
+          115,
+          556
+        ],
+        [
+          343,
+          554
+        ],
+        [
+          141,
+          153
+        ],
+        [
+          327,
+          180
+        ],
+        [
+          221,
+          76
+        ],
+        [
+          266,
+          83
+        ],
+        [
+          166,
+          408
+        ],
+        [
+          211,
+          409
+        ],
+        [
+          210,
+          483
+        ],
+        [
+          165,
+          482
+        ],
+        [
+          274,
+          411
+        ],
+        [
+          312,
+          412
+        ],
+        [
+          314,
+          485
+        ],
+        [
+          274,
+          484
+        ],
+        [
+          172,
+          301
+        ],
+        [
+          212,
+          303
+        ],
+        [
+          211,
+          385
+        ],
+        [
+          169,
+          385
+        ],
+        [
+          271,
+          308
+        ],
+        [
+          308,
+          311
+        ],
+        [
+          310,
+          389
+        ],
+        [
+          272,
+          387
+        ],
+        [
+          178,
+          203
+        ],
+        [
+          216,
+          206
+        ],
+        [
+          215,
+          266
+        ],
+        [
+          176,
+          263
+        ],
+        [
+          271,
+          214
+        ],
+        [
+          305,
+          217
+        ],
+        [
+          307,
+          275
+        ],
+        [
+          271,
+          272
+        ]
+      ],
+      "projection": [
+        32.993797,
+        5.054918,
+        113.278056,
+        6.328899,
+        -24.797531,
+        556.766715,
+        0.012526525,
+        0.019632543,
+        1
+      ]
+    }
+  ],
+  "fit": {
+    "photo": "EXIF date per Commons. Controls in pixels: inferred feet, shoulders and cap left to right, then six rectangular openings clockwise from top left, by pairs from the bottom up. Row-major matrix maps [x,height,1] to the preview plane; common centers and tier heights fitted jointly with perspective. Projected packed frame corners have median 0.83 px and maximum 2.06 px deviation over 24 fitted points. Moved right coping return from 7.45 to 7.76 m after comparing the silhouette. Trim and rail projection not measured.",
+    "lidar": "USGS NY_NewYorkCity EPT, 37 class 2 returns 1–6 m in front along the Park edge: median 28.43 m (quartiles 28.38–28.455); model grade −0.68. Exclude class 7. Local x across, d inward; sample with u=x−0.043d to follow lot skew. Four rotating depth-band holdouts using the training median. For u 3.58–6.65 m and d 0.6–11.55 m: 64 returns, median level 17.035 m, held-out median absolute error 0.037 m and 56 within 0.5 m. For u 3.9–6.86 m and d 19.3–23.7 m: 30 returns, level 16.995 m, error 0.080 m and all within 0.5 m.",
+    "secondary": "Crest returns near x 3.6–4.9 m reach 19.04–19.07 m, modeled 19.05 m. Approximate lower shoulder near 15.8 m (45 returns, u 0.5–2.46 m, d 0.65–11.6 m). Irregular connector heights 16–18 m. High patch at courtyard elbow x 3–5.7 m, d 11.6–14.5 m: 21 returns above 19 m, median 20.64 m. Not validated as a single plane. The first street check showed the upper deck too far forward behind the right gable. Recessed that transition after comparing near returns at d 0.70 and 1.26 m (15.21, 15.57 m above grade) with the higher ones from d 2.66 m."
+  },
+  "caveats": "Park front only: the side entry, rear and courtyard openings are not visible and are not reconstructed. Base partly hidden by vehicles. Railing, mottling, plaque and reveals simplified. Roof shoulders, connecting slope and cap extent inferred from mixed scans, not individual dormer or equipment fits."
+}

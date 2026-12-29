@@ -1,0 +1,144 @@
+{
+  "bin": 1058350,
+  "tile": [
+    4826,
+    6153
+  ],
+  "feature": 36292440,
+  "ring": [
+    [
+      11619,
+      -25116
+    ],
+    [
+      11567,
+      -25145
+    ],
+    [
+      11534,
+      -25083
+    ],
+    [
+      11531,
+      -25084
+    ],
+    [
+      11527,
+      -25078
+    ],
+    [
+      11552,
+      -25065
+    ],
+    [
+      11557,
+      -25062
+    ],
+    [
+      11563,
+      -25073
+    ],
+    [
+      11569,
+      -25069
+    ],
+    [
+      11571,
+      -25072
+    ],
+    [
+      11575,
+      -25070
+    ],
+    [
+      11576,
+      -25073
+    ],
+    [
+      11591,
+      -25065
+    ]
+  ],
+  "bbl": "1019210051",
+  "address": "140 West 137th Street, Manhattan",
+  "identity": "Mother African Methodist Episcopal Zion Church in the Commons description; the mapped 26.95 m wall faces West 137th Street, between two close apartment blocks. City footprint at 140 West 137th matches the tile polygon; the transverse profile and two high points flanking a still higher central ornament at that street edge distinguish this elevation from the rear.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Mother_African_Meth_Epis_Zion_Church_in_Harlem_NYC.jpg",
+      "credit": "DennisinAmsterdam (Flickr); adjustments by Beyond My Ken",
+      "date": "2006",
+      "license": "CC BY-SA 2.0",
+      "size": [
+        480,
+        640
+      ],
+      "sha256": "6666bad052f7d8df25cd42e01e06d24bf6cbb857a4523b98ba64b71e691b0733",
+      "observed": "Looking obliquely from the right: rough dark stone, steep gable with a pale panel and fleuron; tall crocketed pinnacles on either side and another lower pair. Seven dark lights grouped 2–3–2 below pierced tracery in a deep pale pointed surround. Three shallow-pointed portals with red doors, folding grilles, pale crenellated parapet. Smaller arched lights flank the entry; pale blind panels and little gables on the projecting piers. Tree and car cover much of the left side, right edge cropped. The file description explicitly says photographed in 2006; the date field is 20 November 2011, adjustments uploaded 2014."
+    }
+  ],
+  "fit": {
+    "ground": "USGS NY_NewYorkCity EPT, 147 class-2 returns 1–5 m in front of West 137th Street wall: median 8.16 m (p05–95: 7.933–8.397). Sidewalk rises left to right; use relative heights at centre above flat city deck −0.68 m.",
+    "sections": [
+      [
+        [
+          0,
+          10.752,
+          0
+        ],
+        [
+          3.475,
+          11.994,
+          0
+        ],
+        [
+          13.506,
+          23.011,
+          0
+        ],
+        [
+          23.598,
+          11.926,
+          0
+        ],
+        [
+          26.947,
+          10.781,
+          0
+        ]
+      ],
+      [
+        [
+          -0.175,
+          10.689,
+          -26.332
+        ],
+        [
+          3.337,
+          11.944,
+          -26.476
+        ],
+        [
+          13.387,
+          22.984,
+          -26.476
+        ],
+        [
+          23.389,
+          11.998,
+          -26.476
+        ],
+        [
+          26.428,
+          10.958,
+          -26.476
+        ]
+      ]
+    ],
+    "roofCheck": "x from street left, D inward and y up in metres. Soft-L1 (scale .08 m) fit on 1,164 returns within x .65–26, D 1–25.8. Height is the higher of 23.0114 − .00104D − 1.09839 |x − 13.5056 + .00447D| and a shallow plane (left 10.7519 + .35739x, right 10.7832 + .34201(26.94 − x)). On held-out squares where floor(x) + floor(D) divisible by five: median absolute error .051 m; all 289 within .5 m. Sections are rounded intersections. Back wing x 13.5–25.5 D 28–34.3: 181 returns median 9.15 m. Two narrow high groups near D 27, x 8–9.5 (5 returns median 23.49) and 17.4–19.1 (6 median 23.47) modeled as plain stacks. Front peak two returns 24.98 and 25.13 m at x 13.5.",
+    "projection": "480 × 640 Commons image; front-plane homography from (x,height) metres to pixels: (7.96,22.86)→(128,104), (19.26,22.91)→(310,0) at the two inner pinnacles (right tip clipped); (19.26,0)→(302,611), (7.96,0)→(119,593) at projected grade, the left base obscured. Held-out central finial (13.505,25.13) predicts (208,6) vs (210,15). Outer finial at (398,19) implies (23.29,20.5), above the right-hand laser return (22.99,19.36); tip estimated.",
+    "window": "Outer sill corners (132,432), (268,413) give local heights 7.40, 7.50; pale field upper corners (136,188), (280,121) give 18.68, 18.79. Dark sill (159,403)–(261,384) gives 8.54–8.67, spring near 14.1. Outer arch apex (213,168) gives 18.07. Portal spring at pixels (116,507) through (255,505) yields 3.94–3.98 m. Projected packed faces showed the two aisle lights too near the centre. Moved them from x 5.82 and 21.18 to 3.84 and 22.41 m (approximate image centres 67,500 and 372,486). Stepped reveals and projecting porch introduce parallax."
+  },
+  "caveats": [
+    "Fit to one oblique 2006 view, not a claim about present condition. Details hidden behind street furniture and foliage repeated by symmetry. Recess depths, tracery and pinnacles simplified. Signs, wall inscriptions and far outer openings unresolved. Side walls and back wing plain; the small high rear returns have uncertain function."
+  ]
+}

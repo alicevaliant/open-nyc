@@ -1,0 +1,334 @@
+{
+  "bin": 3029636,
+  "tile": [
+    4825,
+    6162
+  ],
+  "feature": 2504315180,
+  "ring": [
+    [
+      6829,
+      10039
+    ],
+    [
+      6895,
+      10056
+    ],
+    [
+      6902,
+      10033
+    ],
+    [
+      6887,
+      10029
+    ],
+    [
+      6889,
+      10022
+    ],
+    [
+      6898,
+      10024
+    ],
+    [
+      6906,
+      9993
+    ],
+    [
+      6888,
+      9988
+    ],
+    [
+      6883,
+      10005
+    ],
+    [
+      6879,
+      10004
+    ],
+    [
+      6878,
+      10007
+    ],
+    [
+      6870,
+      10005
+    ],
+    [
+      6877,
+      9979
+    ],
+    [
+      6847,
+      9971
+    ]
+  ],
+  "bbl": "3011790096",
+  "address": "41 Eastern Parkway, Brooklyn",
+  "identity": "Commons names the address, matching the Copley Plaza lead (OSM way 657065489, Q49036978; 93% overlap both ways for the city BBL and map footprint). City record has no number. The 30.846 m edge faces Eastern Parkway Service Road. Photo shows the attached lower neighbor on the right and break on the left; both agree with the tile. A wide roof over the central entrance projects into the street setback in both photo and laser returns.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:41_Eastern_Parkway,_Brooklyn,_Sept_2017.jpg",
+      "credit": "Thomson200",
+      "date": "2017-09-30",
+      "license": "CC0 1.0",
+      "sha256": "4d960e69aa7a75b431a550625daf4de2602747ffbfc93e4b2811d6da983a870c",
+      "size": [
+        500,
+        750
+      ],
+      "observed": "Warm tan twelve-row wall. Thirteen axes arranged 1–3–5–3–1. Tall windows in a three-storey base; balustrades and alternating curved and triangular hoods. Green and gold canopy over the tree-obscured central door. Pale fourth floor between projecting belts. Six rows of simpler sash, then a two-storey crown with accents over alternate central bays, end hoods and a deep bracketed cornice."
+    }
+  ],
+  "fit": {
+    "H": [
+      10.10783263,
+      1.20513639,
+      49.93660117,
+      -3.70339505,
+      -9.30348943,
+      571.93883442,
+      -0.00623102,
+      0.00559495,
+      1.0
+    ],
+    "axes": [
+      2.457,
+      5.548,
+      7.369,
+      9.257,
+      11.768,
+      13.577,
+      15.368,
+      17.124,
+      18.911,
+      21.434,
+      23.268,
+      25.202,
+      28.306
+    ],
+    "rows": [
+      1.8,
+      5.104,
+      8.32,
+      11.727,
+      14.915,
+      18.124,
+      21.585,
+      24.98,
+      28.108,
+      31.601,
+      34.954,
+      38.171
+    ],
+    "heights": [
+      2.1,
+      2.04,
+      1.94,
+      1.81,
+      1.85,
+      1.85,
+      1.85,
+      1.85,
+      1.85,
+      1.85,
+      1.85,
+      1.83
+    ],
+    "frame": "Metres along the 30.846 m Eastern Parkway frontage from ring[0], z outward. Datum 46.365 m from least-squares elevation vs x at the midpoint (112 class 2 returns at 0<x<30.846, 0<z<6); trend +0.02486 m/m. Flat city sidewalk; no attempt to model the grade rise.",
+    "projection": "Top-left pixels. H maps [x, height, 1] to homogeneous preview coordinates. Twelve rows bottom up and 13 axes left to right (glass centers, not trim). Initial wall corners (81,154), (396,72), (448,566), (50,582); foot obscure. Joint soft-L1 fit of corners, axes and rows with weak regularization toward paired axes and even courses. Revised spans, second-floor heights and ledges after overlay. On 30 withheld centers (every fifth in row order, starting at zero, out of 146 marks), median 1.04 px, worst 3.12 px with rounded parameters. Checks only planar placement, not depth or threshold.",
+    "holdoutPx": [
+      [
+        0,
+        0,
+        79,
+        550
+      ],
+      [
+        10,
+        0,
+        330,
+        542
+      ],
+      [
+        3,
+        1,
+        154,
+        505
+      ],
+      [
+        12,
+        1,
+        400,
+        492
+      ],
+      [
+        4,
+        2,
+        183,
+        464
+      ],
+      [
+        9,
+        2,
+        302,
+        455
+      ],
+      [
+        1,
+        3,
+        117,
+        429
+      ],
+      [
+        6,
+        3,
+        226,
+        418
+      ],
+      [
+        11,
+        3,
+        350,
+        407
+      ],
+      [
+        3,
+        4,
+        157,
+        389
+      ],
+      [
+        8,
+        4,
+        268,
+        377
+      ],
+      [
+        0,
+        5,
+        88,
+        360
+      ],
+      [
+        5,
+        5,
+        206,
+        348
+      ],
+      [
+        10,
+        5,
+        322,
+        333
+      ],
+      [
+        2,
+        6,
+        139,
+        319
+      ],
+      [
+        7,
+        6,
+        246,
+        304
+      ],
+      [
+        12,
+        6,
+        385,
+        283
+      ],
+      [
+        4,
+        7,
+        186,
+        278
+      ],
+      [
+        9,
+        7,
+        296,
+        258
+      ],
+      [
+        1,
+        8,
+        123,
+        258
+      ],
+      [
+        6,
+        8,
+        225,
+        240
+      ],
+      [
+        11,
+        8,
+        340,
+        217
+      ],
+      [
+        3,
+        9,
+        162,
+        218
+      ],
+      [
+        8,
+        9,
+        264,
+        196
+      ],
+      [
+        0,
+        10,
+        100,
+        202
+      ],
+      [
+        5,
+        10,
+        207,
+        176
+      ],
+      [
+        10,
+        10,
+        311,
+        153
+      ],
+      [
+        2,
+        11,
+        148,
+        162
+      ],
+      [
+        7,
+        11,
+        243,
+        138
+      ],
+      [
+        12,
+        11,
+        367,
+        108
+      ]
+    ],
+    "check": "Indices in holdoutPx are zero-based [axis,row,u,v]. Other checks: ends of 13.15 m belt project to (61,419), (428,381) vs marks (63,418), (430,382); 33.75 m ledge projects to (76,217), (404,144) vs (78,216), (403,146).",
+    "roof": "USGS NY_NewYorkCity EPT levels 0–8. Lower deck at 86.14 m absolute. Upper terrace at 89.40 m: behind z=−3.4, right of x=3.85; x<26.15 up to 10 m depth, x<23.15 to 19.1 m then x<13.45 to 28.7 m. On 1,522 class 1 points >1 m inside the ring, reserve 2 m squares where (floor(x/2)+3 floor(z/2)) mod 5 = 0. Training medians 86.14 and 89.41 m. Errors on those squares: low median absolute 0.06 m, 112/117 within 0.5 m; high 0.05 m, 172/192 within 0.5 m. Estimates levels only: setback limits read on full cloud. High central clusters near 92.5 and 97.8 m massed separately, not identified from street.",
+    "edge": "At 0<x<30.8 and 0<z<1, 58 class 1 returns median 87.51 m set the parapet. The canopy is distinct in 75 class 1 returns at 0<x<31, 1.5<z<7, 49<elevation<54: median 51.33 m, x span 10.76–20.33 m, z reaches 5.93 m.",
+    "terrace": 39.775,
+    "penthouse": 43.035,
+    "cornice": 41.145,
+    "canopy": 4.965
+  },
+  "caveats": [
+    "One 2017 street view. Cars, foliage and the canopy conceal part of the lowest two rows. Door divisions, canopy support and trim depth estimated; no interior or text inferred.",
+    "Roof steps and high housings simplified from sampled levels, with minor protrusions omitted. Sides and rear follow mapped returns without speculative openings."
+  ]
+}

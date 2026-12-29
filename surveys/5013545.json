@@ -1,0 +1,166 @@
+{
+  "bin": 5013545,
+  "tile": [
+    4820,
+    6164
+  ],
+  "feature": 2418340250,
+  "ring": [
+    [
+      -14014,
+      20062
+    ],
+    [
+      -14026,
+      20090
+    ],
+    [
+      -14023,
+      20091
+    ],
+    [
+      -14027,
+      20100
+    ],
+    [
+      -14018,
+      20104
+    ],
+    [
+      -14014,
+      20095
+    ],
+    [
+      -13971,
+      20114
+    ],
+    [
+      -13978,
+      20129
+    ],
+    [
+      -13941,
+      20145
+    ],
+    [
+      -13934,
+      20129
+    ],
+    [
+      -13958,
+      20118
+    ],
+    [
+      -13946,
+      20092
+    ]
+  ],
+  "bbl": 5005160024,
+  "address": "Saint Pauls Avenue, Staten Island",
+  "identity": "Saint Paul’s Memorial Church. City lot 5005160024 and way 241834025 share the long nave, small porch on the south and longer rectangular rear wing. The photo is explicitly eastward from Saint Pauls Avenue and tagged with the name. Its camera pin resolves to local x 23.58 m and d −16.13 m facing the short west end, across the mapped avenue. The front rose, porch gable rising behind shrubs, and second and third ridge ornaments match that orientation. The city row does not supply a street number.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:St._Paul%27s_Episcopal_Church,_Staten_Island_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2010-06-27",
+      "license": "CC0 1.0",
+      "size": [
+        960,
+        821
+      ],
+      "sha256": "69eb403084984423e16aa9f035e6fb86426c6e9b95ab9511fddda708c26f3fbe",
+      "observed": "Dark coursed stone with lighter pointed surrounds. Central roundel with a ring of smaller lights in a recessed rose. Narrow flanking lights and high cusped opening. Pale pitched roof between raised coping with finials. Lower side gable has a small pierced flower and cross; at least two lancets on the long wall beyond, separated by stepped buttresses. Trees and shrubs mask much of the lower church.",
+      "controlsPx": {
+        "frontPeak": [
+          157,
+          157
+        ],
+        "frontEave": [
+          325,
+          444
+        ],
+        "rose": [
+          [
+            140,
+            435
+          ],
+          [
+            144,
+            363
+          ],
+          [
+            182,
+            422
+          ],
+          [
+            91,
+            444
+          ]
+        ],
+        "rightLancet": [
+          222,
+          453
+        ],
+        "upperLight": [
+          145,
+          243
+        ],
+        "porchCrossBase": [
+          645,
+          350
+        ],
+        "porchFlower": [
+          662,
+          466
+        ],
+        "ridgeOrnaments": [
+          [
+            708,
+            375
+          ],
+          [
+            772,
+            395
+          ]
+        ],
+        "sideLancet": [
+          756,
+          575
+        ]
+      }
+    }
+  ],
+  "fit": {
+    "grade": 24.735,
+    "datum": "USGS NY_NewYorkCity EPT. Median of 36 class 2 returns at 0<x<13, −8<d<−3; falls to 24.20 m at −10<d<−8. x along west front, d perpendicular into nave.",
+    "nave": [
+      6.68465,
+      0.013601,
+      14.01375,
+      1.231845,
+      1.236376
+    ],
+    "wing": [
+      17.12213,
+      0.004105,
+      9.90434,
+      1.15693,
+      1.16678
+    ],
+    "porch": [
+      3.0585,
+      0.03022,
+      7.07903,
+      1.90874,
+      1.82104
+    ],
+    "roofCheck": "Each [r, drift, peak, L, R] gives y = peak + min(L·v, −R·v), v = x − r − drift·d. Swap x,d for porch. Class 1, soft L1 scale 0.1 m. Withhold each fifth of the long axis and predict: nave 0.8<x<13 and 0.9<d<32.7, median absolute error 0.070 m (306/314 within 0.5 m); rear wing 14.1<x<21 and 28<d<44.5, 0.073 m (89/92); porch 1.7<d<5.6 and 14<x<18, 0.059 m (16/17, sparse). Narrow wall offsets estimated inside the outer perimeter to allow for buttresses.",
+    "rose": [
+      6.685,
+      7.51,
+      1.74
+    ],
+    "photoFit": "Approximate oblique control overlay with camera at (x,d,h)=(28.29,−14.34,1.28), yaw 0.681 rad from inward toward left, up 0.268 rad, roll 0.009 rad and focal length 1125 px. Peak at (159,154), right eave (323,431), porch cross base (657,355), distant ornaments (698,365) and (773,407). These fit controls, not independent checks; the camera is ~5 m from the file pin. Back-projected rose centre x 6.76, h 7.57. Adjusted apertures to roof axis and visible surrounds."
+  },
+  "caveats": "One oblique 2010 view. The lower walls, north face, exact entrance and rear wing are not readable; no assumed door design, landscape or inscriptions. Rose subdivisions, stone pattern, buttress spacing and finials interpreted, not surveyed. Side lights limited to the visible pair. Roof ends, valley connection, eaves and porch ridge are estimated; the viewer flattens the rising approach."
+}
