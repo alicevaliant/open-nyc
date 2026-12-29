@@ -7,6 +7,7 @@ import { pixelBudget } from '../src/budget.js'
 import { renderSize } from '../src/resolution.js'
 import { halos } from '../src/halos.js'
 import { fixture } from '../src/curbside.js'
+import { farLights } from '../src/far-lights.js'
 import { Batch } from '../src/tiles.js'
 import { paint } from '../src/paint.js'
 import { aerial } from '../src/aerial.js'
@@ -101,6 +102,17 @@ test('halos sit on the lit lens of each lamp and signal', () => {
   assert.equal(glow.visible, false)
   show({ lamps: Array.from({ length: 400 }, (_, i) => ({ x: i, z: 0 })), signals: [] }, true)
   assert.equal(glow.geometry.instanceCount, 192)
+})
+
+test('far windows and lamp pools exist only after dark, and no light is a texture or a loop', () => {
+  const { material } = paint(aerial(() => {}, true)),
+    code = material.fragmentShader
+  assert.ok(code.includes(farLights))
+  // Everything new sits between #ifdef LIT and #endif, so a day view compiles none of it.
+  const day = code.replace(/#ifdef LIT[\s\S]*?#endif/g, '')
+  assert.equal(material.defines.LIT, undefined)
+  assert.doesNotMatch(day, /farWindows|lampPools|lampRoom/)
+  assert.doesNotMatch(farLights.replace(/\/\/.*$/gm, ''), /texture|\bfor\b|\bwhile\b|dFdx|dFdy|fwidth/)
 })
 
 test('a dry street never samples the mirror, and drawn buildings are never fogged', () => {

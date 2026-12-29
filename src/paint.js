@@ -1,5 +1,6 @@
 import { tide } from './tide.js'
 import { shopDepth } from './shop-depth.js'
+import { farLights } from './far-lights.js'
 import { wetness } from './wet.js'
 import * as THREE from 'three'
 import { sunField, sunlight } from './sun.js'
@@ -114,6 +115,7 @@ export function paint(imagery) {
     ${grass}
     ${towerFinish}
     ${shopDepth}
+    ${farLights}
     ${tide}
     void main(){
       float d=length(view);
@@ -232,7 +234,7 @@ export function paint(imagery) {
           col=mix(col,photo.rgb,photo.a);
         }
         float glow=0.;
-        vec3 shopGlow=vec3(0.),home=vec3(0.);
+        vec3 shopGlow=vec3(0.),home=vec3(0.),afar=vec3(0.);
         float indoors=0.;
         vec3 lampTint=vec3(1.,.77,.47);
         if(info.z>.5 && info.z<2.5){
@@ -288,7 +290,7 @@ export function paint(imagery) {
           float occupancy=.18+.2*style;
           glow=occupancy*panes;
           float lit=.5;
-          float footprint=max(aa.x,aa.y);
+          float footprint=max(aa.x,aa.y),rooms=0.;
           if(d<450.){
             if(role!=1. && (deco || family==3.)){
               // Pale vertical piers with darker fluted reveals between bays.
@@ -300,7 +302,7 @@ export function paint(imagery) {
               if(deco)col*=1.-.32*(1.-rib)*step(.84,cell.y)*(1.-smoothstep(.09,.4,aa.y))*relief;
             }
             lit=hash(floor(grid)+floor(color.rg*145.+.001)+vec2(pitchSeed,0.));
-            float rooms=(1.-smoothstep(.10,.45,footprint))*(1.-smoothstep(320.,450.,d));
+            rooms=(1.-smoothstep(.10,.45,footprint))*(1.-smoothstep(320.,450.,d));
             glow=mix(glow,step(1.-occupancy,lit)*panes,rooms);
             windowColor+=vec3(.19,.158,.125)*(lit-.5)*rooms;
             #ifdef LIT
@@ -321,6 +323,14 @@ export function paint(imagery) {
               windowColor+=vec3(.21,.19,.152)*shade*rooms*(1.-smoothstep(60.,135.,d));
             }
           }
+          #ifdef LIT
+          if(rooms<1. && role!=1. && grid.y>0.){
+            glow*=rooms;
+            afar=(1.-rooms)*farWindows(grid,aa,floor(color.rg*145.+.001)+vec2(pitchSeed,0.),occupancy,lampTint);
+            // While the sun is still on a wall, nobody can tell a lamp is lit behind it.
+            afar*=1.-dusk*smoothstep(.70,.94,light);
+          }
+          #endif
           col=mix(col,windowColor,panes*(glass?.94:.85));
           // Window reveals, sills and mullions. Fade before the trim aliases.
           if(d<135.){
@@ -431,7 +441,7 @@ export function paint(imagery) {
             }
             col=mix(ground,col,retreat);
             // Beside a lobby or a rowhouse door the wall keeps its ordinary windows.
-            if(!(lobby && abs(u)>.38) && !(row && abs(u)>.32))indoors*=retreat;
+            if(!(lobby && abs(u)>.38) && !(row && abs(u)>.32)){indoors*=retreat;afar*=retreat;}
             if(room)glow*=retreat;
             else if(row && abs(u)<.32)glow=mix(bay*stile*transom*(.16+.24*lit),glow,retreat);
           }
@@ -464,12 +474,19 @@ export function paint(imagery) {
         vec3 dark=shaded*vec3(.16,.23,.34)+vec3(.014,.022,.05);
         // Soft floodlighting for sculpted landmarks and painted storefront signs.
         if(abs(info.z-.25)<.01)dark+=shaded*vec3(.63,.59,.47);
-        if(info.z>3.5 && info.z<4.5) dark+=vec3(.31,.19,.07);
+        if(info.z>3.5 && info.z<4.5){
+          float lamps=1.;
+          #ifdef LIT
+          vec2 span=abs(dx.xz)+abs(dy.xz);
+          lamps=lampPools(world.xz,max(span.x,span.y));
+          #endif
+          dark+=vec3(.31,.19,.07)*lamps;
+        }
         #ifdef USE_INSTANCING
           // The lenses and street lamp diffusers keep their own light.
           dark=mix(dark,shaded,smoothstep(1.19,1.34,light));
         #endif
-        col=palette(shaded,evening,dark)+mix(glow*lampTint,home,indoors)*(night*.80+dusk*.24)+shopGlow*mix(mix(.50,.62,dusk),.92,night);
+        col=palette(shaded,evening,dark)+(mix(glow*lampTint,home,indoors)+afar)*(night*.80+dusk*.24)+shopGlow*mix(mix(.50,.62,dusk),.92,night);
         // One local diffuse lookup, after material detail and before selection.
         if(night+dusk>0. && cutaway<.5 && !parkWater && cameraPosition.y<125. && d<94.){
           vec4 spill=textureLod(streetMap,(world.xz-streetOrigin)/256.,0.);
