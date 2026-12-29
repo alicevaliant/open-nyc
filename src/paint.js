@@ -232,7 +232,8 @@ export function paint(imagery) {
           col=mix(col,photo.rgb,photo.a);
         }
         float glow=0.;
-        vec3 shopGlow=vec3(0.);
+        vec3 shopGlow=vec3(0.),home=vec3(0.);
+        float indoors=0.;
         vec3 lampTint=vec3(1.,.77,.47);
         if(info.z>.5 && info.z<2.5){
           float role=floor(facade.x+.5);
@@ -302,6 +303,19 @@ export function paint(imagery) {
             float rooms=(1.-smoothstep(.10,.45,footprint))*(1.-smoothstep(320.,450.,d));
             glow=mix(glow,step(1.-occupancy,lit)*panes,rooms);
             windowColor+=vec3(.19,.158,.125)*(lit-.5)*rooms;
+            #ifdef LIT
+            // Big enough on screen to see in, and somebody left a light on. Going by pixels
+            // rather than metres lets the street zoom look further.
+            float px=max(length(dx),length(dy));
+            if(px<.12 && role!=1. && panes>0. && lit>=1.-occupancy){
+              vec3 normal,way;float rate;
+              wallFrame(ray,dx,dy,parkDx,parkDy,normal,rate,way);
+              float metres=role>0.?1./max(abs(rate),.05):spacing.x;
+              home=lampRoom(vec2((cell.x-.5)*metres,(cell.y-.5+extent.y)*floorHeight),vec2(extent.x*metres,extent.y*floorHeight),
+                way,fract(lit*91.7+.37*floor(grid.x)),glass,px)*panes;
+              indoors=rooms*(1.-smoothstep(.07,.12,px));
+            }
+            #endif
             if(d<135.){
               float shade=step(.58,lit)*smoothstep(.72-.5*(lit-.58),.74-.5*(lit-.58),cell.y);
               windowColor+=vec3(.21,.19,.152)*shade*rooms*(1.-smoothstep(60.,135.,d));
@@ -323,6 +337,7 @@ export function paint(imagery) {
                 float reveal=strip(delta.x-extent.x,.029,aa.x)*step(delta.y,extent.y+.025);
                 float sill=strip(cell.y-.5+extent.y+.014,.023,aa.y)*step(delta.x,extent.x+.045);
                 float head=strip(cell.y-.5-extent.y,.035,aa.y)*step(delta.x,extent.x+.025);
+                home*=1.-.82*closeup*max(jamb,sash);
                 col+=closeup*((jamb*.14+sash*.18)*panes+.16*sill-.105*reveal-.12*head);
                 col*=1.-.28*smoothstep(.54,.83,cell.y)*panes*closeup;
               }
@@ -365,25 +380,22 @@ export function paint(imagery) {
             pane+=vec3(.22,.135,.05)*step(2.3,h)*lit;
             bool entry=door>.5,room=!row && (!lobby || entry);
             if(room && bay>0.){
-              vec3 normal=cross(dx,dy);normal/=max(length(normal),1.e-10);
-              vec2 along=vec2(normal.z,-normal.x);
-              // Bays per metre of wall, from the footprint the panes already use.
-              float mx=dot(dx.xz,along),my=dot(dy.xz,along);
-              float rate=(parkDx.x*mx+parkDy.x*my)/max(mx*mx+my*my,1.e-9);
-              float metres=1./max(abs(rate),.05);
-              float facing=clamp(abs(dot(ray,normal)),.06,1.);
+              vec3 normal,way;float rate;
+              wallFrame(ray,dx,dy,parkDx,parkDy,normal,rate,way);
+              float metres=1./max(abs(rate),.05),facing=way.z;
               float low=entry?0.:.42;
               float seed=hash(floor(grid)+vec2(41.,17.)+floor(style*53.));
               vec3 inside=shopRoom(
                 vec2((entry?u:cell.x-.5)*metres,h-low),
                 vec2((entry?doorWidth:.45)*metres,lintel-low),
                 entry?3.4:.95,
-                vec3(dot(ray.xz,along)*sign(rate),ray.y,facing),
+                way,
                 seed,entry,max(length(dx),length(dy)));
               // Legible straight on. Along the street the far side takes over the
               // glass while the display stays where it is.
-              vec3 mirrored=acrossStreet(ray,normal,facing,100.+info.x/(abs(rate)<.05?.35:rate));
               float fresnel=.06+.78*pow(1.-facing,4.);
+              // Head on the far side is too faint to make out. Don't work it out.
+              vec3 mirrored=fresnel>.085?acrossStreet(ray,normal,facing,100.+info.x/(abs(rate)<.05?.35:rate)):palette(vec3(.52,.55,.56),vec3(.62,.47,.40),vec3(.20,.22,.27));
               pane=mix(inside*.42,mirrored,fresnel);
               if(entry)pane=mix(pane,vec3(.45,.43,.39),step(h,.23));
               float open=entry||lobby?1.:step(.3,seed);
@@ -415,6 +427,7 @@ export function paint(imagery) {
               if(h>lintel)ground=mix(vec3(.09,.15,.17),color*.63,step(.972,grid.y));
             }
             col=mix(ground,col,retreat);
+            indoors*=retreat;
             if(room)glow*=retreat;
             else if(row && abs(u)<.32)glow=mix(bay*stile*transom*(.16+.24*lit),glow,retreat);
           }
@@ -452,7 +465,7 @@ export function paint(imagery) {
           // The lenses and street lamp diffusers keep their own light.
           dark=mix(dark,shaded,smoothstep(1.19,1.34,light));
         #endif
-        col=palette(shaded,evening,dark)+glow*lampTint*(night*.80+dusk*.24)+shopGlow*mix(mix(.50,.62,dusk),.92,night);
+        col=palette(shaded,evening,dark)+mix(glow*lampTint,home,indoors)*(night*.80+dusk*.24)+shopGlow*mix(mix(.50,.62,dusk),.92,night);
         // One local diffuse lookup, after material detail and before selection.
         if(night+dusk>0. && cutaway<.5 && !parkWater && cameraPosition.y<125. && d<94.){
           vec4 spill=textureLod(streetMap,(world.xz-streetOrigin)/256.,0.);

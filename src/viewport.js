@@ -385,6 +385,7 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     if (trees) updateStand(trees, p)
     if (!rain) mirror.dispose(uniforms)
     variant('WET', rain)
+    variant('LIT', mode !== 'day')
     const photos = localOnly || !illustrated ? {} : imagery.update(p, camera, moving, !!target)
     const status = map.updateView(
       p,
