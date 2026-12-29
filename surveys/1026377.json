@@ -1,0 +1,166 @@
+{
+  "bin": 1026377,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 35652850,
+  "ring": [
+    [
+      1999,
+      -11388
+    ],
+    [
+      1975,
+      -11402
+    ],
+    [
+      1956,
+      -11367
+    ],
+    [
+      1979,
+      -11354
+    ]
+  ],
+  "bbl": "1010530049",
+  "address": "432 West 44th Street, Manhattan",
+  "identity": "NYC footprint match BIN 1026377, BBL 1010530049, 432 W 44 ST. Commons identifies the same address and former church; the two historic plaques read across the upper lights. The street borders the 12.575 m north-facing edge; the gable spans that edge and the stair returns rise to its center. Not the lower volume visible on the left.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:2018_The_Actors_Studio.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2018-05-18",
+      "license": "CC BY-SA 4.0",
+      "sha256": "c3ea5834d8faa0a35ed3537903eeb6062fedcea6d72b3dc6aa6d82584533c9ac",
+      "size": [
+        960,
+        811
+      ],
+      "observed": "Red brick gable with light projecting moldings and four brick pilasters. Above raised, pale double doors with twelve rectangular panels: broad brown lintel and pale circular medallion in a shallow rectangular recess. Two tall divided lights with additional bars; upper lights have four columns by three rows, left pale, right dark. Brown plaques on the white crosspieces read WEST 44TH ST and U.P.CHURCH. Black railings down the steps and a pointed fence in front of the left basement light. Cars hide the base; a banner obscures much of the inner right pilaster."
+    }
+  ],
+  "front": {
+    "controlsPx": [
+      [
+        124,
+        187
+      ],
+      [
+        841,
+        223
+      ],
+      [
+        858,
+        733
+      ],
+      [
+        110,
+        744
+      ]
+    ],
+    "spansPx": [
+      [
+        230,
+        303,
+        376,
+        528
+      ],
+      [
+        436,
+        559,
+        391,
+        599
+      ],
+      [
+        686,
+        748,
+        388,
+        529
+      ],
+      [
+        232,
+        307,
+        291,
+        345
+      ],
+      [
+        680,
+        746,
+        306,
+        357
+      ],
+      [
+        461,
+        534,
+        295,
+        345
+      ],
+      [
+        218,
+        309,
+        641,
+        713
+      ]
+    ],
+    "openings": [
+      [
+        1.79,
+        3.43,
+        3,
+        5.89
+      ],
+      [
+        5.22,
+        2.28,
+        7.32,
+        5.74
+      ],
+      [
+        9.56,
+        3.43,
+        10.71,
+        5.89
+      ],
+      [
+        1.79,
+        6.42,
+        3,
+        7.32
+      ],
+      [
+        9.54,
+        6.42,
+        10.73,
+        7.32
+      ],
+      [
+        5.63,
+        6.53,
+        6.91,
+        7.39
+      ],
+      [
+        1.67,
+        0.45,
+        3.12,
+        1.59
+      ]
+    ],
+    "reading": "Wall plane 12.575 by 8.94 m, clockwise from the left eave, grade extrapolated behind vehicles. Pixel [left, right, top, bottom] at edge midpoints and model [left, sill, right, head] m: tall left, entrance, tall right, upper pair, tablet, lower left. Lower sill is estimated. Revised right grade and eave after comparing belt, threshold and roof heights to the laser data. Final planar projection of 28 edges: median absolute residual 0.49 px, max 1.96 px; fitted, not independent. Apex near (500,36); raised ridge projects near (502,41) ignoring relief. Pilaster centers near x pixels 153,385,607,810."
+  },
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT depths 0–8",
+    "ground": 11.85,
+    "frame": "Metres along street from left x; d inward. Median of 31 class 2 points within the frontage 2–5 m out; range 11.66–12.03 m. Renderer grade -0.68. Stair rise supported by returns in 5 < x < 7.75: two at 0.18–0.22 m 3.5–4 m out, three at 1.91–2.04 m 0.5–1 m out, one at 2.24 m within 0.5 m.",
+    "ridge": 6.37856,
+    "drift": -0.023407,
+    "peak": 11.44197,
+    "rise": 0.001696,
+    "leftSlope": 0.3905,
+    "rightSlope": -0.39686,
+    "cap": 0.428,
+    "validation": "Class 1 and 17 positions: 0.65 < x < 11.6, 1 < d < 17. Two joined planes with seam x = ridge + drift*d at height peak + rise*d; soft L1 scale 0.07. Rotate held-out (2 floor(x) + floor(d)) modulo 5. Median absolute prediction error 0.058 m, 472/472 within half a metre. This tests the main gable only. In the first four 0.5 m bands, median excess heights for hits above 8 m are 0.372, 0.293, 0.195, 0.110 m (23,14,19,15 returns). Taper the front cap lift to zero over 2.2 m."
+  },
+  "caveats": "Grade, stair run, divisions of the lower lights, ironwork, molding profiles and projection depths approximate. The flag, logos and street furniture are not reproduced. No inference of right basement openings behind the truck, side or rear windows, or structures beyond this footprint."
+}

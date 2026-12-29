@@ -1,0 +1,200 @@
+{
+  "bin": 3348863,
+  "tile": [
+    4825,
+    6161
+  ],
+  "feature": 2418205450,
+  "ring": [
+    [
+      4962,
+      6882
+    ],
+    [
+      4954,
+      6828
+    ],
+    [
+      4930,
+      6832
+    ],
+    [
+      4938,
+      6886
+    ]
+  ],
+  "bbl": "3021110037",
+  "address": "126 Saint Felix Street, Brooklyn",
+  "identity": "The projecting sign reads BROOKLYN MUSIC SCHOOL AND PLAYHOUSE. Its name matches the Commons caption and OSM w250979356 (Q4974879, 126 St Felix St) on 3021110037. BIN 3348863 occupies the 24.71 m east front facing Saint Felix Street between an open area on the south and a passage on the north. Looking southward from the north, the gate and exposed brick are on the right. The ~3.2 m high theatre projection at this end agrees with laser returns. The separate polygon sharing this feature ID behind the school is not part of this fit.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Brooklyn_Music_School,_Brooklyn,_Oct_2017.jpg",
+      "credit": "Thomson200",
+      "date": "2017-10-01",
+      "license": "CC0 1.0",
+      "size": [
+        960,
+        640
+      ],
+      "sha256": "eeebdd584c664278ae1a7294dcf9f106e629318130dc109c699ebcbf5d075515",
+      "observed": "Oblique view from the theatre end. Warm pale front with a darker base. Tall dark multi-pane windows have shallow curved heads and pale sills. At right, a projecting peach entry with a broad segmental arch, THEATER letters, white stepped cap, globe sconces and a dark pair of doors deep in shadow. Projecting black blade with four lines of pale text. A smaller canopy and round lamps to the left, dark low openings, poster cases and iron rails with circles. Trees, lamp post, railings and crop hide parts of the front, including almost all of its upper left."
+    }
+  ],
+  "fit": {
+    "frame": "Local x north along ring[0:2], y above grade, d inward in metres. 24.707 m front, rear shifted −0.199 m at d=11.01.",
+    "lidar": "USGS NY_NewYorkCity EPT through level 8. Ground: 136 class 2 returns in 0<x<24.707, −8<d<−1; median 14.43 m. South end (x<4) 14.515 m versus north (20<x<24) 14.31 m. Model uses level street grade. Roof y=12.472+0.00216x−0.08344d. In 0.6<x<24 and 0.8<d<10.5, robust least squares (soft L1, 0.06 m) with 2 m squares held out in five groups (floor(x/2)+2floor(d/2)) mod 5: median absolute residual 0.034 m, 560 of 592 within 0.5 m. High clusters near x=6.5 and 12.6, maximum 14.31 at (11.76,6.73), represented separately. Front lip median 12.07 (21 points, x>9 to 24.7, −0.65<d<−0.25, h 11.7–12.3); parapet 13.255 (40, 0<x<24.7, −0.1<d<0.47, h>12.8). Theatre cap median 3.12 (16, 19<x<24.7, −1.5<d<−0.25, h 2.5–4).",
+    "camera": [
+      36.27452,
+      1.12792,
+      -9.99397,
+      1113.953,
+      -1.0448,
+      0.101505,
+      -0.00549
+    ],
+    "photo": "Approximate pinhole [eye x,y,d, effective focal pixels, yaw toward right, pitch up, clockwise image roll in radians] about (480,320), not an EXIF calibration. Controls [x,y,d,u,v]. Oblique view fit uses ends, entry height and common line through window crowns. Overlay corrected third-from-right upper crown down 0.11 m and enlarged blade downward by 0.17 m. Median reprojection discrepancy for these 20 detail marks 1.14 px, maximum 4.61 px. Fit checks, not independent validation.",
+    "controls": [
+      [
+        5.43,
+        5.05,
+        0,
+        241,
+        300
+      ],
+      [
+        7.57,
+        5.05,
+        0,
+        266,
+        290
+      ],
+      [
+        9.52,
+        5.05,
+        0,
+        292,
+        280
+      ],
+      [
+        11.56,
+        5.05,
+        0,
+        322,
+        269
+      ],
+      [
+        15.73,
+        5.05,
+        0,
+        399,
+        244
+      ],
+      [
+        17.6,
+        5.05,
+        0,
+        441,
+        230
+      ],
+      [
+        19.58,
+        5.05,
+        0,
+        494,
+        210
+      ],
+      [
+        21.59,
+        5.05,
+        0,
+        558,
+        189
+      ],
+      [
+        23.51,
+        5.05,
+        0,
+        632,
+        164
+      ],
+      [
+        19.58,
+        8.49,
+        0,
+        495,
+        24
+      ],
+      [
+        19.58,
+        6.3,
+        0,
+        493,
+        142
+      ],
+      [
+        21.59,
+        6.3,
+        0,
+        557,
+        115
+      ],
+      [
+        23.51,
+        6.3,
+        0,
+        632,
+        79
+      ],
+      [
+        20.46,
+        1.99,
+        -1.46,
+        446,
+        381
+      ],
+      [
+        21.88,
+        2.24,
+        -1.46,
+        495,
+        359
+      ],
+      [
+        23.28,
+        1.99,
+        -1.46,
+        543,
+        374
+      ],
+      [
+        21.55,
+        5.522,
+        -3.23,
+        374,
+        140
+      ],
+      [
+        21.55,
+        5.522,
+        -1,
+        504,
+        150
+      ],
+      [
+        21.55,
+        4.57,
+        -3.23,
+        374,
+        199
+      ],
+      [
+        21.55,
+        4.57,
+        -1,
+        504,
+        212
+      ]
+    ]
+  },
+  "caveats": "Only one dated view. Two leftmost bays, the bay behind the lamp, obscured upper openings and the highest window row are inferred repeats from the spacing and remaining height under the laser cornice, not observed counts. Entry dimensions, glazing subdivisions, colors, lettering, rail pattern, door details, jambs and case sizes approximate. Poster contents and separate gate omitted. Side and rear walls plain. High roof features simplified from sparse returns; their function is unknown."
+}

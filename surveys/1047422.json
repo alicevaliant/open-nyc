@@ -1,0 +1,236 @@
+{
+  "bin": 1047422,
+  "address": "7 East 95th Street, Manhattan",
+  "bbl": "1015070009",
+  "tile": [
+    4826,
+    6155
+  ],
+  "feature": 36231010,
+  "ring": [
+    [
+      9047,
+      -17961
+    ],
+    [
+      9065,
+      -17951
+    ],
+    [
+      9095,
+      -18006
+    ],
+    [
+      9058,
+      -18026
+    ],
+    [
+      9048,
+      -18007
+    ],
+    [
+      9047,
+      -18008
+    ],
+    [
+      9044,
+      -18003
+    ],
+    [
+      9065,
+      -17992
+    ]
+  ],
+  "identity": "The source names the House of the Redeemer, categorized as the Edith Fabbri House, and the map lead is the same site. The single matched city shell at 7 East 95th has its 9.32 m south end 8.51 m from the street centerline. Its 16.22 m west return faces the gap before the next building, meeting the cross wing at the far end, as photographed. Laser returns also show the low gallery roof on that side.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:House-of-the-redeemer-exterior.JPG",
+      "credit": "Dmadeo",
+      "date": "2008-10-04",
+      "license": "CC BY-SA 3.0",
+      "sha256": "9325c95a22cb866c9ff4d492c7249d883800d0f4558ce0265d122c3239c58ac4",
+      "size": [
+        960,
+        720
+      ],
+      "observed": "Southwest view of the House of the Redeemer. Red brick with pale trim. Tall paneled door with radiating fanlight and large arch stones at the corner. Wall lanterns. Three upper street arches, second and third under flat hoods; square lights above. Five arches on the west gallery, far one partially visible, with turned balusters between pilasters. Two lower garden arch heads visible behind the fence. A narrower upper elevation has tall rectangular lights and round attic openings below a bracketed cornice. Lifting the shadows reveals pale jambs and deep sills of two lower street windows beneath the trees. The farther gallery arch is mostly leaf-covered."
+    }
+  ],
+  "fit": {
+    "main": 21.67,
+    "ledge": 11.96,
+    "setback": 1.42,
+    "rim": 21.99,
+    "bulkhead": [
+      4.13,
+      8.97,
+      22.21,
+      26.96,
+      24.89
+    ],
+    "ground": "USGS NY_NewYorkCity EPT class 2, 36 samples at x 0.1–9 and depth -3 to -0.4, median 26.72 m. Garden median 26.56 m (133 ground samples at x -9 to 0, depth 0–15). Use street grade for both. Dimensions in metres from street left, positive depth into lot.",
+    "roofCheck": "In-sample checks listed as x range, depth range, patch, samples, median absolute residual (m), count within 0.5 m: 3.35–7.6, 1.7–16.4, main, 195, 0.04, 182; -8.5–3.7, 18–26.7, rear main, 328, 0.06, 275; 4.5–8.8, 22.8–26.7, rear box, 46, 0.03, 45; -0.75–0.55, 1–15, garden ledge, 56, 0.07, 56; 1.6–2.9, 1–15, raised rim, 58, 0.03, 58. Box encoded left, right, near, far, height. Mixed edge and small high patches unresolved; boundaries estimated.",
+    "streetCornersPx": [
+      [
+        479,
+        114
+      ],
+      [
+        805,
+        287
+      ],
+      [
+        828,
+        788
+      ],
+      [
+        483,
+        854
+      ]
+    ],
+    "gardenCornersPx": [
+      [
+        90,
+        350
+      ],
+      [
+        479,
+        114
+      ],
+      [
+        483,
+        854
+      ],
+      [
+        62,
+        767
+      ]
+    ],
+    "streetControlsPx": [
+      [
+        521,
+        597
+      ],
+      [
+        555,
+        541
+      ],
+      [
+        592,
+        606
+      ],
+      [
+        520,
+        258
+      ],
+      [
+        543,
+        235
+      ],
+      [
+        571,
+        272
+      ],
+      [
+        520,
+        378
+      ],
+      [
+        572,
+        392
+      ],
+      [
+        640,
+        311
+      ],
+      [
+        661,
+        290
+      ],
+      [
+        685,
+        326
+      ],
+      [
+        759,
+        335
+      ],
+      [
+        479,
+        410
+      ],
+      [
+        600,
+        446
+      ]
+    ],
+    "gardenControlsPx": [
+      [
+        382,
+        283
+      ],
+      [
+        413,
+        237
+      ],
+      [
+        445,
+        260
+      ],
+      [
+        382,
+        402
+      ],
+      [
+        445,
+        379
+      ],
+      [
+        292,
+        321
+      ],
+      [
+        315,
+        284
+      ],
+      [
+        338,
+        297
+      ],
+      [
+        210,
+        357
+      ],
+      [
+        237,
+        322
+      ],
+      [
+        252,
+        339
+      ],
+      [
+        156,
+        393
+      ],
+      [
+        174,
+        357
+      ],
+      [
+        188,
+        376
+      ],
+      [
+        481,
+        410
+      ],
+      [
+        267,
+        478
+      ]
+    ],
+    "photoCheck": "Two planes meeting at the photographed corner. Clockwise from upper left, using 11.96 m ledge as top and extrapolating feet and right end; 9.32 m frontage and 16.22 m gallery. Reprojected visible springs, crowns, sills and belt after adjusting for the shared corner: street 14 controls median 2.23 px, max 6.04; garden 16 median 2.09, max 9.79 at a projecting belt. These are in-sample deviations, not independent accuracy. Faint lower street sills near (670,700) and (773,700) rectify to heights 2.17 and 2.06; heads estimated. Upper rectangles and oculi are approximate because the wall is set back."
+  },
+  "caveats": "One oblique 2008 view. Feet, far edges and upper skyline partly or wholly clipped. Trees obscure the street ground floor beyond the entry, most of the rightmost arch and parts of the court. Arch widths and sash detail there are inferred. Only visible upper openings modeled. Plain unseen upper volume, rear elevations and obscured lower bays. Fence outside the shell omitted. Laser ledge extends into the garden; retain the footprint and model its step, not the entire overhang."
+}

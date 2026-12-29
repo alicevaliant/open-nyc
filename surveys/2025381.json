@@ -1,0 +1,106 @@
+{
+  "bin": 2025381,
+  "tile": [
+    4829,
+    6153
+  ],
+  "feature": 2759795810,
+  "ring": [
+    [
+      24063,
+      -28538
+    ],
+    [
+      24051,
+      -28598
+    ],
+    [
+      23988,
+      -28586
+    ],
+    [
+      23999,
+      -28526
+    ]
+  ],
+  "bbl": 2037770062,
+  "address": "1215 Morrison Avenue, Bronx",
+  "identity": "The Commons image links Q69968542, also mapped to OSM way 281903205. This agrees with the BIN, lot, address and about 95/96% reciprocal footprint overlap. Despite the caption saying northeast, the EXIF location projects 15.91 m in front of the Morrison wall at x 20.99, not behind it. The camera direction recorded in the EXIF is southwest (235.69° magnetic). The front canopy, south screen, roof step and road alignment all match this east side.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Clason%27s_Point_Branch_NYPL_HDR_2021_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2021-11-18",
+      "license": "CC BY-SA 4.0",
+      "sha256": "7d329fea028cf5e7800bdd194d56600285af189959c8a447fd6faf9d171427a8",
+      "size": [
+        960,
+        540
+      ],
+      "observed": "From across Morrison. High buff brick to the left of recessed paired entrance leaves, a slim red suspended canopy, and a pale cap over the window wall. Six full glazed bays and most of another. Vertical pairs above narrow divided transoms, large single lights on a brick base below. Reflections or shades above; warm strips and low displays visible on the right. Parked cars, poles and trees obscure the sill, threshold and some mullions. Right end out of frame."
+    }
+  ],
+  "fit": {
+    "frame": "Metres from ring[0] toward ring[1], x north along Morrison, d inward. Curtain line d ≈ −0.5 − 0.017x from the mapped face. Model grade −0.68.",
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "ground": 5.18,
+    "groundSample": "100 class-2 returns at 0 < x < 27.69 and −6 < d < −1; rear grade rises to about 6.55 m absolute.",
+    "roof": "Class 1 or 17 returns, 0.9 < d < 28.3. South (1 < x < 6): 325, median 3.64 m above grade; main (7.6 < x < 26.7): 1146, median 4.49 m. Hold out floor(x)+3 floor(d) divisible by five. Training medians 3.64 and 4.49, held-out median absolute errors 0.04 and 0.05 m; 61/72 and 234/234 within 0.5 m. Separate high clusters near (3.77,6.5) and (17.27,25.22) reach median 6.06 and 5.67 m among hits above 5.75 and 5 m respectively. South front screen to 5.8 m returns at x ≈ 7 to d 2.74. Fourteen probable canopy returns within 0.12 m of 2.83 between d −2.5 and −1, spanning x 3.63–9.44.",
+    "controls": "Pixels u,v from upper left of 960 × 540. Each row gives post centre u, head v, bottom of paired upper panes, transom base and sill v. Some cropped or behind cars, tree and canopy; those points are extensions of the visible runs.",
+    "points": [
+      [
+        168,
+        165,
+        219,
+        237,
+        299
+      ],
+      [
+        266,
+        159,
+        216,
+        236,
+        300
+      ],
+      [
+        358,
+        155,
+        213,
+        236,
+        302
+      ],
+      [
+        460,
+        149,
+        211,
+        235,
+        304
+      ],
+      [
+        573,
+        143,
+        209,
+        234,
+        307
+      ],
+      [
+        702,
+        135,
+        208,
+        233,
+        310
+      ],
+      [
+        848,
+        128,
+        205,
+        232,
+        315
+      ]
+    ],
+    "projection": "Pinhole at [20.085,1.637,−16.558] in x,y,d; extrinsic y,x,z rotations 0.30451, 0.00708, −0.00750 radians. Focal 747.1 px, principal point 480,270. Eight bays continuing the rhythm reconcile the EXIF position and canopy better than nine; count past the right crop remains an inference. After moving the door pair right and correcting the first jamb, median error at the seven post/transom intersections is 1.07 px, maximum 1.59 px. These are fitting marks, not a holdout. Overlay also checked the paired door lights and canopy; recessed depth is approximate."
+  },
+  "caveats": [
+    "The eighth bay and last part of the seventh continue the fitted spacing beyond the image. Screen thickness, jamb depth, warm reflections, display silhouettes and hidden door bottoms are inferred. Roof clusters simplified to volumes. Rear grade is not reproduced on the flat city base; no rear openings, occupants, street banners or curb furniture are inferred."
+  ]
+}

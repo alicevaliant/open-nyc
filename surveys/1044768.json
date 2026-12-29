@@ -1,0 +1,109 @@
+{
+  "bin": 1044768,
+  "bbl": "1014430037",
+  "address": "346 East 69th Street, Manhattan",
+  "tile": [
+    4826,
+    6156
+  ],
+  "feature": 2646222980,
+  "ring": [
+    [
+      8486,
+      -12850
+    ],
+    [
+      8467,
+      -12861
+    ],
+    [
+      8443,
+      -12816
+    ],
+    [
+      8462,
+      -12805
+    ]
+  ],
+  "identity": "First Hungarian Reformed Church of New York. The Commons category names the church; the city lot at 346 East 69th and OSM church w266873438 identify the matched footprint. Use the 9.94 m short end on the south side of East 69th, about 9.33 m from the street centerline; rear about 32 m away. Commons object coordinates (40.765833, −73.958889) fall about 55 m from the actual tower (40.766192, −73.958447), not on this polygon. Do not use the pin to locate the building. The scan on this exact footprint independently shows the tall, near-circular central crown between two short slopes on the street end, a low deck behind and a small projection over the central door. The front rises far above the 11 m map extrusion.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:First-hungarian.jpg",
+      "credit": "Americasroof; current Commons revision uploaded by Gryffindor",
+      "date": "2008-10-09",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "6254b964e27b562aeee2abb468d252fc827473d754009ec9d9b5b695789fdd6f",
+      "observed": "Yellow ochre front between taller walls. Paneled double doors, shallow steps and sloping canopy on white brackets. Two wide dark windows on each side with light horizontal plaques. Above, pairs of narrow lights with pale semicircular relief and medallion. Cross-shaped details on the piers either side of a deep round oculus. Tall slit and three high recesses over diamond panels. Small pointed corners against a round dark cap with finial.",
+      "dateNote": "Original description October 2008; EXIF 9 October 2008. Current version uploaded in 2010; its upload comment names Gryffindor, while Commons credits Americasroof for the original.",
+      "projection": [
+        53.0219018,
+        4.86947018,
+        98.6736014,
+        20.2662226,
+        -32.0877524,
+        690.929854,
+        0.0363101456,
+        0.0307209832
+      ],
+      "headsPx": [
+        [
+          128,
+          501,
+          164,
+          502
+        ],
+        [
+          182,
+          503,
+          217,
+          505
+        ],
+        [
+          355,
+          512,
+          379,
+          512
+        ],
+        [
+          394,
+          512,
+          416,
+          512
+        ],
+        [
+          150,
+          350,
+          198,
+          358
+        ],
+        [
+          351,
+          384,
+          387,
+          389
+        ],
+        [
+          266,
+          205,
+          278,
+          206
+        ]
+      ],
+      "reading": "Least squares homography, metres to pixels, row-major with last coefficient 1. Estimated grade and outer eaves, tower shoulders and canopy edges anchored at 10.84, 20.3 and 4.1 m for scale. The left top corner is behind branches and misses the plane by about 20 px. After overlay shifted the slit, belfry bays and lower right pair. Reprojected endpoints for four lower heads, two paired upper spans and slit: median absolute axis offset 0.90 px, maximum 2.48 px. An alignment check on fitted openings only; uncertain depth and feet. Ocular center near (280,390) maps to x 4.88 and height 7.51."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT, levels 0–8",
+    "frame": "Metres along the first ring edge, depth d perpendicular inward. Heights above median class 2 sidewalk in x 0–9.936 and d −5 to −1. Left half about 4 cm lower than right; range 17.29–17.53 m.",
+    "ground": 17.45,
+    "groundCount": 17,
+    "deck": "Classes 1 and 17, x 1–8.5 and d 5–20.5. Withhold each of five equal depth bands in turn and predict by training median. 313 predictions: median absolute error 0.07 m, 294 within 0.5 m. All-sample median 10.28 m. A class 1 check on x 0.8–8.8 returns 10.32 m (86 points). Three small raised clusters near d 10.3, 14.5 and 18.75 at about 11.1 m, simplified.",
+    "front": "Classes 1 and 17, not held out. Short slopes rise from 10.84 to 12.812 m over 2.5 m. At x 0.4–2.85 or 7.3–9.6 and d 0.3–2.5, 38 of 45 within 0.5 m, median absolute error 0.229 m. Seven high points just beyond the wall at x 2.8–7.7 and d −2.8 to 0 between 3.78 and 4.1 m suggest the canopy.",
+    "tower": "Peak sampled height 24.31 m at x 4.82, d 1.87. Square corners near 20.3 m, outer lip around 21.65. Within radius 1.5 m of x 4.97 and d 2.27, the cone from radius 0.08 at 24.31 m to radius 1.89 at 21.85 m predicts 23 of 30 returns within 0.5 m, median absolute error 0.232 m. This tests the radial section, not the outer lip, triangular facets or finial."
+  },
+  "caveats": "Object geotag disagrees with the footprint; identification relies on church name, lot and matching roof profile. Branches hide the left edge; parked vehicle, sign and crop mask the bottom. Repeated grille pattern, opening depths, cross and relief profiles, pier returns and steps inferred. Omitted plaque text. Top ornament to 25.76 m estimated from photo, not sampled separately. Side and rear elevations plain; low deck extended through mixed returns beyond d 21 m. The street view favors the tower over the bottom steps."
+}

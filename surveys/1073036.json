@@ -1,0 +1,405 @@
+{
+  "bin": 1073036,
+  "tile": [
+    4826,
+    6155
+  ],
+  "feature": 35832230,
+  "ring": [
+    [
+      8846,
+      -17901
+    ],
+    [
+      8833,
+      -17877
+    ],
+    [
+      8884,
+      -17850
+    ],
+    [
+      8890,
+      -17860
+    ],
+    [
+      8900,
+      -17855
+    ],
+    [
+      8907,
+      -17868
+    ]
+  ],
+  "bbl": 1015060001,
+  "address": "1130 Fifth Avenue, Manhattan",
+  "identity": "Willard D. Straight House. File title names the house, and both 5 Av and E 94 St signs can be read at the corner. Seven bays along the north side of East 94th; three on Fifth. Northeast corner footprint with 26.12 and 12.35 m exposed sides matches both this orientation and the mapped lot; two high stacks along the long side confirmed by laser returns.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Willard_D._Straight_House_(51624126528).jpg",
+      "credit": "ajay_suresh",
+      "date": "2021-10-17",
+      "license": "CC BY 2.0",
+      "size": [
+        960,
+        960
+      ],
+      "sha256": "6fa78127aa85d346c5119a6c4ed0b5bef8311dca7337b68e007829b1a6510120",
+      "observed": "Red brick on a pale raised base with grilles on East 94th. Three rectangular tiers with dark shutters and pale heads. Tall middle lights have low iron guards. Narrow pale band under an oculus tier; projecting cornice with open balustrade. Seven oculi along East 94th, central pale arched porch with balcony and dark doorway. Three bays on Fifth above planting. Upper part of roof has a narrow glazed strip between two large red stacks with three pots visible on each. Van obscures entry bottom; foliage interrupts the Fifth elevation, second and third tiers and far corner.",
+      "controlsPx": [
+        [
+          [
+            132.21,
+            250.69
+          ],
+          [
+            422.73,
+            116.36
+          ],
+          [
+            419.32,
+            863.35
+          ],
+          [
+            127.54,
+            845.97
+          ]
+        ],
+        [
+          [
+            422.73,
+            116.36
+          ],
+          [
+            814.85,
+            399.25
+          ],
+          [
+            812.73,
+            842.24
+          ],
+          [
+            419.32,
+            863.35
+          ]
+        ]
+      ],
+      "marksPx": [
+        [
+          [
+            [
+              164,
+              698,
+              188,
+              769
+            ],
+            [
+              243,
+              691,
+              272,
+              769
+            ],
+            [
+              335,
+              685,
+              372,
+              772
+            ]
+          ],
+          [
+            [
+              164,
+              519,
+              188,
+              646
+            ],
+            [
+              244,
+              504,
+              273,
+              635
+            ],
+            [
+              337,
+              482,
+              374,
+              624
+            ]
+          ],
+          [
+            [
+              166,
+              389,
+              190,
+              455
+            ],
+            [
+              246,
+              360,
+              275,
+              429
+            ],
+            [
+              336,
+              327,
+              373,
+              404
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              454,
+              686,
+              487,
+              771
+            ],
+            [
+              533,
+              700,
+              558,
+              774
+            ],
+            [
+              599,
+              708,
+              620,
+              778
+            ],
+            null,
+            [
+              706,
+              721,
+              723,
+              null
+            ],
+            [
+              751,
+              726,
+              764,
+              null
+            ],
+            [
+              789,
+              731,
+              801,
+              784
+            ]
+          ],
+          [
+            [
+              455,
+              481,
+              484,
+              627
+            ]
+          ],
+          [
+            [
+              455,
+              321,
+              485,
+              417
+            ],
+            [
+              533,
+              363,
+              558,
+              null
+            ]
+          ]
+        ]
+      ],
+      "oculiPx": [
+        [
+          474,
+          237
+        ],
+        [
+          549,
+          285
+        ],
+        [
+          614,
+          326
+        ],
+        [
+          669,
+          361
+        ],
+        [
+          717,
+          391
+        ],
+        [
+          759,
+          418
+        ],
+        [
+          794,
+          441
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "axes": [
+      [
+        2.368,
+        6.177,
+        9.986
+      ],
+      [
+        2.037,
+        5.711,
+        9.385,
+        13.059,
+        16.733,
+        20.406,
+        24.08
+      ]
+    ],
+    "levels": [
+      [
+        2.34,
+        4.482
+      ],
+      [
+        6.071,
+        9.806
+      ],
+      [
+        11.651,
+        13.84
+      ]
+    ],
+    "width": 1.303,
+    "roundHeight": 16.22,
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "Fifth face runs toward East 94th. x along that edge, d inwards from Fifth. Heights in metres relative to corner class 2 median 26.99 m, n=45 for 9<x<16 and −5<d<−1. Front ground farther north is lower, East 94th climbs. Both modeled walls share flat grade.",
+    "controls": "Top left clockwise, cornice top to approximate corner-grade plane. Medians above corner at −0.6<d<0, 0<x<12.35, selecting cornice returns 17–19 m: 18.44 m (21). Top rail about 19.93 m from 10 high returns within first 0.6 m above 19.64 m at 0<x<11. Project both planes sharing the corner, adjust approximate controls, sash width and common levels via robust least squares. Marks by face, floor and bay: top left then bottom right, null where hidden. Oculi centres on East 94th. Visible rectangular endpoint checks under 6 px; oculus centres within 3 px. Second sill moved to 6.071 m against belt and scan (7 front returns between 5 and 7 m, median 6.13 m); overlay checked, not independent validation.",
+    "roofCheck": "Rectangles [x0,x1,d0,d1] in metres, class 1 only. Soft-L1 scale 0.07 m, withholding each of four equal depth bands in turn. Values below: label, rectangle, full-fit height formula, count, median absolute held-out error in metres, count within half a metre. Slopes and joins simplified in mesh; these statistics check the fit in each patch, not the transitions or every triangle.",
+    "samples": [
+      [
+        "Fifth deck",
+        [
+          0.9,
+          3.6,
+          4.3,
+          12
+        ],
+        "22.321",
+        66,
+        0.067,
+        65
+      ],
+      [
+        "rear deck",
+        [
+          4.4,
+          8.9,
+          19.5,
+          21.9
+        ],
+        "21.783",
+        29,
+        0.098,
+        23
+      ],
+      [
+        "upper ridge",
+        [
+          4.3,
+          9.1,
+          8.6,
+          17
+        ],
+        "24.823 − 0.278 abs(x − 6.5)",
+        123,
+        0.063,
+        121
+      ],
+      [
+        "north rise",
+        [
+          1,
+          3.5,
+          13.3,
+          21.9
+        ],
+        "25.276",
+        67,
+        0.148,
+        62
+      ],
+      [
+        "first stack",
+        [
+          6.2,
+          9.2,
+          7.1,
+          7.92
+        ],
+        "25.596",
+        9,
+        0.126,
+        9
+      ],
+      [
+        "second stack",
+        [
+          6.4,
+          9.4,
+          18,
+          18.73
+        ],
+        "25.684",
+        6,
+        0.217,
+        6
+      ],
+      [
+        "Fifth slope",
+        [
+          1.6,
+          9.1,
+          1.9,
+          3.65
+        ],
+        "18.79 + 1.017d",
+        43,
+        0.118,
+        41
+      ],
+      [
+        "East 94 slope",
+        [
+          9.4,
+          11.4,
+          4.5,
+          21.8
+        ],
+        "35.652 − 1.463x",
+        110,
+        0.283,
+        76
+      ],
+      [
+        "mixed wing",
+        [
+          0.8,
+          5.95,
+          27,
+          31
+        ],
+        "20.232",
+        66,
+        1.167,
+        11
+      ]
+    ],
+    "wing": "No single reliable level for the wing. Model a lower extension of the main cornice and a higher strip at x<2.52 only. At 0.08<x<2.52 and 26.38<d<31.31, 28/34 within 0.5 m of 20.69 m in sample. Other returns too mixed to separate reliably."
+  },
+  "caveats": "One 2021 view. Trees hide most upper Fifth oculi and many side apertures; repeated details and axes there are inferences. Stone sections, shutter profiles, ironwork, pots, roof glazing, depth of the porch and dark closure below the arch estimated. No replication of occluding vegetation, parked vehicles or signage. Only the three visible basement openings on East 94th. Blind party and rear walls. Grade, raised north roof, sloping margins and wing simplified; two sparse stack samples give heights, not exact cap forms."
+}

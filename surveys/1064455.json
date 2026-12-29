@@ -1,0 +1,247 @@
+{
+  "bin": 1064455,
+  "tile": [
+    4827,
+    6151
+  ],
+  "feature": 2750660870,
+  "ring": [
+    [
+      12980,
+      -34962
+    ],
+    [
+      12986,
+      -34979
+    ],
+    [
+      12940,
+      -34994
+    ],
+    [
+      12934,
+      -34977
+    ]
+  ],
+  "bbl": 1021800466,
+  "address": "178 Bennett Avenue, Manhattan",
+  "identity": "Only the north wing of the photographed Church of Our Savior’s Atonement complex. City BIN 1064455, 1929, three floors on 1021800466. Endpoints of the 8.16 m front lie 12.27 and 11.70 m from Bennett Avenue. Separate BIN 1064454 (164 Bennett, 1021800460) shares the southern joint at city point [12980,−34964]. The photo looks west; the exposed right wall, offset laser gable and three matching dormer peaks identify this narrow wing. Exclude the square bay and all the continuation to the left.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Lutheran_Ch_of_Atonement_of_Our_Savior_Bennett_Av_189_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2011-04-07",
+      "license": "CC0 1.0",
+      "size": [
+        960,
+        674
+      ],
+      "sha256": "f34222e5ad00414d64d4837624ab42f3bbcbe908ea64fe07ac0c95c824ea442b",
+      "observed": "Looking west across Bennett Avenue. The right-hand gabled wing faces the street and returns downhill to the right. Dark gray, brown and violet coursed stone with pale joints; buff surrounds. Timber double door at left up short steps, narrow window over it. Two triples to the right. A pair and then a slit under the off-center peak. Ten paired openings on the return, with three light shingled dormers above and green gutter. Fence and truck obscure the lower wall.",
+      "frontControlsPx": [
+        [
+          366.58,
+          304.32
+        ],
+        [
+          639,
+          233.23
+        ],
+        [
+          656.92,
+          627.25
+        ],
+        [
+          366.09,
+          620.46
+        ]
+      ],
+      "sideControlsPx": [
+        [
+          639,
+          233.23
+        ],
+        [
+          936.32,
+          371.46
+        ],
+        [
+          961.34,
+          599.87
+        ],
+        [
+          656.92,
+          627.25
+        ]
+      ],
+      "frontOpeningsPx": [
+        [
+          374,
+          498,
+          424,
+          595
+        ],
+        [
+          486,
+          454,
+          550,
+          525
+        ],
+        [
+          391,
+          336,
+          407,
+          399
+        ],
+        [
+          486,
+          307,
+          546,
+          375
+        ],
+        [
+          426,
+          197,
+          459,
+          256
+        ],
+        [
+          438,
+          129,
+          445,
+          155
+        ]
+      ],
+      "sideOpeningsPx": [
+        [
+          701,
+          448,
+          724,
+          522
+        ],
+        [
+          777,
+          463,
+          800,
+          526
+        ],
+        [
+          837,
+          473,
+          855,
+          528
+        ],
+        [
+          884,
+          485,
+          899,
+          529
+        ],
+        [
+          922,
+          495,
+          934,
+          532
+        ],
+        [
+          694,
+          306,
+          718,
+          373
+        ],
+        [
+          766,
+          333,
+          786,
+          391
+        ],
+        [
+          825,
+          356,
+          842,
+          409
+        ],
+        [
+          874,
+          375,
+          889,
+          421
+        ],
+        [
+          912,
+          391,
+          925,
+          435
+        ]
+      ],
+      "projection": "Approximate perspective maps from the 8.159 m front and 21.892 m side-depth rectangles, both from 0 to 8 m, top left clockwise. Shared corner; jointly adjusted controls and bay sizes with opening marks and gable breaks. Left/top/right/bottom edge midpoints; lower row first. Rectified overlay moved the side pairs to 2.92/7.07/11.16/15.23/19.08 m. Reprojection of rounded model: median absolute offset 0.57 px (max 3.13, 24 front edges), 1.02 px (max 6.31, 40 return edges). In-sample; far lower pair behind fence. Scan ridge controls the peak rather than forcing the photograph (~9 px disagreement each axis)."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "x right along Bennett Avenue from the south joint, d perpendicular back. Relative heights from median class 2 ground 31.16 m (61 returns, 0.2 < x < 7.96, −5 < d < 0; 10–90% 31.05–31.42). Northern drive falls: class 2 medians at 8.2 < x < 10.5 drop from −0.41 (d 1–4, 16 returns) to −1.96 (d 19–22, 10).",
+    "front": [
+      [
+        1.12,
+        1.65,
+        0.61,
+        2.93
+      ],
+      [
+        4.81,
+        1.75,
+        2.14,
+        3.65
+      ],
+      [
+        1.16,
+        0.55,
+        5.45,
+        6.99
+      ],
+      [
+        4.81,
+        1.75,
+        5.45,
+        6.99
+      ],
+      [
+        2.67,
+        1.07,
+        8.7,
+        10.22
+      ],
+      [
+        2.69,
+        0.23,
+        11.29,
+        11.97
+      ]
+    ],
+    "lights": [
+      0,
+      3,
+      1,
+      3,
+      2,
+      1
+    ],
+    "sideCenters": [
+      2.92,
+      7.07,
+      11.16,
+      15.23,
+      19.08
+    ],
+    "units": "Opening [center, width, sill, head] in m; zero lights marks the entrance. Side centers in perpendicular depth, widths 1.33 m. Side heights follow the triple lights.",
+    "ridge": 2.435,
+    "peak": 13.692,
+    "eaves": [
+      11.214,
+      7.994
+    ],
+    "validation": "430 class 1 returns in 0.18 < X < 7.4 and 0.75 < d < 21.1 where X = x + 0.527214 d / 21.891945 follows the skew party line. Fit y = peak + min(1.01772(X−ridge), 0.99543(ridge−X)), four free parameters, soft L1 scale 0.07 m. Withhold each of five equal depth strips, refit and predict: median absolute error 0.100 m, 402 within half a metre. Full-data refit for model. Parapet higher than roof: 14.07/14.09 m at x 2.27/2.56 and 9.05 near x 7.96, d < 0.4.",
+    "dormers": "Returns 0.33 m or more above fitted roof on right slope, 5.4 < X < 7.5: d 5.8–7.6, 9.6–11.4, 13.25–15.1, counts 9/9/8 with median heights 10.57/10.66/10.85. Three masses at these breaks, not a row over all five window pairs."
+  },
+  "caveats": "Single 2011 oblique view. No intervention at 164 Bennett. Viewer ground stays flat; omit the downhill basement, drive, truck, fencing and placards. Stone courses and colors sampled visually, not individual block traces. Glazing subdivisions, door panels, trim, steps, dormer geometry and rear gable inferred. Rear and attached face unphotographed."
+}

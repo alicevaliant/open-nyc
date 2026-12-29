@@ -1,0 +1,124 @@
+{
+  "bin": 3071366,
+  "tile": [
+    4826,
+    6160
+  ],
+  "feature": 37185470,
+  "ring": [
+    [
+      12066,
+      1916
+    ],
+    [
+      12037,
+      1919
+    ],
+    [
+      12043,
+      1964
+    ],
+    [
+      12072,
+      1960
+    ]
+  ],
+  "bbl": 3030820010,
+  "address": "212 Boerum Street, Brooklyn",
+  "identity": "BIN 3071366, lot 3030820010. OSM way 279649788, same lot, covers about 94% of the city footprint and vice versa about 93%. Commons identifies the substation. From northwest, the narrow Boerum face and long exposed flank across an open yard match this footprint, with housing east and a gap before the next block west. Highest front returns coincide with the raised crown. The photo geotag lies west of the site, about 32 m from the fitted eye; neither that coordinate nor the embedded direction is used for calibration.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Bushwick-Boerum_Substation2.jpg",
+      "credit": "Wil540 art",
+      "date": "2021-10-22",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        720
+      ],
+      "sha256": "f7f8bb82fc4da3fb3758a7de3f12c96d7299cab3913096b8f4c4ed9dc16f4cb8",
+      "observed": "Dark brick street elevation. Central metal shutter under pale gridded glazing, flanked by two tall light banks over paired dark panels. Box on each inner pier, pale belt with central key, projecting dentils. Stone tablet, paired circular reliefs and shallow peak on parapet. Long brick west flank with three small high pale rectangles and paired lower openings behind a fence."
+    }
+  ],
+  "fit": {
+    "frame": "Metres: x west along ring[0] to ring[1], d into building, y above grade. Width 13.195; western wall about 20.55 long. Model grade -0.68.",
+    "source": "USGS NY_NewYorkCity EPT, levels 0–8",
+    "ground": 6.07,
+    "groundSample": "Median class 2, 63 returns within 0 < x < 13.195, -5 < d < 0.",
+    "roof": "11.97 m deck, median of 342 non-ground returns inset at least 0.75 m, excluding squares where (floor(x) + 3 floor(d)) mod 5 = 0. Median absolute error 0.07 m on 87 withheld returns; 83 within 0.5 m of deck. Higher clusters around x=2.9,9.6 at d=8.5,13.5 rise to 13.4–13.75. Top returns above 12.6 within 0.4 m of west wall median 12.99 (19); within 0.35 m of front wall at x=3–10.1 median 13.5 (10).",
+    "controls": "Approximate [x,y,d,u,v] in metres and source pixels from top left. Project (x,y,d) minus (24.355,1.834,-19.094), negate vertical, rotate Rz(-7.211) Ry(34.123) Rx(-13.188) degrees, divide by depth and scale by 815 px about (480,360). Fitted to shell corners, front peak and partly hidden grade. The right box initially projected 7 px left; shifted both boxes right and narrowed the left bank and shutter after checking the projection. Final box and roundel centres within about 4 pixels. Depth, openings and divisions are visual estimates, not independent measurements.",
+    "points": [
+      [
+        0,
+        13.04,
+        0,
+        239,
+        218
+      ],
+      [
+        13.195,
+        13.04,
+        0,
+        541,
+        128
+      ],
+      [
+        12.59,
+        13.04,
+        20.538,
+        742,
+        286
+      ],
+      [
+        6.5,
+        13.615,
+        0,
+        365,
+        165
+      ],
+      [
+        2.012,
+        12.864,
+        -0.137,
+        278,
+        211
+      ],
+      [
+        10.943,
+        12.864,
+        -0.137,
+        477,
+        151
+      ],
+      [
+        3.399,
+        4.966,
+        -0.364,
+        288,
+        422
+      ],
+      [
+        9.52,
+        4.966,
+        -0.364,
+        431,
+        410
+      ],
+      [
+        4.39,
+        5.84,
+        0.297,
+        319,
+        398
+      ],
+      [
+        8.62,
+        5.84,
+        0.297,
+        417,
+        388
+      ]
+    ]
+  },
+  "caveats": "Cars hide the base; a tree and fencing obscure the west flank. Rear and east openings unknown. Pane material, shutter sill, detected roof boxes, trim depth and colours inferred. No attempt to reproduce graffiti, notices, fencing or equipment in the yard."
+}

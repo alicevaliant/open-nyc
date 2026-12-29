@@ -1,0 +1,219 @@
+{
+  "bin": 1034834,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 1627554580,
+  "ring": [
+    [
+      5333,
+      -11955
+    ],
+    [
+      5317,
+      -11964
+    ],
+    [
+      5286,
+      -11908
+    ],
+    [
+      5293,
+      -11905
+    ],
+    [
+      5300,
+      -11917
+    ],
+    [
+      5309,
+      -11913
+    ]
+  ],
+  "bbl": 1012710046,
+  "address": "10 West 56th Street, Manhattan",
+  "fit": {
+    "terrace": 22.68,
+    "main": 26.25,
+    "step": 25.105,
+    "tail": 28.71,
+    "peak": 34.96,
+    "source": "USGS NY_NewYorkCity EPT, levels 0–8. Metres from east front corner, x west along frontage, d inward.",
+    "ground": 17.36,
+    "groundCount": 19,
+    "grade": "Class 2 median for 0<x<8.309, -3.8<d<-0.8. East and west portions divided at x=4.1: 17.34 and 17.395. Carriageway returns are lower. Flattened to viewer sidewalk.",
+    "validation": "Classes 1 and 17. [area,x0,x1,d0,d1,training count,held out,held-out median absolute error,count within 0.5 m]. Predict strips floor(2d) mod 5 = 0 by the median of the remaining selected zone. Checks sampled levels, not limits of setbacks or attribution of all high points.",
+    "zones": [
+      [
+        "top terrace",
+        2.2,
+        7.5,
+        2.55,
+        4.7,
+        23,
+        12,
+        0.335,
+        9
+      ],
+      [
+        "main",
+        1.2,
+        7.6,
+        5.3,
+        18.5,
+        117,
+        38,
+        0.09,
+        31
+      ],
+      [
+        "rear step",
+        4.9,
+        7.8,
+        22.5,
+        24.8,
+        10,
+        3,
+        0.095,
+        2
+      ],
+      [
+        "tail",
+        4.9,
+        7.8,
+        25.1,
+        28.5,
+        11,
+        9,
+        0.09,
+        9
+      ],
+      [
+        "peak",
+        5.25,
+        7.6,
+        19.3,
+        21.85,
+        13,
+        1,
+        0.52,
+        0
+      ]
+    ],
+    "profile": "Outward projections (-0.9<d<0, 0.5<x<7.95): 15 points at 14–16 m with median 15.23 and 19 at 17–19 m with median 18.21. Inner rise through about 21.4 m at d=1–2 to the upper terrace, then main deck near 26.25. Narrow high cluster between roughly d=19–22, inset from west party line, treated as a plain volume. Rear wing drops then rises again to 28.71. Very high points along east wall abut taller construction and are not extrapolated onto the roof."
+  },
+  "identity": "Frederick C. and Birdsall Otis Edey House. The dated Commons description places it at 10 West 56th between Fifth and Sixth, built 1901. NYC records independently give 10 W 56 ST, 1901, BIN 1034834, BBL 1012710046. The six-vertex tile part matches that footprint. The 8.309 m full-width edge faces the West 56th Street centerline to its north; the much narrower extension lies at the rear. The model uses the shuttered front, not the low arched neighboring building at the right of the photo.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Edey_House_10_West_56th_Street.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2011-03-01",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        330,
+        621
+      ],
+      "sha256": "8926d1ac7905a082d84a1ada4bdc7d3ca8622a7c85bd473baeda636fe9d71557",
+      "observed": "Large lowered dark brick-pattern grille behind stone jambs with two lamps and dark plaques. Radiating bed joints above the opening. Tall arched central window with raised break in its black transom, narrow side lights, round shafts, dotted arch bands, crest, baluster screens and a pair of angled dark poles. Wide middle opening between two slender ones under a deep bracketed cornice. Three more windows below a dentil band and three short runs of open balustrade. A red rental banner hangs at left; the uppermost roof is cut off.",
+      "frontControlsPx": [
+        [
+          85,
+          107
+        ],
+        [
+          249,
+          19
+        ],
+        [
+          249,
+          614
+        ],
+        [
+          48,
+          598
+        ]
+      ],
+      "checksPx": [
+        [
+          112,
+          199
+        ],
+        [
+          127,
+          191
+        ],
+        [
+          136,
+          188
+        ],
+        [
+          177,
+          171
+        ],
+        [
+          189,
+          166
+        ],
+        [
+          208,
+          159
+        ],
+        [
+          111,
+          115
+        ],
+        [
+          136,
+          102
+        ],
+        [
+          146,
+          96
+        ],
+        [
+          173,
+          82
+        ],
+        [
+          184,
+          76
+        ],
+        [
+          215,
+          61
+        ],
+        [
+          80,
+          498
+        ],
+        [
+          207,
+          496
+        ],
+        [
+          90,
+          332
+        ],
+        [
+          215,
+          300
+        ],
+        [
+          150,
+          275
+        ],
+        [
+          95,
+          261
+        ],
+        [
+          215,
+          222
+        ]
+      ],
+      "reading": "Perspective from estimated wall seams on the 18.24 m upper course to obscured grade (right foot behind car). Points in order: 12 upper opening head corners, shutter head ends, outer side-light head corners, arch apex and two sill marks. Rectified head levels 13.63–13.70 m and 17.24–17.32 m; shutter opening 1.28–6.81 m across the wall. Overlaid the packed openings in wall-plane projection. Raised the spring 8.68 to 8.744 m: apex mismatch 2.87 to 1.12 px and outer shoulders within 0.47 px. The first twelve points are within 1.10 px and the grille head within 2.46 px. The sill marks near (95,261) and (215,222) rectify to 11.39 and 11.33 m, consistent with the modeled 11.36 m. This checks alignment, not absolute dimensions or relief depths."
+    }
+  ],
+  "caveats": "A 2011 appearance, not a current tenant claim. Grille hides the entrance; no door arrangement behind it asserted. Banner, plaque text and ambiguous right-side ironwork omitted. Glazing divisions, shaft profiles, staff reach, carved relief and depths interpreted. Rear walls and stepped roof simplified. The high cluster is mixed and has only one reserved sample, which misses the half-metre threshold; neither its function nor exact profile is established."
+}

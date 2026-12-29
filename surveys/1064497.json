@@ -1,0 +1,170 @@
+{
+  "bin": 1064497,
+  "tile": [
+    4827,
+    6151
+  ],
+  "feature": 36612970,
+  "ring": [
+    [
+      15687,
+      -36701
+    ],
+    [
+      15661,
+      -36655
+    ],
+    [
+      15707,
+      -36630
+    ],
+    [
+      15732,
+      -36676
+    ]
+  ],
+  "address": "3815 Tenth Avenue, Manhattan",
+  "bbl": "1022010001",
+  "identity": "Commons identifies the Church of St. Jude, 3815 Tenth Avenue at West 205th Street, built in 1975–76. The mapped street corner, 1976 city record, BIN and lot match that site. The photo reads SAINT JUDE over red doors and shows both street blades. This is not the school around the corner on West 204th. The linked map name, Our Lady Queen of Martyrs, conflicts with the photo and is not used.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Church_of_St._Jude.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2014-06-10",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        655
+      ],
+      "sha256": "366dd22e2729a1d995f5689da0e174f0fb865753d7183cb35e5edbf066b91ffe",
+      "observed": "Facing the corner. Brick walls and a projecting pale upper band with vertical joints turn both streets. The folded underside rises to a sharp corner over two round lights. A diagonal recess holds four red leaves, each with three columns of four dark slit lights and a brass-colored pull. SAINT JUDE stands on the right, JUDE is legible on the left. A separate line higher on Tenth starts CHURCH. Dark pickets, clipped planting, a wall case and a banner are visible. Foliage and a pole mask much of both elevations.",
+      "reading": "Two-wall perspective, not a flat facade. Marks [x, d, h, pixel x, pixel y] are metres from the corner parallel to Tenth, inward normal to Tenth, up from the sidewalk and pixels from the top left. Use the nominal vertical corner from (289, 585) at inferred grade to (289, 63) at 7.15 m. Extrapolating both parapet lines toward a horizon near row 450 gives relative vanishing offsets +1930 and −1510 px. Calibrate with a principal column of 480; scale factors are 0.02985 and 0.03018 per metre. The door and brick cheeks are estimated with this projection, not located by laser.",
+      "marks": [
+        [
+          0,
+          0,
+          5.09,
+          289,
+          214
+        ],
+        [
+          4.01,
+          0,
+          3.12,
+          500,
+          367
+        ],
+        [
+          -0.03,
+          4.135,
+          3.01,
+          120,
+          375
+        ],
+        [
+          1.18,
+          4.135,
+          2.61,
+          186,
+          404
+        ],
+        [
+          4.01,
+          1.305,
+          2.61,
+          435,
+          399
+        ],
+        [
+          1.18,
+          4.135,
+          0,
+          188,
+          565
+        ],
+        [
+          4.01,
+          1.305,
+          0,
+          436,
+          562
+        ],
+        [
+          1,
+          0,
+          5.1,
+          344,
+          220
+        ],
+        [
+          3.02,
+          0,
+          5.1,
+          448,
+          231
+        ],
+        [
+          9,
+          0,
+          5.97,
+          698,
+          211
+        ],
+        [
+          0,
+          1.07,
+          5.1,
+          239,
+          222
+        ],
+        [
+          0,
+          2.04,
+          5.1,
+          201,
+          226
+        ],
+        [
+          4.01,
+          0,
+          5.04,
+          499,
+          241
+        ],
+        [
+          1.35,
+          0,
+          7.15,
+          360,
+          78
+        ],
+        [
+          2.7,
+          0,
+          7.15,
+          430,
+          92
+        ],
+        [
+          7.57,
+          0,
+          3.04,
+          643,
+          375
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "crown": 7.15,
+    "grade": 4.56,
+    "roof": [
+      6.15545,
+      0.007824,
+      0.007816
+    ],
+    "source": "USGS NY_NewYorkCity EPT. Threshold reference: 25 class 2 returns −2 to 4 m along each local coordinate (x,d), median 4.56 m. This differs from 4.29 m farther down Tenth (165 returns). At the Tenth edge, d between −0.95 and 0.25, x 0–23, 33 points higher than 6.7 have median 7.16 m; x −0.5 to 0.4 and d 0–18 gives 23, median 7.13. Use the mean rounded to 7.15 m at the parapet.",
+    "measurement": "Roof h = a + bx + cd; least squares on all 1,373 returns at x 1–22.5 and d 1–22.2. Hold out 2 m squares where floor(x/2) + 3 floor(d/2) is divisible by 5. Fit on 1,096; 270/277 held-out returns within 0.5 m; median absolute error 0.039 m. Two small rises at x 18.5–21, d 6–7.8 and x 5.7–8.5, d 17.5–20 reach medians 7.085 m and 7.01 m among 6 and 8 returns above 6.7. Their shapes and functions are unresolved."
+  },
+  "caveats": "The city ring anchors the parapet. Laser edges and the map disagree by several decimetres. The lower corner is cut back under that outline, not a change to the picking polygon. Grade flattened at the corner. Door setback, soffit folds, panel widths, pickets and planting are inferred. Plain brick and concrete continue into the occluded street ends and unseen sides. No transient banner, traffic signs, unreadable church copy or street furniture reconstructed."
+}

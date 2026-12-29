@@ -1,0 +1,285 @@
+{
+  "bin": 2007870,
+  "tile": [
+    4828,
+    6152
+  ],
+  "feature": 2753283080,
+  "ring": [
+    [
+      17459,
+      -31991
+    ],
+    [
+      17512,
+      -31986
+    ],
+    [
+      17512,
+      -31992
+    ],
+    [
+      17516,
+      -31991
+    ],
+    [
+      17518,
+      -32015
+    ],
+    [
+      17514,
+      -32015
+    ],
+    [
+      17516,
+      -32040
+    ],
+    [
+      17489,
+      -32042
+    ],
+    [
+      17489,
+      -32040
+    ],
+    [
+      17462,
+      -32041
+    ]
+  ],
+  "bbl": "2028240034",
+  "address": "155 East 173rd Street, Bronx",
+  "identity": "City lot 2028240034 matches the stepped map shell just east of Selwyn Avenue on East 173rd Street. The Commons camera (40.843750, -73.910278) projects 17.69 m out and 0.80 m left of its west corner; the street blade reads E 173 ST. The named branch in the caption, the two-height skyline and the west return with the windowless bay agree with the orientation. The laser scan places the higher block on the right as photographed.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:NYPL_Bronx_Grand_Concourse_Branch_Library_IMG_2291_HLG.jpg",
+      "credit": "Hugo L. González",
+      "date": "2017-08-07",
+      "license": "CC BY-SA 4.0",
+      "sha256": "283ffd3a5c540c81ce76ea294f5e74bac4fe1ad72d7011f05d79a06f07d1ce7f",
+      "size": [
+        960,
+        720
+      ],
+      "observed": "Buff brick under a dark coping. Two tiers of dark glazing with four divisions across each of three broad front bays; two high rows of windows on the west return with a wide blank bay between one window group and the rear three. Taller entrance block, irregular red relief, bracket lights, red hanging flag and dark screened recess at right. The pole, foliage and parked cars hide parts of the lower windows and gate."
+    }
+  ],
+  "fit": {
+    "front": "West corner to east, 24.094 m. Heights above flat sidewalk. Lower parapet 8 m, right crown 9.34 m from upper edge returns and projected top lines. Plane controls clockwise from the upper left, extrapolating the 8 m line on the taller block and grade behind the cars.",
+    "frontControlsPx": [
+      [
+        102,
+        169
+      ],
+      [
+        869,
+        286
+      ],
+      [
+        882,
+        507
+      ],
+      [
+        89,
+        564
+      ]
+    ],
+    "windowPx": {
+      "upperHead": [
+        [
+          122,
+          274
+        ],
+        [
+          307,
+          292
+        ],
+        [
+          325,
+          295
+        ],
+        [
+          468,
+          308
+        ],
+        [
+          483,
+          310
+        ],
+        [
+          598,
+          321
+        ]
+      ],
+      "upperSill": [
+        [
+          119,
+          384
+        ],
+        [
+          306,
+          391
+        ],
+        [
+          324,
+          392
+        ],
+        [
+          469,
+          396
+        ],
+        [
+          485,
+          397
+        ],
+        [
+          598,
+          402
+        ]
+      ],
+      "lowerHead": [
+        [
+          116,
+          466
+        ],
+        [
+          305,
+          464
+        ],
+        [
+          324,
+          463
+        ],
+        [
+          470,
+          461
+        ],
+        [
+          484,
+          461
+        ],
+        [
+          596,
+          460
+        ]
+      ],
+      "lowerSill": [
+        [
+          114,
+          547
+        ],
+        [
+          304,
+          535
+        ]
+      ]
+    },
+    "check": "Overlay: project each modeled head corner and the y coordinate of the eight marked sill corners. After bringing the right bay in to x=12.09, absolute coordinate errors on 32 marks have median 0.35 px, maximum 3.55. The last bay is part-hidden and its right edge estimated. Screen head endpoints (762,404) and (872,408) give 3.55 and 3.53 m; relief corners about (662,288) and (727,366).",
+    "westControlsPx": [
+      [
+        10,
+        327
+      ],
+      [
+        102,
+        169
+      ],
+      [
+        89,
+        564
+      ],
+      [
+        4,
+        526
+      ]
+    ],
+    "westHeadXpx": [
+      12,
+      19,
+      22,
+      31,
+      34,
+      45,
+      74,
+      96
+    ],
+    "west": "Second plane 22.67 × 8 m, rear to front. On the adjusted layout the eight projected upper head x coordinates have median absolute offset 0.63 px, maximum 1.36. The view is foreshortened; vertical alignment and the lower divisions borrow from the street wall. These overlays test placement against the same marks, not independent dimensions.",
+    "roof": "USGS NY_NewYorkCity EPT. Median of 82 class 2 returns 1–5 m in front from x=0.5 to 23.59: 20.36 m, falling about 0.2 eastward. Estimate roof levels in rectangular samples, checking each median on reserved 2 m squares where (floor(x/2) + 2 floor(depth/2)) mod 5 = 0. Each row gives x limits, inward depth limits, total and reserved point counts, held-out median absolute error, full median height relative to grade. Group the first four samples into low and high decks (7.09 and 8.24); the remaining high bands are mixed or sparse. The laser evidence supports stepped massing, not precise equipment boundaries.",
+    "boxes": [
+      [
+        0.7,
+        12,
+        0.8,
+        6.9,
+        171,
+        32,
+        0.085,
+        7.07
+      ],
+      [
+        0.7,
+        4.7,
+        7,
+        21.8,
+        181,
+        34,
+        0.12,
+        7.12
+      ],
+      [
+        14,
+        22,
+        0.7,
+        9,
+        184,
+        38,
+        0.08,
+        8.21
+      ],
+      [
+        16.4,
+        21.7,
+        14.6,
+        21.4,
+        90,
+        12,
+        0.055,
+        8.285
+      ],
+      [
+        14.5,
+        21.5,
+        10,
+        11.9,
+        38,
+        10,
+        0.065,
+        10.705
+      ],
+      [
+        5.3,
+        11.5,
+        18,
+        20,
+        33,
+        4,
+        0.05,
+        9.85
+      ],
+      [
+        5,
+        11.7,
+        10,
+        11.5,
+        30,
+        7,
+        0.02,
+        9.86
+      ]
+    ]
+  },
+  "caveats": [
+    "The irregular relief is represented only as an abstract red mass. Flag folds, door setback, dark gate and street furniture are estimates. Cars obscure part of the entrance both in the photograph and from the model sidewalk.",
+    "East and rear openings are unknown. Roof breaks, parapet widths and high cluster boundaries are approximate; small or scattered returns are omitted."
+  ]
+}

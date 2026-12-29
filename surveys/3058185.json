@@ -1,0 +1,248 @@
+{
+  "bin": 3058185,
+  "address": "311 Bridge Street, Brooklyn",
+  "bbl": "3020470007",
+  "tile": [
+    4824,
+    6161
+  ],
+  "feature": 2418209860,
+  "ring": [
+    [
+      3523,
+      4809
+    ],
+    [
+      3522,
+      4845
+    ],
+    [
+      3575,
+      4847
+    ],
+    [
+      3577,
+      4811
+    ]
+  ],
+  "identity": "Wunsch Building. The photo identifies the former First Free Congregational Church on the Brooklyn Poly campus and belongs to the Wunsch Building category. OSM way 250372685 (Q8039268) matches the 311 Bridge Street lot and this single shell (93/92 percent coverage). Bridge Street runs past the short west face, meeting MetroTech Walk opposite the portico. Listed camera projects to x=26.55, d=−24.43 looking northeast: consistent with the west gable and south return. The centered ridge, wide west stair and two clusters of flank returns agree with the image.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:First_Free_Congregational_Poly_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2009-06-02",
+      "license": "Public domain (PD-self)",
+      "sha256": "9a838c811d158ffe3c6d07b48278197a081a2d6a24371d5871eac4cf5e7e442f",
+      "size": [
+        960,
+        779
+      ],
+      "observed": "Red brick temple front with pale layered gable edge, deep brown entablature, four squared end and inner piers and two dark fluted columns in the central recess. Broad steps divided by three thin rails, cheek walls, clipped planting, shadowed paneled doors. Two tall many-pane lights with low triangular heads and bracketed lintels. South return: three clear axes with shorter openings above and below; cellar partly below the plaza, a lamp hides the far end.",
+      "controls": "3D projective fit in [x, height, d, image u, image v]. Controls include estimated overhang and far corners. Pinhole fit to front alone drifted badly on return; use a joint projective approximation. Pixels from preview upper left.",
+      "anchors": [
+        [
+          -0.52,
+          11.71,
+          -0.52,
+          82,
+          303
+        ],
+        [
+          8.065,
+          14.07,
+          -0.52,
+          333,
+          110
+        ],
+        [
+          16.82,
+          11.62,
+          -0.52,
+          724,
+          77
+        ],
+        [
+          0,
+          2.44,
+          0,
+          108,
+          620
+        ],
+        [
+          16.3,
+          2.44,
+          0,
+          776,
+          591
+        ],
+        [
+          16.3,
+          0.05,
+          0,
+          784,
+          725
+        ],
+        [
+          16.3,
+          9.56,
+          0,
+          719,
+          222
+        ],
+        [
+          0,
+          9.56,
+          0,
+          111,
+          377
+        ],
+        [
+          17.03,
+          11.74,
+          24,
+          925,
+          374
+        ],
+        [
+          16.538,
+          2.44,
+          24,
+          932,
+          615
+        ]
+      ],
+      "projection": [
+        [
+          24.0146733,
+          -0.06492646,
+          34.3730453,
+          116.230369
+        ],
+        [
+          -15.0315874,
+          -34.1331905,
+          20.414709,
+          718.012847
+        ],
+        [
+          -0.02163224,
+          0.005692936,
+          0.03209436,
+          1
+        ]
+      ],
+      "frontMarks": [
+        [
+          167,
+          412
+        ],
+        [
+          197,
+          404
+        ],
+        [
+          166,
+          581
+        ],
+        [
+          196,
+          581
+        ],
+        [
+          579,
+          317
+        ],
+        [
+          638,
+          302
+        ],
+        [
+          600,
+          547
+        ],
+        [
+          662,
+          538
+        ]
+      ],
+      "sideMarks": [
+        [
+          793,
+          310
+        ],
+        [
+          808,
+          319
+        ],
+        [
+          801,
+          390
+        ],
+        [
+          819,
+          401
+        ],
+        [
+          837,
+          354
+        ],
+        [
+          849,
+          362
+        ],
+        [
+          872,
+          389
+        ],
+        [
+          881,
+          397
+        ],
+        [
+          813,
+          464
+        ],
+        [
+          830,
+          470
+        ],
+        [
+          822,
+          550
+        ],
+        [
+          837,
+          552
+        ],
+        [
+          855,
+          484
+        ],
+        [
+          866,
+          488
+        ],
+        [
+          888,
+          500
+        ],
+        [
+          898,
+          505
+        ]
+      ],
+      "comparison": "TL TR BL BR at each west light. South upper then lower, all corners first opening then only TL TR next two. Projecting opening edges onto wall planes, moving front centers 2.75/13.55 to 2.55/14 reduced median/max error 15.9/25.2 to 2.6/4.7 px. Changing south centers 6/12/18 to 5.87/10.85/16.12 reduced 8.8/20.7 to 4.1/8.7 px. Fitted controls; not independent accuracy."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT, depths 0–8. x metres southward from ring[0] along Bridge Street, d inward along the perpendicular. Grade 10.67 m (31 class 2 returns, 0<x<16.3 and −9<d<−5; P10–90 10.59–10.77); model grade −0.90 at the pedestrian path. Paved apron from the stair to this strip is an estimated connection across exposed base terrain.",
+    "method": "Classes 1 and 17, 0.75<d<23.4. Soft L1 scale 0.08 m. Holdout where floor(x)+2 floor(d) congruent to 1 mod 5. Reported errors use training-only fits; model equations refit with all returns.",
+    "north": "0.75<x<7.65, n=424: h=11.8458+0.2756x−0.0042d. Held out 80: absolute error median 0.043 m, P90 0.091 m, all within 0.5 m.",
+    "south": "8.65<x<15.55, n=420: h=16.336−0.2812x+0.0075d. Held out 83: absolute error median 0.038 m, P90 0.079 m, all within 0.5 m.",
+    "steps": "Central low returns at d=−3..−2.5 near 0.45 m, d=−1..−0.5 at 1.47–1.60 m and d=0.5..1 around 2.4 m. Adopted a 2.40 m landing set back 0.65 m."
+  },
+  "caveats": [
+    "Single historical oblique view. The far end behind the lamp, rear and north windows are not inferred. Side basement simplified against the level plaza.",
+    "Column profile, door and setback depths, courses, steps, rail posts and shrubs approximated. No 2009 banners, inscriptions or signage reproduced; no claim about present-day occupancy."
+  ]
+}

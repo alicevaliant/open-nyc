@@ -1,0 +1,156 @@
+{
+  "bin": 4168474,
+  "tile": [
+    4835,
+    6156
+  ],
+  "feature": 2847310200,
+  "ring": [
+    [
+      47263,
+      -14506
+    ],
+    [
+      47281,
+      -14475
+    ],
+    [
+      47293,
+      -14482
+    ],
+    [
+      47291,
+      -14484
+    ],
+    [
+      47306,
+      -14493
+    ],
+    [
+      47306,
+      -14494
+    ],
+    [
+      47309,
+      -14496
+    ],
+    [
+      47294,
+      -14523
+    ]
+  ],
+  "bbl": 4080640076,
+  "address": "Allen-Beville House, Douglaston, Queens",
+  "identity": "Peter Greenberg labels the Allen-Beville House in Douglaston (National Register 83001760), dated circa 1850. NYC record BIN 4168474, built 1850, has no street address in the bundled snapshot. OSM way 284731586 on the same lot has approximately 92% and 93% reciprocal coverage with the city polygon. The view from west of the house shows the long southwest veranda, its rightward extension, two northwest chimneys and the central crown. These align with the mapped plan toward Cedar Lane and the roof returns.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Allen-Beville_House.JPG",
+      "credit": "Peter Greenberg",
+      "date": "2013-12-27",
+      "license": "CC BY-SA 3.0",
+      "sha256": "29b0a7cf2753ee0a547a87ff15f02795b2dfd631e3c4d95560b61645e3fc339a",
+      "size": [
+        960,
+        640
+      ],
+      "observed": "From the lawn side, looking east. Pale horizontal siding, five high shuttered sash windows and five paired lights under the deep bracketed cornice. Three upper sash positions on the left return. Center transom and four tall lower lights behind a columned veranda with an open rail, lattice base and central stair. Two corbelled stacks on the left, another glimpsed through branches and a sliver of curved roof at center. Tall evergreen at the left corner; branches and shade mask the far right."
+    }
+  ],
+  "fit": {
+    "frame": "x from ring[0] to ring[1], d positive into the lot; y metres above front lawn. Veranda 16.22 m long; main front at d=2.282. Deck in viewer -0.68 m.",
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "ground": 23.04,
+    "groundCount": 69,
+    "groundSample": "Median class 2 in 0 < x < 16.224 and -6 < d < 0. Northwest side sample, -6 < x < 0 and 0 < d < 12: 23.735 m (28 returns). Viewer simplifies the rise and connects the apron to terrain.",
+    "roof": "The main roof has four shallow slopes: eaves at 10.38 m, rising to 11.22 m on axis under a central cap about 12.94 m. Front and rear porch roof samples both have 4.85 m training medians. The two pairs of isolated high returns at d near 5.3 and 11.2 m inform the four stacks. The two right stacks and rear porch rely primarily on the scan.",
+    "controls": "[x,y,d,u,v], pixels from top left. Approximate pinhole fit to eaves, porch, chimney caps and crown: 8.69 px mean Euclidean residual, in sample. Packed glazing overlay led to small shifts of sash centers and porch door. The occluded side has larger residuals; the frame is not a surveyed camera location.",
+    "points": [
+      [
+        -0.34,
+        10.38,
+        1.88,
+        240,
+        82
+      ],
+      [
+        14.93,
+        10.38,
+        1.88,
+        788,
+        177
+      ],
+      [
+        -0.34,
+        10.38,
+        14.06,
+        72,
+        237
+      ],
+      [
+        0.22,
+        12.5,
+        5.22,
+        219,
+        46
+      ],
+      [
+        0.24,
+        12.48,
+        11.25,
+        137,
+        134
+      ],
+      [
+        0.15,
+        4.85,
+        0,
+        322,
+        330
+      ],
+      [
+        0.24,
+        0,
+        0,
+        336,
+        578
+      ],
+      [
+        16.18,
+        4.85,
+        0,
+        880,
+        364
+      ],
+      [
+        16.18,
+        0,
+        0,
+        896,
+        564
+      ],
+      [
+        7.3,
+        12.97,
+        8.14,
+        424,
+        97
+      ],
+      [
+        7.3,
+        1.34,
+        0,
+        620,
+        508
+      ],
+      [
+        7.3,
+        0,
+        -1.86,
+        683,
+        575
+      ]
+    ],
+    "check": "Withhold 0 mod 5 of floor(2x)+3 floor(2d). Fit the principal hip to class 1/17 heights 9.4–11.4 m as 10.380 + 0.13767 times the minimum of the two eave distances along d and 0.8 times the distances to the side eaves. 65/68 withheld heights within 0.5 m, median absolute error 0.042 m, in 0 < x < 14.5, 2.15 < d < 13.77, y > 9 excluding the 5.8–9.1 by 6–10 crown. Packed upper surfaces within 0.5 m of 569/637 class 1/17 points in 0 < x < 16.224 and 0 < d < 16 with y > 4 and model top > 3, median error 0.055 m, in sample."
+  },
+  "caveats": "One oblique photograph. Shutter relief, stair, door divisions, planting, far veranda return, chimney corbels and central crest are estimates. No unseen rear or right-hand window pattern added. Lawn extent and slope connect the steps to the viewer terrain, not a measured landscape or lot boundary."
+}

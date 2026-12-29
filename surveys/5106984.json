@@ -1,0 +1,293 @@
+{
+  "bin": 5106984,
+  "tile": [
+    4818,
+    6164
+  ],
+  "feature": 2451927160,
+  "ring": [
+    [
+      -24140,
+      20075
+    ],
+    [
+      -24144,
+      20072
+    ],
+    [
+      -24141,
+      20068
+    ],
+    [
+      -24155,
+      20058
+    ],
+    [
+      -24158,
+      20062
+    ],
+    [
+      -24162,
+      20059
+    ],
+    [
+      -24193,
+      20102
+    ],
+    [
+      -24170,
+      20118
+    ]
+  ],
+  "bbl": "5010330028",
+  "address": "984 Post Avenue, Staten Island",
+  "identity": "Temple Emanu-El. The Commons caption gives Post Avenue, name, ZIP and westward view. The city record links 984 Post Avenue to BIN 5106984 and this lot. The tile has both 984 and the temple name at [−24166,20088] inside this shell. The paired columns face the road along the 7.79 m projecting edge. The laser cap is over the front crossing of the long roof, not the adjacent building seen behind it.",
+  "sources": [
+    {
+      "date": "2012-02-09",
+      "credit": "Jim.henderson",
+      "license": "CC0 1.0",
+      "size": [
+        500,
+        630
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:Temple_Emanu-El_Pt_Richmond_jeh.jpg",
+      "sha256": "c2b245b58111912d113ae3c0738d55940fa1c80822a2efdaaf5f48b1867814e6",
+      "observed": "Looking west from Post Avenue. Dark green horizontal shingles and white vertical upper cladding. Two tall round-headed lights, one wider arch on the street-left return, a central round window and pale lintel partly masked by a cylindrical column. Two freestanding pale columns support a lettered fascia and a triangular pediment with two small round-headed forms. Tall ribbed drum, dark stepped cornice, warm pale cap and tiny peak. The neighboring house and a car obscure much of the lower approach.",
+      "controls": "Rows are [x, height, z, u, v] in local metres and preview pixels from top left. Camera parameters [x, height, z, yaw, pitch, roll, focal px] use radians: yaw from −z toward +x, pitch positive up, roll clockwise in the image; principal point at image center.",
+      "camera": [
+        -26.2727,
+        2.1,
+        16.5532,
+        1.07967,
+        0.15755,
+        -0.03738,
+        1306.47
+      ],
+      "silhouette": [
+        [
+          -0.16,
+          9.23,
+          0.024,
+          150,
+          228
+        ],
+        [
+          0,
+          7.1,
+          0,
+          153,
+          314
+        ],
+        [
+          -0.08,
+          10.94,
+          -3.84,
+          27,
+          182
+        ],
+        [
+          2.26,
+          7.1,
+          2.22,
+          285,
+          317
+        ],
+        [
+          10,
+          7.1,
+          2.22,
+          390,
+          344
+        ],
+        [
+          1.96,
+          9.12,
+          2.52,
+          289,
+          234
+        ],
+        [
+          10.32,
+          9.12,
+          2.52,
+          415,
+          282
+        ],
+        [
+          6.14,
+          10.88,
+          2.52,
+          354,
+          188
+        ],
+        [
+          6.1,
+          17.84,
+          -3.76,
+          150,
+          2
+        ],
+        [
+          2.99,
+          1.39,
+          1.9,
+          295,
+          550
+        ],
+        [
+          9.29,
+          1.39,
+          1.9,
+          389,
+          542
+        ],
+        [
+          2.8,
+          14.65,
+          -5.13,
+          47,
+          100
+        ],
+        [
+          2.8,
+          14.65,
+          -2.39,
+          134,
+          72
+        ],
+        [
+          4.73,
+          14.65,
+          -0.46,
+          228,
+          74
+        ],
+        [
+          7.47,
+          14.65,
+          -0.46,
+          281,
+          102
+        ]
+      ],
+      "openingAndDetailMarks": [
+        [
+          1.2,
+          6.47,
+          0.045,
+          182,
+          345
+        ],
+        [
+          1.2,
+          2.1,
+          0.045,
+          191,
+          522
+        ],
+        [
+          10.91,
+          6.47,
+          0.045,
+          340,
+          376
+        ],
+        [
+          10.91,
+          2.1,
+          0.045,
+          351,
+          522
+        ],
+        [
+          6.08,
+          5.75,
+          -0.08,
+          271,
+          388
+        ],
+        [
+          6.08,
+          4.13,
+          -0.02,
+          276,
+          445
+        ],
+        [
+          -0.09,
+          6.44,
+          -2.4,
+          75,
+          353
+        ],
+        [
+          -0.09,
+          5.17,
+          -2.4,
+          75,
+          403
+        ],
+        [
+          6.14,
+          7.7,
+          2.23,
+          345,
+          312
+        ],
+        [
+          6.14,
+          9.68,
+          2.5,
+          353,
+          239
+        ]
+      ],
+      "reading": "Oblique pinhole approximation with soft-L1 scale 3 px and eye height bounded at 1–2.1 m; solution reaches upper limit. Median silhouette discrepancy 4.68 px, maximum 15.21 at the left drum eave. The four cornice bends support a flat facing forward rather than a corner. Shifted the left return arch forward from 3.85 to 2.4 m behind the corner; its projected crown moved from about 46 px off to within 2 px. Opening and detail marks now median 3.11 px, worst 7.96 px. The set includes estimated hidden centers. These are alignment diagnostics, not independent validation."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "Metres from ring[0] toward ring[5], +z toward Post Avenue, y above the median of class 2 for 0<x<12.312, 5<z<9. Viewer sidewalk −0.68. Front projection and rear roof regularized slightly to meet their ridges.",
+    "ground": 6.485,
+    "groundCount": 24,
+    "groundP10P90": [
+      6.393,
+      6.547
+    ],
+    "method": "Classes 1 and 17. Robust soft-L1 with 0.08 m scale. Five folds by crop index modulo five within each mask. Predict each return once. Errors are medians of absolute out-of-fold errors in metres. Height cuts isolate the cap and portico and do not test their boundaries.",
+    "longRidge": {
+      "mask": "0.5<x<11.8, −22.8<z<−7.5",
+      "fit": "11.7534 − 0.4003|x−6.0395|",
+      "count": 465,
+      "medianError": 0.092,
+      "withinHalfMetre": 443
+    },
+    "portico": {
+      "mask": "2.2<x<10.1, 0.3<z<2.27, h>8",
+      "fit": "10.7247 − 0.3922|x−5.9965|",
+      "count": 39,
+      "medianError": 0.147,
+      "withinHalfMetre": 38
+    },
+    "crossing": {
+      "mask": "0.12<x<2.1 or 9.95<x<12.19, both with −7.5<z<−0.15",
+      "fit": "10.7038 − 0.3651|z+3.7455|",
+      "count": 98,
+      "medianError": 0.223,
+      "withinHalfMetre": 70,
+      "reading": "Mixed wall and roof returns. Modeled peak at 10.9 m to follow the visible gable; return walls partly hidden."
+    },
+    "cap": {
+      "mask": "2<x<10, −8<z<0, h>14.4",
+      "fit": "r from (6.1022,−3.7616); 14.73 + (17.2416−14.73) sqrt(max(0,1−(r/2.8149)²))",
+      "count": 115,
+      "medianError": 0.115,
+      "withinHalfMetre": 107,
+      "reading": "Octagonal adaptation of the radial section, with broader cornice at 14.65. Tip return at (6.16,−3.76), 17.845 m."
+    },
+    "steps": "Low returns h<1.45 in 2.2<x<10: medians 1.18 m (16, z 1.3–2.3), 0.95 m (8, 2.3–3), 0.485 m (10, 3.2–3.7), 0.175 m (9, 3.85–4.3). Includes other classes. Seven risers interpret that change; exact stair count not recovered.",
+    "meshCheck": "Packed vertical rays on classes 1 and 17 over 0<x<12.3, −23.7<z<0: 878 hits, median error 0.113 m, 745 within 0.5 m, p90 4.806 m including low returns. In the masks above, respectively: 443/465 within 0.5 m, 39/39, 71/98, 109/115. Median cap discrepancy 0.136 m."
+  },
+  "caveats": "Single 2012 photograph, not present condition. The front door is represented by a recessed plane; its leaves, hardware and most of the landing are obscured. Glazing colors and divisions, lettering, relief, stair widths, cap seam geometry and drum fluting are estimates. No inscription inferred on the paired tablets. Side arch bottom hidden. No opening pattern assumed elsewhere. The chain-link fence and overhead lines are not reconstructed. The opposite sidewalk has heavy tree cover in the city view; the oblique near walk leaves the corner and dome visible."
+}

@@ -33,7 +33,7 @@
   ],
   "bbl": 2029180001,
   "address": "Tremont Library, Washington Avenue at East 176th Street, Bronx",
-  "identity": "Bundled city record 2009573 on lot 2029180001 (1904, no street number), library in the exterior register with brick and limestone. The municipal corner [19668,−32551] and the adjacent [19647,−32503] match the mapped 23.713 m edge along Washington Avenue. NYPL Tremont (OSM w276060937, Q69968700) matches the named photograph and TREMONT on the gate. Attached left neighbor, cross street at right and photo proportions support Washington rather than the shorter 21.28 m return on East 176th Street.",
+  "identity": "Bundled city record 2009573 on lot 2029180001 (1904, no street number), library in the exterior register with brick and limestone. The municipal edge [19668,−32553] to [19647,−32505] matches the direction and length of the mapped 23.713 m face on Washington Avenue; the map is two grid units south. NYPL Tremont (OSM w276060937, Q69968700) matches the named photograph and TREMONT on the gate. Attached left neighbor, cross street at right and photo proportions support Washington rather than the shorter 21.28 m return on East 176th Street.",
   "sources": [
     {
       "url": "https://commons.wikimedia.org/wiki/File:NYPL_Bronx_Tremont_Library_IMG_2803_HLG.jpg",

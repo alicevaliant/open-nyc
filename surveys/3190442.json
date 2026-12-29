@@ -1,0 +1,219 @@
+{
+  "bin": 3190442,
+  "tile": [
+    4825,
+    6166
+  ],
+  "feature": 2418261830,
+  "ring": [
+    [
+      5755,
+      27946
+    ],
+    [
+      5755,
+      27936
+    ],
+    [
+      5757,
+      27936
+    ],
+    [
+      5758,
+      27923
+    ],
+    [
+      5743,
+      27922
+    ],
+    [
+      5742,
+      27932
+    ],
+    [
+      5735,
+      27932
+    ],
+    [
+      5734,
+      27945
+    ]
+  ],
+  "bbl": 3070870030,
+  "address": "2138 McDonald Avenue, Brooklyn",
+  "identity": "Hubbard House. Commons supplies address and the entrance riser reads 2138. City record 3190442 on lot 3070870030 (1835, 7.4 m) has no street string; match instead by the single stepped footprint, the high hip on the south, lower north wing projecting toward McDonald, and measured porch, dormer and chimney positions. McDonald Avenue runs about 21–22 m east of the entrance plane. The Commons camera pin plots roughly 7 m south of the entrance, inconsistent with this nearly frontal view; not used to locate the viewpoint.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Hubbard_House_Brooklyn_2.JPG",
+      "credit": "Smallbones",
+      "date": "2013-09-07",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        960,
+        720
+      ],
+      "sha256": "4155ccfd7164d553cdbe1d08158247ffccf6223631d35b8abdc3f7b1feb54115",
+      "observed": "McDonald Avenue side. Tall narrow-board white block at left, two stacked sashes and small projecting glazed entrance with divided door, address on riser and lattice beneath. Lower wing to right with broader siding, three lights (far one partly obscured), red brick base, short basement light, two vents and paired sloped reddish cellar doors. Dark pitched roofs, twin-light dormer under a shallow peak and banded brick chimney with a caged cap. Mature foliage hides ends of both eaves.",
+      "frontControlsPx": [
+        [
+          [
+            113,
+            206
+          ],
+          [
+            406,
+            174
+          ],
+          [
+            392,
+            591
+          ],
+          [
+            90,
+            589
+          ]
+        ],
+        [
+          [
+            395,
+            289
+          ],
+          [
+            865,
+            268
+          ],
+          [
+            914,
+            598
+          ],
+          [
+            393,
+            590
+          ]
+        ]
+      ],
+      "openingControlsPx": [
+        [
+          [
+            295,
+            393,
+            340,
+            486
+          ],
+          [
+            304,
+            206,
+            344,
+            292
+          ]
+        ],
+        [
+          [
+            469,
+            391,
+            510,
+            467
+          ],
+          [
+            606,
+            385,
+            649,
+            465
+          ],
+          [
+            791,
+            391,
+            849,
+            468
+          ],
+          [
+            617,
+            557,
+            671,
+            585
+          ]
+        ]
+      ],
+      "reading": "Separate top-left clockwise controls on the recessed entrance plane (4.526 × 6.48 m) and projecting wing (5.884 m along x, eave anchors 4.34/4.10 m). Window marks [left,top,right,bottom], left pair then wing and basement. Planar center reprojection 0.28–5.99 px after fitting separate siding planes. Largest difference is the partially hidden right window. Cellar doors checked at wing; dormer lies behind this plane, fitted also to returns."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "Metres from first vertex, x north along entrance wall, d west into building. Class 2 yard, 1 < x < 10, −9 < d < −3, n=60; median 6.565 m, central 80% 6.49–6.66. World deck −0.68.",
+    "ground": 6.565,
+    "high": {
+      "eave": 6.48,
+      "ridge": [
+        [
+          2.78,
+          1.91,
+          8.144
+        ],
+        [
+          2.88,
+          4.3,
+          7.78
+        ],
+        [
+          3.54,
+          6.49,
+          8.125
+        ]
+      ],
+      "check": "Class 1 inside hip mesh and 0.6 < x < 6.15, 0.15 < d < 9.1. Tied eave and three ridge nodes. Held-out median absolute error 0.126 m; 100/108 within 0.5 m. Eight large misses over rear include returns 12–19 m above yard under canopy."
+    },
+    "low": {
+      "ridge": 6.079,
+      "depth": 2.183,
+      "slopes": [
+        0.563,
+        0.597
+      ],
+      "check": "Class 1, 7.65 < x < 10.32, −1.04 < d < 5.25, beyond dormer. Two pitches and ridge depth/height, held-out median absolute error 0.121 m; 38/41 within 0.5 m."
+    },
+    "validation": "Soft L1, 0.05 m scale. Withhold floor(1.1d) mod 5 in turn, refit all. Errors conditional on chosen roof layout, not the chimney or dormer. Two returns at x 4.93–5.01, d 1.60–1.95 reach 8.38–8.54 m. Ten over the dormer (x 5.2–7.5, d −0.25 to 1.4) at 6.02–6.22 m; three on porch (x 1.29–2.07, d −0.69 to −0.49) at 3.21–3.47 m.",
+    "windows": [
+      [
+        [
+          3.39,
+          1.61,
+          3.08,
+          0.65
+        ],
+        [
+          3.39,
+          4.69,
+          6.1,
+          0.61
+        ]
+      ],
+      [
+        [
+          5.81,
+          1.61,
+          2.69,
+          0.55
+        ],
+        [
+          7.53,
+          1.61,
+          2.69,
+          0.55
+        ],
+        [
+          9.69,
+          1.57,
+          2.61,
+          0.64
+        ],
+        [
+          7.61,
+          0.12,
+          0.46,
+          0.62
+        ]
+      ]
+    ]
+  },
+  "caveats": "Dated view, not a present-day condition claim. Estimated outer limits under trees. The two wall controls do not establish depth. Roof intersections, exact fascia and cornice lines, rear slope limits, chimney treatment, siding spacing, joinery, porch depth, front lawn extent and bulkhead projection interpreted. No unobserved window pattern on sides or rear. Camera geotag offset; no city address in local record."
+}

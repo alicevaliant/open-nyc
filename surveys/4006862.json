@@ -1,0 +1,223 @@
+{
+  "bin": 4006862,
+  "tile": [
+    4827,
+    6156
+  ],
+  "feature": 179491190,
+  "ring": [
+    [
+      14860,
+      -13675
+    ],
+    [
+      14836,
+      -13637
+    ],
+    [
+      14893,
+      -13601
+    ],
+    [
+      14917,
+      -13639
+    ]
+  ],
+  "bbl": 4005740042,
+  "address": "27-35 Crescent Street, Queens",
+  "identity": "The Commons description identifies the Astoria Center of Israel (National Register 09000833), also read in the stone frieze. OSM way 280604983 on lot 4005740042 overlaps the city footprint by 94–95%. Its selected rectangle is the 20.34 m end facing the named Crescent Street segment, confirmed by the high parapet and projecting cornice returns. Photo geotag places the camera across that street but toward the opposite end from the perspective reading; not used for dimensions.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Astoria_Center_of_Israel._Side,_angled_shot..JPG",
+      "credit": "MrShah2012",
+      "date": "2012-09-30",
+      "license": "CC BY-SA 3.0",
+      "sha256": "d9718a80382a1960e468eff0224fd2806164cb2c49ed4ba698af9152774a04a8",
+      "size": [
+        960,
+        638
+      ],
+      "observed": "Oblique view of the Crescent Street wall. The frieze names the Astoria Center of Israel over six tall pale pilasters with curled capitals. Four round-headed windows have dark blue star medallions and iron guards. Recessed double door with four panels per leaf, curved stone portal with relief, steps between blocks, railings and lanterns. Upper windows in pale triplets; air conditioner just above door. Leftmost upper bays and both parapet ends partly obscured by trees."
+    }
+  ],
+  "fit": {
+    "frame": "Metres: x along ring[0] to ring[1] at Crescent Street (20.342 m), d inward (30.512 m), y above median front grade; model grade -0.68.",
+    "source": "USGS NY_NewYorkCity EPT, levels 0–8",
+    "ground": 9.49,
+    "groundCount": 51,
+    "groundSample": "Class 2, 0 < x < 20.342 and -7 < d < 0. Interdecile range 9.37–9.65 m.",
+    "roof": "Front parapet 11.38 m with cornice lip near 9.85; sides step down near d=5. Fitted deck slopes -0.0234 over 1 < d < 13 and +0.0192 over 14 < d < 27. Rise to 11.38 m behind right center (x 13–16, d 7–12). Steeper rear center, fall about 0.48 per metre with lower areas toward sides.",
+    "check": "In-sample packed mesh highest surface compared with 1653 class 1 and 17 returns in 0.3 < x < 20.042, 0.3 < d < 30.212, 5.6 < y < 12. Median absolute residual 0.049 m, 1476 within 0.5 m.",
+    "controls": "Approximate [x,y,u,v] wall metres and photo pixels from top left. Robust planar transformation ignoring reveals gave 5.20 px RMS and 3.33 px median over 25 controls. Worst residuals about 13 px on extrapolated right foot beyond frame and recessed left medallion. Roofline x positions estimated along plain upper edge.",
+    "matrix": [
+      [
+        24.621146,
+        3.412053,
+        153.501584
+      ],
+      [
+        -6.837997,
+        -30.998355,
+        530.998304
+      ],
+      [
+        -0.01707994,
+        0.00561504,
+        1
+      ]
+    ],
+    "points": [
+      [
+        0,
+        0,
+        152,
+        527
+      ],
+      [
+        10.17,
+        0,
+        489,
+        562
+      ],
+      [
+        20.34,
+        0,
+        990,
+        603
+      ],
+      [
+        4.35,
+        1.18,
+        280,
+        497
+      ],
+      [
+        8.23,
+        1.18,
+        412,
+        505
+      ],
+      [
+        12.11,
+        1.18,
+        568,
+        515
+      ],
+      [
+        15.99,
+        1.18,
+        753,
+        526
+      ],
+      [
+        2.41,
+        3.02,
+        241,
+        430
+      ],
+      [
+        6.29,
+        3.02,
+        356,
+        434
+      ],
+      [
+        14.05,
+        3.02,
+        658,
+        439
+      ],
+      [
+        17.93,
+        3.02,
+        852,
+        440
+      ],
+      [
+        14.05,
+        4.08,
+        659,
+        394
+      ],
+      [
+        17.93,
+        4.08,
+        852,
+        391
+      ],
+      [
+        10.17,
+        4.54,
+        491,
+        377
+      ],
+      [
+        10.17,
+        5.53,
+        493,
+        339
+      ],
+      [
+        14.05,
+        5.66,
+        656,
+        329
+      ],
+      [
+        14.05,
+        8.02,
+        656,
+        233
+      ],
+      [
+        8.23,
+        8.21,
+        430,
+        245
+      ],
+      [
+        12.11,
+        8.21,
+        574,
+        229
+      ],
+      [
+        15.99,
+        8.21,
+        743,
+        214
+      ],
+      [
+        4.04,
+        11.38,
+        292,
+        154
+      ],
+      [
+        8.46,
+        11.38,
+        436,
+        130
+      ],
+      [
+        16.14,
+        11.38,
+        745,
+        76
+      ],
+      [
+        4.1,
+        9.85,
+        288,
+        203
+      ],
+      [
+        16.08,
+        9.85,
+        745,
+        151
+      ]
+    ]
+  },
+  "caveats": "One dated oblique view. Leftmost glazing and upper corners largely inferred from visible bays. Estimated recess depths, ornament and stair dimensions. Simplified stained glass and relief; no transcription of plaques or notices. Omitted side and rear openings. Rear roof ends have sparse and mixed returns; geometry there is approximate."
+}

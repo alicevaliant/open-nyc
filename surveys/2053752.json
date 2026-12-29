@@ -1,0 +1,209 @@
+{
+  "bin": 2053752,
+  "tile": [
+    4830,
+    6150
+  ],
+  "feature": 36762320,
+  "ring": [
+    [
+      26202,
+      -37657
+    ],
+    [
+      26203,
+      -37609
+    ],
+    [
+      26232,
+      -37609
+    ],
+    [
+      26232,
+      -37623
+    ],
+    [
+      26254,
+      -37623
+    ],
+    [
+      26254,
+      -37653
+    ],
+    [
+      26240,
+      -37653
+    ],
+    [
+      26239,
+      -37647
+    ],
+    [
+      26223,
+      -37647
+    ],
+    [
+      26223,
+      -37657
+    ]
+  ],
+  "bbl": 2045130016,
+  "address": "2740 Barnes Avenue, Bronx",
+  "identity": "City record for BIN 2053752, lot 2045130016, gives 2740 Barnes Avenue, 1960, two floors. The city west edge jogs by one unit between [26202,−37659] and [26203,−37612]; corresponding mapped corners are two and three grid units south. Nearest street to its endpoints is Barnes Avenue at 11.08 and 12.07 m. Photograph caption identifies the Allerton Branch; 2740 is visible in the transom under the canopy.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:NYPL_Bronx_Allerton_Branch_Library_IMG_2752_HLG.jpg",
+      "credit": "Hugo L. González",
+      "date": "2017-11-02",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        720
+      ],
+      "sha256": "8afc2d3c41becb91008134f3809f5897a5083ed5173cfc2802192c4f99758469",
+      "observed": "Pale brick, two narrow pairs at left, two long framed bands and a triple upper group above and to the right of the entrance. Six subdivisions below; branches obscure much of the upper center. Tilted bottom sashes, tall shadowed lettering ending in LIBRARY, a slight wall break and red folded flag. Flat striped canopy over paired doors with 2740 above. Metal rail rises from left, steps in front. Parked cars obscure ground.",
+      "frontControlsPx": [
+        [
+          61,
+          206
+        ],
+        [
+          931,
+          98
+        ],
+        [
+          985,
+          602
+        ],
+        [
+          23,
+          594
+        ]
+      ],
+      "openingsPx": [
+        [
+          94,
+          426,
+          169,
+          444
+        ],
+        [
+          108,
+          268,
+          181,
+          288
+        ],
+        [
+          226,
+          417,
+          529,
+          507
+        ],
+        [
+          236,
+          245,
+          522,
+          308
+        ],
+        [
+          682,
+          222,
+          857,
+          289
+        ],
+        [
+          651,
+          402,
+          741,
+          544
+        ]
+      ],
+      "reading": "Controls clockwise from upper left over 21.729 m width, with 9.8 and 10.29 m coping elevations over estimated grade. Bounds at edge midpoints in left/top/right/bottom order: two slit pairs, two central bands, right triple and entrance. Corrected center bounds after checking edges of surrounds and projected pane divisions. Projection through the common plane of all six modeled groups gives 0.36 px median absolute displacement and 1.27 px maximum on 24 coordinates. Includes extrapolation across foliage; this measures correspondence to selected marks, not accuracy of hidden panes or depth."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT, levels 0–8",
+    "frame": "Metres from northwest mapped corner, x along Barnes Avenue, d perpendicular inward; open bounds.",
+    "ground": 36.74,
+    "groundCount": 113,
+    "grade": "Median class 2, 0 < x < 21.729 and −7 < d < −2. 10–90% 36.672 to 36.838; viewer grade flat.",
+    "validation": "Each row: [x0,x1,d0,d1], count, median rise above grade, median absolute error, number within 0.5 m. Withhold 2 m cells grouped by (floor(x/2)+2 floor(d/2)) mod 5, use remaining median in the same rectangle to predict each point once. First three are sample zones for a common roof represented at 9.12 m (median absolute model residuals 0.04, 0.03 and 0.04 m). Last three are separate projections. Chosen interiors only, not validation of extents.",
+    "zones": [
+      [
+        [
+          0.8,
+          21,
+          0.85,
+          6.75
+        ],
+        227,
+        9.11,
+        0.035,
+        221
+      ],
+      [
+        [
+          5.5,
+          11,
+          7,
+          16
+        ],
+        89,
+        9.13,
+        0.02,
+        89
+      ],
+      [
+        [
+          3.2,
+          13.2,
+          17.8,
+          22.5
+        ],
+        88,
+        9.15,
+        0.035,
+        83
+      ],
+      [
+        [
+          18.35,
+          21.45,
+          7.35,
+          12.43
+        ],
+        29,
+        12.36,
+        0.04,
+        29
+      ],
+      [
+        [
+          12.25,
+          14.8,
+          8.6,
+          12.1
+        ],
+        17,
+        12.45,
+        0.02,
+        17
+      ],
+      [
+        [
+          14.4,
+          14.95,
+          14,
+          21.5
+        ],
+        9,
+        11.38,
+        0.02,
+        9
+      ]
+    ],
+    "crest": "18 above elevation 46.2 in [0.5,14,−0.8,0.4] give 9.775 m; 7 above 46.7 in [14,21.65,−0.4,0.5] give 10.29 m. Use 9.8 and 10.29 m. Several left high points sit 0.3–0.7 m beyond the map edge. Estimate a 0.28 m face offset from this and the visible break.",
+    "entrance": "15 returns between elevations 40 and 42 at [14,19.4,−2.4,−0.5] give median rise 4.47 m; model the canopy to d −2.1. Mixed ground/rail returns near d −2: x 8.01 and 9.55 give heights 0.75 and 0.60; x 12.78 and 13.29 give 0.99 each. Infer an incline to the 1.1 m threshold read from the photograph, not a measured stair run."
+  },
+  "caveats": "A single photograph and one scan. Controls partly extrapolated at grade and right corner. Tree hides much of upper band and inscription; carry lower cadence up and infer missing letters from institution name. Open sash angles, fixtures, colors, flag shape, ramp ends, step count, rails, roof outlines and finishes interpreted. Unseen sides and rear treated as plain masonry. No inference of current condition or navigable entry."
+}

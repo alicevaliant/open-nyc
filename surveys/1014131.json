@@ -1,0 +1,247 @@
+{
+  "bin": 1014131,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 33404480,
+  "ring": [
+    [
+      1274,
+      -7524
+    ],
+    [
+      1245,
+      -7540
+    ],
+    [
+      1218,
+      -7491
+    ],
+    [
+      1246,
+      -7475
+    ]
+  ],
+  "bbl": "1007720066",
+  "address": "236 West 23rd Street, Manhattan",
+  "identity": "Congregation Emunath Israel. The Commons description places this building at 236 West 23rd between Seventh and Eighth Avenues. The number is visible above the central door. The 14.99 m north-facing end of the matched shell on lot 1007720066 faces West 23rd. The Commons camera position (40.744726, -73.996930) projects to x=-0.60, depth=-23.72 m, consistent with the oblique view. The scan puts tall neighbors on both sides and four caps in front of a single high ridge.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Congregation_Emunath_Israel.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2011-03-08",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        657
+      ],
+      "sha256": "ab618fbce432ecd4974a195034405c63390f8b0e463d67463fdbf98dfd5726b0",
+      "observed": "Pale masonry front between taller buildings. A steep central gable and lower battlements with two short merlons each, four slender piers with stepped caps. Three tall arched stained lights; center much wider and higher with paired roundels, left has a seven-branched lamp. Low shallow arches with pale frames and diamond grilles. Dark wooden door group with 236, pale notices and brass-colored strips. Inscribed lintel, two rounded tablets and flanking relief. The banner and pole hide most of the right light and a car masks the lower right corner.",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "controls": [
+        [
+          0.41,
+          15.772,
+          61.0,
+          24.0
+        ],
+        [
+          4.02,
+          15.772,
+          174.0,
+          59.0
+        ],
+        [
+          7.744,
+          17.94,
+          277.0,
+          35.0
+        ],
+        [
+          11.53,
+          15.772,
+          380.0,
+          124.0
+        ],
+        [
+          14.61,
+          15.772,
+          454.0,
+          144.0
+        ],
+        [
+          0.41,
+          0.0,
+          42.0,
+          641.0
+        ],
+        [
+          4.02,
+          0.0,
+          167.0,
+          637.0
+        ],
+        [
+          7.355,
+          0.0,
+          271.0,
+          635.0
+        ],
+        [
+          11.53,
+          0.0,
+          387.0,
+          632.0
+        ],
+        [
+          14.61,
+          0.0,
+          466.0,
+          629.0
+        ],
+        [
+          2.1,
+          10.24,
+          107.0,
+          241.0
+        ],
+        [
+          7.355,
+          12.48,
+          267.0,
+          197.0
+        ],
+        [
+          13.175,
+          10.24,
+          421.0,
+          300.0
+        ],
+        [
+          2.1,
+          4.29,
+          103.0,
+          466.0
+        ],
+        [
+          7.355,
+          3.95,
+          270.0,
+          490.0
+        ],
+        [
+          13.175,
+          4.29,
+          422.0,
+          487.0
+        ],
+        [
+          7.355,
+          2.5,
+          268.0,
+          542.0
+        ]
+      ],
+      "checks": [
+        [
+          7.355,
+          11.16,
+          268.0,
+          239.0
+        ],
+        [
+          2.1,
+          9.624,
+          105.0,
+          262.0
+        ],
+        [
+          13.175,
+          9.624,
+          421.0,
+          315.0
+        ],
+        [
+          2.229,
+          2.074,
+          105.0,
+          555.0
+        ],
+        [
+          13.243,
+          2.074,
+          432.0,
+          558.0
+        ],
+        [
+          7.355,
+          2.97,
+          270.0,
+          525.0
+        ]
+      ],
+      "projection": [
+        [
+          39.492856,
+          1.623141,
+          21.326975
+        ],
+        [
+          12.009215,
+          -38.920694,
+          639.532852
+        ],
+        [
+          0.020041,
+          0.006255,
+          1.0
+        ]
+      ],
+      "reading": "[x, height, u, v] in metres and top-left pixels. Divide H[x,height,1] by the third coordinate. The wall-plane approximation ignores projecting piers and inset glass. The overlay with the central arch at x=7.59 missed the crown by 9.5 px horizontally. Moving the opening and door to 7.355 and allowing the low grilles to sit slightly right of the tall lights gives 17 fit controls at median 3.4 px, max 8.9 px at the peak. Three springs, two grille heads and lintel top check at 1.6–5.1 px. Fit diagnostics, not an independent camera calibration. The lintel reading אמונת ישראל and numerals were checked in a magnified preview crop."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "Metres rightward from ring[0] toward ring[1], depth d inward. Grade 7.61 m, median of 15 class 2 returns in 0<x<14 and -5<d<0. Model on the detailed sidewalk at -0.68 m.",
+    "section": "Cauchy robust planar fits, scale 0.09 m, classes 1 and 17 between 2 and 30 m above grade, 1<d<24.6. Reserve 2 m depth strips where floor(d/2) modulo 5 equals 1. The planes intersect near x=7.744 at d=12. Simplify to a level ridge at 17.94 and skew the left eave with the rear corner. Cap heights near x=4 and 11.5 reach about 15.8, below the roof peak.",
+    "columns": "[x0,x1,n, fitted h=ax+bd+c, reserve n, reserve median absolute error m, reserve n within 0.5 m, simplified slope median error m (all), simplified n within 0.5 m (all)]",
+    "planes": [
+      [
+        1,
+        7.49,
+        463,
+        [
+          0.88,
+          -0.001,
+          11.138
+        ],
+        121,
+        0.083,
+        116,
+        0.085,
+        432
+      ],
+      [
+        8.3,
+        14.1,
+        407,
+        [
+          -0.868,
+          -0.003,
+          24.69
+        ],
+        101,
+        0.075,
+        97,
+        0.072,
+        389
+      ]
+    ]
+  },
+  "caveats": [
+    "One 2011 photograph. No present-day or rear elevation claim. Side and back walls are plain closures.",
+    "Glass colors and motifs, entry carving, grilles and profiles simplified. Unreadable small details omitted. Right-hand glass inferred in part from the left.",
+    "Roof planes describe the large slopes, not small fixtures, cap details or trim depth. The in-city taxi covers part of the lower right bay."
+  ]
+}

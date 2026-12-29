@@ -1,0 +1,107 @@
+{
+  "bin": 5107516,
+  "address": "Billiou-Stillwell-Perine House, Staten Island",
+  "tile": [
+    4819,
+    6167
+  ],
+  "feature": 2475322120,
+  "bbl": "5032990010",
+  "ring": [
+    [
+      -17906,
+      29584
+    ],
+    [
+      -17928,
+      29612
+    ],
+    [
+      -17917,
+      29621
+    ],
+    [
+      -17932,
+      29641
+    ],
+    [
+      -17922,
+      29649
+    ],
+    [
+      -17901,
+      29622
+    ],
+    [
+      -17906,
+      29619
+    ],
+    [
+      -17896,
+      29607
+    ],
+    [
+      -17906,
+      29599
+    ],
+    [
+      -17898,
+      29590
+    ]
+  ],
+  "identity": "The Commons subject (spelled Billou in the caption) and camera location west of the house match this offset shell on lot 5032990010. The plaster gable, two dormers, steep brick-ended section with a high stack and low clapboard end register in sequence against the measured roofs. Match just the ten-vertex building part, not the complete tile feature.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Perine-house.JPG",
+      "credit": "Dmadeo",
+      "date": "2008-07-19",
+      "license": "CC BY-SA 3.0",
+      "sha256": "3d628b3f97ba6254a4441347dbdd57f317a57ef21f7e8ac301f01f4b39a247e6",
+      "size": [
+        960,
+        720
+      ],
+      "observed": "Street view from the southwest. Four red-shuttered openings and a shaded recess beneath a projecting cover at left. Two white dormers cut the weathered shingles. Broad white gable with two small attic holes and two larger openings behind shrubs. One visible shuttered sash right of the tree, below a very steep roof with brick end and broad stack. The lower white clad wing shows two divided windows with red louvered shutters, a pale end door and two smaller shuttered lights above."
+    }
+  ],
+  "fit": {
+    "frame": "Metres southwest from the east end of the long street wall; d increases into the lot. Widths and slopes rounded locally. Preserve the inset court, shorter first roof, long rear skirt behind the dormers, high ridge and lower western wing.",
+    "projection": "Approximate pinhole fit using wall ends, dormers, chimney and ridge peaks, weighted toward the EXIF 38 mm equivalent. Camera (x,h,d) ≈ (37.7,1.24,−9.16), f≈972 px. Plaster peak (305,262) vs (307,257). High stack (621,147) vs (609,139). Dormer peaks at (97,300), (157,276) vs (98,304), (157,288); right dormer obscured by foliage. Plaster gable openings at d=1.53,5.10 below and 2.12,4.60 above: projected heads (243,420), (368,419), (264,332), (350,337). Right clapboard wing: heads (632,414), (709,408) vs (631,415), (710,407). End door head (868,394) vs (871,398). Partly hidden upper right sash less certain by ~15 px.",
+    "grade": "USGS NY_NewYorkCity EPT. Median of 58 class 2 points in the court (16.5<x<27.5, 2<d<6) = 23.555 m. Median at long front 24.10 m (55, 0<x<16, −4<d<−0.5). Flattened to the viewer sidewalk at −0.68, with a deeper foundation reaching the lower lot plane.",
+    "survey": "Class 1 returns. Broad ridges at d≈2.3, 3.3, 9.46 and 9.8. Piecewise linear profiles (depth, height relative to court) anchored to sections and robust two-slope fits. For example the steep roof gave absolute peak 31.64 m, slopes +1.47/−1.50. Four high returns near x=21.0–21.9, d=9.2–10.0 rise to 32.43; the two white dormers align with high groups at x≈8.94 and 13.44, d≈0.6–1.5. Hood: a band near 3.1 m for 5.9<x<8.7, −2<d<0. A second projection further left is uncertain.",
+    "meshCheck": "Vertical packed triangle rays on every fifth record by complete crop index within the following interior masks [min x,max x,min d,max d]. Of 90 rays, 90 intersect, median absolute error 0.086 m, 78 within 0.25 m, 81 within 0.5 m. The nine large misses are high returns 6–12 m above the model, consistent with canopy. This subset was excluded from initial robust fits but visible in the section review, not a blind test.",
+    "masks": [
+      [
+        0.35,
+        5,
+        0.1,
+        4.25
+      ],
+      [
+        5.55,
+        11.8,
+        0.15,
+        9.6
+      ],
+      [
+        12.4,
+        15.95,
+        0.15,
+        6.1
+      ],
+      [
+        12.7,
+        21.5,
+        6.48,
+        12.25
+      ],
+      [
+        22.3,
+        27.25,
+        6.8,
+        12.1
+      ]
+    ]
+  },
+  "caveats": "Single 2008 photograph. Trees hide the center and far left, parts of the two dormers, end lights and roofs; no claim for unseen windows or rear finish. Canopy supports, opening depths, shutter widths, lights, courses, exact pitch changes and brick pattern interpreted. No fence, plaque, hedge or garden reconstruction. The city surface drops in the court, exposing more foundation than in the photo. The end door and threshold are exterior detail only."
+}
