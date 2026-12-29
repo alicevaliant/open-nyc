@@ -430,7 +430,8 @@ export function paint(imagery) {
               if(h>lintel)ground=mix(vec3(.09,.15,.17),color*.63,step(.972,grid.y));
             }
             col=mix(ground,col,retreat);
-            indoors*=retreat;
+            // Beside a lobby or a rowhouse door the wall keeps its ordinary windows.
+            if(!(lobby && abs(u)>.38) && !(row && abs(u)>.32))indoors*=retreat;
             if(room)glow*=retreat;
             else if(row && abs(u)<.32)glow=mix(bay*stile*transom*(.16+.24*lit),glow,retreat);
           }
