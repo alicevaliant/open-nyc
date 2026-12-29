@@ -558,6 +558,8 @@ references, not embedded images; individual links, fit limits and credits:
 - 327 and 344 Westervelt Avenue: Peter Greenberg, June 2014 (descriptions
   give the 14th, EXIF the 15th), CC BY-SA 3.0 (surveys/5000494.json and
   5000820.json). Garden shapes and grading are approximate.
+- Woodrow United Methodist Church: Jim.henderson, 7 March 2009, public
+  domain per Commons (surveys/5079725.json).
 Photographs above are on Wikimedia Commons unless otherwise noted.
 https://creativecommons.org/publicdomain/zero/1.0/
 https://creativecommons.org/licenses/by-sa/3.0/

@@ -31,6 +31,7 @@ import house2000228 from '../surveys/2000228.json' with { type: 'json' }
 import house5000820 from '../surveys/5000820.json' with { type: 'json' }
 import house2000229 from '../surveys/2000229.json' with { type: 'json' }
 import house5000494 from '../surveys/5000494.json' with { type: 'json' }
+import woodrow from '../surveys/5079725.json' with { type: 'json' }
 
 const read = (path) => gunzipSync(readFileSync(new URL(`../public/${path}.gz`, import.meta.url)))
 const sites = new Map([
@@ -52,6 +53,7 @@ const sites = new Map([
   [house5000820, 'westervelt-344'],
   [house2000229, 'bertine-417'],
   [house5000494, 'westervelt-327'],
+  [woodrow, 'woodrow'],
   [house, 'joralemon'],
   [carriage, 'carriage-house'],
   [hall, 'abingdon'],

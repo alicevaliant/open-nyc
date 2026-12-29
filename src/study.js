@@ -47,9 +47,20 @@ import { draw as house2000229 } from './house-2000229.js'
 import spec2000229 from '../surveys/2000229.json' with { type: 'json' }
 import { draw as house5000494 } from './house-5000494.js'
 import spec5000494 from '../surveys/5000494.json' with { type: 'json' }
+import { draw as woodrow } from './woodrow.js'
+import woodrowSpec from '../surveys/5079725.json' with { type: 'json' }
 
 // An OFM feature may contain many buildings. Never transfer a survey to
 // another part, a buffered copy, or a different revision of the frontage.
+
+// The western tile clips the same church to a triangular sliver. Keep
+// its original indices for Geometry but draw the survey only in 4815.
+const woodrowClip = {
+  bin: woodrowSpec.bin,
+  feature: woodrowSpec.feature,
+  tile: [4814, 6170],
+  ring: [[-36800, 41991], [-36800, 41947], [-36815, 41953]],
+}
 const byTile = new Map()
 const individual = [
   [spec3002221, house3002221],
@@ -70,12 +81,13 @@ const individual = [
   [spec5000820, house5000820],
   [spec2000229, house2000229],
   [spec5000494, house5000494],
+  [woodrowSpec, woodrow],
   [joralemonSpec, joralemon],
   [carriageSpec, carriage],
   [abingdonSpec, abingdon],
 ]
 const drawing = new Map(individual.map(([spec, draw]) => [spec.bin, draw]))
-for (const spec of [library, ...terrace, ...individual.map(([spec]) => spec)]) {
+for (const spec of [library, woodrowClip, ...terrace, ...individual.map(([spec]) => spec)]) {
   const key = spec.tile.join(',')
   if (!byTile.has(key)) byTile.set(key, new Map())
   byTile.get(key).set(spec.bin, spec)
@@ -100,7 +112,7 @@ export function studiesFor(key) {
       start >= 0 &&
       spec.ring.every((pair, i) => match(points[(start + points.length - i) % points.length], pair))
     )
-      return (m) => drawStudy(m, spec)
+      return spec === woodrowClip ? () => {} : (m) => drawStudy(m, spec)
   }
 }
 

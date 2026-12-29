@@ -1,0 +1,47 @@
+{
+  "bin": 5079725,
+  "tile": [4815, 6170],
+  "feature": 2482519882,
+  "address": "Woodrow United Methodist Church, Woodrow Road, Staten Island",
+  "bbl": "5061100001",
+  "ring": [
+    [-36798, 41996],
+    [-36769, 41984],
+    [-36786, 41941],
+    [-36815, 41953]
+  ],
+  "identity": "NYC Landmarks designates the wood-frame church on lot 5061100001 as BIN 5079725 (1075 Woodrow Road in that register). OpenStreetMap way 248251988 identifies the same church and BIN but gives number 1101. Use the name, not a disputed street number. The Commons camera points north (heading 349 degrees; church center bears 341). The house at 1109 on another lot bears 278 degrees: reject the image association via its Wikidata tag. The 19 m map shell is not a measured roof.",
+  "photo": {
+    "url": "https://commons.wikimedia.org/wiki/File:Woodrow_U_Meth_Ch_Huguenot_jeh.JPG",
+    "credit": "Jim.henderson",
+    "license": "Public domain per Commons",
+    "date": "2009-03-07",
+    "size": [960, 1264],
+    "sha256": "24fec7a5fcf78b0c7cd16d38384e5a8505e8da4163cbe856ea497191cfaac412",
+    "observed": "From Woodrow Road, through leafless branches. Four tapering round columns span a broad flight. Two sets of paneled doors set back behind them, horizontal siding and two central plaques. Shallow stepped pediment. Three round-headed louver bays, a projecting cap, a second smaller square stage and pale tapering spire with a cross.",
+    "controls": "Approximate [x, height, depth, u, v] on the 960 px preview. Fit and visually compare the projected mesh; controls on the same photo are not independent validation.",
+    "points": [
+      [0.24, 1, 0.31, 300, 856],
+      [13.55, 1, 0.31, 798, 851],
+      [0.24, 6.3, 0.31, 301, 667],
+      [9.2, 6.3, 0.31, 630, 663],
+      [-0.47, 7.78, -0.43, 273, 607],
+      [6.9, 11.1, -0.43, 542, 478],
+      [4.65, 12, 0.28, 460, 461],
+      [4.24, 15.85, -0.12, 452, 325],
+      [9.5, 15.85, -0.12, 627, 323],
+      [5.58, 18.7, 1.04, 493, 257],
+      [6.88, 24.8, 2.36, 532, 120]
+    ]
+  },
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT, depths 0–8",
+    "frame": "Metres from ring[0] along the front toward ring[1]; positive depth into church. Renderer path at -0.90, adjacent grass at -1.78.",
+    "ground": 42.72,
+    "groundCount": 55,
+    "groundSample": "Median class 2 from 0 < x < 14.205 and -5 < depth < 0.",
+    "roof": "Least squares on class 1 and 17 in 5.8 < depth < 20.6 and 7.45 < h < 11.25, omitting the ridge strip 6.6–7.6. Trim residuals over 0.16 m between three fits. Left 7.853 + 0.464x - 0.010d; right 14.219 - 0.469x + 0.008d. Two simplified planes. Belfry ledges near 12, 16 and 18.7 m. Three high points at 24.45–24.80 m near x 7, d 2.3 constrain spire top, not cross height.",
+    "check": "Vertical rays onto packed model: 704/769 within 0.5 m, median absolute discrepancy 0.081 m. Class 1 and 17, 0.4 < x < 13.7, 0.22 < depth < 20.55, h > 6.5 m. Includes 537/538 behind depth 5.5. Only 67/125 in the tower region (4.4 < x < 9.4 and depth < 5.4): stacked ledges, walls and narrow spire do not all agree with the highest surface. Not a holdout."
+  },
+  "caveats": "One dated front view. Branches obscure the right rake and a column. Door depth, railings, trim, louver spacing, spire facets, cross and verge grades estimated. No invented side windows, plaque text or grave markers. The rear and sides are plain. The clipped triangle in tile 4814,6170 belongs to this same building."
+}
