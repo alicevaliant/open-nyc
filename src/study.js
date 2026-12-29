@@ -48,9 +48,11 @@ import spec2000229 from '../surveys/2000229.json' with { type: 'json' }
 import { draw as house5000494 } from './house-5000494.js'
 import spec5000494 from '../surveys/5000494.json' with { type: 'json' }
 import { draw as latimer } from './latimer.js'
+import { draw as lefferts } from './lefferts.js'
 import { draw as tredwell } from './tredwell.js'
 import { draw as keeper } from './keeper.js'
 import latimerSpec from '../surveys/4538072.json' with { type: 'json' }
+import leffertsSpec from '../surveys/3347228.json' with { type: 'json' }
 import tredwellSpec from '../surveys/1008785.json' with { type: 'json' }
 import keeperSpec from '../surveys/2018218.json' with { type: 'json' }
 import { draw as woodrow } from './woodrow.js'
@@ -88,6 +90,7 @@ const individual = [
   [spec2000229, house2000229],
   [spec5000494, house5000494],
   [latimerSpec, latimer],
+  [leffertsSpec, lefferts],
   [tredwellSpec, tredwell],
   [keeperSpec, keeper],
   [woodrowSpec, woodrow],

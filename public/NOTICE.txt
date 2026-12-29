@@ -570,6 +570,11 @@ references, not embedded images; individual links, fit limits and credits:
   Arnold Moses and Wohlfahrt Studio (public domain). Ajay Suresh, 15 June
   2019, CC BY 2.0; Epicgenius, 1 June 2023, CC BY-SA 4.0
   (surveys/1008785.json).
+- Lefferts Historic House: E.P. MacFarland, HABS, June 1936, and
+  Jim.henderson, February and March 2009, public domain per Commons;
+  Elisa Rolle, 2 October 2011, and Jared Kofsky, 27 July 2013,
+  CC BY-SA 3.0; Epicgenius, 28 February 2019, CC BY-SA 4.0
+  (surveys/3347228.json).
 Photographs above are on Wikimedia Commons unless otherwise noted.
 https://creativecommons.org/publicdomain/zero/1.0/
 https://creativecommons.org/licenses/by/2.0/

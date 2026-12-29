@@ -1,0 +1,183 @@
+{
+  "bin": 3347228,
+  "tile": [4825, 6162],
+  "feature": 2418376170,
+  "ring": [
+    [7473, 12161],
+    [7452, 12172],
+    [7461, 12188],
+    [7459, 12189],
+    [7474, 12218],
+    [7501, 12203],
+    [7487, 12175],
+    [7482, 12178]
+  ],
+  "bbl": 3011170001,
+  "address": "Lefferts Historic House, Prospect Park, Brooklyn",
+  "identity": "NYC Landmarks identifies BIN 3347228 on park lot 3011170001. OSM way 241846626 shares about 93% of each footprint. This is the relocated house: HABS identifies the park site and former Flatbush Avenue address. Wing to the north, six dormers and east porch distinguish the house within the park lot.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Historic_American_Buildings_Survey,_E.P._MacFarland,_Photographer_June_1936,_ELEVATION,_VIEW_FROM_SOUTH_EAST._-_Lefferts_House,_Prospect_Park_(moved_from_563_Flatbush_Avenue),_HABS_NY,24-BROK,2-5.tif",
+      "credit": "E.P. MacFarland, HABS",
+      "date": "1936-06",
+      "license": "Public domain",
+      "sha256": "ae412954ec0f739bc876cbba1731e58769760f41d5502885103255dbec3bf67d",
+      "size": [960, 686],
+      "observed": "Southeast. South gable has two sashes at each of two levels with an arch above. Six round posts under the east roof."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Historic_American_Buildings_Survey,_E.P._MacFarland,_Photographer_June_1936,_EXTERIOR_VIEW,_FRONT_ENTRANCE._-_Lefferts_House,_Prospect_Park_(moved_from_563_Flatbush_Avenue),_HABS_NY,24-BROK,2-10.tif",
+      "credit": "E.P. MacFarland, HABS",
+      "date": "1936-06",
+      "license": "Public domain",
+      "sha256": "281b00106a9b487bf8ccff9ed7618706fde55024905b11b3a75732000f4ae9a2",
+      "size": [500, 689],
+      "observed": "Formal entrance. Six panels divided at the waist, knocker, looping sidelights, glazed transom, four pilasters and a fluted oval above."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Historic_American_Buildings_Survey,_E.P._MacFarland,_Photographer_June_1936,_FRONT_ELEVATION,_VIEW_FROM_EAST._-_Lefferts_House,_Prospect_Park_(moved_from_563_Flatbush_Avenue),_HABS_NY,24-BROK,2-2.tif",
+      "credit": "E.P. MacFarland, HABS",
+      "date": "1936-06",
+      "license": "Public domain",
+      "sha256": "375c24490a17a0cf89f270d65cf687281261ed85d541083a3af3d6ec83dccc89",
+      "size": [960, 685],
+      "observed": "East elevation. Three round-headed dormers in pedimented frames. Two sashes each side of the portal and three in the low wing. Shutters open. Iron fence in foreground."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Historic_American_Buildings_Survey,_E.P._MacFarland,_Photographer_June_1936,_FRONT_ELEVATION,_VIEW_FROM_NORTH_EAST._-_Lefferts_House,_Prospect_Park_(moved_from_563_Flatbush_Avenue)_HABS_NY,24-BROK,2-4.tif",
+      "credit": "E.P. MacFarland, HABS",
+      "date": "1936-06",
+      "license": "Public domain",
+      "sha256": "1f19ec828481fe9675ac7bac028a72567ee2585442dc6e17734530b9e275698f",
+      "size": [960, 685],
+      "observed": "Northeast. Low wing has a stack near its outer gable and two high shuttered openings. An attic arch in the higher gable."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Historic_American_Buildings_Survey,_E.P._MacFarland,_Photographer_June_1936,_REAR_ELEVATION,_VIEW_FROM_SOUTH_WEST._-_Lefferts_House,_Prospect_Park_(moved_from_563_Flatbush_Avenue),_HABS_NY,24-BROK,2-7.tif",
+      "credit": "E.P. MacFarland, HABS",
+      "date": "1936-06",
+      "license": "Public domain",
+      "sha256": "8e3d5ed28bde859c5e0a397c3c964995438e3d127f0690216cd5809004e4161d",
+      "size": [960, 682],
+      "observed": "Southwest. Three dormers at the back too. West door offset to the right of steps, with hanging lamp and extra window to the left."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Historic_American_Buildings_Survey,_E.P._MacFarland,_Photographer_June_1936,_REAR_ELEVATION,_VIEW_FROM_WEST._-_Lefferts_House,_Prospect_Park_(moved_from_563_Flatbush_Avenue),_HABS_NY,24-BROK,2-8.tif",
+      "credit": "E.P. MacFarland, HABS",
+      "date": "1936-06",
+      "license": "Public domain",
+      "sha256": "ab845f3636cfb1783a766a47a86c8346691353a2b262890a8b8ad5b4bd98b616",
+      "size": [960, 690],
+      "observed": "West. White projecting glazed vestibule with an off-center door. Dark vents under the eaves. Porch continues past the wing."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Lefferts_Home_snow_jeh.JPG",
+      "credit": "Jim.henderson",
+      "date": "2009-03-03",
+      "license": "Public domain",
+      "sha256": "8a6c63dccdebdea997afcba481604b2aa3f20e5b5681af727ffe677ed0beb28f",
+      "size": [960, 642],
+      "observed": "Snow. Open ramp along the south gable, green and white trim; porch fencing and angled handrails."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Lefferts_House_in_Brooklyn.JPG",
+      "credit": "Jared Kofsky",
+      "date": "2013-07-27",
+      "license": "CC BY-SA 3.0",
+      "sha256": "fe485e49411e7fc462b13bc5246be0b5781afe6da7b71b1a02a5cd69895a249d",
+      "size": [800, 600],
+      "observed": "West porch. Two open sash windows left of a simpler door. Round posts, hanging lantern and a metal handrail."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Lefferts_House_in_Prospect_Park..JPG",
+      "credit": "Jared Kofsky",
+      "date": "2013-07-27",
+      "license": "CC BY-SA 3.0",
+      "sha256": "eb1f7aff4559b377ac1d0ab18af3caace4666c83737d15e12c8f75baba6f27b3",
+      "size": [800, 600],
+      "observed": "West oblique. White pickets in front of a low glazed wing extension, partly hidden by leaves."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Lefferts_House_twilite_jeh.JPG",
+      "credit": "Jim.henderson",
+      "date": "2009-02-16",
+      "license": "Public domain",
+      "sha256": "2d4057c21cb88b14e947b833939b527f63c570ac451e95d38f3d673576e55426",
+      "size": [960, 876],
+      "observed": "West in winter. Three arched dormers. Central railing gap offset from door; shutters closed; ramp turns around the right corner."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Prospect_Park_(Brooklyn),_4.JPG",
+      "credit": "Elisa Rolle",
+      "date": "2011-10-02",
+      "license": "CC BY-SA 3.0",
+      "sha256": "0ab59f4a58697de65f9018a0cd8b41423a5f6653863a54912ec14ef210b074ce",
+      "size": [960, 643],
+      "observed": "Southwest. White posts under the ramp with a dark handrail and two lighter rails. Horizontal joints run across the gable."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Prospect_Park_(Brooklyn),_5.JPG",
+      "credit": "Elisa Rolle",
+      "date": "2011-10-02",
+      "license": "CC BY-SA 3.0",
+      "sha256": "4e5476ac0263aa289cfecf15246e4b1ccbd68dff89fd8799607e2e8eddb6a24a",
+      "size": [960, 643],
+      "observed": "East. Stepped and patterned door trim survives. Shutters closed in this view. Dark lantern, gray floor and broad open steps without side rails."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Prospect_Park_Brooklyn_Feb_2019_119.jpg",
+      "credit": "Epicgenius",
+      "date": "2019-02-28",
+      "license": "CC BY-SA 4.0",
+      "sha256": "d646aad7d025655469d8352c914b95a9f9bf4df37d4d6a91aea753b8017f716d",
+      "size": [960, 720],
+      "observed": "From the west. Two open sash windows and one shuttered window. Fenced yard and a path in front; trunk masks part of the porch."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:The_Lefferts_House_in_the_Park.JPG",
+      "credit": "Jared Kofsky",
+      "date": "2013-07-27",
+      "license": "CC BY-SA 3.0",
+      "sha256": "cffbb7f929b0ac38c8858ef5d07d4168767af9aaa3bba714e265f9f88a6d3789",
+      "size": [800, 600],
+      "observed": "East porch. Paneled green shutter, slender white posts with square bases, metal lantern and narrow gray deck boards."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Prospect_Park_Brooklyn_Feb_2019_110.jpg",
+      "credit": "Epicgenius",
+      "date": "2019-02-28",
+      "license": "CC BY-SA 4.0",
+      "sha256": "c27e37f407ad2d5fbcb73f1b21deb69eebde60afaaa942e7a4c0ba3636ffb851",
+      "size": [960, 720],
+      "observed": "Southwest. Wing on left confirms this is the rear relative to HABS. Ramp along the south gable, short attic arch and small white picket fence."
+    }
+  ],
+  "fit": {
+    "frame": "Metres: x from ring[5] toward ring[6], d perpendicular into the site and y above park grade. The 14.168 m edge is the east porch line, not the wall. Model park grade -1.56.",
+    "source": "USGS NY_NewYorkCity EPT, depths 0–8",
+    "ground": 27.4,
+    "groundCount": 126,
+    "groundSample": "Median class 2 within 0 < x < 14.168 and -6 < d < 0.",
+    "roof": "Class 1 and 17. East apron slope about 0.39, lower pitch 1.13, upper 0.37. Main ridge near d 7.17, y 9.24. Wing near d 8.11, y 7.38. Front and rear dormers read separately.",
+    "controls": "Approximate [x,y,d,u,v] controls for HABS east elevation 2-2, 960 by 685. Pixel origin top left. Chimney centers and eaves approximate. Mean projected distance 5.2 pixels on these 15 controls.",
+    "points": [
+      [0.12, 10.63, 7.12, 253, 243],
+      [13.94, 10.59, 7.12, 608, 251],
+      [-0.13, 4.17, -0.24, 185, 394],
+      [14.31, 4.21, -0.24, 680, 395],
+      [0.21, 0.61, 0.11, 207, 517],
+      [14.02, 0.61, 0.11, 673, 515],
+      [2.83, 6.8, 1.41, 308, 321],
+      [7.12, 6.8, 1.41, 442, 322],
+      [11.34, 6.8, 1.41, 571, 324],
+      [7.12, 3.25, 2.41, 442, 431],
+      [7.12, 0.7, 2.41, 442, 505],
+      [22.56, 4.11, 2.4, 869, 409],
+      [22.13, 8.75, 8, 801, 307],
+      [3.12, 3.8, 0.13, 305, 408],
+      [11.23, 3.8, 0.13, 581, 408]
+    ],
+    "check": "673 of 679 heights within 0.5 m of the packed mesh top, median absolute difference 0.064 m. Class 1 and 17 between 3.4 and 11.3 m above grade. Union of (0,14.17) × (0,14.17) and [14.17,22.45) × (2.81,13.11) in x,d. In-sample."
+  },
+  "caveats": "Composite, not a record of present conditions. East follows HABS open shutters with later porch colors. West and ramp follow 2009–19. Window depths, joints, leadwork, rear extension and railings simplified. Yard, trees, historical iron fence, signage and interior not surveyed."
+}
