@@ -111,7 +111,7 @@ test('far windows and lamp pools exist only after dark, and no light is a textur
   // Everything new sits between #ifdef LIT and #endif, so a day view compiles none of it.
   const day = code.replace(/#ifdef LIT[\s\S]*?#endif/g, '')
   assert.equal(material.defines.LIT, undefined)
-  assert.doesNotMatch(day, /farWindows|lampPools|lampRoom/)
+  assert.doesNotMatch(day, /farWindows|lampPools|lowSun|lampRoom/)
   assert.doesNotMatch(farLights.replace(/\/\/.*$/gm, ''), /texture|\bfor\b|\bwhile\b|dFdx|dFdy|fwidth/)
 })
 

@@ -233,7 +233,7 @@ export function paint(imagery) {
           }
           col=mix(col,photo.rgb,photo.a);
         }
-        float glow=0.;
+        float glow=0.,gleam=0.;
         vec3 shopGlow=vec3(0.),home=vec3(0.),afar=vec3(0.);
         float indoors=0.;
         vec3 lampTint=vec3(1.,.77,.47);
@@ -329,6 +329,10 @@ export function paint(imagery) {
             afar=(1.-rooms)*farWindows(grid,aa,floor(color.rg*145.+.001)+vec2(pitchSeed,0.),occupancy,lampTint);
             // While the sun is still on a wall, nobody can tell a lamp is lit behind it.
             afar*=1.-dusk*smoothstep(.70,.94,light);
+          }
+          if(dusk>0. && panes>0. && role!=1.){
+            vec3 facing=cross(dx,dy);facing.y=0.;
+            gleam=panes*lowSun(ray,normalize(facing),grid,aa,floor(color.rg*145.+.001));
           }
           #endif
           col=mix(col,windowColor,panes*(glass?.94:.85));
@@ -441,7 +445,7 @@ export function paint(imagery) {
             }
             col=mix(ground,col,retreat);
             // Beside a lobby or a rowhouse door the wall keeps its ordinary windows.
-            if(!(lobby && abs(u)>.38) && !(row && abs(u)>.32)){indoors*=retreat;afar*=retreat;}
+            if(!(lobby && abs(u)>.38) && !(row && abs(u)>.32)){indoors*=retreat;gleam*=retreat;afar*=retreat;}
             if(room)glow*=retreat;
             else if(row && abs(u)<.32)glow=mix(bay*stile*transom*(.16+.24*lit),glow,retreat);
           }
@@ -464,13 +468,14 @@ export function paint(imagery) {
           }
           float shadow=layers.x*sunStrength*(1.-smoothstep(165.,245.,d));
           light*=1.-shadow*mix(.36,.43,dusk);
+          gleam*=1.-min(1.,1.35*shadow);
           col*=mix(vec3(1.),vec3(.87,.94,1.03),shadow);
         }
         vec3 shaded=col*light+vec3(.065,.085,.145)*max(0.,1.-light);
         // A rounded granite edge sees the open sky even when the street doesn't. Added, not
         // multiplied: it separates curb from gutter in shade and cannot blow out in sun.
         shaded+=ledge*vec3(.19,.215,.255);
-        vec3 evening=shaded*vec3(1.10,.80,.63)+vec3(.055,.026,.083);
+        vec3 evening=mix(shaded*vec3(1.10,.80,.63)+vec3(.055,.026,.083),vec3(1.62,1.06,.44),gleam);
         vec3 dark=shaded*vec3(.16,.23,.34)+vec3(.014,.022,.05);
         // Soft floodlighting for sculpted landmarks and painted storefront signs.
         if(abs(info.z-.25)<.01)dark+=shaded*vec3(.63,.59,.47);
