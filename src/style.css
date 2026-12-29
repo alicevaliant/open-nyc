@@ -1004,6 +1004,10 @@ dd {
   max-width: 90vw;
   box-shadow: 0 2px 12px #1121342b;
 }
+/* Nothing to say away from a named place. */
+#street-name:empty {
+  display: none;
+}
 .walking :is(#info, #altitude, #markers, #pin, #speed, #speed + .divider) {
   display: none;
 }
