@@ -1,0 +1,252 @@
+{
+  "bin": 2063175,
+  "tile": [
+    4830,
+    6149
+  ],
+  "feature": 2488789970,
+  "ring": [
+    [
+      26907,
+      -43667
+    ],
+    [
+      26881,
+      -43602
+    ],
+    [
+      26935,
+      -43579
+    ],
+    [
+      26942,
+      -43597
+    ],
+    [
+      26915,
+      -43608
+    ],
+    [
+      26917,
+      -43614
+    ],
+    [
+      26921,
+      -43615
+    ],
+    [
+      26927,
+      -43628
+    ],
+    [
+      26924,
+      -43631
+    ],
+    [
+      26927,
+      -43637
+    ],
+    [
+      26944,
+      -43629
+    ],
+    [
+      26952,
+      -43648
+    ]
+  ],
+  "bbl": 2048320020,
+  "address": "4100 Lowerre Place, Bronx",
+  "identity": "City record BIN 2063175, BBL 2048320020, 4100 LOWERRE PL, two floors. The mapped west wall runs 31.685 m parallel to Lowerre Place; the long south return borders East 229th Street. Both the map and city plan have unequal east wings separated by a notched recess. The mapped OSM library outline 277825677 overlaps the city shape in both directions (93%, 92%). Photograph caption gives 4100 Lowerre Place, the door bears 4100, and the camera geotag falls about 18 m west of the façade.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:NYPL_Bronx_Wakefield_Library_Bronx_IMG_2226_HLG.jpg",
+      "credit": "Hugo L. González",
+      "date": "2017-07-20",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        720
+      ],
+      "sha256": "096be4ce4d01ed847f05cf8106f61aa244d4b8a8718aa77ca6c7fb97f8363a11",
+      "observed": "Red brick above barred low lights, pale apron blocks under round-headed windows and a raised entrance at 4100. Paired green doors, divided fanlight, paired dark lanterns, central piers and inscribed frieze. Triangular pediment with brick field and pale circular book device. Multiple trees hide the windows. Iron balusters flank the stone steps behind parked cars.",
+      "frontControlsMetres": [
+        [
+          8,
+          8.24
+        ],
+        [
+          26,
+          8.24
+        ],
+        [
+          26,
+          0
+        ],
+        [
+          8,
+          0
+        ]
+      ],
+      "frontControlsPx": [
+        [
+          82,
+          317
+        ],
+        [
+          902,
+          268
+        ],
+        [
+          932,
+          650
+        ],
+        [
+          57,
+          644
+        ]
+      ],
+      "openingsPx": [
+        [
+          0,
+          395,
+          64,
+          528
+        ],
+        [
+          162,
+          387,
+          224,
+          523
+        ],
+        [
+          356,
+          378,
+          459,
+          558
+        ],
+        [
+          613,
+          370,
+          684,
+          517
+        ],
+        [
+          804,
+          359,
+          887,
+          514
+        ]
+      ],
+      "reading": "Estimated plane [x,height] across the visible centre, anchored by parapet height, step and approximate grade. Photo bounds [left,top,right,bottom] at midpoints cover four arches and portal; left arch clipped, branches mask parts of three. Adjusted pier positions and common spring after overlay. Projected packed jamb, crown and sill extents on that plane: median absolute displacement 0.74 px, maximum 3.34 px over 20 marks. Fit to selected marks, not a check on depth or unseen corners."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "Metres from northwest corner, x south along Lowerre Place and d perpendicular inward. Bounds open.",
+    "ground": 47.4,
+    "grade": "Median of 210 class 2 returns at x 0–31.685 and d −7 to −1; 10th–90th percentiles 47.299–47.52 m. Viewer grade flat.",
+    "zones": [
+      [
+        [
+          1,
+          31,
+          1,
+          6
+        ],
+        337,
+        7.36,
+        0.07,
+        337
+      ],
+      [
+        [
+          1,
+          5,
+          6,
+          21
+        ],
+        146,
+        7.36,
+        0.06,
+        130
+      ],
+      [
+        [
+          26.5,
+          31,
+          8,
+          15
+        ],
+        71,
+        7.36,
+        0.075,
+        71
+      ],
+      [
+        [
+          29,
+          31,
+          15,
+          25
+        ],
+        43,
+        7.38,
+        0.04,
+        43
+      ],
+      [
+        [
+          10.3,
+          22.3,
+          10.1,
+          12.9
+        ],
+        77,
+        9.15,
+        0.075,
+        77
+      ],
+      [
+        [
+          13.5,
+          19.2,
+          13,
+          14.5
+        ],
+        18,
+        9.16,
+        0.075,
+        18
+      ],
+      [
+        [
+          6.2,
+          7.9,
+          7.5,
+          12.5
+        ],
+        18,
+        9.485,
+        0.26,
+        17
+      ],
+      [
+        [
+          24.4,
+          27.6,
+          16.2,
+          17.8
+        ],
+        11,
+        9.68,
+        0.18,
+        11
+      ]
+    ],
+    "validation": "Rows are [x0,x1,d0,d1], count, median rise, median absolute holdout error, number within 0.5 m. Withhold 2 m squares grouped by (floor(x/2)+2 floor(d/2)) mod 5, predicting each point once from the remaining median in its zone. Four main samples, two raised central, then sparse high groups on each wing. Not validation of extents or trim.",
+    "edges": "23 returns between 7.94 and 9.99 m at x 4–31, d −0.25 to 0.55 give 8.24 m median. At x 10–22, d 8.85–9.75, 20 over 9.4 m give 9.845 m. Model parapets higher than roof surfaces.",
+    "steps": "At x 15.75, d −3.94 and −3.03, rises 0.31 and 0.82 m. At x 15.97, d −2.14, rise 1.31 m. At x 16.74, d −0.94, rise 2 m. Fit a short upper landing and steps, not a measured tread survey."
+  },
+  "caveats": "The outermost arch on each side is inferred by continuing the photographed rhythm. Foliage and vehicles obscure sash divisions, lower grilles, lamps and steps. Stair depth and heights use sparse points. Frieze, roundel, masonry and metalwork simplified. No fence, plantings or posters. Side and rear walls continue the principal materials without guessed openings. Laser-supported upper volumes have approximate boundaries and unknown use."
+}

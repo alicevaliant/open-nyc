@@ -1,0 +1,340 @@
+{
+  "bin": 1004283,
+  "tile": [
+    4824,
+    6159
+  ],
+  "feature": 2418223390,
+  "ring": [
+    [
+      3719,
+      -1523
+    ],
+    [
+      3731,
+      -1518
+    ],
+    [
+      3756,
+      -1581
+    ],
+    [
+      3743,
+      -1585
+    ]
+  ],
+  "bbl": 1003500078,
+  "address": "180 Stanton Street, Manhattan",
+  "identity": "Stanton Street Shul. The Commons filename and caption identify 180 Stanton. NYC footprint BIN 1004283, BBL 1003500078, 180 STANTON ST, year 1913 agrees with the lintel. The short south edge between two taller buildings faces the mapped Stanton Street west of Attorney. The separate polygon in the same tile feature is across the road.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Stanton-street-shul-180-stanton.jpg",
+      "credit": "Americasroof",
+      "date": "2009-04-03",
+      "license": "CC BY 3.0",
+      "sha256": "4dc63471238c8b114f238b9a62ce47a77210287ef64ca3dfb9551d80fff3e095",
+      "size": [
+        330,
+        667
+      ],
+      "observed": "From across Stanton looking toward the north side. Pale tan brick between taller party walls. Three glazed ochre doorways behind a peaked iron gate; paired lamps on the middle piers, ERECTED 1913 lintel, two rows of rings in the fence. Dark round window with horizontal bars between two rectangular windows. Dentilled cornice and triangular pediment, upper wheel with radial coloured panes between arch heads with blind arcades below. Three coping panels; six-point motifs on the central panel, wheel and gate.",
+      "frontControlsPx": [
+        [
+          41,
+          98
+        ],
+        [
+          295,
+          4
+        ],
+        [
+          325,
+          638
+        ],
+        [
+          25,
+          630
+        ]
+      ],
+      "openingMarksPx": {
+        "parapet": [
+          [
+            [
+              38,
+              155
+            ],
+            [
+              300,
+              76
+            ]
+          ],
+          [
+            [
+              37,
+              170
+            ],
+            [
+              300,
+              89
+            ]
+          ]
+        ],
+        "cornice": [
+          [
+            [
+              30,
+              339
+            ],
+            [
+              312,
+              285
+            ]
+          ],
+          [
+            [
+              30,
+              360
+            ],
+            [
+              314,
+              319
+            ]
+          ]
+        ],
+        "pediment": [
+          [
+            [
+              79,
+              321
+            ],
+            [
+              150,
+              245
+            ],
+            [
+              232,
+              294
+            ]
+          ]
+        ],
+        "upperRose": [
+          [
+            [
+              124,
+              201
+            ],
+            [
+              158,
+              152
+            ],
+            [
+              195,
+              188
+            ],
+            [
+              158,
+              233
+            ]
+          ]
+        ],
+        "lowerRose": [
+          [
+            [
+              133,
+              403
+            ],
+            [
+              160,
+              366
+            ],
+            [
+              188,
+              398
+            ],
+            [
+              160,
+              435
+            ]
+          ]
+        ],
+        "door": [
+          [
+            [
+              55,
+              492
+            ],
+            [
+              97,
+              491
+            ],
+            [
+              120,
+              488
+            ],
+            [
+              201,
+              485
+            ],
+            [
+              231,
+              484
+            ],
+            [
+              286,
+              480
+            ]
+          ]
+        ],
+        "lowerWindows": [
+          [
+            [
+              63,
+              365
+            ],
+            [
+              96,
+              362
+            ],
+            [
+              96,
+              465
+            ],
+            [
+              63,
+              467
+            ]
+          ],
+          [
+            [
+              237,
+              340
+            ],
+            [
+              278,
+              332
+            ],
+            [
+              282,
+              451
+            ],
+            [
+              238,
+              453
+            ]
+          ]
+        ],
+        "upperWindows": [
+          [
+            [
+              67,
+              204
+            ],
+            [
+              83,
+              181
+            ],
+            [
+              99,
+              197
+            ],
+            [
+              98,
+              262
+            ],
+            [
+              65,
+              270
+            ]
+          ],
+          [
+            [
+              227,
+              160
+            ],
+            [
+              248,
+              133
+            ],
+            [
+              268,
+              149
+            ],
+            [
+              271,
+              228
+            ],
+            [
+              230,
+              235
+            ]
+          ]
+        ],
+        "piers": [
+          [
+            [
+              30,
+              390
+            ],
+            [
+              53,
+              389
+            ],
+            [
+              97,
+              388
+            ],
+            [
+              120,
+              384
+            ],
+            [
+              199,
+              376
+            ],
+            [
+              229,
+              370
+            ],
+            [
+              281,
+              363
+            ],
+            [
+              315,
+              357
+            ]
+          ]
+        ]
+      },
+      "reading": "Mapped four corners to 5.884 × 11.13 m, with the lower two corners estimated behind the gate. Projected 32 packed aperture edge points (door heads and windows, wall plane only) onto the preview; median 1.31 px, worst 5.78 px at right edge of upper wheel. Lowering the right arch sill 23 mm reduced its outer error from 2.15 to 0.92 px. Pediment and cornice marks are for projecting trim, not used for the error figure."
+    }
+  ],
+  "fit": {
+    "coping": 11.13,
+    "slope": [
+      10.445,
+      -0.01966,
+      0.04619,
+      19
+    ],
+    "lifts": [
+      [
+        1.2,
+        3.4,
+        11.6,
+        13.65,
+        11.06
+      ],
+      [
+        1.2,
+        2.98,
+        19.15,
+        21.25,
+        10.99
+      ]
+    ],
+    "source": "USGS NY_NewYorkCity EPT levels 0–8; metres from west seam, x along Stanton and d inward. Class 2 grade 7.00 m median (7 returns, 0<x<5.884, -4<d<-1). Class 1 and 17 elevations relative to this grade. Coping median of 13 returns above 11 m, 0.3<x<5.5, -0.5<d<0.21.",
+    "profile": "slope = [intercept, fall, change in slope, crease depth]. Soft-L1 fit (scale 0.04 m) with break at d=19. Inset 0.6<x<4.5, 1<d<27; trained on 248 returns. On 55 withheld returns (floor(2d) mod 5 = 0), median absolute error 0.062 m, 47 within 0.5 m for sloping deck alone. Two high concentrations represented by low boxes: lifts = [x0,x1,d0,d1,median], 23 and 21 samples, no separate holdout."
+  },
+  "caveats": "The gate masks the foot of the wall. Gate setback and ironwork, colours, carved details and relief depths are estimates; the small sign is omitted. The wheel pattern is simplified. Side and rear elevations plain. Roof edge extrapolated over mixed lower returns in the last two metres. Function and shape of the two raised roof elements unknown."
+}

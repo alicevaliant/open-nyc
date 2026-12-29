@@ -1,0 +1,138 @@
+{
+  "bin": 1014970,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 2418449550,
+  "ring": [
+    [
+      1710,
+      -7656
+    ],
+    [
+      1696,
+      -7631
+    ],
+    [
+      1729,
+      -7613
+    ],
+    [
+      1723,
+      -7603
+    ],
+    [
+      1727,
+      -7601
+    ],
+    [
+      1746,
+      -7636
+    ]
+  ],
+  "bbl": "1008000005",
+  "address": "255 Seventh Avenue, Manhattan",
+  "identity": "The Japanese American United Church. The church name is legible on the grille and 255 over the north door. The 12.97 m side between the 14 m and 46 m map shells faces Seventh Avenue. The Commons camera (40.745083, -73.995083) projects to x=14.00, depth=-26.00 m in frontage coordinates, on the opposite side toward the right, consistent with the visible openings and neighbors.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Japanese_American_United_Church,_Manhattan,_New_York,_US.jpg",
+      "credit": "Clyde Charles Brown",
+      "date": "2025-07-17",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "size": [
+        960,
+        640
+      ],
+      "sha256": "5bb776ea080081c378da0eec2e3b9d8ccd43fcc5777ab01ac087c621e53762a6",
+      "observed": "Tan brick front. Narrow left pier with a high dark cross, vent, paired dark fixtures, number and recessed entrance. Seven paired lights in each of two dark ribbons separated by pale panels. Four dark fixtures across the lower brick wall above a grille with a light-edged cross, lettering and three framed notices. A second, narrower dark entry at right. People and a van interrupt the view at grade.",
+      "corners": [
+        [
+          194,
+          77
+        ],
+        [
+          665,
+          21
+        ],
+        [
+          672,
+          579
+        ],
+        [
+          176,
+          561
+        ]
+      ],
+      "controls": [
+        [
+          3.32,
+          11.564,
+          301,
+          134
+        ],
+        [
+          12.363,
+          11.564,
+          642,
+          98
+        ],
+        [
+          3.32,
+          6.489,
+          296,
+          319
+        ],
+        [
+          12.363,
+          6.489,
+          642,
+          302
+        ],
+        [
+          7.18,
+          2.55,
+          433,
+          467
+        ],
+        [
+          1.633,
+          10.349,
+          242,
+          180
+        ],
+        [
+          11.178,
+          2.31,
+          594,
+          476
+        ],
+        [
+          12.328,
+          2.31,
+          642,
+          476
+        ],
+        [
+          0.578,
+          2.31,
+          198,
+          478
+        ],
+        [
+          2.259,
+          2.31,
+          255,
+          477
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "frame": "Metres along front from left, depth positive into building, heights above sidewalk.",
+    "projection": "Planar 12.968 × 13.48 m wall matched to four estimated corners clockwise from upper left. Controls [x,h,u,v] at ribbon edges, crosses and lintels. After adjusting the common lintel height, the ten marks reproject within 3.3 pixels at 960 × 640. Not independent validation.",
+    "roof": "USGS NY_NewYorkCity EPT. 13 class-2 returns 1–5 m in front give median elevation 10.73 m. The front parapet uses the 13.48 m cluster at depths 0.4–1.2. Roof at 12.45 m (front interior median 12.49 on 100 returns and central rear 12.42 on 135). Two raised clusters approximated as boxes at 14.94 and 16.38 m; interior patch medians 14.92 on 18 and 16.31 on 19. Over x=0.75–11.75, depth=2–15.95 m, 353 returns differ from the piecewise model by median 0.05 m, 95.5% within 0.5 m, in sample. Rear steps down near depth 16.37 m; 20 returns in depth 17–18 m, x=0.5–11.8, give median 5.74 m."
+  },
+  "caveats": "Rear wing level continued across the small spur despite mixed returns alongside a taller neighbor. Raised roof shapes and depths of doors, lights and grille estimated. No attempt to reconstruct the interior, hidden walls, exact notices or temporary street banner."
+}

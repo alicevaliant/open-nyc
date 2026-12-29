@@ -1,0 +1,331 @@
+{
+  "bin": 1078965,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 388681950,
+  "ring": [
+    [
+      -1369,
+      2578
+    ],
+    [
+      -1406,
+      2589
+    ],
+    [
+      -1404,
+      2615
+    ],
+    [
+      -1367,
+      2606
+    ],
+    [
+      -1362,
+      2627
+    ],
+    [
+      -1358,
+      2626
+    ]
+  ],
+  "bbl": 1000070035,
+  "address": "54 Pearl Street, Manhattan",
+  "identity": "Fraunces Tavern building. Map house number 54 and POI 2780535892 at (−1385,2597) inside the single matched outline on BBL 1000070035. The long edge parallels Pearl, meeting Broad at the two-color corner; the preview looks southeast at these two fronts.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Frauncestavern.JPG",
+      "credit": "Jim.henderson",
+      "license": "Public domain (PD-self)",
+      "date": "2008-04-09",
+      "size": [
+        960,
+        736
+      ],
+      "sha256": "da1a1f0211927920a9335e01bef514c8b01cef8744046adb0420eba687789e57",
+      "observed": "The portico is on the longer red wall at left. Five axes there including the central entry; five on the buff wall at right. Three ranks of pale small-pane sashes. Red splayed heads on buff brick, light band above the first rank, low basement lights, plaque, projecting bracketed cornice. Light columns, stairs with iron rails, dark balcony rail. Two dormers per wall, box units on the right, red sloping roof, white open parapet, tall brick stacks.",
+      "corniceToGradePx": [
+        [
+          [
+            155,
+            319
+          ],
+          [
+            447,
+            239
+          ],
+          [
+            441,
+            612
+          ],
+          [
+            145,
+            595
+          ]
+        ],
+        [
+          [
+            447,
+            239
+          ],
+          [
+            772,
+            303
+          ],
+          [
+            780,
+            590
+          ],
+          [
+            441,
+            612
+          ]
+        ]
+      ],
+      "upperAxesPx": [
+        [
+          [
+            192,
+            326
+          ],
+          [
+            232,
+            317
+          ],
+          [
+            277,
+            305
+          ],
+          [
+            332,
+            291
+          ],
+          [
+            389,
+            275
+          ]
+        ],
+        [
+          [
+            515,
+            267
+          ],
+          [
+            575,
+            281
+          ],
+          [
+            630,
+            292
+          ],
+          [
+            681,
+            302
+          ],
+          [
+            729,
+            311
+          ]
+        ]
+      ],
+      "openingCornersPx": [
+        [
+          [
+            [
+              183,
+              327
+            ],
+            [
+              199,
+              375
+            ],
+            [
+              266,
+              303
+            ],
+            [
+              287,
+              357
+            ],
+            [
+              377,
+              274
+            ],
+            [
+              402,
+              331
+            ]
+          ],
+          [
+            [
+              179,
+              404
+            ],
+            [
+              195,
+              457
+            ],
+            [
+              264,
+              391
+            ],
+            [
+              285,
+              443
+            ],
+            [
+              374,
+              373
+            ],
+            [
+              400,
+              433
+            ]
+          ],
+          [
+            [
+              175,
+              500
+            ],
+            [
+              192,
+              553
+            ],
+            [
+              372,
+              488
+            ],
+            [
+              399,
+              552
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              501,
+              266
+            ],
+            [
+              526,
+              331
+            ],
+            [
+              671,
+              300
+            ],
+            [
+              690,
+              352
+            ],
+            [
+              718,
+              310
+            ],
+            [
+              737,
+              358
+            ]
+          ],
+          [
+            [
+              501,
+              370
+            ],
+            [
+              526,
+              431
+            ],
+            [
+              720,
+              396
+            ],
+            [
+              739,
+              447
+            ]
+          ],
+          [
+            [
+              501,
+              488
+            ],
+            [
+              531,
+              549
+            ],
+            [
+              723,
+              495
+            ],
+            [
+              742,
+              549
+            ]
+          ]
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "pearl": {
+      "axes": [
+        2.8,
+        5.7,
+        8.67,
+        11.81,
+        14.81
+      ],
+      "width": 1.36,
+      "cellar": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    "broad": {
+      "axes": [
+        2,
+        3.95,
+        5.89,
+        7.84,
+        9.81
+      ],
+      "width": 0.87,
+      "cellar": [
+        1,
+        3
+      ]
+    },
+    "rows": [
+      [
+        1.55,
+        3.34
+      ],
+      [
+        4.92,
+        6.69
+      ],
+      [
+        7.81,
+        9.58
+      ]
+    ],
+    "belt": 4.31,
+    "head": 4.01,
+    "cornice": 10.1,
+    "eave": 11.1,
+    "cap": 15.04,
+    "court": 7.52,
+    "tail": 10.87,
+    "projection": "Two independent homographies, from underside of cornice down to estimated pavement, top left clockwise. Pearl 17.47 m wide, Broad 11.80 m. Openings in pairs of opposite corners, top to bottom; fit common sill and head levels, with different widths per face to account for the map skew. Top and bottom left controls adjusted to improve stack alignment behind the car. Cornice underside estimated from roof edge.",
+    "frame": "USGS NY_NewYorkCity EPT 0–8. Metres from east end of Pearl, x right toward Broad and d into lot. Grade 1.73 m median of 68 class 2 points 0<x<17.47, −8<d<−1. s = inward normal distance from Broad.",
+    "check": "Class 1 comparisons on the fit data, not holdout: min(11.1+1.12d,11.1+1.29s,15.04). Pearl 3<x<14, 0.4<d<3.45: median absolute error 0.18 m, 41/55 within 0.5 m. Broad 4<d<11, 0.4<s<3: 0.28 m, 19/26. Upper deck 3.7<d<11.4, s>3.7, x>3, x>11.5 or d<5.8: 0.05 m, 45/50. Surface simplified to straight breaks at d=3.45 and s=3.04.",
+    "returns": "Court median 7.52 m (37 class 1 points, 4<x<9 and 8<d<11.5); narrow tail mixed, median 10.865 m of 16 class 1 points at 13.2<d<21.65 inset 0.2–1.6 m along x from west edge. Front stack 6 returns above 14 m at 15.5<x<17 and 0<d<2, median 16 m. Two near 18 m by rear edge and three near 16.4 m at court used loosely for back stacks, including class 17."
+  },
+  "caveats": "2008 appearance. Vehicle, poles and people mask parts of the base. Door and fanlight simplified; estimates for column spacing, railings, stair count and projection, cellar units, sash subdivision, and dormer and chimney positions. Roof deck edges and lower court generalized. Tail height especially uncertain (4.42–18.97 m spread); rear openings and lettering not reconstructed."
+}

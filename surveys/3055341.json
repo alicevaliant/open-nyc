@@ -1,0 +1,183 @@
+{
+  "bin": 3055341,
+  "tile": [
+    4825,
+    6161
+  ],
+  "feature": 32628530,
+  "bbl": "3019320001",
+  "address": "265 Lafayette Avenue, Brooklyn",
+  "ring": [
+    [
+      7127,
+      6290
+    ],
+    [
+      7159,
+      6285
+    ],
+    [
+      7151,
+      6233
+    ],
+    [
+      7119,
+      6239
+    ]
+  ],
+  "identity": "Apostolic Faith Church. Photo title, board and 265 on the canopy identify the site. OSM way 250356966 (Q4780631) overlaps the sole shell on BBL 3019320001 (95/94%). Lafayette runs along the south; the Commons camera projects to x = −7.57 m, z = +22.26 m, exposing the west face. Laser ridge, raised cap and canopy meet the south gable. City footprint has no address field value here.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Apostolic_Faith_Church_265_Lafayette_crop_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2010-08-22",
+      "license": "CC0 1.0",
+      "sha256": "5f7390b77dfe0c3674b0dec475691e12a0243051f8af5598c4595653f478b2a8",
+      "size": [
+        960,
+        877
+      ],
+      "observed": "White gable with dark stepped trim, small blind arcades, capped rectangular crest, round surround and square grille. Outer arched windows over quatrefoil panels and low lights. Top central triplet blind in the middle, taller middle head in triplet below. Projecting red canopy. Six pairs of openings along the west wall; first upper light shorter.",
+      "controls": "[x, h, u, v] metres and top-left preview pixels. Fit at z=0; corner and eave marks approximate, projections ignore relief. Packed projection showed low hoods on outer axes, raised 0.10 m. Check points: hood crowns, louver, left quatrefoil and central sill; in-sample, not independent.",
+      "anchors": [
+        [
+          0,
+          13.4,
+          242,
+          257
+        ],
+        [
+          14.66,
+          13.4,
+          807,
+          344
+        ],
+        [
+          5.5,
+          19.6,
+          481,
+          77
+        ],
+        [
+          9.16,
+          19.6,
+          603,
+          104
+        ],
+        [
+          0,
+          1.4,
+          257,
+          814
+        ],
+        [
+          14.66,
+          1.4,
+          828,
+          793
+        ],
+        [
+          7.33,
+          14.45,
+          550,
+          272
+        ],
+        [
+          7.33,
+          6.1,
+          564,
+          601
+        ],
+        [
+          7.33,
+          9.66,
+          561,
+          456
+        ]
+      ],
+      "projection": [
+        [
+          55.38562022,
+          1.68423001,
+          0.0,
+          250.18640284
+        ],
+        [
+          12.87112116,
+          -44.24931067,
+          0.0,
+          881.6101821
+        ],
+        [
+          0.01816435,
+          0.00694993,
+          0.0,
+          1.0
+        ]
+      ],
+      "checks": [
+        [
+          2.64,
+          12.54,
+          370,
+          322
+        ],
+        [
+          2.64,
+          8.74,
+          370,
+          477
+        ],
+        [
+          12.02,
+          12.54,
+          714,
+          368
+        ],
+        [
+          12.02,
+          8.74,
+          726,
+          503
+        ],
+        [
+          7.33,
+          14.48,
+          550,
+          272
+        ],
+        [
+          2.64,
+          5.21,
+          373,
+          635
+        ],
+        [
+          7.33,
+          6.04,
+          564,
+          601
+        ]
+      ],
+      "errorsPx": [
+        4.8,
+        0.8,
+        3.9,
+        5.1,
+        1.6,
+        3.2,
+        3.7
+      ],
+      "west": "Separate plane through estimated eave/base corners (241,280), (257,816), (117,527), (125,795), front to back. Sill centers u=235,208,185,164,148,135; inferred spacing grows uncertain towards the rear."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. From ring[0], x along frontage, d inward; heights over 23.54 m (31 class 2 points with 1<x<13.6 and d<−7 in scan crop; P10–90 23.40–23.68). Adopt −0.90 for the modeled near walkway. Raised yard: class 2 median 24.94 m, n=19 at 1<x<13.6 and −5<d<−1.",
+    "roof": "Class 1, 1<d<22.3. Least squares; hold out floor(d/2) mod 5 = 2, then refit all. West (0.8≤x<7; 169): 12.881 + 0.7456x − 0.0043d, 29 held out median absolute error 0.07 m. East (7.7<x<13.9; 221): 23.946 − 0.7515x − 0.0006d, 38 held out median 0.04 m. All 67 within 0.5 m. Roof vertices approximate the intersection.",
+    "crest": "18 returns above 42.6 m at 5<x<10 and −1<d<1: 19.60 m median over street. Awning returns near d=−8.6 reach 4.22 m versus 5.36 m near d=−0.6."
+  },
+  "caveats": [
+    "The 2010 crop hides much of the entrance and steps. Railing, planting, stair, door, armature and wall relief are approximations. No temporary signage or occupants.",
+    "East and rear walls unobserved and left plain. West spacing and distant bays approximate; the canopy is outside the wall-plane projection."
+  ]
+}

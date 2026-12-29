@@ -1,0 +1,210 @@
+{
+  "bin": 4031256,
+  "tile": [
+    4828,
+    6158
+  ],
+  "feature": 2418319100,
+  "ring": [
+    [
+      18179,
+      -7510
+    ],
+    [
+      18139,
+      -7517
+    ],
+    [
+      18136,
+      -7502
+    ],
+    [
+      18115,
+      -7505
+    ],
+    [
+      18110,
+      -7478
+    ],
+    [
+      18139,
+      -7473
+    ],
+    [
+      18138,
+      -7466
+    ],
+    [
+      18170,
+      -7460
+    ]
+  ],
+  "bbl": "4013320058",
+  "address": "58-02 41st Avenue, Queens",
+  "identity": "Woodside Community Church in the Commons caption; the 41st Avenue sign and west-facing portico place the view across 58th Street. The named Woodside Community Baptist Church way 280336997 covers 94% of the city footprint (94% converse). The two-story cross-gabled wing on the east and recessed nave to its west agree with the stepped plan and scan; the raised octagonal crown is at the outer end of that nave.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Woodsidecommunitychurch_2.jpg",
+      "credit": "WoodsideBaptist11377",
+      "date": "2016-06-16",
+      "license": "CC BY-SA 4.0",
+      "sha256": "df2bb384ae4255b142e87e7cb90ef3d035a089fee30eacdda1f57b1159cd32b9",
+      "size": [
+        960,
+        458
+      ],
+      "observed": "Red brick. Seven high sashes including a narrow central one along 41st; a three-light attic. Three upper windows on the gabled return, lower corner canopy. Three tall round-headed windows with fans and keystones beside the nave, two cooling units below. Pale columns, red door behind trees. Pale tower, teal dome and thin finial."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. Coordinates in metres: x along ring[0] to ring[1], d inward, y above sidewalk (model grade −0.68).",
+    "ground": 18.32,
+    "groundSample": "82 class 2 returns at x 0–18.38, d −9 to −2. P10–90 18.28–18.37. Ground beyond the west portico has the same median.",
+    "validation": "Rows [x min, x max, d min, d max, axis, n, intercept, slope, held-out median absolute error, count within 0.5 m]. Non-ground points >3 m in each inset rectangle. Least squares against named axis; hold out (floor(x/2)+floor(d/2)) mod 5 in turn. Tests the planes, not roof seams or details.",
+    "planes": [
+      [
+        0.8,
+        6,
+        6,
+        20,
+        "x",
+        162,
+        7.22,
+        0.519,
+        0.1,
+        153
+      ],
+      [
+        8.3,
+        13.7,
+        7,
+        19,
+        "x",
+        149,
+        12.341,
+        -0.245,
+        0.414,
+        88
+      ],
+      [
+        15,
+        18,
+        0,
+        2.5,
+        "d",
+        26,
+        7.319,
+        0.519,
+        0.096,
+        26
+      ],
+      [
+        15,
+        18,
+        3.6,
+        6.6,
+        "d",
+        22,
+        8.711,
+        -0.204,
+        0.273,
+        16
+      ],
+      [
+        15,
+        26,
+        7.5,
+        12.9,
+        "d",
+        164,
+        2.814,
+        0.61,
+        0.162,
+        159
+      ],
+      [
+        15,
+        26,
+        13.8,
+        19,
+        "d",
+        163,
+        18.319,
+        -0.578,
+        0.194,
+        158
+      ]
+    ],
+    "roof": "Ridge on nave at d 13.25, h 10.79. Wing has crossing slopes; use approximate ridge h 10.84 dropping at both ends, return 8.93. Crown returns above 12 m cluster around x 27.2, d 13.25, reaching 15.69. Dome to 15.77; finial unmeasured.",
+    "camera": "Pinhole fit to provisional [x,y,d,u,v] marks below, origin 50.499,2.0,−27.222; focal 935.33 px centered, yaw from d toward x −0.64472, elevation 0.13069 and clockwise roll 0.02628 rad. Largest control miss about 10.5 px. Projected packed edges on photo: narrowed front gable and shifted peak left, moved fanlight centres right. Remaining disagreement at the return and bases.",
+    "controls": [
+      [
+        0,
+        7.08,
+        0,
+        58,
+        252
+      ],
+      [
+        18.38,
+        7.08,
+        0,
+        273,
+        228
+      ],
+      [
+        18.55,
+        7,
+        6.7,
+        366,
+        251
+      ],
+      [
+        28.14,
+        6.98,
+        7.22,
+        546,
+        244
+      ],
+      [
+        18.38,
+        0,
+        0,
+        265,
+        390
+      ],
+      [
+        28.14,
+        0,
+        7.22,
+        541,
+        406
+      ],
+      [
+        27.2,
+        15.72,
+        13.25,
+        594,
+        81
+      ],
+      [
+        8.5,
+        10.26,
+        0,
+        138,
+        175
+      ],
+      [
+        18.4,
+        8.9,
+        3.1,
+        317,
+        199
+      ]
+    ]
+  },
+  "caveats": [
+    "Trees obscure most of the portico. Red door and white supports visible; column count, doorway detail, canopy and step depth inferred. Cars hide the lowest parts of the wing.",
+    "Crossing roofs simplified through valleys, especially the two mixed strips. Chimney and drum envelopes approximate, rear and east walls plain. Window divisions, cooling units and ornament schematic."
+  ]
+}

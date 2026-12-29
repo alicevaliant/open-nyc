@@ -1,0 +1,298 @@
+{
+  "bin": 1048645,
+  "address": "213 East 82nd Street, Manhattan",
+  "bbl": "1015280008",
+  "tile": [
+    4826,
+    6156
+  ],
+  "feature": 2646222980,
+  "ring": [
+    [
+      9098,
+      -15271
+    ],
+    [
+      9120,
+      -15259
+    ],
+    [
+      9151,
+      -15316
+    ],
+    [
+      9130,
+      -15328
+    ]
+  ],
+  "identity": "East 82nd lies 10.6 m south of the short face; the mapped Hungarian House and 213 markers coincide at x 5.96, depth 14.59 inside the matching city footprint. The photo names East 82nd, shows 213 twice and both Hungarian and English names. Commons object coordinates also fall within this shell.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:New_York-i_Magyar_H%C3%A1z.jpg",
+      "credit": "Dobray (Commons author; EXIF: Klara_EGei)",
+      "date": "2014-12-18",
+      "license": "CC BY-SA 4.0",
+      "sha256": "3fd024e47b266f73b06b686689d2b75c853cbe2f1b51a2b3053b64ea3dd1583f",
+      "size": [
+        960,
+        684
+      ],
+      "observed": "Painted red wall, six tall white sashes under small red hoods; white modillion cornice with paired central consoles. Main level: outer panel doors and four tall divided lights, all with transoms; two lamps, two plaques, raised gold-toned name boards and a round crest. US and Hungarian flags. Black iron gallery and twin stairs descending toward one another above a lower door and four small barred openings."
+    }
+  ],
+  "fit": {
+    "eave": 9.467,
+    "fall": 0.05682,
+    "join": 10.5,
+    "ridge": 5.705,
+    "peak": 10.486,
+    "slope": 0.363,
+    "gutter": 8.927,
+    "raised": [
+      [
+        0.9,
+        3.8,
+        5.2,
+        8.9,
+        11.46
+      ],
+      [
+        5.6,
+        9.94,
+        5,
+        7,
+        11
+      ]
+    ],
+    "ground": "USGS NY_NewYorkCity EPT class 2, 33 points along the front at x 0–11.34 and 0.5–4 m outside: median 20.25 m, 5th–95th percentiles 20.12–20.36. Coordinates in metres from street left; positive depth d inward.",
+    "roofCheck": "Soft L1 fit, 0.06 m scale. Withhold squares where (floor(x) + 2 floor(d)) mod 5 = 0. Street plane eave − fall × d at x 0.75–10.3, d 0.65–4.8: median absolute error 0.034 m on 12/64 held out, all within 0.5 m. Rear max(gutter, peak − slope × |x − ridge|), x 1–10.7, d 12–28.5: 0.029 m on 60/265 held out, 57 within 0.5 m. Refit all for geometry. Raised patches [left,right,near,far,height] represent clusters not individually identified equipment. In-sample x 1–3.7, d 5.5–8.6 median 11.46 m (17 returns); x 6–9.8, d 5–7 median 11.015 m (12). Mixed d 5–12, joins and raised boundaries approximated.",
+    "upper": [
+      [
+        0.25,
+        1.2
+      ],
+      [
+        2.17,
+        3.09
+      ],
+      [
+        4.09,
+        5.07
+      ],
+      [
+        6.09,
+        7.07
+      ],
+      [
+        7.95,
+        8.98
+      ],
+      [
+        9.84,
+        10.86
+      ]
+    ],
+    "main": [
+      [
+        0.08,
+        1.19,
+        5
+      ],
+      [
+        2.02,
+        2.99,
+        4.88
+      ],
+      [
+        4.02,
+        5,
+        4.84
+      ],
+      [
+        5.93,
+        6.96,
+        4.84
+      ],
+      [
+        7.83,
+        8.8,
+        4.84
+      ],
+      [
+        9.82,
+        10.76,
+        4.84
+      ]
+    ],
+    "cornersPx": [
+      [
+        173,
+        21
+      ],
+      [
+        770,
+        107
+      ],
+      [
+        787,
+        630
+      ],
+      [
+        153,
+        658
+      ]
+    ],
+    "controlsPx": [
+      [
+        185,
+        133
+      ],
+      [
+        246,
+        140
+      ],
+      [
+        181,
+        253
+      ],
+      [
+        306,
+        143
+      ],
+      [
+        356,
+        266
+      ],
+      [
+        415,
+        155
+      ],
+      [
+        469,
+        274
+      ],
+      [
+        523,
+        168
+      ],
+      [
+        576,
+        283
+      ],
+      [
+        617,
+        182
+      ],
+      [
+        670,
+        293
+      ],
+      [
+        705,
+        192
+      ],
+      [
+        757,
+        302
+      ],
+      [
+        167,
+        334
+      ],
+      [
+        240,
+        340
+      ],
+      [
+        291,
+        347
+      ],
+      [
+        350,
+        352
+      ],
+      [
+        410,
+        355
+      ],
+      [
+        465,
+        361
+      ],
+      [
+        515,
+        362
+      ],
+      [
+        572,
+        367
+      ],
+      [
+        614,
+        367
+      ],
+      [
+        660,
+        371
+      ],
+      [
+        710,
+        371
+      ],
+      [
+        753,
+        375
+      ],
+      [
+        349,
+        522
+      ],
+      [
+        561,
+        522
+      ],
+      [
+        739,
+        520
+      ],
+      [
+        423,
+        287
+      ],
+      [
+        567,
+        317
+      ],
+      [
+        173,
+        85
+      ],
+      [
+        753,
+        163
+      ],
+      [
+        522,
+        560
+      ],
+      [
+        385,
+        158
+      ],
+      [
+        645,
+        314
+      ],
+      [
+        330,
+        288
+      ],
+      [
+        492,
+        266
+      ]
+    ],
+    "photoCheck": "Clockwise from top left; feet and far right extrapolated. Rectified to 11.342 × 10.17 m; estimated parapet 0.70 m over roof. Adjusted feet against narrow main landing at 2.05 m and aligned upper sills. In-sample reprojection of 37 marks (upper and main opening edges, landing, plaques, cornice, basement head, staff and roundel positions) median 1.58 px, maximum 5.23 px. Staff tip is a wall-plane reference only. Upper pairs left/right at 6.31–8.33; main triples left/right/head from 2.05."
+  },
+  "caveats": "Cars and stairs hide the base, particularly at right. Stair count, light well, rail spacing, projecting depths and parapet height approximate. Flags, crest and lettering simplified, seasonal greenery omitted. Plain party and rear walls. Roof equipment and transition between slopes generalized."
+}

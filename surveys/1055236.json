@@ -1,0 +1,247 @@
+{
+  "bin": 1055236,
+  "tile": [
+    4826,
+    6154
+  ],
+  "feature": 36235980,
+  "ring": [
+    [
+      9363,
+      -21892
+    ],
+    [
+      9392,
+      -21876
+    ],
+    [
+      9418,
+      -21924
+    ],
+    [
+      9390,
+      -21940
+    ]
+  ],
+  "bbl": 1018310026,
+  "address": "203 West 115th Street, Manhattan",
+  "identity": "Harry Belafonte 115th Street Library. Commons caption identifies the branch. City footprint on this block is three stories, 1908, on a double-width lot east of a five-story building at 205, matching the three tiers beside the taller fire-escape elevation on the left. The 14.99 m street edge faces south toward 115th. Camera geotag falls inside the block rather than on the viewing sidewalk; it is not a control.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Harlem_Jul_2026_89.jpg",
+      "credit": "Epicgenius",
+      "date": "2026-07-08",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "15554a29e515f3b762ee8394aff1a1f950c3637b22850f5a90caa2ac36345c0a",
+      "observed": "Pale rusticated stone, three large round heads with radiating joints and black divided fanlights. Double door on left, two wall lanterns, red banner, ornate central oval with flanking relief. Decorated band, then a second tier of narrower tall arches (left clear, centre partly screened), a narrower band and shorter upper sash. Projecting bracketed cornice. Trees mask upper right and much of centre; frame clips the bottom.",
+      "marksPx": [
+        [
+          81,
+          600
+        ],
+        [
+          109,
+          556
+        ],
+        [
+          127,
+          593
+        ],
+        [
+          194,
+          583
+        ],
+        [
+          227,
+          536
+        ],
+        [
+          258,
+          578
+        ],
+        [
+          340,
+          566
+        ],
+        [
+          374,
+          519
+        ],
+        [
+          418,
+          561
+        ],
+        [
+          93,
+          512
+        ],
+        [
+          133,
+          505
+        ],
+        [
+          199,
+          493
+        ],
+        [
+          251,
+          484
+        ],
+        [
+          125,
+          407
+        ],
+        [
+          102,
+          435
+        ],
+        [
+          142,
+          425
+        ],
+        [
+          111,
+          380
+        ],
+        [
+          144,
+          370
+        ],
+        [
+          245,
+          298
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "axes": [
+      2.4983979454933984,
+      7.495193836480195,
+      12.491989727466992
+    ],
+    "tiers": [
+      [
+        0.84,
+        4.65,
+        1.18
+      ],
+      [
+        7.6,
+        10.8,
+        1.026
+      ],
+      [
+        13.315,
+        15.34,
+        0.89
+      ]
+    ],
+    "projection": [
+      [
+        21.65839,
+        6.41788,
+        27.12899
+      ],
+      [
+        -14.91269,
+        -16.64066,
+        753.46577
+      ],
+      [
+        -0.02077519,
+        0.02777578,
+        1
+      ]
+    ],
+    "method": "Metres x along front left to right, y above sidewalk; tiers give base, spring or lintel, half width. Street-plane projection [x,y,1] to homogeneous pixels: robust pinhole fit to jambs and courses, principal point at centre, eye assumed 1.6 m, cornice constrained by ~18.4 m returns. Marks in order: three lower arches left spring, apex, right spring; two pairs of second sills; second left apex and springs; top left sill ends and approximate centre right lintel corner. Coarse sills and springs checked against rectification; far right inferred above first tier. Not a blind test.",
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "grade": "Class 2, 1–6 m out from front, median 9.89 m (63), 5–95% offsets −0.10 to +0.215 m. Model flat at −0.68. Four near-threshold low returns x=1.93–3.13 m within 0.3 m of wall: 0.84–0.95 m; step layout inferred.",
+    "roofCheck": "Class 1. Each row: [x bounds and inward depth bounds], height intercept and slope per metre depth, count, median absolute error withholding each of five equal depth bands, and count within 0.5 m. Soft L1 scale 0.06 m for planes; median for levels. Front slopes meet at 7.31 m. Last three mixed or sparse samples are approximations only.",
+    "roof": [
+      [
+        [
+          1,
+          14,
+          1,
+          7
+        ],
+        18.2329,
+        0.4121,
+        135,
+        0.048,
+        135
+      ],
+      [
+        [
+          1,
+          14,
+          7.4,
+          12.9
+        ],
+        24.3201,
+        -0.4202,
+        118,
+        0.048,
+        118
+      ],
+      [
+        [
+          0.8,
+          4.4,
+          13.5,
+          18.4
+        ],
+        16.74,
+        0,
+        32,
+        0.062,
+        32
+      ],
+      [
+        [
+          9.6,
+          13,
+          13.5,
+          23.8
+        ],
+        15.5523,
+        -0.0153,
+        57,
+        0.349,
+        35
+      ],
+      [
+        [
+          6.6,
+          9.4,
+          19.4,
+          21.4
+        ],
+        17.21,
+        0,
+        9,
+        0.14,
+        6
+      ],
+      [
+        [
+          0.8,
+          4.4,
+          22,
+          24
+        ],
+        18.085,
+        0,
+        12,
+        0.148,
+        7
+      ]
+    ]
+  },
+  "caveats": "Tree-screened arches repeated from left; flat upper lintels, door bottoms, steps and sash divisions partly inferred. Ornament abstracted; banner text omitted. Rear deck changes, returns and headhouses simplified; no rear or side openings observed."
+}

@@ -1,0 +1,121 @@
+{
+  "bin": 1082079,
+  "tile": [
+    4826,
+    6156
+  ],
+  "feature": 35826980,
+  "ring": [
+    [
+      10512,
+      -16177
+    ],
+    [
+      10527,
+      -16205
+    ],
+    [
+      10493,
+      -16224
+    ],
+    [
+      10493,
+      -16223
+    ],
+    [
+      10467,
+      -16237
+    ],
+    [
+      10453,
+      -16210
+    ]
+  ],
+  "bbl": "1015530025",
+  "address": "1745 First Avenue, Manhattan",
+  "identity": "Avenue Church NYC. The August 2025 photograph names 1745 First Avenue; the door reads 1745 beside 1743. The Commons coordinate (40.779829, -73.947640) lands inside this BIN, not at the actual camera. Its east-southeast face has the lower two-storey street block between taller buildings; the mapped neighbor to the right is notably taller than the one on the left, as pictured. The scan locates a step up 12–13 m behind this frontage.",
+  "sources": [
+    {
+      "credit": "Pisek1745",
+      "date": "2025-08-22",
+      "license": "CC0 1.0",
+      "size": [
+        960,
+        731
+      ],
+      "observed": "Red brick, dark dentilled cornice and eight upper black sashes on pale sills; three shallow corbelled fields and four banners. Narrow dark left door, double glass leaf, case and narrow light, broad four-part glazing on a charcoal plinth, two visible risers at far right. Tall central canopy with pale soffit grid; short canopies at either end.",
+      "url": "https://commons.wikimedia.org/wiki/File:Avenue_Church_NYC_at_1745_1st_Avenue_in_NYC.png",
+      "sha256": "b7d710bef5fcf5cc358532dd1f259512851f4b54843759de6d99ce7a3a9f23f0",
+      "controls": [
+        [
+          224,
+          115
+        ],
+        [
+          318,
+          172
+        ],
+        [
+          387,
+          211
+        ],
+        [
+          476,
+          260
+        ],
+        [
+          546,
+          296
+        ],
+        [
+          595,
+          325
+        ],
+        [
+          627,
+          341
+        ],
+        [
+          657,
+          355
+        ]
+      ],
+      "reading": "Approximate head centers, pixels from upper left. Rectified about (480,365) with vanishing points (1063,572), (374,-2890), extrapolated sidewalk corners (116,802), (699,658), width 14.377 m. The resulting apparent 9.555 m cornice was vertically scaled to 10.66 m from laser returns; not a calibrated camera. Comparing packed glass triangles to the photo prompted shallower reveals and a correction to the first sash head. Median separation between projected top of glass and these opening controls fell from 7.5 to 4.9 px; fit check, not independent validation. Awning fit used outer left and right corners (442,357), (691,445) and left wall junction (247,405), giving about 2.52 m projection."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "Origin ring[0], x toward ring[1], d into lot. Heights relative to 8.59 m, median of 20 class-2 returns at 0<x<14.377, -6<d<0. Ground 5th–95th percentile 8.42–8.87 m. Viewer grade -0.68 m.",
+    "roof": "Front and rear least-squares depth slopes with soft-L1 loss, scale 0.08 m. Classes 1 and 17; hold out cells where (floor(x) + 2 floor(d)) mod 5 = 1 within indicated rectangles. Intermediate returns at d=12–13 locate the step; its plane at 12.43 is approximate. The front crest has a group at 10.5–10.9. Raised strip and rear-left cap from medians of 22 and 36 samples at x=1–1.8, d=1–10 and x=1.1–3.8, d=25–30 respectively.",
+    "columns": "x0,x1,d0,d1,level formula in m,total,held out,median absolute holdout error (m),within 0.5 m",
+    "sections": [
+      [
+        2,
+        13,
+        1.6,
+        11,
+        "9.313 - 0.0462d",
+        253,
+        47,
+        0.053,
+        47
+      ],
+      [
+        5,
+        13,
+        13,
+        30,
+        "18.3186 - 0.0488d",
+        367,
+        70,
+        0.08,
+        68
+      ]
+    ]
+  },
+  "caveats": [
+    "The roof scan and 2025 façade photo need not describe the same phase. The photo governs awnings; scattered returns beyond the front wall do not match those projections. Small high clusters against the right-hand neighbor omitted.",
+    "Banner colors only, no graphics or lettering. Some sashes, both end doors and parts of the plinth are obscured or foreshortened. Decorative depths and soffit spacing approximate. Side and rear walls left plain.",
+    "The near-side view favors the entrance and cuts off part of the cornice. The existing street tree screens the far right."
+  ]
+}

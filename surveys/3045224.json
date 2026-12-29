@@ -1,0 +1,117 @@
+{
+  "bin": 3045224,
+  "tile": [
+    4827,
+    6161
+  ],
+  "feature": 2499750810,
+  "ring": [
+    [
+      13598,
+      6790
+    ],
+    [
+      13630,
+      6785
+    ],
+    [
+      13621,
+      6724
+    ],
+    [
+      13588,
+      6729
+    ]
+  ],
+  "bbl": 3016460054,
+  "address": "767 Putnam Avenue, Brooklyn",
+  "identity": "Former Shaari Zedek Synagogue, later Saint Leonard’s. Commons gives 767 Putnam, matching city BIN 3045224, tax lot 3016460054. The single 14.66 m south end of the map shell faces Putnam (road axis 12.87 m out). The photograph’s geotag plots near that axis of symmetry, on the opposite side of Putnam. The laser profile independently locates the raised gable and steps on this end.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:St_Leonards_with_bikes.JPG",
+      "credit": "Smallbones",
+      "date": "2013-09-07",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        500,
+        750
+      ],
+      "sha256": "cc4737717c85fb296e3bf80cb9a1f90f0825f964d903195c1f3f9ea0bc13e846",
+      "observed": "Red brick with light mortar. Three very tall round heads with dark divided lights, framed between matching narrow slit piers banded in buff and red with diagonal ornament. Five diagonal panels in the top frieze. High stone triangle containing a recessed arch and small light, stepped brick outline. Pale circular medallion and cross above three grilled entrances, wider double doors at center. Red stair with two pale intermediate rails and solid edge cheeks. Basement openings and gray fences on both sides.",
+      "frontControlsPx": [
+        [
+          56,
+          161
+        ],
+        [
+          445,
+          145
+        ],
+        [
+          502,
+          650
+        ],
+        [
+          -1,
+          640
+        ]
+      ],
+      "archControlsPx": [
+        [
+          182,
+          282
+        ],
+        [
+          245,
+          281
+        ],
+        [
+          309,
+          279
+        ]
+      ],
+      "doorControlsPx": [
+        [
+          176,
+          498,
+          202,
+          585
+        ],
+        [
+          222,
+          498,
+          270,
+          585
+        ],
+        [
+          291,
+          498,
+          315,
+          585
+        ]
+      ],
+      "reading": "Homography from estimated 18.08 m shoulder line and partly obscured wall foot to full width. Mapped peak at (246.2,98.5) vs (246,97) read. Adjusted outer arch axes apart after overlay, and nudged left door right; arch tops within 1 px on this plane. Not a depth calibration."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8; metres from street left, depth inward; grade from 68 class 2 returns 3–7 m out across full width.",
+    "ground": 17.935,
+    "roof": "Class 1, 1 m side inset, depths 3.6–23.6. Fit two planes meeting on a slightly skewed ridge, soft L1 scale 0.04 m. Over five held-out 4 m depth bands in turn, median absolute error 0.070 m; 321/322 within 0.5 m. Refit all. Gable parapet 20.76–20.78 m on two returns 0.13–0.26 m in front, well above roof. Stair returns reach 1.72–1.78 m at 1.5–2 m out.",
+    "ridge": 18.324,
+    "ridgeAxis": [
+      7.495,
+      0.00474
+    ],
+    "fall": [
+      0.57667,
+      0.58348
+    ],
+    "rear": "Beyond ~24 m: centered lower roof (42 class 1 returns at x 4.9–11.6 m and depth 25–27.9 m, median 12.88 m); right wing at x 12.1–14.4 m median 8.75 m on 16. Left wing mixed (21 at x 0.3–2.9 m, median 8.88 m), simplified.",
+    "arches": [
+      5.12,
+      7.33,
+      9.54
+    ]
+  },
+  "caveats": "2013 reading, not current condition. Signage and temporary objects omitted. Guessed thickness, decorative motifs, pane colors, stair and railing sections, rear steps in roof and exact eaves. Two 19.7 m returns near the left eave at depth 3.5 m suggest a stack, dimensions uncertain. No hidden side or rear fenestration inferred. Steps stop short of mapped path axis at 4.34 m."
+}

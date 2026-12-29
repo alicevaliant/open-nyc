@@ -1,0 +1,122 @@
+{
+  "bin": 1034795,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 329467530,
+  "ring": [
+    [
+      5110,
+      -11727
+    ],
+    [
+      5124,
+      -11719
+    ],
+    [
+      5144,
+      -11755
+    ],
+    [
+      5129,
+      -11763
+    ]
+  ],
+  "bbl": 1012700025,
+  "address": "15 West 54th Street, Manhattan",
+  "identity": "The city record pairs 15 W 54 ST with BIN 1034795 and BBL 1012700025. The 7.298 m edge faces West 54th (10.36 m to its mapped centerline). Commons describes the group from the Rockefeller Apartments to Nos. 15, 13 and 11, left to right. This crop shows the stone house adjoining the much taller curved-window apartment building on the left, matching the 42 m neighbor just west of this specific tile ring; the last two digits at lower right read 15.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:W_54th_St_Mar_2021_12_(West_15th_cropped).jpg",
+      "credit": "Epicgenius",
+      "date": "2021-03-06",
+      "license": "CC BY-SA 4.0",
+      "sha256": "3b7e924668a92d4a893d98ad8337bc61a9877abcc66a4b024789ae60f6099b8f",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Pale stone with a projecting curved bay below two tiers of three windows. Alternating rough and smooth blocks divide the bowed lights. A separate arched light on the right rises behind a curved balustrade, above brackets and part of an entry arch. Slim sash bars; block surrounds, embellished keystones and shallow arched heads higher up. Paired left pilasters with curls, dentils under the heavy cornice, and open balusters along the skyline. Scaffolding hides the base and the frame cuts through the doorway.",
+      "wallQuadPx": [
+        [
+          188,
+          55
+        ],
+        [
+          509,
+          66
+        ],
+        [
+          520,
+          870
+        ],
+        [
+          55,
+          875
+        ]
+      ],
+      "upperBoxesPx": [
+        [
+          235,
+          166,
+          274,
+          221
+        ],
+        [
+          318,
+          170,
+          352,
+          224
+        ],
+        [
+          399,
+          174,
+          434,
+          226
+        ],
+        [
+          214,
+          287,
+          259,
+          361
+        ],
+        [
+          300,
+          293,
+          345,
+          364
+        ],
+        [
+          390,
+          295,
+          431,
+          366
+        ]
+      ],
+      "rightLightPx": [
+        418,
+        461,
+        466,
+        540
+      ],
+      "entryCrownPx": [
+        443,
+        633
+      ]
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8; metres x east along front, d inward.",
+    "grade": "Class 2, 0<x<7.298, -5.8<d<-3.8: 14 returns, median 20.885 m (halves 20.93 and 20.82). Avoid anomalously low cluster closer to west wall. Flatten to local sidewalk.",
+    "roof": 17.6443,
+    "slope": -0.051632,
+    "validation": "Classes 1 and 17, 0.5<x<4.9, 0.7<d<17.7. Least squares roof = 17.6443 − 0.051632d on 150 returns; floor(2d) mod 5 = 0 held out, median absolute error 0.073 m, 34/34 within 0.5 m. East strip 5.25<x<6.6 and 6<d<16 is mixed, a median fit misses four of six withheld points by over 0.5 m. Do not continue the taller adjoining roof here.",
+    "relief": "-1.5<d<0 across frontage, classes 1 and 17. Height bands 8–11, 17–18, 18.2–19 m: medians 9.675 (7), 17.685 (14), 18.63 (14) for curved bay cap, cornice, parapet.",
+    "rectification": "Approximate planar quadrilateral to 7.298 × 18.63 m with inferred seams and grade below crop. Projecting courses read separately. Upper sash positions rounded to common heads and sills."
+  },
+  "caveats": [
+    "Only the upper façade is fitted. Visible top of the entry arch falls near the pre-existing storefront, with most of the base scaffolded or off-frame. Keep the shell flush below 4.28 m and leave street-level detailing to that separate layer. No temporary scaffolding, flag or wires.",
+    "Bow depth, railing curve and carved relief are approximations. East roof clutter and party line cannot be separated reliably; use the main slope. No evidence for rear openings."
+  ]
+}

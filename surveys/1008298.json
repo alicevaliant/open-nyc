@@ -1,0 +1,137 @@
+{
+  "bin": 1008298,
+  "tile": [
+    4824,
+    6159
+  ],
+  "feature": 33403580,
+  "ring": [
+    [
+      367,
+      -3806
+    ],
+    [
+      333,
+      -3752
+    ],
+    [
+      361,
+      -3734
+    ],
+    [
+      395,
+      -3788
+    ]
+  ],
+  "bbl": "1005260018",
+  "address": "272 Avenue of the Americas, Manhattan",
+  "identity": "City footprint BIN 1008298 / BBL 1005260018 follows this OFM rectangle, Bleecker Street at the left end. The 28.88 m side faces Little Red Square and Sixth Avenue. Commons caption names the school; both the square sign and the school inscription are in view. The change in brick, coping and roofline agrees with the laser break about 14 m from Bleecker. The taller banded neighbor at right is outside this shell.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Lil_Red_School_Hs_%26_Elisb_Irwn_HS_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2011-03-05",
+      "license": "CC0 1.0",
+      "sha256": "e9300c9ab3bae45a2b9b0e25dd1ab83d37d6d2b4231e3fb601a9f527f43e7ef3",
+      "size": [
+        960,
+        1057
+      ],
+      "observed": "Looking south past Little Red Square: entrance set back under a white soffit, metal fence interrupted at wood-framed doors, school name on white pier, tall glazed lobby, red banner. Four pairs of white transomed windows and a broad nine-light band cut through patterned red brick. Metal coping turns up at the ends. Two separated glazed groups on the higher setback. At left one dark sash stack with light lintels and two projecting units; barred low light and a dark bracketed cornice."
+    }
+  ],
+  "front": {
+    "splice": 14.22,
+    "pairs": [
+      [
+        0.93,
+        2.25
+      ],
+      [
+        3.74,
+        5.02
+      ],
+      [
+        6.98,
+        8.3
+      ],
+      [
+        9.85,
+        11.2
+      ]
+    ],
+    "lights": [
+      2.93,
+      9.18,
+      9.05,
+      11.5
+    ],
+    "oldColumn": [
+      [
+        -2.11,
+        2.25,
+        -1.01,
+        4.35
+      ],
+      [
+        -2.06,
+        6.27,
+        -1.01,
+        8.16
+      ],
+      [
+        -2.0,
+        9.78,
+        -0.99,
+        11.43
+      ]
+    ],
+    "controlsPx": [
+      [
+        322,
+        186
+      ],
+      [
+        827,
+        425
+      ],
+      [
+        875,
+        948
+      ],
+      [
+        317,
+        1037
+      ]
+    ],
+    "reading": "Approximate homography for right wing (x relative to splice, 14.66 × 12 m). Yellow-gray coping and grade, clockwise from top left in pixels. Four paired lights read at y 4.79–6.60 m, largest band split nine ways. Checked projections at [373,546], [510,575], [636,604], [727,626] on pair heads; adjusted right cap mark x 836 → 827 and extended last pair to x 11.2 to align right jamb. Dark column at left extrapolates this plane. Recess and setback glazing placed separately by eye.",
+    "pairsY": [
+      4.79,
+      6.6
+    ]
+  },
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT depths 0–8",
+    "ground": 6.45,
+    "frame": "Metres, x from Bleecker along long Sixth Avenue side, d inwards. Grade median of 127 class 2 hits at 0 < x < 28.881 and −8 < d < −1, range 6.22–6.75; rises toward right. Viewer sidewalk held at −0.68.",
+    "lowFront": [
+      12.846,
+      -0.03006
+    ],
+    "lowRear": [
+      13.592,
+      -0.08704
+    ],
+    "upper": 16.72,
+    "lowBox": 15.35,
+    "highBox": 19.545,
+    "validation": "Use classes 1 and 17. Rotate five held-out groups by (2 floor(x) + floor(d)) modulo 5. Lower roofs: soft L1 line against x with scale 0.07 m. Front [xmin,xmax,dmin,dmax] = [1.4,13.6,1.5,7.3] excluding x > 9.9 and d > 4.7: 162 predictions, median absolute error 0.028 m, 159 within 0.5 m. Rear [1.2,13.6,8.6,14.4]: 189, 0.026 m, 186. Upper roof median on [20.3,28,6.3,14.4]: 148, 0.060 m, 147. Smaller median caps [10.4,13.9,5.3,7.3] (23 hits) and [14.8,19.5,10.1,11.8] (20); approximate extents.",
+    "terrace": 11.39,
+    "cap": 12,
+    "step": 2.4,
+    "parapet": 17.14,
+    "cornice": 13.88,
+    "edges": "Select edge heights to separate wall returns. 18 returns ≥11.85 m in [15,28,−0.9,0.1], median 11.94 m; 25 ≥16.9 m in [15,28,2,2.9], median 17.14 m; 30 >12.45 m in [0,14,−1,0], median 13.935 m. Median 11.385 m over [16,28,0.2,1.7] (70 points, mixed)."
+  },
+  "caveats": "The view covers the entrance wing and only the adjacent stack of the older wing. Its sash rhythm across the rest is inferred from that stack and the available width, not separately observed. No reconstruction of the Bleecker or back openings. The upper lights are partly hidden. Depths of the recess, relief, fence and trim are estimates. Grade simplified; rooftop clutter, railing pattern and a dip in the rear returns unresolved. The photo and scan need not depict the same phase."
+}

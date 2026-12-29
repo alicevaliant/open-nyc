@@ -1,0 +1,61 @@
+{
+  "bin": 2012219,
+  "tile": [
+    4829,
+    6151
+  ],
+  "feature": 2760428320,
+  "ring": [
+    [
+      21905,
+      -34750
+    ],
+    [
+      21944,
+      -34724
+    ],
+    [
+      22001,
+      -34813
+    ],
+    [
+      21952,
+      -34846
+    ],
+    [
+      21926,
+      -34804
+    ],
+    [
+      21936,
+      -34798
+    ]
+  ],
+  "bbl": 2030760019,
+  "address": "2401 Belmont Avenue, Bronx",
+  "identity": "The tile places the named POI inside this feature. OSM way 276052350 (Q7110901) matches the city footprint at 95/95% overlap. The BIN address is on Belmont but the entrance faces East 187th, consistent with the Commons title (627 E 187 St) and caption. The recorded camera at 40.854778, −73.886194 projects to x 34.46, d −20.56: across the entrance street toward the Belmont corner.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Lady_Mt_Carmel_RCC_627_E187_St_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2011-03-13",
+      "license": "CC0 1.0",
+      "sha256": "16ddfec155ff12ee2df6d61b1693273027a408d96125d0849acb6ce2d1ec4ef2",
+      "size": [
+        480,
+        467
+      ],
+      "observed": "Two square brick towers, each with an oculus, sawtooth-like shadow bands, a bifora under a small circle, a lower arched light over a dark belt and paired rectangular windows. Three honey-coloured entrance doors in pale round arches under a five-light arcade. A spoke rose under a deep arch, three narrow openings in the gable and crosses at the skyline. Tall round-headed side lights along Belmont; at least five visible. Cars and people obscure the plinth and door bottoms, street hardware and flags cut across both towers, the aisle runs off the right edge."
+    }
+  ],
+  "fit": {
+    "frame": "Metres from ring[0] toward ring[1] along East 187th; d inward. Model grade −0.68.",
+    "ground": 23.68,
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "groundSample": "Median of 111 class 2 returns in x 0–21, d −7 to −3. Belmont x 22–27, d 0–24 has 106 at median 23.57.",
+    "roof": "Four robust planes on class 1 returns, simplified to a transverse profile with ridge at 21.715 and aisle eaves at 10.81 and 10.75, shifting −0.01837 m per metre inward. In x bands 0.4–4.45, 5.6–10, 11.3–15.3 and 16.55–19.7, d 6.8–47 (first band to 37), 283, 388, 311 and 250 points. Reserve floor(x)+3 floor(d) divisible by five. Model median absolute errors 0.042, 0.059, 0.071 and 0.036 m on 56, 78, 66 and 49 test returns; 239/249 within 0.5 m. The west aisle includes some nearby high returns. Tower samples at d 0.2–5.6, x 0.25–5.05 and 16–20.95 (56 and 60): medians 21.99 and 22.09 with distinct maxima 24.49 and 25.67. Model those crowns separately; no cross heights established by this. West wing d 26–29, 29–31, 31–36 at x −5.6 to −1 has medians 4.93, 2.14, 6.79; rear d 38–47 at x −5.6 to 4.5 median 10.89.",
+    "projection": "Approximate pinhole matching both towers and plinth. Centre [240,233.5], f 553.1 px; eye [33.046,1.024,−24.608] in x,y,d, heading −35.126° from +d toward +x, elevation 20.654°, roll 0.25°. In the image overlay the entrance rings were 7–9 px low. Raised springing and brought the portals forward. Ring tops now within 1.3 px, the rose within 4.2 px. Not a global calibration: the far upper tower corner remains about 16 px out.",
+    "controls": "Pixel pairs from top left: outer arch crowns [133,360], [173,354], [216,350]; gallery ends [137,303], [226,287]; rose [187,248]; gable [186,114]; tower oculi [96,188], [281,112]. The first side arch centres run near u 390,421,445,463,475."
+  },
+  "caveats": "The aisle window rhythm continues beyond the right crop by inference. Crosses, tracery, relief depths, door leaves and steps are approximate. Unseen elevations are plain, west wing volumes simplified; no interior or claims about the present condition."
+}

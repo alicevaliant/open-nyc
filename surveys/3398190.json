@@ -1,0 +1,239 @@
+{
+  "bin": 3398190,
+  "tile": [
+    4823,
+    6162
+  ],
+  "feature": 2481689960,
+  "ring": [
+    [
+      -1906,
+      8840
+    ],
+    [
+      -1957,
+      8898
+    ],
+    [
+      -1913,
+      8937
+    ],
+    [
+      -1880,
+      8899
+    ],
+    [
+      -1901,
+      8881
+    ],
+    [
+      -1883,
+      8860
+    ]
+  ],
+  "bbl": "3005750003",
+  "address": "173 Conover Street, Brooklyn",
+  "identity": "The wall reads SOUTH BROOKLYN COMMUNITY HIGH SCHOOL, matching the Commons caption, Q7566433 and OSM w248169066 on lot 3005750003. The Commons camera projects to x=12.25, d=−8.91 off Conover Street, near the low end of the 34.96 m street wall. Laser returns confirm the low entrance, stairs projecting at x=9–12, ramp end walls to their left and rounded higher volume behind. Only this L-shaped ring of the shared map feature is used.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:South_Brooklyn_Community_HS_173_Conover_St_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2011-07-07",
+      "license": "CC0 1.0",
+      "size": [
+        960,
+        757
+      ],
+      "sha256": "d7bc9b26e941c15cc7b9e5193ed99ceeecfb66493059c0565d414ca655c2ab15",
+      "observed": "Looking at the entrance: red brick, broad pale courses and top rail; three blue framed glazed leaves in shadow, two square lamps, eight risers and blue rails. Two pale-capped walls at different heights beside the flight. A pale radial emblem, Good Shepherd Services letters, then school and counseling lines. Rounded brick wall and dark gridded window just visible above. Tree and pedestrian partly obscure the left and doorway."
+    }
+  ],
+  "fit": {
+    "frame": "Metres along the first ring edge toward Dikeman Street, y above street, d inward.",
+    "lidar": "USGS NY_NewYorkCity EPT through level 8. Median of 121 class 2 points at 0<x<34.955, −7<d<−0.5: 2.89 m (first quartile of frontage 2.77 m, last 2.95 m). Level model. Roof rectangles [left,right,near,far,returns,median height,median absolute deviation,count within 0.5 m] below, all classes, in-sample. Entry platform median 1.475 (12 points, 9<x<12 and −1.8<d<−0.6). Front lip median 5.31 (29 points, 1<x<12 and −0.25<d<0.42). Cluster near (6.4,6.84) has 17.1–17.3 interior and 18.2–18.3 rim returns. High clusters around x=20 and 27 on the rear roof reduced to two boxes.",
+    "roofs": [
+      [
+        0.75,
+        4,
+        0.7,
+        13,
+        101,
+        4.84,
+        0.03,
+        100
+      ],
+      [
+        4.5,
+        12,
+        0.8,
+        3.7,
+        56,
+        4.87,
+        0.03,
+        55
+      ],
+      [
+        12.9,
+        34.3,
+        0.8,
+        2.8,
+        105,
+        11.6,
+        0.03,
+        105
+      ],
+      [
+        13,
+        34.3,
+        4,
+        6,
+        103,
+        14.47,
+        0.03,
+        103
+      ],
+      [
+        16.6,
+        30,
+        7.6,
+        25.8,
+        611,
+        18.72,
+        0.04,
+        541
+      ]
+    ],
+    "camera": [
+      9.27547,
+      1.65011,
+      -10.48014,
+      867.4943,
+      -0.242934,
+      0.09078,
+      -0.020468
+    ],
+    "photo": "Approximate pinhole [eye x,y,d, effective focal px, yaw toward right, pitch up, clockwise roll in radians] about (480,378.5). Controls [x,y,d,u,v] include stair nose, door corners, inscription midpoints and grid. Reprojection informed the opening head, shifted the ramp coping down 0.025 m and gridded transom up 0.06 m. Final median discrepancy 3.30 px, max 7.18 px, not held out.",
+    "controls": [
+      [
+        9,
+        3.65,
+        0,
+        668,
+        284
+      ],
+      [
+        12.05,
+        3.65,
+        0,
+        948,
+        268
+      ],
+      [
+        9,
+        1.475,
+        -1.71,
+        675,
+        470
+      ],
+      [
+        9,
+        0,
+        -3.88,
+        666,
+        678
+      ],
+      [
+        8.69,
+        0,
+        -3.88,
+        625,
+        678
+      ],
+      [
+        8.69,
+        1.14,
+        -3.88,
+        623,
+        528
+      ],
+      [
+        7.16,
+        1.15,
+        -3.78,
+        426,
+        526
+      ],
+      [
+        7.16,
+        0,
+        -3.78,
+        426,
+        673
+      ],
+      [
+        12,
+        5.34,
+        0,
+        929,
+        126
+      ],
+      [
+        5.4,
+        3.415,
+        -0.057,
+        381,
+        322
+      ],
+      [
+        5.4,
+        3.19,
+        -0.057,
+        381,
+        339
+      ],
+      [
+        5.4,
+        4.288,
+        -0.057,
+        380,
+        256
+      ],
+      [
+        5.4,
+        2.725,
+        -0.057,
+        381,
+        374
+      ],
+      [
+        5.4,
+        2.525,
+        -0.057,
+        381,
+        392
+      ],
+      [
+        9,
+        1.735,
+        -2.51,
+        672,
+        447
+      ],
+      [
+        9.545,
+        8.095,
+        4.205,
+        695,
+        65
+      ],
+      [
+        11.855,
+        8.095,
+        4.205,
+        841,
+        56
+      ]
+    ]
+  },
+  "caveats": "One entrance view in 2011, not a current program listing. Unpictured block to the right and returns use generated masonry windows, not measured bays. Upper continuation of grid and banding inferred. Ramp, inscription, emblem, colors, jamb depths and rooftop volumes simplified. Left landing and upper setbacks inferred from the laser plan. No interior."
+}

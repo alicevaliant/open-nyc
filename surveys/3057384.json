@@ -1,0 +1,237 @@
+{
+  "bin": 3057384,
+  "tile": [
+    4826,
+    6161
+  ],
+  "feature": 33639140,
+  "ring": [
+    [
+      8932,
+      7924
+    ],
+    [
+      8924,
+      7875
+    ],
+    [
+      8879,
+      7883
+    ],
+    [
+      8878,
+      7880
+    ],
+    [
+      8869,
+      7882
+    ],
+    [
+      8862,
+      7888
+    ],
+    [
+      8863,
+      7896
+    ],
+    [
+      8867,
+      7895
+    ],
+    [
+      8871,
+      7921
+    ],
+    [
+      8885,
+      7919
+    ],
+    [
+      8887,
+      7929
+    ],
+    [
+      8901,
+      7927
+    ],
+    [
+      8901,
+      7929
+    ]
+  ],
+  "bbl": "3019970032",
+  "address": "496 Franklin Avenue, Brooklyn",
+  "identity": "Bedford Library. Commons names this branch; the transom reads 496 on a library facing Franklin Avenue. City record 3057384 has this address; the matched outline contains the library POI at [8899,7907], opposite the end of Hancock Street.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Bedford_library.jpg",
+      "credit": "Ehblake",
+      "date": "2015-03-24",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        636
+      ],
+      "sha256": "80a91996add9603a871433235ac531f114c8f4928ba1d3927733d892d2981f38",
+      "observed": "Three pale stone surrounds interrupt warm red brick fields. Tall triplets at the outer bays and short triplets across the upper floor, dark pair of doors with grille and transom, brass hardware, lights on each side of stairs, horizontal bands and a deep bracketed cornice below a brick parapet."
+    }
+  ],
+  "fit": {
+    "frame": "Franklin elevation, x from left (south) to right and d inward, in metres. Heights from median USGS NY_NewYorkCity EPT class 2 ground, 19.54 m (164 returns at x 0–22.47, d −8 to −3).",
+    "photo": "Approximate planar controls at parapet left, right and estimated feet clockwise: [139,188], [770,57], [783,515], [134,493], width 22.47 m, height 11.72 m. Right triplet opening [541,307] to [635,409] gives x 16.2–18.9 and y 2.74–5.76; upper right sash foot [624,219] gives 8.0. Reprojection of lower right opening spans [541,307] to [639,408]. Door head [369,332] to [423,328], x 10.39–12.36. Scan suggests 1.03 m landing; grade hidden by snow.",
+    "laser": "Surface comparisons on all returns in the stated sections, not holdouts. Rows give part, x, d, model height or formula, count, median absolute residual in metres, count within 25 cm. North hip approximate at mid-depth; taper follows outline.",
+    "sections": [
+      [
+        "cap",
+        [
+          0,
+          22
+        ],
+        [
+          0.2,
+          0.9
+        ],
+        11.72,
+        37,
+        0.06,
+        37
+      ],
+      [
+        "front",
+        [
+          4.6,
+          18
+        ],
+        [
+          1.1,
+          4.2
+        ],
+        "11+3.5d/4.25",
+        109,
+        0.096,
+        105
+      ],
+      [
+        "south",
+        [
+          1,
+          4
+        ],
+        [
+          4.4,
+          9.9
+        ],
+        "11+3.5x/4.55",
+        41,
+        0.077,
+        40
+      ],
+      [
+        "north",
+        [
+          19,
+          21.9
+        ],
+        [
+          4.4,
+          9.9
+        ],
+        "11+3.5(22.38-x)/3.85",
+        37,
+        0.121,
+        34
+      ],
+      [
+        "ridge",
+        [
+          5,
+          18
+        ],
+        [
+          4.6,
+          9.9
+        ],
+        "14.76−0.26|d−7.1|/2.85",
+        165,
+        0.027,
+        165
+      ],
+      [
+        "back",
+        [
+          4.6,
+          18
+        ],
+        [
+          10.3,
+          12
+        ],
+        "11+3.5(14.1-d)/4.1",
+        54,
+        0.071,
+        53
+      ],
+      [
+        "notch",
+        [
+          9,
+          13.9
+        ],
+        [
+          12.6,
+          14.6
+        ],
+        7.39,
+        23,
+        0.11,
+        23
+      ],
+      [
+        "wing",
+        [
+          6,
+          15
+        ],
+        [
+          15,
+          26
+        ],
+        7.39,
+        233,
+        0.05,
+        228
+      ],
+      [
+        "rear corner",
+        [
+          19,
+          21.2
+        ],
+        [
+          23.4,
+          27
+        ],
+        4.64,
+        19,
+        0.03,
+        18
+      ],
+      [
+        "raised box",
+        [
+          15.5,
+          20
+        ],
+        [
+          15,
+          17
+        ],
+        10.43,
+        21,
+        0.03,
+        20
+      ]
+    ]
+  },
+  "caveats": "Tree hides much of the left bay; repeated from right. Side bands and piers inferred from narrow return. No perimeter fence or sign. Unseen walls plain, roof breaks and stairs approximate; irregular returns over rear wing simplified."
+}

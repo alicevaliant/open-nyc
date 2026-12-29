@@ -1,0 +1,135 @@
+{
+  "bin": 4081481,
+  "bbl": 4034120001,
+  "tile": [
+    4827,
+    6160
+  ],
+  "feature": 2499765500,
+  "ring": [
+    [
+      15644,
+      764
+    ],
+    [
+      15662,
+      741
+    ],
+    [
+      15640,
+      724
+    ],
+    [
+      15623,
+      747
+    ],
+    [
+      15626,
+      750
+    ],
+    [
+      15614,
+      766
+    ],
+    [
+      15625,
+      774
+    ],
+    [
+      15637,
+      759
+    ]
+  ],
+  "address": "1820 Flushing Avenue, Queens",
+  "identity": "Vander Ende–Onderdonk House. Jim.henderson names it and looks southwest from Onderdonk Avenue. The map puts 1820 and Greater Ridgewood Historical Society on this part beside Flushing Avenue. City footprint and map share a narrow wing extending southwest. The lower ridge and four stack locations correspond to the photograph; this places the long rear eave toward the southeast and the visible end toward the northeast.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Vander_Ende_Onderdonk_back_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2009-11-22",
+      "license": "CC0 1.0",
+      "size": [
+        960,
+        720
+      ],
+      "sha256": "4913ecdfaf71378ac0a93db19e15e00aede3317afca537fa13e746ae0e7a0760",
+      "observed": "Long dark shingled gambrel with a bright line across its break. Three red stacks on that roof, two at the far end. Lower white wing at left with its own pitched roof and fourth stack. Deep pale eave above a dark trimmed opening behind shrubs; the end wall turns inward under the overhang. White textured masonry below pale siding. Two tall divided sashes with strong mid-rails and a little four-light above on the near gable. Branches hide the right side.",
+      "controls": "[x, height, d, u, v] metres and image pixels. Roof and stack marks for a fitted pinhole comparison, not validation of the geotag.",
+      "frontControls": [
+        [
+          13.4,
+          8.02,
+          6.65,
+          637,
+          169
+        ],
+        [
+          13.4,
+          6.79,
+          4.55,
+          568,
+          219
+        ],
+        [
+          13.4,
+          2.8,
+          0.1,
+          425,
+          383
+        ],
+        [
+          -0.15,
+          6.79,
+          4.22,
+          262,
+          245
+        ],
+        [
+          -0.15,
+          2.8,
+          -0.18,
+          135,
+          380
+        ],
+        [
+          12.47,
+          8.8,
+          5.25,
+          574,
+          138
+        ],
+        [
+          0.99,
+          8.7,
+          5.03,
+          307,
+          175
+        ],
+        [
+          0.95,
+          8.75,
+          7.47,
+          377,
+          181
+        ],
+        [
+          -8.3,
+          7.55,
+          7.38,
+          207,
+          235
+        ]
+      ],
+      "reading": "Fitted camera (56.74, 2.97, -31.91) with centred 2314 px lens. The camera tag suggests (56,-21); direction agrees but not distance. The first section put the bright gambrel line 11 px high; moved it downslope to d 4.22 + 0.025x, h 6.79. Nine fitted marks now within 6 px. Read lower sashes at (541,283)–(568,342), (625,283)–(649,342) and upper at (629,207)–(647,232); intersecting the near gable at x 13.22 gives sill heights 3.74, 3.75, 6.52. The wall corner near (472,392) suggests d 1.56; estimate dark opening around u 260 at head v 407."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "x along ring[0] to ring[1], d positive inward normal, heights above class 2 median for x 0–13 and d −4–0. Opposite strip d 13–16 has median 7.73 m (39). Use park surface −1.56 m.",
+    "ground": 8.16,
+    "groundCount": 46,
+    "sections": "Continuous robust linear sections with common depth skew per roof, class 1, Cauchy scale 0.08 m. Main x 0–13.25 d 0.1–12.75: ridge 8.01 at d 6.31 + 0.025x; approximate slope breaks at d 4.53 and 8.10 before skew. Wing x −8.9 to −0.3 d 4.1–10.5: ridge 6.05 at 7.41 + 0.018x. Refined eaves from perimeter returns. Isolated heights 8.46–8.77 at x 0.71–1.39 and 12.25–12.75; wing 7.50–7.58 near x −8.3.",
+    "packed": "In-sample absolute errors vs highest packed triangle, class 1 returns including outliers. Main x 0.2–13 d 0.25–12.5 n=359 median 0.060 m, 319 within 0.50 m, max 11.25 m. Wing x −8.9 to −0.3 d 4.1–10.5 n=111 median 0.045 m, 104 within 0.50 m, max 4.39 m. Tree canopy above far slope."
+  },
+  "caveats": "Rear and northeast end only. No complete street or wing elevation. Do not infer a blank wall behind foliage or on the unseen faces. Opening below the eave is largely hidden; width, door treatment, wall insets, pane divisions, stone and shingle patterns and stack details estimated. Garden, furnishings, cars and pickets not reconstructed. Flattened yard grade and different observation dates."
+}

@@ -1,0 +1,193 @@
+{
+  "bin": 1038224,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 2651492260,
+  "ring": [
+    [
+      6262,
+      -10075
+    ],
+    [
+      6273,
+      -10069
+    ],
+    [
+      6294,
+      -10106
+    ],
+    [
+      6283,
+      -10112
+    ]
+  ],
+  "bbl": 1013230010,
+  "address": "219 East 49th Street, Manhattan",
+  "fit": {
+    "plane": [
+      15.973,
+      -0.01554
+    ],
+    "step": 13.46,
+    "rear": 18.6,
+    "parapet": 16.37,
+    "west": 16.965,
+    "east": 16.985,
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. Metres east along frontage (x), depth into lot (d) from street-left mapped corner. Heights relative to class 2 ground, flattened to viewer sidewalk.",
+    "ground": 10.48,
+    "grade": "0 < x < 5.671, −4 < d < −0.65: median of 12 returns. West and east halves 10.505 and 10.435 m (six each).",
+    "profile": "The 19 m map envelope is near the rear level, not the parapet. The shallow main slope steps up near d=13.46 m. Parapet approximates the 16.375 m median of eight returns above 16.2 m at 0.15<x<5.7, −0.4<d<0.1. Two high clusters at d=1–2.6 m modeled as plain housings: median of eight and six returns above 16.55 m, x=0.2–1.55 and 4.55–5.6 respectively.",
+    "validation": "Classes 1 and 17. Reserve floor(2d) mod 5 = 0. Within 0.6<x<5.1, d=0.5–13.2, fit height = intercept + slope × d with Cauchy scale 0.12 m on 128 returns. Training fit [15.9755, −0.01634] predicts 24 reserved returns with median absolute error 0.052 m; 19 within 0.5 m. Plane uses all 152 refit. At d=13.7–18.85, training median 18.60 m on 44, 14 reserved, median absolute error 0.03 m, 13 within 0.5 m. Validation covers the two levels, not the parapet, high clusters or boundary positions."
+  },
+  "identity": "The Commons description identifies the Morris B. Sanders Studio & Apartment at 219 East 49th Street. The NYC row gives BIN 1038224, BBL 1013230010, 219 E 49 ST. The OpenFreeMap 219 point lies inside this single part between 217 and 221. Its 5.671 m edge faces East 49th Street about 9.4 m from the mapped centerline. The tiled wall with 219 at the door stands one bay east of the lower building seen at left, distinct from the white facade at right.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:219_East_49th_Street_Apr_2021_05.jpg",
+      "credit": "Epicgenius",
+      "date": "2021-04-24",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        750
+      ],
+      "sha256": "ed866b298c99f3703b47a1a56310ec103de6f7b46413faf306b0bd18f6293637",
+      "observed": "Blue-black stack bond over a light base. Two deep openings with pale soffits, dark gridded backs, ceiling lights and metal rails alternate with bands of small translucent blocks wrapping five red-brown glazed lights. The highest band has a projecting lip and pale curtains. The ground screen is behind a curved light planter on a low red base. Recessed red door at right with three dark panels, round wall light and small number above. A tree masks parts of the lower balcony and planter.",
+      "frontControlsPx": [
+        [
+          154,
+          84
+        ],
+        [
+          348,
+          40
+        ],
+        [
+          384,
+          680
+        ],
+        [
+          115,
+          663
+        ]
+      ],
+      "checksPx": [
+        [
+          118,
+          547
+        ],
+        [
+          378,
+          539
+        ],
+        [
+          145,
+          413
+        ],
+        [
+          344,
+          396
+        ],
+        [
+          150,
+          487
+        ],
+        [
+          346,
+          476
+        ],
+        [
+          159,
+          303
+        ],
+        [
+          338,
+          280
+        ],
+        [
+          155,
+          357
+        ],
+        [
+          340,
+          338
+        ],
+        [
+          190,
+          315
+        ],
+        [
+          298,
+          303
+        ],
+        [
+          161,
+          199
+        ],
+        [
+          332,
+          168
+        ],
+        [
+          159,
+          259
+        ],
+        [
+          335,
+          231
+        ],
+        [
+          170,
+          118
+        ],
+        [
+          327,
+          83
+        ],
+        [
+          166,
+          159
+        ],
+        [
+          328,
+          129
+        ],
+        [
+          200,
+          122
+        ],
+        [
+          294,
+          103
+        ],
+        [
+          159,
+          549
+        ],
+        [
+          300,
+          546
+        ],
+        [
+          315,
+          571
+        ],
+        [
+          346,
+          569
+        ],
+        [
+          318,
+          678
+        ],
+        [
+          349,
+          679
+        ]
+      ],
+      "reading": "Measured preview pixels from top left. Projected packed vertices onto the 5.671 × 16.37 m wall plane, using estimated grade at the feet of the two seams. Checks in order: base course ends, four corners of each upper opening from bottom up (head then sill, left to right), plus heads of the five-light sets immediately after each block band, then ground screen head and door head and foot. The four edges of the two five-light heads fall within 0.68 px. The upper three openings are within 3.14 px; the lower loggia left head behind branches misses by 7.29 px. Revised door jambs from 4.37/5.06 to 4.40/5.04 m, reducing head discrepancies from 2.21/1.50 to 1.42/1.05 px. The door foot falls within 2.26 px. The projecting base course differs by up to 6.34 px. This checks the plane, not actual recess depth."
+    }
+  ],
+  "caveats": "2021 front only. Balcony depths, glass-block counts, planter profile, small fittings and side finishes are inferred. Omitted paper notices, plant detail, other scattered high roof returns and unobserved rear openings."
+}

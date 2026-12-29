@@ -1,0 +1,131 @@
+{
+  "bin": 1001110,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 2780394382,
+  "ring": [
+    [
+      -764,
+      1186
+    ],
+    [
+      -785,
+      1167
+    ],
+    [
+      -818,
+      1208
+    ],
+    [
+      -796,
+      1227
+    ]
+  ],
+  "bbl": 1000670030,
+  "address": "44 John Street, Manhattan",
+  "identity": "John Street Methodist Church. Commons description names the church, as does the mapped church way 278039438 on the matching single-building lot. Its 12.82 m end faces John Street (road center about 8.1 m out). Both the exposed brick return at photo right and the higher neighbors across narrow gaps agree with the plan; scan confirms a ridge running back from the pediment.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:John_Street_Methodist_Church2.JPG",
+      "credit": "Chris06",
+      "date": "2013-08",
+      "license": "CC0 1.0",
+      "size": [
+        500,
+        631
+      ],
+      "sha256": "0e2f1bc7aa7bcae665a89a56750b5a43941a42448aec0a9e43f8e7d088d54cc3",
+      "observed": "Dark warm brown front, darker lower band, pale doors with dark hardware between lanterns below a hanging board and a wide lintel. Three arched leaded lights with pale mullions; narrow sidelights and stepped capitals on the central group. Barred low windows at each end, notice cases, small plaques. Half-round attic light in a layered triangular pediment. Red brick right flank with pale downpipe, small vent and two foreshortened arches. Current Commons revision uploaded June 2022, dated August 2013 by the photographer.",
+      "controlsPx": [
+        [
+          29,
+          247
+        ],
+        [
+          372,
+          97
+        ],
+        [
+          376,
+          604
+        ],
+        [
+          -5,
+          572
+        ]
+      ],
+      "controlsCheck": [
+        [
+          2.13,
+          9.45,
+          59,
+          292
+        ],
+        [
+          6.46,
+          9.45,
+          162,
+          256
+        ],
+        [
+          10.87,
+          9.45,
+          298,
+          208
+        ],
+        [
+          10.22,
+          3.16,
+          268,
+          459
+        ],
+        [
+          11.52,
+          3.16,
+          318,
+          456
+        ],
+        [
+          10.19,
+          1.75,
+          264,
+          520
+        ],
+        [
+          11.55,
+          0.49,
+          317,
+          578
+        ],
+        [
+          1.45,
+          1.75,
+          28,
+          517
+        ],
+        [
+          2.81,
+          0.49,
+          54,
+          559
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "axes": [
+      2.13,
+      6.46,
+      10.87
+    ],
+    "ridge": 14.18,
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "Metres right x and inward d from left corner facing John Street. Elevations relative to 9.34 m, median of 68 class 2 returns at 0<x<12.817, −8<d<−1. Flat viewer pavement.",
+    "check": "Class 1 returns at 1<x<11.4, 0.5<d<22 excluding 4<x<8 at 8<d<12.5. Constrain ridge to polygon midline x=6.409−0.0653d, fit independent falls left/right from common ridge by soft-L1 (0.06 m). Holding out floor(d/2) modulo 5 in turn, median absolute error 0.085 m; all 297 predictions within 0.5 m. All-data ridge 14.178 m, falls 0.426 and 0.291. Raised left eave to 11.7 m for cornice closure, right 12.28 m; two planes before adapting to the tapered rear corners give 0.114 m median absolute discrepancy on the same sample. Unconstrained scan axis lies about 0.69 m right of plan midline.",
+    "rise": "Isolated returns 14.57–15.90 m around x=5–7.5, d=9–12. Shown as a stepped rectangular rise, not separately validated.",
+    "projection": "Clockwise wall controls from upper left at cornice underside to approximate pavement (12.817 × 11.7 m). controlsCheck tuples [x, height, u, v] compare three heads, right sill and lower apertures on this plane. Projecting or recessed trim not corrected for parallax."
+  },
+  "caveats": "A 2013 view, not a current inspection. Left foot partly obscured. Stained glass, pilaster and bracket sections, sign and notice cases, step run, colors, lanterns and sidelights simplified. No text transcribed. Right return spacing estimated; rear and opposite side unobserved. No attribution of function to the roof rise."
+}

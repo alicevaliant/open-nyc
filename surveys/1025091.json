@@ -1,0 +1,242 @@
+{
+  "bin": 1025091,
+  "address": "339 West 47th Street, Manhattan",
+  "bbl": "1010380013",
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 35652850,
+  "ring": [
+    [
+      2749,
+      -11626
+    ],
+    [
+      2764,
+      -11618
+    ],
+    [
+      2794,
+      -11672
+    ],
+    [
+      2780,
+      -11680
+    ]
+  ],
+  "identity": "The tile marks both 339 and Congregation Ezrath Israel at [2772,−11649] inside this single matched shell on lot 13. Its 7.69 m end lies 9.1–9.3 m from the West 47th Street centerline; the other end about 37 m. The Commons view identifies the Actors Temple and shows both 339 and the temple banner.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Actors-temple-2007.jpg",
+      "size": [
+        500,
+        677
+      ],
+      "sha256": "79b1e88817f0271ab415ee828d9a18d12a2e05249e448a2b0dceb16ac305c80d",
+      "credit": "Dmadeo",
+      "date": "2007-05",
+      "license": "CC BY-SA 3.0",
+      "observed": "No. 339 above recessed yellow double doors with two small panes and side doors, stone bands, floodlights and plaques. Buff brick; a white-framed bank of four over four dark and amber leaded lights with a circle in each upper panel. Below the large blue-violet round window are vertical lights. Smaller flanking windows have projecting sills. Tree, hanging banner and crop obscure parts of the upper wall."
+    }
+  ],
+  "fit": {
+    "ground": "USGS NY_NewYorkCity EPT. 19 class-2 points 0.5–4 m in front, between corners: median 15.05 m. All model heights above this reference, deck −0.68 m.",
+    "frontSlope": [
+      12.65,
+      -0.031
+    ],
+    "step": 16.85,
+    "rearSlope": [
+      8.85,
+      0.055
+    ],
+    "raises": [
+      [
+        5.22,
+        7.32,
+        1.65,
+        4.93,
+        14.87
+      ],
+      [
+        3.34,
+        4.88,
+        7.24,
+        9.8,
+        12.95
+      ],
+      [
+        3.34,
+        4.88,
+        12.14,
+        14.16,
+        12.9
+      ],
+      [
+        1.02,
+        2.35,
+        17.18,
+        24.2,
+        11.18
+      ],
+      [
+        1.05,
+        3.58,
+        24.2,
+        26.97,
+        11.52
+      ],
+      [
+        3.86,
+        4.71,
+        20.04,
+        23.87,
+        11.07
+      ]
+    ],
+    "roofCheck": "x across and d into the lot in metres. Main plane h=12.65−0.031d, x 0.75–7 and d 1–16: 278 returns including raised areas; median absolute error 0.06 m, 234 within 0.5 m. Excluding x>5.22 for d 1.1–5 and x 3.2–5 for d 7–10 or 12–14.8, x 0.8–7.15: 215 returns, median 0.05 m. Five-way refits of a depth line, withholding every fifth half-metre strip: fold medians 0.06–0.10 m, 209/215 within 0.5 m. Right-front high block x 5.35–7.25 d 2.25–4.9: 14 samples, median 14.92 m. Drop between d 16 and 17; lower roof h=8.85+0.055(d−17), x 5–7.35 d 17.35–27.4: 58 samples, median absolute error 0.17 m, 56 within 0.5 m. Raises [left,right,near,far,top] approximate clusters only. In particular x 1.05–2.35 d 17.25–24 has 20/30 points near 11.18 m but 25th percentile 9.08 m; separation and form uncertain.",
+    "controlCornersPx": [
+      [
+        7,
+        26
+      ],
+      [
+        460,
+        -161
+      ],
+      [
+        495,
+        708
+      ],
+      [
+        -4,
+        659
+      ]
+    ],
+    "controlsPx": [
+      [
+        25,
+        469
+      ],
+      [
+        90,
+        467
+      ],
+      [
+        125,
+        465
+      ],
+      [
+        276,
+        462
+      ],
+      [
+        324,
+        459
+      ],
+      [
+        412,
+        456
+      ],
+      [
+        135,
+        422
+      ],
+      [
+        276,
+        412
+      ],
+      [
+        135,
+        274
+      ],
+      [
+        276,
+        248
+      ],
+      [
+        153,
+        314
+      ],
+      [
+        187,
+        307
+      ],
+      [
+        224,
+        302
+      ],
+      [
+        263,
+        295
+      ],
+      [
+        49,
+        289
+      ],
+      [
+        95,
+        281
+      ],
+      [
+        49,
+        388
+      ],
+      [
+        94,
+        380
+      ],
+      [
+        330,
+        237
+      ],
+      [
+        410,
+        222
+      ],
+      [
+        333,
+        352
+      ],
+      [
+        410,
+        342
+      ],
+      [
+        125,
+        237
+      ],
+      [
+        275,
+        207
+      ],
+      [
+        47,
+        157
+      ],
+      [
+        95,
+        142
+      ],
+      [
+        49,
+        251
+      ],
+      [
+        95,
+        240
+      ],
+      [
+        323,
+        82
+      ],
+      [
+        327,
+        194
+      ]
+    ],
+    "photoCheck": "Top left clockwise on a 7.694 × 12.98 m plane; corners extrapolated from converging edges. Thirty controls: six door head ends, four central bank corners, four roundel centers, four corners on each first flanking light, two high sill ends, four corners at second left and left edge ends at second right. After narrowing the bank and moving roundel centers 3 cm, planar offsets median 1.89 px, maximum 5.92 px. Fit to these points, not a depth check."
+  },
+  "caveats": "May 2007 appearance. Crown, left door and feet partly outside frame or behind tree. Right upper apertures inferred from left; leading, rose pattern, hardware, brick tone and relief approximate. Banner, notices, tree, fencing and through-wall equipment not reconstructed. Rear and roof forms simplified; no claim about current uses or lettering."
+}

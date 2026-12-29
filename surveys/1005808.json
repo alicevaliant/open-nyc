@@ -1,0 +1,146 @@
+{
+  "bin": 1005808,
+  "tile": [
+    4824,
+    6159
+  ],
+  "feature": 2418222120,
+  "ring": [
+    [
+      3449,
+      -3004
+    ],
+    [
+      3462,
+      -2997
+    ],
+    [
+      3491,
+      -3048
+    ],
+    [
+      3478,
+      -3056
+    ]
+  ],
+  "address": "415 East 6th Street, Manhattan",
+  "bbl": 1004347505,
+  "identity": "Meseritz Synagogue: the photograph names Q14706941, matching the synagogue on OSM way 248142352. The narrow south-facing end of the single matched lot shell looks toward East 6th; the tagged camera falls about 14.4 m out and 6.3 m to the right of that edge. The central parapet rise coincides with the elevated laser cluster at this end.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Meseritz_Synagogue_HDR_2022_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2022-06-17",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "7d460dd3b25d1364fe11f83f23c67ede726238ce702bcd324d6f5467ac8e92c9",
+      "observed": "Narrow pale stone front between taller buildings. Paired dark doors and radial fan, stair flanked by two low openings behind iron fences. Rectangular lights below two star oculi; four pilasters with leaf capitals on each tier. Broad amber and blue arched light between narrower round-headed lights above, dentils and shell-like arched crest. Foliage masks much of the upper left.",
+      "controlsPx": [
+        [
+          151,
+          136
+        ],
+        [
+          375,
+          69
+        ],
+        [
+          405,
+          600
+        ],
+        [
+          119,
+          580
+        ]
+      ],
+      "marksPx": {
+        "door spring": [
+          246,
+          362
+        ],
+        "door crown": [
+          250,
+          329
+        ],
+        "landing": [
+          278,
+          512
+        ],
+        "lower sills": [
+          [
+            170,
+            432
+          ],
+          [
+            335,
+            424
+          ]
+        ],
+        "oculi": [
+          [
+            174,
+            315
+          ],
+          [
+            330,
+            293
+          ]
+        ],
+        "upper center crown": [
+          253,
+          159
+        ],
+        "upper center sill": [
+          253,
+          243
+        ],
+        "cornice ends": [
+          [
+            145,
+            274
+          ],
+          [
+            383,
+            228
+          ]
+        ],
+        "crest": [
+          252,
+          78
+        ]
+      }
+    }
+  ],
+  "fit": {
+    "frontWidth": 6.68248,
+    "controlHeight": 12.53,
+    "frontPlane": "Estimated parapet line and grade at the masonry seams; top left extrapolated. The laser crest cluster (13.0–13.29 m) constrains the projecting cap, seen a little higher in frontal rectification.",
+    "roof": [
+      12.334,
+      -0.04583,
+      0.09565,
+      13.5
+    ],
+    "laser": "USGS NY_NewYorkCity EPT. Median of 18 class 2 returns 1–6 m in front within the frontage = 6.965 m. Robust continuous profile a+b*d+c*max(d−13.5,0) across the inset (x 1–5.682 m, d 1–25.5 m). Of 348 returns, training on 276 and reserving floor(d) mod 5 = 2 gives median absolute error 0.097 m, 62/72 within 0.5 m. Final profile uses all 348.",
+    "entry": [
+      3.3,
+      1.61,
+      5.18,
+      0.765
+    ],
+    "lowerAxes": [
+      1.16,
+      5.38
+    ],
+    "oculusHeight": 6.62,
+    "upperAxes": [
+      1.23,
+      3.33,
+      5.4
+    ]
+  },
+  "caveats": "The left upper opening is partly inferred by symmetry. Pane colors, crest, capitals, step and ironwork depths are approximations; inscriptions not transcribed. No rear elevation or rooftop equipment inferred from the single view. The scan and the 2022 photo need not show the same roof condition."
+}

@@ -1,0 +1,143 @@
+{
+  "bin": 1007585,
+  "tile": [
+    4824,
+    6159
+  ],
+  "feature": 33403970,
+  "ring": [
+    [
+      823,
+      -2333
+    ],
+    [
+      837,
+      -2324
+    ],
+    [
+      866,
+      -2367
+    ],
+    [
+      851,
+      -2377
+    ]
+  ],
+  "bbl": 1004980027,
+  "address": "101 Spring Street, Manhattan",
+  "fit": {
+    "levels": [
+      6.22,
+      11.08,
+      15.25,
+      19.34,
+      23.5
+    ],
+    "source": "USGS NY_NewYorkCity EPT, levels 0–8",
+    "frame": "Metres from Spring/Mercer corner; x along Spring, d perpendicular inward. Grade 8.665 m, median of 126 class 2 points at −5<x<−1 and 0<d<23 or 0<x<7.5 and −5<d<−1.",
+    "roof": "Class 1 medians, cross-validated by holding out (floor(x/2)+3 floor(d/2)) mod 5 in turn. At 1<x<6 and 0.5<d<8: level 23.395 m, 98 points, median absolute error 0.07 m, 92 within 0.5 m. At 2<x<4 and 12<d<20: 25.805 m, 35 points, median error 0.22 m, 32 within 0.5 m. Small higher cluster at 6.1<x<7 and 5<d<8: median 26.79 m of eight. Mixed area at 4<x<6.8 and 9<d<19.8: median 25.12 m of 72, error 0.655 m; rough block only. Exclude 29 m group continuing across the rear boundary. Front lip 1<x<7, −0.6<d<0: median 23.495 m of nine.",
+    "projection": "coursesPx: grade to cornice, left end / corner / right end. Some end points extrapolated. Two projective fits sharing heights. Initial free course heights relative to the 23.5 m anchor were 6.43, 11.24, 15.75 and 19.71 m. Edge returns at −0.9<x<0.6, 1<d<22 cluster at 6.11, 10.86, 15.08 and 19.16 m, so lower the courses toward the upper edges of those clusters. Reprojected on the photo, the intermediate corner levels land within 6 px, the far left second course about 11 px off. Bay axes regularized between 0.18 m end offsets. The fit tests wall planes, not the projection of relief."
+  },
+  "identity": "Donald Judd House and Museum. The photographer identifies 101 Spring and the cast-iron five-story form. The tile number 101 at (844, −2351) falls inside the single matched footprint. At the northeast corner of Spring and Mercer the 7.53 m edge runs along Spring, the 23.60 m return along Mercer, consistent with the photo’s right and left walls respectively. Match the individual ring, not the whole map feature.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:101_Spring_Street_02.JPG",
+      "credit": "Elisa.rolle",
+      "date": "2014-08-15",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        747
+      ],
+      "sha256": "8c408e76f7c314954c9d0f39ba559e480f87627ee7dae1e146b7ef348f1f8078",
+      "observed": "Five-story silver-grey iron corner. Three bays to the right of the corner; ten to the left. Rounded upper corners in the second and fourth rows, straighter third and fifth. Narrow shafts with flared tops, dark double sashes, bracketed projecting top cornice. Small triangular pediments at two levels. Left flight of open iron stairs with four landings and a shorter hanging platform. Ground: paneled pairs below barred lights on the long face, dark base grilles and high glass; recessed entries below transoms on the short face. Street fixtures and people cover parts of the base.",
+      "coursesPx": [
+        [
+          [
+            14,
+            664
+          ],
+          [
+            296,
+            701
+          ],
+          [
+            461,
+            694
+          ]
+        ],
+        [
+          [
+            25,
+            556
+          ],
+          [
+            297,
+            481
+          ],
+          [
+            453,
+            519
+          ]
+        ],
+        [
+          [
+            36,
+            481
+          ],
+          [
+            297,
+            345
+          ],
+          [
+            444,
+            409
+          ]
+        ],
+        [
+          [
+            49,
+            407
+          ],
+          [
+            298,
+            236
+          ],
+          [
+            435,
+            313
+          ]
+        ],
+        [
+          [
+            59,
+            350
+          ],
+          [
+            298,
+            152
+          ],
+          [
+            427,
+            234
+          ]
+        ],
+        [
+          [
+            71,
+            296
+          ],
+          [
+            298,
+            80
+          ],
+          [
+            422,
+            161
+          ]
+        ]
+      ]
+    }
+  ],
+  "caveats": "2014 view, not an assessment of present condition. Rounded iron heads, brackets, individual sashes, door leaves and lower platform are approximations. Exact function of the recessed ground bays is uncertain. Rails, grille patterns and fire escape simplified; no interior or street signage inferred. Party walls plain. Viewer grade flat; roof equipment represented by volumes only, not individual identifications."
+}

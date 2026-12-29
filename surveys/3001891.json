@@ -1,0 +1,122 @@
+{
+  "bin": 3001891,
+  "tile": [
+    4824,
+    6161
+  ],
+  "feature": 2418237240,
+  "ring": [
+    [
+      2002,
+      4194
+    ],
+    [
+      1986,
+      4237
+    ],
+    [
+      2040,
+      4257
+    ],
+    [
+      2054,
+      4217
+    ],
+    [
+      2011,
+      4201
+    ],
+    [
+      2012,
+      4198
+    ]
+  ],
+  "bbl": 3002370030,
+  "address": "125 Henry Street, Brooklyn",
+  "identity": "Zion German Evangelical Lutheran Church. The Commons description locates 125–131 Henry between Clark and Pierrepont. NYC footprint 3001891 (lot 3002370030, 125 HENRY ST, height 22.6 m) has the same north shoulder and spans the east side of Henry here. The Commons camera projects 27.58 m along, 15.60 m out: looking from street right, with both tower returns visible. Two separate high clusters bracket the raised gable on this Henry edge.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Zion_German_Evangelist_Lutheran_Church_Brooklyn_Heights.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2013-01-06",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        682
+      ],
+      "sha256": "ce2adbd06dbfae6bff774bab457103dd47de0d6f14733622765f2d499d3e0c32",
+      "observed": "Red brick front, three pointed portals in dressed surrounds and two projecting lanterns below one continuous pale string. Tall center light with narrow sidelights. Left tower: paired base lights, taller opening, two high slits, paired belfry louvers on two faces, peaked parapets and pale corner caps. Narrower right tower: stacked lancets, another door and an iron-railed stair on the return, steep pale spire.",
+      "headControlsPx": [
+        [
+          140,
+          527
+        ],
+        [
+          190,
+          516
+        ],
+        [
+          244,
+          512
+        ],
+        [
+          143,
+          383
+        ],
+        [
+          193,
+          326
+        ],
+        [
+          251,
+          335
+        ],
+        [
+          332,
+          311
+        ],
+        [
+          337,
+          500
+        ]
+      ],
+      "reading": "Projective correction using approximate tower seams, grade, peaks and belt course. Adjusted left seam to x 4.8 on the upper front, raised course to 6.79 m. Matrix maps [x,h,1] to homogeneous image pixels. The full roof mass extends behind the steeper screen gable. Distance of eight modeled head centers to marks: 0.72–3.14 px on this fitted plane, not an independent check of reveal depth.",
+      "matrix": [
+        [
+          8.778635,
+          1.247572,
+          39.47454
+        ],
+        [
+          -12.207696,
+          -19.864311,
+          667.28452
+        ],
+        [
+          -0.02003251,
+          0.00476045,
+          1
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "x from Henry street left, d inward, h above the 25.865 m median of 66 class 2 points across the width, 0–6 m out. Grade rises south; four-metre bins differ by about 0.21 m. Flat local deck −0.68.",
+    "ridge": [
+      11.412,
+      14.281
+    ],
+    "slopes": [
+      0.2469,
+      0.2518
+    ],
+    "entries": [
+      8.49,
+      11.76,
+      14.98
+    ],
+    "validation": "Class 1, 2.1 < x < 20, 5.6 ≤ d < 24.7. Robust continuous two-slope profile (soft L1 scale 0.05 m); hold out each of five depth bands then refit all. Median absolute error 0.057 m, 667/690 within 0.50 m. Left belfry 0.8–4.3 by d 0.9–4.2: 18 points, median 20.74 m below parapet. Right tower 17.5–20.5 by d 0.1–3.05: 31 points median 16.135 m, maximum 21.525 m. At x 11.2–11.95 and d −0.25–0.56, four high points exceed 16.6 m; gable modeled below isolated highs."
+  },
+  "caveats": "Single oblique winter photograph; branches, signs, parked cars and neighboring fabric obscure grade and stair edges. Projection, colors, belfry depth, spire faces, tracery, door panels, railings and steps interpreted. No claim for hidden openings, vents, inscriptions, decorations or current condition. Minor roof protrusions omitted."
+}

@@ -1,0 +1,198 @@
+{
+  "bin": 1035736,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 2652748540,
+  "ring": [
+    [
+      5433,
+      -11498
+    ],
+    [
+      5412,
+      -11509
+    ],
+    [
+      5390,
+      -11469
+    ],
+    [
+      5393,
+      -11467
+    ],
+    [
+      5386,
+      -11453
+    ],
+    [
+      5387,
+      -11449
+    ],
+    [
+      5396,
+      -11444
+    ],
+    [
+      5399,
+      -11445
+    ],
+    [
+      5403,
+      -11443
+    ]
+  ],
+  "address": "4 East 54th Street, Manhattan",
+  "bbl": "1012890067",
+  "identity": "City footprint BIN 1035736, BBL 1012890067, matches the single 24 m map part with a clipped rear bay. Front spans 10.73 m on the south side of East 54th Street. The Commons identification, broad corbelled balcony (returns at 5.3 m about 1 m out), five visible tiers plus higher setback and narrow right-side gap agree.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:William-moore-house.jpg",
+      "credit": "Americasroof",
+      "date": "2008-09",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        500,
+        684
+      ],
+      "sha256": "91372e9110e742dac9950960aa062a94fb90e90061940bed07200ab42b2abd8f",
+      "observed": "William H. Moore House. Pale stone face with rusticated corners. Deep full-width balcony over a centered door between two dark glazed openings; carved panels and four large brackets. Three tall transomed openings, an iron balcony at center under a curved hood on the next floor, three smaller transomed windows and a final partial row. Black iron fence and lantern posts. Cars and people occlude the foot of the wall. The upper left and roof are outside the image.",
+      "frontControlsPx": [
+        [
+          102,
+          -160
+        ],
+        [
+          370,
+          -12
+        ],
+        [
+          460,
+          621
+        ],
+        [
+          109,
+          662
+        ]
+      ],
+      "marks": [
+        [
+          1.72,
+          3.14,
+          178,
+          507
+        ],
+        [
+          4.58,
+          3.14,
+          278,
+          507
+        ],
+        [
+          6.49,
+          3.14,
+          336,
+          507
+        ],
+        [
+          9.21,
+          3.14,
+          408,
+          508
+        ],
+        [
+          1.58,
+          7.8,
+          166,
+          315
+        ],
+        [
+          6.19,
+          7.8,
+          311,
+          339
+        ],
+        [
+          9.38,
+          7.8,
+          392,
+          352
+        ],
+        [
+          1.51,
+          12.18,
+          158,
+          157
+        ],
+        [
+          4.7,
+          12.18,
+          257,
+          186
+        ],
+        [
+          7.72,
+          12.18,
+          337,
+          216
+        ],
+        [
+          7.72,
+          9.76,
+          344,
+          284
+        ],
+        [
+          1.54,
+          16.16,
+          155,
+          36
+        ],
+        [
+          5.99,
+          16.16,
+          282,
+          86
+        ],
+        [
+          8.93,
+          16.16,
+          352,
+          116
+        ],
+        [
+          4.89,
+          14.05,
+          258,
+          133
+        ],
+        [
+          5.25,
+          17.95,
+          259,
+          34
+        ],
+        [
+          8.22,
+          17.95,
+          330,
+          59
+        ]
+      ],
+      "reading": "Wall plane estimated clockwise from upper left. Top extrapolated to scanned parapet height; both lower corners estimated beyond parked vehicles. Marks [along, up, px, py] at opening edges and sills; this checks alignment on the plane rather than depth or absolute floor heights."
+    }
+  ],
+  "fit": {
+    "crown": 22.35,
+    "grade": 18.41,
+    "front": 19.91,
+    "main": 23.56,
+    "rear": 19.93,
+    "setback": 4.35,
+    "step": 24.55,
+    "source": "USGS NY_NewYorkCity EPT. Median of 44 ground class 2 points across the front, 1–6 m out, quartiles 18.37 and 18.45 m. All other elevations relative to that datum. Coordinates [x0,x1,d0,d1] from left corner, along the street and inward in metres.",
+    "roof": "Main plane: [1.1,8.2,5.1,14.7] plus [4.8,7.9,14.7,20.8] and [1.3,6,20.8,23.6], n=273. Hold out floor(2d+3x) divisible by 5: training median 23.56 m predicts 55 points with median absolute error 0.03 m; 54 within 0.5 m. Front terrace [1,9.8,3,4.1] median 19.91 (27 returns); rear [1.4,8.6,25.1,27.9] 19.93 (60). Masses [1.6,4.1,15.7,18.8] 28.07 (21); [8.4,10.7,15.3,20.5] 27.10 (38). Setback lip [2,10,4.4,4.9] 24.58 (10). Front profile inferred from high returns about 22.3–22.4 m near the face and a lower run near 21 m just outboard."
+  },
+  "caveats": "Top left window inferred by repetition; parapet, uppermost cornice, setback and roof volumes approximate. The projection depths and iron and stone carving patterns are interpretations. Plain sides and back; vehicles, flags and temporary fixtures omitted. The photograph cannot establish current use."
+}

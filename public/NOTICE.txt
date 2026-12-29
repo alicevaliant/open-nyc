@@ -673,6 +673,81 @@ references, not embedded images; individual links, fit limits and credits:
 - Temple Emanu-El: Jim.henderson, 2012-02-09, CC0 1.0 (surveys/5106984.json).
 - Billiou-Stillwell-Perine House: Dmadeo, 2008-07-19, CC BY-SA 3.0
   (surveys/5107516.json).
+- John Street Methodist Church: Chris06, 2013-08, CC0 1.0
+  (surveys/1001110.json).
+- 180 Stanton Street: Americasroof, 2009-04-03, CC BY 3.0
+  (surveys/1004283.json).
+- 415 East 6th Street: Jim.henderson, 2022-06-17, CC BY-SA 4.0
+  (surveys/1005808.json).
+- 101 Spring Street: Elisa.rolle, 2014-08-15, CC BY-SA 4.0
+  (surveys/1007585.json).
+- 116 Sullivan Street: Jim.henderson, 2011-03-05, CC0 1.0
+  (surveys/1007810.json).
+- 272 Avenue of the Americas: Jim.henderson, 2011-03-05, CC0 1.0
+  (surveys/1008298.json).
+- Church of St. Joseph in Greenwich Village: Beyond My Ken, 2011-05-26, CC
+  BY-SA 4.0 (surveys/1010252.json).
+- 154 Eleventh Avenue: team_tiara, Wikis Take Manhattan, 2008-10-04, CC BY-SA
+  3.0 (surveys/1012319.json).
+- 446 West 36th Street: Jim.henderson, 2011-05-14, CC0 1.0
+  (surveys/1012876.json).
+- 243 West 20th Street: YazzyWalter, 2021-10-03, CC BY-SA 4.0
+  (surveys/1014018.json).
+- Japanese American United Church: Clyde Charles Brown, 2025-07-17, CC BY-SA
+  4.0 (surveys/1014970.json).
+- 208 East 30th Street: Jim.henderson, 2022-12-27, CC BY-SA 3.0
+  (surveys/1019943.json).
+- 339 West 47th Street: Dmadeo, 2007-05, CC BY-SA 3.0 (surveys/1025091.json).
+- 15 West 54th Street: Epicgenius, 2021-03-06, CC BY-SA 4.0
+  (surveys/1034795.json).
+- 7 West 54th Street: Beyond My Ken, 2011-03-01, CC BY-SA 4.0
+  (surveys/1034798.json).
+- 4 East 54th Street: Americasroof, 2008-09, CC BY-SA 3.0
+  (surveys/1035736.json).
+- 219 East 49th Street: Epicgenius, 2021-04-24, CC BY-SA 4.0
+  (surveys/1038224.json).
+- Hungarian House of New York: Dobray (Commons author; EXIF: Klara_EGei),
+  2014-12-18, CC BY-SA 4.0 (surveys/1048645.json).
+- Harry Belafonte 115th Street Library: Epicgenius, 2026-07-08, CC BY-SA 4.0
+  (surveys/1055236.json).
+- 54 Pearl Street: Jim.henderson, 2008-04-09, Public domain (PD-self)
+  (surveys/1078965.json).
+- 1745 First Avenue: Pisek1745, 2025-08-22, CC0 1.0 (surveys/1082079.json).
+- St. Athanasius Church: Jim.henderson, 2010-07-30, CC0 1.0
+  (surveys/2005751.json).
+- Our Lady of Mount Carmel: Jim.henderson, 2011-03-13, CC0 1.0
+  (surveys/2012219.json).
+- Wakefield Library: Hugo L. González, 2017-07-20, CC BY-SA 4.0
+  (surveys/2063175.json).
+- 125 Henry Street: Beyond My Ken, 2013-01-06, CC BY-SA 4.0
+  (surveys/3001891.json).
+- Congregation Kol Israel: Jim.henderson, 2012-03-13, CC0 1.0
+  (surveys/3029501.json).
+- 767 Putnam Avenue: Smallbones, 2013-09-07, CC BY-SA 3.0
+  (surveys/3045224.json).
+- Apostolic Faith Church: Jim.henderson, 2010-08-22, CC0 1.0
+  (surveys/3055341.json).
+- Clinton Hill Library: Ehblake, 2015-03-24, CC BY-SA 4.0
+  (surveys/3055495.json).
+- Bedford Library: Ehblake, 2015-03-24, CC BY-SA 4.0 (surveys/3057384.json).
+- DeKalb Library: Collin Knopp-Schwyn, 2020-05-03, CC BY 4.0
+  (surveys/3073751.json).
+- Saitta House: Cjz208, Dyker Heights Historical Society, 2006-08-08, GFDL 1.2
+  or later (surveys/3164290.json).
+- Young Israel of Flatbush: Jim.henderson, 2013-03-28, CC BY-SA 3.0
+  (surveys/3170991.json).
+- New Lots Community Church: Jim.henderson, 2009-05-20, Public domain
+  (PD-self) (surveys/3253001.json).
+- South Brooklyn Community High School: Jim.henderson, 2011-07-07, CC0 1.0
+  (surveys/3398190.json).
+- 37-20 29th Street: Jim.henderson, 2019-09-28, CC BY-SA 4.0
+  (surveys/4004505.json).
+- Woodside Community Church: WoodsideBaptist11377, 2016-06-16, CC BY-SA 4.0
+  (surveys/4031256.json).
+- Vander Ende–Onderdonk House: Jim.henderson, 2009-11-22, CC0 1.0
+  (surveys/4081481.json).
+- Bowne House: Station1, 2018-12-06, CC BY-SA 4.0 (surveys/4113403.json).
+- La Casina: Epicgenius, 2025-11-15, CC BY-SA 4.0 (surveys/4208845.json).
 
 Photographs above are on Wikimedia Commons unless otherwise noted.
 https://creativecommons.org/publicdomain/zero/1.0/

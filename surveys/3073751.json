@@ -1,0 +1,142 @@
+{
+  "bin": 3073751,
+  "tile": [
+    4827,
+    6161
+  ],
+  "feature": 33637770,
+  "ring": [
+    [
+      14111,
+      4707
+    ],
+    [
+      14064,
+      4672
+    ],
+    [
+      14040,
+      4705
+    ],
+    [
+      14051,
+      4713
+    ],
+    [
+      14054,
+      4720
+    ],
+    [
+      14058,
+      4725
+    ],
+    [
+      14052,
+      4732
+    ],
+    [
+      14058,
+      4736
+    ],
+    [
+      14063,
+      4729
+    ],
+    [
+      14070,
+      4731
+    ],
+    [
+      14076,
+      4731
+    ],
+    [
+      14088,
+      4740
+    ]
+  ],
+  "bbl": 3032410018,
+  "address": "790 Bushwick Avenue, Brooklyn",
+  "identity": "DeKalb Library. Same-lot OSM way 249979088, overlap pair 94/93%, BIN 3073751. The Commons location falls at the Bushwick and DeKalb corner, facing the raised entrance off Bushwick. The mapped approach aligns with the steps, and laser returns put the tall stack on the visible DeKalb return.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:DeKalb_Library,_May_2020.jpg",
+      "credit": "Collin Knopp-Schwyn",
+      "date": "2020-05-03",
+      "license": "CC BY 4.0",
+      "size": [
+        960,
+        720
+      ],
+      "sha256": "92952e4c3b88c904ebe5cf75e067157e0bb1a1a227ac1e9c0e3ccdff4cfbc062",
+      "observed": "Dark red brick under a pale stone belt and deep bracketed cornice. Right opening has a tall narrow strip at either side of a wider gridded pane, a high transom, stone sill, alternating jamb blocks and keyed flat arch. Pierced parapet in two runs over this bay. Central breakfront with high stone head, slotted panels below sculpted roundels and steps in front. Dark vertical DEKALB blade. On the return, a narrow recess, a large window, medallion and tall banded brick stack. Ironwork crosses the foreground."
+    }
+  ],
+  "fit": {
+    "frame": "Metres: x northwest along Bushwick Avenue from ring[0], d positive into the building, y above the pavement. Width 26.522, right return 18.47. Viewer grade -0.68.",
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "ground": 16.88,
+    "groundSample": "Median of 145 class-2 returns with 0 < x < 26.52, -14 < d < -9. Garden beside wall is higher (median 17.39, 79 returns at -6 < d < 0).",
+    "roof": "Main hip: fit y = 9.38 + min(0.5127 min(d,17.972-d),0.6043 min(x,26.446-x)) by robust least squares on 533 class-1 returns with 0.8 < x < 25.6 and 0.9 < d < 17.5. Withhold squares where (floor(x) + 3 floor(d)) mod 5 = 0: 134 returns, median absolute error 0.06 m, 131 within 0.50 m. Trim edges to mapped walls. Stack near x=26, d=9: 14.70 m median of 14 high returns (>11 m). Parapet tops near front (23 returns >10 m) median 10.25 m. Faceted rear bay has mixed returns 9.5–11.2 m; low tail at x=11.6–14.2 and d=21–24 median 2.285 m (18 returns), not full height.",
+    "controls": "Approximate [x,y,d,photo u,v], origin top left. Perspective fit to right corner, stack and breakfront, 768 px focal length, centre (480,360), eye (32.76,1.02,-15.39), yaw 41° toward decreasing x from inward normal, tilt 5.92° up, roll 1.92° clockwise. Projected window right jamb initially 4 px right and central relief 3 px left: narrowed window and shifted relief. Dropped cornice bands after overlay. Stack left edge projects about 9 px left; the photo does not independently resolve its footprint.",
+    "points": [
+      [
+        26.52,
+        10.42,
+        0,
+        742,
+        9
+      ],
+      [
+        19.28,
+        10.42,
+        -0.44,
+        476,
+        98
+      ],
+      [
+        21.52,
+        6.8,
+        0,
+        550,
+        214
+      ],
+      [
+        23.72,
+        3.12,
+        0,
+        620,
+        354
+      ],
+      [
+        17.76,
+        6.87,
+        -0.44,
+        430,
+        229
+      ],
+      [
+        26.52,
+        5.67,
+        1.74,
+        772,
+        244
+      ],
+      [
+        26.52,
+        3.12,
+        7.62,
+        845,
+        373
+      ],
+      [
+        26.52,
+        14.7,
+        8.05,
+        852,
+        0
+      ]
+    ]
+  },
+  "caveats": "Trees hide most of the portal, left wing and far end of the return. Left window and central relief repeated by symmetry; door leaves, subdivisions, stone relief, rear cap and stoop inferred. No garden fence, access ramp or yard model. No opening survey for rear or hidden side."
+}

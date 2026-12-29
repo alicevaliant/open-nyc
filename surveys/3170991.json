@@ -1,0 +1,117 @@
+{
+  "bin": 3170991,
+  "tile": [
+    4825,
+    6165
+  ],
+  "feature": 2491132050,
+  "ring": [
+    [
+      7107,
+      21369
+    ],
+    [
+      7041,
+      21379
+    ],
+    [
+      7046,
+      21411
+    ],
+    [
+      7112,
+      21402
+    ]
+  ],
+  "bbl": 3065230006,
+  "address": "1012 Avenue I, Brooklyn",
+  "identity": "OSM way 249783914, Q8058194. Mapped building and tax lot at the southwest corner of Coney Island Avenue and Avenue I. City footprint and map overlap 93% and 92%. Photo looks southwest; Avenue I sign at near corner. Measured tall dark turret on northeast corner and smaller dome to its south distinguish this shell from the adjoining building to the west.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Young_Israel_of_Flatbush_Ave_I_%26_Coney_Is_Av_cloudy_jeh.JPG",
+      "credit": "Jim.henderson",
+      "date": "2013-03-28",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        960,
+        800
+      ],
+      "sha256": "ef5bc2e0fcdcf9f0f292fca23ba174d0725fd609462d799a517c7e0de68d2a5d",
+      "observed": "Northeast corner view. Three pale pointed fields above a bracketed brick base on Avenue I; two, five and two pale-headed windows below them. Central round window with three arched lights below, stepped inlaid border. Taller end with paired windows, small roundel and canopy. Single large field with a star in a round light and smaller paired opening on Coney Island Avenue. Contrasting dark polygonal shaft and green dome at opposite ends of this return."
+    }
+  ],
+  "fit": {
+    "frame": "x west along Avenue I, d inward, y above grade in metres. Side coordinates increase north from ring[3]. Viewer grade -0.73.",
+    "source": "USGS NY_NewYorkCity EPT depths 0–8",
+    "ground": 11.61,
+    "groundSample": "Median of 172 class 2 points across the front, 0 < x < 30.212 and -6 < d < 0.",
+    "roof": "Median 16.94 m on 579 non-ground returns, 3 < x < 25 and 1 < d < 13.88 excluding squares with (floor(x) + 3 floor(d)) mod 5 = 0. On those squares 168 of 177 returns within 0.5 m; median absolute error 0.05 m. West raised end (25.3 < x < 29.9, 0.25 < d < 2.7) median 19.56 m on 16 training returns, 9 of 12 held points within 0.5 m. Near the front edge, returns cluster around 4.58, 17.94 and 18.82 m. Peaks within 1.7 m of (1.1,1.1) and (1.2,13.4) reach 24.85 and 22.39 m respectively.",
+    "controls": "Planar fits [x,y,u,v] from top-left image pixels, taking the podium course as 4.58 m. Insets and projections ignored. Sizes constrained by measured roof breaks.",
+    "avenue": [
+      [
+        0,
+        17.45,
+        289,
+        219
+      ],
+      [
+        0,
+        4.58,
+        293,
+        633
+      ],
+      [
+        25.6,
+        17.94,
+        742,
+        354
+      ],
+      [
+        25.6,
+        4.58,
+        794,
+        627
+      ],
+      [
+        6.8,
+        18.82,
+        456,
+        235
+      ],
+      [
+        21.65,
+        18.82,
+        695,
+        319
+      ]
+    ],
+    "coney": [
+      [
+        0,
+        17.65,
+        125,
+        345
+      ],
+      [
+        15.106,
+        17.45,
+        289,
+        219
+      ],
+      [
+        15.106,
+        4.58,
+        293,
+        633
+      ],
+      [
+        0,
+        4.58,
+        103,
+        668
+      ]
+    ],
+    "overlay": "After correcting the step heights against the laser, outer apices project to (461,342), (592,333), (707,405) vs (462,344), (593,333), (708,407) read on the preview. Central wheel projects to (601,408) vs (599,407). The lower lights are less certain, particularly through branches."
+  },
+  "caveats": "Oblique 2013 view. Tree, sign, lamp and canopy obscure sections, particularly the entrance. Glazing, grills, relief, turret profiles and canopy dimensions simplified. Rear and party wall not surveyed; flat deck omits scattered high returns."
+}

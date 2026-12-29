@@ -1,0 +1,52 @@
+{
+  "bin": 3253001,
+  "tile": [4829, 6162],
+  "feature": 2475363660,
+  "ring": [
+    [21988, 12085],
+    [21961, 12098],
+    [21979, 12134],
+    [22006, 12121]
+  ],
+  "bbl": "3043070001",
+  "address": "New Lots Community Church, New Lots Avenue, Brooklyn",
+  "identity": "The church POI at grid 21983,12109 lies inside this shell, opposite New Lots Avenue. The city BIN outline is translated two grid units north of the tile ring. Exclude the separate structure 3329332 on the same lot. The cemetery-side photo looks across the long left wall toward the gable facing the avenue; the square tower base above that end and tall central cap agree with the laser profile.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:New_Lots_Community_Church_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2009-05-20",
+      "license": "Public domain (PD-self)",
+      "size": [960, 943],
+      "sha256": "ba6cabf90cdf3db55b37690a5489029b0b002fce2ee91b3a60fcc6f96fb7d923",
+      "observed": "White horizontal siding; four tall paired lights with pointed heads and sills on the cemetery side. A shallow cornice, two roof pitches and chimney at far end. Three smaller upper lancets, arched openings below and lanterns on the foreshortened front. Square stage carrying an octagonal, paneled belfry with pointed louvers and a curved dark cap with finial."
+    }
+  ],
+  "fit": {
+    "frame": "x along the New Lots Avenue front from ring[0] toward ring[1], y above forecourt, d inward, in metres. Grass and apron by this wall use the map grade −0.73.",
+    "laser": "USGS NY_NewYorkCity EPT levels 0–8. Median class 2 elevation 6.625 m on 72 returns in 0<x<13.563, −7<d<−1; ground falls toward the curb. Gable fits use 5<d<17.8, y>7.9. Three least squares passes dropping residuals >0.22 m between fits: left (−0.3<x<6.3) y=8.427+0.579x+0.0032d; right (7.1<x<13.75) y=15.835−0.565x+0.0048d. Refitting five times per side, each time withholding one residue of floor(d) modulo 5, median prediction errors 0.058 and 0.065 m (188 and 170 held-out returns, all within 0.5 m). Separate ledges cluster around 13.7 and 20 m near x=6.5, d=1.9. Highest point at x=6.65, d=1.86, y=22.24; no direct measurement of narrow finials.",
+    "camera": [-43.978988, 1.370219, -10.210251, 1326.104693, -1.133253, -0.151967, 0.004025],
+    "controls": [
+      [-0.53, 8.19, 18.46, 287, 498],
+      [-0.34, 8.23, -0.33, 767, 468],
+      [6.5, 12.2, -0.33, 808, 389],
+      [6.52, 12.28, 18.46, 377, 428],
+      [13.76, 8.09, -0.33, 841, 515],
+      [4.13, 13.69, -0.52, 791, 342],
+      [4.13, 13.69, 4.32, 671, 353],
+      [6.55, 22.26, 1.9, 740, 153],
+      [6.55, 19.99, 1.9, 742, 203],
+      [-0.338, 6.61, 15.275, 357, 535],
+      [-0.396, 2.015, 15.275, 356, 656],
+      [-0.279, 6.61, 11.315, 453, 531],
+      [-0.337, 2.015, 11.315, 452, 656],
+      [-0.219, 6.61, 7.305, 555, 526],
+      [-0.277, 2.015, 7.305, 554, 656],
+      [-0.159, 6.61, 3.255, 666, 521],
+      [-0.217, 2.015, 3.255, 665, 656]
+    ],
+    "projection": "Controls are [x,y,d,u,v], pixels from upper left. Subtract camera x,y,d, invert y, apply extrinsic y,x,z rotations (last three camera parameters in radians), then project with fourth parameter as focal length and center on image. Rectified the cemetery side and widened the sampled sill set to all four lights; adjusted head and sill heights. In-sample control errors median 1.45 px, maximum 5.05 px. Front arrangement less reliable: extreme foreshortening and shadows.",
+    "check": "Vertical rays to the highest packed surface vs USGS returns with 0.28<x<13.12, 0.3<d<17.9, y>7.5. Median absolute error 0.067 m; 468/480 within 0.5 m. Behind d=5, 343/345. Only 38/47 within 0.5 m under the tower (4.15<x<8.91, d<4.3); some lower ledge returns differ by several metres. In-sample, not the separate plane holdout."
+  },
+  "caveats": "One oblique view. The foot of the wall is behind a fence. Three lower bays are treated as a central door and two lights; entry type, threshold, steps, trim, lantern detail, chimney depth, repeated hidden louver faces and finial shape are estimates. Unseen long side and rear left plain. No cemetery, lettering or interior reconstruction."
+}

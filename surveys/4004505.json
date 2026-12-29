@@ -1,0 +1,105 @@
+{
+  "bin": 4004505,
+  "tile": [
+    4827,
+    6157
+  ],
+  "feature": 2418316530,
+  "ring": [
+    [
+      13190,
+      -10166
+    ],
+    [
+      13202,
+      -10186
+    ],
+    [
+      13188,
+      -10195
+    ],
+    [
+      13187,
+      -10193
+    ],
+    [
+      13150,
+      -10215
+    ],
+    [
+      13139,
+      -10197
+    ]
+  ],
+  "bbl": "4003700023",
+  "address": "37-20 29th Street, Queens",
+  "identity": "The city record for BIN 4004505 is 37-20 29 ST, two floors, 9.7 m. The unique shell on tax lot 4003700023 aligns with the city footprint including the short right shoulder (about 90% overlap). The 10.56 m southeast end faces 29th Street. The photograph names the street and companies and shows both 37-22 at left and 37-20 at right. The northwest sight line and exposed left alley agree.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Engine_261_H%26L_116_at_37-20_29_St_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2019-09-28",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        768
+      ],
+      "sha256": "14faed3ebb133a9d1fabe433e98b95d66d03127c7150d41aefe78b1950a72a8e",
+      "observed": "Five tall upper sashes in red brick, light heads and sills, unit in the rightmost window. Raised ends to the pale parapet. One deeply inset red apparatus door with two pairs of narrow dark lights; paired red lamps, granite bases, tablet and a stepped stone frame reading ENGINE 261 / HOOK & LADDER 116. One opening and a projecting box visible in the left return."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8; x right and depth into the lot from ring[0], h above the apron in metres. Viewer grade −0.68.",
+    "ground": 12.97,
+    "groundCount": 33,
+    "groundSample": "Class 2, 0 < x < 10.55, −6 < d < −1. P10/P90 12.87/13.008.",
+    "validation": "Classes 1,17; 1 < x < 8.8, 1 < d < 26. Soft L1 (0.04 m scale) piecewise linear profile with depth knots 0, 3, 13.5, 23.5, 27 m. Hold out (floor(x/2) + floor(d/2)) mod 5 in turn: 548 predictions, 0.034 m median absolute error, 523 within 0.5 m. Front rim (−0.35 < d < 0.32, 8.9 < h < 10.5): left, center and right medians 9.82, 9.43 and 9.89 m on 3, 16 and 8 points. Two higher return clusters indicated as simple boxes.",
+    "sectionKey": "depth, left x, right x, height",
+    "sections": [
+      [
+        0,
+        0,
+        10.556,
+        8.929
+      ],
+      [
+        3,
+        0.017,
+        10.649,
+        8.797
+      ],
+      [
+        7.49,
+        0.043,
+        10.787,
+        9.075
+      ],
+      [
+        7.5,
+        0.043,
+        9.78,
+        9.076
+      ],
+      [
+        13.5,
+        0.077,
+        9.756,
+        9.447
+      ],
+      [
+        23.5,
+        0.135,
+        9.716,
+        8.887
+      ],
+      [
+        27,
+        0.155,
+        9.7,
+        8.825
+      ]
+    ],
+    "photoPlane": "Approximate 10.556 × 10 m wall from upper left clockwise: (198,35), (741,206), (804,692), (134,780); left base extrapolated, top corners partly obscured. Corrected top-right estimate from y=222 to align the five window heads at 7.67–7.69 m. Sill line 5.47–5.59, door head 3.64–3.68. Door and windows set behind masonry, depths inferred."
+  },
+  "caveats": "2019 exterior only; no assertion about current company occupancy. Obscured end caps, narrow left return, rooftop boxes and recess depths approximate. Other walls otherwise plain; no temporary banners, overhead wiring, gate or alley furniture."
+}

@@ -1,0 +1,145 @@
+{
+  "bin": 2005751,
+  "tile": [
+    4828,
+    6153
+  ],
+  "feature": 36710040,
+  "ring": [
+    [
+      20346,
+      -25822
+    ],
+    [
+      20386,
+      -25790
+    ],
+    [
+      20438,
+      -25858
+    ],
+    [
+      20398,
+      -25890
+    ]
+  ],
+  "bbl": 2027220035,
+  "address": "St. Athanasius Church, Tiffany Street at Fox Street, Bronx",
+  "identity": "City outline BIN 2005751 (1910, BBL 2027220035; no street number in this record) follows the mapped rectangle, shifted 2–3 grid units north at the corners. Tiffany Street runs parallel to the short south-west face, with Fox Street at left. Caption places the church across Tiffany; camera coordinates project 27.6 m in front of this face near its midpoint. ST. ATHANASIUS on the board, separate house to the right and dissimilar tower peaks in the scan agree.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Athanasius_RCC_Bx_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2010-07-30",
+      "license": "CC0 1.0",
+      "sha256": "9dcb1a867e79e896fbd270e677bb451d51cb8e0091077361cf7716e6684b35cf",
+      "size": [
+        960,
+        720
+      ],
+      "observed": "Three dark paired doors under cream pointed arches with peaked stepped gables and three little crosses. Broad pale steps and four rails; paired lancets in each red-brown flanking tower, tan base, paired horizontal courses, stepped buttresses. Green hipped roofs with crosses; the taller tower at left has two additional little front pinnacles. Board obscures sill at left.",
+      "frontPlane": [
+        [
+          0,
+          0,
+          73,
+          558
+        ],
+        [
+          23.18,
+          0,
+          752,
+          553
+        ],
+        [
+          0,
+          7.25,
+          90,
+          359
+        ],
+        [
+          23.18,
+          7.25,
+          735,
+          377
+        ]
+      ],
+      "controlsPx": [
+        [
+          309,
+          461
+        ],
+        [
+          358,
+          536
+        ],
+        [
+          335,
+          360
+        ],
+        [
+          333,
+          325
+        ],
+        [
+          410,
+          461
+        ],
+        [
+          456,
+          536
+        ],
+        [
+          435,
+          367
+        ],
+        [
+          435,
+          326
+        ],
+        [
+          512,
+          461
+        ],
+        [
+          554,
+          535
+        ],
+        [
+          535,
+          370
+        ],
+        [
+          535,
+          329
+        ],
+        [
+          218,
+          484
+        ],
+        [
+          692,
+          486
+        ],
+        [
+          289,
+          344
+        ],
+        [
+          594,
+          353
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "frame": "Metres from Tiffany Street left corner, x rightward, d inward. Width 23.184, rear offset −0.848 at d=38.735. Use X=x+0.848d/38.735 for the skew roof.",
+    "projection": "frontPlane rows are x,height,pixel u,v. Four-point planar homography from projected plinth corners and extrapolated lower stringcourse at estimated 7.25 m. controlsPx: upper left and lower right of each door, gable peak and cross top in three groups, then right ends of window sills and corners of middle coping. After adjusting sill locations and portal heights, distances from 16 projected packed vertices ignoring depth: median 3.0 px, maximum 12.6 at partly hidden left end of coping. In-sample, not independent validation.",
+    "laser": "USGS NY_NewYorkCity EPT, metres. Reference 8.73 (129 class-2 returns at 0<x<23.18, −5<d<−1; median 8.72). Side grade rises roughly 0.9 m toward rear; viewer uses flat sidewalk.",
+    "roof": "Height 10.30−0.25|X−11.5|. Compare 1<X<22.18: median absolute residual 0.038 m over 1,250 points at 7<d<32.8 (260 every fifth half-metre bands: 0.036 m). At d>33.5 lower both corners 2.85 m outside X=5.8–17.86; 183 points 34<d<37.8, median 0.057 m, 99.5% within 0.5 m. Center between towers dips from 8.18 to 8.04 before rising; simplified hips over 11.0 and 9.9 m eaves. Right hip fit peak ~12.8 m, left ~13.8 with one high return at 14.92; centered on photographed tower bays, not individual scan maxima."
+  },
+  "caveats": [
+    "One frontal photo. The towers have simplified ribs, finials and trim; the doors, step run and relief depths are inferred. No board, equipment or lettering.",
+    "Side and rear walls not read. The survey and map are not exactly co-registered, notably at the left hip. No claim of current condition."
+  ]
+}

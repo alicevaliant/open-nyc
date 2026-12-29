@@ -1,0 +1,229 @@
+{
+  "bin": 1012319,
+  "tile": [
+    4823,
+    6157
+  ],
+  "feature": 2646431452,
+  "ring": [
+    [
+      -651,
+      -8396
+    ],
+    [
+      -679,
+      -8344
+    ],
+    [
+      -680,
+      -8333
+    ],
+    [
+      -623,
+      -8302
+    ],
+    [
+      -590,
+      -8362
+    ]
+  ],
+  "bbl": "1006930064",
+  "address": "154 Eleventh Avenue, Manhattan",
+  "identity": "The photograph names Chelsea Art Museum and shows its banner. The former museum at the southwest end of West 22nd Street on the east side of Eleventh Avenue matches the mapped 26.73 m western wall, square corner into West 22nd at left and short oblique return following the bend in the avenue at right. Lot 1006930064 maps to the single clipped-corner shell, not the taller adjoining building.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:0106TIARA_P1000549.JPG",
+      "credit": "team_tiara, Wikis Take Manhattan",
+      "date": "2008-10-04",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "sha256": "94847ce2edd24af053c34ff9bb576c58f46129dd5aea1bd9343e3f9a34f81f83",
+      "size": [
+        960,
+        720
+      ],
+      "observed": "Two matching ranks of 13 tall single lights on Eleventh Avenue. Pale stepped jamb stones and capped flat lintels; continuous sill bands; projecting layered grey cornice over red brick. Three big frosted panel grids with 4, 6 and 6 columns, silver posts, a narrow opening partly behind the signal, and a shutter at right. Stone frames continue around the short chamfer and onto the shadowed 22nd Street wall. A broad panel opening turns the near corner. The pavement and the feet of the nearest panels fall below the frame.",
+      "controls": [
+        [
+          0,
+          13.47,
+          179,
+          13
+        ],
+        [
+          26.73,
+          13.47,
+          889,
+          300
+        ],
+        [
+          0,
+          9.17,
+          168,
+          222
+        ],
+        [
+          26.73,
+          9.17,
+          896,
+          411
+        ],
+        [
+          0,
+          5.35,
+          152,
+          427
+        ],
+        [
+          26.73,
+          5.35,
+          910,
+          520
+        ]
+      ],
+      "projection": [
+        [
+          71.80156,
+          6.89879,
+          130.09644
+        ],
+        [
+          26.67996,
+          -55.76689,
+          767.59545
+        ],
+        [
+          0.044492,
+          0.017661,
+          1
+        ]
+      ],
+      "checks": [
+        [
+          1.28,
+          11.5,
+          235,
+          128
+        ],
+        [
+          5.336,
+          11.5,
+          410,
+          183
+        ],
+        [
+          1.28,
+          7.7,
+          230,
+          310
+        ],
+        [
+          6.37,
+          4.22,
+          455,
+          517
+        ],
+        [
+          12.53,
+          4.22,
+          649,
+          533
+        ],
+        [
+          18.71,
+          4.22,
+          790,
+          544
+        ]
+      ],
+      "reading": "[x, height, pixel u, pixel v] on an approximate frontal homography. Divide the first two components of H[x,height,1] by the third. Joint fit with a grade line extrapolated from the panel bases and the horizontal centers of all 26 lights on a regular grid (start 1.28, pitch 2.028 m). The first 1 m wide rectangular overlay ran beyond the edges of the pale glass, especially at left. Narrowed to 0.912 m and checked against two head levels and three panel posts; depth and lens distortion remain uncorrected. Residuals at these six marks: 0.9–4.3 pixels, descriptive not independent."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "Metres from the West 22nd Street corner, x along Eleventh Avenue, depth d inward. Median of 58 class 2 returns at 0<x<26.73 and -5<d<0: 1.68 m. Draw on the detailed sidewalk at -0.68 m.",
+    "section": "44 returns at 1<x<25, -0.15<d<0.45 above 13 m relative to grade give median 13.47 m for the cornice. The deck rises to 14 m just behind. Sample rectangles with 3<h<21 m, reserving 2 m depth strips where floor(d/2) modulo 5 equals 2. Train medians support two taller volumes in addition to the main deck.",
+    "columns": "[x range, depth range, n, train median m, reserved n, reserved median absolute error m, reserved within 0.5 m]",
+    "samples": [
+      [
+        [
+          1,
+          11
+        ],
+        [
+          2,
+          27
+        ],
+        709,
+        14,
+        167,
+        0.04,
+        149
+      ],
+      [
+        [
+          23,
+          29
+        ],
+        [
+          3,
+          14
+        ],
+        186,
+        13.97,
+        36,
+        0.03,
+        29
+      ],
+      [
+        [
+          12.3,
+          15.7
+        ],
+        [
+          5,
+          13.5
+        ],
+        92,
+        16.645,
+        10,
+        0.12,
+        8
+      ],
+      [
+        [
+          17.3,
+          21.75
+        ],
+        [
+          4,
+          13.5
+        ],
+        195,
+        18.21,
+        39,
+        0.05,
+        35
+      ],
+      [
+        [
+          25,
+          30
+        ],
+        [
+          17,
+          27
+        ],
+        287,
+        17.07,
+        52,
+        1.12,
+        12
+      ]
+    ]
+  },
+  "caveats": [
+    "The exterior is a 2008 reading, not a statement of present occupancy or condition. The later scan and photograph need not represent the same roof. Mixed high returns at the rear do not support a single additional volume; omitted.",
+    "The two oblique end bays and five visible or partly hidden return bays borrow the frontal proportions. Beyond this, walls close plainly. Panel bottoms, the narrow doorway behind a signal, setbacks and trim profiles are estimates. Banners, signs, fittings and neighboring structures not modeled."
+  ]
+}
