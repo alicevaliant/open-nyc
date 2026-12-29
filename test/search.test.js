@@ -162,6 +162,8 @@ test('local aliases and word order resolve immediately without sending a geocode
     ['Fort Greene, BKLYN', 'Fort Greene Park'],
     ['34th St. at 5 Ave', 'Fifth Avenue & 34th Street'],
     ['Times Sq.', 'Times Square'],
+    ['MSG', 'Madison Square Garden · Eighth Avenue'],
+    ['MSG roof', 'Madison Square Garden · Roof'],
     ['UWS', 'American Museum of Natural History'],
     ['Upper West Side', 'American Museum of Natural History'],
     ['UES', 'Yorkville Bank'],

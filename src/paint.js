@@ -195,6 +195,9 @@ export function paint(imagery) {
         float rows=cos(info.y*15.708)*(1.-smoothstep(.075,.2,footprint.y));
         float gain=1.04+.10*night-.52*max(joints.x,joints.y)-.11*leds.x-.17*leds.y-.075*rows;
         col=color*gain;
+      }else if(abs(info.z-8.75)<.01){
+        // Architectural uplights: neutral recess by day, coloured wash at night.
+        col=palette(vec3(.74,.71,.65)*light,color*.82,color*1.14);
       }else if(info.z>8.5) col=color*(1.+.25*night);
       else if(openWater) col=water(view/max(d,.001),dx,dy);
       else {

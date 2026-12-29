@@ -1,0 +1,45 @@
+{
+  "name": "Madison Square Garden",
+  "bin": 1082908,
+  "tile": [
+    4824,
+    6157
+  ],
+  "sources": [
+    {
+      "url": "https://www.severud.com/icons/madison-square-garden/",
+      "credit": "Severud Associates",
+      "observed": "1968 arena: 404-foot roof, 48 cables between central connector and compression ring. Construction view shows the wheel before enclosure. North and south roof levels raised during renovation."
+    },
+    {
+      "url": "https://www.c-sgroup.com/inspiration/project-gallery/madison-square-garden",
+      "credit": "Construction Specialties",
+      "observed": "2013 renovation gallery (photographs undated): three groups of narrow aggregate panels per bay, recessed flutes and louvers, glazed towers, diagonal escalators and a projecting Eighth Avenue theatre. Blue cornice with alternating blue and orange uplights.",
+      "sha256": [
+        "a7ba19ce90deed5d462b29ae9ac7f10f67604cd832d2728aba48e417532c5127",
+        "bdc32775b9948e6e27c6810c43ca0cf3d41fb1de589a388258116886c860d048",
+        "11b7d926f6c1493e54f460caccd362dfaac28e28ee595b9285c6377c2fb0bc3c",
+        "ed0eddeb8cb8b08408680aca897ca2debde0898462feae2c73386424d7f974f5"
+      ]
+    }
+  ],
+  "fit": "OpenFreeMap ground parts at 3 Penn Plaza. Least-squares circle through 38 drum vertices: (881.104, -4070.524) m, radius 64.48 m, radial standard deviation 0.13 m. USGS NY_NewYorkCity cached EPT sample (incomplete): 2664 class 2 points in the padded block, median grade 10.16 m. Class 1 medians above grade about 40 m in the central recess, 44.7 m at 12\u201316 m radius, 44 m at 44\u201348 m. Outer rim returns near 46 m; four tower tops near 38 m.",
+  "limits": "Exterior illustration, not a current survey. Roof ribs express the cable rhythm, not exposed cables. Panel counts, screen art, openings, lobby and service sides, ducts and lighting placement inferred or simplified. No interior or advertising. Hidden envelope and adjacent office tower not replaced. The theatre edge and two Penn Station entrances remain without a matched BIN.",
+  "parts": [
+    {"id":170157220,"height":15,"role":"link","ring":[[2167,-8933],[2115,-8840],[2054,-8873],[2049,-8880],[2063,-8894],[2080,-8918],[2093,-8945],[2098,-8969],[2107,-8967]]},
+    {"id":2831084642,"height":27,"role":"theatre","ring":[[1806,-9013],[1788,-9021],[1794,-9042],[1799,-9055],[1814,-9083],[1835,-9110],[1849,-9098],[1837,-9085],[1827,-9070],[1818,-9055],[1812,-9039]]},
+    {"id":2831084710,"height":30,"role":"wing","ring":[[1885,-9144],[1884,-9122],[1861,-9107],[1849,-9098],[1835,-9110],[1850,-9125],[1860,-9132]]},
+    {"id":2831084710,"height":30,"role":"wing","ring":[[1806,-9013],[1805,-8980],[1788,-8969],[1785,-8996],[1788,-9021]]},
+    {"id":2831084650,"height":38,"role":"tower","front":[1,3],"ring":[[2009,-8865],[2009,-8846],[1985,-8838],[1973,-8836],[1960,-8852],[1993,-8859]]},
+    {"id":2831084650,"height":38,"role":"entry","ring":[[2032,-8880],[2050,-8896],[2069,-8921],[2081,-8947],[2086,-8965],[2089,-8981],[2109,-8981],[2107,-8967],[2098,-8969],[2093,-8945],[2080,-8918],[2063,-8894],[2049,-8880],[2054,-8873],[2045,-8864]]},
+    {"id":2831084650,"height":38,"role":"tower","front":[0,1],"ring":[[1798,-8931],[1788,-8969],[1805,-8980],[1810,-8953],[1818,-8932]]},
+    {"id":2831084650,"height":38,"role":"tower","front":[3,5],"ring":[[1934,-9136],[1917,-9133],[1884,-9122],[1885,-9144],[1897,-9148],[1921,-9153]]},
+    {"id":2831084650,"height":38,"role":"tower","front":[6,2],"ring":[[2098,-9050],[2104,-9031],[2106,-9021],[2088,-9009],[2085,-9026],[2074,-9058],[2095,-9057]]},
+    {"id":1381412552,"height":45,"role":"drum","ring":[[1934,-9136],[1963,-9135],[1982,-9132],[1999,-9126],[2015,-9119],[2032,-9108],[2045,-9097],[2058,-9083],[2069,-9068],[2081,-9042],[2085,-9026],[2088,-9009],[2089,-8990],[2086,-8965],[2076,-8933],[2061,-8908],[2039,-8885],[2017,-8870],[1993,-8859],[1960,-8852],[1943,-8851],[1921,-8854],[1903,-8858],[1877,-8870],[1854,-8886],[1841,-8898],[1829,-8913],[1818,-8932],[1810,-8953],[1805,-8980],[1806,-9013],[1812,-9039],[1818,-9055],[1827,-9070],[1837,-9085],[1861,-9107],[1884,-9122],[1917,-9133]]},
+    {"id":2831084660,"height":45,"role":"pier","ring":[[2037,-8859],[2026,-8875],[2032,-8880],[2045,-8864]]},
+    {"id":2831084660,"height":45,"role":"pier","ring":[[2089,-8990],[2109,-8990],[2109,-8981],[2089,-8981]]},
+    {"id":2831084632,"height":23,"role":"marquee","ring":[[1768,-9005],[1778,-9023],[1799,-9069],[1816,-9100],[1834,-9124],[1843,-9141],[1860,-9132],[1841,-9117],[1829,-9104],[1814,-9083],[1806,-9069],[1799,-9055],[1791,-9031],[1785,-8996]],"unassigned":true},
+    {"id":2646575550,"height":4,"role":"station","unassigned":true,"ring":[[1788,-8965],[1796,-8935],[1786,-8932],[1778,-8962]],"frontDoor":2},
+    {"id":2646575550,"height":4,"role":"station","unassigned":true,"ring":[[1888,-9145],[1885,-9156],[1914,-9164],[1917,-9153]],"frontDoor":1}
+  ]
+}

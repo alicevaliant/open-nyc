@@ -9,6 +9,7 @@ import { Batch, buildTile, buildLayers, decode } from '../src/tiles.js'
 import { footprintIndex, tileMatcher } from '../src/records.js'
 import { partition } from '../src/districts.js'
 import { drawStudy, studiesFor } from '../src/study.js'
+import garden from '../surveys/garden-parts.json' with { type: 'json' }
 import circle from '../surveys/circle-parts.json' with { type: 'json' }
 import grange from '../src/studies/1061938.json' with { type: 'json' }
 import terrace from '../src/studies/sylvan-roofs.json' with { type: 'json' }
@@ -1710,9 +1711,11 @@ test('each new street study replaces exactly one matched map part, including on 
     })
     // The library and row houses have dedicated mesh tests but share these tiles.
     const neighbors = new Set([grange, ...terrace].filter((s) => s.tile.join(',') === key).map((s) => s.bin))
-    // Circle sites can contribute several mapped parts per BIN. Account for
-    // every one here; circle.test.js checks the mode split across the seam.
-    const circleBins = circle.filter((p) => p.tx === x && y === 6156).map((p) => p.bin)
+    // Multi-part sites contribute several matched parts per BIN.
+    const parts = circle.filter((p) => p.tx === x && y === 6156).map((p) => p.bin)
+    if (key === garden.tile.join(',')) {
+      for (const p of garden.parts) if (!p.unassigned) parts.push(garden.bin)
+    }
     let shopCount = 0
     for (const batch of batches.filter((b) => b.studies)) {
       partition(batch, (x - ORIGIN[0]) * TILE, (y - ORIGIN[1]) * TILE)
@@ -1731,9 +1734,9 @@ test('each new street study replaces exactly one matched map part, including on 
           continue
         }
         if (bufferCounts.has(`${key}/${bin}`)) continue // Checked below on every buffer tile.
-        const part = circleBins.indexOf(bin)
+        const part = parts.indexOf(bin)
         if (part !== -1) {
-          circleBins.splice(part, 1)
+          parts.splice(part, 1)
           continue
         }
         if (neighbors.delete(bin)) continue
@@ -1756,7 +1759,7 @@ test('each new street study replaces exactly one matched map part, including on 
         }
       }
     }
-    assert.deepEqual(circleBins, [])
+    assert.deepEqual(parts, [])
     assert.equal(neighbors.size, 0)
     assert.equal(shopCount, key === fifth.tile ? 1 : 0)
   }

@@ -928,6 +928,10 @@ const radio = rooftop(
 )
 radio.landing = resistor
 resistor.returnView = radio.view
+const arena = sidewalk('msg', 'Madison Square Garden · Eighth Avenue', 851.825, -4186.385, 164.766, -20, -0.68)
+const arenaRoof = rooftop('msg-roof', 'Madison Square Garden · Roof', 'Manhattan', 881.104, -4070.524, 163, 205, 137, 29)
+arenaRoof.landing = arena
+arena.returnView = arenaRoof.view
 export const places = [
   place('Lower Manhattan', 'Manhattan', -74.0106, 40.7055, 21, 700, 1610, 0),
   garden('needle', 'Cleopatra’s Needle · Obelisk', 3265.06, -7312.71, 276, -27, 28.54),
@@ -1100,6 +1104,8 @@ export const places = [
   sidewalk('small-dogs', 'Robin Kovary Run for Small Dogs', 538.9, -1811.68, 184, 18),
   sidewalk('grand-central', 'Grand Central Terminal', 2225.36, -4230.55, -9, -41),
   sidewalk('exchange', 'New York Stock Exchange', -575.95, 802.03, -64.84, -32),
+  arena,
+  arenaRoof,
   sidewalk('flatiron', 'Flatiron Building', 1215.2, -3100.5, 180, -28),
   sidewalk('times-square', 'Times Square · Broadway', 1559, -4955, 25, -17),
   sidewalk('duffy', 'Duffy Square · Red Steps', 1586.12, -5009.87, 29.5, -16),

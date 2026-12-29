@@ -36,6 +36,11 @@ https://creativecommons.org/licenses/by-sa/3.0/
 The photos are not distributed or used as textures. Trim, colours, paving,
 fixtures, lighting and the repetition of one frontage are interpretations.
 
+Madison Square Garden. Structural reference: Severud Associates.
+https://www.severud.com/icons/madison-square-garden/
+Exterior and lighting reference: Construction Specialties, 2013 renovation.
+https://www.c-sgroup.com/inspiration/project-gallery/madison-square-garden
+
 Columbus Circle and Central Park West to West 63rd Street. Building parts:
 OpenStreetMap contributors via OpenFreeMap, ODbL. Building IDs and block
 plans: City of New York. Height readings: USGS NY_NewYorkCity EPT, as above,

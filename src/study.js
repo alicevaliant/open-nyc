@@ -1,5 +1,6 @@
 import { ORIGIN, TILE } from './geo.js'
 import { fifth, hudson, openingStudy } from './shop-openings.js'
+import { gardenStudy } from './madison-square-garden.js'
 import { circleStudies } from './circle.js'
 import { rowHouse } from './row-house.js'
 import terrace from './studies/sylvan-roofs.json' with { type: 'json' }
@@ -2437,7 +2438,8 @@ for (const spec of [library, woodrowClip, bronxLibraryClip, ...terrace, ...indiv
   if (!byTile.has(key)) byTile.set(key, new Map())
   byTile.get(key).set(spec.bin, spec)
 }
-const openings = new Map([fifth, hudson].map((site) => [site.tile, openingStudy(site)]))
+const special = new Map([fifth, hudson].map((site) => [site.tile, openingStudy(site)]))
+special.set('4824,6157', gardenStudy)
 // A neighboring tile may repeat all or part of a surveyed wall in its buffer.
 // Only hide the recorded copy in Illustrated; leave other parts of the BIN alone.
 const buffersByTile = new Map()
@@ -2532,7 +2534,7 @@ function primaryStudiesFor(key) {
   const opening =
     key === '4824,6156' || key === '4825,6156'
       ? circleStudies(...key.split(',').map(Number))
-      : openings.get(key)
+      : special.get(key)
   const local = byTile.get(key)
   if (!local) return opening
   const [tx, ty] = key.split(',').map(Number)

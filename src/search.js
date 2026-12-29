@@ -6,6 +6,8 @@ import { tours } from './flyby.js'
 import { places, featured } from './geo.js'
 
 const aliases = {
+  'Madison Square Garden · Eighth Avenue': ['MSG', 'Madison Square Garden'],
+  'Madison Square Garden · Roof': ['MSG roof'],
   'NYC Resistor': ['Resistor NYC', 'NYCR', '87 Third Avenue', '87 3rd Avenue'],
   'NYC Resistor · Rooftop': ['Resistor roof', 'N2YCR'],
   'East River': ['East River flyby', 'Three bridges', 'Bridge flyby', 'East River bridges'],
