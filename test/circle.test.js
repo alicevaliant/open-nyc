@@ -36,6 +36,9 @@ test('A buffered copy, moved corner, changed roof or another BIN cannot inherit 
 test('Across the Circle seam, five building identities survive partitioning and both interpretations', () => {
   const rows = ['nyc', 'districts'].flatMap((name) => JSON.parse(read('records/' + name)))
   const { cells } = footprintIndex(rows)
+  // Two East Side studies share the eastern tile's buffer, not the Circle.
+  // They draw on 4826,6156; only their Geometry copies belong here.
+  const neighbors = [1046670, 1046765]
   const bins = [],
     empty = []
   let triangles = 0
@@ -54,7 +57,13 @@ test('Across the Circle seam, five building identities survive partitioning and 
       assert.ok(index.every((i) => i * 3 < position.length))
       for (const { slot, count } of studies) {
         const n = buildings[slot + 3] - buildings[slot + 2] - count
-        bins.push(buildings[slot + 4])
+        const bin = buildings[slot + 4]
+        if (neighbors.includes(bin)) {
+          assert.equal(x, 4825)
+          assert.ok(count > 0)
+          assert.equal(n, 0)
+        }
+        bins.push(bin)
         triangles += n / 3
         if (!n) empty.push(buildings[slot + 4])
       }
@@ -76,7 +85,7 @@ test('Across the Circle seam, five building identities survive partitioning and 
       }
     }
   }
-  assert.deepEqual(bins.sort(), parts.map((p) => p.bin).sort())
-  assert.deepEqual(empty.sort(), [1024910, 1026318, 1027191])
+  assert.deepEqual(bins.sort(), parts.map((p) => p.bin).concat(neighbors).sort())
+  assert.deepEqual(empty.sort(), [1024910, 1026318, 1027191, ...neighbors])
   assert.ok(triangles > 0 && triangles < 52000)
 })
