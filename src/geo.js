@@ -79,6 +79,7 @@ export const unlisted = [
   sidewalk('westervelt-327', '327 Westervelt Avenue', -6584.8, 8207.7, 111.493, -16.9023, -0.68, 'Staten Island'),
   sidewalk('latimer', 'Lewis Howard Latimer House', 14742.3, -5807.393, 266.44, -14.5531, undefined, 'Queens'),
   sidewalk('edenwald', 'Edenwald Library', 13762.6, -19476.638, 323.028, -3.2086, -0.68, 'Bronx'),
+  sidewalk('lighthouse-museum', 'National Lighthouse Museum', -5863.328, 8125.561, 182.216, -14.8511, -1.56, 'Staten Island'),
   sidewalk('lic-library', 'Long Island City Library', 5470.121, -4867.222, 325.441, -15.1834, -0.68, 'Queens'),
   sidewalk('conference-house', 'Conference House', -21053.734, 23438.79, 63.831, -13.6765, -1.56, 'Staten Island'),
   sidewalk('lefferts', 'Lefferts Historic House', 3405.199, 5507.809, 244.951, -5.4431, -0.68, 'Brooklyn'),

@@ -35,6 +35,7 @@ import house2000229 from '../surveys/2000229.json' with { type: 'json' }
 import house5000494 from '../surveys/5000494.json' with { type: 'json' }
 import latimer from '../surveys/4538072.json' with { type: 'json' }
 import edenwald from '../surveys/2066596.json' with { type: 'json' }
+import lighthouse from '../surveys/5157462.json' with { type: 'json' }
 import licLibrary from '../surveys/4463561.json' with { type: 'json' }
 import conference from '../surveys/5087656.json' with { type: 'json' }
 import lefferts from '../surveys/3347228.json' with { type: 'json' }
@@ -64,6 +65,7 @@ const sites = new Map([
   [house5000494, 'westervelt-327'],
   [latimer, 'latimer'],
   [edenwald, 'edenwald'],
+  [lighthouse, 'lighthouse-museum'],
   [licLibrary, 'lic-library'],
   [conference, 'conference-house'],
   [lefferts, 'lefferts'],

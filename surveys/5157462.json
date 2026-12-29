@@ -1,0 +1,88 @@
+{
+  "bin": 5157462,
+  "tile": [4820, 6164],
+  "feature": 2418282440,
+  "ring": [
+    [-12943, 18022],
+    [-12942, 17979],
+    [-12953, 17979],
+    [-12953, 17974],
+    [-12961, 17974],
+    [-12961, 17978],
+    [-12970, 17978],
+    [-12971, 18021]
+  ],
+  "bbl": 5000010065,
+  "address": "National Lighthouse Museum, St. George, Staten Island",
+  "identity": "NYC BIN 5157462 on lot 5000010065. OSM way 241842788 on the same lot overlaps about 94% of the city outline and vice versa about 98%. The photograph names the Educational Resource Center. The projecting hood faces north, with the harbor to the left and a taller neighbor to the right, distinct from the depot office.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:National_Lighthouse_Museum_Educational_Resource_Center.jpg",
+      "credit": "Hamza Qureshi",
+      "date": "2015-07-27",
+      "license": "CC BY-SA 4.0",
+      "sha256": "a2e307322d1caca77c23c30b03905181553b765c90d504bcdf166798f1874e71",
+      "size": [960, 833],
+      "observed": "Front. Six brick steps to the narrow crown. One high divided sash over three segmental arches. The iron hood curves over double doors. The sign hangs on the fence at right."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Lighthouse_Museum_1_jeh.jpg",
+      "credit": "Jim.henderson via Wikimedia Commons",
+      "date": "2019-04-28",
+      "license": "CC BY-SA 4.0",
+      "sha256": "aed2a0e1283e2c0e63c88940c294d96acc9e930240fca5ad1a29a1683cc4147e",
+      "size": [960, 640],
+      "observed": "Harbor side. The sign now spans the wall above the hood, with small flags beneath the ironwork. A line of arches runs down the left return below a projecting cornice. A glazed strip rises behind the gable."
+    }
+  ],
+  "fit": {
+    "frame": "Metres along ring[0] to ring[7], the south edge. Origin 18.39 m north of ring[0] along the outward normal. x increases to the west, d south into the building, y above front grade. Model grade -1.54.",
+    "source": "USGS NY_NewYorkCity EPT, depths 0–8",
+    "ground": 2.92,
+    "groundCount": 57,
+    "groundSample": "Median class 2 within 0 < x < 12.681 and -7 < d < 0.",
+    "roof": "Two pitches each side of a raised monitor. Low slopes rise from about 4.86 to 7.66 m. Monitor shoulders at about 9.06 m and ridge at 10.07 m. Separate curved patch around 4.3 m in front of the gable.",
+    "controls": "Approximate [x,y,d,u,v] in metres and pixels from top left. Mean projection errors 2.7 px on 18 front controls and 2.7 px on 17 oblique controls. In-sample. First view tightly cropped, camera distance poorly constrained.",
+    "points": [
+      [0.3, 0, 0, 15, 780],
+      [12.78, 0, 0, 941, 777],
+      [0.3, 5, 0, 20, 405],
+      [12.78, 5, 0, 938, 405],
+      [0.3, 6, 0, 25, 341],
+      [12.78, 6, 0, 935, 341],
+      [2.47, 7.21, 0, 182, 251],
+      [10.61, 7.21, 0, 775, 251],
+      [4.62, 9.94, 0, 340, 59],
+      [8.46, 9.94, 0, 618, 59],
+      [5.7, 10.55, 0, 416, 17],
+      [7.38, 10.55, 0, 542, 17],
+      [5.37, 0, 0, 391, 778],
+      [7.71, 0, 0, 567, 778],
+      [1.93, 3.04, 0.09, 137, 555],
+      [3.79, 0.96, 0.09, 277, 709],
+      [5.99, 7.16, 0.09, 439, 256],
+      [7.12, 8.62, 0.09, 521, 152]
+    ],
+    "oblique": [
+      [0.3, 0, 0, 304, 553],
+      [12.78, 0, 0, 806, 526],
+      [0.3, 6, 0, 316, 261],
+      [12.78, 6, 0, 791, 291],
+      [2.47, 7.21, 0, 412, 210],
+      [10.61, 7.21, 0, 717, 241],
+      [4.62, 9.94, 0, 502, 109],
+      [8.46, 9.94, 0, 641, 126],
+      [5.7, 10.55, 0, 540, 94],
+      [7.38, 10.55, 0, 602, 101],
+      [5.37, 0, 0, 538, 537],
+      [7.71, 0, 0, 635, 533],
+      [1.93, 3.04, 0.09, 384, 395],
+      [3.79, 0.96, 0.09, 469, 497],
+      [5.99, 7.16, 0.09, 553, 222],
+      [7.12, 8.62, 0.09, 594, 170],
+      [0.3, 0, 18.39, 228, 509]
+    ],
+    "check": "843 of 911 class 1 and 17 heights within 0.5 m of the packed mesh top. Median absolute difference 0.084 m. Sample 0.1 < x < 13, -2.36 < d < 18.39 and 3.4 < y < 11.2. Includes six misses just ahead of the parapet. In-sample."
+  },
+  "caveats": "Composite with the 2019 sign position. Gable set back from the map jog to match the canopy returns. Rear clipped to the mapped south edge; laser points extend about 1.5 m farther. Harbor bay spacing, glazing, fence and decorations estimated. West and rear openings unknown and not drawn. No adjoining campus buildings reconstructed here."
+}

@@ -581,6 +581,10 @@ references, not embedded images; individual links, fit limits and credits:
 - Edenwald Library: Hugo L. González, two views, 14 August 2017, CC BY-SA 4.0
   (surveys/2066596.json). Long Island City Library: Jim.henderson, 8 September
   2018, CC BY-SA 4.0 (surveys/4463561.json).
+- National Lighthouse Museum, Educational Resource Center: Hamza Qureshi,
+  27 July 2015; Jim.henderson via Wikimedia Commons, 28 April 2019.
+  Both CC BY-SA 4.0 (surveys/5157462.json).
+
 Photographs above are on Wikimedia Commons unless otherwise noted.
 https://creativecommons.org/publicdomain/zero/1.0/
 https://creativecommons.org/licenses/by/2.0/
