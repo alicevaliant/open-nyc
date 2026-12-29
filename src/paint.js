@@ -1,4 +1,5 @@
 import { tide } from './tide.js'
+import { shopDepth } from './shop-depth.js'
 import * as THREE from 'three'
 import { sunField, sunlight } from './sun.js'
 import { lightField } from './light-field.js'
@@ -103,6 +104,7 @@ export function paint(imagery) {
     varying vec4 facade;
     ${grass}
     ${towerFinish}
+    ${shopDepth}
     ${tide}
     void main(){
       float d=length(view);
@@ -165,18 +167,7 @@ export function paint(imagery) {
           normal/=max(.0000000001,length(normal));
           vec3 dir=view/max(d,.001);
           float facing=abs(dot(dir,normal));
-          vec3 other=world+reflect(dir,normal)*(12./max(.28,facing));
-          // A small normal error times a kilometre-scale coordinate makes
-          // reflections shimmer. Row panes supply a local horizontal anchor.
-          vec2 tangent=vec2(normal.z,-normal.x);
-          float across=info.x<0.?-info.x+dot(other.xz-world.xz,tangent):dot(other.xz,tangent);
-          vec2 grid=vec2(across,other.y)/vec2(2.4,3.25);
-          vec2 pane=abs(fract(grid)-.5);
-          float windowMask=1.-smoothstep(.21,.245,max(pane.x,.82*pane.y));
-          vec3 brick=vec3(.64,.44,.34);
-          vec3 reflected=mix(brick,vec3(.24,.44,.57),windowMask);
-          reflected=mix(reflected,vec3(.69,.84,.94),smoothstep(9.,12.,other.y));
-          reflected=palette(reflected,reflected*vec3(1.34,.86,.63),vec3(.13,.19,.29)+vec3(.73,.46,.18)*windowMask*step(.69,hash(floor(grid))));
+          vec3 reflected=acrossStreet(dir,normal,facing,-info.x);
           float fresnel=.16+.52*pow(1.-min(1.,facing),3.);
           col=mix(col,reflected,fresnel*(1.-smoothstep(22.,54.,d)));
         }
@@ -232,6 +223,7 @@ export function paint(imagery) {
           col=mix(col,photo.rgb,photo.a);
         }
         float glow=0.;
+        vec3 shopGlow=vec3(0.);
         vec3 lampTint=vec3(1.,.77,.47);
         if(info.z>.5 && info.z<2.5){
           float role=floor(facade.x+.5);
@@ -359,21 +351,40 @@ export function paint(imagery) {
             float bay=step(mix(.32,0.,door),h)*step(h,lintel);
             float transom=step(.033,abs(h-min(2.21,lintel*.79)));
             float stile=step(.018,abs(abs(u)-doorWidth))*step(.016,abs(fract(u*2.+.5)-.5));
+            float retreat=smoothstep(68.,110.,d);
             vec3 pane=mix(vec3(.075,.108,.14),vec3(.34,.46,.54),smoothstep(.4,2.8,h));
             pane+=vec3(.22,.135,.05)*step(2.3,h)*lit;
-            // Lit display niches behind the glass, with cool reflections.
-            float interior=hash(floor(grid)+vec2(41.,17.));
-            float frameX=abs(cell.x-.5);
-            float displayBay=step(frameX,.37)*step(.47,h)*step(h,1.98)*(1.-door);
-            float warm=step(.39,interior)*displayBay;
-            float lamp=step(frameX,.19)*step(abs(h-1.85),.032)*displayBay;
-            vec3 accent=mix(vec3(.11,.27,.26),vec3(.64,.30,.12),lit);
-            pane=mix(pane,accent,.67*warm);
-            pane+=vec3(.64,.49,.26)*(lamp+.29*warm*smoothstep(.6,2.,h));
-            pane+=.135*step(abs(h-.86),.038)*displayBay;
-            pane+=.12*smoothstep(.78,.92,fract(grid.x*.88-h*.24))*(1.-door);
-            pane*=1.-.45*step(h,.16);
-            vec3 frame=mix(vec3(.095,.093,.09),pane,stile*transom);
+            bool entry=door>.5,room=!row && (!lobby || entry);
+            if(room && bay>0.){
+              vec3 normal=cross(dx,dy);normal/=max(length(normal),1.e-10);
+              vec2 along=vec2(normal.z,-normal.x);
+              // Bays per metre of wall, from the footprint the panes already use.
+              float mx=dot(dx.xz,along),my=dot(dy.xz,along);
+              float rate=(parkDx.x*mx+parkDy.x*my)/max(mx*mx+my*my,1.e-9);
+              float metres=1./max(abs(rate),.05);
+              float facing=clamp(abs(dot(ray,normal)),.06,1.);
+              float low=entry?0.:.42;
+              float seed=hash(floor(grid)+vec2(41.,17.)+floor(style*53.));
+              vec3 inside=shopRoom(
+                vec2((entry?u:cell.x-.5)*metres,h-low),
+                vec2((entry?doorWidth:.45)*metres,lintel-low),
+                entry?3.4:.95,
+                vec3(dot(ray.xz,along)*sign(rate),ray.y,facing),
+                seed,entry,max(length(dx),length(dy)));
+              // Legible straight on. Along the street the far side takes over the
+              // glass while the display stays where it is.
+              vec3 mirrored=acrossStreet(ray,normal,facing,100.+info.x/(abs(rate)<.05?.35:rate));
+              float fresnel=.06+.78*pow(1.-facing,4.);
+              pane=mix(inside*.42,mirrored,fresnel);
+              if(entry)pane=mix(pane,vec3(.45,.43,.39),step(h,.23));
+              float open=entry||lobby?1.:step(.3,seed);
+              // Its own lights are on by day too. After dark some have gone home.
+              shopGlow=inside*mix(1.,mix(.09,1.04,open),max(night,.5*dusk))*(1.-fresnel);
+              shopGlow+=mirrored*fresnel*night;
+              shopGlow*=bay*stile*transom*(1.-retreat);
+            }else pane*=1.-.45*step(h,.16);
+            // An aluminium door frame against the dark window mullions says where to go in.
+            vec3 frame=mix(entry && !row?vec3(.44,.45,.44):vec3(.095,.093,.09),pane,stile*transom);
             frame+=.5*door*step(abs(abs(u)-.065),.012)*step(abs(h-1.1),.25);
             vec3 ground=mix(color*.62,frame,bay);
             if(lobby){
@@ -394,9 +405,9 @@ export function paint(imagery) {
               ground*=1.-.29*smoothstep(.49,.89,grid.y);
               if(h>lintel)ground=mix(vec3(.09,.15,.17),color*.63,step(.972,grid.y));
             }
-            float retreat=smoothstep(68.,110.,d);
             col=mix(ground,col,retreat);
-            if((!row && !lobby) || abs(u)<.32)glow=mix(bay*stile*transom*(.16+.24*lit+.26*warm+.27*lamp),glow,retreat);
+            if(room)glow*=retreat;
+            else if(row && abs(u)<.32)glow=mix(bay*stile*transom*(.16+.24*lit),glow,retreat);
           }
         }
         // Broad, broken shadow of the Jamaica Line. No shadow-map pass.
@@ -432,7 +443,7 @@ export function paint(imagery) {
           // The lenses and street lamp diffusers keep their own light.
           dark=mix(dark,shaded,smoothstep(1.19,1.34,light));
         #endif
-        col=palette(shaded,evening,dark)+glow*lampTint*(night*.80+dusk*.24);
+        col=palette(shaded,evening,dark)+glow*lampTint*(night*.80+dusk*.24)+shopGlow*mix(mix(.50,.62,dusk),.92,night);
         // One local diffuse lookup, after material detail and before selection.
         if(night+dusk>0. && cutaway<.5 && !parkWater && cameraPosition.y<125. && d<94.){
           vec4 spill=textureLod(streetMap,(world.xz-streetOrigin)/256.,0.);
