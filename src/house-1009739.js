@@ -1,4 +1,5 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 import { lettering } from './lettering.js'
 import { wallPlan } from './facades.js'
@@ -6,10 +7,6 @@ import { wallPlan } from './facades.js'
 const ashlar = 0xc6b7a0, light = 0xe1d5bb, gray = 0x958d81, joint = 0x75685c
 const red = 0x982229, wine = 0x711a21, brick = 0x854741, glass = 0x35353c
 const dark = 0x241f25, grade = -0.68
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function surround({ face }, [l, y, r, h], depth, color, arch = false) {
   const pts = [[l, y], [r, y], [r, h], [l, h]]

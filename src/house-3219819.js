@@ -1,14 +1,11 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // East 48th Street; x increases northward. Heights relative to the sidewalk.
 const iron = 0x262523, glass = 0x484d47
 const grade = -0.68
 const siding = 0xf6f4ec, shade = 0xcbcbc6, trim = 0xfffdf8, stone = 0x8f8980
 const slate = 0x56514e, ridge = 0x4f4d4b, brick = 0x894e43
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // Each section runs from the near to the far eave. Keep both changes
 // in pitch of the large roof, not a straight line from ridge to edge.

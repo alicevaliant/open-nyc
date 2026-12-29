@@ -1,12 +1,9 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { lettering } from './lettering.js'
 
 const ash = 0xb49e92, joint = 0x766963, stone = 0xd5c4ae, band = 0x98887d
 const pewter = 0x878385, metal = 0xb8ada0, iron = 0x343336, glass = 0x829bae
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // West-facing portico frame: right is toward Melbourne Avenue.
 function pier(f, l, r, n) {

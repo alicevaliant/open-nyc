@@ -1,6 +1,7 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { corniceBands } from './kit/cornice.js'
 
 // 76 Pierrepont. +z projects toward the street, y=0 is the sidewalk.
 const brick = 0xb25643, joint = 0xd18169, stone = 0x94604b, lip = 0xb37c5f
@@ -261,18 +262,21 @@ function portico(f) {
   }
 }
 
-function cornice({ length: w, box }) {
+function cornice(f) {
+  const { length: w, box } = f
   let l = 0
   for (const x of [2, 5.19, 7.64, w + 0.43]) {
     box(l, 13.73, -0.02, x - 0.43, 14.45, 0.056, ebony)
     box(l, 13.78, 0.046, x - 0.43, 13.84, 0.107, iron)
     l = x + 0.43
   }
-  box(0, 14.45, -0.01, w, 14.58, 0.14, iron)
-  box(0, 14.58, -0.02, w, 15.12, 0.09, ebony)
-  box(0, 15.12, -0.025, w, 15.29, 0.33, iron)
-  box(0, 15.29, -0.04, w, 15.49, 0.395, ebony)
-  box(0, 15.49, -0.08, w, 15.6, 0.48, iron)
+  corniceBands(f, 0, w, 14.45, [
+    [14.58, -0.01, 0.14, iron],
+    [15.12, -0.02, 0.09, ebony],
+    [15.29, -0.025, 0.33, iron],
+    [15.49, -0.04, 0.395, ebony],
+    [15.6, -0.08, 0.48, iron],
+  ])
   for (let i = 0; i < 20; i++) {
     const x = 0.09 + i * (w - 0.31) / 19
     box(x, 14.84, 0.05, x + 0.127, 15.12, 0.291, iron)

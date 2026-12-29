@@ -1,13 +1,10 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0x9e5748, red = 0x8b463e, shadow = 0x673631, coping = 0xcdad91
 const copper = 0x75a098, seam = 0x466563, metal = 0xb9b2a0, iron = 0x423e3b, glass = 0x364957
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // Revolve the two-stage collar and cap, carrying the thin copper seams up the cone.
 function turret(f, x, z, minor = false) {

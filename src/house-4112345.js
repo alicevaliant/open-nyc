@@ -1,14 +1,12 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
+import { dividedLight } from './kit/windows.js'
 
 const trim = 0x514748,
   edge = 0x393335,
   shutter = 0x63575a,
   slate = 0x736e6a,
   cedar = [0x8c8177, 0x837b73, 0x988d80, 0x8d827a, 0x847e79, 0x908981, 0x807872]
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // Individual shakes follow the seventeen visible laps. Split each course
 // around the reveals; the dark bed shows under the projecting bottom edge.
@@ -49,16 +47,14 @@ function sash(f, [l, y, r, h, count, leaves]) {
   box(l - 0.073, h, -0.11, r + 0.073, h + 0.061, 0.089, trim)
   for (let n = 0; n < count; n++) {
     const a = l + (r - l) * n / count, b = l + (r - l) * (n + 1) / count
-    panel(f, a, y, b, h, -0.105, leaves.length ? 0x61788b : 0x465258, 9.375)
     const rows = h - y > 1.4 ? 6 : 4
-    for (let i = 0; i <= rows; i++) {
-      const v = y + i * (h - y) / rows, t = i % (rows / 2) ? 0.009 : 0.024
-      panel(f, a, v - t, b, v + t, -0.072, trim)
-    }
-    for (let i = 0; i <= 3; i++) {
-      const x = a + i * (b - a) / 3, t = i % 3 ? 0.01 : 0.023
-      panel(f, x - t, y, x + t, h, -0.068, trim)
-    }
+    dividedLight(f, a, y, b, h, -0.105, leaves.length ? 0x61788b : 0x465258, {
+      trim,
+      bars: [
+        { rows, z: -0.072, half: i => i % (rows / 2) ? 0.009 : 0.024 },
+        { columns: 3, z: -0.068, half: i => i % 3 ? 0.01 : 0.023 },
+      ],
+    })
     if (n) box(a - 0.042, y, -0.094, a + 0.042, h, 0.036, trim)
   }
   for (const side of leaves) {

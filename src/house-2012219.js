@@ -1,14 +1,11 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0xa26650, fired = 0x8b5443, ochre = 0xb57857, shadow = 0x473a35
 const limestone = 0xd4c8ae, sill = 0xbba890, glass = 0x323d43, joint = 0x65544b
 
 // Local z projects out of the wall. Openings have an inner soffit and
 // a separate raised archivolt; the dark centres are not through-holes.
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
-
 function arc({ face }, x, y, r, w, z, color, full = false, kind = 0) {
   const n = full ? 24 : 12
   const at = (i, a, t) => [x + a * Math.cos(i * Math.PI / 12), y + a * Math.sin(i * Math.PI / 12), t]

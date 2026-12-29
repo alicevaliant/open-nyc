@@ -1,9 +1,7 @@
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
-
-function panel({ face }, l, b, r, h, z, color, kind = 0) {
-  face([[l, b, z], [r, b, z], [r, h, z], [l, h, z]], color, kind)
-}
+import { archHead } from './kit/arches.js'
+import { panel } from './kit/panel.js'
 
 function local({ length }, ring) {
   const [a, b] = ring, unit = TILE / 4096
@@ -34,24 +32,18 @@ function light(f, x, y, w, h, divided = false) {
 }
 
 function arch(f, x, b, spring, r, rise, major = false) {
-  const { face } = f, n = major ? 14 : 8
-  const arc = (j, w, z) => {
-    const a = j * Math.PI / n
-    return [x + (r + w) * Math.cos(a), spring + (rise + w) * Math.sin(a), z]
-  }
+  const { face } = f
   panel(f, x - r, b, x + r, spring, 0.042, glass, 9.375)
-  for (let j = 0; j < n; j++) {
-    const a = j + 1
-    face([arc(j, 0, 0.042), arc(a, 0, 0.042), [x, spring, 0.042]], glass, 9.375)
-    for (const [u, z, v, d, col] of [[0, 0.042, 0.074, 0.19, iron],
-      [0.074, 0.19, 0.19, 0.31, stone], [0.19, 0.31, 0.25, 0.016, reveal]]) {
-      face([arc(j, u, z), arc(a, u, z), arc(a, v, d), arc(j, v, d)], col)
-    }
+  archHead(f, { x, spring, radius: r, rise, segments: major ? 14 : 8 }, ({ fan, band }) => {
+    fan(0.042, glass, 9.375)
+    band(0, 0.042, 0.074, 0.19, iron)
+    band(0.074, 0.19, 0.19, 0.31, stone)
+    band(0.19, 0.31, 0.25, 0.016, reveal)
     if (major) {
-      face([arc(j, -0.18, 0.081), arc(a, -0.18, 0.081), arc(a, -0.25, 0.081), arc(j, -0.25, 0.081)], stone)
-      face([arc(j, 0.49, 0.14), arc(a, 0.49, 0.14), arc(a, 0.58, 0.14), arc(j, 0.58, 0.14)], terra)
+      band(-0.18, 0.081, -0.25, 0.081, stone)
+      band(0.49, 0.14, 0.58, 0.14, terra)
     }
-  }
+  })
   if (major) {
     panel(f, x - 0.044, b, x + 0.044, spring + rise, 0.106, stone)
     for (const t of [-1, 1]) {

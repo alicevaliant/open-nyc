@@ -1,6 +1,7 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const wall = 0x807770, trim = 0xd5cab9, shade = 0xada192, joinery = 0x635c57
 const iron = 0x292831, pane = 0x46515b, roof = 0x525156, white = 0xebe6d8
@@ -31,10 +32,6 @@ function inset(f, outline, holes, color) {
   for (let j = 0; j < indices.length; j += 3) {
     f.face(indices.slice(j, j + 3).map((i) => [...points[i], 0]), color)
   }
-}
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
 }
 
 function doors(f, x, r, y, h, z) {

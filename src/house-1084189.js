@@ -1,12 +1,9 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const grade = -1.78
 const white = 0xfffdf3, paint = 0xeae8df, shade = 0xb9b6ae, iron = 0x37343b
 const stone = 0x8b7365, plinth = 0x68534a, slate = 0x615f61
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function sash(f, x, y, h, w) {
   const { box } = f, l = x - w / 2, r = x + w / 2, mid = (y + h) / 2

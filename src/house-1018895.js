@@ -1,8 +1,6 @@
 import { rowFrame } from './row-frame.js'
-
-function panel({ face }, l, b, r, t, z, color, kind = 0) {
-  face([[l, b, z], [r, b, z], [r, t, z], [l, t, z]], color, kind)
-}
+import { panel } from './kit/panel.js'
+import { dividedLight } from './kit/windows.js'
 
 // Local cross-sections: the narrowing rear of the house rises, then drops
 // sharply to the last four metres of frontage width. +z is streetward.
@@ -48,15 +46,13 @@ const bays = [2.02, 4.94, 7.82]
 
 function glazing(f, x, b, h, w, rows, color) {
   const l = x - w / 2, r = x + w / 2
-  panel(f, l, b, r, h, 0.085, color, 9.375)
-  for (let i = 0; i <= 4; i++) {
-    const a = l + i * w / 4, s = i % 2 ? 0.016 : 0.045
-    panel(f, a - s, b, a + s, h, 0.115, white)
-  }
-  for (let i = 0; i <= rows; i++) {
-    const a = b + (h - b) * i / rows
-    panel(f, l, a - 0.02, r, a + 0.02, 0.126, white)
-  }
+  dividedLight(f, l, b, r, h, 0.085, color, {
+    trim: white, width: w,
+    bars: [
+      { columns: 4, z: 0.115, half: i => i % 2 ? 0.016 : 0.045 },
+      { rows, z: 0.126, half: 0.02 },
+    ],
+  })
 }
 
 function ground(f) {

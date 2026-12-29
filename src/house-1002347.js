@@ -1,4 +1,5 @@
-import earcut from 'earcut'
+import { panel } from './kit/panel.js'
+import { roofCap } from './kit/roofs.js'
 import { rowFrame } from './row-frame.js'
 
 const grade = -0.68
@@ -10,20 +11,12 @@ function shell(f, { ring, fit }) {
   const u = (c - a) * f.length / span2, v = (d - b) * f.length / span2
   const plan = ring.map(([x, z]) => [(x - a) * u + (z - b) * v, (z - b) * u - (x - a) * v])
   const [h, dx, dd] = fit.plane
-  const roof = plan.map(([x, z]) => [x, h + x * dx - z * dd, z])
-  const triangles = earcut(plan.flat())
-  for (let i = 0; i < triangles.length; i += 3) {
-    f.face(triangles.slice(i, i + 3).map(j => roof[j]), 0x746e68, 5)
-  }
+  const roof = roofCap(f, plan, (x, z) => h + x * dx - z * dd, 0x746e68)
   for (let i = 1; i < plan.length - 1; i++) {
     const j = i + 1
     const bottom = k => [plan[k][0], -0.48, plan[k][1]]
     f.face([bottom(i), bottom(j), roof[j], roof[i]], 0x9e7c66)
   }
-}
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
 }
 
 const enamel = 0xe1dccd, lip = 0xf4ecdb, shadow = 0xb2a992, shade = 0x78695b

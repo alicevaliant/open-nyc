@@ -1,14 +1,11 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 
 // Caroline Ladd Pratt House. Front faces Clinton Avenue, right is south.
 const buff = 0x8f7b6e, deep = 0x51443e, mortar = 0x9f8a7a, pale = 0xe9dcbf
 const stone = 0xd4c7ac, shade = 0x9e927b, iron = 0x302e30, bronze = 0x49645b
 const tile = 0x9f5447, pine = 0xbd8b51, eave = 11.92
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
-
 function wall(f, cuts, detailed) {
   const { length: w, box, face } = f
   const rows = [...new Set([-1.38, 0.51, eave, ...cuts.flatMap(([, y, , h]) => [y, h])])]

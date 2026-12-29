@@ -1,6 +1,7 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // 155 Willow, looking east. x follows the cornice, z comes out toward the street.
 const brick = 0xa95146,
@@ -12,10 +13,6 @@ const brick = 0xa95146,
   edge = 0xc19c85,
   base = 0x815c51,
   slate = 0x57565c
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // A shallow curved head for the attic lights only. y is the sill, h the spring.
 function opening(l, y, r, h, rise = 0) {

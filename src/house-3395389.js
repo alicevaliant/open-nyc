@@ -1,5 +1,6 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { curtainGrid } from './kit/curtain.js'
 
 const frame = 0xdce4e0, enamel = 0xf0eee4, shade = 0x768c92, trim = 0x45606c
 const glass = [0x668389, 0x90aaaa, 0x4c6875, 0x708e98, 0x425864, 0x90a4aa, 0x8faca9]
@@ -35,22 +36,22 @@ function mass(f, plan, y, h, omitted = []) {
 }
 
 function curtain(f, bays, z, bottom, levels) {
-  const {face,box} = f
-  const l=bays[0], r=bays.at(-1), top=levels.at(-1)
-  for (const [j,h] of levels.entries()) {
-    const y = j ? levels[j-1] : bottom
-    for (let i=1;i<bays.length;i++) {
-      const a=bays[i-1], b=bays[i]
-      const tint = glass[(i*3+j*2+Math.floor(i/3)) % glass.length]
-      face([[a,y,z],[b,y,z],[b,h,z],[a,h,z]],tint,9.375)
-    }
-    box(l,h-0.22,z-0.032,r,h+0.062,z+0.117,frame)
-    box(l,h-0.26,z,r,h-0.22,z+0.088,shade)
-  }
-  for (const [i,x] of bays.entries()) {
-    const w = i%3 === 0 || x===r ? 0.06 : 0.029
-    box(x-w,bottom,z-0.022,x+w,top,z+0.077,frame)
-  }
+  const l = bays[0], r = bays.at(-1)
+  curtainGrid(f, {
+    bays, levels, bottom, z,
+    glass(col, row) {
+      const i = col + 1
+      return glass[(i * 3 + row * 2 + Math.floor(i / 3)) % glass.length]
+    },
+    rail(h) {
+      f.box(l, h - 0.22, z - 0.032, r, h + 0.062, z + 0.117, frame)
+      f.box(l, h - 0.26, z, r, h - 0.22, z + 0.088, shade)
+    },
+    mullion: {
+      half: i => i % 3 === 0 || i === bays.length - 1 ? 0.06 : 0.029,
+      back: -0.022, front: 0.077, color: frame,
+    },
+  })
 }
 
 function balcony({face,box}, l, r, z, depth, levels, panes) {

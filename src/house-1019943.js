@@ -1,5 +1,6 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { cappedSteps } from './kit/entrances.js'
 
 // Local z projects towards East 30th. Carry each roof break along both
 // lot edges, including the skewed end of the lower rear deck.
@@ -150,14 +151,14 @@ function details({ box, face, length: w }) {
   }
 }
 
-function stoop({ box, face }) {
-  const landing = 2.17, run = 0.273, start = 0.76, stop = start + run * 10
+function stoop(f) {
+  const { box, face } = f, landing = 2.17, start = 0.76
   box(3.14, -0.14, -0.29, 4.79, landing, start, base)
-  for (let j = 1; j <= 10; j++) {
-    const z = start + j * run, h = landing * (11 - j) / 11
-    box(3.14, -0.14, z - run, 4.79, h - 0.043, z, recess)
-    box(3.1, h - 0.043, z - run, 4.83, h, z + 0.035, base)
-  }
+  const stop = cappedSteps(f, {
+    start, height: landing, risers: 11, run: 0.273,
+    bottom: -0.14, thickness: 0.043, nosing: 0.035,
+    body: [3.14, 4.79, recess], tread: [3.1, 4.83, base],
+  })
   for (const x of [3.11, 4.75]) {
     for (const [z, h] of [[start, landing], [stop, 0]]) box(x, h - 0.2, z - 0.04, x + 0.078, h + 0.82, z + 0.04, iron)
     box(x, landing + 0.75, 0, x + 0.078, landing + 0.82, start, iron)

@@ -1,4 +1,5 @@
 import { rowFrame } from './row-frame.js'
+import { cappedSteps } from './kit/entrances.js'
 
 const stone = 0xddd2c3, bright = 0xf1e6d4, seam = 0xb8a898, shadow = 0x897d73,
   iron = 0x373435, gold = 0xc79440, wood = 0x704331, inset = 0x4c3022
@@ -99,7 +100,8 @@ function column({ face, box }, x) {
   }
 }
 
-function steps({ face, box, length: w }) {
+function steps(f) {
+  const { face, box, length: w } = f
   box(0, -0.72, -porch, w, landing, -0.39, stone)
   // Keep the two end sections of the platform beneath the short iron guards.
   for (const l of [0, w - 2.52]) {
@@ -111,12 +113,11 @@ function steps({ face, box, length: w }) {
     }
     for (const y of [2.19, 2.92]) box(l, y, 0.033, l + 2.5, y + 0.046, 0.1, iron)
   }
-  const dz = 0.263
-  for (let i = 1; i <= 11; i++) {
-    const z = -0.39 + i * dz, y = landing * (12 - i) / 12
-    box(2.52, -0.65, z - dz, w - 2.52, y - 0.043, z, seam)
-    box(2.52, y - 0.043, z - dz, w - 2.52, y, z + 0.02, stone)
-  }
+  cappedSteps(f, {
+    start: -0.39, height: landing, risers: 12, run: 0.263,
+    bottom: -0.65, thickness: 0.043, nosing: 0.02,
+    body: [2.52, w - 2.52, seam], tread: [2.52, w - 2.52, stone],
+  })
   for (const x of [2.61, 10.94, 15.93, w - 2.61]) {
     for (const [z, y] of [[-0.73, landing], [1, 1.04], [2.48, 0.14]]) box(x, y - 0.14, z - 0.03, x + 0.046, y + 0.88, z + 0.03, iron)
     box(x, landing + 0.85, -0.76, x + 0.046, landing + 0.9, -0.39, iron)

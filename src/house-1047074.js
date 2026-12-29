@@ -1,5 +1,6 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { wallPlan } from './facades.js'
 import { TILE } from './geo.js'
 
@@ -12,10 +13,6 @@ const avenue = [[3.1, 2], [7.71, 3], [11.43, 1], [13, 1], [15.14, 1], [17.31, 1]
 const stone = 0xe0d2bc, ashlar = 0xc5b6a1, buff = 0xd6bd9d, ledge = 0xf2e4cd
 const lintel = 0x92816d, iron = 0x28282b, grade = -0.68
 const scale = 48.14 / 47.3
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function windowBay(f, l, b, r, h, lights, upper, pane, vent) {
   const rim = [[l, b], [r, b], [r, h], [l, h]]

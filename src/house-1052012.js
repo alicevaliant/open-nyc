@@ -1,4 +1,5 @@
-import earcut from 'earcut'
+import { panel } from './kit/panel.js'
+import { roofCap } from './kit/roofs.js'
 import { rowFrame } from './row-frame.js'
 import { TILE } from './geo.js'
 
@@ -7,19 +8,11 @@ const brick = 0xb16e58, red = 0x94513e, trim = 0xcb9273, shade = 0x743f35
 const stone = 0xdabe9c, glass = 0x24323b, iron = 0x292328, slate = 0x52686b
 const wall = -2.96
 
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
-
-function mass({ face }, ring, h) {
-  const top = ring.map(([x, z]) => [x, h(x, z), z])
-  const indices = earcut(ring.flat())
-  for (let i = 0; i < indices.length; i += 3) {
-    face(indices.slice(i, i + 3).map(j => top[j]), slate, 5)
-  }
+function mass(f, ring, h) {
+  const top = roofCap(f, ring, h, slate)
   top.forEach((a, i) => {
     const b = top[(i + 1) % top.length]
-    face([a, b, [b[0], -1.32, b[2]], [a[0], -1.32, a[2]]], brick, 0, 0.87)
+    f.face([a, b, [b[0], -1.32, b[2]], [a[0], -1.32, a[2]]], brick, 0, 0.87)
   })
 }
 
@@ -32,9 +25,9 @@ function shell(f, ring) {
   })
   // Separate the shallow rear wing and the faceted apse from the aisles.
   const joint = [17.3, -32.05]
-  mass(f, [...p.slice(2, 10), joint, p[14], ...p.slice(19)], () => 11.94)
+  mass(f, [...p.slice(2, 10), joint, p[14], ...p.slice(19)], 11.94)
   mass(f, [...p.slice(9, 14), joint], x => 8.158 + 0.048 * x)
-  mass(f, p.slice(14, 20), () => 15.4)
+  mass(f, p.slice(14, 20), 15.4)
   for (let i = 14; i < 19; i++) {
     const edge = ([x, z]) => [x, 15.4, z]
     face([edge(p[i]), edge(p[i + 1]), [5.7, 18.9, -32]], slate, 5)

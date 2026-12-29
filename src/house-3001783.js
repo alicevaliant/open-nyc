@@ -1,5 +1,6 @@
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { cappedSteps } from './kit/entrances.js'
 import { panel, opening, wall, reveal, sash, windowBox, dormer } from './house-3001784.js'
 
 // 157 Willow. x from the 155 joint, z positive out to the pavement.
@@ -163,16 +164,17 @@ function frontage(f, { openings, profile }) {
 }
 
 function stoop(f) {
-  const { face, box } = f, run = 0.252, rise = 1.43 / 8, landing = 0.913, end = landing + run * 7
+  const { face, box } = f, run = 0.252, height = 1.43, risers = 8, landing = 0.913
+  const rise = height / risers
   // Leave the space beneath the landing open at the garden side.
   box(0.29, 0, 0.02, 0.515, 1.24, landing, base)
   box(0.29, 1.24, 0.033, 2.27, 1.368, landing, base)
-  box(0.256, 1.368, 0.04, 2.304, 1.43, landing + 0.032, stone)
-  for (let i = 1; i < 8; i++) {
-    const z = landing + i * run, y = (8 - i) * rise
-    box(0.33, -0.04, z - run, 2.23, y - 0.064, z, base)
-    box(0.288, y - 0.064, z - run, 2.272, y, z + 0.032, edge)
-  }
+  box(0.256, 1.368, 0.04, 2.304, height, landing + 0.032, stone)
+  const end = cappedSteps(f, {
+    start: landing, height, risers, run,
+    bottom: -0.04, thickness: 0.064, nosing: 0.032,
+    body: [0.33, 2.23, base], tread: [0.288, 2.272, edge],
+  })
   for (const x of [0.363, 2.197]) {
     const p = (s, h, i) => [x + s, 2.348 + h - rise * i, landing + run * i]
     for (const s of [-0.024, 0.024]) face([p(s, 0, 0), p(s, 0, 7), p(s, 0.05, 7), p(s, 0.05, 0)], iron)

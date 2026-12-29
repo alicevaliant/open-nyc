@@ -2,6 +2,7 @@ import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { wallPlan } from './facades.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const stone = 0xcfb994, reveal = 0x967d63, dark = 0x292529, iron = 0x473b31
 const slab = 0x615346, rail = 0xb09575, glass = 0x648193
@@ -24,10 +25,6 @@ function mass(m, ring) {
     m.quad(v(x, -1.3, z, left), v(X, -1.3, Z, left + bays),
       v(X, roof - 0.68, Z, left + bays), v(x, roof - 0.68, z, left))
   }
-}
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
 }
 
 // Open guards, with the outer posts returned to the wall on each side.

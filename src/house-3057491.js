@@ -1,13 +1,11 @@
 import { rowFrame } from './row-frame.js'
+import { archHead } from './kit/arches.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0x93493e, red = 0x713930, joint = 0x552f2c, brown = 0x49302a
 const cream = 0xe9d9c1, ivory = 0xffecd2, sand = 0xb8a387, shade = 0x897660
 const slate = 0x56565b, glass = 0x546878, bronze = 0x443630
 const eave = 10.93
-
-function panel({ face }, a, y, b, h, z, color, kind = 0) {
-  face([[a, y, z], [b, y, z], [b, h, z], [a, h, z]], color, kind)
-}
 
 function cornice({ box, length: w }, dentils) {
   box(0, 9.43, -0.07, w, 9.68, 0.17, sand)
@@ -53,18 +51,14 @@ function pilaster(f, x, z = 0) {
 function light(f, x, width, y, top) {
   const { face, box } = f, radius = width / 2, spring = top - radius - 0.31
   const l = x - radius, r = x + radius, depth = -0.187
-  const p = (i, s, z) => [x + s * Math.cos(Math.PI * i / 14), spring + s * Math.sin(Math.PI * i / 14), z]
-  for (let i = 0; i < 14; i++) {
-    const ring = (s, a, z, c) => face([p(i, s, z), p(i + 1, s, z), p(i + 1, a, z), p(i, a, z)], c)
-    const u = p(i, radius, 0), v = p(i + 1, radius, 0)
-    face([u, v, [v[0], 9.5, 0], [u[0], 9.5, 0]], brick)
-    face([u, v, p(i + 1, radius, depth), p(i, radius, depth)], joint)
-    face([p(i, radius, depth), p(i + 1, radius, depth), [x, spring, depth]], glass, 9.375)
-    ring(radius, radius + 0.31, 0.075, cream)
-    ring(radius + 0.195, radius + 0.25, 0.09, sand)
-    face([p(i, radius + 0.31, 0), p(i + 1, radius + 0.31, 0),
-      p(i + 1, radius + 0.31, 0.075), p(i, radius + 0.31, 0.075)], shade)
-  }
+  archHead(f, { x, spring, radius, segments: 14 }, ({ spandrel, band, fan }) => {
+    spandrel(9.5, brick)
+    band(0, 0, 0, depth, joint)
+    fan(depth, glass, 9.375)
+    band(0, 0.075, 0.31, 0.075, cream)
+    band(0.195, 0.09, 0.25, 0.09, sand)
+    band(0.31, 0, 0.31, 0.075, shade)
+  })
   panel(f, l, y, r, spring, depth, glass, 9.375)
   for (const a of [l, r]) {
     face([[a, y, 0], [a, spring, 0], [a, spring, depth], [a, y, depth]], joint)

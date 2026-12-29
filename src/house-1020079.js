@@ -1,5 +1,6 @@
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // The shallow valley crosses the long side walls, well ahead of the rear notch.
 function envelope({ face, box }, ring, color) {
@@ -32,10 +33,6 @@ function envelope({ face, box }, ring, color) {
 
 const stone = 0xd5c6b4, lit = 0xf3e7d0, shadow = 0x897163, brick = 0xbf8167
 const iron = 0x873f37, sash = 0x342d2b, glass = 0x536678
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function windowBay(f, x, low, high, w) {
   const { box } = f, l = x - w, r = x + w, rail = high - 0.65

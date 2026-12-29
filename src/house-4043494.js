@@ -1,6 +1,7 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0x9e5043,
   returnBrick = 0x844539,
@@ -8,10 +9,6 @@ const brick = 0x9e5043,
   stone = 0xe6e4da,
   shade = 0xb6b7b4,
   brass = 0xb98948
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function stroke(f, path, z, width, color) {
   for (let i = 1; i < path.length; i++) {

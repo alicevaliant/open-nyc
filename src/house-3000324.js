@@ -1,13 +1,10 @@
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0xb57554, terra = 0x9e5543, stone = 0xd9b381, ochre = 0xbe875c
 const shadow = 0x502d25, oak = 0x61372b, slate = 0x763c36, copper = 0x41685b
 const glass = 0x455969, dark = 0x242329
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function roofs(f, ring, { levels, hips }) {
   const { face, box, length: w } = f

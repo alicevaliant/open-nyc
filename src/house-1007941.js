@@ -1,6 +1,8 @@
 import { rowFrame } from './row-frame.js'
 import { TILE } from './geo.js'
 import { wallPlan } from './facades.js'
+import { archHead } from './kit/arches.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0xb35f4a, terra = 0xd28468, shade = 0x773f37, iron = 0x293338
 const glass = 0x344953, lintel = 0x527079, stone = 0xc6b7a1, slate = 0x565558
@@ -47,26 +49,19 @@ function shell(batch, { ring, fit }, f) {
   }
 }
 
-function panel({ face }, l, y, r, top, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, top, z], [l, top, z]], color, kind)
-}
-
 // Recess in a projecting archivolt; the same spring line runs into the jambs.
-function arch(f, x, y, h, radius, width, rise) {
-  const spring = h - radius, n = radius > 1.5 ? 14 : 8
-  const point = (j, r, z) => [x + r * Math.cos(j * Math.PI / n), spring + r * Math.sin(j * Math.PI / n), z]
+function arch(f, x, y, h, radius, width, lip) {
+  const spring = h - radius
   panel(f, x - radius, y, x + radius, spring, 0.04, glass, 9.25)
-  for (let j = 0; j < n; j++) {
-    const bottom = point(j, radius, 0.04), next = point(j + 1, radius, 0.04)
-    const a = point(j, radius, rise), b = point(j + 1, radius, rise)
-    f.face([bottom, next, [x, spring, 0.04]], glass, 9.25)
-    f.face([bottom, next, b, a], shade)
-    f.face([a, b, point(j + 1, radius + width, rise), point(j, radius + width, rise)], terra)
-  }
+  archHead(f, { x, spring, radius, segments: radius > 1.5 ? 14 : 8 }, ({ fan, band }) => {
+    fan(0.04, glass, 9.25)
+    band(0, 0.04, 0, lip, shade)
+    band(0, lip, width, lip, terra)
+  })
   for (const s of [-1, 1]) {
     const k = x + s * radius
-    f.face([[k, y, 0.04], [k, spring, 0.04], [k, spring, rise], [k, y, rise]], shade)
-    panel(f, k, y, k + s * width, spring, rise, brick)
+    f.face([[k, y, 0.04], [k, spring, 0.04], [k, spring, lip], [k, y, lip]], shade)
+    panel(f, k, y, k + s * width, spring, lip, brick)
   }
   panel(f, x - 0.05, y, x + 0.05, h - 0.01, 0.071, iron)
   panel(f, x - radius, spring - 0.052, x + radius, spring + 0.052, 0.082, iron)

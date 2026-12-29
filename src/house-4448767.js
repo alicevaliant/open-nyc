@@ -1,4 +1,4 @@
-import earcut from 'earcut'
+import { roofCap } from './kit/roofs.js'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
 
@@ -62,14 +62,11 @@ export function draw(batch, { ring }) {
   const plan = ring.map(([x, z]) => [
     ((x - a[0]) * u + (z - a[1]) * v) * TILE / 4096,
     ((z - a[1]) * u - (x - a[0]) * v) * TILE / 4096,
-  ]).concat(court)
-  const ids = earcut(plan.flat(), [ring.length])
-  function point(i) { return [plan[i][0], deck, plan[i][1]] }
-  for (let i = 0; i < ids.length; i += 3)
-    f.face([point(ids[i]), point(ids[i + 1]), point(ids[i + 2])], 0x938d82, 5)
+  ])
+  const top = roofCap(f, plan, deck, 0x938d82, court)
   f.box(43.9, 9.46, -43.4, 55.4, 9.6, -15.5, 0x847c75)
-  for (let j = 0; j < 4; j++) {
-    const p = point(ring.length + j), q = point(ring.length + (j + 1) % 4)
+  for (let j = 0; j < court.length; j++) {
+    const p = top[ring.length + j], q = top[ring.length + (j + 1) % court.length]
     f.face([p, q, [q[0], 9.6, q[2]], [p[0], 9.6, p[2]]], 0xa79080)
   }
   for (let i = 0; i < ring.length; i++) {

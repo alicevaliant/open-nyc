@@ -1,29 +1,25 @@
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
 import { wallPlan } from './facades.js'
+import { panel } from './kit/panel.js'
+import { dividedLight } from './kit/windows.js'
 
 const grade = -0.68
 const red = 0xb36350, buff = 0xe1c284, trim = 0xe4cf9f, chalk = 0xf4e8cc
 const iron = 0x383234, shade = 0x795746, shingle = 0x9d594e
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function sash(f, x, y, w, h) {
   const mid = (y + h) / 2, l = x - w / 2, r = x + w / 2
   for (const side of [l, r - 0.06]) f.box(side, y, -0.23, side + 0.06, h, -0.06, trim)
   for (const bottom of [y, h - 0.06]) f.box(l, bottom, -0.21, r, bottom + 0.06, -0.07, trim)
   for (const [low, high, z] of [[y, mid, -0.2], [mid, h, -0.16]]) {
-    panel(f, l + 0.05, low, r - 0.05, high, z, 0x47505a, 9.375)
-    for (let i = 1; i < 4; i++) {
-      const u = l + 0.05 + (w - 0.1) * i / 4
-      panel(f, u - 0.014, low, u + 0.014, high, z + 0.021, trim)
-    }
-    for (let i = 1; i < 3; i++) {
-      const v = low + (high - low) * i / 3
-      panel(f, l + 0.05, v - 0.014, r - 0.05, v + 0.014, z + 0.031, trim)
-    }
+    dividedLight(f, l + 0.05, low, r - 0.05, high, z, 0x47505a, {
+      trim, width: w - 0.1, edges: false,
+      bars: [
+        { columns: 4, z: z + 0.021, half: 0.014 },
+        { rows: 3, z: z + 0.031, half: 0.014 },
+      ],
+    })
   }
   f.box(l + 0.04, mid - 0.031, -0.21, r - 0.04, mid + 0.031, -0.091, chalk)
   f.box(l - 0.09, y - 0.105, -0.226, r + 0.09, y, 0.094, chalk)

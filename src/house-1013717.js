@@ -1,5 +1,6 @@
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { corniceBands } from './kit/cornice.js'
 import { wallPlan } from './facades.js'
 import { lettering } from './lettering.js'
 
@@ -74,12 +75,15 @@ function sash(f, hole) {
   }
 }
 
-function cornice({ box, length: w }, h) {
+function cornice(f, h) {
+  const { box, length: w } = f
   box(0.41, h - 1.37, 0, w - 0.41, h - 0.81, 0.055, 0xb8ada3)
   box(0, h - 0.94, 0, w, h - 0.38, 0.153, shadow)
-  box(0, h - 0.46, 0, w, h - 0.33, 0.428, 0xf2e7dc)
-  box(0, h - 0.33, 0, w, h - 0.11, 0.38, stone)
-  box(0, h - 0.11, 0, w, h, 0.48, 0xe4d8cb)
+  corniceBands(f, 0, w, h - 0.46, [
+    [h - 0.33, 0, 0.428, 0xf2e7dc],
+    [h - 0.11, 0, 0.38, stone],
+    [h, 0, 0.48, 0xe4d8cb],
+  ])
   for (let i = 0; i < 13; i++) {
     const x = w * (i + 0.5) / 13
     box(x - 0.123, h - 0.77, 0.15, x + 0.123, h - 0.46, 0.352, 0xe4d8cb)

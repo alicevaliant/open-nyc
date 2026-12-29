@@ -1,6 +1,7 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { wallPlan } from './facades.js'
 
 // 5 Union Square West. Heights relative to the sidewalk, depth into the lot.
@@ -66,10 +67,6 @@ function shell(batch, f, ring) {
 const brick = 0xd5ae82, stone = 0xe1d7c5, limestone = 0xaca396, bright = 0xf3e7d1
 const sash = 0x352f32, shade = 0x705949, iron = 0x776b63
 const bays = [2.35, 6.69, 11.02, 15.34, 20.43]
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function carved(f, x, y, z, color) {
   // Simplified relief pattern between the windows, not a carving inventory.

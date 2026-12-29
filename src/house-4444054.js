@@ -1,12 +1,9 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { lettering } from './lettering.js'
 
 const metal = 0xa6a7a4, light = 0xced0cb, joint = 0x686a6d, frame = 0x34383c
 const blue = 0x82a7b3, dark = 0x242a31, sill = 0x9b968a
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function cladding(f, a, b, y, h, count, rows) {
   f.box(a, y, -0.31, b, h, 0.431, joint)

@@ -1,11 +1,8 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const limestone = 0xcebfaa, ivory = 0xe4d6bb, shade = 0xa59987, joint = 0x776a60
 const slate = 0x736e6c, sash = 0x786456, iron = 0x403b38, pane = 0x52616d, bronze = 0x9a7846
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // Coordinates are measured from the left end of the street edge;
 // positive z projects above the sidewalk. The taller west roof is set back.

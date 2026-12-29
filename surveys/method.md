@@ -27,6 +27,34 @@ Inspect both images on every pass. `overlay.png` marks openings in turquoise and
 3. Review the fit. The script estimates grade from sidewalk returns, then fits half-metre depth strips with robust slopes and a penalty for extra planes. It requires coverage across the lot and at least 90% of strips. On a fixed 20% split, at least 50 returns must be available, median absolute height error must be at most 25 cm and at least 75% must fall within 50 cm. These checks describe the sampled roof, not the accuracy of individual windows. The front width and eave anchor a planar photo transformation. The three reserved course points must land within six pixels. A pass still needs visual review.
 4. After review, copy only the candidate JSON into `src/studies/`, register the spec in `src/study.js`, and test the tile match, camera, inspection and both modes. The worker only builds on an exact BIN, tile, feature and ring match. The compact specifications are bundled, so check worker size before expanding coverage.
 
+## Reuse a construction detail
+
+Read the new photograph first. Then look for a similar problem that someone has already solved:
+
+```sh
+node scripts/study-references.js church lancets spire
+node scripts/study-references.js glass curtain-wall tower
+node scripts/study-references.js --part archHead brick
+```
+
+Open the returned `source` beside its `survey` and `test`. The finder searches local study names and photo notes for architectural terms. It also recognizes curtain-wall code. `matched` explains the overlap; `--part` requires an actual import of that function. Results are examples, not evidence. A church tower and an office tower can share a keyword.
+
+For a crew, run `node scripts/study-references.js --batch` once. Feed it a JSON array on stdin, one object per assignment: `{"bin":3026581,"observed":"armory with brick arches"}`. Optionally add `part` or the candidate’s `ring` in the same map grid as the surveys. The finder excludes the target BIN, uses footprint area to break ties and returns up to three examples per job, in job order. An empty list means there was no match. Send a modeler the relevant paths, not a copy of every previous model.
+
+Pass a [row frame](../src/row-frame.js) to the parts below. Distances are metres. Local x runs along the wall, y is height above the frame’s grade and positive z projects outwards.
+
+| Detail | Part | Worked example |
+| --- | --- | --- |
+| Flat rectangle, including glass | [panel](../src/kit/panel.js) | [A wall with raised trim](../src/house-2012219.js) |
+| Divided sash | [dividedLight](../src/kit/windows.js) | [Alternating bar widths](../src/house-1018895.js) |
+| Continuous mullions | [curtainGrid](../src/kit/curtain.js) | [Unequal bays and floor rails](../src/house-3395389.js) |
+| Round or elliptical head | [archHead](../src/kit/arches.js) | [Layered brick and stone](../src/house-1001871.js) |
+| Straight flight below a landing | [cappedSteps](../src/kit/entrances.js) | [Stoop with rails](../src/house-1019943.js) |
+| Stepped cornice | [corniceBands](../src/kit/cornice.js) | [Five courses](../src/house-3001980.js) |
+| Flat or sloping roof, optionally around one court | [roofCap](../src/kit/roofs.js) | [Court walls sharing the rim](../src/house-4448767.js) |
+
+Keep the new building’s footprint, measured heights, opening positions, materials and uncertainty in its own study. Use a custom profile when the kit doesn’t fit. Check the new mesh and street view in both Illustrated and Geometry. When extracting an existing detail without changing its appearance, compare `Batch.pack()` buffers before and after, including tint, detail and index order.
+
 ## Sylvan Terrace
 
 [Stand at the west end](https://alicevaliant.github.io/open-nyc/#walk=sylvan) and look toward Jumel Terrace. The two rows share a pattern, but the houses differ in width and roof height. Press **V** to return to the map extrusions. The lane stays in place so you can compare the houses from the same spot.

@@ -1,5 +1,6 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 
 // The two street walls have their own frames; the roof is in Lafayette coordinates.
@@ -38,10 +39,6 @@ function roof(f, { ring, fit }) {
 
 const brick = 0xa5634b, dark = 0x794639, cream = 0xe5c8a1, trim = 0x814b39
 const grey = 0x94847a, stone = 0x797974, iron = 0x343338, slate = 0x545c64
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // Return the masonry to the glass at the base, jambs and along the full intrados.
 function light(f, x, w, sill, spring, rise, band, top, wall, bars, divisions, inset = 0.31) {

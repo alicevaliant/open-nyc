@@ -1,4 +1,5 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { wallPlan } from './facades.js'
 import { TILE } from './geo.js'
 
@@ -38,10 +39,6 @@ const buff = 0xb19771, ink = 0x2a282b, black = 0x1d1c21, edge = 0x4b494b
 const silver = 0xc7c5ba, ash = 0x96938b, frame = 0x9e9e95, glass = 0x4d6269
 const lights = [[18.7, 20.91], [14.88, 17.01], [10.8, 13.05], [7.11, 9.3]]
 const inset = [[19.09, 20.6], [15.41, 16.8], [11.47, 12.94], [7.21, 9.26]]
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function opening(f, l, y, r, h, columns, transom) {
   const { face, box } = f

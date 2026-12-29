@@ -1,12 +1,9 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { lettering } from './lettering.js'
 
 const stone = 0xbeb9ae, trim = 0xd5cfc1, shadow = 0x736b61, joint = 0x8f887e
 const iron = 0x2b2926, dark = 0x414040, glass = 0x42515a, roof = 0x646160
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function stroke({ face }, x, y, u, v, z, w, paint) {
   const k = w / (2 * Math.hypot(v - y, u - x)), a = (v - y) * k, b = (x - u) * k

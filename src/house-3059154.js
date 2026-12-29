@@ -1,14 +1,11 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // Queen of All Saints. The rectified view resolves the Lafayette wall, not
 // the rear or the full returns. Heights here are above a level sidewalk.
 const wall = 0xbdb5a6, cut = 0xe1d9c8, shade = 0x8c8277, base = 0x999083
 const slate = 0x6b938b, oak = 0xae6c2e, dark = 0x393739, glass = 0x596574
 const axis = 13.54
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function ring({ face }, x, y, z, r, t, color) {
   function p(i, a) {

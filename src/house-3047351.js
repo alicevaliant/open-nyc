@@ -1,4 +1,5 @@
 import { rowFrame } from './row-frame.js'
+import { archHead } from './kit/arches.js'
 
 // Decatur Street. Local +z faces the pavement; elevation zero is sidewalk grade.
 const brick = 0xc79868, gold = 0xd8ae7b, shade = 0x916244, ashlar = 0xaba193
@@ -24,14 +25,11 @@ function arc({ face }, x, y, z, r, width, color, full = false, n = 14) {
 
 // Fill the spandrels against the actual curve, with a reveal down to the glass plane.
 function head(f, x, spring, r, top, color) {
-  const { face } = f
-  const pt = (i,z) => [x+r*Math.cos(i*Math.PI/20), spring+r*Math.sin(i*Math.PI/20), z]
-  for (let i = 0; i < 20; i++) {
-    const a = pt(i,0), b = pt(i+1,0)
-    face([a,b,[b[0],top,0],[a[0],top,0]], color)
-    face([a,b,pt(i+1,-0.27),pt(i,-0.27)], ashlar)
-    face([pt(i,-0.22),pt(i+1,-0.22),[x,spring,-0.22]], glass[1], 9.375)
-  }
+  archHead(f, { x, spring, radius: r, segments: 20 }, ({ spandrel, band, fan }) => {
+    spandrel(top, color)
+    band(0, 0, 0, -0.27, ashlar)
+    fan(-0.22, glass[1], 9.375)
+  })
   for (const [offset, width, z, c] of [[0,0.075,-0.114,oak],[0.078,0.078,0.046,white]])
     arc(f,x,spring,z,r+offset,width,c,false,20)
 }

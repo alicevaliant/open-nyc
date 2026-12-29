@@ -1,4 +1,5 @@
 import { rowFrame } from './row-frame.js'
+import { corniceBands } from './kit/cornice.js'
 import { wallPlan } from './facades.js'
 import { TILE } from './geo.js'
 
@@ -174,12 +175,15 @@ function stoop({ box, face }, landing) {
   for (const t of [0.26, 1.32, 1.45]) box(0.09, t, 1.79, left, t + 0.035, 1.85, iron)
 }
 
-function cornice({ box, length: w }, h) {
-  box(0, h - 1.22, 0, w, h - 1.12, 0.199, slate)
-  box(0, h - 1.12, 0, w, h - 0.35, 0.133, walnut)
-  box(0, h - 0.35, 0, w, h - 0.17, 0.48, iron)
-  box(0, h - 0.17, -0.21, w, h - 0.055, 0.55, walnut)
-  box(0, h - 0.055, -0.21, w, h, 0.63, trim)
+function cornice(f, h) {
+  const { box, length: w } = f
+  corniceBands(f, 0, w, h - 1.22, [
+    [h - 1.12, 0, 0.199, slate],
+    [h - 0.35, 0, 0.133, walnut],
+    [h - 0.17, 0, 0.48, iron],
+    [h - 0.055, -0.21, 0.55, walnut],
+    [h, -0.21, 0.63, trim],
+  ])
   const spacing = (w - 0.32) / 3
   for (let i = 0; i <= 3; i++) {
     const x = 0.16 + i * spacing

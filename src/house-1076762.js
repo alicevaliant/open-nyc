@@ -1,4 +1,5 @@
-import earcut from 'earcut'
+import { panel } from './kit/panel.js'
+import { roofCap } from './kit/roofs.js'
 import { lettering } from './lettering.js'
 import { rowFrame } from './row-frame.js'
 import { TILE } from './geo.js'
@@ -14,10 +15,7 @@ function shell(f, ring) {
     ((x - a) * u + (z - b) * v) * TILE / 4096,
     ((z - b) * u - (x - a) * v) * TILE / 4096,
   ])
-  const top = plan.map(([x, z]) => [x, 11.533 + 0.00421 * z, z])
-  const indices = earcut(plan.flat())
-  for (let i = 0; i < indices.length; i += 3)
-    face(indices.slice(i, i + 3).map(t => top[t]), 0x85827b, 5)
+  const top = roofCap(f, plan, (x, z) => 11.533 + 0.00421 * z, 0x85827b)
   for (let i = 1; i < top.length; i++) {
     const j = (i + 1) % top.length
     const [x, z] = plan[i], [r, s] = plan[j]
@@ -28,10 +26,6 @@ function shell(f, ring) {
   box(-12.65, 14.4, -27.9, -7.07, 14.5, -25.24, lintel, 5)
   box(0, 11.5, -0.35, f.length, 12.34, -0.05, stone)
   box(0, 12.34, -0.39, f.length, 12.38, 0.024, metal)
-}
-
-function panel({ face }, x, y, r, h, z, color, kind = 0) {
-  face([[x, y, z], [r, y, z], [r, h, z], [x, h, z]], color, kind)
 }
 
 // Course edges remain continuous across the two banks of windows.

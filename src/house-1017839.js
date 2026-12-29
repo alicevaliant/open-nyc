@@ -1,16 +1,13 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { wallPlan } from './facades.js'
 
 // 44 Union Square. The measured west elevation stops at the shop transom.
 const brick = 0x964f40, shade = 0x713e33, trim = 0xefe6d2, stone = 0xd9cebb
 const joint = 0x948778, iron = 0x282931, grade = -0.68
 const centers = [2.3, 5.17, 8.72, 12.09, 15.45, 19.01, 22]
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function lights(f, y, h, upper) {
   let prev = 0

@@ -1,13 +1,10 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // The camera looks past the chimney of the small northwest wing toward the steeple.
 const paint = 0xf3f0e9, shade = 0xc7c9c8, lip = 0xfffdf4, stone = 0xcecabf
 const dark = 0x37383c, metal = 0x4f4c47, slate = 0x807f7e
 const grade = -2
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function siding(f, height) {
   const { box, length: w } = f

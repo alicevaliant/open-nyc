@@ -2,6 +2,7 @@ import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { lettering } from './lettering.js'
 import { rowFrame } from './row-frame.js'
+import { curtainGrid } from './kit/curtain.js'
 
 // Aaron Davis Hall. The inscription box looks out over Convent Avenue.
 // Plan coordinates [x,d] in metres, d increasing into the performance halls.
@@ -48,15 +49,12 @@ function back(f,r,fit) {
 
 function curtain(batch,a,b,n,base,top,rails,head,tone) {
   const f = rowFrame(batch,a,b,-0.68), w=f.length
-  for (let i=0;i<n;i++) {
-    const x=w*i/n, t=w*(i+1)/n
-    const glass = i%3===1 ? tone : 0x52616a
-    f.face([[x,base,0],[t,base,0],[t,top,0],[x,top,0]],glass,9.375)
-  }
-  for (let i=0;i<=n;i++) {
-    const x=w*i/n
-    f.box(x-0.039,base,-0.035,x+0.039,top,0.105,iron)
-  }
+  curtainGrid(f, {
+    bays: Array.from({ length: n + 1 }, (_, i) => w * i / n),
+    levels: [top], bottom: base, z: 0,
+    glass: i => i % 3 === 1 ? tone : 0x52616a,
+    mullion: { half: 0.039, back: -0.035, front: 0.105, color: iron },
+  })
   for (const y of rails) f.box(0,y-0.046,0,w,y+0.046,0.135,steel)
   f.box(0,top,-0.14,w,head,0.16,steel)
   f.box(0,head-0.07,-0.22,w,head+0.03,0.24,iron)
