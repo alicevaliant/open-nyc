@@ -1,0 +1,53 @@
+{
+  "bin": 4463561,
+  "tile": [4826, 6157],
+  "feature": 2668643170,
+  "ring": [
+    [12055, -10747],
+    [12084, -10807],
+    [12030, -10833],
+    [12002, -10773]
+  ],
+  "bbl": 4003630001,
+  "address": "37-44 21st Street, Queens",
+  "identity": "NYC building record 4463561, lot 4003630001. OSM way 280642211 on the same lot covers about 95% of the city footprint and vice versa. The Commons file identifies the 21st Street address. The projecting portal coincides with the 12 m strip of higher returns centered on that street face.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:QPL_LIC_37-44_21st_St_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2018-09-08",
+      "license": "CC BY-SA 4.0",
+      "sha256": "4fc5ba938dbc2cfe124b11175f5ea1db0d1a845b1c426c17290198a920b96fc4",
+      "size": [960, 720],
+      "observed": "Entrance from 21st Street. Orange portal on dark plinths around a deep doorway, pale brick band and three upper windows. Curved lettering, three yellow leaves and five round accents. A black and gold hanging sign projects from the right end. Hedges obscure the window bases. Left edge cropped. Overlay view."
+    }
+  ],
+  "fit": {
+    "frame": "Metres: x along ring[0] to ring[1], d perpendicular into the library, y above front grade. Frontage 30.161 m. Model grade -0.68.",
+    "source": "USGS NY_NewYorkCity EPT, depths 0–8",
+    "ground": 4.69,
+    "groundCount": 152,
+    "groundSample": "Median class 2 within 0 < x < 30.161 and -7 < d < 0.",
+    "roof": "Deck about 8.76 m, rim near 9.6 m. Portal to 10.35 m near x 9–21. High central rectangle near x 10–21 and d 6–20 with a 13.26 m rim around a slightly lower center. Smaller rise near x 6 and d 13.",
+    "controls": "Approximate [x,y,d,u,v] for first source, pixels from top left. Inferred bay widths and partly hidden contacts. Mean projection error 6.7 pixels on these 15 controls.",
+    "points": [
+      [9.19, 0, -0.61, 129, 725],
+      [9.19, 10.34, -0.61, 136, 80],
+      [21.29, 0, -0.61, 681, 629],
+      [21.29, 10.34, -0.61, 610, 212],
+      [30.1, 0.8, 0, 880, 583],
+      [30.1, 9.56, 0, 818, 295],
+      [13.18, 0, -0.61, 367, 683],
+      [17.28, 0, -0.61, 560, 654],
+      [13.18, 7.63, -0.61, 340, 259],
+      [17.28, 7.63, -0.61, 509, 285],
+      [13.18, 3.2, -0.61, 357, 493],
+      [17.28, 3.2, -0.61, 529, 491],
+      [24.74, 9.53, -0.28, 697, 271],
+      [24.74, 5.43, -0.28, 725, 411],
+      [27.6, 3.32, -0.28, 805, 491]
+    ],
+    "check": "2151 of 2372 class 1 and 17 heights within 0.5 m of the packed mesh top. Median absolute difference 0.081 m. Sample inside mapped footprint, 8.25 < y < 14. In-sample."
+  },
+  "caveats": "One cropped view. Left wing based on the right, side and back openings unknown and omitted. Reveal depth, plantings and equipment approximated. Relief marks suggest the placement of inscriptions, not their text."
+}

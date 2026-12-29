@@ -1,0 +1,61 @@
+{
+  "bin": 2066596,
+  "tile": [4831, 6149],
+  "feature": 2488790980,
+  "ring": [
+    [30376, -43046],
+    [30437, -43063],
+    [30422, -43114],
+    [30361, -43097]
+  ],
+  "bbl": 2049560001,
+  "address": "1255 East 233rd Street, Bronx",
+  "identity": "NYC building record 2066596, lot 2049560001. OSM way 277802407 on the same lot covers about 95% of the city footprint and vice versa. Branch sign in the doorway view, matching banner and pier pattern in the corner view.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:NYPL_Bronx_Edenwald_Branch_Library_IMG_2347_HLG.jpg",
+      "credit": "Hugo L. González",
+      "date": "2017-08-14",
+      "license": "CC BY-SA 4.0",
+      "sha256": "63f1b5a9bd8e537f32af9c9f63f782949ad816517bde94e17e699e1db57c871b",
+      "size": [960, 720],
+      "observed": "Entrance. Pale aggregate frame around green running bond. Solid first panel, three lights in the second, tiled third panel and a pair of dark doors under a grille in the fourth. Gates folded back across the brick. The branch name appears on the right. Overlay view."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:NYPL_Bronx_Edenwald_Branch_Library_IMG_2352_HLG.jpg",
+      "credit": "Hugo L. González",
+      "date": "2017-08-14",
+      "license": "CC BY-SA 4.0",
+      "sha256": "99dcc3e66123ccc635acd98e8510f3bbb9bf6f11b48a348e1b9ea8015725cc1a",
+      "size": [960, 720],
+      "observed": "Corner. A suspended red banner projects near the first full pier. High windows run along the return under a second line of lettering. A low lawn and wall separate the return from the pavement. Far end hidden by trees."
+    }
+  ],
+  "fit": {
+    "frame": "Metres: x along ring[0] to ring[1], d perpendicular into the library, y above front grade. Frontage 28.660 m. Model grade -0.68.",
+    "source": "USGS NY_NewYorkCity EPT, depths 0–8",
+    "ground": 23.36,
+    "groundCount": 149,
+    "groundSample": "Median class 2 within 0 < x < 28.660 and -7 < d < 0.",
+    "roof": "Deck near 4.09 m with edge near 4.26 m. Higher patches near (13, 3), (12, 14) and (25, 21) in x,d.",
+    "controls": "Approximate [x,y,d,u,v] for first source, pixels from top left. Inferred bay widths and partly hidden contacts. Mean projection error 5.4 pixels on these 14 controls.",
+    "points": [
+      [0, 0, 0, 16, 512],
+      [2.866, 0, 0, 151, 518],
+      [2.866, 4.26, 0, 163, 227],
+      [5.732, 0, 0, 311, 520],
+      [5.732, 4.26, 0, 311, 210],
+      [8.598, 0, 0, 511, 528],
+      [8.598, 4.26, 0, 513, 188],
+      [11.464, 0, 0, 755, 544],
+      [11.464, 4.26, 0, 760, 159],
+      [3.12, 3.075, 0.128, 172, 305],
+      [5.49, 1.245, 0.128, 300, 433],
+      [8.79, 2.1, 0.085, 526, 358],
+      [11.27, 2.1, 0.085, 743, 358],
+      [11.65, 2.984, 0.035, 781, 276]
+    ],
+    "check": "1936 of 1953 class 1 and 17 heights within 0.5 m of the packed mesh top. Median absolute difference 0.062 m. Sample inside mapped footprint, 3.64 < y < 14. In-sample."
+  },
+  "caveats": "Ten front bays and eight side bays estimated from exposed piers and footprint width. Beyond the photos the window rhythm is inferred. Roof equipment simplified to measured envelopes. No lawn wall or copied banner artwork."
+}
