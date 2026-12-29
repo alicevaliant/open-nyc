@@ -553,6 +553,11 @@ references, not embedded images; individual links, fit limits and credits:
   (surveys/3001784.json, 3001783.json and 3001782.json).
 - 76 Pierrepont Street: Beyond My Ken, 27 January 2013, CC BY-SA 4.0
   (surveys/3001980.json).
+- 417 and 419 East 136th Street: RoySmith, 7 April 2021, CC BY-SA 4.0
+  (surveys/2000229.json and 2000228.json).
+- 327 and 344 Westervelt Avenue: Peter Greenberg, June 2014 (descriptions
+  give the 14th, EXIF the 15th), CC BY-SA 3.0 (surveys/5000494.json and
+  5000820.json). Garden shapes and grading are approximate.
 Photographs above are on Wikimedia Commons unless otherwise noted.
 https://creativecommons.org/publicdomain/zero/1.0/
 https://creativecommons.org/licenses/by-sa/3.0/

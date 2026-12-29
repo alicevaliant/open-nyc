@@ -1,0 +1,98 @@
+{
+  "bin": 2000229,
+  "address": "417 East 136th Street, Bronx",
+  "tile": [4827, 6154],
+  "feature": 175632580,
+  "ring": [
+    [15067, -23053],
+    [15077, -23048],
+    [15090, -23072],
+    [15080, -23077]
+  ],
+  "identity": "BBL 2022810070. The local 1893 city record has no street field. Its footprint chain from (15090,-23074) puts the front at (15067,-23055) to (15077,-23050), two grid units north of the bundled map. No. 417 is the second of the six fronts in the Bertine row: between the brown brick at 415 and the single broad parlor arch at 419 (BIN 2000228, lot 69). Both neighbors meet this mapped wall at its corners. The door in view 17 supports 4 and 7; the slender middle mark is hard to resolve. The full number relies on the lot/address identification, not three unambiguous digits.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Bertine_Block_Historic_District_17.jpg",
+      "credit": "RoySmith",
+      "date": "2021-04-07",
+      "license": "CC BY-SA 4.0",
+      "size": [960, 720],
+      "sha256": "c468cfde9c708827d8f00163085358450674199d2331d668ff0890afa812a45d",
+      "observed": "Oblique along the block. Pink-painted masonry, dark recessed paneled door under a shallow arch with white triangular ends and a pale key. Bright mail slot and two small fittings on the left. Red flight with slender curled rails; car obscures the foot. A pair of separate round-headed parlor openings with broad white keys, little spring capitals and pale curtains. Barred basement at right.",
+      "frontControlsPx": [
+        [396, 136],
+        [548, 180],
+        [593, 596],
+        [414, 600]
+      ],
+      "marksPx": [
+        [451, 598],
+        [516, 569],
+        [562, 567],
+        [449, 474],
+        [512, 493],
+        [554, 494],
+        [437, 418],
+        [494, 424],
+        [545, 428],
+        [435, 346],
+        [489, 354],
+        [538, 360],
+        [433, 296],
+        [483, 305],
+        [533, 314],
+        [430, 235],
+        [480, 246],
+        [528, 258]
+      ]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Bertine_Block_Historic_District_16.jpg",
+      "credit": "RoySmith",
+      "date": "2021-04-07",
+      "license": "CC BY-SA 4.0",
+      "size": [960, 720],
+      "sha256": "7ce37c328d783e3b9036117a1a025651945a4395e2bc8b09854cb0b0f634dae9",
+      "observed": "More nearly frontal. Two tiers of three dark sashes with one meeting rail each. A dentilled arch and pale infill over the middle of the lower trio, three white lunettes above the top tier with an extra pink arch around the middle. Continuous white bands contrasted with stepped pink corbels and a scalloped course under the dark cap. Tree crosses the door; vehicles hide the ground.",
+      "frontControlsPx": [
+        [247, 193],
+        [399, 184],
+        [394, 568],
+        [213, 574]
+      ],
+      "marksPx": [
+        [319, 546],
+        [363, 545],
+        [319, 481],
+        [364, 480],
+        [315, 422],
+        [365, 420],
+        [265, 364],
+        [316, 361],
+        [367, 358],
+        [271, 324],
+        [320, 321],
+        [369, 317],
+        [273, 269],
+        [320, 267],
+        [370, 264]
+      ]
+    }
+  ],
+  "front": {
+    "method": "Planar correction in each view. Controls clockwise from top left at the coping and the projected landing line, scaled to the mapped 5.060 m width. Adopt h=14.67 and 2.37 m respectively. Lower corners extrapolated, especially under the tree in 16. Projected sill and head centers below are compared to hand marks, not held-out measurements. Include the shallow arch at the door; use spring lines for the parlor and the flat sash heads above.",
+    "centers": "From left seam, in metres: door 1.04, parlor 2.88 and 4.17, upper axes 0.95, 2.53 and 4.11. Sills and heads relative to pavement: door 2.39–5.27, parlor 3.06–4.92 plus 0.42 rise; next two floors 6.69–8.59 and 9.96–11.83. Basement centers and bars read in 16; left mostly behind the vehicle.",
+    "checks": "Marks in floor order: entry sill, pair of sills, entry crown, pair of springs, then each upper trio of sills followed by heads. View 16 omits both entry marks and the obscured left middle-floor sill. Median and maximum Euclidean deviations 2.70 / 5.51 px in 17, 2.26 / 5.87 px in 16 at 960 × 720. These test placement on the wall only, not projecting details."
+  },
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT, depths 0–8",
+    "frame": "Metres, x along the mapped street wall from left and d perpendicular inward. u = x − 2d/61 follows the skew sides. Front-to-back perpendicular depth 12.347. Heights above class 2 median at 0 < x < 5.06, −6 < d < −4.6 (pavement beyond the lowered areaway); viewer sidewalk −0.68. Nearer ground (eight class 2 points at −4.5 < d < 0, median 13.60 m) is about 0.3 m lower and is not cut into the viewer sidewalk.",
+    "ground": 13.92,
+    "groundCount": 5,
+    "plane": [13.157, -0.04553],
+    "crest": 14.67,
+    "validation": "Deck h = intercept + slope × d. Soft L1 fit (scale 0.05 m) on classes 1 and 17 with 0.65 < u < width − 0.65 and 0.65 < d < depth − 0.65. Predict each of five equal depth bands from the other four (19, 20, 21, 25, 25 points). Absolute median prediction error 0.035 m, maximum 0.463 m, 110/110 within 0.5 m. Adding lateral slope −0.007 changes the median by only 0.001 m. No holdout for the parapet, stair, edge stacks or photo measurements.",
+    "edges": "At 0 < x < width, −1.6 < d < −0.6, 17 returns above elevation 28.3 m give median h=14.67. In the left 1.94 m, −1.6 < d < −0.8, seven returns at elevation 16–17 m center on h=2.39. Stoop samples step down toward d≈−4.5. The scanned front is roughly a metre forward of the mapped wall; keep the footprint and bring the flight back with it. Narrow high groups just inside the left party line at d≈1.4 and d≈9.1–11.1 reach 14.72 and 14.38 m; treated as capped stacks. High groups to the right lie mostly across the seam and are not duplicated."
+  },
+  "caveats": "Paint and fittings describe April 2021 only. Opening depths, carved fan relief, panel bevels, faint brick courses, metal scrolls, stair count and projection, area gate and cellar sills are interpretations. No rear photograph: plain party walls, rear, roof material, cap profiles and sizes of stacks inferred. Utility wires, tree, vehicles and small items in windows not reconstructed."
+}

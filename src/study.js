@@ -39,6 +39,14 @@ import { draw as house3001980 } from './house-3001980.js'
 import spec3001980 from '../surveys/3001980.json' with { type: 'json' }
 import { draw as house3001783 } from './house-3001783.js'
 import spec3001783 from '../surveys/3001783.json' with { type: 'json' }
+import { draw as house2000228 } from './house-2000228.js'
+import spec2000228 from '../surveys/2000228.json' with { type: 'json' }
+import { draw as house5000820 } from './house-5000820.js'
+import spec5000820 from '../surveys/5000820.json' with { type: 'json' }
+import { draw as house2000229 } from './house-2000229.js'
+import spec2000229 from '../surveys/2000229.json' with { type: 'json' }
+import { draw as house5000494 } from './house-5000494.js'
+import spec5000494 from '../surveys/5000494.json' with { type: 'json' }
 
 // An OFM feature may contain many buildings. Never transfer a survey to
 // another part, a buffered copy, or a different revision of the frontage.
@@ -58,6 +66,10 @@ const individual = [
   [spec3001782, house3001782],
   [spec3001980, house3001980],
   [spec3001783, house3001783],
+  [spec2000228, house2000228],
+  [spec5000820, house5000820],
+  [spec2000229, house2000229],
+  [spec5000494, house5000494],
   [joralemonSpec, joralemon],
   [carriageSpec, carriage],
   [abingdonSpec, abingdon],

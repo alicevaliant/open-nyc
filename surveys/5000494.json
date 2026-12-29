@@ -1,0 +1,93 @@
+{
+  "bin": 5000494,
+  "address": "327 Westervelt Avenue, Staten Island",
+  "bbl": "5000270005",
+  "tile": [4820, 6164],
+  "feature": 2418340250,
+  "ring": [
+    [-14526, 18135],
+    [-14526, 18137],
+    [-14528, 18139],
+    [-14528, 18142],
+    [-14525, 18143],
+    [-14522, 18154],
+    [-14518, 18153],
+    [-14517, 18154],
+    [-14503, 18151],
+    [-14503, 18153],
+    [-14493, 18151],
+    [-14497, 18133],
+    [-14501, 18129]
+  ],
+  "identity": "Vanderzee-Harper House. The Commons caption gives the number and street; the city and LPC records identify one BIN on this tax lot. Westervelt Avenue runs along the west edge (mapped centerline about 15.5 m from the frame origin). The 8.79 m west front has the projection on the north, street-left end, not on the rear addition. The scan confirms a high cap here and a separate dormer and taller stack to its right.",
+  "photo": {
+    "url": "https://commons.wikimedia.org/wiki/File:Vanderzee-Harper_House_-_327_Westervelt_Avenue_-_Staten_Island.JPG",
+    "credit": "Peter Greenberg",
+    "license": "CC BY-SA 3.0",
+    "size": [500, 750],
+    "sha256": "d2b6d62da02c0922d77f5a53c47eec2926a212606fb8bbcf02c0883a7f72f359",
+    "date": "2014-06",
+    "dateNote": "Commons file description: June 14; EXIF: June 15. Day unresolved.",
+    "observed": "From Westervelt. A small peaked porch with dark rakes, pale inner trim and reddish posts cuts across the lower edge of a rounded shingled bow. Three upper sashes in a light green band. Above the eaves, flat window faces and a flared ribbed cap. Separate right dormer with two small yellow circles in the glass, pale stack behind. Wide divided transom over a single shuttered light; pale clapboards and tall dark sashes below. Iron gate with brick piers. Planting covers the bottom of the porch and much of the left side.",
+    "controls": "Approximate silhouette controls [x, height, d, image u, image v], pixels from upper left. Cap, two turret courses, dormer, stack, ridge, eave, porch and estimated right corner. Heights and depths on the visible side are estimates constrained by the scan.",
+    "frontControls": [
+      [2.54, 11.6, -0.08, 194, 114],
+      [2.54, 9.49, -1.53, 201, 177],
+      [2.54, 7.24, -1.5, 200, 280],
+      [6.48, 9.72, -0.23, 355, 212],
+      [6.48, 7.95, -0.23, 355, 286],
+      [8.23, 12.28, 2.75, 378, 157],
+      [5.85, 11, 4.78, 282, 221],
+      [7.8, 7.35, -0.54, 410, 305],
+      [5.92, 3.05, -2.12, 364, 493],
+      [2.27, 4.49, -2.13, 181, 408],
+      [8.79, 3.63, -0.25, 453, 479],
+      [8.79, 0, -0.25, 456, 650]
+    ],
+    "reading": "Pinhole estimate: eye (-1.10,1.49,-21.20), focal 1013 px about (250,375), yaw 0.2403 rad from inward toward right, up 0.1900, clockwise image roll 0.0234. Median control miss 4.1 px, worst 8.2 px. Glazing centers below use the same columns: bow, turret, shuttered light, transom, dormer and three lower sashes. Rotating the three bow faces 10 degrees and the upper octagon 8 degrees brought the center sashes from 11 and 9 px left of the marks to within 3 px, without shifting the cap. Final center errors 1–5 px. Fit checks, not independent validation.",
+    "glazingCenters": [
+      [2.7447, 5.168, -1.2408, 201, 383],
+      [2.7032, 8.275, -1.2414, 204, 237],
+      [6.683, 5.145, -0.098, 364, 405],
+      [6.67, 6.1, -0.136, 364, 363],
+      [6.45, 8.395, -0.126, 356, 264],
+      [6.815, 1.957, -0.098, 370, 548],
+      [8.2275, 1.957, -0.098, 430, 548],
+      [5.018, 1.957, -0.098, 292, 547]
+    ]
+  },
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT depths 0–8",
+    "frame": "Metres from ring[0]. x along (6,25) normalized in viewer x,z, toward street right. d along (25,-6) normalized toward the rear (ring[12]). Class 2 median at 0<x<8.8, -8<d<-4. Heights above that sidewalk; flat viewer grade -0.68.",
+    "ground": 50.875,
+    "groundCount": 12,
+    "groundP10P90": [50.665, 51.027],
+    "validation": "Classes 1 and 17. Fit h = a + b*d + c*x to each main pitch and a circular cone to the high tower group with soft-L1 scale 0.075 m. Five folds by sample index within each mask modulo 5 in crop order. Each return predicted once. Median absolute error in metres. Masks overlap neither main pitch with the high cap. No independent test for secondary shapes.",
+    "front": {
+      "mask": "4.25<x<8.96, 0<d<4.55. Exclude 5.42<x<7.37 for d<2.52, and x>7.66 for 2.1<d<3.4.",
+      "plane": [7.531, 0.734, 0.0278],
+      "count": 45,
+      "medianError": 0.073,
+      "withinHalfMetre": 44
+    },
+    "rear": {
+      "mask": "0.7<x<9, 5.1<d<8.1. Exclude 4.2<x<5.4 for d>7.8.",
+      "plane": [14.713, -0.726, -0.0233],
+      "count": 73,
+      "medianError": 0.084,
+      "withinHalfMetre": 71
+    },
+    "tower": {
+      "mask": "1<x<4, -1.6<d<1.27, h>9.38.",
+      "count": 28,
+      "center": [2.54, -0.082],
+      "medianError": 0.253,
+      "withinHalfMetre": 25,
+      "reading": "Cone h=11.75-1.56r. Highest return 11.205, not necessarily the tip. Drawing follows the photograph from 9.47 m eave to a blunt 11.6 m tip; faceting and changing curvature interpret this scatter."
+    },
+    "main": "Simplified section [d,h]: [-0.53,7.31], [4.77,11.10], [9.92,7.40]. Independent street-grade and plane estimates put the ridge within 0.1 m. Not the map height of 14 m.",
+    "secondary": "In-sample checks: dormer 9.68-0.72|x-6.45| (5.55<x<7.34, -0.23<d<2.18) median absolute error 0.177 m on 21. Stack maxima 12.375 and 11.955 at the front and rear, modeled at 12.28 and 11.80. Porch: 27 returns with 0<x<5.93, -2.1<d<-0.7 and 2.3<h<5.4; median 3.455, maximum 4.215. Peak 4.53 extrapolated from the photo. Rear cross pitch 9.1-0.71|x-2.91| (1.1<x<5, 9.58<d<11.49) median absolute error 0.096 m on 25. Short skirt behind it drops to about 6.5. Median 3.815 m on 30 in low wing (5.35<x<9.85, 10.2<d<12.42).",
+    "meshCheck": "CPU vertical rays against the whole drawing before packing. All 536 in-ring class 1 or 17 returns intersect; median absolute error 0.179 m, 360 within 0.5 m. Large perimeter discrepancies (90th percentile 5.61 m): the crop includes low side and ground returns below the modeled roof, especially near the north wall. Do not interpret the eave positions as measured wall lines. In-ring subsets of the masks above: front pitch 41/42 within 0.5 m, rear pitch 71/73, high turret 19/25."
+  },
+  "caveats": "One dated view, not a current-condition claim. A dark recess stands for the obscured entrance; no stair flight or door design recovered. Porch posts, gate depth, railing detail, gate basket, planting masses, colors, sash divisions, glass, light, cheek and hip joints are interpretations. Front squared locally; porch and fence project beyond the building ring but remain well back from the road. Actual ground drops to the rear; side and back walls left plain. Rear cross pitch, shallow tail, low wing boundaries and second stack inferred from scan only. No claim for smaller rear projections, interiors or the concealed garden."
+}

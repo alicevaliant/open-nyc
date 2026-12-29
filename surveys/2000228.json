@@ -1,0 +1,63 @@
+{
+  "bin": 2000228,
+  "address": "419 East 136th Street, Bronx",
+  "tile": [4827, 6154],
+  "feature": 175632580,
+  "ring": [[15077, -23048], [15087, -23042], [15100, -23066], [15090, -23072]],
+  "identity": "LPC Bertine Block Historic District, 1892–93: 419, BBL 2022810069. The city footprint matcher gives this BIN and lot on the third of six short fronts facing East 136th Street (12.68 m from mapped front midpoint to centerline). The city record gives 1893, no address. The shared OFM feature also contains 417, 421 and 425. Counting from the fire escape toward the right in view 17: buff pair of arches at 415, pink 417, red-trimmed buff 419, then the brown-trimmed mate with the white projecting grille at 421. Small descending digits beside the lamp are consistent with 419 but too soft to identify it alone.",
+  "photo": {
+    "url": "https://commons.wikimedia.org/wiki/File:Bertine_Block_Historic_District_14.jpg",
+    "credit": "RoySmith",
+    "date": "2021-04-07",
+    "license": "CC BY-SA 4.0",
+    "size": [500, 667],
+    "sha256": "53cd4bdefe10c8540a63839c14e4ae402111d06d1126e6d6b41b6058c51daa5f",
+    "observed": "On the left of the buff pair, dark paneled leaf deep behind a gridded transom. Splayed header with red ends and long central key. To the right one segmental opening with two grilled lights and a red fan. Two narrower cellar windows below a broad red band. Two tiers of three single sash, a central triangular hood below a round one. Pointed corbel arches, checker band and a turned-up cap. Cars obscure grade.",
+    "frontControlsPx": [[107, 120], [264, 125], [265, 504], [81, 502]],
+    "openingsPx": [
+      [99, 399, 145, 502], [176, 393, 247, 480],
+      [113, 295, 145, 356], [165, 295, 195, 356], [216, 296, 246, 357],
+      [120, 199, 149, 253], [169, 201, 198, 254], [217, 202, 246, 255],
+      [171, 523, 203, null], [214, 523, 246, null]
+    ],
+    "reading": "Planar mapping from estimated edges at crown (14.64 m) and stoop landing (2.42 m) to a 5.278 m front. Controls clockwise from upper left, openings left/top/right/bottom at edge midpoints; parlor includes curved head; upper center excludes fan. Sills near 3.07, 6.68 and 9.98 m. Middle pediment peak (184,278) reads 9.18; round hood (183,181) about 12.50. Check on the 38 visible edge coordinates: projecting the modeled opening bounds through this same map gives median absolute offset 0.38 px, max 1.14. Not a test of depth or control accuracy."
+  },
+  "across": {
+    "url": "https://commons.wikimedia.org/wiki/File:Bertine_Block_Historic_District_16.jpg",
+    "credit": "RoySmith",
+    "date": "2021-04-07",
+    "license": "CC BY-SA 4.0",
+    "size": [960, 720],
+    "sha256": "7ce37c328d783e3b9036117a1a025651945a4395e2bc8b09854cb0b0f634dae9",
+    "observed": "Second view across the street. Black rail climbs between the red-banded parlor sill and the pink house. The outer sash have pale blinds; middle top is darker. Count twelve small arches below the checker course. Cars again hide most of the lower area.",
+    "frontControlsPx": [[400, 183], [558, 174], [580, 563], [395, 567]],
+    "openingsPx": [
+      [407, 461, 456, 567], [487, 452, 563, 541],
+      [416, 355, 446, 418], [470, 352, 500, 416], [522, 350, 554, 414],
+      [418, 260, 446, 313], [467, 258, 496, 311], [517, 254, 546, 307],
+      [487, 585, 521, null], [533, 585, 567, null]
+    ],
+    "check": "Same two heights of reference and edge convention as view 14; same modeled coordinates. Median absolute displacement 0.86 px, max 4.87 at the parlor right jamb. These checks share scale assumptions."
+  },
+  "oblique": {
+    "url": "https://commons.wikimedia.org/wiki/File:Bertine_Block_Historic_District_17.jpg",
+    "credit": "RoySmith",
+    "date": "2021-04-07",
+    "license": "CC BY-SA 4.0",
+    "size": [960, 720],
+    "sha256": "c468cfde9c708827d8f00163085358450674199d2331d668ff0890afa812a45d",
+    "observed": "From the left. Square red blocks at the stair edges, dark curls under the inclined rail, warm-colored flourishes by the landing. Black gate stands forward of the leaf. Tree masks much of the parlor and basement. Neither rear nor roof surface visible."
+  },
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT, depths 0–8",
+    "frame": "Metres from mapped front left, x along front, d perpendicular inward. Let a = x + 0.543336 d / 12.341479 so the party lines are a = 0 and 5.278117. Heights above the sidewalk. All scan bounds open.",
+    "ground": 13.9,
+    "groundCount": 15,
+    "grade": "Median class 2 on 0 < a < width and -8 < d < -5. Closer to wall (0 < x < width, -4 < d < -1) seven class 2 give 13.48, likely depressed areaway, not pavement. Five returns at 0.05 < a < width - 0.05, -1.8 < d < -0.65, elevations 15.9–16.6 give median rise 2.42 m, consistent with the raised entry.",
+    "plane": [13.093941, -0.039679],
+    "validation": "Least squares height = intercept + slope × d. All 125 points within 0.75 < a < width - 0.75 and 0.5 < d < 11.841479 (41 class 1, 84 class 17). Predict each of five equal depth bands from the other four: 24/23/22/26/30 samples, median absolute error 0.052 m, max 0.449, all within 0.5 m. Refit all for model. Does not validate the edges.",
+    "crest": 14.64,
+    "edges": "Sixteen returns at the same front cut as the entry, elevations 28.2–30, give median 14.57 m and upper quartile 14.69. Use 14.64 at the lip. At the left seam, 0 < a < 0.61, elevations above 28, two points at d 1.15–2.25 and nine at 9.1–10.65 give medians 14.585 and 14.50. Model narrow masonry stacks there; the two highest rear points (~15.12) suggest a smaller raised top. Opposite seam peaks too sparse or shared to assign."
+  },
+  "caveats": "The high front line is about a metre outside the map; the city and map footprints also differ. Keep the mapped walls, not a translated or enlarged block. Left flight returns descend toward d ≈ -5; allow about 3.8 m from the modeled wall after the offset. Exact riser count, run, rail scrolls, gate, lamp, fan carving, brick courses, projection and reveal depths are interpretations. Cellar sills obscured; terminate the openings above flat viewer paving and do not excavate. Cap profile, chimney outlines and roof finish inferred, rear and party walls left blind. Photos show one day, not current condition."
+}

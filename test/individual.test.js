@@ -27,6 +27,10 @@ import house3001784 from '../surveys/3001784.json' with { type: 'json' }
 import house3001782 from '../surveys/3001782.json' with { type: 'json' }
 import house3001980 from '../surveys/3001980.json' with { type: 'json' }
 import house3001783 from '../surveys/3001783.json' with { type: 'json' }
+import house2000228 from '../surveys/2000228.json' with { type: 'json' }
+import house5000820 from '../surveys/5000820.json' with { type: 'json' }
+import house2000229 from '../surveys/2000229.json' with { type: 'json' }
+import house5000494 from '../surveys/5000494.json' with { type: 'json' }
 
 const read = (path) => gunzipSync(readFileSync(new URL(`../public/${path}.gz`, import.meta.url)))
 const sites = new Map([
@@ -44,6 +48,10 @@ const sites = new Map([
   [house3001782, 'willow-159'],
   [house3001980, 'pierrepont-76'],
   [house3001783, 'willow-157'],
+  [house2000228, 'bertine-419'],
+  [house5000820, 'westervelt-344'],
+  [house2000229, 'bertine-417'],
+  [house5000494, 'westervelt-327'],
   [house, 'joralemon'],
   [carriage, 'carriage-house'],
   [hall, 'abingdon'],
@@ -79,8 +87,8 @@ test('each new street study replaces exactly one matched map part, including on 
         const stop = unlisted.find((p) => p.walk === entry[1])
         const sample = indexSurface(position, original.subarray(split, end))
         assert.equal(sample(stop.x, stop.z, -2), -2)
-        // Eight dormers across three slopes, including the stone wing.
-        const budget = bin === 5042188 ? 14500 : 12000
+        // Extra relief for the Austen dormers and the pierced Westervelt veranda.
+        const budget = bin === 5042188 || bin === 5000820 ? 14500 : 12000
         assert.ok(count > 0 && end - split > 0 && end - split <= 3 * budget)
         for (const illustrated of [true, false, true]) {
           applySelection(g, null, null, illustrated)

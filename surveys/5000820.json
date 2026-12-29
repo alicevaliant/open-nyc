@@ -1,0 +1,129 @@
+{
+  "bin": 5000820,
+  "address": "344 Westervelt Avenue, Staten Island",
+  "bbl": "5000380035",
+  "tile": [4820, 6164],
+  "feature": 2418340250,
+  "ring": [
+    [-14632, 18273],
+    [-14597, 18267],
+    [-14601, 18249],
+    [-14606, 18250],
+    [-14609, 18237],
+    [-14630, 18240],
+    [-14629, 18246],
+    [-14637, 18248]
+  ],
+  "identity": "August and Augusta Schoverling House. Both captions and the map number inside this part agree. The primary city outline matches this 14 m polygon, not the 3.7 m secondary BIN 5142289 southwest on the same lot. Westervelt runs roughly north–south to the east. The front faces it: the two dormers astride the northmost front stack, a second stack farther south and the extra porch depth on that side register in the scan. The repeated photo pin cannot locate both cameras.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:August_and_Augusta_Schoverling_House_-_344_Westervelt_Avenue_-_Staten_Island_-_01.JPG",
+      "credit": "Peter Greenberg",
+      "license": "CC BY-SA 3.0",
+      "date": "2014-06-14",
+      "dateNote": "File description; Commons EXIF reports 2014-06-15.",
+      "size": [960, 640],
+      "sha256": "9a0cb075e642fee82db77b214a479ed73057ac63de5f800b26d5ea2ea921051b",
+      "observed": "East front across rising lawn. Six brick pier lines, slim pale posts and cutwork, red railing above a dark open undercroft. Bracketed cornice, brick stripe, broad lintel, two pedimented dormers with tall brick stack between. Leaves hide the southern bays.",
+      "controls": "East porch: deck at both ends and at the change in depth, north outer roof corner; northeast cornice top and underside, stack base, gable tips and projecting cornice corner.",
+      "controlsPx": [
+        [640, 437],
+        [167, 413],
+        [445, 426],
+        [633, 324],
+        [625, 226],
+        [612, 249],
+        [519, 220],
+        [470, 172],
+        [566, 178],
+        [459, 205]
+      ],
+      "reading": "Rough pinhole fit to these plan and level estimates: 3.2 px RMS per coordinate. Rays through the post feet near x=167,262,354,445,525,566,640 give d about 0.1,2.8,5.4,8.2,10.7,12.0,14.4 m. Upper right frame (558,270)–(583,320) reads d 12.47–13.36 and 9.53–7.61 m high. Dormer peaks near d 9.16 and 12.85.",
+      "camera": [40.2986, 6.3433, -2.537, -0.11521, 0.3403, -0.00979, 831.12]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:August_and_Augusta_Schoverling_House_-_344_Westervelt_Avenue_-_Staten_Island_-_02.JPG",
+      "credit": "Peter Greenberg",
+      "license": "CC BY-SA 3.0",
+      "date": "2014-06-14",
+      "dateNote": "File description; Commons EXIF reports 2014-06-15.",
+      "size": [500, 750],
+      "sha256": "997ab070370042b67c35efdb91549274adf7025f9bfcf1ecaa720030365bd407",
+      "observed": "Northeast, looking back along the porch. No rail across the end. Bare supports flank a barred lower window. White downpipe, spread brick bases with red flashing, paired curved braces and pierced scallops. White divided glazing in red panels, gray hoods, a splayed corner farther along the front. Tall sash on the north return.",
+      "controlsPx": [
+        [195, 469],
+        [188, 228],
+        [339, 66],
+        [354, 245],
+        [369, 458],
+        [384, 662],
+        [207, 664],
+        [72, 512],
+        [75, 351],
+        [117, 356],
+        [177, 190],
+        [218, 117],
+        [179, 123],
+        [278, 0]
+      ],
+      "reading": "Independent approximate pinhole fit to deck, canopy and brick corners, step-out, projecting cornice, partly obscured dormer and two stacks: 7.0 px RMS per coordinate, up to ~18 px at dormer. Near upper sash (297,161)–(323,231) reads d 12.49–13.43, heights 9.68–7.47 m. The two porch lights center near d 9.3 and 13.1; north windows near x 10.2 m. Not a triangulation or a holdout.",
+      "camera": [18.0476, 23.8705, 0.47995, 1.1933, 0.33866, 0.02144, 716.14]
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT depths 0–8",
+    "frame": "Metres x from ring[0] toward ring[1] (east along south porch), d perpendicular inward (north). Heights relative to class 2 median by paved northeast corner, 12.5<x<16.5, 14.8<d<17.5.",
+    "ground": 53.17,
+    "groundCount": 7,
+    "groundP10P90": [53.09, 53.328],
+    "slope": "Class 2 median 53.19 along front (16.5<x<18.5, 1<d<14; 12 shots), falling to 52.35 at 20<x<22 (11); west side 54.91 (-2<x<0, 4<d<11; 8). Viewer flattens at -0.68. Reference is the house apron, not distant avenue level.",
+    "validation": "Classes 1 and 17, no elevation filter. Open rectangles [xmin,xmax,dmin,dmax]. Predict each 1 m strip by median of other four folds, floor(x) modulo 5 except floor(d) on east porch. Report median absolute error and number within 0.5 m. Mixed edges include railing and upper roof; not validation of all slopes.",
+    "levels": [
+      {
+        "part": "main",
+        "bounds": [1.3, 11.4, 4.4, 10.65],
+        "count": 127,
+        "height": 14.26,
+        "medianError": 0.08,
+        "withinHalfMetre": 120
+      },
+      {
+        "part": "north",
+        "bounds": [4.6, 11.35, 10.65, 13.25],
+        "count": 42,
+        "height": 14.19,
+        "medianError": 0.05,
+        "withinHalfMetre": 42
+      },
+      {
+        "part": "south porch",
+        "bounds": [0.6, 15.5, 0, 0.8],
+        "count": 40,
+        "height": 6.74,
+        "medianError": 0.118,
+        "withinHalfMetre": 37
+      },
+      {
+        "part": "east porch south",
+        "bounds": [13.7, 15.55, 5, 7.9],
+        "count": 17,
+        "height": 6.79,
+        "medianError": 0.12,
+        "withinHalfMetre": 12
+      },
+      {
+        "part": "east porch north",
+        "bounds": [13, 14.9, 8.8, 14.35],
+        "count": 32,
+        "height": 6.625,
+        "medianError": 0.183,
+        "withinHalfMetre": 24
+      }
+    ],
+    "profile": "Frequent 64.55 m returns around all edges set the projecting cornice at 11.38 m. Clusters near 66.6 m at d 9 and 13 on the east and x 6 and 10 on the north read as gables. High returns near (12.2,11), (13.1,6.3), (-0.2,5.6) support stacks to ~15.3 m. Low rise near (7,7.5) to ~14.95 m. Deck near 56.0 m absolute.",
+    "meshCheck": "CPU vertical intersections with packed drawing, all 653 class 1 or 17 returns inside the map ring. Topmost surface: median absolute error 0.140 m, 462 within 0.5 m, p90 4.10 m. Porch returns overlap cornice returns in plan. Nearest surface on the vertical (including lower faces): median 0.104 m, 541 within 0.5 m, p90 0.975 m. Both in-sample; nearest is an optimistic diagnostic, not independent validation.",
+    "overlay": "Approximate camera solutions from control estimates, not from the pins; principal point at image center. East and northeast CPU overlays checked; left upper sash offset toward the corner after comparison. The porch jog and stack pair align; camera B has visible drift at the near corner. The lawn below the veranda is clipped short of the sidewalks. Its fall is compressed to 0.12 m over the flat viewer ground; the actual foreground rise is much steeper.",
+    "cameraConvention": "[x,d,height,azimuth,elevation,roll,focal px]. At zero azimuth look toward decreasing x; positive turns toward decreasing d. Radians. Control residuals refer to preliminary estimates, not final geometry."
+  },
+  "caveats": "Dated views, not present condition. No stair visible at open end; no claim about present access. Southern entry, return sash positions, rear dormers, little northwest canopy, canted wall lines, ornament profiles, glass and crest details inferred from spacing or laser clusters. Rear wall mostly unobserved. Roof and porch traces extend beyond the simplified map notch, especially north of the step. No reconstruction of landscaping, interior, temporary furniture or loose panels."
+}
