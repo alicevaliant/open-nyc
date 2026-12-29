@@ -1,0 +1,239 @@
+{
+  "bin": 1016184,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 2478615550,
+  "ring": [
+    [
+      2727,
+      -6130
+    ],
+    [
+      2663,
+      -6165
+    ],
+    [
+      2658,
+      -6165
+    ],
+    [
+      2654,
+      -6163
+    ],
+    [
+      2651,
+      -6158
+    ],
+    [
+      2640,
+      -6107
+    ],
+    [
+      2686,
+      -6081
+    ],
+    [
+      2694,
+      -6094
+    ],
+    [
+      2704,
+      -6089
+    ]
+  ],
+  "bbl": 1008480061,
+  "address": "16 East 20th Street, Manhattan",
+  "identity": "The photograph names 900 Broadway at East 20th Street. The unique curved intersection, count of bays and roofline against the neighboring wall identify the corner shell of BIN 1016184 on lot 1008480061, matching mapped way 248773492. 16 East 20th is the lot address.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Goelet_Building_900_Broadway.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2010-11-23",
+      "license": "CC BY-SA 4.0",
+      "sha256": "e6df84a557782afaeb533be68dcaf8f025bc15c69c90b7fcba29b01319424cb7",
+      "size": [
+        500,
+        682
+      ],
+      "observed": "Brick corner rising from a stone arcade. Four broad striped arches on East 20th, three narrower arches wrapping the corner with banded piers, three broad ones along Broadway. Deep green canopies and high clerestory panes. Three groups of three windows per Broadway floor and four groups along the cross street; single openings on the turn. Three rows above the arcade set in darker brick, four in lighter material and a shorter attic rank. Repeated pale mullions, terracotta spandrels, a few projecting air conditioners."
+    }
+  ],
+  "fit": {
+    "rows": [
+      [
+        12.32,
+        15.49
+      ],
+      [
+        16.6,
+        19.62
+      ],
+      [
+        20.9,
+        23.82
+      ],
+      [
+        25.47,
+        27.95
+      ],
+      [
+        29.16,
+        31.54
+      ],
+      [
+        32.69,
+        35.12
+      ],
+      [
+        36.32,
+        38.68
+      ],
+      [
+        40.11,
+        42.71
+      ]
+    ],
+    "raises": [
+      [
+        0.91,
+        3.56,
+        1.75,
+        7.39,
+        46.01
+      ],
+      [
+        24.98,
+        28.37,
+        6.13,
+        15.77,
+        47.74
+      ],
+      [
+        17.24,
+        26.31,
+        24.55,
+        27.67,
+        46.38
+      ]
+    ],
+    "tanks": [
+      [
+        11.87,
+        10.77,
+        2.09,
+        54.79
+      ],
+      [
+        7.62,
+        26.15,
+        1.96,
+        54.17
+      ]
+    ],
+    "source": "USGS NY_NewYorkCity EPT levels 0–8; metres right from the east end of the East 20th wall (ring[0]) and inward.",
+    "grade": "Median 12.74 m for 108 class 2 points within 7 m outside x=0–36; first 5 m median 12.44 and x=30–35 median 12.92. Flattened to -0.68 in the scene.",
+    "roof": "Main roof 43.57 above grade, between 43.47 median for 211 at x=5–22, d=2–7, and 43.65 median for 364 at x=4–22, d=14–20. Parapet at 44.15: 39 returns, IQR 43.92–44.18 at x=8–29, d=1.05–1.60. Raises [left,right,front,back,level] simplified around medians 46.01 (35 at x=1–3.7, d=2–7), 47.74 (90 at x=25–28, d=6–15) and 46.38 (74 at x=18–26, d=25–27.8). Tanks [x,d,radius,peak] inferred from two circular groups over 48 m. Mean centers (11.87,10.77) and (7.62,26.15) from 58 and 51 points within x=10–14, d=8–13 and x=6–10, d=24–28 respectively. Heights near upper envelope. No independent surface validation.",
+    "curve": "Least-squares tangent arc of radius 4.2165 m centered at (32.2083,4.2165) in plan, maximum radial deviation 0.077 m from ring[1..4]. The three small bays extend 1.08 m beyond the arc on both sides.",
+    "projection": "Rectified the two 2010 street walls separately from approximate corners. Revised base marks and widths after first overlay missed Broadway sill line near the right edge; fitted each homography to corners and cross-courses at 12.32, 25.42, 39.98 m. Rows list [sill,head]. Projected model bay groups and seven large arch heads back onto the preview. Course and corner fit residuals up to about 8 px. Held-out inner arch crowns approx. 1–5 px from marks. Does not constrain recess depth or the return at the turn.",
+    "east20": {
+      "corners": [
+        [
+          16,
+          652
+        ],
+        [
+          115,
+          663
+        ],
+        [
+          144,
+          52
+        ],
+        [
+          51,
+          238
+        ]
+      ],
+      "crowns": [
+        [
+          32,
+          540
+        ],
+        [
+          53,
+          529
+        ],
+        [
+          77,
+          518
+        ],
+        [
+          105,
+          500
+        ]
+      ],
+      "M": [
+        1.794035,
+        0.990463,
+        16.185074,
+        -7.588639,
+        -8.500969,
+        652.305952,
+        -0.011933,
+        0.003894,
+        1
+      ]
+    },
+    "broadway": {
+      "corners": [
+        [
+          277,
+          663
+        ],
+        [
+          472,
+          646
+        ],
+        [
+          430,
+          156
+        ],
+        [
+          260,
+          22
+        ]
+      ],
+      "crowns": [
+        [
+          313,
+          492
+        ],
+        [
+          386,
+          505
+        ],
+        [
+          437,
+          515
+        ]
+      ],
+      "M": [
+        16.171976,
+        0.904875,
+        278.427407,
+        9.686873,
+        -14.514024,
+        663.228246,
+        0.015946,
+        0.005148,
+        1
+      ]
+    }
+  },
+  "caveats": [
+    "One historical street view. Vehicles, signs and pedestrians obscure most sills and door thresholds; entry panels and canopy depth estimated. No tenant names or current use inferred.",
+    "Rear and party walls unobserved. Roof tanks and their supports are interpretations of the laser returns. Relief and air conditioners simplified."
+  ]
+}

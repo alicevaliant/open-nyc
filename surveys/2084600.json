@@ -1,0 +1,119 @@
+{
+  "bin": 2084600,
+  "tile": [
+    4828,
+    6148
+  ],
+  "feature": 2765122600,
+  "ring": [
+    [
+      18158,
+      -45643
+    ],
+    [
+      18145,
+      -45618
+    ],
+    [
+      18153,
+      -45613
+    ],
+    [
+      18157,
+      -45619
+    ],
+    [
+      18171,
+      -45612
+    ],
+    [
+      18166,
+      -45602
+    ],
+    [
+      18193,
+      -45591
+    ],
+    [
+      18197,
+      -45600
+    ],
+    [
+      18203,
+      -45599
+    ],
+    [
+      18205,
+      -45600
+    ],
+    [
+      18209,
+      -45607
+    ],
+    [
+      18209,
+      -45610
+    ],
+    [
+      18204,
+      -45612
+    ],
+    [
+      18210,
+      -45624
+    ],
+    [
+      18185,
+      -45638
+    ],
+    [
+      18181,
+      -45631
+    ]
+  ],
+  "bbl": "2058334265",
+  "address": "5040 Henry Hudson Parkway East, Bronx (map address)",
+  "identity": "Christ Church, Riverdale. The city record for the distinct notched shell on BBL 2058334265 has no address. The OpenFreeMap 5040 point at (18185, −45616) is inside it. The Christ Episcopal Church POI is on a separate building at 5030, not on this footprint. The photo identifies Christ Church and National Register entry 83001637. Its camera coordinate (40.899167, −73.906667) is roughly x 18.32, d −6.44; that side is plausible but the obliquity is not. The west gable, adjoining lower right wing and second spire in the photo fit the two distinct laser peaks, roof pitches and footprint facing Henry Hudson Parkway East. Fitted eye x 12.93, d −13.65.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Christ_Church,_Bronx,_NY.JPG",
+      "credit": "Dmadeo",
+      "date": "2013-06-14",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        960,
+        720
+      ],
+      "sha256": "d8d2db5f8396d7d6599c5c66f0f1fc5ee930967dbf744ae6c841ce0c91de2089",
+      "observed": "The west end is rough dark stone with brown bands. Pointed arch with three tall lights, curved tracery and small round figures. A separate tiny pointed opening peeks through the foliage above. Lower right pair of arched lights beneath a slate roof with three rose stripes, brown stack and stone verge. A small pale spire and cross stand behind. Tree masks the top; shrubs conceal the sill and ground. No entrance established.",
+      "projection": [
+        [
+          512.317687,
+          153.466133,
+          -746.104248,
+          3236.9793
+        ],
+        [
+          -268.844627,
+          -612.836102,
+          -542.26128,
+          12163.3241
+        ],
+        [
+          -0.402481567,
+          0.340883842,
+          -0.849592134,
+          16.0825952
+        ]
+      ],
+      "reading": "Approximate pinhole fit to gable and wing edges, band, arch and spire, image centre (480,360), eye height constrained to 2.1 m or less. Matrix projects local [x,height,out,1] to homogeneous pixels. Overlaid packed triangles on the photo and moved the pointed hood, two wing lights, small upper opening and projecting wing eave. Nine checks (pixels from top left): hood tip (415,319), hood feet (339,469; 495,437), small light sills (720,619; 810,611), chimney head (678,314), crossing spire (608,284), upper opening head (418,199), wing eave (650,560). Median point offset before 9.2 px, after 4.5 px; largest 9.2 px at the spire. This tests alignment, not held-out accuracy."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "x along first 12.75 m edge, d inward, heights above median of 36 class 2 points at x 0–12.75 and d −6 to 0 (62.06 m, range 61.92–62.22). The ground falls farther out, median 61.53 at d −12 to −10. Display flattens grade.",
+    "roof": "Classes 1 and 17. Robust nonlinear least squares, soft L1 loss with 0.06 m scale. Fit a two-sided pitch. Withhold alternating 1 m strips along each ridge by floor coordinate modulo five, rotating through all strips. Nave x 1.5–9.4, d 1–11.7: 135 predictions, median absolute error 0.185 m, 124 within 0.5 m. Full fit 12.451 − 1.502 |x − 5.126|. Transept x −3 to 0 and 10–14, d 12–20: 73 predictions, median 0.226 m, 61 within 0.5 m. Full fit 12.551 − 1.581 |d − 16.155|. Checks exclude the crossing and front edge.",
+    "ends": "Low right roof x 10–13, d 0–3.7: 6.87 − 1.51 |d − 1.76| fits 14/16 returns within 0.5 m without holdout. Tall west peak to 18.61 m at x 5.29, d 0.4; flanks near x 3.5 and 6.5 about 14 m. Crossing peak 16.53 m at x 5.3 and d 16.24; top cross estimated. Second smaller transverse gable near d 22.4 about 8.9 m. Rear returns mixed, including isolated heights over 23 m, not read as roof."
+  },
+  "caveats": "Trees hide the belfry crest, glass sill and foot of the wall. The scan constrains that crest, not its ornament or openings. Surface stones, glazing pattern, extent of the lower wing, roof bands and stack depth approximate. Side and rear openings unseen and omitted. Transept ends, apse, spire and rear valley simplified. Number 5040 from map, not independently confirmed postal address."
+}

@@ -1,0 +1,344 @@
+{
+  "bin": 3000543,
+  "tile": [
+    4824,
+    6161
+  ],
+  "feature": 142185420,
+  "ring": [
+    [
+      3552,
+      6425
+    ],
+    [
+      3571,
+      6434
+    ],
+    [
+      3577,
+      6437
+    ],
+    [
+      3579,
+      6432
+    ],
+    [
+      3587,
+      6436
+    ],
+    [
+      3616,
+      6377
+    ],
+    [
+      3571,
+      6355
+    ],
+    [
+      3566,
+      6363
+    ],
+    [
+      3572,
+      6366
+    ],
+    [
+      3548,
+      6416
+    ],
+    [
+      3555,
+      6420
+    ]
+  ],
+  "bbl": 3001710039,
+  "address": "355 State Street, Brooklyn",
+  "fit": {
+    "ridge": 19.13,
+    "aisle": 8.02,
+    "shoulder": 11.58,
+    "back": 15.69,
+    "porch": 5.265,
+    "source": "USGS NY_NewYorkCity EPT levels 0–8; metres above local sidewalk. x follows the first ring edge; d runs into the lot.",
+    "validation": "Classes 1 and 17, open rectangles. Fields: zone, x0, x1, d0, d1, slope axis, slope, intercept, n, nTest, median test absolute error in m, nTest within 0.5 m. Withhold floor(2v) mod 5 = 0 where v is the other plan coordinate (x for flat). Theil-Sen slopes with median residual intercept or median height for flat. Coefficients refit to all. Checks interior samples, not boundaries.",
+    "zones": [
+      [
+        "porch",
+        2.7,
+        9.7,
+        0.6,
+        2.08,
+        "flat",
+        0.0,
+        5.265,
+        32,
+        4,
+        0.015,
+        4
+      ],
+      [
+        "lowerLeft",
+        -2.9,
+        0.9,
+        4,
+        28,
+        "x",
+        0.557,
+        9.844,
+        305,
+        70,
+        0.058,
+        65
+      ],
+      [
+        "upperLeft",
+        2,
+        5.55,
+        4,
+        28,
+        "x",
+        1.6076,
+        9.531,
+        355,
+        72,
+        0.152,
+        64
+      ],
+      [
+        "upperRight",
+        6.65,
+        10.3,
+        4,
+        28,
+        "x",
+        -1.5982,
+        28.723,
+        328,
+        65,
+        0.165,
+        53
+      ],
+      [
+        "lowerRight",
+        11.3,
+        15.45,
+        4,
+        28,
+        "x",
+        -0.5235,
+        16.06,
+        309,
+        69,
+        0.051,
+        69
+      ],
+      [
+        "rearWest",
+        1.8,
+        5.65,
+        29.6,
+        31.75,
+        "x",
+        1.6615,
+        5.793,
+        32,
+        5,
+        0.093,
+        5
+      ],
+      [
+        "rearEast",
+        6.5,
+        10,
+        29.6,
+        31.75,
+        "x",
+        -1.7445,
+        26.17,
+        19,
+        4,
+        0.265,
+        4
+      ]
+    ],
+    "ground": 13.31,
+    "grade": "43 class-2 returns within −3<x<16, −5<d<−1: median 13.31 m; west and east 5 m medians 13.36 and 13.30. Modeled level.",
+    "reading": "For zones only, use x′=x−0.032d as x, following the observed ridge drift. In 5.88<x′<6.25, 4<d<28 the median of 39 returns is 19.11 m. Front peak 19.65 m at (5.74,2.40) before shear. In the first 2 m of depth, x′=0.3–1.4 and 10.6–11.9 have median elevations 12.85 and 12.97 (11 and 13 points). 23 returns west of the back gable at −5<x′<0, 30<d<31.8: median 4.15. All patch readings use classes 1 and 17."
+  },
+  "identity": "Saint Nicholas Antiochian Orthodox Cathedral. The Commons view names State Street and looks north. Its EXIF camera (40°41′15.78″ N 73°59′5.97″ W) falls at x=−5.45, d=−16.05 relative to the projecting south entrance, across State Street and to the west. Name board and Commons category agree with OSM way 248165819. The mapped single BIN polygon includes this projection between the aisles. Paired tall corners and a low central vestibule are present in the laser data.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Nick_Antioch_Cathedral_State_St_summer_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2012-06-21",
+      "license": "CC0 1.0 Universal",
+      "size": [
+        960,
+        1081
+      ],
+      "sha256": "d78df1c375cf1eaa28a213d9ea8ce70857a8cc60fc26eb9659a934b63f4fc2e0",
+      "observed": "Gray, visibly coursed rough stone with cream trim. Crimson hoods on pointed doorways. Two high square corner shafts with small arched slots, quoin bands and low oculi. Four lancets behind a porch with a pair flanking the large door. The great circular light has interlocking triangles, eight lobed groups and a rectangular grid. Smaller grouped lights over side doors.",
+      "wallControls": [
+        [
+          2.32,
+          5.26,
+          309,
+          711
+        ],
+        [
+          10,
+          5.26,
+          691,
+          724
+        ],
+        [
+          2.32,
+          13.11,
+          292,
+          375
+        ],
+        [
+          10,
+          13.11,
+          670,
+          406
+        ],
+        [
+          6.04,
+          19.65,
+          472,
+          94
+        ],
+        [
+          6.04,
+          11.87,
+          486,
+          441
+        ]
+      ],
+      "porchControls": [
+        [
+          0.15,
+          12.96,
+          170,
+          260
+        ],
+        [
+          2.4,
+          12.96,
+          288,
+          288
+        ],
+        [
+          10.16,
+          12.96,
+          695,
+          351
+        ],
+        [
+          12.35,
+          12.96,
+          791,
+          374
+        ],
+        [
+          2.46,
+          5.3,
+          310,
+          711
+        ],
+        [
+          10.0,
+          5.3,
+          750,
+          729
+        ],
+        [
+          2.4,
+          0,
+          319,
+          1034
+        ],
+        [
+          10.0,
+          0,
+          772,
+          987
+        ]
+      ],
+      "wallChecks": [
+        [
+          385,
+          411
+        ],
+        [
+          587,
+          459
+        ],
+        [
+          469,
+          344
+        ],
+        [
+          495,
+          541
+        ],
+        [
+          355,
+          593
+        ],
+        [
+          452,
+          595
+        ],
+        [
+          544,
+          601
+        ],
+        [
+          643,
+          609
+        ]
+      ],
+      "porchChecks": [
+        [
+          228,
+          825
+        ],
+        [
+          241,
+          379
+        ],
+        [
+          231,
+          633
+        ],
+        [
+          380,
+          782
+        ],
+        [
+          704,
+          782
+        ],
+        [
+          774,
+          456
+        ],
+        [
+          800,
+          672
+        ],
+        [
+          823,
+          828
+        ]
+      ],
+      "reading": "Fit separate least-squares projective maps for the setback gable and front porch; controls [x,height,u,v], metres to preview pixels. Apex and tower controls use the cloud; occluded ground and the rose center are estimates. Compared projected packed glass triangles on both planes. Lowered the vestibule lancet heads from 4.13 to 4.00 m, revised tower slits and widened the rose from radius 2.09 to 2.115 m. At eight checks per plane, distances to nearest projected glass vertex (px) were 4.5,3.7,6.6,9.7,1.6,1.6,1.3,1.4 on the main wall and 7.9,4.6,3.9,1.4,0.5,2.4,2.9,8.7 on the porch. Marks include circular centers and arcs between vertices. Not independent validation; porch controls miss by up to 15 px."
+    }
+  ],
+  "caveats": [
+    "Trees cut into the gable, especially on the right. Parked cars, planting and the dark fence hide thresholds and door leaves. The right side entrance is inferred from a partly visible hood and left-side treatment. Fence and signs omitted.",
+    "No photographic control of rear or long side elevations. Roof and porch breaks, ashlar, trim depth, colors and tracery details approximated; neither the aperture fits nor EXIF coordinates are survey-grade."
+  ]
+}

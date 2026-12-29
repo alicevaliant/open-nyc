@@ -1,0 +1,171 @@
+{
+  "bin": 1084846,
+  "tile": [
+    4825,
+    6154
+  ],
+  "feature": 100366180,
+  "ring": [
+    [
+      7803,
+      -22876
+    ],
+    [
+      7862,
+      -22843
+    ],
+    [
+      7912,
+      -22816
+    ],
+    [
+      7903,
+      -22800
+    ],
+    [
+      7916,
+      -22793
+    ],
+    [
+      7942,
+      -22840
+    ],
+    [
+      7821,
+      -22908
+    ]
+  ],
+  "bbl": 1018860001,
+  "address": "1130 Amsterdam Avenue, Manhattan",
+  "identity": "Hamilton Hall entrance at Columbia. Commons identifies the campus building, photographed looking toward the Hamilton statue. The name appears on the frieze, by the left lantern and at the pedestal. The camera geotag projects to [7854.21,-22821.11], just beyond the mapped statue [7854,-22828] and path to [7862,-22843] where this shell divides its long front. The 16 m wide elevated projection in the laser data is centred on that same axis. Campus lot shared; match by this outline and entrance rather than BBL alone.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:2014_Columbia_University_Hamilton_Hall_entrance_facade.jpg",
+      "sha256": "5181b1b3b4ab867371210e0b9c84cad38bdd95ec35efa2a020f4a279f2c7d388",
+      "credit": "Beyond My Ken",
+      "date": "2014-08-04",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        1032
+      ],
+      "observed": "Three pairs of brown glazed doors with upper transoms in a pale coursed base. Four tapered dark lanterns. Round, oval, round ornaments at the parapet. Four tall fluted shafts on stepped bases with scroll capitals. Three levels of paired sash behind them; patterned white grilles at middle tier. Deep projecting dentilled cornice with HAMILTON in a framed panel. Red brick and cream trim visible beyond it. Steps, rail and statue in front. The view cuts off both wings and most of the upper floors.",
+      "cornersPx": [
+        [
+          125,
+          34
+        ],
+        [
+          827,
+          22
+        ],
+        [
+          955,
+          980
+        ],
+        [
+          22,
+          999
+        ]
+      ],
+      "controlsPx": [
+        [
+          239,
+          702
+        ],
+        [
+          483,
+          698
+        ],
+        [
+          727,
+          696
+        ],
+        [
+          150,
+          578
+        ],
+        [
+          365,
+          576
+        ],
+        [
+          596,
+          572
+        ],
+        [
+          819,
+          566
+        ],
+        [
+          182,
+          160
+        ],
+        [
+          371,
+          156
+        ],
+        [
+          578,
+          155
+        ],
+        [
+          770,
+          149
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "x along first front edge from left; d inward; y above entrance grade in metres. Median 40.69 m, 51 class 2 returns at x 22–39, d −6 to −1 (10th–90th 40.65–40.90). Campus path at −0.90 model elevation.",
+    "roof": "Robust hip 27.109 + min(.550 x, .550 (61.835 − x), .514 d, .514 (15.936 − d)) over x 1–61.6 and d .65–14.95; fitted on 1433 points. Fixed (floor(d/2)+2 floor(x/2)) mod 5 = 1 holdout: median absolute error .067 m; 317/352 within .5 m. Extend eave to footprint; omit isolated high returns. Low connector x 57–62, d −7 to −1 median 5.54 m on 53 points. Projecting canopy x 18–43, d −3 to −1.15: 47 returns above 15 m, x 22.88–38.79, median 19.88 m, 10th–90th 19.83–19.93.",
+    "reading": "Homography maps [x−22.42,y,1] at portico to pixels with inferred base corners, anchored by canopy span. Set-back upper glass scaled toward eye by estimated factor .89. Not a calibrated whole-building projection.",
+    "projection": [
+      [
+        57.0752924,
+        7.25376796,
+        22
+      ],
+      [
+        -0.968643875,
+        -47.9774781,
+        999
+      ],
+      [
+        0.000193768071,
+        0.0165814515,
+        1
+      ]
+    ],
+    "doors": [
+      26.02,
+      30.62,
+      35.22
+    ],
+    "columns": [
+      24.02,
+      28.32,
+      32.92,
+      37.22
+    ],
+    "windows": [
+      [
+        7.48,
+        9.43
+      ],
+      [
+        10.11,
+        12.95
+      ],
+      [
+        14.55,
+        17.086
+      ]
+    ]
+  },
+  "caveats": [
+    "Entrance study. The photograph does not establish the window layout elsewhere. Wings, highest floors and rear remain simplified, with no extrapolated bays. Roof material inferred.",
+    "Ornaments, scrolls, door depth and stair dimensions approximate. Free-standing statue, ramp rail and street furniture not modeled."
+  ]
+}

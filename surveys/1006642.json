@@ -1,0 +1,52 @@
+{
+  "bin": 1006642,
+  "tile": [
+    4824,
+    6159
+  ],
+  "feature": 2418333260,
+  "ring": [
+    [
+      2603,
+      -3615
+    ],
+    [
+      2545,
+      -3648
+    ],
+    [
+      2487,
+      -3542
+    ],
+    [
+      2544,
+      -3510
+    ]
+  ],
+  "bbl": "1004620001",
+  "address": "41 Cooper Square, Manhattan",
+  "identity": "The dated view from the north identifies Cooper Union’s New Academic Building at 41 Cooper Square. The city record names the Hewitt Addition at that address. The matched single shell runs from East 7th along Cooper Square, with Taras Shevchenko Place to the east; the laser setback at d 6 on the short side and the long folded west screen agree with this view.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Cooper_Union_New_Academic_Building_from_north.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2010-10-20",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        755
+      ],
+      "sha256": "5bc68ec0c3b2f6ddb5411d87d0485befd91fbe30caef6b2e5be442e738d5f5c6",
+      "observed": "The 7th Street face at left meets the long Cooper Square face at the near corner. Metallic screens with narrow vertical panel joints, dark horizontal seams and scattered bright rectangular glints. A diagonal runs up the short side from the entry, leaving a triangular glass eye. The long skin folds back on either side of a tall dark cleft; its lower edge trails into a narrow, bent ribbon of dark glass. High horizontal cut, glass corner and exposed metal lattice above. Recessed glazed base on tilted pale struts, with paired doors and a dark angled corner. Foreground church hides part of East 7th, trees interrupt the far roof line."
+    }
+  ],
+  "fit": {
+    "ground": "USGS NY_NewYorkCity EPT, median 11.83 m on 78 class-2 points 1–5 m ahead on East 7th (5th–95th percentiles 11.68–11.93). Relative heights above deck −0.68. x along the 30.202 m frontage from the east end, d inland along Cooper Square.",
+    "roof": "Hold out 1 m cells where floor(x)+floor(d) divisible by 5. Lower return (x 1–28, d .6–4.7), training median of 217: 28.64 m, test median absolute error .05 m, 52/55 within .5 m. Rim d 5.7–6.28 x 3–31 mixed: 67 points median 41.25, upper quartile 41.36. Raised sloping patch x 9–16 d 12–26: soft-L1 scale .1 on 218 points, height 40.519 + .10949x + .00361d, test median error .058 m and 52/52 within .5 m. Cross strip x 9–26 d 29.5–32: 88 train median 41.08, test median error .06 m, 20/23 within .5 m. Back mixed: 326 points x 13–26 d 35.5–44 p25/50/75 = 37.28/37.40/38.60, approximated with a 37.3 deck and several raised bands. Mixed and screened areas are not validated planes.",
+    "projection": "Fit a pinhole to approximate 3D silhouette controls on the 960 × 755 preview, with camera height regularised near 1.65 m. Commons camera location supports the direction, not the exact lens centre. Omitted left hem hidden behind the neighbouring church. The near and far corners of the 6 m hem (454,610), (812,656) project to (455,607), (812,655); upper rim (510,3) to (510,1), far end (778,232) to (775,242); larger residuals at (181,128) and (419,142), about 22 and 28 px. An occlusion-tested projection of the packed mesh showed panel joints fanning too far across the East 7th entry; restored vertical joints on the left and retained the changed direction beside the diagonal. Added the inclined corner glazing under the overhang.",
+    "screen": "On the 7th Street plane the diagonal from (248,623) via (375,450) to (433,346) reads (x,y) = (17.61,5.60), (25.34,13.74), (28.77,18.67). Its other lip (445,424) reads (29.54,14.62). On plane x=29.6: inner left edge (605,267)–(595,449) gives d,y = (18.59,28.21) to (16.25,16.10); lower bend (728,549) gives (36.88,12.44), (778,538) gives (47.84,14.41). High horizontal cut from (667,288) to (790,364) gives (28.56,29.58) to (54.92,29.99). Folding by up to about 1.5 m changes these planar readings."
+  },
+  "caveats": [
+    "Screen widths, depths, divisions and highlights are illustrative; mesh is not literally perforated. The image does not show the full left side or the back. Ground glazing, braces and shadowed slit are simplified. Equipment boundaries on the rear roof and exact returns of the metalwork are uncertain."
+  ]
+}

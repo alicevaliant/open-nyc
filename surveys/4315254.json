@@ -1,0 +1,197 @@
+{
+  "bin": 4315254,
+  "tile": [
+    4833,
+    6160
+  ],
+  "feature": 2481726260,
+  "ring": [
+    [
+      37706,
+      2802
+    ],
+    [
+      37690,
+      2806
+    ],
+    [
+      37690,
+      2810
+    ],
+    [
+      37657,
+      2819
+    ],
+    [
+      37660,
+      2830
+    ],
+    [
+      37666,
+      2829
+    ],
+    [
+      37683,
+      2891
+    ],
+    [
+      37688,
+      2889
+    ],
+    [
+      37690,
+      2898
+    ],
+    [
+      37717,
+      2891
+    ],
+    [
+      37711,
+      2871
+    ],
+    [
+      37718,
+      2869
+    ],
+    [
+      37705,
+      2820
+    ],
+    [
+      37711,
+      2818
+    ]
+  ],
+  "bbl": 4100970010,
+  "address": "Jamaica Avenue, Queens",
+  "identity": "Former First Reformed Church, now Jamaica Performing Arts Center. City records give BIN and lot, not a street number. One matching polygon of six on this map feature. The photographer names the building and looks south from Jamaica Avenue; the listed location projects about 30 m outside the north apron. Two unequal tower clusters with four high corners each, taller on the east, flank the measured ridge exactly as seen.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:First_Ref_Church_of_Jamaica_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2009-05-20",
+      "license": "Public domain (released by photographer)",
+      "sha256": "1ffe39835cbe3c5373e5cf2d5536335c702759bdcc1a7608745887c4b2830864",
+      "size": [
+        960,
+        720
+      ],
+      "observed": "North face looking south from Jamaica Avenue. Red brick, two unequal crenellated towers, corner pinnacles with dark caps. Tall left tower with paired-light arched window, roundel, three louvered bell openings. Two arched doors under stepped archivolts, three graduated upper windows, corbel arches under the gable. Right tower partly obscured; ground and stair feet out of frame.",
+      "controls": [
+        [
+          0.59,
+          27.82,
+          -2.63,
+          301,
+          82
+        ],
+        [
+          5.67,
+          27.82,
+          -2.63,
+          403,
+          102
+        ],
+        [
+          17.59,
+          20.78,
+          -4.22,
+          640,
+          278
+        ],
+        [
+          20.85,
+          20.78,
+          -4.22,
+          694,
+          287
+        ],
+        [
+          11.48,
+          15.67,
+          -4.41,
+          529,
+          357
+        ],
+        [
+          3.13,
+          15.5,
+          -2.34,
+          344,
+          313
+        ],
+        [
+          3.13,
+          12.39,
+          -2.34,
+          340,
+          385
+        ],
+        [
+          3.13,
+          4.69,
+          -2.34,
+          339,
+          606
+        ],
+        [
+          19.22,
+          14.98,
+          -3.84,
+          688,
+          380
+        ],
+        [
+          19.22,
+          10.41,
+          -3.84,
+          708,
+          474
+        ],
+        [
+          8.94,
+          4.13,
+          -4.68,
+          485,
+          631
+        ],
+        [
+          13.8,
+          4.13,
+          -4.68,
+          605,
+          628
+        ],
+        [
+          7.64,
+          9.55,
+          -4.68,
+          449,
+          487
+        ],
+        [
+          11.42,
+          11.64,
+          -4.68,
+          535,
+          444
+        ],
+        [
+          15.07,
+          9.55,
+          -4.68,
+          616,
+          496
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "scan": "USGS NY_NewYorkCity. Local x across Jamaica Avenue face, d back from first ring edge. Ground median 15.485 m (44 class 2, x 0–7.464, d -8 to -1).",
+    "nave": "Robust fit h=15.287-0.641|x-11.442+0.00738(d-10)|-0.00283(d-10) on x 3.5–19.5, d 9–31. 733 training points; held out floor(x)+floor(d) divisible by five, 190 samples: median absolute error 0.087 m, 179 within 0.50 m. Rear hip follows center strip x 9–13 from 14.56 at d 31–32 down to 11.77 at d 39–40.",
+    "towers": "Front x -0.4 to 8, d 0–8: 101 returns over 20 m, median 23.92, highest 27.38. Right x 16–24, d 1–9: 62 returns over 16 m, median 17.53, highest 20.12. Pinnacle tips extrapolated to 27.82 and 20.78 m.",
+    "projection": "Local [x,height,z=-d,px,py] controls in source. Approximate pinhole registration (f 746 px about preview center; effective pose x -0.15, y 0.25, z 22.62, yaw 0.333, upward angle 0.483, roll -0.057 radians). 2.02 px RMS per coordinate after correcting west pinnacles; not a camera survey. Estimated position differs from approximate Commons geotag."
+  },
+  "caveats": "Tower offsets and stairs follow the returns inside the broader map apron. Stair count, unseen sides, back pinnacles, leaf panels and trim depths inferred. Flat deck omits rear grade drop. No present-day condition assumed."
+}

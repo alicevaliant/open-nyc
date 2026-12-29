@@ -1,0 +1,275 @@
+{
+  "bin": 2097446,
+  "tile": [
+    4830,
+    6149
+  ],
+  "feature": 2488794040,
+  "ring": [
+    [
+      27961,
+      -44653
+    ],
+    [
+      27941,
+      -44607
+    ],
+    [
+      27951,
+      -44603
+    ],
+    [
+      27954,
+      -44609
+    ],
+    [
+      27980,
+      -44598
+    ],
+    [
+      27978,
+      -44592
+    ],
+    [
+      27987,
+      -44588
+    ],
+    [
+      28007,
+      -44634
+    ],
+    [
+      28015,
+      -44630
+    ],
+    [
+      28026,
+      -44657
+    ],
+    [
+      28030,
+      -44656
+    ],
+    [
+      28034,
+      -44665
+    ],
+    [
+      28030,
+      -44666
+    ],
+    [
+      28038,
+      -44684
+    ],
+    [
+      27983,
+      -44707
+    ],
+    [
+      27977,
+      -44692
+    ],
+    [
+      27969,
+      -44696
+    ],
+    [
+      27952,
+      -44657
+    ]
+  ],
+  "bbl": "2050450008",
+  "address": "761 East 236th Street, Bronx",
+  "identity": "St. Frances of Rome Church. The city record and single map part agree on the inset East 236th Street end and the two projecting arms behind. The Commons caption identifies the church and an eastward view. The camera geotag projects 27.75 m along and 39.02 m out from the start of the 22.70 m west wall, across Byron Avenue. The round lantern, high cross and projecting west stair in this view all have corresponding laser returns. The first edge here faces Byron Avenue, not the mailing street.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Frances_of_Rome_Bx_west_cloudy_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2012-12-20",
+      "license": "CC0 1.0",
+      "size": [
+        960,
+        720
+      ],
+      "sha256": "0128ff4a27d136c663f50e5caef7a662558e2cc533eb7033ab037209ed73fc63",
+      "observed": "Warm beige brick, broad blank west return, then four unequal strips of glazing with staggered dark mullions. Pale solid panels above and below. Low blue openings, a blue canopy shading the last door, a tall projecting box with another small blue door, a staggered screen of vertical slots at the corner and a second smaller screen beyond. A flared, dark, closely divided drum has a bright rim, a low cap and a cross with slender rays. Tree and fencing obscure much of the lower left."
+    }
+  ],
+  "fit": {
+    "projection": "Plane of the west wall; first corner partly obscured. Corrected the right control to include the perforated screen instead of stopping at its left edge. Projected 16 glass corners fall within 3 px of the readings on this plane. This tests the fit to those marks, not an independent photo. Lowered the four projecting panel caps after overlay: their pale portions end near 11.32 m, not above the parapet.",
+    "controlsXYuv": [
+      [
+        0,
+        11.75,
+        255,
+        308
+      ],
+      [
+        0,
+        0.2,
+        249,
+        565
+      ],
+      [
+        22.702039191062166,
+        11.75,
+        803,
+        253
+      ],
+      [
+        22.702039191062166,
+        0.2,
+        818,
+        577
+      ]
+    ],
+    "glassCornersXY": [
+      [
+        [
+          0.12,
+          8.58
+        ],
+        [
+          2.02,
+          8.58
+        ],
+        [
+          3.34,
+          8.56
+        ],
+        [
+          5.53,
+          8.56
+        ],
+        [
+          8.12,
+          8.65
+        ],
+        [
+          10.28,
+          8.65
+        ],
+        [
+          12.94,
+          8.75
+        ],
+        [
+          15.09,
+          8.75
+        ]
+      ],
+      [
+        [
+          0.12,
+          3.62
+        ],
+        [
+          2.02,
+          3.62
+        ],
+        [
+          3.34,
+          3.62
+        ],
+        [
+          5.53,
+          3.62
+        ],
+        [
+          8.12,
+          3.62
+        ],
+        [
+          10.28,
+          3.62
+        ],
+        [
+          12.94,
+          3.62
+        ],
+        [
+          15.09,
+          3.62
+        ]
+      ]
+    ],
+    "readPx": [
+      [
+        [
+          255,
+          378
+        ],
+        [
+          292,
+          373
+        ],
+        [
+          320,
+          373
+        ],
+        [
+          365,
+          370
+        ],
+        [
+          423,
+          364
+        ],
+        [
+          473,
+          360
+        ],
+        [
+          537,
+          353
+        ],
+        [
+          592,
+          350
+        ]
+      ],
+      [
+        [
+          255,
+          486
+        ],
+        [
+          292,
+          486
+        ],
+        [
+          318,
+          486
+        ],
+        [
+          365,
+          486
+        ],
+        [
+          423,
+          486
+        ],
+        [
+          473,
+          483
+        ],
+        [
+          539,
+          484
+        ],
+        [
+          594,
+          482
+        ]
+      ]
+    ],
+    "grade": "USGS lidar: median of 207 class 2 returns 1–6 m south of the end, 56.37 m (p05–95 55.77–56.85). The 152 returns 1–6 m west of the study wall have similar median 56.38 m but span different levels (p05–95 55.21–57.22). Flattened to one sidewalk.",
+    "sections": "In a second frame starting at the southwest corner (ring index 1, bearing along the next edge), predict squares with (floor(x/2)+floor(depth/2)) mod 4 = 1 from the remaining local medians. Southwest aisle x 1.4–3.7, d 1–21: 10.71 m, 29 test points, 0.07 m median absolute error. Middle x 6.2–16.5, d 4–21: 13.27 m, 58 test points, 0.07 m median error. Rear x 2–5, d 44–48: median 7.25 m on 26 returns. West box: 15 roof points above 7 m, median 8.18 m. The west parapet returns 11.71 m median (25 points above 11 m, within 0.45 m outward or 0.30 m inward).",
+    "lantern": "318 returns above 17 and below 21 m in the crossing region give height 19.80 − 0.03216r², r in metres about (11.90,29.09) in the southwest frame, robust fit with 0.05 m median absolute residual. Model center about (−6.73,11.04) in the west wall frame. Extend the shallow profile to the 18.46 m rim. Only one 27.34 m return near the axis: the photo supports the cross but its exact height and orientation are uncertain."
+  },
+  "caveats": [
+    "The projecting stair, rail, door depth, blue glass, drum divisions, cross and staggered slots are simplified. The fence, street tree, neighboring structures and changes since 2012 are not reconstructed. The low blue strip at the left of the image appears in front of the projecting wing; laser returns near 5.2 m there lie outside the matched ring, so no extra annex is drawn.",
+    "This view does not establish the main entrance or details of the other elevations. Rear and east wall treatment, small roof objects, terrace boundaries and the western grade transitions remain approximate."
+  ]
+}

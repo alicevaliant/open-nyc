@@ -1,0 +1,261 @@
+{
+  "bin": 1019495,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 2651492380,
+  "ring": [
+    [
+      4866,
+      -8967
+    ],
+    [
+      4810,
+      -8998
+    ],
+    [
+      4801,
+      -8982
+    ],
+    [
+      4817,
+      -8973
+    ],
+    [
+      4808,
+      -8957
+    ],
+    [
+      4792,
+      -8966
+    ],
+    [
+      4783,
+      -8949
+    ],
+    [
+      4839,
+      -8918
+    ],
+    [
+      4848,
+      -8934
+    ],
+    [
+      4832,
+      -8942
+    ],
+    [
+      4834,
+      -8946
+    ],
+    [
+      4839,
+      -8944
+    ],
+    [
+      4842,
+      -8951
+    ],
+    [
+      4838,
+      -8953
+    ],
+    [
+      4841,
+      -8959
+    ],
+    [
+      4857,
+      -8950
+    ]
+  ],
+  "bbl": 1008957501,
+  "address": "104 East 40th Street, Manhattan",
+  "identity": "104 East 40th Street. The album plate names this address and includes its floor plan directly beside the exterior view. Its broad twin transverse wings, deep courts and stair projection into the court on the left match the sixteen-corner ring of OSM way 265427625 and the city building. East 40th runs about 10.7 m in front of the 28.97 m wall; the laser profile also picks out the high middle of its parapet. No adjoining Park Avenue property is included.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:No._104_East_Fortieth_Street._At_Park_Avenue_(NYPL_b11389518-417199).jpg",
+      "credit": "The World’s New York Apartment House Album, plate 14–XLVII; New York Public Library scan, photographer not credited",
+      "date": "1910",
+      "license": "Public domain (US, published 1910)",
+      "size": [
+        960,
+        854
+      ],
+      "sha256": "dabdf8251b0ff4d6f3add38c468e4ea0774eca78d57d5ad990bf856cd8f9dfd8",
+      "observed": "Monochrome view from beyond the right end of the front. Low paired windows, banded base and steps to a round-headed door with a fanlight and keystone. Eight bays above: two broad tripartite groups on each flank and four narrower middle bays. Two bracketed balconies across the center only. Quoins at right. A light upper band under a deep dentilled cornice. Segmental hoods, roundels and a stepped central crest above. The near side shows a narrow vertical file of windows. Upper right roof edge partly outside the picture.",
+      "controlsPx": [
+        [
+          478,
+          384
+        ],
+        [
+          787,
+          190
+        ],
+        [
+          788,
+          704
+        ],
+        [
+          478,
+          664
+        ]
+      ],
+      "checksPx": [
+        [
+          7.54,
+          5.03,
+          527,
+          606
+        ],
+        [
+          17.65,
+          5.03,
+          620,
+          605
+        ],
+        [
+          14.46,
+          4.58,
+          587,
+          612
+        ],
+        [
+          14.46,
+          3.2,
+          587,
+          632
+        ],
+        [
+          3.06,
+          6.25,
+          496,
+          592
+        ],
+        [
+          7.54,
+          6.25,
+          529,
+          589
+        ],
+        [
+          11.18,
+          6.25,
+          556,
+          587
+        ],
+        [
+          17.65,
+          6.25,
+          620,
+          585
+        ],
+        [
+          21.36,
+          6.25,
+          666,
+          584
+        ],
+        [
+          25.77,
+          6.25,
+          730,
+          581
+        ],
+        [
+          9.77,
+          11.64,
+          545,
+          517
+        ],
+        [
+          18.73,
+          11.64,
+          630,
+          501
+        ],
+        [
+          9.77,
+          17.81,
+          544,
+          436
+        ],
+        [
+          18.73,
+          17.81,
+          630,
+          403
+        ],
+        [
+          11.18,
+          15.63,
+          558,
+          460
+        ],
+        [
+          25.77,
+          17.64,
+          730,
+          361
+        ],
+        [
+          7.54,
+          25.08,
+          528,
+          350
+        ],
+        [
+          25.77,
+          25.08,
+          730,
+          226
+        ],
+        [
+          14.46,
+          30.25,
+          587,
+          237
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "frame": "Metres right from the eastern end of the street elevation, depth inward. Grade 19.13 m: median of 177 ground-class returns across the wall, 1 to 6 m outward. Fitted sidewalk rises 0.044 m per metre; the model uses constant grade.",
+    "source": "USGS NY_NewYorkCity EPT levels 0–8.",
+    "projection": "Clockwise controls in the full album page, beginning at the left end of the projecting cornice at 24.92 m. The lower pair are extrapolated to the same grade datum using the sidewalk slope. Replacing the visible sloping baseline and lower shadow of the cornice with these controls brought the parapet crest within the measured height range. Check coordinates pair fitted metres with approximate page pixels; not an independent camera solution.",
+    "axis": 14.46,
+    "bays": [
+      3.06,
+      7.54,
+      11.18,
+      13.37,
+      15.54,
+      17.65,
+      21.36,
+      25.77
+    ],
+    "sills": [
+      6.25,
+      9.38,
+      12.5,
+      15.63,
+      18.75,
+      21.85
+    ],
+    "deck": 27.9,
+    "tank": [
+      16.55,
+      8.8,
+      37.95,
+      0.622
+    ],
+    "laser": "Hold out squares where (floor(x)+2 floor(depth)) mod 5 = 0. At x 5–23 d 1.2–6.8, 298 samples: 27.90 m training median, 51 held, 0.17 m median absolute error, 48 within half a metre. Rear at x 1–28 d 18–23.6, 416 samples: 27.89 m training median, 81 held, 0.16 m median error, 69 within half a metre. Front lip median 24.92 m on 16 points 0.35–0.95 m out, median projection 0.63 m. Parapet medians from x 0–8, 9–20 and 21–28 within 0.5 m of front and 29.15–31 m high: 29.66, 30.25 and 29.70 m on 21, 24 and 17 points. Bulkheads x 6.5–8.2 d 11.9–15.2 and x 9–13 d 14.5–15.8: 30.74 and 30.77 m on 13 each. x 15.5–20.3 d 12–15.8: 32.59 m on 55. Cone fit to 32 points above 36.5 m and below 39 m at x 14–19 d 6.5–11.5 around assumed center (16.55, 8.8): apex 37.95 m, fall 0.622 m/m, median absolute residual 0.07 m."
+  },
+  "caveats": [
+    "The elevation interprets the 1910 album plate, not a current photograph. Later replacement of windows or removal of ornament cannot be ruled out. Brick and stone colors, sashes, railings and carving are interpretations.",
+    "The scan is much later. The conical return suggests a rooftop tank; vessel shape and supports are inferred. Unseen court and rear openings omitted."
+  ]
+}

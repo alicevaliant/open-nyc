@@ -1,0 +1,245 @@
+{
+  "bin": 3329063,
+  "tile": [
+    4824,
+    6166
+  ],
+  "feature": 2488780290,
+  "ring": [
+    [
+      653,
+      25992
+    ],
+    [
+      632,
+      26020
+    ],
+    [
+      638,
+      26025
+    ],
+    [
+      634,
+      26030
+    ],
+    [
+      657,
+      26047
+    ],
+    [
+      660,
+      26043
+    ],
+    [
+      664,
+      26043
+    ],
+    [
+      667,
+      26039
+    ],
+    [
+      666,
+      26034
+    ],
+    [
+      682,
+      26015
+    ],
+    [
+      675,
+      26010
+    ],
+    [
+      677,
+      26006
+    ],
+    [
+      676,
+      25999
+    ],
+    [
+      670,
+      25994
+    ],
+    [
+      662,
+      25994
+    ],
+    [
+      659,
+      25997
+    ]
+  ],
+  "bbl": "3063270010",
+  "address": "New Utrecht parish house",
+  "identity": "No number in city record. BBL 3063270010 also contains BIN 3329064 northwest of this footprint. Despite the OpenFreeMap church label on our shell, the Commons photograph identifies the parish house. The southeast sight line from the camera geotag, 17.5 m city height, tower returns at the right corner, crossing and hipped left extension identify this building, not the lower neighbor.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:New_Utrecht_parish_house_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2012-03-13",
+      "license": "CC0 1.0",
+      "size": [
+        960,
+        721
+      ],
+      "sha256": "31365505fa40ab36a1a96b93fac82f1999cc67075da9afb55375cef9ac1e694c",
+      "observed": "Looking southeast. Red brick with gray water table and low basement grilles. Paired round-headed lights and roundels within three brick arches; taller central stained glass, bricked niche above. Broad cream raking trim with dentils. A dark recessed entry under a light pediment left, the square tower with fanlight, paired belfry slots and dark flaring pyramidal spire right. Shorter roofs extend to both sides.",
+      "controls": "Front plane from northwest edge. [x, height, inward depth (assumed zero), preview u, v]. Least squares homography. Eave ends, gable, base and tower ledges. Same-image diagnostics, not independent validation.",
+      "anchors": [
+        [
+          0.73,
+          5.29,
+          0,
+          216,
+          488
+        ],
+        [
+          6.69,
+          11.57,
+          0,
+          390,
+          315
+        ],
+        [
+          12.68,
+          5.29,
+          0,
+          565,
+          486
+        ],
+        [
+          1.26,
+          0,
+          0,
+          240,
+          637
+        ],
+        [
+          12.11,
+          0,
+          0,
+          560,
+          632
+        ],
+        [
+          15.84,
+          0,
+          0,
+          658,
+          630
+        ],
+        [
+          15.84,
+          7.65,
+          0,
+          657,
+          421
+        ],
+        [
+          12.06,
+          7.65,
+          0,
+          540,
+          421
+        ],
+        [
+          15.93,
+          11.97,
+          0,
+          658,
+          305
+        ]
+      ],
+      "projection": [
+        [
+          29.96441015,
+          -1.2063988,
+          0.0,
+          201.54176404
+        ],
+        [
+          0.51573996,
+          -28.132411,
+          0.0,
+          636.35017017
+        ],
+        [
+          0.00147588,
+          -0.00077092,
+          0.0,
+          1.0
+        ]
+      ],
+      "errorsPx": [
+        2.2,
+        2.5,
+        2,
+        1.6,
+        5.5,
+        2.7,
+        1.8,
+        7.3,
+        3.3
+      ],
+      "windows": "Arch bounding pixels: 296,503–331,573; 366,439–422,569; 458,501–493,573. Estimated .6 m radii for the outer lights and .96 m at center."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. x along northwest face, d inward. 128 class 2 returns in 0<x<16, −8<d<−1: median 9.13 m, P10–90 9.09–9.22. Render at base lot level −2 m; camera on higher service drive.",
+    "roof": "Class 1 heights above grade, fit h=ax+bd+c. Hold out (floor(x)+2 floor(d)) mod 5 = 0. Three least squares passes, trimming training residuals over .55 m after each. Bounds x0,x1,d0,d1; a,b,c; n holdout, median absolute error m. Model simplifies to intersecting gables, absorbing up to about a metre horizontal map/scan offset at the edges.",
+    "planes": [
+      [
+        2,
+        6.35,
+        1,
+        5.8,
+        0.996,
+        -0.039,
+        4.927,
+        7,
+        0.044
+      ],
+      [
+        7.3,
+        11.4,
+        1,
+        5.8,
+        -1.04,
+        0.009,
+        18.47,
+        10,
+        0.073
+      ],
+      [
+        11,
+        18,
+        5,
+        8.6,
+        0.024,
+        0.989,
+        2.286,
+        12,
+        0.029
+      ],
+      [
+        11,
+        18,
+        9.2,
+        12.2,
+        -0.03,
+        -0.911,
+        19.642,
+        10,
+        0.078
+      ]
+    ],
+    "peaks": "Tower at (13.86,2.33) reaches 16.22 m in sparse returns. Cap eaves ~12 m; spire apex and finial estimated by photo. Crossing peak 13.12 m at (6.96,8.84).",
+    "wing": "Right bay extends beyond the simplified map footprint: returns (20.85,5.13,4.61), (21.53,8.65,5.42), (21.32,13.87,4.37). Revised its span and slope after comparing the model with the visible arch."
+  },
+  "caveats": [
+    "Only northwest face read. Other returns plain; apse, rear and wing roofs simplified. Camera is closer than the photograph.",
+    "Door, stairs, porch setback, trim and lantern proportions inferred. Glazing colors stand in for the stained pattern. Omit barriers, signs, wires, plantings and temporary materials."
+  ]
+}

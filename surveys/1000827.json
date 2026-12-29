@@ -1,0 +1,389 @@
+{
+  "bin": 1000827,
+  "address": "55 Wall Street, Manhattan",
+  "bbl": "1000277501",
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 2779047660,
+  "ring": [
+    [
+      -933,
+      1963
+    ],
+    [
+      -1046,
+      1892
+    ],
+    [
+      -1095,
+      1998
+    ],
+    [
+      -972,
+      2050
+    ]
+  ],
+  "fit": {
+    "axes": [
+      5.9,
+      54.2
+    ],
+    "base": 5.55,
+    "belt": 20.21,
+    "upper": 21.36,
+    "ledge": 37.77,
+    "roof": 41.6,
+    "court": 21.3,
+    "masses": [
+      [
+        18,
+        6.8,
+        26.3,
+        15.8,
+        46.42
+      ],
+      [
+        36.2,
+        7,
+        42.2,
+        15.7,
+        44.95
+      ],
+      [
+        42.3,
+        5.5,
+        47.7,
+        15.2,
+        49.8
+      ],
+      [
+        15,
+        33,
+        33,
+        42,
+        48.25
+      ],
+      [
+        36,
+        38,
+        50,
+        45.8,
+        44.69
+      ]
+    ],
+    "ground": "USGS NY_NewYorkCity EPT class 2: 121 returns at x 0–60, depth −5 to −0.5; median elevation 7.06 m, range 6.53–7.90. Local metres from the left corner, depth positive into the lot. Median rises from 6.76 to 7.83 m across the end 10 m strips. Street flattened at the median.",
+    "roofCheck": "In-sample patch checks below: x bounds, depth bounds, median height relative to street, count, median absolute residual to patch median, count within 0.5 m. The ledge surrounds a higher composite roof (41.60 representative). Masses list left, near, right, far, height. Court floor estimated at 21.3. Central cap approximated by 25.04 − 0.40r about (27.4, 23.9); at r < 5.4, median absolute residual 0.159 m on 281 returns, all within 0.5 m.",
+    "roofPatches": [
+      [
+        4,
+        56,
+        2.5,
+        3.5,
+        37.77,
+        230,
+        0.08,
+        187
+      ],
+      [
+        5,
+        42,
+        3.9,
+        5.7,
+        41.29,
+        304,
+        0.24,
+        196
+      ],
+      [
+        4,
+        15,
+        7,
+        28,
+        41.92,
+        843,
+        0.55,
+        380
+      ],
+      [
+        49,
+        54,
+        6,
+        23,
+        41.57,
+        316,
+        0.29,
+        246
+      ],
+      [
+        18.5,
+        26,
+        7,
+        14.8,
+        46.42,
+        256,
+        0.09,
+        228
+      ],
+      [
+        37,
+        41.7,
+        7,
+        14.8,
+        44.95,
+        136,
+        0.205,
+        87
+      ],
+      [
+        42.7,
+        47,
+        6.5,
+        14,
+        49.8,
+        120,
+        0.225,
+        80
+      ],
+      [
+        16,
+        32,
+        34,
+        42,
+        48.25,
+        417,
+        0.07,
+        399
+      ],
+      [
+        37,
+        50,
+        39,
+        45,
+        44.69,
+        254,
+        0.11,
+        215
+      ],
+      [
+        18.5,
+        20.5,
+        19,
+        26,
+        21.28,
+        41,
+        0.05,
+        38
+      ],
+      [
+        25,
+        30,
+        21,
+        26,
+        24.36,
+        88,
+        0.2,
+        79
+      ],
+      [
+        33,
+        35.5,
+        21,
+        28,
+        21.46,
+        73,
+        0.18,
+        55
+      ]
+    ],
+    "corniceCheck": "Height-filtered medians within x 2–57. Depth −2 to −0.8 m, h 33–39: 37.58 m (116 returns). Depth −1 to 1, h 19–21: 20.21 m (130); depth −0.5 to 2, h 21–23: 21.355 m (176); depth −1 to 1, h 5–6.5: 5.62 m (155); depth 0.1–0.9, h 38.5–39.5: 39.14 m (162).",
+    "projection": "Assume evenly spaced axes from x 5.90 to 54.20. Fit homography and two capital heights to feet, lower and upper capital controls below; some center marks interpolated behind banners. Revised initial 17.5 and 32.85 m guesses to 15.77 and 30.67. Final median in-sample image errors 1.59, 5.0, 1.57 px; maxima 2.76, 7.12, 2.92 px. Columns align across both rows; cornice projections are not coplanar. Not independent validation.",
+    "axesToImage": [
+      [
+        2.2243,
+        1.40922,
+        3.42356
+      ],
+      [
+        -7.78606,
+        -7.45449,
+        723.92246
+      ],
+      [
+        -0.01119459,
+        0.00618603,
+        1
+      ]
+    ],
+    "feetPx": [
+      [
+        26,
+        657
+      ],
+      [
+        39,
+        656
+      ],
+      [
+        52,
+        653
+      ],
+      [
+        66,
+        650
+      ],
+      [
+        84,
+        648
+      ],
+      [
+        103,
+        643
+      ],
+      [
+        124,
+        640
+      ],
+      [
+        149,
+        635
+      ],
+      [
+        179,
+        630
+      ],
+      [
+        213,
+        626
+      ],
+      [
+        255,
+        620
+      ],
+      [
+        309,
+        612
+      ]
+    ],
+    "lowerPx": [
+      [
+        38,
+        547
+      ],
+      [
+        49,
+        539
+      ],
+      [
+        61,
+        532
+      ],
+      [
+        74,
+        523
+      ],
+      [
+        91,
+        512
+      ],
+      [
+        108,
+        500
+      ],
+      [
+        128,
+        486
+      ],
+      [
+        154,
+        474
+      ],
+      [
+        182,
+        455
+      ],
+      [
+        214,
+        431
+      ],
+      [
+        253,
+        405
+      ],
+      [
+        297,
+        373
+      ]
+    ],
+    "upperPx": [
+      [
+        53,
+        400
+      ],
+      [
+        64,
+        385
+      ],
+      [
+        77,
+        370
+      ],
+      [
+        91,
+        353
+      ],
+      [
+        106,
+        338
+      ],
+      [
+        123,
+        316
+      ],
+      [
+        144,
+        295
+      ],
+      [
+        166,
+        267
+      ],
+      [
+        191,
+        241
+      ],
+      [
+        219,
+        208
+      ],
+      [
+        250,
+        171
+      ],
+      [
+        287,
+        128
+      ]
+    ]
+  },
+  "identity": "55 Wall Street. The photo title, Commons object location and the single matched city outline (BIN 1000827, lot 1000277501) place the long paired colonnade on the 60.40 m Wall Street edge between Hanover and William Streets. Looking along the front from the William Street corner puts the return at right, as photographed. The tile follows the block and widens from 42.73 to 52.42 m in depth. The two bands of shaft returns near the sidewalk coincide with the photographed spacing.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:55-wall-street.jpg",
+      "credit": "Dmadeo",
+      "date": "2007-07-31",
+      "license": "CC BY-SA 3.0",
+      "sha256": "512fd16d5501c48d704608f05ab1e7a5982769ff9e099d588bde157d04726216",
+      "size": [
+        500,
+        666
+      ],
+      "observed": "Two superposed runs of twelve light gray shafts flanked by block piers. Lower curled capitals, molded feet and mostly dark railings interrupted at center. Lighter leafy capitals above. Windows visible behind both orders. A deep projecting course separates the runs; short paired attic lights and a toothed overhang above. At right, the return has a narrow opening below, a small dark vent, then pairs of sash windows between projecting piers. Flags, street signs and a lamp interrupt the elevation. The street-level entrance is below the crop."
+    }
+  ],
+  "caveats": [
+    "Colonnade and roof study. Photo cuts off street-level entrance and most of the return. Plinth simplified; no independent entrance fit. Window placement behind shafts and repeated rhythm beyond the visible corner inferred. Other sides plain; shaft fluting, capitals and railings abbreviated. Banners, signs and greenery not reproduced.",
+    "Laser patches constrain levels, not individual ornament, side fenestration or exact rooftop boundaries. Intermediate levels and small equipment unresolved; high returns around the left rear corner omitted. The covered court and radial cap approximate a complex inner roof."
+  ]
+}

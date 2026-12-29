@@ -1,0 +1,335 @@
+{
+  "bin": 1060987,
+  "tile": [
+    4826,
+    6153
+  ],
+  "feature": 36278220,
+  "ring": [
+    [
+      10658,
+      -26661
+    ],
+    [
+      10633,
+      -26614
+    ],
+    [
+      10652,
+      -26604
+    ],
+    [
+      10659,
+      -26616
+    ],
+    [
+      10663,
+      -26614
+    ],
+    [
+      10667,
+      -26621
+    ],
+    [
+      10669,
+      -26620
+    ],
+    [
+      10670,
+      -26622
+    ],
+    [
+      10677,
+      -26618
+    ],
+    [
+      10669,
+      -26604
+    ],
+    [
+      10682,
+      -26596
+    ],
+    [
+      10675,
+      -26580
+    ],
+    [
+      10694,
+      -26570
+    ],
+    [
+      10716,
+      -26618
+    ],
+    [
+      10705,
+      -26623
+    ],
+    [
+      10705,
+      -26624
+    ],
+    [
+      10675,
+      -26640
+    ],
+    [
+      10680,
+      -26649
+    ]
+  ],
+  "bbl": 1020500100,
+  "address": "19 Hamilton Terrace, Manhattan",
+  "identity": "Ivey Delph Apartments. House number 19 (feature 2718273110) inside single matched shell on BBL 1020500100. Frontage [10658,−26661] to [10633,−26614] parallel to Hamilton Terrace. The entrance lettering and five balcony fronts match the named subject; laser returns project in the middle of this face.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Ivey-apartments.jpg",
+      "credit": "Americasroof",
+      "license": "CC BY-SA 3.0",
+      "date": "2009-03-21",
+      "size": [
+        960,
+        720
+      ],
+      "sha256": "587c413a574d8cb761432660f0fd97da2908878b80ee9e2ccf338d17ab7a4e87",
+      "observed": "Pale buff brick, gray scored base and taller central portal. Five stacked loggias with curved slab ends and paired dark rails above that entrance. Recessed glazing in the portal; narrow lights flanking. Six ranks of paired and triple dark sashes; additional slim lights at far left. Several projecting cooling units. Small, low secondary opening on right, metal fence along roof.",
+      "windowRimsPxBottomUp": [
+        [
+          [
+            142,
+            594,
+            174,
+            632
+          ],
+          [
+            200,
+            585,
+            247,
+            624
+          ],
+          [
+            543,
+            535,
+            624,
+            586
+          ],
+          [
+            683,
+            510,
+            786,
+            568
+          ]
+        ],
+        [
+          [
+            149,
+            509,
+            182,
+            548
+          ],
+          [
+            207,
+            498,
+            250,
+            536
+          ],
+          [
+            534,
+            419,
+            613,
+            463
+          ],
+          [
+            665,
+            385,
+            763,
+            430
+          ]
+        ],
+        [
+          [
+            156,
+            436,
+            189,
+            469
+          ],
+          [
+            211,
+            421,
+            255,
+            449
+          ],
+          [
+            525,
+            313,
+            599,
+            346
+          ],
+          [
+            649,
+            274,
+            739,
+            306
+          ]
+        ],
+        [
+          [
+            165,
+            365,
+            195,
+            390
+          ],
+          [
+            217,
+            343,
+            260,
+            364
+          ],
+          [
+            518,
+            223,
+            587,
+            244
+          ],
+          [
+            633,
+            176,
+            718,
+            195
+          ]
+        ],
+        [
+          [
+            172,
+            304,
+            202,
+            321
+          ],
+          [
+            222,
+            280,
+            263,
+            291
+          ],
+          [
+            511,
+            140,
+            576,
+            154
+          ],
+          [
+            620,
+            88,
+            696,
+            103
+          ]
+        ],
+        [
+          [
+            180,
+            245,
+            207,
+            261
+          ],
+          [
+            228,
+            216,
+            268,
+            224
+          ],
+          [
+            504,
+            65,
+            562,
+            74
+          ],
+          [
+            607,
+            11,
+            680,
+            16
+          ]
+        ]
+      ],
+      "portalHeaderPx": [
+        [
+          328,
+          596
+        ],
+        [
+          421,
+          586
+        ]
+      ],
+      "baseBreakPx": [
+        [
+          267,
+          655
+        ],
+        [
+          513,
+          643
+        ]
+      ],
+      "balconyExtremesPx": [
+        [
+          268,
+          544
+        ],
+        [
+          499,
+          499
+        ],
+        [
+          291,
+          162
+        ],
+        [
+          473,
+          66
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "bays": [
+      [
+        2.123,
+        4.149
+      ],
+      [
+        5.263,
+        7.657
+      ],
+      [
+        18.001,
+        19.906
+      ],
+      [
+        21.374,
+        23.224
+      ]
+    ],
+    "sill": 2.539,
+    "height": 1.343,
+    "pitch": 2.613,
+    "projection": [
+      14.416445045,
+      5.425602442,
+      92.128083506,
+      -14.884143165,
+      -23.584684494,
+      723.957575819,
+      -0.020600866,
+      0.014744568
+    ],
+    "roof": 17.73,
+    "photoFit": "Robust joint fit of six equally spaced ranks, four sets of jambs and a planar homography (x,y,1; last coefficient 1). Fit top left and bottom right rims with weak constraints at two estimated feet and two parapet ends; upper right extends off-image. Corrected two initially misread right sills after enlarging. RMS 1.7 px per rim coordinate, not independent validation. Header projects back to x 11.05–14.35 at y 3.05; gray base meets brick at 1.6–1.7. Balcony limits estimated from the projected slab ends, not back wall.",
+    "laser": "USGS NY_NewYorkCity EPT. Class 2 median 27.95 m (99 samples at depth −7 to −1 and x 0–24). Medians fall from 28.44 to 27.33 along Hamilton Terrace in 4 m bins. Test a level roof on front (x 1–23, depth 1–7.5), connecting (5.6–12, 9–25), and rear (6–27.5, 25–31) strips. Withhold floor(x) divisible by three. Training n 235/157/202; median elevations 45.68/45.68/45.66. Median absolute error 0.05 m in each; 109/110, 77/79 and 112/115 within 0.5 m. Front edge returns at −0.5 to −0.25 depth, elevation >45: median 46.16, n=27. For x 10–20, two groups >47.9 m: first n=46, median 49.53 at depths 7–14, second n=37, median 48.18 at depths 14–24. Simplified as stepped boxes. Central frontage has 21 returns in depth −1 to −0.75 above elevation 30 and below 45 vs none in outer bays; consistent with projecting balcony edges."
+  },
+  "caveats": [
+    "Single oblique photograph. Some openings and lower entrance hidden by trees or cars. Depths of balconies, divider positions, partly obscured narrow lights and doors estimated.",
+    "Model flattens sloping sidewalk to middle grade. Unseen court and rear walls plain; lower rear terrain and exact equipment shapes unresolved."
+  ]
+}

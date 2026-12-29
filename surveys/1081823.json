@@ -1,0 +1,123 @@
+{
+  "bin": 1081823,
+  "tile": [
+    4826,
+    6153
+  ],
+  "feature": 2718146060,
+  "ring": [
+    [
+      11011,
+      -27946
+    ],
+    [
+      11088,
+      -27903
+    ],
+    [
+      11113,
+      -27949
+    ],
+    [
+      11055,
+      -27981
+    ],
+    [
+      11052,
+      -27976
+    ],
+    [
+      11051,
+      -27977
+    ],
+    [
+      11059,
+      -27992
+    ],
+    [
+      11048,
+      -27998
+    ],
+    [
+      11049,
+      -28000
+    ],
+    [
+      11043,
+      -28004
+    ],
+    [
+      11033,
+      -27987
+    ],
+    [
+      11036,
+      -27986
+    ],
+    [
+      11019,
+      -27956
+    ],
+    [
+      11017,
+      -27957
+    ]
+  ],
+  "bbl": "1020640009",
+  "address": "Church of the Crucifixion",
+  "identity": "City BIN 1081823, BBL 1020640009 (no street number in this record), stands at West 149th Street and Convent Avenue. Church POI 3576209891 falls inside the low wing. Camera geotag projects to x=59.84, d=−14.98, looking north at the high southeast corner; the roof cross is independently located by a short line of high returns above the same corner.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Episcopal_Church_of_the_Crucifixion,_Upper_Manhattan_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2011-04-07",
+      "license": "CC0 1.0",
+      "size": [
+        960,
+        874
+      ],
+      "sha256": "41d4e77cd8480368b1595f1a2eff483b78cb878988cb7d34e6ce74912aa613d4",
+      "observed": "Three curved, vertically ribbed white faces on West 149th, divided by deep dark joints; a small rectangular plaque on the nearest face. Dark base and band of high glazing turning the corner. Roof rises toward Convent; deep overhang with a concave lower edge on that side, slab joints below, narrow bright metal cap, fine open metal cross. Pointed iron fence at grade. Trees, vehicle, banner and signal obscure the bottom. Low wing at far left largely cropped.",
+      "projection": "Approximate least squares perspective fit in local [x,y,d] metres. View from [54.79,.87,−12.82], look 40.22° toward decreasing x from +d, elevation 17.27°, image rotation −2.67° clockwise, focal 986 px, principal point [586,463]. Fit includes edge direction and approximate street height; assumes crop. Same-image diagnostics only.",
+      "anchors": [
+        [
+          39.92,
+          12.62,
+          0,
+          435,
+          225
+        ],
+        [
+          39.64,
+          12.55,
+          23.69,
+          885,
+          449
+        ],
+        [
+          36.65,
+          18.94,
+          4.85,
+          494,
+          141
+        ]
+      ],
+      "errorsPx": [
+        2.2,
+        1.6,
+        4.8
+      ],
+      "joints": "At top of wall near (128,517), (262,459), (473,418); revised scallop rise and horizontal bow after projection. Lower fascia initially projected about 9 px too low around midspan; reduced sag from 2.49 to 2.22 m. Packed overlay led to narrowing the leftmost lobe and rotating the plaque. Its final projection spans roughly u=397–445, v=680–715 versus 394–446, 678–714 in the preview."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. x eastward along 149th from ring[0], d inward; heights over 35.40 m, median of 158 class 2 samples at 0<x<40, −7<d<−1. Street falls from 36.06 to 34.81 m between outer ten-metre bands. Model flattens grade to −0.68 m.",
+    "roof": "Class 1 only, hold out (floor(x)+2 floor(d)) mod 5 = 0; fit planes on other points with three least squares passes, excluding training residuals over .55 m after each pass. Rounded model predictions on holdout: main 10.9<x<36.5, 1<d<21, h=9.26+0.081x (122 samples, median absolute error .066 m, 121 within .5 m); wing 1.8<x<8.2, 1<d<28, h=7.33 (34 samples, median .06 m, all within .5 m).",
+    "cross": "Two class 1 samples at (36.49,5.01) and (36.78,4.63) reach 18.91 and 19.00 m. Six class 17 returns between d=3.92 and 5.88 near that level. Interpreted as the horizontal arms, not the tip. Projection estimates tip at 21.6 m."
+  },
+  "caveats": [
+    "A single oblique photograph. Bay curves, overhang, rib spacing, fence and cross structure approximate. Wing and unseen faces plain, no entrances inferred. Plaque text, temporary banner, people, vehicles and street equipment not modeled.",
+    "Roof outline is the picking shell, not the wall face. Narrowest rear and side returns uncertain. No independent window or fascia dimensions.",
+    "Final camera moved west of the signal mast. Rib depth reduced after the initial street check to limit aliasing; the open metal cross is viewed nearly end on."
+  ]
+}

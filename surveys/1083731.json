@@ -1,0 +1,327 @@
+{
+  "bin": 1083731,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 2646519750,
+  "ring": [
+    [
+      2327,
+      -10853
+    ],
+    [
+      2338,
+      -10847
+    ],
+    [
+      2341,
+      -10852
+    ],
+    [
+      2370,
+      -10836
+    ],
+    [
+      2367,
+      -10831
+    ],
+    [
+      2378,
+      -10824
+    ],
+    [
+      2384,
+      -10836
+    ],
+    [
+      2381,
+      -10838
+    ],
+    [
+      2391,
+      -10856
+    ],
+    [
+      2396,
+      -10854
+    ],
+    [
+      2412,
+      -10884
+    ],
+    [
+      2415,
+      -10882
+    ],
+    [
+      2424,
+      -10898
+    ],
+    [
+      2380,
+      -10922
+    ],
+    [
+      2376,
+      -10914
+    ],
+    [
+      2370,
+      -10917
+    ],
+    [
+      2366,
+      -10910
+    ],
+    [
+      2359,
+      -10914
+    ],
+    [
+      2342,
+      -10883
+    ],
+    [
+      2347,
+      -10880
+    ],
+    [
+      2337,
+      -10862
+    ],
+    [
+      2333,
+      -10864
+    ]
+  ],
+  "bbl": 1010330049,
+  "address": "331 West 42nd Street, Manhattan",
+  "identity": "Holy Cross Church. Commons identifies West 42nd between Eighth and Ninth and distinguishes the rectory. The inset entrance between projecting towers faces mapped West 42nd at 331, matching the named NYC church record and symmetric laser peaks. The source dates the church to 1870; the city record says 1920. No construction date inferred. Only this ring, not the other polygon sharing the tile feature, is fitted.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Holy_Cross_Church_42nd_St_05.JPG",
+      "credit": "Farragutful",
+      "date": "2012-10-17",
+      "license": "CC BY-SA 3.0",
+      "sha256": "2059b88542e9e3ea023bf6a59c52d4ed27063b4dd864b4b22813989fe832dc3e",
+      "size": [
+        960,
+        720
+      ],
+      "observed": "South-facing red brick church viewed across West 42nd. Lower part masked by a vehicle, trees and signals. Broad stair with railings to three arched doorways; four leaves under a peaked stone frame in the centre, pairs under smaller arches. Tall three-light blue window with small rounds and six-point tracery, two recessed circles, gold cross in a larger round recess. Stepped gable, paired pinnacles and slim centre cross. Square towers; the left shows a louvered opening, arch mouldings and a row of brackets.",
+      "planes": {
+        "tower": {
+          "wh": [
+            5.67,
+            24
+          ],
+          "cp": [
+            [
+              0,
+              23.4,
+              214,
+              85
+            ],
+            [
+              5.67,
+              23.4,
+              337,
+              90
+            ],
+            [
+              5.67,
+              0,
+              290,
+              679
+            ],
+            [
+              0,
+              0,
+              146,
+              677
+            ]
+          ],
+          "scale": 27,
+          "axis": [
+            0,
+            1
+          ],
+          "check": [
+            [
+              2.2554982345903634,
+              17.36,
+              251,
+              224
+            ],
+            [
+              3.4154982345903635,
+              17.36,
+              278,
+              224
+            ],
+            [
+              2.8354982345903634,
+              20.15,
+              268,
+              159
+            ],
+            [
+              2.8354982345903634,
+              15,
+              256,
+              278
+            ]
+          ]
+        },
+        "center": {
+          "wh": [
+            14.99,
+            28
+          ],
+          "cp": [
+            [
+              0,
+              27.2,
+              333,
+              51
+            ],
+            [
+              14.99,
+              27.2,
+              684,
+              68
+            ],
+            [
+              14.99,
+              1.85,
+              715,
+              621
+            ],
+            [
+              0,
+              1.85,
+              301,
+              614
+            ]
+          ],
+          "scale": 27,
+          "axis": [
+            2,
+            3
+          ],
+          "check": [
+            [
+              7.495193836480195,
+              27.18,
+              510,
+              60
+            ],
+            [
+              5.495193836480195,
+              10.31,
+              458,
+              408
+            ],
+            [
+              9.495193836480194,
+              10.31,
+              564,
+              412
+            ],
+            [
+              7.495193836480195,
+              17.81,
+              509,
+              246
+            ],
+            [
+              5.495193836480195,
+              15.66,
+              457,
+              293
+            ],
+            [
+              9.495193836480194,
+              15.66,
+              559,
+              296
+            ],
+            [
+              7.495193836480195,
+              6.31,
+              510,
+              505
+            ],
+            [
+              6.085193836480195,
+              4.78,
+              472,
+              542
+            ],
+            [
+              8.905193836480194,
+              4.78,
+              547,
+              542
+            ],
+            [
+              1.3451938364801945,
+              6.06,
+              342,
+              507
+            ],
+            [
+              13.535193836480195,
+              6.06,
+              672,
+              515
+            ],
+            [
+              7.405193836480195,
+              23.7,
+              508,
+              126
+            ],
+            [
+              7.405193836480195,
+              21.08,
+              508,
+              179
+            ]
+          ]
+        }
+      },
+      "reading": "cp = [wall x, height, pixel x, pixel y]. Local x from left of each wall. West tower base inferred under bus; centre corners extrapolated at gable height and raised landing. Independent homographies for the two planes. check uses the same columns for aperture or peak points matched to packed vertices. Four west window points: median 1.75 px, max 2.49. Thirteen centre points: median 1.11, max 4.77 px after lowering and widening the cross recess (lower edge error 7.05 to 0.95 px) and moving the west door 11 cm left. Fit checks only; not independent validation of depth."
+    }
+  ],
+  "fit": {
+    "nave": [
+      22.91695,
+      0.84861,
+      13.21121
+    ],
+    "crossing": [
+      20.77506,
+      0.98172,
+      21.44025
+    ],
+    "rear": [
+      20.94338,
+      0.73363,
+      12.97559
+    ],
+    "dome": [
+      35.97768,
+      0.43275,
+      13.15615,
+      21.45749
+    ],
+    "source": "USGS NY_NewYorkCity EPT levels 0–8; metres along chord from west to east tower outer corners and d inward. Class 2 grade 11.30 m median of 58 points 0≤x<27, −5≤d<−1. Class 1 and 17 roof fits, soft-L1 scale 0.06 m. Held out floor(2d) mod 5 = 0.",
+    "profile": "Pitched sections [ridge height, fall per metre, ridge coordinate], height = ridge height − fall × absolute offset. Nave x=3–23, d=6.5–15, 385 train, 76/76 withheld within 0.5 m, median absolute error 0.068 m. Rear x=4–22, d=27.5–33.9, 274 train, 63/63, 0.061 m. Crossing uses d instead of x, d=16–26, x=0–6 and 20–26; 257 train, 62/62, 0.117 m. Deck transitions estimated. Outer rear shoulders median 6.47 and 9.51 m (21 and 85 returns, x=5.9–8.4 and 18.8–27.8, d=36–38.8).",
+    "lantern": "Dome cap [h, k, x0, d0], height = h − k × squared radius. Fit annulus 1.35–3.25 m about (13.15,21.35), 100 train, 17/20 held out within 0.5 m, median absolute error 0.241 m. Mixed drum edges and stepped radial profile approximated. Lantern high returns to 40.97 m. Tower tops 27.51 and 27.08 m within 2 m of (2.9,2.9) and (23.5,2.9).",
+    "stairs": "Centre stair grade supported by low class 1/17 points (x=6.2–20.3, heights below 3 m): median 0.09 m at d=−2.7 to −2.4, 1.14 m at d=0–0.3 and 1.85 m at d=1.8–2.1 (6, 6 and 10 points).",
+    "front": "Front tower edge medians 23.30 and 23.27 m, d=0–0.4 m and height >21 m, x=0–6 and 20.5–26.4 m. High returns around the inset centre (x=12.5–13.7, d=2–3 m) include 27.12, 27.23 and 28.67 m, interpreted as gable peak and cross."
+  },
+  "caveats": "The right tower repeats left-side detail behind the trees. Inferred obstructed windows, stairs, railing and stone relief; lettering, flags, portable objects and street furniture not recreated. Crossing, lantern and rear inferred from laser heights, not visible from this photograph. Side and rear walls plain; dome colour, transitions and lantern form schematic."
+}

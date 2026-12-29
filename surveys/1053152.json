@@ -1,0 +1,257 @@
+{
+  "bin": 1053152,
+  "tile": [
+    4827,
+    6155
+  ],
+  "feature": 2715925040,
+  "ring": [
+    [
+      13204,
+      -19575
+    ],
+    [
+      13223,
+      -19611
+    ],
+    [
+      13189,
+      -19630
+    ],
+    [
+      13225,
+      -19695
+    ],
+    [
+      13246,
+      -19683
+    ],
+    [
+      13248,
+      -19683
+    ],
+    [
+      13250,
+      -19686
+    ],
+    [
+      13269,
+      -19720
+    ],
+    [
+      13246,
+      -19732
+    ],
+    [
+      13282,
+      -19798
+    ],
+    [
+      13317,
+      -19779
+    ],
+    [
+      13320,
+      -19784
+    ],
+    [
+      13321,
+      -19784
+    ],
+    [
+      13336,
+      -19814
+    ],
+    [
+      13283,
+      -19844
+    ],
+    [
+      13285,
+      -19848
+    ],
+    [
+      13254,
+      -19865
+    ],
+    [
+      13252,
+      -19862
+    ],
+    [
+      13199,
+      -19891
+    ],
+    [
+      13196,
+      -19886
+    ],
+    [
+      13195,
+      -19886
+    ],
+    [
+      13181,
+      -19861
+    ],
+    [
+      13182,
+      -19861
+    ],
+    [
+      13180,
+      -19855
+    ],
+    [
+      13196,
+      -19846
+    ],
+    [
+      13160,
+      -19781
+    ],
+    [
+      13148,
+      -19787
+    ],
+    [
+      13128,
+      -19749
+    ],
+    [
+      13139,
+      -19743
+    ],
+    [
+      13103,
+      -19677
+    ],
+    [
+      13086,
+      -19687
+    ],
+    [
+      13082,
+      -19681
+    ],
+    [
+      13081,
+      -19682
+    ],
+    [
+      13066,
+      -19652
+    ],
+    [
+      13120,
+      -19623
+    ],
+    [
+      13117,
+      -19619
+    ],
+    [
+      13148,
+      -19600
+    ],
+    [
+      13150,
+      -19603
+    ],
+    [
+      13154,
+      -19602
+    ]
+  ],
+  "bbl": 1017130001,
+  "address": "280 Pleasant Avenue, Manhattan",
+  "identity": "The Commons east elevation of Manhattan Center for Science and Mathematics looks across the drive from Bobby Wagner Walk. The city 280 PLEASANT AVE outline matches the two recessed river courts and projecting central bay. Its portico and the deeper high lantern align independently in the 1942 footprint; the street address is on the other side. Not the adjacent road or school yard.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Manhattan_Center_for_Science_and_Mathematics_east_face_jeh.jpg",
+      "credit": "Jim.henderson at English Wikipedia",
+      "date": "2008-02-12",
+      "license": "Public domain, released by the photographer",
+      "sha256": "c0c9fc65e1c7ee780e58f8638969f32b52fed24acaa708a3ab15b80e089c9be3",
+      "size": [
+        960,
+        819
+      ],
+      "observed": "Date is the original upload date. Winter view from the east: trees partially veil brick classroom ranges with stacked gridded windows, light spandrels, narrow top row and patterned parapet. Central projecting pale triangular pediment, brick piers with green rectangular screens, tall round shafts before a shaded doorway and upper glazing. Deeper white cylindrical lantern with a short drum, narrow columns and balustrade. Ground and base obscured by court fencing and vehicles. Ends outside frame.",
+      "controls": [
+        [
+          52.1,
+          5.4,
+          17.95,
+          357,
+          242
+        ],
+        [
+          71.77,
+          4.61,
+          17.95,
+          643,
+          247
+        ],
+        [
+          61.9,
+          4.9,
+          21.72,
+          507,
+          183
+        ],
+        [
+          52.1,
+          5.4,
+          3.5,
+          360,
+          457
+        ],
+        [
+          71.77,
+          4.61,
+          3.5,
+          644,
+          454
+        ],
+        [
+          62.4,
+          34.2,
+          42.3,
+          456,
+          50
+        ],
+        [
+          62.4,
+          34.2,
+          39.75,
+          456,
+          77
+        ],
+        [
+          62.4,
+          34.2,
+          32.15,
+          456,
+          153
+        ],
+        [
+          62.4,
+          34.2,
+          29,
+          456,
+          181
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "frame": "Metres uptown, depth westward and height from southeast wing; control arrays end with preview x,y in pixels from upper left.",
+    "projection": "Perspective estimated using the Commons location as a soft constraint. Nine portico and lantern controls, median residual 2.65 px, maximum 8.17 px at lantern base. An initial uniform bay pitch projected the rightmost bay too far right. Corrected using individual visual axes from the packed mesh overlay: rightmost six window centers at x pixels 704, 752, 800, 846, 889 and 932. Left inner three at 223, 276 and 323. Lower lights start at 5.26 m. Screen center pixels near (405,417) and (611,417).",
+    "roof": "USGS NY_NewYorkCity EPT levels 0–8. Local datum 3.395 m median of 68 class-2 returns 0–6 m in front of first 20 m; 57 class-2 returns ahead of portico give 3.41 m. Roof holdout excludes strips where floor(depth) is divisible by 5 from training. Gable x=52.5–61.5 and 62.4–71.2, depth 7–23, height 16–22.5: slopes +0.385 and -0.388, 345 and 332 fit points; median absolute error 0.06 and 0.05 m on 84 and 82 checks, all within 0.5 m. Deck medians at depth 28–42 x=21–50 and depth 28–41 x=77–104: 16.76 and 16.74 m, 221 and 205 checks, median absolute error 0.07 and 0.06 m. Adjacent terraces near 3.5 m. Rear links 12.57–12.60 m before edge caps. Both end roofs rise to about 26.9 m. Central cluster at 28–30 m and narrower returns around 32, 39.7 and 42.2 m centered near x=62.4, depth 34.2."
+  },
+  "caveats": [
+    "One east elevation, not the Pleasant Avenue side. Exterior walls beyond the crop remain plain. The outer bay count and hidden glazing use the visible rhythm; screens, door leaves, steps, lantern supports and trim are approximations.",
+    "Roof validation covers selected interior bands, not end pavilion setbacks, plant or parapets. The game flattens grade and the model simplifies offsets and secondary roof pitches."
+  ]
+}

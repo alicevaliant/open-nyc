@@ -1,0 +1,199 @@
+{
+  "bin": 1076762,
+  "tile": [
+    4827,
+    6151
+  ],
+  "feature": 36612220,
+  "ring": [
+    [
+      12387,
+      -34187
+    ],
+    [
+      12383,
+      -34167
+    ],
+    [
+      12392,
+      -34165
+    ],
+    [
+      12393,
+      -34170
+    ],
+    [
+      12408,
+      -34166
+    ],
+    [
+      12407,
+      -34162
+    ],
+    [
+      12417,
+      -34159
+    ],
+    [
+      12418,
+      -34163
+    ],
+    [
+      12433,
+      -34160
+    ],
+    [
+      12432,
+      -34156
+    ],
+    [
+      12445,
+      -34153
+    ],
+    [
+      12448,
+      -34163
+    ],
+    [
+      12445,
+      -34164
+    ],
+    [
+      12454,
+      -34203
+    ],
+    [
+      12447,
+      -34204
+    ],
+    [
+      12442,
+      -34184
+    ],
+    [
+      12435,
+      -34186
+    ],
+    [
+      12433,
+      -34176
+    ]
+  ],
+  "bbl": "1021800027",
+  "address": "524 Fort Washington Avenue, Manhattan",
+  "identity": "The 524 marker and Fort Tryon Jewish Center point coincide at [12401, −34180] inside this shell. Its 9.23 m front lies 12.74–13.03 m from the Fort Washington Avenue centerline. The separate, recessed structure to the north belongs to BIN 1081885 (feature 2750916850) and is not part of this fit.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Fort_Tryon_Jewish_Center_524_Ft._Washington_Avenue.jpg",
+      "credit": "Beyond My Ken",
+      "license": "CC BY-SA 4.0",
+      "date": "2014-12-17",
+      "size": [
+        500,
+        661
+      ],
+      "sha256": "11dd2eb7a745bba1157b847234c75c930e525b57257ffdad2629b054c72b6417",
+      "observed": "FORT TRYON JEWISH CENTER in thin capitals beneath two rows of six broad lights with silver-colored vertical bars. Buff stone joints continue between rows. An oval ornament lies between the windows, a seven-branched relief above them. A broad dark portal with a thick surround stands left of a narrower opening. A temporary work fence, notices, a pedestrian and a hydrant hide much of the ground floor."
+    }
+  ],
+  "fit": {
+    "frame": "x along the first edge in metres, d positive into the building. USGS NY_NewYorkCity EPT class 2, x=0–9.23 and d=−5 to −0.5 m: 58 points, median elevation 76.935 m (quartiles 76.903 and 76.968). Viewer sidewalk −0.68 m.",
+    "roofCheck": "Class 1 returns x=1.25–6.7, d=0.6–26.8. Hold out 1 m cells where floor(x)+2 floor(d) is divisible by five; soft-L1 depth fit on the remaining 320 samples gives 11.533−0.00421d m. Held-out median absolute error 0.034 m, 70/71 within 0.5 m. Whole strip 388/391 within 0.5 m. Front x=0.5–8.76, d=0.5–3.5 gives median 11.575 m across 67 samples. Narrow far extension x=−12.5 to −7, d=25.6–27.6 has just five samples near 14.5 m.",
+    "parapet": "At x=0–9.2 and d=−0.6 to 0.5, 38 returns in the 10–13 m range include 11 above 12.15 m, highest 12.365 m. Set the front coping at 12.38 m over the lower roof.",
+    "wallCornersPx": [
+      [
+        71,
+        92
+      ],
+      [
+        429,
+        26
+      ],
+      [
+        459,
+        610
+      ],
+      [
+        48,
+        586
+      ]
+    ],
+    "wall": "Planar transform, clockwise from upper left, estimated bottom corners behind construction barrier. 9.231 m wide, 12.38 m high. Window band corners in the same order, then portal heads, oval center and lettering span.",
+    "bandsPx": [
+      [
+        [
+          110,
+          155
+        ],
+        [
+          383,
+          116
+        ],
+        [
+          382,
+          183
+        ],
+        [
+          110,
+          217
+        ]
+      ],
+      [
+        [
+          104,
+          277
+        ],
+        [
+          386,
+          248
+        ],
+        [
+          387,
+          322
+        ],
+        [
+          102,
+          345
+        ]
+      ]
+    ],
+    "headersPx": [
+      [
+        [
+          105,
+          411
+        ],
+        [
+          232,
+          408
+        ]
+      ],
+      [
+        [
+          329,
+          429
+        ],
+        [
+          392,
+          428
+        ]
+      ]
+    ],
+    "ovalPx": [
+      236,
+      216
+    ],
+    "namePx": [
+      [
+        102,
+        357
+      ],
+      [
+        386,
+        351
+      ]
+    ],
+    "reading": "Lower mullions x≈147,191,238,287,336 at row 306; upper 151,194,238,284,332 at row 181. Comparing projected packed triangles with the image led to raising the lower sill to 5.665 m, narrowing the upper band at left and raising the oval center to 8.45 m. After correction the eight band corners fit within 3.2 px and four portal head points within 1.5 px on the wall plane. These are fitting residuals, not an independent check."
+  },
+  "caveats": "This is the 2014 elevation during construction. The photograph does not show the door leaves or ground behind the fence; model dark openings without asserting their details. Stone pattern, relief depth, light strips and hidden returns are approximate. Elevated patch at rear left has few returns; no rear façade photo. Adjacent hall is a different BIN."
+}

@@ -1,0 +1,149 @@
+{
+  "bin": 1001871,
+  "tile": [
+    4824,
+    6159
+  ],
+  "feature": 33633700,
+  "ring": [
+    [
+      329,
+      -712
+    ],
+    [
+      358,
+      -757
+    ],
+    [
+      330,
+      -775
+    ],
+    [
+      322,
+      -764
+    ],
+    [
+      335,
+      -756
+    ],
+    [
+      313,
+      -722
+    ]
+  ],
+  "bbl": 1001720023,
+  "address": "70 Lafayette Street, Manhattan",
+  "identity": "NYC record BIN 1001871, BBL 1001720023: 70 Lafayette Street, seven floors. The Commons caption identifies this corner with Franklin Street. The short 8.54 m return faces Franklin, the 24.23 m side Lafayette. Taller map shell abuts the rear and right as in the photograph.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Ahrens_Building_70_Lafayette_Street.jpg",
+      "sha256": "9c2bf1583516e30ebc78bc5e1dffc732bf9e1375e287f684a644bf6131833989",
+      "credit": "Beyond My Ken",
+      "license": "CC BY-SA 4.0",
+      "date": "2011-05-31",
+      "size": [
+        500,
+        663
+      ],
+      "observed": "Buff brick, pale lintels and reddish belts. Three dark canted bays with divided spandrels, three large round heads above. Paired windows flanking them and a single stack over the right round portal. Paired sixth-floor lights and small top arches, triples over the middle bays. Deep dark cornice with closely spaced brackets. Red awnings and partly closed shutters at the corner. Wide Franklin windows behind iron platforms and diagonal stairs.",
+      "lafayetteQuadPx": [
+        [
+          172,
+          56
+        ],
+        [
+          445,
+          224
+        ],
+        [
+          486,
+          614
+        ],
+        [
+          161,
+          646
+        ]
+      ],
+      "franklinQuadPx": [
+        [
+          80,
+          117
+        ],
+        [
+          172,
+          56
+        ],
+        [
+          161,
+          646
+        ],
+        [
+          51,
+          632
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT, levels 0–8. Local x from Franklin Street toward the adjoining tower along Lafayette Street, d inward, metres.",
+    "grade": "Class 2, 0 ≤ x < 24.23, −4 ≤ d < −1: 20 points, median 4.205 m (halves −0.03 and +0.12 relative). Franklin Street x from −4 to −1, d from 0 to 8: 11 ground points, median +0.06. Flattened to sidewalk.",
+    "deck": 26.275,
+    "crest": 28.155,
+    "upper": 29.465,
+    "validation": "Class 1. Hold out (floor(x/2) + 2 floor(d/2)) mod 5 = 0. Rows [x0,x1,d0,d1,train n,test n,training median over grade,median absolute test error,n within 0.5 m].",
+    "zones": [
+      [
+        0.8,
+        13.8,
+        -1,
+        1.05,
+        39,
+        13,
+        28.155,
+        0.03,
+        13
+      ],
+      [
+        1,
+        13.8,
+        2.3,
+        5,
+        38,
+        13,
+        26.275,
+        0.03,
+        13
+      ],
+      [
+        14.8,
+        18.5,
+        0.55,
+        7.8,
+        35,
+        6,
+        29.465,
+        0.025,
+        6
+      ]
+    ],
+    "slope": "At x 0.8–13.8 and d 1.1–2.3, 29 training points give y = 29.741 − 1.531d; median absolute test error 0.153 m, 8/8 within 0.5 m. Intersect both fitted levels. A short strip around Franklin also reaches about 28.2 m.",
+    "rectification": "Map wall quads below cornice to 24.23 and 8.54 by 27.05 m. Correct upper right Lafayette intersection from (443,213) to (445,224) against belt slope. Refit Franklin left edge against intermediate sills and align the returns. Predicted controls on Lafayette: (242,214), (347,263) at 20.14 m belt, (394,339) at 16.36 m and (422,248) at 23.94 m. Visible ledges near (243,213), (347,262), (394,340), (422,248). Oriel outlines compared in wall plane only.",
+    "bays": [
+      2.42,
+      6.52,
+      10.62,
+      14.72,
+      18.82,
+      22.41
+    ],
+    "sills": [
+      5.25,
+      8.93,
+      12.94
+    ]
+  },
+  "caveats": [
+    "Back of roof and most of the dogleg are in laser shadow beside a much higher neighbor. Continue the lower deck there. Height checks cover sampled bands only.",
+    "Simplify capitals, metal panels, stair connections, upper fire escape, hidden doors and fittings. No shop identification or lettering. Projection and color of trim and canted lights are estimates."
+  ]
+}

@@ -1,0 +1,408 @@
+{
+  "bin": 1057225,
+  "tile": [
+    4825,
+    6154
+  ],
+  "feature": 2711852340,
+  "ring": [
+    [
+      6224,
+      -21541
+    ],
+    [
+      6202,
+      -21500
+    ],
+    [
+      6223,
+      -21488
+    ],
+    [
+      6230,
+      -21503
+    ],
+    [
+      6237,
+      -21499
+    ],
+    [
+      6238,
+      -21501
+    ],
+    [
+      6243,
+      -21498
+    ],
+    [
+      6237,
+      -21487
+    ],
+    [
+      6257,
+      -21476
+    ],
+    [
+      6264,
+      -21491
+    ],
+    [
+      6268,
+      -21492
+    ],
+    [
+      6272,
+      -21489
+    ],
+    [
+      6282,
+      -21508
+    ]
+  ],
+  "bbl": 1018910035,
+  "address": "325 Riverside Drive, Manhattan",
+  "identity": "The Commons caption gives the intersection and address. NYC records give BIN 1057225, lot 1018910035 at 325 RIVERSIDE DR, 13 floors. The shorter southwest-facing edge is on Riverside; the longer northwest-facing wall is on West 105th. City corner [6223,-21543] is within 2.24 grid units of [6224,-21541]. The photograph from across the drive shows the darker long elevation on the left and the shorter one adjoining a taller pale building on the right.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:325_Riverside_Drive,_corner_of_105th_Street,_Upper_West_Side,_Manhattan,_New_York.jpg",
+      "credit": "Deansfa",
+      "date": "2018-01-13",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "668533cfd03205df5f4198bdf6722825d400bdf554622a78def71353fc78e1e6",
+      "observed": "Brown brick with pale base. Six openings (one, two pairs, one) toward Riverside, twelve (five pairs between single bays) on West 105th. Narrow dark sash bars, bright sills, contrasting heads, attic belt and horizontal line beneath the flat parapet. Strong pale band with repeated projections above lower windows. Smaller openings in pale base, dense branches across the lower middle and planted edge obscuring grade.",
+      "reading": "Projected each wall independently between the estimated grade and the 46.38 m parapet. First overlay suggested adjusting the far north base corner and shifting the first west axis from 3.28 to 3.41 m. Top two row centres, left to right, project within 3.16 px north and 1.03 px west (medians 1.44 and 0.53 px) of the marks. This checks fitted axes only. Row heights above Riverside grade and axes in metres in fit, each wall left to right as seen from outside.",
+      "controls": {
+        "north": {
+          "corners": [
+            [
+              98,
+              207
+            ],
+            [
+              224,
+              99
+            ],
+            [
+              237,
+              519
+            ],
+            [
+              94,
+              511
+            ]
+          ],
+          "checksPx": [
+            [
+              105.0,
+              218.5
+            ],
+            [
+              115.25,
+              210.75
+            ],
+            [
+              121.25,
+              205.75
+            ],
+            [
+              130.75,
+              197.25
+            ],
+            [
+              139.5,
+              191.25
+            ],
+            [
+              150.0,
+              182.5
+            ],
+            [
+              157.75,
+              175.75
+            ],
+            [
+              169.0,
+              167.25
+            ],
+            [
+              179.5,
+              159.25
+            ],
+            [
+              190.5,
+              149.5
+            ],
+            [
+              200.25,
+              143.0
+            ],
+            [
+              213.25,
+              130.75
+            ],
+            [
+              104.75,
+              238.25
+            ],
+            [
+              114.75,
+              229.5
+            ],
+            [
+              121.0,
+              224.25
+            ],
+            [
+              131.0,
+              218.0
+            ],
+            [
+              139.25,
+              211.0
+            ],
+            [
+              149.75,
+              204.0
+            ],
+            [
+              157.75,
+              197.0
+            ],
+            [
+              169.75,
+              188.5
+            ],
+            [
+              179.75,
+              181.25
+            ],
+            [
+              191.75,
+              172.25
+            ],
+            [
+              201.0,
+              164.5
+            ],
+            [
+              214.0,
+              154.5
+            ]
+          ]
+        },
+        "west": {
+          "corners": [
+            [
+              224,
+              99
+            ],
+            [
+              339,
+              166
+            ],
+            [
+              375,
+              519
+            ],
+            [
+              237,
+              519
+            ]
+          ],
+          "checksPx": [
+            [
+              246.5,
+              133.75
+            ],
+            [
+              269.0,
+              146.25
+            ],
+            [
+              281.0,
+              152.25
+            ],
+            [
+              297.25,
+              161.0
+            ],
+            [
+              308.25,
+              167.25
+            ],
+            [
+              326.25,
+              177.5
+            ],
+            [
+              247.5,
+              156.75
+            ],
+            [
+              270.0,
+              168.75
+            ],
+            [
+              281.75,
+              174.25
+            ],
+            [
+              300.0,
+              183.75
+            ],
+            [
+              310.25,
+              189.0
+            ],
+            [
+              328.25,
+              198.25
+            ]
+          ]
+        }
+      }
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. Metres from the northwest corner, x along the 21.059 m Riverside wall, depth into lot. Height relative to west walk.",
+    "ground": 30.44,
+    "grade": "Median class 2, 0.6–4 m outward along each frontage: 57 points on Riverside (29.85–30.89 m, quarter medians north to south 30.675, 30.505, 30.36, 30.015) and 73 on West 105th (31.05–32.75 m; median 32.06; quarter medians east to west 32.62, 32.30, 31.78, 31.31). Flattened at Riverside grade, exposing more of the base toward the east. The grade, plantings and screened approach preclude positioning the entrance from this view.",
+    "deck": 45.13,
+    "cross": 48.2,
+    "middle": 51.5,
+    "parapet": 46.38,
+    "peak": 54.423,
+    "slope": 0.534,
+    "north": [
+      2.32,
+      5.39,
+      7.26,
+      10.1,
+      12.22,
+      15.05,
+      16.98,
+      19.56,
+      21.5,
+      23.92,
+      25.76,
+      28.23
+    ],
+    "west": [
+      3.41,
+      7.13,
+      9.17,
+      12.37,
+      14.42,
+      17.97
+    ],
+    "rows": [
+      43.27,
+      40.12,
+      36.96,
+      33.8,
+      30.64,
+      27.48,
+      24.32,
+      21.16,
+      18,
+      14.84,
+      11.68,
+      8.54,
+      5.4,
+      2.11
+    ],
+    "zones": [
+      [
+        "front deck",
+        1.5,
+        20,
+        1.1,
+        8.75,
+        376,
+        88,
+        45.13,
+        0.04,
+        88
+      ],
+      [
+        "middle west",
+        1.8,
+        4.9,
+        9.55,
+        17.6,
+        66,
+        16,
+        45.17,
+        0.035,
+        16
+      ],
+      [
+        "middle high",
+        5.3,
+        8.04,
+        11.18,
+        13.91,
+        27,
+        2,
+        51.5,
+        3.11,
+        1
+      ],
+      [
+        "cross bar",
+        5.68,
+        12.5,
+        14.42,
+        17.76,
+        47,
+        14,
+        48.2,
+        0.105,
+        12
+      ],
+      [
+        "rear deck",
+        1.65,
+        17.73,
+        18.44,
+        21.57,
+        135,
+        32,
+        45.13,
+        0.06,
+        32
+      ],
+      [
+        "rear rise",
+        6.82,
+        9.6,
+        22.91,
+        25.61,
+        15,
+        5,
+        53.89,
+        0.16,
+        5
+      ],
+      [
+        "east deck",
+        1.86,
+        10,
+        26.7,
+        29.06,
+        58,
+        20,
+        45.17,
+        0.035,
+        20
+      ]
+    ],
+    "validation": "Classes 1 and 17. Withheld floor(2 × depth) mod 5 = 0. Zone, x limits, depth limits, training and reserved counts, training median, reserved median absolute error, number within 0.5 m. The middle high sample mixes levels; only one of two withheld points agrees. Connected deck simplified to 45.13 m. Parapet supported by 53 high returns (>45.9 m) within −0.7 to 0.8 m of the Riverside plane, x 1–20 m, median 46.38 m. The same strip on West 105th, x 1–28 m from the east, yields 79 high samples with the same median.",
+    "profile": "The highest group concentrates around (8.17,24.22). Within radius 1.82 m a linear radial cap fit to all 33 training points failed (2.38 m median absolute error). Fitting the 27 training points above 53 m instead gives h≈54.423−0.534r. Of 13 reserved points including lower levels, median error 0.08 m, 10 within half a metre, worst 8.42 m. Centre and shape from inspection, not an independent validation."
+  },
+  "caveats": "Single oblique 2018 view. Visible opening rows include the partly exposed base and are not a count of occupied stories. Repeated sash pattern carried through branches, unseen central base openings and entrance not asserted. Muntin depths, small cornice blocks, rear and side walls and rooftop support shapes are approximations. No rear windows or trees derived from the photograph."
+}

@@ -1,0 +1,197 @@
+{
+  "bin": 3031049,
+  "tile": [
+    4826,
+    6162
+  ],
+  "feature": 33628730,
+  "ring": [
+    [
+      11104,
+      9631
+    ],
+    [
+      11091,
+      9809
+    ],
+    [
+      11105,
+      9811
+    ],
+    [
+      11119,
+      9810
+    ],
+    [
+      11120,
+      9791
+    ],
+    [
+      11128,
+      9792
+    ],
+    [
+      11128,
+      9802
+    ],
+    [
+      11142,
+      9803
+    ],
+    [
+      11144,
+      9770
+    ],
+    [
+      11138,
+      9770
+    ],
+    [
+      11139,
+      9760
+    ],
+    [
+      11189,
+      9763
+    ],
+    [
+      11188,
+      9777
+    ],
+    [
+      11212,
+      9779
+    ],
+    [
+      11213,
+      9765
+    ],
+    [
+      11218,
+      9766
+    ],
+    [
+      11223,
+      9686
+    ],
+    [
+      11233,
+      9686
+    ],
+    [
+      11232,
+      9690
+    ],
+    [
+      11263,
+      9693
+    ],
+    [
+      11264,
+      9679
+    ],
+    [
+      11256,
+      9679
+    ],
+    [
+      11257,
+      9670
+    ],
+    [
+      11281,
+      9672
+    ],
+    [
+      11283,
+      9644
+    ]
+  ],
+  "bbl": "3012290001",
+  "address": "145 Brooklyn Avenue, Brooklyn",
+  "identity": "The silver letters read BROOKLYN CHILDREN’S MUSEUM. The Commons caption identifies the building, not the side. The NYC record names the museum at 145 Brooklyn Avenue and the tile pairs house number 145 and the museum POI at [11159,9726] within this distinctive L-shaped shell. Of the two street sides, the Brooklyn Avenue elevation is consistent with a sunlit front and strong shadows of the street trees at the August late-afternoon EXIF time: the wall on St Marks faces north. The scan shows the curving ridges of both wings. The precise station of the lettering along the wall is less secure than the building match.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Brooklyn_Children%27s_Museum.JPG",
+      "credit": "Bigtimepeace",
+      "date": "2009-08-05",
+      "license": "Public domain (released by photographer)",
+      "size": [
+        960,
+        720
+      ],
+      "sha256": "539e98927700951551e37089c21ef68553654ed3f9eef63798e3b05eb62e5d75",
+      "observed": "EXIF 17:05. Oblique view past a green panelled projection with silver lettering and one long central vertical joint. Thin concrete toe, closely spaced horizontal joints and a raised green rim. Above it a very long glossy yellow skin with a diagonal grid and spaced round metal-edged lights. The underside shades a set-back glazed strip, with a low planted box in front. Tree shadow and leaves mask part of the wall; neither roofline is visible."
+    }
+  ],
+  "fit": {
+    "frame": "Metres along Brooklyn Avenue from ring[0], d inward along St Marks, y above grade.",
+    "laser": "USGS class 2 median 22.35 m on Brooklyn Avenue (677 returns, 1<x<79 and -9<d<-2); spread from 21.86 to 22.94 reduced to level city grade. Two robust quadratic patches blend across a diagonal corner. Fit samples s (along each street from corner) 0.6–80 m, t (orthogonal inward) 0.5–11.75 m and y>8 m. Exclude floor(s) mod 5 = 2, then check those strips with vertical probes on the packed model. Brooklyn: 414/414 within 0.5 m, median absolute difference 0.036 m; St Marks: 368/368, 0.043 m. Patches overlap at the corner. Low central area median 4.60 m on 2969 points (15<x<55,15<d<54), end blocks at 9.72 m and 9.66 m (medians on 106 and 119 points). Rear projection at x>57,d>42 has no comparably high roof in scan; not extended as an upper storey.",
+    "photo": "Sign wall starts approximately 16 m along Brooklyn Avenue: possible lettering-height returns at x=17.31 and 18.03, and the visible right end of the soffit projects to x≈58.6 near the scan transition. These are consistency checks, not proof. Adopt a 3.36 m soffit (near 3.29–3.43 m edge returns farther south), then fit near and far corners and the middle joint. Pinhole about (480,360), eye relative to sign wall start [x,d,y]=[-4.779,-4.579,1.389], 1219.83 px, looking 1.1110 rad toward increasing x from inward, tilted up 0.12714 rad with roll 0.00329. Fit projects the five panel marks within 2 px. Allowing for the canted upper skin instead of using the sign plane shifted the round centres 0.13–0.41 m right (2–5 px correction). Fourth light faint and partly obscured.",
+    "panelMarks": "[x relative to green left,y,u,v]",
+    "controls": [
+      [
+        0,
+        3.36,
+        110,
+        142
+      ],
+      [
+        6.145,
+        3.36,
+        554,
+        314
+      ],
+      [
+        12.29,
+        3.36,
+        724,
+        379
+      ],
+      [
+        12.29,
+        0.13,
+        728,
+        606
+      ],
+      [
+        6.145,
+        0.13,
+        557,
+        651
+      ]
+    ],
+    "letterBaseline": [
+      [
+        193,
+        347
+      ],
+      [
+        441,
+        397
+      ]
+    ],
+    "roundCenters": [
+      [
+        527,
+        79
+      ],
+      [
+        749,
+        216
+      ],
+      [
+        789,
+        250
+      ],
+      [
+        878,
+        339
+      ]
+    ]
+  },
+  "caveats": [
+    "The sign wall’s absolute position and the assignment to the west side are inferred, not a surveyed entrance. The dated view does not document current conditions.",
+    "Recess depths, panel relief and aperture sizes estimated. Mosaic simplified to seams. Unseen side and rear treated as massing; low centre and end structures simplified around measured levels. The shallow rear notch and underground extent are not resolved."
+  ]
+}

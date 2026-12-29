@@ -1,0 +1,285 @@
+{
+  "bin": 2083193,
+  "tile": [
+    4828,
+    6150
+  ],
+  "feature": 2751292750,
+  "ring": [
+    [
+      18041,
+      -40789
+    ],
+    [
+      18046,
+      -40795
+    ],
+    [
+      18038,
+      -40801
+    ],
+    [
+      18045,
+      -40810
+    ],
+    [
+      17993,
+      -40851
+    ],
+    [
+      17996,
+      -40855
+    ],
+    [
+      17983,
+      -40865
+    ],
+    [
+      17975,
+      -40854
+    ],
+    [
+      17966,
+      -40860
+    ],
+    [
+      17955,
+      -40846
+    ],
+    [
+      17962,
+      -40840
+    ],
+    [
+      17954,
+      -40829
+    ],
+    [
+      17980,
+      -40809
+    ],
+    [
+      17985,
+      -40816
+    ],
+    [
+      18016,
+      -40792
+    ],
+    [
+      18011,
+      -40785
+    ],
+    [
+      18019,
+      -40778
+    ],
+    [
+      18024,
+      -40786
+    ],
+    [
+      18026,
+      -40785
+    ],
+    [
+      18033,
+      -40794
+    ]
+  ],
+  "bbl": "2057090020",
+  "address": "3053 Kingsbridge Avenue, Bronx",
+  "identity": "Church of the Mediator. The city record places 3053 Kingsbridge Avenue on lot 2057090020. Number 3053 and the church POI are at [17996,-40822] within the matched shell. Commons identifies the church looking west from Kingsbridge Avenue. Its geotag projects about 11 m along and 27 m out from the porch corner. The short projecting porch aligns below the nave gable, with the much taller rear tower visible to its right from that side of the street.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:CoE_Mediator_Kingsbridge_Av_231_jeh.JPG",
+      "credit": "Jim.henderson",
+      "license": "Public domain (author release)",
+      "date": "2009-04-02",
+      "size": [
+        960,
+        996
+      ],
+      "sha256": "37bdabe39eceb8fff874853a93fbf910e5d21c55ec3c2cc1c336c42ab9d6f96e",
+      "observed": "Steep dark rough-stone gable edged with lighter stone, ringed cross and slot between pale bands. Narrow pointed pinnacles to either side. Five tall lights under one pointed hood with looping tracery, horizontal bars and pale mullions. Short projecting porch with pointed stone arch, red double door and dark hardware. A crenellated tower with a dark pointed opening is partly visible to the right. Tree branches cross the window and a car hides the doorstep."
+    }
+  ],
+  "fit": {
+    "frame": "Metres from ring[0] along the porch to ring[1]. d positive into lot, height relative to front ground.",
+    "laser": {
+      "dataset": "USGS NY_NewYorkCity EPT",
+      "grade": 12.32,
+      "ground": "48 class 2 points at x -5.8 to 8.5, d -6 to -1; median 12.32 m, P10/P90 12.15/12.47. The rear falls several metres; use a single front datum.",
+      "planes": "Soft-L1 plane fits (scale 0.08 m) with every fifth regional return reserved from index zero in traversal order. Left nave 17.371 + 1.245x + 0.076d; right nave 21.836 - 1.248x - 0.067d. Medians 0.115 and 0.134 m on reserved samples. A 19.66 m ridge behind 19.86 m coping, 10.84 m eaves and 23.56 m tower deck approximate these roof groups. Front peak high return at x 1.26 d 4.35 h 20.66. Narrow central group on tower at 25.04–25.31 m.",
+      "meshCheck": "Regions [x bounds, d bounds, total, reserved, median absolute packed mesh error m, within 0.5 m]. Returned heights compared from above against the final geometry. Diagnostic, not independent: the model was revised after inspection. The inner tower junction mixes surfaces.",
+      "regions": [
+        [
+          [
+            -4.9,
+            -0.1
+          ],
+          [
+            6,
+            33
+          ],
+          353,
+          71,
+          0.171,
+          69
+        ],
+        [
+          [
+            2,
+            6.8
+          ],
+          [
+            6,
+            33
+          ],
+          182,
+          37,
+          0.178,
+          34
+        ],
+        [
+          [
+            4.2,
+            9
+          ],
+          [
+            35.8,
+            41
+          ],
+          47,
+          10,
+          0.085,
+          10
+        ],
+        [
+          [
+            -4.1,
+            -1.5
+          ],
+          [
+            36,
+            46
+          ],
+          52,
+          11,
+          0.31,
+          11
+        ],
+        [
+          [
+            0.4,
+            2.9
+          ],
+          [
+            36,
+            46
+          ],
+          34,
+          7,
+          1.49,
+          1
+        ],
+        [
+          [
+            0.2,
+            3.15
+          ],
+          [
+            0.4,
+            3.8
+          ],
+          34,
+          7,
+          0.186,
+          5
+        ]
+      ]
+    },
+    "photo": {
+      "frame": "[x,height,out,u,v] controls, out = -d, top-left preview pixels. Trial centred pinhole [x,height,out,yaw from inward toward x,pitch up,clockwise roll,focal px], radians.",
+      "camera": [
+        10.2477,
+        1.15,
+        25.7012,
+        -0.248684,
+        0.276311,
+        -0.033526,
+        1277.367
+      ],
+      "controls": [
+        [
+          1.45,
+          19.85,
+          -4.34,
+          425,
+          156
+        ],
+        [
+          1.45,
+          20.4,
+          -4.34,
+          425,
+          137
+        ],
+        [
+          1.77,
+          4.53,
+          0.41,
+          395,
+          697
+        ],
+        [
+          -0.06,
+          1.08,
+          0.32,
+          304,
+          862
+        ],
+        [
+          3.6,
+          1.08,
+          0.32,
+          489,
+          861
+        ],
+        [
+          1.45,
+          14.76,
+          -4.31,
+          429,
+          325
+        ],
+        [
+          -3.91,
+          16.36,
+          -3.86,
+          235,
+          293
+        ],
+        [
+          6.69,
+          16.36,
+          -4.29,
+          626,
+          253
+        ],
+        [
+          9.91,
+          24.67,
+          -34.77,
+          776,
+          360
+        ]
+      ],
+      "check": "The first trace mistook the partly hidden porch peak for the lower line near the window sill. Used the visible arch hood instead; adjusted pinnacle positions and traced the 4.78 m great window from 6.53 m to a 14.69 m apex, spring at 10.42 m. In-sample control coordinate RMS 4.57 px with camera height at its lower bound. Closest packed crest, window and far tower vertices project to [423,154], [429,330] and [773,354]. Porch foot placement much less certain."
+    }
+  },
+  "caveats": [
+    "Tower-to-chancel junction mixes high and low returns. The back roofs, side extensions and pinnacles are simplified; side and rear window patterns not visible and not repeated. No reconstruction of interior or sloping grounds.",
+    "Tracery, rough courses, crenellations, recesses and porch risers are estimates. Trees and parked vehicles obscure the threshold and portions of the stonework."
+  ]
+}

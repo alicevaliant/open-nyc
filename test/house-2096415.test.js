@@ -1,0 +1,75 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { Ray, Vector3 } from 'three'
+import { TILE } from '../src/geo.js'
+import { Batch } from '../src/tiles.js'
+import { draw } from '../src/house-2096415.js'
+import spec from '../surveys/2096415.json' with { type: 'json' }
+
+const m = new Batch()
+draw(m, spec)
+const { position, index, detail } = m.pack()
+const points = []
+// Independently recover the frontage plane and positive inward depth in metres.
+const ux = 16, uz = -28, span = Math.hypot(ux, uz)
+for (let i = 0; i < position.length; i += 3) {
+  const x = position[i] - 15030 * TILE / 4096, z = position[i + 2] + 30696 * TILE / 4096
+  points.push(new Vector3((ux * x + uz * z) / span, position[i + 1] + 0.68, (uz * x - ux * z) / span))
+}
+function probe(origin, direction) {
+  const ray = new Ray(new Vector3(...origin), new Vector3(...direction))
+  const hit = new Vector3()
+  let result, best = Infinity
+  for (let i = 0; i < index.length; i += 3) {
+    const a = index[i], b = index[i + 1], c = index[i + 2]
+    if (!ray.intersectTriangle(points[a], points[b], points[c], false, hit)) continue
+    const distance = hit.distanceTo(ray.origin)
+    if (distance >= best) continue
+    best = distance
+    result = { x: hit.x, h: hit.y, d: hit.z, kind: detail[a * 3 + 2] }
+  }
+  return result
+}
+const front = (x, h) => probe([x, h, -10], [0, 0, 1])
+const top = (x, d) => probe([x, 50, d], [0, -1, 0])
+const close = (v, expected) => assert.ok(Math.abs(v - expected) < 0.02, `${v} vs ${expected}`)
+
+test('Sacred Heart: continuous pitched nave and lower paired flank ridges', () => {
+  assert.ok(position.every(Number.isFinite) && detail.every(Number.isFinite))
+  assert.ok(index.length <= 36000)
+  close(top(7.42, 30).h, 21.781)
+  close(top(4, 30).h, 19.353)
+  close(top(12, 30).h, 18.529)
+  for (const [x, d] of [[-1.5, 23.66], [16.5, 23.97]]) close(top(x, d).h, 16.39)
+  for (const [x, d] of [[-1.5, 34.18], [16.5, 34.45]]) close(top(x, d).h, 16.48)
+  close(top(-6.3, 45).h, 9.33)
+  close(top(16.4, 44).h, 8.2)
+  assert.equal(top(3.5, 52.4), undefined)
+})
+
+test('Sacred Heart: seven lights above twin doors and the stair climbs to the measured landing', () => {
+  for (let i = 0; i < 7; i++) {
+    const hit = front(4.23 + (i + 0.27) * 7.1 / 7, 11.7)
+    close(hit.d, 0.26)
+    assert.equal(hit.kind, 9.375)
+  }
+  for (const x of [6.23, 9.93]) {
+    close(front(x, 4.1).d, 0.49)
+    close(front(x + 0.5, 4.1).d, 0.59)
+    assert.ok(front(x + 1.45, 4.1).d < -0.16)
+  }
+  for (let i = 0; i < 17; i++) close(top(6, -1.67 - (i + 0.5) * 4.33 / 17).h, 3.1 * (1 - i / 17))
+  close(top(6, -0.9).h, 3.1)
+  assert.equal(top(6, -6.3), undefined)
+})
+
+test('Four drive windows sit behind the buttresses, over the stepped base', () => {
+  const side = (d, h) => probe([24, h, d], [-1, 0, 0])
+  for (const d of [2.51, 6.88, 11.2, 15.25]) {
+    const light = side(d + 0.19, 10.9)
+    assert.equal(light.kind, 9.375)
+    close(light.x, 14.34)
+  }
+  assert.ok(side(9, 10.9).x > 15)
+  assert.ok(side(12, 3).x - side(3, 3).x > 1.2)
+})

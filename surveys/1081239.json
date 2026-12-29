@@ -1,0 +1,207 @@
+{
+  "bin": 1081239,
+  "tile": [
+    4826,
+    6156
+  ],
+  "feature": 35826980,
+  "ring": [
+    [
+      8693,
+      -12587
+    ],
+    [
+      8714,
+      -12575
+    ],
+    [
+      8720,
+      -12586
+    ],
+    [
+      8736,
+      -12578
+    ],
+    [
+      8741,
+      -12588
+    ],
+    [
+      8729,
+      -12594
+    ],
+    [
+      8759,
+      -12649
+    ],
+    [
+      8771,
+      -12642
+    ],
+    [
+      8787,
+      -12672
+    ],
+    [
+      8788,
+      -12680
+    ],
+    [
+      8782,
+      -12683
+    ],
+    [
+      8776,
+      -12680
+    ],
+    [
+      8772,
+      -12682
+    ],
+    [
+      8770,
+      -12692
+    ],
+    [
+      8762,
+      -12696
+    ],
+    [
+      8752,
+      -12694
+    ],
+    [
+      8741,
+      -12674
+    ],
+    [
+      8737,
+      -12677
+    ],
+    [
+      8695,
+      -12600
+    ],
+    [
+      8699,
+      -12598
+    ]
+  ],
+  "bbl": 1014630005,
+  "address": "411 East 68th Street, Manhattan",
+  "identity": "Saint Catherine of Siena Catholic Church. Number 411 lies 1.68 m behind the narrow projecting front on this outline; the church point 19.54 m behind it. The high tower is set back on the right. Commons camera coordinates project about 20 m in front and 3 m right of the left jamb of the elevation. The recessed belfry on its right matches the distinct laser cluster.",
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "Metres from the left end of the East 68th Street frontage. x right, depth inward. Zero height at 14.58 m, median of 28 class 2 returns at 0<x<10.95, −7<depth<−2.",
+    "planes": [
+      14.597,
+      0.529,
+      0.009,
+      20.028,
+      -0.512,
+      -0.005
+    ],
+    "check": "Class 1 returns over 3 m; reserve every fifth input return before masking. Soft-L1 roof planes (0.08 m scale), h = a + bx + c·depth. Depths 1–53 m, x 0.4–4 and 6–10 trained on 224 and 287 points. Median absolute residuals 0.046 and 0.048 m on 55 and 71 reserved points, all within 0.5 m. Tower centre x 13–17 at depths 6.5–10 gives constant fit 23.31 m (18 training, 6 checks, median error 0.22 m); highest point in tower area 25.17. Rear right x 13.5–17 at 40–53 gives 6.74 m (61 training, 17 checks, median error 0.38 m).",
+    "openings": [
+      [
+        3.6,
+        1.12,
+        1.29,
+        5.2,
+        1.59
+      ],
+      [
+        7.43,
+        1.12,
+        1.29,
+        5.2,
+        1.59
+      ],
+      [
+        3.54,
+        7.78,
+        0.555,
+        13.28,
+        0.74
+      ],
+      [
+        5.48,
+        7.78,
+        0.853,
+        14.78,
+        1.01
+      ],
+      [
+        7.43,
+        7.78,
+        0.555,
+        13.25,
+        0.74
+      ]
+    ],
+    "photo": "Control rows [x,height,u,v]: four nominal wall corners at portal threshold and eave set the planar warp; stair height is estimated. Openings from left to right by register [centre, base, half-width, crown, rise] in metres. After overlay, shifted the side lights slightly and lowered the right crown 3 cm. The five back-projected crown positions are within 3 px of the recorded readings, not independent holdouts."
+  },
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Saint_Catherine_of_Siena%27s_Church,_Manhattan,_New_York,_US.jpg",
+      "credit": "Clyde Charles Brown",
+      "date": "2025-07-11",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        960
+      ],
+      "sha256": "c6b0a63c6593db38a093baedec59afcc12bb6e7e9a915c7fdc0a3e83febe8485",
+      "observed": "Front elevation of Saint Catherine of Siena’s Church. Red brick with a pale coping, pierced cross at peak. Three pointed stained-glass lights, wider and taller in the middle. Pale relief panels and a canopied crucifix with smaller figures. Paired stone portals, carved tympana over studded wooden double doors with narrow inset lights and dark hinges. Broad steps with central and side railings. Partly hidden square tower at right with two dark pointed arches, pale belts and inset crest.",
+      "controls": [
+        [
+          0,
+          15,
+          219,
+          218
+        ],
+        [
+          10.95,
+          15,
+          746,
+          215
+        ],
+        [
+          10.95,
+          1.12,
+          784,
+          883
+        ],
+        [
+          0,
+          1.12,
+          192,
+          889
+        ]
+      ],
+      "apices": [
+        [
+          388,
+          674
+        ],
+        [
+          588,
+          671
+        ],
+        [
+          389,
+          292
+        ],
+        [
+          483,
+          226
+        ],
+        [
+          579,
+          292
+        ]
+      ]
+    }
+  ],
+  "caveats": "Stair rise, relief profiles, door depth, glazing and colours approximate the single street photograph. Ornament and figures are silhouettes, not copies of tracery or sculpture. Tree and cars obscure the right return and part of the steps. No assignment of lower walls outside the matched footprint. Side walls, tower roof and rear transitions are schematic."
+}

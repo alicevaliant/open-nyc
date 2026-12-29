@@ -1,0 +1,66 @@
+{
+  "bin": 1047699,
+  "tile": [
+    4826,
+    6156
+  ],
+  "feature": 2646223300,
+  "ring": [
+    [
+      8637,
+      -16070
+    ],
+    [
+      8612,
+      -16025
+    ],
+    [
+      8632,
+      -16014
+    ],
+    [
+      8635,
+      -16020
+    ],
+    [
+      8651,
+      -16011
+    ],
+    [
+      8669,
+      -16045
+    ],
+    [
+      8660,
+      -16050
+    ],
+    [
+      8663,
+      -16056
+    ]
+  ],
+  "bbl": 1015130070,
+  "address": "1009 Park Avenue, Manhattan",
+  "identity": "BIN 1047699, BBL 1015130070. City record 1924, fourteen floors. The map places the long west face on Park just south of East 85th; the shorter building immediately to the north matches the left edge of the Park Avenue view. The photo identifies the address and the three arches above the cornice align with the high central roof returns.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:1009_Park_Avenue,_85th_Street,_Carnegie_Hill,_Upper_East_Side,_Manhattan.jpg",
+      "credit": "Deansfa",
+      "date": "2023-11-05",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "8f33c5d48259babf8f1ef51eba907cbd4704d2f6d64bf92a14dda3de84d7ec48",
+      "observed": "Eleven upper bays divided by dark horizontal sash bars. Pale rusticated base with framed third row, fourth-row band. Buff brick shaft with contrasting corner blocks and projecting air conditioners. Paired top rows between shallow piers and a relief frieze. Three arches on the inset structure above. Dark green canopy below a pediment, red-brown openings on either side, small dark door at left."
+    }
+  ],
+  "fit": {
+    "frame": "x along Park Avenue from north to south across the 23.30 m face, d into the footprint, y above grade. Viewer grade -0.68.",
+    "source": "USGS NY_NewYorkCity EPT depths 0–8; 133 class 2 points in 0 < x < 23.3 and -6 < d < 0 give a median 28.22 m.",
+    "roof": "Of 174 returns (excluding classes 2 and 7) in x=1–7, d=3.6–11.5 and x=16–21, d=3.6–8, 159 are within 0.25 m of 49.70 m; median absolute residual 0.05 m. Rear terrace 46.25 m median (63 in x=6–18, d=16–18). Front strips d=0.1–2.8: 49.15 m median on left (78 in x=1–11) vs 46.38 m on right (76 in x=13–22). Model split behind the continuous photographed cornice at 48.73 m. Pavilion cap set to 57.21 m (135 returns above 55 m in x=8–15, d=5.6–12.4, median 57.19 m). Higher central box 57.82 m median (30 returns, x=9.3–13, d=7–10).",
+    "controls": "Approximate camera registration using the two front corners near grade (170,560), (400,550) and cornice (181,129), (353,174), with paired window heads. Eye x=-5.60, y=1.91, d=-40.57, focal length 436 px, centre (250,397); photographic fit, not a surveyed eye. Fourteen rows. West sills refined from back-projections on the first bay (7.22 m at pixel 195,477; 10.64 m at 195,441; 43.92 m at 195,164). 1.93 m nominal horizontal pitch, 3.32 m upper spacing. Projected mesh nearly hides the three arches in this fit. Adding the two pavilion corners (231,123) and (271,133) shifts the fitted eye to (-8.93,1.00,-47.50), focal 505 px and centre (250,363); this shows the arches and misses the right cornice by about 6 px. Kept the scan heights."
+  },
+  "caveats": "Hedge, trees and street furniture obscure part of the base. Lower openings, entrance depth and ironwork approximated. North return is severely foreshortened; single window line inferred in depth. Hidden side and rear openings omitted. Roof steps and details simplified; scan and photograph are different observations."
+}

@@ -1,0 +1,177 @@
+{
+  "bin": 1047024,
+  "tile": [
+    4826,
+    6155
+  ],
+  "feature": 35832070,
+  "ring": [
+    [
+      9110,
+      -17120
+    ],
+    [
+      9133,
+      -17161
+    ],
+    [
+      9123,
+      -17166
+    ],
+    [
+      9129,
+      -17168
+    ],
+    [
+      9133,
+      -17175
+    ],
+    [
+      9132,
+      -17178
+    ],
+    [
+      9125,
+      -17182
+    ],
+    [
+      9125,
+      -17184
+    ],
+    [
+      9062,
+      -17220
+    ],
+    [
+      9031,
+      -17164
+    ]
+  ],
+  "bbl": 1015030031,
+  "address": "1140 Park Avenue, Manhattan",
+  "identity": "Brick Presbyterian Church. The city footprint is the stepped 1940 outline at 1140 Park. Its east-facing nave and inset uptown wing match the photograph, the paired roof ridges and the laser tower center. Other rings sharing the 18 m feature ID do not share this BIN and outline.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:The_Brick_Presbyterian_Church,_NYC,_2003.tif",
+      "credit": "EditorE92 at English Wikipedia; Wikimedia Commons crop by Sebastian Wallroth",
+      "date": "2003-09-29",
+      "license": "CC BY-SA 3.0",
+      "sha256": "32300b1117b45cd9d9fad9a02bd3bf9731e00173c67a0e53bcbebbd0885d4242",
+      "size": [
+        500,
+        764
+      ],
+      "observed": "Elevated view looking west and slightly downtown. Two light round columns between four brick pilasters; three recesses behind with pale doors below arched divided lights. Shield and two swags inside a triangular pediment, slate roof. Square brick tower with clock, urns, pale chamfered stages with louvers then glazed arches, bell-shaped cap with gold-colored orb and vane. Smaller door and oculus set back to the right. Foliage obscures most of the wing and lower corners.",
+      "controls": [
+        [
+          0,
+          0,
+          13.4,
+          0,
+          505
+        ],
+        [
+          21.28,
+          0,
+          13.23,
+          307,
+          523
+        ],
+        [
+          10.46,
+          0,
+          18.38,
+          137,
+          426
+        ],
+        [
+          0,
+          0.9,
+          0,
+          7,
+          697
+        ],
+        [
+          21.28,
+          0.9,
+          0,
+          300,
+          728
+        ],
+        [
+          21.3,
+          41,
+          13.23,
+          416,
+          460
+        ],
+        [
+          10.46,
+          41,
+          18.38,
+          354,
+          407
+        ],
+        [
+          7.35,
+          3.3,
+          23.45,
+          119,
+          346
+        ],
+        [
+          13.48,
+          3.3,
+          23.45,
+          203,
+          347
+        ],
+        [
+          13.48,
+          9.25,
+          23.45,
+          238,
+          347
+        ],
+        [
+          10.45,
+          3.3,
+          21.08,
+          161,
+          380
+        ],
+        [
+          10.45,
+          3.5,
+          30.65,
+          164,
+          232
+        ],
+        [
+          10.45,
+          3.9,
+          36.25,
+          168,
+          148
+        ],
+        [
+          10.4,
+          6.23,
+          44.71,
+          181,
+          24
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "frame": "Controls [uptown, depth, height, pixel x, pixel y] in metres from first front corner and pixels from upper left.",
+    "projection": "Robust perspective fit. Median residual 2.55 px across 14 targets; largest 26.54 px at uncertain rear eave. Packed overlay checked against tower levels, entry axes, shield and wing: shifted small door uptown 0.22 m and right bay 0.18 m toward center. Column bases near (113,711), (177,720); arch spring at 8.98 m.",
+    "roof": "USGS NY_NewYorkCity EPT, levels 0–8. Median 31.44 m from 64 class-2 returns in x=0–20 and 0–6 m in front. Outward eaves 13.40 and 13.23, ridge x=10.46 at 18.38 m. Two fitted cross slopes +0.476 and -0.476. Depth 11–39 m, x 0.8–9.9 and 11.5–20.5, heights 12–19 m. Withheld floor(depth) divisible by five: 144 and 132 points, median absolute errors 0.05 and 0.06 m, all within 0.5 m against simplified slope equations. Tower return clusters 23–24, 30–31 and 36–37 m; highest within tower 44.71. Side roof lower ridge near 10 m before flat 8.36 m interval at depth 28–34 and rear rise to about 11.14 m.",
+    "controls": "Photo preview of TIFF. Two roof rear corners estimated owing to overlapping roof lines, ground contacts partly obscured."
+  },
+  "caveats": [
+    "Single 2003 view, not current conditions. Grade rises roughly 0.8 m across the façade; the model uses one local sidewalk datum.",
+    "Roof holdout covers nave interior only. Wing and rear levels simplified, hidden walls plain. Recess, steps, relief, clock marks and repeated tower faces inferred."
+  ]
+}

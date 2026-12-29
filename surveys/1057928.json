@@ -1,0 +1,309 @@
+{
+  "bin": 1057928,
+  "tile": [
+    4826,
+    6154
+  ],
+  "feature": 36237280,
+  "ring": [
+    [
+      10709,
+      -23909
+    ],
+    [
+      10681,
+      -23857
+    ],
+    [
+      10680,
+      -23858
+    ],
+    [
+      10676,
+      -23851
+    ],
+    [
+      10688,
+      -23844
+    ],
+    [
+      10690,
+      -23847
+    ],
+    [
+      10694,
+      -23845
+    ],
+    [
+      10696,
+      -23839
+    ],
+    [
+      10710,
+      -23832
+    ],
+    [
+      10716,
+      -23833
+    ],
+    [
+      10730,
+      -23825
+    ],
+    [
+      10729,
+      -23824
+    ],
+    [
+      10736,
+      -23820
+    ],
+    [
+      10752,
+      -23848
+    ],
+    [
+      10745,
+      -23852
+    ],
+    [
+      10760,
+      -23880
+    ]
+  ],
+  "address": "2161 Adam Clayton Powell Jr. Boulevard / 151 West 128th Street, Manhattan",
+  "bbl": "1019130001",
+  "identity": "Metropolitan Baptist Church. The Commons description names the West 128th Street address and locates the church east of Adam Clayton Powell Jr. Boulevard. The photograph’s camera geotag projects southwest of this lot (x=44.96, depth=−23.14 in the local frame), facing the boulevard elevation and south return. BIN 1057928 is the mapped corner shell on lot 1019130001 with boulevard address 2161. The west gable, two turret peaks, transverse ridge, lower southwest wing and secondary gable on 128th agree with that orientation.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Metropolitan_Baptist_Church_151_West_128th_Street.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2014-03-29",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "size": [
+        960,
+        772
+      ],
+      "sha256": "e14578dfe53f7acaa0831b819fad6226b69bbbae532c97543d6bb77bbf778547",
+      "observed": "Southwest view of Metropolitan Baptist Church. West face: a steep gable with cross, narrow upper marks, circular dark opening under a pointed hood, contrasting horizontal bands, five lancets and red doors up stairs. Two round turrets with open-looking arcades, ringed conical roofs and crosses. Crossed dark slate roof. Return on 128th: red base, projecting pointed doorway, upper paired blind openings and a second steep stone gable with a round light and five pale recessed lancets. A leafless tree obscures much of each circular opening. Cars and traffic equipment interrupt the base.",
+      "west": {
+        "controls": [
+          [
+            3.8,
+            0,
+            102,
+            697
+          ],
+          [
+            18.2,
+            0,
+            333,
+            715
+          ],
+          [
+            18.2,
+            26.7,
+            357,
+            43
+          ],
+          [
+            3.8,
+            26.7,
+            140,
+            149
+          ]
+        ],
+        "checks": [
+          [
+            11.1,
+            26.94,
+            242,
+            79
+          ],
+          [
+            11.1,
+            28.82,
+            243,
+            30
+          ],
+          [
+            7.9,
+            4.61,
+            164,
+            594
+          ],
+          [
+            13.46,
+            4.61,
+            251,
+            594
+          ],
+          [
+            11.1,
+            11.95,
+            220,
+            420
+          ],
+          [
+            11.1,
+            9.48,
+            220,
+            485
+          ],
+          [
+            20.83,
+            5.21,
+            394,
+            563
+          ],
+          [
+            7.9,
+            1.97,
+            159,
+            656
+          ]
+        ],
+        "errorsPx": [
+          16.8,
+          27.1,
+          0.5,
+          2.6,
+          2,
+          7.5,
+          7.6,
+          2
+        ]
+      },
+      "south": {
+        "controls": [
+          [
+            9.84,
+            0,
+            799,
+            713
+          ],
+          [
+            16.92,
+            0,
+            870,
+            700
+          ],
+          [
+            16.92,
+            10.36,
+            849,
+            448
+          ],
+          [
+            9.84,
+            10.36,
+            784,
+            433
+          ]
+        ],
+        "checks": [
+          [
+            13.54,
+            4.65,
+            831,
+            578
+          ],
+          [
+            13.54,
+            1.87,
+            832,
+            654
+          ],
+          [
+            11.44,
+            4.65,
+            810,
+            579
+          ],
+          [
+            15.64,
+            4.65,
+            851,
+            579
+          ]
+        ],
+        "errorsPx": [
+          2.3,
+          2.5,
+          1.5,
+          2.4
+        ]
+      },
+      "projection": "Four-point local plane overlays. Controls and checks are [x,height,u,v] with x in metres from the north corner along the boulevard, or depth east from that façade for the chapel. Pixel origin top left. The corrected five-lancet group on the chapel uses a local transform instead of the whole stepped return (centre offset about 20 px), head 4.65 rather than 5.09 m. The west circular opening was lowered from 12.5 to 11.95 m. These checks use the same image as the fit. The upper points are less reliable (west finial error 27 px); the model retains the 28.82 m height measured near the centre."
+    }
+  ],
+  "fit": {
+    "lidar": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NY_NewYorkCity/",
+    "frame": "Metres along the boulevard south from ring[0] and inward east. Heights above 8.10 m median of 132 class-2 ground samples, 1≤x<22, −5≤d<−1. Some low outliers. A wider 1≤x<25 window gives 8.09 m (p10–90 7.97 to 8.17). Flattened at deck −0.68 m.",
+    "roof": "Returns on the two steep slopes are particularly sparse. Ridge bands: median 25.76 m over 36 returns at 10.83≤x<11.52, 1.1≤d<25 and 25.78 m over 17 at 3.5≤x<21, 13.1≤d<13.7. Intersect pitched roofs at height 25.78, on x=11.1 and d=13.37 respectively. A hit at x=11.06, d=0.62 reaches 28.82 m; flanking returns at (3.93,0.88) and (18.28,0.48) reach at least 25.41 m and 23.21 m. Lower south ridge at d≈13.1 reaches about 15.9 m.",
+    "check": "In-sample comparison to roof planes before trim: [xmin,xmax,dmin,dmax,number,median absolute residual m,number within 0.5 m]. Rows overlap. The ridges fit better than the low stepped roofs; the mixed last row includes the valleys. No value assigned to unobserved slope area.",
+    "rows": [
+      [
+        10.83,
+        11.52,
+        1.1,
+        25,
+        36,
+        0.235,
+        33
+      ],
+      [
+        3.5,
+        21,
+        13.1,
+        13.7,
+        17,
+        0.172,
+        16
+      ],
+      [
+        20,
+        29,
+        0.4,
+        2.8,
+        64,
+        0.24,
+        52
+      ],
+      [
+        29.41,
+        30.42,
+        10.1,
+        16.4,
+        11,
+        0.393,
+        8
+      ],
+      [
+        3.82,
+        18.38,
+        1,
+        25.6,
+        97,
+        0.248,
+        81
+      ],
+      [
+        1,
+        25,
+        0.3,
+        25.8,
+        488,
+        0.333,
+        320
+      ]
+    ],
+    "packedCheck": "On the final packed triangles, vertical rays from 50 m using the same return subsets in order: counts within 0.50 m are 33, 17, 52, 7, 81 and 322 respectively. Mixed-area median absolute error 0.330 m."
+  },
+  "caveats": [
+    "The steep roof faces, hip and spire profiles interpolate between sparse laser observations. The main and secondary gables are not equally resolved.",
+    "A single 2014 view supplies both elevations. Tracery, blind openings, sandstone courses, red thresholds and stair counts are approximations. Rear and obscured walls are simplified.",
+    "The southwest in-city view clears the boulevard gable and both turrets. Foliage partially covers the chapel and cars mask portions of the red base."
+  ]
+}

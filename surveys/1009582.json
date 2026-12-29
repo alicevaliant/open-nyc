@@ -1,0 +1,257 @@
+{
+  "bin": 1009582,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 33404480,
+  "ring": [
+    [
+      1646,
+      -5017
+    ],
+    [
+      1653,
+      -5031
+    ],
+    [
+      1659,
+      -5027
+    ],
+    [
+      1667,
+      -5042
+    ],
+    [
+      1661,
+      -5045
+    ],
+    [
+      1669,
+      -5059
+    ],
+    [
+      1574,
+      -5111
+    ],
+    [
+      1557,
+      -5081
+    ],
+    [
+      1586,
+      -5065
+    ],
+    [
+      1558,
+      -5014
+    ],
+    [
+      1604,
+      -4988
+    ],
+    [
+      1609,
+      -4998
+    ],
+    [
+      1605,
+      -5000
+    ],
+    [
+      1609,
+      -5006
+    ],
+    [
+      1591,
+      -5017
+    ],
+    [
+      1601,
+      -5034
+    ],
+    [
+      1604,
+      -5033
+    ],
+    [
+      1607,
+      -5039
+    ]
+  ],
+  "bbl": "1005750048",
+  "address": "50 Fifth Avenue, Manhattan",
+  "identity": "The Commons caption gives First Presbyterian Church at 48 Fifth Avenue between West 11th and 12th. The tile places house number 48 and the named church together at [1622,-5052] within this footprint. The NYC record matched to the same shell uses 50 5 AVE and BBL 1005750048. The distinctive projecting square bell tower, long pitched nave, south buttresses and their spacing agree with the scan.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:First_Presbyterian_Church_from_south.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2011-03-25",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        636
+      ],
+      "sha256": "421c204fc2195909df30a5e78e86d4f3c5f855b829c5fd92404d99ba5543eb9e",
+      "observed": "South corner: variegated brown stone, three high green lights under a single arch on each of the two visible tower faces; two paired louver openings above each; alternating low and tall merlons, smaller central spike between octagonal corner pinnacles. Four tall lancet groups along the near aisle, long crossed lattice above them and under tower windows; away from the tower a lower wing cuts across this view. Bare branches and traffic obscure the base.",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  ],
+  "fit": {
+    "frame": "Metres x from ring[0] toward West 12th perpendicular to ring[5]–ring[6], d into lot parallel to that edge, y above grade.",
+    "laser": "USGS laser, class 2 median 9.82 m (239 points, -8<x<23 and -12<d<-5). On the nave (1<x<20, 7<d<33), approximate y=18.96-0.695|x-10.45|. Of 1,288 returns, 294 in strips floor(d) mod 5 = 2 have median absolute discrepancy 0.121 m and 280 within 0.5 m. Spatial diagnostic, not blind. Tower deck 38.76 m (101 returns in 7.4<x<13.5, -1.8<d<4.8); two tips reach 47.82 and 47.80 m. Cross ridge strip -19<x<-3, 28<d<30 median 16.50 m (87), low rear 7<x<21,43<d<48 median 9.16 m (176), mixed with higher edge.",
+    "photo": "Projection fit on [x,d,y,u,v] marks: subtract apparent eye, then across=x cos(a)-d sin(a), forward=x sin(a)+d cos(a). Pixel u=u0+fu(across+s*y)/forward; v=v0-fv*y/forward. Rechecking tower belt heights against pointed heads put them at 31 and 40.54 m, not at the roof deck. Aisle heads at 11.12 m, versus 10.1 in first isotropic fit. Median final mark discrepancy 4.80 px, largest 7.78 px. Adjusted perspective, not a physical camera location or independent accuracy check.",
+    "projection": {
+      "eye": [
+        -41.8088,
+        -32.4533,
+        0.3701
+      ],
+      "a": 0.926748,
+      "s": -0.003541,
+      "fu": 733.786,
+      "fv": 666.09,
+      "u0": 316.923,
+      "v0": 573.85
+    },
+    "controls": [
+      [
+        6.51,
+        -2.82,
+        48,
+        379,
+        16
+      ],
+      [
+        6.51,
+        5.28,
+        48,
+        304,
+        55
+      ],
+      [
+        14.61,
+        -2.82,
+        48,
+        429,
+        64
+      ],
+      [
+        6.51,
+        -2.82,
+        40.54,
+        382,
+        104
+      ],
+      [
+        6.51,
+        5.28,
+        40.54,
+        303,
+        141
+      ],
+      [
+        14.61,
+        -2.82,
+        40.54,
+        435,
+        149
+      ],
+      [
+        6.51,
+        1.23,
+        29.34,
+        343,
+        245
+      ],
+      [
+        6.51,
+        3.255,
+        37.15,
+        326,
+        163
+      ],
+      [
+        6.51,
+        -0.795,
+        37.15,
+        363,
+        149
+      ],
+      [
+        6.51,
+        1.23,
+        19.86,
+        343,
+        353
+      ],
+      [
+        0,
+        0.26,
+        21.65,
+        301,
+        302
+      ],
+      [
+        0,
+        6.05,
+        20.26,
+        243,
+        332
+      ],
+      [
+        0,
+        10.7,
+        20.26,
+        201,
+        350
+      ],
+      [
+        0,
+        15.4,
+        20.26,
+        161,
+        362
+      ],
+      [
+        0,
+        20.1,
+        20.26,
+        130,
+        376
+      ],
+      [
+        0,
+        8.375,
+        11.12,
+        218,
+        453
+      ],
+      [
+        0,
+        13.05,
+        11.12,
+        175,
+        455
+      ],
+      [
+        0,
+        17.75,
+        11.12,
+        137,
+        462
+      ],
+      [
+        3.255,
+        0.26,
+        10.94,
+        333,
+        449
+      ]
+    ]
+  },
+  "caveats": [
+    "Gothic tracery, pinnacles and mottled ashlar simplified; north and west belfry repeats inferred. Dark portal stands in for the partly hidden entry.",
+    "Roof and tower sides squared to their measured axes within an irregular ring. Far elevations, rear extension and cross wing modeled as stepped masses. No recreation of fence, vehicles or landscaping."
+  ]
+}

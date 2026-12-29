@@ -1,0 +1,206 @@
+{
+  "bin": 1031642,
+  "tile": [
+    4825,
+    6155
+  ],
+  "feature": 36193470,
+  "ring": [
+    [
+      6735,
+      -18844
+    ],
+    [
+      6779,
+      -18820
+    ],
+    [
+      6789,
+      -18837
+    ],
+    [
+      6777,
+      -18844
+    ],
+    [
+      6787,
+      -18860
+    ],
+    [
+      6798,
+      -18854
+    ],
+    [
+      6807,
+      -18870
+    ],
+    [
+      6749,
+      -18902
+    ],
+    [
+      6742,
+      -18890
+    ],
+    [
+      6757,
+      -18882
+    ],
+    [
+      6754,
+      -18878
+    ],
+    [
+      6766,
+      -18872
+    ],
+    [
+      6757,
+      -18855
+    ],
+    [
+      6745,
+      -18862
+    ]
+  ],
+  "bbl": "1012070015",
+  "address": "37 West 93rd Street, Manhattan",
+  "fit": {
+    "roof": 27.575,
+    "parapet": 28.835,
+    "bulkhead": 30.56,
+    "tank": [
+      8.83,
+      23.78,
+      1.61,
+      36.285,
+      0.726
+    ],
+    "ground": "USGS NY_NewYorkCity EPT, metres right and inward from street left. Class 2 returns x 0–22.684 and depth −6 to −1: n=128, median 35.835 m, 5–95% 35.73–35.97. The rear yard is lower, not the sidewalk datum.",
+    "roofCheck": "Reserve cells with (floor(x)+3 floor(depth)) mod 5 = 0. Interior union [1,22,1,8], [12,16,8,18] and [−6,22,21,25] less x 5–11 in rear patch, as [x0,x1,depth0,depth1]. Training median 27.575 m (527 returns), held-out median absolute residual 0.07 m (126 returns; all within 0.5 m). At x 0–22.684 and depth −0.5 to 0.2, front parapet median 28.835 m over 21 returns above 63.7 m elevation. Bulkhead median 30.56 m, 34 returns in [6.5,10.5,15.5,20]. Rear cone least-squares fit on 15 returns above 69 m elevation near tank (mean absolute residual 0.07 m); tuple centre x, depth, radius to farthest sample, apex, fall per metre. Upper features descriptive only.",
+    "bays": [
+      3.05,
+      7.38,
+      10.06,
+      13.53,
+      16.22,
+      19.72,
+      22.42,
+      26.82
+    ],
+    "floors": [
+      [
+        1.38,
+        3.87
+      ],
+      [
+        5,
+        7.67
+      ],
+      [
+        9.22,
+        11.2
+      ],
+      [
+        12.64,
+        14.7
+      ],
+      [
+        16.05,
+        18.11
+      ],
+      [
+        19.49,
+        21.47
+      ],
+      [
+        22.85,
+        24.91
+      ],
+      [
+        26.23,
+        28.28
+      ]
+    ],
+    "drawing": [
+      29.98,
+      31.02
+    ],
+    "wallCornersPx": [
+      [
+        598,
+        313
+      ],
+      [
+        749,
+        129
+      ],
+      [
+        746,
+        658
+      ],
+      [
+        597,
+        636
+      ]
+    ],
+    "controls": [
+      [
+        26.82,
+        26.23,
+        725,
+        239
+      ],
+      [
+        26.82,
+        19.49,
+        724,
+        353
+      ],
+      [
+        19.72,
+        12.64,
+        679,
+        471
+      ],
+      [
+        22.42,
+        5,
+        694,
+        576
+      ],
+      [
+        3.05,
+        12.64,
+        605,
+        503
+      ],
+      [
+        26.82,
+        1.38,
+        726,
+        635
+      ]
+    ],
+    "projection": "Rectify to drawing width and height, scaled to 22.684 × 28.835 m. Bays are centre abscissae, floors are sill and head ordinates from grade in drawing units. End lights half-width 1.39, others 0.71. Wall corners estimated behind cornice and neighboring steps. Raising right top corner from pixel y=140 to 129 reduced apparent slope of the upper courses. Projected sill controls [drawing x,y,photo x,y] differ by 1–4.7 px except the sixth-tier right sill: 9 px against a mark near the trim below. Far side strongly foreshortened."
+  },
+  "identity": "The 1910 NYPL scan captions 37–43 West Ninety-third Street, explicitly eight stories, above the flanking row houses. City BIN 1031642 at 37 W 93 ST has eight floors. The exact tile part runs 22.684 m along West 93rd, about 8.6 m to its centerline. The broader opposite bar is across the midblock yards, not the photographed face. City record year 1920 conflicts with this earlier plate; the dates do not establish construction or subsequent alterations.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:The_Norman._Nos._37-43_West_Ninety-third_Street_(NYPL_b11389518-417259).jpg",
+      "credit": "The World, New York; scan by New York Public Library, Image ID 417259 (photographer unidentified)",
+      "date": "1910",
+      "license": "Public domain (US, PD-scan / pre-1931 original)",
+      "sha256": "72a9eeee3948e693a49ddd78a8b5d9fb51e827f2b7ea3345a2aec8692d582a01",
+      "size": [
+        960,
+        838
+      ],
+      "observed": "The Norman, album plate 36B. Two-story rusticated base, centrally pedimented door with round ornament, paired brackets along broad belt. Tripartite-looking outer windows flank three pairs of singles; two projecting railed balconies above third tier. Five groups of round-headed trim below a deep cornice. Right return exposed above row house, apparently blind. Plate describes limestone, buff brick and terra cotta; photograph monochrome."
+    }
+  ],
+  "caveats": [
+    "Historical street elevation with laser-era roof, not a survey of current windows, balconies or ornament.",
+    "Door recess, medallion, bracket profiles, railing divisions and colours estimated. Tank drum and supports inferred from cap, minor rooftop items omitted. Rear and court walls plain."
+  ]
+}

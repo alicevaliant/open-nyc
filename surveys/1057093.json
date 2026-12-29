@@ -1,0 +1,153 @@
+{
+  "bin": 1057093,
+  "tile": [
+    4825,
+    6154
+  ],
+  "feature": 36229560,
+  "ring": [
+    [
+      5914,
+      -20702
+    ],
+    [
+      5867,
+      -20728
+    ],
+    [
+      5857,
+      -20709
+    ],
+    [
+      5870,
+      -20702
+    ],
+    [
+      5861,
+      -20686
+    ],
+    [
+      5848,
+      -20693
+    ],
+    [
+      5839,
+      -20677
+    ],
+    [
+      5886,
+      -20651
+    ],
+    [
+      5894,
+      -20666
+    ],
+    [
+      5882,
+      -20673
+    ],
+    [
+      5891,
+      -20690
+    ],
+    [
+      5903,
+      -20683
+    ]
+  ],
+  "bbl": 1018887502,
+  "address": "314 West 100th Street, Manhattan",
+  "identity": "The Commons caption names The Chateaux and the precise Manhattan address. The city record gives eight stories, BBL 1018887502. One H-plan ring matches its footprint, although another building shares feature 36229560. The 24.31 m wall nearest the West 100th Street line faces north-northwest. The camera looks obliquely eastward from the opposite sidewalk; the farther left neighbor is darker, and the pale wall with wider, unpaired windows at right is separate.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:The_Chateaux,_314_West_100th_Street,_Upper_West_Side,_Manhattan,_New_York.jpg",
+      "credit": "Deansfa",
+      "date": "2017-12-25",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "ff7650839f4dceafad759d09126365ddac44c505131541b9cf3bac094b5f048c",
+      "observed": "Eight stories. Pale rusticated two-level base with barred paired openings, tall central surround, two lights beside a dark glazed portal. Four middle ranks between ledges, larger paired openings outboard, narrower central group of four with dark patterned spandrels. Bracketed iron balconies span the center above the fourth story; smaller ones over side bays. Two upper tiers under a deep dark cornice, with round heads visible on the last. Branches cross the windows and parked vehicles hide the threshold.",
+      "controlsPx": [
+        [
+          168,
+          181
+        ],
+        [
+          394,
+          -64
+        ],
+        [
+          447,
+          559
+        ],
+        [
+          155,
+          532
+        ]
+      ],
+      "controls": "Top corners below projection assumed at 28.05 m, then right and left grade estimates. Upper right extrapolated above frame. Rectification 580 \u00d7 680. Center four middle sashes near x 216, 267, 317, 367; lower belt around row 495, long central railing platform at 324, upper belt near 155. Spot checks in original pixels at opening centers about a metre above the sills.",
+      "checksPx": [
+        [
+          201,
+          342
+        ],
+        [
+          261,
+          321
+        ],
+        [
+          287,
+          304
+        ],
+        [
+          324,
+          344
+        ],
+        [
+          262,
+          256
+        ],
+        [
+          331,
+          424
+        ],
+        [
+          387,
+          490
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "roof": 27.47,
+    "parapet": 28.76,
+    "levels": [
+      1.35,
+      4.62,
+      8.17,
+      11.28,
+      14.9,
+      18.22,
+      21.92,
+      25.06
+    ],
+    "axes": [
+      2.64,
+      6.13,
+      9.07,
+      11.2,
+      13.31,
+      15.39,
+      18.45,
+      21.77
+    ],
+    "laser": "USGS NY_NewYorkCity: subtract 30.30 m median of 75 class 2 points 1\u20136 m outside street face; leftmost and rightmost four metres have medians 30.92 and 29.62 m. The model uses a single central grade. Of 433 class 1 roof returns 1.2 < x < 23, 1.3 < d < 25 m with d < 8.5 or d > 19.7 or 7.5 < x < 16.4, reserve 2 m squares where floor(x/2) + 2 floor(d/2) is divisible by five. Fit median 27.47 m on remainder; 84 withheld, median absolute error .06 m and 90% within half a metre. Median 28.76 m across 65 front returns above 27.7 m and within \u2212.5 to 1.1 m depth. High points around (8.6,15) at 35\u201336 m and (15.5,19) at 33\u201335 m above a roughly 30 m enclosure."
+  },
+  "caveats": [
+    "A tree, scaffolding and parked vehicles interrupt the oblique view; symmetric completion of obscured bays, upper-right corner, threshold and decorative relief inferred.",
+    "Laser highs represented as simple equipment envelopes; no roof equipment, side court or rear details read from the photograph. The actual falling sidewalk is not modeled."
+  ]
+}

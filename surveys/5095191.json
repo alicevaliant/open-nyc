@@ -1,0 +1,96 @@
+{
+  "bin": 5095191,
+  "tile": [
+    4817,
+    6165
+  ],
+  "feature": 2472776242,
+  "ring": [
+    [
+      -25634,
+      24031
+    ],
+    [
+      -25629,
+      23998
+    ],
+    [
+      -25621,
+      23992
+    ],
+    [
+      -25633,
+      23975
+    ],
+    [
+      -25680,
+      23968
+    ],
+    [
+      -25688,
+      23974
+    ],
+    [
+      -25694,
+      24009
+    ],
+    [
+      -25697,
+      24008
+    ],
+    [
+      -25698,
+      24014
+    ],
+    [
+      -25696,
+      24017
+    ],
+    [
+      -25699,
+      24018
+    ],
+    [
+      -25700,
+      24024
+    ],
+    [
+      -25694,
+      24033
+    ],
+    [
+      -25689,
+      24029
+    ],
+    [
+      -25643,
+      24037
+    ]
+  ],
+  "bbl": "5004720164",
+  "address": "366 Watchogue Road, Staten Island",
+  "identity": "Church of the Holy Family. Same address, one-story 1988 NYC footprint with the distinctive flared corner to the right of the east gable, matched to one OpenFreeMap shell. EXIF coordinates put the camera in the drive at x=14.85 z=17.28 looking west as captioned; separate buildings to the south excluded.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Holy_Family_RCC_Staten_Island_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2017-06-28",
+      "license": "CC0 1.0",
+      "sha256": "4a10db7610e77edbe924fa4c929a865e851e4b4fd39767337dcabfa971f001db",
+      "size": [
+        960,
+        720
+      ],
+      "observed": "Cross above a low brick gable. Three narrow lights left of a deep dark glazed entrance with four leaves and upper transom. A pale band continues onto the folded right wall. Three tall panes following gable with intermediate division in center, lower cross bar across all three. Divided corner glass, crossing roof, pyramidal cap over a lit drum."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. Metres from ring[0] to ring[1] on the east gable, z out to the drive.",
+    "ground": "Class 2 in (1,13) × (1,5): 32 returns median 14.915 m, p10–90 14.85–14.98 m. Heights relative to this apron, not the Watchogue Road lawn about 2 m lower.",
+    "levels": "Non-ground returns in open x,z rectangles: rear corner (−1,4) × (−29.6,−28.3) 14 at median 4.03 m. Hold out (floor(x)+2 floor(z)) mod 5, predict each fold by median of remaining points: median absolute error 0.10 m, 13/14 within 0.5 m. Entry projection (16.5,19) × (0,2) 15 returns, 13 at 3.80–4.20 m.",
+    "center": "(7,14) × (−18,−10) contains only 15 returns. Three in (10,11.5) × (−15,−13.9) at 17.77–17.94 m. Remaining 12 near 10.2 m. East gable returns at x=7.95 and 13.57 reach 7.48 and 7.78 m. The dark roof between these anchors is mostly unsampled. Pitches inferred, not independently tested.",
+    "packed": "Central 15 returns vs highest packed triangle: median absolute residual 0.115 m; 14/15 within 0.5 m after reducing the oversized roof cap and inserting a shoulder at 10.23 m. In sample, not a whole-roof score.",
+    "projection": "960 × 720 approximate pinhole with 678 px focal length from (18.55,1.08,18.80) m, fitted to roof peaks, returns and threshold. Gable top (384,171), tower (485,148), folded wall (616,343) within 5 px. Threshold center less certain: nominal (10.9,0,0) landed 20 px left. Shifted door 0.20 m right after overlay. Read upper glass at (298,365) to (448,365), head (384,198), three narrow lights near u=111,174,237; secondary wing window at u=765–837."
+  },
+  "caveats": "One east view. Ground falls toward Watchogue; displayed at uniform grade, with lower corner glass shortened. Hidden walls unfenestrated. Apex, porch and low roof heights constrained by sparse returns but exact planes, side and rear roof intersections, drum depth, sash and opening recesses estimated. No movable furniture, flag, planting or drive lettering."
+}

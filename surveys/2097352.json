@@ -1,0 +1,222 @@
+{
+  "bin": 2097352,
+  "tile": [
+    4830,
+    6152
+  ],
+  "feature": 2818387390,
+  "ring": [
+    [
+      28027,
+      -31496
+    ],
+    [
+      27978,
+      -31499
+    ],
+    [
+      27977,
+      -31484
+    ],
+    [
+      27979,
+      -31484
+    ],
+    [
+      27978,
+      -31455
+    ],
+    [
+      27968,
+      -31456
+    ],
+    [
+      27967,
+      -31430
+    ],
+    [
+      27970,
+      -31430
+    ],
+    [
+      27968,
+      -31399
+    ],
+    [
+      27975,
+      -31398
+    ],
+    [
+      27975,
+      -31401
+    ],
+    [
+      28020,
+      -31398
+    ],
+    [
+      28022,
+      -31427
+    ],
+    [
+      28032,
+      -31426
+    ],
+    [
+      28033,
+      -31452
+    ],
+    [
+      28022,
+      -31452
+    ],
+    [
+      28024,
+      -31481
+    ],
+    [
+      28026,
+      -31481
+    ]
+  ],
+  "bbl": 2039580080,
+  "address": "Saint Raymond Catholic Church, Bronx",
+  "identity": "The Saint Raymond Catholic Church POI and number 1759 share [28000,−31441] within the cruciform OFM shell. NYC BIN 2097352 on BBL 2039580080 matches the arms and staggered rear. Photographed from East Tremont Avenue to the north; the right return and west transept are visible, while the 1757 building abuts the rear. The short edge between the towers faces the avenue.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:StRaymondChurch221_2011.JPG",
+      "sha256": "9bd3715a4093e7c7095d1183304805410efd308e783e615bb0059b27ecc79791",
+      "credit": "TheBronxNYC",
+      "date": "2011-02-21",
+      "license": "CC BY 3.0 Unported (https://creativecommons.org/licenses/by/3.0/)",
+      "size": [
+        960,
+        720
+      ],
+      "observed": "Winter view of a buff masonry front. Three dark paired doors beneath separate round arches; five panels below a deeply framed rose with twelve outer roundels, a wheel and two spandrel lights. Each tower has paired lancets at the base, two stacked pairs above the patterned band and an open circular belfry over a square clock stage. Stepped cornice with closely spaced brackets and triangular central peak. Paired lights repeat on the near return; west arm has a tall round-head and a small rosette, with much of it behind a tree. Fence, plantings and snow obscure stair edges.",
+      "controlsXYOutUV": [
+        [
+          0,
+          18.45,
+          0,
+          270,
+          331
+        ],
+        [
+          22.219,
+          18.45,
+          0,
+          536,
+          302
+        ],
+        [
+          11.1,
+          21.45,
+          0,
+          397,
+          277
+        ],
+        [
+          11.1,
+          1.5,
+          0.35,
+          396,
+          564
+        ],
+        [
+          3.45,
+          30.25,
+          -3.45,
+          331,
+          179
+        ],
+        [
+          18.75,
+          30.25,
+          -3.45,
+          510,
+          149
+        ],
+        [
+          0,
+          8,
+          0,
+          265,
+          472
+        ],
+        [
+          22.22,
+          8,
+          0,
+          544,
+          459
+        ],
+        [
+          22.25,
+          18.45,
+          -6.8,
+          569,
+          315
+        ],
+        [
+          22.25,
+          8,
+          -6.8,
+          573,
+          468
+        ]
+      ],
+      "headsPx": [
+        [
+          306,
+          366
+        ],
+        [
+          497,
+          347
+        ],
+        [
+          304,
+          499
+        ],
+        [
+          498,
+          490
+        ],
+        [
+          361,
+          498
+        ],
+        [
+          395,
+          496
+        ],
+        [
+          433,
+          495
+        ]
+      ],
+      "overlay": "Pinhole fit using cornices, ridge, threshold, caps and return (x, height, outward, pixel x and y), image center principal point. Overlaid packed glazing, caps and front details. Raised west high arch 0.32 m, adjusted east openings. Seven inner arch peaks (upper pair, lower pair, three portals) within 3.37 px after adjustment vs 6.72 px before. These are alignment checks, not independent depth estimates. Width of tower return still uncertain; its lower corner residual is about 9 px."
+    }
+  ],
+  "fit": {
+    "planes": [
+      11.333787,
+      0.858006,
+      29.990402,
+      -0.841489,
+      -0.434361,
+      0.838591,
+      41.338585,
+      -0.817963
+    ],
+    "low": 5.218,
+    "source": "USGS NY_NewYorkCity EPT levels 0–8; metres. x follows the 22.219 m front from east to west; d runs back from East Tremont Avenue. Viewer uses its −2 m court datum under the entrance stair; the distant sidewalk is higher.",
+    "ground": 12.87,
+    "grade": "Median of 84 class 2 returns in 0 < x < 22.219 and −6 < d < −0.7. The center rises from −0.04 m at d=−5.5 to +1.51 m at d=−1.5, supporting the entrance stair and landing.",
+    "method": "Class 1, Cauchy loss scale 0.18 m. Nave (6.5<x<15.65, 1<d<35.5) and transept (−2.9<x<24.4, 20.5<d<30.2): max over active gables, each the minimum of two planes. Coefficients given as intercept/slope pairs in x, x, d, d, refit on all 686. Withhold (floor(x/2)+floor(d/2)) mod 5 = 0; training on 556 gave [11.348679,0.856536,30.022664,−0.844222,−0.575195,0.844435,41.361857,−0.818936]. Median absolute error 0.077 m and 124/130 within 0.5 m. This checks the sloped roof interiors only.",
+    "profiles": "Separate robust fits in 7.4<d<19: east aisle 8.363+0.491x (67, 1.8<x<5.4), west 18.700−0.464x (45, 16.9<x<20.5). Rear level 5.218 (107, 0.9<x<22.4, 40.3<d<43.5). At 35<d<40.2, 6.5<x<15.4 above 15 m, 62 points support an apsidal cone centered near (10.88,35.15), height 20.89, slope 0.90; median fit residual 0.109 m. Modeled as a faceted half cone continuous with the nave.",
+    "towers": "At each tower, d=0–7 and within 3.5 m of x=3.45 or 18.77: clusters near cornice (18–19 m) median 18.47 and 18.51; base of open stage (25–26 m) 25.62 and 25.60; top cluster (29–31 m) 29.60 and 29.67 from 32 and 33 returns. Single tips at 31.97 and 32.49 m. Rims and tips approximated at 30.13 and 32.01 m."
+  },
+  "caveats": "2011 exterior, not a present-condition claim. Open belfry subdivisions, tip shapes, clock and recessed depths interpreted. Right clock face obscured and omitted. West aisle rhythm extrapolated across tree occlusion. Stair count and spread approximate; fence, statues, lamps and snow omitted. East and rear openings unknown. Rear low roof and apse junction simplified."
+}

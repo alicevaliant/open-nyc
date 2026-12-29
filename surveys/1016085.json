@@ -1,0 +1,211 @@
+{
+  "bin": 1016085,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 33436580,
+  "ring": [
+    [
+      2453,
+      -5600
+    ],
+    [
+      2462,
+      -5617
+    ],
+    [
+      2384,
+      -5661
+    ],
+    [
+      2374,
+      -5643
+    ]
+  ],
+  "bbl": "1008440019",
+  "address": "33 Union Square West, Manhattan",
+  "identity": "Upper study of the Decker Building, 33 Union Square West. The inscription DECKER BUILDING and the Commons title agree with the address in the city records. Narrow Union Square frontage between 31 and 35, with the taller neighbor to the left and the lower one to the right, as in the image.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Decker_Building,_33_Union_Square_West,_NYC_(2008).jpg",
+      "sha256": "426e9e57abc1f2a7b3117ce9b18c4ef7048af08270c07677735a6864890e2e93",
+      "credit": "Dmadeo",
+      "date": "2008-04-08",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Steep view up the pale, narrow inscription front. Lower crop cuts through a band of glazing with two slender columns. Pierced trim and brackets carry the words DECKER BUILDING on a shallow rise; above are two outer openings flanking paired central sashes. A two-storey frame includes a patterned spandrel, scalloped arch and projecting central ledge. Two outer balconies above, then a central balcony and a deep corbelled cornice. The lower street entrance is outside the frame.",
+      "controls": [
+        [
+          0,
+          15.4,
+          0,
+          23,
+          294
+        ],
+        [
+          8.71,
+          15.4,
+          0,
+          462,
+          294
+        ],
+        [
+          0,
+          22.9,
+          0,
+          83,
+          167
+        ],
+        [
+          8.71,
+          22.9,
+          0,
+          401,
+          167
+        ],
+        [
+          0,
+          39.8,
+          0,
+          154,
+          47
+        ],
+        [
+          8.71,
+          39.8,
+          0,
+          334,
+          47
+        ],
+        [
+          0,
+          49.2,
+          0,
+          166,
+          14
+        ],
+        [
+          8.71,
+          49.2,
+          0,
+          320,
+          14
+        ],
+        [
+          4.36,
+          10.4,
+          0,
+          245,
+          451
+        ],
+        [
+          4.36,
+          26.5,
+          0,
+          244,
+          136
+        ],
+        [
+          4.36,
+          34.4,
+          0,
+          244,
+          78
+        ],
+        [
+          4.36,
+          51.4,
+          0.05,
+          244,
+          8
+        ],
+        [
+          4.36,
+          18.6,
+          0.1,
+          244,
+          236
+        ],
+        [
+          4.36,
+          30.48,
+          0,
+          244,
+          108
+        ]
+      ],
+      "reading": "Nominal wall-plane controls [x,height,depth,pixel u,v] in metres and preview pixels. The wide band at row 294, window group at 167 and cornice at 47 establish converging edges. Pinhole fit around image centre: eye [4.352,0.983,−7.464], yaw 0.01575 radians toward +x from +depth, elevation 1.04437 and clockwise roll −0.01422; focal 816.33 px. This is a projection fit, not a measured camera: 14 estimated controls, median 2.31 px and maximum 7.95 px. Projected mesh compared to the photo. The inscription spanned about 380 pixels against 330 observed, so it was shortened from 5.42 to 4.81 m and raised 0.14 m. Balconies originally hid too much of the lights above; reduced projection by 0.21 m."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "Metres from ring[0], x along the street edge toward ring[1], depth inward. Heights above elevation 13.07 m, median of 62 class 2 returns 0 < x < 8.71 and −6 < depth < 0. Viewer path −0.90 m.",
+    "roof": "Class 1 returns in local rectangles. Hold out floor(depth) modulo 5 in turn and predict from the median of the remaining returns. These checks test selected levels, not the breaks between them. Small mixed-height returns near x=6 and high edge points near the adjoining 31 Union Square West are not separate roofs in the model.",
+    "columns": "[part, x0,x1,d0,d1, median height, n, held-out median absolute error in m, n within 0.5m]",
+    "levels": [
+      [
+        "street crown",
+        2.1,
+        6.53,
+        1.2,
+        4.45,
+        51.41,
+        21,
+        0.085,
+        19
+      ],
+      [
+        "left raised roof",
+        1.2,
+        2.74,
+        7.1,
+        12.4,
+        49.9,
+        11,
+        0.05,
+        8
+      ],
+      [
+        "front deck",
+        3.6,
+        7.85,
+        5.8,
+        13.2,
+        46.26,
+        38,
+        0.045,
+        29
+      ],
+      [
+        "rear deck",
+        1.4,
+        4.72,
+        18.5,
+        33,
+        45.86,
+        52,
+        0.09,
+        41
+      ],
+      [
+        "left rear projection",
+        1.4,
+        2.8,
+        35,
+        39.2,
+        49.25,
+        9,
+        0.02,
+        8
+      ]
+    ]
+  },
+  "caveats": [
+    "Partial upper-elevation study only. The street entrance and storefront cannot be read from this photograph. The original generated lower front wall is retained to 5.45 m, with the same side-wall shader, material, pitch and UVs. No business or door inferred. The transition below the cropped columns is estimated.",
+    "Relief depth, carved motifs and narrow upper lights are simplified from the 2008 photograph. Side and rear façades are plain. Laser data do not fix roof screen boundaries, small wells or mechanical details."
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "bin": 1032623,
+  "tile": [
+    4825,
+    6155
+  ],
+  "feature": 36193480,
+  "ring": [
+    [
+      4423,
+      -17266
+    ],
+    [
+      4446,
+      -17275
+    ],
+    [
+      4467,
+      -17312
+    ],
+    [
+      4446,
+      -17324
+    ],
+    [
+      4440,
+      -17313
+    ],
+    [
+      4432,
+      -17331
+    ],
+    [
+      4428,
+      -17333
+    ],
+    [
+      4419,
+      -17333
+    ],
+    [
+      4414,
+      -17337
+    ],
+    [
+      4409,
+      -17337
+    ],
+    [
+      4411,
+      -17342
+    ],
+    [
+      4395,
+      -17351
+    ],
+    [
+      4383,
+      -17328
+    ],
+    [
+      4379,
+      -17330
+    ],
+    [
+      4358,
+      -17292
+    ],
+    [
+      4406,
+      -17266
+    ],
+    [
+      4409,
+      -17266
+    ],
+    [
+      4412,
+      -17269
+    ]
+  ],
+  "bbl": 1012270006,
+  "address": "2229 Broadway, Manhattan",
+  "identity": "First Baptist Church in the City of New York. Bundled NYC record matches the chamfered corner at Broadway and West 79th Street. The 11.18 m facet fronts the sanctuary; two separate elevated clusters at its ends (left much higher than right) plus two lower outboard peaks in the scan match the photographed four-tower arrangement.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:First_Baptist_Church_in_the_City_of_New_York_(WTM_NewYorkDolls_047).jpg",
+      "credit": "NewYorkDolls, Wikipedia Takes Manhattan",
+      "date": "2008-04-04",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "c08da07c8664f5942dd8a328e94038353343fe67c540f1a61862ff18dc157fd9",
+      "observed": "Broad arch with multiple bands over two red entries. Rosette with five satellite disks, flanking round heads and three short central lights. Paired plaques, projecting lamps and dentils. Five-bay upper arcade, three narrower lights on right; left square shaft rises to striped drum and an open belfry below a green point, right belfry stops much lower. Round turrets carry red conical roofs. Three arched bays peeking out either side of the entrance; two-level right wing with an upper arcade."
+    }
+  ],
+  "fit": {
+    "frame": "Metres along chamfer from left; depth d normal into church.",
+    "laser": "USGS NY_NewYorkCity. Median ground elevation 22.04 m over 95 class 2 points at x −10 to 15, d −6 to −1 (P10–90 21.77–22.19). Robust ridge model h=21.084+0.00157d−0.975|x−5.461+0.00952d| over 491 class 1 returns x −2 to 13 d 5–25; in-sample median absolute error 0.075 m and P90 0.185 m. Left spire return 35.73 at x 1.22 d 1.52; slightly higher tip inferred. Right stage clustered near 25.35. Outboard highs 17.92 and 17.48, conical tips estimated above them. Main parapet returns 21.41–21.50 m. Across side wings, sloping strips rise from about 7.5 to 11.4 on left, 9 to 12.4 m on right.",
+    "projection": "Fitted frontal perspective assuming eye near 1.6 m. A 17.65 m front cornice projected to (159,243) and (332,258), too high for (154,263) and (334,275); dentil band centred near 16.55 and parapet retained to 17.63. Revised projection (158,259), (332,272), left tip (183,11) vs (183,9). Portal spring marks (171,389) and (319,389) suggest 8.53 and 8.86 m; model at 8.75. Rosette centre (245,393) gives x 5.43 and h 8.45; regularised about central axis.",
+    "packed": "Highest packed surface above class 1 samples over the model projection: sanctuary x −2 to 13, d 5–25 m: n=491, median absolute discrepancy 0.079 m, P90 0.191 m; 461 within 0.5 m. Mixed front with towers x −2 to 13, d 0–4 m: n=159, median 2.17 m, 59 within 0.5 m. All 1,993 sampled positions median 0.176 m, P90 4.114 m; 1,273 within 0.5 m. In-sample, not validation; separate stages and edges much less certain than nave."
+  },
+  "caveats": "Frontal reading. Traffic and street furniture hide base. Arch recession, lamp and moulding relief, glass patterns and spire tips approximate. Simplified bell openings, side arcade spacing and conical roofs. Wing valleys and rear block generalized; unobserved faces plain. No signs, inscriptions, barriers or interiors. Grade flattened."
+}

@@ -1,0 +1,218 @@
+{
+  "bin": 1083200,
+  "tile": [
+    4826,
+    6157
+  ],
+  "feature": 2661946400,
+  "ring": [
+    [
+      9974,
+      -11815
+    ],
+    [
+      9970,
+      -11809
+    ],
+    [
+      9972,
+      -11807
+    ],
+    [
+      9970,
+      -11802
+    ],
+    [
+      9967,
+      -11804
+    ],
+    [
+      9963,
+      -11798
+    ],
+    [
+      9976,
+      -11789
+    ],
+    [
+      9973,
+      -11785
+    ],
+    [
+      10019,
+      -11754
+    ],
+    [
+      10021,
+      -11756
+    ],
+    [
+      10028,
+      -11752
+    ],
+    [
+      10033,
+      -11751
+    ],
+    [
+      10041,
+      -11754
+    ],
+    [
+      10044,
+      -11762
+    ],
+    [
+      10040,
+      -11770
+    ],
+    [
+      10045,
+      -11776
+    ],
+    [
+      10027,
+      -11789
+    ],
+    [
+      10024,
+      -11785
+    ],
+    [
+      9989,
+      -11809
+    ],
+    [
+      9988,
+      -11806
+    ]
+  ],
+  "bbl": "1013730040",
+  "address": "543 Main Street, Roosevelt Island, Manhattan",
+  "identity": "Chapel of the Good Shepherd, Roosevelt Island. Commons identifies the chapel and NRHP 72000865. The matched 543 Main Street polygon has a notched NW end, a wider nave, offset tower and polygonal SE end. Both gables on the photographed narrow end register on the two front laser peaks and the rising southwest wing meets the tall nave at depth seven metres.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Roosevelt_Island-1889_Chapel.jpg",
+      "sha256": "40c1ce3e7bc0242a195bcef6eb6025d961a5bbb3758c88e790df95598ead2ead",
+      "credit": "Payton Chung",
+      "date": "2005-09-01",
+      "license": "CC BY 2.0",
+      "size": [
+        831,
+        609
+      ],
+      "observed": "The two small NW gables end in finials above recessed pointed portals with short steps and black handrails. Red brick, warm stone dressings and dark roofs with light flashing. Three rising lancets follow the southwest wing slope above a stepped rough masonry base; one low opening in the base. Paired taller nave lancets, a line of small vents and part of a circular window behind leaves. Only the foot of the flèche visible.",
+      "controls": [
+        [
+          1.48,
+          5.85,
+          0.05,
+          307,
+          277
+        ],
+        [
+          7.5,
+          5.88,
+          0.1,
+          432,
+          249
+        ],
+        [
+          -0.1,
+          0.12,
+          0,
+          276,
+          457
+        ],
+        [
+          3.16,
+          0.12,
+          0,
+          342,
+          462
+        ],
+        [
+          5.85,
+          0.12,
+          0.1,
+          390,
+          466
+        ],
+        [
+          9.15,
+          0.12,
+          0.1,
+          480,
+          472
+        ],
+        [
+          11.23,
+          0.12,
+          7.17,
+          734,
+          466
+        ],
+        [
+          11.15,
+          7.26,
+          7.18,
+          719,
+          211
+        ],
+        [
+          9.38,
+          7.41,
+          6.38,
+          669,
+          197
+        ],
+        [
+          9.15,
+          0.12,
+          1.8,
+          522,
+          472
+        ],
+        [
+          9.25,
+          4.98,
+          1.8,
+          518,
+          286
+        ],
+        [
+          4.85,
+          15.74,
+          20,
+          790,
+          32
+        ],
+        [
+          9.1,
+          3.8,
+          0.05,
+          483,
+          334
+        ],
+        [
+          5.88,
+          3.8,
+          0.1,
+          385,
+          342
+        ]
+      ],
+      "reading": "Approximate [x,height,depth,pixel u,v] at gable tips, jambs, eaves, estimated feet and central vent. Pinhole fit about image centre: eye [31.476,2.702,−19.173], yaw −0.90917 rad toward +x from +depth, elevation 0.05737, clockwise roll −0.00639, focal length 1184.55 px. Fourteen controls median 7.2 px, worst 21.2 px at the wing roof junction. These are fit errors, not held out. Projecting the mesh showed an overlong roof valley crossing the first lancet and the rose too high behind the leaves. Shortened that return, lowered the rose 0.72 m and added shadow inside the two porches. SW lancet sill readings (566,385), (608,354), (648,326) back-project to depths 3.23, 4.85 and 6.51 m on the x=9.16 m wall."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "Metres from ring[0], x southwest parallel to [−31,46], depth southeast along [46,31], height above 6.63 m median of 22 class 2 returns 0 < x < 9.16, −6 < depth < 0.",
+    "levels": "All class 1 points in the following windows. Withhold each metre of depth modulo five in turn. Nave ridge: x 4.30–5.15, depth 8–31 excluding 18–22, constant fit 15.74 m. 57 returns, median absolute held-out error 0.048 m, all within 0.5 m. NW wing: x 0.5–8.5, depth 2.1–6.6; least squares 3.659 + 0.555d; 109 returns, 0.064 m median held-out error, 107 within 0.5 m.",
+    "profile": "A 15.76 m ridge joins eaves near 7.86 m. In 8 < depth < 26, −1.5 < x < −1.0, 42/54 class 1 returns fall within half a metre of 7.86; in 8 < depth < 32, 10.65 < x < 11.0, 33/34. Sparse returns between gutters and ridge; long straight pitches inferred. Shed simplified to 3.6 + 0.566d. Front peaks 6.43 and 6.56 m near x=1.32,7.34; central flèche peak 20.62 m near depth 20. SE tower peak return 25.98 m. For −3.1 < x < 0.15, 32.55 < depth < 35.55, approximate eight-face cap h=26.50−4.21 max(u,v,0.7(u+v)), u=|x+1.41|, v=|depth−34.11|. 75 class 1 returns, median absolute residual 0.24 m, 52 within 0.5 m, not held out."
+  },
+  "caveats": [
+    "One oblique 2005 view only. The rising side windows and entrances are visible; the rose divisions, number of nave bays beyond the crop and matching second porch details are inferred, not an interior survey.",
+    "Tower, apse and hidden walls are simplified volumes; no window pattern claimed for unseen faces. Ring straightened locally to the long wing axes. Camera stands on the raised path (−0.90 m); chapel grade −1.96 m meets the surrounding plaza substrate."
+  ]
+}

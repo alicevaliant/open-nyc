@@ -1,0 +1,290 @@
+{
+  "bin": 1046973,
+  "tile": [
+    4826,
+    6155
+  ],
+  "feature": 2488781880,
+  "ring": [
+    [
+      8777,
+      -16912
+    ],
+    [
+      8793,
+      -16903
+    ],
+    [
+      8792,
+      -16900
+    ],
+    [
+      8794,
+      -16899
+    ],
+    [
+      8790,
+      -16893
+    ],
+    [
+      8797,
+      -16890
+    ],
+    [
+      8829,
+      -16948
+    ],
+    [
+      8798,
+      -16965
+    ],
+    [
+      8791,
+      -16955
+    ],
+    [
+      8779,
+      -16962
+    ],
+    [
+      8760,
+      -16928
+    ],
+    [
+      8772,
+      -16922
+    ],
+    [
+      8771,
+      -16919
+    ],
+    [
+      8779,
+      -16915
+    ]
+  ],
+  "bbl": 1015010024,
+  "address": "59 East 89th Street, Manhattan",
+  "identity": "The Commons caption looks northeast from East 89th toward the Church of Saint Thomas More. Facing this north-side lot from the street gives the photographed tower on the right. Its east projection and lower nave, cross-checked in laser returns, distinguish this part from the brick building beyond. City BIN and BBL match the single polygon within the shared 32 m feature.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Thomas_More_RCC_east_of_Madison_on_89_St_jeh_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2009-12-22",
+      "license": "CC0 1.0",
+      "sha256": "a8037848f9f8b75218608b2324a8254872bbefee22302a42350efe6d4ea49014",
+      "size": [
+        500,
+        715
+      ],
+      "observed": "Mottled grey stone. Cross and finial over steep gable; three lights with round tracery below a pointed hood; small pitched projecting porch, steps, iron fence. Lower west aisle and long row of narrow pointed clerestory lights. Square tower to right with buttresses and horizontal breaks, paired then single slots, twin lancets below blind roundels, tall dark belfry openings, pierced crown and unequal spires.",
+      "naveControls": [
+        [
+          0,
+          0.6,
+          82,
+          670
+        ],
+        [
+          8.31,
+          0.6,
+          265,
+          655
+        ],
+        [
+          0,
+          12.58,
+          120,
+          333
+        ],
+        [
+          8.31,
+          12.58,
+          264,
+          390
+        ],
+        [
+          4.15,
+          18.2,
+          208,
+          263
+        ]
+      ],
+      "towerControls": [
+        [
+          0,
+          0.8,
+          344,
+          650
+        ],
+        [
+          3.45,
+          0.8,
+          423,
+          640
+        ],
+        [
+          0,
+          26.35,
+          329,
+          136
+        ],
+        [
+          3.45,
+          26.35,
+          372,
+          160
+        ],
+        [
+          0,
+          31.5,
+          325,
+          66
+        ],
+        [
+          3.45,
+          31.5,
+          369,
+          100
+        ],
+        [
+          0,
+          20.25,
+          333,
+          251
+        ],
+        [
+          3.45,
+          20.25,
+          388,
+          276
+        ]
+      ],
+      "reading": "[x,h,u,v] metres and preview pixels. Approximate grade and gable endpoints; tower scaled separately from its left edge using tier heights.",
+      "greatLightPx": [
+        [
+          167,
+          495
+        ],
+        [
+          216,
+          499
+        ],
+        [
+          167,
+          404
+        ],
+        [
+          221,
+          413
+        ],
+        [
+          197,
+          356
+        ]
+      ],
+      "projection": "Packed great-light sill and spring endpoints and apex within 4.7 px under nave homography after lowering sill and moving axis west. Tower plane overlay checked separately; lifted paired lancet sills and lowered bell opening apex. The controls informed the fit; no independent camera calibration."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8; x east from west nave corner, d inward. Class 2 at 0<x<8.31 and -9<d<-5 m: 22 returns, median elevation 30.505 m. Ground rises to about +0.8 m in the front yard.",
+    "ridge": 18.04,
+    "belfry": 31.455,
+    "validation": "Rows [zone,x0,x1,d0,d1,slope,intercept,train,test,test median absolute error m,within 0.5 m]. Classes 1 and 17. Predict h = slope*x + intercept with robust linear fit (soft L1 scale 0.06 m), median only at belfry. Hold out floor(2d) mod 5 = 0 or floor(5x) mod 5 = 0 for belfry. Coefficients refit on all returns; aisle and outer wing less certain. One withheld belfry point is not a robust test.",
+    "zones": [
+      [
+        "west nave",
+        0.4,
+        3.7,
+        1,
+        25,
+        1.4035,
+        12.0633,
+        226,
+        43,
+        0.108,
+        43
+      ],
+      [
+        "east nave",
+        4.85,
+        8,
+        1,
+        25,
+        -1.4195,
+        24.1229,
+        214,
+        53,
+        0.083,
+        53
+      ],
+      [
+        "west aisle",
+        -3.6,
+        -0.5,
+        4,
+        18,
+        0.4617,
+        8.3962,
+        63,
+        21,
+        0.375,
+        13
+      ],
+      [
+        "east aisle",
+        9,
+        12,
+        4,
+        18,
+        -0.4807,
+        12.5666,
+        84,
+        27,
+        0.105,
+        23
+      ],
+      [
+        "inner west wing",
+        -6.8,
+        -4.6,
+        4,
+        18,
+        -1.4191,
+        1.2561,
+        58,
+        19,
+        0.137,
+        19
+      ],
+      [
+        "outer west wing",
+        -10,
+        -8,
+        4,
+        18,
+        -0.1953,
+        6.9145,
+        53,
+        9,
+        0.267,
+        6
+      ],
+      [
+        "tower",
+        9.65,
+        12,
+        -3.75,
+        -1.5,
+        0,
+        31.455,
+        17,
+        1,
+        0.18,
+        1
+      ]
+    ],
+    "tower": "7<x<13 and -5<d<0.8: 6, 20 and 26 returns within 0.2 m of 20.20, 26.30 and 31.45 respectively; maximum 36.725 m at the rear west pinnacle. Roof of entry projects about 2.7 m; heights around 5–7.7 m."
+  },
+  "caveats": "Low resolution and oblique view. Separate planar readings, not full calibration. Tower simplified to vertical faces close to mapped and measured breaks; porch and buttresses project beyond the coarse footprint. West wing, unseen aisle details and rear roofs schematic; no claim for concealed openings. Snow, foliage and street pole obscure parts of front. No adjoining brick building modeled."
+}

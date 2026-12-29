@@ -1,0 +1,278 @@
+{
+  "bin": 5037353,
+  "tile": [
+    4817,
+    6168
+  ],
+  "feature": 2462420882,
+  "ring": [
+    [
+      -26753,
+      34664
+    ],
+    [
+      -26724,
+      34665
+    ],
+    [
+      -26724,
+      34671
+    ],
+    [
+      -26714,
+      34672
+    ],
+    [
+      -26714,
+      34665
+    ],
+    [
+      -26703,
+      34666
+    ],
+    [
+      -26702,
+      34639
+    ],
+    [
+      -26717,
+      34639
+    ],
+    [
+      -26717,
+      34630
+    ],
+    [
+      -26721,
+      34630
+    ],
+    [
+      -26721,
+      34620
+    ],
+    [
+      -26732,
+      34619
+    ],
+    [
+      -26732,
+      34614
+    ],
+    [
+      -26763,
+      34613
+    ],
+    [
+      -26763,
+      34629
+    ],
+    [
+      -26733,
+      34630
+    ],
+    [
+      -26733,
+      34639
+    ],
+    [
+      -26753,
+      34638
+    ],
+    [
+      -26753,
+      34634
+    ],
+    [
+      -26762,
+      34634
+    ],
+    [
+      -26763,
+      34667
+    ],
+    [
+      -26753,
+      34668
+    ]
+  ],
+  "bbl": 5022940070,
+  "address": "Church of St. Andrew, Staten Island",
+  "fit": {
+    "ridge": 11.69,
+    "tower": 17.46,
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. Frame along south nave wall immediately east of tower; x east and d inward (m).",
+    "grade": "Class 2 in x 0–12, d −6 to −3: 37, median 7.28 m, use 7.25 m datum. Slope down toward east end (median 6.60 for x 17.8–22.6, d −5 to 0); flatten to churchyard deck −1.78.",
+    "planes": [
+      "Nave 11.69 − 1.04 |d − 5.76 − 0.01257 x|",
+      "North wing 8.33 + 0.038 x − 0.946 |d − 19.21|",
+      "Link 7.30 − 0.894 |x − 11.03|",
+      "Porch 6.13 − 0.812 |x − 15.18|"
+    ],
+    "validation": "Robust soft-L1 fits to class 1 returns >4 m above datum, holding out every fifth source point. Simplify slopes and compare highest packed roof triangle to held returns. Rows x0 x1 d0 d1 trainingN heldN median absolute error count within 0.50 m. The porch has only four withheld points.",
+    "zones": [
+      [
+        0,
+        22,
+        0.6,
+        10.8,
+        325,
+        73,
+        0.125,
+        71
+      ],
+      [
+        -4,
+        8.3,
+        16,
+        22.5,
+        147,
+        31,
+        0.231,
+        28
+      ],
+      [
+        8.85,
+        13.8,
+        12.5,
+        20.2,
+        65,
+        17,
+        0.054,
+        17
+      ],
+      [
+        13.3,
+        17.6,
+        -2.7,
+        -0.1,
+        24,
+        4,
+        0.083,
+        4
+      ]
+    ],
+    "towerReturns": "15 returns over 15 m at x −4.4 to 0 and d −1.6 to 3, median 17.46 m. Use this as belfry shoulder, not a measured spire tip.",
+    "rectification": "Fit east wall to width 12.23 m and 5.48 m eave. Revise obscured feet of walls to project the ridge near (665,295); narrow lights flank a taller one. South wall 22.65 × 5.54 m including run behind porch, porch 4.55 × 4.31 m. Adjust porch arch axis and east oculus after comparing projected mesh. Residuals in source control order, px, rounded: south 0.3/0.6/0.0/2.9, east 2.1/1.8/1.5/1.6/1.6, porch 0.5. Wall-plane fit only, ignoring depth of surrounds."
+  },
+  "identity": "The city footprint for BIN 5037353, BBL 5022940070 has year 1872 and no address field. The bundled map locates Saint Andrews Church at [−26733,34651] on the nave and the cemetery to its south. Commons names the Staten Island church and gives the same construction year and NRHP 82005078. The tall southwest tower, south porch and bare east gable together match this footprint; the separate north wing is behind the nave from this side.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:CHURCH_OF_ST._ANDREW.jpg",
+      "credit": "JERRYE & ROY KLOTZ MD",
+      "date": "1970-08-09",
+      "license": "CC BY-SA 3.0",
+      "sha256": "49416f106d1a48d099c7f86cb925a047e4a1e6d584295e8994af79b4cd94c616",
+      "size": [
+        960,
+        639
+      ],
+      "observed": "Seen across graves: dark, regularly coursed stone; pale hood stones; tower to left almost hidden by leaves; side opening below a disk, two partly hidden arched lights, projecting gabled door bay with tall cap and small side light. Three unequal eastern lights with a round opening above. Brightened shadows for reading. A cropped upload is dated 2013; use the 1970 date supplied by the photographer.",
+      "southQuadPx": [
+        [
+          282,
+          439
+        ],
+        [
+          593,
+          401
+        ],
+        [
+          599,
+          539
+        ],
+        [
+          280,
+          522
+        ]
+      ],
+      "eastQuadPx": [
+        [
+          593.2,
+          400.2
+        ],
+        [
+          729.3,
+          431.3
+        ],
+        [
+          733.62,
+          528
+        ],
+        [
+          597.4,
+          529.4
+        ]
+      ],
+      "porchQuadPx": [
+        [
+          400,
+          433
+        ],
+        [
+          471,
+          423
+        ],
+        [
+          469,
+          540
+        ],
+        [
+          402,
+          536
+        ]
+      ],
+      "controlsPx": {
+        "south": [
+          [
+            310,
+            447
+          ],
+          [
+            310,
+            473
+          ],
+          [
+            366,
+            449
+          ],
+          [
+            403,
+            443
+          ]
+        ],
+        "east": [
+          [
+            668,
+            354
+          ],
+          [
+            670,
+            398
+          ],
+          [
+            648,
+            432
+          ],
+          [
+            688,
+            442
+          ],
+          [
+            670,
+            405
+          ]
+        ],
+        "porch": [
+          [
+            434,
+            448
+          ]
+        ]
+      }
+    }
+  ],
+  "caveats": [
+    "Commons camera coordinates suggest a northwest position, inconsistent with the visible tower, projecting porch and cemetery. Use southeast view from mapped geometry and height clusters, not the geotag. The 1970 image is not evidence of current condition.",
+    "Foliage hides the belfry: upper openings, facets and spire height are interpretive. Rear and west elevations simplified; no memorials modeled. Lower windows, jamb details, porch cap and roof joins approximate."
+  ]
+}

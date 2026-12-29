@@ -1,0 +1,187 @@
+{
+  "bin": 1001675,
+  "tile": [
+    4824,
+    6160
+  ],
+  "feature": 2418237240,
+  "ring": [
+    [
+      188,
+      142
+    ],
+    [
+      203,
+      189
+    ],
+    [
+      215,
+      185
+    ],
+    [
+      215,
+      187
+    ],
+    [
+      266,
+      171
+    ],
+    [
+      261,
+      158
+    ],
+    [
+      274,
+      154
+    ],
+    [
+      265,
+      126
+    ],
+    [
+      253,
+      130
+    ],
+    [
+      249,
+      118
+    ],
+    [
+      230,
+      125
+    ],
+    [
+      227,
+      115
+    ],
+    [
+      213,
+      119
+    ],
+    [
+      216,
+      130
+    ],
+    [
+      199,
+      136
+    ],
+    [
+      200,
+      139
+    ]
+  ],
+  "bbl": 1001580001,
+  "address": "27 Duane Street, Manhattan",
+  "identity": "NYC 27 DUANE ST, BIN 1001675, BBL 1001580001. Address is the city record, not a claim about the door number. St. Andrew Church is named in the Commons caption, which also identifies the Thurgood Marshall courthouse to its left. On the matched 16-corner shell the 22.33 m end faces St. Andrews Plaza, with the gable and high tower returns immediately behind that end, and the long right wall beside Cardinal Hayes Place.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:StAndrewNewYork.JPG",
+      "credit": "Lukascb",
+      "date": "2010",
+      "license": "CC BY-SA 3.0",
+      "sha256": "81651eb7ff1bca5174b3b9cc32e4c46c2b51b1e4508b43b9e4ee61a57eacab2f",
+      "size": [
+        960,
+        716
+      ],
+      "observed": "Commons date 04/06/2010, day/month order unclear. Three recessed doors with carved heads and tall rectangular windows above; two inner round columns, outer piers and pale stone pilasters. Brick ends with pale figure niches flank the portico. Latin frieze below deep pediment with dentils and winged cartouche. Stepped central tower, tall arched opening and corner pinnacles; top clipped. Right return has a smaller door under a plaque and round-headed window, then five tall round-headed lights with a parapet above and at least one oculus below. Vehicles and foliage obscure the base.",
+      "frontQuadPx": [
+        [
+          317,
+          378
+        ],
+        [
+          591,
+          337
+        ],
+        [
+          591,
+          593
+        ],
+        [
+          325,
+          592
+        ]
+      ],
+      "capitalCentersPx": [
+        [
+          373,
+          405
+        ],
+        [
+          425,
+          398
+        ],
+        [
+          477,
+          390
+        ],
+        [
+          527,
+          384
+        ]
+      ],
+      "nicheFeetPx": [
+        [
+          351,
+          499
+        ],
+        [
+          560,
+          485
+        ]
+      ],
+      "sideQuadPx": [
+        [
+          654,
+          346
+        ],
+        [
+          798,
+          382
+        ],
+        [
+          798,
+          578
+        ],
+        [
+          654,
+          594
+        ]
+      ],
+      "archPeaksPx": [
+        [
+          682,
+          366
+        ],
+        [
+          711,
+          373
+        ],
+        [
+          736,
+          382
+        ],
+        [
+          764,
+          386
+        ],
+        [
+          786,
+          390
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8, metres. x along the plaza face, d inward. Class 2 median at x=0–22, d=−5 to −2: 8.93 m (40 returns).",
+    "nave": "At x=1–21 and d=7–27, fit a two-pitch roof y=30.342−0.434|x−11.586| with robust loss on 1,000 points. Reserve 2 m cells where (floor(x/2)+3 floor(d/2)) mod 5 = 0: median absolute error 0.07 m, all 271 within 0.5 m. Front shoulder strips (1<x<7 or 16<x<21, 1<d<4) instead give 29.15−0.39|x−11.8|: 93 training, median absolute error 0.08 m and 24/27 within 0.5 m. Fit main slopes to map ring, standing front pediment separately. Left annex: median 18.2 m at x=−5.5 to −2.5, d=14.8–19.7, 37 samples.",
+    "tower": "Within x=7–16, d=0–7: 67 returns at 40–41 m and 70 at 42–44 m elevation; six above 47, highest 48.97 at x=11.44 d=3.95, 40.04 m above street grade. Tiers and cross size inferred between levels.",
+    "photo": "Fit front plane at the 16.43 m entablature and an estimated base behind parked vehicles. Shift side column axes outward to a 4.20 m pitch: the four capital and two niche controls reproject within 3.6 px. Separate right wall fit at d=5.5–29.6, arch pitch 4.45 m and crowns at 15.08 m: within 3.2 px at five apex marks. These are fitted controls, not independent validation."
+  },
+  "caveats": [
+    "Template relief instead of portraits, detailed carving or secondary signage. Steps, depth of portico, occluded base and tower openings approximate. Cross top outside photo; height from laser peak.",
+    "Rear and left wall unphotographed; anonymous materials and massing only. Exterior plaza flattened."
+  ]
+}

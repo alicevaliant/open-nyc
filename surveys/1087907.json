@@ -1,0 +1,309 @@
+{
+  "bin": 1087907,
+  "address": "459 West 18th Street, Manhattan",
+  "bbl": "1007167504",
+  "tile": [
+    4823,
+    6158
+  ],
+  "feature": 2502700090,
+  "ring": [
+    [
+      -380,
+      -7526
+    ],
+    [
+      -365,
+      -7518
+    ],
+    [
+      -349,
+      -7546
+    ],
+    [
+      -364,
+      -7555
+    ]
+  ],
+  "fit": {
+    "ground": 3.0,
+    "method": "USGS NY_NewYorkCity EPT levels 0–8. Metres from ring[0], x toward ring[1], +z toward street. Heights relative to the median class 2 grade at 0<x<front width, 0<z<6, placed at -0.68 in the flat scene. Plane rows: [region, [x0,x1,z0,z1] open rectangle, [a,b,c] for y=a+b*x+c*z, count, median absolute held-out error (m), count within 0.5 m]. Classes 1 and 17; soft L1 regression at 0.08 m, five folds by return order modulo five, every point predicted once, then refit on all points. Tests planes, not boundaries.",
+    "groundCount": 27,
+    "groundP10P90": [
+      2.936,
+      3.118
+    ],
+    "planes": [
+      [
+        "front deck",
+        [
+          1.4,
+          6.6,
+          -4.4,
+          -0.9
+        ],
+        [
+          26.3304,
+          -0.018,
+          0.0649
+        ],
+        59,
+        0.112,
+        50
+      ],
+      [
+        "setback",
+        [
+          1.8,
+          7,
+          -10,
+          -5.5
+        ],
+        [
+          37.1171,
+          -0.0111,
+          0.0239
+        ],
+        75,
+        0.068,
+        56
+      ],
+      [
+        "rear",
+        [
+          1.6,
+          7,
+          -14.3,
+          -12.4
+        ],
+        [
+          -8.2291,
+          -0.0211,
+          -0.959
+        ],
+        33,
+        0.131,
+        25
+      ]
+    ],
+    "section": "Front deck at 26.1 m with parapet to 27.16; upper step at z=−4.9 m, deck 36.9 and parapet 37.74; low back only beyond −11.65 m. 12 class 1 or 17 returns in 39.5–41.5 m at x=1.02–1.97 and z=−10.39 to −8.43 establish the smaller rooftop box and flues. The sparse rear fall is generalized. Upper deck plane within 0.5 m on 56/75, just under 75%; this is a stepped bespoke mass, not a single-plane pass.",
+    "meshCheck": "Within ring, class 1 or 17 vertical rays through packed mesh: all 549 covered, median absolute difference 0.45 m, 283 within 0.5 m after broadening parapets (originally 244 with one miss). Class 1 alone: 142 covered, 0.17 m median and 95 within 0.5 m. Includes non-roof returns; not a holdout."
+  },
+  "identity": "NYC footprint and address records put 459 West 18th Street on the western of two adjoining BINs sharing BBL 1007167504. The 7.69 m front is immediately east of low 461; 457 is BIN 1087908. The photo name refers to the wider composition. The low western parapet, upper setback, blank west side above low neighbors, small twin stacks and photographed address align here. Laser returns climb sharply east of the lot into the inclined bay. No work on that BIN or on the other ring sharing this feature ID.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:459_West_18th_from_High_Line.jpg",
+      "credit": "Daniel Case",
+      "date": "2013-06-21",
+      "license": "CC BY-SA 3.0 Unported, https://creativecommons.org/licenses/by-sa/3.0/",
+      "sha256": "7f6e38033ad9148f6cdfbc61dd73b70bfdfe7a059bc5e2412d3af021f9d2f046",
+      "size": [
+        330,
+        603
+      ],
+      "observed": "High Line looking east along West 18th Street. The black west wall has no visible openings. Above the shadowed entrance the dark street face has seven horizontal window strips, some divided by conspicuous bright frames. A thin canopy is partly screened. A diagonal joint on the west wall leads into the white panel cladding of the setback. Two high rows of blue-green glazing and part of the next lower row are visible there. A small dark rooftop box carries two light-colored stacks. The light-colored inclined bay farther right continues beyond the west parcel.",
+      "controls": [
+        [
+          0,
+          0,
+          0,
+          205,
+          550
+        ],
+        [
+          0,
+          27.16,
+          0,
+          200,
+          202
+        ],
+        [
+          0.07,
+          27.14,
+          -4.9,
+          143,
+          207
+        ],
+        [
+          0.07,
+          37.74,
+          -4.9,
+          142,
+          78
+        ],
+        [
+          0.16,
+          37.74,
+          -11.65,
+          73,
+          90
+        ],
+        [
+          15.38,
+          0,
+          0,
+          276,
+          525
+        ],
+        [
+          15.38,
+          37.8,
+          0,
+          273,
+          115
+        ]
+      ],
+      "details": [
+        [
+          0.27,
+          6.28,
+          0,
+          205,
+          469
+        ],
+        [
+          0.27,
+          4.32,
+          0,
+          205,
+          494
+        ],
+        [
+          0.27,
+          9.44,
+          0,
+          205,
+          428
+        ],
+        [
+          0.27,
+          7.48,
+          0,
+          204,
+          454
+        ],
+        [
+          0.27,
+          12.6,
+          0,
+          204,
+          388
+        ],
+        [
+          0.27,
+          10.64,
+          0,
+          204,
+          414
+        ],
+        [
+          0.27,
+          15.76,
+          0,
+          203,
+          347
+        ],
+        [
+          0.27,
+          13.8,
+          0,
+          203,
+          372
+        ],
+        [
+          0.27,
+          18.92,
+          0,
+          203,
+          307
+        ],
+        [
+          0.27,
+          16.96,
+          0,
+          202,
+          331
+        ],
+        [
+          0.27,
+          22.08,
+          0,
+          202,
+          266
+        ],
+        [
+          0.27,
+          20.12,
+          0,
+          202,
+          291
+        ],
+        [
+          0.27,
+          25.24,
+          0,
+          201,
+          227
+        ],
+        [
+          0.27,
+          23.28,
+          0,
+          201,
+          251
+        ],
+        [
+          1.35,
+          35.22,
+          -4.9,
+          152,
+          111
+        ],
+        [
+          1.35,
+          31.99,
+          -4.9,
+          152,
+          152
+        ],
+        [
+          1.35,
+          28.76,
+          -4.9,
+          152,
+          192
+        ],
+        [
+          0.16,
+          23.05,
+          -11.65,
+          73,
+          266
+        ],
+        [
+          0.1,
+          23.05,
+          -6.93,
+          122,
+          261
+        ],
+        [
+          1.27,
+          41.39,
+          -8.59,
+          110,
+          47
+        ],
+        [
+          1.02,
+          40.13,
+          -10.4,
+          94,
+          63
+        ]
+      ],
+      "projection": "[x,y,z,u,v] from preview top left. Shifted vertical perspective: subtract eye (−72.226,11.591,35.053); rotate x,z to right=x cos θ+z sin θ, depth=x sin θ−z cos θ, θ=1.08449 rad. Scale (right/depth, 0.097388−y/depth) by 1024.67, rotate −0.01188 rad in image coordinates and add (165,301.5). Commons camera location projects to (−77.36,38.77), used as a soft plan prior. Seven envelope controls, including two adjacent east corners used for perspective only, median/max error 1.61/2.47 px. The upper angled junction was not the lot line: initial association missed by 22 px. Corrected the roof-edge mark, used the outside corners of the pair and moved the setback to −4.9 m. After lowering upper rows about 0.3 m and tightening the lower strips, 21 detail marks (bands, west cladding break and stacks) miss by 1.29/2.96 px. Same-view placement check, not an independent validation."
+    }
+  ],
+  "caveats": "The architectural composition continues across 457, which keeps its map extrusion. No claim that the model reproduces the entire design. Glazing depth, mullions, panel seams, canopy extent and the low rear profile are estimates. No lettering, tenants, unseen rear openings or exact lobby arrangement inferred. Roof-edge positions are approximate; laser samples include vertical surfaces, adjoining structures and low returns."
+}

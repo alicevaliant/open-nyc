@@ -1,0 +1,196 @@
+{
+  "bin": 1081274,
+  "tile": [
+    4826,
+    6156
+  ],
+  "feature": 35831800,
+  "ring": [
+    [
+      9659,
+      -14342
+    ],
+    [
+      9706,
+      -14316
+    ],
+    [
+      9730,
+      -14360
+    ],
+    [
+      9740,
+      -14355
+    ],
+    [
+      9751,
+      -14375
+    ],
+    [
+      9749,
+      -14375
+    ],
+    [
+      9756,
+      -14387
+    ],
+    [
+      9737,
+      -14398
+    ],
+    [
+      9739,
+      -14401
+    ],
+    [
+      9739,
+      -14407
+    ],
+    [
+      9735,
+      -14415
+    ],
+    [
+      9727,
+      -14420
+    ],
+    [
+      9718,
+      -14419
+    ],
+    [
+      9712,
+      -14412
+    ],
+    [
+      9695,
+      -14421
+    ],
+    [
+      9690,
+      -14412
+    ],
+    [
+      9695,
+      -14409
+    ]
+  ],
+  "bbl": 1015590005,
+  "address": "409 East 79th Street, Manhattan",
+  "identity": "St. Monica’s Roman Catholic Church. The Commons caption identifies the church looking north across East 79th, and the camera location lies about 26 m in front and 30 m east along the frontage from its midpoint. The filename suggests 413, while the city footprint and lot record give 409. The single matched building has the apsidal plan, two tall pinnacles and paired lower flanks seen here.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Monica_RCC_413_E79_jeh.JPG",
+      "credit": "Jim.henderson",
+      "date": "2008-11-09",
+      "license": "Public domain (author release)",
+      "size": [
+        500,
+        643
+      ],
+      "sha256": "1bd60b336e040a581fadeb526f9dc98ff13b87bbea78f75718b203e13a34b75a",
+      "observed": "Brown-grey masonry. Four pinnacles, the inner pair above tall stepped buttresses either side of a gabled nave. Pierced parapet band, crockets, high two-light lancet. Deep pointed arch mouldings around six leaded lights under branching tracery. Central cross; projecting middle porch with glazed tympanum, lower flanking portals and two-light aisle windows. Open wood doors on broad flight, light stone bases, iron rails, lamps. A lancet visible on the east return.",
+      "controlsPx": [
+        [
+          87.695,
+          169.822
+        ],
+        [
+          398.57,
+          -1.497
+        ],
+        [
+          422.838,
+          668.799
+        ],
+        [
+          43.334,
+          647.952
+        ]
+      ],
+      "marksPx": {
+        "tipsLeftToRight": [
+          [
+            77,
+            303
+          ],
+          [
+            145,
+            134
+          ],
+          [
+            220,
+            105
+          ],
+          [
+            296,
+            53
+          ],
+          [
+            400,
+            182
+          ]
+        ],
+        "centralWindow": [
+          157,
+          455,
+          256,
+          443,
+          209,
+          240
+        ],
+        "gableWindow": [
+          216,
+          156
+        ],
+        "porchApex": [
+          201,
+          457
+        ],
+        "sideWindowApexes": [
+          [
+            96,
+            422
+          ],
+          [
+            352,
+            359
+          ]
+        ],
+        "rightWindowSill": [
+          372,
+          492
+        ],
+        "centerThreshold": [
+          193,
+          617
+        ],
+        "gableShoulders": [
+          [
+            162,
+            224
+          ],
+          [
+            274,
+            171
+          ]
+        ],
+        "gableStoneTip": [
+          219,
+          119
+        ]
+      }
+    }
+  ],
+  "fit": {
+    "photo": "Oblique preview rectified with a least-squares homography from the five high points and five approximate threshold controls at 1.8 m. Extrapolated corners TL, TR, BR, BL for 24.31 by 31 m. Approximate control residuals up to 7 px; buttresses stand forward of the wall. Central opening roughly x 8.7–15.7 m, sill 10 m, spring 16.3 m.",
+    "datum": "USGS lidar: class 2 median 12.32 m over 55 points within x 1–23 m, 7–22.7 m ahead. Returns near steps rise by 1.1 m median 1.54–3.31 m ahead. Threshold inferred.",
+    "roof": "Soft L1 planes over depths 2–38 m, every fifth input index held out. Simplified ridge 27.51 m above pavement at x 11.93, rises 1.006 m/m west to ridge and falls 0.977 eastward; aisles 14.37 m. West x 6.65–11.9: 230 train, 55 validation, median absolute error 0.15 m, all within 0.5 m. East x 12.25–17.55: 520 train, 117 validation, median 0.099 m, 112 within 0.5 m. Aisles x 1–5 and 19.5–23.5: 655 train, 167 validation, median 0.05 m, 166 within 0.5 m. These scores exclude front and rear, pinnacles and low annexes.",
+    "massing": "Highest front returns near outer shafts 20.98/20.72 m, inner shafts 30.72/31.09 m and middle apex 30.71 m. East annex about 5.3 m, short western extension about 5.9 m. Apse crest descends toward edge about 21 m.",
+    "gable": "Projecting the mesh onto the photo exposed an overwide gable. The masonry ends at about 29.6 m below a small tip, springing near x 7.9 and 16.6 m; the higher 30.7 m return is not the broad masonry apex."
+  },
+  "caveats": [
+    "The church name and street, not the different door number in the filename, identify the 2008 view.",
+    "Projection and trim depths estimated; tracery, lanterns, spire crockets and door panels simplified. Flags, temporary signs and parked cars omitted. Side window spacing, stair geometry and apse slopes approximate; hidden elevations left plain."
+  ]
+}

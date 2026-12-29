@@ -1,0 +1,270 @@
+{
+  "bin": 1047012,
+  "tile": [
+    4826,
+    6155
+  ],
+  "feature": 2669184390,
+  "ring": [
+    [
+      8711,
+      -17338
+    ],
+    [
+      8742,
+      -17320
+    ],
+    [
+      8774,
+      -17378
+    ],
+    [
+      8772,
+      -17379
+    ],
+    [
+      8774,
+      -17384
+    ],
+    [
+      8746,
+      -17400
+    ]
+  ],
+  "address": "9 East 91st Street, Manhattan",
+  "bbl": "1015030010",
+  "identity": "9 East 91st Street, John Henry Hammond House. Commons description and structured subject identify the consulate and house; OSM way 266926167 (Q5164557) matches the lot and single map outline at 95/94% coverage. East 91st Street runs past the 16.22 m south front; the western drive exposes the photographed left return. Three arched bays and three upper ranks agree with the wall projection and scanned cornice elevation.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Consulate-General_of_Russia_in_New_York_City.jpg",
+      "credit": "Andrei Deev",
+      "date": "2009-07-01",
+      "license": "CC BY 2.0",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "7b25bafab5dbfae464e0638e35c134fb34ed062b065f97b984cffed794a3203a",
+      "observed": "Looking from west of the East 91st Street frontage. Three arches in a rusticated base, dark central opening wider and higher, tall blue-framed windows between paired Ionic shafts below curved pediments, dark scroll guards, deep iron balcony on two corbels, a folded tricolor. Flatter hoods and consoles on three windows above, shorter attic lights and panels, horizontal corner joints, rows of cornice brackets. Left return shows one full stack and parts of another; van hides most of the lower storey; foliage crosses right edge.",
+      "dateNote": "Commons lists 1 July 2009. Embedded EXIF states 15 June 2009 at 11:05. Exact capture date unresolved.",
+      "controls": "Top-left pixels on the Commons preview. Approximate camera fit anchored by front corners and principal courses, then projected back onto the crescent heads, arch crowns and windows. Matrix maps [x,h,1] on the wall; controls [x,h,0,u,v]. Coordinates relative to the front wall, not the projecting ornament.",
+      "projection": [
+        [
+          48.80654482011291,
+          6.724461555108493,
+          8.938223223543552
+        ],
+        [
+          21.165392872096167,
+          -32.23523796663831,
+          741.9667997012269
+        ],
+        [
+          0.034182757710856465,
+          0.030860441898413464,
+          1.0
+        ]
+      ],
+      "marks": [
+        [
+          3.8,
+          5.63,
+          0,
+          181,
+          493
+        ],
+        [
+          3.8,
+          11.37,
+          0,
+          181,
+          306
+        ],
+        [
+          3.8,
+          14.52,
+          0,
+          181,
+          223
+        ],
+        [
+          3.8,
+          17.47,
+          0,
+          185,
+          157
+        ],
+        [
+          3.8,
+          21.78,
+          0,
+          188,
+          71
+        ],
+        [
+          8.35,
+          5.92,
+          0,
+          312,
+          495
+        ],
+        [
+          8.35,
+          11.37,
+          0,
+          299,
+          335
+        ],
+        [
+          8.35,
+          14.52,
+          0,
+          295,
+          260
+        ],
+        [
+          8.35,
+          17.47,
+          0,
+          295,
+          197
+        ],
+        [
+          8.35,
+          21.78,
+          0,
+          287,
+          114
+        ],
+        [
+          12.96,
+          5.63,
+          0,
+          423,
+          513
+        ],
+        [
+          12.96,
+          11.37,
+          0,
+          397,
+          362
+        ],
+        [
+          12.96,
+          14.52,
+          0,
+          387,
+          291
+        ],
+        [
+          12.96,
+          17.47,
+          0,
+          386,
+          226
+        ],
+        [
+          12.96,
+          21.78,
+          0,
+          375,
+          146
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "front": "Pinhole approximation, relative camera (−4.068, 1.719, −16.617) m from wall and focal length about 657 px. Wall set 0.94 m behind ring baseline, inferred between ground-floor ironwork and overhanging cornice. Three light axes 3.80, 8.35 and 12.96 m. Revised equal-height arch crowns to 5.63 / 5.92 / 5.63 m, nudged right-hand axis east after overlay. 15 control offsets reduced to 1.4–4.4 px; the ornament projects less reliably. These are fitting controls, not holdouts.",
+    "laser": "USGS NY_NewYorkCity EPT (https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NY_NewYorkCity/). Local metres rightward from ring[0], depth inward perpendicular to the front; each rectangle gives [x0,d0,x1,d1,count,median height over grade,median absolute deviation]. Inset summaries, not independent holdouts.",
+    "grade": "82 class-2 points within the width and 1–6 m in front of the map baseline, median 34.54 m. Sidewalk gently falls toward street right. Model uses a flat −0.90 path grade at the door.",
+    "roof": [
+      [
+        2,
+        1.2,
+        14,
+        1.8,
+        19,
+        24.05,
+        0.15
+      ],
+      [
+        2,
+        2.1,
+        14,
+        2.6,
+        19,
+        26.68,
+        0.21
+      ],
+      [
+        2,
+        3.8,
+        14,
+        4.8,
+        27,
+        27.96,
+        0.14
+      ],
+      [
+        4,
+        6,
+        9,
+        29,
+        261,
+        29.16,
+        0.09
+      ],
+      [
+        10.4,
+        11,
+        12,
+        22,
+        48,
+        33.02,
+        0.22
+      ],
+      [
+        12.5,
+        14,
+        15,
+        17,
+        14,
+        36.7,
+        0.08
+      ],
+      [
+        12.5,
+        20,
+        14.5,
+        22.6,
+        11,
+        39.37,
+        0.2
+      ],
+      [
+        12.3,
+        26.2,
+        14.1,
+        29.2,
+        11,
+        7.82,
+        0.01
+      ],
+      [
+        1,
+        8,
+        2.1,
+        26,
+        50,
+        27.9,
+        0.2
+      ]
+    ],
+    "interpretation": "A projecting cornice just under 24 m, rising roof to 29.16 m and a taller group at the back right, rather than a full 38 m block. Inset rectangles support the two high elements and the low 7.82 m corner. Profile breaks, side slopes and outlines of roof equipment interpolated."
+  },
+  "caveats": [
+    "One partly cropped view. The van blocks the entrance threshold, railing and the base of both arches. The dark door plane is inferred, not a reading of its leaves. The small street awning is omitted. Drapery, railing pattern, flag folds, pediment detail and reveals are simplified.",
+    "The rear, east side and most of the west return are unseen and unresolved. Heights of the tallest roof elements and low rear portion rely on sparse scan samples."
+  ]
+}

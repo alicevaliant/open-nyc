@@ -1,0 +1,179 @@
+{
+  "bin": 1082499,
+  "tile": [
+    4825,
+    6159
+  ],
+  "feature": 33633430,
+  "ring": [
+    [
+      4323,
+      -2856
+    ],
+    [
+      4318,
+      -2848
+    ],
+    [
+      4322,
+      -2846
+    ],
+    [
+      4307,
+      -2820
+    ],
+    [
+      4304,
+      -2822
+    ],
+    [
+      4299,
+      -2814
+    ],
+    [
+      4348,
+      -2787
+    ],
+    [
+      4346,
+      -2782
+    ],
+    [
+      4328,
+      -2794
+    ],
+    [
+      4326,
+      -2790
+    ],
+    [
+      4344,
+      -2778
+    ],
+    [
+      4340,
+      -2772
+    ],
+    [
+      4349,
+      -2767
+    ],
+    [
+      4380,
+      -2824
+    ]
+  ],
+  "bbl": "1003900005",
+  "address": "121 Avenue B, Manhattan",
+  "identity": "Saint Brigid Catholic Church, lot 1003900005. The city BIN identifies the single 14-vertex map part. The 21.89 m Avenue B end has a recessed center between projecting towers, and a long uninterrupted north face along East 8th. The Commons subject, OSM way 250265144, corner configuration, twin roof decks and central gable coincide.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:St_Brigid%27s_Roman_Catholic_Church_(Manhattan).JPG",
+      "credit": "Chris06",
+      "date": "2013-07",
+      "license": "CC0 1.0",
+      "size": [
+        960,
+        926
+      ],
+      "sha256": "f8fe35b23b3d0ebd5566b6895021cabe428abfc036260808325169dcb4d85887",
+      "observed": "Oblique across Avenue B and East 8th Street. Warm brown blockwork. Two square towers with pointed gablets, pale corner pinnacles and stacks of dark, divided and screened lancets. Three recessed pointed portals above a broad railed stair. Taller central five-light window with tracery, smaller flank lights, wall crosses and a cross above the gable. Seven tall side openings with low transoms between buttresses and an iron fence.",
+      "controls": [
+        [
+          0,
+          0,
+          0,
+          432,
+          900
+        ],
+        [
+          0,
+          22.5,
+          0,
+          432,
+          98
+        ],
+        [
+          0,
+          0,
+          4.15,
+          327,
+          893
+        ],
+        [
+          0,
+          22.5,
+          4.15,
+          326,
+          190
+        ],
+        [
+          4.26,
+          22.5,
+          0,
+          541,
+          201
+        ],
+        [
+          17.64,
+          22.5,
+          4.15,
+          651,
+          411
+        ],
+        [
+          17.64,
+          22.5,
+          0,
+          730,
+          379
+        ],
+        [
+          21.9,
+          22.5,
+          0,
+          769,
+          411
+        ],
+        [
+          21.9,
+          0,
+          0,
+          770,
+          874
+        ],
+        [
+          11.1,
+          22,
+          1.48,
+          611,
+          309
+        ],
+        [
+          -0.225,
+          11.97,
+          29.58,
+          34,
+          642
+        ],
+        [
+          -0.225,
+          0,
+          29.58,
+          33,
+          865
+        ]
+      ],
+      "reading": "[x, height, depth, pixel u, v] from top left; July 2013 image in the June 2022 file revision. Fit pinhole position (−15.104,1.729,−16.882), yaw 0.85129 toward +x from +depth, up 0.03029, roll 0.00377 rad clockwise, focal 817.84 px, principal point (525.01,814.17). The 12 approximate controls include extrapolated feet and parapets: median 7.3 px, worst 18.8 px. Not held out. Projecting the packed mesh showed the side transoms too high: lowered from 7.99 to 6.08 m, now nearest around v=703 vs 704. Adjusted the tower middle light to (484,425) vs (485,424). Central and right lancet tips project near (607,439),(668,529) vs (607,437),(669,527)."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "Metres from ring[0] toward ring[5], depth into nave. Reference 3.83 m, median of 39 class 2 returns from x=0–22, depth −5 to −0.5. Street mesh grade −0.68 m.",
+    "roof": "Class 1 returns more than 3 m above grade. Soft L1 plane fits (0.10 m scale), holding out (floor(x)+2 floor(depth)) mod 5 = 0. Left x=0.8–10 at depth 5–28: 48 held out, 0.068 m median absolute error, 47 within 0.5 m. Right x=12–20.5 at the same depths: 44 held out, 0.114 m median, 43 within 0.5 m. Refitting all 270 and 214 returns respectively gives h=11.986+0.862x+0.006d and h=30.938−0.843x−0.004d. Their intersection rises from 21.57 to 21.60 m. Separate robust levels 20.90/20.87 m on tower interiors (10/12 samples), with sparse edge returns 22–23 m. Low L return simplified to 5.68 m; 14 samples on stem, median 5.58 m; 22 at rear, median 5.73 m with several near 8 m."
+  },
+  "caveats": [
+    "Towers squared and center wall straightened within the map tolerance; finials and cross are visual estimates above the sampled roof.",
+    "Tracery, door relief, handrails and ironwork simplified; no notices or inscriptions. Openings projected onto a solid shell. Right and rear walls without visible counterparts kept plain; low return and hidden details approximate."
+  ]
+}

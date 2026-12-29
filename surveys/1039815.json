@@ -1,0 +1,201 @@
+{
+  "bin": 1039815,
+  "address": "314 East 53rd Street, Manhattan",
+  "bbl": "1013450046",
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 2653453620,
+  "ring": [
+    [
+      6970,
+      -10439
+    ],
+    [
+      6960,
+      -10445
+    ],
+    [
+      6951,
+      -10428
+    ],
+    [
+      6961,
+      -10422
+    ]
+  ],
+  "identity": "The Commons description reverses the houses. Zoom in on (639,627): the white right-hand house carries the numerals 312. The street centerline lies 9.84 m north of this frontage. Facing south, mapped 316 is on the left and the mapped 312 shares the right wall with this 5.28 m polygon at 314. The target is therefore the yellow house on the left, not its white neighbor. Both sides share the dark roof in the photo.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:E_53_St_May_2021_05.jpg",
+      "credit": "Epicgenius",
+      "date": "2021-05-01",
+      "license": "CC BY-SA 4.0",
+      "sha256": "a7a6ba6e47f851522293f830a4f4a30ccb4eb198122cba5e5b7d94fb01a89c89",
+      "size": [
+        960,
+        640
+      ],
+      "observed": "East 53rd pair. On the yellow left half, horizontal siding, two arched white dormers through a dark tiled slope, four long cornice brackets with short blocks between, two white-trimmed sashes above two taller sashes and a dark door to their right. Grid transom under deep trim, panelled door, narrow rail fragment. Foliage partially masks the windows and doorway; street and bottom cut off."
+    }
+  ],
+  "fit": {
+    "roof": 11.3,
+    "pitch": 0.0325,
+    "eave": 9.31,
+    "landing": 1.71,
+    "windows": [
+      [
+        0.39,
+        2.86,
+        1.16,
+        4.99
+      ],
+      [
+        2.2,
+        2.86,
+        2.97,
+        4.99
+      ],
+      [
+        0.88,
+        6.43,
+        1.59,
+        8.0
+      ],
+      [
+        3.38,
+        6.43,
+        4.1,
+        8.0
+      ]
+    ],
+    "door": [
+      3.68,
+      1.8,
+      4.83,
+      5.04
+    ],
+    "dormers": [
+      1.26,
+      3.77
+    ],
+    "ground": "USGS NY_NewYorkCity EPT class 2, 12 samples within shell width and 1–5 m forward of face. Median 10.095 m, median absolute deviation 0.035 m. Local x from left and depth into lot, heights relative to grade (metres).",
+    "roofCheck": "Robust linear fit to roof interior at x 0.28–4.44 and depths 0.5–7.5. Hold out each successive 1.5 m depth band in turn, 84 predictions, median absolute residual 0.071 m, 74 within half a metre. Mixed high returns in back not reproduced. Refit, round to 11.30 m falling 0.0325 m per metre; 12 near-front returns at x 0.15–4.5, depth 0.05–0.70 have median 11.29 m. Steep apron and dormer depths inferred from photo, not resolved by these samples.",
+    "controls": [
+      [
+        0,
+        11.3,
+        164,
+        81
+      ],
+      [
+        5.278116901261244,
+        11.3,
+        509,
+        78
+      ],
+      [
+        0,
+        2.6,
+        108,
+        624
+      ],
+      [
+        5.278116901261244,
+        2.6,
+        521,
+        624
+      ]
+    ],
+    "details": [
+      [
+        1.26,
+        11.06,
+        246,
+        92
+      ],
+      [
+        3.77,
+        11.06,
+        409,
+        90
+      ],
+      [
+        1.26,
+        9.5,
+        240,
+        179
+      ],
+      [
+        3.77,
+        9.5,
+        410,
+        176
+      ],
+      [
+        0.88,
+        8,
+        205,
+        266
+      ],
+      [
+        1.59,
+        6.43,
+        251,
+        360
+      ],
+      [
+        3.38,
+        8,
+        381,
+        264
+      ],
+      [
+        4.1,
+        6.43,
+        431,
+        359
+      ],
+      [
+        0.242,
+        5.164,
+        145,
+        443
+      ],
+      [
+        1.308,
+        2.718,
+        210,
+        614
+      ],
+      [
+        2.052,
+        5.164,
+        278,
+        441
+      ],
+      [
+        3.118,
+        2.718,
+        350,
+        614
+      ],
+      [
+        3.68,
+        5.04,
+        400,
+        452
+      ],
+      [
+        4.83,
+        4.53,
+        486,
+        485
+      ]
+    ],
+    "photoCheck": "Rows give x, height, u, v (metres then pixels). Assume the wall edges at y 624 correspond to height 2.60 m, using the high entrance and near-stoop returns to place the clipped base. Top tied to measured roof. Effective planar fit: 14 in-sample dormer, sash, lower casing and transom controls, median error 1.62 px and maximum 2.36 px ignoring relief; corrected the muntins after checking the packed outline. These errors describe alignment, not independent vertical accuracy. Window and door bounds [left, bottom, right, top]; dormers specified by center x."
+  },
+  "caveats": "The visible 312 and mapped address sequence outweigh the reversed caption. Only the yellow half modeled. Single upward view: sill datum and depth, siding pitch, trim profiles, door base, stair and rail inferred. Four scattered returns around x 3.7–4, depth −1.2 to −0.7, height 1.3–1.9 are compatible with an elevated approach but do not resolve individual steps. Below the crop and on unobserved elevations the shell is plain."
+}

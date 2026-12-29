@@ -1,0 +1,126 @@
+{
+  "bin": 1032758,
+  "tile": [
+    4825,
+    6155
+  ],
+  "feature": 36210480,
+  "ring": [
+    [
+      4903,
+      -17601
+    ],
+    [
+      4948,
+      -17577
+    ],
+    [
+      4953,
+      -17586
+    ],
+    [
+      4950,
+      -17588
+    ],
+    [
+      4953,
+      -17594
+    ],
+    [
+      4960,
+      -17590
+    ],
+    [
+      4981,
+      -17628
+    ],
+    [
+      4984,
+      -17626
+    ],
+    [
+      4988,
+      -17634
+    ],
+    [
+      4974,
+      -17642
+    ],
+    [
+      4979,
+      -17652
+    ],
+    [
+      4953,
+      -17667
+    ],
+    [
+      4951,
+      -17665
+    ],
+    [
+      4945,
+      -17668
+    ],
+    [
+      4941,
+      -17661
+    ],
+    [
+      4931,
+      -17667
+    ],
+    [
+      4927,
+      -17659
+    ],
+    [
+      4930,
+      -17657
+    ],
+    [
+      4909,
+      -17619
+    ],
+    [
+      4917,
+      -17615
+    ],
+    [
+      4913,
+      -17609
+    ],
+    [
+      4909,
+      -17612
+    ]
+  ],
+  "bbl": 1012300025,
+  "address": "Holy Trinity Catholic Church, 205 West 82nd Street, Manhattan",
+  "identity": "City lot 1012300025 and the matched BIN use 205 W 82 ST; the Commons title gives 213 on this same block. OSM way 270901661 on the lot overlaps the city footprint by 95% in both directions. The paired front turrets, narrow central peak and crossing dome agree with the scan of this specific 23.08 m frontage. The Commons summary places the church between Amsterdam and Broadway; its older upload log names another interval, not used for siting.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Roman_Catholic_Church_of_the_Holy_Trinity_at_213_West_82nd_Street_jeh.jpg",
+      "credit": "Jim.henderson at en.wikipedia",
+      "date": "2008-01-13",
+      "license": "Public domain (released by the author)",
+      "sha256": "2bdb9094c56e02d7c9b8346d8c783ad4ac74b82953489cdeb0f447fab8ad4474",
+      "size": [
+        960,
+        1014
+      ],
+      "observed": "EXIF capture date; uploaded 22 January 2008. Low right oblique view. Brick towers with pale patterned courses, tall slit openings, columns, pierced parapets and circular caps flank a gable with thirteen small round heads and a cross. Great arch over a radial rose and patterned spandrels. Three arcaded groups between smaller pointed hoods above a gold-toned frieze. Paired pale columns divide three diamond-grille fanlights. Narrow side entries. A stepped return, green rim and part of a gray dome are visible on the right."
+    }
+  ],
+  "fit": {
+    "frame": "X along West 82nd Street from ring[0] to ring[1], D inward, Y above local grade (-0.68 in model), metres.",
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "ground": 22.45,
+    "groundCount": 84,
+    "groundSample": "Class 2, 0<X<23, -8<D<-1. Fifth to 95th percentile 22.16–22.74 m, increasing toward the right.",
+    "roof": "For radius <1.5 m around (2.6,2.8), (20.8,2.6), median heights above grade 22.74 and 22.75 m (20 and 21 samples). At D<0.8 near X=11.57 a return reaches 25.82 m. Front barrel median 17.85 m (66 non-ground returns at 10<X<14,1<D<6); rear 17.86 m (30 at 11<X<14,31<D<34). Crossing lantern high point 27.71 m.",
+    "check": "Robust radial fit to 929 returns above elevation 35 m at 3–9.8 m radius from (12,17.7). Fitted dome Y=3.85 + 19.07 sqrt(1−(R/14.5)²), R from (11.96,17.9). In-sample median absolute residual 0.10 m; 75th percentile 0.16. Not a test of the curved intersections or lantern. For the same 929 points the packed mesh has median absolute residual 0.09 m and 908 fall within 0.5 m, evaluating the highest triangle at each world coordinate.",
+    "photo": "Front-plane rectification used the tower seams, gable, cross, centre and gallery. At y=4.3 the fanlight centres X=7.26,11.72,16.18 project to (244,882),(328,867),(428,849) px; read about (245,882),(332,872),(433,852). Moved the rose up 0.20 m and increased its outer radius from 2.77 to 2.95 m: projected top from (333,437) to (333,423), read near (348,415). Lower edge (330,637), read (346,638). Horizontal discrepancy of about 16 px where the stonework steps back; no claim for a calibrated lens or exact reveal depths."
+  },
+  "caveats": "No full side or rear view. Dome joins, rear annex, projecting trim, steps and lantern profile simplified. Foreground obscures doors and threshold; pale belt spacing, radial tracery and shadow depths approximate. Frieze text, banner, grilles on the return and fine carved relief not reconstructed. Street grade flattened."
+}

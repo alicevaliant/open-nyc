@@ -1,0 +1,241 @@
+{
+  "bin": 1082164,
+  "tile": [
+    4825,
+    6154
+  ],
+  "feature": 100366180,
+  "ring": [
+    [
+      7469,
+      -23060
+    ],
+    [
+      7590,
+      -22993
+    ],
+    [
+      7607,
+      -23024
+    ],
+    [
+      7486,
+      -23092
+    ]
+  ],
+  "address": "2950 Broadway, Manhattan",
+  "bbl": 1018860001,
+  "identity": "Pulitzer Hall. Campus address with city record Journalism. File description names Columbia Journalism School and the frieze reads JOURNALISM. Southwest-facing lawn elevation identified by the axial steps, adjacent west wing, and south roof projection 23–38 m along this wall, against the much wider return cluster on the north side.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Jschoolbdg.JPEG",
+      "credit": "C. Szabla (Cjs2111 at English Wikipedia)",
+      "date": "2006-12-30",
+      "license": "CC BY 2.5",
+      "size": [
+        800,
+        600
+      ],
+      "sha256": "9fcfd28c177dc780c0118ab3cafaff068a8ca7eea84ef23c5af418468fa776da",
+      "observed": "Columbia Journalism School from the lawn. Wide steps, three shadowed entries, brown glazed central leaves under a pediment, lamps, four fluted columns with scrolls, dentils and JOURNALISM frieze. Rusticated pale base with narrow grilles. Round heads with divided glazing below a rectangular tier; some windows have radial fans. Two further brick tiers with pale heads and sills, quoin-like bands over portico. Greenish eave, box dormers. Left side interrupted by adjacent building, right and top cropped. Statue and tree partially hide the stairs and ground tier.",
+      "dateNote": "Original upload date, not a known capture date.",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+      "marksPx": [
+        [
+          209,
+          247
+        ],
+        [
+          258,
+          236
+        ],
+        [
+          314,
+          225
+        ],
+        [
+          375,
+          213
+        ],
+        [
+          442,
+          280
+        ],
+        [
+          513,
+          268
+        ],
+        [
+          593,
+          254
+        ],
+        [
+          686,
+          238
+        ],
+        [
+          788,
+          222
+        ],
+        [
+          442,
+          397
+        ],
+        [
+          513,
+          391
+        ],
+        [
+          595,
+          384
+        ],
+        [
+          691,
+          376
+        ],
+        [
+          794,
+          365
+        ],
+        [
+          439,
+          211
+        ],
+        [
+          511,
+          195
+        ],
+        [
+          589,
+          177
+        ],
+        [
+          676,
+          161
+        ],
+        [
+          773,
+          140
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "axes": [
+      7.22,
+      11.67,
+      15.82,
+      20.36,
+      25.97,
+      30.52,
+      34.82,
+      40.57,
+      44.97,
+      49.37,
+      53.91,
+      58.24
+    ],
+    "columns": [
+      24.55,
+      28.93,
+      33.31,
+      37.69
+    ],
+    "camera": [
+      55.90372,
+      22.30377,
+      4.17333,
+      0.335422,
+      0.101957,
+      -0.037615,
+      482.8165,
+      571.56166,
+      390.81523
+    ],
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. x along the south elevation from the west corner; d toward College Walk. Class 2 courtyard median 40.68 m, n=67 at 21≤x<46, −9≤d<−5. Model grade −0.9 m at the path. Class 1 roof returns relative to this courtyard level.",
+    "validation": "Each patch gives [x1,x2,d1,d2] in metres, n, full-sample median elevation above grade, median absolute error and number within 0.50 m. Predict four equal strips along observed x in turn using the median on the remaining three. For dormers also require x within 1.23 m (front) or 1.2 m (rear) of one of the first eleven axes; omit the rear patch 38≤x<43.5 and 9≤d<15 for the rear dormers. Irregular high returns: mixed, model only a rectangular approximation.",
+    "samples": [
+      [
+        "Eave",
+        [
+          2,
+          59,
+          -1,
+          0
+        ],
+        53,
+        26.86,
+        0.1,
+        53
+      ],
+      [
+        "Ridge",
+        [
+          9,
+          51,
+          7.5,
+          8.5
+        ],
+        34,
+        30.835,
+        0.055,
+        34
+      ],
+      [
+        "Portico",
+        [
+          23,
+          38,
+          -2.7,
+          -1.25
+        ],
+        32,
+        19.65,
+        0.16,
+        32
+      ],
+      [
+        "Front dormers",
+        [
+          0,
+          62.55,
+          1.7,
+          4.2
+        ],
+        62,
+        30.01,
+        0.13,
+        62
+      ],
+      [
+        "Rear dormers",
+        [
+          0,
+          62.55,
+          12,
+          14.5
+        ],
+        55,
+        29.97,
+        0.145,
+        50
+      ],
+      [
+        "Mixed rear rise",
+        [
+          38.4,
+          43,
+          9,
+          14.5
+        ],
+        28,
+        33.77,
+        0.303,
+        16
+      ]
+    ],
+    "slope": "Hip proxy 26.94 + 0.485 min(x,62.55−x,d,16.25−d). In-sample median absolute error 0.161 m, 478/639 within 0.5 m on that rectangle excluding the high rear patch and potential dormers (x within 1.96 m of first eleven axes at 4.9–56.5 m and d outside 5.7–10.3 m). Use the exact tapered footprint and a common ridge height. Dormer boxes simplify the transitions.",
+    "projection": "Approximate pinhole [x,out,height,yaw,tilt,roll,f,cx,cy] in metres, radians and pixels. Robust simultaneous fit of apparent levels, column pitch and pose to the dormer rhythm and masonry. This is an overlay transform, not a recovered physical viewpoint. Rechecked outer arches against the enlarged source and shifted the last two axes. Measured centres in pixels: four capitals then five right arch summits, their sill line and the rectangular tier above. Partly clipped outermost arch. Story heights, opening widths and entrance depth estimated; landing reduced to fit the path."
+  },
+  "caveats": "One early image, not a current-condition survey. Ornament and column order reduced, plate subdivisions and obscured doors interpreted. Statue, planting and incidental objects omitted. Mapped neighbour covers the west 18.66 m at full height; omit projecting work there rather than change that shell. Other faces plain. Dormer repetition, end slopes and rear high mass simplified."
+}

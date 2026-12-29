@@ -1,0 +1,245 @@
+{
+  "bin": 1057146,
+  "tile": [
+    4825,
+    6154
+  ],
+  "feature": 2711839860,
+  "ring": [
+    [
+      5849,
+      -20940
+    ],
+    [
+      5803,
+      -20887
+    ],
+    [
+      5834,
+      -20870
+    ],
+    [
+      5852,
+      -20904
+    ],
+    [
+      5872,
+      -20892
+    ],
+    [
+      5862,
+      -20873
+    ],
+    [
+      5857,
+      -20876
+    ],
+    [
+      5852,
+      -20867
+    ],
+    [
+      5884,
+      -20850
+    ],
+    [
+      5899,
+      -20877
+    ],
+    [
+      5905,
+      -20873
+    ],
+    [
+      5920,
+      -20900
+    ]
+  ],
+  "bbl": "1018890036",
+  "address": "285 Riverside Drive, Manhattan",
+  "identity": "Commons explicitly identifies the west elevation and street number. The tile matcher gives the same address at the south corner of West 101st Street, BBL 1018890036. The angled Riverside wall is 31.76 m wide; its south end adjoins the next tall block while the north end meets the cross street. The 15-storey record and crest heights agree with the photographed stack above a raised basement.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:285_Riverside_Drive_(west_facade),_Upper_West_Side,_Manhattan,_New_York.jpg",
+      "credit": "Deansfa",
+      "date": "2018-01-13",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "376cd51764c3e439175bf595d2629a78ceb0d83104086fb2122f6c3bb73839d4",
+      "observed": "Pale basement behind a planted strip and railings. Tan brick with a pale belt over three rows. The lower two share tall dressed frames with projecting heads, side pilasters and relief spandrels; dark divided sash. Broad paired openings are interrupted by narrow singles. Upper pale lintels and panels, raised sections at the roofline. Leafless trees cross almost all center bays. Dark building touching the right edge is separate."
+    }
+  ],
+  "fit": {
+    "frame": "Metres from [5849,−20940], x toward the south end of the Riverside facade, d inward normal. Heights relative to garden approach.",
+    "laser": "USGS NY_NewYorkCity EPT. 175 class 2 returns at x 0 to 31.76, d −8 to 0 give 26.31 m median, roughly 0.7 m fall to the south. Whole inside-ring median roof 48.06 m; 2,169 of 2,806 inside points round to 48 m. Several raised blocks at 50–55 m. At rear 52 returns above 58 m cluster near x 14.6, d 26.7 and rise toward the center (maximum 59.67 m), interpreted as a conical cap.",
+    "photo": "Homography fitted to eight readings on parapet, belt, plinth and south pair. Plinth ~3.7 m, belt ~12.35 m; south pair centers fit a pitch close to 2.92 m. Bay centers and widths estimated from inverse projection and adjusted at the south edge after overlay. Tree-obscured bays filled by repeating their clearer lower rows.",
+    "controls": "[x, height, pixel x, pixel y] from upper left",
+    "anchors": [
+      [
+        0,
+        49,
+        117,
+        131
+      ],
+      [
+        31.76,
+        49,
+        374,
+        16
+      ],
+      [
+        0,
+        3.65,
+        34,
+        535
+      ],
+      [
+        31.76,
+        3.65,
+        427,
+        518
+      ],
+      [
+        0,
+        12.35,
+        49,
+        434
+      ],
+      [
+        31.76,
+        12.35,
+        415,
+        378
+      ],
+      [
+        25.45,
+        5.15,
+        323,
+        501
+      ],
+      [
+        25.45,
+        34.55,
+        314,
+        158
+      ]
+    ],
+    "centers": [
+      [
+        25.45,
+        8.07,
+        322,
+        453
+      ],
+      [
+        25.45,
+        10.99,
+        322,
+        410
+      ],
+      [
+        25.45,
+        13.91,
+        321,
+        372
+      ],
+      [
+        29.71,
+        5.15,
+        390,
+        495
+      ],
+      [
+        29.71,
+        16.83,
+        377,
+        325
+      ],
+      [
+        8.49,
+        13.91,
+        134,
+        406
+      ],
+      [
+        20,
+        46.03,
+        265,
+        84
+      ]
+    ],
+    "residualsPx": [
+      0.8,
+      1.44,
+      0.48,
+      0.18,
+      1.4,
+      4.01,
+      3.05
+    ],
+    "projection": "Seven check points in the same format. Reprojection after overlay adjustment, not independent validation. Shifting the second broad northern opening from x 8.20 to 8.49 reduced its center offset from about 6 to 4 pixels. The rightmost pair shifted from 29.50 to 29.71.",
+    "check": "Packed roof vs all returns in overlapping sections [part, x limits, d limits, count, median absolute error m, count within 0.50 m]. In-sample. Around the raised masses some rays sample the deck and others a higher structure in the same small area; the model simplifies these to envelopes.",
+    "sections": [
+      [
+        "Front",
+        [
+          0.55,
+          29
+        ],
+        [
+          0.6,
+          11
+        ],
+        770,
+        0.06,
+        730
+      ],
+      [
+        "North",
+        [
+          0,
+          8
+        ],
+        [
+          13,
+          32
+        ],
+        402,
+        0.05,
+        376
+      ],
+      [
+        "Rear",
+        [
+          5,
+          20
+        ],
+        [
+          25,
+          34
+        ],
+        415,
+        0.07,
+        349
+      ],
+      [
+        "High cap",
+        [
+          12.7,
+          16.5
+        ],
+        [
+          25.1,
+          28.5
+        ],
+        53,
+        0.104,
+        43
+      ]
+    ]
+  },
+  "caveats": "The trees obscure many openings and most foundation details. Returns, brick and relief pattern, hardware, trim depths and colours inferred. No reading of entrance, light court, other elevations or mechanical equipment from this photo. Street slope flattened."
+}

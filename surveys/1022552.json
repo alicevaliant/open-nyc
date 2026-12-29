@@ -1,0 +1,118 @@
+{
+  "bin": 1022552,
+  "tile": [
+    4825,
+    6158
+  ],
+  "feature": 193137350,
+  "ring": [
+    [
+      5240,
+      -5514
+    ],
+    [
+      5204,
+      -5450
+    ],
+    [
+      5220,
+      -5441
+    ],
+    [
+      5210,
+      -5425
+    ],
+    [
+      5253,
+      -5401
+    ],
+    [
+      5261,
+      -5416
+    ],
+    [
+      5267,
+      -5412
+    ],
+    [
+      5276,
+      -5427
+    ],
+    [
+      5305,
+      -5410
+    ],
+    [
+      5327,
+      -5449
+    ],
+    [
+      5298,
+      -5465
+    ],
+    [
+      5305,
+      -5478
+    ],
+    [
+      5298,
+      -5482
+    ],
+    [
+      5307,
+      -5498
+    ],
+    [
+      5266,
+      -5521
+    ],
+    [
+      5257,
+      -5504
+    ]
+  ],
+  "address": "392 Asser Levy Place, Manhattan",
+  "bbl": "1009810002",
+  "identity": "The photograph is filed under Asser Levy Public Baths, identifies a listed bathhouse, and shows PUBLIC BATHS and CITY OF NEW YORK. The Commons location is approximate: it projects about 60 m south along the frontage from its midpoint. The matching single recreation center shell on the lot faces the mapped Asser Levy Place path, not the East River; two mapped path branches meet the 33.23 m front at local x 7.7 and 24.3 m, consistent with both entrances and the laser stair strips.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Nyc-bath1.jpg",
+      "credit": "Americasroof at English Wikipedia",
+      "date": "2008-09",
+      "license": "CC BY 3.0",
+      "sha256": "36855a40b910a99746d0c9960e81858a59aa12d4a3ded2a924ffa3e0cefffc4d",
+      "size": [
+        960,
+        582
+      ],
+      "observed": "Oblique view from the south end of the approach. Red brick between four pairs of pale columns on high bases. Two large gridded arched lights with cross patterns, deep concentric stone rings and projecting keys; double doors under smaller triangular pediments. A niche and a framed blank panel divide the bays. Inscribed frieze, brackets, urns and pierced balustrades; shield above the center. Wide lower steps and two upper flights with narrow dark rails."
+    }
+  ],
+  "fit": {
+    "hall": [
+      17.03,
+      15.125,
+      0.495,
+      7.37,
+      9.12,
+      35.45
+    ],
+    "stack": [
+      17.05,
+      35.84,
+      24.48
+    ],
+    "centers": [
+      8.55,
+      24.68
+    ],
+    "spring": 4.42,
+    "radius": 3.16,
+    "rise": 3.57,
+    "ground": "USGS NY_NewYorkCity EPT. Local x in metres from street left, d into lot. Median elevation 1.73 m (66 class 2 points at x 3–31, d −11 to −7). Model datum −0.90 m, the mapped approach path. The median of 105 low returns (<3.3 m relative, x 6–27, d −4 to −2) is 1.15 m above that datum. At d 0.1–0.99 the medians are 2.36 and 2.32 m for x 6–11 and 21–26 (9 and 11 low returns). Stairs approximate those landings at 1.14 and 2.34 m.",
+    "roofCheck": "Hall parameters: ridge x, peak height, slope magnitude, half width, front and rear d. For x 10–23.6 d 9.8–34.8 the gabled roof has median absolute residual 0.127 m, 1126/1181 within 0.5 m. Stack [x,d,height]: 53 returns higher than 23 m at x 15–19.2 d 34–37.7, median 24.48 m. Front 9.77 m roof (x 5–29 d 2–7): 312/312 within 0.5 m. Parapet 12.42 m (175 returns above 11.7 m at x 1–32 d −1 to 1.3, median 12.43). Rear 9.5 m roof (x 9–24 d 39–48): 404/409 within 0.5 m. Low rear return (x 0–5 d 31–33): 24/24 near 6.3 m. No independent holdout.",
+    "hips": "A rotational cap missed the shoulders. Hips at (1.34,19.21) and (32.7,19.6), h = 11.35 − 0.43 max(|Δx|, |Δd| − 1.55) within ±4.30 by ±5.85 m: median absolute errors 0.088 and 0.105 m; 309/311 and 334/335 within 0.5 m. Small high fixtures not resolved.",
+    "projection": "Arch centers and spring line constrained by façade width 33.234 m, near-symmetry and scan heights, not exact circles. Planar fit maps wall x,y to (13.3313x+0.2643y+55.788, −7.7618x−24.1169y+580.591) divided by 1−0.0139271x+0.0031163y. Packed mesh overlay: arch crowns (190,355) and (568,288) vs (189,354) and (568,289); four spring points differ by up to 6 px per axis. Independent outer pediment peaks project near (191,415) and (573,367), read about (193,415) and (570,367). Wall plane only, not the projecting columns or steps."
+  },
+  "caveats": "The left opening is foreshortened and partly screened by a sign. Trees obscure the right end. Relief, individual grille motifs, shields and profiles simplified, notices omitted. Terrain flattened at path level. Rear and side openings not established. The two hips and high rear stack are scan readings, not visible in the photograph; their materials and cap shape are inferred."
+}

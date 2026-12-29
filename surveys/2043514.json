@@ -1,0 +1,354 @@
+{
+  "bin": 2043514,
+  "tile": [
+    4830,
+    6152
+  ],
+  "feature": 2418159870,
+  "ring": [
+    [
+      25940,
+      -32429
+    ],
+    [
+      25986,
+      -32442
+    ],
+    [
+      25983,
+      -32451
+    ],
+    [
+      25978,
+      -32449
+    ],
+    [
+      25962,
+      -32512
+    ],
+    [
+      25964,
+      -32512
+    ],
+    [
+      25961,
+      -32524
+    ],
+    [
+      25966,
+      -32525
+    ],
+    [
+      25962,
+      -32538
+    ],
+    [
+      25915,
+      -32526
+    ],
+    [
+      25918,
+      -32512
+    ],
+    [
+      25922,
+      -32513
+    ],
+    [
+      25925,
+      -32502
+    ],
+    [
+      25927,
+      -32502
+    ],
+    [
+      25939,
+      -32457
+    ],
+    [
+      25917,
+      -32451
+    ],
+    [
+      25919,
+      -32446
+    ],
+    [
+      25941,
+      -32452
+    ],
+    [
+      25944,
+      -32441
+    ],
+    [
+      25937,
+      -32439
+    ],
+    [
+      25935,
+      -32435
+    ],
+    [
+      25937,
+      -32431
+    ]
+  ],
+  "bbl": "2040510001",
+  "address": "1801 Holland Avenue, Bronx",
+  "identity": "Our Lady of Solace Catholic Church. The Holland Avenue record is on the corner of Morris Park Avenue. The caption names the latter street and the church. The NYC footprint and mapped church overlap 95/94%. The Commons camera is x=−10.38, z=11.98 relative to ring[0] looking toward the oblique left gable. The low polygon, tall cross-gable and square central tower occur in that order in both the photograph and the laser profile.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Lady_of_Solace_RCC_jeh.jpg",
+      "credit": "Jim.henderson",
+      "license": "CC0 1.0",
+      "date": "2010-07-30",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "6725871c3e68b9bc1224ff025f9800d41c6086fe0aaefcc24fa373914c576fb0",
+      "observed": "2010 view from the west end of the Morris Park frontage. Buff brick, pointed light stone window heads, pale buttress caps, a red door on the near flank. A lower polygonal bay has dark red roof tiles and a pale cornice. The cross-gable has a tall narrow light in the end wall and one on the street face. The tower has set-back buttresses, pierced pale vertical ornament, an arched entrance with a lantern, paired dark louvres with tracery under a stone arch, a crenellated parapet, red pyramidal roof and finial. Shrubs and an acute viewing angle obscure the feet and central doors; a tree masks the east end."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "Metres from ring[0] along ring[1]. Positive z toward Morris Park Avenue. 50 class-2 returns in 0≤x<20, 2≤z<6: median 13.73 m, P10–90 13.65–13.835. This median is the height datum.",
+    "method": "Class 1 in each union of [left,right,far,near] rectangles, lower bounds inclusive. Fit h=a+bx+cz by soft-L1, scale 0.07 m. Cycle five folds by return index modulo five in each selection, predicting a fifth with the rest. Full-sample coefficients and pooled absolute errors in metres.",
+    "planes": [
+      {
+        "surface": "naveWest",
+        "bounds": [
+          [
+            4,
+            10.6,
+            -37,
+            -7
+          ]
+        ],
+        "abc": [
+          5.46535,
+          0.82276,
+          0.00346
+        ],
+        "count": 301,
+        "medianError": 0.056,
+        "withinHalf": 301
+      },
+      {
+        "surface": "naveEast",
+        "bounds": [
+          [
+            12.3,
+            18.65,
+            -37,
+            -7
+          ]
+        ],
+        "abc": [
+          24.42272,
+          -0.82413,
+          -0.00425
+        ],
+        "count": 290,
+        "medianError": 0.064,
+        "withinHalf": 290
+      },
+      {
+        "surface": "rearWest",
+        "bounds": [
+          [
+            6.9,
+            10.6,
+            -44.5,
+            -39.5
+          ]
+        ],
+        "abc": [
+          4.10055,
+          0.83251,
+          0.0091
+        ],
+        "count": 38,
+        "medianError": 0.049,
+        "withinHalf": 38
+      },
+      {
+        "surface": "rearEast",
+        "bounds": [
+          [
+            12.3,
+            16.5,
+            -44.5,
+            -39.5
+          ]
+        ],
+        "abc": [
+          23.39638,
+          -0.84919,
+          -0.00122
+        ],
+        "count": 29,
+        "medianError": 0.086,
+        "withinHalf": 29
+      },
+      {
+        "surface": "rearLeft",
+        "bounds": [
+          [
+            2,
+            5,
+            -44.5,
+            -39.6
+          ]
+        ],
+        "abc": [
+          4.56675,
+          -0.02169,
+          -0.00499
+        ],
+        "count": 17,
+        "medianError": 0.022,
+        "withinHalf": 17
+      },
+      {
+        "surface": "rearRight",
+        "bounds": [
+          [
+            18.7,
+            22.5,
+            -44.2,
+            -39.6
+          ]
+        ],
+        "abc": [
+          4.36962,
+          0.00052,
+          -0.00818
+        ],
+        "count": 21,
+        "medianError": 0.019,
+        "withinHalf": 21
+      },
+      {
+        "surface": "nearFront",
+        "bounds": [
+          [
+            3.7,
+            8,
+            -2.1,
+            -0.4
+          ],
+          [
+            15,
+            18.5,
+            -2.1,
+            -0.4
+          ]
+        ],
+        "abc": [
+          11.26443,
+          0.00397,
+          -1.06562
+        ],
+        "count": 24,
+        "medianError": 0.134,
+        "withinHalf": 24
+      },
+      {
+        "surface": "nearBack",
+        "bounds": [
+          [
+            3.7,
+            8,
+            -4.95,
+            -3
+          ],
+          [
+            15,
+            18.5,
+            -4.95,
+            -3
+          ]
+        ],
+        "abc": [
+          16.85717,
+          -0.01077,
+          1.12008
+        ],
+        "count": 19,
+        "medianError": 0.117,
+        "withinHalf": 19
+      }
+    ],
+    "tower": "Class 1 in 8.65<x<14, −4.9<z<−0.05. Rounded square pyramid h=max(21.19,27.89−3.008 × L20 distance from (11.49,−2.54)); 46 points, median absolute five-fold error 0.226 m and 38 within 0.5 m (soft-L1 scale 0.12). Exponent chosen comparing profiles on these data, not an independent validation. Use a square profile. Highest sampled return near x=11.58 z=−2.46 h=28.25. Finial detail from photo only.",
+    "secondary": "Ten points in 0.1–2.75 x, −4.2 to −0.55 z at heights 5.39–6.53 m on polygon roof. The west link at −6.6–2.6 x and −12.2 to −10.25 z is mixed (40 returns, P10–90 4.76–9.03 m, likely vegetation); only an approximate low mass shown.",
+    "photo": "Fit oblique projection to spire junction (243,81), three corners of parapet (171,147), (274,101), (320,167), left gable (78,264), (144,177), (214,213), and estimated base marks (245,575), (377,562) in the 500×667 preview. Inverse projection puts the west gable light at roughly 6.8–10.8 m and belfry opening at 15.9–19.4 m. Fitted camera differs from Commons geotag by about 6 m; relief and cropped edge positions are estimates.",
+    "meshCheck": {
+      "method": "Vertical intersections of the packed study against the same class-1 crop samples, not an independent holdout. Counts, median absolute difference (m), count within half a metre. Polygon and bridge are the low corner and west link masks above.",
+      "values": {
+        "naveWest": [
+          301,
+          0.063,
+          301
+        ],
+        "naveEast": [
+          290,
+          0.073,
+          290
+        ],
+        "rearWest": [
+          38,
+          0.049,
+          38
+        ],
+        "rearEast": [
+          29,
+          0.07,
+          29
+        ],
+        "rearLeft": [
+          17,
+          0.02,
+          17
+        ],
+        "rearRight": [
+          21,
+          0.01,
+          21
+        ],
+        "nearFront": [
+          24,
+          0.131,
+          24
+        ],
+        "nearBack": [
+          19,
+          0.1,
+          19
+        ],
+        "polygon": [
+          10,
+          0.119,
+          10
+        ],
+        "bridge": [
+          40,
+          2.09,
+          13
+        ],
+        "tower": [
+          46,
+          0.194,
+          40
+        ]
+      }
+    },
+    "overlay": "The first projected outer bay had two lights flanking the photographed one. Recut the corner to carry a single light below a 4.69 m eave; shifted the west gable opening 11 cm back. The modelled street lancet now projects near (248,288) above (257,391), against (249,288)/(254,388) read. The upper west louvre crest projects near (222,160), versus (226,157). The acute angle leaves the red door depth and polygon sill less certain."
+  },
+  "caveats": [
+    "2010 source; not a survey of current condition. Tracery, niche, central entrance, railings, coping and finial simplified; no inscription or figure inferred.",
+    "East wing partly mirrored from the west. Long walls and unseen rear deliberately plain; limited evidence for the connector height and no detail assigned to the adjacent building."
+  ]
+}

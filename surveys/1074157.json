@@ -1,0 +1,290 @@
+{
+  "bin": 1074157,
+  "tile": [
+    4826,
+    6155
+  ],
+  "feature": 2669157270,
+  "ring": [
+    [
+      9680,
+      -19413
+    ],
+    [
+      9666,
+      -19386
+    ],
+    [
+      9696,
+      -19369
+    ],
+    [
+      9685,
+      -19349
+    ],
+    [
+      9680,
+      -19352
+    ],
+    [
+      9674,
+      -19342
+    ],
+    [
+      9666,
+      -19328
+    ],
+    [
+      9672,
+      -19325
+    ],
+    [
+      9661,
+      -19305
+    ],
+    [
+      9631,
+      -19322
+    ],
+    [
+      9616,
+      -19295
+    ],
+    [
+      9668,
+      -19266
+    ],
+    [
+      9706,
+      -19247
+    ],
+    [
+      9770,
+      -19361
+    ],
+    [
+      9732,
+      -19382
+    ],
+    [
+      9733,
+      -19384
+    ],
+    [
+      9719,
+      -19391
+    ]
+  ],
+  "bbl": "1016090001",
+  "address": "1220 Fifth Avenue, Manhattan",
+  "identity": "Museum of the City of New York, 1220 Fifth Avenue. Commons names the site between East 103rd and East 104th Streets; the recorded camera (40.792696, −73.952449) projects to x=33.43 m along the façade and 27.01 m in front. The matched 17-vertex city footprint and OSM way 271220752 show the deep Fifth Avenue court with projecting center and two forward wings. Laser twin chimneys and opposing pitches agree with the photo.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Museum_of_the_City_of_New_York_1220_Fifth_Avenue_from_west.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2013-11-26",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        531
+      ],
+      "sha256": "9c2ca118a1b331e52e42302ece404ff44b27d8e6b47b34eb0b3aa60427e377b1",
+      "observed": "Beyond My Ken’s west view shows a red brick court and pale projecting portico. Two ranks of sash windows behind four round columns; small pediment and lamps above the central entrance. Broken light trim and a shield-like relief inside the big gable. Three windows on either side of the portico on upper tiers, four on the upper inner returns above arcades, stone corner quoins, raised court with balusters, railed central stair, dark pitched roofs and two brick chimney stacks. Tree and truck obscure the right, wing fronts largely out of shot.",
+      "controls": [
+        [
+          13.76,
+          17.83,
+          0.25,
+          58,
+          74
+        ],
+        [
+          13.76,
+          1.7,
+          0.25,
+          15,
+          473
+        ],
+        [
+          46.78,
+          17.83,
+          0.14,
+          891,
+          65
+        ],
+        [
+          46.78,
+          1.7,
+          0.14,
+          952,
+          475
+        ],
+        [
+          14.05,
+          17.83,
+          15.86,
+          185,
+          216
+        ],
+        [
+          47.06,
+          17.83,
+          15.74,
+          770,
+          210
+        ],
+        [
+          13.5,
+          21.5,
+          15.7,
+          180,
+          140
+        ],
+        [
+          47.7,
+          21.5,
+          15.7,
+          768,
+          133
+        ],
+        [
+          13.6,
+          28.5,
+          22.7,
+          223,
+          83
+        ],
+        [
+          47.8,
+          28.5,
+          22.7,
+          725,
+          76
+        ],
+        [
+          13.6,
+          31.75,
+          22.1,
+          235,
+          34
+        ],
+        [
+          47.8,
+          31.58,
+          22.1,
+          711,
+          29
+        ],
+        [
+          24.26,
+          1.68,
+          13.17,
+          364,
+          467
+        ],
+        [
+          36.84,
+          1.68,
+          12.77,
+          595,
+          465
+        ],
+        [
+          30.5,
+          21.2,
+          12.8,
+          475,
+          120
+        ],
+        [
+          30.5,
+          0,
+          -0.4,
+          482,
+          519
+        ]
+      ],
+      "reading": "Approximate [x,height,depth,pixel u,v], top left origin. Pinhole eye (29.757,1.499,−29.778); yaw −0.02188 toward +x from +depth, up 0.19830, clockwise roll −0.00189 rad. Focal 821.02 px about (442.77,316.61). Approximate controls include obscured corners; fit residuals up to 20.4 px, not independent checks. Compared projected packed mesh to the photograph. Raised gallery spring from 4.07 to 4.34 m; nearest left arch crown now projects to (78,372), from (78,379), vs observed (66,375). Three upper sash heads to left of columns project to (224,225), (281,224), (339,224), vs (225,224), (281,224), (338,221)."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "Metres along ring[0] to ring[10], depth positive into the building. Heights above 11.275 m median class 2 street sample, x=0–61 and d=−5 to −0.5 m (282 points; 10th to 90th percentile 10.51–11.84 m). Constant model grade −0.68 m.",
+    "roof": "Class 1 returns over 3 m above reference. Soft L1 planes, 0.10 m scale. Hold out (floor(x)+2 floor(d)) mod 5 = 0, evaluate and refit all. Pavilions rise to 21.5 m. Transverse roof ridge approximately 28.5 m at d=22.7. Twenty returns above 30 m group near x=13.6 and 47.8 at d=21.3–24 (30.83–31.86 m). Forecourt gallery medians 6.69 m and 6.57 m (44 and 34). Rear center at 25.68 m (73, x=24–36 d=27–31); lower rear roof mixed, 9.71 m median (426, x=10–36 d=33–43).",
+    "columns": "[x0, x1, d0, d1, n, held out, median absolute error m, within half metre held out, refit]",
+    "sections": [
+      [
+        0.9,
+        6.1,
+        0.7,
+        26,
+        208,
+        40,
+        0.075,
+        38,
+        "17.78+0.533x−0.003d"
+      ],
+      [
+        8,
+        13,
+        0.7,
+        14,
+        114,
+        25,
+        0.035,
+        24,
+        "25.28−0.533x+0.008d"
+      ],
+      [
+        47.7,
+        53,
+        0.7,
+        14,
+        114,
+        21,
+        0.116,
+        21,
+        "−7.09+0.534x−0.006d"
+      ],
+      [
+        55,
+        60,
+        0.7,
+        26,
+        223,
+        52,
+        0.048,
+        46,
+        "50.50−0.539x+0.010d"
+      ],
+      [
+        15,
+        45,
+        16.8,
+        21.5,
+        359,
+        79,
+        0.092,
+        79,
+        "5.79+0.006x+0.997d"
+      ],
+      [
+        15,
+        20,
+        23,
+        29,
+        40,
+        8,
+        0.047,
+        8,
+        "51.39−0.004x−0.996d"
+      ]
+    ],
+    "levels": "All returns: 608 in forecourt x=18–42 d=1–10 median 1.69 m. At the rear, low terraces x=1.5–9 d=34–45 and x=41–59 d=32–39 at medians 2.13 and 2.12 m (211 and 301 points); shoulders x=45–59 d=41–45 and x=1.5–9 d=28–32 at medians 8.67 and 7.44 m (150 and 89).",
+    "packed": "Rechecked the packed roof triangles on all returns in the six sections (not validation). Median absolute errors in table order: 0.088, 0.101, 0.092, 0.082, 0.088, 0.114 m."
+  },
+  "caveats": [
+    "Court is the subject. The photograph leaves exterior flanks, most of the pavilion ends, rear elevations and rooftop equipment unresolved; these are simple masses. The small projection of the arcades lies outside the matched shell.",
+    "Regularized wing edges, gallery bays, stepped portal and sloping street. Window and door relief against solid walls. Repeated bays under tree cover, trim, railings and high relief simplified. Inscription expanded to the civic name; not every letter can be read."
+  ]
+}

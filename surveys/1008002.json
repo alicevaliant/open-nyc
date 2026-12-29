@@ -1,0 +1,100 @@
+{
+  "bin": 1008002,
+  "tile": [
+    4824,
+    6159
+  ],
+  "feature": 2418449280,
+  "ring": [
+    [
+      817,
+      -2759
+    ],
+    [
+      842,
+      -2743
+    ],
+    [
+      849,
+      -2745
+    ],
+    [
+      881,
+      -2795
+    ],
+    [
+      863,
+      -2807
+    ],
+    [
+      858,
+      -2800
+    ],
+    [
+      848,
+      -2807
+    ]
+  ],
+  "bbl": 1005147503,
+  "address": "109 Prince Street, Manhattan",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:109_Prince_Street_(52142676320).jpg",
+      "credit": "ajay_suresh",
+      "date": "2022-05-29",
+      "license": "CC BY 2.0",
+      "size": [
+        500,
+        706
+      ],
+      "sha256": "ad0eafd28d412e6559d5345717748b6c72c10ddc5ebc47838c2c00908e990a14",
+      "observed": "Four rows of pale-framed shallow segmental windows over glazed street bays. Five visible axes on Prince, wider paired sash on the cut corner and three sets of three on Greene, with a triangular crown over its middle group. Quoin stripes, narrow posts and capitals, heavy bands at each sill, deep bracketed cornice, a roundel and two small points above the corner. Twin doors with transom under the corner window."
+    }
+  ],
+  "identity": "City footprint BIN 1008002, BBL 1005147503, 109 PRINCE ST, five floors. OSM way 247850482, Q2806784; 95% and 93% overlap. The two long rectangles in the view meet across a single-window clipped corner containing the door, matching this polygon on the north side of Prince at Greene and the city address. The Flickr title says 109 Prince Street; its generic Tribeca description is inconsistent with this SoHo location.",
+  "fit": {
+    "frame": "Metres from ring[0] east along Prince to the corner cut. d increases along Greene into the lot. Local y from −0.68 m in viewer coordinates.",
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "ground": 7.92,
+    "groundSample": "93 class 2 points on Prince, 0 < x < 14 and −6 < d < 0, interquartile range 7.86–7.98 m; 201 on Greene, 16 < x < 22 and 0 < d < 25, median 8.17 m. Flat model uses the Prince median.",
+    "roof": "Class 1 medians; hold out (floor(x) + 3 floor(d)) mod 5 = 0. In 1 < x < 14, 1 < d < 15: main deck 23.97 m over grade (68 points), median absolute residual 0.195 m on 16 reserved points, all within 0.5 m. Raised rear, 3 < x < 12.5 and 17 < d < 21: 27.4 m (75 points), median residual 0.04 m on 18, all within 0.5 m. In 8 < x < 12.5, 17 < d < 26: 27.43 m (82, overlapping), median residual 0.03 m on 17, all within 0.5 m. Small rear return: median 26.49 m on 14 points, no split. Edge returns near Greene cluster around 24.5 m.",
+    "projection": "Register each face to the 500 × 706 preview, ignoring reveal depth and lens distortion. With distance s from the corner along each wall and q = 1 + k s, u = u0 + (u1−u0)(1+kL)s/(Lq), v = (692−26.7y+640ks)/q. [u0,u1,L,k] for Prince [155,14,13.43,0.036], Greene [233,469,26.87,0.027], corner from Prince [155,233,3.29,0].",
+    "windowCentersU": {
+      "prince": [
+        36,
+        55,
+        80,
+        108,
+        137
+      ],
+      "corner": [
+        195
+      ],
+      "greene": [
+        254,
+        289,
+        320,
+        355,
+        378,
+        401,
+        424,
+        441,
+        456
+      ]
+    },
+    "cornerSillsV": [
+      515,
+      396,
+      282,
+      171
+    ],
+    "cornerCrownsV": [
+      438,
+      327,
+      219,
+      119
+    ],
+    "overlay": "After narrowing the Prince and Greene apertures and moving the corner sash 45 mm, the top corner glass projects to [172,119]–[218,171], read [172,119]–[219,171]. Packed glass box centres on Greene project to [254,165], [289,195], [320,223] on the first three top bays; read about [254,166], [289,195], [320,222]. The far end and shadowed lower glass are less certain. This checks the fit at the measured controls, not independent precision."
+  },
+  "caveats": "Photo records 2022. Pedestrians and a truck obscure the ground floor; trees, traffic lights and glare conceal parts of both returns. Window divisions, depths, capitals and lower bays interpreted. The existing Prince shop slot stays on its original wall plane, distinct from the photographed corner door. Rear and party elevations not read; roof steps simplified and equipment omitted."
+}

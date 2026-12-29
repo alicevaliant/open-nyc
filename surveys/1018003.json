@@ -1,0 +1,220 @@
+{
+  "bin": 1018003,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 33574370,
+  "ring": [
+    [
+      3686,
+      -5983
+    ],
+    [
+      3652,
+      -6002
+    ],
+    [
+      3645,
+      -5989
+    ],
+    [
+      3650,
+      -5986
+    ],
+    [
+      3652,
+      -5983
+    ],
+    [
+      3641,
+      -5963
+    ],
+    [
+      3632,
+      -5966
+    ],
+    [
+      3625,
+      -5952
+    ],
+    [
+      3659,
+      -5933
+    ],
+    [
+      3667,
+      -5948
+    ],
+    [
+      3658,
+      -5953
+    ],
+    [
+      3670,
+      -5973
+    ],
+    [
+      3673,
+      -5974
+    ],
+    [
+      3679,
+      -5970
+    ]
+  ],
+  "bbl": "1008770053",
+  "address": "152 East 22nd Street, Manhattan",
+  "identity": "The city record links 152 East 22nd Street to this six-storey BIN and lot. The single matched H-shaped part has a 17.63 m end facing East 22nd Street (9.83 m to its mapped centreline). The photograph caption identifies the address range and cross streets. Four raised sections in the laser trace coincide with the stepped crown. The caption dates construction earlier than the city record; that date is not used.",
+  "fit": {
+    "level": 19.99,
+    "bulkhead": [
+      8.35,
+      13.34,
+      13.03,
+      16.96,
+      22.95
+    ],
+    "ground": "USGS NY_NewYorkCity EPT. x from street left, d into the lot, metres. Class 2 across frontage 0.4–4 m outside: 51 points; median 6.98 m, P10–90 6.88–7.06. Illustrated sidewalk reference −0.68.",
+    "roofCheck": "Interior (x min/max, d min/max): (1,16.5,1,6), (5,12.8,7,12), (5,7.8,12,17), (1,16.5,19.5,25). Hold out 2 m squares where floor(x/2)+floor(d/2) is divisible by five. Training median 19.99 m on 548, held-out median absolute error 0.09 m on 113, all within 0.5 m. Level simplifies drainage falls (higher at ends). Raised block [left,right,near,far,height]: interior x 9–13, d 13.5–16, 28 returns, median 22.945. Edges estimated.",
+    "cornersPx": [
+      [
+        84,
+        192.4
+      ],
+      [
+        441.7,
+        -29.5
+      ],
+      [
+        481.6,
+        765.7
+      ],
+      [
+        30.7,
+        716.1
+      ]
+    ],
+    "controlsPx": [
+      [
+        282,
+        143
+      ],
+      [
+        369,
+        103
+      ],
+      [
+        227,
+        175
+      ],
+      [
+        285,
+        224
+      ],
+      [
+        377,
+        180
+      ],
+      [
+        285,
+        308
+      ],
+      [
+        381,
+        276
+      ],
+      [
+        159,
+        278
+      ],
+      [
+        161,
+        353
+      ],
+      [
+        386,
+        386
+      ],
+      [
+        285,
+        412
+      ],
+      [
+        213,
+        432
+      ],
+      [
+        150,
+        447
+      ],
+      [
+        95,
+        463
+      ],
+      [
+        383,
+        503
+      ],
+      [
+        278,
+        517
+      ],
+      [
+        207,
+        523
+      ],
+      [
+        145,
+        534
+      ],
+      [
+        91,
+        542
+      ],
+      [
+        384,
+        625
+      ],
+      [
+        277,
+        629
+      ],
+      [
+        204,
+        630
+      ]
+    ],
+    "centers": [
+      2.42,
+      5.88,
+      8.814,
+      11.748,
+      15.208
+    ],
+    "tops": [
+      3.05,
+      6.3,
+      9.48,
+      13.02,
+      16.14,
+      19.19
+    ],
+    "photoCheck": "Homography to a 17.628 × 22.45 m plane, extrapolating four corners clockwise from upper left. Crown height estimated from upper returns near the four wide bays (x 2–3, 6–7, 11–12 and 15–16, within 1 m of frontage, maxima around 22.4–22.5 m). Adjusted for repeating lintels. Reprojected 22 approximate head centres: median 2.92 px, worst 8.09 px. Zero-based bay indices from left: upper marks 3/4/2 on sixth, 3/4 on fifth then fourth, 1 on fifth then fourth; remaining three rows descend right to left (ground only bays 4, 3, 2). In-sample placement check only."
+  },
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:152-156_East_22nd_Street.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2011-03-22",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        759
+      ],
+      "sha256": "3b990b08a9ce1ce1ed1877265698d95c1a86e82c5707bd4dd35be70f88f1dff6",
+      "observed": "152–156 East 22nd Street. Six rows of five bays. Ivory ground floor, dark narrow central entry under an arch, dark street railings. Brick over a pale course; narrow centre lights between four broad bays with light surrounds and sculpted panels between floors. Pale band under the top row. Repeated stepped red gables with pale coping. Two light metal fire escapes, stairs over the outside bays, wider platforms on the second and top floors. A tree obscures much of the left half."
+    }
+  ],
+  "caveats": "Branch cover and cars obscure left bays and the foot of the wall; partly mirrored details. Sash divisions, spandrel relief, escape structure, lower ironwork and depths estimated. No reconstruction of temporary signs or lettering; blind sides, courts and rear. Not a current condition record. The two left ground-floor bays remain with the separate storefront; no new railing or hanging ladder over that slot. Trees partly mask the middle floors from across the street."
+}

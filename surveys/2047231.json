@@ -1,0 +1,235 @@
+{
+  "bin": 2047231,
+  "tile": [
+    4831,
+    6151
+  ],
+  "feature": 37399420,
+  "bbl": 2042320001,
+  "address": "1901 Pilgrim Avenue, Bronx",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Church_of_St._Theresa,_Bronx_NY,_full_view.jpg",
+      "credit": "RoySmith",
+      "date": "2020-04-19",
+      "license": "CC BY-SA 4.0",
+      "sha256": "95dab23a17914babd256fd79ff9e7e272179b8e5d18c5ec900da2593b66a9260",
+      "size": [
+        960,
+        513
+      ],
+      "observed": "Frontal photograph: warm brick wings canted toward two pairs of dark doors; two very narrow stained-glass strips at outer corners. Steps, side rails, low raised forecourt. Projecting layered brick fins around tall central glazing, pale robed figure with cross on a tapered support, perforated screen and visible dark bell. Upper tower cropped; trees hide sections over the doors and cars obscure lower steps."
+    }
+  ],
+  "ring": [
+    [
+      31770,
+      -33408
+    ],
+    [
+      31777,
+      -33412
+    ],
+    [
+      31794,
+      -33411
+    ],
+    [
+      31793,
+      -33402
+    ],
+    [
+      31797,
+      -33401
+    ],
+    [
+      31800,
+      -33404
+    ],
+    [
+      31801,
+      -33410
+    ],
+    [
+      31814,
+      -33409
+    ],
+    [
+      31821,
+      -33403
+    ],
+    [
+      31823,
+      -33403
+    ],
+    [
+      31831,
+      -33491
+    ],
+    [
+      31824,
+      -33492
+    ],
+    [
+      31825,
+      -33498
+    ],
+    [
+      31769,
+      -33503
+    ],
+    [
+      31766,
+      -33469
+    ],
+    [
+      31746,
+      -33471
+    ],
+    [
+      31744,
+      -33447
+    ],
+    [
+      31746,
+      -33446
+    ],
+    [
+      31747,
+      -33449
+    ],
+    [
+      31761,
+      -33448
+    ],
+    [
+      31761,
+      -33445
+    ],
+    [
+      31770,
+      -33444
+    ],
+    [
+      31767,
+      -33408
+    ]
+  ],
+  "fit": {
+    "planes": [
+      [
+        0.00087,
+        -0.12431,
+        10.90478
+      ],
+      [
+        -0.00082,
+        0.2285,
+        1.07636
+      ],
+      [
+        0.00635,
+        -0.12769,
+        10.10899
+      ],
+      [
+        0.0078,
+        -0.12374,
+        10.16787
+      ]
+    ],
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. x along chord ring[0] to ring[9], d inward. In metres, planes [a,b,c] give ax+bd+c above forecourt. Add 0.79 to obtain height above sidewalk.",
+    "grade": "128 class 2 returns for -1<x<24, -9<d<-5: median sidewalk 7.47 m; west and east subbands 7.36 and 7.63 m. The 91 class 2 returns at -5<x<24.094, -4<d<-0.7 have median 8.26 m, consistent with a raised entrance. Viewer street flattened to -0.68 m.",
+    "validation": "Class 1, Cauchy scale 0.15 m, initial plane [0,0,9]. Reserve squares where (floor(x/2)+floor(d/2)) mod 5 = 0. Nave 0.5<x<22.5 and 4<d<24.8: training [0.00091,-0.12423,10.90239], median error 0.033 m on 191, 182 within 0.5. Rising rear 4.5<x<17.5 and 29<d<40.5: training [-0.0004,0.22859,1.06799], median 0.023 m on 71, all within 0.5. Refit on 979 and 340, respectively. Lower rear strips fit separately to 73 at -0.75<x<3, 29<d<37.5 and 45 at 19<x<22.5, 32<d<38. West extension median 3.35 m above forecourt from 103 at -12<x<-6,18<d<26. Breaks, edges and small wings approximate.",
+    "tower": "Front class 1 clusters above forecourt include 16.3–16.5 m near x=9 and x=14, 23–24 m near x=10.5–12.5, and four peaks 27.32–27.40 m at x=10.74–11.94 and d=-2.14 to -1.73. Model interprets as flanking walls, central fins and slender continuations. Crown not visible in the photo; heights constrained but not its shape.",
+    "projection": "Approximate pinhole fit to end blades, tower and parapet heights. Principal [480,256.5], focal 839.65 px. x,y,d camera [11.573,1.937,-31.941] m above sidewalk; yaw toward +x from +d -0.0034, elevation 0.192, roll 0.0075 radians. East doorway shifted from x=16.82 to 16.45 m to reduce jamb errors of 8 and 11 px. Photo and projected x,y pairs for corner strips, portal corners, sculpture and tower divisions; median 2.56 px, not independent validation.",
+    "pixels": [
+      [
+        164.0,
+        355.0,
+        162.76,
+        355.83
+      ],
+      [
+        168.0,
+        180.0,
+        174.06,
+        180.53
+      ],
+      [
+        794.0,
+        355.0,
+        800.47,
+        350.87
+      ],
+      [
+        783.0,
+        180.0,
+        786.44,
+        175.34
+      ],
+      [
+        326.0,
+        358.0,
+        324.32,
+        357.73
+      ],
+      [
+        367.0,
+        445.0,
+        365.73,
+        448.82
+      ],
+      [
+        584.0,
+        355.0,
+        582.96,
+        355.72
+      ],
+      [
+        628.0,
+        445.0,
+        629.81,
+        446.86
+      ],
+      [
+        479.0,
+        348.0,
+        478.94,
+        348.15
+      ],
+      [
+        479.0,
+        268.0,
+        478.41,
+        271.08
+      ],
+      [
+        478.0,
+        184.0,
+        477.84,
+        184.08
+      ],
+      [
+        478.0,
+        164.0,
+        477.71,
+        166.51
+      ],
+      [
+        477.0,
+        76.0,
+        477.06,
+        74.87
+      ],
+      [
+        477.0,
+        52.0,
+        476.98,
+        56.18
+      ]
+    ]
+  },
+  "identity": "Saint Theresa of the Infant Jesus Catholic Church. The matching Pilgrim Avenue lot and BIN lie at the corner with Saint Theresa Avenue. Tile POI and number 2855 at [31786,-33459] lie in this ring; the tile also shows 1901 by its east side and 2857 closer to the entrance. The address here identifies the parcel, not a door. The photograph faces the south frontage on Saint Theresa Avenue: two recessed entries behind oblique corners and a projecting central bell tower, confirmed by the tall laser cluster. The long Pilgrim Avenue side has no equivalent tower.",
+  "caveats": "The upper tower extends above the photograph: the sparse peak group constrains only its height and general position. The profile there is conjectural. Doors, screen, figure, bell, panels and stepped forecourt are simplified; railings and plantings incomplete, no plaque text, unpictured elevations plain. The laser measurements and the 2020 photograph need not be contemporaneous."
+}

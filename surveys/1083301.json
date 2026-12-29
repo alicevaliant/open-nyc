@@ -1,0 +1,200 @@
+{
+  "bin": 1083301,
+  "tile": [
+    4825,
+    6154
+  ],
+  "feature": 36229780,
+  "ring": [
+    [
+      7816,
+      -22614
+    ],
+    [
+      7771,
+      -22639
+    ],
+    [
+      7775,
+      -22646
+    ],
+    [
+      7744,
+      -22664
+    ],
+    [
+      7740,
+      -22656
+    ],
+    [
+      7696,
+      -22680
+    ],
+    [
+      7671,
+      -22634
+    ],
+    [
+      7791,
+      -22567
+    ]
+  ],
+  "bbl": 1018860001,
+  "address": "John Jay Hall, 515 West 114th Street, Manhattan",
+  "identity": "NYC record 1083301 identifies John Jay/Health Servic, 515 W 114 ST, on Columbia lot 1018860001. The number 515 lies in this shell. The view is from campus looking south, not from that mailing street: uninterrupted upper block behind a deep stone terrace with a low central projection, visible west end and lower building against its east end (adjacent OFM part 2711855500). Laser returns show a north setback at d≈7.8 m along the whole wall; the opposite elevation has projecting end wings.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:John_Jay_Hall_Columbia_University.jpg",
+      "sha256": "82705276bf8d8a5428f7073fb0dbf552449f518013b56404400f2f56f9acfff6",
+      "credit": "JSquish",
+      "date": "2015-09-06",
+      "license": "CC BY-SA 4.0 International (https://creativecommons.org/licenses/by-sa/4.0/)",
+      "size": [
+        960,
+        749
+      ],
+      "observed": "Campus-facing upper wall of red brick. Twenty-two windows in 6/3/4/3/6 runs at the arched crown, paired long and short black railings, pale piers and dressed ends. Rectangular bays and two projecting iron platforms in the center below. Green roof with gabled dormers in 5/3/2/3/5 groups and a brick stack toward the left. Five tall arches on the narrow right return. A stone balustrade caps the base; three round heads visible just above the trees. Foreground buildings block both sides of the base and trees hide the center and many sills.",
+      "controlsPx": [
+        [
+          30,
+          223
+        ],
+        [
+          823,
+          97
+        ],
+        [
+          833,
+          670
+        ],
+        [
+          22,
+          681
+        ]
+      ],
+      "headsPx": [
+        [
+          63,
+          235
+        ],
+        [
+          89,
+          231
+        ],
+        [
+          115,
+          227
+        ],
+        [
+          142,
+          223
+        ],
+        [
+          169,
+          219
+        ],
+        [
+          197,
+          215
+        ],
+        [
+          249,
+          207
+        ],
+        [
+          278,
+          202
+        ],
+        [
+          307,
+          198
+        ],
+        [
+          342,
+          192
+        ],
+        [
+          373,
+          188
+        ],
+        [
+          402,
+          184
+        ],
+        [
+          433,
+          179
+        ],
+        [
+          470,
+          173
+        ],
+        [
+          503,
+          169
+        ],
+        [
+          538,
+          162
+        ],
+        [
+          594,
+          155
+        ],
+        [
+          629,
+          149
+        ],
+        [
+          665,
+          142
+        ],
+        [
+          701,
+          137
+        ],
+        [
+          739,
+          131
+        ],
+        [
+          776,
+          126
+        ]
+      ],
+      "arcadePx": [
+        [
+          532,
+          712
+        ],
+        [
+          573,
+          710
+        ],
+        [
+          646,
+          708
+        ]
+      ],
+      "projection": "Front wall at d=7.78, 61.8 m wide. Projected packed glass onto the north elevation with cornice and lower rail line controls at 41.72 and 8.2 m (lower corners extrapolated). Lowered the arch row 0.14 m and corrected the dormer runs to omit the outermost bays. Crown checks on 22 opening heads: median discrepancy 0.35 px, maximum 1.32 px. These are alignment residuals to fitted control marks, not independent estimates. Separate perspective fit from wall and right return located three low arches beyond the central projection. Packed head points project near [532,712], [575,712], [647,711]."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8, class 1 for roofs. Metres from the northeast corner, x to the right along the first edge, d back toward West 114th Street.",
+    "ground": 39.53,
+    "grade": "Median of 146 class 2 returns between 20<x<62 and −6<d<−1 on the campus side. West 114th Street is lower (37.62 m median of 224 class 2 returns 0.7–6 m in front of the opposite face). Viewer uses a common flat grade.",
+    "hip": [
+      45.821208,
+      0.724715,
+      0.705165,
+      0.740635,
+      5.870093,
+      57.260834,
+      13.137001
+    ],
+    "validation": "Union of long hip with two short rear hips. Coefficients: ridge height, front slope, rear slope, end slope, left and right return axes and main ridge depth. Return ridges end near d=18.7. Fit with Cauchy scale 0.14 on 0.8<x<61.15, 8.6<d<23.05 where x<10 or x>52 or d<18.4. Withhold squares (floor(x/2)+floor(d/2)) mod 5 = 0. Train on 1,117 gives [45.813445,0.720393,0.704717,0.736278,5.867078,57.247898,13.140069]. Median absolute error 0.083 m, 227 of 265 within 0.5 m. Refit to 1,382. Dormers and transitions not individually checked by this statistic.",
+    "levels": "630 class 1 returns in 1<x<61, 1<d<6.6: median 7.25 m. South lower roof near center (12<x<50, 21<d<23) 72, median 7.17. At 6.5<d<8 the projecting belt gives 151 points between 34.5 and 35.5 m, median 34.93.",
+    "details": "Long north roof starts at 41.69 m, with ridges at the fitted positions. Actual roof facets use simplified common-height eaves clipped back at the southern footprint, not identical to the regression. Dormer groups follow 43.45 m and higher returns on the first slope. Seven high returns near x=7–9.5, d=13.6–14.8 rise to 46.86–47.30, supporting the brick stack."
+  },
+  "caveats": "The entrance level is extensively obscured. Arch bottoms, railing profiles and window reveals interpreted; no entrance claimed. Upper pattern continued through foliage and behind foreground buildings. Simplified west return; unseen east, south and rear court walls left plain. Ancillary roof equipment and vents omitted. Heights relative to the high campus side, not adjusted for the lower street across the building."
+}

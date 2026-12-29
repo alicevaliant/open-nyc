@@ -1,0 +1,186 @@
+{
+  "bin": 3335929,
+  "tile": [
+    4824,
+    6161
+  ],
+  "feature": 2418236600,
+  "ring": [
+    [
+      2038,
+      4776
+    ],
+    [
+      2111,
+      4802
+    ],
+    [
+      2116,
+      4789
+    ],
+    [
+      2119,
+      4789
+    ],
+    [
+      2130,
+      4793
+    ],
+    [
+      2132,
+      4795
+    ],
+    [
+      2134,
+      4795
+    ],
+    [
+      2138,
+      4780
+    ],
+    [
+      2140,
+      4778
+    ],
+    [
+      2140,
+      4776
+    ],
+    [
+      2136,
+      4776
+    ],
+    [
+      2125,
+      4772
+    ],
+    [
+      2123,
+      4769
+    ],
+    [
+      2127,
+      4757
+    ],
+    [
+      2055,
+      4731
+    ]
+  ],
+  "bbl": 3002430001,
+  "address": "68 Clinton Street, Brooklyn",
+  "identity": "St. Ann & the Holy Trinity Church. The named Commons view looks northwest from Montague and Clinton. OSM way 241833036 (Q7586980) agrees with the BIN's projecting eastern tower facing Clinton, long parallel aisle on Montague, and additional pinnacles at the western end. Street edges checked against tile name lines.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Ann_n_Holy_Trinity_CoE_Montague_St_jeh.jpg",
+      "date": "2010-09-19",
+      "credit": "Jim.henderson, Wikimedia Commons",
+      "license": "CC0 1.0",
+      "sha256": "5281f9756d336b6aaaf03df31abe156b5c622a59300d99e41a1cb6fc9a371698",
+      "size": [
+        960,
+        1054
+      ],
+      "observed": [
+        "EXIF and description both September 19; original upload comment says July 18. Read the full September-labelled view, plus enlarged crops of the tower and side pinnacles.",
+        "Square brownstone belfry, low cap and polygonal corner shafts. Crowning dark ledge and stringcourses; pointed openings facing both streets with three vertical divisions, dark green louvres, tracery and nested stone edges. Flared crosses on corbels below the louvres.",
+        "Seven slender, finial-topped pinnacles between heavier shafts on the Montague clerestory. Two tall western turrets and lower matching pair. Lower buttresses and pierced parapet; trees and scaffolding cut off most window and entrance detail."
+      ]
+    }
+  ],
+  "fit": {
+    "ground": 24.88,
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. Metres along Montague from west to east (x), d toward rear. Class 2 median in 0 < x < 35.072 and −4 < d < −0.75 (87 returns); p10–90 23.30–25.15. Median first five metres 25.02; last five 24.44. Low patches near east end are not modeled as grade breaks.",
+    "validation": "Classes 1 and 17. Hold out floor(x) mod 5 = 0. Least squares on remaining returns, removing residuals above 0.35 m in each of four passes (0.5 on tower). Rows: area, x and d limits, total training, retained, slope, intercept, test count, median absolute test error, test count within 0.5 m. Tower uses max(|x−39.35|,|d−10.84|) in place of d. Interior samples only.",
+    "zones": [
+      [
+        "south aisle",
+        4,
+        34,
+        0.65,
+        3.75,
+        236,
+        230,
+        0.1329,
+        10.9026,
+        54,
+        0.031,
+        54
+      ],
+      [
+        "north aisle",
+        4,
+        34,
+        17.9,
+        20.9,
+        216,
+        202,
+        -0.1278,
+        13.6948,
+        52,
+        0.031,
+        52
+      ],
+      [
+        "south slope",
+        4,
+        34,
+        5.7,
+        10.83,
+        395,
+        390,
+        0.7088,
+        14.8563,
+        94,
+        0.104,
+        94
+      ],
+      [
+        "north slope",
+        4,
+        34,
+        11.05,
+        16.1,
+        407,
+        370,
+        -0.7114,
+        30.4532,
+        104,
+        0.131,
+        103
+      ],
+      [
+        "tower",
+        36.3,
+        42.4,
+        7.5,
+        13.8,
+        95,
+        87,
+        -0.3015,
+        35.5505,
+        16,
+        0.048,
+        13
+      ]
+    ],
+    "ridge": 22.64,
+    "hip": 35.55,
+    "perimeter": 34.38,
+    "pinnacles": [
+      8.24,
+      12.14,
+      15.98,
+      19.77,
+      23.6,
+      27.45,
+      31.24
+    ],
+    "section": "Aisle strips rise slightly to the clerestory walls. Upper slopes meet near d=10.98. A shallow cap over the tower, not a spire. Thin tips estimated from imagery above partial high returns at 21.8–22 m, west pair 22.8–23.21 and eastern south shaft 23.32.",
+    "projection": "Perspective comparison using three tower corners and belt points, western pairs, eastern shaft and seven smaller finials. Adding the belt to constrain pitch and moving small tips to 22.28 m gave 3.6 px median coordinate residual over 18 controls. Projected small tips [311,651], [336,632], [362,612], [391,590], [423,565], [459,536], [499,505] vs [315,656], [338,635], [365,616], [393,593], [425,569], [462,539], [502,510]. Far belfry rim off by up to 12 px. Fitted camera differs by several metres from Commons geotag; not a survey of the stonework."
+  },
+  "caveats": [
+    "North roof measured; turret pattern and some upper details repeated by symmetry. Finial heights, stone relief and louvre depths estimated.",
+    "Plain lower walls where foliage, scaffolding and staging mask the openings. No conjectural portals, lettering, glass scenes or temporary works. West and north elevations incomplete."
+  ]
+}

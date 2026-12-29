@@ -1,0 +1,122 @@
+{
+  "bin": 2004684,
+  "tile": [
+    4828,
+    6153
+  ],
+  "feature": 36634680,
+  "ring": [
+    [
+      18375,
+      -25130
+    ],
+    [
+      18377,
+      -25156
+    ],
+    [
+      18369,
+      -25156
+    ],
+    [
+      18371,
+      -25183
+    ],
+    [
+      18383,
+      -25182
+    ],
+    [
+      18389,
+      -25287
+    ],
+    [
+      18359,
+      -25289
+    ],
+    [
+      18349,
+      -25223
+    ],
+    [
+      18298,
+      -25226
+    ],
+    [
+      18297,
+      -25219
+    ],
+    [
+      18292,
+      -25219
+    ],
+    [
+      18289,
+      -25182
+    ],
+    [
+      18266,
+      -25173
+    ],
+    [
+      18259,
+      -25174
+    ],
+    [
+      18256,
+      -25128
+    ],
+    [
+      18273,
+      -25127
+    ],
+    [
+      18273,
+      -25121
+    ],
+    [
+      18364,
+      -25115
+    ],
+    [
+      18365,
+      -25122
+    ],
+    [
+      18368,
+      -25121
+    ],
+    [
+      18368,
+      -25131
+    ]
+  ],
+  "bbl": "2026540001",
+  "address": "685 Tinton Avenue, Bronx",
+  "identity": "The Commons description names Saint Anselm Church. Its camera coordinates project to about x=20.4 m, depth=−26.8 m relative to the porch, consistent with this view from across Tinton looking towards the left. City BIN 2004684 on lot 2026540001 matches the full 21-sided map part, not just the church. The 11.80 m porch projection, recessed link on the right and the circular roof signature distinguish this front from the longer wing to its north.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Iglesia_cat%C3%B3lica_de_Saint_Anselm,_(Agustinos_Recoletos),_Bronx,_Nueva_York..jpg",
+      "credit": "Asolrac1",
+      "date": "2013-10-10",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "size": [
+        640,
+        514
+      ],
+      "sha256": "0835fd62a723583d6a194c9a8749ba220e3e76b1d5ace0ae692a7823a27b3c96",
+      "observed": "Oblique view along the Tinton frontage. Three open porch arches on pale columns, steps to red panelled doors, mosaic bands and a cross above three arched lights, taller in the middle. At right, a round-headed window below three narrow slots, patterned spandrels and a low connector with a ribbon of lights and two unlike shutters. Shallow rounded drums rise behind the curved screen. A tree masks the central and right arches. The iron fence and planting obscure the feet of the walls."
+    }
+  ],
+  "fit": {
+    "grade": "USGS NY_NewYorkCity EPT. Median 12.01 m from 100 class-2 points at x=−2 to 14 m and depth −8 to −1 m. Grade rises about 0.6 m along the complex; one local datum is used throughout. Medians below 3.5 m across the entry increase from 0.43 m at depth −1 to −0.5 m to 1.16 m at depth 0.5 to 1 m. The stair count is estimated.",
+    "roof": "At x=5.8 m and depth 23.25 m, concentric half-metre bins fall from about 19.65 m to 17.89 m, with a sharp drop outside radius 8.2 m. A broken radial section gives 0.044 m median absolute residual across 397 returns inside radius 8.05 m, 396 within 0.5 m. The lower lobes centred at depths 15.1 and 31.5 m have median residuals 0.087 and 0.109 m on 158 and 169 returns, respectively, within 7.55 m of those centres and 6 m of the main axis, excluding the crossing radius 8.6 m. In-sample, before faceting and trim.",
+    "wings": "The portal has a median height of 7.685 m (76 returns); the recessed link 4.62 m (265). Interior rectangles in the higher and outer wings give medians of 16.89 m (744) and 11.97 m (556). The narrower rear patch at depth 47–52 m rises to 6.82 m (86).",
+    "projection": "Oblique pinhole comparison fitted to porch, tower, aisle and crown landmarks. Approximate recovered eye (25.07, −21.72, 2.84) in local x, inward depth, height; 709 px focal length, principal point (261,279), horizontal angle −0.571 rad from inward, elevation 0.131 rad. Controls give x, depth, height and image column and row. Increasing screen setback by 0.40 m moved projected heads from columns 171/198/227 to 176/204/232 versus readings 178/205/233. The porch soffit near (100,304) is below the outer decorated rim. The two arches behind foliage use the same span as the left one."
+  },
+  "caveats": [
+    "Only the entrance side and part of the connector are photographed. The other wings are massing studies, not reconstructed elevations. Rooftop equipment, rear windows, planting and freestanding fence are omitted.",
+    "The hidden aperture edges, symmetry at left, details of the red doors, trim, mosaic pattern, drum divisions and interpolated roof transitions are inferred. The camera fit is approximate, not a survey of the interior."
+  ]
+}

@@ -1,0 +1,355 @@
+{
+  "bin": 5113291,
+  "address": "Richmond Avenue, Staten Island",
+  "bbl": "5022360079",
+  "tile": [
+    4816,
+    6166
+  ],
+  "feature": 2418246670,
+  "ring": [
+    [
+      -29468,
+      25867
+    ],
+    [
+      -29454,
+      25857
+    ],
+    [
+      -29458,
+      25850
+    ],
+    [
+      -29453,
+      25847
+    ],
+    [
+      -29450,
+      25849
+    ],
+    [
+      -29435,
+      25822
+    ],
+    [
+      -29442,
+      25819
+    ],
+    [
+      -29438,
+      25811
+    ],
+    [
+      -29487,
+      25790
+    ],
+    [
+      -29493,
+      25794
+    ],
+    [
+      -29500,
+      25785
+    ],
+    [
+      -29523,
+      25802
+    ],
+    [
+      -29516,
+      25812
+    ],
+    [
+      -29522,
+      25816
+    ],
+    [
+      -29521,
+      25827
+    ],
+    [
+      -29517,
+      25832
+    ],
+    [
+      -29517,
+      25869
+    ],
+    [
+      -29508,
+      25867
+    ],
+    [
+      -29507,
+      25874
+    ],
+    [
+      -29477,
+      25869
+    ],
+    [
+      -29478,
+      25865
+    ]
+  ],
+  "identity": "Church of Our Lady of Pity. No house number in the matched city record. The city BIN, BBL and 13 m OpenFreeMap part place the short edge of a fan-shaped church toward Richmond Avenue. Commons names the church and borough; the camera geotag falls on the approach at x=10.6, d=−15.63. The fitted camera is several metres to its left. The inscription, projecting pair of high fins between the outer blades, angled left wing and high roof behind them distinguish this face.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Church_of_Our_Lady_of_Pity_(Staten_Island,_New_York).jpg",
+      "credit": "Jpangili94",
+      "license": "CC BY-SA 4.0",
+      "date": "2016-10-16",
+      "size": [
+        960,
+        720
+      ],
+      "sha256": "b05b15ee0115a51d11d9b23c1bfdce41b6e493a4773e070a3fcf1f7b820dbeb0",
+      "observed": "Low oblique view from the approach. Warm brick, two pale concrete blades carrying a cross between them, two lower outer blades, shallow peaked entrance roof and a much steeper gable behind it. Three tall subdivided glass banks with a raised-arm figure in the middle; a pale lintel reading OUR LADY OF PITY. Three wood door bays with repeated rectangular panels, metal kick plates and cylindrical lights. Low left wing has strongly projecting mottled stone piers alternating with dark glazing. Right wing cropped and screened by foliage.",
+      "controls": "Approximate [x,h,d,u,v] coordinates of pier ends, roof crowns and first low stone pier; image pixels from top left.",
+      "frontControls": [
+        [
+          -0.66,
+          9.36,
+          -2.1,
+          306,
+          188
+        ],
+        [
+          7.67,
+          9.36,
+          -1.84,
+          743,
+          131
+        ],
+        [
+          -0.66,
+          0,
+          -0.92,
+          272,
+          682
+        ],
+        [
+          8.2,
+          0,
+          -0.9,
+          815,
+          720
+        ],
+        [
+          2.21,
+          13.6,
+          -0.7,
+          469,
+          31
+        ],
+        [
+          4.93,
+          13.6,
+          -0.7,
+          591,
+          10
+        ],
+        [
+          2.17,
+          0,
+          -0.84,
+          429,
+          701
+        ],
+        [
+          4.8,
+          0,
+          -0.84,
+          584,
+          706
+        ],
+        [
+          3.5,
+          9.25,
+          -0.48,
+          522,
+          199
+        ],
+        [
+          3.5,
+          12.9,
+          5.3,
+          572,
+          190
+        ],
+        [
+          -3.84,
+          4.47,
+          1.63,
+          234,
+          457
+        ],
+        [
+          -3.84,
+          0,
+          1.63,
+          210,
+          669
+        ],
+        [
+          2.38,
+          15.55,
+          1.93,
+          514,
+          31
+        ],
+        [
+          5.1,
+          15.55,
+          1.93,
+          621,
+          10
+        ]
+      ],
+      "details": [
+        [
+          3.54,
+          14.1,
+          0.062,
+          537,
+          20
+        ],
+        [
+          3.54,
+          12.745,
+          0.067,
+          540,
+          72
+        ],
+        [
+          -0.1,
+          2.77,
+          -0.025,
+          345,
+          530
+        ],
+        [
+          6.8,
+          2.77,
+          -0.025,
+          709,
+          537
+        ],
+        [
+          5.15,
+          2.4,
+          0.305,
+          614,
+          560
+        ],
+        [
+          6.27,
+          2.4,
+          0.305,
+          678,
+          560
+        ],
+        [
+          2.78,
+          6.31,
+          0.188,
+          502,
+          357
+        ],
+        [
+          2.78,
+          4.57,
+          0.188,
+          501,
+          442
+        ]
+      ],
+      "reading": "Centered pinhole estimate: eye (7.28,1.14,−14.64), focal 815 px, yaw −0.3124 rad toward street left from inward, up 0.3136, clockwise roll 0.0444. Median control miss 4.3 px, worst 7.9 px. Overlay of packed triangles prompted lowering the outer tips of the porch canopy from 8.64 to 7.90 m and reversing the relief direction on the oblique stone piers. Cross, lintel, door and transom checks: median 3.5 px, largest 11 px on lower center transom. Not independent validation."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. Metres: x from ring[0] to ring[1] and d from that edge towards rear, measured perpendicular. Heights over class 2 median inside 0<x<12 and −8<d<−1; viewer grade −0.68.",
+    "ground": 10.71,
+    "groundCount": 93,
+    "groundP10P90": [
+      10.67,
+      10.75
+    ],
+    "planes": "Class 1. Fitted h = a+b*x+c*d by soft-L1, scale 0.06 m. Within each rectangular interior strip, five folds by index modulo 5; every sample predicted on its held-out fold within 0.5 m. Neither validation of perimeters nor of the tower.",
+    "roof": [
+      {
+        "x": [
+          0,
+          2.9
+        ],
+        "d": [
+          6,
+          24
+        ],
+        "count": 109,
+        "abc": [
+          11.1231,
+          0.5133,
+          -0.0009
+        ],
+        "medianError": 0.082
+      },
+      {
+        "x": [
+          3.8,
+          6.9
+        ],
+        "d": [
+          6,
+          24
+        ],
+        "count": 120,
+        "abc": [
+          14.654,
+          -0.5036,
+          -0.004
+        ],
+        "medianError": 0.062
+      },
+      {
+        "x": [
+          -10,
+          -6
+        ],
+        "d": [
+          10,
+          22
+        ],
+        "count": 101,
+        "abc": [
+          6.3776,
+          0.0882,
+          0.1849
+        ],
+        "medianError": 0.052
+      },
+      {
+        "x": [
+          13,
+          17
+        ],
+        "d": [
+          10,
+          22
+        ],
+        "count": 106,
+        "abc": [
+          7.0352,
+          -0.0821,
+          0.1728
+        ],
+        "medianError": 0.045
+      }
+    ],
+    "low": "Within 7<abs(x-3.46)<13, 3<d<6 and 2<h<6, 69 returns, median 3.90 m. Within −2.8<x<9, 35.2<d<37.8, median 3.80 m from 55 returns including some above 4.6.",
+    "shape": "Central crest at x≈3.46, 12.84 m high, falls toward valleys above the outer wings. Outer folded pitches rise to the rear and turn down at diagonal hips. High scatter at d≈28–34, up to 14.19 m, reduced to a sloping faceted cap. Fins marked by high returns at x≈2.1 and 4.9, rising from about 13.5 m to 15.57 m near d=1.88. Lower blades carry returns around 9.3 m. Crossbar returns near d=0.1–0.2 and h=12.75–12.96.",
+    "meshCheck": "Vertical rays on packed drawing meet 2,127 of 2,159 class 1 points inside the map ring; median absolute difference for hits 0.076 m; 1,975 within 0.5 m. All 436 strip samples within 0.5 m. Projections less certain: of 56 class 1 points within −0.9<x<8.2, −2.3<d<5.2 and h>7, 33 within 0.5 m and five misses. Of 13 high points in 1.5<x<5.5, −1<d<2, h>10, eight within 0.5 m, one miss. Blade thickness and registration are estimates."
+  },
+  "caveats": "Single dated view, no claim of current conditions. Blade rake and overhangs, stone and glazing subdivisions, leaf widths, lights and inscription approximate. Central figure reduced to a silhouette. Banners and landscaping omitted. Only the beginning of the left wing is visible; spacing repeated further down it is inferred. Right wing and rear kept plain. Diagonal roof hips, posterior raised cap, lower returns and central canopy geometry interpreted from sparse scatter. Street and rear treated as level."
+}

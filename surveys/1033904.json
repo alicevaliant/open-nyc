@@ -1,0 +1,104 @@
+{
+  "bin": 1033904,
+  "tile": [
+    4825,
+    6155
+  ],
+  "feature": 36193470,
+  "ring": [
+    [
+      4405,
+      -18492
+    ],
+    [
+      4449,
+      -18467
+    ],
+    [
+      4459,
+      -18486
+    ],
+    [
+      4447,
+      -18493
+    ],
+    [
+      4449,
+      -18498
+    ],
+    [
+      4453,
+      -18496
+    ],
+    [
+      4461,
+      -18511
+    ],
+    [
+      4470,
+      -18506
+    ],
+    [
+      4478,
+      -18518
+    ],
+    [
+      4434,
+      -18543
+    ],
+    [
+      4428,
+      -18534
+    ],
+    [
+      4441,
+      -18527
+    ],
+    [
+      4439,
+      -18523
+    ],
+    [
+      4436,
+      -18525
+    ],
+    [
+      4427,
+      -18510
+    ],
+    [
+      4431,
+      -18508
+    ],
+    [
+      4428,
+      -18503
+    ],
+    [
+      4416,
+      -18510
+    ]
+  ],
+  "bbl": "1012470010",
+  "address": "355 West 85th Street, Manhattan",
+  "identity": "One mapped shell with the city record for 355 W 85 ST (BBL 1012470010; 91% reciprocal overlap), north side of West 85th. The Commons title, description and Wikidata item Q58494605 name this address. Eight visible stories match city records. Higher neighbor at left across a narrow gap agrees with returns about 43 m high 5 m west of the frontage. Commons camera longitude −73.900 is inconsistent with the site near −73.980; not used as a control.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:355_West_85th_Street_HDR_2022_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2022-06-05",
+      "license": "CC BY-SA 4.0",
+      "sha256": "bc74cfa4e29506646280f59ee6028707dfee5d19c0653431d50fb316336e9566",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Two broad center bays, each flanked by a single light and an outer wide bay. Plain pale parapet over a banded top story, strong dark-edged cornice below it. Pale pink-beige brick across four upper stories with dark projecting sills, keyed hoods, paired and three-part sashes. Three lower dressed stories, shallow railed balcony on three brackets. Tall ornamental piers, relief panels and doorway in the right center bay. Cars and trees mask the lower wall and some openings."
+    }
+  ],
+  "fit": {
+    "photo": "500 × 667 preview. The east edge is cropped. Fit a planar homography with the visible left roof corner near (90,146), 22.90 m mapped width, 28.52 m estimated parapet and six approximately mirrored bays. A robust fit to 32 window positions regularized toward common floor spacing gave implied corners [(90,146),(417,-56),(587,711),(-16,608)] clockwise. Fourth-story model centers project to (166,317), (235,296), (313,273), (400,247) against rough reads (164,321), (235,299), (310,269), (401,240). On the packed glass overlay, moved the entrance axis from 12.87 to 13.09 m to bring its rail from x=211 to 216 px and shifted the low outer right opening 0.28 m east. Same-view adjustment, not a held-out error estimate.",
+    "roof": "USGS NY_NewYorkCity EPT levels 0–8. Coordinates x eastward along the front, d toward the rear. Median of 64 class 2 returns at d=−6 to −2 across the front: 22.315 m. Relative heights: front roof 27.755 m (424, x=1–22 d=1–9, median absolute residual 0.06 m); bridge 27.505 m (155, x=6.8–16 d=9.9–18.5, elevations 25–29); rear upper volume 30.725 m (87, x=3–15 d=22–24.9). At x≈14.45 d≈14.43 a roughly circular group of 25 returns reaches 33.92–34.89 m. Against all 908 returns x=1–21.90 d=1–26 excluding 8.6≤d≤22.8 outside 7.65<x<15.1, packed roof median absolute residual is 0.063 m, 825 within 0.5 m. In sample."
+  },
+  "caveats": "One oblique photo; tree cover and cropping leave the outer bays partly inferred by repetition. Cars hide the threshold and most of the steps. Relief, rails and trim depths estimated; the curb fence is omitted. No rear or courtyard opening pattern established. The high round cluster is interpreted as a tank; supports, cap shape and rear roof joins are approximate. Commons geotag conflict noted above."
+}

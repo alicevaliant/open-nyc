@@ -1,0 +1,178 @@
+{
+  "bin": 1003567,
+  "tile": [
+    4824,
+    6160
+  ],
+  "feature": 2481380570,
+  "ring": [
+    [
+      2476,
+      128
+    ],
+    [
+      2537,
+      122
+    ],
+    [
+      2535,
+      104
+    ],
+    [
+      2540,
+      103
+    ],
+    [
+      2538,
+      91
+    ],
+    [
+      2534,
+      92
+    ],
+    [
+      2532,
+      75
+    ],
+    [
+      2472,
+      82
+    ]
+  ],
+  "bbl": 1002830018,
+  "address": "143 Henry Street, Manhattan",
+  "identity": "St. Teresa Church. Commons identifies St. Teresa’s on Rutgers Street, looking west. This matches the west side of Rutgers at Henry: a centrally projecting tower on the short east face, long nave parallel with Henry, and gable ridge pinned by the scan. City record BIN 1003567 and BBL 1002830018 match the selected map exterior, not other buildings sharing the vector feature.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Theresa_RCC_Rutgers_Street_sun_jeh_crop.jpg",
+      "credit": "Jim.henderson; cropped by Beyond My Ken",
+      "date": "2015-06-14",
+      "license": "CC BY 3.0",
+      "size": [
+        500,
+        680
+      ],
+      "sha256": "3df8061b787a083efef69a179d727244eda9022e10a838eb0115e1008dde3f20",
+      "observed": "Gray-brown variegated masonry church with warm stone dressings. Tower has two visible diamond-shaped clock surrounds below the pointed belfry lights, pronounced corner piers and small square cap projections, and a thin dark cross. Large subdivided pointed light above recessed Rutgers portal. The two gable shoulders have narrower traceried windows; arched door below the left one. On Henry four pointed window crowns are clear, with part of a fifth light at left. Alternating high and low parapet blocks, vertical drains, projecting corner buttresses. Trees, banner, post, cars and fence obscure thresholds and much of the right shoulder.",
+      "marks": [
+        [
+          25.42,
+          0,
+          11.42,
+          129,
+          443
+        ],
+        [
+          19.62,
+          0,
+          11.42,
+          89,
+          464
+        ],
+        [
+          13.8,
+          0,
+          11.42,
+          58,
+          481
+        ],
+        [
+          7.98,
+          0,
+          11.42,
+          32,
+          500
+        ],
+        [
+          27.74,
+          4.55,
+          14.33,
+          231,
+          392
+        ],
+        [
+          27.74,
+          4.55,
+          7.4,
+          232,
+          514
+        ],
+        [
+          27.74,
+          4.55,
+          5.08,
+          230,
+          557
+        ],
+        [
+          29.69,
+          10.92,
+          18.5,
+          346,
+          340
+        ],
+        [
+          29.69,
+          10.92,
+          8,
+          352,
+          505
+        ],
+        [
+          29.69,
+          10.92,
+          24.92,
+          342,
+          245
+        ],
+        [
+          29.69,
+          10.92,
+          33.6,
+          333,
+          128
+        ],
+        [
+          26.8,
+          8.1,
+          24.92,
+          279,
+          247
+        ],
+        [
+          26.8,
+          8.1,
+          33.6,
+          280,
+          132
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "x along Henry toward Rutgers; d northward into lot, origin rear Henry corner. Heights in metres relative to class 2 median 8.845 m (52 points, 0 < x < 27.742, −5 < d < −1). Only class 1 used for heights above ground.",
+    "roofCheck": "Robust planar regression with soft-L1 scale 0.07 m, withholding four x strips in turn. Henry half, 3 < x < 23 and 0.7 < d < 10.3: h = 13.380829 − 0.008595x + 0.752961d, 195/195 held-out predictions within 0.5 m, median absolute error 0.093 m. North half, same x and 11.7 < d < 20.4: h = 29.508607 + 0.003486x − 0.758775d, 190/190 within 0.5 m, median 0.122 m. Planes intersect at d = 10.668 + 0.00799x. End walls and tower junction are extrapolations.",
+    "tower": "17 class 1 returns within 24.9 < x < 28.9 and 8.6 < d < 12.8: median 35.705 m, MAD 0.07 m. On 23 < x < 31 and 6 < d < 16: 8 returns 36.8–37.3 m (median 37.085) at corner caps; just two above 40 m, 43.665 and 43.945 m near x=26.6 and d=11, supporting approximate cross height. No holdout for tower.",
+    "henryAxes": [
+      2.16,
+      7.98,
+      13.8,
+      19.62,
+      25.42
+    ],
+    "camera": [
+      60.022945,
+      -11.685772,
+      1.302628,
+      0.846667,
+      0.187761,
+      0.082078,
+      479.7316,
+      488.4818,
+      631.6623
+    ],
+    "projection": "Approximate pinhole fit to the corner piers, end walls, tower caps, belts and cross. Camera in local x,d,h; yaw north of −x, upward pitch, roll in radians, then fitted crop principal point and focal length in pixels. Source marks [x,d,h,u,v]: four Henry tips; south shoulder light tip and sill and portal crown; east tower light tip, sill, clock and belfry tip; south clock and belfry tip. After overlay, tightened Henry spacing and lowered tower tip. These marks within 7 px; not independent. Some silhouette controls miss by about 12 px."
+  },
+  "caveats": "One 2015 crop. Westernmost Henry light inferred from repetition. Right entrance, hidden sill heights, steps and detail depths uncertain. Simplified tracery, clock surrounds, cross, coping, texture and roof join. No guessed rear or north nave fenestration, signage, rails or parked cars. Grade flattened."
+}

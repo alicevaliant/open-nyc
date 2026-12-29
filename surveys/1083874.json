@@ -1,0 +1,127 @@
+{
+  "bin": 1083874,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 2651492260,
+  "ring": [
+    [
+      6414,
+      -8582
+    ],
+    [
+      6543,
+      -8510
+    ],
+    [
+      6570,
+      -8559
+    ],
+    [
+      6441,
+      -8631
+    ]
+  ],
+  "bbl": 1013540001,
+  "address": "750 1st Avenue, Manhattan",
+  "identity": "NYC record U.N. Library, BIN 1083874, BBL 1013540001. The named Commons view shows the library immediately foregrounding the Secretariat slab, flags at the west end and the low link behind. The only matched 66.86 × 25.32 m shell runs parallel to East 42nd Street, just east of 1st Avenue. The short solid end faces 1st Avenue; the three bands and recessed plinth face East 42nd.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Dag_Hammarskj%C3%B6ld_Library_0856.JPG",
+      "credit": "Gryffindor",
+      "date": "2010-09-14",
+      "license": "CC BY-SA 3.0",
+      "sha256": "1b8660646440144dd1d006940d1416738bcde513c38f3cbb8ae3878e8654bb62",
+      "size": [
+        960,
+        720
+      ],
+      "observed": "Date from EXIF. Southwest oblique: jointed gray slab at left. White frame around three long blue-green glazed strips. Tall first strip, two dark spandrels with pale undersides, thin vertical fins; curtains and a few opaque infills. Below, solid light plinth turns to recessed darker glazing. Upper glass pavilion with about 30 vertical divisions across its south face; the broad roof projects and dips at center. Trees obscure the right half of the lower elevation.",
+      "glassQuadPx": [
+        [
+          257,
+          450
+        ],
+        [
+          875,
+          450
+        ],
+        [
+          875,
+          574
+        ],
+        [
+          257,
+          611
+        ]
+      ],
+      "gridChecksPx": [
+        [
+          347,
+          488
+        ],
+        [
+          417,
+          502
+        ],
+        [
+          496,
+          536
+        ],
+        [
+          522,
+          547
+        ],
+        [
+          809,
+          450
+        ]
+      ],
+      "pavilionFrontPx": [
+        [
+          378,
+          383
+        ],
+        [
+          714,
+          389
+        ],
+        [
+          714,
+          435
+        ],
+        [
+          378,
+          434
+        ]
+      ],
+      "pavilionRoofPx": [
+        [
+          348,
+          369
+        ],
+        [
+          579,
+          383
+        ],
+        [
+          754,
+          383
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. Local x along East 42nd Street from the 1st Avenue end; d inward. Heights in metres.",
+    "gradeSamples": "Class 2 medians for x=10–60: d=−5 to −1, 104 points, 10.56 m; d=26–31, 103 points, 13.09 m. West end x=−4 to −1, d=4–20, 21 points at 11.65 m.",
+    "levels": "Outer deck elevation 25.29 m. Raised volume at approximately x=11.5–55.9, d=4.4–19.8: 1,865 returns above 29 and below 32 m. Fit y=30.096 + 0.001195(x−33.6)², i.e. a shallow dip, not a level roof.",
+    "checks": "Reserve 2 m cells with (floor(x/2)+3 floor(d/2)) mod 5 = 0. Deck median trained on 671 returns at x=2–65, d=1–4 or 21–23: median absolute error 0.04 m, 153/164 within 0.5 m. Robust quadratic along x fitted to 1,234 returns at x=13–54,d=5–19: 0.04 m, 308/322 within 0.5 m. These checks do not test setbacks or grade.",
+    "streetGrade": 10.56,
+    "curtain": "Project the three-storey grid from x=0.64–66.22 and heights 3.31–13.91 m above street grade. Estimate the obscured right foot by extending the sill and fitting the diminishing pitch over the first 26 divisions: 52 bays approximate the visible grid. Horizontal controls at 6.87, 7.72, 10.42, 11.41 m. Five marked grid crossings reproject within 2.2 px in the planar overlay. The right end and sill location are less certain than this internal agreement."
+  },
+  "caveats": [
+    "Plaza and 1st Avenue grades flattened to the street datum. Lower glazing is partly occluded. Infill depths, west stone module, curtain colors and rooftop overhang are approximate.",
+    "No back or east photograph: repeat the long glazing rhythm on the plaza side and leave the east end plain. No entrance inferred."
+  ]
+}

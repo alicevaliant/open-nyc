@@ -1,0 +1,304 @@
+{
+  "bin": 2083195,
+  "tile": [
+    4828,
+    6150
+  ],
+  "feature": 2751238570,
+  "ring": [
+    [
+      17967,
+      -40658
+    ],
+    [
+      17989,
+      -40687
+    ],
+    [
+      17992,
+      -40691
+    ],
+    [
+      17991,
+      -40695
+    ],
+    [
+      17989,
+      -40697
+    ],
+    [
+      17984,
+      -40696
+    ],
+    [
+      17949,
+      -40722
+    ],
+    [
+      17955,
+      -40729
+    ],
+    [
+      17928,
+      -40749
+    ],
+    [
+      17926,
+      -40746
+    ],
+    [
+      17916,
+      -40754
+    ],
+    [
+      17887,
+      -40714
+    ],
+    [
+      17897,
+      -40707
+    ],
+    [
+      17895,
+      -40704
+    ],
+    [
+      17902,
+      -40698
+    ],
+    [
+      17926,
+      -40680
+    ],
+    [
+      17932,
+      -40688
+    ],
+    [
+      17962,
+      -40666
+    ],
+    [
+      17960,
+      -40663
+    ],
+    [
+      17961,
+      -40659
+    ],
+    [
+      17963,
+      -40657
+    ]
+  ],
+  "bbl": "2057090048",
+  "address": "Saint John-Visitation Catholic Church, 3033 Kingsbridge Avenue, Bronx",
+  "identity": "Commons describes looking northwest across Kingsbridge Avenue at St John’s between 230th and 231st. The file title says 3021, not the matched city address 3033. Use the latter for the BIN: the church point at grid 17934,−40705 is inside it and the Kingsbridge frontage, paired polygonal corners, much taller left spire in the scan and rising street agree. The nearby Church of the Mediator point is well outside.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:John_RCC_3021_Kingsbridge_Av_jeh.JPG",
+      "credit": "Jim.henderson",
+      "date": "2009-04-02",
+      "license": "Public domain (released worldwide by the author)",
+      "size": [
+        500,
+        660
+      ],
+      "sha256": "4423e2e614b2d104b6254a7e2a1668091e12f5ab1a43f3f5e2b0e45a69819b93",
+      "observed": "Pale banded brick, a tall octagonal tower to the left with white louvred stage, dark needle with light chevrons and cross; a much lower right corner. Narrow piers across a broad arched grid of dark glass. Three warm wooden doors in shallow arches under a projecting stone band, lanterns, board and railings on broad stairs. Four tall lights visible down the left side between pale ribs."
+    }
+  ],
+  "fit": {
+    "frame": "x right from the corner on Kingsbridge Avenue, d into lot, h above grade, all metres. First edge continues across the next short segment. The clustered towers and wall offsets are approximated inside and around this stepped outline.",
+    "laser": "USGS NY_NewYorkCity EPT. 64 class 2 returns on the street apron x 0–19, d −9 to −5 give line 8.846 + .044x; use 9.30 m near the centre, flatten grade. Soft-L1 (scale .06 m) fits to each zone after withholding every fifth point; count, withheld, median absolute error (m), number within 0.5 m. Equations refit on all returns.",
+    "zones": [
+      "Nave x 2.4–17.5, d 4.5–37: 1246,250,.092,248. 17.98 − .572 |x − (9.904 − .012d)|.",
+      "Cross roofs x −2.5–1 or 19–21.3, d 24.7–33.6: 136,28,.129,26. 13.72 − .345 |d−29.19|.",
+      "Rear gable x 4.8–14.5, d 40.8–43.8: 66,14,.080,14. 15.8 − .56 |x−9.41|.",
+      "Low wings x −1–3.5, d 40–43.5 or x 15–20, d 41.3–43.5: 57,12,.057,12. 6.37 + .02x simplified to two levels. Left connecting deck: median 4.735 (10 returns x −2–0, d 21–23). A separate high cluster over the rear right wing, 12 returns above 16 m at x 15–18 d 36–41, median 18.32.",
+      "Near x .87 d 2, median of returns in 15.9–16.5 and 19–21 height bands: 16.16 (26), 20.055 (22). Highest return 31.13 at x .64 d 1.90 anchors cross. Front crest 18.86 at x 9.93 d −.44. Right platform median 13.0 (9 returns x 17.5–18.5 d .2–3.8). Porch roof 6.11 (11 returns between h 5.86 and 7, x 4.5–15 d −1.65 to −1.05). No validation split for small clusters."
+    ],
+    "photo": "Oblique pinhole fit with roll and a loose camera-location prior from the Commons geotag. Approximate camera x,h,d −12.04,.57,−27.42; yaw right .571 rad, elevation .342 rad, image roll −.026 rad; focal 682 px about (250,330). Rows x,h,d,u,v. After comparing the projection, moved side lights to the visible bays and adjusted door depth. Opening and trim marks within 9.3 px, not an independent accuracy test.",
+    "controls": [
+      [
+        0.87,
+        31.13,
+        2,
+        155,
+        26
+      ],
+      [
+        0.87,
+        20.05,
+        2,
+        149,
+        184
+      ],
+      [
+        0.87,
+        16.14,
+        2,
+        146,
+        247
+      ],
+      [
+        9.85,
+        18.86,
+        -0.57,
+        322,
+        235
+      ],
+      [
+        4.12,
+        6.11,
+        -1.56,
+        243,
+        445
+      ],
+      [
+        15.23,
+        6.11,
+        -1.46,
+        429,
+        458
+      ],
+      [
+        5.3,
+        1.39,
+        -1.56,
+        271,
+        547
+      ],
+      [
+        14.4,
+        1.39,
+        -1.56,
+        419,
+        542
+      ],
+      [
+        3.3,
+        16.03,
+        -0.68,
+        217,
+        248
+      ],
+      [
+        16.28,
+        16.04,
+        -0.49,
+        406,
+        304
+      ],
+      [
+        18.74,
+        13.2,
+        0,
+        433,
+        350
+      ]
+    ],
+    "compared": [
+      [
+        6.42,
+        4.27,
+        -1.11,
+        286,
+        490
+      ],
+      [
+        9.86,
+        4.27,
+        -1.11,
+        345,
+        490
+      ],
+      [
+        13.3,
+        4.27,
+        -1.11,
+        398,
+        490
+      ],
+      [
+        9.86,
+        14.48,
+        -0.98,
+        324,
+        296
+      ],
+      [
+        8.09,
+        10.82,
+        -1.08,
+        298,
+        357
+      ],
+      [
+        11.63,
+        10.82,
+        -1.08,
+        355,
+        368
+      ],
+      [
+        4.7,
+        5.17,
+        -1.65,
+        265,
+        466
+      ],
+      [
+        8.14,
+        5.17,
+        -1.65,
+        316,
+        470
+      ],
+      [
+        11.58,
+        5.17,
+        -1.65,
+        378,
+        470
+      ],
+      [
+        15.02,
+        5.17,
+        -1.65,
+        421,
+        469
+      ],
+      [
+        0.803,
+        10.79,
+        9.9,
+        88,
+        399
+      ],
+      [
+        0.739,
+        10.79,
+        13.9,
+        62,
+        409
+      ],
+      [
+        0.675,
+        10.79,
+        17.9,
+        42,
+        418
+      ],
+      [
+        0.611,
+        10.79,
+        21.9,
+        24,
+        427
+      ]
+    ],
+    "checks": "Verified production tileMatcher and studiesFor dispatch, corrected right roof intersection in packed mesh test (5,364 triangles), and checked matching Illustrated and Geometry street drops with the whole spire visible; parked cars obscure part of stairs."
+  },
+  "caveats": "Oblique image; simplified stair on flattened grade, piers, niche sculpture, chevrons and tower stages. Tree and car mask parts of lower entrance. Secondary roof shapes estimated from the scan; no rear or right window survey. File title differs from city record."
+}

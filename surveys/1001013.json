@@ -1,0 +1,155 @@
+{
+  "bin": 1001013,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 2780695832,
+  "ring": [
+    [
+      -813,
+      1704
+    ],
+    [
+      -874,
+      1654
+    ],
+    [
+      -878,
+      1654
+    ],
+    [
+      -889,
+      1667
+    ],
+    [
+      -827,
+      1723
+    ]
+  ],
+  "bbl": 1000410024,
+  "address": "32 Cedar Street, Manhattan",
+  "identity": "The city row identifies the thin wedge on the southwest side of Cedar ending at William as BIN 1001013, lot 1000410024, nine floors, 38.1 m. Its long wall faces northeast; the other exposed edge is short and joined by a chamfer. The view is titled 62 William Street; the separate right doorway shows 62. Its geotag projects to (−404.45,729.69), looking south from across this intersection at the matching long and short walls, rounded corner and lower brick neighbor on William. The two street addresses describe different sides.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:62_William_Street_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2020-10-24",
+      "license": "CC BY 4.0",
+      "sha256": "52b4d24cab66f2e54067bec538700560b90dc82fcef015dc1d17d504534aa435",
+      "size": [
+        500,
+        750
+      ],
+      "observed": "Cedar: six double axes in the course-marked belt above the big lower arches. Large dark windows across the base, tall at the corner, split on other bays. Three more paired rectangular rows framed by long vertical piers, then five broad arch heads above the pairs and five triplets of small round lights immediately under a very deep dark cornice. Upper row changes to a single at the far end. William: one broad bay plus narrow end bay with its own door; top triplet and single. Bowed pale corner with steps, glass entrance and tall transom, paired upper windows over decorated spandrels, single round head just below cornice. Tree and vehicles obscure far left and ground; lamps and pole across nearest glazing.",
+      "lowerCrownsPx": [
+        [
+          56,
+          496
+        ],
+        [
+          83,
+          491
+        ],
+        [
+          116,
+          483
+        ],
+        [
+          157,
+          473
+        ],
+        [
+          214,
+          460
+        ]
+      ],
+      "upperCrownsPx": [
+        [
+          92,
+          294
+        ],
+        [
+          117,
+          269
+        ],
+        [
+          151,
+          240
+        ],
+        [
+          187,
+          203
+        ],
+        [
+          236,
+          160
+        ]
+      ],
+      "pairMidpointsPx": [
+        [
+          42,
+          459
+        ],
+        [
+          66,
+          447
+        ],
+        [
+          93,
+          434
+        ],
+        [
+          125,
+          417
+        ],
+        [
+          165,
+          403
+        ],
+        [
+          218,
+          380
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "x runs northwest from the left end of the Cedar wall and d inward in metres. Median class 2 elevation 7.19 m across 87 points at 0≤x≤35.698, −6≤d<−1; p10–90 6.4 to 7.494. The sidewalk rises toward William (first and last full five-metre medians 6.38 and 7.355). Flattened to a common datum in the scene.",
+    "levels": [
+      38.17,
+      41.91,
+      47.21
+    ],
+    "roof": "Medians above datum, classes 1 or 17. Five folds withholding (floor(x/2)+2 floor(d/2)) mod 5. Main deck 1.1≤d<4.45 at x in [2,12) or [24,35): 183 returns, median absolute error 0.04 m, 170 within 0.50 m. Raised rear strip 6.3≤d<8.55 at x in [2,12) or [20,30): 114 returns, 0.17 m, 103 within 0.50. Outside these test patches the center is mixed; including it gives 245/357 and 147/210 respectively within 0.50 m. Highest mass at x [14.2,16.9), d [7.1,9.8): 29 returns, 0.34 m median absolute error, 23 within 0.50 m. Generalized shapes: rise around d=5.4 and fall near x=31. Mixed returns at William behind the short wall.",
+    "axes": [
+      2.904,
+      8.72,
+      14.536,
+      20.352,
+      26.168,
+      31.984
+    ],
+    "paired": [
+      17.1,
+      20.62,
+      23.95
+    ],
+    "projection": [
+      2.98682566,
+      2.23578136,
+      2.63700448,
+      -8.63414146,
+      -7.98956169,
+      631.94303214,
+      -0.01544289,
+      0.00659725
+    ],
+    "photoCheck": "Cedar wall matrix, row-major ending with 1. Multiply [x,height,1] then divide by the last component. First estimated corners left the lower and upper axes diverging after rectification. Fitted common pitch with ends constrained near half a bay, using five lower and five upper broad crown centres (excluding far left), six shallow-head pair midpoints and approximate corners. Checked these and the projected outlines of the three rectangular rows and attic triplets on the source. Short wall and bowed corner fitted from count, proportions and shared courses, not separate calibrated planes."
+  },
+  "caveats": [
+    "The actual slope, basement exposure and tree-obscured far bay are simplified. Ornament and reveal depths inferred. The bow is faceted around the map chamfer; temporary banner, tenant details and interior omitted.",
+    "Rear and party walls not read from the source. Raised deck outlines and small crown approximate, not a reconstruction of individual rooftop equipment."
+  ]
+}

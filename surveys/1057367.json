@@ -1,0 +1,123 @@
+{
+  "bin": 1057367,
+  "tile": [
+    4825,
+    6154
+  ],
+  "feature": 100366180,
+  "ring": [
+    [
+      7244,
+      -22871
+    ],
+    [
+      7268,
+      -22912
+    ],
+    [
+      7217,
+      -22942
+    ],
+    [
+      7218,
+      -22945
+    ],
+    [
+      7228,
+      -22939
+    ],
+    [
+      7236,
+      -22953
+    ],
+    [
+      7209,
+      -22969
+    ],
+    [
+      7191,
+      -22936
+    ],
+    [
+      7188,
+      -22938
+    ],
+    [
+      7174,
+      -22914
+    ],
+    [
+      7236,
+      -22879
+    ],
+    [
+      7235,
+      -22877
+    ]
+  ],
+  "bbl": 1018960020,
+  "address": "601 West 114th Street, Manhattan",
+  "identity": "BIN 1057367, BBL 1018960020; way 274982921, Q112266100. Tile POI Broadway Presbyterian Church [7214,−22923] inside single matched ring (94% overlap both ways), north of West 114th on the west side of Broadway. From the intersection the tower occupies the left corner of this frontage. Four clusters of high returns include the taller right-front turret in that position, and the long ridge aligns with the gable.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Broadway_Presbyterian_Church_(Manhattan).JPG",
+      "credit": "Chris06",
+      "date": "2013-08",
+      "license": "CC0 1.0",
+      "size": [
+        960,
+        738
+      ],
+      "sha256": "cc51760ce694b32a23cbab4da4b28fbbf297a98cc8f55e575d50a87ffe8bfa9e",
+      "observed": "August 2013 view, Commons revision of June 2022. Light grey-brown masonry with pale dressings. Square left corner tower: two tall, divided and pierced pointed openings on each visible face above blind panels, crenellated parapet, narrow pinnacles and one larger polygonal turret at right. Gable with finial above a deep moulded pointed window; three tracery groups. Red doors show below the tree. Lower flat shoulder at right, one tall side arch clear behind tower."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT, levels 0–8",
+    "frame": "Metres along Broadway from ring[0] to ring[1]; d normal into footprint, heights above ground. Viewer grade −0.68.",
+    "ground": "Median 37.74 m, 33 class 2 points at 0 < x < 21.5 and −7 < d < 0.",
+    "roof": "Hold out (floor(x)+3 floor(d)) mod 5 = 0. Nave (2 < x < 20, 6 < d < 28): 977 training returns fit 19.55 − 0.573 |x−11.02|; 243 held, median absolute error 0.119 m and 241 within 0.50 m. Rear wing (10 < x < 25, 30.5 < d < 34.7), 125 non-ground training median 12.25 m; 36 held, median error 0.075 m. Right extension (24 < x < 29, 22 < d < 34): 119 training median 12.54 m; 36 held median error 0.045 m. Combined deck approximated at 12.41 m. Mixed left rear (2 < x < 7, 29.6 < d < 34.9): median 13.655 m over 78 training; 16 held median absolute error 0.425 m.",
+    "tower": "At 1 < x < 5.5 and 1 < d < 4, 20 training points median 28.92 m; 8 held, median absolute error 0.04 m. 73 returns between 30 and 31 m in −0.6 < x < 6.6 and −0.9 < d < 5.9: median 30.52 m. Highs near left front 32.73 m, rear corners 32.35–32.62 m and right front 34.13 m.",
+    "controls": "Approximate common front plane [x,height,u,v], metres and pixels from upper left. Grade and partly hidden right edge estimated.",
+    "anchors": [
+      [
+        0,
+        0,
+        221,
+        696
+      ],
+      [
+        21.5,
+        0,
+        523,
+        689
+      ],
+      [
+        0,
+        30.52,
+        221,
+        122
+      ],
+      [
+        6.2,
+        30.52,
+        333,
+        166
+      ],
+      [
+        11.02,
+        19.55,
+        396,
+        364
+      ],
+      [
+        21.5,
+        14.9,
+        521,
+        476
+      ]
+    ],
+    "reading": "Visible bell openings: left foot [241,363], [280,373] and peaks [252,198], [292,212]. At spacing 2.31 m the projected feet are [240,362], [280,372], peaks [256,202], [294,216]. Outer great arch [334,490] via [396,424] to [453,500]. Increased moulding height from inner head 15.45 to outer 16.33 m, moving peak projection from [396,437] to [396,423]. Left and right tower tips read [224,79], [318,96]. Added the sloped wall behind the low right parapet after checking the shoulder position against the photograph."
+  },
+  "caveats": "Only the Broadway elevation and near corner are legible. Tree and taxi conceal most of the entrance; red doors, steps and window tracery are approximate. Far belfry faces repeat the visible ones. Rear roofs and parapets simplified; no reconstruction of hidden side and rear openings, temporary banners or neighbouring structures."
+}

@@ -1,0 +1,175 @@
+{
+  "bin": 1058818,
+  "tile": [
+    4826,
+    6153
+  ],
+  "feature": 36284670,
+  "ring": [
+    [
+      10987,
+      -24837
+    ],
+    [
+      10945,
+      -24860
+    ],
+    [
+      10934,
+      -24840
+    ],
+    [
+      10940,
+      -24837
+    ],
+    [
+      10932,
+      -24824
+    ],
+    [
+      10927,
+      -24827
+    ],
+    [
+      10913,
+      -24801
+    ],
+    [
+      10916,
+      -24799
+    ],
+    [
+      10905,
+      -24779
+    ],
+    [
+      10939,
+      -24760
+    ],
+    [
+      10951,
+      -24780
+    ],
+    [
+      10955,
+      -24777
+    ],
+    [
+      10969,
+      -24804
+    ],
+    [
+      10965,
+      -24807
+    ],
+    [
+      10973,
+      -24821
+    ],
+    [
+      10977,
+      -24819
+    ]
+  ],
+  "bbl": 1019390040,
+  "address": "St. Philip’s Episcopal Church, West 134th Street, Manhattan",
+  "identity": "City BIN 1058818, lot 1019390040, listed as 210 West 134 Street. Commons uses 204; that housenumber lies to the east in the map. Identification rests on named church way 271824433 overlapping this individual shell 95%/94%, the named POI [10944,−24813] inside it, and the gable, cross and paired low shoulder returns along West 134th. The frontage is the 21.67 m short side facing north-northeast, not the rear setback.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:St._Philip%27s_Church_204_West_134th_Street.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2014-03-29",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        634
+      ],
+      "sha256": "7e14b1be843397149f2a0c85ea2fd23048fcbd50f95f883c07591febc573bd13",
+      "observed": "Brick gable with dark stone shoulders, cross and triangular top panel. Tall five-light pointed window with branching tracery and sloped sill over a blind panel frieze. Three narrow openings between paired stepped portals with wooden double leaves, pointed stone reveals, steep decorative crowns and finials. Iron fence; car masks left stair.",
+      "frontControlsMetres": [
+        [
+          2.2,
+          14.9
+        ],
+        [
+          19.35,
+          14.9
+        ],
+        [
+          10.82,
+          23.5
+        ],
+        [
+          21.67,
+          8.94
+        ],
+        [
+          0,
+          8.94
+        ],
+        [
+          10.82,
+          6.9
+        ],
+        [
+          10.82,
+          17.3
+        ],
+        [
+          18.15,
+          1.4
+        ],
+        [
+          3.55,
+          1.4
+        ]
+      ],
+      "frontControlsPx": [
+        [
+          54,
+          236
+        ],
+        [
+          431,
+          105
+        ],
+        [
+          223,
+          39
+        ],
+        [
+          470,
+          274
+        ],
+        [
+          17,
+          370
+        ],
+        [
+          201,
+          388
+        ],
+        [
+          207,
+          145
+        ],
+        [
+          391,
+          565
+        ],
+        [
+          45,
+          544
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "laser": "USGS NYC laser returns. Ground datum 9.52 m median of 228 class 2 returns at x=0–21.6 and up to 9 m in front (deciles 9.41/9.62). Main ridge 21.67 m above grade, right slope −1.013: 413 class 1 points x=11–19, depth=1–30, median absolute error 0.11 m, 99.3% within 0.5 m. Rear ridge 20.29, same pitch: 55 returns x=11–16, depth=31–39.5, median absolute error 0.08 m. In-sample, not independent. Left half mirrored; sparser and contaminated, 78/100 within 0.5 m at x=2.35–10.5. Rear low roof 4.93 m (57 returns). Cross above ridge supported by returns to 25.69 m at depth 0.71.",
+    "photo": "Approximate planar rectification. Replaced guessed cropped plinth corners with upper wing edges and low-weight left threshold. The tall glass reads x≈7.8–14.1 at spring and 8–14.3 at sill: settled on 7.69–13.97 around the measured ridge. Lower opening midpoints about 7.8,10.8,13.7; corrected thresholds from near ground to 1.28 m. Outer shoulders miss the fit by up to 28 px; off-plane and occluded edges are estimates.",
+    "check": "Projecting packed facade vertices back through the approximate plane places the pointed glass apex at (211,169) against (212,170), springs (144,276) and (271,240) against (146,272) and (273,237), portal crowns at (62,393) and (379,340) against (60,392) and (375,342). Sill corners are about 7 px left of the reading. This is not an independent measurement of the reveals."
+  },
+  "caveats": [
+    "Commons and city numbers differ. Rake offsets, flanking depths, stone relief, individual leadwork and left stair are approximate; stained imagery not resolved. Rear roof volumes inferred from scan; unseen elevations left plain."
+  ]
+}

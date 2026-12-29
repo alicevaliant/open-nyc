@@ -1,0 +1,211 @@
+{
+  "bin": 3004798,
+  "tile": [
+    4824,
+    6161
+  ],
+  "feature": 32629230,
+  "ring": [
+    [
+      1051,
+      7894
+    ],
+    [
+      1034,
+      7942
+    ],
+    [
+      1049,
+      7947
+    ],
+    [
+      1050,
+      7945
+    ],
+    [
+      1114,
+      7967
+    ],
+    [
+      1117,
+      7965
+    ],
+    [
+      1119,
+      7962
+    ],
+    [
+      1119,
+      7956
+    ],
+    [
+      1123,
+      7956
+    ],
+    [
+      1128,
+      7952
+    ],
+    [
+      1131,
+      7945
+    ],
+    [
+      1129,
+      7938
+    ],
+    [
+      1126,
+      7935
+    ],
+    [
+      1129,
+      7933
+    ],
+    [
+      1161,
+      7945
+    ],
+    [
+      1170,
+      7920
+    ],
+    [
+      1116,
+      7901
+    ],
+    [
+      1111,
+      7915
+    ]
+  ],
+  "bbl": 3003510001,
+  "address": "421 Clinton Street, Brooklyn",
+  "identity": "BIN 3004798, BBL 3003510001. The city record for this footprint says 421 Clinton Street; the Commons caption calls the church 423. Both identify the Clinton and Carroll Street corner. The south transept with its rose, low corner block and tall gable align with the two streets and laser profile. The overlapping OSM church way 241832522 (94% in both directions) links to Q7591094.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:St._Paul%27s_Episcopal_Church_of_Brooklyn.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2013-01-19",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        730
+      ],
+      "sha256": "9f2d9dc0b7059990395ee43d0c3cb8a57e2b9cef97c892f9252d02ec8d768f46",
+      "observed": "Clinton (left): steep gable topped by a cross, circular tracery, a tall pointed light on the right and a triple porch with raised central arch. A leafless tree covers much of the left portion. Carroll (right): a rectangular low tower with slit lights and a pointed entrance, two paired aisle windows, a high transept with two taller pairs and another rose. Stone alternates grey and tan, with paler arch stones and slate-toned roof planes. Cars screen the lower walls.",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  ],
+  "fit": {
+    "frame": "x along Clinton from north to south, d east into the lot, y above sidewalk. West edge 23.047 m, south tower side 7.155 m, long Carroll wall 30.63 m. Model grade -0.68 m.",
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "ground": 16.26,
+    "groundSample": "Median of 71 class-2 returns with 0 < x < 23 and -6 < d < 0, range 15.97 to 16.83 m. Carroll side median 16.65 m for 132 returns, 24 < x < 29 and 0 < d < 37. Grade differences not reproduced on the flat street.",
+    "roof": "Robust planes on class-1 returns: nave slopes +1.167 and -1.172 along x, crossing slopes +1.189 and -1.177 along d. Ridges approximated at (x=11.45, h=20.18) and (d=26.70, h=20.15). Approximate aisle slopes ±0.49. Low tower roof at 11.03, flat link near 5.2 and pitched rear annex ridge at 12.67 m. Fanned planes approximate the two polygonal ends.",
+    "roofCheck": "Absolute height residuals against the packed mesh; same survey used for fitting, not a holdout. 524 class-1 returns on visible roofs: median 0.110 m and 523 within 0.5 m. 486 north and rear returns: median 0.149 m and 395 within 0.5 m. More scatter around the annex and north aisle.",
+    "visibleSampleXD": [
+      [
+        6.3,
+        16.6,
+        1,
+        21
+      ],
+      [
+        17.5,
+        21.5,
+        22.4,
+        31.5
+      ],
+      [
+        18.5,
+        22.55,
+        0.5,
+        6.85
+      ],
+      [
+        17.5,
+        21.5,
+        8,
+        20
+      ]
+    ],
+    "northRearSampleXD": [
+      [
+        -6,
+        4.6,
+        42,
+        53
+      ],
+      [
+        -6,
+        -0.5,
+        30,
+        38
+      ],
+      [
+        0.2,
+        5,
+        1,
+        20
+      ],
+      [
+        6.3,
+        16.5,
+        32,
+        37
+      ]
+    ],
+    "projection": "960 × 730 preview. Approximate camera x=40.55, y=0.95, d=-22.11 m and focal length 1182 px. Corner and gable controls within 17 px, not a survey camera. Compared opening outlines: first porch estimate put the lateral arches too far apart. Increased projection from 1.33 to about 2.24 m following roof returns at d=-2.25, tightened lateral spacing and rechecked. Moved first aisle light 0.66 m toward the corner and the transept pair 0.84 and 0.99 m toward it. Packed glass overlay agrees best on the Carroll rose and paired windows. West rose center about 10 px left, high clerestory detail and tree-covered left lancets uncertain.",
+    "controlsPx": {
+      "gable tips": [
+        [
+          183,
+          50
+        ],
+        [
+          801,
+          182
+        ]
+      ],
+      "corner block top": [
+        470,
+        231
+      ],
+      "rose centers": [
+        [
+          180,
+          193
+        ],
+        [
+          811,
+          291
+        ]
+      ],
+      "aisle arch tips": [
+        [
+          700,
+          432
+        ],
+        [
+          758,
+          445
+        ]
+      ],
+      "porch outer arches": [
+        [
+          56,
+          525
+        ],
+        [
+          176,
+          509
+        ]
+      ]
+    }
+  },
+  "caveats": [
+    "The unseen north wall and rear annex have massing only. Ridge intersections, polygonal hips and link geometries simplified.",
+    "Tracery, masonry patches and stairs are approximations. West pair partly inferred by symmetry behind branches; doorway recess depths and exact central hood shape unresolved. The photograph does not establish present condition."
+  ]
+}

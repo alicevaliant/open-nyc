@@ -1,0 +1,141 @@
+{
+  "bin": 1034085,
+  "tile": [
+    4825,
+    6155
+  ],
+  "feature": 2692971810,
+  "ring": [
+    [
+      5224,
+      -19174
+    ],
+    [
+      5250,
+      -19221
+    ],
+    [
+      5177,
+      -19262
+    ],
+    [
+      5169,
+      -19247
+    ],
+    [
+      5170,
+      -19245
+    ],
+    [
+      5163,
+      -19231
+    ],
+    [
+      5159,
+      -19230
+    ],
+    [
+      5158,
+      -19227
+    ],
+    [
+      5158,
+      -19224
+    ],
+    [
+      5145,
+      -19200
+    ],
+    [
+      5166,
+      -19188
+    ],
+    [
+      5172,
+      -19198
+    ],
+    [
+      5170,
+      -19199
+    ],
+    [
+      5174,
+      -19207
+    ],
+    [
+      5179,
+      -19204
+    ],
+    [
+      5177,
+      -19200
+    ]
+  ],
+  "bbl": "1012510022",
+  "address": "302 West 91st Street, Manhattan",
+  "identity": "Annunciation Greek Orthodox Church. The city address is on the return, but the photographed doors face West End Avenue. Projecting the Commons camera gives a viewpoint opposite the left end of the avenue wall. The 24.31 m edge matches the low aisle, gabled nave and high tower on the right at West 91st Street, all present in the laser cross-section. The projecting multi-storey bay immediately left belongs to another footprint. The high block behind is across the street.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Annunciation_GOC_jeh.JPG",
+      "credit": "Jim.henderson",
+      "date": "2010-03-11",
+      "license": "CC0 1.0",
+      "sha256": "a86c3b5b5a5aa0747fdff917065141e16c69f159833050f9e88317ac9e9ace28",
+      "size": [
+        960,
+        961
+      ],
+      "observed": "File description dates the picture 11 March 2010, EXIF 21 March, uploaded 11 April. From West End Avenue, pale grey rough masonry, smoother pale dressings, dark slate roofs, three carved entrance arches with slender crockets under a large pointed traceried window. Vivid blue vaulted canopy, low iron fence. Narrow aisle lights left; buttresses and a small opening, oculus, deep high lancet, arcaded parapet and pinnacles to right. Bare branches cover portions of the gable and tower. A second louvred opening shows behind the gable on the tower’s south return."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "ground": 25.32,
+    "frame": "Metres from left end of West End Avenue face along avenue (x), inward from avenue (d). Class 2, 0 < x < 24.31 and −6 < d < −1: 101 returns at 25.11–25.54 m; median 25.32 m. Along 91st, 25.5 < x < 30 and 0 < d < 37, median of 120 hits 0.265 m lower. Viewer sidewalk held at −0.68.",
+    "nave": [
+      [
+        0,
+        8.02
+      ],
+      [
+        6.47,
+        12.03
+      ],
+      [
+        12.21,
+        16.82
+      ],
+      [
+        18.06,
+        11.92
+      ],
+      [
+        24.31,
+        8
+      ]
+    ],
+    "cross": [
+      [
+        14.54,
+        11.34
+      ],
+      [
+        19.67,
+        15.62
+      ],
+      [
+        24.78,
+        11.34
+      ]
+    ],
+    "tower": 25.06,
+    "validation": "Classes 1 and 17, soft L1 lines, scale 0.08 m; hold out each group by (2 floor(x) + floor(d)) mod 5. Values below are [sample count, median absolute error m, within 0.5 m] before rounding roof joins. For d 6.5–13.6, x intervals 1–6.2, 6.4–11.8, 12.5–17.7 and 18–23.7 respectively: h = 8.024 + 0.620x [110,0.067,110], 6.639 + 0.834x [117,0.080,117], 27.038 − 0.837x [110,0.081,110], 23.246 − 0.627x [120,0.080,120]. Transept h = −0.788 + 0.834d over x 1–4 at d 15–19.5 and x 19–23 at d 14.6–19.45 [98,0.147,96]; 32.1 − 0.838d over x 1–4 at d 20–24.1 and x 19–23 at d 20–24.4 [102,0.076,102].",
+    "rear": "At x 6.5–16, d 27.6–29.8, 30–32.4 and 32.7–36.65: h = 38.912 − 0.896d [64,0.088,57], −0.786 + 0.415d [67,0.108,67], 39.499 − 0.831d [119,0.057,116]. Irregular rear annex x −6 to 1, d 28–36: mixed 12.23–18.31 m, median 14.24 (197), single level is poor [197,1.13,66].",
+    "peaks": "Corner tower median x 19.5–23.3, d 0.6–4.8 [45,0.060,44]. 19 higher returns above 26.5, x 17–25, d −1 to 7 range 26.59–28.59 m, clustered near corners. 11 returns above 17 at crossing x 11–14, d 17.5–21, median 18.92, maximum 21.19 m."
+  },
+  "caveats": "Date conflict unresolved. The tree, awning and cars obscure parts of the front and ground contacts. Mouldings, stone texture, tracery, fence, steps and canopy depths are approximations; no canopy text. Only massing for the unseen 91st Street and rear walls. Roof valleys, irregular rear annex and crossing termination simplified; mixed edge returns, not a measured reconstruction of ornament.",
+  "front": {
+    "controls": "West End Avenue wall plane, metres [x,y] to [u,v] preview pixels. Fit [50.2458,5.1931,296.155;24.7822,−40.798,965.649;0.0282953,0.0101883,1] with least squares against approximate outer edges, gable and tower courses. Estimated feet behind cars; 5.8 m at left buttress adjusted from initial 6.47 m station for camera fit. Projection at tower deck right [848,281] vs [850,278], at main gable [657,384] vs [650,376].",
+    "reading": "Reprojected packed panes: great light between about [579,736] and [751,751] at sill. Aisle stack initially left of the four openings; shifted centres right 0.13–0.14 m. Raised tower lancet sill 0.69 m, narrowed the light and shifted axis left 0.16 m. Door positions use centre-line checks; glass depth, doors and traceries estimated."
+  }
+}

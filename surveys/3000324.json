@@ -1,0 +1,276 @@
+{
+  "bin": 3000324,
+  "tile": [
+    4824,
+    6161
+  ],
+  "feature": 2500162910,
+  "ring": [
+    [
+      3129,
+      5208
+    ],
+    [
+      3128,
+      5239
+    ],
+    [
+      3161,
+      5240
+    ],
+    [
+      3161,
+      5234
+    ],
+    [
+      3196,
+      5235
+    ],
+    [
+      3196,
+      5210
+    ]
+  ],
+  "bbl": 3001470002,
+  "address": "365 Jay Street, Brooklyn",
+  "identity": "Old Brooklyn Fire Headquarters. The caption names the site (NRHP 72000854); the city BIN at 365 Jay Street faces west toward Jay Street and the reported camera location. The unusually tall narrow tower on the north (viewer left), the steep lower hip on its right, six levels and short street frontage match the scan and footprint. The rounded geotag places the photographer about 32 m west of the wall, near its north end.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:BrooklynFireDepartment_0751.jpg",
+      "credit": "Rickbern",
+      "date": "2012-09-29",
+      "license": "CC BY-SA 3.0 Unported",
+      "size": [
+        500,
+        776
+      ],
+      "sha256": "a54efe09cdfdd9498eab75645bbf58761cbf254c6e5d756b013c08322c4bdd6b",
+      "observed": "Brown Romanesque masonry. Two doors under work staging: a smaller pale one on left and a deep, broad round arch to right. Tall tower on left, paired openings, projecting openwork balcony below an oculus inside many receding arch rings, then shadowed gallery supported by three brackets. Hall side has two broad grouped openings per tier and a five-light top row above a patterned parapet. Three tall round shafts end in pierced turrets with pointed caps. Steep red roof slopes with a green edge and two pale roof lights on the right mass.",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  ],
+  "fit": {
+    "projection": [
+      [
+        25.5041984,
+        1.2081297,
+        78
+      ],
+      [
+        1.172125,
+        -20.0722539,
+        699
+      ],
+      [
+        0.00167686,
+        0.00442188,
+        1
+      ]
+    ],
+    "method": "Rectify street plane using approximate lower corners (78,699), (426,699), left tower eave (102,55) at 31.7 m and right eave (412,219) at 23.35 m. Matrix maps [x along wall, height, 1] to homogeneous pixels. Window pairs in tower and hall read separately (sill, lintel in metres), with a further tier mostly behind work deck. Three major shafts, nested arch, oculus and balcony set from rectified photograph. Projection only valid on street plane, not across roof pitches.",
+    "tower": [
+      [
+        6.56,
+        8.44
+      ],
+      [
+        10.38,
+        13.09
+      ],
+      [
+        14.63,
+        16.44
+      ],
+      [
+        18.32,
+        20.18
+      ]
+    ],
+    "hall": [
+      [
+        6.55,
+        8.37
+      ],
+      [
+        10.34,
+        12.65
+      ],
+      [
+        14.42,
+        16.32
+      ],
+      [
+        18.64,
+        20.12
+      ]
+    ],
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "grade": "17 class 2 hits across frontage at 1–6 m out: median elevation 14.36 m; 5th–95th percentile offsets −0.17 to +0.252 m. Model flat deck −0.68 m.",
+    "roofCheck": "Class 1 samples. Areas in metres [x0,x1,depth0,depth1] from street left, depth inward. Level rows: area, median height above grade, n, median absolute error and count within 0.5 m when withholding five successive depth bands. Rear, right middle, high shoulder then two low shoulder samples. Shoulders are small samples.",
+    "levels": [
+      [
+        [
+          0.8,
+          10.6,
+          20,
+          29
+        ],
+        23.43,
+        67,
+        0.12,
+        65
+      ],
+      [
+        [
+          6.5,
+          10.8,
+          9,
+          18
+        ],
+        23.44,
+        30,
+        0.118,
+        27
+      ],
+      [
+        [
+          0.5,
+          3.5,
+          9.5,
+          12.25
+        ],
+        27.73,
+        9,
+        0.06,
+        9
+      ],
+      [
+        [
+          4.2,
+          5.7,
+          10,
+          15.7
+        ],
+        26.68,
+        12,
+        0.025,
+        12
+      ],
+      [
+        [
+          0.5,
+          3.8,
+          16,
+          18.6
+        ],
+        26.69,
+        8,
+        0.03,
+        7
+      ]
+    ],
+    "slopes": "Local plane fits (soft L1, scale 0.2): area, variable x or depth, intercept, slope, n, median absolute error and count within half a metre withholding successive fifths along sampled variable. Hall then tower, each right, front and back. Sparse constraints, not validations of the joined roofs. Eight returns in tower high strip x 0.8–2.35, depth 2–5.4 m, median 38.44, maximum about 39. Ridges approximate the intersection of these planes; left pitches and hip edges inferred.",
+    "planes": [
+      [
+        [
+          9.5,
+          13.3,
+          2.55,
+          5.9
+        ],
+        "x",
+        45.49,
+        -1.601,
+        14,
+        0.101,
+        14
+      ],
+      [
+        [
+          7.7,
+          11,
+          0.3,
+          2.55
+        ],
+        "depth",
+        23.22,
+        2.688,
+        9,
+        0.318,
+        6
+      ],
+      [
+        [
+          7.5,
+          10.8,
+          5.5,
+          8.4
+        ],
+        "depth",
+        43.12,
+        -2.308,
+        18,
+        0.373,
+        12
+      ],
+      [
+        [
+          2.25,
+          4.65,
+          2.1,
+          5.7
+        ],
+        "x",
+        43.04,
+        -2.453,
+        10,
+        0.104,
+        10
+      ],
+      [
+        [
+          0.5,
+          3,
+          0.5,
+          2.55
+        ],
+        "depth",
+        33.27,
+        2.092,
+        7,
+        0.125,
+        5
+      ],
+      [
+        [
+          0.5,
+          3,
+          5.7,
+          7.6
+        ],
+        "depth",
+        51.24,
+        -2.466,
+        11,
+        0.134,
+        11
+      ]
+    ],
+    "hips": [
+      [
+        8.86,
+        31.28,
+        3.02,
+        5.1
+      ],
+      [
+        1.65,
+        39,
+        2.75,
+        4.96
+      ]
+    ],
+    "overlay": "Checked packed panes against rectified preview. Approximate center of oculus, crown of arch above, bottom edge of balcony, portal crown, sill and head of five-light row, gallery lower and upper edges measured at [[158, 191], [158, 124], [158, 240], [304, 579], [302, 305], [302, 277], [158, 101], [158, 73]]. Corresponding model-axis discrepancies in wall projection 0.3, 1.9, 1.2, 5.3, 1.5, 0.4, 3.4 and 4.0 px. Not held out; protruding and recessed surfaces have parallax."
+  },
+  "caveats": "Scaffolding hides most of the first tier above the entrance. Openings there continued from visible heads, sill heights estimated. No temporary structures, lettering or mechanical units. Recesses, carvings, railings and roof lights simplified. Ridge offsets follow sparse roof data rather than apparent centers in photograph. Rear wall openings not observed; shoulders and setbacks approximate."
+}

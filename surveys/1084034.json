@@ -1,0 +1,182 @@
+{
+  "bin": 1084034,
+  "tile": [
+    4825,
+    6155
+  ],
+  "feature": 2669342590,
+  "ring": [
+    [
+      6496,
+      -20221
+    ],
+    [
+      6546,
+      -20312
+    ],
+    [
+      6505,
+      -20335
+    ],
+    [
+      6483,
+      -20295
+    ],
+    [
+      6467,
+      -20304
+    ],
+    [
+      6439,
+      -20252
+    ]
+  ],
+  "bbl": "1018710029",
+  "address": "Amsterdam Avenue at West 99th Street, Manhattan",
+  "identity": "St. Michael’s Church. The Commons name, distinctive stepped clock tower at the south end of the avenue wall, adjacent curved apse facing West 99th and lower cross gable match this map part and its laser scan. Object geotag is approximate, about 17 m south of the lot. No civic number in the matched city record.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:St-michaels-church-nyc.jpg",
+      "credit": "Americasroof",
+      "date": "2009-03-11",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        500,
+        866
+      ],
+      "sha256": "f6cedea89c5c8967aea03bee418e9ade9ebac0bb663ffac940c92b0dd0d7007e",
+      "observed": "Two exposed sides of the stone tower with clock dials, paired round-headed openings and three-light base windows; open galleries of four arches below and three above, narrow balustrade and green pyramid roof. Red tile above a rounded bank of tall glazed arches and a transverse gable with two large lights beneath a small one."
+    }
+  ],
+  "fit": {
+    "frame": "Metres north along Amsterdam Avenue from the West 99th Street corner, d west, y above the flattened pavement. Photo looks across the intersection toward the 99th Street apse and the two clocks.",
+    "laser": "USGS NY_NewYorkCity EPT. Class 2 median elevation 29.10 m, n=195, x 0–47, d −6 to −1, range 28.82–29.42. Robust least squares with soft L1 scale 0.1 m; reserve every fifth return in file order before fitting. Errors assess the listed functions, not their junctions, polygonization or the ground contact.",
+    "roofs": "Surface, sample bounds in metres, predicted height, calibration count, holdout count, median absolute holdout residual, count within 0.5 m.",
+    "levels": [
+      [
+        "nave",
+        "8<x<45, 7<d<17",
+        "24.238 − 1.240 |d − 12.345|",
+        1151,
+        284,
+        0.116,
+        260
+      ],
+      [
+        "transept",
+        "11<x<23, 1<d<6 or 13<x<23, 21<d<28",
+        "20.096 − 1.210 |x − 17.984|",
+        423,
+        103,
+        0.175,
+        96
+      ],
+      [
+        "apse",
+        "0.7<x<7, 6.9<d<17.1, y>15",
+        "24.207 − 1.170 hypot(x − 6.773, d − 12.279)",
+        223,
+        59,
+        0.205,
+        40
+      ],
+      [
+        "tower",
+        "0.5<x<6.5, 0.7<d<6.75, y>43",
+        "49.319 − 2.567 max(|x − 3.525|, |d − 3.627|)",
+        98,
+        22,
+        0.327,
+        15
+      ]
+    ],
+    "projection": "Pinhole fit to corner, cornice and roof marks in 500 × 866 preview. Approximate camera [−39.07, −22.14, 1.02], 60.02° from inward toward +x, 21.77° up, −1.10° roll, 970 px focal length. Moved base arch crown from 5.2 to 4.75 m and central apse arch head from 14.2 to 13 m after overlay. List gives x,d,y, observed u,v from upper left, projected u,v. Comparison only; foreshortening limits metric accuracy.",
+    "points": [
+      [
+        0.325,
+        3.627,
+        25.55,
+        195,
+        330,
+        199.7,
+        335.6
+      ],
+      [
+        3.525,
+        0.427,
+        25.55,
+        283,
+        352,
+        279.6,
+        343.9
+      ],
+      [
+        0.325,
+        3.627,
+        21.15,
+        196,
+        409,
+        199.6,
+        410
+      ],
+      [
+        0.325,
+        3.627,
+        4.75,
+        201,
+        736,
+        199,
+        735
+      ],
+      [
+        0.325,
+        3.627,
+        15.5,
+        202,
+        512,
+        199.4,
+        512.9
+      ],
+      [
+        0.736,
+        12.279,
+        13,
+        58,
+        595,
+        69.3,
+        585.3
+      ],
+      [
+        17.984,
+        0,
+        5.85,
+        403,
+        730,
+        411.9,
+        730.4
+      ],
+      [
+        17.984,
+        0,
+        12.5,
+        403,
+        620,
+        403.4,
+        619.1
+      ],
+      [
+        17.984,
+        0,
+        15.5,
+        397,
+        572,
+        399.8,
+        571.8
+      ]
+    ]
+  },
+  "caveats": [
+    "The photograph constrains two tower faces, the front of the apse and one transept. Gallery counts repeat on concealed sides. Rear and north walls, low roofs and building joins are simplified.",
+    "Stone coursing, metalwork, depth of openings and clock details are estimates. The entrance is not identified in this view. Street fixtures, vegetation and fencing excluded."
+  ]
+}

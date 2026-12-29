@@ -1,0 +1,230 @@
+{
+  "bin": 1017991,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 2478615550,
+  "ring": [
+    [
+      3466,
+      -6042
+    ],
+    [
+      3430,
+      -5977
+    ],
+    [
+      3466,
+      -5958
+    ],
+    [
+      3477,
+      -5979
+    ],
+    [
+      3472,
+      -5982
+    ],
+    [
+      3496,
+      -6025
+    ]
+  ],
+  "bbl": "1008770022",
+  "address": "1 Lexington Avenue, Manhattan",
+  "identity": "The 1910 plate names No. 1 Lexington Avenue, Gramercy Park. Its plan labels the shorter Park return and shows the step on the opposite long wall. The mapped corner of Lexington and East 21st Street has those proportions, the same address and a 1910, twelve-storey footprint record. Feature 2478615550 matches BIN 1017991.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:No._1_Lexington_Avenue._Gramercy_Park_(NYPL_b11389518-417176).jpg",
+      "sha256": "1b32efed2dddece1f865712d23945d72f6afa31e898fc869f0eba16fc44171dd",
+      "credit": "The World’s New York Apartment House Album, photographer not identified. Scan by New York Public Library, Milstein Division, image 417176.",
+      "date": "1910",
+      "license": "Public domain (US, PD-scan of pre-1931 publication)",
+      "size": [
+        960,
+        861
+      ],
+      "observed": "No. 1 Lexington Avenue plate. The long elevation has isolated end lights, two triplets and six central bays. Four shafts and a low balustrade mark the entry below a row of round heads. Higher up are a wide centre balcony, two short balconies and a deep cornice above another arched tier. The short elevation, labelled Park in plan, has paired openings and longer balcony runs. The top of the near corner is cropped."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "Metres from ring[0] to ring[1] along Lexington, z positive into street. Class 2, x=2..31, z=4..8: 81 samples, median 8.20 m (10th–90th 8.05–8.39). Viewer grade kept flat.",
+    "ground": 8.2,
+    "method": "Class 1 returns, open rectangles in x and z. Each level row gives x range, z range, count, median elevation, median absolute leave-one-out error, number within 0.5 m. Samples within each rectangle ordered as in the cropped cloud, local coordinates rounded to millimetres.",
+    "levels": [
+      [
+        [
+          1.5,
+          32
+        ],
+        [
+          -6.7,
+          -1
+        ],
+        504,
+        52.18,
+        0.06,
+        478
+      ],
+      [
+        [
+          1,
+          8
+        ],
+        [
+          -13,
+          -7
+        ],
+        114,
+        52.17,
+        0.04,
+        112
+      ],
+      [
+        [
+          17,
+          22
+        ],
+        [
+          -13,
+          -7
+        ],
+        93,
+        52.18,
+        0.055,
+        93
+      ],
+      [
+        [
+          0,
+          33.3
+        ],
+        [
+          0.1,
+          0.55
+        ],
+        25,
+        52.98,
+        0.055,
+        23
+      ],
+      [
+        [
+          25,
+          32
+        ],
+        [
+          -17,
+          -9
+        ],
+        178,
+        54.035,
+        0.1,
+        146
+      ],
+      [
+        [
+          9,
+          15
+        ],
+        [
+          -11.2,
+          -10.1
+        ],
+        15,
+        55.13,
+        0.1,
+        13
+      ],
+      [
+        [
+          10.1,
+          12.9
+        ],
+        [
+          -14,
+          -11
+        ],
+        26,
+        60.14,
+        0.175,
+        22
+      ]
+    ],
+    "control": "Plate photo crop [497,131,868,623] enlarged 2×. Approximate wall corners clockwise from upper left, including extrapolated cornice. Rectified independently to mapped spans and 44.8 m parapet datum. Bay counts and balcony spans read from these two planes.",
+    "lexington": [
+      [
+        54,
+        205
+      ],
+      [
+        544,
+        -156
+      ],
+      [
+        544,
+        944
+      ],
+      [
+        62,
+        936
+      ]
+    ],
+    "park": [
+      [
+        544,
+        -139
+      ],
+      [
+        688,
+        142
+      ],
+      [
+        696,
+        935
+      ],
+      [
+        544,
+        944
+      ]
+    ],
+    "check": "Overlaid packed glass outlines onto the enlarged crop using the wall planes. Removed two unwarranted second-level lights on the park face and picked out the four decorated avenue arches. For the sixth-floor horizontal centres below, mean absolute error is 1.52 px on Lexington and 1.48 px on the return (enlarged pixels). Same-view fit, not a holdout; this tests neither depth nor hidden wall sections.",
+    "sixthFloorX": [
+      [
+        88,
+        117,
+        133,
+        149,
+        175,
+        200,
+        227,
+        257,
+        287,
+        321,
+        359,
+        381,
+        406,
+        474
+      ],
+      [
+        565,
+        580,
+        596,
+        612,
+        624,
+        642,
+        653,
+        663,
+        674,
+        683
+      ]
+    ]
+  },
+  "caveats": [
+    "Historical interpretation. 1910 is the plate date; photo date not separately identified. No claim that the balconies, windows or entrance remain unchanged. Colour inferred from tones only.",
+    "The print clips the highest storey at the corner, shadow obscures part of the arcade, and street objects cover much of the basement. Repeated and hidden details, depths and roof equipment shapes are estimates. Rear and court openings not reconstructed.",
+    "Roof levels use the later scan rather than the historic illustration. The high cluster is consistent with a tank but function is not established."
+  ]
+}

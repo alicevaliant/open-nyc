@@ -1,0 +1,166 @@
+{
+  "bin": 1046979,
+  "tile": [
+    4826,
+    6155
+  ],
+  "feature": 35833520,
+  "ring": [
+    [
+      8469,
+      -17208
+    ],
+    [
+      8461,
+      -17193
+    ],
+    [
+      8460,
+      -17191
+    ],
+    [
+      8456,
+      -17193
+    ],
+    [
+      8452,
+      -17185
+    ],
+    [
+      8458,
+      -17181
+    ],
+    [
+      8446,
+      -17161
+    ],
+    [
+      8555,
+      -17100
+    ],
+    [
+      8560,
+      -17109
+    ],
+    [
+      8570,
+      -17104
+    ],
+    [
+      8598,
+      -17154
+    ],
+    [
+      8567,
+      -17171
+    ],
+    [
+      8565,
+      -17169
+    ],
+    [
+      8477,
+      -17217
+    ],
+    [
+      8476,
+      -17214
+    ],
+    [
+      8470,
+      -17217
+    ],
+    [
+      8466,
+      -17210
+    ]
+  ],
+  "bbl": "1015010069",
+  "address": "2 East 90th Street, Manhattan",
+  "identity": "Church of the Heavenly Rest, OSM w266926166, Q5117872 on Manhattan lot 1015010069. City and mapped shells overlap 96% / 96%. Street blades for E 90 St and 5 Av locate the photographed corner; the western edge has two short projecting towers, the tall north wall runs down the side street. Two peaks and a central gable in the laser section coincide with the named church, distinct from the taller neighboring blocks.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Church_of_the_Heavenly_Rest_(51624552099).jpg",
+      "credit": "Ajay Suresh (ajay_suresh)",
+      "date": "2021-10-17",
+      "license": "CC BY 2.0",
+      "sha256": "3be4d5def192d3eb4a04e265a2bba3a31bfeb1875575e775ce1051d33221bbcb",
+      "size": [
+        960,
+        720
+      ],
+      "observed": "Oblique view from across Fifth Avenue. Stepped limestone tower faces, each with two narrow loop-filled slots and a pyramidal cap, frame deeply splayed pointed mouldings, circular tracery and five lower lights. Projecting ornament on the left pier and slit on the right. Three tall pointed windows and buttresses on East 90th Street. Street scaffolding hides the portals, and foliage hides much of the lower glass."
+    }
+  ],
+  "fit": {
+    "front": "West, north to south, using the long central portal edge as baseline. Positive depths below run east from the west face. Fitted projective camera to the two roof caps, gable, north parapet endpoints and estimated feet behind scaffolding. Apex projections about 6 px or less from marks (not a holdout). Rechecked window heads separately: side peaks at 19.38, 27.75 and 36.12 m depth, raised the central wheel from 17.94 to 18.16 m after overlay.",
+    "towerPeaksPx": [
+      [
+        536,
+        35
+      ],
+      [
+        761,
+        101
+      ]
+    ],
+    "gablePx": [
+      640,
+      88
+    ],
+    "greatWindowPx": {
+      "apex": [
+        659,
+        222
+      ],
+      "wheel": [
+        643,
+        293
+      ],
+      "spring": [
+        [
+          605,
+          343
+        ],
+        [
+          696,
+          343
+        ]
+      ]
+    },
+    "slotsPx": [
+      [
+        540,
+        120,
+        540,
+        239
+      ],
+      [
+        773,
+        175,
+        774,
+        279
+      ]
+    ],
+    "sidePeaksPx": [
+      [
+        319,
+        339
+      ],
+      [
+        278,
+        374
+      ],
+      [
+        248,
+        403
+      ]
+    ],
+    "roof": "USGS NY_NewYorkCity EPT. West class 2 median 33.82 m over 183 points at x −5 to 24, depth −7 to −3; p10–90 33.74–33.88. North sidewalk falls: 33.40 m median at x −12 to −8 over depth 5–41. West grade used throughout. Class 1 crown maxima 28.54, 28.80 m over west grade (11 and 13 returns in tower cores), 28.64 m at central finial. Matched caps 28.77 m. Nave interior strip x 4–6 at depth 3–60: median 26.15 m (300; p10–90 26.05–26.26). North deck x −5 to −3, depth 4–43: 22.72 m (150; 22.60–22.89).",
+    "wing": "South x 16–20 median profiles, in metres above grade: 5.33 (126 samples at depth 2–11), 9.08 (163 at 13–33), 4.86 (63 at 40–44), 20.56 (81 at 49–55). Last rise 24.14 (40 at x 16–19, depth 57–61). Northeast corner at x −5 to −2 and depth 48–60 is much lower: 10.01 (119). Rectified breaks, no material or function inferred from the returns."
+  },
+  "caveats": [
+    "Neutral recessed masonry below the west window: no claim about obscured doors, glazing or tenants. Temporary scaffolding omitted.",
+    "Stylized stone carving, weathering, repeated tracery, window bases and bevel depths. Rear and south roofs stepped from mixed laser sections; unphotographed walls kept plain."
+  ]
+}

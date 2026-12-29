@@ -1,0 +1,153 @@
+{
+  "bin": 1001964,
+  "tile": [
+    4823,
+    6159
+  ],
+  "feature": 33610950,
+  "ring": [
+    [
+      -616,
+      -955
+    ],
+    [
+      -623,
+      -942
+    ],
+    [
+      -608,
+      -933
+    ],
+    [
+      -601,
+      -945
+    ]
+  ],
+  "bbl": 1001760014,
+  "address": "175 West Broadway, Manhattan",
+  "identity": "City footprint record 1001964, BBL 1001760014, 175 WEST BROADWAY, 1877, four floors. Commons identifies the same address; the right transom reads 175. Narrow West Broadway elevation, gap on the left and taller attached building on the right match the tile.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:175_West_Broadway.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2012-02-15",
+      "license": "CC BY-SA 4.0",
+      "sha256": "931b064afaca919ec24d939268ba23e78ca0ae5958331482451923a1e522511a",
+      "size": [
+        500,
+        812
+      ],
+      "observed": "Red brick over pale striped piers and a dark painted display frame. Two deep glazed panels, paneled apron, raised entrance with a 175 transom at right and barred basement at left. Three by three sash windows in shallow segmented heads. Stepped red dentils under tan crests and keystones; pale cross inlays. Dense double heads at top. Three patterned attic fields between four rounded stops. Three dark platforms along left return. Cars obscure the threshold approach.",
+      "wallPx": [
+        [
+          141,
+          48
+        ],
+        [
+          366,
+          48
+        ],
+        [
+          389,
+          748
+        ],
+        [
+          110,
+          748
+        ]
+      ],
+      "headsPx": [
+        [
+          177,
+          400
+        ],
+        [
+          251,
+          400
+        ],
+        [
+          330,
+          400
+        ],
+        [
+          175,
+          267
+        ],
+        [
+          251,
+          267
+        ],
+        [
+          326,
+          267
+        ],
+        [
+          178,
+          152
+        ],
+        [
+          252,
+          152
+        ],
+        [
+          325,
+          152
+        ]
+      ],
+      "sillsPx": [
+        [
+          244,
+          491
+        ],
+        [
+          251,
+          345
+        ],
+        [
+          252,
+          213
+        ]
+      ],
+      "doorPx": [
+        299,
+        570,
+        358,
+        686
+      ],
+      "displayEdgesPx": [
+        142,
+        207,
+        215,
+        286
+      ],
+      "basePx": [
+        165,
+        695
+      ],
+      "crossbarYpx": [
+        444,
+        305,
+        184
+      ],
+      "atticFinialsXpx": [
+        147,
+        217,
+        288,
+        359
+      ]
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. Metres from left corner along frontage x and inward d.",
+    "grade": "Class 2 across frontage −6 ≤ d < −1: 21 returns, median 3.52 m, middle 80% 3.47–3.55 m. Flatten to sidewalk.",
+    "deck": 17.92,
+    "roof": "Classes 1 and 17, 1 < x < 4.3, 1 < d < 7.5. Median plane, withhold each floor(2d) mod 5 in turn. Across 63 predictions, median absolute error .03 m, 53 within .5 m. Ten returns below 6 m do not describe a continuous roof. Refit all 63.",
+    "rear": "Two high clusters 4.3 < x < 6.4: 5 < d < 6.45 (11 returns, median 20.13), 6.45 < d < 7.6 (12, median 19.70). Mixed returns, no holdout. Approximate as two plain steps, disregard probable neighboring roof near right edge.",
+    "anchors": "Front edge 0.2 < x < 6.2 and −0.6 < d < 0.5, returns within .25 m of 5.7, 9.3, 12.8, 18: 15, 10, 6 and 15, medians 5.73, 9.325, 12.80 and 17.99 m.",
+    "rectification": "Map the apparent cap and inferred base corners to a plane 6.6825 m wide by 18.03 m high. Use 5.73, 9.39 and 13.028 m for sill bands. In the overlay the first crowns were slightly high; lower all three rows by 22–43 mm and raise the top sill by 56 mm. Packed sash apices projected onto that plane differ from the nine head marks by median 1.24 px, max 3.89 px. These were fitting controls, not an independent check. Base approach partly occluded."
+  },
+  "caveats": [
+    "Estimate molding depths, side platforms, basement guard and stair run. Cars conceal steps and both base corners. Blank fascia; no tenant inference.",
+    "Rear and side openings unknown. Roof projection outlines approximate, especially beside taller neighbor."
+  ]
+}

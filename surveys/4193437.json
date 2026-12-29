@@ -1,0 +1,268 @@
+{
+  "bin": 4193437,
+  "tile": [
+    4831,
+    6160
+  ],
+  "feature": 2476455440,
+  "ring": [
+    [
+      31911,
+      2861
+    ],
+    [
+      31918,
+      2883
+    ],
+    [
+      31922,
+      2885
+    ],
+    [
+      31926,
+      2884
+    ],
+    [
+      31926,
+      2885
+    ],
+    [
+      31943,
+      2880
+    ],
+    [
+      31946,
+      2890
+    ],
+    [
+      31950,
+      2892
+    ],
+    [
+      31961,
+      2888
+    ],
+    [
+      31961,
+      2886
+    ],
+    [
+      31962,
+      2885
+    ],
+    [
+      31966,
+      2897
+    ],
+    [
+      32029,
+      2876
+    ],
+    [
+      32021,
+      2852
+    ],
+    [
+      31989,
+      2863
+    ],
+    [
+      31987,
+      2857
+    ],
+    [
+      31990,
+      2855
+    ],
+    [
+      31992,
+      2849
+    ],
+    [
+      31990,
+      2844
+    ],
+    [
+      31983,
+      2840
+    ],
+    [
+      31978,
+      2841
+    ],
+    [
+      31976,
+      2835
+    ],
+    [
+      31916,
+      2853
+    ],
+    [
+      31917,
+      2855
+    ],
+    [
+      31912,
+      2857
+    ]
+  ],
+  "bbl": 4092610011,
+  "address": "85-09 118th Street, Queens",
+  "fit": {
+    "peak": 12.014,
+    "ridge": 5.27,
+    "pitch": 1.682,
+    "drift": -0.0139,
+    "spire": 18.63,
+    "lights": [
+      4.59,
+      6.035
+    ],
+    "triple": [
+      4.81,
+      5.46,
+      6.11
+    ],
+    "frame": "x right along ring[0] to ring[1], y above grade and d inward, metres. USGS NY_NewYorkCity EPT levels 0–8: median elevation 17.33 m from 88 class 2 returns at 0<x<15, −7<d<−1. Local pavement −0.73 m, detailed sidewalk −0.68 m.",
+    "camera": [
+      13.1977228,
+      1.8657322,
+      -11.9396076
+    ],
+    "focal": 742.317,
+    "rotation": [
+      [
+        0.95929442,
+        0.01907262,
+        0.28176313
+      ],
+      [
+        0.0468957,
+        0.97310653,
+        -0.22553154
+      ],
+      [
+        -0.27848702,
+        0.22956463,
+        0.93260124
+      ]
+    ],
+    "projection": "Approximate pinhole camera optimized against gable apex and rake ends, porch lip, tower buttress tops and spire. Corrected bevel eave height and window positions after overlay. Controls [x,y,d,u,v] compare packed corners to preview pixels from top left; all within 6 px. These are fit checks, not independent holdouts. Rotation maps local position minus camera to right, up, forward; center (480,320).",
+    "roof": "Class 1 returns. Fit with soft L1 loss at 0.12 m, refitting to predict each group of 2 m squares (floor(x/2)+3 floor(d/2)) mod 5 held out. Main nave at 1.9<x<8, 3.3<d<32.4: peak − pitch × |x − ridge − drift × d|, 326/341 within .5 m, median absolute error .172 m. Front apron (.2<x<10, .05<d<2.35): 2.874 − .002x + .461d, 39/39, .041 m. Aisles at −2.5<x<1.05 for 3.6<d<18.7 and 8.6<x<12.3 for 3.6<d<11: fitted cross slopes .520 and −.557. Cross roof at −1<x<1 or 9<x<11.5, 19.5<d<24: 9.86 − 1.60 × |d − 21.74|, 36/41, .135 m. Hall at 13<x<22: depth 19–26 m starts at 3.88 m; depth 26.5–48 starts at 3.42 m. Both fall .006 m/m, median errors .062 and .046 m.",
+    "tower": "At 12.6<x<18.3 and 12.5<d<18.1, 18.63 − 3.66 × L2.675 distance from (14.94,15.47), 35/62 within .5 m, median error .445 m. This mixed sample locates the apex but is a poor surface fit. Use eight facets and the visible dormer rather than a continuous cone. Highest return at (14.99,15.36) reaches 19.25 m; finial extent estimated."
+  },
+  "identity": "Church of the Resurrection, Richmond Hill. City lot 4092610011 and BIN 4193437 match the sole ring of map feature 2476455440. The 85-09 housenumber and church POI both fall at [31916,2871] inside the 118th Street end. The photograph identifies Richmond Hill and NRHP 03000090. A bevelled entrance, steep gable and offset tower on the right agree with the footprint and measured heights. The Commons camera tag projects inside the site, so it is not used to locate the photographer.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Church_of_the_Resurrection_(Queens,_New_York)_1.jpg",
+      "credit": "Peter Greenberg",
+      "date": "2013-11-25",
+      "license": "CC BY-SA 3.0",
+      "sha256": "d202e84a2a0062ae955f627714c90f5709a50e4e16b46142f2dece1c492b3083",
+      "size": [
+        960,
+        640
+      ],
+      "observed": "Oblique street elevation. Dark rough masonry, two dark door bays below a hipped apron, three narrow lights between and two around the right bevel. Two tall pointed panes under a cream and dark timber gable, chevron braces, small cross. Set-back tower has smaller stones, raised flanks, a paired opening, dark louver and green tapered roof. Hedges mask the grade.",
+      "controls": [
+        [
+          5.23,
+          12.16,
+          2.39,
+          340,
+          56
+        ],
+        [
+          1.25,
+          5.51,
+          2.39,
+          170,
+          331
+        ],
+        [
+          9.21,
+          5.51,
+          2.39,
+          492,
+          315
+        ],
+        [
+          4.59,
+          8.24,
+          2.71,
+          309,
+          215
+        ],
+        [
+          6.035,
+          8.24,
+          2.71,
+          361,
+          210
+        ],
+        [
+          3.92,
+          4.77,
+          2.71,
+          275,
+          360
+        ],
+        [
+          6.705,
+          4.77,
+          2.71,
+          389,
+          355
+        ],
+        [
+          4.555,
+          1.53,
+          -0.061,
+          206,
+          509
+        ],
+        [
+          6.365,
+          1.53,
+          -0.061,
+          295,
+          510
+        ],
+        [
+          14.95,
+          18.63,
+          15.46,
+          730,
+          59
+        ],
+        [
+          14.99,
+          19.54,
+          15.41,
+          730,
+          41
+        ],
+        [
+          14.42,
+          4.04,
+          11.08,
+          743,
+          424
+        ],
+        [
+          15.56,
+          4.04,
+          11.08,
+          786,
+          426
+        ]
+      ]
+    }
+  ],
+  "caveats": [
+    "No complete side or rear view. Aisle transitions, tower footprint, polygonal apse and annex levels simplified from returns and outline. No reconstruction of hidden windows or interiors.",
+    "Coursing, glazing bars, colors, trim depths and threshold heights are illustrative. No hedge, lettering or unreadable signage reproduced. The single photograph does not establish current condition.",
+    "The rendered setback sits below the sidewalk. The run of steps at the tower is an adaptation to that grade; the hedge hides the real approach and does not establish a tread count."
+  ]
+}

@@ -1,0 +1,352 @@
+{
+  "bin": 1007252,
+  "tile": [
+    4824,
+    6159
+  ],
+  "feature": 2478397470,
+  "ring": [
+    [
+      764,
+      -1988
+    ],
+    [
+      782,
+      -2016
+    ],
+    [
+      669,
+      -2091
+    ],
+    [
+      651,
+      -2063
+    ]
+  ],
+  "bbl": 1004840024,
+  "address": "495 Broadway, Manhattan",
+  "fit": {
+    "width": 15.065357,
+    "eave": 28.15,
+    "ground": [
+      3.02,
+      7.63,
+      12.26
+    ],
+    "axes": [
+      3.33,
+      7.81,
+      12.33
+    ],
+    "floors": [
+      [
+        6.12,
+        9.49
+      ],
+      [
+        10.43,
+        13.99
+      ],
+      [
+        14.74,
+        18.31
+      ],
+      [
+        18.84,
+        22.55
+      ]
+    ],
+    "profile": [
+      [
+        0,
+        28.15
+      ],
+      [
+        1.16,
+        39.01
+      ],
+      [
+        1.82,
+        39.01
+      ],
+      [
+        5.25,
+        35.31
+      ],
+      [
+        38.3,
+        34.57
+      ],
+      [
+        61.37637,
+        35.05
+      ]
+    ],
+    "tanks": [
+      [
+        5.062,
+        33.13,
+        44.36,
+        1.59,
+        0.721
+      ],
+      [
+        9.185,
+        48.6,
+        44.49,
+        2.015,
+        0.762
+      ]
+    ],
+    "grade": "USGS NY_NewYorkCity EPT: median 7.92 m, 125 class 2 returns 0–7 m outside the Broadway edge between endpoints, central 80% 7.77–8.07. Far ground behind the shell near 7.0 m.",
+    "method": "Profile [inward d, elevation] in metres, x from left. Cornice 28.15 m from six returns x 2–14, d −0.35 to 0.5, heights 27–29 above grade. Non-ground fits by soft L1, scale 0.1 m, hold out floor(x)+3 floor(d) divisible by 5. Plane rows [x range,d range,intercept,d coefficient,total,held out,median absolute error,fraction within 0.5 m]. Junctions rounded and ridge depth estimated. Side edges shift 0.8974 m along x over the full depth.",
+    "planes": [
+      [
+        [
+          2,
+          13
+        ],
+        [
+          0.8,
+          1.8
+        ],
+        39.008,
+        0,
+        27,
+        8,
+        0.092,
+        1
+      ],
+      [
+        [
+          2.1,
+          12.9
+        ],
+        [
+          1.9,
+          5.1
+        ],
+        40.9694,
+        -1.0774,
+        93,
+        18,
+        0.098,
+        0.778
+      ],
+      [
+        [
+          2.4,
+          14
+        ],
+        [
+          5.5,
+          36
+        ],
+        35.4262,
+        -0.0223,
+        887,
+        169,
+        0.028,
+        0.923
+      ],
+      [
+        [
+          2.4,
+          14
+        ],
+        [
+          36,
+          60
+        ],
+        33.7749,
+        0.0208,
+        716,
+        131,
+        0.035,
+        0.863
+      ]
+    ],
+    "high": "Cones [x,d,peak,radius,slope]. Least squares on returns above 41 m within 2.34 m of (4.85,33.15) and (9.6,48.6): 22 and 31 points, median absolute residual 0.031 and 0.044 m, no holdout. Radius taken near furthest cap return."
+  },
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:New_Era_Bldg_495_Broadway_1.jpg",
+      "credit": "Station1",
+      "date": "2011-07-28",
+      "license": "CC BY-SA 3.0 Unported",
+      "size": [
+        960,
+        1088
+      ],
+      "sha256": "6a94032901e286944532d4ff2c5126cf6f7297ec2c49ffa8a79bcb567f4fea8a",
+      "observed": "Three low segmental arches at the pavement, four ranks of dark gridded openings framed in pale stone, carved spandrels and a final row of three round heads with radiating trim. Copper top with standing seams, two rows of projecting windows, high middle pediment, cast cresting and a side roundel. Exposed red-brown right wall. Signs, pedestrians, truck, flags and fire escape obscure parts of the lower bays.",
+      "controlsPx": [
+        [
+          374,
+          458
+        ],
+        [
+          543,
+          339
+        ],
+        [
+          540,
+          1001
+        ],
+        [
+          351,
+          987
+        ]
+      ],
+      "marksPx": [
+        [
+          366,
+          915
+        ],
+        [
+          404,
+          913
+        ],
+        [
+          416,
+          909
+        ],
+        [
+          460,
+          907
+        ],
+        [
+          473,
+          906
+        ],
+        [
+          525,
+          904
+        ],
+        [
+          386,
+          889
+        ],
+        [
+          437,
+          886
+        ],
+        [
+          499,
+          880
+        ],
+        [
+          381,
+          789
+        ],
+        [
+          428,
+          779
+        ],
+        [
+          482,
+          768
+        ],
+        [
+          382,
+          701
+        ],
+        [
+          428,
+          686
+        ],
+        [
+          483,
+          669
+        ],
+        [
+          383,
+          621
+        ],
+        [
+          430,
+          598
+        ],
+        [
+          484,
+          574
+        ],
+        [
+          385,
+          547
+        ],
+        [
+          431,
+          518
+        ],
+        [
+          484,
+          487
+        ],
+        [
+          405,
+          471
+        ],
+        [
+          451,
+          437
+        ],
+        [
+          507,
+          398
+        ],
+        [
+          464,
+          846
+        ],
+        [
+          525,
+          840
+        ],
+        [
+          411,
+          766
+        ],
+        [
+          466,
+          754
+        ],
+        [
+          525,
+          735
+        ],
+        [
+          413,
+          680
+        ],
+        [
+          467,
+          657
+        ],
+        [
+          525,
+          636
+        ],
+        [
+          417,
+          602
+        ],
+        [
+          467,
+          573
+        ],
+        [
+          525,
+          542
+        ]
+      ],
+      "method": "Control corners clockwise from top left: Broadway cornice near 28.15 m, then pavement right (extrapolated behind van) and left. Projective check marks in order: ground spring pairs, ground crowns, left heads of four ranks bottom up, round crowns, then right sill corners bottom up except obscured first. These marks guide the fit; projection ignores recess depth. The upper copper steps are not in this plane."
+    }
+  ],
+  "identity": "Commons names the copper-roofed middle building at 495 Broadway between Broome and Spring. Its tagged object point lands near the Broadway end of this 61.38 m through-lot shell on BBL 1004840024. The matched city record gives 66 Mercer Street at the opposite end and eight floors. Laser returns show the tall narrow ridge behind Broadway, not Mercer. The exposed brick side toward Spring and taller neighbor toward Broome also agree with the height step.",
+  "caveats": [
+    "Only Broadway is fitted. The back and party walls are plain. Pavement at right and portions of several reveals are hidden; lower glazing, heavy piers and carved ornaments simplified. No signs, flags, awnings or business identifications. Central shop overlay remains independent, with solid backing below the fanlight.",
+    "Copper crest and dormers scaled visually above the measured cornice; offsets, side details and cresting approximate. Raised side strips mixed with adjacent construction omitted.",
+    "The high conical returns suggest roof tanks, not proof of use, tank body dimensions or framing. Supports illustrative. The viewer does not reproduce the grade change to Mercer."
+  ]
+}
