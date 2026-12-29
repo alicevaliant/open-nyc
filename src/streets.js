@@ -67,6 +67,7 @@ export function streets(scene, material, mesh) {
     state.lamps = []
     state.signals = items.filter((o) => o.type === 'red' || o.type === 'green')
     state.cars = []
+    state.cabs = []
     state.furniture = []
     for (const batch of batches) batch.items.length = 0
     poles.length = 0
@@ -97,6 +98,7 @@ export function streets(scene, material, mesh) {
       } else if (typeof type === 'number') {
         const [body] = fleet[type]
         const height = body === 'suv' ? 1.78 : body === 'van' ? 2.24 : 1.48
+        if (body === 'taxi') state.cabs.push({ x, y: y + height + 0.09, z })
         // Vehicle forward is local -Z: use the rotation already in the matrix.
         state.cars.push({
           x,

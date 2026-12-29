@@ -1,12 +1,15 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { Object3D, PerspectiveCamera, Scene, Vector2, Vector3, Vector4 } from 'three'
+import { BufferAttribute, BufferGeometry, Mesh, Object3D, PerspectiveCamera, Scene, Vector2, Vector3, Vector4 } from 'three'
 import { reflections, level, wetScale } from '../src/reflections.js'
 import { pixelBudget } from '../src/budget.js'
 import { renderSize } from '../src/resolution.js'
 import { halos } from '../src/halos.js'
 import { fixture } from '../src/curbside.js'
+import { vehicle } from '../src/vehicles.js'
+import { streets } from '../src/streets.js'
+import { layout, fleet } from '../src/road-layout.js'
 import { farLights } from '../src/far-lights.js'
 import { Batch } from '../src/tiles.js'
 import { paint } from '../src/paint.js'
@@ -102,6 +105,34 @@ test('halos sit on the lit lens of each lamp and signal', () => {
   assert.equal(glow.visible, false)
   show({ lamps: Array.from({ length: 400 }, (_, i) => ({ x: i, z: 0 })), signals: [] }, true)
   assert.equal(glow.geometry.instanceCount, 192)
+})
+
+test('a cab on duty glows at its roof light, which keeps its daytime cream', () => {
+  const m = new Batch()
+  vehicle(m, 'taxi')
+  const lit = [],
+    cream = (i) => (m.colors[i] * m.detail[i + 1]) / 255
+  for (let i = 0; i < m.pos.length; i += 3)
+    if (m.pos[i + 1] > 1.47 && m.detail[i + 1] > 1.34) lit.push(i)
+  assert.equal(lit.length, 32)
+  // Facets still read by day: the product of tint and light, as before.
+  const sides = lit.map(cream)
+  assert.ok(Math.min(...sides) > 0.8 && Math.max(...sides) < 1.16 && Math.max(...sides) - Math.min(...sides) > 0.25)
+  const heights = lit.map((i) => m.pos[i + 1]),
+    middle = (Math.min(...heights) + Math.max(...heights)) / 2
+  const tiles = [[-110, -110, 110, 110, 10, 0]],
+    p = { x: 0, y: 1, z: 0 }
+  const street = streets(new Scene(), undefined, ({ position }) =>
+    new Mesh(new BufferGeometry().setAttribute('position', new BufferAttribute(position, 3))),
+  )
+  street.update(p, tiles)
+  const cabs = layout(tiles, p).items.filter(({ type }) => fleet[type]?.[0] === 'taxi')
+  assert.ok(cabs.length > 0)
+  assert.equal(street.cabs.length, cabs.length)
+  for (const [i, { x, y, z }] of cabs.entries()) {
+    const at = street.cabs[i]
+    assert.ok(at.x === x && at.z === z && Math.abs(at.y - y - middle) < 0.01)
+  }
 })
 
 test('far windows and lamp pools exist only after dark, and no light is a texture or a loop', () => {

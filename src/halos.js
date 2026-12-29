@@ -5,7 +5,8 @@ import * as THREE from 'three'
 const most = 192
 const lamp = [1, 0.76, 0.46],
   red = [1, 0.16, 0.12],
-  green = [0.12, 1, 0.66]
+  green = [0.12, 1, 0.66],
+  cab = [1, 0.86, 0.55]
 
 export function halos(scene, uniforms) {
   const g = new THREE.InstancedBufferGeometry()
@@ -71,6 +72,7 @@ export function halos(scene, uniforms) {
       // The head hangs four metres out along the mast's local -Z (curbside.js).
       add(x - 4 * Math.sin(rotation), y + (type === 'red' ? 6.19 : 5.39), z - 4 * Math.cos(rotation), 1.25, type === 'red' ? red : green)
     }
+    for (const { x, y, z } of street.cabs ?? []) add(x, y, z, 1.05, cab)
     g.instanceCount = n
     at.needsUpdate = tint.needsUpdate = true
   }

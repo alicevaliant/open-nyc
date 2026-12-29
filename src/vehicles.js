@@ -5,6 +5,9 @@ const chrome = 0xd8e1e4
 const glass = 0x56748a
 const yellow = 0xffb615
 
+const dim = (color, k) =>
+  [16, 8, 0].reduce((sum, bits) => sum + (Math.round(((color >> bits) & 255) * k) << bits), 0)
+
 export function vehicle(m, type, color = 0xedece6) {
   const taxi = type === 'taxi'
   const van = type === 'van'
@@ -58,11 +61,14 @@ export function vehicle(m, type, color = 0xedece6) {
       [-x, y, a + cut],
     ]
   }
-  function band(lower, upper, tint, light = 1) {
+  // A lens keeps its own light after dark once that light is strong enough (paint.js).
+  // Give every side that much and carry the modelling in the tint: by day nothing changes.
+  function band(lower, upper, tint, light = 1, lens = 0) {
     const shades = [0.84, 0.77, 0.7, 0.73, 0.78, 0.86, 0.95, 0.91]
     lower.forEach((point, i) => {
-      const j = (i + 1) % 8
-      face(point, lower[j], upper[j], upper[i], tint, shades[i] * light)
+      const j = (i + 1) % 8,
+        shade = shades[i] * light
+      face(point, lower[j], upper[j], upper[i], lens ? dim(tint, shade / lens) : tint, lens || shade)
     })
   }
   function cap(ring, tint) {
@@ -229,7 +235,7 @@ export function vehicle(m, type, color = 0xedece6) {
   }
   if (taxi) {
     const sign = section(roof + 0.185, 0.31, -0.14, 0.16, 0.05)
-    band(section(roof, 0.39, -0.19, 0.21, 0.06), sign, 0xfff3ba, 1.2)
+    band(section(roof, 0.39, -0.19, 0.21, 0.06), sign, 0xfff3ba, 1.2, 1.45)
     cap(sign, trim)
   }
 }
