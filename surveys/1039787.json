@@ -1,0 +1,213 @@
+{
+  "bin": 1039787,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 329467530,
+  "ring": [
+    [
+      6938,
+      -10303
+    ],
+    [
+      6949,
+      -10297
+    ],
+    [
+      6981,
+      -10356
+    ],
+    [
+      6971,
+      -10362
+    ]
+  ],
+  "bbl": 1013450010,
+  "address": "317 East 52nd Street, Manhattan",
+  "identity": "West half only. Commons title gives 317 E52 St and description looks north at the Norwegian church. The 321 awning visible to its right agrees with BIN 1039821. City footprints 317 and 319 (1039788) share BBL 1013450010 and divide the broad front at the high screen, also where laser elevations peak. Map feature 329467530 has separate 5.67 and 6.29 m street edges; this ring is the one next to 315.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Kong_Olav_Vs_Kirke_317_E52_St_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2013-04-20",
+      "license": "CC0 1.0",
+      "size": [
+        500,
+        657
+      ],
+      "sha256": "2175abd86901d7a05b6e511d83fb0fb2123907c01133995b2b5a938e8665e9f1",
+      "observed": "Northward view. On the west side, a deep porch with two narrow dark doorways and three rail lines, high pale spandrels, part of a divided upper ribbon, a low slatted rooftop element and a taller strip with horizontal window bars between rising blades. Dark slender ribs crown the common axis. The east side shows four principal ribbon rows. Branches mask most middle openings on the west. Capture April 2013, uploaded December 2013."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT; x rightwards and depth inward from west street corner, metres.",
+    "grade": "Six class 2 returns x -3 to 8, depth -5 to 0: median 10.58 m. Model sidewalk -0.68.",
+    "roof": "Intervals [x range, depth range, n, median elevation m]. Use ~16.2 m roof above grade around a stepped 19.69 m block; lower slatted front object, intermediate west shoulder and low rear with raised east edge. Front crown at x 5–5.67, depth -0.5–1.2: 14 returns, p90 32.79 m; photo suggests peak 22.07 m above grade. Breaks and parapet allowances approximate; not a holdout.",
+    "samples": [
+      [
+        [
+          0.45,
+          3.6
+        ],
+        [
+          1.5,
+          5
+        ],
+        39,
+        27.02
+      ],
+      [
+        [
+          1.7,
+          3.95
+        ],
+        [
+          0.2,
+          1.4
+        ],
+        9,
+        28.65
+      ],
+      [
+        [
+          4.3,
+          5.55
+        ],
+        [
+          2.5,
+          5
+        ],
+        9,
+        30.29
+      ],
+      [
+        [
+          0.8,
+          3.35
+        ],
+        [
+          6,
+          9
+        ],
+        23,
+        28.96
+      ],
+      [
+        [
+          0.8,
+          5.35
+        ],
+        [
+          10,
+          13.4
+        ],
+        46,
+        30.27
+      ],
+      [
+        [
+          1.5,
+          5.35
+        ],
+        [
+          15,
+          19.8
+        ],
+        50,
+        26.76
+      ],
+      [
+        [
+          0.75,
+          3.35
+        ],
+        [
+          22,
+          28.8
+        ],
+        47,
+        15.75
+      ],
+      [
+        [
+          3.75,
+          5.35
+        ],
+        [
+          22,
+          28.8
+        ],
+        36,
+        17.09
+      ]
+    ],
+    "projection": "Approximate combined width 11.959 m and parapet 17.05 m, clockwise from upper left [108,194], [398,151], [418,648], [42,634]. West corners estimated, adjusted against central axis and scan. Controls [x,height,u,v] in metres and 500 × 657 photo pixels; depths flattened. Compare packed mesh, not independent validation.",
+    "controls": [
+      [
+        0.7,
+        2.54,
+        73,
+        554
+      ],
+      [
+        3.03,
+        2.54,
+        132,
+        557
+      ],
+      [
+        3.89,
+        3,
+        163,
+        540
+      ],
+      [
+        4.24,
+        18.52,
+        208,
+        148
+      ],
+      [
+        5.04,
+        18.52,
+        224,
+        148
+      ],
+      [
+        3.89,
+        20.82,
+        202,
+        107
+      ],
+      [
+        5.36,
+        21.93,
+        237,
+        81
+      ],
+      [
+        0.44,
+        15.35,
+        115,
+        230
+      ],
+      [
+        1.677,
+        15.35,
+        142,
+        227
+      ],
+      [
+        1.32,
+        18.02,
+        139,
+        174
+      ]
+    ]
+  },
+  "caveats": [
+    "Only the west ring of a continuous frontage is modeled. The east half and remaining screen stay with the generated 20 m neighbor at 319; expect a conspicuous discontinuity. The common lot does not imply one BIN.",
+    "Tree-obscured ribbon positions inferred by carrying courses from the east. Door details, rail heights, stair count, relief, colors, rib divisions, parapet and equipment depths estimated. No flags, signs, plant detail, interiors or rear openings. Current conditions not established."
+  ]
+}

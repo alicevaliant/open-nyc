@@ -1,0 +1,69 @@
+{
+  "bin": 1081886,
+  "tile": [
+    4827,
+    6151
+  ],
+  "feature": 2750660880,
+  "ring": [
+    [
+      12836,
+      -34317
+    ],
+    [
+      12831,
+      -34304
+    ],
+    [
+      12829,
+      -34305
+    ],
+    [
+      12827,
+      -34298
+    ],
+    [
+      12828,
+      -34297
+    ],
+    [
+      12824,
+      -34285
+    ],
+    [
+      12881,
+      -34263
+    ],
+    [
+      12893,
+      -34295
+    ]
+  ],
+  "bbl": 1021800135,
+  "address": "95 Bennett Avenue, Manhattan",
+  "identity": "The tile’s 95 label falls inside the western end of this ring. The W 186 St and Bennett Av signs in the photograph fix the corner. The long return faces W 186th on the south side of the street; the projecting entry matches the short west wall. The separate 85 ring sharing this tile feature ID is farther south.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Yeshiva_Hirsch_Bennett_Av_186_St_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2011-04-07",
+      "license": "CC0 1.0",
+      "size": [
+        960,
+        768
+      ],
+      "sha256": "f1e645a4673c43426640adfa16a1161a2738f87f7226b9eddff0d3ca2e46e567",
+      "observed": "Buff brick panels flanking a projecting three-light dark glazed stack; high relief tablet on left, broad shallow canopy and yellow-edged steps between pierced screens below. Blue spandrels and two split window ribbons with projecting boxes on the long return. Open lower corner with pale posts and dark bases."
+    }
+  ],
+  "fit": {
+    "deck": 11.71,
+    "parapet": 12.55,
+    "laser": "USGS NY_NewYorkCity EPT. Local x along the first Bennett segment, d inward perpendicular. Grade 42.33 m from 31 class 2 points x 0–6, d −8 to −4; falls along W 186th (41.62 m x −6 to −2, d 0–6; 40.97 m d 18–24). Flat viewer grade. Roof x 1–14, d 1–26: 762 returns. Fit median 54.04 m excluding floor(d) mod 5 = 2; 148 reserved, median absolute error 0.03 m, 146 within 0.5 m. Bennett rim median 54.88 m on 21 returns above 54.55 m in x 0–15.5, d −1.5 to 0. Rear rise median 56.875 m on 38 above 56.2 m at x 6–12, d 20–28; rectangular approximation.",
+    "projection": "Joint projective check at 960 × 768 using the two wall heads and soffits, entry shoulders and return. NW head/soffit [477,70]/[477,458], south [888,245]/[918,505]. Increased brick corner return from 1.45 to 1.75 m: projected start of glass [430,101]/[427,471] versus [430,99]/[426,469]. Next four upper seams read x 394,363,333,304; projected near 395,363,333,305. Overlay of packed window panels supports a 1.44 m rhythm and split lights; stair jambs and head less certain (about 10 px). Long wall mullion levels from near-edge y 389,351,315,248,209,174. Six visible step edges approximated by a 1.08 m flight; handrail and grading not recovered."
+  },
+  "caveats": [
+    "2011 photograph (uploaded 20 May); no claim of current condition. Numeric address also confirmed by the building record. Single nominated ground part; 85 Bennett and all neighbors remain generated.",
+    "The photograph does not show the east and south walls or a clear view through the base. Far bays extrapolated behind trees, screen pattern, opening depths, rear rise and column profile simplified. Inset tablet without inscription. No lettering, chain-link fence or interior. Flat site omits the street slope."
+  ]
+}

@@ -2022,6 +2022,31 @@ references, not embedded images; individual links, fit limits and credits:
 - 51 Beaver Street: King of Hearts, 2012-08-19, CC BY-SA 3.0 Unported
   (surveys/1087954.json).
 - 84-07 Broadway: Jim.henderson, 2020-07-25, CC BY 4.0 (surveys/4039452.json).
+- 109 Washington Street: Kate Reggev, 2012-02-29, CC BY-SA 3.0
+  (surveys/1001047.json).
+- 12 Eldridge Street: Alexisrael, 2012-08-16, CC BY-SA 3.0
+  (surveys/1003778.json).
+- 1 Bond Street: Beyond My Ken, 2010-11-17, CC BY-SA 4.0
+  (surveys/1008423.json).
+- 28 West 28th Street: Americasroof, 2009-08, CC BY-SA 3.0
+  (surveys/1015700.json).
+- 68 Lexington Avenue: Ajay Suresh, 2021-11-21, CC BY 2.0
+  (surveys/1018103.json).
+- 220 East 15th Street: Beyond My Ken, 2010-07-15, CC BY-SA 4.0
+  (surveys/1019520.json).
+- 13 West 54th Street: Epicgenius, Wikimedia Commons, 2021-03-06, CC BY-SA 4.0
+  (surveys/1034796.json).
+- 455 Madison Avenue: Americasroof, 2008-04, CC BY-SA 3.0
+  (surveys/1035462.json).
+- 317 East 52nd Street: Jim.henderson, 2013-04-20, CC0 1.0
+  (surveys/1039787.json).
+- 215 East 83rd Street: Jim.henderson, 2009-01-22, Public domain (PD-self)
+  (surveys/1048696.json).
+- 95 Bennett Avenue: Jim.henderson, 2011-04-07, CC0 1.0
+  (surveys/1081886.json).
+- Saint Pius V Church: Jim.henderson, 2011-01-19, CC0 1.0 Universal
+  (surveys/2000493.json).
+- 356 42nd Street: Jim.henderson, 2009-11-26, CC0 1.0 (surveys/3337157.json).
 
 Photographs above are on Wikimedia Commons unless otherwise noted.
 https://creativecommons.org/publicdomain/zero/1.0/

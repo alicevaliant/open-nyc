@@ -1,0 +1,89 @@
+{
+  "bin": 1018103,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 2478571060,
+  "ring": [
+    [
+      3734,
+      -6633
+    ],
+    [
+      3745,
+      -6654
+    ],
+    [
+      3743,
+      -6655
+    ],
+    [
+      3782,
+      -6726
+    ],
+    [
+      3784,
+      -6725
+    ],
+    [
+      3795,
+      -6746
+    ],
+    [
+      3783,
+      -6753
+    ],
+    [
+      3782,
+      -6752
+    ],
+    [
+      3751,
+      -6769
+    ],
+    [
+      3752,
+      -6771
+    ],
+    [
+      3739,
+      -6778
+    ],
+    [
+      3676,
+      -6664
+    ],
+    [
+      3707,
+      -6649
+    ]
+  ],
+  "bbl": 1008810006,
+  "address": "68 Lexington Avenue, Manhattan",
+  "identity": "BIN 1018103, lot 1008810006. The Commons description identifies the 69th Regiment Armory by name and street number. The E 25 St sign at the near corner, long Lexington elevation with two projecting end pavilions and the drill shed beyond the shorter return agree with this east headhouse footprint.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:69th_Regiment_Armory_(51710072774).jpg",
+      "sha256": "1514eccf4cf98eef05252086f0b135fce8734c7507d65069e3d735854f1d1a8c",
+      "credit": "Ajay Suresh",
+      "license": "CC BY 2.0",
+      "date": "2021-11-21",
+      "size": [
+        960,
+        934
+      ],
+      "observed": "Dark red masonry over a darker basement. Pale belts and large inset tablets on the two end blocks. Five canted oriels alternating with four triple window groups over the Lexington entrance. Segmental stone arch below central oriel. Long bracketed cornice. Grey upper cladding with green metal edges, pedimented lights and round heads. E 25th return has one similar oriel between window groups."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT. Metres along line from ring 0 to 5, d positive inward. Scan stops before northeast corner.",
+    "grade": "Class 2 x 0–25, d −5 to −1: n=65 median 9.35 m (P10–90 9.27–9.41). E 25th x −5 to −1, d 12–28: n=12 median 9.425. Flattened to sidewalk.",
+    "roof": "Class 1 medians: x 0–9 d 4–26 n=397 36.60; x 49–57 d 17–27 n=221 36.71; x 13–42 d 4–10 n=336 36.61; x 13–42 d 13–23 n=621 38.62. Model 27.25 m main deck and approximate 29.27 m raised center behind it.",
+    "projection": "Oblique preview, px from top left. Near corner grade and cap approximately (390,899) and (395,18). Pale belts at y 807 and 673, cornice base 353, cladding starts 224: about 2.65, 6.4, 16 and 20.2 m after rectification. Refit recessed middle separately: cornice base (621,509)–(879,650), belt (633,715)–(888,766). Five bays at about 7.1 m pitch. At 14 m the fitted wall projects centers near x 665,729,782,825,861 vs oriel tops about 655,729,787,831,867; relief and obliquity limit precision."
+  },
+  "caveats": [
+    "Partial elevation study: Lexington and East 25th return only. Inferred dimensions and repeated divisions; distant openings uncertain. Tree and vehicles obscure entrance and basement; doors simplified. No lettering, flags, rooftop equipment or secondary roof breaks.",
+    "Only the headhouse feature replaces a 30 m extrusion; the separate drill hall base, roof and ribs remain generated. Hidden map outline not drawn. Roof extents approximate, particularly at scan boundary."
+  ]
+}

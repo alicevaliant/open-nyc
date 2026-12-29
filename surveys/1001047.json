@@ -1,0 +1,83 @@
+{
+  "bin": 1001047,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 2780335952,
+  "ring": [
+    [
+      -1906,
+      1306
+    ],
+    [
+      -1912,
+      1323
+    ],
+    [
+      -1862,
+      1340
+    ],
+    [
+      -1856,
+      1323
+    ]
+  ],
+  "bbl": 1000530006,
+  "address": "109 Washington Street, Manhattan",
+  "fit": {
+    "front": 18.53,
+    "slope": 0.05,
+    "bays": [
+      1.14,
+      3.1,
+      5.11,
+      7.04
+    ],
+    "rows": [
+      [
+        4.73,
+        6.9
+      ],
+      [
+        8.19,
+        10.18
+      ],
+      [
+        11.49,
+        13.42
+      ],
+      [
+        14.69,
+        16.51
+      ]
+    ],
+    "landings": [
+      4.58,
+      7.98,
+      11.28,
+      14.49
+    ],
+    "frame": "Metres along the 8.159 m west front from north to south, positive projection towards street. Height over sidewalk. Rows are opening bottoms and heads, bays their centre lines, landings approximate.",
+    "source": "USGS NY_NewYorkCity laser returns",
+    "grade": "Median 2.405 m of 10 class 2 points across frontage, 0.25–2.8 m outward. Front-edge high returns within ±0.5 m of wall and 0.5 m in from sides above 20.5 m: median 21.19 m (16), cap at 18.79 m relative. Cluster near 6.85 m elevation suggests fascia datum 4.45 m.",
+    "roof": "481 points inset 0.8 m along frontage and 1 m in depth, excluding class 18. Cauchy loss, scale 0.10 m: elevation 20.937 − 0.0500 × depth, 23.90 m run. Withhold (floor(x/2)+2 floor(depth/2)) mod 5 in turn: median absolute error 0.056 m, 383/481 within 0.5 m. Higher clusters not fit separately.",
+    "projection": "500 × 667 preview, clockwise wall anchors [114,76], [337,16], [339,494], [80,502] at cap and estimated fascia. Rectified and regularised sash edges; packed glass centres back-projected on wall plane within 4.9 px of 16 readings. This measures consistency with the fit, not independent accuracy or stair depth."
+  },
+  "identity": "The city footprint record has BIN 1001047, BBL 1000530006, 109 Washington Street, five floors and height 18.8 m. Commons labels the red five-storey building 109 and the taller building to its right 105–107. Looking east-southeast across Washington Street, 105 (BIN 1001046) adjoins the right end of this narrow frontage. The city and tile outlines put 109 between that building and the high-rise to the north. Only one ground ring matches: feature 2780335952, map height 19 m. City records, tile and roof returns support retention, not a present-day field check.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:109_Washington_Street,_constructed_in_1885_Image_c._2012..JPG",
+      "credit": "Kate Reggev",
+      "date": "2012-02-29",
+      "license": "CC BY-SA 3.0",
+      "sha256": "117e8c4ded6a8e37d1e25a26801b972dc210eec346c05e03fe16e166e777b042",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Four tiers of four tall sashes in red brick above a shop. Light courses cross the dark curved heads. Dark sills, barred low right sash, box units on three left sills and second from top at right. A dark bracket cornice spans the frontage. Four iron balconies with narrow vertical guards over the middle pair; three stair runs slope down to street right. Ladder at left. Van and storefront obscure the foot."
+    }
+  ],
+  "caveats": "The Commons title gives 1885 for construction; the city record gives 1915. Neither year is used to infer ornament. Single 2012 view; no claim about later changes. Upper Washington Street elevation only. Storefront in photograph differs from existing separate frontage, left unchanged. Inferred sash depths, grille divisions, cornice relief, stair and balcony widths, treads, supports and ladder termination. Rear and party walls plain. Roof projections and individual equipment on roof omitted. Viewer pavement flat at −0.68 m."
+}

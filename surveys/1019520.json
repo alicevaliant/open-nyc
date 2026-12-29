@@ -1,0 +1,61 @@
+{
+  "bin": 1019520,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 33574080,
+  "ring": [
+    [
+      3404,
+      -4788
+    ],
+    [
+      3386,
+      -4798
+    ],
+    [
+      3356,
+      -4744
+    ],
+    [
+      3374,
+      -4734
+    ]
+  ],
+  "bbl": 1008960038,
+  "address": "220 East 15th Street, Manhattan",
+  "identity": "The city footprint record names 220 E 15 ST, BIN 1019520, BBL 1008960038. The Commons description identifies this address as the former German Masonic Temple. The short northwesterly end on East 15th Street matches the narrow pale front between taller walls, not the school frontage on 16th Street. One unsuppressed 31 m map part, no separate upper ring.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Friends_Seminary_E_15_St.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2010-07-15",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        330,
+        605
+      ],
+      "sha256": "c43302447aa6ce638970788c7dcf007b6416a5a52afd4adf5a669c70347e1679",
+      "observed": "Three round fluted shafts and a ribbed rectangular right end beneath a deep three-panel green frieze. Dark central doors with a small projecting green hood, tall glass above and narrow side grilles. Three tiers of three lights above the portico, wider at center; pierced geometric screens, paired banks of vertical ribs and broad plain outer strips. Foliage, banner and lamp obscure portions."
+    }
+  ],
+  "fit": {
+    "wall": "Width 9.32 m, depth 27.96 m. Approximate preview plane controls TL/TR/BR/BL [106,84] [255,-17] [266,590] [80,561]; parapet and feet extrapolated. Rectified against 23.45 m front rim. Separate projection for cornice, from about [58,365] to [246,316] at 8.45 m.",
+    "laser": "USGS laser returns, local x from street left, d into lot in metres; heights above median 9.24 m of 14 class-2 returns across width, 0–6 m outside front. All returns in each box, reported as x range / d range : count, median relative height, median absolute deviation (m).",
+    "samples": [
+      "0.7–8.8 / −1.5–0 : 40, 8.44, 0.07",
+      "0.7–8.8 / 0–0.5 : 10, 23.46, 0.07",
+      "0.8–8.5 / 1–6 : 92, 22.58, 0.06",
+      "1.1–6.7 / 7–10.5 : 53, 30.30, 0.07",
+      "7.2–8.8 / 7–11 : 18, 27.56, 0.36",
+      "1.5–4.6 / 11–14 : 32, 31.36, 0.24",
+      "5.3–8.6 / 12–14 : 20, 30.41, 0.05",
+      "1–8.3 / 14.7–16 : 37, 27.90, 0.10",
+      "0.8–8.6 / 17–25 : 163, 22.62, 0.10",
+      "1–8.5 / 27–28 : 13, 24.72, 0.06"
+    ],
+    "check": "Projection of packed glass against the rectified wall prompted a slight shift right. Middle tier center head at about (160,176)–(179,167), read (160,176)–(180,167). Interpolating from wall to cornice plane at 0.76 m projection moved the third shaft axis from about u179 to u184 against u186 near v445. Depth interpolation and partly masked edges limit precision."
+  },
+  "caveats": "2010 elevation only. Separate laser epoch, not a claim of present condition. A low cluster around 4.5 m extends over the sidewalk in the scan but has no clear counterpart in the image; omitted. Setback boundaries and rear rim approximate, adjacent roofs contaminate side margins. Side and rear openings unknown. Shaft profiles, colors, screen ornament, masked windows and recess depths interpreted. No lettering, banner, fence or planting."
+}

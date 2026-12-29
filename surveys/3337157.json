@@ -1,0 +1,130 @@
+{
+  "bin": 3337157,
+  "tile": [
+    4823,
+    6163
+  ],
+  "feature": 2496045432,
+  "ring": [
+    [
+      -818,
+      15512
+    ],
+    [
+      -808,
+      15499
+    ],
+    [
+      -821,
+      15488
+    ],
+    [
+      -810,
+      15475
+    ],
+    [
+      -810,
+      15471
+    ],
+    [
+      -815,
+      15468
+    ],
+    [
+      -819,
+      15468
+    ],
+    [
+      -823,
+      15473
+    ],
+    [
+      -868,
+      15437
+    ],
+    [
+      -860,
+      15426
+    ],
+    [
+      -879,
+      15411
+    ],
+    [
+      -887,
+      15422
+    ],
+    [
+      -902,
+      15410
+    ],
+    [
+      -893,
+      15399
+    ],
+    [
+      -905,
+      15390
+    ],
+    [
+      -946,
+      15442
+    ],
+    [
+      -901,
+      15478
+    ],
+    [
+      -892,
+      15467
+    ],
+    [
+      -846,
+      15503
+    ],
+    [
+      -850,
+      15508
+    ],
+    [
+      -850,
+      15512
+    ],
+    [
+      -845,
+      15515
+    ],
+    [
+      -842,
+      15515
+    ],
+    [
+      -831,
+      15502
+    ]
+  ],
+  "address": "356 42nd Street, Brooklyn",
+  "bbl": 3007230025,
+  "identity": "St Michael, Sunset Park. BIN 3337157 at 356 42 ST on lot 3007230025; OSM way 249604543 (Q7590668), 95/94% overlap. The caption identifies this church looking southwest on Fourth Avenue. From the Commons camera coordinates (40.652783, -74.006000) the mapped projecting square is 286 m away on bearing 223°, presenting its northeast face. Its unique laser peak is on that avenue projection, not on a neighboring roof. One 22 m map extrusion with no other matched parts.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Michael_RCC_4_Av_jeh.JPG",
+      "credit": "Jim.henderson",
+      "date": "2009-11-26",
+      "license": "CC0 1.0",
+      "sha256": "4b10556142883d93f96e48272bda8f80ec91e5df2b5938e6be339fac5983eaa6",
+      "size": [
+        500,
+        886
+      ],
+      "observed": "Commons capture date; uploaded 15 December 2009. Backlit northeast face of the tower. Shaft x306–395 below flared cornice y308. Pale square fields centered near (321,329) and (384,329) with darker cross shapes; small alternating light and dark marks between. Round arch x333–371 at spring y366, crown y347, pinpoints of light within it. Vertical shadows descend below y385. Circular stepped drum with narrow dark slots y232–266, projecting lip at y226. Swelling pointed cap narrows to a collar at y123 and a thin finial ending at y90. Lower church obscured."
+    }
+  ],
+  "fit": {
+    "scope": "Fourth Avenue campanile upper stages only; remainder is laser massing. First ring edge spans 7.42 m facing the avenue. Coordinates below are metres along this edge (x) and inward perpendicular to it (d).",
+    "laser": "USGS NY_NewYorkCity EPT. Reference elevation 18.42 m: median of 44 class 2 returns in x −1.8 to 9.2, d −4 to 0. In the tower box x,d −1 to 9, 117 returns at elevations 53–54 m (median 53.15); upper drum lip 32 at 60–61 (median 60.6). Median radius from (3.8,3.8) falls from 2.46 m at 61–62 elevation to 0.94 m at 68–69. Peak 72.07 m near (3.6,3.8); use 53.74 m tip height above grade, within 10 cm of peak.",
+    "roofs": "Robust two-plane fits to all returns in selected sections; in-sample residuals, not holdouts. Nave x −3.9 to 12 and d 14–36: 944 returns, median absolute error 0.093 m against h=19.8−0.68|x−4.2|. Transepts x −9.8 to −5 or 14 to 18.6 and d 39.4–49.3: 245 returns, 0.087 m against h=17.74−0.70|d−44.17|. At d 61.5–64, median heights 4.60 m for x −8 to 10 and 8.08 m at x 11–17. Front wing x 8.5–15 at d 8–11: 53 returns, median 11.22 m.",
+    "comparison": "Weak perspective, not camera calibration. Normalize the packed northeast profile from cornice top to tip (218 px over 18.79 m). Widths near y138,157,176,198 are 25,39,48,55 px vs observed 26,39,48,54. Drum slot limits project to y232–266. Light arch surround 3.30 m wide projects to 38 px and y347 at crown. Set the spring at 29.95 m and sill at 28.32 m (y366,385); enlarged and raised the pale square panels to span y322–337 after inspecting lifted shadows."
+  },
+  "caveats": "Partial tower study. Deep shadow limits color and detail. The bell opening is a blind recess; the arcade, grooves and drum slot count are schematic. Two other faces repeat the northeast reading by inference. No entrance or nave openings surveyed. Omit antenna equipment. Rear steps and roof intersections simplified; grade flattened. The 2009 photograph and laser survey are not necessarily contemporaneous."
+}

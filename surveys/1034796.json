@@ -1,0 +1,154 @@
+{
+  "bin": 1034796,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 1627478960,
+  "ring": [
+    [
+      5124,
+      -11719
+    ],
+    [
+      5139,
+      -11711
+    ],
+    [
+      5159,
+      -11746
+    ],
+    [
+      5144,
+      -11755
+    ]
+  ],
+  "bbl": 1012700026,
+  "address": "13 West 54th Street, Manhattan",
+  "identity": "The record for BIN 1034796 reads 13 W 54 ST. This 7.694 m north-side frontage is bounded by the No. 15 and No. 11 study rings at [5124,-11719] and [5139,-11711]. The Commons crop title names No. 13; the top of the door number is visible beneath the arch. The caption orders 15, 13 and 11 left to right. Read from the division in the balustrade left of the arch to the right seam against red brick. Only the single visible ground part matched to this BIN is fitted. Both neighboring studies and the mapped masses behind remain separate.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:W_54th_St_Mar_2021_12_(West_13th_cropped).jpg",
+      "credit": "Epicgenius, Wikimedia Commons",
+      "date": "2021-03-06",
+      "license": "CC BY-SA 4.0",
+      "sha256": "caea0a242b1912ac0d7770efb43d718070db006cc7f61189f878d005bab13d51",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Pale masonry. Arch crown under deep balustraded balcony on the left; one high window with carved key above. Rounded projecting bay at right, banded piers framing tall dark windows. Three flat sash axes twice above, ornate heads below and pilasters between the higher openings. Dentils and three rounded roof hoods. Branches and a flag interrupt the reading. The file is a May 2021 crop of the March photograph."
+    }
+  ],
+  "fit": {
+    "source": "USGS NYC laser returns, x east along the frontage from the western seam and d inward in metres.",
+    "ground": 20.77,
+    "groundCount": 21,
+    "grade": "Median class 2 at 0<x<7.694, -6<d<-3; half medians 20.79 and 20.77. Low near-wall returns around 19.87 not used. Viewer sidewalk -0.68.",
+    "validation": "Classes 1 and 17. [zone, x0, x1, d0, d1, all-point median elevation, training count, held count, training median elevation, held median absolute error, held within 0.5 m]. Hold out floor(2x) mod 5 = 0. Edge and rear have few checks. Tests levels, not perimeters or profiles.",
+    "zones": [
+      [
+        "cornice",
+        0.6,
+        7,
+        -0.7,
+        -0.03,
+        38.57,
+        11,
+        2,
+        38.59,
+        0.06,
+        2
+      ],
+      [
+        "ridge",
+        0.6,
+        6.9,
+        1.15,
+        1.95,
+        41.21,
+        19,
+        4,
+        41.22,
+        0.105,
+        4
+      ],
+      [
+        "roof",
+        1,
+        6.4,
+        2.5,
+        10.8,
+        40.58,
+        89,
+        21,
+        40.58,
+        0.06,
+        20
+      ],
+      [
+        "rear rise",
+        0.75,
+        4.6,
+        11.45,
+        14,
+        44.62,
+        16,
+        5,
+        44.615,
+        0.015,
+        5
+      ]
+    ],
+    "relief": "At 2.6<x<7.4 and -1.75<d<0.2, classes 1 and 17 between 9 and 11 m above grade give 6 hits, 9.64–9.99 m, median 9.8. Raised the bow cap from 9.18 to 9.80 m. Three more at 6.29–6.58 and a point above the entry at 6.24 suggest a lower course near 6.3. These sparse projecting returns do not determine the curvature.",
+    "photo": {
+      "approximatePlane": "Map corners clockwise from the upper left to width 7.694 m, top 17.80 m (cornice) and bottom 6.32 m (balustrade). Seams estimated; grade below crop. The balcony and cap are not flush with this plane.",
+      "corners": [
+        [
+          21,
+          98
+        ],
+        [
+          310,
+          115
+        ],
+        [
+          417,
+          551
+        ],
+        [
+          18,
+          546
+        ]
+      ],
+      "headCentersPx": [
+        [
+          103,
+          301
+        ],
+        [
+          192,
+          302
+        ],
+        [
+          268,
+          303
+        ],
+        [
+          94,
+          179
+        ],
+        [
+          171,
+          183
+        ],
+        [
+          246,
+          185
+        ]
+      ],
+      "overlay": "Raised the balcony control from 5.8 m after checking the lower course returns. Shifted middle and right sash axes east about 0.1 m on the lower of the two flat rows. In wall-plane projection final six head centers fall within 3 px of the marks. The arch apex projects to (90,643) against approximately (90,638). Bow center cap projects to (255,384) near (255,380); its side apertures are less certain due to relief, branches and flag."
+    }
+  },
+  "caveats": "Partial front study. The view ends near the arch crown; lower door and lower bay treatment inferred, not documented. Baluster, sash, carved work, projections and roof hoods simplified. Mixed rear returns beyond 14 m and high eastern edge not resolved separately. Rear and side openings unknown. No claim of present condition."
+}

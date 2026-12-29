@@ -1475,6 +1475,32 @@ import { draw as house1087954 } from './house-1087954.js'
 import spec1087954 from '../surveys/1087954.json' with { type: 'json' }
 import { draw as house4039452 } from './house-4039452.js'
 import spec4039452 from '../surveys/4039452.json' with { type: 'json' }
+import { draw as house1001047 } from './house-1001047.js'
+import spec1001047 from '../surveys/1001047.json' with { type: 'json' }
+import { draw as house1003778 } from './house-1003778.js'
+import spec1003778 from '../surveys/1003778.json' with { type: 'json' }
+import { draw as house1008423 } from './house-1008423.js'
+import spec1008423 from '../surveys/1008423.json' with { type: 'json' }
+import { draw as house1015700 } from './house-1015700.js'
+import spec1015700 from '../surveys/1015700.json' with { type: 'json' }
+import { draw as house1018103 } from './house-1018103.js'
+import spec1018103 from '../surveys/1018103.json' with { type: 'json' }
+import { draw as house1019520 } from './house-1019520.js'
+import spec1019520 from '../surveys/1019520.json' with { type: 'json' }
+import { draw as house1034796 } from './house-1034796.js'
+import spec1034796 from '../surveys/1034796.json' with { type: 'json' }
+import { draw as house1035462 } from './house-1035462.js'
+import spec1035462 from '../surveys/1035462.json' with { type: 'json' }
+import { draw as house1039787 } from './house-1039787.js'
+import spec1039787 from '../surveys/1039787.json' with { type: 'json' }
+import { draw as house1048696 } from './house-1048696.js'
+import spec1048696 from '../surveys/1048696.json' with { type: 'json' }
+import { draw as house1081886 } from './house-1081886.js'
+import spec1081886 from '../surveys/1081886.json' with { type: 'json' }
+import { draw as house2000493 } from './house-2000493.js'
+import spec2000493 from '../surveys/2000493.json' with { type: 'json' }
+import { draw as house3337157 } from './house-3337157.js'
+import spec3337157 from '../surveys/3337157.json' with { type: 'json' }
 import { draw as joralemon } from './joralemon.js'
 import joralemonSpec from '../surveys/3002219.json' with { type: 'json' }
 import { draw as carriage } from './carriage.js'
@@ -2292,6 +2318,19 @@ const individual = [
   [spec1087769, house1087769],
   [spec1087954, house1087954],
   [spec4039452, house4039452],
+  [spec1001047, house1001047],
+  [spec1003778, house1003778],
+  [spec1008423, house1008423],
+  [spec1015700, house1015700],
+  [spec1018103, house1018103],
+  [spec1019520, house1019520],
+  [spec1034796, house1034796],
+  [spec1035462, house1035462],
+  [spec1039787, house1039787],
+  [spec1048696, house1048696],
+  [spec1081886, house1081886],
+  [spec2000493, house2000493],
+  [spec3337157, house3337157],
   [spec3002221, house3002221],
   [spec3002327, house3002327],
   [spec1009860, house1009860],

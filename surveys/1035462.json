@@ -1,0 +1,160 @@
+{
+  "bin": 1035462,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 1627640192,
+  "ring": [
+    [
+      5402,
+      -10864
+    ],
+    [
+      5377,
+      -10819
+    ],
+    [
+      5334,
+      -10843
+    ],
+    [
+      5313,
+      -10805
+    ],
+    [
+      5374,
+      -10771
+    ],
+    [
+      5439,
+      -10889
+    ],
+    [
+      5378,
+      -10923
+    ],
+    [
+      5359,
+      -10888
+    ]
+  ],
+  "address": "455 Madison Avenue, Manhattan",
+  "bbl": "1012860021",
+  "identity": "The Commons description identifies the Villard Houses. Its camera coordinates place the view on Madison Avenue about 41 m out from the recessed wall, facing the U-shaped city-lot frontage with a much taller slab immediately behind. The pair of returns, open court, tiled eaves and background tower match this arrangement on BIN 1035462, BBL 1012860021. Only feature 1627640192 is replaced.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Ny-palace-hotel1.jpg",
+      "date": "2008-04",
+      "credit": "Americasroof",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        500,
+        666
+      ],
+      "sha256": "e50d25970088dce441e0b199de06759a43abc91e9bf52210157d40b6fc664788",
+      "observed": "Five broad ground arches between two narrower round-headed lights. Rectangular sash above; then paired round heads under square hoods; short attic lights beneath a dentilled cornice. Three central pairs bracketed by single bays, rusticated dividing strips. Two stacks above a red roof. Single round heads and a projecting balcony visible in the foreshortened returns. Fence, trees and pedestrians mask the thresholds.",
+      "frontControlsPx": [
+        [
+          92,
+          284
+        ],
+        [
+          427,
+          279
+        ],
+        [
+          453,
+          573
+        ],
+        [
+          76,
+          586
+        ]
+      ],
+      "marks": [
+        [
+          5.13,
+          6.575,
+          162,
+          494
+        ],
+        [
+          8.39,
+          6.575,
+          213,
+          490
+        ],
+        [
+          11.65,
+          6.575,
+          264,
+          487
+        ],
+        [
+          14.91,
+          6.575,
+          317,
+          487
+        ],
+        [
+          18.17,
+          6.575,
+          367,
+          483
+        ],
+        [
+          1.57,
+          8.61,
+          105,
+          461
+        ],
+        [
+          5.85,
+          8.61,
+          175,
+          461
+        ],
+        [
+          7.39,
+          8.61,
+          199,
+          461
+        ],
+        [
+          10.78,
+          11.16,
+          249,
+          423
+        ],
+        [
+          17.32,
+          8.61,
+          351,
+          455
+        ],
+        [
+          5.85,
+          16.185,
+          175,
+          354
+        ],
+        [
+          11.65,
+          18.6,
+          262,
+          322
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "eave": 21.78,
+    "ridge": 26.55,
+    "grade": 21.185,
+    "source": "USGS NY_NewYorkCity EPT. Metres from left corner of recessed wall toward right (x) and Madison Avenue (z). Class 2 at x −17 to 23, z 23–29: median 21.185 m (44); court x 1–22, z 9–20: 21.84 m (221). Street grade used for flattened scene.",
+    "roof": "Hipped wing facets. Class 1 returns at elevation 35–60 m, inside modeled planes and x −18.03 to 0, z 6–22.3 north (696, median absolute residual 0.17 m); x 23.29–42.92, z −7 to 22.3 south (137, 0.31 m). Subset floor(2z + 3x) divisible by five: 125/145 and 21/34 respectively within 0.5 m. Southern court edge is particularly uncertain, roughly 0.8 m low in scan relative to common eave. Rear connector slope inferred: sampling x 0.5–22.9, z −8.5 to −0.3 shows 44 high tower returns near 182–184 m, not a measured connector.",
+    "projection": "Wall controls clockwise from top left, x 0–23.299 m and height 21.78 down to 0.65 m above street; lower corners estimated behind the gate. One plane, excluding relief. Wing spacing extrapolated from cropped views. Marks are [x, height, column, row] for crowns, sill and head centers, and the attic course. These are fit checks, not independent validation."
+  },
+  "caveats": "Courtyard elevation only. Side returns continued by rhythm; street ends and outer walls plain except courses. The raised threshold is inferred from the court datum; tread count not observed. Simplified profiles, stacks, roof junction, bronze infill and balcony; depth and colors inferred. Forecourt paving, vegetation, fence and lantern omitted. The April 2008 image is not a current survey. Feature 1627640170 and upper features 1627640212, 2917185630 and 2917185622 remain generated; 1627640182 is suppressed by the map."
+}

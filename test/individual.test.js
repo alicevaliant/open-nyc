@@ -753,6 +753,19 @@ import house1087537 from '../surveys/1087537.json' with { type: 'json' }
 import house1087769 from '../surveys/1087769.json' with { type: 'json' }
 import house1087954 from '../surveys/1087954.json' with { type: 'json' }
 import house4039452 from '../surveys/4039452.json' with { type: 'json' }
+import house1001047 from '../surveys/1001047.json' with { type: 'json' }
+import house1003778 from '../surveys/1003778.json' with { type: 'json' }
+import house1008423 from '../surveys/1008423.json' with { type: 'json' }
+import house1015700 from '../surveys/1015700.json' with { type: 'json' }
+import house1018103 from '../surveys/1018103.json' with { type: 'json' }
+import house1019520 from '../surveys/1019520.json' with { type: 'json' }
+import house1034796 from '../surveys/1034796.json' with { type: 'json' }
+import house1035462 from '../surveys/1035462.json' with { type: 'json' }
+import house1039787 from '../surveys/1039787.json' with { type: 'json' }
+import house1048696 from '../surveys/1048696.json' with { type: 'json' }
+import house1081886 from '../surveys/1081886.json' with { type: 'json' }
+import house2000493 from '../surveys/2000493.json' with { type: 'json' }
+import house3337157 from '../surveys/3337157.json' with { type: 'json' }
 import house3002221 from '../surveys/3002221.json' with { type: 'json' }
 import house3002327 from '../surveys/3002327.json' with { type: 'json' }
 import house1009860 from '../surveys/1009860.json' with { type: 'json' }
@@ -1587,6 +1600,19 @@ const sites = new Map([
   [house1087769, 'bin-1087769'],
   [house1087954, 'bin-1087954'],
   [house4039452, 'bin-4039452'],
+  [house1001047, 'bin-1001047'],
+  [house1003778, 'bin-1003778'],
+  [house1008423, 'bin-1008423'],
+  [house1015700, 'bin-1015700'],
+  [house1018103, 'bin-1018103'],
+  [house1019520, 'bin-1019520'],
+  [house1034796, 'bin-1034796'],
+  [house1035462, 'bin-1035462'],
+  [house1039787, 'bin-1039787'],
+  [house1048696, 'bin-1048696'],
+  [house1081886, 'bin-1081886'],
+  [house2000493, 'bin-2000493'],
+  [house3337157, 'bin-3337157'],
   [house3002221, 'chauncey'],
   [house3002327, 'joralemon-58'],
   [house1009860, 'grove-16'],

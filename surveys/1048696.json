@@ -1,0 +1,100 @@
+{
+  "bin": 1048696,
+  "tile": [
+    4826,
+    6156
+  ],
+  "feature": 2656159330,
+  "ring": [
+    [
+      9185,
+      -15422
+    ],
+    [
+      9190,
+      -15419
+    ],
+    [
+      9191,
+      -15421
+    ],
+    [
+      9204,
+      -15414
+    ],
+    [
+      9203,
+      -15412
+    ],
+    [
+      9214,
+      -15405
+    ],
+    [
+      9221,
+      -15418
+    ],
+    [
+      9217,
+      -15420
+    ],
+    [
+      9241,
+      -15463
+    ],
+    [
+      9243,
+      -15462
+    ],
+    [
+      9245,
+      -15466
+    ],
+    [
+      9217,
+      -15482
+    ],
+    [
+      9215,
+      -15477
+    ],
+    [
+      9218,
+      -15476
+    ],
+    [
+      9194,
+      -15432
+    ],
+    [
+      9191,
+      -15434
+    ]
+  ],
+  "bbl": 1015290008,
+  "address": "215 East 83rd Street, Manhattan",
+  "identity": "NYC BIN 1048696, BBL 1015290008 gives 215 E 83 ST. Commons identifies St Elizabeth of Hungary but its filename says 211. The single mapped part at 215 has the narrow left and broad right projections on the 15.21 m East 83rd Street front. The right projection contains the laser spike; behind both is a pitched nave. The neighboring flat roofs at either side lack this profile.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:St_Elizabeth%27s_RCC_211_E83st_jeh.JPG",
+      "credit": "Jim.henderson",
+      "license": "Public domain (PD-self)",
+      "date": "2009-01-22",
+      "sha256": "802cdf9e60c3131b99b14408b45443f42eaff1749fbdc671bfb7137e69c13271",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Buff walls with russet stripes; pointed central portal with tracery offset to right and two lancets on its left and a third in the narrow tower. Five alternating narrow and broad arches above. Paired lights below a crocket-edged gable on green standing-seam roof. Small left pyramid and much taller square right tower with traceried window, louvered gables, open lantern and slender green spire. Doors cropped."
+    }
+  ],
+  "fit": {
+    "ground": "USGS NY_NewYorkCity laser, x east along the frontage chord, d inward. Class 2 x 0–15 d −5 to 0: 76 returns, median 21.95 m, 5–95% 21.71–22.18. Viewer sidewalk −0.68 m.",
+    "roofCheck": "X=x+0.037d. Held out every fifth return in local sample starting with first. Nave d7–30 X1.4–12.7: 369 training, robust plane fits either side of crown, min(12.295+0.813X,24.647−0.821X). Median absolute residual 0.054 m on 99 held out, 97 within 0.5 m. Lower front deck x0–9 d2–5.8: 43 training median 17.55; modeled 17.54, 16 test median absolute error 0.09, 13 within 0.5. Right roof shoulder ~19–23 m; two high hits 35.75–35.80 near x12.5 d3.3. Left roof hit 21.4 near x0.9 d1.4. Map height 32 is not the nave.",
+    "projection": "Oblique pinhole approximation using eaves (90,256) (142,279) (253,277) (324,316), tower tips (99,157) (226,68) and transverse belts. Central openings projected too far left on map recess. Fit raised front ~0.2 m behind chord: broad upper lights moved from x4.36,7.27 to 4.58,7.50; heads project (180,426) (230,438) vs (179,423) (230,436). Main portal (236,543) vs (235,542), tower lancet (291,321) vs (291,322)."
+  },
+  "caveats": [
+    "File title number conflicts with municipal lot address. Commons description says looking east, original upload north; use oblique view toward the north side. 2009 photo and laser need not represent the same date.",
+    "Upper street elevation and roof study. Continue slopes over rear jogs; roof intersections, tower taper, crosses, gable, openings and projections approximate. Side and back walls plain. Door feet hidden; omit street objects, sign, AC and fine relief."
+  ]
+}

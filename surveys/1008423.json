@@ -1,0 +1,125 @@
+{
+  "bin": 1008423,
+  "tile": [
+    4824,
+    6159
+  ],
+  "feature": 2418449280,
+  "ring": [
+    [
+      1747,
+      -3145
+    ],
+    [
+      1705,
+      -3173
+    ],
+    [
+      1664,
+      -3110
+    ],
+    [
+      1707,
+      -3082
+    ]
+  ],
+  "bbl": 1005297504,
+  "address": "1 Bond Street, Manhattan",
+  "identity": "City BIN 1008423, BBL 1005297504, address 1 BOND ST. The Commons caption specifies 1–5 Bond, excluding the darker adjacent 7–9 at left. Its viewpoint projects to local x 36.2 m and 14.7 m out from the Bond wall, consistent with seeing the west return at right. One rendered ground ring, 29 m map extrusion; no separate upper parts in the match.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Robbins_%26_Appleton_Building.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2010-11-17",
+      "license": "CC BY-SA 4.0",
+      "sha256": "c46d3ce04b1b452d44d40019d4ac8e03487c74f48e51571cec4c820646c07472",
+      "size": [
+        500,
+        816
+      ],
+      "observed": "Off-white arcade in groups of three, six and three. Four upper rows of large dark sashes, narrow shafts, squared arches with rounded shoulders, layered belts and a deep bracketed crown. Three pedimented groups against blue-grey slopes; the center has two arched lights and a roundel, the sides stand against raised ends. Three more bays turn the corner. A banded cylinder peeks over the roof. Double-width entry below a broken pediment; foreground vehicles and street furniture obscure the base.",
+      "corniceToBasePx": [
+        [
+          53,
+          342
+        ],
+        [
+          368,
+          140
+        ],
+        [
+          382,
+          802
+        ],
+        [
+          19,
+          774
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "source": "USGS NYC laser returns. Coordinates in metres from the left end on Bond, x toward the west return, d inward.",
+    "grade": "68 class 2 samples, 0 < x < 22.846, −5 < d < 0: median 12.92 m, quartiles 12.84–12.99. Flattened to viewer sidewalk −0.68.",
+    "roof": "Rows x0,x1,d0,d1,count,median above grade,modeled height,median absolute difference,count within 0.50 m. Strict bounds, all returns; descriptive, not held out. The rear is reduced to the middle deck despite local projections.",
+    "zones": [
+      [
+        1.5,
+        5,
+        3,
+        6,
+        28,
+        29.825,
+        29.84,
+        0.08,
+        27
+      ],
+      [
+        7,
+        16,
+        3,
+        6,
+        72,
+        28.035,
+        27.86,
+        0.19,
+        61
+      ],
+      [
+        18,
+        21.5,
+        3,
+        6,
+        30,
+        29.865,
+        29.84,
+        0.08,
+        30
+      ],
+      [
+        1,
+        22,
+        16,
+        32,
+        985,
+        27.68,
+        27.86,
+        0.36,
+        668
+      ]
+    ],
+    "tank": "44 returns at 51–52 m elevation inside the roof beyond d=3, median location (7.56,11.29); apex sample at 52.11. Approximate by a banded cylinder on the raised transverse block.",
+    "rectification": "The front strip d=0–3 has return peaks around 6, 10.3, 14.4 and 22.7 m above grade. Revised initial 24.35 m attic sill to 22.85 m and moved upper corners to the bracket course. Projected 12 equal bays on a 22.846 m wall through the recorded quadrilateral. The 10.32 m course projects to (95,549), (167,528), (258,503) near photographed (94,548), (167,528), (258,502); upper sash centers generally fall inside the photographed panes.",
+    "belts": [
+      5.97,
+      10.32,
+      14.51,
+      18.55,
+      22.85
+    ]
+  },
+  "caveats": [
+    "Partial street elevation and short return only. No reconstruction of rear openings. Slopes, capitals, projections, tank support and concealed details inferred or simplified. Laser edge concentrations fall inward of the mapped street line; retain the exact map footprint, not a survey of wall setback.",
+    "Photo taken 17 November 2010, uploaded 18 November. Existing storefront differs from photo. Keep its independent 5.56 m slot clear; omit lower center entry and flanking panes, retaining the crest above. No lettering added."
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "bin": 2000493,
+  "tile": [
+    4827,
+    6154
+  ],
+  "feature": 36257080,
+  "ring": [
+    [
+      15838,
+      -24407
+    ],
+    [
+      15810,
+      -24423
+    ],
+    [
+      15807,
+      -24417
+    ],
+    [
+      15809,
+      -24416
+    ],
+    [
+      15778,
+      -24360
+    ],
+    [
+      15808,
+      -24344
+    ],
+    [
+      15838,
+      -24398
+    ],
+    [
+      15834,
+      -24400
+    ]
+  ],
+  "bbl": 2022890013,
+  "address": "East 145th Street between 414 and 420, Bronx",
+  "identity": "Saint Pius V Church. Camera location on Commons (40.813361, -73.919139) projects 14.9 m in front of the north-facing wall and 12.8 m beyond its right edge, consistent with the oblique view. The filename and caption say East 147th, but the mapped street at this position is East 145th (transportation_name 56983030). City footprints place BIN 2000493 between 2000494 (420 East 145th, same BBL) and 2000492 (414 East 145th); its own address field is empty. The matched OSM church, long laser ridge and paired high front clusters between taller flat neighbours distinguish this wall from either adjoining building.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Pius_RCC_E147_Bx_jeh.jpg",
+      "credit": "Jim.henderson",
+      "license": "CC0 1.0 Universal",
+      "date": "2011-01-19",
+      "sha256": "618dac6a7d859c5c23e16dda2b49080c033dcfcb11a9f3dc121dfd666647cf49",
+      "size": [
+        500,
+        708
+      ],
+      "observed": "Red brick between two four-storey walls. Paired square towers, green bracketed cornices, round vents above blue louvres, lower roundels above side doors. Cross over central gable and rose. Five pale divided round heads flanked by one per tower. Three taller blue double doors under coloured fans on a shared broad stair. Blue plinth, pale belts, thin rails. Branches and snow obscure some edges."
+    }
+  ],
+  "fit": {
+    "front": "14.596 m frontage, x right, z outward, heights above grade. Approximate homography: (0,0), (14.596,0), (14.596,17.88), (0,17.88) to (58,649), (437,684), (397,55), (98,258) pixels at base and tower cornices. Allow +0.31 m apparent x offset for the recessed centre. Three door springs at x=7.298 ±3.11 m and centre, y=3.51: projection errors 2.4, 1.8, 1.1 px against (138,554), (207,547), (288,540). Lowered five gallery springs from 9.02 to 8.84 m; at 1.55 m pitch remaining errors 1.4–9.2 px at (141,415), (175,404), (210,393), (244,383), (285,371). Rose centre at 11.96 m within 5.1 px of (216,307). In-sample checks, not camera calibration.",
+    "laser": "USGS NY_NewYorkCity EPT. Class 2 median 5.82 m (43 samples x=0–14.5, z=2–5); step zone x=3–11 z=0–1.5, 25 elevations in 6.3–8 m, upper quartile 1.08 m above grade. Soft-L1 two-plane fit x=1–11, z=−30 to −5, elevations over 12: 14.43−0.966|x−6.177−0.014z| m above grade. Median absolute residual 0.078 m, 616/683 within 0.5 m in sample. Front strips over 22 m elevation: x=0–1 z=−3.4–0 n=7 median 23.74; x=11–14.4 z=−3–0 n=25 median 24.49 max 25.47. Approximate matched 18 m cornices and 19.57 m pyramids, not individual roof-plane fits."
+  },
+  "caveats": "East 145th by map and adjoining records, not East 147th as captioned; no independent house number. Image and scan not contemporaneous. High returns extend beyond the map frontage, particularly at left. Towers compressed inside the mapped width, screen centred separately from the measured nave ridge. Cap shapes, crosses, stair run, colours, tracery and ironwork approximate. Unseen sides and rear plain. Only this ground ring replaced; adjoining buildings including the other same-lot structures remain generated."
+}

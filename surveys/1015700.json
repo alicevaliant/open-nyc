@@ -1,0 +1,81 @@
+{
+  "bin": 1015700,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 2418449440,
+  "ring": [
+    [
+      2751,
+      -7728
+    ],
+    [
+      2721,
+      -7744
+    ],
+    [
+      2691,
+      -7689
+    ],
+    [
+      2721,
+      -7673
+    ]
+  ],
+  "bbl": 1008290061,
+  "address": "28 West 28th Street, Manhattan",
+  "fit": {
+    "roof": 12.57,
+    "slope": 0.004,
+    "offset": 0.26623,
+    "depth": 28.35373,
+    "eave": 13.11,
+    "peak": 13.42,
+    "axis": 7.57,
+    "spring": 3.13,
+    "radius": 1,
+    "centers": [
+      2.96,
+      4.48,
+      6.77,
+      8.41,
+      10.74,
+      12.3
+    ]
+  },
+  "identity": "NYC record: 28 W 28 ST, BIN 1015700, lot 1008290061, three floors, 13.9 m. The Commons caption identifies the former baths location linked to this lot via Q5416898 and OSM way 248143737. The pictured three-story elevation fits the 15.39 m street wall and laser height, with a near-height neighbor on the left and taller brick neighbor on the right (map parts 15 and 21 m). Class-2 returns outside the north-northeast-facing short edge and a tall mass behind the opposite edge distinguish front from rear. One ground part, no other mapped stack for this BIN.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Eveard-bath1.jpg",
+      "credit": "Americasroof",
+      "license": "CC BY-SA 3.0",
+      "date": "2009-08",
+      "size": [
+        960,
+        815
+      ],
+      "sha256": "efdbef5ad9793e74e7ef6374deee5ad7a1a6eff0daa6ed0042a44dd4f749dc80",
+      "observed": "Pale shallow-peaked front. Two upper tiers of three paired sashes with dark meeting rails, outer louver strips, broad projecting ribs and recessed panels. Strong belt above two screened openings and a concentric round entry on paired piers, wedge key at center. Cars and pedestrians obscure parts of the base.",
+      "frontQuadPx": [
+        [
+          94,
+          46
+        ],
+        [
+          894,
+          62
+        ],
+        [
+          958,
+          781
+        ],
+        [
+          26,
+          795
+        ]
+      ]
+    }
+  ],
+  "caveats": "Partial 2009 elevation, not a current storefront survey. No matching scan date established. Retain the generated street unit: only the arch crown and key above 4.29 m are modeled, not the historical entrance below. Flank screens simplified. Rake, joints, colors, depths and concealed edges approximate; plain party walls and rear, no roof equipment. The 14 m map height exceeds the fitted peak."
+}
