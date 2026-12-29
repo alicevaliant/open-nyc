@@ -1,0 +1,252 @@
+{
+  "bin": 1076316,
+  "tile": [
+    4826,
+    6156
+  ],
+  "feature": 35831800,
+  "ring": [
+    [
+      8815,
+      -13556
+    ],
+    [
+      8858,
+      -13533
+    ],
+    [
+      8884,
+      -13580
+    ],
+    [
+      8881,
+      -13581
+    ],
+    [
+      8886,
+      -13591
+    ],
+    [
+      8846,
+      -13613
+    ]
+  ],
+  "bbl": 1014480016,
+  "address": "321 East 73rd Street, Manhattan",
+  "fit": {
+    "roof": 24.23,
+    "steps": [
+      [
+        11.25,
+        13.25,
+        6.25,
+        9.5,
+        26.86
+      ],
+      [
+        15.75,
+        20.25,
+        18.5,
+        21,
+        27.425
+      ]
+    ],
+    "eastProfile": [
+      [
+        15.8,
+        26.95
+      ],
+      [
+        20.1,
+        29.43
+      ],
+      [
+        21.7,
+        29.43
+      ]
+    ],
+    "bays": {
+      "upper": [
+        2.33,
+        5.69,
+        9.03,
+        12.37,
+        15.75,
+        19.04
+      ],
+      "lower": [
+        2.47,
+        5.8,
+        9.07,
+        12.38,
+        15.73,
+        18.99
+      ]
+    },
+    "piers": [
+      0.61,
+      3.99,
+      7.38,
+      10.77,
+      14.11,
+      17.52,
+      20.95
+    ],
+    "projection": "Planar approximation on front wall, [metres right, metres up, pixel from left, pixel from top]. Grade partly inferred behind cars, rim corners inset from cornice projection. Hand points for six mullions at each pixel row. Compared packed triangles reprojected on this plane, then moved the two doors behind the paired columns 0.2 m left. The perspective of projecting and recessed parts is not recovered.",
+    "controls": [
+      [
+        0,
+        25.26,
+        94,
+        51
+      ],
+      [
+        22.0707,
+        25.26,
+        869,
+        38
+      ],
+      [
+        0,
+        0,
+        80,
+        976
+      ],
+      [
+        22.0707,
+        0,
+        878,
+        983
+      ]
+    ],
+    "mullionsAt545": [
+      173,
+      290,
+      406,
+      524,
+      644,
+      762
+    ],
+    "mullionsAt388": [
+      173,
+      290,
+      407,
+      526,
+      645,
+      761
+    ],
+    "mullionsAt240": [
+      172,
+      289,
+      406,
+      524,
+      644,
+      762
+    ],
+    "units": "bays and piers are x in metres; roof and steps are above grade, steps [left,right,near depth,far depth,top], east profile [x,height]"
+  },
+  "identity": "NYC Building Footprints: 321 E 73 ST, BIN 1076316, BBL 1014480016, 1897, five floors, 26.1 m record height. The matching six-point map part has a rear east notch and fronts the north side of East 73rd Street on its 22.07 m southern edge. The adjoining parts are 19 and 35 m extrusions. The Commons view names Bohemian National Hall and gives this street address. The inscribed name, five orders, roof height and shorter western neighbor agree.",
+  "laser": {
+    "source": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NY_NewYorkCity/",
+    "grade": "Median 12.26 m, 32 class-2 returns between 1 and 5 m out, excluding 0.5 m each end; 5th to 95th percentile 12.04–12.40 m. Street falls to the east. Model uses a level -0.68 m sidewalk.",
+    "method": "x from street left, d inward, metres. Class 1 above 20 m relative to grade. Spatial check subset (floor(x/1.5)+2*floor(d/1.5)) mod 5 = 1. Median of remaining heights except east slope (linear fit). Regions chosen visually after inspecting returns; check tests approximate heights, not boundaries or object identity.",
+    "columns": "area, x bounds, depth bounds, fit N, check N, level m, median absolute check residual m, fraction within 0.5 m",
+    "regions": [
+      [
+        "main",
+        [
+          1,
+          15
+        ],
+        [
+          1,
+          28
+        ],
+        306,
+        81,
+        24.23,
+        0.15,
+        0.716
+      ],
+      [
+        "front rim",
+        [
+          0.5,
+          21
+        ],
+        [
+          -2,
+          0
+        ],
+        34,
+        5,
+        25.26,
+        0.03,
+        1
+      ],
+      [
+        "central step",
+        [
+          11.25,
+          13.25
+        ],
+        [
+          6.25,
+          9.5
+        ],
+        8,
+        4,
+        26.86,
+        0.09,
+        1
+      ],
+      [
+        "east rise",
+        [
+          15.65,
+          20.25
+        ],
+        [
+          8.4,
+          15
+        ],
+        28,
+        10,
+        "17.847 + 0.576 x",
+        0.16,
+        1
+      ],
+      [
+        "rear group",
+        [
+          15.75,
+          20.25
+        ],
+        [
+          18.5,
+          21
+        ],
+        14,
+        3,
+        27.425,
+        0.145,
+        0.667
+      ]
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Bohemian_National_Hall,_321_East_73rd_Street,_New_York,_NY_10021,_USA_-_Jan_2013.jpg",
+      "credit": "WestportWiki; file straightened and color adjusted by -kan-fan- on 2020-05-06",
+      "date": "2013-01-22",
+      "license": "CC BY-SA 3.0",
+      "sha256": "223b7debd4cc761ed25e54bb4cc9850f962cd62a2da172cb3f66e71e25929718",
+      "size": [
+        960,
+        1004
+      ],
+      "observed": "Six paired lights per order above the street floor. Pale lintelled surrounds on the first row, block jambs on pink brick on the next, seven pairs of shafts between tall rectangular and round-headed lights above. Small dark guards, layered arches, leaf-like reliefs, swags and a deep green-grey cornice. Left entry and two groups of broad windows; a raised portico with three pairs of columns right of center. Cars hide the foot and a shed covers the rightmost bay."
+    }
+  ],
+  "caveats": "Street elevation only. The 2013 view is the version edited in 2020, not an observation of current conditions. Rightmost ground infill inferred from the left where the shed hides the wall. Colors, relief depths, ironwork and carved ornaments simplified; no inscriptions, flags or temporary fixtures. Main deck has mixed heights, especially toward rear; scatter above it not individually modeled. High east returns may include edge effects from the taller neighbor. Rear and sides plain. Cars partly obstruct entry bases in the sidewalk view."
+}

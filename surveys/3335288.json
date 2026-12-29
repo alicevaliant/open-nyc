@@ -1,0 +1,173 @@
+{
+  "bin": 3335288,
+  "tile": [
+    4826,
+    6161
+  ],
+  "feature": 2479144350,
+  "ring": [
+    [
+      11811,
+      7917
+    ],
+    [
+      11818,
+      7966
+    ],
+    [
+      11854,
+      7961
+    ],
+    [
+      11855,
+      7968
+    ],
+    [
+      11906,
+      7961
+    ],
+    [
+      11905,
+      7954
+    ],
+    [
+      11925,
+      7951
+    ],
+    [
+      11926,
+      7958
+    ],
+    [
+      11938,
+      7957
+    ],
+    [
+      11937,
+      7949
+    ],
+    [
+      11947,
+      7948
+    ],
+    [
+      11941,
+      7910
+    ],
+    [
+      11949,
+      7909
+    ],
+    [
+      11946,
+      7886
+    ],
+    [
+      11936,
+      7887
+    ],
+    [
+      11937,
+      7891
+    ],
+    [
+      11903,
+      7895
+    ],
+    [
+      11904,
+      7903
+    ],
+    [
+      11886,
+      7905
+    ],
+    [
+      11885,
+      7896
+    ],
+    [
+      11858,
+      7900
+    ],
+    [
+      11859,
+      7910
+    ]
+  ],
+  "address": "Throop Avenue near MacDonough Street, Brooklyn",
+  "bbl": "3018530001",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Victory_RCC_Throop_Av_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2011-05-26",
+      "license": "CC0 1.0",
+      "size": [
+        500,
+        653
+      ],
+      "sha256": "4f351a69056ac054f0095b999942042dc3a6dbc53cd2f2fd9255ec5ee5129efb",
+      "observed": "Northeast view. Dark coursed masonry, projecting pale-weathered buttress caps, stepped portal with red leaves under nested pale pointed ribs, three red lancets either side, round light with six-point tracery, corbel line, three gable lights (center louvered) and a cross. Tall aisle lancets and paired openings along the right return. Planting, a fence and the frame obscure parts of the base and sides.",
+      "reading": "Approximate homography of the west wall from eaves, shoulders, ridge and estimated foot of the wall. [x metres, height, observed pixel x, y] on the inspected preview. Projecting mouldings are not at wall depth.",
+      "marks": [
+        [
+          11.15,
+          26.07,
+          180,
+          63
+        ],
+        [
+          11.2,
+          15.33,
+          177,
+          266
+        ],
+        [
+          11.2,
+          4.67,
+          159,
+          501
+        ],
+        [
+          11.2,
+          20,
+          178,
+          171
+        ],
+        [
+          6.73,
+          7.05,
+          108,
+          454
+        ],
+        [
+          15.67,
+          7.05,
+          234,
+          426
+        ]
+      ]
+    }
+  ],
+  "identity": "The west front on Throop Avenue matches the Commons description, category and northeast view from 40.681444, −73.940722. The camera tag projects about 19.5 m in front of this wall and 10 m past its south end. NYC footprints BIN 3335288 and lot 3018530001 pick the long cruciform church, not the lower footprint sharing the lot behind it. City records here give no street number. The single OpenFreeMap ring has both the projecting transept and southern tower bay.",
+  "fit": {
+    "front": "22.40 m between plan corners. Metres from north jamb of the frontage, positive depth into the church. Scaled west elevation, repeated south pairs at approximate intervals. The fitted light is 6.06 m across inside its surround.",
+    "projection": [
+      8.53961,
+      2.00793,
+      27.4076,
+      -11.24542,
+      -16.41802,
+      607.646,
+      -0.0193447,
+      0.00655169,
+      1
+    ],
+    "laser": "USGS NY_NewYorkCity EPT, elevations in metres. Ground class 2 median 15.945 (90 returns over x 0–22, depth −6 to −1). Relative class 1 median 25.95 on nave crest (12 returns x 10–12, depth 1–16), 25.95 on transverse crest (28 above 25 m, x −4 to 22, depth 27.5–28.5), 14.48 on rear crest (24, x −2 to 17, depth 51.5–52.2). Near aisle x 2–3 median 11.52 from 23 returns, depth 1–16. Tower sector x 20–27, depth 16.5–23 has 90 returns above 30 m, highest 49.32."
+  },
+  "caveats": [
+    "Partial elevation. The 2011 photograph does not establish present condition. Rose infill, masonry, portal sculpture, stairs, cropped openings and south return are simplified. No fence or planting reconstruction.",
+    "Tower outside photo: mass only, with a narrowing spire inferred from the high returns, not an observed finial. Crossing valleys, steep slopes with few returns and rear junctions approximated over the mapped low shell. Flat viewer grade ignores the slope."
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "bin": 1043992,
+  "tile": [
+    4826,
+    6156
+  ],
+  "feature": 35833130,
+  "ring": [
+    [
+      8445,
+      -13763
+    ],
+    [
+      8504,
+      -13730
+    ],
+    [
+      8514,
+      -13749
+    ],
+    [
+      8509,
+      -13752
+    ],
+    [
+      8525,
+      -13780
+    ],
+    [
+      8478,
+      -13806
+    ],
+    [
+      8463,
+      -13778
+    ],
+    [
+      8456,
+      -13782
+    ]
+  ],
+  "bbl": 1014280017,
+  "address": "235 East 73rd Street, Manhattan",
+  "identity": "NYC footprint and address 235 E 73 ST on BBL 1014280017. Exact part of grouped feature 35833130, north of the street. The number on the awning identifies this portal rather than its similar neighbor. The long face ends at the narrower, pale wall to image right. Laser returns in front of this face locate the canopy near the center at x 14.25–16.19 m, about 3 m high.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:235_East_73rd_Street_(by_night,_Christmas_lights,_entrance,_awning),_Lenox_Hill,_Upper_East_Side,_Manhattan.jpg",
+      "credit": "Deansfa",
+      "date": "2019-01-05",
+      "license": "CC BY-SA 4.0",
+      "sha256": "5b022fe2897847aa91053474e56b7ca1d29401e93977628edc00b09d9e44b097",
+      "size": [
+        960,
+        720
+      ],
+      "observed": "Night view along the north sidewalk looking east. Pale double-height stone surround, recessed metal and glass entry below two narrow lights and a central stone panel. Square lanterns on curved brackets. Black rectangular canopy marked 235 at the side. Another doorway on the left; alternating grille heights and diamond mesh to the right, under dentils and shallow angular heads. Dark multi-light upper windows, some with rectangular vents beneath. The tree lighting and parked cars are temporary."
+    }
+  ],
+  "fit": {
+    "scope": "Entrance, grille course and visible portions of adjacent windows; measured stepped massing.",
+    "laser": "USGS NY_NewYorkCity EPT. Local x from street left, d inward from wall in metres. Grade 15.34 m: median of 33 class 2 returns at 0 < x < 30.6, −4 < d < −0.45. Wall returns tend to be about 0.5 m forward of the mapped line; retain mapped footprint. Relative roof probes [x0,x1,d0,d1,count,median,median absolute deviation] in metres.",
+    "probes": [
+      [
+        1.5,
+        2.9,
+        2,
+        8,
+        34,
+        27.44,
+        0.07
+      ],
+      [
+        28.4,
+        29.6,
+        2,
+        8,
+        26,
+        27.46,
+        0.05
+      ],
+      [
+        4,
+        10,
+        0.2,
+        1.1,
+        36,
+        33.36,
+        0.23
+      ],
+      [
+        14.7,
+        17.6,
+        0.3,
+        1.3,
+        27,
+        28.84,
+        1.42
+      ],
+      [
+        5.6,
+        8.9,
+        5,
+        17,
+        102,
+        36.52,
+        0.05
+      ],
+      [
+        21.4,
+        25,
+        6,
+        17,
+        91,
+        36.49,
+        0.04
+      ],
+      [
+        10.5,
+        14.4,
+        10.5,
+        14,
+        44,
+        40.09,
+        0.38
+      ],
+      [
+        13.3,
+        18,
+        3.6,
+        9.2,
+        71,
+        47.24,
+        0.05
+      ],
+      [
+        15.3,
+        17.5,
+        10.4,
+        13.1,
+        33,
+        42.83,
+        0.7
+      ],
+      [
+        6,
+        26,
+        16.5,
+        19,
+        135,
+        36.44,
+        0.07
+      ],
+      [
+        4.5,
+        26.5,
+        21.4,
+        22.8,
+        120,
+        33.24,
+        0.12
+      ],
+      [
+        18,
+        19.3,
+        12.5,
+        13.8,
+        21,
+        45.76,
+        1.98
+      ]
+    ],
+    "projection": "Approximate oblique pinhole, 960 × 720 px from upper left. Controls at the near auxiliary doorway, main pilasters, 3.12 m band, head and far end of frontage. Eye x 7.614, height 1.792, outward 4.442; yaw 1.14656 rad from inward toward increasing x, pitch up 0.01472 and clockwise image roll 0.08085, focal length 796.88 px. Reprojected mesh after lowering service head and moving lantern: top of service jamb (174,287) vs (176,284); lantern (364,260) vs (367,252); canopy corner (753,230) vs about (755,231); right grille at x 24.11 (609,371) vs (608,369). Far pilaster base still about 12 pixels off; the sill at x 12.6 is about 15 pixels high. Oblique scale is approximate, not a calibrated survey."
+  },
+  "caveats": [
+    "Only the lower elevation is pictured. Upper sash repeats, the unseen left bays, canopy supports, colors in daylight and relief depths are inferred. Left service opening is shown closed. No holiday lights or interior.",
+    "The central terrace and plant have mixed returns. Side/rear surfaces, tower parapet and machinery are simplified masses."
+  ]
+}

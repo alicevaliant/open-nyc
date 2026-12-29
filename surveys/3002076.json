@@ -1,0 +1,122 @@
+{
+  "bin": 3002076,
+  "tile": [
+    4824,
+    6161
+  ],
+  "feature": 32628830,
+  "ring": [
+    [
+      1759,
+      4863
+    ],
+    [
+      1767,
+      4866
+    ],
+    [
+      1771,
+      4865
+    ],
+    [
+      1772,
+      4861
+    ],
+    [
+      1823,
+      4879
+    ],
+    [
+      1821,
+      4884
+    ],
+    [
+      1868,
+      4901
+    ],
+    [
+      1889,
+      4841
+    ],
+    [
+      1864,
+      4832
+    ],
+    [
+      1860,
+      4843
+    ],
+    [
+      1786,
+      4817
+    ],
+    [
+      1786,
+      4815
+    ],
+    [
+      1778,
+      4812
+    ],
+    [
+      1775,
+      4820
+    ],
+    [
+      1777,
+      4820
+    ],
+    [
+      1766,
+      4851
+    ],
+    [
+      1763,
+      4850
+    ],
+    [
+      1761,
+      4852
+    ],
+    [
+      1758,
+      4860
+    ]
+  ],
+  "bbl": 3002490016,
+  "address": "109 Remsen Street, Brooklyn",
+  "identity": "NYC footprint BIN 3002076 and BBL 3002490016; the photograph looks northeast at the southwest corner on Remsen. The clipped corners of the tower and the lower roof continuing at right correspond to the western end of this single mapped shell.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Lebanon_Cathedral_tower_BH_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2009-10-11",
+      "license": "CC0 1.0",
+      "size": [
+        330,
+        643
+      ],
+      "sha256": "e4f142450d1086d2ee57f4d994365cf920c6b5153c6783775f45602bb598dc4a",
+      "observed": [
+        "Pale rough masonry; flat octagonal cap with dark projecting lip. Two visible faces each have a tall, round-headed, black belfry opening with a slim divider, horizontal louvres and recessed mouldings. Narrow lights below; foliage masks much of the middle.",
+        "On the street face two lower slits over a layered semicircular entrance, dark double leaves and round ornaments; ironwork obscures the foot. A single neighbouring arched opening is partly visible at right."
+      ]
+    }
+  ],
+  "fit": {
+    "roof": 30.38,
+    "cap": 31.28,
+    "ridge": 19.59,
+    "source": "USGS NYC EPT levels 0–8. Metres above 23.84 m, median of 33 class 2 samples at x −9…8, d −10…−5. x along first edge; d inward.",
+    "zones": [
+      "Tower interior x 0…4 d 1…5: 49 returns, median 30.38 m. Larger x 0…4 d 0…6: 72 returns, 95th percentile 31.31 m, used for rim.",
+      "Nave x 7…31: linear slopes +0.704 (d 3.5…12.9) and −0.705 (d 14.5…23). Median absolute residuals 0.10 and 0.07 m after excluding residuals >0.45 m; 732 and 680 retained.",
+      "East roof x 40…51 d 3…23: median 19.38 m (687), rear x 43…49 d 26…29: 15.21 m (58). Separate high cluster at x 37…40 d 2…4: 30.17 m (22); adjacent x 36…41 d 1…6: 24.58 m (124)."
+    ],
+    "projection": "Approximate plane corners in 330 × 643 preview: (188,19), (246,47), (294,574), (159,596) to 3.87 × 31.28 m. Rectified louvre sill endpoints (203,113),(230,123) yield 21.78 and 21.81 m; head (216,54) 28.53 m. Door outer arch (198,489),(226,459),(256,490) gives spring about 2.54 m and apex 3.48 m; lower left slit head (196,374) 6.40 m."
+  },
+  "caveats": [
+    "Partial elevation, not a complete cathedral survey. Corner and obscured grade controls are approximate, especially above the trees; centres regularized to the tower axis. Side louvres repeated from front. Projecting and recessed depths and door motifs approximate.",
+    "Other walls plain. Eastern high cluster represented only as stepped massing; roof breaks, tower back corners and gable ends inferred. No attempt to reconstruct trees, fencing or concealed ornaments. The photograph and later laser survey need not record the same condition."
+  ]
+}

@@ -1,0 +1,246 @@
+{
+  "bin": 3259310,
+  "tile": [
+    4825,
+    6162
+  ],
+  "feature": 2644903202,
+  "ring": [
+    [
+      6654,
+      10013
+    ],
+    [
+      6700,
+      10017
+    ],
+    [
+      6701,
+      10009
+    ],
+    [
+      6702,
+      10009
+    ],
+    [
+      6709,
+      9946
+    ],
+    [
+      6718,
+      9947
+    ],
+    [
+      6719,
+      9946
+    ],
+    [
+      6722,
+      9935
+    ],
+    [
+      6661,
+      9930
+    ]
+  ],
+  "bbl": "3011720006",
+  "address": "Union Temple, Eastern Parkway, Brooklyn",
+  "identity": "The photo names the temple and looks north from Eastern Parkway. Its Commons camera falls 46.8 m in front of this 20.90 m south wall, 13.5 m along it. The lower neighbor on the right, taller block at left, inscription and position agree with the mapped temple (way 264490320; Q7886153). The tile polygon matches BIN 3259310, BBL 3011720006; the city row has no street number.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Union_Temple_glint_Eastern_Pkwy_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2012-11-17",
+      "license": "CC0 1.0",
+      "sha256": "efef297a5722fbf61d5e9e3ff4c15ce228191dd651c8954200f7fe46398cf997",
+      "size": [
+        500,
+        684
+      ],
+      "observed": "Buff five-bay front. Three dark paneled entrances below heavy stone balconies; narrow pale doors and crested hoods above. Dark side apertures, long banks of divided sash, alternating corner blocks, two small octagonal lights outside three tall top windows, projecting cornice with dentils and a stack at right. The sun glints off the upper center; a hanging blue banner crosses a spandrel."
+    }
+  ],
+  "front": {
+    "controlsPx": [
+      [
+        88,
+        46
+      ],
+      [
+        414,
+        56
+      ],
+      [
+        461,
+        658
+      ],
+      [
+        60,
+        667
+      ]
+    ],
+    "centers": [
+      2.66,
+      6.28,
+      10.48,
+      14.67,
+      18.35
+    ],
+    "rows": [
+      [
+        5.41,
+        7.18
+      ],
+      [
+        8.76,
+        10.88
+      ],
+      [
+        12.72,
+        14.86
+      ],
+      [
+        16.34,
+        18.37
+      ],
+      [
+        19.63,
+        21.52
+      ],
+      [
+        23.15,
+        25.17
+      ],
+      [
+        28.04,
+        32.25
+      ]
+    ],
+    "reading": "Wall controls clockwise from top left; the lower corners are extrapolated past vehicles. Projected on 20.90 × 36.2 m. Rows are sill/head for the middle three stacks; outside lights have shorter heads at the crown and taller heads at the balcony course.",
+    "cornerChecksPx": [
+      [
+        117,
+        135
+      ],
+      [
+        138,
+        165
+      ],
+      [
+        170,
+        104
+      ],
+      [
+        204,
+        166
+      ],
+      [
+        239,
+        106
+      ],
+      [
+        273,
+        168
+      ],
+      [
+        305,
+        108
+      ],
+      [
+        339,
+        170
+      ],
+      [
+        370,
+        139
+      ],
+      [
+        391,
+        172
+      ],
+      [
+        169,
+        268
+      ],
+      [
+        204,
+        299
+      ],
+      [
+        241,
+        269
+      ],
+      [
+        275,
+        300
+      ],
+      [
+        313,
+        270
+      ],
+      [
+        345,
+        301
+      ],
+      [
+        166,
+        451
+      ],
+      [
+        204,
+        490
+      ],
+      [
+        243,
+        451
+      ],
+      [
+        280,
+        490
+      ],
+      [
+        319,
+        451
+      ],
+      [
+        355,
+        490
+      ],
+      [
+        176,
+        520
+      ],
+      [
+        197,
+        554
+      ],
+      [
+        253,
+        520
+      ],
+      [
+        274,
+        554
+      ],
+      [
+        330,
+        520
+      ],
+      [
+        351,
+        554
+      ]
+    ],
+    "projection": "After shifting the narrow casements 77 mm to the right, the 28 marks above lie a median 0.77 px and maximum 2.25 px from corresponding packed pane corners projected in the wall plane. This is an internal check on the reading, not an independent estimate of 3D accuracy."
+  },
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT depths 0–8; metres from street-left corner, d positive inward.",
+    "ground": 43.575,
+    "frame": "Median of 40 class 2 points across the width, 0–7 m out, range 43.30–44.10 m. Viewer grade −0.68.",
+    "main": 35.285,
+    "raised": 41.535,
+    "cap": 36.2,
+    "validation": "Interior medians [xmin,xmax,dmin,dmax]. Five held-out folds by (floor(x)+2 floor(d)) modulo 5, refitting a median to the rest: [1,15,1,17] 528 points, median absolute error 0.04 m, 520 within 0.5 m; [4.5,17,19,34] 464 points, 0.05 m, 401 within 0.5 m. Right top [17,20.6,4.6,7.4] 24 points at 38.245 m; rear left [2.5,3.5,31,34] seven at 43.445 m. Rear lip [1,20,36.4,37.6] 58 at 23.385 m; wing [22,26,33,35.3] 16 at 19.575 m. Cap approximates high edge returns."
+  },
+  "caveats": "2012 street reading, not a current use claim. Laser and photograph need not be contemporary. The cartouche relief, corner blocks, muntins, balcony and door depths are approximations; temporary signs, flags and air conditioners omitted. Vehicles hide thresholds; glare masks the central sash. Rear roof breaks and small raised masses are simplified; no side or rear elevation reading."
+}

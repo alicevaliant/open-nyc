@@ -1,0 +1,148 @@
+{
+  "bin": 1008240,
+  "tile": [
+    4824,
+    6159
+  ],
+  "feature": 2478429250,
+  "ring": [
+    [
+      1223,
+      -2936
+    ],
+    [
+      1317,
+      -2873
+    ],
+    [
+      1330,
+      -2875
+    ],
+    [
+      1370,
+      -2937
+    ],
+    [
+      1260,
+      -3009
+    ],
+    [
+      1261,
+      -3011
+    ],
+    [
+      1257,
+      -3013
+    ],
+    [
+      1220,
+      -2956
+    ]
+  ],
+  "bbl": "1005230048",
+  "address": "611 Broadway, Manhattan",
+  "identity": "The NYC building record names 611 Broadway and matches this single polygon within a grouped 42 m feature. The north side of West Houston between Mercer and Broadway has a short chamfer turning northeast onto Broadway. The picture identifies that intersection and shows the one-bay diagonal linking the long and short arcades; their proportions fit these three adjacent mapped sides.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Broadway_and_W_Houston_St_(6231921503).jpg",
+      "credit": "Tony Hisgett",
+      "date": "2011-09-18",
+      "license": "CC BY 2.0",
+      "size": [
+        960,
+        728
+      ],
+      "sha256": "6bbbb5a91e925f2143a13ec608973793ce6f1057da57b5529954c216de7c1df4",
+      "observed": "Looking across the intersection. Pale ground arcade, darker buff middle arcades with three tiers of tripartite glazing and a round fanlight, then paired arches over smaller sash. Seven broad axes along West Houston (fire escape over the fourth); one on the chamfer; four continuing up Broadway before a narrower flat-headed end strip. Light stringcourses, dark projecting cornice and a greenish crest. Trees hide the lower left, traffic and signs obscure parts of the base."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "Metres right from Houston left endpoint, d inward. Heights above median of 279 class 2 samples 0<x<51.215 and −9<d<−1. 10th–90th percentiles 11.78–12.57 m; viewer uses one grade.",
+    "ground": 12.17,
+    "roof": 40.15,
+    "validation": "Class 1 returns. Main plane x=1–50 d=1–6 median 40.15 m (495, MAD 0.04); west check x=0–10 d=8–32 median 40.12 (511, MAD 0.04). Higher east surfaces x=29–47 d=9–15 median 43.10 (201) and x=40–47 d=15–27 median 43.00 (159). At d=31–34 rear patches x=39–45 and 47–52 median 43.38 and 45.24 (32 and 24). Two depressions: x=18–22 d=21–24 median 15.91 (22); x=29–32 d=19–23 median 12.99 (9); separating spine x=25–26 d=18–28 median 40.23 (19).",
+    "axes": [
+      [
+        4.93,
+        11.8,
+        18.67,
+        25.64,
+        32.95,
+        40.36,
+        47.42
+      ],
+      [
+        3.03
+      ],
+      [
+        4.04,
+        11.03,
+        17.96,
+        24.64,
+        31.36
+      ]
+    ],
+    "controlsPx": [
+      [
+        [
+          71,
+          297
+        ],
+        [
+          501,
+          54
+        ],
+        [
+          506,
+          712
+        ],
+        [
+          44,
+          689
+        ]
+      ],
+      [
+        [
+          501,
+          54
+        ],
+        [
+          599,
+          66
+        ],
+        [
+          608,
+          716
+        ],
+        [
+          506,
+          712
+        ]
+      ],
+      [
+        [
+          599,
+          66
+        ],
+        [
+          803,
+          275
+        ],
+        [
+          818,
+          700
+        ],
+        [
+          608,
+          716
+        ]
+      ]
+    ],
+    "projection": "Independent estimated quadrilaterals clockwise from wall top left; 40.15 m wall, mapped widths. Compared projected opening outlines to the 960 px view. Shifted first Houston axes right from equal spacing, moved Broadway axes toward chamfer-relative measured centers and lowered ground arch springs. Mid-level fanlights at the chamfer still read slightly high in the photo; relief and the grade at each end are not resolved."
+  },
+  "caveats": [
+    "The photo dates to 2011, not a present-day tenant record. Existing independent storefronts are retained, with the lower Broadway wall plane reserved at the catalog slot. No tenant or signage reconstruction.",
+    "Partial street elevations. Mercer and rear walls are plain. Obscured openings use adjacent rhythms; trim, escape, arch and jamb depths are approximate. Roof patches and light wells simplify mixed heights, including the shallower southwest portion of the western well; small equipment omitted."
+  ]
+}

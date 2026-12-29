@@ -1,0 +1,169 @@
+{
+  "bin": 1008774,
+  "tile": [
+    4824,
+    6159
+  ],
+  "feature": 33436320,
+  "ring": [
+    [
+      2271,
+      -3771
+    ],
+    [
+      2200,
+      -3661
+    ],
+    [
+      2224,
+      -3645
+    ],
+    [
+      2221,
+      -3640
+    ],
+    [
+      2235,
+      -3630
+    ],
+    [
+      2229,
+      -3621
+    ],
+    [
+      2277,
+      -3590
+    ],
+    [
+      2284,
+      -3606
+    ],
+    [
+      2267,
+      -3617
+    ],
+    [
+      2298,
+      -3665
+    ],
+    [
+      2290,
+      -3670
+    ],
+    [
+      2310,
+      -3701
+    ],
+    [
+      2317,
+      -3696
+    ],
+    [
+      2329,
+      -3714
+    ],
+    [
+      2317,
+      -3721
+    ],
+    [
+      2327,
+      -3735
+    ],
+    [
+      2305,
+      -3749
+    ],
+    [
+      2311,
+      -3759
+    ],
+    [
+      2306,
+      -3762
+    ],
+    [
+      2305,
+      -3760
+    ],
+    [
+      2294,
+      -3767
+    ],
+    [
+      2290,
+      -3759
+    ]
+  ],
+  "bbl": "1005440016",
+  "address": "425 Lafayette Street, Manhattan",
+  "identity": "City record 1008774 on Manhattan block 544, lot 16 gives 425 Lafayette Street; mapped way 247838632 (Q131382414) and city outline overlap about 96% each way. The named former Astor Library in the south view faces Lafayette. Its long west edge, narrow gap on the right and raised middle third agree with the mapped shell and three distinct laser bands.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Public_Theatre_Astor_Library_Building_from_south.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2011-03-16",
+      "license": "CC BY-SA 4.0",
+      "sha256": "ceca9a0772a41e326de5421595b27aad3f4af08f3e1c6510b64062b0293b569b",
+      "size": [
+        960,
+        797
+      ],
+      "observed": "Three groups of five axes. Rusticated stone arcade; in the middle group the three inner arches extend to the doors. The two brick stages above each repeat a tight central triplet and wider flanking bays. Paired lights within the round heads, small roundels, corbels and crest ornaments. A fourth five-axis stage rises over the centre."
+    }
+  ],
+  "fit": {
+    "front": "59.26 m Lafayette edge, north to south. Planar projective fit using base, cornice and pavilion controls; equal thirds with offsets −7.05, −2.42, 0, 2.42, 7.05 m from their centres. Arc springs at 4.19, 10.91, 16.00 and 21.32 m above local grade.",
+    "controlsPx": {
+      "feet": [
+        [
+          20,
+          722
+        ],
+        [
+          137,
+          732
+        ],
+        [
+          342,
+          757
+        ],
+        [
+          851,
+          796
+        ]
+      ],
+      "raisedCrest": [
+        [
+          177,
+          223
+        ],
+        [
+          368,
+          70
+        ]
+      ],
+      "band": [
+        [
+          27,
+          598
+        ],
+        [
+          350,
+          540
+        ],
+        [
+          837,
+          460
+        ]
+      ]
+    },
+    "projection": "Comparing projected packed reveals and glazing with the photograph showed low sills, especially on the right. Raised non-entry ground sills from 1.48 to 1.84 m and second sills from 8.04 to 8.19 m. Some arches still offset by about 10 px. Controls are fit points, not a holdout.",
+    "roof": "USGS NY_NewYorkCity EPT. Along-front x, inward depth d in metres. Class 2 sidewalk d −6 to −1, 154 points: median elevation 13.315 m, p10–90 12.92–13.51. Class 1 at d −0.5 to 1.3, above 17 m relative to grade: medians 20.64 (42 points at x 1–18), 24.01 (70 at 20.5–38), 20.24 (63 at 41–58). Lower deck 20.84 at x 20–25, d 6–18 (84 non-ground returns); central rise 23.13 at x 21–38, d 1.25–4 (82).",
+    "strips": "Non-ground median heights in metres [x, depth]: 24.83 [9–12, 7–23; 28 points], 24.56 [27–32, 12–18; just 6], 24.90 [48–53, 7–23; 220]. Rear clusters 27.26 [18–22, 25–28; 36] and 26.22 [36–40, 25–28; 30]. Lower appendages 6.90 [9–15, 32–35; 41], 8.32 [42–57, 32–36; 168 mixed], 6.72 [60–67, 25–44; 356], 16.65 [60–61, 15–18; 9]."
+  },
+  "caveats": [
+    "2011 street elevation, not a current-condition claim. Later or undated scan returns outside the central doors near 7 m do not appear as a canopy in this view and are not modeled.",
+    "Door divisions partially hidden, mouldings, crest ornaments and inset depths simplified; south and rear openings omitted. Roof strips and service masses are approximate rectangles over mixed returns; grade held level."
+  ]
+}

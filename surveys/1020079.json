@@ -1,0 +1,224 @@
+{
+  "bin": 1020079,
+  "tile": [
+    4825,
+    6158
+  ],
+  "feature": 2478642220,
+  "ring": [
+    [
+      4737,
+      -7464
+    ],
+    [
+      4751,
+      -7456
+    ],
+    [
+      4781,
+      -7511
+    ],
+    [
+      4773,
+      -7515
+    ],
+    [
+      4773,
+      -7519
+    ],
+    [
+      4769,
+      -7522
+    ]
+  ],
+  "bbl": 1009130006,
+  "address": "207 East 32nd Street, Manhattan",
+  "identity": "Commons description gives 207 East 32nd Street. City record matches the four-storey lot on the north side, not the other houses sharing this feature ID. Photo coordinates project 15.6 m left of the west jamb of the building and 12.5 m out from the south face, consistent with seeing the exposed west wall.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:207_East_32nd_Street.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2011-03-04",
+      "license": "CC BY-SA 4.0",
+      "sha256": "73b10a7d0ff40690eacee378500abb8104c6985ee866518c8dc1a1dd9c3c2366",
+      "size": [
+        500,
+        872
+      ],
+      "observed": "Two-bay front and largely blank brick west wall. Pale coursed base with left grille and recessed warm wood door at right. Long red iron balcony on prominent brackets, arched relief panels above tall rectangular windows. Smaller separate guards on the next tier. Bracketed cornice, second full-width guard, paired curved attic crowns and chimney at left.",
+      "controlsPx": [
+        [
+          176,
+          194
+        ],
+        [
+          387,
+          296
+        ],
+        [
+          403,
+          607
+        ],
+        [
+          177,
+          569
+        ]
+      ],
+      "aperturesPx": [
+        [
+          [
+            211,
+            634
+          ],
+          [
+            263,
+            642
+          ],
+          [
+            264,
+            769
+          ],
+          [
+            211,
+            768
+          ]
+        ],
+        [
+          [
+            332,
+            653
+          ],
+          [
+            381,
+            660
+          ],
+          [
+            385,
+            842
+          ],
+          [
+            339,
+            842
+          ]
+        ],
+        [
+          [
+            229,
+            430
+          ],
+          [
+            273,
+            445
+          ],
+          [
+            274,
+            545
+          ],
+          [
+            229,
+            533
+          ]
+        ],
+        [
+          [
+            323,
+            463
+          ],
+          [
+            358,
+            473
+          ],
+          [
+            364,
+            562
+          ],
+          [
+            325,
+            553
+          ]
+        ],
+        [
+          [
+            226,
+            266
+          ],
+          [
+            269,
+            282
+          ],
+          [
+            270,
+            365
+          ],
+          [
+            228,
+            354
+          ]
+        ],
+        [
+          [
+            318,
+            308
+          ],
+          [
+            353,
+            323
+          ],
+          [
+            357,
+            399
+          ],
+          [
+            320,
+            388
+          ]
+        ],
+        [
+          [
+            227,
+            119
+          ],
+          [
+            261,
+            139
+          ],
+          [
+            263,
+            207
+          ],
+          [
+            227,
+            192
+          ]
+        ],
+        [
+          [
+            313,
+            172
+          ],
+          [
+            342,
+            187
+          ],
+          [
+            343,
+            249
+          ],
+          [
+            313,
+            234
+          ]
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "width": 7.298,
+    "laser": "USGS NY_NewYorkCity, metres. Median of 33 class 2 samples 1–6 m in front, over frontage: 7.94 m (5–95%: 7.80–8.03). Main roof, x 0.8 to width minus 1.2, depth 0.7–27.5: soft L1 continuous two-slope fit on 304 returns. Valley depth 9.444 at 16.826 above grade, slopes −0.03494 then +0.03348. Withheld every fifth return starting with first (77): median absolute residual 0.052 m; 88% within 0.5 m. Projecting slabs around 5.35 and 13.60; isolated high clusters represented by plain blocks.",
+    "projection": "Wall anchors clockwise from upper left, at 13.60 and 5.35 m (estimated slab contacts). Apertures clockwise from upper left; visible limits only, including guards and shrouded edges. Upper window centres regularized to 2.14 and 5.16 m. Projecting trim is not on the control plane."
+  },
+  "caveats": [
+    "Commons describes a circa 1910 building; city record gives 1920. No construction date inferred.",
+    "Vehicles, pedestrian and poles obscure the base. Door leaves, hidden sills, brackets, relief and ironwork simplified. Recesses and trim depths estimated. Uppermost roof, back and unseen side unresolved; preserve map footprint rather than shifting it to the city outline."
+  ]
+}

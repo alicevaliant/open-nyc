@@ -1,0 +1,251 @@
+{
+  "bin": 1057065,
+  "tile": [
+    4825,
+    6155
+  ],
+  "feature": 36204200,
+  "ring": [
+    [
+      5592,
+      -20320
+    ],
+    [
+      5650,
+      -20288
+    ],
+    [
+      5662,
+      -20309
+    ],
+    [
+      5648,
+      -20317
+    ],
+    [
+      5651,
+      -20323
+    ],
+    [
+      5648,
+      -20325
+    ],
+    [
+      5650,
+      -20328
+    ],
+    [
+      5664,
+      -20320
+    ],
+    [
+      5677,
+      -20344
+    ],
+    [
+      5634,
+      -20368
+    ],
+    [
+      5637,
+      -20373
+    ],
+    [
+      5621,
+      -20382
+    ],
+    [
+      5618,
+      -20378
+    ],
+    [
+      5617,
+      -20373
+    ],
+    [
+      5607,
+      -20359
+    ],
+    [
+      5607,
+      -20356
+    ],
+    [
+      5637,
+      -20339
+    ],
+    [
+      5632,
+      -20329
+    ],
+    [
+      5601,
+      -20347
+    ],
+    [
+      5596,
+      -20343
+    ],
+    [
+      5591,
+      -20332
+    ],
+    [
+      5586,
+      -20330
+    ],
+    [
+      5585,
+      -20325
+    ],
+    [
+      5588,
+      -20321
+    ]
+  ],
+  "bbl": 1018870040,
+  "address": "250 Riverside Drive, Manhattan",
+  "identity": "Commons description places 250 at West 97th. Matching single building and tax lot at the northeast corner: west-facing open court between bow fronts, rounded southwest tip then long eastward return along West 97th Street.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:The_Victoria,_250_Riverside_Drive,_corner_of_97th_Street,_Upper_West_Side,_Manhattan,_New_York.jpg",
+      "credit": "Deansfa",
+      "date": "2017-12-25",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "e758155e437fef4509831b9c047620949ca34412a68c10a52526cd84d17e5ded",
+      "observed": "Basement lights and two banded stone rows below seven lighter brick window courses, bowed corner and paired bays beside tall arched court opening with pierced stone cap. Three tiers of shallow balconies, projecting belt beneath upper three rows, dark roof coping. Multi-level fire stair near middle of right return. Cars, signal and bare tree obscure lower openings."
+    }
+  ],
+  "fit": {
+    "roof": 30.88,
+    "uppers": [
+      [
+        17.9,
+        -22.5,
+        22.75,
+        -12.1,
+        33.9
+      ],
+      [
+        19,
+        -18.1,
+        21,
+        -14.8,
+        36.96
+      ],
+      [
+        25.6,
+        -18.6,
+        28,
+        -15.95,
+        36.5
+      ]
+    ],
+    "north": [
+      [
+        -2.06,
+        -30.91
+      ],
+      [
+        -2.96,
+        -29.14
+      ],
+      [
+        -2.99,
+        -26.78
+      ],
+      [
+        -1.8,
+        -25.22
+      ],
+      [
+        -2.02,
+        -22.11
+      ],
+      [
+        -3.05,
+        -20.88
+      ],
+      [
+        -3.25,
+        -18.93
+      ],
+      [
+        -1.93,
+        -17.55
+      ]
+    ],
+    "south": [
+      [
+        -2.34,
+        -12.67
+      ],
+      [
+        -3.41,
+        -11.09
+      ],
+      [
+        -3.44,
+        -9.27
+      ],
+      [
+        -2.35,
+        -7.88
+      ],
+      [
+        -2.57,
+        -4.59
+      ],
+      [
+        -4.31,
+        -3.13
+      ],
+      [
+        -4.21,
+        -1.04
+      ],
+      [
+        -2.57,
+        0.31
+      ]
+    ],
+    "axes": [
+      2.25,
+      3.47,
+      5.55,
+      7.84,
+      10.05,
+      12.66,
+      15.33,
+      16.55,
+      18.91,
+      21.28,
+      23.6,
+      25.58,
+      27.23,
+      28.45
+    ],
+    "levels": [
+      0.27,
+      2.68,
+      5.84,
+      9.11,
+      12.18,
+      15.42,
+      18.53,
+      21.77,
+      24.82,
+      27.98
+    ],
+    "laser": "USGS NY_NewYorkCity EPT levels 0–8, metres; coordinates along West 97th Street from first ring point, negative z inward. Class 2 at x -4 to 5 and z 1 to 4: 14 points median 12.08. Flat roof x 0 to 28 at z -11 to -1: 910 median 42.96, 887 within 0.25; z -27 to -24: 253 median 42.96. Independent raised samples: 45 at x 18–23 / z -22 to -19 median 45.98, 20 at x 19–21 / z -18 to -15 median 49.04, 13 at x 26–28 / z -18 to -16 median 48.58. Court x -1 to 12 / z -17 to -13 median 11.40 (124).",
+    "projection": "Fit pinhole from court ends, near corner and eastern roof and base. Local camera (-39.76, 1.95, 23.90), f 527 px, centred; yaw 52.24°, up 17.66°. Projected east roof (416,282) vs (416,284), court roof lips (195,217),(164,230) vs (197,216),(166,231). Corner centres at y 478,438,399,365,327,294,261,231,201 px invert near (-3.4,-0.3) to 3.68–28.88 m; adjusted levels for two taller rusticated rows. Corner bay centreline (-3.39,-0.365) reprojected y at sill +0.94 m: 478.9,438.7,399.0,363.4,327.3,294.1,260.9,230.9,200.9 px. This is an in-sample check, not a depth measurement."
+  },
+  "caveats": [
+    "Two elevations only. Bow facets, sill depths, parapet, relief, fire escape and arch profile estimated. Oblique return window spacing and obscured openings regularized; no rear or court fenestration, fence or plant detail.",
+    "Site slopes up away from corner: class 2 median 12.76 along north wing and 13.12 toward east. Flat viewer grade flattens this and the lower court."
+  ]
+}

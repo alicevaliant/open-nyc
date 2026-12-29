@@ -1,0 +1,159 @@
+{
+  "bin": 1056719,
+  "tile": [
+    4825,
+    6154
+  ],
+  "feature": 36230660,
+  "ring": [
+    [
+      7081,
+      -22082
+    ],
+    [
+      7037,
+      -22107
+    ],
+    [
+      7017,
+      -22070
+    ],
+    [
+      7044,
+      -22055
+    ],
+    [
+      7042,
+      -22050
+    ],
+    [
+      7058,
+      -22041
+    ]
+  ],
+  "bbl": 1018810056,
+  "address": "550 Cathedral Parkway, Manhattan",
+  "identity": "The city row for BIN 1056719 and BBL 1018810056 gives 550 Cathedral Pkwy, three floors. Its West 110th Street corners [7081,-22084] and [7037,-22109] are each two grid units from the mapped edge. The Commons caption identifies Ramath Orah; the left plaque names it and the canopy reads 550. Five doorways, four upper windows and one plaque fit the wide front between two taller neighbors.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:WSTM_Mark_Frank_0011.jpg",
+      "credit": "Mark Frank and Chloe Carli (Wikis Take Manhattan)",
+      "date": "2008-10-04",
+      "license": "CC BY-SA 3.0",
+      "sha256": "be081214f2f53c8683f266efb9209daf3f556cb93df12990f957f88d3121bac0",
+      "size": [
+        960,
+        720
+      ],
+      "observed": "Pale jointed lower storey, five pairs of carved brown doors; arched fanlights visible to either side of the deep blue curved canopy. Brick upper wall with five tall lights, small stone balustrades and blind brick arches at the ends. The middle three have dark patterned glazing, pale panels and a smaller light above; fluted capitals on four flat piers, a rosette band and central triangular pediment. There is a framed plaque, not a window, above the first bay."
+    }
+  ],
+  "fit": {
+    "axes": [
+      3.51,
+      8.6,
+      11.61,
+      14.56,
+      19.47
+    ],
+    "deck": 13.1,
+    "attic": 15.55,
+    "annex": 4.37,
+    "roofCentre": [
+      11.5,
+      9.7
+    ],
+    "radius": 7.3,
+    "ridge": 15.69,
+    "fall": 0.137,
+    "laser": "USGS point cloud. Across the 22.904 m street edge, 68 class-2 points 1–6 m in front have median elevation 33.33 m. Front lip: 88 returns at 48–50 m within 0.6 m of line, 1 m off ends, median 48.88. Main margins (1–3.9 and 19–21.90 m across, 1–18 m deep) 209 points, median 46.43. Left rear extension (x 1–7.8, depth 19.5–21) 38 points, median 37.70. Raised middle broadens from 4 m across near depth 2.5 m to 14 m at depth 10 m and narrows again. Modeled as a round drum with a shallow two-way pitch along the depth. Within x 1–21.90 and depth 1–18, the two surfaces predict 927 points with median absolute residual 0.09 m, 92.7% within 0.5 m (in sample). Canopy zone: 27 returns between 35 and 37 m at x 10.5–12.8, depth −6 to −2, median 36.55.",
+    "controls": {
+      "corners": [
+        [
+          95,
+          18
+        ],
+        [
+          874,
+          61
+        ],
+        [
+          925,
+          590
+        ],
+        [
+          62,
+          601
+        ]
+      ],
+      "heights": [
+        2.64,
+        7.73,
+        11.43
+      ],
+      "marks": [
+        [
+          210,
+          495
+        ],
+        [
+          407,
+          494
+        ],
+        [
+          520,
+          493
+        ],
+        [
+          625,
+          491
+        ],
+        [
+          800,
+          490
+        ],
+        [
+          214,
+          303
+        ],
+        [
+          406,
+          303
+        ],
+        [
+          515,
+          305
+        ],
+        [
+          620,
+          306
+        ],
+        [
+          784,
+          310
+        ],
+        [
+          406,
+          173
+        ],
+        [
+          512,
+          176
+        ],
+        [
+          614,
+          181
+        ],
+        [
+          778,
+          188
+        ]
+      ],
+      "reading": "Estimated top left clockwise; top partly screened. Rectified to 22.904 × 15.55 m. Shared axes adjusted to the off-centre central group rather than equal fifths. Door spring, tall glass head and upper opening head centres (last row omits plaque) reproject with median 1.66 px, maximum 4.93 px error on 14 fitted controls; not a holdout."
+    }
+  },
+  "caveats": [
+    "Dated front only. Leaves, pole, canopy and tree obscure the parapet, central door head and right bay. Hidden divisions inferred from their mates. Inscriptions omitted; tracery, stone carving and panel relief simplified.",
+    "Canopy projection, step runs, reveal depths and shape between laser strips are estimates. The long rear wing is lower only at its tip; remaining rear and sides are plain. Street grade flattened."
+  ]
+}

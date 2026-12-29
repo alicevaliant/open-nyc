@@ -1,0 +1,223 @@
+{
+  "bin": 4208869,
+  "tile": [
+    4833,
+    6160
+  ],
+  "feature": 2482856200,
+  "ring": [
+    [
+      38124,
+      2047
+    ],
+    [
+      38143,
+      2090
+    ],
+    [
+      38209,
+      2059
+    ],
+    [
+      38192,
+      2021
+    ],
+    [
+      38182,
+      2025
+    ],
+    [
+      38184,
+      2029
+    ],
+    [
+      38152,
+      2043
+    ],
+    [
+      38149,
+      2035
+    ]
+  ],
+  "bbl": "4097600027",
+  "address": "89-31 161st Street, Queens",
+  "identity": "Commons title names 89-31; caption looks northeast across 161st Street. Housenumber 89-31 at [38167,2053] lies inside the mapped building facing 161st Street with Jamaica Pathway at the exposed right flank. OSM way 283165455 and city outline overlap about 94% both ways on BBL 4097600027. City BIN 4208869 lists 1929 and 35.8 m but no number. The two shoulders and narrow gabled center on this particular edge agree with the laser returns.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Jamaica_Chamber_of_Commerce_Building_89-31_161st_St_2012_jeh.jpg",
+      "credit": "jim.henderson",
+      "date": "2012-09-27",
+      "license": "CC BY-SA 3.0",
+      "sha256": "913609d27bfe631ac42604cfc164c728213a17f31100f13c987abf21010e26b6",
+      "size": [
+        500,
+        889
+      ],
+      "observed": "Pale ground storey with dark arched center between large commercial openings. Above a ledge, six narrow round hoods and a broad segmental one over three lights; then five rows on eight axes. Quoins border the wall and central four bays. Lowered side terraces, recessed windows in pairs at top right. Two courses of three in front, lower one with rails. Pediment above a window flanked by narrow lights. Right flank in deep shade. Signs mask the base."
+    }
+  ],
+  "fit": {
+    "frame": "x in metres along ring[0] to ring[1] on 161st Street, d perpendicular into lot. Heights above grade, model sidewalk −0.68.",
+    "ground": "20 class 2 returns at x 0–21.277, d −6 to −1; median 17.875 m, p10–90 17.72 to 17.98 m.",
+    "laser": "USGS NY_NewYorkCity EPT levels 0–8, classes 1 or 17. Each sample is [left, right, near, far, count, median above grade, median absolute deviation, count within 0.5 m]. Half-open rectangles; descriptive in-sample checks, not independent validation.",
+    "samples": [
+      [
+        0.5,
+        4.8,
+        0.25,
+        2,
+        25,
+        25.01,
+        0.04,
+        22
+      ],
+      [
+        16.8,
+        20.6,
+        0.25,
+        2,
+        16,
+        25.02,
+        0.045,
+        16
+      ],
+      [
+        9,
+        12.8,
+        0.25,
+        1.6,
+        17,
+        36.88,
+        0.21,
+        16
+      ],
+      [
+        1.1,
+        19.7,
+        3.2,
+        6.4,
+        153,
+        35.98,
+        0.04,
+        140
+      ],
+      [
+        4.5,
+        17.7,
+        21.4,
+        24.6,
+        145,
+        36.08,
+        0.11,
+        100
+      ],
+      [
+        4.4,
+        17.5,
+        26.2,
+        27.9,
+        77,
+        25.04,
+        0.05,
+        77
+      ],
+      [
+        4,
+        18,
+        29,
+        29.8,
+        38,
+        15.23,
+        0.03,
+        38
+      ],
+      [
+        4,
+        18,
+        31,
+        32.4,
+        60,
+        6,
+        0.16,
+        58
+      ],
+      [
+        19.5,
+        20,
+        16,
+        25,
+        9,
+        6.22,
+        0.05,
+        8
+      ],
+      [
+        0.25,
+        2.5,
+        7.7,
+        11.5,
+        19,
+        38.8,
+        0.09,
+        15
+      ],
+      [
+        9,
+        15.4,
+        10.5,
+        13.5,
+        57,
+        41.28,
+        0.31,
+        47
+      ],
+      [
+        9,
+        12,
+        15.6,
+        18.9,
+        36,
+        46.2,
+        0.02,
+        36
+      ],
+      [
+        18.5,
+        19.8,
+        12.2,
+        14.6,
+        11,
+        39.02,
+        0.12,
+        8
+      ],
+      [
+        6.6,
+        7.4,
+        0.34,
+        1.98,
+        3,
+        31.54,
+        0.06,
+        3
+      ],
+      [
+        14.35,
+        15.34,
+        0.25,
+        1.8,
+        4,
+        31.56,
+        0.08,
+        4
+      ]
+    ],
+    "massing": "Front setbacks near d=2.5 and central steps from 25 to ~31.5 and 35.8 m with a ~37.2 m ridge. Main roof 35.98 m. Rear drops near d=25.65, 28.5 and 30.2; right edge also drops behind d=15.2. Elevated clusters modeled as simple capped volumes, not identified equipment.",
+    "photoPixels": "500 × 889, top-left origin. Shoulder ends [28,290] and [431,176], pavilion corners [123,155] and [299,95], pediment [151,91] [206,45] [265,44], door head [202,681], right base [479,811]. Second row center window at x≈146 spans y=534–578.",
+    "projection": "Approximate pinhole fit from these roof and foot controls in (x,height,−d), eye [29.471,1.43,33.552], world-to-view extrinsic yxz degrees [−26.408,−19.501,0.771], looks down −z; focal length 919.75 px, centered principal point. Silhouette residuals up to ~11 px. Rectified main plane; compared projected packed triangles, correcting recessed side rows on d=2.5 from 26.18 and 29.38 m to 28.45 and 31.68 m, using two lower lights and two upper pairs per wing. At right upper pairs span pixels [322,131]–[357,119] and [372,114]–[416,99] at sill."
+  },
+  "caveats": [
+    "Partial elevation as seen in 2012. Left upper wing partly mirrored from the better seen right. Signage, awnings, flagpoles and carved ornament omitted. Door and display partitions simplified; no inference of present tenants.",
+    "Unseen side and rear openings omitted. Setback boundaries, upper roof fixtures and parapets approximate. Walk is level despite small grade differences."
+  ]
+}

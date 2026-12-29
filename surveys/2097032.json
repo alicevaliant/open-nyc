@@ -1,0 +1,178 @@
+{
+  "bin": 2097032,
+  "tile": [
+    4827,
+    6154
+  ],
+  "feature": 2716246940,
+  "ring": [
+    [
+      14761,
+      -23568
+    ],
+    [
+      14736,
+      -23582
+    ],
+    [
+      14735,
+      -23580
+    ],
+    [
+      14696,
+      -23602
+    ],
+    [
+      14670,
+      -23555
+    ],
+    [
+      14710,
+      -23532
+    ],
+    [
+      14708,
+      -23527
+    ],
+    [
+      14730,
+      -23515
+    ],
+    [
+      14729,
+      -23513
+    ],
+    [
+      14756,
+      -23498
+    ],
+    [
+      14767,
+      -23519
+    ],
+    [
+      14761,
+      -23522
+    ],
+    [
+      14765,
+      -23527
+    ],
+    [
+      14769,
+      -23525
+    ],
+    [
+      14773,
+      -23533
+    ],
+    [
+      14769,
+      -23535
+    ],
+    [
+      14772,
+      -23540
+    ],
+    [
+      14777,
+      -23537
+    ],
+    [
+      14787,
+      -23554
+    ],
+    [
+      14771,
+      -23563
+    ],
+    [
+      14769,
+      -23560
+    ],
+    [
+      14759,
+      -23565
+    ]
+  ],
+  "bbl": "2022980101",
+  "address": "230 Alexander Avenue, Bronx",
+  "identity": "The named church and number 230 coincide at grid [14734,-23547] in the tile. City footprint 2097032 on lot 2022980101 has the same transept and rear steps. The 13 m gable left of a low aisle and a much taller, domed corner tower matches the northeast elevation along East 138th, not a straight view of the entrance on Alexander. The Commons position projects roughly 28 m outside the Alexander end and does not fit this view. The tower is at the near end of the nave on the East 138th side in the laser data.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Jerome_RCC_Bronx_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2011-01-19",
+      "license": "CC0 1.0",
+      "sha256": "eaf467cb491f9c935289450ea1e5e99790e9df8f6a25bc0755eae0725dd40f25",
+      "size": [
+        960,
+        890
+      ],
+      "observed": "Pale masonry, rusticated piers, one immense gridded round-headed light with four interior vertical divisions, circular opening and cross above; paired columns below. Low connecting aisle with grouped arches, clerestory beyond. Tall square tower with an oculus, three small arches on each visible upper face, a columned drum, green dome and miniature lantern. Tree and street equipment obscure the aisle and base; the frame cuts through the doors."
+    }
+  ],
+  "fit": {
+    "front": "Partial East 138th Street transept, adjoining aisle and tower; x runs toward Alexander Avenue, d inward. Scale from 12.97 m map gable. Top corners at 17.8 m and projecting course at 6.65 m estimated from cross slope and perspective.",
+    "frontControlsPx": [
+      [
+        90,
+        121
+      ],
+      [
+        529,
+        322
+      ],
+      [
+        504,
+        670
+      ],
+      [
+        30,
+        590
+      ]
+    ],
+    "openingPx": {
+      "sill": [
+        [
+          205,
+          602
+        ],
+        [
+          391,
+          628
+        ]
+      ],
+      "spring": [
+        [
+          230,
+          327
+        ],
+        [
+          407,
+          385
+        ]
+      ],
+      "oculus": [
+        345,
+        161
+      ],
+      "columnHeads": [
+        [
+          227,
+          694
+        ],
+        [
+          375,
+          710
+        ]
+      ]
+    },
+    "projection": "Inverse planar fit gives sill endpoints x=3.81,8.99 at 7.08,7.29 m; springs 3.70,8.84 at 14.14,14.33 m; column heads near 4.9 m. Regularize window to x=3.73–8.95, spring 14.2. Withheld oculus near [350,166] for gable centre and 19.9 m. Oblique pinhole comparison to the tower and gable corners supports the side view but leaves errors up to about 35 px; tower tiers are approximate.",
+    "laser": "USGS NY_NewYorkCity EPT; median 9.42 m of 39 class 2 returns 1–6 m out from the gable. Class 1 transept roof 21.05 − 0.63 |x−6.55| for x=1–11, d=0.5–6 or 20–27: median absolute residual 0.051 m on 157 returns. Nave 21.03 − 0.66 |d−13.08| for x=14–31, d=9–19: 0.114 m on 269. Aisle x=13–26, d=1–8: median 10.08 m on 149. In-sample checks, not held out. High tower returns cluster around 25, 31 and 34 m and peak at 38.79 near x=29.8 d=4.6. Crossing reaches 27.55 m."
+  },
+  "caveats": [
+    "Caption and camera coordinates suggest a different viewpoint. Use the photographed proportions on the laser-matched East 138th side, not the Alexander Avenue end.",
+    "Unseen elevations and smaller tower are massing only. Roof junctions, dome profile, pane colours, lower entrance and obscured openings are simplified or inferred; no inscriptions. Grade flattened."
+  ]
+}

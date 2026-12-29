@@ -1,0 +1,77 @@
+{
+  "bin": 1080841,
+  "address": "222 West 45th Street, Manhattan",
+  "bbl": "1010160015",
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 35741810,
+  "ring": [
+    [
+      3179,
+      -10938
+    ],
+    [
+      3124,
+      -10969
+    ],
+    [
+      3120,
+      -10961
+    ],
+    [
+      3112,
+      -10965
+    ],
+    [
+      3087,
+      -10919
+    ],
+    [
+      3153,
+      -10882
+    ],
+    [
+      3181,
+      -10933
+    ]
+  ],
+  "identity": "City footprint and address 222 W 45 ST; the map number 222 and Booth Theatre point coincide 14.90 m across and 14.12 m inside this ring. Shubert Alley runs outside its east wall. Name in the photograph, rounded east corner, alley opening to its left and broad and narrow canopy returns match this part, not the adjacent venue to the south. The feature id is shared by other outlines, so match BIN and vertices as well.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Booth_Theatre_(48295953591).jpg",
+      "credit": "Ajay Suresh",
+      "date": "2019-07-15",
+      "license": "CC BY 2.0",
+      "sha256": "e45484b81c1d4c8fd48f9b3824ab87a0435d4e76265d34d33905e3fc57e2088b",
+      "size": [
+        960,
+        960
+      ],
+      "observed": "Looking across West 45th toward Shubert Alley: three deep arches with stepped, faceted surrounds and paneled doors beneath a low suspended canopy. Lighted cases with shallow pediments flank them. Rusticated end piers, brick panel, broad pale relief frieze with three shields on each side of a central cartouche, dark projecting cornice with brackets. Rounded corner: separate arched fabric awning, dark double door, broken pediment, wall lamps, brick drum and oval window under the cornice. Only the near end of the alley elevation is legible."
+    }
+  ],
+  "fit": {
+    "front": 15.305,
+    "cornice": 16.72,
+    "rear": 21.105,
+    "split": 17.1,
+    "canopy": 4.005,
+    "service": 6.32,
+    "arches": [
+      11.05,
+      15.58,
+      20.11
+    ],
+    "control": "Metres right from the first ring point and inward. Rectify the flat street wall from image (464,127), (879,456), (879,805), (464,837) to x 2.55–28.57, h 0–16.72, estimating the corner tangent and obscured ground line. Arch crowns near (668,570), (744,595), (797,616) give x 10.93, 15.69, 19.89 and h 7.89, 7.90, 7.77. Regularize centers and align h to 7.86. Case crest (574,661) gives x 6.47, h 4.56; cartouche (745,440) x 15.76, h 13.48. Curved entrance proportions read separately, not by this transform.",
+    "grade": "USGS NY_NewYorkCity EPT: 92 class 2 returns over x 0–28 m and 0–6 m outside the street wall. Median 13.485 m (5–95% 13.31–13.66). Model on level sidewalk.",
+    "roofCheck": "Hold out (floor(x) + 2 floor(depth)) mod 5 = 0 and predict with remaining median. At x 1–27, depth 1–14: 15.305 m, median absolute error 0.08 m, 170 of 177 held within 0.5 m (852 total). Rear x 1–26, depth 18–27, omitting central strip x 11–15 and outer x <5 or >24 beyond depth 22: 21.105 m, error 0.16 m, 78/95 within 0.5 m (407 total). Including those mixed areas gives 21.265 m, error 0.28 m, 102/142 within 0.5 m. Transition near depth 17 inferred. Two high clusters at x 14–18, depth 14–16.5 and x 12–14, depth 20–25 suggest raised volumes to 18.415 and 24.295 m. Narrow west strip x 29–32 at depth 7–22 mixed: 6.325 m median, 1.38 m holdout error; simplified low return.",
+    "edgeCheck": "Front edge returns above 29 m elevation, depth −0.8–0 and x 0–28: 67, median 30.20 m (16.715 above grade). Canopy x 9.6–23.7 and depth −3 to −1: 4.005 m, median error 0.02 m, 12/12 held within 0.5 m (65 total)."
+  },
+  "caveats": [
+    "Partial West 45th Street elevation, not a survey of the alley or rear. The 2019 photo and laser survey are separate observations, not proof of current conditions.",
+    "Corner radius, relief motifs, hidden door bottoms, stair, awning and recess depths approximated. Ground and parts of arches hidden by vehicles and the canopy. Signage, banners, posters and adjoining alley canopy omitted.",
+    "Service strip and roof clutter unresolved. The two high clusters are schematic volumes, not identified equipment."
+  ]
+}

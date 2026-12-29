@@ -1,0 +1,200 @@
+{
+  "bin": 1087728,
+  "tile": [
+    4826,
+    6156
+  ],
+  "feature": 2668701310,
+  "ring": [
+    [
+      8525,
+      -15869
+    ],
+    [
+      8517,
+      -15854
+    ],
+    [
+      8550,
+      -15835
+    ],
+    [
+      8559,
+      -15850
+    ]
+  ],
+  "bbl": 1015127501,
+  "address": "985 Park Avenue, Manhattan",
+  "identity": "The city footprint for 985 PARK AVE has a 7.7 m front on the east side of Park, the sole tall narrow slot between broad neighbours here. The photo shows a gap on the left exposing the north wall, and the adjoining building tight to the right. The map gives a 3.4 m gap towards 993 and a shared front corner with 983; this and laser picks of six slab bands identify the centre tower. The Commons title puts 983 on the left, contrary to that street order; neighbour names were not used as controls.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:985_Park_Avenue_(983_Park_on_the_left),_Upper_East_Side,_Manhattan,_New_York.jpg",
+      "credit": "Deansfa",
+      "date": "2017-12-16",
+      "license": "CC BY-SA 4.0",
+      "sha256": "95ca94d37935bfa4be2619a7e603925bcae5d16e5c061e72bf157b35311f6f4f",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Tall narrow light stone frame with two outer piers; seven paired-storey groups of dark metal gridded glass in three vertical bays. Thicker spandrels between levels on either side, pale portals and projecting narrow balustrades down the middle. Warm entrance glazing beneath what appears to be a short rounded hood. Plain high parapet with slim cap. Scaffold, dark tree and cars obscure most of the lowest rail and lobby.",
+      "marksPx": {
+        "corners": [
+          [
+            0,
+            46.5,
+            217,
+            40
+          ],
+          [
+            7.694,
+            46.5,
+            296,
+            59
+          ],
+          [
+            0,
+            0,
+            200,
+            594
+          ],
+          [
+            7.694,
+            0,
+            309,
+            594
+          ]
+        ],
+        "intermediate": [
+          3.847,
+          21.2,
+          256,
+          295
+        ],
+        "check": [
+          [
+            3.847,
+            9.4,
+            257,
+            449
+          ],
+          [
+            3.847,
+            15.3,
+            256,
+            369
+          ],
+          [
+            3.847,
+            27.2,
+            256,
+            229
+          ],
+          [
+            3.847,
+            33.1,
+            256,
+            169
+          ],
+          [
+            3.847,
+            39.1,
+            256,
+            114
+          ]
+        ]
+      }
+    }
+  ],
+  "fit": {
+    "projection": [
+      [
+        16.60092582,
+        2.57846436,
+        198.23035931
+      ],
+      [
+        3.98201186,
+        -11.51355872,
+        593.64837285
+      ],
+      [
+        0.00667199,
+        0.00990821,
+        1.0
+      ]
+    ],
+    "projectionCheck": "[x, height, u, v] in metres and preview pixels. Fit corners (lower edges estimated behind cars) and one triple-weight centre at 21.2 m with linear least squares. Four corners alone missed the middle by 7 px. Other five balcony bases checked independently, allowing a few pixels for projection of the overhang. Bands picked from repeated near-wall class 1 returns; parapet cluster at 46.5 m.",
+    "bands": [
+      3.65,
+      9.4,
+      15.3,
+      21.2,
+      27.2,
+      33.1,
+      39.1
+    ],
+    "laser": {
+      "dataset": "USGS NY_NewYorkCity EPT",
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NY_NewYorkCity/",
+      "method": "Local metres from street left, x right, d inward normal. Ground = class 2 median across frontage 1–6 m out. Height zones: class 1 rectangles [name, left, right, near, far, count, median, test count, train median, test median absolute error, fraction within 0.5 m]. Train on odd floor(x)+floor(d), test even. Heights relative to ground. Diagnostic for selected patches only, not whole-roof validation.",
+      "ground": 27.23,
+      "groundCount": 42,
+      "zones": [
+        [
+          "terrace",
+          0.7,
+          5.5,
+          1,
+          2.3,
+          10,
+          45.34,
+          3,
+          45.34,
+          0.01,
+          1.0
+        ],
+        [
+          "roof",
+          0.75,
+          4.6,
+          5,
+          11.9,
+          42,
+          48.26,
+          19,
+          48.23,
+          0.32,
+          0.68
+        ],
+        [
+          "highRight",
+          5.6,
+          6.85,
+          5.2,
+          14.9,
+          19,
+          50.96,
+          9,
+          50.98,
+          0.03,
+          1.0
+        ],
+        [
+          "rear",
+          0.65,
+          6.75,
+          15.65,
+          16.95,
+          12,
+          52.09,
+          6,
+          51.58,
+          0.71,
+          0.33
+        ]
+      ]
+    }
+  },
+  "caveats": "Park elevation only. Seven double-height frames, not a count of dwellings. Sash divisions regularized, bottom balcony inferred, lobby and hood simplified through heavy occlusion; no scaffold or seasonal dressing. Side and back walls plain. Registered on the tile ring; the city front sits about 0.4 m farther out. Rear cap and upper roof sample mixed returns, so their outlines and heights are approximations. Fixed viewer grade."
+}

@@ -1,0 +1,192 @@
+{
+  "bin": 4210048,
+  "tile": [
+    4833,
+    6160
+  ],
+  "ring": [
+    [
+      38494,
+      1574
+    ],
+    [
+      38450,
+      1483
+    ],
+    [
+      38451,
+      1482
+    ],
+    [
+      38443,
+      1465
+    ],
+    [
+      38441,
+      1466
+    ],
+    [
+      38440,
+      1464
+    ],
+    [
+      38422,
+      1473
+    ],
+    [
+      38423,
+      1475
+    ],
+    [
+      38358,
+      1505
+    ],
+    [
+      38420,
+      1633
+    ],
+    [
+      38422,
+      1632
+    ],
+    [
+      38423,
+      1634
+    ],
+    [
+      38440,
+      1625
+    ],
+    [
+      38440,
+      1623
+    ],
+    [
+      38485,
+      1601
+    ],
+    [
+      38486,
+      1603
+    ],
+    [
+      38503,
+      1594
+    ],
+    [
+      38503,
+      1593
+    ],
+    [
+      38504,
+      1592
+    ],
+    [
+      38496,
+      1574
+    ]
+  ],
+  "feature": 2478633690,
+  "bbl": "4098130052",
+  "address": "88-40 164th Street, Queens",
+  "identity": "The Commons description identifies the main Jamaica post office. The plaque over the centre door reads 88-40 164. NYC footprint BIN 4210048, BBL 4098130052 records 88-40 164 ST; the single matched feature faces 164th Street along the long inset edge between two shallow projections. The central projecting roof in the scan aligns with the entrance.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:USPO_Jamaica,_Queens%3B_Close-Up.JPG",
+      "credit": "DanTD",
+      "date": "2013-06-10",
+      "license": "CC BY-SA 3.0",
+      "sha256": "617113eedfc7a705652156f8bfb197cc3afcf0f1f6e20a94e45329cfd5a27338",
+      "size": [
+        960,
+        720
+      ],
+      "observed": "Close view of the lower portico. Four pale cylindrical shafts with moulded feet on two-tone square plinths, three dark pairs of doors, glazed overlights, toothed ledges and pale four-by-three sash above. Pale keystones and shallow blank panels. Arched lights just visible in the red brick to either side. One low step."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "Metres along ring[0] to ring[1], 45.748 m inset run of 164th Street. Depth positive into building. Class 2 median 17.73 m (274 samples at x -8..54, depth -8..-3); grade increases toward the right, flattened in model.",
+    "roof": "At x -7..53, depth 1..40: 5,875 points. Training median 30.90 m; holding out every fifth return from index 0, median absolute error 0.11 m and 991/1,175 within 0.5 m. Adopt 13.17 m above grade. Street parapet strip x 3..15, depth -0.4..0.6, above 31.4: median 31.85 m, n=29.",
+    "raised": "Local medians above grade: x -1..4.8, depth 14..26: 16.61 m (199); x 44..50, depth 8..12: 17.13 m (60). Smaller mixed clusters reduced to boxes; boundaries estimated.",
+    "pediment": "Soft L1 fit, scale 0.08 m, to 86 returns above 30.1 m at x 16..28.5 and depth -3..-0.25: height = 15.095 - 0.404 |x - 22.536|. In-sample median absolute residual 0.047 m.",
+    "control": "Preview pixels from top left. At door and window axes x=19.21,22.54,25.87 m: door bottoms, door heads, upper sills, upper heads. Last row: tops of four square plinths at offsets -5,-1.73,1.73,5 m about 22.54. Fit small-angle perspective with common focal scale, camera position and three angles. Adjusted inner columns outward 6 cm and door heads down 5 cm after projection. Maximum residual under 4 px on these fitting marks, not independent accuracy. Compared projected packed vertices with the close-up.",
+    "marks": [
+      [
+        [
+          256,
+          491
+        ],
+        [
+          496,
+          496
+        ],
+        [
+          736,
+          501
+        ]
+      ],
+      [
+        [
+          261,
+          296
+        ],
+        [
+          502,
+          300
+        ],
+        [
+          740,
+          306
+        ]
+      ],
+      [
+        [
+          263,
+          250
+        ],
+        [
+          502,
+          255
+        ],
+        [
+          742,
+          261
+        ]
+      ],
+      [
+        [
+          264,
+          140
+        ],
+        [
+          504,
+          143
+        ],
+        [
+          742,
+          149
+        ]
+      ],
+      [
+        [
+          78,
+          470
+        ],
+        [
+          346,
+          481
+        ],
+        [
+          637,
+          488
+        ],
+        [
+          915,
+          493
+        ]
+      ]
+    ]
+  },
+  "caveats": "Partial entrance only. Upper shafts and capitals, blank upper stonework and arch completions are inferred; wings, rear and end walls left without opening detail. Trim and rooftop footprints approximate. No lettering, mailboxes or interior. Photo dates the visible entrance, not the laser scan."
+}

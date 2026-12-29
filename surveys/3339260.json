@@ -1,0 +1,290 @@
+{
+  "bin": 3339260,
+  "tile": [
+    4825,
+    6162
+  ],
+  "feature": 33630030,
+  "ring": [
+    [
+      5603,
+      11557
+    ],
+    [
+      5591,
+      11576
+    ],
+    [
+      5631,
+      11603
+    ],
+    [
+      5626,
+      11610
+    ],
+    [
+      5659,
+      11631
+    ],
+    [
+      5669,
+      11615
+    ],
+    [
+      5637,
+      11594
+    ],
+    [
+      5635,
+      11596
+    ],
+    [
+      5622,
+      11588
+    ],
+    [
+      5630,
+      11576
+    ],
+    [
+      5632,
+      11577
+    ],
+    [
+      5637,
+      11575
+    ],
+    [
+      5643,
+      11566
+    ],
+    [
+      5641,
+      11561
+    ],
+    [
+      5652,
+      11544
+    ],
+    [
+      5656,
+      11547
+    ],
+    [
+      5659,
+      11541
+    ],
+    [
+      5657,
+      11536
+    ],
+    [
+      5652,
+      11536
+    ],
+    [
+      5649,
+      11534
+    ],
+    [
+      5653,
+      11528
+    ],
+    [
+      5650,
+      11527
+    ],
+    [
+      5649,
+      11523
+    ],
+    [
+      5646,
+      11521
+    ],
+    [
+      5643,
+      11522
+    ],
+    [
+      5640,
+      11520
+    ],
+    [
+      5635,
+      11526
+    ],
+    [
+      5632,
+      11524
+    ],
+    [
+      5632,
+      11521
+    ],
+    [
+      5630,
+      11518
+    ],
+    [
+      5626,
+      11518
+    ],
+    [
+      5624,
+      11520
+    ],
+    [
+      5625,
+      11525
+    ],
+    [
+      5618,
+      11535
+    ],
+    [
+      5616,
+      11534
+    ],
+    [
+      5612,
+      11540
+    ],
+    [
+      5602,
+      11545
+    ],
+    [
+      5601,
+      11552
+    ]
+  ],
+  "bbl": 3011170001,
+  "address": "Litchfield Villa, Brooklyn",
+  "identity": "The Commons caption and city footprint both name Litchfield Villa in Prospect Park. City BIN 3339260 has no street number in the bundled record. OSM way 241846599 on park lot 3011170001 overlaps the city outline about 92% both ways. The tall square entrance left of a broad faceted bay, round turret to the left and low light-colored wing to the right match the laser profile facing northwest.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Litchfield_Villa_(14034p).jpg",
+      "credit": "Rhododendrites",
+      "date": "2021-07-11",
+      "license": "CC BY-SA 4.0",
+      "sha256": "55fa38902bc6bb946343be9a4072b70e70b672236eb604c1310def2f6605d2f1",
+      "size": [
+        960,
+        649
+      ],
+      "observed": "Lawn view. Brick tower: three lights below an open parapet, two single arched lights and a fanlight doorway. Right of it, a faceted projection with paired arches, a light balcony and a dark railing above a pale bow. At left two bays partly covered with ivy and a cylindrical turret with a pointed gray cap. Three rectangular windows visible on the low pale wing at right. Hedge and trees obscure the base and ends."
+    }
+  ],
+  "fit": {
+    "frame": "x in metres from ring[0] toward ring[1] along low wing; main door at x -9.55. d positive into building, y above entrance lawn. City deck -1.78.",
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "ground": 51.86,
+    "groundCount": 132,
+    "groundSample": "Class 2, -19 < x < 10, -8 < d < 0. Left-to-right third medians 51.92, 51.855, 51.71 m.",
+    "roof": "Tower interior median 19.18 m (40 returns, x -11.6 to -7.6 and d -0.3 to 4), gallery deck 14.68 (65), low wing 6.14 (37). Ridge near d 8 rises to ~13 m from ~10.75 m eaves. Separate long rear hip rises to 11 m. Entrance returns climb from 0.15 near d -4.7 to 1.16 m near d -2.4.",
+    "controls": "Approximate [x,y,d,u,v] metres and pixels from top left, shifted vertical perspective (fitted principal height, not a camera location estimate). RMS 2.97 px across 14 anchors after widening right cornice control from x 0.34 to 0.75. Projected tower window tops align near rows 192, 280 and 372. Paired lights near rows 276 and 363. Stair and inner tower deck corrected after inspection.",
+    "points": [
+      [
+        -11.96,
+        19.72,
+        -0.6,
+        349,
+        141
+      ],
+      [
+        -7.35,
+        19.72,
+        -0.6,
+        449,
+        140
+      ],
+      [
+        -12.5,
+        18.74,
+        -0.96,
+        335,
+        159
+      ],
+      [
+        -6.75,
+        18.74,
+        -0.96,
+        458,
+        157
+      ],
+      [
+        -12,
+        10.75,
+        0.35,
+        348,
+        336
+      ],
+      [
+        -17.4,
+        10.75,
+        0.35,
+        237,
+        336
+      ],
+      [
+        -19.07,
+        13.79,
+        1.04,
+        201,
+        270
+      ],
+      [
+        -21.22,
+        12.74,
+        1.04,
+        156,
+        300
+      ],
+      [
+        -6.4,
+        15.74,
+        -2.38,
+        467,
+        211
+      ],
+      [
+        -1.38,
+        15.74,
+        -2.38,
+        575,
+        214
+      ],
+      [
+        0.75,
+        14.48,
+        0.18,
+        615,
+        261
+      ],
+      [
+        7.54,
+        10.81,
+        3.2,
+        733,
+        355
+      ],
+      [
+        10.1,
+        6.16,
+        0.05,
+        803,
+        439
+      ],
+      [
+        0.25,
+        6.16,
+        0.05,
+        600,
+        438
+      ]
+    ],
+    "check": "Packed roof in-sample, class 1 only: 603 of 760 within 0.5 m for -17 < x < 7 and 1 < d < 14, median absolute residual 0.15 m. Rear wing 306 of 325 within 0.5 m, median 0.048 m, 6.5 < x < 14 and 22 < d < 39."
+  },
+  "caveats": "Partial lawn elevation. Footprint simplified into intersecting roof masses, with turret and gallery edges estimated from both sources; no claim of exact perimeter. Omitted ivy, hedge, hidden lights and small rooftop objects. Stair subdivision, ornament, bow projection, sash and colors approximate. Rear and side wings are massing only. Photograph and laser survey not assumed simultaneous."
+}

@@ -1,0 +1,241 @@
+{
+  "bin": 1033308,
+  "tile": [
+    4825,
+    6155
+  ],
+  "feature": 36212280,
+  "ring": [
+    [
+      5502,
+      -18884
+    ],
+    [
+      5433,
+      -18761
+    ],
+    [
+      5533,
+      -18705
+    ],
+    [
+      5550,
+      -18736
+    ],
+    [
+      5494,
+      -18767
+    ],
+    [
+      5489,
+      -18758
+    ],
+    [
+      5479,
+      -18764
+    ],
+    [
+      5516,
+      -18831
+    ],
+    [
+      5582,
+      -18794
+    ],
+    [
+      5601,
+      -18829
+    ]
+  ],
+  "bbl": 1012370017,
+  "address": "205 West 89th Street, Manhattan",
+  "fit": {
+    "court": 43.8,
+    "roof": 47.86,
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. x along first tile edge; d inward. Heights in metres from median class 2 grade (0<x<61, −5<d<−0.5), flattened to viewer sidewalk.",
+    "grade": 26.89,
+    "groundCount": 196,
+    "validation": "Classes 1 and 17; rows [x0,x1,d0,d1,training count,training median,holdout count,median absolute error,within 0.5 m count]. Reserve cells with (floor(x)+3 floor(d)) mod 5 = 0. Tests sampled levels, not setback boundaries.",
+    "zones": [
+      [
+        2,
+        62,
+        4.5,
+        7,
+        472,
+        47.86,
+        120,
+        0.375,
+        68
+      ],
+      [
+        1,
+        5,
+        7,
+        48,
+        400,
+        48.025,
+        99,
+        0.145,
+        82
+      ],
+      [
+        59,
+        62,
+        7,
+        48,
+        343,
+        47.91,
+        90,
+        0.2,
+        61
+      ],
+      [
+        15,
+        50,
+        8.5,
+        10,
+        149,
+        47.38,
+        29,
+        0.23,
+        19
+      ],
+      [
+        17,
+        47,
+        13,
+        16,
+        204,
+        43.75,
+        53,
+        0.06,
+        52
+      ],
+      [
+        13,
+        17,
+        24,
+        39,
+        160,
+        43.87,
+        46,
+        0.165,
+        32
+      ],
+      [
+        48.5,
+        51.5,
+        24,
+        35,
+        64,
+        43.78,
+        20,
+        0.06,
+        19
+      ],
+      [
+        5,
+        11,
+        11,
+        15,
+        52,
+        50.99,
+        14,
+        0.2,
+        12
+      ],
+      [
+        53,
+        59,
+        11,
+        15,
+        53,
+        50.92,
+        12,
+        0.165,
+        12
+      ],
+      [
+        7,
+        13,
+        42.5,
+        45,
+        29,
+        54.99,
+        8,
+        0.3,
+        6
+      ],
+      [
+        51,
+        57,
+        43,
+        46,
+        39,
+        54.95,
+        11,
+        0.04,
+        8
+      ],
+      [
+        2,
+        62,
+        -0.6,
+        0,
+        119,
+        47.96,
+        27,
+        0.08,
+        22
+      ],
+      [
+        64.5,
+        66.2,
+        2,
+        48,
+        252,
+        48.0,
+        61,
+        0.12,
+        42
+      ]
+    ],
+    "profile": "Grade falls south, 27.23 m median in first ten metres, 26.54 at 50–60. Wall returns at heights 20–40 m have median depths 1.96, 2.11, 2.22 m in successive 20 m samples. Keep the scan-backed cornice overhang, wall at d=2.06. Broadway strip −2<d<3: 134 returns in 8.5–9.5 m, median 9.10; 132 in 15.7–16.5, median 16.19. Simplify mixed outer decks to 47.86 and step down to 43.8 on the court side. Raised pairs estimated from the four high clusters. Preserve mapped courtyard rather than expanding its northern recess based on sparse data."
+  },
+  "identity": "City BIN 1033308, lot 1012370017, 205 W 89 ST, twelve floors. The ten-vertex tile part opens east into the court. Its long west wall faces Broadway and its southern return faces West 89th. The Commons file names Astor Court, Broadway and West 89th, looking east; its reported camera (40.790139, −73.975306) is southwest of that corner. The left face in frame spans north to south. The roof and two prominent belts agree with laser returns.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Astor_Court_Bldg_Bwy_W89_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2013-02-10",
+      "license": "CC0 1.0",
+      "size": [
+        500,
+        600
+      ],
+      "sha256": "75861e5569eaa96d64ed646e89fd2c9a48f520d6da3764a668c6c045ed827227",
+      "observed": "Deep dark overhang with repeated brackets above pale frieze and square vents. Red-brown brick; lighter corner quoins. Two upper rows above a pale band, six more down to a sequence of shallow screened balconies, two down to the stone base. Groups of paired sash alternate with singles and narrow lights. A row of second-floor windows and broad glazed ground openings, splayed joints at the right. Snow, vehicles, trees and signage obscure much of the base. Paired windows continue on the bright return.",
+      "frontControlsPx": [
+        [
+          43,
+          278
+        ],
+        [
+          310,
+          79
+        ],
+        [
+          359,
+          550
+        ],
+        [
+          20,
+          553
+        ]
+      ],
+      "reading": "Broadway wall-plane quadrilateral from an estimated 46.5 m soffit line to partially hidden grade, rectified over 63.83 m. Read 23 upper centres including four narrow lights; repeat where obscured. Packed glazing overlay moved the two rightmost ground centres from 57.15 and 60.8 to 56.45 and 60.35 m, and lifted lower brick sills by 0.14 m tapering to zero above. At the near corner the 9.1, 16.19, 37.89 and 44.43 m bands project near (347,433), (338,352), (317,147), (312,95), versus visible edges near (346,430), (337,349), (317,147), (311,95). West 89th return read separately from common corner toward estimated far edge; group spacing approximate."
+    }
+  ],
+  "caveats": "2013 appearance. Partial study of Broadway and visible West 89th return. Lower glazing and balcony extent interpreted through obstructions, not a tenant or entrance survey. Far return cropped; north and courtyard elevations generic. Relief depths, rooftop outlines and heights between sampled patches simplified; outer roof returns mixed."
+}

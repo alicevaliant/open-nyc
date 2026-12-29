@@ -1,0 +1,213 @@
+{
+  "bin": 3052609,
+  "tile": [
+    4826,
+    6161
+  ],
+  "feature": 2481771220,
+  "ring": [
+    [
+      10035,
+      7798
+    ],
+    [
+      10032,
+      7778
+    ],
+    [
+      10029,
+      7778
+    ],
+    [
+      10029,
+      7776
+    ],
+    [
+      10030,
+      7776
+    ],
+    [
+      10030,
+      7771
+    ],
+    [
+      10028,
+      7772
+    ],
+    [
+      10031,
+      7764
+    ],
+    [
+      10028,
+      7759
+    ],
+    [
+      10021,
+      7758
+    ],
+    [
+      10017,
+      7763
+    ],
+    [
+      10002,
+      7765
+    ],
+    [
+      10000,
+      7763
+    ],
+    [
+      9996,
+      7762
+    ],
+    [
+      9990,
+      7765
+    ],
+    [
+      9989,
+      7767
+    ],
+    [
+      9994,
+      7803
+    ],
+    [
+      10016,
+      7800
+    ],
+    [
+      10017,
+      7803
+    ],
+    [
+      9995,
+      7807
+    ],
+    [
+      9997,
+      7824
+    ],
+    [
+      10036,
+      7818
+    ],
+    [
+      10038,
+      7816
+    ],
+    [
+      10039,
+      7811
+    ],
+    [
+      10035,
+      7806
+    ],
+    [
+      10033,
+      7798
+    ]
+  ],
+  "bbl": "3018370053",
+  "address": "480–482 Nostrand Avenue, Brooklyn",
+  "identity": "Renaissance Apartments at the southwest corner of Nostrand Avenue and Hancock Street. The city footprint for this BIN and BBL has a pair of curved bays facing east and another at the northwest; the tile has number 482-480 inside the shell. The photographed pair flank a taller central pavilion, matching the east roof profile, not the northern return. Camera metadata falls southeast of the centre, consistent with the larger southern turret in view.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Renaissance_Apartments.JPG",
+      "credit": "Onorland",
+      "date": "2012-09-30",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "size": [
+        960,
+        638
+      ],
+      "sha256": "9c9d254e22ab84031f2c6127f688002cd3a17ddbf6afa9215f95273aeb402e82",
+      "observed": "Oblique view looking northwest. Five levels on the striped round ends; conical roofs and bracketed cornices. Paired low lights and two broad stacks under round heads with iron escape platforms, small pointed dormers, big central arch over a framed bay and four attic openings. Stairs rise to a recessed entrance behind two light columns. Cars hide much of the base; the roof behind and most of Hancock Street are not in view."
+    }
+  ],
+  "fit": {
+    "frame": "Metres rightward from the left edge of the projecting centre on Nostrand; positive depth toward the street. Y above flat sidewalk.",
+    "roof": "USGS NY_NewYorkCity EPT. Grade 14.78 m from 68 class-2 points x -8..17, depth 2.5..6, middle 80% 14.65..14.88. Class-1 checks, in sample: west deck x -6.8..12.8, depth -16..-10.8 (117 returns, median 18.37 above grade, 96% within 0.50 m of 18.44), model 18.39; plateau x 1..7 depth -10..-7 (25, median 21.32); high centre x 3.55..6.25 depth -5..-3.6 (6, median 23.93). Cone envelopes use approximate symmetry; returns near tips sparse, up to 22.96 south and 23.54 north. Northwest high returns near 22.6. Slopes and junctions schematic.",
+    "photo": {
+      "controls": "Local x,y,z then approximate source pixels u,v on cones, central arch crown, sill, belt, landing, flanking sills and attic heads.",
+      "marks": [
+        [
+          -6.08,
+          23.9,
+          -2.38,
+          354,
+          8
+        ],
+        [
+          15.48,
+          23.9,
+          -2.73,
+          658,
+          172
+        ],
+        [
+          4.57,
+          14.44,
+          0.22,
+          584,
+          254
+        ],
+        [
+          4.57,
+          9.13,
+          0.21,
+          586,
+          372
+        ],
+        [
+          4.57,
+          5.45,
+          0.29,
+          590,
+          454
+        ],
+        [
+          4.57,
+          1.11,
+          0.7,
+          602,
+          564
+        ],
+        [
+          -1.74,
+          12.21,
+          -0.63,
+          461,
+          263
+        ],
+        [
+          10.88,
+          12.21,
+          -0.56,
+          656,
+          320
+        ],
+        [
+          1.59,
+          16.88,
+          0.078,
+          537,
+          192
+        ],
+        [
+          7.56,
+          16.88,
+          0.078,
+          621,
+          221
+        ]
+      ],
+      "comparison": "Reprojected packed mesh against the image. Shifted the chimney toward the high centre; refined arch reveals, sash divisions and escape rails after inspecting the street view. Approximate pinhole on ten controls: eye [-17.41,2.00,19.80], focal 691 px, azimuth 0.68577 rad right from inward, elevation 0.30817 rad and clockwise roll 0.00330 rad. In-sample distances 2–10 px, not an independent test; cornice and turret outlines diverge more."
+    }
+  },
+  "caveats": "2012 elevation, not a current-condition claim. The tile’s hyphenated number is shown in ascending order. The 3D fit regularizes the irregular bay facets into round ends, approximates the dormers and ironwork and omits the fence. Hidden openings, side and rear details, turret backs, exact apex heights, platform offsets and porch depths are not established by this view."
+}

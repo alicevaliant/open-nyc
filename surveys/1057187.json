@@ -1,0 +1,157 @@
+{
+  "bin": 1057187,
+  "tile": [
+    4825,
+    6154
+  ],
+  "feature": 2711732650,
+  "ring": [
+    [
+      6120,
+      -21194
+    ],
+    [
+      6053,
+      -21231
+    ],
+    [
+      6020,
+      -21172
+    ],
+    [
+      6042,
+      -21160
+    ],
+    [
+      6047,
+      -21168
+    ],
+    [
+      6066,
+      -21158
+    ],
+    [
+      6061,
+      -21149
+    ],
+    [
+      6082,
+      -21138
+    ],
+    [
+      6099,
+      -21168
+    ],
+    [
+      6104,
+      -21165
+    ]
+  ],
+  "bbl": 1018900036,
+  "address": "305 Riverside Drive, Manhattan",
+  "identity": "The bundled city record identifies 305 Riverside Drive, BIN 1057187, 12 floors on lot 1018900036. Tile road lines meet at [6048,-21257] northwest of the nearest corner [6053,-21231]; the W 103rd Street façade runs toward the left in the photograph, Riverside Drive toward the right. Both faces, corner, course continuations and storey count are consistent with the named subject. The mapped rear notch is away from both streets.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:305_Riverside_Drive,_103rd_Street,_Upper_West_Side,_Manhattan,_New_York.jpg",
+      "credit": "Deansfa",
+      "date": "2018-01-13",
+      "license": "CC BY-SA 4.0",
+      "sha256": "7313a05917a8ae8e8b9342a539a0db4bf3f9fbe003043caf162fbee4aef51b59",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Twelve rows turn a square corner. Above a high plinth, two rows of narrow dark lights and joints in pale masonry, then a broad cornice, one lighter row with prominent keys, projecting band and a row with long pale hoods and jambs over a darker wall. Five more rows with contrasting lintels and raised keys. Pale surrounds and dark inset panels near the upper belts, light fascia at roof. Grouped windows on the shaded 103rd Street side; regular pitch on the sunny side, also some tiny vertical dark marks. Trees obscure much of both lower walls. No secure reading of an entrance."
+    }
+  ],
+  "fit": {
+    "grade": 28.06,
+    "roof": 44,
+    "parapet": 45.25,
+    "rows": [
+      3.4,
+      6.95,
+      10.43,
+      13.92,
+      17.28,
+      20.67,
+      24.06,
+      27.45,
+      30.84,
+      34.52,
+      37.95,
+      41.42
+    ],
+    "west103FromCorner": [
+      2.55,
+      6.3,
+      8.95,
+      10.72,
+      14.08,
+      16.24,
+      17.98,
+      20.22,
+      23.65,
+      25.41,
+      28.08,
+      31.9
+    ],
+    "riversideFromCorner": [
+      2.72,
+      5.79,
+      8.85,
+      11.9,
+      14.96,
+      18.02,
+      21.09,
+      24.14,
+      27.29
+    ],
+    "laser": "USGS NYC returns in metres. Local x from east end along 103rd; d inland. Class 2 beside Riverside (35<x<40, 0<d<30): n=106 median 28.06. Front interior (1<x<33, 1<d<5): n=263 median 72.06, p10–90 71.89–72.22. Front edge strip 0–0.5 m upper quartile 73.32. Interior of rear notch (14–21,17–25) n=123 median 30.53: carry the light court down to a low deck, not roof level. Raised masses over (8–11,5–9), (15–20,10–14) and (28–34,16–21) use medians 79.88, 75.06 and 74.81 respectively; extents estimated.",
+    "projection": {
+      "method": "Two-face pinhole fit using the roof corner [267,13], estimated foot near [281,633], oblique roof lines and horizontal belts. Refined using upper bands to remove opposing vertical drift in rectifications. Approximate lens 567 px, principal point [250,333.5], camera 20.46 m west and 22.36 m north along local axes from corner, 1.42 m above grade, azimuth 44.85° from 103rd toward Riverside, up 25.74°. Compared projected packed glazing with photo. Spot checks below are near-corner window centers [read u,v, projected u,v], not a holdout.",
+      "centersPx": [
+        [
+          198,
+          550,
+          199.9,
+          549.2
+        ],
+        [
+          170,
+          552,
+          171.5,
+          552.2
+        ],
+        [
+          245,
+          417,
+          245.6,
+          417.5
+        ],
+        [
+          245,
+          313,
+          245.7,
+          315.5
+        ],
+        [
+          300,
+          315,
+          300.9,
+          316.1
+        ],
+        [
+          293,
+          153,
+          293.4,
+          154.6
+        ]
+      ]
+    }
+  },
+  "caveats": [
+    "The city record gives 42.5 m and map extrusion 43 m. Heights here use the scan and lower Riverside grade, flattening about 1.6 m of rise eastward.",
+    "Partial two-wall fit; center spacing toward the far ends, repeated lower windows behind foliage, opening widths, trim depth, color and simplified arch heads inferred. No modeled entry, fence, fire escapes or unverified marks between windows. Rear and party walls plain; simplified roof boxes, no interpretation of equipment or small outliers."
+  ]
+}

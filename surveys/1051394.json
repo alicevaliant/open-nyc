@@ -1,0 +1,239 @@
+{
+  "bin": 1051394,
+  "tile": [
+    4826,
+    6154
+  ],
+  "feature": 2712857060,
+  "ring": [
+    [
+      9888,
+      -20613
+    ],
+    [
+      9946,
+      -20580
+    ],
+    [
+      9976,
+      -20633
+    ],
+    [
+      9950,
+      -20647
+    ],
+    [
+      9953,
+      -20653
+    ],
+    [
+      9941,
+      -20660
+    ],
+    [
+      9938,
+      -20654
+    ],
+    [
+      9917,
+      -20666
+    ]
+  ],
+  "bbl": 1015940017,
+  "address": "31 Central Park North, Manhattan",
+  "identity": "Central Park North (110th Street), looking north. Commons describes the former Lincoln Correctional Facility; OSM way 271285706 links that identity to the 30.20 m frontage. City record for the matched shell: No. 31, eight floors. The centred pediment corresponds to a tight group of returns near x=15 m at h=6.29 m; a second line at h=9.39 m runs across the front.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Lincoln110jeh.JPG",
+      "credit": "Jim.henderson",
+      "date": "2008-05-24",
+      "license": "Public domain (released by the photographer)",
+      "sha256": "dade080f3f88d3f3caf92170f4e0467f7899bb38834d1c437ae325b61f02b32b",
+      "size": [
+        960,
+        899
+      ],
+      "observed": "Entrance crop: stair between pale cheeks, two dark door panes, side lights, transom, dark plaque and layered triangular pediment with oval shield. Narrow flanking lights, red paired screens, deep frieze with roundels, five paired upper openings with gold surrounds, then narrower individual windows. Parked vehicles and trees mask the foot and several left bays.",
+      "reading": "Planar projection: u=x-15.1, h above grade, t=1-0.0027u+0.0057h. Pixel (504.5+(53u-0.14h)/t,738+(0.08u-53.15h)/t), set by portal centre, estimated pavement, 9.39 m belt and jamb convergence. The 6.29 m laser peak anchors the projecting pediment, not the wall.",
+      "checkPx": [
+        [
+          450,
+          703
+        ],
+        [
+          557,
+          533
+        ],
+        [
+          609,
+          530
+        ],
+        [
+          647,
+          650
+        ],
+        [
+          598,
+          447
+        ],
+        [
+          655,
+          359
+        ],
+        [
+          469,
+          266
+        ],
+        [
+          538,
+          165
+        ],
+        [
+          707,
+          261
+        ],
+        [
+          777,
+          158
+        ],
+        [
+          364,
+          90
+        ],
+        [
+          412,
+          9
+        ]
+      ],
+      "projection": "Twelve packed opening corners, in pairs: doorway, narrow light at right, red screen above it, centre and far-right gold pair, fourth row left of centre. Largest offset 2.9 px after adjusting the door head and red screen height. Internal consistency only; no relief parallax."
+    }
+  ],
+  "fit": {
+    "roof": 29.82,
+    "frame": 35.71,
+    "crown": 30.68,
+    "rear": 29.09,
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. x along frontage, d inward in metres. Class 2 median at x=0–30.202, d=-5 to -0.7: 6.18 m (164, p10–90 6.04–6.30).",
+    "validation": "Class 1; zones [part,x0,x1,d0,d1,h0,h1,train,test,held-out median absolute error m,within 0.5 m]. Null bounds unrestricted. Test where floor(2x) mod 5 = 0 against training median. Refit all. Frame is a subset of the front; separate only by height. Bridge has mixed heights; narrow western peak has a weak holdout.",
+    "zones": [
+      [
+        "front",
+        1,
+        29,
+        1,
+        9,
+        null,
+        null,
+        585,
+        156,
+        0.13,
+        98
+      ],
+      [
+        "frame",
+        1,
+        29,
+        1,
+        9,
+        35,
+        36,
+        173,
+        52,
+        0.075,
+        52
+      ],
+      [
+        "cornice",
+        0,
+        30,
+        -1.5,
+        0.25,
+        28,
+        null,
+        89,
+        27,
+        0.04,
+        27
+      ],
+      [
+        "west peak",
+        1.1,
+        3.4,
+        11,
+        14.5,
+        null,
+        null,
+        13,
+        3,
+        0.67,
+        1
+      ],
+      [
+        "central",
+        10,
+        15,
+        10.5,
+        17,
+        null,
+        null,
+        58,
+        15,
+        0.08,
+        13
+      ],
+      [
+        "bridge",
+        16,
+        20,
+        11,
+        17,
+        null,
+        null,
+        51,
+        8,
+        2.12,
+        2
+      ],
+      [
+        "rear",
+        1,
+        29,
+        18.5,
+        26.6,
+        null,
+        null,
+        429,
+        106,
+        0.07,
+        95
+      ],
+      [
+        "rear peak",
+        5,
+        8,
+        18.5,
+        21,
+        null,
+        null,
+        15,
+        7,
+        0.38,
+        4
+      ],
+      [
+        "tail",
+        11,
+        16,
+        28,
+        30,
+        null,
+        null,
+        7,
+        4,
+        0.17,
+        4
+      ]
+    ]
+  },
+  "caveats": "Partial study of a 2008 entrance, not a claim about present condition. Photo cuts off the sides and most upper floors. Outer pairs, obscured bays and rhythm above row four are inferred; no lettering, side or rear detail. Open roof rails interpret overlapping return layers, not confirmed construction. Court edges, high service volumes, trim and recess depths simplified."
+}

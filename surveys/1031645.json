@@ -1,0 +1,183 @@
+{
+  "bin": 1031645,
+  "tile": [
+    4825,
+    6155
+  ],
+  "feature": 2692990450,
+  "ring": [
+    [
+      7025,
+      -18723
+    ],
+    [
+      7033,
+      -18736
+    ],
+    [
+      7054,
+      -18724
+    ],
+    [
+      7071,
+      -18755
+    ],
+    [
+      7055,
+      -18764
+    ],
+    [
+      7051,
+      -18757
+    ],
+    [
+      7020,
+      -18775
+    ],
+    [
+      7008,
+      -18754
+    ],
+    [
+      7014,
+      -18751
+    ],
+    [
+      7008,
+      -18739
+    ],
+    [
+      6980,
+      -18754
+    ],
+    [
+      6993,
+      -18778
+    ],
+    [
+      6971,
+      -18790
+    ],
+    [
+      6955,
+      -18760
+    ],
+    [
+      6950,
+      -18762
+    ],
+    [
+      6934,
+      -18733
+    ],
+    [
+      6958,
+      -18720
+    ],
+    [
+      6970,
+      -18742
+    ],
+    [
+      6983,
+      -18735
+    ],
+    [
+      6971,
+      -18713
+    ],
+    [
+      6993,
+      -18701
+    ],
+    [
+      7005,
+      -18722
+    ],
+    [
+      7017,
+      -18715
+    ],
+    [
+      7005,
+      -18694
+    ],
+    [
+      7029,
+      -18680
+    ],
+    [
+      7046,
+      -18711
+    ]
+  ],
+  "bbl": 1012070029,
+  "address": "333 Central Park West, Manhattan",
+  "identity": "City footprint record 333 CENTRAL PARK W, 1910, 12 floors. Commons identifies 333 and explicitly describes a view up the main entry court. The only centered notch on the park frontage is 6.91 m wide with two 10.95 m returns; the other paired notches face the cross street. The ring starts at the inner left corner of that park-facing court.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:The_Turin_333.jpeg",
+      "credit": "Sammetsfan",
+      "date": "2012-06-06",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        720,
+        720
+      ],
+      "sha256": "465adf3df0830c9504712cd8c2334f0352e8dfef5df341c361e762446dceee2e",
+      "observed": "Looking up between dark brick returns. Pale narrow end wall: a wide central triplet, outer pairs with one narrow sash each, occasional undivided replacements, seven fully visible levels ending in three round heads. Insets with one, two, one rust diamonds. Deep horizontal ledges, dentils and a row of circular motifs below. Broad lights and small punched holes on the returns.",
+      "sillRowsPx": [
+        634,
+        446,
+        313,
+        218,
+        149,
+        92,
+        47
+      ],
+      "firstOpeningEdgesPx": [
+        137,
+        231,
+        296,
+        455,
+        516,
+        611
+      ],
+      "headRowsPx": [
+        506,
+        360,
+        253,
+        174,
+        113,
+        63,
+        19
+      ]
+    }
+  ],
+  "fit": {
+    "scope": "Upper main court, not the exterior street elevations.",
+    "sill": 5.33,
+    "pitch": 3.34,
+    "openings": [
+      [
+        0.775,
+        1.3
+      ],
+      [
+        3.455,
+        2.24
+      ],
+      [
+        6.135,
+        1.3
+      ]
+    ],
+    "projection": "At floor offset i, y=(634.50−87.725i)/(1+0.22985i), fit on sills 0,1,3,5. Held-out 2,4,6 project to 314.5,147.8,45.5 vs 313,149,47. Head intervals imply approximately 2.0 m, 2.3 m at arches. Widths read at about 495 px across at lowest sill, shrinking by the same denominator. Packed glass overlay using x = 375 − 0.75i + (metres − 3.455) × 495/6.909/(1 + 0.22985i) showed the two outer pairs too close to center. Shifted each outward by 0.125 m. This is a wall-plane check, not a lens calibration.",
+    "roof": 41.09,
+    "laser": "USGS NY_NewYorkCity EPT. 105 class 2 ground samples in park-front strip (court x −14…21, outward 12…16 m), median elevation 34.00 m. Median of 1,987 class 1 samples over 1 m inside shell: 41.09 m above grade. Reserve cells (floor(x/2)+2 floor(out/2)) mod 5 = 1: training median 41.09 m, 413 tests, median absolute error 0.09 m; 91.8% within 0.5 m."
+  },
+  "caveats": [
+    "The upward crop gives neither roof nor ground. Absolute floor indexing and sill datum are inferred from twelve floors and the laser roof. Above the arches the rhythm continues as an estimate; entry below the band is a placeholder, not a surveyed door.",
+    "Side returns simplify the opening pattern; non-court elevations use generated bays. Depth, unlit colors, ornament relief and sash details are estimates. Isolated taller equipment and narrow central high cluster omitted."
+  ]
+}

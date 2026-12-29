@@ -1,0 +1,151 @@
+{
+  "bin": 1033195,
+  "tile": [
+    4825,
+    6155
+  ],
+  "feature": 2708982030,
+  "ring": [
+    [
+      4917,
+      -18447
+    ],
+    [
+      4960,
+      -18423
+    ],
+    [
+      4957,
+      -18418
+    ],
+    [
+      4972,
+      -18409
+    ],
+    [
+      4974,
+      -18412
+    ],
+    [
+      4991,
+      -18403
+    ],
+    [
+      5022,
+      -18457
+    ],
+    [
+      4990,
+      -18475
+    ],
+    [
+      4988,
+      -18472
+    ],
+    [
+      4939,
+      -18500
+    ],
+    [
+      4927,
+      -18497
+    ],
+    [
+      4903,
+      -18454
+    ],
+    [
+      4906,
+      -18448
+    ],
+    [
+      4911,
+      -18445
+    ]
+  ],
+  "bbl": 1012347502,
+  "address": "263 West 86th Street, Manhattan",
+  "identity": "NYC record for 263 W 86 ST at West End Avenue. The matched part of the grouped tile feature has a clipped corner on the avenue, the site of the higher of two distinct tower caps in the laser scan. The Commons description places the view across West End Avenue. Its upload comment instead says West-Park Presbyterian Church; the revised identification agrees with the scan’s octagonal high southwest tower, smaller northwest tower, inset gable and lower porch. The nearby church at 552 West End Avenue has a different footprint and no such pair of towers.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Church_of_St._Paul_and_St._Andrew_tower_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2010-03-21",
+      "license": "CC0 1.0",
+      "sha256": "a1f12e022eda3850df0aaff3ef7e79348ce57b0fb0be30f1e945685bab326a30",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Pale block masonry on a faceted shaft, arched belfry with a dentil cornice. Dark belts and large round lights above two rows of single small arches. Below, a blank shell niche beside a dark fanlight and a circular traceried light, stepped stair slits, and a deep round-headed hood over the side entrance. On West End Avenue a lower porch has circular windows over arched entries and a projecting cornice; above it three arch heads and a single round opening in the recessed pediment. Shorter open belfry cut by the left edge. Receding piers on West 86th Street, mostly hidden."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. Metres along ring edge 0–1 eastward on West 86th Street, positive z toward the street.",
+    "grade": "25 class 2 points at −7<x<0, 2<z<8 give 20.62 m median; use 20.6 m. Ground rises eastward; flatten at the corner.",
+    "roof": "Robust least squares on 4/5 of each selection. Main ridge 24.66 m at z≈−12.02, pitch 0.75. Southwest cap (−3.45,−1.50) apex 41.21 m and smaller cap (−2.94,−21.77) apex 30.06 m. Central porch 12.94 m, east wing 15.68 m. Hip and edge positions approximate.",
+    "validation": "Every fifth return by cloud order held aside. Two-plane fit (1<x<22, −22.5<z<−1.6, h>14): 268 check points, median absolute error 0.067 m. Radial fits, 9 m squares around the caps, heights 36–43 and 24–31 m respectively: 38 and 24 checks, median absolute errors 0.123 and 0.213 m. Checks describe fitted slopes, not octagonal approximation or other roof breaks.",
+    "projection": "Perspective fit with principal point (250,333.5), local eye (−20.102,1.6,9.243), yaw 1.01003 from −z toward +x, upward pitch 0.59625, image rotation −0.12005 radians, focal length 544 px. The cap lip, bell cornice, gable and belt lines constrain pose; not an EXIF position.",
+    "controls": "Source (u,v) to projected packed center or crest (u,v), pixels from top left; descriptive, not independent. Shifted west stair lights out to porch plane and raised side hood after overlay.",
+    "pixels": {
+      "upperRoundSW": [
+        235,
+        124,
+        236,
+        124
+      ],
+      "upperRoundW": [
+        190,
+        140,
+        183,
+        138
+      ],
+      "upperRoundS": [
+        280,
+        144,
+        282,
+        146
+      ],
+      "niche": [
+        274,
+        397,
+        275,
+        397
+      ],
+      "westFan": [
+        195,
+        410,
+        195,
+        412
+      ],
+      "southRosette": [
+        338,
+        410,
+        338,
+        409
+      ],
+      "porchRound": [
+        80,
+        470,
+        80,
+        468
+      ],
+      "pediment": [
+        83,
+        310,
+        84,
+        308
+      ],
+      "sideHood": [
+        360,
+        419,
+        365,
+        416
+      ]
+    }
+  },
+  "caveats": [
+    "Partial street elevations. The frame cuts the belfry roof, left bays, lower doors and much of the side wall. North tower details, full porch rhythm, side recesses and unseen facets extrapolated. Rear and east wing are massing only.",
+    "Moulding depths, carving, light patterns and door leaves schematic. The 2010 photo does not establish current condition. Site coordinates in Commons are approximate and do not match the fitted eye."
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "bin": 1016240,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 33437540,
+  "ring": [
+    [
+      2574,
+      -6543
+    ],
+    [
+      2554,
+      -6506
+    ],
+    [
+      2598,
+      -6482
+    ],
+    [
+      2618,
+      -6518
+    ]
+  ],
+  "bbl": 1008500004,
+  "address": "153 Fifth Avenue, Manhattan",
+  "identity": "NYC BIN 1016240, BBL 1008500004, is the 1894 record at 153 5 AVENUE. The Commons category and the center transom say 155. The city ring spans this frontage: no separate 155 shell between this record and the adjoining much taller 149 on the south. Facing east between East 21st and 22nd, the similar-height left neighbor and tall right party wall match the photo and 28/62 m neighboring map features. Three projecting bands and steep upper slope coincide with the laser returns. The rounded Commons object point is about 70 m west of the wall and not a footprint control.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Scribner-building.jpg",
+      "credit": "Americasroof at English Wikipedia; rectified by Waterborough, 2019-03-23",
+      "date": "2008-10",
+      "license": "CC BY-SA 3.0",
+      "sha256": "fcc4596c62aea8569a5476faa63f88ac5baa7814563edac5f8c8530dc48df6d4",
+      "size": [
+        500,
+        789
+      ],
+      "observed": "Warm pale masonry. Narrow outer bays around three wide tripartite bays. Tall openings across two stories with dark iron rails; carved balustrade, central brackets, fluted short piers above. Three dark lower openings with a wood-toned door in the middle. Two small transoms over the outside openings. Deep toothed cornice, dark steep roof, low outer pediments with round ornaments, tall pedimented central dormer.",
+      "controlsXHeightUV": [
+        [
+          0,
+          0,
+          5,
+          772
+        ],
+        [
+          19.036,
+          0,
+          494,
+          772
+        ],
+        [
+          0,
+          22.73,
+          22,
+          151
+        ],
+        [
+          19.036,
+          22.73,
+          474,
+          151
+        ],
+        [
+          0,
+          6.75,
+          11,
+          588
+        ],
+        [
+          19.036,
+          6.75,
+          489,
+          588
+        ],
+        [
+          0,
+          10.6,
+          14,
+          481
+        ],
+        [
+          19.036,
+          10.6,
+          485,
+          481
+        ]
+      ],
+      "doubleLightBoundsPx": [
+        [
+          129,
+          289,
+          188,
+          454
+        ],
+        [
+          218,
+          289,
+          279,
+          454
+        ],
+        [
+          309,
+          289,
+          370,
+          454
+        ]
+      ],
+      "centerDoorBayPx": [
+        216,
+        664,
+        279,
+        772
+      ]
+    }
+  ],
+  "fit": {
+    "frame": "x in metres toward East 21st along the 19.036 m façade; depth positive into the lot. Sidewalk at model y = -0.68.",
+    "photo": "Least-squares planar map with wall limits and three laser course heights. Added intermediate bands after the four-corner fit put the lower cornice too low. The tall left opening projects to (129.0,289.2)–(187.8,454.3); right short upper opening projected about 3 px left, so shifted outer bays 5–8 cm. Mansard heights follow the scan rather than extending the rectified wall.",
+    "laser": "USGS NY_NewYorkCity. Median of 93 class-2 returns 1–6 m ahead and x=0–19: 12.69 m. Leading bands near 6.75, 10.6 and 22.73 m above grade; steep apron to 29.15 m at depth 1.69. Four roof planes rise inward from about 27.8 m to 28.64 m.",
+    "subsets": "Interior depression x=7.5–11.8, d=8.3–12: 33 returns, median 22.93 m. High patches at front left and right: 12 at 30.50 m median and 6 at 30.65 m. Rear ledges at depth 21.4–22.4: 15 at 10.54 m and 8 at 6.34 m.",
+    "check": "Against the packed mesh, x=1–17.5 and 2<depth≤22: 553 returns, median absolute error 0.08 m; 88.2% within 0.5 m. In-sample diagnostic, not holdout accuracy."
+  },
+  "caveats": [
+    "The door number differs from the parcel address; the Commons coordinate alone would miss the site.",
+    "The 2008 view does not establish present finishes. Vehicles and a sign obscure the foot. Jamb depths, rail pattern and sculpture simplified; no lettering.",
+    "Rear ledge limits and the court edges are inferred, especially at depth 19–21 where returns are sparse. Rear and party walls plain."
+  ]
+}

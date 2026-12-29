@@ -1,0 +1,170 @@
+{
+  "bin": 1089271,
+  "tile": [
+    4826,
+    6157
+  ],
+  "feature": 291853740,
+  "ring": [
+    [
+      8536,
+      -9427
+    ],
+    [
+      8513,
+      -9445
+    ],
+    [
+      8504,
+      -9433
+    ],
+    [
+      8508,
+      -9430
+    ],
+    [
+      8495,
+      -9413
+    ],
+    [
+      8509,
+      -9401
+    ],
+    [
+      8523,
+      -9418
+    ],
+    [
+      8527,
+      -9415
+    ]
+  ],
+  "bbl": 1013730001,
+  "address": "Strecker Memorial Laboratory, Southpoint Park, Roosevelt Island, Manhattan",
+  "identity": "No numbered address on this NYC footprint; the lot covers more than the laboratory. The uniquely broad bar of the T matches the named three-bay front, with short return at image left. The lower gabled tail in the laser section resolves the opposite orientation. OSM way 284882461; city outline offset by about two grid units at the east corner.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Strecker_Memorial_Laboratory.jpg",
+      "sha256": "799e24edfff5d2b96e8f7d6ad6d915d15b6dab7a4fd494aa02838e240c3616c5",
+      "credit": "Autopilot",
+      "date": "2010-12-04",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        960,
+        640
+      ],
+      "observed": "Post-renovation view: blue paired gate in a red round arch, two white lights, tablet above. Gray coursed stone, red bands breaking into eight quoined flat-headed window surrounds with dark green divided upper lights. Heavy red dentilled cornice. The left return has two large round heads, one over a tall recessed stack. Grass hides the threshold, work barriers obscure the side base.",
+      "controlsPx": [
+        [
+          235,
+          29
+        ],
+        [
+          811,
+          54
+        ],
+        [
+          814,
+          542
+        ],
+        [
+          236,
+          556
+        ]
+      ],
+      "aperturesPx": [
+        [
+          329,
+          394,
+          374,
+          475
+        ],
+        [
+          689,
+          395,
+          730,
+          473
+        ],
+        [
+          329,
+          267,
+          375,
+          345
+        ],
+        [
+          511,
+          270,
+          554,
+          346
+        ],
+        [
+          688,
+          272,
+          729,
+          345
+        ],
+        [
+          329,
+          113,
+          373,
+          201
+        ],
+        [
+          510,
+          117,
+          554,
+          205
+        ],
+        [
+          687,
+          123,
+          729,
+          208
+        ],
+        [
+          490,
+          425,
+          573,
+          469
+        ],
+        [
+          468,
+          361,
+          596,
+          377
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "axes": [
+      2.5,
+      6.55,
+      10.68
+    ],
+    "windows": [
+      [
+        1.76,
+        3.65
+      ],
+      [
+        4.82,
+        6.61
+      ],
+      [
+        8.16,
+        10.2
+      ]
+    ],
+    "cornice": 12.03,
+    "well": 10.65,
+    "ridge": 7.65,
+    "slope": 0.54,
+    "method": "Front-plane controls from extrapolating outer corners to cap and hidden grade. Aperture boxes in image pixels, bottom to top then arch crown to spring and tablet; side depth by foreshortened proportions only.",
+    "laser": "USGS NYC lidar. Local x along front, d inward. Class 2 median 2.56 m from 34 returns in x=0–13 d=−4–0; class 1 rim 38 samples (x=0–13 d=−0.8–0.1, elevation >13), median 12.03 m above grade. Well x=3.5–10 d=1–6 median 10.65 m, 98 returns. Gable section 7.65−0.54|x−6.5|, median absolute residual 0.06 m for 147 returns x=2.6–10.5 d=10–16 elevation >7; 90th percentile 0.46 m. In-sample checks."
+  },
+  "caveats": [
+    "Unseen faces simplified. Gable starts at the mapped shoulders; the scan shows the high band extending farther back. High isolated rooftop plant and appurtenances omitted.",
+    "Recess depths, colors, coursing, gate foot and cornice relief estimated. No exact tablet lettering or current condition inferred."
+  ]
+}

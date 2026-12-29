@@ -1260,6 +1260,68 @@ references, not embedded images; individual links, fit limits and credits:
 - Our Lady of Pity: Jpangili94, 2016-10-16, CC BY-SA 4.0
   (surveys/5113291.json).
 - Voorlezer's House: Dmadeo, 2007-12-03, CC BY-SA 4.0 (surveys/5161873.json).
+- 8 Beekman Street: Beyond My Ken, 2012-01-31, CC BY-SA 4.0
+  (surveys/1001355.json).
+- 611 Broadway: Tony Hisgett, 2011-09-18, CC BY 2.0 (surveys/1008240.json).
+- 425 Lafayette Street: Beyond My Ken, 2011-03-16, CC BY-SA 4.0
+  (surveys/1008774.json).
+- 153 Fifth Avenue: Americasroof at English Wikipedia; rectified by
+  Waterborough, 2019-03-23, 2008-10, CC BY-SA 3.0 (surveys/1016240.json).
+- 44 Union Square: Beyond My Ken, 2010-08-10, CC BY-SA 4.0
+  (surveys/1017839.json).
+- 207 East 32nd Street: Beyond My Ken, 2011-03-04, CC BY-SA 4.0
+  (surveys/1020079.json).
+- Congregation Rodeph Sholom: Jim.henderson, 2011-05-24, CC0 1.0
+  (surveys/1031230.json).
+- 333 Central Park West: Sammetsfan, 2012-06-06, CC BY-SA 3.0
+  (surveys/1031645.json).
+- 263 West 86th Street: Jim.henderson, 2010-03-21, CC0 1.0
+  (surveys/1033195.json).
+- 205 West 89th Street: Jim.henderson, 2013-02-10, CC0 1.0
+  (surveys/1033308.json).
+- 235 East 73rd Street: Deansfa, 2019-01-05, CC BY-SA 4.0
+  (surveys/1043992.json).
+- 31 Central Park North: Jim.henderson, 2008-05-24, Public domain (released by
+  the photographer) (surveys/1051394.json).
+- 550 Cathedral Parkway: Mark Frank and Chloe Carli (Wikis Take Manhattan),
+  2008-10-04, CC BY-SA 3.0 (surveys/1056719.json).
+- 250 Riverside Drive: Deansfa, 2017-12-25, CC BY-SA 4.0
+  (surveys/1057065.json).
+- 305 Riverside Drive: Deansfa, 2018-01-13, CC BY-SA 4.0
+  (surveys/1057187.json).
+- 59 West 12th Street: Bjeffway, 2011-04-14, CC0 1.0 (surveys/1066992.json).
+- 321 East 73rd Street: WestportWiki; file straightened and color adjusted by
+  -kan-fan- on 2020-05-06, 2013-01-22, CC BY-SA 3.0 (surveys/1076316.json).
+- 222 West 45th Street: Ajay Suresh, 2019-07-15, CC BY 2.0
+  (surveys/1080841.json).
+- 985 Park Avenue: Deansfa, 2017-12-16, CC BY-SA 4.0 (surveys/1087728.json).
+- Strecker Memorial Laboratory: Autopilot, 2010-12-04, CC BY-SA 3.0
+  (surveys/1089271.json).
+- Saint Jerome Catholic Church: Jim.henderson, 2011-01-19, CC0 1.0
+  (surveys/2097032.json).
+- Brooklyn Borough Hall: Ad Meskens, 2009-07-31, Attribution only (Ad
+  Meskens); also offered under CC BY-SA 3.0 and GFDL (surveys/3000256.json).
+- Cathedral of Our Lady of Lebanon: Jim.henderson, 2009-10-11, CC0 1.0
+  (surveys/3002076.json).
+- 480–482 Nostrand Avenue: Onorland, 2012-09-30, CC BY-SA 3.0
+  (surveys/3052609.json).
+- Macon Street at Nostrand Avenue: Jim.henderson, 2010-07-03, CC0 1.0
+  (surveys/3053009.json).
+- 419 McDonald Avenue: Jim.henderson, 2008-08-24, Public domain (PD-self)
+  (surveys/3124536.json).
+- Union Temple, Eastern Parkway: Jim.henderson, 2012-11-17, CC0 1.0
+  (surveys/3259310.json).
+- Our Lady of Victory Church: Jim.henderson, 2011-05-26, CC0 1.0
+  (surveys/3335288.json).
+- Litchfield Villa: Rhododendrites, 2021-07-11, CC BY-SA 4.0
+  (surveys/3339260.json).
+- Robert F. Kennedy Community High School: Tdorante10, 2021-09-12, CC BY-SA
+  4.0 (surveys/4147452.json).
+- 89-31 161st Street: jim.henderson, 2012-09-27, CC BY-SA 3.0
+  (surveys/4208869.json).
+- 88-40 164th Street: DanTD, 2013-06-10, CC BY-SA 3.0 (surveys/4210048.json).
+- Staten Island Borough Hall: Jim.henderson, 2008-06, Public domain (author
+  release) (surveys/5000063.json).
 
 Photographs above are on Wikimedia Commons unless otherwise noted.
 https://creativecommons.org/publicdomain/zero/1.0/

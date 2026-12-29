@@ -1,0 +1,65 @@
+{
+  "bin": 1017839,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 33404480,
+  "ring": [
+    [
+      2799,
+      -5526
+    ],
+    [
+      2772,
+      -5479
+    ],
+    [
+      2845,
+      -5439
+    ],
+    [
+      2844,
+      -5436
+    ],
+    [
+      2858,
+      -5428
+    ],
+    [
+      2885,
+      -5478
+    ]
+  ],
+  "bbl": 1008720078,
+  "address": "44 Union Square, Manhattan",
+  "fit": {
+    "well": 14.14,
+    "ridge": 18.11,
+    "shoulder": 20.93,
+    "hall": 17.99,
+    "rear": 16.89,
+    "ledge": 20.25,
+    "high": 25.51,
+    "end": 19.37
+  },
+  "identity": "The Commons description locates the former Tammany Hall at East 17th Street and Park Avenue South, looking from Union Square. The open intersection is on the left, an attached higher neighbor on the right. The city footprint for 44 Union Square (BIN 1017839, BBL 1008720078) matches this corner and the six-vertex tile shell. Its 24.53 m west front runs north to south; city exterior data also identify clinker brick and stone.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Tammany_Hall_Union_Square.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2010-08-10",
+      "license": "CC BY-SA 4.0",
+      "sha256": "b96db4c4ba83e1efe1ad6eb58c4b79e68086150e612c22fe60ad56a57b72baf6",
+      "size": [
+        960,
+        732
+      ],
+      "observed": "Looking from Union Square: red masonry above shops; two ranks of seven dark, gridded openings. Pale corner blocks; three central bays behind round shafts between square pilasters, with a taller stone surround at center. Deep repeating frieze, pierced parapet, pitched roof and pediment with roundel and swags. Banners, cars and saplings obscure parts of the lower row and grade."
+    }
+  ],
+  "caveats": [
+    "Historical upper facade, not a depiction of the later glass roof addition. The city record reports six floors and 26.5 m, not the three visible levels of 2010. The laser profile includes a high rear volume; its date relative to the photo is not inferred from the returns.",
+    "Ground-floor wall planning and existing shops retained; no tenant reconstruction. Obscured lights, depths, sash divisions and carved details simplified. The long side is not photo fitted. Vertical edge changes and roof extents are approximations."
+  ]
+}

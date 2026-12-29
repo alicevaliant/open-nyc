@@ -1,0 +1,268 @@
+{
+  "bin": 1031230,
+  "tile": [
+    4825,
+    6155
+  ],
+  "feature": 2693028940,
+  "ring": [
+    [
+      5978,
+      -17208
+    ],
+    [
+      6061,
+      -17163
+    ],
+    [
+      6063,
+      -17166
+    ],
+    [
+      6069,
+      -17162
+    ],
+    [
+      6081,
+      -17184
+    ],
+    [
+      6086,
+      -17181
+    ],
+    [
+      6105,
+      -17215
+    ],
+    [
+      6074,
+      -17233
+    ],
+    [
+      6069,
+      -17223
+    ],
+    [
+      6006,
+      -17258
+    ]
+  ],
+  "bbl": 1011970020,
+  "address": "7 West 83rd Street, Manhattan",
+  "identity": "NYC 7 W 83 ST on lot 1011970020 has the stepped east return of feature 2693028940. City front from [5978,-17210] to [6061,-17165] differs by two grid units from the map. The photograph names the synagogue, looks north across 83rd and shows recessed east end, symmetric wings and high center consistent with the laser profile.",
+  "sources": [
+    {
+      "credit": "Jim.henderson",
+      "date": "2011-05-24",
+      "license": "CC0 1.0",
+      "size": [
+        960,
+        760
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:Rodeph_Sholom_7_W83_jeh.jpg",
+      "sha256": "a58f2dca5794aa95af99469f7111bf1df21850f638cd13e11a0ece9744576c41",
+      "observed": "Light stone front. Three tall recessed round arches with dark paired screens, moulded rims, bundled shafts, foliate caps, radial relief blocks and low dark railings. Arched entry on either side; right has lamps, steps and a curved canopy on posts. Three columns of small dark windows in three tiers on each wing. Diamond band above inscription.",
+      "registration": "Approximate least-squares homography, preview pixels from upper left. Street and wing limits estimated under foliage. Refitted with right window sills and pier tops after initial overlay shifted the right lights left. Crown marks rectify near (13.0,12.6), (19.7,13.1), (27.3,13.6) m. Regularized spacing, spring at 10.32 m and clear radius 2.57 m. Crown marks include trim and differ in height by a metre across row; not a survey of individual stones.",
+      "wallXYtoPixels": [
+        [
+          0,
+          0,
+          68,
+          654
+        ],
+        [
+          9,
+          0,
+          143,
+          669
+        ],
+        [
+          33.5,
+          0,
+          559,
+          711
+        ],
+        [
+          42.73,
+          0,
+          927,
+          742
+        ],
+        [
+          0,
+          19.4,
+          74,
+          235
+        ],
+        [
+          9,
+          19.4,
+          148,
+          213
+        ],
+        [
+          33.5,
+          19.4,
+          541,
+          68
+        ],
+        [
+          42.73,
+          19.4,
+          832,
+          -55
+        ],
+        [
+          10.3,
+          10.32,
+          170,
+          424
+        ],
+        [
+          17.05,
+          10.32,
+          246,
+          406
+        ],
+        [
+          23.9,
+          10.32,
+          356,
+          380
+        ],
+        [
+          30.7,
+          10.32,
+          496,
+          349
+        ],
+        [
+          38.25,
+          4.55,
+          710,
+          551
+        ],
+        [
+          38.25,
+          0.51,
+          735,
+          712
+        ],
+        [
+          40.86,
+          15.82,
+          774,
+          101
+        ],
+        [
+          40.86,
+          12.04,
+          786,
+          238
+        ],
+        [
+          40.86,
+          8.25,
+          800,
+          393
+        ]
+      ],
+      "crownMarksPx": [
+        [
+          199,
+          354
+        ],
+        [
+          292,
+          320
+        ],
+        [
+          423,
+          272
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "lights": [
+      13.3,
+      20.13,
+      26.96
+    ],
+    "terrace": 23.37,
+    "hall": 29.72,
+    "west": 27.49,
+    "tower": 39.12,
+    "laser": "USGS NY_NewYorkCity EPT, metres. Local x east along West 83rd and depth positive into lot. Median grade 29.30 from 227 class 2 points at x 0\u201339, 1\u20136 m outside (10th\u201390th 28.83\u201329.74). Class 1 medians above grade; samples [left,right,near,far,count,median,MAD].",
+    "samples": [
+      [
+        7,
+        40,
+        7.5,
+        24,
+        1263,
+        29.72,
+        0.08
+      ],
+      [
+        6,
+        41,
+        4.3,
+        6,
+        118,
+        23.37,
+        0.07
+      ],
+      [
+        1,
+        4.5,
+        8,
+        20,
+        101,
+        27.49,
+        0.06
+      ],
+      [
+        41.4,
+        47.8,
+        13.5,
+        16.5,
+        38,
+        39.12,
+        0.05
+      ],
+      [
+        42.6,
+        47.3,
+        21.5,
+        25,
+        41,
+        28.3,
+        0.11
+      ],
+      [
+        34,
+        40.5,
+        27.2,
+        29.8,
+        42,
+        33.56,
+        0.51
+      ],
+      [
+        42.4,
+        47.7,
+        28.6,
+        30.2,
+        20,
+        10.98,
+        0.02
+      ]
+    ],
+    "profile": "Street strip: wing crests near 19.4 m then 24.5 m at 1.5 m depth, middle rises from about 24.5 to 28.1 at x=21. Gable and setback widths rounded from 1 m bins."
+  },
+  "caveats": [
+    "Partial West 83rd Street elevation, not a complete exterior. Tree cover hides parts of both wings, high parapet and left door. Wing rhythm and left portal mirrored where hidden. No inscription, ceremonial carving or interior reconstructed.",
+    "Approximated mouldings, metalwork, canopy depth, roof transitions and rear wing outline. Flat viewer grade; scan includes higher localized returns not characterized as roof planes."
+  ]
+}

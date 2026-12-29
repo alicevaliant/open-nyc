@@ -1,0 +1,164 @@
+{
+  "bin": 1066992,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 2487736000,
+  "ring": [
+    [
+      1289,
+      -5370
+    ],
+    [
+      1353,
+      -5335
+    ],
+    [
+      1354,
+      -5338
+    ],
+    [
+      1364,
+      -5356
+    ],
+    [
+      1356,
+      -5360
+    ],
+    [
+      1371,
+      -5387
+    ],
+    [
+      1321,
+      -5414
+    ],
+    [
+      1311,
+      -5397
+    ],
+    [
+      1318,
+      -5394
+    ],
+    [
+      1312,
+      -5382
+    ],
+    [
+      1299,
+      -5389
+    ]
+  ],
+  "bbl": 1005767502,
+  "address": "59 West 12th Street, Manhattan",
+  "identity": "The Commons address matches the single matched 1931 apartment shell on BBL 1005767502. Its 33.01 m long south face is 9.52 to 9.75 m from the mapped West 12th Street centerline; the city outline has two rear recesses. The photograph shows the tall, offset crown with a lower companion on the right, in agreement with the scan.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:59_West_12th_Street_NYC.jpg",
+      "credit": "Bjeffway",
+      "date": "2011-04-14",
+      "license": "CC0 1.0",
+      "sha256": "d53b010b19d03a6943cc8a125e6c7ebd7d39b197976b0ecbe27efe6b2e8f88b6",
+      "size": [
+        500,
+        752
+      ],
+      "observed": "Looking up from across West 12th, mostly the eastern part. Pale brown brick; a geometric stone frieze over paired ground lights, then four stacks of pale-framed triples with wider middle lights. A narrow single separates those stacks from another triple toward the left. Two grilles at the fourth tier. The horizontal band above the ninth tier gives way to tall narrow piers and singles. Terraces rise to a panelled asymmetric tower with a small high window."
+    }
+  ],
+  "fit": {
+    "bays": [
+      3.5,
+      8.45,
+      12.35,
+      16,
+      20.58,
+      25.45,
+      30.36
+    ],
+    "roofs": {
+      "low": 27.64,
+      "belt": 33.35,
+      "shoulder": 39.75,
+      "crown": 60.8,
+      "paired": 55.26,
+      "west": 36.78,
+      "east": 46.19,
+      "rear": 50.12
+    },
+    "laser": "USGS NY_NewYorkCity, metres above median 7.95 m of 111 class 2 points 1–6 m out from frontage; halves 7.85 / 8.02. Rectangles [left,right,insetStart,insetEnd,count,median] from the street-left corner. Heights summarize roof interiors, not a validation of terrace edges.",
+    "samples": [
+      [
+        1,
+        7,
+        0.1,
+        0.9,
+        11,
+        27.64
+      ],
+      [
+        14,
+        28,
+        0.1,
+        0.9,
+        29,
+        33.35
+      ],
+      [
+        17,
+        28,
+        1.6,
+        2.8,
+        32,
+        39.75
+      ],
+      [
+        18,
+        23,
+        5,
+        13,
+        106,
+        60.8
+      ],
+      [
+        24.8,
+        28,
+        5,
+        8,
+        24,
+        55.26
+      ],
+      [
+        29.8,
+        31.5,
+        6,
+        9,
+        10,
+        46.19
+      ],
+      [
+        6,
+        12,
+        6,
+        14,
+        116,
+        36.78
+      ],
+      [
+        19,
+        27,
+        15,
+        21,
+        131,
+        50.12
+      ]
+    ],
+    "projection": "Pinhole rectification of right-hand window centers with an assumed 3.22 m pitch, relative to the east seam. Four lower triples [70,640], [165,637], [285,629], [425,620] project near [70,642], [168,636], [287,629], [427,621]. At tier 6 [115,380], [192,363], [281,342], [383,318] compare with [114,383], [191,364], [282,344], [385,319]. Near the crown, the projected corners are about 10 px higher than the photo, so the terrace depths are approximate."
+  },
+  "caveats": [
+    "Commons dates the work 14 April 2011, the edit date; EXIF generation says 18 March 2005. Capture date uncertain.",
+    "Partial elevation. The hoarding hides the entrance and sill level. Lower pairs, westward rhythm beyond the crop, upper setbacks and sash depths are inferred. No entrance reconstruction; sides and rear massing only. Roof boxes simplify mixed and sparse returns, including the rear steps."
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "bin": 1001355,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 2780932282,
+  "ring": [
+    [
+      -539,
+      568
+    ],
+    [
+      -476,
+      647
+    ],
+    [
+      -433,
+      603
+    ],
+    [
+      -477,
+      548
+    ]
+  ],
+  "bbl": 1001010001,
+  "address": "8 Beekman Street, Manhattan",
+  "identity": "NYC record 1001355 lists 8 Beekman Street, 1886, 11 floors. The Commons description identifies the same full block by its 38 Park Row and 145 Nassau addresses. From the recorded camera northwest of the acute corner, Park Row is at left and Beekman at right. The recess over the right-hand portal matches the low central roof cut on Beekman. The matching OSM way 278093228 and the city polygon cover 95% and 98% of one another.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Potter_Building.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2012-01-31",
+      "license": "CC BY-SA 4.0",
+      "sha256": "b44e5baf3295874387bc67bb10bb00907f39942066c9bc78588c8671c03211c8",
+      "size": [
+        500,
+        784
+      ],
+      "observed": "Five paired bays on Park Row; three near pairs on Beekman, a taller pedimented entrance under a slot and a foreshortened second wing. Dark two-storey base with triangles above paired lights; red upper piers, corbelled cornice below two upper tiers and narrow pointed roof crests. Fluted round corner continues to a stepped finial.",
+      "controlsPx": "Estimated lower left, lower right, upper right, upper left at nominal 49.5 m, including extrapolated corners. Park Row 29.48 m: (23,763) (257,777) (256,47) (59,223); Beekman 45.73 m: (257,777) (474,756) (431,282) (256,47).",
+      "comparison": "Projected paired sash extents and bands back onto each plane. Shifted leftmost Park Row bay right and refined Beekman spacing. The 40.2 m cornice projects near (228,180) on Park Row, close to the dark edge; the projected base cap at (225,581) is about 4 px below the edge there. Beekman is less certain: at (329,582) the seam lands roughly 12 px high. Keep continuous floors rather than warp at the corner."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. Metres from Park Row along Beekman (x), depth into block (d).",
+    "grade": "Class 2, d −6 to 0 across Beekman: 245 returns, median 11.64 m (Park Row 123, 11.91 m); use Beekman throughout on flat sidewalk.",
+    "validation": "Classes 1 and 17; reserve every fifth scan index. Zone rows [x0,x1,d0,d1,train count,median height above grade,test count,test median absolute error,number within 0.5 m]. Evaluate interior heights, not breaks or parapets.",
+    "zones": [
+      [
+        6,
+        20,
+        1,
+        3,
+        74,
+        49.55,
+        17,
+        0.17,
+        14
+      ],
+      [
+        7,
+        11,
+        3,
+        11,
+        71,
+        49.54,
+        18,
+        0.07,
+        15
+      ],
+      [
+        12,
+        16,
+        4,
+        10,
+        57,
+        52.43,
+        12,
+        0.15,
+        10
+      ],
+      [
+        12,
+        23,
+        15,
+        23,
+        209,
+        48.73,
+        57,
+        0.28,
+        36
+      ],
+      [
+        23,
+        26.5,
+        1,
+        4.8,
+        25,
+        16.55,
+        7,
+        0.16,
+        6
+      ],
+      [
+        25.6,
+        28,
+        14,
+        20,
+        26,
+        11.56,
+        9,
+        0.05,
+        9
+      ],
+      [
+        29,
+        43,
+        1,
+        6,
+        147,
+        50.06,
+        34,
+        0.06,
+        31
+      ],
+      [
+        35,
+        42,
+        9,
+        11.5,
+        37,
+        47.24,
+        8,
+        0.04,
+        6
+      ],
+      [
+        34,
+        42,
+        13,
+        19,
+        97,
+        48.17,
+        24,
+        0.14,
+        24
+      ],
+      [
+        37,
+        41,
+        22,
+        26,
+        30,
+        47.27,
+        9,
+        0.06,
+        7
+      ],
+      [
+        30,
+        32.7,
+        13,
+        25,
+        65,
+        50.89,
+        19,
+        0.07,
+        19
+      ]
+    ],
+    "openings": [
+      [
+        6.5,
+        9.99
+      ],
+      [
+        11.85,
+        14.5
+      ],
+      [
+        15.93,
+        18.53
+      ],
+      [
+        19.95,
+        22.53
+      ],
+      [
+        23.94,
+        26.58
+      ],
+      [
+        27.91,
+        30.54
+      ],
+      [
+        31.85,
+        34.41
+      ],
+      [
+        35.89,
+        38.48
+      ],
+      [
+        40.99,
+        43.25
+      ],
+      [
+        44.15,
+        46.85
+      ]
+    ],
+    "parkCenters": [
+      2.72,
+      8.5,
+      14.65,
+      20.7,
+      26.4
+    ],
+    "beekCenters": [
+      4.55,
+      11.16,
+      17.7,
+      30.35,
+      36.31,
+      42.38
+    ],
+    "layout": "Centres in metres from each frontage’s left end. Sill and head pairs above grade; lower shop lights separate. Model two street elevations only."
+  },
+  "caveats": [
+    "Upper trim and corner profile simplified; window rhythm repeated into shadow and especially uncertain across the far Beekman wing. Shop glazing schematic, no commercial artwork. No photo fit of Nassau, rear or court walls.",
+    "Roof steps generalize mixed returns; some deck samples at the back have larger residuals. Court extents and small rooftop structures approximate. Street flattened; photo and laser survey are not contemporaneous."
+  ]
+}
