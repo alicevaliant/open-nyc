@@ -18,7 +18,7 @@ Try the [East River](https://alicevaliant.github.io/open-nyc/#tour=river) at **S
 
 Fly north along [Central Park West](https://alicevaliant.github.io/open-nyc/#tour=west) or south along [Fifth Avenue](https://alicevaliant.github.io/open-nyc/#tour=east). Pick a landmark or drag the slider to choose a view. The camera stays where you leave it. Press **Esc** or drag the scene to take over the camera.
 
-Select a screenshot to open that view. Use the sun menu for **Sunset** or **Night**. The hosted subway view uses a saved sample; run locally for live feeds.
+Select a screenshot to open that view. Use the sun menu for **Sunset**, **Night** or **After rain**. The hosted subway view uses a saved sample; run locally for live feeds.
 
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) via OpenFreeMap. Aerial textures adapted from NYC OTI, 2024 (CC BY 4.0). [Sources and licenses](public/NOTICE.txt).
 
@@ -26,9 +26,9 @@ Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright
 
 Use Node.js 22.12+ and a browser with WebGL 2. No map key is needed. The map opens directly in 3D.
 
-**Rendering:** The viewer limits rendering to about 30 fps, 900,000 pixels, ten city tiles and a single render pass, and uses a nonblocking WebGL fence before submitting another frame. It stops on context loss, failed synchronization, or a fence still pending after two seconds. This cannot interrupt a draw already executing on the device. These limits do not guarantee driver stability.
+**Rendering:** The viewer limits rendering to about 30 fps, 900,000 pixels, ten city tiles and a single render pass, and uses a nonblocking WebGL fence before submitting another frame. **After rain** is the exception at street level: it first draws the city from beneath the pavement at half size for the reflections. The two pictures share the 900,000 pixels, and the second waits for the first to finish. It stops on context loss, failed synchronization, or a fence still pending after two seconds. This cannot interrupt a draw already executing on the device. These limits do not guarantee driver stability.
 
-The camera can climb to 1,550 m. Distance reduces detail rather than adding fog: nearby façades have individual panes and trim, distant ones use floor bands and then an average window tint. At street level, solid walls can hide whole blocks from the renderer. Walking, picking and landings still use the full local building index. The renderer installs at most one completed city tile per frame. During sustained slow movement it can reduce each image dimension to 87.5% and then 75% of the normal budget. Stopping restores full resolution.
+The camera can climb to 1,550 m. Distance reduces detail rather than adding fog: nearby façades have individual panes and trim, distant ones use floor bands and then an average window tint. After dark, distant windows gather into small groups of lights that stay fixed to their building. At street level, solid walls can hide whole blocks from the renderer. Walking, picking and landings still use the full local building index. The renderer installs at most one completed city tile per frame. During sustained slow movement it can reduce each image dimension to 87.5% and then 75% of the normal budget. Stopping restores full resolution.
 
 ```sh
 npm ci
@@ -47,7 +47,7 @@ Surface parking lots follow the city’s 2022 outlines. Fly low to see painted b
 
 Other illustrated storefronts are still on their blocks, without landmark pins. The exteriors draw on references from different years and don’t necessarily show current tenants.
 
-Shop windows have displays based on the kind of business. A bakery might have trays of bread; a grocery might have fruit crates. Like the stoops, ironwork and fire escapes on nearby buildings, these are illustrations unless a specific detail is documented in `blocks/`.
+Shop windows have displays based on the kind of business. A bakery might have trays of bread; a grocery might have fruit crates. Like the stoops, ironwork and fire escapes on nearby buildings, these are illustrations unless a specific detail is documented in `blocks/`. So are the shelves behind ordinary shop glass and the lit rooms upstairs at night.
 
 ## Midtown, Downtown and the East River
 
@@ -83,7 +83,7 @@ A green label with **Walk →** takes you from an aerial property view to a chec
 
 Search by park name or NYC Parks ID, for example [B032](https://alicevaliant.github.io/open-nyc/#park=B032) for Fort Greene Park. The 2,061 property outlines in the directory are management boundaries, not an inventory of public entrances or grass. A property can include water, buildings or an operations yard. The inset highlights the selected property; the camera aims at its largest piece. Beyond the hand-built walks, detail depends on available map tiles and records. Court equipment follows mapped sports fields. Fountains, baskets and a small sample of benches use city point records where they fit the ground, not a guarantee of access or working equipment.
 
-Near the street, buildings, bridges and trees cast shadows. **Sunset** lengthens them; **Night** switches to local lights. The viewer projects nearby geometry into a 320 m depth map on the CPU. This keeps one city rendering pass. Shadows fade near the map edge and at altitude. Neither the sun angle nor canopy density simulates a specific date.
+Near the street, buildings, bridges and trees cast shadows. **Sunset** lengthens them; **Night** switches to local lights. **After rain** is Night with a wet street: puddles and asphalt reflect the signs, windows and signals around you. The viewer projects nearby geometry into a 320 m depth map on the CPU. This keeps one city rendering pass. Shadows fade near the map edge and at altitude. Neither the sun angle nor canopy density simulates a specific date.
 
 The Bushwick, Ridgewood and Harlem surveys follow groups of 2020 NYC neighborhood tabulation areas, including overlap with the uptown work. They cover mapped features, not an individual review of every building. To rebuild after the base inventories, run `python3 scripts/district-areas.py`, `python3 scripts/district-records.py`, `node scripts/neighborhoods.js --districts`, `node scripts/district-streets.js` and `node scripts/district-trees.js`. For park records run `python3 scripts/parks-index.py`, `node scripts/park-views.js` and `python3 scripts/amenities.py` in that order. See [source notes](public/NOTICE.txt).
 
