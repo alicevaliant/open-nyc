@@ -1,0 +1,151 @@
+{
+  "bin": 2082401,
+  "tile": [
+    4834,
+    6152
+  ],
+  "feature": 2848306670,
+  "ring": [
+    [
+      41365,
+      -30721
+    ],
+    [
+      41374,
+      -30690
+    ],
+    [
+      41375,
+      -30691
+    ],
+    [
+      41376,
+      -30689
+    ],
+    [
+      41379,
+      -30689
+    ],
+    [
+      41389,
+      -30693
+    ],
+    [
+      41386,
+      -30707
+    ],
+    [
+      41390,
+      -30708
+    ],
+    [
+      41387,
+      -30721
+    ],
+    [
+      41382,
+      -30719
+    ],
+    [
+      41381,
+      -30724
+    ],
+    [
+      41379,
+      -30724
+    ],
+    [
+      41379,
+      -30725
+    ]
+  ],
+  "bbl": 2056370125,
+  "address": "175 Belden Street, City Island, Bronx",
+  "identity": "City outline 2082401 (1880, BBL 2056370125, no address in record) has the matching east wing, end projection and small jogs, typically two grid units north of this ring. It is the next house east of lot 131 (173 Belden). Caption specifies 175 and notes the mailbox belongs to the neighbor. The camera falls southwest of this outline; the two perpendicular high ridges, smaller middle gable, porch and bay fit this oblique view.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:175_Belden_St_City_Island_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2014-07-17",
+      "license": "CC0 1.0",
+      "sha256": "e4d4648b5eb7175520234ebfb049cf32ba809f1474923a2045c45dd7923dda98",
+      "size": [
+        960,
+        640
+      ],
+      "observed": "Light narrow clapboards. A window under the left gable and part of another below, a small gable with two tall windows above the open porch, a lower light to the right. White timber arches, open cutwork and diagonal braces. Three windows toward the street in a projecting bay, another on its return. Pale crossed railing over a dark skirt roof. Trees cover much of the entrance and roof. Bushes and a picket fence screen the base.",
+      "controlsPx": [
+        [
+          98,
+          319
+        ],
+        [
+          190,
+          146
+        ],
+        [
+          283,
+          279
+        ],
+        [
+          284,
+          405
+        ],
+        [
+          224,
+          305
+        ],
+        [
+          224,
+          383
+        ],
+        [
+          442,
+          285
+        ],
+        [
+          498,
+          362
+        ],
+        [
+          535,
+          379
+        ],
+        [
+          565,
+          423
+        ],
+        [
+          654,
+          422
+        ],
+        [
+          693,
+          345
+        ],
+        [
+          804,
+          364
+        ],
+        [
+          829,
+          314
+        ],
+        [
+          779,
+          412
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "frame": "Metres. The first edge faces the camera across the yard. x runs along this 14.61 m west wall toward Belden Street, d inland from the wall (local −z). The right gable and bay turn to face the street.",
+    "projection": "Estimated pinhole from gable, porch and bay contours. Camera local x,y,z = 27.1356,1.722,16.0598; horizontal direction (−sin t,−cos t) at t=0.725205 rad, looking up 0.173048 rad, image roll −0.005372 rad, focal length 1385.5 px and center (480,320). Not the exact file geotag. After moving the dormer pair right and adjusting sash width, 15 projected packed vertices have median distance 9.0 px, max 17.8 px from the marks. Fitted comparisons, not independent validation. Marks: west eave/peak/eave, porch eave, left sash right corners, dormer pair outer corners, porch post, lower sash, bay return light, two skirt corners, far eave and bay bracket.",
+    "laser": "USGS NY_NewYorkCity EPT. Heights above 4.52 m (34 class-2 samples at 16.5<x<21, −3<d<10 have median 4.50 m). Ground just west of the house rises from ~5.07 m near the road to 5.46 m at rear; the lot is flattened in the viewer.",
+    "roof": "Principal sections h=9.78−0.95|x−5.78| and 9.47−0.95|d−4.24|; third gable above the porch. Small 10.83–10.94 m cluster near x=11.3 represented as chimney. Compare scan to highest packed triangle at each return: west cross wing 3<x<8.5, 1<d<9: 157 points, median absolute error 0.113 m, 98% within 0.5 m. Street wing 9<x<14.6, 1.5<d<7: 97, 0.120 m, 94%. Porch 8.9<x<14, 0.05<d<1.18: 31, 0.068 m, 87%. Rear connector 0<x<2.5, 2<d<6.4: 33, 0.214 m, 85%. In-sample sections."
+  },
+  "caveats": [
+    "One 2014 photograph; upper street pair and lower openings partly hidden. Sash divisions, entrance, stair and grade contact are inferred, not surveyed.",
+    "No visible rear or east elevation. Connector, chimney and trim simplified; yard planting, pickets and mailbox omitted."
+  ]
+}

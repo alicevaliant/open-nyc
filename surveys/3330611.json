@@ -1,0 +1,178 @@
+{
+  "bin": 3330611,
+  "tile": [
+    4825,
+    6162
+  ],
+  "feature": 2418274250,
+  "ring": [
+    [
+      5036,
+      11527
+    ],
+    [
+      4981,
+      11492
+    ],
+    [
+      4962,
+      11522
+    ],
+    [
+      4972,
+      11528
+    ],
+    [
+      4956,
+      11553
+    ],
+    [
+      4993,
+      11576
+    ],
+    [
+      5013,
+      11545
+    ],
+    [
+      5021,
+      11550
+    ]
+  ],
+  "bbl": "3010877504",
+  "address": "588 6th Street, Brooklyn",
+  "identity": "Saint Saviour High School. Name over east entrance and on banner matches Commons caption; the city footprint gives 588 6 ST. Camera geotag 40.667111, -73.976833 lies just beyond the east corner of this four-storey, 1931 city footprint, with a taller adjoining building to the west. The single T-shaped part matches both setbacks in the city outline.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Saint_Saviour_High_School,_Brooklyn,_New_York,_US.jpg",
+      "credit": "Clyde Charles Brown",
+      "date": "2025-08-02",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "fcb77c05348bbfa1d5563b4a72b6495feec2a67bf30d4bc13dc80c00654a8919",
+      "observed": "Strongly receding Sixth Street wall: two pale projecting surrounds with dentils, near red doors under a lettered panel, pale banded base, deep brick joints and four low sill cuts (two heads hidden by the banner). Nine larger dark-framed openings above, several box air conditioners, stone belt, further glazing, black railings, trees."
+    }
+  ],
+  "fit": {
+    "frame": "Metres across the 29.506 m street edge from east to west, d inward, y above the flattened sidewalk.",
+    "laser": "USGS NY_NewYorkCity EPT. Class 2 in x 0–29.5, d -6 to -1: n=77, median elevation 43.64 m (first and last 5 m medians 44.23 and 43.22). A level roof at y=19.29 missed the rear by 0.31 m median. Updated to y=19.36−0.018d; 1,151 returns at x 1–28 d 1.5–8 or x 5.5–22 d 8–28, median absolute residual 0.030 m, 1,129 within 0.25 m. In-sample, not an independent validation.",
+    "upperChecks": "Raised envelopes: part, x bounds, d bounds, modeled height, count, median elevation, median absolute error, count within 25 cm.",
+    "envelopes": [
+      [
+        "front",
+        [
+          0.3,
+          28
+        ],
+        [
+          0.1,
+          0.5
+        ],
+        21.43,
+        44,
+        65.04,
+        0.06,
+        38
+      ],
+      [
+        "left",
+        [
+          0.5,
+          4.6
+        ],
+        [
+          8.8,
+          12.1
+        ],
+        21.69,
+        36,
+        65.335,
+        0.04,
+        34
+      ],
+      [
+        "right",
+        [
+          23.2,
+          27.7
+        ],
+        [
+          9.8,
+          12.6
+        ],
+        21.8,
+        31,
+        65.44,
+        0.06,
+        31
+      ]
+    ],
+    "projection": "500 × 667 preview, from upper left. Approximate plane from street-edge vanishing point (438,384), 540 px focal length, wall limits (47,358) and (381,378), assumed 1.6 m eye. Rectification gives about 2.95 m pitch. Moved first portal center from 3.00 to 2.87 m and shifted the lower openings 0.15 m right after overlay. Opening controls below are estimated, not independent holdouts.",
+    "controls": "[local x,y ; observed u,v ; projected u,v] near doorway head and first two low window heads.",
+    "points": [
+      [
+        [
+          1.795,
+          3.85
+        ],
+        [
+          153,
+          202
+        ],
+        [
+          151.8,
+          201.1
+        ]
+      ],
+      [
+        [
+          3.945,
+          3.85
+        ],
+        [
+          217,
+          245
+        ],
+        [
+          218.8,
+          243.9
+        ]
+      ],
+      [
+        [
+          8.305,
+          3.84
+        ],
+        [
+          290,
+          289
+        ],
+        [
+          289.4,
+          289.5
+        ]
+      ],
+      [
+        [
+          11.255,
+          3.84
+        ],
+        [
+          317,
+          307
+        ],
+        [
+          316,
+          306.4
+        ]
+      ]
+    ]
+  },
+  "caveats": [
+    "The view constrains principally the first two levels. Upper rhythms extrapolate the glimpse above the belt, the four city-record floors and the measured roof; returns and rear are plain.",
+    "Grade drops westwards; steps, shallow trim depths and fencing are approximate on flat paving. Far entrance leaf and banner-obscured windows inferred; temporary banner and objects omitted."
+  ]
+}

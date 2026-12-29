@@ -1,0 +1,256 @@
+{
+  "bin": 1003065,
+  "tile": [
+    4824,
+    6159
+  ],
+  "feature": 33633700,
+  "ring": [
+    [
+      1054,
+      -1376
+    ],
+    [
+      1011,
+      -1399
+    ],
+    [
+      984,
+      -1355
+    ],
+    [
+      1003,
+      -1345
+    ],
+    [
+      994,
+      -1328
+    ],
+    [
+      1032,
+      -1308
+    ]
+  ],
+  "bbl": "1002350013",
+  "address": "171 Grand Street, Manhattan",
+  "identity": "Odd Fellows Hall at the Grand and Centre corner. The Commons filename identifies the corner and the view includes a Baxter Street sign at the far left. The lot has a 22.07 m Grand edge opening north and a 23.36 m Centre edge facing west, with a notch against the next building. Commons camera coordinates (40.720000, -73.998472) project to x=39.95, depth=-35.37 m, consistent with seeing Grand on the left and Centre on the right. The four high groups in the laser section line up with the four brick stacks over Grand.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Odd_Fellows_Grand_%26_Centre_Sts_sunny_morn_jeh.JPG",
+      "credit": "Jim.henderson",
+      "date": "2015-08-15",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "size": [
+        960,
+        960
+      ],
+      "sha256": "eca0e95382f22a617e75f822188b4ce078f5fbb9f8cefbea4427263639b17d8f",
+      "observed": "Five tall window axes on each face, three levels of sash in brown stone, four giant fluted pilasters on Grand, smooth pilasters on the return, a projecting dentil course and paired lights in the brick band above. Pale pediments against a dark mansard. Four taller stacks with vertical chain motifs above Grand. A zigzag metal fire escape crosses the Centre face. A channelled stone base frames tall display and entrance openings; a signal, street furniture and pedestrians obscure parts of the base.",
+      "corners": [
+        [
+          159,
+          428
+        ],
+        [
+          551,
+          270
+        ],
+        [
+          598,
+          904
+        ],
+        [
+          131,
+          885
+        ]
+      ],
+      "controls": [
+        [
+          2.58,
+          14.7,
+          188,
+          541
+        ],
+        [
+          7.26,
+          14.7,
+          258,
+          519
+        ],
+        [
+          11.51,
+          14.7,
+          333,
+          501
+        ],
+        [
+          15.45,
+          14.7,
+          408,
+          479
+        ],
+        [
+          19.99,
+          14.7,
+          512,
+          451
+        ],
+        [
+          4.68,
+          6.99,
+          212,
+          711
+        ],
+        [
+          8.86,
+          6.99,
+          282,
+          701
+        ],
+        [
+          13.08,
+          6.99,
+          364,
+          691
+        ],
+        [
+          16.99,
+          6.99,
+          449,
+          681
+        ],
+        [
+          11.51,
+          12.72,
+          330,
+          545
+        ],
+        [
+          2.58,
+          8.43,
+          181,
+          680
+        ],
+        [
+          20.17,
+          8.43,
+          530,
+          625
+        ],
+        [
+          17.43,
+          30.53,
+          436,
+          111
+        ],
+        [
+          13.33,
+          30.53,
+          363,
+          152
+        ],
+        [
+          9.39,
+          30.53,
+          299,
+          186
+        ],
+        [
+          5.44,
+          30.53,
+          244,
+          218
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "frame": "Metres rightward along each street face, starting at the left corner as seen from that street. Roof x follows Grand; positive depth into the lot. Heights relative to Grand sidewalk.",
+    "projection": "Four estimated corners at the 20.95 m cornice and grade on each plane, clockwise from upper left. Controls [x,h,u,v]. Adjusted two pilaster axes and the last low opening on Grand, and outermost upper axis on Centre. In-sample planar errors at most 5.6 px on the 16 Grand controls, 8.4 px on the ten Centre marks where the view is more oblique.",
+    "centre": {
+      "corners": [
+        [
+          551,
+          270
+        ],
+        [
+          812,
+          432
+        ],
+        [
+          878,
+          886
+        ],
+        [
+          598,
+          904
+        ]
+      ],
+      "controls": [
+        [
+          2.48,
+          17.32,
+          594,
+          388
+        ],
+        [
+          7.16,
+          17.32,
+          659,
+          421
+        ],
+        [
+          11.9,
+          17.32,
+          715,
+          451
+        ],
+        [
+          16.82,
+          17.32,
+          764,
+          476
+        ],
+        [
+          21.78,
+          17.32,
+          811,
+          501
+        ],
+        [
+          2.48,
+          14.7,
+          600,
+          450
+        ],
+        [
+          7.16,
+          14.7,
+          662,
+          483
+        ],
+        [
+          11.9,
+          14.7,
+          716,
+          508
+        ],
+        [
+          2.48,
+          12.72,
+          602,
+          501
+        ],
+        [
+          2.48,
+          8.43,
+          617,
+          629
+        ]
+      ]
+    },
+    "roof": "USGS NY_NewYorkCity EPT. Median elevation 7.32 m for 37 class-2 points 1–5 m off Grand. The 60 class-2 points in x=24–27, depth=1–21 are 0.485 m lower at median. Above the Grand reference, 56 high returns at depths −1 to −0.2 m have median 20.96 m. The 21 returns above 30.22 m within ±1 m of the Grand wall have median 30.51 m and cluster around four chimney axes. Roof interiors at left and right give 29.09 and 29.06 m (105 and 148 returns); a higher center patch gives 29.75 m (79). Approximate a shallow cross slope as 29.86 − 0.089 |x − 11.4| with raised enclosures at 33.52 and 31.9 m (interior medians 33.545 and 31.915 m on 112 and 20 returns). Over x=1.45–20.7, depth=2.3–22.6 m and x=1–12.7, depth=22.6–30.55 m, 1481 in-sample height errors have median absolute 0.155 m and 82.2% within half a metre."
+  },
+  "caveats": "The Baxter and rear elevations are not shown and kept plain. Street grade flattened. Stair, relief and dormer depths and capital ornament are approximations; small roof objects and the more uneven rear strip are unresolved. The photograph does not establish current doors or occupants."
+}

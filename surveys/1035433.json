@@ -1,0 +1,230 @@
+{
+  "bin": 1035433,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 1627554560,
+  "ring": [
+    [
+      4921,
+      -10621
+    ],
+    [
+      4938,
+      -10611
+    ],
+    [
+      4966,
+      -10661
+    ],
+    [
+      4948,
+      -10670
+    ]
+  ],
+  "bbl": 1012840006,
+  "address": "5 East 48th Street, Manhattan",
+  "identity": "Church of Sweden. The Commons caption Svenska kyrkan i New York and Swedish flag agree with the mapped Church of Sweden, way 266010326. This is the narrow part east of 3 East 48th on the north side of the street, NYC address 5 E 48 ST, BIN 1035433, BBL 1012840006. Bearing from the reported camera (40.757253, −73.978122) to the front midpoint is 106.2°, near the recorded 101.22°. The two raised corners and lower middle also recur in the laser cloud. The darker building with the commercial frontage to the left is separate.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Svenska_kyrkan_i_New_York.jpg",
+      "credit": "I99pema",
+      "date": "2003-08-06",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "a102b48be6a0f69c63517cbfe7fb884a3e2b2e1fbd4510eb774f800ff9273389",
+      "observed": "Pale masonry. Three deep ground arches: pointed sides and a wider layered central head above a dark lintel and narrow high light. Projecting balcony with supports and greenish edging. Four middle lights in two groups, then a rank of three. Narrow divided side windows below round-headed paired lights. Four small dark marks along the center parapet. Swedish flag above.",
+      "controlsPx": [
+        [
+          247,
+          32
+        ],
+        [
+          306,
+          102
+        ],
+        [
+          308,
+          554
+        ],
+        [
+          246,
+          565
+        ]
+      ],
+      "openingChecksPx": [
+        [
+          255,
+          141
+        ],
+        [
+          299,
+          182
+        ],
+        [
+          254,
+          234
+        ],
+        [
+          300,
+          264
+        ],
+        [
+          254,
+          287
+        ],
+        [
+          300,
+          313
+        ],
+        [
+          267,
+          161
+        ],
+        [
+          273,
+          167
+        ],
+        [
+          279,
+          173
+        ],
+        [
+          283,
+          176
+        ],
+        [
+          267,
+          208
+        ],
+        [
+          283,
+          219
+        ],
+        [
+          267,
+          246
+        ],
+        [
+          273,
+          251
+        ],
+        [
+          281,
+          256
+        ],
+        [
+          289,
+          262
+        ],
+        [
+          277,
+          395
+        ]
+      ],
+      "reading": "Approximate planar rectification to the full 8.927 m span and 22.74 m west and east crest marks. Assumed the obscured feet near (246,565) and (308,554); the visible center parapet at (257,96) rectifies to 20.35 m. Projected packed glass onto the wall plane. On closer inspection the upper central heads began around row 161, not 166. Raised them from 17.54 to 17.78 m, tightened the triplet and adjusted sills and other heads. Maximum distance from 17 image marks to nearest projected glass vertex fell from 5.45 to 1.91 px. These are fitting residuals. The source angle makes a single pixel worth about 15 cm across the wall; the plane comparison ignores reveal depth and does not establish the hidden baseline."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT, levels 0–8. Metres along East 48th Street from the west seam (x), into the block (d).",
+    "ground": 19.98,
+    "groundCount": 26,
+    "grade": "Class 2 median for 0 < x < 8.927 and −4 < d < −1. Half-front medians 19.985 and 19.945; modeled flat.",
+    "front": 19.4,
+    "shoulder": 24.29,
+    "cap": 25.27,
+    "left": 21.935,
+    "intercept": 20.332,
+    "slope": -0.08885,
+    "rearL": 14.31,
+    "rearR": 11.465,
+    "corners": 22.74,
+    "center": 20.34,
+    "validation": "Classes 1 and 17. Zones: [name, x0, x1, d0, d1, training count, test count, median absolute test error in m, count within 0.5 m]. Half-open ranges. Test floor(2x) mod 5 = 0 against training median, then refit to all. Tests levels within chosen patches, not the outlines. On the sloping zone fit height by least squares on d instead. Short patches are uncertain: the cap mixes levels, and the left rear test includes much lower returns.",
+    "zones": [
+      [
+        "front",
+        1,
+        6.8,
+        1,
+        9,
+        91,
+        21,
+        0.03,
+        21
+      ],
+      [
+        "shoulder",
+        0.2,
+        2.8,
+        9.78,
+        11.28,
+        8,
+        4,
+        0.195,
+        4
+      ],
+      [
+        "cap",
+        0.45,
+        2.8,
+        11.5,
+        13.46,
+        14,
+        2,
+        2.895,
+        1
+      ],
+      [
+        "left",
+        0,
+        2.7,
+        14.5,
+        21.4,
+        38,
+        10,
+        0.06,
+        9
+      ],
+      [
+        "slope",
+        3.6,
+        6.8,
+        10.7,
+        19.8,
+        61,
+        13,
+        0.07,
+        13
+      ],
+      [
+        "rearL",
+        0,
+        2.8,
+        22.5,
+        25,
+        16,
+        5,
+        0.165,
+        3
+      ],
+      [
+        "rearR",
+        3.4,
+        6.8,
+        22.5,
+        25,
+        17,
+        5,
+        0.03,
+        4
+      ]
+    ],
+    "profile": "Near the face (−0.9 < d < 1.1), 9 left and 10 right returns between 22.4 and 23 m have medians 22.76 and 22.725. In the middle, 2.4 ≤ x < 5.1, nine returns between 20.1 and 20.6 m center on 20.34. Five near x=3–6.1 between 11.7 and 12.3 m center on 11.95 near the projecting rail. These are height-selected clusters, not separate validation. Roof at right declines behind the front deck: the test error drops from 0.22 m with a level roof to 0.07 m for a slope. Rear slope extrapolated to the step near d=22. Very high returns near the east seam excluded as adjacent roofs."
+  },
+  "caveats": "The 2003 view, uploaded in 2021, spans only about 60 pixels across the façade. The neighboring cornice and flag overlap the upper corners and a vehicle masks the foot. Door panels, balcony openings, depth of the recesses, matching side details, tower returns and the flag shape are inferred. Roof boundaries and narrow rear levels approximate. Plain sides and rear. No assertion that the flag or finish is current."
+}

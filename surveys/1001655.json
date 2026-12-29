@@ -1,0 +1,183 @@
+{
+  "bin": 1001655,
+  "tile": [
+    4823,
+    6159
+  ],
+  "feature": 2496643070,
+  "ring": [
+    [
+      -291,
+      -483
+    ],
+    [
+      -305,
+      -491
+    ],
+    [
+      -331,
+      -446
+    ],
+    [
+      -318,
+      -438
+    ]
+  ],
+  "bbl": 1001517501,
+  "address": "8 Thomas Street, Manhattan",
+  "identity": "NYC record 8 THOMAS ST, BIN 1001655, BBL 1001517501. The Commons caption identifies the David S. Brown Store at this address and the photograph shows 8 over the right door. The 7.298 m edge on the south side is 6.48 m from the Thomas Street centerline; adjoining map roofs are lower on both sides.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Tribeca_Manhattan_Oct_2025_75.jpg",
+      "credit": "Epicgenius",
+      "date": "2025-10-08",
+      "license": "CC BY-SA 4.0",
+      "sha256": "8d5614b886dee98c5f42ac4743acbf90511385b932a12e3c6e13ff72cd670895",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "White three-part base with high left pane, central paired leaves, right-hand entrance with 8 above. Ribbed side posts, thin center supports. Rust-colored brick, first three tall round heads with pointed outer hoods, three shorter openings capped with triangles, six narrow dark slots. Contrasting pale shafts and darker carved capitals. Paired outer piers, dark bracketed cornice with short end finials, circular light with pale keystones in the triangular gable. A planter obscures bottom center.",
+      "wallQuadPx": [
+        [
+          164,
+          135
+        ],
+        [
+          302,
+          135
+        ],
+        [
+          386,
+          602
+        ],
+        [
+          96,
+          603
+        ]
+      ],
+      "apexPx": [
+        232,
+        100
+      ],
+      "archSpringsPx": [
+        [
+          164,
+          301,
+          212,
+          301,
+          258,
+          301,
+          306,
+          301
+        ],
+        [
+          172,
+          219,
+          214,
+          219,
+          255,
+          219,
+          298,
+          219
+        ]
+      ],
+      "sillControlsPx": [
+        [
+          170,
+          363
+        ],
+        [
+          183,
+          258
+        ],
+        [
+          174,
+          184
+        ]
+      ],
+      "doorHeadPx": [
+        273,
+        417,
+        326,
+        417
+      ],
+      "oculusPx": [
+        219,
+        122,
+        245,
+        136
+      ]
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. x west along frontage, d inward in metres.",
+    "grade": "Class 2, 0<x<7.298, −2.5<d<−0.6: 20 returns; median 9.35 m (halves 9.37, 9.29). Flatten to sidewalk.",
+    "deck": 22.52,
+    "ridge": 22.49,
+    "validation": "Classes 1 and 17. Median of training points; hold out floor(2d) mod 5 = 0. [x0,x1,d0,d1,training n,held out n,predicted relative height,median absolute error,n within 0.5 m]. Use 22.52 for the continuous plate and represent the higher clusters with plain volumes.",
+    "zones": [
+      [
+        0.8,
+        6.7,
+        2.1,
+        4,
+        18,
+        5,
+        22.6,
+        0.1,
+        5
+      ],
+      [
+        4,
+        5.75,
+        5.5,
+        20.8,
+        57,
+        13,
+        22.52,
+        0.04,
+        12
+      ],
+      [
+        1,
+        6.5,
+        19,
+        22,
+        39,
+        7,
+        22.54,
+        0.05,
+        7
+      ],
+      [
+        1.9,
+        3.1,
+        6,
+        11.6,
+        22,
+        3,
+        24.175,
+        0.115,
+        3
+      ],
+      [
+        1.6,
+        4.95,
+        14.5,
+        15.5,
+        9,
+        6,
+        25.02,
+        0.18,
+        6
+      ]
+    ],
+    "edges": "Centerline 3.3<x<4, 0<d<2 above 21 m: 22.52, 22.56, 22.38, 22.46. Front edge d −0.2 to 0.6, band 18.3–19 m: 9 returns, median 18.6 near the cornice. West rear strip x 6.1–7.2, d 16–20, 12 returns at median 24.955, none in withheld strips.",
+    "rectification": "Rectify quadrilateral through upper cornice and base to 7.298 × 19.37 m. This estimates the apex at 22.69; adopt the front laser median 22.49. Sills of upper tiers near 6.46, 11.07 and 15.55 m. Round positions to align shafts."
+  },
+  "caveats": [
+    "Recess depth, capitals and finials simplified; infer lower middle leaves behind planter. Side and rear windows unknown.",
+    "Steep transition to the plate behind the gable and limits of elevated roof clusters are approximate; no equipment identification or reconstruction of isolated low returns."
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "bin": 3002010,
+  "tile": [
+    4824,
+    6161
+  ],
+  "feature": 2418259420,
+  "ring": [
+    [
+      2261,
+      4718
+    ],
+    [
+      2209,
+      4700
+    ],
+    [
+      2166,
+      4821
+    ],
+    [
+      2196,
+      4832
+    ],
+    [
+      2220,
+      4766
+    ],
+    [
+      2239,
+      4773
+    ],
+    [
+      2243,
+      4761
+    ],
+    [
+      2238,
+      4760
+    ],
+    [
+      2248,
+      4731
+    ],
+    [
+      2255,
+      4734
+    ]
+  ],
+  "bbl": 3002447502,
+  "address": "134 Pierrepont Street, Brooklyn",
+  "identity": "BIN 3002010, BBL 3002447502, same-lot OSM way 241846070 (95/95% overlaps). Commons names Pierrepont and Clinton. The corner ties the entrance beneath the short colonnade to the long return on the right. The main roof runs above the western 14 m strip; the eastern wing drops lower as in the photo.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Brooklyn_Heights_May_2023_62.jpg",
+      "credit": "Epicgenius",
+      "date": "2023-05-19",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        750
+      ],
+      "sha256": "c45774465287ddb181feef7b9fd81d5995ecb2a739c87e48bbbe3a507f4a3ecd",
+      "observed": "Pierrepont and Clinton corner of the Brooklyn Trust Company Building, with pale rusticated blocks, paired tiers of square grilles, an arched portal with relief, inscribed band, three tall window groups and two free-standing columns on the short face. The long return shows arched windows below a longer order of columns, and an isolated pair of upper lights with carved hood. Projecting modillion cornice over both. Street pole obscures the entrance. Commons caption says May 2022, but the filename, Date field and EXIF agree on May 2023."
+    }
+  ],
+  "fit": {
+    "frame": "Metres: x west from ring[0] along Pierrepont, d into the lot, y above sidewalk. Pierrepont 24.905; Clinton 58.12; grade -0.68.",
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "ground": 25.12,
+    "groundSample": "Median of 132 class-2 returns at 0 < x < 24.905, -6 < d < 0; 5th to 95th percentile 24.80–25.35.",
+    "roof": "Long hip follows Clinton. Robust fit h = 23.35 + min(0.4557 min(d,58.1-d), 0.4986 (7.1 - abs(x - 17.6235 - 0.0155 (d-29)))). Class 1, 11.4 < x < 24, 1 < d < 57, train 1210; withhold (floor(x) + 3 floor(d)) mod 5 = 0, 294 returns: median absolute error 0.05 m, 294 within 0.50 m. Extend eaves to the wall with level margins. Eastern wing (4.5 < x < 7.6, 1 < d < 25.8) median 21.10 m on 135 training returns, mixed: 30/46 within 0.5 m, median error 0.195 m. High cluster (8.2 < x < 10.2, 17.2 < d < 20.8) training median 28.38 m on 19 points; 4/8 within 0.5 m, median error 0.605 m. Use as approximate rise only.",
+    "controls": "Approximate controls [x,y,d,u,v] with photo origin top left. Estimated eye (39.653,1.688,-16.802), 721 px focal length about (250,375), looking 41.84° toward decreasing x from inward normal, up 21.51°, roll 0.39° counterclockwise. Fit corner, cornice and belts on both walls. Overlay put upper windows about 3–5 px left and first return grille slightly low; shifted the front windows right and raised the grilles. Arch margins, column projection and hidden details estimated.",
+    "points": [
+      [
+        24.905,
+        0,
+        0,
+        260,
+        724
+      ],
+      [
+        24.905,
+        12.59,
+        0,
+        257,
+        319
+      ],
+      [
+        24.905,
+        21.82,
+        0,
+        255,
+        106
+      ],
+      [
+        25.855,
+        23.35,
+        -0.95,
+        255,
+        46
+      ],
+      [
+        21.1,
+        2.19,
+        0,
+        171,
+        643
+      ],
+      [
+        22.49,
+        5.49,
+        0,
+        203,
+        535
+      ],
+      [
+        24.905,
+        2.18,
+        5.57,
+        366,
+        643
+      ],
+      [
+        24.905,
+        9.38,
+        10.74,
+        422,
+        466
+      ],
+      [
+        24.905,
+        20.39,
+        4.92,
+        330,
+        192
+      ]
+    ]
+  },
+  "caveats": "The view covers the west part of Pierrepont and only the first portion of Clinton. Continue the observed rhythm down Clinton by symmetry, not an independent count. The east wing and opposite end are plain massing; ridge margins, equipment, moldings, grilles, carvings, colors and door inferred. Inscription and tenant names omitted."
+}

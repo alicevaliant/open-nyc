@@ -1,0 +1,196 @@
+{
+  "bin": 1084189,
+  "tile": [
+    4826,
+    6152
+  ],
+  "feature": 36607160,
+  "ring": [
+    [
+      12164,
+      -29639
+    ],
+    [
+      12186,
+      -29635
+    ],
+    [
+      12186,
+      -29640
+    ],
+    [
+      12194,
+      -29639
+    ],
+    [
+      12198,
+      -29666
+    ],
+    [
+      12188,
+      -29668
+    ],
+    [
+      12192,
+      -29689
+    ],
+    [
+      12188,
+      -29690
+    ],
+    [
+      12189,
+      -29694
+    ],
+    [
+      12181,
+      -29695
+    ],
+    [
+      12180,
+      -29691
+    ],
+    [
+      12176,
+      -29692
+    ],
+    [
+      12173,
+      -29670
+    ],
+    [
+      12161,
+      -29672
+    ],
+    [
+      12157,
+      -29645
+    ],
+    [
+      12165,
+      -29644
+    ]
+  ],
+  "bbl": 1021090106,
+  "address": "65 Jumel Terrace, Manhattan",
+  "fit": {
+    "axes": [
+      2.004,
+      4.414,
+      12.551,
+      14.961
+    ],
+    "rows": [
+      [
+        2.281,
+        4.069,
+        1.005
+      ],
+      [
+        6.18,
+        7.472,
+        1.005
+      ]
+    ],
+    "west": [
+      3.08,
+      8.19,
+      10.55
+    ],
+    "hip": [
+      0.436,
+      0.511,
+      11.313
+    ],
+    "gable": [
+      10.539,
+      0.514,
+      4.739
+    ],
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "Roof in metres from west end of portico; x right, d inward. Grade 55.02 m, median 64 class 2 points at −3.5<x<13.3 and −5<d<0. West side −8.5<x<−4, 2<d<14: 30 points, median 55.405 m.",
+    "projection": "South elevation measured along ring[14] to ring[3], about 16.965 m. openingsPx gives estimated sash corners [left, top, right, bottom] from left to right, lower then upper row. Adjusted the initial corner rectification with a soft-L1 fit to these marks, four wall corners and central door limits. Shared width and reflected axes. Reprojecting fitted rectangles onto the preview, all sixteen marked corners are within 6 px. West axes along ring[13] to ring[14] estimated from a separate rectification. rows are [sill, head, width].",
+    "homography": [
+      73.112184,
+      5.72563,
+      155.69343,
+      20.055294,
+      -57.173926,
+      658.61963,
+      0.04075315,
+      0.01399395
+    ],
+    "check": "Class 1 main block at −3.4<x<12.97 and 2.55<d<14.05 plus porch at 0.3<x<9.6 and 0<d≤2.55. Omit stack boxes −1.55<x<0.6 and 8<d<9.55, 11.5<x<13 and 5.2<d<7. Group 2 m squares by (floor(x/2)+3 floor(d/2)) mod 5 and hold out each group. Soft-L1 scale 0.13 m. Of 312 predictions, median absolute error 0.205 m and 245 within 0.5 m. Tests the simplified surface without trim, not roof rail, stacks or rear wing.",
+    "roof": "Hip at 8.29 m plus the lesser of [a times distance from x sides −3.98 or 13.55, b times distance from d sides 1.98 or 14.67], capped at h. Walk plateau at h for 0.45<x<8.95 and 6.44<d<10.48. Take the higher of this and the gable (peak minus pitch times distance from center) for d<6. Eave anchored by median of 27 side returns 7.5–8.8 m high within 0.5 m of x=−3.6 or 13.16 at 3<d<13. Eight high returns near the visible west stack 12.87–13.07 m; four on the east 12.78–12.97 m. Rail-height returns to 12.14 m near d=10.4. Rear connector 3<x<6 and 15<d<17: six returns, median 8.74 m. Raised rear center 3.3<x<6 and 18.5<d<23.7: 18 returns, median 10.515 m. Boundaries inferred."
+  },
+  "identity": "Morris-Jumel Mansion, Roger Morris Park. Commons gives 65 Jumel Terrace and the southwest camera location (40.834313, −73.938745), about 6.62 m west and 6.73 m forward in the portico frame. The named park POI (12178, −29656) falls inside this single matching house. Shallow south porch projection, broad main block, two-stage north wing and isolated park setting. The parcel address, not miscellaneous map numerals in the park, identifies the site.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:2014_Morris-Jumel_Mansion_from_southwest.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2014-06-16",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        733
+      ],
+      "sha256": "7a868befa7d5cfe88ade2487644e6729e9065543274ee18bc1082d06b3e38ba7",
+      "observed": "Southwest view: four tall round white shafts on dark plinths, steps with black rails, pediment with a radial semicircular light. Recessed central door and sidelights under a fanlight, shallow balcony with open crossed railing, central upper entry. Two sash windows each side on each story. Lower front left cellar light. Three windows per story on the foreshortened west wall. Pale horizontal courses, alternating corner blocks, dentils, brown base. A pale capped stack and crossed roof rail emerge behind the eave. Foliage masks part of the gable and roof. The columns obscure the center and right end of the wall.",
+      "openingsPx": [
+        [
+          [
+            257,
+            404,
+            312,
+            507
+          ],
+          [
+            383,
+            415,
+            429,
+            511
+          ],
+          [
+            688,
+            435,
+            719,
+            505
+          ],
+          [
+            753,
+            435,
+            781,
+            505
+          ]
+        ],
+        [
+          [
+            264,
+            225,
+            316,
+            298
+          ],
+          [
+            383,
+            245,
+            428,
+            317
+          ],
+          [
+            677,
+            297,
+            705,
+            351
+          ],
+          [
+            744,
+            306,
+            769,
+            357
+          ]
+        ]
+      ]
+    }
+  ],
+  "caveats": "Based on one 2014 view. Projective estimate of south openings, not a measured interior. West wall compressed in the photograph; axes approximate and sash sizes borrowed from the south. Exact casings, steps, door panels, balcony returns, gable dentils, roof rail pattern and masonry simplified. No east or rear glazing inferred. North wing volumes and far stack approximate. Flat viewer park; no attempt to reproduce the real grade rise around the building."
+}

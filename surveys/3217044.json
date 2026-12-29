@@ -1,0 +1,274 @@
+{
+  "bin": 3217044,
+  "tile": [
+    4827,
+    6165
+  ],
+  "feature": 2472080210,
+  "bbl": "3078120001",
+  "address": "Flatlands Dutch Reformed Church, near Kings Highway and East 40th Street, Brooklyn",
+  "ring": [
+    [
+      12587,
+      22040
+    ],
+    [
+      12577,
+      22052
+    ],
+    [
+      12586,
+      22059
+    ],
+    [
+      12580,
+      22066
+    ],
+    [
+      12613,
+      22094
+    ],
+    [
+      12634,
+      22070
+    ],
+    [
+      12602,
+      22042
+    ],
+    [
+      12596,
+      22048
+    ]
+  ],
+  "identity": "The photo names Flatlands Dutch Reformed Church (NRHP 79001588); OSM way 249828799 (Q5457932) matches a single shell (91/93% overlap) on BBL 3078120001. City row has no street number here. The Commons camera projects west of the church (local x=23.44, z=11.51), looking past the short northwest wing at a tall spire on the far end. Both wing and tower are unmistakable in the laser data. The first edge is this photographed service frontage, not the unseen principal entrance.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:DRC_Flatlands_downsun_jeh.JPG",
+      "credit": "Jim.henderson",
+      "date": "2009-05-20",
+      "license": "Public domain (PD-self)",
+      "sha256": "79987428bf41573b613f4f4ec2152e56867773a791297d9d515d0fb065d3402e",
+      "size": [
+        960,
+        868
+      ],
+      "observed": "White siding. Low hip and tall square chimney on the wing with diamond lattice, side sash and small lean-to. Tall five-by-twelve-pane light, a fan in the dentiled triangular pediment and repeated lights down the southwest return. Square louvered bell stage above the far end, narrow white spire and metal vane. Clipped shrubs obscure the base.",
+      "controls": "[x, h, z, u, v] in metres and top-left preview pixels. Joint projective least squares; estimated eave, tower and hidden corners. Check coordinates are approximate centers of diamond, fan base, rear sash head and sill, four side heads, chimney and spire tip. These fit diagnostics reuse the same image. Packed overlay and street view prompted correcting the stair and lean-to order and moving the chimney inward 0.255 m.",
+      "anchors": [
+        [
+          0,
+          0,
+          0,
+          157,
+          736
+        ],
+        [
+          7.07,
+          0,
+          0,
+          375,
+          753
+        ],
+        [
+          0,
+          5.98,
+          0,
+          161,
+          511
+        ],
+        [
+          7.07,
+          5.98,
+          0,
+          375,
+          497
+        ],
+        [
+          3.38,
+          11.42,
+          -0.2,
+          292,
+          282
+        ],
+        [
+          11.07,
+          0,
+          -5.1,
+          614,
+          746
+        ],
+        [
+          11.07,
+          8.15,
+          -5.1,
+          624,
+          431
+        ],
+        [
+          -3.65,
+          8.14,
+          -5.79,
+          196,
+          464
+        ],
+        [
+          3.74,
+          11.18,
+          -5.46,
+          394,
+          336
+        ],
+        [
+          11.24,
+          8.2,
+          -24.69,
+          806,
+          512
+        ],
+        [
+          11.24,
+          0,
+          -24.69,
+          815,
+          709
+        ],
+        [
+          4.05,
+          25.05,
+          -22.7,
+          617,
+          101
+        ],
+        [
+          4.05,
+          16.12,
+          -22.7,
+          622,
+          327
+        ],
+        [
+          6.9,
+          5.95,
+          -5.15,
+          496,
+          521
+        ]
+      ],
+      "projection": [
+        [
+          27.17731635,
+          1.80998695,
+          -31.06814402,
+          153.22891736
+        ],
+        [
+          -8.32386361,
+          -37.60057638,
+          -18.00660868,
+          738.49466394
+        ],
+        [
+          -0.01353284,
+          0.00242098,
+          -0.02715657,
+          1.0
+        ]
+      ],
+      "checks": [
+        [
+          5.1,
+          3.84,
+          0.111,
+          316,
+          586
+        ],
+        [
+          3.71,
+          8.95,
+          -5.4,
+          402,
+          415
+        ],
+        [
+          8.65,
+          5.75,
+          -5.19,
+          536,
+          525
+        ],
+        [
+          8.65,
+          1.79,
+          -5.19,
+          537,
+          677
+        ],
+        [
+          11.1,
+          5.75,
+          -8.47,
+          667,
+          529
+        ],
+        [
+          11.13,
+          5.75,
+          -12.38,
+          710,
+          548
+        ],
+        [
+          11.17,
+          5.75,
+          -16.07,
+          741,
+          553
+        ],
+        [
+          11.2,
+          5.75,
+          -19.58,
+          768,
+          555
+        ],
+        [
+          3.416,
+          11.46,
+          -0.64,
+          292,
+          282
+        ],
+        [
+          4.02,
+          25.11,
+          -22.72,
+          617,
+          101
+        ]
+      ],
+      "errorsPx": [
+        1.0,
+        10.9,
+        3.7,
+        3.4,
+        3.6,
+        4.0,
+        2.9,
+        7.0,
+        10.3,
+        8.4
+      ]
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. From ring[0], x along wing face and d = −z inward. Grade 4.80 m (43 class 2 points at 0<x<7.07 and −9<d<−1, P10–90 4.67–4.89). Model at −2 m on the base ground with an estimated paved connection to the raised service drive at −0.90 m.",
+    "roof": "Class 1 points at 6.5<d<20. Least squares, holdout floor(d/2) mod 5 = 0 then refit all. Left plane −2.6<x<3.25 (157): 9.651 + 0.4034x − 0.0078d. Right 4.6≤x<10.3 (150): 12.631 − 0.4123x + 0.0091d. Held out 25 and 24; respective median absolute errors 0.04 and 0.05 m, all within half a metre. Modeled ridge rounds intersection to 11.13–11.14 m.",
+    "wing": "53 class 1 returns at 0.4<x<6.72 and 0.4<d<4.6: median absolute error 0.07 m against 5.92 + 0.43 min(x, 7.13−x, d), no holdout. Simplified hip. Two high samples at x 3.34/3.39 and d 0.15/0.30 are 11.39 and 11.46 m (chimney).",
+    "spire": "Between 2<x<6.05, 20<d<25: 29 samples in the 15–17 m bell roof band, median 15.69. Six above 19 m reach 25.05 m at (4.26,22.64). Modeled spire tip 25.11 m; slender vane to 26.94 m estimated by projection."
+  },
+  "caveats": [
+    "The source looks at the service wing. No windows or doors inferred for the unseen principal end or northeast wall. Shadow and shrubs hide the far return.",
+    "Roof thickness, tower stages, vane, trim depth, paving, stairs, planting and grille sizes approximate. Final view stands on the mapped service drive, not at the photo coordinates; the steeple base is partly behind the pediment."
+  ]
+}

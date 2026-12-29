@@ -1,0 +1,86 @@
+{
+  "bin": 2097100,
+  "tile": [
+    4827,
+    6153
+  ],
+  "feature": 2718249730,
+  "ring": [
+    [
+      15970,
+      -25374
+    ],
+    [
+      16017,
+      -25358
+    ],
+    [
+      16019,
+      -25362
+    ],
+    [
+      16026,
+      -25360
+    ],
+    [
+      16058,
+      -25454
+    ],
+    [
+      16040,
+      -25461
+    ],
+    [
+      16041,
+      -25468
+    ],
+    [
+      16038,
+      -25474
+    ],
+    [
+      16030,
+      -25478
+    ],
+    [
+      16022,
+      -25476
+    ],
+    [
+      16017,
+      -25469
+    ],
+    [
+      16004,
+      -25473
+    ]
+  ],
+  "bbl": 2023970017,
+  "address": "381 East 150th Street, Bronx",
+  "identity": "The East 150th Street POI and number 381 sit inside this ring. OSM way 275288849 (Q6004460) matches the city footprint with 96/97% overlap. The camera tag at 40.816889, −73.918139 projects across East 150th at x 13.54, d −14.24. Tower, lateral spire, pier steps and gabled roof agree with the laser returns. The separate school behind the apse is not part of this fit.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Immaculate_Conception_E150St_Bronx.JPG",
+      "credit": "TheBronxNYC",
+      "date": "2009-06-28",
+      "license": "CC BY 3.0 Unported",
+      "sha256": "30b357c6406b96e2fe43b7ce6d3af16e98fb75bb82d2497958e9bcbaeaf66c49",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Steep upward crop: a brick tower flanked by stepped, recessed piers, central three-light opening with an eight-part wheel and pale receding arch bands, small figure in a niche, corbels, a blind arcade and two successively smaller paired louvred openings. Partial lateral arched windows and raking corbel courses; pointed pale green cap at right. Only a sliver of the entrance arch is visible. No street-level doors or steps readable."
+    }
+  ],
+  "fit": {
+    "frame": "Metres from ring[0] along the street frontage toward ring[1], d inward. Viewer grade −0.68.",
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "ground": 13.51,
+    "groundSample": "Median 13.51 m of 160 class 2 returns across x 1–21, d −7 to −2. Range 13.07–14.07 m; this gradient is not carried through the flat viewer.",
+    "roof": "Class 1, x 0.85–22, d 7.8–44. Robust two-slope fit on 1,583 of 1,974 returns. Model height 24.882 minus max(0.601u, −0.597u), u = x − 11.36 − 0.004d. Withhold floor(x)+3 floor(d) divisible by five. Median absolute error 0.042 m over 391 checks, 388 within 0.5 m. This tests the nave only.",
+    "tower": "In x 6–17, d −2 to 10, height bands 26–29, 31–35, 35–39, 39–43, 43–45 and 45–48 m contain 56, 20, 34, 10, 49 and 18 returns at medians 27.67, 31.74, 37.38, 41.09, 44.00 and 45.97. Max 47.10. The shape of the cap between the highest returns is an interpretation. Front pier returns near y 8.45, 19.74, 27.65 run to d −1.9. Four hits near x 1 and 21.5 reach 27.67–27.79 m; model lateral pinnacles. Rear high cluster near x 11.5, d 46 up to 37.83 rendered as one simple spire. Side extension at x 23.5–25.7 steps from a low 5 m surface to 20.72 m at d 5.3–8.8 (19 returns), down to 6.65 at d 9–13 then roughly 4 m behind. Apse slopes estimated; 64 hits at x 9–15, d 48–52 have median 21.34.",
+    "projection": "Pinhole fit to the tower and stepped pier courses on the 500 × 667 preview, centre [250,333.5], f 700.5 px, eye [7.273,1.473,−12.547] in x,y,d; heading 19.746° from +d toward +x, elevation 51.98°, roll −10.769°. Use this local fit, not the camera tag, which differs by over 6 m. Lowered the central wheel 0.145 m and moved the right lateral window 0.48 m inward after overlay; its projected centre moved from [488,410] to [473,409] against [468,411]. Wheel centre [241,349] against [237,351]; belfry centres within 4 px, niche about 7 px off.",
+    "controls": "Image coordinates from top left. Central arch peak [237,302]; sill ends [198,595] and [355,595]; pier recesses [104,403], [427,423]; niche [224,256]; paired openings [206,148], [193,95]; crown [193,68]."
+  },
+  "caveats": "The 2009 image does not establish the lower elevation: the shadow below the entrance arch and its approach are schematic, not a door survey. Portions of both side windows, the opposite finial, the outer piers and the depth of the ornament are inferred. No attempt at the unseen side openings. Simplified rear spire, apse and east extension."
+}

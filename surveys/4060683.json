@@ -1,0 +1,225 @@
+{
+  "bin": 4060683,
+  "tile": [
+    4828,
+    6159
+  ],
+  "feature": 2802644340,
+  "ring": [
+    [
+      19122,
+      -2458
+    ],
+    [
+      19160,
+      -2484
+    ],
+    [
+      19154,
+      -2492
+    ],
+    [
+      19158,
+      -2495
+    ],
+    [
+      19138,
+      -2523
+    ],
+    [
+      19135,
+      -2521
+    ],
+    [
+      19116,
+      -2549
+    ],
+    [
+      19113,
+      -2547
+    ],
+    [
+      19109,
+      -2552
+    ],
+    [
+      19079,
+      -2531
+    ],
+    [
+      19082,
+      -2526
+    ],
+    [
+      19078,
+      -2524
+    ],
+    [
+      19114,
+      -2471
+    ],
+    [
+      19112,
+      -2466
+    ],
+    [
+      19113,
+      -2462
+    ],
+    [
+      19116,
+      -2459
+    ]
+  ],
+  "bbl": "4027150012",
+  "address": "64-14 Clinton Avenue, Queens",
+  "identity": "The address is on Clinton but this is the opposite, Perry Avenue elevation. The named Transfiguration Roman Catholic Church (way 280264434) overlaps this city shell 96% each way. The photo caption names the Maspeth church. Only the Perry end has the tower at left of the steep nave, the polygonal aisle, high street grade and the elevated threshold seen here. The opposite end is about four metres lower and lacks this tower.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Front_view_of_Church_of_the_Transfiguration_Maspeth_NY.JPG",
+      "credit": "Maspetheer",
+      "date": "2016-03-13",
+      "license": "CC BY-SA 4.0",
+      "sha256": "5b35590abbb155b738873dc6058ac107dddde1a656360ca07bf8ebc353c30e8e",
+      "size": [
+        960,
+        720
+      ],
+      "observed": "Triangular front of blue-gray glazing with pale green piers, divided into bays and small rectangles. Deep splayed soffits with projecting rafters and dark red edge. Cross, hanging metalwork and silver-colored figure beneath a segmented halo. Folded red canopy, inscription MANO NAMAI MALDOS NAMAI, two door pairs (one open leaf), pale steps and black rails. Tapered brick tower to left, split shaft, two angular caps with a narrow finial."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. Coordinates in metres: x along ring[0] to ring[1], d inward, y above sidewalk (model grade −0.68).",
+    "ground": 15.78,
+    "groundSample": "163 class 2 returns 0 < x < 20.84, −9 < d < −2. P10–90 15.69–15.84. By contrast a corresponding strip in front of the short Clinton wall has median 11.525 on 156 returns.",
+    "validation": "Rows [x min, x max, d min, d max, axis, n, intercept, slope, held-out median absolute error, count within 0.5 m]. Non-ground points >3 m in each inset rectangle. Least squares against named axis; hold out (floor(x/2)+floor(d/2)) mod 5 in turn. Tests the planes, not roof seams or details.",
+    "planes": [
+      [
+        0.75,
+        3.9,
+        8,
+        34,
+        "x",
+        198,
+        4.411,
+        0.002,
+        0.025,
+        198
+      ],
+      [
+        17.4,
+        20.3,
+        1,
+        34,
+        "x",
+        230,
+        4.478,
+        -0.003,
+        0.044,
+        228
+      ],
+      [
+        4.95,
+        9.3,
+        1,
+        36,
+        "x",
+        350,
+        -1.835,
+        1.435,
+        0.142,
+        350
+      ],
+      [
+        11.6,
+        16,
+        1,
+        36,
+        "x",
+        402,
+        28.697,
+        -1.435,
+        0.149,
+        401
+      ]
+    ],
+    "roof": "Use 4.42 m aisles and 1.435 gradient beneath a narrow crest, shifted from x 10.46 toward 10.87 with depth. At x 10.2–10.85, d 1–38 the 41 returns over 13 m have median height 13.63. Tower at x 1.21, d 5.39: 11 returns between 15 and 16 m (x −0.5 to 3, d 3–7), median 15.59, then only two higher points at 17.40 and 17.54 m. Cross modelled from photo to 19.09 m. Landing at 1.15 m from median of 43 returns between 1 and 1.35 m, x 1–19, d −1.5 to 0.",
+    "camera": "Fit to preliminary [x,y,d,u,v] marks below. Centered focal length 1233.05 px. Origin 11.997,1.333,−30.034; yaw from d toward x −0.08732, elevation 0.17339, clockwise roll −0.01908 rad. Control errors up to 9.5 px. Projected packed wireframe on source; raised tips of flared eaves and cross, dropped sides of tower caps. Residual disagreement at bell cap edges and stair base. Nearer viewpoint in city to avoid parked vehicles.",
+    "controls": [
+      [
+        1.2,
+        15.6,
+        5.39,
+        228,
+        118
+      ],
+      [
+        1.2,
+        13.35,
+        5.39,
+        223,
+        181
+      ],
+      [
+        1.2,
+        17.5,
+        5.39,
+        231,
+        48
+      ],
+      [
+        10.42,
+        13.56,
+        0,
+        512,
+        100
+      ],
+      [
+        9.39,
+        12.56,
+        -1.2,
+        474,
+        113
+      ],
+      [
+        11.49,
+        12.56,
+        -1.2,
+        557,
+        113
+      ],
+      [
+        1.62,
+        1.18,
+        -0.8,
+        162,
+        587
+      ],
+      [
+        4,
+        4.58,
+        -0.55,
+        255,
+        446
+      ],
+      [
+        17.06,
+        4.58,
+        -0.55,
+        811,
+        423
+      ],
+      [
+        10.42,
+        1.16,
+        0,
+        526,
+        584
+      ]
+    ]
+  },
+  "caveats": [
+    "No interior, people or temporary decorations. Both door pairs shown closed. Figure, crosses, doorway details, rails, opening divisions and tower fins are geometric approximations.",
+    "Plain secondary elevations. Measured Perry datum used throughout; rear slope down to Clinton not reproduced. Concrete approach inferred from the visible slab and joined to the existing sidewalk."
+  ]
+}

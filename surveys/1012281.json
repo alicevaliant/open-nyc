@@ -1,0 +1,228 @@
+{
+  "bin": 1012281,
+  "tile": [
+    4823,
+    6158
+  ],
+  "feature": 2646276302,
+  "ring": [
+    [
+      -525,
+      -7750
+    ],
+    [
+      -555,
+      -7766
+    ],
+    [
+      -584,
+      -7712
+    ],
+    [
+      -555,
+      -7695
+    ]
+  ],
+  "address": "512 West 19th Street, Manhattan",
+  "bbl": 1006900040,
+  "identity": "Commons gives the address and block between Tenth and Eleventh Avenues. Single matched lot shell, OSM 264627630. North-facing short edge: tagged camera 15.67 m out from the wall, 10.70 m beyond its right edge; explains the wider right bay in the oblique photograph. Roof returns show a cross fall and a raised center on that parapet.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:The_Kitchen.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2011-03-08",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        852
+      ],
+      "sha256": "57f0729228cc969d9cc7a4d0b8e61ea76370a00dffc8f6ab41833c48eb848946",
+      "observed": "Dark brick street level with left recess, poster frames, tall dark central opening with offset pedestrian leaf next to metal shutter and hood; smaller right double leaf. A pale belt supports three inset brick panels, the wider center filled with diagonal lozenge work. Zigzag heads on all three. Only the right inset has windows: small panes below a larger three-part light over a dark panel. Bare projecting bracket, vent and a stepped pale cornice under the parapet. Ground corners obscured by vehicles; top right clipped.",
+      "controlsPx": [
+        [
+          77,
+          179
+        ],
+        [
+          403,
+          -24
+        ],
+        [
+          446,
+          834
+        ],
+        [
+          23,
+          803
+        ]
+      ],
+      "marksPx": {
+        "leftBelt": [
+          39,
+          596
+        ],
+        "rightBelt": [
+          432,
+          536
+        ],
+        "leftCoping": [
+          74,
+          214
+        ],
+        "rightCoping": [
+          402,
+          23
+        ],
+        "topLight": [
+          [
+            315,
+            194
+          ],
+          [
+            374,
+            165
+          ],
+          [
+            376,
+            251
+          ],
+          [
+            316,
+            277
+          ]
+        ],
+        "lowerLight": [
+          [
+            317,
+            309
+          ],
+          [
+            379,
+            286
+          ],
+          [
+            381,
+            344
+          ],
+          [
+            317,
+            365
+          ]
+        ],
+        "portalHead": [
+          [
+            140,
+            640
+          ],
+          [
+            262,
+            628
+          ]
+        ],
+        "rightDoorHead": [
+          [
+            349,
+            729
+          ],
+          [
+            406,
+            725
+          ]
+        ],
+        "panelHeads": [
+          [
+            91,
+            243
+          ],
+          [
+            157,
+            199
+          ],
+          [
+            309,
+            123
+          ]
+        ]
+      }
+    }
+  ],
+  "fit": {
+    "frontWidth": 15.38822,
+    "controlHeight": 23.25,
+    "plane": "Homography from parapet ends and estimated curb endpoints; upper right extrapolated along seam. Calibrated on typical outer parapet returns, with the slight rise across the center read independently.",
+    "roof": [
+      22.46632,
+      -0.07491,
+      0.001895
+    ],
+    "laser": "USGS NY_NewYorkCity EPT. Median 1.89 m of 50 class 2 returns in front, x within frontage, 1–6 m out. Robust plane intercept + across*x + depth*d fitted for 3<x<10.5, 1<d<26.5. Holding out floor(d) mod 5 = 2 gives 425 training and 106 test returns, median absolute error 0.028 m, 103/106 within 0.5 m. Final plane uses 531. Three discrete higher clusters simplified to envelopes; patch medians in order: 24.98 (26), 24.505 (10), 24.59 (11) m above grade. Front parapet clustered about 23.2 at the sides, rising to 23.72 near midpoint.",
+    "raised": [
+      [
+        0.75,
+        2,
+        2.5,
+        6.5,
+        24.98
+      ],
+      [
+        10.8,
+        1.2,
+        12.9,
+        3,
+        24.505
+      ],
+      [
+        11.6,
+        24.1,
+        13.88,
+        25.8,
+        24.59
+      ]
+    ],
+    "upperPanels": [
+      [
+        1.316,
+        6.63,
+        3.59,
+        19.88
+      ],
+      [
+        4.926,
+        6.63,
+        10.485,
+        20.153
+      ],
+      [
+        11.813,
+        6.63,
+        14.18,
+        19.92
+      ]
+    ],
+    "lowerLight": [
+      12.042,
+      11.783,
+      14.17,
+      13.49
+    ],
+    "topLight": [
+      12.029,
+      14.542,
+      14.14,
+      17.3
+    ],
+    "portal": [
+      5.236,
+      -0.02,
+      10.119,
+      4.753
+    ],
+    "smallDoor": [
+      12.909,
+      -0.02,
+      14.478,
+      2.19
+    ]
+  },
+  "caveats": "Historical elevation as photographed in 2011, not a claim of current condition. Relief depths, bracket length and some door bases estimated. Vehicles obscure the lower left. Blind side and rear shells; raised roof patches are not equipment identifications, and other scattered returns are omitted."
+}

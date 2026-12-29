@@ -1,0 +1,128 @@
+{
+  "bin": 4437355,
+  "tile": [
+    4830,
+    6158
+  ],
+  "feature": 2505713620,
+  "ring": [
+    [
+      28137,
+      -6949
+    ],
+    [
+      28123,
+      -6943
+    ],
+    [
+      28140,
+      -6901
+    ],
+    [
+      28154,
+      -6907
+    ]
+  ],
+  "bbl": 4020100001,
+  "address": "109-20 54th Avenue, Corona, Queens",
+  "identity": "City footprint 4437355 on lot 4020100001, a long, narrow building with its short end facing 54th Avenue. The OpenStreetMap outline w280468658 (Congregation Tifereth Israel, Q5160685) has 89% and 91% reciprocal coverage. Peter Greenberg labels the synagogue at 10920 54th Avenue. His southward view shows a wider gap beyond the left wall than at right, matching this end of the lot. The steeply ornamented front, long side and rearward roof fall match the photographed silhouette and scan. The city row lacks a street address; its year field (1931) differs from the 1911 completion in the caption. Neither year is used for modeling.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Congregation_Tifereth_Israel,_Corona,_Queens,_New_York.JPG",
+      "credit": "Peter Greenberg",
+      "date": "2013-04-14",
+      "license": "CC BY-SA 3.0",
+      "sha256": "0fc751ad211e5a9a638974c6320f38897a688bf8f5c2e6b2e2da6a90b1233eac",
+      "size": [
+        500,
+        752
+      ],
+      "observed": "From across 54th Avenue, looking toward the front and left wall. Pale horizontal boards; two high round-headed outer sashes, central cluster with tall flanking lancets and a six-pointed star in a round light. Scalloped cream-and-gold crown with paired pointed fans, stepped mouldings, brackets and rooftop star. Two pointed lower windows around an arched timber double door, lamp and plaques. Two banks of lights on the left. Twin iron-railed stairs against red brick enclosing two dark louvred panels.",
+      "dateNote": "The supplied date follows the Commons description and EXIF. File history gives 13 April 2013 UTC for upload and the keywords include 20130413, so the local day of capture is uncertain."
+    }
+  ],
+  "fit": {
+    "frame": "x from ring[0] to ring[1], d inward, y above grade. The frontage is 6.894 m long. The rear, 20.503 m back, shifts 0.416 m to the right.",
+    "source": "USGS NY_NewYorkCity EPT, levels 0–8",
+    "ground": 15.46,
+    "groundCount": 33,
+    "groundSample": "Median class 2, 0 ≤ x < 6.89, −6 ≤ d < 0. Viewer grade −0.68 m. The seven returns closest to the facade (d ≥ −3) have median 15.60 m; rise flattened.",
+    "roof": "Least squares over 121 non-ground returns above 3 m in 0.5 ≤ x < 6.6, 1 ≤ d < 20: y = 10.236 − 0.06146d. Single plane, falling to the rear. A shallow cross slope made little difference.",
+    "check": "Rotating split by (floor(2x) + 3 floor(2d)) mod 5, leaving one group out on each fit: 119 of 121 within 0.5 m, 0.112 m median absolute error. This does not validate the ornament at the street edge.",
+    "points": [
+      [
+        0,
+        10.23,
+        0,
+        65,
+        96
+      ],
+      [
+        6.894,
+        10.23,
+        0,
+        420,
+        142
+      ],
+      [
+        0,
+        0,
+        0,
+        39,
+        681
+      ],
+      [
+        6.894,
+        0,
+        0,
+        433,
+        670
+      ],
+      [
+        3.447,
+        11.16,
+        0,
+        248,
+        69
+      ],
+      [
+        3.447,
+        2.34,
+        0,
+        247,
+        538
+      ],
+      [
+        3.447,
+        5.72,
+        0,
+        247,
+        350
+      ],
+      [
+        3.447,
+        7.84,
+        0,
+        247,
+        234
+      ],
+      [
+        0.416,
+        8.975,
+        20.5,
+        8,
+        377
+      ],
+      [
+        0,
+        1.95,
+        0,
+        45,
+        565
+      ]
+    ],
+    "controls": "[x,y,d,u,v] in metres and preview pixels from top left. Pinhole adjustment with free focal length and pose; mean distance 2.91 px on these anchors, not independent. Corner feet and rear roof corner partly obscured. Camera position in this frame approximately (−1.77,1.44,−18.23). The top return near x=3.21, d=0.17 is 11.18 m above grade; used to approximate the gable, not the thin metal star.",
+    "projection": "Projected the packed glass and roof triangles onto the source. Raised the rose center from 7.87 to 7.94 m, raised the points of the lower lancets and adjusted the run of upper side sills toward the visible dark edges. Packed surface check: 148 of 159 returns above 3 m with a model top above 3 m agree within 0.5 m (median absolute error 0.114 m); includes low hits at the facade."
+  },
+  "caveats": "Single oblique image. Stair plan, side spacing, trim depths, hardware, colours and fine grille patterns are estimates. Left windows increasingly foreshortened; far side and rear not visible, continued siding without inventing openings. No plaque text or separate gate. No individual roof equipment inferred from isolated returns."
+}

@@ -1,0 +1,232 @@
+{
+  "bin": 1079026,
+  "tile": [
+    4824,
+    6159
+  ],
+  "feature": 2418222110,
+  "ring": [
+    [
+      3855,
+      -363
+    ],
+    [
+      3869,
+      -398
+    ],
+    [
+      3829,
+      -414
+    ],
+    [
+      3832,
+      -422
+    ],
+    [
+      3817,
+      -427
+    ],
+    [
+      3808,
+      -404
+    ],
+    [
+      3818,
+      -400
+    ],
+    [
+      3810,
+      -381
+    ]
+  ],
+  "bbl": "1003360017",
+  "address": "7 Bialystoker Place, Manhattan",
+  "identity": "Bialystoker Synagogue. The Commons description locates it at 7–11 between Grand and Broome. The east wall of the shell on 1003360017 faces the road labeled Willett Street in this tile; the named map building, three pairs of arches under a frontal gable and the measured gable span agree. The camera metadata (40.715468, -73.982955) maps to x 12.25, depth −19.77 m, consistent with this side of the building but not used as a precise station.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Bialystoker_Synagogue.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2013-05-12",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sha256": "ea27934900c989dd626af43b59e60180fdfd25a352398db52f81edfb300e3cf6",
+      "size": [
+        960,
+        763
+      ],
+      "observed": "Irregular grey fieldstone, dark projecting cornices and a star at the peak. A single low segmental light over three tall stone-trimmed arched lights with blue and green panes; diagonal leads on the outer two, a pale star and amber lower panes in the middle. Three paired wood doors with octagonal panels, brass-colored kick plates and dark fanlights. Two framed notices. Pale twin stairs with curved rails, a lower opening under the middle landing. Foliage obscures the edges.",
+      "controls": [
+        [
+          0,
+          11.34,
+          98,
+          211
+        ],
+        [
+          17.061,
+          11.34,
+          841,
+          211
+        ],
+        [
+          8.5,
+          15.51,
+          467,
+          45
+        ],
+        [
+          0,
+          1.445,
+          57,
+          647
+        ],
+        [
+          17.061,
+          1.445,
+          880,
+          638
+        ],
+        [
+          8.53,
+          1.445,
+          471,
+          641
+        ]
+      ],
+      "projection": [
+        [
+          49.5271794,
+          4.856563,
+          52.030649
+        ],
+        [
+          0.0450145,
+          -42.6185934,
+          717.59199
+        ],
+        [
+          0.00076396,
+          0.0105178,
+          1
+        ]
+      ],
+      "checks": [
+        [
+          3.59,
+          4.685,
+          239,
+          490
+        ],
+        [
+          8.53,
+          4.685,
+          472,
+          490
+        ],
+        [
+          13.46,
+          4.685,
+          702,
+          490
+        ],
+        [
+          3.59,
+          9.565,
+          246,
+          280
+        ],
+        [
+          8.53,
+          9.565,
+          471,
+          281
+        ],
+        [
+          13.46,
+          9.565,
+          688,
+          280
+        ],
+        [
+          8.5,
+          13.01,
+          469,
+          143
+        ]
+      ],
+      "reading": "Controls and checks are [x, height, u, v]. Divide H[x,height,1] by its last component; u and v start at upper left. Estimated end points in foliage. The first overlay at x=3.75 and 13.31 placed outer doors too near the center; shifting to 3.59 and 13.46 and lowering the upper springs from 8.84 to 8.73 brings the six crown centers within 5 pixels of the marks. Describes the fitted wall plane, not an independent camera solution or measure of reveal depth."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "X rightward from the first vertex, depth inward, metres. 58 class 2 returns at 0<x<17.061 and −7<d<−4 give grade 8.475 m (5th to 95th percentiles 8.14–8.872 m); avoid the elevated steps at the wall. Draw on the −0.68 m sidewalk. Landing estimated at 1.445 m, median of 38 points at 1<x<15, −1.45<d<−0.3 and 0.5<h<22.",
+    "section": "Cauchy robust planes (0.1 m scale), 0.5<h<22; hold out 2 m strips with floor(d/2) modulo 5 equal to 2. Simplify to a level ridge at x=8.5, h=15.51, equal eaves at 11.34 and flat secondary wing at 8.99. All 880 gable returns and 62/66 annex returns in these rectangles lie within 0.5 m of the simplified surfaces.",
+    "columns": "[x range, depth range, n, fitted h=ax+bd+c, reserve n, reserve median absolute error m, reserve n within 0.5 m, simplified median absolute error m on all]",
+    "planes": [
+      [
+        [
+          0.55,
+          8.25
+        ],
+        [
+          1,
+          21
+        ],
+        422,
+        [
+          0.490527,
+          0.000685,
+          11.34147
+        ],
+        82,
+        0.065,
+        82,
+        0.066
+      ],
+      [
+        [
+          8.85,
+          16.5
+        ],
+        [
+          1,
+          21
+        ],
+        458,
+        [
+          -0.486137,
+          -0.003086,
+          19.63947
+        ],
+        99,
+        0.065,
+        99,
+        0.074
+      ],
+      [
+        [
+          12,
+          20
+        ],
+        [
+          23,
+          26
+        ],
+        66,
+        [
+          0.022307,
+          -0.043,
+          9.64615
+        ],
+        44,
+        0.076,
+        43,
+        0.055
+      ]
+    ]
+  },
+  "caveats": [
+    "One 2013 exterior view. Unseen walls close plainly; no claim about rear openings or current appearance. The junction of the high roof and lower wing is simplified.",
+    "Individual stones, leads, carvings, railings and step depths are approximations. Lower central opening shown dark, not a modeled basement. No lettering or freestanding perimeter fences."
+  ]
+}

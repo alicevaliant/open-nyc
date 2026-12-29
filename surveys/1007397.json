@@ -1,0 +1,255 @@
+{
+  "bin": 1007397,
+  "tile": [
+    4824,
+    6159
+  ],
+  "feature": 33403920,
+  "ring": [
+    [
+      1921,
+      -1985
+    ],
+    [
+      1931,
+      -2018
+    ],
+    [
+      1867,
+      -2036
+    ],
+    [
+      1858,
+      -2003
+    ]
+  ],
+  "bbl": 1004920023,
+  "address": "222 Bowery, Manhattan",
+  "identity": "The Commons description identifies the former YMCA at 222 Bowery looking west. The recorded camera resolves to about 29 m in front of the short east wall, just south of the left corner. One matched shell on lot 1004920023. The split Bowery carriageways run parallel to this edge. The asymmetric dormers correspond to high returns at the left and right of center.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:YMCA_222_Bowery_jeh.JPG",
+      "credit": "Jim.henderson",
+      "date": "2009-04-07",
+      "license": "Public domain (author release)",
+      "size": [
+        500,
+        663
+      ],
+      "sha256": "fb4a2160ecb52323cb14ca3f4164caa75e73c6a2a2087c8b8170c19fc16a0637",
+      "observed": "Red masonry with four broad segmental openings, a dark left door and three glazed bays. Tall divided windows below oxidized green relief panels and round heads, carved pier caps, a row of five short upper windows with a close central pair. Steep gray roof with a small pale dormer and pipe at left and a prominent brick gabled triple dormer right of center. Branches, vehicles and a pedestrian obscure portions of the lower windows.",
+      "controlsPx": [
+        [
+          83,
+          171
+        ],
+        [
+          419,
+          189
+        ],
+        [
+          443,
+          575
+        ],
+        [
+          72,
+          592
+        ]
+      ],
+      "controls": "Front eave above the outer walls at approximately 18.2 m, then estimated pavement corners right and left. Pixel pairs are top left and bottom right of openings except where just the crown is recorded.",
+      "marksPx": {
+        "upper": [
+          [
+            119,
+            209
+          ],
+          [
+            142,
+            245
+          ],
+          [
+            210,
+            210
+          ],
+          [
+            233,
+            250
+          ],
+          [
+            272,
+            213
+          ],
+          [
+            294,
+            252
+          ],
+          [
+            304,
+            215
+          ],
+          [
+            326,
+            253
+          ],
+          [
+            360,
+            218
+          ],
+          [
+            383,
+            257
+          ]
+        ],
+        "roundHeads": [
+          [
+            126,
+            282
+          ],
+          [
+            221,
+            285
+          ],
+          [
+            301,
+            288
+          ],
+          [
+            376,
+            292
+          ]
+        ],
+        "tall": [
+          [
+            100,
+            370
+          ],
+          [
+            154,
+            447
+          ],
+          [
+            196,
+            372
+          ],
+          [
+            247,
+            447
+          ],
+          [
+            282,
+            373
+          ],
+          [
+            327,
+            446
+          ],
+          [
+            354,
+            375
+          ],
+          [
+            402,
+            446
+          ]
+        ],
+        "low": [
+          [
+            94,
+            497
+          ],
+          [
+            156,
+            585
+          ],
+          [
+            195,
+            496
+          ],
+          [
+            258,
+            584
+          ],
+          [
+            281,
+            492
+          ],
+          [
+            340,
+            581
+          ],
+          [
+            363,
+            488
+          ],
+          [
+            419,
+            578
+          ]
+        ],
+        "segmentHeads": [
+          [
+            127,
+            487
+          ],
+          [
+            224,
+            485
+          ],
+          [
+            311,
+            484
+          ],
+          [
+            387,
+            481
+          ]
+        ],
+        "gable": [
+          295,
+          96
+        ]
+      }
+    }
+  ],
+  "fit": {
+    "width": 15.6063,
+    "eave": 18.2,
+    "upperAxes": [
+      2.08,
+      6.1,
+      8.91,
+      10.41,
+      13.11
+    ],
+    "arcadeAxes": [
+      1.99,
+      6.03,
+      9.65,
+      13.08
+    ],
+    "groundAxes": [
+      2.05,
+      6.16,
+      9.78,
+      13.32
+    ],
+    "groundRadii": [
+      1.28,
+      1.28,
+      1.23,
+      1.16
+    ],
+    "mainPlane": [
+      22.652,
+      -0.12571
+    ],
+    "rearDeck": 13.892,
+    "roof": "USGS NY_NewYorkCity EPT. Grade 13.40 m, median of 44 class 2 returns 1–6 m out, omitting 1 m at each end (central 80% 13.293–13.557 m). In metres with d inward normal to front and X = along + 0.47252 d / 29.65069, use 1 < X < 14.4. Reserve floor(X/2) + 3 floor(d/2) divisible by five, soft-L1 scale 0.1 m. Front roof 2 < d < 10: 286 points; 53 held out, median absolute error 0.062 m, all within 0.5 m. Lower roof 16 < d < 26: 319 points; 60 held out, median absolute error 0.070 m, 93.3% within 0.5 m.",
+    "details": "Front ledge cluster near 18.2 m; steep slate plane estimated to meet upper plane at d=1.8. Break near d=14; back edge higher strips with median 23.74 m (17 returns, X 4.5–10.6, d 13.2–14.1) and 23.29 m (24, X 11.8–14.4, d 10.6–13.6). At d 28–29.3 sides fall to medians 3.83 and 3.79 m (9 and 14 points); center high group near X 2.9–8, d 27–29.3 median 17.83 m on 41 mixed returns. Approximate with a lower tail and a central raised volume."
+  },
+  "caveats": [
+    "The 2009 glazing and door divisions are an approximation, not a current shop identification. No business names, signs or interiors reproduced.",
+    "Roof ornaments and carving are simplified; bay depths and the near-vertical mansard profile are estimates. Projecting dormer peaks are not on the main wall plane.",
+    "Rear shapes, particularly the high center group at the back edge, have uncertain outlines and attribution. Side walls and the rear elevation are not visible and remain plain."
+  ]
+}

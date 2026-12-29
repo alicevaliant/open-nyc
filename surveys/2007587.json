@@ -1,0 +1,325 @@
+{
+  "bin": 2007587,
+  "tile": [
+    4828,
+    6151
+  ],
+  "feature": 2760829760,
+  "ring": [
+    [
+      18966,
+      -33014
+    ],
+    [
+      18968,
+      -33027
+    ],
+    [
+      18960,
+      -33028
+    ],
+    [
+      18964,
+      -33052
+    ],
+    [
+      18953,
+      -33066
+    ],
+    [
+      18934,
+      -33068
+    ],
+    [
+      18921,
+      -33059
+    ],
+    [
+      18917,
+      -33034
+    ],
+    [
+      18913,
+      -33035
+    ],
+    [
+      18911,
+      -33020
+    ],
+    [
+      18954,
+      -33014
+    ],
+    [
+      18955,
+      -33016
+    ]
+  ],
+  "bbl": "2028030026",
+  "address": "324 East Tremont Avenue, Bronx",
+  "identity": "The city footprint for BIN 2007587 on BBL 2028030026 matches the single stepped map shell. The city row has no street address; 324 and the Tremont Baptist Church label coincide inside the shell at (18941, −33044), beside the East Tremont Avenue bend. The Commons camera (40.848167, −73.901722) is about 35 m out and 17.6 m along the tower front, looking west. The near square tower, recessed window gable to its right and second oblique gable agree with that sightline, the map and the laser heights.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Tremont_Baptist_Church_by_camera_phone_jeh.jpg",
+      "credit": "jim.henderson",
+      "date": "2012-09-22",
+      "license": "CC BY-SA 3.0",
+      "sha256": "4940341760080da97bb1ec1f7df7c309646afab41c129bafd67d187f2590b402",
+      "size": [
+        500,
+        750
+      ],
+      "observed": "Grey coursed stone. The projecting square tower has a barred opening, a triplet of narrow lancets, a larger divided light with curved tracery, a frieze of five paired circles, two pointed louvered openings and battlements. Stepped corner strips and pale horizontal courses. To the right, a recessed gable with a single broad pointed light divided four ways, four smaller barred openings beneath, and a dark pipe at the right edge. The roof ridge shows behind it. The street curves past hedges, a fence and a tree hiding parts of the base."
+    }
+  ],
+  "fit": {
+    "axes": "Metres from the left corner of the tower, x along ring[0] to ring[1] and depth inward. Separate local plane from ring[2] to ring[3] for the gable.",
+    "projection": "Photo marks in pixels from upper left. Plane corners clockwise from top left. Tower 5.953 × 27.43 m; gable reference rectangle 11.01 × 10.23 m through its springing corners, with apex at 17.46 m. Extrapolate grade behind hedge and part of lower tower behind projecting strips.",
+    "towerControlsPx": [
+      [
+        71,
+        42
+      ],
+      [
+        195,
+        23
+      ],
+      [
+        169,
+        655
+      ],
+      [
+        34,
+        656
+      ]
+    ],
+    "gableControlsPx": [
+      [
+        209,
+        414
+      ],
+      [
+        474,
+        405
+      ],
+      [
+        480,
+        644
+      ],
+      [
+        206,
+        644
+      ]
+    ],
+    "marksPx": {
+      "tower": {
+        "low": [
+          [
+            82,
+            572
+          ],
+          [
+            126,
+            572
+          ]
+        ],
+        "group": [
+          [
+            77,
+            506
+          ],
+          [
+            94,
+            505
+          ],
+          [
+            101,
+            505
+          ],
+          [
+            118,
+            505
+          ],
+          [
+            125,
+            505
+          ],
+          [
+            142,
+            504
+          ],
+          [
+            87,
+            449
+          ],
+          [
+            111,
+            447
+          ],
+          [
+            135,
+            446
+          ]
+        ],
+        "light": [
+          [
+            93,
+            399
+          ],
+          [
+            135,
+            398
+          ],
+          [
+            120,
+            276
+          ]
+        ],
+        "louvers": [
+          [
+            90,
+            165
+          ],
+          [
+            108,
+            163
+          ],
+          [
+            102,
+            92
+          ],
+          [
+            150,
+            159
+          ],
+          [
+            168,
+            157
+          ],
+          [
+            161,
+            84
+          ]
+        ]
+      },
+      "gable": {
+        "low": [
+          [
+            226,
+            573
+          ],
+          [
+            244,
+            573
+          ],
+          [
+            279,
+            574
+          ],
+          [
+            309,
+            574
+          ],
+          [
+            327,
+            574
+          ],
+          [
+            352,
+            574
+          ],
+          [
+            370,
+            574
+          ],
+          [
+            401,
+            574
+          ]
+        ],
+        "light": [
+          [
+            280,
+            520
+          ],
+          [
+            399,
+            520
+          ],
+          [
+            338,
+            346
+          ],
+          [
+            280,
+            448
+          ],
+          [
+            399,
+            445
+          ]
+        ],
+        "crest": [
+          [
+            338,
+            253
+          ]
+        ]
+      }
+    },
+    "overlay": "After bringing the estimated tower foot inward and scaling to the corner crest, project the opening limits back through the two homographies. Tower: low head corners, three pairs of sills and three apexes, main sill and apex, two belfry sills and apexes. Median absolute coordinate error 0.52 px, max 1.23 (40 coordinates). Gable: four head pairs, light sill, apex and spring pair, stone crest; median 0.17 px, max 1.80 (28). These check the same marks used for placement, not trim depth.",
+    "laser": "USGS NY_NewYorkCity EPT. Median elevation 19.46 m for 74 class 2 returns at x 0–16, depth −3 to 2 (range 19.24–19.71). Flat model grade. Tower deck 25.75 above that datum; high corner returns 27.38–27.46. Main ridge 21.54 at depth 13.43; front and back crossing ridges about 16.41. Three shorter ridges around the polygonal end near 14.95; flat extension 9.25. Lowering the front roof edge behind the raised verge from 10.23 to 9.55 cut median absolute error from 0.355 to 0.101 m for 24 samples at x 6.5–16.5, depth 4.2–9.2.",
+    "check": "Residuals of the highest packed triangle above each laser point, in sample (not a holdout). Rows: x limits, depth limits, count, median absolute error in m, count within 0.5 m. The sparsely sampled hip and chamfers are less certain; one wider end box (x 17.2–21.6, depth 4–22.5) also catches low edge returns, only 39/52 over the mesh within 0.5 m.",
+    "boxes": [
+      [
+        1,
+        5,
+        1,
+        5,
+        38,
+        0.04,
+        38
+      ],
+      [
+        1,
+        5,
+        23.6,
+        24.5,
+        9,
+        0.06,
+        9
+      ],
+      [
+        0,
+        5.5,
+        7,
+        22.8,
+        17,
+        0.082,
+        17
+      ],
+      [
+        6.5,
+        16.45,
+        4.2,
+        22.8,
+        87,
+        0.138,
+        85
+      ],
+      [
+        17.2,
+        21.6,
+        9.8,
+        17.7,
+        25,
+        0.17,
+        25
+      ]
+    ]
+  },
+  "caveats": [
+    "The return belfry rhythm is inferred from the oblique view. Tracery, joints, bar counts, reveal depths, colors and partly hidden bases are approximations. No reconstruction of the hedge, gate, inscription or interior.",
+    "Only the eastern tower and window gable are photographically fitted; the other walls are plain or carry continued bands. The rear gables and hip intersections are simplified from sparse returns."
+  ]
+}

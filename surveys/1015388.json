@@ -1,0 +1,233 @@
+{
+  "bin": 1015388,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 33574330,
+  "ring": [
+    [
+      1830,
+      -5926
+    ],
+    [
+      1835,
+      -5920
+    ],
+    [
+      1841,
+      -5920
+    ],
+    [
+      1850,
+      -5915
+    ],
+    [
+      1869,
+      -5950
+    ],
+    [
+      1849,
+      -5961
+    ]
+  ],
+  "bbl": "1008180025",
+  "address": "17 West 16th Street, Manhattan",
+  "identity": "The caption identifies No. 17 as the house on the right, with a curved bay. The entry transom reads 17. The city lot at 17 West 16th matches OSM w264638553 and the easternmost of four neighboring houses north of the West 16th centerline. The front vertices are 9.6–10.9 m from it; back 28.9 m. Feature 33574330 includes other rings: only this BIN and this six-corner profile have the prominent bow. Front midpoint 40.738025, −73.994036. Commons camera point is across the street but does not specify the perspective accurately; camera estimated independently.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:17-23_West_16th_St.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2010-12-06",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        722
+      ],
+      "sha256": "f73dfc8b743ec8e6e30ad5cd458d131f1cef2a1fb4804e104a342822ee71899d",
+      "observed": "Far right only: two tall sashes behind an iron balcony on a red brick bow, two rows of divided lights above them. A much wider tripartite sash on each upper floor of the flat bay. The stoop rises to a deep paneled blue-black double door with sidelights and a numbered transom. Two plaques at right, lintel with dentils. Basement behind dark railings. Brackets visible beneath the curved eaves.",
+      "camera": [
+        16.49582,
+        1.61072,
+        17.38382,
+        -0.75261,
+        0.24668,
+        0.02047,
+        1031.31552
+      ],
+      "reading": "Perspective fit on this house only. Camera x, height, outward metres from left front; yaw from inward toward right, upward pitch and roll radians; focal length pixels about image center. Fit regularized with 36 mm-equivalent EXIF and the scan eave. Approximate paired jambs from the image, including two assumed bottoms behind the balcony. Least-squares and overlay refinement widened the left bow opening from roughly 1.15 m to 1.34 m and the flat upper pair to 2.46 m each. At the 36 fitted corners of eight sashes and portal (wall plane at each jamb) median absolute single-axis offset 1.92 px, worst 9.49 px. Not a holdout. Top right lost to crop and branches.",
+      "jambPixels": [
+        [
+          [
+            473,
+            455
+          ],
+          [
+            507,
+            445
+          ],
+          [
+            474,
+            589
+          ],
+          [
+            507,
+            589
+          ]
+        ],
+        [
+          [
+            570,
+            438
+          ],
+          [
+            637,
+            434
+          ],
+          [
+            570,
+            589
+          ],
+          [
+            637,
+            589
+          ]
+        ],
+        [
+          [
+            477,
+            272
+          ],
+          [
+            508,
+            258
+          ],
+          [
+            477,
+            372
+          ],
+          [
+            508,
+            362
+          ]
+        ],
+        [
+          [
+            573,
+            238
+          ],
+          [
+            630,
+            231
+          ],
+          [
+            573,
+            348
+          ],
+          [
+            630,
+            343
+          ]
+        ],
+        [
+          [
+            719,
+            216
+          ],
+          [
+            838,
+            191
+          ],
+          [
+            722,
+            328
+          ],
+          [
+            848,
+            307
+          ]
+        ],
+        [
+          [
+            486,
+            137
+          ],
+          [
+            513,
+            121
+          ],
+          [
+            484,
+            206
+          ],
+          [
+            513,
+            193
+          ]
+        ],
+        [
+          [
+            573,
+            91
+          ],
+          [
+            629,
+            80
+          ],
+          [
+            573,
+            169
+          ],
+          [
+            629,
+            158
+          ]
+        ],
+        [
+          [
+            712,
+            59
+          ],
+          [
+            816,
+            29
+          ],
+          [
+            714,
+            138
+          ],
+          [
+            829,
+            114
+          ]
+        ],
+        [
+          [
+            733,
+            421
+          ],
+          [
+            840,
+            405
+          ],
+          [
+            739,
+            604
+          ],
+          [
+            849,
+            604
+          ]
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "ground": 10.69,
+    "frame": "Metres from ring[0] to ring[3] across a 10.331 m chord; d perpendicular inward. Class 2 x 0–10.33, d −6 to −4 has 19 ground points at 10.60–10.81; median 10.69. Closer in, risers around x 8: 0.33 m at d −3.2 and 0.89 m at −2.36. Bow modeled as parabola at x 0–5.671 through the 1.289 m projection at x 3.292, neglecting a 2 cm inset at its right end.",
+    "roof": "Class 1, x 1–9.331. Refit least-squares lines six times with a residual threshold max(0.15 m, 3 × median absolute error). Each depth fifth predicted from the other four. d 0–9.8: height = 15.0023 + 0.17106d, 194 predictions, median absolute error 0.043 m; 182 within 0.5 m. d 10–15: 17.5702 − 0.08922d, 105 predictions, median 0.025 m; 103 within 0.5 m. Intersection near d 9.865, height 16.69.",
+    "rear": "Drop near d 15.37. At d 15.7–17.6, x 1–9.331 excluding 2–3.15 and 5.6–7, 24 returns give 12.936 − 0.1291d. No holdout. Two higher clusters near x 2.6 and 6.3, seven points each, medians 11.99 and 12.55. Front raised patches at d 0–3.25 and x 2.15–3.63 and 6.8–8.9: medians 15.61 and 15.67, 14 and 15 points."
+  },
+  "caveats": "2010 photograph, not present-day condition. Bow interpolation, sash depth, step count, ironwork pattern and basement inferred. Simplified cornice and plaques, no plaque text. Type of raised roof patches not established. Side and back elevations plain. In the street view a parked vehicle masks the outer edge of the stair."
+}

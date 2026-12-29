@@ -1,0 +1,188 @@
+{
+  "bin": 1057276,
+  "tile": [
+    4825,
+    6154
+  ],
+  "feature": 36229990,
+  "ring": [
+    [
+      6488,
+      -21879
+    ],
+    [
+      6493,
+      -21874
+    ],
+    [
+      6500,
+      -21872
+    ],
+    [
+      6525,
+      -21918
+    ],
+    [
+      6519,
+      -21921
+    ],
+    [
+      6517,
+      -21920
+    ],
+    [
+      6513,
+      -21911
+    ],
+    [
+      6507,
+      -21915
+    ]
+  ],
+  "bbl": 1018920038,
+  "address": "319 West 107th Street, Manhattan",
+  "identity": "Commons identifies Nicholas Roerich Museum. Its geotag projects to (2926.30, −9890.23), near the opposite side of West 107th Street. The left building in the photograph has an exposed west wall, pale brick, arched wooden door at right with adjacent plaques, bowed two-bay front, shaped gable and stacks. It matches the end house and brick/limestone listing for 319 W 107 ST, BIN 1057276, BBL 1018920038. The adjoining limestone house at 317 has the rounder bay and glazed door; not included.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:WTM3_The_Fixers_0015.jpg",
+      "credit": "The Fixers (Wikis Take Manhattan 2009)",
+      "date": "2009-10-10",
+      "license": "CC BY-SA 3.0",
+      "sha256": "42d6846c78035e8400fe87354a7f3772d2bf424cbe433f77a6859fee42c39778",
+      "size": [
+        500,
+        752
+      ],
+      "observed": "Pale rusticated flank and dressed central entrance field, arched ironwork left and raised brown paneled door right under brackets. Low wall and ironwork in front. Two levels of tall barred lights over a shallow bow. Projecting caps at lower pair, quoin-like edge stones, two balustrades. Pair of arched lights above set back from bow. Bracketed cornice and barred triplet in a light curved gable set into steep red-brown roof, with tall squared stacks on both sides. One framed projecting side window visible. Cars cover the foot and foliage crosses the gable.",
+      "bowPx": [
+        [
+          114,
+          382,
+          166,
+          475
+        ],
+        [
+          216,
+          399,
+          252,
+          481
+        ],
+        [
+          114,
+          267,
+          170,
+          340
+        ],
+        [
+          214,
+          285,
+          248,
+          359
+        ]
+      ],
+      "crownsPx": [
+        [
+          158,
+          533
+        ],
+        [
+          231,
+          529
+        ],
+        [
+          130,
+          192
+        ],
+        [
+          218,
+          218
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "Metres from west edge along 6.288 m chord of first three vertices; d inward, z=-d. Median sidewalk datum 33.50 m: 19 class 2 returns at 0<x<6.288 and −6<d<−1 (10th to 90th 33.322–33.734).",
+    "projection": [
+      [
+        624.604327,
+        81.6735721,
+        62.1326471,
+        -55.8917591
+      ],
+      [
+        253.073682,
+        -399.871684,
+        -505.563005,
+        7992.49802
+      ],
+      [
+        0.433292329,
+        0.371870174,
+        -0.820956961,
+        11.3757919
+      ]
+    ],
+    "bow": [
+      [
+        1.77,
+        3.04,
+        4.62,
+        6.85
+      ],
+      [
+        4.51,
+        5.7,
+        4.68,
+        6.84
+      ],
+      [
+        1.6,
+        3.04,
+        8.14,
+        10.14
+      ],
+      [
+        4.42,
+        5.66,
+        8.23,
+        10.24
+      ]
+    ],
+    "arches": [
+      [
+        3.28,
+        0.735,
+        1.54,
+        2.68
+      ],
+      [
+        5.14,
+        0.64,
+        1,
+        2.91
+      ],
+      [
+        2.02,
+        0.68,
+        11.05,
+        12.37
+      ],
+      [
+        4.78,
+        0.68,
+        11.05,
+        12.37
+      ]
+    ],
+    "projectionCheck": "Approximate pinhole matrix maps [x,y,z,1] to homogeneous pixels in the upright preview, constrained by façade edges, approximate eye level and laser height groups. Reprojected bow [left,right,sill,head] on its two angled planes and arches [axis,radius,sill,spring] on chord. Corrected deck and railing controls for projection, widened the pier at left after overlay. Marks: opposing bow corners from upper left to lower right, then arch crowns. These are opening checks, not millimetric wall control.",
+    "plane": [
+      17.57365,
+      0.002252,
+      -0.025685
+    ],
+    "check": "Shallow main deck H=a+bx+cd, soft L1 scale 0.08 m, 0.4<x<5.1 and 5<d<17.6. Held out floor(d/2) mod 5 in rotation: classes 1 and 17, 173 predictions, median absolute error 0.049 m, 156 within 0.5 m. Class 1 only refit 50, 0.051 m, 46 within 0.5 m.",
+    "details": "Rear wing: 32 returns classes 1/17, 2.95<x<5.1 and 19<d<22.9, median 14.22 m (10th–90th 14.13–14.28). Front profile simplified from groups near 14.45 m at d 0.1–0.4, 19.4 m at d 3.4–4, 17.5 m by d 5. Central gable reaches about 18.4 m near d 0.7–1. Stacks to ~20.8 and ~21.7 m at x≈0 and x≈6; an isolated raised band around d 15.5 reaches 19.6 m. Thin returns in front at 10.8–11.6 m agree with upper balcony. No independent validation of these groups."
+  },
+  "caveats": "2009 view only. Bow shown on the two mapped facets, not as a smooth curve. Shallow planes only tested on main deck. Roof breaks and stacks approximated, especially the party-wall stack; the rear strip and wing are simple masses. Side projection, step count and depth, curved crest, brackets, grilles, railing pattern, plaques and palette approximate. Wall foot, top detail and western bay partly occluded. No plaque lettering, conjectural rear glazing, vehicles or adjacent house modeled."
+}

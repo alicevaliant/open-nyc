@@ -1,0 +1,260 @@
+{
+  "bin": 1008983,
+  "address": "125 East 11th Street, Manhattan",
+  "bbl": "1005560068",
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 33574380,
+  "ring": [
+    [
+      2720,
+      -4366
+    ],
+    [
+      2773,
+      -4337
+    ],
+    [
+      2804,
+      -4396
+    ],
+    [
+      2751,
+      -4425
+    ]
+  ],
+  "identity": "The city footprint for BIN 1008983, BBL 1005560068 is filed at 119 East 11th Street. The tile marks both 125 and Webster Hall at [2762,−4381] inside this same matched shell. The caption gives 125; the marquee reads WEBSTER HALL. The 27.34 m end lies 7.9–8.3 m from the East 11th centerline versus about 38 m for the far end. Laser returns place a projecting canopy at the west, as seen from the street.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Webster_Hall_October_2010.jpg",
+      "size": [
+        960,
+        1006
+      ],
+      "sha256": "fe94d11fbfb646a717ab4b853f81feb81b8f7426fd2efb204606b424b322fa8f",
+      "credit": "Beyond My Ken",
+      "license": "CC BY-SA 4.0",
+      "date": "2010-10-06",
+      "observed": "Looking obliquely along East 11th from the west. Four unequal red bays under a dark bracketed cornice and light parapet. Two rows of closed plum shutters. Wide rectangular heads with four square reliefs below alternate with arches, the clearer one divided by a broad pier. Paired windows below, three on the right. Metal housing through the left upper bank. Narrow ornament on piers. Long dark marquee left, flower boxes and dark base covers, small ribbed green canopy and globe lamps, stairs on right."
+    }
+  ],
+  "fit": {
+    "ground": "USGS NY_NewYorkCity EPT. Class 2, 0.5–4 m in front, between corners: 67 samples, median 11.90 m (10th–90th 11.74–12.11); model on deck −0.68 m.",
+    "depth": 30.16039,
+    "shear": 0.509415,
+    "hip": [
+      2,
+      8.02941,
+      10,
+      22
+    ],
+    "rear": [
+      25.1,
+      22.3
+    ],
+    "raises": [
+      [
+        21.32,
+        25.5,
+        11.3,
+        12.9,
+        17.65
+      ],
+      [
+        22.3,
+        24.93,
+        15.17,
+        16.84,
+        18.05
+      ],
+      [
+        21.5,
+        25.7,
+        26.35,
+        28.85,
+        17.2
+      ]
+    ],
+    "roofCheck": "x along front, d into lot, q=x+0.509415d/30.16039. Hip [flat apron depth, ridge start, ridge q, ridge height]: 17.9 m then min(17.9+0.68(d−2),22−0.41|q−10|). For x 0.9–19.2, d 1–24, median absolute residual 0.12 m; 341/374 within 0.5 m. Few samples west of ridge: x 0.7–1.8 d 10.6–23.7 only 12 points, median error 0.13 m. Refitting an independent line across the better sampled east pitch x 10.2–19.7 d 6–24 withholding every fifth metre of depth in rotation: 0.15 m median error, 289/308 within 0.5 m. Rear [start, level] x 1–19.2 d 25.5–29.4: 0.09 m median error, 124/127 within 0.5 m. East wing 16.2−0.037d x 21.4–25.5 d 5–11 and 17.6–24.9: 0.07 m median error in each, 40/41 and 51/55 within 0.5 m. Higher clusters [left,right,near,far,level] simplified as three boxes. Parapet x 0.8–19.5 d 0.2–0.52: median 18.34 m on 20. Over marquee x 0–7 d −5 to −0.5 h 3–5.2: 53 returns, median 4.01 m; maximum projection 3.58 m.",
+    "controlCornersPx": [
+      [
+        155,
+        -246
+      ],
+      [
+        885,
+        318
+      ],
+      [
+        924,
+        905
+      ],
+      [
+        63,
+        1055
+      ]
+    ],
+    "controlsPx": [
+      [
+        193,
+        236
+      ],
+      [
+        381,
+        308
+      ],
+      [
+        211,
+        353
+      ],
+      [
+        262,
+        372
+      ],
+      [
+        309,
+        385
+      ],
+      [
+        355,
+        404
+      ],
+      [
+        207,
+        501
+      ],
+      [
+        260,
+        515
+      ],
+      [
+        307,
+        525
+      ],
+      [
+        352,
+        537
+      ],
+      [
+        502,
+        366
+      ],
+      [
+        602,
+        412
+      ],
+      [
+        510,
+        458
+      ],
+      [
+        545,
+        469
+      ],
+      [
+        575,
+        480
+      ],
+      [
+        606,
+        489
+      ],
+      [
+        507,
+        571
+      ],
+      [
+        543,
+        579
+      ],
+      [
+        573,
+        586
+      ],
+      [
+        602,
+        594
+      ],
+      [
+        682,
+        311
+      ],
+      [
+        759,
+        347
+      ],
+      [
+        688,
+        458
+      ],
+      [
+        764,
+        487
+      ],
+      [
+        697,
+        529
+      ],
+      [
+        721,
+        535
+      ],
+      [
+        742,
+        546
+      ],
+      [
+        762,
+        553
+      ],
+      [
+        696,
+        622
+      ],
+      [
+        722,
+        630
+      ],
+      [
+        742,
+        635
+      ],
+      [
+        764,
+        643
+      ],
+      [
+        821,
+        562
+      ],
+      [
+        872,
+        580
+      ],
+      [
+        825,
+        653
+      ],
+      [
+        877,
+        665
+      ],
+      [
+        830,
+        568
+      ],
+      [
+        840,
+        569
+      ],
+      [
+        860,
+        577
+      ]
+    ],
+    "photoCheck": "Rectified using extrapolated 27.344 × 17.05 m reference rectangle clockwise from upper left; top just above the dark eave. Adjusted left edge and lifted reference by 0.55 m to bring upper band toward 16.5 m cornice returns. 39 reprojection offsets at jambs and sills: median 2.04 px, maximum 6.43 px. Left and center arch sill ends followed by respective lower pairs, third upper bank and lower pair, eastern triple outer corners and three inner head points. Fit to same marks, not independent or a check of depth."
+  },
+  "caveats": "October 2010, not an assertion about the current venue. Top left cropped; trees mask the eastern arch; its divisions are inferred from the clearer middle arch. Cars and pedestrians conceal most thresholds. No temporary decorations, programs, signage, fenced queue or equipment on the sidewalk. Opening depth, metalwork, ornament and stair dimensions estimated. West roof pitch extrapolated over a scan gap; exact step boundaries, rear and secondary roof equipment uncertain. Unseen walls plain."
+}

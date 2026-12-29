@@ -1,0 +1,251 @@
+{
+  "bin": 2114843,
+  "tile": [
+    4828,
+    6149
+  ],
+  "feature": 2763440630,
+  "ring": [
+    [
+      20303,
+      -43602
+    ],
+    [
+      20340,
+      -43595
+    ],
+    [
+      20347,
+      -43630
+    ],
+    [
+      20342,
+      -43631
+    ],
+    [
+      20345,
+      -43647
+    ],
+    [
+      20348,
+      -43646
+    ],
+    [
+      20351,
+      -43663
+    ],
+    [
+      20317,
+      -43669
+    ],
+    [
+      20314,
+      -43649
+    ],
+    [
+      20330,
+      -43646
+    ],
+    [
+      20327,
+      -43634
+    ],
+    [
+      20331,
+      -43633
+    ],
+    [
+      20328,
+      -43615
+    ],
+    [
+      20306,
+      -43620
+    ]
+  ],
+  "bbl": 2059000150,
+  "address": "Van Cortlandt House Museum, Van Cortlandt Park, Bronx",
+  "identity": "BIN 2114843, park lot 2059000150, no numbered address in the city record. OSM 276512435, Van Cortlandt House Museum, overlaps this plan by 91% and 90% in the two directions. The city outline starts at [20350,−43665], one grid step west and two north of the map corner. Both outlines include a 17 m south façade with an east-side return and long low rear block. The park path ends at [20321,−43599], 8.26 m along the south wall at the central porch. This agrees with the named photograph, the raised porch returns and three front dormer groups.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Van-cortland-house-bronx.JPG",
+      "credit": "Dmadeo",
+      "date": "2008-09-21",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        960,
+        720
+      ],
+      "sha256": "66e499754bcf5941d25021ea58d79842cb809a6d4aedad2908b68c3ed4d6d575",
+      "observed": "Fieldstone front with red brick trim, four tall lower windows, five above, twelve lights to each sash, three gabled dormers with narrower grids, dark broken-slope roof under pale trim. Barred basement windows. Projecting white porch and steps at centre, two posts, divided transom, panelled door and side rails. Dark plaque on right, white cornice with repeated blocks.",
+      "frontControlsMetres": [
+        [
+          0,
+          8.65
+        ],
+        [
+          17.043,
+          8.65
+        ],
+        [
+          17.043,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "frontControlsPx": [
+        [
+          99,
+          165
+        ],
+        [
+          884,
+          155
+        ],
+        [
+          908,
+          569
+        ],
+        [
+          85,
+          580
+        ]
+      ],
+      "openingsPx": [
+        [
+          158,
+          382,
+          220,
+          486
+        ],
+        [
+          301,
+          381,
+          366,
+          487
+        ],
+        [
+          619,
+          377,
+          684,
+          482
+        ],
+        [
+          765,
+          376,
+          829,
+          478
+        ],
+        [
+          162,
+          219,
+          223,
+          316
+        ],
+        [
+          302,
+          217,
+          367,
+          316
+        ],
+        [
+          457,
+          215,
+          522,
+          314
+        ],
+        [
+          613,
+          214,
+          675,
+          311
+        ],
+        [
+          754,
+          213,
+          817,
+          309
+        ],
+        [
+          241,
+          94,
+          288,
+          158
+        ],
+        [
+          459,
+          89,
+          511,
+          156
+        ],
+        [
+          687,
+          90,
+          738,
+          154
+        ]
+      ],
+      "reading": "South façade [x,height] to image at eaves and grade. Opening casing bounds [left,top,right,bottom] at midpoints: four lower, five upper, three dormers. Altered the dormer bases and shortened the sashes after projecting the packed jambs; maximum displacement on 48 coordinates fell from 6.86 to 2.29 px, final median 0.28 px. All measured on the main façade plane, ignoring small projections. Agreement with chosen marks is not independent validation of individual details."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "Metres from southwest corner, x east along façade, d perpendicular inward. Bounds open.",
+    "ground": 10.43,
+    "grade": "117 class 2 samples over x 0–17.04, d −7 to −1, median 10.43 m (10th–90th percentiles 10.296–10.584). Flat park path in viewer at −0.90 m.",
+    "roof": "The front profile rises rapidly from about 8.65 m to 11 at d 1.83, then gently to 11.48 at d 4. A perpendicular return rises to x 13.6, a lower link to x 11.7 and the rear gable to d 27.24. Three sparse high groups interpreted as chimney stacks; faint high groups on the front incline agree with the dormers.",
+    "zones": [
+      [
+        [
+          2.5,
+          14.5,
+          0.25,
+          7.75
+        ],
+        190,
+        0.09,
+        171
+      ],
+      [
+        [
+          10.1,
+          17.1,
+          8.35,
+          15
+        ],
+        104,
+        0.19,
+        89
+      ],
+      [
+        [
+          8.45,
+          14.7,
+          17,
+          21.6
+        ],
+        65,
+        0.038,
+        65
+      ],
+      [
+        [
+          1.25,
+          15.8,
+          22.1,
+          30.7
+        ],
+        280,
+        0.114,
+        245
+      ]
+    ],
+    "validation": "Front, return, link, rear: [x0,x1,d0,d1], count, median absolute vertical error, number within 0.50 m against the packed model. Compare every return in each rectangle with highest triangle at its own position. Same scan used to choose profiles, not a held-out test.",
+    "stacks": "Returns above 11.85 m between d 6 and 7.7: 3 at x 2.6–5 median 12.86 m and 5 at x 12.3–14.6 median 12.92. A further 5 at x 12.3–14.6 and d 15–16.6 have median 12.73.",
+    "porch": "11 returns between 4 and 5 m at x 7–10, d −2 to −0.1 give median 4.63 m above grade. Stair rises of 0.37 m at d −2.65, 0.60 m at −2.07 and 1.01 m at −1.78 suggest a near-metre landing. Tread count and rail spacing estimated."
+  },
+  "caveats": "One 2008 view, not evidence of present condition. Stone bond and lintel bosses are illustrative. Window screens and hardware simplified; grille behind stair partly hidden. Sides and rear kept plain. Rear roofs rely on laser profiles, with approximate valleys, no individual small projections, and only sparse support for chimney extents. Park vegetation and path belong to the existing city scene."
+}

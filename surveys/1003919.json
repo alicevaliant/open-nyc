@@ -1,0 +1,79 @@
+{
+  "bin": 1003919,
+  "tile": [
+    4824,
+    6159
+  ],
+  "feature": 33403920,
+  "ring": [
+    [
+      1628,
+      -851
+    ],
+    [
+      1622,
+      -835
+    ],
+    [
+      1686,
+      -810
+    ],
+    [
+      1692,
+      -826
+    ]
+  ],
+  "bbl": "1003040002",
+  "address": "97 Bowery, Manhattan",
+  "identity": "The Commons caption names 97 Bowery between Hester and Grand. The photograph shows numbers 99 and 95 at the adjacent left and right storefronts. The mapped west face on Bowery is 7.73 m wide, two doors north of the Hester corner. Its single building part matches NYC BIN 1003919, lot 1003040002. The nearest separate sign anchor projects beyond the right edge onto the neighbor.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:97_Bowery_Building.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2013-02-05",
+      "license": "CC BY-SA 4.0",
+      "sha256": "0b6044a890344f3ea3a75f0f669de86fd6ac2d3b4fb7b944761a808fb60367d1",
+      "size": [
+        500,
+        815
+      ],
+      "observed": "Four tiers of three shallow segmental arches in pale metalwork. In each tier the right bay is blind, the other two have dark divided sash. Rolled archivolts, notched spandrels, narrow round shafts and leaf-like capitals. Layers of projecting string courses. Heavy paired brackets under an arched crown, medallion below and a taller rectangular roof element behind. Sign panels obscure much of the first arcade; a broad fascia spans a dark central entry and flanking displays."
+    }
+  ],
+  "fit": {
+    "controlsPx": [
+      [
+        136,
+        29
+      ],
+      [
+        359,
+        18
+      ],
+      [
+        450,
+        818
+      ],
+      [
+        51,
+        821
+      ]
+    ],
+    "anchor": "A wall-plane rectification uses the 23.05 m cornice shoulders and the estimated sidewalk just below the crop. The three top arch crowns at (184,106), (250,103) and (315,100) give 19.23 m throughout. The horizontal course at (150,247) and (385,238) reads 13.70 m at both ends. The lower exposed sill from (148,372) to (353,365) gives 9.72 to 9.74 m. Upper two tiers are shorter than the lower pair. The initial projected arch centers lay within 4 px of the three upper crowns. The top mullions and raised eyebrows were adjusted to the shallower upper sashes.",
+    "roof": "USGS NY_NewYorkCity EPT. Ten class 2 samples 0.4–3 m in front give median grade about 12.35 m. Main roof: 174 class 1 returns, depths 4–26 m and 0.8 m inside the skew sides. Soft-L1 fit of two slopes and common crossfall, every fifth sample held out in file order: 35 predictions, median absolute error 0.050 m, 33 within 0.5 m. Mesh uses all-sample refit. The front block at depths 0.54–3.5 m and x 1.15–6.9 m has 30 returns at median 25.72 m above grade. Abrupt drop at 27.5 m: central strip x 1–5.5 m from 28 to 29.9 m has 15 returns at median 8.08 m, range 6.35–8.67 m.",
+    "base": 20.841,
+    "low": 15.366,
+    "slopes": [
+      -0.09087,
+      0.06264
+    ],
+    "crossfall": 0.01191,
+    "backStep": 27.5,
+    "tail": 8.08,
+    "raised": 25.72
+  },
+  "caveats": [
+    "The photograph cuts off the pavement and obscures lower lights and door leaves. Display panels preserve divisions and broad tones only, not advertisements. Relief and reveal depths are estimates.",
+    "The front roof block rises above the photographic crop in the measured reconstruction. Rear walls are unobserved; the final few metres are mixed low returns represented by one step. Isolated high patches on the main roof are omitted."
+  ]
+}

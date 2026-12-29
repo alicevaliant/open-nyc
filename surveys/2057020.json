@@ -1,0 +1,167 @@
+{
+  "bin": 2057020,
+  "tile": [
+    4830,
+    6150
+  ],
+  "feature": 2763986600,
+  "ring": [
+    [
+      26029,
+      -40027
+    ],
+    [
+      25985,
+      -40033
+    ],
+    [
+      25970,
+      -39934
+    ],
+    [
+      26010,
+      -39929
+    ],
+    [
+      26011,
+      -39939
+    ],
+    [
+      26016,
+      -39938
+    ],
+    [
+      26017,
+      -39943
+    ]
+  ],
+  "bbl": 2046310067,
+  "address": "750 East Gun Hill Road, Bronx",
+  "identity": "NYC footprint BIN 2057020 on lot 2046310067 matches the bundled church ring (96% reciprocal cover), just east of Holland Avenue with 3400 Holland Avenue adjoining its rear. OSM way 281609168 and Q6004363 agree with the Commons title. Twin distinct high returns on the short north side and long gable stretching south identify the photographed corner.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:ImmaculateConception_GunHillRd_312_2011.jpg",
+      "credit": "TheBronxNYC",
+      "date": "2011-03-12",
+      "license": "CC BY-SA 3.0",
+      "sha256": "b6f859a885e9206530f8903a9386c1fd0c5d94b5420dfbca91bb7f4e4f3a5947",
+      "size": [
+        960,
+        1138
+      ],
+      "observed": "View from the elevated train station across the corner: buff brick, twin square towers with paired open round arches, bracketed green caps and dark curved roofs with crosses. A balustrade spans the middle. Gridded roundel above a six-window arcade. Pale figure over the curved portico cap, four columns, three arched doorways. Three stacked windows on each flank; three visible pairs of round and tall arched lights along Holland. Street fittings obscure the entrance, with stair foot and farther nave outside the frame."
+    }
+  ],
+  "fit": {
+    "frame": "Metres x along the first edge toward Holland Avenue, d positive inward. Flat scene grade −0.68.",
+    "source": "USGS NY_NewYorkCity EPT levels 0–8.",
+    "ground": 31.27,
+    "groundSample": "Median of 93 class-2 returns, 0 < x < 20, −7 < d < −1; 10–90% 31.13–31.47 m.",
+    "roof": "Class 1, 7 < d < 31, x in (1,9.5) and (11,19): 377 and 380 returns. Omit floor(x) + 3 floor(d) divisible by five. Planes 16.355 + 0.4865x − 0.00546d and 26.583 − 0.5146x + 0.00654d predict withheld returns with median absolute errors 0.09 and 0.05 m; all 75 and 81 within 0.5 m. Simplified to a common 21.34 m ridge with 1:2 pitches. At d 33–36, x 8–12 median 16.72 (21 returns); d 38–44, x 3–19 median 7.46 (177). Four raised returns x 18–21, d 29–34 at 21.27–21.46 modeled as a short stack above slope.",
+    "towers": "At −1 < d < 6, 0 < x < 20, median of 47 returns between 25.55 and 26 m is 25.79. Within 3.35 m laterally of x 2.6 and 17.6 and −0.6 < d < 6, respectively 51 and 54 above 26.2 m peak at 31.00 and 29.40. Left cross slender single high hit; right cross estimated from photo. Medians on projecting ledges: 17.76 (24 hits between 17–18 m, −0.9 < d < 0), 7.54 (11 between 7–8 m, 5 < x < 15, d < −0.45).",
+    "points": [
+      [
+        0,
+        17.8,
+        -0.4,
+        112,
+        582
+      ],
+      [
+        20.1,
+        17.8,
+        -0.4,
+        494,
+        586
+      ],
+      [
+        20.1,
+        17.8,
+        5,
+        631,
+        585
+      ],
+      [
+        0.1,
+        25.8,
+        0,
+        124,
+        326
+      ],
+      [
+        5.3,
+        25.8,
+        0,
+        213,
+        320
+      ],
+      [
+        5.3,
+        25.8,
+        5.2,
+        348,
+        328
+      ],
+      [
+        14.8,
+        25.8,
+        0,
+        395,
+        310
+      ],
+      [
+        20.1,
+        25.8,
+        0,
+        491,
+        303
+      ],
+      [
+        20.1,
+        25.8,
+        5.2,
+        634,
+        309
+      ],
+      [
+        2.6,
+        29.58,
+        2.6,
+        237,
+        203
+      ],
+      [
+        17.5,
+        29.58,
+        2.6,
+        515,
+        177
+      ],
+      [
+        5.1,
+        7.55,
+        -1.2,
+        183,
+        916
+      ],
+      [
+        15.1,
+        7.55,
+        -1.2,
+        378,
+        929
+      ],
+      [
+        10,
+        8.25,
+        -1.0,
+        286,
+        893
+      ]
+    ],
+    "projection": "Fitting controls x,y,d,u,v on cornice, tower edges and portico, pixels from upper left. Approximate pinhole x,y,d = 174.02,20.04,−112.78; extrinsic y,x,z rotations 53.952,−0.561,0.806 degrees, focal 6573 px, principal point 480,569. Approximate due to long lens, crop and offsets; fitted residuals 1.6–9.5 px, not validation. Projected opening overlay moved the outer window stacks left and raised lowest sills to about 4.05 m; compared circular opening, six arcade lights, towers and three side bays."
+  },
+  "caveats": [
+    "No unseen nave openings assumed. Back and far side are massing only; low oblique perimeter, apse corners and raised stack approximated from map and return clusters. Symmetric belfry openings behind are inferred from visible faces. Simplified dome curves, cross ends, brick relief, balusters, doors, figure, concealed steps and flat site grade."
+  ]
+}

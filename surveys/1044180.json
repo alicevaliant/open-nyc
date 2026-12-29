@@ -1,0 +1,118 @@
+{
+  "bin": 1044180,
+  "tile": [
+    4826,
+    6156
+  ],
+  "feature": 35826980,
+  "ring": [
+    [
+      8881,
+      -14697
+    ],
+    [
+      8858,
+      -14710
+    ],
+    [
+      8829,
+      -14656
+    ],
+    [
+      8851,
+      -14643
+    ]
+  ],
+  "bbl": "1014330037",
+  "address": "222 East 79th Street, Manhattan",
+  "identity": "Yorkville Library. The 222 East 79th lot matches OSM w266899958 and one map shell. Its 11.96 m front is 16 m south of the mapped East 79th centerline, versus about 44 m for the back. The Commons page names the street and categorizes the image under NYPL Yorkville Branch. The camera pin (40.774000, −73.956433) lies about 33 m north-northwest of the front midpoint (40.773715, −73.956327), consistent with seeing the right bay closer. The frieze reads NEW YORK PUBLIC LIBRARY. Laser returns show the entrance steps to the right, not on axis.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:NYPL_E79_jeh.JPG",
+      "credit": "Jim.henderson",
+      "date": "2008-11-09",
+      "license": "Public domain (author release)",
+      "size": [
+        500,
+        737
+      ],
+      "sha256": "f4c6d2a9ee146698f74fde1ba767896f7b1c6c5584716996ed10f748f519a1b1",
+      "observed": "Pale stone with deep joints wrapping three round heads. Two lanterns bracket the rightmost bay with door notices, stair and railing. Banner masks part of the left arch. Two round shafts and edge pilasters frame tall paired panes below small transoms, three triangular hoods and three short upper lights between carved pendants. Inscribed frieze, dentils, projecting cornice and open balustrade.",
+      "projection": [
+        17.4762588,
+        2.4959975,
+        101,
+        -11.5870478,
+        -35.2084837,
+        723,
+        -0.0176685,
+        0.003283,
+        1
+      ],
+      "controls": [
+        [
+          0,
+          0,
+          101,
+          723
+        ],
+        [
+          11.957413889052681,
+          0,
+          393,
+          741
+        ],
+        [
+          11.957413889052681,
+          16.05,
+          416,
+          23
+        ],
+        [
+          0,
+          16.05,
+          134,
+          150
+        ]
+      ],
+      "reading": "Approximate planar overlay, row-major homogeneous transform metres to preview pixels. Feet and concealed right edge extrapolated. Lower bays on x 2.70, 5.98, 9.26, crowns 4.77 m. After comparing the overlay, allowed an apparent +0.29 m shift rather than +0.20 for the recessed order, modeled as a 0.38 m setback. Tall heads at 9.96 m, small lights from 11.55 to 12.27. Projected pediment tips at 11.24 m differ by 3.31, 2.67 and 2.94 px from (181,298), (255,275), (338,249). Alignment on fitted detail, not independent validation of depth."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT, levels 0–8",
+    "frame": "x along first edge, d perpendicular inward, metres above class 2 ground. At x 0–11.957 and d −5 to −2.3, 29 ground returns at 14.73–14.90 m; median 14.83 m. Closer in, returns below grade in front of first two bays and a step sequence near x 8.5–10.5 (about 0.15 m at d −2.1 to 0.76 at d −0.3).",
+    "ground": 14.83,
+    "roof": "Classes 1 and 17, x 1–10.957. Fit height = intercept + slope × d by six least-squares passes excluding residuals over max(0.15 m, 3 × median absolute residual) between passes. Predict each fifth of depth from the other four. Below: depth bounds, all-sample intercept and slope, rotating test count, median absolute error in metres, count within 0.50 m.",
+    "sections": [
+      [
+        1,
+        16,
+        15.18582,
+        0.017804,
+        374,
+        0.034,
+        343
+      ],
+      [
+        17,
+        24,
+        17.34835,
+        0.035073,
+        164,
+        0.027,
+        164
+      ],
+      [
+        25.7,
+        27.3,
+        5.49671,
+        0.01032,
+        39,
+        0.032,
+        38
+      ]
+    ],
+    "details": "Roof steps at d 16.5 and 24.9 inferred through mixed strips. High returns in front (22 over 15.8 m, d −0.8 to 0.6) median 15.985 m, maximum 16.10; coping set at 16.05. Two clusters reach 17.14 m near x 2 and 5 between d 9.5 and 12.2; one at the left edge near d 14 reaches 19.0. Modeled as simple raised volumes."
+  },
+  "caveats": "The 2008 view does not establish current appearance. Vehicles, hedge, banner and neighboring cornice mask parts; inferred step count, hidden sill and grade, simplified lanterns, carving, rails and balusters. No banner, notices or excavated areaway. Roof equipment type unknown. Side and back walls plain."
+}

@@ -1,0 +1,270 @@
+{
+  "bin": 1044191,
+  "tile": [
+    4826,
+    6156
+  ],
+  "feature": 2646222950,
+  "ring": [
+    [
+      9061,
+      -14598
+    ],
+    [
+      8999,
+      -14632
+    ],
+    [
+      8971,
+      -14580
+    ],
+    [
+      8974,
+      -14578
+    ],
+    [
+      8970,
+      -14570
+    ],
+    [
+      9028,
+      -14538
+    ]
+  ],
+  "bbl": 1014330127,
+  "address": "250 East 79th Street, Manhattan",
+  "identity": "Commons description names the address and Second Avenue corner. House number 250 and POI 2668999672 inside matched outline. Commons camera (40.773392, −73.954888) projects 24.76 m beyond the avenue corner, 27.01 m in front of East 79th. Tall screen is at left along Second Avenue, consistent with measured rise about 16 m back.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Congregation_Shaaray_Tefila_250_East_79th_Street.jpg",
+      "credit": "Beyond My Ken",
+      "license": "CC BY-SA 4.0",
+      "date": "2013-07-31",
+      "size": [
+        960,
+        570
+      ],
+      "sha256": "53448bb61bf6d7b3a029287105f6cba25eaeb79f9128ab0eb136454671299612",
+      "observed": "At image left, a tall block faced with an open grid below a glazed band; five ranks of tall slots stagger with short openings. Red brick return. At the corner, a pale jointed wall, dark base and inset boards. Gold details partly hidden by foliage. The receding right face has a full-height brown strip ending in a shallow canopy with bright underside and two sconces above a dark entry. Farther right is a framed ochre door with a small dark rectangle. Adjacent tree covers most of the wall above it.",
+      "annexPx": [
+        [
+          49,
+          116
+        ],
+        [
+          245,
+          36
+        ],
+        [
+          221,
+          525
+        ],
+        [
+          24,
+          521
+        ]
+      ],
+      "screenCentersPx": [
+        [
+          47,
+          224
+        ],
+        [
+          59,
+          220
+        ],
+        [
+          72,
+          217
+        ],
+        [
+          84,
+          213
+        ],
+        [
+          96,
+          209
+        ],
+        [
+          109,
+          206
+        ],
+        [
+          122,
+          201
+        ],
+        [
+          136,
+          198
+        ],
+        [
+          153,
+          194
+        ],
+        [
+          166,
+          190
+        ],
+        [
+          183,
+          187
+        ],
+        [
+          199,
+          183
+        ],
+        [
+          215,
+          179
+        ]
+      ],
+      "avenuePx": [
+        [
+          226,
+          164
+        ],
+        [
+          564,
+          70
+        ],
+        [
+          565,
+          532
+        ],
+        [
+          219,
+          524
+        ]
+      ],
+      "seamsPx": [
+        [
+          269,
+          151
+        ],
+        [
+          493,
+          90
+        ]
+      ],
+      "streetPx": [
+        [
+          564,
+          70
+        ],
+        [
+          1120,
+          227
+        ],
+        [
+          1150,
+          492
+        ],
+        [
+          565,
+          532
+        ]
+      ],
+      "portalPx": [
+        [
+          [
+            682,
+            105
+          ],
+          [
+            739,
+            121
+          ],
+          [
+            690,
+            420
+          ],
+          [
+            746,
+            420
+          ],
+          [
+            690,
+            517
+          ]
+        ],
+        [
+          [
+            844,
+            442
+          ],
+          [
+            884,
+            439
+          ],
+          [
+            846,
+            510
+          ],
+          [
+            885,
+            506
+          ]
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "depth": 16.4,
+    "east": 11.09,
+    "west": 8.82,
+    "annex": 17.1,
+    "parapet": 12.37,
+    "raised": [
+      [
+        9.7,
+        26.7,
+        16.9,
+        30.8,
+        19.59
+      ],
+      [
+        27.25,
+        24.1,
+        31.58,
+        26.58,
+        19.65
+      ],
+      [
+        26.65,
+        12.8,
+        30.22,
+        15.37,
+        13.79
+      ]
+    ],
+    "portals": [
+      [
+        4.29,
+        6.62,
+        2.82
+      ],
+      [
+        10.94,
+        12.98,
+        2.29
+      ]
+    ],
+    "canopy": [
+      4.08,
+      8.07,
+      2.96,
+      1.12
+    ],
+    "screen": [
+      0.47,
+      1.05,
+      12.35,
+      1.79
+    ],
+    "frame": "USGS NY_NewYorkCity EPT levels 0–8. x right from avenue corner along East 79th, d into lot. Heights relative to 13.93 m median of 208 class 2 returns at 0<x<32, −8<d<−1. Second Avenue ground median 0.44 m lower (161 class 2 at 0<d<31 and −6.5<x<−0.5); flat in viewer.",
+    "projection": "Top left clockwise to grade. Three planar rectifications: gridded block 14.6 × 17.1 m, avenue stone wall 16.4 × 12.37 m, East 79th 32 × 12.37 m. The latter right corners are extrapolated outside frame, not observed. Portal controls: high strip top pair, head pair and left foot; second door head and foot pairs. Screen [first center, pitch, upper center, step] from 13 marked lights and spacing of clear rows. Fill behind foliage by repetition. Aperture depth, setback of upper ribbon and lower band height approximate.",
+    "check": "Class 1 rectangle medians. Hold out metre cells where (floor(x)+3 floor(d)) mod 5 = 0. Fit median on remainder. East 1<x<14, 1<d<15: 61/62 within 0.5 m, median absolute error 0.165 m. West 17<x<31, same d: 62/72, 0.165 m. Rear 1<x<30, 17<d<26: 77/85, 0.04 m. Refit on 337, 362 and 455 points. Stepped parapet masks these levels from the curb. Parapet median 12.37 m on 40 class 1 points above 11.4 at 1<x<31, 0<d<1.",
+    "details": "Raised [x0,d0,x1,d1,height], outlines approximate. Height medians for x/d interiors 10–16/27–30.5, 28–31/24.3–26.6, 27–30/13.2–14.8 on 35, 13 and 11 class 1 points. Ten canopy returns at 4<x<9, −0.9<d<0.4 between 2.5 and 3.5 m give 2.96 m median; span and projection inferred."
+  },
+  "caveats": "2013 view. Foliage, traffic and pedestrians obscure the walls and feet. Inferred portal depth and panels, bronze strip termination over the farther door, ground-level glazing under the grid, and joints. Missing gold lettering and roof rigging. Far end of East 79th wall outside frame, modeled plain. Rear and party walls unresolved; small roof projections generalized."
+}

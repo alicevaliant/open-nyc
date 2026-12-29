@@ -1,0 +1,123 @@
+{
+  "bin": 3137508,
+  "tile": [
+    4824,
+    6164
+  ],
+  "feature": 2495398100,
+  "ring": [
+    [
+      3050,
+      19959
+    ],
+    [
+      3084,
+      19916
+    ],
+    [
+      3032,
+      19875
+    ],
+    [
+      3024,
+      19885
+    ],
+    [
+      3019,
+      19881
+    ],
+    [
+      3001,
+      19904
+    ],
+    [
+      3005,
+      19908
+    ],
+    [
+      2998,
+      19918
+    ]
+  ],
+  "bbl": "3056360036",
+  "address": "4802 15th Avenue, Brooklyn",
+  "identity": "Temple Beth El of Borough Park, named by the Commons photographer (NRHP 10000224). The 4802 house number and Congregation Beth El POI both lie at [3041,19917], inside the city-matched shell on the 48th Street corner. The central crown, axis of the rear projection and 15th Avenue stair returns match the view.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Beth_El_1_Brooklyn.JPG",
+      "credit": "Smallbones",
+      "date": "2013-09-07",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        960,
+        720
+      ],
+      "sha256": "0a90a7aee7cae291719e1b64e5e05fd6ddaf977a89910af12a407e4fef901e31",
+      "observed": "Warm, irregularly coursed stone. Low segmental crown above deep concentric archivolts, a zigzag inner border, dark fanlight with radial tracery and a six-pointed star in a circle. Paired narrow arches, three sets of paneled doors, a left flanking door and a lower side entrance, broad stairs divided by slender rails."
+    }
+  ],
+  "fit": {
+    "frame": "15th Avenue, x from left to right, d inward in metres. Heights above 16.59 m median of 179 class 2 USGS NY_NewYorkCity EPT returns in x 0–24.81, d −8 to −3.",
+    "photo": "Planar approximation [127,114], [920,95], [956,701], [85,692] at 24.81 m width, 19.2 m crown, clockwise from upper left. Extrapolated corners because of trees, vehicles and setbacks. Estimated fanlight x 9.95–14.89, sill 9.0, top 11.67. Predicted sill midpoint near [513,405], top [513,323]; read [513,406] and [512,323]. Left main door rectangle [415,529]–[469,612]; projected x 9.59–11.23 and y 2.48–5.08 give [414,529]–[470,613] before depth. Paired arch row feet near y 6.03.",
+    "laser": "Robust sphere fit trimmed to radius 10.75 m for checking. Model center (x,d,y) 12.58,17.48,12.61 and radius 12.47; intersecting barrel radius 7.32, center height 11.48 at x 12.46 or d 17.48. Rows are part, bounds, model, all returns, median absolute vertical residual in m and number within 25 cm, not holdouts. Stair line measures lower flight only.",
+    "sections": [
+      [
+        "dome",
+        "radius ≤10.75",
+        "sphere",
+        740,
+        0.069,
+        723
+      ],
+      [
+        "front",
+        "x 7.3–17.6, d 1–6",
+        "barrel",
+        107,
+        0.053,
+        101
+      ],
+      [
+        "back",
+        "x 7.3–17.6, d 29–32.4",
+        "barrel",
+        74,
+        0.05,
+        66
+      ],
+      [
+        "sides",
+        "x 0–1.3 or 23.5–24.8, d 12.38–22.58",
+        "cross barrel",
+        58,
+        0.1,
+        43
+      ],
+      [
+        "corner roofs",
+        "x 1.4–5.8 or 19–23.3, d 1–7 or 25–29",
+        15,
+        177,
+        0.08,
+        123
+      ],
+      [
+        "cap",
+        "x 10–15, d 0–0.55",
+        19.15,
+        8,
+        0.04,
+        7
+      ],
+      [
+        "stairs",
+        "x 7–18, d −3.6 to −2.1",
+        "0.55(3.75+d)",
+        29,
+        0.031,
+        28
+      ]
+    ]
+  },
+  "caveats": "Foliage and vehicles obscure most side bays and some door details; right flanking door, arcade rhythm and lamps inferred from left. Setbacks, stair count and ashlar pattern approximate. Dome and barrels constrained by scan, not visible in this street view. Unseen sides and rear simplified; sparse isolated rear high points not modeled."
+}

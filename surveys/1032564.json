@@ -1,0 +1,253 @@
+{
+  "bin": 1032564,
+  "tile": [
+    4825,
+    6155
+  ],
+  "feature": 36193480,
+  "ring": [
+    [
+      6533,
+      -19313
+    ],
+    [
+      6503,
+      -19330
+    ],
+    [
+      6474,
+      -19277
+    ],
+    [
+      6504,
+      -19260
+    ]
+  ],
+  "bbl": 1012250041,
+  "address": "118 West 95th Street, Manhattan",
+  "identity": "Ohab Zedek. Commons title spells it Ohav Zedek, but its category and the mapped synagogue way 270894412 agree on Ohab. The single plan on this lot presents a 15.61 m wall to West 95th Street. Facing south as described, the left and right brick neighbors bracket the raised curved parapet, whose central rise is independently visible in the scan. The photo geotag is near the right end of this edge (x≈13.6, d≈−0.2), too close to represent the actual camera; used for vicinity only.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Ohav_Zedek_2024_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2024-11-17",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "cc88b64e83b8e38d8042fef45de69ebff5021b9623f8ce2a2ff7add196e7f609",
+      "observed": "Gray ashlar with a gently raised central crown. Repeated nested arch and chevron shafts around a pierced screen; radial rose with six-pointed star above five small diamond-glazed lights. Patterned bands cross the front. Two pairs of paneled doors with transoms above broad stairs with three rails. Each outer bay has a side door in a peaked frame, a small circular light and a very tall narrow window. Branches obscure the left of the arch, upper windows and parts of the crown.",
+      "controlsPx": [
+        [
+          81.82,
+          92.71
+        ],
+        [
+          454.85,
+          59.04
+        ],
+        [
+          540.07,
+          623.92
+        ],
+        [
+          -38.83,
+          587.35
+        ]
+      ],
+      "checksPx": [
+        [
+          4.25,
+          11.86,
+          156,
+          221
+        ],
+        [
+          11.47,
+          11.86,
+          349,
+          211
+        ],
+        [
+          13.098,
+          7.15,
+          411,
+          339
+        ],
+        [
+          13.542,
+          7.15,
+          425,
+          339
+        ],
+        [
+          1.958,
+          7.15,
+          74,
+          346
+        ],
+        [
+          2.402,
+          7.15,
+          87,
+          346
+        ],
+        [
+          2.18,
+          4.32,
+          62,
+          432
+        ],
+        [
+          13.32,
+          4.32,
+          425,
+          437
+        ],
+        [
+          7.86,
+          13.65,
+          254,
+          174
+        ],
+        [
+          7.86,
+          16.59,
+          254,
+          113
+        ],
+        [
+          6.2,
+          7.72,
+          195,
+          327
+        ],
+        [
+          9.52,
+          6.56,
+          298,
+          361
+        ],
+        [
+          9.7,
+          1.6,
+          295,
+          539
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "axis": 7.86,
+    "flanks": [
+      2.18,
+      13.32
+    ],
+    "spring": 11.86,
+    "cone": [
+      7.637,
+      17.457,
+      21.891,
+      0.54645
+    ],
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "Metres x to right and d inward from left corner facing West 95th. Heights relative to 32.67 m: median of 136 class 2 returns at 0<x<15.606, −8<d<−1.",
+    "projection": "Estimated controls clockwise from upper left, shoulder datum 18.48 m to grade. Refined for aligned band heights and symmetric bays. Crest at about 20.6 m after reducing an initial 19.65 m shoulder estimate against front-edge returns. checksPx: projected [x, height, u, v] at the wall plane; relief parallax not corrected.",
+    "check": "Class 1, five folds by floor(d) modulo 5. Within 4.8 m of (7.3,17.6), fit a cone by soft-L1 with 0.06 m scale (cone = x, d, peak, fall per metre). Median absolute held-out error 0.064 m; 144/144 within 0.5 m. Circular base radius estimated at 5.22 m from the break toward the 16.38 m shoulders. Front-edge readings over 20.5 m at x≈6–9 support the rising parapet. Slab samples below are independent median levels with the same fold rule; weaker samples indicate mixed surfaces, not validation of the full roof.",
+    "slabKey": "x0 x1 d0 d1 median n median held-out absolute error n within 0.5 m",
+    "slabs": [
+      [
+        1,
+        4.8,
+        1,
+        4.4,
+        19.3,
+        24,
+        0.095,
+        23
+      ],
+      [
+        5.1,
+        6.9,
+        2,
+        10.9,
+        21.77,
+        32,
+        0.045,
+        31
+      ],
+      [
+        7,
+        10.5,
+        2,
+        5.6,
+        22.08,
+        24,
+        0.053,
+        20
+      ],
+      [
+        11.4,
+        14.5,
+        4,
+        7.6,
+        19.3,
+        21,
+        1.22,
+        8
+      ],
+      [
+        1,
+        4.5,
+        8.8,
+        12.5,
+        16.365,
+        24,
+        0.045,
+        24
+      ],
+      [
+        0.9,
+        2.1,
+        14,
+        22,
+        16.41,
+        18,
+        0.07,
+        17
+      ],
+      [
+        13.5,
+        14.8,
+        15,
+        22,
+        18.315,
+        20,
+        0.067,
+        15
+      ],
+      [
+        1,
+        10,
+        24,
+        26.5,
+        18.265,
+        42,
+        0.142,
+        28
+      ],
+      [
+        11.8,
+        14.5,
+        24,
+        26.5,
+        20.35,
+        14,
+        0.135,
+        13
+      ]
+    ]
+  },
+  "caveats": "Branches and cropping obscure corners; outer shoulders and grade extrapolated. Portal depths, petal count, stone screens, door inset, colors, sashes and risers interpreted, not measured in depth. No inscription transcribed. Roof step boundaries, right front and rear volumes simplified from mixed returns; no side or rear opening survey. View uses flat pavement."
+}

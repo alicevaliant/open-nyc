@@ -1,0 +1,313 @@
+{
+  "bin": 3055034,
+  "tile": [
+    4825,
+    6161
+  ],
+  "feature": 2418205420,
+  "ring": [
+    [
+      6673,
+      5589
+    ],
+    [
+      6676,
+      5611
+    ],
+    [
+      6691,
+      5609
+    ],
+    [
+      6695,
+      5613
+    ],
+    [
+      6702,
+      5614
+    ],
+    [
+      6708,
+      5611
+    ],
+    [
+      6711,
+      5606
+    ],
+    [
+      6725,
+      5604
+    ],
+    [
+      6725,
+      5600
+    ],
+    [
+      6750,
+      5596
+    ],
+    [
+      6747,
+      5575
+    ],
+    [
+      6728,
+      5577
+    ],
+    [
+      6726,
+      5569
+    ],
+    [
+      6678,
+      5575
+    ],
+    [
+      6679,
+      5588
+    ]
+  ],
+  "bbl": "3019160026",
+  "address": "229 Clinton Avenue, Brooklyn",
+  "identity": "Caroline Ladd Pratt House. Commons identifies 229 Clinton Avenue between DeKalb and Willoughby. The city record has no street number but matches the 1895 date, southern bow and narrow rear ell. Camera geotag west and south of the street wall agrees with the visible right return. Two measured high stacks align with those in the photograph.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:229_Clinton_Avenue_Frederic_B._Pratt_House_Caroline_Ladd_Pratt_House.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2013-02-17",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        1024
+      ],
+      "sha256": "26f44d48b69e5def36534701739a9e17bebc8335d1dcc7122560ec5d6d6550ea",
+      "observed": "Grey-brown masonry, pale quoins, two roundels above square openings beside a boarded arch. A trio of sashes separated by two fluted shafts under a crest, then three wider-spaced attic windows; dentils, green edge and tiled hip, two stacks visible. One more bay in the return precedes a rounded, windowed bow. Hedge conceals ground and trees cross the bow."
+    }
+  ],
+  "fit": {
+    "frame": "x south along Clinton front, d east into site; y metres above garden.",
+    "laser": "USGS NY_NewYorkCity EPT. 121 class 2 points across x −5 to 13 and d −10 to 0 give median 24.58 m. The tiled street hip rises from 11.92 to 15.15 m above this datum. Two high stacks near d=7 and 15.4 m reach 17.66 and 17.73 m; the smaller rear stack reaches 15.51 m. Lowered and shifted the northern cross-ridge after a 0.36 m median mismatch and raised the rear ridge.",
+    "checks": "All returns against the top of packed triangles. [part, x limits, d limits, n, median absolute residual in m, count within 0.50 m]. Samples overlap; in-sample comparisons, not validation on a separate scan.",
+    "sections": [
+      [
+        "hip",
+        [
+          0.75,
+          9.1
+        ],
+        [
+          1.0,
+          21.6
+        ],
+        509,
+        0.099,
+        487
+      ],
+      [
+        "bow",
+        [
+          10.15,
+          12
+        ],
+        [
+          8.8,
+          13.9
+        ],
+        29,
+        0.147,
+        29
+      ],
+      [
+        "north",
+        [
+          -5,
+          -0.5
+        ],
+        [
+          6.55,
+          15.35
+        ],
+        111,
+        0.202,
+        92
+      ],
+      [
+        "low",
+        [
+          -5,
+          -2.6
+        ],
+        [
+          17,
+          24.6
+        ],
+        44,
+        0.065,
+        44
+      ],
+      [
+        "rear",
+        [
+          -0.9,
+          7
+        ],
+        [
+          22.85,
+          32.9
+        ],
+        231,
+        0.126,
+        204
+      ],
+      [
+        "west chimney",
+        [
+          4.32,
+          6.16
+        ],
+        [
+          6.4,
+          7.54
+        ],
+        9,
+        0.08,
+        9
+      ],
+      [
+        "east chimney",
+        [
+          4.29,
+          6.03
+        ],
+        [
+          14.76,
+          15.97
+        ],
+        11,
+        0.06,
+        9
+      ],
+      [
+        "ell chimney",
+        [
+          2.21,
+          3.86
+        ],
+        [
+          30,
+          31.39
+        ],
+        16,
+        0.1,
+        10
+      ]
+    ],
+    "projection": "Approximate vertical-corrected camera fit to the 960 × 1024 preview using eave, stack, central base and stringcourse controls. From (x,d,y)=(18.672,−32.570,1.705), rotate the horizontal ray by +0.30389 rad toward image right, pixel focal lengths 1883.36 and 1897.03, principal point (535.4,824.12). Geotag gives viewing side, not a surveyed camera position. Shifted the attic opening heads down 0.12 m and adjusted bow widths after comparing projected outlines.",
+    "controls": "[front x,y in metres; observed u,v in pixels; projection on wall plane]. Includes both roundel centres, triplet corner, arch crown and attic corners. The left building corner is behind a pole.",
+    "points": [
+      [
+        [
+          3.08,
+          3.69
+        ],
+        [
+          265,
+          718
+        ],
+        [
+          265,
+          718.8
+        ]
+      ],
+      [
+        [
+          7.14,
+          3.69
+        ],
+        [
+          467,
+          714
+        ],
+        [
+          466.8,
+          715.1
+        ]
+      ],
+      [
+        [
+          3.17,
+          5.23
+        ],
+        [
+          270,
+          636
+        ],
+        [
+          269.3,
+          636.9
+        ]
+      ],
+      [
+        [
+          5.085,
+          4.07
+        ],
+        [
+          362,
+          696
+        ],
+        [
+          362.9,
+          696.5
+        ]
+      ],
+      [
+        [
+          1.33,
+          10.72
+        ],
+        [
+          182,
+          353
+        ],
+        [
+          182.2,
+          352.6
+        ]
+      ],
+      [
+        [
+          4.62,
+          10.72
+        ],
+        [
+          341,
+          337
+        ],
+        [
+          339.9,
+          339.4
+        ]
+      ],
+      [
+        [
+          7.82,
+          10.72
+        ],
+        [
+          502,
+          322
+        ],
+        [
+          502,
+          325.9
+        ]
+      ]
+    ]
+  },
+  "caveats": [
+    "Models the boarded central arch as seen in 2013, not a present-day claim. Ornament and projecting depths approximate.",
+    "Only the Clinton front and near return are constrained by the image. Faceted bow follows the map. North and rear are simplified; no extension of the entrance pergola outside the matched part.",
+    "Hedge and iron railing read from the photograph. Their depth and the court material are estimated; the level garden blends down to the lower ground mesh within 10 m of the front."
+  ]
+}

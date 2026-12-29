@@ -1,0 +1,206 @@
+{
+  "bin": 1000866,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 2780763682,
+  "ring": [
+    [
+      -835,
+      2537
+    ],
+    [
+      -760,
+      2624
+    ],
+    [
+      -742,
+      2608
+    ],
+    [
+      -817,
+      2522
+    ]
+  ],
+  "bbl": 1000340037,
+  "address": "100 Old Slip, Manhattan",
+  "identity": "The city footprint and lot 1000340037 identify this 52 m island building on Old Slip; the bundled exterior record says Police Station, granite and limestone. Dmadeo’s geotag projects to (−389.94,1157.51), off the northwest end on the southwest side. The long elevation in view runs towards South Street and the waterfront viaduct at right. Depicts the former police station in its 2008 museum use; no current-use claim.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:New-york-city-police-museum.JPG",
+      "credit": "Dmadeo (2010 visibility edit by Beyond My Ken)",
+      "date": "2008-04-03",
+      "license": "CC BY-SA 4.0",
+      "sha256": "5783f10b9eeae46bd5cb2ae5478f10d51fc8d908d86b230475186c232271e32e",
+      "size": [
+        960,
+        720
+      ],
+      "observed": "Pale rusticated stone wall. Ten full high round apertures plus part of another on left; iron grilles and raised stone base. Two broader lower breaks with stone spandrels, a columned central entry with glowing green globes, a small balustraded balcony and crest above. Radiating stones and long keys below paired dark rectangular windows; another paired row in smooth ashlar. Strong horizontal cornice with small teeth and larger brackets. Warm orange tiled roof strip. Extreme left, much of the base and opposite walls not visible.",
+      "marksPx": [
+        [
+          166,
+          90,
+          176,
+          292,
+          379,
+          169,
+          478
+        ],
+        [
+          342,
+          120,
+          194,
+          293,
+          368,
+          346,
+          454
+        ],
+        [
+          494,
+          147,
+          208,
+          295,
+          359,
+          498,
+          432
+        ],
+        [
+          607,
+          166,
+          221,
+          298,
+          353,
+          611,
+          417
+        ],
+        [
+          681,
+          182,
+          230,
+          298,
+          348,
+          686,
+          406
+        ],
+        [
+          743,
+          192,
+          238,
+          300,
+          345,
+          748,
+          398
+        ],
+        [
+          800,
+          205,
+          246,
+          302,
+          342,
+          803,
+          390
+        ],
+        [
+          848,
+          216,
+          252,
+          302,
+          340,
+          850,
+          384
+        ],
+        [
+          881,
+          220,
+          256,
+          304,
+          337,
+          882,
+          379
+        ],
+        [
+          909,
+          227,
+          260,
+          304,
+          335,
+          911,
+          376
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "x from northwest to southeast along the southwest wall, d inward, metres. Sidewalk datum 1.81 m, median of 123 class 2 returns at 0<x<51.987, −6<d<−1; 10th to 90th 1.624–1.948 m.",
+    "axes": [
+      3.006,
+      6.833,
+      11.155,
+      16.347,
+      21.527,
+      25.994,
+      30.46,
+      35.641,
+      40.833,
+      45.154,
+      48.982
+    ],
+    "upper": [
+      [
+        10.567,
+        12.185
+      ],
+      [
+        14.369,
+        15.956
+      ]
+    ],
+    "spring": 7.31,
+    "radius": 1.37,
+    "projection": [
+      [
+        1021.62691,
+        -35.471864,
+        -3418.37792
+      ],
+      [
+        235.722598,
+        -1025.17415,
+        16318.4668
+      ],
+      [
+        0.761427172,
+        -0.033393591,
+        13.8840147
+      ]
+    ],
+    "projectionCheck": "Preview marks per full bay: top window centre x, head and sill y, next head and sill y, arch crown x and y. Matrix maps [x,height,1] to homogeneous pixels. Joint perspective fit with symmetric bay spacings, constrained by right corner, cornice and approximate threshold. Equal spacing missed an axis by 16 px; adjusted pitches, projected and checked both rectangular rows and arch contours. Partly seen leftmost axis mirrored from rightmost.",
+    "planes": [
+      [
+        17.74732,
+        0,
+        0.606966
+      ],
+      [
+        23.79362,
+        0,
+        -0.60444
+      ],
+      [
+        17.470966,
+        0.321871,
+        0
+      ],
+      [
+        35.147529293922005,
+        -0.328694,
+        0
+      ]
+    ],
+    "check": "Minimum of four planes [intercept, x slope, d slope], soft L1 (0.07 m), 2.45<x<50.2 and 1.15<d<8.85. Classes 1 and 17: leave out (floor(x/2)+2 floor(d/2)) mod 5 successively, 1,227 predictions, median absolute error 0.093 m; 1,144 within 0.5 m. Class 1 only refit: 344, median 0.074 m; 318 within 0.5 m. Ridge near d=4.99, 20.78 m high, x≈10.27–43.72."
+  },
+  "caveats": "Single 2008 oblique. Iron pattern, upper sash subdivision, colors, portico depths, heraldry and stone relief simplified. Sill heights, door details and hidden portions inferred. Westmost cropped bay reconstructed by symmetry. Other walls receive only mass and courses; their openings, small roof fixtures, pole, text, vehicles and temporary objects not modeled. Roof fit tests interior slopes, not the eave or wall positions. Viewer street grade is flat."
+}

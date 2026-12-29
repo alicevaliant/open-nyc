@@ -28,9 +28,12 @@ test('Twenty lots share just two map features, but each still toggles and select
   })
   partition(near, 2 * TILE, -8 * TILE)
   const { studies, buildings, index, detail } = near
-  assert.equal(studies.length, 20)
+  // Morris–Jumel shares the tile. Check exactly the terrace lots here,
+  // then toggle every study, including its neighbor, below.
+  const terraceBins = new Set(lots.map((lot) => lot.bin))
   assert.equal(new Set(lots.map((l) => l.feature)).size, 2)
-  const bins = studies.map(({ slot }) => buildings[slot + 4])
+  const bins = studies.map(({ slot }) => buildings[slot + 4]).filter((bin) => terraceBins.has(bin))
+  assert.equal(bins.length, 20)
   assert.equal(new Set(bins).size, 20)
   for (const lot of lots) assert.ok(bins.includes(lot.bin))
   const g = new BufferGeometry()

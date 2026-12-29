@@ -1,0 +1,248 @@
+{
+  "bin": 4113540,
+  "tile": [
+    4832,
+    6156
+  ],
+  "feature": 2488660410,
+  "ring": [
+    [
+      34998,
+      -12464
+    ],
+    [
+      35021,
+      -12472
+    ],
+    [
+      35019,
+      -12479
+    ],
+    [
+      35023,
+      -12481
+    ],
+    [
+      35024,
+      -12486
+    ],
+    [
+      35019,
+      -12490
+    ],
+    [
+      35013,
+      -12487
+    ],
+    [
+      35009,
+      -12499
+    ],
+    [
+      35000,
+      -12496
+    ],
+    [
+      35002,
+      -12489
+    ],
+    [
+      34990,
+      -12484
+    ]
+  ],
+  "bbl": 4050170031,
+  "address": "38th Avenue, Flushing, Queens",
+  "identity": "City footprint 4113540 on lot 4050170031 overlaps OpenStreetMap w284534157 (Q16902784) with 88% reciprocal coverage. The Commons caption and camera position identify the Voelker Orth Museum. The long front on 38th Avenue faces south-southwest. At right its glazed porch returns toward the distinct polygonal projection in the map. The city row gives no street number; address here names the mapped street. The gable over the left bay, short front deck, low right porch and cross ridge behind the porch all align with the roof returns.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Voelker_Orth_01.JPG",
+      "credit": "Peter Greenberg",
+      "date": "2014-06-02",
+      "license": "CC BY-SA 3.0",
+      "sha256": "d89bd66cd2b4ccb3965dcd24817ff3be4bcf435952026d6f4f24f4220bbf1e8e",
+      "size": [
+        960,
+        640
+      ],
+      "observed": "Main elevation viewed from the street. Cream horizontal siding below, scalloped shingles above; brown-grey shingle roofs. Canted bay with diamond lights beneath shuttered upper window and deep gable at left. Paired upstairs sash and narrow shutters in central panel; balustrade above. Broad white double door with sidelights, patterned transoms, white posts and steps. Paired gridded lights on a low enclosed porch to the right, with a taller sloping roof behind and a second railing over a side projection. Vegetation, iron fence and parked car obscure the lower walls and grade."
+    }
+  ],
+  "fit": {
+    "frame": "x from ring[0] to ring[1] along 38th Avenue (11.021 m); d inward, y above grade.",
+    "source": "USGS NY_NewYorkCity EPT, levels 0–8",
+    "ground": 25.365,
+    "groundCount": 28,
+    "groundSample": "Median class 2 in 0 ≤ x < 11, −6 ≤ d < 0. Rising lawn: median 25.195 m for d = −8 to −5; 25.71 m for d = −3 to −1. The model uses −0.68 m sidewalk grade and flattens this rise.",
+    "roof": "Soft L1 regression (0.06 m scale) on classes 1 and 17 more than 3 m above grade. Windows below use [x min, x max, d min, d max], upper bounds excluded. Ridge laws are for each patch, not extrapolations through the other roofs.",
+    "check": "Rotating holdout (floor(2x)+3 floor(2d)) mod 5. Results per patch: [count, within half a metre, median absolute error in metres]. Small porch and polygonal side samples are weaker, especially the latter with mixed returns.",
+    "patches": [
+      {
+        "bounds": [
+          0.1,
+          4,
+          1,
+          8.8
+        ],
+        "plane": "9.007 − 1.184|x−2.632|",
+        "check": [
+          121,
+          117,
+          0.136
+        ]
+      },
+      {
+        "bounds": [
+          4.5,
+          7.85,
+          1,
+          3.9
+        ],
+        "plane": "7.273",
+        "check": [
+          26,
+          26,
+          0.028
+        ]
+      },
+      {
+        "bounds": [
+          8.85,
+          10.8,
+          3.25,
+          7.6
+        ],
+        "plane": "8.682 − 1.197|d−5.668|",
+        "check": [
+          40,
+          38,
+          0.086
+        ]
+      },
+      {
+        "bounds": [
+          5.9,
+          9.6,
+          7.1,
+          11.4
+        ],
+        "plane": "8.693 − 0.785|x−7.736|",
+        "check": [
+          53,
+          53,
+          0.102
+        ]
+      },
+      {
+        "bounds": [
+          8.87,
+          9.93,
+          0.1,
+          2.91
+        ],
+        "plane": "3.967 + 0.308d",
+        "check": [
+          9,
+          9,
+          0.121
+        ]
+      },
+      {
+        "bounds": [
+          12.34,
+          13.69,
+          4.6,
+          7.17
+        ],
+        "plane": "4.57 approximate level",
+        "check": [
+          14,
+          10,
+          0.158
+        ]
+      }
+    ],
+    "points": [
+      [
+        0,
+        3.83,
+        0,
+        230,
+        375
+      ],
+      [
+        2.632,
+        9.007,
+        -0.31,
+        372,
+        95
+      ],
+      [
+        8.36,
+        7.27,
+        0.48,
+        700,
+        181
+      ],
+      [
+        11.15,
+        4.02,
+        -0.12,
+        875,
+        350
+      ],
+      [
+        7.64,
+        4.02,
+        -0.12,
+        674,
+        350
+      ],
+      [
+        6.2,
+        1.43,
+        0,
+        585,
+        506
+      ],
+      [
+        2.59,
+        4.68,
+        0,
+        364,
+        317
+      ],
+      [
+        2.5,
+        4.01,
+        -0.83,
+        359,
+        360
+      ],
+      [
+        13.21,
+        4.49,
+        3.55,
+        919,
+        363
+      ],
+      [
+        11.45,
+        5.84,
+        3.32,
+        839,
+        296
+      ],
+      [
+        5.28,
+        5.73,
+        -0.33,
+        531,
+        272
+      ]
+    ],
+    "controls": "[x,y,d,u,v] approximate eaves and openings in metres and pixels from top left. Free pinhole alignment, mean residual 7.11 pixels on anchors. The focal length and low lens position are not reliable physical measurements; use only to transfer facade proportions.",
+    "projection": "Reprojected packed roof and glass facets into the photograph. The bay roof peak was too far right and low: moved left 8 cm and raised 10 cm. Narrowed the gridded porch openings and lowered their heads. Packed surface comparison over 603 laser returns higher than 3 m with model top also above 3 m: median absolute error 0.131 m, 507 within 0.5 m. This includes wall hits and misses at the shoulders and rear."
+  },
+  "caveats": "A single view into the garden. Estimated sash divisions, bay depth, railings and step layout. Right porch return and roof intersections simplified. Scan constrains rear masses, not their windows; no unseen openings assumed. Vegetation, fence and vehicle obscure the base. Garden planting and front gate not reconstructed."
+}

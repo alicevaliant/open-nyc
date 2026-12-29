@@ -1,0 +1,201 @@
+{
+  "bin": 2042960,
+  "tile": [
+    4830,
+    6152
+  ],
+  "feature": 2818331450,
+  "ring": [
+    [
+      25393,
+      -32077
+    ],
+    [
+      25371,
+      -32104
+    ],
+    [
+      25380,
+      -32111
+    ],
+    [
+      25373,
+      -32120
+    ],
+    [
+      25364,
+      -32113
+    ],
+    [
+      25367,
+      -32109
+    ],
+    [
+      25315,
+      -32069
+    ],
+    [
+      25341,
+      -32036
+    ],
+    [
+      25345,
+      -32039
+    ],
+    [
+      25352,
+      -32030
+    ],
+    [
+      25363,
+      -32038
+    ],
+    [
+      25355,
+      -32048
+    ]
+  ],
+  "bbl": 2040300012,
+  "address": "1739 Unionport Road, Bronx",
+  "identity": "The Commons caption gives this exact street number. City BIN 2042960, BBL 2040300012 and OSM way 281833145 share the church outline (93% reciprocal overlap). The projecting square on the north end of the Unionport frontage, two cross heights and the gable position distinguish it from neighboring 1735.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:StDominic%27_s_Church.jpg",
+      "credit": "TheBronxNYC",
+      "date": "2008-10-12",
+      "license": "CC BY-SA 3.0",
+      "sha256": "a463cb60123d1028ad11a84e5acc064ecff988ba34f9febc25d42372f1e8bcd7",
+      "size": [
+        330,
+        660
+      ],
+      "observed": "Steep upward view. The square brick tower presents its broad return toward the camera and a foreshortened right face. Three pale infilled arches over a row of small blind heads on each; a tall opening with arched cap and bracketed rail lower down. Narrow slit windows and pale corner blocks below a cream course. A cross on each roof. The crop shows part of a spoked circular window inside repeated stone arches, narrow round-headed lights below, and two open porch arches on paired shafts above steps with rails. Tree and passersby hide the lower right and stairs; most of the gable and left side are outside the frame."
+    }
+  ],
+  "fit": {
+    "frame": "x along first wall toward projecting tower. d positive inward, street grade −0.68.",
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "ground": 11.82,
+    "groundSample": "63 class-2 points 0 < x < 15, −7 < d < −2; 10–90% 11.74–11.91 m.",
+    "roof": "Main roof class 1/17 returns at 3 < d < 29 and x 1.8–9.4 or 11–18.4. Hold out floor(x) + 3 floor(d) divisible by 5. Soft L1 planes (scale 0.12 m) at 12.440 + 0.6471x + 0.00289d and 25.612 − 0.6521x − 0.00056d on the remainder predict the held-out points with median absolute errors 0.07/0.06 m; 118/120 and 109/109 within 0.5 m. Simplified to common 19.03 m ridge near x 10.14. On the same split, the simplified roof has median errors 0.06 and 0.05 m and 118/120 and 109/109 predictions within 0.5 m. High return at x 10.46 d −0.03 reaches 20.89 m at the gable cross. Low annex (−4.7 < x < −0.2, 22 < d < 27) median 4.87 of 65, upper quartile 5.58. Porch 31 hits between 5.25 and 6.2 m at x 5–15 and d −3 to −0.8, median 5.61, spanning x 6.35–13.8.",
+    "tower": "x 15.3–21.6, d −5.8 to 0.1, 124 returns above 25.35 m. A pyramid 28.41 − 0.992 max(|x − 18.33|, |d + 2.65|) has median absolute residual 0.20 m on these returns, no holdout. Top point 29.43 m at 18.22,−2.80. Cap simplified to 25.32–28.27 plus cross.",
+    "points": [
+      [
+        15.65,
+        25.32,
+        0,
+        106,
+        139
+      ],
+      [
+        15.65,
+        25.32,
+        -5.2,
+        200,
+        109
+      ],
+      [
+        20.8,
+        25.32,
+        -5.2,
+        243,
+        169
+      ],
+      [
+        18.32,
+        29.43,
+        -2.65,
+        174,
+        83
+      ],
+      [
+        15.65,
+        5.62,
+        -5.2,
+        202,
+        525
+      ],
+      [
+        20.8,
+        5.62,
+        -5.2,
+        252,
+        537
+      ],
+      [
+        10.46,
+        20.89,
+        0,
+        31,
+        135
+      ],
+      [
+        10.4,
+        19.3,
+        0,
+        31,
+        175
+      ],
+      [
+        13.78,
+        5.6,
+        -1.98,
+        102,
+        515
+      ],
+      [
+        15.65,
+        0,
+        -5.2,
+        204,
+        656
+      ],
+      [
+        10.13,
+        11.63,
+        -0.35,
+        -9,
+        354
+      ],
+      [
+        10.13,
+        5.57,
+        -2,
+        29,
+        504
+      ],
+      [
+        18.24,
+        21.89,
+        -5.27,
+        225,
+        201
+      ],
+      [
+        15.65,
+        21.9,
+        -2.61,
+        149,
+        184
+      ],
+      [
+        15.65,
+        18.1,
+        -2.61,
+        147,
+        254
+      ],
+      [
+        15.65,
+        8,
+        -2.61,
+        144,
+        469
+      ]
+    ],
+    "projection": "x,y,d,u,v fitting marks on tower, ridge and porch plus two estimated centerlines in the crop. Exploratory pinhole: x,y,d −8.21,1.01,−17.84; extrinsic y,x,z angles −71.15,13.47,2.17 degrees; focal 671 px and principal point 303,472. Switching the broad wall from street to return resolved the ridge conflict. Overlay tightened arcade and rose widths. Tower sill and slit centers within 2 px, ridge and tower corners up to 10 px; extrapolated wheel center uncertain by about 21 px. Not a metric camera recovery."
+  },
+  "caveats": [
+    "The photographed tower faces and right portion of the nave guide this study. Three portal bays, five lower lights and twelve rose spokes continue the cropped rhythm by inference. No unseen side windows or reverse tower openings inferred. Brick courses and color variations are illustrative. High infills, rails, steps and recessed doors simplified. Roof edges, rear annex and interface between tower and nave approximate."
+  ]
+}

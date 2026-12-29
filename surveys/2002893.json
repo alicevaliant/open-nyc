@@ -1,0 +1,265 @@
+{
+  "bin": 2002893,
+  "tile": [
+    4827,
+    6152
+  ],
+  "feature": 36607920,
+  "ring": [
+    [
+      15581,
+      -29187
+    ],
+    [
+      15634,
+      -29305
+    ],
+    [
+      15627,
+      -29308
+    ],
+    [
+      15654,
+      -29368
+    ],
+    [
+      15627,
+      -29380
+    ],
+    [
+      15601,
+      -29320
+    ],
+    [
+      15588,
+      -29326
+    ],
+    [
+      15575,
+      -29298
+    ],
+    [
+      15581,
+      -29295
+    ],
+    [
+      15553,
+      -29233
+    ],
+    [
+      15547,
+      -29236
+    ],
+    [
+      15535,
+      -29208
+    ],
+    [
+      15548,
+      -29202
+    ],
+    [
+      15521,
+      -29142
+    ],
+    [
+      15548,
+      -29131
+    ],
+    [
+      15574,
+      -29190
+    ]
+  ],
+  "bbl": 2024720034,
+  "address": "1125 Grand Concourse, Bronx",
+  "identity": "1125 Grand Concourse, Bronx. The caption and Commons camera location place the photographer in the garden southeast of the center, looking northwest. The inscription, two raised arch entrances, long terrace and north return into a recessed wing match the long east face of OSM way 275343634. Same lot and 96% / 96% footprint overlap with city BIN 2002893.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Andrew_Freedman_Home_1125_GC_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2010-03-11",
+      "license": "CC0 1.0",
+      "sha256": "b3beee5717590b29a7a05983371fe5e64921a31c93c2e8ffa483cdc975b49641",
+      "size": [
+        960,
+        612
+      ],
+      "observed": "Cream facade with paired projecting portals and lanterns, five round-headed windows between. Radiating rustication, dark fanlights and gridded sashes. Alternating curved and triangular upper pediments; shorter top lights, incised name and deep cornice. Recessed north wing with simpler upper windows. A broad splayed flight interrupts the balustraded terrace; urns flank the opening."
+    }
+  ],
+  "fit": {
+    "frame": "Metres along the Grand Concourse frontage from the left corner of its projecting center, y above garden, d inward. The city garden plane is −1.78 m.",
+    "source": "USGS NY_NewYorkCity EPT, levels 0–8",
+    "ground": 30.29,
+    "groundCount": 138,
+    "groundSample": "Median class 2 in x = 0–58, d = −9 to −6; 10th and 90th percentiles 30.23 and 30.36 m. West ground is about four metres lower.",
+    "roof": "Between x = 7 and 51, d = 2.75–17.5: robust symmetric fit h = 19.733 − 0.250 |d − 10.17|. Of 1,513 returns 322 were reserved (every fifth index); median prediction error 0.035 m, 90% within 0.50 m. Hip ends and five raised patches near 21.4 m are simplified separately. The two lower wing interiors (x = −27 to −2 and 60–86, d = 4.5–15.8) have 604 and 597 returns, both medians 14.60 m, behind a parapet near 16.7 m. Short rear projections reach about 7.2 m.",
+    "terrace": "Median 1.44 m on 423 low returns at x = 1–57, d = −5.5 to −2.1 and y < 3. The center stair falls to less than 0.3 m near d = −9.4. Its two urns were moved inward after checking the overlay and returns of 3.75 and 3.83 m near x = 22.7 and 35.1. The urns at the outer ends repeat those profiles.",
+    "projection": "Thirteen-bay fit with 11 central arch crowns visible. Approximate pinhole with center (480,306), focal length 1096.27 px, camera (x,y,d) = (0.538,1.144,−41.484), view turned toward +x by 0.64461 rad, roll −0.00059 and upward pitch 0.12557 rad. Model control x,y,d followed by marked photo pixel u,v. Median deviation 4.2 px, maximum 14.5 px at the right urn. These are registration residuals, not independent predictions.",
+    "points": [
+      [
+        11.258846153846154,
+        5.51,
+        0.0,
+        33.0,
+        325.0
+      ],
+      [
+        15.762384615384615,
+        5.51,
+        -0.4,
+        159.0,
+        327.0
+      ],
+      [
+        20.265923076923077,
+        5.51,
+        0.0,
+        257.0,
+        333.0
+      ],
+      [
+        24.769461538461538,
+        5.51,
+        0.0,
+        354.0,
+        341.0
+      ],
+      [
+        29.273,
+        5.51,
+        0.0,
+        439.0,
+        347.0
+      ],
+      [
+        33.776538461538465,
+        5.51,
+        0.0,
+        516.0,
+        352.0
+      ],
+      [
+        38.28007692307692,
+        5.51,
+        0.0,
+        584.0,
+        357.0
+      ],
+      [
+        42.78361538461539,
+        5.51,
+        -0.4,
+        658.0,
+        362.0
+      ],
+      [
+        47.28715384615384,
+        5.51,
+        0.0,
+        703.0,
+        366.0
+      ],
+      [
+        51.79069230769231,
+        5.51,
+        0.0,
+        751.0,
+        371.0
+      ],
+      [
+        56.294230769230765,
+        5.51,
+        0.0,
+        796.0,
+        376.0
+      ],
+      [
+        15.762384615384615,
+        14.249,
+        0.0,
+        148.0,
+        117.0
+      ],
+      [
+        20.265923076923077,
+        14.249,
+        0.0,
+        259.0,
+        136.0
+      ],
+      [
+        24.769461538461538,
+        14.249,
+        0.0,
+        349.0,
+        147.0
+      ],
+      [
+        29.273,
+        14.249,
+        0.0,
+        436.0,
+        161.0
+      ],
+      [
+        33.776538461538465,
+        14.249,
+        0.0,
+        513.0,
+        179.0
+      ],
+      [
+        38.28007692307692,
+        14.249,
+        0.0,
+        582.0,
+        192.0
+      ],
+      [
+        42.78361538461539,
+        14.249,
+        0.0,
+        642.0,
+        201.0
+      ],
+      [
+        22.95,
+        3.957,
+        -6.07,
+        399.0,
+        366.0
+      ],
+      [
+        35.57,
+        3.957,
+        -6.07,
+        644.0,
+        381.0
+      ],
+      [
+        29.27,
+        1.44,
+        -6.05,
+        515.0,
+        441.0
+      ],
+      [
+        29.27,
+        0.16,
+        -9.55,
+        575.0,
+        473.0
+      ],
+      [
+        58.55,
+        16.67,
+        0.0,
+        821.0,
+        197.0
+      ]
+    ]
+  },
+  "caveats": "Most of the south wing is cropped out; the two outer central bays at left and the seven-bay wing repeats are extrapolated from the opposite side. Trees hide parts of the inscription, hoods and stairs. Roof hip lengths, service blocks, urns, hardware and rail profiles are simplified. Plain rear walls and no attempt to model the lower western grade. The existing garden trees are independent of the study: trunks meet the terrace by the central wall and the north balustrade, and can obscure those bays."
+}

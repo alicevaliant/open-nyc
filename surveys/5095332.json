@@ -1,0 +1,279 @@
+{
+  "bin": 5095332,
+  "address": "338 Lighthouse Avenue, Staten Island",
+  "bbl": "5022750004",
+  "tile": [
+    4817,
+    6168
+  ],
+  "feature": 2462423050,
+  "ring": [
+    [
+      -24994,
+      33797
+    ],
+    [
+      -25057,
+      33814
+    ],
+    [
+      -25058,
+      33813
+    ],
+    [
+      -25066,
+      33815
+    ],
+    [
+      -25063,
+      33827
+    ],
+    [
+      -25014,
+      33816
+    ],
+    [
+      -25007,
+      33837
+    ],
+    [
+      -24992,
+      33833
+    ],
+    [
+      -24994,
+      33828
+    ],
+    [
+      -24986,
+      33826
+    ]
+  ],
+  "identity": "Jacques Marchais Museum of Tibetan Art. The museum and 338 Lighthouse Avenue are readable in the photograph; the same address occurs on the NYC footprint row for BIN 5095332, BBL 5022750004. The long street face ends at a 3.73 m projecting garage; the photo position transforms to x=34.11,z=8.15 in this frame near the west end, consistent with the caption direction. Separate gatehouse beyond the gap excluded.",
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "Metres from ring[0], x along (-63,17) normalized, z out to Lighthouse Avenue. Class 2 in 30<x<33.58, 0.8<z<4. Median 44.05 at the garage. Heights below use this datum.",
+    "ground": 44.05,
+    "groundCount": 17,
+    "groundP10P90": [
+      43.956,
+      44.17
+    ],
+    "method": "h=a+b*x+c*z in each open rectangle. Rows: name, x interval, z interval, [a,b,c], count, median absolute prediction error in m, number within 0.5 m. Soft-L1 scale 0.05 m. Non-ground returns by crop order in mask modulo five, fit on four folds and predict the fifth in turn. Coefficients refit to full samples. Hall excludes raised center (3.22<x<7.4, -8.7<z<-4.6).",
+    "planes": [
+      [
+        "Hall",
+        [
+          1,
+          9.6
+        ],
+        [
+          -12.45,
+          -1
+        ],
+        [
+          1.94117,
+          0.00029,
+          -0.01186
+        ],
+        210,
+        0.049,
+        194
+      ],
+      [
+        "Street pitch",
+        [
+          13,
+          27.8
+        ],
+        [
+          -2.38,
+          -0.55
+        ],
+        [
+          3.71834,
+          -0.01121,
+          0.20729
+        ],
+        64,
+        0.055,
+        63
+      ],
+      [
+        "Garage",
+        [
+          29.97,
+          33.25
+        ],
+        [
+          -4.83,
+          0.19
+        ],
+        [
+          3.44929,
+          -0.00055,
+          -0.01512
+        ],
+        42,
+        0.061,
+        42
+      ]
+    ],
+    "secondary": "Terrace: 20 ground returns at 14<x<27, -4.7<z<-2.8 median 44.93. Raised center: all 17 at 4.1<x<6.5, -7.98<z<-5.25 median 47.88. Rear shelf: 20 non-ground below 50 m at 4<x<9, -15.7<z<-14 median 42.875. These do not establish the function or exact forms of the structures.",
+    "terrain": "Class 2, 0<x<33.58, 1<z<4: 95 returns, soft-L1 fit at scale 0.06 gives elevation 45.498−0.04257x (median absolute residual 0.036 m). Since the viewer flattens this hill to -0.68, subtract max(0,1.28−0.045x) m from roof heights to preserve the rise of the street elevation toward the garage. The rear shelf falls below the viewer ground: only a shallow outline shown.",
+    "meshCheck": "Packed vertical hits with the stated grade adjustment. Same masks as the held-out planes, evaluated on all returns: hall 194/210 within 0.5 m (median absolute difference 0.047 m), street pitch 63/64 (0.050 m), garage 42/42 (0.056 m). The whole mapped outline is not one roof: of 869 non-ground returns, 860 hit the model, 598 within 0.5 m, median 0.099 m and 90th percentile 7.752 m including misses as outliers. Includes trees, terrace, sides and low rear shelf."
+  },
+  "caveats": "The 2009 photo shows the west end, not the entire site. Stone colors, joints, lettering, door divisions and depths interpreted. No gate, overhead wiring, outer drive piers, plantings or paths in the road reserve. Far wall continues the observed material; hall, roof projection, terrace, cross-walls, parapets and grade transition are inferred from laser only. Unseen sides plain. No downhill levels recovered in the flat viewer.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Marchais_Museum_LH_Av_jeh.JPG",
+      "credit": "Jim.henderson",
+      "license": "CC0 1.0",
+      "date": "2009-11-19",
+      "size": [
+        960,
+        800
+      ],
+      "sha256": "625f0941f0aacfd027fc3ca96b1602476231482fc38d0f9bec4a23332c6ab8eb",
+      "observed": "Looking southeast from Lighthouse Avenue. Rough, varied gray, ochre and rusty stone, pale cap, a small red door up short steps under a stone lintel. Projecting taller arch with steep radial stones, red multi-panel closure, ochre museum notice, rounded crest. Meter and conduit on left pier. Two capped driveway piers. Tree covers the right arch spring and much of the return; 338 on the gate beyond. The long wall runs out of frame at left.",
+      "controls": [
+        [
+          29.8,
+          3.61,
+          0.63,
+          373,
+          238
+        ],
+        [
+          29.8,
+          0.15,
+          0.61,
+          390,
+          548
+        ],
+        [
+          33.57,
+          0.15,
+          0.61,
+          771,
+          562
+        ],
+        [
+          31.74,
+          3.91,
+          0.61,
+          548,
+          171
+        ],
+        [
+          29.42,
+          3.53,
+          0.07,
+          372,
+          253
+        ],
+        [
+          30.36,
+          0.14,
+          0.61,
+          439,
+          546
+        ],
+        [
+          33.01,
+          0.15,
+          0.61,
+          699,
+          558
+        ],
+        [
+          31.78,
+          2.85,
+          0.61,
+          560,
+          278
+        ],
+        [
+          28.57,
+          2.73,
+          0.12,
+          322,
+          331
+        ],
+        [
+          28.57,
+          0.78,
+          0.12,
+          324,
+          482
+        ],
+        [
+          23,
+          3.48,
+          0.1,
+          33,
+          321
+        ]
+      ],
+      "details": [
+        [
+          31.78,
+          2.56,
+          0.64,
+          554,
+          308
+        ],
+        [
+          30.85,
+          2.28,
+          0.64,
+          469,
+          345
+        ],
+        [
+          31.82,
+          2.24,
+          0.64,
+          560,
+          340
+        ],
+        [
+          31.65,
+          3.42,
+          0.64,
+          537,
+          223
+        ],
+        [
+          27.69,
+          1.19,
+          0.12,
+          270,
+          452
+        ],
+        [
+          25.4,
+          3.38,
+          0.12,
+          139,
+          307
+        ],
+        [
+          29.33,
+          1.18,
+          3.25,
+          147,
+          488
+        ],
+        [
+          32.68,
+          1.04,
+          3.25,
+          606,
+          513
+        ]
+      ],
+      "projection": "Rows [x,y,z,u,v] in metres above the garage datum, then px from upper left. Pinhole eye (33.2673,1.5418,6.3712), yaw -0.38537 rad right of -z, up 0.02465, clockwise roll -0.05107, focal 600.04 about (480,400). Fitting the eave, raised crest, arch threshold edges, door, cap and threshold, moving the service jamb right and lifting its sill reduced the median control miss from 10.64 to 3.56 px, worst 6.42. Reprojection of accessory, sign, stonework, pipe and two pier controls: median 1.16 px. The two driveway pier positions are estimated only and not built. Fitting, not independent validation."
+    }
+  ]
+}

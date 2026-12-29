@@ -1,0 +1,264 @@
+{
+  "bin": 1013557,
+  "address": "347 West 34th Street, Manhattan",
+  "bbl": "1007580014",
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 35741810,
+  "ring": [
+    [
+      1599,
+      -9638
+    ],
+    [
+      1622,
+      -9625
+    ],
+    [
+      1651,
+      -9678
+    ],
+    [
+      1628,
+      -9691
+    ]
+  ],
+  "identity": "Jim.henderson explicitly names the congregation, looking north across 34th. The inscription agrees. Both 347 and the West Side Jewish Center place of worship marker lie at x 5.79 m, depth 13.67 m inside this matched synagogue shell. West 34th centerline lies about 15 m south of the short face. The stepped crown also agrees with front-edge laser heights.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:West_Side_Jewish_Center_jeh.JPG",
+      "credit": "Jim.henderson",
+      "date": "2008-09-28",
+      "license": "Public domain (author release)",
+      "sha256": "6dace66b686b5a5f70837273db98ee81e3499da9fc7b3a68218abab98195b30c",
+      "size": [
+        500,
+        758
+      ],
+      "observed": "Pale stone front with two round-headed paneled double portals, canopy skeleton at right, dark lower left light, side door at far right. Large recessed central round arch around two light tiers with patterned side strips and broken pediment; three small square-headed lights at left, upper one visible at right. Five arches between two outliers at top; dark louvers at far left and center. Blind arcatures beneath the rake and shoulders, paired tablets between lions. Two projecting uprights behind."
+    }
+  ],
+  "fit": {
+    "apron": 18.25,
+    "parapet": 22.22,
+    "high": 21.13,
+    "rear": 18.11,
+    "step": 8.75,
+    "well": 16.38,
+    "curb": 19.78,
+    "ground": "USGS NY_NewYorkCity EPT. Class 2 grade across x 0–11.96 m, 0.5–4 m outside: median 13.22 m, 5–95% 13.12–13.33 m (32 returns). Coordinates x from left and depth d inward in metres.",
+    "roofCheck": "Withhold (floor(x) + 2 floor(d)) mod 5 = 0. Fit constant medians on remaining returns: high at x 0.4–10.9 and d 2.3–8: 21.14 m, median absolute error 0.07 m on 39/185 held out, 35 within 0.5 m. Rear at x 0.6–10.65 and d 9–26.3 excluding x 3.4–8.7 and d 14.1–20.2: 18.11 m, error 0.05 m on 87/397 held out, 83 within 0.5 m. Refit all. Distinct center depression x 4.6–7.4 d 16.35–19 median 16.38 m on 17 points (in-sample); raised west rim x 3.45–4 d 15.3–19.8 median 19.775 m (10). Apron d 0.58–1.22 median 18.25 m (29), high parapet d 1.47–1.9 median 22.22 m (19). High strip x 2.81–3.87 d 2–7.2 median 22.95 m (23); two small clusters 22.71 and 22.73 m (4 and 2) at the raised parapet piers. Boundaries estimated.",
+    "cornersPx": [
+      [
+        28,
+        146
+      ],
+      [
+        439,
+        136
+      ],
+      [
+        465,
+        733
+      ],
+      [
+        38,
+        748
+      ]
+    ],
+    "controlsPx": [
+      [
+        99,
+        117
+      ],
+      [
+        232,
+        69
+      ],
+      [
+        365,
+        110
+      ],
+      [
+        30,
+        254
+      ],
+      [
+        442,
+        244
+      ],
+      [
+        80,
+        194
+      ],
+      [
+        79,
+        250
+      ],
+      [
+        147,
+        193
+      ],
+      [
+        191,
+        192
+      ],
+      [
+        236,
+        191
+      ],
+      [
+        280,
+        190
+      ],
+      [
+        324,
+        189
+      ],
+      [
+        390,
+        185
+      ],
+      [
+        155,
+        378
+      ],
+      [
+        238,
+        293
+      ],
+      [
+        326,
+        373
+      ],
+      [
+        178,
+        380
+      ],
+      [
+        239,
+        317
+      ],
+      [
+        306,
+        377
+      ],
+      [
+        181,
+        527
+      ],
+      [
+        197,
+        613
+      ],
+      [
+        155,
+        657
+      ],
+      [
+        246,
+        655
+      ],
+      [
+        171,
+        659
+      ],
+      [
+        302,
+        609
+      ],
+      [
+        260,
+        653
+      ],
+      [
+        345,
+        651
+      ],
+      [
+        71,
+        337
+      ],
+      [
+        95,
+        376
+      ],
+      [
+        73,
+        425
+      ],
+      [
+        97,
+        465
+      ],
+      [
+        76,
+        515
+      ],
+      [
+        101,
+        555
+      ],
+      [
+        387,
+        327
+      ],
+      [
+        410,
+        365
+      ],
+      [
+        34,
+        559
+      ],
+      [
+        69,
+        675
+      ],
+      [
+        118,
+        703
+      ],
+      [
+        388,
+        659
+      ],
+      [
+        436,
+        658
+      ],
+      [
+        220,
+        136
+      ],
+      [
+        249,
+        167
+      ],
+      [
+        241,
+        350
+      ],
+      [
+        199,
+        413
+      ],
+      [
+        270,
+        460
+      ],
+      [
+        183,
+        483
+      ],
+      [
+        244,
+        525
+      ]
+    ],
+    "photoCheck": "Rectify from 19.08 m outer shoulders clockwise to extrapolated feet, width 11.957 m. Corrected foot against door axes. Laser shelf near 15.56 m matches observed belt, apex returns 21.26–21.36 m vs rectified 21.47 m. In-sample reprojection of 47 points on pediment, arcade, belts, central arch, openings, tablets and sash divisions: median 1.89 px, maximum 5.18 px at left portal. Relief not accounted for in planar projection."
+  },
+  "caveats": "One 2008 exposure. Cars conceal thresholds; tree covers right middle (two lower lights mirrored), lower inscriptions and portions of screen. Ornamental relief, glazing and woodwork simplified; omit projecting canopy frame, unreadable text and street objects. Heights at feet and all reveal depths inferred. Rear elevations plain, roof well modeled as a surface change rather than evidence of a shaft. Individual high returns not resolved."
+}

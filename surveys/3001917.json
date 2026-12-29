@@ -1,0 +1,125 @@
+{
+  "bin": 3001917,
+  "tile": [
+    4824,
+    6161
+  ],
+  "feature": 2418236600,
+  "ring": [
+    [
+      2054,
+      4591
+    ],
+    [
+      2095,
+      4607
+    ],
+    [
+      2098,
+      4600
+    ],
+    [
+      2118,
+      4608
+    ],
+    [
+      2136,
+      4561
+    ],
+    [
+      2148,
+      4566
+    ],
+    [
+      2151,
+      4558
+    ],
+    [
+      2079,
+      4529
+    ]
+  ],
+  "bbl": 3002380007,
+  "address": "50 Monroe Place, Brooklyn",
+  "identity": "First Unitarian Congregational Society in Brooklyn. NYC footprint 3001917, BBL 3002380007, 50 MONROE PL; 21.1 m city height is close to the nave, not the two pinnacles. Pierrepont rather than the mailing street carries the three entrances. The photographer describes a view northeast from the foot of Monroe; the geotag is 1.75 m left of this first corner and 21.56 m in front. Paired peaks well beyond the southern shell edge, smaller corner peaks and the gable centered between them identify this elevation.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:1st_Unitarian_Monroe_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2010-02-21",
+      "license": "CC0 1.0",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "21a228cb4df370118f3f5bc6772eb2a89d790a0060f91c27bfcf6f36cd912a83",
+      "observed": "Brown ashlar church behind bare branches. Two very high faceted piers with stepped shafts, peaked shoulders, ribbed stone spires and finials, two smaller end pinnacles. A high central gable with projecting stonework, broad traceried pointed window with four prominent internal verticals, two smaller pointed lights on the outer bays. Three entrances with blue scaffold hoods; a pointed center arch, front steps, dark rails and short pale lamps. Upper right and west margin partly lost in branches.",
+      "headControlsPx": [
+        [
+          254,
+          274
+        ],
+        [
+          271,
+          488
+        ],
+        [
+          83,
+          354
+        ],
+        [
+          382,
+          398
+        ]
+      ],
+      "matrix": [
+        [
+          46.76104,
+          6.3600614,
+          -65.44377
+        ],
+        [
+          18.427259,
+          -23.102633,
+          755.00385
+        ],
+        [
+          0.03880984,
+          0.03511178,
+          1
+        ]
+      ],
+      "reading": "Approximate rectification on central section with spire tips, shoulder centers and estimated feet. Dropped less certain outer pinnacles from the fit; raised the shoulder assumption to 27.85 m and revised the central window head to 17.04 m. Side marks behind branches are approximate and on a different depth plane. Modeled head centers projected through this matrix differ by 1.28 and 1.79 px at the center light and portal, 5.97 and 10.10 px at the side lights; diagnostic, not a holdout."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "x along Pierrepont from Monroe Place, d inward, heights above 26.97 m, median of 65 class 2 points across the frontage 0–6 m out. Central 80% 26.29–27.21 m, including fall toward curb. Flat local deck −0.68.",
+    "pinnacles": [
+      5.8,
+      13.6
+    ],
+    "axes": [
+      2.68,
+      9.77,
+      16.64
+    ],
+    "nave": [
+      9.712,
+      20.258,
+      -0.02721,
+      0.80267,
+      0.81152
+    ],
+    "aisle": [
+      24.361,
+      8.867,
+      -0.02978,
+      1.77117,
+      1.76728
+    ],
+    "validation": "Arrays are front ridge x, height, dx/dd, positive left and right slopes. Class 1; soft L1 fit (scale 0.06 m) holding out each of five depth bands in turn, then refit all. Main 0.8<x<18.6, 1<d<24.2: median absolute error 0.068 m, 958/988 within 0.50 m. Low parallel pitch 20.7<x<27.6, 4.1<d<20.3: median 0.112 m, 323/324 within 0.50 m. The steep flanks meet short flat skirts near 2.73 m. Rear flat medians 7.09 m (56 points), 13.50 m (176), 6.67 m (24); transitions estimated.",
+    "front": "Class 1 above 33 m: three returns near x 5.66–6.29, max 34.24; four near x 13.36–14.19, max 34.18. Both groups stand forward of the mapped wall, consistent with projecting piers. End pinnacles from maxima 19.34 and 19.19 m. Central returns at x 9.73–9.76 reach 22.22. Stair returns near x 7–12 climb from 0.41 m at d −3.03 to 1.15 m at −1.60."
+  },
+  "caveats": "Single winter photograph. Scaffold, banners and branches obscure lower fabric: omit temporary covers and signs. Infer door leaves, outer arch profiles, tread counts, railing, pier sections and stone texture. Lateral and rear openings not reconstructed. Low east and rear wings based on laser sections, not photographed; small protrusions and exact junctions unresolved."
+}

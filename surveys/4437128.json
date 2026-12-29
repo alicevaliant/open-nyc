@@ -1,0 +1,116 @@
+{
+  "bin": 4437128,
+  "tile": [
+    4829,
+    6157
+  ],
+  "feature": 2486013700,
+  "ring": [
+    [
+      22197,
+      -9682
+    ],
+    [
+      22212,
+      -9574
+    ],
+    [
+      22274,
+      -9582
+    ],
+    [
+      22258,
+      -9701
+    ],
+    [
+      22193,
+      -9692
+    ],
+    [
+      22194,
+      -9682
+    ]
+  ],
+  "bbl": "4014430019",
+  "address": "34-25 82nd Street, Queens",
+  "identity": "City footprint BIN 4437128, lot 4014430019, 1998 and 21.7 m: the long wing and small northwest jog match the single map shell (98/97% overlap). The city row has no address; local map number 34-25 at [22234,−9645] and P.S. 212Q at [22232,−9656] lie inside it. The Commons object point falls inside too, at x=21.56, d=10.23. The school name is on the west entry, facing 82nd Street south of 34th Avenue. Measured pediment spacing and the canopy projecting toward that street identify the photographed wall.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:P.S._212Q.jpg",
+      "credit": "Mistralguerreiro201",
+      "date": "2026-02-08",
+      "license": "CC BY-SA 3.0 Unported",
+      "size": [
+        960,
+        720
+      ],
+      "sha256": "1f4e6e5cfcfcd9f293b1e610f0e78e61dae2efe3e6eed9d1baf2886935be55cd",
+      "observed": "Publication date only; capture date not supplied. Paired blue double doors, broad curved entrance with PS 212 in gold on a dark tablet, lanterns on square piers. Above: tall gridded glazing around a smaller central sash with triangular hood. Flanking triple sashes, four pale square insets per brick spandrel and light stone piers. Two pediments at left; top of right group clipped. Low arches with dark grilles; vehicles obscure the base."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. Metres from ring[0], x south toward ring[1], d east into lot, heights over median sidewalk. Model deck −0.68.",
+    "ground": 20.95,
+    "groundCount": 284,
+    "groundSample": "Class 2, 0 < x < 49.349, −6 < d < −1. P10/P90 20.78 / 21.07. Ground rises about 0.29 m from north to south, flattened here.",
+    "validation": "Class 1. Five folds by (floor(x/2)+floor(d/2)) mod 5, test held-out squares against remaining median. Rows x bounds, d bounds, n, h, median absolute error, number within 0.5 m. Elevated equipment and returns near edges not trimmed within these bounds. Front roof is the most mixed; middle strip parapets about 22.35 m break near d=7.7 and 19.7.",
+    "levels": [
+      [
+        1,
+        48,
+        1,
+        7,
+        587,
+        17.63,
+        0.04,
+        457
+      ],
+      [
+        0,
+        44,
+        8.8,
+        18.6,
+        905,
+        21.66,
+        0.02,
+        886
+      ],
+      [
+        -3,
+        48,
+        20.5,
+        27.55,
+        679,
+        5.56,
+        0.07,
+        621
+      ]
+    ],
+    "caps": "Fit h=peak−slope×max(|x−cx|,|d−cd|) to high returns at the two corners, soft L1 at 0.1 m. Northwest: 51 returns around (−2.26,1.10) within 2.49 m on each axis above 21.65; peak 27.46 at (−2.42,1.29), slope 1.892. Southeast: 33 around (47.34,17.60) within 2.09 m above 24.45; peak 29.00 at (47.77,17.63), slope 1.807. Median in-sample errors 0.10 and 0.14 m; neither apex is directly measured. Southern housing 24.64 m median on 29 at x=45–48,d=11–15.5.",
+    "photoPlane": "Approximate homography from x,h to preview pixels, fitted to repeating pier corners, cornices, roof and pediment controls. First two visible peaks near (54,94) and (254,51). Overlay of projected apertures gives three sash rows from 6.87, 10.70 and 14.47 m and hall opening about x=26.8–29.15, h=10.82–13.1. Projected north group adjusted about 0.2 m south. Foreground canopy uses scan, not the wall plane: returns at x=23–33, d=−1.6 to −0.5 and h=6.2–6.8.",
+    "homography": [
+      [
+        23.9336,
+        7.3779,
+        -366.0795
+      ],
+      [
+        -6.3752,
+        -23.7989,
+        669.3356
+      ],
+      [
+        -0.0113,
+        0.0141,
+        1
+      ]
+    ],
+    "pediments": [
+      11.55,
+      20.13,
+      35.94,
+      44.56
+    ]
+  },
+  "caveats": "The photo shows the entrance and immediate flanks, not the full school. The outer groups repeat the observed pattern at laser peaks. North and south towers, roof equipment and rear wing are scan envelopes with inferred finishes. Unseen walls plain. Door base, shadows, grille details and depths approximate; no temporary graphics or current-condition claim."
+}

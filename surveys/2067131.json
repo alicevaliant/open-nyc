@@ -1,0 +1,193 @@
+{
+  "bin": 2067131,
+  "tile": [
+    4831,
+    6149
+  ],
+  "feature": 36845750,
+  "ring": [
+    [
+      32269,
+      -43612
+    ],
+    [
+      32267,
+      -43591
+    ],
+    [
+      32275,
+      -43590
+    ],
+    [
+      32274,
+      -43584
+    ],
+    [
+      32266,
+      -43585
+    ],
+    [
+      32264,
+      -43563
+    ],
+    [
+      32295,
+      -43560
+    ],
+    [
+      32297,
+      -43582
+    ],
+    [
+      32290,
+      -43582
+    ],
+    [
+      32290,
+      -43589
+    ],
+    [
+      32299,
+      -43588
+    ],
+    [
+      32301,
+      -43609
+    ]
+  ],
+  "bbl": 2049700010,
+  "address": "Public School 15, Bronx",
+  "identity": "The two gable wings on Dyre Avenue flank a recessed center on the west long wall of OSM way 277158624, with the matching waisted city footprint on BBL 2049700010 (overlap 92% / 92%). The photograph identifies the school by its transom, street and corner. Its camera tag projects west of this exact frontage, facing east; Dark Street is south.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Dark_Dyre_PS15_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2010-11-29",
+      "license": "CC0 1.0",
+      "sha256": "825ba48df0a1411f94658ae84efb17f15b7a4d359613cbb50a12b35a7b7bb7f2",
+      "size": [
+        960,
+        737
+      ],
+      "observed": "Two red brick gables, each three main windows below one attic sash and over paired barred basement lights. Stone base with a light belt; white returned cornice, paired brackets, blind panels and brick arches. Between the wings are raised red doors, glazed sidelights, PUBLIC SCHOOL 15 over the transom, a little gabled window and a louvered belfry with a flared pointed roof and vane."
+    }
+  ],
+  "fit": {
+    "frame": "Metres along Dyre Avenue from the northwest corner, y above yard, d positive into the building. Yard at model y −0.68.",
+    "source": "USGS NY_NewYorkCity EPT, levels 0–8",
+    "ground": 22.41,
+    "groundCount": 116,
+    "groundSample": "Median of class 2 with 0 < x < 22.3 and −6 < d < 0 m. 10th and 90th percentiles 22.30 and 22.48 m.",
+    "roof": "Robust two-slope fits to strips 1.1–3.8 and 10.4–13.4 m deep, within 4.15 m of x = 4.5 and 17.25. Each has 140 returns in the 5–13 m height band. Ridges 12.40 and 12.42 m, slopes 1.23; median errors on reserved fifths (31, 25 points) 0.20 and 0.15 m. Transverse roof near d = 7 m: ridge 11.38 m, median error 0.12 m for 16 of 80 points withheld. The tower has a cluster near 14.2 m and peaks at (10.98, 6.97) 18.49 m above yard. The vane extends above that return by an estimated 0.85 m.",
+    "entrance": "The tile notch reaches about 3.5 m. Laser returns near 1.31 m above grade extend forward to d = 0.2, with a fall of about 1 m by d = −1.45; porch head about 5.7 m. Use the photographed wider porch mouth rather than treating the notch as the door.",
+    "projection": "Approximate pinhole, center (480,368.5), focal 858.90 px, camera (x,y,d) = (10.489,0.184,−20.066), yaw toward +x 0.06593, roll −0.01813, upward pitch 0.32374 radians. Model controls below are x,y,d and measured image u,v. Adjusting window axes, dormer and rakes reduced median discrepancy from 5.19 to 4.67 px on 15 controls (max 9.76 at left attic). These are fit checks, not independent predictions.",
+    "points": [
+      [
+        4.57,
+        12.42,
+        -0.64,
+        190.0,
+        150.0
+      ],
+      [
+        17.18,
+        12.42,
+        -0.81,
+        682.0,
+        155.0
+      ],
+      [
+        10.88,
+        18.49,
+        6.97,
+        436.0,
+        132.0
+      ],
+      [
+        10.88,
+        14.025,
+        5.545,
+        438.0,
+        225.0
+      ],
+      [
+        10.88,
+        9.64,
+        1.6,
+        438.0,
+        291.0
+      ],
+      [
+        10.9,
+        1.31,
+        1.6,
+        438.0,
+        610.0
+      ],
+      [
+        10.9,
+        5.675,
+        1.19,
+        438.0,
+        432.0
+      ],
+      [
+        4.57,
+        9.025,
+        0.0,
+        179.0,
+        289.0
+      ],
+      [
+        17.18,
+        9.025,
+        -0.17,
+        692.0,
+        288.0
+      ],
+      [
+        1.74,
+        5.118,
+        0.0,
+        47.0,
+        443.0
+      ],
+      [
+        4.33,
+        5.118,
+        0.0,
+        161.0,
+        440.0
+      ],
+      [
+        6.88,
+        5.118,
+        0.0,
+        272.0,
+        443.0
+      ],
+      [
+        14.85,
+        5.118,
+        -0.17,
+        607.0,
+        442.0
+      ],
+      [
+        17.27,
+        5.118,
+        -0.17,
+        708.0,
+        443.0
+      ],
+      [
+        19.69,
+        5.118,
+        -0.17,
+        804.0,
+        438.0
+      ]
+    ]
+  },
+  "caveats": "Only the Dyre Avenue elevation is photographed. End and rear openings are unknown and omitted. Trees, railings and a pole obscure portions of the base; handrail, window relief, masonry courses and vane shape are approximate. Wing widths and roof overhangs are regularized; the street slope beyond the front yard is not modeled."
+}

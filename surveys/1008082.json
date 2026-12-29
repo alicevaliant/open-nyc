@@ -1,0 +1,221 @@
+{
+  "bin": 1008082,
+  "tile": [
+    4824,
+    6159
+  ],
+  "feature": 2418222100,
+  "ring": [
+    [
+      187,
+      -3172
+    ],
+    [
+      201,
+      -3163
+    ],
+    [
+      223,
+      -3198
+    ],
+    [
+      213,
+      -3204
+    ],
+    [
+      206,
+      -3193
+    ],
+    [
+      201,
+      -3196
+    ]
+  ],
+  "bbl": "1005180049",
+  "address": "203 Prince Street, Manhattan",
+  "identity": "Commons title and caption specify 203 Prince Street. The city footprint with BIN 1008082 and BBL 1005180049 carries that address and the characteristic narrower rear wing. Of two adjacent similar rings in the tiled feature, this is the right-hand one facing mapped Prince Street east of MacDougal: lower neighbor to left and taller neighbor to right as photographed. The city exterior record also identifies a brick row house with stone trim.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:203_Prince_Street_001.JPG",
+      "credit": "Gryffindor",
+      "date": "2010",
+      "license": "CC BY-SA 3.0 Unported",
+      "sha256": "fb5e788632998c122eb7e97bebd93b01f86f5ef618e0018c7f5c535d9fc64442",
+      "size": [
+        500,
+        681
+      ],
+      "observed": "Orange brick row house. Two barred basement windows behind a pointed black iron fence; broad stone band. Two tall sash and a right-hand raised black door beside a descending iron rail. Pale entry columns, radial fanlight and stepped pale arch with outlined keystone. Dark plaque below the two parlor lights. Two higher rows of three sash, with shorter uppermost openings. Pale glazing bars and stone heads and sills, dark louvered shutters in three tiers of panels (two at top). Dark paneled cornice with large brackets at the divisions and smaller ones between."
+    }
+  ],
+  "front": {
+    "controlsPx": [
+      [
+        118,
+        25
+      ],
+      [
+        401,
+        86
+      ],
+      [
+        462,
+        650
+      ],
+      [
+        58,
+        667
+      ]
+    ],
+    "marksPx": [
+      [
+        124,
+        394,
+        191,
+        518
+      ],
+      [
+        252,
+        398,
+        310,
+        519
+      ],
+      [
+        350,
+        399,
+        421,
+        560
+      ],
+      [
+        134,
+        221,
+        197,
+        315
+      ],
+      [
+        252,
+        235,
+        305,
+        322
+      ],
+      [
+        352,
+        245,
+        400,
+        332
+      ],
+      [
+        145,
+        103,
+        199,
+        165
+      ],
+      [
+        254,
+        120,
+        299,
+        181
+      ],
+      [
+        347,
+        138,
+        389,
+        198
+      ],
+      [
+        115,
+        591,
+        186,
+        655
+      ],
+      [
+        255,
+        587,
+        319,
+        647
+      ]
+    ],
+    "openings": [
+      [
+        0.81,
+        2.31,
+        2.06,
+        4.61
+      ],
+      [
+        3.34,
+        2.31,
+        4.55,
+        4.63
+      ],
+      [
+        5.38,
+        1.55,
+        7,
+        4.81
+      ],
+      [
+        0.8,
+        6.21,
+        2.09,
+        8.39
+      ],
+      [
+        3.34,
+        6.28,
+        4.55,
+        8.39
+      ],
+      [
+        5.72,
+        6.28,
+        6.93,
+        8.39
+      ],
+      [
+        0.83,
+        9.75,
+        2.06,
+        11.46
+      ],
+      [
+        3.34,
+        9.75,
+        4.55,
+        11.46
+      ],
+      [
+        5.72,
+        9.75,
+        6.93,
+        11.46
+      ],
+      [
+        0.87,
+        0.14,
+        2.09,
+        1.11
+      ],
+      [
+        3.35,
+        0.14,
+        4.57,
+        1.11
+      ]
+    ],
+    "reading": "Estimated wall corners clockwise from cornice left (branches and vehicle at corners). Marks [left, head, right, sill] at edge midpoints, pixels from top left. Model openings [left, sill, right, head] in metres. Projected boxes checked over photo: adjusted parlor left jamb to sash not shutter, lowered left middle sill, shortened door to stair landing. Final edges within 3 px of marks. Door head is fanlight crown; projection checks the reading, not depths.",
+    "stairs": "Landing 1.55 high, 0.95 deep, then eight treads at 0.25 m. On 13 class 17 returns 5.2<x<7, -2.8<d<-0.4 and 0<y<2 this stair profile has median absolute discrepancy 0.044 m."
+  },
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "ground": 6.86,
+    "frame": "In metres, x right from front left, d inward, heights above median of 25 class 2 ground returns 0<x<7.533 and -8<d<-1. Range 5.73–7.07 includes three low points at the areaway. Excluding d>-2.5 gives 6.865. Viewer deck -0.68.",
+    "eave": 13.36,
+    "intercept": 13.234,
+    "slope": -0.04261,
+    "rear": 4.96,
+    "raised": 13.81,
+    "validation": "Class 1 main roof, 0.58<x<5, 0.25<d<12.05. Median pair slope (depth difference >0.05 m), median intercept, withholding each fifth of depth in turn: 65 predictions, median absolute error 0.028 m, 63 within 0.5 m. Rear wing median 2.6<x<6.9, 14<d<17.8, y>4; 47 predictions rotating (2 floor(x)+floor(d)) mod 5, median error 0.065 m, 42 within 0.5 m. Higher patch median 5.2<x<6.6, 6.6<d<11.5, y>12: 26 predictions, same folds, median error 0.195 m, 22 within 0.5 m. Six hits y>12 on -0.6<d<-0.15 and 0.1<x<6.8 have median 13.325 near the modeled cornice."
+  },
+  "caveats": "Single dated view, not a claim of present condition. Branches obscure the left sash and cornice, car masks some treads. Simplified shallow shutters, rails, keystone and plaque. Areaway not excavated; no rear or party wall openings inferred. Step count, recessed door depth and sectional details estimated. Raised roof patch has uncertain edges and function. Mixed high returns near rear margins omitted."
+}

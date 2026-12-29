@@ -1,0 +1,178 @@
+{
+  "bin": 3002006,
+  "tile": [
+    4824,
+    6161
+  ],
+  "feature": 2418237000,
+  "ring": [
+    [
+      2177,
+      4694
+    ],
+    [
+      2129,
+      4676
+    ],
+    [
+      2109,
+      4730
+    ],
+    [
+      2121,
+      4734
+    ],
+    [
+      2120,
+      4736
+    ],
+    [
+      2156,
+      4749
+    ]
+  ],
+  "bbl": 3002430047,
+  "address": "128 Pierrepont Street, Brooklyn",
+  "identity": "Former Long Island Historical Society, 128 Pierrepont Street. The credited description locates this specific corner. Lot 3002430047, OSM way 241833034; single shell with 23.20 m facing Pierrepont and 26.65 m on Clinton. The clock tower and stack at the far right, narrower side arcades, dormers and high central ridge match the photo orientation and laser returns.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Brooklyn_Historical_Society.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2013-01-27",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        975
+      ],
+      "sha256": "e7bad068f85999f53d83f317ade80937efdd75fc1c87ab367bcfd7836a15c938",
+      "observed": "Looking across Clinton and Pierrepont at a brick and terra-cotta corner. Pierrepont: four tall round heads over a lower arcade of three paneled bays and a projecting entrance at right, dark shafts and pale capitals. Tall multi-part glazing with arched fanlights, sculpted spandrels, key blocks, pierced-looking apron band, inscription beginning LONG ISLAND HISTOR… and paired upper lights under deep bracketed eaves. Clinton: five axes of two arcades and a close row of narrow upper lights. Two small gabled dormers, finials, belvedere-like ornament on ridge, square tower with a circular dial under a pediment and a steep dark pyramidal cap beside a tall stack. A tree, streetlight, shadows, cars and crop hide parts of the openings and base.",
+      "archMarksPx": {
+        "pierrepontGround": [
+          [
+            478,
+            719
+          ],
+          [
+            614,
+            732
+          ],
+          [
+            726,
+            743
+          ],
+          [
+            889,
+            736
+          ]
+        ],
+        "pierrepontHigh": [
+          [
+            474,
+            412
+          ],
+          [
+            597,
+            444
+          ],
+          [
+            706,
+            475
+          ],
+          [
+            818,
+            508
+          ]
+        ],
+        "clintonGround": [
+          [
+            278,
+            721
+          ],
+          [
+            213,
+            738
+          ],
+          [
+            164,
+            752
+          ],
+          [
+            126,
+            763
+          ],
+          [
+            93,
+            774
+          ]
+        ],
+        "clintonHigh": [
+          [
+            286,
+            428
+          ],
+          [
+            231,
+            472
+          ],
+          [
+            188,
+            507
+          ],
+          [
+            148,
+            540
+          ],
+          [
+            118,
+            578
+          ]
+        ]
+      },
+      "reading": "Rectified both fronts separately to read counts; checked packed triangles with one projective camera fitted to the corner, cornice, tower and ridge controls. Shifted Clinton axes toward Pierrepont and checked again. Median offset of 18 projected key tops from approximate marks 7.3 px. Tall Pierrepont arcade within 8 px, far Clinton key off by 18 px. Right entrance is least certain: projects 32 px left; retained the entrance under the fourth axis with about a metre of relief based on the projecting sill returns instead of extending it farther across the walk.",
+      "projection": [
+        [
+          44.4591,
+          2.8672,
+          -8.3677,
+          343.7831
+        ],
+        [
+          18.2839,
+          -37.1066,
+          28.222,
+          937.0695
+        ],
+        [
+          0.023194,
+          0.00641,
+          0.033846,
+          1
+        ]
+      ],
+      "coordinates": "Project [x,height,d,1] in local metres, divide first two coordinates by third. Marks in original preview pixels, from the corner out."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. Metres from Clinton corner along Pierrepont; d increases inward. Class 2 for 0 < x < 23, −6 < d < −2, n=75, median 25.60 m, central 80% 25.26–25.73. Clinton median 25.25 m for −5 < x < −1, 1 < d < 25, n=115. Level world deck −0.68.",
+    "ground": 25.6,
+    "hip": [
+      27.795,
+      8.956,
+      9.221,
+      17.897,
+      0.882,
+      0.844,
+      0.858,
+      0.849
+    ],
+    "tower": [
+      19.51,
+      4.34,
+      32.09,
+      2.56,
+      2.69
+    ],
+    "validation": "Class 1; soft L1 scale 0.055 m, hold out floor(d) mod 5 in turn then refit. Hip [height, ridge x, near and far ridge d, left/right/near/far slopes], minimum of four planes in 0.85 < x < 16.2, 0.85 < d < 25.6. Median absolute error 0.130 m, 795/891 within 0.50 m. Separate square cap [x,d,height,x and d slopes] in 16.25 < x < 22.3, 2.1 < d < 7.55: median 0.396 m, only 23/39 within 0.50 m. Tower fit weaker; center and peak estimates, not surveyed finial. High strip x 22.28–22.82 at d 2.84–5.91 reaches about 31 m. Front dormer returns around x 6 and 11.5, d 1–3 at 21.3–22.8 m. Right service strip approximated from medians for 18 < x < 23, 11 < d < 17 (21.74 m, n=72) and 18 < d < 20 (27.71 m, n=21)."
+  },
+  "caveats": "2013 reading, not a claim of present condition. Rear and party wall openings not reconstructed. Fine carving, clock relief, upper lights, railing and metalwork simplified. End of historical inscription inferred from the original institutional name. Reveal depths, door panels, side sash pattern, eave intersections, concealed roof shapes and crest ornaments estimated. No interior or current signage inferred. Portal photo discrepancy unresolved; treat position as approximate."
+}

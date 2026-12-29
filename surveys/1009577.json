@@ -1,0 +1,166 @@
+{
+  "bin": 1009577,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 33574330,
+  "ring": [
+    [
+      1534,
+      -5184
+    ],
+    [
+      1518,
+      -5193
+    ],
+    [
+      1490,
+      -5142
+    ],
+    [
+      1478,
+      -5149
+    ],
+    [
+      1473,
+      -5141
+    ],
+    [
+      1492,
+      -5130
+    ],
+    [
+      1506,
+      -5154
+    ],
+    [
+      1515,
+      -5149
+    ]
+  ],
+  "bbl": "1005750040",
+  "address": "24 West 12th Street, Manhattan",
+  "identity": "The Commons description identifies 24 West 12th Street, General Winfield Scott House. The two numerals in the fanlight read 24. City records for BIN 1009577 give that address and BBL 1005750040. The northeast-facing 8.31 m side faces the street, with elevated scan returns at balcony and cornice. The published camera coordinate places the photographer in the street but about 9 m left of the optical fit.",
+  "sources": [
+    {
+      "credit": "Dmadeo",
+      "date": "2007-07-30",
+      "license": "CC BY-SA 3.0 Unported",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Three openings beneath a continuous balcony: arched paired door in dark wood with gilt numerals left, barred round-headed window middle and a broad compound arch right. Rusticated base and scroll brackets. Closely spaced loops of black iron. Three upper ranks with projecting segmental hoods, mostly two panes across and four tall. Dark bracketed cornice, top edge cropped. Tree masks the upper left bays. Bottom of ground floor cropped.",
+      "url": "https://commons.wikimedia.org/wiki/File:24-west-12th.jpg",
+      "sha256": "e38985714420c9e38adc7fbe9d9bc8c664b9de4d816435629fc76f7cf3f14f7e",
+      "controls": [
+        [
+          256,
+          321
+        ],
+        [
+          396,
+          328
+        ],
+        [
+          249,
+          161
+        ],
+        [
+          376,
+          168
+        ],
+        [
+          246,
+          51
+        ],
+        [
+          361,
+          57
+        ]
+      ],
+      "reading": "Approximate arch crests on center and right upper bays, pixels from top left, lowest pair first. Perspective fit about (250,333.5), focal 668.24 px, eye (x 3.268, height 1.733, depth -11.578), yaw 0.0662 toward +x from +depth, elevation 0.4725, image roll -0.008 radians. Fit used upper bays, cornice, balcony ends and an eye-height prior, not the published position. Overlay of packed glass first ran low. Raising heads 0.095–0.155 m and moving right openings up to 0.068 m laterally brought the median crest error from 7.1 to 3.1 px (fit controls, not validation). Lowering the balcony deck to 4.69 m moved the projected rail at x=4 from row 421 to 427 against about 429. The outer ground arches are less certain; lower wall below roughly 1.8 m off image.",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "x along ring[0] to ring[1], d perpendicular into the lot; metres. Ground reference 9.04 m from 51 class-2 points 0<x<8.309, -6<d<0 (5th–95th percentile 8.945–9.155 m). Viewer grade -0.68 m.",
+    "roof": "Class 1; each zone uses median excluding cells where (floor(x)+2 floor(d)) mod 5 = 1. Reserved errors scored within the listed rectangles, not at edges. First two zones combined in the model at 16.49 m. Front crest median 17.245 m (20 returns >15 m, -1<d<0.5). Eight returns between 4 and 5 m at -1.5<d<-0.1 suggest the balcony. Mid-roof rises sharply around d=6 and drops at 13: narrow edges at 22.2–22.4, central plateau, mixed 19–22 m either side of it. Thin high strips and stepped masses approximate these clusters; their construction and use unknown. Small rear steps are less reliable; the first connector has only two holdouts within 0.5 m.",
+    "columns": "x0,x1,d0,d1,median training level (m),total,held out,median absolute holdout error (m),within 0.5 m",
+    "sections": [
+      [
+        0.75,
+        7.6,
+        0.8,
+        5.72,
+        16.49,
+        86,
+        18,
+        0.02,
+        18
+      ],
+      [
+        0.8,
+        7.4,
+        13.5,
+        17.9,
+        16.54,
+        77,
+        15,
+        0.04,
+        14
+      ],
+      [
+        0.8,
+        6.9,
+        8.1,
+        9.94,
+        22.03,
+        29,
+        5,
+        0.04,
+        5
+      ],
+      [
+        5,
+        7.8,
+        19.1,
+        22.9,
+        15.8,
+        27,
+        4,
+        0.7,
+        2
+      ],
+      [
+        5,
+        7.9,
+        24,
+        25.9,
+        9.66,
+        14,
+        3,
+        0.19,
+        2
+      ],
+      [
+        4.9,
+        14,
+        27,
+        30.1,
+        4.27,
+        75,
+        19,
+        0.04,
+        17
+      ]
+    ]
+  },
+  "caveats": [
+    "The photograph is from 2007. Tree-obscured left bays inferred from neighboring openings. The lower door paneling, threshold, bracket profiles, number of iron loops and grille details are estimates. No attempt to render posted notices.",
+    "Unseen side and rear walls left plain; high roof outlines approximate. The thin rear connector has sparse and mixed returns. The roof and street evidence may concern different phases.",
+    "An existing tree overlaps the right balcony, and parked vehicles can obscure the threshold."
+  ]
+}

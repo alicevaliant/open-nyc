@@ -1,0 +1,101 @@
+{
+  "bin": 4131148,
+  "tile": [
+    4834,
+    6155
+  ],
+  "feature": 2500340080,
+  "ring": [
+    [
+      42280,
+      -16836
+    ],
+    [
+      42312,
+      -16854
+    ],
+    [
+      42313,
+      -16852
+    ],
+    [
+      42316,
+      -16854
+    ],
+    [
+      42316,
+      -16856
+    ],
+    [
+      42339,
+      -16868
+    ],
+    [
+      42313,
+      -16915
+    ],
+    [
+      42284,
+      -16900
+    ],
+    [
+      42283,
+      -16901
+    ],
+    [
+      42278,
+      -16899
+    ],
+    [
+      42279,
+      -16897
+    ],
+    [
+      42254,
+      -16883
+    ],
+    [
+      42271,
+      -16851
+    ],
+    [
+      42269,
+      -16850
+    ],
+    [
+      42271,
+      -16846
+    ],
+    [
+      42274,
+      -16847
+    ]
+  ],
+  "bbl": "4058650082",
+  "address": "Bay Terrace Library, 18-36 Bell Boulevard, Queens",
+  "identity": "The Commons description places this branch on the northwest corner of Bell Boulevard and 23rd Avenue. The street blade and two Bay Terrace inscriptions are visible. Looking northwest from across the intersection, the long 23rd Avenue wall is on the left and its white canopy lines up with the small projection and mapped approach path. The arcade opens toward Bell on the right. Way 284634190 overlaps the BIN footprint by about 98% in both directions on the same lot.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Bay_Terrace_QPL.jpg",
+      "sha256": "a1292a295bfe2bdc0bcbd662a1ea527571713db1faad1d926254420c356e7d0b",
+      "credit": "DanTD",
+      "date": "2018-10-17",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        720
+      ],
+      "observed": "Warm buff masonry with thin grey roof edge. Five narrow slits read through the tree to left of the stairs, the outermost partly obscured. Tall side walls to the stair, timber-toned recess below white block. A high horizontal window band turns down beyond a hedge. Pale signs above two walls. Deep shade under the open corner on Bell; door-like glazing at back and one narrow opening beyond a pier."
+    }
+  ],
+  "fit": {
+    "frame": "Metres from ring[0] to ring[5] on 23rd Avenue, inland d toward rear, y above 11.33 m. Mapped corner-to-corner width 30.378 m; the street-side stair is below ring[1]–ring[4]. Bell Boulevard runs beside ring[5]–ring[6].",
+    "ground": "USGS NY_NewYorkCity EPT levels 0–8. Class 2 median by stairs 11.33 m (9 returns in 15≤x<20 and −5≤d<−1); median by corner 12.39 m (17 returns in 30≤x<34 and −3≤d<3). Model street datum −0.68, upper apron and stair landing at +1.05 m relative to this; taper to flat city paving instead of altering the streets.",
+    "laser": "Class 1 at 0.8≤x<29.4, 0.8≤d<23, excluding x<6.6 and d<5.1 together. Median 16.38 m (5.05 m above lower grade). Hold out each residue of (floor(x)+floor(d)) mod 5, predict using remaining median: 0.05 m median absolute error, all 1,468 predictions within 0.5 m. Parapet estimated separately from edge returns near 16.6 m and photo. In the excluded area, 0.2<x<6.1 and 0<d<4.3 shows 41 returns below 15.70 m (median 15.39 m) and 26 above 16.40 m (median 16.62 m). High points group inside the lower perimeter; model uses a 4.06 m well with raised core, not a uniform slab.",
+    "projection": "Approximate perspective fit using front and side roof edges, east corner, stair canopy and aperture. In local (x,y,−d) metres: eye [45.059,2.201,19.097], extrinsic yxz rotation [−54.512,−1.069,3.498] degrees, looks down −z; image centre [480,360], focal length 598 px. EXIF 25 mm equivalent used as a soft prior, not a camera calibration. Packed-mesh overlay: openings read close to the front elevation; shift hedge right and drop its left end. The far Bell edge behind the tree and upper pavement contact differ by about 15 px. The photo does not determine their exact depths.",
+    "controls": "Preview pixels. West end [350,337], corner [659,274], canopy [441,313] to [465,310], narrow lights around x=395,406,415,426,437 to sill y≈381, strip window [532,328] to [650,313] above hedge with divisions near x=552,575,600,625. Bell arcade soffit [674,314] toward [795,319]; inner shadow change near x=728."
+  },
+  "caveats": [
+    "Portico depth from perspective, not a floor plan. The person and traffic signal conceal parts of the door and pier. The inner door divisions, hedge, obscured slit count and sill depths are estimates. Rear, west and parts of Bell not visible. Ground slope simplified into local stair and tapered paving. Exact construction of the lower roof patch unknown."
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "bin": 1013721,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 33574370,
+  "ring": [
+    [
+      555,
+      -6223
+    ],
+    [
+      570,
+      -6215
+    ],
+    [
+      605,
+      -6279
+    ],
+    [
+      591,
+      -6287
+    ]
+  ],
+  "bbl": 1007640023,
+  "address": "229 West 14th Street, Manhattan",
+  "identity": "Former Church of Our Lady of Guadalupe. The Commons description identifies 229 West 14th Street; 229 is visible on the left side door. On the tile, house number 229 sits inside the long ring and 231 occupies the shorter adjoining ring to the west. The ornate cream screen is only the right half of the photo; the tree, stair and plainer left entrance belong outside this fit. Camera metadata (40.739092, −74.001029) projects about 19.9 m out and 1.06 m right of the left corner, facing across West 14th Street.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Iglesia_Nuestra_Senora_de_la_Guadalupe.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2011-02-07",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        720
+      ],
+      "sha256": "d01df34d6d91e349d77e1a536bcddf9a49aef495d059926c4f88a62c1b49ad50",
+      "observed": "Cream front with gray lower courses. Narrow numbered door to left; grille to right. Two narrow lights and black lanterns flank the dark, barred round portal. Fluted pilasters over paired notice frames and carved panels; capitals, inscribed frieze, central bracket. Balustrade across a tall patterned light above; oval side scrolls, relief crest, curved pediment. Red pantiles slope down on either side. Three pale-framed openings partly visible behind the screen; upper masonry cut by photo edge.",
+      "controlsPx": [
+        [
+          463,
+          111
+        ],
+        [
+          874,
+          117
+        ],
+        [
+          902,
+          655
+        ],
+        [
+          462,
+          656
+        ]
+      ],
+      "aperturesPx": [
+        [
+          488,
+          528,
+          543,
+          655
+        ],
+        [
+          824,
+          525,
+          871,
+          628
+        ],
+        [
+          503,
+          331,
+          529,
+          410
+        ],
+        [
+          826,
+          330,
+          849,
+          410
+        ],
+        [
+          612,
+          329,
+          749,
+          651
+        ],
+        [
+          642,
+          119,
+          704,
+          247
+        ],
+        [
+          563,
+          311,
+          596,
+          543
+        ],
+        [
+          765,
+          311,
+          796,
+          543
+        ],
+        [
+          547,
+          254,
+          809,
+          309
+        ],
+        [
+          596,
+          35,
+          753,
+          81
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. Local metres: x along street from left, d inward from map face, heights over 7.655 m (median of 20 class 2 points at 0<x<7.694 and −7<d<−1).",
+    "planes": [
+      [
+        19.33,
+        -0.05863
+      ],
+      [
+        12.12,
+        -0.03469
+      ]
+    ],
+    "step": 19.6,
+    "screenDepth": 1.46,
+    "check": "Class 1, 1.4<x<6.6. Front 0.7<d<19: 87 predictions leaving out successive floor(d/2) bands, median absolute error 0.063 m, all within 0.5 m. Low wing 20<d<32.6 excluding raised cluster at d<24 and 3.5<x<5.5: 66 predictions, median 0.021 m, all within 0.5 m. Both roof heights occur at d≈19.5. A narrow parapet reaches 20.4 m. Five returns at 12.4–12.84 m suggest the small roof rise near d=22.5.",
+    "projection": "Screen only. Clockwise controls at eaves and base. Silhouette heights from laser: projecting tiles to 10.0–11.1 m, curved crown to 11.4 m and frieze cap near 7.2 m, extending about 2.1 m out. Aperture marks: side door and grille, narrow lights, round entrance and upper light, then two pilasters, frieze and crown bounds.",
+    "holes": [
+      [
+        0.45,
+        0.015,
+        1.41,
+        2.24
+      ],
+      [
+        6.374,
+        0.47,
+        7.214,
+        2.3
+      ],
+      [
+        0.725,
+        4.365,
+        1.19,
+        5.83
+      ],
+      [
+        6.57,
+        4.4,
+        6.995,
+        5.89
+      ],
+      [
+        2.645,
+        0.08,
+        5.095,
+        5.89
+      ],
+      [
+        3.3,
+        7.445,
+        4.45,
+        9.94
+      ]
+    ]
+  },
+  "caveats": [
+    "Only the projecting lower elevation is photographed in full. Above the first visible brick sills, window repetition, height and spacing are inferred, not individually observed. No upper detail claimed for the back.",
+    "Gate, crest, lettering, window pattern and stone relief simplified; snow and a pedestrian hide some thresholds. The small rear roof rise is schematic. This is a 2011 reading, not confirmation of present use."
+  ]
+}

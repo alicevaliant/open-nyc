@@ -1,0 +1,75 @@
+{
+  "bin": 3108829,
+  "tile": [4826, 6163],
+  "feature": 33618090,
+  "ring": [
+    [11388, 15172],
+    [11389, 15179],
+    [11394, 15178],
+    [11395, 15186],
+    [11389, 15187],
+    [11389, 15192],
+    [11443, 15188],
+    [11441, 15168]
+  ],
+  "bbl": "3048740054",
+  "address": "203 East 37th Street, Brooklyn",
+  "identity": "The named Congregation Beth Israel POI lies in the 203 E 37 ST city footprint. Its unusual recessed street notch, two projecting lower roof sections and broad rising stair in the scan correspond to the photo subject. The Commons camera position is on the street southwest of this building, consistent with seeing the red right-hand return.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Congregation_Beth_Israel.JPG",
+      "credit": "Onorland",
+      "date": "2012-09-30",
+      "license": "CC BY-SA 3.0 Unported",
+      "size": [500, 753],
+      "sha256": "ba1d835a27abb054d570892b22c636003d5c8a8b05950b22ae2b0ee4ec1003e5",
+      "observed": "Light yellow brick front with two narrow wings. Each has a paneled wood door with sculpted circular headpiece, a low pair of round-headed windows and a tall single arched opening with fan detail; wood patch at right. Pale belts, curved parapets and round ornaments. Deep stair with central rail flanked by dark ironwork. Paired doors with radial transoms beneath small blind arches, a large amber and dark glazed arch, and a raised curved crown. Red brick right wall.",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  ],
+  "fit": {
+    "frame": "x from ring[0] toward ring[5] across East 37th Street face; y above sidewalk; d inward in metres.",
+    "camera": [10.240583, 1.139757, -16.253364, 709.162995, 0.272134, -0.285194, -0.005343],
+    "controls": [
+      [0, 0, 0.15, 27, 624],
+      [9.063, 0, 0.15, 408, 636],
+      [0, 12, 0.15, 58, 208],
+      [2.71, 12, 0.15, 148, 190],
+      [6.34, 12.06, 0.15, 267, 166],
+      [9.063, 12.06, 0.15, 379, 145],
+      [1.355, 12.59, 0.15, 110, 180],
+      [7.7, 12.68, 0.15, 327, 135],
+      [4.525, 13.61, 2.62, 235, 169],
+      [0, 6.38, 0.15, 44, 388],
+      [2.71, 6.38, 0.15, 143, 378],
+      [6.34, 6.38, 0.15, 270, 365],
+      [9.063, 6.38, 0.15, 393, 355],
+      [2.71, 6.38, 2.62, 174, 397],
+      [2.71, 2.71, 2.62, 169, 521],
+      [4.525, 2.71, 2.62, 235, 522],
+      [1.355, 6.46, 0.12, 93, 382],
+      [7.7, 6.46, 0.12, 331, 359],
+      [1.355, 10.35, 0.12, 102, 247],
+      [7.7, 10.45, 0.12, 327, 209],
+      [0.74, 2.94, 0.12, 65, 510],
+      [1.97, 2.94, 0.12, 109, 510],
+      [7.085, 2.88, 0.12, 308, 506],
+      [8.315, 2.88, 0.12, 363, 505],
+      [3.69, 5.315, 2.53, 207, 432],
+      [4.525, 8.34, 2.5, 232, 333],
+      [4.525, 11.299, 2.596, 239, 242],
+      [4.525, 12.53, 2.558, 235, 201]
+    ],
+    "projection": "Controls [x,y,d,u,v], pixels from top left. Subtract camera position, invert y, apply extrinsic y,x,z rotations (last three parameters in radians); project from image center with fourth parameter as focal length in pixels. Rectified wings and central plane separately. Adjusted side opening heights and inset after projecting mesh. Median control error 4.46 px; maximum 10.26 px at left foot. Same photo, not independent validation.",
+    "plan": "The mapped rear corners are retained. The two wings are squared to the line from ring[0] to ring[5] with d=0.15 m, inner faces at x=2.71 and 6.34 m, recessed doors at d=2.62. A fit to the scan and perspective rather than the jagged vertices of the notch (inner edges shift by up to 0.48 m). Viewer grade −0.73 matches neighboring lots.",
+    "laser": "USGS NY_NewYorkCity EPT levels 0–8. Median class 2 grade 14.60 m on 39 samples with 0<x<9.063 and −7<d<−1. Class 1 and 17 section medians [x min, x max, d min, d max, count, height]: below. Holding out each residue of floor(d) modulo 5 in turn and predicting the median on the remainder of the rear section gives 0.055 m median absolute error and all 261 within 0.5 m. Raised perimeter strips near 13.16 m estimated from 28 and 23 high points on opposite sides. A central crest return reaches 13.66 m. Fit of 20 class 1 stair returns (3<x<6.3, −1.5<d<2.45, y<3.3) gives y=1.232+0.664d.",
+    "sections": [
+      [0.25, 2.3, 0.7, 5.2, 23, 11.66],
+      [7, 8.42, 0.7, 5.2, 14, 11.745],
+      [3.2, 6.2, 3.2, 6, 21, 12.46],
+      [1, 7.5, 6.5, 23.9, 261, 12.32]
+    ],
+    "check": "Vertical rays against packed mesh: class 1 and 17 at 0.37<x<8.39, 0.3<d<23.9, y>10; 402/435 within 0.5 m, median error 0.060 m. Of these, 310/316 behind d=6.5, but only 72/95 before d=5.5. Some scan returns near the recess fall over the stair rather than roof here. Stair sample 20/20 within 0.5 m, median error 0.077 m. In-sample checks."
+  },
+  "caveats": "The photo looks obliquely into the recess. Opening depths, parapet curves, small arches behind the right wing, trim, glazing, wood patch, riser count and ironwork are estimates. Street fence and notice board obscure the lower doors and stair and are omitted. No lettering, interiors or unseen opening patterns. The photo documents 2012, not present use."
+}

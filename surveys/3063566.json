@@ -1,0 +1,105 @@
+{
+  "bin": 3063566,
+  "tile": [
+    4825,
+    6160
+  ],
+  "feature": 2411592910,
+  "ring": [
+    [
+      7494,
+      845
+    ],
+    [
+      7524,
+      859
+    ],
+    [
+      7548,
+      807
+    ],
+    [
+      7518,
+      793
+    ]
+  ],
+  "bbl": 3024570045,
+  "address": "Broadway at Bedford Avenue, Brooklyn",
+  "identity": "Former Kings County Savings Bank, identified by the source caption as Williamsburg Art & Historical Center. BBL 3024570045 and OSM way 279615213, Q6412893; map and city footprints overlap 93% and 94%. No house number in the matched city row. Northeast view across Broadway at Bedford places the long five-bay wall at left and short three-bay wall at right, with lower adjoining structure beyond the right edge. Single mapped part and approximately 24 m measured roof.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Williamsburg_Art_and_Historical_Center.jpg",
+      "credit": "Terrance Lindall at English Wikipedia",
+      "date": "2006-05-17",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        288,
+        349
+      ],
+      "sha256": "c7a7206eed35a99cdb795c1a76d24b334167a87c68344b5d34d61e39499dea35",
+      "observed": "Original upload date, not verified capture date. Corner view of rusticated stone arcade, banded columns and projecting triangular entrance hood. Three axes above Broadway, five on Bedford, pedimented sashes and bracketed cornice. Patterned red diamonds on the steep roof, one large round light above the door and rectangular dormers at both ends of the long slope. Low dark balustrade follows the stone base along both visible walls."
+    }
+  ],
+  "fit": {
+    "frame": "x from ring[0] along Broadway, d inward, y above ground in metres. Bedford coordinates run from ring[3] to ring[0]. Viewer grade -0.73.",
+    "source": "USGS NY_NewYorkCity EPT depths 0–8",
+    "ground": 14.76,
+    "groundSample": "Median of 62 class 2 returns, 0 < x < 14.984 and -6 < d < 0.",
+    "roof": "Main deck 24.10 m: median of 475 non-ground points at 2.1 < x < 12.9 and 1.8 < d < 24 outside reserved squares (floor(x) + 3 floor(d)) mod 5 = 0. On the 108 held returns median absolute error 0.08 m, all within 0.50 m. At the front cornice among 36 returns above 18 m, 0.5 < x < 13, -0.55 < d < 0, median 19.99 m. Perpendicular least squares sections of returns above 19 m cross 19.9 and 24.1 m at d = 0.34 and 1.52 m in the strip 1 < x < 5, 0.4 < d < 1.55 (10 points), and x = 0.62 and 2.01 m at 5 < d < 20, 0.6 < x < 2 (86). Opposite slopes inferred.",
+    "controls": "Approximate wall-plane fits [x,y,u,v] in metres and pixels from top left. Grade corners and cornice at 19.9 m.",
+    "broadway": [
+      [
+        0,
+        0,
+        129,
+        321
+      ],
+      [
+        14.98,
+        0,
+        271,
+        316
+      ],
+      [
+        0,
+        19.9,
+        130,
+        61
+      ],
+      [
+        14.98,
+        19.9,
+        265,
+        91
+      ]
+    ],
+    "bedford": [
+      [
+        0,
+        0,
+        17,
+        313
+      ],
+      [
+        25.92,
+        0,
+        129,
+        321
+      ],
+      [
+        0,
+        19.9,
+        20,
+        136
+      ],
+      [
+        25.92,
+        19.9,
+        130,
+        61
+      ]
+    ],
+    "overlay": "Projected Bedford upper pediment peaks at (30,148), (48,137), (66,126), (87,114), (111,99), against photograph marks near (28,149), (49,137), (65,126), (85,115), (110,98). Broadway second-level heads lowered 0.17 m after overlay and left axis moved toward the corner. Hood projects right of the wall plane; relief depth approximate."
+  },
+  "caveats": "Small undated photo uploaded in 2006. A signal masks part of the entrance elevation. Glazing, carving, coursing, pediment relief, dormer positions, balustrade and portico depth approximate. Rear and attached side not documented; no street furniture or signs copied."
+}

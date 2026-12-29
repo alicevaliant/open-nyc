@@ -1,0 +1,244 @@
+{
+  "bin": 3058036,
+  "address": "93 Saint Edwards Street, Brooklyn",
+  "bbl": "3020390001",
+  "tile": [
+    4825,
+    6161
+  ],
+  "feature": 2418206060,
+  "ring": [
+    [
+      4858,
+      4785
+    ],
+    [
+      4860,
+      4799
+    ],
+    [
+      4863,
+      4799
+    ],
+    [
+      4866,
+      4816
+    ],
+    [
+      4893,
+      4811
+    ],
+    [
+      4891,
+      4798
+    ],
+    [
+      4899,
+      4797
+    ],
+    [
+      4895,
+      4773
+    ],
+    [
+      4903,
+      4771
+    ],
+    [
+      4901,
+      4763
+    ],
+    [
+      4891,
+      4765
+    ],
+    [
+      4892,
+      4771
+    ],
+    [
+      4887,
+      4771
+    ],
+    [
+      4886,
+      4763
+    ],
+    [
+      4858,
+      4767
+    ],
+    [
+      4861,
+      4785
+    ]
+  ],
+  "identity": "Walt Whitman Library. The Commons page identifies the Brooklyn branch and the portal reads BROOKLYN PUBLIC LIBRARY. Way 250366652 (Q110320325) overlaps the single BIN shell by 93 percent in both directions. The projecting west entrance faces Saint Edwards Street, mapped 17.3 m out, with Auburn Place at right. The image coordinates land about x=10, d=−6 relative to the portico, consistent with the view up the right wing. The address comes from the lot, not the inscription.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Walt_Whitman_Library_HDR_2022_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2022-04-12",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        720
+      ],
+      "sha256": "ccbeb9e676a7644768eb2685382a254df1f05ccd7d3b22ebb836495995240d22",
+      "observed": "Red-brown brick and pale base courses. Three tall dark framed openings with separate upper lights share a stone sill at right. Three square insets below and dropped keys above. Air conditioner in right window. Banded, dentiled cornice; raised two-line name tablet and carved crest over tall red glazed entrance. White globe lamps, iron gates and descending rail. A tree obscures most of the left wing. Part of a sash visible on right return.",
+      "anchors": [
+        [
+          0,
+          6.7,
+          418,
+          250
+        ],
+        [
+          7.814,
+          6.7,
+          868,
+          84
+        ],
+        [
+          0,
+          1.33,
+          405,
+          523
+        ],
+        [
+          7.814,
+          1.33,
+          896,
+          539
+        ]
+      ],
+      "marks": [
+        [
+          465,
+          326
+        ],
+        [
+          521,
+          312
+        ],
+        [
+          461,
+          481
+        ],
+        [
+          519,
+          479
+        ],
+        [
+          542,
+          305
+        ],
+        [
+          611,
+          289
+        ],
+        [
+          540,
+          477
+        ],
+        [
+          612,
+          476
+        ],
+        [
+          636,
+          281
+        ],
+        [
+          725,
+          257
+        ],
+        [
+          638,
+          475
+        ],
+        [
+          735,
+          473
+        ]
+      ],
+      "comparison": "Right wing plane x from ring[2], height, u,v. Base course at estimated 1.33 m. Marks TL TR BL BR of each frame. Shifting centers 2.19/3.90/5.61 to 2.01/3.71/5.42 m, width 1.29 and height 2.10–4.93 m, reduced median/max miss on 12 controls from 10.88/14.82 to 1.33/4.35 px.",
+      "portico": {
+        "anchors": [
+          [
+            0,
+            6.7,
+            166,
+            311
+          ],
+          [
+            6.4,
+            6.7,
+            330,
+            236
+          ],
+          [
+            0,
+            1.33,
+            161,
+            535
+          ],
+          [
+            6.4,
+            1.33,
+            315,
+            532
+          ]
+        ],
+        "marks": [
+          [
+            220,
+            360
+          ],
+          [
+            277,
+            346
+          ],
+          [
+            212,
+            555
+          ],
+          [
+            271,
+            559
+          ],
+          [
+            216,
+            413
+          ],
+          [
+            276,
+            402
+          ],
+          [
+            200,
+            243
+          ],
+          [
+            295,
+            197
+          ],
+          [
+            244,
+            314
+          ]
+        ],
+        "reading": "Separate plane at ring[0], estimated endpoints. Door corners TL TR BL BR, division, tablet top corners, crest. Door reads 2.5–4.9 m along wall and 0.8–5.1 high; dividing bar about 4 m. Center opening on the portico allowing for recess parallax."
+      }
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT depths 0–8. Metres along ring[0]→ring[1] and d inward. Ground reference 8.69 m: 21 class 2 returns 0<x<6.4, −9<d<−1, P10–90 8.59–9.66 m. The eight beyond d=−5 are about 0.1 m lower. View grade −0.68.",
+    "measure": "Classes 1 and 17. Front pitch (−4<x<10, 2.3<d<7.6), soft L1 0.08 m on 225 returns: h=6.201−0.00367x+0.45284d. Main hip ridge ≈9.66 m at d=7.65; rear hip ridge ≈9.04. Entrance tablet: eight returns above 7.75 m (1<x<5, −0.5<d<0.4), median 7.96 m. Rear corner median plane near 3.58 m.",
+    "check": "Vertical comparison to 30 sloping and level roof triangles, excluding trim. All 1,188 returns under plan: median absolute 0.107 m; 1,048 within 0.50 m. Spatial check floor(x)+2 floor(d) ≡ 1 mod 5: median 0.112 m, 239/270 within 0.50 m, only 15/27 at d<2. These are fit checks, not independent holdouts."
+  },
+  "caveats": [
+    "Mirror inferred for tree-obscured left group. Side light approximate; no claims for other side or rear openings.",
+    "Portal depth, relief, lamp placement and ramp estimated. The absolute datum is sensitive to steps, landscaping and sloping ground; simplified roof valleys and rear setbacks."
+  ]
+}

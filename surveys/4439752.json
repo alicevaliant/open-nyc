@@ -1,0 +1,159 @@
+{
+  "bin": 4439752,
+  "bbl": 4101030016,
+  "tile": [
+    4833,
+    6160
+  ],
+  "feature": 2478633620,
+  "ring": [
+    [
+      38392,
+      2949
+    ],
+    [
+      38387,
+      2940
+    ],
+    [
+      38383,
+      2942
+    ],
+    [
+      38377,
+      2933
+    ],
+    [
+      38315,
+      2968
+    ],
+    [
+      38330,
+      2995
+    ],
+    [
+      38332,
+      2994
+    ],
+    [
+      38334,
+      2997
+    ],
+    [
+      38383,
+      2969
+    ],
+    [
+      38381,
+      2965
+    ],
+    [
+      38390,
+      2960
+    ],
+    [
+      38386,
+      2953
+    ]
+  ],
+  "address": "160th Street, Jamaica, Queens",
+  "identity": "Former St Monica’s Church facade. Jim.henderson identifies Saint Monica’s across 160th Street (National Register reference 80002752 on Commons). The photo filename says 94-12, but a map housenumber here says 94-20; no single street number asserted. The city outline and map share a narrow central projection toward the named street, stepped shoulders and much longer rear block. The high central ridge, two flanking pins and flat lower addition match this view. The caption says northwest; the fitted view is closer to west from the south end of this frontage.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Monica_CoE_94-12_160_St_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2011-06-26",
+      "license": "CC0 1.0",
+      "size": [
+        960,
+        1066
+      ],
+      "sha256": "e5ec52d80b33613a99f89232005f0c9c8a8fa8f20256fe5f7d498b033c44bf1b",
+      "observed": "Red-brick front. Short flight with railings to paired warm doors inside a glazed round arch. Tall narrow arch above, pale plaque, small vent, then three arched louvres, middle taller. A fourth on the visible tower return. Deep dark cornice steps up into a central peak. Pilasters with blind tall panels, paneled stringcourse wrapping to lower shoulders. Twin slender corner turrets. Two more round heads at left, solid field at right. Set-back green-grey side with two stories of tall glazing and brick piers.",
+      "controls": "[x, height, d, u, v] in metres and image pixels. Fit comparison, not independent calibration.",
+      "frontControls": [
+        [
+          2.72,
+          22.68,
+          -0.15,
+          640,
+          111
+        ],
+        [
+          -0.15,
+          21.05,
+          -0.36,
+          577,
+          129
+        ],
+        [
+          -0.15,
+          21.05,
+          3.65,
+          464,
+          186
+        ],
+        [
+          5.56,
+          21.05,
+          -0.18,
+          705,
+          205
+        ],
+        [
+          -3.72,
+          14.02,
+          2.53,
+          383,
+          383
+        ],
+        [
+          9.41,
+          14.05,
+          2.48,
+          725,
+          502
+        ],
+        [
+          -3.72,
+          0.75,
+          2.52,
+          383,
+          990
+        ],
+        [
+          9.41,
+          0.75,
+          2.22,
+          762,
+          978
+        ],
+        [
+          2.68,
+          1.08,
+          0.43,
+          656,
+          972
+        ],
+        [
+          -3.9,
+          9.4,
+          5.48,
+          294,
+          597
+        ]
+      ],
+      "reading": "Pinhole fit with centred 1440 px lens at (−24.10, 1.43, −20.54). The location tag instead gives about (−36,−16) in plan. Corrected the rear block corner from d 4.2 to 5.48 and compared the ridge, eaves, turrets and landing; ten fitted marks within 6 px. At d 0.43 the doorway head near (658,847) gives 3.78 m and tall light head near (644,632) gives 8.82. Vent (636,481) gives 12.62. Corrected belfry recess depth and shifted the side louvre toward the street after projecting the arch outlines; left shoulder heads near (475,857) and (471,644) on d 2.57."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "x from ring[0] toward ring[1], d normal inward, heights relative to median class 2 at −4<x<10, −5<d<−1. Farther out at d −10 to −6 the median is 16.64 (72); behind at d 35–39, 17.73 (67). Viewer street grade −0.68.",
+    "ground": 16.81,
+    "groundCount": 83,
+    "section": "Class 1 tower samples reach 22.56–22.64 m at x 2.59–2.88; almost level cornice near 21.05 outside the central gable. Flanking turret samples at x −3.78, −3.67 and 9.14–9.74 give 13.94–14.09. Shoulder slopes from these bases toward the tower intersect around 13.6. Median levels of the block estimated separately from raised strips and rear step.",
+    "packed": "In-sample absolute errors vs highest packed triangle at class 1 returns. Tower x −0.15–5.46 d −0.15–3.54: n=60 median 0.054 m, 52 within 0.50 m, max 21.54 m (includes low returns). Overlapping front strip x −3.8–9.6 d 2.26–3.52: n=49 median 0.145 m, 35 within 0.50 m. Rear x −3.8–9.3 d 4–34.5: n=1073 median 0.040 m, 940 within 0.50 m. Tree-affected edge x −6 to −4 d 8–33: n=165 median 0.150 m, 92 within 0.50 m.",
+    "levels": "Class 1 medians in x,d rectangles: 9.06 m at x −1–8 d 10–34 (547); 12.55 at x 1–4.5 d 4.1–8.3 (37); 11.28 at x 2.1–3.8 d 19.5–26.4 (30); 12.11 at x 3.6–8.7 d 29–34.2 (61)."
+  },
+  "caveats": "Street elevation and part of south return, not a complete architectural record. Camera tag and file address are approximate leads. Plain hidden faces, no plaque text, interiors, landscaping or tenant signs. Depths of recesses, moulding and louvre profiles, stair and railing dimensions, turret returns, obscured rear bays and rooftop envelopes estimated. The rise toward the rear is flattened; photograph and scan need not be contemporaneous."
+}

@@ -1,0 +1,179 @@
+{
+  "bin": 1015246,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 2646565470,
+  "ring": [
+    [
+      2982,
+      -9417
+    ],
+    [
+      2941,
+      -9440
+    ],
+    [
+      2908,
+      -9380
+    ],
+    [
+      2949,
+      -9357
+    ]
+  ],
+  "bbl": "1008120062",
+  "address": "126 West 37th Street, Manhattan",
+  "identity": "The Commons caption names Holy Innocents and gives 126 W37th. City footprint BIN 1015246 on BBL 1008120062 follows this 21.28 m frontage on the south side of the mapped West 37th Street, east of Seventh Avenue. The tall central gable over two lower aisles, both pinnacles and the cross register with distinct laser returns.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Holy_Innocents_RCC_W37_sun_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2012-06-03",
+      "license": "CC0 1.0",
+      "sha256": "a5cb589611e38d33d4d044415634b549a0356c89da5521d25eba17bd769b92af",
+      "size": [
+        500,
+        738
+      ],
+      "observed": "Oblique view westward. Dark masonry, pale banded piers, three flights and three pointed portals with red outer doors. Two slim openings flank the central portal. Four lancets below the large traceried light, two smaller traceried aisle windows. Floral bosses, three figures in niches below the gable cross and paired high pinnacles. Illuminated cross projects from the right. Left corner in deep shade, right entry partly hidden."
+    }
+  ],
+  "front": {
+    "portals": [
+      [
+        3.34,
+        1.21,
+        1.38,
+        4.51,
+        6.85
+      ],
+      [
+        11.38,
+        1.86,
+        1.33,
+        4.38,
+        7.34
+      ],
+      [
+        18.54,
+        1.18,
+        1.27,
+        4.43,
+        6.83
+      ]
+    ],
+    "aisle": [
+      [
+        3.29,
+        1,
+        8.67,
+        9.93,
+        11.46
+      ],
+      [
+        18.53,
+        0.98,
+        8.67,
+        9.93,
+        11.46
+      ]
+    ],
+    "slits": [
+      7.98,
+      14.78
+    ],
+    "lancets": [
+      8,
+      10.13,
+      12.3,
+      14.56
+    ],
+    "great": [
+      11.38,
+      2.19,
+      12.62,
+      15.02,
+      18.42
+    ],
+    "niches": [
+      [
+        9.78,
+        0.54,
+        19.78,
+        21,
+        21.65
+      ],
+      [
+        11.38,
+        0.71,
+        19.78,
+        21.98,
+        22.76
+      ],
+      [
+        12.98,
+        0.54,
+        19.78,
+        21,
+        21.65
+      ]
+    ],
+    "piers": [
+      6.27,
+      16.27
+    ],
+    "controlsPx": [
+      [
+        30.25,
+        -92.86
+      ],
+      [
+        384.9,
+        140.32
+      ],
+      [
+        469.55,
+        656.35
+      ],
+      [
+        -26.6,
+        730.54
+      ]
+    ],
+    "reading": "Approximate 21.277 × 28 m rectification on the projecting front. Pixel corners TL, TR, BR, BL extrapolated from the two high piers, belt courses, gable and grade. Opening arrays [centre, half-width, sill, spring, apex] in metres. Checked the projected pointed outlines against the full preview. Moved left aisle window centre from 3.43 to 3.29, tightened great light from ±2.23 to ±2.19 and shifted central lancets left. Some errors of several pixels persist: outer aisles sit back, stone surrounds project and the sidewalk slopes."
+  },
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT depths 0–8",
+    "ground": 15.01,
+    "frame": "Metres, x right along West 37th Street, d inward. Class 2 median of 181 hits at 0 < x < width and −8 < d < −1; 14.71–15.30 m, falling to the right. Flat viewer sidewalk at −0.68.",
+    "planes": [
+      [
+        11.07476,
+        0.518214,
+        0.003057
+      ],
+      [
+        9.369735,
+        1.358536,
+        0.010964
+      ],
+      [
+        40.127375,
+        -1.343035,
+        -0.008668
+      ],
+      [
+        22.658655,
+        -0.505678,
+        -0.001181
+      ]
+    ],
+    "validation": "Four planes h=a+b·x+c·d from class 1 hits 1.5 < d < 29.5; soft L1, scale 0.07 m. Rotate held-out bands min(4,floor(d/5.7)). [xmin,xmax]: predictions, median absolute error in m, count within 0.5 m. [2.2,5.2]: 188, 0.049, 188. [6.35,10.95]: 319, 0.070, 319. [11.6,16.1]: 276, 0.045, 276. [17.4,20.65]: 208, 0.046, 207. Central planes meet at x 11.385, y 24.837 at d 0 and x 11.160, y 24.871 at d 31. The ridge is offset relative to the map rectangle. Corners and outer margins extrapolated.",
+    "crest": 25.65,
+    "cross": 28.18,
+    "edges": "Sparse high returns at [x,d,h] = [6.65,0.78,25.70], [16.17,0.43,25.54], [11.05,0.35,25.87], [11.22,0.93,28.18] constrain the finials and cross without resolving their profiles. Repeated returns around 8.3 m across the front support the first stone belt."
+  },
+  "caveats": "A single 2012 view, not a current-condition claim. Profiles and depths of moldings, grilles, doors, tracery and stairs approximated. Figures are simplified silhouettes. Right portal, cross and outer corners partly occluded; repeated details there inferred. No rear or side elevations read from photographs. Minor roof furniture and individual slate courses unresolved."
+}

@@ -1,0 +1,219 @@
+{
+  "bin": 1083910,
+  "tile": [
+    4826,
+    6156
+  ],
+  "feature": 35827030,
+  "ring": [
+    [
+      10139,
+      -13384
+    ],
+    [
+      10072,
+      -13421
+    ],
+    [
+      10041,
+      -13367
+    ],
+    [
+      10110,
+      -13329
+    ]
+  ],
+  "address": "540 East 76th Street, Manhattan",
+  "bbl": "1014870025",
+  "identity": "BIN and tax lot identify the single 34.64 m wide shell on the south side of East 76th at the FDR Drive end. Commons locates the view across the street (40.768667, −73.949722; approximately 32 m from the left corner and 22 m out). The file name gives 540 E76, the inscription reads THE TOWN SCHOOL and the sloping roof edge rises westward as in the laser returns.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Town_School_540_E76_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2018-01-20",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        720
+      ],
+      "sha256": "710332df75453f5ff59d030bae54932e9ca12f10fc9eb919395bf82f3b4ebe1d",
+      "observed": "Southward from John Jay Park. Three red-brick stories; an isolated stack of two windows near the left corner, two three-high stacks, then a slim hanging banner. Pale louver panels below the glass. Lettered pale stone surround, offset glazed double door below a four-part bank. Narrow separate window at right, upper recess near the rising roof. Thin fence above the flat parapet. Cars and tree branches obscure details and the photo cuts off the west end.",
+      "frontControlsPx": [
+        [
+          82.47,
+          245.77
+        ],
+        [
+          1340.53,
+          -21.57
+        ],
+        [
+          1576.87,
+          663.43
+        ],
+        [
+          34.2,
+          609.45
+        ]
+      ],
+      "marks": [
+        [
+          0.57,
+          3.64,
+          60,
+          495
+        ],
+        [
+          3.4,
+          1.14,
+          117,
+          574
+        ],
+        [
+          7.13,
+          1.14,
+          208,
+          576
+        ],
+        [
+          9.8,
+          3.64,
+          288,
+          487
+        ],
+        [
+          10.22,
+          1.14,
+          294,
+          576
+        ],
+        [
+          12.92,
+          3.64,
+          380,
+          483
+        ],
+        [
+          15.09,
+          3.52,
+          452,
+          483
+        ],
+        [
+          20.83,
+          4.51,
+          672,
+          435
+        ],
+        [
+          7.13,
+          7.23,
+          224,
+          375
+        ],
+        [
+          10.22,
+          4.71,
+          300,
+          450
+        ],
+        [
+          12.92,
+          7.23,
+          384,
+          356
+        ],
+        [
+          15.09,
+          4.51,
+          451,
+          445
+        ],
+        [
+          20.83,
+          7.08,
+          664,
+          331
+        ],
+        [
+          22.23,
+          4.64,
+          730,
+          424
+        ],
+        [
+          24.86,
+          7.23,
+          841,
+          305
+        ],
+        [
+          26.88,
+          4.64,
+          957,
+          410
+        ],
+        [
+          7.13,
+          10.65,
+          232,
+          274
+        ],
+        [
+          9.8,
+          8.09,
+          296,
+          341
+        ],
+        [
+          10.22,
+          10.65,
+          312,
+          260
+        ],
+        [
+          12.92,
+          8.09,
+          383,
+          328
+        ],
+        [
+          15.22,
+          10.65,
+          457,
+          233
+        ],
+        [
+          20.82,
+          10.65,
+          651,
+          201
+        ],
+        [
+          21.32,
+          10.65,
+          670,
+          195
+        ],
+        [
+          24.05,
+          8.09,
+          796,
+          274
+        ]
+      ],
+      "reading": "Homography controls are the image projections of the rectangle from grade to 12.8 m over the full width, clockwise from upper left. Estimated using plumb jambs, parallel course lines, the left corner corrected for sidewalk slope and the surveyed rise beginning near x 20.8. Both right controls extrapolated well beyond the crop. Marks [x,height,column,row] in metres and pixels are a consistency check, not independent measurements."
+    }
+  ],
+  "fit": {
+    "crown": 12.8,
+    "deck": 11.7,
+    "rake": 20.8,
+    "eave": 18.8,
+    "ridge": 21.4,
+    "grade": 3.72,
+    "source": "USGS NY_NewYorkCity EPT. Ground datum: 75 class 2 points 1–6 m out along East 76th (median 3.72 m; quartiles 3.455, 4.175). Street climbs from about 2.84 to 4.87 westward. Heights above median, x measured from the river end along the front and d inward in metres. Hold out floor(2d+3x) divisible by 5.",
+    "roof": "Front roof sample [x0,x1,d0,d1] = [1,20,1,3], [9,20,3,9] and [24,33,5,14]. Median 11.70 m (469 points), training median 11.70; 87/87 holdouts within 0.5 m, median absolute error 0.08 m. Parapet [1,20,-0.25,0.29] above 12.4: 40 points median 12.8. For x 21–34, d -0.2 to 0.4, 30/31 above 12.65 are within 0.5 of 12.8 + 0.2(x−20.8). Intermediate raised zones [6,11,11,15] and [13,20,11,15] mixed, medians 16.80 (88) and 15.56 (96). Rear roof sample [0.7,33.4,15.8,27.7], 1232 points. Height = eave + rise × min((d−15.5)/6.35,(28.2−d)/6.35,(x+0.4)/5.9,(34.9−x)/5.9). Robust training fit 18.77 + 2.68 × fraction; rounded 18.8 + 2.6 × fraction gives median absolute error 0.096 m and 262/271 within 0.5 m. Small edge adjustments to meet the actual polygon."
+  },
+  "caveats": "About 8 m at the right are outside the photograph; no openings inferred there or on the other walls. The photo does not describe the rear roof materials. Intermediate volumes, banner, rail, reveals and grille profiles are approximate. Flat sidewalk in the model rather than the measured incline."
+}

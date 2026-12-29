@@ -1,0 +1,247 @@
+{
+  "bin": 1033646,
+  "tile": [
+    4825,
+    6155
+  ],
+  "feature": 36068780,
+  "ring": [
+    [
+      5797,
+      -19409
+    ],
+    [
+      5779,
+      -19377
+    ],
+    [
+      5837,
+      -19344
+    ],
+    [
+      5855,
+      -19377
+    ]
+  ],
+  "address": "2504 Broadway, Manhattan",
+  "bbl": "1012410020",
+  "identity": "Advent Lutheran Church. The Commons caption and Broadway street sign establish the intersection at West 93rd. The geotag (40.792750, -73.973472) places the camera across Broadway to the southwest. The 16.62 m west front adjoining the tall 2508 Broadway building and the 30.20 m open 93rd Street side match lot 1012410020. The city outline is approximately 0.8 m toward the taller neighbor and 0.4 m toward Broadway from the OFM front. The measured asymmetric long ridge, lower cross roof and twin caps agree with the two visible façades.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Advent_Lutheran_Bwy_93_jeh.JPG",
+      "credit": "Jim.henderson",
+      "date": "2010-03-07",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "size": [
+        960,
+        1031
+      ],
+      "sha256": "1c8210fff744eeb71e5a01199b7ad1c57b4f2cf7da41cb4f20033a57c713a1cb",
+      "observed": "East across Broadway: the left volume has a steep brick gable under a cross, paired tall pale buttresses with steep patterned caps, three dark blue lights under one pointed arch, a narrow upper slit and a red entrance up steps with iron rails. Horizontal stone stripes and small inset roundels. A smaller pointed window and low capped pier adjoin it to the right. The return has its own steep roof, a second cross, three tall narrow openings, red door and two pale peaked ends. Cars, people, banners, street signs and traffic lights obscure parts of the base and right wing. Most of the side beyond the return is dark or hidden.",
+      "controls": [
+        [
+          0,
+          0,
+          114,
+          941
+        ],
+        [
+          16.617,
+          0,
+          728,
+          924
+        ],
+        [
+          0,
+          16,
+          126,
+          356
+        ],
+        [
+          16.617,
+          12.8,
+          715,
+          385
+        ]
+      ],
+      "projection": [
+        [
+          31.262838219,
+          1.099501646,
+          114.0
+        ],
+        [
+          -8.241510713,
+          -35.575019158,
+          941.0
+        ],
+        [
+          -0.007812188,
+          0.002773823,
+          1.0
+        ]
+      ],
+      "checks": [
+        [
+          5.84,
+          20.04,
+          314,
+          181
+        ],
+        [
+          0.72,
+          18.35,
+          150,
+          272
+        ],
+        [
+          10.68,
+          18.48,
+          483,
+          201
+        ],
+        [
+          5.82,
+          15.79,
+          314,
+          332
+        ],
+        [
+          3.33,
+          12.07,
+          230,
+          473
+        ],
+        [
+          8.31,
+          12.07,
+          400,
+          462
+        ],
+        [
+          5.82,
+          7.56,
+          316,
+          638
+        ],
+        [
+          5.78,
+          5.92,
+          309,
+          702
+        ],
+        [
+          4.48,
+          3.74,
+          266,
+          790
+        ],
+        [
+          7.08,
+          3.74,
+          352,
+          786
+        ],
+        [
+          13.67,
+          10.75,
+          604,
+          482
+        ],
+        [
+          12.62,
+          9.1,
+          560,
+          552
+        ],
+        [
+          14.72,
+          9.1,
+          635,
+          545
+        ],
+        [
+          15.69,
+          9.39,
+          680,
+          529
+        ]
+      ],
+      "reading": "Broadway wall: [x,height,u,v] in metres and top-left pixels. Divide H[x,height,1] by its final coordinate. Approximate corner height anchors, not camera calibration. Projecting the initial opening curves put the main right spring 12 px high and the small right spring 9 px wide. A 12.07 m shared spring instead of 12.27 and a 1.05 m rather than 1.14 m wing radius brought all 14 marks within 7.6 px. These include fitting points. The return is foreshortened; its depths rely on the scan."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "x rightward from ring[0] to ring[1], d inward. Grade 27.11 m, median of 76 class 2 samples in 0<x<16.617 and -6<d<0, interquartile range 27.00–27.26. Viewer sidewalk at -0.68.",
+    "section": "Cauchy fits h=ax+bd+c with scale 0.10 m. Reserve points with floor(2d) modulo 5 equal to 1. Each row: [x0,x1,d0,d1, all n, [a,b,c], reserve n, median absolute error in m, reserve count within 0.5 m]. The right nave slope has a gap near the ridge. The two extrapolated planes intersect near x=5.8 at height 19.1 m. Keep the measured 14.08 m right shoulder, low sloped aisle, rear shelf and small high patch at the back left.",
+    "planes": [
+      [
+        2.35,
+        5.8,
+        1,
+        29,
+        259,
+        [
+          0.95667,
+          0.00649,
+          13.4676
+        ],
+        44,
+        0.121,
+        44
+      ],
+      [
+        6.4,
+        10.85,
+        1,
+        29,
+        87,
+        [
+          -0.96464,
+          1e-05,
+          24.7057
+        ],
+        19,
+        0.24,
+        19
+      ],
+      [
+        12.1,
+        15.8,
+        6.3,
+        24.6,
+        216,
+        [
+          -0.21458,
+          0.00087,
+          11.2229
+        ],
+        44,
+        0.069,
+        41
+      ],
+      [
+        12.1,
+        16,
+        25.6,
+        29.7,
+        35,
+        [
+          -0.01065,
+          0.00671,
+          12.4044
+        ],
+        7,
+        0.099,
+        5
+      ]
+    ],
+    "check": "Simplified roof section before trim, including cross roof rising from 11.6 m to 14.1 m at d≈3 and falling by d=6. Over 0.7<x<15.95, 1≤d<29: median absolute error 0.118 m, 842 of 963 within 0.5 m, in sample. Returns at 16.2<x<16.95 reach 14.66 m near d=0.72, 15.05 m near d=2.79 and 14.52 m near d=5.18, consistent with the side caps and center finial."
+  },
+  "caveats": [
+    "One 2010 view. Unseen back and long side simplified. Thin tracery, side opening sizes, glass patterns, steps and color estimates are illustrative; inscriptions, banners and vehicles not reconstructed.",
+    "The 93rd Street transept and projecting pier caps have sparse laser coverage. The roof section check is not a test of these details.",
+    "An existing car masks part of the front steps in the matched street view."
+  ]
+}
