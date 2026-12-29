@@ -78,6 +78,7 @@ export const unlisted = [
   sidewalk('bertine-417', '417 East 136th Street, Bronx', 6816.041, -10426.918, 44.225, -33.0024, -0.68, 'Bronx'),
   sidewalk('westervelt-327', '327 Westervelt Avenue', -6584.8, 8207.7, 111.493, -16.9023, -0.68, 'Staten Island'),
   sidewalk('latimer', 'Lewis Howard Latimer House', 14742.3, -5807.393, 266.44, -14.5531, undefined, 'Queens'),
+  sidewalk('conference-house', 'Conference House', -21053.734, 23438.79, 63.831, -13.6765, -1.56, 'Staten Island'),
   sidewalk('lefferts', 'Lefferts Historic House', 3405.199, 5507.809, 244.951, -5.4431, -0.68, 'Brooklyn'),
   sidewalk('tredwell', 'Merchant’s House Museum', 971.313, -1500.078, 2.301, -21.5260, -0.68, 'Manhattan'),
   sidewalk('keeper-house', 'Williamsbridge Reservoir Keeper’s House', 10805.355, -18376.758, 13.951, -12.7655, -0.68, 'Bronx'),

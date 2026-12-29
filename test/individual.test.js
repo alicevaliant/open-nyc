@@ -34,6 +34,7 @@ import house5000820 from '../surveys/5000820.json' with { type: 'json' }
 import house2000229 from '../surveys/2000229.json' with { type: 'json' }
 import house5000494 from '../surveys/5000494.json' with { type: 'json' }
 import latimer from '../surveys/4538072.json' with { type: 'json' }
+import conference from '../surveys/5087656.json' with { type: 'json' }
 import lefferts from '../surveys/3347228.json' with { type: 'json' }
 import tredwell from '../surveys/1008785.json' with { type: 'json' }
 import keeper from '../surveys/2018218.json' with { type: 'json' }
@@ -60,6 +61,7 @@ const sites = new Map([
   [house2000229, 'bertine-417'],
   [house5000494, 'westervelt-327'],
   [latimer, 'latimer'],
+  [conference, 'conference-house'],
   [lefferts, 'lefferts'],
   [tredwell, 'tredwell'],
   [keeper, 'keeper-house'],

@@ -575,6 +575,9 @@ references, not embedded images; individual links, fit limits and credits:
   Elisa Rolle, 2 October 2011, and Jared Kofsky, 27 July 2013,
   CC BY-SA 3.0; Epicgenius, 28 February 2019, CC BY-SA 4.0
   (surveys/3347228.json).
+  Conference House: HABS NY,43-TOTVI,1-1 through 1-3, Library of Congress,
+    public domain; Dmadeo, 8 July 2007, CC BY-SA 3.0; H.L.I.T, 18 July 2009,
+    CC BY 2.0 (surveys/5087656.json).
 Photographs above are on Wikimedia Commons unless otherwise noted.
 https://creativecommons.org/publicdomain/zero/1.0/
 https://creativecommons.org/licenses/by/2.0/
