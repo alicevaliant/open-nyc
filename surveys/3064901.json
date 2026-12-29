@@ -1,0 +1,156 @@
+{
+  "bin": 3064901,
+  "tile": [
+    4826,
+    6159
+  ],
+  "feature": 2796664250,
+  "ring": [
+    [
+      9136,
+      -3769
+    ],
+    [
+      9114,
+      -3768
+    ],
+    [
+      9115,
+      -3767
+    ],
+    [
+      9104,
+      -3765
+    ],
+    [
+      9107,
+      -3734
+    ],
+    [
+      9116,
+      -3735
+    ],
+    [
+      9117,
+      -3723
+    ],
+    [
+      9133,
+      -3725
+    ],
+    [
+      9132,
+      -3737
+    ],
+    [
+      9140,
+      -3738
+    ]
+  ],
+  "bbl": 3025660032,
+  "address": "136 Milton Street, Brooklyn",
+  "identity": "BIN 3064901, BBL 3025660032. OSM way 280131977, Wikidata Q5604397: overlap 94/93% with the city footprint. Both tile house number 136 and Greenpoint Reformed Church POI at [9122,−3752] fall inside this one part south of Milton Street. The measured central projecting porch faces Milton.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Greenpoint_Ref_Ch_136_Milton_St_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2011-05-26",
+      "license": "CC0 1.0",
+      "size": [
+        960,
+        640
+      ],
+      "sha256": "da3a2ff87f8992580fa7829c5d7b22d7386edd784149a38eaf4c50761d81b015",
+      "observed": "Looking south: two storeys of red brick, a shallow forward centre bay and a deep classical porch. Three white-trimmed pairs of upper sash windows with straight lintels; broader projecting pairs below at left and right, green caps, bracketed top cornice. Pale posts, dentilled triangular pediment, church name and pendant above the shadowed entry. Right shrub, iron fence and notices conceal the base."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT, levels 0–8",
+    "frame": "Metres along ring[0] to ring[3] (14.596 m), d positive into the building; heights above ground, viewer grade −0.725. Simplify the small front jog at ring[1:3] under the applied trim.",
+    "ground": "Median 10.08 m of 65 class 2 returns in 0 < x < 14.6, −7 < d < 0.",
+    "roof": "Non-ground interior points; hold out squares where (floor(x)+3 floor(d)) mod 5 = 0. Main (1 < x < 13.6, 1 < d < 13): regression on 317 gives 8.635 + 0.472 max(|x−7.3|/7.3, |d−7.05|/7.05); 73 held points have median absolute error 0.035 m, max 0.148 m. Model joins the actual eaves to the central low point. Wing (4.6 < x < 10, 15 < d < 18.7) median 9.015 m over 36 training points; 10 held, median absolute error 0.055 m. Isolated peaks at x≈0.5 and 14.3 near depths 3.4 and 11.2 and (7.1,19.4) reach 10.3–10.5 m, interpreted as stacks.",
+    "porch": "At 5 < x < 9.6, −2.4 < d < −0.83, heights over 3 m: 18 training returns fit 5.12 − 0.247 |x−7.23|. Four held points, median absolute error 0.043 m. Sparse sample constrains pitch, not exact trim.",
+    "controls": "Plane anchors [x,height,u,v], metres and pixels from top left. Grade corners and hidden corners estimated. Separate transforms for the shallow projection and porch face.",
+    "wall": [
+      [
+        0,
+        0,
+        210,
+        569
+      ],
+      [
+        14.596,
+        0,
+        935,
+        580
+      ],
+      [
+        0,
+        9.11,
+        230,
+        129
+      ],
+      [
+        14.596,
+        9.11,
+        926,
+        81
+      ]
+    ],
+    "center": [
+      [
+        4.9,
+        0,
+        384,
+        576
+      ],
+      [
+        9.65,
+        0,
+        648,
+        580
+      ],
+      [
+        4.9,
+        9.11,
+        419,
+        108
+      ],
+      [
+        9.65,
+        9.11,
+        651,
+        94
+      ]
+    ],
+    "pediment": [
+      [
+        4.9,
+        0.85,
+        394,
+        534
+      ],
+      [
+        9.65,
+        0.85,
+        638,
+        537
+      ],
+      [
+        4.9,
+        4.55,
+        385,
+        314
+      ],
+      [
+        9.65,
+        4.55,
+        632,
+        314
+      ]
+    ],
+    "reading": "Upper openings read [300,206]–[371,292], [492,182]–[574,275], [736,182]–[824,280]. Left lower [274,368]–[364,511]. After overlay moved left lower pair inward toward x=2.44 and lowered upper heads to 7.37 m. Porch peak [505,274] separately checked.",
+    "overlay": "Predicted upper pair bounds in pixels, left, centre, right: [294,207]–[367,297], [488,185]–[572,277], [734,183]–[825,280]. Peak [504,279]. This checks plane placement, not projecting trim or concealed openings."
+  },
+  "caveats": "Single south-facing 2011 view. Rear and side finishes, stack dimensions, hidden lower sash and door panels, step count and colour are inferred. Fence, vegetation, notices and adjacent low wall omitted; portico script simplified."
+}

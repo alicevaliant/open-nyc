@@ -1,0 +1,217 @@
+{
+  "bin": 1047437,
+  "address": "12 East 96th Street, Manhattan",
+  "bbl": "1015070063",
+  "tile": [
+    4826,
+    6155
+  ],
+  "feature": 35833470,
+  "ring": [
+    [
+      9134,
+      -18072
+    ],
+    [
+      9119,
+      -18079
+    ],
+    [
+      9093,
+      -18032
+    ],
+    [
+      9087,
+      -18017
+    ],
+    [
+      9095,
+      -18013
+    ],
+    [
+      9106,
+      -18031
+    ],
+    [
+      9114,
+      -18035
+    ]
+  ],
+  "fit": {
+    "decks": [
+      [
+        0.9,
+        18.36
+      ],
+      [
+        2.8,
+        21.02
+      ],
+      [
+        3.5,
+        22.65
+      ],
+      [
+        5.32,
+        22.09
+      ],
+      [
+        5.9,
+        26.17
+      ],
+      [
+        10.8,
+        25.13
+      ]
+    ],
+    "rear": 28.16,
+    "door": [
+      0.6,
+      2.01,
+      2.89
+    ],
+    "balcony": 3.86,
+    "ground": "USGS NY_NewYorkCity EPT class 2 median 24.66 m (19 returns, 24.61–24.80). Local metres from street left, x 0–7.49; depth −5 to −0.5, positive back into lot.",
+    "roofCheck": "Deck pairs give far depth and height over local grade. In-sample patch checks below: x limits, depth limits, median height, count, median absolute residual, count within 0.5 m. Two long back patches averaged for rear roof. Last two patches interpreted as small rooftop masses; footprints approximate.",
+    "roofPatches": [
+      [
+        0.2,
+        5,
+        0,
+        0.85,
+        18.36,
+        3,
+        0.03,
+        3
+      ],
+      [
+        0.55,
+        4.6,
+        1,
+        2.5,
+        21.02,
+        17,
+        0.12,
+        15
+      ],
+      [
+        0.8,
+        5,
+        2.9,
+        3.5,
+        22.65,
+        8,
+        0.035,
+        8
+      ],
+      [
+        0.7,
+        5,
+        3.7,
+        5.2,
+        22.09,
+        20,
+        0.04,
+        19
+      ],
+      [
+        0.8,
+        5.5,
+        5.25,
+        5.8,
+        26.17,
+        7,
+        0.08,
+        7
+      ],
+      [
+        0.8,
+        6,
+        6.8,
+        9.5,
+        25.13,
+        31,
+        0.02,
+        31
+      ],
+      [
+        1.8,
+        7,
+        11.3,
+        18.6,
+        28.19,
+        79,
+        0.08,
+        65
+      ],
+      [
+        4.9,
+        8.3,
+        22,
+        30,
+        28.13,
+        56,
+        0.03,
+        52
+      ],
+      [
+        3.3,
+        4,
+        11.5,
+        13.1,
+        29.69,
+        3,
+        0.12,
+        3
+      ],
+      [
+        5,
+        7.2,
+        12.2,
+        13.9,
+        28.95,
+        7,
+        0.04,
+        7
+      ]
+    ],
+    "projection": "Approximate entrance plane only: assume three bays in 7.492 m. Map first bay from x=0 to 2.497, grade to bracket axis 3.62 m (estimated), to the four pixels below, starting at extrapolated lower left. Door array = left, right, lintel. Projected reveals (89,315), (273,312) vs marks (89,316), (274,312); plaque (310,402)–(378,455) vs (310,403)–(378,455); next opening (407,308) vs (408,307). Moved the first upper sash right and narrowed it: spring ends now (142,30), (252,20) vs (143,28), (253,22). Lower edges and projecting ornament align less closely. These are fit controls, not independent validation.",
+    "controlPixels": [
+      [
+        -9,
+        681
+      ],
+      [
+        355,
+        707
+      ],
+      [
+        338,
+        224
+      ],
+      [
+        20,
+        236
+      ]
+    ]
+  },
+  "identity": "12 East 96th Street: exact single tile part matched to BIN 1047437 and lot 1015070063, seven stories in city records. The Commons title and the plaque beside the red door identify La Scuola d’Italia Guglielmo Marconi. The camera geotag (40.787444, -73.954944) projects to the East 96th Street sidewalk, 3.37 m in front of this narrow frontage, 4.96 m from its left edge. The geotag supports identity, not sub-bay placement.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:La_Scuola_d%27Italia_Guglielmo_Marconi,_Manhattan,_New_York,_US.jpg",
+      "credit": "Clyde Charles Brown",
+      "date": "2025-06-02",
+      "license": "CC BY-SA 4.0",
+      "sha256": "99f65166dfdf92cc35f9c55e5864f2ceda20b54e91ff7f9093abab696f568848",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Tight crop on an open red double door with black gridded inner gate, scrolled iron transom and centered light. Brass-colored plaque and smaller square below to the right, barred opening beyond. Pale coursed stone with shallow reveals; loops of flowers and fluted brackets with round bosses beneath a projecting balcony. Above, an iron scroll rail, a dark paired sash with a round head, and part of another sash. Flags and a temporary illustrated banner obscure part of this level."
+    }
+  ],
+  "caveats": [
+    "Entrance and roof study only. The crop excludes building corners, most of the right side and all higher stories. Bay count, left placement, heights, grille repetition, arch completion, gate and balcony depth are estimates. Above the arcade the ordinary generated masonry shader supplies illustrative windows; no claim of measured upper openings. Side and rear openings, flags, banner and lettering omitted.",
+    "Roof steps simplify transitional returns and mixed heights, especially the sparse leading strip and the 9–11 m transition. The tile outline, not the wider municipal outline, determines the rear wing."
+  ]
+}

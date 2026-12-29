@@ -1,0 +1,276 @@
+{
+  "bin": 1035743,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 2612569400,
+  "ring": [
+    [
+      5540,
+      -11485
+    ],
+    [
+      5564,
+      -11472
+    ],
+    [
+      5594,
+      -11526
+    ],
+    [
+      5577,
+      -11535
+    ],
+    [
+      5572,
+      -11533
+    ],
+    [
+      5567,
+      -11524
+    ],
+    [
+      5563,
+      -11527
+    ]
+  ],
+  "address": "19 East 54th Street, Manhattan",
+  "bbl": "1012900014",
+  "identity": "The Commons title and description identify the house at No. 19 between Fifth and Madison. The north-side city BIN and tax lot match a single 12.35 m street edge (OSM way 266010294). Commons camera coordinates project across the street, 15.6 m out and 1.8 m west of its left corner; not used as a precise optical center. The lower roof on the left and taller wall on the right agree with the scan near the frontage.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Minnie_E._Young_House_19_East_54th_Street.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2017-02-22",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        634
+      ],
+      "sha256": "d575553dbe44aa99fdb0e7bc0e46c9b55301ef3625a5c3321831ddddbdd680fb",
+      "observed": "Minnie E. Young House, looking toward the north side of East 54th. Four visible levels of pale jointed stone. Broad dark glazing on both sides of a stepped central entrance with round columns, oval cartouche and shallow balcony. Tall French windows behind three groups of balusters; center pediment curved, flanks triangular. The row above has three smaller openings with projecting sills and round medallions. Three attic openings, two narrow blank panels, rusticated edge strips and a deep bracketed crown.",
+      "frontControlsPx": [
+        [
+          94,
+          62
+        ],
+        [
+          394,
+          -30
+        ],
+        [
+          445,
+          623
+        ],
+        [
+          16,
+          587
+        ]
+      ],
+      "marks": [
+        [
+          0.65,
+          3.91,
+          50,
+          462
+        ],
+        [
+          3.76,
+          3.91,
+          135,
+          463
+        ],
+        [
+          8.31,
+          3.91,
+          279,
+          461
+        ],
+        [
+          11.55,
+          3.91,
+          400,
+          460
+        ],
+        [
+          5.56,
+          9.14,
+          202,
+          303
+        ],
+        [
+          8.94,
+          9.14,
+          301,
+          289
+        ],
+        [
+          10.39,
+          9.14,
+          348,
+          287
+        ],
+        [
+          2.28,
+          13.93,
+          126,
+          200
+        ],
+        [
+          5.68,
+          13.93,
+          210,
+          182
+        ],
+        [
+          6.94,
+          13.93,
+          242,
+          177
+        ],
+        [
+          9.1,
+          13.93,
+          306,
+          164
+        ],
+        [
+          10.36,
+          13.93,
+          344,
+          158
+        ],
+        [
+          2.35,
+          17.65,
+          133,
+          120
+        ],
+        [
+          5.73,
+          17.65,
+          215,
+          100
+        ],
+        [
+          6.99,
+          17.65,
+          245,
+          94
+        ],
+        [
+          9.11,
+          17.65,
+          307,
+          80
+        ],
+        [
+          10.37,
+          17.65,
+          339,
+          73
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "crown": 21.59,
+    "deck": 18.27,
+    "step": 4.15,
+    "rear": 26.94,
+    "grade": 17.685,
+    "method": "Metres above 64 USGS class-2 returns (median, 1–6 m out, 0.5 m end insets). Roof windows in local metres: label, left, right, near depth, far depth, sample count, height from training median, holdout count, holdout median absolute error and fraction within 0.5 m. Hold out every fifth return within each window; this probes levels, not setback positions.",
+    "roofWindows": [
+      [
+        "crown",
+        0.5,
+        11.8,
+        0.05,
+        0.92,
+        32,
+        21.59,
+        7,
+        0.035,
+        1.0
+      ],
+      [
+        "low deck",
+        1,
+        11.5,
+        2.25,
+        3.65,
+        45,
+        18.27,
+        9,
+        0.015,
+        0.889
+      ],
+      [
+        "setback",
+        1,
+        11.5,
+        5,
+        8.65,
+        113,
+        26.93,
+        23,
+        0.065,
+        0.783
+      ],
+      [
+        "cross block",
+        2.5,
+        10.7,
+        9.25,
+        11.75,
+        60,
+        30.78,
+        12,
+        0.055,
+        1.0
+      ],
+      [
+        "central block",
+        3.5,
+        11.8,
+        14.5,
+        19.9,
+        128,
+        30.84,
+        26,
+        0.035,
+        0.885
+      ],
+      [
+        "rear deck",
+        3.3,
+        8,
+        21,
+        27.3,
+        88,
+        26.95,
+        18,
+        0.04,
+        0.889
+      ],
+      [
+        "rear block",
+        9,
+        11.6,
+        23.6,
+        26.2,
+        24,
+        30.79,
+        5,
+        0.555,
+        0.4
+      ]
+    ],
+    "projection": "Wall plane at the footprint edge. Estimated crown and grade controls clockwise from upper left; marks give local x and height in metres then preview pixels. The right upper corner and left foot are extrapolated. Small pitch and center changes by tier follow the rectified openings."
+  },
+  "caveats": [
+    "The vehicle hides the left base; the photo clips the upper right cornice. Sash depth, stair run, ornament and baluster profiles are estimates. Flags and tenant lettering omitted.",
+    "The photographed elevation does not resolve the setback wall or the back. The scan suggests a low deck behind the crown and a much higher roof only about four metres back. Roof edges and equipment outlines are approximate; the rearmost raised patch has mixed heights and is only a massing cue."
+  ]
+}

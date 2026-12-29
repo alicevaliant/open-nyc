@@ -1,0 +1,265 @@
+{
+  "bin": 1067571,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 33404480,
+  "ring": [
+    [
+      568,
+      -5931
+    ],
+    [
+      509,
+      -5964
+    ],
+    [
+      500,
+      -5947
+    ],
+    [
+      517,
+      -5938
+    ],
+    [
+      504,
+      -5915
+    ],
+    [
+      499,
+      -5918
+    ],
+    [
+      494,
+      -5908
+    ],
+    [
+      499,
+      -5905
+    ],
+    [
+      496,
+      -5901
+    ],
+    [
+      520,
+      -5887
+    ],
+    [
+      526,
+      -5898
+    ],
+    [
+      531,
+      -5895
+    ],
+    [
+      522,
+      -5879
+    ],
+    [
+      535,
+      -5872
+    ]
+  ],
+  "bbl": 1006170047,
+  "address": "208 West 13th Street, Manhattan",
+  "fit": {
+    "axes": [
+      1.98,
+      5.48,
+      8.55,
+      11.48,
+      15.3,
+      19.14,
+      22.05,
+      25.39,
+      28.79
+    ],
+    "sills": [
+      0.04,
+      5.11,
+      10.52
+    ],
+    "heads": [
+      3.36,
+      8.61,
+      13.46
+    ]
+  },
+  "identity": "Commons identifies 208 West 13th Street, also visible above the door. BIN 1067571 on lot 1006170047 matches the single 30.60 m map front parallel to West 13th Street (about 7 m from its centerline), with a lower middle and two end ridges in the laser sample.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:LGBT_Community_Center.jpg",
+      "credit": "David Shankbone at English Wikipedia",
+      "date": "2006-09-03",
+      "license": "CC BY 2.5",
+      "size": [
+        960,
+        720
+      ],
+      "sha256": "625dac6c6e48cf2ccc6e33c2cf0e98d0ecbc66123de86d489013e22a2982c266",
+      "observed": "West 13th Street looking west along the south curb. Three stories. The 208 double entrance is flanked by two pairs of narrower doors with fanlights; brown rustication, deep stringcourse, framed notices. Two levels of red brick above. Double window over the entrance on each, segmental then triangular hoods on the flanking singles. Tall round-headed openings on the end bays. Shallow triangular crown at right over corbelled eaves; left end cut off; cars, signs and foliage obscure part of the wall.",
+      "controlsPx": [
+        [
+          50,
+          380
+        ],
+        [
+          255,
+          396
+        ],
+        [
+          407,
+          411
+        ],
+        [
+          568,
+          433
+        ],
+        [
+          698,
+          441
+        ],
+        [
+          780,
+          451
+        ],
+        [
+          852,
+          457
+        ],
+        [
+          930,
+          466
+        ]
+      ],
+      "openingEdgesPx": [
+        [
+          8.55,
+          2,
+          [
+            219,
+            492,
+            280,
+            null
+          ]
+        ],
+        [
+          11.48,
+          2,
+          [
+            383,
+            497,
+            435,
+            693
+          ]
+        ],
+        [
+          15.3,
+          2,
+          [
+            530,
+            510,
+            619,
+            null
+          ]
+        ],
+        [
+          19.14,
+          2,
+          [
+            686,
+            514,
+            721,
+            null
+          ]
+        ],
+        [
+          5.48,
+          6,
+          [
+            16,
+            140,
+            108,
+            357
+          ]
+        ],
+        [
+          8.55,
+          6,
+          [
+            225,
+            183,
+            282,
+            389
+          ]
+        ],
+        [
+          11.48,
+          6,
+          [
+            386,
+            217,
+            437,
+            410
+          ]
+        ],
+        [
+          15.3,
+          6,
+          [
+            522,
+            267,
+            607,
+            428
+          ]
+        ],
+        [
+          19.14,
+          6,
+          [
+            682,
+            293,
+            713,
+            435
+          ]
+        ],
+        [
+          15.3,
+          12,
+          [
+            522,
+            55,
+            591,
+            180
+          ]
+        ],
+        [
+          19.14,
+          12,
+          [
+            661,
+            95,
+            699,
+            205
+          ]
+        ]
+      ],
+      "projection": [
+        103.438701,
+        6.918926,
+        -521.9941,
+        30.477395,
+        -85.10623,
+        779.82036,
+        0.0548509344,
+        0.0177071362,
+        1
+      ],
+      "comparison": "Control marks on stringcourse (first axis outside crop); oblique plane fitted with approximate door axes, head heights, right end and near-symmetry constraint. Matrix row-major maps frontage x and height to preview pixels. Opening checks [axis, storey sample height, [left, top, right, bottom]] against packed glass bounds at edge midpoints, ignoring depth. Adjusted wing axes and heads; median absolute error 3.5 px, maximum 11 px for 41 visible edges. In-sample; glazing starts behind trim."
+    }
+  ],
+  "caveats": "2006 appearance; no claim about subsequent alterations. The unseen left end is mirrored; frame depths, stone profiles, signs without text, courses and minor divisions are approximations. Rear walls plain; high clutter on rear roofs, junction ridges and the small return at the back court simplified."
+}

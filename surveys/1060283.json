@@ -1,0 +1,174 @@
+{
+  "bin": 1060283,
+  "tile": [
+    4826,
+    6153
+  ],
+  "feature": 2718146620,
+  "ring": [
+    [
+      11288,
+      -25556
+    ],
+    [
+      11300,
+      -25549
+    ],
+    [
+      11318,
+      -25583
+    ],
+    [
+      11307,
+      -25589
+    ]
+  ],
+  "bbl": 1020240021,
+  "address": "221 West 138th Street, Manhattan",
+  "identity": "The city footprint on lot 21 is the east end of this attached row. The adjoining 223 touches its west side; an alley separates it from 219 on lot 23. This matches the projecting adjoining house on the left and open gated passage at right in the photograph of the Cook house, linked to this end polygon via Q8002952 and way 271830004. The file’s object pin falls about 22 m west and south of the left corner and is not parcel accurate. Feature 2718146620 also occurs on nearby houses; use only the BIN and exact ring above.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Marion-cook-house.jpg",
+      "credit": "Dmadeo",
+      "date": "2007-12-03",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "f160952b7f4072c2d44d0e85e221a839bee1b834d6b6d01fd5b3c3da94f78d21",
+      "observed": "Pale buff brick, right stone quoins. Left round-headed entrance with fanlight, narrow dark door, lamp, raised stone stoop. Right long light behind shallow iron balcony over partially visible basement. Paired stone columns divide a triple middle window below a relief with semicircular hood. Shorter triple above with three separate splayed ornamented heads. Dentil cornice and pierced parapet between brick ends.",
+      "controlsPx": {
+        "wall": [
+          [
+            94,
+            68
+          ],
+          [
+            366,
+            57
+          ],
+          [
+            393,
+            604
+          ],
+          [
+            26,
+            602
+          ]
+        ],
+        "openings": [
+          [
+            57,
+            409,
+            125,
+            585
+          ],
+          [
+            208,
+            434,
+            290,
+            588
+          ],
+          [
+            132,
+            251,
+            164,
+            342
+          ],
+          [
+            181,
+            252,
+            242,
+            341
+          ],
+          [
+            259,
+            251,
+            289,
+            342
+          ],
+          [
+            150,
+            120,
+            171,
+            185
+          ],
+          [
+            197,
+            118,
+            239,
+            183
+          ],
+          [
+            269,
+            118,
+            283,
+            181
+          ]
+        ]
+      }
+    }
+  ],
+  "fit": {
+    "grade": 9.12,
+    "roof": [
+      13.42837,
+      -0.030809
+    ],
+    "roofCheck": "USGS NY_NewYorkCity EPT; x from left, d into lot, metres. Median 42 class 2 points at 0<x<6 and −8<d<−3. Ground rises ~0.26 m from that datum to wall. Fit roof intercept and d coefficient using soft L1 scale 0.06 m on class 1, 0.75<x<4.9 and 1<d<16.3. Refit withholding each of five equal depth strips: median absolute error 0.028 m, all 191 predictions within 0.21 m. Higher parapet excluded: returns near x 1.41 / 3.69 / 5.02 within 0.55 m of front at 14.47 / 14.34 / 14.69 m.",
+    "openings": [
+      [
+        0.29,
+        1.96,
+        1.65,
+        5.01
+      ],
+      [
+        3.06,
+        1.86,
+        4.57,
+        4.54
+      ],
+      [
+        1.33,
+        6.4,
+        2.02,
+        8.4
+      ],
+      [
+        2.33,
+        6.4,
+        3.64,
+        8.4
+      ],
+      [
+        3.95,
+        6.4,
+        4.54,
+        8.4
+      ],
+      [
+        1.46,
+        10.04,
+        1.96,
+        11.77
+      ],
+      [
+        2.48,
+        10.04,
+        3.46,
+        11.77
+      ],
+      [
+        4.04,
+        10.04,
+        4.45,
+        11.77
+      ]
+    ],
+    "reading": "Wall references below cornice and at base course, corners including left seam estimated. Rectify to 6.288 m span at heights 13.34 and 1.58 m. Opening boxes [left, sill, right, head] in metres adjusted for reveal and alignment. Door base near 2 m supported by laser returns over stoop; basement opening only partially shown.",
+    "controlCheck": "Rectified opening limits projected to marked upper left and lower right: coordinate residuals under 4 px for seven window boxes, up to 8.2 px for entrance including arched head and inferred stoop. Not independent validation."
+  },
+  "caveats": "One dated elevation. The left boundary and grade are partly hidden, the steps and cellar cropped. Stoop run, railing, balcony projection, sash, carved details and cornice depths are estimates. No alley gate, lettering or undocumented side and rear lights. Flat viewer ground."
+}

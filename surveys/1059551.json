@@ -1,0 +1,198 @@
+{
+  "bin": 1059551,
+  "tile": [
+    4826,
+    6154
+  ],
+  "feature": 36278810,
+  "ring": [
+    [
+      9261,
+      -24040
+    ],
+    [
+      9286,
+      -24026
+    ],
+    [
+      9326,
+      -24100
+    ],
+    [
+      9321,
+      -24103
+    ],
+    [
+      9323,
+      -24107
+    ],
+    [
+      9310,
+      -24114
+    ],
+    [
+      9308,
+      -24110
+    ],
+    [
+      9294,
+      -24118
+    ],
+    [
+      9276,
+      -24086
+    ],
+    [
+      9284,
+      -24082
+    ]
+  ],
+  "bbl": 1019660067,
+  "address": "140 Morningside Avenue, Manhattan",
+  "identity": "St. Joseph of the Holy Family. The church POI and the 401 point are inside the polygon; 140 is near the Morningside Avenue return. The city outline for 140 Morningside, BIN 1059551, repeats the offset west wing and short rear projection. Matching the individual polygon inside a grouped map feature selects that record, not its neighbors. Front faces West 125th Street (centerline about 17 m out).",
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. Local x along West 125th Street from the left corner; d inward. Heights in metres over the median of 62 class 2 returns at 0<x<12.97 and −6<d<−0.5 (10th–90th percentiles 8.17–8.32). Rendered grade −0.68.",
+    "ground": 8.23,
+    "validation": "Class 1 returns; robust least squares with Cauchy scale 0.12 m. Reserve (floor(x)+floor(d)) mod 5 = 0 for checks before refitting on all. Each check gives training count, holdout count, median absolute error in metres and holdouts within half a metre. These test only the stated patches and not trim, boundary choices or transitions.",
+    "nave": [
+      11.3353,
+      0.4646,
+      6.2518,
+      -0.0065
+    ],
+    "naveCheck": "0.45<x<12; 3<d<25. Height a−b|x−c−e·d|. Training [11.3335,0.4634,6.2515,−0.0066]; 423 / 111 / 0.049 / 111.",
+    "crossing": [
+      13.867,
+      0.5616,
+      6.1497,
+      14.0537,
+      0.9773,
+      30.0229
+    ],
+    "crossingCheck": "0.45<x<4 or 8<x<12; 25.7<d<34.2. Greater of transverse and longitudinal gables (a−b|x−c| and e−f|d−g|). Training [13.8934,0.5697,6.1194,13.9456,0.9312,30.0801]; 107 / 27 / 0.061 / 27.",
+    "apse": "2<x<10; 33<d<38. Replace b|x−c| with hypot(b(x−c), k·max(0,d−start)), holding the longitudinal crossing parameters fixed. Training k=0.930 and start=35.77; 68 / 20 / 0.112 / 19, conditional on the neighboring fit. Final k=1.2412 and start=35.99. The model facets this fan across the rear step.",
+    "wing": "−3.9<x<−0.7. Two sheds: d=22–28.4, h=8.535+0.283x (37 / 9 / 0.051 / 9); d=28.5–37, h=5.904+0.097x (52 / 11 / 0.059 / 11).",
+    "caps": "Circular approximations h=a−b·radius for high clusters above 15 m. At 3<x<9, −3<d<3: center (6.21,0.11), a=19.84, b=1.03 (33 / 6 / 0.212 / 5); a single 21.57 m return near (6.41,0.21) is above the roof fit. At 4<x<8, 28<d<32: center (6.17,30.18), a=16.80, b=0.73 (14 / 5 / 0.092 / 5). Small samples, especially at the rear."
+  },
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:St._Joseph_of_the_Holy_Family.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2013-08-11",
+      "size": [
+        960,
+        795
+      ],
+      "sha256": "70fb120587d8212063e56f73024d5d9ae4f7881c77391e99a45d07de22112320",
+      "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+      "observed": "View across West 125th Street toward the northwest. Three brick archways; red doors and glazed transoms flank the deeper central entry. Recessed arch with a figure above it. Square tower with arched louvers below dark square panels, pale pyramidal roof and cross. Morningside return shows a narrow round-headed light followed by six larger stained windows with horizontal bars, brick piers, stepped roof and a high louvered cap. A cross stands on the back gable above an oculus and three tall arches. Traffic light, people, vehicles and tree screen parts of the steps, base and far end.",
+      "planes": "Fitted the two wings together, the projecting tower separately and the long return separately. Controls from lower left, lower right, upper right, upper left for front and tower. Local rectangles 12.97 × 8.23 and 4 × 17.57 m respectively. The return starts at the upper left, then clockwise: d=0–25.55 with eaves at 8.22 and 8.28 m. Grade and hidden corners estimated.",
+      "frontControlsPx": [
+        [
+          64,
+          741
+        ],
+        [
+          338,
+          752
+        ],
+        [
+          339,
+          439
+        ],
+        [
+          68,
+          490
+        ]
+      ],
+      "towerControlsPx": [
+        [
+          119,
+          744
+        ],
+        [
+          206,
+          748
+        ],
+        [
+          211,
+          135
+        ],
+        [
+          126,
+          164
+        ]
+      ],
+      "returnControlsPx": [
+        [
+          347,
+          436
+        ],
+        [
+          810,
+          514
+        ],
+        [
+          811,
+          710
+        ],
+        [
+          350,
+          753
+        ]
+      ],
+      "archMarksPx": [
+        [
+          105,
+          538
+        ],
+        [
+          291,
+          517
+        ],
+        [
+          161,
+          600
+        ],
+        [
+          161,
+          442
+        ],
+        [
+          171,
+          260
+        ],
+        [
+          372,
+          534
+        ],
+        [
+          445,
+          524
+        ],
+        [
+          530,
+          534
+        ],
+        [
+          610,
+          541
+        ],
+        [
+          674,
+          550
+        ],
+        [
+          735,
+          556
+        ],
+        [
+          783,
+          565
+        ]
+      ],
+      "check": "Projected packed wall triangles onto each plane. Raised west door head from 6.31 to 6.47 m, reducing the vertical discrepancy from 5.1 px to 0.1 px. Two wing and three tower arch apexes within 5 px. Seven return arch heights and centers fitted through the marks; agreement within 1 px in that rectification is not an independent accuracy test."
+    }
+  ],
+  "caveats": "2013 appearance. Door leaves, panes, figure niche (shown as dark glazing), brick detailing and trim simplified. Stair count, projection and return pier depths inferred; no modeled fence, sculpture, small roof vents or flues. Rear gable and upper lantern approximate; west wall, sheds and apse not seen in this view. Absolute grade variation suppressed."
+}

@@ -1,0 +1,153 @@
+{
+  "bin": 1055048,
+  "tile": [
+    4826,
+    6154
+  ],
+  "feature": 2488784840,
+  "ring": [
+    [
+      10047,
+      -21668
+    ],
+    [
+      9997,
+      -21696
+    ],
+    [
+      9977,
+      -21662
+    ],
+    [
+      10028,
+      -21633
+    ]
+  ],
+  "bbl": 1018250036,
+  "address": "102 West 116th Street, Manhattan",
+  "identity": "Masjid Malcolm Shabazz. Paul Lowry describes looking south on West 116th Street. Mosque entrance lettering at right and the 102 B sign, the open street at left and the much taller neighbor immediately west at right identify the 25.94 m northwest-facing edge. The laser cloud independently resolves a spherical cap on this shell.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Malcolm_Shabazz_Mosque.jpg",
+      "credit": "Paul Lowry",
+      "date": "2009-03-29",
+      "license": "CC BY 2.0",
+      "size": [
+        960,
+        643
+      ],
+      "sha256": "253a7e27f4d5580f59d1e80acb4d3d53e20581397abf2057d8cfbc7947f3ce91",
+      "observed": "Five pairs of segmental windows, three vertical lights each; yellow panels above each arch and six projecting, horizontally ribbed red piers over darker brick. Box units sit low on the left of each lower window. Mixed projecting fascias over shop glass; mosque entrance at far right. Ribbed dark teal globe with a narrow gold point above the roof.",
+      "marksPx": [
+        [
+          50,
+          184
+        ],
+        [
+          898,
+          192
+        ],
+        [
+          946,
+          572
+        ],
+        [
+          0,
+          595
+        ],
+        [
+          149,
+          241
+        ],
+        [
+          137,
+          351
+        ],
+        [
+          490,
+          241
+        ],
+        [
+          490,
+          266
+        ],
+        [
+          490,
+          309
+        ],
+        [
+          490,
+          352
+        ],
+        [
+          490,
+          375
+        ],
+        [
+          490,
+          423
+        ],
+        [
+          826,
+          422
+        ],
+        [
+          186,
+          453
+        ],
+        [
+          410,
+          455
+        ],
+        [
+          585,
+          452
+        ],
+        [
+          708,
+          450
+        ],
+        [
+          838,
+          449
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "axes": [
+      3.04,
+      8,
+      12.97,
+      17.94,
+      22.9
+    ],
+    "tiers": [
+      [
+        5.48,
+        7.15,
+        8.07
+      ],
+      [
+        9.68,
+        11.32,
+        12.24
+      ]
+    ],
+    "roof": 13.19,
+    "parapet": 14.43,
+    "dome": [
+      16.185,
+      9.106,
+      19.396,
+      5.255
+    ],
+    "laser": "USGS NYC returns, metres from left front along and behind wall, heights above 6.46 m median of 198 class-2 points 1–6 m in front. Main deck median 19.65 m absolute (574 returns, inset 1 m, depths 1–14 m, excluding dome); 65 front-edge points median 20.89 m. Rear projection 35 returns median 22.36 m. Robust sphere fit on 164 returns over 27 m at x 10–23, depth 2–15 m: center x/depth/height then radius; 0.045 m median absolute radial residual, 0.141 m at p95.",
+    "projection": "Planar fit from the first four marks (parapet and estimated base) to 25.94 × 14.43 m. Subsequent marks: left upper and lower crowns, central upper crown, spring, sill, lower crown, spring, sill, right lower sill and canopy breaks. Projected outline comparison narrowed arches and eased outer axes inwards."
+  },
+  "caveats": [
+    "Street reading is for 2009; fascia blocks, entrances behind parked cars and shop partitions are approximate and unlettered.",
+    "The measured globe is off center on the lot, unlike its appearance from the street. Dome ribs, point height and the unseen lower support are inferred. The planar wall registration does not constrain that setback.",
+    "Sides and rear are plain; follow the individual mapped shell rather than extending over adjoining low returns."
+  ]
+}

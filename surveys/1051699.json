@@ -1,0 +1,71 @@
+{
+  "bin": 1051699,
+  "tile": [
+    4826,
+    6155
+  ],
+  "feature": 35833470,
+  "ring": [
+    [
+      9776,
+      -17789
+    ],
+    [
+      9822,
+      -17764
+    ],
+    [
+      9854,
+      -17822
+    ],
+    [
+      9808,
+      -17848
+    ]
+  ],
+  "bbl": "1016240011",
+  "address": "137 East 96th Street, Manhattan",
+  "identity": "Saint Francis de Sales Catholic Church. The filename says 135; both the church POI and 137 point on the map lie at (9815, −17806) inside the matched shell for 137 East 96th. The 135 point lies on the adjacent narrow part at left. The stepped street silhouette, low neighbor to right, tower beyond, paired scan peaks and camera direction support the church identification. The first 23.70 m edge faces East 96th, 14.9 m from its centreline. Commons camera (40.785900, −73.951300) is about 27.5 m out and 30.7 m along that edge, roughly 6 m farther right than the fitted pose.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Francis_de_Sales_RCC_135_E96_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2020-08-30",
+      "license": "CC BY 4.0",
+      "size": [
+        960,
+        720
+      ],
+      "sha256": "550efaa3a401c8d414c805261b6a5a3873ad10d9c12759bdc34fa75c5de6f848",
+      "observed": "Facing north across 96th Street, looking slightly along the wall from the right. Light stone, two pairs of tall round columns flanking a single deep arch with subdivided glass and a central round-headed light. Smaller pedimented rectangular windows on both sides. Dentils, balustrade with relief blocks, oculus in the pediment and high cross. Lower cross on a rounded porch crest, red doors and copper-colored curved projections. Openings below landing; stairs descend to each side. Tree at left and scaffolding across most of the base.",
+      "projection": [
+        [
+          543.61618,
+          135.37979,
+          -698.92552,
+          5879.95172
+        ],
+        [
+          -188.44937,
+          -632.07905,
+          -516.24222,
+          20524.4333
+        ],
+        [
+          -0.341835,
+          0.268024,
+          -0.900728,
+          33.25527
+        ]
+      ],
+      "reading": "Pinhole fit, image centre (480,360), camera height constrained to at most 2.1 m, projecting local [x,height,out,1] to homogeneous pixels. Corners, apex, rail, crest and column controls approximate. Mesh overlay led to raising the oculus and cross and nudging the right light. Rechecked oculus (434,151), central arch head (436,231), high cross (430,52), right sill and head (626,332; 623,247), hood tips (270,258; 618,191), crest (411,375) and landing (389,571). Median point offset 3.0 px, max 5.7 px. Initial right hood tip misread at (628,192), corrected on enlargement. Alignment check, not independent precision."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "x along first edge, d inward in metres. Grade 21.32 m, median of 60 class 2 returns at x 0–23.695, d −6 to 0. From first to last 4 m the medians fall from 22.19 to 20.895 m. Flat display sidewalk.",
+    "roof": "Classes 1 and 17, d 9–22 m. Fit height versus x by soft L1 loss, scale 0.08 m. Leave one of five equal depth bands out in turn. Left x 1–11: 397/400 within 0.5 m, median absolute error 0.072 m. Right x 13–22: 350/359 within 0.5 m, median 0.058 m. Full fits 20.300 + 0.704x and 35.850 − 0.703x intersect at x 11.05 near 28.08 m. Five higher samples 28.60–29.08 near d 10 and 22 modeled as low blocks.",
+    "ends": "At x 9–15 the front hip 13.25 + 1.58d and rear hip 62.4 − 1.5d are within 0.5 m on 61/69 samples at d 5.7–8.4 and 74/76 at d 23.8–27.4, without holdout. Front edge groups near 19.9, 22 and 22.9 m; two points around 25 m at x 11. Symmetric front gable and cross centered on map span, not the offset ridge."
+  },
+  "caveats": "The photo cannot resolve all the doors or supports behind scaffolding. Red leaves, grille, stair widths and count, relief, bay depth and repeated left details inferred. Street grade flattened, steps shortened. Scaffolding omitted. Plain sides and back; small ridge blocks, parapet and transitions between roof planes simplified."
+}

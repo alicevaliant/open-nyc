@@ -1,0 +1,260 @@
+{
+  "bin": 1051438,
+  "tile": [
+    4826,
+    6155
+  ],
+  "feature": 35833540,
+  "ring": [
+    [
+      9107,
+      -18161
+    ],
+    [
+      9130,
+      -18148
+    ],
+    [
+      9162,
+      -18207
+    ],
+    [
+      9140,
+      -18220
+    ],
+    [
+      9134,
+      -18209
+    ],
+    [
+      9145,
+      -18203
+    ],
+    [
+      9142,
+      -18197
+    ],
+    [
+      9138,
+      -18197
+    ],
+    [
+      9133,
+      -18194
+    ],
+    [
+      9132,
+      -18188
+    ],
+    [
+      9135,
+      -18183
+    ],
+    [
+      9133,
+      -18180
+    ],
+    [
+      9121,
+      -18186
+    ]
+  ],
+  "bbl": 1016020007,
+  "address": "7 East 96th Street, Manhattan",
+  "identity": "Ogden Codman, Jr. House. Dated Commons caption locates No. 7 between Fifth and Madison. The odd side of East 96th runs east along the 11.96 m edge, with a narrow break before brick at left and taller flush neighbor at right. The tile shell matches the city BIN, BBL, 1913 date and address; three laser highs near 18 m on the curb line correspond to the three dormers.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Ogden_Codman,_Jr._House_7_East_96th_Street_from_east.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2014-08-06",
+      "license": "CC BY-SA 4.0",
+      "sha256": "b25ca9049a9ac97957865dbe95d8e7068b9920af9f198fdcd348a42cd7b0da09",
+      "size": [
+        960,
+        1131
+      ],
+      "observed": "Cream front. Left double timber doors and plaque, two barred lights with dark green shutters. Four grooved consoles carry an iron balcony. Tall divided lights behind it; a curved head at right. Squatter shuttered windows with keys above, dentils, three large arched dormers with radiating bars on grey courses. A tree obscures much of the left and middle.",
+      "controlsPx": [
+        [
+          110,
+          1046
+        ],
+        [
+          838,
+          1067
+        ],
+        [
+          165,
+          238
+        ],
+        [
+          794,
+          171
+        ]
+      ],
+      "reading": "Planar controls at left and right feet then 15 m cornice ends. Pier offsets and projected trim introduce parallax.",
+      "checkPx": [
+        [
+          190,
+          832
+        ],
+        [
+          322,
+          832
+        ],
+        [
+          418,
+          843
+        ],
+        [
+          495,
+          843
+        ],
+        [
+          635,
+          844
+        ],
+        [
+          727,
+          844
+        ],
+        [
+          637,
+          992
+        ],
+        [
+          727,
+          993
+        ],
+        [
+          630,
+          404
+        ],
+        [
+          705,
+          402
+        ],
+        [
+          627,
+          273
+        ],
+        [
+          704,
+          267
+        ],
+        [
+          428,
+          292
+        ],
+        [
+          501,
+          286
+        ]
+      ],
+      "projection": "Gate, center and right barred heads; right barred sill, right upper sill and head, center upper head. Packed jamb vertices under the planar fit within 4.9 px of these 14 marks; checks the reading, not an independent error estimate. Lowered balcony spring to follow the right transom."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT, levels 0–8. x in metres from west jamb along curb, d inward. Class 2 at 0<x<11.957 and -5<d<-0.7: 63 samples, median 24.36 m; one level datum.",
+    "eave": 15,
+    "flat": 21.21,
+    "bridge": 21.14,
+    "bow": 14.22,
+    "west": 17.59,
+    "east": 20.44,
+    "cap": 23.01,
+    "box": 23.73,
+    "validation": "Class 1 or 17; rows [zone,x0,x1,d0,d1,train,test,test median absolute error m,within 0.5 m]. Test floor(2d) mod 5 = 0 for lengths over 3 m, otherwise floor(5x) mod 5 = 0. Predict median or robust line (soft L1 scale 0.06 m); refit with all returns. Slope h = 17.138 + 0.651d. Lip near d = -0.5 clusters at h = 15.0. Weak box estimate (one test point).",
+    "zones": [
+      [
+        "slope",
+        0.6,
+        11,
+        1.9,
+        4.65,
+        76,
+        10,
+        0.077,
+        10
+      ],
+      [
+        "flat",
+        0.6,
+        11,
+        5.2,
+        10.5,
+        104,
+        39,
+        0.04,
+        32
+      ],
+      [
+        "bridge",
+        6.4,
+        8.9,
+        11,
+        22.8,
+        58,
+        11,
+        0.055,
+        10
+      ],
+      [
+        "bow",
+        4,
+        5.3,
+        16.5,
+        20.7,
+        15,
+        3,
+        0.12,
+        2
+      ],
+      [
+        "west",
+        0.6,
+        5.2,
+        26,
+        30,
+        44,
+        4,
+        0.275,
+        3
+      ],
+      [
+        "east",
+        6.3,
+        8.6,
+        23.5,
+        30,
+        34,
+        8,
+        0.085,
+        7
+      ],
+      [
+        "cap",
+        9,
+        11.5,
+        26.5,
+        29.5,
+        10,
+        8,
+        0.025,
+        8
+      ],
+      [
+        "box",
+        9,
+        11.5,
+        13,
+        15,
+        8,
+        1,
+        0.505,
+        0
+      ]
+    ]
+  },
+  "caveats": "Repeated format behind foliage extrapolates the exposed right bay. Plaques unlettered. Depths and scrolls approximate. Roof breaks interpolate between samples; mixed returns behind west slope and around the light court. No rear-facade extrapolation."
+}

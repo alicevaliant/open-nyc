@@ -1,0 +1,114 @@
+{
+  "bin": 5161873,
+  "tile": [
+    4817,
+    6168
+  ],
+  "feature": 2462422840,
+  "ring": [
+    [
+      -26761,
+      35034
+    ],
+    [
+      -26752,
+      35021
+    ],
+    [
+      -26770,
+      35009
+    ],
+    [
+      -26779,
+      35023
+    ]
+  ],
+  "bbl": "5044440001",
+  "address": "Voorlezer's House, Arthur Kill Road, Staten Island",
+  "identity": "The file identifies the house and links to OSM way 246242284. Its map feature 2462422840 matches only this BIN and lot. Arthur Kill Road runs along the short side; the asymmetric laser profile and right-hand ridge stack match the view. No numbered address in the footprint record.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Vorleezer-house.jpg",
+      "sha256": "80171196f57bfaad286ec2fea9655bbd275a6f7733b75fc1760a8a166e214785",
+      "credit": "Dmadeo",
+      "date": "2007-12-03",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        720
+      ],
+      "observed": "Across Arthur Kill Road, a nearly square oxblood clapboard front. Three ivory-cased lights over a plank door and two more lights. Lower portions shuttered. Left gable with small high and low openings and a long rising diagonal. The front roof sweeps outward above a very shallow eave. Narrow brick stack on the right."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "Metres from ring[0], x along the front, z toward Arthur Kill Road. Median of 15 class 2 samples between x=0.5..6.65, z=0.3..1.8: 3.88 m. Roof offsets from this grade.",
+    "ground": 3.88,
+    "method": "Non-ground points at 0<x<5.8. Soft L1 (0.06 m scale), held out by ordered sample number modulo 5, rotating through all folds. Both fits include a shallow transverse sag q=(x-3.4)^2. Coefficients below refit to all samples.",
+    "front": "-5.37<z<-0.2: 5.479 - 0.2773 z + 0.0425 z² + 0.01068 q. 76 points; median absolute prediction error 0.042 m; 75 within 0.5 m.",
+    "back": "-10<z<-5.95: 12.535 + 0.7773 z + 0.0389 (x-3) + 0.01588 q. 54 points; median absolute prediction error 0.036 m; all within 0.5 m.",
+    "transition": "Blend at z=-5.47. Three isolated returns at x=5.93..6.02 near ridge reach 8.82, 9.29 and 9.40 m; stack cap estimated at 9.36 m.",
+    "control": "Full preview, pixels from top left. Wall quadrilateral clockwise from top left to 7.156 by 5.53 m rectangle using extrapolated front eave. Outer casing boxes upper L–R, then lower L–R.",
+    "quad": [
+      [
+        312,
+        267
+      ],
+      [
+        705,
+        269
+      ],
+      [
+        732,
+        576
+      ],
+      [
+        328,
+        618
+      ]
+    ],
+    "boxes": [
+      [
+        395,
+        322,
+        435,
+        405
+      ],
+      [
+        473,
+        321,
+        513,
+        402
+      ],
+      [
+        605,
+        321,
+        641,
+        397
+      ],
+      [
+        384,
+        469,
+        457,
+        592
+      ],
+      [
+        482,
+        461,
+        521,
+        542
+      ],
+      [
+        616,
+        456,
+        651,
+        533
+      ]
+    ],
+    "comparison": "The initial casing outlines were wide by as much as 3.32 px. After tightening, each upper left and lower right of the packed ivory outer bounds is within 0.66 px per axis on the assumed wall plane. This checks the fit to the marks, not an independent validation or trim depth."
+  },
+  "caveats": [
+    "The sidewalk in the model stays level. Actual ground drops behind the house (about 2 m); the white basement exposure cannot be carried through without changing the terrain.",
+    "Gable opening depths, diagonal construction, boards, small hardware and shingle spacing estimated. Right and rear openings unknown. No wreath or other transient decorations."
+  ]
+}

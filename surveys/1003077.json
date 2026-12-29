@@ -1,0 +1,140 @@
+{
+  "bin": 1003077,
+  "tile": [
+    4824,
+    6159
+  ],
+  "feature": 2418222120,
+  "ring": [
+    [
+      1186,
+      -1241
+    ],
+    [
+      1191,
+      -1257
+    ],
+    [
+      1147,
+      -1273
+    ],
+    [
+      1145,
+      -1266
+    ],
+    [
+      1155,
+      -1263
+    ],
+    [
+      1152,
+      -1253
+    ]
+  ],
+  "bbl": "1002360021",
+  "address": "149 Mulberry Street, Manhattan",
+  "identity": "City tile match to BIN 1003077 and lot 1002360021 on the west side of Mulberry. Commons names the number; its westward view is consistent with the 7.59 m front between a taller neighbor on the left and a lower one at right. The city record gives 2½ floors. The two high patches in the laser returns on the front pitch support the attic reading.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:149-Mulberry.jpg",
+      "credit": "Americasroof",
+      "date": "2009-04-01",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "size": [
+        500,
+        665
+      ],
+      "sha256": "799682e350ad4b96e483d329908a807cba9f828e03b0a39512113214b75efbfd",
+      "observed": "The upper brick wall has three double-hung sash, pale sills and shallow raised lintels. Two white gabled dormers with arched sash and horizontal cheek boards rise just above the gutter. Downspout at right. Below are a deep entrance at left and two tall lights, obscured by merchandise, vehicles and pedestrians.",
+      "dateNote": "Commons lists April 1; EXIF records March 31, 2009 at 18:29.",
+      "corners": [
+        [
+          31,
+          178
+        ],
+        [
+          414,
+          100
+        ],
+        [
+          434,
+          649
+        ],
+        [
+          8,
+          627
+        ]
+      ],
+      "controls": [
+        [
+          1.46,
+          7.7,
+          92,
+          222
+        ],
+        [
+          3.83,
+          7.73,
+          205,
+          201
+        ],
+        [
+          6.16,
+          7.7,
+          330,
+          181
+        ],
+        [
+          1.46,
+          5.64,
+          88,
+          325
+        ],
+        [
+          3.83,
+          5.67,
+          204,
+          308
+        ],
+        [
+          6.16,
+          5.67,
+          333,
+          294
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "photo": "Planar projection of the brick face between the 8.88 m gutter and estimated grade behind cars. Controls are x and height in metres, then column and row in pixels at the heads and sills. Correcting the hidden lower left corner from column 19 to 8 and checking the six marks put all three sash within two pixels. Dormer peaks near (148,43) and (285,10) are off this plane and adjusted separately for recession.",
+    "laser": "USGS NY_NewYorkCity EPT. 30 class-2 returns 1–6 m in front of the wall: median 8.285 m. Heights relative to this median. Main roof section [inward depth, height] in metres; clipped to tapered party walls and raised over two dormers. Comparing this profile including the dormer caps with 241 returns at x=1–7 and depth 0.7–12.8 m gives median absolute discrepancy 0.105 m; 227 within 0.5 m. In-sample check, not validation of hidden detail.",
+    "section": [
+      [
+        0,
+        8.88
+      ],
+      [
+        4.35,
+        12.29
+      ],
+      [
+        6.74,
+        13.04
+      ],
+      [
+        9,
+        12.15
+      ],
+      [
+        12.94,
+        9.04
+      ]
+    ],
+    "rear": "Beyond depth 13.35 m, 14 points at left and 23 at right have medians 9.445 and 5.335 m respectively. 24 points farther back on the narrow leg have median 4.78 m."
+  },
+  "caveats": [
+    "The dated ground-floor view differs from the existing storefront overlay. That layer is retained unchanged; no entrance, stoop or replacement sign projects through it.",
+    "Dormer depths, trim profiles, wall colors and boundaries of rear roof steps are approximate. Rear fenestration is unknown."
+  ]
+}

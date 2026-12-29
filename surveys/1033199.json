@@ -1,0 +1,234 @@
+{
+  "bin": 1033199,
+  "tile": [
+    4825,
+    6155
+  ],
+  "feature": 36193480,
+  "ring": [
+    [
+      4968,
+      -18569
+    ],
+    [
+      4943,
+      -18525
+    ],
+    [
+      4977,
+      -18505
+    ],
+    [
+      4980,
+      -18511
+    ],
+    [
+      4986,
+      -18507
+    ],
+    [
+      4989,
+      -18511
+    ],
+    [
+      5007,
+      -18501
+    ],
+    [
+      5027,
+      -18535
+    ]
+  ],
+  "bbl": 1012340061,
+  "address": "552 West End Avenue, Manhattan",
+  "identity": "NYC footprint and address record: BIN 1033199, BBL 1012340061, 552 W END AVE. The tile matcher identifies the 22.904 m West End Avenue frontage on the southeast corner of West 87th Street within a grouped 23 m feature. The photographer describes looking south across that intersection. The offset gable, rising second ridge and unequal low side roofs in the view agree with the scanned massing.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:St.Ignatius_of_Antioch_Episcopal_Church,_New_York_City_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2011-02-03",
+      "license": "CC0 1.0",
+      "sha256": "5b2838bc6fd777522fe8311dbb2fde1e74e9a413c4253d6253bf42f21166ef66",
+      "size": [
+        500,
+        664
+      ],
+      "observed": "From across West 87th: rough, pale coursed stone with a continuous low string above a dark fence. A broad pointed window high on the blank gable reads as six lights in three pairs, round tracery above; two narrow slots and a cross at the crest. A second gable and cross rise behind. Below and left is a three-light opening with a crenellated return. Two pairs of smaller pointed windows on West 87th, the higher tier set well back. A lower right wing has a steep roof return, small gabled projections, a tall window and the top of a portal. The tree, cars and frame hide much of the base.",
+      "wallControlsXYuv": [
+        [
+          0,
+          11.1,
+          136,
+          365
+        ],
+        [
+          3.5,
+          18.57,
+          223,
+          196
+        ],
+        [
+          8.9,
+          21.99,
+          309,
+          166
+        ],
+        [
+          14.18,
+          18.58,
+          386,
+          273
+        ],
+        [
+          14.18,
+          13.08,
+          392,
+          382
+        ],
+        [
+          0,
+          2.2,
+          135,
+          622
+        ],
+        [
+          14.18,
+          2.2,
+          397,
+          622
+        ]
+      ],
+      "windowControlsPx": [
+        [
+          160,
+          546
+        ],
+        [
+          205,
+          545
+        ],
+        [
+          182,
+          431
+        ],
+        [
+          186,
+          366
+        ],
+        [
+          273,
+          455
+        ],
+        [
+          355,
+          466
+        ],
+        [
+          313,
+          262
+        ],
+        [
+          279,
+          318
+        ],
+        [
+          290,
+          344
+        ],
+        [
+          308,
+          220
+        ],
+        [
+          310,
+          188
+        ],
+        [
+          402,
+          598
+        ],
+        [
+          430,
+          597
+        ],
+        [
+          415,
+          439
+        ],
+        [
+          476,
+          581
+        ],
+        [
+          475,
+          557
+        ]
+      ],
+      "aisleControlsXYuv": [
+        [
+          0,
+          11.1,
+          136,
+          365
+        ],
+        [
+          -8.35,
+          11.1,
+          5,
+          411
+        ],
+        [
+          -8.35,
+          2.2,
+          3,
+          625
+        ],
+        [
+          0,
+          2.2,
+          136,
+          622
+        ]
+      ],
+      "upperControlsXYuv": [
+        [
+          0,
+          17.9,
+          219,
+          211
+        ],
+        [
+          -8.35,
+          17.9,
+          101,
+          269
+        ],
+        [
+          -8.35,
+          2.2,
+          100,
+          623
+        ],
+        [
+          0,
+          2.2,
+          224,
+          623
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. Metres x south along West End Avenue and d inland on West 87th Street.",
+    "grade": "92 class 2 returns in 0≤x<23, −6≤d<−2 give median 21.56 m, 10th to 90th percentiles 21.39 to 21.77 m. Avoid lower area next to wall. Flatten to sidewalk; grade rises along West 87th.",
+    "roof": "Trimmed linear fits give 15.57 + 0.673x and 27.55 − 0.674x forward; 16.85 + 0.677x and 28.74 − 0.681x behind. Adopt peaks 21.55 m at x=8.9 then 22.77 m at x=8.75, with step near d=8.35. Crossing ridge 20.39 m at d=14.93 with pitch 0.675. Lower wings and steep return simplified from sections.",
+    "validation": "Main envelope check (not trim): classes 1 and 17, floor(2d) mod 5 = 0, 0.75≤x<22, 1≤d<29.6 excluding x≥19.4 at d≥17.05 and x≥17.2 at d≥20.3. Median absolute residual 0.081 m, 301/317 within 0.5 m. Descriptive check: the roof breaks were read from the full cloud.",
+    "rectification": "Approximate planar transforms by wall, controls [local horizontal m, elevation m, u, v]; use −d on side walls. Crest, eaves and low course constrain perspective. The main light reads x 6.48–11.49, sill around 8.8, crown 17.51; smaller front-left x 1.01–3.02, sill 4.8–4.94, crown 8.96. Side lights centered d≈2.25, 6.1. Depth of reveals, coursing and tracery inferred.",
+    "photoCheck": "Projected packed glazing against the three visible West End Avenue openings: center crown within about 2 px, central sill and three-light left opening within about 4 px. Right edge uncertain behind branches."
+  },
+  "caveats": [
+    "Most of West 87th Street and the rear elevation lie outside this view. Only the forward part of the side wall has fitted openings.",
+    "Right wing cropped and obscured. Its lower portal, glazing, dormer shapes, ironwork and stone texture are schematic. No temporary items, tree or parked vehicles inferred from the photograph.",
+    "Upper wall joints, parapets and small rear projection simplified. Road slope and basement level not reconstructed."
+  ]
+}

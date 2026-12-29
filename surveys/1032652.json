@@ -1,0 +1,187 @@
+{
+  "bin": 1032652,
+  "tile": [
+    4825,
+    6155
+  ],
+  "feature": 36204140,
+  "ring": [
+    [
+      4430,
+      -17457
+    ],
+    [
+      4459,
+      -17440
+    ],
+    [
+      4472,
+      -17464
+    ],
+    [
+      4469,
+      -17466
+    ],
+    [
+      4484,
+      -17493
+    ],
+    [
+      4474,
+      -17499
+    ],
+    [
+      4471,
+      -17494
+    ],
+    [
+      4462,
+      -17499
+    ],
+    [
+      4453,
+      -17484
+    ],
+    [
+      4447,
+      -17488
+    ]
+  ],
+  "bbl": 1012280005,
+  "address": "251 West 80th Street, Manhattan",
+  "identity": "All Angels' Church. Commons identifies the church and street number; the OSM church way 269318057 at the same address matches this ten-corner city plan. West 80th runs about 8.7 m in front of the 15.21 m wall. The high gable to the right and two lower dormers on the left coincide with the three distinct peaks in the first metre of laser returns.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:All_Angels_Episcopal_Church,_251_W80_Manhattan,_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2010-11-06",
+      "license": "CC0 1.0",
+      "size": [
+        500,
+        647
+      ],
+      "sha256": "71f979f4258e9bd42d7f86f6e899e97238efae53093623cf1fb2abd5769ac95f",
+      "observed": "Oblique view along West 80th, with the left side nearest. Pink brick, pale corner blocks and striped base. Steps to a deep left arch, a notice case and small window, then three lower lights with a carved panel above. Two tall arched windows on the left below two shorter windows and two curled dormers in slate. At right a much larger shallow pointed arch contains three vertical lights, cusped divisions and a solid horizontal band. Three more upper lights, a slit and a cross on the raised gable. Low iron fence; branches and a banner obscure portions of the windows.",
+      "controlsPx": [
+        [
+          101,
+          114
+        ],
+        [
+          413,
+          246
+        ],
+        [
+          474,
+          583
+        ],
+        [
+          86,
+          656
+        ]
+      ],
+      "checksPx": [
+        [
+          1.14,
+          9.1,
+          137,
+          310
+        ],
+        [
+          2.86,
+          9.1,
+          191,
+          315
+        ],
+        [
+          4.76,
+          9.1,
+          238,
+          328
+        ],
+        [
+          6.56,
+          9.1,
+          283,
+          337
+        ],
+        [
+          2.0,
+          10.24,
+          159,
+          276
+        ],
+        [
+          5.66,
+          10.24,
+          261,
+          304
+        ],
+        [
+          6.44,
+          12,
+          271,
+          266
+        ],
+        [
+          4.9,
+          4.7,
+          252,
+          459
+        ],
+        [
+          6.6,
+          4.7,
+          295,
+          460
+        ],
+        [
+          1.87,
+          5.14,
+          158,
+          438
+        ],
+        [
+          13.46,
+          6,
+          421,
+          435
+        ],
+        [
+          13.13,
+          16.27,
+          382,
+          221
+        ],
+        [
+          11.36,
+          21.91,
+          339,
+          110
+        ],
+        [
+          11.36,
+          24.13,
+          335,
+          74
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "axis": 11.36,
+    "left": [
+      2.0,
+      5.66
+    ],
+    "roof": 21.02,
+    "frame": "Metres right, depth inward from street left. Heights relative to 20.11 m, the median of 56 class 2 returns across the width from 1 to 6 m in front of the wall (5th–95th percentile 19.83–20.32 m).",
+    "source": "USGS NY_NewYorkCity EPT levels 0–8.",
+    "projection": "Controls clockwise from upper left at the 15.6 m cornice datum and at grade. Outer corners extrapolated at the tree and fence. Moved upper left control 12 px up after comparing the first rectification to dormer heights. Checks give fitted wall coordinates and approximate observed pixels, not independent point surveys. The gable peak rectifies to 24.21 m. Dormer caps rectify up to 0.7 m above the scan; follow the scan there.",
+    "scan": "Hold out squares where (floor(x)+2 floor(depth)) mod 5 = 0; predict by remaining median. Central deck x 4–12 d 8–17: 203 samples, 40 withheld, 0.06 m median absolute error, all within 0.5 m. Nearer deck x 1–13 d 3.3–7.5: 130, 23 held, 21.15 m, 0.04 m median error, 20/23 within 0.5. Rear x 3.6–8.8 d 17–23: 79, 17 held, 21.05 m, 0.07 m median error. Front returns climb from the 15.6 m cornice to about 18.5 m at 1.3 m depth and 21.8 m at 2.5 m depth. Two dormers reach 20.2–20.3 m; high right gable returns 23.96 and 24.05 m. Left bulkhead x 0.4–3.2 d 8.4–15 median 24.005 m (54 samples; only 7/12 held within 0.5 m). Rear tip x 8–12 d 24.5–26 median 19.01 m (15 mixed samples)."
+  },
+  "caveats": [
+    "Depicts the 2010 photograph. Trim relief, sash divisions behind the banner, fence spacing and step depth are estimated. No banner, lettering, tree or street furniture reconstructed.",
+    "Bulkhead and rear tip are simplified mixed clusters, not validated planes. Small high returns farther back are unresolved. The exposed side and rear walls are plain."
+  ]
+}

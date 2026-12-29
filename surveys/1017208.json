@@ -1,0 +1,251 @@
+{
+  "bin": 1017208,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 2612569400,
+  "ring": [
+    [
+      4465,
+      -8717
+    ],
+    [
+      4474,
+      -8732
+    ],
+    [
+      4413,
+      -8765
+    ],
+    [
+      4405,
+      -8750
+    ]
+  ],
+  "bbl": "1008670037",
+  "address": "58 Park Avenue, Manhattan",
+  "identity": "City footprint BIN 1017208 on BBL 1008670037 matches the single mapped shell. Tile POI Scandinavia House and house number 58 coincide at [4439,-8741] inside it. The 7.917 m end at Park Avenue lies between the lower 56 and the higher 66 outlines, in the order seen in the photograph. The vertical inscription reads SCANDINAVIA HOUSE.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Scandinavia_House.jpg",
+      "credit": "Mvarick; contrast adjustment by Soerfm",
+      "date": "2006",
+      "license": "Public domain (author release)",
+      "size": [
+        330,
+        704
+      ],
+      "sha256": "69c730394a429c615c44751a6d507b530357ed67160ad4ce281f489bdb12c761",
+      "observed": "Park Avenue looking obliquely from the south. Blue-grey panel grid; five banks of divided windows at left with groups of projecting dark horizontal fins above; continuous brighter narrow glazed strip at right, pale transoms, one asymmetrical vertical division. White vertical inscription, mast, inset glazing and coloured cross emblems over a thin low hood. Commons describes 2006; EXIF says 2005-11-05, first uploaded 2006-04-25. The preview includes a 2016 contrast adjustment."
+    }
+  ],
+  "fit": {
+    "rear": [
+      [
+        -1.16429,
+        30.97013
+      ],
+      [
+        6.52003,
+        31.35822
+      ]
+    ],
+    "terrace": 26.12,
+    "lip": 26.87,
+    "penthouse": 30.7,
+    "yard": 4.94,
+    "cone": [
+      4.85,
+      14.85,
+      1.86,
+      39.25,
+      0.84
+    ],
+    "windows": [
+      [
+        4.25,
+        7.8,
+        4,
+        4216412
+      ],
+      [
+        10.52,
+        12.7,
+        3,
+        8626590
+      ],
+      [
+        15.44,
+        17.68,
+        3,
+        10073530
+      ],
+      [
+        19.96,
+        21.32,
+        2,
+        11782100
+      ],
+      [
+        23.5,
+        24.99,
+        2,
+        10403019
+      ]
+    ],
+    "shades": [
+      [
+        7.8,
+        10.52,
+        7
+      ],
+      [
+        12.7,
+        15.44,
+        7
+      ],
+      [
+        17.68,
+        19.96,
+        7
+      ],
+      [
+        21.32,
+        23.5,
+        7
+      ],
+      [
+        24.99,
+        26.47,
+        5
+      ]
+    ],
+    "ground": "USGS NY_NewYorkCity EPT. Class 2 across the width, 0.5 to 6 m forward: 56 samples, median 23.21 m, p10–90 23.13–23.29. Model on deck -0.68 m.",
+    "roofCheck": "Metres relative to frontage and grade; rear points [x,d] with d into lot. Use s=x+0.041d along the skewed lot. Class 1 interior samples against level roofs, giving median absolute error and count within 0.50 m: terrace s 0.4–6.6 d 0.8–3.5: 0.03 m, 37/39; continuation s 1.35–2.55 d 5–16.5: 0.07 m, 24/33. Penthouse s 4.3–7 d 7–13: 0.03 m, 34/36; s 3.5–7 d 17–19: 0.03 m, 14/14. Low back s 0.3–3 d 20.3–27.8: 0.04 m, 37/45. Cone [s,d,radius,peak,fall per radial metre]: 30 samples between heights 37 and 40 within s 0–7.68; median absolute residual 0.06 m to peak minus 0.84 times radial distance in s,d. Simplified vertical support. Hood 11 returns 2.5–3.4 m high, more than 0.35 m forward: median 2.98 m. In-sample checks only.",
+    "controlCornersPx": [
+      [
+        81,
+        149
+      ],
+      [
+        254,
+        38
+      ],
+      [
+        249,
+        710
+      ],
+      [
+        41,
+        685
+      ]
+    ],
+    "controls": [
+      [
+        145.5,
+        114.5,
+        3.34,
+        26.47
+      ],
+      [
+        141.0,
+        143.0,
+        3.34,
+        24.99
+      ],
+      [
+        142.0,
+        169.0,
+        3.34,
+        23.5
+      ],
+      [
+        140.0,
+        210.0,
+        3.34,
+        21.32
+      ],
+      [
+        138.5,
+        236.5,
+        3.34,
+        19.96
+      ],
+      [
+        135.5,
+        282.0,
+        3.34,
+        17.68
+      ],
+      [
+        133.5,
+        328.0,
+        3.34,
+        15.44
+      ],
+      [
+        130.5,
+        386.5,
+        3.34,
+        12.7
+      ],
+      [
+        128.0,
+        435.0,
+        3.34,
+        10.52
+      ],
+      [
+        125.5,
+        497.5,
+        3.34,
+        7.8
+      ],
+      [
+        122.0,
+        585.5,
+        3.34,
+        4.25
+      ],
+      [
+        62.5,
+        584.5,
+        0.65,
+        4.25
+      ],
+      [
+        177,
+        363,
+        5.24,
+        13.06
+      ],
+      [
+        187,
+        88,
+        5.24,
+        26.58
+      ],
+      [
+        235,
+        59,
+        7.208,
+        26.395
+      ],
+      [
+        235,
+        312,
+        7.341,
+        14.475
+      ],
+      [
+        235,
+        429,
+        7.394,
+        9.93
+      ]
+    ],
+    "photoCheck": "Planar reprojection on the 7.917 × 26.87 m front from upper left clockwise, grade extrapolated under cars. Controls [u,v,x,height]: right edges of left stacks, left sill, sign blade ends and three right-glass riser positions. Corrected concealed bottom corners and changed transom spacing to be tighter toward the top. Median 0.73 px, maximum 2.99 px on 17 fit marks, not independent validation. Windows [lower,upper,rows,tint]; shades [lower,upper,estimated blade count]."
+  },
+  "caveats": "Single early view. The tree and vehicles obscure much of the entrance: door divisions, frame depths, hood extent, crossed colours and lower glazing partly inferred. Letterforms and fin counts approximate; fabric flags omitted. Laser and photo dates may differ. Small roof projections simplified; sparse southwest samples and mixed returns in the low yard; cone support, rear edge heights and obscured walls not observed."
+}

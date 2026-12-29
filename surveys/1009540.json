@@ -1,0 +1,175 @@
+{
+  "bin": 1009540,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 35567440,
+  "ring": [
+    [
+      1557,
+      -4843
+    ],
+    [
+      1564,
+      -4856
+    ],
+    [
+      1552,
+      -4863
+    ],
+    [
+      1561,
+      -4879
+    ],
+    [
+      1551,
+      -4884
+    ],
+    [
+      1555,
+      -4891
+    ],
+    [
+      1519,
+      -4911
+    ],
+    [
+      1521,
+      -4914
+    ],
+    [
+      1506,
+      -4922
+    ],
+    [
+      1476,
+      -4867
+    ],
+    [
+      1536,
+      -4834
+    ],
+    [
+      1545,
+      -4850
+    ]
+  ],
+  "bbl": "1005740044",
+  "address": "36 Fifth Avenue, Manhattan",
+  "identity": "Commons identifies the Church of the Ascension, New York. The city lot at Fifth and West 10th matches the east-projecting square tower flanked by lower aisles, the long south clerestory, and the tall brick neighbor to camera right. The scan independently locates four pinnacle clusters and a line of buttresses.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Church_of_the_Ascension_by_David_Shankbone_crop.jpg",
+      "credit": "David Shankbone; cropped by Beyond My Ken",
+      "date": "2007-07",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        960,
+        1084
+      ],
+      "sha256": "c4c67d56516428e1f502e3adc246e1cacb25809c1ddbbb79122cb816a4f90883",
+      "observed": "Oblique from southeast: reddish brown masonry. Tower with four narrow pale-framed louvred lights per visible face; blind arches and battlements; square corner piers, steep dark caps with finials. Narrow slit above three pointed front lights and one side light. Coping and capped buttresses divide the south clerestory; trees hide the entrance and most aisle openings."
+    }
+  ],
+  "fit": {
+    "roof": [
+      17.632,
+      0.2372,
+      3.403,
+      0.00452
+    ],
+    "buttresses": [
+      6.95,
+      11.4,
+      15.65,
+      20.1,
+      24.45,
+      28.8,
+      33.1,
+      37.12
+    ],
+    "ground": "USGS NY_NewYorkCity EPT. Median of 39 class 2 returns 1–6 m in front of the 6.68 m tower: 9.29 m (5–95% 9.19–9.43 m). Viewer deck −0.68 m. Local x runs up Fifth from the south corner of the tower; d is depth west.",
+    "roofCheck": "Soft-L1, 0.1 m scale. Held out squares with (floor(x)+floor(d)) mod 5 = 0. Nave h = roof[0] − roof[1] × |x − roof[2]| + roof[3] × d. For x −2.35 to 9.2, d 8 to 36.5, 551 training / 139 holdout, median absolute error 0.066 m, 137 within 0.5 m. Level fits [height m, train, holdout, median error m, within 0.5 m]: south aisle x −7.6 to −4.1 same depth [10.68,193,52,0.085,51]; north aisle x 10.7–14.3 [10.71,201,49,0.102,47]; tower x 0.7–5.9 d 0.9–6 [27.78,50,15,0.04,15]; wing x 15.6–18.3 d 13–35 [3.69,113,30,0.14,29]. Twelve higher returns at the four corners reach 30.55–33.69 m; finial tips at 34.18 m estimated with the photo. South coping depths informed by high returns on the two lines of buttresses.",
+    "photoCheck": "Least squares projective fit using estimated tower tip and shoulder centers, tower foot, six clerestory and two aisle caps. Projected arch peaks overlaid on the preview; after shifting the front trio 0.12 m left, the south apertures 0.27 m west and high side lights 0.33 m west, 8 fitted points give median / max errors of 2.32 / 4.33 px. Not independent tests. Projection rows multiply [x,d,h,1], divide by final row. Controls [x,d,h,u,v].",
+    "projection": [
+      [
+        39.30733,
+        -8.63167,
+        3.90324,
+        632.9054
+      ],
+      [
+        14.04998,
+        20.61964,
+        -30.80483,
+        1054.961
+      ],
+      [
+        0.01410682,
+        0.02059929,
+        0.00712682,
+        1
+      ]
+    ],
+    "controls": [
+      [
+        3.22,
+        -0.08,
+        13.8,
+        711,
+        591
+      ],
+      [
+        1.63,
+        -0.08,
+        11.72,
+        672,
+        649
+      ],
+      [
+        4.81,
+        -0.08,
+        11.72,
+        753,
+        662
+      ],
+      [
+        3.34,
+        -0.08,
+        17.07,
+        711,
+        494
+      ],
+      [
+        -0.11,
+        3.84,
+        13.8,
+        552,
+        598
+      ],
+      [
+        -0.11,
+        3.84,
+        17.07,
+        550,
+        505
+      ],
+      [
+        -2.84,
+        9.505,
+        15.61,
+        395,
+        577
+      ],
+      [
+        -2.84,
+        13.855,
+        15.61,
+        337,
+        606
+      ]
+    ]
+  },
+  "caveats": "Tree cover hides most of the lower façade: entry shadow, sills and the continuation of aisle lights between measured buttresses are inferred. Stained glass, louvre count, finials and stone joints simplified. No photo basis for detailing north or rear walls. Plan skew and small annex jogs approximated; roof test excludes parapets and edge clutter."
+}

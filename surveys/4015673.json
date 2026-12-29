@@ -1,0 +1,118 @@
+{
+  "bin": 4015673,
+  "tile": [
+    4828,
+    6156
+  ],
+  "feature": 37372200,
+  "ring": [
+    [
+      19906,
+      -15959
+    ],
+    [
+      19897,
+      -15949
+    ],
+    [
+      19901,
+      -15946
+    ],
+    [
+      19892,
+      -15935
+    ],
+    [
+      19902,
+      -15926
+    ],
+    [
+      19900,
+      -15924
+    ],
+    [
+      19902,
+      -15918
+    ],
+    [
+      19906,
+      -15914
+    ],
+    [
+      19911,
+      -15914
+    ],
+    [
+      19913,
+      -15916
+    ],
+    [
+      19921,
+      -15909
+    ],
+    [
+      19932,
+      -15921
+    ],
+    [
+      19937,
+      -15917
+    ],
+    [
+      19946,
+      -15927
+    ],
+    [
+      19940,
+      -15932
+    ],
+    [
+      19949,
+      -15943
+    ],
+    [
+      19930,
+      -15959
+    ],
+    [
+      19927,
+      -15966
+    ],
+    [
+      19921,
+      -15967
+    ],
+    [
+      19910,
+      -15956
+    ]
+  ],
+  "bbl": 4008020031,
+  "address": "Steinway Mansion, Queens",
+  "identity": "The map associates OSM way 241856943 with Steinway Mansion. Its outline overlaps the city footprint by 92% in both directions. The selected polygon in grouped feature 37372200 matches BIN 4015673 on BBL 4008020031, year 1858. The smaller projecting bay on the northwest side coincides with the only high tower and entrance, unlike the polygonal return to the southwest.",
+  "fit": {
+    "frame": "Metres along ring[0] to ring[1], across the projecting tower from the northwest. X increases to camera right, Z outward, Y above local grade (-0.68 in the flat model).",
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "ground": 10.82,
+    "groundCount": 48,
+    "groundSample": "Class 2, -5<X<10, 1<Z<7; 5th–95th percentile 10.66–10.92 m.",
+    "roof": "In 0<X<6, -6<Z<0, 83 tower returns between 25.8 and 27 m absolute elevation have median 26.13; 35 above 28 m have median 29.06 and maximum 29.61. Heights relative to grade: 15.31, 18.24, 18.79. Wing medians: left 5.54 m (36 samples -6<X<-1), right 8.62 m (24 samples 7<X<10), both -7<Z<-4. Low rear projection 5.02 m (9 samples 0<X<4, -22<Z<-21).",
+    "check": "Cross roof 12.33−0.77|Z+11.31+0.06X|, median absolute residual 0.09 m, 176 points over 19 m absolute at -7<X<-1 or 6<X<11 and -13.5<Z<-8.5. Longitudinal ridge 12.22−0.56|X−2.93−0.05Z|, median absolute residual 0.20 m for 188 points over 19 m within -1<X<5 and -20<Z<-14 or -10<Z<-6.6. In-sample checks of roof planes, not holdout tests or accuracy estimates for the walls.",
+    "photo": "Approximate perspective in the tower frame: eye (15.05,0.45,23.56), leftward 0.369 rad, elevation 0.263, focal length 1187 px. Four arch centres x=1.80,2.75,3.70,4.65 m at y=13.4 project near (329,259), (363,253), (398,247), (434,241), read about (330,262), (365,260), (400,256), (434,251). Right wing window centres adjusted from 10.45 to 10.85 m to move upper sash from 706 px toward 725; doorway x=6.55 at y=3.0 projects near (543,684) vs (539,678). This is a silhouette and spacing check, not a calibrated camera."
+  },
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Steinway_Mansion.jpg",
+      "credit": "NickCPrior",
+      "date": "2011-02-20",
+      "license": "CC BY-SA 3.0",
+      "sha256": "17bbfcf489c7b57cb0716f5fe552138f0d8824e960888da9d7e6b40ae659734e",
+      "size": [
+        960,
+        960
+      ],
+      "observed": "41st Street view. Four round-headed light sashes in the dark tower, smaller square opening below, projecting belt and a longer hooded sash. Green-edged cornice supported on brackets, faceted lantern with a pale cap. At right two upper windows are visible either side of a tree, a ground door with transom at left, a long sash above a basement slit at right, two hooded windows on the return and two brick stacks. The low foreground structure with a ventilator belongs to a separate mapped part."
+    }
+  ],
+  "caveats": "Foliage, fence and separate foreground building conceal much of the lower tower and left wing. No claim for current condition, rear windows, exact wall thickness, top vent detail or roof intersections. Ground flattened; the camera eye inferred from the photograph differs from the city walk and from the file geotag. Return trim and chimney depths approximate. No changes to neighboring structures."
+}

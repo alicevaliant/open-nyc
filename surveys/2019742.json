@@ -1,0 +1,149 @@
+{
+  "bin": 2019742,
+  "tile": [
+    4830,
+    6148
+  ],
+  "feature": 2778006950,
+  "ring": [
+    [
+      25798,
+      -46354
+    ],
+    [
+      25803,
+      -46318
+    ],
+    [
+      25880,
+      -46329
+    ],
+    [
+      25879,
+      -46337
+    ],
+    [
+      25884,
+      -46337
+    ],
+    [
+      25884,
+      -46333
+    ],
+    [
+      25901,
+      -46336
+    ],
+    [
+      25895,
+      -46377
+    ],
+    [
+      25879,
+      -46374
+    ],
+    [
+      25881,
+      -46360
+    ],
+    [
+      25875,
+      -46359
+    ],
+    [
+      25875,
+      -46365
+    ]
+  ],
+  "bbl": "2033940055",
+  "address": "413 East 241st Street, Bronx",
+  "identity": "St. Barnabas Church, Woodlawn Heights. Lot 2033940055, OSM w277844754, Q7587212; the city and mapped shells overlap 94% / 93%. The 16.45 m entrance end faces Martha Avenue, not the mailing street. Commons camera 40.902022, −73.865714 falls 18.89 m west of this face and 5.70 m right of its centre; the geotag and 92.66° heading locate the view, not precise perspective. The scan puts the pediment at this end and the flat wing at the other.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:St._Barnabas_Church,_The_Bronx_IMG_6741_HLG.jpg",
+      "credit": "Hugo L. González",
+      "date": "2020-05-22",
+      "license": "CC BY-SA 4.0",
+      "sha256": "ab6441c130605c6e2b3c8adb412ffec2552439e74c5c514f14a8cc53d98dae66",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Six buff pilasters with leaf-and-scroll capitals. Three arched wood-framed entries above a broad flight; taller double doors and fanlight at centre. An eight-lobed round light, projecting bracketed cornice, inset circular ornament in the triangular pediment and a cross. Tree crowns conceal most outer bays; a left sill is visible above the doors’ mid-height."
+    }
+  ],
+  "fit": {
+    "front": "Martha Avenue, north to south. Plane fit of central axis, pilaster feet and capitals; grade extrapolated beneath steps. After overlay, widened the central pair from ±1.55 to ±1.71 m and retained tighter flanks. Projected visible pier centres are within about 4 px of the listed marks; trim depth ignored.",
+    "pilasterFeetPx": [
+      [
+        80,
+        493
+      ],
+      [
+        181,
+        493
+      ],
+      [
+        290,
+        493
+      ],
+      [
+        395,
+        495
+      ],
+      [
+        498,
+        495
+      ]
+    ],
+    "capitalsPx": [
+      [
+        108,
+        224
+      ],
+      [
+        192,
+        222
+      ],
+      [
+        287,
+        220
+      ],
+      [
+        372,
+        218
+      ],
+      [
+        456,
+        214
+      ]
+    ],
+    "axisPx": [
+      [
+        235,
+        521
+      ],
+      [
+        239,
+        253
+      ],
+      [
+        240,
+        139
+      ],
+      [
+        240,
+        61
+      ],
+      [
+        240,
+        24
+      ]
+    ],
+    "roof": "USGS NY_NewYorkCity EPT. Median of 118 class 2 returns 2–6 m outside front 45.33 m (p10–90 45.20–45.49); local heights on flat grade. Two interior plane slopes +0.483/−0.492. At depth 3–26 m and x 2–16 m, h = 16.65 − 0.487 |x − 8.95| has median absolute residual 0.055 m over 816 class 1 points, 812 within 0.25 m, in sample. Centre moved 0.73 m left onto the mapped nave axis. Front outer and ridge bands 14.27 and 17.19 m, highest central point 18.79 m. Nave ends near depth 27.4 m, with lower 6–13 m faceted transition to the back wing (median 12.11 m across 225 points at x −2 to 13, depth 38–44 m)."
+  },
+  "caveats": [
+    "The pier and arch relief, stylized capitals, partly hidden outer windows and handrail depth are approximations. Right outer opening mirrors the left.",
+    "The overlay constrains the western elevation only. Bare side and rear walls, simplified chancel facets and level annex; no current-condition claim."
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "bin": 1046823,
+  "tile": [
+    4826,
+    6156
+  ],
+  "feature": 35831800,
+  "ring": [
+    [
+      8529,
+      -16074
+    ],
+    [
+      8560,
+      -16129
+    ],
+    [
+      8556,
+      -16132
+    ],
+    [
+      8557,
+      -16134
+    ],
+    [
+      8484,
+      -16176
+    ],
+    [
+      8459,
+      -16132
+    ],
+    [
+      8466,
+      -16128
+    ],
+    [
+      8457,
+      -16111
+    ],
+    [
+      8481,
+      -16098
+    ],
+    [
+      8482,
+      -16100
+    ]
+  ],
+  "bbl": 1014967502,
+  "address": "1010 Park Avenue, Manhattan",
+  "identity": "Park Avenue Christian Church. City footprint BIN 1046823, BBL 1014967502, 1010 PARK AVE matches the single map shell immediately south of East 85th on the west side of Park Avenue. The titled photo shows the long flank receding right from the entrance, consistent with East 85th. The narrow gable and spire match the steep ridge and crossing returns on the north part, not the entire frontage. City record height 26.5 m is close to ridge; the lot floor count is not used to infer church stories.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Park_Avenue_Christian_Church,_New_York,_NY.jpg",
+      "credit": "Team Headcases, Wikis Take Manhattan; crop and retouch by Daniel Case (2010-03-31)",
+      "date": "2008-10-04",
+      "license": "CC BY-SA 3.0",
+      "sha256": "6a58f2c44bee6620c033949bdd42a00d8ecd80aa5dfa04100ac49461f8ee4508",
+      "size": [
+        500,
+        768
+      ],
+      "observed": "Looking obliquely at the dark stone gable: pale copings, narrow gable slits, flanking carved piers, deep pointed arch with six long lights in three branching pairs, transoms and stone sill above a smaller recessed wood door and steps. Four pointed side bays with stepped buttresses lead to a transverse gable, with a low side entrance below. A slender openwork spire rises behind the slate roof. Left wall and base partly lost to cropping, tree and people. Red hanging banners obscure the right pier.",
+      "marksPx": [
+        [
+          21.65,
+          26.4,
+          0,
+          163,
+          126
+        ],
+        [
+          21.65,
+          19.3,
+          0,
+          161,
+          270
+        ],
+        [
+          21.65,
+          18.39,
+          1.11,
+          170,
+          306
+        ],
+        [
+          19.34,
+          7.28,
+          1.11,
+          122,
+          551
+        ],
+        [
+          23.96,
+          7.28,
+          1.11,
+          215,
+          548
+        ],
+        [
+          21.65,
+          9.4,
+          1.11,
+          168,
+          497
+        ],
+        [
+          21.65,
+          14.27,
+          1.11,
+          167,
+          386
+        ],
+        [
+          21.65,
+          6.18,
+          0,
+          154,
+          574
+        ],
+        [
+          21.65,
+          1.08,
+          1.07,
+          164,
+          702
+        ],
+        [
+          21.55,
+          44.21,
+          23.6,
+          347,
+          47
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "frame": "Local metres rightward on Park Avenue from south end of first edge, up, inward. marksPx rows [x,h,d,u,v]. Approximate projective check from gable, sill, ground, flank, transept and spire controls, not a calibrated camera. Adjusted glass edges to a 4.62 m aperture behind the stone plane.",
+    "projection": [
+      [
+        17.7050805,
+        1.38412191,
+        13.8084387,
+        -260.903036
+      ],
+      [
+        -6.27008929,
+        -18.7233928,
+        11.7490732,
+        750.136619
+      ],
+      [
+        -0.00750804842,
+        0.00505969595,
+        0.0172980011,
+        1
+      ]
+    ],
+    "laser": "USGS NY_NewYorkCity EPT, levels 0–8. Front strip 1<x<28, −5.5<d<−1.5: median 28.72 m on 39 class-2 returns. East 85th grade rises roughly 0.6 m toward rear. Soft-L1 plane fits h=a+b*x+c*d, f_scale 0.08; validate by withholding every fifth positive return in node order before refitting all. Nave d=2–33, south x=18.3–22 and north x=23–27. Each row: total, [a,b,c], withheld, median absolute error m, within 0.5 m.",
+    "nave": [
+      [
+        426,
+        [
+          -3.3987,
+          1.3704,
+          0.0034
+        ],
+        86,
+        0.202,
+        78
+      ],
+      [
+        380,
+        [
+          55.5626,
+          -1.3542,
+          0.0008
+        ],
+        76,
+        0.227,
+        73
+      ]
+    ],
+    "secondary": "Simplified to symmetric eaves 18.35 and ridge 26.28 m, rounded apse from d≈33. Spire: 30 returns above 27 m within x=16–29 and d=1–37, maximum 44.21 at x=21.80,d=23.55. Side gable rises from about 16.2 at d=20.55 to 19.5 at d=23.6. South wing shed h≈10.63+0.923d (175 returns x=2–16,d=.5–5.5); behind it a 16.99 m median (582 positive returns x=2–12.5,d=14–34) and a high 24.41 m block (66 returns x=6.5–12,d=7–11.5)."
+  },
+  "caveats": [
+    "Historic church view, not a survey of current development on this lot. South wing modeled from measured volumes; a divided window cropped at far left is assigned to the high setback by approximate projection. Its full width, other openings and later changes are not established.",
+    "Side glazing, tracery, stone courses, spire lattice, door recess and steps are simplified. Rear and far side inferred from laser profile and footprint; no banners or temporary fixtures. The street grade is flattened."
+  ]
+}

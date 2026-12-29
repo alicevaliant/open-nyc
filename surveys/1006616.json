@@ -1,0 +1,170 @@
+{
+  "bin": 1006616,
+  "tile": [
+    4824,
+    6159
+  ],
+  "feature": 2418222120,
+  "ring": [
+    [
+      2672,
+      -3386
+    ],
+    [
+      2663,
+      -3395
+    ],
+    [
+      2653,
+      -3402
+    ],
+    [
+      2641,
+      -3407
+    ],
+    [
+      2629,
+      -3410
+    ],
+    [
+      2600,
+      -3357
+    ],
+    [
+      2643,
+      -3332
+    ]
+  ],
+  "bbl": 1004610018,
+  "address": "222 East 6th Street, Manhattan",
+  "identity": "The Ukrainian Museum. The caption identifies East 6th Street and the lintel names the museum. The geotag falls opposite the entrance (9.27 m along, 17.14 m out from the chord). The curved city outline on lot 1004610018 and the four forward tile facets face East 6th. Both the notch in the curved crown and the low canopy are centered on this face.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Ukrainian_Museum_sunny_morn_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2010-08-14",
+      "license": "CC0 1.0",
+      "sha256": "3795ed35ef0ee426d24be4f285d1ea643b9665e22ef93c131882f3c6a425fcd9",
+      "size": [
+        960,
+        1034
+      ],
+      "observed": "Pale red brick bow rising to a light coping split by a narrow stone-edged notch. Two channelled brick piers with black feet and stone and metal heads interrupt a broad pale band over recessed dark glazing. Six tall central lights and three to the right with one low transom. Black lintel with pale letters and a shallow metal canopy arch above it. Fine grille in front of dark lower glazing. A pale stone border at the right steps up around a brick panel with a small dark recess. Both ends cropped; branches partly hide the right side.",
+      "marksPx": {
+        "notch": [
+          [
+            427,
+            78
+          ],
+          [
+            446,
+            80
+          ],
+          [
+            457,
+            183
+          ]
+        ],
+        "pierFeet": [
+          [
+            201,
+            1003
+          ],
+          [
+            679,
+            984
+          ]
+        ],
+        "headCenters": [
+          [
+            215,
+            427
+          ],
+          [
+            650,
+            446
+          ]
+        ],
+        "glazing": [
+          [
+            239,
+            510
+          ],
+          [
+            620,
+            518
+          ],
+          [
+            625,
+            730
+          ],
+          [
+            232,
+            729
+          ]
+        ],
+        "transom": [
+          [
+            234,
+            662
+          ],
+          [
+            623,
+            666
+          ]
+        ],
+        "rightJamb": [
+          [
+            851,
+            518
+          ],
+          [
+            902,
+            730
+          ]
+        ],
+        "canopy": [
+          [
+            84,
+            729
+          ],
+          [
+            442,
+            682
+          ],
+          [
+            795,
+            732
+          ]
+        ],
+        "inscription": [
+          [
+            285,
+            742
+          ],
+          [
+            600,
+            761
+          ]
+        ]
+      }
+    }
+  ],
+  "fit": {
+    "main": 12.63,
+    "rear": 4.55,
+    "step": 18.25,
+    "axes": [
+      7.49,
+      14.79
+    ],
+    "rise": 2.13,
+    "control": "Metres along and outward from the chord between ring vertices 0 and 4. Approximate center-plane projection from pier feet, band and crown. Scale near pavement about 69 px/m. Pier centers ±3.65 m from midline. Inverse projection puts the band underside near 7.67 m, notch sill near 13.16 and transom near 4.93. These are apparent edges at differing depths. A projected mesh check showed the initial notch too wide; the gap is narrowed to about 0.46 m and the crown of the canopy lifted slightly. The transom and sign appear near their marks; the recess and curvature make the outer jamb less certain.",
+    "roof": "USGS NY_NewYorkCity EPT. Median grade 11.87 m from 84 class 2 points 0<x<22, 3<out<7. For class 1 points at 1<x<21 use inward depth d. Hold out floor(x/2)+2 floor(d/2) divisible by five. Main 0.5<d<17.75: 386 points, training median 12.62 m, 87 held, median absolute error 0.09, 72 within 0.5 m. Rear 19<d<26.5: 217 points, training median 4.54, 44 held, median error magnitude 0.065, all within 0.5 m. Model uses all-point medians. Rear of main level has a 13.81 m rim (24 points, 18<d<18.5). Raised groups near x 11.4–15.6 d 10.4–13.6 (23, median 15.28) and x 0.5–3.6 d 5.3–9.3 (20, median 14.18).",
+    "front": "Front returns near 13.2 m at ends and 15 m at center. Outboard clusters near 8.7 and 10.7 m to each side; canopy near 3.9 m, rising to 4.4–4.5 m in the middle."
+  },
+  "caveats": [
+    "The bow is smoothed between the mapped facets. Side panel returns, the hidden left edge and glass subdivisions behind the grille are inferred. No interior or transient objects.",
+    "The roof break and equipment outlines are estimates. Rear and party walls are plain."
+  ]
+}

@@ -1,0 +1,204 @@
+{
+  "bin": 1003424,
+  "tile": [
+    4824,
+    6160
+  ],
+  "feature": 2481380600,
+  "ring": [
+    [
+      1429,
+      126
+    ],
+    [
+      1397,
+      130
+    ],
+    [
+      1404,
+      194
+    ],
+    [
+      1409,
+      193
+    ],
+    [
+      1409,
+      189
+    ],
+    [
+      1436,
+      186
+    ]
+  ],
+  "bbl": "1002800042",
+  "address": "37 East Broadway, Manhattan",
+  "identity": "Chatham Square Branch, New York Public Library. The Commons description specifies looking south across East Broadway and the photograph shows the library inscription. The corresponding 14.60 m north edge faces that street between attached neighbors on the 37 East Broadway lot. The map feature has multiple polygons; only the six-corner ring for this BIN is used.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:NYPL_Chatham_Square_Branch,_Manhattan.jpg",
+      "credit": "Mcmillin24",
+      "date": "2009-07-01",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "4fd9fed739fa8354005fcffab5288bfff7e9cbb36196e503365322d34743b159",
+      "observed": "Three round-headed openings in rusticated ashlar, a dark plaque at left, grilles and radial fanlights, the right bay visibly deeper. A Greek key course below six smooth Ionic columns, five pairs of tall divided lights with smaller railed windows above. Lettered frieze, dentils, projecting cornice and a raised central shield on a low attic. A bus and skip conceal much of the entrance level. Date per photographer’s Commons description; camera clock reads the previous evening.",
+      "corners": [
+        [
+          54,
+          71
+        ],
+        [
+          435,
+          119
+        ],
+        [
+          492,
+          601
+        ],
+        [
+          21,
+          618
+        ]
+      ],
+      "controls": [
+        [
+          2.94,
+          8.71,
+          130,
+          391
+        ],
+        [
+          7.42,
+          8.71,
+          272,
+          394
+        ],
+        [
+          11.82,
+          8.71,
+          397,
+          397
+        ],
+        [
+          1.57,
+          6.78,
+          86,
+          438
+        ],
+        [
+          8.76,
+          6.78,
+          312,
+          439
+        ],
+        [
+          13.05,
+          6.78,
+          432,
+          440
+        ],
+        [
+          0.32,
+          10.63,
+          47,
+          344
+        ],
+        [
+          14.52,
+          10.63,
+          463,
+          359
+        ],
+        [
+          1.86,
+          11.6,
+          99,
+          324
+        ],
+        [
+          4.06,
+          11.6,
+          167,
+          327
+        ],
+        [
+          6.23,
+          11.6,
+          231,
+          329
+        ],
+        [
+          8.47,
+          11.6,
+          298,
+          331
+        ],
+        [
+          10.66,
+          11.6,
+          358,
+          336
+        ],
+        [
+          12.9,
+          11.6,
+          418,
+          339
+        ],
+        [
+          1.86,
+          18.9,
+          104,
+          169
+        ],
+        [
+          12.9,
+          18.9,
+          403,
+          199
+        ],
+        [
+          2.22,
+          16.48,
+          112,
+          219
+        ],
+        [
+          12.47,
+          16.48,
+          398,
+          242
+        ],
+        [
+          0.4,
+          19.58,
+          60,
+          152
+        ],
+        [
+          14.45,
+          19.58,
+          441,
+          189
+        ],
+        [
+          7.53,
+          22.17,
+          263,
+          125
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "frame": "Metres rightward from the left corner looking south, depth into the lot. Heights above the East Broadway sidewalk.",
+    "projection": "Estimated parapet and grade corners clockwise from upper left, assuming a plane 14.596 m by 23.75 m. Controls [x, height, u, v] at the arches, column bases and capitals and course lines. Correcting the hidden right foot and adjusting bay centers gives 2.9 px maximum in-sample discrepancy on 21 marks. This does not measure relief depth.",
+    "roof": "USGS NY_NewYorkCity EPT. Median class-2 reference 11.24 m (46 points 1–5 m in front, x 0–15.05). Roof height 23.755 m median at depth 0.1–1 and x 0–14 (12 class-1 points), dropping to 23.28 m at depth 11–14 and x 1–13 (50). Model 23.78 − 0.044d through d=13, then 23.208 + 0.054(d−13). Across x 1–13.5, d 1–20, before raised structures: 305 class-1 returns, median absolute error 0.047 m and 79.7% within 0.5 m in sample. Medians for higher sections 26.315 m (16 returns at x 11.9–13.8, d 6.5–11) and 27.405 m (12 at x 12.6–14.4, d 19.5–27); low rear 6.82 m (13 at x 1–5, d 23–25). A compact 33–34 m cluster centered near x 2.35, d 19.1 suggests a rooftop tank."
+  },
+  "caveats": "Entrance under right arch and basement details are inferred behind vehicles. Flattened grade; relief, tank form, supports, small roof masses and rear break locations approximate. No side or rear façade reading or evidence for present-day fittings."
+}

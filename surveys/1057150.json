@@ -1,0 +1,187 @@
+{
+  "bin": 1057150,
+  "tile": [
+    4825,
+    6154
+  ],
+  "feature": 36229960,
+  "ring": [
+    [
+      5960,
+      -20925
+    ],
+    [
+      5989,
+      -20909
+    ],
+    [
+      5999,
+      -20926
+    ],
+    [
+      5995,
+      -20928
+    ],
+    [
+      6006,
+      -20949
+    ],
+    [
+      6010,
+      -20946
+    ],
+    [
+      6018,
+      -20960
+    ],
+    [
+      5988,
+      -20976
+    ],
+    [
+      5981,
+      -20962
+    ],
+    [
+      5986,
+      -20960
+    ],
+    [
+      5974,
+      -20939
+    ],
+    [
+      5970,
+      -20942
+    ]
+  ],
+  "bbl": 1018890046,
+  "address": "329 West 101st Street, Manhattan",
+  "identity": "The Commons title and description identify The Dorothea at 329 West 101st. Facing northeast from the street: tall tan six-storey building between a gap with a gate on the left and much shorter row houses to the right. The map has the gate at [5958,-20926], two units west of this 14.99 m front, and a 14 m building just east. The measured wall head agrees with this 23 m map shell, not the adjacent houses.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:329_West_101st_Street_(The_Dorothea),_Upper_West_Side,_Manhattan,_New_York.jpg",
+      "sha256": "2fcdf65eb3e6fccd42a6d5ff97898a49f8b4bdcbf1f29bee502fb97e44d0fc31",
+      "credit": "Deansfa",
+      "date": "2018-01-13",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Rusticated two-level stone base with rectangular pairs under balustrades flanking a raised central portal. Six arches in pairs on the next level, prominent columns at the centre. Short central balustrade above. Two shallow curved grey bays with relief bands each carry three tiers of paired lights; flat central pair with lintels and lower crests. Five high round-headed windows across the brick, then a deep plain parapet. Gate to left. Tree covers entrance; parked cars cover lower edge; branches cross right bow.",
+      "cornersPx": [
+        [
+          134,
+          4
+        ],
+        [
+          304,
+          137
+        ],
+        [
+          375,
+          531
+        ],
+        [
+          115,
+          553
+        ]
+      ],
+      "controlsPx": [
+        [
+          156,
+          356
+        ],
+        [
+          192,
+          365
+        ],
+        [
+          238,
+          307
+        ],
+        [
+          270,
+          318
+        ],
+        [
+          158,
+          70
+        ],
+        [
+          187,
+          95
+        ],
+        [
+          231,
+          122
+        ],
+        [
+          265,
+          148
+        ],
+        [
+          295,
+          171
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "x right along street, d inward, y above local ground, metres. Median 30.46 m of 38 class 2 points at x 0–15 and d −6 to −1. Ground rises to right (third medians 30.13, 30.49, 30.64); low outliers near area. Flattened in view.",
+    "roof": "Shallow V: 21.327 + .03757 |d − 13.163|. Robust fit on 501 inset points (x 1–14, d .65–25.7; x 3.55–11.9 at d 8–20; omit central x 4.85–9.4 and d 3.9–9.45). Reserved squares (floor(d/2)+2 floor(x/2)) mod 5 = 1: median absolute error .039 m; 97/110 within .5 m. Centre rise represented separately at 24.4 m: 47/62 within .5 m at x 5–9.15 and d 4.05–9.1. At front x .5–14.5, d −.5–0, 29 returns over 20 m with median 22.87 and 90th 22.98 m suggest parapet.",
+    "projection": [
+      [
+        34.00616,
+        5.543095,
+        115
+      ],
+      [
+        22.1247,
+        -23.78082,
+        553
+      ],
+      [
+        0.044430035,
+        0.035188118,
+        1
+      ]
+    ],
+    "reading": "Photo wall-plane homography on [x,y,1] anchored by width and 22.95 m top. Base corners inferred behind cars. Metric grid used for spacing, allowing curvature and projections.",
+    "pairs": [
+      1.54,
+      3.42,
+      6.36,
+      8.78,
+      11.5,
+      13.35
+    ],
+    "attic": [
+      1.65,
+      3.74,
+      7.01,
+      9.91,
+      13.15
+    ],
+    "tiers": [
+      [
+        6.93,
+        8.73
+      ],
+      [
+        9.96,
+        12.04
+      ],
+      [
+        13.33,
+        15.64
+      ]
+    ]
+  },
+  "caveats": [
+    "West face plain as seen; other sides and rear unobserved. No reconstruction of adjacent gate or basement.",
+    "Bows, moulding profiles, steps and central doors approximated. Fine ornament reduced to relief. Top block footprint approximate."
+  ]
+}

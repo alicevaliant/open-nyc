@@ -1,0 +1,182 @@
+{
+  "bin": 1036488,
+  "bbl": "1013090056",
+  "address": "652 Lexington Avenue, Manhattan",
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 2652748540,
+  "ring": [
+    [
+      6240,
+      -11176
+    ],
+    [
+      6271,
+      -11233
+    ],
+    [
+      6259,
+      -11239
+    ],
+    [
+      6257,
+      -11236
+    ],
+    [
+      6198,
+      -11268
+    ],
+    [
+      6199,
+      -11271
+    ],
+    [
+      6191,
+      -11275
+    ],
+    [
+      6160,
+      -11217
+    ],
+    [
+      6170,
+      -11212
+    ],
+    [
+      6172,
+      -11216
+    ],
+    [
+      6228,
+      -11185
+    ],
+    [
+      6227,
+      -11183
+    ]
+  ],
+  "identity": "Jim.henderson identifies the view west across Lexington and 55th. The short 29.37 m front of the matched synagogue shell faces Lexington, with the full-width return on the viewer’s right beside East 55th. The two high scan clusters line up with the flanking domes just in front of a long elevated ridge.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Central_Synagogue_Lex_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2010-01-22",
+      "license": "CC0 1.0",
+      "sha256": "356006ff9497713e92c830da2971d5dd6a7447435ae0f854a3054afdccbf5993",
+      "size": [
+        500,
+        747
+      ],
+      "observed": "Alternating warm stone bands, stepped entrances under three central arches, radial rose with intersecting spokes, smaller attic panels. Two square projections with paired lower lights and tall arched glazing carry octagonal stages, open-looking arcades, green ribbed domes and bright finials. On the near corner a separate raised doorway; three narrower arches on the 55th Street return under a single high arch. Small pinnacles above the outer blocks."
+    }
+  ],
+  "fit": {
+    "measurement": "USGS NY_NewYorkCity EPT; metres from street left along Lexington, depth toward the rear, height relative to 13.15 m. Median 13.14 m from 132 class 2 points 3–8 m in front. Some anomalous readings below 10 m; street falls gently to the right, flat in model.",
+    "roof": "Nave ridge 24.30 m high at x 14.91; long cross slopes to 19.82 and 19.61 m at x 8 and 22. Low sheds drop to 14.06 m left and 13.76 m right. In-sample check on class 1 returns at depths 9–35 m; underlying planes only, no ridge fittings. Short rear steps generalized. Dome clusters x 7.25 and 21.79 (median x above 31 m, n=34/40; peaks 34.90 and 34.36 m); modeled centers x 7.49 and 21.88, depth 0.82, finial tips extrapolated to 35.52 m.",
+    "roofColumns": [
+      "minX",
+      "maxX",
+      "returns",
+      "medianAbsoluteResidual",
+      "withinHalfMetre"
+    ],
+    "roofResiduals": [
+      [
+        3.4,
+        7.5,
+        287,
+        0.05,
+        287
+      ],
+      [
+        8.5,
+        14.5,
+        411,
+        0.11,
+        363
+      ],
+      [
+        15.5,
+        21.5,
+        300,
+        0.11,
+        299
+      ],
+      [
+        22.5,
+        27,
+        288,
+        0.06,
+        288
+      ]
+    ],
+    "photo": "Approximate 3D perspective fit to facade corners, tower stages, tips and central rose in the preview. Measured from top left; geometric check, not independent camera calibration. Raised the near tower arch crown from 14.50 to 15.09 m (projected y 413 to 401) and the corner doorway crown from 7.17 to 7.55 m (552 to 543). The most oblique far tower base is poorly constrained.",
+    "pixelsObservedAndProjected": {
+      "rose": [
+        [
+          165,
+          453
+        ],
+        [
+          167,
+          452
+        ]
+      ],
+      "leftTip": [
+        [
+          132,
+          158
+        ],
+        [
+          126,
+          158
+        ]
+      ],
+      "rightTip": [
+        [
+          260,
+          27
+        ],
+        [
+          261,
+          23
+        ]
+      ],
+      "nearTowerUpperApex": [
+        [
+          218,
+          398
+        ],
+        [
+          220,
+          401
+        ]
+      ],
+      "rightEntryFanApex": [
+        [
+          322,
+          542
+        ],
+        [
+          313,
+          543
+        ]
+      ],
+      "returnUpperApex": [
+        [
+          410,
+          375
+        ],
+        [
+          410,
+          374
+        ]
+      ]
+    }
+  },
+  "caveats": [
+    "The oblique view shows little beyond the first side bay. The distant corner entrance is mirrored. Rear and blind elevations are massing only. Banding, tracery, finials, railings, recesses and projection depths are approximate, not measured stonework."
+  ]
+}

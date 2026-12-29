@@ -1,0 +1,115 @@
+{
+  "bin": 1064328,
+  "tile": [
+    4827,
+    6150
+  ],
+  "feature": 2751184310,
+  "ring": [
+    [
+      13571,
+      -38062
+    ],
+    [
+      13542,
+      -38073
+    ],
+    [
+      13541,
+      -38071
+    ],
+    [
+      13537,
+      -38073
+    ],
+    [
+      13517,
+      -38020
+    ],
+    [
+      13551,
+      -38008
+    ]
+  ],
+  "bbl": 1021780001,
+  "address": "NYC Parks building, Dyckman Street, Manhattan",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Parks_building_in_Inwood,_NYC.jpg",
+      "credit": "Iragersh",
+      "date": "2024-02-10",
+      "license": "CC0 1.0",
+      "size": [
+        800,
+        480
+      ],
+      "sha256": "d510db8b4e7eeecddddf606f4c16faa3dfdbdb6d36d7f26c3324d303b50b0c1d",
+      "observed": "Looking south-southwest. Red brick and a dark base. Set-back right end only two tiers high. Four high brick piers with pale stepped caps. Middle group of two, four and two panes across, two tiers, with pale vertical ribs and a row of seven keys. Narrower outer windows with three keys each; upper right opening has louvres instead of glass. Partly lowered rolling shutter, different dark and light side doors, five small lamps. Parked vehicles conceal the sill line at right; crest cropped.",
+      "controlsPx": [
+        [
+          201,
+          455
+        ],
+        [
+          568,
+          437
+        ],
+        [
+          532,
+          33
+        ],
+        [
+          210,
+          16
+        ]
+      ],
+      "openingChecksPx": [
+        [
+          253,
+          246
+        ],
+        [
+          292,
+          165
+        ],
+        [
+          335,
+          135
+        ],
+        [
+          337,
+          212
+        ],
+        [
+          411,
+          200
+        ],
+        [
+          481,
+          310
+        ],
+        [
+          505,
+          167
+        ],
+        [
+          616,
+          235
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "roof": [
+      15.56,
+      13.78,
+      7.74
+    ],
+    "frame": "Metres right and back along and normal to the 14.038 m first edge. Grade 2.96 m from 55 class 2 USGS returns, x 0–14.038 m, depth −6 to 0 m (10–90% 2.89–3.03). Viewer grade −0.68 m.",
+    "roofMethod": "Median heights above grade for left, central and low right strips. Raw x windows 2.75–4.95, 6.20–12.45 and 14.55–16.65 m, 1.25 < depth < 22 m, all non-ground returns. Refit medians holding out each of five equal-depth bands in turn. Median absolute errors 0.04, 0.03, 0.04 m; 104/113, 328/332, 106/106 within 0.5 m. Front crest returns around 19.7 m absolute near x 7–9 m. Model crest 16.73 m above grade.",
+    "registration": "Scan roof edges near x 1.7 and 17.6, rear near depth 24; offset from the bundled 0–16.15 by 26 m map shell. Retain map footprint for picking; move observed transverse breaks at x ≈5.3 and 14 to 3.55 and 12.25. No geographic correction to the map or surrounding viaducts.",
+    "projection": "Planar control corners (0,0), (12.25,0), (12.25,15.2), (0,15.2) in front metres to controlsPx, bottom extrapolated behind vehicles. Inverse marks put main glass head at 10.77 m, transom at 7.92–8.43, side heads at 9.61 and 9.69. Reprojected packed glazing and crown; narrowed the wing grille and shifted its division left. The right light is recessed to follow the mapped notch; its depth is not measured."
+  },
+  "identity": "NYC footprint BIN 1064328, BBL 1021780001, year field 1927. Six-vertex map shell between elevated spans, short notched end on the mapped Dyckman Street pavement. Commons explicitly identifies NYC Parks, the garage and OSM way 275121098. The nearly frontal view shows the bridge on the right and the same large change of height toward it as the laser section. Use the named street, not an inferred house number.",
+  "caveats": "One 2024 front view. Plain unseen rear and sides, inferred parapet returns and trim projection. Relative stepped profile measured; strip depth and position adapted to map. No placard text, interiors, vehicles or neighboring bridge work."
+}

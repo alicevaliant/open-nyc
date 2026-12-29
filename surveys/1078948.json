@@ -1,0 +1,190 @@
+{
+  "bin": 1078948,
+  "tile": [
+    4824,
+    6160
+  ],
+  "feature": 36963790,
+  "ring": [
+    [
+      1734,
+      209
+    ],
+    [
+      1729,
+      163
+    ],
+    [
+      1674,
+      169
+    ],
+    [
+      1678,
+      207
+    ],
+    [
+      1682,
+      207
+    ],
+    [
+      1683,
+      214
+    ]
+  ],
+  "bbl": 1002800022,
+  "address": "61 Henry Street, Manhattan",
+  "identity": "First Chinese Presbyterian Church (Sea and Land Church). First Chinese Presbyterian Church POI 2782416482 at [1704,188] lies within this six-vertex outline. The two street signs fix the gabled wall on Market and long flank on Henry. The corresponding laser ridge runs inland from Market; the high square cluster sits just behind the gable.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Sea-and-land-church-61-henry.jpg",
+      "credit": "Americasroof",
+      "license": "CC BY 3.0",
+      "date": "2009-04-03",
+      "size": [
+        960,
+        922
+      ],
+      "sha256": "9612deb6c5bc9b875d375ba97d07682d6f75eb465f46997beb8fc846d70fc263",
+      "observed": "South-east corner view. Signs read Henry and Market and identify First Chinese Presbyterian Church. Three scarlet paired doors with pointed pale tracery on Market; matching lancet row above the brown stringcourse. Shallow round-headed attic light in a dentilled gable. Five much taller multi-pane lancets on Henry, two partly behind branches. Gray coursed masonry with alternating brown quoins, ivory entablature. Square white clapboard belfry, black paired louvres, low dark cap. Iron fence and entrance steps.",
+      "marketEavesGradeRidgePx": [
+        [
+          516,
+          325
+        ],
+        [
+          926,
+          512
+        ],
+        [
+          947,
+          866
+        ],
+        [
+          515,
+          886
+        ],
+        [
+          766,
+          220
+        ]
+      ],
+      "marketCrownsPx": [
+        [
+          620,
+          440
+        ],
+        [
+          770,
+          497
+        ],
+        [
+          877,
+          540
+        ],
+        [
+          621,
+          641
+        ],
+        [
+          779,
+          668
+        ],
+        [
+          889,
+          691
+        ]
+      ],
+      "henryEavesGradePx": [
+        [
+          516,
+          325
+        ],
+        [
+          6,
+          506
+        ],
+        [
+          0,
+          860
+        ],
+        [
+          515,
+          886
+        ]
+      ],
+      "henryCrownsPx": [
+        [
+          412,
+          438
+        ],
+        [
+          295,
+          472
+        ],
+        [
+          199,
+          505
+        ],
+        [
+          118,
+          541
+        ],
+        [
+          54,
+          555
+        ]
+      ],
+      "atticPx": [
+        [
+          763,
+          320
+        ],
+        [
+          718,
+          350
+        ],
+        [
+          805,
+          394
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "axes": [
+      3.62,
+      10.48,
+      17.02
+    ],
+    "henryDepths": [
+      3.23,
+      7.52,
+      11.7,
+      15.91,
+      20.18
+    ],
+    "marketProjection": [
+      [
+        48.53552,
+        1.39685,
+        518.9038
+      ],
+      [
+        24.9996,
+        -45.7951,
+        886.3964
+      ],
+      [
+        0.0298774,
+        0.00374549,
+        1
+      ]
+    ],
+    "photoFit": "Coordinates along Market from Henry and up from estimated grade. Least-squares homography through two eaves, two feet and ridge at (10.66,18.41). Upper spring at [594,515]–[648,531] gives 2.06 m clear width at 8.33 m; door spring at [595,724]–[653,730] gives 2.18 m at 3.53. Henry rectified separately over 23.2 m; near sill [405,774] ≈2.45 m. Four farthest crown coordinates on Henry are less certain under branches; use near head height for all.",
+    "laser": "USGS NY_NewYorkCity EPT, elevations in metres. Median class 2 on Market 10.71 (84 samples at depths −7 to −1, x 0–20); Henry 10.29 (97 samples 1–7 m out, depths 0–23). Two roof slopes above Market from depths 7.4–23 m; withhold metre strips where floor(depth) divisible by three. At x 0.6–9.9, 308 training returns give y=11.984+0.60253x, median absolute error 0.060 m on 145 withheld. At x 11.4–20.35, 301 give y=24.830−0.60253x, median 0.122 m on 141 withheld. All 286 within 0.5 m. 94 returns above elevation 33 in x 6–16, depths 0–8, span x 7.78–13.58, depths 0.93–6.37; maximum 35.35. Square pyramid fit y=24.655−0.245 max(|x−10.66|, |depth−3.6|)."
+  },
+  "caveats": [
+    "One view, not current condition. Foot and far Henry controls partly hidden. Flatten grade to Market and regularize arches and stone courses.",
+    "Rear and north elevations plain; belfry returns inferred from two visible sides. Trim and steps approximate; omit lettering, trees, temporary banners and fence."
+  ]
+}

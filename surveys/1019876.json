@@ -1,0 +1,97 @@
+{
+  "bin": 1019876,
+  "tile": [
+    4825,
+    6158
+  ],
+  "feature": 193137350,
+  "ring": [
+    [
+      4402,
+      -6654
+    ],
+    [
+      4433,
+      -6638
+    ],
+    [
+      4465,
+      -6697
+    ],
+    [
+      4455,
+      -6702
+    ],
+    [
+      4451,
+      -6696
+    ],
+    [
+      4431,
+      -6707
+    ]
+  ],
+  "address": "221 East 27th Street, Manhattan",
+  "bbl": "1009080015",
+  "identity": "Commons identifies St. Gregory the Illuminator and categorizes the photograph under St. Illuminator’s Armenian Apostolic Cathedral. The matching church at 221 East 27th has one shell on the lot. Its short street wall is about 8 m from the East 27th centerline and the opposite end over 34 m away. The photographed pediment matches the perpendicular laser ridge; the return at rear right is lower.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:St._Gregory_the_Illuminator_Armenian_church_in_New_York-2.JPG",
+      "credit": "Pandukht",
+      "date": "2012-07-22",
+      "license": "CC BY-SA 3.0",
+      "sha256": "e0d702ac22270e7a659705d071e2791d2dc8985ef02b73816bb24a0e68499a97",
+      "size": [
+        960,
+        720
+      ],
+      "observed": "Looking across East 27th: red brick, raised piers and dentils beneath a white-edged gable with a blue-gray half-round louver. Two tall paired windows with diamond leadwork flank a blank center field and rectangular tablet. Projecting entrance with paired lamps, dark paneled double doors, splayed brick head and dark inscription panel. A wider lower opening at left contrasts with a narrow barred one at right. Short black railings flank the entrance."
+    }
+  ],
+  "fit": {
+    "planes": [
+      [
+        11.974,
+        0.3077,
+        -0.0143
+      ],
+      [
+        16.801,
+        -0.31184,
+        0.007952
+      ]
+    ],
+    "vents": [
+      [
+        5.32,
+        15.55
+      ],
+      [
+        10.8,
+        15.31
+      ],
+      [
+        16.35,
+        15.43
+      ]
+    ],
+    "lights": [
+      [
+        2.09,
+        4.355,
+        3.744,
+        9.782
+      ],
+      [
+        12.045,
+        4.355,
+        13.699,
+        9.782
+      ]
+    ],
+    "ground": "USGS NY_NewYorkCity EPT: 59 class 2 returns 0.4–4 m outside the 15.789 m frontage, median 12.76 m (quartiles 12.705–12.80). Heights here are metres above that datum, on a flat −0.68 m game sidewalk.",
+    "roofCheck": "For x from street left and d into the lot, take the lower of a+b*x+c*d from the two [a,b,c] planes. Robust fit to x 1.15–7.6 and 9.8–14.9 at d 0.7–21.7. Over x 1.1–14.9 including ridge, same depth, median absolute residual 0.053 m, 804 of 837 returns within 0.5 m (not a holdout). Three tight groups above 14.7 m at x 7.4–9.1 give 5, 4 and 5 high returns; vents lists [depth, median height], shapes inferred. The gable ends near d 22.5. Mixed annex heights: sampled x 1.4–6.4 d 22.85–26.8 gives 34/60 within 0.5 m of 7.45; x 7–11.3 d 22.95–24.8 gives 22/30 near 10.2; x 8–14.8 d 25.6–26.9 gives 22/26 near 8.38; x 12–15.6 d 27.6–29.7 gives 14/23 near 7.03.",
+    "projection": "Lights are [left, sill, right, head] in metres. Fitted a planar transformation using estimated wall edges, grade, 14.65 m pediment apex and symmetric openings. From wall x,y to photo u,v divide (69.2573x+9.4994y+108.735, 10.9070x−50.9009y+681.315) by 1+0.0212076x+0.0229916y. On the packed mesh overlay the tall light corners are within 4 px of the eight fitting marks (273,164; 353,172; 257,420; 344,424; 697,213; 757,218; 724,437; 792,439). The independent arch of the louver peaks around (531,72), compared with (526,71) in the photograph. Do not apply this wall projection to the entrance projecting toward the camera."
+  },
+  "caveats": "Tree covers the upper left and cars mask the base. Lower sills, steps, entry depth, grille, colors and glass motifs are estimates. No transcription of the inscription. Side and rear wall detail unknown; annex breaks and three ridge caps schematic. No independent holdout for roof or façade."
+}

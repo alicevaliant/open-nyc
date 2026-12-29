@@ -1,0 +1,167 @@
+{
+  "bin": 1054123,
+  "tile": [
+    4826,
+    6154
+  ],
+  "feature": 36237140,
+  "ring": [
+    [
+      11826,
+      -22958
+    ],
+    [
+      11815,
+      -22964
+    ],
+    [
+      11800,
+      -22938
+    ],
+    [
+      11811,
+      -22931
+    ]
+  ],
+  "bbl": 1017510064,
+  "address": "20 East 127th Street, Manhattan",
+  "identity": "Langston Hughes House. Commons description gives the exact street number. City record 20 E 127 ST has three floors and matches only this part of the merged map feature. Between 22 to viewer left and 18 to right, facing East 127th on the northwestern 5.67 m edge. Commons location is approximate.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Langston-hughes-house-20e127.jpg",
+      "credit": "Americasroof",
+      "date": "2009-03-18",
+      "license": "CC BY 3.0",
+      "size": [
+        500,
+        900
+      ],
+      "sha256": "a0dd2cece3fe9acdd31285694b23fec37cb7d99277539990403adda52dc41cb1",
+      "observed": "Brown front, three bays on three tiers over a coursed basement. Shallow curved stone caps, dark sash with single meeting rails, guards and pale blinds low down. Large trailing vine. Right stoop, green rails, paired black doors with tall round-headed lights and fan, carved side consoles and curved hood. Four large cornice brackets with pairs of smaller ones between them. Car cuts off street contact.",
+      "marksPx": [
+        [
+          165,
+          208
+        ],
+        [
+          159,
+          296
+        ],
+        [
+          276,
+          188
+        ],
+        [
+          276,
+          276
+        ],
+        [
+          397,
+          168
+        ],
+        [
+          398,
+          257
+        ],
+        [
+          148,
+          369
+        ],
+        [
+          147,
+          486
+        ],
+        [
+          273,
+          354
+        ],
+        [
+          273,
+          474
+        ],
+        [
+          405,
+          340
+        ],
+        [
+          405,
+          459
+        ],
+        [
+          137,
+          580
+        ],
+        [
+          135,
+          738
+        ],
+        [
+          270,
+          564
+        ],
+        [
+          270,
+          736
+        ],
+        [
+          408,
+          546
+        ],
+        [
+          408,
+          766
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "axes": [
+      0.98,
+      2.88,
+      4.75
+    ],
+    "tiers": [
+      [
+        2.78,
+        5.08,
+        0.49
+      ],
+      [
+        6.5,
+        8.43,
+        0.47
+      ],
+      [
+        9.8,
+        11.45,
+        0.46
+      ]
+    ],
+    "projection": [
+      [
+        70.01811,
+        7.95841,
+        47.51627
+      ],
+      [
+        -18.26676,
+        -58.7352,
+        957.86157
+      ],
+      [
+        -0.02156836,
+        0.02590161,
+        1
+      ]
+    ],
+    "method": "Approximate front plane from x right and y above sidewalk in metres to homogeneous preview pixels. Rectified at inferred wall corners on cornice (117,95) and (448,21) and threshold line (494,769) and (62,778). Axes in metres; tiers give sill, crown and half-width. Repeated segmental heads follow the best exposed lights. Marks are crown and sill centres in pairs, top to bottom, left to right, ending with door. Vine and perspective limit precision.",
+    "source": "USGS NY_NewYorkCity EPT, levels 0–8",
+    "grade": "Class 2 between 2 and 8 m out and within the street span: 26 returns, median 7.01 m, 5th–95th 6.90–7.415 m. Flat model sidewalk −0.68. Class 1 near door at x 4.41, 0.36 out gives 2.32 m; inferred threshold 2.28 m.",
+    "roof": [
+      13.15374,
+      -0.066059
+    ],
+    "roofCheck": "Height above grade = intercept + slope × inward distance. Class 1, 1 < x < 4.7 and 1 < depth < 12.5 m. Soft L1 loss (0.06 m); withholding each of five equal depth bands gives median absolute error 0.035 m and 41/41 within 0.5 m. Separate high returns up to 14.15 m at the street edge suggest a raised cornice."
+  },
+  "caveats": "Direct reads stop at the street wall. Hidden basement openings, tread count, vine silhouette, mouldings and ironwork simplified or inferred. Threshold and lip heights approximate; façade anchors absorb perspective of projecting trim. Unseen sides and rear plain; roof accessories omitted."
+}

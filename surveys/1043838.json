@@ -1,0 +1,143 @@
+{
+  "bin": 1043838,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 2653453570,
+  "ring": [
+    [
+      7492,
+      -12044
+    ],
+    [
+      7522,
+      -12027
+    ],
+    [
+      7538,
+      -12057
+    ],
+    [
+      7535,
+      -12059
+    ],
+    [
+      7540,
+      -12068
+    ],
+    [
+      7543,
+      -12066
+    ],
+    [
+      7552,
+      -12083
+    ],
+    [
+      7523,
+      -12099
+    ],
+    [
+      7513,
+      -12083
+    ],
+    [
+      7518,
+      -12080
+    ],
+    [
+      7512,
+      -12071
+    ],
+    [
+      7508,
+      -12073
+    ]
+  ],
+  "bbl": 1014170017,
+  "address": "241 East 62nd Street, Manhattan",
+  "identity": "The Commons description gives 239–241 East 62nd for Our Lady of Peace; 239 is visible above the left doorway shoulder. Single matched city shell at 241 with East 62nd along its 15.61 m south edge. The recorded camera is 12.4 m out, 6.3 m to the left of the west jamb, consistent with the visible left sides of the projecting porch and nave.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Our_Lady_of_Peace_Church_239-241_East_62nd_Street.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2013-11-07",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        1032
+      ],
+      "sha256": "75a8fc935b4973b2a754a758f010fa3289082dcb07269ce782312c0697a2c610",
+      "observed": "Red brick, pale bands and stone base. A dark door under a triplet of square lights and a triplet of lancets on each side. Central steep gable with pale apex, very large eight-lobed rose, two narrow slots. Pointed, stepped door recess under a projecting peaked hood with small round eye, battered piers, two lamps and six risers with three rail lines. Branches cross the rose and upper silhouette.",
+      "controlsPx": [
+        [
+          59,
+          337
+        ],
+        [
+          839,
+          482
+        ],
+        [
+          891,
+          919
+        ],
+        [
+          29,
+          1000
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "grade": "USGS NY_NewYorkCity EPT, 31 ground returns (class 2), within frontage and 1–6 m outward: median 19.36 m, p10–90 19.26–19.42. Flat viewer walk at −0.68.",
+    "roof": "Soft-L1 regressions relative to that median. Front gable (x=4–11.4, depth 0.6–3.3 m, 62 points): 14.59 − 1.28 |x−7.7|, ignoring small asymmetry. Refit excluding every fifth point gives median absolute error 0.21 m on those 13. Aisles (38 points) rise from 7.83 by 0.405 per metre to the low deck. Deck falls at 0.051/m to depth 15 (349 returns, median error 0.042 m on 70), then rises 0.071/m (255, 0.085 m on 51 but only 69% within half a metre). Low rear flanks about 4.8 m (26 samples at depth 25.5–28); notches kept.",
+    "projection": "Estimated corners of aisle parapet and grade mapped to 15.606 × 8.85 m. Controls below in x, height, image u,v at the middle lancets, transoms, slot tops and rose. Not a fit for the projecting porch.",
+    "controls": [
+      [
+        1.96,
+        6.68,
+        194,
+        502
+      ],
+      [
+        1.96,
+        3.77,
+        192,
+        698
+      ],
+      [
+        13.38,
+        6.68,
+        773,
+        571
+      ],
+      [
+        13.38,
+        3.77,
+        788,
+        726
+      ],
+      [
+        5.05,
+        6.83,
+        389,
+        516
+      ],
+      [
+        10.43,
+        6.83,
+        654,
+        551
+      ],
+      [
+        7.64,
+        9.46,
+        514,
+        390
+      ]
+    ]
+  },
+  "caveats": "A reading of the 2013 exterior, not the current use. Rose tracery and colors simplified. Branches and pale sky obscure the gable top. Projection depths, return walls, transitions at the rear and roof edge thickness inferred. Localized equipment, lettering, freestanding notice and trees not reconstructed."
+}

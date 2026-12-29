@@ -1,0 +1,77 @@
+{
+  "bin": 3115676,
+  "tile": [
+    4826,
+    6163
+  ],
+  "feature": 33411310,
+  "ring": [
+    [
+      8797,
+      13958
+    ],
+    [
+      8795,
+      13925
+    ],
+    [
+      8740,
+      13929
+    ],
+    [
+      8744,
+      13981
+    ],
+    [
+      8775,
+      13979
+    ],
+    [
+      8775,
+      13984
+    ],
+    [
+      8800,
+      13982
+    ],
+    [
+      8802,
+      13981
+    ],
+    [
+      8801,
+      13973
+    ],
+    [
+      8800,
+      13973
+    ],
+    [
+      8799,
+      13958
+    ]
+  ],
+  "bbl": 3050450051,
+  "address": "1950 Bedford Avenue, Brooklyn",
+  "identity": "Congregational Church of the Evangel, NRHP 09001081. City BIN and BBL match the single OpenFreeMap outline and its long east wall, with a small projecting south wing. The Commons camera tag falls about 7 m east and 5 m north of its northeast corner. Looking southwest the high, flat-topped tower must be on the left, as in both the scan and photograph.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Congregational_Church_of_the_Evangel_2.JPG",
+      "credit": "Onorland (Oskar Norlander)",
+      "date": "2012-09-29",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        960,
+        638
+      ],
+      "sha256": "fac73f2cd13764833490f7b2b2d12ba7c046129053238a0c548696a42ccf84ad",
+      "observed": "Uneven grey-brown stone. Stepped buttresses, pale slopes, one pointed louvred opening high on the square tower return. Pointed nave light with two pale vertical divisions; short slate canopy and shallow pointed porch below, railed steps, smaller rectangular light to the right. Dark timber porch and a pitched roof return beyond that corner."
+    }
+  ],
+  "fit": {
+    "frame": "Metres from first ring vertex along Bedford Avenue toward the north; depth positive westward, heights above frontage grade.",
+    "laser": "USGS NY_NewYorkCity. Class 2 at x −10 to 15, depth −6 to −1: 143 returns median 18.94 m, P10–90 18.84–19.09 m. On 507 class 1 points at x 1.7–13.5, depth 4–23, robust two-slope fit h=12.335+0.00077d−1.1015|x−8.139+0.02315d| (m). In-sample median absolute residual 0.117 m, P90 0.232 m. Tower median 14.68 (37 points) with edge returns to 15.52. South roofs medians 4.15 (102) and 5.67 (187).",
+    "projection": "Approximate perspective using the tagged camera as a starting point. Initial assumption of louvre on east face put sill at (244,229) vs (284,201); on north return revised to (288,210). Gable cap projects to (370,38) vs (374,25). Small right light frame at (435,353)–(456,414) back-projects to x 11.02–11.70 m and h 1.97–3.34 m. Main window and portal widths estimated from the same plane, centring the window just south of ridge."
+  },
+  "caveats": "Oblique photo; foliage hides tower top and part of gable. Louvres repeated on front by inference. Side porch depth, steps, masonry coursing, door and tracery profiles approximate. Roof fit excludes tree-obscured northern edge. Other faces left plain. No temporary banners, signs, text, fencing or landscaping."
+}

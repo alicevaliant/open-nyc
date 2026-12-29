@@ -1,0 +1,217 @@
+{
+  "bin": 1055257,
+  "tile": [
+    4825,
+    6155
+  ],
+  "feature": 36193470,
+  "ring": [
+    [
+      7008,
+      -19330
+    ],
+    [
+      7048,
+      -19309
+    ],
+    [
+      7057,
+      -19325
+    ],
+    [
+      7046,
+      -19331
+    ],
+    [
+      7055,
+      -19348
+    ],
+    [
+      7065,
+      -19342
+    ],
+    [
+      7074,
+      -19359
+    ],
+    [
+      7038,
+      -19379
+    ],
+    [
+      7032,
+      -19369
+    ],
+    [
+      7040,
+      -19364
+    ],
+    [
+      7028,
+      -19341
+    ],
+    [
+      7017,
+      -19347
+    ]
+  ],
+  "bbl": 1018320013,
+  "address": "35 West 96th Street, Manhattan",
+  "identity": "The Lucetine. Plate explicitly locates 35–39 on the north side of West 96th just east of Columbus. Eight tiers, narrow waist and unequal rear wings match the city eight-floor BIN and the W 96th-facing map shell. Plate gives 1908; city record gives 1907. The digitized shell is wider than the stated 64 ft frontage; retain the matched street line.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:The_Lucetine,_35-39_West_96th_Street%3B_Plan_of_first_floor%3B_Plan_of_upper_floors_(NYPL_b12647274-465647).jpg",
+      "credit": "Apartment Houses of the Metropolis, The Lucetine (architects Lawlor & Haase; photographer not identified), scan by New York Public Library",
+      "date": "1908",
+      "license": "Public domain (US expired; PD-scan)",
+      "size": [
+        500,
+        666
+      ],
+      "sha256": "440db3b440e48597c75180a866dae4f0837f7151c7678576949aa7b5f01356b1",
+      "observed": "Monochrome plate: two lighter, coursed lower tiers and heavy ledge below six upper tiers. Two windows each end and four in the middle; entrance in place of lower central pair, broad surround and projecting cap. Dark lintels and raised keys, belt below top tier, deep cornice on a line of brackets with small upright projections. First-floor plan shows centered steps. Upper plan shows additional openings on both court walls and rear."
+    }
+  ],
+  "fit": {
+    "axes": [
+      2.15,
+      4.02,
+      7.24,
+      9.23,
+      11.22,
+      13.21,
+      16.43,
+      18.3
+    ],
+    "tiers": [
+      [
+        1.47,
+        3.42
+      ],
+      [
+        4.76,
+        6.61
+      ],
+      [
+        7.91,
+        9.93
+      ],
+      [
+        11.09,
+        13.11
+      ],
+      [
+        14.33,
+        16.35
+      ],
+      [
+        17.56,
+        19.58
+      ],
+      [
+        20.81,
+        22.83
+      ],
+      [
+        24.14,
+        25.98
+      ]
+    ],
+    "projection": [
+      [
+        5.98666,
+        -0.124208,
+        85
+      ],
+      [
+        2.518063,
+        -5.690403,
+        289
+      ],
+      [
+        0.00972746,
+        -0.00023642,
+        1
+      ]
+    ],
+    "method": "Historical plate, preview pixels from upper left. Approximate wall controls [82,127] [171,149] [173,284] [85,289], clockwise from upper left, rectified to 20.447 × 28.62 m with present-day street lip as top. Matrix maps [x along wall, height, 1] to homogeneous pixels. Axes in metres, tiers sill then lintel. Paired end openings, four central axes and court openings checked against both plans. Upper plan x244–406, y320–542: normalize each court wall to corresponding map length separately.",
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "grade": "117 class 2 returns across frontage, 1–6 m out, median 31.35 m; 5–95% offsets −0.082 to +0.05 m. Flat model deck −0.68 m.",
+    "roofCheck": "Class 1 returns. Rows: [x limits, depth limits] from front left in metres (positive depth inward), median height above grade, count, median absolute error holding out successive fifths of depth, number within 0.5 m. Front, waist, rear, rear right, small raised roof and street lip. Last three small or mixed samples support approximate forms only.",
+    "roof": [
+      [
+        [
+          1,
+          19,
+          1,
+          7
+        ],
+        27.32,
+        257,
+        0.04,
+        257
+      ],
+      [
+        [
+          6.5,
+          14.5,
+          8,
+          17
+        ],
+        27.16,
+        172,
+        0.03,
+        172
+      ],
+      [
+        [
+          2.6,
+          19,
+          21,
+          24.5
+        ],
+        27.3,
+        138,
+        0.03,
+        138
+      ],
+      [
+        [
+          15.6,
+          19,
+          18,
+          21
+        ],
+        27.27,
+        26,
+        0.03,
+        26
+      ],
+      [
+        [
+          6.5,
+          14.5,
+          18.5,
+          19.9
+        ],
+        30.61,
+        27,
+        0.07,
+        25
+      ],
+      [
+        [
+          2,
+          18,
+          -0.75,
+          -0.15
+        ],
+        28.62,
+        18,
+        0.048,
+        17
+      ]
+    ]
+  },
+  "caveats": "A historical elevation, not a contemporary façade survey. The wall image is about 90 pixels wide. Colors, trim depth, step count, sash divisions, court and rear sill heights and roof transitions are inferred. Left base partly covered. Several scan hits 2.4–2.8 m out at 3.54–3.61 m above grade may be a later canopy; not added to the historical portal."
+}

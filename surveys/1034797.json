@@ -1,0 +1,356 @@
+{
+  "bin": 1034797,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 2651492910,
+  "ring": [
+    [
+      5139,
+      -11711
+    ],
+    [
+      5168,
+      -11695
+    ],
+    [
+      5188,
+      -11731
+    ],
+    [
+      5175,
+      -11738
+    ],
+    [
+      5183,
+      -11752
+    ],
+    [
+      5167,
+      -11761
+    ]
+  ],
+  "bbl": 1012700027,
+  "address": "11 West 54th Street, Manhattan",
+  "identity": "NYC records give BIN 1034797, 11 W 54 ST, BBL 1012700027, front [5139,-11713] to [5168,-11697], two units north of this map edge. The Commons description puts 11 between 13 and 7; the central number, double width and adjacent twin-bay pale Lehman House at 7 on the right agree.",
+  "sources": [
+    {
+      "credit": "Epicgenius",
+      "date": "2021-03-06",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        640
+      ],
+      "observed": "Red brick middle house with five bays, three upper tiers visible. Light sash grids, dressed stone surrounds and deep dentilled hoods on tall windows. Four short black wrought rails and a broad central one; another central balcony above. Pale splayed lintels with keys, two pale belt courses, modillion cornice and open stone balustrade. 11 visible on centre block. Branches, poles and flagstaff obscure details; frame stops at the underside of the balconies.",
+      "quadPx": [
+        [
+          165,
+          19
+        ],
+        [
+          731,
+          114
+        ],
+        [
+          836,
+          609
+        ],
+        [
+          64,
+          599
+        ]
+      ],
+      "headMarksPx": [
+        [
+          200,
+          133
+        ],
+        [
+          251,
+          140
+        ],
+        [
+          329,
+          152
+        ],
+        [
+          377,
+          159
+        ],
+        [
+          454,
+          168
+        ],
+        [
+          498,
+          174
+        ],
+        [
+          573,
+          184
+        ],
+        [
+          613,
+          190
+        ],
+        [
+          681,
+          197
+        ],
+        [
+          716,
+          203
+        ],
+        [
+          179,
+          248
+        ],
+        [
+          241,
+          254
+        ],
+        [
+          323,
+          266
+        ],
+        [
+          379,
+          272
+        ],
+        [
+          458,
+          282
+        ],
+        [
+          511,
+          288
+        ],
+        [
+          583,
+          296
+        ],
+        [
+          626,
+          302
+        ],
+        [
+          694,
+          308
+        ],
+        [
+          734,
+          314
+        ],
+        [
+          155,
+          428
+        ],
+        [
+          220,
+          431
+        ],
+        [
+          314,
+          440
+        ],
+        [
+          373,
+          444
+        ],
+        [
+          465,
+          449
+        ],
+        [
+          518,
+          453
+        ],
+        [
+          600,
+          457
+        ],
+        [
+          650,
+          459
+        ],
+        [
+          724,
+          462
+        ],
+        [
+          769,
+          464
+        ]
+      ],
+      "headModelMetres": [
+        [
+          1.1,
+          14.7
+        ],
+        [
+          2.18,
+          14.7
+        ],
+        [
+          4.03,
+          14.7
+        ],
+        [
+          5.11,
+          14.7
+        ],
+        [
+          7.03,
+          14.7
+        ],
+        [
+          8.11,
+          14.7
+        ],
+        [
+          9.98,
+          14.7
+        ],
+        [
+          11.06,
+          14.7
+        ],
+        [
+          12.91,
+          14.7
+        ],
+        [
+          13.99,
+          14.7
+        ],
+        [
+          1.05,
+          11.61
+        ],
+        [
+          2.23,
+          11.61
+        ],
+        [
+          3.98,
+          11.61
+        ],
+        [
+          5.16,
+          11.61
+        ],
+        [
+          6.98,
+          11.61
+        ],
+        [
+          8.16,
+          11.61
+        ],
+        [
+          9.93,
+          11.61
+        ],
+        [
+          11.11,
+          11.61
+        ],
+        [
+          12.82,
+          11.61
+        ],
+        [
+          13.92,
+          11.61
+        ],
+        [
+          1.06,
+          7.78
+        ],
+        [
+          2.22,
+          7.78
+        ],
+        [
+          3.99,
+          7.78
+        ],
+        [
+          5.15,
+          7.78
+        ],
+        [
+          6.99,
+          7.78
+        ],
+        [
+          8.15,
+          7.78
+        ],
+        [
+          9.94,
+          7.78
+        ],
+        [
+          11.1,
+          7.78
+        ],
+        [
+          12.87,
+          7.78
+        ],
+        [
+          14.03,
+          7.78
+        ]
+      ],
+      "reading": "Planar projection from estimated seams at parapet top and lower balcony floor, 14.99 m wide between 4.74 and 17.855 m high. Adjusted upper right control up 9 px to align upper heads, right middle opening 0.08 m left. Model vs 30 measured glass head edges in top-to-bottom order: median 2.20 px, maximum 5.09 px displacement. Registration error only, not an independent test of depths.",
+      "url": "https://commons.wikimedia.org/wiki/File:W_54th_St_Mar_2021_09.jpg",
+      "sha256": "fddf4ba43fad58e1f173f01f4b9ec3c028bfd1abfd90349959cb21e03effcbd1"
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. Metres x along West 54th, d back from the mapped edge.",
+    "grade": "Class 2 at 0≤x<15 and −5≤d<−0.5: median 20.64 m, 35 returns (thirds 20.62, 20.65, 20.63). Flattened to sidewalk.",
+    "eave": 16.52,
+    "rail": 17.855,
+    "profile": [
+      [
+        1.1,
+        19.24
+      ],
+      [
+        2.8,
+        21.29
+      ],
+      [
+        5.2,
+        21.29
+      ],
+      [
+        7.55,
+        24.16
+      ],
+      [
+        17.28,
+        24.16
+      ]
+    ],
+    "tail": 20.19,
+    "axes": [
+      1.64,
+      4.57,
+      7.57,
+      10.52,
+      13.45
+    ],
+    "relief": "Class 1 or 17 returns across frontage. Cornice 16–17 m above grade at −1.4≤d<−0.7 (30, median 16.52), parapet 17–18.5 at −0.7≤d<0 (24, median 17.855), central platform 4–6 at −2.7≤d<−1.1 (9, median 4.74).",
+    "validation": "Classes 1 and 17, 0.8≤x<14.2, holding out floor(2d) mod 5 = 0. Terrace 2.8≤d<5.15 median 21.29 on 76, withheld median absolute error 0.07, 17/17 within 0.5 m. High roof 8≤d<16.8 median 24.16 on 306, error 0.085, 56/60 within 0.5 m. Tail 0.5≤x<7.8, 21≤d<25.3 median 20.19 on 70, error 0.95, 3/14 within 0.5 m. Approximate transitions using 0.25 m depth-strip medians."
+  },
+  "caveats": [
+    "Upper elevation only. Entrance and remaining base outside frame; plain lower stone continuation, not an opening survey. No rear openings inferred.",
+    "The lower rear roof is mixed including a high cluster at d 19–21. Use a single low return for the tail, not a measured continuous level. Attic slopes approximate the laser envelope. Rail depth, carving and colour simplified."
+  ]
+}

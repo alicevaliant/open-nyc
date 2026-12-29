@@ -1,0 +1,232 @@
+{
+  "bin": 1001632,
+  "tile": [
+    4823,
+    6159
+  ],
+  "feature": 33610930,
+  "ring": [
+    [
+      -414,
+      -159
+    ],
+    [
+      -405,
+      -172
+    ],
+    [
+      -462,
+      -207
+    ],
+    [
+      -471,
+      -193
+    ]
+  ],
+  "bbl": 1001490029,
+  "address": "287 Broadway, Manhattan",
+  "identity": "NYC BIN 1001632, BBL 1001490029, 287 BROADWAY, six floors. Commons caption names the Reade Street corner. The short edge faces Broadway, the 30.27 m return follows Reade; the three-bay to twelve-bay proportions and six levels including the mansard agree.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:287_Broadway.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2012-01-31",
+      "license": "CC BY-SA 4.0",
+      "sha256": "76fbb9d0b64742f81fff75d2c6b4f4bf85aa87ef8eccba4ee302c5c64283cbfa",
+      "size": [
+        500,
+        642
+      ],
+      "observed": "Cream cast iron wraps a narrow three-bay front and three four-bay groups down Reade. Four levels of recessed round heads with red-brown sashes and pale clustered shafts under projecting courses. Lowest left opening pale, not reflective. Dark iron platforms and vertical ladder on the middle group. Dark mansard with two front and six side pedimented dormers. Construction sheds and fencing block the base.",
+      "frontPx": [
+        [
+          62,
+          149
+        ],
+        [
+          211,
+          100
+        ],
+        [
+          210,
+          419
+        ],
+        [
+          47,
+          440
+        ]
+      ],
+      "sidePx": [
+        [
+          211,
+          100
+        ],
+        [
+          462,
+          305
+        ],
+        [
+          477,
+          504
+        ],
+        [
+          210,
+          419
+        ]
+      ],
+      "broadwayArchCrownsPx": [
+        [
+          94,
+          179
+        ],
+        [
+          138,
+          164
+        ],
+        [
+          181,
+          149
+        ],
+        [
+          91,
+          264
+        ],
+        [
+          134,
+          252
+        ],
+        [
+          179,
+          239
+        ],
+        [
+          86,
+          364
+        ],
+        [
+          131,
+          351
+        ],
+        [
+          177,
+          342
+        ]
+      ],
+      "readeArchCrownsPx": [
+        [
+          223,
+          148
+        ],
+        [
+          252,
+          169
+        ],
+        [
+          278,
+          187
+        ],
+        [
+          301,
+          206
+        ],
+        [
+          332,
+          225
+        ],
+        [
+          351,
+          239
+        ],
+        [
+          370,
+          252
+        ],
+        [
+          385,
+          265
+        ],
+        [
+          408,
+          280
+        ],
+        [
+          425,
+          291
+        ],
+        [
+          437,
+          301
+        ],
+        [
+          450,
+          310
+        ],
+        [
+          223,
+          242
+        ],
+        [
+          251,
+          258
+        ],
+        [
+          279,
+          276
+        ],
+        [
+          303,
+          291
+        ],
+        [
+          332,
+          308
+        ],
+        [
+          351,
+          319
+        ],
+        [
+          370,
+          330
+        ],
+        [
+          388,
+          340
+        ],
+        [
+          410,
+          353
+        ],
+        [
+          425,
+          362
+        ],
+        [
+          440,
+          371
+        ],
+        [
+          452,
+          379
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. x along Broadway and d inward normal from first vertex in metres.",
+    "grade": "Class 2 across the front, −7 < d < −4: 19 returns, median 10.07 m, range 9.91–10.13. No ground returns across this width in the first 4 m. Ground falls toward rear on Reade. Use flat sidewalk.",
+    "plane": [
+      25.29225,
+      0.065684,
+      -0.008036
+    ],
+    "roof": "Least squares h = a + bx + cd above grade on classes 1 and 17; 1 < x + .055d < 6, 2 ≤ d < 29, exclude d > 23 with x + .055d < 2.6. Training on 244 returns withholding floor(2d) mod 5 = 0: 59 checks, median absolute error .070 m, 54 within .5 m. Refit all 303 for the inner deck.",
+    "rear": "Raised patch .9 < x + .055d < 1.8 at 23.5 < d < 28.8. Median 26.87 on 11 training points; withheld 26.84, 26.90, 26.90. All 14 median 26.88. Outline approximate.",
+    "edges": "Within 0.32 m of 8.6, 17.2, 21.6 and 24.8 m at x + .055d between 6.6 and 8, 1 < d < 29: 68, 41, 74 and 41 returns, medians 8.70, 17.22, 21.61 and 24.85 m.",
+    "rectification": "Corners on cornices at 21.58 and 8.66 m; widths 7.156 m and 30.273 m. Read three upper Broadway and two upper Reade arch ranks. After lowering high heads and moving the Reade groups toward the corner, projected packed glass crowns differ from the marks by median 2.83 px (9, max 5.08) and 4.19 px (24, max 8.68) respectively. Plane check ignores recess; used for fitting, not a holdout. Lower sill behind the shed inferred."
+  },
+  "caveats": [
+    "No visible street doors or shopfront behind construction; leave a plain dark base with inferred support spacing. Omit temporary works.",
+    "Sash, capital and ladder detail simplified; estimate relief and roof edge setbacks. Blind party walls. No inference of current restoration or use."
+  ]
+}

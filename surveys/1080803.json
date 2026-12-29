@@ -1,0 +1,156 @@
+{
+  "bin": 1080803,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 33404480,
+  "ring": [
+    [
+      3162,
+      -6186
+    ],
+    [
+      3142,
+      -6148
+    ],
+    [
+      3179,
+      -6127
+    ],
+    [
+      3173,
+      -6117
+    ],
+    [
+      3205,
+      -6100
+    ],
+    [
+      3210,
+      -6109
+    ],
+    [
+      3219,
+      -6105
+    ],
+    [
+      3237,
+      -6135
+    ],
+    [
+      3242,
+      -6132
+    ],
+    [
+      3251,
+      -6149
+    ],
+    [
+      3205,
+      -6175
+    ],
+    [
+      3200,
+      -6165
+    ]
+  ],
+  "bbl": 1008770001,
+  "address": "277 Park Avenue South, Manhattan",
+  "identity": "Calvary Church. City record gives 277 Park Avenue South for this BIN and BBL; Commons identifies the church at 273 on the corner of East 21st. The west view includes both street signs, three gables, a south tower stump and a projecting transept facing East 21st, matching this single stepped cruciform footprint and laser profile. Commons camera coordinates fall about 29 m in front and 20 m beyond the right corner.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Calvary_Church_from_west.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2011-02-24",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        622
+      ],
+      "sha256": "129dcdcaa07f7a44aa026ad02bd81bc5478caef5146bdec0cc135ade47515123",
+      "observed": "Brown stone, central tall gable with three pointed lights below a large spoked rose, smaller pair of gables with two lights and a small rose each, stepped shadows under the rakes. Three recessed pink-red portals with layered pointed surrounds and low steps. A fourth gable and rose turn the near corner. Pale slate slopes, alternating buttresses and long lancets on East 21st, rising to a crossing roof. Clipped south tower above corner with low dark cap. Trees, signal mast, cars, railing and pole mask parts of windows and base."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0\u20138",
+    "frame": "x along first ring edge, d inward, metres. Grade 10.20 m, median of 72 class 2 returns at 0<x<19.4, -6<d<-1.",
+    "check": "Main planes: 18.61 \u2212 0.470 |x\u221210.03\u22120.012d|, class 1 in 3<x<17, 6<d<19. Transepts: 18.58 \u2212 0.658 |d\u221227.62+0.015x|, 23<d<32 and 1<x<6 or 15<x<19. Soft L1 scale 0.08, hold out floor(d/2) mod 5 in turn for nave and floor(x/2) mod 5 for transepts. Median absolute errors 0.09 m (233/233 within 0.5 m) and 0.05 m (93/95). Model slightly adjusts nave drift to follow shell. South stump returns around 18.2 m and 19.3 m near x=16.8,d=3.5. Shoulder falls to ~11 m at side walls.",
+    "controlsPx": [
+      [
+        77,
+        559
+      ],
+      [
+        486,
+        582
+      ],
+      [
+        484,
+        192
+      ],
+      [
+        85,
+        271
+      ]
+    ],
+    "projection": "Approximate Park Avenue plane bottom left clockwise via bottom right, x=0\u201319.44, height 12.2 m. Moving right control from 466 to 484 px at top puts central gable apex at x=10.06 instead of 10.39; measured ridge axis x\u224810.03. Projected rose centres from left to right (x, height) = (3.29,11.90), (10.10,14.08), (16.52,11.97). Portal crowns approximate, adjusted for reveal. Upper lights paired about the measured axes; street signal masks portions. Against the above plane, model rose centres, apexes and lancet axes at the head reproject within 4.7 px of the listed readings. This checks the fit to the same observations, not an independent validation.",
+    "roseAndApexPx": [
+      [
+        137,
+        268
+      ],
+      [
+        263,
+        186
+      ],
+      [
+        407,
+        214
+      ],
+      [
+        138,
+        145
+      ],
+      [
+        264,
+        51
+      ],
+      [
+        404,
+        66
+      ]
+    ],
+    "lancetHeadsPx": [
+      [
+        119,
+        302
+      ],
+      [
+        147,
+        298
+      ],
+      [
+        213,
+        257
+      ],
+      [
+        257,
+        242
+      ],
+      [
+        306,
+        243
+      ],
+      [
+        384,
+        260
+      ],
+      [
+        430,
+        249
+      ]
+    ]
+  },
+  "caveats": "Flat grade. Photo and laser dates differ. Street-level details obscured in places. Style and color of tracery, rake brackets, door hardware, small masonry, reveal depths and steps simplified. Side dimensions and bay rhythm approximate; clipped tower shape follows photo caption, not surveyed corners. Rear roof junctions, returns and unseen walls simplified, no invented rear fenestration. No fence, poles, trees or temporary notices added."
+}

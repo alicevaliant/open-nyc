@@ -1,0 +1,153 @@
+{
+  "bin": 3329154,
+  "tile": [
+    4825,
+    6165
+  ],
+  "feature": 2186568040,
+  "ring": [
+    [
+      4698,
+      24025
+    ],
+    [
+      4685,
+      24042
+    ],
+    [
+      4731,
+      24079
+    ],
+    [
+      4732,
+      24078
+    ],
+    [
+      4746,
+      24089
+    ],
+    [
+      4784,
+      24040
+    ],
+    [
+      4879,
+      24115
+    ],
+    [
+      4906,
+      24081
+    ],
+    [
+      4792,
+      23991
+    ],
+    [
+      4794,
+      23988
+    ],
+    [
+      4753,
+      23956
+    ],
+    [
+      4699,
+      24027
+    ]
+  ],
+  "bbl": "3065490001",
+  "address": "2202 60th Street, Brooklyn",
+  "identity": "City BIN and BBL match the single irregular school footprint, OSM way 249097716 (Q4917615; 96% overlap both ways). The wall bears the school name. The short end on 22nd Avenue has a projecting left arris and a lower adjoining roof behind it, consistent with the photographed trim, sign width and the one-metre step in the laser data. The long 60th Street wing has a different, higher roof.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Bishop_Kearney_High_School_building.JPG",
+      "credit": "Alvin Mak",
+      "date": "2016-04-27",
+      "license": "CC BY-SA 4.0",
+      "sha256": "438f0b7746b348ebbcf2c252692fd017679443069d7a6a3cf65584d0eadc0f12",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Buff brick above a low horizontal strip. A dark joint under the cap. The red panel has ten columns and nine rows; the pale cross stands high at left with a deep cast shadow. BISHOP, KEARNEY and HIGH SCHOOL form three lines below. Two slim guard rails rise behind the left return. Tree, signpost and vehicle obscure the foot."
+    }
+  ],
+  "fit": {
+    "frame": "Metres from ring[0] along the short 22nd Avenue face, x right and z outward; heights above 8.07 m (median of 47 USGS class 2 points at 0<x<9.7 and 0<z<5).",
+    "laser": "USGS NY_NewYorkCity EPT levels 0–8. The eight class 1 returns immediately in front of the sign wall (0<x<9.68, 0.05<z<0.7) are at 19.07–19.17 m; median 19.13 or 11.06 m above grade. Behind the wall the roof drops about one metre, as at the rail in the photograph.",
+    "roof": "Intersect the ring with x > −26.6 and z > −22.5 for the lower roof. Check class 1 at least 0.8 m inside the ring; fit median levels outside 2 m squares with (floor(x/2) + 3 floor(z/2)) mod 5 = 0, then predict those squares. Low: 18.135 m, 275 held out, median absolute error 0.055 m and 269 within 0.5 m. High: 20.81 m, 734 held out, 0.03 m and 670 within 0.5 m. Includes high outliers; validates levels, not step position or local housings.",
+    "housings": "Additional boxes from clusters at 23.47, 23.41, 24.55, 25.02 and 23.41 m (62, 72, 41, 17 and 64 class 1 samples within the five rectangles).",
+    "projection": "Planar fit [x,y,1] → [u,v,w] divided by w. Left crown (94,198) is visible. Right edge and grade outside crop estimated from the 9.686 m span, near-symmetry around the tiled field, wall convergence and rail drop; fitted corners (514,158), (520,717), (86,712). Adjusted panel to near-equal joints, cross shaft to constant x and words to horizontal lines. Projected tile corners, cross ends and line ends checked over the preview, not independent controls.",
+    "homography": [
+      40.361681,
+      0.996577,
+      86,
+      -5.613117,
+      -45.898211,
+      712,
+      -0.00854857,
+      0.00290691,
+      1
+    ],
+    "panelPx": [
+      [
+        159,
+        264
+      ],
+      [
+        443,
+        243
+      ],
+      [
+        445,
+        621
+      ],
+      [
+        156,
+        621
+      ]
+    ],
+    "crossEndsPx": [
+      [
+        224,
+        298
+      ],
+      [
+        225,
+        468
+      ],
+      [
+        195,
+        339
+      ],
+      [
+        254,
+        335
+      ]
+    ],
+    "lineEndsPx": [
+      [
+        259,
+        495,
+        332,
+        494
+      ],
+      [
+        257,
+        513,
+        337,
+        513
+      ],
+      [
+        229,
+        535,
+        362,
+        532
+      ]
+    ]
+  },
+  "caveats": [
+    "2016 sign elevation only; not evidence of present use or lettering. The image does not show an entrance. The bottom strip is suggested by the visible bars at lower left; grade, hidden end and depths are approximate.",
+    "The street face is inferred from the step and orientation, not geotagged. Unseen wings have measured massing, not reconstructed fenestration. Rail extent, tile colors, joints and letterforms are estimates."
+  ]
+}

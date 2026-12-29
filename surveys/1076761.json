@@ -1,0 +1,238 @@
+{
+  "bin": 1076761,
+  "tile": [
+    4826,
+    6151
+  ],
+  "feature": 36608600,
+  "ring": [
+    [
+      12029,
+      -34702
+    ],
+    [
+      11992,
+      -34726
+    ],
+    [
+      11986,
+      -34717
+    ],
+    [
+      12002,
+      -34706
+    ],
+    [
+      12002,
+      -34703
+    ],
+    [
+      12005,
+      -34701
+    ],
+    [
+      12008,
+      -34702
+    ],
+    [
+      12023,
+      -34692
+    ]
+  ],
+  "bbl": 1021790242,
+  "address": "16 Chittenden Avenue, Manhattan",
+  "identity": "The named Commons view and its caption locate the house on a pier at Chittenden Avenue and West 186th Street. The map ends both streets just by this short, narrow footprint. Its long side, high pier, asymmetric gable profile and river end agree with the photo. The city match gives 16 CHITTENDEN AVE and two floors, year 1920, versus circa 1925 and three stories in the caption. Use the visible openings, not either floor count.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Paterno_guest_house_16_Chittenden_Avenue_seen_from_Hudson_River_Greenway_from_north.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2014-04-28",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        678
+      ],
+      "sha256": "3cbe99d8da2483edca4eca6e6f85e2174516ec56b7f605664dc99020eef1aa65",
+      "observed": "Oblique view from the north. Pale masonry over a tall concrete arch with five curving ribs. North wall: six small dark lights and a long upper shadow below a half-timbered gable. Over the river, one broad horizontal window below three railed windows, the top pair unequal. Six perforations beneath the end coping. Branches and hillside hide the lower span.",
+      "controlsPx": [
+        [
+          314,
+          27
+        ],
+        [
+          416,
+          68
+        ],
+        [
+          314,
+          219
+        ],
+        [
+          422,
+          260
+        ],
+        [
+          220,
+          132
+        ],
+        [
+          186,
+          119
+        ],
+        [
+          224,
+          102
+        ],
+        [
+          147,
+          186
+        ],
+        [
+          277,
+          571
+        ]
+      ],
+      "reading": "Perspective fit with the four corners of the river end above the concrete band, inner parapet end, gable peak and two eaves and estimated pier foot. Each opening marked top left to bottom right, not axis-aligned bounds. Inverted on the two wall planes. Overlay checked against the nine controls (largest residual under 6 px); flattened the arch shoulder and adjusted the upper recess. This is a fit to chosen marks, not independent validation.",
+      "northPx": [
+        [
+          168,
+          259,
+          174,
+          266
+        ],
+        [
+          224,
+          205,
+          234,
+          216
+        ],
+        [
+          286,
+          145,
+          298,
+          156
+        ],
+        [
+          163,
+          221,
+          169,
+          230
+        ],
+        [
+          183,
+          199,
+          189,
+          210
+        ],
+        [
+          197,
+          153,
+          205,
+          160
+        ],
+        [
+          155,
+          186,
+          182,
+          170
+        ]
+      ],
+      "riverPx": [
+        [
+          327,
+          177,
+          410,
+          239
+        ],
+        [
+          357,
+          134,
+          411,
+          182
+        ],
+        [
+          391,
+          96,
+          408,
+          134
+        ],
+        [
+          323,
+          68,
+          359,
+          110
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT, levels 0–8",
+    "frame": "Metres x along long northeast edge from the street end toward the Hudson, d perpendicular inward.",
+    "ground": 50.4,
+    "grade": "Pier-side datum: median of 8 class 2 returns, 19 < x < 22 and 0 < d < 5 (10–90% 50.16–50.69 m). Street: 13 class 2, x 0–5, d −7 to −2, median 67.15 m. The scene lacks the cliff: use the lower grade to preserve the pier and the photographed height of the building.",
+    "roof": "Class 1 interiors. Each row gives [x0,x1,d0,d1] in open bounds, count, absolute fitted height [intercept,slope along x], median absolute held-out error (m), count within 0.5 m. Predict each floor(d) strip from other strips, median for flat areas, least squares on pitches. Model rounds the wings to 74 m and joins the gable at x=8.21, height 77.99 m. Perimeter near 75 m informs the parapet.",
+    "zones": [
+      [
+        [
+          0.4,
+          3,
+          1,
+          4
+        ],
+        9,
+        [
+          73.91,
+          0
+        ],
+        0.09,
+        8
+      ],
+      [
+        [
+          3.5,
+          8,
+          0.1,
+          4.9
+        ],
+        24,
+        [
+          75.26,
+          0.334
+        ],
+        0.031,
+        24
+      ],
+      [
+        [
+          8.4,
+          12,
+          0.1,
+          4.9
+        ],
+        14,
+        [
+          81.116,
+          -0.376
+        ],
+        0.021,
+        14
+      ],
+      [
+        [
+          13,
+          18,
+          1,
+          4
+        ],
+        17,
+        [
+          74.03,
+          0
+        ],
+        0.06,
+        17
+      ]
+    ]
+  },
+  "caveats": "No terrain change: the street-side abutment is exposed in the flat city and the arch extends below the visible hillside. Pier depth, cross section, rib curvature, railings and covered windows are estimates. The rear bay follows the map; no unseen entry or rear openings are reconstructed. The projecting rear balcony is omitted."
+}

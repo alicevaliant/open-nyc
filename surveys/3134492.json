@@ -1,0 +1,186 @@
+{
+  "bin": 3134492,
+  "tile": [
+    4824,
+    6165
+  ],
+  "feature": 2489253290,
+  "ring": [
+    [
+      3258,
+      24287
+    ],
+    [
+      3281,
+      24305
+    ],
+    [
+      3287,
+      24298
+    ],
+    [
+      3286,
+      24298
+    ],
+    [
+      3310,
+      24267
+    ],
+    [
+      3304,
+      24262
+    ],
+    [
+      3309,
+      24257
+    ],
+    [
+      3298,
+      24248
+    ],
+    [
+      3294,
+      24253
+    ],
+    [
+      3288,
+      24249
+    ]
+  ],
+  "bbl": "3055630068",
+  "address": "Magen David Synagogue, 2017 67th Street, Brooklyn",
+  "identity": "The Commons caption names the synagogue and address; the city BIN lacks a street number. The Congregation Magen David place-of-worship point at grid 3284,24277 falls inside this 67th Street shell. Its gabled front span, narrower return, central crest and visible right wall agree with the photograph and scan.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Magen_David_Brooklyn.JPG",
+      "credit": "Smallbones",
+      "date": "2013-09-07",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        960,
+        720
+      ],
+      "sha256": "30cc722c8c9963e8623c8b455e8ef0fada86ad5c7b41a0285a59d91844f524fa",
+      "observed": "Ochre brick; two round-headed tablets at the crest of a shouldered gable. Repeated radial brick arches around the tall central bay; dark fanlight with a menorah, paired rectangular stone panels and a corbelled ledge. Double doors with diamond lights and stars, transom, flanking lamps, raised stair and two projecting bare poles. Each wing has one tall narrow lower light and four upper arches below a long stone panel. A door, narrow light and portions of taller arches on the right return."
+    }
+  ],
+  "fit": {
+    "frame": "Metres from the left end of the 13.22 m 67th Street frontage; x right, d into the lot, h above grade.",
+    "laser": "USGS NY_NewYorkCity EPT. Class 2 median 11.53 m, 93 returns in x 0–13, d −8 to −2. Robust soft-L1 fits (scale 0.06 m); every fifth point within each zone withheld before fitting, then refit to all. Zone results below: count, withheld, withheld median absolute error in metres. All 101 held-out residuals under 0.5 m. Tests of interior profiles, not outline or detail accuracy.",
+    "zones": [
+      "Front x .8–12.6, d .77–3.75: 77, 16, .052. Shoulders 9.78, centre gable 12.89 − .837 |x−6.56|; separate crest return 14.29 at (6.55,.23) anchors tablets.",
+      "Hall x 1–12, d 4.4–21 outside radius 3.8 of (6.62,12.81): 314, 63, .028. Deck 9.02 + .015x.",
+      "Radius <3.24 from (6.62,12.81): 74, 15, .029. Conical profile 12.76 − .492r centred at (6.62,12.79). Drum radius estimated 3.34.",
+      "Rear x 3.6–9.36, d 22.3–24.9: 35, 7, .091. 8.37 − .555 max(|x−6.74|,d−21.90); hip simplified to suit the tapered end."
+    ],
+    "photo": "Planar least-squares projection. Rows x,h,pixel x,pixel y. Outer corner tops and feet partly obscured or extrapolated. The model lights were adjusted after comparison; the checks are not independent validation. Projection ignores relief.",
+    "anchors": [
+      [
+        0,
+        10.48,
+        177,
+        235
+      ],
+      [
+        13.22,
+        10.48,
+        685,
+        143
+      ],
+      [
+        0,
+        0,
+        139,
+        683
+      ],
+      [
+        13.22,
+        0,
+        697,
+        699
+      ],
+      [
+        6.56,
+        14.29,
+        401,
+        48
+      ],
+      [
+        6.56,
+        0.84,
+        391,
+        651
+      ]
+    ],
+    "compared": [
+      [
+        2.27,
+        3.807,
+        229,
+        505
+      ],
+      [
+        10.86,
+        3.807,
+        578,
+        488
+      ],
+      [
+        1.305,
+        8.478,
+        212,
+        315
+      ],
+      [
+        3.135,
+        8.478,
+        271,
+        305
+      ],
+      [
+        9.8365,
+        8.478,
+        529,
+        260
+      ],
+      [
+        11.9035,
+        8.478,
+        622,
+        248
+      ],
+      [
+        6.56,
+        9.53,
+        394,
+        237
+      ],
+      [
+        6.56,
+        8.52,
+        395,
+        278
+      ],
+      [
+        6.56,
+        5.92,
+        389,
+        398
+      ],
+      [
+        5.72,
+        3.24,
+        356,
+        527
+      ],
+      [
+        7.4,
+        3.24,
+        425,
+        527
+      ]
+    ],
+    "checks": "Adjusted upper arcade spacing; final projected marks within 5.1 px. Confirmed the production tileMatcher and studiesFor polygon, focused packed mesh test (7,009 triangles), and a clear unlisted drop in both Illustrated and Geometry from the same point opposite the entrance."
+  },
+  "caveats": "Fence and parked car obscure the foot of the wall. Step run, projection of trim, brick pattern, colours and portions of the right return are estimates. No readings of rear or left openings. Fence, lettering and obscured side bays omitted. Roof materials inferred."
+}

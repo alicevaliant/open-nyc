@@ -1,0 +1,141 @@
+{
+  "bin": 1005465,
+  "tile": [
+    4824,
+    6159
+  ],
+  "feature": 2418222900,
+  "ring": [
+    [
+      2358,
+      -1120
+    ],
+    [
+      2371,
+      -1115
+    ],
+    [
+      2377,
+      -1130
+    ],
+    [
+      2380,
+      -1129
+    ],
+    [
+      2385,
+      -1142
+    ],
+    [
+      2383,
+      -1142
+    ],
+    [
+      2389,
+      -1156
+    ],
+    [
+      2375,
+      -1161
+    ]
+  ],
+  "bbl": 1004140027,
+  "address": "280 Broome Street, Manhattan",
+  "identity": "Kehila Kedosha Janina. The Commons description explicitly gives 280 Broome Street off Allen. City record and BBL place that address in the narrow two-story building between taller party walls on the north side of Broome. The tile frontage runs parallel to Broome; the laser returns show the higher central arc between lower shoulders.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Kehila_Kedosha_Janina.jpg",
+      "credit": "Harris Graber",
+      "date": "2007-07-22",
+      "license": "CC BY-SA 2.0",
+      "size": [
+        500,
+        819
+      ],
+      "sha256": "c1f18bfc9726a1dd136e829333b8d2a4d38c3868bc780ee95919f7f82865f4ec",
+      "observed": "Buff brick with twin pointed shoulders flanking a round parapet. Two iron stars on peaks, lozenges and keystones, paired tablet forms under central arch, soldier courses, recessed circular stained glass and four paired tall leaded windows with blue stars. Central double panel door above three steps beneath a scalloped relief and flanked by lamps. Low barred opening and dark plaque on left; narrower-service entrance bay at right.",
+      "controlsPx": [
+        [
+          36,
+          85
+        ],
+        [
+          468,
+          82
+        ],
+        [
+          464,
+          780
+        ],
+        [
+          25,
+          785
+        ]
+      ],
+      "marksPx": {
+        "topOfArc": [
+          250,
+          18
+        ],
+        "leftPeak": [
+          109,
+          40
+        ],
+        "oculus": [
+          249,
+          312
+        ],
+        "upperLeftPair": [
+          66,
+          261,
+          141,
+          365
+        ],
+        "lowerLeftPair": [
+          65,
+          493,
+          135,
+          598
+        ],
+        "upperRightPair": [
+          359,
+          257,
+          427,
+          366
+        ],
+        "lowerRightPair": [
+          357,
+          490,
+          430,
+          598
+        ],
+        "door": [
+          193,
+          562,
+          298,
+          740
+        ],
+        "rightDoor": [
+          351,
+          607,
+          433,
+          772
+        ],
+        "leftGrille": [
+          53,
+          697,
+          137,
+          771
+        ]
+      }
+    }
+  ],
+  "fit": {
+    "photo": "Planar homography from parapet shoulders to grade (corners TL, TR, BR, BL; left foot partly obscured), 6.304 × 9.78 m. Stone cap top near 10.71 m; laser samples over street edge reach 10.68 m near center and 9.74–9.79 m on either side.",
+    "roof": "USGS lidar: median elevation 12.515 m over 18 class 2 returns 0.4–3.4 m ahead within span. Soft L1 plane h = 9.470 − 0.03163 depth − 0.02308 (x − 3), metres above that ground. Inset x 0.9–5.5, depth 0.5–19.4 m; 230 training points, every fifth input index reserved, 53 held out (median absolute deviation from plane 0.101 m, 45 within 0.5 m). Clusters above plane near depths 4.5, 10 and 16.5 m modeled as simple rises to 10.46, 10.1 and 9.9 m."
+  },
+  "caveats": [
+    "2007 photograph, not a present condition survey. Iron tips clipped; relief, glazing and tablet lines simplified without speculative inscriptions.",
+    "Recess depths, steps and projections estimated. Blind party and rear walls, uncertain rooftop objects reduced to massing."
+  ]
+}

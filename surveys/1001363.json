@@ -1,0 +1,289 @@
+{
+  "bin": 1001363,
+  "tile": [
+    4824,
+    6160
+  ],
+  "feature": 2418237240,
+  "ring": [
+    [
+      297,
+      1266
+    ],
+    [
+      382,
+      1373
+    ],
+    [
+      439,
+      1337
+    ],
+    [
+      385,
+      1269
+    ],
+    [
+      362,
+      1288
+    ],
+    [
+      346,
+      1268
+    ],
+    [
+      324,
+      1240
+    ]
+  ],
+  "bbl": 1001060009,
+  "address": "1 Peck Slip, Manhattan",
+  "fit": {
+    "deck": 17.47,
+    "bands": [
+      [
+        3.47,
+        5.81
+      ],
+      [
+        6.92,
+        9.22
+      ],
+      [
+        10.36,
+        12.46
+      ],
+      [
+        13.72,
+        15.89
+      ]
+    ],
+    "pearlBands": [
+      [
+        3.04,
+        5.12
+      ],
+      [
+        6.54,
+        8.89
+      ],
+      [
+        10.17,
+        12.24
+      ],
+      [
+        13.53,
+        15.89
+      ]
+    ],
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. Local x southeast along Peck Slip, d inward (m).",
+    "grade": "No class 2 returns in the first 0.4–3 m. Class 2 x=0–61.85 d=−5 to −3: 66, median 3.05 m. From 3.745 at the Pearl end to 2.16 over x=50–60; flatten to sidewalk.",
+    "validation": "Classes 1 and 17. Deck from front training median. Hold out every fifth return in source order. Rows x0 x1 d0 d1 trainingN heldN height heldMedianAbsError heldWithin50cm. Mixed lower returns in rear; model only the coherent small depression near x=47.",
+    "zones": [
+      [
+        1,
+        61,
+        1,
+        14,
+        1627,
+        415,
+        17.47,
+        0.05,
+        401
+      ],
+      [
+        27,
+        60,
+        15,
+        28,
+        1017,
+        272,
+        17.47,
+        0.06,
+        220
+      ],
+      [
+        46,
+        48,
+        17,
+        21,
+        13,
+        2,
+        7.83,
+        0.02,
+        2
+      ]
+    ],
+    "rectification": "Rectify two quadrilaterals to mapped width and deck. Estimate hidden lower right corner above grade line to allow for the street slope. Reprojection of packed jambs on the front wall plane at (4.55,3.47), (4.55,6.92), (4.55,12.46), (1.32,10.36) against pixels (485,547), (482,447), (478,296), (433,341) differs by 0.2–3.1 px. Adjusted Pearl ribbon extent to 6.86–15.74 and read heights separately; errors at (388,337) and (251,326) now 1.2 and 0.7 px. These are fitting marks, not independent accuracy tests."
+  },
+  "identity": "1 Peck Slip, BIN 1001363 and BBL 1001060009 from the independent city footprint record. Commons names this address and identifies the Pearl corner. The school canopy is on the 61.85 m Peck Slip wall, adjacent to the 16.96 m Pearl Street return with the narrow vertical stair strip; tile school POI [368,1302] inside.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:The_Peck_Slip_School_03.jpg",
+      "credit": "DutchTreat / Wikimedia Commons",
+      "date": "2023-08-05",
+      "license": "CC BY-SA 4.0",
+      "sha256": "8d1ab4fc7b0fd720f476325ad729c3f878ce76a7cb511122ccfebc8fa168da24",
+      "size": [
+        960,
+        730
+      ],
+      "observed": "Four classroom ribbons split into four horizontal panes; isolated narrow bay by corner, blue-gray blind centers on Pearl, narrower full-height light beyond. Red brick under a silvery banded top, triangular braces around the roof and raised metal-clad block on Pearl. Ochre THE PECK SLIP SCHOOL canopy over dark doors; relief panel left of lobby. Cars and container conceal parts of base.",
+      "peckQuadPx": [
+        [
+          410,
+          137
+        ],
+        [
+          895,
+          375
+        ],
+        [
+          927,
+          632
+        ],
+        [
+          411,
+          656
+        ]
+      ],
+      "pearlQuadPx": [
+        [
+          181,
+          247
+        ],
+        [
+          410,
+          137
+        ],
+        [
+          411,
+          656
+        ],
+        [
+          150,
+          630
+        ]
+      ],
+      "peckControlsPx": [
+        [
+          431,
+          278
+        ],
+        [
+          452,
+          344
+        ],
+        [
+          478,
+          296
+        ],
+        [
+          479,
+          352
+        ],
+        [
+          480,
+          383
+        ],
+        [
+          482,
+          447
+        ],
+        [
+          484,
+          479
+        ],
+        [
+          485,
+          547
+        ],
+        [
+          429,
+          186
+        ],
+        [
+          431,
+          245
+        ],
+        [
+          488,
+          580
+        ],
+        [
+          655,
+          586
+        ],
+        [
+          710,
+          575
+        ],
+        [
+          821,
+          576
+        ],
+        [
+          739,
+          590
+        ],
+        [
+          796,
+          590
+        ],
+        [
+          446,
+          8
+        ],
+        [
+          870,
+          328
+        ],
+        [
+          502,
+          56
+        ],
+        [
+          599,
+          126
+        ]
+      ],
+      "pearlControlsPx": [
+        [
+          387,
+          281
+        ],
+        [
+          388,
+          337
+        ],
+        [
+          251,
+          326
+        ],
+        [
+          234,
+          333
+        ],
+        [
+          215,
+          337
+        ],
+        [
+          186,
+          319
+        ],
+        [
+          177,
+          563
+        ],
+        [
+          260,
+          48
+        ]
+      ]
+    }
+  ],
+  "caveats": [
+    "Deck measured; tower and open bracing heights from photo only. The scan does not confirm these superstructures or the city record’s seven floors. Lower rear well limits uncertain.",
+    "Simplified relief, blind pattern, doors, mullion count and covered far-right base. Far and rear elevations plain; camera may see street trees or vehicles."
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "bin": 1087257,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 33574370,
+  "ring": [
+    [
+      700,
+      -4295
+    ],
+    [
+      707,
+      -4291
+    ],
+    [
+      708,
+      -4293
+    ],
+    [
+      727,
+      -4281
+    ],
+    [
+      725,
+      -4279
+    ],
+    [
+      733,
+      -4274
+    ],
+    [
+      765,
+      -4324
+    ],
+    [
+      758,
+      -4328
+    ],
+    [
+      760,
+      -4331
+    ],
+    [
+      741,
+      -4344
+    ],
+    [
+      739,
+      -4341
+    ],
+    [
+      732,
+      -4345
+    ]
+  ],
+  "bbl": "1005527503",
+  "address": "135 West 4th Street, Manhattan",
+  "identity": "Former Washington Square United Methodist Church. The file title names No. 135 and the caption identifies the north side of West 4th. The church outline overlaps the NYC footprint by 94% in both directions. The two forward bays bracket a recessed centre on the mapped West 4th side. The Commons camera transforms to x=27.72, z=15.41 in this frame, consistent with seeing the right bay larger.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Washington_Sq_UMC_135_W4_cloudy_jeh.jpg",
+      "credit": "Jim.henderson",
+      "license": "CC0 1.0",
+      "date": "2011-03-05",
+      "size": [
+        500,
+        828
+      ],
+      "sha256": "8a5a33b791f8ef7c28a2e2f8aba0380640195524fb4bb042736440a6bba77617",
+      "observed": "Pale ashlar front, four sharply tapered pinnacles on banded buttresses; two tall side lights above circular windows and arched portals. The larger central light has vertical divisions and intricate looping tracery behind branches. The steep hood over the raised red doors has little blind arches and a round ornament. Ironwork runs down both sides and the centre of the steps. The fence hides the bottom edges; the left peaks are washed out."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "Metres from ring[0] towards ring[5] (33,21); positive z faces West 4th. Heights relative to 72 class-2 returns in 0≤x<17, 1≤z<6; median elevation 6.185 m, P10–90 6.10–6.29.",
+    "method": "Class 1, soft-L1 0.07 m scale, h=a+bx+cz. Five folds by return index modulo 5 within each mask; score each fifth against the others. Full-sample coefficients, counts, held-out median absolute error and count within 0.5 m below.",
+    "planes": [
+      {
+        "region": "Left: 0.8–8 x; −20 to −13 and −7.6 to −2.1 z",
+        "abc": [
+          16.00739,
+          0.51796,
+          0.00159
+        ],
+        "n": 180,
+        "mae": 0.05,
+        "within": 176
+      },
+      {
+        "region": "Right: 9.7–16.7 x; same z",
+        "abc": [
+          24.95637,
+          -0.52003,
+          -0.00193
+        ],
+        "n": 193,
+        "mae": 0.072,
+        "within": 190
+      },
+      {
+        "region": "Rear: 0.8–16.7 x; −25.8 to −22 z",
+        "abc": [
+          13.0908,
+          -0.02975,
+          -0.01055
+        ],
+        "n": 126,
+        "mae": 0.301,
+        "within": 88
+      }
+    ],
+    "profile": "Use simplified pitches meeting at x=8.62 h=20.47, lower rear mass at h=13.16 (sample median). Street peaks: isolated returns at x=0.07, 3.50, 13.13, 17.20 within 0.4 m of the front edge reach 23.96, 23.59, 22.07, 23.74 m. The raised central edge reaches 21.29 at x=8.89 z=−0.98. Use symmetry for sparse tips.",
+    "photo": "500×828 preview. Fit an oblique perspective with paired controls at the two roundel centres (102,670)/(351,628), sills (110,588)/(355,510) and arch crowns (115,451)/(350,327), plus estimated feet and pinnacle tips. Shared heights 5.07, 8.53, 14.48 m. The central crown at (242,365) maps to x≈9.1, h≈16.3 at z=−1.1; keep it on the gable axis. Relief and foreshortened widths approximate.",
+    "overlay": "Packed projection: shifting the central axis from 8.66 to 8.88 m moved the crown from (236,369) to (239,367) versus (242,365) read. Roundel centres project to (104,671) and (356,628). Pinnacles are less secure, especially at left, and the gable point is obscured."
+  },
+  "caveats": [
+    "2011 elevation; no assertion about present doors or use. Branches obscure the tracery; stained glass, masonry joints, arcade, finials and ironwork simplified.",
+    "Low or missing returns around z=−10 on either side of the ridge may indicate interruptions; the model continues the main pitches there. The rear is mixed, not a validated level. Rear projection and unseen walls are schematic."
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "bin": 1047011,
+  "tile": [
+    4826,
+    6155
+  ],
+  "feature": 35833520,
+  "ring": [
+    [
+      8663,
+      -17365
+    ],
+    [
+      8698,
+      -17346
+    ],
+    [
+      8711,
+      -17369
+    ],
+    [
+      8709,
+      -17370
+    ],
+    [
+      8730,
+      -17408
+    ],
+    [
+      8697,
+      -17426
+    ],
+    [
+      8690,
+      -17413
+    ],
+    [
+      8694,
+      -17411
+    ],
+    [
+      8690,
+      -17405
+    ],
+    [
+      8687,
+      -17407
+    ],
+    [
+      8685,
+      -17405
+    ],
+    [
+      8680,
+      -17396
+    ],
+    [
+      8672,
+      -17401
+    ],
+    [
+      8667,
+      -17392
+    ],
+    [
+      8675,
+      -17387
+    ]
+  ],
+  "bbl": 1015030007,
+  "address": "7 East 91st Street, Manhattan",
+  "identity": "James A. Burden House. The named view (Q6128041; mapped way 266926253) shows a broad front between side gaps with a service entrance at its right, matching the 18.02 m southern end of the city BIN on East 91st. The numbered map feature is shared: only the 15-corner part is used.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:James_A_Burden_House.jpg",
+      "date": "2010-05-06",
+      "credit": "Gryffindor; combined panorama by Justass, Wikimedia Commons (description dated May 12; May 6 from EXIF)",
+      "license": "CC BY-SA 3.0",
+      "sha256": "54592556c6aa2fc3bf6e8a2cdf1cb2d56d2a1ff6f4c2b1cf259a2d2d6272734f",
+      "size": [
+        960,
+        960
+      ],
+      "observed": [
+        "Two barred ground openings and a taller dark panelled entrance on the right. Deep rustication with radiating keys and two wall lanterns. Three smaller windows with bowed guards under the long balcony; four scrolled brackets.",
+        "Three round-headed upper recesses, transoms and radiating fanlights; three iron railing panels with central medallions. Small paired attic slots alternate with fluting below a bracketed cornice. Right return has a blind arch, two small guarded windows and more tall arches beyond."
+      ]
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. x from street left, d into lot, metres. Class 2 median of 77 returns in 0 < x < 18.024, −4 < d < −0.75 (p10–90: 34.65–34.86).",
+    "ground": 34.74,
+    "front": 20.84,
+    "core": 24.79,
+    "back": 25.18,
+    "link": 19.23,
+    "side": 15.79,
+    "stack": 26.18,
+    "validation": "Class 1. Hold out floor(2d) mod 5 = 0; predict from remaining median. Rows: area, x limits, d limits, training and test counts, test median absolute error, number within 0.5 m. Tests within patches, not step locations.",
+    "zones": [
+      [
+        "front",
+        2,
+        16,
+        1.9,
+        3.85,
+        49,
+        15,
+        0.03,
+        15
+      ],
+      [
+        "core",
+        6,
+        13,
+        7,
+        24,
+        218,
+        60,
+        0.2,
+        53
+      ],
+      [
+        "back",
+        4,
+        13.5,
+        25,
+        30,
+        88,
+        24,
+        0.37,
+        15
+      ],
+      [
+        "side",
+        1,
+        3,
+        15,
+        18,
+        8,
+        5,
+        0.06,
+        5
+      ],
+      [
+        "link",
+        -3.8,
+        0,
+        12,
+        14,
+        15,
+        7,
+        0.2,
+        5
+      ],
+      [
+        "block",
+        1,
+        4,
+        19.7,
+        21,
+        7,
+        5,
+        7.7,
+        2
+      ],
+      [
+        "stack",
+        16,
+        17.5,
+        5,
+        6.7,
+        6,
+        4,
+        0.33,
+        3
+      ]
+    ],
+    "profile": "Near the façade d = −0.7 to +0.55, bands near 8.5 and 20.35 m anchor balcony and cornice. Take low return and rear heights as massing only. The high isolated block patch fails prediction and is omitted.",
+    "projection": "Plane excluding cornice projection: bottom left/right and upper right/left at 19.32 m fit [25,877], [578,953], [533,53], [146,304] in preview pixels. First attempt using outer lip distorted left pier; adjusted to underside. At x = 4.1, 9.2, 14.15 m and y = 15.2 m crowns project near [192,363], [291,310], [415,243] vs [192,358], [298,307], [410,245]. At right return a 5.5 m belt projects to [559,590] vs [562,594]."
+  },
+  "caveats": [
+    "Stitched perspective, cropped base and car; sill heights at street level and projecting trim depths approximate. Ironwork, carving and partially visible side openings simplified.",
+    "No inference about interiors or current use. Rear and west relief unknown. Small stacks and raised roof boundaries approximate; no driveway gate or side additions beyond the mapped shell."
+  ]
+}
