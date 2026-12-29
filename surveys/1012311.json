@@ -1,0 +1,52 @@
+{
+  "bin": 1012311,
+  "tile": [
+    4823,
+    6158
+  ],
+  "feature": 2646431552,
+  "ring": [
+    [
+      -243,
+      -8020
+    ],
+    [
+      -228,
+      -8045
+    ],
+    [
+      -286,
+      -8078
+    ],
+    [
+      -300,
+      -8052
+    ]
+  ],
+  "bbl": "1006930031",
+  "address": "185 Tenth Avenue, Manhattan",
+  "identity": "The city record for 185 10 AVENUE matches the outer feature and the smaller overlapping nave. The Commons caption gives Tenth at West 21st; the street sign, side aisle on the left and northeast-running short front place the camera across Tenth looking northwest.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Church_of_the_Guardian_Angel.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2010-10-12",
+      "license": "CC BY-SA 4.0",
+      "sha256": "63639dc5ba95b3f4f24a36fe201a4237961b272dbc2250aaf72155c6d541cb3e",
+      "size": [
+        960,
+        1147
+      ],
+      "observed": "Reddish church front in a pale irregular stone frame; cross over a pale pediment, arcade of about two dozen blind arches, radial rose between two tall arched lights. Beneath are a deep concentric portal, dark panelled double doors over steps and low lateral colonnades. Trees cover the right lancet. Left aisle returns along West 21st."
+    }
+  ],
+  "fit": {
+    "laser": "USGS NY_NewYorkCity EPT. Local x from street left, z toward Tenth, metres. Median class 2 grade 2.70 m (67 points, x within the front, z 1 to 8). Near face, z −1.2 to 0.4: peak 20.37 at x 6–7, or 17.67 m above grade. Lower right edge x 12–13 peaks at 8.86. Along the nave (z −26 to −2, elevations 14–18), x 1.7–5 and 7–10 slopes +0.598 and −0.589 on 235 and 245 points, median residuals .074 and .096 m; that inner part stays generated, not re-roofed.",
+    "projection": "Approximate front homography: (151,1060) (832,1042) (828,806) (153,786) to 13.195 × 4.42 m, scaled to cross and adjusted from initial 5.10 m which overpredicted the crest. Rose centre (514,534) maps to (6.60,9.09), edges y 423/646 to 11.08/7.08. Portal crown (513,696) to 6.56,6.20. Projected cross tip (511,62) vs (520,50); convergence and relief make this approximate.",
+    "relief": "Estimated 0.61 m front screen relief and 2.31 m maximum step projection. The extra thickness keeps the retained inner automatic trim behind the portal."
+  },
+  "caveats": [
+    "Only the Tenth front and low outer aisle mass of 2646431552. Inset 2887691290 retains its flat 16 m generated top, visible behind the pediment, instead of a pitched nave.",
+    "Profiles, flanking arcade counts and relief estimated; sculpture, grille detail and aisle windows omitted. City year 1900 differs from caption construction date 1930."
+  ]
+}

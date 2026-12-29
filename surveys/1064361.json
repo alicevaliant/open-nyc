@@ -1,0 +1,91 @@
+{
+  "bin": 1064361,
+  "tile": [
+    4827,
+    6151
+  ],
+  "feature": 36612390,
+  "ring": [
+    [
+      12313,
+      -34364
+    ],
+    [
+      12369,
+      -34350
+    ],
+    [
+      12385,
+      -34415
+    ],
+    [
+      12372,
+      -34418
+    ],
+    [
+      12371,
+      -34415
+    ],
+    [
+      12340,
+      -34423
+    ],
+    [
+      12340,
+      -34426
+    ],
+    [
+      12328,
+      -34429
+    ],
+    [
+      12321,
+      -34404
+    ],
+    [
+      12322,
+      -34404
+    ],
+    [
+      12318,
+      -34387
+    ],
+    [
+      12317,
+      -34388
+    ],
+    [
+      12315,
+      -34380
+    ],
+    [
+      12316,
+      -34380
+    ]
+  ],
+  "bbl": 1021790229,
+  "address": "551 Fort Washington Avenue, Manhattan",
+  "identity": "BIN 1064361 on 1021790229, 1932, 551 Fort Washington Avenue. The Commons view of Fourth Church of Christ, Scientist is northward from West 185th Street (camera 40.853194, −73.937583). The low southeast corner, taller central screen, upper rectangle behind and higher return along Fort Washington agree with the laser steps. This is the cross-street elevation, not the long avenue wall.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Fourth_Church_of_Christ,_Scientist_2012-09-11_23-54-07.jpg",
+      "credit": "karel.teifer",
+      "date": "2012-09-12",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        960,
+        541
+      ],
+      "sha256": "3b47855688ff7763c80b468c39082c398829a2a918d5dd991a6e4219b5ed18e0",
+      "observed": "Pale coursed masonry, stepped roof shoulders. Four narrow, fluted projecting piers rising above the central parapet frame three bays. Dark leaf-shaped cuts, blind arches, horizontal relief and tower ribs. Trees obscure left side and door bottoms. Low right block has a barred opening below a recessed arch. Taller right return has a gridded light."
+    }
+  ],
+  "fit": {
+    "front": "West 185th Street, 26.13 m. Local x east along the front from its left corner; d perpendicular into the lot. Heights from the middle of the cross-street grade.",
+    "source": "USGS NY_NewYorkCity EPT levels 0–8, class 1 roofs and class 2 ground.",
+    "grade": "115 returns at x 0–26, d −6 to −1: median 75.20 m. Street falls east; median 75.98 at x −2 to 4 and 74.41 at 22–28 for d −7 to 0.",
+    "roof": "Interior x,d ranges; count and median height above grade in m. South center (5.6–20,0.5–5) 87 at 11.37; southeast (21–25.5,0.5–5) 38 at 4.95; east flank (21.5–25.5,7.5–21.5) 106 at 11.39; high deck (5–20,6.5–9) 61 at 15.68 and (4.5–20,20–23) 68 at 15.72. Center (9–16,11–19) only 11 at 17.79; low rounded crown approximates a ring of sparse high returns. Rear center (5–19,25–28) 53 at 12.37; rear east (21–25,24–29) 33 at 7.18.",
+    "photo": "Oblique perspective check using stepped profile. Central parapet x 5.1–20.28 at 12.0 m, right shelf at 6.27. Reprojected top two corners (126,124),(547,63) against (126,124),(545,62); right shelf (548,264),(763,250) against (550,265),(763,250). South ribs at u 230/291/355/423 translate to x 9.37/11.70/14.02/16.35. Right screen edges at (366,162),(411,264) imply x 14.46–16.03 and y 6.53–9.72. Upper edge of opening at v 360 gives y 3.76. Trefoil-like dark cuts grouped as paired leaves; repeated across the two obscured bays. Corrected for relief by moving ribs 0.21 m right and lowering heads 0.29 m. Packed controls at the outer rib crests, two right screen corners, opening head and east sill now project to (229,84),(424,53),(366,159),(412,264),(411,359),(673,411) against (230,86),(423,56),(366,162),(411,264),(412,360),(674,410)."
+  },
+  "caveats": "Commons lists 12 September 2012; filename, GPS and file change date indicate 11 September. Only the south screen and adjoining corner are fitted. Buffered western copy in 4826/6151 is retained only in Geometry. Face stone sits proud of the map line to keep relief visible. Viewer grade flat. Western symmetry, doors, grille pattern, trim, crown and unseen walls inferred. Omit vegetation, signs and equipment."
+}

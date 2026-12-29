@@ -1,0 +1,206 @@
+{
+  "bin": 1007378,
+  "tile": [
+    4823,
+    6159
+  ],
+  "feature": 2496649550,
+  "ring": [
+    [
+      -172,
+      -2586
+    ],
+    [
+      -159,
+      -2676
+    ],
+    [
+      -238,
+      -2685
+    ],
+    [
+      -238,
+      -2686
+    ],
+    [
+      -263,
+      -2689
+    ],
+    [
+      -267,
+      -2659
+    ],
+    [
+      -241,
+      -2656
+    ],
+    [
+      -241,
+      -2663
+    ],
+    [
+      -222,
+      -2661
+    ],
+    [
+      -221,
+      -2670
+    ],
+    [
+      -210,
+      -2669
+    ],
+    [
+      -211,
+      -2659
+    ],
+    [
+      -187,
+      -2656
+    ],
+    [
+      -188,
+      -2650
+    ],
+    [
+      -204,
+      -2652
+    ],
+    [
+      -212,
+      -2591
+    ],
+    [
+      -225,
+      -2593
+    ],
+    [
+      -226,
+      -2590
+    ],
+    [
+      -242,
+      -2592
+    ],
+    [
+      -244,
+      -2572
+    ],
+    [
+      -224,
+      -2569
+    ],
+    [
+      -223,
+      -2571
+    ],
+    [
+      -174,
+      -2563
+    ],
+    [
+      -171,
+      -2586
+    ]
+  ],
+  "bbl": 1004910016,
+  "address": "131 Avenue of the Americas, Manhattan",
+  "identity": "The camera at 40.724918, -74.004526 is northeast of the junction of Dominick and Little 6th Avenue, looking southwest as in the Commons description. The longer, six-group elevation is to the left of the corner, the five-group Dominick frontage to its right. The bends before the end pavilions agree with the matched school wing on lot 1004910016.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Dominick_St_6th_Av_td_(2018-11-07)_09_-_Chelsea_HS.jpg",
+      "credit": "Tdorante10",
+      "date": "2018-11-07",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        640
+      ],
+      "sha256": "1665fb9ca7e3dfd9218cdbc7dfe9fbdb203f0fdbd2f48229148d16845eb727c9",
+      "observed": "Pale masonry, scored at corners, five tiers of openings. Two blue doors meet across the corner, each under a fanlight and projecting balcony with consoles. Wide gridded ground openings alternate with piers. Four-light upper groups with a wider central division sit below small triangular pediments on the third tier of the central ranges; squared lintels on the corner. Dark bracketed cornice steps up beneath the pale end parapets. Trees, sculpture, fences and parked cars obscure the base, especially on the left.",
+      "controlsPx": {
+        "east": [
+          [
+            94,
+            305
+          ],
+          [
+            481,
+            23
+          ],
+          [
+            493,
+            635
+          ],
+          [
+            53,
+            618
+          ]
+        ],
+        "north": [
+          [
+            481,
+            23
+          ],
+          [
+            850,
+            271
+          ],
+          [
+            905,
+            604
+          ],
+          [
+            493,
+            635
+          ]
+        ]
+      },
+      "controls": "Top left, top right, bottom right and bottom left across each elevation, approximating 51.65 × 27.2 m on Sixth and 47.38 × 27.2 m on Dominick. Fit axes are local to the long edge, not the whole plane."
+    }
+  ],
+  "fit": {
+    "roof": 24.68,
+    "ledge": 26.4,
+    "parapet": 27.2,
+    "east": [
+      6.3,
+      13.1,
+      20.05,
+      26.95,
+      36.1
+    ],
+    "north": [
+      5.3,
+      14.8,
+      22.55,
+      30.25
+    ],
+    "lights": [
+      [
+        6.35,
+        9.55
+      ],
+      [
+        11.14,
+        14.01
+      ],
+      [
+        15.51,
+        18.61
+      ],
+      [
+        20,
+        22.7
+      ]
+    ],
+    "laser": "USGS NY_NewYorkCity: 111 class 2 points 1–5 m out from the long Dominick edge give grade 5.75 m. Median roof +24.68 m from 3,716 returns at least 1 m inside nominated part. Hold out 2 m squares (floor(x/2) + 2 floor(z/2) divisible by five): +24.69 m from 2,988 remaining; 728 held, median absolute error 0.11 m, 516 within 0.5 m. Mixed perimeter: median +26.42 m in first 0.5 m outside this edge, +28.56 m inset 1–1.5 m. Model raised rim, not a level roof claim. Sixth side grade falls south (median 5.18 m).",
+    "westEnd": 4.54,
+    "southEnd": 6.31,
+    "check": "Projected packed glass outlines through both rectifications; shifted the far end groups toward the central ranges. At the shared corner the upper east and north opening centers project near (414,173) and (554,170), versus readings near (416,173) and (554,172). Edge estimates at the far pavilions are less certain."
+  },
+  "caveats": [
+    "The 6 m wing and three small 28 m parts remain map geometry; the hidden outline is not drawn. Other elevations are schematic.",
+    "Two rectified planes, with ground corners estimated through occlusions. Repeated central bays, outer end treatment, balconies, steps, parapets and relief depths are approximate. The slope is flattened. Individual equipment, ironwork, inscriptions and ornamental carving omitted."
+  ]
+}

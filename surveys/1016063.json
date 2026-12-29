@@ -1,0 +1,173 @@
+{
+  "bin": 1016063,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 2478554770,
+  "ring": [
+    [
+      2199,
+      -5305
+    ],
+    [
+      2268,
+      -5266
+    ],
+    [
+      2285,
+      -5297
+    ],
+    [
+      2239,
+      -5322
+    ],
+    [
+      2237,
+      -5318
+    ],
+    [
+      2213,
+      -5331
+    ]
+  ],
+  "bbl": 1008420021,
+  "address": "41 East 14th Street, Manhattan",
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. Coordinates in metres from west end of 14th Street wall, x toward Union Square West, depth d into site. Sidewalk median 11.98 m from 186 class 2 returns (0<x<36, −6<d<0); quarter medians 11.79–12.125. Model uses a flat sidewalk at −0.68.",
+    "method": "Class 1 elevations minus grade, in rectangles [x0,x1,d0,d1]. Fit by least squares four times, retaining training residuals under 0.45 m between iterations. Hold out every fifth sample in scan order, rotate five times and score each withheld sample once. Columns: patch, rectangle, full fit (m), n, median absolute error (m), within 0.5 m.",
+    "levels": [
+      [
+        "14th Street",
+        [
+          2,
+          30,
+          0.85,
+          4.95
+        ],
+        "36.668 + 0.624d",
+        174,
+        0.116,
+        174
+      ],
+      [
+        "Square return",
+        [
+          31,
+          34.4,
+          5.4,
+          11.8
+        ],
+        "36.228 + 0.579(35.87−x)",
+        16,
+        0.062,
+        16
+      ],
+      [
+        "Inner deck",
+        [
+          3,
+          29.5,
+          6,
+          8.4
+        ],
+        "36.893",
+        93,
+        0.093,
+        84
+      ],
+      [
+        "Rear rise",
+        [
+          24.5,
+          28.2,
+          12.8,
+          15
+        ],
+        "41.184",
+        13,
+        0.115,
+        11
+      ]
+    ],
+    "limits": "Joins are estimates. The two slopes share a ridge at 39.91 m; the return is twisted up slightly at the corner. The low deck and rear rise are simplified, not a survey of all equipment. The map gives 37 m and the city record 36.3 m, consistent with the low roof rather than the ridge.",
+    "photo": {
+      "method": "Project each face separately between grade and the approximate 36.67 m lip. The four controls per face run from upper left clockwise, in preview pixels. Refined the top edge from the attic band to the actual cornice and adjusted obscured corner feet against the horizontal ledges. Bay axes in metres; upper rows regularized to the broad arches. The hidden feet and depths are estimates.",
+      "14thStreet": [
+        [
+          [
+            35,
+            230
+          ],
+          [
+            242,
+            47
+          ],
+          [
+            235,
+            632
+          ],
+          [
+            8,
+            608
+          ]
+        ],
+        [
+          3.06,
+          7.77,
+          12.6,
+          17.5,
+          22.32,
+          27.23,
+          32.56
+        ]
+      ],
+      "square": [
+        [
+          [
+            242,
+            47
+          ],
+          [
+            408,
+            120
+          ],
+          [
+            434,
+            638
+          ],
+          [
+            235,
+            632
+          ]
+        ],
+        [
+          2.4,
+          6.12,
+          9.78,
+          13.5
+        ]
+      ],
+      "checks": "Model third-level arches at 14.2 m project to (31,448), (101,426), (207,392) across the long side and (269,383), (397,410) across the return. Compare readings near (30,451), (99,426), (206,391), (269,384), (397,413). The 19.11 m belt at the near and far Square bays projects to (269,306) and (394,339), against about (269,306) and (394,337) in the image. No fit to projecting ornament depth."
+    }
+  },
+  "identity": "The city match on the single six-corner ring returns 41 E 14 ST, BIN 1016063, BBL 1008420021. The Lincoln Building photograph identifies this corner as 1 Union Square West. Its reported location 40.734967, −73.991500 lies southeast across 14th Street, consistent with a long south wall on the left, short east return on the right and taller adjoining walls.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Lincoln_1USQW_bldg_jeh.JPG",
+      "credit": "Jim.henderson",
+      "date": "2008-11-11",
+      "license": "Public domain (PD-self)",
+      "size": [
+        500,
+        660
+      ],
+      "sha256": "e1b5b8a55c34e41c396f1103858df0ffc03fd322ce35cce3994d7bcea7473aef",
+      "observed": "Seven bays along 14th Street; four facing Union Square West. Tall ground glazing and a smaller round portal at far right. Pale masonry, dark vertical sash. Above the first ledge, paired rectangular lights, wide semicircular heads with pronounced wedge stones, smaller paired arches over rough-cut piers, two paired square-headed tiers, a second wide arcade, paired narrow round heads, projecting tooth course and low attic openings. A corner shield and ledges carry around the turn."
+    }
+  ],
+  "caveats": [
+    "2008 appearance, not a check on present tenants or alterations. Traffic, poles and vehicles obscure much of the ground floor. Base glazing and entry divisions are schematic; signs and air conditioners are omitted.",
+    "Returns and party walls beyond those two elevations are plain. Profiles, tooth spacing and carving are approximations. Roof survey and photo are not contemporaneous."
+  ]
+}

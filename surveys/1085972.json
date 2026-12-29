@@ -1,0 +1,105 @@
+{
+  "bin": 1085972,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 1484578872,
+  "ring": [
+    [
+      4483,
+      -9430
+    ],
+    [
+      4545,
+      -9542
+    ],
+    [
+      4428,
+      -9607
+    ],
+    [
+      4393,
+      -9545
+    ],
+    [
+      4366,
+      -9560
+    ],
+    [
+      4338,
+      -9510
+    ]
+  ],
+  "bbl": "1012760058",
+  "address": "300 Madison Avenue, Manhattan",
+  "identity": "NYC Building Footprints BIN 1085972, BBL 1012760058, returns the cross-street address 9 E 41 ST. The nominated L-plan podium runs from East 41st to East 42nd on the west side of Madison. Commons names 300 Madison Avenue. The photographed tall volume behind the corner, sunlit left elevation and raised frame at the near corner agree with the inset tower and the laser step at Madison and 42nd. The left face is Madison, the right 42nd.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:300_Madison_Avenue_(8156031978).jpg",
+      "credit": "Eden, Janine and Jim from New York City",
+      "date": "2012-11-04",
+      "license": "CC BY 2.0",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "d20ac5a73938f233df31ed912120bc1062763057e0054939a86a7b93e87702f2",
+      "observed": "Looking up: equal narrow strips crossed by alternating blue-green and charcoal courses, fine silver mullions, paired panes beneath a silver and white rim. Four considerably wider dark bays turn the corner under an exposed roof lattice with triangulated ends. A blue, highly reflective curtain runs down the right return. Much of the image is the separate tower. The base and lobby are out of frame.",
+      "controls": [
+        [
+          57.94,
+          44.67,
+          0,
+          315,
+          392
+        ],
+        [
+          44.8,
+          44.67,
+          0,
+          220,
+          428
+        ],
+        [
+          44.8,
+          42.22,
+          0,
+          219,
+          445
+        ],
+        [
+          57.94,
+          42.22,
+          0,
+          316,
+          410
+        ],
+        [
+          57.94,
+          44.67,
+          10,
+          361,
+          434
+        ],
+        [
+          57.94,
+          42.22,
+          10,
+          360,
+          450
+        ]
+      ],
+      "reading": "Approximate [along, height, depth, u, v] in metres and preview pixels. Pinhole fit about (250,333.5) with tower corners as soft constraints: camera (87.43,0.45,-49.80), yaw -0.66567 from inward, up 0.74142, clockwise roll 0.05142 radians, focal 642.64 px. Transoms at u=200 read v=451,468,486,504,523,543,565,586,608,634,660; projected v=453,469,487,505,523,543,564,586,609,634,659. Rectifying the front gave 23 visible upright peaks from x=7.2 to 44.2 m. Corrected the trial 24 lights in 44.8 m to 26 in 44.25 m; the corner transition now projects to (217,446) against (219,445). Controls used for fit, not independent accuracy. The leftmost lights and return count are estimates."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "Along Madison from ring[0] at 41st; depth perpendicular west. Heights relative to median 21.145 m of 270 class 2 returns with 0 < along < 58, -5 < depth < 0. The street slopes from 22.52 to 20.08 m in the first and last ten-metre bins. Modeled on flat sidewalk at -0.68.",
+    "roof": "Outside the inset tower, returns above 50 m elevation: the south strip (along 1–10, depth 10–35) has 477 points, median 63.36 m. Northeast patch (along 48–57, depth 1–5) has 79, median 65.81 m. With every fifth sample reserved starting at zero, training medians of 63.36 and 65.82 predict 96 and 16 returns with median absolute errors 0.06 and 0.07 m. The more cluttered Madison edge (along 3–43, depth 1–5) has 356, median 63.60 and only 56% of 72 reserved returns within 0.5 m of 63.59. Use a common deck at 42.22 and a 44.67 corner crown over roughly the first 10 m of the return. The 175 m map tower is a different feature, not a podium roof sample."
+  },
+  "caveats": [
+    "Upper podium study only. The photo does not establish entrance, ground-floor openings, west or south façades. Glazing below the crop, module spacing on the reflected return, frame depths, simplified side walls and parapet are inferred. No shopfronts or signs assigned.",
+    "The open lattice is simplified over the raised corner. Other equipment, isolated high returns to the southwest and real pavement slope omitted. Feature 1611719672 remains generated, including its original tower height and glazing."
+  ]
+}

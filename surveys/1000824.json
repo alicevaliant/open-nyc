@@ -1,0 +1,108 @@
+{
+  "bin": 1000824,
+  "feature": 3782915322,
+  "tile": [
+    4823,
+    6160
+  ],
+  "ring": [
+    [
+      -1336,
+      1908
+    ],
+    [
+      -1364,
+      1977
+    ],
+    [
+      -1326,
+      1984
+    ],
+    [
+      -1318,
+      1967
+    ],
+    [
+      -1292,
+      1979
+    ],
+    [
+      -1296,
+      1988
+    ],
+    [
+      -1293,
+      1990
+    ],
+    [
+      -1299,
+      2008
+    ],
+    [
+      -1279,
+      2017
+    ],
+    [
+      -1269,
+      2001
+    ],
+    [
+      -1266,
+      2002
+    ],
+    [
+      -1261,
+      1992
+    ],
+    [
+      -1242,
+      2001
+    ],
+    [
+      -1253,
+      2024
+    ],
+    [
+      -1230,
+      2035
+    ],
+    [
+      -1219,
+      2012
+    ],
+    [
+      -1210,
+      2016
+    ],
+    [
+      -1192,
+      1979
+    ]
+  ],
+  "bbl": "1000257502",
+  "address": "25 Broad Street, Manhattan",
+  "identity": "City address, BIN and lot match the main visible ground polygon. The Commons caption names the building. The image shows the shorter front to the right of the corner and a long, sharply foreshortened return to the left. These match the 33.7 m Broad Street and 72.7 m Exchange Place sides. The approximate Commons object point projects beyond the lot (local x 47.6, z 9.5 m); not used as the camera or sole identifier.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Broad_Exchange_building_001.JPG",
+      "credit": "Gryffindor",
+      "date": "2010-04-20",
+      "license": "CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/)",
+      "sha256": "08ee98b3f033ebbb42edec2737b5b5bbc17d90b314dc580531907b33ccba11cb",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "EXIF date; Commons lists 2010. Five pairs of sashes across the main field. Outer stacks are set against heavy horizontal joints; the three middle pairs have smoother spandrels. A projecting lower center with fluted supports, relief and hanging ornament. Round shield over the middle pair. Two ornate tiers with tall outer singles, a crowded attic and a deep bracketed green-gray cap. Oblique side windows visible closest to the corner. Street level mostly out of frame."
+    }
+  ],
+  "fit": {
+    "front": "West, from the Exchange Place corner southward. Local z positive outward. 33.70 m frontage; upper wall and portico top are the photographic study.",
+    "laser": "USGS NY_NewYorkCity. Class 2 median 3.95 m at x 0\u201334 and z 1\u20137 (150). The front 1 m strip has 86 returns between 84 and 105 m elevation, median 89.70. At x 20\u201330, depth 4\u201313, median 88.84 (253 in that band). This gives 85.75 m parapet and 84.89 m roof. Several inset masses: median 93.50 in x 5\u201313, depth 4\u201352 (495 mixed returns); 96.41 at x 22\u201333 depth 33\u201340 (127). The map extrusion is 92 m and the city record 91.3 m, not the cornice.",
+    "opening": "First rectification from cornice (193,27)\u2013(382,135) and low belt (118,558) extended to about (552,635). Refining by lens center, fourteen repeated rows and measured width gives a pinhole estimate of x \u22127.24, h 1.60, z 27.75 m and 520 px focal length. Fourteen paired rows centered at 18.24 + 3.868i m. Lowest left pair projects near x 176 and 205, y 447 and 454; the shield projects to (355,472), close to the photo center near (354,473). The left single below projects to (187,529) versus about (190,536), illustrating lower-tier uncertainty."
+  },
+  "caveats": [
+    "The ground floor is cropped; lower glazing, column bases and depths are inferred. Relief and attic are simplified. The foreshortened return repeats a partial reading, not an individual survey of its bays. Other walls are plain.",
+    "Grade flattened, roof obstructions reduced to representative steps. Visible tiers are not a floor census (city record: 21 floors). Feature 3782915312 remains generated; suppressed envelope 36933340 stays hidden."
+  ]
+}

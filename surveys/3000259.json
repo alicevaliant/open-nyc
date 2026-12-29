@@ -1,0 +1,123 @@
+{
+  "bin": 3000259,
+  "tile": [
+    4824,
+    6161
+  ],
+  "feature": 2418236600,
+  "ring": [
+    [
+      2858,
+      4850
+    ],
+    [
+      2855,
+      4929
+    ],
+    [
+      2865,
+      4929
+    ],
+    [
+      2864,
+      4950
+    ],
+    [
+      2855,
+      4949
+    ],
+    [
+      2852,
+      5008
+    ],
+    [
+      2884,
+      5010
+    ],
+    [
+      2882,
+      5046
+    ],
+    [
+      3013,
+      5051
+    ],
+    [
+      3014,
+      5033
+    ],
+    [
+      3047,
+      5034
+    ],
+    [
+      3049,
+      4977
+    ],
+    [
+      3068,
+      4978
+    ],
+    [
+      3071,
+      4915
+    ],
+    [
+      3050,
+      4914
+    ],
+    [
+      3053,
+      4855
+    ],
+    [
+      3044,
+      4855
+    ],
+    [
+      3044,
+      4847
+    ],
+    [
+      2869,
+      4840
+    ],
+    [
+      2868,
+      4851
+    ]
+  ],
+  "bbl": "3001407501",
+  "address": "340 Jay Street, Brooklyn",
+  "identity": "The Commons caption identifies the hotel entrance facing west. The city lot uses the Jay address; the image is on Adams, not Jay. The two projecting west bays, drive opening on the southern one, raised middle parapet and short gap between bays agree with the mapped plan and laser profile. Only the low feature is replaced.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:New_York_Marriott_at_the_Brooklyn_Bridge.jpg",
+      "sha256": "95994cf9875bdb043ef58a21ca0c81d69569f8ee069a27aef286017355e4f5b0",
+      "credit": "BrokenSegue",
+      "date": "2023-05-16",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        720
+      ],
+      "observed": "From the southwest on Adams: a gray rose granite porte cochère with a higher central parapet. Three banks of vertical glass over the drive; solid spandrel panels below the glass. Two lights on the short south return, a short rail over its outer corner. Square supports inset under a dark soffit. Tall dark lobby glass with transoms and doors behind them. The lighter upper wall has pairs of lights with blue-gray spandrels. Cars and deep shadow obscure the lobby."
+    }
+  ],
+  "fit": {
+    "frame": "Adams Street. x south from the northwest corner of the long west projection; d east into lot; h above walk, metres. The photographed projection is the second, x 44.83 to 71.56.",
+    "ground": "USGS NY_NewYorkCity EPT. Class 2 at x 0–35.78 and d −6 to −1: 47, median elevation 17.08 m (5–95% 16.93–17.26). Jay is lower: 29 similarly sampled returns median 14.37 at the eastern projection. Model uses one walk deck −0.68.",
+    "roofCheck": "Hold out squares where (floor(x)+floor(d)) mod 5 = 0. Median level fit to remainder; x range, d range: height, train/test, held-out median absolute error, number within 0.5 m. Main 1–34,8–13: 26.85, 521/124, 0.05, 115. Court 23–45,26–60: 13.16, 1513/374, 0.04, 369. North roof cluster 8–14,18–29: 32.46, 234/51, 0.09, 41. East projection 31–50,88–96: 9.85, 328/75, 0.04, 73. West entrance edge 46–70,0.6–3.8: 9.91, 242/78, 0.115, 45 (mixed with pavement); inner strip d 2.8–3.9: 9.935, 50/19, 0.045, 19. Scan parapet near 10.5, rising to about 11.6 at x 54–63. High returns in the south are the retained stack, not podium.",
+    "roof": [
+      9.91,
+      13.16,
+      26.85,
+      32.46
+    ],
+    "photoCheck": "Estimated pinhole projection; top-left pixels. Fit to eight West and South corners including west soffit (289,498)–(487,432), raised parapet (335,331)–(395,246) and return edge (644,200)–(911,260). Eye x 84.42, d −5.99, h 1.99, focal 680 px at centre, 65.76° from east toward north, up 15°, roll 0.21°. Corner residuals within 5 px per axis. GPS would place camera about 11 m farther south; used visual fit. Corrected glazing heads to 8.59 m and lowered soffit estimate from 4.55 to 4.3 m. Independent check: outer ribbon right sill x 70.2 d 0.1 h 5.6 projects (468,382), observed (467,384); paired return sill d 4.2 projects (650,386), observed (649,390). Nearest post position less certain: x 71.2 d 4.5 head projects (652,450) vs (681,451)."
+  },
+  "caveats": [
+    "Selective Adams Street entrance and upper wall, not the tower. Feature 7002424392 retains its full generated 134 m mass and masks much of the southern footprint. The original 22 m base did not resolve the lower court or higher shoulders.",
+    "Lobby plane, columns, door pattern, bay repetition beyond view and parapet relief are inferred. Branding omitted. Rear, Jay elevation, roof equipment and party walls simplified; the scan and photograph are not contemporaneous."
+  ]
+}

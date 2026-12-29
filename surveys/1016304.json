@@ -1,0 +1,77 @@
+{
+  "bin": 1016304,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 2647689422,
+  "ring": [
+    [
+      2868,
+      -6631
+    ],
+    [
+      2778,
+      -6681
+    ],
+    [
+      2753,
+      -6579
+    ],
+    [
+      2786,
+      -6562
+    ],
+    [
+      2797,
+      -6582
+    ],
+    [
+      2790,
+      -6586
+    ],
+    [
+      2804,
+      -6613
+    ],
+    [
+      2807,
+      -6612
+    ],
+    [
+      2808,
+      -6615
+    ],
+    [
+      2848,
+      -6594
+    ]
+  ],
+  "bbl": "1008517501",
+  "address": "942 Broadway, Manhattan",
+  "identity": "NYC record BIN 1016304, BBL 1008517501 is the corner lot. The caption identifies Broadway at East 23rd Street with the residential entrance on East 22nd (not the modeled elevation). Camera coordinates on Commons project about 31 m east and 42 m out from the first East 23rd vertex. The long near face, neighboring low facade at left and three distinctive projecting stacks coincide with this edge of feature 2647689422.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:5_East_22nd_Street_Madison_Green_from_east.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2011-02-17",
+      "license": "CC BY-SA 4.0",
+      "sha256": "74f02a9de7cd68a1e3e25f8a6560a4a3bf37829dd034b55d682d2dfca2701d01",
+      "size": [
+        500,
+        761
+      ],
+      "observed": "Warm pale masonry piers, black floor bands, groups of three lights. Twelve bays on East 23rd, dark projecting balconies in three stacks, each followed by three plainer bays. A short dark strip of glazing over tall ground windows. At left, vertical strips and a broad pale wall on the east return; top left cropped and lower right behind branches. No business details used."
+    }
+  ],
+  "fit": {
+    "grade": "USGS NY_NewYorkCity: 194 class 2 points up to 6 m out from the 46.597 m north edge, median 12.025 m (quartiles 11.898, 12.123). Relative to pavement \u22120.68 in model.",
+    "roof": "At x 2\u201344 m from first ring point, d 1.3\u20132.5 m inward, outside the setback, 31 of 43 class 1 returns are at 81\u201392 m above grade. Median of those 31 is 84.065 m; 27 within 0.5 m. Inner d 3\u20134 m steps up to median 88.06 m in the same height range (35); retained separately.",
+    "balconies": "195 class 1 returns at x 1\u201342, 0.3\u20131.65 m outward and h 6\u201383 m group into x intervals (5th\u201395th percentile) 3.64\u20136.20, 18.05\u201320.32 and 31.93\u201334.40. Height phase peaks at 2.735 m pitch. All 27 levels have returns, 184/195 within 0.5 m of h = 9.65 + 2.735i, median residual 0.095 m in sample. Repeated rail and slab widths inferred.",
+    "photoCheck": "Rectification gives about 28 upper rows, with no projecting slab on the lowest. The apparent left edge at x 117 overestimates the first stack by ~20 px when used with the scan. Fitting behind the neighbor to (94,659)\u2013(467,688), eaves (157,\u2212111)\u2013(416,108), gives lower openings centered at x 151,286,389 vs observed ~148,288,392. Projected first balcony bases at y 624,639,651; second row 586,606,621. These locate the wall, not the projecting guardrail."
+  },
+  "caveats": [
+    "Only the East 23rd elevation and part of the east return are photo-fitted. The return behind its neighbor, rear and oblique sides are not surveyed. The ground bays are architectural openings, not a reconstruction of shops or the entrance on East 22nd.",
+    "Original higher inset parts 2862398822 and 2862398812 remain generated. The photographed 2011 condition is not concurrent with the scan. Commons describes 31 stories and construction in 1982; the city row lists 29 floors and 1985. Register count here describes visible openings, not occupied floors."
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "bin": 1006818,
+  "tile": [
+    4824,
+    6159
+  ],
+  "feature": 33574330,
+  "ring": [
+    [
+      3113,
+      -3980
+    ],
+    [
+      3152,
+      -3983
+    ],
+    [
+      3151,
+      -3992
+    ],
+    [
+      3155,
+      -3992
+    ],
+    [
+      3150,
+      -4055
+    ],
+    [
+      3164,
+      -4056
+    ],
+    [
+      3163,
+      -4074
+    ],
+    [
+      3140,
+      -4087
+    ],
+    [
+      3116,
+      -4085
+    ],
+    [
+      3118,
+      -4063
+    ],
+    [
+      3111,
+      -4062
+    ],
+    [
+      3112,
+      -4054
+    ],
+    [
+      3105,
+      -4054
+    ],
+    [
+      3110,
+      -3987
+    ],
+    [
+      3113,
+      -3987
+    ]
+  ],
+  "bbl": 1004660026,
+  "address": "131 East 10th Street, Manhattan",
+  "identity": "St. Mark’s Church in-the-Bowery. The named Commons view looks into the portico at the south end of the long nave. City BIN and lot match the 15-vertex part, not the other polygons of feature 33574330. The narrow projecting porch, centred spire and cross gable agree with the laser plan.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Saint_Mark%27s_Church_in-the-Bowery_in_2025.jpg",
+      "credit": "Kenneth C. Zirkel",
+      "date": "2025-06-19",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        1091
+      ],
+      "sha256": "e4448d8adaf836697b4ba198471df8f4e2fa854a5e823f1eee8ba6141b2e2d5b",
+      "observed": "Eight porch columns in four pairs, bright arched panels between the inner pairs, pierced rail overhead. Three entrances behind, centre fanlight and flanking flat heads. Three round-headed lights under a prominent dentilled cornice. Stone triangle, pale raking trim and blue radial oculus. Two stages of louvres below a white clock and slender pointed spire with cross.",
+      "columnCentersPx": [
+        120,
+        148,
+        310,
+        385,
+        563,
+        641,
+        808,
+        835
+      ],
+      "gablePx": [
+        [
+          204,
+          658
+        ],
+        [
+          474,
+          489
+        ],
+        [
+          753,
+          658
+        ]
+      ],
+      "oculusCenterPx": [
+        474,
+        615
+      ],
+      "clockCenterPx": [
+        474,
+        263
+      ]
+    }
+  ],
+  "fit": {
+    "grade": -0.9,
+    "laser": "USGS NY_NewYorkCity EPT. Porch-local x right, depth inward, metres. Grade reference 10.04 m, median of 96 class 2 returns at x=0–18 and depth −7 to −1. Landings sit higher. 112 porch samples at x=1–17, depth 0.5–2.9: median 6.10 m. Rear wing x=6–18, depth 35–43: 251 returns median 13.07 m.",
+    "roof": "Nave crossfall estimated on x=3–17, depth 11–18. Check section 17 − (6.06/10.21) × |x−9.13| at depth 18–28: 402 returns, median absolute residual 0.076 m, all within half a metre. Planes follow the slight map taper. Bell tower terraces near 23, 28 and 31.6 m, upper shaft returns centred near (9.1,7); highest return 41.56 m. Fine metalwork above that estimated from the image.",
+    "photoCheck": "Use separate wall and porch ratios; a single pinhole fit to the preview misses edge controls by tens of pixels. Across x=120–835 px fix the outer shafts at 0.28 and 17.42 m. Shift the right inner pair 0.16–0.17 m left: other six centres now within 3 px. The gable triangle sets a separate 204–753 by 489–658 px frame. Recentring the oculus at x=10.12 m on that wall, height 12.48 m, gives (475,615) px against (474,615).",
+    "walk": "Mapped path at the steps is −0.90 m. The forecourt viewpoint is lower (−1.78 m); aim for an unobstructed gable and porch rather than the full spire behind foliage."
+  },
+  "caveats": [
+    "Only the south elevation is photo-fitted. Blank side and rear walls; rear roof simplified. Porch glazing is abstract, not a reproduction. Cross height, entry depth, clock and louvre details inferred. Foreground railings, signs, people and landscaping excluded.",
+    "Northern tile 4824/6158 clips the same polygon at buffered y=4160. Suppress only that duplicate in Illustrated.",
+    "Commons camera coordinates project about 5 m south of the porch. Treat them as approximate given framing and possible perspective correction; not a calibrated camera match."
+  ]
+}

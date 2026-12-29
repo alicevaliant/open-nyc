@@ -1,0 +1,76 @@
+{
+  "bin": 1035792,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 2653453822,
+  "ring": [
+    [
+      5594,
+      -12011
+    ],
+    [
+      5566,
+      -11961
+    ],
+    [
+      5638,
+      -11921
+    ],
+    [
+      5666,
+      -11972
+    ]
+  ],
+  "bbl": "1012920069",
+  "address": "727 Fifth Avenue, Manhattan",
+  "identity": "727 is visible immediately above the door; the Commons description identifies the main entrance. City BIN 1035792, lot 1012920069, 727 5 AVE, matches way 265345382 (about 95% mutual overlap). Street left to right along the 25.94 m avenue edge; the left return runs east along East 57th. The number and avenue identify this elevation, but the close crop does not establish the exact centre of the portal on the wall.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Tiffany_%26_Co._727_Fifth_Avenue.jpg",
+      "credit": "Tom in NYC",
+      "date": "2005-12-10",
+      "license": "CC BY 2.0",
+      "sha256": "cc17ef88379e785931bc517d151c89abf60537a2a59be3d6f5ba2cc86881b692",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Close frontal view. Broad lightly mottled stone lintel with thin joints, deep stepped reddish polished returns, tall framed glass transom, horizontally fluted bright metal head with two inset straps, lit soffit, narrow side cases and a dark glazed revolving entrance. Figures obscure the threshold. Seasonal display, occupants and lettering omitted."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT depths 0–8. Local x from the corner along Fifth Avenue; d inward from that face. Heights in metres above grade.",
+    "ground": 15.97,
+    "groundCount": 71,
+    "groundSample": "Class 2, x=1–25, 1–6 m outside. P10/90 15.83/16.03. Viewer sidewalk −0.68.",
+    "edge": "Outboard lip: 41 class-1 returns, x=2–24, d=−0.93 to −0.28, relative levels 38.6–39.3. Median 39.01, P10/90 38.92/39.06. Snap to the map edge; do not move the occupied wall into the sidewalk.",
+    "roof": "On the narrow exposed shelf x=1–25, d=0–1.65, nine class-1 returns between 50 and 60 m absolute give median 37.88 m relative, P10/90 37.79/37.93. These are corner samples only, extrapolated across the shelf. Further back (x=2–24, d=3–8.5, relative heights 45–65), 217 returns give median 52.81 m. This is the taller part, not the elevation of the nominated roof.",
+    "parts": "Only 2653453822 is replaced. The taller ground-based inset 2911419672 remains generated at map height 54. Its nearest edge is about 1.86 m behind the entrance; the study stops at 1.614 m. East 57th storefront remains independent at depth 5.49 m on the left return. Unsurveyed faces retain map-style wall bays.",
+    "aperture": "Corners clockwise in pixels. The foot is extrapolated near the image boundary. Width 4.0 m and height 6.91 m estimated from adult scale, not surveyed. Center at 12.97 m inferred from symmetry and shallow threshold returns around x=11.8 and 13.7; their positions do not resolve the jambs.",
+    "corners": [
+      [
+        85,
+        101
+      ],
+      [
+        385,
+        91
+      ],
+      [
+        427,
+        669
+      ],
+      [
+        27,
+        669
+      ]
+    ],
+    "projection": "Rectifying to the outer opening gives the fluted strip at approximately 2.47–2.84 m. Reprojecting model strap centres on this plane gives (150,410) and (308,408) vs (154,410) and (309,410); top glazing corners (119,167) and (348,160) vs about (123,166) and (357,165). Recessed surfaces are behind the plane, so these are approximate proportion checks only."
+  },
+  "caveats": [
+    "Partial entrance study from 2005, not a claim about the current layout. The laser survey is not dated to the photograph and does not prove current door conditions. Only the recessed entrance and its stone surrounds are read from this photograph.",
+    "Position along the wall, colours, reveal depths, leaf angle, side cases and ceiling lights are estimated. No interior or reproduction of signage or displays. Map-style bays, door reflections and the narrow shelf beyond its sampled edges are illustrative. The taller part remains unchanged."
+  ]
+}

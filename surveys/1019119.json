@@ -1,0 +1,154 @@
+{
+  "bin": 1019119,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 2651492540,
+  "ring": [
+    [
+      4573,
+      -8713
+    ],
+    [
+      4554,
+      -8678
+    ],
+    [
+      4576,
+      -8666
+    ],
+    [
+      4573,
+      -8660
+    ],
+    [
+      4592,
+      -8649
+    ],
+    [
+      4594,
+      -8652
+    ],
+    [
+      4622,
+      -8636
+    ],
+    [
+      4643,
+      -8674
+    ],
+    [
+      4637,
+      -8677
+    ],
+    [
+      4644,
+      -8691
+    ],
+    [
+      4602,
+      -8714
+    ],
+    [
+      4595,
+      -8701
+    ],
+    [
+      4589,
+      -8704
+    ],
+    [
+      4594,
+      -8713
+    ],
+    [
+      4580,
+      -8721
+    ],
+    [
+      4575,
+      -8712
+    ]
+  ],
+  "bbl": 1008930092,
+  "address": "59 Park Avenue, Manhattan",
+  "fit": {
+    "axis": 8.97,
+    "ridge": 24.733,
+    "slope": 0.475,
+    "source": "USGS NY_NewYorkCity EPT, levels 0–8, class 1 roof returns. Metres right along Park frontage (x), back from it (d), above sidewalk (h).",
+    "ground": 22.82,
+    "grade": "120 class 2 returns 0<x<18.02, -6<d<-1; medians 22.79 and 22.89 in left and right halves. Flattened to city sidewalk.",
+    "validation": "Hold out floor(2d) mod 5 = 0. Nave: x 3.55–13.95, d 8–19.6. Robust soft L1 symmetric pitch on 273 returns. Add front hip from d=7.5, h=22; min(24.733−0.475|x−8.97|, 22+0.475(d−7.5)) on 58 withheld gives median absolute error 0.054 m, all 58 within 0.5 m. Hip limit estimated from section; not independent validation of outline.",
+    "levels": "[x0,x1,d0,d1,train,check,train median,median check error in metres,count within 0.5]. Same strip split. Flat roof of side aisles and low left projection, not a test of the entire shell.",
+    "zones": [
+      [
+        5.5,
+        12.5,
+        1.6,
+        6,
+        66,
+        19,
+        15.09,
+        0.02,
+        19
+      ],
+      [
+        0.5,
+        2.7,
+        7,
+        19.5,
+        64,
+        16,
+        15.07,
+        0.05,
+        16
+      ],
+      [
+        15.6,
+        17.2,
+        7,
+        19,
+        42,
+        12,
+        15.09,
+        0.02,
+        12
+      ],
+      [
+        -4.4,
+        -0.5,
+        1.7,
+        7.7,
+        52,
+        9,
+        4.76,
+        0.06,
+        9
+      ]
+    ],
+    "tower": "Outer strip x −6.6 to −5.5 at d 21–26: median 29.62 m (16). Thirteen central high returns above 37 m reach 49.45 m. Kept separate from the pitched nave fit.",
+    "photo": "Rough oblique projection from shell, gable and tower controls, not a camera calibration. Initial left door association with the aisle missed by 59 px; moved it onto low projection. Portal apex and gallery rail predict (380,437) and (379,407) vs readings (375,440) and (375,410); low door arch (206,598) vs (200,593).",
+    "projection": "Divide [18.4167x−2.4876d+0.3448h+234.5174, 2.9554x+10.1606d−17.3655h+663.9798] by 1+0.0062x+0.0159d+0.0007h. Rounded coefficients, preview pixels from top left."
+  },
+  "identity": "Church of Our Saviour on the east side of Park at East 38th. The photographed corner, entrance facing Park, tower back and left and stepped nave agree with the matched NYC footprint and laser section. Only the 39 m ground part is replaced; 524889980 (embedded render_height 5 part raised to 38.3 m by the tile height rule) stays generated.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Church_of_Our_Saviour_59_Park_Avenue.jpg",
+      "credit": "Beyond My Ken, Wikimedia Commons",
+      "date": "2012-08-17",
+      "license": "CC BY-SA 4.0",
+      "sha256": "4f4576e17036cf58becbf8fa18a2e6e2fd5a36f6b4489563f4013ed1f4f70bf7",
+      "size": [
+        500,
+        693
+      ],
+      "observed": "Oblique from the northwest across Park. Pale concentric arch, red doors glimpsed below the trees, gallery with five light figures and paired shafts, two narrow projecting gables around a cross-topped pediment. Small arched entry at left. Behind it: red tiled hips, three narrow louvred belfry arches, red pyramid with green lantern and needle. Traffic and trees hide much of the portal and right aisle."
+    }
+  ],
+  "caveats": [
+    "Partial Park Avenue study. Door count, infill behind foliage, side openings, depths and unphotographed returns inferred. Figures abstracted as reliefs. Rear roofs simplified.",
+    "City record year 1956 differs from 1959 in the Commons caption. Neither city nor map height is the nave ridge. No tower reconstruction: the retained part occupies the belfry site, obscuring the nave shoulder and missing the spire."
+  ]
+}

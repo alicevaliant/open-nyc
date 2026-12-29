@@ -1,0 +1,170 @@
+{
+  "bin": 3385667,
+  "tile": [
+    4825,
+    6167
+  ],
+  "feature": 2485100700,
+  "ring": [
+    [
+      4304,
+      30648
+    ],
+    [
+      4079,
+      30681
+    ],
+    [
+      4085,
+      30724
+    ],
+    [
+      4191,
+      30708
+    ],
+    [
+      4190,
+      30701
+    ],
+    [
+      4206,
+      30699
+    ],
+    [
+      4207,
+      30706
+    ],
+    [
+      4287,
+      30694
+    ],
+    [
+      4290,
+      30714
+    ],
+    [
+      4301,
+      30712
+    ],
+    [
+      4300,
+      30700
+    ],
+    [
+      4311,
+      30699
+    ],
+    [
+      4311,
+      30704
+    ],
+    [
+      4352,
+      30698
+    ],
+    [
+      4344,
+      30639
+    ],
+    [
+      4304,
+      30645
+    ]
+  ],
+  "bbl": 3071850020,
+  "address": "64 Avenue X, Brooklyn",
+  "identity": "P.S. 721, Brooklyn. City footprint BIN 3385667, 64 AVE X, BBL 3071850020, recorded height 20.9 m. The long face runs almost parallel to Avenue X, opposite West 11th and West 12th streets. The eastern projection and the notch near the rear center also appear on the city polygon.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:PS_721_Spec_Ed_jeh.JPG",
+      "credit": "Jim.henderson",
+      "date": "2008-09-07",
+      "license": "Public domain (author release)",
+      "sha256": "9fff0b41604471b823129862665f3163cff36a913b118d40ddcb5f0f74fe9746",
+      "size": [
+        960,
+        720
+      ],
+      "observed": "The P.S. 721 Brooklyn inscription sits between circular plaques over a high square-headed recess. Two red cylindrical uprights, dark teal ribbons of divided lights on three levels, brick slots with small pale lights, stacked horizontal reveals above the top sash, a projecting flat portico with two square brick posts and a greenish course, and red roof screen with light verticals. The left tree and the frame cut off most classroom runs. A fence partially hides the doors."
+    }
+  ],
+  "fit": {
+    "frame": "Metres westward from [4304,30648], positive depth into the lot. Heights relative to the street; flat viewer grade -0.68.",
+    "laser": {
+      "dataset": "USGS NY_NewYorkCity EPT",
+      "ground": "Class 2, x = −18 to 103, depth −9 to −2: 931 returns, median 2.45 m, 5th–95th percentiles 2.20 to 2.68 m. The ground slopes down toward the west.",
+      "profile": "Unclassified returns; q = min(depth,18.85−depth); height = 12.28 + 0.28 q plus a 1.75 m step above q = 2.1 m. The rear lip stretches a little to meet the polygon. The end hips approximate the fall toward both short walls.",
+      "samples": [
+        "Depth 0 to 19 m, x = 1 to 24 and 58 to 92, excluding high center: n = 963 and 1300. Median absolute residual 0.037 m in each, 98.5% and 98.3% within 0.5 m. In-sample, not a holdout.",
+        "Low wing x = −17 to −7, depth 0 to 24: n = 531, median 8.37 m. Rear tab x = 7 to 10, depth 21 to 27: n = 38, median 5.27 m.",
+        "Raised center x = 27.2 to 44, depth 6 to 18.9: n = 462, median 15.82 m, mixed with narrow groups near 18 and 19.2 m. Adjacent x = 44 to 54, depth 9 to 16.2: n = 154, median 20.06 m. Smaller boxes and strips simplify those clusters."
+      ]
+    },
+    "seam": "The same 21 m map extrusion is clipped at x = 4160 in tile 4824/6167, feature 2488455990. Identical western vertices; full-ring intersections at z = 30669.12 and 30712.68 round to the clip vertices. Only the full feature is redrawn; Geometry retains both.",
+    "projection": {
+      "photo": "Commons camera 40.589306, −73.981694 projects to x = 71.78, depth −20.02. The sightline to the portico and the roof masses agrees with a southeast view; the older upload note says east.",
+      "laserAnchor": "Class 1 returns at x = 48.8 to 54.5, depth −4.89 to −1.2 cluster near 4.6 and 5.2 m. Allow about 0.7 m for the scan edge ahead of the mapped wall. Model canopy front projects 4.25 m.",
+      "controlsPx": {
+        "canopyUpperLeftRightAndReturn": [
+          [
+            350,
+            443
+          ],
+          [
+            514,
+            423
+          ],
+          [
+            623,
+            446
+          ]
+        ],
+        "canopyFeet": [
+          [
+            344,
+            652
+          ],
+          [
+            511,
+            664
+          ]
+        ],
+        "recessHead": [
+          [
+            374,
+            308
+          ],
+          [
+            750,
+            214
+          ]
+        ],
+        "rightUpperSash": [
+          [
+            821,
+            201
+          ],
+          [
+            821,
+            268
+          ]
+        ],
+        "roofScreenTop": [
+          [
+            245,
+            243
+          ],
+          [
+            505,
+            147
+          ]
+        ]
+      },
+      "check": "Approximate pinhole fit to portico, eave and downweighted high roof controls: x = 69.42, depth −21.16, eye 1.72 m, focal length 1017 px. Portico controls project within 6 px but upper roof points miss by as much as 33 px. In the projected packed glazing the upper recess sash began near pixel 442 instead of 417. Extending the run left to x = 44.83 m moved its edge to about 418. The right classroom sash starts at x = 60 m, 8.63–10.27 m above grade."
+    }
+  },
+  "caveats": [
+    "The entrance is the photographic fit. Repetition beyond the crop, doors behind the fence, canopy thickness, plaque surfaces, colors and recess depth are estimates. Fence, seal details, poles and trees are not modeled from this photograph. Side and rear elevations are massing only.",
+    "The 2008 photograph does not establish present condition. Laser heights govern the upper silhouette, not a forced match to the roof screen in the older image. Small central roof equipment, the well and end hips are simplified."
+  ]
+}

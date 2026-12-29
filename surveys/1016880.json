@@ -1,0 +1,146 @@
+{
+  "bin": 1016880,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 1588565352,
+  "ring": [
+    [
+      3277,
+      -7097
+    ],
+    [
+      3321,
+      -7073
+    ],
+    [
+      3327,
+      -7085
+    ],
+    [
+      3348,
+      -7073
+    ],
+    [
+      3342,
+      -7062
+    ],
+    [
+      3435,
+      -7010
+    ],
+    [
+      3441,
+      -7021
+    ],
+    [
+      3463,
+      -7009
+    ],
+    [
+      3457,
+      -6998
+    ],
+    [
+      3497,
+      -6975
+    ],
+    [
+      3547,
+      -7066
+    ],
+    [
+      3507,
+      -7088
+    ],
+    [
+      3501,
+      -7077
+    ],
+    [
+      3479,
+      -7089
+    ],
+    [
+      3485,
+      -7101
+    ],
+    [
+      3392,
+      -7152
+    ],
+    [
+      3386,
+      -7141
+    ],
+    [
+      3365,
+      -7153
+    ],
+    [
+      3371,
+      -7164
+    ],
+    [
+      3328,
+      -7188
+    ]
+  ],
+  "bbl": 1008560024,
+  "address": "51 Madison Avenue, Manhattan",
+  "identity": "City BIN 1016880, BBL 1008560024. The Commons building identification, block-long plan and paired notches beside the rising wings agree. The oblique view best fits the Madison Avenue / East 26th Street corner: an open approach across the intersection and the tall dark-glass neighbor south of 26th at right. Corner inferred, not geotagged by the photographer. Only the notched 60 m tier, feature 1588565352, is replaced.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Ny-life-bldg.jpg",
+      "sha256": "88bc8a19e32953ba881842c7f1259ca4be3bdb6511176ad1b3d0305f7270a3c7",
+      "credit": "Dmadeo",
+      "date": "2007-07-30",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        500,
+        666
+      ],
+      "observed": "Pale stone. Above the foreground setback, a single / triple / single group of recessed upright windows facing right, pairs and end singles on the left return. A continuous dark drip breaks the shafts two rows from the top. Shallow arched heads below that line and again at the crown. Small reliefs, dark recessed spandrels, pale transverse rails and projecting blocks. At the base of the view: a second cornice with paired high arches and a diagonal lattice panel. Trees, lamp and adjacent glass building intervene; pavement not shown.",
+      "controlsPx": [
+        [
+          210,
+          185
+        ],
+        [
+          369,
+          242
+        ],
+        [
+          87,
+          357
+        ],
+        [
+          206,
+          260
+        ],
+        [
+          374,
+          311
+        ],
+        [
+          141,
+          454
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "grade": -0.68,
+    "roof": 58.84,
+    "parapet": 60.5,
+    "laser": "USGS NY_NewYorkCity EPT. Median of 527 class-2 samples outside the ring within 12 m: 10.97 m. Class 1 more than 1 m inside, excluding visible stack polygons and 0.8 m around them: 5,643 returns, median relative height 58.86 m. The 58–60 m group (3,373) has median 58.84 m, MAD 0.06 m. Secondary modes 60.5 and 62.5 m; use first for coping. The distinct lower apron outside the ring reads about 21.5 m.",
+    "projection": "Oblique pinhole fit, 500 × 666 preview. Axes along 26th, toward 27th, up; origin at first ring point. Approximate eye [-25.82,-61.66,1.6], aim 27.11° toward right, elevation 30.46°, roll 0.93°, focal 752 px. Controls: near SW, SE of first wing and NW at 60.5 m; near ends of dark string at 50.2 m; foreground low corner provisionally [-7.6,-7.6,23.5]. Six fitted landmarks within 3 px per axis, not independent validation. Foreground offset is uncertain: laser edge closer to 5 m. Shifting the last control or treating the partly hidden corner as visible shifts the fitted openings.",
+    "openings": "Rectified centers on first wing near 3.8, 8.5, 10.6, 12.6 and 17.8 m. Return: one, six pairs at about 6.5 m pitch, one; last pair and end behind foliage inferred. Rectified short regular stories near 4 m pitch; arched row above the 46 m sill. Sill and trim depths illustrative.",
+    "packing": "Packed glass centers on the 43.53 m row project to [234.5,320.2], [272.5,330.9], [289.2,335.6], [305.4,340.2], [343.9,351.0] px. Compared with approximate center marks [234,319], [272,329], [288,334], [304,338], [344,349], raising the sills 0.28 m and shifting the axes 0.12–0.17 m right reduced the largest vertical residual from 4.1 to 2.2 px. These marks inform the fit, not an independent accuracy estimate."
+  },
+  "caveats": [
+    "Partial 2007 corner elevation, not the whole building. The 115, 148 and 188 m masses and small pinnacles remain generated. Do not infer a roof at the city record’s full height here.",
+    "The wider 22 m outline has hide_3d set. It is not added. The lower motifs are compressed onto the nominated footprint and carried down by inference, including the unseen ground level. No doors or signage identified. The notch repeats the visible motif; remaining elevations use shared inferred windows."
+  ]
+}

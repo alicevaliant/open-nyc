@@ -1,0 +1,84 @@
+{
+  "bin": 1083346,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 2780536102,
+  "ring": [
+    [
+      -877,
+      2717
+    ],
+    [
+      -802,
+      2652
+    ],
+    [
+      -799,
+      2655
+    ],
+    [
+      -786,
+      2644
+    ],
+    [
+      -932,
+      2476
+    ],
+    [
+      -1020,
+      2553
+    ],
+    [
+      -1007,
+      2567
+    ],
+    [
+      -1029,
+      2587
+    ],
+    [
+      -907,
+      2727
+    ],
+    [
+      -936,
+      2752
+    ],
+    [
+      -932,
+      2758
+    ],
+    [
+      -881,
+      2713
+    ]
+  ],
+  "bbl": 1000327501,
+  "address": "55 Water Street, Manhattan",
+  "identity": "Bundled city record 55 WATER ST, BIN 1083346 on BBL 1000327501. The photograph from the East River shows the terrace between the near end of the main slab and the raked north wing. The inset river wall and short projecting right corner correspond to the only 10 m ground ring, not either office mass.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:55_Water_Street_and_north_wing.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2010-09-02",
+      "license": "CC BY-SA 4.0",
+      "sha256": "de715d54ffb245cf446a0d347f4ea28d5525c89497bec4572aef7d1146e983d8",
+      "size": [
+        500,
+        694
+      ],
+      "observed": "Lower strip of image only: pale fascia above a long dark ribbon from about (164,599) to (318,598); slender white edge rising toward the right, low rail, blue-green square-grid enclosure at x313–353, top around y530. Traffic deck masks much of the lower wall. Short opening and shadow below the roadway."
+    }
+  ],
+  "fit": {
+    "frame": "X from ring[0] along 44.919 m river wall, d inward. USGS NY_NewYorkCity EPT levels 0–8. Ground 1.92 m median of 101 class 2 points in x0–45, d−8 to −1.",
+    "roof": "Class 1 median 12.13 m at x31–50, d12–44 (700; P10–90 12.02–12.23): 10.21 m above grade. Front strip d1–6 rises from 13.76 m at x0–5 (21) to 14.86 at x40–45 (12). Enclosure x48–53, d−2 to 8 has 14 class 1 returns above 24 m: median 24.93, or 23.01 above grade.",
+    "projection": "Horizontal angular fit to the main slab, north wing and enclosure edges; camera in local frame x166, d−162 vs Commons location x154, d−162. Fitted scale 925 px/radian near axis, offset 0.703 rad. Enclosure x48 d−1.9 to x52.7 d7.3 projects to 313–355 against 313–353. Approximate, not a calibrated photograph. Packed enclosure above 14.1 m spans x312–355. The independent ribbon check spans x162–307 against the observed x164–318: right endpoint uncertain at the projecting corner."
+  },
+  "caveats": [
+    "Partial river-side podium only. Main slab and north wing rings retained; the two suppressed outlines stay hidden. No new towers.",
+    "2010 view, not evidence of current conditions. The viaduct hides most ground details; shadow and short strip simplified, no inferred entrances. Glazing grid, rail spacing, parapet thickness and rear deck transitions estimated. Plantings and dark screen farther right not assigned to this part."
+  ]
+}

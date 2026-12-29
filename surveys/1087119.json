@@ -1,0 +1,140 @@
+{
+  "bin": 1087119,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 1378929972,
+  "ring": [
+    [
+      3573,
+      -9931
+    ],
+    [
+      3638,
+      -10049
+    ],
+    [
+      3575,
+      -10084
+    ],
+    [
+      3565,
+      -10067
+    ],
+    [
+      3541,
+      -10080
+    ],
+    [
+      3494,
+      -9996
+    ],
+    [
+      3518,
+      -9983
+    ],
+    [
+      3509,
+      -9967
+    ]
+  ],
+  "bbl": 1009947501,
+  "address": "3 Bryant Park, Manhattan",
+  "identity": "The city lot at 3 Bryant Park matches the 1095 Avenue of the Americas OSM complex (outline 862169142). The 60.97 m eastern edge of the nominated 181 m map part fronts Sixth Avenue opposite the park, its north end beside the taller pointed tower at photo right. The dark and pale courses fit the broad, square-headed block at left, not the pointed tower.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:1095_Avenue_of_the_Americas_and_Bank_of_America_Tower.jpg",
+      "credit": "Americasroof at English Wikipedia",
+      "license": "CC BY-SA 3.0 Unported",
+      "date": "2008-10",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "d4548ab6ca8626224ab9ed957969d5ff73bbee6888634f38508a7b076c1fcf60",
+      "observed": "Park view looking west. Turquoise curtain wall divided into eight wide bays by pale ribs. Close-set ribbons high up with a darker run of three, wider-spaced ribbons below a warm-toned row which skips the far left bay. Narrow mullions clearest at that row. Trees mask most of the base. Adjacent construction, shadow and reflected buildings are not modeled.",
+      "controlsPx": [
+        [
+          132,
+          169
+        ],
+        [
+          260.5,
+          184
+        ],
+        [
+          337.5,
+          612
+        ],
+        [
+          144.3,
+          641
+        ]
+      ],
+      "controlNote": "Clockwise from upper left; bottom corners extrapolated under trees. Roof line approximated by the visible lip."
+    }
+  ],
+  "fit": {
+    "roof": 184.59,
+    "stackFront": [
+      [
+        3608,
+        -10042
+      ],
+      [
+        3561,
+        -9959
+      ]
+    ],
+    "upper": [
+      111.3,
+      115.4,
+      119.3,
+      123.4,
+      127.2,
+      131.3,
+      135.1,
+      139.2,
+      143.1,
+      147,
+      150.8,
+      154.4,
+      158.1,
+      162.2,
+      165.8,
+      169.6,
+      173.1,
+      176.6,
+      180.5
+    ],
+    "strip": 102.8,
+    "lower": [
+      5.1,
+      10.6,
+      16.1,
+      21.6,
+      27.1,
+      32.6,
+      38.1,
+      43.6,
+      49.1,
+      54.6,
+      60.1,
+      65.6,
+      71.1,
+      76.9,
+      82.3,
+      87.6,
+      93,
+      98
+    ],
+    "section": "USGS NY_NewYorkCity EPT, metres from south end along east face, depth inland. Class 2 median 18.89 m (365 hits at x 0–60, depth −7 to −1). Flat model deck −0.68. Roofs use class 1 returns above 100 m relative; low and ground returns mixed behind this glazed face.",
+    "laser": "Front strip x 2–59, depth 1–9: 298 tall of 389. Fit median 184.59 m on 240 points; reserved 2 m cells where (floor(x/2)+3 floor(depth/2)) mod 5 = 0 gave 0.04 m median absolute error and 57/58 within 0.5 m. South x 1–7, depth 11–32: 79 tall, median 184.60 m. North x 54–59, depth 11–31: 63 tall of 191, median 184.57 m. Center x 11–50, depth 12–41: upper deciles 190.28–198.17 m (10th–90th of 1,284 tall returns), consistent with retaining separate higher part.",
+    "reading": "Heights in metres are ribbon centers after planar rectification, not floor counts. Five sublights per bay estimated from the warm strip. Projections and trim widths are illustrative."
+  },
+  "caveats": [
+    "Only the eastern curtain is photo-fitted. Ribbons through the trees below about 33 m, glazing at grade and continuation onto both flanks are inferred. No entrance or shop fit. The warm tint may be temporary. The 2008 view does not establish present finishes.",
+    "Generated feature 1378929962 supplies the 192 m center and rear. Both 12 m corner blocks of 2590683280 remain. The 192 m full outline 862169142 is hidden in map data. No rooftop plant fit."
+  ]
+}

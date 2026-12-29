@@ -1,0 +1,129 @@
+{
+  "bin": 1024737,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 2652582670,
+  "ring": [
+    [
+      3089,
+      -11238
+    ],
+    [
+      3179,
+      -11186
+    ],
+    [
+      3211,
+      -11244
+    ],
+    [
+      3120,
+      -11295
+    ]
+  ],
+  "bbl": 1010180006,
+  "address": "235 West 46th Street, Manhattan",
+  "identity": "The 1928 city footprint on lot 1010180006 gives this address, 18 floors and the name used by the photographer. The caption looks northeast from West 45th; the camera coordinates project to (1342, −5012) m, southwest of the West 46th frontage. The high middle and lower green flanking roofs correspond to the laser section. The tile feature contains several unrelated polygons: the ring starting at tile-local (3211, 1044) alone matches this BIN.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Paramount_Hotel_45_jeh.JPG",
+      "credit": "Jim.henderson",
+      "date": "2010-04-02",
+      "license": "CC0 1.0",
+      "sha256": "c468b9836890c1e4f01d5a2959dea193c90720e80822a68e0309fd9aab7638c6",
+      "size": [
+        960,
+        971
+      ],
+      "observed": "Pale 12-bay street elevation viewed over a parking lot. Two broad bays at either end, tall rusticated strips, then eight narrower bays. Round-headed ground openings with stone keystones, oval reliefs between the next windows, projecting belt, then small pediments. Seven plainer punched rows with dark rectangles under the sills, a band with alternating diamonds and disks, stone railing and consoles. Stepped outer pairs, four raised dormers at center and smaller windows in patinated roof slopes. Fence, cars and billboard obscure thresholds and lower right bays."
+    }
+  ],
+  "fit": {
+    "scope": "West 46th Street elevation and stepped roof massing; not a measured interior or rear elevation. Distances in metres: x along 47.044 m frontage, d inward, y over grade. Model grade −0.68.",
+    "measurement": "USGS NY_NewYorkCity EPT levels 0–8. Median 13.32 m of 121 class 2 returns at 1 < x < 46.044, −8 < d < −1; 10th–90th percentiles 13.22–13.43 m.",
+    "roof": "Class 1 checks, s = d − 0.013x. East ridge x 31.4–45.5, s 6.15–7.55: 34 returns, median 60.66, median absolute deviation from modeled 60.65 is 0.04. Central top x 16.5–29.1, s 5.9–7.6: 28 returns, median 62.645; 86% within 0.5 of 62.65. Equipment further back raises the median to 63.48 at s 9–17.8 (166 returns). In the east light well s 11.9–14.2 the same east strip reads 6.75 (31 returns). Both rear wings x 1–10.8 and 31.4–45 at s 17–20: 104 returns, median 56.79, 95% within 0.5 of 56.8. Further back at s 22.55–23.15, 23.5–23.9, 24.4–24.85, 25.3–25.85 and 26.1–26.5 the respective medians are 47.04, 41.33, 35.62, 29.96, 23.99 (34/24/23/28/26 returns). These are interior spot checks, not holdouts.",
+    "projection": "Planar controls [metres x,y; image u,v] from endpoints of the first upper terrace and extrapolated ground corners. Initially placed terrace and right grade at v=392,823 and left grade at 830; adjusted to follow the window rows. The packed pane centers at y=26.13 project to within 1.67 px median, 3.54 px maximum of the 12 marked centers. This is an in-sample check, not accuracy of projecting details or receding floors.",
+    "controls": [
+      [
+        0,
+        36.5,
+        217,
+        324
+      ],
+      [
+        47.044,
+        36.5,
+        774,
+        398
+      ],
+      [
+        47.044,
+        0,
+        786,
+        822
+      ],
+      [
+        0,
+        0,
+        208,
+        837
+      ]
+    ],
+    "rowPixels": [
+      [
+        251,
+        470
+      ],
+      [
+        305,
+        476
+      ],
+      [
+        356,
+        481
+      ],
+      [
+        406,
+        484
+      ],
+      [
+        455,
+        487
+      ],
+      [
+        501,
+        490
+      ],
+      [
+        548,
+        495
+      ],
+      [
+        591,
+        499
+      ],
+      [
+        633,
+        501
+      ],
+      [
+        673,
+        506
+      ],
+      [
+        711,
+        511
+      ],
+      [
+        747,
+        513
+      ]
+    ]
+  },
+  "caveats": [
+    "The 2010 view and laser scan do not establish present condition. Seven clear arches and part of the next support repeating that rhythm under the billboard; threshold glazing, lower eastern bays and individual sash details inferred. No tenant signage or entry program inferred.",
+    "Terrace depths, railing, bosses, vent panels, dormers and mansard angles are simplified. Returns near the west slope include lower surfaces. Courtyard edges approximate, rooftop equipment omitted; side and rear walls plain. No separate upper map part."
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "bin": 1071438,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 2654243832,
+  "ring": [
+    [
+      4185,
+      -9463
+    ],
+    [
+      4162,
+      -9420
+    ],
+    [
+      4165,
+      -9419
+    ],
+    [
+      4163,
+      -9416
+    ],
+    [
+      4163,
+      -9411
+    ],
+    [
+      4169,
+      -9405
+    ],
+    [
+      4167,
+      -9402
+    ],
+    [
+      4210,
+      -9379
+    ],
+    [
+      4223,
+      -9403
+    ],
+    [
+      4241,
+      -9393
+    ],
+    [
+      4251,
+      -9411
+    ],
+    [
+      4233,
+      -9421
+    ],
+    [
+      4240,
+      -9433
+    ]
+  ],
+  "bbl": 1012750001,
+  "address": "461 Fifth Avenue, Manhattan",
+  "identity": "The Commons photograph names 461 Fifth Avenue. The city match is 1 E 40 ST, BIN 1071438, on the northeast corner at Fifth Avenue. The southwest view shows two gridded podium elevations around a rounded glazed corner, below a setback tower. The map has equal straight faces, a clipped return and a separate tall stack, consistent with that combination. Only the 37 m ground part is replaced.",
+  "sources": [
+    {
+      "credit": "Matthew G. Bisanz (MBisanz)",
+      "date": "2009-06-20",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        330,
+        619
+      ],
+      "observed": "Seven rows of paired rectangular lights, close vertical stone-colored ribs and small dark squares in the bands at the roof and above the tall base. The glazing bends in several facets at the corner and has deeper opaque spandrels. Ground glazing has a dark horizontal break below the head. The tree hides much of the left half of Fifth Avenue. East 40th Street is foreshortened. The photograph cuts off the lower entrances. Date per file description.",
+      "url": "https://commons.wikimedia.org/wiki/File:461-5th-Bisanz.jpg",
+      "sha256": "c2104a333d9a2a45f704ba9aec1907c1a592b3668b7403593cafe3185b142c88"
+    }
+  ],
+  "fit": {
+    "width": 22.071,
+    "grade": "USGS ground class 2 median 23.77 m for 73 returns within 4 m of Fifth Avenue (x=0–22 m). East 40th Street median 23.885 m on 106 points (x=28–32 m, depth 6–27 m). Use the Fifth Avenue reference and flat −0.68 m viewer grade.",
+    "roof": "Relative to 23.77 m. Class 1, axes along Fifth and back along 40th. In the exposed Fifth terrace x=1–21 m, depth=1–5.5 m: median 36.38 m, 131 samples, MAD 0.03 m. On the 40th terrace x=22.5–27 m, depth=6–27 m: median 36.39 m, 220 samples; 87.7% within 0.5 m, with tower contamination. On the perimeter, 20 returns between 37.3 and 38 m at x=0–22 m, depth −0.5 to 0.7 m give median 37.585 m; 42 at x=27.6–28.7 m, depth 6–27 m give 37.59 m. Use 36.39 m deck with 37.59 m parapet. The separate tower dominates the center x=7–15 m, depth 8–24 m (median 108.63 m, n=179), not used for this roof.",
+    "photo": "Fifth Avenue: parapet (54,321)–(210,297), 9.81 m course (24,537)–(208,543), left end estimated through foliage. Plane inversion puts visible upper centers at x≈11,15.1,19.4 m and lower centers at x≈11,15.1,19 m. Repeated laser returns near 9.8, 13.6, 17.4, 21.4, 25.2, 29 and 32.8 m agree with seven upper window tiers.",
+    "check": "Packed glazing overlaid on the preview. Raised first sill from 10.15 to 10.36 m. At y=34.29 m, projected right three centers agree within 2.2 px with (188,325), (155,327), (125,331). Their lowest sill centers agree within 3 px with (179,536), (144,536), (109,535). These are fit controls, not independent tests. Fifth Avenue below 4.61 m is flush for the two existing storefront overlays, verified by packed-mesh probes."
+  },
+  "caveats": [
+    "Podium only. The fourteen other rendered parts, including the tower, remain generated; their detailing is not inferred from the photograph. Rear walls are plain.",
+    "Five paired bays completed across the tree and repeated on the compressed 40th Street return. Angular map facets stand for the curve. Lower glazing, frame depths and colors are approximate. No identification of current tenants or doors."
+  ]
+}

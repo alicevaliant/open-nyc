@@ -1,0 +1,295 @@
+{
+  "bin": 1006836,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 33404340,
+  "ring": [
+    [
+      3282,
+      -4134
+    ],
+    [
+      3315,
+      -4195
+    ],
+    [
+      3247,
+      -4233
+    ],
+    [
+      3233,
+      -4207
+    ],
+    [
+      3238,
+      -4204
+    ],
+    [
+      3230,
+      -4189
+    ],
+    [
+      3225,
+      -4192
+    ],
+    [
+      3216,
+      -4175
+    ],
+    [
+      3223,
+      -4171
+    ],
+    [
+      3221,
+      -4168
+    ]
+  ],
+  "bbl": "1004670031",
+  "address": "189 Second Avenue, Manhattan",
+  "identity": "City BIN and BBL match 189 Second Avenue, built 1926. The Commons description identifies the theater at Second Avenue and East 12th Street, built 1925–26. Corner, angled view from the east, stepped mass and canopy returns support the match. The narrow triangular copy in tile 4824/6159 is the same 24 m extrusion clipped at y = −64; interpolated x=3296.07 and 3235.35 round to the two clip vertices.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Village_East_former_Yiddish_Arts_Theatre.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2010-09-29",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        635
+      ],
+      "sha256": "f313d0c88762a4b67dd1fe2087f5aaf6cbb819af7ad5d974fd98e7f6c3becff4",
+      "observed": "Pale ashlar arcade with ornamented capitals and paired round-headed upper windows wraps two bays around the corner. Tall entrance with scalloped intrados, layered carved surround and dark divided arch glazing; projecting marquee above doors. Red brick return with two raised end bays, central latticed recess within nested arches over a row of doors, and narrow outer slits. Taller rear brick mass visible above the low left arcade."
+    }
+  ],
+  "fit": {
+    "anchors": [
+      [
+        0,
+        0,
+        18,
+        523
+      ],
+      [
+        31.39,
+        0,
+        589,
+        568
+      ],
+      [
+        0,
+        12.27,
+        42,
+        270
+      ],
+      [
+        31.39,
+        12.27,
+        590,
+        135
+      ]
+    ],
+    "matrix": [
+      [
+        10.14013808,
+        2.10233544,
+        18.0
+      ],
+      [
+        -6.32976585,
+        -19.67860618,
+        523.0
+      ],
+      [
+        -0.01366786,
+        0.00348441,
+        1.0
+      ]
+    ],
+    "controls": [
+      [
+        20.5,
+        9.4,
+        327,
+        273
+      ],
+      [
+        24.62,
+        9.4,
+        413,
+        261
+      ],
+      [
+        22.56,
+        12.94,
+        376,
+        168
+      ],
+      [
+        19.54,
+        9.4,
+        309,
+        278
+      ],
+      [
+        25.58,
+        9.4,
+        436,
+        260
+      ],
+      [
+        17.4,
+        12.27,
+        275,
+        211
+      ],
+      [
+        29.4045,
+        6.7,
+        531,
+        330
+      ]
+    ],
+    "sideAnchors": [
+      [
+        0,
+        12.27,
+        590,
+        135
+      ],
+      [
+        0,
+        0,
+        589,
+        568
+      ],
+      [
+        9,
+        12.27,
+        731,
+        202
+      ],
+      [
+        9,
+        0,
+        733,
+        555
+      ]
+    ],
+    "sideMatrix": [
+      [
+        34.83727848,
+        1.26233164,
+        589.0
+      ],
+      [
+        12.81843353,
+        -35.01913317,
+        568.0
+      ],
+      [
+        0.02569888,
+        0.00200141,
+        1.0
+      ]
+    ],
+    "projection": "[frontage metres, height above sidewalk, image u, v]. Corners estimated behind posts and traffic. Level arcades regularized; five southern and one northern bay, then two on East 12th. Projecting canopy fitted separately.",
+    "roof": [
+      11.32,
+      15.9,
+      11.6,
+      23.94,
+      16.69
+    ],
+    "laser": "USGS NY_NewYorkCity EPT. Class 2, x=0.5–30.89, 1–4 m in front: 71 points, median 8.93 m. Roof probes below are [x1, depth1, x2, depth2, n, median height above grade, median absolute deviation]. The broad central roof falls at both ends. The street projection has returns out to 5.2 m near x=22, mostly 5.5–5.8 m high.",
+    "probes": [
+      [
+        1,
+        1,
+        12,
+        8,
+        184,
+        11.32,
+        0.05
+      ],
+      [
+        18,
+        1,
+        27,
+        8,
+        161,
+        15.9,
+        0.16
+      ],
+      [
+        28,
+        1,
+        31,
+        2,
+        7,
+        11.6,
+        0.02
+      ],
+      [
+        1,
+        11,
+        9,
+        28,
+        394,
+        23.94,
+        0.18
+      ],
+      [
+        15,
+        15,
+        31,
+        27,
+        666,
+        16.69,
+        0.04
+      ],
+      [
+        17,
+        10,
+        24,
+        11,
+        20,
+        14.39,
+        0.15
+      ],
+      [
+        17,
+        31,
+        24,
+        32,
+        23,
+        14.28,
+        0.11
+      ],
+      [
+        26,
+        10,
+        30,
+        13,
+        35,
+        19.35,
+        0.17
+      ],
+      [
+        28,
+        29,
+        30,
+        32,
+        16,
+        19.52,
+        0.09
+      ]
+    ]
+  },
+  "caveats": [
+    "A single 2010 reading. Poles, vehicles and canopy hide door detail. Glazing, shallow relief, carving and service doors are simplified; no lettering, advertisements, tenants or display content modeled.",
+    "The two elevations are fitted separately. Cropped roof, tanks, ventilation, partly hidden rear masses and slopes are not a complete rooftop inventory. Blind sides are inferred. Only the exact neighboring buffer copy 33403970 is suppressed in Illustrated."
+  ]
+}

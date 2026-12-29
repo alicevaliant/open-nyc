@@ -1,0 +1,168 @@
+{
+  "bin": 1022665,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 35762010,
+  "ring": [
+    [
+      3717,
+      -10888
+    ],
+    [
+      3791,
+      -10847
+    ],
+    [
+      3819,
+      -10899
+    ],
+    [
+      3812,
+      -10903
+    ],
+    [
+      3848,
+      -10969
+    ],
+    [
+      3833,
+      -10977
+    ],
+    [
+      3832,
+      -10974
+    ],
+    [
+      3830,
+      -10975
+    ],
+    [
+      3827,
+      -10981
+    ],
+    [
+      3793,
+      -11000
+    ],
+    [
+      3761,
+      -10941
+    ],
+    [
+      3750,
+      -10947
+    ]
+  ],
+  "bbl": 1009990012,
+  "address": "145 West 46th Street, Manhattan",
+  "identity": "BIN 1022665, BBL 1009990012, city year 1895 and 34.3 m. The tile outline joins the church and lower flanks. The two front turrets and high cross in the scan, gable location between the low brick wings and file description identifying the 1894–95 church on this block tie the image to the central bay.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Church_of_St._Mary_the_Virgin_139_West_46th_Street.jpg",
+      "credit": "Americasroof at English Wikipedia",
+      "date": "October 2008",
+      "license": "CC BY-SA 3.0 Unported",
+      "sha256": "f230d152715d9f41058f437d1db22faa4aee5d6bdbd4ad7ef6d9c46ae61c4844",
+      "size": [
+        330,
+        720
+      ],
+      "observed": "From the right on West 46th: pale gabled front, two tall openwork pinnacles (right tip cut), gable cross and small round light above a deeply moulded pointed frame containing a many-spoked rose. Three figures on pedestals over a band; lower pointed portal with two dark leaves split by a sculptural pier, tiered tympanum, narrow shafts and flanking pinnacles. Ochre wings with darker frames, pale banding and pierced parapet; the photo crops both wings and shows very little on the right."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "Metres from the left (west) W 46th corner looking into the site: x right along the wall, d into the lot. Median 15.63 m datum from 146 class 2 returns at x 0–40 d −6–0; middle half 15.50–15.75. Level grade in model.",
+    "patches": "[x0,x1,d0,d1,n,median relative height,median absolute prediction error,n within 0.5 m]. Class 1; held out (floor(x/2)+2 floor(d/2)) mod 5 in turn and predicted from the median of remaining returns within each patch. These test local levels, not the extent of each surface.",
+    "levels": [
+      [
+        1,
+        10,
+        2,
+        10,
+        188,
+        17.35,
+        0.08,
+        181
+      ],
+      [
+        1,
+        9,
+        16,
+        26,
+        213,
+        21.19,
+        0.265,
+        203
+      ],
+      [
+        31,
+        37,
+        2,
+        9,
+        111,
+        17.41,
+        0.02,
+        111
+      ],
+      [
+        31,
+        37,
+        11,
+        25,
+        225,
+        20.68,
+        0.09,
+        223
+      ],
+      [
+        14,
+        16,
+        3,
+        43,
+        22,
+        26.02,
+        0.08,
+        20
+      ],
+      [
+        26,
+        28,
+        3,
+        43,
+        40,
+        25.99,
+        0.08,
+        38
+      ],
+      [
+        19,
+        23,
+        3,
+        36,
+        56,
+        34.83,
+        0.05,
+        56
+      ],
+      [
+        7,
+        11,
+        46,
+        58,
+        122,
+        15.06,
+        0.075,
+        115
+      ]
+    ],
+    "profile": "Nave eave strips near x 13.32 and 28.64 at 24.97 and 24.96 m (41 and 22 class 1 returns above 20 m at d 3–36, half-metre strips from 13 and 28.5). Slopes interpolated to ridge near 20.95, sparse between. Front peaks at x 14.34/21.09/28.05 reach 36.42/37.81/36.09. Rear ridge high cluster near d 39.65 inferred as a small spire to one 44.63 m return; hip behind d 45 to a polygonal apse from rear 25 m returns at (14.78,50.02), (21.02,53.04), (27.52,48.91). Mixed lower rear surfaces simplified to broad levels near 4–15 m.",
+    "photo": "330 × 720 Commons preview, origin top left. Perspective fit using near/far pinnacle axes at bases (275,722 extrapolated; 71,700) and shoulders (255,108; 100,246), far tip (112,131), portal foot (168,710), gable and cross tips (174,76; 175,36). Inverted rose top and bottom (173,229; 174,356) give 23.18 and 15.48 m; centered to nave axis at 19.24 with 3.86 m nominal radius. Gable eye (174,141) 29.39, portal apex (165,470) 9.86, lintel (165,589) 4.59, band (165,448) 10.93. Up to 14 px control disagreement; especially uncertain left-right because projecting elements do not share one plane."
+  },
+  "caveats": [
+    "The Commons caption identifies the church entrance as 139 West 46th Street. The city BIN uses 145 for the larger complex, including the adjoining fronts. Both low 524889980 parts inside the wing volumes remain generated.",
+    "Only the W 46th church front is closely fitted. Wing openings outside the crop extrapolate a partial rhythm. Relief figures, spires, carving and tracery are simplified; depth and colors estimated, hidden sides and rear not read from the photo. The roof interpolates sparse metal slopes and steps over lower mixed returns."
+  ]
+}

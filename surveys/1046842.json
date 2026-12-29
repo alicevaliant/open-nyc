@@ -1,0 +1,68 @@
+{
+  "bin": 1046842,
+  "tile": [
+    4825,
+    6155
+  ],
+  "feature": 2669342260,
+  "ring": [
+    [
+      8236,
+      -16517
+    ],
+    [
+      8177,
+      -16549
+    ],
+    [
+      8148,
+      -16496
+    ],
+    [
+      8174,
+      -16482
+    ],
+    [
+      8177,
+      -16488
+    ],
+    [
+      8186,
+      -16482
+    ],
+    [
+      8180,
+      -16471
+    ],
+    [
+      8203,
+      -16458
+    ]
+  ],
+  "bbl": 1014977501,
+  "address": "1049 Fifth Avenue, Manhattan",
+  "identity": "City tile matcher: 1046842, lot 1014977501, 1049 5 AVE (1928, 22 floors and 74.1 m). It has a Fifth Avenue address but the photographed principal wall fronts East 86th Street, confirmed by the named tile centerline parallel to the 30.38 m edge and the change to broad bands on the west return above the neighboring roof. Named image, ten-bay rhythm and stepped crown agree with this volume.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:1049_5th_Ave.jpg",
+      "credit": "Godsfriendchuck",
+      "date": "2018-06-26",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        833
+      ],
+      "sha256": "280d0927952d832eabddc4f48dd4d4934adacc1fcdfffd8f0f1388ec102fcd69",
+      "observed": "Ten axes in a 3–4–3 arrangement on the pale buff street elevation, wider corner lights above the lower rows. Two bracketed ledges outboard and paired central bands. A darker recessed entrance under a triangular head, rusticated low wall and a continuous dentilled belt. Large rectangular light bands on west return, including a distinctly narrow third bay. The street face steps back in two stages with a taller central head. Sun flare covers upper glazing; trees, vans and adjacent roof obscure the lower parts."
+    }
+  ],
+  "fit": {
+    "front": "Planar street-face controls in the 500 × 833 image, from upper left: (96,339), (213,175), (224,660), (85,700) for x=0–30.378 m, y=45.92 down to 8.6 m. A whole-building perspective estimate gave misalignment on the base and upper return, so use a separate street plane. Overlay of 12 rows put outer lights too far left in the first pass. Adjusted the left cornice control and three left axes, with final pitch 3.01 m and window centers 10.48–43.59 m. Checks on the westmost axis of the street face project at (205,507), (203,390), (200,218) for rows 4, 7, 12. The center lower ledge projects near (139,429). These are fit checks, not independent camera calibration.",
+    "laser": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NY_NewYorkCity/",
+    "levels": "USGS EPT. Grade 28.94 m from 94 class-2 points at x=2–29 m, 1–7 m in front. Median heights above that grade at x=1–8 and 23–29: 45.92 m at 0.3–2.7 m depth (96 returns); 58.91 at 3.5–5.6 (90); 67.34 at 7.2–12.6 (58). Withhold 2 m cells where floor(x/2)+3 floor(depth/2) is divisible by 5. Median absolute errors against remaining medians: 0.06 m for 13, 0.28 m for 9, 0.09 m for 12; respectively 13, 5 and 10 within 0.5 m. Median front center x=12.5–18, depth 0.3–2.8 is 58.16 m (46). Behind, rise from a roughly 3.17 m notched base through 19–21 and 36.8 m rear shelves. Mixed crown x=11–19, depth 8–14 has 67 returns, quartiles 103.49 and 108.77 m absolute; a single plane predicts poorly (2.34 m median error for 14). Split into simplified 74.53 and 79.72 m masses rather than treating the city height as a full-height extrusion."
+  },
+  "caveats": [
+    "Photo fit limited to the street wall and exposed west return. Some lower openings, blocked edge bays, entrance, sash patterns, setbacks and crest equipment approximated. Rear and other sides are massing only. The street shoulder and mixed crown do not support a precise continuous roof plane. Not a count of occupied floors or a current occupancy claim.",
+    "The same eight-vertex footprint appears as 74 m ground features on 4825/6155 and 4826/6155. Only the former is drawn in Illustrated; feature 2669265620 is the exact buffered copy. Preserve both in Geometry."
+  ]
+}

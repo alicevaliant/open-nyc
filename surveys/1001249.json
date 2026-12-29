@@ -1,0 +1,160 @@
+{
+  "bin": 1001249,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 2780789302,
+  "ring": [
+    [
+      -708,
+      625
+    ],
+    [
+      -776,
+      648
+    ],
+    [
+      -766,
+      679
+    ],
+    [
+      -733,
+      668
+    ],
+    [
+      -727,
+      684
+    ],
+    [
+      -760,
+      695
+    ],
+    [
+      -752,
+      720
+    ],
+    [
+      -756,
+      727
+    ],
+    [
+      -745,
+      736
+    ],
+    [
+      -737,
+      725
+    ],
+    [
+      -739,
+      723
+    ],
+    [
+      -726,
+      707
+    ],
+    [
+      -724,
+      709
+    ],
+    [
+      -720,
+      703
+    ],
+    [
+      -709,
+      732
+    ],
+    [
+      -712,
+      736
+    ],
+    [
+      -699,
+      746
+    ],
+    [
+      -675,
+      724
+    ]
+  ],
+  "address": "15 Park Row, Manhattan",
+  "bbl": 1000907501,
+  "identity": "The Commons caption and 1899 city record agree on 15 PARK ROW. Exact tile lookup returns BIN 1001249 on feature 2780789302, the only part. Its 32.49 m northwest wall fronts the street; the photo shows the long return on the left. Just behind this edge, two symmetrical scan peaks match the two photographed lanterns. No adjoining wing was replaced.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:15_Park_Row_3.JPG",
+      "credit": "Nyjockboy2 at the English Wikipedia",
+      "date": "2008-01",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        500,
+        726
+      ],
+      "sha256": "17dcdeedb799f7331dde180c03c448c940569ccc40d4c989b6856c550c4f4b0e",
+      "observed": "Looking upward; no pavement and no door in frame. Pale coursed masonry. Three single windows at either end of each main tier frame five recessed paired bays. Two small projecting balconies up each outer stack, broad brackets; two longer centre balustrades at different heights. Slender columns amid the top pairs, shadowed modillions at the crown and two round windowed drums with green caps. Tree obscures the lower right. The lowest partial tier has deep radial joints and some visible figure sculpture.",
+      "controlsPx": [
+        [
+          168,
+          62
+        ],
+        [
+          368,
+          119
+        ],
+        [
+          155,
+          150
+        ],
+        [
+          383,
+          209
+        ],
+        [
+          128,
+          408
+        ],
+        [
+          422,
+          455
+        ],
+        [
+          111,
+          588
+        ],
+        [
+          452,
+          627
+        ],
+        [
+          192,
+          24
+        ],
+        [
+          324,
+          66
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "frame": "From the left edge of the first ring segment in metres, positive into lot; grade −0.68.",
+    "camera": [
+      -12.10972,
+      -69.73669,
+      1.67006,
+      -0.32572368,
+      0.71263361,
+      816.89329,
+      239.13898,
+      269.36669
+    ],
+    "projection": "Oblique pinhole fit: along, depth, height, rotation and tilt radians, focal and principal point px. Rectified at 13 px/m using the measured roof, four belt pairs and two lanterns with soft camera and height priors. Front plane checks at 102.17, 82.96, 43.84 and 26.25 m (left then right) within 5.3 px; near edges of copper caps within 5.1 px. These are control residuals, not independent. After rectification corrected low belt and centred the lantern pair within the ring; left single centres at 2.41, 4.28, 6.15 m, central pairs every 3.3 m. Twenty-three window rows interpreted from partial base to cornice.",
+    "laser": "USGS NY_NewYorkCity EPT. Class 2 grade median 11.05 m, n=164 within frontage, 1–6 m outward. Class 1 front roof patch along 11–22, depth 4–12 m: median 102.17 m over grade, 54/71 within 0.5 m. Above 116 m, depth 0–10, along 0–14 and 21–35: centroids (5.18,5.12) and (28.60,4.95) from 28 and 30 returns, maxima 119.10 and 119.04. Both outer annuli 4–5 m from these centres show a 108.1 m shoulder. Kept approximate spacing, shifted both −0.65 m along wall to clear lot edges. Patches along 2–9/depth 17–24 and 21–30/24–30 have medians 106.44 (48) and 98.69 (62); rear mixed returns near 94–96 m simplified to 95.1."
+  },
+  "caveats": [
+    "Commons description January 2008; camera EXIF 21 April 2007. Actual capture date uncertain. Camera tag is farther from the building than the perspective fit.",
+    "Upper elevation study only. Base below crop is inferred, not a reconstruction of current entrances or tenants. No literal statuary. Side windows, rear steps, curved caps and rail depths simplified; rear returns sparse and mixed."
+  ]
+}

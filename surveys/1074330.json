@@ -1,0 +1,122 @@
+{
+  "bin": 1074330,
+  "tile": [
+    4826,
+    6154
+  ],
+  "feature": 36237140,
+  "ring": [
+    [
+      12205,
+      -21557
+    ],
+    [
+      12226,
+      -21545
+    ],
+    [
+      12255,
+      -21598
+    ],
+    [
+      12265,
+      -21593
+    ],
+    [
+      12272,
+      -21605
+    ],
+    [
+      12241,
+      -21622
+    ]
+  ],
+  "bbl": 1017700033,
+  "address": "171 East 121st Street, Manhattan",
+  "identity": "The caption names Elmendorf Reformed Church at 171 East 121st Street, also the lot address. Its named map point lies in the L plan. The Commons camera projects to (5522.53, −9743.21) m across East 121st Street, facing the short south frontage. The pediment and lower right-hand entrance block agree with the laser sections. Feature 36257080 in tile 4827,6154 is the same 14 m extrusion cropped at tile x = −64, not a second wing. Only that exact duplicate is suppressed in Illustrated.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Elmendorf_Reformed_Church.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2013-06-30",
+      "license": "CC BY-SA 4.0",
+      "sha256": "091bde82a16146861e56d3f792ef8e8c85c6b8c5169d91dc87a0fb36e7948993",
+      "size": [
+        500,
+        603
+      ],
+      "observed": "Three low segmental openings, three barred rectangles and three tall round-headed lights separated by pilasters. Deep bracketed cornice and raking cap over a triangular panel. At right a lower entrance with stepped arch, dark door, cross and fanlight; a paired arched window with small round upper light behind. Pale ashlar with warmer buff and white trim. Tree obscures central bay and people obscure the threshold."
+    }
+  ],
+  "fit": {
+    "axes": [
+      1.58,
+      3.45,
+      5.35
+    ],
+    "controls": [
+      [
+        0,
+        0,
+        37,
+        585
+      ],
+      [
+        6.85,
+        0,
+        337,
+        567
+      ],
+      [
+        0,
+        11.96,
+        53,
+        43
+      ],
+      [
+        6.85,
+        11.96,
+        325,
+        84
+      ],
+      [
+        3.425,
+        13.38,
+        207,
+        8
+      ],
+      [
+        10.95,
+        0,
+        479,
+        554
+      ],
+      [
+        10.95,
+        4.56,
+        468,
+        376
+      ]
+    ],
+    "projection": [
+      [
+        50.5080034,
+        2.03145097,
+        38.0405953
+      ],
+      [
+        9.00717061,
+        -45.3675334,
+        587.10276
+      ],
+      [
+        0.0216227889,
+        0.00836022126,
+        1
+      ]
+    ],
+    "reading": "Approximate planar projection of [x m from street left, height m, u px, v px] controls at full preview resolution. Estimated grade beneath railings. Upper sills at 6.86 m, shaft spring near 9.55 m, main rectangular openings 2.84–4.88 m. Portal axis 8.8 m. Right upper wall is recessed; its window fitted separately within that wall, not coplanar.",
+    "roof": "USGS NYC lidar. Class 2 median elevation 5.14 m (28 points, x 1–10, 2–5 m out). Heights relative to this. Class 1, depth 2–6 m: left x 0.6–6 median 11.93 (50), right x 7–10 median 9.92 (28). Pediment maximum 13.37 within 1.5 m of front; two returns at 4.56 above porch. Main roof at depth d 8–26 and x 0.6–8 follows 12.09 − 0.038d (302 returns; median absolute residual 0.022 m). Low strip x 9.2–10.3 d 9–24 median 2.34 (38). Rear d 28–32 x 0.6–10 median 12.66 (86); return wing d 28–33 x 11–15 median 6.3 (41), range 3.96–7.95."
+  },
+  "caveats": "Street elevation study only. Ashlar joints, grille, sash and pediment details simplified, trim depths and porch steps inferred. No projecting sign, temporary objects or fence. Return wing approximated by a single level, transitions between laser strips estimated. Rear and side openings unseen. The 2013 photograph is not evidence of present condition."
+}

@@ -1,0 +1,169 @@
+{
+  "bin": 1036061,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 2653453402,
+  "ring": [
+    [
+      5921,
+      -11908
+    ],
+    [
+      6010,
+      -11858
+    ],
+    [
+      6037,
+      -11908
+    ],
+    [
+      6007,
+      -11925
+    ],
+    [
+      6004,
+      -11918
+    ],
+    [
+      5945,
+      -11951
+    ]
+  ],
+  "address": "595 Madison Avenue, Manhattan",
+  "bbl": "1012930026",
+  "identity": "The street signs and Commons description locate the northeast corner of East 57th Street and Madison Avenue. The bundled city record for BIN 1036061, BBL 1012930026, gives 595 MADISON AVE and 150.5 m. The single rendered feature 2653453402 has a 46.20 m East 57th Street front and 22.29 m Madison return, matching the long and short faces in the image; no second tower part.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:57th_St_Madison_Av_td_17_-_Fuller_Building.jpg",
+      "sha256": "c93db41a2060ea9014d5d4f205e43f663b335138110860735018a689330cf588",
+      "size": [
+        500,
+        750
+      ],
+      "credit": "Tdorante10 / Wikimedia Commons",
+      "date": "2018-03-22",
+      "license": "CC BY-SA 4.0",
+      "observed": "Looking northeast across Madison Avenue and East 57th Street. A broad dark grid wraps the corner: four bays along the short side and about eight on the long side, five visible glazed rows with bronze-toned spandrels. A tall gridded opening in bay four from Madison has pale fluted uprights, a projecting head and a round clock in a relief panel. The base of the opening and pavement are outside the crop. Above the dark belt, two narrow stacks flank each side of the corner; broad groups of four lights and horizontal courses give way to receding ledges and a much narrower, vertically ribbed tower. The far right edge is partly hidden. Flags and signs obscure some pier positions.",
+      "marks": [
+        [
+          5.775,
+          0,
+          24.26,
+          253,
+          481
+        ],
+        [
+          11.55,
+          0,
+          24.26,
+          297,
+          499
+        ],
+        [
+          17.326,
+          0,
+          24.26,
+          339,
+          513
+        ],
+        [
+          23.1,
+          0,
+          24.26,
+          369,
+          526
+        ],
+        [
+          20.2,
+          0,
+          12.98,
+          362,
+          637
+        ],
+        [
+          0,
+          5.57,
+          22.83,
+          161,
+          498
+        ],
+        [
+          0,
+          11.14,
+          22.83,
+          128,
+          514
+        ],
+        [
+          0,
+          16.72,
+          22.83,
+          94,
+          531
+        ]
+      ],
+      "markFormat": "[x, d, height above grade in metres, image x, image y in pixels from upper left]. First four are 57th Street pier axes at the belt, then the clock and three Madison pier axes near the uppermost dark window heads."
+    }
+  ],
+  "fit": {
+    "grade": 14.45,
+    "belt": 24.26,
+    "steps": [
+      [
+        49.8,
+        0,
+        1.7
+      ],
+      [
+        53.44,
+        0.83,
+        3.9
+      ],
+      [
+        60.72,
+        1.75,
+        5.9
+      ]
+    ],
+    "east": 65.67,
+    "ledge": 72.9,
+    "neck": 79.61,
+    "crown": [
+      [
+        10.7,
+        6.35,
+        27.9,
+        22.1,
+        140.18
+      ],
+      [
+        12,
+        8,
+        26.6,
+        21.7,
+        143.6
+      ],
+      [
+        14,
+        9.5,
+        24.8,
+        20,
+        147.36
+      ],
+      [
+        15.8,
+        11.7,
+        23,
+        18.3,
+        150.24
+      ]
+    ],
+    "projection": "Frame starts at the southwest corner with x along 57th and d into the lot. Fitted perspective (image center 250,375; focal 575 px): eye x -27.93, d -34.70, height 1.65; 44.04 degrees from +d toward +x, 35.23 degrees up and -0.40 degrees image roll. Constrained by the dark belt at the corner (204,458) and ends (~67,530 and ~470,567), corner vertical at (189,748), upper silhouette and a 28 mm equivalent lens. Initial 26 m belt adjusted to 24.26 m after overlay. Clock projects to (363,633); marks differ by 2.4–6.5 px on a flat wall model. This is a fit to the photo, not independent camera validation. Commons camera coordinates would give x -42.73, d -26.86; same quadrant but not an exact match.",
+    "source": "USGS NY_NewYorkCity EPT, metres. Datum: median 14.45 from 205 class-2 points, x 0–46, d −6 to −1 (10th–90th percentile 14.31–14.52); the Madison side x −6 to −1, d 0–22 is lower, median 14.19 (96). The viewer uses a level -0.68 detailed sidewalk.",
+    "roof": "Height above datum by interior sample (x, d ranges). East terrace 39–44, 7–19: 65.67 m (181); ledges 3–6 and 33–36 at d 7–9: 72.88 and 72.93 m (17 each); west shoulder 5–7, 12–15: 79.61 m (4). Crown samples: 10–28, 6.4–7.1: 140.18 m (16 mixed); 12–14, 9–19: 143.60 m (29); 15–22, 9.5–11.5: 147.36 m (19 mixed); 16–21, 12–16: 150.24 m (17). Hold out cells where (floor(x) + 3 floor(d)) mod 5 = 2 and predict from the remaining median: east terrace median absolute error 0.12 m, 35/39 within 0.5 m; highest sample 0.23 m, 4/4. The mixed crown steps do not pass this check (1/4 and 1/3 within 0.5 m). These heights suggest a stepped cap, not exact level boundaries.",
+    "stepsKey": "[top, corner inset, eastern setback depth], metres. Crown rows [left, front depth, right, rear depth, top]."
+  },
+  "caveats": "Partial two-face study. Photo-fitted gallery grid, portal and upper window rhythm, with simplified scan-based massing. Setback edges, crown and repeated tower bays are estimates; hidden faces and the cropped ground contact are inferred. The scan near the center front (x 12–25, d 0–1) has a 62.18 m median; the model steps back sooner and simplifies the many small ledges. Figures and ornament abstracted, clock face unlettered. No flags, inscriptions, tenants or interior treatment. Projection and photo establish neither exact depths nor present conditions."
+}

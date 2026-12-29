@@ -1,0 +1,131 @@
+{
+  "bin": 1001227,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 11041252502,
+  "ring": [
+    [
+      -1050,
+      843
+    ],
+    [
+      -996,
+      754
+    ],
+    [
+      -1113,
+      684
+    ],
+    [
+      -1141,
+      729
+    ],
+    [
+      -1183,
+      704
+    ],
+    [
+      -1210,
+      747
+    ]
+  ],
+  "bbl": 1000800001,
+  "address": "195 Broadway, Manhattan",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:195_Bwy_south_sun_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2010-03-06",
+      "license": "CC0 1.0",
+      "sha256": "cc565ee17cd73486c9744e1dbbe77842afc1e935b078f635c6c908b6b6dc5430",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Eight stacked colonnades separated by strong continuous dark ledges with bright top edges. Set-back twin windows in tall shadowed openings, bronze bands, short lower pairs and swags above the lowest short openings. Three sets of four bays on Dey, divided by narrower paired recesses and deep piers. Broadway has four pairs between the near corner and a broad pier. Scaffold, neighboring building and crop hide the street level and much of Broadway."
+    }
+  ],
+  "fit": {
+    "grade": -0.68,
+    "ledge": 106,
+    "first": 10.65,
+    "supports": [
+      [
+        [
+          -1163,
+          766
+        ],
+        [
+          -1141,
+          729
+        ],
+        [
+          -1114,
+          746
+        ],
+        [
+          -1091,
+          708
+        ],
+        [
+          -1008,
+          757
+        ],
+        [
+          -1053,
+          832
+        ]
+      ],
+      [
+        [
+          -1115,
+          686
+        ],
+        [
+          -1095,
+          698
+        ],
+        [
+          -1106,
+          717
+        ],
+        [
+          -1126,
+          705
+        ]
+      ]
+    ],
+    "scope": "Only feature 11041252502. Ground wall planes and retail treatment retained; photographic reading begins at the first belt. Generated side and rear elevations. The hide_3d footprint 2780394652 remains hidden. The support outlines meet the lower edges of 1573673842 and 1573673822 at map y=114 m; those stacks are not rebuilt.",
+    "frame": "x along Broadway from the Dey corner, z positive outward. Heights in metres above a flat sidewalk. USGS NY_NewYorkCity EPT class-2 median 10.25 m, 237 returns at x=0–47 and z=1–7 (5th–95th: 10.07–10.33 m). Sparse Dey returns and a westward grade fall are not used for the datum.",
+    "roof": "Class-1 points more than 100 m above datum in the 1–3 m perimeter strip: Broadway x=2–45, 44 returns, median 105.96 m, 90th 110.77; Dey z=−80 to −6 and x=1–3, 64 returns, median 106.05 m, 90th 110.07. Modeled terrace 106 m with an approximate 110.54 m rim. The front inset at x=7–40, z=−25 to −8 has 217 returns above 100 m, median 117.37 m; the small rear stack region x=37–46 and z=−61 to −54 has 44, 90th 126.62 m. Separate map stacks of 120 and 129 m remain unchanged.",
+    "camera": "Project [x,tier,z,1] and divide by third row; tier=(height−10.65)/11.91875. Fit Dey corner belt intersections (16 points, median reprojection error 1.85 px, max 3.54 px), infer orthogonal Broadway direction assuming centered pinhole. Tier heights evenly interpolated from the first ledge estimate to 106 m.",
+    "projection": [
+      [
+        14.501105,
+        47.968983,
+        4.521659,
+        313.697569
+      ],
+      [
+        9.641988,
+        -66.458915,
+        -12.549792,
+        589.917474
+      ],
+      [
+        0.01293173,
+        0.19483916,
+        -0.01665627,
+        1
+      ]
+    ],
+    "controls": "Dey corner from base belt to crown, y pixels: 592,435,327,248,184,129,88,55,22. Rectified the two elevations, tightened near pair spacing, and raised the first sill. Dey’s first four pair sill centres read (265,556), (229,570), (198,583), (166,593); projected (267,558), (229,571), (196,583), (167,594). Broadway third tier reads (314,318), (349,335), (380,352), (411,369); projected (316,319), (351,337), (382,354), (412,369)."
+  },
+  "identity": "City record for BIN 1001227 on lot 1000800001: 195 Broadway, 1916, 29 stories, white granite and bronze. The Dey and Broadway corner is at (−475.22,381.54), southeast of the L-shaped footprint. The Commons view looks northwest from across those streets. The projected geotag (−467.22,412.48) lies southeast of the corner. Long Dey elevation on the left, short Broadway elevation on the right.",
+  "caveats": [
+    "Commons summary and EXIF both say 6 March 2010. The initial upload text instead says 6 February 2010.",
+    "Upper street elevations only. Broadway beyond the deep pier is inferred by reflection. Capital geometry, swags, depth, blind corners, irregular rim and roof supports are simplified. The camera model is approximate: the lowest visible Broadway pair misses by about 8 px. No entrance, shop or upper-stack reconstruction."
+  ]
+}

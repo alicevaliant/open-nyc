@@ -1,0 +1,143 @@
+{
+  "bin": 1034827,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 3170574640,
+  "ring": [
+    [
+      5393,
+      -11789
+    ],
+    [
+      5410,
+      -11819
+    ],
+    [
+      5397,
+      -11826
+    ],
+    [
+      5404,
+      -11839
+    ],
+    [
+      5329,
+      -11881
+    ],
+    [
+      5298,
+      -11824
+    ],
+    [
+      5370,
+      -11784
+    ],
+    [
+      5377,
+      -11798
+    ]
+  ],
+  "bbl": 1012710030,
+  "address": "7 West 55th Street, Manhattan",
+  "identity": "Fifth Avenue Presbyterian Church, central nave only. The stepped Fifth Avenue end lies between separately mapped towers. The tile also has a small detached polygon carrying the same feature ID; only the eight-corner ring is fitted.",
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. Metres along the Fifth Avenue front, positive inward depth.",
+    "ground": 17.79,
+    "grade": "Median of 57 class 2 returns 1–4 m outside the 15.61 m front. Thirds from south to north: 17.83, 17.82, 17.74 m. Flattened to the viewer sidewalk.",
+    "ridge": 30.543,
+    "axis": 6.694,
+    "drift": -0.009282,
+    "southSlope": 1.0269,
+    "northSlope": 1.00854,
+    "validation": "Joint soft-L1 fit (scale 0.1 m) to two planes meeting on a drifting horizontal ridge. Classes 1 and 17, −6 < x < 20.8 at 10 < depth < 40, and 1.7 < x < 14.2 at 2.3 < depth ≤ 10. Holding out floor(2 × depth) mod 5 = 0 leaves 1,944 training points; 481 tests, median absolute error 0.159 m and 468 within 0.50 m. Coefficients refit on all 2,425 returns. Tests the nave slopes, not the front coping, rear junction or tower heights.",
+    "south": "Class 1 returns project outboard of the West 55th side near inward depths 10, 20, 25, 30, 35 and 40 m. Model uses a 5.16 m bay rhythm from the first pier. Six bays inferred; only four read clearly. The outer eave and ridge are extrapolations of the sloping fit."
+  },
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Fifth_Avenue_Presbyterian_Church_(51396511760).jpg",
+      "credit": "Ajay Suresh (ajay_suresh)",
+      "date": "2021-08-21",
+      "license": "CC BY 2.0",
+      "size": [
+        500,
+        686
+      ],
+      "sha256": "e0b9b360be9db705b52de08fe1bc3eb499274b23c8a54ff906e19ae86a75fd7c",
+      "observed": "Viewed from the southeast. Brown masonry; steep front gable between unequal towers, tiny pinnacle and sloping bands. Small pointed traceried window above a patterned belt. Large wheel and narrow vertical lights within a pointed opening below it. One much larger central portal between dark side openings, projecting stone piers, steps and rails. The south wall shows a run of tall narrow paired lights between stepped buttresses, a pierced-looking upper band and a pale green roof. The near tower and wires interrupt the view. Commons capture date 21 August 2021; Flickr publication on 22 August.",
+      "frontControls": [
+        [
+          6.694,
+          31.523,
+          340,
+          312
+        ],
+        [
+          15.61,
+          23.64,
+          391,
+          398
+        ],
+        [
+          6.694,
+          0,
+          378,
+          658
+        ],
+        [
+          15.61,
+          0,
+          428,
+          650
+        ],
+        [
+          0,
+          23.64,
+          315,
+          365
+        ]
+      ],
+      "frontChecks": [
+        [
+          6.694,
+          28.32,
+          342,
+          336
+        ],
+        [
+          6.694,
+          21.25,
+          349,
+          402
+        ],
+        [
+          10.324,
+          15.58,
+          374,
+          464
+        ],
+        [
+          10.324,
+          9.93,
+          379,
+          529
+        ],
+        [
+          6.694,
+          8.22,
+          374,
+          547
+        ],
+        [
+          3.064,
+          15.58,
+          334,
+          455
+        ]
+      ],
+      "reading": "[x, height in metres, u, v in preview pixels from top left]. Least-squares planar perspective based on the estimated coping peak, north shoulder, feet on axis and north seam, and obscured south course end. Compared packed window outlines with the photograph. Raised the small opening apex from 27.86 to 28.32 m (7.35 to 3.79 px miss), raised the main one from 21.06 to 21.25 m (4.16 to 2.93 px), lowered the sill and lowered the projecting porch apex from 8.62 to 8.22 m. Final checks: small and large apex, right spring, right sill, porch apex, left spring. Residuals 3.79, 2.93, 3.23, 5.50, 6.71 and 4.02 px. The porch projects out of this plane. These approximate controls are not independent metrology."
+    }
+  ],
+  "caveats": "Partial study of the nave, not the whole church. The two towers, their upper parts, the rear wings and a separate small ring sharing the nave feature ID remain map geometry. They do not reproduce the photographed spires. Stepped masses near the rear junction are not attributed to the nave. Unseen walls plain. Mullion count, tracery, colors, porch and buttress depths, side repeats, doors and stair detail are interpretations. The near tower, banners, vehicles and pedestrians hide parts of the openings. Temporary signs, banners and cables omitted."
+}

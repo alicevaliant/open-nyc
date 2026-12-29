@@ -1,0 +1,52 @@
+{
+  "bin": 1003374,
+  "tile": [
+    4824,
+    6160
+  ],
+  "feature": 3853073362,
+  "ring": [
+    [
+      967,
+      407
+    ],
+    [
+      978,
+      456
+    ],
+    [
+      1043,
+      447
+    ],
+    [
+      1033,
+      398
+    ]
+  ],
+  "bbl": 1002790025,
+  "address": "32 James Street, Manhattan",
+  "identity": "St. James’ Roman Catholic Church. Commons identifies the church and Manhattan. James Street follows the 22.73 m west face of this east-running nave, matching the gable and north flank visible from street left. City BIN, lot and 32 James Street address match; only the largest rendered ring is fitted.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:St-james-church.jpg",
+      "credit": "Dmadeo",
+      "date": "2007-07-20",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        750,
+        562
+      ],
+      "sha256": "137ad7b711518420d5bd0d1066641148b9c296b1fb290a6f3ffaebcf4a1d0e58",
+      "observed": "Warm light pediment with cross, layered horizontal and sloping trim. Two freestanding fluted columns and four square pilasters. Three doors above a wide stair; recessed middle. Side bays have slender high windows over rectangular tablets, paneled doors with transoms and decorated heads. Three tall subdivided windows visible on the darker side wall at left."
+    }
+  ],
+  "fit": {
+    "datum": "USGS NY_NewYorkCity EPT; metres above median 4.83 m of 91 class 2 returns 1–6 m in front of the 22.73 m wall. Range 4.54–5.22 m; constant viewer grade -0.68 m.",
+    "roof": "In James Street coordinates u from street left, d into the lot, distances in m. Sample 8<d<28, with 1<u−0.085d<10.7 left and 12<u−0.085d<21.7 right. Robust soft-L1 (0.1 m) on odd floor(d) strips, 259/252 returns. h=13.806+0.3026u−0.02113d and 20.387−0.29514u+0.02968d. On even strips median absolute errors 0.079/0.053 m and 257/261, 257/262 within 0.5 m. Intersect near u=11.01+0.085d. Extrapolate to ends; no test of the pediment or tower with these planes.",
+    "front": "Project outer cornice and estimated grade between corners [327,47], [651,255], [667,549], [329,594] (preview pixels clockwise, starting top left) to 22.73 × 13.75 m. Near upper opening at [386,208] to sill [391,313] reads 10.15 to 7.24 m; head and sill adopted 10.08 and 7.11. Near door hood [397,383] 5.34 m; threshold [399,548] 0.95 m, central [535,536] 1.00 m. Two column foot readings [520,535] and [572,535] at u≈9.24 and 13.06; shafts regularized about midpoint. Crossbar [529,41] reads 19.14 m with returns at 19.02–19.20 m near front. Recess, return spacing, stepped trim and small relief are estimates, not a camera calibration."
+  },
+  "caveats": [
+    "Steep oblique view. Feet partly cropped, shadow and lamppost obscure detail. Use approximate symmetry; ignore text, fences and street furniture. The camera does not constrain the rear or other side. Not a claim of current condition.",
+    "Separate central feature 3853073232 left generated (median 18.17 m from 63 returns over u 9–14 m and depth 1.6–6.7 m); two 3853073140 rear pieces remain generated. Their original 8 m map tags receive a 17.8 m city height override, likely too tall. Hidden 2780795850 is not built."
+  ]
+}

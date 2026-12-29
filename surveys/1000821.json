@@ -1,0 +1,188 @@
+{
+  "bin": 1000821,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 2761970022,
+  "ring": [
+    [
+      -1373,
+      2150
+    ],
+    [
+      -1280,
+      2145
+    ],
+    [
+      -1282,
+      2115
+    ],
+    [
+      -1286,
+      2116
+    ],
+    [
+      -1287,
+      2104
+    ],
+    [
+      -1324,
+      2106
+    ],
+    [
+      -1325,
+      2092
+    ],
+    [
+      -1364,
+      2091
+    ]
+  ],
+  "bbl": 1000250001,
+  "address": "55 Broad Street, Manhattan",
+  "identity": "Bundled city footprint BIN 1000821, lot 1000250001, 55 BROAD ST (1968; 30 floors; 122.4 m). Feature 2761970022 is the 123 m part within two L-shaped setbacks. The Commons caption specifies 55 Broad at Beaver; the construction board at lower left repeats the address. Both the Broad and Beaver faces and two successive steps are visible from the intersection. The file geotag projects to (-608.37, 1011.94), east of that corner on a different footprint; it is not used to recover the view.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:55_Broad_Street,_New_York,_2024_construction_looking_up,_corner_of_Broad_and_Beaver.jpg",
+      "credit": "SnowFire",
+      "date": "2024-05-03",
+      "license": "CC BY 4.0",
+      "sha256": "623d265bb287bf0163007ff78819dc61d1a60540cd72b98cfec4272e365bdee3",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Pale narrow vertical ribs continue through a high band of dark apertures under a thin light lip. Below a blind belt, bright blue-white glazing alternates with grey spandrels and narrow black sills. Ribs flank the dark southwest corner. The two lower tiers obscure the foot of this grid. Protective netting at the roof and a construction board below."
+    }
+  ],
+  "fit": {
+    "crown": 124.14,
+    "firstSill": 107.09,
+    "pitch": 3.48,
+    "beaver": {
+      "bays": 27,
+      "margin": 0.36,
+      "matrix": [
+        [
+          5.0476923,
+          1.9821508,
+          70.3692709
+        ],
+        [
+          4.0607247,
+          -1.6363754,
+          206.1361613
+        ],
+        [
+          0.004807,
+          0.0069132,
+          0.2570313
+        ]
+      ],
+      "marks": [
+        [
+          0,
+          0,
+          288,
+          35
+        ],
+        [
+          4,
+          6,
+          314,
+          107
+        ],
+        [
+          9,
+          11,
+          351,
+          192
+        ],
+        [
+          16,
+          14,
+          402,
+          273
+        ],
+        [
+          22,
+          11,
+          425,
+          261
+        ],
+        [
+          26,
+          6,
+          426,
+          220
+        ]
+      ]
+    },
+    "broad": {
+      "bays": 17,
+      "margin": 0.68,
+      "matrix": [
+        [
+          -0.610146,
+          1.9789451,
+          69.3998511
+        ],
+        [
+          5.416591,
+          -1.6537466,
+          204.9334422
+        ],
+        [
+          0.0074743,
+          0.006954,
+          0.2478155
+        ]
+      ],
+      "marks": [
+        [
+          0,
+          12,
+          276,
+          148
+        ],
+        [
+          3,
+          10,
+          262,
+          148
+        ],
+        [
+          7,
+          6,
+          248,
+          135
+        ],
+        [
+          11,
+          12,
+          225,
+          232
+        ],
+        [
+          14,
+          10,
+          217,
+          223
+        ]
+      ]
+    },
+    "scope": "Partial: upper tower only, Beaver (south) and Broad (west) street walls above the inner shoulder.",
+    "method": "Rectified the two fields separately, then refit projected lines to the repeated bright ribs and dark sill minima to remove apparent changes in pitch. 27 south and about 17 west intervals. The cap is about 4.9 pitches above the first dark sill. A camera centred on the 500 × 667 preview with ~500 px focal length and 1.68 m eye gives 3.46–3.49 m per pitch from the laser crown and vertical convergence. Use 3.48 m, continuing 18 rows down to the retained shoulder, clipping the last. The vertical scale and far edge counts are estimates.",
+    "controls": "Matrices take [metres from southwest corner along wall, height above grade, 1] to preview homogeneous pixels, ignoring relief. Marks are [bay from corner, row down from uppermost sill, u, v] zero-based at local dark minima near predicted sill centres. Placement checks, not an independent calibration."
+  },
+  "roof": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "Metres from southwest tower corner, x along Beaver to the right, d perpendicular into plan. Elevations before grade subtraction.",
+    "grade": "Class 2 at x < 0 or d < 0 in the 10 m expanded bounding box: 73 returns, median 3.38 m (quartiles 3.28, 3.48). Proxy: no direct control under the tower.",
+    "rim": "Inside successive 2 m x strips from 0 to 42 m, −0.25 < d < 1.5 and elevation > 100 m, median of 21 strip 90th percentiles 127.524 m; median absolute deviation 0.173 m. This estimates the upper screen edge, 124.14 m above grade, not a flat roof or the highest fitting.",
+    "levels": "Above 100 m, 10th percentiles for d 0–18 at x 5–14 (251 returns) and x 14–41 (740) are 118.89 and 122.11; lower deck and eastern deck simplified to 115.51 and 118.8 above grade. The central raised area x 18–36, d 8.5–17.5 has 173 returns; holding out (floor(2x)+2 floor(2d)) mod 5 = 2 gives training median 125.59, median absolute error 0.09 m, 27/36 within 0.5 m. Mixed clusters x 6–12, d 5–14 and x 18–36, d 4–8 have medians 127.43 (61) and 127.17 (124); approximate boxes only.",
+    "retained": "The lower part outside the tower at x 1–38, d −4 to −1, elevation >40 m, gives 174 returns, median 45.42 m (about 42 m above grade). Both setbacks remain map heights, not a match to the scan."
+  },
+  "caveats": "Map features 2761969972 and 2761970002 (28 and 48 m) remain generated, including their façades and any entrances. The hidden 5 m footprint is not a rendered part. The photograph shows construction in May 2024; no assumption that the scan, the 1968 city record or the current roof and glazing describe this same condition. Netting and signs omitted. Lower rows behind the setbacks, vent detail, finish and rib depths inferred. Unseen returns receive mass and coursing only; rooftop equipment, low deck extents and step boundaries simplified. Geotag conflict noted above."
+}

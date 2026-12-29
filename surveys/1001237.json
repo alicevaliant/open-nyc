@@ -1,0 +1,52 @@
+{
+  "bin": 1001237,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 11041300002,
+  "ring": [
+    [
+      -1129,
+      453
+    ],
+    [
+      -1099,
+      472
+    ],
+    [
+      -1073,
+      431
+    ],
+    [
+      -1103,
+      412
+    ]
+  ],
+  "bbl": 1000880010,
+  "address": "30 Vesey Street, Manhattan",
+  "identity": "The Library of Congress identifies the Church and Vesey corner in 1911. St Peter’s to the left and 20 Vesey’s three bow fronts to the right fix the orientation. Map numbers 73 and 30 are inside the Church and Vesey edges respectively. City record BIN 1001237, BBL 1000880010, 1911, 18 floors. Matched the visible ground part 11041300002, not the suppressed duplicate 2779047552 or the roof structure 3775754582.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Underwood_Building,_Church_%26_Vesey_Sts._LCCN00652421.jpg",
+      "credit": "Irving Underhill, Library of Congress, cph.3c26729",
+      "date": "1911",
+      "license": "Public domain (Public Domain Mark 1.0)",
+      "sha256": "0a1ef0bf7babb8f60d86aae86fb7e2a7d47621faf916f419b2724e4aac4d90da",
+      "size": [
+        500,
+        620
+      ],
+      "observed": "Five paired bays on Church and three on Vesey. Eleven repeated stories between belt courses. Three decorated rows above the upper belt, the highest with paired arches, then a deep cornice and attic. Tall pale piers at the base, a hood over the middle Vesey entrance and a continuous row above the base cornice. Foreground roofs obscure feet and the street plane."
+    }
+  ],
+  "fit": {
+    "scope": "Two street elevations from the 1911 print, with the deck set by laser measurements. The back walls are plain.",
+    "photo": "Rectified separate planes to the 63 m cornice. Approximate pixel corners clockwise from top left: Church (168,145), (224,142), (222,514), (166,458); Vesey (224,142), (296,142), (301,488), (222,514). The foot line is extrapolated behind roofs. Correcting both outer feet brought the base courses closer to level. Reprojected axes and courses, moving paired Vesey bays to 5 m spacing and Church to 4.2 m. Adjusted the eleven shaft sills from 13.1 + 3.52i to 13.52 + 3.50i m. The middle pair at each elevation anchors the grid. Openings vary by side; exterior masonry and spandrel relief depths are estimates.",
+    "laser": "USGS returns, metres from the west end of the 16.07 m Vesey elevation, depth north along Church. Class 2 at x 0–16.07, 1–6 m in front: median 8.33 m (45 points), versus 8.085 m on Church (24 at depth 1–20, x −4 to −1); flatten to the Vesey walk. Class 1, x 0.8–14, depths 0.5–3 and 18.5–20.5: 48 and 33 points, medians 65.89 and 65.92 m above grade. Withhold metre cells where (floor(x) + 3 floor(depth)) mod 5 = 1: remaining median 65.89, median absolute error 0.04, all 14 within 0.5 m. Vesey cornice: 17 returns 1.1–2.4 m out at x 1–14, median 63 m. The centre rises higher: 97 points x 4–11, depth 5–16, median 71.64, 90th percentile 74.33. Retain the generated 66–73 m part, joining it to the 65.9 m deck by a short inset plinth."
+  },
+  "caveats": [
+    "Historical elevation, not present-day verification. The modern laser cornice height and deck constrain the fit but not individual windows or base details. The pitched rooftop in the print is not reproduced; the existing upper part differs.",
+    "The photograph is monochrome; colours, recesses, blind positions, transoms and obscured base are inferred. The bottom 4.45 m of the Vesey face stays flush behind both separate storefronts. The historical hood is omitted. No new signs, interiors or independent reconstruction of the unseen sides."
+  ]
+}

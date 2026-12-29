@@ -1,0 +1,149 @@
+{
+  "bin": 1079146,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 2147880650,
+  "ring": [
+    [
+      -262,
+      103
+    ],
+    [
+      -295,
+      83
+    ],
+    [
+      -301,
+      92
+    ],
+    [
+      -316,
+      83
+    ],
+    [
+      -322,
+      79
+    ],
+    [
+      -316,
+      69
+    ],
+    [
+      -350,
+      48
+    ],
+    [
+      -382,
+      98
+    ],
+    [
+      -405,
+      138
+    ],
+    [
+      -371,
+      159
+    ],
+    [
+      -364,
+      148
+    ],
+    [
+      -342,
+      161
+    ],
+    [
+      -359,
+      189
+    ],
+    [
+      -325,
+      210
+    ],
+    [
+      -308,
+      182
+    ],
+    [
+      -288,
+      195
+    ],
+    [
+      -294,
+      205
+    ],
+    [
+      -259,
+      226
+    ],
+    [
+      -221,
+      166
+    ],
+    [
+      -223,
+      165
+    ],
+    [
+      -205,
+      136
+    ],
+    [
+      -240,
+      115
+    ],
+    [
+      -246,
+      125
+    ],
+    [
+      -250,
+      123
+    ],
+    [
+      -268,
+      112
+    ]
+  ],
+  "bbl": 1001220001,
+  "address": "52 Chambers Street, Manhattan",
+  "identity": "Tweed Courthouse, city footprint BIN 1079146, lot 1001220001 on Chambers Street. The Commons view from the east looks across a projecting three-bay end, a two-bay link set back about 5 m, the four-column central projection and a repeated pair of wings. These steps match the north outline, not the deep southern projection. Laser returns locate a broad rising approach on its centerline.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Tweed_Courthouse.jpg",
+      "credit": "Upstateherd",
+      "date": "2012-10-21",
+      "license": "CC BY-SA 4.0",
+      "sha256": "67c47527e5d040accf904756067d9a99bccaabf9621ade33636fb8eb02f29abd",
+      "size": [
+        960,
+        720
+      ],
+      "observed": "Pale, warm masonry. At left three gridded basement panes set in rustication; three tall windows above with segmental hoods and short balustrades; three more with straight caps above. Pilasters rise to stacked bands and bracketed cornice. Two plainer axes in the recessed link. Four finely striped shafts with foliate capitals carry a triangular pediment above a shadowed entry. Wide stair in two flights, heavy side walls. Right-hand windows partially hidden by lamppost and cars."
+    }
+  ],
+  "fit": {
+    "base": 5.25,
+    "upper": 17.68,
+    "pavilionAxes": [
+      3.25,
+      8.98,
+      14.82
+    ],
+    "columns": [
+      1.52,
+      6.28,
+      11.16,
+      15.92
+    ],
+    "projection": "Rectify left pavilion using approximate corners TL,TR,BR,BL (199,4),(453,144),(436,565),(150,578) to 18.5 × 23.78 m. Middle centers (227,354),(317,365),(401,384) yield x 2.97,8.45,14.78 m. Upper (244,205),(331,231),(403,263) give 3.29,8.85,14.47. Regularize shared axes to within 0.55 m. Plinth at (230,447) gives 5.29 m; estimated middle sill/head 7.43/11.17 m, upper 14.38/17.89 m. Above plinth compress to fit retained 17 m seam; not a full-height match.",
+    "lidar": "USGS NY_NewYorkCity: x along first edge and z out. Class 2, x−30:47 z1:8, 448 ground returns median 12.16 m. Class 1 high returns (>30 m) x−28:−13 z−5:−1, 109 median 35.94 (IQR 35.68–36.34), z−9:−5 100 median 36.72. Roof slopes above mapped 20 m stack; not the 17 m nominated part. Low class 1 (<21 m) x2:15 z−4:−3: 9 median 17.41; z2:3: 27 median 14.77. Model uses +5.25 m landing and +2.625 intermediate. Sidewall levels approximated from stair-edge returns around 15.33 and 17 m."
+  },
+  "caveats": [
+    "Only ground part 2147880650 and its Chambers Street elevation. Retain upper map rings 2147917390, 10162461990, 2147917442 and clipped copies in 4823/6159. Hidden 5752139482 remains suppressed. The measured outer roof is about 23.8 m above the sidewalk, higher than the generated wing. The pediment, rooftop balustrade and full cornice are not reconstructed.",
+    "Base and stair levels anchored to laser returns. Upper window courses compressed, right wing and partly hidden link openings inferred from the clearer east end. Depths, capitals, carving and colors simplified. Side and rear walls massing only. No lamps, railings or trees added. One arched doorway is legible; its repetition, panels, stair width and columns in depth are inferred.",
+    "2012 photo uploaded in 2017. No claim on current condition."
+  ]
+}

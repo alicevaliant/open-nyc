@@ -1,0 +1,100 @@
+{
+  "bin": 1001024,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 2780422262,
+  "ring": [
+    [
+      -1354,
+      1414
+    ],
+    [
+      -1401,
+      1485
+    ],
+    [
+      -1333,
+      1531
+    ],
+    [
+      -1287,
+      1467
+    ]
+  ],
+  "bbl": 1000460003,
+  "address": "100 Broadway, Manhattan",
+  "identity": "100 Broadway in both Commons description and city tax-lot match. Broadway runs parallel to the 38.54 m western edge, with the narrow Pine Street separation to the left and an abutting tall neighbour to the right as viewed across Broadway. The upper study concerns that front of the ground-based shell only.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:100_Broadway_IMG_9055.JPG",
+      "credit": "Gryffindor",
+      "date": "2010-05-15",
+      "license": "CC BY-SA 3.0",
+      "sha256": "789ba51add59e564d70cd76ed944816587ae97d3212c1b08ca3a968e9c805f27",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Looking sharply upward: pale stone with emphatic horizontal joints, rectangular dark sashes and alternating belt courses. Eleven window stacks, eleven repeated shaft rows between the lower sculptural stage and upper frieze. Five pale standing reliefs clearly visible between larger lower openings; pole hides the left end. Two pairs of supports overlap the top shaft row. Projecting upper bands, a high pilastered arcade with dark curved heads and deep cornice with close-set rectangular blocks. Only tops of scroll capitals enter the bottom edge. No street entrance in frame. Date from EXIF, description gives year only."
+    }
+  ],
+  "fit": {
+    "plane": "Front x across Broadway face, h above grade, both in metres. Perspective corrected first from upper and lower windows, then re-sheared using shaft axes instead of the projecting cornice. Relative heights scaled within the measured ledge height, not a floor survey.",
+    "image": [
+      [
+        156.39,
+        183.74
+      ],
+      [
+        413.2,
+        97.4
+      ],
+      [
+        382.77,
+        457.37
+      ],
+      [
+        86.42,
+        501.81
+      ]
+    ],
+    "metres": [
+      [
+        5.255,
+        66.9
+      ],
+      [
+        36.785,
+        66.9
+      ],
+      [
+        29.779,
+        17.65
+      ],
+      [
+        12.262,
+        17.65
+      ]
+    ],
+    "shaftCentres": [
+      17.59,
+      22.46,
+      27.36,
+      32.36,
+      37.36,
+      42.27,
+      47.18,
+      52.18,
+      57,
+      61.73,
+      66.55
+    ],
+    "check": "Shaft overlay at h=22.46 gives middle three centers (156,432), (206,423), (259,413), within the photographed panes. Projecting the five visible relief axes at h=13.9 gives (93,555), (151,549), (212,542), (279,534), (351,526) vs about (90,557), (144,550), (207,542), (278,532), (353,522). Widened the sculptural-stage windows and offset them 0.15 m right after overlay; first shaft row shortened. Trim depths and heights above the high arcade less constrained.",
+    "roof": "USGS laser metres. Median of 65 class 2 sidewalk points 11.06 (4<x<33, 1.5–4 m out). At 5<x<32 the 28 class 1 points 0–1 m back have median 102.775, versus 101.84 for 29 points 1–3.5 m back. At 6<x<30, 6–12 m back, 63 returns have median 109.54: retained setback, not the street cornice. Cap at the front rim 91.68 m over grade to meet the y=91 map setback; interior terrace simplified about 0.9 m high."
+  },
+  "caveats": [
+    "Partial Broadway upper elevation. The reported 23 floors and 99.6 m record concern the whole building, not the counted window bands. Upper parts 3745289562 and 3745289572 remain generated; no extra tower. The unseen base below the capitals and other walls use generic map styling. No entrance, tenant or current-use claim. Relief and ornament are simplified silhouettes; a sixth lower figure obscured by the pole is inferred by spacing, and the far edges and return sides are unmeasured."
+  ]
+}

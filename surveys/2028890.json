@@ -1,0 +1,199 @@
+{
+  "bin": 2028890,
+  "tile": [
+    4830,
+    6152
+  ],
+  "feature": 2418158100,
+  "ring": [
+    [
+      27088,
+      -29473
+    ],
+    [
+      27110,
+      -29481
+    ],
+    [
+      27134,
+      -29487
+    ],
+    [
+      27162,
+      -29489
+    ],
+    [
+      27181,
+      -29486
+    ],
+    [
+      27177,
+      -29510
+    ],
+    [
+      27150,
+      -29506
+    ],
+    [
+      27149,
+      -29515
+    ],
+    [
+      27109,
+      -29510
+    ],
+    [
+      27111,
+      -29501
+    ],
+    [
+      27084,
+      -29497
+    ]
+  ],
+  "bbl": 2039300059,
+  "address": "1985 Westchester Avenue, Bronx",
+  "identity": "1985 Westchester Avenue, BBL 2039300059 and BIN 2028890 match the Bronx library map point and the city footprint. The sole rendered part is the high recessed hall. The photo names Parkchester Library; the geotag is on its street side (x 12.8, d −17.3 m) and the high wall sweeps back behind the lower curved apron as in the scan.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:NYPL_Bronx_Parkchester_Library_IMG_7031_HLG.jpg",
+      "credit": "Hugo L. González",
+      "date": "2019-06-15",
+      "license": "CC BY-SA 4.0",
+      "sha256": "2363b8d0c58774b72f4d7c224373fefbfac5cfc77c0b21c00fea29cc18595329",
+      "size": [
+        960,
+        720
+      ],
+      "observed": "Through trees, behind the brick entry yard and low sweeping parapet, the taller hall has a pale square grid, two pink bands, cool glass in a narrow white frame, a longer two-pane drop near the gate axis, a rose-bordered round opening to the right and a dark strip of horizontal blades below a pale coping. Much of the west half is cropped. The foreground parapet hides the foot of the high wall and the bottom of the round light.",
+      "marksPx": [
+        [
+          17.7,
+          6.54,
+          179,
+          227
+        ],
+        [
+          21.5,
+          5.89,
+          289,
+          254
+        ],
+        [
+          22.5,
+          5.89,
+          317,
+          256
+        ],
+        [
+          23.9,
+          7.65,
+          354,
+          211
+        ],
+        [
+          25.3,
+          7.65,
+          388,
+          212
+        ],
+        [
+          29.5,
+          7.65,
+          494,
+          218
+        ],
+        [
+          30.9,
+          7.65,
+          524,
+          220
+        ],
+        [
+          33.7,
+          7.65,
+          588,
+          221
+        ],
+        [
+          33.7,
+          6.54,
+          588,
+          246
+        ],
+        [
+          37.2,
+          7.5,
+          668,
+          227
+        ],
+        [
+          38.09,
+          6.61,
+          686,
+          246
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "reference": [
+      [
+        27090,
+        -29453
+      ],
+      [
+        27185,
+        -29466
+      ]
+    ],
+    "frame": "x east along the street chord in reference, d inward in metres. USGS NYC lidar levels 0–8. Median of 90 class 2 ground returns 1–6 m out from the chord: 8.465 m (P10–90 8.26–8.67); grade rises east.",
+    "roof": 8.955,
+    "roofCheck": "808 returns 1 m inside nominated ring. Fit median to 643, check 165 in squares with (floor(x/2)+2 floor(d/2)) mod 5 = 0: median absolute error 0.03 m, 162 within 0.5 m. High returns start about 1 m forward of some mapped facets. Keep the ring; estimate coping at 9.5 m from photo, not roof median.",
+    "axes": [
+      9.3,
+      33.7
+    ],
+    "drop": [
+      20.5,
+      21.5,
+      22.5
+    ],
+    "roundel": 37.2,
+    "sash": [
+      9.3,
+      10.75,
+      12.1,
+      13.5,
+      14.9,
+      16.3,
+      17.7,
+      19.1,
+      20.5,
+      21.5,
+      22.5,
+      23.9,
+      25.3,
+      26.7,
+      28.1,
+      29.5,
+      30.9,
+      32.3,
+      33.7
+    ],
+    "camera": [
+      15.8632,
+      -16.2242,
+      1.7901,
+      24.56172,
+      0.28226,
+      -0.97559,
+      784.7621
+    ],
+    "projection": "Camera x,d,height, turn right from inward normal, tilt up, image roll clockwise (degrees), focal pixels, principal point (480,360). Approximate pose fitted to foreground gate, hall cap line and axis, using geotag and 28 mm-equivalent metadata as priors. marksPx: x,height,u,v projected at wall plane, not glazing recess. Overlaid the stepped light, crown and roundel; these are placement controls, not independent validation."
+  },
+  "caveats": [
+    "Only the high hall is modeled. The full envelope 2818486322 is suppressed by the map; its low front, gated court, brick entry and rear addition are absent. Do not read the blank lower closure as a street facade.",
+    "Ribbon extent and spacing at west end, obscured pane divisions, full shape of round light, depths, rear and parapet details inferred. No rooftop equipment or interior."
+  ]
+}

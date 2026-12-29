@@ -1,0 +1,147 @@
+{
+  "bin": 3250346,
+  "tile": [
+    4824,
+    6161
+  ],
+  "feature": 142185420,
+  "bbl": 3001190043,
+  "ring": [
+    [
+      3172,
+      4132
+    ],
+    [
+      3171,
+      4166
+    ],
+    [
+      3173,
+      4167
+    ],
+    [
+      3175,
+      4171
+    ],
+    [
+      3179,
+      4171
+    ],
+    [
+      3181,
+      4167
+    ],
+    [
+      3222,
+      4169
+    ],
+    [
+      3221,
+      4182
+    ],
+    [
+      3275,
+      4184
+    ],
+    [
+      3276,
+      4163
+    ],
+    [
+      3280,
+      4163
+    ],
+    [
+      3281,
+      4141
+    ],
+    [
+      3277,
+      4141
+    ],
+    [
+      3278,
+      4125
+    ],
+    [
+      3258,
+      4125
+    ],
+    [
+      3258,
+      4121
+    ],
+    [
+      3224,
+      4120
+    ],
+    [
+      3223,
+      4134
+    ]
+  ],
+  "address": "223 Jay Street, Brooklyn",
+  "identity": "Saint James Cathedral, Jay Street between Chapel Street and Cathedral Place. City footprint BIN 3250346 and BBL 3001190043; the photo shows Jay St, the west-facing three doors and the north arcade. Crossing roof and central belfry match the isolated cruciform footprint and laser profile.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:James_Cathedral_north_jeh.jpg",
+      "date": "2010-05-30",
+      "license": "CC0 1.0",
+      "credit": "Jim.henderson, Wikimedia Commons",
+      "sha256": "317903cb5accd247b9fffd8f9708d79227b91ee3b3d8bc1a721822b2943922a2",
+      "size": [
+        960,
+        1142
+      ],
+      "observed": "From northwest: three wood double doors in pale square surrounds, center crest and lamps, ashlar-like base courses, a round-headed window between two flat heads, central pediment, niche, green and cream bell stages with triple vents and a domed lantern and cross. Four tall arched bays at least partly visible on the north nave wall."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "Metres south from the first Jay Street corner, depth east into church. Heights above median of 29 class-2 samples x 0–15, depth −8 to −2 m. Viewer grade −0.68.",
+    "ground": 16.14,
+    "eave": 12.25,
+    "naveRidge": 17.05,
+    "crossingRidge": 16.85,
+    "rearWings": [
+      8,
+      4.7
+    ],
+    "spire": 30.95,
+    "roof": "Front side strips x 0–4 and 11–15, depth −0.7..0.3: medians 12.25 and 12.26 m above grade for high returns. Highest return x 7.52 d 2.92; dense ledges near 21.5 and 25 m. Wing backs d 40–46, x −5..0 and 16..21 medians 7.97 and 4.68 m. Packed top vs returns above 27 m datum: median absolute difference 0.114 m on 573 nave points (x 1..14.5, d 8..21), 0.154 m on 1091 transept points (x −4.5..20, d 24..37); not a holdout.",
+    "frontCornersPx": [
+      [
+        267,
+        1058
+      ],
+      [
+        671,
+        1020
+      ],
+      [
+        646,
+        655
+      ],
+      [
+        268,
+        565
+      ]
+    ],
+    "registration": "Planar rectification at 15.395 × 12.25 m, approximate depth projection fitted to belfry return, cross and side eave. Packed mesh overlay led to lowering arch spring 9.37→9.02 m. Left spring mark (459,721) vs (459,716); outer window upper lefts (329,686), (578,723) vs (329,680), (578,722); cross top (418,107) vs (419,113).",
+    "portalCenters": [
+      2.8,
+      7.85,
+      12.6
+    ],
+    "windowCenters": [
+      2.74,
+      7.63,
+      12.49
+    ],
+    "buffer": "Feature 2418237040 on 4824/6160 repeats the same 18 m shell clipped at grid z=4160. Eight vertices coincide; cut points round outward by less than one grid unit. Exact clip only suppressed in Illustrated, Geometry retains both."
+  },
+  "caveats": [
+    "2010 view, not a present-day condition survey. Oblique view and relief limit rectification. South openings extrapolate from visible north return. Transept and rear finishes schematic, fence and garden omitted.",
+    "Dome, finials, niche figure and other carving simplified. Within x 5.5..10, d 0.4..4.9 the packed top differs from 151 laser returns above 34 m datum by median absolute 0.65 m; lower stage hits also occur. A parked van partly screens right-hand doors."
+  ]
+}

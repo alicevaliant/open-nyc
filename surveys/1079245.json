@@ -1,0 +1,130 @@
+{
+  "bin": 1079245,
+  "tile": [
+    4824,
+    6159
+  ],
+  "feature": 33574330,
+  "ring": [
+    [
+      932,
+      -145
+    ],
+    [
+      928,
+      -188
+    ],
+    [
+      874,
+      -182
+    ],
+    [
+      875,
+      -151
+    ],
+    [
+      877,
+      -151
+    ],
+    [
+      879,
+      -139
+    ]
+  ],
+  "bbl": 1001640037,
+  "address": "25 Mott Street, Manhattan",
+  "identity": "Church of the Transfiguration. Commons identifies address and church; the Mosco plaque and matching street corner establish the south return. Both ground parts match BIN and lot. Fit only the six-cornered 17 m map part, not the overlapping tower.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Church-of-transfiguration-25-mott.jpg",
+      "credit": "Americasroof",
+      "date": "2009-04-03",
+      "license": "CC BY 3.0",
+      "size": [
+        960,
+        1102
+      ],
+      "sha256": "8b183c35a39a73624d5ac39215edd31243329483e0659dfde90214bcd3f87c8a",
+      "observed": "View from the southeast at Mosco Street. Three pointed arches above the canopies, tall tracery with roundels over paired lights. Brown corner strips, contrasting window surrounds, rusticated gray field and deep corbelled cornices. Raking molding returns into central belfry with green metal roof. Shorter dark-red hood at left, longer canopy and street furniture crossing right entry. Three very tall south windows in view. Commons description dated April 3; camera EXIF April 2, uploaded April 4.",
+      "controlsPx": [
+        [
+          395,
+          520
+        ],
+        [
+          851,
+          700
+        ],
+        [
+          914,
+          1071
+        ],
+        [
+          421,
+          1150
+        ]
+      ],
+      "controlsCheck": [
+        [
+          3.43,
+          11.37,
+          523,
+          598
+        ],
+        [
+          15.06,
+          11.37,
+          800,
+          702
+        ],
+        [
+          3.43,
+          5.7,
+          541,
+          842
+        ],
+        [
+          15.06,
+          5.7,
+          827,
+          880
+        ],
+        [
+          3.43,
+          4.72,
+          544,
+          889
+        ],
+        [
+          2.48,
+          7.93,
+          500,
+          737
+        ],
+        [
+          4.38,
+          7.93,
+          564,
+          748
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "ridge": 9.08,
+    "peak": 16.4,
+    "slope": 0.475,
+    "laser": "USGS NY_NewYorkCity EPT levels 0–8. From the south Mott corner, x goes along the front to the north; d runs inward. Median of 62 class-2 points at 0 < x < 19.546, 0.7–6 m outside: 10.44 m, 10th–90th percentiles 10.20–10.58. Adopt one sidewalk plane. Roof classes 1 and 17, d 1.2–23.6, omitting x 5.55–13.1 where d ≤ 7.4. Robust plane slopes +0.480 and −0.475 on x 0.55–8.8 and 9.6–17.7 respectively, reserving strips floor(d) mod 5 = 2. Rounded symmetric gable against all 509 and 525 selected returns has median absolute errors 0.07 and 0.12 m. Reference strips (119 and 122) have medians 0.07 and 0.13 m, all within 0.5 m; not independent validation of edge positions. South-to-north roof extent in the scan appears about a metre narrower than the map at the north edge. Extend to mapped eave. In x 6–12.5, d 0–6.6, maximum 34.90 m is on the tower, not the nave.",
+    "axes": [
+      3.43,
+      15.06
+    ],
+    "sideDepths": [
+      4.35,
+      9.6,
+      14.85
+    ],
+    "projection": "Photo controls clockwise from the left eave to inferred grade, using an 18.5 × 12.1 m wall from the laser eaves rather than stretching to the full 19.55 m map width. Check tuples [x, height, u, v] on the two exposed wings. Mosco heads near [276,611], [149,664], [48,711]; approximate perspective fit with equal intervals and common spring height."
+  },
+  "caveats": "Nave only. Feature 2478429440 remains generated, including its vertical shaft in the central bay, not a fitted entry or steeple. Rear and north elevation unobserved. South depths estimated; no repeat beyond the crop. Uncertain foot of wall, trim profiles, radii, color, glass and obscured doors. Hoods reduced to short projections over the two flanking openings. Date differs by one day between Commons and EXIF."
+}

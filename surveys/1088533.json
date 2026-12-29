@@ -1,0 +1,138 @@
+{
+  "bin": 1088533,
+  "bbl": 1008077502,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 524889980,
+  "ring": [
+    [
+      2760,
+      -8441
+    ],
+    [
+      2791,
+      -8496
+    ],
+    [
+      2707,
+      -8543
+    ],
+    [
+      2644,
+      -8429
+    ],
+    [
+      2669,
+      -8415
+    ],
+    [
+      2701,
+      -8473
+    ]
+  ],
+  "address": "104 West 32nd Street",
+  "fit": {
+    "podium": 26.56,
+    "rear": 19.69,
+    "returnDepth": 20,
+    "spandrels": [
+      [
+        5.06,
+        6.07
+      ],
+      [
+        10.85,
+        11.94
+      ],
+      [
+        14.55,
+        15.64
+      ],
+      [
+        18.27,
+        19.49
+      ]
+    ],
+    "bays": 15,
+    "laser": "USGS NY_NewYorkCity EPT through depth 8; metres relative to class 2 ground under the first edge, 1–8 m out. Roof samples class 1, inset 0.8 m from this part and outside retained rings expanded 0.8 m. Local x right along the avenue, d inward. Median ground 13.09 m (195). Sixth roof x 18–28, d 0–11: median 26.56 m (98); rear wing x −30 to −6, d 32–42: 19.69 m (532). Holding out 2 m squares where floor(x/2) + 3 floor(d/2) is divisible by 5, median absolute residuals against training medians are 0.05 m (23) and 0.075 m (104). The thin outer strip x 25.5–28 is mixed: median 26.55 m at d 1–20 and 19.60 m at d 21–41. Use 20 m as approximate step.",
+    "projection": "Controls clockwise from top left, lower corners extrapolated. Projective least squares on the 28.57 × 26.56 m elevation with shared levels for strip edges, uncertain foot downweighted. coursesPx top to bottom, left and where visible right endpoints. At x=190 px the upper strip projects to y=525–533, consistent with the pale strip there. Spandrels are [bottom, top] metres."
+  },
+  "identity": "Sixth Avenue at the south side of West 32nd Street. The 2017 view looks west from across the avenue; the stepped stone neighbor on the left, blue tower slabs and the glass corner return identify the northeast end of this L-shaped city footprint. NYC records give BIN 1088533 and 104 W 32 ST. Only OpenFreeMap part 524889980 is replaced; its 5 m extrusion misses the visible podium levels. The three overlapping tower rings 2796977760, 2796977722 and 2796977742 retain their generated geometry.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:The_Continental_across_6th_Ave_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2017-09-24",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "298141b619bc7bc11d10446724d9e2b5697f8bc9bfc4de5ba1eccbd546e0f72c",
+      "observed": "Deep smoke glass below the blue tower, a narrow cap, a tall upper light and four pale blue courses interrupted by dark mullions. Roughly fifteen divisions across Sixth. Upper bands wrap onto West 32nd. Traffic lights, street furniture and foliage obscure parts of the bands and most of the base.",
+      "controlsPx": [
+        [
+          150,
+          493
+        ],
+        [
+          264,
+          464
+        ],
+        [
+          267,
+          668
+        ],
+        [
+          133,
+          665
+        ]
+      ],
+      "coursesPx": [
+        [
+          147,
+          532,
+          265,
+          512
+        ],
+        [
+          147,
+          540,
+          265,
+          520
+        ],
+        [
+          144,
+          556,
+          265,
+          539
+        ],
+        [
+          144,
+          563,
+          265,
+          547
+        ],
+        [
+          142,
+          579
+        ],
+        [
+          141,
+          586
+        ],
+        [
+          138,
+          618
+        ],
+        [
+          137,
+          625
+        ]
+      ]
+    }
+  ],
+  "caveats": "Partial podium study only. Not a current survey. The tower footprint reaches the front in the map but appears farther back in the laser and photograph; existing towers are not repositioned. Street level is obscured; only a dark backing below the first band, leaving the existing shop layer in place. Return spacing, continuation of lower bands, trim depth, colors, flat grade and transition between roofs are estimates. Rear walls unstudied."
+}

@@ -1,0 +1,310 @@
+{
+  "bin": 1077426,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 2780932252,
+  "ring": [
+    [
+      -591,
+      114
+    ],
+    [
+      -572,
+      82
+    ],
+    [
+      -675,
+      20
+    ],
+    [
+      -692,
+      50
+    ],
+    [
+      -686,
+      54
+    ],
+    [
+      -695,
+      69
+    ],
+    [
+      -656,
+      93
+    ],
+    [
+      -648,
+      80
+    ]
+  ],
+  "bbl": 1001340025,
+  "address": "11 Warren Street, Manhattan",
+  "identity": "City record 1077426: 11 Warren St, BBL 1001340025, eight floors and 39.6 m. The long edge follows Warren on its south side; the short eastern return faces Broadway. The stepped rear and two street edges agree with the city outline. Feature 2780932252 also clips against the northern buffer at local z=4160 on 4823/6159; this copy is retained only in Geometry. The Commons subject is the Rogers Peet Building. The corner, eight levels, edge lengths and adjacent taller masonry wall at left place it at Broadway and Warren. The embedded camera point falls south of the required sightline; the photograph itself looks southwest from the intersection, not from that point.",
+  "bufferCopy": {
+    "bin": 1077426,
+    "tile": [
+      4823,
+      6159
+    ],
+    "feature": 2780932252,
+    "ring": [
+      [
+        -602,
+        64
+      ],
+      [
+        -675,
+        20
+      ],
+      [
+        -692,
+        50
+      ],
+      [
+        -686,
+        54
+      ],
+      [
+        -692,
+        64
+      ]
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Rogers_Peet_Building_(55312936587).jpg",
+      "credit": "Ajay Suresh",
+      "date": "2026-05-26",
+      "license": "CC BY 4.0",
+      "size": [
+        500,
+        750
+      ],
+      "sha256": "8cdcfc77d218be13e4996a6eb895d5b1635b1ab188cc102a94d79ce92a69fddf",
+      "observed": "Two groups of three lights on Broadway; seven bays of paired doubles recede along Warren. Seven tiers over the glazed base. Pale scored piers and a dark metal spandrel across the two tall lower tiers; buff shafts and ornamented apron panels farther up. Dark projecting cornice. Narrow portal with triangular crest at far left. Vehicles, signal arm, signs and street furniture obscure parts of the base and Warren windows."
+    }
+  ],
+  "fit": {
+    "laser": {
+      "source": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NY_NewYorkCity/",
+      "credit": "USGS 3DEP, NY_NewYorkCity EPT",
+      "frame": "Metres west from the Broadway corner along Warren, depth positive into the building. Median of 234 class-2 ground samples 0.4\u20134 m outside Warren: 11.05 m. Broadway is higher (11.72 m from 50); as elsewhere the model flattens the grade. Heights below are relative to Warren. Roof and wall samples are class 1.",
+      "roof": "In x=2\u201328, depth 2\u20136, h=37.65\u22120.04x m gives 5.8 cm median absolute residual and 159 of 162 within 25 cm (in-sample). Continue to x\u224830 then level. Warren wall clusters at 7.65, 17, 21.31, 25.04, 29.01 and 38.14 m.",
+      "zones": "[x1,x2,depth1,depth2,count,median height,median absolute deviation] m; boundaries of modeled volumes estimated beyond these patches.",
+      "patches": [
+        [
+          39,
+          53,
+          4,
+          15,
+          212,
+          40.07,
+          0.11
+        ],
+        [
+          11,
+          17,
+          8,
+          11,
+          23,
+          40.19,
+          0.05
+        ],
+        [
+          3,
+          7,
+          12,
+          15,
+          16,
+          43.38,
+          0.035
+        ],
+        [
+          32,
+          37,
+          16,
+          21,
+          29,
+          17.08,
+          0.59
+        ]
+      ]
+    },
+    "street": "Metres from viewer left, Broadway then Warren. Fit the wall below the projecting cornice, not its outer silhouette. Rectify to the estimated foot and head (36 m) of each plane. Light group limits on Broadway 2.18\u20138.04 and 9.93\u201315.60 m. Warren first groups 1.02\u20133.66 and 4.34\u20136.98; repeat at 54.41/7 m. Eave and portal depths inferred.",
+    "openingsY": [
+      [
+        7.08,
+        10.38
+      ],
+      [
+        11.9,
+        15.18
+      ],
+      [
+        16.94,
+        19.45
+      ],
+      [
+        20.74,
+        23.13
+      ],
+      [
+        24.55,
+        26.98
+      ],
+      [
+        29.12,
+        30.97
+      ],
+      [
+        32.45,
+        34.57
+      ]
+    ],
+    "controls": "Each row [along m, height m, pixel x, pixel y] on the unprojected wall. Corrected the upper heads from 34.82 to 34.57 and fourth-floor sills from 16.62 to 16.94. Max residual over the listed comparisons 4.3 px; not independent validation.",
+    "broadway": {
+      "anchors": [
+        [
+          0,
+          0,
+          71,
+          655
+        ],
+        [
+          0,
+          36,
+          71,
+          251
+        ],
+        [
+          16.844,
+          0,
+          205,
+          674
+        ],
+        [
+          16.844,
+          36,
+          205,
+          118
+        ]
+      ],
+      "checks": [
+        [
+          2.18,
+          29.12,
+          84,
+          318
+        ],
+        [
+          15.6,
+          34.57,
+          192,
+          156
+        ],
+        [
+          9.93,
+          29.12,
+          140,
+          276
+        ],
+        [
+          15.6,
+          16.94,
+          193,
+          417
+        ],
+        [
+          9.93,
+          7.08,
+          138,
+          570
+        ]
+      ]
+    },
+    "warren": {
+      "anchors": [
+        [
+          0,
+          0,
+          205,
+          674
+        ],
+        [
+          0,
+          36,
+          205,
+          118
+        ],
+        [
+          54.41,
+          0,
+          438,
+          649
+        ],
+        [
+          54.41,
+          36,
+          438,
+          431
+        ]
+      ],
+      "checks": [
+        [
+          1.02,
+          7.08,
+          216,
+          567
+        ],
+        [
+          6.98,
+          7.08,
+          267,
+          572
+        ],
+        [
+          1.02,
+          34.57,
+          216,
+          154
+        ],
+        [
+          4.34,
+          34.57,
+          248,
+          193
+        ],
+        [
+          6.98,
+          19.45,
+          268,
+          415
+        ],
+        [
+          7.773,
+          6.68,
+          275,
+          581
+        ],
+        [
+          15.546,
+          6.68,
+          322,
+          591
+        ],
+        [
+          23.32,
+          6.68,
+          358,
+          597
+        ]
+      ]
+    }
+  },
+  "caveats": [
+    "One oblique photo; distal bays repeated from nearer controls. End openings and glazed lower panels approximate; no commercial lettering, equipment or interiors. Motifs and cornice simplified.",
+    "Rear and party walls unobserved. Broad roof zones represent patches of laser returns rather than individual fixtures or courtyard details. Absolute locations of roof breaks and the low rear surface are less certain than heights on the main plane."
+  ]
+}

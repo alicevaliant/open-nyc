@@ -1,0 +1,300 @@
+{
+  "bin": 1024993,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 2653201692,
+  "ring": [
+    [
+      2795,
+      -11152
+    ],
+    [
+      2717,
+      -11196
+    ],
+    [
+      2688,
+      -11143
+    ],
+    [
+      2691,
+      -11141
+    ],
+    [
+      2687,
+      -11135
+    ],
+    [
+      2710,
+      -11122
+    ],
+    [
+      2712,
+      -11126
+    ],
+    [
+      2717,
+      -11123
+    ],
+    [
+      2719,
+      -11125
+    ],
+    [
+      2743,
+      -11112
+    ],
+    [
+      2739,
+      -11105
+    ],
+    [
+      2762,
+      -11092
+    ]
+  ],
+  "bbl": 1010350037,
+  "address": "302 West 45th Street, Manhattan",
+  "identity": "City footprint and lot for 302 W 45 ST match all three visible parts. The city uses the former theater name. The photographed front with a lower adjoining wall on the left faces West 45th Street along the uninterrupted 40.53 m north edge; only feature 2653201692 reaches the length of that frontage. The city 23.7 m height fits the retained rear stack, not the street parapet.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Hirschfeldtheatre.jpg",
+      "credit": "Mademoiselle Sabina",
+      "date": "2006-03-04",
+      "license": "CC BY-SA 2.5",
+      "size": [
+        700,
+        525
+      ],
+      "sha256": "9efcae45f5004c5842e7a09b76b77e6a9361da175350da713729f30d8853c868",
+      "observed": "Oblique West 45th Street view from the east. Buff brown masonry, ten pale internal shafts with flared capitals under eleven arches. Second arch in from either side is taller and wider. Glazed doors, twin round heads behind the left arcade, a gallery and dark grilles in the middle. Projecting canopy over the left three bays. Upper openings change from staggered fours to a three under a four and tight rows at the far end. Small blind arches below a narrow projecting cap.",
+      "controlsPx": [
+        [
+          167,
+          -19
+        ],
+        [
+          608,
+          211
+        ],
+        [
+          637,
+          449
+        ],
+        [
+          151,
+          515
+        ]
+      ],
+      "controlsNote": "Estimated facade quad in clockwise order from the clipped upper left corner; far foot partially obscured. Use a plane at the 17.44 m cap. The arcade, projecting canopy and far sash edges have parallax.",
+      "crownsPx": [
+        [
+          284,
+          243
+        ],
+        [
+          360,
+          280
+        ],
+        [
+          407,
+          290
+        ],
+        [
+          451,
+          300
+        ],
+        [
+          488,
+          306
+        ],
+        [
+          518,
+          312
+        ],
+        [
+          545,
+          317
+        ],
+        [
+          568,
+          322
+        ],
+        [
+          590,
+          314
+        ],
+        [
+          615,
+          330
+        ]
+      ],
+      "windowTopsPx": [
+        [
+          201,
+          141
+        ],
+        [
+          269,
+          164
+        ],
+        [
+          303,
+          176
+        ],
+        [
+          355,
+          194
+        ],
+        [
+          221,
+          65
+        ],
+        [
+          252,
+          80
+        ],
+        [
+          312,
+          105
+        ],
+        [
+          337,
+          118
+        ],
+        [
+          420,
+          173
+        ],
+        [
+          458,
+          188
+        ],
+        [
+          491,
+          202
+        ],
+        [
+          520,
+          214
+        ],
+        [
+          444,
+          238
+        ],
+        [
+          478,
+          249
+        ],
+        [
+          510,
+          259
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "width": 40.5319,
+    "cap": 17.44,
+    "axes": [
+      0.28,
+      3.17,
+      8.24,
+      11.88,
+      15.28,
+      18.94,
+      22.48,
+      25.9,
+      29.31,
+      32.39,
+      37.02,
+      40.25
+    ],
+    "lights": [
+      [
+        10.04,
+        11.98,
+        0.86,
+        1.59,
+        4.83,
+        6.69,
+        9.94
+      ],
+      [
+        13.28,
+        15.18,
+        0.87,
+        2.45,
+        3.97,
+        7.32,
+        8.9
+      ],
+      [
+        9.68,
+        11.18,
+        0.67,
+        16.88,
+        20.2,
+        23.78
+      ],
+      [
+        12.7,
+        14.19,
+        0.68,
+        15.07,
+        18.59,
+        22.08,
+        25.57
+      ],
+      [
+        8.47,
+        9.89,
+        0.64,
+        29.52,
+        31.14,
+        32.72,
+        36.13,
+        37.73,
+        39.3
+      ],
+      [
+        11.22,
+        12.77,
+        0.65,
+        29.52,
+        31.14,
+        32.72,
+        36.13,
+        37.73,
+        39.3
+      ],
+      [
+        13.62,
+        15.02,
+        0.65,
+        29.52,
+        31.14,
+        32.72,
+        36.13,
+        37.73,
+        39.3
+      ]
+    ],
+    "lightsKey": "Sill, crown, width, then centers in metres from street left. Far triples regularized.",
+    "laser": {
+      "source": "USGS NY_NewYorkCity EPT",
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NY_NewYorkCity/",
+      "grade": "Median elevation 11.51 m; 74 class 2 points 1–6 m out along the front. East to west quarter medians +0.05 to −0.11 m relative to this plane. Flattened to the city sidewalk at −0.68 m.",
+      "front": "103 edge returns from 0.5 m outside to 0.4 m inside in the 17–18 m band: median 17.44 m. 122 canopy returns above 3 and below 5 m over first 12 m and up to 5 m out: median 3.93 m, 99th percentile projection 3.94 m.",
+      "roof": "One metre inset from main polygon, excluding both generated stacks and 0.5 m around them. Front deck x=2–24 m depth 1–3.75 m: 152 returns median 15.51 m. x=28–39 m depth 0.8–3.5 m: 67 median 16.33 m. At x=4–25 m depth 8–22 m, 749 returns have 0.052 m median absolute residual against 17.11 − 0.067 |x − 14.7| (in sample). Rear strip x=4–24 m depth 25–26 m: 51 median 15.72 m. Lower rear ends at depth 28–30 m mixed, medians 8.34 and 7.04 m.",
+      "retained": "Half-metre insets in the 20 and 24 m map parts yield 97 and 744 returns with medians 18.66 and 23.72 m respectively. Neither is rebuilt."
+    }
+  },
+  "caveats": [
+    "EXIF indicates 4 March 2006; 22 March is the original upload date. This is a period reading, not a current condition report.",
+    "Left sign, canopy and street objects mask details. Rear arcade openings, gallery, relief depths and far-end spacing are approximate. No text, signs or temporary fixtures.",
+    "Roof breaks between measured strips are interpolated. The rear notches and wings are simplified, and adjacent 20 m and 24 m overlapping map forms remain generated, including their height differences from the laser."
+  ]
+}

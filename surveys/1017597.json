@@ -1,0 +1,238 @@
+{
+  "bin": 1017597,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 2658756492,
+  "ring": [
+    [
+      4427,
+      -9210
+    ],
+    [
+      4403,
+      -9167
+    ],
+    [
+      4462,
+      -9135
+    ],
+    [
+      4454,
+      -9120
+    ],
+    [
+      4476,
+      -9108
+    ],
+    [
+      4484,
+      -9122
+    ],
+    [
+      4492,
+      -9118
+    ],
+    [
+      4515,
+      -9161
+    ]
+  ],
+  "bbl": 1008690054,
+  "address": "22 East 40th Street, Manhattan",
+  "identity": "The city footprint for 22 E 40 St, lot 1008690054 (1931; 155.2 m), and exact single map ring put this tower at the southeast corner of Madison Avenue and East 40th Street. The photograph identifies the Madison Avenue face as 275 Madison Avenue. Its short street elevation, long return on the left, stepped mass and light brick over dark bands agree with that corner, the laser profile and the city exterior record (white brick, black granite, Art Deco).",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:275_Madison_Avenue_Jun_2021_32.jpg",
+      "credit": "Epicgenius",
+      "date": "2021-06-28",
+      "license": "CC BY-SA 4.0",
+      "sha256": "85285b4acab6873a03d97eba635eedaf0487d1c18d7ed98e0b2cf614df3f31e0",
+      "size": [
+        500,
+        750
+      ],
+      "observed": "Upward view of the west elevation with the East 40th Street return foreshortened on the left. Six dark vertical ribbons of paired lights between broad pale brick piers. Mid-height cross rails, fluted dark spandrels, then light borders and square hooked motifs in the last two registers. Four paired bays and narrower horizontal lights ascend in steps behind the first parapet. Five tall stripes on the tower, raised middle crown. Side return is striped too. Ground and entrance below frame.",
+      "firstStripCentersPx": [
+        [
+          204,
+          279
+        ],
+        [
+          199,
+          310
+        ],
+        [
+          193,
+          347
+        ],
+        [
+          187,
+          389
+        ],
+        [
+          180,
+          438
+        ],
+        [
+          170,
+          495
+        ],
+        [
+          159,
+          556
+        ],
+        [
+          146,
+          636
+        ],
+        [
+          134,
+          726
+        ]
+      ],
+      "topAxesPx": [
+        204,
+        258,
+        309,
+        359,
+        407,
+        454
+      ]
+    }
+  ],
+  "fit": {
+    "grade": -0.68,
+    "axes": [
+      2.98,
+      6.4,
+      9.75,
+      13.04,
+      16.28,
+      19.43
+    ],
+    "topWindow": 41.95,
+    "pitch": 3.47,
+    "lowerWidth": 1.78,
+    "roof": [
+      44.4,
+      51.6,
+      62,
+      65.4,
+      73.1,
+      76.5,
+      83.25,
+      88.7,
+      141,
+      150.2,
+      154.4
+    ],
+    "laser": "USGS laser returns in metres; origin East 40th corner, x along Madison, d perpendicular inward. Class 2 median 24.08 m from 76 returns in 0<x<22, -6<d<-1; city drawn on flat grade. Lower parapet near 45.2; first step breaks around d=1.1, 3.7, 6.2 and 9 m. Crown near d=12.6–32. Windows located from oblique projection; dimensions, pier relief, mullions, inferred returns and unseen portions approximate.",
+    "samples": "[x1,x2,d1,d2,n,p10,median,p90] for roof and ledge sections, all returns relative to Madison grade",
+    "projectionCheck": "Pinhole approximation on the 500 × 750 preview; eye (x,y,d) = (−0.605,1.6,−24.431) m, yaw 0.27144 rad from inward toward +x, tilt up 0.90761 rad, clockwise roll 0.06037 rad, f = 781.49 px, principal point (250,375). After reducing lower pitch 3.49 → 3.47 m the nine first-strip packed pane centers missed the marks by 1.14 px median and 4.53 px max (initial max 8.05). Six top-row centers within 1.1 px in x. These are fit controls, not independent validation. The foreshortened upper steps are less tightly constrained.",
+    "sections": [
+      [
+        1,
+        20,
+        0.5,
+        1,
+        30,
+        0.21,
+        44.28,
+        44.4
+      ],
+      [
+        4,
+        19,
+        1.6,
+        2.5,
+        28,
+        44.85,
+        51.52,
+        52.42
+      ],
+      [
+        6,
+        20,
+        4,
+        6,
+        48,
+        51.63,
+        61.92,
+        62.18
+      ],
+      [
+        12,
+        19,
+        7,
+        8,
+        7,
+        70.47,
+        76.31,
+        76.41
+      ],
+      [
+        9,
+        19,
+        34,
+        43,
+        61,
+        83.12,
+        83.25,
+        83.65
+      ],
+      [
+        23,
+        28,
+        35,
+        40,
+        27,
+        85.32,
+        88.74,
+        88.91
+      ],
+      [
+        9,
+        19,
+        21,
+        29,
+        63,
+        153.37,
+        154.42,
+        154.97
+      ],
+      [
+        1,
+        3,
+        17,
+        26,
+        49,
+        -0.41,
+        12.75,
+        13.16
+      ],
+      [
+        7,
+        10,
+        12.5,
+        14,
+        9,
+        140.52,
+        140.7,
+        141.66
+      ],
+      [
+        11,
+        18,
+        12.5,
+        14,
+        10,
+        149.25,
+        150.52,
+        152.34
+      ]
+    ]
+  },
+  "caveats": "Partial elevation: office windows, stepped shoulders and tower, not entrance or shops. Ground cladding and extension of the bay rhythm below the crop are inferred. Return modules, court, service wing, hidden walls, crown divisions and parapet depths simplified; the laser includes mixed wall returns and sparse upper surfaces. Flat model grade ignores the slope along East 40th Street. The bundled 156 m uniform extrusion remains available in Geometry."
+}

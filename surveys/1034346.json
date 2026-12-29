@@ -1,0 +1,119 @@
+{
+  "bin": 1034346,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 2600713652,
+  "ring": [
+    [
+      4238,
+      -10617
+    ],
+    [
+      4315,
+      -10574
+    ],
+    [
+      4364,
+      -10663
+    ],
+    [
+      4287,
+      -10705
+    ]
+  ],
+  "bbl": 1012627502,
+  "address": "55 West 46th Street, Manhattan",
+  "identity": "The Commons title and description identify the tower linked from Q55525088. NYC tile records give 55 W 46 ST, 2009, 36 floors, 150.3 m. This is the central full-height part between West 46th and West 47th Streets, not either shallow street wing. The first edge faces West 46th. The photo does not identify the street side; fitting the 13-lane face to the 39.9 m width rather than the 45.8 m return gives a plausible storey pitch and is an inference.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:International_Gem_Tower_in_NYC.jpg",
+      "credit": "Larry Platman",
+      "date": "2014-05",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        459,
+        612
+      ],
+      "sha256": "18fcceb442af71c792b0a3daa257f3a40894dab9c728f1aba0b933684cb9a8a5",
+      "observed": "The upper glass curtain has narrow vertical joints, double dark horizontal rules around blue-grey bands and pale, nearly vertical strips with pointed tips. Six strips in the top row; seven in the next, alternating down the image. The left return is severely foreshortened. Dark patches interrupt some lower bands. No base or entrances visible.",
+      "cornersPx": [
+        [
+          118,
+          22
+        ],
+        [
+          320,
+          58
+        ]
+      ],
+      "heldPrismsPx": [
+        [
+          0,
+          1,
+          124.5,
+          45.5
+        ],
+        [
+          7,
+          6,
+          252,
+          141.5
+        ],
+        [
+          0,
+          11,
+          121,
+          208.5
+        ],
+        [
+          5,
+          14,
+          231,
+          287
+        ],
+        [
+          3,
+          18,
+          192.5,
+          382.5
+        ],
+        [
+          12,
+          21,
+          424,
+          489.5
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "elevation": "First edge 39.92 m. With the EXIF focal length scaled to the preview (roughly 929 px), a planar fit implies about 4.42 m per course at 13 full lane widths. Use 4.45 m. Narrowed the side margins after checking rim and edge alignments: projective lane bounds 0.15 and 12.83 rather than 0 and 13, rim 0.4 course above zero. Rim reprojection [117.9,23.9] and [320.4,60.6] px. Each strip spans about 0.30 lane by 1.21 courses. Raised fold depth 0.37 m inferred.",
+    "controls": "In preview coordinates, label connected grayscale regions above 174, boxes 3–17 px wide and 10–49 high, in the rectified face. Keep alternating lanes (lane + row odd); 134 usable centers assigned. Fit a soft-L1 homography from [lane+0.5,row+0.5,1] starting at top left, withholding every fifth center in raster component order starting with the first. The six example controls are [lane,row,x,y]. Held set of 27: median 0.45 px, p90 2.61 px, maximum 6.21 px. These errors check the planar pattern only, not its absolute height, azimuth or depth.",
+    "projection": [
+      [
+        17.320635,
+        -2.473766,
+        115.250628
+      ],
+      [
+        3.149592,
+        11.791882,
+        28.290418
+      ],
+      [
+        0.00383318,
+        -0.01831975,
+        1
+      ]
+    ],
+    "roof": "USGS NY_NewYorkCity EPT. Local x across first edge and d inward, metres. Class 2 at x=1–38, d=−14 to −8: 117 points, median 18.44 m. Class 1 above 155 m within x=0–39.5, d=0–46: 2204 returns; 455 at 158.8–159.3 (median 159.03), supporting deck at 140.6 m. Rear metre screen median 168.79 (28); adopt 150.3 m rim consistent with record. Medians over x=6–13 d=11–25, x=17–26 d=17–26 and x=19–27 d=10–15: 163.92, 167.57 and 170.795 m. Group these into 145.55, 149.15 and 152.35 m levels. Class 1 high returns separated from many low returns through or under the footprint; tiers are approximations, not a complete roof survey.",
+    "parts": "Replace only feature 2600713652. Retain both street wings of feature 2651492310 at mapped 22 m, despite laser returns near 44 m absolute (about 26 m above sidewalk). Suppressed outlines remain hidden."
+  },
+  "caveats": [
+    "Commons dates the photo May 2014 but EXIF says 9 January 2013 and editing metadata January 2014. Capture date uncertain. The file lists Larry Platman, also credited in the image, and flags missing source information.",
+    "Partial upper curtain reading, not a surveyed street frontage. The opposite face and fifteen-lane longer returns repeat the treatment by inference. The lower courses extrapolate beyond the image. No unobserved entrances or letters added.",
+    "Colour and fold relief interpreted; dark reflections not mapped as permanent panel changes. Screen thickness and grouped roof plant footprints approximate."
+  ]
+}

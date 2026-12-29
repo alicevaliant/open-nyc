@@ -1,0 +1,118 @@
+{
+  "bin": 1035780,
+  "bbl": 1012920037,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 2653453392,
+  "ring": [
+    [
+      6119,
+      -11709
+    ],
+    [
+      6079,
+      -11731
+    ],
+    [
+      6042,
+      -11661
+    ],
+    [
+      6081,
+      -11640
+    ]
+  ],
+  "address": "450 Park Avenue, Manhattan",
+  "identity": "The footprint record for BIN 1035780, BBL 1012920037, lists 450 PARK AVE, 1972, 32 floors and 125 m. Looking southwest across East 57th Street and Park Avenue, the photographed dark tower has the short 57th face to the right and long Park face to the left. The 20.66 by 35.65 m ground part is the only tall shell at that lot corner. The adjoining 8 m part, feature 2653453420, remains generated.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:450_Park_Avenue.jpg",
+      "credit": "Reading Tom",
+      "date": "2012-10-05",
+      "license": "CC BY 2.0",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "95b16858fc63d8ad9f90426cdfa2d0446ac4467437bf0ea1a16ce8a9f01cf32b",
+      "observed": "Dark piers divide three bays across the narrow face and five along Park. Tall glazed fields read in groups of three with inset dark spandrels and five vertical lights. Seven tall fields stack between short individual rows. A dark band interrupts the rhythm below the upper four groups; paired slots sit under the solid roof screen. Foliage and vehicles mask most of the base. No clear view of doors.",
+      "roofControlsPx": [
+        [
+          185,
+          121
+        ],
+        [
+          233,
+          16
+        ],
+        [
+          311,
+          44
+        ]
+      ],
+      "beltControlsPx": [
+        [
+          176,
+          342
+        ],
+        [
+          234,
+          277
+        ],
+        [
+          333,
+          300
+        ]
+      ],
+      "reading": "Fit a joint projective transform for the two faces using shared roof corner, outer edges, vent pairs, belt and approximate foot points (166,604), (233,607), (354,590). Rectified to an unfolded 452 × 1032 px grid. The lowest unobscured triple spans about rows 830–905, highest 119–191. On projection back, the near edge of the broad dark belt initially centred near y=274; lowered it 0.60 m to place the edges about y=272 and 282 around observed y=277. The lowest and highest near triple edges project to y=443–500 and 63–92 respectively. The registration is weaker on the foreshortened Park side and beneath the tree canopy."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "Metres from the Park corner westward along 57th, depth d southward along Park. The four sides follow their own mapped angles. Heights relative to a common 14.50 m datum, mesh grade −0.68 m.",
+    "ground": "Class 2: 54 points at x 1–19, d −4 to −0.5 give median 14.41 m. Opposite the corner on the Park side, 36 at x −4 to −0.5, d −3 to 4 give 14.61 m. Grade rises south along Park.",
+    "deck": "Class 1 returns above elevation 130 m. Insets [x0,x1,d0,d1]: [2,6,2,14], [15,19,2,14], [2,6,24,33], [16,19,24,33]. Patch medians 138.94, 138.91, 138.90, 138.94 m. Drawn deck 124.41 m above grade; in-sample median absolute residual 0.07 m, 109 of 138 within 0.30 m. Higher clutter is not uniformly distributed.",
+    "screen": "At x 0–0.85 and d 1–34, 30 points have median 144.305 m. At x −0.5 to 20, d −1.5 to −0.6, 17 have median 144.28 m. Apply the 129.80 m screen to the map perimeter rather than moving it to the slightly offset strip.",
+    "tiers": "Four internal equipment volumes, bounds [x0,x1,d0,d1,return count,median height above grade]. These are approximations to clusters, not measured equipment outlines.",
+    "clusters": [
+      [
+        8,
+        13.7,
+        2,
+        13,
+        62,
+        129.625
+      ],
+      [
+        8,
+        15,
+        25,
+        33,
+        41,
+        128.78
+      ],
+      [
+        8.8,
+        13,
+        17.2,
+        21.1,
+        14,
+        131.08
+      ],
+      [
+        2.6,
+        6.8,
+        16.5,
+        20.7,
+        20,
+        133.28
+      ]
+    ]
+  },
+  "caveats": [
+    "Partial architectural study of two upper elevations. The solid piers and dark recessed base indicate the shadowed lower level, not a reading of the entrances. Lower short row and obscured repeats inferred; the other two faces remain plain. No retail details or signage.",
+    "Photograph from 2012; the laser data are a separate survey. Bowed edges, opening depth, mullions, glass colour and roofing material are approximations. The top is not visible from above in the image. Retain the separate 8 m wing unchanged."
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "bin": 1001025,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 2780422622,
+  "ring": [
+    [
+      -1364,
+      1574
+    ],
+    [
+      -1278,
+      1646
+    ],
+    [
+      -1238,
+      1590
+    ],
+    [
+      -1231,
+      1594
+    ],
+    [
+      -1194,
+      1540
+    ],
+    [
+      -1287,
+      1467
+    ]
+  ],
+  "bbl": 1000460009,
+  "address": "14 Wall Street, Manhattan",
+  "identity": "City BIN 1001025, BBL 1000460009, at the northwest corner of Wall and Nassau. The corner shaft at the east end of the Wall frontage is identifiable in the photograph by the tall pyramid and the adjoining lower, stepped fabric. The lit elevation is read as Nassau: the short return at left runs west above Wall; lidar distinguishes the close-set Wall piers from the visibly paired openings. Feature 2780422622 alone supplies the lower outside walls; the inset 1554431752 footprint begins more than 2 m behind them.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:14_Wall_Street_New_York.jpg",
+      "credit": "ChrisRuvolo (attributed by Wikimedia Commons)",
+      "date": "2007-03-06",
+      "license": "CC BY-SA 3.0",
+      "sha256": "6917254b63c58f1de8d4f8f341287bfc1efd65034744d25e428e7256e17af1c2",
+      "size": [
+        250,
+        834
+      ],
+      "observed": "Pyramid identifies the building but is outside this elevation study. Below the projecting colonnade: five paired vertical groups on the broad lit face, a lower and upper short register enclosing about nineteen taller window rows, broad dividing piers with block capitals, two deep horizontal ledges over a lower round column. The narrow return is closely spaced. The street floor is hidden."
+    }
+  ],
+  "fit": {
+    "roof": 110.58,
+    "low": 69.77,
+    "middle": 97.6,
+    "pitch": 3.96,
+    "roofReading": "USGS NY_NewYorkCity EPT: median of 44 class-2 samples 1–5 m outside Wall = 8.72 m. Exclude 1 m borders and mapped tower plus 1 m. In Wall coordinates x=2–16 m, depth 1.7–4.5 m, the west terrace has a 72-point training median of 69.77 m (19 held out, 0.035 m median absolute error). At x=29–43 m and depth 36–46 m, the irregular rear roof has 88-point training median 110.58 m (22 held out, 0.375 m median absolute error). Every fifth sample held out. Western return clusters at depth 5–8 m support a simplified 97.6 m intermediate ledge. The separate tower interior reaches 163.65 m and is not fitted.",
+    "controls": "Nassau appears nearly frontal, Wall at left. Lit openings center near pixel pairs (86,94), (110,118), (134,142), (159,167), (183,191) at y=300. Approximate ledges at y=276, 291, 630 and 650. Laser peaks at about 2 m along Wall from x=19.6 to 47.6 m and about 4 m up between 30.5 and 106.1 m support the narrower axes and shared vertical pitch. Lower column shaft roughly y=675–729, mapped to 19.6–8 m.",
+    "reprojection": "Projected packed reveal edges on the lit wall at image u ≈ 69 + 4.43x with x in metres from the corner. Left pair dark centers in columns 85–97 give v ≈ 639.9, 464.7 and 281.7 from bottom to middle to top. The vertical perspective through those three uses v = (759.91 − 4.628h)/(1 − 0.000596h), h in metres above local grade. Other left-pair centers were within 2.5 px in a narrow search around each predicted row; this checks spacing only and is not an independent camera calibration."
+  },
+  "caveats": "Partial elevation below the upper colonnade only. The independent 165 m extrusion (feature 1554431752) is retained, including its flat map top rather than a reconstructed pyramid. The Wall return is foreshortened; openings there and on the western wing are laser-guided regularizations. The photo does not resolve the full lower order or the street floor: repeated columns and base glazing inferred. No precise doorway, rear elevation or equipment survey. The rear roof is simplified and grade is flat."
+}

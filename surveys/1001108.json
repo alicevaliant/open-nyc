@@ -1,0 +1,105 @@
+{
+  "bin": 1001108,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 11041277862,
+  "ring": [
+    [
+      -1000,
+      1309
+    ],
+    [
+      -815,
+      1512
+    ],
+    [
+      -810,
+      1512
+    ],
+    [
+      -783,
+      1473
+    ],
+    [
+      -784,
+      1467
+    ],
+    [
+      -924,
+      1238
+    ],
+    [
+      -934,
+      1237
+    ]
+  ],
+  "bbl": "1000660001",
+  "address": "33 Liberty Street, Manhattan",
+  "identity": "The Commons description identifies 33 Liberty Street from the west. The west corner matches Liberty and Nassau streets: a 124.31 m wall receding right and a cropped return to the left. City record 1000660001, BIN 1001108, 1924. Feature 11041277862 is the visible base; 2780422282 repeats the outline but is hidden.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:2015_Federal_Reserve_Bank_of_New_York_from_west.jpg",
+      "credit": "Beyond My Ken; proportions adjusted by Philafrenzy (2021-03-17)",
+      "date": "2015-04-28",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        708
+      ],
+      "sha256": "c507e9a4b034f1f33e9a0b1adcc45a879d9e996abf3b010c2ee5f6c35d59c6e2",
+      "observed": "Below the projecting ledge: narrow run of small rounded arches, then six rows of rectangular lights, a single near the corner then pairs, with darker lintels. Paired arched lights above baluster band. Pale, variegated ashlar with heavier joints at street level. Black grilles behind deep radial stone arches, smaller square lights above; a larger portal interrupts the run. Traffic and poles obscure the feet. The much larger arches above the ledge are not part of this fit."
+    }
+  ],
+  "fit": {
+    "part": "Liberty Street through the shallow arcade, with short Nassau return",
+    "roofM": 50.7,
+    "copingM": 51.51,
+    "laser": "USGS NY_NewYorkCity. Along Liberty, 391 class 2 samples within 8 m outside: p10/50/90 5.44/7.57/9.12 m. Between 3 and 112.3 m along, 140 class 1 returns 0.8–1.6 m in give 56.97/57.02/57.06 m. Lip 0–0.4 m out: 88 returns, median 57.83. At 3.2–3.6 m in: 65 returns, median 76.71 m, part of the retained setback. Keep the 0.81 m parapet step; deck raised 1.25 m relative to median-grade fit to meet generated upper part starting at world y=50.",
+    "wallPx": [
+      [
+        137,
+        129
+      ],
+      [
+        486,
+        498
+      ],
+      [
+        490,
+        656
+      ],
+      [
+        142,
+        675
+      ]
+    ],
+    "archAxesPx": [
+      187,
+      232,
+      269,
+      299,
+      326,
+      348,
+      380,
+      410,
+      423,
+      434,
+      444,
+      453,
+      460,
+      467,
+      474,
+      480,
+      485
+    ],
+    "projection": "Plane to first ledge, not the skyline. Estimated ground corners behind obstructions. At the west corner the balustrade at y=532 corresponds to ~13 m above grade; independent Nassau ledge returns around 22 m above datum vs 9.2 m nearest grade. Taking the high roofline at y=8 as this ledge would put that band too low.",
+    "projectedGlass": "Corrected initial regular 6.05 m spacing: first doublet now centered at 10.24 m, pitch 6.02 m. Packed west singleton top pane corners project to (174,241),(182,248),(182,269),(174,263); photo opening about (173,240),(184,247),(184,272),(173,265). Far openings merge in perspective; rhythm and widths there are inferred.",
+    "groundProjection": "First six grille arches reproject near the source crowns. Street-left axis 5.0 m from corner; dark crown 5.86 m above normalized grade. The obstruction near the larger portal makes its spring and side trim uncertain."
+  },
+  "caveats": [
+    "Uses 2015 capture in the 2021 proportions revision. The city slope falls about 4 m along Liberty; normalized to level model grade. Opening depth, grille spacing, far repeats and color changes approximate. No signs or flags; portal simplified where obstructed.",
+    "Only the near stretch of Nassau is visible, fitted by continuation around the corner. Other sides are schematic. The 60 m end part, upper setback starting at 50 m including the large upper arches, and higher roofs remain map geometry."
+  ]
+}

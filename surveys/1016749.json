@@ -1,0 +1,54 @@
+{
+  "bin": 1016749,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 1609633112,
+  "ring": [
+    [
+      3240,
+      -7029
+    ],
+    [
+      3220,
+      -6993
+    ],
+    [
+      3328,
+      -6933
+    ],
+    [
+      3348,
+      -6969
+    ]
+  ],
+  "bbl": "1008550037",
+  "address": "41 Madison Avenue",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:NY_Merchandise_Mart_41_Madison_Ave.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2010-08-09",
+      "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+      "sha256": "e4840b58b3aea71b753f3f777c093a4f67deddfe72439b41de7757e3529a03a3",
+      "size": [
+        500,
+        821
+      ],
+      "observed": "From northwest, the narrow end has six major divisions beneath a tall opaque dark cap. Thin paired glass lights and horizontal strips cross both faces. On the long return eighteen divisions converge over a dark break and lower recessed glazing partly screened by a lower building."
+    }
+  ],
+  "identity": "Manhattan BBL 1008550037. Address on the photograph is 41 Madison Avenue; lot address 1 Madison Sq Plaza. The documented northwest camera (40.743168, -73.987330) sees the short Madison end on the right and the long north return on the left, consistent with the separate lower 38 m wing along that return (feature 2634800372; unchanged).",
+  "fit": {
+    "grade": -0.68,
+    "roof": 166.99,
+    "crown": 171.84,
+    "laser": "USGS metres; west exterior strip 0–8 m, 129 class 2 returns, median elevation 11.14. Working from southwest toward northwest along that end and inward: at 2–16 m along and 1–8 m in, 96 returns above 165 m give a median 182.98; 6–9 m along, 11–30 m in, 79 returns median 178.13; 1–5 m along, 35–44 m in, 23 returns median 185.75. Use as crown, lower roof and local high plant respectively, distinct from roughly 52 m elevation over the north wing.",
+    "photo": "Rectified west end with corners (193,15), (282,49), (393,608), (216,584); lower right extrapolated behind tree. Major dark lines at x 3/37/71/104/138/171/205 on a 210 px rectification. Return from (106,230) to (193,15) above (72,749) to (216,584), 19 vertical traces x16–444 on 450 px. Inset fins at corners rather than centering on edges. Cap ends near y58 in 800 px and banding recurs at about 24 px, giving approximately 31 registers to the break. Perspective overlay checked on both faces; selected 3.94 m repetition, 9.66 m cap, transition at 40.04 m."
+  },
+  "caveats": [
+    "Photo fit of upper west and north elevations only. Lower end is dark and cropped, street entrance not visible. Lower glazing, depth of belt, end of remote return and unpictured faces use inferred continuation. No retail markings or replacement of the separate lower wing.",
+    "The visual repeat is not an independent floor count. Laser heights constrain a simplified stepped roof, not individual mechanical units."
+  ]
+}

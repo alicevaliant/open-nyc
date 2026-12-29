@@ -1,0 +1,161 @@
+{
+  "bin": 1001835,
+  "tile": [
+    4824,
+    6159
+  ],
+  "feature": 2478486800,
+  "ring": [
+    [
+      -10,
+      -688
+    ],
+    [
+      -31,
+      -655
+    ],
+    [
+      186,
+      -495
+    ],
+    [
+      216,
+      -542
+    ]
+  ],
+  "bbl": 1001707501,
+  "address": "346 Broadway",
+  "identity": "346 Broadway on BBL 1001707501: city footprint match, 1899 record, 79.5 m. Commons explicitly names both cross streets. Short west face, long Leonard return and west-end clock fit this taper and the scan.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Clock_Tower_Building.jpg",
+      "credit": "Unknown author; via nyc-architecture.com and Wikimedia Commons",
+      "date": "Unknown (historical view)",
+      "license": "Public domain in the United States per Commons (PD-US)",
+      "sha256": "c3259975734f9d6ee60fdd39a8d51360050f3889ff14b4f6aa7444b64fdeeb2e",
+      "size": [
+        330,
+        639
+      ],
+      "observed": "Three pairs per tier on Broadway, upper lunettes and projecting cornice teeth. Two panel bands between pairs, narrow arches over the projecting colonnade and a clock under an open globe. Long repeated side rhythm on Leonard.",
+      "controlsPx": [
+        [
+          128,
+          181
+        ],
+        [
+          245,
+          206
+        ],
+        [
+          244,
+          577
+        ],
+        [
+          123,
+          604
+        ]
+      ],
+      "controls": "Broadway, estimated upper cornice underside at 55.5 m, then grade. Clock and colonnade project out of this plane.",
+      "archHeadsPx": [
+        [
+          156,
+          207
+        ],
+        [
+          190,
+          212
+        ],
+        [
+          222,
+          218
+        ]
+      ],
+      "beltPx": [
+        [
+          124,
+          481
+        ],
+        [
+          188,
+          474
+        ],
+        [
+          244,
+          466
+        ]
+      ],
+      "panelPx": [
+        [
+          155,
+          362
+        ],
+        [
+          189,
+          364
+        ],
+        [
+          222,
+          364
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "axes": [
+      3.85,
+      8.85,
+      13.85
+    ],
+    "pairs": [
+      [
+        16.5,
+        20.45
+      ],
+      [
+        21.74,
+        24.83
+      ],
+      [
+        25.96,
+        28.81
+      ],
+      [
+        30.05,
+        32.59
+      ],
+      [
+        33.91,
+        36.67
+      ],
+      [
+        37.83,
+        40.46
+      ],
+      [
+        42.06,
+        44.59
+      ],
+      [
+        45.81,
+        47.71
+      ],
+      [
+        48.65,
+        51.08
+      ]
+    ],
+    "roof": 57.58,
+    "east": 54.18,
+    "clockX": 9.04,
+    "clockDepth": 9.07,
+    "summit": 79.15
+  },
+  "laser": "USGS NY_NewYorkCity EPT. Metres across Broadway face then inward. Class 2 in [0,17.70] × [-6,-1]: n=17 median 10.69 m. Class 1 median elevations: [2,16] × [25,44] 68.27 (655, all within 0.5 m); [2,17] × [110,116] 64.87 (165, 98% within 0.5 m). West [0,18] × [0,19] has 95 points in 75.5–76.5 m centred at 75.77 and 55 in 85.5–86.5 m centred at 85.86. [6,12] × [6,12] max 89.84 (55 returns), giving peak 79.15 above grade.",
+  "caveats": [
+    "Historical image, no verified date. The open globe and figures are not carried forward; simple rounded cap to scan height. Clock readings, colonnade depth, panel details and hues inferred.",
+    "The separate 4823/6159 buffer copy (feature 2496646050) remains generated. Relief sits in front of its walls; its roof at 61.68 m above viewer sidewalk supersedes the lower scan across the west end. East roof step approximated. Ground slopes down east; model stays flat.",
+    "Leonard rhythm extended by eye to the hidden wall; east end plain. No claim to current doors or shop details.",
+    "Generated Broadway doors and awnings retained. Portico shafts shifted outward to clear them. Van hides some column bases at the saved view."
+  ]
+}

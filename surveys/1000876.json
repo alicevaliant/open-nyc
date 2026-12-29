@@ -1,0 +1,221 @@
+{
+  "bin": 1000876,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 2780763702,
+  "ring": [
+    [
+      -376,
+      1968
+    ],
+    [
+      -474,
+      2057
+    ],
+    [
+      -435,
+      2100
+    ],
+    [
+      -337,
+      2011
+    ]
+  ],
+  "bbl": "1000380017",
+  "address": "88 Pine Street, Manhattan",
+  "fit": {
+    "beam": 8.45,
+    "pitch": 3.655,
+    "deck": 118.7,
+    "cap": 127.1,
+    "strip": 127.97,
+    "photo": {
+      "frame": "Metres from first corner: x along Water toward Pine, y up from sidewalk, d back toward Front Street. Multiply [x,y,d,1] by rows below and divide by third output for pixels from preview top left.",
+      "matrix": [
+        [
+          6.866028,
+          1.451217,
+          -5.005458,
+          249.686115
+        ],
+        [
+          7.083249,
+          -4.722159,
+          3.838484,
+          582.267611
+        ],
+        [
+          0.012746024,
+          0.006123863,
+          0.006369751,
+          1
+        ]
+      ],
+      "shortFaceYat227": [
+        33,
+        44,
+        54,
+        66,
+        77,
+        89,
+        102,
+        114,
+        127,
+        140,
+        154,
+        168,
+        182,
+        197,
+        212,
+        228,
+        244,
+        261,
+        278,
+        296,
+        315,
+        334,
+        354,
+        374,
+        396,
+        418,
+        442,
+        466,
+        492,
+        519
+      ],
+      "waterYat259": [
+        49,
+        60,
+        70,
+        81,
+        92,
+        103,
+        115,
+        126,
+        139,
+        151,
+        164,
+        177,
+        191,
+        205,
+        220,
+        235,
+        251,
+        267,
+        284,
+        301,
+        319,
+        338,
+        357,
+        377,
+        398,
+        420,
+        443,
+        467,
+        492,
+        519
+      ],
+      "waterPierXat250": [
+        246,
+        268,
+        285,
+        300,
+        313,
+        324,
+        333,
+        341
+      ],
+      "check": "Adjusted the far corner behind the street pole using the seven-bay pier centers. Joint projective fit to corners, piers and the two vertical samples of beam highlights, with end controls partly extrapolated. Rechecked overlay with beam centers 8.45 + 3.655 i (i=0…29): median absolute differences to sampled highlights 0.45 px on short face, 0.26 px on Water, maxima 1.65 and 1.95 px rounded up. In-sample alignment, not independent validation or a precise camera calibration."
+    },
+    "laser": {
+      "source": "USGS NY_NewYorkCity EPT",
+      "ground": "181 class-2 returns 0.6–5 m outside Water edge, median elevation 2.29 m (10th–90th: 2.18–2.35 m). Opposite side 205 returns, median 1.97 m. Heights above Water sidewalk; local render grade −0.90 m.",
+      "samples": "[x0,x1,d0,d1,count,10th,50th,90th] all returns, heights above Water sidewalk in m",
+      "zones": [
+        [
+          2,
+          34,
+          2,
+          24,
+          795,
+          126.9,
+          127.09,
+          128.03
+        ],
+        [
+          9,
+          26,
+          9,
+          17,
+          88,
+          127.92,
+          127.97,
+          128.05
+        ],
+        [
+          37,
+          58,
+          4,
+          22,
+          634,
+          118.64,
+          122,
+          126.91
+        ],
+        [
+          54,
+          58,
+          15,
+          21,
+          23,
+          118.62,
+          118.71,
+          122.27
+        ],
+        [
+          37,
+          39,
+          5,
+          21,
+          33,
+          118.64,
+          118.71,
+          120.7
+        ],
+        [
+          47,
+          49,
+          5,
+          21,
+          65,
+          118.83,
+          125.96,
+          127.33
+        ]
+      ],
+      "reading": "Upper plate and raised strip have tight modes. Mixed returns at the Pine end suggest a lower well with higher service masses. Model two simple blocks there, not an equipment inventory. The 136 m tile extrusion exceeds the measured cap; NYC record height 127.9 m is close to the upper strip."
+    }
+  },
+  "identity": "The bundled NYC footprints match BIN 1000876, BBL 1000380017, 88 PINE ST (1973, 32 floors) to a single white 59.92 by 26.27 m rectangle. Commons places the camera at Water and Fletcher, identifies 88 Pine in the category and names the flanking towers; the Fletcher sign is visible. Looking along Water toward Pine, Maiden Lane crosses between camera and tower. The short three-bay face is at left and the seven-bay Water frontage at right. The ring starts at that shared corner. No other mapped building part on this BIN.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Wall_Street_Plaza_March_2025.jpg",
+      "credit": "SnowFire",
+      "date": "2025-03-18",
+      "license": "CC BY 4.0",
+      "sha256": "475965daabe3d906c392a82863cdd2bbc31316e60e62bed817ecbbb71f61a595",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "White piers run past broad spandrels, with narrow dark divides within the recessed blue lights. Thirty stacked ribbons above the high lobby. The blank top screen keeps the grid lines. A dark two-storey corner turns onto Water Street where the intermediate white band resumes for a few bays. Beyond, trees, flags, traffic furniture and the foreshortened far edge interrupt the reading."
+    }
+  ],
+  "caveats": [
+    "Only the two street faces in the photo are read. Carry their grid around hidden faces by inference. Depth, mullion divisions, doors and the lobby band termination are approximate; no signs or fixtures reproduced.",
+    "The image geotag does not coincide precisely with the named intersection. Orientation uses street signs, caption and mapped frontage, not GPS camera placement. Uploaded March 22; EXIF and description date the image March 18.",
+    "Roof break, well and equipment shapes are schematic. Sidewalk slope flattened. No claim that the USGS scan and photograph are simultaneous."
+  ]
+}

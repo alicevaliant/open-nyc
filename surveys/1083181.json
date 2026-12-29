@@ -1,0 +1,90 @@
+{
+  "bin": 1083181,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 2654242920,
+  "ring": [
+    [
+      5052,
+      -9261
+    ],
+    [
+      4991,
+      -9295
+    ],
+    [
+      4938,
+      -9199
+    ],
+    [
+      4964,
+      -9184
+    ],
+    [
+      4994,
+      -9239
+    ],
+    [
+      5029,
+      -9219
+    ]
+  ],
+  "bbl": 1012967501,
+  "address": "110 East 42nd Street, Manhattan",
+  "identity": "East 42nd frontage of BIN 1083181 (city address 107 E 41 ST). The lot runs through to East 41st; the tall 31.61 m face ends at 125 Park Avenue to the west. The three ground arches on the left are outside this part: the laser profile drops from about 73 m at the corner to 24–27 m in the adjoining 120 East 42nd footprint. The cut at that roofline places the roses to either side of the deep arch with a separate narrow portal at right, consistent with the southeast view from the Park Avenue viaduct.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:110_E42_jeh.JPG",
+      "credit": "Jim.henderson",
+      "date": "2008-08-09",
+      "license": "Public domain (author release)",
+      "size": [
+        960,
+        820
+      ],
+      "sha256": "e1f1378d1c1b63e8f0bfcce10106ebd32b0565e44784a5c99806f6fe0567897a",
+      "observed": "Street to just above the arcade. Concentric stepped vault, carved blocks, two spoked roses, three small arched wall cases, dark divided screen back in shadow and shallow steps. To right a small portal with a pierced fan and two pairs of lights; above, a long arcaded loggia between blind ends and a separate triple. Paired square heads above a ledge. No upper skyline in frame."
+    }
+  ],
+  "fit": {
+    "roof": 72.77,
+    "portal": [
+      12.67,
+      10.64,
+      5.72
+    ],
+    "roses": [
+      4.84,
+      21.2
+    ],
+    "arcade": [
+      2.94,
+      1.37,
+      15
+    ],
+    "corners": [
+      [
+        207,
+        272
+      ],
+      [
+        916,
+        134
+      ],
+      [
+        920,
+        853
+      ],
+      [
+        192,
+        748
+      ]
+    ],
+    "projection": "Plane corners clockwise from upper left: band under arcade to estimated sidewalk; last corner at left foot. Approximate 20 m datum from near-circular roses, main arch rise and adjoining low roof. Corrected prior 22 m estimate that elongated the roses. Projected spring ends (313,488), (544,478) vs (313,486), (544,480); roses (281,335), (614,287) vs (282,332), (615,287). Slightly raised the crown to fit. Recess depth inferred from offset of the left reveal; not captured by this planar check.",
+    "grade": "USGS NY_NewYorkCity EPT levels 0–8. Median 14.775 m, class 2 within frontage 1–7 m out, n=220 (10–90% 14.48–15.04). Flat model grade.",
+    "laser": "Class 1 heights relative to grade in local x from left, depth inward. Interior x3–24 d7–19 n=898 median 72.76 (10–90% 72.68–72.82); return wing x19–24 d22–45 n=400 median 72.78. Raised strip x25.8–30.5 d12–46 n=119 median 79.33. Simplify mixed edge levels near 69 and 74 m and omit sparse high returns on front deck."
+  },
+  "caveats": "Partial lower East 42nd elevation only. Right threshold cropped, signage omitted, ornamental profiles and steps approximate. Axes inferred through occlusions; the tower repeats a simplified paired rhythm from the visible fragment, not an observed floor count. Other walls plain. The southern 38 m part is left generated. The 2008 photo does not establish current conditions or a construction date."
+}

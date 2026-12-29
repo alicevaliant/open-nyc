@@ -1,0 +1,125 @@
+{
+  "bin": 1000807,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 1571009552,
+  "ring": [
+    [
+      -1651,
+      1794
+    ],
+    [
+      -1634,
+      1770
+    ],
+    [
+      -1635,
+      1765
+    ],
+    [
+      -1712,
+      1720
+    ],
+    [
+      -1717,
+      1721
+    ],
+    [
+      -1732,
+      1749
+    ],
+    [
+      -1719,
+      1758
+    ],
+    [
+      -1722,
+      1763
+    ],
+    [
+      -1672,
+      1792
+    ],
+    [
+      -1669,
+      1787
+    ],
+    [
+      -1654,
+      1796
+    ]
+  ],
+  "bbl": 1000200016,
+  "address": "1 Exchange Plaza, Manhattan",
+  "identity": "The city record for BBL 1000200016, BIN 1000807 identifies a 31-floor building on Broadway at Exchange Alley. The Commons photo names two buildings. The recorded camera projects 17.7 m out from the clipped short Broadway face near its right edge. Looking back, the rounded striped tower is on the right, with the separate stepped tower on its left. Only the street-level part of feature 1571009552 is replaced.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:45_Broadway_Atrium_and_One_Exchange_Plaza,_Manhattan,_New_York,_US.jpg",
+      "credit": "Clyde Charles Brown",
+      "date": "2008-09-07",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "ec8caf5174dc0434762894b785c5ed2cfb9a84c2edba44ee04287c6c751455fb",
+      "observed": "Upward view. Brown coursed spandrels with narrow dark trim alternating with long blue-gray glass strips. The strips wrap around both rounded corners with finer panes on the bends. Dark uprights repeat at about 27 px across y=328. At x near 339 the lower glass strip runs approximately y=525–562, the next center above y=473. At least 27 strip centers distinguishable, with additional bands compressed into the crown. Street doors and foot of building entirely below frame.",
+      "stripCentersPx": [
+        640,
+        544,
+        473,
+        413,
+        366,
+        329,
+        297,
+        270,
+        246,
+        225,
+        208,
+        192,
+        178,
+        165,
+        154,
+        144,
+        135,
+        125,
+        118,
+        111,
+        103,
+        96,
+        91,
+        86,
+        81,
+        76,
+        72
+      ],
+      "mullionsAt328Px": [
+        203,
+        226,
+        252,
+        279,
+        305,
+        332,
+        360,
+        388,
+        418
+      ]
+    }
+  ],
+  "fit": {
+    "height": 113.68,
+    "rows": 30,
+    "pitch": 3.64,
+    "glass": 1.61,
+    "frontPanes": 9,
+    "spanM": 13.311,
+    "projection": "At x≈339 px, fit y≈−67.28 + 4502.04/(6.3625+j) for upward strip index j starting at lowest visible glass. j=28 is near the top. About 29 visible or implied bands, extended down one row above a schematic glazed base, using 31 mapped levels. At y≈328, project nine upright positions by x≈(202.33 + 22.075t)/(1 − 0.01163t), t in straight pane widths. 9 regular panes on the straight portion plus corner panes; approximately 0.44 of each repeat glazed.",
+    "laser": "USGS NY_NewYorkCity EPT. Metres from Broadway left corner, x along face, d inward. Ground class 2 x=1–13, d=−10 to −2: 43 points median 9.68 m. Exposed strip inside roof lip x=1–12, d=1–7 outside the mapped cap: 26 class 1 samples median 130.13 m, a 120.45 m rise. Fit 130.13 m on odd 1 m checkerboard squares; held-out 11 median absolute error 0.03 m and 91% within 0.5 m. Separate strip x=7–11, d=19–31: 16 returns median 130.13 m. Mixed heights behind the lip and near the mapped rear junction; ground ring terminates at mapped cap base world y=113 rather than raising through it."
+  },
+  "caveats": [
+    "Partial Broadway elevation. End bands compressed or clipped, horizontal repeat and reveals approximate. Side/rear courses and glazing below crop continued by inference, not an entrance study. The left stepped tower in the photo is unrelated.",
+    "Laser front deck about 6.8 m higher than modeled; city record height 128.6 m is also not this map part. Preserve upper 113–121 m part 1571009562 and 22 m rear mass 3700766352, without duplicating hidden envelope 2780534852."
+  ]
+}

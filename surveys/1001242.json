@@ -1,0 +1,147 @@
+{
+  "bin": 1001242,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 2779047532,
+  "ring": [
+    [
+      -716,
+      894
+    ],
+    [
+      -670,
+      832
+    ],
+    [
+      -671,
+      829
+    ],
+    [
+      -720,
+      793
+    ],
+    [
+      -738,
+      816
+    ],
+    [
+      -718,
+      831
+    ],
+    [
+      -730,
+      847
+    ],
+    [
+      -736,
+      842
+    ],
+    [
+      -756,
+      869
+    ]
+  ],
+  "bbl": 1000890001,
+  "address": "93 Nassau Street",
+  "fit": {
+    "levels": [
+      3.5,
+      7.96,
+      12.54,
+      16.9,
+      21.25,
+      25.85,
+      29.84,
+      33.81,
+      37.98,
+      42.39
+    ],
+    "nassau": [
+      3.32,
+      6.22,
+      9.77,
+      12.89,
+      15.03,
+      17.17,
+      19.31,
+      21.45,
+      23.59,
+      25.73,
+      28.82,
+      31.6,
+      33.8
+    ],
+    "fulton": [
+      1.78,
+      3.83,
+      6.55,
+      8.59,
+      10.63,
+      12.67,
+      15.45,
+      17.75
+    ],
+    "roof": "USGS NY_NewYorkCity EPT. Local metres along Nassau from Fulton and then inward. Class 2 median 11.18 m (143, 1–6 m out and 1 m clear of ends). Front strip x 2–33, depth 0.4–1.5: 96 returns, median 42.39 m above grade. Hold out (3 floor(x/2) + floor(depth/2)) mod 5 = 0: 22/22 within 0.5 m of 42.385 m training median, median error 0.035 m. Southern terrace x 1–7 and depth 1–15: 217 returns median 42.21 m. Inner x 10–29, depth 4–16: median 45.77 m, p90 51.4; retained taller parts, not additional modeled floors.",
+    "photo": "Quads clockwise from top left at 42.39 and 3.50 m, about 21.35 m wide at Fulton and first 20 m on Nassau. Regularized upper rows against the corner bands; raised the main cornice from 25.45 to 25.85 m (Nassau projection y208 to 203 vs y202). Two Nassau centers project to 308,396 and 355,494; arch axis to 414,599. Allow several pixels for relief, shadows and projected corner curvature. Projection is approximate, not a camera recovery."
+  },
+  "identity": "Bennett Building, BIN 1001242 at 93 Nassau Street, Manhattan. The city address and BBL match the tile polygon. The Commons description names the building but says Nassau and Beekman. I identify the pictured rounded corner as Fulton and Nassau instead: the short left face ends at a low neighbor followed by a much taller one, matching 141 and 143 Fulton (22 and 93 m mapped). The 21.35 m return fits the perspective; substituting the 34.94 m Nassau wall at left roughly doubles mean line error. Camera coordinates on Commons disagree with EXIF and are not used for alignment.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Bennett_139_sun_jeh.jpg",
+      "credit": "Jim.henderson; visibility adjustments by Beyond My Ken (2017)",
+      "date": "2010-03-06",
+      "license": "CC0 1.0",
+      "size": [
+        500,
+        664
+      ],
+      "sha256": "d324f998b39f54f24780b5d61e329bc7141d8cea9c1c4c759cc1eaf9a99a0681",
+      "observed": "Nine rows above cropped shopfronts. At left two, four and two regular openings between emphasized piers, wider openings just above shops. Rounded corner with a single sash between projecting courses. At right two windows, a wider framed axis (round arch in first visible row) and closer spacing beyond. Pale ironwork, segmental heads, broad capitals, deeper cornice below top four rows.",
+      "controlsPx": {
+        "fulton": [
+          [
+            106,
+            191
+          ],
+          [
+            263,
+            27
+          ],
+          [
+            250,
+            641
+          ],
+          [
+            20,
+            656
+          ]
+        ],
+        "nassau20": [
+          [
+            263,
+            27
+          ],
+          [
+            445,
+            155
+          ],
+          [
+            543,
+            660
+          ],
+          [
+            250,
+            641
+          ]
+        ]
+      }
+    }
+  ],
+  "caveats": [
+    "Use 6 March per Commons summary and EXIF, not the erroneous original upload description 2010-02-06. The 2017 adjustment is not a new exposure. Corner assignment by geometry rather than conflicting metadata.",
+    "Right edge cropped: bay pitch continued beyond image. Unseen north windows, dark base below the crop, trim profiles, curvature, sash depth and colors illustrative; no tenant graphics. Grade flattened.",
+    "Only feature 2779047532 changes. Other map parts 3712509892, 3712509902, 3712509912 and 3712509922 remain; 0.29 m rear contact curb meets the 42 m minimum. City 51.2 m is for the whole stack."
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "bin": 1015764,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 2883062200,
+  "ring": [
+    [
+      3095,
+      -7790
+    ],
+    [
+      3156,
+      -7756
+    ],
+    [
+      3179,
+      -7798
+    ],
+    [
+      3118,
+      -7832
+    ]
+  ],
+  "bbl": 1008310033,
+  "address": "1 West 29th Street, Manhattan",
+  "identity": "Marble Collegiate Church nave. NYC record 1 W 29 ST, 1854, BBL 1008310033. The selected 31.61 m side runs parallel to and 12.5 m from the West 29th axis. Its Fifth Avenue corner [3156,-7756] is two units from NYC [3156,-7758]. Two laser pinnacles flank a much higher centre on that end, as in the photograph. Only the eastern ring of map feature 2883062200.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Marble_Church_NYC.jpg",
+      "credit": "Gryffindor (uploaded as Marku1988)",
+      "date": "2007-08",
+      "license": "Public domain (author release)",
+      "size": [
+        500,
+        696
+      ],
+      "sha256": "fea5cb925401d79cd1e354d2a27878f820505b26db3cc6100e45969c44265ac9",
+      "observed": "From Fifth and West 29th. Twin corner pinnacles lower than the clock tower, with pale octagonal shafts, corbelled crowns and finials. The gable shoulders have a sloped pierced parapet, moulded ledges, a lower row of corbels, and a tall round-headed opening on the left with a fragment of diamond glazing above its projecting sill. On the return, stepped buttresses and a dentilled eave. Trees hide much of both faces."
+    }
+  ],
+  "fit": {
+    "laser": "USGS NY_NewYorkCity EPT, metres rightward x and inward d from the West 29th side. Class 2 ground median 13.53 m (139, 0<x<31.61, -7<d<0). Fit two slopes using robust least squares (soft L1, 0.1 m scale) on 723 returns inside 2<x<26 and 1<d<20; every fifth reserved in sample order. Ridge at d=10.66, rise 20.106, gradients +0.564 / −0.562. Absolute errors on 181 reserved returns median 0.096, p90 0.211 m. Corner peaks at (30.84,−0.22,23.73), (30.87,21.49,23.80) and corbel zone near 17.8 m. Separate central spire returns over 64 m excluded.",
+    "photo": "Local projective estimate on the Fifth Avenue gable; rough metres north from south corner, height above grade, pixel u,v. Corners use finial, cap and estimated ground line. Stitched panorama: not a pinhole calibration.",
+    "controls": [
+      [
+        0,
+        0,
+        154,
+        672
+      ],
+      [
+        21.67,
+        0,
+        401,
+        654
+      ],
+      [
+        0,
+        17.8,
+        159,
+        393
+      ],
+      [
+        21.67,
+        17.8,
+        386,
+        452
+      ],
+      [
+        0,
+        23.73,
+        162,
+        305
+      ],
+      [
+        21.67,
+        23.73,
+        382,
+        380
+      ]
+    ],
+    "reading": "Arch head (212,478) maps to (3.94,12.53); sill ends (194,626), (230,626) to (2.55,2.69), (5.25,2.65). Parapet top (170,440)–(251,403) to (0.81,14.63)–(7.27,18.62). West 29th piers at about 130,100,74,53 px near the foot, spaced at roughly 5 m in an oblique estimate. After lowering the corbel band and crest, the packed gable profile still projects near (170,430)–(249,399), about 10 to 4 px above the read line. The arch crown projects to (212,478) and inner sill ends to (193,626) and (232,626). These are fit residuals, not independent checks."
+  },
+  "caveats": [
+    "The 2007 Autostitch view has occlusions and local distortion. No north shoulder opening confirmed, so that panel is left blank; tracery, pier spacing and relief depths are inferred. Recessed side panels do not assert glazing. Rear and far side are massing.",
+    "Tower, clock, central entrance and spire are not part of this study. Map tower parts 2883062182, 2883062192 and 2883062222 remain generated, including a vertical gap and truncated silhouette. The hidden outline and spire are not rendered. Western ring of the same feature and north annex 2883062462 also untouched."
+  ]
+}

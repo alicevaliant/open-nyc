@@ -1,0 +1,266 @@
+{
+  "bin": 1079215,
+  "tile": [
+    4823,
+    6159
+  ],
+  "feature": 2498424020,
+  "ring": [
+    [
+      -359,
+      -146
+    ],
+    [
+      -412,
+      -61
+    ],
+    [
+      -296,
+      12
+    ],
+    [
+      -295,
+      10
+    ],
+    [
+      -281,
+      19
+    ],
+    [
+      -228,
+      -64
+    ]
+  ],
+  "bbl": 1001530001,
+  "address": "280 Broadway",
+  "identity": "NYC footprint BIN 1079215, BBL 1001530001, 35 READE ST. Full ground ring between Chambers and Reade with short west end on Broadway. Commons identifies 280 Broadway; camera 40.714818, −74.005968 facing SSE puts Reade at left and Broadway at right, despite the description citing the Chambers corner.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:A.T._Stewart_Dry_Goods_Sun_Building_280_Broadway.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2013-02-05",
+      "license": "CC BY-SA 4.0",
+      "sha256": "b1b30de0d6b2c23491123bc1e6bc498de3dc7e945ff1a97abbae1faab4b720e5",
+      "size": [
+        960,
+        733
+      ],
+      "observed": "Two pale elevations at Reade and Broadway. Broad stone hoods above the second, third and fourth tiers; alternating groups of triangular second-tier hoods and straight heads. Smaller fifth-tier openings, deep bracketed shelf, five close attic lights over the left trio and a raised middle with a stepped white cap. Scaffold hides most of the ground story.",
+      "controlsPx": [
+        [
+          [
+            420.9,
+            -0.2
+          ],
+          [
+            960.3,
+            265.3
+          ],
+          [
+            1018.4,
+            681.1
+          ],
+          [
+            423.6,
+            718.5
+          ]
+        ],
+        [
+          [
+            50,
+            405
+          ],
+          [
+            420,
+            4
+          ],
+          [
+            421,
+            716
+          ],
+          [
+            19,
+            642
+          ]
+        ]
+      ],
+      "controls": "Eave to grade, clockwise from upper left, Broadway then Reade. Distant corners and feet estimated. Broadway fifth- and fourth-tier centers constrain the first homography.",
+      "centersPx": [
+        [
+          [
+            461,
+            168
+          ],
+          [
+            511,
+            186
+          ],
+          [
+            557,
+            202
+          ],
+          [
+            613,
+            225
+          ],
+          [
+            655,
+            240
+          ],
+          [
+            691,
+            252
+          ],
+          [
+            735,
+            266
+          ],
+          [
+            766,
+            279
+          ],
+          [
+            794,
+            293
+          ],
+          [
+            832,
+            305
+          ],
+          [
+            861,
+            314
+          ],
+          [
+            888,
+            326
+          ]
+        ],
+        [
+          [
+            463,
+            248
+          ],
+          [
+            512,
+            263
+          ],
+          [
+            559,
+            279
+          ],
+          [
+            620,
+            297
+          ],
+          [
+            661,
+            312
+          ],
+          [
+            701,
+            323
+          ],
+          [
+            745,
+            338
+          ],
+          [
+            774,
+            345
+          ],
+          [
+            803,
+            356
+          ],
+          [
+            843,
+            367
+          ],
+          [
+            870,
+            376
+          ],
+          [
+            895,
+            385
+          ]
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "deck": 31.85,
+    "eave": 27.7,
+    "court": 11.25,
+    "broadway": [
+      2,
+      4.55,
+      7.05,
+      10.65,
+      13.26,
+      15.86,
+      19.55,
+      22.34,
+      25.1,
+      28.8,
+      31.53,
+      34.24,
+      38.15,
+      40.8,
+      43.45
+    ],
+    "reade": [
+      2.0,
+      4.43,
+      7.02,
+      10.91,
+      13.55,
+      16.25,
+      20.14,
+      22.91,
+      25.62,
+      29.49,
+      32.03,
+      34.55,
+      38.46,
+      41.0,
+      43.6,
+      47.43,
+      50.05,
+      52.8,
+      56.5,
+      59.0,
+      61.6,
+      65.4,
+      68.0
+    ],
+    "levels": [
+      [
+        7.25,
+        10.1
+      ],
+      [
+        12.3,
+        14.5
+      ],
+      [
+        16.55,
+        18.45
+      ],
+      [
+        20.24,
+        21.68
+      ]
+    ],
+    "laser": {
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NY_NewYorkCity/",
+      "reading": "Metres from Reade corner along Broadway, then inwards. Median 10.42 m from 22 class-2 returns in first 5 m outside. In x 8–37, depth 2.5–15: 936 returns median 42.28, median absolute deviation 0.14. Skirts rise roughly 0.64 per metre to depth 5.5. Court x 20–26, depth 26–54: 349 returns median 21.67. Compact raised forms near depths 18, 60 and 65 simplified from patches near elevations 46, 45 and 50."
+    }
+  },
+  "caveats": [
+    "Individual reading of two upper elevations, not the hidden retail level. Base rhythm, trim relief, sash divisions, far bays out of frame and obscured by wires are inferred. Scaffolding and signs omitted. South and rear returns not photo fitted.",
+    "The dated camera record and city survey are separate observations. Use geometry, not the city record year of 1910, to identify the building; the file describes successive 19th-century additions. Court edges, rooftop equipment and hips generalized; flat scene grade.",
+    "The 33 m clip 2780422580 on 4823/6160 repeats the same south shell to the tile buffer at z = −64. Only that exact duplicate is suppressed in Illustrated."
+  ]
+}

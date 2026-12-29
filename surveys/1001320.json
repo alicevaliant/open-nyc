@@ -1,0 +1,133 @@
+{
+  "bin": 1001320,
+  "tile": [
+    4824,
+    6160
+  ],
+  "feature": 36963790,
+  "ring": [
+    [
+      46,
+      1685
+    ],
+    [
+      75,
+      1730
+    ],
+    [
+      77,
+      1731
+    ],
+    [
+      105,
+      1713
+    ],
+    [
+      97,
+      1700
+    ],
+    [
+      84,
+      1708
+    ],
+    [
+      66,
+      1681
+    ],
+    [
+      80,
+      1671
+    ],
+    [
+      69,
+      1654
+    ],
+    [
+      56,
+      1663
+    ],
+    [
+      63,
+      1674
+    ]
+  ],
+  "bbl": 1000960012,
+  "address": "19 Fulton Street, Manhattan",
+  "identity": "Tile record 1000960012 gives 19 Fulton Street; the photograph is titled 17 Fulton. Its caption places the view across Front looking north from Fulton. The rounded corner, long face on Fulton with a lower brick neighbor at left, shorter return on Front and four levels match this corner lot. Camera metadata projects about 20 m beyond the corner and 13 m out from the long face. Tile 4823/6160 holds only the x=64 buffer clip of this same footprint; suppress just that clip in Illustrated.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:17_Fulton_St_2021_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2021-05-06",
+      "license": "CC BY 4.0",
+      "size": [
+        960,
+        768
+      ],
+      "sha256": "7cefae4b6640db8a3f721247791fcd3272c9dc344c712abe48324e402d88b990",
+      "observed": "Four glazed levels in pale painted frames; 13 straight intervals on Fulton and eight on Front, divided by a continuous curved turn. Broad white aprons and thin lips, round posts against dark panes, low dark plinth, transoms and a broad suspended canopy with diagonal ties. Tree, light and furniture obscure some street-level openings.",
+      "fultonPx": [
+        [
+          218,
+          363
+        ],
+        [
+          432,
+          75
+        ],
+        [
+          450,
+          731
+        ],
+        [
+          192,
+          694
+        ]
+      ],
+      "frontPx": [
+        [
+          500,
+          69
+        ],
+        [
+          819,
+          205
+        ],
+        [
+          898,
+          675
+        ],
+        [
+          528,
+          726
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "openings": [
+      [
+        0.92,
+        4.13
+      ],
+      [
+        5.52,
+        7.6
+      ],
+      [
+        9.02,
+        11.24
+      ],
+      [
+        12.69,
+        14.81
+      ]
+    ],
+    "reading": "Metres above pavement, glass sill to head. Separate perspective rectification to 23.55 and 14.03 m tangent runs and 16.35 m crown; corners estimated at the beginning of the curve, grade partly obscured. Checked projected piers and glass against both faces. Shifted the Front tangency right and lowered the three upper heads after the first projection put them in the aprons.",
+    "laser": "USGS NY_NewYorkCity EPT, metres along/in from Fulton. Class 2 pavement median 1.69 (54, along 0–24.23, outward 1–6). Class 1 returns along 1–23 and inset 1–4: median 17.34 (41; p10–90 17.30–17.37), or 15.65 relative. Within 0.5 m outside the wall clusters near 6.3, 10, 13.6 and 18.0 support the canopy and horizontal breaks. Right wing median 17.34 (17), left rear 19.215 (22, mixed); two raised clusters approximated from medians 19.81 and 19.58 (6 and 9 samples)."
+  },
+  "caveats": [
+    "Street elevations only. No shop names or furnishings. Radius, canopy projection, post profiles and door limits estimated; tangent endpoints on the map bevel are approximate. Rear and equipment simplified; mixed left wing returns do not resolve its slope.",
+    "Four levels agree with the city record. The 19 m map extrusion is higher than the principal scanned roof; do not use it to stretch the tiers."
+  ]
+}

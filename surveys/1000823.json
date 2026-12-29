@@ -1,0 +1,176 @@
+{
+  "bin": 1000823,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 2780535252,
+  "ring": [
+    [
+      -1364,
+      1977
+    ],
+    [
+      -1373,
+      2009
+    ],
+    [
+      -1380,
+      2048
+    ],
+    [
+      -1293,
+      2050
+    ],
+    [
+      -1294,
+      2045
+    ],
+    [
+      -1309,
+      2044
+    ],
+    [
+      -1307,
+      1996
+    ],
+    [
+      -1314,
+      1995
+    ],
+    [
+      -1314,
+      1986
+    ]
+  ],
+  "bbl": 1000250010,
+  "address": "41 Broad Street, Manhattan",
+  "identity": "NYC footprint BIN 1000823, lot 1000250010, 41 BROAD ST. The photograph names this address; the exposed southern brick flank, much taller northern neighbor and slight bend of Broad Street agree with the map view north from the west side. Only the lower of the two rendered parts is fitted.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:41-broad-street.jpg",
+      "credit": "Americasroof",
+      "date": "2009-03-26",
+      "license": "CC BY 3.0",
+      "sha256": "cdc7ea3419b755e0374e8f4a5a65397982031628da580ce29de61148b5334d59",
+      "size": [
+        500,
+        622
+      ],
+      "observed": "Light stone street wall with tall dark ground openings flanking a columned pediment. Seven-bay reading from the tall and shorter rows over this, hanging garlands on a broad belt, six fluted giant columns with curled heads between bays, windows on three levels behind them, another small row in the attic and deep projecting cornice. Rightmost small entrance. Flag and pole obscure the lower left. Upper setback and foot of wall cropped.",
+      "marksPx": [
+        [
+          2,
+          244,
+          414,
+          244,
+          370,
+          244,
+          392
+        ],
+        [
+          3,
+          266,
+          402,
+          266,
+          343,
+          267,
+          376
+        ],
+        [
+          4,
+          298,
+          377,
+          297,
+          319,
+          298,
+          351
+        ],
+        [
+          5,
+          340,
+          347,
+          338,
+          289,
+          339,
+          321
+        ],
+        [
+          6,
+          393,
+          314,
+          389,
+          253,
+          391,
+          286
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "axes": [
+      3.46,
+      7.8,
+      12.13,
+      16.47,
+      20.81,
+      25.14,
+      29.48
+    ],
+    "rows": [
+      [
+        10.45,
+        13.08
+      ],
+      [
+        14.39,
+        15.95
+      ],
+      [
+        17.45,
+        19.1
+      ],
+      [
+        20.85,
+        22.6
+      ],
+      [
+        24.4,
+        26.4
+      ],
+      [
+        28.5,
+        29.95
+      ]
+    ],
+    "projection": [
+      [
+        0.04954,
+        2.1427,
+        184.685
+      ],
+      [
+        -11.04008,
+        -10.63917,
+        636.81177
+      ],
+      [
+        -0.01905262,
+        0.00832469,
+        1
+      ]
+    ],
+    "projectionCheck": "Approximate planar fit in metres from northern end along the 32.94 m Broad Street chord and above local grade. Robust fit to opening rows and estimated frieze and cornice heights. marksPx: zero-based bay, x/y at tall head, square head, square sill. Check visible wall apertures, not projecting ornament. Left openings, flag-covered entry and cropped right heads uncertain; apply rhythm to obscured bays. Mesh follows the two actual plan edges, bowing out 0.79 m relative to this rectification.",
+    "grade": 3.575,
+    "roof": [
+      40.114,
+      0.7595
+    ],
+    "check": "USGS NY_NewYorkCity EPT. Class 2 in front strip 1.5–6.5 m from chord, stations 1–32 m: 90 returns, median elevation 3.575 m, p10–90 3.439–3.751. Class 1, stations 6–20 m, 1.5–6.75 m back: 122 returns. Least-squares height over grade = 40.114 + 0.7595 × depth. Five folds by metre of frontage mod 5: median absolute error 0.126 m, 121/122 within 0.50 m. Same stations: 17 returns 0.95–1.65 m out median 33.565 m; 21 from −0.2 to 0.4 m back median 37.735 m. At depth 8–22 m, median 50.905 m includes retained upper part (349 returns); not a measurement of the podium."
+  },
+  "caveats": [
+    "The 2009 oblique image is not a present-day inventory. Grade, opening depths, lower doors and shallow relief are approximate; masked bays repeat the visible spacing. Side and rear openings are not studied.",
+    "The inclined roof sample is local. Its continuation across the front, two step positions and a flat support at world height 46 m are simplifications; the north and south roof ends differ. The generated 46–53 m setback (3782915332) stays in place.",
+    "The model uses the −0.90 m pedestrian path for grade; bases extend down to underlying terrain. Photo fit is tighter at the two lower window bands (15 marks, median 2.0 px, maximum 5.92 px) than in the foreshortened colonnade; deepened reveals there are interpretive."
+  ]
+}
