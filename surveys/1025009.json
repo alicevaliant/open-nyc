@@ -1,0 +1,257 @@
+{
+  "bin": 1025009,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 2646723140,
+  "ring": [
+    [
+      2594,
+      -11310
+    ],
+    [
+      2622,
+      -11294
+    ],
+    [
+      2633,
+      -11314
+    ],
+    [
+      2642,
+      -11308
+    ],
+    [
+      2632,
+      -11289
+    ],
+    [
+      2659,
+      -11274
+    ],
+    [
+      2670,
+      -11294
+    ],
+    [
+      2679,
+      -11289
+    ],
+    [
+      2668,
+      -11269
+    ],
+    [
+      2697,
+      -11253
+    ],
+    [
+      2707,
+      -11270
+    ],
+    [
+      2698,
+      -11275
+    ],
+    [
+      2707,
+      -11292
+    ],
+    [
+      2716,
+      -11286
+    ],
+    [
+      2725,
+      -11303
+    ],
+    [
+      2695,
+      -11320
+    ],
+    [
+      2687,
+      -11306
+    ],
+    [
+      2678,
+      -11311
+    ],
+    [
+      2686,
+      -11325
+    ],
+    [
+      2661,
+      -11339
+    ],
+    [
+      2654,
+      -11325
+    ],
+    [
+      2645,
+      -11330
+    ],
+    [
+      2652,
+      -11344
+    ],
+    [
+      2622,
+      -11361
+    ],
+    [
+      2613,
+      -11344
+    ],
+    [
+      2622,
+      -11339
+    ],
+    [
+      2620,
+      -11335
+    ],
+    [
+      2613,
+      -11322
+    ],
+    [
+      2603,
+      -11328
+    ]
+  ],
+  "bbl": 1010360014,
+  "address": "325 West 45th Street, Manhattan",
+  "identity": "City records: 325 W 45 ST, 1924 apartment house on lot 1010360014. One of seven rings grouped under a common 32 m map height. The city footprint and selected outline have the same distinctive series of six notches, including two deep slots dividing the West 45th Street elevation into three wings.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:The_Whitby,_2015.JPG",
+      "size": [
+        960,
+        938
+      ],
+      "sha256": "0a8d57aa990bf2ba822c268d02c32aa4ca31e4ab4d09eed2936dad732b4b00be",
+      "credit": "Michael Bednarek",
+      "date": "2015-10-05",
+      "license": "CC BY-SA 4.0",
+      "observed": "The file identifies 325 West 45 Street. Oblique view from the east, house number on a long dark teal canopy entering the nearer slot. Pale buff brick, three wings, ten rows of dark green sash. Center: three pairs of openings, each pair grouped under one tall round arch above a belt. Far wing: two such pairs between singles. Near crown cropped. Paired pale lower surrounds with round bosses between rows, ground grilles, horizontal cornices with brackets. Narrow return windows; trees and cars obscure substantial areas.",
+      "marksPx": [
+        [
+          451,
+          707
+        ],
+        [
+          530,
+          700
+        ],
+        [
+          568,
+          697
+        ],
+        [
+          668,
+          691
+        ],
+        [
+          723,
+          687
+        ],
+        [
+          843,
+          675
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8; metres. Coordinates x from the west corner toward ring[1], d into the building. Ground: 164 class 2 points at 0<x<53.39 and −6<d<−1, median 11.09 m (P10–90 10.903–11.24). All roof values relative to that median; class 1.",
+    "deck": 28.27,
+    "parapet": 29.54,
+    "center": 31.53,
+    "tower": 36.1,
+    "peak": 39.81,
+    "measurements": [
+      "Front wings, d<9 and x<14 or x>39, inset >1 m: 196 returns, median 28.27, MAD 0.10. Rear wings d>18 and x<15 or x>38, same inset: 181 returns, median 28.25, MAD 0.06.",
+      "Front parapet, 0<x<53, −0.7<d<1.2, h>29: 63 returns, median 29.54, MAD 0.04. Court strips at 16–18 and 35–37 x, d=0–9: 25 returns, median 2.96; surfaces not identified.",
+      "Central setback, x=21–32 and d=4–23 excluding x=23–30 and d=6–19: 129 returns, median 31.53, MAD 0.06. Higher clusters at 35–36 m around d=7–11 and 15–18; 8 returns at x=25–29 and d=16–18 give median 36.16. Highest cluster, 14 returns above 39 m at x=20–33 and d=4–16: median 39.805, P05–95 x=24.87–28.03 and d=7.84–10.76."
+    ],
+    "axes": [
+      [
+        2.62,
+        4.8,
+        6.05,
+        8.38,
+        9.63,
+        12.33
+      ],
+      [
+        2.94,
+        4.19,
+        6.2,
+        7.45,
+        9.49,
+        10.74
+      ],
+      [
+        2.92,
+        5.69,
+        6.94,
+        9.61,
+        10.86,
+        13.21
+      ]
+    ],
+    "sills": [
+      0.28,
+      2.98,
+      5.99,
+      8.77,
+      11.55,
+      14.33,
+      17.11,
+      19.89,
+      22.9,
+      25.5
+    ],
+    "heads": [
+      2.03,
+      4.91,
+      7.76,
+      10.54,
+      13.32,
+      16.1,
+      18.88,
+      21.66,
+      24.67,
+      27.27
+    ],
+    "base": 5.7,
+    "belt": 22.51,
+    "projection": [
+      [
+        4.317851246563745,
+        4.243283132667252,
+        -0.290730615659403
+      ],
+      [
+        -10.844821118961818,
+        -13.260802541436986,
+        820.6393005443512
+      ],
+      [
+        -0.01438540425784511,
+        0.006209996947856312,
+        1.0
+      ]
+    ],
+    "photometry": "One perspective from the three coplanar front approximations. Control parapet pixels (105,362), (193,278), (232,238), (383,96), (464,19) at h=29.54, courses near 22.51 and 5.70 and estimated grade through obstructions. Rectified opening axes relative to each wing; overlay corrected near pair offsets. Projection uses x from first corner, y up, ignoring sub-metre depth scatter. marksPx: head centers of the six second-row windows of the east wing from left to right.",
+    "canopy": "Class 1 cluster at x=35–37.1, d=−3 to 0, h≈3.1 supports canopy extent. No separate roof assigned to the entire gap."
+  },
+  "caveats": [
+    "This is a street elevation study. Upper right and foliage-hidden bays inferred from repetitions; individual glazing, grilles, relief and canopy depth approximate. The base line is estimated. No reconstruction of lettering, concealed doors or the west slot at grade.",
+    "Treat the sparse return-wall openings as indicative, not a full elevation. Plain rear and unseen walls. Roof boxes approximate the main clusters, not equipment identities; small outliers omitted. Flat viewer datum ignores sidewalk slope."
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "bin": 1016921,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 2650425852,
+  "ring": [
+    [
+      3200,
+      -7675
+    ],
+    [
+      3167,
+      -7617
+    ],
+    [
+      3251,
+      -7570
+    ],
+    [
+      3258,
+      -7583
+    ],
+    [
+      3269,
+      -7577
+    ],
+    [
+      3294,
+      -7622
+    ]
+  ],
+  "bbl": "1008580078",
+  "address": "261 Fifth Avenue, Manhattan",
+  "identity": "City BIN 1016921 on BBL 1008580078. Commons caption places 261 Fifth at East 29th; 261 is repeated above the drum and at the jambs. The short street face on the east side of Fifth runs from the 29th Street corner southward. The mapped camera position lies opposite that face, about 8.65 m along it.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:261_Fifth_Avenue_entrance.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2011-04-25",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "68b6e0c0d8563c7ebc711a7ae19a50840e0eb944015d8077188dd1a5af613562",
+      "observed": "Revolving entrance between angled glazed wings with brass-colored divisions. Pale pinkish stone, dark lintel with five wider gold stripes, stepped red and blue blocks at each end. A silver grille of fine bars rising between horizontal ribs. Stepped metal drops over ochre masonry and part of a wide multi-light window. Address, plaques and occupant lettering not modeled."
+    }
+  ],
+  "fit": {
+    "center": 9,
+    "tiers": [
+      62.48,
+      69.57,
+      76.48,
+      83.46,
+      90.53,
+      97.96,
+      101.04
+    ],
+    "floors": [
+      10.24,
+      13.91,
+      17.34,
+      21.05,
+      24.42,
+      28.04,
+      31.52,
+      35.06,
+      38.51,
+      41.91,
+      45.63,
+      49.05,
+      52.06,
+      55.92,
+      59.58
+    ]
+  },
+  "caveats": [
+    "Partial elevation: only entrance and immediately adjoining surfaces photographed. Exact position on Fifth, absolute scale, door depth, glass, ornament and grille details approximate. Flanking bays, upper and side fenestration inferred, other walls plain. Upper step edges approximate.",
+    "Commons caption gives 28 floors, 1928–29; city record gives 25 floors and 1929. No floor count inferred from the roof levels. Photo from 25 April 2011, uploaded 26 April; not a current-condition claim."
+  ]
+}

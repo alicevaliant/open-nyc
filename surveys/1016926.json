@@ -1,0 +1,150 @@
+{
+  "bin": 1016926,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 2478555430,
+  "ring": [
+    [
+      3325,
+      -7697
+    ],
+    [
+      3359,
+      -7677
+    ],
+    [
+      3355,
+      -7670
+    ],
+    [
+      3349,
+      -7669
+    ],
+    [
+      3348,
+      -7666
+    ],
+    [
+      3351,
+      -7657
+    ],
+    [
+      3362,
+      -7658
+    ],
+    [
+      3364,
+      -7653
+    ],
+    [
+      3369,
+      -7650
+    ],
+    [
+      3366,
+      -7644
+    ],
+    [
+      3362,
+      -7647
+    ],
+    [
+      3358,
+      -7640
+    ],
+    [
+      3364,
+      -7636
+    ],
+    [
+      3363,
+      -7632
+    ],
+    [
+      3366,
+      -7629
+    ],
+    [
+      3370,
+      -7629
+    ],
+    [
+      3372,
+      -7632
+    ],
+    [
+      3383,
+      -7626
+    ],
+    [
+      3397,
+      -7650
+    ],
+    [
+      3409,
+      -7643
+    ],
+    [
+      3424,
+      -7670
+    ],
+    [
+      3416,
+      -7674
+    ],
+    [
+      3418,
+      -7677
+    ],
+    [
+      3328,
+      -7727
+    ],
+    [
+      3318,
+      -7708
+    ],
+    [
+      3319,
+      -7707
+    ],
+    [
+      3321,
+      -7702
+    ],
+    [
+      3326,
+      -7699
+    ]
+  ],
+  "bbl": 1008590006,
+  "address": "3 East 29th Street",
+  "identity": "Parts of the same OpenFreeMap feature span many blocks. The ring with the skewed east return and west court selects this one NYC footprint and BBL. The Commons caption gives 1 West 29th but also says between Fifth and Madison. The latter, the camera coordinates in this courtyard, its south-facing tower and the measured roof positions all agree with the East 29th Street site. Address follows the city record.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Little_Church_Around_the_Corner_west_courtyard.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2011-04-25",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sha256": "2420688d6ea66c5e6f1fc8a5895f27548f77008f48ef5fc4c6b13ea096c9510f",
+      "size": [
+        960,
+        772
+      ],
+      "observed": "West courtyard, Church of the Transfiguration: dark red masonry, low trio of lancets under green standing seams, small gable behind foliage. The projecting tower has stepped side piers, a pointed timber entry with a faceted green hood, three long lancets with higher centre, then a pair of reddish lights inside one arch. Crop ends below the spire."
+    }
+  ],
+  "fit": {
+    "scope": "Tower and west courtyard elevation with measured roof masses, not all elevations.",
+    "frame": "Metres from north-west corner (ring[23]) along back wall toward ring[22], +z south into the court.",
+    "controls": "Approximate planar rectification of tower, using foot corners (687,765) (890,765) and eave (868,34) (661,58) against x 10.2–14 m, height 13.08 m. Hood apex marks (730,330), (780,308), (826,328); upper sill near (730,220); entrance head (781,567). Overlay shifted lancet centres 0.13 m east and lifted the low gable 0.09 m. The recessed west openings use neighbouring-plane estimates, not the same calibration.",
+    "roof": "USGS NY_NewYorkCity, 54 class 2 points at x 0–16, z 13–17: median 12.79 m, 10–90% 12.60–13.03. Relative to this, eave samples near tower corners 13.0–13.2 m, high point 18.87 at (12.08,11.25). Robust plane fits on interior samples, every fifth withheld: west north slope +0.474 over z, median absolute error 0.11 m on 20; west south −0.482, 0.089 m on 15; main south −1.025, 0.16 m on 9. Cross roof slopes +1.12/−1.13 along x. Sections adjusted to meet one another and mapped footprint; errors refer to sample planes, not complete mesh."
+  },
+  "caveats": [
+    "Photo dates to 2011. Not a contemporary condition survey. Tree cover, perspective and benches obscure trim, gable and grade.",
+    "Tower point and roof joins are approximations. East wing, rear and far side are massing only. Adjacent bay-front building and garden features not modeled. Step counts bridge the lower map terrain and are not measured."
+  ]
+}

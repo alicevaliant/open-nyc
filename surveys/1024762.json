@@ -1,0 +1,105 @@
+{
+  "bin": 1024762,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 35655770,
+  "ring": [
+    [
+      3389,
+      -11425
+    ],
+    [
+      3336,
+      -11454
+    ],
+    [
+      3304,
+      -11397
+    ],
+    [
+      3357,
+      -11368
+    ]
+  ],
+  "bbl": 1010190050,
+  "address": "220 West 48th Street, Manhattan",
+  "identity": "City tile matcher and photographed building name agree for the 1913 theater at 220 West 48th Street, BIN 1024762, lot 1010190050. The mapped north-facing edge runs from [3389,−11425] to [3336,−11454], two grid units south of the city corners. West 48th Street lies about 10 m in front of it. The photo and canopy returns support the narrower stone front inside this envelope.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:The_Longacre_Theatre_-_The_Prom_(48193461707).jpg",
+      "credit": "Ajay Suresh",
+      "date": "2019-07-03",
+      "license": "CC BY 2.0",
+      "size": [
+        960,
+        720
+      ],
+      "sha256": "dc84436a0aba865d3fb17d3d7c691fb735121c216b51de5ee9aff42bed162330",
+      "observed": "Frontal view. Six fluted shafts divide five bays beneath a deep ornamented cornice. The two outer bays have round-headed blind niches and projecting sills. Tall divided windows with segmental pediments flank a projecting sign that hides most of the middle opening. A short attic has five pairs of deep windows and a stepped parapet. Three pairs of glazed entry doors between display cases, dark openings farther out. Two suspension rods, a deep lit canopy and wall lights. A pole and pedestrians mask parts of the edges and ground storey."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "Metres from first mapped corner, x along West 48th Street and d inward. 39 class 2 returns at 2<x<25, −9<d<−5 give grade 16.56 m (10–90%: 16.478–16.682).",
+    "samples": "Open rectangles [x0,x1,d0,d1,count,median rise,median absolute deviation,count within 0.5 m]. All returns, in-sample. Main and rear decks, canopy, mixed strip on left, then front edge.",
+    "zones": [
+      [
+        7,
+        23,
+        5,
+        14,
+        388,
+        16.29,
+        0.085,
+        327
+      ],
+      [
+        5,
+        25,
+        21,
+        26,
+        306,
+        20.71,
+        0.13,
+        232
+      ],
+      [
+        9,
+        23,
+        -3.5,
+        -1,
+        112,
+        4.395,
+        0.125,
+        76
+      ],
+      [
+        1,
+        3,
+        2,
+        12,
+        62,
+        12.98,
+        2.195,
+        9
+      ],
+      [
+        3.6,
+        27,
+        -0.5,
+        0.65,
+        154,
+        16.435,
+        0.5,
+        77
+      ]
+    ],
+    "mass": "The 27.34 m mapped frontage includes a strip at photo left where the returns at the street edge fall to ground. The dressed front starts about 3.54 m in from that end. The tall rear volume begins about 19.6 m inward. Canopy edge at 3.65 m out; the returns rise from roughly 4.3 near the wall to 4.6 m near the edge."
+  },
+  "caveats": [
+    "Architecture only. Lettering, posters and the projecting vertical sign are omitted. The central tall light behind the sign repeats its visible neighbors by inference. Upper sash divisions, relief, carving and opening depths are simplified.",
+    "The scan does not date or verify the photographed finishes. The setback and lower height of the narrow eastern strip are schematic, not a reliable level fit; the mapped shell controls the rear extent. Rooftop equipment and remote faces not studied."
+  ]
+}

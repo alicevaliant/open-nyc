@@ -1,0 +1,137 @@
+{
+  "bin": 3116871,
+  "tile": [
+    4826,
+    6163
+  ],
+  "feature": 33618090,
+  "ring": [
+    [
+      8838,
+      15568
+    ],
+    [
+      8893,
+      15564
+    ],
+    [
+      8885,
+      15450
+    ],
+    [
+      8833,
+      15453
+    ],
+    [
+      8838,
+      15545
+    ],
+    [
+      8837,
+      15545
+    ]
+  ],
+  "bbl": 3050890051,
+  "address": "2273 Church Avenue, Brooklyn",
+  "identity": "BIN 3116871, BBL 3050890051. City and OSM way 248137818 overlap by about 97/98%; the map tile places both 2273 and United States Post Office at grid [8864,15525] in this polygon. Church Avenue runs immediately south, with Bedford Avenue to the east. The frontage is the 24.96 m south edge.",
+  "fit": {
+    "frame": "x metres along Church Avenue from the west corner; d northward behind the wall, y above the sidewalk (viewer −0.68 m).",
+    "source": "USGS NY_NewYorkCity EPT levels 0–8.",
+    "ground": 14.97,
+    "groundSample": "Median elevation of 166 class 2 points over 0 < x < 24.96 and −6 < d < 0.",
+    "roof": "Reserve metre squares where (floor(x) + 3 floor(d)) mod 5 = 0. Street roof: robust two-line fit on 352 class 1 returns, 1 ≤ x < 24 and 0 ≤ d < 9.55. Height min(7.72 + 0.826d, 15.45 − 0.815d); ridge at d=4.71, y=11.61. Median absolute error 0.125 m on 94 reserved returns, all within 0.5 m. Rear levels below use non-ground medians. Columns [x limits, d limits, training n, level m, reserved n, reserved median absolute error m, n within 0.5 m].",
+    "decks": [
+      [
+        [
+          2,
+          24
+        ],
+        [
+          10.7,
+          36.5
+        ],
+        414,
+        5.62,
+        105,
+        0.07,
+        98
+      ],
+      [
+        [
+          4.5,
+          24
+        ],
+        [
+          37.4,
+          44
+        ],
+        123,
+        8.7,
+        30,
+        0.13,
+        29
+      ],
+      [
+        [
+          2,
+          24
+        ],
+        [
+          45,
+          51
+        ],
+        233,
+        3.99,
+        63,
+        0.03,
+        63
+      ]
+    ],
+    "points": [
+      [
+        0,
+        0,
+        11,
+        472
+      ],
+      [
+        24.96,
+        0,
+        938,
+        454
+      ],
+      [
+        24.96,
+        7.25,
+        921,
+        205
+      ],
+      [
+        0,
+        7.25,
+        23,
+        205
+      ]
+    ],
+    "rectangle": [
+      25,
+      8
+    ],
+    "controls": "[x,y,u,v] at estimated sidewalk corners and top of the brick in the entire preview, pixels from top left. Wall height inferred from the fitted pitch, fascia and sill lines. Inverting the plane at v=220 places the seven sash centres near x = 2.72, 5.97, 9.25, 12.56, 15.87, 19.10, 22.29. The lower sash at u=385 runs approximately from y=1.31 to 3.98 and the grille head from y=3.32 to 4.23. Compared packed wall projection to the rectified source and added the projecting case beside the gate."
+  },
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Flatbush_PO_jeh.JPG",
+      "credit": "Jim.henderson",
+      "date": "2008-12-14",
+      "license": "Public domain (author release)",
+      "size": [
+        960,
+        548
+      ],
+      "sha256": "1596ebd28c9766739972522e8357a8d910e92b254623677688fde74a375cfc04",
+      "observed": "Looking north across Church Avenue at Flatbush Station. Broad gray-brown pitched roof with thin horizontal courses and small eave guards. Red brick in two registers, light string course below seven short sashes. Three tall windows on either side of a shuttered central entrance, light lintels and sills, louver at upper left of the first lower bay. Grille, inscribed pale stone, dark casing, two lantern stands, iron railings and a pipe to the right."
+    }
+  ],
+  "caveats": "Church Avenue elevation in the 2008 photograph, not a claim of current condition. Lamp post, signs, boxes and pedestrians obscure portions of the base. Window recess, coping, metalwork and lettering simplified; only the station name represented. No side or rear opening evidence. Laser deck extrapolated through a central patch sparse in returns; uncertain equipment, high returns near the rear of the gable and low structures beyond the polygon excluded."
+}

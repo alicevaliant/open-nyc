@@ -1,0 +1,83 @@
+{
+  "bin": 1057186,
+  "address": "316 West 103rd Street, Manhattan",
+  "bbl": "1018900034",
+  "tile": [
+    4825,
+    6154
+  ],
+  "feature": 36230660,
+  "ring": [
+    [
+      6140,
+      -21181
+    ],
+    [
+      6136,
+      -21186
+    ],
+    [
+      6132,
+      -21189
+    ],
+    [
+      6125,
+      -21189
+    ],
+    [
+      6103,
+      -21148
+    ],
+    [
+      6118,
+      -21140
+    ]
+  ],
+  "identity": "The file description identifies 316 between 314 and 305 Riverside Drive, beyond the paired row houses following 308. The city footprint and parcel for 316 West 103rd Street occupy that position between BINs 1057185 and 1057187, with a bowed north front and an open gap on the west. The single matching map feature has a 7.69 m chord along West 103rd and three projecting edges. The USGS ledge and higher setback agree with the photo.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:103rd_Street,_South_Side,_with_(from_left_to_right)_875_West_End_Avenue,_and_308,_312,_314_and_316_West_103rd_Street,_Manhattan,_New_York.jpg",
+      "credit": "Deansfa",
+      "date": "2018-01-13",
+      "license": "CC BY-SA 4.0",
+      "sha256": "a046d370744f56991cd3f8d9c637726d15119ee35dfe407f5dd164687f6fa877",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Pale narrow house just before the gap and tall building at right. Three tall, dark-framed, round-headed openings in a scored base. Two small projecting boxes below the center and right sills. A low dark barred opening at right. Dark branching brackets at the ends and a row of pale supports under a projecting patterned belt. Two canted facets, each with a baluster-like panel below two superposed dark sash openings. Heavy black bracketed cornice. A lighter horizontally banded upper volume with a dark right return rises above. Vehicles obscure the foot and left approach."
+    }
+  ],
+  "fit": {
+    "brow": 14.22,
+    "rim": 18.28,
+    "strip": 17.44,
+    "cap": 18.29,
+    "ground": "USGS NY_NewYorkCity EPT class 2. Median 30.165 m from 10 returns between 2 and 6 m streetward of the frontage chord. Render relative to flat sidewalk. Local x runs from vertex 0 to vertex 3; positive depth runs into lot.",
+    "roofCheck": "In-sample x and depth intervals in metres; sample count, median elevation above grade and median absolute deviation (m). Bow ledge x .3–7.4, d −1.3–.5, above 12 m only: 33, 14.215, .045. Raised rim x .5–7, d .6–.95: 6, 18.28, .105. Strip behind rim x .5–7, d 1.1–1.6: 16, 17.44, .055. High front section x .8–6.9, d 2–5.8: 73, 18.285, .08. Falling rear section x .8–6.85, d 7–19.9: model 17.56 − .062 depth; 214 samples, .052 median absolute error, 181 within .5 m. Two raised patches x 2.65–3.85, d 9–12.6 (13, 18.745, .02) and x .45–1.35, d 13.2–14.8 (8, 18.47, .12).",
+    "chordPx": [
+      [
+        275,
+        295
+      ],
+      [
+        359,
+        247
+      ],
+      [
+        394,
+        559
+      ],
+      [
+        292,
+        573
+      ]
+    ],
+    "controls": "Approximate wall-plane corners from upper left, including estimated grade. Project canted facets with a second depth term; compare at native size. Arch crowns near (301,462), (331,454), (364,444); upper right sash heads near (334,357) and (328,290). Packed glass reprojection within the approximate chord frame (depth column −18, −14, −.030 for metres outward) prompted a 10 cm upward correction to the lower sills and a small shift of the left upper lights. Not a camera calibration."
+  },
+  "caveats": [
+    "The 2018 image, USGS cloud and city records need not be contemporaneous. The city lists three floors and 16.4 m; the scan separates the 14.22 m ledge from a higher volume.",
+    "Upper bow approximated by two canted faces with flat margins over a straighter lower wall, rather than copying three coarse map edges down to grade. Exact angles, relief, sash divisions, hardware and repeated ornament are estimates. No entrance inferred behind the car or along the passage.",
+    "Rear, roof equipment, other basement openings and side openings unresolved. Roof steps follow clusters, not measured breaklines."
+  ]
+}

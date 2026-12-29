@@ -1,0 +1,143 @@
+{
+  "bin": 1007941,
+  "tile": [
+    4824,
+    6159
+  ],
+  "feature": 2418333260,
+  "ring": [
+    [
+      1604,
+      -2691
+    ],
+    [
+      1521,
+      -2560
+    ],
+    [
+      1585,
+      -2510
+    ],
+    [
+      1646,
+      -2670
+    ],
+    [
+      1645,
+      -2672
+    ]
+  ],
+  "bbl": "1005107502",
+  "address": "281 Mulberry Street, Manhattan",
+  "fit": {
+    "grade": -0.68,
+    "tiers": [
+      [
+        21.7,
+        29.6,
+        6.2,
+        17.2,
+        30.86,
+        34.31
+      ],
+      [
+        37.9,
+        64.9,
+        4.2,
+        20.2,
+        37.95,
+        41.61
+      ],
+      [
+        38.7,
+        61.3,
+        20.3,
+        27,
+        37.95,
+        44.61
+      ]
+    ],
+    "source": "USGS NY_NewYorkCity EPT, levels 0–8",
+    "frame": "x along Lafayette toward Jersey, d into the footprint, metres above a 13.0 m datum. Class 2 between 1 and 6 m out from the first edge: 372 returns, median 12.96 m, p05–95 12.61–13.27; along Houston 58 returns, median 13.13. Local illustrated sidewalk −0.68.",
+    "roof": "Model first deck at 30.86 m and southern deck at 37.95 m. Additional tiers: [left, right, front, back, base, top] in metres. Bounds and oblique seam simplified from 2 m bins. Figures below are local checks, not a score for all roof surfaces. For each indicated rectangle, use class 1 median rounded to 0.01 m, withholding cells with (floor(x) + 2 floor(d)) mod 5 = 0. Adjacent panels and equipment produce larger residuals outside these cores.",
+    "columns": "[x min, x max, d min, d max, height, samples, withheld, median absolute error, withheld within 0.5 m]",
+    "sections": [
+      [
+        1,
+        20,
+        2,
+        19,
+        30.86,
+        518,
+        111,
+        0.18,
+        85
+      ],
+      [
+        22,
+        29,
+        7,
+        16,
+        34.31,
+        87,
+        22,
+        0.05,
+        19
+      ],
+      [
+        40,
+        60,
+        2,
+        4,
+        37.95,
+        44,
+        9,
+        0.07,
+        9
+      ],
+      [
+        41,
+        57,
+        6,
+        18,
+        41.61,
+        232,
+        37,
+        0.05,
+        31
+      ],
+      [
+        47,
+        60,
+        21,
+        25,
+        44.61,
+        77,
+        17,
+        0.03,
+        14
+      ]
+    ],
+    "photo": "Two-plane perspective fit to successive pier and parapet marks, belts and estimated feet; assumed 31.9 and 39.4 m parapets. On Lafayette the lower cap runs roughly (350,8) to (684,194); higher cap (661,83) to (900,249). Houston returns to (80,152). Belt corners (350,434) and (350,276) locate the paired and triple tiers near 11.0 and 18.3 m. Estimated step x=29.35 m. Reprojecting packed glass showed the nearest ground arches too close to the corner. Moved their centers 0.46 and 0.55 m inward and narrowed them. Lafayette crown near (418,485) moved from (413,484) to (421,485); Houston near (280,486) from (291,487) to (281,489)."
+  },
+  "identity": "The NYC outline and parcel give 281 Mulberry Street; the long first edge faces Lafayette. The Commons caption names Lafayette at East Houston; its camera at 40.725305, −73.995363 is northwest of this corner. The three-bay left return fits the 20.45 m Houston edge and the ten-bay right elevation the 70.19 m Lafayette edge. The south end on the right steps up, as does the laser profile. The tile matcher selects this ring alone in a multi-part feature.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Puck_Building.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2010-10-26",
+      "license": "CC BY-SA 4.0",
+      "sha256": "f07199a35a3ed8334e1aa5a4965d20282063765aab31db23416203ab25a1e9da",
+      "size": [
+        960,
+        728
+      ],
+      "observed": "Red brick. Broad arches over blue-gray mullioned frames. Pairs of lights under two arches, then three rows of narrower triples capped with arches. Dark diamond-shaped pier ornaments and rows of small recesses under the parapets. On Lafayette, four lower bays precede six taller bays with another two rows of triples. Paired pale columns flank the entrance under a small pierced parapet; a gold figure stands above the door. Three lower-height bays return on Houston. Fencing, vehicles and lights hide the feet of the arches."
+    }
+  ],
+  "caveats": [
+    "2010 façades with a separate laser-era roof, not a single dated condition. Upper setbacks not resolved by the photo; volumes group irregular returns. Small roof structures, chimneys and isolated peaks omitted or simplified.",
+    "Jersey and Mulberry walls use generated bays, preserving the mapped edge for the separate storefront. The short corner chamfer is plain. No storefront or lettering is reconstructed.",
+    "Pier offsets, trim, window subdivision, curtains and entrance depth approximate; gold accent substitutes for sculpture. Existing signals interrupt the lower arcade in the street view."
+  ]
+}

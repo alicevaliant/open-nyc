@@ -1,0 +1,235 @@
+{
+  "bin": 1019118,
+  "tile": [
+    4825,
+    6157
+  ],
+  "ring": [
+    [
+      4703,
+      -8659
+    ],
+    [
+      4651,
+      -8688
+    ],
+    [
+      4640,
+      -8670
+    ],
+    [
+      4652,
+      -8663
+    ],
+    [
+      4644,
+      -8650
+    ],
+    [
+      4633,
+      -8656
+    ],
+    [
+      4622,
+      -8636
+    ],
+    [
+      4659,
+      -8616
+    ],
+    [
+      4654,
+      -8606
+    ],
+    [
+      4662,
+      -8602
+    ],
+    [
+      4667,
+      -8612
+    ],
+    [
+      4675,
+      -8607
+    ]
+  ],
+  "feature": 1627554650,
+  "bbl": "1008930082",
+  "address": "108 East 38th Street, Manhattan",
+  "identity": "The Commons source identifies 108 (106–114) East 38th Street between Park and Lexington, built in 1930. NYC footprint BIN 1019118, BBL 1008930082 records 108 E 38 ST and 1930. The first ring edge faces East 38th Street. The two low wings, forward centre, recessed shoulders and narrow taller cap correspond to the laser steps. The pale foreground church to the west is a different building.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:The_Towne_House_108_East_38th_Street.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2013-01-31",
+      "license": "CC BY-SA 4.0",
+      "sha256": "7a9eaad8920f3735ce93a2ff35975f6d785e6326cfca71c2bf2855f32b465dff",
+      "size": [
+        500,
+        857
+      ],
+      "observed": "Oblique view from the Park Avenue side. Brown-red masonry with darker strips of paired sash, shallow arched heads over the lower wings, a higher central section with four narrow axes, pale projecting canopy, paired and single openings in the shoulders, three lights across the high west return and tall dark slots beneath the greenish crown. Trees and vehicles interrupt the lower view."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "Metres along the 26.947 m first edge, positive depth into the lot. Class 2 median 21.48 m from 189 points x 0..27, depth -8..-1; grade ranges 21.02 to 21.85, flattened. Heights relative to that sidewalk.",
+    "roof": "Sample windows [left, right, near, far, count, median elevation]. Within each window, hold out every fifth point from index 0, predict from remaining median. Combined 76 predictions, median absolute error 0.093 m, 66 within 0.50 m. The mixed crown alone scores 9/13. Tests levels only, not the edge positions. Model uses deck medians and approximate raised rims; crown top 87.03 m above grade follows higher edge returns rather than the 73 m map shell.",
+    "windows": [
+      [
+        1,
+        8,
+        0.15,
+        2,
+        29,
+        48.26
+      ],
+      [
+        20,
+        26,
+        0.15,
+        2,
+        27,
+        48.29
+      ],
+      [
+        10,
+        17,
+        0.2,
+        4.7,
+        82,
+        57.24
+      ],
+      [
+        22,
+        25,
+        3,
+        9,
+        54,
+        66.85
+      ],
+      [
+        9,
+        18,
+        6,
+        7,
+        12,
+        94.6
+      ],
+      [
+        10,
+        17,
+        8,
+        15,
+        63,
+        107.87
+      ],
+      [
+        0,
+        4,
+        11,
+        14,
+        28,
+        25
+      ],
+      [
+        0,
+        25,
+        24,
+        25,
+        70,
+        48.3
+      ]
+    ],
+    "control": "Oblique perspective controls [x, height, depth, image column, image row] from preview top left. Robust approximate pinhole fit with weak eye-height constraint, not a surveyed camera: focal length 735 px; estimated local camera x 68.9 m, 18.2 m out, height 1.93 m. Reprojected fitting marks differ by up to 10.2 px; rectified front, shoulder, tower and west planes separately. Compared projected packed pane vertices and moved west return opening from 3.67 to 5.47 m depth and upper shaft pair toward the west.",
+    "marks": [
+      [
+        0,
+        27.65,
+        0,
+        84,
+        506
+      ],
+      [
+        26.95,
+        27.65,
+        0,
+        198,
+        386
+      ],
+      [
+        8.7,
+        36.7,
+        0,
+        118,
+        393
+      ],
+      [
+        18.5,
+        36.7,
+        0,
+        150,
+        342
+      ],
+      [
+        26.95,
+        39.6,
+        2.4,
+        225,
+        260
+      ],
+      [
+        25.35,
+        46.5,
+        2.4,
+        215,
+        212
+      ],
+      [
+        19,
+        73.2,
+        6,
+        221,
+        81
+      ],
+      [
+        8,
+        73.2,
+        6,
+        189,
+        140
+      ],
+      [
+        17.1,
+        86.9,
+        7.8,
+        222,
+        22
+      ],
+      [
+        10,
+        86.9,
+        7.8,
+        204,
+        54
+      ],
+      [
+        17.1,
+        86.9,
+        15.7,
+        275,
+        36
+      ],
+      [
+        19,
+        73.2,
+        17,
+        311,
+        106
+      ]
+    ],
+    "openings": "Approximate wing axes x 1.66, 5.38, 21.22, 24.90 m; centre 10.26, 11.76, 14.49 and 16.04. Lower pitch about 2.92 m. Repeat behind branches; shoulder and high tower spacings vary."
+  },
+  "caveats": "Partial East 38th Street elevation and west return. Commons camera coordinates project farther west (local x about 101 m) than the perspective estimate; do not treat that estimate as a corrected geotag. Upper slots, obscured lower openings and canopy are approximate. Rear and courts are massing only; exact offsets and secondary setbacks unresolved. No storefront identities or lettering."
+}

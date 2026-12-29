@@ -1,0 +1,204 @@
+{
+  "bin": 1031371,
+  "tile": [
+    4825,
+    6155
+  ],
+  "feature": 2669342640,
+  "ring": [
+    [
+      6367,
+      -17480
+    ],
+    [
+      6399,
+      -17540
+    ],
+    [
+      6318,
+      -17585
+    ],
+    [
+      6305,
+      -17562
+    ],
+    [
+      6310,
+      -17559
+    ],
+    [
+      6290,
+      -17523
+    ]
+  ],
+  "bbl": 1011990036,
+  "address": "257 Central Park West, Manhattan",
+  "identity": "NYC footprint row 1031371 identifies 257 CENTRAL PARK W on BBL 1011990036. The 30.78 m east edge faces the Central Park West segment; its north corner joins a 41.94 m return along West 86th. The Commons title gives this address; the view from the 86th Street Transverse shows the short wall at left and the longer, canopy-bearing wall receding right.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:257_CPW_in_winter.jpg",
+      "credit": "Tdaileader; perspective correction by EdwardPan (2021-07-30)",
+      "date": "2012-01-14",
+      "license": "CC BY-SA 3.0",
+      "sha256": "ccad25aee98421ab19a997ca0dcf390356b78515042182a7cf4c43590589a2ce",
+      "size": [
+        500,
+        703
+      ],
+      "observed": "Tall corner block with two rusticated pale storeys, striped third storey, seven red brick rows and another striped row under the dentil cornice. A final short brick row above. Light corner quoins and belt courses. Broader windows alternate with singles and narrow lights. Balcony guards at the second row, then gabled and segmental pediments above the fourth, keyed stone heads and pale sills further up. Dark projecting entry canopy on the long return. Trees, cars, a subway entrance and the left crop mask part of the base.",
+      "frontControlsPx": [
+        [
+          -43,
+          135
+        ],
+        [
+          326,
+          12
+        ],
+        [
+          326,
+          692
+        ],
+        [
+          -43,
+          686
+        ]
+      ],
+      "sideControlsPx": [
+        [
+          326,
+          12
+        ],
+        [
+          488,
+          252
+        ],
+        [
+          488,
+          674
+        ],
+        [
+          326,
+          692
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "main": 43.1,
+    "court": 4.47,
+    "parapet": 44.04,
+    "frontBays": [
+      [
+        3,
+        1.05
+      ],
+      [
+        7.55,
+        1.82
+      ],
+      [
+        11,
+        0.84
+      ],
+      [
+        12.43,
+        0.84
+      ],
+      [
+        15.55,
+        1.35
+      ],
+      [
+        17.65,
+        0.43
+      ],
+      [
+        19.3,
+        0.85
+      ],
+      [
+        20.78,
+        0.85
+      ],
+      [
+        23.91,
+        1.8
+      ],
+      [
+        27.65,
+        1.05
+      ]
+    ],
+    "sideBays": [
+      [
+        2.9,
+        1
+      ],
+      [
+        7.14,
+        1.88
+      ],
+      [
+        11.37,
+        1
+      ],
+      [
+        13.61,
+        0.48
+      ],
+      [
+        16.23,
+        1.7
+      ],
+      [
+        21.03,
+        1.7
+      ],
+      [
+        23.31,
+        0.45
+      ],
+      [
+        25.95,
+        1.7
+      ],
+      [
+        30.17,
+        0.86
+      ],
+      [
+        31.84,
+        0.86
+      ],
+      [
+        35.09,
+        1.74
+      ],
+      [
+        38.72,
+        1.05
+      ]
+    ],
+    "sills": [
+      1.39,
+      4.97,
+      8.53,
+      12,
+      15.55,
+      19.07,
+      22.64,
+      26.2,
+      29.77,
+      33.3,
+      36.88,
+      40.61
+    ],
+    "reading": "Approximate separate plane rectifications, 20 px/m. The left edge of the park wall is extrapolated, not photographed. In the rectified park wall, centres of the keyed openings near x=311 and 478 px at the fifth storey give 15.55 and 23.91 m. Fourth-storey pediments on the return fall near x=143, 324, 420, 519 and 702 px. Compared projected opening grids and courses with both rectifications; adjusted bay centres on both. Remaining shifts of several pixels, especially over the lower return and behind the branches. Bay pairs are centre and width in metres; sills are above local grade.",
+    "laser": "USGS NY_NewYorkCity EPT. Median of 164 class 2 points 1–6 m out and 0–31 m along park front: 33.60 m. Class 1 roof medians in [along, depth] rectangles (metres from south end of front), relative to grade: [2–29,1–6] 43.20 m (321); [21–29,7–30] 43.03 m (437); [4–15,31–38] 43.12 m (183). 932/941 within 0.5 m of 43.10 m, in sample. Low court [2–16,22–28] 4.47 m (196); raised blocks [11–16,9–14] 45.58 m (58), [18.4–20,11–14] 49.35 m (11), [16.3–19.7,30.4–33.8] 49.19 m (28). Front rim [1–30,−0.5–0.8], above 77.4 m: 77.64 m median (31)."
+  },
+  "caveats": [
+    "2012 view, perspective corrected in 2021. Not a current-condition reading. South end and masked openings continued by pattern. Doorway, canopy depth, relief, sash and colors estimated. No independent reading of rear or court elevations.",
+    "Street slope flattened to local grade; north-side ground median is 33.13 m. Deck boundaries, court and rooftop structures simplified from mixed returns; no holdout."
+  ]
+}

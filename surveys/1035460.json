@@ -1,0 +1,204 @@
+{
+  "bin": 1035460,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 2660104082,
+  "ring": [
+    [
+      5205,
+      -10819
+    ],
+    [
+      5173,
+      -10837
+    ],
+    [
+      5140,
+      -10778
+    ],
+    [
+      5173,
+      -10760
+    ]
+  ],
+  "bbl": 1012850059,
+  "address": "20 East 50th Street, Manhattan",
+  "identity": "The Commons description explicitly gives 18–20 East 50th, 11 stories, gray terra cotta and a 1915–16 build. City records match 20 E 50 ST, completed 1916, 11 floors, BIN 1035460; the exterior record identifies terra cotta and Perpendicular Gothic. The 16.62 m north edge of way 266010408 faces East 50th. The stepped crest is also apparent in street-edge laser returns.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Hampton_Shops_Building_18_East_50th_Street.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2017-02-22",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        250,
+        635
+      ],
+      "sha256": "196594ea5f83898428aab740cd1396b07a3d89c4ef0497559cc73db9e3709125",
+      "observed": "Gray terracotta. Three paired shafts of nine rows below taller broad arches, pierced-looking spandrels and two thick stepped vertical ribs. Pointed lower heads, tracery, louvres, narrow slits and little gables on the otherwise blank outer panels.",
+      "controlsPx": [
+        [
+          66,
+          -63
+        ],
+        [
+          166,
+          64
+        ],
+        [
+          233,
+          626
+        ],
+        [
+          60,
+          648
+        ]
+      ],
+      "openingChecksPx": [
+        [
+          102,
+          399
+        ],
+        [
+          123,
+          407
+        ],
+        [
+          98,
+          334
+        ],
+        [
+          96,
+          279
+        ],
+        [
+          95,
+          229
+        ],
+        [
+          94,
+          184
+        ],
+        [
+          93,
+          145
+        ],
+        [
+          91,
+          101
+        ],
+        [
+          91,
+          69
+        ],
+        [
+          120,
+          69
+        ],
+        [
+          146,
+          96
+        ],
+        [
+          137,
+          414
+        ],
+        [
+          161,
+          422
+        ]
+      ],
+      "reading": "Rectified oblique preview with a 16.617 m span and 50.4 m shoulder. Top left and both feet extrapolated; depth of piers ignored. After checking the projected corners, narrowed glass and lowered the heads, particularly the sixth paired row up. Maximum nearest packed-glass vertex distance to 13 marks fell from 7.77 px to 3.28 px. In-sample consistency, not an independent check."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "ground": 21.74,
+    "grade": "Median of 20 class 2 returns 1–4 m in front of the wall. Half-front medians 21.68 and 21.77; modeled flat.",
+    "validation": "Zones are [left, right, near, far, training n, test n, training median, median absolute test error, test count within 0.5 m, final median]. Metres from street left, inward, above local ground. Half-open ranges, all non-ground returns, hold out floor(2 × depth) mod 5 = 0. Checks levels of selected patches, not extents.",
+    "zones": [
+      [
+        6.3,
+        11.68,
+        5.25,
+        13.45,
+        74,
+        19,
+        52.43,
+        0.05,
+        19,
+        52.43
+      ],
+      [
+        13,
+        14.37,
+        7.2,
+        12.9,
+        13,
+        5,
+        49.13,
+        0.09,
+        5,
+        49.135
+      ],
+      [
+        15,
+        16.28,
+        7.4,
+        17.3,
+        25,
+        8,
+        49.92,
+        0.06,
+        8,
+        49.9
+      ],
+      [
+        15.2,
+        16.5,
+        19.3,
+        27.7,
+        18,
+        5,
+        46.255,
+        0.045,
+        5,
+        46.26
+      ],
+      [
+        12.4,
+        15.7,
+        4.15,
+        5.95,
+        14,
+        2,
+        45.965,
+        0.025,
+        2,
+        45.965
+      ],
+      [
+        4,
+        14.8,
+        2,
+        2.88,
+        11,
+        10,
+        48.45,
+        0.055,
+        10,
+        48.45
+      ]
+    ],
+    "deck": 46.12,
+    "strip": 48.45,
+    "crown": 50.4,
+    "high": 52.43,
+    "inner": 49.135,
+    "outer": 49.9,
+    "profile": "Use the midpoint of the two lower medians for the inferred deck. Between depths 0.75 and 1.8 m, returns above 49 m divide into 11 at x < 6.1 (median 50.48), 10 from 6.1 to 12.3 (51.525, maximum 51.91), 8 farther right (50.29). Abstract as a central gable on a 50.4 m shoulder. Heights chosen from these clusters, not separately tested."
+  },
+  "caveats": "The upper left edge is cropped. A truck, flags and street furniture hide the doors and part of the center; repeated ground arches, glazing and small ornament are inferred. No banners or lettering. The scan misses much of the back half, especially to street left. Deck extent, roof blocks, parapet profile, relief depths and grade alignment are approximate. Sides and rear plain."
+}

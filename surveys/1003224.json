@@ -1,0 +1,228 @@
+{
+  "bin": 1003224,
+  "tile": [
+    4824,
+    6160
+  ],
+  "feature": 2782543552,
+  "ring": [
+    [
+      2937,
+      252
+    ],
+    [
+      3074,
+      236
+    ],
+    [
+      3073,
+      225
+    ],
+    [
+      3114,
+      221
+    ],
+    [
+      3107,
+      160
+    ],
+    [
+      3065,
+      164
+    ],
+    [
+      3060,
+      118
+    ],
+    [
+      3005,
+      124
+    ],
+    [
+      3006,
+      133
+    ],
+    [
+      2962,
+      138
+    ],
+    [
+      2966,
+      175
+    ],
+    [
+      2959,
+      176
+    ],
+    [
+      2960,
+      181
+    ],
+    [
+      2935,
+      184
+    ],
+    [
+      2931,
+      156
+    ],
+    [
+      2926,
+      157
+    ],
+    [
+      2923,
+      136
+    ],
+    [
+      2877,
+      141
+    ],
+    [
+      2891,
+      261
+    ],
+    [
+      2938,
+      255
+    ]
+  ],
+  "bbl": "1002700032",
+  "address": "227 Madison Street, Manhattan",
+  "identity": "The file names 227 Madison Street. City footprint match and BBL identify one 1970 record on the tile. Looking northeast from Jefferson and Madison, the overhanging glass corner sits west of the long south wing, consistent with the stepped laser heights.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Gouverneur_Health_Building_2013.jpg",
+      "sha256": "c4d7efab35699e87a08c740df88a5cccee7e1e6bd3c5f8ed661dfa5f2038e8e6",
+      "credit": "Halil Serkan Kutun",
+      "date": "2013-10-27",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        559,
+        653
+      ],
+      "observed": "Three glass levels on a dark base with projecting vertical divisions. Open terrace and pale round supports under another glass storey with narrow upper and lower bands. Beyond it a pale slab with a glass slit, glazed return and grille. On Madison: salmon panels, wide cream piers, trios of short lights, a pair of tall gridded recesses, high lights at top."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. Local metres from ring[0], x along Madison, z out. Grade 6.26 m median of 51 class 2 points x 0.25–62.18, z 0.3–3.3.",
+    "heights": "Rows [x0,x1,z0,z1,count,median m,holdout count,median absolute error m]. Every fifth point from the ordered returns of each inset withheld, medians on the others. Only these patches, not whole-roof accuracy.",
+    "patches": [
+      [
+        -20,
+        -16,
+        -48,
+        -1,
+        767,
+        18.14,
+        154,
+        0.11
+      ],
+      [
+        -10,
+        -6,
+        -40,
+        -29,
+        163,
+        24.14,
+        33,
+        0.12
+      ],
+      [
+        1,
+        59,
+        -3,
+        -1,
+        372,
+        10.99,
+        75,
+        0.1
+      ],
+      [
+        20,
+        35,
+        -47,
+        -36,
+        437,
+        5.67,
+        88,
+        0.03
+      ],
+      [
+        39,
+        44,
+        -47,
+        -36,
+        186,
+        4.17,
+        38,
+        0.1
+      ],
+      [
+        14,
+        27,
+        -13,
+        -6,
+        383,
+        46.32,
+        77,
+        0.055
+      ],
+      [
+        32,
+        76,
+        -8,
+        -6,
+        238,
+        46.58,
+        48,
+        0.045
+      ],
+      [
+        16,
+        27,
+        -31,
+        -16,
+        435,
+        53.33,
+        87,
+        0.05
+      ],
+      [
+        31,
+        67,
+        -13,
+        -10,
+        457,
+        53.07,
+        92,
+        0.12
+      ],
+      [
+        55,
+        59,
+        -21,
+        -16,
+        50,
+        57.23,
+        10,
+        0.055
+      ],
+      [
+        71,
+        74,
+        -23,
+        -14,
+        77,
+        58.27,
+        16,
+        0.04
+      ]
+    ],
+    "image": "Full preview. Near cap corners clockwise [208,214],[378,336],[380,405],[206,313]. Ten recessed bays after rectifying [366,129],[518,323],[532,492],[386,443] to 880×430. A perspective check of tower, cap and lower corner returned the pale tower peak within 5 px, cap base about 6–8 px high. Lowered the soffit from 13.6 to 13.4 m; kept the measured 18.14 m top. The main wall plane implies ~3.5 m spacing of the short lights."
+  },
+  "caveats": [
+    "Partial Jefferson and Madison elevations. The dated picture shows fencing at the far end; obscured glazing repeats the nearer divisions. No entrance claims.",
+    "Approximate orthogonal massing: corrected the map’s uniform 54 m with inset laser sections. Minor parapets and roof plant simplified, rear and east elevations unobserved. No ground slope in viewer; the lower plinth and terrace depths are estimates."
+  ]
+}

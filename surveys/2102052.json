@@ -1,0 +1,252 @@
+{
+  "bin": 2102052,
+  "tile": [
+    4829,
+    6151
+  ],
+  "feature": 2760574350,
+  "ring": [
+    [
+      21278,
+      -36263
+    ],
+    [
+      21283,
+      -36241
+    ],
+    [
+      21295,
+      -36232
+    ],
+    [
+      21291,
+      -36227
+    ],
+    [
+      21316,
+      -36209
+    ],
+    [
+      21321,
+      -36215
+    ],
+    [
+      21393,
+      -36164
+    ],
+    [
+      21407,
+      -36184
+    ],
+    [
+      21443,
+      -36158
+    ],
+    [
+      21448,
+      -36165
+    ],
+    [
+      21452,
+      -36162
+    ],
+    [
+      21464,
+      -36164
+    ],
+    [
+      21473,
+      -36177
+    ],
+    [
+      21471,
+      -36187
+    ],
+    [
+      21467,
+      -36191
+    ],
+    [
+      21471,
+      -36197
+    ],
+    [
+      21420,
+      -36233
+    ],
+    [
+      21429,
+      -36253
+    ],
+    [
+      21430,
+      -36265
+    ],
+    [
+      21430,
+      -36277
+    ],
+    [
+      21427,
+      -36289
+    ],
+    [
+      21422,
+      -36300
+    ],
+    [
+      21413,
+      -36313
+    ],
+    [
+      21404,
+      -36321
+    ],
+    [
+      21413,
+      -36333
+    ],
+    [
+      21406,
+      -36338
+    ],
+    [
+      21409,
+      -36342
+    ],
+    [
+      21407,
+      -36351
+    ],
+    [
+      21394,
+      -36361
+    ],
+    [
+      21383,
+      -36359
+    ],
+    [
+      21380,
+      -36356
+    ],
+    [
+      21373,
+      -36361
+    ],
+    [
+      21355,
+      -36335
+    ],
+    [
+      21337,
+      -36347
+    ],
+    [
+      21306,
+      -36303
+    ],
+    [
+      21300,
+      -36307
+    ],
+    [
+      21281,
+      -36281
+    ],
+    [
+      21288,
+      -36277
+    ]
+  ],
+  "bbl": 2032730001,
+  "address": "439 East Fordham Road, Bronx",
+  "identity": "Tile matcher selects the William D. Walsh Library on campus lot 2032730001. The city chamfer begins near [21278,−36265]; the mapped corner and flanking projections correspond to the photographed façade facing the road junction, with two named street signs in view. The Commons caption identifies Fordham University Library. The campus address does not locate an individual door.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Fordham_University_14.JPG",
+      "credit": "Howchou",
+      "date": "2013-03-24",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        960,
+        643
+      ],
+      "sha256": "eff2ac6e6ccaebf9a694c4c8a01237bcb3a47db9abcfef139f807f09a40b24b4",
+      "observed": "At East Fordham Road, the chamfered corner has tall gridded glazing between paired rough stone piers, a green-grey spandrel and separate upper lights, pale stone sills and dark capping. Narrow angled sidelights, stacked recessed glazing and two wide flanking bays turn the corner. A higher square crown, seen corner-on, has three slender blades between broad piers and two dark open rails on each visible face. Gate, signals, traffic and trees screen the base and much of both wings."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT, levels 0–8",
+    "frame": "Metres from first corner along the diagonal face, d perpendicular inward. Grade 17.98 m: median of 42 class 2 returns at −8<x<18, −15<d<−10 (10–90%: 17.90–18.24).",
+    "zones": "[x0,x1,d0,d1,returns,median rise,median absolute deviation,count within 0.5 m of median], open bounds, in-sample only.",
+    "samples": [
+      [
+        1,
+        9,
+        1.4,
+        6,
+        115,
+        18.82,
+        0.06,
+        91
+      ],
+      [
+        -15,
+        12,
+        47,
+        52,
+        354,
+        18.9,
+        0.06,
+        301
+      ],
+      [
+        3,
+        11,
+        58,
+        64,
+        117,
+        14.77,
+        0.05,
+        113
+      ],
+      [
+        15,
+        20,
+        10,
+        16,
+        75,
+        23.55,
+        0.04,
+        70
+      ],
+      [
+        7,
+        17,
+        37,
+        40,
+        77,
+        23.59,
+        0.05,
+        72
+      ],
+      [
+        3,
+        9,
+        21,
+        28,
+        115,
+        29.66,
+        0.08,
+        115
+      ]
+    ],
+    "crown": "90 returns above 58.6 m elevation within −5<x<16, 14<d<34 have median elevation 58.93 m, giving 40.95 m above the plaza reference. Square turned 45 degrees, approximated from the high-return perimeter. Common roof 18.88 m, reduced to 14.77 m at the curved back, shoulders 23.56 m, lantern platform 29.66 m."
+  },
+  "caveats": [
+    "Partial corner and flanking bays, not a survey of the full wings. The depressed ground directly against the glazing (nine class 2 returns at 15.61 m median) is omitted on the flat viewer surface. No entrance or interior inferred below grade.",
+    "The municipal 1922 field for this campus lot is not used to date the library. Commons time and EXIF differ but agree on the day. The photograph and later scan need not show the same condition.",
+    "Roof transitions, secondary shoulders, projecting depths, return repeats, hidden faces and stone texture are schematic. Rear and remote side openings omitted. No attempt to reproduce gates or traffic."
+  ]
+}

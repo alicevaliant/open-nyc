@@ -1,0 +1,192 @@
+{
+  "bin": 1052012,
+  "tile": [
+    4826,
+    6155
+  ],
+  "feature": 35833520,
+  "ring": [
+    [
+      10625,
+      -19296
+    ],
+    [
+      10603,
+      -19308
+    ],
+    [
+      10600,
+      -19302
+    ],
+    [
+      10598,
+      -19307
+    ],
+    [
+      10593,
+      -19310
+    ],
+    [
+      10587,
+      -19308
+    ],
+    [
+      10581,
+      -19311
+    ],
+    [
+      10575,
+      -19301
+    ],
+    [
+      10582,
+      -19297
+    ],
+    [
+      10564,
+      -19264
+    ],
+    [
+      10556,
+      -19269
+    ],
+    [
+      10558,
+      -19274
+    ],
+    [
+      10531,
+      -19290
+    ],
+    [
+      10521,
+      -19273
+    ],
+    [
+      10570,
+      -19245
+    ],
+    [
+      10565,
+      -19238
+    ],
+    [
+      10567,
+      -19230
+    ],
+    [
+      10578,
+      -19224
+    ],
+    [
+      10585,
+      -19227
+    ],
+    [
+      10589,
+      -19235
+    ],
+    [
+      10609,
+      -19224
+    ],
+    [
+      10616,
+      -19236
+    ],
+    [
+      10609,
+      -19240
+    ],
+    [
+      10626,
+      -19270
+    ],
+    [
+      10632,
+      -19267
+    ],
+    [
+      10639,
+      -19279
+    ],
+    [
+      10633,
+      -19282
+    ],
+    [
+      10632,
+      -19288
+    ],
+    [
+      10626,
+      -19291
+    ],
+    [
+      10622,
+      -19290
+    ]
+  ],
+  "bbl": 1016330061,
+  "address": "120 East 106th Street, Manhattan",
+  "identity": "City footprint 1052012 (1887, 26.2 m) on the south side of East 106th west of Lexington. The Commons caption and NRHP 84002796 identify St Cecilia. The exact tile ring has the central projecting 11.34 m edge between the two chamfered towers seen in the photograph. Laser returns also show the two pointed roofs flanking the higher pitched nave. Other polygons under this feature are excluded.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:St-cecilia-church-nyc.jpg",
+      "credit": "Americasroof; rotated and adjusted by Beyond My Ken on 2019-01-24",
+      "date": "2009-03-11",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        960,
+        987
+      ],
+      "sha256": "5c7efb9050df59579bd0612f08eac725005978cbd87a5f427e27e2d7e657da80",
+      "observed": "St Cecilia Church, three gabled round-headed openings on pairs of light columns, red doors in deep shadow, stairs cut by frame and traffic. Seven small round heads in the arcade above, third partly hidden. Two higher lights flanking a relief and an oculus below the patterned gable. Two polygonal towers with narrow stacked lights, green-gray pointed roofs, projecting green trim and crosses. Left aisle partly visible beyond the tower.",
+      "marksPx": [
+        [
+          272,
+          584
+        ],
+        [
+          319,
+          575
+        ],
+        [
+          370,
+          558
+        ],
+        [
+          427,
+          560
+        ],
+        [
+          483,
+          553
+        ],
+        [
+          543,
+          533
+        ],
+        [
+          603,
+          525
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "frame": "Metres from the left porch corner. +x follows the first edge, +z toward East 106th. Y above local grade.",
+    "roof": "USGS NY_NewYorkCity EPT. Median of 67 class 2 points at x [-7,19), z [2,7) = 4.31 m; 5th–95th percentiles 4.17–4.41 m. Fit height on x at z [-26,-7), x [0,5) and [6,11), excluding floor(-z) divisible by five and iteratively clipping residuals over 0.6 m. Left 20.107 + 1.013x, right 31.75 - 1.019x. Median absolute errors 0.064 and 0.107 m on 67 and 77 withheld points; all within 0.5 m. Ridge rounded to x 5.73, height 25.91. Ridge falls after 26.5 m depth (center strip medians at depths 26–27 and 31–32 m: 25.46 and 20.37 m). Lower rear wing approximately 8.158 + 0.048x on x [23,35), z [-31,-25).",
+    "projection": "Oblique pinhole estimate using four porch corners, gable and tower corners, not EXIF location. Eye x 16.858, z 22.256, height 1.489; yaw toward left 0.366, upward pitch 0.360, roll 0.0237 radians; focal length 1134 px, center 480,493. Seven packed arcade heads projected against marksPx left to right, errors in pixels below. Adjusted wall plane and tower openings after overlay; moved high side shoulders back to clear tower silhouettes.",
+    "errorsPx": [
+      9,
+      5.5,
+      4.3,
+      5.9,
+      6.7,
+      5.5,
+      4.5
+    ]
+  },
+  "caveats": "Partial 106th Street elevation, not a current condition survey. The 2019 revision edits the 2009 photograph. Dense flat returns near 4.2 m above grade outside the porch do not match the photo and are not modeled as permanent fabric. Steps and door depths estimated. Sculpture, brickwork and ornament simplified. Aisles, rear hip, apse and return wing approximate; no unseen side or rear fenestration. Vehicles obscure some steps in the street view."
+}

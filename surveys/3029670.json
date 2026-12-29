@@ -1,0 +1,106 @@
+{
+  "bin": 3029670,
+  "tile": [
+    4825,
+    6162
+  ],
+  "feature": 2418459610,
+  "ring": [
+    [
+      8153,
+      10629
+    ],
+    [
+      7935,
+      10570
+    ],
+    [
+      7923,
+      10612
+    ],
+    [
+      8005,
+      10634
+    ],
+    [
+      7990,
+      10692
+    ],
+    [
+      8042,
+      10707
+    ],
+    [
+      8058,
+      10648
+    ],
+    [
+      8113,
+      10663
+    ],
+    [
+      8113,
+      10666
+    ],
+    [
+      8141,
+      10674
+    ]
+  ],
+  "address": "260 Eastern Parkway, Brooklyn",
+  "identity": "The Commons caption identifies St. Francis de Sales School for the Deaf, the middle canopy says 260 and the map number 260 at [8076,10641] lies inside the matched school. City BIN 3029670 and BBL 3011850001 match that address. The camera coordinates project to [8114,10586], on the parkway side looking obliquely west. The roof step and stair align with this long face.",
+  "bbl": "3011850001",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:SFDS_School_for_Deaf_01.jpg",
+      "credit": "DutchTreat / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "date": "2023-05-13",
+      "size": [
+        960,
+        775
+      ],
+      "sha256": "1ef52e5f6154cf3df0f3f3768a3593abf3becb06fcd7030155b6c70f24d1caf1",
+      "observed": "Three blue pairs of doors with tall divided transoms, grilled heads, carved pale surrounds and central cross in oval scrollwork. Dark blue rounded middle canopy. Broad steps between high capped cheeks, slim iron rails and lamps. Jointed light base; four dark lower lights west of the doors. Giant fluted order, leafy capitals, closely stacked pale sashes with dark intervening panels, deep cornice. Lower western wing mostly behind a tree."
+    }
+  ],
+  "fit": {
+    "ground": "USGS NY_NewYorkCity EPT, local x along the parkway from the east, d into the lot. Class 2 street returns x 35–66, d −10 to −6.5: 137, median 44.41 m, P10–90 44.31–44.45 m. Avoid the sunken returns beside the stair and use the local approach grade; sidewalks rise westward. Viewer deck −0.68 m.",
+    "axis": 51.25,
+    "pitch": 5.05,
+    "roofCheck": "Residuals in m against the same scan; counts within 0.50 m. Central roof x 22–80, d 1–6: level 20.90, median absolute residual 0.05, 642/725. Front lip x 23–80, d −2 to −1.3: 22.30, 0.12, 101/104. Side roofs x 1–18 and 84–101, d 2–18: 16.42, 0.07 both sides, 632/637 and 600/600. Paired raises x 31–38 and 64–71, d 8–17: 24.50, 0.05 and 0.06, 140/140 and 146/147. Central high point x 49–53 d 16.5–19: 29.88, 0.02, 22/22. Rear roof x 40–63 d 21–39: 25 − 0.34 |x − 51.4|, 0.13, 960/961; ridge falls from roughly 24.6 m at d 38 to 20.9 m by d 46.5.",
+    "stair": "Landing x 46–57 d −4.2 to −2.5: 36 returns, median 1.12 m. Treads rise from near grade around d −7.5 to 0.71 at −5.9 and 1.09 at −4.7. Higher points on the cheeks near x 43.7 and 58.9 constrain the axis and three-bay width.",
+    "headsPx": [
+      [
+        146,
+        275
+      ],
+      [
+        358,
+        335
+      ],
+      [
+        494,
+        371
+      ],
+      [
+        590,
+        402
+      ],
+      [
+        661,
+        423
+      ],
+      [
+        715,
+        438
+      ],
+      [
+        758,
+        449
+      ]
+    ],
+    "photoCheck": "Oblique crop. For bay index i from −1 to 5 and y above grade, approximate wall plane pixels [(242.94 i + 357.645), (529 + 118 i − 42.5 (y − 1.14))] / (1 + 0.21478 i). Fit to three door and four lower window head centres. First four right openings continue the door pitch; anchor scale using the stair walls and 20–82.6 m limits of the tall roof. Door width about 2.16 m versus 2.7 m lower lights. Lowered the door transoms and shortened the upper sashes after overlay. Upper plane less certain: shafts occlude the jambs, and an offset of about a quarter bay appears in the projection."
+  },
+  "caveats": "Partial elevation. The east half is cropped and repeated by symmetry. Secondary wings and back use measured masses, not surveyed openings. Approximate upper spacing, depth, relief, rails, lamps and stair risers. No inscriptions, fence or temporary equipment. Simplified roof breaks and raised structures; no identification of their uses. The map’s 31 m extrusion is close to a single high point, not the main roof. Scan and photograph need not be contemporary."
+}

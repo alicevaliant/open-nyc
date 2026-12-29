@@ -1,0 +1,157 @@
+{
+  "bin": 2002459,
+  "tile": [
+    4827,
+    6153
+  ],
+  "feature": 2752694540,
+  "ring": [
+    [
+      14393,
+      -25939
+    ],
+    [
+      14353,
+      -25826
+    ],
+    [
+      14348,
+      -25828
+    ],
+    [
+      14327,
+      -25768
+    ],
+    [
+      14448,
+      -25725
+    ],
+    [
+      14510,
+      -25901
+    ],
+    [
+      14389,
+      -25943
+    ],
+    [
+      14389,
+      -25941
+    ]
+  ],
+  "address": "558 Grand Concourse, Bronx",
+  "bbl": "2024430400",
+  "identity": "BIN 2002459, city outline (1937, 20.4 m), BBL 2024430400. Third of 14 polygons in the map feature matches; number 558 at [14432,−25864] and post office point [14408,−25833] both inside. Corner at East 150th and Grand Concourse agrees with the photographer’s direction, long west terrace and central steps.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:USPS_GC_150_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2010-03-11",
+      "license": "CC0 1.0 Universal",
+      "size": [
+        960,
+        498
+      ],
+      "sha256": "adf301a5ae4c034688114fe3ae3a60dc008a724fd89fe15736b945ff0be371b7",
+      "observed": "Southeast view. Seven round-headed bays on Grand Concourse; three middle openings darker, deeply recessed above broad stairs. White divided lights and pale intrados inside broad buff-grey archivolts; narrow light frieze. Five arches visible on East 150th including partial leftmost; second and third from corner have louvred tops. Paired pole bases, pale balusters, blue construction shed obscuring doors."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. Metres along ring[0] to ring[1] toward East 149th Street; d positive eastward into lot, heights relative to Concourse sidewalk.",
+    "ground": 15.36,
+    "groundCount": 222,
+    "grade": "Class 2, x 0–54, d −6 to −1; p10/90 15.09/15.59 m. Flattened at deck −0.68: ground drops about 1 m from north to south on Grand Concourse and about 3 m more to the east.",
+    "validation": "Class 1 within each rectangle. Five folds by (floor(x/2)+floor(d/2)) mod 5; predict each fold with median of the other four. Rows x1, x2, d1, d2, n, median height, held-out median absolute error, n within 0.5 m. These test levels, not outlines.",
+    "levels": [
+      [
+        6,
+        76,
+        0.1,
+        2.5,
+        374,
+        1.14,
+        0.03,
+        362
+      ],
+      [
+        6,
+        76,
+        4.8,
+        7.3,
+        390,
+        13.56,
+        0.04,
+        386
+      ],
+      [
+        6,
+        9,
+        9,
+        51,
+        210,
+        13.54,
+        0.05,
+        191
+      ],
+      [
+        74,
+        77,
+        9,
+        51,
+        266,
+        13.58,
+        0.05,
+        254
+      ],
+      [
+        11,
+        72,
+        9,
+        43,
+        4047,
+        17.13,
+        0.06,
+        3850
+      ],
+      [
+        21,
+        58,
+        45,
+        49,
+        115,
+        21.38,
+        0.08,
+        89
+      ],
+      [
+        17,
+        21,
+        15,
+        21,
+        53,
+        21.16,
+        0.08,
+        46
+      ]
+    ],
+    "section": "The municipal outline includes an elevated terrace, not the main wall. Among x 5–77 and d 2–4, 110 returns at 14.5–15.1 m centre on d 3.25 and h 14.90. At x 10–72 and d 7–9, 69 at 17.4–17.8 m centre on d 8.20 and h 17.61. Steps show a fall from h 1.14 at d 0 to near street level at d −3 between x 28 and 54.",
+    "front": [
+      12.1,
+      21.58,
+      31.85,
+      41.25,
+      50.65,
+      60.92,
+      70.4
+    ],
+    "north": [
+      -7,
+      -16.56,
+      -26.2,
+      -35.84,
+      -45.4
+    ],
+    "overlay": "West façade control quadrilateral, TL clockwise, at 14.90 and 1.14 m: (309,130) (954,280) (954,416) (309,441); foot estimated through scaffolding. Adjusted the spring from 9.60 to 10.21 m. Outer glass x radius 2.15, rise 2.28 m; projected crowns (436,208) (569,233) (679,253) (758,268) (822,279) (880,290) (925,298) against reads (435,207) (566,230) (680,249) (758,265) (824,278) (885,291) (925,303). Nearest horizontal bars y 292 and 331 against 293 and 331. North centres are negative distances from corner; separate perspective check to the cropped fifth opening at (6,302)."
+  },
+  "caveats": "Historical elevations only. Construction shed, lettering and flags omitted; door divisions, rail details and recess depths inferred. South and east plain. Side street slope and ramp flattened; rooftop equipment simplified. Not a record of later renovations."
+}

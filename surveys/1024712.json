@@ -1,0 +1,92 @@
+{
+  "bin": 1024712,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 2646519750,
+  "ring": [
+    [
+      2906,
+      -10935
+    ],
+    [
+      2989,
+      -10890
+    ],
+    [
+      3017,
+      -10940
+    ],
+    [
+      2934,
+      -10986
+    ]
+  ],
+  "bbl": "1010160005",
+  "address": "245 West 44th Street, Manhattan",
+  "identity": "The photograph names 245 West 44th Street; the same address appears in the city record on lot 1010160005 and at grid [2962,-10938] in the matched map ring. Seen westward from the south side: the five upper arches are on the higher eastern wall at right. The scan confirms the step near x=30 m and canopy on the lower western stretch. The adjacent wall with projecting fire escapes lies beyond the right seam.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Majestic_Theatre_NYC_2007.jpg",
+      "credit": "Andreas Praefcke",
+      "date": "2007-05",
+      "license": "CC BY 3.0",
+      "sha256": "d0c35d4f9406f80581d6f30b756a9570d6d9e90e4fa3b07de698ec4d467d7f48",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Two heights in brown brick. At right, pale arched heads over five high windows with slender paired trim, rectangular sash rows beneath and dark blockwork at street level. At left a tall lone arch, inset frieze, raised central crest and sparse wall brackets. Long low canopy and two staggered projecting covered galleries with fine rails. Street poles, projecting signs and advertising conceal much of the entrance wall and some upper windows."
+    }
+  ],
+  "fit": {
+    "front": "West to east, 42.73 m. Oblique westward view, abbreviated lower elevation. Estimated wall-plane controls at west parapet (19 m), first east cornice (x=29.7, y=21.5), projected east and west grade corners. Depth d is positive into lot.",
+    "frontControlsPx": [
+      [
+        90,
+        310
+      ],
+      [
+        235,
+        122
+      ],
+      [
+        439,
+        577
+      ],
+      [
+        84,
+        544
+      ]
+    ],
+    "sashSillsPx": [
+      [
+        253,
+        155
+      ],
+      [
+        277,
+        135
+      ],
+      [
+        303,
+        112
+      ],
+      [
+        336,
+        83
+      ],
+      [
+        377,
+        51
+      ]
+    ],
+    "projection": "Upper five sill centres invert to x=31.63,34.12,36.51,39.15,41.92 and heights 18.11–18.73 m. Regularized to x=31.40+2.55i at 18.47 m, reprojecting within 8 px. Middle sash [307,157]–[312,201] maps to y=16.31–14.24. Lone arch at [99,337]–[97,405] near x=3.1 spans about 5.4 m. Crest near [163,193] maps to x=18.56, y=22.11. Near edge and western grade extrapolated; galleries off this plane.",
+    "laser": "USGS NY_NewYorkCity EPT. Ground median 13.235 m from 106 class 2 returns 1–6 m out and x=0–43. Class 1 roof section x=5–25, d=1–25: heights 18,18.52,22,22,18.72,18.24 at d=1,3,10.8,15.5,22.5,25; linear interpolation median absolute residual 0.085 m, 91.9% within 0.5 m (752 points in sample). East x=31–42, d=0–2: 19.77 m median (31), rising behind to 22.79 m at d=4–8 (54); a higher cluster x=35–38, d=10–15 gives 25.82 m (23). Outward 1–4 m at x=0–24, 73 of 105 within 0.5 m of 3.76 m canopy level. Outward 0.6–2 m at x=15–26, 17 of 19 within 0.5 m of 11.8 m."
+  },
+  "caveats": [
+    "Architecture in May 2007, not a statement of present condition. The 2011 Commons edit concerns image orientation. Exterior advertising and business markings omitted.",
+    "The sign-obscured lower wall is schematic; hidden sashes, crest relief and gallery supports are inferred. Side and rear elevations, roof hips and higher roof equipment are simplified; scattered high rear returns not fitted."
+  ]
+}

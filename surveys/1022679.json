@@ -1,0 +1,148 @@
+{
+  "bin": 1022679,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 35741810,
+  "ring": [
+    [
+      3922,
+      -11129
+    ],
+    [
+      3880,
+      -11152
+    ],
+    [
+      3859,
+      -11114
+    ],
+    [
+      3856,
+      -11116
+    ],
+    [
+      3844,
+      -11095
+    ],
+    [
+      3877,
+      -11077
+    ],
+    [
+      3889,
+      -11070
+    ]
+  ],
+  "bbl": 1010000049,
+  "address": "138 West 48th Street, Manhattan",
+  "identity": "City polygon 138 W 48 ST, 1913, recorded under its former name. Its north edge faces the street about 9.5 m from the centerline. The Commons description identifies the renamed theatre; the former name remains legible in the frieze. The plate returns and central projecting canopy coincide with the older narrow wall, not the glass addition at right.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:JamesEarlJonesTheatre.jpg",
+      "credit": "Philip Romano",
+      "date": "2022-09-13",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        535
+      ],
+      "sha256": "3ce0f112e3df179c4cdc22196aa8c9c24650dd65b34e41651865146fd5495e4f",
+      "observed": "Pale classical street wall left of a newer stair tower. Three pairs of small upper lights above the middle doors. Four fluted shafts, leafy capitals, end pilasters and two blind upper panels. Arched reliefs, swags and keys over openings. Projecting three-wave dark canopy with pendant edge and four front globes. Bracketed cornice and five stretches of small balusters.",
+      "wallControlPx": [
+        [
+          117,
+          154
+        ],
+        [
+          642,
+          166
+        ],
+        [
+          701,
+          516
+        ],
+        [
+          -10,
+          520
+        ]
+      ],
+      "columnNecksPx": [
+        [
+          235,
+          275
+        ],
+        [
+          328,
+          275
+        ],
+        [
+          422,
+          275
+        ],
+        [
+          514,
+          275
+        ]
+      ],
+      "windowPairsPx": [
+        [
+          267,
+          266,
+          305,
+          297
+        ],
+        [
+          360,
+          268,
+          395,
+          298
+        ],
+        [
+          450,
+          268,
+          486,
+          300
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "scope": "48th Street architectural front, no signage. Rear and sides are massing only.",
+    "columns": [
+      5.68,
+      9.1,
+      12.54,
+      15.97
+    ],
+    "pairs": [
+      7.49,
+      10.88,
+      14.26
+    ],
+    "doors": [
+      3.25,
+      7.51,
+      10.94,
+      14.32,
+      18.46
+    ],
+    "projection": "Wall-plane rectification to 21.673 by 13.14 m. Bottom left extrapolated through occlusions. The four necks at row 275 map to x=5.70,9.08,12.57,16.03 m. Column relief and the canopy project outside this plane. Projected the packed panes back onto the photograph; raised the estimated central door glass head, moved the first three door pairs 8–9 cm right and extended transoms. Upper glass pairs align within several pixels; door bottoms are occluded.",
+    "depths": [
+      3.8,
+      20.7
+    ],
+    "heights": [
+      13.14,
+      14.66,
+      20.87,
+      22.99
+    ],
+    "laser": "USGS NY_NewYorkCity EPT. Sidewalk median 16.18 m (87 class 2 points x 0–21.7, 1–5 m outward). Class 1 roof samples >1 m inside polygon. Median heights above grade: 89 returns to 2.8 m depth; 704 at 4.5–19 m; 284 past 21 m excluding x 6–16 at 23–29 m; 68 in raised center x 7–14 at 24–28 m. Corresponding median absolute deviations 0.03, 0.05, 0.07 and 0.225 m. Steps located from half-metre depth strips. Projecting band at 10.53 m (29 returns at 9.9–11 m, 0.3–1.4 m out). A lower projection near 4.4 m extends about 4 m out across central bays."
+  },
+  "caveats": [
+    "The visible letters, posters, advertising and adjacent newer addition are excluded. Vehicles and canopy obscure several door leaves. Their configuration and the depth of the reveals, profile of the capitals and decorative relief are approximate.",
+    "Treat the scan and dated photograph as different observations; the laser canopy need not be the same installation. Stepped roofs simplify pitches and rooftop equipment."
+  ]
+}

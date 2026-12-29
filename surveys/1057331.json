@@ -1,0 +1,150 @@
+{
+  "bin": 1057331,
+  "tile": [
+    4825,
+    6154
+  ],
+  "feature": 36230820,
+  "ring": [
+    [
+      7002,
+      -22553
+    ],
+    [
+      6916,
+      -22601
+    ],
+    [
+      6910,
+      -22590
+    ],
+    [
+      6902,
+      -22594
+    ],
+    [
+      6876,
+      -22547
+    ],
+    [
+      6979,
+      -22490
+    ],
+    [
+      7005,
+      -22537
+    ],
+    [
+      6996,
+      -22542
+    ]
+  ],
+  "bbl": 1018940056,
+  "address": "610 West 112th Street, Manhattan",
+  "identity": "Tile matcher identifies BIN 1057331, BBL 1018940056, 610 W 112 ST (1970, 10 floors). West 112th Street runs along the inset north edge, with house number 610 and the school POI Bank Street College of Education inside the same single mapped shell. Way 274978285, Q2882628, 95/96% mutual overlap with city footprint.",
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. Metres from ring[0] along West 112th toward ring[1], depth inward, height above grade.",
+    "ground": "104 class 2 returns at 1 < x < width − 1 and −6 < d < −1: 35.865 m median. Viewer sidewalk fixed at −0.68 m; street falls toward the west (median 36.04 m in first 5 m, 35.29 m at x=40–45).",
+    "method": "Class 1 samples by inset rectangles. Reserve floor(x) + 3 floor(d) divisible by five, predict by median of remainder. Each row: x range, d range, training n, relative level, held n, held median absolute error, held within 0.5 m. Checks on the selected surfaces, not a validation of their edges or the facade.",
+    "levels": [
+      [
+        1,
+        43,
+        0.4,
+        4.2,
+        97,
+        25.645,
+        21,
+        0.02,
+        21
+      ],
+      [
+        2,
+        42,
+        8,
+        19.5,
+        283,
+        37.245,
+        73,
+        0.05,
+        70
+      ],
+      [
+        -4,
+        0.3,
+        6.5,
+        19.6,
+        35,
+        41.085,
+        9,
+        0.04,
+        8
+      ],
+      [
+        44.5,
+        48,
+        6.5,
+        19.6,
+        39,
+        41.685,
+        8,
+        1.13,
+        3
+      ],
+      [
+        1.5,
+        44,
+        23,
+        29,
+        161,
+        4.065,
+        31,
+        0.07,
+        28
+      ],
+      [
+        -4,
+        -0.5,
+        22,
+        28,
+        16,
+        11.14,
+        3,
+        0.045,
+        3
+      ],
+      [
+        45,
+        48,
+        23,
+        28,
+        13,
+        6.575,
+        3,
+        0.04,
+        3
+      ]
+    ],
+    "edges": "Rear transition near d=21: class 1 median 38.3 m at 20.5–21, 4.1 at 21–21.5 for x=5–40. End volume widths approximated from metre strips. The west cap has multiple heights and sparse support. High edge clusters near 42.2 m; front parapet near 26.75 m.",
+    "facade": "Projective fit to repeated jambs, sills and heads on the 44.58 m face, using a parapet near 26.75 m. Five bays at 8.50 m pitch, end margin 1.68 m, pier 1.27 m. Seven tiers inferred over the full field, heads at 2.586 + 3.73 n. Raised the street sill separately from the extrapolated 0.2 m to 1.18 m after checking pixels (245,711), (497,705), (700,698). Second bay entry and cloth hood, no lettering. Mullion subdivision repeated from the clearest center bands.",
+    "projection": "Thumbnail pixels from top left: homogeneous rows [64.563,9.566,154.519], [34.074,−49.678,790.151], [0.049854,0.021948,1] applied to metres (x,y,1). Overlay checked on same fit, not independent: second bay sill at (10.2,11.39) projects to (524,325) vs (523,326); fourth upper head at (17.45,17.5) to (643,229) vs (641,227); far sill (42.89,11.39) to (895,498) vs (896,497)."
+  },
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:WSTM_Team_Boerum_0008.jpg",
+      "credit": "Team Boerum (Wikis Take Manhattan)",
+      "date": "2008-10-04",
+      "license": "CC BY-SA 3.0 Unported",
+      "size": [
+        960,
+        720
+      ],
+      "sha256": "1199cb765c252a6e9329f992be41f54e658699adc769863652e380fe723226ea",
+      "observed": "Oblique view west along West 112th Street. Five broad openings across, in red-brown brick. Stacked runs of narrow dark frames around a wider light, brick bands and deep heads; smaller low ribbons at street. Blue peaked canopy over the second bay from the east. The near corner and trees cut off parts of the elevation; a truck masks the far ground floor."
+    }
+  ],
+  "caveats": [
+    "West 112th Street elevation only. The camera clips the upper left and the ground line. Canopy projection, window recess depth, concealed entry and hidden repetitions estimated. The upper block, rear and side walls are massing only; roof edge positions and mixed west cap schematic.",
+    "The photograph describes October 2008, not current awnings or glazing. The laser survey is separate evidence, not simultaneous. Street slope not modeled."
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "bin": 1056607,
+  "tile": [
+    4825,
+    6154
+  ],
+  "feature": 2711770800,
+  "ring": [
+    [
+      6567,
+      -21466
+    ],
+    [
+      6539,
+      -21413
+    ],
+    [
+      6567,
+      -21397
+    ],
+    [
+      6578,
+      -21417
+    ],
+    [
+      6574,
+      -21419
+    ],
+    [
+      6577,
+      -21424
+    ],
+    [
+      6598,
+      -21413
+    ],
+    [
+      6594,
+      -21406
+    ],
+    [
+      6590,
+      -21408
+    ],
+    [
+      6580,
+      -21390
+    ],
+    [
+      6606,
+      -21375
+    ],
+    [
+      6621,
+      -21403
+    ],
+    [
+      6631,
+      -21398
+    ],
+    [
+      6627,
+      -21389
+    ],
+    [
+      6628,
+      -21388
+    ],
+    [
+      6618,
+      -21369
+    ],
+    [
+      6646,
+      -21353
+    ],
+    [
+      6651,
+      -21356
+    ],
+    [
+      6658,
+      -21417
+    ],
+    [
+      6631,
+      -21432
+    ],
+    [
+      6627,
+      -21426
+    ],
+    [
+      6594,
+      -21444
+    ],
+    [
+      6597,
+      -21450
+    ]
+  ],
+  "bbl": "1018770001",
+  "address": "924 West End Avenue, Manhattan",
+  "identity": "The photograph looks east across West End Avenue and West 105th Street. No. 924 is mapped at [6561,-21447] inside the matched shell at the northeast corner. Two narrow recesses separate three wings on 105th. The caption’s Cleburn and filename’s Cleburne refer to the same corner as the Commons category The Clebourne.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Cleburne_bldg_West_End_Av_%26_105_St_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2013-04-14",
+      "license": "CC0 1.0",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "f498a2551bad9486599d14fc6e73dd5ebcf15eb13a9de5287f0039e897f07f83",
+      "observed": "Thirteen tiers on West End, six opening groups across. A broad dark entry in the second group from the left; paired windows in the second and fifth groups above it. Pale three-storey base with relief panels, seven darker levels and a pale crown with shallow arched moldings. Projecting center balustrades at two levels, flanking ones in between. Five openings across the near wing on 105th, four on the middle wing. Cars, a streetlight, branches and a traffic signal hide some openings."
+    }
+  ],
+  "fit": {
+    "scope": "West End elevation and partial W 105th elevation; laser massing over the whole ring.",
+    "westEndMetres": [
+      27.13,
+      45.14
+    ],
+    "quadTopLeftClockwise": [
+      [
+        92,
+        182
+      ],
+      [
+        302,
+        63
+      ],
+      [
+        348,
+        627
+      ],
+      [
+        35,
+        626
+      ]
+    ],
+    "projectedChecksXYuv": [
+      [
+        24.02,
+        21.9,
+        284,
+        302
+      ],
+      [
+        24.02,
+        5.22,
+        294,
+        538
+      ],
+      [
+        24.02,
+        18.6,
+        286,
+        341
+      ],
+      [
+        2.67,
+        25.17,
+        88,
+        333
+      ],
+      [
+        2.67,
+        8.77,
+        71,
+        508
+      ],
+      [
+        11.1,
+        25.17,
+        156,
+        309
+      ],
+      [
+        15.1,
+        5.22,
+        184,
+        544
+      ],
+      [
+        15.1,
+        21.9,
+        191,
+        330
+      ]
+    ],
+    "projection": "Rectification of West End plane, local metres from lower left and pixels from upper left. Eight comparison points at window centers, residuals 0.4–4.9 px. Right-hand group runs slightly high near the base. Projecting trim not included.",
+    "roof": "USGS laser returns. West End sidewalk: median 34.03 m over 96 class-2 returns 1–6 m out. Main roof: class 1 at least 1 m inside, 784 returns. Training median 43.02 m over sidewalk. Hold out local 2 m squares (floor(x/2)+3 floor(z/2) divisible by 5; +z outward): median absolute error 0.07 m; 139/162 within 0.5 m. The upper decile along the avenue parapet reaches 45.10 m. Five raised volumes approximated from clusters 46.44–53.66 m over grade."
+  },
+  "caveats": [
+    "Grade flattened to West End: sidewalk returns near Broadway are about 1.7 m lower. The abrupt lower returns beyond the north wall are not a basis for street grade.",
+    "The far wing on 105th is foreshortened and partly outside the frame. Its bays repeat the near wing by inference. Details of railings, stonework, sash divisions, hidden entrances and projection depths are approximate. The courts, north side and Broadway wall are massing only. Equipment shapes are not resolved."
+  ]
+}

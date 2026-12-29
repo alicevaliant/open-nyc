@@ -1,0 +1,259 @@
+{
+  "bin": 1020152,
+  "tile": [
+    4825,
+    6158
+  ],
+  "feature": 2478642150,
+  "ring": [
+    [
+      5153,
+      -7661
+    ],
+    [
+      5166,
+      -7653
+    ],
+    [
+      5197,
+      -7708
+    ],
+    [
+      5195,
+      -7713
+    ],
+    [
+      5189,
+      -7717
+    ],
+    [
+      5183,
+      -7715
+    ]
+  ],
+  "bbl": 1009150026,
+  "address": "243 East 34th Street, Manhattan",
+  "identity": "The municipal footprint for 243 E 34 ST, BIN 1020152 on lot 1009150026, and OSM way 265417093 have the same distinctive chamfered rear and a 6.91 m frontage facing East 34th. The file describes the former Civic Club on this street; both names are visible on the pale three-bay front between contrasting brick and painted walls, matching the mapped Estonian House. Its tagged camera lies across the street, about 28 m from this frontage.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Civic-club1.jpg",
+      "credit": "Americasroof (original); Gryffindor uploaded the current version in 2011",
+      "date": "2008-10-01",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "f538c74b4952ab3256381bf37a1bcb141e2db65d68b4a67cac64fc7b40b026b2",
+      "observed": "Three arches in a jointed pale base. Raised left door, two lower windows with railings, basement area. A projecting central balcony under a tall double opening, pilasters and reliefs around the principal floor. Three smaller windows behind a stone balustrade and deep bracketed cornice. Pale green sloping attic, two circular lights and a single ornate central dormer.",
+      "frontControls": [
+        [
+          [
+            0,
+            12.3
+          ],
+          [
+            103,
+            115
+          ]
+        ],
+        [
+          [
+            6.9086,
+            12.3
+          ],
+          [
+            385,
+            84
+          ]
+        ],
+        [
+          [
+            6.9086,
+            0
+          ],
+          [
+            400,
+            644
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            76,
+            638
+          ]
+        ]
+      ],
+      "checks": [
+        [
+          140,
+          478,
+          1.32,
+          3.4
+        ],
+        [
+          238,
+          471,
+          3.52,
+          3.44
+        ],
+        [
+          339,
+          469,
+          5.76,
+          3.45
+        ],
+        [
+          213,
+          578,
+          2.91,
+          1.22
+        ],
+        [
+          371,
+          500,
+          6.38,
+          2.83
+        ],
+        [
+          204,
+          324,
+          2.82,
+          6.78
+        ],
+        [
+          264,
+          324,
+          4.14,
+          6.78
+        ],
+        [
+          356,
+          307,
+          6.11,
+          7.01
+        ],
+        [
+          135,
+          246,
+          0.98,
+          8.83
+        ],
+        [
+          255,
+          171,
+          3.87,
+          10.33
+        ],
+        [
+          352,
+          166,
+          6.11,
+          10.33
+        ],
+        [
+          97,
+          277,
+          0,
+          8.1
+        ],
+        [
+          388,
+          259,
+          6.9086,
+          8.1
+        ]
+      ],
+      "projection": "Four-point homography [wall metres, image pixels] anchored at sidewalk and estimated 12.30 m parapet cap. Overlay informed adjustments to central and side windows. Checks [pixel x,y; wall x,y] on the same reading, maximum residual 5.4 px on either axis. Not independent holdouts."
+    }
+  ],
+  "fit": {
+    "eave": 12.3,
+    "crest": 16.81,
+    "step": 15.5,
+    "main": [
+      15.984,
+      -0.0215
+    ],
+    "rear": [
+      8.6428,
+      0.0161
+    ],
+    "ground": [
+      [
+        1.32,
+        0.8,
+        0.58,
+        2.82
+      ],
+      [
+        3.52,
+        1.22,
+        0.61,
+        2.83
+      ],
+      [
+        5.76,
+        1.22,
+        0.62,
+        2.83
+      ]
+    ],
+    "principal": [
+      [
+        1.22,
+        4.85,
+        0.42,
+        7.01
+      ],
+      [
+        3.48,
+        4.4,
+        0.66,
+        6.78
+      ],
+      [
+        5.67,
+        4.85,
+        0.44,
+        7.01
+      ]
+    ],
+    "upper": [
+      [
+        1.3,
+        8.83,
+        0.32,
+        10.33
+      ],
+      [
+        3.5,
+        8.83,
+        0.37,
+        10.33
+      ],
+      [
+        5.78,
+        8.83,
+        0.33,
+        10.33
+      ]
+    ],
+    "units": "Metres. Openings are [center, bottom, half-width, spring or head]. Main and rear are [intercept, slope] with depth inward from East 34th.",
+    "laser": {
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NY_NewYorkCity/",
+      "grade": "35 class 2 returns between x=0–6.91 and depth −6 to −1, median 6.04 m (5–95%: 5.93–6.16). Heights above this datum.",
+      "roof": "Iteratively trim deviations beyond 0.40 m and fit height on depth. Main inset x=.4–5.5, d=2–15: 181 returns, 0.061 m median absolute residual, 77.3% within .50 m. Rear inset x=0–4.4, d=16–27: 161, 0.064 m and 80.1%. These are in-sample, including elevated patches.",
+      "breaks": "Returns at d=.2–.7 cluster near 12.3 m either side of a higher central feature, rising to about 16.8 m at d=1.8–2. A 14-point patch at x=2.5–5.4, d=7.5–9.5 has median 18.00; 12 at x=1.5–3.7, d=20.5–21.5 median 10.05. Roof drops from 15.7 to 8.9 around d=15–16. Shape of raised areas and break lines estimated."
+    }
+  },
+  "caveats": [
+    "The roof crest is cropped. Roof slopes, dormer depth and position of the two round lights are approximations guided by laser heights, not measured opening dimensions. Side and rear elevations are plain.",
+    "One plane approximates a projecting central bay and a recessed entrance. The pole, signs and figure obscure the left edge. Rails, stone relief, cornice, cellar and steps are simplified; lettering, flags and temporary fittings omitted.",
+    "The file date and EXIF are 2008; current revision dated 2011. Camera metadata heading 348.75° does not point exactly at the house and is not used for the fit."
+  ]
+}

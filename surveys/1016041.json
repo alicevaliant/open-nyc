@@ -1,0 +1,139 @@
+{
+  "bin": 1016041,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 2646746040,
+  "ring": [
+    [
+      3702,
+      -9465
+    ],
+    [
+      3746,
+      -9440
+    ],
+    [
+      3745,
+      -9438
+    ],
+    [
+      3758,
+      -9431
+    ],
+    [
+      3785,
+      -9483
+    ],
+    [
+      3757,
+      -9498
+    ],
+    [
+      3752,
+      -9488
+    ],
+    [
+      3726,
+      -9502
+    ],
+    [
+      3732,
+      -9513
+    ],
+    [
+      3718,
+      -9520
+    ],
+    [
+      3690,
+      -9469
+    ],
+    [
+      3701,
+      -9463
+    ]
+  ],
+  "bbl": 1008410020,
+  "address": "25 West 39th Street, Manhattan",
+  "identity": "The Commons description names 25 West 39th. The north side of the named street has the matching tax lot and single footprint with two forward wings flanking a 22.90 m centre. The three main bays fit between the returns.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:25w39.jpg",
+      "credit": "Americasroof at English Wikipedia",
+      "date": "2008-09",
+      "license": "CC BY-SA 3.0 Unported",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "49e94efe4c44e726f8c6484b2b0b895186ded165e666567e8bba027dce8726cf",
+      "observed": "Upward view: three monumental round-headed divided windows, pedimented balcony doors and dark railings, paired round columns and broad dentilled entablature. Round plaques between smaller square openings, six stacked gridded window bands, three arched attic lights with columns below projecting cornice. Shoulders project; right cut off. Flag screens central opening, base below balcony frieze not visible. A small rectangular light on left shoulder at fanlight height is partly visible."
+    }
+  ],
+  "fit": {
+    "axes": [
+      3.82,
+      11.45,
+      19.08
+    ],
+    "rows": [
+      28.02,
+      32.5,
+      36.93,
+      41.34,
+      45.75,
+      50.15,
+      54.33
+    ],
+    "roof": [
+      67.36,
+      73.12,
+      78.1
+    ],
+    "uppers": [
+      [
+        9,
+        -12.4,
+        16.35,
+        -8.24,
+        80.08
+      ],
+      [
+        -4.95,
+        -16.78,
+        -1.93,
+        -7.92,
+        82.18
+      ],
+      [
+        15.25,
+        -24.3,
+        18.73,
+        -19.28,
+        84.54
+      ],
+      [
+        -3.45,
+        -24.15,
+        -0.8,
+        -21.47,
+        85.38
+      ],
+      [
+        20,
+        -23.35,
+        24,
+        -18.06,
+        82.26
+      ]
+    ],
+    "laser": "USGS NY_NewYorkCity EPT levels 0–8, metres. x along central 39th Street face from first ring point, negative z toward rear. Class 2 at x -5–29 and z 1.5–5: 59 median 20.76. Front x -4–28 z 0–0.95: 64 median 88.12; x 1–25 z -2 to -1: 36 median 93.88; x 2–24 z -7 to -4: 47 median 98.86. Raised groups x/z (sample count and median): 9–16/-12 to -8 (20,100.84), -5 to -2/-16 to -8 (18,102.94), 15–19/-24 to -19 (20,105.30), -3.5 to -0.5/-24 to -22 (10,106.14), 20–24/-23 to -18 (24,103.02). Rear notch x 3–11 z -25 to -21: 53 median 52.40, outside selected wall.",
+    "projection": "Single camera estimate (x 19.23, eye 1.37, z 19.92, YXZ 23.57°,45.84°,-1.17°, f 535 px centred), constrained to the front roof. Central three axes and shoulders used jointly. Arch springs local 15.48 m project around (132,487),(270,450),(434,407) versus (137,486),(273,448),(434,410). Adjusted first ledge to 22.15 m from 21.35 m to bring centre closer to observed y 350. Upper grid regularized to six bands; wing control discrepancies up to about 20 px. Final ledge projection (265,348) at centre."
+  },
+  "caveats": [
+    "Partial elevation above balcony level. No evidence for ground entrances, which are omitted; lower plinth only. Clipped right shoulder inferred from opposite side. No flag or signage. Depths and carving simplified.",
+    "Upper stair steps and rooftop blocks approximate laser medians, not identified equipment. No side or rear openings; no inference of present-day condition from the September 2008 source."
+  ]
+}

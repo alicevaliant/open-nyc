@@ -1,0 +1,216 @@
+{
+  "bin": 1082351,
+  "tile": [
+    4825,
+    6154
+  ],
+  "feature": 36255850,
+  "ring": [
+    [
+      7460,
+      -23354
+    ],
+    [
+      7510,
+      -23447
+    ],
+    [
+      7476,
+      -23466
+    ],
+    [
+      7468,
+      -23450
+    ],
+    [
+      7451,
+      -23460
+    ],
+    [
+      7465,
+      -23487
+    ],
+    [
+      7442,
+      -23499
+    ],
+    [
+      7389,
+      -23406
+    ],
+    [
+      7402,
+      -23399
+    ],
+    [
+      7404,
+      -23403
+    ],
+    [
+      7434,
+      -23387
+    ],
+    [
+      7426,
+      -23373
+    ]
+  ],
+  "bbl": "1019890001",
+  "address": "26 Claremont Avenue, Manhattan",
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "Metres: x from ring[0] toward ring[1], d into building, y above 41.805 m, median of 38 class 2 returns between 1 and 6 m in front of this edge.",
+    "method": "Class 1 returns, by open rectangle. [x0, x1, d0, d1, training count, median roof height, check count, check median absolute error, checks within 0.5 m]. Check sample is every fifth return starting at zero in scan file order. Rectangles chosen after looking at the cloud; errors concern local levels only, not edges or entire roofs.",
+    "levels": [
+      [
+        2,
+        46,
+        2,
+        9,
+        140,
+        21.02,
+        36,
+        0.035,
+        36
+      ],
+      [
+        9,
+        39,
+        12,
+        37,
+        426,
+        22.76,
+        107,
+        0.035,
+        92
+      ],
+      [
+        27,
+        30,
+        14,
+        20,
+        11,
+        26.55,
+        3,
+        0.005,
+        3
+      ],
+      [
+        43,
+        52,
+        29,
+        36,
+        30,
+        10.45,
+        8,
+        0.04,
+        7
+      ],
+      [
+        15,
+        32,
+        -2.5,
+        -0.9,
+        16,
+        16.87,
+        4,
+        0.05,
+        4
+      ]
+    ],
+    "massing": "The 21.02 m campus deck steps up to 22.76 m behind; small raised box over the latter, rear extension at 10.45 m. The entry beam projects over the steps at 16.87 m. The front parapet near 22.85 m is distinct from the lower roof inside it. Flattened to campus path level (−0.90 in the viewer), not the approximately 5 m lower ground on the Claremont side."
+  },
+  "identity": "Barnard Hall, Barnard College. NYC building records pair BIN 1082351 with BBL 1019890001 and 26 Claremont Avenue, the lot address, not this entrance. The photo is categorized as Barnard Hall and shows the BARNARD inscription. Commons gives an approximate campus point, not the camera or an exact footprint. Of the two long elevations, the one on the path toward Broadway has a centered scan projection about 17.5 m wide and 2.3 m deep, consistent with the photographed portico; the opposite edge faces Claremont on lower ground. The tile matches this twelve-point shell, including its narrow waist and unequal rear wing.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Barnard_College,_NYC_IMG_0961.JPG",
+      "credit": "Billy Hathorn",
+      "date": "2009-07-24",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        960,
+        720
+      ],
+      "sha256": "0cf2a589951628337498af74c892124d08dc7523f55fd5a9124a62346680d58b",
+      "observed": "The inscription sits above four tall pale round shafts with foliated capitals, in front of a red masonry wall. Three broad paired window groups with crossbars; below them three smaller stone-framed windows with triangular pediments, then part of a keystoned arch and adjacent arch crowns. Narrower lights outside the columns. Pale keys above upper windows, two scales of dentils. Trees, a gate pier and ironwork interrupt the view.",
+      "controls": [
+        [
+          16.77,
+          14.15,
+          1.45,
+          215,
+          311
+        ],
+        [
+          21.25,
+          14.15,
+          1.45,
+          417,
+          315
+        ],
+        [
+          25.73,
+          14.15,
+          1.45,
+          613,
+          319
+        ],
+        [
+          30.21,
+          14.15,
+          1.45,
+          811,
+          323
+        ],
+        [
+          23.49,
+          16.87,
+          2.32,
+          510,
+          199
+        ],
+        [
+          19.01,
+          8.43,
+          -0.65,
+          309,
+          574
+        ],
+        [
+          23.49,
+          8.43,
+          -0.65,
+          504,
+          575
+        ],
+        [
+          27.97,
+          8.43,
+          -0.65,
+          698,
+          576
+        ],
+        [
+          21.25,
+          6.1,
+          1.45,
+          421,
+          679
+        ],
+        [
+          25.73,
+          6.1,
+          1.45,
+          618,
+          679
+        ]
+      ],
+      "reading": "Seed correspondences [x, y, outward, pixel u, pixel v] from the top left. Pinhole fit, not a surveyed camera: eye (18, 1.68, 62.95) with yaw toward +x 0.0766, tilt up 0.18414 and roll −0.00306 radians; assumed 2780 px focal length, principal point (480,360). Central column spacing and known height of the projecting lintel anchor the estimates. Wall seed behind the map edge; modeled at the map edge. Packed mesh reprojection placed the right upper opening at u≈700 versus 681 and right flank at 899 versus 870. Tightened and shifted the upper row to 4.33 m pitch and flanks to 4.44 m; reduced central light heights above grade by about 0.1 m. Checked reprojected mesh again. Residual offsets remain, notably at the roof edge and beam."
+    }
+  ],
+  "caveats": [
+    "Partial central elevation in a 2009 view, not a record of current condition. City record year 1901 for this campus lot is not used to date the architecture.",
+    "End bays continue the central and flank rhythms by inference. Bottom crop hides most arches and all doors; dark panels stand for unresolved openings. Treads and capital carvings are schematic. Lettering, gate, vegetation and air conditioners not reproduced.",
+    "No reading of rear or return elevations; roof transitions and equipment simplified."
+  ]
+}

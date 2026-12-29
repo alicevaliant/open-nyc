@@ -1,0 +1,55 @@
+{
+  "bin": 1038659,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 2651479770,
+  "ring": [
+    [
+      6020,
+      -8808
+    ],
+    [
+      6125,
+      -8750
+    ],
+    [
+      6180,
+      -8851
+    ],
+    [
+      6076,
+      -8909
+    ]
+  ],
+  "bbl": "1013350005",
+  "address": "320 East 43rd Street, Manhattan",
+  "identity": "NYC footprint BIN 1038659, lot 1013350005 at 320 East 43rd Street names Ford Foundation. Commons names that building and locates the view southeast of the block. The two visible sides correspond to the 42nd Street edge and east return, not the address frontage. The high solid east pier at roughly 21–25 m back also registers in the laser returns.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Ford_foundation_building_1.JPG",
+      "credit": "Stakhanov",
+      "date": "2007-11-19",
+      "license": "CC BY 3.0",
+      "size": [
+        960,
+        720
+      ],
+      "sha256": "e5e87a7eef70da03fe0d4ca4543370edd6db86e0dcc488c091dce035490fd054",
+      "observed": "A pale slab-clad corner blade separates two deeply inset gridded glass walls. Thick iron-colored beams interrupt finer verticals. Short clerestory lights under the soffit. Two projecting rows of reflective windows above, with staggered outer verticals, beam lips, slim ribs and a lighter cap. Narrow secondary glazing strips between the solid piers."
+    }
+  ],
+  "fit": {
+    "frame": "South edge on East 42nd Street. Local x eastward, depth toward East 43rd Street. South/east corner at (54.29, 0). Partial model of the double elevation.",
+    "roof": "USGS NYC laser returns. Median of 149 class-2 points 0.5–5 m in front of the south wall: 15.15 m. The rear sidewalk is about 3.7 m higher. Heights here above south reference. Inset western and northern apron rectangles: medians 48.03/48.01 m (64/153 returns), raised deck 48.96 (210), western plant block 59.18 (65). Central lantern generalized to low 50.16 and upper 51.88 m decks with ribs near 53.6 m repeating across x ≈17.5–40 at about 3.74 m centers. Scattered low returns below the skylight excluded from reading its profile.",
+    "camera": "Pinhole estimate from two parapet slopes, verticals, EXIF and corner piers; center (114.25, -34.81, 10.78) m, yaw 1.000 from local depth towards negative x, pitch up 0.173 and roll 0.0017 rad; f≈964 px. Commons viewpoint projects to (114.77, -47.48); its direction and broad location agree but it is not a precise camera fix.",
+    "controlsXYuv": "Observed corners on the 49.25 m plane, x/depth then u/v: (54.29,0) 437/26, (49.7,0) 412/49, (54.29,21) 644/91, (54.29,25.5) 686/104, (54.29,30.6) 726/117. The last two marks invert to about 26.4 and 31.9 m; used 26.36 and 31.83.",
+    "details": "Near the corner, east upper light heads at rows 64 and 123, stepped posts near columns 560 and 546. Recessed south curtain transoms near column 400 at rows 263, 304, 345, 389, 433, 478, 527: about 3.8–4 m apart for depth around 5 m.",
+    "projection": "Projection of packed glass edges put the lower south jamb at column ~342 instead of ~325. Reduced setback from 5.48 m to 4.35 m and moved the jamb from x=26.2 m to x=25 m. Adjusted south transom cadence separately from east because the lower rows still projected too high."
+  },
+  "caveats": [
+    "Foliage blocks the lower stories; grid and panel joints repeat by inference. No entry, interior, signage or garden reconstruction. West and north walls are massing only. Pier and glazing depths, colors and framing sections estimated.",
+    "Flat model grade; no raised terrace or grade change across the lot. Roof ribs, plant and parapet breaks simplified. The 2007 photograph predates the laser observations and does not represent present conditions."
+  ]
+}

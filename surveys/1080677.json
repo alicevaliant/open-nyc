@@ -1,0 +1,53 @@
+{
+  "bin": 1080677,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 94891820,
+  "ring": [
+    [
+      2313,
+      -7024
+    ],
+    [
+      2342,
+      -7008
+    ],
+    [
+      2371,
+      -7059
+    ],
+    [
+      2341,
+      -7076
+    ]
+  ],
+  "bbl": 1008250012,
+  "address": "51 West 23rd Street, Manhattan",
+  "identity": "City BIN footprint is the 45.8 m shell at 51 W 23 ST. The Commons description identifies 49–51 on this block. Camera coordinates fall about 22 m in front of the left edge. The adjacent roofline drops on the right and continues at similar height to the left, as in the laser returns.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:51_West_23rd_Street.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2011-07-13",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        839
+      ],
+      "sha256": "fdab854d83ca7c6f37b46b343988f569fbf61b5dc162f2949803e3dd845e19a0",
+      "observed": "Narrow brick end piers with one opening per floor flank five close-set lights. Nine rows above a deep pale belt, two above a second ledge. Alternating relief panels; small arches beneath a large bowed crest and separate end arches. Lower three-wide stone bays with transoms. Street entrance and pavement cropped out."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8, metres, x right along the 14.99 m first edge, d into lot.",
+    "grade": "11.08 m median of 67 class 2 returns at 0<x<14.99 and -8<d<-1.",
+    "roof": "Class 1, 1<x<12 and 9<d<19: 270 samples, median 45.86 m above grade, median absolute deviation 0.08 m; 88% within 0.5 m. On the full inset (1<x<14, 1<d<25.7), only 71% of 775 returns agree within 0.5 m of 45.95 m. Two high rear groups: [3.3,5.65] × [20.5,22.9], 10 at median 55.96 m, and [7.5,11.3] × [20,23.4], 27 at median 55.86 m. Nearer side volumes: 17 at 50.17, 27 at 50.84, 19 at 49.11 m. Approximate box envelopes. Front returns near d=0 rise from 47.3–47.4 at ends to 49.73 at x=7.13.",
+    "projection": "500 × 839 top-left pixels u,v. Approximate plane anchored at crest and end parapets with convergence from five-bay spread: height = 49.72 − 0.090(v−35)/(1+0.000925v), u = 257 − 0.011v + 17.8(x−7.495)(1+0.000925v). Central sill readings v=117,158,212,269,332,401,479,567,662; lower three-wide sill v=776. At v=538 the five centres read about 168,209,252,293,335; model projects to 168,210,251,292,334. Packed pane overlay prompted a 0.13 m adjustment to the right stack. Not a camera calibration or an independent test of sill heights."
+  },
+  "caveats": [
+    "Construction dated 1911–12 by the image description versus 1916 in city records.",
+    "Upper elevation only. No entrance or shop reconstruction; below the visible transoms the base remains a plain mass. Rear and party walls not read. Grade is outside the crop; vertical scale, ornament, colors and projections approximate. No identification of rooftop equipment from the scan."
+  ]
+}

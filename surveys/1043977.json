@@ -1,0 +1,96 @@
+{
+  "bin": 1043977,
+  "address": "210 East 73rd Street, Manhattan",
+  "bbl": "1014270038",
+  "tile": [
+    4826,
+    6156
+  ],
+  "feature": 2656159330,
+  "ring": [
+    [
+      8352,
+      -13767
+    ],
+    [
+      8293,
+      -13799
+    ],
+    [
+      8284,
+      -13782
+    ],
+    [
+      8294,
+      -13776
+    ],
+    [
+      8287,
+      -13763
+    ],
+    [
+      8283,
+      -13765
+    ],
+    [
+      8272,
+      -13746
+    ],
+    [
+      8318,
+      -13720
+    ],
+    [
+      8329,
+      -13739
+    ],
+    [
+      8325,
+      -13741
+    ],
+    [
+      8332,
+      -13755
+    ],
+    [
+      8342,
+      -13749
+    ]
+  ],
+  "identity": "The NYC record places 210 E 73 ST on lot 1014270038. The exact map ring matched to this BIN has its 30.38 m side parallel to East 73rd Street, about 10.1 m from the mapped centerline. The photograph names the address and shows 210 on both canopy and jamb. Scan points at x 14.97–15.25, 0.6–3.8 m in front, around 3.1–3.3 m high, support a central canopy.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:210_East_73rd_Street_(entrance,_awning),_2019,_Lenox_Hill,_Upper_East_Side,_Manhattan.jpg",
+      "credit": "Deansfa",
+      "license": "CC BY-SA 4.0",
+      "date": "2019-01-05",
+      "sha256": "983c49ef0ee35243fb0672d412fc71029967c36732d33740b59da2ee77e14d23",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Night detail of the entrance. Recessed glazed pair with iron scrollwork and brass kick plates under a segmental head. Black bowed canopy with a bright narrow support, white numerals and downlight. Pale stone trim, capped shoulders with reliefs, dark chain lanterns and low urns. Brown brick beside the entrance. Barred windows to the right with pale wedge between them. Rectangular upper lights and a narrow course behind the gabled caps. Wreaths on both doors."
+    }
+  ],
+  "fit": {
+    "base": 28.08,
+    "upper": 31.5,
+    "rim": 29.34,
+    "center": 15.19,
+    "canopy": [
+      1.19,
+      2.45,
+      3.2,
+      3.71
+    ],
+    "ground": "USGS NY_NewYorkCity EPT. Local x rightward from East 73rd street left, d positive into lot, metres. Class 2, x 0.3–30.08, d −4 to −0.6: 91 returns, median 16.79 m, 10–90% 16.46–17.11 m. Use the city viewer flat sidewalk.",
+    "roofCheck": "Patches x,d in m; fit median excluding squares (floor(x)+2 floor(d)) mod 5 = 0; report train/test, estimate, median absolute test error and tests within 0.5 m. East x1.5–5 d2–8: 67/24, 28.11, 0.09, 19. West x25–29 d1.5–7.5: 76/15, 28.08, 0.04, 14. Apron x7–24 d1–2.3: 73/24, 28.06, 0.04, 23. South x8–24 d23.6–24.9: 62/11, 28.08, 0.05, 11. Upper x10–20 d4–11: 142/44, 31.49, 0.04, 40; x7.8–22.5 d15.5–20.8: 162/36, 31.50, 0.02, 36. Rim approximate: x2–28 d0.1–0.6 mixed, all 59 median 29.34, 10–90% 28.32–30.11. Setback traced from metre cells.",
+    "projection": "500 × 667 Commons preview. Approximate pinhole, principal point (250,333.5), f 558 px from EXIF equivalent 29 mm. Camera at (−1.679,1.558,6.761) from entry center, up and out in m. Rotate camera axes in extrinsic y,x,z by (−0.27028,0.08773,0.05525) radians; sight down negative z. Fit paired opening and stone controls and canopy with crown constrained by scan. Half width, soffit, crown and projection listed as canopy.",
+    "controls": "Pixel check (x,y), mark → projected in model: canopy left corner (196,228)→(194,228), crown (384,132)→(385,132), pale lintel top left (150,92)→(153,91), right (328,126)→(332,121), first barred window upper left (395,346)→(396,345), lower right (453,467)→(454,468). Changed the crown-to-edge fall from 0.33 to 0.43 m: left edge y156→173 against y175. Arch and lantern locations more approximate. No independent survey of depth."
+  },
+  "caveats": [
+    "Partial fit: photo covers the central entrance, neighboring fragments and part of two floors above. Surrounding bay spacing, upper repetitions and story heights beyond the crop are inferred, not surveyed windows. No rear or side fenestration reconstruction.",
+    "Portal depths, molding profiles, reliefs, urns and colors are interpretations under evening light. Right canopy post inferred. Temporary wreaths, flag and equipment omitted.",
+    "Roof outlines generalized. Mixed high points over core and east rear not resolved. Laser grade slope flattened."
+  ]
+}

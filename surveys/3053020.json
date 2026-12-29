@@ -1,0 +1,212 @@
+{
+  "bin": 3053020,
+  "tile": [
+    4826,
+    6161
+  ],
+  "feature": 2418231620,
+  "ring": [
+    [
+      10111,
+      7965
+    ],
+    [
+      10120,
+      8018
+    ],
+    [
+      10114,
+      8019
+    ],
+    [
+      10117,
+      8039
+    ],
+    [
+      10127,
+      8037
+    ],
+    [
+      10130,
+      8059
+    ],
+    [
+      10190,
+      8049
+    ],
+    [
+      10186,
+      8025
+    ],
+    [
+      10171,
+      8027
+    ],
+    [
+      10171,
+      8022
+    ],
+    [
+      10148,
+      8025
+    ],
+    [
+      10145,
+      8009
+    ],
+    [
+      10184,
+      8003
+    ],
+    [
+      10186,
+      8009
+    ],
+    [
+      10202,
+      8006
+    ],
+    [
+      10202,
+      8000
+    ],
+    [
+      10222,
+      7997
+    ],
+    [
+      10215,
+      7954
+    ],
+    [
+      10196,
+      7957
+    ],
+    [
+      10195,
+      7950
+    ],
+    [
+      10176,
+      7954
+    ],
+    [
+      10177,
+      7960
+    ],
+    [
+      10140,
+      7966
+    ],
+    [
+      10136,
+      7942
+    ],
+    [
+      10103,
+      7947
+    ],
+    [
+      10106,
+      7966
+    ]
+  ],
+  "bbl": "3018440001",
+  "address": "Girls High School, Nostrand Avenue, Brooklyn",
+  "identity": "Commons identifies Girls High School looking southeast across Nostrand Avenue. City BIN 3053020 (1886, no numbered address in record) matches BBL 3018440001. Tile has Brooklyn Adult Learning Center at [10127,7988] inside the polygon east of Nostrand and south of Halsey; the lone tall spire and flanking projecting wings agree with the view.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Girls_HS_Nostrand_Av_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2010-07-03",
+      "license": "CC0 1.0",
+      "size": [
+        500,
+        680
+      ],
+      "sha256": "95828c357e3c919860222c3d84075d20ace8a97e8b946bf02cf93806fe1f8267",
+      "observed": "Red brick, two three-bay fields of round-headed, segmental and flat-headed sashes around a raised columned portico. Paired windows and pale patterned band on projecting shaft. Open dark belfry over a steep lower roof, pyramidal spire and pointed gable on right pavilion."
+    }
+  ],
+  "fit": {
+    "frame": "West elevation; x south from the inner north corner, d positive into the building, y up. USGS NY_NewYorkCity EPT: class 2 median 15.58 m, 237 returns x −6 to 43, d −9 to −3 (10–90% 15.37–15.84 m). Flattened in the viewer.",
+    "laser": "Reconstruction of intersecting roofs. In-sample section checks below: [x range,d range,predicted y,n,median absolute error m,count within 0.25 m]. On x 10–14.3, d 1–5.2 the tower has 23 of 39 points within 25 cm of 31.5 m; returns at 39.73 and 39.92 m near x 12.2 d 3.2 constrain the tip. South wing, transverse rear roof and dormers approximate; surrounding trees and vertical returns not filtered.",
+    "sections": [
+      [
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          6
+        ],
+        "19.1+0.34d",
+        88,
+        0.043,
+        87
+      ],
+      [
+        [
+          16,
+          23
+        ],
+        [
+          1,
+          6
+        ],
+        "19.1+0.34d",
+        97,
+        0.083,
+        97
+      ],
+      [
+        [
+          3.5,
+          12
+        ],
+        [
+          14,
+          28
+        ],
+        "22.45−0.33(12.7−x)",
+        307,
+        0.086,
+        295
+      ],
+      [
+        [
+          13.4,
+          22
+        ],
+        [
+          14,
+          28
+        ],
+        "22.45−0.34(x−12.7)",
+        338,
+        0.097,
+        301
+      ],
+      [
+        [
+          9.5,
+          15
+        ],
+        [
+          39,
+          46
+        ],
+        "22.45−0.37(d−38)",
+        103,
+        0.16,
+        92
+      ]
+    ],
+    "photo": "Approximate perspective fit on the shaft corners, eaves and spire. Camera x −9.57 d −20.03 y 1.97, 596.6 px focal length, estimated principal point (280,401), 0.888 rad from inward toward +x, elevation 0.299, image roll −0.052. Tip projects near (201,12) vs (200,8); 19 m cornice over north inner corner near (33,157) vs (34,156). First three lower arch heads at (39,457), (105,467), (158,476) give x 1.15,3.91,6.54 and heights 6.6–6.8 m. Sills near y 3.3 m. Portico and upper pairs estimated separately from image and relief; this is not a calibrated view."
+  },
+  "caveats": [
+    "Nostrand Avenue only. North pavilion mostly outside image; its window groups and trim inferred from south pavilion. Trees and portico hide several sashes. Side and rear walls left plain.",
+    "Roofs simplified to connected hips, minor lanterns and cresting omitted. Sash relief, columns, gated entry and steps illustrative. No signs or street fence reproduced. Photo and laser survey are not simultaneous."
+  ]
+}

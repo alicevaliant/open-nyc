@@ -1,0 +1,229 @@
+{
+  "bin": 1014235,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 35567440,
+  "ring": [
+    [
+      1551,
+      -8044
+    ],
+    [
+      1669,
+      -7978
+    ],
+    [
+      1701,
+      -8036
+    ],
+    [
+      1583,
+      -8102
+    ]
+  ],
+  "bbl": 1007760021,
+  "address": "221 West 26th Street, Manhattan",
+  "fit": {
+    "main": 17.215,
+    "step": 15.815,
+    "parapet": 16.86,
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. x along first tile edge; d inward. Heights in metres from median class 2 grade (0<x<61, −5<d<−0.5), flattened to viewer sidewalk.",
+    "grade": 8.825,
+    "groundCount": 48,
+    "validation": "Classes 1 and 17; rows [x0,x1,d0,d1,training count,training median,holdout count,median absolute error,within 0.5 m count]. Reserve cells with (floor(x)+3 floor(d)) mod 5 = 0. Tests sampled levels, not setback boundaries.",
+    "zones": [
+      [
+        1,
+        60,
+        -2,
+        -0.85,
+        178,
+        15.815,
+        30,
+        0.055,
+        29
+      ],
+      [
+        4,
+        22,
+        3,
+        12,
+        354,
+        17.215,
+        90,
+        0.04,
+        72
+      ],
+      [
+        37,
+        52,
+        3,
+        17,
+        445,
+        17.215,
+        111,
+        0.06,
+        84
+      ],
+      [
+        8,
+        27,
+        19,
+        24,
+        221,
+        17.215,
+        53,
+        0.06,
+        39
+      ],
+      [
+        0,
+        60,
+        1,
+        26,
+        3512,
+        17.275,
+        899,
+        0.13,
+        529
+      ],
+      [
+        25,
+        29,
+        4,
+        10,
+        51,
+        20.215,
+        11,
+        0.11,
+        9
+      ],
+      [
+        31,
+        35,
+        7,
+        17,
+        121,
+        20.235,
+        38,
+        2.285,
+        8
+      ],
+      [
+        30,
+        34,
+        18,
+        22,
+        42,
+        19.91,
+        14,
+        0.325,
+        8
+      ],
+      [
+        52,
+        55,
+        2,
+        4,
+        11,
+        20.655,
+        3,
+        0.07,
+        2
+      ],
+      [
+        55,
+        59,
+        18,
+        21,
+        23,
+        20.575,
+        12,
+        0.115,
+        8
+      ],
+      [
+        1,
+        4,
+        3,
+        6,
+        19,
+        19.925,
+        9,
+        0.11,
+        6
+      ],
+      [
+        2,
+        5,
+        20,
+        24,
+        37,
+        20.395,
+        7,
+        0.09,
+        5
+      ],
+      [
+        56,
+        59,
+        5,
+        8,
+        30,
+        20.69,
+        2,
+        0.01,
+        2
+      ],
+      [
+        1,
+        60,
+        -4,
+        -3,
+        121,
+        5.795,
+        30,
+        0.07,
+        30
+      ]
+    ],
+    "profile": "Ground median rises from 8.69 m on 0<x<10 to 9.04 on 40<x<50; sparse further east. Raw front returns straddle d=−2.6 (120 above 16 m in −2.9<d<−2.3, 17.02 median); main deck falls away near d=26.8 rather than 30. Shift the measured profile inward roughly 2.8 m to fit the map, not the shell into the street. Front strip 15.815 m to modeled depth 2.42; main 17.215 from three quieter zones. Parapet estimated 16.86, not a fitted roof plane. High clusters 19.9–20.7 treated as plain volumes. Main deck includes numerous high outliers, and the centre cluster is mixed (2.285 m holdout error). The last row is the outboard 5.795 m level, not used as the 2009 door canopy."
+  },
+  "identity": "The city record for 221 WEST 26 STREET is BIN 1014235 on lot 1007760021, height 17.2 m. The rectangular tile shell runs 61.19 m along the north side of West 26th. Commons identifies Chelsea Studios; the studio association in the map lead, long windowless upper wall, clear eastern return and rooftop blocks above the near end agree with this viewing direction. The photograph does not show a legible street number.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Chelsea-studios1.jpg",
+      "credit": "Americasroof",
+      "date": "2009-08",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        960,
+        720
+      ],
+      "sha256": "e271d0d026f456bed455bce000eefbd09922873cff0d47b3141cc427dffabc40",
+      "observed": "Oblique view toward the west from across the street. Four visible dark, vertically textured fields separated by broad pale strips above a narrow ledge, small dark lamps in groups and a thin top cap. Large pale rolling shutter west of a vent and dark service openings. Thin blue-edged projecting canopy extending to the east corner, wide portal and smaller right door. Plainer return. Advertising covers much of the end panel and return; cars hide thresholds.",
+      "frontControlsPx": [
+        [
+          -10.62,
+          401.06
+        ],
+        [
+          602.55,
+          -43.34
+        ],
+        [
+          626.19,
+          717.28
+        ],
+        [
+          -46.37,
+          646.68
+        ]
+      ],
+      "reading": "Estimated wall-plane corners (some outside image) for 61.19 by 16.86 m. Extended the parapet and ledge to a vanishing point near (−311,619), verticals near (506,−3149). Assigning the 5.8 m scan level to the ledge implied a 3.4 m camera and the near foot at y≈846. A 4.38 m photo ledge gives a pedestrian camera around 1.67 m and the right door around 2.3 m tall instead. Packed wall-plane overlay: second dark field ends near (138,299) and (110,556) vs marks (137,300) and (111,550). Adjusted third field to x=35.62–46.01 m; its top right projects near (295,186), bottom (273,532) vs marks (296,191), (271,533). Lowered the easternmost door head 2.36→2.29 m and narrowed the portal behind the vertical sign. This does not resolve absolute heights or projecting depths."
+    }
+  ],
+  "caveats": "Partial 2009 street elevation, no signage. Commons gives August 2009, uploaded August 26; EXIF says 1 January 1980, likely an unset clock. Western end cropped, thresholds obscured and cover behind advertisements assumed continuous. Surface material, relief, glazing and canopy depth interpreted. Map-to-scan depth offset is approximate. The outboard scan level does not establish the photographed canopy. Other elevations and mixed rooftop structures simplified."
+}

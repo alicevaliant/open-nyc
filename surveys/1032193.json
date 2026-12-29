@@ -1,0 +1,176 @@
+{
+  "bin": 1032193,
+  "tile": [
+    4825,
+    6155
+  ],
+  "feature": 2692990450,
+  "ring": [
+    [
+      5681,
+      -18017
+    ],
+    [
+      5721,
+      -17996
+    ],
+    [
+      5752,
+      -18053
+    ],
+    [
+      5718,
+      -18072
+    ],
+    [
+      5712,
+      -18061
+    ],
+    [
+      5714,
+      -18060
+    ],
+    [
+      5701,
+      -18037
+    ],
+    [
+      5697,
+      -18040
+    ],
+    [
+      5693,
+      -18032
+    ],
+    [
+      5691,
+      -18034
+    ]
+  ],
+  "address": "131 West 86th Street, Manhattan",
+  "bbl": "1012170018",
+  "identity": "The 131 W 86 ST city footprint and BBL match one 42 m shell in the grouped map feature. Its 20.45 m south-facing edge parallels West 86th Street. The Commons object coordinate falls 7.7 m inside this ring. The filename, the One Thirty One canopy and the view toward the lower neighbor at right corroborate the address. The page camera latitude differs from EXIF by 0.37 arcseconds; neither fixes the camera precisely.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Jewish_Center_131_W86_St_jeh.jpg",
+      "sha256": "c8ad21321b867e8fa72dbcd67c6661e0de63b2f198a42dd32b9d0d483202d77f",
+      "credit": "Jim.henderson",
+      "date": "2019-06-19",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Oblique view from the left. Maroon arched canopy over a dark central doorway with radiating joints and two projecting stone uprights. Rusticated base with a barred window and smaller opening directly above. Narrow balcony with two groups of balusters interrupts a patterned belt. Five tall, subdivided round-headed lights between fluted pilasters (far left cropped); rectangular lights above the arches. Projecting cornice, then red brick with pale window heads and horizontal belts. Scaffolding hides the right base. Only a wedge of the upper floors is in frame.",
+      "frontControlsPx": [
+        [
+          -54.17,
+          -390.77
+        ],
+        [
+          409.18,
+          212.41
+        ],
+        [
+          445.28,
+          606.35
+        ],
+        [
+          -921.74,
+          840.7
+        ]
+      ],
+      "marks": [
+        [
+          10.225,
+          4.75,
+          281,
+          400
+        ],
+        [
+          6.505,
+          2.96,
+          149,
+          452
+        ],
+        [
+          6.505,
+          4.41,
+          154,
+          368
+        ],
+        [
+          6.505,
+          5.15,
+          162,
+          329
+        ],
+        [
+          13.945,
+          5.15,
+          353,
+          417
+        ],
+        [
+          6.505,
+          9.49,
+          176,
+          145
+        ],
+        [
+          10.225,
+          9.49,
+          277,
+          229
+        ],
+        [
+          17.665,
+          9.49,
+          393,
+          327
+        ],
+        [
+          10.225,
+          10.74,
+          278,
+          180
+        ],
+        [
+          13.945,
+          10.74,
+          344,
+          242
+        ],
+        [
+          17.665,
+          10.74,
+          392,
+          286
+        ],
+        [
+          10.225,
+          11.86,
+          282,
+          152
+        ],
+        [
+          13.945,
+          13.53,
+          343,
+          180
+        ]
+      ],
+      "reading": "Estimated pinhole fit to shared courses, right wall edge and regular bay centers; the balcony is forward of that plane. Controls are the projected 16 m by full width lower panel clockwise from top left, not observed corners. Marks [along, height, px, py] in metres from left and grade and pixels from image top left. These check the reading, not hidden depths."
+    }
+  ],
+  "fit": {
+    "controlHeight": 16,
+    "front": 41.68,
+    "main": 37.96,
+    "rear": 17,
+    "grade": 28.45,
+    "source": "USGS NY_NewYorkCity EPT; local x right, d inward from West 86th Street, metres. Median of 53 class 2 points 1–6 m outside the front span (10th–90th percentile 28.34–28.54).",
+    "roof": "Front x 2–19 d 0.8–2.5: 65 returns median 41.68 m; x 7–15 d 4–8: 91 at 41.32, simplified level. Raised masses x 1.6–5.5 d 5.3–8.5: 39 at 45.79; x 17–20 d 5.5–7.9: 15 at 44.80. Middle x 5.5–19 d 13–22: 344 at 37.96. Holding out floor(2d+3x) divisible by 5 and predicting 37.96 from the rest gives median absolute error 0.08 m; 58/69 within 0.5 m. Rear x 7–18 d 26.5–27.5: 35 at 17.00, d 28.5–29.5: 70 at 13.59, mixed heights."
+  },
+  "caveats": "Partial front study. Arch depths, grille, carvings and profile of the balcony are approximations. Left and obstructed bays repeat the visible pattern. Only the fixed end of the canopy is represented. Roundel and edge blocks on the right are mirrored at left. Upper sash rhythm continues by inference above the cropped brick tiers; no upper ornament reconstruction. Step boundaries are approximate, rear returns mixed, rooftop equipment simplified. Side and back walls plain."
+}

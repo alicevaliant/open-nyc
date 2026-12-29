@@ -1,0 +1,254 @@
+{
+  "bin": 1052335,
+  "tile": [
+    4826,
+    6154
+  ],
+  "feature": 35716050,
+  "ring": [
+    [
+      11546,
+      -21113
+    ],
+    [
+      11559,
+      -21106
+    ],
+    [
+      11559,
+      -21107
+    ],
+    [
+      11584,
+      -21093
+    ],
+    [
+      11584,
+      -21092
+    ],
+    [
+      11597,
+      -21085
+    ],
+    [
+      11645,
+      -21172
+    ],
+    [
+      11632,
+      -21179
+    ],
+    [
+      11636,
+      -21187
+    ],
+    [
+      11660,
+      -21173
+    ],
+    [
+      11674,
+      -21199
+    ],
+    [
+      11601,
+      -21239
+    ],
+    [
+      11587,
+      -21214
+    ],
+    [
+      11611,
+      -21201
+    ],
+    [
+      11607,
+      -21193
+    ],
+    [
+      11583,
+      -21207
+    ],
+    [
+      11570,
+      -21183
+    ],
+    [
+      11581,
+      -21177
+    ]
+  ],
+  "bbl": 1016450007,
+  "address": "114 East 118th Street, Manhattan",
+  "identity": "The lot address is on East 118th Street. The same city footprint on BBL 1016450007 extends through to East 117th Street. The Commons identification of St. Paul Church in East Harlem agrees with the mapped church (way 265796871) and the two tall laser peaks flanking the gable on the 26.33 m south frontage. The shallow 37.7 m block faces East 118th Street instead.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:St_paul_church_medium.jpg",
+      "credit": "Diorhova",
+      "date": "2018-03-09",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        640,
+        480
+      ],
+      "sha256": "e935eeae5d01a8513e9de00a92b149a7efe2af8103717168fffc0def11b3fb44",
+      "observed": "Buff stone tower pair flanking a gabled wall with a taller central portal and two smaller dark arched openings. Outer portals under triangular hoods, recessed doors and multiple arch bands. Paired tall dark lights and circular tracery under larger arches on each tower. Three central lights with a larger roundel flanked by smaller ones; figure niches either side. Twin louver openings, corner pinnacles, green spire and crosses; left crown cropped. Steps partly obscured.",
+      "marksPx": [
+        [
+          0,
+          1.1,
+          0,
+          136,
+          469
+        ],
+        [
+          6.6,
+          1.1,
+          0,
+          286,
+          453
+        ],
+        [
+          0,
+          19.4,
+          0.18,
+          160,
+          25
+        ],
+        [
+          6.68,
+          19.4,
+          0.18,
+          278,
+          88
+        ],
+        [
+          19.65,
+          19.4,
+          0.18,
+          419,
+          172
+        ],
+        [
+          26.33,
+          19.4,
+          0.18,
+          467,
+          198
+        ],
+        [
+          13.1,
+          25.1,
+          -0.35,
+          343,
+          54
+        ],
+        [
+          22.92,
+          35.7,
+          -3.2,
+          387,
+          20
+        ],
+        [
+          26,
+          29,
+          0,
+          440,
+          88
+        ],
+        [
+          19.9,
+          29,
+          0,
+          405,
+          59
+        ],
+        [
+          0,
+          7.7,
+          0.1,
+          143,
+          274
+        ],
+        [
+          26.33,
+          7.7,
+          0.1,
+          490,
+          338
+        ],
+        [
+          3.2,
+          16.8,
+          -0.25,
+          218,
+          99
+        ],
+        [
+          23,
+          16.8,
+          -0.25,
+          451,
+          213
+        ],
+        [
+          13.05,
+          15.8,
+          -0.62,
+          344,
+          177
+        ],
+        [
+          13.05,
+          10,
+          0.65,
+          370,
+          278
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. Metres above median 7.39 of 369 class 2 points at x 0–26, d −9 to −1 (10–90% 7.228–7.56). x runs from ring[0] toward ring[5] along East 117th Street, d inward.",
+    "planes": [
+      [
+        15.31286,
+        0.497355
+      ],
+      [
+        28.20856,
+        -0.494142
+      ]
+    ],
+    "rear": 16.78,
+    "link": 15.41,
+    "wing": 7.24,
+    "roof": "Soft-L1 y=a+bx over class 1 interior x .9–12.8 and 13.6–25.4, d 8–43. Hold out every fifth scan row: n=271/290 median absolute errors .051/.053 m; all within .5 m. Constants for rear x −4 to 30 d 50–60, link x 7.6–18.8 d 45.2–48.4, wing x −5 to −.8 d 34–44: n=208/17/24 test errors .071/.167/.435 m; wing is mixed. Tower peaks 35.77 and 35.29 m in first 6.6 m of depth at d≈3, x≈3 and 23. Central crest returns to 26.51 m. Stair samples increase to 1.08 m at d≈−1.",
+    "projection": [
+      [
+        594.07368,
+        85.3221,
+        179.62808,
+        2259.94302
+      ],
+      [
+        281.78337,
+        -418.02291,
+        -305.81796,
+        8733.0646
+      ],
+      [
+        0.68151,
+        0.35388,
+        -0.64055,
+        17.2941
+      ]
+    ],
+    "controls": "Approximate pinhole, EXIF 29 mm equivalent prior. marksPx: x, height, outward z, pixel u, v. Tower and gable controls constrain the oblique view; courses and axes regularized, not a facade scan."
+  },
+  "caveats": [
+    "East 117th Street elevation only. Unseen left crown mirrors the right with scan support. Trim depths, stair count and simplified figures inferred; steps and doors partly hidden. Side and rear openings, small flanking projection at left, vehicles and fencing omitted. Rear and wing represented by approximate flat masses."
+  ]
+}

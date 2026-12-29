@@ -1,0 +1,145 @@
+{
+  "bin": 1004263,
+  "tile": [
+    4824,
+    6159
+  ],
+  "feature": 36976950,
+  "ring": [
+    [
+      3719,
+      -1738
+    ],
+    [
+      3716,
+      -1729
+    ],
+    [
+      3719,
+      -1728
+    ],
+    [
+      3714,
+      -1714
+    ],
+    [
+      3710,
+      -1715
+    ],
+    [
+      3707,
+      -1707
+    ],
+    [
+      3752,
+      -1689
+    ],
+    [
+      3757,
+      -1700
+    ],
+    [
+      3760,
+      -1699
+    ],
+    [
+      3764,
+      -1707
+    ],
+    [
+      3760,
+      -1708
+    ],
+    [
+      3764,
+      -1720
+    ]
+  ],
+  "bbl": 1003500048,
+  "address": "10 Clinton Street, Manhattan",
+  "identity": "Congregation Chasam Sopher. The photo description names the congregation and its right-hand entrance has a congregation plaque. The city record identifies 10 Clinton Street on this lot. The two projecting shoulders and central stair face Clinton, just south of Houston. A narrow raised arc in the laser sample sits in front of the southern shoulder beside the wide flight, as in the photo.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:0089_klzwick_DSCN0779.JPG",
+      "credit": "team_klzwick",
+      "date": "2008-10-04",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        960,
+        720
+      ],
+      "sha256": "fe9b09ec0a26f8148e9ea6fadd4da7f4e261d88b4ad385302f5f7dcc06e92c3e",
+      "observed": "Oblique view of the lower entrance to the right of pale projecting stair nosings. Drooping wine-red barrel awning with a pale six-pointed star, white edging, exposed bowed ribs and thin supports. Dark round-headed opening, framed plaque, salmon render, red brickwork, black rail and sill below divided glass. Returned spear fence with open gap, brick pier and globe lights.",
+      "controlsPx": {
+        "awningFrontLeftRightCrown": [
+          [
+            217,
+            195
+          ],
+          [
+            380,
+            161
+          ],
+          [
+            302,
+            30
+          ]
+        ],
+        "awningBackEdges": [
+          [
+            590,
+            326
+          ],
+          [
+            780,
+            317
+          ]
+        ],
+        "plaque": [
+          [
+            447,
+            235
+          ],
+          [
+            498,
+            357
+          ]
+        ],
+        "stairNosing": [
+          [
+            305,
+            342
+          ],
+          [
+            356,
+            344
+          ]
+        ]
+      }
+    }
+  ],
+  "fit": {
+    "scope": "Lower entrance and stair with laser roof profile. Local x follows the line from ring[0] to ring[5], z projects toward Clinton.",
+    "grade": "USGS NYC lidar, class 2 in front of the 15.05 m face from 2 to 8 m out: median 7.22 m (48 hits).",
+    "gable": [
+      7.75,
+      14.59,
+      0.702,
+      0.698
+    ],
+    "laser": "Fit a shared ridge and two cross slopes to 791 returns in 1–14 m across, 3–21 m back; x corrected by −0.01116 per metre back. Withhold squares where (floor(x) + 2 floor(depth)) mod 5 = 1: 160 hits, median absolute residual 0.122 m and all within 0.50 m. Refit on all returns. Rear projection: median 6.98 m on 11 returns. Shoulder caps around 12.2 m, entrance canopy up to 3.06 m at x=13.21, stair returns near 2.5 m at landing.",
+    "canopy": [
+      13.17,
+      0.777,
+      3.01,
+      2.38,
+      0.74,
+      0.56
+    ],
+    "projection": "Oblique pinhole fit at local eye (17.41,1.60,5.38), f≈991 px with scan-constrained awning span, spring, rise and drop. Front spring points and apex project to approximately (218,197), (383,161), (295,27); rear edges are less certain."
+  },
+  "caveats": [
+    "A 2008 entrance study, not a full facade. Most of the upper wall, central door, rear and north side are outside the frame; these are massing or simple inferred closures.",
+    "Flat street grade kept. The sunken lower threshold is truncated and the rails, plaque, stair count, gate and globe positions are approximate. No text reproduced. Awning and gate may have changed since the photograph."
+  ]
+}

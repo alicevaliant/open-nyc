@@ -1,0 +1,167 @@
+{
+  "bin": 1008831,
+  "tile": [
+    4824,
+    6159
+  ],
+  "feature": 2478426710,
+  "ring": [
+    [
+      1883,
+      -3739
+    ],
+    [
+      1916,
+      -3790
+    ],
+    [
+      1861,
+      -3826
+    ],
+    [
+      1857,
+      -3819
+    ],
+    [
+      1843,
+      -3828
+    ],
+    [
+      1843,
+      -3833
+    ],
+    [
+      1833,
+      -3839
+    ],
+    [
+      1831,
+      -3835
+    ],
+    [
+      1830,
+      -3836
+    ],
+    [
+      1801,
+      -3792
+    ]
+  ],
+  "bbl": 1005470030,
+  "address": "715 Broadway, Manhattan",
+  "identity": "BIN and lot in city records match the west side of Broadway at the north edge of Washington Place. The camera location on Commons projects 20.3 m south and 20.4 m east in the street frame of this corner. Washington Place is the long elevation at image left; the shorter Broadway front is at right. Match only the ten-point ring of the shared map feature.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:NYU_Gallatin_Bwy_Washtn_sunny_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2010-08-29",
+      "license": "CC0 1.0",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "5bd89c20a0f8efb8e01762865ddc6227fcdc5a9d6e01f9483a8c9e3619ebaf77",
+      "observed": "North across Broadway and Washington Place. Rusticated piers divide tall dark lower windows into two tiers around ornamented metal panels. Door visible behind cars on Washington Place. One lower tier above a belt, projecting cornice, then six ranks of paired windows between long pale pilasters with carved heads. An upper loggia, shallow openings and an arcade of paired round heads. Nine bays recede along Washington Place; three pale bays and the beginning of a darker infill range on Broadway.",
+      "washingtonPlaceControlsPx": [
+        [
+          83,
+          256
+        ],
+        [
+          328,
+          20
+        ],
+        [
+          346,
+          661
+        ],
+        [
+          9,
+          613
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "plate": 50.75,
+    "blocks": [
+      [
+        6,
+        11.9,
+        2,
+        9.5,
+        53.77
+      ],
+      [
+        11.9,
+        17.9,
+        2,
+        10,
+        54.8
+      ],
+      [
+        24.3,
+        27,
+        2,
+        11,
+        54.9
+      ],
+      [
+        16,
+        18.2,
+        20,
+        37.6,
+        55.4
+      ],
+      [
+        18.2,
+        21.6,
+        20,
+        38,
+        56.53
+      ],
+      [
+        18.7,
+        21.6,
+        38,
+        43,
+        56.4
+      ],
+      [
+        12.2,
+        13.7,
+        32.5,
+        35,
+        60.2
+      ],
+      [
+        24,
+        25.8,
+        26,
+        29.4,
+        61.6
+      ],
+      [
+        1,
+        5.8,
+        36.7,
+        40,
+        53.7
+      ],
+      [
+        8,
+        13.5,
+        36.7,
+        39.3,
+        53.86
+      ]
+    ],
+    "laser": "USGS NY_NewYorkCity. Median class 2 from 116 returns 1–6 m in front along Broadway: 12.72 m (5–95%: 12.62–12.83). Plate at 50.75 above grade from the 319 returns 1–5 m north of the corner along Broadway and 2–35 m in depth. Blocks are [left, right, near, far, top] in metres in that frame. Broadway profile ledges near 6.1, 10.7, 15.3, 19.4, 23.6, 27.7, 31.6, 38.9 and 43.3 m.",
+    "projection": "Washington Place: controls at 43.2 m and estimated grade, clockwise from upper left, width 44.19 m. Nine paired columns checked by projecting the fitted openings. Broadway front 27.49 m; crests of projecting piers around 4.5, 9.5 and 14–15 m also visible in the laser profile.",
+    "sample": "On 2,767 laser returns within x 1–23, depth 2–43 m, the plate plus ten blocks has a 0.20 m median absolute residual and 68.2% within 0.50 m. Descriptive, not a held-out test. Smaller terraces and plant omitted."
+  },
+  "caveats": [
+    "Partial corner study. Photograph clips the near roof corner and the north end on Broadway. Infer dark infill divisions beyond the crop. West bay rhythm, capitals, panel ornament, entry and obscured ground details simplified. Rear and light well left plain.",
+    "Laser returns support several raised blocks, not the full-height 57 m extrusion. Model is an approximation of a complex roof, not a survey of the individual structures."
+  ]
+}

@@ -1,0 +1,210 @@
+{
+  "bin": 1008662,
+  "tile": [
+    4824,
+    6159
+  ],
+  "feature": 1550754640,
+  "ring": [
+    [
+      1181,
+      -3933
+    ],
+    [
+      1126,
+      -3971
+    ],
+    [
+      1123,
+      -3965
+    ],
+    [
+      1116,
+      -3969
+    ],
+    [
+      1103,
+      -3949
+    ],
+    [
+      1106,
+      -3947
+    ],
+    [
+      1090,
+      -3921
+    ],
+    [
+      1085,
+      -3923
+    ],
+    [
+      1075,
+      -3909
+    ],
+    [
+      1089,
+      -3900
+    ],
+    [
+      1056,
+      -3848
+    ],
+    [
+      1055,
+      -3847
+    ],
+    [
+      1110,
+      -3812
+    ],
+    [
+      1184,
+      -3925
+    ],
+    [
+      1179,
+      -3928
+    ]
+  ],
+  "bbl": 1005380040,
+  "address": "61 Washington Square South, Manhattan",
+  "identity": "City BIN 1008662 and lot 1005380040; OSM way 155075464 identifies the NYU Kimmel Center. The named Commons image has the same identity and camera location near the park to the right of the north front. The setback, central canopy, bowed balcony and paired-bay wall match the profile of this polygon. The 2023 bundled exterior record identifies natural stone, masonry and glass.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Kimmel_Center_for_University_Life_NYU.JPG",
+      "sha256": "29a11017aef1c0bae6be1d90a56bbe2c3880a4315bb470e575faa913d47a61d4",
+      "credit": "PointsofNoReturn",
+      "date": "2014-05-31",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Lower north face from Washington Square. A deep blue-green curved glazed canopy slopes down toward a thin metal fascia and glazed entrance. Open shadow bay and large stone panels to the right. Glass balustrade at terrace, then a projecting curved glass-front balcony between flanking paired windows. Higher up, six pairs per row with slim intermediate piers, ashlar spandrels and lighter blue edge ribbons. Foliage and frame crop the high levels.",
+      "controlsPx": [
+        [
+          81.062,
+          177.457
+        ],
+        [
+          378.722,
+          47.89
+        ],
+        [
+          390.043,
+          303.865
+        ],
+        [
+          59.636,
+          369.843
+        ]
+      ],
+      "aperturesPx": [
+        [
+          75,
+          250,
+          99,
+          289
+        ],
+        [
+          114,
+          239,
+          145,
+          278
+        ],
+        [
+          161,
+          222,
+          193,
+          266
+        ],
+        [
+          211,
+          207,
+          246,
+          250
+        ],
+        [
+          265,
+          190,
+          305,
+          235
+        ],
+        [
+          324,
+          165,
+          374,
+          213
+        ],
+        [
+          86,
+          188,
+          111,
+          224
+        ],
+        [
+          122,
+          177,
+          151,
+          211
+        ],
+        [
+          166,
+          156,
+          199,
+          194
+        ],
+        [
+          214,
+          138,
+          248,
+          175
+        ],
+        [
+          265,
+          114,
+          305,
+          154
+        ],
+        [
+          324,
+          90,
+          371,
+          125
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "axes": [
+      5.37,
+      8.87,
+      12.37,
+      15.87,
+      19.37,
+      22.87
+    ],
+    "sills": [
+      10.71,
+      15.1,
+      19.41,
+      23.65,
+      27.98,
+      32.35
+    ],
+    "pairWidth": 2.4,
+    "height": 3.2,
+    "method": "Two clear rows of six pairs. Least-squares perspective on top left and bottom right of each outer opening, keyed to laser ledge intervals, 3.50 m pitch and 2.40 m pair width. Projected control rectangle x 3.62–24.62, y 10.71–23.72 m. Maximum fitting residual 4.45 px, not a holdout.",
+    "laser": "USGS NYC lidar; x along front, d inward. Street median elevation 8.76 m from 202 class 2 points x0–30 d−5–0. Class 1 median heights above this: canopy lip x10–20 d0–1.5 3.28 m (36); podium x1–7 d2–6 6.34 m (59); balcony x9–20 d4–6 10.74 m (32). At x1–27 d6–8.5 ledges cluster near 10.71, 15.1, 19.41, 23.65, 28, 32.35, 36.72 m. Rear x0–24 d60–63 18.64 m (169). Main x3–16 d13–39 46.45 m (874); high east-west steps x19–30 d17–35 49.97 m (521), x5–22 d45–51 49.95 m (271).",
+    "podium": 6.34,
+    "front": 36.72,
+    "main": 46.45,
+    "high": 49.97,
+    "rear": 18.64
+  },
+  "caveats": [
+    "Partial elevation. Cropped upper rows inferred at measured intervals; rear and flanks simplified. Roof setback outlines and terrace depths approximate.",
+    "Dark surfaces substitute for transparency. Lobby posts, canopy curve and side opening depth estimated; shaded strip under the balcony inferred through foliage. Signage omitted. Photo shows 2014 conditions, not a current survey."
+  ]
+}

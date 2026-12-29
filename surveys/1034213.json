@@ -1,0 +1,104 @@
+{
+  "bin": 1034213,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 2654192820,
+  "ring": [
+    [
+      4281,
+      -10123
+    ],
+    [
+      4251,
+      -10140
+    ],
+    [
+      4223,
+      -10088
+    ],
+    [
+      4252,
+      -10071
+    ]
+  ],
+  "bbl": 1012590047,
+  "address": "12 West 44th Street, Manhattan",
+  "identity": "The city footprint record on BBL 1012590047 gives 12 W 44 ST (1902, 12 floors) and a building name matching the Commons subject. Its 15.61 m north front is 9.62 to 9.74 m from the mapped West 44th Street centerline. The scan shows a pronounced projecting cornice and steep attic on that edge, matching the photograph. One map feature matched, with no preexisting study.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Hotel_Mansfield_001.jpg",
+      "credit": "Kidfly182",
+      "date": "2022-05-10",
+      "license": "CC BY-SA 4.0",
+      "sha256": "2a2f842dc1f23325303ae03f9b7583670f69c677315b0bf286e34ebf1eff7041",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Upward view cut off through the pale stone base, with paired openings, scroll supports, a mask on the right and central balustrade. Three polygonal metal-clad oriels, each six tiers high on the exposed right stack, interrupt red brick. Broad middle panes with narrower angled sides. Triangular caps over the second and fifth projecting tiers; small slits between the left and middle stacks. A flatter row below the dentils and deep bracketed cornice. Green edge and three attic caps above."
+    }
+  ],
+  "fit": {
+    "centers": [
+      3.256,
+      7.803,
+      12.35
+    ],
+    "levels": [
+      12.53,
+      15.77,
+      19.01,
+      22.25,
+      25.49,
+      28.73
+    ],
+    "roofs": {
+      "cornice": 35.13,
+      "peak": 45.6,
+      "well": 42.12,
+      "rear": 47.43
+    },
+    "laser": "USGS NY_NewYorkCity, median street grade 19.70 m (37 class 2 points, 1–6 m out; halves 19.68 and 19.81). Samples [left,right,insetStart,insetEnd,count,median height above grade] from the street-left corner. Negative inset captures the projecting cornice. Roof rises through 39.63 m at about 0.42 m inset, then to the 45.60 m plateau. Rear is mixed and simplified.",
+    "samples": [
+      [
+        2,
+        14,
+        -1.8,
+        -1.05,
+        19,
+        35.13
+      ],
+      [
+        2,
+        14,
+        3.3,
+        5.5,
+        69,
+        45.6
+      ],
+      [
+        2,
+        9,
+        7,
+        11,
+        64,
+        42.12
+      ],
+      [
+        6,
+        14,
+        20,
+        25,
+        84,
+        47.43
+      ]
+    ],
+    "projection": "Fit a pinhole view to the map width, tier centers, cornice and right edge, assuming 0.72 m projection. Adjusted the first center down from 12.81 m and increased pitch from 3.18 to 3.24 m. Right centers from bottom up observed [293,446] [297,343] [301,262] [304,198] [307,148] [310,108]; projected [292,441] [297,341] [301,264] [304,201] [307,150] [309,107]. The partially hidden central first tier projects about 17 px low."
+  },
+  "caveats": [
+    "The geotag and heading do not place the camera reliably: the embedded location projects west of this nearly frontal view and its heading points away. Identity rests on the named photograph, unique city record and north roof section, not the EXIF pose.",
+    "Partial elevation. The street entrance is outside the frame; lower openings repeat the visible upper pair without claiming an entrance fit. Return angles, metal colors, scrolls, upper caps and the left stack below the crop are inferred. No lettering. Side and rear surfaces only approximate massing; weak middle returns do not resolve the light well."
+  ]
+}

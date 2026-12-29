@@ -1,0 +1,232 @@
+{
+  "bin": 1016064,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 2478585660,
+  "ring": [
+    [
+      2285,
+      -5297
+    ],
+    [
+      2310,
+      -5343
+    ],
+    [
+      2208,
+      -5400
+    ],
+    [
+      2200,
+      -5385
+    ],
+    [
+      2233,
+      -5366
+    ],
+    [
+      2236,
+      -5360
+    ],
+    [
+      2226,
+      -5342
+    ],
+    [
+      2246,
+      -5331
+    ],
+    [
+      2241,
+      -5321
+    ]
+  ],
+  "bbl": "1008420023",
+  "address": "5 Union Square West, Manhattan",
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. Local x follows ring[0] to ring[1]; d into the site, in metres. Heights relative to median 12.18 m from 182 class 2 returns at 0 < x < 23.695 and −6 < d < 0; viewer sidewalk −0.9 m.",
+    "method": "Class 1 returns in the rectangles below [x0,x1,d0,d1]. Least squares height versus d, then four refits retaining training points within 0.45 m each time. Rotate the held-out set floor(d+2x) mod 5 and score all held-out returns, including outliers. The roof mesh joins rounded planes at d≈33.1 and 43.7. The short front lip around 39.35 m also appears in edge returns mixed with wall hits.",
+    "columns": "Part, rectangles, exclusions, height intercept, slope, n, cross-validated median absolute error (m), count within 0.5 m.",
+    "levels": [
+      [
+        "main",
+        [
+          [
+            1,
+            22.5,
+            1.5,
+            21.5
+          ],
+          [
+            6,
+            22.5,
+            21.5,
+            27
+          ],
+          [
+            6,
+            17,
+            27,
+            32
+          ]
+        ],
+        [
+          [
+            8.6,
+            15.5,
+            6.5,
+            24
+          ]
+        ],
+        38.7085,
+        -0.03871,
+        541,
+        0.032,
+        535
+      ],
+      [
+        "raised strip",
+        [
+          [
+            9.8,
+            13.5,
+            8,
+            22
+          ]
+        ],
+        [],
+        42.0701,
+        -0.04113,
+        65,
+        0.083,
+        55
+      ],
+      [
+        "rear rise",
+        [
+          [
+            17.5,
+            22.5,
+            33,
+            43
+          ]
+        ],
+        [],
+        35.6782,
+        0.05544,
+        89,
+        0.036,
+        87
+      ],
+      [
+        "rear fall",
+        [
+          [
+            17.5,
+            22.5,
+            43,
+            52
+          ]
+        ],
+        [],
+        39.9659,
+        -0.04267,
+        89,
+        0.028,
+        88
+      ]
+    ],
+    "limits": "The level checks do not constrain the roof boundaries. The model retains the mapped outline across mixed and low returns at x≈19–23, d≈28–32. A possible cutout and small roof fixtures are unresolved."
+  },
+  "identity": "The tile matcher returns 5 Union Square West, eight floors, BBL 1008420023. The visible SPINGLER BUILDING inscription agrees with the Commons title. The camera metadata (40.735417, −73.991528) places the view just south of the 23.7 m square-facing edge, looking obliquely along it with a tall glass neighbor on the right.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Spingler_Building,_Manhattan,_New_York,_US.jpg",
+      "credit": "Clyde Charles Brown",
+      "date": "2025-05-19",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "4a6db2d8f81c5a45d8ba4301b18f21835e5d5818eb371035beefcfcf4553620f",
+      "observed": "Oblique from the south on Union Square West. Five paired bays; gray stone piers and relief panels up to a corbelled ledge. Above it, a band of pale stripes between windows with transoms. Buff brick above, three middle pairs framed with carved spandrels and broad round heads; the right outer pair has separate arched heads. A paler attic band under a projecting cornice. Iron landings and ascending flights occupy the two middle-right bays, with a low vertical ladder to the right.",
+      "controls": [
+        [
+          0,
+          0,
+          26,
+          655
+        ],
+        [
+          23.695,
+          0,
+          427,
+          594
+        ],
+        [
+          0,
+          5.4,
+          53,
+          435
+        ],
+        [
+          23.695,
+          5.4,
+          416,
+          494
+        ],
+        [
+          0,
+          10.2,
+          78,
+          282
+        ],
+        [
+          23.695,
+          10.2,
+          409,
+          398
+        ],
+        [
+          0,
+          11.65,
+          83,
+          239
+        ],
+        [
+          23.695,
+          11.65,
+          405,
+          378
+        ],
+        [
+          0,
+          16.35,
+          92,
+          134
+        ],
+        [
+          23.695,
+          16.35,
+          397,
+          315
+        ],
+        [
+          23.695,
+          39.35,
+          369,
+          77
+        ]
+      ],
+      "reading": "Wall-plane ties [x, height, u, v], in metres from the left corner and pixels from the top left of the displayed preview. Nonlinear least squares homography using estimated heights: median residual 5.8 px, maximum 9.0 px. Projecting packed glazing back onto this plane showed the left pair too far right and the striped row too short. Moved its left bay axis from 2.55 to 2.35 m and raised the striped heads 0.26 m. Projected left two sill centres now (126,406), (219,425) against (125,406), (219,426). At the right edge residuals still reach about 7 px. This checks placement, not trim depth."
+    }
+  ],
+  "caveats": [
+    "Partial study of the upper front, not a shop or entrance survey. Ground wall and returns keep the generated bay pattern.",
+    "The top left is cropped. Mirrored outer arches, continuation of attic windows and hidden parts behind the fire escape are inferred. Ornament, rails, colors and relief depths are simplified.",
+    "The laser scan and 2025 photograph are not contemporaneous. The rear break and missed low returns are discussed in fit.limits."
+  ]
+}

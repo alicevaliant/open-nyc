@@ -1,0 +1,124 @@
+{
+  "bin": 1059332,
+  "tile": [
+    4826,
+    6154
+  ],
+  "feature": 35716050,
+  "ring": [
+    [
+      9644,
+      -24024
+    ],
+    [
+      9726,
+      -24132
+    ],
+    [
+      9660,
+      -24169
+    ],
+    [
+      9648,
+      -24148
+    ],
+    [
+      9660,
+      -24141
+    ],
+    [
+      9662,
+      -24144
+    ],
+    [
+      9673,
+      -24137
+    ],
+    [
+      9653,
+      -24111
+    ],
+    [
+      9650,
+      -24113
+    ],
+    [
+      9643,
+      -24104
+    ],
+    [
+      9645,
+      -24102
+    ],
+    [
+      9640,
+      -24095
+    ],
+    [
+      9638,
+      -24096
+    ],
+    [
+      9635,
+      -24093
+    ],
+    [
+      9637,
+      -24092
+    ],
+    [
+      9630,
+      -24083
+    ],
+    [
+      9628,
+      -24085
+    ],
+    [
+      9625,
+      -24081
+    ],
+    [
+      9628,
+      -24080
+    ],
+    [
+      9614,
+      -24062
+    ],
+    [
+      9590,
+      -24075
+    ],
+    [
+      9581,
+      -24059
+    ]
+  ],
+  "bbl": 1019530012,
+  "address": "327 St Nicholas Avenue, Manhattan",
+  "identity": "BIN 1059332, BBL 1019530012. The city outline and single map part both run the length of the block on St Nicholas, with two deep rear wings and small projections between. The photo caption identifies the school and intersection; the visible gables and dormers align with the two adjacent ridges and local peaks.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Ps157-st-nicholas.jpg",
+      "credit": "Americasroof; adjustments by Beyond My Ken, January 2015",
+      "date": "2009-03-17",
+      "license": "CC BY 3.0",
+      "sha256": "b3609c27031ad41a5e3b7b558b041209ee35e89364d1295eaf4da1b9c35ee80c",
+      "size": [
+        960,
+        667
+      ],
+      "observed": "Looking west across St Nicholas Avenue at West 127th. Pale block base with paired broad arched entrances, dark masonry, double and triple banks of lights and three groups of three round heads on each wing. Four paired dormers flanking a central pointed gable. A second gable and two dormers on the return."
+    }
+  ],
+  "fit": {
+    "ground": 10.11,
+    "deck": 24.73,
+    "ridge": 28.43,
+    "eave": 21.3,
+    "method": "USGS NY_NewYorkCity EPT levels 0–8. x in metres along the first edge, d inward. Ground = median of 240 class 2 returns 0<x<61, −6<d<−1, P10–90 9.83–10.36. Heights above ground. Class 1 points reserved where (floor(x)+floor(d)) mod 5 = 0. At 8<x<24, 3<d<7.7 slope h=21.019+0.947d (55 training, 15 checks, median absolute error 0.127 m, all within 0.5 m); drawn to a slightly raised eave at d=0. Deck median at 14<x<52, 10<d<16 (180 training, 42 checks, median absolute error 0.045 m, 38 within 0.5 m). The ridge ends near d=7.8 with top returns around 38.6 m elevation. Side ridge and rear transitions approximated.",
+    "projection": "Avenue eave to grade quadrilateral clockwise from upper left [38,367], [681,55], [722,628], [22,637] to 61.37 by 21.3 m. Right pale belt [713,464] maps to 5.60 m, arch course [689,199] to 15.51 m. Dormer apexes [357,127], [580,8] project to x 41.56, 56.68 m; centered over corresponding lidar clusters. Return gable near 17 m from the corner. Reprojection onto the wall plane gives [710,464] and [691,196] at the two right-hand belts. Gable tip [246,136] against [242,122] and dormer tips [369,130], [570,15] are poorer matches; no depth correction for these projecting features."
+  },
+  "caveats": "Two elevations, not the rear or the south wall. Trees, cars and a banner interrupt the lower levels; grades are flattened, side bays foreshortened, dentils simplified and recess depths inferred. Gable crests extend beyond the measured ridge. The source records 2009, with 2015 adjustments, not current conditions."
+}

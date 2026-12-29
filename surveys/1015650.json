@@ -1,0 +1,227 @@
+{
+  "bin": 1015650,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 2481436280,
+  "ring": [
+    [
+      2833,
+      -7329
+    ],
+    [
+      2909,
+      -7289
+    ],
+    [
+      2926,
+      -7321
+    ],
+    [
+      2892,
+      -7340
+    ],
+    [
+      2890,
+      -7336
+    ],
+    [
+      2849,
+      -7359
+    ]
+  ],
+  "bbl": 1008280035,
+  "address": "220 Fifth Avenue, Manhattan",
+  "identity": "City records list BIN 1015650, 220 5 AVE, BBL 1008280035, 1912, 74.2 m. City corner near [2909,-7292] is three grid units north of the matching map corner. Fifth Avenue and West 26th Street meet on its southeast. Library of Congress 00652425 identifies the northwest corner; Commons category 220 Fifth Avenue. The nine-bay longer side and four-bay shorter side match those two edges.",
+  "sources": [
+    {
+      "credit": "Irving Underhill, Library of Congress Prints and Photographs Division",
+      "date": "1912",
+      "license": "Public domain (Public Domain Mark 1.0)",
+      "size": [
+        500,
+        620
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:Croisic_Building,_N.W._Cor._5th_Ave._%26_26th_St._LCCN00652425.jpg",
+      "sha256": "10386dc03c3d6e324274a993f5aef2b584798887a38670e71d375878add22dca",
+      "observed": "Nine tall round arches on West 26th and four on Fifth just below paired attic windows. Repeated pairs below; five central columns stand within fluted vertical strips with arched top lights. Several thin horizontal ledges and a much deeper cornice below the arcade. Broad central arch on Fifth with smaller side bays. Steep dormered roof, taller ends and crest rails.",
+      "streetXYtoPixels": [
+        [
+          0,
+          74.08,
+          143,
+          151
+        ],
+        [
+          38.87,
+          74.08,
+          245,
+          141
+        ],
+        [
+          0,
+          0,
+          144,
+          490
+        ],
+        [
+          38.87,
+          0,
+          245,
+          524
+        ]
+      ],
+      "avenueXYtoPixels": [
+        [
+          0,
+          74.08,
+          245,
+          141
+        ],
+        [
+          16.4,
+          74.08,
+          314,
+          142
+        ],
+        [
+          0,
+          0,
+          245,
+          524
+        ],
+        [
+          16.4,
+          0,
+          315,
+          514
+        ]
+      ],
+      "archCentersAt206Px": [
+        [
+          150,
+          159,
+          170,
+          181,
+          192,
+          203,
+          214,
+          226,
+          236
+        ],
+        [
+          256,
+          271,
+          288,
+          303
+        ]
+      ],
+      "projectedArchCentersPx": [
+        [
+          149.6,
+          159.2,
+          169.6,
+          180.4,
+          191.5,
+          202.8,
+          214.2,
+          225.8,
+          236.9
+        ],
+        [
+          255.5,
+          271.3,
+          288.1,
+          303.6
+        ]
+      ],
+      "comparison": "Projected horizontal positions on the two image planes within 1 px of the 13 marks at y\u2248206 after refit; these were used to fit spacing, not independent holdouts."
+    }
+  ],
+  "fit": {
+    "street": [
+      2.75,
+      6.78,
+      11.03,
+      15.35,
+      19.65,
+      23.91,
+      28.09,
+      32.25,
+      36.12
+    ],
+    "avenue": [
+      2.42,
+      6.13,
+      10.11,
+      13.83
+    ],
+    "flat": 74.08,
+    "west": 82.33,
+    "east": 81.86,
+    "laser": "USGS NY_NewYorkCity EPT. x from west end on West 26th, depth positive into site, metres. Class 2 grade 12.27 (147 points at x 0\u201339, depth \u22126 to \u22121; p10\u201390 12.00\u201312.38). Class 1 samples [left,right,near,far,count,median above grade,MAD].",
+    "samples": [
+      [
+        10,
+        27,
+        3,
+        10,
+        273,
+        74.08,
+        0.07
+      ],
+      [
+        12.5,
+        20.5,
+        10,
+        13.5,
+        60,
+        73.96,
+        0.05
+      ],
+      [
+        4,
+        7,
+        3,
+        13,
+        31,
+        82.33,
+        0.42
+      ],
+      [
+        30,
+        36,
+        4,
+        12,
+        38,
+        81.86,
+        0.2
+      ],
+      [
+        8,
+        11.5,
+        9,
+        14,
+        30,
+        77.73,
+        0.07
+      ],
+      [
+        22.5,
+        25,
+        11,
+        15,
+        12,
+        79.58,
+        0.07
+      ]
+    ],
+    "front": "In a 1.6\u20132.2 m strip behind the middle of the 26th Street wall (x 9\u201326) 16 hits are mixed, p25 74.16 m, p75 78.78 m. Use a steep front skirt here, not a third broad roof.",
+    "registration": "Two planar corrections using roof break at 74.08 m. Corner ledges y=471,451,239,215,159 resolve near 10.4,14.3,55.3,59.9,70.6 m. Eleven shaft tiers from 14.58 with 3.715 m pitch. Bay centres adjusted inward on end axes after initial even spacing overshot outer arches by up to 2.7 px."
+  },
+  "caveats": [
+    "Historical 1912 reading, not a claim about present conditions. Commons history lists a 2018 upscale. The modern laser confirms two higher end masses above a lower roof, not survival of the historic openings or upper silhouette.",
+    "Oblique monochrome print: colours inferred, western ground bays partly blocked and repeated. No business signs, tenancy or interior inferred. Upper crest, dormers, rear volumes and all relief depths simplified. Unseen rear and party wall left plain."
+  ]
+}

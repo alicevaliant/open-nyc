@@ -1,0 +1,177 @@
+{
+  "bin": 1009722,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 2478615710,
+  "ring": [
+    [
+      1337,
+      -5548
+    ],
+    [
+      1395,
+      -5516
+    ],
+    [
+      1429,
+      -5577
+    ],
+    [
+      1400,
+      -5593
+    ],
+    [
+      1402,
+      -5597
+    ],
+    [
+      1373,
+      -5614
+    ]
+  ],
+  "bbl": "1005770071",
+  "address": "55 West 13th Street, Manhattan",
+  "identity": "Commons identifies 55 West 13th Street looking north. The camera geotag projects about 39 m along the frontage and 15 m outside, consistent with the near right edge. NYC records give this address and BBL for the single matched polygon of grouped feature 2478615710. The 42.7 m record agrees with the main roof, not the central peak.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:55_W_13_St_2014-03-08_jeh.jpg",
+      "sha256": "ab89e0bfcde85e0008c380045babf52cbb0c37dabfa1e88fd7aed9a134e48647",
+      "credit": "Jim.henderson",
+      "license": "CC BY-SA 3.0 Unported",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "date": "2014-03-08",
+      "size": [
+        500,
+        889
+      ],
+      "observed": "Four wide groups of three recessed openings across five flat-headed levels and an arched top rank. Greenish frames, dark horizontal trim, projecting piers with oval ornaments. Deep cornice. Pale jointed lower piers with capitals, divided glazing, horizontal screen and broad dark canopy on right. Branches obscure part of the crown; lower entrances cropped and shadowed.",
+      "controls": [
+        [
+          251,
+          500
+        ],
+        [
+          272,
+          486
+        ],
+        [
+          280,
+          481
+        ],
+        [
+          304,
+          466
+        ],
+        [
+          315,
+          460
+        ],
+        [
+          341,
+          441
+        ]
+      ],
+      "reading": "Approximate lower corners of nearest triplet in lowest brick rank. Refit plane using five ornaments, capitals, left eave and lower trim. Adjusted right bay center from 25.55 to 25.79 and sill from 13.15 to 13.29 m. Packed glass projects to (253,501) (273,486) (281,481) (304,465) (314,458) (340,440); these are fit controls, not validation. Projectivity omits trim depth.",
+      "wallToPixels": [
+        [
+          4.52958115031145,
+          2.68432796546392,
+          29.810165888380194
+        ],
+        [
+          -17.207623235729002,
+          -12.335901479193682,
+          902.4691007067594
+        ],
+        [
+          -0.020856494522959023,
+          0.012117328346679146,
+          1.0
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. Metres: x rightward along 29.98 m West 13th Street front, d into lot. Grade 8.27 from 184 class 2 returns (0<x<29.98, −7<d<0, P05–95 8.14–8.42); viewer −0.68.",
+    "check": "Class 1. Reserve cells where (floor(x)+2 floor(d)) mod 5 = 1. Rows [x0,x1,d0,d1,training N,median above grade,test N,median absolute error]. Rectangles selected from scan; errors test levels, not limits.",
+    "levels": [
+      [
+        1,
+        22,
+        1,
+        4,
+        129,
+        42.49,
+        29,
+        0.06
+      ],
+      [
+        22.5,
+        29,
+        20,
+        25,
+        70,
+        46.17,
+        14,
+        0.12
+      ],
+      [
+        22.5,
+        29,
+        26.2,
+        28.8,
+        37,
+        46.82,
+        9,
+        0.07
+      ],
+      [
+        1,
+        6,
+        28,
+        31,
+        31,
+        16.5,
+        9,
+        0.03
+      ],
+      [
+        10.2,
+        11.8,
+        27.4,
+        31,
+        12,
+        42.875,
+        5,
+        0.09
+      ],
+      [
+        25,
+        27.4,
+        8.5,
+        13.4,
+        25,
+        48.64,
+        8,
+        0.02
+      ],
+      [
+        1,
+        10,
+        23.2,
+        24.8,
+        30,
+        46.11,
+        5,
+        0.02
+      ]
+    ],
+    "crest": "In 6<x<16, 9<d<21 above 53 m, fit cone by least squares on 77 returns. Height 55.83 − 0.442 × distance from (11.19,15.49), median absolute error 0.028 m on 23 held out. Tank and closed drum inferred."
+  },
+  "caveats": [
+    "West 13th Street elevation only. Unseen bays repeated, relief estimated. Inferred doors and louver depth; no lettering, banners or tenant signs.",
+    "Side and rear walls plain. Approximate equipment, rear edges and low mixed rear roof (7.75 m); not one continuous full-height shell. Photo and laser survey are separate observations."
+  ]
+}

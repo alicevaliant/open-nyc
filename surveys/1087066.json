@@ -1,0 +1,71 @@
+{
+  "bin": 1087066,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 2646723570,
+  "ring": [
+    [
+      1269,
+      -10372
+    ],
+    [
+      1224,
+      -10397
+    ],
+    [
+      1193,
+      -10338
+    ],
+    [
+      1237,
+      -10314
+    ]
+  ],
+  "bbl": "1007347502",
+  "address": "450 West 37th Street, Manhattan",
+  "fit": {
+    "ground": "USGS NY_NewYorkCity EPT. Grade 13.04 m, 49 class-2 returns across the mapped frontage, 0.5–5.5 m out (p05–95 12.89–13.18 m); viewer deck -0.68 m.",
+    "terrace": 26.25,
+    "high": 40.92,
+    "back": 8.22,
+    "parapet": 27.11,
+    "stack": 51.3,
+    "roofCheck": "Metres from the left jamb of the street wall, x right and d back. Hold out floor(3x)+floor(3d) divisible by five. Terrace (x 2–21, d 1–6.7) training median 26.25 m, median absolute error 0.22 m on 55 reserved (42 within 0.5 m); high deck (1–22, 20–23) 40.92 m, error 0.02 m on 35 (35 within 0.5); low rear (1–21, 25.5–29.6) 8.22 m, error 0.75 m on 45 (10 within 0.5), rough envelope only. Front parapet: 30 returns x 0–23, d <0.4, height 26.6–27.4 median 27.11. Upper front shoulders near d 7.4–10 are about 45.5 m, middle stack x 9–13.8 d 8.6–11.6 training median 51.3 m, error 0.23 m on nine. Equipment farther back simplified from 43.7 and 47.4 m clusters.",
+    "canopy": "At x 5.5–17.5 and d -2.8 to -0.5, training median 4.13 m, 16 of 17 reserved within 0.5 m; several returns extend another 0.3 m toward street.",
+    "screen": [
+      6.57,
+      17.03
+    ],
+    "rails": [
+      3.37,
+      8.28,
+      12.39,
+      16.56,
+      20.8,
+      25.05
+    ],
+    "canopyTop": 4.13,
+    "photoCheck": "Fit the 23.30 × 27.11 m wall clockwise to pixels (95,224), (374,-41), (405,775), (38,750). Extending the visible top edge rather than weighting canopy points kept the right edge aligned. Projected rail endpoints at 16.56, 12.39, 8.28 m: (136,362)/(269,278), (129,449)/(267,382), (121,541)/(265,495), within 4 pixels of readings (138,361)/(269,277), (130,450)/(267,380), (124,542)/(265,494). Channel pitch about 0.27 m from brightness peaks across the lower fields. Checked against the projected lobby mesh; vertical recess and canopy depths not inferred by that planar projection."
+  },
+  "identity": "Commons caption places the building at 450 West 37th Street between Ninth and Tenth; 450 is visible at the left pier. The tile resolves to that address and lot. A broad canopy on the street-facing side and the parapet above the five glass fields agree with the scan.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Baryshnikov_Arts_Center_and_Dimenna_Center.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2012-04-09",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        784
+      ],
+      "sha256": "dc4b58f8d97fba1990bc9f23c7733107c356dc0819a6f9184fb239b696515e82",
+      "observed": "Pale concrete slabs frame a five-tier field of vertical translucent channels. High dark slots flank this screen; smaller projecting louver on the right. A thin, deep steel canopy shelters dark glazing and doors between low display recesses."
+    }
+  ],
+  "caveats": [
+    "Extrapolated cropped top right corner; car and canopy hide parts of the doors. Glass rib spacing and recessed door divisions are approximations. No graphics or sign.",
+    "Setback faces not photographed; equipment shapes simplified. The low rear roof is not a good single-plane fit."
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "bin": 1047074,
+  "tile": [
+    4826,
+    6155
+  ],
+  "feature": 2669253990,
+  "ring": [
+    [
+      9110,
+      -17319
+    ],
+    [
+      9194,
+      -17272
+    ],
+    [
+      9227,
+      -17333
+    ],
+    [
+      9197,
+      -17349
+    ],
+    [
+      9194,
+      -17344
+    ],
+    [
+      9189,
+      -17347
+    ],
+    [
+      9184,
+      -17340
+    ],
+    [
+      9190,
+      -17337
+    ],
+    [
+      9179,
+      -17317
+    ],
+    [
+      9160,
+      -17328
+    ],
+    [
+      9173,
+      -17351
+    ],
+    [
+      9163,
+      -17356
+    ],
+    [
+      9168,
+      -17366
+    ],
+    [
+      9150,
+      -17376
+    ],
+    [
+      9134,
+      -17346
+    ],
+    [
+      9128,
+      -17349
+    ],
+    [
+      9114,
+      -17322
+    ],
+    [
+      9112,
+      -17323
+    ]
+  ],
+  "bbl": 1015040031,
+  "address": "1160 Park Avenue, Manhattan",
+  "fit": {
+    "terraceWest": 47.24,
+    "terraceEast": 47.1,
+    "main": 50.58,
+    "west": 50.6,
+    "east": 50.61,
+    "westBlock": 53.54,
+    "eastBlock": 53.31,
+    "tower": 60.94
+  },
+  "identity": "Commons explicitly identifies 1160 Park Avenue at 92nd Street. The records entry 1160 PARK AVE is the 1926, 14-story BIN 1047074, BBL 1015040031. Its long 43.56 m south wall, right-hand Park Avenue return of 31.39 m and deeply notched rear match the northwest corner parcel. The view looks northwest. Ring starts at the west end of the 92nd Street wall.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:1160_Park_Avenue,_92nd_Street_corner,_Upper_East_Side,_Manhattan,_New_York.jpg",
+      "credit": "Deansfa",
+      "date": "2017-12-25",
+      "license": "CC BY-SA 4.0",
+      "sha256": "a0331e7d23d895073dcbeedfa744201720eb09081b323201d4af8a663e29ed91",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "From the opposite southeast corner: deep dark double windows mark the ends, wider three-light openings and single slots between. The Park face has six close single slots bracketed by broad bays; the longer 92nd Street face has a run of five broad bays and split pairs toward each end. Two pale upper rows with framed corner bays and short rails; repeated dark panels below several intermediate sills. Moulded belt above the stone base. Branches, signals and a sidewalk shed obscure details and the street entrances."
+    }
+  ],
+  "caveats": [
+    "Street level hidden by temporary staging. Keep the map-derived lobby treatment, not a reconstructed doorway. Sidewalk shed, temporary equipment, trees and traffic are not part of the fit. Rear walls use generated bays.",
+    "The foreshortened west end has less reliable spacing. Divisions, sash relief, grille locations and rail patterns are approximations. Roof plan steps and heights of narrow objects are less certain than the large sampled planes. No inference of use for the high rear object."
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "bin": 1008823,
+  "tile": [
+    4824,
+    6159
+  ],
+  "feature": 2481662092,
+  "ring": [
+    [
+      1545,
+      -3956
+    ],
+    [
+      1601,
+      -3920
+    ],
+    [
+      1639,
+      -3978
+    ],
+    [
+      1610,
+      -3997
+    ],
+    [
+      1608,
+      -3993
+    ],
+    [
+      1597,
+      -4000
+    ],
+    [
+      1596,
+      -3998
+    ],
+    [
+      1581,
+      -4007
+    ],
+    [
+      1575,
+      -3998
+    ],
+    [
+      1571,
+      -4001
+    ]
+  ],
+  "bbl": 1005470008,
+  "address": "29 Washington Place, Manhattan",
+  "identity": "Brown Building. Commons caption, named city footprint and matching single OSM way 248166209 agree. Near-square corner northwest of Washington Place and Greene Street. The distinctive vertical memorial strip turns into a horizontal band, and the Greene street blade is visible. File GPS projects inside the footprint, not at the actual camera; use the visible corner, not that fix.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Greenwich_Village_Manhattan_Oct_2025_51.jpg",
+      "credit": "Epicgenius",
+      "date": "2025-10-01",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "8a881893680928cc7d1238db7568f5a6963b1429b952d01cf978a61f5b81fd15",
+      "observed": "Current cropped revision of 6 October 2025. Near corner splits the Washington Place elevation at left and Greene Street at right. Dark projecting cornice with close brackets above an arcade. End triples frame singles and two pairs on Washington; four singles between triples on Greene. Six stacked rows above an ornamented third story, broad dark metal frames and a louvered section below. Pale metal corner strip meets a broad ribbon over grilles; small wall lights on Greene. Lower and distant left portions outside the frame.",
+      "washingtonPx": [
+        [
+          29.38,
+          222.03
+        ],
+        [
+          268.06,
+          34.4
+        ],
+        [
+          259.72,
+          762.12
+        ],
+        [
+          -126.47,
+          709.49
+        ]
+      ],
+      "greenePx": [
+        [
+          268.06,
+          34.4
+        ],
+        [
+          437.77,
+          249.96
+        ],
+        [
+          532.34,
+          711.2
+        ],
+        [
+          259.72,
+          762.12
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "cornice": 41.22,
+    "roof": 43.89,
+    "raises": [
+      [
+        4,
+        8,
+        2,
+        13,
+        47.7
+      ],
+      [
+        8,
+        18,
+        4,
+        2,
+        50.93
+      ],
+      [
+        17,
+        18,
+        5,
+        9,
+        47.38
+      ],
+      [
+        4,
+        23,
+        8,
+        4,
+        45.64
+      ]
+    ],
+    "frame": "Metres right x and inward d from the left corner facing Washington Place; flat scene sidewalk. USGS NY_NewYorkCity EPT levels 0–8. Class 2 median 10.81 m (250 returns, 0<x<30.13, −8<d<−1; p10–90 10.68–10.97).",
+    "laser": "Class 1 medians in 25 cm strips along the two walls (3–26 m along each). Both outer edges around 41.2 m; Washington Place falls to 40.48 at d=2–2.25 before rising to 44.26 at d=2.25–2.5; Greene Street similarly rises between x=28.55 and x=28.05. Simplified as a level edge and two setbacks. Main deck 7<x<27 and 3<d<16: hold out floor(x/2)+floor(d/2) divisible by 5; training and full medians 43.89 (536 total), median absolute error 0.06 m with 84/102 predictions within 0.5 m. Raised rectangles [x,d,width,depth,top] summarize mixed returns by full medians (39,18,88,68 samples); positions and shapes approximate, not validated equipment geometry.",
+    "washington": [
+      2.3,
+      4.14,
+      5.94,
+      9.74,
+      12.5,
+      14.16,
+      16.91,
+      18.57,
+      21.23,
+      24.66,
+      26.5,
+      28.35
+    ],
+    "greene": [
+      1.79,
+      3.78,
+      5.93,
+      9.11,
+      13.42,
+      17.75,
+      22.16,
+      26.08,
+      28.29,
+      30.48
+    ],
+    "sills": [
+      9.5,
+      13.44,
+      17.18,
+      21.01,
+      24.8,
+      28.62,
+      32.58
+    ],
+    "projection": "Two wall planes from a shared projective fit to cornice, sill bands, memorial and near corner triples; pavement outside crop, constrained by assuming 3.9 m below the ribbon. Refined after rectification for vertical drift of remote jambs. Controls in photo order clockwise from upper left, mapping heights 41.22 to 0 m and full mapped widths. Points extrapolated, not all visible. Washington/Greene arrays are regular row axes from street left. No correction for parallax of trim or wall relief."
+  },
+  "caveats": "Partial reconstruction of both street faces, not a reading of entrances. Foot of wall unseen; grille pattern, covered end bays and heights below the ribbon inferred. Far Greene bay widths uncertain. Generalized ornaments, simplified memorial outline without text. No rear openings or individually identified roof plant."
+}

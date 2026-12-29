@@ -1,0 +1,190 @@
+{
+  "bin": 3059154,
+  "tile": [
+    4825,
+    6161
+  ],
+  "feature": 2481562280,
+  "ring": [
+    [
+      6456,
+      6403
+    ],
+    [
+      6515,
+      6393
+    ],
+    [
+      6509,
+      6356
+    ],
+    [
+      6496,
+      6358
+    ],
+    [
+      6484,
+      6283
+    ],
+    [
+      6499,
+      6281
+    ],
+    [
+      6494,
+      6251
+    ],
+    [
+      6432,
+      6261
+    ],
+    [
+      6435,
+      6276
+    ],
+    [
+      6431,
+      6276
+    ],
+    [
+      6432,
+      6283
+    ],
+    [
+      6436,
+      6283
+    ],
+    [
+      6437,
+      6290
+    ],
+    [
+      6451,
+      6288
+    ],
+    [
+      6464,
+      6364
+    ],
+    [
+      6450,
+      6367
+    ]
+  ],
+  "bbl": "3021050047",
+  "address": "300 Vanderbilt Avenue, Brooklyn",
+  "identity": "Queen of All Saints Church. The city footprint supplies no number but the Commons description gives the Vanderbilt address, corner of Lafayette Avenue. The church POI sits in this narrow-waisted ring. Its wide south end faces Lafayette; the camera location in the photograph is about 3.5 m beyond the west corner and 15.9 m out. The broad, high crossing and central front gable are present in the laser scan. Feature ID is shared: require the ring and BIN as well.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Queen_of_All_Saints_Church.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2013-02-17",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "size": [
+        500,
+        612
+      ],
+      "sha256": "6dd391a2d5c54256c7b4823fc7126f9865bd86c0b2c01fd6b875f60cee91bb8c",
+      "observed": "Oblique southwest photograph of pale masonry. Three groups of four transomed lights across two rows, another row at the sides of a layered pointed portal with dark tracery and amber doors. Roundels between rows. Small low arched windows and basement grilles. Tall shafts and pinnacled openings between smaller gables; center gable has four stepped lights below a dark pair with louvers. Copper-green roof and raised crossing. A short section of west wall with tall pointed lights is visible."
+    }
+  ],
+  "fit": {
+    "frame": "x in metres from left along Lafayette, d inward, y above sidewalk. Flat viewer grade −0.68.",
+    "photo": "Approximate wall-plane registration. Corrected the corner-based rectification using common sill and head lines. [x,y,u,v] estimates below, image pixels from top left. Least-squares homography with bottom-right entry fixed at 1: median 3.33 px, maximum 6.00 px radial in-sample residual. Controls constrain spacing and relative heights, not 3D depth. Trim and slopes simplified separately; laser peaks near d=0 reach 32 m, higher than apparent gable in planar image.",
+    "controls": [
+      [
+        3.32,
+        18.58,
+        161,
+        172
+      ],
+      [
+        6.92,
+        18.58,
+        226,
+        192
+      ],
+      [
+        3.32,
+        6.18,
+        154,
+        419
+      ],
+      [
+        6.92,
+        6.18,
+        226,
+        425
+      ],
+      [
+        11.88,
+        18.58,
+        302,
+        218
+      ],
+      [
+        15.42,
+        18.58,
+        345,
+        232
+      ],
+      [
+        20.2,
+        6.18,
+        413,
+        443
+      ],
+      [
+        23.8,
+        6.18,
+        447,
+        449
+      ],
+      [
+        20.2,
+        18.58,
+        402,
+        259
+      ],
+      [
+        23.8,
+        18.58,
+        434,
+        274
+      ],
+      [
+        13.54,
+        10.4,
+        333,
+        365
+      ],
+      [
+        13.54,
+        4.55,
+        335,
+        466
+      ],
+      [
+        11.7,
+        1.5,
+        304,
+        527
+      ],
+      [
+        15.38,
+        1.5,
+        359,
+        527
+      ],
+      [
+        13.54,
+        29.6,
+        309,
+        65
+      ]
+    ],
+    "roof": "USGS NY_NewYorkCity EPT. Class 2: 113 returns at x=1–26.08, d=−7 to −1, median 29.07 m. Class 1 roof sections, in-sample absolute errors above this grade. Nave 33.19 − 1.74 |x−13.04−0.0177d| at x=7–20, d=19–49: 598 returns, median 0.062 m, 92.8% within 0.5 m. Crossing min(33.1−1.44|d−8.55|,21.53+1.72x,20.54+1.75(27−x)) at x=1.3–25.8, d=0.9–15.6, excluding x=10.3–16.7 and excluding x=8.8–18 beyond d=12: 367 returns, median 0.166 m, 89.6% within 0.5 m. Simplified hips meet a common eave. Medians: 34.46 m at x=11–15, d=6–11 (29 points); 12.43 m at x=1–6, d=53–63 (74)."
+  },
+  "caveats": "Partial Lafayette elevation and massing. Trees obscure glazing and steps. Stair count, door panels, corner offsets, relief depths, finials and west lights inferred. Rear steps and roof transitions approximate, unseen walls plain. The city record gives 1911 while the photograph description spans 1910–13 with later work in 1915. Neither establishes current details."
+}

@@ -1,0 +1,438 @@
+{
+  "bin": 1047101,
+  "tile": [
+    4826,
+    6155
+  ],
+  "feature": 2669253990,
+  "ring": [
+    [
+      8797,
+      -17814
+    ],
+    [
+      8748,
+      -17725
+    ],
+    [
+      8802,
+      -17696
+    ],
+    [
+      8817,
+      -17723
+    ],
+    [
+      8795,
+      -17735
+    ],
+    [
+      8794,
+      -17734
+    ],
+    [
+      8788,
+      -17737
+    ],
+    [
+      8799,
+      -17756
+    ],
+    [
+      8806,
+      -17751
+    ],
+    [
+      8802,
+      -17744
+    ],
+    [
+      8817,
+      -17736
+    ],
+    [
+      8842,
+      -17782
+    ],
+    [
+      8825,
+      -17792
+    ],
+    [
+      8821,
+      -17785
+    ],
+    [
+      8814,
+      -17789
+    ],
+    [
+      8820,
+      -17801
+    ]
+  ],
+  "bbl": 1015050001,
+  "address": "1120 Fifth Avenue, Manhattan",
+  "identity": "The Commons photographer identifies 1120 Fifth Avenue directly and describes looking northeast across Fifth and East 93rd. The 1925 city record at 1120 5 AVE, BIN 1047101 on BBL 1015050001, is the 14-floor 49.8 m building on this corner. Its 45.98 m western edge faces the park. The long frontage on the left of the corner and the cropped 93rd Street return on the right agree with the map and photograph.",
+  "fit": {
+    "roof": 46.37,
+    "steps": [
+      [
+        13.8,
+        17.5,
+        10.2,
+        12.3,
+        52.78
+      ],
+      [
+        18,
+        21,
+        15.25,
+        17.8,
+        57.9
+      ],
+      [
+        31,
+        36,
+        7.2,
+        9.5,
+        52.53
+      ]
+    ],
+    "penthouse": [
+      [
+        6,
+        3
+      ],
+      [
+        39,
+        3
+      ],
+      [
+        39,
+        3.7
+      ],
+      [
+        44.2,
+        3.7
+      ],
+      [
+        44.2,
+        23.75
+      ],
+      [
+        36.2,
+        23.75
+      ],
+      [
+        36.2,
+        13
+      ],
+      [
+        22.3,
+        13
+      ],
+      [
+        22.3,
+        22.5
+      ],
+      [
+        11.6,
+        22.5
+      ],
+      [
+        11.6,
+        17.8
+      ],
+      [
+        7.2,
+        17.8
+      ],
+      [
+        7.2,
+        14.2
+      ],
+      [
+        9.8,
+        14.2
+      ],
+      [
+        9.8,
+        6.8
+      ],
+      [
+        6,
+        6.8
+      ]
+    ],
+    "bays": [
+      2.55,
+      4.72,
+      6.67,
+      8.68,
+      10.55,
+      12.56,
+      14.72,
+      17.44,
+      19.96,
+      22.36,
+      24.72,
+      27.13,
+      29.4,
+      31.9,
+      34.41,
+      36.83,
+      39.17,
+      41.56,
+      43.82
+    ],
+    "rows": [
+      6.18,
+      9.47,
+      12.68,
+      16.14,
+      19.31,
+      22.51,
+      25.76,
+      28.94,
+      32.14,
+      35.29,
+      38.64,
+      41.37,
+      44.8
+    ],
+    "sideBays": [
+      2.15,
+      4.93,
+      7.8,
+      10.58
+    ],
+    "controls": [
+      [
+        0,
+        47.3,
+        89,
+        414
+      ],
+      [
+        45.9824,
+        47.3,
+        345,
+        61
+      ],
+      [
+        0,
+        0,
+        43,
+        760
+      ],
+      [
+        45.9824,
+        0,
+        368,
+        810
+      ]
+    ],
+    "projection": "Approximate wall homography: [x metres south along Fifth, height relative to street, pixel from left, pixel from top]. Inferred lower corners behind shed and traffic, upper corners read at parapet. Checked projected packed triangles over the photograph; moved the four southern bays up to 0.14 m toward the north and adjusted low window levels. Does not correct for projection depth, HDR distortion or ground slope.",
+    "units": "Metres. Bays are axes, rows are centers above grade; side bays approximate distance east along the return. Steps [left, right, near depth, far depth, top]. Penthouse [x, inward depth] at 49.85 m. Roof = low terrace.",
+    "southernWindowColumnPx": [
+      [
+        323,
+        179
+      ],
+      [
+        323,
+        219
+      ],
+      [
+        323,
+        260
+      ],
+      [
+        323,
+        304
+      ],
+      [
+        323,
+        345
+      ],
+      [
+        323,
+        395
+      ],
+      [
+        323,
+        442
+      ],
+      [
+        323,
+        489
+      ],
+      [
+        323,
+        553
+      ],
+      [
+        323,
+        613
+      ],
+      [
+        323,
+        671
+      ]
+    ],
+    "rectifiedCentersPx": "At 20 pixels per metre on the rectified plane, first six uncertain centers near 51,94,133,174,211,251 then the long run from 294 to 880. Several axes inferred across construction ropes. Four East 93rd axes estimated from the photographed corner, not an independent metric fit."
+  },
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:1120_Fifth_Avenue_HDR_2022_jeh.jpg",
+      "credit": "Jim.henderson (Jim Henderson)",
+      "date": "2022-01-19",
+      "license": "CC BY-SA 4.0",
+      "sha256": "9d7fec8a0f0b4b2d32e41ee0f3a929ed4ec37f4eef0da3770aebea45e37e08e3",
+      "size": [
+        500,
+        889
+      ],
+      "observed": "Long Fifth Avenue face at left, pale rusticated corner and the start of East 93rd at right. Low lintelled windows over a green sidewalk shed, lighter divided sash and pale stone below brown masonry. Dark grilles under scattered openings; framed windows above a heavy belt. High paired bands, ornamented surrounds and short dark windows under brackets; shallow rectangular slots and repeated motifs in a pale attic. Ropes, winter branches and street fixtures obscure the front."
+    }
+  ],
+  "laser": {
+    "source": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NY_NewYorkCity/",
+    "grade": "Median 28.72 m from 177 class-2 returns 1–5 m out from the Fifth Avenue wall, omitting 0.5 m each end. 5th–95th percentile 28.01–29.54 m. Median rises from 27.985 to 29.505 m across the end strips. The model uses a level -0.68 m sidewalk.",
+    "method": "x from street left, d inward, metres. Class 1 above 20 m relative to grade. Spatial check subset (floor(x/1.5)+2*floor(d/1.5)) mod 5 = 1. Median of remaining heights. Terrace outline and high groups interpreted from plan. Sparse and mixed groups are indicative only; the high rear group has no spatial check.",
+    "columns": "area, x bounds, depth bounds, fit N, check N, level m, median absolute check residual m, fraction within 0.5 m",
+    "regions": [
+      [
+        "front terrace",
+        [
+          2,
+          28
+        ],
+        [
+          1.05,
+          2.5
+        ],
+        71,
+        11,
+        46.35,
+        0.22,
+        0.818
+      ],
+      [
+        "north rear terrace",
+        [
+          4,
+          10
+        ],
+        [
+          18.5,
+          23.5
+        ],
+        61,
+        12,
+        46.37,
+        0.02,
+        1
+      ],
+      [
+        "upper roof",
+        [
+          10,
+          42
+        ],
+        [
+          3.5,
+          12.55
+        ],
+        608,
+        164,
+        49.85,
+        0.09,
+        0.732
+      ],
+      [
+        "north wing",
+        [
+          12,
+          21.8
+        ],
+        [
+          18.5,
+          22.5
+        ],
+        76,
+        24,
+        49.76,
+        0.07,
+        0.958
+      ],
+      [
+        "south wing",
+        [
+          36,
+          43
+        ],
+        [
+          14,
+          23.5
+        ],
+        123,
+        32,
+        49.9,
+        0.14,
+        0.719
+      ],
+      [
+        "highest cluster",
+        [
+          18,
+          21
+        ],
+        [
+          15.25,
+          17.8
+        ],
+        20,
+        0,
+        57.9,
+        null,
+        null
+      ],
+      [
+        "south cap",
+        [
+          31,
+          36
+        ],
+        [
+          7.2,
+          9.5
+        ],
+        25,
+        6,
+        52.53,
+        0.75,
+        0.333
+      ],
+      [
+        "north cap",
+        [
+          14.5,
+          17.7
+        ],
+        [
+          10,
+          12.6
+        ],
+        17,
+        7,
+        52.78,
+        1.92,
+        0.286
+      ]
+    ],
+    "rim": "Class 1 above 40 m, 1–45 m along Fifth: median 43.35 m (93 returns within 0.4 m either side of wall); 47.29 m (109 returns 0.4–1 m back). Used as anchors for cornice and parapet."
+  },
+  "caveats": "Partial upper elevation, not an entrance study. The 2022 shed conceals the street floor, left as plain masonry. Trees and lines obscure many northern bays and lower windows; spacing and opening types extended across those gaps. Only four East 93rd axes approximated, the remainder and rear walls left plain. Ornament, colors, grille placement and relief simplified. Small roof groups have sparse or mixed support; their boxes show approximate heights, not uses. No scaffolding modeled."
+}

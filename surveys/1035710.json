@@ -1,0 +1,208 @@
+{
+  "bin": 1035710,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 2653453810,
+  "ring": [
+    [
+      5320,
+      -11204
+    ],
+    [
+      5335,
+      -11195
+    ],
+    [
+      5355,
+      -11231
+    ],
+    [
+      5340,
+      -11240
+    ]
+  ],
+  "address": "11 East 52nd Street, Manhattan",
+  "bbl": "1012880010",
+  "identity": "NYC footprint BIN 1035710, BBL 1012880010, has one production match: the narrow north-side East 52nd Street shell at No. 11 (OSM way 266010270, Q293298). The Commons descriptions identify the Austrian Cultural Forum in Manhattan. The width, notched projection and long sloping face agree with the 7.92 m street edge, the projecting roof at 27 m and laser returns rising away from the street.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Fassade_exterieure_ACF.JPG",
+      "credit": "Mamignanga~commonswiki (uploader; photographer not separately identified)",
+      "date": "2008-08-19",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        360,
+        460
+      ],
+      "sha256": "b2503e3340a873a2b1a38896d015e5cd9669fe2b2855675591e057fea9e93be6",
+      "observed": "Upward view, missing the ground floors. Blue-green glass flanks a pale split rib with two short horizontal heads. A projecting, horizontally jointed rectangle has a dark T cutout. Two deeply shadowed ledges divide the glass wings above it. The longest upper pair has four columns each and six visible pane bands. A chain of dark gaps follows the centre blade up through the slotted, pale cap. The neighbouring light grid is on the left and brick on the right.",
+      "dateType": "Commons upload; capture date not supplied",
+      "marks": [
+        [
+          1.38,
+          27.45,
+          0,
+          120,
+          202
+        ],
+        [
+          6.54,
+          27.45,
+          0,
+          216,
+          202
+        ],
+        [
+          1.38,
+          22.06,
+          0,
+          113,
+          266
+        ],
+        [
+          6.54,
+          22.06,
+          0,
+          223,
+          266
+        ],
+        [
+          2.62,
+          24.83,
+          0,
+          142,
+          230
+        ],
+        [
+          5.3,
+          24.83,
+          0,
+          194,
+          230
+        ],
+        [
+          3.96,
+          23.16,
+          0,
+          168,
+          251
+        ],
+        [
+          0.1,
+          16.16,
+          2.029,
+          76,
+          399
+        ],
+        [
+          7.82,
+          19.72,
+          2.467,
+          248,
+          340
+        ],
+        [
+          0.1,
+          36.22,
+          3.58,
+          113,
+          172
+        ],
+        [
+          0.1,
+          43.84,
+          3.84,
+          120,
+          125
+        ],
+        [
+          7.82,
+          65.33,
+          6.78,
+          200,
+          61
+        ],
+        [
+          7.82,
+          84.735,
+          9.44,
+          194,
+          27
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "crown": 84.735,
+    "grade": 20.065,
+    "canopy": 5.465,
+    "mask": 27.45,
+    "roof": 81.6,
+    "method": "Local metres from the left front corner, x along frontage and depth inward. USGS class 2 median of 30 ground returns at depth −7 to −1 m, excluding 0.5 m at each end. Windows give x range, depth range, number of returns, training median above grade, count withheld (every fifth starting at the first), median absolute error and fraction within 0.5 m. Mixed levels; the narrow supports check height scale, not equipment geometry.",
+    "roofWindows": [
+      [
+        1,
+        7,
+        -1.5,
+        0,
+        24,
+        5.465,
+        5,
+        0.04,
+        0.8
+      ],
+      [
+        2,
+        5.5,
+        1.45,
+        2.8,
+        14,
+        26.765,
+        3,
+        0.33,
+        0.667
+      ],
+      [
+        0.5,
+        6.6,
+        8,
+        8.45,
+        10,
+        75.73,
+        2,
+        0.06,
+        1
+      ],
+      [
+        0.5,
+        7,
+        9.3,
+        10.25,
+        10,
+        84.735,
+        2,
+        0.15,
+        1
+      ],
+      [
+        1.75,
+        4.7,
+        13,
+        16.2,
+        14,
+        84.495,
+        3,
+        0.06,
+        0.667
+      ]
+    ],
+    "section": "The front edge of the high blade recedes with height. Returns (height, depth) include (44.50, 3.86), (51.20, 4.68), (64.81, 6.59), (68.13, 7.13) and (75.78, 8.01); estimated slope 0.137. Several rear edge samples near 81.6 m set the general deck envelope rather than the highest levels. A higher rim at the front of the 26.765 m patch reaches roughly 27.45 m.",
+    "projection": "Fitted upward pinhole with optical centre (167.8,232.28) px, focal length 577.47 px, elevation 0.91649549 rad, eye height 1.68 m, range 17.61 m. Local x, height, depth, then pixel x,y in marks. Scale from mask and top and their apparent widths; inverse projected seams adjusted by glass run. Nominal checks ignore the small footprint shear and trim depth. These are fit residuals, not independent validation."
+  },
+  "caveats": [
+    "Upper East 52nd Street elevation only. The street entrance is outside the photograph: the bottom glass and rib continuation is inferred; the canopy is based on low returns, not a door reading. No signs or interior.",
+    "The 2008 upload has no separate photographer or capture date given; the city scan and photo need not depict the same moment. The 81.5 m record height and 82 m extrusion fall below the highest measured cluster. Sparse rear coverage: side, back and roof forms are massing only. Slit depths, mullion sizes and panel seams estimated."
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "bin": 1030262,
+  "tile": [
+    4825,
+    6155
+  ],
+  "feature": 36207530,
+  "ring": [
+    [
+      5034,
+      -16839
+    ],
+    [
+      4988,
+      -16865
+    ],
+    [
+      4979,
+      -16850
+    ],
+    [
+      4989,
+      -16844
+    ],
+    [
+      4978,
+      -16825
+    ],
+    [
+      4969,
+      -16830
+    ],
+    [
+      4961,
+      -16816
+    ],
+    [
+      5007,
+      -16791
+    ],
+    [
+      5015,
+      -16805
+    ],
+    [
+      5005,
+      -16810
+    ],
+    [
+      5015,
+      -16829
+    ],
+    [
+      5025,
+      -16824
+    ]
+  ],
+  "bbl": 1011500048,
+  "address": "140 West 79th Street, Manhattan",
+  "identity": "City BIN 1030262 and BBL 1011500048 give 140 W 79 ST; OSM way 269305960 overlaps the lot building 92% in both directions. Single H-shaped component of tile feature 36207530, measured along West 79th Street on the south side. The Commons title and description give the same address, legible as One Hundred Forty on the canopy. The camera metadata coordinates differ slightly from the page summary; neither is used for fitting.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:140_West_79th_Street_HDR_2021_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2021-09-19",
+      "license": "CC BY-SA 4.0",
+      "sha256": "83695038f675a890bcc8741a1d4c39eea8e3650a145ac249035ee185c8e75376",
+      "size": [
+        500,
+        889
+      ],
+      "observed": "Oblique from the right. Deep red brick, three basement openings beneath the large divided sash, projecting AC unit, low stone course and pale, panelled arched surround. Narrow railed window above the arch. Dark blue-green canopy and warm lantern. Broad windows with shallow black iron balconies on both sides above the canopy. One outer bay on the left has pale trim at the third level. Branches mask most of the upper floors."
+    }
+  ],
+  "fit": {
+    "frame": "Metres, X from ring[0] to ring[1] along West 79th Street, D inward, heights above local grade (-0.68 in model).",
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "ground": 28.3,
+    "groundCount": 15,
+    "groundSample": "Class 2, 1<X<22.915, −6<D<−1. Fifth to 95th percentile 27.75–28.66 m. Sparse near the wall; sidewalk falls toward the right.",
+    "roof": "Front terrace at 42.97 m (42 returns at 0.45<X<10.7 and 0.35<D<1.5), rear 43.12 m (78 at 1.3<X<21 and 22.9<D<24.3); both modeled at 43.04 m. Upper roof medians of 46.00, 45.99 and 45.98 m (110, 333 and 189 samples in left, middle and rear patches). Higher volumes near X=12 at D=10 and D=19 reach median heights of 48.64 and 51.86 m (32 and 46 samples). Front rim around 44.24, rising to about 44.9 near X=2.5 and 21.5.",
+    "photo": "Partial lower elevation only. Plane approximation from the left party line near (96,688), entrance axis near x=249 and convergence of jambs, sills and masonry courses. Homogeneous pixel coordinates ≈ [2.2376X + 3.9658Y + 96, −27.2732X − 21.014Y + 688, 1 − 0.0422X + 0.0158Y]. X scale assumes a centered entrance; Y checked against a 12-floor rhythm under the measured roof. No calibrated camera. Lower right opening top corners project near (330,458) and (451,398), read (330,457) and (449,392). After checking projected glass, raised the second window heads 0.17 m and shifted the right opening 0.115 m right: its head corners moved from (321,257)/(422,152) to (324,245)/(427,135), read about (331,241)/(421,126). Arch crest projects near (248,484), read (252,483). The projected glass is approximate beneath the tree and around the projecting surround.",
+    "check": "Compared packed top triangles to all 1,232 non-ground returns over a metre inside the original ring. Refining the narrow upper-roof slot, rear edge and stepped terrace increased the count within 0.50 m from 947 to 967. Median absolute residual 0.09 m, 75th percentile 0.33 m. In-sample only; residuals can exceed 2 m around the setbacks and housings."
+  },
+  "caveats": "The rightmost bay is reflected and the upper floors continue an inferred rhythm, not a full photographic reading. Window depths, canopy supports, doors, roof protrusions and side walls are simplified. Low returns above the sidewalk extend well beyond the photographed canopy, so they do not determine its shape. No side or rear fenestration. Flag, lettering and fine trim omitted. Street grade flattened. Date follows Commons and EXIF; attribution follows the explicit Commons CC BY-SA 4.0 declaration, rather than the shorter CC3-BY image tag."
+}

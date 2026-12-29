@@ -1,0 +1,229 @@
+{
+  "bin": 1057054,
+  "tile": [
+    4825,
+    6155
+  ],
+  "feature": 36207530,
+  "ring": [
+    [
+      5500,
+      -20247
+    ],
+    [
+      5445,
+      -20200
+    ],
+    [
+      5474,
+      -20184
+    ],
+    [
+      5506,
+      -20243
+    ]
+  ],
+  "bbl": 1018870001,
+  "address": "240 Riverside Drive, Manhattan",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:243_riverside_drive_manhattan_front.JPG",
+      "credit": "Flo Beck",
+      "date": "2013-05-29",
+      "license": "CC BY 3.0 https://creativecommons.org/licenses/by/3.0/",
+      "size": [
+        960,
+        720
+      ],
+      "sha256": "8742a2453ca015211759be678701a50d0b2be10987549cda1e20a32a15b0a7c4",
+      "observed": "Oblique front from the south: warm brick with twelve vertical axes in a 1–3–1–2–1–3–1 rhythm. Paired central axes over the deeper entry, pale relief belt between second and third levels, pendant ornaments in the upper brickwork, dark sash, projecting corbels, arched light with two flank slots above the cornice, round tank behind, exposed stair on the narrow return."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. Metres: x from ring[0] toward ring[1], d inward perpendicular to that edge.",
+    "validation": "Classes 1 and 2, all edges inset 0.8 m. Partition by (floor(x/2)+3 floor(d/2)) mod 4; predict cells with residue 1 by training median. Zones list [area, training count, training elevation, withheld count, median absolute error, fraction within 0.5 m]. Checks selected levels only, not the fit of their boundaries.",
+    "ground": 12.76,
+    "grade": "119 class-2 returns 1–6 m outside the long Riverside edge; 5th–95th percentiles 12.23–13.31. Use its median at viewer sidewalk −0.68. The south and rear edges have much lower ground (7.30 and 7.86 m median); not a shared datum around this wedge.",
+    "nose": 39.89,
+    "main": 43,
+    "center": 49.16,
+    "rear": 47.08,
+    "zones": [
+      [
+        "north: x<10",
+        48,
+        52.65,
+        11,
+        0.07,
+        0.91
+      ],
+      [
+        "south: x>19.3",
+        127,
+        55.76,
+        39,
+        0.05,
+        0.87
+      ],
+      [
+        "rear: 14<x<18.8, d>7",
+        5,
+        59.63,
+        5,
+        0.26,
+        0.8
+      ],
+      [
+        "center: 14<x<18, 2<d<5",
+        18,
+        61.865,
+        5,
+        0.235,
+        0.6
+      ],
+      [
+        "11<x<14, d<6",
+        16,
+        55.835,
+        6,
+        0.045,
+        1
+      ],
+      [
+        "rear inset: 16.6<x<21.3, 7<d<10.3",
+        18,
+        59.835,
+        10,
+        0.325,
+        0.8
+      ],
+      [
+        "cap core: 14.6<x<18.1, 2.4<d<4.9",
+        15,
+        61.92,
+        3,
+        0.21,
+        0.67
+      ],
+      [
+        "pad: 14<x<18.7, d<2.1",
+        10,
+        56.97,
+        3,
+        0.4,
+        0.67
+      ]
+    ],
+    "pad": 44.21,
+    "front": "Riverside, left to right from the acute north end. Planar [x, height, pixel u, pixel v] control points, with foot behind vehicles and tree estimated. Refined right baseline from v=699 to 688 and right cornice from 43 to 31 to level the belt and reflected sash rows.",
+    "controls": [
+      [
+        0,
+        0,
+        196,
+        679
+      ],
+      [
+        32.744,
+        0,
+        489,
+        688
+      ],
+      [
+        32.744,
+        39.95,
+        484,
+        31
+      ],
+      [
+        0,
+        39.95,
+        243,
+        212
+      ]
+    ],
+    "bays": [
+      3.74,
+      6.43,
+      8.26,
+      10.09,
+      12.74,
+      15.43,
+      17.26,
+      19.96,
+      22.74,
+      24.56,
+      26.43,
+      29.22
+    ],
+    "sills": [
+      1.35,
+      4.43,
+      7.65,
+      10.87,
+      14,
+      17.17,
+      20.35,
+      23.48,
+      26.65,
+      29.78,
+      32.91,
+      36.13
+    ],
+    "opening": [
+      1.18,
+      1.94
+    ],
+    "comparison": "Packed sash outlines overlaid on the photograph, ignoring depth. [x, height, image x, image y, residual px] checks at four sash centers, crest and belt. Re-read the ninth-floor mark on a magnified crop at the meeting rail (v=251 rather than initial 259). These check the reading, not unseen depths.",
+    "checks": [
+      [
+        3.74,
+        14.97,
+        237,
+        477,
+        1.13
+      ],
+      [
+        29.22,
+        24.45,
+        448,
+        264,
+        1.04
+      ],
+      [
+        16.37,
+        7,
+        318,
+        566,
+        1.89
+      ],
+      [
+        29.22,
+        2.32,
+        444,
+        641,
+        1.19
+      ],
+      [
+        16.37,
+        43.99,
+        344,
+        93,
+        1.87
+      ],
+      [
+        22.74,
+        27.62,
+        387,
+        251,
+        0.72
+      ]
+    ]
+  },
+  "identity": "City record BIN 1057054, 240 RIVERSIDE DR, 12 floors. Narrow wedge on the east side of Riverside with a 32.74 m oblique west wall, a short 3.26 m north end and a 14.99 m south end. The Commons caption uses 243 Riverside Drive, not the indexed number. Match by the Cliff Dwelling category and linked Q217079, twelve repeated window tiers, compressed end with the exposed stair against the neighboring wall, and the middle roof tank over the emphatic central bay. Use the city record for the address.",
+  "caveats": [
+    "Commons gives 29 May 2013; EXIF generation and digitization both say 15 April 2012. Date of capture uncertain. The caption number differs from the city address.",
+    "Riverside elevation study. Simplified low relief, door, sash, upper rail and tank. Stair depth and extent inferred in a very oblique view. Neighboring pale facade excluded. Rear and north walls and most of the return are plain.",
+    "Roof transitions inferred from sparse patches, particularly around the tank. The terrain step behind Riverside is not represented."
+  ]
+}

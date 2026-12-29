@@ -1,0 +1,255 @@
+{
+  "bin": 1080669,
+  "tile": [
+    4826,
+    6155
+  ],
+  "feature": 2669196380,
+  "address": "2031 Second Avenue, Manhattan",
+  "bbl": "1016540011",
+  "ring": [
+    [
+      11182,
+      -18624
+    ],
+    [
+      11262,
+      -18579
+    ],
+    [
+      11274,
+      -18600
+    ],
+    [
+      11255,
+      -18611
+    ],
+    [
+      11272,
+      -18643
+    ],
+    [
+      11266,
+      -18646
+    ],
+    [
+      11269,
+      -18652
+    ],
+    [
+      11242,
+      -18668
+    ],
+    [
+      11239,
+      -18661
+    ],
+    [
+      11233,
+      -18665
+    ],
+    [
+      11214,
+      -18630
+    ],
+    [
+      11192,
+      -18642
+    ]
+  ],
+  "identity": "NYC records match 2031 2 AVE, BBL 1016540011, on the northwest corner of East 104th Street and Second Avenue. The Commons caption places the camera on 100th; the nearer East 101st sign, receding right flank and avenue traffic put the viewer south of this tower. The narrow slab above the broad T plan, six front stacks and high rectangular roof frame match the 20.39 m central rise with a 5–6 m central roof projection in the laser scan. The separate tower farther right with a rounded tank is not included.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:NYCHA_Gaylord_White_Houses_jeh.jpg",
+      "credit": "NewestPiano",
+      "date": "2026-03-20",
+      "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "6c58754581a72c6ce972e78b5faf07b8b3f847922768f56a17da5981fde72e80",
+      "size": [
+        960,
+        720
+      ],
+      "observed": "Telephoto view up Second Avenue. Above tree cover a brown brick wall with six opening stacks: singles, two wider paired lights, singles. Pale sills and several light boxes project below dark glass. Roughly five stacks on the foreshortened bright right wall. Thin dark cap and fine rail, higher brick mass with two dark slots between pale bands and a pale open structure cut off by the upper image edge."
+    }
+  ],
+  "fit": {
+    "method": "USGS NY_NewYorkCity EPT, levels 0–8. Local x along ring[0] to ring[1], z positive toward street, metres. Subtract median class 2 elevation for 0<x<width and 1<z<6; scene grade −0.68. Levels: [region, open x0 x1 z0 z1 bounds, median height, returns, five-fold median absolute error, number within 0.5 m]. Class 1 and 17; folds (floor(x/2)+2*floor(z/2)) mod 5; predict held-out returns with the remaining median. Tests levels, not boundaries.",
+    "ground": 2.95,
+    "groundCount": 43,
+    "groundP10P90": [
+      2.78,
+      3.066
+    ],
+    "levels": [
+      [
+        "west shoulder",
+        [
+          1,
+          10,
+          -7.5,
+          -1
+        ],
+        22.42,
+        136,
+        0.02,
+        136
+      ],
+      [
+        "east shoulder",
+        [
+          33,
+          40,
+          -9,
+          -1
+        ],
+        22.42,
+        134,
+        0.02,
+        134
+      ],
+      [
+        "front ledge",
+        [
+          12,
+          31,
+          -1.85,
+          -0.85
+        ],
+        22.46,
+        33,
+        0.02,
+        33
+      ],
+      [
+        "tower west",
+        [
+          12.5,
+          17.5,
+          -25.6,
+          -3.6
+        ],
+        53.6,
+        240,
+        0.03,
+        228
+      ],
+      [
+        "tower east",
+        [
+          25.8,
+          30.6,
+          -25.6,
+          -3.6
+        ],
+        53.61,
+        240,
+        0.03,
+        236
+      ],
+      [
+        "rear",
+        [
+          15.6,
+          27.7,
+          -29.8,
+          -27.8
+        ],
+        45.9,
+        51,
+        0.06,
+        46
+      ],
+      [
+        "plant north",
+        [
+          19.6,
+          23.9,
+          -20.2,
+          -17.3
+        ],
+        59.16,
+        49,
+        0.05,
+        41
+      ],
+      [
+        "plant center",
+        [
+          19.6,
+          23.9,
+          -16.8,
+          -14.8
+        ],
+        61.49,
+        38,
+        2.175,
+        8
+      ],
+      [
+        "plant south",
+        [
+          19.6,
+          23.9,
+          -13.7,
+          -11.1
+        ],
+        64.68,
+        41,
+        0.47,
+        23
+      ],
+      [
+        "canopy",
+        [
+          1,
+          40,
+          0.9,
+          2.5
+        ],
+        3.11,
+        104,
+        0.04,
+        97
+      ]
+    ],
+    "section": "The tower sets back about 2.45 m from East 104th; upper deck 53.60 m, cap 53.98 m. A lower rear step reaches 45.90. Mixed core elevations do not fit a plane: stepped boxes and open supports reaching 65.32 generalize the upper cluster. The separate 3.11 m return band extends to about z=4 m across the front, interpreted as an overhang.",
+    "projection": "Corrected a foreshortening estimate that drifted about a storey near the trees. Long lens approximation: roof line (392,102) to (588,100) at 53.95 m. Use transverse 9.61 px/m to set 9.60 vertical px/m; 1 px left drift per 30 m down. South stack centers x=13.65,15.92,19.35,23.27,26.83,29.08 m; row centers 52.65−2.60i for i=0…11. Checks [x,y,preview u,v], max discrepancy 1.6 px on these visual marks, not an independent survey.",
+    "checks": [
+      [
+        19.35,
+        47.45,
+        469,
+        164
+      ],
+      [
+        23.27,
+        44.85,
+        507,
+        188
+      ],
+      [
+        26.83,
+        34.45,
+        540,
+        289
+      ],
+      [
+        29.08,
+        26.65,
+        561,
+        363
+      ],
+      [
+        15.92,
+        50.05,
+        437,
+        138
+      ]
+    ],
+    "meshCheck": "Packed vertical rays within outline on all 2,621 class 1 and 17 returns: median absolute discrepancy 0.08 m, 1,710 within 0.5 m, none missed. Includes wall and other off-roof returns; not held out."
+  },
+  "caveats": [
+    "Partial upper elevation only. Foliage, vehicles and street furniture conceal the wings, ground floor and lower left stacks. Generated bays on the low walls are illustrative, not surveyed openings. No inferred entrance or shops.",
+    "The bottom row, side rhythm, recess depths, rail, light projecting boxes and upper frame are approximations. No rear opening study. Grade falls about 0.21 m between outer thirds."
+  ]
+}

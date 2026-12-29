@@ -1,0 +1,166 @@
+{
+  "bin": 1046977,
+  "tile": [
+    4826,
+    6155
+  ],
+  "feature": 2669265440,
+  "ring": [
+    [
+      8986,
+      -16900
+    ],
+    [
+      9003,
+      -16930
+    ],
+    [
+      8921,
+      -16976
+    ],
+    [
+      8905,
+      -16946
+    ],
+    [
+      8910,
+      -16942
+    ],
+    [
+      8897,
+      -16919
+    ],
+    [
+      8915,
+      -16909
+    ],
+    [
+      8911,
+      -16903
+    ],
+    [
+      8921,
+      -16898
+    ],
+    [
+      8938,
+      -16927
+    ],
+    [
+      8933,
+      -16929
+    ],
+    [
+      8937,
+      -16937
+    ],
+    [
+      8942,
+      -16935
+    ],
+    [
+      8945,
+      -16935
+    ],
+    [
+      8963,
+      -16926
+    ],
+    [
+      8957,
+      -16916
+    ]
+  ],
+  "bbl": "1015010040",
+  "address": "1112 Park Avenue, Manhattan",
+  "identity": "1112 Park Avenue is the title and caption of the photograph and the city address for BIN 1046977 on Manhattan block 1501, lot 40. OSM way 266926544 (Q45128793); city and mapped outlines overlap about 93% in both directions. The short Park frontage abuts another building on the left; the unbroken long right wall faces the cross street. This matches the northeast corner, 14 visible window stages and front rooftop rise, distinct from the higher adjacent buildings.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:1112_Park_Avenue,_Carnegie_Hill,_Upper_East_Side,_Manhattan,_New_York.jpg",
+      "credit": "Deansfa",
+      "date": "2017-12-10",
+      "license": "CC BY-SA 4.0",
+      "sha256": "556da352adc0525d4bfde193233012eba996ca8d5319feb66c208ec0ea04f5eb",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Oblique northeast view. Brown brick over light stone. Seven Park axes grouped two, three, two. Three lower window rows between the plinth and the projecting belt. Central triangular hood on the second row, low guards at the flanking pairs. Another pair of dressed surrounds with little paired pediments near the top, a framed attic band and a narrower high roof pavilion. The dark side wall starts with a close pair then more widely spaced lights; street poles and a vehicle mask the lower return."
+    }
+  ],
+  "fit": {
+    "front": "Park wall 15.61 m left to right, north return 42.55 m from the corner. Two planar rectifications; no correction for relief or lens distortion. Projected packed glass against the preview. Moved front axes right by about 0.1 m and lowered the heads on rows two through four by 0.15–0.16 m. Upper edge controls still differ by about 6 pixels; far return has larger uncertainty.",
+    "parkControlsPx": {
+      "estimatedFeet": [
+        [
+          61,
+          592
+        ],
+        [
+          254,
+          592
+        ]
+      ],
+      "plinth": [
+        [
+          68,
+          555
+        ],
+        [
+          253,
+          555
+        ]
+      ],
+      "belt": [
+        [
+          79,
+          430
+        ],
+        [
+          254,
+          415
+        ]
+      ],
+      "coping": [
+        [
+          110,
+          106
+        ],
+        [
+          248,
+          59
+        ]
+      ]
+    },
+    "northFarEstimatesPx": [
+      [
+        365,
+        559
+      ],
+      [
+        361,
+        483
+      ],
+      [
+        345,
+        275
+      ]
+    ],
+    "parkAxesM": [
+      2.65,
+      4.13,
+      6.66,
+      8.09,
+      9.57,
+      12.03,
+      13.51
+    ],
+    "roof": "USGS NY_NewYorkCity EPT. x across Park face, depth d west. Median grade 29.62 m (66 class 2 returns at d −6 to −1; p10–90 29.46–29.70). North sidewalk near west end x 17–20, d 30–39 is 0.68 m higher (25 returns); fixed grade used. Class 1 above 45.5 m relative to grade at x 14.6–15.9, d 1–41: 97 returns, median 47.24 m (47.01–49.83 p10–90). Park edge x 9–15, d −0.5 to 1.3: median 47.06 m (25).",
+    "setbacks": "Non-ground medians above grade in metres [x, d]: 50.85 [6–12, 14–25; 219], 49.88 [13.5–15, 13–25; 54], 50.73 [1–11, 31–38; 222], 52.20 [−6 to −3, 26–29; 22], 47.03 [−12 to −10, 34–38; 26]. Front high cluster, class 1 above 45.5: 58.18 [4–10, 4–10; 73]; core non-ground median 58.99 [6–9, 6–9; 31]."
+  },
+  "caveats": [
+    "2017 photograph; the scan need not be simultaneous. No claim about current doors or temporary structures.",
+    "Strong foreshortening and shade on the north side. Repeated axes and trim there are inferred from the visible near bays and partial upper rows; entrance zone simplified in shadow. Rear and light court walls are plain.",
+    "Inset depths, ironwork and ornaments are estimates. Roof boxes approximate mixed returns, not equipment identifications."
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "bin": 1015150,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 2646746040,
+  "ring": [
+    [
+      2416,
+      -8310
+    ],
+    [
+      2368,
+      -8337
+    ],
+    [
+      2339,
+      -8286
+    ],
+    [
+      2387,
+      -8259
+    ]
+  ],
+  "bbl": "1008057501",
+  "address": "130 West 30th Street, Manhattan",
+  "identity": "The city BIN and lot record has 130 W 30 ST. The photograph identifies the address and 130 is visible over the bronze doorway. The tile house number, approximately 25 m wide footprint and north-facing street wall on the south side of West 30th Street agree. The view looks east with the western end at right.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:130_West_30th_Street,_Street_View.jpg",
+      "credit": "Bluepig83",
+      "date": "2021-08-18",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "f524d1b7cd73f5b1e88614fdad4f74b853cb7a8bfb47b5965867cf240a9a2146",
+      "observed": "Strongly foreshortened street wall. Pale rectangular portal to the right with two crouching beasts, inset chariot relief and a deep bronze glazed entrance below. One taller isolated file of dark metal windows aligns with this entrance. To the left are closer groups with alternating brick projections on the spandrels, narrow piers, dark transverse bars and near-continuous tall black-framed glazing below. Some west return openings are visible. Planters obscure the base; the top and rear are outside the image."
+    }
+  ],
+  "fit": {
+    "frame": "x along West 30th Street toward the west, y above sidewalk, positive z toward the street.",
+    "roof": "USGS NY_NewYorkCity EPT. Median grade 11.63 m (173 class-2 points, x 0..24, z 2..7; p10/p90 11.51/11.76); rear ground about two metres lower, flattened. Heights above grade from class-1 points, in-sample medians. At x 0.5..24.5, z -0.42..0.5, height >29: 34.84 (n=59). At x 6..19 and depths 2..3.4 inward: 48.57 (n=44); x 7..18, d 4.8..6.4: 59.38 (44); x 8..18, d 8..10.4: 66.48 (57). Left shoulder x 1..5.5 d 8..19: 70.43 (132); right x 20..24 d 7.6..13.8: 73.78 (61). High core x 7..18, d 16..20.9: 75.72 (134, MAD 0.04); small raised area x 12.5..17.3, d 13.8..15.2: 78.22 (14). These sections do not fix exact boundaries.",
+    "photo": {
+      "controls": "x,y,z to observed pixels u,v: portal head and left foot, inner threshold, transom and opening edges.",
+      "marks": [
+        [
+          20.38,
+          4.83,
+          0.06,
+          257,
+          352
+        ],
+        [
+          23.67,
+          4.83,
+          0.06,
+          360,
+          290
+        ],
+        [
+          20.38,
+          0,
+          0.051,
+          246,
+          582
+        ],
+        [
+          20.38,
+          0,
+          -1.08,
+          296,
+          586
+        ],
+        [
+          19.02,
+          5.56,
+          0.05,
+          230,
+          342
+        ],
+        [
+          21.24,
+          7.36,
+          0,
+          279,
+          246
+        ],
+        [
+          22.96,
+          7.36,
+          0,
+          323,
+          211
+        ],
+        [
+          22.96,
+          9.65,
+          0,
+          318,
+          137
+        ],
+        [
+          10.54,
+          5.56,
+          0,
+          156,
+          390
+        ]
+      ],
+      "comparison": "Rectified from vanishing lines and wall width, then compared the packed geometry in an approximate pinhole view. Eye [26.71,2.01,3.88], focal 308 px, azimuth -1.04855 rad right from inward, elevation 0.41470 rad and clockwise roll 0.04612 rad. Nine controls approximately 1–11 px away; related to fit, not independent. The western window is slightly low and the inner door threshold a little high in projection. The estimate sets the threshold back 1.08 m. Increased spandrel contrast, tightened the highest band and refined the stone and door detailing after comparison."
+    },
+    "layout": "Street plane: recessed lights 1.72 m across on 2 m centres from x 4 to x 18 and the wider pier spacing to x 22.1; low sill 7.36 m, estimated interval 3.5 m, head 2.29 m above sill. Street glazing divided into two groups to match the visible central masonry pier. Repeats continue up to the 48.57 m step. The topmost massing is laser-led."
+  },
+  "caveats": "Partial elevation. The photo supports the street base, entrance and lower window rhythm, not the whole height. Foreshortened east end, upper repeats and return openings inferred. The carved figures, metal detailing and brick relief are simplified; lettering, movable planters, signs and contents not reproduced. The recess depth is estimated. Setbacks approximate mixed laser returns; side and rear elevations mostly plain."
+}

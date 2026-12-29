@@ -1,0 +1,71 @@
+{
+  "bin": 1034223,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 1450385000,
+  "ring": [
+    [
+      4169,
+      -10233
+    ],
+    [
+      4243,
+      -10192
+    ],
+    [
+      4262,
+      -10226
+    ],
+    [
+      4259,
+      -10227
+    ],
+    [
+      4305,
+      -10311
+    ],
+    [
+      4242,
+      -10346
+    ],
+    [
+      4203,
+      -10275
+    ],
+    [
+      4195,
+      -10280
+    ]
+  ],
+  "bbl": 1012600020,
+  "address": "27 West 44th Street, Manhattan",
+  "identity": "The number 27 on the south entrance and Commons subject correspond to the city record on BBL 1012600020, listed as 32 West 45th Street on the other side of this through lot. Tile number 27 at (4230,-10202) falls within this polygon, along the named West 44th Street west of Fifth Avenue. The low east wing, tall block immediately to its west and projecting central roof ornament align with the laser returns.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Harvardcny.JPG",
+      "credit": "Jim.henderson",
+      "date": "2008-03-07",
+      "license": "Public domain (released by photographer)",
+      "sha256": "3c8a64ccb7a28b46510d6e2b356499980036308123605db2a8e66ccd7648f047",
+      "size": [
+        960,
+        1051
+      ],
+      "observed": "South entrance, not the 45th Street wall. Pale stone central base and two narrow side lights; dark doorway beneath a burgundy pitched canopy and lamp. Red brick, two flanking window stacks with pale splayed heads, tall middle lights behind three iron balcony rails. Four round columns with rolled capitals, striped reveals, dentilled cornice, framed central relief between two narrow upper windows, curved scrolls and an urn against the taller rear wall. Flags obscure the fanlight and left capital; vehicle, lower crop and tree mask ground details."
+    }
+  ],
+  "fit": {
+    "scope": "Street entrance wing at 27 West 44th Street only; remainder of the through lot is laser massing.",
+    "coordinates": "x in metres along the 38.29 m West 44th frontage from west to east. Depth positive toward West 45th. Front ornament peak at x 30.39 and adjacent high return at 30.60 constrain the axis to about 30.42; tile number 27 is near x 30.95.",
+    "photo": "Pinhole comparison with estimated principal point (480,525). Fit camera approximately 0.46 m right of axis, 2.31 m up and 22.89 m away; effective focal length 1514 px. This is a reprojection guide, not a recovered station. Constrained urn top (454,44), shoulder corners (225,116) and (679,105), lower doorstep estimated beyond crop (468,1095), and paired opening centres and columns. Urn and shoulders land within 7 px in this fit. Overlaid the three sash rows and stonework: outer window axes initially ±5.74 m, adjusted right axis to +5.8 m, shifted outer right column from +3.33 to +3.39 m and raised the tall lights to 7.87 m. A few-pixel residual on paired features does not determine relief depth.",
+    "laser": "USGS elevations in metres. Class 2 at x 24–37, depth -8 to -3: 36 returns, median 19.93. Entrance plate x 24–37, depth 1–5: n=94 median 34.58 m; x 30–36 depth 6–13: n=77, median 34.42. Used 14.55 m above grade plus coping. Raised front points near x 30.39 and 30.60 reach 36.57 and 36.33. Immediately west, x 18–21 depth 2–9 median 51.67 (69); x 3–12 depth 4–6 median 52.98 (56); x 0.5–3 depth 10–22 median 59.39 (96). Rear x 26–35 depth 31–41 median 53.34 (248), west x 5.5–13 depth 34–42 median 49.17 (158). Small high zones x 18–22 at depth 27–29 median 60.01 (37), 40–43 median 61.47 (40). North x 5–34 depth 50–56 median 49.50 (574), depth 58–60 median 41.74 (227).",
+    "check": "Held out 2 m cells where floor(x/2)+2 floor(depth/2) ≡ 1 mod 5. Against each training median: entrance plate depth 1–5, 22 points median absolute error 0.045 m, 86% within 0.5 m; east rear x 26–35 depth 31–41, 55 points 0.11 m / 82%. Mixed central bay x 18–21 depth 2–9, 19 points 0.475 m / 63%; simplify this zone, not a single-level fit."
+  },
+  "caveats": [
+    "Commons caption says East 44th, but the photographed 27 matches West 44th at the named city-record building and rooftop peak. Commons camera tag also falls west of Fifth but about 8 m left of the entrance axis and is not used to set the pose. EXIF and file description agree on March 7, 2008; original upload March 9.",
+    "Only the low 44th Street wing is photo-fitted. Relief, ironwork, canopy projection, fanlight behind flags and obscured door bottoms are approximate. Flags, lettering, emblems and vegetation omitted. Other façades, roof equipment, light wells and mixed setbacks not recovered in detail. Laser returns and photograph need not show the same date.",
+    "In the street view two city trees obscure most of the flanking middle windows. The central portico and canopy remain visible."
+  ]
+}

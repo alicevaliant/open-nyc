@@ -1,0 +1,242 @@
+{
+  "bin": 1058276,
+  "tile": [
+    4826,
+    6153
+  ],
+  "feature": 36285700,
+  "ring": [
+    [
+      11727,
+      -24710
+    ],
+    [
+      11785,
+      -24814
+    ],
+    [
+      11784,
+      -24815
+    ],
+    [
+      11786,
+      -24816
+    ],
+    [
+      11784,
+      -24824
+    ],
+    [
+      11777,
+      -24822
+    ],
+    [
+      11763,
+      -24830
+    ],
+    [
+      11765,
+      -24835
+    ],
+    [
+      11736,
+      -24851
+    ],
+    [
+      11704,
+      -24791
+    ],
+    [
+      11698,
+      -24794
+    ],
+    [
+      11695,
+      -24789
+    ],
+    [
+      11694,
+      -24789
+    ],
+    [
+      11687,
+      -24776
+    ],
+    [
+      11719,
+      -24759
+    ],
+    [
+      11718,
+      -24756
+    ],
+    [
+      11705,
+      -24753
+    ],
+    [
+      11698,
+      -24742
+    ],
+    [
+      11702,
+      -24729
+    ],
+    [
+      11706,
+      -24727
+    ],
+    [
+      11704,
+      -24723
+    ],
+    [
+      11718,
+      -24715
+    ],
+    [
+      11720,
+      -24707
+    ]
+  ],
+  "bbl": 1019200029,
+  "address": "515 Lenox Avenue, Manhattan",
+  "identity": "Schomburg Center for Research in Black Culture. The Commons caption gives 515 Malcolm X Boulevard (Lenox Avenue); the street sign at right and the paired diamond towers match the west side of Lenox just south of West 136th. The map POI is inside this exact polygon (OSM way 271825823 overlaps the city outline by about 95% both ways). The map house-number point says 505; using 515 as given by the caption and the NYC building record.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:NYPL_Schomburg_Center_for_Research_in_Black_Culture.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2014-03-29",
+      "license": "CC BY-SA 4.0",
+      "sha256": "b727fdfea848017440d8f6b8d0e48e5e127a3a05b7bb6134c17602a41e0190c5",
+      "size": [
+        960,
+        630
+      ],
+      "observed": "Oblique from the northeast. Red brick, eight high glass-block strips, a long pale ribbon, two darker recessed bands over a black base, pale large-panel area toward 135th, rotated brick corner tower with a narrow glazed seam, striped pier on the 136th return. Trees and parked vehicles hide much of the entrance."
+    }
+  ],
+  "fit": {
+    "frame": "Metres along the 53.89 m Lenox edge from ring[0] to ring[1], depth into building, height above sidewalk. City deck −0.68 m.",
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "ground": 6.09,
+    "groundCount": 300,
+    "groundSample": "Class 2, 0 < x < 54, −7 < depth < −1. Medians in first and last 9 m: 6.19 and 6.01 m.",
+    "roof": "Main deck 18.61, raised block 23.50 behind a 1.6 m setback; rims about 19.1 and 24.0. End caps near 21.9; low rear wings at 9.82, 7.38 and 10.41; north rear 17.04 with narrow 20.31 spine. Cluster near x=19–24 and depth −2.7 at 3.5 m interpreted as canopy.",
+    "roofCheck": "In-sample [x0,x1,d0,d1, count, median height, median absolute deviation, count within 0.5 m of median]; interior rectangles only, not validation of stepped edges.",
+    "samples": [
+      [
+        2,
+        13,
+        4,
+        11,
+        195,
+        18.6,
+        0.06,
+        192
+      ],
+      [
+        17,
+        35,
+        3,
+        11,
+        381,
+        23.5,
+        0.04,
+        357
+      ],
+      [
+        37,
+        52,
+        4,
+        11,
+        329,
+        18.62,
+        0.08,
+        278
+      ],
+      [
+        19,
+        25,
+        16,
+        25,
+        124,
+        7.38,
+        0.025,
+        120
+      ],
+      [
+        55,
+        57,
+        15,
+        26,
+        39,
+        17.01,
+        0.07,
+        39
+      ]
+    ],
+    "controls": "Plane correspondence [x,height,u,v] with image origin at top left. Feet of wall extrapolated behind cars. Packed glass vertices projected to the plane after correcting the estimated left foot down by 8 pixels. Eight upper light centers at their top edges are 1.4–3.1 pixels from marks (in-sample); x≈6.25 + 6.10i. Ribbon heights read near right: 10.73–12.06 m, 4.48–6.27 m and 0.69–3.51 m.",
+    "plane": [
+      [
+        1,
+        19.08,
+        48,
+        322
+      ],
+      [
+        53.89,
+        19.08,
+        529,
+        95
+      ],
+      [
+        53.89,
+        0,
+        523,
+        588
+      ],
+      [
+        1,
+        0,
+        6,
+        548
+      ]
+    ],
+    "marks": [
+      [
+        69,
+        326
+      ],
+      [
+        99,
+        311
+      ],
+      [
+        136,
+        295
+      ],
+      [
+        175,
+        275
+      ],
+      [
+        223,
+        254
+      ],
+      [
+        282,
+        225
+      ],
+      [
+        352,
+        194
+      ],
+      [
+        439,
+        156
+      ]
+    ]
+  },
+  "caveats": "Partial 2014 Lenox elevation, not present condition. City year 1910 is not a reliable date for this wing: the photo caption places its construction in 1969–80. Door divisions, panel seams, reveals, corner returns and north pier are approximations. Side and rear volumes only beyond that pier; roof equipment simplified; ground flattened. No banners or graphics."
+}

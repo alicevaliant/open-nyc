@@ -1,0 +1,182 @@
+{
+  "bin": 1024715,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 35741810,
+  "ring": [
+    [
+      3112,
+      -10975
+    ],
+    [
+      3060,
+      -11004
+    ],
+    [
+      3028,
+      -10945
+    ],
+    [
+      3084,
+      -10914
+    ],
+    [
+      3114,
+      -10969
+    ],
+    [
+      3114,
+      -10973
+    ]
+  ],
+  "bbl": "1010160051",
+  "address": "236 West 45th Street, Manhattan",
+  "identity": "City footprint BIN 1024715, BBL 1010160051 gives 236 W 45 ST. The Commons caption names the same theater as the city record and looks south across 45th Street. The service door reads 236. The mapped bevel at street left and laser returns from two overhangs in front of the lower volume identify the photographed section.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Schoenfeld_Theatre_jeh.JPG",
+      "credit": "Jim.henderson",
+      "date": "2008-12-29",
+      "license": "Public domain (PD-self)",
+      "size": [
+        960,
+        1102
+      ],
+      "sha256": "0217904191ebe084386a6143ab446666184030fdd002bd5a5b49f737a9604750",
+      "observed": "Three pairs of metal-framed glazed doors under transoms; pale surrounds on a brown plinth, narrow recessed wall panels and plain service doors on the right. Deep dark canopy with thin gold-toned edges and diagonal hangers. Behind the iron gallery are brown brick, side doors and barred openings. Four slender supports with open capitals, three shield ornaments in the railing, scrolls and relief on the upper canopy, two small bright ceiling lights. Swept pale cornice below a stepped brick parapet. Only part of the building is in the picture."
+    }
+  ],
+  "fit": {
+    "frame": "Metres from the east end of the first West 45th Street edge toward the west, depth south. Street reference 13.09 m, drawn relative to −0.68 m. City 20.3 m and map 21 m heights describe neither the low roof nor the lantern separately.",
+    "laser": "USGS NY_NewYorkCity EPT. Class 2 ground x 0–26, d −9 to −1: n=142, p10/50/90 12.96/13.09/13.24 m. Sections: x, depth, class 1 count, 10/50/90 percentiles (absolute metres), modeled height above reference. In-sample summaries, not holdout scores.",
+    "sections": [
+      [
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          25
+        ],
+        79,
+        [
+          25.36,
+          25.48,
+          25.65
+        ],
+        12.39
+      ],
+      [
+        [
+          6,
+          14
+        ],
+        [
+          6,
+          25
+        ],
+        175,
+        [
+          26.76,
+          26.99,
+          27.18
+        ],
+        13.9
+      ],
+      [
+        [
+          17,
+          25
+        ],
+        [
+          1,
+          3
+        ],
+        17,
+        [
+          31.56,
+          31.7,
+          32.02
+        ],
+        18.61
+      ],
+      [
+        [
+          18,
+          26
+        ],
+        [
+          5,
+          10
+        ],
+        44,
+        [
+          33.8,
+          33.85,
+          33.91
+        ],
+        20.76
+      ],
+      [
+        [
+          18,
+          26
+        ],
+        [
+          21,
+          24
+        ],
+        34,
+        [
+          33.79,
+          33.86,
+          33.95
+        ],
+        20.76
+      ],
+      [
+        [
+          20,
+          24
+        ],
+        [
+          12,
+          19
+        ],
+        6,
+        [
+          36,
+          36.09,
+          36.17
+        ],
+        23
+      ],
+      [
+        [
+          2,
+          13
+        ],
+        [
+          -3.8,
+          -2.2
+        ],
+        39,
+        [
+          16.81,
+          16.98,
+          17.05
+        ],
+        3.89
+      ]
+    ],
+    "gallery": "14 of the 18 returns at x 2–13, d −1.59 to −0.98 lie at 21.7–22.7 m, median 22.17. Upper canopy at 9.08 m; iron platform at 6.38 m. Plate and stage transitions approximated by steps; high outliers close to the rear lot edge excluded.",
+    "controls": "Independent perspective planes in 960 × 1102 preview. Gallery rail and canopy face at x 2.05–12.85: clockwise corners (54,402) (753,219) (794,466) (47,585) from top left. Correcting the even spacing, inner capital axes at 3.54 and 7.19 m into the 10.8 m span, 2.34 m above the deck project to (235,380) and (467,322) versus (235,380) and (469,323). Shield offsets 1.81, 5.28, 8.85 m. Door bank corners (116,781) (408,766) (406,979) (117,961), estimated 5.38 × 3.13 m: inner jambs at 1.90 and 3.63 m, transom base at 2.31 m. Relative proportions, not a recovered camera."
+  },
+  "caveats": [
+    "Partial 2008 entrance study; the laser survey is later. Overhang depths and support positions are estimated from those separate views. No tenant graphics or event signs.",
+    "Plain west volume, rear, roof equipment and exposed side walls are not a photographic reconstruction. High plate offset inferred from sparse returns."
+  ]
+}

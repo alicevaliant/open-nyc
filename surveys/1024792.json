@@ -1,0 +1,281 @@
+{
+  "bin": 1024792,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 2646512250,
+  "ring": [
+    [
+      3486,
+      -11620
+    ],
+    [
+      3538,
+      -11591
+    ],
+    [
+      3567,
+      -11644
+    ],
+    [
+      3545,
+      -11656
+    ],
+    [
+      3548,
+      -11662
+    ],
+    [
+      3518,
+      -11678
+    ],
+    [
+      3507,
+      -11675
+    ],
+    [
+      3491,
+      -11647
+    ],
+    [
+      3498,
+      -11644
+    ]
+  ],
+  "bbl": 1010210015,
+  "address": "219 West 49th Street, Manhattan",
+  "identity": "City 219 W 49 ST, BIN 1024792, matches the Commons subject by the building name in NYC records. The Commons camera point 40.7609, −73.9849 is about 11 m beyond the east end, 15 m out from the wall across West 49th Street. The steps in height to the east, curved corner, canopy returns and gap to the west all agree with this direction.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Ambassador_Theatre_-_Chicago_(48296059772).jpg",
+      "credit": "Ajay Suresh",
+      "date": "2019-07-15",
+      "license": "CC BY 2.0",
+      "sha256": "5e63821fb70d8a4bf58c5f620a17398c93b3ad6b46d262e4452c062a51d224b7",
+      "size": [
+        960,
+        784
+      ],
+      "observed": "Buff brown masonry, projecting greenish eaves stepping up to the right. Eight dark upper sashes (2, 1, 2, 1, 2) with shallow segmental heads, then three higher ones. Three more tall windows and three squat openings wrap a rounded, banded end under a metal frame. Corbels and textured masonry over a long illuminated canopy. Many lower bays obscured; bright door group over two curved steps at the right.",
+      "marksPx": {
+        "sashes": [
+          [
+            2.55,
+            325,
+            415,
+            438
+          ],
+          [
+            3.65,
+            335,
+            407,
+            431
+          ],
+          [
+            5.16,
+            349,
+            396,
+            421
+          ],
+          [
+            6.84,
+            365,
+            384,
+            413
+          ],
+          [
+            7.8,
+            376,
+            376,
+            405
+          ],
+          [
+            9.45,
+            394,
+            362,
+            395
+          ],
+          [
+            11.02,
+            414,
+            344,
+            381
+          ],
+          [
+            12.22,
+            430,
+            333,
+            372
+          ],
+          [
+            15.43,
+            478,
+            240,
+            276
+          ],
+          [
+            16.6,
+            498,
+            226,
+            261
+          ],
+          [
+            18.64,
+            537,
+            193,
+            228
+          ]
+        ],
+        "step": [
+          448,
+          278
+        ],
+        "canopyEnds": [
+          [
+            262,
+            643
+          ],
+          [
+            545,
+            607
+          ]
+        ]
+      }
+    }
+  ],
+  "fit": {
+    "projection": [
+      [
+        45.71324002,
+        0.0,
+        12006.25948989
+      ],
+      [
+        -580.0141515,
+        -633.40630276,
+        27902.41777089
+      ],
+      [
+        -0.82570343,
+        0.0,
+        39.33817502
+      ]
+    ],
+    "projectionCheck": "Sashes [axis metres, u, head v, sill v] on 960 × 784 preview. Level pinhole initialized near the camera geotag; soft constraints from canopy, feet, stepped eaves and right edge. Initial vertical residuals up to 20 px. Retain horizontal solution; regress vertical row against upper sashes plus ground and roof marks, adjust shared sill/head levels against overlay. Matrix maps [x,height,1] to homogeneous pixels. Residuals on fitted windows, not holdouts.",
+    "openings": [
+      [
+        15.84,
+        17.4,
+        [
+          2.55,
+          3.65,
+          5.16,
+          6.84,
+          7.8,
+          9.45,
+          11.02,
+          12.22
+        ]
+      ],
+      [
+        18.33,
+        19.76,
+        [
+          15.43,
+          16.6,
+          18.64
+        ]
+      ]
+    ],
+    "roundEnd": "Approximate arc tangent at x 19.6 m, radius 3.6. Class 1 returns near x 22 still reach d 0 but those at x 23 recede 1–3 m. Three upper axes approximately u 592, 638, 676. Canopy cluster heights around 4.4 m reaches 4.7 m outward.",
+    "laser": {
+      "dataset": "USGS NY_NewYorkCity EPT",
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NY_NewYorkCity/",
+      "method": "Local metres from street left, x right, d inward normal. Ground = class 2 median across frontage 1–6 m out. Height zones: class 1 rectangles [name, left, right, near, far, count, median, test count, train median, test median absolute error, fraction within 0.5 m]. Train on odd floor(x)+floor(d), test even. Heights relative to ground. Diagnostic for selected patches only, not whole-roof validation.",
+      "ground": 17.1,
+      "groundCount": 56,
+      "zones": [
+        [
+          "west",
+          1.1,
+          12.7,
+          0.6,
+          5.7,
+          96,
+          18.86,
+          50,
+          18.87,
+          0.07,
+          0.94
+        ],
+        [
+          "east",
+          14.5,
+          19.4,
+          0.6,
+          5.7,
+          40,
+          20.7,
+          21,
+          20.69,
+          0.08,
+          1.0
+        ],
+        [
+          "house",
+          13.2,
+          21,
+          10,
+          23,
+          192,
+          15.75,
+          96,
+          15.75,
+          0.07,
+          0.97
+        ],
+        [
+          "stage",
+          0,
+          4,
+          14,
+          18,
+          27,
+          19.66,
+          15,
+          19.68,
+          0.02,
+          1.0
+        ],
+        [
+          "rear",
+          6,
+          10.5,
+          24.7,
+          27.5,
+          25,
+          19.68,
+          12,
+          19.68,
+          0.02,
+          1.0
+        ],
+        [
+          "crown",
+          2.6,
+          6.5,
+          20,
+          22.7,
+          11,
+          22.76,
+          6,
+          22.61,
+          0.58,
+          0.33
+        ]
+      ]
+    }
+  },
+  "caveats": "Partial architectural elevation. No lettering, advertisements or scaffold. Door counts, trim relief, blind patterned panels, hidden doors, colors and railing simplified or inferred. Rounded east end modelled within the map outline from laser falloff and the oblique view. Dark space toward adjoining wall and sparse returns in east strip: side closure schematic. Diagonal rear rise and smaller mixed roof cluster simplified; no rear openings. Relative heights on flat viewer ground. Projection registers only the straight wall; not a camera recovery or a test of the projecting roof edge."
+}

@@ -1,0 +1,177 @@
+{
+  "bin": 1015530,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 58896440,
+  "ring": [
+    [
+      2217,
+      -6648
+    ],
+    [
+      2279,
+      -6614
+    ],
+    [
+      2308,
+      -6666
+    ],
+    [
+      2246,
+      -6701
+    ]
+  ],
+  "bbl": "1008230024",
+  "address": "19 West 21st Street, Manhattan",
+  "fit": {
+    "roof": [
+      [
+        0,
+        46.92
+      ],
+      [
+        10.7,
+        46.46
+      ],
+      [
+        14.6,
+        46.41
+      ],
+      [
+        null,
+        46.87
+      ]
+    ],
+    "source": "USGS NY_NewYorkCity EPT, levels 0–8. Metres from left jamb on West 21st Street: x right, d inward, height above sidewalk.",
+    "grade": "Median 12.01 m from 122 class-2 returns over 0<x<32.003, −4<d<−0.5. Quarter medians 11.92, 11.99, 12.02, 12.065 m. Use flat viewer sidewalk at −0.68.",
+    "validation": "Roof pairs are [depth, height], null depth at the skew rear boundary. Fit piecewise linear least squares at d=0, 10.7, 14.6, 27 m, avoiding raised areas: 6<x<13 and 1<d<19 or 18<x<26 and 1<d<26. Exclude strips floor(d) mod 5 = 2. Fit on 590 returns; rounded profile at nominal depths gives 0.022 m median absolute residual for the 164 excluded returns, maximum 0.067 m. Diagnostic after inspecting full depth strips, not a blind test of boundaries or fixtures.",
+    "relief": "Front shoulders in 1<d<4, x=1–4 and 28–31: 20 and 16 returns, medians 49.56 and 49.595 m, both 90th percentiles near 49.85. Rear east block (x 27–31, d 20–26): 56 returns, median 50.56. Across the rear west group (x 4–13, d 20–26) 26 returns above 55 span x 6.42–10.24, d 21.95–25.57, h 56.05–56.96. Approximate as a round raised form with a shallow peak. Side and center steps simplify smaller mixed clusters.",
+    "rectification": "Controls [x, height, px, py] on the 960 × 897 preview. Approximate wall homography from jambs, grade, fascia and pier breaks, assuming a 3.05 m clear portal and symmetric bay spacing. Divide the first two rows by the third after multiplying [x, height, 1]. On the packed mesh overlay, increase the rise of the end fans and lift the three arch crowns; the 14 approximate controls then have median planar error 14.3 px, maximum 28.1 px. Foreshortening, projecting frames and uncertain vertical scale limit the fit.",
+    "homography": [
+      [
+        86.953104,
+        8.319141,
+        5.901403
+      ],
+      [
+        43.303232,
+        -94.830095,
+        889
+      ],
+      [
+        0.06059042,
+        0.02026291,
+        1
+      ]
+    ]
+  },
+  "identity": "City record 19 W 21 ST, lot 1008230024, 1908, 12 floors, 46.7 m. Tile matcher returns BIN 1015530 for this single 47 m map extrusion. Its 32.00 m southwesterly face parallels the named West 21st Street segment between Fifth and Sixth. The Commons description gives the address and 1907–08 construction; the left tablet in the picture reads Spero Building. The camera coordinate (40.740966, -73.992261) is about 17.5 m left of the west jamb and 11.6 m out, consistent with the direction of foreshortening, not used as a precise station.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:19_West_21st_Street_Spero_Building_street_facade.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2011-02-16",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "size": [
+        960,
+        897
+      ],
+      "sha256": "29bb18d3e111a9daebfd80c4a30cd8cb613c6de36d8572b05256700d56d0c71c",
+      "observed": "View along the block from the west. Two dark end entries with stone frames, deep bracketed tablets and narrow openings above. Three wide glass bays with dark belts, projecting angled panes in green frames and shallow hipped metal caps. Tall lights beneath segmental masonry heads, pale stone shafts on grayer bases, pairs of slim grooves and four small fan-like reliefs. Gray-buff brick rises between groups of three punched windows. Left arch and almost all higher floors outside crop; flag covers left vent and street furniture masks bases.",
+      "controls": [
+        [
+          1.71,
+          3.09,
+          166,
+          575
+        ],
+        [
+          3.71,
+          3.09,
+          287,
+          589
+        ],
+        [
+          5.27,
+          0,
+          358,
+          847
+        ],
+        [
+          11.02,
+          0,
+          550,
+          820
+        ],
+        [
+          13.14,
+          0,
+          644,
+          809
+        ],
+        [
+          18.86,
+          0,
+          748,
+          799
+        ],
+        [
+          20.98,
+          0,
+          816,
+          790
+        ],
+        [
+          26.73,
+          0,
+          879,
+          781
+        ],
+        [
+          12.08,
+          10.894,
+          606,
+          198
+        ],
+        [
+          19.92,
+          10.894,
+          774,
+          302
+        ],
+        [
+          27.315,
+          10.933,
+          882,
+          373
+        ],
+        [
+          4.685,
+          10.933,
+          317,
+          25
+        ],
+        [
+          16,
+          12.97,
+          683,
+          144
+        ],
+        [
+          23.855,
+          12.97,
+          817,
+          247
+        ]
+      ]
+    }
+  ],
+  "caveats": [
+    "Partial street elevation, not a current storefront survey. The 2011 view and the existing shop layer represent different dates. Leave its 7.5 m frame and entrance clear below 4.36 m. No new signs or inscriptions.",
+    "The photo establishes the three tall base tiers and only part of the first upper rows. Repeat the triplets in nine upper tiers to agree with the recorded floor count. End lights, leaf pattern, carving, colors, projection depths and coping are interpretations. No evidence for party or rear windows.",
+    "The roof scan is separate from the photograph. Raised forms are approximate envelopes, not identified equipment. The roof check excludes them."
+  ]
+}

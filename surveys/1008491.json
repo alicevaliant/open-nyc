@@ -1,0 +1,49 @@
+{
+  "bin": 1008491,
+  "tile": [
+    4824,
+    6159
+  ],
+  "feature": 33437620,
+  "ring": [
+    [
+      2116,
+      -2955
+    ],
+    [
+      2177,
+      -2915
+    ],
+    [
+      2181,
+      -2932
+    ],
+    [
+      2125,
+      -2968
+    ]
+  ],
+  "bbl": 1005307507,
+  "address": "330 Bowery, Manhattan",
+  "identity": "City BIN 1008491, BBL 1005307507, year 1874. Tile match at the northwest corner of Bond and Bowery. The long Bond front, narrower three-bay Bowery face and gable over the middle Bond bays match the corner view and laser profile.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:330_Bowery_bank-theater-store.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2011-03-30",
+      "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+      "sha256": "6051b25fc8899c4af7941bec094bf6aad771a52fdebc2302181803986c890c4a",
+      "size": [
+        500,
+        754
+      ],
+      "observed": "Pale layered piers framing four upper ranks of windows; round heads at the top. Three main bays on Bowery, narrow side lights at the middle bay, triangular hood and short balustrade below. Deep dentilled cornices and alternating groups separated by rusticated strips along Bond; small hood over the stepped side entrance, larger raised gable above the centre."
+    }
+  ],
+  "fit": {
+    "frame": "Metres eastward along Bond from the west end (x); d into the building; local Bowery distance from the same corner as the end of Bond. USGS NY_NewYorkCity EPT depths 0–8. Median of 57 class 2 returns at 0<x<33.015, −7<d<0: 13.34 m. Ground medians at x=1–8 and 22–31 differ by 0.19 m; viewer grade flattened to −0.68.",
+    "roof": "Class 1 returns, in-sample. Ridge h=26.25−0.35|x−16.3|, all 25 returns at x=13–19 and d=0–4 within 0.25 m, median absolute error 0.043 m. Lower eastern roof at 23.73 (39 points, x=24–30, d=1.5–5.5); western roof at 24.10 approximates mixed patches with medians 24.26 and 24.00. High strips at the back: 26.80 m (25 points, x=7.5–17.5, d=5.5–7) and 25.92 m (14 points, x=18–22.4, d=5–7). Local variation and smaller roof equipment unresolved.",
+    "controls": "Clockwise from upper left, estimated wall quadrilaterals to 24.25 m: Bond [49,275], [224,20], [219,718], [52,693]; Bowery [224,20], [398,80], [405,707], [219,718]. Projected 11 and 3 main upper window axes, course levels and hood outlines separately. Bowery sill at [370,483] maps to 8.21 m; model 8.25. Moved pediment apex toward [325,349] after projection, from (3.78,13.29) to (4.13,13.04); raised the Bond entrance hood under the laser gable. Perspective, lintel depths and projecting edges limit precision."
+  },
+  "caveats": "Partial street elevations, not a reconstruction of retail fronts or current use. Two independent shop spans retained below the architecture; no attempt to reproduce signs. Four upper window tiers above the tall base are visible despite six floors in city data. Foreshortened western bays, shafts, steps, glazing and cast ornament approximated. No rear elevation reading. Laser and photo dates need not coincide."
+}

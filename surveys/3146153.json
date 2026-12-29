@@ -1,0 +1,240 @@
+{
+  "bin": 3146153,
+  "tile": [
+    4822,
+    6164
+  ],
+  "feature": 2484889252,
+  "ring": [
+    [
+      -5976,
+      18892
+    ],
+    [
+      -6002,
+      18977
+    ],
+    [
+      -6007,
+      18976
+    ],
+    [
+      -6014,
+      19002
+    ],
+    [
+      -6011,
+      19003
+    ],
+    [
+      -6016,
+      19021
+    ],
+    [
+      -5843,
+      19074
+    ],
+    [
+      -5827,
+      19020
+    ],
+    [
+      -5819,
+      19022
+    ],
+    [
+      -5812,
+      18997
+    ],
+    [
+      -5819,
+      18995
+    ],
+    [
+      -5804,
+      18946
+    ]
+  ],
+  "bbl": "3058830001",
+  "address": "7100 Shore Road, Brooklyn",
+  "identity": "The Commons page identifies the school and the original upload names the sculpture on its right. The city record for 7100 Shore Road, BIN 3146153, matches feature 2484889252. The Shore Road side of its ring runs from Mackay Place toward 71st Street. The off-centre projection with a long wall to its left and short wall to its right matches the photo; the scan confirms this section is distinctly taller.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Xaverian_High_School_-_Brooklyn.jpg",
+      "credit": "C. Osborne (Closborne at English Wikipedia)",
+      "date": "2005-05-11",
+      "license": "Public domain (author release)",
+      "sha256": "484105f37f6f5dea9fc6d27522803589f5f5ac3469c1a85587135be72abb89ce",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "From the Shore Road side, looking slightly left at the main entrance. Buff brick tower, two parapet lights, deep framed opening, four lights across with a solid apron between window tiers, blue glazed doors and a low metal marquee. Left: one complete and part of another paired tall window. Right: narrow high return window, cross and light over a shorter masonry wall. Statue and planting behind a fence mask the door bottoms."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "Metres from ring[0], x toward 71st Street along the first edge and z out toward Shore Road. Median of 78 class 2 returns at x 0–61, z 3–6: 7.51 m. Grade flattened; 5th to 95th percentiles 7.218–7.78 m.",
+    "ground": 7.51,
+    "sections": "Non-ground returns. Each row: [x0,x1,z0,z1], count, median height above grade, median absolute prediction error, number within 0.5 m. Rotate five spatial folds (floor(x/2) + 3 floor(z/2)) mod 5; predict held-out points with training median.",
+    "roofs": [
+      [
+        [
+          1,
+          39,
+          -11,
+          -1
+        ],
+        979,
+        10.59,
+        0.05,
+        979
+      ],
+      [
+        [
+          41,
+          52,
+          -11,
+          1
+        ],
+        333,
+        14.75,
+        0.04,
+        329
+      ],
+      [
+        [
+          54,
+          60,
+          -11,
+          -1
+        ],
+        230,
+        10.435,
+        0.07,
+        229
+      ],
+      [
+        [
+          1,
+          54,
+          -17,
+          -13
+        ],
+        603,
+        14.18,
+        0.04,
+        560
+      ],
+      [
+        [
+          8,
+          40,
+          -27,
+          -20
+        ],
+        624,
+        13.63,
+        0.04,
+        546
+      ],
+      [
+        [
+          4,
+          15,
+          -54,
+          -30
+        ],
+        676,
+        13.68,
+        0.04,
+        655
+      ],
+      [
+        [
+          47,
+          57,
+          -54,
+          -30
+        ],
+        593,
+        13.66,
+        0.04,
+        593
+      ],
+      [
+        [
+          19,
+          41,
+          -56,
+          -32
+        ],
+        1367,
+        3.13,
+        0.04,
+        1265
+      ],
+      [
+        [
+          1,
+          60,
+          -80,
+          -65
+        ],
+        2620,
+        3.64,
+        0.08,
+        1871
+      ]
+    ],
+    "profile": "Use 13.66 m on the raised U, and individual heights for the two wings of the frontage. A cluster of seven high returns around x=5, z=−22 reaches 19.24 m. The mapped 16 m extrusion overstates most roof fields. Approximate parapet edges from high returns near the front (11.2 and 15.5 m).",
+    "quad": [
+      [
+        [
+          0,
+          15.46
+        ],
+        [
+          84,
+          143
+        ]
+      ],
+      [
+        [
+          12.18,
+          15.46
+        ],
+        [
+          300,
+          45
+        ]
+      ],
+      [
+        [
+          12.18,
+          0
+        ],
+        [
+          298,
+          452
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          63,
+          454
+        ]
+      ]
+    ],
+    "control": "Pairs: [metre point on projecting front from ring[2], source pixel from top left]. A planar transform of the 12.18 × 15.46 m wall puts outer head corners (117,238) and (231,204) at (2.75,9.82) and (9.12,9.8) m. Use x 2.74–9.12 m. The two roof lights (124,123), (233,74) project within 2.4 px of these lines; marquee lower corners at y 2.64 m within 5.1 px. These are visual controls; the foot of the wall is estimated."
+  },
+  "caveats": [
+    "Partial entrance study. EXIF indicates 11 May 2005; original upload 11 January 2006. Not a statement of present condition.",
+    "Flank window module continued along the left wing by inference. Return, door divisions, recess depths, colors and low threshold estimated. No lettering, figure, planting or fence reproduced.",
+    "Other elevations plain. Roof step edges, scattered upper equipment and slopes simplified. Rear deck mixed, not a precise level fit."
+  ]
+}

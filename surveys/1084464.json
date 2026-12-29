@@ -1,0 +1,261 @@
+{
+  "bin": 1084464,
+  "tile": [
+    4825,
+    6154
+  ],
+  "feature": 36255600,
+  "ring": [
+    [
+      7979,
+      -23147
+    ],
+    [
+      7960,
+      -23112
+    ],
+    [
+      7970,
+      -23106
+    ],
+    [
+      7972,
+      -23109
+    ],
+    [
+      7983,
+      -23102
+    ],
+    [
+      7983,
+      -23098
+    ],
+    [
+      7988,
+      -23096
+    ],
+    [
+      7985,
+      -23090
+    ],
+    [
+      8008,
+      -23077
+    ],
+    [
+      8011,
+      -23083
+    ],
+    [
+      8016,
+      -23080
+    ],
+    [
+      8019,
+      -23082
+    ],
+    [
+      8032,
+      -23074
+    ],
+    [
+      8035,
+      -23078
+    ],
+    [
+      8044,
+      -23076
+    ],
+    [
+      8051,
+      -23080
+    ],
+    [
+      8054,
+      -23085
+    ],
+    [
+      8055,
+      -23091
+    ],
+    [
+      8052,
+      -23097
+    ],
+    [
+      8048,
+      -23101
+    ],
+    [
+      8050,
+      -23106
+    ],
+    [
+      8036,
+      -23113
+    ],
+    [
+      8036,
+      -23116
+    ],
+    [
+      8031,
+      -23119
+    ],
+    [
+      8034,
+      -23125
+    ],
+    [
+      8012,
+      -23138
+    ],
+    [
+      8008,
+      -23132
+    ],
+    [
+      8003,
+      -23135
+    ],
+    [
+      8000,
+      -23133
+    ],
+    [
+      7988,
+      -23140
+    ],
+    [
+      7989,
+      -23142
+    ]
+  ],
+  "bbl": 1019730001,
+  "address": "1160 Amsterdam Avenue, Manhattan",
+  "identity": "St. Paul’s Chapel. City records name it on Columbia’s campus lot. The narrow west end, cross arms and faceted east apse match the selected ring within a multi-part tile feature. The Commons camera pin falls on the west approach at local (7.48, −25.64), facing the inscription, porch, gable and drum. Their succession matches the laser section.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:2014_Columbia_University_St._Paul%27s_Chapel.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2014-08-08",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        713
+      ],
+      "sha256": "1775175241abe6085017659d67d15ca31851b5c6c4fd4b968c79026b9102c803",
+      "observed": "Central four-column stone portico framed by red brick pavilions with tall blind arches and contrasting cross-and-diamond panels. Dark central entry with molded lintel. Inscription between dots and stone balustrade, paired slots over each wing, circular inset with pale wreath and cross below pediment peak. Polygonal arched drum, green roof and arcaded lantern topped by cross.",
+      "controlsPx": {
+        "wingEdgesAtBase": [
+          170,
+          784
+        ],
+        "parapet": [
+          [
+            194,
+            281
+          ],
+          [
+            759,
+            281
+          ]
+        ],
+        "columnHeads": [
+          [
+            301,
+            401
+          ],
+          [
+            417,
+            401
+          ],
+          [
+            537,
+            401
+          ],
+          [
+            651,
+            401
+          ]
+        ],
+        "door": [
+          [
+            440,
+            516
+          ],
+          [
+            514,
+            516
+          ]
+        ],
+        "wingArchCrown": [
+          [
+            230,
+            531
+          ],
+          [
+            723,
+            531
+          ]
+        ],
+        "roundel": [
+          477,
+          246
+        ],
+        "peak": [
+          477,
+          165
+        ],
+        "drumEave": [
+          477,
+          110
+        ],
+        "lantern": [
+          477,
+          43
+        ],
+        "crossTop": [
+          476,
+          23
+        ]
+      }
+    }
+  ],
+  "fit": {
+    "grade": 46.22,
+    "datum": "USGS NY_NewYorkCity EPT. x across west front, d inward. The closest class 2 ground is below the campus terrace: median 43.33 m at 0<x<18 and 42<d<46 (52 samples). No class 2 on the front approach. Use the raised path surface there: 57 returns at 6<x<12 and −8<d<−3, median 46.22 m, P10–90 46.19–46.26 m.",
+    "dome": [
+      9.12242,
+      20.42674,
+      30.12118,
+      0.066663
+    ],
+    "nave": [
+      8.91593,
+      0.011831,
+      18.26935,
+      0.404613
+    ],
+    "transept": [
+      20.53705,
+      -0.009882,
+      18.25625,
+      0.410466
+    ],
+    "roofCheck": "Class 1, soft-L1 0.08 m scale. Withhold (floor(x)+2 floor(d)) mod 5 = 0; then refit all. Dome y = peak − k·r², 1.5<r<7.9 from (8.9,20.5): median absolute held error 0.120 m, 81/85 within 0.5 m. Nave y = peak − k·abs(x − axis − drift·d) over 3.7<x<14.3 and d=4–10 or 31–36.8: 0.033 m, 52/52. Transept swaps x,d; d=15.5–26, x=−3 to −1.5 or 19.5–21: 0.031 m, 14/16. Lantern top median 79.82 m absolute for r<1 (9 samples), front roof median 57.40 for 0<d<2.8 and 1<x<17 (101).",
+    "columns": [
+      3.52,
+      7.14,
+      10.86,
+      14.48
+    ],
+    "roundel": [
+      9,
+      15.08,
+      1.9
+    ],
+    "photoFit": "Approximate perspective overlay (effective distance 32.55 m, focal length 1076 px, principal point 477,398, up 0.244 rad, effective eye 0.5 m). This is a fitted transform, not the physical camera or pin. Column heads at x 301/417/537/653, y 401, arch crowns at (232,531) and (722,531), door corners (438,515) and (516,515), roundel centre (477,244), lantern (477,42). The gable projected too high; lowered the coping by 0.16 m to put its apex near y 159 vs 165 observed. Parapet top projects about 6 px low. The street camera on the mapped path sees less of the drum above the gable."
+  },
+  "caveats": "2014 photo adjusted January 2015. The city year field (1901) differs from the Commons construction dates (1903–07). Modeled west face and roof, not an interior. Wing feet partly obscured. Side and rear walls, hidden bays around drum, roof junctions, lantern cross, stair depth, colors and relief simplified or inferred. Podium datum inferred from front path, not ground classification."
+}

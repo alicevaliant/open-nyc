@@ -1,0 +1,122 @@
+{
+  "bin": 1038032,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 2654174300,
+  "ring": [
+    [
+      6143,
+      -9939
+    ],
+    [
+      6153,
+      -9934
+    ],
+    [
+      6173,
+      -9971
+    ],
+    [
+      6164,
+      -9976
+    ]
+  ],
+  "bbl": 1013220107,
+  "address": "211 East 48th Street, Manhattan",
+  "identity": "211 east of the entrance marked 209 and west of a recessed row with arched windows. The Commons description says “Rensaller House”; the category and linked Wikidata Q6405789 identify Lescaze House. Use only the narrow glass-block elevation. Same-lot way 265490409 (85/85% overlap), matched to NYC BIN 1038032 between 209 and 213 East 48th. Both adjoining map fronts step back about 1.5 m, consistent with the view.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Renz-ny.jpg",
+      "date": "2008-09-30",
+      "credit": "Americasroof at English Wikipedia",
+      "license": "CC BY-SA 3.0 Unported",
+      "size": [
+        960,
+        1028
+      ],
+      "sha256": "6343f9b5a9c65b4d1eed95e11f43e6741927a916f2d834f62c916e854a2b98cd",
+      "observed": "Right of the wall marked 209: narrow white projecting front with two fields of glass blocks, the lower pierced by paired dark lights at opposite ends. Ribbon below turns back above a recessed grille; blue round support on a short white wall under a thin canopy. A vehicle and foliage hide most of the lower level. Commons says September 2008, EXIF specifies September 30."
+    }
+  ],
+  "fit": {
+    "frame": "Metres from the west seam of 211 on East 48th, x along the 5.060 m frontage, d inward and y up. Sidewalk flattened to -0.68 in viewer.",
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "ground": 10.975,
+    "groundSample": "Median of ten class-2 returns 0<x<5.06, -6<d<-0.5. 5th to 95th percentile 10.885–11.036 m.",
+    "roof": "Class 1, 0.4+0.0526d<x<4.66+0.0319d, 0.6<d<18.6. Hold out (floor(x)+3 floor(d)) mod 5 = 0. Main deck (d<15.35 outside rises) soft-L1 fit 13.202-0.038d on 52 training points. Carry to d=15.75, then use low rear median. Rise and extension limits estimated before holdout; the errors test heights only.",
+    "zones": "[x0,x1,d0,d1,training median,train count,test count,within 0.5m]. Rear uses entire inset strip. Across deck and all four zones, 24/28 within 0.5 m, median absolute error 0.085 m; first raised cluster mixed at edges.",
+    "samples": [
+      [
+        2.22,
+        5.04,
+        1.7,
+        6.3,
+        14.745,
+        22,
+        4,
+        2
+      ],
+      [
+        2.14,
+        4.28,
+        6.35,
+        9.86,
+        13.515,
+        6,
+        4,
+        3
+      ],
+      [
+        2.35,
+        4.08,
+        9.94,
+        11.86,
+        14.715,
+        8,
+        2,
+        2
+      ],
+      [
+        0,
+        5.67,
+        15.75,
+        18.6,
+        2.665,
+        7,
+        4,
+        3
+      ]
+    ],
+    "controls": "Approximate front plane [x,y,u,v] in metres and preview pixels. Upper edge constrained by 12 class-1 high returns (0<x<5.06, -0.1<d<0.4, h>13.3; median 13.645 m). Both grade marks extrapolated behind a car. Ten returns at 0<x<2, -1.5<d<-0.1 and 5.2<h<5.9 have median 5.51 m at the projecting slab.",
+    "points": [
+      [
+        0,
+        13.62,
+        463,
+        154
+      ],
+      [
+        5.06,
+        13.62,
+        629,
+        237
+      ],
+      [
+        0,
+        0,
+        525,
+        915
+      ],
+      [
+        5.06,
+        0,
+        696,
+        882
+      ]
+    ],
+    "alignment": "The upper field runs roughly (480,237) to (645,423), lower (493,393) to (660,584). With 34 approximate modules across, 20 courses above and 24 below, use two 8×10-module dark casements. Projected sills were slightly low; raised the bottom of the lower panel by 3 cm. Comparison is planar only; canopy and recess depths inferred."
+  },
+  "caveats": "Single 2008 view; glass units, colors, returns, canopy profile, support and door depths are estimates. The hidden lower opening is shaded in, not a measured door; car, tree and neighboring walls are not reconstructed from the photo. Roof structures are simplified to measured rises; the scan cannot resolve the extension limits precisely."
+}

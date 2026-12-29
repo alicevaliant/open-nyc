@@ -1,0 +1,195 @@
+{
+  "bin": 1048792,
+  "address": "225 East 86th Street, Manhattan",
+  "bbl": "1015327501",
+  "tile": [
+    4826,
+    6156
+  ],
+  "feature": 2668663180,
+  "ring": [
+    [
+      9514,
+      -15883
+    ],
+    [
+      9553,
+      -15861
+    ],
+    [
+      9586,
+      -15920
+    ],
+    [
+      9547,
+      -15942
+    ]
+  ],
+  "identity": "City address and lot intersect the 20.27 m north-side façade on East 86th. This individual ring of a grouped 48 m feature matches the city footprint within a roughly two-grid-unit north shift. The file names No. 225; its northeast view shows a low neighbor left and taller building right, a recessed high section, and a raised tank to the right consistent with scan returns.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:225_E86_St_2020_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2020-08-30",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        750
+      ],
+      "sha256": "58a793a2d0a6cbfe6de3e0bf9f106d9d25430bc49bf7d9b15bb3f6dfff84d0d8",
+      "observed": "Pink-brown brick, pale caps, projecting dark frames with alternating light infill panels. Three long enclosed balconies, three narrower ones staggered to the right. Three tall round-headed lights under raised central cap; alternating narrow and wider windows to left. Set-forward low block has three visible arch heads over glazed bays and a narrow railing at terrace level. Ribbed silver tank on open supports. Part of a third lintel and narrow window just right of the tree, and fine vertical rails across the wider bays."
+    }
+  ],
+  "fit": {
+    "section": [
+      [
+        0,
+        3,
+        18.16
+      ],
+      [
+        3,
+        4.65,
+        38.8
+      ],
+      [
+        4.65,
+        15.8,
+        44.33
+      ],
+      [
+        15.8,
+        19.4,
+        40.4
+      ],
+      [
+        19.4,
+        22.8,
+        37.45
+      ],
+      [
+        22.8,
+        30.59,
+        4.43
+      ]
+    ],
+    "central": [
+      5.2,
+      14.46
+    ],
+    "archCenters": [
+      3.55,
+      8.15,
+      12.75
+    ],
+    "longDecks": [
+      25.32,
+      30.6,
+      35.81
+    ],
+    "shortDecks": [
+      21.92,
+      27.49,
+      32.93
+    ],
+    "laser": "USGS NY_NewYorkCity. Grade 20.74 m, median of 108 class 2 returns 1–6 m outside East 86th frontage. Section triples: approximate near/far depths from street plane, height above grade. Inset sample rectangles below give x bounds from street left, depth bounds, n, median, median absolute deviation (m). Sparse edge returns about 45.45 m along the main roof, 39.9 m on the shoulders. At x 15–19, depth 7–10.2, 21 elevated samples above 75 m absolute, median 62.05 m relative, max 62.9, agree with tank in photo.",
+    "samples": [
+      [
+        1,
+        19,
+        0.35,
+        1.7,
+        67,
+        18.16,
+        0.05
+      ],
+      [
+        3,
+        13,
+        4.3,
+        14.8,
+        326,
+        44.33,
+        0.03
+      ],
+      [
+        1,
+        19,
+        17,
+        18.9,
+        105,
+        40.4,
+        0.06
+      ],
+      [
+        1,
+        19,
+        20,
+        21.6,
+        90,
+        37.46,
+        0.05
+      ],
+      [
+        1,
+        19,
+        24.4,
+        29,
+        224,
+        4.43,
+        0.05
+      ],
+      [
+        0.3,
+        1.8,
+        9.7,
+        14.9,
+        19,
+        47.05,
+        0.02
+      ],
+      [
+        17.8,
+        18.9,
+        11.8,
+        14.6,
+        9,
+        47.03,
+        0.06
+      ]
+    ],
+    "photo": "Projective fit from stepped silhouette and two balcony stacks; not a calibrated camera. Top-left pixels on 500 × 750 preview. Terrace parapet around (158,355)–(350,450). The three lower arches span roughly u=165–310 about v=637, the first peaks at (191,599). Central crest (203,97)–(273,161); three arch centres near u=219,238,256. Two rows of marks for balcony upper left corners, bottom up.",
+    "longTops": [
+      [
+        201,
+        281
+      ],
+      [
+        205,
+        217
+      ],
+      [
+        208,
+        161
+      ]
+    ],
+    "shortTops": [
+      [
+        285,
+        370
+      ],
+      [
+        285,
+        305
+      ],
+      [
+        283,
+        250
+      ]
+    ]
+  },
+  "caveats": [
+    "Partial street elevation. Trees and cars hide lower centre, right and entrances. Repeated flanking windows, frame divisions, setbacks, tank bracing and colors estimated. No claim about hidden doors, occupants, rear windows or room layout. Middle left bay inferred by repeating the partly visible middle right.",
+    "Stepped slab model simplifies slight plan skew, roof plant and rear steps. Photo and laser survey are separate observations, not necessarily contemporaneous."
+  ]
+}

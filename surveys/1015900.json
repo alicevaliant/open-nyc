@@ -1,0 +1,167 @@
+{
+  "bin": 1015900,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 2652962450,
+  "ring": [
+    [
+      3719,
+      -8759
+    ],
+    [
+      3740,
+      -8799
+    ],
+    [
+      3643,
+      -8853
+    ],
+    [
+      3614,
+      -8800
+    ],
+    [
+      3625,
+      -8794
+    ],
+    [
+      3621,
+      -8788
+    ],
+    [
+      3635,
+      -8780
+    ],
+    [
+      3646,
+      -8799
+    ]
+  ],
+  "bbl": "1008370048",
+  "address": "390 Fifth Avenue, Manhattan",
+  "identity": "390 is on both faces of the photographed corner, identified by the photographer as Fifth Avenue at 36th Street looking west. The city record for BIN 1015900, BBL 1008370048, matches this southwestern corner with a short Fifth Avenue wall and long West 36th Street return. Only one ring of the grouped 44 m feature is used.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Gorham_390_5th_jeh.JPG",
+      "credit": "Jim.henderson",
+      "license": "Public domain",
+      "date": "2009-03-08",
+      "sha256": "23c9f0f6d1358190ab1dd7db8b1faf18a81cd0eef344c4bbb882050b34b2b649",
+      "size": [
+        960,
+        1090
+      ],
+      "observed": "Six by four sash grid on Fifth; fourteen bays around the corner. An iron balcony beneath the middle pair and a longer one on 36th. Crest in the central frieze. Paired levels behind pale giant columns, followed by a very deep dark cornice with green outer lip. Metal-clad two-storey glass base wraps the corner, changing to six recessed, round-headed openings behind stone piers along 36th."
+    }
+  ],
+  "fit": {
+    "low": 38.685,
+    "high": 42.545,
+    "wing": 44.18,
+    "lip": 39.66,
+    "laser": {
+      "method": "USGS NY_NewYorkCity EPT. x along first edge, d inward perpendicular, metres. Reference: class 2 median over frontage with -6 < d < 0. Roof windows use class 1 only; median excluding every fifth point from index 0, tested on those points. Windows chosen after inspecting the scans; descriptive residuals, not an independent survey.",
+      "columns": "[x min, x max, d min, d max, n, fitted m, check n, check median absolute error m, check fraction within 0.5 m]",
+      "grade": 21.115,
+      "groundCount": 106,
+      "levels": [
+        [
+          1,
+          18,
+          1,
+          6,
+          82,
+          38.685,
+          17,
+          0.04,
+          0.941
+        ],
+        [
+          2,
+          17,
+          9,
+          40,
+          629,
+          42.545,
+          126,
+          0.085,
+          0.881
+        ],
+        [
+          -5,
+          0,
+          39,
+          48,
+          45,
+          44.18,
+          9,
+          0.115,
+          1
+        ]
+      ],
+      "edges": "45 class 1 returns above 34 m within x 0–19 and d -1.5 to 0.5 median 39.655 m. North strip x 20–21.5 and d 9–30 median 39.665 m for 68 such returns. Higher bank begins around d 7, stops around x 20, retreating further at the back. Ground rises toward the corner, then falls along 36th; viewer uses flat grade."
+    },
+    "frontControls": [
+      [
+        156,
+        239
+      ],
+      [
+        562,
+        97
+      ],
+      [
+        574,
+        1038
+      ],
+      [
+        134,
+        1052
+      ]
+    ],
+    "sideControls": [
+      [
+        562,
+        97
+      ],
+      [
+        833,
+        516
+      ],
+      [
+        849,
+        1002
+      ],
+      [
+        574,
+        1038
+      ]
+    ],
+    "controls": "Approximate clockwise wall corners in preview pixels from upper left, extrapolating the concealed edges at 39.66 m and grade. Two separate planar rectifications, not a calibrated perspective. Exclude the projecting cornice, rails and columns when measuring wall axes.",
+    "rows": [
+      [
+        13.62,
+        16.55
+      ],
+      [
+        18.19,
+        20.85
+      ],
+      [
+        22.47,
+        25.03
+      ],
+      [
+        26.66,
+        29.19
+      ]
+    ],
+    "axes": "Fifth: six at x=2.65 to 17.24 across 20.45 m. 36th: fourteen at about 3.3 m pitch across 50.24 m. Six arches after an approximately 8 m return. Middle rows in metres, sill to head from bottom up; shared on both faces."
+  },
+  "caveats": [
+    "2009 photograph, not a current storefront survey. Branding, lettering and temporary street objects omitted. The base below the arcade is partly hidden by vehicles; entrances and glass divisions simplified.",
+    "Projections, column capitals, crest, ironwork and trim are approximations. Depth foreshortening especially affects the far end of the arcade. Party walls and rear plain; upper service volumes simplified from laser coverage, not individually surveyed."
+  ]
+}

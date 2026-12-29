@@ -1,0 +1,236 @@
+{
+  "bin": 1015316,
+  "address": "36 West 16th Street, Manhattan",
+  "bbl": "1008170080",
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 33437540,
+  "ring": [
+    [
+      1656,
+      -5977
+    ],
+    [
+      1627,
+      -5993
+    ],
+    [
+      1622,
+      -5984
+    ],
+    [
+      1613,
+      -5989
+    ],
+    [
+      1580,
+      -5931
+    ],
+    [
+      1569,
+      -5937
+    ],
+    [
+      1554,
+      -5909
+    ],
+    [
+      1574,
+      -5898
+    ],
+    [
+      1569,
+      -5888
+    ],
+    [
+      1568,
+      -5880
+    ],
+    [
+      1572,
+      -5871
+    ],
+    [
+      1580,
+      -5866
+    ],
+    [
+      1590,
+      -5867
+    ],
+    [
+      1597,
+      -5871
+    ],
+    [
+      1602,
+      -5882
+    ],
+    [
+      1624,
+      -5871
+    ],
+    [
+      1639,
+      -5898
+    ],
+    [
+      1627,
+      -5905
+    ],
+    [
+      1659,
+      -5964
+    ],
+    [
+      1651,
+      -5968
+    ]
+  ],
+  "identity": "BIN 1015316, BBL 1008170080, 36 W 16 ST in city records. The named Church of Saint Francis Xavier polygon (OSM way 264637734, Q7588021) has 95/95 percent overlap with the candidate; one matched map shell. The nearest named segment is West 16th Street about 7.3 m from the projecting porch; the apse points toward West 15th. The postcard caption and matching projecting arcade below a cross-topped gable concord with the 9.86 m porch and sparse 35.5 m peak.",
+  "sources": [
+    {
+      "credit": "Unknown author, postcard collection of New York Public Library",
+      "date": "1900",
+      "license": "Public domain (PD-US)",
+      "size": [
+        464,
+        705
+      ],
+      "observed": "Circa 1900 tinted postcard, captioned St Francis Xavier Church, N Y City. From street right: three deep porch arches with two round intermediate columns and square piers, steps and balustrade. Side doors and round-head windows in low shoulders. Larger central arch encloses three unequal lights with raised, bracketed middle bay. Narrow arcaded band above; dentilled triangular pediment with cross.",
+      "comparison": "Separate approximate plane fits; anchors [x,h,u,v], h above grade and pixels from top left. Moved main 10 m datum from porch coping to wall returns, lowering projected location by 34–49 px. Porch trim crowns and wall window heads plus apex reproject within about 6 pixels; fitted controls, not depth checks.",
+      "porch": {
+        "anchors": [
+          [
+            0,
+            0,
+            30,
+            617
+          ],
+          [
+            15,
+            0,
+            265,
+            643
+          ],
+          [
+            0,
+            9.86,
+            30,
+            446
+          ],
+          [
+            15,
+            9.86,
+            265,
+            406
+          ]
+        ],
+        "marks": [
+          [
+            3.23,
+            8,
+            69,
+            475
+          ],
+          [
+            7.5,
+            8,
+            129,
+            470
+          ],
+          [
+            11.77,
+            8,
+            200,
+            459
+          ]
+        ]
+      },
+      "wall": {
+        "anchors": [
+          [
+            0,
+            10,
+            98,
+            451
+          ],
+          [
+            15,
+            10,
+            306,
+            436
+          ],
+          [
+            0,
+            26.4,
+            89,
+            208
+          ],
+          [
+            15,
+            26.4,
+            305,
+            106
+          ]
+        ],
+        "marks": [
+          [
+            3.2,
+            14.55,
+            130,
+            383
+          ],
+          [
+            7.5,
+            17.2,
+            183,
+            326
+          ],
+          [
+            11.8,
+            14.55,
+            250,
+            355
+          ],
+          [
+            17,
+            14.75,
+            340,
+            337
+          ],
+          [
+            17,
+            6.85,
+            341,
+            492
+          ],
+          [
+            7.95,
+            31.6,
+            187,
+            67
+          ]
+        ]
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:St_Francis_Xavier_Church,_Manhattan._c.1900_Postcard.jpg",
+      "sha256": "a90c667d567e85ea20446e4ab49b1ab1d7d6129c965c07812d1817e1cdb48879"
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT depths 0–8. Metres from ring[0] toward ring[1]; d normal into lot. Median elevation 9.88 m of 185 class 2 ground samples 0<x<26, −8<d<−1 (P10–90 9.77–9.97 m). Relative to viewer grade −0.68.",
+    "method": "Classes 1 and 2; robust soft L1, scale 0.10 m. Exclude floor(2d+0.1x) divisible by 5 for prediction. Report fitted training coefficients and median absolute errors on excluded strips. All held-out samples in these four patches within 0.50 m.",
+    "porch": "0.6<x<14.5, 0.75<d<3: h=9.86 m, 78 samples, 16 held out, error 0.159 m.",
+    "nave": "1.8<x<13.6, 8<d<34: h=31.024−0.704|x−8.036+0.0033d|, 710 samples, 125 held out, error 0.045 m.",
+    "aisles": "−3.8<x<−0.5 or 16<x<19.4, 8<d<34: h=20.235−0.286|x−7.6|, 397 samples, 83 held out, error 0.122 m.",
+    "transept": "−9.8<x<−0.5 or 16<x<25, 36<d<48: h=31.038−0.715|d−42.192|, 563 samples, 112 held out, error 0.055 m.",
+    "crest": "Two returns 35.37 and 35.50 m near (x,d)=(8,4.8), with smaller steps at 32–33 m. Sparse; not a fitted plane."
+  },
+  "caveats": [
+    "Historic view, not a survey of present openings, finishes or street furnishings. Date approximate; Commons gives circa 1900, not a precise exposure date.",
+    "Porch bases partially hidden; steps and door divisions estimated. Relief, cut stone and balusters simplified; figures, fence and lettering omitted.",
+    "Laser massing of rear and returns with simplified roof joins, not individually fitted side windows. Roof ridge and inset front centered separately."
+  ]
+}
