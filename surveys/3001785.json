@@ -1,0 +1,72 @@
+{
+  "bin": 3001785,
+  "address": "151 Willow Street, Brooklyn",
+  "tile": [4824, 6161],
+  "feature": 2418212460,
+  "ring": [
+    [1496, 4240],
+    [1489, 4257],
+    [1528, 4273],
+    [1535, 4255]
+  ],
+  "identity": "City record 3002350014: 151 WILLOW ST, two floors, 7.3 m. The bundled 8 m map part is the building, not the forecourt. The longer north neighbor (feature 142185420, 18 m) projects 11 m farther toward Willow Street. Construction year not inferred from the photo caption or assessment year.",
+  "photo": {
+    "url": "https://commons.wikimedia.org/wiki/File:151_Willow_Street_Brooklyn_Heights.jpg",
+    "credit": "Beyond My Ken",
+    "date": "2013-01-06",
+    "license": "CC BY-SA 4.0",
+    "size": [960, 780],
+    "sha256": "50b1c8df50c4f721d4442a4b963370a9d510c9d3366aec5806500bd15a6da8db",
+    "observed": "Facing the inset west front. Separate black door at right marked 151 with a small threshold, twin lights and transom. Center: six by four panels under a divided segmental fanlight; lanterns either side. Left: wavy grille. Four black round heads with thin muntins, toothed brick hoods, planted boxes and brackets. Five iron stars. Paired brackets divide the dark dentilled cornice into four panels.",
+    "frontControlsPx": [
+      [109, 71],
+      [823, 45],
+      [848, 722],
+      [78, 714]
+    ],
+    "reading": "Approximate planar rectification onto 8.321 × 7.47 m from cornice and feet, extrapolating the hidden left foot. Local metres above the threshold. Ground opening edges at springs [0.41,1.35], [2.68,5.44], [7.00,7.91]; springs ~3.00, 2.72, 2.98. Garage rail 2.41, door rail 2.23. Upper centers ~1.07, 3.13, 5.20, 7.23; ~0.95 wide. Flower boxes at ~4.12, sash meeting rails 4.96. Stars at ~3.55; cornice bed at 6.45.",
+    "checks": "Four crown pixels (193,193), (368,189), (548,184), (728,179) rectify to 5.936, 5.927, 5.928, 5.929 m; shared crown fit 5.94 m. At (448,437) the carriage crown reads 3.045 m vs 3.04 modeled. Internal agreement, not independent scale or depth checks."
+  },
+  "checkPhoto": {
+    "url": "https://commons.wikimedia.org/wiki/File:Brooklyn_Heights_Historic_District_138.JPG",
+    "credit": "Elisa.rolle",
+    "date": "2011-10-03",
+    "license": "CC BY-SA 3.0",
+    "size": [500, 747],
+    "sha256": "e1fb6b52adb18e17ed454cfb1b2bf3a0742bf14fd5426ab166c97389d75969ee",
+    "observed": "The three unobscured upper arches, central star, carriage door and narrow right door align with the numbered view. Long brick-paved drive, darker planted strip by the tall left wall, slightly raised path on right. Foliage masks the lower left bay. The flag and planting differ between views.",
+    "frontControlsPx": [
+      [134, 166],
+      [477, 198],
+      [482, 505],
+      [119, 500]
+    ],
+    "reading": "With the same scale and a hidden left corner, crowns (264,245), (351,248), (434,255) read 5.86, 5.95, 5.94 m; star (309,344) at (4.12,3.60) m. Right path begins at about x=6.09 by the building."
+  },
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT, depth 0–8",
+    "frame": "Metres from mapped street-left corner, x to street right, d perpendicular inward. Class 2 medians at x=0–8.32, d=−11 to −8 (outer court) and −3 to 0 (entry). Model y=−0.68 at sidewalk. Heights below relative to entry, except ground and entry elevations.",
+    "ground": 25.555,
+    "groundCount": 8,
+    "entry": 25.9,
+    "entryCount": 6,
+    "validation": "Class 1 only, open bounds [x0,x1,d0,d1]. Predict five equal depth strips in turn from the other four. Least squares elevation on d for the main plane, median for the lower roof. Refit all points. Last upper and first lower class 1 returns near d=11.71 and 11.82 within the same x limits. Across classes the break scatters by several decimetres; use one nominal step. Class 1 median 33.33 m for 11 returns across x=0–8.32, d=−0.55 to 0.30 supports the projecting cornice, not another setback. Tall roof to the north has median 43.50 m at x=−5 to −2, d=0–11.",
+    "main": {
+      "bounds": [0.65, 7.7, 0.6, 11],
+      "count": 45,
+      "height": 7.3494,
+      "slope": -0.05755,
+      "medianError": 0.018,
+      "withinHalfMetre": 45
+    },
+    "rear": {
+      "bounds": [0.65, 7.7, 12.2, 18.25],
+      "count": 39,
+      "height": 3.89,
+      "medianError": 0.09,
+      "withinHalfMetre": 35
+    },
+    "step": 11.76
+  },
+  "caveats": "The ground rises toward the house. Drive ends conservatively 10.4 m out, about 10 m short of the mapped road center. Court borders, fence spacing, shrubs and slope are approximations, not surveyed property lines. At x=5.3–8.32, d=−10.4 to −5.4, eight class 2 points at 25.32–25.58 m lie under widely scattered high returns. No mapped wall here: do not interpret these as an obstruction across the right path. Wall set to the mapped edge. Cornice depth, masonry texture, window and door recesses, grille, lanterns and obscured sill inferred. No date claim beyond the views. Side and rear openings unknown and not extrapolated. Rear edge heights scatter; no separate structure inferred from isolated high points."
+}

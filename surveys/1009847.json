@@ -1,0 +1,52 @@
+{
+  "bin": 1009847,
+  "address": "39 Commerce Street, Manhattan",
+  "tile": [4823, 6158],
+  "feature": 2496653160,
+  "ring": [[-303, -4311], [-298, -4297], [-281, -4304], [-287, -4318]],
+  "identity": "NYC BIN 1009847, BBL 1005840057, 39 COMMERCE STREET. Southern of the two detached 12 m parts in this map feature. From Commerce, No. 39 is on the right of the garden; No. 41 is not part of this fit.",
+  "photo": {
+    "url": "https://commons.wikimedia.org/wiki/File:Manhattan_-_39_Commerce_Street_01.jpg",
+    "credit": "Joe Mabel",
+    "date": "2025-10-20",
+    "license": "CC BY-SA 4.0",
+    "size": [500, 750],
+    "sha256": "75581d99ad88d78f4585bff61cc2417068f486ba6ec93898ce6f220d7e2e1d4b",
+    "observed": "From the garden end of the frontage. Three over three dark two-over-two sashes. Projecting brown sills and three recessed panels across each head, the centre raised above its wings. Black modillions below the pale grey shingled mansard. Two square-crowned dormers facing Commerce; much broader glazing under a shallow peak facing the garden. Far back on the otherwise plain garden return, a dark opening, a diagonal light edge and part of an upper window behind the tree. No door on Commerce.",
+    "frontControlsPx": [[245, 193], [450, 258], [462, 580], [247, 596]],
+    "reading": "Approximate planar rectification, bottom of cornice to estimated ground, 6.728 by 7.42 m. Pixel spans [left, right, head, sill] at mid-edges from left to right, lower row first. Centres 1.28, 3.37, 5.46 m, clear spans 0.96 m. Sills/heads 1.80/3.60 and 5.00/6.75 m. Absolute reprojection errors across 24 edges: median 1.03, maximum 3.21 px. The ground is partly hidden; 7.42 is an estimate below the sampled cornice lip.",
+    "spansPx": [[275, 311, 400, 496], [349, 378, 407, 496], [411, 436, 416, 497], [274, 308, 239, 325], [346, 375, 257, 342], [406, 430, 276, 355]],
+    "attic": "Dormer centres near (324,148) and (400,177) would read x 2.29 and 4.87 m on the wall. Shifted left to 2.07 and 4.66 for estimated projection towards this camera. Brow ends of garden dormer around (141,118) and (220,74); estimated 0.65–3.12 m along the return from the corner. Garden openings near x pixel 55 are about 6.8 m back on a 7.90 m return."
+  },
+  "details": [{
+    "url": "https://commons.wikimedia.org/wiki/File:Manhattan_-_39-41_Commerce_Street_01.jpg",
+    "credit": "Joe Mabel",
+    "date": "2025-10-20",
+    "license": "CC BY-SA 4.0",
+    "size": [960, 640],
+    "sha256": "b9113dde7f31e5d87da2ff025302ff0d6a20014e44b0f40d7ab6b547482b3902",
+    "observed": "No. 39 at right. Pale belt turns above basement lights. Open iron rail and planter along the street. Single column of lights set well back on the right return, including a low light and a partial dormer under foliage. Far right tree obscures the rear edge.",
+    "frontControlsPx": [[368, 204], [598, 97], [610, 611], [367, 590]],
+    "spansPx": [[389, 418, 392, 486], [452, 487, 383, 485], [528, 572, 365, 481], [390, 417, 229, 319], [453, 485, 203, 298], [526, 566, 171, 276]],
+    "check": "Projecting the same 24 edges in this second estimate: median absolute error 1.12, max 7.15 px at the partially hidden upper right head. Mapping right wall corners (598,97), (870,220), (893,583), (610,611) to 8.32 by 7.42 m places (816,478) at 5.61 m back, (800,96) at 5.77 m. Rear corners extrapolated; no independent scale."
+  }],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT, depths 0–8",
+    "frame": "Metres above local ground. x along Commerce street left to right, d perpendicular inward. Median class 2 ground for 0 < x < 6.73 and -4 < d < -1; range 5.74–5.96 m. Renderer sidewalk -0.68 m.",
+    "ground": 5.84,
+    "groundCount": 7,
+    "eave": 8.01,
+    "edge": "Six returns in 0.2 < x < 6.8, -0.5 < d < 0.6, 7 < height < 8.4, median 8.01 m. Ten at 9.8–10.5 m, median 10.105 m: compatible with dormer crowns, not a separate full terrace.",
+    "deck": {
+      "intercept": 10.848,
+      "xSlope": -0.01025,
+      "depthSlope": -0.04203,
+      "bounds": [0.8, 5.9, 1, 7.4],
+      "count": 88,
+      "medianError": 0.077,
+      "withinHalfMetre": 85
+    },
+    "validation": "Classes 1 and 17 as positions only. Of 115 returns strictly inside deck bounds [xmin,xmax,dmin,dmax], use 9 < height < 11.5 to isolate the principal roof from overhanging canopy and lower hits. Soft L1 plane, scale 0.06 m; omit each (2 floor(x) + floor(d)) mod 5 group in turn. Held-out errors are for this height band only. Including all 115 raises median error to 0.123 m, 85 within 0.5 m. The sample does not resolve roof edge setbacks. A separate class 17 reading inset by 0.8 m gives 16.48 m median elevation versus 16.47 here. The 12 class 2 points off the right return (within 2.5 m, extending about 1 m past either end) give 5.855 m."
+  },
+  "caveats": "Sash depth, lintel relief, brackets, slate joints, mansard pitch and dormer projections estimated. Front ironwork kept shallow to leave pavement. Low lights simplified at flat grade. Only the visible opening is suggested behind the garden wall, not a verified entrance or stair. Both garden gates and the wall are modeled once with 41 Commerce (BIN 1009848). No claim for the mostly hidden garden roof beyond its broad dormer, the triangular form behind the roofline (the higher mixed returns above the garden side do not align with this peak in the oblique view), or features on the unseen back."
+}

@@ -1,0 +1,154 @@
+{
+  "bin": 3001980,
+  "address": "76 Pierrepont Street, Brooklyn",
+  "tile": [
+    4824,
+    6161
+  ],
+  "feature": 142185420,
+  "ring": [
+    [
+      1785,
+      4551
+    ],
+    [
+      1767,
+      4544
+    ],
+    [
+      1754,
+      4579
+    ],
+    [
+      1764,
+      4582
+    ],
+    [
+      1764,
+      4584
+    ],
+    [
+      1765,
+      4585
+    ],
+    [
+      1764,
+      4588
+    ],
+    [
+      1767,
+      4589
+    ],
+    [
+      1772,
+      4587
+    ]
+  ],
+  "identity": "City lot 3002420033, four floors, record height 17.6 m. Straight 8.741 m street edge faces north-northeast. Pierrepont centerline is about 11.8 m out. The map's irregular projection is at the REAR. No. 80 (lot 3002420035, separate 19 m part) is to the viewer's left, with the dormers, broad windows and low entry. None of its bays transferred.",
+  "photo": {
+    "url": "https://commons.wikimedia.org/wiki/File:76_&_80_Pierrepont_Street.jpg",
+    "credit": "Beyond My Ken",
+    "date": "2013-01-27",
+    "license": "CC BY-SA 4.0",
+    "size": [
+      960,
+      985
+    ],
+    "sha256": "fb94a09709c9659f31a5482ca354c0ad2db0c49139444a8901c0269463cfc960",
+    "observed": "Right house. Two grilled basement lights flank a small light. At left a tall two-stage stoop with bulbous balusters and capped end piers, dark arch through the side of the landing, paired round columns and a recessed arched double door with split curved glazing and square lower panels. The square dark two-window oriel sits directly over the columns. A three-part opening above. Red brick with paired tall right sashes, brown bracketed lintels, small interstitial lights and a squat top tier cut into a heavy dark cornice.",
+    "frontControlsPx": [
+      [
+        420,
+        78
+      ],
+      [
+        884,
+        -29
+      ],
+      [
+        966,
+        972
+      ],
+      [
+        401,
+        951
+      ]
+    ],
+    "reading": "Estimated cornice ends and feet, including extension beyond frame, rectified to 8.741 × 15.6 m. Right axes ~5.19 and 7.64 m. Main sill/head pairs above pavement: 3.08/5.79, 7.18/9.42, 10.50/12.55, 13.20/14.45. Small lights near x 6.44 and (attic only) 3.17. Door and top triplet at x 2. Oriel face approximately (422,355)–(570,500); displaced left in perspective, not a separate axis. Its cap reads about 10 m in the scan (four class 1 returns at 9.88–10.11 m in x 0.9–3.55, depth −0.72 to −0.08).",
+    "checks": "Paired right opening centers in pixels from parlor up: (705,657)/(864.5,652.5), (696,416.5)/(844.5,400), (684.5,233)/(835,208), (685,109)/(824.5,83.5). Reprojected centers from rounded shared axes and sill/head pairs differ by 1.4–4.7 px. Internal alignment, not a withheld test. Estimated projection of posts at about 4.5 m compared with image and low returns near x 1 and 3.9, depth −4.2. Stoop reaches outside map building but stops about 1.5 m short of mapped footway line at 6.3 m."
+  },
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT, depth 0–8",
+    "frame": "Metres from first vertex. x toward street right, depth inward. Class 2 median in x 0–8.741, depth −7 to −3.5. Model sidewalk −0.68, all heights relative to ground.",
+    "ground": 26.33,
+    "groundCount": 16,
+    "validation": "Class 1, open rectangles [x0,x1,d0,d1]. Predict five equal depth bands in turn from the other four. Main profile linear between fixed depth knots, minimizing soft L1 (scale 0.05 m); rear surfaces use medians. Refit all samples. Knots selected after reviewing section; errors test heights conditional on that choice. Cornice median 15.60 (12 class 1, x 0.5–7.9, depth −0.32 to 0.45).",
+    "main": {
+      "bounds": [
+        0.75,
+        7.9,
+        1,
+        14.95
+      ],
+      "count": 99,
+      "profile": [
+        [
+          0,
+          15.827
+        ],
+        [
+          6.25,
+          16.324
+        ],
+        [
+          7.95,
+          16.999
+        ],
+        [
+          10.25,
+          16.112
+        ],
+        [
+          15.13,
+          15.838
+        ]
+      ],
+      "medianError": 0.068,
+      "withinHalfMetre": 98
+    },
+    "rearLeft": {
+      "bounds": [
+        0.5,
+        3.25,
+        15.46,
+        17.3
+      ],
+      "count": 7,
+      "height": 10.5,
+      "medianError": 0.03
+    },
+    "rearRight": {
+      "bounds": [
+        4.1,
+        7.9,
+        15.46,
+        16.5
+      ],
+      "count": 7,
+      "height": 10.31,
+      "medianError": 0.09
+    },
+    "tail": {
+      "bounds": [
+        1.48,
+        2.7,
+        17.85,
+        18.8
+      ],
+      "count": 2,
+      "height": 6.18,
+      "check": "No holdout. Nine class 1 or 17 returns in polygon beyond 17.84 m give median 6.15 m."
+    }
+  },
+  "caveats": "Single oblique view. Tree masks central piers, cars hide grade, upper right edge cropped. Depths, exact step count, side glazing, balusters, sash, small grilles, brick joints, color, lighting and fenced court inferred; position of treads not a scan fit. No present-day claim. Side and rear openings unknown. Roof step lines approximate, rear evidence sparse. High returns clustered at party walls not interpreted as independent floors or flues; ownership of chimney near left seam uncertain."
+}

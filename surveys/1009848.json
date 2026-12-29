@@ -1,0 +1,58 @@
+{
+  "bin": 1009848,
+  "address": "41 Commerce Street, Manhattan",
+  "bbl": 1005840058,
+  "tile": [4823, 6158],
+  "feature": 2496653160,
+  "ring": [[-315, -4344], [-310, -4331], [-294, -4337], [-299, -4350]],
+  "identity": "Barrow corner. The city BIN ring has the same edge vectors, two grid units farther north. Another part of this 132-ring feature, across the garden, is 39 Commerce (BIN 1009847). Use the map ring for placement.",
+  "photo": {
+    "url": "https://commons.wikimedia.org/wiki/File:Manhattan_-_41_Commerce_Street_02.jpg",
+    "credit": "Joe Mabel",
+    "date": "2025-10-20",
+    "license": "CC BY-SA 4.0",
+    "size": [500, 750],
+    "sha256": "b2d0d47c013e099bdaf6b21c8c6d79b9c16e0bf4912c18362d12f937ed2977e4",
+    "observed": "From the garden end. Red brick under a deep dark cornice with spaced blocks, steep gray courses turning the corner and a glimpse of dark roof-window trim. Two tiers of three black two-over-two sashes. The upper right jamb steps left from the one below. Projecting dark red sills and triple panels over the heads. Pale stone belt ends on a broad pier. Iron enclosure below the left pair only. Mostly blind brick return; a patch of dark recess under brick around (458,510) behind the shrub.",
+    "frontControlsPx": [[65.56,306.38],[281.46,223.32],[281.44,685.02],[45.52,655.50]],
+    "sillEndsAndHeadCentersPx": [
+      [[72,570],[100,570],[88,485]], [[134,570],[166,570],[152,478]], [[216,570],[256,570],[236,468]],
+      [[82,419],[109,414],[98,340]], [[140,405],[172,399],[156,321]], [[209,390],[246,384],null]
+    ]
+  },
+  "checkPhoto": {
+    "url": "https://commons.wikimedia.org/wiki/File:Manhattan_-_41_Commerce_Street_01.jpg",
+    "credit": "Joe Mabel",
+    "date": "2025-10-20",
+    "license": "CC BY-SA 4.0",
+    "size": [960, 640],
+    "sha256": "7aeb81ee2a5f52029c2a5190f27dbbb3fe40907d921636af95d30f3ffd5f9104",
+    "observed": "From Barrow. The gate numbered 41 is beyond all three bays. Two low dark openings behind the plants. Three relief tablets per lintel; lower tier also has a soldier course. Barrow has a continuous pale belt, one low opening, a tall recessed sash and a higher sill under leaves. Rear downpipe.",
+    "frontControlsPx": [[289.15,116.71],[648.68,158.07],[679.58,601.19],[294.92,633.71]],
+    "sillEndsAndHeadCentersPx": [
+      [[346,506],[409,505],[375,387]], [[469,501],[528,500],[495,388]], [[596,497],[646,495],[614,391]],
+      [[344,296],[402,299],[372,188]], null, [[568,306],[619,309],null]
+    ],
+    "barrowControlsPx": [[200,245],[291,124],[296,634],[200,603]],
+    "barrowReading": "Approximate 7.734 by 7.83 m plane from rear to front. Sill (218,501)-(228,499), head (218,425)-(229,420) imply x 2.0–3.0, y 2.13–3.64. Higher sill (219,361)-(230,351) near y 4.95. Low head (210,575)-(224,578) near y 0.63, shifted toward the rear."
+  },
+  "front": {
+    "centers": [[1.25,3.17,5.32],[1.25,3.17,5.05]],
+    "levels": [[1.79,3.57],[5.03,6.76]],
+    "width": 0.93,
+    "reading": "Per-image homographies, estimated eave ends then feet clockwise from upper left. Joint robust fit on a 6.304 by 7.83 m plane, free corners constrained near visible edges, common aperture width, shared axes except the right pair. Sill and head fit within about 3 px, not an independent check. Holding the right pair aligned misses the upper sill in both pictures by 6–13 px horizontally. Belt top not used in fit: at 1.08 m the right endpoint projects near (281,615) and (675,536), read near (281,613) and (678,536)."
+  },
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT, depths 0–8",
+    "frame": "Viewer metres from map street left: x toward garden, d perpendicular inward. Class 2 median at 0<x<6.304, -3<d<-0.3. All heights above that grade.",
+    "ground": 6.03,
+    "groundCount": 7,
+    "eave": 7.83,
+    "edge": "Median of 5 class 1 returns across front, -0.35<d<0.26 and 7.5<h<8.1; range 7.78–8.05. Classes 1 and 17 combined give the same median (10).",
+    "deck": [10.652,0.0335,-0.0437],
+    "deckCheck": "h = a + bx + cd, soft-L1 scale 0.06. Class 1, 0.6<x<5.9, 0.6<d<7.1 excluding x 1.9–4.25 at d<=4.35. Refit omitting each 1.3 m depth strip in turn: 28 predictions, median absolute error 0.042 m, 25 within 0.5 m. Including class 17: 71, 0.039 m, 67 within 0.5 m. Independent trimmed plane at centre gives 10.63 m. Not the 21 m returns on the rear boundary.",
+    "monitor": [3.201,-0.056,12.8,-0.031,1.743],
+    "monitorCheck": "Raised cluster modeled as two slopes: h = c + ed - f abs(x - a - bd), coefficients [a,b,c,e,f]. Classes 1 and 17, 1.95<x<4.25, 1.1<d<4.2, h>10.87. Soft-L1 scale 0.08, leave out each 0.62 m depth strip: 31 predictions, median absolute error 0.162 m, 26 within 0.5 m. Selected high returns only; profile plausible, ends and purpose unknown."
+  },
+  "caveats": "Eaves and feet partly hidden; no leaf-off view. Two front dormers inferred from trim and paired groups around 9.8–10.1 m near the street edge, not a reliable window count. Mansard margins, slate pattern, cap shapes and narrow Barrow stack (three edge returns near 11.45 m) estimated. Class 17 used as a sensitivity check and sparse shape evidence, not a building label. No claim about unseen roof windows. Barrow upper sash extrapolated from sill, garden recess extent and closure uncertain. Rear elevation unobserved; no mirrored entry. Reveal depths, sash profiles, stone joints, grilles, hedge, lighting and fence projection interpreted. Flat viewer grade. Garden wall and both dark gates interpreted from the oblique views, spanning the mapped gap to 39 Commerce. Pier widths, repairs, coping, overgrowth, number plates and the apron at the curb bend are estimates, not survey measurements."
+}

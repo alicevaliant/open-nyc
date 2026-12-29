@@ -35,6 +35,18 @@ export function streetCanopy(key, points) {
   }
   return outsideGardens(points)
 }
+// Crown widths are illustrative. The generic spread crosses the casements
+// at 75½ Bedford and the garden fronts at 39–41 Commerce. Keep the original
+// inventory positions and heights; fit only these three silhouettes.
+export function streetTree(key, x, y, z, height) {
+  const tree = { x, y, z, height }
+  if (key === '4823,6158') {
+    const at = (u, v) => x === Math.fround(u) && z === Math.fround(v)
+    if (at(-86.78, -1946.06) || at(-143.52, -1962.52) || at(-136.51, -1946.59)) tree.spread = 0.55
+  }
+  return tree
+}
+
 // Ignore overhead structure for walkers, not for aircraft. A box with no
 // horizontal faces at walking height needs its own solid footprint.
 const arch = project(-73.9971025, 40.7312347)

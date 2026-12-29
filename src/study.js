@@ -21,6 +21,24 @@ import { draw as house4043494 } from './house-4043494.js'
 import spec4043494 from '../surveys/4043494.json' with { type: 'json' }
 import { draw as house5042188 } from './house-5042188.js'
 import spec5042188 from '../surveys/5042188.json' with { type: 'json' }
+import { draw as house1009847 } from './house-1009847.js'
+import spec1009847 from '../surveys/1009847.json' with { type: 'json' }
+import { draw as house1009848 } from './house-1009848.js'
+import spec1009848 from '../surveys/1009848.json' with { type: 'json' }
+import { draw as house1009830 } from './house-1009830.js'
+import spec1009830 from '../surveys/1009830.json' with { type: 'json' }
+import { draw as house3001785 } from './house-3001785.js'
+import spec3001785 from '../surveys/3001785.json' with { type: 'json' }
+import { draw as house1009862 } from './house-1009862.js'
+import spec1009862 from '../surveys/1009862.json' with { type: 'json' }
+import { draw as house3001784 } from './house-3001784.js'
+import spec3001784 from '../surveys/3001784.json' with { type: 'json' }
+import { draw as house3001782 } from './house-3001782.js'
+import spec3001782 from '../surveys/3001782.json' with { type: 'json' }
+import { draw as house3001980 } from './house-3001980.js'
+import spec3001980 from '../surveys/3001980.json' with { type: 'json' }
+import { draw as house3001783 } from './house-3001783.js'
+import spec3001783 from '../surveys/3001783.json' with { type: 'json' }
 
 // An OFM feature may contain many buildings. Never transfer a survey to
 // another part, a buffered copy, or a different revision of the frontage.
@@ -31,6 +49,15 @@ const individual = [
   [spec1009860, house1009860],
   [spec4043494, house4043494],
   [spec5042188, house5042188],
+  [spec1009847, house1009847],
+  [spec1009848, house1009848],
+  [spec1009830, house1009830],
+  [spec3001785, house3001785],
+  [spec1009862, house1009862],
+  [spec3001784, house3001784],
+  [spec3001782, house3001782],
+  [spec3001980, house3001980],
+  [spec3001783, house3001783],
   [joralemonSpec, joralemon],
   [carriageSpec, carriage],
   [abingdonSpec, abingdon],

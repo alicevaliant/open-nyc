@@ -1,0 +1,44 @@
+{
+  "bin": 1009830,
+  "address": "75½ Bedford Street, Manhattan",
+  "tile": [4823, 6158],
+  "feature": 2496655530,
+  "ring": [[-189, -4289], [-192, -4295], [-216, -4284], [-214, -4279]],
+  "identity": "City BIN 1009830, BBL 1005840030, 75 1/2 BEDFORD STREET, three floors, 8.5 m. One 9 m OFM ring between Nos. 75 (1009831) and 77 (1009829). Mapped front 3.036 m, rear 2.437 m. The city outline is narrower at the front and displaced toward No. 77 by up to about a metre; use OFM for party lines, not as a surveyed width.",
+  "photo": {
+    "url": "https://commons.wikimedia.org/wiki/File:Edna_St._Vincent_Millay_home_1923%E2%80%9324.jpg",
+    "credit": "Sphilbrick",
+    "date": "2013-12-21",
+    "license": "CC BY-SA 3.0",
+    "size": [250, 608],
+    "sha256": "138aa2a623a5f20ff148d1929d32b509762f5d69bf5f5416ea63e1b5cec0e31b",
+    "observed": "Facing the narrow red brick front from Bedford. Three rises at each side of a short flat crest. Two broad upper openings with dark lintel edges, four steel casements apiece, eight by four lights overall. Smaller four-wide, six-high opening below, to the right of a recessed dark panelled door and lit lantern under one brown lintel. Round red plaque above door. Brick rowlock sills, hopper and dark leader at right; thin bars and circles along the front fence.",
+    "frontControlsPx": [[48, 68], [191, 40], [202, 540], [34, 537]],
+    "reading": "Approximate wall homography: outer shoulders and estimated feet behind railing to x 0 and 3.036 m, heights 8.533 and 0. Shoulder height chosen to send the middle of the cap (117,18) to 9.30 m. Left crests (68,52), (86,36), (105,20) read (0.44,8.79), (0.84,9.05), (1.25,9.31) m. Plaque centre (67,352) reads (0.56,3.02) m. Door head corners (44,386) and (93,386) give x 0.11–1.08 m.",
+    "openingsPx": [
+      [[68, 115], [169, 98], [171, 177], [67, 188]],
+      [[67, 252], [174, 242], [176, 324], [66, 330]],
+      [[105, 385], [179, 382], [181, 485], [106, 485]]
+    ],
+    "check": "Reprojecting fitted head/sill heights (7.47/5.98, 4.80/3.39, 2.43/0.815 m) at x pixels 118,120,120,120,122,122 gives signed vertical differences of -0.5,-0.1,+0.7,-0.2,-0.2,-0.05 px from midpoints marked at y 107,183,246,327,384,485. Consistency of the same view, not independent evidence of scale."
+  },
+  "details": [{
+    "url": "https://commons.wikimedia.org/wiki/File:Manhattan_-_west_side_of_Bedford_Street_south_from_Commerce_Street.jpg",
+    "credit": "Joe Mabel",
+    "date": "2025-10-20",
+    "license": "CC BY-SA 4.0",
+    "size": [960, 640],
+    "sha256": "279ae0b9eefc755a2ab32ffc08ef81b7e557e89bc628ab58f4ec46a8822ee42b",
+    "observed": "Oblique view from Commerce. The narrow strip between the tall black door and the white portal still shows the plaque, spanning lintel, deep left entrance, thin gridded windows, projecting brick sills and dark drain beside the white one. Foliage and trunk interrupt the upper wall and crown; car and pedestrian hide much of the fence and foot. Not confirmation of the 2013 gate pattern or door hardware."
+  }],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT, depths 0–8",
+    "frame": "Metres from mapped street left, x toward No. 77, d perpendicular inward. Median class 2 in -0.5 < x < 3.54 and -3.5 < d < -0.65, range 5.30–5.43 m. Heights above this local pavement; flat renderer sidewalk at -0.68 m.",
+    "ground": 5.34,
+    "groundCount": 8,
+    "deck": { "intercept": 8.329, "slope": 0.01008, "patch": [1.15, 2.65, 4.8, 8.4], "rise": 0.241, "count": 52, "medianError": 0.061, "withinHalfMetre": 48 },
+    "validation": "Class 1 or 17 positions, 1 < d < 11.65 and 0.08333d + 0.43 < x < 3.036 + 0.0339d - 0.65. Soft L1 regression (0.045 m scale) on 1, d and indicator of the central patch [x0,x1,d0,d1] containing 17 returns. Hold out each (floor(2d)+floor(2x)) mod 5 group in turn. Median absolute error 0.130 m without the patch. Restricting to overlap with the city outline leaves 38 returns, 0.244 m rise, 0.055 m median held-out error. Outline and patch extents fixed before validation. Broader check: 98 positions in the whole ring in elevation band 13.2–14.6 m, median 13.80 m, MAD 0.12. No decisive evidence for precise pitch.",
+    "crown": { "peak": 9.3, "step": 0.256, "reading": "Five returns above elevation 14.30 m in 0.4 < x < 2.6 and 0 < d < 0.95 fall at 8.97–9.27 m above grade. Use the rounded high point for the visible cap, not a deck height. The steps and exact anchor are inferred from the photograph and sparse edge sample." }
+  },
+  "caveats": "The narrow front magnifies errors in the party seams and in extrapolating through the railing to grade. Low central roof rise interpreted from clustered returns; its purpose and finish are unknown. High scattered or adjoining returns along the sides, just behind the crown and beyond the rear edge are not enough to reconstruct other roof features. Plain rear and party walls. Recesses, gate depth, step, brick bond, panel and lamp details, plaque relief, drain foot, glazing colour and illumination are estimates, not surveyed interiors or a claim about current finishes."
+}

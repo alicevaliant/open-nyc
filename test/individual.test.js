@@ -18,6 +18,15 @@ import house3002327 from '../surveys/3002327.json' with { type: 'json' }
 import house1009860 from '../surveys/1009860.json' with { type: 'json' }
 import house4043494 from '../surveys/4043494.json' with { type: 'json' }
 import house5042188 from '../surveys/5042188.json' with { type: 'json' }
+import house1009847 from '../surveys/1009847.json' with { type: 'json' }
+import house1009848 from '../surveys/1009848.json' with { type: 'json' }
+import house1009830 from '../surveys/1009830.json' with { type: 'json' }
+import house3001785 from '../surveys/3001785.json' with { type: 'json' }
+import house1009862 from '../surveys/1009862.json' with { type: 'json' }
+import house3001784 from '../surveys/3001784.json' with { type: 'json' }
+import house3001782 from '../surveys/3001782.json' with { type: 'json' }
+import house3001980 from '../surveys/3001980.json' with { type: 'json' }
+import house3001783 from '../surveys/3001783.json' with { type: 'json' }
 
 const read = (path) => gunzipSync(readFileSync(new URL(`../public/${path}.gz`, import.meta.url)))
 const sites = new Map([
@@ -26,6 +35,15 @@ const sites = new Map([
   [house1009860, 'grove-16'],
   [house4043494, 'armstrong-house'],
   [house5042188, 'austen-house'],
+  [house1009847, 'commerce-39'],
+  [house1009848, 'commerce-41'],
+  [house1009830, 'bedford-half'],
+  [house3001785, 'willow-151'],
+  [house1009862, 'bedford-95'],
+  [house3001784, 'willow-155'],
+  [house3001782, 'willow-159'],
+  [house3001980, 'pierrepont-76'],
+  [house3001783, 'willow-157'],
   [house, 'joralemon'],
   [carriage, 'carriage-house'],
   [hall, 'abingdon'],

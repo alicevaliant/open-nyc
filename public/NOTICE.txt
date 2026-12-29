@@ -539,6 +539,20 @@ references, not embedded images; individual links, fit limits and credits:
 - Alice Austen House: National Park Service, uploaded 14 January 2005,
   public domain; Elisa.rolle, 13 October 2014, CC BY-SA 4.0
   (surveys/5042188.json).
+- 39 and 41 Commerce Street, including the garden frontage: Joe Mabel,
+  20 October 2025, CC BY-SA 4.0 (surveys/1009847.json and 1009848.json).
+- 75½ Bedford Street: Sphilbrick, 21 December 2013, CC BY-SA 3.0; Joe Mabel,
+  20 October 2025, CC BY-SA 4.0 (surveys/1009830.json). At Commerce and
+  Bedford, three crown widths are illustrative; tree locations unchanged.
+- 95 Bedford Street: Beyond My Ken, 18 April 2015, two views, CC BY-SA 4.0
+  (surveys/1009862.json).
+- 151 Willow Street: Beyond My Ken, 6 January 2013, CC BY-SA 4.0;
+  Elisa.rolle, 3 October 2011, CC BY-SA 3.0 (surveys/3001785.json).
+- 155, 157 and 159 Willow Street: Beyond My Ken, 27 January 2013, CC BY-SA
+  4.0; R.scholz at English Wikipedia, 19 December 2006, CC BY-SA 3.0
+  (surveys/3001784.json, 3001783.json and 3001782.json).
+- 76 Pierrepont Street: Beyond My Ken, 27 January 2013, CC BY-SA 4.0
+  (surveys/3001980.json).
 Photographs above are on Wikimedia Commons unless otherwise noted.
 https://creativecommons.org/publicdomain/zero/1.0/
 https://creativecommons.org/licenses/by-sa/3.0/

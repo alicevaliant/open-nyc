@@ -1,0 +1,53 @@
+{
+  "bin": 1009862,
+  "address": "95 Bedford Street, Manhattan",
+  "tile": [4823, 6158],
+  "feature": 2496653440,
+  "ring": [[-271, -4471], [-277, -4486], [-336, -4463], [-330, -4447]],
+  "identity": "City lot 1005850024, four floors; the city record gives 1894. Not the taller apartments at 91 Bedford on lot 25. Short ends 6.33 and 35.06 m from the generalized Bedford Street centerline: use the east end, facing east-southeast. The apartments adjoin the left corner. On the right the gray wall faces a gap before the Grove houses, not a second street.",
+  "photo": {
+    "url": "https://commons.wikimedia.org/wiki/File:95_Bedford_Street.jpg",
+    "credit": "Beyond My Ken",
+    "date": "2015-04-18",
+    "license": "CC BY-SA 4.0",
+    "size": [500, 667],
+    "sha256": "0eb8d8f9e70ef5218148cab76de4767a14d485baef8594159093ed0575e6afa7",
+    "observed": "Narrow deep round-headed entrance and two wide shallow arches with dark paired leaves, glazed above. Small wall lights flank the entrance. Warm rendered base. Three by three tall paired steel lights in banded red brick, framed oblongs between floors, pale flared heads. Middle left casements meet at an angle. Relief frieze, brackets, dentils and a triangular crown with radiating ribs. Plain gray return visible at right.",
+    "frontControlsPx": [[146, 72], [367, -28], [424, 632], [99, 605]],
+    "openingsPx": [
+      [122, 473, 160, 605], [179, 459, 272, 615], [283, 453, 395, 625],
+      [146, 327, 182, 402], [222, 312, 262, 394], [309, 296, 358, 384],
+      [152, 218, 188, 285], [225, 197, 264, 269], [307, 173, 349, 251],
+      [161, 125, 193, 184], [229, 99, 264, 164], [305, 69, 342, 142]
+    ],
+    "reading": "Approximate planar rectification to 7.312 × 15.85 m, estimated cornice endpoints (right extrapolated) and wall feet. Boxes at edge midpoints, left/top/right/bottom. Arch centers ~1.07, 3.28, 5.80; spring marks (126,494), (180,485), (283,483) at 2.49, 2.65, 2.61. Upper centers ~1.42, 3.68, 5.92; sills ~4.64, 7.84, 10.95; heads ~6.68, 9.94, 13.15 m. Crest near (238,1) projects to ~17.05; prefer the scan over this clipped and projecting detail.",
+    "check": "Vertical offsets from lines through the outer marks: (117,406) to (399,374) at (248,393) +1.87 px; (146,329) to (354,291) at (240,312) +0.17; (155,219) to (346,168) at (240,198) +1.70. Collinearity only, not a metric check. Reprojecting the modeled aperture bounds at four edge midpoints per opening into the same photo gives median absolute offset 0.68 px, maximum 3.73 px (upper left sill), an in-sample alignment check."
+  },
+  "detail": {
+    "url": "https://commons.wikimedia.org/wiki/File:95_Bedford_Street_detail.jpg",
+    "credit": "Beyond My Ken",
+    "date": "2015-04-18",
+    "license": "CC BY-SA 4.0",
+    "size": [960, 720],
+    "sha256": "3c721a4e8ec3eba5e19fbc710dc70d44ab0942096744d65156d8a7de632ed11b",
+    "observed": "Twin scrolls over the very narrow pier between broad arches, not centered on the facade. Raised J. GOEBEL & CO. and EST. 1865 (company, not building date). Shield with three tapered vessels, two clusters of beads and mirrored leaf curls. In detail pixels: scroll ends x 13–918, lettering x 117–821, date ribbon x 298–660, shield x 395–557. Main view maps the relief from ~x 3.1–5.94, y 3.3–4.28 m."
+  },
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT, levels 0–8",
+    "frame": "Metres from street left, x to right, d perpendicular inward. Heights above median class 2 pavement in 0 < x < 7.31, -1 < d < 0 (6.13–6.22). Extending the strip out to 12 m mixes the street with the sidewalk and lowers the median to 6.09 (48 points).",
+    "ground": 6.2,
+    "groundCount": 5,
+    "cornice": 15.85,
+    "crest": 16.71,
+    "edgeCheck": "Classes 1 and 17: 12 returns above 21.7 in -1 < d < 0 and x 0.1–2 or 5–7.31 give median 22.05 absolute. Central high pair at x 3.53 and 3.67 reach 22.89 and 22.91.",
+    "validation": "Open bounds [x0,x1,d0,d1]. Five equal depth strips, withhold each in turn, then refit all. Class 1 only on front (median pairwise slope over baselines >=1 m and median intercept) and rear (median). With class 17 added, front gives slope -0.0458, intercept 15.032 and 186/188 within 0.5 m. Rear-right high clutter unresolved: only the left strip constrains the rear plane. Three small mid-depth samples use both classes and medians; exploratory support, not a validation of step edges.",
+    "front": { "bounds": [1.95, 6.8, 1.1, 15], "height": 15.009, "slope": -0.0446, "count": 51, "medianError": 0.05, "withinHalfMetreCount": 50 },
+    "rear": { "bounds": [0.8, 3.45, 19, 27.4], "height": 14.15, "count": 28, "medianError": 0.108, "withinHalfMetreCount": 23 },
+    "crossing": [
+      { "bounds": [0.3, 1.75, 15.6, 18.4], "height": 13.915, "count": 12, "medianError": 0.07, "withinHalfMetreCount": 11 },
+      { "bounds": [2, 3.6, 15.9, 18.2], "height": 10.255, "count": 8, "medianError": 0.14, "withinHalfMetreCount": 8 },
+      { "bounds": [4, 6, 16, 18.15], "height": 7.74, "count": 17, "medianError": 0.115, "withinHalfMetreCount": 15 }
+    ]
+  },
+  "caveats": "Both views from one 2015 session. Branches mask the right bays; cap partly out of frame. Finishes, relief profiles, sash angle, frame divisions, recesses and lamp depths estimated. Do not extend the low screen on the right onto the next lot. Blind returns beyond the visible wall, inferred roof finishes, coping and break lines. Low transverse cut interpreted as stepped surfaces at depths 15.55–18.45, not proof of use or a particular enclosure. Raised left mass at d 6.3–9.7 follows a cluster rising from ~15.8 to ~16.9; shape uncertain. High points tight against the taller neighbor near d 1–2 cannot be assigned safely. No rear or roof photograph. Flat viewer grade."
+}

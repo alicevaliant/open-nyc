@@ -5,7 +5,7 @@ import { cameraFrustum, districts } from './culling.js'
 import { shell } from './shell.js'
 import { streetShadows } from './occlusion.js'
 import { maxTiles } from './budget.js'
-import { streetCanopy } from './blocks.js'
+import { streetCanopy, streetTree } from './blocks.js'
 import { bindBays } from './road-layout.js'
 import { grove } from './grove.js'
 import { bundled } from './data.js'
@@ -74,7 +74,7 @@ export function stream(scene, material, onChange, localOnly = false) {
         objects[0].userData.crowns = points
         const trees = []
         for (let i = 0; i < points.length; i += 4)
-          trees.push({ x: points[i], y: points[i + 1], z: points[i + 2], height: points[i + 3] })
+          trees.push(streetTree(key, points[i], points[i + 1], points[i + 2], points[i + 3]))
         display(objects[0]).add(grove(trees, leaf, material.uniforms))
       }
       objects[0].userData.roads = batches[0].roads

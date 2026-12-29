@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { ORIGIN, TILE, project, rad } from '../src/geo.js'
-import { districts, streetCanopy, walkSurface } from '../src/blocks.js'
+import { districts, streetCanopy, streetTree, walkSurface } from '../src/blocks.js'
 import { washington } from '../src/washington.js'
 import { broadwayEl } from '../src/broadway-el.js'
 import { wonderville } from '../src/wonderville.js'
@@ -13,6 +13,16 @@ const tileBounds = (key) => {
     z = (ty - ORIGIN[1]) * TILE
   return { x, z, X: x + TILE, Z: z + TILE }
 }
+
+test('Village crown adjustments preserve the inventory and stop at the next trunk', () => {
+  const tree = (x, z, height) => streetTree('4823,6158', Math.fround(x), -0.9, Math.fround(z), height)
+  for (const [x, z, h] of [[-86.78, -1946.06, 12], [-143.52, -1962.52, 11], [-136.51, -1946.59, 11]]) {
+    assert.deepEqual(tree(x, z, h), {
+      x: Math.fround(x), y: -0.9, z: Math.fround(z), height: h, spread: 0.55,
+    })
+  }
+  assert.equal(tree(-82.37, -1935.93, 11).spread, undefined)
+})
 
 const wells = washington().trees
 const inventory = (area) =>

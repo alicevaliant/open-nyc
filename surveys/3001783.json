@@ -1,0 +1,94 @@
+{
+  "bin": 3001783,
+  "address": "157 Willow Street, Brooklyn",
+  "tile": [4824, 6161],
+  "feature": 2418209790,
+  "ring": [
+    [1464, 4282],
+    [1457, 4297],
+    [1484, 4309],
+    [1488, 4299],
+    [1493, 4301],
+    [1495, 4296]
+  ],
+  "identity": "BBL 3002350011. Local record: 1826, 2.75 floors. The city chain starts at (1490,4292), also the first vertex of 155. Follow the deltas: the front passes from (1457,4295) via (1461,4287) to (1463,4280), between the two neighbors. The mapped chain has the same short wing on the north and matches one part of the shared 14 m feature, not the longer extension at 155.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:155-159_Willow_Street.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2013-01-27",
+      "license": "CC BY-SA 4.0",
+      "size": [960, 681],
+      "sha256": "008fcccc762dc03cb76998e726e75c4d322629409db3f27134e0e80fe89cf351",
+      "observed": "The middle brick front, looking along Willow from the 159 end. The joint at right has a black pipe; the taller three-tier neighbor begins immediately beyond. Two dark gables with arched lights and seamed cheeks, standing seams on the pitch, a bracketed eave and three upper sashes. Tree and cars hide much of the center and the flight. Numbering from the group caption, not its 1829 construction date.",
+      "frontControlsPx": [
+        [230, 285],
+        [495, 219],
+        [480, 647],
+        [208, 654]
+      ],
+      "railMarksPx": [
+        [437, 547],
+        [283, 383],
+        [440, 355]
+      ],
+      "railErrorPx": [-1.83, -0.91, -1.85],
+      "order": "Right parlor, upper left and upper right. The other two marks are obscured."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Willow_Street_Brooklyn_Heights_2006.jpg",
+      "credit": "R.scholz at the English-language Wikipedia",
+      "date": "2006-12-19",
+      "license": "CC BY-SA 3.0",
+      "size": [500, 667],
+      "sha256": "2c65c41ca26315c5c6e3414c99b48282efddf32f8c9f2bea89beeb3e6e12a487",
+      "observed": "The middle flight seen from the side. Projecting pale nosings, dark opening under the landing, slender iron with rings, openwork post and low fence, rounded planting. Dark paneled door between shafts below a rectangular overlight. Five-part lintels, six-over-six lights, two deep window boxes with diagonal brackets. A wreath, ribbon and swags in this December view are not treated as permanent. The right gable is cropped.",
+      "frontControlsPx": [
+        [150, 165],
+        [356, 20],
+        [367, 467],
+        [144, 476]
+      ],
+      "railMarksPx": [
+        [246, 376],
+        [321, 362],
+        [190, 231],
+        [245, 205],
+        [316, 169]
+      ],
+      "railErrorPx": [0.91, -0.74, 1.69, -0.65, -1.24],
+      "order": "Parlor left to right, then upper left to right."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT, depths 0–8",
+    "frame": "Metres along the 7.492 m mapped front from the left (x) and perpendicular inward (d). Heights above median class 2 at 0 < x < 7.492 and −5.5 < d < −2.9. Widening to d < −1 gives 24.945 m. The viewer sidewalk is flat at −0.68.",
+    "ground": 24.92,
+    "groundCount": 5,
+    "openings": [
+      [0.36, 1.43, 2.2, 4.66],
+      [3.43, 2.26, 4.65, 4.37],
+      [5.68, 2.26, 6.9, 4.37],
+      [1.23, 5.91, 2.45, 7.97],
+      [3.45, 5.91, 4.67, 7.97],
+      [5.67, 5.91, 6.89, 7.97]
+    ],
+    "photo": "Wall-plane homography from frontControlsPx clockwise from upper left, using 9.30 m at the gutter and 1.43 m at the landing, between the party seams. The wall behind the gutter and the ends of the landing line are estimated. Openings [left, sill, right, head] in metres, starting with the door, then the five sash in 2006 order. Parlor sills concealed by boxes. At each railMarksPx column take the median of the darkest rows over ±8 columns in a 21-pixel-high search around the visible rail. Errors are predicted meeting rail y minus observed y, projecting onto the wall, not into the reveal. Both views guided a 4 cm lowering of the windows; these are fit residuals, not holdouts.",
+    "profile": [
+      [0, 9.302],
+      [4.75, 13.108],
+      [6.62, 13.612],
+      [8.65, 12.874]
+    ],
+    "rearSlope": -0.806,
+    "wing": 4.715,
+    "validation": "Class 1 and 17 heights. Continuous regression on d with slope changes at 4.75, 6.62 and 8.65 m (chosen from depth strips), soft L1 scale 0.10 m. Use 0.65 < x < 6.95, 0.05 < d < 13.1. Exclude dormer strips x 1.58–3.38 and 4.52–6.33 at d < 2.7 and raised patches x 3.12–4.25 and 5.28–6.48 at d > 10.3. Refit withholding each floor(2d) mod 5 in turn: median absolute error 0.120 m; 226/242 within 0.50 m. Includes low returns near the back; breaks not independently validated. Class 1 only gives 13.605 at the ridge but 9.645 at d=0; 13 near-eave points (same x, |d| < 0.2, 8.8 < h < 10) have median 9.45.",
+    "frontGables": [2.58, 5.43],
+    "relief": "Over the first pitch, 0.18 < d < 2.2, h > 11.21, x 1.50–3.36 and 4.50–6.36, the two 11.749 m peaks with 0.5625 cross slopes give in-sample median absolute errors 0.076 and 0.049 m (9 each). On the back pitch two high patches at d 10.5–12.65, x 3.15–4.18 and 5.31–6.37: medians 11.58, 11.49 m (7 and 10 returns, latter includes two low outliers). Short north wing at d 13.25–15.33 and x 0.25–2.17: median 4.715 m, median absolute deviation 0.11 m (10).",
+    "party": "Edge clusters above 14 m near d 3 and 12.8 on the left and 3.3 and 9.5 on the right correspond to the stacks already drawn on 155 and 159. No additional stack here. The left rainpipe belongs to the 155 model. Keep the mapped side walls; a sliver up to 0.14 m to 159 comes from different rounding of the long side.",
+    "stoop": "At d −0.94, −0.94 and −0.47 the class 17 returns at x 1.34, 1.68 and 1.84 are 1.37, 1.38 and 1.44 m. Eight inferred rises to 1.43 m, 0.945 m landing to the lip, 0.252 m run. Median absolute error 0.05 m against 11 class 1 and 17 returns at x 0.68–2.20, d −2.9 to −0.2 and h −0.1 to 1.6. The lowest treads are obscured in the photograph.",
+    "ridgeCheck": "Two straight pitches alone intersect about 6.6 m back at elevation 38.9 m. Prefer the shallower slopes either side of the crown: 10 class 1 and 17 samples with 6.45 < d < 6.95 and 0.6 < x < 6.9 give median elevation 38.54 against the fitted peak 38.532.",
+    "mesh": "At all 257 class 1 and 17 returns over 0.65 m inside the six-vertex polygon, compare the highest packed roof triangle (kind 5) with the measured height. In-sample median absolute error 0.113 m; 249 within half a metre, retaining low returns near the rear eave. Checks profile and roofs of projections, not flashings or brickwork."
+  },
+  "caveats": "Historic winter views, neither straight-on. Recesses, overlight pattern, hardware, trim profiles, base, planting and ironwork interpreted, not precise measurements. No rear photograph: raised patches are simplified hoods without lights; the wing, returns and rear are plain. Sparse extra height near x 3.5 on the ridge is unresolved."
+}

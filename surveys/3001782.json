@@ -1,0 +1,48 @@
+{
+  "bin": 3001782,
+  "address": "159 Willow Street, Brooklyn",
+  "tile": [4824, 6161],
+  "feature": 33437190,
+  "ring": [
+    [1457, 4297],
+    [1451, 4312],
+    [1486, 4327],
+    [1492, 4313]
+  ],
+  "identity": "BBL 3002350010. The city footprint deltas give the Willow edge (1457,4295) to (1451,4309); the bundled part starts two grid units farther south and joins 157 at (1457,4297). Southern end of the row, on the right in the named view. Three recorded floors and a full third tier, unlike the two dormered neighbors. Local year 1826 differs from the group caption's 1829; neither is a measurement of the visible additions.",
+  "photo": {
+    "url": "https://commons.wikimedia.org/wiki/File:155-159_Willow_Street.jpg",
+    "credit": "Beyond My Ken",
+    "date": "2013-01-27",
+    "license": "CC BY-SA 4.0",
+    "size": [960, 681],
+    "sha256": "008fcccc762dc03cb76998e726e75c4d322629409db3f27134e0e80fe89cf351",
+    "observed": "Oblique from the south. Three rows under a deep dark dentilled cornice. Short divided lights over tall six-over-six sash. Low-relief paneled lintels, separate brown sills, black pipe near the right corner. Raised doorway set left of the upper axis, two windows and a planted box on brackets. Dark opening below the center bay. A narrow dark slit in the largely blind brick return. The cars hide the steps and grade; foliage covers the lower right and the cornice runs out of frame.",
+    "frontControlsPx": [[505,109],[887,0],[923,647],[490,644]],
+    "reading": "Rectify between projected cornice bed at 11.90 m and stoop line at 1.52 m across the mapped width 7.312 m. Right ends estimated through the crop and ivy, left edge on the pipe seam. Door edges approximately 0.32–2.09 m at the head, top 4.60 m; upper axes 1.61, 3.68, 5.82 m. Top sash at 9.38–11.02 m, middle 5.96–8.21 m; parlor heads ~4.38 m. Sills of lower lights inferred from meeting rails and boxes.",
+    "checks": "Meeting rails at (686,533),(817,527) rectify to 3.32,3.32 m; (575,335),(682,314),(804,293) to 7.00,7.08,7.11 m; (575,175),(681,150),(801,114) to 10.13,10.12,10.25 m. Modeled 3.34,7.065,10.20 m. Consistency checks on the same approximate scale, not independent depths."
+  },
+  "checkPhoto": {
+    "url": "https://commons.wikimedia.org/wiki/File:Willow_Street_Brooklyn_Heights_2006.jpg",
+    "credit": "R.scholz at the English-language Wikipedia",
+    "date": "2006-12-19",
+    "license": "CC BY-SA 3.0",
+    "size": [500, 667],
+    "sha256": "2c65c41ca26315c5c6e3414c99b48282efddf32f8c9f2bea89beeb3e6e12a487",
+    "observed": "Nearest flight on the right: eight risers including the landing, heavy nosings, thin black pickets, square openwork newels and a low fence. Dark columns below an overlight with elongated oval tracery, paneled door recessed behind them. Light urn on the landing, ivy and a winter wreath; not evidence of current planting. The view crops the rest of 159. Numbering from the 2013 view rather than the early broad caption."
+  },
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT, depths 0–8",
+    "frame": "Metres from the left end of the mapped Willow wall; x to the right, d perpendicular inward. Class 2 median in 0 < x < 7.312, −5.5 < d < −2.9. Relative heights above this pavement, flattened to −0.68 in the viewer.",
+    "ground": 24.57,
+    "groundCount": 9,
+    "profile": [[0,11.9],[6.55,14.021],[8.8,13.149],[13.05,9.885]],
+    "cornice": 12.71,
+    "rearLeft": 7.98,
+    "rearRight": 5.915,
+    "validation": "Class 1. Refit withholding each group floor(2d) mod 5 in turn, then fit all. Continuous regression on 1, d, max(d−6.55,0), max(d−8.8,0) with soft L1 scale 0.1 m, 0.9 < x < 6.65, 0.6 < d < 13.05. 57 held-out errors, median absolute 0.130 m, 54 within 0.5 m; max 1.29 m on the raised rear strip. Fixed breaks chosen from the depth profile, not validated independently. Including class 17 gives ridge 13.97 m. Cornice from 9 class 1 returns over 12 m within 0.3 m of the front line. Two rear medians at 13.15 < d < 17.1: x 0.9–2.9 (11 returns, median error 0.120 m), x 3.15–6.03 (12, 0.068 m), all within 0.5 m.",
+    "sensitivity": "A separate fit including classes 1 and 17 puts the ridge near absolute 38.52 m and the lower roofs at 32.55 m and 30.49 m. The adopted absolute heights are 38.59, 32.55 and 30.49 m. The median of classes 2 and 18 in the inner strip (13 returns, 0 < x < 7.312, −3.6 < d < −1) is 24.81 m, 0.24 m above the chosen pavement. This inner strip intersects the flight and planted court, not the open sidewalk.",
+    "relief": "Classes 1 and 17 used as positions, not building labels. Two short high patches above 11.55 m on the back pitch (d 10.8–12.8, x 3.5–4.6 and 5.55–6.5) have medians 11.88 and 11.90 m (7 and 5 points). Edge clusters over 14.35 m near depths 3 and 9 m suggest stacks: left ~15.58 and 15.32 m, right ~15.30 and 14.96 m. The back left cluster is class 17 only on this side of the seam. Stoop support: heights 1.57 and 1.60 m at (1.63,−0.71) and (1.09,−0.87), falling to 0.26 m at (1.50,−2.59)."
+  },
+  "caveats": "Neither photograph shows the rear. The break at 13.05 m, transverse step at x 3.04 m, shed forms, stack caps and roof finishes are interpretations, not observed joinery. Rear-right edge returns include lows and a small higher patch not resolved as a separate structure. The end-wall slit is interpreted as a vent; depth along that wall uncertain. Basement extent, garden depth, ironwork, relief, sash recesses and glazing inferred. No claim of present condition. The fence ends 3.24 m from the wall, well inside the mapped footway centerline about 6.6 m out."
+}
