@@ -54,3 +54,43 @@ inferred surfaces and interiors in Illustrated mode, out of survey records.
 - Toggle **V** in place. Geometry, building selection and walking surfaces must
   stay unchanged. Compare frame times on the same device after loading settles.
   Record the visible gain, any regressions and the cost alongside the frame pair.
+
+## Tried on 29 December 2026
+
+Branch `street-polish`, against `d187593` at matched poses. Every picture and
+timing came from a CPU renderer, so what it costs on a GPU is **not measured yet**.
+
+**Curb.** The lip now adds a little skylight instead of multiplying contrast, so it
+shows in shade and cannot blow out in sun. The gain was judged by eye: a luminance
+script measured almost no change.
+
+**Glass.** Ordinary bays and doors open onto a shallow room worked out in
+[one ray test](../src/shop-depth.js), with no extra geometry or texture. Reflections
+strengthen along the street while the display stays put. Fitted entrances and
+modeled bays are untouched. What is on the shelves is illustration.
+
+**After dark.** Ordinary shops light the sidewalk through the existing light map. Lit
+windows upstairs have rooms behind them. [Far windows](../src/far-lights.js) gather
+into groups about two pixels wide and held still through a slow turn. At sunset a few
+panes catch the sun. **After rain** draws the street a second time from
+[beneath the pavement](../src/reflections.js) for its reflections.
+
+Geometry view on Fresh Pond Road came out identical, pixel for pixel. By day only the
+curb changed on Suydam Street and Sylvan Terrace. Selection still works at night and
+in the rain. Phone frames were checked for the curb, the harbor and the rain, not for
+every change.
+
+Median milliseconds per frame, 1440 × 900, CPU renderer, two runs each:
+
+| View | Before | After |
+| --- | ---: | ---: |
+| Fresh Pond Road, day | 922 | 1034 |
+| Fresh Pond Road, night | 936 | 1221 |
+| Fresh Pond Road, after rain | – | 384 + 1162 |
+| Harbor, day | 492 | 634 |
+| Harbor, night | 510 | 680 |
+
+In the rain the first number is the reflection and the second the street. Nothing
+visible changes from the harbor by day. The extra time there is code that is present
+but idle, which this renderer still pays for. Measure on a GPU before deciding whether
+it matters.
