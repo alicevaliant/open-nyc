@@ -5,25 +5,38 @@ import { rowHouse } from './row-house.js'
 import terrace from './studies/sylvan-roofs.json' with { type: 'json' }
 import { lettering } from './lettering.js'
 import library from './studies/1061938.json' with { type: 'json' }
+import { draw as joralemon } from './joralemon.js'
+import joralemonSpec from '../surveys/3002219.json' with { type: 'json' }
+import { draw as carriage } from './carriage.js'
+import carriageSpec from '../surveys/3002222.json' with { type: 'json' }
+import { draw as abingdon } from './abingdon.js'
+import abingdonSpec from '../surveys/1011370.json' with { type: 'json' }
 
 // An OFM feature may contain many buildings. Never transfer a survey to
 // another part, a buffered copy, or a different revision of the frontage.
 const byTile = new Map()
-for (const spec of [library, ...terrace]) {
+const individual = [
+  [joralemonSpec, joralemon],
+  [carriageSpec, carriage],
+  [abingdonSpec, abingdon],
+]
+const drawing = new Map(individual.map(([spec, draw]) => [spec.bin, draw]))
+for (const spec of [library, ...terrace, ...individual.map(([spec]) => spec)]) {
   const key = spec.tile.join(',')
   if (!byTile.has(key)) byTile.set(key, new Map())
   byTile.get(key).set(spec.bin, spec)
 }
+const openings = new Map([fifth, hudson].map((site) => [site.tile, openingStudy(site)]))
 export function studiesFor(key) {
-  if (key === fifth.tile) return openingStudy(fifth)
-  if (key === hudson.tile) return openingStudy(hudson)
+  const opening = openings.get(key)
   if (key === '4824,6156' || key === '4825,6156') return circleStudies(...key.split(',').map(Number))
   const local = byTile.get(key)
-  if (!local) return
+  if (!local) return opening
   const [tx, ty] = key.split(',').map(Number)
   return (feature, rings, bin) => {
     const spec = local.get(bin)
-    if (!spec || feature.id !== spec.feature || feature.extent !== 4096 || rings.length !== 1) return
+    if (!spec) return opening?.(feature, rings, bin)
+    if (feature.id !== spec.feature || feature.extent !== 4096 || rings.length !== 1) return
     const points = rings[0].slice(0, -1)
     if (points.length !== spec.ring.length) return
     const match = (p, [x, z]) =>
@@ -38,6 +51,8 @@ export function studiesFor(key) {
 }
 
 export function drawStudy(m, spec) {
+  const draw = drawing.get(spec.bin)
+  if (draw) return draw(m, spec)
   if (spec.fit?.rearHeight != null) return rowHouse(m, spec)
   // The library photo constrains just the street plane. Carry the laser profile
   // back along both mapped side walls, interpolating the small taper of the lot.

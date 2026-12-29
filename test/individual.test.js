@@ -1,0 +1,94 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { gunzipSync } from 'node:zlib'
+import { BufferGeometry, BufferAttribute } from 'three'
+import { Batch, buildLayers, decode } from '../src/tiles.js'
+import { footprintIndex, tileMatcher } from '../src/records.js'
+import { partition } from '../src/districts.js'
+import { drawStudy, studiesFor } from '../src/study.js'
+import { applySelection } from '../src/block.js'
+import { TILE, ORIGIN, unlisted } from '../src/geo.js'
+import { indexSurface } from '../src/surfaces.js'
+import house from '../surveys/3002219.json' with { type: 'json' }
+import carriage from '../surveys/3002222.json' with { type: 'json' }
+import hall from '../surveys/1011370.json' with { type: 'json' }
+
+const read = (path) => gunzipSync(readFileSync(new URL(`../public/${path}.gz`, import.meta.url)))
+const sites = new Map([
+  [house, 'joralemon'],
+  [carriage, 'carriage-house'],
+  [hall, 'abingdon'],
+])
+
+test('each new street study replaces exactly one matched map part, including on a shared tile', () => {
+  const rows = ['nyc', 'districts'].flatMap((k) => JSON.parse(read(`records/${k}`)))
+  const { cells } = footprintIndex(rows)
+  const seen = []
+  for (const key of new Set([...sites.keys()].map((s) => s.tile.join(',')))) {
+    const [x, y] = key.split(',').map(Number)
+    const extra =
+      x === 4824 ? footprintIndex(JSON.parse(read(`records/bins/${x}-${y}`))).cells : undefined
+    const layers = decode(read(`harbor/14-${x}-${y}`))
+    const batches = buildLayers(layers, x, y, tileMatcher(cells, x, y, extra), null, null, {
+      study: studiesFor(key),
+    })
+    for (const batch of batches.filter((b) => b.studies)) {
+      partition(batch, (x - ORIGIN[0]) * TILE, (y - ORIGIN[1]) * TILE)
+      const { position, index, detail, buildings, studies } = batch
+      const g = new BufferGeometry()
+      g.userData = { buildings, studies }
+      g.setIndex(new BufferAttribute(index, 1))
+      g.setAttribute('detail', new BufferAttribute(detail, 3))
+      const original = index.slice()
+      for (const { slot, count } of studies) {
+        const [, , first, end, bin] = buildings.slice(slot, slot + 5)
+        if (!bin) continue // The merged shop shell is checked separately.
+        const entry = [...sites].find(([s]) => s.bin === bin)
+        assert.ok(entry)
+        seen.push(bin)
+        const split = first + count
+        const stop = unlisted.find((p) => p.walk === entry[1])
+        const sample = indexSurface(position, original.subarray(split, end))
+        assert.equal(sample(stop.x, stop.z, -2), -2)
+        assert.ok(count > 0 && end - split > 0 && end - split <= 36000)
+        for (const illustrated of [true, false, true]) {
+          applySelection(g, null, null, illustrated)
+          const expected = original.slice(first, end)
+          if (illustrated) expected.fill(0, 0, count)
+          else expected.fill(0, count)
+          assert.deepEqual(index.slice(first, end), expected)
+        }
+      }
+    }
+  }
+  assert.deepEqual(seen.sort(), [1011370, 3002219, 3002222])
+})
+
+test('135 Joralemon: two dormers above the pitched roof, not a third floor; porch and stair stand clear', () => {
+  const mesh = new Batch()
+  drawStudy(mesh, house)
+  const { position, index, detail } = mesh.pack()
+  assert.ok(position.every(Number.isFinite) && detail.every(Number.isFinite))
+  const local = position.slice(),
+    span = Math.hypot(16, 3)
+  for (let i = 0; i < local.length; i += 3) {
+    const dx = position[i] - (1812 * TILE) / 4096,
+      dz = position[i + 2] - (5120 * TILE) / 4096
+    const x = (16 * dx + 3 * dz) / span,
+      out = (16 * dz - 3 * dx) / span,
+      h = position[i + 1] + 0.68
+    local.set([x, h, out], i)
+    assert.ok(h < 12.88 && out < 5.35)
+    if (detail[i + 2] > 9.125) assert.ok(h < 10.24 && (h < 7.46 || h > 8.77))
+  }
+  const at = indexSurface(local, index)
+  const close = (actual, expected) =>
+    assert.ok(Math.abs(actual - expected) < 0.06, `${actual} vs ${expected}`)
+  close(at(3.5, -5.24), 12.12)
+  close(at(3.5, -0.44), 9.13)
+  for (const x of [1.91, 4.88]) close(at(x, -0.44), 10.67)
+  close(at(3.5, 1.98), 5.02)
+  for (let i = 1; i < 8; i++) close(at(6, 2.17 + i * 0.27), 1.405 * (1 - i / 8))
+  assert.equal(at(3.5, 5.7, -2), -2)
+})

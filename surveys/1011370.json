@@ -1,0 +1,106 @@
+{
+  "bin": 1011370,
+  "address": "607 Hudson Street",
+  "tile": [4823, 6158],
+  "feature": 2496659470,
+  "ring": [
+    [-368, -5749],
+    [-364, -5783],
+    [-465, -5784],
+    [-465, -5743],
+    [-445, -5743],
+    [-445, -5766],
+    [-437, -5766],
+    [-438, -5746],
+    [-430, -5746],
+    [-430, -5742],
+    [-420, -5742],
+    [-420, -5757],
+    [-412, -5757],
+    [-412, -5744],
+    [-401, -5744],
+    [-401, -5746],
+    [-398, -5746],
+    [-398, -5748],
+    [-394, -5748],
+    [-394, -5766],
+    [-386, -5766],
+    [-386, -5749],
+    [-384, -5748]
+  ],
+  "photoCredit": "Tdorante10, Wikimedia Commons",
+  "date": "2019-01-08",
+  "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:12th_St_Hudson_St_td_(2019-01-08)_14_-_The_Abingdon_(607_Hudson_Street).jpg",
+      "pixels": [500, 750],
+      "sha256": "0907519d9b1e91386dfb61a81a41beaec1f359fdb52f09ead438b338163fe7b6",
+      "observed": "Door, threshold and two planters; street sign obscures left capital."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:12th_St_Hudson_St_td_(2019-01-08)_16_-_The_Abingdon_(607_Hudson_Street).jpg",
+      "pixels": [960, 640],
+      "sha256": "3a658f84e67bc1205dbb12a780ab7d56849adeebef7d610001a6ed3a1275b8b4",
+      "observed": "Close-up of inscription, stone brackets, fanlight and lamp; frame cuts off door sill and parapet."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:12th_St_Hudson_St_td_(2019-01-08)_17_-_The_Abingdon_(607_Hudson_Street).jpg",
+      "pixels": [500, 749],
+      "sha256": "64d53e997f694a8d61d10d059f19216245023bd1bb5111852ddd36c9f8c0321a",
+      "observed": "Near frontal from across Hudson: six upper bays on five levels; four arches plus entry; barred basement. Left tree and parked car obscure part of lower wall."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:12th_St_Hudson_St_td_(2019-01-08)_08_-_The_Abingdon_(607_Hudson_Street).jpg",
+      "pixels": [500, 750],
+      "sha256": "bb91158b9dda37a181a27fe9223c8f93f8bd880a87b70c55271d44a3d3a08c39",
+      "observed": "From the intersection: cornice and quoins turn the corner. The 12th Street elevation is severely foreshortened and under scaffolding."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:12th_St_Hudson_St_td_(2019-01-08)_13_-_The_Abingdon_(607_Hudson_Street).jpg",
+      "pixels": [500, 750],
+      "sha256": "9556f399b0715774299a541117eb77bf314ac65be957a62457652f8be0a9bc97",
+      "observed": "Entrance check: two round shafts, projecting entablature and balustrade, metal grille. Car masks right foot."
+    }
+  ],
+  "front": {
+    "reading": "Approximate rectification of image 17 from top-left pixels. Interpolate width 419→321 px and centre 246→242 from grade to parapet. Height fraction = (599−y) / 553 × 321 / width. Six nearly uniform axes; project the four outside axes down. Arch radius, stonework, grille and depth estimated with images 14, 16 and 13. Not a camera solve.",
+    "gradeY": 599,
+    "parapetY": 46,
+    "upperAxesAtY142": [117, 167, 218, 267, 317, 366],
+    "upperSillHeadY": [
+      [418, 371],
+      [344, 297],
+      [272, 229],
+      [206, 168],
+      [140, 109]
+    ],
+    "centers": [1.94, 4.24, 6.57, 8.89, 11.18, 13.5],
+    "upper": [
+      [6.79, 8.73],
+      [9.89, 11.97],
+      [13.13, 15.17],
+      [16.3, 18.23],
+      [19.69, 21.37]
+    ]
+  },
+  "fit": {
+    "source": "USGS 3DEP NY_NewYorkCity EPT, class 1 returns; local metres west and south from ring[1].",
+    "grade": "5.43 m: median of 79 class 2 ground returns 0–5 m in front of the Hudson edge between its ends. Flat viewer grade −0.68.",
+    "method": "Each row: region, west min/max, south min/max (half open), n, median above grade, held-out median absolute error, fraction within 0.5 m. Predict each metre square from the median outside its fold, fold = (floor(west) + 3 × floor(south)) mod 5. Small samples and mixed areas constrain indicative massing only.",
+    "samples": [
+      ["Hudson South", 3, 9, 7, 14, 78, 23.75, 0.02, 0.897],
+      ["Hudson North", 2, 7, 0.9, 5.5, 36, 22.68, 0.02, 0.944],
+      ["Rear N", 40.3, 44.8, 0.8, 5.5, 32, 22.61, 0.02, 1.0],
+      ["Rear S", 38.2, 44.5, 7, 16.5, 87, 23.75, 0.03, 0.989],
+      ["Penthouse", 10, 38, 2, 3.8, 79, 26.81, 0.04, 0.886],
+      ["West court", 26, 33, 13, 16, 39, 26.92, 0.22, 0.615],
+      ["East court", 14.5, 20, 9, 15, 57, 26.78, 0.08, 0.754],
+      ["Spine", 21.3, 28.7, 8, 11.2, 46, 29.73, 0.14, 0.826],
+      ["knuckle", 30.1, 31.9, 8.2, 12.9, 19, 29.75, 0.03, 1.0],
+      ["Crown", 22.5, 25.8, 4.5, 7.4, 17, 29.23, 0.17, 0.882]
+    ],
+    "edge": "12 class 1 returns between 29 and 31 m absolute from −0.3 to +0.5 m inside the Hudson edge: median 24.955 m above sidewalk. Over entry, scattered returns near 5.3 and 6.23 m, reaching about 1.9 m forward."
+  },
+  "inferred": "Exact setback boundaries, light court terminations, high core outlines, parapet depths, unseen rear, 12th Street and rooftop opening patterns, colours and lighting. West court mixed; use the central roof level. Low and intermediate returns within the three OFM cutouts do not establish a footprint. Scaffolding, trees and street furniture are not building fabric."
+}

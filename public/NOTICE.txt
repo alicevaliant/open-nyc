@@ -518,6 +518,20 @@ Additional illustrated storefronts (2026-12-28): same city and OpenStreetMap
 sources as above, including the two Washington Heights NTAs. The name and
 building may be mapped separately; the inferred bay is not a door survey.
 Exterior studies credit their references in the individual blocks/ records.
+Street elevations and roofs (2026-12-29). USGS NY_NewYorkCity EPT, sampled
+through depth 8. City footprint records and OpenFreeMap as above. Visual
+references, not embedded images; individual links, fit limits and credits:
+- 123 Joralemon Street: Beyond My Ken, 3 February 2013, Wikimedia Commons,
+  CC BY-SA 4.0 (surveys/3002222.json).
+- 135 Joralemon Street: Berenice Abbott, Changing New York, NYPL, 14 May
+  1936; Matthew X. Kiernan, Flickr 3948532310, capture date unresolved
+  (surveys/3002219.json). Shutters differ between views.
+- 607 Hudson Street: Tdorante10, 8 January 2019, Wikimedia Commons,
+  CC BY-SA 4.0 (surveys/1011370.json).
+https://creativecommons.org/licenses/by-sa/4.0/
+The modeled details, especially concealed elevations and opening depths,
+are interpretations, not a record of present conditions.
+
 Illustrated openings (2026-12-28): 363 Fifth Avenue, Brooklyn, after
 Alex Staniloff’s exterior in The Infatuation (review updated May 2025),
 https://www.theinfatuation.com/new-york/reviews/gingers-bar (capture date

@@ -1,0 +1,41 @@
+{
+  "bin": 3002222,
+  "address": "123 Joralemon Street, Brooklyn",
+  "tile": [4824, 6161],
+  "feature": 2418209810,
+  "ring": [
+    [1721, 5109],
+    [1742, 5113],
+    [1748, 5082],
+    [1743, 5081],
+    [1745, 5069],
+    [1729, 5066]
+  ],
+  "photo": {
+    "url": "https://commons.wikimedia.org/wiki/File:123_Joralemon_Street.jpg",
+    "credit": "Beyond My Ken",
+    "date": "2013-02-03",
+    "license": "CC BY-SA 4.0",
+    "size": [960, 885],
+    "sha256": "89835f248133def2ac4806bbdae18d6da5fabacce74e764ad2e47a98198e1074",
+    "observed": "From southwest. Brick, pale red arch stones, dark slate and stepped black fascia around a projecting central peak. From left: deep entry with barred transom, two pairs of grilled lights, broad paneled door. Two triplets over continuous sills above; a single segmental light at the peak. Two arched lights high on the otherwise largely blind west return. Downpipe and pale string course.",
+    "frontControlsPx": [
+      [177, 224],
+      [836, 326],
+      [840, 767],
+      [147, 812]
+    ],
+    "reading": "Approximate homography from estimated eave ends and feet to 9.675 by 6.8 m. Ground centers from spring points: 0.98, 2.45, 3.39, 5.16, 6.08, 8.13 m. Upper: 1.62, 2.56, 3.48, 6.18, 7.13, 8.05 m. Sills ~1.2, 4.6 and 6.9 m. Peak reads ~9.8 m incl trim. Not an independent metric check."
+  },
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT",
+    "frame": "Metres from mapped street-left corner: x toward street right, depth perpendicular inward. Class 2 ground median in x 0 to 9.675, depth -4 to -1. Heights relative to that sidewalk.",
+    "ground": 20.64,
+    "groundCount": 13,
+    "validation": "Class 1 only. Interior medians on open rectangles [x0,x1,d0,d1]; for errors, divide each rectangle into four equal depth strips and predict each strip by the median of the other three. All 116 errors below 0.5 m.",
+    "upper": { "bounds": [0.6, 9.1, 1.5, 4.9], "count": 27, "height": 9.44, "medianError": 0.035 },
+    "middle": { "bounds": [1.8, 8, 6, 13.4], "count": 66, "height": 6.85, "medianError": 0.08 },
+    "rear": { "bounds": [1.7, 6.9, 14.7, 19.1], "count": 23, "height": 4.33, "medianError": 0.085 }
+  },
+  "caveats": "The tree obscures the carriage door and some lights; fence and planting hide grade. Recesses, stone joints, ironwork, door panels, lamp light and west window spacing inferred. High strip on west carried back to about 7.5 m from scattered returns; slope, valleys and step lines approximate. No view of rear: blank returns, roof finish and rear cap inferred. Mixed west-edge returns behind the step not interpreted as another floor. Flat viewer grade. Low fence, entry gates and clipped planting interpreted from the foreground; estimated depth, not a pavement survey."
+}

@@ -32,13 +32,16 @@ test('Both shops replace one street quad, keep the roof and restore the original
       study: studiesFor(site.tile),
       replacement: shellFor(site.tile),
     })
-    const changed = batches.filter((b) => b.studies)
+    // A tile can also contain individually surveyed buildings on other blocks.
+    const isShop = (b, { slot }) => b.buildings[slot + 4] === (site.bin || 0)
+    const changed = batches.filter((b) => b.studies?.some((s) => isShop(b, s)))
     assert.equal(changed.length, 1)
     const batch = changed[0]
     partition(batch, (x - 4824) * TILE, (y - 6160) * TILE)
     const { buildings, studies, index, position, detail } = batch
-    assert.equal(studies.length, 1)
-    const [{ slot, count }] = studies
+    const shop = studies.filter((s) => isShop(batch, s))
+    assert.equal(shop.length, 1)
+    const [{ slot, count }] = shop
     const first = buildings[slot + 2],
       split = first + count,
       end = buildings[slot + 3]
