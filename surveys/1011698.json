@@ -1,0 +1,72 @@
+{
+  "bin": 1011698,
+  "tile": [
+    4823,
+    6158
+  ],
+  "feature": 2496657030,
+  "ring": [
+    [
+      -23,
+      -6464
+    ],
+    [
+      -67,
+      -6488
+    ],
+    [
+      -72,
+      -6479
+    ],
+    [
+      -69,
+      -6478
+    ],
+    [
+      -106,
+      -6412
+    ],
+    [
+      -66,
+      -6390
+    ],
+    [
+      -30,
+      -6456
+    ],
+    [
+      -28,
+      -6455
+    ]
+  ],
+  "address": "330 West 14th Street, Manhattan",
+  "bbl": "1006290018",
+  "fit": {
+    "decks": [
+      27.56,
+      27.49
+    ],
+    "ridge": 25.17,
+    "ground": "USGS NY_NewYorkCity EPT, class 2, 38 returns across x 0–22.6, 3–5 m out: median 5.75 m (5–95%: 5.63–5.87 m). Avoided higher landings immediately outside center doors.",
+    "roof": "Metres from left, d inward, heights above sidewalk. Withhold (floor(x) + 2 floor(d)) mod 5 = 0. Deck medians d 0.8–4.4 at x 0.55–5.7 / 16.9–22: 27.56 / 27.49 m, held-out median absolute errors 0.07 / 0.17 m, 11/12 and 8/11 within 0.5 m (67 and 60 total). Ridge x 10.8–11.8 d 2–38 median 25.17 m; 20/20 held out within 0.5 m of it. Robust slope estimates at d 6–38 on x 2–10.8 and 11.8–20.6 were +0.985 and −1.008. Simplified to 1:1, symmetric about midspan."
+  },
+  "identity": "Photo names the church at 328; city lot 1006290018 is listed at 330. The map places the church label at [−67,−6435] inside this same shell. The broad end faces West 14th Street (centerline 14.5 m away), with the two higher roofs and steep central pitch visible in laser returns. Adjacent tile 4824,6158 repeats only the eastern buffer cut of the same shell, feature 2478508330, matching BIN, base and height. Exact clip suppressed in Illustrated only.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:20110204.100.NYC.Midtown.Chelsea.328W14thSt.OurLadyofGuadalupeatStBernards.d.1873-5.PatCKeely.Taken_by_James_Russiello.jpg",
+      "credit": "James Russiello (James Russiello2); visibility adjustments by Beyond My Ken, 2017-02-28",
+      "date": "2011-02-04",
+      "license": "Public domain (author release)",
+      "sha256": "c723ab2c3b8d44d4810875df7e40a97580373eb6c2ef3cbedc64fd12feaf2663",
+      "size": [
+        500,
+        884
+      ],
+      "observed": "Exterior above interior. From across 14th: two dark side doors below paired lancets; raised bank of three red pointed double portals beneath steep hoods, then ten small arched lights grouped 2–6–2. Eight blue petals and a hub inside the stepped central arch. Twin square towers with slim slits, roundels and paired louvered heads; pale banding, stepped corner buttresses and pointed caps."
+    }
+  ],
+  "caveats": [
+    "Suppress only 4824,6158 feature 2478508330 exact clip in Illustrated; same BIN and height 26, x ≥ −64 tile-buffer subset.",
+    "Street trees cover lower side bays. 328 vs 330 lot, construction-year records differ. Plain rear, inferred stair run, tracery and trim depths."
+  ]
+}

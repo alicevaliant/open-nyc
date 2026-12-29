@@ -1,0 +1,182 @@
+{
+  "bin": 1012280,
+  "tile": [
+    4823,
+    6158
+  ],
+  "feature": 2887984832,
+  "ring": [
+    [
+      -738,
+      -7824
+    ],
+    [
+      -735,
+      -7817
+    ],
+    [
+      -741,
+      -7798
+    ],
+    [
+      -738,
+      -7795
+    ],
+    [
+      -745,
+      -7774
+    ],
+    [
+      -742,
+      -7766
+    ],
+    [
+      -734,
+      -7759
+    ],
+    [
+      -726,
+      -7763
+    ],
+    [
+      -712,
+      -7739
+    ],
+    [
+      -708,
+      -7745
+    ],
+    [
+      -695,
+      -7726
+    ],
+    [
+      -685,
+      -7733
+    ],
+    [
+      -681,
+      -7742
+    ],
+    [
+      -700,
+      -7755
+    ],
+    [
+      -693,
+      -7768
+    ],
+    [
+      -690,
+      -7787
+    ],
+    [
+      -679,
+      -7796
+    ],
+    [
+      -685,
+      -7813
+    ],
+    [
+      -687,
+      -7825
+    ],
+    [
+      -709,
+      -7832
+    ],
+    [
+      -725,
+      -7841
+    ]
+  ],
+  "address": "555 West 18th Street, Manhattan",
+  "bbl": 1006900012,
+  "identity": "City record 1012280, 555 WEST 18 STREET (2007); matched 46 m part 2887984832, the only rendered mass on this BIN. The Commons description identifies the headquarters. The avenue face looks west, with the W 18th Street return on the right. Stepped height, irregular three-fold upper silhouette and five lower tips agree with the scan. Feature 2646276582 on this BIN is hide_3d: it supplies a plan reference, not a second drawn wing. Its broader folds agree with the lower roof echoes; the single illustrated skin widens at street level to follow them. No stock storefront in this replacement.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Edificio_IAC_InterActiveCorp.JPG",
+      "credit": "XalD",
+      "date": "2009-02-05",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        960,
+        720
+      ],
+      "sha256": "cbf88c66f99ad5c7a1311bdd4296e39138755ee74254331abdc173749a8dc820",
+      "observed": "Oblique from the southwest. Five leaning white glass fans at the sidewalk, the right one turns onto a long rippled flank. Three more white folds rise behind the terrace; the three high clear bands fade out into a deep pale cap with two fine horizontal joints. Five darker ribbons below, the lowest very near grade with a deep white belt above. Fine panel strikes slant with the walls. Trees and vehicles mask much of the ground edge.",
+      "controlsPx": [
+        [
+          64,
+          434
+        ],
+        [
+          122,
+          420
+        ],
+        [
+          193,
+          404
+        ],
+        [
+          289,
+          380
+        ],
+        [
+          403,
+          356
+        ],
+        [
+          503,
+          342
+        ],
+        [
+          665,
+          394
+        ],
+        [
+          256,
+          178
+        ],
+        [
+          291,
+          178
+        ],
+        [
+          339,
+          145
+        ],
+        [
+          367,
+          148
+        ],
+        [
+          432,
+          107
+        ],
+        [
+          522,
+          111
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "frame": "Metres along [-740,-7856] toward [-754,-7755], inward and up. Model grade -0.68.",
+    "laser": "USGS NY_NewYorkCity EPT. Ground median 1.95 m from 99 class 2 returns 1–6 m outward along frame span. Class 1 terrace patch x 48–53, depth 3–8: median 23.065 m above grade, 14/16 within 0.5 m. Upper patch x 20–42, depth 8–12: median 46.79 m, 44/56 within 0.5 m. Rim clusters 23.95–24.6 m (depth −1 to 4) and 47.85–48.2 (depth −1 to 12) have medians 24.28 (68) and 48.02 (41). Upper tips at x about 21, 32, 43, depth 5 m. Lower tips near grade at x 6, 17.5, 29, 39 lean south to about 11, 22, 34, 46 at terrace.",
+    "camera": [
+      95.85018,
+      -54.45323,
+      1.96619,
+      0.67029972,
+      0.29014123,
+      1063.34704
+    ],
+    "projection": "Pinhole least squares from terrace and upper rim marks, centre 480,360. Camera along, inward, height, rotation and tilt radians, focal px. Adjusted upper creases toward observed silhouette; 13 corresponding final rim points median 4.31 px, worst 8.8 px; fit residuals, not held-out. Five clear bands below and three above measured by relative height at right-hand prows."
+  },
+  "caveats": [
+    "Camera tag places the photographer closer (74, −38 m in local coordinates) than the image fit; do not treat as precise survey control.",
+    "Folds simplified to ruled facets. Panel spacing, hidden rear elevations, ground junction and glazing gradients inferred. Roof service wells and minor plant omitted. No lettering or entrance claim."
+  ]
+}

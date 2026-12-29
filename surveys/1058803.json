@@ -1,0 +1,250 @@
+{
+  "bin": 1058803,
+  "tile": [
+    4826,
+    6153
+  ],
+  "feature": 36285700,
+  "ring": [
+    [
+      10825,
+      -24573
+    ],
+    [
+      10869,
+      -24548
+    ],
+    [
+      10901,
+      -24606
+    ],
+    [
+      10842,
+      -24638
+    ],
+    [
+      10829,
+      -24614
+    ],
+    [
+      10843,
+      -24606
+    ]
+  ],
+  "bbl": 1019380124,
+  "address": "215 West 132nd Street, Manhattan",
+  "identity": "St. Aloysius Catholic Church. The Commons filename uses 209 and description gives 207–217 West 132nd, including the mapped address 215. Camera coordinates place the photographer west across the street. West 132nd Street parallels the south face within a degree. The tall, narrow central gable, lower sloping wings and projecting central porch are independently legible in front-edge laser returns. Both tile copies match the same BIN, city lot, 1904 year and complete outline.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:St._Aloysius_Catholic_Church_209_West_132nd_Street_from_west.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2014-03-29",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        618
+      ],
+      "sha256": "197d2fec1114aae3324193d1b0bb875bd015dbbdc789764dc0bc84ef1afbab53",
+      "observed": "Striped red brick front, three dark double doors with glazed heads, low steps and iron fence. A projecting pointed porch with sculpted tympanum separates two matching lower portals. Slender arcades, pale patterned borders and small figure panels below green coping. High rose window in a square with corner roundels, crest above. The tree and parked car obscure some of the left side and pavement.",
+      "controlOrder": "Transom top and bottom at each doorway from left, rose centre/top/bottom/left/right, crest, two small reliefs. Approximate preview pixels (u,v) paired to model metres (x,y,z) from left corner; z positive towards street.",
+      "controls": [
+        {
+          "px": [
+            140,
+            444
+          ],
+          "xyz": [
+            3.66,
+            4.48,
+            0.14
+          ]
+        },
+        {
+          "px": [
+            140,
+            472
+          ],
+          "xyz": [
+            3.66,
+            3.58,
+            0.14
+          ]
+        },
+        {
+          "px": [
+            324,
+            441
+          ],
+          "xyz": [
+            11.12,
+            4.48,
+            0.84
+          ]
+        },
+        {
+          "px": [
+            324,
+            469
+          ],
+          "xyz": [
+            11.12,
+            3.33,
+            0.84
+          ]
+        },
+        {
+          "px": [
+            445,
+            444
+          ],
+          "xyz": [
+            18.8,
+            4.48,
+            0.14
+          ]
+        },
+        {
+          "px": [
+            445,
+            467
+          ],
+          "xyz": [
+            18.8,
+            3.46,
+            0.14
+          ]
+        },
+        {
+          "px": [
+            306,
+            180
+          ],
+          "xyz": [
+            11.12,
+            16.78,
+            0.05
+          ]
+        },
+        {
+          "px": [
+            306,
+            141
+          ],
+          "xyz": [
+            11.12,
+            18.76,
+            0.05
+          ]
+        },
+        {
+          "px": [
+            306,
+            221
+          ],
+          "xyz": [
+            11.12,
+            14.8,
+            0.05
+          ]
+        },
+        {
+          "px": [
+            274,
+            169
+          ],
+          "xyz": [
+            9.14,
+            16.78,
+            0.05
+          ]
+        },
+        {
+          "px": [
+            340,
+            192
+          ],
+          "xyz": [
+            13.1,
+            16.78,
+            0.05
+          ]
+        },
+        {
+          "px": [
+            309,
+            92
+          ],
+          "xyz": [
+            11.12,
+            21.52,
+            0.57
+          ]
+        },
+        {
+          "px": [
+            151,
+            256
+          ],
+          "xyz": [
+            3.595,
+            11.4,
+            0.42
+          ]
+        },
+        {
+          "px": [
+            434,
+            311
+          ],
+          "xyz": [
+            18.695,
+            11.4,
+            0.42
+          ]
+        }
+      ]
+    }
+  ],
+  "fit": {
+    "width": 22.904,
+    "axis": 11.12,
+    "doors": [
+      3.66,
+      11.12,
+      18.8
+    ],
+    "rose": [
+      11.12,
+      16.78,
+      1.98
+    ],
+    "projection": [
+      [
+        37.03801,
+        2.85529,
+        31.73817,
+        9.78881
+      ],
+      [
+        13.47553,
+        -28.03154,
+        -0.40037,
+        598.23478
+      ],
+      [
+        0.03085,
+        0.01117,
+        0.02475,
+        1
+      ]
+    ],
+    "registration": "Projective approximation fitted to silhouette, gables, grade and porch, not a calibrated camera. Comparison with marked points led to a deeper rose reveal, lower centre and right transom sills and a rightward shift of the east entrance. Discrepancies on these 14 fitted points under 6 px; not a holdout.",
+    "laser": "USGS NY_NewYorkCity EPT; ground 9.035 m median of 190 class 2 returns, 1–6 m before frontage. Heights relative to grade, depth d = −z. Robust fits to class 1 samples for 2 < d < 29, omitting strips floor(d) divisible by five. Nave (6.6 < x < 16) ridge 22.96 m, slope 0.573, falls 0.0014 per metre of depth. Low aisle planes either side; adjoining west return separately fitted from d > 18 and joined at the notch.",
+    "roofChecks": "Withheld strips: count / median absolute error m / fraction within 0.5 m. Nave 127/0.049/1; west aisle (x 0.45–5.4) 59/0.042/0.983; east (17.1–21.9) 65/0.035/1; west return (−7 to −0.65) 31/0.075/1. Frontage samples separately suggest ≈14 m outer coping, ≈23.2 m shoulders, ≈25.5 m gable and ≈12 m porch peak above grade; map extrusion is 24 m."
+  },
+  "caveats": [
+    "The identical full-height buffered copy on 4826,6154 feature 35716050 is suppressed in Illustrated only. No second wing or tower was inferred from it.",
+    "Photo describes 2014. Rear and side walls lack photographic coverage. Pier and opening depths, fine band repeats, steps, fence and glass colours are estimates. Reliefs and tracery are simplified; notices and lettering omitted.",
+    "Laser roof checks apply to interior strips only, not the elevation, parapet, or viewer’s level sidewalk. The far right fence remains partly obscured from the street."
+  ]
+}

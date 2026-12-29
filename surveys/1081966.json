@@ -1,0 +1,110 @@
+{
+  "bin": 1081966,
+  "tile": [
+    4824,
+    6160
+  ],
+  "feature": 2232104350,
+  "ring": [
+    [
+      3882,
+      11
+    ],
+    [
+      3837,
+      15
+    ],
+    [
+      3844,
+      90
+    ],
+    [
+      3889,
+      86
+    ]
+  ],
+  "bbl": "1002670019",
+  "address": "290 Henry Street, Manhattan",
+  "identity": "BIN 1081966 at 290 Henry Street, city lot 1002670019. The short northern edge faces Henry Street, east of Gouverneur. The laser scan places a square raised volume at its center. Feature 2232104350 also includes unrelated buildings across Henry; replace only this ring. Feature 36976950 in the southern buffer of tile 4824/6159 repeats its front clipped at local y=4160; omit only the matched copy in Illustrated.",
+  "fit": {
+    "frame": "Metres to right from Henry Street left jamb of the footprint, facing south; positive model z toward street. Viewer deck -0.68 m.",
+    "grade": "USGS: median 9.71 m, 133 class-2 returns 1–9 m in front of the 20.45 m face; 10th to 90th percentile 9.59–9.82 m.",
+    "roof": "Robust fit of shared eave, ridge height and transverse peak position in 7–26 m depth, leaving 0.8 m at each side and taking heights >8 m above grade. Of 997 returns withhold 2 m squares where (floor(x/2)+2*floor(depth/2)) mod 5 = 0. Eaves 9.84 m, ridge 14.87 m at x=10.32 m. Median absolute residual 0.079 m on 195 reserved samples, all within 0.5 m. Model follows a slight 0.15 m lateral shift over 34.09 m depth. Narrow rear continuation and two service steps are approximate: 72 and 50 returns around 9.04 m on left and center, 54 around 5.53 m on right.",
+    "tower": "104 returns >17 m between x=3 and 17, depth −2 to 7: x bounds 7.10–13.47, depth −0.35–5.86, median height 19.43 m, 10th to 90th percentile 19.36–19.51 m."
+  },
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:St._Augustine%27s_Church_290_Henry_Street.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2011-09-03",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        649
+      ],
+      "observed": "St. Augustine’s Church: dark irregular schist walls; projecting square tower with a louver over a narrow glazed lancet, second louver on west face. White dentilled rakes of the large pediment interrupted by the tower, smaller pediment beneath its upper light. Three pointed windows with red surrounds above three dark red double doors. Broad steps, metal handrails, paired lamps at central door.",
+      "sha256": "82c804fb025ca0856ffd4920789bd297a2e57c4b9bc27c8ab2d51d8b6810e6ce",
+      "controls": {
+        "format": "Approximate wall plane [x m, height above sidewalk m, u px, v px] in two separate homographies. Landing 0.6 m from nearby returns.",
+        "wings": [
+          [
+            0,
+            9.84,
+            22,
+            345
+          ],
+          [
+            20.45,
+            9.84,
+            473,
+            215
+          ],
+          [
+            0,
+            0.6,
+            23,
+            572
+          ],
+          [
+            20.45,
+            0.6,
+            489,
+            588
+          ]
+        ],
+        "tower": [
+          [
+            7.1,
+            19.43,
+            135,
+            81
+          ],
+          [
+            13.47,
+            19.43,
+            250,
+            15
+          ],
+          [
+            7.1,
+            0.6,
+            122,
+            577
+          ],
+          [
+            13.47,
+            0.6,
+            251,
+            584
+          ]
+        ]
+      },
+      "check": "Window apex pixels (73,357), (182,322), (364,286) invert to x/y (3.52,8.81), (10.13,9.23), (17.08,8.74). Compared projected outlines to edges. Allowed for jamb drift with height by taking centers 3.41, 10.20, 17.01. Upper tower light and louver tops at (188,152) and (187,75) give heights 15.43 and 18.47 m."
+    }
+  ],
+  "caveats": [
+    "Henry Street elevation only. Model uses inferred projection depths, masonry pattern, door panels, simplified tracery, repeated tower side opening and plain side and rear walls. No flagpole, notices or inscriptions.",
+    "Commons description dates original construction to 1827–29 and enlargement to 1848. Bundled building record has 1920. This study follows the 2011 photograph, not a claim about original or present condition.",
+    "Laser checks concern the main roof, not details or hidden rear transitions. The buffer copy differs by less than one grid unit at the cut."
+  ]
+}

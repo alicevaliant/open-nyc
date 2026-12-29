@@ -1,0 +1,102 @@
+{
+  "bin": 1076265,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 1627554580,
+  "ring": [
+    [
+      4874,
+      -11455
+    ],
+    [
+      4908,
+      -11436
+    ],
+    [
+      4940,
+      -11492
+    ],
+    [
+      4905,
+      -11511
+    ]
+  ],
+  "bbl": 1012680021,
+  "address": "25 West 52nd Street, Manhattan",
+  "identity": "Entrance on the 17.63 m south-facing edge, not a reading of the whole elevation. The street numbers and 2006 museum inscription match the NYC footprint name Museum of Television & Radio, address, BBL and BIN. City south corners [4874,-11454] and [4908,-11435] are one tile unit from the selected map ends. Only the 30 m map base is replaced.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Museum_of_Television_and_Radio_2006.jpg",
+      "credit": "David Shankbone",
+      "date": "2006-08-07",
+      "license": "CC BY 2.5",
+      "size": [
+        960,
+        704
+      ],
+      "sha256": "5241d20388504407acb4c542624982cadcdbfdccdc5c0299e76fb8039e777306",
+      "observed": "Two street numbers 25 flank the recessed bronze-framed doors. A pair of jointed round columns carries square projecting capitals at the spring of a deep pale arch. Alternately long and short rusticated wedges, soffit lights and joints, incised disc at the back; dark horizontal door bars, tall transoms; central rotating door. The frame cuts off the top of the arch trim."
+    }
+  ],
+  "fit": {
+    "laser": "USGS NY_NewYorkCity EPT; x rightward, d inward from West 52nd in metres. Median class 2 elevation 20.45 m (57, 0<x<17.63, -7<d<0). Above it, 1<x<17: front metre median 26.56 (40); d 2–4, 24.87 (79); d 6–21, 68.90 (702, separate tower); d 24–28, 6.19 (166), split by x at 4 and 14, medians 7.22 / 6.15 / 8.12. Higher front returns near both edges and centre; approximate stepped crest. Narrow projecting ledges suggested by returns around 10.6 and 22.1 m.",
+    "portal": "Assume centred recess 9.2 m across, 3.8 m high at flanks; scale estimated from double doors and the pedestrian. Planar controls [metres from centre, height, image x, image y] at jamb and shaft feet and heads. Fit shaft centres ±2.45 m, arch half-width 2.16, rise 2.93 from spring 4.55.",
+    "controls": [
+      [
+        -4.6,
+        0,
+        117,
+        676
+      ],
+      [
+        4.6,
+        0,
+        857,
+        653
+      ],
+      [
+        -4.6,
+        3.8,
+        126,
+        364
+      ],
+      [
+        4.6,
+        3.8,
+        853,
+        386
+      ],
+      [
+        -2.45,
+        0,
+        305,
+        672
+      ],
+      [
+        2.45,
+        0,
+        701,
+        655
+      ],
+      [
+        -2.45,
+        3.55,
+        308,
+        390
+      ],
+      [
+        2.45,
+        3.55,
+        700,
+        401
+      ]
+    ],
+    "check": "The planar projection puts spring ends at (337,315), (678,327) and intrados crown (514,107), compared with (340,308), (682,330), (510,105). The crown needed greater rise than a semicircle. This checks proportions only, not scale or the different planes."
+  },
+  "caveats": [
+    "No lettering or commercial displays. Door leaves, relief, barrel depth and placement on the frontage are estimates. The 2006 image predates a change of name; Commons upload in 2007. No claim about current tenants or finishes.",
+    "Upper wall, side and back are abstract massing, not observed elevations. Feature 1627554650 remains generated at 73 m, closer to the front than the high laser returns. Do not attribute its height to the podium."
+  ]
+}

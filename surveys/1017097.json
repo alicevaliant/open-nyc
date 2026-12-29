@@ -1,0 +1,56 @@
+{
+  "bin": 1017097,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 2653016952,
+  "ring": [
+    [
+      3716,
+      -8612
+    ],
+    [
+      3653,
+      -8497
+    ],
+    [
+      3839,
+      -8393
+    ],
+    [
+      3903,
+      -8508
+    ]
+  ],
+  "bbl": 1008647502,
+  "address": "16 East 35th Street, Manhattan",
+  "identity": "City BIN 1017097 and lot 1008647502 have a 35th Street address. The nominated 59 × 96 m footprint runs from 35th to 34th along the east side of Fifth Avenue. The photograph looks east from 34th at the common southwest corner, with the short face at left and the long 34th Street return on the right. The city record gives 52.4 m overall, not the front cornice height.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:CUNY_Graduate_Center_by_David_Shankbone.jpg",
+      "credit": "David Shankbone",
+      "date": "2007-08",
+      "license": "CC BY-SA 3.0",
+      "sha256": "c774c770ec4250971c6da3ae3d2ec7758c3850aa4c2a28d27be7977218fbcba4",
+      "size": [
+        960,
+        720
+      ],
+      "observed": "Nine Fifth Avenue bays, three central dark pediments below the projecting fluted order. Smooth shafts outside it. Paired tiers of glass beneath lower arches, four rows of small divided lights, then double-height round heads with dark spandrels. The long, lighter 34th Street return starts with five square-pier bays before its projecting order."
+    }
+  ],
+  "fit": {
+    "deck": 44.375,
+    "southStep": 46.435,
+    "sills": [
+      14.09,
+      18.81,
+      23.71,
+      28.62
+    ],
+    "roof": "USGS NY_NewYorkCity EPT. Subtract 17.57 m, the median of 222 class-2 returns 1–5 m outside Fifth; exclude other mapped rings and 1 m borders. From front left, x < 44 m and depth < 5 m: 344-return median 44.375 m. At x > 52 m and depth < 30 m: 414-return median 46.435 m. Withhold every fifth sample in each zone: respective median absolute errors 0.055 m and 0.15 m (86 and 104 returns). Front return bands near 13.6, 18.6, 23.5, 28.35, 33.54, 44.9 and 45.9 m guide ledges and parapet.",
+    "controls": "Joint projective fit to two street planes. Corner at pixels (541,688), (535,427), (524,146), (521,35) for 0, 13.62, 33.54 and 43.7 m; (52,535), (85,352), (103,274) on the far Fifth edge. Rectified Fifth upper centers about 4.5, 10.6, 16.7, 22.9, 29.5, 35.9, 42.3, 48.5, 54.6 m. The return rhythm is regularized to 15; foreshortening obscures the far end."
+  },
+  "caveats": "The grade falls about 1.75 m along Fifth but the model uses one sidewalk level. Traffic hides the feet of columns and entries. Recesses, profiles, the distant return bays and south roof-step extent are approximate. Rear and 35th Street are plain shells. The separate three generated rooftop parts (features 2872546830 and 2872546852) remain; additional roof equipment and flags omitted."
+}

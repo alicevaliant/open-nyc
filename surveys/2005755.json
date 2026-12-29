@@ -1,0 +1,209 @@
+{
+  "bin": 2005755,
+  "tile": [
+    4828,
+    6153
+  ],
+  "feature": 36634580,
+  "ring": [
+    [
+      20456,
+      -25736
+    ],
+    [
+      20498,
+      -25789
+    ],
+    [
+      20461,
+      -25818
+    ],
+    [
+      20456,
+      -25811
+    ],
+    [
+      20450,
+      -25815
+    ],
+    [
+      20443,
+      -25806
+    ],
+    [
+      20463,
+      -25790
+    ],
+    [
+      20458,
+      -25783
+    ],
+    [
+      20453,
+      -25787
+    ],
+    [
+      20447,
+      -25779
+    ],
+    [
+      20443,
+      -25783
+    ],
+    [
+      20439,
+      -25778
+    ],
+    [
+      20443,
+      -25775
+    ],
+    [
+      20429,
+      -25757
+    ]
+  ],
+  "bbl": "2027220063",
+  "address": "877 Southern Boulevard, Bronx",
+  "identity": "Hunts Point Library. The city record maps BIN 2005755 to BBL 2027220063 but supplies no address here. The Commons file names the branch and street number. Its camera at 40.818389, −73.893861 projects 29.52 m in front of the long face parallel to Southern Boulevard, 4.95 m from its left end. The northward sightline, seven-bay width and two aligned floors under a parapet agree with that face. The city height of 14.7 m is closer to the raised rear roof than to the street edge.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Hunts_Point_NYPL_877_Southern_Blvd_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2013-05-10",
+      "license": "CC0 1.0",
+      "sha256": "2e4d54b2bd1b1bede17f7f73cda510c12b8c8cd6aa0e368f8a0dcbb6fee00b53",
+      "size": [
+        960,
+        600
+      ],
+      "observed": "Seven arches with six pale round columns, red capitals and inset round-headed openings. The central bay has short steps, a double door and a hanging fixture. Six circular ornaments below the sill band. Seven narrower upper windows with light keystones. Cornice brackets stop over the middle. Flag, people, bicycles and bus sign interrupt the reading."
+    }
+  ],
+  "fit": {
+    "front": "30.606 m. Wall corners clockwise from estimated upper left; the left foot falls below the frame. A planar rectification gave upper centers near 3.13, 7.24, 11.29, 15.29, 19.36, 23.36 and 27.38 m. Regularized to 4.02 m spacing about the door. Ground lights set 0.57 m back, inferred from their displacement under the arcade.",
+    "frontControlsPx": [
+      [
+        96,
+        25
+      ],
+      [
+        882,
+        225
+      ],
+      [
+        935,
+        524
+      ],
+      [
+        52,
+        606
+      ]
+    ],
+    "upperCrownPx": [
+      [
+        233,
+        151
+      ],
+      [
+        389,
+        181
+      ],
+      [
+        514,
+        203
+      ],
+      [
+        617,
+        225
+      ],
+      [
+        706,
+        245
+      ],
+      [
+        781,
+        262
+      ],
+      [
+        846,
+        274
+      ]
+    ],
+    "check": "Reprojected the packed vertices using the wall plane and approximate camera offset. Raised the main arcade spring line to 4.38 m. The modeled upper heads at 10.21 m project within 6 px of the seven approximate crown marks; this is a placement check on the fit, not independent validation.",
+    "roof": "USGS NY_NewYorkCity EPT. Class 2 ground 1–6 m ahead of the frontage: median elevation 8.62 m (210). Sample boxes below: x bounds along front, depth bounds inward, sample count, median elevation minus grade, test count, median absolute error in m, count within 0.5 m. Test every fifth point from index zero in scan order against remaining median, separately per box. The edge box includes some lower returns. Model uses 11.60 m main, 15.14 m raised center, 11.28 m right rear, 9.74 m left rear and 12.76 m street coping.",
+    "boxes": [
+      [
+        1,
+        30,
+        1,
+        5,
+        259,
+        11.57,
+        52,
+        0.035,
+        50
+      ],
+      [
+        9,
+        18,
+        9,
+        12,
+        61,
+        15.14,
+        13,
+        0.04,
+        13
+      ],
+      [
+        22,
+        29,
+        14,
+        20,
+        96,
+        11.26,
+        20,
+        0.02,
+        19
+      ],
+      [
+        22,
+        26,
+        21,
+        24,
+        28,
+        11.3,
+        6,
+        0.025,
+        6
+      ],
+      [
+        1,
+        5,
+        13,
+        15,
+        16,
+        9.74,
+        4,
+        0.025,
+        4
+      ],
+      [
+        1,
+        29,
+        -0.5,
+        0.5,
+        58,
+        12.76,
+        12,
+        0.035,
+        10
+      ]
+    ]
+  },
+  "caveats": [
+    "The 2013 view constrains only Southern Boulevard. The brickwork, reveals, lamp, stair and capitals are simplified; the projecting flag, street furniture and lettering are not reconstructed. Passing cars mask part of the base in the model.",
+    "The scan resolves several roof levels but not all edge positions. The central rise is approximated with a stepped plan. Secondary clusters and small equipment are omitted. The sidewalk rises about 0.3 m along the building; the model uses a single grade.",
+    "Feature 37436230 on tile 4829/6153 is a buffered copy of exactly the same ring and map heights. Only that duplicate is suppressed in Illustrated; Geometry retains both copies."
+  ]
+}

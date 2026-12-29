@@ -1,0 +1,163 @@
+{
+  "bin": 1037988,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 1503898992,
+  "ring": [
+    [
+      6255,
+      -9684
+    ],
+    [
+      6319,
+      -9649
+    ],
+    [
+      6376,
+      -9756
+    ],
+    [
+      6312,
+      -9791
+    ],
+    [
+      6294,
+      -9757
+    ],
+    [
+      6289,
+      -9759
+    ],
+    [
+      6269,
+      -9723
+    ],
+    [
+      6274,
+      -9720
+    ]
+  ],
+  "address": "1 Dag Hammarskjold Plaza, Manhattan",
+  "bbl": "1013210022",
+  "identity": "NYC footprint and PLUTO record match both the address and BIN at the northwest corner of East 47th Street and Second Avenue. Only OpenFreeMap feature 1503898992, the 40 m map podium, is fitted. The two overlapping 191 m tower rings of feature 1503899050 still render independently. The photograph looks obliquely toward the northwest: the shorter 47th Street elevation is on the left, the longer avenue face on the right. Their shared corner, tower setbacks and roof silhouette check this orientation.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:1-dag.jpg",
+      "credit": "Americasroof",
+      "date": "2009-08-27",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "5342d1949fe26d949d39dfb1535b1c17a332c75af3aafc78e0cf5a4ebd33fa64",
+      "observed": "Dusk, low angle. Dark narrow fins cross continuous deep bronze spandrels on both faces, a thicker folded corner and projecting rim below the tower setback. Long rows of pale reflective panes high on the avenue face; lighter groups in the second and third rows on 47th, third and fourth on the avenue. The lowest floors fall outside the frame and a tree covers the far right. The page gives August 2009; day from EXIF.",
+      "projection": "Approximate centered pinhole in the 47th Street frame: x right, d inward, h up; camera x,d,h in metres, azimuth from +x toward +d, tilt and roll in radians, focal length in pixels. Fit tower outline, southeast corner and upper lit bands. Check lower pane centers in source pixels by [face, zero-based row from top, zero-based bay from left, px, py].",
+      "camera": [
+        72.2168,
+        -45.6432,
+        3.14367,
+        2.24452454,
+        0.667337557,
+        -0.118348277,
+        520.106
+      ],
+      "marks": [
+        [
+          "south",
+          4,
+          14,
+          201,
+          540
+        ],
+        [
+          "south",
+          4,
+          18,
+          236,
+          527
+        ],
+        [
+          "south",
+          5,
+          10,
+          170,
+          582
+        ],
+        [
+          "south",
+          5,
+          14,
+          201,
+          570
+        ],
+        [
+          "east",
+          4,
+          6,
+          315,
+          531
+        ],
+        [
+          "east",
+          4,
+          12,
+          352,
+          541
+        ],
+        [
+          "east",
+          6,
+          14,
+          379,
+          600
+        ],
+        [
+          "east",
+          6,
+          16,
+          391,
+          604
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "deck": 41.9,
+    "inset": 1.3,
+    "pitch": 3.74,
+    "topRow": 39.2,
+    "raised": [
+      [
+        1.2,
+        3.1,
+        6.8,
+        4.6,
+        42.98
+      ],
+      [
+        19.5,
+        4.05,
+        23.4,
+        4.88,
+        42.93
+      ],
+      [
+        29.25,
+        20.7,
+        32.06,
+        24.55,
+        45.38
+      ]
+    ],
+    "laser": "USGS NY_NewYorkCity EPT, levels 0–8, elevations in metres. Ground class 2 at southeast corner (24 ≤ x < 36, −6 < d < −0.5) has median 11.07 m, n=24. Class 1, 50–56 m elevation on exposed deck: median 52.97 m east (29 < x < 32, 6 < d < 49, n=167), 53.06 m south (1 < x < 32, 2 < d < 4.9, n=102), 52.97 m north (14 < x < 31, 49.9 < d < 52, n=50). Respectively 152, 60 and 50 returns within 25 cm of 53 m. Raised groups about 54.0 and 56.45 m simplified as boxes. Interior returns near 195–205 m belong to the retained tower.",
+    "walls": "Wall echoes at d ≈ 1.3 on 47th and x ≈ 33.2 along the avenue. Horizontal clusters at 7.5, 11.1, 14.9, 18.6, 22.4, 26.0, 29.8, 33.6 and 37.4 m above datum set spandrel pitch. Rectification suggests roughly 1.55 m modules, fitted as 21 and 34 bays with 2.22 m glazing. Nine upper rows partly visible; continue one below, then plain dark glazing."
+  },
+  "caveats": [
+    "Partial two-face podium study only. The original tower, map height and overlaps remain. The source labels the whole building; the city record height 198.2 m is not a podium measurement.",
+    "The scan and dusk photo do not establish the same date. Use a flat corner datum; class 2 levels fall toward the north (median 8.63 m along the last avenue strip). Front inset follows returns, sides use the map.",
+    "Far spandrels, fin section, glass depth, tint and lowest modules are inferred; no ground-floor entrance, tenants or ornament identified. West and north are massing only. Mixed 22 m and 53 m elevations at the northwest rear unresolved; continuous roof there is an extrapolation."
+  ]
+}

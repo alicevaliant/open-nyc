@@ -1,0 +1,140 @@
+{
+  "bin": 1064262,
+  "tile": [
+    4826,
+    6151
+  ],
+  "feature": 2750609810,
+  "ring": [
+    [
+      12155,
+      -33378
+    ],
+    [
+      12147,
+      -33347
+    ],
+    [
+      12153,
+      -33345
+    ],
+    [
+      12152,
+      -33341
+    ],
+    [
+      12205,
+      -33327
+    ],
+    [
+      12203,
+      -33319
+    ],
+    [
+      12259,
+      -33305
+    ],
+    [
+      12268,
+      -33343
+    ],
+    [
+      12239,
+      -33351
+    ],
+    [
+      12242,
+      -33360
+    ],
+    [
+      12166,
+      -33379
+    ],
+    [
+      12165,
+      -33375
+    ]
+  ],
+  "bbl": 1021760030,
+  "address": "715 West 179th Street, Manhattan",
+  "identity": "The city outline and 715 W 179 ST record match the long part on BBL 1021760030. Photo caption puts Holyrood Church on the Fort Washington Avenue corner; the short west end faces that avenue. Paired laser peaks flank a third central high point at the entrance, with twin pitched nave planes extending east. The entrance is not on the long West 179th Street wall.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Holyrood_Church_715_West_179th_Street.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2013-12-09",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        1036
+      ],
+      "sha256": "a72c3e04fe8024912441030bcb9f7eaea5b6de581e521a1af7a31398260add4f",
+      "observed": "Brown rough masonry with pale buff carved trim. Two open dark doors below lobed archivolts and a small triangular trefoil, stairs and railings. A large pointed window with narrow lights and tracery over a pierced rail, flanked by smaller pointed aisle windows. Blind niches, a band of round ornaments along both rakes, two pinnacles and central cross. A tree masks the right buttress and part of the tracery. A van cuts across the left foot."
+    }
+  ],
+  "fit": {
+    "scope": "Fort Washington Avenue front, entrance stairs and nave roof west of the overlapping map part.",
+    "frame": "x right from ring[0] facing the church; depth positive east into the site. Level model grade at -0.68 m.",
+    "ground": "USGS NY_NewYorkCity, class 2; 57 points at x 0–15 m and depth −6 to −1 m, median 62.41 m (62.26–62.57).",
+    "roof": "Class 1 returns above 67 m at depths 6–29 m. Least-squares y relative to 62.40 m; each row gives x bounds, count, slope, intercept, median absolute residual (m). No holdout. Intersect nave fits near x 7.43, h 17.57 m. The higher front parapet is separate.",
+    "profiles": [
+      [
+        -1.4,
+        2,
+        206,
+        0.626,
+        8.199,
+        0.055
+      ],
+      [
+        2.9,
+        7.1,
+        249,
+        0.855,
+        11.217,
+        0.074
+      ],
+      [
+        7.7,
+        12.1,
+        236,
+        -0.856,
+        23.923,
+        0.125
+      ],
+      [
+        12.9,
+        15.7,
+        145,
+        -0.599,
+        17.042,
+        0.094
+      ]
+    ],
+    "peaks": "At depth ~3 m: x 2.67 / 7.86 / 12.26 reach 22.79 / 21.35 / 23.35 m. Use equal-height pinnacles; returns need not hit finials.",
+    "photo": "Approximate frontal homography from spires, cross, door axis, aisle eaves and bases. Top-left pixel origin, map (x,h,1) to homogeneous pixels; divide by last component. Excludes relief depth.",
+    "projection": [
+      [
+        37.111,
+        6.962,
+        128.015
+      ],
+      [
+        -9.761,
+        -34.212,
+        944.335
+      ],
+      [
+        -0.011285,
+        0.016198,
+        1
+      ]
+    ],
+    "checks": "Projected large-window left foot [343,640] vs [347,638], apex [438,366] vs [436,370]; twin door outer heads [386,798] and [495,796] vs [384,800] and [492,800]. After narrowing and moving the left aisle light its apex lands at [188,673] vs [182,678]. Approximate readings; depth changes and tree cover preclude a precise fit."
+  },
+  "caveats": [
+    "City record year 1910 differs from 1914 in the Commons caption. The photograph documents December 2013, not present condition.",
+    "The overlapping east buffer on tile 4827/6151 (feature 36611800) is still generated. Stop the study at this joint, not a reconstruction of the east end. Side masonry simplified.",
+    "Relief, obscured right details, tracery subdivisions, stair dimensions and colors are estimates. Ground falls toward the east; use the flat viewer street."
+  ]
+}

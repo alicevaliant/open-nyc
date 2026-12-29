@@ -1,0 +1,110 @@
+{
+  "bin": 1035053,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 2651492922,
+  "ring": [
+    [
+      5502,
+      -11985
+    ],
+    [
+      5534,
+      -12044
+    ],
+    [
+      5439,
+      -12097
+    ],
+    [
+      5407,
+      -12038
+    ],
+    [
+      5369,
+      -12059
+    ],
+    [
+      5336,
+      -12000
+    ],
+    [
+      5396,
+      -11967
+    ],
+    [
+      5429,
+      -12026
+    ]
+  ],
+  "bbl": 1012727503,
+  "address": "730 Fifth Avenue, Manhattan",
+  "identity": "The city record names this 1921 building on the southwest corner at West 57th Street. The first ring edge follows Fifth north for 30.38 m. The 2013 photograph names the building on the frieze and shows the short elevation: a party seam on the left, open return at right and narrower upper mass behind. The full cornice fits that width, not the 49 m cross-street face. Only the base polygon is studied.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:USA-NYC-The_Crown_Building.JPG",
+      "credit": "Ingfbruno",
+      "date": "2013-04-26",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        500,
+        750
+      ],
+      "sha256": "e3a118279176881b85f18b98aa8a92be3d5b178c2eec1ca1be0fe0d593848fd0",
+      "observed": "Three round-headed statue niches at left beside tall rounded-corner openings. Dentils under the first window row. Eleven upper bays, seven rows: a low register, five between gilt-edged belts, then a short row below heavy brackets and a pierced parapet. One dark lattice opening per row at left switches between the first two bays. Six linked strips, bays three through eight, with four yellow relief panels each. The right and left feet are cropped."
+    }
+  ],
+  "fit": {
+    "roof": 38.05,
+    "rear": 26.7,
+    "step": 31.1,
+    "axes": [
+      2.69,
+      5.18,
+      7.67,
+      10.21,
+      12.74,
+      15.29,
+      17.85,
+      20.4,
+      22.9,
+      25.42,
+      27.99
+    ],
+    "lights": [
+      [
+        10.78,
+        12.95
+      ],
+      [
+        14.34,
+        16.69
+      ],
+      [
+        18.07,
+        20.52
+      ],
+      [
+        21.86,
+        24.41
+      ],
+      [
+        25.68,
+        28.01
+      ],
+      [
+        29.33,
+        31.74
+      ],
+      [
+        33.24,
+        35.37
+      ]
+    ],
+    "laser": "USGS NY_NewYorkCity EPT. Local x runs along the first edge; z positive toward street. Class 2 median 16.05 m absolute (99 returns, x 0–30, z 1–6); ground falls about 0.15 m to the corner. Class 1 x 6–29, z −6 to −1 median 54.09 m, median absolute residual 0.05 m to 54.10, 201/202 within 0.5 m. Separate 57th Street terrace x 24–29, z −45 to −6: 54.16 m median, 0.06 m residual, 245/270 within 0.5 m. Both strips clear the mapped upper parts. Rear wing mixed: x −20 to −7, z −66 to −62 median 42.86 m, 51/88 within 0.5 m of 42.75; x −22 to −10, z −55 to −46 median 47.19 m, 82/110 within 0.5 m of 47.15. Two approximate levels, not individual plant.",
+    "photoFit": "Approximate reprojection on the 500 × 750 photograph, top-left origin. Camera (13.67, 1.65, 23.47) relative to frontage, effective focal length 512 px, principal point (250,375), horizontal correction 0.039 rad, up 0.470, roll −0.020, radial k1 −0.069. Matched repeated plumbs, wall width and terrace: corners project (89,89) and (491,85) vs (88,89) and (490,83). Opening edges in bay five at y 426/386, 362/324, 303/268, 250/218, 203/177, 163/139, 125/106. Course checks near x 250: projected y 363,126,81 vs 363,125,80 read. In the packed-mesh overlay the niche crowns were right of their marks. Shifted 0.14 m left and lowered 0.07 m; projected x 32/61/90, y 460–461 vs about 32/62/90, y 460. Small mismatch at right and in projecting trim remains. This is an approximate fit, not independent validation."
+  },
+  "caveats": "Partial 2013 Fifth Avenue elevation above storefront level, not a present-day tenancy survey. The existing frontage records include 2026 reviews and conflict with the photograph in tenant order; keep their three independent shop geometries, not the older signs or entrances. No new lettering or flags. The fourth tall opening is partly inferred at the right crop; no attempt to recover the ground floor beyond it. Glass, grille weave, gilded relief, sculptures and depths are simplified. Side and rear walls remain schematic. Map base height 32 m conflicts with the laser terrace; the separate upper polygons (13 rings, 50–126 m) remain generated, not fitted to the photograph or city height."
+}

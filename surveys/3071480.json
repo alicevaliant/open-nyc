@@ -1,0 +1,74 @@
+{
+  "bin": 3071480,
+  "tile": [
+    4827,
+    6160
+  ],
+  "feature": 2499772580,
+  "ring": [
+    [
+      12342,
+      2400
+    ],
+    [
+      12392,
+      2387
+    ],
+    [
+      12376,
+      2321
+    ],
+    [
+      12311,
+      2338
+    ],
+    [
+      12315,
+      2354
+    ],
+    [
+      12329,
+      2350
+    ]
+  ],
+  "bbl": 3031000074,
+  "address": "179 Moore Street, Brooklyn",
+  "identity": "179 Moore Street is the four-floor city record for BIN 3071480, BBL 3031000074. OSM way 279649763 overlaps the same lot and footprint (96/95% reciprocal cover). Commons identifies the building and looks north from Moore; location projects about 7.1 m in front of the wall and 6.8 m east from its west edge. The plaque beside the opening links the photographed elevation to the street address. Tile 4826/6160 feature 2411593170 is the west buffer duplicate clipped at local x=4160, same matched BIN and 0–16 m height. Only the complete 4827 ring supplies Illustrated geometry.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:NY_Moore_Hostel_2023_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2023-04-22",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        720
+      ],
+      "sha256": "a2847f2f0f7a37ce8f04c2797f1a3356074cc8f4482e38528931370c71a7f1cb",
+      "observed": "North-facing view of the Moore Street entrance. Wine-colored base below cream render. Low barred windows on a different spacing from paired sash with a horizontal light over them. A high central opening has brick returns, a silver-toned gate with paired curves, horizontal rails, glazed upper light and projecting hood. Lower edges of another sash row visible through branches."
+    }
+  ],
+  "fit": {
+    "frame": "Metres: x east along Moore from ring[0], d inward, y above grade, width 23.382. Model deck −0.68. USGS NY_NewYorkCity EPT levels 0–8: 103 class 2 returns within the width and 0–6 m in front give median elevation 6.12 m.",
+    "roof": "Front x 0.8–22.5, d 1–16 m: 612 training returns median 12.63 m above grade; 146 withheld where (floor(x)+3 floor(d)) mod 5 = 0, median absolute error 0.06 m and 134 within 0.5 m. Rear x 9–22, d 23–29 m: 148 training median 7.66 m; 40 withheld median absolute error 0.05 m, all within 0.5 m. Other bands west to east near d=25 m about 5.1 and 8.89 m. High front returns (d 0–0.7, x 2.5–23, y>13) median 13.76 m (45); west rise (d 0–4, x 0–2.5, y>14.8) median 15.73 m (24). Roof is not a uniform 16 m extrusion.",
+    "controls": "Approximate projective fit of grade, color break, sash head and low window tops using geotag as soft prior, presumed 2.25 m gate height and centered opening. Multiply [x,y,1] by the matrix and divide by third coordinate for pixels. Inverted visible paired window spans at sill: x 5.26–6.48, 7.70–8.88, 14.93–16.28, 17.35–18.61. Door x 10.84–12.54. Four paired sill spans project within 3.2 px of marked edges at u 119/234, 337/427, 781/842, 887/936; these are fitting controls, not independent validation. Fitted color break y 2.37, first head 4.36 and upper sill about 6.47 m.",
+    "matrix": [
+      [
+        733.737,
+        29.843,
+        -3100.699
+      ],
+      [
+        125.483,
+        -579.285,
+        3187.321
+      ],
+      [
+        0.327049,
+        0.08065,
+        5.06974
+      ]
+    ]
+  },
+  "caveats": "Partial photo fit. The tree masks the left gatepost, crop excludes both ends, upper stories and roof. Outermost windows, repeated upper lights, court edges and roof volumes are inferred. Sides and rear simplified. No painted text, signage or street objects copied. Scan and 2023 photo need not depict the same state."
+}

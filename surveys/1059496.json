@@ -1,0 +1,136 @@
+{
+  "bin": 1059496,
+  "feature": 2711793220,
+  "tile": [
+    4825,
+    6154
+  ],
+  "ring": [
+    [
+      8150,
+      -23080
+    ],
+    [
+      8118,
+      -23022
+    ],
+    [
+      8143,
+      -23007
+    ],
+    [
+      8176,
+      -23066
+    ]
+  ],
+  "bbl": "1019610037",
+  "address": "1161 Amsterdam Avenue, Manhattan",
+  "identity": "NYC footprint record BIN 1059496, BBL 1019610037 identifies Casa Italiana at 1161 Amsterdam Avenue, year 1927. Matched the long west-facing side of the full ground ring to the avenue; its raised central roof agrees with the laser maximum. The clipped copy on the neighboring tile is not another wing. The Commons caption names the same building at 1151–1161 Amsterdam; the Commons camera projects to x 36.79 m, 21.40 m outward in this wall frame, consistent with the visible right return. Capture and EXIF dates agree; upload 2015-01-14.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:2014_Columbia_University_Casa_Italiana_1161_Amsterdam_Avenue.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2014-08-08",
+      "license": "CC BY-SA 4.0",
+      "sha256": "4bded698d686bfeed4b3a3c3e495f355d407f6394e2dcdea17e59f390211a396",
+      "size": [
+        960,
+        928
+      ],
+      "observed": "Central recessed dark door with flanking lamps in a rusticated base. Six outer grille positions, left partly hidden. Two stacked rows of five round-headed windows with radiating blocks, fanlights and low stone rails. Outer bays have square openings. Oval above central lower arch. Seven upper windows with pediments and balconies at ends and centre; seven smaller lights, diamond panels and a bracketed cornice. Five arches above the cornice between two little green dormers.",
+      "corners": [
+        [
+          102,
+          238
+        ],
+        [
+          840,
+          66
+        ],
+        [
+          900,
+          906
+        ],
+        [
+          16,
+          873
+        ]
+      ],
+      "glassHeads": [
+        [
+          [
+            217,
+            591
+          ],
+          [
+            304,
+            583
+          ],
+          [
+            400,
+            577
+          ],
+          [
+            503,
+            569
+          ],
+          [
+            611,
+            560
+          ]
+        ],
+        [
+          [
+            232,
+            422
+          ],
+          [
+            316,
+            410
+          ],
+          [
+            410,
+            397
+          ],
+          [
+            505,
+            383
+          ],
+          [
+            611,
+            369
+          ]
+        ],
+        [
+          [
+            245,
+            326
+          ],
+          [
+            324,
+            310
+          ],
+          [
+            414,
+            292
+          ],
+          [
+            508,
+            276
+          ],
+          [
+            610,
+            258
+          ]
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "scope": "Amsterdam Avenue elevation and a simplified laser profile on feature 2711793220 only. Integrated tile match on 4825/6154; Illustrated omits the overlapping 32 m buffer extrusion 36295540 on 4826/6154.",
+    "grade": "USGS NY_NewYorkCity EPT: 167 class-2 samples 1–6 m outward along the 29.98 m first edge, median 41.43 m. First and last 5 m medians 40.97 and 42.04; the street rises to the right. Flattened to viewer grade −0.68 m.",
+    "roof": "Metres above that median. Main hip from 24.87 to 29.02 at depth 6.4. Raised centre x 9.1–20.9, eaves 29.25 to ridge 31.4 at depth 3.2. Smaller high patches centred x 8 and 22 near the eaves and 2.25 at the rear left modeled as boxes. Compared the packed study surface, not overlapping map geometry, to all 691 returns x 1–28.98 and depth 1–12: median absolute error 0.164 m, 588 within 0.5 m. In-sample, including equipment and edges, not a held-out prediction.",
+    "front": "Wall-plane homography from the first edge at estimated eave and level datum (24.87 and 0 m), corners clockwise from upper left in preview pixels. Brought top controls inward from the projecting cornice and removed the pavement rise from the lower pair. Central axes x 7.64, 11.26, 14.96, 18.61, 22.26 m. Glass heads marked bottom to top and left to right. Back-projecting packed glass heads at 9.55, 15.80 and 19.64 m onto that plane, median error drops from 13.97 to 1.42 px (maximum 2.79 px) across 15 fitting marks. Not a holdout or test of projection depths."
+  },
+  "caveats": "One 2014 image. Return and rear openings not fitted. Tree, traffic and signals hide parts of the base and left bays; repeated details, sash divisions, stonework, colors, projections and landing inferred. No crest detail, flagpoles or lettering. Roof hip lines, outlying high patches and dormer depth approximate. This is an Amsterdam Avenue elevation study, not a seamless roof replacement."
+}

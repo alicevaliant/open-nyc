@@ -1,0 +1,156 @@
+{
+  "bin": 1063531,
+  "tile": [
+    4827,
+    6152
+  ],
+  "feature": 2750481010,
+  "ring": [
+    [
+      12282,
+      -32372
+    ],
+    [
+      12270,
+      -32351
+    ],
+    [
+      12273,
+      -32349
+    ],
+    [
+      12267,
+      -32339
+    ],
+    [
+      12321,
+      -32310
+    ],
+    [
+      12322,
+      -32312
+    ],
+    [
+      12327,
+      -32309
+    ],
+    [
+      12348,
+      -32346
+    ],
+    [
+      12345,
+      -32348
+    ],
+    [
+      12356,
+      -32368
+    ],
+    [
+      12343,
+      -32376
+    ],
+    [
+      12341,
+      -32372
+    ],
+    [
+      12310,
+      -32390
+    ],
+    [
+      12301,
+      -32375
+    ],
+    [
+      12290,
+      -32381
+    ],
+    [
+      12285,
+      -32371
+    ]
+  ],
+  "bbl": 1021430038,
+  "address": "21 Wadsworth Avenue, Manhattan",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Ft_Wash_Hts_Presb_Wadsworth_Av_174_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2011-04-07",
+      "license": "CC0 1.0",
+      "sha256": "5038b872966f673e085bf1290d572668d540cb6de32d30945b83954be269a4d5",
+      "size": [
+        500,
+        603
+      ],
+      "observed": "Northeast across the intersection: pale portico with six column positions, pediment and flanking stone balustrades. Red double door under a small round head to the right. On the return, a narrow grille and tall recessed windows. Square tower with recessed panels, huge pale-edged arched louvers, darker ledges, corner shafts and finials, white clock faces, an open cross-barred lantern and a green cap."
+    }
+  ],
+  "identity": "Fort Washington Presbyterian Church. City BIN and BBL identify 21 Wadsworth Ave (1914). The west portico sits between two short returns at W 174th Street. Camera location on Commons projects to (5527.6, −14628.7), southwest of that crossing; its direction and the offset of the tall laser cluster behind the portico agree with the photograph.",
+  "fit": {
+    "coordinates": "Metres from ring[0], x along Wadsworth to ring[1], z positive toward avenue. Heights above class-2 grade.",
+    "laser": "USGS NY_NewYorkCity EPT. 119 class-2 ground points at 0 < x < 14 and 0 < z < 6: median 62.91 m; 95 at x=16–21 on W 174th, z=−22 to 0: 62.84 m. Flat viewer sidewalk −0.68 m.",
+    "roof": "Nave ridge x=5.62; height 14.16 − 0.407 |x−5.62|. On 596 class-1 returns at x=−1 to 15, z=−24 to −10, median absolute error 0.055 m (90th percentile 0.107 m), in sample. North wing simplified to a shelf and slope; low rear patch about 5.5 m.",
+    "tower": "x=0–11, z=−9.1 to 0. Class-1 height clusters [low, high, count, median] in metres above grade. Peak 37.00 m at x=5.60,z=−4.95.",
+    "levels": [
+      [
+        15.35,
+        15.95,
+        37,
+        15.62
+      ],
+      [
+        23.6,
+        24.3,
+        51,
+        23.9
+      ],
+      [
+        27.35,
+        27.95,
+        18,
+        27.57
+      ],
+      [
+        32.6,
+        33.4,
+        14,
+        32.98
+      ],
+      [
+        36,
+        38,
+        10,
+        36.44
+      ]
+    ],
+    "camera": "Approximate projective fit to 19 grade, eave, ledge and crown points. Multiply [x,height,z,1], divide first two rows by third for source pixels. Median control miss 3.92 px. The right louver was moved toward the portico and the door shifted slightly south after projection.",
+    "projection": [
+      [
+        5.91544,
+        1.26895,
+        -14.77073,
+        41.55098
+      ],
+      [
+        -9.84436,
+        -13.68979,
+        -6.48743,
+        571.2524
+      ],
+      [
+        -0.01827,
+        0.00854,
+        -0.01325,
+        1
+      ]
+    ],
+    "checks": "Observed → projected pixels: Wadsworth louver crown (126,203) → (126,203); 174th crown (178,193) → (181,190); clock (175,145) → (175,145); door head (177,482) → (174,482); sash above (176,405) → (177,403). Window spacing compressed near the back corner to keep the last bay on the wall (493,443 → 486,445).",
+    "buffer": "Tile 4826/6152 feature 2718820390 duplicates the same 15 m map shell up to its 4160 buffer (world grid x=12352). All 15 shared corners match, with two quantized cuts at z=−32371 and −32361. Keep that extrusion only in Geometry."
+  },
+  "caveats": [
+    "The 2011-04-07 reading is of one view, uploaded 2011-05-20. The signal, street tree and fence hide column bases, most of the recessed entrance and parts of the south windows. The recess, rear bay spacing and small trim are inferred.",
+    "The opposite pair of tower faces repeats the visible scheme. Unseen elevations, wall texture, clocks, terminal ornament, rear roofs and trim are simplified. The city record height 14.5 m represents the body, not the tower."
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "bin": 1006644,
+  "tile": [
+    4824,
+    6159
+  ],
+  "feature": 2478386300,
+  "ring": [
+    [
+      2675,
+      -3574
+    ],
+    [
+      2632,
+      -3598
+    ],
+    [
+      2596,
+      -3532
+    ],
+    [
+      2639,
+      -3508
+    ],
+    [
+      2651,
+      -3530
+    ],
+    [
+      2652,
+      -3530
+    ]
+  ],
+  "bbl": 1004620007,
+  "address": "7 Taras Shevchenko Place",
+  "fit": {
+    "transept": [
+      8.15,
+      13.9,
+      12.21
+    ],
+    "frame": "Metres. x from street left to right along East 7th Street (22.288 m); d inward, h from grade. Transept array gives the return window sill, middle crown and flanking crown.",
+    "roof": "USGS NYC LiDAR. 81 class-2 samples at x 0–22, d −7 to −1: median 11.59 m, middle half 11.54–11.63. Heights above that benchmark: front lantern x 10–12 d −1.5 to 1.8 max 22.90 (31 samples); corner lantern x 19.6–21.8 d .1–2.6 max 15.16 (19); ridge x 10.3–12.2 d 2–6 median 17.59 (21); low side x 19.6–21.6 d 3.8–5.6 median 6.28 (9); rear terrace x 1–5 d 28–33 median 5.15 (61); transept parapet x 21.2–22.6 d 12.5–16.8 max 18.90 (18). Roof strips and rounded ends simplify this section.",
+    "projection": "Approximate two-plane fit to the corrected preview. Let L = 22.288 − x; s = 1 + .037578 L + .024685 d. Pixels u = 376.4 + (32.598 d − 21.414 L)/s, v = 744.98 + (107.136 − 39.002 h)/s. Solved against the near corner, base and tower, bell and gable marks. Not a calibrated camera or independent holdout.",
+    "controls": "Observed vs projected pixels: return narrow light head (422,744) vs (422,745); middle light of corner triple (422,524) vs (425,525); small door arch (345,728) vs (345,729). Rectification moved the right transept light axis to d 18.31 and widened the upper front screen to its visible right edge. Lantern caps less certain: near (386,293) vs (392,304); central (210,178) vs (208,192)."
+  },
+  "identity": "Saint George Ukrainian Catholic Church, Manhattan. The city record for this exact classified polygon gives BIN 1006644 and BBL 1004620007, 7 Taras Shevchenko Place. The photo looks across the junction toward the short East 7th Street front on the left and the longer Taras Shevchenko Place wall on the right. The latter follows the second ring edge. Other polygons share feature 2478386300; this is the ring starting at tile point (2632,498) before reversal.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Saint_George_Ukrainian_Catholic_Church_(55379883942).jpg",
+      "credit": "ajay_suresh (Flickr, via Wikimedia Commons)",
+      "date": "2026-06-24",
+      "license": "CC BY 4.0",
+      "size": [
+        960,
+        960
+      ],
+      "sha256": "7becfeb3b800089c2d3d3b50152b28485406fd351c0c06a7e4a9f325b2ed5d05",
+      "observed": "Street signs read E 7 St and Taras Shevchenko. Left: steps to a dark gridded entrance, warm lintel zone, tall curved screen with circles visible at its right edge, central bell lantern. Corner: grey base, timber side door, narrow round-headed light on the return, three arched lights on each adjacent face and a small domed lantern above a scalloped coping. Right: broad buff transept with a round central head and lower arched light to its right. Pale arcade and green ribbed dome rise behind. Tree canopy covers most of the entrance and lower transept."
+    }
+  ],
+  "caveats": [
+    "Partial street study, not a reconstruction of the skyline. The central scan peaks around 33 m over grade including the finial, whereas generated feature 5417746032 occupies world y 33–43. It remains in place. A simplified straight continuation of the drum meets its underside instead of reproducing the dome. The hidden whole outline 2418333442 stays suppressed.",
+    "Trees obscure the entrance. The screen extent, repeated grille, gate, handrails, stair count and colours are interpretations, not measured patterns or iconography. Symmetry supplies the opposite corner and occluded light. Rear and opposite walls are massing only; the small plan jog and taper are simplified.",
+    "The simulator uses a level sidewalk; grade on Taras Shevchenko Place rises by a few tenths of a metre. Laser sections and the 24 June 2026 view are separate observations."
+  ]
+}

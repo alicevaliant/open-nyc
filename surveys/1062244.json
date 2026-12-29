@@ -1,0 +1,87 @@
+{
+  "bin": 1062244,
+  "tile": [
+    4826,
+    6152
+  ],
+  "feature": 2718800000,
+  "ring": [
+    [
+      10913,
+      -28739
+    ],
+    [
+      10898,
+      -28747
+    ],
+    [
+      10877,
+      -28709
+    ],
+    [
+      10892,
+      -28701
+    ]
+  ],
+  "bbl": 1020840048,
+  "address": "526 West 153rd Street, Manhattan",
+  "identity": "City BIN and tax lot match the narrow 526 West 153rd Street building. The Commons title and Manhattan category identify Holy Fathers. The street is north of the footprint: the short north end has the only high cluster in the scan; adjacent taller walls and the projecting left neighbour agree with the photograph. Tile 4826/6153 repeats the rear at its −64 buffer cut (feature 36282640); keep that exact copy only in Geometry.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Holy_Fathers_Russian_Orthodox_Church.jpg",
+      "credit": "Nina Нина",
+      "date": "2010-08-14",
+      "license": "CC BY 2.0",
+      "sha256": "b738666e4548362f82e8a106ac6208cad135850acaff06572751242849925e5f",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Buff masonry, short gable between lower returns, circular inset, two six-division round-headed lights. Recessed paired wood doors with crosses and painted tympanum below a deep pale pointed hood with greenish soffit. Two dark sconces and iron stair rails. Upper square stage and light fluted drum, a pale blue bulb with small gold accents, dark patches and a three-bar cross."
+    }
+  ],
+  "fit": {
+    "plane": "Front 7.694 m across. Approximate photo controls clockwise from left shoulder, extending to inferred grade; the wall edges and lower corners are partly obscured.",
+    "image": [
+      [
+        68,
+        258
+      ],
+      [
+        404,
+        286
+      ],
+      [
+        425,
+        644
+      ],
+      [
+        47,
+        658
+      ]
+    ],
+    "metres": [
+      [
+        0,
+        8.75
+      ],
+      [
+        7.694,
+        8.75
+      ],
+      [
+        7.694,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "check": "Wall-plane overlay: roundel center (245,290) vs (246,290), gable peak (245,211) vs (246,211). Projected sill centers (110,555), (372,553) vs about (111,554), (373,558). Door-head ends (201,469), (291,471) vs (202,470), (294,470). The hood projects out: planar apex about 10 px left of the observed edge. Keep the wall and doors centered instead of shifting them to the hood.",
+    "roof": "USGS laser, metres, x from left, d behind wall. Median class 2 sidewalk grade 43.005 (54 returns, 0<x<7.69, −8<d<−3); deeper cut beside the stairs excluded. For 1<x<6.7 and 5<d<19, 226 class 1 points: median elevation 51.70 and median absolute residual 0.024 m to 51.95−0.023d, in sample. Front stage near 54 m; 13 points above 57 m in first 5 m of same strip, maximum 58.30. Model shoulder 11.12 m above grade, cap near 15.3 m, cross top estimated 16.45 m."
+  },
+  "caveats": [
+    "Single 2010 front view, not current condition. Side and rear openings unknown. Recess depth, stairs and cross estimated; lower grade flattened. No yard fence, exact weathering, icon images or lettering. Cupola profile inferred between sparse returns."
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "bin": 1037547,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 2908214002,
+  "ring": [
+    [
+      5629,
+      -8922
+    ],
+    [
+      5562,
+      -8959
+    ],
+    [
+      5557,
+      -8957
+    ],
+    [
+      5558,
+      -8956
+    ],
+    [
+      5539,
+      -8923
+    ],
+    [
+      5567,
+      -8907
+    ],
+    [
+      5568,
+      -8907
+    ],
+    [
+      5556,
+      -8885
+    ],
+    [
+      5555,
+      -8886
+    ],
+    [
+      5557,
+      -8879
+    ],
+    [
+      5592,
+      -8859
+    ],
+    [
+      5600,
+      -8861
+    ],
+    [
+      5596,
+      -8863
+    ],
+    [
+      5626,
+      -8918
+    ],
+    [
+      5630,
+      -8916
+    ]
+  ],
+  "bbl": "1013150044",
+  "address": "212 East 42nd Street, Manhattan",
+  "identity": "Tile and city lot identify the 112 m L-shaped tower part at this address. Photo caption puts the building on the southwest corner at Kempner Place. The photographed column spacing under the projecting front agrees with the two shorter end spans and three longer intervals of the mapped piers. Only the dark ribbon wall above that projection belongs to the fitted elevation.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:The_Westin_New_York_Grand_Central_Hotel-1.jpg",
+      "credit": "DanTD",
+      "date": "2021-11-27",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        720
+      ],
+      "sha256": "8cea60bb764af8fb52246dae22461a3c543b3c09eb1585038370a4794faf28b7",
+      "observed": "Oblique view looking across 42nd. Above the sloping podium, narrow pale vertical piers divide dark window ribbons. Four fields at least partly visible, the middle two clearest. Six lights per field with split center pair and split outer lights. Dark horizontal spandrels each with two small vents. Only a few low tower tiers are in frame."
+    }
+  ],
+  "fit": {
+    "roof": 115.31,
+    "sill": 20.2,
+    "pitch": 2.9,
+    "rows": 33,
+    "lights": [
+      0.08,
+      0.205,
+      0.36,
+      0.5,
+      0.64,
+      0.795,
+      0.92
+    ],
+    "laser": "USGS class 2 median 11.71 m from 117 points 8–13 m in front of the 34.64 m face (outside the projecting podium). Front roof x 1–24 m, depth 2–9 m: 110 returns p10/50/90 115.27/115.31/115.40 m above grade. Rear x 2–17 m, depth 25–30 m: 60 returns median 115.33. Central stack x 10–16, depth 13–18: 23 median 124.17; not this part.",
+    "projection": "Used mapped columns for approximate camera and scale, then a projective grid fitted on visible pier axes and opening corners. Sill intersections from left to right in preview pixels (extrapolated at the edges) constrain a pitch near 6.9 m. Corrected sash fractions by overlay, especially the end divisions. 14 fitted controls within 5 pixels; not a holdout. Estimate 57% of each tier glazed.",
+    "sillControls": [
+      [
+        452,
+        141
+      ],
+      [
+        522,
+        124
+      ],
+      [
+        621,
+        94
+      ],
+      [
+        743,
+        60
+      ],
+      [
+        901,
+        15
+      ]
+    ]
+  },
+  "caveats": [
+    "Partial street elevation. Extrapolated the low tower window rhythm across five fields and 33 tiers to the scanned roof; not a count of floors. Top and far end outside view. Estimated heights, colors, projection and repeating vents. Plain side and rear walls.",
+    "Separate map piers, 6–18 m projecting podium including the entrance, other wings, edge strips and central 117 m core remain generated. No attempt to correct the higher core to the city height of 124.5 m. Simplified to a single tower roof: mixed lower western pocket around 109.7 m, parapet and equipment not resolved."
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "bin": 4430341,
+  "tile": [
+    4832,
+    6157
+  ],
+  "feature": 37746370,
+  "ring": [
+    [
+      33489,
+      -12218
+    ],
+    [
+      33496,
+      -12199
+    ],
+    [
+      33525,
+      -12209
+    ],
+    [
+      33518,
+      -12229
+    ],
+    [
+      33521,
+      -12230
+    ],
+    [
+      33517,
+      -12241
+    ],
+    [
+      33502,
+      -12235
+    ],
+    [
+      33506,
+      -12225
+    ]
+  ],
+  "bbl": "4050120060",
+  "address": "Kingsland Homestead, Flushing, Queens",
+  "identity": "The photograph names Kingsland Homestead. The Commons coordinate projects to the right of the porch, looking back toward the west-facing wall. The stepped plan of way 284620987 overlaps the city footprint about 96% in each direction. BIN 4430341, lot 4050120060, has no street number in this city record. The 9.16 m short edge includes the veranda; the scan shows the distinct shed, gambrel and off-centre stack behind it.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Kingsland.jpg",
+      "credit": "Mathiou J-A",
+      "date": "2014-02-05",
+      "license": "CC BY-SA 3.0",
+      "sha256": "9ab3ab2651f8e5ee1a9e33f33036ebb9cf971702012ece99d47aaad72742eb33",
+      "size": [
+        960,
+        720
+      ],
+      "observed": "Winter view through an iron fence: pale yellow courses, dark shingle pitches, a brick stack toward the right end, three unevenly spaced upper sashes; below, a left door and two shuttered windows under a slender-posted shed porch. Slatted skirt, steps descending to the right. Branches cross the gable and a tree hides the left end."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT, depths 0–8. Metres from the front left corner along the porch to the right; positive depth into the house.",
+    "ground": 19.3,
+    "groundCount": 39,
+    "groundSample": "Class 2 within x=0–10 and 0.1–6 m in front; P10/90 19.22/19.39. Park grade in the viewer is −1.78.",
+    "profile": [
+      [
+        2.62,
+        6.84
+      ],
+      [
+        6.2,
+        9.69
+      ],
+      [
+        8.25,
+        10.29
+      ],
+      [
+        10.5,
+        9.56
+      ],
+      [
+        14,
+        6.84
+      ]
+    ],
+    "porch": [
+      [
+        0,
+        3.37
+      ],
+      [
+        2.57,
+        4.34
+      ]
+    ],
+    "check": "Class 1, x=0.2–8.9. Of 35 points over the shed, 29 within 25 cm (median absolute residual 3 cm). Across the four gambrel segments in order: 39/40, 26/29, 21/23 and 36/53 within 25 cm; median absolute errors 5, 4, 3 and 12 cm respectively. In-sample, not holdouts; rear pitch is mixed. Five high points near x=6.9–8.0 and depth 8.0–9.1 put the stack top near 11.6 m. The small return has a separate peak near depth 12 m, about 8 m high.",
+    "wall": "Four-corner rectification of the recessed wall at depth 2.62 m. Width regularized to 9.28 m, upper edge 6.8 m, porch deck 0.59 m; foot partly obscured. Corners clockwise, then opening bounds left to right in pixels, upper row first.",
+    "corners": [
+      [
+        236,
+        327
+      ],
+      [
+        514,
+        292
+      ],
+      [
+        519,
+        507
+      ],
+      [
+        237,
+        515
+      ]
+    ],
+    "openings": [
+      [
+        271,
+        343,
+        298,
+        387
+      ],
+      [
+        369,
+        333,
+        399,
+        378
+      ],
+      [
+        438,
+        323,
+        469,
+        371
+      ],
+      [
+        271,
+        435,
+        299,
+        513
+      ],
+      [
+        371,
+        426,
+        401,
+        478
+      ],
+      [
+        438,
+        422,
+        474,
+        475
+      ]
+    ],
+    "projection": "Model upper centres projected to (284.4,364.6), (383.8,354.3), (453.6,347.0). The shed tie projects to y=401/377 vs 399/377 read at the ends. Only planar controls, not the projecting porch or stack.",
+    "buffer": "Feature 2488660610 on 4832,6156 is the same 11 m outline clipped to local y=4160. Same BIN, base and matching interior vertices, with two rounded intersections at global z=−12224. Its unmodified extrusion remains in Geometry."
+  },
+  "caveats": [
+    "The porch spacing, reveal depth, sash bars, deck height and steps are estimates. No fence, tree, flag or text copied from the photograph. Side openings are schematic. Rear and small return are massing only; the main block is squared to the porch.",
+    "The canopy differs from the winter photograph. The view is shifted left on the lawn to keep the door and three upper windows visible. The neighboring paved edge rises above part of the right foundation."
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "bin": 1002288,
+  "tile": [
+    4824,
+    6159
+  ],
+  "feature": 33403970,
+  "ring": [
+    [
+      49,
+      -1293
+    ],
+    [
+      63,
+      -1285
+    ],
+    [
+      96,
+      -1340
+    ],
+    [
+      82,
+      -1349
+    ]
+  ],
+  "bbl": 1001940009,
+  "address": "46 Walker Street, Manhattan",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Walkerspace.jpg",
+      "credit": "Soho Repertory Theatre; uploaded by Yknudadams, visibility adjustment by Beyond My Ken",
+      "date": "2010-03-11 first upload; 2012-08-20 revision, capture date unknown",
+      "license": "CC BY 3.0",
+      "size": [
+        266,
+        190
+      ],
+      "sha256": "37d7dddfc8b8190f98b72eb3fb4b9de9a3b7c90de30dfb8ddd3de6c1f6267631",
+      "observed": "Dark paired leaves with small pale lights at left and a cream transom. Deep-framed light rectangle over a paneled green-black apron and square plaque at center. Stepped bases on slim dark piers. Wider shaded right opening with bright header, projecting hood and spots underneath. Fluted light edge beyond."
+    }
+  ],
+  "identity": "City footprint and tile matcher: 46 Walker Street, BIN 1002288 on lot 1001940009. Walker Street parallels the short southeast face. The number panel in the photo reads as 46, consistent with the Commons subject and the map sequence (48 and 50 to the right). The western tile clips the same front at x=64; in Illustrated omit only that exact duplicate.",
+  "fit": {
+    "width": 7.298,
+    "controls": "Approximate ground strip only. Assume left seam at −5 px, right at 251 px, threshold y=160 px, 35 px/m. Image rectangles [left,top,right,bottom] from left: doors with transom, pale panel, right opening with header.",
+    "pixels": [
+      [
+        16,
+        68,
+        54,
+        157
+      ],
+      [
+        66,
+        76,
+        134,
+        131
+      ],
+      [
+        149,
+        51,
+        230,
+        156
+      ]
+    ],
+    "laser": "USGS NY_NewYorkCity EPT. Ground median 5.25 m (43 class 2 returns, 1–6 m in front). Inset x 1–6.30, depth 1–23 m, elevations 27–29 m: linear least squares on 211 returns excluding metre strips divisible by 5; 50 withheld, median absolute error 0.033 m, 98% within 0.25 m. Mixed heights around depth 25–26. Rear inset at 26.7–28.6 m: median 10.90 m (24). Raised left patch at 3–6 m: 11 inset elevations above 30 m, median 31.59 m.",
+    "intercept": 23.514,
+    "slope": -0.04759,
+    "step": 25.5,
+    "rear": 5.65,
+    "head": 26.34
+  },
+  "caveats": [
+    "Historical entrance only. Commons credits the theatre, the first upload log names Yknudadams; neither establishes capture date. No lettering or graphics reproduced.",
+    "Low resolution and cropped top and left: glazed surfaces, colors, setback, hood and pier profiles are interpretations. The left edge and scale are approximate. Upper floors retain schematic loft treatment; no evidence here for their bay counts.",
+    "Roof thresholds, patch outline and rear edge extrapolated. Secondary clutter and neighboring elevations excluded. The western copy has its own feature number, not a separate wing."
+  ]
+}

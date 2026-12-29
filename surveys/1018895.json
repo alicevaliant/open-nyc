@@ -1,0 +1,95 @@
+{
+  "bin": 1018895,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 2610559180,
+  "ring": [
+    [
+      4500,
+      -8226
+    ],
+    [
+      4519,
+      -8216
+    ],
+    [
+      4528,
+      -8233
+    ],
+    [
+      4523,
+      -8236
+    ],
+    [
+      4530,
+      -8249
+    ],
+    [
+      4533,
+      -8248
+    ],
+    [
+      4541,
+      -8262
+    ],
+    [
+      4532,
+      -8267
+    ],
+    [
+      4538,
+      -8278
+    ],
+    [
+      4530,
+      -8282
+    ]
+  ],
+  "bbl": "1008910015",
+  "address": "123 East 35th Street, Manhattan",
+  "identity": "123 East 35th Street is the captioned address and the NYC record selected by the classified tile polygon (1903, five floors). The 9.72 m short edge faces East 35th; its west end is 9.90 m from the mapped centerline. The building narrows irregularly toward the back.",
+  "fit": {
+    "ground": "USGS NY_NewYorkCity EPT class 2 median elevation 18.19 m, 38 points 3–6 m streetward within the frontage. Excluded lower returns around 15.6 m immediately outside the wall; likely below sidewalk level. Model datum −0.68 m.",
+    "roofCheck": "Class 1 heights above sidewalk. Local x from left and d into lot in metres. For x=1–8, d=2–7, y=20.51−0.074d (86 points, median absolute residual 0.036 m). For x=1–7, d=16–22, y=23.60−0.068d (83, 0.029 m). Rear tongue x=1–3.5, d=24–28, y=16.80 (27, 0.04 m). In-sample checks; transitions follow plan offsets, not measured breaks. Sparse high returns amidships omitted.",
+    "corners": [
+      [
+        89,
+        181
+      ],
+      [
+        391,
+        65
+      ],
+      [
+        451,
+        781
+      ],
+      [
+        40,
+        764
+      ]
+    ],
+    "front": "Corners clockwise from upper left at main eave and inferred sidewalk, mapped to a 9.718 × 17.15 m rectangle. Front laser returns around d=0.1 m include a group near 17.1 m; transition toward the higher deck is approximate.",
+    "projection": "Rectified arch heads suggest 4.12 m and centers x=2.02, 4.94, 7.82 m. Their projections (119,587), (223,578), (343,568) compare with (115,584), (219,579), (341,570); raised center casement head to 8.38 m (223,408), between corners (206,412) and (245,405). Upper heads at 12.14 and 15.84 m; gable peaks around 19.6 m."
+  },
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Lanier_House_123_East_35th_Street.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2013-01-31",
+      "license": "CC BY-SA 4.0",
+      "sha256": "35fa8cdc28d01f6ff00206161ea982844b2f863aa2746595d744d468391a7bcb",
+      "size": [
+        500,
+        824
+      ],
+      "observed": "Arched lower story, two pale divided lights, darker paneled entrance on right flanked by lanterns, stone steps, urns and iron area railing. Red masonry with four fluted giant pilasters framing taller then shorter casements; narrow balustrades, deep modillioned balcony with dark pierced rail, low fourth-story windows and three green pedimented dormers."
+    }
+  ],
+  "caveats": [
+    "Only the East 35th elevation is photo-fitted. Below-grade court, foliage and tiny carvings omitted. Depth, landing, fence, colors, ornament and dormer slope approximate; rear elevations plain.",
+    "Glazing and the mansard project slightly. The eastern street wall and roof are simplified. The overlapping 21 m copy on 4825,6158 is retained only in Geometry."
+  ]
+}

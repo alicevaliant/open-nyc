@@ -1,0 +1,131 @@
+{
+  "bin": 1036460,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 1378916572,
+  "ring": [
+    [
+      5798,
+      -10890
+    ],
+    [
+      5774,
+      -10845
+    ],
+    [
+      5807,
+      -10827
+    ],
+    [
+      5780,
+      -10780
+    ],
+    [
+      5903,
+      -10712
+    ],
+    [
+      5888,
+      -10685
+    ],
+    [
+      5948,
+      -10653
+    ],
+    [
+      6013,
+      -10771
+    ]
+  ],
+  "bbl": "1013060001",
+  "address": "345 Park Avenue, Manhattan",
+  "identity": "City record 1013060001, 345 PARK AVE, 1969. Partial podium study: the low 23.08 m end toward Park Avenue at East 52nd, not the slab tower behind it. The left return runs down the long side under the tower. Of the two end-on views only this end is narrower than the tower and offset left as seen. A perspective check using both podium roof corners and three tower roof corners projects the far tower corner to (84,282), observed (84,271); using the opposite end gives (77,222).",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Blackstone_HQ_-_345_Park_Avenu.jpg",
+      "credit": "Americasroof at English Wikipedia",
+      "date": "2008-10",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        500,
+        797
+      ],
+      "sha256": "da4a43d16696fb7281ce53e5a76b18145624f0b018c48391abc1f402cc7bcdab",
+      "observed": "Only the top of the low wing reaches into the bottom of the photograph. Eight dark openings with fine vertical divisions across the near end in each of two tiers, broad pale spandrels, a continuous parapet, projecting pier strips, returns in shadow and blue reflections along the left flank. The lower edge crops the second tier; no street contact visible."
+    }
+  ],
+  "fit": {
+    "part": "Park end and start of the East 52nd return, upper registers",
+    "roofM": 22.1,
+    "laser": "USGS NY_NewYorkCity. Median of 242 class 2 points 0–8 m out from end: 17.62 m. Within 1–12 m back and 1 m clear of side edges, 719 class 1 samples: p10/50/90 above that grade 21.86/22.10/22.36 m; 94% within 0.50 m of adopted cap. Excludes tower.",
+    "controlsPx": {
+      "podiumCap": [
+        [
+          127,
+          655
+        ],
+        [
+          407,
+          682
+        ]
+      ],
+      "towerTop": [
+        [
+          179,
+          25
+        ],
+        [
+          297,
+          69
+        ],
+        [
+          84,
+          271
+        ]
+      ],
+      "firstLight": [
+        [
+          137,
+          681
+        ],
+        [
+          167,
+          684
+        ],
+        [
+          166,
+          725
+        ],
+        [
+          137,
+          723
+        ]
+      ],
+      "lastLight": [
+        [
+          381,
+          702
+        ],
+        [
+          404,
+          704
+        ],
+        [
+          411,
+          741
+        ],
+        [
+          388,
+          739
+        ]
+      ]
+    },
+    "projection": "Approximate pinhole pose: 14.39 m left of corner, 46.37 m out, 1.65 m eye; 721.9 px focal length, yaw 0.515, up 0.729, roll 0.117 rad relative to wall normal. Eight subdivisions of the end. Head 20.4 m and sill 17.56 m; lower tier 3.7 m down. Inset outer jambs another 0.38 m, lower sill 0.19 m after overlay. Projected packed top left and lower right of first pane (138,682), (167,726), last pane (383,702), (412,741); near-edge misfit up to 3 px."
+  },
+  "caveats": [
+    "Feature 1378916582, the overlapping 193 m map extrusion, stays generated. Entire podium cap uses one grade datum; the street falls eastward.",
+    "Return spacing, reveals and sash divisions are estimates. Two more repeats below the crop are inferred for continuity. No entrance or current ground treatment established. Other façades and street level remain schematic."
+  ]
+}

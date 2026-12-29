@@ -1,0 +1,83 @@
+{
+  "bin": 1003388,
+  "tile": [
+    4824,
+    6160
+  ],
+  "feature": 3853073312,
+  "ring": [
+    [
+      1110,
+      229
+    ],
+    [
+      1121,
+      278
+    ],
+    [
+      1182,
+      265
+    ],
+    [
+      1172,
+      215
+    ]
+  ],
+  "bbl": 1002790069,
+  "address": "3 Henry Street, Manhattan",
+  "identity": "Mariners Temple. The city record uses 3 Henry Street; Commons names the original Oliver Street Baptist Church and gives 12 Oliver Street. The photograph is of the Oliver entrance. Its approximate location (40.712889, -73.998111) is 16.4 m out from the short western face, opposite its midpoint within half a metre. The scan confirms the gable axis perpendicular to that face.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Mariners-temple.jpg",
+      "credit": "Dmadeo",
+      "date": "2007-07-20",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        750,
+        562
+      ],
+      "sha256": "118eb16b0b26ee287c2a4207a9565cb03722229e4ce4195f2afc80e44ec727c9",
+      "observed": "Shallow triangular pediment with layered raking courses and a narrow band of dentils above the entablature. Gray-brown stone in courses, warm buff trim. Two pale fluted shafts with paired volutes flank a dark recessed porch with red panel doors. Iron pickets in the foreground. Trees hide the ends; the stair is cropped out.",
+      "controlsPx": {
+        "apex": [
+          373,
+          24
+        ],
+        "columnHeads": [
+          [
+            313,
+            208
+          ],
+          [
+            446,
+            215
+          ]
+        ],
+        "axesNearFence": [
+          [
+            311,
+            486
+          ],
+          [
+            466,
+            489
+          ]
+        ],
+        "doorUpperRight": [
+          405,
+          393
+        ]
+      }
+    }
+  ],
+  "fit": {
+    "front": "22.729 m wide. Two column axes 2.21 m either side of center, capital tops 11.36 m up and shaft centers 0.77 m behind outer stone plane. Door leaves 2.93 m overall and 4.27 m back; recess depth trades off with inferred camera location.",
+    "projection": "Approximate pinhole with center (375,281), focal 620 px. In local right, inward, up coordinates the fitted eye is (7.94,-17.11,1.74) m; 0.178 rad right from inward, 0.374 rad up, image rotation -0.035 rad. The geotag alone does not resolve the asymmetry. Predicted apex (378,24), capitals (312,208) and (444,214), shafts at fence (310,491) and (466,487), door head right (408,393). Adjusted recess and door width to bring head into the visible gap. No independent photo holdout.",
+    "laser": "USGS NY_NewYorkCity EPT. Ground reference 8.13 m median of 95 class-2 points across front 1–7 m out, including stair. Central 7.72 m strip medians rise 0, 0.47, 1.22, 1.64 m in four 1 m bins from 4 m out to facade (8/8/9/2 samples).",
+    "roof": "Two planes fall about 0.29 m per lateral metre, ridge 17.78 m at front to 17.61 m at rear, eaves 14.48 to 14.26. With depth fraction t = depth/28.5, check 17.78 − 0.17t − 0.29|x − 11.365 − 0.14t| on 743 class-1 points at depth 1–26 m and x 1–21.7 m. In-sample median absolute error 0.083 m; 99.3% within 0.5 m. Front pediment cap 18.10 m, not included in that check."
+  },
+  "caveats": [
+    "Oliver Street elevation only. The camera estimate is displaced about 4 m laterally from the Commons location. End walls behind trees, stone layout, column carving, panel pattern, fence and individual treads are schematic. Grade falls toward the south; rendered sidewalk is level.",
+    "Side and rear walls plain. Main slopes continued across a short rear transition where returns drop. Retain separate eastern wing 3853073072 unchanged: nominal 8 m map part may take the city height of 18.5 m, higher than wing returns. Suppressed outline 2780795850 is not a roof."
+  ]
+}

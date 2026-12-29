@@ -1,0 +1,130 @@
+{
+  "bin": 1017181,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 2609040710,
+  "ring": [
+    [
+      4199,
+      -8607
+    ],
+    [
+      4267,
+      -8570
+    ],
+    [
+      4284,
+      -8602
+    ],
+    [
+      4260,
+      -8615
+    ],
+    [
+      4267,
+      -8627
+    ],
+    [
+      4247,
+      -8637
+    ],
+    [
+      4246,
+      -8635
+    ],
+    [
+      4240,
+      -8638
+    ],
+    [
+      4239,
+      -8636
+    ],
+    [
+      4162,
+      -8678
+    ],
+    [
+      4160,
+      -8673
+    ],
+    [
+      4157,
+      -8674
+    ],
+    [
+      4154,
+      -8668
+    ],
+    [
+      4136,
+      -8677
+    ],
+    [
+      4116,
+      -8640
+    ],
+    [
+      4171,
+      -8609
+    ],
+    [
+      4188,
+      -8641
+    ],
+    [
+      4192,
+      -8639
+    ],
+    [
+      4189,
+      -8634
+    ],
+    [
+      4203,
+      -8626
+    ],
+    [
+      4206,
+      -8631
+    ],
+    [
+      4210,
+      -8628
+    ]
+  ],
+  "bbl": 1008660025,
+  "address": "219 Madison Avenue, Manhattan",
+  "identity": "City record 1017181 identifies the Pierpont Morgan Library complex, lot 1008660025. The study is of the historic entrance facing East 36th Street, not the present Madison Avenue entrance. In the nominated outline the eastern 35.04 m wall faces the street behind a setback; a raised central approach in the laser returns distinguishes this entrance from the western wing.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Morgan_Library_%26_Museum,_New_York_2017_02.jpg",
+      "credit": "Mike Peel (www.mikepeel.net)",
+      "date": "2017-05-28",
+      "license": "CC BY-SA 4.0",
+      "sha256": "bb66f968313c0dfadd06986461f96412be46442883928c18b5a28d3370d805d1",
+      "size": [
+        960,
+        623
+      ],
+      "observed": "Front-on view: a pale ashlar entrance loggia, two light Ionic shafts with scroll capitals below a deep round arch, roundels on its flanks, recessed dark double door with gridded transom and a pendant lantern. Balustrades either side of steps. Two tall narrow grilles below a continuous belt, blind framed panels above it. A bracketed cornice, raised central attic and shallow figurative relief. Trees obscure portions; iron fence and gate cross the lower view."
+    }
+  ],
+  "fit": {
+    "axis": 17.38,
+    "roof": 10.92,
+    "attic": 12.9,
+    "landing": 1.32,
+    "columnOffset": 2.29,
+    "windowOffset": 7.39,
+    "projection": "Approximate front plane in the 960 px preview: (492 + 35.35(x − 17.38), 513 − 35.35h), h in metres above street. Set by landing at y466 and attic at y57; column axes at x411/573. Independent grille centers x231/754 at y383; spring near y241. Not a metric camera solve.",
+    "lidar": "USGS NY_NewYorkCity, local x along ring edge 0 and z out. Class 2 in x1–34, z1–6: 182 returns, median 23.71 m. Class 1 in x1–34, z−3 to −1: 103, median 34.64 (IQR 34.60–35.33); use 10.92 m front roof. Raised edge x12–21 z0.1–0.2: four at median 36.64. Approach x15–19 descends from about +0.9 at z0.8 to grade at z4. Western wing x−39 to −13 z−13 to 3: 656, median 35.71; connector x−9 to −2 z−17 to −10: 64, median 32.08."
+  },
+  "caveats": [
+    "Only the central portion of the eastern street elevation is photo-fitted. Depths, steps, stone detailing and color are estimates. Relief abstracted; fence, sculpture, trees and inscriptions not reproduced.",
+    "Simplified roof planes; isolated raised returns, skylights and rear changes unresolved. Other walls and western wing massing only. Adjacent tile 4824/6157 retains its overlapping western fragment 2646565280 at map/record height 14.1 m.",
+    "The 1927 record year belongs to the complex, not a construction date for this elevation. Source capture in 2017, Commons upload in 2021."
+  ]
+}

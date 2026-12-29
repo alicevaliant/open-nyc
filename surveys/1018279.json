@@ -1,0 +1,100 @@
+{
+  "bin": 1018279,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 35566600,
+  "ring": [
+    [
+      4116,
+      -7327
+    ],
+    [
+      4132,
+      -7357
+    ],
+    [
+      4087,
+      -7382
+    ],
+    [
+      4072,
+      -7354
+    ],
+    [
+      4075,
+      -7352
+    ],
+    [
+      4074,
+      -7351
+    ]
+  ],
+  "bbl": 1008850071,
+  "address": "154 Lexington Avenue, Manhattan",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:First_Moravian_Episcopal_Church_154_Lexington_Avenue.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2011-05-10",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        658
+      ],
+      "sha256": "0f4ad8e66cbde3aca689a04fda3f86d85c31c9c66d2f90d01e8fde8af525811a",
+      "observed": "Red brick gabled church at a corner. Broad white rake above stepped blind arches; two narrow round-headed lights above a white arched doorway; tall white-framed pairs each side. Red lower doorway at right, elevated landing with dark ironwork. Repeated arched lights and projecting piers on the long right flank."
+    }
+  ],
+  "identity": "First Moravian Episcopal Church. The Commons description identifies Lexington at East 30th Street and number 154. Its camera position projects about 22.6 m in front of the Lexington wall and 14.4 m beyond the north corner. City address and BBL match both tile copies of the same footprint. The long East 30th wall is on the right.",
+  "fit": {
+    "roof": "USGS NY_NewYorkCity EPT. Grade 9.26 m from 83 class 2 samples 1–6 m in front of the Lexington wall. Class 1 returns x 1–14.4 m north along the frontage, depth d 1–22 m west. Robust intersecting planes, withholding metre strips floor(d) mod 5 = 0: 604 train, 142 test, median absolute error 0.091 m, 138 within 0.25 m. Refit all 746: ridge x=8.046+0.0167d, height=15.373−0.00213d m above grade; slopes +0.5601 and −0.5773.",
+    "projection": {
+      "front": [
+        [
+          111,
+          218
+        ],
+        [
+          530,
+          151
+        ],
+        [
+          535,
+          599
+        ],
+        [
+          110,
+          596
+        ]
+      ],
+      "side": [
+        [
+          530,
+          151
+        ],
+        [
+          875,
+          297
+        ],
+        [
+          879,
+          536
+        ],
+        [
+          535,
+          599
+        ]
+      ],
+      "referenceHeight": 11.13,
+      "units": "Preview px, clockwise from upper left, estimated eave to grade. Tree-hidden edges extrapolated. Widths 15.39 and 23.30 m.",
+      "controls": "Right light pair sill ends (428,423) and (470,420) imply y 4.49–4.50 m, centre x 12.73; raised landing (354,518) gives 2.10 m. Upper sills (295,249) give 9.47 m. Brick peak (305,51) maps to x 7.80, y 14.88 below and slightly left of laser ridge; rake and shade project. Flank common sill set at 4.49 m against estimates 4.23–4.63 m."
+    }
+  },
+  "caveats": [
+    "Commons describes construction around 1845; city record lists 1910. Not resolved. The photograph represents 2011.",
+    "Tree cover and oblique view obscure left opening, stair and rear side bays. Stair run, ironwork, end spacing, colors and ornament simplified or inferred. Rear and party walls plain.",
+    "The same ground ring occurs on 4825/6158 feature 2478642150. Suppress only its exact duplicate in Illustrated, retaining both Geometry buffers."
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "bin": 1011170,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 1609472430,
+  "ring": [
+    [
+      46,
+      -4824
+    ],
+    [
+      81,
+      -4831
+    ],
+    [
+      69,
+      -4888
+    ],
+    [
+      35,
+      -4881
+    ]
+  ],
+  "bbl": "1006190078",
+  "address": "81 Christopher Street, Manhattan",
+  "identity": "The city record connects BIN 1011170 and BBL 1006190078 to 81 Christopher Street (1822). The photograph names that address and church, looking north from Christopher Street. Its three bays, gable and central lantern at the front match the 16.15 m short edge and laser profile. The west tile repeats the same shell clipped at global x=64 (feature 2496653440, same BIN and height); suppress only this exact buffer copy in Illustrated.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:St._John%27s_Evangelical_Lutheran_Church.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2013-04-30",
+      "license": "CC BY-SA 4.0",
+      "sha256": "40941d4f6837caddb0717bbe2fd9859db4b4a2427120817e07814e96d3a121bf",
+      "size": [
+        500,
+        665
+      ],
+      "observed": "St. John's Evangelical Lutheran Church. Stepped court and iron pickets. Three round entries with red doors, left open; three arched windows and pale fluted strips above a strong stringcourse. A broad lower cornice, a narrower gable with a small arched light and scroll relief. Polygonal white belfry with dark louvers, copper-colored cap, spire and cross. Tree across middle and right bays."
+    }
+  ],
+  "fit": {
+    "controlsPx": [
+      [
+        90,
+        270
+      ],
+      [
+        432,
+        346
+      ],
+      [
+        455,
+        575
+      ],
+      [
+        69,
+        601
+      ]
+    ],
+    "controlPlane": "Top left clockwise, course at 10.1 m and threshold at 0.8 m. Right edge and feet estimated. Reprojected openings, adjusted apex and right spring by reference to visible margins; heights regularized across row.",
+    "centres": [
+      3.72,
+      8.57,
+      13.4
+    ],
+    "ground": 7.38,
+    "ridgeX": 7.847,
+    "peak": 13.609,
+    "pitch": 0.4531,
+    "risePerMetre": 0.00593,
+    "validation": "USGS NY_NewYorkCity EPT. Metres from street left, d inward. Median of 23 class 2 ground returns over frontage, d −7 to −3 (7.21–7.60). Robust two-sided gable fit, soft L1 scale 0.08, class 1, d 5.2–25, side insets 0.8 m. Rotate (floor(x)+2 floor(d)) mod 5: all 344 predictions within 0.5 m; median absolute error 0.03 m. Tower not in fit. At x 4–12 and d 0–5, 42 returns at 26.4–26.9, median 26.60 (19.22 m above grade); high point 29.09."
+  },
+  "caveats": "2013 view, not necessarily contemporaneous with laser survey. Projecting moldings, court and depth of openings, back of open door, flutes and ironwork estimated. Pediment slightly right of roof axis in rectification. Belfry tiers simplified, cross and tip extrapolated beyond sampled cap; plain sides and rear. No interior or temporary notices."
+}

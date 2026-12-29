@@ -1,0 +1,94 @@
+{
+  "bin": 1013560,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 2646622240,
+  "ring": [
+    [
+      1758,
+      -9550
+    ],
+    [
+      1819,
+      -9516
+    ],
+    [
+      1883,
+      -9632
+    ],
+    [
+      1822,
+      -9667
+    ],
+    [
+      1798,
+      -9624
+    ],
+    [
+      1804,
+      -9620
+    ],
+    [
+      1777,
+      -9571
+    ],
+    [
+      1771,
+      -9575
+    ]
+  ],
+  "bbl": "1007580028",
+  "address": "311 West 34th Street, Manhattan",
+  "identity": "NYC record 1013560, BBL 1007580028 names the Manhattan Center at 311 W 34 ST. The photo caption gives the view northeast across 34th; the entrance lettering confirms it. Tile 4824/6157 assigns this 31.61 m wall between 323 and 16 Penn Plaza to the same BIN. This is only the 46 m map part, not the narrow adjoining parts also matched to the city lot.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Manhattan_Center_on_a_winter_afternoon_jeh.jpg",
+      "sha256": "a083feb04608760f93229f9cb498c06b559b3f4187d27ef9d2d109a364183a88",
+      "credit": "Jim.henderson (English Wikipedia)",
+      "date": "2008-01-20",
+      "license": "Public domain (PD-user)",
+      "size": [
+        960,
+        720
+      ],
+      "observed": "Left return and main south elevation: pale coursed base, service door at left, five arched portals behind a dark deep marquee; rust-brown upper wall with five narrow round heads, two tiers of plain windows, five small balconies with paired round heads under pale arch bands, small square vents, attic and a right oval relief. Bright washout hides the upper left."
+    }
+  ],
+  "fit": {
+    "front": "Approximate 31.61 × 37.04 m rectification; extrapolate left roof corner and feet behind cars. Base of lower upper-storey arches at 12.25–12.52 m, paired arch crowns at 28.43–28.79 m and attic string near 30.74 m. Regularize rhythm to 4 m.",
+    "planePx": [
+      [
+        174,
+        -232
+      ],
+      [
+        661,
+        97
+      ],
+      [
+        704,
+        658
+      ],
+      [
+        130,
+        674
+      ]
+    ],
+    "axes": [
+      8.15,
+      12.15,
+      16.15,
+      20.15,
+      24.15
+    ],
+    "lidar": "USGS NYC EPT relative to 12.055 m median of 42 class 2 points 1–6 m outside front (p10–90 11.82–12.14). Class 1 roof regressions with x across, d into lot: 409 points x4–17, d9–36 give 38.07 + .367x; 338 x20–30 give 51.63 − .366x. Median absolute errors 4 and 3 cm. Front x13–30, d0.6–6 has 103 points near 37.65 + .357d. Rear x7–27, d39–53, 379 returns near 38.43; lower shoulders at left and back. Marquee returns about 4.2–4.4 m high out to 7.5 m.",
+    "ridge": 44.86,
+    "rear": 38.43
+  },
+  "caveats": [
+    "Date is camera metadata; original upload 24 January 2008. Car, tree, shadows and highlight loss: infer missing details by repetition, not an inscription or a current tenant reading. Marquee and entrance subdivisions simplified.",
+    "Map frontage narrower than the city outline. Keep the map seams and the separate 20 m and 83 m parts. Parapets, trim, roof transitions and low rear edges approximate; side walls and rear openings not surveyed."
+  ]
+}

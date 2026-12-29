@@ -1,0 +1,214 @@
+{
+  "bin": 1023163,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 11630611262,
+  "ring": [
+    [
+      4614,
+      -11799
+    ],
+    [
+      4678,
+      -11917
+    ],
+    [
+      4411,
+      -12065
+    ],
+    [
+      4378,
+      -12007
+    ],
+    [
+      4374,
+      -12010
+    ],
+    [
+      4341,
+      -11950
+    ]
+  ],
+  "bbl": 1010067502,
+  "address": "125 West 53rd Street, Manhattan",
+  "identity": "City footprint, BIN and tax lot identify the 1963 building at 125 West 53rd Street. The file identifies the building and corner; the recorded camera projects 28.15 m out and 4.99 m along the 60.76 m Sixth Avenue face from West 53rd. The setback slab behind the podium and taller building across West 54th agree with the northwest view. Only ground part 11630611262 is fitted. The coincident outline 1454270872 is hidden; upper features 1454270882 and 2599098190 start at map height 20 and remain generated.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Hilton_NY_sunny_low_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2010-07-31",
+      "license": "CC0 1.0",
+      "size": [
+        960,
+        986
+      ],
+      "sha256": "aebd3da8e1bc5e6262c2a7b71262914f216890c9eef403d0c30cc29d482c81ab",
+      "observed": "Looking northwest from West 53rd across Sixth Avenue. The cropped foreground podium has broad cream-colored top and bottom bands and pale uprights with stacked bright and dark stripes on projecting cylindrical fixtures. Between them: dark glass grids eight lights high, narrow sidelights beside much wider central panes, alternating with dark gray stone fields. These have a taller middle panel and deeply shaded horizontal joints. Recess below largely black; stalls and people block the foot. Four uprights and the north end are visible, not the southern termination.",
+      "controlsPx": {
+        "pierTops": [
+          [
+            367,
+            178
+          ],
+          [
+            633,
+            316
+          ],
+          [
+            798,
+            410
+          ],
+          [
+            908,
+            467
+          ]
+        ],
+        "heads": [
+          [
+            367,
+            230
+          ],
+          [
+            636,
+            356
+          ],
+          [
+            804,
+            441
+          ],
+          [
+            913,
+            492
+          ]
+        ],
+        "sills": [
+          [
+            366,
+            682
+          ],
+          [
+            663,
+            713
+          ],
+          [
+            828,
+            729
+          ],
+          [
+            944,
+            741
+          ]
+        ],
+        "soffits": [
+          [
+            367,
+            752
+          ],
+          [
+            669,
+            765
+          ],
+          [
+            833,
+            773
+          ],
+          [
+            949,
+            778
+          ]
+        ],
+        "midpoints": [
+          [
+            366,
+            443
+          ],
+          [
+            647,
+            528
+          ],
+          [
+            814,
+            590
+          ]
+        ]
+      }
+    }
+  ],
+  "fit": {
+    "scope": "Sixth Avenue podium elevation; reduced roof profile. Left to right on this edge is toward West 54th Street.",
+    "projection": "Perspective fit on the upper cladding plane. Assume five equal intervals of 11.811 m with 0.85 m margins; compare the four northern pier axes. Vertical marks are 20.25, 18.67, 5.84, 4.1 and 12.255 m. Corrected the lower course and soffit after projecting the grid onto the photo. RMS per coordinate 3.15 px across 19 fitted marks, not a holdout. Fitted pinhole from local [along,out,eye]=[8.63,20.96,1.6] m; yaw 49.97° right of normal, 14.16° up, image rotation −3.07°, focal length 1044.85 px, principal point [597.45,583.15]. The roughly 8 m offset from the file location and crop leave bay width uncertain.",
+    "roof": "USGS laser returns, metres above median 19.18 m (237 class 2 points 1–6 m outside the avenue edge, 10th–90th percentiles 19.03–19.29). In frontage coordinates [left,right,depth near,depth far,n,median relative height], the main deck is around 20 m; the interior upper-stack sample measures 149.07 m and is not the podium. Mixed high returns simplified to stepped masses. Viewer grade −0.68 m; a 20.70 m bearing beneath the retained tower meets its map base.",
+    "laserWindows": [
+      [
+        52,
+        60,
+        85,
+        130,
+        763,
+        20
+      ],
+      [
+        16,
+        19,
+        9,
+        130,
+        343,
+        20.11
+      ],
+      [
+        1,
+        60,
+        1,
+        5,
+        419,
+        20.31
+      ],
+      [
+        9,
+        13,
+        9,
+        28,
+        142,
+        26
+      ],
+      [
+        5.2,
+        8,
+        12,
+        26,
+        80,
+        23.51
+      ],
+      [
+        3.5,
+        11.8,
+        96,
+        113,
+        305,
+        23.36
+      ],
+      [
+        50,
+        54,
+        52,
+        71,
+        144,
+        27.46
+      ],
+      [
+        32,
+        46,
+        22,
+        125,
+        1215,
+        149.07
+      ]
+    ]
+  },
+  "caveats": [
+    "Not a tower or full-building reconstruction. Cross streets use generated bays. Southernmost podium bay, cropped glass edges and obscured ground recess are inferred. No branding, pedestrians, flags or temporary stalls.",
+    "The photograph is from 2010. Laser returns describe roof levels, not façade condition; smaller roof plant, sparse strips and exact edges are unresolved. Projection relief and colors estimated."
+  ]
+}

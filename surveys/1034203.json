@@ -1,0 +1,127 @@
+{
+  "bin": 1034203,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 35631880,
+  "ring": [
+    [
+      3963,
+      -10146
+    ],
+    [
+      3993,
+      -10130
+    ],
+    [
+      4009,
+      -10158
+    ],
+    [
+      3999,
+      -10164
+    ],
+    [
+      3998,
+      -10168
+    ],
+    [
+      4028,
+      -10223
+    ],
+    [
+      4032,
+      -10224
+    ],
+    [
+      4042,
+      -10218
+    ],
+    [
+      4058,
+      -10248
+    ],
+    [
+      4028,
+      -10265
+    ]
+  ],
+  "bbl": 1012590011,
+  "address": "44 West 44th Street, Manhattan",
+  "identity": "BIN 1034203 matches the through lot on block 1259. The photograph identifies the building by name and shows its recessed seven-bay entrance elevation; fitted on the addressed West 44th side, not the West 45th rear. Same feature in the east tile is a buffer cut at x=4032, not a second building.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Royalton-hotel.jpg",
+      "sha256": "4265e940dd12ae8f602aea93865a0c1d1b908791cee8658d53639f347908aef6",
+      "credit": "Americasroof at English Wikipedia, via Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "date": "2008-10",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Light rusticated stone around dark paired lower openings and a deep, paired-column entrance. Swept pediment with an oval. Buff brick, two windows either side of a three-window recess; seven main tiers, an overhanging arched gallery on brackets, small upper openings and stepped cornice. Street level cut off."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8; x from southwest seam along West 44th, d inward in metres. Class 2 ground median of 85 returns at 0<x<15.388 and -6<d<-1, interquartile 20.15–20.29. Viewer datum −0.68.",
+    "ground": 20.23,
+    "main": 42.47,
+    "rear": 42.375,
+    "head": 53.11,
+    "spine": 47.195,
+    "validation": "Classes 1 and 17. [x0,x1,d0,d1,train,test,level,median test absolute error,count within 0.5m]. Test floor(2d) mod 5 = 0; train median. Front cornice uses median of 14 returns x 0.5–15, d −1.5 to −0.65 without holdout.",
+    "zones": [
+      [
+        1,
+        15,
+        2.5,
+        14,
+        298,
+        87,
+        42.47,
+        0.12,
+        76
+      ],
+      [
+        1,
+        15,
+        46,
+        58,
+        308,
+        84,
+        42.375,
+        0.145,
+        64
+      ],
+      [
+        4,
+        8,
+        16,
+        19.5,
+        23,
+        4,
+        53.11,
+        0.26,
+        4
+      ],
+      [
+        2,
+        3.8,
+        27,
+        33,
+        12,
+        5,
+        47.195,
+        0.045,
+        5
+      ]
+    ],
+    "photo": "Planar rectification of preview, top-left pixels [111,91] [320,15] [448,443] [52,521], mapped to 15.388 m span between 39.1 m cornice and estimated 8.5 m belt. Upper wings read near x 1.85/3.7 and 11.7/13.55 m; sill pitch about 3.1 m. Recess and projections adjusted separately."
+  },
+  "caveats": [
+    "The photo predates the laser sample. Approximate plinth and door below crop, inferred depths, simplified carvings and no lettering.",
+    "Rear and side walls are massing only. Roof pockets and equipment suggested by local returns; middle deck mixed, simplified, not a continuous level fit. East-tile sliver retained in Geometry only."
+  ]
+}

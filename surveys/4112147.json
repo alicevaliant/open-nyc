@@ -1,0 +1,143 @@
+{
+  "bin": 4112147,
+  "bbl": 4049600001,
+  "tile": [
+    4831,
+    6156
+  ],
+  "feature": 2845557230,
+  "ring": [
+    [
+      32395,
+      -12245
+    ],
+    [
+      32428,
+      -12259
+    ],
+    [
+      32422,
+      -12276
+    ],
+    [
+      32438,
+      -12283
+    ],
+    [
+      32427,
+      -12309
+    ],
+    [
+      32425,
+      -12308
+    ],
+    [
+      32414,
+      -12332
+    ],
+    [
+      32401,
+      -12326
+    ],
+    [
+      32406,
+      -12314
+    ],
+    [
+      32398,
+      -12310
+    ],
+    [
+      32395,
+      -12318
+    ],
+    [
+      32381,
+      -12312
+    ],
+    [
+      32385,
+      -12305
+    ],
+    [
+      32372,
+      -12300
+    ]
+  ],
+  "address": "Northern Boulevard at Linden Place, Flushing, Queens",
+  "identity": "Flushing Town Hall. The record for BIN 4112147 on BBL 4049600001 gives 1862 and 17.4 m, no street number. The named northeast view across Northern Boulevard shows its south-facing entrance and long west face towards Linden Place. Their short-to-long proportion, porch and both gable axes agree with the mapped hall and returns. The same complete outline occurs under feature 2846208550 on tile 4831/6157; only the exact repeated shell is suppressed in Illustrated.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Flushing_Town_Hall_jeh.JPG",
+      "credit": "Jim.henderson",
+      "date": "2009-04-19",
+      "license": "Public domain",
+      "size": [
+        960,
+        718
+      ],
+      "sha256": "82090cac8043bb7e7e2fba5349ddac2ccb77ed3c4e49d69484fa4769947e8eee",
+      "observed": "Salmon masonry over a stone base, deep brown ledges, corbels and cross rails. Four capped piers across the entrance front, three paired arched upper lights, larger middle opening, open three-arch porch with balustrade and broad stair. West: two rows of six, divided into three pairs by taller piers. Round light above the middle pair. Narrow pinnacles rise above the parapets.",
+      "frontControlsPx": [
+        [
+          419,
+          175
+        ],
+        [
+          526,
+          156
+        ],
+        [
+          668,
+          210
+        ],
+        [
+          745,
+          282
+        ],
+        [
+          777,
+          552
+        ],
+        [
+          415,
+          528
+        ]
+      ],
+      "westControlsPx": [
+        [
+          314,
+          218
+        ],
+        [
+          238,
+          286
+        ],
+        [
+          176,
+          370
+        ],
+        [
+          147,
+          584
+        ],
+        [
+          290,
+          556
+        ]
+      ],
+      "reading": "Approximate projective fit across the two walls using corners, course and pinnacle marks. The first two upper heads on the west project to about (378,374), (323,400) against (377,373), (321,402); rear two project about 14 px high, keeping level heads rather than forcing a slope. Corrected the middle west pair off a regular grid to 11.32 and 15.39 m back. Central front head projects to (609,365), compared with (608,364); left head to (472,367) against (475,361). Cross rails and stair handrails added on comparison."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "Metres along the 16.224 m frontage, depth d inward. Street grade in the mesh −0.68 m.",
+    "ground": "39 class-2 points over x 0–16, d −6 to −2 m give median 6.11 m. Use 6.10 m; class-2 medians along the west wall rise from 6.09 to 6.35 m towards the rear.",
+    "roof": "Soft-L1 gable fits to class-1 returns 11.8–19 m above reference. Main: x 0.6–16, d 0.5–7.4 or 19.8–26. Cross: x 0.6–4 or 12–16, d 8.4–17.8. Draw main ridge 17.32 m at x 8.28, eaves 12.94 and 13.02 m; cross ridge 17.35 m at d 13.13, eaves 15.12 m. In-sample absolute vertical residual medians against the drawn planes: 0.137 m (208/235 within 0.30 m) and 0.073 m (75/76).",
+    "secondary": "Class-1 median heights: rear projection 9.775 m (22), east wing 11.41 m (77), northeast 13.485 m (64) with higher cluster simplified to 14.95 m. Porch deck 5.56 m (24, x 4.8–11.8, d −3.4 to −1.2)."
+  },
+  "caveats": [
+    "The 2009 photograph and laser survey are not simultaneous. Pinnacles and openings are estimated from the image, not surveyed individually. No flag, lamps, lettering, banners or small rear chimneys.",
+    "Square the slight map taper for the hall and wings; simplify the stepped rear roofs, hidden east and rear walls and the obscured area behind the arcade. Stair depth, joinery, traceries and rail spacing are inferred."
+  ]
+}

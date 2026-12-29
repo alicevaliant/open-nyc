@@ -1,0 +1,72 @@
+{
+  "bin": 1017602,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 2654243280,
+  "ring": [
+    [
+      4137,
+      -9374
+    ],
+    [
+      4100,
+      -9306
+    ],
+    [
+      4158,
+      -9274
+    ],
+    [
+      4163,
+      -9282
+    ],
+    [
+      4194,
+      -9265
+    ],
+    [
+      4162,
+      -9207
+    ],
+    [
+      4177,
+      -9198
+    ],
+    [
+      4242,
+      -9316
+    ]
+  ],
+  "bbl": 1008690074,
+  "address": "455 Fifth Avenue, Manhattan",
+  "identity": "The Commons image identifies the NYPL branch. At Fifth and East 40th the entrance is on the shorter, avenue elevation, with a longer return to its left. The city BIN and lot at 455 Fifth Avenue match that NW-facing corner and the mapped dogleg behind it. The first edge runs south along Fifth; the last runs west on 40th.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:NYPL_-_Stavros_Niarchos_Foundation_Library_(51395492421).jpg",
+      "credit": "ajay_suresh",
+      "date": "2021-08-21",
+      "license": "CC BY 2.0",
+      "sha256": "8eb2fb1b7755d957559cd87f92488426c15c02006d8981ab929d50bb348060ec",
+      "size": [
+        960,
+        960
+      ],
+      "observed": "Pale masonry, a granite-colored plinth, continuous ledges, dark projecting dentilled cornice and green ribbed rooftop volume. Four high sash rows: three triplets and a quartet on Fifth, nine pairs on 40th. Beneath are two tall glazed levels, wide dark portal in the second Fifth bay and light stone piers with caps. Traffic, flags and scaffolding conceal some lower details."
+    }
+  ],
+  "fit": {
+    "roof": 29.78,
+    "high": 46.67,
+    "shoulder": 41.76,
+    "rear": 33.22,
+    "laser": "USGS NY_NewYorkCity EPT. Median class 2 grade 23.80 m (117 returns, 1–5 m in front). Local x along Fifth and depth from that face: median height / count / MAD in metres: x2–33 d2–9: 29.78 / 552 / 0.09; x17–25 d19–34: 46.67 / 241 / 0.03; x11–15 d18–22: 41.76 / 38 / 0.03; x19–29 d41–50: 33.22 / 139 / 0.16.",
+    "photo": "Approximate rectifications (top left clockwise, pixels): Fifth [470,101;904,416;903,899;470,915] to 35.04 × 31.68 m; 40th [135,556;470,101;470,915;135,894] to 54.29 × 31.68 m. Lower course near 12 m, upper sash heads near 15, 19.5, 24 and 28.5 m."
+  },
+  "caveats": [
+    "Cornice height anchored to the map shell; city height 31.1 m does not describe the higher scanned central plant. Its external ribbing is photo-led, the steps simplified to scan plateaus. No assumption of identical capture dates.",
+    "Sash and course depths, obscured ground lights and far side bays estimated. Party walls and rear dogleg are massing only. No lettering or street furniture reconstructed.",
+    "The western tile has a clipped duplicate (2652999830, same base and height); only that exact buffer polygon is suppressed in Illustrated."
+  ]
+}

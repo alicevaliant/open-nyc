@@ -1,0 +1,150 @@
+{
+  "bin": 1015177,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 35655970,
+  "ring": [
+    [
+      2452,
+      -8546
+    ],
+    [
+      2473,
+      -8535
+    ],
+    [
+      2476,
+      -8536
+    ],
+    [
+      2477,
+      -8539
+    ],
+    [
+      2487,
+      -8535
+    ],
+    [
+      2511,
+      -8578
+    ],
+    [
+      2514,
+      -8576
+    ],
+    [
+      2521,
+      -8589
+    ],
+    [
+      2532,
+      -8583
+    ],
+    [
+      2542,
+      -8601
+    ],
+    [
+      2502,
+      -8623
+    ],
+    [
+      2496,
+      -8622
+    ],
+    [
+      2491,
+      -8618
+    ],
+    [
+      2486,
+      -8621
+    ],
+    [
+      2482,
+      -8620
+    ],
+    [
+      2481,
+      -8618
+    ],
+    [
+      2479,
+      -8619
+    ],
+    [
+      2478,
+      -8617
+    ],
+    [
+      2470,
+      -8621
+    ],
+    [
+      2455,
+      -8593
+    ],
+    [
+      2464,
+      -8587
+    ],
+    [
+      2453,
+      -8567
+    ],
+    [
+      2449,
+      -8570
+    ],
+    [
+      2445,
+      -8564
+    ],
+    [
+      2450,
+      -8562
+    ],
+    [
+      2447,
+      -8556
+    ],
+    [
+      2453,
+      -8553
+    ],
+    [
+      2451,
+      -8550
+    ]
+  ],
+  "bbl": "1008070018",
+  "address": "137 West 31st Street, Manhattan",
+  "identity": "The NYC record at BBL 1008070018 matches the church on West 31st. The photograph looks north across that street. Its central spire, tiered belfry and low outer doors align with the high returns just in front of a long gabled nave and the two recessed shoulders of feature 35655970.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Francis_Assisi_RCC_W31_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2011-04-30",
+      "license": "CC0 1.0",
+      "sha256": "f009f8bb98f8ba6f5417ddbe2ea5223380652b0d78e0ba71bc66e918c1b4fca7",
+      "size": [
+        500,
+        742
+      ],
+      "observed": "A pale yellow facade with red-brown courses, three raised entrances and arched side windows under swept gables. Two small hipped copper-roofed bays flank the projecting pediment and columns. A tall round-headed pictorial panel between figures, an oval relief, triple apertures, a smaller open bell stage and a tapering green spire with a cross."
+    }
+  ],
+  "fit": {
+    "grade": "USGS NY_NewYorkCity: 35 class 2 points within the first edge and 0\u20136 m outward, median 11.90 m, quartiles 11.88 and 11.96. Model pavement \u22120.68.",
+    "nave": "Metres from first vertex along first edge, d positive inward. For \u22123.6 < x < 14, 6.5 < d < 34, y = 17.32 \u2212 0.593 |x \u2212 (5.1 + 0.02 d)| gives median absolute residual 0.107 m and 1038/1049 class 1 points within 0.5 m (in sample). Secondary roof returns at x 5.32, d 22.03 reach 24.25 m.",
+    "steps": "Tower shelves near 19.6, 23.65 and 27.1 m. Spire return 41.14 m at (5.0, 2.6); cross extent estimated. Secondary roof medians at west service wing 8.33 m (77), east rear 8.49 m (111) and apse 15.42 m (56). Stair returns rise from 0.13 to 1.20 m between 3.9 and 2.4 m out. Flanking terraces around 2.6 m.",
+    "controlsPx": "First-stage cornice (181,270)\u2013(324,278); open belfry top (190,165)\u2013(294,175), cross foot near (223,55). Panel from (244,550) and (309,550) to apex (262,396); pediment peak (284,553).",
+    "photoCheck": "Approximate pinhole fit to the tower shelves, spire, side cornices and entry with principal point at image center, focal length 593 px. Panel apex projects to (260,397) vs (262,396); spire return (220,59) vs (223,55); panel feet (236,549) and (306,549) vs (244,550) and (309,550). Adjusted side roof tips toward their image marks. Oblique corners deviate by up to about 23 px; not a survey of individual mouldings."
+  },
+  "caveats": [
+    "The smaller overlapping map part 524889980 remains generated inside the tower base. Only the large ground polygon is replaced.",
+    "Perspective, setbacks, rear roofs and hidden steps are approximate. Mosaic, statues, ornament and roof lantern are simplified forms, not copies. The photo and the laser survey are not simultaneous."
+  ]
+}

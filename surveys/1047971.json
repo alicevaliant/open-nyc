@@ -1,0 +1,113 @@
+{
+  "bin": 1047971,
+  "bbl": "1015150070",
+  "tile": [
+    4826,
+    6155
+  ],
+  "feature": 35832520,
+  "ring": [
+    [
+      8823,
+      -16409
+    ],
+    [
+      8797,
+      -16361
+    ],
+    [
+      8811,
+      -16353
+    ],
+    [
+      8816,
+      -16363
+    ],
+    [
+      8833,
+      -16354
+    ],
+    [
+      8833,
+      -16349
+    ],
+    [
+      8829,
+      -16343
+    ],
+    [
+      8845,
+      -16334
+    ],
+    [
+      8872,
+      -16382
+    ]
+  ],
+  "address": "1049 Park Avenue, Manhattan",
+  "fit": {
+    "roof": 40.75,
+    "parapet": 41.45,
+    "upper": 43.76,
+    "bays": [
+      3.34,
+      7.82,
+      12.35,
+      16.88,
+      21.36
+    ],
+    "sills": [
+      10.15,
+      13.12,
+      16.18,
+      19.28,
+      22.35,
+      25.48,
+      28.55,
+      31.7,
+      34.78,
+      37.95
+    ],
+    "ground": "USGS NY_NewYorkCity EPT. Local metres from Park Avenue left, depth into lot. Class 2 in x 0–24.7, depth −5 to 0: 114 returns, median 28.80 m (10th–90th 28.73–28.87). Flatten to the viewer sidewalk.",
+    "laser": "Elevation medians in metres, x and depth ranges in metres: left front (1–6, 0.6–2) 69.58 n=17; left rear (1–6, 18–23) 69.54 n=60. Setback bar (2–22, 3.5–5.5) 72.51 n=97, spine (7–17, 6–10) 72.58 n=96 and (7–17, 17–20) 72.61 n=74. Mechanical blocks (9–11, 11–13) 75.99 n=10 and (11–14, 14–16) 78.50 n=16. Street edge (1–24, −0.3 to 0.3) 98th percentile 70.29 n=326. Simplified the transitions seen in metre depth strips.",
+    "imageCorners": [
+      [
+        153,
+        96
+      ],
+      [
+        404,
+        20
+      ],
+      [
+        425,
+        538
+      ],
+      [
+        111,
+        522
+      ]
+    ],
+    "projection": "Perspective from parapet to assumed pavement; lower corners extrapolated through traffic. Rectification first placed the central bay near 12.0 m. Extending the lower left to x=111 and leveling the second-floor course put it near 12.35 m. Projected checks in preview pixels: central belt (254,396) vs (256,397), right end of lower course (421,436) vs (419,436), outer tenth-row centers (173,195) and (366,153) vs (170,196) and (367,153). Upper sash pitch and occulted openings regularized."
+  },
+  "identity": "The Commons description and NYC footprint both give 1049 Park Avenue. The 13 rows agree with the city floor count. The 24.71 m west-facing edge runs parallel to the two Park Avenue carriageways, opposite the rear yard. The right light court and narrow gap are on the south side. Tile 4826/6156 repeats the identical nine vertices at 45 m and base zero under feature 2668696430; only that buffer copy is suppressed in Illustrated.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:1049_Park_Avenue,_Carnegie_Hill,_Upper_East_Side,_Manhattan,_New_York.jpg",
+      "credit": "Deansfa",
+      "date": "2017-12-10",
+      "license": "CC BY-SA 4.0",
+      "sha256": "733227fde0b02f614bf00d934cc606469d7343df3ac31b7b2e1d048bdf4cb84c",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Five vertical files of openings. Dark variegated brick, paler base with alternating quoins, stone bands above the second and third floors. Wide outer openings and a green curved central canopy beneath fluted piers, a railing and split arch around the upper window. Stone-framed reliefs between and outside the upper bays, long panels across two rows, shorter shields on the highest. Dark rectangular grilles beneath many windows; panes divided near mid-height. Cars, tree branches and the median obscure much of the lowest register."
+    }
+  ],
+  "caveats": [
+    "Park Avenue elevation only. The side and rear walls follow the mapped shell; their openings and the exact mechanical details are not surveyed.",
+    "The nominal 45 m extrusion and 44.5 m city height do not distinguish the lower front parapet, setback bar and higher service blocks.",
+    "Stone carving, vents, sash, canopy depth and doors are approximate. The outer dark openings are treated as portals; parked cars hide their thresholds. The photograph does not establish present condition."
+  ]
+}

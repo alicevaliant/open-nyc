@@ -1,0 +1,52 @@
+{
+  "bin": 3021055,
+  "tile": [
+    4824,
+    6162
+  ],
+  "feature": 6737320292,
+  "ring": [
+    [
+      3598,
+      10082
+    ],
+    [
+      3612,
+      10060
+    ],
+    [
+      3599,
+      10052
+    ],
+    [
+      3585,
+      10074
+    ]
+  ],
+  "bbl": "3009810001",
+  "address": "336 3rd Street, Brooklyn",
+  "identity": "Old Stone House in the park. NYC records match the two-storey 1934 building on this lot to the selected long body, not the lower wing. The Commons caption names the house; published camera coordinates land about 8.4 m southeast of this face, beyond the rightmost bay. The lower adjoining volume is on photo left and the chimney pair coincides with mapped ridge ends.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Old-stone-house-brooklyn.JPG",
+      "credit": "Dmadeo",
+      "date": "2008-10-05",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        960,
+        720
+      ],
+      "sha256": "67cec14b38df8eddeb9146c4c5066d26539fd1673b577e78798c47b41d134bb5",
+      "observed": "Red seamed gable above an irregular grey and brown stone wall. Three weathered shutter pairs upstairs. Below are three shallow brick heads, a dark entry with a red leaf at left, and two pale shutter pairs framing divided lights. Vegetation masks bottom and upper right."
+    }
+  ],
+  "fit": {
+    "frame": "x northeast, d inward from southeast wall. Width 11.802 m, normal depth 6.908 m. Path grade −0.90 in scene; foundation extends to surrounding grass.",
+    "photo": "Approximate pinhole fit to wall ends, left stack, eave and ridge: focal length 1153 px, centre (480,360), station (x 10.25, h 2.01, d −17.82 m). Not survey control: the camera geotag suggests a closer view. Corrected jamb widths and head heights after fitting the gutter above the wall. Upper head pairs read near (198–257,302), (389–457,292), (601–678,286); projected model opening corners (195,302)–(260,300), (387,294)–(457,292), (600,286)–(677,282). Lower heads read y457–461 and project y457–462. Roof aligns less tightly, around 10 px uncertainty at right.",
+    "roof": "USGS NY_NewYorkCity EPT. Class 2 median 10.46 m from 31 points 1–6 m out. Robust planes on non-ground samples x=1–10, d=0.12–3.12 and 3.3–6.55: h=6.034+0.967d−0.002x (100 points) and h=12.157−1.000d+0.004x (104). Every fifth return withheld before refitting: median absolute errors 0.134/0.160 m, 14/20 and 15/21 within 0.25 m. Rear outliers over 2 m. Use simplified junction d=3.13, h=9.05 plus ridge cap. End clusters reach about 10.9 m."
+  },
+  "caveats": [
+    "Only the main body is replaced. The southwest wing (6737320272) and both chimney parts (6737320300) keep map geometry. Hidden envelope 2482362810 remains suppressed.",
+    "Side and rear walls are plain. Relief, stone pattern, shutter construction, muntin repetitions and obscured sills are estimates. No flags, window equipment, or temporary plantings reconstructed. The generated tree screens part of the upper right."
+  ]
+}

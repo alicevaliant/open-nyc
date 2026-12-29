@@ -1,0 +1,71 @@
+{
+  "bin": 1043957,
+  "tile": [
+    4826,
+    6156
+  ],
+  "feature": 2656159430,
+  "ring": [
+    [
+      8286,
+      -13414
+    ],
+    [
+      8298,
+      -13408
+    ],
+    [
+      8321,
+      -13450
+    ],
+    [
+      8310,
+      -13457
+    ]
+  ],
+  "bbl": 1014260118,
+  "address": "251 East 71st Street, Manhattan",
+  "identity": "The 251 gate and photograph title agree with city BIN, BBL and address on this 6.07 m north-side frontage. Feature 2656159430 selected; separate rear part 2806418570 retained.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:251_East_71st_Street_2024_jeh.jpg",
+      "credit": "Jim.henderson, Wikimedia Commons",
+      "date": "2024-11-03",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "b9e831159dd696a72351d8a6cb3567f0ad4a997bcc91292febc965cc7dc4f1fb",
+      "observed": "251 on square-grid fence; pale flush panel wall with fine vertical seams between dark, convex vertical ovals. Three visible rows of three. The lower right oval is in a darker door with a thin drip cap and a wall fixture at left. Gravel bed behind screen at left, paved entry at right.",
+      "corners": [
+        [
+          115,
+          0
+        ],
+        [
+          423,
+          -15
+        ],
+        [
+          408,
+          568
+        ],
+        [
+          44,
+          520
+        ]
+      ],
+      "reading": "Projective fit of about 9.67 m visible height from estimated foot, width and assumed door scale. Both seams extrapolated. Door head at (308,389)–(386,394) rectifies to 2.47 m. Upper oval crowns (155,27),(258,22),(364,16); middle (140,218),(245,218),(354,219); lower (122,390),(228,398),(348,410). Moving the estimated sill down 6–12 px and scaling height accordingly reduced worst of 36 rim discrepancies from 12.8 to 8.4 px; upper six within 6.1 px. Plane check only; oblique and screened rim picks approximate."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8; distances in m, x from left on 71st, d into lot.",
+    "ground": 17.98,
+    "grade": "Median of seven class 2 returns, 0<x<6.072 and −5<d<−1 (17.86–18.36). Flattened in scene.",
+    "ridge": 13.487,
+    "fall": 0.04413,
+    "validation": "Least squares h = ridge − fall × d. Classes 1,17 in 1.4<x<5.7, 2<d<18.8 with 12<h<14 above grade; 147 training. Held out floor(2d) mod 5 = 0: 46/46 within 0.5 m, median absolute error 0.063 m. Tests interior slope only, not boundary or trim. Rear strip 19.5<d<21.5 median 3.245 m (30 returns, mixed), corresponds to the retained extension."
+  },
+  "caveats": "Partial elevation only. The 2024 image cuts off above the third row; the city lists four floors. Upper wall is blank for lack of evidence, parapet near 14.72 m from high returns at front. Grade, wall scale, lens curvature and tint, panel seams and screen depth estimated. Gravel hides base. Plain sides; the retained rear part may render taller than its scanned height because of the city override."
+}

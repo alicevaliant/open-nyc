@@ -1,0 +1,127 @@
+{
+  "bin": 1001143,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 2780763692,
+  "ring": [
+    [
+      -45,
+      1980
+    ],
+    [
+      -81,
+      1937
+    ],
+    [
+      -107,
+      1960
+    ],
+    [
+      -80,
+      1988
+    ],
+    [
+      -77,
+      1985
+    ],
+    [
+      -65,
+      1999
+    ],
+    [
+      -68,
+      2001
+    ],
+    [
+      -46,
+      2026
+    ],
+    [
+      -34,
+      2016
+    ],
+    [
+      -57,
+      1991
+    ]
+  ],
+  "bbl": "1000727501",
+  "address": "170 John Street, Manhattan",
+  "identity": "City BIN and lot at 170 John Street match the whole 20 m extrusion west of the tile edge. The 170 number at right in the photograph of 170–176 and the long, continuous twelve-bay block facing the mapped John Street establish the elevation. The narrower tail extends toward South Street; its face is not in this reading.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:170-176-john-st.jpg",
+      "credit": "Dmadeo",
+      "date": "2008-04-04",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        960,
+        720
+      ],
+      "sha256": "e5bfc7383016266994c73fd4f03d4c41f3e559e0d115c02398ccb327c827c661",
+      "observed": "Tall glazed openings under projecting dark awnings, square piers with caps. Four tall pale-sash tiers in gray coursed stone, then a heavy projecting cornice and twelve low attic windows. Three lights across a sash; tall lower openings and progressively shorter upper openings. Thin rail along the parapet."
+    }
+  ],
+  "fit": {
+    "roof": 20.24,
+    "laser": "USGS: 53 class 2 returns 1–6 m outside the John plane, median elevation 1.51 m. From 1 m inside each end, 2–4 m behind the wall: 179 returns, relative p10/50/90 20.14/20.24/20.37 m. Narrow extension x = −14 to −1, depth 8–12 m: 180, median 20.18. Treat as one roof; localized higher returns and low rear edge unresolved.",
+    "projection": "Rectified the 25.38 m front between cornice and base course, at estimated heights 18.11 and 4.60 m. Adjusted extrapolated left edge using sash positions. Checked a projected overlay of all five upper tiers. Rows give sill, head, clear width in m, then horizontal panel count.",
+    "controls": [
+      [
+        42,
+        210
+      ],
+      [
+        866,
+        14
+      ],
+      [
+        925,
+        576
+      ],
+      [
+        -28,
+        597
+      ]
+    ],
+    "rows": [
+      [
+        4.86,
+        7.31,
+        1.13,
+        6
+      ],
+      [
+        8.36,
+        10.43,
+        1.03,
+        6
+      ],
+      [
+        11.51,
+        13.38,
+        1.03,
+        6
+      ],
+      [
+        14.28,
+        16.3,
+        1.03,
+        6
+      ],
+      [
+        18.23,
+        19.38,
+        1.03,
+        2
+      ]
+    ]
+  },
+  "caveats": [
+    "Commons description dates the work to 6 July 2007; current replacement uploaded 5 April 2008 has EXIF 4 April 2008. Record lists five floors; the model follows the photographed small upper lights as well as four tall rows over the base.",
+    "Trees and crop mask the left end and door bottoms; regularized glazing and awnings, estimated projection and palette. No signage. Returns and extension plain.",
+    "The neighboring tile 4824/6160 repeats the east end about 0.44 m above the laser plane. Only Geometry retains that copy."
+  ]
+}

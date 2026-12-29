@@ -1,0 +1,82 @@
+{
+  "bin": 1033718,
+  "tile": [
+    4825,
+    6155
+  ],
+  "feature": 2708982030,
+  "ring": [
+    [
+      4109,
+      -17432
+    ],
+    [
+      4167,
+      -17400
+    ],
+    [
+      4179,
+      -17422
+    ],
+    [
+      4175,
+      -17424
+    ],
+    [
+      4191,
+      -17452
+    ],
+    [
+      4141,
+      -17480
+    ],
+    [
+      4126,
+      -17452
+    ],
+    [
+      4122,
+      -17454
+    ]
+  ],
+  "bbl": 1012440008,
+  "address": "307 West 79th Street, Manhattan",
+  "identity": "West 79th address and building identified by the Commons title and caption; 307 visible in the transom. Camera projects roughly 25 m out across the street near the axis of the entrance. NYC record matches 307 W 79 ST, BIN 1033718 and BBL 1012440008, and OSM way 270898203 overlaps the same lot footprint in both directions (95% each). The approximately 5 m slot between wings matches the low scan returns. The feature on 4824/6155 is a buffer duplicate (2708982032), same matched BIN and 0–40 m height, cut at x=4160 local. Use the whole 4825/6155 feature for Illustrated.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Imperial_Court_Hotel_307_W79_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2010-07-18",
+      "license": "CC0 1.0",
+      "size": [
+        960,
+        478
+      ],
+      "sha256": "2a9b397fa64cdb4e7265066c1adcb36af461740ee58bd5b36c40b5cbab5af061",
+      "observed": "Looking north across West 79th. Paired pale masonry wings flank an open slot. Three openings per lower level on each side: broad divided bays around a narrow pair. Horizontal joints below a heavy projecting belt; relief strips, medallions and consoles above it. On the fourth visible level the bays nearest the slot have canted glass. Dark round-headed entrance with metallic double arch, two radial bars, grille and pedestal lights. A carved crest rises just above the entrance cornice. Window pairs are visible at the far end of the slot."
+    }
+  ],
+  "fit": {
+    "frame": "Along West 79th from ring[0], x eastward, d into site, y above grade. Width 29.981 m, modeled deck −0.68. USGS NY_NewYorkCity EPT levels 0–8. Grade 17.94 m, median of 152 class 2 returns across x 0–30, d −7 to −3 (10th to 90th percentile 17.01–18.84); the strip immediately adjoining the wall includes a lower area near 14.9 m.",
+    "roof": "Hold out returns where (floor(x)+3 floor(d)) mod 5 = 0. Medians in m above grade, training / holdout counts, median absolute error in m: west x 1–11 d 1–11, 32.70 (272/65, 0.04); east x 19–29 d 1–11, 32.73 (232/65, 0.05); low court x 13–17 d 1–13, 3.84 (129/32, 0.04); rear rise x 6–24 d 21–25, 35.93 (145/37, 0.05). All but one each in court and rear within 0.5 m; all wing holdouts within 0.5 m. Mixed high pocket x 13–17, d 18–20 median 40.08 (33), represented by a small block, not a full 40 m tower.",
+    "controls": "Approximate front-plane homography: matrix times [x,y,1], normalized by last component for image pixels. Fits side edges near grade, cornice, crop top and court edges to roughly 9 pixels, assuming level model cornice at 7.15 m; street slopes. Rectified outer bay centers x 2.78, 9.63, 20.29 and 27.26 m. Arch starts at u 418/573, v 351/350, giving x 12.55/17.51 and y 3.46/3.40 m. Crown at (495,284) gives (15.04,5.58) m. Used these rather than a semicircle. The two springs and crown project within 1.4 pixels of these fitting marks and the four broad bay sill centers within 2.7 pixels.",
+    "matrix": [
+      [
+        33.98875,
+        0.57873,
+        5.98111
+      ],
+      [
+        0.30025,
+        -31.74952,
+        471.255
+      ],
+      [
+        0.00258538,
+        0.0021693,
+        1
+      ]
+    ]
+  },
+  "caveats": "Partial 2010 photograph. Vehicles hide part of the gate and the sloped areaway; grade is flattened and fence omitted. The upper floors above the crop repeat the visible cadence, not separately observed. Ornament, lighting, opening recesses and hidden court surfaces approximated. Roof steps, side setbacks and back are simplified, and the scan need not reflect the photo date. The city record lists 11 floors; ten modeled street tiers and the rear rise do not establish the interior floor count."
+}

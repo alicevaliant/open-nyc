@@ -1,0 +1,53 @@
+{
+  "bin": 1035713,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 2660104112,
+  "ring": [
+    [
+      5718,
+      -10981
+    ],
+    [
+      5785,
+      -11101
+    ],
+    [
+      5725,
+      -11135
+    ],
+    [
+      5658,
+      -11014
+    ]
+  ],
+  "bbl": 1012880033,
+  "address": "370 Park Avenue, Manhattan",
+  "identity": "The file description places 370 Park Avenue on the west side between East 52nd and East 53rd Streets. The photograph shows the long Park wall and the shorter return at left (52nd). The 1918 city footprint matches the 62.20 m first edge running north and 30.99 m return. NYC records identify stone and terra cotta.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Racquet_and_Tennis_Club_370_Park_Avenue.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2012-08-04",
+      "license": "CC BY-SA 4.0",
+      "sha256": "cefb042c602eaa1a408037f8f734c5e9c068cc827c0be95991be6a46f8fc715a",
+      "size": [
+        960,
+        665
+      ],
+      "observed": "Pale block base and quoins against buff masonry. On Park, a triple arched loggia on pale columns, flanked by four tall openings and four small framed windows on each side. Eleven tall blind arches above, five pierced by narrow slots, dark attic lights in a narrow band, cornice and balustrade. Five blind arches on the 52nd return. Trees and poles obscure much of the ground level, particularly at right."
+    }
+  ],
+  "fit": {
+    "roof": 38,
+    "laser": "USGS NY_NewYorkCity EPT. Class 2 median 16.28 m on Park, 242 returns 1–5 m out (5–95% 15.95–16.80). In metres along Park, depth: x40–60 d23–27 gives 31.14 m above grade (229, MAD 0.05); x4–31 d4.8–7 gives 33.84 (188, MAD 0.29); x4–31 d20–22.5 gives 34.13 (213, MAD 0.20). City height 34.5 m. This disagrees with the map stack.",
+    "photo": "Park control corners in preview pixels [224,2;894,221;908,596;198,624], 52nd return [35,176;224,2;198,624;18,598]. Approximate planar rectification: Park centers about 5.4 m apart, blind arcade starts near 62% of wall height, lower loggia rail at about 25%.",
+    "control": "Small window centers on the Park face, left to right, approximately (289, 296), (376, 313), (455, 319), (526, 332), (750, 363), (796, 368), (834, 375), (871, 380). The 5.38 m grid and 20.68 m center elevation reproject within about 8 pixels under the four-corner transform. This checks relative alignment, not height."
+  },
+  "caveats": [
+    "Partial elevation fit only. Retain map contact at world y=38 beneath all four generated 38–40 m upper parts, not a laser-height reconstruction. The photo proportions are fitted to this taller shell; the scanned roof bands and slope are not modeled.",
+    "Retain the map wall plan at pedestrian level. No tenants, signs, furnishings or landscaping reconstructed. Arch depth, sash divisions and simplified balustrade are inferred; photo and scan not assumed simultaneous. Hidden north and rear walls remain schematic."
+  ]
+}

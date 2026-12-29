@@ -1,0 +1,144 @@
+{
+  "bin": 1024788,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 2646512250,
+  "ring": [
+    [
+      3346,
+      -11698
+    ],
+    [
+      3392,
+      -11672
+    ],
+    [
+      3425,
+      -11732
+    ],
+    [
+      3379,
+      -11757
+    ]
+  ],
+  "bbl": 1010210007,
+  "address": "241 West 49th Street, Manhattan",
+  "identity": "St Malachy’s Church. The photo caption, camera south-east of this parcel, 241 address point, paired flanks and distinctive off-axis gable agree. City BIN 1024788 on BBL 1010210007 matches this 23.915 m frontage only when the 2646512250 ring and BIN are taken together.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Saint_Malachy%27s_Roman_Catholic_Church_239_W_49_St_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2008-03-15",
+      "license": "Public domain (author release)",
+      "sha256": "23e417e33d7494754c00bec1800ee186a48489ac3d1b1a679806f3a01e9623a3",
+      "size": [
+        500,
+        686
+      ],
+      "observed": "Oblique northward view. Grey masonry with pale stone trim. An off-centre stepped portal rises to a pointed hood and steep decorated gablet. Five narrow lights, a rose of three trefoils, a small arcade, wheel, cross and twin pinnacles above. Paired lancets and smaller side doors below recessed roof bays. Right edge obscured by scaffolding.",
+      "controlsXYuv": [
+        [
+          0,
+          0,
+          13,
+          605
+        ],
+        [
+          0,
+          11.6,
+          15,
+          401
+        ],
+        [
+          7.7,
+          11.6,
+          112,
+          378
+        ],
+        [
+          12.9,
+          0,
+          207,
+          619
+        ],
+        [
+          18.35,
+          0,
+          320,
+          622
+        ],
+        [
+          12.9,
+          20.7,
+          209,
+          110
+        ],
+        [
+          18.35,
+          21.1,
+          326,
+          20
+        ],
+        [
+          15.5,
+          22,
+          270,
+          46
+        ],
+        [
+          23.9,
+          0,
+          497,
+          627
+        ],
+        [
+          23.9,
+          11.6,
+          500,
+          280
+        ],
+        [
+          7.7,
+          8.6,
+          112,
+          433
+        ],
+        [
+          18.35,
+          8.6,
+          329,
+          390
+        ]
+      ],
+      "frontToPixels": [
+        11.0688826,
+        -0.541663158,
+        15.7283319,
+        -10.2471194,
+        -19.0998919,
+        608.065228,
+        -0.017701886,
+        -0.00274429126
+      ]
+    }
+  ],
+  "fit": {
+    "nave": {
+      "ridge": 19.135,
+      "slope": 1.338,
+      "axis": 15.63,
+      "drift": 0.01
+    },
+    "lidar": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NY_NewYorkCity/",
+    "grade": "Median 17.275 m, 92 class-2 returns 0.1–7 m outside the front edge. Heights above that datum; model grade −0.68 m.",
+    "roof": "Local x runs right and d runs in from the street. Robust fit of ridge − slope × |x − axis + d × drift| to 244 class-1 returns, x 12.5–19, d 2–27 and height >14 m: median absolute residual 0.053 m, 90th 0.129 m (in sample). Carry to 28.35 m depth where returns fall toward 11 m. Lower strips at d 6–27: median 11.62 m on left (x 0.8–8), 10.36 m in left aisle (x 9–12), 10.94 m with more scatter at right (x 19.9–23).",
+    "front": "Approximate plane homography from gable, wing and grade anchors [metres x,y; pixels u,v]. Some edge and pinnacle heights inferred. Nave axis held to lidar. Compared the rose, portal, side window and door peaks in the image; adjusted both side window tops, hood and right doorway. Ten fitting comparisons within 9 pixels of marks, not independent holdouts."
+  },
+  "caveats": [
+    "The file title says 239; the matched city footprint and tile address point give 241. The current caption and EXIF identify West 49th; an older transfer note mentions 48th. Date is camera EXIF; original upload was 16 March 2008.",
+    "Only the south elevation and main roof profile are fitted. Edge bays are foreshortened; door leaves, carved profiles, reveals, step run and heights of finials are approximations. Closed leaves stand for the dark open central doors. The upper left and recessed flanks are simplified. Rear, side and low roof transitions are schematic.",
+    "Both inset rings of 524889980 remain generated. Their 5 m map heights are raised to the 18.2 m city height in the renderer and may protrude behind the lower wings. No other part of the shared feature is changed."
+  ]
+}

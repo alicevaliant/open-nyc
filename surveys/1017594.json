@@ -1,0 +1,54 @@
+{
+  "bin": 1017594,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 2651492560,
+  "ring": [
+    [
+      4454,
+      -9050
+    ],
+    [
+      4484,
+      -9034
+    ],
+    [
+      4503,
+      -9068
+    ],
+    [
+      4473,
+      -9085
+    ]
+  ],
+  "bbl": 1008690027,
+  "address": "27 East 39th Street, Manhattan",
+  "identity": "The Commons description identifies the consulate at 27 East 39th Street and OSM way 265875576. Its hidden outer footprint includes two shallow returns; the only rendered part is the rectangular map feature here. The tile matcher returns 27 E 39 ST (1946, five floors). The photo looks north-northeast from East 39th at the six-bay elevation: five storeys and the 27 at ground right of center correspond.",
+  "sources": [
+    {
+      "credit": "Aquintero82",
+      "date": "2024-03-01",
+      "license": "CC0 1.0",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Light ashlar. Four inset central bays with narrow sill bands, dark sash, arched relief above the first upper windows and iron guards before them. Four discs below the parapet. Single flanking bays. Projecting square side blocks frame a low walled court with rails and a gate. The left inner return has a round opening. Vehicles, the rail and a flag obscure parts of the façade.",
+      "url": "https://commons.wikimedia.org/wiki/File:Consulate-General_of_Mexico_in_New_York.jpg",
+      "sha256": "eecd8026b66c7e031887205a1d81dd497f9f445d58db254c095c2e4cd17be9ff"
+    }
+  ],
+  "fit": {
+    "width": 15.388,
+    "photo": "Plane anchored to parapet at pixels (42,75)–(480,13). Estimated cropped base corners (−47,691) and (596,698) from verticals and common course lines. Interior field returns at (123,106)–(90,509) and (386,74)–(425,503). Inverting gives inner centers 4.38, 6.59, 8.82 and 11.01 m; sash heads near 6.97, 10.14, 13.31 and 16.55 m.",
+    "grade": "USGS class 2: median 23.85 m on 23 points 0–2 m out, 0–15 m along front. The street drops toward the curb. Model uses local sidewalk −0.68 m.",
+    "roof": "Heights relative to 23.85 m. Class 1 in first roof patch (1–12 m across, 1–5 m back) gives median 17.49 m on 88 points; second patch (4–12 m, 5–10 m) 17.46 on 77. Within 0.5 m of the front, 21 returns over 42.2 m absolute between x=0.5 and 14.5 m give median 19.18 m relative, interpreted as parapet. Two higher clusters: 21.75 m median (13 points at x=0.4–2.5 m, depth 5.3–7.8 m), 21.61 m (12 points at x=7.4–9.8, depth 10.8–12.7). Left forecourt return over x=0–3 m and depths −2.5 to −0.3 m: 3.58 m median of 15; isolated taller points.",
+    "check": "Packed sash vertices projected over the preview. With the rounded plane controls the four parapet discs project within 1.2 px of (157,84), (218,76), (283,66), (348,57). Lower edge of the sill course at 8.12 m projects within 2.3 px of (101,367) and (408,349). Fit residuals, not independent accuracy."
+  },
+  "caveats": [
+    "The photo crops ground contact and portions of the outer bays. Low openings, court rail spacing and recess depths are estimated. The unassigned map feature 160126350 already models both projecting side blocks. Those remain generated, without the photographed round light.",
+    "Sides and rear are plain. Roof boxes simplify mixed returns; smaller equipment, flag and lettering omitted."
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "bin": 1001354,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 2780335850,
+  "ring": [
+    [
+      -457,
+      668
+    ],
+    [
+      -429,
+      704
+    ],
+    [
+      -394,
+      673
+    ],
+    [
+      -400,
+      666
+    ],
+    [
+      -393,
+      660
+    ],
+    [
+      -415,
+      630
+    ]
+  ],
+  "bbl": 1001000026,
+  "address": "140 Nassau Street, Manhattan",
+  "identity": "140 Nassau Street at Beekman Street. The city matcher returns this address, BBL, 14 floors and a 66.6 m height for the six-point part and a separate low wing. The Commons corner description and camera location west of the intersection identify these two elevations. The sunlit wall on the right follows Beekman Street, not the longer address side. The ZIP in the caption appears inconsistent with Lower Manhattan.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Morse_Bldg_jeh.JPG",
+      "credit": "Jim.henderson",
+      "date": "2010-03-27",
+      "license": "CC0 1.0",
+      "sha256": "f0133aff7c25f0015996e811d830736fc2b87303b27ec0f361c3488c5bed470b",
+      "size": [
+        500,
+        676
+      ],
+      "observed": "Looking across Nassau and Beekman. Above a light stone base, two groups of four red-brick windows across Beekman; the Nassau return adds a narrow group between the wider ones. Round black-edged heads alternate with stacked segmental pairs under larger brick arches. Raised piers and narrow dark bands. Above the heavy dark belt are two rows of triplets in red and three rows between much lighter piers, then a projecting dark cornice. The lower wall and left end are cropped.",
+      "controlsPx": [
+        [
+          181,
+          25
+        ],
+        [
+          367,
+          169
+        ],
+        [
+          502,
+          612
+        ],
+        [
+          134,
+          545
+        ]
+      ],
+      "controlDescription": "Beekman: top cornice and top of pale base, clockwise from upper left; right endpoints approximate. Rectified to 20.64 m between jamb lines and 59 to 12 m above grade. Cornice and pale base heights estimated, not surveyed.",
+      "checksPx": [
+        [
+          200,
+          507
+        ],
+        [
+          245,
+          536
+        ],
+        [
+          284,
+          539
+        ],
+        [
+          322,
+          553
+        ],
+        [
+          204,
+          291
+        ],
+        [
+          300,
+          218
+        ]
+      ],
+      "checksXYm": [
+        [
+          2.29,
+          14.04
+        ],
+        [
+          4.25,
+          13.1
+        ],
+        [
+          6.35,
+          13.55
+        ],
+        [
+          8.31,
+          13.1
+        ],
+        [
+          2.29,
+          26.9
+        ],
+        [
+          10.31,
+          40.05
+        ]
+      ],
+      "checkDescription": "Beekman window axes at marked heights (first at the spring), followed by the dark belt near the central pier; comparison in the control plane does not correct projected depths."
+    }
+  ],
+  "fit": {
+    "laser": "USGS NY_NewYorkCity EPT. Heights relative to median of 107 class 2 returns 1–6 m off Beekman (10.91 m). Class 1 patch medians in frontage metres [left,depth,right,depth,count,height,median absolute deviation].",
+    "patches": [
+      [
+        1,
+        1,
+        19,
+        5,
+        103,
+        58.28,
+        0.04
+      ],
+      [
+        2,
+        11,
+        8,
+        15,
+        39,
+        61.32,
+        0.04
+      ],
+      [
+        10,
+        10,
+        15,
+        13,
+        21,
+        66.94,
+        0.05
+      ]
+    ],
+    "roof": 58.28,
+    "groups": [
+      [
+        5.3,
+        15.4
+      ],
+      [
+        5.2,
+        12.81,
+        20.42
+      ]
+    ],
+    "arcades": [
+      [
+        12,
+        14.04,
+        true
+      ],
+      [
+        16.16,
+        18.25,
+        false
+      ],
+      [
+        20.85,
+        22.94,
+        false
+      ],
+      [
+        25.8,
+        28,
+        true
+      ],
+      [
+        30.3,
+        32.1,
+        false
+      ],
+      [
+        34.95,
+        36.7,
+        false
+      ]
+    ]
+  },
+  "caveats": [
+    "Partial two-elevation reading. Absolute row heights, relief depths, window subdivisions and continuation around Nassau estimated from the oblique view. Base below the crop remains illustrative; no shop, entry or lettering survey. The back and notch remain schematic.",
+    "Laser roof patches anchor three approximate planes rather than a 67 m slab. Irregular returns near rear, including 79–82 m next to taller construction, are not extended across this roof. No equipment detail. Adjacent 4 m feature 2780535410 left generated."
+  ]
+}

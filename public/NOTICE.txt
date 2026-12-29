@@ -1632,6 +1632,95 @@ references, not embedded images; individual links, fit limits and credits:
   release) (surveys/4539849.json).
 - Staten Island Borough Hall: Jim.henderson, 2008-06, Public domain (author
   release) (surveys/5000063.json).
+- 170 John Street: Dmadeo, 2008-04-04, CC BY-SA 3.0 (surveys/1001143.json).
+- 140 Nassau Street: Jim.henderson, 2010-03-27, CC0 1.0
+  (surveys/1001354.json).
+- 46 Walker Street: Soho Repertory Theatre; uploaded by Yknudadams, visibility
+  adjustment by Beyond My Ken, 2010-03-11 first upload; 2012-08-20 revision,
+  capture date unknown, CC BY 3.0 (surveys/1002288.json).
+- Mariners Temple: Dmadeo, 2007-07-20, CC BY-SA 3.0 (surveys/1003388.json).
+- Saint George Ukrainian Catholic Church: ajay_suresh (Flickr, via Wikimedia
+  Commons), 2026-06-24, CC BY 4.0 (surveys/1006644.json).
+- 81 Christopher Street: Beyond My Ken, 2013-04-30, CC BY-SA 4.0
+  (surveys/1011170.json).
+- Church of Our Lady of Guadalupe and Saint Bernard: James Russiello (James
+  Russiello2); visibility adjustments by Beyond My Ken, 2017-02-28,
+  2011-02-04, Public domain (author release) (surveys/1011698.json).
+- 555 West 18th Street: XalD, 2009-02-05, CC BY-SA 3.0 (surveys/1012280.json).
+- 311 West 34th Street: Jim.henderson (English Wikipedia), 2008-01-20, Public
+  domain (PD-user) (surveys/1013560.json).
+- Church of St. Francis of Assisi: Jim.henderson, 2011-04-30, CC0 1.0
+  (surveys/1015177.json).
+- 424 Fifth Avenue: Jim.henderson, 2009-03-08, Public domain
+  (surveys/1016004.json).
+- 16 East 35th Street: David Shankbone, 2007-08, CC BY-SA 3.0
+  (surveys/1017097.json).
+- 219 Madison Avenue: Mike Peel (www.mikepeel.net), 2017-05-28, CC BY-SA 4.0
+  (surveys/1017181.json).
+- 27 East 39th Street: Aquintero82, 2024-03-01, CC0 1.0
+  (surveys/1017594.json).
+- Stavros Niarchos Foundation Library: ajay_suresh, 2021-08-21, CC BY 2.0
+  (surveys/1017602.json).
+- 154 Lexington Avenue: Beyond My Ken, 2011-05-10, CC BY-SA 4.0
+  (surveys/1018279.json).
+- 123 East 35th Street: Beyond My Ken, 2013-01-31, CC BY-SA 4.0
+  (surveys/1018895.json).
+- 125 West 53rd Street: Jim.henderson, 2010-07-31, CC0 1.0
+  (surveys/1023163.json).
+- 241 West 49th Street: Jim.henderson, 2008-03-15, Public domain (author
+  release) (surveys/1024788.json).
+- 307 West 79th Street: Jim.henderson, 2010-07-18, CC0 1.0
+  (surveys/1033718.json).
+- 44 West 44th Street: Americasroof at English Wikipedia, via Wikimedia
+  Commons, 2008-10, CC BY-SA 3.0 (surveys/1034203.json).
+- 730 Fifth Avenue: Ingfbruno, 2013-04-26, CC BY-SA 3.0
+  (surveys/1035053.json).
+- 49 East 52nd Street: Americasroof, edited by MenkinAlRire, January 2009;
+  edited file uploaded 17 December 2026, CC BY-SA 3.0 (surveys/1035712.json).
+- 370 Park Avenue: Beyond My Ken, 2012-08-04, CC BY-SA 4.0
+  (surveys/1035713.json).
+- 345 Park Avenue: Americasroof at English Wikipedia, 2008-10, CC BY-SA 3.0
+  (surveys/1036460.json).
+- 212 East 42nd Street: DanTD, 2021-11-27, CC BY-SA 4.0
+  (surveys/1037547.json).
+- 1 Dag Hammarskjold Plaza: Americasroof, 2009-08-27, CC BY-SA 3.0
+  (surveys/1037988.json).
+- 251 East 71st Street: Jim.henderson, Wikimedia Commons, 2024-11-03, CC BY-SA
+  4.0 (surveys/1043957.json).
+- 1049 Park Avenue: Deansfa, 2017-12-10, CC BY-SA 4.0 (surveys/1047971.json).
+- St. Aloysius Church: Beyond My Ken, 2014-03-29, CC BY-SA 4.0
+  (surveys/1058803.json).
+- Casa Italiana: Beyond My Ken, 2014-08-08, CC BY-SA 4.0
+  (surveys/1059496.json).
+- Holy Fathers Russian Orthodox Church: Nina Нина, 2010-08-14, CC BY 2.0
+  (surveys/1062244.json).
+- 21 Wadsworth Avenue: Jim.henderson, 2011-04-07, CC0 1.0
+  (surveys/1063531.json).
+- 715 West 179th Street: Beyond My Ken, 2013-12-09, CC BY-SA 4.0
+  (surveys/1064262.json).
+- 25 West 52nd Street: David Shankbone, 2006-08-07, CC BY 2.5
+  (surveys/1076265.json).
+- Jerome L. Greene Hall: Behack at English Wikipedia, 2004-10, CC BY-SA 3.0
+  Unported (surveys/1076680.json).
+- 256 Mulberry Street: Jim.henderson, 2008-08-07, Public domain (creator
+  release) (surveys/1079992.json).
+- 290 Henry Street: Beyond My Ken, 2011-09-03, CC BY-SA 4.0
+  (surveys/1081966.json).
+- All Hallows High School: Kdoninel, 2011-05-01, CC0 1.0
+  (surveys/2002870.json).
+- Hunts Point Library: Jim.henderson, 2013-05-10, CC0 1.0
+  (surveys/2005755.json).
+- Old Stone House: Dmadeo, 2008-10-05, CC BY-SA 3.0 (surveys/3021055.json).
+- 179 Moore Street: Jim.henderson, 2023-04-22, CC BY-SA 4.0
+  (surveys/3071480.json).
+- 4 MetroTech Center: Jim.henderson, 2008-03-23, Public domain (author
+  release) (surveys/3319505.json).
+- Flushing Town Hall: Jim.henderson, 2009-04-19, Public domain
+  (surveys/4112147.json).
+- Kingsland Homestead: Mathiou J-A, 2014-02-05, CC BY-SA 3.0
+  (surveys/4430341.json).
+- Brighton Heights Reformed Church: Jim.henderson, 2008-09-01, Public domain
+  (author release) (surveys/5000187.json).
 
 Photographs above are on Wikimedia Commons unless otherwise noted.
 https://creativecommons.org/publicdomain/zero/1.0/

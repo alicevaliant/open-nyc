@@ -1,0 +1,73 @@
+{
+  "bin": 1079992,
+  "tile": [
+    4824,
+    6159
+  ],
+  "feature": 3812061390,
+  "ring": [
+    [
+      1584,
+      -2410
+    ],
+    [
+      1567,
+      -2358
+    ],
+    [
+      1665,
+      -2325
+    ],
+    [
+      1682,
+      -2377
+    ],
+    [
+      1616,
+      -2399
+    ]
+  ],
+  "bbl": 1005090001,
+  "address": "256 Mulberry Street, Manhattan",
+  "identity": "St. Patrick’s Old Cathedral. The city lot matches the main part of OSM way 247845702. The Commons camera at 40.723500, −73.995717 is about 16 m across Mulberry, 35 m from the left jamb along the facade axis, consistent with this gable and the separate belfry on the right.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Saint_Pats_Old_Cathedral_Manh_jeh.JPG",
+      "credit": "Jim.henderson",
+      "date": "2008-08-07",
+      "license": "Public domain (creator release)",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "77d8550c595e03286d7b32089c9df8bc39ea58a65f0fe3e0d882add4a684f588",
+      "observed": "Rough dark stone gable with lighter raked cornice, dentils, vertical ribs, oculus and cross. Great traceried lancet over paired red doors and stair, flanked by two stacked blind arches per side. Low iron grille and railings. Side window, bell tower and perimeter wall at right.",
+      "frontPlaneToPreview": [
+        [
+          7.007672,
+          1.061624,
+          45.884976
+        ],
+        [
+          -10.895194,
+          -14.709226,
+          600.883929
+        ],
+        [
+          -0.01836213,
+          0.00544605,
+          1
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "eave": 15.9,
+    "ridge": 25.64,
+    "roof": "USGS NY_NewYorkCity: median elevation 12.70 m from 107 class 2 returns 0–7 m in front. Symmetric gable relative to that reference. Among 2,858 interior returns above 15 m relative, x=2–23 and depth 4–43 m, median absolute residual 0.18 m, 98.4% within 0.5 m (in sample).",
+    "photo": "Approximate planar fit to the eave and pavement corners, ridge and central details. Left and right blind arch heads at (91,356)/(303,242) and (90,445)/(308,375); upper sill course at (120,424)/(247,378). Mirrored about the gable; inferred projections."
+  },
+  "caveats": [
+    "Mulberry elevation and the first visible return lancet only. Tracery, stair count, ironwork, return depth and colors approximated. Rear and remaining sides are massing; belfry and small projecting wings remain generated. The hidden envelope is not a roof."
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "bin": 1076680,
+  "tile": [
+    4825,
+    6154
+  ],
+  "feature": 36989180,
+  "ring": [
+    [
+      8106,
+      -22997
+    ],
+    [
+      8035,
+      -22867
+    ],
+    [
+      8151,
+      -22803
+    ],
+    [
+      8216,
+      -22921
+    ],
+    [
+      8222,
+      -22918
+    ],
+    [
+      8222,
+      -22913
+    ],
+    [
+      8225,
+      -22910
+    ],
+    [
+      8227,
+      -22910
+    ],
+    [
+      8230,
+      -22913
+    ],
+    [
+      8230,
+      -22916
+    ],
+    [
+      8228,
+      -22919
+    ],
+    [
+      8232,
+      -22927
+    ]
+  ],
+  "bbl": 1019610001,
+  "address": "435 West 116th Street, Manhattan",
+  "clip": {
+    "bin": 1076680,
+    "tile": [
+      4826,
+      6154
+    ],
+    "feature": 2712859170,
+    "ring": [
+      [
+        8232,
+        -22927
+      ],
+      [
+        8128,
+        -22985
+      ],
+      [
+        8128,
+        -22815
+      ],
+      [
+        8151,
+        -22803
+      ],
+      [
+        8216,
+        -22921
+      ],
+      [
+        8222,
+        -22918
+      ],
+      [
+        8222,
+        -22913
+      ],
+      [
+        8225,
+        -22910
+      ],
+      [
+        8227,
+        -22910
+      ],
+      [
+        8230,
+        -22913
+      ],
+      [
+        8230,
+        -22916
+      ],
+      [
+        8228,
+        -22919
+      ]
+    ]
+  },
+  "fit": {
+    "camera": [
+      94.4371,
+      -27.5878,
+      1.7244,
+      0.7003,
+      0.2469,
+      854.5989,
+      0.0103
+    ],
+    "controls": [
+      [
+        58.15,
+        11.54,
+        33.4,
+        366,
+        43
+      ],
+      [
+        45.55,
+        11.54,
+        33.4,
+        248,
+        97
+      ],
+      [
+        26.65,
+        11.54,
+        33.4,
+        117,
+        159
+      ],
+      [
+        58.91,
+        24.95,
+        33.4,
+        484,
+        111
+      ],
+      [
+        62.15,
+        20.2,
+        26.35,
+        485,
+        164
+      ],
+      [
+        61.76,
+        20.2,
+        21.45,
+        483,
+        228
+      ],
+      [
+        67.5,
+        -0.46,
+        4.52,
+        328,
+        451
+      ]
+    ],
+    "frame": "Metres along the first ring edge toward West 116th, then inward from Amsterdam, then up from local grade. Camera is x, depth, eye, yaw and rise in radians, focal length in pixels, roll in radians. Image center 400,300. Controls are mesh x, depth, height followed by observed u,v pixels. Projection constrained by southwest podium corner, apex, rail bay and two fin runs; not an independent camera calibration.",
+    "lidar": "USGS NY_NewYorkCity EPT. 149 class-2 ground returns 1–8 m west of the first edge, median 42.72 m (10th–90th 42.64–42.78 m; coverage concentrated toward 116th). Relative heights, not absolute city elevations. Terrace x=4–37, depth 1–10: 655 returns median 5.77 m. Upper front strip x=4–55, depth 13–18: 526 median 33.01 m. Rear strip at 36–41: 528 median 33.00 m. Lip near depth 12.5–13.5 about 33.3 m. Central plant x=8–50 depth 21–35: 1,435 returns, quartiles 34.99 / 38.16 / 38.45 m. South bay x=56–61 depth 22–32: 96 median 26.02 m including some higher wall. Low corner x=56–66 depth 1–10: 191 median 12.99 m including curved top.",
+    "reading": "The first overlay placed the upper blades too far apart at about 1.7 m. A 1.26 m pitch follows the two visible runs; continuation to the cropped left end is inferred. The balcony was deepened vertically after checking the lower cheek. Seven packed controls on three different planes fit within 6 px."
+  },
+  "identity": "Jerome L. Greene Hall, Columbia University. City record Jerome Greene and the 35 m tile shell match the distinctive western terrace, south projection and 116th Street corner; way 274995750 on the same lot. The Commons camera (40.806778, −73.961194) is about 4.4 m from the fitted position southwest of this corner. The address is the city record, not an assertion of door location.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Jerome_L_Greene_Hall.jpg",
+      "credit": "Behack at English Wikipedia",
+      "date": "2004-10",
+      "license": "CC BY-SA 3.0 Unported",
+      "size": [
+        800,
+        600
+      ],
+      "sha256": "c0b59d186b32429f27742d1354da52cc8de585c6a4f637e77c6d165274d45455",
+      "observed": "Two fields of close vertical blades turn a sharp upper corner: dark recesses on Amsterdam, light warm stone toward West 116th. A tall rectangular projection has a battered cheek, deep shaded soffit, railings and a strip of glass between solid bands. At the low corner a dark tiled plinth carries pale green glazing behind ten horizontal ledges, pale parapet and a curved glazed top. A sculpture overlaps the lower left of the tall wall. Description dates the view to October 2004; 2005-02-21 is the original upload date."
+    }
+  ],
+  "caveats": [
+    "Partial exterior study. Repetition and relief depths estimated; lower wall joints simplified. Trees, artwork, lettering and exact entrances not reconstructed. Obscured north and east elevations, terrace edges and equipment blocks inferred or plain.",
+    "The city record lists 1923; it is not used to date this appearance. The 2004 photo and later scan need not show identical conditions. The surrounding street uses the flat city grade.",
+    "An eastern buffered copy of the same 35 m shell is retained in Geometry and suppressed by exact ring in Illustrated; not a second wing."
+  ]
+}

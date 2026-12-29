@@ -1,0 +1,76 @@
+{
+  "bin": 3319505,
+  "tile": [
+    4824,
+    6161
+  ],
+  "feature": 32628830,
+  "ring": [
+    [
+      3669,
+      5349
+    ],
+    [
+      3803,
+      5355
+    ],
+    [
+      3811,
+      5139
+    ],
+    [
+      3776,
+      5048
+    ],
+    [
+      3750,
+      5047
+    ],
+    [
+      3751,
+      5032
+    ],
+    [
+      3691,
+      5030
+    ],
+    [
+      3691,
+      5045
+    ],
+    [
+      3681,
+      5044
+    ],
+    [
+      3679,
+      5099
+    ]
+  ],
+  "bbl": "3020590001",
+  "address": "4 MetroTech Center",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Chase_bldg_in_Metro_Tech_Center_framed_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2008-03-23",
+      "license": "Public domain (author release)",
+      "sha256": "9544ada40c49add9ac3badb86991763596e4574f397acf1f6415d6c438b770f3",
+      "size": [
+        500,
+        673
+      ],
+      "observed": "Facing northwest from the east side of Flatbush Avenue Extension: pink-brown masonry, three long rows of punched openings above wider dark bays, two steps to shorter ranks of windows and a sparse broken top row. The right return is shaded."
+    }
+  ],
+  "identity": "Brooklyn BBL 3020590001; the documented camera at 40.691000, -73.981528 looks northwest toward the south and east edges of this podium. Long inset tower with stepped crown and southwest low corner agree with the two overlapping map parts. Feature 7002418992 remains generated.",
+  "fit": {
+    "grade": -0.68,
+    "laser": "USGS, elevations in metres. South outside strip 0–8 m, 322 class 2 points: median 14.40. At 5–55 m along the south edge and 1–4 m in, median 40.74 (385 points); narrow step 4.5–5.8 m in has 205 points between 49 and 50, median 49.53. At 8–53 m along and 7–13 m in, median 54.25 (730 points). Exclude the tower farther back. Round to decks of 26.34, 35.13, 39.85 above grade.",
+    "controls": "Approximate south plane: (79,423) to (186,402) above (79,481) to (186,478); first step left at (98,399), next at (103,384). In perspective overlay the bottom rank was low; raised and respaced around centers at 11.65, 16.2 and 20.75 m. Estimated 18 narrow bays from x85–178, 15 on the setback and three light pairs with dark gaps at the head. Near x173, centers project to about y446,432,419 versus roughly 445,431,418 in the crop."
+  },
+  "caveats": [
+    "Only the podium, not the adjoining tower. Partial south elevation fit; tree and hoarding obscure doors and much of the east. Ground infill, depths and extensions of the visible rhythm around other elevations are inferred. Roof offsets on the north and west are simplified; no equipment survey.",
+    "Date from EXIF; Commons gives upload date 2008-04-05. Reflective dusk lights treated as glass, not permanently lit windows."
+  ]
+}
