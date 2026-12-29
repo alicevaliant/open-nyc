@@ -2,8 +2,10 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
-import { BufferGeometry, BufferAttribute } from 'three'
-import { Batch, buildLayers, decode } from '../src/tiles.js'
+import { Group, Mesh, BufferGeometry, BufferAttribute } from 'three'
+import { streets } from '../src/streets.js'
+import { pedestrian } from '../src/pedestrian.js'
+import { Batch, buildTile, buildLayers, decode } from '../src/tiles.js'
 import { footprintIndex, tileMatcher } from '../src/records.js'
 import { partition } from '../src/districts.js'
 import { drawStudy, studiesFor } from '../src/study.js'
@@ -133,4 +135,39 @@ test('135 Joralemon: two dormers above the pitched roof, not a third floor; porc
   close(at(3.5, 1.98), 5.02)
   for (let i = 1; i < 8; i++) close(at(6, 2.17 + i * 0.27), 1.405 * (1 - i / 8))
   assert.equal(at(3.5, 5.7, -2), -2)
+})
+
+test('individual walks land at the surveyed camera, not the nearest fallback corner', () => {
+  // Use the same street refresh as pedestrian.drop, including cars and
+  // furniture. The bare tile and the detailed sidewalk can differ in height.
+  const tiles = new Map()
+  function mesh({ position, index, roads }) {
+    const geometry = new BufferGeometry()
+    geometry.setAttribute('position', new BufferAttribute(position, 3))
+    geometry.setIndex(new BufferAttribute(index, 1))
+    const obj = new Mesh(geometry)
+    obj.userData.roads = roads
+    return obj
+  }
+  function tileAt(x, z) {
+    const tx = ORIGIN[0] + Math.floor(x / TILE), ty = ORIGIN[1] + Math.floor(z / TILE)
+    const key = `${tx}-${ty}`
+    if (!tiles.has(key)) {
+      tiles.set(key, buildTile(read(`harbor/14-${key}`), tx, ty).map(mesh))
+    }
+    return tiles.get(key)
+  }
+  const view = {
+    tileAt, ground: () => -2, street: streets(new Group(), undefined, mesh),
+    landmarks: mesh({ position: new Float32Array(), index: new Uint16Array() }),
+    setWalking() {},
+  }
+  const missed = []
+  for (const walk of sites.values()) {
+    const stop = unlisted.find((p) => p.walk === walk)
+    const pose = {}
+    const ok = pedestrian(view, pose).drop({ ...stop, y: 1 })
+    if (!ok || pose.x !== stop.x || pose.z !== stop.z) missed.push(walk)
+  }
+  assert.deepEqual(missed, [])
 })
