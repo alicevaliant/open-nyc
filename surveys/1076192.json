@@ -1,0 +1,52 @@
+{
+  "bin": 1076192,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 2586192550,
+  "ring": [
+    [
+      3371,
+      -11233
+    ],
+    [
+      3244,
+      -11304
+    ],
+    [
+      3212,
+      -11246
+    ],
+    [
+      3339,
+      -11175
+    ]
+  ],
+  "bbl": "1010180018",
+  "address": "240 West 47th Street",
+  "identity": "Manhattan BIN 1076192, lot 1010180018; 240 W 47 ST, OSM w143858914 / Q14706412. Historic title and roof lettering identify the site. The stated 515 Madison Avenue viewpoint looks across the east end onto the broad 47th Street elevation; paired shoulders and higher center match the laser section of the north part, not the narrow south extension.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:1933HotelEdison2046.jpg",
+      "credit": "Samuel Herman Gottscho, Library of Congress ppmsca.05853; Jjm596 crop and contrast edit, 2017",
+      "date": "1933-12-05",
+      "license": "CC0 1.0 per Commons",
+      "sha256": "95df6a56e24305f49a5ec5c1b39b1f018b391ab6350735af07ac0d3fa9184580",
+      "size": [
+        374,
+        505
+      ],
+      "observed": "Night view. Pale vertical ribs separate dark thin openings. Near shoulder crest around (123,195) to (184,188); middle crest at (187,170) to (248,165), three apparent pairs of slots on the top block around x195\u2013226. Dark horizontal breaks cut across the flanks. Foreground towers and lights obscure the base."
+    }
+  ],
+  "fit": {
+    "scope": "Partial upper north elevation and laser massing only. Local x runs east to west; depth is inward from the street.",
+    "laser": "USGS returns, metres. In west-origin frontage coordinates, ground class 2, x1\u201365 depth \u22126 to \u22122 n220 median 15.01. Class 1 medians: x4\u201316 depth 0\u20131.7 n31 57.75; x24\u201341 depth 3\u20135 n67 71.93; x6\u201316 depth 6\u201313 n71 77.31; x25\u201341 depth 9\u201312 n72 89.145. Subtract ground for modeled heights. Crown shortens to depth 15 where strips revert to 62.4 above ground. Ignore map 88 m default and luminous rooftop structure.",
+    "projection": "Approximate oblique overlay in source pixels: X=140+3x\u22123.7d, Y=304\u22125.45(h\u221242.75)\u22120.34x\u22120.55d (east-origin x). Shoulder at h62.3,d4.8 projects (122,195) to (185,188); center h65.5,d6 (181,170) to (252,161). Replaced regular crown slots with three pairs; projected span about x184\u2013233 is still wider than the visible group. Relative alignment, not calibrated photogrammetry."
+  },
+  "caveats": [
+    "A 1933 night crop is not current facade evidence. Bay counts, levels, sash bars, trim, color, obscured west repeats and lower ranks inferred. No ground-floor reconstruction, signs or rooftop apparatus. Rear court and side elevations simplified, shell squared to front.",
+    "Only 2586192550 changes. South extension 2652609070 remains generated; hidden 18605670 stays absent."
+  ]
+}

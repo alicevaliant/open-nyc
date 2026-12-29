@@ -1,0 +1,54 @@
+{
+  "bin": 1019100,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 291853740,
+  "ring": [
+    [
+      4983,
+      -8453
+    ],
+    [
+      4971,
+      -8460
+    ],
+    [
+      4959,
+      -8439
+    ],
+    [
+      4971,
+      -8432
+    ]
+  ],
+  "address": "152 East 38th Street, Manhattan",
+  "bbl": "1008930057",
+  "identity": "The Manhattan record for BIN 1019100, lot 1008930057, is 152 E 38 ST, three floors, 1858. The Commons caption uses 150–152 and describes one three-storey house set behind a garden; the paired numbers are visible. The mapped short edge facing East 38th is recessed about 19 m from nearby street walls. A run of low ground returns separates the brick house from a low structure toward the street.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:152_East_38th_Street.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2012-08-17",
+      "license": "CC BY-SA 4.0",
+      "sha256": "5ae40961ab131f66bfa47b77668a00b5d6c9fd3ca673f68fb989c315aee7fa4d",
+      "size": [
+        960,
+        938
+      ],
+      "observed": "At the gate: 152 on the left, 150 right. Behind foliage, a red brick parapet above a dark frieze with pale discs and dark rails; three dark lintels over gridded lights with paired shutter panels. The foreground portico is well forward of this upper wall."
+    }
+  ],
+  "fit": {
+    "scope": "Partial: heads and frieze of the upper garden elevation, with laser roof on feature 291853740.",
+    "ground": "USGS NY_NewYorkCity: with x along the 6.288 m front and depth d inward, 78 class-2 points at 0.35 < x < 6 and −10 ≤ d < −1 have median elevation 15.675 m (10th–90th: 15.617–15.763). Use local court grade, not the distant roadway. Model deck −0.68 m.",
+    "roof": "Median heights in the first and last metre strips are approximately 25.73 and 25.27 m. Model plane 25.75 − 0.054d m. At 0.35 < x < 6 and 0.1 < d < 10.65: 187 returns, in-sample median absolute error 0.059 m; 83.4% within 0.30 m. High rear clusters not resolved. Front parapet estimated from near-edge returns around 26.24 m.",
+    "projection": "Local approximation on the upper wall only: pixel u = 328 + 57.6x, v = 70 + 56(10.58 − height). Right edge hidden; span extrapolated from left seam and central disc. Packed overlay gives disc centres at (509,111), (563,111), (617,111) versus about (510,111), (564,111), (618,110). Head centres u ≈ 400,509,618 and v ≈ 141 versus observed 402,509,618 at 140–142. Reduced lintel and shutter extent after comparison."
+  },
+  "caveats": [
+    "The photo is from 2012, not a present-day observation. Branches hide part of the frieze and most of the left light. Obscured discs repeat at the visible spacing. Sills, panel divisions, colors, depths and brick bond are approximate.",
+    "The lower windows are illustrative repetitions of the three axes, not identified openings. No claim about an entrance in this plane. The garden gate, portico, trees and numbers are outside the nominated shell and not reconstructed; side and rear faces plain.",
+    "The rear part 2653453420 stays generated. The aggregate outline 2658573442 is hidden by the map. No upper part added. The measured roof replaces the 11 m map height here only."
+  ]
+}

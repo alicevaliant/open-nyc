@@ -1,0 +1,106 @@
+{
+  "bin": 1034035,
+  "tile": [
+    4825,
+    6155
+  ],
+  "feature": 2669342590,
+  "ring": [
+    [
+      4834,
+      -19182
+    ],
+    [
+      4758,
+      -19142
+    ],
+    [
+      4763,
+      -19134
+    ],
+    [
+      4850,
+      -19085
+    ],
+    [
+      4867,
+      -19115
+    ],
+    [
+      4858,
+      -19120
+    ],
+    [
+      4861,
+      -19125
+    ],
+    [
+      4846,
+      -19133
+    ],
+    [
+      4842,
+      -19126
+    ],
+    [
+      4819,
+      -19139
+    ],
+    [
+      4821,
+      -19143
+    ],
+    [
+      4830,
+      -19143
+    ],
+    [
+      4851,
+      -19154
+    ]
+  ],
+  "bbl": "1012500067",
+  "address": "173 Riverside Drive",
+  "bays": [
+    1.25,
+    4.01,
+    6.88,
+    9.87,
+    12.76,
+    15.55,
+    18.67,
+    20.33,
+    22.15,
+    24.07,
+    26.53,
+    29.58,
+    32.75,
+    34.93,
+    37.16
+  ],
+  "identity": "173 Riverside Drive, Manhattan. BIN and BBL matched to the southern part along W 89th Street; tile housenumber 173 near (2171,-8660) inside the nominated ring. The shared map feature also contains a separate 175 ring on W 90th Street with its own housenumber and a coincident party edge. No other parts replaced.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:173-175_Riverside_Drive,_from_90th_Street,_Upper_West_Side,_Manhattan,_New_York.jpg",
+      "credit": "Deansfa, Wikimedia Commons",
+      "date": "2017-12-25",
+      "license": "CC BY-SA 4.0",
+      "sha256": "3b36e193e39df38bc775ce04fc443cc362d2680423e8d9a3d79000dc667b7660",
+      "size": [
+        960,
+        720
+      ],
+      "observed": "From W 90th looking down Riverside: left return and near corner are 175. The pale three-level base continues to the distant right with tall arched middle windows and small upper windows. Darker taupe shaft with a strong projecting course below a second arched tier, repeated narrower sash and projecting dentilled crown. Read 173 principally at x≈675–847; closest part of the photograph used only to help interpret repeated detail."
+    }
+  ],
+  "fit": {
+    "scope": "Partial elevation, approximate photo placement on laser massing. Front length 38.87 m.",
+    "controls": "Divide the two oblique Riverside walls (~31.6 m then 38.87 m) by apparent height foreshortening; assume division near x675 and far end x847 at base. Approximate candidate arch centres in px, including interpolations behind poles and trees: 682 697 712 727 741 754 768 775 783 791 801 813 825 833 841. Scale t=(x-675)/172 by 365/(465-100t) then wall length; adjust spacing slightly for the tight group. Widths and relief inferred.",
+    "vertical": "Near x710 interpolate y≈634 at grade to 199 at crown with estimated perspective y=634-435h/(42.679+.09h). Lower sill, blind arch top, stone belt and upper belt read approximately 600/564/534/496 px. Lengthened piano nobile windows and raised courses: projected 600/564/531/500. Approximate controls, not independent validation.",
+    "roof": "USGS NY_NewYorkCity EPT: 75 class-2 samples 0–6 m out, median 22.77 m. Front strip 0.5–2.8 m deep, 227 returns above 50 m, median 69.05; inset 3.2–9 m deep and x=.5–32 m, 469, median 72.37. Relative decks 46.28/49.6 m. Approximate upper outline from metre bins. Assumed parapet 47.11 m. Ground flattened to -0.68 in city."
+  },
+  "caveats": [
+    "Only the receding Riverside elevation of 173 is studied. The prominent W 90th Street corner and entrance belong to 175, retained as generated. Trees, poles and cars mask individual openings; the exact division, upper repeats and hidden bays are inferred. No detailed return, rear, penthouse façades or roof equipment.",
+    "Photo captured 25 December 2017, uploaded 26 December. Laser and map not assumed contemporaneous."
+  ]
+}

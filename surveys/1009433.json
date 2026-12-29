@@ -1,0 +1,88 @@
+{
+  "bin": 1009433,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 2478571060,
+  "ring": [
+    [
+      1297,
+      -4586
+    ],
+    [
+      1330,
+      -4567
+    ],
+    [
+      1339,
+      -4584
+    ],
+    [
+      1335,
+      -4587
+    ],
+    [
+      1334,
+      -4589
+    ],
+    [
+      1335,
+      -4591
+    ],
+    [
+      1339,
+      -4589
+    ],
+    [
+      1354,
+      -4616
+    ],
+    [
+      1326,
+      -4632
+    ],
+    [
+      1311,
+      -4604
+    ],
+    [
+      1314,
+      -4602
+    ],
+    [
+      1313,
+      -4600
+    ],
+    [
+      1311,
+      -4600
+    ],
+    [
+      1306,
+      -4602
+    ]
+  ],
+  "bbl": 1005720045,
+  "address": "5 West 8th Street, Manhattan",
+  "identity": "NYC record BIN 1009433, BBL 1005720045, 5 W 8 ST. Commons location 129 identifies the subject by its historical building name; the associated Q6772011 lead points to this footprint. The 17.23 m West 8th front rises well above its west neighbor and slightly above its east neighbor as in the view. Single matched ground part; both light notches retained.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:WTM_tony_0058.jpg",
+      "sha256": "3dff72cc22565f7430e17737f0b1e0b6f20249d7224cbcc43a088a5890c4d828",
+      "credit": "Tony (Wikipedia Takes Manhattan)",
+      "license": "CC BY-SA 3.0",
+      "date": "2008-04-04",
+      "size": [
+        500,
+        698
+      ],
+      "observed": "Brick front with rusticated second tier. Five groups of two sashes, middle pair framed together, outer pairs projecting over six rows with divided heads and apron panels; short flat attic row under dark bracketed eaves. Paired columns on either side of central raised entry. Vehicles obscure the base."
+    }
+  ],
+  "fit": {
+    "photo": "Approximate projective scale: image rows 677 and 16 at grade and 27.48 m, top to base width ratio 0.70. Central sill/head pixels bottom up: 518/466, 428/380, 346/304, 273/232, 205/168, 145/112, 87/65. Across row 400 using x=10..486, projected sash centers ~51,86,135,179,231,265,317,361,410,445 vs read ~50,86,135,179,230,262,316,361,412,444. Bow depths estimated, not rectified.",
+    "laser": "USGS NY_NewYorkCity EPT, medians in m. Class 2 grade 7.48 (53 points within 6 m in front); roof 34.04 (122 points 1–5 m behind front, x 1–16); projecting lip 34.92 (30 points above 34 m, 0.2–1.3 m forward). Rear steps simplified around 37–39.5 m, central peak 40.87 (28 points at x 7–9.4, depth 11.4–16.8)."
+  },
+  "caveats": "West 8th elevation only. Seven window tiers over shops visible, not nine street storeys despite nine floors in city record. Existing shop layer differs from 2008 view and is retained; portal narrowed and shifted 0.42 m left to fit. Relief, rail and brackets simplified. Plain returns, rear and approximate rooftop volumes, not a current-condition survey."
+}

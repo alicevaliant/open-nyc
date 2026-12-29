@@ -1,0 +1,76 @@
+{
+  "bin": 1087469,
+  "tile": [
+    4826,
+    6152
+  ],
+  "feature": 2750065920,
+  "ring": [
+    [
+      11792,
+      -30886
+    ],
+    [
+      11779,
+      -30862
+    ],
+    [
+      11777,
+      -30863
+    ],
+    [
+      11758,
+      -30829
+    ],
+    [
+      11757,
+      -30824
+    ],
+    [
+      11758,
+      -30819
+    ],
+    [
+      11795,
+      -30794
+    ],
+    [
+      11803,
+      -30810
+    ],
+    [
+      11818,
+      -30826
+    ],
+    [
+      11837,
+      -30861
+    ]
+  ],
+  "bbl": 1021240043,
+  "address": "3940 Broadway, Manhattan",
+  "identity": "City record 1087469, BBL 1021240043 gives 3940 Broadway. The Commons description says 3490 but places the facade at Broadway and West 165th Street. The named streets in the tile meet at this two-facet corner; its low arcade abuts a much taller building to the north as in the photograph. The street number follows the city record.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:2014_Audubon_Ballroom_and_Lasker_Biomedical_Research_Building.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2014-06-04",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        538
+      ],
+      "sha256": "1a75fa275a38926cbeb38eebef4ec545d2bfdf6998f9ed6420780c311e2d6157",
+      "observed": "Tall round arch with layered green rim and gilt relief over the entrance. Two shallow segmental heads between it and a single wrapped corner bay, two more on West 165th. Cream piers, dark lower band below embossed blue-green spandrels, tripartite upper lights crossed by one rail, projecting green cornice and raised brackets. Trees mask the north end."
+    }
+  ],
+  "fit": {
+    "roof": "USGS NY_NewYorkCity lidar, metres. Origin first ring point; u along north edge toward rear, v perpendicular south along Broadway. Class 2 median 51.35 (25 points, -10<u<25, 10<v<43). Interior non-ground median 63.45 (20, 1<u<20, 5<v<33; IQR 63.34–64.21) gives 12.10 deck. Four high returns on Broadway (-2<u<0, 12<v<30, elevation >60) median 64.23, six at south (0<u<22,34<v<37, >60) median 64.63. Adopt 13.05 cornice. Reject tile 34 m: high returns near north seam and on adjoining 35 m feature 2750481780 are not representative.",
+    "projection": "Approximate Broadway station from reciprocal horizontal image distance to vanishing x=-393, with 0 and 30 m at x=28 and 493. Stations 15.3,19.9,25.3 project to x=182,253,362 against portal sides 182,253 and pier 363. At corner centre x=581 take sidewalk y=478 and rim y=105. Transferring heights 6.08,8.31,9.92 gives y=304,240,194 vs spandrel top, rail and arch crown near 307,244,196. Lowered crown from 10.35. These are fitting controls, not independent accuracy tests."
+  },
+  "caveats": [
+    "Partial 2014 architectural reading, not current tenancy. Commons caption number conflicts with city record; file adjusted and uploaded June 12. City year field 1900 conflicts with caption construction date 1912; no historical phase inferred.",
+    "Only this low ground ring; retain adjacent taller generated feature, not a study of that exterior. Sparse laser coverage; flatten roof, omit equipment, leave rear plain. Crest height estimated photographically.",
+    "Approximate north bay spacing behind trees, return widths, planar corner over chamfers, metalwork, relief, entrance glazing and obscured lower openings. No lettering or signage."
+  ]
+}

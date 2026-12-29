@@ -726,6 +726,19 @@ import house4079979 from '../surveys/4079979.json' with { type: 'json' }
 import house4112147 from '../surveys/4112147.json' with { type: 'json' }
 import house4430341 from '../surveys/4430341.json' with { type: 'json' }
 import house5000187 from '../surveys/5000187.json' with { type: 'json' }
+import house1001100 from '../surveys/1001100.json' with { type: 'json' }
+import house1005602 from '../surveys/1005602.json' with { type: 'json' }
+import house1009433 from '../surveys/1009433.json' with { type: 'json' }
+import house1017089 from '../surveys/1017089.json' with { type: 'json' }
+import house1019100 from '../surveys/1019100.json' with { type: 'json' }
+import house1034035 from '../surveys/1034035.json' with { type: 'json' }
+import house1034221 from '../surveys/1034221.json' with { type: 'json' }
+import house1036205 from '../surveys/1036205.json' with { type: 'json' }
+import house1043990 from '../surveys/1043990.json' with { type: 'json' }
+import house1051479 from '../surveys/1051479.json' with { type: 'json' }
+import house1076192 from '../surveys/1076192.json' with { type: 'json' }
+import house1083136 from '../surveys/1083136.json' with { type: 'json' }
+import house1087469 from '../surveys/1087469.json' with { type: 'json' }
 import house3002221 from '../surveys/3002221.json' with { type: 'json' }
 import house3002327 from '../surveys/3002327.json' with { type: 'json' }
 import house1009860 from '../surveys/1009860.json' with { type: 'json' }
@@ -757,6 +770,7 @@ import woodrow from '../surveys/5079725.json' with { type: 'json' }
 const read = (path) => gunzipSync(readFileSync(new URL(`../public/${path}.gz`, import.meta.url)))
 // Keys identify the neighboring tile and the repeated BIN, not the owner tile.
 const bufferCounts = new Map([
+  ['4824,6157/1034221', 1],
   ['4824,6160/1001143', 1],
   ['4823,6160/1001320', 1],
   ['4823,6159/1002288', 1],
@@ -1529,6 +1543,19 @@ const sites = new Map([
   [house4112147, 'bin-4112147'],
   [house4430341, 'bin-4430341'],
   [house5000187, 'bin-5000187'],
+  [house1001100, 'bin-1001100'],
+  [house1005602, 'bin-1005602'],
+  [house1009433, 'bin-1009433'],
+  [house1017089, 'bin-1017089'],
+  [house1019100, 'bin-1019100'],
+  [house1034035, 'bin-1034035'],
+  [house1034221, 'bin-1034221'],
+  [house1036205, 'bin-1036205'],
+  [house1043990, 'bin-1043990'],
+  [house1051479, 'bin-1051479'],
+  [house1076192, 'bin-1076192'],
+  [house1083136, 'bin-1083136'],
+  [house1087469, 'bin-1087469'],
   [house3002221, 'chauncey'],
   [house3002327, 'joralemon-58'],
   [house1009860, 'grove-16'],

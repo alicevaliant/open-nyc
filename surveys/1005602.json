@@ -1,0 +1,98 @@
+{
+  "bin": 1005602,
+  "tile": [
+    4824,
+    6159
+  ],
+  "feature": 33436320,
+  "ring": [
+    [
+      2385,
+      -1517
+    ],
+    [
+      2415,
+      -1595
+    ],
+    [
+      2387,
+      -1606
+    ],
+    [
+      2385,
+      -1601
+    ],
+    [
+      2379,
+      -1604
+    ],
+    [
+      2352,
+      -1535
+    ],
+    [
+      2358,
+      -1533
+    ],
+    [
+      2356,
+      -1528
+    ]
+  ],
+  "bbl": "1004200062",
+  "address": "175 Eldridge Street",
+  "identity": "The Commons caption identifies University Settlement House, matching the lot and mapped house number 175 within this one ground ring (local 20, -8). The long east face parallels the named Eldridge Street road and its sidewalks.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:WSTM_Three_Blind_Mice_0076.JPG",
+      "credit": "Three_Blind_Mice, Wikis Take Manhattan",
+      "date": "2008-10-04",
+      "license": "CC BY-SA 3.0",
+      "sha256": "6da0b5de38027af0da1c0468b0f38d2d7b11c8ea8c66fdf4f69b9cdfc23a750f",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Rusticated base, central paired columns carrying iron balcony, four round lights either side of three square heads. Two jack-arch rows then short windows in a frieze. Broad round arches above."
+    }
+  ],
+  "fit": {
+    "height": 25.26,
+    "laser": "USGS class 2 median 12.66 m (192 points, 0\u20136 m out along east face). Front roof x 1\u201336 m, depth 2\u20138 m: median 37.92 m over 545 returns, 97.4% within 0.5 m.",
+    "photoCorners": [
+      [
+        75,
+        133
+      ],
+      [
+        382,
+        -177
+      ],
+      [
+        458,
+        617
+      ],
+      [
+        5,
+        559
+      ]
+    ],
+    "rectified": "760 \u00d7 505 working grid; lower arch centres at x 70,124,176,225 and 553,605,665,716; spring y 358. Central tablet y 327\u2013347. Base ledge y 410. Near spring adjusted from x 716 to 719 after reprojection; upper jack arches aligned with measured lower axes.",
+    "wingAxes": [
+      70,
+      124,
+      176,
+      225,
+      553,
+      605,
+      665,
+      719
+    ],
+    "laserSource": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NY_NewYorkCity/",
+    "springChecks": "After adjusting the near bay and aligning the jack arches, four packed course probes reproject within 4 px of (47,402), (62,398), (250,338), (382,295) in the 500 \u00d7 667 preview. Placement check on the working plane, not an independent camera calibration."
+  },
+  "caveats": [
+    "Partial 2008 Eldridge elevation; extrapolated top right and obscured grade, upper right repeated by symmetry. Portico projection, glazing and trim depth approximate. No lettering, fence or temporary equipment.",
+    "Flat main roof only; mixed back returns near 43.6 m not resolved. Plain returns and rear. No separate parts on this nomination."
+  ]
+}

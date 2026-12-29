@@ -1,0 +1,85 @@
+{
+  "bin": 1043990,
+  "tile": [
+    4826,
+    6156
+  ],
+  "feature": 2646223090,
+  "ring": [
+    [
+      8328,
+      -13828
+    ],
+    [
+      8386,
+      -13796
+    ],
+    [
+      8397,
+      -13815
+    ],
+    [
+      8382,
+      -13823
+    ],
+    [
+      8388,
+      -13834
+    ],
+    [
+      8398,
+      -13828
+    ],
+    [
+      8409,
+      -13848
+    ],
+    [
+      8361,
+      -13875
+    ],
+    [
+      8350,
+      -13855
+    ],
+    [
+      8360,
+      -13849
+    ],
+    [
+      8354,
+      -13838
+    ],
+    [
+      8339,
+      -13847
+    ]
+  ],
+  "bbl": "1014280009",
+  "address": "215 East 73rd Street, Manhattan",
+  "identity": "The black canopy reads 215 on both returns visible in the Commons photograph. Its caption agrees with the NYC row 215 E 73 ST, BIN 1043990, BBL 1014280009 (1930, ten floors). The classified tile selects a single ground part. The 29.98 m southeast-facing edge borders East 73rd; the opposite wing is narrower and the long sides have paired court notches.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:215_East_73rd_Street,_Lenox_Hill,_Upper_East_Side,_Manhattan.jpg",
+      "credit": "Deansfa, Wikimedia Commons",
+      "date": "2019-01-05",
+      "license": "CC BY-SA 4.0",
+      "sha256": "30b4e98d53a8ded4518d5b15c0b6734700cae04e4597ffc90cef78e542d62ac4",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Street-left oblique. A dark barrel canopy fronts barred doors, flanked by lanterns on two tall block piers. Paired pale relief-filled round heads sit over narrow sash windows; center stone shaft, projecting sill and iron railing above. Pointed caps to piers. Grilles at grade, broader double sash to the right. Date agrees with EXIF; file uploaded January 2023."
+    }
+  ],
+  "fit": {
+    "scope": "Partial photographic fit: entrance and immediate surround, not the entire elevation.",
+    "controls": "Preview pixels from top left: doorway center grade y≈524 and spring y≈375. Taking that interval as 2.52 m, the central sill y≈300 and railing foot y≈128 project to 3.79 m and 6.70 m. Model sill top 3.78 m, rail foot 6.70 m. Paired lights near x≈190/262, about 1.22 m apart under the same local scale; fitted spacing 1.26 m. Local proportional checks only, not rectification.",
+    "ground": "USGS NY_NewYorkCity EPT class 2: 51 returns 2–6 m streetward excluding 1 m end margins, median 16.69 m. The lower 14.3 m court grade is not the sidewalk datum. Viewer deck −0.68 m.",
+    "roof": "USGS NY_NewYorkCity EPT: first 1.3 m of plan inside the same end margins, 127 returns median 44.66 m; 3–8 m back between stations 4–26 m, 316 returns median 48.19 m. Use 28 m rim and 31.55 m inset roof. Central 12–18 m by 12–16 m patch median 50.99 m (74 returns); schematic 34.7 m bulkhead. One-metre depth strips support a narrower central link between two wings."
+  },
+  "caveats": [
+    "Portal centered by inference on the H-plan. No full-width photograph. Perspective, canopy projection, grille spacing, pier courses and relief motifs are approximate.",
+    "Nine front rows plus inset tenth use inferred bay repeats beyond the crop. Courts and rear openings not resolved. Roof steps simplified; isolated rear high returns not assigned to this building."
+  ]
+}

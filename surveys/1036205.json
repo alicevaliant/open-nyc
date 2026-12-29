@@ -1,0 +1,65 @@
+{
+  "bin": 1036205,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 1449322952,
+  "ring": [
+    [
+      5372,
+      -10113
+    ],
+    [
+      5315,
+      -10013
+    ],
+    [
+      5528,
+      -9891
+    ],
+    [
+      5585,
+      -9991
+    ]
+  ],
+  "bbl": 1013010001,
+  "address": "245 Park Avenue",
+  "fit": {
+    "roof": 30.2,
+    "grade": -0.68,
+    "bays": 15,
+    "joints": [
+      10.55,
+      14.95,
+      19.25,
+      23.82
+    ],
+    "projection": "Approximate pinhole fit to the podium corner and roof slope, tower top (218,69) to (297,71), wing corner (194,128) and vertical edge directions. At 491 px focal length, camera about 52 m out, inferred 3.47 m pitch projects bay centers at 185,215,245 and 445 for bays 1,2,3,10. Moving the 19.45 m joint down 0.20 m and refining the other levels gives y=510,554,601,655 on the first bay. Approximate only: tower edge residuals up to 11 px."
+  },
+  "identity": "The NYC register assigns 245 PARK AVE to BIN 1036205 on lot 1013010001 (1966, 45 floors). The Commons caption agrees. The narrow tower end and a second, wider wing appearing behind to the left match the 30.2 m tower end set about 11 m behind the 52.1 m podium and transverse wing about 39 m behind. The avenue-scale camera distance and flags suggest the Park Avenue end, not the opposite short end. Only the podium (feature 1449322952) is fitted.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:245parkNYC.jpg",
+      "credit": "Americasroof, 245parkNYC.jpg, Wikimedia Commons",
+      "date": "2008-10",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "7d8c2aa3b80d27dc40c7ae99711af4fab4fd45583aa1b12582f324a6f6ae2fa6",
+      "observed": "Upper left of podium, including about eleven pier intervals. Near-black projecting uprights, two dark lights per opening, bright paired rectangular spandrels with a dark horizontal joint, single light slab and narrow dark coping above. Left corner at (165,458). First centers near x=185,215,245; by bay 10 roughly 447. Four split joints at the first bay around y=510,554,601,656. Base below frame. Capture October 2008; transferred to Commons August 2010."
+    },
+    {
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NY_NewYorkCity/",
+      "credit": "USGS NY_NewYorkCity",
+      "observed": "West apron: median class 2 elevation 19.73 m for 356 points, frontage x 10\u201340 m and 1\u20139 m out. Roof x 10\u201340 m and 1\u20138 m in: class 1 median 49.93 m (384 points), quartiles 49.89 and 51.49; outer strips near each end give 49.97 m. This excludes the inset tower, where a central strip 11\u201329 m deep instead gives 202.64 m."
+    }
+  ],
+  "caveats": [
+    "Partial 2008 reading, not a current condition survey. Upper Park Avenue podium only. Unseen right bays, spacing, lowest split course, plinth and glazing at grade are extrapolations. No entrance, tenant or flag detail.",
+    "Return walls retain generated treatment. No change to features 1449322922 and 1449322942, including their overlap with the podium. Roof furniture and raised patches omitted."
+  ]
+}

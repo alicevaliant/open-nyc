@@ -1,0 +1,104 @@
+{
+  "bin": 1083136,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 33437540,
+  "ring": [
+    [
+      1307,
+      -5312
+    ],
+    [
+      1273,
+      -5331
+    ],
+    [
+      1272,
+      -5329
+    ],
+    [
+      1266,
+      -5333
+    ],
+    [
+      1234,
+      -5274
+    ],
+    [
+      1278,
+      -5249
+    ],
+    [
+      1311,
+      -5308
+    ],
+    [
+      1306,
+      -5310
+    ]
+  ],
+  "bbl": "1005750017",
+  "address": "66 West 12th Street",
+  "identity": "Commons describes 66 (66–72) West 12th Street between Fifth and Sixth Avenues. The visible institutional lettering and the view from the east agree with the north-facing projecting central section of the matched footprint on the south side of the street. The 17.63 m long first edge is flanked by approximately 1 m returns; the narrow portal is at the east end. Feature 33437540 groups 37 rings; only this BIN and exact outline are replaced.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:66_West_12th_Street_New_School_from_east.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2011-06-23",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        778
+      ],
+      "sha256": "3a6b778580c6cc211171d6ee159260c3a3cb3ddfb83cb20c8288cecfc2a2b35a",
+      "observed": "A dark slab base with two unequal deep rectangular reveals. Narrow horizontal rails cross the divided, dark glazed leaves; the wider group has a warm reflection. A projecting band of alternating pale and nearly black stripes folds around the near corner. Approximately 26 pale lines, then part of a divided strip window. Trees mask much of the center and right. The picture does not include the roof."
+    }
+  ],
+  "fit": {
+    "scope": "Partial West 12th Street elevation: entrances and banded screen, with stepped laser massing.",
+    "projection": "Approximate base edges x=99,778; left and right grade y=738,662. Local scale ratio 1.88:1 from comparing grade to the underside of the screen. For t=distance along wall/17.628, x=99+679*1.88*t/(1+.88*t). Inverting gives jambs 2.34,4.19,6.56,11.43 m. Screen underside about 4.2 m (scale estimated from width and perspective), portal heads 2.83 m by height ratio.",
+    "check": "Jambs read at 251,350,457,626 px; reproject to 250.7,349.9,456.9,626.0. With a 284 px near-corner screen clearance, projected head endpoints y=550,552,554,557 vs about 548,551,556,560 observed. This is a consistency check, not calibrated survey precision.",
+    "laser": "USGS NY_NewYorkCity EPT. Median elevation 7.97 m on 83 class-2 samples 0.4–4 m in front, x 1–16 m. Class-1 median elevations below, same x span except x 7–11 m for rooftop core. Each row: inward limits in m, count, elevation in m. Main roof +32.26 m agrees with mapped 32; lower returns at the front and rear justify steps. Core localized from 49 m cluster.",
+    "strips": [
+      [
+        1,
+        3.8,
+        107,
+        36.65
+      ],
+      [
+        4.5,
+        11.5,
+        274,
+        40.23
+      ],
+      [
+        14,
+        18,
+        44,
+        49.105
+      ],
+      [
+        18.5,
+        21.6,
+        108,
+        36.41
+      ],
+      [
+        22.2,
+        26,
+        158,
+        33.31
+      ],
+      [
+        30,
+        31.5,
+        48,
+        13.32
+      ]
+    ]
+  },
+  "caveats": "Partial 2011 reading, not a current condition survey. Inferred reveal depths, leaf divisions, stripe count under foliage and repeated upper glazing. Signage omitted. Roof breaks and plant enclosure simplified across variable returns, particularly at the rear; flanks and rear are plain. No other map rings changed. The city record lists 1931, the Commons caption 1930; no construction year assumed."
+}

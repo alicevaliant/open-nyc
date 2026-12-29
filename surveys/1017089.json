@@ -1,0 +1,80 @@
+{
+  "bin": 1017089,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 2652609560,
+  "ring": [
+    [
+      4001,
+      -8226
+    ],
+    [
+      3914,
+      -8275
+    ],
+    [
+      3897,
+      -8245
+    ],
+    [
+      3954,
+      -8213
+    ],
+    [
+      3906,
+      -8128
+    ],
+    [
+      3925,
+      -8128
+    ],
+    [
+      3954,
+      -8180
+    ],
+    [
+      3960,
+      -8176
+    ],
+    [
+      3958,
+      -8172
+    ],
+    [
+      3968,
+      -8167
+    ]
+  ],
+  "bbl": 1008630060,
+  "address": "181 Madison Avenue, Manhattan",
+  "identity": "Commons caption identifies the address and East 34th corner. OSM w265274857 matches city lot and footprint (94/93% overlap); the long 45.19 m return runs east on 34th from the corner and the 15.61 m face runs south on Madison, matching the asymmetric photo elevations.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Madison_Belmont_181_Madison_Avenue.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2012-01-10",
+      "license": "CC BY-SA 4.0",
+      "sha256": "2e492c79c63010f7f941cecb69cceca483f12fc984e90a5cbcd36c3c3ba7c62e",
+      "size": [
+        500,
+        686
+      ],
+      "observed": "View from northwest toward East 34th (left) and Madison (right). Grey stone grid around tall black metal glazing with narrow flanks. Seven full display bays lead away from the corner to a dark opening, then the picture clips the east end. Madison has two broad bays flanking a narrow dark opening. Paired sash axes above the long bays; five axes around the return. Raised brick strips, a course of scrolled crests with circular centres immediately above the base windows and projecting sills."
+    }
+  ],
+  "fit": {
+    "scope": "Partial corner elevation: glazed base through main brick cornice. Single-height city envelope above it.",
+    "axes": "Along East 34th east to west: 9 lower bays, 18 sash axes; Madison north to south: 2+1+2. Widths inferred from the mapped walls. The eastmost bay is extrapolated.",
+    "photoCheck": "At the glazed head trace, vertical grid lines read right-to-left at x ≈ 372, 297, 240, 190, 144, 108, 73, 42, 10 px. Equal bay index i from corner gives x = 372 − 77.59 i / (1 + 0.0913 i), within 4 px. Projected quarter- and three-quarter-bay axes start at 353, 318, 285, 255, 227, 201; the first crest row reads about 347, 315, 284, 255, 228, 204 (vertical convergence not corrected). Rechecked the crop and added the short dark horizontal courses beside that tier.",
+    "vertical": "Photo corner base at y ≈ 680, top of stone at 438, crest band at 390; infer a 13.8 m grid, then 13 rows at 3.6 m spacing from the more complete eastern portion. Upper cornice approximates the lower laser shoulder.",
+    "laser": "USGS NY_NewYorkCity EPT. In metres from the east corner, x west along 34th and d into block: 724 returns in x 8–38, d 5–14 have p10/median/p90 89.84/89.92/90.04 m. Class 2 in x 38–45 and 1–6 m out: n=25, median 16.40 m. Main roof 73.52 m relative, rendered 73.55. In d 3–4 and x 5–38, p10/median/p90 78.04/86.38/90.06 indicate breaks toward the edge.",
+    "grade": "Class 2 along Madison (x 45–52, d −1 to 10) median 15.92 m vs 16.40 near 34th corner. Use level city walk −0.68 m, skirt down to −2."
+  },
+  "caveats": [
+    "Commons states 10 January 2012; original generation and digitisation EXIF say 9 January, modification 10 January, upload 11 January. The exact capture day is uncertain.",
+    "Only the 4824/6157 polygon is fitted. The overlapping 4824/6158 tile copy (2481440510, 74 m) still renders. It extends the rear leg and overlaps part of each street, so no attempt to cut setbacks out of that other volume. The crown above the cornice remains a plain envelope; lower shoulders, mechanical structures, rear openings and interiors not reconstructed.",
+    "Profiles, doors and relief simplified. Horizontal axes continue behind street furniture; no tenant graphics inferred."
+  ]
+}

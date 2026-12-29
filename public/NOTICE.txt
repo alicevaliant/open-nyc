@@ -1966,6 +1966,34 @@ references, not embedded images; individual links, fit limits and credits:
   (surveys/4430341.json).
 - Brighton Heights Reformed Church: Jim.henderson, 2008-09-01, Public domain
   (author release) (surveys/5000187.json).
+- 176 Broadway: Irving Underhill, 1906, Library of Congress Prints and
+  Photographs Division, LCCN 00650346, 1906, Public domain (Commons
+  PD-old-70-expired) (surveys/1001100.json).
+- 175 Eldridge Street: Three_Blind_Mice, Wikis Take Manhattan, 2008-10-04, CC
+  BY-SA 3.0 (surveys/1005602.json).
+- 5 West 8th Street: Tony (Wikipedia Takes Manhattan), 2008-04-04, CC BY-SA
+  3.0 (surveys/1009433.json).
+- 181 Madison Avenue: Beyond My Ken, 2012-01-10, CC BY-SA 4.0
+  (surveys/1017089.json).
+- 152 East 38th Street: Beyond My Ken, 2012-08-17, CC BY-SA 4.0
+  (surveys/1019100.json).
+- 173 Riverside Drive: Deansfa, Wikimedia Commons, 2017-12-25, CC BY-SA 4.0
+  (surveys/1034035.json).
+- 37 West 44th Street: Dmadeo, 2007-06-09, CC BY-SA 3.0 Unported
+  (surveys/1034221.json).
+- 245 Park Avenue: Americasroof, 245parkNYC.jpg, Wikimedia Commons, 2008-10,
+  CC BY-SA 3.0 (surveys/1036205.json).
+- 215 East 73rd Street: Deansfa, Wikimedia Commons, 2019-01-05, CC BY-SA 4.0
+  (surveys/1043990.json).
+- 4 East 98th Street: Jim.henderson, 2022-07-10, CC BY-SA 4.0
+  (surveys/1051479.json).
+- 240 West 47th Street: Samuel Herman Gottscho, Library of Congress
+  ppmsca.05853; Jjm596 crop and contrast edit, 2017, 1933-12-05, CC0 1.0 per
+  Commons (surveys/1076192.json).
+- 66 West 12th Street: Beyond My Ken, 2011-06-23, CC BY-SA 4.0
+  (surveys/1083136.json).
+- 3940 Broadway: Beyond My Ken, 2014-06-04, CC BY-SA 4.0
+  (surveys/1087469.json).
 
 Photographs above are on Wikimedia Commons unless otherwise noted.
 https://creativecommons.org/publicdomain/zero/1.0/

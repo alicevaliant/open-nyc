@@ -1,0 +1,103 @@
+{
+  "bin": 1051479,
+  "tile": [
+    4826,
+    6155
+  ],
+  "feature": 2669165010,
+  "ring": [
+    [
+      9316,
+      -18402
+    ],
+    [
+      9243,
+      -18443
+    ],
+    [
+      9210,
+      -18385
+    ],
+    [
+      9269,
+      -18352
+    ],
+    [
+      9279,
+      -18369
+    ],
+    [
+      9293,
+      -18361
+    ]
+  ],
+  "bbl": "1016030063",
+  "address": "4 East 98th Street",
+  "identity": "4 East 98th Street, Manhattan. City records give 4 E 98 ST and BBL 1016030063 for BIN 1051479. The Commons school caption links Q7587296 as does the mapped school; Commons camera position projects 8.73 m along, 3.72 m outside the long East 98th Street wall, consistent with this view toward Fifth Avenue. The exact tile match is a single ground part with a notched rear.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:St._Bernard%27s_School_HDR_2022_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2022-07-10",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "873b977c4131e74b6933f09bc9f13aaa6cef01a9c82905fd27cb9c6874a6ca4f",
+      "observed": "Oblique street view along red brick with a low stone base and pale belt. A dark paneled arched entrance beneath a carved stone lintel between two tapered round columns, on two steps. Tall, gridded dark sash, one on the left and two on the right, pale lintels and sills; solid wall farther right. Broad upper lights and part of a circular ornament behind foliage; roof out of frame."
+    }
+  ],
+  "fit": {
+    "scope": "Partial entrance study from the East 98th Street elevation. Metres from street left on the 37.89 m frontage.",
+    "image": "Line intersections give approximate horizontal and vertical vanishing points (650,489) and (231,-1217). Model a centered 500 px focal length. Optical position (8.73,0.705,5.58) in wall coordinates is an effective fit, not measured GPS: fix the along-street coordinate and scale the plane for an assumed 1.38 m door width and two steps.",
+    "controls": "Door jambs at landing (201,514), (254,514), crown (223,314). Projected at wall plane (200,515), (254,512), (229,316). Left sash upper left read (40,259), lower right (110,460); right pair approximately (302,367)-(334,478), (363,393)-(387,477). After adjusting head heights from uniform 3.48 m: projected (41,259)-(109,462), (300,365)-(335,476), (362,391)-(389,480). These are fitting checks, not independent validation.",
+    "laser": "USGS NY_NewYorkCity EPT. Median class-2 ground elevation 19.30 m (18 returns, x 7–20 m, 0–5 m in front); street climbs westward, modeled level. Elevation medians from interior bands below, approximated with steps; roof noise and smaller structures omitted.",
+    "bandsXDepthCountElevation": [
+      [
+        2,
+        36,
+        0.4,
+        1.8,
+        114,
+        51.775
+      ],
+      [
+        10,
+        36,
+        3,
+        17,
+        919,
+        53.89
+      ],
+      [
+        1,
+        7,
+        6,
+        17,
+        217,
+        59.59
+      ],
+      [
+        9,
+        36,
+        21,
+        29,
+        498,
+        26.47
+      ]
+    ],
+    "heights": [
+      32.5,
+      34.6,
+      40.3,
+      45,
+      7.2
+    ],
+    "stack": "Small high patch near x 2–6 m and depth 10–14 m has binned median elevations around 64–65 m."
+  },
+  "caveats": [
+    "Position and scale inferred from a close oblique photograph with no visible corners. Column profile, ornament, grille subdivisions, trim relief and panel depths simplified; lettering, roundel and distant openings omitted.",
+    "Only entrance and immediately adjacent windows photo-fitted. Other bays extrapolated; upper layout schematic using seven recorded floors. Side and rear walls unobserved. Independent laser massing replaces the map reference height of 39 m (city record 38.8 m); no separate mapped upper part to retain. Laser and July 2022 photograph are not known to be contemporaneous."
+  ]
+}
