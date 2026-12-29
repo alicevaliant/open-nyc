@@ -98,6 +98,8 @@ function panels(signs, canvas) {
 export function streetBlades(root, uniforms) {
   const atlas = { value: null }
   const material = new T.ShaderMaterial({
+    // A puddle sees these in a mirror, which turns every face around.
+    side: T.DoubleSide,
     uniforms: {
       atlas,
       dusk: uniforms?.dusk ?? { value: 0 },

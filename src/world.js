@@ -35,7 +35,8 @@ export function stream(scene, material, onChange, localOnly = false) {
     detail = null
   const worker = new TileWorker()
   const leaf = new THREE.TextureLoader().load('./foliage.png', () => onChange())
-  const frustumFor = cameraFrustum()
+  const frustumFor = cameraFrustum(),
+    mirrorFor = cameraFrustum()
   const tiles = new Map(),
     pending = new Set(),
     failures = new Map()
@@ -193,7 +194,7 @@ export function stream(scene, material, onChange, localOnly = false) {
       for (const group of tiles.values()) for (const o of group) liftBuildings(o.geometry, ground)
       if (entries) select(selection, entries)
     },
-    updateView(p, vertical, aspect, target, camera, canopy = true) {
+    updateView(p, vertical, aspect, target, camera, canopy = true, mirrored = null) {
       wanted = visible(p, vertical, aspect)
       if (target) {
         // Prioritize the landing site over scenery passed at high speed.
@@ -203,7 +204,10 @@ export function stream(scene, material, onChange, localOnly = false) {
       if (localOnly) wanted = wanted.filter((t) => bundled(14, t.x, t.y))
       wanted = wanted.slice(0, maxTiles)
       update(p, canopy)
-      const frustum = frustumFor(camera)
+      const seen = frustumFor(camera),
+        below = mirrored && mirrorFor(mirrored)
+      // A puddle at your feet shows the tops of towers that are off the screen.
+      const frustum = below ? { intersectsBox: (b) => seen.intersectsBox(b) || below.intersectsBox(b) } : seen
       const shadows = streetShadows(camera)
       if (shadows) {
         for (const objects of tiles.values())

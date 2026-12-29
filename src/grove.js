@@ -83,11 +83,11 @@ function bark(uniforms) {
 // side layer first; the park can draw that complete lower-density canopy by
 // reducing the instance count, without a new buffer or draw call.
 export function grove(trees, leaf, uniforms) {
-  const { night, dusk, cutaway = { value: 0 }, sunRay, sunMap, sunOrigin, sunStrength } = uniforms
+  const { night, dusk, wet = { value: 0 }, cutaway = { value: 0 }, sunRay, sunMap, sunOrigin, sunStrength } = uniforms
   const group = new THREE.Group()
   leaf.premultiplyAlpha = true
   const leaves = new THREE.ShaderMaterial({
-    uniforms: { leaf: { value: leaf }, night, dusk, cutaway, sunRay, sunMap, sunOrigin, sunStrength },
+    uniforms: { leaf: { value: leaf }, night, dusk, wet, cutaway, sunRay, sunMap, sunOrigin, sunStrength },
     vertexShader:
       sunlight +
       `

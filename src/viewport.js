@@ -83,6 +83,8 @@ import { streetFronts } from './fronts.js'
 import { streets } from './streets.js'
 import { adaptiveResolution, renderSize } from './resolution.js'
 import { rad } from './geo.js'
+import { reflections, wetScale } from './reflections.js'
+import { halos } from './halos.js'
 
 export function viewport(canvas, invalidate, localOnly = false, options = {}) {
   const renderer = new THREE.WebGLRenderer({
@@ -95,6 +97,7 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
   const camera = new THREE.PerspectiveCamera(44, 1, options.near ?? 2, 10000)
   const imagery = aerial(invalidate, localOnly)
   const { sky, material, uniforms, lights, sun } = paint(imagery)
+  const mirror = reflections(renderer, scene)
   const landmarks = mesh(harbor(new Batch()), material)
   landmarks.geometry.computeBoundingBox()
   const bridges = crossings().map((batch) => {
@@ -105,6 +108,7 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
   scene.add(sky, landmarks, ...bridges)
   const fronts = streetFronts(scene, material, mesh)
   const street = streets(scene, material, mesh)
+  const glow = halos(scene, uniforms)
   const map = stream(scene, material, invalidate, localOnly)
   // The sign atlas has its own material. Hide the parent even when a
   // pending cell finishes loading while inspecting the geometry.
@@ -322,7 +326,25 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
   }
   addEventListener('resize', resize)
   resize()
+  let size
+  // Resizing clears the canvas, so do it with the picture that replaces it.
+  function show(eye) {
+    if (canvas.width !== size.width || canvas.height !== size.height)
+      renderer.setSize(size.width, size.height, false)
+    renderer.render(scene, eye)
+  }
+  // Compile what only a lit or a wet street needs when there is one. Programs are
+  // cached, so switching back costs nothing.
+  function variant(name, on) {
+    if (!!material.defines[name] === on) return
+    if (on) material.defines[name] = 1
+    else delete material.defines[name]
+    material.needsUpdate = true
+  }
   function draw(p, now, target, mode, moving) {
+    // After rain is night with wet pavement. Only at street level: from the air it is night.
+    const rain = mode === 'rain'
+    if (rain) mode = 'night'
     if (!loadingPark && [p, target].some((t) => t && Math.hypot(t.x - 3231, t.z + 7628) < 5400))
       requestPark()
     if (park) {
@@ -348,11 +370,12 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
       rotation.x !== -p.pitch ||
       rotation.y !== -p.yaw ||
       rotation.z !== roll
-    const nextScale = resolution.sample(now, moving, poseChanged)
+    // Puddles only matter with your feet near them.
+    const puddles = rain && illustrated && p.y < 40
+    const nextScale = resolution.sample(now, moving, poseChanged) * (puddles ? wetScale : 1)
     // The frame loop has retired the previous submission before calling draw.
     if (resizePending || nextScale !== scale) {
-      const { width, height } = renderSize(innerWidth, innerHeight, devicePixelRatio, nextScale)
-      if (canvas.width !== width || canvas.height !== height) renderer.setSize(width, height, false)
+      size = renderSize(innerWidth, innerHeight, devicePixelRatio, nextScale)
       resizePending = false
       scale = nextScale
     }
@@ -360,6 +383,8 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     sky.position.copy(position)
     rotation.set(-p.pitch, -p.yaw, roll, 'YXZ')
     if (trees) updateStand(trees, p)
+    if (!rain) mirror.dispose(uniforms)
+    variant('WET', rain)
     const photos = localOnly || !illustrated ? {} : imagery.update(p, camera, moving, !!target)
     const status = map.updateView(
       p,
@@ -368,12 +393,14 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
       target,
       camera,
       illustrated,
+      puddles && mirror.aim(camera),
     )
     const detail = nearby(p)
     street.update(p, status.streets, status.frustum, detail, status.streetNames, illustrated)
     const roofDetails = fronts(p, illustrated ? status.facades : [], detail.signs)
     uniforms.dusk.value = Number(mode === 'sunset')
     uniforms.night.value = Number(mode === 'night')
+    uniforms.wet.value = Number(rain)
     uniforms.time.value = now * 0.001
     updateDistricts(p, target)
     if (illustrated)
@@ -404,9 +431,18 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
       }
     }
     sun.update(p, casters, cast, mode === 'sunset')
-    renderer.render(scene, sectionCamera ?? camera)
+    glow(street, illustrated && !sectionCamera && mode === 'night' && p.y < 125)
+    let finish
+    if (puddles && !sectionCamera) {
+      mirror.draw(uniforms, [street.paving, roofDetails], size)
+      finish = () => show(camera)
+    } else {
+      uniforms.mirrorSize.value.set(0, 0)
+      show(sectionCamera ?? camera)
+    }
     return {
       ...status,
+      finish,
       photos,
       pending: status.pending || (!park && loadingPark && !parkFailed && !!target?.streetView?.garden),
     }

@@ -13,10 +13,13 @@ export function pixelRatio(width, height, dpr) {
 // requestAnimationFrame only tells us the browser wants another frame, not
 // whether the device has finished the last one. Allow one submission at a
 // time, never block the main thread, and never retry after a graphics fault.
+// A frame that needs two pictures returns the second as a function. It is submitted
+// by itself, only once the first has finished: twice the work never queues at once.
 export function frameLoop(canvas, draw, getGL) {
   let queued = false,
     dirty = false,
-    stopped = false
+    stopped = false,
+    rest = null
   let previous = -Infinity,
     fence = null,
     submitted = 0
@@ -52,11 +55,18 @@ export function frameLoop(canvas, draw, getGL) {
       gl.deleteSync(fence)
       fence = null
     }
-    if (!dirty) return
-    if (t - previous < 1000 / 30 - 0.5) return queue()
-    previous = t
-    dirty = false
-    draw(t)
+    if (rest) {
+      const finish = rest
+      rest = null
+      finish()
+    } else {
+      if (!dirty) return
+      if (t - previous < 1000 / 30 - 0.5) return queue()
+      previous = t
+      dirty = false
+      const more = draw(t)
+      if (typeof more === 'function') rest = more
+    }
     if (stopped) return
     fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0)
     if (!fence) return stop('Cannot track graphics progress.')

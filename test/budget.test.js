@@ -65,12 +65,16 @@ function scheduler(t) {
     now = time
     frames.shift()(time)
   }
+  let more
   const request = frameLoop(
     canvas,
-    (time) => drawn.push(time),
+    (time) => {
+      drawn.push(time)
+      return more
+    },
     () => gl,
   )
-  return { gl, request, tick, frames, alerts, drawn, canvas }
+  return { gl, request, tick, frames, alerts, drawn, canvas, second: (f) => (more = f) }
 }
 test('frames coalesce, limit cadence and stop permanently on context loss', (t) => {
   const { canvas, request, tick, frames, alerts, drawn } = scheduler(t)
@@ -122,3 +126,24 @@ for (const fault of ['stalled', 'wait failed', 'no fence'])
     assert.deepEqual(drawn, [0])
     assert.equal(frames.length, 0)
   })
+
+test('a second picture waits for the first to finish, then goes out alone', (t) => {
+  const { gl, request, tick, frames, drawn, second } = scheduler(t)
+  const finished = []
+  second(() => finished.push(performance.now()))
+  gl.result = gl.TIMEOUT_EXPIRED
+  request()
+  tick(0)
+  request() // still moving: the next frame is already wanted
+  tick(16)
+  tick(33)
+  assert.deepEqual([gl.submitted, finished.length], [1, 0], 'held back while the device is busy')
+  gl.result = gl.CONDITION_SATISFIED
+  tick(50)
+  assert.deepEqual([gl.submitted, finished], [2, [50]])
+  tick(66)
+  assert.deepEqual([drawn, gl.submitted], [[0, 66], 3], 'the request made in between survives')
+  tick(83)
+  tick(100)
+  assert.deepEqual([drawn, finished, frames.length], [[0, 66], [50, 83], 0], 'then the loop goes idle')
+})

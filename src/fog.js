@@ -14,8 +14,15 @@ vec3 skyColor(vec3 dir){
    vec2 p=cameraPosition.xz+dir.xz*reach;
    return mix(bank(p,noise(p*.0028)),tint,smoothstep(4700.,9800.,reach));
  }
- vec3 zenith=palette(vec3(.23,.52,.8),vec3(.22,.27,.49),vec3(.018,.04,.105));
+ vec3 zenith=palette(vec3(.23,.52,.8),vec3(.22,.27,.49),mix(vec3(.018,.04,.105),vec3(.052,.058,.098),wet));
  vec3 col=mix(tint,zenith,1.-exp(-3.35*dir.y));
+ if(wet>0. && dir.y>0.){
+   // Broken low cloud, lit from underneath by the city.
+   vec2 uv=dir.xz/(dir.y+.06);
+   float cloud=noise(uv*.62+7.)*.62+noise(uv*1.9)*.27+noise(uv*5.3)*.11;
+   float lit=smoothstep(.40,.72,cloud)*smoothstep(.01,.12,dir.y);
+   col=mix(col,mix(vec3(.225,.185,.225),vec3(.10,.10,.145),smoothstep(.05,.75,dir.y)),lit*.62*wet);
+ }
  if(night<1. && dir.y>0.){
    vec2 uv=dir.xz/(dir.y+.024);
    float cloud=noise(uv*.85)*.73+noise(uv*2.9)*.27;

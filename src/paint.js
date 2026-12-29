@@ -1,5 +1,6 @@
 import { tide } from './tide.js'
 import { shopDepth } from './shop-depth.js'
+import { wetness } from './wet.js'
 import * as THREE from 'three'
 import { sunField, sunlight } from './sun.js'
 import { lightField } from './light-field.js'
@@ -12,12 +13,12 @@ import { skyColor } from './fog.js'
 import { samplePhoto } from './aerial.js'
 
 export const air = `
-uniform float dusk, night;
+uniform float dusk, night, wet;
 varying vec3 world;
 vec3 palette(vec3 day, vec3 evening, vec3 dark) {
   return mix(mix(day,evening,dusk),dark,night);
 }
-vec3 horizon() { return palette(vec3(.77,.84,.9),vec3(.99,.68,.49),vec3(.135,.19,.3)); }
+vec3 horizon() { return palette(vec3(.77,.84,.9),vec3(.99,.68,.49),mix(vec3(.135,.19,.3),vec3(.265,.225,.285),wet)); }
 float hash(vec2 p){
   vec3 p3=fract(p.xyx*.1031);
   p3+=dot(p3,p3.yzx+33.33);
@@ -39,6 +40,9 @@ export function paint(imagery) {
     ...imagery.uniforms,
     dusk: { value: 0 },
     night: { value: 0 },
+    wet: { value: 0 },
+    mirrorMap: { value: null },
+    mirrorSize: { value: new THREE.Vector2() },
     time: { value: 0 },
     highlight: { value: 0 },
     cutaway: { value: 0 },
@@ -51,7 +55,8 @@ export function paint(imagery) {
   const skyMaterial = new THREE.ShaderMaterial({
     uniforms,
     depthWrite: false,
-    side: THREE.BackSide,
+    // Seen from inside, in either handedness: puddles look at it through a mirror.
+    side: THREE.DoubleSide,
     vertexShader: `varying vec3 world;
     void main(){
       world=position;
@@ -92,6 +97,10 @@ export function paint(imagery) {
       sunlight +
       `
     uniform float time, highlight, story, cutaway;
+    #ifdef WET
+      uniform sampler2D mirrorMap;
+      uniform vec2 mirrorSize;
+    #endif
     varying float selected;
     uniform bool geometryView;
     uniform sampler2D parkMap, streetMap;
@@ -458,6 +467,7 @@ export function paint(imagery) {
       }
       col=mix(col,vec3(1.,.39,.08),.19*selected*highlight);
       if(cutaway>.5)col=vec3(.035,.083,.14)+vec3(.21,.32,.41)*dot(col,vec3(.25,.6,.15));
+      ${wetness}
       gl_FragColor=vec4(col,1.);
     }`,
   })

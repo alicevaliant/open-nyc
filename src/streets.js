@@ -65,6 +65,7 @@ export function streets(scene, material, mesh) {
     state.paving = mesh(paving, material)
     root.add(state.paving)
     state.lamps = []
+    state.signals = items.filter((o) => o.type === 'red' || o.type === 'green')
     state.cars = []
     state.furniture = []
     for (const batch of batches) batch.items.length = 0

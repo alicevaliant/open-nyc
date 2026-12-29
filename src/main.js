@@ -1043,6 +1043,8 @@ function frame(t) {
     if (!walking) showLabels()
   }
   if (travel || moving) invalidate()
+  // After rain the picture comes in two parts, reflections first.
+  return status.finish
 }
 setInterval(() => {
   if (failed) invalidate()
