@@ -2076,6 +2076,20 @@ references, not embedded images; individual links, fit limits and credits:
   CC BY-SA 2.0 (surveys/3396582.json).
 - 27-01 Queens Plaza North: Jim.henderson, 2014-09-07, CC0 1.0
   (surveys/4005016.json).
+- 61 Broadway: Unknown author, via Wikimedia Commons, 1914, Public domain (US,
+  published before 1931) (surveys/1000808.json).
+- 33 East 17th Street: Beyond My Ken, 2010-04-05, CC BY-SA 3.0
+  (surveys/1016130.json).
+- 58 East 68th Street: Gryffindor, 2010-04-23, CC BY-SA 3.0
+  (surveys/1041224.json).
+- 124 Ridge Street: Datumlongeron, Summer 1993 (caption), CC BY-SA 3.0
+  (surveys/1077229.json).
+- 462–464 Broadway: Beyond My Ken, 2012-06-20, CC BY-SA 4.0
+  (surveys/1079877.json).
+- 4 West 93rd Street: Jim.henderson, 2010-04-18, CC0 1.0
+  (surveys/1080930.json).
+- St. Raphael Roman Catholic Church: Benoît Prieur, 2023-05-22, CC0 1.0
+  (surveys/4436691.json).
 
 Photographs above are on Wikimedia Commons unless otherwise noted.
 https://creativecommons.org/publicdomain/zero/1.0/

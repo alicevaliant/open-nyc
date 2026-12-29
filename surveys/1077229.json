@@ -1,0 +1,103 @@
+{
+  "bin": 1077229,
+  "tile": [
+    4824,
+    6159
+  ],
+  "feature": 36976950,
+  "ring": [
+    [
+      3906,
+      -1302
+    ],
+    [
+      3900,
+      -1286
+    ],
+    [
+      3932,
+      -1274
+    ],
+    [
+      3938,
+      -1290
+    ]
+  ],
+  "bbl": 1003440046,
+  "address": "124 Ridge Street, Manhattan",
+  "identity": "The number and street on the hanging board agree with the Commons caption and NYC address record. The city outline shares both endpoints of the west frontage with this single ground polygon. Ridge Street runs just west of that short edge; the open space beyond its north end agrees with the fence at photo left. The entrance is fitted from that exposed corner, not centered on the entire building.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:124.Ridge.St.Gallery.1992.jpg",
+      "credit": "Datumlongeron",
+      "date": "Summer 1993 (caption)",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        500,
+        628
+      ],
+      "sha256": "8ea65b9c1a575b5f4c35fb89a9da8416d112d2e0348f5e1d3b60c09ddbb3c33d",
+      "observed": "At left a broad dark window behind a vertical lattice with repeated scissor crosses. Projecting sill; narrow green twisted upright. To its right a recessed entrance with a glazed return and high panel, black folded gate at right, ribbed fascia and long inset panel in the green jamb. Wide stepped green cap under red brick. Raised stone threshold; lower edges obscured.",
+      "controlsPx": {
+        "frame": [
+          [
+            36,
+            96
+          ],
+          [
+            472,
+            86
+          ],
+          [
+            474,
+            536
+          ],
+          [
+            43,
+            524
+          ]
+        ],
+        "grilleSill": [
+          279,
+          451
+        ],
+        "head": [
+          [
+            284,
+            142
+          ],
+          [
+            444,
+            141
+          ]
+        ],
+        "transom": [
+          351,
+          232
+        ],
+        "fold": [
+          398,
+          145
+        ],
+        "returnRail": [
+          349,
+          272
+        ]
+      }
+    }
+  ],
+  "fit": {
+    "frontWidth": 7.734,
+    "depth": 15.468,
+    "grade": -0.68,
+    "frontHeight": 15.246,
+    "slope": 0.082064,
+    "enclosureHeight": 16.97,
+    "laser": "USGS elevations in metres. Four class 2 returns within frontage and 0–8 m streetward: 6.38, 6.41, 6.53, 6.55; adopt 6.47. Of 116 returns within ring, keep 71 outside 0.5 m side margins and central rise (x 2.35–4.65, depth 6.5–10). Joint-intercept Theil–Sen: 21.716 − 0.082064 × depth; median absolute residual 0.052 m, 65 within 0.25 m in sample. Central 15 above 22 m median 23.44, approximated by one block. No classification filtering within roof.",
+    "plane": "Rectify frame clockwise from upper left to x 0.04–2.90, y 2.91–0.16 m above sidewalk. Width and height inferred for a roughly metre-wide entrance. From left edge: grille sill end 1.61 m at 0.66 m high; lintel 1.66–2.68 m at 2.59 m; transom 2.09 m at 2.03 m; gate starts 2.39 m; return bar 2.07 m at 1.78 m. Align near verticals; ignore parallax of recessed parts."
+  },
+  "caveats": [
+    "Historical north doorway only, not current condition or a reconstruction of the whole shop. Filename says 1992, description summer 1993, Commons date field 2013-02-14. The adjacent mapped shop remains in place at the south end.",
+    "Scale, recess, folded gate, colours and landing depth are estimates. Basement, lettering and people omitted. Upper and other walls use generated bays. Roof and street grade are sparse later laser estimates, not evidence of the 1993 roof. No held-out test."
+  ]
+}

@@ -1,6 +1,7 @@
 import { places, featured } from './geo.js'
 import { storefronts } from './storefronts.js'
 import { tours } from './flyby.js'
+import { stands } from './stand.js'
 import { icon } from './icons.js'
 
 const byName = (a, b) => a.name.localeCompare(b.name)
@@ -27,8 +28,44 @@ export function finder(dialog, camera, visit, guide, localOnly) {
       guide(id === 'park')
     }
   const distance = (place) => Math.hypot(place.x - camera.x, place.z - camera.z)
+  function renderStands() {
+    const intro = document.createElement('div'),
+      title = document.createElement('strong')
+    title.textContent = `Places to stand · ${stands.length} of 100`
+    intro.className = 'stand-intro'
+    intro.append(title, 'Choose a view. Drag to look around, scroll or pinch to zoom. Try Night for a second look.')
+    list.append(intro)
+    for (const { place, cue } of stands) {
+      if (filter.value && place.borough !== filter.value) continue
+      const button = document.createElement('button'),
+        preview = document.createElement('img'),
+        where = document.createElement('small'),
+        look = document.createElement('span')
+      button.className = 'stand-card'
+      preview.alt = ''
+      preview.loading = 'lazy'
+      preview.src = `stand/${place.walk}.webp`
+      where.textContent = place.borough
+      look.textContent = cue
+      button.append(preview, where, place.name, look)
+      button.onclick = () => choose(place)
+      list.append(button)
+    }
+  }
+  function showResults() {
+    body.scrollTop = list.offsetTop - body.offsetTop - filter.parentElement.offsetHeight
+  }
   function render() {
     for (const tab of tabs) tab.setAttribute('aria-pressed', String(tab.dataset.list === mode))
+    list.replaceChildren()
+    if (mode === 'stand') renderStands()
+    else renderStops()
+    // Keep the active filters visible above the first result, including
+    // when returning to the collection after visiting a viewpoint.
+    if (dialog.open) showResults()
+    else body.scrollTop = 0
+  }
+  function renderStops() {
     const source =
       mode === 'shops' ? storefronts.map((s) => s.stop) : mode === 'picks' ? featured : sorted
     let rows = source.filter(
@@ -37,7 +74,6 @@ export function finder(dialog, camera, visit, guide, localOnly) {
         (mode === 'walk' ? p.walk : mode === 'fly' ? !p.walk : true),
     )
     if (mode === 'near') rows = rows.sort((a, b) => distance(a) - distance(b)).slice(0, 16)
-    list.replaceChildren()
     for (const place of rows) {
       const button = document.createElement('button'),
         symbol = document.createElement('i'),
@@ -57,9 +93,6 @@ export function finder(dialog, camera, visit, guide, localOnly) {
       list.append(button)
     }
     if (!rows.length) list.textContent = 'No stops here. Try another borough.'
-    // On short screens the postcards can push every result below the fold.
-    if (dialog.open) list.scrollIntoView({ block: 'start' })
-    else body.scrollTop = 0
   }
   for (const tab of tabs)
     tab.onclick = () => {
@@ -75,5 +108,6 @@ export function finder(dialog, camera, visit, guide, localOnly) {
   return () => {
     render()
     dialog.showModal()
+    if (mode === 'stand') showResults()
   }
 }

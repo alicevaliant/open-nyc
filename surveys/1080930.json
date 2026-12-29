@@ -1,0 +1,128 @@
+{
+  "bin": 1080930,
+  "address": "4 West 93rd Street, Manhattan",
+  "bbl": "1012060037",
+  "tile": [
+    4825,
+    6155
+  ],
+  "feature": 36210480,
+  "ring": [
+    [
+      6936,
+      -18686
+    ],
+    [
+      6892,
+      -18711
+    ],
+    [
+      6860,
+      -18651
+    ],
+    [
+      6875,
+      -18643
+    ],
+    [
+      6865,
+      -18625
+    ],
+    [
+      6867,
+      -18624
+    ],
+    [
+      6853,
+      -18599
+    ],
+    [
+      6851,
+      -18600
+    ],
+    [
+      6842,
+      -18584
+    ],
+    [
+      6871,
+      -18568
+    ]
+  ],
+  "identity": "City 4 W 93 ST, BIN 1080930. LPC identifies 4–8 West 93rd Street (1987–88). The photograph looks west along 93rd, showing 4 over the entrance at the east end of the south-side school; the camera tag is east of this frontage. Not No. 5 across the street. The wide north wall and narrower West 92nd end belong to the single matching map part.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Columbia_Prep_4_W93_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2010-04-18",
+      "license": "CC0 1.0",
+      "sha256": "aa0f8d521bcc61acc411b880391dcd3297884b3ef14e1761b03ae3f22213ba37",
+      "size": [
+        500,
+        607
+      ],
+      "observed": "Low oblique view. Three pale risers and dark handrails lead into a deep square-edged recess with a pair of round red piers and dark glass doors. Circular light with radial brick edging sits in a recessed inverted T below a broad bank of divided lights. To the right are four visible paired ground window groups with heavy crossing bars; two further banks above. Warm red brick, projecting piers and panels; branch cover, tree trunk and pole obscure parts of the grids. Upper and far right limits cropped."
+    }
+  ],
+  "fit": {
+    "entry": [
+      1.25,
+      7.08
+    ],
+    "head": 3.3,
+    "oculus": [
+      4.1,
+      4.92,
+      0.62
+    ],
+    "lowLights": [
+      [
+        8.7,
+        11.26
+      ],
+      [
+        12,
+        14.86
+      ],
+      [
+        15.58,
+        18
+      ],
+      [
+        18.68,
+        21.35
+      ]
+    ],
+    "upperLights": [
+      [
+        1.25,
+        7.08,
+        5
+      ],
+      [
+        8.9,
+        13.25,
+        4
+      ],
+      [
+        14.4,
+        21.35,
+        6
+      ]
+    ],
+    "heights": [
+      22.28,
+      18.3,
+      11.72,
+      25.14,
+      22.07
+    ],
+    "control": "Local metres west from first corner and up; project [x,h,1] by matrix [[74.25,3.033,32],[44.7545,-69.994,612],[0.1,0.0229,1]] then divide by third coordinate. Approximate vanishing points from brick and light edges. Scale from circularity and sill return near 6.4 m. Entry head projects (112,364)–(318,391) vs (112,362)–(319,394); oculus centre (231,296) vs (230,296), rim top/bottom y 265/328 vs 264/328. First lower window head (354,396)–(399,402) vs (354,396)–(400,403). First high sill (113,174)–(311,260) vs (112,175)–(312,260).",
+    "grade": "USGS NY_NewYorkCity laser: 115 class 2 points x 0–22.9, depth −4 to −0.25 m; median 35.02 m, median absolute deviation 0.06 m. Model sidewalk −0.68.",
+    "roofCheck": "Depth positive inward from West 93rd. Class 1; hold out (floor(x)+2 floor(depth)) mod 5 = 0. Windows [x,depth]: training median elevation, held median absolute error, held within 0.5 m. [1–7.7,1–5.7]: 57.30, 0.03, 13/13. [9–21,1–5.7]: 53.32, 0.05, 28/28. [1–21,7.6–21]: 57.30, 0.05, 96/120. [1–13,23–39]: 46.74, 0.06, 64/87. [1–13,42–48]: 60.16, 0.045, 33/34. [1–13,49–60]: 57.09, 0.055, 41/62. Strong local changes near x 8 and depths 6.4, 22, 40 and 48; the connector and rear planes simplify mixed levels. The generated 26 m extrusion does not describe the front or connector."
+  },
+  "caveats": [
+    "Partial West 93rd elevation from April 2010, not a current appearance claim. LPC construction years and the later photograph refer to different dates. No other matched parts replaced.",
+    "Recess depth, doors behind columns, stairs and railing dimensions estimated. Grids behind branches and rightmost widths inferred; upper courses repeat lower motifs beyond the image. Lettering, fixtures, equipment and detailed parapets omitted. Side, connector and opposite street end are massing only."
+  ]
+}

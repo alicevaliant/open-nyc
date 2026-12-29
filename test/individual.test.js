@@ -9,6 +9,7 @@ import { Batch, buildTile, buildLayers, decode } from '../src/tiles.js'
 import { footprintIndex, tileMatcher } from '../src/records.js'
 import { partition } from '../src/districts.js'
 import { drawStudy, studiesFor } from '../src/study.js'
+import circle from '../surveys/circle-parts.json' with { type: 'json' }
 import grange from '../src/studies/1061938.json' with { type: 'json' }
 import terrace from '../src/studies/sylvan-roofs.json' with { type: 'json' }
 import { fifth } from '../src/shop-openings.js'
@@ -782,6 +783,13 @@ import house3057479 from '../surveys/3057479.json' with { type: 'json' }
 import house3059187 from '../surveys/3059187.json' with { type: 'json' }
 import house3396582 from '../surveys/3396582.json' with { type: 'json' }
 import house4005016 from '../surveys/4005016.json' with { type: 'json' }
+import house1000808 from '../surveys/1000808.json' with { type: 'json' }
+import house1016130 from '../surveys/1016130.json' with { type: 'json' }
+import house1041224 from '../surveys/1041224.json' with { type: 'json' }
+import house1077229 from '../surveys/1077229.json' with { type: 'json' }
+import house1079877 from '../surveys/1079877.json' with { type: 'json' }
+import house1080930 from '../surveys/1080930.json' with { type: 'json' }
+import house4436691 from '../surveys/4436691.json' with { type: 'json' }
 import house3002221 from '../surveys/3002221.json' with { type: 'json' }
 import house3002327 from '../surveys/3002327.json' with { type: 'json' }
 import house1009860 from '../surveys/1009860.json' with { type: 'json' }
@@ -1649,6 +1657,13 @@ const sites = new Map([
   [house3059187, 'bin-3059187'],
   [house3396582, 'bin-3396582'],
   [house4005016, 'bin-4005016'],
+  [house1000808, 'bin-1000808'],
+  [house1016130, 'bin-1016130'],
+  [house1041224, 'bin-1041224'],
+  [house1077229, 'bin-1077229'],
+  [house1079877, 'bin-1079877'],
+  [house1080930, 'bin-1080930'],
+  [house4436691, 'bin-4436691'],
   [house3002221, 'chauncey'],
   [house3002327, 'joralemon-58'],
   [house1009860, 'grove-16'],
@@ -1695,6 +1710,9 @@ test('each new street study replaces exactly one matched map part, including on 
     })
     // The library and row houses have dedicated mesh tests but share these tiles.
     const neighbors = new Set([grange, ...terrace].filter((s) => s.tile.join(',') === key).map((s) => s.bin))
+    // Circle sites can contribute several mapped parts per BIN. Account for
+    // every one here; circle.test.js checks the mode split across the seam.
+    const circleBins = circle.filter((p) => p.tx === x && y === 6156).map((p) => p.bin)
     let shopCount = 0
     for (const batch of batches.filter((b) => b.studies)) {
       partition(batch, (x - ORIGIN[0]) * TILE, (y - ORIGIN[1]) * TILE)
@@ -1713,9 +1731,14 @@ test('each new street study replaces exactly one matched map part, including on 
           continue
         }
         if (bufferCounts.has(`${key}/${bin}`)) continue // Checked below on every buffer tile.
+        const part = circleBins.indexOf(bin)
+        if (part !== -1) {
+          circleBins.splice(part, 1)
+          continue
+        }
         if (neighbors.delete(bin)) continue
         const entry = [...sites].find(([s]) => s.bin === bin)
-        assert.ok(entry)
+        assert.ok(entry, `unexpected study ${bin} on ${key}`)
         seen.push(bin)
         const split = first + count
         const stop = unlisted.find((p) => p.walk === entry[1])
@@ -1733,6 +1756,7 @@ test('each new street study replaces exactly one matched map part, including on 
         }
       }
     }
+    assert.deepEqual(circleBins, [])
     assert.equal(neighbors.size, 0)
     assert.equal(shopCount, key === fifth.tile ? 1 : 0)
   }

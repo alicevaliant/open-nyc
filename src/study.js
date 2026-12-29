@@ -1533,6 +1533,20 @@ import { draw as house3396582 } from './house-3396582.js'
 import spec3396582 from '../surveys/3396582.json' with { type: 'json' }
 import { draw as house4005016 } from './house-4005016.js'
 import spec4005016 from '../surveys/4005016.json' with { type: 'json' }
+import { draw as house1000808 } from './house-1000808.js'
+import spec1000808 from '../surveys/1000808.json' with { type: 'json' }
+import { draw as house1016130 } from './house-1016130.js'
+import spec1016130 from '../surveys/1016130.json' with { type: 'json' }
+import { draw as house1041224 } from './house-1041224.js'
+import spec1041224 from '../surveys/1041224.json' with { type: 'json' }
+import { draw as house1077229 } from './house-1077229.js'
+import spec1077229 from '../surveys/1077229.json' with { type: 'json' }
+import { draw as house1079877 } from './house-1079877.js'
+import spec1079877 from '../surveys/1079877.json' with { type: 'json' }
+import { draw as house1080930 } from './house-1080930.js'
+import spec1080930 from '../surveys/1080930.json' with { type: 'json' }
+import { draw as house4436691 } from './house-4436691.js'
+import spec4436691 from '../surveys/4436691.json' with { type: 'json' }
 import { draw as joralemon } from './joralemon.js'
 import joralemonSpec from '../surveys/3002219.json' with { type: 'json' }
 import { draw as carriage } from './carriage.js'
@@ -2379,6 +2393,13 @@ const individual = [
   [spec3059187, house3059187],
   [spec3396582, house3396582],
   [spec4005016, house4005016],
+  [spec1000808, house1000808],
+  [spec1016130, house1016130],
+  [spec1041224, house1041224],
+  [spec1077229, house1077229],
+  [spec1079877, house1079877],
+  [spec1080930, house1080930],
+  [spec4436691, house4436691],
   [spec3002221, house3002221],
   [spec3002327, house3002327],
   [spec1009860, house1009860],
@@ -2508,8 +2529,10 @@ export function studiesFor(key) {
 }
 
 function primaryStudiesFor(key) {
-  const opening = openings.get(key)
-  if (key === '4824,6156' || key === '4825,6156') return circleStudies(...key.split(',').map(Number))
+  const opening =
+    key === '4824,6156' || key === '4825,6156'
+      ? circleStudies(...key.split(',').map(Number))
+      : openings.get(key)
   const local = byTile.get(key)
   if (!local) return opening
   const [tx, ty] = key.split(',').map(Number)

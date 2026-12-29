@@ -1,0 +1,80 @@
+{
+  "bin": 1016130,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 2478570760,
+  "ring": [
+    [
+      2640,
+      -5658
+    ],
+    [
+      2682,
+      -5635
+    ],
+    [
+      2697,
+      -5662
+    ],
+    [
+      2664,
+      -5680
+    ],
+    [
+      2666,
+      -5683
+    ],
+    [
+      2657,
+      -5688
+    ],
+    [
+      2654,
+      -5683
+    ],
+    [
+      2662,
+      -5678
+    ],
+    [
+      2659,
+      -5672
+    ],
+    [
+      2654,
+      -5664
+    ],
+    [
+      2646,
+      -5668
+    ]
+  ],
+  "bbl": "1008460030",
+  "address": "33 East 17th Street, Manhattan",
+  "identity": "The Commons caption and number on the left door identify 33 East 17th, consistent with the LPC identification (1880–81). The city BIN record uses 38 E 18 ST on the same through lot. The 21.673 m end facing Union Square is the East 17th frontage. Only this ring of the multi-part feature is fitted.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Barnes_%26_Noble_Union_Square_NYC.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2010-04-05",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        500,
+        688
+      ],
+      "sha256": "535ecd215c74ef575775f35dc5b54ae19947443fe7a82103e0d2d7e10a1e236d",
+      "observed": "The dark double door marked 33 at far left sits below a round arch and layered pale pediment. Paired windows flank a two-storey rounded projecting bay with pale verticals, dark aprons and a small triangular crest. Red masonry, pale horizontal courses, keyed shallow arches, fluted piers, three upper central lights and three dormer groups above a broad cornice. The middle dormer rises above its neighbors."
+    }
+  ],
+  "fit": {
+    "photo": "Plane rectification from estimated bottom left, bottom right, top left, top right at the cornice: (-16,664), (505,656), (27,62), (464,100); width 21.673 m, cornice 27.35 m. Opening bases at 7.52, 13.10, 17.87, 22.15 m. Projected checks (px, ignoring relief): portal apex (1.98,6.57 m) near (45,499), oriel crest (10.9,23.1) at (256,159), right sill (18.2,13.1) at (413,364). Photograph about (44,498), (256,158), (413,364). These are reading controls, not independent accuracy estimates.",
+    "roof": "USGS NY_NewYorkCity laser returns. Class 2 median 12.73 m from 68 samples 1–6 m outside, omitting 1 m at each end. Above grade, class 1 clusters confirm eave, dormers and shelf: within ±0.5 m of front and elevation 39–41 m, n=17 median 27.28 m; depth 0–1 m and elevation 43–45, n=21 median 31.17 m; depth 1.5–3.5 m and elevation 46–47.5, n=45 median 33.98 m. Same end exclusions. Farther back (x 5.5–20.67 m, depth 5–13 m), robust soft-L1 slope fit with 0.12 m scale to 163 class 1 returns gives height 35.28 minus 0.06355 times depth. Every fifth array row reserved: 43 predictions, median absolute error 0.042 m, all within 0.5 m. This tests only the shallow plane, not the front breaks."
+  },
+  "caveats": [
+    "Street elevation only. The other mapped ground parts, including the rear and two high side pieces, and the separate upper volume remain generated. The hidden overall envelope is not a roof.",
+    "The 2010 view is not a current tenancy record. An existing generated shop differs from the photograph and remains separate. Lower frames are simplified to clear it; no lettering copied.",
+    "The photograph clips the lower left boundary and part of the roof. Relief, oriel sweep, depth transitions, rear surfaces and hidden roof breaks are estimates. The visible shell does not establish interior levels."
+  ]
+}

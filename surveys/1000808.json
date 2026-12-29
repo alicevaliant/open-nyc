@@ -1,0 +1,68 @@
+{
+  "bin": 1000808,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 3700801432,
+  "ring": [
+    [
+      -1622,
+      1753
+    ],
+    [
+      -1584,
+      1692
+    ],
+    [
+      -1706,
+      1617
+    ],
+    [
+      -1741,
+      1682
+    ],
+    [
+      -1698,
+      1708
+    ],
+    [
+      -1683,
+      1682
+    ],
+    [
+      -1646,
+      1704
+    ],
+    [
+      -1661,
+      1730
+    ]
+  ],
+  "bbl": 1000210001,
+  "address": "61 Broadway, Manhattan",
+  "fit": {
+    "height": 133.75,
+    "pitch": 3.81,
+    "start": 22.7,
+    "laser": "USGS returns, distances in metres along the front from south and inward. Class 2 from 1–6 m outside: 105, median 9.98. Inset 2 m from both sides, front roof (4–15 m in) median 143.77, 177/245 within 0.30 of 143.70; rear (49–60 m) median 143.70, 193/200 within 0.30. Flat proxy 133.75 above sidewalk vs city height 135.1. Higher equipment omitted. At 25–37 m in, x 2–10, notch median 17.72 (85 returns), much lower than generated court; outside this fit.",
+    "shaft": "Front echoes about 0.95 m behind mapped wall. For x 0.2–32.33 m and depth 0.25–1.75 m, elevation 32–124, 1303/1488 lie within 0.5 m vertically of the 32.68 + n × 3.81 m series. Sparse above 124; continue pitch to the postcard attic. Projecting band near elevation 140.35 supports the deep cornice. Retain map plane.",
+    "projection": "Regular shaft corners clockwise from upper left (223,70), (337,161), (341,654), (228,684). Bilinear projection with horizontal fraction 1.23u/(1+0.23u). Compared packed panes against all four groups, every third row. Lowered opening centers 0.25 m: best pooled vertical shifts to dark centers by group fell from +1.25…+2.5 px to −0.25…+1.25 px. Approximate registration, not independent validation."
+  },
+  "identity": "The Commons description gives 61 Broadway. NYC records tie that address to BIN 1000808, lot 1000210001 (33 floors, year 1913). Facing west-northwest across Broadway, the card’s near right wall is the 32.53 m front and its left return faces the south notch. Both tall wings and the low court between them register separately in the scan. Tile 4823/6160: the 129 m U is feature 3700801432. Leave 3700801422 (20 m court infill) generated; 36933340 is hidden.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Adams_Express_Company_Building,_New_York_City.jpg",
+      "credit": "Unknown author, via Wikimedia Commons",
+      "date": "1914",
+      "license": "Public domain (US, published before 1931)",
+      "sha256": "4eee64c95abc469149701bb5e5235649ad615668fe23ae2cb49ee9dd1c52d4f4",
+      "size": [
+        500,
+        785
+      ],
+      "observed": "Dated postcard, not a modern survey photograph. Broadway wall just right of the near vertical arris. Four groups of four tall dark openings with wide seams across 27 pale shaft rows, then a deeper shadow row between belt and bracketed cornice. Pale cap. On the left, two tall ends separated by a deep shadow. Base partly cropped; flags and lower arcade not modeled."
+    }
+  ],
+  "caveats": "Broadway shaft only. The 1914 card postdates the city’s 1913 record; the scan supports a repeated pitch and the wings, not present sash, ornament or finish. Colors, panes, recess depth and corbel spacing inferred. Lower 22.7 m and other elevations use generated masonry; no historical entrance restoration. Court and rooftop heights vary as noted."
+}

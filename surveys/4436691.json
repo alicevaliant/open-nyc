@@ -1,0 +1,77 @@
+{
+  "bin": 4436691,
+  "tile": [
+    4827,
+    6158
+  ],
+  "feature": 2651591440,
+  "ring": [
+    [
+      13805,
+      -5749
+    ],
+    [
+      13784,
+      -5715
+    ],
+    [
+      13856,
+      -5671
+    ],
+    [
+      13871,
+      -5695
+    ],
+    [
+      13868,
+      -5697
+    ],
+    [
+      13874,
+      -5707
+    ],
+    [
+      13876,
+      -5706
+    ],
+    [
+      13883,
+      -5717
+    ],
+    [
+      13871,
+      -5724
+    ],
+    [
+      13864,
+      -5713
+    ]
+  ],
+  "bbl": "4002330001",
+  "address": "37-02 Hunters Point Avenue, Queens",
+  "identity": "Saint Raphael’s Roman Catholic Church. The photographed church is viewed from the expressway side; EXIF 40°44′12.51″ N, 73°55′48.94″ W projects to (67.4, -0.9) in the local frame. Tower on the left, long pitched nave to the right and a lower foreground building crossing the tower base agree with the scan and this Queens footprint. One visible ground ring, no separately rendered upper part. The foreground block (feature 2418316390) remains separate.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Saint_Raphael%27s_Roman_Catholic_Church,_Long_Island_City_(Queens)_May_2023.jpg",
+      "credit": "Benoît Prieur",
+      "date": "2023-05-22",
+      "license": "CC0 1.0",
+      "sha256": "150b3483d16ba37e8bfb6b48e3fbb6cb6ae00a8c6acc608934cd379679467d9d",
+      "size": [
+        960,
+        751
+      ],
+      "observed": "Above the dark scaffold netting a pale grey, tightly coursed, tapering spire rises to a blunt darker cap with a slender metal finial. Long grey shingled nave roof to the right with a thin ridge, hipped far end, a single semicircular opening with light edging, dark horizontal flashing and a red-brown stack. Scaffolds, foliage and a lower brick building screen the shaft, walls and doors."
+    }
+  ],
+  "fit": {
+    "scope": "Partial study of the nave roof and spire. Local x crosses the tower end from left to right in metres. Depth t is positive into the nave (negative frame z). Heights above a flat 18.92 m datum; scene grade −0.68.",
+    "laser": "Sparse USGS cut, 305 returns including surrounds. Median of seven class-2 points at −4<x<21 and t<24 is 18.92 m; grade falls toward the far end (18.25 at x12.4 t38.2). Class 1 above 30 m in 0<x<18 and 6<t<34: soft-L1 fit with 0.25 m scale on 27 samples gives elevation 41.14 − 1.188 |x−8.79|. In-sample median absolute residual 0.13 m, 90th percentile 0.29 m, one unexplained high return 6.15 m above prediction at x3.50 t31.68. Ridge modeled at 22.22 m and eaves at 11.72 m. A 40.52 return at t32.74, 37.96 at t34.47 and 35.15 at t36.40 support a far hip, not its exact shape. Low wing samples at x−5.85 t32.47 and x−1.12 t34.71 give 26.34 and 26.14; use a simplified 7.65 m wing.",
+    "tower": "High cluster centered near x8.8 t1.75. Two returns 65.85 and 65.78 m near the tip, and 50.56 and 50.13 near the shoulder. Shaft width follows returns near x6.1–11.5. Cap at 31.56 m above grade; spire truncation 47.10 and slender finial to 49.15, extrapolated visually above the scan.",
+    "projection": "Approximate pinhole cross-check on 960 × 751 preview, origin top left. Fit to spire cap, shoulder and visible ridge limits with loose EXIF priors. Camera x69.63 t1.88 elevation 20.42, heading 4.45° from −x toward +t, pitch 20.66° up, focal 1006 px, center (426,399). Model vs photo: tip (360,82)/(352,81), spire edges near netting (323,252) and (388,255) vs (321,253) and (380,254), far hip (826,442)/(819,439), vent spring (740,468)/(738,468). Reduced stack cap from 19.18 to 18.52 m, moving its projection from (839,465) to (841,475) vs (847,475). Ridge extended behind scaffold to meet shaft at t4.58 (395,431), beyond first clear pixel (450,437)."
+  },
+  "caveats": [
+    "Not an entrance or wall study. Tower shaft and lower church walls are plain inferred masonry. No invented openings behind netting, trees or foreground buildings. Temporary works excluded.",
+    "The partial scan and oblique image do not resolve the spire section, shaft projection, finial shape, hidden hip junction, exact shingle count, rear or wing levels. Four-sided taper, courses, flashing and stack are approximations. Camera elevation differs from EXIF; check is not a calibration. The source was captured May 22 and uploaded May 23, 2023. Scan date not established."
+  ]
+}

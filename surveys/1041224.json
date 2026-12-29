@@ -1,0 +1,59 @@
+{
+  "bin": 1041224,
+  "tile": [
+    4825,
+    6156
+  ],
+  "feature": 2653457230,
+  "ring": [
+    [
+      7072,
+      -13435
+    ],
+    [
+      7037,
+      -13455
+    ],
+    [
+      7005,
+      -13396
+    ],
+    [
+      7026,
+      -13385
+    ],
+    [
+      7028,
+      -13389
+    ],
+    [
+      7042,
+      -13381
+    ]
+  ],
+  "bbl": 1013820037,
+  "address": "58 East 68th Street, Manhattan",
+  "identity": "NYC building record 58 E 68 ST (1919); LPC address 60 East 68th refers to the same BIN. One matched map ring, with a notch on the south. The westward Commons view from across Park Avenue (camera tag about 30 m east of the corner) shows the Park Ave sign, the longer seven-bay east wall and a shorter five-bay entrance wall turning west on East 68th. Its western two axes change rhythm above a continuous run of arches and belt. No separate upper map part matched.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Harold_Pratt_House_004.JPG",
+      "credit": "Gryffindor",
+      "license": "CC BY-SA 3.0",
+      "date": "2010-04-23",
+      "size": [
+        960,
+        720
+      ],
+      "sha256": "16ad0483221bfec7e75f73ad8b94c5dca108a6636bbdf9ee8e5415f4f6b8a9de",
+      "observed": "EXIF date; description gives 2010. Pale corner with incised base, grilled round heads, darker central doorway on 68th, bossed belt, tall railed windows under shelf hoods, smaller sashes and clipped-corner attic lights below a heavy cornice and balustrade. Three pale stacks. Two western axes have four square-ended lights each above the belt, not the three tiers facing Park."
+    }
+  ],
+  "fit": {
+    "usgs": "USGS returns, metres in axes from NW corner toward Park and south along Park. Six class 2 samples at -3<x<21, -8<z<0 give median 23.53 m. Nine high returns (>30 m at 16.8<x<19.5, 0<z<28) give median 42.31 m, interpreted as projecting roof rim (+18.78 m); parapet adds an estimated 0.96 m. Interior 5<x<13.5, 5<z<23 has 15 returns spanning 27.96–49.53 m, median 46.22; upper nine above 44 m median 47.92 (+24.39), compatible with listed 23.9 m height. Use a schematic rising roof to a narrow high centre, not a uniform 24 m wall. Park grade falls to 22.52 by z=17; model uses flat viewer sidewalk.",
+    "photo": "Approximate wall homographies from NE foot [559,683], coping [554,93], inferred west foot/coping [817,652]/[783,246], south [155,654]/[193,290]. Corner octagon centres [591,196] and [507,194] give 2.05 and 2.35 m along respective walls at +16.50/+16.66 m. Park near sash at x507 y253–311 gives +14.36 to +12.18 m. Projected opening check showed the western pair need four short tiers (+5.56–7.72, 8.59–10.64, 11.73–13.77, 15.12–17.28 at first axis). Three chimney tops backproject near +23.1 m assuming 1.5 m inset."
+  },
+  "caveats": [
+    "Four principal levels and five on the western pair are visible, not the seven floors in city data. Count and use of hidden floors unresolved.",
+    "Trees, vehicles and street furniture obscure part of both elevations; repeated bays there are interpolated. Flat grade, simplified trim, unstudied rear and party walls. Sparse mixed laser does not resolve roof shape or stack depths."
+  ]
+}

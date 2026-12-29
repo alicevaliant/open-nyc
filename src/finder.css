@@ -140,6 +140,7 @@
 }
 .finder-filter {
   position: sticky;
+  z-index: 1;
   top: 0;
   background: #fbfaf7;
   padding: 10px 0;
@@ -154,7 +155,7 @@
     sans-serif;
   height: 34px;
   border-radius: 18px;
-  padding: 0 13px;
+  padding: 0 10px;
   color: inherit;
 }
 .finder-filter select {
@@ -210,6 +211,43 @@
   color: #546573;
   font-weight: 450;
   margin-top: 3px;
+}
+#finder-list .stand-card {
+  display: block;
+  align-self: start;
+  padding: 7px 7px 14px;
+}
+.stand-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  background: #dce8e6;
+  margin-bottom: 8px;
+}
+#finder-list .stand-card small {
+  color: #176153;
+  font: 500 11px Plex, monospace;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+.stand-card span,
+.stand-intro {
+  display: block;
+  margin-top: 4px;
+  font: 400 13px/1.4 Inter, sans-serif;
+  color: #475965;
+  letter-spacing: normal;
+}
+.stand-intro {
+  grid-column: 1 / -1;
+  padding: 6px 7px;
+}
+.stand-intro strong {
+  display: block;
+  color: var(--ink);
+  font-size: 17px;
+  margin-bottom: 3px;
 }
 #destinations small {
   white-space: normal;
@@ -337,6 +375,10 @@
     min-height: 33px;
   }
 }
+.finder-filter,
+.finder-filter div {
+  flex-wrap: wrap;
+}
 @media (max-width: 535px) {
   #browse {
     margin: 0;
@@ -358,7 +400,6 @@
     padding: 0 13px 12px;
   }
   .finder-filter {
-    flex-wrap: wrap;
     row-gap: 6px;
   }
   .finder-filter button,
@@ -433,12 +474,12 @@
     max-width: none;
   }
   .finder-filter button {
-    padding: 0 7px;
+    padding: 0 6px;
   }
 }
-@media (max-width: 345px) {
+@media (max-width: 365px) {
   .finder-filter button {
-    padding: 0 5px;
+    padding: 0 4px;
   }
 }
 

@@ -1,0 +1,118 @@
+{
+  "bin": 1079877,
+  "tile": [
+    4824,
+    6159
+  ],
+  "feature": 33403450,
+  "ring": [
+    [
+      654,
+      -1723
+    ],
+    [
+      635,
+      -1693
+    ],
+    [
+      752,
+      -1619
+    ],
+    [
+      771,
+      -1649
+    ]
+  ],
+  "bbl": 1004730001,
+  "address": "462–464 Broadway, Manhattan",
+  "identity": "The city pick identifies BIN 1079877 as 462 Broadway on lot 1004730001. Commons describes 462–468 Broadway from Grand Street through to Crosby (120–132 Grand). The photo location projects to (257.26, −762.86), west and slightly south of the Broadway/Grand corner at (287.40, −766.24): Broadway recedes left, Grand right. The southern half, 462–464, ends at the heavy mid-Broadway pier; its ring spans 16.07 m on Broadway and the entire 62.66 m Grand frontage. The attached 466–468 part shares the BIN and feature but starts at [789, −1677] and stays generated.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:462_Broadway_full.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2012-06-20",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        729
+      ],
+      "sha256": "ed2dbb4beb69611bee8d82fdf8ae90217f15e9ffffda994b40a325e5ca75d002",
+      "observed": "Full frame. Five tiers of tall dark divided lights above a brown-clad corner base. Six per tier on the southern Broadway half. On Grand, broad pale piers separate groups of 3, 7, 4, 7 and 3. The seven-light groups have paired shafts and shallow segmental heads on the top floor. Stepped horizontal courses, deep shadow under the projecting crown and rows of pale brackets. Translucent gridded bays continue down Grand past the dark base."
+    }
+  ],
+  "fit": {
+    "grade": -0.68,
+    "photo": {
+      "planes": "Pixel coordinates clockwise from upper left. Separate quadrilaterals to rectangles 30 m high, using the southern frontage widths. The cropped top corner and obscured base are extrapolated. The preview is perspective-distorted: use for spacing, not ornament depths.",
+      "broadway": [
+        [
+          198,
+          79
+        ],
+        [
+          388,
+          -57
+        ],
+        [
+          367,
+          716
+        ],
+        [
+          151,
+          701
+        ]
+      ],
+      "grand": [
+        [
+          388,
+          -57
+        ],
+        [
+          931,
+          319
+        ],
+        [
+          955,
+          666
+        ],
+        [
+          367,
+          716
+        ]
+      ],
+      "upperLights": [
+        [
+          6.66,
+          10.65
+        ],
+        [
+          11.69,
+          15.2
+        ],
+        [
+          16.35,
+          19.32
+        ],
+        [
+          20.43,
+          23.34
+        ],
+        [
+          24.44,
+          27.47
+        ]
+      ],
+      "check": "Adjusted Broadway split and Grand east edge after rectifying. Projected upper glass bounds from the packed geometry to check group counts and sill lines. At 16.35 m Grand intermediate piers project to x=522,724,810,907 against approximately 520,723,806,907 on the photo. Residual differences increase toward the foreshortened end."
+    },
+    "roof": {
+      "source": "USGS laser returns, New York City",
+      "coordinates": "Metres from the Broadway/Grand corner, x along Grand, d inward along Broadway. Grade reference 6.22 m: median of 53 class-2 points 0.5–4 m outside Broadway excluding 1 m at each end. Equivalent Grand strip 162 returns, median 6.59 m. Model flattens this rise.",
+      "edges": "Elevation >31 m within 0.65 m of each street edge, clipped to its span. Broadway median 36.20 m (36); Grand 36.30 m (178). Model crown at 36.22 m or 30 m above reference. Median absolute deviations from model 0.07 and 0.13 m; all 214 within half a metre.",
+      "interior": "Inset 1 m: 1,963 samples, median 35.61 m. Single deck at 35.57 m (29.35 relative); median absolute error 0.43 m, 1,102 within 0.5 m before fitting raised patch. Mixed returns include equipment and low outliers. For x=6–14, d=7–11 m, 71 returns at 38.99–39.13 m with median 39.08 m; model this plateau at 32.86 m above grade. In-sample checks only."
+    }
+  },
+  "caveats": [
+    "June 20, 2012 agrees with EXIF; Commons upload June 29. Laser sampling and the current street layer are separate evidence, not a single dated reconstruction. The photo groups both parts, but only the southern part at Grand is fitted.",
+    "Estimated mouldings, recesses, paired column profiles and ground-floor spacing; cars and a traffic signal obscure several bays. No signage, awnings or tenant detail reconstructed. Existing street-layer doorway retained. Crosby and the party wall have plain closures. Roof slopes, isolated tall returns and exact extent of roof equipment unresolved. The adjacent generated 31 m part retains its own treatment and height."
+  ]
+}

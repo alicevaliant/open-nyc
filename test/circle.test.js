@@ -33,7 +33,7 @@ test('A buffered copy, moved corner, changed roof or another BIN cannot inherit 
   assert.equal(study(feature, [ring], p.bin), undefined)
 })
 
-test('Across the Circle seam, five building identities survive partitioning and both interpretations', () => {
+test('Circle parts and individual studies share a tile through partitioning and mode switches', () => {
   const rows = ['nyc', 'districts'].flatMap((name) => JSON.parse(read('records/' + name)))
   const { cells } = footprintIndex(rows)
   // The Fifth Avenue tower draws on 4825,6157 and the two East Side
@@ -58,6 +58,10 @@ test('Across the Circle seam, five building identities survive partitioning and 
       for (const { slot, count } of studies) {
         const n = buildings[slot + 3] - buildings[slot + 2] - count
         const bin = buildings[slot + 4]
+        if (bin === 1041224) {
+          assert.equal(x, 4825)
+          assert.ok(count > 0 && n > 0)
+        }
         if (neighbors.includes(bin)) {
           assert.equal(x, 4825)
           assert.ok(count > 0)
@@ -85,7 +89,7 @@ test('Across the Circle seam, five building identities survive partitioning and 
       }
     }
   }
-  assert.deepEqual(bins.sort(), parts.map((p) => p.bin).concat(neighbors).sort())
+  assert.deepEqual(bins.sort(), parts.map((p) => p.bin).concat(neighbors, 1041224).sort())
   assert.deepEqual(empty.sort(), [1024910, 1026318, 1027191, ...neighbors])
   assert.ok(triangles > 0 && triangles < 52000)
 })
