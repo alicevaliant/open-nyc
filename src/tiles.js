@@ -98,6 +98,11 @@ const deckIds = new Set([
 export function bowPath(id, x, z) {
   return id === 442255870 && Math.hypot(x - 2711, z + 6883) < 30
 }
+function isGardenBlock(line) {
+  if (line.length !== 2) return false
+  const [a, b] = line
+  return a.x === 2162 && a.y === 3216 && b.x === 1857 && b.y === 3044
+}
 const streetWidths = { minor: 9, tertiary: 10, secondary: 14, primary: 16 }
 // OpenMapTiles generally reports only paved/unpaved. Stone joints on
 // pedestrian plazas and the asphalt tint on walks are illustrative.
@@ -319,19 +324,25 @@ export function buildLayers(
       polygon(f, near, style.y, path.color, path.kind, style)
       continue
     }
-    const street =
-      !raised && !f.properties.ramp && !f.properties.layer && Object.hasOwn(streetWidths, type)
-    const w = street
+    const atGrade = !raised && !f.properties.ramp && !f.properties.layer
+    const road = atGrade && Object.hasOwn(streetWidths, type)
+    const width = road
       ? type === 'minor' && f.properties.oneway
         ? 7
         : streetWidths[type]
       : path && f.properties.subclass === 'pedestrian'
         ? 4
         : widths[type]
-    if (f.type !== 2 || !w) continue
-    const m = w < 7 && !raised ? near : mid,
-      s = TILE / f.extent
+    if (f.type !== 2 || !width) continue
+    // The paved block of W 33rd has curbs and a crossing at Eighth. Four
+    // unrelated service lines share the ID; never extend into Plaza33.
+    const garden = atGrade && tx === 4824 && ty === 6157 && type === 'service' && f.id === 56714400 && f.extent === 4096
+    const s = TILE / f.extent
     for (const line of f.loadGeometry()) {
+      const west33 = garden && isGardenBlock(line)
+      const street = road || west33
+      const w = west33 ? 7 : width
+      const m = w < 7 && !raised ? near : mid
       // Only the three crossings replaced in the Chinese Scholar’s Garden.
       if (
         snug &&
@@ -509,8 +520,9 @@ export function buildLayers(
       })
       // Keep both interpretations inside one building range. Partition moves
       // the range but not its registry slot or the relative split point.
-      if (study && base < 0 && layer.buildings.length === slot + 5) {
-        const draw = study(f, rings, record?.bin)
+      const fit = base < 0 ? study : study?.elevated
+      if (fit && layer.buildings.length === slot + 5) {
+        const draw = fit(f, rings, record?.bin)
         if (draw) {
           const count = layer.indices.length - layer.buildings[slot + 2]
           draw(layer, slot)

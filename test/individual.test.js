@@ -10,6 +10,7 @@ import { footprintIndex, tileMatcher } from '../src/records.js'
 import { partition } from '../src/districts.js'
 import { drawStudy, studiesFor } from '../src/study.js'
 import garden from '../surveys/garden-parts.json' with { type: 'json' }
+import penn from '../surveys/penn-plaza.json' with { type: 'json' }
 import circle from '../surveys/circle-parts.json' with { type: 'json' }
 import grange from '../src/studies/1061938.json' with { type: 'json' }
 import terrace from '../src/studies/sylvan-roofs.json' with { type: 'json' }
@@ -1715,6 +1716,7 @@ test('each new street study replaces exactly one matched map part, including on 
     const parts = circle.filter((p) => p.tx === x && y === 6156).map((p) => p.bin)
     if (key === garden.tile.join(',')) {
       for (const p of garden.parts) if (!p.unassigned) parts.push(garden.bin)
+      for (const p of penn.parts) if (p.bin) parts.push(p.bin)
     }
     let shopCount = 0
     for (const batch of batches.filter((b) => b.studies)) {

@@ -1,5 +1,6 @@
 import { ORIGIN, TILE } from './geo.js'
 import { fifth, hudson, openingStudy } from './shop-openings.js'
+import { pennStudy } from './penn-plaza.js'
 import { gardenStudy } from './madison-square-garden.js'
 import { circleStudies } from './circle.js'
 import { rowHouse } from './row-house.js'
@@ -2439,7 +2440,8 @@ for (const spec of [library, woodrowClip, bronxLibraryClip, ...terrace, ...indiv
   byTile.get(key).set(spec.bin, spec)
 }
 const special = new Map([fifth, hudson].map((site) => [site.tile, openingStudy(site)]))
-special.set('4824,6157', gardenStudy)
+const pennTile = '4824,6157'
+special.set(pennTile, (...args) => gardenStudy(...args) ?? pennStudy(...args))
 // A neighboring tile may repeat all or part of a surveyed wall in its buffer.
 // Only hide the recorded copy in Illustrated; leave other parts of the BIN alone.
 const buffersByTile = new Map()
@@ -2513,6 +2515,16 @@ for (const [tile, bin, feature, height, ring] of [
 }
 
 export function studiesFor(key) {
+  const fit = groundStudiesFor(key)
+  if (key !== pennTile) return fit
+  // Only the Penn Plaza matcher opts into elevated features (the cantilever
+  // and two wings). Ordinary studies still never see positive base heights.
+  const study = (...args) => fit(...args)
+  study.elevated = pennStudy
+  return study
+}
+
+function groundStudiesFor(key) {
   const primary = primaryStudiesFor(key)
   const buffers = buffersByTile.get(key)
   if (!buffers) return primary

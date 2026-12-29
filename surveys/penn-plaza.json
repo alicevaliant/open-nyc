@@ -1,0 +1,40 @@
+{
+  "tile": [
+    4824,
+    6157
+  ],
+  "frame": "Metres from MSG drum, +u toward Seventh, +v toward 31st, grid rotation 29.1 degrees. OpenFreeMap building parts, including elevated and unassigned features. Plaza33 planting centers read from pedestrian polygons.",
+  "sources": [
+    {
+      "url": "https://www.som.com/projects/moynihan-train-hall/",
+      "reading": "SOM, Moynihan Train Hall (2021): Eighth Avenue photo N297, roof N283 and section. Flanking ground-level entrances, raised colonnade, four vaulted skylights."
+    },
+    {
+      "url": "https://www.mdeas.com/penn2",
+      "reading": "MdeAS, PENN 2, 2023\u201324 views: two glass floors carried over Seventh Avenue on inclined supports, gridded curtain wall."
+    },
+    {
+      "url": "https://mnlandscape.com/projects/plaza_33",
+      "reading": "MNLA, Plaza33 (2024): annotated plan and photographs. Five staggered red maples in offset round seats, yellow chairs and stone paving."
+    },
+    {
+      "url": "https://www.som.com/projects/long-island-rail-road-penn-station-east-end-gateway/",
+      "reading": "SOM, East End Gateway (2020): tapering glass canopy on a white edge frame, 40 feet high."
+    }
+  ],
+  "limits": "Exterior only. Dimensions within the mapped envelopes, step pitch, capitals, lighting, mullions, tree heights, plaza furnishings, podium and return bays are approximations. Glass opaque. Farley rear wings, rooftop plant and other buildings retain base map context. No inferred station interior or underground routes. BIN 1014385: one floor per city record; illustrative glazing only, no tenant identification.",
+  "parts": [
+    {"role":"gateway","bin":null,"id":10206746482,"height":13,"base":0,"ring":[[2321,-8969],[2318,-8964],[2299,-8967],[2286,-8972],[2277,-8977],[2268,-8984],[2263,-8991],[2261,-8996],[2262,-8999],[2266,-9002],[2273,-9003],[2283,-9001],[2294,-8996],[2308,-8986]]},
+    {"role":"north","bin":null,"id":12263617010,"height":16,"base":4,"ring":[[2248,-8964],[2199,-8991],[2197,-8988],[2190,-8991],[2204,-9016],[2260,-8985]]},
+    {"role":"south","bin":null,"id":12263617010,"height":16,"base":4,"ring":[[2050,-8770],[2095,-8851],[2115,-8840],[2080,-8777],[2129,-8749],[2119,-8732]]},
+    {"role":"vault","bin":1084820,"id":35655970,"height":18,"base":0,"ring":[[1644,-9128],[1622,-9087],[1530,-9137],[1553,-9178]]},
+    {"role":"vault","bin":1084820,"id":35655970,"height":18,"base":0,"ring":[[1661,-9157],[1644,-9128],[1553,-9178],[1568,-9206]]},
+    {"role":"vault","bin":1084820,"id":35655970,"height":18,"base":0,"ring":[[1676,-9185],[1661,-9157],[1568,-9206],[1584,-9236]]},
+    {"role":"vault","bin":1084820,"id":35655970,"height":18,"base":0,"ring":[[1696,-9221],[1676,-9185],[1584,-9236],[1604,-9271]]},
+    {"role":"farley","bin":1084820,"id":4649225970,"height":27,"base":0,"ring":[[1496,-9193],[1509,-9185],[1484,-9139],[1645,-9050],[1739,-9221],[1578,-9310],[1514,-9194],[1462,-9222],[1465,-9227],[1503,-9206],[1579,-9342],[1742,-9251],[1744,-9256],[1777,-9237],[1775,-9233],[1776,-9232],[1763,-9209],[1762,-9210],[1759,-9203],[1667,-9037],[1668,-9036],[1654,-9012],[1653,-9013],[1651,-9009],[1619,-9027],[1621,-9030],[1486,-9105],[1485,-9104],[1457,-9120]]},
+    {"role":"bustle","bin":null,"id":12263617002,"height":28,"base":15,"ring":[[2269,-8979],[2343,-8939],[2199,-8680],[2125,-8722],[2137,-8745],[2165,-8730],[2284,-8944],[2258,-8959]]},
+    {"role":"podium","bin":1014387,"id":2831018422,"height":30,"base":0,"ring":[[2160,-9096],[2169,-9112],[2243,-9071],[2290,-9156],[2216,-9197],[2225,-9213],[2334,-9153],[2269,-9036]]},
+    {"role":"tower","bin":1083026,"id":12263616992,"height":126,"base":0,"ring":[[2080,-8777],[2199,-8991],[2284,-8944],[2165,-8730]]},
+    {"role":"low","bin":1014385,"id":2646519400,"height":7,"base":0,"ring":[[2379,-9089],[2395,-9118],[2413,-9108],[2407,-9097],[2425,-9087],[2372,-8992],[2355,-9001],[2350,-8991],[2307,-9016],[2291,-9024],[2356,-9141],[2372,-9131],[2372,-9129],[2357,-9102]]}
+  ]
+}

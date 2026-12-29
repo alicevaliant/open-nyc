@@ -55,10 +55,15 @@ test('the Penn Plaza tile retains the office tower and both arena interpretation
     for (let slot = 0; slot < buildings.length; slot += 5) {
       if (buildings[slot + 4] === 1083026) {
         office++
-        assert.ok(!studies.some((s) => s.slot === slot))
+        assert.ok(studies.some((s) => s.slot === slot))
       }
     }
-    const arena = studies.filter(({ slot }) => [garden.bin, 0].includes(buildings[slot + 4]))
+    // The gateway and elevated wings are also unassigned, but east of
+    // the Garden. Use the original registry point, not a new mesh vertex.
+    const arena = studies.filter(({ slot }) => {
+      const bin = buildings[slot + 4]
+      return bin === garden.bin || (!bin && buildings[slot] < 881.104)
+    })
     for (const { slot, count } of arena) {
       if (buildings[slot + 4] === garden.bin) parts++
       else anonymous++

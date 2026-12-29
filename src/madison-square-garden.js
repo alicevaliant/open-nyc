@@ -140,7 +140,13 @@ function station(f, sign) {
   }
   f.box(0, 3, -0.13, w, 4, 0.57, 0x172330)
   panel(f, 0, 3, w, 3.09, 0.59, 0xffca84, 9)
-  if (sign) lettering(f, 'PENNSYLVANIA STATION', w / 2, 3.32, 0.61, 10, 0.48, 0xffefce)
+  if (sign) {
+    for (let x = 0.6; x < w; x += 2) {
+      f.box(x - 0.07, 0, 1.8, x + 0.07, 0.97, 1.94, 0x53606b)
+      f.box(x - 0.08, 0.9, 1.79, x + 0.08, 0.99, 1.95, 0xe0cfb2, 0.25)
+    }
+    lettering(f, 'PENNSYLVANIA STATION', w / 2, 3.32, 0.61, 10, 0.48, 0xffefce)
+  }
 }
 
 function annex(m, { ring, role, height, front, frontDoor }) {
@@ -158,9 +164,14 @@ function annex(m, { ring, role, height, front, frontDoor }) {
     else if (role === 'marquee') {
       for (let x = 0; x < w; x += 1.6) panel(f, x, 4, x + 0.065, top, 0.04, 0x75665c)
       if (i === 5 || i === 13) screen(f, w / 2, 8.2, w - 0.8, 6.2, 0.46)
-      if (i < 5) {
+      if (i <= 5 || i === 13) {
         panel(f, 0, 0, w, 4, 0.07, 0x253440, 9.375)
+        for (let x = 0.25; x + 1.15 < w; x += 1.5) {
+          panel(f, x, 2.86, x + 1.15, 3.55, 0.12, 0xd6ac75, 9.25)
+          panel(f, x, 0, x + 0.09, 4, 0.15, 0x9c8b75)
+        }
         f.box(0, 4, -0.2, w, 5.5, 1.7, 0x675748)
+        panel(f, 0, 4.27, w, 5.37, 1.72, 0xd1bc98, 0.25)
         panel(f, 0, 4.05, w, 4.25, 1.75, 0xffc87b, 9)
         if (i === 1 || i === 3) screen(f, w / 2, 7, 10, 6.2, 0.56)
       }
