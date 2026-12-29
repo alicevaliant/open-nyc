@@ -563,6 +563,9 @@ references, not embedded images; individual links, fit limits and credits:
 - Lewis Howard Latimer House: Jim.henderson, 10 July 2011, CC0 and
   20 November 2014, CC BY 3.0; Tdorante10, 22 April 2022 and Epicgenius,
   10 May 2025, CC BY-SA 4.0 (surveys/4538072.json).
+- Williamsbridge Reservoir Keeper’s House: KForce, 16 August 2010,
+  CC BY-SA 3.0; Hugo L. González, 23 March and 12 April 2017,
+  CC BY-SA 4.0 (surveys/2018218.json).
 Photographs above are on Wikimedia Commons unless otherwise noted.
 https://creativecommons.org/publicdomain/zero/1.0/
 https://creativecommons.org/licenses/by-sa/3.0/
