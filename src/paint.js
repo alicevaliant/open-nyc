@@ -417,7 +417,7 @@ export function paint(imagery) {
               // Its own lights are on by day too. After dark most burn warm, a few keep
               // their tubes, and some have gone home and left one lamp on.
               vec3 bulb=fract(seed*47.3)<.84?vec3(1.30,1.08,.76):vec3(1.02,1.12,1.12);
-              shopGlow=inside*mix(vec3(1.),bulb*mix(.13,1.,open),max(night,.6*dusk))*(1.-fresnel);
+              shopGlow=inside*mix(mix(vec3(1.),bulb,.6),bulb*mix(.13,1.,open),max(night,.6*dusk))*(1.-fresnel);
               shopGlow+=mirrored*fresnel*night;
               shopGlow*=bay*stile*transom*(1.-retreat);
             }else pane*=1.-.45*step(h,.16);
@@ -439,6 +439,7 @@ export function paint(imagery) {
             }else{
               float pier=step(.44,delta.x)*(1.-step(abs(u),.38));
               ground=mix(ground,color*(.68+.1*step(.45,h)),pier);
+              shopGlow*=1.-pier;
               ground+=.22*step(abs(h-.3),.03)*(1.-door);
               ground*=1.-.29*smoothstep(.49,.89,grid.y);
               if(h>lintel)ground=mix(vec3(.09,.15,.17),color*.63,step(.972,grid.y));
@@ -491,7 +492,7 @@ export function paint(imagery) {
           // The lenses and street lamp diffusers keep their own light.
           dark=mix(dark,shaded,smoothstep(1.19,1.34,light));
         #endif
-        col=palette(shaded,evening,dark)+(mix(glow*lampTint,home,indoors)+afar)*(night*.80+dusk*.24)+shopGlow*mix(mix(.50,.62,dusk),.92,night);
+        col=palette(shaded,evening,dark)+(mix(glow*lampTint,home,indoors)+afar)*(night*.80+dusk*.24)+shopGlow*mix(mix(.56,.62,dusk),.92,night);
         // One local diffuse lookup, after material detail and before selection.
         if(night+dusk>0. && cutaway<.5 && !parkWater && cameraPosition.y<125. && d<94.){
           vec4 spill=textureLod(streetMap,(world.xz-streetOrigin)/256.,0.);
