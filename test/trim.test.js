@@ -120,3 +120,100 @@ test('a low loft landing cannot run through a mapped sign on the same bay', () =
   assert.ok(landing(signed, 16))
   assert.ok(landing([[wall.x + 4.8, wall.z + 6.4, 0, 4]]))
 })
+
+function faces(w, budget = 480) {
+  const m = new Batch()
+  const used = trim(m, w, budget)
+  assert.equal(used * 3, m.indices.length)
+  assert.ok(used <= budget)
+  const points = local(m, w)
+  return Array.from({ length: points.length / 4 }, (_, i) => points.slice(4 * i, 4 * i + 4))
+}
+
+const sill = -0.68 + 1.21 * 3.2
+const head = -0.68 + 1.79 * 3.2
+function returns(quads) {
+  return quads.filter(
+    (q) =>
+      q.every(([u]) => near(u, q[0][0])) &&
+      near(q[0][1], sill) &&
+      near(q[2][1], head) &&
+      Math.abs(q[1][2] - q[0][2]) > 0.05,
+  )
+}
+
+test('paired deep jambs return to the shell without covering the shader lights', () => {
+  for (const [style, finish, pane] of [
+    ['row', 0, 0.255],
+    ['lobby', 0, 0.255],
+    ['shop', 0, 0.255],
+    ['loft', 0, 0.33],
+    ['shop', 3, 0.33], // cast iron
+    ['shop', 8, 0.286], // Deco
+  ]) {
+    const w = { ...wall, style, finish }
+    const quads = faces(w)
+    const sides = returns(quads)
+    const center = 3.5 * 2.5
+    for (const side of [-1, 1]) {
+      const x = center + side * pane * 2.5
+      const reveal = sides.find((q) => near(q[0][0], x))
+      assert.ok(reveal, `${style} ${finish}: missing reveal at ${x}`)
+      const d = reveal.map((p) => p[2])
+      assert.ok(near(Math.min(...d), 0.018) && Math.max(...d) > 0.08)
+      assert.equal(Math.sign(d[0] - d[1]), side, 'inner faces look into the opening')
+    }
+    for (const q of quads) {
+      const u = q.map(([x]) => x)
+      const y = q.map(([, h]) => h)
+      if (Math.min(...y) >= head - 0.001 || Math.max(...y) <= sill + 0.001) continue
+      assert.ok(
+        Math.max(...u) <= center - pane * 2.5 + 0.001 || Math.min(...u) >= center + pane * 2.5 - 0.001,
+        'unobstructed pane',
+      )
+    }
+    const soffit = quads.find((q) => q.every(([u, y]) => near(y, head) && u > 7.5))
+    assert.ok(soffit && soffit.some(([, , d]) => d > 0.21) && soffit.some(([, , d]) => d < 0.02))
+    assert.equal(returns(faces({ ...w, distance: 60 })).length, 0)
+  }
+})
+
+test('the last wall either gets a complete course of casings or keeps simple sills', () => {
+  const counts = new Set()
+  for (let budget = 0; budget <= 480; budget++)
+    counts.add(returns(faces({ ...wall, style: 'shop' }, budget)).length)
+  assert.deepEqual([...counts], [0, wall.bays * 4])
+})
+
+test('window casings skip low signs and escape landings but keep adjacent lights', () => {
+  const signs = [[wall.x + 1.5, wall.z + 2, 0, 4]]
+  for (const w of [
+    { ...wall, style: 'shop', signs },
+    { ...wall, style: 'loft', x: 0, z: 0 },
+  ]) {
+    const sides = returns(faces(w))
+    assert.equal(sides.length, 8)
+    assert.ok(sides.every((q) => q[0][0] > 5))
+  }
+})
+
+test('a wide shop gets a single backed lintel instead of a partial run of frames', () => {
+  const w = { ...wall, style: 'shop', bays: 12, length: 30 }
+  const quads = faces(w)
+  assert.equal(returns(quads).length, 0)
+  const beam = quads.find((q) => q.every(([, y]) => near(y, head)) && q[1][0] - q[0][0] > 29)
+  assert.ok(beam && beam[0][2] - beam[2][2] > 0.2)
+})
+
+test('curtain-wall fins project beyond horizontal rails, including glass over a retail base', () => {
+  for (const w of [{ ...wall, style: 'glass' }, { ...wall, style: 'shop', finish: 6 }]) {
+    const quads = faces(w)
+    assert.equal(returns(quads).length, 0)
+    const fins = quads.filter(
+      (q) => q[0][1] < sill && q[2][1] > head && q.every((p) => near(p[2], q[0][2])),
+    )
+    assert.equal(fins.length, 3)
+    assert.ok(fins.every((q) => q[0][2] > 0.13))
+    assert.ok(fins[1][0][2] > fins[0][0][2] + 0.09)
+  }
+})

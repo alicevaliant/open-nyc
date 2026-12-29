@@ -1,4 +1,5 @@
 import { ORIGIN, TILE } from './geo.js'
+import { fifth, hudson, openingStudy } from './shop-openings.js'
 import { circleStudies } from './circle.js'
 import { rowHouse } from './row-house.js'
 import terrace from './studies/sylvan-roofs.json' with { type: 'json' }
@@ -14,6 +15,8 @@ for (const spec of [library, ...terrace]) {
   byTile.get(key).set(spec.bin, spec)
 }
 export function studiesFor(key) {
+  if (key === fifth.tile) return openingStudy(fifth)
+  if (key === hudson.tile) return openingStudy(hudson)
   if (key === '4824,6156' || key === '4825,6156') return circleStudies(...key.split(',').map(Number))
   const local = byTile.get(key)
   if (!local) return

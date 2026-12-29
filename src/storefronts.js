@@ -3,6 +3,8 @@ import { places, unlisted } from './geo.js'
 // Keep the fitted signs in the cell data for trim clearance and light spill.
 // Only the storefront renderer skips the slots now occupied by modeled façades.
 const fronts = [
+  ['henrietta', 'Bar', -223.47, -1904.77, -1.4527, 'Hudson Street'],
+  ['gingers', 'Bar', 1652.01, 4742.16, -1.0427, '5th Avenue'],
   ['stonewall', 'Bar', 147.75, -2206.96, 2.9765, 'Christopher Street'],
   ['cubbyhole', 'Bar', 13.81, -2635.07, 3.009, 'West 12th Street'],
   ['circo', 'Pastry shop', 6798.01, 1384.29, 0.666, 'Knickerbocker Avenue'],

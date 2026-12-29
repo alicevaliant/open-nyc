@@ -13,6 +13,9 @@ import { macdougal } from './macdougal.js'
 import { generationFront } from './generation-front.js'
 import { reggioFront } from './reggio-front.js'
 import { strand } from './strand.js'
+import { shopGlass } from './shop-glass.js'
+import { henrietta } from './henrietta.js'
+import { gingers } from './gingers.js'
 import { cooperYard } from './cooper-yard.js'
 import { circo } from './circo.js'
 import { lemon } from './lemon.js'
@@ -106,6 +109,7 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
   // The sign atlas has its own material. Hide the parent even when a
   // pending cell finishes loading while inspecting the geometry.
   const shops = new THREE.Group()
+  const glazing = shopGlass(uniforms)
   scene.add(shops)
   const nearby = detailWindow(
     cellIndex,
@@ -165,6 +169,8 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     { area: { x: -601, z: 794 }, models: { exchange } },
     { area: { x: 3549, z: -10501 }, models: { low } },
     { illustration: true, area: { x: 1100, z: -2140 }, models: { strand } },
+    { illustration: true, area: { x: -223, z: -1905 }, models: { henrietta } },
+    { illustration: true, area: { x: 1652, z: 4742 }, models: { gingers } },
     { illustration: true, area: { x: 8643, z: 2332 }, models: { cooperYard } },
     { area: { x: 6934, z: 1490 }, models: { circo, lemon } },
     { area: { x: 8985, z: 725 }, models: { nonna, valentino } },
@@ -211,6 +217,7 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
           const batch = build()
           if (district.garden || name === 'washington') lights.addGarden(batch)
           const object = mesh(batch, material)
+          if (batch.glass) object.add(mesh(batch.glass, glazing))
           if (batch.trees?.length) {
             const grove = map.stand(batch.trees)
             object.add(grove)

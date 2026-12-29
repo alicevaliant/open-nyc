@@ -513,7 +513,7 @@ export function buildLayers(
         const draw = study(f, rings, record?.bin)
         if (draw) {
           const count = layer.indices.length - layer.buildings[slot + 2]
-          draw(layer)
+          draw(layer, slot)
           layer.buildings[slot + 3] = layer.indices.length
           layer.studies ??= []
           layer.studies.push({ slot, count })

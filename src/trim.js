@@ -1,6 +1,7 @@
 // Decorative geometry projected in front of the wall; the tile still owns the building shell.
 import { footing } from './grade.js'
 const sidewalk = -0.68
+const signTop = 3.6
 const palettes = {
   lobby: [0xcac0ad, 0x796956],
   shop: [0xd3b697, 0x805443],
@@ -260,11 +261,7 @@ export function trim(m, wall, budget) {
       exposure,
     )
   }
-  function box(a, b, l, h, c, d, tint) {
-    if (used + 10 > budget) return
-    // Sink every ground-bearing box through the lowest possible setback,
-    // including the bottom riser, areaway curb and door jambs.
-    if (l === sidewalk) l = footing
+  function upright(a, b, l, h, c, d, tint) {
     front(a, b, l, h, d, tint)
     quad(
       [
@@ -286,6 +283,13 @@ export function trim(m, wall, budget) {
       tint,
       0.78 + dx * 0.13 - dz * 0.08,
     )
+  }
+  function box(a, b, l, h, c, d, tint) {
+    if (used + 10 > budget) return
+    // Sink every ground-bearing box through the lowest possible setback,
+    // including the bottom riser, areaway curb and door jambs.
+    if (l === sidewalk) l = footing
+    upright(a, b, l, h, c, d, tint)
     top(a, b, h, c, d, tint)
     quad(
       [
@@ -314,7 +318,8 @@ export function trim(m, wall, budget) {
     })
   }
   // A mapped display takes precedence over a guessed residential entrance.
-  if ((style === 'row' || style === 'lobby') && covered(0, length)) return 0
+  const signed = covered(0, length)
+  if ((style === 'row' || style === 'lobby') && signed) return 0
   if (style === 'row') {
     // Four sandstone treads leading to the first-bay door, with thin iron handrails.
     const center = bay / 2,
@@ -370,7 +375,7 @@ export function trim(m, wall, budget) {
     for (let i = 0; i < count && used + 28 <= budget; i++) {
       const a = ((i + 0.5) * length) / count - width / 2,
         b = a + width
-      if (covered(a, b)) continue
+      if (signed && covered(a, b)) continue
       for (let j = 0; j < 7; j++) {
         const u = a + (width * j) / 7,
           v = a + (width * (j + 1)) / 7
@@ -410,7 +415,7 @@ export function trim(m, wall, budget) {
         )
       }
     }
-  } else if (style === 'glass' && !covered(0, length)) {
+  } else if (style === 'glass' && !signed) {
     const half = Math.min(length / 2 - 0.35, Math.max(1.55, bay * 0.84))
     const a = length / 2 - half,
       b = length / 2 + half,
@@ -537,7 +542,7 @@ export function trim(m, wall, budget) {
         last = Math.round(((i + 1) * bays) / count)
       const a = first * bay + 0.19,
         b = last * bay - 0.19
-      if (covered(a, b)) continue
+      if (signed && covered(a, b)) continue
       const cloth = colors[(seed + i) % colors.length]
       quad(
         [
@@ -674,7 +679,7 @@ export function trim(m, wall, budget) {
     seed % 3 !== 1 &&
     used + 84 <= budget &&
     // The lowest landing must clear the sign, including its upper lip.
-    (at(1, 0.18) - 0.08 > 3.6 || !covered(bay * 0.1, bay * 1.78 + 0.16))
+    (!signed || at(1, 0.18) - 0.08 > signTop || !covered(bay * 0.1, bay * 1.78 + 0.16))
   if (fire) {
     const a = bay * 0.1,
       b = bay * 0.9,
@@ -719,40 +724,71 @@ export function trim(m, wall, budget) {
     )
   }
 
+  // Curtain-wall finishes can carry a shop or lobby role at street level.
+  const curtain = style === 'glass' || family === 6
+  const loft = style === 'loft' || family === 3
   // Pillars between window bays, never over the ground floor entrance.
   const limit = (low && !accent) || stairs ? 0 : Math.min(bays, 13)
   for (let j = 1; j < limit && used + 10 <= budget; j++) {
     const u = Math.round((j * bays) / limit) * bay
-    const half = style === 'glass' ? 0.046 : accent === 1 ? 0.15 : 0.095
-    box(
-      u - half,
-      u + half,
-      at(1, 0.04),
-      height - (style === 'glass' ? 0.15 : 0.34),
-      0.019,
-      accent === 1 ? 0.19 : 0.083,
-      accent === 1 ? masonry : shade,
-    )
+    const half = curtain ? 0.046 : accent === 1 ? 0.15 : 0.095
+    // Recess the spandrel rails behind slim aluminum blades. The stronger
+    // fins divide a long curtain wall into pairs of lights.
+    const depth = curtain ? (j % 2 ? 0.145 : 0.245) : accent === 1 ? 0.19 : loft ? 0.16 : 0.105
+    const bottom = at(1, 0.04)
+    const start = signed && bottom < signTop && covered(u - half, u + half) ? signTop : bottom
+    const end = height - (style === 'glass' ? 0.15 : 0.34)
+    if (start < end) box(u - half, u + half, start, end, 0.019, depth, accent === 1 ? masonry : shade)
   }
 
-  // Sills line up with the shader's upper-floor window centers, not the street entrance.
+  // Match paint.js's pane and reveal, including the wider loft lights and
+  // narrower Deco override. The shell supplies the sash and illuminated glass.
+  const pane = bay * (accent === 1 ? 0.286 : loft ? 0.33 : 0.255)
+  const half = pane + bay * 0.045
+  // Let the sill and lintel overhang the narrower metal uprights in lofts.
+  const casing = pane + bay * (loft ? 0.03 : 0.045)
+  const sillDepth = row ? 0.23 : 0.19
   const levels = Math.min(floors - 1, 7)
   const span = Math.min(bays, 16)
   for (let f = 1; f <= levels && used + 10 <= budget; f++) {
     const y = at(f, 0.21)
-    if (style === 'glass') {
-      box(0.06, length - 0.06, y - 0.048, y, 0.02, 0.104, masonry)
+    if (curtain) {
+      if (y - 0.048 > signTop || !signed)
+        box(0.06, length - 0.06, y - 0.048, y, 0.02, 0.104, masonry)
       continue
     }
-    for (let j = 0; j < span && used + 10 <= budget; j++) {
+    const centers = []
+    for (let j = 0; j < span; j++) {
       const column = Math.floor(((j + 0.5) * bays) / span)
       if (stairs && column < 2) continue
       if (fire && ((f === 2 && column === 0) || (f === 1 && column <= 1))) continue
-      const center = (column + 0.5) * bay,
-        half = bay * 0.3
-      box(center - half, center + half, y - 0.089, y, 0.018, style === 'row' ? 0.23 : 0.19, masonry)
-      if (home && close && used + 10 <= budget)
-        hood(tools, center - half, center + half, at(f, 0.79), low && f === 1)
+      const center = (column + 0.5) * bay
+      if (signed && y - 0.089 < signTop && covered(center - half, center + half)) continue
+      centers.push(center)
+    }
+    // Reserve a complete course, not half a casing on the last window. Two
+    // boxed stones (20 triangles) close both three-sided jambs (12 triangles).
+    const head = at(f, 0.79)
+    const cap = Math.min(head + (home ? 0.18 : 0.135), height - (accent === 3 ? 0.66 : 0.34))
+    const detailed = close && f <= 3 && cap > head + 0.06
+    const framed = detailed && used + 32 * centers.length <= budget
+    // Long shop and loft blocks: one projecting beam across the piers in
+    // place of individual lintels. Leave the stair and fitted sign bays clear.
+    if (detailed && !framed && !home && !fire && !signed && f === 1 && bays >= 6)
+      box(0.08, length - 0.08, head, cap, 0.018, 0.235, masonry)
+    for (const center of centers) {
+      if (used + 10 > budget) break
+      const a = center - half,
+        b = center + half
+      box(a, b, y - 0.089, y, 0.018, sillDepth, masonry)
+      if (framed) {
+        const depth = loft ? 0.085 : home ? 0.155 : 0.115
+        const jamb = loft ? iron : home ? masonry : shade
+        upright(center - casing, center - pane, y, head, 0.018, depth, jamb)
+        upright(center + pane, center + casing, y, head, 0.018, depth, jamb)
+        box(a, b, head, cap, 0.018, home ? 0.265 : 0.215, masonry)
+      } else if (home && close && used + 10 <= budget)
+        hood(tools, a, b, head, low && f === 1)
     }
   }
   return used

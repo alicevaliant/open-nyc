@@ -217,6 +217,68 @@ test('generic shop stock follows the trade, without guessing over a reviewed wal
   assert.equal(stock('Nails', 'shop', style), stock('Corner', 'shop', style))
 })
 
+test('generated doors have a matched threshold and two glazed returns, without widening the leaf', () => {
+  const shapes = new Set()
+  for (const x of [0, 1, 5]) {
+    const { position, detail } = render([[x, 0, 0, 7.5, 'Corner', 'shop']])
+    const glass = []
+    let floor
+    for (let i = 0; i < position.length; i += 12) {
+      const face = position.slice(i, i + 12)
+      if (detail[i + 2] > 9.125) {
+        assert.ok(detail[i] < 0) // Local reflection anchor, including the angled panes.
+        glass.push(face)
+      }
+      if (Math.abs(face[1] + 0.58) < 0.001 && face[7] < -0.67) floor = face
+    }
+    assert.ok(floor)
+    const [a, , rear, b, , , right, , lip, left] = floor
+    assert.ok(rear < 0 && rear - lip > 0.21)
+    assert.ok(a - b > 1.07 && a - b < 1.21)
+    assert.ok(left >= a && right <= b)
+    shapes.add((left - a).toFixed(2))
+    for (const [inner, outer] of [[a, left], [b, right]])
+      assert.ok(glass.some((g) => g[0] === inner && g[2] === rear && g[3] === outer && g[5] === lip))
+    // One pane at the back of the pocket and two cases closer to the street.
+    const panes = glass.filter((g) => g[2] === g[5])
+    assert.equal(panes.filter((g) => g[2] === rear).length, 1)
+    assert.equal(panes.filter((g) => g[2] < rear).length, 2)
+  }
+  assert.equal(shapes.size, 3)
+})
+
+test('the glazed box ends stop at the wall slot; partial reviews and custom paint keep flat glass', () => {
+  function ends(name, style) {
+    const { position, detail } = render([[5, 0, 0, 6, name, 'shop', style]])
+    const sides = []
+    for (let i = 0; i < position.length; i += 12) {
+      if (detail[i + 2] <= 9.125) continue
+      if (style || name !== 'Corner') assert.equal(position[i + 2], position[i + 5])
+      if (position[i + 2] === 0 && position[i + 5] < -0.3) sides.push(position[i])
+    }
+    return sides
+  }
+  assert.deepEqual(ends('Corner'), [8, 2])
+  assert.deepEqual(ends('Corner', { ink: '#ffeedd' }), [])
+  assert.deepEqual(ends("Marthita's"), [])
+})
+
+test('even dense stock, striped shades and lit bars fit the triangle and sidewalk budgets', () => {
+  for (const kind of ['grocery', 'ice_cream', 'bar', 'shop']) {
+    for (const width of [3.8, 7.5]) {
+      for (let x = 0; x < 12; x++) {
+        const { index, position, labels } = render([[x, 0, 0, width, 'Corner', kind]])
+        assert.ok((index.length + labels.geometry.index.count) / 3 <= 160, `${kind} at ${x}`)
+        for (let i = 0; i < position.length; i += 3) {
+          const depth = -position[i + 2]
+          assert.ok(depth >= 0 && Math.abs(position[i] - x) <= width / 2 + 0.001)
+          if (position[i + 1] < 1.7) assert.ok(depth <= 0.336)
+        }
+      }
+    }
+  }
+})
+
 test('ordinary frontages stay within 160 triangles including labels and reviewed additions', () => {
   for (const kind of ['shop', 'grocery', 'cafe', 'bakery', 'ice_cream', 'restaurant', 'beer']) {
     for (const style of [

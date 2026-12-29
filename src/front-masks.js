@@ -18,6 +18,7 @@ export function starrFront(x, z) {
 // Match midpoint, not lot: a shop and its neighbors can share a BIN.
 // Bridge tile seams with the same world-space center on either copy.
 const modeled = [
+  [1652.197, 4741.836], // 363 Fifth Avenue
   // Christopher Street: the inn and the adjoining visitor center.
   [148.451, -2207.078],
   [155.919, -2208.436],

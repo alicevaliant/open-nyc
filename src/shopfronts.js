@@ -72,7 +72,7 @@ function windowUse(kind, name) {
   return kind
 }
 
-// All objects sit between the back glass (0.16) and the outside of the frame
+// All objects sit between the shallowest back glass (0.16) and the frame
 // (0.32). Keep two different displays, even on the narrowest fitted frontage.
 function displayCase(quad, panel, a, b, kind, seed, second, trim) {
   const mid = (a + b) / 2,
@@ -450,7 +450,14 @@ export function shopfronts(signs, mesh, material) {
       indices.push(a, a + 1, a + 2, a, a + 2, a + 3)
     }
     function quad(points, color, light, kind = 0, topColor = color) {
-      m.quad(...points.map((p, j) => m.vertex(...point(p), j < 2 ? color : topColor, light, kind)))
+      m.quad(
+        ...points.map((p, j) => {
+          // Like rowFrame, anchor reflections locally so small changes in
+          // an oblique pane's normal aren't multiplied by city coordinates.
+          const anchor = generated && kind > 9.125 ? -(half + p[0] + 1) : 0
+          return m.vertex(...point(p), j < 2 ? color : topColor, light, kind, anchor)
+        }),
+      )
     }
     const use = generated ? windowUse(kind, name) : kind
     const d = appliances ? 0.95 : generated ? 0.34 + ((seed >>> 23) % 3) * 0.05 : 0.34,
@@ -471,10 +478,21 @@ export function shopfronts(signs, mesh, material) {
         kind,
       )
     }
-    // Project the frame out from the wall. Each stile has a pair of reveals
-    // so the recessed glass and window furniture read in a side-on walk too.
-    panel(-half, half, -0.68, bottom, 0.15, frame)
-    panel(-half, half, 1.73, bottom, 0.25, 0x495c62)
+    // Generated frames close under the transom instead of hiding a flat
+    // backing plate behind the displays. Keep the reviewed kit untouched.
+    if (generated) {
+      quad(
+        [
+          [-half, 1.7, 0.04],
+          [half, 1.7, 0.04],
+          [half, 1.7, 0.32],
+          [-half, 1.7, 0.32],
+        ],
+        frame,
+        0.52,
+      )
+    } else panel(-half, half, -0.68, bottom, 0.15, frame)
+    panel(-half, half, 1.73, bottom, generated ? 0.3 : 0.25, 0x495c62)
     panel(-half, half, 1.7, 1.8, 0.315, frame)
     panel(-half, half, bottom - 0.095, bottom, 0.315, frame)
     function side(u, lo, hi, back, front, color) {
@@ -495,46 +513,104 @@ export function shopfronts(signs, mesh, material) {
     const door = { left: 0, center: 1, right: 2 }[entry] ?? (seed >>> 8) % 3
     const stile = 0.1 + (seed % 3) * 0.015
     const doorWidth = 1.08 + ((seed >>> 10) % 4) * 0.04
-    const windowWidth = (width - 4 * stile - doorWidth) / 2
-    const doorCenter = -half + stile + door * (windowWidth + stile) + doorWidth / 2
+    // Borrow width from the windows for the mouth of the entry, never
+    // from the door leaf. Narrow bays have square rather than splayed sides.
+    const bay = (width - 4 * stile - doorWidth) / 2
+    const flare = generated ? Math.min(Math.max(0, bay - 1.08), 0.12 * ((seed >>> 26) % 3)) : 0
+    const windowWidth = bay - flare
+    const doorCenter = -half + stile + door * (windowWidth + stile) + flare + doorWidth / 2
     const warm = dining.has(kind)
     const lit = warm || (seed & 32) !== 0
     const glass = warm ? [0x4c3331, 0x554036, 0x3d3536] : [0x1f3541, 0x243636, 0x313142]
+    const glazing = lit ? 9.25 : 9.375
+    const sky = warm ? 0x796454 : 0x58717e
+    // Return the glass around the corner, continuing the painted bulkhead
+    // below it. Even the deepest recess stays in front of the uncut building.
+    const windowBack = generated ? 0.11 + ((seed >>> 21) % 3) * 0.02 : 0.16
+    function glazedReturn(rear, lip, back) {
+      quad(
+        [
+          [rear, -0.68, back],
+          [lip, -0.68, 0.32],
+          [lip, -0.15, 0.32],
+          [rear, -0.15, back],
+        ],
+        frame,
+        0.65,
+      )
+      quad(
+        [
+          [rear, -0.15, back],
+          [lip, -0.15, 0.32],
+          [lip, 1.7, 0.32],
+          [rear, 1.7, back],
+        ],
+        glass[seed % 3],
+        0.77,
+        glazing,
+        sky,
+      )
+    }
+    function jamb(u, outer, atDoor) {
+      if (generated && atDoor) return // The pocket supplies the two splayed faces.
+      // Use solid ends where stripes or strings of lamps need the triangles.
+      if (generated && outer && awning !== 'striped' && !(kind === 'bar' && awning === 'flat')) {
+        glazedReturn(u, u, 0)
+        side(u, 1.7, bottom, 0, 0.32, frame)
+      } else side(u, -0.68, bottom, outer ? 0 : windowBack - 0.01, 0.32, frame)
+    }
+    function pocket(a, b, back) {
+      glazedReturn(a, a - flare, back)
+      glazedReturn(b, b + flare, back)
+      quad(
+        [
+          [a, -0.58, back],
+          [b, -0.58, back],
+          [b + flare, -0.68, 0.32],
+          [a - flare, -0.68, 0.32],
+        ],
+        0xc7bba7,
+        0.9,
+      )
+    }
     let edge = -half,
       display = 0
     for (let j = 0; j <= 3; j++) {
-      const a = edge + stile
-      panel(edge, a, -0.68, bottom, 0.32, frame)
-      side(edge, -0.68, bottom, j === 0 ? 0 : 0.15, 0.32, frame)
-      side(a, -0.68, bottom, j === 3 ? 0 : 0.15, 0.32, frame)
+      const post = edge + stile
+      panel(edge, post, -0.68, bottom, 0.32, frame)
+      jamb(edge, j === 0, j === door + 1)
+      jamb(post, j === 3, j === door)
       if (j === 3) break
       const isDoor = j === door
+      const a = post + (isDoor ? flare : 0)
       const b = a + (isDoor ? doorWidth : windowWidth)
-      edge = b
+      edge = b + (isDoor ? flare : 0)
       const lo = isDoor ? -0.59 : -0.15
+      const back = generated && isDoor ? 0.05 + ((seed >>> 28) % 3) * 0.025 : windowBack
       quad(
         [
-          [a, lo, 0.16],
-          [b, lo, 0.16],
-          [b, 1.73, 0.16],
-          [a, 1.73, 0.16],
+          [a, lo, back],
+          [b, lo, back],
+          [b, 1.73, back],
+          [a, 1.73, back],
         ],
         glass[seed % 3],
         1,
-        lit ? 9.25 : 9.375,
-        warm ? 0x796454 : 0x58717e,
+        glazing,
+        sky,
       )
       if (isDoor) {
-        panel(a, b, -0.58, -0.44, 0.19, 0x988f7d)
-        panel(a, b, 0.1, 0.17, 0.2, frame)
-        panel(a + 0.11, a + 0.16, 0.17, 0.78, 0.24, 0xe5c58c)
-        panel(a, b, 1.45, 1.49, 0.2, trim, 9)
+        if (generated) pocket(a, b, back)
+        panel(a, b, -0.58, -0.44, back + 0.03, 0x988f7d)
+        panel(a, b, 0.1, 0.17, back + 0.04, frame)
+        panel(a + 0.11, a + 0.16, 0.17, 0.78, back + 0.08, 0xe5c58c)
+        panel(a, b, 1.45, 1.49, back + 0.04, trim, 9)
       } else {
         panel(a, b, -0.68, -0.15, 0.305, frame)
         quad(
           [
-            [a, -0.15, 0.16],
-            [b, -0.15, 0.16],
+            [a, -0.15, back],
+            [b, -0.15, back],
             [b, -0.15, 0.335],
             [a, -0.15, 0.335],
           ],
@@ -557,9 +633,12 @@ export function shopfronts(signs, mesh, material) {
             lit ? 9 : 0,
             warm ? 0x988373 : 0x80969d,
           )
-          panel((a + b) / 2 - 0.026, (a + b) / 2 + 0.026, 1.8, bottom - 0.095, 0.285, frame)
+          // On generated shops spend these four triangles on the two
+          // glazed returns instead, even under a seven-stripe awning.
+          if (!generated)
+            panel((a + b) / 2 - 0.026, (a + b) / 2 + 0.026, 1.8, bottom - 0.095, 0.285, frame)
         } else if (!style?.rail) {
-          panel(a, b, 1.805, 1.85, 0.27, trim)
+          panel(a, b, 1.805, 1.85, generated ? 0.31 : 0.27, trim)
         }
         if (!appliances)
           displayCase(quad, panel, a, b, use, seed + display, display !== ((seed >>> 11) & 1), trim)
@@ -655,9 +734,10 @@ export function shopfronts(signs, mesh, material) {
     // Reuse the name's atlas slot on both sides of a bracket sign. Separate
     // faces make the text readable from either direction along the sidewalk.
     // Reserve ten triangles for the fascia and its four returns.
-    const spare = 150 - (m.indices.length - start) / 3
+    let spare = 150 - (m.indices.length - start) / 3
     if (kind === 'bar' && awning === 'flat' && !style?.canopy && spare >= 22) {
       // A shallow drape of warm bulbs tucked under the shade.
+      spare -= 22
       for (let j = -5; j <= 5; j++) {
         const x = j * width * 0.086,
           y = 1.78 + j * j * 0.008

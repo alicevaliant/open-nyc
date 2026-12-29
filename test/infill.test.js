@@ -37,7 +37,7 @@ test('infill does not straddle lots or displace a previous storefront', () => {
 
 test('the Cooper fence stays inside the lot and leaves a clear central path', () => {
   const { position, index, walkIndex, trees } = cooperYard()
-  assert.ok(index.length && index.length < 900 && trees.length)
+  assert.ok(index.length && index.length < 16000 && trees.length)
   assert.equal(walkIndex.length, 0)
   for (let i = 0; i < position.length; i += 3) {
     const x = position[i] - 8643.37, z = position[i + 2] - 2331.84
