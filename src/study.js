@@ -11,11 +11,26 @@ import { draw as carriage } from './carriage.js'
 import carriageSpec from '../surveys/3002222.json' with { type: 'json' }
 import { draw as abingdon } from './abingdon.js'
 import abingdonSpec from '../surveys/1011370.json' with { type: 'json' }
+import { draw as house3002221 } from './house-3002221.js'
+import spec3002221 from '../surveys/3002221.json' with { type: 'json' }
+import { draw as house3002327 } from './house-3002327.js'
+import spec3002327 from '../surveys/3002327.json' with { type: 'json' }
+import { draw as house1009860 } from './house-1009860.js'
+import spec1009860 from '../surveys/1009860.json' with { type: 'json' }
+import { draw as house4043494 } from './house-4043494.js'
+import spec4043494 from '../surveys/4043494.json' with { type: 'json' }
+import { draw as house5042188 } from './house-5042188.js'
+import spec5042188 from '../surveys/5042188.json' with { type: 'json' }
 
 // An OFM feature may contain many buildings. Never transfer a survey to
 // another part, a buffered copy, or a different revision of the frontage.
 const byTile = new Map()
 const individual = [
+  [spec3002221, house3002221],
+  [spec3002327, house3002327],
+  [spec1009860, house1009860],
+  [spec4043494, house4043494],
+  [spec5042188, house5042188],
   [joralemonSpec, joralemon],
   [carriageSpec, carriage],
   [abingdonSpec, abingdon],

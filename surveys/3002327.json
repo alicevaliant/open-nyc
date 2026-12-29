@@ -1,0 +1,116 @@
+{
+  "bin": 3002327,
+  "address": "58 Joralemon Street, Brooklyn",
+  "tile": [4824, 6161],
+  "feature": 2418209860,
+  "ring": [
+    [1222, 5038],
+    [1207, 5035],
+    [1200, 5065],
+    [1214, 5068]
+  ],
+  "identity": "NYC BIN 3002327, BBL 3002600025, LPC 58 Joralemon Street, Brooklyn Heights Historic District. One of multiple 13 m map parts in the same feature; north-facing edge from street left to right.",
+  "photo": {
+    "url": "https://commons.wikimedia.org/wiki/File:58_Joralemon_St._Facade.jpg",
+    "credit": "Ehmorris",
+    "date": "2016-02-28",
+    "license": "Public domain per Commons",
+    "size": [500, 667],
+    "sha256": "d00c1fae9303eb7c6688921c38b44a67f4bcf1daebe22fb6c6d9b38549ff59f1",
+    "observed": "Middle house, looking south. Muted red painted brick between bare brick neighbours. Two very dark blue-black upper rows of three, two much more reflective lights below, left stone doorway. Dark flat projecting lintels, narrow sills, dentils under a deep black crown and a long raised brick panel beneath. Car across the base.",
+    "frontControlsPx": [
+      [126, 24],
+      [390, 23],
+      [430, 482],
+      [94, 482]
+    ],
+    "reading": "Approximate homography: cornice ends to 12.56 m, stone course ends to 1.89 m on a 6.923 m front. Includes estimated left party seam and extrapolation behind the stoop. No visible grade control. Opening spans in pixels below are measured at mid-height, excluding projecting trim.",
+    "rowsPx": [
+      {
+        "head": 90,
+        "sill": 152,
+        "spans": [
+          [145, 189],
+          [237, 281],
+          [327, 371]
+        ]
+      },
+      {
+        "head": 206,
+        "sill": 284,
+        "spans": [
+          [139, 185],
+          [237, 282],
+          [332, 378]
+        ]
+      },
+      {
+        "head": 349,
+        "sill": 448,
+        "spans": [
+          [238, 286],
+          [340, 390]
+        ]
+      }
+    ],
+    "rectified": "Aligned to axes 1.17, 3.46 and 5.69 m. Sills/heads from top to bottom 9.03/10.67, 5.88/7.69, 2.52/4.48 m. Left door including vent approx. x 0.42–1.92 m, y 1.95–4.59 m; stone crown at 5.44 m. Projections not rectified.",
+    "registration": "32 comparisons of the model opening edges reprojected at their midpoints to the hand marks above: median absolute error 0.46 px, maximum 1.50 px. In-sample check of the reading, not a bound on depth or grade."
+  },
+  "details": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:58_Joralemon_door.jpg",
+      "credit": "Autopilot",
+      "date": "2012-02-05",
+      "license": "CC BY-SA 3.0",
+      "size": [500, 750],
+      "sha256": "179f115dd2f803de7d86ba2a9be5ed619ea14abc1df1d8b90b9da860adce7431",
+      "observed": "58 on the upper panel of the left of two black leaves. Square and tall recessed panels, bright strips at head and foot, three hinges each, twin pulls on worn pale metal plates. Square escutcheon on the right. Dark horizontal louvres above."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:58_Joralemon.jpg",
+      "credit": "Autopilot",
+      "date": "2012-02-05",
+      "license": "CC BY-SA 3.0",
+      "size": [500, 750],
+      "sha256": "a28efe774edc476dad8f01a6d84b605b8849689c8b47899e5e29a47523a6e32f",
+      "observed": "Left stair with narrow projecting noses and dark handrails; warm stepped door surround, plain broad shafts and layered capitals. Twelve panes per intact light, three across. Sloping dark sheeted surface with two seams behind a low open fence with squared lower motifs. Bottom and right partly hidden; roof out of frame.",
+      "check": "Mapping (80,176), (455,171), (452,540), (231,540) to (0.63,7.69), (6.25,7.69), (6.19,2.53), (2.94,2.53) m places two intermediate sill points (82,302) and (302,303) at 5.89 and 5.85 m. Comparison of readings, not independent height control."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT, depths 0–8",
+    "frame": "Street left, x right and d perpendicular inward, metres. Least-squares class 2 line on -4 < x < 11, -5 < d < -1: 14.365 - 0.0682 (x - 3.462), median absolute residual 0.025 m. Heights above the rounded mid-frontage datum. Flat viewer sidewalk at -0.68 m cannot reproduce the 0.47 m street fall.",
+    "ground": 14.37,
+    "groundCount": 23,
+    "front": "13 class 1 or 17 returns, 0.7 < x < 6.45, -0.22 < d < 0.56, elevation above 24 m. Median 12.62 m. Edge inferred, not necessarily the lip.",
+    "eave": 12.56,
+    "validation": "Classes 1 and 17 used as positions, not labels for building material. Open sampling rectangles [x0,x1,d0,d1]. Soft L1 height regression, 0.055 m scale. Omit each (floor(d) + 2 floor(x)) mod 5 group in turn. Errors below from held-out predictions with fixed outline and hip shape; not a check on the chosen breaks.",
+    "deck": {
+      "rects": [
+        [1, 6.15, 1.25, 3.4],
+        [1.04, 1.59, 3.4, 12.75],
+        [5.72, 6.47, 3.4, 12.75],
+        [1.1, 6.48, 12.76, 13.35]
+      ],
+      "intercept": 12.331,
+      "slope": -0.02154,
+      "count": 94,
+      "medianError": 0.106,
+      "withinHalfMetre": 93
+    },
+    "cap": {
+      "rects": [
+        [2, 5.18, 4, 12.45]
+      ],
+      "extent": [1.75, 5.55, 3.7, 12.56],
+      "ridge": [3.75, 5.25, 11.11],
+      "edge": 14.789,
+      "rise": 0.623,
+      "count": 111,
+      "medianError": 0.048,
+      "withinHalfMetre": 101,
+      "form": "Edge plus rise times the minimum fractional inward distance from the four edges to the ridge. A shallow hip approximates the central rise and falling ends. Median absolute held-out error with a single plane here is 0.137 m."
+    }
+  },
+  "caveats": "Sparse grade on a sloping street. Stair run and riser count, basement cover depth, ironwork, brick courses, sash relief, panel mouldings and hardware estimated. The dark openings use reflections only. Roof form and break locations interpreted from mixed returns; the raised volume is not visible in these photographs. Uncertain high points on the party lines omitted. No evidence for rear openings, roof materials or interior; plain returns."
+}

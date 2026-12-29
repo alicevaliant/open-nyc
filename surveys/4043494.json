@@ -1,0 +1,86 @@
+{
+  "bin": 4043494,
+  "address": "34-56 107th Street, Queens",
+  "tile": [4830, 6157],
+  "feature": 2814030750,
+  "ring": [
+    [26560, -9992],
+    [26559, -10000],
+    [26554, -10000],
+    [26552, -10005],
+    [26519, -10000],
+    [26521, -9987],
+    [26541, -9990],
+    [26542, -9979],
+    [26558, -9981],
+    [26557, -9992]
+  ],
+  "identity": "Louis Armstrong House. The specific 9 m map part matches BIN 4043494 by footprint sampling. BBL 4017480036 also contains a smaller detached footprint, 4609311, behind this one. Neither the shared address nor feature ID alone identifies this part.",
+  "photo": {
+    "url": "https://commons.wikimedia.org/wiki/File:Louis_Armstrong_House_01.jpg",
+    "credit": "Joe Mabel",
+    "date": "2012-03-20",
+    "license": "CC BY-SA 3.0",
+    "size": [960, 638],
+    "sha256": "d0ebbb2793ce00afddfbb66a4226c444617ecc7f6ac663345b80464570b989ab",
+    "observed": "From across 107th Street: three sash under a soldier course, two on the right return; raised brick stair beside them. Iron and glass door, pointed pale hood, lantern and white figure at the pier. Canted upper bay with bracketed, swagged white cornice. The tree crosses the left sash and upper bay.",
+    "frontControlsPx": [
+      [326, 219],
+      [546, 195],
+      [542, 567],
+      [319, 560]
+    ],
+    "reading": "Approximate cap to pavement quadrilateral on the projecting box, upper left clockwise; lower left extrapolated. Rectified to 3.92 × 6.33 m. Outer frame (353,298)–(510,383) reads x 0.55–3.36, height 3.13–4.81 m. Heads at x pixels 378,431,484 give sash centres 1.02,1.98,2.90 m. Entrance plane separately, (570,103),(673,89),(697,547),(589,546) to 2.35 × 9.64 m with both feet hidden: door trim (599,314)–(662,432) ~2.4–4.9 m above grade; upper sash (603,174)–(643,250) ~6.2–8 m. Stair landing lowered to 2.22 m given uncertain feet and returns approaching 2.3 m at the wall."
+  },
+  "sidePhoto": {
+    "url": "https://commons.wikimedia.org/wiki/File:Armstrong_Museum_34-56_107_St_Corona_jeh.jpg",
+    "credit": "Jim.henderson",
+    "date": "2011-07-10",
+    "license": "CC0 1.0",
+    "size": [960, 1001],
+    "sha256": "62cf8b823317d8892746ae39e0f8faa844b59b01c385f9616bd455ae88c0b13d",
+    "observed": "From the south: recessed three-light glazed entrance and street number in script under a triple lantern on the low wing. A separate door below the single sash on the near return of the box. Three tall windows, one smaller above the middle, a partial lower head, downpipe and projecting unit on the south wall. Stepped parapet. Foliage crosses the cornice.",
+    "frontControlsPx": [
+      [594, 318],
+      [861, 412],
+      [890, 918],
+      [599, 968]
+    ],
+    "reading": "Same nominal box, far foot estimated. Outer frame (647,485)–(833,664) gives x 0.61–3.18 and y 2.99–4.68 m. Compared with 2012: frame edge differences ~0.06–0.18 m; model uses x 0.59–3.33, y 3.09–4.73. Wing (30,578),(493,631),(495,945),(23,988) to 4.78 × 3.38 m; jambs (119,730),(462,739) read 0.75 and 4.36 m from left, head at ~2.16 m. Side upper centres near x pixels 273,202,159 mapped by perspective estimate between near and rear corners (423,107 pixels) to depths ~7.6,11.2,13.9 m; allow about half a metre."
+  },
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT, depths 0–8",
+    "frame": "Metres from ring[0]. x to street right along (-5,-33), depth inward along (-33,5), both normalized. Local heights above the median of east-side class 2 street returns in open [x0,x1,d0,d1] bounds. Viewer grade -0.68. Roof samples class 1.",
+    "ground": 16.75,
+    "groundCount": 32,
+    "groundBounds": [-4.7, 6.3, -4, -0.5],
+    "main": {
+      "bounds": [0.9, 5.7, 3, 17.4],
+      "count": 116,
+      "profile": [
+        [1.6, 9.65],
+        [4.15, 9.42],
+        [10.45, 10.23],
+        [17.8, 9.18]
+      ],
+      "medianError": 0.025,
+      "maxError": 0.387,
+      "method": "Linear interpolation between depth/height knots. Fit knot heights by soft L1 (scale 0.04 m), with fixed depths chosen from the section. Hold out each of five equal width strips across x in turn, then refit all. Errors describe interior elevations, not the positions of the folds or extrapolated ends."
+    },
+    "wing": {
+      "bounds": [-4.3, -0.45, 2.25, 8.3],
+      "count": 50,
+      "height": 3.11,
+      "medianError": 0.03,
+      "method": "Median; hold out each of four equal depth strips. 49 within 0.5 m, one return 5.04 m high relative to prediction. Rim ~3.4 m inferred from front strip and photo."
+    },
+    "terrace": {
+      "bounds": [0.35, 3.55, 0.5, 1.6],
+      "count": 7,
+      "height": 5.46,
+      "mad": 0.04,
+      "method": "Median only, including two high returns. Four front edge points near 6.23–6.36 m and three on right return 6.26–6.43 m support the higher parapet, drawn at 6.33 m."
+    }
+  },
+  "caveats": "The viewer flattens grade. Ground along the north wall rises to about 18.5 m EPT, so side exposures there are less certain than on the 16.75 m street frontage. Nominal wall frames, not a calibrated camera solution. The 3.65 m map edge is squared to 3.92 m between the sampled returns. Upper cant and side wall alignment, concealed feet, exact stair count, reveals, hardware, sculpture, script, parapet steps and relief estimated. No rear or full north view: leave those openings unknown. Limit garden wall to the stoop; omit temporary furniture and trees. The dated views are not evidence of present-day occupancy or finishes."
+}

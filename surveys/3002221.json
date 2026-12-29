@@ -1,0 +1,97 @@
+{
+  "bin": 3002221,
+  "address": "129 Joralemon Street, Brooklyn",
+  "tile": [4824, 6161],
+  "feature": 2418209780,
+  "ring": [
+    [1749, 5114],
+    [1777, 5119],
+    [1783, 5087],
+    [1774, 5085],
+    [1777, 5067],
+    [1762, 5064],
+    [1759, 5081],
+    [1753, 5080],
+    [1749, 5098],
+    [1752, 5098]
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT, depths 0–8",
+    "ground": 20.71,
+    "groundCount": 21,
+    "crest": 16.4,
+    "sections": [
+      [2.65, 13.74, 14.12, 14.35, 14.84, 16.28, 14.8, 14.8, 14.56, 13.49, 12.13],
+      [4.22, 11.05, 12.79, 14.45, 16.4, 16.4, 16.4, 15.54, 14.83, 13.21, 11.52],
+      [6.57, 10.8, 13.42, 14.95, 16.4, 16.4, 16.4, 15.53, 14.78, 13.43, 11.47],
+      [9.86, 13.25, 13.34, 14.32, 16.4, 16.4, 16.38, 15.63, 15.06, 13.58, 11.54],
+      [11.14, 13.73, 15.08, 14.64, 15.35, 15.28, 15.11, 15.05, 14.76, 13.62, 11.52],
+      [12.86, 12.07, 13.29, 13.28, 14.64, 12.9, 13.03, 13.01, 13.03, 13.22, 11.5]
+    ],
+    "rear": [
+      [17.56, 14.72, 14.48, 14.74, 14.27, 14.28, 12],
+      [19, 11.39, 13.58, 14.72, 13.76, 12.14, 10.7],
+      [20.58, 11.24, 13.33, 13.94, 13.47, 11.49, 10.65],
+      [null, 10.57, 11.04, 10.9, 10.9, 10.74, 10.5]
+    ],
+    "shoulder": [10.86, 12.85, 14.62, 16.29, 16.4, 16.4, 15.58, 14.82, 13.48, 11.54],
+    "transition": [10.94, 11.15, 13.15, 14.74, 12.78, 11.25, 11.4, 11.84, 11.93, 10.85],
+    "frame": "Metres from street left, x along the south frontage, d perpendicular inward. Heights relative to median class 2 pavement, 0 < x < 12.873, -5 < d < -2; median absolute deviation 0.03 m. Flat viewer grade -0.68.",
+    "profile": "The pointed 16.4 m gable merges into a broad crest about x=5–8.2, d=4–10. Then a steep fall and narrower rear roof with a cross peak around d=17.6. Sections: depth then heights at west edge, x=1.830,3.4,4.95,6.45,8.2,8.831,9.5,10.6 and east edge. Shoulder inserts at the west jog (d=7.367), transition at the skew rear corners (d=14.73–15.50); both omit the depth. Rear sections use the six inner stations from x=1.830 through 8.831 scaled to the remaining width. Null depth follows the back edge. Heights rounded from strips and damped adjustments of the loft to the returns; the main crest is kept level.",
+    "check": "Packed roof triangles (kind 5) at every class 1 and 17 return >0.7 m inside the ten-sided polygon. In-sample median absolute vertical error 0.195 m; 604 of 726 within 0.5 m (166/197 class 1 and 438/529 class 17). For d>15.5, 115/139 within 0.5 m. This checks the roof skin, not chimneys, eave extrapolation or detailing. High clusters near d=6.5 and 9.8 at 19–20 m remain unexplained; included in the errors, not modeled.",
+    "projections": "A few returns around x=1.4–2.7 and d=-2.46 to -1.84 reach 6.2–6.35 m, consistent with the west parapet; tree returns farther out are ambiguous. At x=4.9–7.0, d near -1.6, several reach 9–9.6 m at the balcony. The two visible flues correspond to high groups around (1,5.9) and (12,1.9) near 16.8 m. The separate mapped west jog starts well behind the street, not at this low room."
+  },
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Chauncey_129_Joralemon_jeh.JPG",
+      "credit": "Jim.henderson",
+      "date": "2009-12-20",
+      "license": "CC0 1.0",
+      "size": [960, 1000],
+      "sha256": "8ab2405dfaa6bea1b0179177bc706b25217633a469f691380ff4a07ec703cbc7",
+      "observed": "Winter view across Joralemon. 129 over paired timber doors with arched lights and long black hardware. Two narrow lights under individual heads above the cove. The balcony curves around both ends. Three lights, lunette and roundels below the attic sash. Snow and branches obscure the west room and stoop."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Daniel_Chauncey_House_129_Joralemon_Street_from_east.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2013-02-03",
+      "license": "CC BY-SA 4.0",
+      "size": [500, 602],
+      "sha256": "4af209ca065471ab75139403fea3809493d0079545829916c28423960140068f",
+      "observed": "From the east. Tall neighbor on the right. Ten or so rises, solid cheeks above short iron guards and a low bowed fence around the basement. Narrow arch on the east return of the projecting low room, with a blind. A pair of swags under each projecting eave."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Daniel_Chauncey_House_129_Joralemon_Street_from_west.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2013-02-03",
+      "license": "CC BY-SA 4.0",
+      "size": [960, 1091],
+      "sha256": "0d2ad0bd003fab6600fc1e8ea828be319a2a8e1616099398272abbf9da64b596",
+      "observed": "From the west. Buff masonry over a pale rusticated base. Broad arch on the street face of the low room and a narrower one around its corner; two open groups of balusters in the parapet. Bracketed slate slopes behind a dark-edged gable and two high chimney caps. Used for the illustrated finish.",
+      "controlsPx": [
+        [177, 320],
+        [890, 383],
+        [948, 1002],
+        [115, 1016]
+      ],
+      "reading": "Rough wall-plane homography: estimated left and right eave backs at 10.60 m, then right and left feet at sidewalk grade, 12.873 m apart. The low room, tree and rails hide the left base. Peak reads (6.64,16.51) m; gable feet (3.56,12.91) and (9.76,12.94); door foot (6.40,1.83), head (6.43,4.62). Upper spring centres at x=2.08,6.07,7.22,11.18. Retain the common central axis and pair spacing rather than transfer the oblique lateral offset of projecting parts.",
+      "checks": "[model x, height, measured pixel x, y]. In order: apex, rake ends, door head and foot, right lower spring and crown, right upper spring, paired springs, attic sill, left upper spring and tie. Reprojecting onto the one plane gives median 10.54 px and max 13.96 px radial discrepancy. Not a camera calibration or independent validation; relief and the estimated corners both matter.",
+      "marks": [
+        [6.45, 16.4, 562, 65],
+        [3.4, 12.98, 395, 218],
+        [9.5, 12.98, 726, 252],
+        [6.45, 4.51, 556, 698],
+        [6.45, 1.78, 556, 880],
+        [10.94, 3.59, 829, 777],
+        [10.94, 4.58, 826, 709],
+        [10.94, 7.37, 818, 550],
+        [5.876, 7.867, 534, 506],
+        [7.024, 7.867, 600, 512],
+        [6.45, 13.05, 560, 230],
+        [1.98, 7.37, 294, 505],
+        [6.45, 14.78, 563, 144]
+      ]
+    }
+  ],
+  "caveats": "A reading of the 2009 and 2013 views, not a claim of current condition. Projection depths, side arch, joinery, lighting, carvings, metalwork, parapet and window units simplified or inferred. Stoop runs compressed to leave the mapped footway clear. No claim for hidden openings on the sides or rear; blank walls, rear slopes and valley lines interpolated. Ground slopes slightly across the frontage. No interior modeled."
+}

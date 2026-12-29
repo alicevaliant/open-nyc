@@ -528,6 +528,20 @@ references, not embedded images; individual links, fit limits and credits:
   (surveys/3002219.json). Shutters differ between views.
 - 607 Hudson Street: Tdorante10, 8 January 2019, Wikimedia Commons,
   CC BY-SA 4.0 (surveys/1011370.json).
+- 129 Joralemon Street: Jim.henderson, 20 December 2009, CC0; Beyond My Ken,
+  3 February 2013, two views, CC BY-SA 4.0 (surveys/3002221.json).
+- 58 Joralemon Street: Ehmorris, 28 February 2016, public domain; Autopilot,
+  5 February 2012, two views, CC BY-SA 3.0 (surveys/3002327.json).
+- 16 Grove Street: Beyond My Ken, 18 April 2015, CC BY-SA 4.0
+  (surveys/1009860.json).
+- Louis Armstrong House, 34-56 107th Street: Jim.henderson, 10 July 2011,
+  CC0; Joe Mabel, 20 March 2012, CC BY-SA 3.0 (surveys/4043494.json).
+- Alice Austen House: National Park Service, uploaded 14 January 2005,
+  public domain; Elisa.rolle, 13 October 2014, CC BY-SA 4.0
+  (surveys/5042188.json).
+Photographs above are on Wikimedia Commons unless otherwise noted.
+https://creativecommons.org/publicdomain/zero/1.0/
+https://creativecommons.org/licenses/by-sa/3.0/
 https://creativecommons.org/licenses/by-sa/4.0/
 The modeled details, especially concealed elevations and opening depths,
 are interpretations, not a record of present conditions.

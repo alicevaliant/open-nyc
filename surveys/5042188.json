@@ -1,0 +1,99 @@
+{
+  "bin": 5042188,
+  "address": "Alice Austen House Museum, Staten Island",
+  "bbl": "5028300049",
+  "tile": [4821, 6165],
+  "feature": 2404387810,
+  "ring": [
+    [-10996, 24300],
+    [-11018, 24265],
+    [-11038, 24277],
+    [-11034, 24284],
+    [-11047, 24292],
+    [-11039, 24304],
+    [-11027, 24297],
+    [-11022, 24304],
+    [-11017, 24302],
+    [-11016, 24304],
+    [-11018, 24308],
+    [-11017, 24310],
+    [-11014, 24310],
+    [-11012, 24309],
+    [-11012, 24311]
+  ],
+  "identity": "The city record has a name but no street number. The match is to the long harbor-facing roof and angled bay, not the second BIN on this lot. The dormers at unequal intervals, stacks near both ends, T plan and lower stone wing also register in the laser returns.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Alice_Austen_House.jpg",
+      "credit": "National Park Service",
+      "license": "Public domain per Commons",
+      "size": [592, 452],
+      "sha256": "ba4b99557d77926598dce63d4bc796110f3da1f1d6c900966ab1d7818c621772",
+      "uploaded": "2005-01-14",
+      "capture": "unknown",
+      "observed": "Northeast porch: left stair rail, climbing plants about the posts, scalloped valance and shuttered tall lights. Diamond glazing on the doors and dormers. Shallow flare to the eave; three widely spaced steep gables with pendants and pierced-looking bargeboards. Pale ridge cresting between two short dark brick stacks with buff pots.",
+      "dormersPx": [
+        [141, 250, 300],
+        [292, 239, 294],
+        [410, 228, 286]
+      ],
+      "stacksPx": [
+        [137, 219],
+        [475, 186]
+      ],
+      "reading": "Dormer marks are center x, peak y and sill y. With roof peaks at depth ~1.8 and stack caps at depth ~5.3, a rough pinhole fit places the shuttered lights at image x=101,279,411 near x=2,10.5,15.3 m at depth 1.9; a diamond door at 225 near 8.2. Dormer peaks within 6 px; the near right corner misses by ~32 px. End door, window and post spacing compressed to the available span."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Alice_Austen_House_01.JPG",
+      "credit": "Elisa.rolle",
+      "license": "CC BY-SA 4.0",
+      "size": [960, 642],
+      "sha256": "9a2b5ee0222b89d79355d57d5ab85e1059b41dc4cdc67537ad7227931b957926",
+      "date": "2014-10-13",
+      "observed": "Southwest court: three closer-spaced gables before the stone wing, square panes not diamonds, two box units in lower sashes. Splayed three-light bay under a shallow cap on paired brackets; each face has divided tall glazing below a two-pane transom. Lean-to has a diamond door, lamp and boarded opening. Two windows in the white rubble return. Under the branches two white dormer cheeks interrupt the shingles: the clearer one has square panes, the left light is largely obscured.",
+      "dormersPx": [
+        [742, 176, 267],
+        [541, 184, 270],
+        [380, 196, 271]
+      ],
+      "bayPx": [
+        [651, 313],
+        [730, 313],
+        [816, 318],
+        [730, 469]
+      ],
+      "reading": "Rough camera fit to gables, stack tip (815,64), bay center and eaves: central bay glazing ~0.8 by 2.35 m; stone sash centers at image x=107 and 268 near depths 16.4 and 13.2 m. Gable peak errors ~4–8 px. Right eave uncertain by ~22 px; not a rectified elevation. Wing dormer sills near (230,264) and (67,229) register to within ~17 px of the trial projection; nearby high laser clusters at depths 12.7 and 15.8."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT depths 0–8",
+    "frame": "Metres from ring[0] toward ring[1] along the 18.71 m porch eave. Depth d positive inland, normal to that edge. Class 2 ground median at 0<x<18.71, -4<d<-1. Heights relative to this lawn, drawn on the flat viewer grade.",
+    "ground": 6.35,
+    "groundCount": 29,
+    "groundP10P90": [6.296, 6.412],
+    "profile": [
+      [0, 2.74],
+      [2, 3.79],
+      [5.28, 6.76],
+      [9.1, 3.24]
+    ],
+    "porchDormers": [4, 11.12, 15.78],
+    "courtDormers": [1.8, 5.5, 9.2],
+    "validation": "Classes 1 and 17. Five folds by floor(x) modulo 5, least squares with soft-L1 scale 0.075 m. Predict each strip once. Fit h=a+b*d+c*max(0,d-2) on porch side and a+b*d on court side, independently. Profile rounds and joins at the ridge. Checks exclude dormer zones; not accuracy claims for small details.",
+    "porch": {
+      "mask": "0.3<x<18.5, 0.17<d<5.14. For 1.45<=d<=4.3 exclude x within 0.98 of 3.96, 11.15, 15.76.",
+      "count": 269,
+      "medianError": 0.086,
+      "withinHalfMetre": 261
+    },
+    "court": {
+      "mask": "0.18<x<14.9, 5.53<d<8.94. For d>=7.4 exclude x within 0.86 of 1.83, 5.5, 9.17, or 1.9 of 12.",
+      "count": 128,
+      "medianError": 0.079,
+      "withinHalfMetre": 126
+    },
+    "meshCheck": "In-sample vertical rays against the complete drawing before float32 packing, including stacks and dormers. All 945 class 1 or 17 points inside the map ring intersect. Median absolute height error 0.103 m; 833 within 0.5 m, 90th percentile 0.792 m. No perimeter or canopy filtering. The left roof verge overhangs the squared wall by 0.39 m to cover observed returns.",
+    "secondary": "In-sample checks only, classes 1 and 17. Lean-to 4.76-0.182d (x 4.5–8.75, d 9.25–11.2): median absolute residual 0.039 m on 25. Short cross gable 6.13-0.68|x-16.98| (x 15.25–18.7, d 7.55–10.6): 0.113 m on 45. Stone wing max(2.26, 5.02 minus 0.81 per m left of x=12 or 0.88 per m right) over x 8.7–15.25, d 10.5–17.35: 0.191 m on 187 but only 135 within 0.5 m; dormers and trees mix with roof. Stacks above the main ridge reach 8.40 and 8.29 m."
+  },
+  "caveats": "Two epochs, not a claim of current condition. Shrubs and the porch vines hide jambs, post bases and grade. Openings behind them, sill levels, glass, mouldings, roof valleys, wing dormer extents, number of pots and vegetation approximate. Footprint squared locally at the eaves and bay. Unseen end elevations and hidden cross gable left plain; isolated returns beyond the mapped ends not extended into another structure. No interior, garden reconstruction or inferred duplicate row of dormers."
+}

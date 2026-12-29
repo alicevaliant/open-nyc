@@ -59,6 +59,11 @@ function garden(...args) {
 }
 // Retain older shared camera links without advertising these as landmarks.
 export const unlisted = [
+  sidewalk('chauncey', '129 Joralemon Street', 795.288, 2330.468, 10.125, -23.4913, -0.68, 'Brooklyn'),
+  sidewalk('joralemon-58', '58 Joralemon Street', 547.474, 2265.796, 170.865, -18.6211, -0.68, 'Brooklyn'),
+  sidewalk('grove-16', '16 Grove Street', -147.567, -2057.955, 157.38, -17.7617, -0.68, 'Manhattan'),
+  sidewalk('armstrong-house', '34-56 107th Street', 12024.55, -4515.8, 335, -20.7984, -0.68, 'Queens'),
+  sidewalk('austen-house', 'Alice Austen House', -4974.2, 10976.62, 219, -6.8755, -0.68, 'Staten Island'),
   sidewalk('joralemon', '135 Joralemon Street', 824.198, 2327.821, 357.237, -18.4492, -0.68, 'Brooklyn'),
   sidewalk('carriage-house', '123 Joralemon Street', 774.763, 2317.563, 63.962, -19.1368, -0.68, 'Brooklyn'),
   sidewalk('abingdon', '607 Hudson Street', -159.584, -2608.324, 282.437, -14.0948, -0.68, 'Manhattan'),

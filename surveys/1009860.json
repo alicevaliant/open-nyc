@@ -1,0 +1,44 @@
+{
+  "bin": 1009860,
+  "address": "16 Grove Street, Manhattan",
+  "tile": [4823, 6158],
+  "feature": 2496656200,
+  "ring": [
+    [-309, -4523],
+    [-321, -4518],
+    [-311, -4492],
+    [-299, -4496]
+  ],
+  "photo": {
+    "url": "https://commons.wikimedia.org/wiki/File:16_Grove_Street.jpg",
+    "credit": "Beyond My Ken",
+    "date": "2015-04-18",
+    "license": "CC BY-SA 4.0",
+    "size": [500, 679],
+    "sha256": "52292c10aeb10d05c62d98ded6fa9715d63b7cac05ee0598814f6f22d3ee5de0",
+    "observed": "Looking southeast from Grove. Two barred basement lights in a white base, a break in the front ironwork at the vine. Two tall parlor sashes; dark shutters at left of the first and both sides of the second. At right a high white entablature, square pilasters, three transom lights, lamp, paneled wood leaf with metal foot, pot and iron-railed flight. Three six-over-six windows per floor above; raised lower sash at middle center, projecting unit at upper right. White flared lintels and thinner sills, stepped pale cornice with a dark lip. Bare stems fork over the red brick between the bays.",
+    "frontControlsPx": [[111, 56], [386, 60], [427, 635], [92, 640]],
+    "reading": "Planar rectification from estimated cap ends and obscured wall feet to 5.884 by 12.22 m. Boxes in source pixels [left,top,right,bottom], excluding projecting trim, bottom row first; last parlor box includes the transom. Centers from edge midpoints: 1.08/3.03, 1.11/3.04/4.95, 1.12/3.04/4.90, 1.15/3.04/4.93 m. Sills ~0.04, 2.26, 5.70, 9.01 m. Threshold ~1.57 m, door head ~3.69, transom head ~4.31, porch crown ~5.2, cornice foot ~11.16.",
+    "openingsPx": [
+      [131, 582, 179, 636], [242, 580, 289, 636],
+      [132, 414, 185, 514], [236, 412, 289, 511], [336, 406, 396, 548],
+      [137, 255, 185, 340], [234, 254, 284, 338], [329, 254, 378, 338],
+      [141, 122, 187, 189], [233, 122, 279, 189], [324, 123, 370, 189]
+    ],
+    "check": "Sill collinearity: at (233,513) between (128,516) and (295,512), (255,338) between (136,340) and (375,338), (256,190) between (143,190) and (364,190), vertical residuals 0.49, 1.01 and 0.00 px. Checks alignment, not scale or depth."
+  },
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT, levels 0–8",
+    "frame": "Metres from street left, x to street right, d inward normal. Class 2 median in 0 < x < 5.884, -3 < d < -1. The same sample left of x=3.9 gives 6.505; extending out to the carriageway would mix lower returns. Heights above this front sidewalk.",
+    "ground": 6.51,
+    "groundCount": 11,
+    "frontHeight": 12.22,
+    "slope": -0.11565,
+    "validation": "Class 1 only, 0.75 < x < width - 0.5, 0.6 < d < 12. Median pairwise depth slope for baselines >= 1 m, median intercept. Leave each of five equal depth bands out once (13/9/11/11/11 returns), then refit all. Absolute eave 18.731; rear corners ~10.76 and 10.71 above front sidewalk. Including class 17 in the same area gives slope -0.11464, absolute intercept 18.738 and 140/144 predictions within 0.5 m.",
+    "heldOut": 55,
+    "medianError": 0.025,
+    "maxError": 0.364,
+    "withinHalfMetre": 1
+  },
+  "caveats": "Not a current condition survey. Street sign masks part of the first shutter. Ornament profiles, pane colors, recesses, iron scrolls, branches and exact joins are interpretations. Six visible stair noses plus a threshold step; projection estimated from sparse returns (roughly 1.27 m high at d=-0.35, 0.68 at -1.1 and 0.11 at -1.75). Cap the right trim and steps at the party line rather than extrapolate projecting edges from the photo. No rear view: plain returns and roof finish. Five high class 1/17 points at x 5.68–5.87, d 8.99–10.01, heights 12.46–14.10 suggest a narrow stack; profile inferred, not part of the plane score. Other scattered high points near party walls and at mid-depth do not resolve separate structures. Viewer grade is flat."
+}

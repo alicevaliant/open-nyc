@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
 import { BufferGeometry, BufferAttribute } from 'three'
 import { Batch, buildLayers, decode } from '../src/tiles.js'
@@ -13,9 +13,19 @@ import { indexSurface } from '../src/surfaces.js'
 import house from '../surveys/3002219.json' with { type: 'json' }
 import carriage from '../surveys/3002222.json' with { type: 'json' }
 import hall from '../surveys/1011370.json' with { type: 'json' }
+import house3002221 from '../surveys/3002221.json' with { type: 'json' }
+import house3002327 from '../surveys/3002327.json' with { type: 'json' }
+import house1009860 from '../surveys/1009860.json' with { type: 'json' }
+import house4043494 from '../surveys/4043494.json' with { type: 'json' }
+import house5042188 from '../surveys/5042188.json' with { type: 'json' }
 
 const read = (path) => gunzipSync(readFileSync(new URL(`../public/${path}.gz`, import.meta.url)))
 const sites = new Map([
+  [house3002221, 'chauncey'],
+  [house3002327, 'joralemon-58'],
+  [house1009860, 'grove-16'],
+  [house4043494, 'armstrong-house'],
+  [house5042188, 'austen-house'],
   [house, 'joralemon'],
   [carriage, 'carriage-house'],
   [hall, 'abingdon'],
@@ -28,7 +38,7 @@ test('each new street study replaces exactly one matched map part, including on 
   for (const key of new Set([...sites.keys()].map((s) => s.tile.join(',')))) {
     const [x, y] = key.split(',').map(Number)
     const extra =
-      x === 4824 ? footprintIndex(JSON.parse(read(`records/bins/${x}-${y}`))).cells : undefined
+      existsSync(new URL(`../public/records/bins/${x}-${y}.gz`, import.meta.url)) ? footprintIndex(JSON.parse(read(`records/bins/${x}-${y}`))).cells : undefined
     const layers = decode(read(`harbor/14-${x}-${y}`))
     const batches = buildLayers(layers, x, y, tileMatcher(cells, x, y, extra), null, null, {
       study: studiesFor(key),
@@ -51,7 +61,9 @@ test('each new street study replaces exactly one matched map part, including on 
         const stop = unlisted.find((p) => p.walk === entry[1])
         const sample = indexSurface(position, original.subarray(split, end))
         assert.equal(sample(stop.x, stop.z, -2), -2)
-        assert.ok(count > 0 && end - split > 0 && end - split <= 36000)
+        // Eight dormers across three slopes, including the stone wing.
+        const budget = bin === 5042188 ? 14500 : 12000
+        assert.ok(count > 0 && end - split > 0 && end - split <= 3 * budget)
         for (const illustrated of [true, false, true]) {
           applySelection(g, null, null, illustrated)
           const expected = original.slice(first, end)
@@ -62,7 +74,7 @@ test('each new street study replaces exactly one matched map part, including on 
       }
     }
   }
-  assert.deepEqual(seen.sort(), [1011370, 3002219, 3002222])
+  assert.deepEqual(seen.sort(), [...sites.keys()].map((s) => s.bin).sort())
 })
 
 test('135 Joralemon: two dormers above the pitched roof, not a third floor; porch and stair stand clear', () => {
