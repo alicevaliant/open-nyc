@@ -1,0 +1,70 @@
+{
+  "bin": 3059187,
+  "tile": [
+    4825,
+    6161
+  ],
+  "feature": 2503513260,
+  "ring": [
+    [
+      4923,
+      7055
+    ],
+    [
+      4988,
+      7046
+    ],
+    [
+      4984,
+      7016
+    ],
+    [
+      4982,
+      7016
+    ],
+    [
+      4974,
+      6958
+    ],
+    [
+      4976,
+      6958
+    ],
+    [
+      4973,
+      6938
+    ],
+    [
+      4909,
+      6947
+    ]
+  ],
+  "bbl": "3021110045",
+  "address": "15 Hanson Place, Brooklyn",
+  "identity": "Hanson Place Central United Methodist Church, northwest corner of Hanson Place and Saint Felix Street. The NYC footprint row for BIN 3059187 itself gives 15 HANSON PL, 26.3 m and BBL 3021110045. Its long east wall steps in then out at the arcade, as does the map polygon. The named church POI falls inside, not in the adjacent tower. The photograph looks northwest from the southeast: the Hanson street sign, low corner shops, narrow front gable, long recessed side arcade, end projections and tower behind at left agree with this corner and the laser profile. The Commons camera location (40.685186, -73.976811, heading 315°) is approximate.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Hanson_Place_Central_United_Methodist_Church_Brooklyn_NY_assorted_photos_near_Fulton_Street_21_church.jpg",
+      "credit": "Tomwsulcer",
+      "date": "2013-02-19",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sha256": "e27fb1cc2764f1bd7af1486af9564ffa92183ab19b28242efa5f21d57b4c1aa8",
+      "size": [
+        895,
+        627
+      ],
+      "observed": "South gable with tall divided pointed light and raised stonework over a largely screened entrance. Brick with light horizontal courses. Four tall lights between projecting piers on Saint Felix, with larger blank arches at the ends, a high grille near the front, and a lower arcade with groups of three small round heads above the arches. A red door sits behind the forward side arch. Glazed shop bays with a dark canopy wrap the corner. Traffic, tree, street furniture and a sidewalk shed mask lower details."
+    }
+  ],
+  "fit": {
+    "frame": "Metres east along Hanson from the southwest corner, depth north. One ground ring with the jogs on Saint Felix at depths 13.7 and 40.2. Map height 27 m is for Geometry only.",
+    "roof": "USGS laser sample: median elevation 15.33 m from 249 class-2 returns in the union of x 0–30, depth −6 to −1 and x 30–35, depth 0–49. Heights relative to this grade. Nave 25.7 − 0.576 |x − 15|; 1,530 returns in x 8–21, depth 2–47, in-sample median absolute residual 0.10 m, 98.6% within 0.50 m. West aisle x 1–6, depth 6–38 median 11.05 m (302); east x 25–28 depth 14–39 median 10.49 m (210). Combined low roof at 10.95 plus rim. Rear east shoulder x 27–29 depth 42–47 median 13.49 m (23). Elevated projections x 23–24 depth 9–13 median 20.91 m (27) and x 23–25 depth 41–46 median 21.20 m (28), modeled with higher caps.",
+    "photo": "Approximate vertical-preserving perspective fit to fourteen controls including corner, both ends of the low east wall, ridge and shoulders. Pixels from upper left. Side buttress heads near (563,181), (625,205), (675,227): initial projected stations (583,184), (648,208), (704,228). Shortened projection and shifted 0.85 m toward Hanson to (564,183), (632,207), (689,227). Lower arcade crowns near (626,455), (692,462), (747,472), (796,475), projected near (618,450), (689,452), (747,453), (796,454); vertical agreement worsens toward the rear. Four repeated 6.375 m upper bays and four lower bays between the two footprint steps. Shop and forward arch share the first run."
+  },
+  "caveats": [
+    "Partial south and east elevations. Estimated profiles, trim, glazing, arcade depths and spacing; portal base, screened shop details and western end of front not resolved. No words, branding or temporary sidewalk shed. Hidden walls simplified; small roof changes and rear wing extent uncertain.",
+    "Photo dated 19 February 2013, uploaded 6 March 2013; the recorded clock time is not a reliable daylight indicator. Not a claim of present condition or simultaneous laser capture.",
+    "Only one exact ground polygon is replaced; neighboring tower and all other map parts remain generated. No existing authored storefront slots found for this BIN."
+  ]
+}

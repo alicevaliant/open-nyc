@@ -1501,6 +1501,38 @@ import { draw as house2000493 } from './house-2000493.js'
 import spec2000493 from '../surveys/2000493.json' with { type: 'json' }
 import { draw as house3337157 } from './house-3337157.js'
 import spec3337157 from '../surveys/3337157.json' with { type: 'json' }
+import { draw as house1001004 } from './house-1001004.js'
+import spec1001004 from '../surveys/1001004.json' with { type: 'json' }
+import { draw as house1007207 } from './house-1007207.js'
+import spec1007207 from '../surveys/1007207.json' with { type: 'json' }
+import { draw as house1015393 } from './house-1015393.js'
+import spec1015393 from '../surveys/1015393.json' with { type: 'json' }
+import { draw as house1017016 } from './house-1017016.js'
+import spec1017016 from '../surveys/1017016.json' with { type: 'json' }
+import { draw as house1035728 } from './house-1035728.js'
+import spec1035728 from '../surveys/1035728.json' with { type: 'json' }
+import { draw as house1057375 } from './house-1057375.js'
+import spec1057375 from '../surveys/1057375.json' with { type: 'json' }
+import { draw as house1079153 } from './house-1079153.js'
+import spec1079153 from '../surveys/1079153.json' with { type: 'json' }
+import { draw as house1080959 } from './house-1080959.js'
+import spec1080959 from '../surveys/1080959.json' with { type: 'json' }
+import { draw as house2012406 } from './house-2012406.js'
+import spec2012406 from '../surveys/2012406.json' with { type: 'json' }
+import { draw as house2013545 } from './house-2013545.js'
+import spec2013545 from '../surveys/2013545.json' with { type: 'json' }
+import { draw as house2082433 } from './house-2082433.js'
+import spec2082433 from '../surveys/2082433.json' with { type: 'json' }
+import { draw as house3001084 } from './house-3001084.js'
+import spec3001084 from '../surveys/3001084.json' with { type: 'json' }
+import { draw as house3057479 } from './house-3057479.js'
+import spec3057479 from '../surveys/3057479.json' with { type: 'json' }
+import { draw as house3059187 } from './house-3059187.js'
+import spec3059187 from '../surveys/3059187.json' with { type: 'json' }
+import { draw as house3396582 } from './house-3396582.js'
+import spec3396582 from '../surveys/3396582.json' with { type: 'json' }
+import { draw as house4005016 } from './house-4005016.js'
+import spec4005016 from '../surveys/4005016.json' with { type: 'json' }
 import { draw as joralemon } from './joralemon.js'
 import joralemonSpec from '../surveys/3002219.json' with { type: 'json' }
 import { draw as carriage } from './carriage.js'
@@ -2331,6 +2363,22 @@ const individual = [
   [spec1081886, house1081886],
   [spec2000493, house2000493],
   [spec3337157, house3337157],
+  [spec1001004, house1001004],
+  [spec1007207, house1007207],
+  [spec1015393, house1015393],
+  [spec1017016, house1017016],
+  [spec1035728, house1035728],
+  [spec1057375, house1057375],
+  [spec1079153, house1079153],
+  [spec1080959, house1080959],
+  [spec2012406, house2012406],
+  [spec2013545, house2013545],
+  [spec2082433, house2082433],
+  [spec3001084, house3001084],
+  [spec3057479, house3057479],
+  [spec3059187, house3059187],
+  [spec3396582, house3396582],
+  [spec4005016, house4005016],
   [spec3002221, house3002221],
   [spec3002327, house3002327],
   [spec1009860, house1009860],
@@ -2373,6 +2421,11 @@ const openings = new Map([fifth, hudson].map((site) => [site.tile, openingStudy(
 // Only hide the recorded copy in Illustrated; leave other parts of the BIN alone.
 const buffersByTile = new Map()
 for (const [tile, bin, feature, height, ring] of [
+  ['4823,6160', 1079153, 3112909522, 92, [[3595,-57],[3583,-64],[3593,-64],[3611,-53],[3594,-24],[3580,-33],[3595,-57]]],
+  ['4833,6152', 2082433, 2848294240, 10, [[4120,1469],[4116,1451],[4157,1440],[4160,1451],[4160,1459],[4120,1469]]],
+  ['4823,6165', 3396582, 2485651250, 22, [[4154,899],[4156,900],[4158,897],[4160,899],[4160,918],[4153,913],[4149,914],[4145,911],[4154,899]]],
+  ['4823,6165', 3396582, 2485651250, 22, [[4160,924],[4160,994],[4160,1010],[4140,1035],[4094,999],[4122,964],[4126,967],[4136,954],[4134,953],[4139,947],[4136,945],[4144,936],[4146,938],[4150,932],[4152,934],[4160,924]]],
+  ['4827,6157', 4005016, 2805997260, 28, [[11,3134],[-64,3243],[-64,3137],[-38,3099],[11,3134]]],
   ['4824,6159', 1001674, 2862750682, 165, [[-6,3635],[52,3672],[-58,3847],[-64,3843],[-64,3803],[18,3674],[-16,3652],[-6,3635]]],
   ['4824,6159', 1001905, 33633700, 30, [[-54,3221],[-50,3215],[-64,3206],[-64,3188],[-59,3179],[37,3236],[18,3265],[-54,3221]]],
   ['4825,6156', 1036082, 1461172232, 215, [[1781,4125],[1844,4160],[1690,4160],[1687,4159],[1720,4099],[1778,4131],[1781,4125]]],

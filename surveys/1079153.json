@@ -1,0 +1,149 @@
+{
+  "bin": 1079153,
+  "tile": [
+    4823,
+    6159
+  ],
+  "feature": 3112909460,
+  "ring": [
+    [
+      -502,
+      -24
+    ],
+    [
+      -485,
+      -53
+    ],
+    [
+      -514,
+      -70
+    ],
+    [
+      -517,
+      -66
+    ],
+    [
+      -501,
+      -57
+    ],
+    [
+      -516,
+      -33
+    ]
+  ],
+  "bbl": 1001357504,
+  "address": "80 Chambers Street, Manhattan",
+  "identity": "City record BIN 1079153, BBL 1001357504, is indexed at 80 Chambers Street (28 floors, 109.1 m for the building). Its eastern end runs from about [-502,-26] to [-485,-55] in map units. The Commons caption identifies the building and the westward view past Tweed Courthouse. The narrow Broadway wall, its lower terrace and the taller part set back behind it agree with the east end of this multipart outline; the photograph is not of the long Chambers side. Feature 3112909460 contains two separate 92 m polygons. Only its larger ground polygon carries this 15.21 m street edge.",
+  "bufferCopy": {
+    "bin": 1079153,
+    "tile": [
+      4823,
+      6160
+    ],
+    "feature": 3112909522,
+    "ring": [
+      [
+        -516,
+        -33
+      ],
+      [
+        -502,
+        -24
+      ],
+      [
+        -485,
+        -53
+      ],
+      [
+        -503,
+        -64
+      ],
+      [
+        -513,
+        -64
+      ],
+      [
+        -501,
+        -57
+      ]
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Tower270.jpg",
+      "credit": "Americasroof, English Wikipedia, via Wikimedia Commons",
+      "date": "2007-11",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        500,
+        777
+      ],
+      "sha256": "8e4be52134b495d6c26cd0f37183f5e828a7793977615aad2c749a7de69eba97",
+      "observed": "Pale narrow upper wall below a dark lip and light coping with trees behind its right half. Eighteen tiers at least partly visible. Each clear row has two runs of four tall openings, a wider central pier, horizontal meeting rails, light jambs and sill shadows broken at centre. Lower left openings disappear behind a portico and foliage. The wall behind the trees is set back and has a different rhythm."
+    }
+  ],
+  "fit": {
+    "terrace": 75.8,
+    "cap": 76.24,
+    "centres": [
+      1.99,
+      3.48,
+      4.97,
+      6.46,
+      8.76,
+      10.25,
+      11.74,
+      13.23
+    ],
+    "first": 73.66,
+    "step": 3.222,
+    "rows": 18,
+    "scope": "Broadway upper elevation only. Metres from street left; first is the upper opening centre above grade, step downward. The two pixel controls for the coping are (283,186) and (409,182). Opening size about 1.04 × 1.90 m.",
+    "laser": {
+      "source": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NY_NewYorkCity/",
+      "credit": "USGS 3DEP, NY_NewYorkCity EPT",
+      "ground": "Median elevation 10.895 m from 48 class-2 returns 0.2–6 m outside the 15.21 m front; 10th–90th percentile 10.83–10.98. Model grade level at -0.68 m.",
+      "deck": "1 m inset from each end, 1–5 m behind the front: 161 returns, median elevation 86.70 m, median absolute deviation 0.09 m, 74% within 0.50 m. Depth strips of 1 m: n=37/41/45/38; median absolute differences from remaining strips’ median 0.10/0.15/0.135/0.05 m. Deck 75.8 m above grade, not the nominal 92 m. Several elevated returns up to 90.34 m near the planted edge, not a continuous roof.",
+      "return": "Narrow northern return 13.45–14.9 m along and 6–14 m back: 30 of 141 at 86–87.5 m, 103 below 86 m; carry deck across as an inference. Exclude much higher adjacent stack beyond main terrace."
+    },
+    "projection": {
+      "rowPixels": [
+        205.5,
+        232.5,
+        260,
+        287.5,
+        315.5,
+        343.5,
+        372,
+        401,
+        429.5,
+        459,
+        489.5,
+        520,
+        550.5,
+        581,
+        612,
+        644,
+        675,
+        707
+      ],
+      "topRowX": [
+        299.5,
+        312,
+        324.5,
+        337,
+        356,
+        368.5,
+        381,
+        393.5
+      ],
+      "method": "Approximate planar check of packed pane centres. d = 76.24 minus height; u = 346 + (8.28(x − width/2) + 0.044d)/(1 − 0.001623d); v = 184 + 8.28d/(1 − 0.001623d) − (0.028 − 0.0004d)(u − 346). Corrected the horizontal drift at the lower rows on overlay. Mean row positions withheld for tiers 3, 6, 12, 15 and 17 from the top agree within 0.6 px vertically. Scale assumes approximately frontal viewing; no absolute camera solution."
+    },
+    "buffer": "On 4823/6160, 3112909522 repeats the same four corners including both front endpoints and the same 92 m height; two intersections with z = -64 agree with clipping to within one grid unit. Suppress this exact duplicate in Illustrated only."
+  },
+  "caveats": [
+    "Partial elevation, not the tower. The generated ground and lower bays, both returns and all other mapped parts are not photographic fits. The separate small 3112909460 polygon, 101–113 m rear massing and higher roof parts remain map geometry; their heights may not align with the measured terrace.",
+    "Hidden panes repeat the clear rhythm. Coping height, reveals, jamb widths and glazing colours estimated. No terrace planting, signage or entrances reconstructed.",
+    "The photographer gives November 2007. 9 November is the original upload, not a verified capture day; Commons transfer 18 September 2010. Laser and map data are not assumed simultaneous."
+  ]
+}

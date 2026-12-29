@@ -766,6 +766,22 @@ import house1048696 from '../surveys/1048696.json' with { type: 'json' }
 import house1081886 from '../surveys/1081886.json' with { type: 'json' }
 import house2000493 from '../surveys/2000493.json' with { type: 'json' }
 import house3337157 from '../surveys/3337157.json' with { type: 'json' }
+import house1001004 from '../surveys/1001004.json' with { type: 'json' }
+import house1007207 from '../surveys/1007207.json' with { type: 'json' }
+import house1015393 from '../surveys/1015393.json' with { type: 'json' }
+import house1017016 from '../surveys/1017016.json' with { type: 'json' }
+import house1035728 from '../surveys/1035728.json' with { type: 'json' }
+import house1057375 from '../surveys/1057375.json' with { type: 'json' }
+import house1079153 from '../surveys/1079153.json' with { type: 'json' }
+import house1080959 from '../surveys/1080959.json' with { type: 'json' }
+import house2012406 from '../surveys/2012406.json' with { type: 'json' }
+import house2013545 from '../surveys/2013545.json' with { type: 'json' }
+import house2082433 from '../surveys/2082433.json' with { type: 'json' }
+import house3001084 from '../surveys/3001084.json' with { type: 'json' }
+import house3057479 from '../surveys/3057479.json' with { type: 'json' }
+import house3059187 from '../surveys/3059187.json' with { type: 'json' }
+import house3396582 from '../surveys/3396582.json' with { type: 'json' }
+import house4005016 from '../surveys/4005016.json' with { type: 'json' }
 import house3002221 from '../surveys/3002221.json' with { type: 'json' }
 import house3002327 from '../surveys/3002327.json' with { type: 'json' }
 import house1009860 from '../surveys/1009860.json' with { type: 'json' }
@@ -797,6 +813,10 @@ import woodrow from '../surveys/5079725.json' with { type: 'json' }
 const read = (path) => gunzipSync(readFileSync(new URL(`../public/${path}.gz`, import.meta.url)))
 // Keys identify the neighboring tile and the repeated BIN, not the owner tile.
 const bufferCounts = new Map([
+  ['4823,6160/1079153', 1],
+  ['4833,6152/2082433', 1],
+  ['4823,6165/3396582', 2],
+  ['4827,6157/4005016', 1],
   ['4824,6159/1001674', 1],
   ['4824,6159/1001905', 1],
   ['4825,6156/1036082', 1],
@@ -1613,6 +1633,22 @@ const sites = new Map([
   [house1081886, 'bin-1081886'],
   [house2000493, 'bin-2000493'],
   [house3337157, 'bin-3337157'],
+  [house1001004, 'bin-1001004'],
+  [house1007207, 'bin-1007207'],
+  [house1015393, 'bin-1015393'],
+  [house1017016, 'bin-1017016'],
+  [house1035728, 'bin-1035728'],
+  [house1057375, 'bin-1057375'],
+  [house1079153, 'bin-1079153'],
+  [house1080959, 'bin-1080959'],
+  [house2012406, 'bin-2012406'],
+  [house2013545, 'bin-2013545'],
+  [house2082433, 'bin-2082433'],
+  [house3001084, 'bin-3001084'],
+  [house3057479, 'bin-3057479'],
+  [house3059187, 'bin-3059187'],
+  [house3396582, 'bin-3396582'],
+  [house4005016, 'bin-4005016'],
   [house3002221, 'chauncey'],
   [house3002327, 'joralemon-58'],
   [house1009860, 'grove-16'],

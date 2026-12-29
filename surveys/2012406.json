@@ -1,0 +1,118 @@
+{
+  "bin": 2012406,
+  "tile": [
+    4829,
+    6151
+  ],
+  "feature": 2760407590,
+  "ring": [
+    [
+      21769,
+      -33731
+    ],
+    [
+      21791,
+      -33691
+    ],
+    [
+      21798,
+      -33695
+    ],
+    [
+      21800,
+      -33691
+    ],
+    [
+      21845,
+      -33716
+    ],
+    [
+      21848,
+      -33709
+    ],
+    [
+      21860,
+      -33716
+    ],
+    [
+      21859,
+      -33717
+    ],
+    [
+      21875,
+      -33727
+    ],
+    [
+      21880,
+      -33733
+    ],
+    [
+      21872,
+      -33747
+    ],
+    [
+      21878,
+      -33750
+    ],
+    [
+      21864,
+      -33774
+    ],
+    [
+      21860,
+      -33772
+    ],
+    [
+      21858,
+      -33777
+    ],
+    [
+      21835,
+      -33764
+    ],
+    [
+      21834,
+      -33766
+    ],
+    [
+      21822,
+      -33759
+    ],
+    [
+      21825,
+      -33754
+    ],
+    [
+      21786,
+      -33733
+    ],
+    [
+      21783,
+      -33739
+    ]
+  ],
+  "bbl": 2030840001,
+  "address": "664A Grote Street, Bronx",
+  "identity": "BIN 2012406 on BBL 2030840001 carries 664A GROTE ST in the city record. The Commons caption names St. Martin of Tours Church. The photograph shows GROTE and E 182 ST on the same post. The tile places that junction off the left end of this 20.66 m southwest frontage. The tall return on the left and isolated high point at the right front corner agree with the scan. The nominated ring is the only mapped building part for this BIN.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:St.Martin_of_Tours_Bronx.JPG",
+      "credit": "TheBronxNYC",
+      "date": "2011-02-22",
+      "license": "CC BY-SA 3.0 Unported",
+      "sha256": "d6e8ca4217d326bf027e635b37fa0105d5498fb7ddbcad7fc64796f4e5d9b713",
+      "size": [
+        960,
+        720
+      ],
+      "observed": "Oblique front and left return. Brick gable with pale cross and a large dark round light in a wide stone ring. A relief group stands above the flat portico with five openings. Tower at right has three slender slit windows, louvres in three vertical fields within a lighter frame and a cross. Five tall rectangular lights readable on the return; branches cover part of the front, fence and snow obscure the threshold."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity laser returns; elevations and local dimensions in metres. x from the left corner and d inward along the perpendicular to the first ring edge.",
+    "ground": "Class 2 in x 0\u201320, d \u22125\u20130: 86 returns, median 31.585; left and right halves 32.01 and 31.395. Heights use the combined median and the viewer\u2019s flat \u22120.68 street deck.",
+    "roof": "Nave x 7\u201318, d 9\u201333: 671 returns. Elevation 47.49 \u2212 0.414 |x \u2212 12.9| gives 0.069 m median absolute residual, 99.4% within 0.30 m in sample. Eaves about 13.14 m above grade. Aisle x 4\u20136, d 8\u201335 median 36.73. Porch x 10\u201316, d 0.5\u20132.5 median 35.22. Tower x 17\u201321, d 0\u20134 above elevation 51: 41 returns, median 52.88. Rear x 9\u201315, d 42\u201346 median 38.82. Reduced rear profile, no extra tower ring.",
+    "projection": "Approximate pinhole fit using porch, shaft, belfry, gable and return corners. Camera x \u22126.44, d \u221237 (search bound), height 0.90 relative to church grade, 23.37\u00b0 toward the right from inward normal, tilt up 12.18\u00b0, f 1243 px, principal point [480,360]. Added the distant nave corner to constrain foreshortening; moved the rose from nominal centreline to x 12.73 and used actual gable setback. Observed \u2192 projected pixels from top left: rose centre [521,373] \u2192 [522,373], ring top [521,306] \u2192 [523,306], slits [721,235], [724,345], [728,476] \u2192 [719,235], [724,344], [730,477], cross tip [684,9] \u2192 [682,8]. Return heads near u 193,216,242,269,305; sixth near corner inferred. Not metric calibration: left base misses by about 26 px."
+  },
+  "caveats": "Photo date per creator, uploaded 26 February 2011. No claim of current condition. Door pairs, clerestory divisions, glazing pattern, sculpture silhouettes, cross height and belfry returns simplified or inferred. No fence, inscription or sculptural detail. Unseen walls plain; rear steps and end of ridge approximate. No change to surrounding buildings."
+}

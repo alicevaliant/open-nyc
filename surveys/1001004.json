@@ -1,0 +1,121 @@
+{
+  "bin": 1001004,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 2742784782,
+  "ring": [
+    [
+      -921,
+      1915
+    ],
+    [
+      -842,
+      1974
+    ],
+    [
+      -836,
+      1966
+    ],
+    [
+      -828,
+      1972
+    ],
+    [
+      -768,
+      1893
+    ],
+    [
+      -777,
+      1886
+    ],
+    [
+      -772,
+      1879
+    ],
+    [
+      -850,
+      1819
+    ],
+    [
+      -856,
+      1827
+    ],
+    [
+      -865,
+      1821
+    ],
+    [
+      -924,
+      1901
+    ],
+    [
+      -915,
+      1907
+    ]
+  ],
+  "bbl": 1000400003,
+  "address": "60 Wall Street, Manhattan",
+  "identity": "Address 60 inside the 205 m cross-shaped tower, on the lot between Wall and Pine just east of William. The Commons description identifies 60 Wall Street; the near-square shaft and distinctive stair-step corners match this part, not the broad 25 m base. First edge faces Wall Street. The symmetric high crop does not fix which outside corner is nearest.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:60_Wall_Street_building.jpg",
+      "credit": "Mike Roberts",
+      "date": "2007-01-04",
+      "license": "CC BY 2.0",
+      "size": [
+        500,
+        752
+      ],
+      "sha256": "38418388bda8fc49b60c4673a291f63bedab71e0e644d6b0c66ccaaf1a55e5b7",
+      "observed": "Corner view looking steeply up past a dark rounded cornice. Blue curtain grid, glass ribbons alternating with pale double courses turning around the deep corner notches. Above the ribbons are six clear tiers on paired faceted shafts, pale flared heads and a dark slot below the pale double-lipped roof. A row of little dark diagonals interrupts the central grid. Foot and roof surface invisible."
+    }
+  ],
+  "fit": {
+    "shoulder": 205.48,
+    "change": 161,
+    "pitch": 4.36,
+    "laser": "USGS, metres. Axes from first ring vertex, (0.8,0.6) along Wall and (-0.6,0.8) out. Class 2 on 0–45 along and 5–17 out: 414 points, median 6.34 (P10–90 5.91–6.73). Within 5–40 along and the first 1.8 m inward, 59 returns over 200 elevation have median 211.82 (P10–90 211.76–211.99). Difference 205.48 sets the outer lip only. Inward 2–5 m the 131 high returns have median 216.59. At 12–33 along and 17–37 inward, median 229.36 on 775 high returns. The roof rises behind the lip; this is not a single-level fit.",
+    "controlsPx": {
+      "corniceFromNearLeftViaNotchToRightThenFarLeft": [
+        [
+          234,
+          84
+        ],
+        [
+          259,
+          104
+        ],
+        [
+          282,
+          83
+        ],
+        [
+          22,
+          290
+        ]
+      ],
+      "lightBandYatX300": [
+        241,
+        258,
+        277,
+        296,
+        316,
+        338,
+        360,
+        381,
+        406,
+        430,
+        455,
+        480
+      ]
+    },
+    "projection": "Approximate pinhole fit to the corner as a symmetric cross: 44.6 m outer edge, 4.5 m return; focal 1586 px estimated from 50 mm EXIF and portrait D50 frame. In the two horizontal wall axes l,r, rim corners (0,-4.5),(0,0),(4.5,0),(-44.6,-4.5) offset by (1.36,-1.36); rim 204 m over eye. For the ribbons project l=4.87 at heights 159.52 minus pitch times row and intersect x=300. Joint camera fit (offset 0.79, depth 79.70 m, elevation 1.03638, azimuth 0.81115, roll 0.01557 radians). Raising the break from 159 to 161 and increasing pitch 4.28 to 4.36 lowers maximum vertical residual from 5.5 to 3.6 px; median absolute 1.73 px. The outer end of the first 10.45 m ribbon projects near (355,294), close to the visible change into gridded glass. Fitted controls, not independent accuracy. The next corner projects near (287,233), about 7 pixels left of the photograph."
+  },
+  "caveats": [
+    "Only the 205 m shaft is replaced. The 25 m base, all eight 225 m extrusions and 227 m centre remain generated. Their stepped profile above the cornice does not reproduce the laser slope. No entrance or ground-floor claim.",
+    "The 2007 photograph was uploaded in 2008. Symmetry, colours, projections and the spacing of the finer lights are inferred. The image shows parts of two elevations; the module is carried around the tower and down through unseen lower floors. Shaft tiers and little diagonals are simplified, not a count of occupied floors.",
+    "Thin rails can alias when seen far overhead. The opposite Wall Street view shows both walls and the corner, with part of the lower tower screened by the generated base."
+  ]
+}

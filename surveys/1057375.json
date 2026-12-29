@@ -1,0 +1,55 @@
+{
+  "bin": 1057375,
+  "tile": [
+    4825,
+    6154
+  ],
+  "feature": 2711676230,
+  "ring": [
+    [
+      7097,
+      -23157
+    ],
+    [
+      7112,
+      -23149
+    ],
+    [
+      7133,
+      -23187
+    ],
+    [
+      7118,
+      -23195
+    ]
+  ],
+  "bbl": 1018960052,
+  "address": "633 West 115th Street, Manhattan",
+  "identity": "NYC building record 1057375, BBL 1018960052: 633 W 115 ST, 3 floors, 14.9 m. On the north side between 635 (1057374) and 629 (1057376). The Commons description names the Korean Methodist Church and Institute in Manhattan, consistent with the Korean notice and door number. The photo GPS falls roughly 59 m east-southeast of the portal and was not used to locate the door. The short southeast end faces West 115th and has the raised landing returns. One mapped part; no upper or service parts suppressed.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Korean_Methodist_Church_and_Institute.jpg",
+      "credit": "Mx. Granger",
+      "license": "CC0 1.0",
+      "date": "2015-12-19",
+      "sha256": "9846451352c944797d80ed7f304ff2bd242665705c20ebb38d82b33fc8f57a17",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Entrance only. Pale jointed uprights and a moulded round head with a ribbed keystone against yellow brick. A dark fan with gold radial slivers above a stepped green lintel. A narrow mint door with raised field, curved top trim and a handle at right; flanking pilasters and narrow dark side lights. The door bears stylized numerals read as 633. Iron rails flank a raised landing. Part of a different, dark arch at left."
+    }
+  ],
+  "fit": {
+    "scope": "Portal and stoop study; sloping roof sections. Upper and adjacent openings remain procedural, not observations.",
+    "source": "USGS NY_NewYorkCity laser returns. Metres, x from street left, d into the lot normal to the 7.694 m frontage. Original tile outline retained; city front about 0.8 m farther back.",
+    "grade": "Class 2, 0<x<7.7 and -5<=d<−2: 6 points, median 29.335 m. Flattened to sidewalk −0.68. At 0<x<2.6 and −1.22<d<0, nine returns between 29 and 30 m have median 29.72 m. Use 0.39 m landing. Low returns beyond x=3 suggest a stairwell, not modelled.",
+    "roof": "For 1<x<6.7, fit height above grade by least squares on classes 1 and 17, withholding (floor(x)+2 floor(d)) mod 5 = 0. For 0.2<d<12.4: 147 fit, 41 held, y=14.7725−0.04538d, median absolute error 0.045 m; all within 0.5 m. For 13<d<19.3: 78 fit, 18 held, y=5.2844−0.03274d, median absolute error 0.040 m; all within 0.08 m. Both levels sampled in the transition, so place break at d=12.7. The map height of 15 m over the full depth misses the lower rear.",
+    "portal": "Infer centre x=1.49 from the raised strip and adjoining arch at left; 2.52 m outer width and three risers estimated. Two approximate image planes about u=273, spring v=202 at 3.05 m. Outer jambs u=92/454, landing v=583; inner door u=206/341, foot v=547. Approximate 143 and 130 px/m respectively; depths inferred.",
+    "controls": "Top-left origin. Outer joints read v=310,382,456,531; adjusted model y=2.295,1.79,1.28,0.75 projects to 310,382,455,531. Ring apex v=26 vs projected 22. Inset fan crown v=101 vs projected 101, door field top and bottom v=288/408 vs projected 288/409. Relative checks of the fitted planes, not a camera solution."
+  },
+  "caveats": [
+    "Commons dates the entrance photo to 19 December 2015; EXIF digitizing time instead says 8 December 2002. The address rests on the captioned institution, door reading and municipal record, not GPS. The arch at left is outside the fit.",
+    "Portal offset, trim relief, depth, fan divisions and ironwork are approximate. Notices, text and lamps omitted. Upper facade, sides and rear not photo-fitted; no basement excavation. Laser and photograph need not be contemporary."
+  ]
+}

@@ -1,0 +1,204 @@
+{
+  "bin": 3396582,
+  "tile": [
+    4824,
+    6165
+  ],
+  "feature": 2490849020,
+  "ring": [
+    [
+      127,
+      21429
+    ],
+    [
+      62,
+      21377
+    ],
+    [
+      60,
+      21380
+    ],
+    [
+      58,
+      21379
+    ],
+    [
+      49,
+      21391
+    ],
+    [
+      53,
+      21394
+    ],
+    [
+      57,
+      21393
+    ],
+    [
+      67,
+      21401
+    ],
+    [
+      56,
+      21414
+    ],
+    [
+      54,
+      21412
+    ],
+    [
+      50,
+      21418
+    ],
+    [
+      48,
+      21416
+    ],
+    [
+      40,
+      21425
+    ],
+    [
+      43,
+      21427
+    ],
+    [
+      38,
+      21433
+    ],
+    [
+      40,
+      21434
+    ],
+    [
+      30,
+      21447
+    ],
+    [
+      26,
+      21444
+    ],
+    [
+      -2,
+      21479
+    ],
+    [
+      44,
+      21515
+    ],
+    [
+      71,
+      21480
+    ],
+    [
+      64,
+      21474
+    ],
+    [
+      74,
+      21461
+    ],
+    [
+      79,
+      21465
+    ],
+    [
+      83,
+      21459
+    ],
+    [
+      86,
+      21461
+    ],
+    [
+      93,
+      21452
+    ],
+    [
+      90,
+      21450
+    ],
+    [
+      95,
+      21444
+    ],
+    [
+      91,
+      21440
+    ],
+    [
+      101,
+      21428
+    ],
+    [
+      105,
+      21431
+    ],
+    [
+      100,
+      21437
+    ],
+    [
+      111,
+      21445
+    ],
+    [
+      118,
+      21436
+    ],
+    [
+      120,
+      21438
+    ]
+  ],
+  "bbl": 3057530001,
+  "address": "65th Street, Brooklyn",
+  "identity": "Basilica of Regina Pacis. City BIN 3396582, BBL 3057530001; no street number in the record. The same-name map POI at tile coordinates 62,966 lies inside this footprint, 24.4 m behind the long 65th Street face. The caption names both church and street. The tall left tower and smaller central peak are independently present in the later laser sample.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Basilica_Regina_Pacis_Shrine.jpg",
+      "credit": "Roger from Sarasota, Florida, U.S.A.",
+      "date": "1969-08-02",
+      "license": "CC BY-SA 2.0",
+      "sha256": "d9587dfc0bb86076a285c1b16dcf29510ebdb10e43c1a83f368556612d387100",
+      "size": [
+        499,
+        750
+      ],
+      "observed": "Across 65th Street from the left: one stepped campanile with open round heads, balustrades and a cross. Broad stair with dark rails up to three doors between two lower lights. Upper rose with radial tracery, flanking arched windows, pilasters, shallow gable and raised central niche. Side doorway below the tower; right end cropped. Vehicles obscure some of the stair.",
+      "wallPx": [
+        [
+          186,
+          366
+        ],
+        [
+          381,
+          290
+        ],
+        [
+          390,
+          707
+        ],
+        [
+          185,
+          698
+        ]
+      ],
+      "rosePx": [
+        278,
+        421
+      ]
+    }
+  ],
+  "fit": {
+    "source": "USGS New York City laser returns in metres. Local x from left to right on the first edge, z positive toward 65th Street. Class 2 median 21.74 m (21 points at 0<x<38, 3<z<25). 126 samples inside the outline, 110 above elevation 30 m. Use heights above local grade, placed on the simulated -0.68 m walk.",
+    "nave": "23 returns at 9.6<x<27.1, -34<z<-8 and elevation above 37 m. Least squares height 21.375 minus 0.574 times distance from x=18.7. Built ridge 21.38 m, eaves 16.27 m, median absolute residual 0.043 m on those same returns, not a holdout.",
+    "peaks": "At x=0–7, z=-5.5 to 1, returns cluster near 18.2, 25–26, 30.5, 33.6, 39 and 43 m; three highest at 42.9–43.2 m. Central raised gable at x=16–22, z=-4 to 1: five returns at 24.6–25.5 m. Sparse lower roof approximated at 9.9 m.",
+    "projection": "Map the photo quad to x=9.5–27.6 m, y=18.5 to 0 m (estimated grade and eave anchors). Back-projected rose center (276,422) vs (278,421), top (276,388) vs (279,386); facing outer main doors (237,617) and (317,613) vs (236,620) and (317,610). Raised gable peak projects to (275,199) vs (270,201). Not a fit of projecting depths.",
+    "seam": "Tile 4823/6165 repeats the portion west of global x=64 as two rings of feature 2485651250. Same BIN, height 22 and original vertices away from the clip line. Four crossing z values 21378.60, 21398.60, 21404.55, 21489.07 agree within one grid unit with 21379, 21398, 21404, 21490. Only those exact duplicates suppressed in Illustrated; no distinct upper or service part in the match."
+  },
+  "caveats": [
+    "Historical elevation, not a verified present-day finish. Caption gives 1951 dedication; the city record reports 1931 on the lot. Commons dates the photo to 1969, scanner metadata to 2010. Flickr camera pin is over 100 m from the frontage; not used for projection.",
+    "Later heights support the distinctive silhouette, not survival of individual details. Stair run, side portals, repeated tower faces, tracery and stone colors are estimates. Niche sculpture omitted. Rear roof transitions, side elevations and lower wings simplified; no interiors."
+  ]
+}

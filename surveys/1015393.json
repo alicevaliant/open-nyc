@@ -1,0 +1,136 @@
+{
+  "bin": 1015393,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 58896440,
+  "ring": [
+    [
+      2078,
+      -5785
+    ],
+    [
+      2108,
+      -5839
+    ],
+    [
+      2057,
+      -5867
+    ],
+    [
+      2050,
+      -5856
+    ],
+    [
+      2040,
+      -5862
+    ],
+    [
+      2043,
+      -5867
+    ],
+    [
+      2013,
+      -5884
+    ],
+    [
+      1988,
+      -5839
+    ],
+    [
+      2009,
+      -5828
+    ],
+    [
+      2007,
+      -5825
+    ]
+  ],
+  "bbl": 1008180041,
+  "address": "110–112 Fifth Avenue (1 West 16th Street), Manhattan",
+  "identity": "City record 1 W 16 ST, BIN 1015393, BBL 1008180041, eleven floors, 1890. The 110 Fifth caption, view north, shorter right wall and long left wall returning west identify the northwest corner. The higher, pale wall at photo right belongs to the next building. Only one matched ground polygon.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:110_5th_Av_cloudy_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2017-02-14",
+      "license": "CC BY-SA 4.0",
+      "sha256": "ebca36ac89accae2fa446d51361781c1e29b1482ab2ace8dd739acaa23bd5f42",
+      "size": [
+        500,
+        638
+      ],
+      "observed": "Light gray base with two wide segmental heads on Fifth and three on 16th, divided upper glazing and large round fans. Three oval cartouches above narrow portals on Fifth. Buff masonry, striated corner, three-light groups under a ledge. Four rows of broad dark-framed lights above; single narrow openings in the piers. A belt below paired levels of windows sharing round heads, then a deep green-gray cornice with close-set teeth."
+    }
+  ],
+  "fit": {
+    "deck": 45.9,
+    "crown": 47.9,
+    "laser": "USGS returns in metres, 2618 within polygon. Local x north along Fifth, d west. Class 2 within 5 m outside, excluding ends (1<x<27 or 1<d<36): medians 12.00 (54) and 11.48 (67); use 11.74, flatten to viewer grade. Unscreened core 1<x<15, 1<d<36: 1090 returns, median 57.64. Against 57.61 modal-deck median (1970 polygon points 57.25–58), every fifth core return starting second has median absolute difference 0.095 m, 213/218 within 0.5 m (descriptive, not independent validation). Edge cluster 59–60 m within −1 to +1 m: medians 59.68 on Fifth (50) and 59.66 on 16th (84). Approximate three elevated clusters as boxes; omit isolated higher hits.",
+    "boxes": [
+      [
+        17.5,
+        10.2,
+        23.35,
+        17.55,
+        51.13
+      ],
+      [
+        16.1,
+        35.8,
+        20,
+        40.9,
+        50.43
+      ],
+      [
+        2.4,
+        43.3,
+        9.9,
+        46.9,
+        50.82
+      ]
+    ],
+    "fifthQuad": [
+      [
+        232,
+        610
+      ],
+      [
+        449,
+        586
+      ],
+      [
+        402,
+        184
+      ],
+      [
+        239,
+        43
+      ]
+    ],
+    "sixteenthQuad": [
+      [
+        20,
+        585
+      ],
+      [
+        232,
+        610
+      ],
+      [
+        239,
+        43
+      ],
+      [
+        80,
+        222
+      ]
+    ],
+    "rectification": "Quads in preview pixels, lower left via lower right to cornice. Rectify to mapped widths 27.96 and 36.88 by 47.7 m. Initial west ground corner (40,580) cut into the first large arch; move left and adjust upper seam to equalize belt heights. On Fifth, projected fan crowns at x 7.6 and 19.9, heights 14.6 and 14.3 give (306,404), (390,430); photo about (306,404), (391,430). Central oval at (14.4,9.6) maps to (360,474). 16th fan at x 26.45, height 14.2 maps to (156,407), photo about (154,408)."
+  },
+  "caveats": [
+    "Neighbor returns near 90 m at north edge excluded. No samples across part of the seam (x 24–26.75 m); span the mapped wall, not a survey of the exact party line.",
+    "2017 photo and separate laser epoch. Cornice and base corners extrapolated around projections and people. Regularized groups, approximate color and relief, simplified fanlights, ornaments and unlettered ground glazing. No individual reading of rear dogleg or hidden walls."
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "bin": 2013545,
+  "tile": [
+    4828,
+    6151
+  ],
+  "feature": 2760572930,
+  "ring": [
+    [
+      19482,
+      -34832
+    ],
+    [
+      19457,
+      -34840
+    ],
+    [
+      19459,
+      -34849
+    ],
+    [
+      19447,
+      -34853
+    ],
+    [
+      19430,
+      -34798
+    ],
+    [
+      19422,
+      -34801
+    ],
+    [
+      19407,
+      -34749
+    ],
+    [
+      19470,
+      -34729
+    ],
+    [
+      19486,
+      -34781
+    ],
+    [
+      19480,
+      -34783
+    ],
+    [
+      19497,
+      -34837
+    ],
+    [
+      19484,
+      -34841
+    ]
+  ],
+  "bbl": 2031490129,
+  "address": "2192 Ryer Avenue, Bronx",
+  "identity": "BIN 2013545 and BBL 2031490129 return 2192 RYER AVE. The city footprint has the same recessed north wall and wider rear as the matched map ring; local housenumber 2192 and church POI 100980224641 fall inside it. The photograph names St. Simon Stock on the board. From East 182nd Street the low wall stands in front of the paired windows of the taller school on the left (POI 28072947581); the similarly named POI at 2191 Valentine lies on a separate building farther southeast. The campus name alone would not identify this part.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Simon_Stock_RCC_jeh.JPG",
+      "credit": "Jim.henderson",
+      "date": "2010-03-11",
+      "license": "CC0 1.0",
+      "size": [
+        960,
+        955
+      ],
+      "sha256": "a975cd11833ac8fa3f6586d9157cbed0ae1c502b2a4a4e2fd9e1ee85d251d083",
+      "observed": "No opening visible in the low variegated brick gable. Pale flashing along the rising left rake, dark coping on the right; two narrow conduits ending just below the blocky stone cross. Behind and right, a low hipped canopy on light posts with an open interval below. Thin iron uprights project above a rail over a low curb. Branches, shrubs, fence and a notice obscure the wall and base."
+    }
+  ],
+  "fit": {
+    "frame": "Metres from ring[0] to ring[1] across the 11.88 m inset facing East 182nd Street; d positive into building. Viewer grade −0.68.",
+    "ground": 35.92,
+    "source": "USGS NY_NewYorkCity laser returns, partial coverage.",
+    "groundSample": "11 class 2 returns, −6 < x < 18 and −15.25 < d < −4.25: 35.59–36.19 m, median 35.92. Use one level; sidewalk drops from west to east.",
+    "roof": "Narrow shallow ridge (3.66 m above grade) broadening to hipped rear (3.96 m high, 0.109 rear fall). Against the packed upper surface plus grade: 18 class 1 samples at −5.5 < x < 17.5, 3 < d < 23 have median absolute error 0.11 m, 11 within 0.25 m. At −8 < x < 20, 33 < d < 45, 599 class 1 samples give 0.047 m median absolute error, 595 within 0.25 m. In-sample comparisons; no independent height validation for canopy or cross. No separate upper ring on this BIN.",
+    "projection": "Recorded camera 40.855600, −73.899500 gives x 13.90, d −14.82. The 135° caption bearing is approximate: it passes just east of the corner (~136°); the recess centre bears ~169°. For a proportional check shift toward the near sidewalk to x 13.90, d −10.50, eye 1.10 m, facing 36.05° left of inward normal. Effective focal length 1540 px, horizon (450,568), no roll. Cross tip at 4.97 m projects to (420,116) vs ~ (416,120); its base (420,256) vs (419,260); light conduit (420,392) vs (420,397). Hipped cap apex at d 2.8, height 5.58 projects to (589,121) vs ~ (590,111). Approximate framing, not calibrated photogrammetry."
+  },
+  "caveats": [
+    "Partial 2010 north elevation. Placement on the recessed wall follows the ridge, camera sector and foreground clearance; wall ends are not visible. City and tile setback depths differ by about a metre in absolute position. Fence setback, coursing, pipe sizes and canopy depth inferred; no notice, vegetation or invented openings.",
+    "Only massing on the other elevations. Sparse front scan, steep side grade and simplified hip junctions. The 6 m map extrusion differs from measured roof heights. No changes to the taller school or other campus buildings."
+  ]
+}

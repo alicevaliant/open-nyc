@@ -2047,6 +2047,35 @@ references, not embedded images; individual links, fit limits and credits:
 - Saint Pius V Church: Jim.henderson, 2011-01-19, CC0 1.0 Universal
   (surveys/2000493.json).
 - 356 42nd Street: Jim.henderson, 2009-11-26, CC0 1.0 (surveys/3337157.json).
+- 60 Wall Street: Mike Roberts, 2007-01-04, CC BY 2.0 (surveys/1001004.json).
+- 43 Crosby Street: Jim.henderson, 2022-08-20, CC BY-SA 4.0
+  (surveys/1007207.json).
+- 110–112 Fifth Avenue: Jim.henderson, 2017-02-14, CC BY-SA 4.0
+  (surveys/1015393.json).
+- 29 East 32nd Street: Sheila, Wikipedia Takes Manhattan, 2008-04-04, CC BY-SA
+  3.0 (surveys/1017016.json).
+- 515 Madison Avenue: Americasroof at English Wikipedia via Wikimedia Commons,
+  2008-04-03, CC BY-SA 3.0 (surveys/1035728.json).
+- 633 West 115th Street: Mx. Granger, 2015-12-19, CC0 1.0
+  (surveys/1057375.json).
+- 80 Chambers Street: Americasroof, English Wikipedia, via Wikimedia Commons,
+  2007-11, CC BY-SA 3.0 (surveys/1079153.json).
+- Saints Cyril and Methodius and Saint Raphael · West spire: Jim.henderson /
+  Wikimedia Commons, 2011-01-28, CC0 1.0 (surveys/1080959.json).
+- St. Martin of Tours Church: TheBronxNYC, 2011-02-22, CC BY-SA 3.0 Unported
+  (surveys/2012406.json).
+- 2192 Ryer Avenue: Jim.henderson, 2010-03-11, CC0 1.0 (surveys/2013545.json).
+- Grace Church, 140 Pilot Street: Jim.henderson, 2014-07-17, CC0 1.0
+  (surveys/2082433.json).
+- 358 Pacific Street: Edwardhblake, 2014-09-03, CC BY-SA 3.0
+  (surveys/3001084.json).
+- 80 Hanson Place: Jim Henderson, 2008-10-04, CC BY-SA 3.0 Unported; also
+  released into the public domain by the author (surveys/3057479.json).
+- 15 Hanson Place: Tomwsulcer, 2013-02-19, CC0 1.0 (surveys/3059187.json).
+- Basilica of Regina Pacis: Roger from Sarasota, Florida, U.S.A., 1969-08-02,
+  CC BY-SA 2.0 (surveys/3396582.json).
+- 27-01 Queens Plaza North: Jim.henderson, 2014-09-07, CC0 1.0
+  (surveys/4005016.json).
 
 Photographs above are on Wikimedia Commons unless otherwise noted.
 https://creativecommons.org/publicdomain/zero/1.0/

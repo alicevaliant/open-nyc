@@ -1,0 +1,52 @@
+{
+  "bin": 2082433,
+  "tile": [
+    4834,
+    6152
+  ],
+  "feature": 2848306770,
+  "ring": [
+    [
+      41021,
+      -31328
+    ],
+    [
+      40980,
+      -31317
+    ],
+    [
+      40984,
+      -31299
+    ],
+    [
+      41026,
+      -31310
+    ]
+  ],
+  "bbl": 2056400014,
+  "address": "140 Pilot Street, City Island, Bronx",
+  "identity": "Grace Church. Pilot St sign in frame and Commons camera at 40°50′28.6″N 73°47′03″W, about 13.5 m out from the long north wall and 4.6 m west of its west corner. The measured north tower and axial ridge match that corner view. Tile 4833/6152 repeats the nave up to its buffer edge x=4160 (feature 2848294240); the separate T-shaped rear structure is not the church ring.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Grace_CoE_Pilot_St_City_Is_Av_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2014-07-17",
+      "license": "CC0 1.0",
+      "size": [
+        960,
+        1102
+      ],
+      "sha256": "1c311dee5c1090e4bfee35e8c3df9caadcfbe305672e7c38c5b866add06eabd1",
+      "observed": "Southeast across Pilot Street: white shingled side entrance tower, flaring base, red pointed door with two diamond lights, two tiers of paired-face lancets, blank boarded upper stage, brackets, ribbed dark spire and vane. Single broad diamond-glazed light before west end. Three thin lights and a larger upper light on the steep gable facing City Island Avenue."
+    }
+  ],
+  "fit": {
+    "roof": "USGS laser, local x along Pilot from east, z outward, elevations in m. Seven class 2 points at 13<x<16, 2<z<4.8 median 8.67; 26 on west side median 8.84. Adopt 8.75. Robust planes north (177 returns) 12.138 + .042x − 1.418z and south (114) 24.521 − .051x + 1.354z; median absolute errors .19 and .15 m. Simplify to 4.16 eaves, 9.98 ridge over grade, retaining the mapped taper.",
+    "tower": "27 returns above 19 m in x12–16.5 z−1.6–2.8. Skirt near 21.6 m, highest 24.90 (16.15 above grade), not the apex. Robust conical extrapolations using points above 21.7 / 21.9 / 22.1 give apex 26.00 / 26.76 / 27.28 near x14.35 z.65. Use lower end 17.30 above grade for photographed spire, vane additional.",
+    "photo": "Approximate perspective control fit to gable ends and peak, three tower cornice corners, tip, threshold and lower belt. Adjusted entry belt 4.15→3.8 m and reduced spire from 17.68 to 17.30; mean absolute control coordinate residual 10.35→6.09 px with narrower cornice and revised ridge. Front rectification gives door shoulders y2.75, apex 3.54; lancets 4.91–5.93 and 7.35–8.79; adjacent light 1.89–3.67. Recenter oblique end windows under ridge."
+  },
+  "caveats": [
+    "Partial elevation fit; the east and back walls and tree-obscured eastern end of Pilot Street are plain infill. No separate work on the T behind.",
+    "Tip, vane, stair, buttress, tower projection beyond rectangular map outline, glazing and trim depths approximate. Photo is not a metric survey; simplified roof and tower taper. Omit fence, signs, vegetation and wires."
+  ]
+}

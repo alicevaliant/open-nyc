@@ -1,0 +1,48 @@
+{
+  "bin": 3001084,
+  "tile": [
+    4824,
+    6161
+  ],
+  "feature": 2418209790,
+  "ring": [
+    [
+      3257,
+      6713
+    ],
+    [
+      3243,
+      6705
+    ],
+    [
+      3212,
+      6765
+    ],
+    [
+      3226,
+      6772
+    ]
+  ],
+  "bbl": 3001890018,
+  "address": "358 Pacific Street, Brooklyn",
+  "identity": "The Commons caption gives 358–360 Pacific Street. City records assign the deep lot to 358 (BIN 3001084); 360 (BIN 3001085) is the shorter building set back on the viewer’s left. The photo shows this setback and an open strip at right, matching the map and the scan. Only 358 has the steep, continuous 28 m ridge perpendicular to Pacific here. Its city front is about 7.69 m wide; the mapped front used here spans 7.30 m. One ground part, no upper parts; no work on 360.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Cuyler_Presbyterian_Church.jpg",
+      "credit": "Edwardhblake",
+      "date": "2014-09-03",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        500,
+        755
+      ],
+      "sha256": "ae778172ebbdcc7578df08f886f89df69b89f13d9a2f3e1f75fb96eef3270c35",
+      "observed": "Buff brick with brown stone bands. Three narrow lower openings with separate transoms at left. Deep round-headed portal at right with stepped brick orders, paneled paired doors, piers and a small triangular pediment. Large segmental upper light with two strong mullions, a crossbar and shorter side divisions. High gable with a small dark opening and pinnacles. Tree cover obscures the left spring, much of the parapet and parts of the sill."
+    }
+  ],
+  "fit": {
+    "photo": "Planar approximation from image points [64,615], [360,630], [341,177], [84,267] (lower left clockwise via lower right) to 7.298 × 8.96 m. Lower corners and left eave approximate. Scale set with gable apex [198,85] about 0.37 m above laser ridge. Rectified lower centers 0.94, 2.39 and 3.81 m; upper light from 2.18 to 5.30 m with sill 5.77 and spring 8.74 m. Outer portal arch centered under [268,342] pediment; inset leaf opening reads farther right in the oblique view. Fit to outer order rather than shifting the center to match the leaves. Five packed wall-plane controls reproject within 7 preview pixels; not an independent validation or a fit to trim depth.",
+    "laser": "USGS NY_NewYorkCity EPT. In metres from the front right [3243,6705], x toward street left parallel to (60,31) and d inward parallel to (-31,60). Class 2 median grade 10.51 m (n=16, 0<x<7.3, −6<d<−1). Soft-L1 fit, scale 0.10 m, all returns in 0.4<x<6.7 and 1<d<27.5. With floor(d) mod 5 = 2 reserved, median absolute residual 0.062 m, 128/128 within 0.50 m. Refit n=606 gives height 12.558 − 1.073|x−3.476−0.00508d| − 0.00046d m above grade. Model rounds the ridge, regularizes both eaves at 8.82 m and follows the tapered footprint. Median height falls from 10.96 m at d=27–27.5 to 0.13 m at d=28.5–29 in 0.5<x<6.7. A low closure to the map rear at 1.9 m approximates mixed returns, not a verified extension."
+  },
+  "caveats": "2014 photograph and laser survey not assumed contemporaneous. Single oblique view; depths, partly hidden left-hand details, masonry, door panels, glazing divisions and finial profiles simplified or inferred. Side and rear are massing only. Laser coverage supports the main pitched roof, not the rear closure or parapet details."
+}

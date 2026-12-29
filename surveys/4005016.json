@@ -1,0 +1,81 @@
+{
+  "bin": 4005016,
+  "tile": [
+    4826,
+    6157
+  ],
+  "feature": 2668672810,
+  "ring": [
+    [
+      12050,
+      -9026
+    ],
+    [
+      12165,
+      -8959
+    ],
+    [
+      12299,
+      -9154
+    ],
+    [
+      12250,
+      -9189
+    ],
+    [
+      12188,
+      -9099
+    ],
+    [
+      12114,
+      -9119
+    ]
+  ],
+  "bbl": 4004160010,
+  "address": "27-01 Queens Plaza North, Queens",
+  "fit": {
+    "deck": 28.14,
+    "source": "USGS NY_NewYorkCity EPT sample; x from the west end along the 60.24 m Queens Plaza North edge; d inward, metres.",
+    "grade": "15 class 2 points across the front, 0<x<60.24 and -6<d<0: median 7.21 m, range 6.80\u20137.40. Flattened to local deck -0.68.",
+    "roof": "Class 1 inside outline, 2\u2264d<29. Reserve (floor(x/2)+2 floor(d/2)) mod 5 = 0: 92 training points, median 35.35 m, 23 reserved with 0.27 m median absolute difference, 13/23 within 0.5 m. In the clearer patch 4\u2264x<25, 33/35 total within 0.5 m. Broad deck 28.14 above street. Higher scattered returns especially toward the east and rear not modeled. Map 28 m; record 33.9 m may include higher structures.",
+    "photo": "Partial plane only. Fitted entry, base course, belt and jambs; below matrix maps [offset in bays from entry, height in canopy units, 1] to homogeneous pixels. Approximate scale: 3.4 m to canopy (class 1 elevations 10.46, 10.49 just outside at x=28.04 and 30.07), square pixels and centered principal point give ~7.79 m pitch. Opening width 0.662 pitch. Entry assumed centered. Rectified upper sill at 12.5 m, cornice about 24.2 m.",
+    "projection": [
+      [
+        229.725,
+        15.813,
+        259.676
+      ],
+      [
+        125.624,
+        -68.166,
+        577.972
+      ],
+      [
+        0.249643,
+        0.0652,
+        1
+      ]
+    ],
+    "checks": "Arch crowns at offsets -1,0,1,2: image roughly (86,240),(255,294),(367,330),(450,355); projection at 11.05 m (85,240),(257,294),(370,330),(450,355). Center spandrel projection y=375\u2013414 vs photo 374\u2013414. These are consistency checks on the same partial view.",
+    "buffer": "At x=12224 (4827 west buffer boundary), the two intersected edges interpolate to z=-9044.86 and -9151.26, rounding to the exact two clipped vertices. Remaining two vertices, height 28, ground base and BIN coincide. Suppress only feature 2805997260 exact copy on 4827/6157 in Illustrated."
+  },
+  "identity": "NYC BIN 4005016 / BBL 4004160010, year 1910. The city record lacks a street number. The photograph shows 27-01 and is titled 27-01 QPN. Its Commons camera pin (40\u00b045\u203201.5\u2033N 73\u00b056\u203221\u2033W) falls 17.9 m outside this edge at x=20.0 m. The local map labels Queens Plaza North at 27th Street and places both named office occupants from the source page inside this ring. The city outline has the same deep northeast extension and its plaza wall is about 1 m behind this map edge.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Jetblue_Metlife_27-01_QPN_jeh.jpg",
+      "sha256": "0a1d262d718294275f7a9b24ae79412f0e88e299adf826cecabdc218cd7f2835",
+      "size": [
+        500,
+        626
+      ],
+      "credit": "Jim.henderson",
+      "date": "2014-09-07",
+      "license": "CC0 1.0",
+      "observed": "27-01 over the glazed entry. Looking east along reddish brick with a pale stone plinth, narrow joint bands and shallow arches with pale keystones. Four arcade openings at least partially visible including the canopy bay. Four vertical lights, lower translucent panes, dark metal spandrels and three upper tiers of rectangular glazing between the belt and bracketed cornice. Small paired lights above. Larger end pier at right."
+    }
+  ],
+  "caveats": [
+    "Partial 2014 photograph, not a current tenant or storefront survey. Extrapolated fifth arch at left and repeated upper modules; exact spacing, end bays, reveals and canopy depth uncertain. Lower end fields simplified.",
+    "Laser coverage is sparse and mixed; representative flat deck, not a fit of rooftop plant, setbacks or the rear skyline. Unphotographed walls use generated treatment."
+  ]
+}

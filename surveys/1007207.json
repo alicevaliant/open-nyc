@@ -1,0 +1,102 @@
+{
+  "bin": 1007207,
+  "tile": [
+    4824,
+    6159
+  ],
+  "feature": 33403970,
+  "ring": [
+    [
+      986,
+      -1925
+    ],
+    [
+      977,
+      -1911
+    ],
+    [
+      1028,
+      -1878
+    ],
+    [
+      1037,
+      -1892
+    ]
+  ],
+  "bbl": 1004820002,
+  "address": "43 Crosby Street, Manhattan",
+  "identity": "The left door in the 20 August 2022 photograph reads 43. Commons places the camera west of the building looking east and categorizes the view on Crosby Street. The tile segment (784,2455)–(1288,1668) on that street is nearly parallel to the 7.53 m northwest-facing short wall. One ground ring in grouped feature 33403970 matches 43 CROSBY ST, BIN 1007207, BBL 1004820002, five floors. No separate rendered upper or service part for this BIN.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Soho_Synagogue_HDR_2022_jeh.jpg",
+      "credit": "Jim.henderson",
+      "license": "CC BY-SA 4.0",
+      "date": "2022-08-20",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "39a1e01534e85f35252c172699167b00907d278460b1606f4d4af7e0da36e827",
+      "observed": "Above the dark shop fascia: a pink-brown band with five reliefs, the largest in the middle. Two full brick rows, broad outer openings flanking three narrow lights. Projecting sills, lighter horizontal lintel courses, three fields of alternating raised bricks and another band with finer relief above. Rust-red open stairs climb right across the center lights, with slatted decks, slender guards and a ladder hanging at left. Only part of the next row is visible.",
+      "controlsPx": [
+        [
+          -12,
+          592
+        ],
+        [
+          464,
+          638
+        ],
+        [
+          32,
+          348
+        ],
+        [
+          436,
+          323
+        ],
+        [
+          38,
+          321
+        ],
+        [
+          434,
+          289
+        ],
+        [
+          59,
+          222
+        ],
+        [
+          424,
+          158
+        ],
+        [
+          67,
+          177
+        ],
+        [
+          418,
+          111
+        ],
+        [
+          86,
+          89
+        ],
+        [
+          414,
+          0
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "photo": "Fit a centered pinhole camera to estimated wall edges in left/right pairs from grade (left extrapolated) up through the upper lintel. Width 7.533 m. Focal estimate 533.48 px. Rotate [across, −height, −projection] about fixed X,Y,Z by −0.369023, 0.323360, −0.074159 radians in order, then translate [−4.463956, 4.359401, 9.060793]. Opening width ranges in metres: 0.65–1.77, 2.24–2.96, 3.41–4.12, 4.57–5.27, 5.73–6.94. Sills 4.96 and 8.36, heads 2.14 higher. Overlay projects first left head to (83,222) vs (79,222) read, next row left sill to (92,172) vs (94,170), upper right head to (381,27) vs (383,31). Corrected first outer stringer foot from x 3.90 to 4.22 and run from 1.86 to 1.72: at 0.87 m out it projects to (217,281)–(322,93), near the stair in the photograph.",
+    "roof": "USGS NY_NewYorkCity EPT, metres in local front frame. Median grade 8.90 (26 class 2 returns 1–6 m out, x 0.5–7). Subtract grade. For x 1–6.5, inward depths 2–5.5 (62 points) and 20–24.5 (75) have medians 18.72 and 18.73. Withhold floor(x) + 2 floor(depth) divisible by 5: training medians predict 8 and 15 returns respectively with median absolute error 0.045 and 0.04 m, all within 0.5 m. Near front 0–0.85 m, x 0.5–7, median 20.02 on 19 mixed returns. Treat as a parapet. Raised middle: depths 6.5–9.5 and 14.3–18 have medians 23.11 and 22.84 on 53 and 59 returns. Represent as one 23 m setback; add higher mass at 25.40 (43 returns, x 1–4, depths 10.5–13.6). No claim of planar fit for raised work."
+  },
+  "caveats": [
+    "Partial elevation. Storefront and sign treatment remain generated, not a reconstruction of the photographed tenancy. The 2022 view does not establish current conditions.",
+    "Upper two rows and stair continuation inferred from the lower repeat and floor count. Opening occlusions, escape projection, reliefs and colors are approximate; fine ornament omitted.",
+    "Roof and skyline are outside the photograph. The 24 m map extrusion and city height 23.2 m do not resolve the separate low roofs. Step boundaries, parapet and high cluster extents estimated; scattered returns near the back and above the central volume omitted. Side and rear walls plain."
+  ]
+}

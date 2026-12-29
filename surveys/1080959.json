@@ -1,0 +1,67 @@
+{
+  "bin": 1080959,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 2878210790,
+  "ring": [
+    [
+      1325,
+      -11129
+    ],
+    [
+      1323,
+      -11124
+    ],
+    [
+      1325,
+      -11118
+    ],
+    [
+      1329,
+      -11115
+    ],
+    [
+      1335,
+      -11117
+    ],
+    [
+      1338,
+      -11122
+    ],
+    [
+      1336,
+      -11128
+    ],
+    [
+      1331,
+      -11130
+    ]
+  ],
+  "bbl": "1010690024",
+  "address": "West 41st Street near Galvin Avenue, Manhattan",
+  "fit": {
+    "cornice": 33.1,
+    "shoulder": 42.4,
+    "tip": 46.45,
+    "laser": "USGS laser sample in metres. Center (602.064, -5034.155); 69 class 2 returns within 10 m, median elevation 6.51. Within 3.4 m, 50 returns in the 36.5–37.5 shelf interval have median 37.025 (30.52 above grade); eight at 48 or higher, four each classes 1 and 17, median 48.84, maximum 52.96 (class 1). Use 46.45 above grade as tip estimate, not a surveyed finial. East cluster reaches 59.37 elevation. The map instead gives this west octagon 45 m.",
+    "projection": "Approximate upright perspective, x east parallel to West 41st, d south perpendicular, origin west center. Fit to tips (321,42), (256,102) and approximate west terrace ends (260,271), (388,284), weighting tips 3:2 vs corners 1. Eye (-63.40,-17.22) at height 1.68, yaw 0.416 rad south of axis, focal 1065 px, vanishing level 776 px, center x 480. Predicted tips (318,42), (258,102); corner residuals up to 17 px. Narrowed octagon from 81% to 76% at the spring of the taper: projected width 85 vs about 84 px (x 275–359). Front cornice arrises project at (314,238) and (343,246), near the slanted green rim. Cap shoulder projects at y 102–114 vs collar about 106. Upper heights relative to street in metres."
+  },
+  "identity": "Church of Saints Cyril and Methodius and Saint Raphael. NYC footprints BIN 1080959, BBL 1010690024; no street number in the bundled record. The Commons caption identifies this church looking east from West 41st Street. Its paired spires line that street. This is the nearer, western octagon (higher in the picture, to the right of the farther spire), directly over the 30 m square. The two centers are 17.42 m apart. Laser heights and perspective distinguish the physically taller east spire.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:SS_Cyril_Methodius_Raphael_RCC_W41_Stepanic_Pl_snow_jeh.jpg",
+      "credit": "Jim.henderson / Wikimedia Commons",
+      "date": "2011-01-28",
+      "license": "CC0 1.0",
+      "sha256": "8fec73d600534cfe97ff9c20a3a504a4eba9b2dae0fee8a1839084921408a744",
+      "size": [
+        960,
+        819
+      ],
+      "observed": "Snow view. The near spire rises behind a stone gable, from a green skirt with a row of small blind pointed arches. Dark narrow horizontal courses between pale green ribs converge on a pale, multiply collared cap and thin dark finial. The farther spire has an extra band of pointed details midway up; not copied here."
+    }
+  ],
+  "caveats": "Only the western spire above the retained square tower 2878210762. Nave, aisles and other visible mapped parts stay generated. Hidden features 18605670 and 2878210802 remain absent, so the east spire in the photograph is missing. 2011 photograph and laser need not be contemporary. Octagonal taper, tile count, blind arches repeated around the drum, cap rings and finial profile are inferred; lower skirt partly blocked. The side street view exposes generic windows on the retained base, not a fitted church elevation."
+}

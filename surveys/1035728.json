@@ -1,0 +1,59 @@
+{
+  "bin": 1035728,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 2617317922,
+  "ring": [
+    [
+      5673,
+      -11248
+    ],
+    [
+      5690,
+      -11277
+    ],
+    [
+      5651,
+      -11299
+    ],
+    [
+      5635,
+      -11269
+    ]
+  ],
+  "bbl": 1012890021,
+  "address": "515 Madison Avenue, Manhattan",
+  "identity": "NYC footprint row: BIN 1035728, BBL 1012890021, 515 MADISON AVE, year 1931, 42 floors, 164.6 m. The historical building identification in Commons is consistent with the distinctive paired profile here: aerial over the lower south shoulder, raised north half, tall shaft behind the low stepped street wall. Looking from the Park Avenue side toward the west, the narrow east face has the higher step at right and all six return slots run away at left. Only the rear tower part 2617317922 is fitted.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Dumont-building.jpg",
+      "credit": "Americasroof at English Wikipedia via Wikimedia Commons",
+      "date": "2008-04-03",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        500,
+        772
+      ],
+      "sha256": "68ec4f0a6366cef689e386c1525473d75670cd71b3663ddacfd4d176a0504b4a",
+      "observed": "Three narrow dark window ribbons with a fourth, double-width and divided, beyond a broad pier. Pale projecting pointed heads, bright flutes, linked pale openwork-like spandrel motifs on two courses, then darker repeated panels. Six foreshortened slots down the left return. Lattice aerial with round gallery at left; high stepped mass to right. No street level visible."
+    }
+  ],
+  "fit": {
+    "centers": [
+      2.07,
+      4.72,
+      7.21,
+      11.37
+    ],
+    "pitch": 3.46,
+    "rows": 14,
+    "controls": "At 500 px width the east wall rim runs from about (159,183) to (356,211). Top window heads centered near (188,218), (223,224), (256,229), (311,234). Correct for ~0.056 px/px corner drift left and ~0.11 right; scale across 15.21 m. The first strip has head y estimates 218,250,277,310,343,377,412,447,485,523,562,601,642,686. Fit even rows with y=186+29.215*(1.042+k)/(1-.012699*(1.042+k)); odd holdouts within 3 px. Pitch in metres inferred from city floor count and scale, not measured. Lowest rows extended across foreground obstruction.",
+    "laser": "USGS NY_NewYorkCity EPT in metres; u from NW to NE, v perpendicular south. Class 2 south grade median 17.33 (25 points v>28); 15 distant points north of shaft at 12.99 excluded. Shoulder median 169.38 (21 points, u2–7 v8–14), 169.435 (22, u14–18 v8–14); retained high roof 180.755 (40, u4–16 v2.5–5.5); separate lower step 103.30 (21, u4–16 v17–20). Mast cluster u7–13 v10–14 has 28 returns above 184; rings near 188/194, highest 206.56. Grade subtracted with model ground at -0.68; tip y188.55. Shoulder y150 maintained at map seam rather than 151.4 inferred; retained roofs y157/162."
+  },
+  "caveats": [
+    "Upper elevation only. Citywide procedural wall treatment below the visible rows and on unseen walls; no entrance or shop reading. Stepped lower parts (45–86 m) and raised north caps 2917371862 and 2917371802 remain generated. Hidden outline is not a mass.",
+    "EXIF 3 April 2008 per Commons (author gives April, original upload September). Laser and photo need not depict identical equipment. Aerial construction, openwork relief, glass tones and return spacing simplified; isolated scan maximum used as tip estimate."
+  ]
+}

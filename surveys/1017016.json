@@ -1,0 +1,69 @@
+{
+  "bin": 1017016,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 35566600,
+  "ring": [
+    [
+      3822,
+      -7974
+    ],
+    [
+      3837,
+      -7966
+    ],
+    [
+      3868,
+      -8022
+    ],
+    [
+      3853,
+      -8031
+    ]
+  ],
+  "bbl": 1008620025,
+  "address": "29 East 32nd Street, Manhattan",
+  "identity": "The photograph identifies 29 East 32nd Street (Wikipedia Takes Manhattan 107); the NYC record has 29 E 32 ST, three floors, BIN 1017016, BBL 1008620025. The 7.69 m south-facing edge parallels East 32nd Street. The low front between much taller neighbors matches the 16 m map part flanked by 47 and 46 m masses. Feature number is not unique: match the BIN and vertices too.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:WTM_sheila_0067.jpg",
+      "credit": "Sheila, Wikipedia Takes Manhattan",
+      "date": "2008-04-04",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        480,
+        640
+      ],
+      "sha256": "c905ec154865c18b4cd7da75056968859b46f027e5b0b51383ebe4c97f341c88",
+      "observed": "Night view. Twin arched surrounds meet over a narrow shared pier. A dark divided window at left, higher sill than the stepped entrance at right. Pale continuous sill under a central round-headed grille with nested arches and two shorter rectangular lights stacked at either side. Four dark-framed sashes in a row above. Broad horizontal courses and dark lip at the roof.",
+      "quadPx": [
+        [
+          130,
+          79
+        ],
+        [
+          379,
+          75
+        ],
+        [
+          425,
+          603
+        ],
+        [
+          112,
+          609
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "roof": "USGS NY_NewYorkCity LiDAR, x from street left, depth inward, metres. Class 2 median 12.67 (14 samples, x 0.5–7.19, depth −3 to 0). At x 0.5–7.19, depth 0–14, fit the 27–28.1 m cluster (30 of 33 returns, all near the left edge): 27.90 minus 0.0575 per metre depth. Model 15.23 above grade plus an estimated 0.32 cornice lip. Transition near 16–17 m where returns fall from 26 to 23. Rear at x 5.5–7.19, depth 17–28: 22 samples, median 23.10, IQR 22.89–23.30. Carry 10.43 m across the rear.",
+    "projection": "Rectify approximate wall quadrilateral to 7.69 × 15.55 m. Lower corners are estimated behind vehicles. Projected middle crown and sill center (259,249), (261,329), flanking stack breaks (180,279), (341,277); sash head centers x 188,233,280,326 at y 144–147. Photo readings approximately (261,249), (261,330), (180,279), (341,278) and x 188,233,281,327 at y 144–146."
+  },
+  "caveats": [
+    "Partial fit of the East 32nd elevation on the only matched ground part. No side or rear opening survey. Sparse and asymmetric laser coverage; rear extent, drop and cross slopes uncertain. No roof equipment modeled.",
+    "The 2008 photograph shows a different ground floor from the existing shop model. Leave that storefront untouched: no entrance, stair or lower arcade reconstruction. The scan, map and photograph need not show the same condition. Colors, trim relief, grille and sash divisions inferred."
+  ]
+}
