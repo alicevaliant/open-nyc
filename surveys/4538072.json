@@ -1,0 +1,154 @@
+{
+  "bin": 4538072,
+  "address": "Lewis Howard Latimer House, 34-41 137th Street, Queens",
+  "bbl": "4049530001",
+  "tile": [4831, 6156],
+  "feature": 2485982850,
+  "ring": [
+    [32553, -12823],
+    [32554, -12837],
+    [32520, -12839],
+    [32520, -12836],
+    [32517, -12836],
+    [32515, -12819],
+    [32529, -12817],
+    [32530, -12825]
+  ],
+  "identity": "NYC Landmarks lists 34-41 137th Street, BIN 4538072, lot 4049530001. OpenStreetMap way 284617356 agrees on BIN, with approximately 87% of its outline and 84% of the city outline in common. The 2011 filename says 34-31. Identification rests on the named sign and Leavitt Park setting, short east front facing 137th Street, low southwest extension and tall paired dormers, not that number. This is the relocated house.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Latimer_house_shady_side_jeh.jpg",
+      "credit": "Jim.henderson",
+      "license": "CC BY 3.0",
+      "sha256": "3bb67dbff64dc946b6eaaa0eff91644f7254218d1a5c1a9c795530329a5e52ba",
+      "size": [960, 843],
+      "date": "2014-11-20",
+      "observed": "Looking west through two fences. Name on the sign. Dark scalloped shingles above cream boards, arched attic light and a pale pierced verge. One upper sash at left, an unequal pair at right. A smaller matching gable shelters the left-hand entry. Shrub in front of the ground-floor pair."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Lewis_Latimer_house_34-31_137th_St_Flushing_jeh.jpg",
+      "credit": "Jim.henderson",
+      "license": "CC0",
+      "sha256": "8f2c24a539708c380f37ca48ccae08d3d11548a587ab67c2ca168c62e98eba29",
+      "size": [960, 940],
+      "date": "2011-07-10",
+      "observed": "The south side has a long blank run toward the east. Two upper sashes and a lower group of lights toward the back. Broad dormer above, branches obscure its face."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Leavitt_Park_td_(2022-04-22)_03_-_Lewis_H._Latimer_House.jpg",
+      "credit": "Tdorante10",
+      "license": "CC BY-SA 4.0",
+      "sha256": "c42bf09960e92b9c5e862996f3d400ec1f079157660d9951179c2090d862f505",
+      "size": [960, 640],
+      "date": "2022-04-22",
+      "observed": "April front view: four visible risers, railings, burgundy posts, gold doors and a long white balustrade on the right. Low addition extends left. The large shrub of the earlier view no longer masks the porch."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Flushing_Queens_May_2025_05.jpg",
+      "credit": "Epicgenius",
+      "license": "CC BY-SA 4.0",
+      "sha256": "1e1b20d9681e271d3f3d419fceefbc65a4c8eecb1d41694473934064725b928e",
+      "size": [500, 667],
+      "date": "2025-05-10",
+      "observed": "The two sets of upper shutters share a narrow folded center leaf at right. Cream slats under the porch railing. The entry fills the left bay; low green planting under the right bay."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Flushing_Queens_May_2025_09.jpg",
+      "credit": "Epicgenius",
+      "license": "CC BY-SA 4.0",
+      "sha256": "1b76ba2b9f3afc216ce0fee7458b4d75ad2d4d7a9941bd31df9d814d306683a1",
+      "size": [500, 667],
+      "date": "2025-05-10",
+      "observed": "Northeast corner: short balustrade turns back under the eave, reddish bracket with pendent tip, projecting bay farther along the walk."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Flushing_Queens_May_2025_10.jpg",
+      "credit": "Epicgenius",
+      "license": "CC BY-SA 4.0",
+      "sha256": "7bbab126d467cc37cb73c0802da79e7b78fcbd78c22cff0d50a659e13ab6fb3d",
+      "size": [500, 667],
+      "date": "2025-05-10",
+      "observed": "Scalloped porch fascia, diagonal braces and side shutter under the return. The taller roof overhangs the front corner."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Flushing_Queens_May_2025_12.jpg",
+      "credit": "Epicgenius",
+      "license": "CC BY-SA 4.0",
+      "sha256": "2da6a1e7be26db1bb5974d8ccb5f91c3f779ce341c3880235bd64410a926836b",
+      "size": [500, 667],
+      "date": "2025-05-10",
+      "observed": "One shuttered window before the north bay. Bay stands clear of the soil with a shallow skirt and chamfered corners. A garden path continues behind."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Flushing_Queens_May_2025_13.jpg",
+      "credit": "Epicgenius",
+      "license": "CC BY-SA 4.0",
+      "sha256": "188d66c81831bf11536b9765c7c1a01349e8dece61a8d835c7a4eb80aa644621",
+      "size": [500, 667],
+      "date": "2025-05-10",
+      "observed": "North side toward rear. Two lights in the broad face of the bay, a paired group directly upstairs. Perimeter panes in upper sashes. Downspout toward the step in the roof."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Flushing_Queens_May_2025_14.jpg",
+      "credit": "Epicgenius",
+      "license": "CC BY-SA 4.0",
+      "sha256": "ece49654eb5489d0cab10063177b57c58bbe0cb58bef49901e13056ec4e6cccc",
+      "size": [500, 667],
+      "date": "2025-05-10",
+      "observed": "The rear upper pair sits above a single lower sash. A short flight beyond the side wall."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Flushing_Queens_May_2025_17.jpg",
+      "credit": "Epicgenius",
+      "license": "CC BY-SA 4.0",
+      "sha256": "2e3c58f0a18a5045f449cfca3da3ce49bf8e14055b6b9f4fcd433320c34dd7a7",
+      "size": [500, 667],
+      "date": "2025-05-10",
+      "observed": "North dormer with two visible openings, shutter leaves against dark shingles and a broad metal edge. The projecting bay carries its own hipped roof."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Flushing_Queens_May_2025_21.jpg",
+      "credit": "Epicgenius",
+      "license": "CC BY-SA 4.0",
+      "sha256": "f6fe0c8bcdc9b2f19be5e184c47432e31de074bf82b54bdfd4ae833383df9376",
+      "size": [500, 667],
+      "date": "2025-05-10",
+      "observed": "Low rear wing alongside a red switchback ramp. Dark shutter toward far end and a framed wall vent near the entrance."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Flushing_Queens_May_2025_22.jpg",
+      "credit": "Epicgenius",
+      "license": "CC BY-SA 4.0",
+      "sha256": "c5fd5aab930b173011efaa3359606bbdc3f43b3a967ee149c2d0d35864b767be",
+      "size": [500, 667],
+      "date": "2025-05-10",
+      "observed": "Open doorway at the top landing. Paired leaves behind a deep red surround, vent to the right. Closed position modeled."
+    }
+  ],
+  "fit": {
+    "frame": "Metres: x north from ring[0] to ring[1], d perpendicular west, y above local ground. The 6.35 m map edge includes porch, not wall. Wall at d 1.41, porch and steps project east. Renderer joins local pavement at -0.68.",
+    "source": "USGS NY_NewYorkCity EPT, depths 0–8",
+    "ground": 4.415,
+    "groundCount": 28,
+    "groundSample": "Median class 2 with 0 < x < 6.3525 and -6 < d < 0.",
+    "roof": "Class 1 and 17. Gross main slopes +0.64 and -0.66 outside dormers. From d 3.7 to 7.9 the return profile instead rises from about 7.95 at both edges to 8.15 in the middle. Rear ridge near 7.36, southwest wing near 4.81 + 0.019x - 0.088d. Two high returns at 8.36 and 9.08 near d 6.5 suggest a small stack; form uncertain.",
+    "controls": "Approximate [x, y, d, u, v] controls on the 2014 preview, pixels from upper left. Used to fit and visually compare the front, not an independent error estimate.",
+    "points": [
+      [3.36, 8.15, 1.03, 450, 96],
+      [-0.42, 5.86, 1.03, 123, 290],
+      [7, 5.86, 1.03, 772, 290],
+      [0.1, 5.78, 1.38, 175, 305],
+      [6.46, 5.78, 1.38, 721, 305],
+      [3.36, 7.37, 1.36, 450, 184],
+      [3.36, 6.54, 1.36, 450, 244],
+      [1.37, 5.52, 1.38, 285, 328],
+      [1.37, 3.92, 1.38, 285, 468],
+      [5.38, 5.52, 1.38, 624, 328],
+      [1.43, 3.91, -0.67, 245, 435],
+      [-0.2, 3.28, -0.59, 118, 504],
+      [6.72, 3.28, -0.59, 800, 504]
+    ],
+    "check": "319 of 338 heights within 0.5 m, median absolute difference 0.075 m to top surface of packed mesh, including 153/156 for 1.49 < d < 10.65. Class 1 and 17 between 2.65 and 10.5 m above grade, in the union of open rectangles [0,6.15] × [0,15.43] and [-3,4.7] × [10.67,16.68]. Includes vegetation and wall hits, especially over the porch. Not a holdout."
+  },
+  "caveats": "Dated composite favoring the 2025 planting and shutters. Folds, fretwork, dormer openings, subroof joints, door depths, rear landing and grade transitions interpreted. No fence reconstruction, interiors or accessibility claim. The west gable is plain where not visible. The 2014 shrub is not retained."
+}

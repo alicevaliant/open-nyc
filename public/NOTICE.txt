@@ -560,6 +560,9 @@ references, not embedded images; individual links, fit limits and credits:
   5000820.json). Garden shapes and grading are approximate.
 - Woodrow United Methodist Church: Jim.henderson, 7 March 2009, public
   domain per Commons (surveys/5079725.json).
+- Lewis Howard Latimer House: Jim.henderson, 10 July 2011, CC0 and
+  20 November 2014, CC BY 3.0; Tdorante10, 22 April 2022 and Epicgenius,
+  10 May 2025, CC BY-SA 4.0 (surveys/4538072.json).
 Photographs above are on Wikimedia Commons unless otherwise noted.
 https://creativecommons.org/publicdomain/zero/1.0/
 https://creativecommons.org/licenses/by-sa/3.0/
