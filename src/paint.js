@@ -384,7 +384,8 @@ export function paint(imagery) {
               wallFrame(ray,dx,dy,parkDx,parkDy,normal,rate,way);
               float metres=1./max(abs(rate),.05),facing=way.z;
               float low=entry?0.:.42;
-              float seed=hash(floor(grid)+vec2(41.,17.)+floor(style*53.));
+              // A doorway straddles two bays. It is still one room.
+              float seed=hash(vec2(entry?0.:floor(grid.x),floor(grid.y))+vec2(41.,17.)+floor(style*53.));
               vec3 inside=shopRoom(
                 vec2((entry?u:cell.x-.5)*metres,h-low),
                 vec2((entry?doorWidth:.45)*metres,lintel-low),
@@ -398,9 +399,11 @@ export function paint(imagery) {
               vec3 mirrored=fresnel>.085?acrossStreet(ray,normal,facing,100.+info.x/(abs(rate)<.05?.35:rate)):palette(vec3(.52,.55,.56),vec3(.62,.47,.40),vec3(.20,.22,.27));
               pane=mix(inside*.42,mirrored,fresnel);
               if(entry)pane=mix(pane,vec3(.45,.43,.39),step(h,.23));
-              float open=entry||lobby?1.:step(.3,seed);
-              // Its own lights are on by day too. After dark some have gone home.
-              shopGlow=inside*mix(1.,mix(.09,1.04,open),max(night,.5*dusk))*(1.-fresnel);
+              float open=entry||lobby?1.:step(.26,seed);
+              // Its own lights are on by day too. After dark most burn warm, a few keep
+              // their tubes, and some have gone home and left one lamp on.
+              vec3 bulb=fract(seed*47.3)<.84?vec3(1.30,1.08,.76):vec3(1.02,1.12,1.12);
+              shopGlow=inside*mix(vec3(1.),bulb*mix(.13,1.,open),max(night,.6*dusk))*(1.-fresnel);
               shopGlow+=mirrored*fresnel*night;
               shopGlow*=bay*stile*transom*(1.-retreat);
             }else pane*=1.-.45*step(h,.16);

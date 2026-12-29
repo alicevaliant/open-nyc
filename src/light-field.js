@@ -17,7 +17,7 @@ const lanterns = central.lamps.map(([lon, lat, angle, mast]) => {
 export function lightField() {
   const origin = new THREE.Vector2()
   const streetMap = { value: null }
-  let data, sources, terrain, displays
+  let data, sources, terrain, displays, windows
   const gardens = []
   let changed = false
   // The near park meshes are built once. Group luminous vertices into
@@ -64,7 +64,22 @@ export function lightField() {
     }
   }
 
-  function update(p, lamps, enabled, ground, signs) {
+  // Light from an ordinary shop reaches a few metres over the pavement. A lobby lights its door.
+  // Bays behind a mapped sign already have their own.
+  function spill({ x, z, dx, dz, length, style }, signs) {
+    const door = style === 'lobby',
+      n = door ? 1 : Math.max(1, Math.round(length / 3.4))
+    for (let i = 0; i < n; i++) {
+      const u = ((i + 0.5) * length) / n,
+        px = x + dx * u,
+        pz = z + dz * u
+      if (signs?.some(([a, b, , width]) => Math.hypot(a - px, b - pz) < width / 2 + 1)) continue
+      if (door) pool(px + 0.9 * dz, pz - 0.9 * dx, 4, 92, 65, 36)
+      else pool(px + 1.3 * dz, pz - 1.3 * dx, 5.5, 74, 52, 29)
+    }
+  }
+
+  function update(p, lamps, enabled, ground, signs, panes) {
     if (!enabled || p.y >= 125) return
     if (
       data &&
@@ -72,6 +87,7 @@ export function lightField() {
       sources === lamps &&
       terrain === ground &&
       displays === signs &&
+      windows === panes &&
       Math.hypot(p.x - origin.x - size / 2, p.z - origin.y - size / 2) < 33
     )
       return
@@ -83,6 +99,7 @@ export function lightField() {
     } else data.fill(0)
     changed = false
     displays = signs
+    windows = panes
     sources = lamps
     terrain = ground
     origin.set(Math.round(p.x) - size / 2, Math.round(p.z) - size / 2)
@@ -100,6 +117,7 @@ export function lightField() {
         }
       }
     }
+    if (panes) for (const wall of panes) spill(wall, signs)
     // Broad reflected colour from the Times Square LED walls. These pools
     // sit on the pedestrian side, not at the centre of the buildings.
     if (p.x > 1260 && p.x < 1860 && p.z > -5250 && p.z < -4510) {

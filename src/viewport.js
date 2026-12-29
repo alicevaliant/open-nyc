@@ -405,7 +405,7 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     uniforms.time.value = now * 0.001
     updateDistricts(p, target)
     if (illustrated)
-      lights.update(p, street.lamps, mode === 'night' || mode === 'sunset', park?.ground, detail.signs)
+      lights.update(p, street.lamps, mode === 'night' || mode === 'sunset', park?.ground, detail.signs, fronts.windows)
     const nearSquare = p.y < 220 && Math.hypot(p.x - 1130, p.z + 2420) < 475
     if (nearSquare && !square) {
       square = mesh(unionPark(), material)

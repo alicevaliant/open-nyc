@@ -74,6 +74,38 @@ test('displays leaving the window remove their light even when the lamps stay pu
   assert.equal(sample(field, p.x, p.z - 1)[0], 0)
 })
 
+test('an ordinary shop lights the pavement outside, a lobby its door, and a mapped sign is not lit twice', () => {
+  const p = { x: -1300, z: -100, y: 1 }
+  // Along +x, so the street is on the -z side (facades.js).
+  const wall = { x: p.x - 10, z: p.z, dx: 1, dz: 0, length: 20, style: 'shop' }
+  const lit = (walls, signs) => {
+    const field = lightField()
+    field.update(p, [], true, undefined, signs, walls)
+    return (x, z) => sample(field, p.x + x, p.z + z)[0]
+  }
+  const shop = lit([wall])
+  assert.ok(shop(0, -1.5) > 60 && shop(-8, -1.5) > 40 && shop(8, -1.5) > 40)
+  assert.ok(shop(0, -1.5) > shop(0, -5) && shop(0, -8) === 0)
+  assert.ok(shop(0, -1.5) < 158, 'dimmer than a street lamp')
+  const door = lit([{ ...wall, style: 'lobby' }])
+  assert.ok(door(0, -1) > 60)
+  assert.equal(door(8, -1.5), 0)
+  const sign = [p.x, p.z, 0, 30, 'Shop', 'shop']
+  assert.equal(lit([wall], [sign])(9, -1.5), lit([], [sign])(9, -1.5))
+  // Walls arriving after the lamps still get their light, and leave with them.
+  const field = lightField(),
+    lamps = []
+  field.update(p, lamps, true)
+  const walls = [wall]
+  field.update(p, lamps, true, undefined, undefined, walls)
+  assert.ok(sample(field, p.x, p.z - 1.5)[0] > 0)
+  const { version } = field.uniforms.streetMap.value
+  field.update(p, lamps, true, undefined, undefined, walls)
+  assert.equal(field.uniforms.streetMap.value.version, version)
+  field.update(p, lamps, true)
+  assert.equal(sample(field, p.x, p.z - 1.5)[0], 0)
+})
+
 test('mapped shopfronts, Union Square globes and elevated Central Park fixtures light their own ground', () => {
   const field = lightField()
   for (const { shops } of sources()) {

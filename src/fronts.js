@@ -29,7 +29,8 @@ function candidates(g) {
   return packed
 }
 export function nearbyTrim(geometries, p, signs) {
-  const local = []
+  const local = [],
+    windows = []
   for (const g of geometries) {
     const { position, detail, tint } = g.attributes
     const pos = position.array,
@@ -54,6 +55,8 @@ export function nearbyTrim(geometries, p, signs) {
         height = pos[a + 7],
         bays = info[a + 3] - info[a]
       const { style, pitch } = wallStyle(info[a + 2])
+      // What stands lit behind this wall after dark, for the pavement outside (light-field.js).
+      if (style !== 'row') windows.push({ x, z, dx: u / length, dz: v / length, length, style })
       const floors = Math.round((height + 0.68) / pitch)
       if (floors < 2 || Math.abs(floors * pitch - height - 0.68) > 0.5) continue
       const color = c[a] * 65536 + c[a + 1] * 256 + c[a + 2]
@@ -80,7 +83,7 @@ export function nearbyTrim(geometries, p, signs) {
     if (left < 32) break
     left -= trim(m, wall, Math.min(480, left))
   }
-  return m.pack()
+  return Object.assign(m.pack(), { windows })
 }
 
 // Both layers track edits to a tile index (a survey can mask the base
@@ -112,6 +115,7 @@ function layer(scene, material, mesh, build, step) {
     const batch = build(geometries, p, signs)
     if (batch.index.length) {
       object = mesh(batch, material)
+      object.userData.windows = batch.windows
       scene.add(object)
       return object
     }
@@ -121,8 +125,9 @@ function layer(scene, material, mesh, build, step) {
 export function streetFronts(scene, material, mesh) {
   const walls = layer(scene, material, mesh, nearbyTrim, 18)
   const roofs = layer(scene, material, mesh, roofscape, 23)
-  return (p, geometries, signs) => {
-    walls(p, p.y < 55 ? geometries : [], signs)
+  function update(p, geometries, signs) {
+    update.windows = walls(p, p.y < 55 ? geometries : [], signs)?.userData.windows
     return roofs(p, geometries)
   }
+  return update
 }
