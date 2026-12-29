@@ -46,6 +46,8 @@ export function streetTree(key, x, y, z, height) {
   }
   // The mapped tree beside Woodrow reaches through the portico at full spread.
   if (key === '4815,6170' && x === Math.fround(-16639.27) && z === Math.fround(18997.213)) tree.spread = 0.54
+  // A smaller canopy over the stoop at 29 East Fourth Street.
+  if (key === '4824,6159' && x === Math.fround(967.92) && z === Math.fround(-1515.05)) tree.spread = 0.55
   return tree
 }
 

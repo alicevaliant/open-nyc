@@ -566,8 +566,13 @@ references, not embedded images; individual links, fit limits and credits:
 - Williamsbridge Reservoir Keeper’s House: KForce, 16 August 2010,
   CC BY-SA 3.0; Hugo L. González, 23 March and 12 April 2017,
   CC BY-SA 4.0 (surveys/2018218.json).
+- Merchant’s House Museum: HABS NY-440, drawings 1–4 and 1936 photos by
+  Arnold Moses and Wohlfahrt Studio (public domain). Ajay Suresh, 15 June
+  2019, CC BY 2.0; Epicgenius, 1 June 2023, CC BY-SA 4.0
+  (surveys/1008785.json).
 Photographs above are on Wikimedia Commons unless otherwise noted.
 https://creativecommons.org/publicdomain/zero/1.0/
+https://creativecommons.org/licenses/by/2.0/
 https://creativecommons.org/licenses/by-sa/3.0/
 https://creativecommons.org/licenses/by-sa/4.0/
 The modeled details, especially concealed elevations and opening depths,

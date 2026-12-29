@@ -1,0 +1,172 @@
+{
+  "bin": 1008785,
+  "address": "29 East 4th Street, Manhattan",
+  "bbl": 1005440071,
+  "tile": [4824, 6159],
+  "feature": 33404880,
+  "ring": [
+    [2138, -3359],
+    [2152, -3350],
+    [2173, -3381],
+    [2158, -3391]
+  ],
+  "identity": "City Landmarks: 29 East 4th Street, BIN 1008785 on 1005440071. Check against the 1832 city row and OpenStreetMap way 247838607 (same BIN and address, about 87% mutual overlap). Use only this part of the multi-building feature. The 1936 elevation includes a different neighbor on the right. The lot was open in 2019 and 2023, as it is in the map.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Historic_American_Buildings_Survey,_Arnold_Moses,_Photographer_March_5,_1936,_FRONT_ELEVATION._-_Seabury_Tredwell_House,_29_East_Fourth_Street,_New_York,_New_York_County,_NY_HABS_NY,31-NEYO,30-2.tif",
+      "credit": "Arnold Moses / Historic American Buildings Survey",
+      "date": "1936-03-05",
+      "license": "Public domain",
+      "sha256": "96f4a261037e770fe7b9d4083e278ef356fd43c7e550d8ef5e6860afa97fc7b3",
+      "observed": "Front elevation: two pedimented, round-headed dormers above a bracketed cornice. Two rows of three sash windows. A neighboring building still abuts the right side. Used for the overlay, not the current setting.",
+      "size": [500, 695]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Historic_American_Buildings_Survey,_Arnold_Moses,_Photographer_March_5,_1936,_ENTRANCE_DETAIL._-_Seabury_Tredwell_House,_29_East_Fourth_Street,_New_York,_New_York_County,_NY_HABS_NY,31-NEYO,30-3.tif",
+      "credit": "Arnold Moses / Historic American Buildings Survey",
+      "date": "1936-03-05",
+      "license": "Public domain",
+      "sha256": "f262eab895c3b99adb1ee7a68a9550ee479f98743996ddc11141b2a65dd24fda",
+      "observed": "Door on the right under a large keystone, two tall sashes on the left. Paired posts at the stair foot, lower openings behind the rail.",
+      "size": [500, 693]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Historic_American_Buildings_Survey,_Wohlfahrt_Studio,_Photographer_May_25,_1936,_AREAWAY_RAILING._-_Seabury_Tredwell_House,_29_East_Fourth_Street,_New_York,_New_York_County,_NY_HABS_NY,31-NEYO,30-4.tif",
+      "credit": "Wohlfahrt Studio / Historic American Buildings Survey",
+      "date": "1936-05-25",
+      "license": "Public domain",
+      "sha256": "55cf0f2c2ba8f0e234dbc84698c2627c8d77adbced8a38ffada80380afdecc95",
+      "observed": "Vertical pickets between diamond sections. Finer scrolls, spearheads and central gate. Rail simplified.",
+      "size": [960, 750]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Historic_American_Buildings_Survey,_Wohlfahrt_Studio,_Photographer_May_25,_1936,_ENTRANCE_STEPS._-_Seabury_Tredwell_House,_29_East_Fourth_Street,_New_York,_New_York_County,_NY_HABS_NY,31-NEYO,30-6.tif",
+      "credit": "Wohlfahrt Studio / Historic American Buildings Survey",
+      "date": "1936-05-25",
+      "license": "Public domain",
+      "sha256": "f1ba447cffcb25d15f6304df9a1cf03787def11c668362741a182fb99781a00f",
+      "observed": "Stepped stone base and lyre-like open standards flanking the stair. Linked vertical scrollwork below the rising handrail.",
+      "size": [500, 638]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:NoHo_Jun_2023_225.jpg",
+      "credit": "Epicgenius",
+      "date": "2023-06-01",
+      "license": "CC BY-SA 4.0",
+      "sha256": "1dfbc9e664b225009a8d3ca21949e64c536963a351ea2d2443a3e507e33ed033",
+      "observed": "Both dormers still visible. Vent and ties in the pale upper party wall above the exposed brick to the east. Dark leaves mask the left-hand windows.",
+      "size": [500, 750]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:NoHo_Jun_2023_228.jpg",
+      "credit": "Epicgenius",
+      "date": "2023-06-01",
+      "license": "CC BY-SA 4.0",
+      "sha256": "57bd74eff0b6a2d9345ddd652c219c0418eeddceecd23e1af50203bcb21df313",
+      "observed": "Shutters in three louvered panels. Six-over-six sash at the lower left and middle bays. Branches cross the upper left.",
+      "size": [500, 750]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:NoHo_Jun_2023_229.jpg",
+      "credit": "Epicgenius",
+      "date": "2023-06-01",
+      "license": "CC BY-SA 4.0",
+      "sha256": "52a45d4f31a302d5e0712e88a9efa98225951c8dc755cdae093d86eeef1ae688",
+      "observed": "Four broad recessed panels, not eight small panels, in the cream outer door. Fluted columns, four fanlight spokes, plate above the letter slot and two open iron standards.",
+      "size": [960, 640]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:NoHo_Jun_2023_235.jpg",
+      "credit": "Epicgenius",
+      "date": "2023-06-01",
+      "license": "CC BY-SA 4.0",
+      "sha256": "c4334c155a72dae238670443df9a73df48e8cd127450c47e13d32ea824725824",
+      "observed": "Pale patch on the brick side above a gated lot. White strip at the corner. No transcription of paint or graffiti.",
+      "size": [960, 640]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:NoHo_Jun_2023_238.jpg",
+      "credit": "Epicgenius",
+      "date": "2023-06-01",
+      "license": "CC BY-SA 4.0",
+      "sha256": "9196335242c09f95f8bd3bac338258046dfc628dc24abe2286689b69e13e0e41",
+      "observed": "The curved surround has several concentric moldings, a stepped key and square blocks on the jambs. Recessed sidelights are behind the columns.",
+      "size": [500, 750]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Merchant%27s_House_Museum_(48072654706).jpg",
+      "credit": "Ajay Suresh",
+      "date": "2019-06-15",
+      "license": "CC BY 2.0",
+      "sha256": "c8e599f880b0010f9159d3b064853199572840a4178f28acc74ad26482823b66",
+      "observed": "The eastern lot is open in this view. Tall red-brick flank, lighter plaster above, sloping edge and a small patch of brick near the front roof. Tree in leaf at left.",
+      "size": [500, 667]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Seabury_Tredwell_House,_29_East_Fourth_Street,_New_York,_New_York_County,_NY_HABS_NY,31-NEYO,30-_(sheet_1_of_9).tif",
+      "credit": "Historic American Buildings Survey NY-440, sheet 1 of 9",
+      "date": "WPA survey; drawing date not established",
+      "license": "Public domain",
+      "sha256": "cbfc3ed88a1003d5d6255af61819f3e12303253ba11e181d8d8c42cb854d0d34",
+      "observed": "Roof plan: one long ridge, four projecting dormers. Two fireplace groups along the party wall.",
+      "size": [960, 781]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Seabury_Tredwell_House,_29_East_Fourth_Street,_New_York,_New_York_County,_NY_HABS_NY,31-NEYO,30-_(sheet_2_of_9).tif",
+      "credit": "Historic American Buildings Survey NY-440, sheet 2 of 9",
+      "date": "WPA survey; drawing date not established",
+      "license": "Public domain",
+      "sha256": "2bab594ad3729a4f4c1bcfc63611da222accd28ee8352c6784caf5751b133918",
+      "observed": "Transverse elevations and long section. Read floor spacing, roof offsets, stepped rear sash and fence proportions at the printed scale.",
+      "size": [960, 779]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Seabury_Tredwell_House,_29_East_Fourth_Street,_New_York,_New_York_County,_NY_HABS_NY,31-NEYO,30-_(sheet_3_of_9).tif",
+      "credit": "Historic American Buildings Survey NY-440, sheet 3 of 9",
+      "date": "WPA survey; drawing date not established",
+      "license": "Public domain",
+      "sha256": "e3abbac8c6f0e4d54582fc765d727b7d871ab8034ed9063467c233213f272ef8",
+      "observed": "Exterior details: round-headed dormer sash, cornice, grille and stair elevation.",
+      "size": [960, 781]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Seabury_Tredwell_House,_29_East_Fourth_Street,_New_York,_New_York_County,_NY_HABS_NY,31-NEYO,30-_(sheet_4_of_9).tif",
+      "credit": "Historic American Buildings Survey NY-440, sheet 4 of 9",
+      "date": "WPA survey; drawing date not established",
+      "license": "Public domain",
+      "sha256": "d3782b3b31a5d0ba1ad34fe541f05b6cf369e52c47473d14a28f826aa152eb12",
+      "observed": "Entrance plan and exterior and vestibule elevations. Columns stand forward of the sidelights. Use the modern street photograph for the visible leaf.",
+      "size": [960, 781]
+    }
+  ],
+  "fit": {
+    "frame": "x runs from ring[0] along the 7.53 m East Fourth Street frontage. d goes into the house, y up, all metres. Pavement at -0.68. Roof and opening coordinates are fits, not transcribed HABS dimensions.",
+    "source": "USGS NY_NewYorkCity EPT, depths 0–8",
+    "ground": 13.04,
+    "groundCount": 31,
+    "groundSample": "Median of class 2 for 0 < x < 7.533 and -6 < d < 0.",
+    "roof": "Class 1 and 17. Outside dormers, front y ≈ 14.86 + 0.559d, rear 24.05 - 0.565d - 0.050x. Two chimneys at the left. Front dormers rise to about 17.8 m, rear closer to 17.2 m.",
+    "controls": "1936 front elevation, approximate [x,y,d,u,v] at the upper façade, u,v pixels from upper left. Photographic rectification unknown. Not used for the 2023 door panels.",
+    "points": [
+      [0, 14.791, -0.34, 119, 217],
+      [7.53, 14.791, -0.34, 365, 216],
+      [1.37, 12.57, 0, 163, 289],
+      [6.117, 12.57, 0, 319, 288],
+      [1.37, 10.7, 0, 161, 353],
+      [6.117, 10.7, 0, 319, 352],
+      [1.37, 9.12, 0, 156, 407],
+      [6.117, 9.12, 0, 320, 406],
+      [1.37, 6.69, 0, 152, 490],
+      [6.117, 6.69, 0, 321, 490],
+      [1.37, 4.81, 0, 149, 561],
+      [3.742, 4.81, 0, 234, 561],
+      [1.37, 2.1, 0, 146, 659],
+      [3.742, 2.1, 0, 232, 658],
+      [6.094, 5.443, -0.22, 326, 534],
+      [1.96, 17.79, 0.3, 186, 139],
+      [5.73, 17.79, 0.13, 301, 136]
+    ],
+    "check": "431/477 roof samples within 0.5 m, median absolute residual 0.132 m to the top of the packed mesh. Includes 134/151 in the first 4.85 m and 118/136 behind d 12.4. Greatest uncertainty at stack and dormer edges. Class 1 or 17, 12 < y < 21, 0.05 < x < 7.48, 0 < d < 16.7. Fitting data, not a holdout."
+  },
+  "caveats": "Based on the June 2023 street views. Dormer, window, trim, ironwork, paint scars and parapet details simplified. Historic rear placement approximate, especially the garden level; not verified today. No neighboring garden or basement excavation modeled. One illustrative crown narrowed without moving the mapped trunk."
+}
