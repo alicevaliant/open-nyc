@@ -110,7 +110,7 @@ export function references(entries, { bin, observed = '', ring, part }) {
     const score = matched.reduce((n, t) => n + (Object.hasOwn(families, t) ? 3 : 1), scale * 0.9)
     hits.push({ score, entry, matched })
   }
-  hits.sort((a, b) => b.score - a.score || a.example.bin - b.example.bin)
+  hits.sort((a, b) => b.score - a.score || a.entry.bin - b.entry.bin)
   return hits.slice(0, 3).map(({ entry, matched }) => {
     const { bin, name, source, survey, test, parts } = entry
     return { bin, name, source, survey, test, parts, matched }

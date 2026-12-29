@@ -30,6 +30,15 @@ test('a tower with a curtain wall ranks above a glazed bell tower', () => {
   assert.ok(results[0].matched.includes('tower'))
 })
 
+test('equally strong matches, including part-only searches, sort by numeric BIN', () => {
+  const examples = [104, 21, 95, 38].map(bin => ({
+    bin, parts: ['archHead'], terms: new Set(['arch']),
+  }))
+  for (const query of [{ part: 'archHead' }, { observed: 'arches' }]) {
+    assert.deepEqual(references(examples, query).map(e => e.bin), [21, 38, 95])
+  }
+})
+
 test('the target is excluded and footprint scale breaks ties without creating evidence', () => {
   const examples = [10, 19, 20, 2, 9].map((size, bin) => ({
     size, bin, parts: [], terms: new Set(['armory', 'arch']),
