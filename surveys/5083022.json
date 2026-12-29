@@ -1,0 +1,335 @@
+{
+  "bin": 5083022,
+  "tile": [
+    4814,
+    6171
+  ],
+  "feature": 2451371320,
+  "ring": [
+    [
+      -37337,
+      46266
+    ],
+    [
+      -37348,
+      46267
+    ],
+    [
+      -37349,
+      46262
+    ],
+    [
+      -37365,
+      46264
+    ],
+    [
+      -37365,
+      46269
+    ],
+    [
+      -37376,
+      46270
+    ],
+    [
+      -37374,
+      46291
+    ],
+    [
+      -37335,
+      46287
+    ]
+  ],
+  "bbl": "5067240025",
+  "address": "5910 Amboy Road, Staten Island",
+  "identity": "The Commons title gives 5910 Amboy Road. Its camera location is north of the house, across Amboy. The 5910 label at [−37355,46278] lies inside this part; the city BIN on this lot has no street string but its eight-corner outline and central projection agree. The mapped 7.3 m projecting edge faces the road and corresponds to the open porch, not a full-height extension. Three unequal roof ridges confirm the left and right wings.",
+  "sources": [
+    {
+      "date": "2016-05-20",
+      "credit": "JERRYE & ROY KLOTZ, M.D.",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        634
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:HOUSE_AT_5910_AMBOY_ROAD,_RICHMOND_COUNTY,_NY.jpg",
+      "sha256": "01d6ad1f5c0721caf5adddda4cc47ae345ae396e6b42c35726740c4f356aa90a",
+      "observed": "White horizontal boards, dark brown roof planes, three brick stacks. Left wing higher than right. Four pale square porch posts under a shallow roof with dentils; three short upper sashes under a second band. Sidelights and divided transom around a dark inner door at left, two divided sash windows to its right. One clear left-wing sash and a second dark opening behind a bush. Smaller right sash. Flowering shrubs, high lawn, low stone wall and a stair cut near the right end.",
+      "controls": "Rows are [x, height, z, u, v] in local metres and preview pixels from top left. Camera parameters [x, height, z, yaw, pitch, roll, focal px] use radians: yaw from −z toward +x, pitch positive up, roll clockwise in the image; principal point at image center.",
+      "camera": [
+        10.3888,
+        1.3515,
+        26.5128,
+        -0.07677,
+        0.1142,
+        0.00948,
+        1006.27
+      ],
+      "silhouette": [
+        [
+          4.9,
+          6.05,
+          0.53,
+          349,
+          251
+        ],
+        [
+          12.91,
+          6.05,
+          0.53,
+          657,
+          248
+        ],
+        [
+          4.85,
+          4.48,
+          2.38,
+          332,
+          302
+        ],
+        [
+          12.93,
+          4.48,
+          2.38,
+          661,
+          302
+        ],
+        [
+          5.1,
+          1.81,
+          2.17,
+          339,
+          415
+        ],
+        [
+          12.62,
+          1.81,
+          2.17,
+          650,
+          416
+        ],
+        [
+          5,
+          8.05,
+          -2.24,
+          377,
+          204
+        ],
+        [
+          12.83,
+          8.05,
+          -2.24,
+          642,
+          201
+        ],
+        [
+          0.6,
+          8.14,
+          -1.9,
+          222,
+          199
+        ],
+        [
+          12.45,
+          9.23,
+          -1.95,
+          633,
+          155
+        ],
+        [
+          17.17,
+          7.46,
+          -2.1,
+          790,
+          220
+        ]
+      ],
+      "openingAndPostMarks": [
+        [
+          1.21,
+          3.36,
+          -0.11,
+          217,
+          355
+        ],
+        [
+          3.265,
+          3.37,
+          -0.11,
+          292,
+          355
+        ],
+        [
+          6.14,
+          3.09,
+          -0.23,
+          398,
+          366
+        ],
+        [
+          9.04,
+          3.39,
+          -0.11,
+          506,
+          355
+        ],
+        [
+          11.34,
+          3.4,
+          -0.11,
+          593,
+          355
+        ],
+        [
+          14.35,
+          3.05,
+          -0.11,
+          709,
+          369
+        ],
+        [
+          6.6,
+          5.59,
+          -0.11,
+          416,
+          273
+        ],
+        [
+          8.87,
+          5.59,
+          -0.11,
+          500,
+          273
+        ],
+        [
+          11.19,
+          5.59,
+          -0.11,
+          587,
+          273
+        ],
+        [
+          5.08,
+          4.17,
+          2.2,
+          341,
+          316
+        ],
+        [
+          7.59,
+          4.17,
+          2.2,
+          442,
+          316
+        ],
+        [
+          10.12,
+          4.17,
+          2.2,
+          546,
+          316
+        ],
+        [
+          12.6,
+          4.17,
+          2.2,
+          649,
+          316
+        ]
+      ],
+      "reading": "Soft-L1 pinhole fit (3 px) to approximate eaves, porch, ridge and stacks. Median silhouette miss 2.52 px, worst 7.08 px. Shifted the first two openings from x 1.6 and 3.7 to 1.21 and 3.265, and middle upper sash from 8.6 to 8.87 after projection. Final opening and post marks within 1 px by construction, not independent accuracy. Foreground grade and stair are less certain than the wall."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "Metres from ring[0] toward ring[5], z positive toward Amboy; y above the class 2 median for 0<x<17.74, 10.5<z<12.5. Viewer sidewalk −0.68. Lawn near the porch around 1.25 m above walk. Rectangle squared to 17.74 by 9.55 m excluding the projection.",
+    "ground": 10.99,
+    "groundCount": 36,
+    "groundP10P90": [
+      10.895,
+      11.07
+    ],
+    "method": "Non-ground returns in open x,z rectangles. Each row [xmin,xmax,zmin,zmax, a,b, count, median absolute prediction error, count within 0.5 m] fits h = a + b*z with soft-L1 scale 0.08 m. Five folds by return index modulo 5 in scan crop order within the mask, predicting each return once. Errors in metres.",
+    "planes": [
+      [
+        0.6,
+        4.9,
+        -2,
+        0.65,
+        5.381,
+        -0.765,
+        23,
+        0.046,
+        23
+      ],
+      [
+        0.6,
+        4.9,
+        -4.9,
+        -2.5,
+        8.754,
+        0.807,
+        21,
+        0.142,
+        21
+      ],
+      [
+        5.4,
+        12.3,
+        -2.1,
+        0.5,
+        6.419,
+        -0.724,
+        35,
+        0.057,
+        35
+      ],
+      [
+        5.4,
+        12.3,
+        -4.74,
+        -2.5,
+        9.66,
+        0.763,
+        31,
+        0.109,
+        31
+      ],
+      [
+        13.35,
+        17.26,
+        -2.1,
+        0.45,
+        4.813,
+        -0.718,
+        26,
+        0.114,
+        19
+      ],
+      [
+        13.35,
+        17.26,
+        -4.9,
+        -2.55,
+        5.803,
+        -0.098,
+        27,
+        0.644,
+        13
+      ],
+      [
+        5.4,
+        12.4,
+        1,
+        2.25,
+        4.947,
+        -0.166,
+        16,
+        0.065,
+        16
+      ]
+    ],
+    "reading": "Front and back of each pitch pair left to right, then porch. Right rear fails: high vegetation overlaps the roof; interpreted a falling slope. Rear shed also mixed. For 0.8<x<12.4, −9.2<z<−5.3 only 56/113 are below 6 m. The lower subset fits 5.097+0.059z with median error 0.065 m. Continued this across the hidden right rear. Stack tops based on silhouette with supporting high returns at (0.27,−1.94) and (12.70,−1.62), 8.16 and 9.08 m.",
+    "meshCheck": "Packed vertical rays at all 408 class 1 returns over 0<x<17.74, −9.55<z<0: 408 hits, median absolute discrepancy 0.197 m, 237 within 0.5 m, p90 8.67 m including trees. Inset center (5.4<x<12.3, −4.74<z<0.5): 69/69 within 0.5 m, median 0.073 m. Porch mask: 16/16, median 0.043 m."
+  },
+  "caveats": "One 2016 view. Side and back elevations unknown; lower shed extrapolated under canopy. Right stack, door and casing depths, hidden sash bottoms, post and stair profiles, shrub forms, individual masonry and lawn edges interpreted. No claim to actual species, landscaping today or exact extent of the retaining wall. Side and rear terrain remain flat."
+}

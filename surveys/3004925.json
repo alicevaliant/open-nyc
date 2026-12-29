@@ -1,0 +1,151 @@
+{
+  "bin": 3004925,
+  "tile": [
+    4824,
+    6161
+  ],
+  "feature": 32628710,
+  "ring": [
+    [
+      965,
+      7996
+    ],
+    [
+      977,
+      7962
+    ],
+    [
+      941,
+      7949
+    ],
+    [
+      929,
+      7983
+    ]
+  ],
+  "bbl": 3003550022,
+  "address": "440 Clinton Street, Brooklyn",
+  "identity": "John Rankin House. City record 3004925 on lot 3003550022: 440 CLINTON ST, three floors, 16.1 m. The map feature groups many shells; only the quadrilateral at the southwest corner of Carroll and Clinton matches here. Street-left to right runs north-northeast along Clinton, centerline about 11.25 m out. The Commons camera geotag projects to x 6.56 m, 13.04 m in front, consistent with the close, slightly left-of-center view.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:John_Rankin_House_440_Clinton_Street_Brooklyn.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2013-01-19",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        853
+      ],
+      "sha256": "1fcbbccf323c37afaf1f127e108090ec54628e3c0600c35358c9b2ef1078e216",
+      "observed": "Clinton elevation: red brick with a projecting center field and end piers under a pale dentilled crown. Three by three bays; short attic sashes, tall intermediate lights and just two pairs of pale louvered shutters downstairs. Broad gray stepped heads. Shadowed, paneled entrance and round-headed inner light inside square stone portal; dark double doors with paired round fittings and kick plates. Central steps, iron rails and low fence with dressed posts, clipped greenery. Right side open to sky; no side window reading.",
+      "frontControlsPx": [
+        [
+          114,
+          56
+        ],
+        [
+          834,
+          103
+        ],
+        [
+          895,
+          793
+        ],
+        [
+          70,
+          811
+        ]
+      ],
+      "openingControlsPx": [
+        [
+          242,
+          164,
+          319,
+          230
+        ],
+        [
+          458,
+          174,
+          532,
+          237
+        ],
+        [
+          662,
+          185,
+          731,
+          248
+        ],
+        [
+          234,
+          313,
+          313,
+          443
+        ],
+        [
+          461,
+          319,
+          536,
+          447
+        ],
+        [
+          670,
+          323,
+          746,
+          449
+        ],
+        [
+          226,
+          535,
+          306,
+          675
+        ],
+        [
+          688,
+          533,
+          757,
+          665
+        ],
+        [
+          447,
+          524,
+          554,
+          702
+        ]
+      ],
+      "reading": "Estimated wall top and obscured foot corners rectified to 16.319 × 14.60 m. Opening boxes [left,top,right,bottom] from top row down, portal last. Outer brick edges, not projecting cornice tips, constrain width. After revising the concealed right foot and sharing each tier across the bays, planar reprojection of nine modeled centers differs by 0.85–5.29 px. Internal fit only, not a test of depth."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT depths 0–8",
+    "frame": "Metres: x from first vertex toward street right, d inward, y above pavement. World deck −0.68. Grade: 25 class 2 points, 0.5 < x < width−0.5 and −6 < d < −3.",
+    "ground": 16.6,
+    "eave": 14.569,
+    "slopes": [
+      0.14669,
+      0.126695,
+      0.134203,
+      0.173411
+    ],
+    "validation": "Class 1, 0.9 < x < width−0.9, 0.75 < d < 16.6. Minimum of planes rising from left, right, front and rear eaves; x corrected for 0.126 m rear shift. Soft L1 scale 0.05 m. Hold out each of five equal depth strips in turn: median absolute error 0.083 m, 157 of 163 within 0.5 m. Refit all; ridge ~15.68 m. Edge check: 17 class 1 at 0 < d < 0.9 and 1 < x < width−1, median 14.59 m, partly overlapping fit. Four high returns near right edge at depths 3.46–4.88 and 12.48–13.08, 15.85–16.05 m high; treated as two low stacks.",
+    "axes": [
+      3.55,
+      8.22,
+      12.83
+    ],
+    "tiers": [
+      [
+        2.38,
+        4.96
+      ],
+      [
+        6.69,
+        9.34
+      ],
+      [
+        11.05,
+        12.46
+      ]
+    ]
+  },
+  "caveats": "Single 2013 view; no current-condition claim. Ignore seasonal decorations, flag and signage. Lower wall partly concealed. Shutter blades, sash bars, metalwork, greenery, stone profiles, tread count and projection, exact inner door arch, colors, roof break lines and stack outlines inferred. No conjectural openings on the unseen sides or back. Isolated high returns at left not resolved. Stoop and fence stop short of mapped footway, 2.9–3.2 m out."
+}

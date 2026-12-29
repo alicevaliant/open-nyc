@@ -1,0 +1,140 @@
+{
+  "bin": 3022105,
+  "address": "271 9th Street, Brooklyn",
+  "bbl": "3010040060",
+  "tile": [
+    4824,
+    6162
+  ],
+  "feature": 2418288660,
+  "ring": [
+    [
+      3059,
+      10819
+    ],
+    [
+      3080,
+      10832
+    ],
+    [
+      3101,
+      10797
+    ],
+    [
+      3082,
+      10785
+    ],
+    [
+      3073,
+      10799
+    ],
+    [
+      3071,
+      10798
+    ]
+  ],
+  "identity": "William B. Cronyn House. The Commons description gives this address between Fourth and Fifth. The linked house polygon (OSM way 248237118, Q8004780) overlaps this single BIN shell (92/90 percent). The mapped 9th Street centerline is 18.4 m in front of the short southwest edge. The photographer’s listed position resolves to about x=11, d=−12.5 facing NNE, consistent with the visible right return. The pair of high corners and twin low projections agree with the laser.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:William_B._Cronyn_House_271_9th_Street_South_Slope.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2013-03-03",
+      "license": "CC BY-SA 4.0",
+      "sha256": "606f2b696ad9268535e6aefeed77d0df79d7237a4bb90acd1eb50c060961c8d5",
+      "size": [
+        500,
+        625
+      ],
+      "observed": "Pale blue with a ribbed red foot, tall glazed canted bays with ribbed metal hips, a columned porch and divided door. Three paired windows in stepped vermilion surrounds; pale dentils and brackets below a steep patterned mansard with two flower rosettes. Narrow side dormers below raised crests flank a wider arched group. Iron fence and bushes mask the foot of the house.",
+      "plane": "Wall-plane projective fit: [x, height, u, v] anchors below. Heights of the lower cornice course and sill datum estimated; lower corners extrapolated. Opening marks in pixels TL TR BL BR for each window.",
+      "anchors": [
+        [
+          0,
+          7.79,
+          58,
+          269
+        ],
+        [
+          11.18,
+          7.79,
+          445,
+          205
+        ],
+        [
+          0,
+          1.15,
+          39,
+          520
+        ],
+        [
+          11.18,
+          1.15,
+          472,
+          537
+        ]
+      ],
+      "marks": [
+        [
+          91,
+          283
+        ],
+        [
+          134,
+          279
+        ],
+        [
+          90,
+          347
+        ],
+        [
+          134,
+          345
+        ],
+        [
+          181,
+          270
+        ],
+        [
+          228,
+          264
+        ],
+        [
+          180,
+          339
+        ],
+        [
+          227,
+          335
+        ],
+        [
+          306,
+          251
+        ],
+        [
+          365,
+          244
+        ],
+        [
+          307,
+          327
+        ],
+        [
+          367,
+          322
+        ]
+      ],
+      "comparison": "Paired sashes span ±0.72 m, height 5.45–7.21. Replacing equally spaced centers 2, 5.59, 9.18 with 2.04, 4.97, 8.55 reduced median/worst reprojection miss from 21.2/28.1 to 1.2/2.8 px on 12 marks. Fitted controls, not a check on depth."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT, depths 0–8. Metres from ring[0] along the first edge; d positive toward rear. Ground: 17 class 2 returns 0<x<11.18, −9<d<−5, median 15.05 m (P10–90 14.862–15.118). Viewer grade −0.68.",
+    "method": "Classes 1 and 17; soft L1 scale 0.08 m. Hold out floor(x)+2 floor(d) congruent to 1 mod 5. Below: all-return coefficients; prediction errors use fits excluding the holdout.",
+    "wing": "1.5<x<10, 11.7<d<17.9: 184 samples. h=6.0603+0.0131x−0.0816d. Median absolute error 0.095 m; 39/40 within 0.5 m.",
+    "cap": "2.65<x<8.55, 4.45<d<8.75: 75 samples. Hip approximation h=16.8845−max(0.7166|x−5.9437|,1.0276|d−6.5852|). Median absolute error 0.194 m; 12/14 within 0.5 m; mixed edge returns (P90 miss 2.21 m).",
+    "levels": "Front eave median 8.75 m (22 returns, 0<x<11.3, −0.62<d<−0.15, 8<h<9.5). Upper deck 11.53 m (74 returns, 1.6<x<9.5, 1.65<d<10 excluding x>1.9 and d>3.75). Corner caps: 12.62 and 12.615 m (19 and 16 returns, 0.65<d<2.5, x 0.75–2.8 and 8.8–10.7)."
+  },
+  "caveats": [
+    "One dated view. Wing, sides and central raised roof are plain laser-constrained masses, not observed elevations. The high roof is behind the mansard and its exact shape is uncertain.",
+    "Relief, threshold height, cresting, bay depths, planting and fence spacing are approximate. No tenant signs or treatment behind the bushes inferred."
+  ]
+}

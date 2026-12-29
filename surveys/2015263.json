@@ -1,0 +1,146 @@
+{
+  "bin": 2015263,
+  "tile": [
+    4828,
+    6150
+  ],
+  "feature": 2751235220,
+  "ring": [
+    [
+      19181,
+      -38207
+    ],
+    [
+      19119,
+      -38221
+    ],
+    [
+      19106,
+      -38162
+    ],
+    [
+      19167,
+      -38148
+    ]
+  ],
+  "bbl": "2032480070",
+  "address": "118 Eames Place, Bronx",
+  "identity": "The city footprint for lot 2032480070 matches this one part of the shared map feature. Its 28.77 m north-facing front sits across Eames Place from the head of Claflin Avenue. Both street blades and the Jerome Park Branch inscription appear in the photograph. The Commons camera coordinates (40.869342, -73.901297) project 18.0 m in front of the right end, consistent with the view into the return at the doors.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:NYPL_Bronx_Jerome_Park_Library_IMG_3801_HLG.jpg",
+      "credit": "Hugo L. González",
+      "date": "2018-06-16",
+      "license": "CC BY-SA 4.0",
+      "sha256": "9fb0727ef4dedc02bbc848b4d840e2734d9377e7f869621a69e23a3ddde48854",
+      "size": [
+        960,
+        720
+      ],
+      "observed": "Dark red brick with a narrow pale cap. Broad band of glass in four horizontal rows, ten wide bays then four narrower ones; pale projecting rails continue around a short return. Two lines of pale lettering above the right end. Paired glass doors below a divided high transom in a deep reveal, a projecting canopy and a taller white frame with a slatted soffit. A pole crosses the letters and cars hide part of the sill."
+    }
+  ],
+  "fit": {
+    "front": "Start at the east end. Metres towards the doors; positive depth into the lot. Local y=0 is the flat illustrated sidewalk. Front coping 5.08 m, a visual estimate informed by high edge returns; 4.70 m above the higher entrance pavement in the photo. Keep the rails level and bring the threshold down to the model sidewalk.",
+    "frontControlsPx": [
+      [
+        50,
+        353
+      ],
+      [
+        855,
+        285
+      ],
+      [
+        862,
+        490
+      ],
+      [
+        45,
+        473
+      ]
+    ],
+    "controls": "Estimated left and right ends of coping, then right and left at entrance pavement level (left extrapolated). Plane 28.767 × 4.70 m. Add 0.38 m to the rectified heights for the model datum.",
+    "postXpx": [
+      110,
+      144,
+      179,
+      218,
+      258,
+      302,
+      348,
+      398,
+      451,
+      508,
+      570,
+      605,
+      640,
+      676,
+      718
+    ],
+    "railYpx": [
+      [
+        466,
+        449,
+        431,
+        414,
+        397
+      ],
+      [
+        478,
+        452,
+        426,
+        401,
+        374
+      ]
+    ],
+    "check": "Overlay of the fitted rail lines and posts. Reprojecting post centres at y=1.913 and both ends of each rail through this plane gives median absolute coordinate offset 1.17 px, max 2.65 across 25 marks. The controls, glazing depths and hidden edges are not independently tested.",
+    "roof": "USGS NY_NewYorkCity EPT, metres. Median class 2 grade 50.72 (109 samples, x=0.5–28.27, 1–5 m in front); rises from about 50.20 at left to 51.10 at doors. Fit a constant separately per box. Reserve 2 m squares with (floor(x/2) + 2 floor(depth/2)) mod 5 = 0, then refit with all samples. Below: x limits, depth limits, total returns, held-out returns, held-out median absolute error and full median height above grade. Simplify both low boxes to 4.74. Mixed heights immediately west of the broad lower roof are not used for a further level.",
+    "boxes": [
+      [
+        1,
+        18,
+        1,
+        26,
+        380,
+        84,
+        0.075,
+        4.74
+      ],
+      [
+        19,
+        25,
+        1,
+        12,
+        63,
+        15,
+        0.055,
+        4.73
+      ],
+      [
+        26.1,
+        28.5,
+        1,
+        26.8,
+        48,
+        10,
+        0.07,
+        7.205
+      ],
+      [
+        22.3,
+        25.4,
+        13.4,
+        22.8,
+        18,
+        3,
+        0.1,
+        7.185
+      ]
+    ]
+  },
+  "caveats": [
+    "The entrance recess, canopy depth, door furniture and lettering are approximations. The door and masking pole are not on the rectification plane.",
+    "Return walls and rear openings are not documented by this view. Roof boundaries and parapets are estimates. The small western samples do not verify individual rooftop objects."
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "bin": 1013717,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 33574460,
+  "ring": [
+    [
+      475,
+      -6267
+    ],
+    [
+      492,
+      -6258
+    ],
+    [
+      514,
+      -6297
+    ],
+    [
+      504,
+      -6302
+    ],
+    [
+      505,
+      -6304
+    ],
+    [
+      498,
+      -6308
+    ]
+  ],
+  "bbl": "1007640015",
+  "address": "241 West 14th Street, Manhattan",
+  "identity": "BIN 1013717, BBL 1007640015. The photograph identifies 241 West 14th Street between Seventh and Eighth Avenues; 241 is also visible on the dark entry door. The south-facing 8.706 m frontage is between attached neighbors, on the 20 m map part with a stepped rear; the modeled street and laser samples both meet this edge.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Norwood_House_241_West_14th_Street.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2011-03-14",
+      "license": "CC BY-SA 4.0",
+      "sha256": "4f4a8bd8e1a3a95218810e0716948bdb672d116f2ad50fb5e540b77605aad7f4",
+      "size": [
+        500,
+        776
+      ],
+      "observed": "Red brick between brown fronts. Broad raised steps at left with iron rails, paired square piers and a deep shadowed door marked 241; looped black railing below two tall transomed parlor openings. Three upper stacks with stepped buff surrounds, small feet below the sills and pale glazing bars. Shorter attic lights and a projecting pale cornice with square blocks. Partial dark bars below the right parlor light. Tree crosses the right bays."
+    }
+  ],
+  "front": {
+    "door": [
+      0.78,
+      2.11,
+      2.38,
+      5.52
+    ],
+    "parlor": [
+      [
+        3.905,
+        2.28,
+        5.025,
+        5.29
+      ],
+      [
+        6.82,
+        2.28,
+        7.94,
+        5.29
+      ]
+    ],
+    "upper": [
+      [
+        7.41,
+        9.65
+      ],
+      [
+        11.37,
+        13.45
+      ],
+      [
+        14.92,
+        16.02
+      ]
+    ],
+    "centers": [
+      1.52,
+      4.53,
+      7.42
+    ],
+    "controlsPx": [
+      [
+        96,
+        -1
+      ],
+      [
+        380,
+        71
+      ],
+      [
+        411,
+        719
+      ],
+      [
+        75,
+        739
+      ]
+    ],
+    "spansPx": [
+      [
+        113,
+        179,
+        488,
+        637
+      ],
+      [
+        237,
+        278,
+        502,
+        628
+      ],
+      [
+        341,
+        379,
+        508,
+        626
+      ],
+      [
+        124,
+        168,
+        317,
+        409
+      ],
+      [
+        237,
+        280,
+        336,
+        419
+      ],
+      [
+        336,
+        373,
+        346,
+        427
+      ],
+      [
+        127,
+        169,
+        175,
+        252
+      ],
+      [
+        235,
+        278,
+        199,
+        272
+      ],
+      [
+        332,
+        369,
+        215,
+        286
+      ],
+      [
+        129,
+        171,
+        86,
+        124
+      ],
+      [
+        234,
+        273,
+        110,
+        148
+      ],
+      [
+        330,
+        365,
+        132,
+        165
+      ]
+    ],
+    "reading": "Homography: top left and right cornice and estimated grade at right and left, on the 8.706 by 18.2 m front. [left, right, head, sill] at edge midpoints from left to right, bottom to top; thresholds and parlor sills partly hidden. Rechecked right second-floor head behind branches at y 346, not shade edge 353; narrowed parlor spans. Final projection of the opening rectangles: median absolute residual 0.67 px and max 3.34 px on 48 edges, a consistency check on this reading, not independent accuracy."
+  },
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT depths 0–8",
+    "ground": 7.27,
+    "frame": "Metres, x along 14th Street from left, d inward. Median of 11 class 2 returns (0 < x < width, -8 < d < -3) ranging 7.19–7.39. Viewer sidewalk -0.68.",
+    "eave": 18.2,
+    "peak": 19.229,
+    "ridge": 8.403,
+    "frontSlope": 0.16502,
+    "rearSlope": -0.21981,
+    "rear": {
+      "high": 19.35,
+      "low": 14.815,
+      "lip": 16.45
+    },
+    "validation": "Heights above ground; classes 1 and 17. Continuous two-slope fit to d with soft L1 scale 0.07 m, 0.85 < x < width minus 0.45 and 0.7 < d < 14. Rotate held-out (2 floor(x) + floor(d)) modulo 5: 291 predictions, median absolute error 0.068 m, 284 within half a metre. Front cap near the median 18.25 m of 29 hits above 10 m with 0 < x < width, -0.6 < d < 0.3. Rear medians above 10 m in [xmin,xmax,dmin,dmax]: high [1.5,3.9,18.2,20.8] n=23, low [4.7,8.3,17,18.7] n=14, lip [4.7,8.3,19,20] n=17. Rear levels not cross-validated."
+  },
+  "caveats": "Phases may differ between the photograph and laser survey. Estimated grade corners, stoop projection, iron tracery, moldings and sash depths. Partial basement light only. The rear break lines are approximate; mixed returns around 14–17 m back, isolated high points and rooftop objects are not resolved. No elevation claim for rear or shared side walls."
+}

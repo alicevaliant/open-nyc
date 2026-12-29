@@ -1,0 +1,72 @@
+{
+  "bin": 3040218,
+  "tile": [
+    4828,
+    6161
+  ],
+  "feature": 2475020330,
+  "ring": [
+    [
+      16567,
+      7200
+    ],
+    [
+      16562,
+      7172
+    ],
+    [
+      16566,
+      7172
+    ],
+    [
+      16564,
+      7158
+    ],
+    [
+      16560,
+      7159
+    ],
+    [
+      16556,
+      7132
+    ],
+    [
+      16521,
+      7138
+    ],
+    [
+      16528,
+      7182
+    ],
+    [
+      16536,
+      7181
+    ],
+    [
+      16540,
+      7204
+    ]
+  ],
+  "bbl": "3014980035",
+  "address": "8 Thomas S. Boyland Street, Brooklyn",
+  "identity": "BBL 3014980035: one mapped shell overlaps the city footprint by 96% in both directions. The Commons description gives this address, the door reads SARATOGA BRANCH and the camera is northeast of the corner of Thomas S. Boyland and Macon. The 6.40 m entrance projects between nearly equal wings on the east edge, with the deep north wall at photo right. Ring starts at the southeast corner.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Saratoga_Library.jpg",
+      "credit": "Don Wiss",
+      "date": "2022-03-07",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        568
+      ],
+      "sha256": "0b38b8d66b4bcaca594a13c5e0bebb0d28bc579540456562fe1430de90ad3cd9",
+      "observed": "Three tall paired lights each side of a projecting portal, three more wrapping onto Macon Street. Shallow transoms, brown frames and central bars, pale sills and keys, dark rust brick, dentils below a narrow ochre rim. A dark green inscription above red paired doors, light stone surrounds and a central shield. Trees, bars and library board obscure parts of the openings and much of the raised base. Steps left and sloping approach at right."
+    }
+  ],
+  "fit": {
+    "photo": "960 × 568, top-left origin. Read Boyland window centers at x ≈ 67, 132, 187 and 461, 565, 678 px. Macon ≈ 832, 871 and 903. Used an upright perspective fit to the corners, continuous sill and 6.53 m eave. The Macon cornice ends before the low rear bay; treating it as the entire wall displaced that last opening by 17 px. After shortening the control line and resetting bay positions the packed glass projects to x = 69, 132, 188; 462, 565, 679; 830, 870, 902. These are adjustments to the same view, not independent validation. Side sill heights miss by up to about 10 px.",
+    "roof": "USGS NY_NewYorkCity EPT levels 0–8. Metres along ring 0→5, depth d positive west. Grade 15.96 m median of 75 class 2 points 3–7 m east. Robust lines over d=1–6, x=7–24: 6.518 + 0.439d (222 points, median absolute residual 0.056 m); d=6.5–12, x=7–13: 12.123 − 0.445d (82, 0.052 m). Long hip ridge 9.27 m at d=6.28. Secondary peak near x=16, d=10 about 8.6 m; separate rear northwest bay (x=22–30, d=13–15.7) median 5.495 m over 64. Residuals in sample, not for the entire roof."
+  },
+  "caveats": "Flat viewer grade. The north basement, hidden end walls, western roof joins and south face are simplified. Ramp and steps estimated through fencing; not an accessibility survey. Yard fence and signs omitted. Shield and keys approximate; the inscription uses modern capitals."
+}

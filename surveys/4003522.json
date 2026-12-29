@@ -1,0 +1,312 @@
+{
+  "bin": 4003522,
+  "tile": [
+    4827,
+    6158
+  ],
+  "feature": 2651590730,
+  "ring": [
+    [
+      12773,
+      -7674
+    ],
+    [
+      12893,
+      -7656
+    ],
+    [
+      12911,
+      -7775
+    ],
+    [
+      12851,
+      -7784
+    ],
+    [
+      12857,
+      -7822
+    ],
+    [
+      12792,
+      -7803
+    ]
+  ],
+  "bbl": "4002757501",
+  "address": "31-11 Thomson Avenue, Queens",
+  "identity": "The Commons description names 31-11 Thomson, opposite LaGuardia Community College. BIN 4003522 on lot 4002757501 matches way 265159081 (about 98% overlap in both directions). On this frontage the 54.92 m south wall runs along Thomson just east of the head of 31st Street. The adjacent short brick building projects beyond the west end; a gap separates the low house at the east. The six foreshortened panels fit the measured rim and the small skyline projection aligns with the front of the raised east strip. The file-page camera coordinate falls about 220 m from the inferred viewpoint, south of the opposite campus. It is not used for registration.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:LaGuardia_Community_College_td_(2022-06-04)_07_-_NYPL_Library_Services_Center.jpg",
+      "sha256": "0debc906b5db6a726c0dfd82f3a85040ec9386903871a79505f3026e2a6d983c",
+      "credit": "Tdorante10",
+      "date": "2022-06-04",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        640
+      ],
+      "observed": "Oblique view east along Thomson: six deep brick panels framed in pale concrete; continuous high slit sashes, a second ribbon to the right of twin loading portals. First entrance open behind truck, second gray roller marked NO PARKING / ACTIVE DRIVEWAY. Yellow guards, wall lamps, low ironwork, three floodlights above the coping. Low gabled neighbor and elevated tracks at right."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT depths 0–8. Metres from ring[0], x along Thomson toward ring[1], d into lot, y above grade. Model grade -0.68.",
+    "ground": 7.15,
+    "groundCount": 370,
+    "groundSample": "Class 2, 0 ≤ x < 54.919, -9 ≤ d < -2. P10/P90 7.089/7.28. Class 1 or 17 in front rim strip (0.5–54.419, 0–0.35): median 14.99 m on 69, modeled 15.02 m.",
+    "validation": "Classes 1 and 17, five folds by (floor(x/2) + floor(d/2)) mod 5. Predict each omitted fold by median of the rest, or least-squares line against d for the two ramp strips. Rows: x bounds, d bounds, count, full fit h at d=0, slope, held-out median absolute error, count within 0.5 m.",
+    "levels": [
+      [
+        11,
+        48,
+        2,
+        53,
+        4545,
+        13.86,
+        0,
+        0.04,
+        3913
+      ],
+      [
+        1,
+        8,
+        1,
+        9,
+        140,
+        13.723,
+        -0.069,
+        0.11,
+        137
+      ],
+      [
+        1,
+        8,
+        10,
+        31,
+        345,
+        14.546,
+        -0.15,
+        0.058,
+        336
+      ],
+      [
+        50.5,
+        53.5,
+        2,
+        15,
+        98,
+        17.08,
+        0,
+        0.13,
+        72
+      ],
+      [
+        50.5,
+        53.5,
+        16.5,
+        19.5,
+        20,
+        22.87,
+        0,
+        0.06,
+        19
+      ],
+      [
+        22.5,
+        25.5,
+        23,
+        31,
+        73,
+        17.23,
+        0,
+        0.06,
+        63
+      ],
+      [
+        24.5,
+        26.9,
+        65,
+        69,
+        23,
+        16.81,
+        0,
+        0.075,
+        23
+      ],
+      [
+        12,
+        23,
+        55,
+        64,
+        223,
+        13.84,
+        0,
+        0.04,
+        211
+      ]
+    ],
+    "meshCheck": "Vertical rays against packed mesh intersected at all 8,377 in-ring class 1 and 17 returns. Median absolute height error 0.06 m; 6,987 within 0.5 m; 90th percentile 1.53 m. Includes edges and secondary equipment; in-sample comparison, not a holdout.",
+    "camera": "Pinhole at (-7.322,1.558,-22.546) in x,y,d. 642.84 px focal, center (480,320); yaw 0.96479 from d toward x, up 0.23374, clockwise roll -0.05825 radians. Controls [x,y,d,u,v] at pier tops and bases: median 1.38 px, worst 5.50. Read and reprojected packed geometry. Scaling the upper ribbons down after replacing the map height with the lower scan rim reduced the first head miss from about 12 to 2 px vertically. Additional approximate checks on ribbon ends, valance, wall and roof lamps and low east roof box: all within 10 px. Not an independent photo.",
+    "controls": [
+      [
+        0.27,
+        15.02,
+        0,
+        43,
+        88
+      ],
+      [
+        9.153,
+        15.02,
+        0,
+        268,
+        177
+      ],
+      [
+        18.306,
+        15.02,
+        0,
+        404,
+        232
+      ],
+      [
+        27.459,
+        15.02,
+        0,
+        496,
+        267
+      ],
+      [
+        36.613,
+        15.02,
+        0,
+        561,
+        292
+      ],
+      [
+        45.766,
+        15.02,
+        0,
+        610,
+        311
+      ],
+      [
+        54.649,
+        15.02,
+        0,
+        647,
+        326
+      ],
+      [
+        18.306,
+        0,
+        0,
+        416,
+        504
+      ],
+      [
+        27.459,
+        0,
+        0,
+        511,
+        498
+      ],
+      [
+        36.613,
+        0,
+        0,
+        577,
+        490
+      ],
+      [
+        45.766,
+        0,
+        0,
+        628,
+        485
+      ],
+      [
+        54.649,
+        0,
+        0,
+        662,
+        482
+      ]
+    ],
+    "detailChecks": [
+      [
+        9.15,
+        10.654,
+        0.16,
+        265,
+        268
+      ],
+      [
+        9.15,
+        9.448,
+        0.16,
+        266,
+        295
+      ],
+      [
+        27.46,
+        9.448,
+        0.16,
+        500,
+        346
+      ],
+      [
+        18.31,
+        5.472,
+        -0.342,
+        409,
+        399
+      ],
+      [
+        4.58,
+        6.98,
+        -0.306,
+        161,
+        337
+      ],
+      [
+        13.73,
+        6.98,
+        -0.306,
+        345,
+        362
+      ],
+      [
+        9.54,
+        19.795,
+        0.84,
+        264,
+        88
+      ],
+      [
+        30.55,
+        19.795,
+        0.84,
+        513,
+        218
+      ],
+      [
+        52.43,
+        19.795,
+        0.84,
+        630,
+        279
+      ],
+      [
+        52.15,
+        17.08,
+        1.11,
+        615,
+        303
+      ]
+    ]
+  },
+  "caveats": [
+    "The 2022 truck blocks part of the openings. The garage interior is a shallow shadow volume. Gate heights, shutter slats, pane subdivisions and exposed ironwork are estimates. No truck or temporary flags modeled.",
+    "Plain service elevations, simplified ramp and equipment envelopes rather than machinery. The elevated east core sits behind the parapet in this photo; the visible box is the nearer, lower part. Camera tag conflicts with the street scene."
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "bin": 1083198,
+  "tile": [
+    4826,
+    6157
+  ],
+  "feature": 291853740,
+  "ring": [
+    [
+      9839,
+      -11432
+    ],
+    [
+      9816,
+      -11396
+    ],
+    [
+      9827,
+      -11389
+    ],
+    [
+      9834,
+      -11399
+    ],
+    [
+      9843,
+      -11393
+    ],
+    [
+      9859,
+      -11418
+    ]
+  ],
+  "bbl": "1013730002",
+  "address": "500 Main Street, Roosevelt Island, Manhattan",
+  "identity": "Blackwell House. Commons identifies the subject on Roosevelt Island, looking south; the camera coordinates (40.760583, -73.951250) place it northwest of this footprint. The Main Street path faces the long northwest edge. The six-point city match for BIN 1083198 on lot 1013730002 has the short wing on the southwest end. Laser returns put the portico and two dormers on this face, lower roof on the right and separate long shallow slope behind.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Blackwell_House_RI_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2010-06-25",
+      "license": "CC0 1.0",
+      "size": [
+        960,
+        853
+      ],
+      "sha256": "9ed6fd183e50d1be9c2d68c34458d55fd08923e4cef28dc31f513c4321d3f1c0",
+      "observed": "Looking south along the street side. White lap siding, five tall upper sash windows, three panes across by four high. A central dark doorway under a white pediment with two square posts, railings and five visible stair levels. Basement grilles set into a low stone base. Two gabled dormers, right brick chimney and part of the low south wing. Trees mask most of the lower left bays, left dormer and wing.",
+      "controls": [
+        [
+          0.4,
+          7.39,
+          0.19,
+          272,
+          236
+        ],
+        [
+          13.52,
+          7.39,
+          0.19,
+          761,
+          287
+        ],
+        [
+          0.4,
+          0.49,
+          0.19,
+          267,
+          595
+        ],
+        [
+          13.52,
+          0.49,
+          0.19,
+          768,
+          574
+        ],
+        [
+          6.9,
+          4.87,
+          -2.35,
+          619,
+          371
+        ],
+        [
+          13.06,
+          10.99,
+          4,
+          650,
+          161
+        ],
+        [
+          9.5,
+          9.99,
+          0.46,
+          627,
+          160
+        ],
+        [
+          4.28,
+          9.99,
+          0.46,
+          433,
+          129
+        ],
+        [
+          6.9,
+          0.83,
+          -2.2,
+          613,
+          573
+        ],
+        [
+          6.9,
+          5.66,
+          0.19,
+          543,
+          339
+        ]
+      ],
+      "reading": "Approximate [x, height, depth, pixel u, v] from image top left, including extrapolated lower left corner. Pinhole eye (-12.57, 2.578, -26.294), yaw 0.593 toward +x from +depth, up 0.038, clockwise roll 0.002 radians, effective focal 1527 px about (480,426.5). Ten fit controls median 1.5 px, max 4.5 px; not validation. The eye is an image fit, not the GPS position. The front overlay put the lower right sash centers at u=628,708 vs approximately 633,715. Moving lower windows 0.13 m right gives u=633,712. The left pair follows that shift by inference."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "Metres from ring[0]. x toward ring[1], depth perpendicular into house. Heights over 7.61 m scan elevation, median of 51 class 2 ground points at 0<x<14, -5<depth<0. The modeled floor reference follows the -0.90 m path with a deep foundation and apron meeting the -1.78 m park.",
+    "roof": "Robust planes then a simplified common section. Slopes checked below against all class 1 returns >2 m above reference inside each rectangle, including projections and vegetation, not held out. Main ridge 9.916 m at depth 4.166. Nine high returns at both ridge ends, 10.43–10.99 m. Dormer clusters x≈4.3,9.5 near front; 4.6,9.9 behind. Lower clusters x≈16.4–16.6 on both slopes of wing. Portico ridge runs outward, not parallel to main ridge.",
+    "columns": "[x0, x1, depth0, depth1, height formula, n, median absolute error metres, n within 0.5m]",
+    "sections": [
+      [
+        0.5,
+        13.5,
+        0.15,
+        3.9,
+        "7.75 + 0.52d",
+        181,
+        0.098,
+        142
+      ],
+      [
+        0.5,
+        13.5,
+        4.5,
+        8.1,
+        "11.97 - 0.493d",
+        155,
+        0.063,
+        132
+      ],
+      [
+        0.6,
+        13.6,
+        8.7,
+        11,
+        "6.59 - 0.244d",
+        87,
+        0.031,
+        78
+      ],
+      [
+        14.4,
+        19,
+        0.3,
+        2.8,
+        "5.12 + 0.584d",
+        41,
+        0.084,
+        31
+      ],
+      [
+        14.4,
+        19,
+        3.2,
+        5.8,
+        "8.55 - 0.598d",
+        50,
+        0.08,
+        35
+      ],
+      [
+        4.8,
+        8.8,
+        -2.3,
+        -0.5,
+        "4.87 - 0.46 |x-6.9|",
+        25,
+        0.052,
+        25
+      ]
+    ]
+  },
+  "caveats": [
+    "2010 street face, not present condition. Door finish, trim, blocked bays, foundation and stair dimensions approximate.",
+    "Unseen side and rear walls left plain. Wing and rear dormer details reuse the front vocabulary; rear shed supports inferred.",
+    "Path runs slightly off axis and above lawn in the viewer, exposing extra foundation. Existing canopy hides part of the right-hand roof."
+  ]
+}

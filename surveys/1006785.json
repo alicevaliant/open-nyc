@@ -1,0 +1,180 @@
+{
+  "bin": 1006785,
+  "tile": [
+    4824,
+    6159
+  ],
+  "feature": 33574330,
+  "ring": [
+    [
+      2854,
+      -3951
+    ],
+    [
+      2874,
+      -3952
+    ],
+    [
+      2871,
+      -3993
+    ],
+    [
+      2864,
+      -3993
+    ],
+    [
+      2864,
+      -3986
+    ],
+    [
+      2852,
+      -3985
+    ]
+  ],
+  "bbl": 1004650029,
+  "address": "21 Stuyvesant Street, Manhattan",
+  "identity": "Stuyvesant-Fish House. Commons description gives 21 Stuyvesant Street; lot and single city building match this ring. From the recorded camera position the south front is about 14.3 m ahead, its west edge 0.65 m left. Stuyvesant Street runs parallel. Several neighboring footprints share the map feature, not this BIN.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Stuyvesant-Fish_House.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2010-09-22",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        767
+      ],
+      "sha256": "aeb0f7204720b91a70ad7418ddaf70bd792f17641061ad935391db1c8c41f12e",
+      "observed": "Three-bay red brick front. Recessed dark right door with brass slot, slender sidelights, pale green frame and arched transom beneath a long brown cap. Low iron area fence, steps with side rails. Two rectangular plaques. Narrow white glazing bars, short upper sashes, splayed flat heads, projecting sills; green paneled shutters at parlor level. Pale projecting cornice and two round-headed dormers with pale cheeks. Tree, lamp and car obscure parts of the facade.",
+      "controlsPx": [
+        [
+          24.225,
+          91.367
+        ],
+        [
+          414.712,
+          142.166
+        ],
+        [
+          437.823,
+          694.689
+        ],
+        [
+          -4.135,
+          710.441
+        ]
+      ],
+      "aperturesPx": [
+        [
+          0,
+          1,
+          196,
+          481,
+          257,
+          601
+        ],
+        [
+          0,
+          2,
+          320,
+          475,
+          412,
+          639
+        ],
+        [
+          1,
+          0,
+          69,
+          280,
+          null,
+          null
+        ],
+        [
+          1,
+          1,
+          195,
+          289,
+          253,
+          405
+        ],
+        [
+          1,
+          2,
+          314,
+          299,
+          367,
+          411
+        ],
+        [
+          2,
+          0,
+          76,
+          129,
+          131,
+          207
+        ],
+        [
+          2,
+          1,
+          198,
+          143,
+          251,
+          219
+        ],
+        [
+          2,
+          2,
+          311,
+          156,
+          360,
+          233
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "planes": [
+      12.442,
+      0.539,
+      21.228,
+      -0.5724
+    ],
+    "levels": [
+      [
+        1.874,
+        4.191,
+        1.234,
+        1.712,
+        4.443
+      ],
+      [
+        1.1,
+        4.381,
+        2.003,
+        7.514
+      ],
+      [
+        5.764,
+        8.117,
+        1.234,
+        1.712,
+        4.392,
+        7.034
+      ],
+      [
+        9.751,
+        11.351,
+        1.234,
+        1.712,
+        4.392,
+        7.034
+      ]
+    ],
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "Metres from west end of street front. x right, d in. Heights relative to 10.87 m: median of 39 class 2 points at 0<x<9.063, −7<d<−1.",
+    "check": "Main roof min(a+bd,c+ed), soft-L1 0.06 m, class 1, 1<x<8 and 0.2<d<15.2 excluding d<4.6 at x in (2,3.9) or (5.1,7.2) and d>11.3 at 1.8<x<6.4. Leave out successive floor(d/2) bands: 106 predictions, median absolute error 0.067 m; 101 within 0.5 m. Including class 17 as sensitivity only, 173/184 within 0.5 m and median error 0.086 m. Ridge 16.70 m near d=7.91.",
+    "details": "All-return medians: 9 returns >12 m at −0.6<d<0, 0.5<x<8.5 put cornice at 12.56 m. Two elevated clusters to ~15.15 m at d=0.3–4.3 support dormers. Rear raised area 2<x<6 and 12<d<15.2: 38, median 14.56 m. Rear wing 5.8<x<8.3 and 16<d<18.35: 23, median 10.15 m (9.65–11.46 m). No validation of these small volumes.",
+    "projection": "Top left clockwise: approximate cornice underside 12.02 m to grade, jointly adjusted controls on 9.063 m wall. Apertures [row from below, bay from left, top left and bottom right pixels]. Fit by least squares sharing sash widths and upper axes. Levels [sill, head, width, ...centres]. Lower right door axis ~0.48 m right of upper. Left parlor and hidden parts of left middle inferred."
+  },
+  "caveats": "Photograph is not a current-condition survey. Feet, lower rail and portions of heads hidden. Stoop depth and risers, fanlight section, shutter relief, sash depth, ironwork and colors approximate. No confident basement openings. Dormer cheek/arch curves and crown depths inferred. Rear raised strip and lower wing simplified; no rear glazing, tree, signage text or ambiguous party-wall stacks modeled. Viewer grade flat."
+}

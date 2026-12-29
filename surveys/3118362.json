@@ -1,0 +1,132 @@
+{
+  "bin": 3118362,
+  "tile": [
+    4825,
+    6164
+  ],
+  "feature": 2418119100,
+  "ring": [
+    [
+      7059,
+      18003
+    ],
+    [
+      7068,
+      18018
+    ],
+    [
+      7105,
+      17996
+    ],
+    [
+      7098,
+      17948
+    ],
+    [
+      7038,
+      17956
+    ],
+    [
+      7045,
+      18004
+    ]
+  ],
+  "bbl": 3051440080,
+  "address": "1305 Cortelyou Road, Brooklyn",
+  "identity": "BIN 3118362, BBL 3051440080. OSM way 241832434 and city footprint overlap about 98% both ways. Photo identifies the branch and shows 1305 beside the door. The southwest return is the only wall with a reentrant left corner as pictured. Looking northeast across it places the tall building behind the left roofline as in the view.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Brooklyn_Public_Library_Cortelyou_Branch.jpg",
+      "credit": "QuasyBoy",
+      "date": "2023-02-08",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        720
+      ],
+      "sha256": "a6ff564532b6cbf94aa05a249e39582886bdff27ce4091fa44f4297509d23f20",
+      "observed": "Close oblique entrance view. Red-brown running bond, dark coping, three dark lamps, applied Brooklyn Public Library lettering, deep opening with brown panelled head, cream double doors with inset lower panels and two pulls flanked by glass. Blue triangles turn across the doors and rise up the wall at right. Pale dated block low beside the right jamb."
+    }
+  ],
+  "fit": {
+    "frame": "x along the 7.917 m southwest return from ring[0], d perpendicular into the building, y above grade. Metres. Viewer grade -2 at the recessed forecourt, below the modeled curb.",
+    "source": "USGS NY_NewYorkCity EPT depths 0–8",
+    "ground": 10.85,
+    "groundSample": "Median of 40 class 2 returns at 0 < x < 7.917, -5 < d < 0.",
+    "roof": "Median 3.96 m on 1,071 non-ground returns inset at least 0.75 m, excluding squares where (floor(x) + 3 floor(d)) mod 5 = 0. On 246 returns from those reserved squares the median absolute deviation from the model deck is 0.05 m; 234 within 0.5 m. Ten front returns above 4.2 m within 0.4 m of d=0 span 4.28–4.42 m; front cap set at 4.39 m.",
+    "controls": "[x,y,d,u,v] in metres and source pixels, top left origin. Approximate pinhole fit: eye (7.282,1.492,-4.60), focal length 760 px, center (480,360). Scale constrained by a roughly 2.15 m door; fitted 4.37 m brick top agrees with high front returns. Inferred 0.60 m recess. Projected corner, jambs, glazing and blue band checked against the image; pane widths and lower triangle corrected. Right sidelight cut off by jamb.",
+    "points": [
+      [
+        0,
+        4.37,
+        0,
+        67,
+        202
+      ],
+      [
+        0,
+        0,
+        0,
+        17,
+        647
+      ],
+      [
+        1,
+        0,
+        0,
+        91,
+        656
+      ],
+      [
+        1,
+        2.78,
+        0,
+        116,
+        344
+      ],
+      [
+        4.35,
+        2.78,
+        0,
+        420,
+        305
+      ],
+      [
+        4.35,
+        0,
+        0,
+        416,
+        706
+      ],
+      [
+        1,
+        0,
+        0.6,
+        150,
+        641
+      ],
+      [
+        1,
+        2.2,
+        0.6,
+        167,
+        409
+      ],
+      [
+        4.18,
+        3.765,
+        -0.08,
+        395,
+        177
+      ],
+      [
+        5.91,
+        1.75,
+        -0.026,
+        632,
+        438
+      ]
+    ]
+  },
+  "caveats": "One entrance view. Wall and right light partly cropped. Other walls and parapet continued in matching material without conjectural windows. Depths, safety markings, colours and letterforms approximate. Notices, loose grilles and unidentified high roof returns near x=-15, d=6 omitted."
+}

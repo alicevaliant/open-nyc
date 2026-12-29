@@ -1,0 +1,275 @@
+{
+  "bin": 1036492,
+  "bbl": "1013090065",
+  "address": "116 East 55th Street, Manhattan",
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 2651492260,
+  "ring": [
+    [
+      6153,
+      -11295
+    ],
+    [
+      6130,
+      -11308
+    ],
+    [
+      6099,
+      -11250
+    ],
+    [
+      6121,
+      -11237
+    ]
+  ],
+  "identity": "The Commons description identifies the Ziegler house at 116 East 55th between Park and Lexington. The camera geotag is about 14.65 m to street left and 8.72 m out from the first corner, looking westward. Use the short NNW side of the single matched lot polygon, 11.96 m wide and 11.73 m from the street centerline (rear about 41.6 m away). The adjoining wall on the left stands forward; both the image and scan show a lower cornice here between taller neighbors. The caption gives 37.5 ft (11.43 m): fit the full generalized map width, not a survey of party lines.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:William_and_Helen_Martin_Murphy_Ziegler,_Jr._House_116_East_55th_Street.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2017-02-22",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "37eadde31b9f6430626c28b74e30ed6aaf0b9cbd91a757c5a487edeb2beae362",
+      "observed": "Brick wall, warm and mottled, with two projecting bands. Three tall divided lights below three shorter ones, pale frames, flared brick heads, dark inset-panel shutters with small star motifs. Bracketed cornice below three curved dormer caps. Curved hood over the central entrance and narrow sash at right; brass brackets carry two blue banners. Six piers in front with pale coping, round end finials and a pair of dark bird shapes at the central gate.",
+      "upperCornersPx": [
+        [
+          [
+            [
+              130,
+              250
+            ],
+            [
+              195,
+              278
+            ],
+            [
+              186,
+              433
+            ],
+            [
+              120,
+              422
+            ]
+          ],
+          [
+            [
+              276,
+              326
+            ],
+            [
+              316,
+              342
+            ],
+            [
+              319,
+              468
+            ],
+            [
+              281,
+              458
+            ]
+          ],
+          [
+            [
+              370,
+              367
+            ],
+            [
+              396,
+              382
+            ],
+            [
+              408,
+              486
+            ],
+            [
+              381,
+              480
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              148,
+              85
+            ],
+            [
+              198,
+              120
+            ],
+            [
+              192,
+              201
+            ],
+            [
+              144,
+              177
+            ]
+          ],
+          [
+            [
+              274,
+              182
+            ],
+            [
+              305,
+              202
+            ],
+            [
+              309,
+              277
+            ],
+            [
+              276,
+              258
+            ]
+          ],
+          [
+            [
+              360,
+              245
+            ],
+            [
+              381,
+              262
+            ],
+            [
+              388,
+              332
+            ],
+            [
+              365,
+              319
+            ]
+          ]
+        ]
+      ],
+      "projection": [
+        75.1094046,
+        13.0150139,
+        34.1682551,
+        54.659363,
+        -60.1298444,
+        709.59123,
+        0.0930164481,
+        0.0552998066
+      ],
+      "reading": "Two tiers bottom to top; openings left to right, clockwise from top left. Marks under the flags inferred. Fit one planar projection [x,y,1] to pixels (row major, final coefficient 1) with estimated feet and cornice underside, equal pitch between centers and common dimensions within a tier. Adjusted the obscured central head and left edge after overlay. Final underside approximated 0.50 m below the measured cornice. Projecting model apertures back: 48 axis offsets, median absolute 1.07 px, maximum 5.28 px, in sample. Unused flag mounts (240,401) and (353,436) map to (3.92,4.58), (8.25,4.63) m."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT, levels 0–8",
+    "frame": "Metres along the first ring edge from street left; d perpendicular into the lot. Heights above median class 2 pavement, x 0–11.96, d −5 to −1. Sidewalk spans 13.60–13.87 m, rising about 9 cm across the frontage.",
+    "ground": 13.74,
+    "groundCount": 64,
+    "validation": "Class 1 only. Open rectangles [x0,x1,d0,d1], median relative height, count, median absolute error and number within 0.5 m. Leave out each of five equal depth strips in turn for predictions; refit on all. Smaller high patches are descriptive, not precise boundaries.",
+    "levels": [
+      [
+        [
+          1,
+          10,
+          4,
+          10
+        ],
+        17.17,
+        174,
+        0.08,
+        139
+      ],
+      [
+        [
+          6,
+          7.9,
+          6.5,
+          8.6
+        ],
+        18.68,
+        13,
+        0.13,
+        11
+      ],
+      [
+        [
+          1,
+          4.5,
+          10.8,
+          11.9
+        ],
+        20.24,
+        14,
+        0.11,
+        14
+      ],
+      [
+        [
+          6.6,
+          10,
+          10.9,
+          12
+        ],
+        21.37,
+        12,
+        0.06,
+        12
+      ],
+      [
+        [
+          1,
+          10,
+          14,
+          16
+        ],
+        21.18,
+        57,
+        0.05,
+        57
+      ],
+      [
+        [
+          1,
+          2.7,
+          17.2,
+          19.6
+        ],
+        20.52,
+        12,
+        0.023,
+        12
+      ],
+      [
+        [
+          4.5,
+          10,
+          17.1,
+          22.5
+        ],
+        18,
+        95,
+        0.035,
+        94
+      ],
+      [
+        [
+          1,
+          10,
+          24,
+          29
+        ],
+        7.11,
+        150,
+        0.025,
+        149
+      ]
+    ],
+    "edge": "Nine returns at x 1–11 and d −0.47 to 0: median 11.22 m. Rise to 17.17 by d 3.65. Against 17 points at x 1–10 and d 2.2–3.54, median error 0.104 m, all within half a metre. Forward clusters reach 13.74 m over the three dormers. End stacks near x 0.5 and x 11 return about 19.26 m. Thirteen points 1–5 m high at x 0.1–11.8 and d −2 to 0 lie 0.71–1.69 m out and rise to 2.60 m, consistent with the fence."
+  },
+  "caveats": "Oblique 2017 view, flags mask central lights, left wall edge hidden by the neighbor, feet outside the frame or behind ironwork. Ground opening sizes and placement are less certain: mirror the right window on the left. Gate spacing, bird silhouettes, sash depth, crossbars, pediment and blue cloth are approximations. No lettering. Unseen sides and rear left plain. Roof edges interpolated between samples; high patches simplified into blocks without assigning a use. The low rear deck extends beyond this polygon in the scan, modeled only to the lot edge. Tree canopy over the street excluded from the roof estimates; existing street trees can obscure part of the facade. Flat viewer grade."
+}

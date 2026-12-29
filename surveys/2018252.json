@@ -1,0 +1,127 @@
+{
+  "bin": 2018252,
+  "tile": [
+    4829,
+    6150
+  ],
+  "feature": 37780000,
+  "ring": [
+    [
+      23195,
+      -40259
+    ],
+    [
+      23190,
+      -40228
+    ],
+    [
+      23212,
+      -40224
+    ],
+    [
+      23218,
+      -40254
+    ]
+  ],
+  "bbl": 2033430500,
+  "address": "3266 Bainbridge Avenue, Bronx",
+  "identity": "No. 3266 above the door matches the Commons description. Wikidata Q7910921 and OSM way 276408644 (Museum of Bronx History) identify the same building as the city BIN; reciprocal coverage about 91/90%. The image location projects 7.59 m west of the long wall, 8.29 m along it, on the Bainbridge side. The laser scan also places a projecting porch midway along this wall and stacks near both ends of the ridge.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Valentine-varian-house.JPG",
+      "credit": "Dmadeo",
+      "date": "2008-09-21",
+      "license": "CC BY-SA 3.0",
+      "sha256": "09af0b9297549fbe884b972d92e1df1141c8d0bd68e1d5dbbb0b36320fb3b35b",
+      "size": [
+        960,
+        720
+      ],
+      "observed": "Eastward. Two rows in grey and warm brown rubble with pale joints. Five upper sashes, four larger lower ones flanking the white door. Black shutters and white muntins, side lights and fluted pilasters, a gabled hood on two square posts over stone steps; downpipe at left. A pitched roof with two light stacks. Trees hide the right corner and portions of the lower sashes. Iron fence in foreground."
+    }
+  ],
+  "fit": {
+    "frame": "Metres from ring[0] to ring[1], 14.212 m south along the west wall, d normal inward, y above local ground. Model grade -0.68.",
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "ground": 51.09,
+    "groundSample": "Median of 87 class-2 returns, 0 < x < 14.212 and -6 < d < -1.",
+    "roof": "240 class-1 returns 1 m inside each end, 1 < d < 9.3. Robust soft-L1 fits below d 5.15 and above 5.55 excluding the ridge: y = min(5.977 + 0.0123(x−7.1) + 0.6554d, 12.847 − 0.0205(x−7.1) − 0.6320d). Median held-out absolute error 0.036 m; all 48 withheld returns within 0.50 m (hold out floor(2d) + 3 floor(2x) divisible by five, then refit all). Ridge 9.44–9.51 m. Three high returns around x 13.35–13.95 reach 10.52–10.56 m; one at x 1.60 reaches 10.14 m. The porch gives returns to d −1.86, y 3.33–4.03.",
+    "controls": "Approximate [x,y,d,u,v], from left. Upper sash centres, lower outer centres and inner heads in wall plane, gable peak at depth. Pixel origin upper left, no crop.",
+    "points": [
+      [
+        2.17,
+        4.758,
+        0,
+        149,
+        301
+      ],
+      [
+        4.77,
+        4.758,
+        0,
+        327,
+        294
+      ],
+      [
+        7.24,
+        4.758,
+        0,
+        497,
+        290
+      ],
+      [
+        10.01,
+        4.758,
+        0,
+        688,
+        288
+      ],
+      [
+        12.55,
+        4.758,
+        0,
+        864,
+        286
+      ],
+      [
+        2.18,
+        2.32,
+        0,
+        143,
+        466
+      ],
+      [
+        4.69,
+        3.03,
+        0,
+        319,
+        411
+      ],
+      [
+        9.91,
+        3.03,
+        0,
+        683,
+        409
+      ],
+      [
+        12.48,
+        2.32,
+        0,
+        866,
+        454
+      ],
+      [
+        7.1,
+        4.074,
+        -1.911,
+        486,
+        315
+      ]
+    ],
+    "projection": "Pinhole at [7.223,1.426,−15.908] in x,y,d; extrinsic y,x,z rotations 0.01423, 0.14514, 0.015 radians, focal 1117 px, principal point 480,360. After adjusting image roll, raising the sidelights and lowering the porch peak, median 1.75 px across these ten fitting controls. This is a registration, not a holdout: stacks, eaves and threshold remain roughly 6–14 px uncertain. The Commons location gives the side, not the solved camera distance."
+  },
+  "caveats": [
+    "Wall plane estimated from a single view. Depth and end chimney widths approximate. The rear and end walls have inferred material only; no unseen openings reconstructed. Iron fence, banners and vegetation not reconstructed."
+  ]
+}

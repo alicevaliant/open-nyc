@@ -584,6 +584,50 @@ references, not embedded images; individual links, fit limits and credits:
 - National Lighthouse Museum, Educational Resource Center: Hamza Qureshi,
   27 July 2015; Jim.henderson via Wikimedia Commons, 28 April 2019.
   Both CC BY-SA 4.0 (surveys/5157462.json).
+- 21 Stuyvesant Street: Beyond My Ken, 2010-09-22, CC BY-SA 4.0
+  (surveys/1006785.json).
+- 241 West 14th Street: Beyond My Ken, 2011-03-14, CC BY-SA 4.0
+  (surveys/1013717.json).
+- 223 East 25th Street: Transpoman, 2025-07-01, CC BY-SA 4.0
+  (surveys/1019827.json).
+- 30 West 56th Street: Beyond My Ken, 2011-03-01, CC BY-SA 4.0
+  (surveys/1034842.json).
+- 17 East 47th Street: Jim.henderson, 2022-08-19, CC BY-SA 4.0
+  (surveys/1035417.json).
+- 116 East 55th Street: Beyond My Ken, 2017-02-22, CC BY-SA 4.0
+  (surveys/1036492.json).
+- 60 East 93rd Street: Americasroof, 2009-03-16, CC BY-SA 3.0
+  (surveys/1047079.json).
+- Blackwell House: Jim.henderson, 2010-06-25, CC0 1.0 (surveys/1083198.json).
+- Tremont Library: Hugo L. González, 2017-11-30, CC BY-SA 4.0
+  (surveys/2009573.json).
+- Jerome Park Library: Hugo L. González, 2018-06-16, CC BY-SA 4.0
+  (surveys/2015263.json).
+- Valentine–Varian House: Dmadeo, 2008-09-21, CC BY-SA 3.0
+  (surveys/2018252.json).
+- Woodlawn Heights Library: Hugo L. González, 2020-05-22, CC BY-SA 4.0
+  (surveys/2019288.json).
+- 440 Clinton Street: Beyond My Ken, 2013-01-19, CC BY-SA 4.0
+  (surveys/3004925.json).
+- 271 9th Street: Beyond My Ken, 2013-03-03, CC BY-SA 4.0
+  (surveys/3022105.json).
+- Saratoga Library: Don Wiss, 2022-03-07, CC BY-SA 4.0 (surveys/3040218.json).
+- 5224 Tilden Avenue: Dmadeo, 2007-12-03, CC BY-SA 4.0 (surveys/3104423.json).
+- Cortelyou Library: QuasyBoy, 2023-02-08, CC BY-SA 4.0
+  (surveys/3118362.json).
+- Joost Van Nuyse House: Smallbones, 2013-09-07, CC BY-SA 3.0
+  (surveys/3207285.json).
+- 31-11 Thomson Avenue: Tdorante10, 2022-06-04, CC BY-SA 4.0
+  (surveys/4003522.json).
+- Flushing Friends Meeting House: Dmadeo, 2007-12-01, CC BY-SA 4.0
+  (surveys/4112345.json).
+- Langston Hughes Community Library: Tdorante10, 2025-06-21, CC BY-SA 4.0
+  (surveys/4437193.json).
+- Fresh Meadows Library: DanTD, 2017-03-13, CC BY-SA 4.0
+  (surveys/4444054.json).
+- Seguine Mansion: Dmadeo, 2008-07-19, CC BY-SA 3.0 (surveys/5082852.json).
+- 5910 Amboy Road: JERRYE & ROY KLOTZ, M.D., 2016-05-20, CC BY-SA 4.0
+  (surveys/5083022.json).
 
 Photographs above are on Wikimedia Commons unless otherwise noted.
 https://creativecommons.org/publicdomain/zero/1.0/

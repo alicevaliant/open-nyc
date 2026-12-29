@@ -1,0 +1,204 @@
+{
+  "bin": 3104423,
+  "tile": [
+    4827,
+    6163
+  ],
+  "feature": 2472597380,
+  "ring": [
+    [
+      14291,
+      16157
+    ],
+    [
+      14278,
+      16158
+    ],
+    [
+      14282,
+      16202
+    ],
+    [
+      14298,
+      16200
+    ],
+    [
+      14297,
+      16187
+    ],
+    [
+      14294,
+      16187
+    ]
+  ],
+  "bbl": "3047370010",
+  "address": "5224 Tilden Avenue, Brooklyn",
+  "identity": "Jackie Robinson House. The geotag is about 1 km east of the city footprint and is not used. The right-hand door is visibly numbered 5220: the city records place that house (3104422) immediately west of 5224 (3104423), which is street-left when looking south. The photo caption, paired houses with an open east end, and laser contrast between the high canopy here and low roof next door agree. Excludes rear garage 3381279 on the same lot.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Jackie-robinson-house.jpg",
+      "credit": "Dmadeo",
+      "date": "2007-12-03",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        720
+      ],
+      "sha256": "b189ea543d6e52200069eba8cd090397d602e42eae4981f30aa18723f0b69a0e",
+      "observed": "Three lower sashes, twin transoms, circular plaque and white glazed door with curled grille. Red stoop, globe finials and paired rails. Diamond apron, double horizontal rail and four open iron supports under a ribbed red canopy; another triplet and a tall light behind. Gable tip visible."
+    }
+  ],
+  "fit": {
+    "frame": "From east corner of north front, x west, y above sidewalk and d inward in metres. Image coordinates in pixels from top left.",
+    "laser": "USGS NY_NewYorkCity EPT. Class 2 sidewalk median 9.41 m (34 returns with -1<x<6.91 and -8<d<-4). In x 0.2–5.4 m, four depth bands from -0.35 through 2.12, 3.75, 4.5 to 19.7 m: median absolute residuals 0.025, 0.187, 0.036, 0.065 m on 29, 16, 7, 83 points against section heights 6.77 at zero, 7.094, 8.708, 8.158 and 7.722 m. Section excludes the cross gable, a likely contributor to high errors on the upslope.",
+    "projection": "Pinhole eye x,y,d, focal px and extrinsic y,x,z radians on centered camera axes, image y down. Controls x,y,d,u,v. Removed a misidentified right return behind the rail, repositioned apron and lowered head line; final median 3.5 px, max 7.2 px. In-sample checks only.",
+    "camera": [
+      10.636543,
+      1.685535,
+      -8.117434,
+      1083.155403,
+      0.550108,
+      0.220858,
+      -0.019994
+    ],
+    "controls": [
+      [
+        0.0,
+        4.04,
+        0.0,
+        65.0,
+        390.0
+      ],
+      [
+        5.9,
+        4.04,
+        0.0,
+        499.0,
+        333.0
+      ],
+      [
+        0.02,
+        6.74,
+        -0.18,
+        76.0,
+        174.0
+      ],
+      [
+        5.87,
+        6.74,
+        -0.18,
+        496.0,
+        45.0
+      ],
+      [
+        5.9,
+        7.08,
+        2.12,
+        607.0,
+        113.0
+      ],
+      [
+        5.88,
+        4.49,
+        -0.06,
+        495.0,
+        287.0
+      ],
+      [
+        5.88,
+        5.06,
+        -0.06,
+        496.0,
+        227.0
+      ],
+      [
+        2.92,
+        8.71,
+        2.08,
+        390.0,
+        41.0
+      ],
+      [
+        3.76,
+        1.47,
+        0.0,
+        305.0,
+        620.0
+      ],
+      [
+        5.58,
+        1.47,
+        0.0,
+        470.0,
+        628.0
+      ],
+      [
+        0.66,
+        4.02,
+        0.0,
+        104.0,
+        384.0
+      ],
+      [
+        3.2,
+        4.02,
+        0.0,
+        274.0,
+        368.0
+      ],
+      [
+        0.66,
+        2.13,
+        0.0,
+        91.0,
+        551.0
+      ],
+      [
+        3.2,
+        2.13,
+        0.0,
+        265.0,
+        556.0
+      ],
+      [
+        4.39,
+        3.5,
+        0.0,
+        365.0,
+        405.0
+      ],
+      [
+        5.25,
+        3.5,
+        0.0,
+        440.0,
+        400.0
+      ],
+      [
+        3.47,
+        3.13,
+        -0.04,
+        290.0,
+        450.0
+      ],
+      [
+        1.96,
+        6.8,
+        2.15,
+        325.0,
+        195.0
+      ],
+      [
+        4.25,
+        6.8,
+        2.15,
+        476.0,
+        158.0
+      ]
+    ]
+  },
+  "caveats": [
+    "2007 appearance, not a present-day claim. Door grille, diamond seams, shade ribs, stair count and globe profiles simplified.",
+    "Heavy occlusion below upstairs lights; lower portions inferred. No reconstruction of hidden sides, gable opening, rear fenestration or below-grade areaway."
+  ]
+}

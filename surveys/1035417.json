@@ -1,0 +1,170 @@
+{
+  "bin": 1035417,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 2651492380,
+  "ring": [
+    [
+      4942,
+      -10412
+    ],
+    [
+      4957,
+      -10404
+    ],
+    [
+      4987,
+      -10459
+    ],
+    [
+      4972,
+      -10467
+    ]
+  ],
+  "address": "17 East 47th Street, Manhattan",
+  "bbl": "1012830013",
+  "identity": "The matched city lot and BIN isolate the narrow 7.694 m front on the north side of East 47th, not the other five rings of the same map feature. The Commons camera coordinates (40.756100, -73.977400) place the viewer across the street, about 5.2 m right of center and 17.7 m out along the wall normal. The inscription reads MERCANTILE LIBRARY; the right neighbor stands higher and the left one lower, consistent with the scan.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:New_York_Mercantile_Library_HDR_2011_jeh_(cropped).jpg",
+      "credit": "Jim.henderson",
+      "date": "2022-08-19",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        330,
+        628
+      ],
+      "sha256": "153af556351999dd66948228fd3e3a3c4cc42a23ba92c651ef0a30bbfba92d0c",
+      "observed": "Cropped view, looking north. Paired side entrances under triangular pediments; taller dark center screen. Medallions flanking the inscription, a deep patterned frieze, thin metal rail, four tiers between long pilasters, one more above the projecting cornice. Three openings per tier; the central light is much broader. Pale block joints and warm grey trim contrast with the dark sash. The name of the file says 2011; Commons gives 19 August 2022 from EXIF and the crop was uploaded 21 August 2022.",
+      "frontControlsPx": [
+        [
+          117,
+          68
+        ],
+        [
+          233,
+          16
+        ],
+        [
+          215,
+          575
+        ],
+        [
+          48,
+          554
+        ]
+      ],
+      "marks": [
+        [
+          1.81,
+          2.62,
+          90,
+          490
+        ],
+        [
+          6.85,
+          2.66,
+          197,
+          491
+        ],
+        [
+          3.93,
+          6.1,
+          140,
+          403
+        ],
+        [
+          1.24,
+          6.88,
+          92,
+          390
+        ],
+        [
+          6.33,
+          6.93,
+          191,
+          379
+        ],
+        [
+          3.59,
+          9.34,
+          140,
+          333
+        ],
+        [
+          3.76,
+          10.55,
+          145,
+          313
+        ],
+        [
+          3.68,
+          12.65,
+          148,
+          266
+        ],
+        [
+          4.04,
+          13.86,
+          156,
+          246
+        ],
+        [
+          4.04,
+          15.63,
+          159,
+          214
+        ],
+        [
+          4.11,
+          16.95,
+          162,
+          192
+        ],
+        [
+          4.36,
+          18.82,
+          169,
+          160
+        ],
+        [
+          4.39,
+          20.01,
+          171,
+          142
+        ],
+        [
+          4.55,
+          21.85,
+          176,
+          113
+        ],
+        [
+          4.63,
+          23.42,
+          179,
+          91
+        ],
+        [
+          4.78,
+          25,
+          183,
+          71
+        ]
+      ],
+      "reading": "Controls clockwise from top left. Estimated wall edges, lower left obscured. Marks [along, height, pixel x, pixel y] in metres up from flat sidewalk and pixels from image top left, at the door heads, center screen, roundels and upper rows. One projective transform of the full front, excluding relief depth."
+    }
+  ],
+  "fit": {
+    "crown": 27.18,
+    "deck": 26.06,
+    "rear": 3.65,
+    "step": 24.55,
+    "grade": 18.6,
+    "source": "USGS NY_NewYorkCity EPT. Distances in metres inland (d) from East 47th and across from the skew left edge (a). Sidewalk datum: median of 37 class 2 returns, within the front span and 1–6 m out. The high front lip is estimated from the cluster near 27.16–27.2 m just ahead of the mapped face.",
+    "roof": "Main roof sample (a 0.7–3.6, d 1–15.7 plus a 3.6–5.8, d 20.5–23.7) has median 26.06 m above grade over 281 returns. Hold out floor(2d+3a) divisible by five: predicting from the remaining median 26.06 m gives median absolute error 0.08 m and 40/47 within 0.5 m. Raised right-side zones a 4.5–6.6 at d 6.1–9.9 (110 points, median 30.96), a 4.5–6.3 at d 10.1–11.5 (45, 28.9) and d 12.1–14.9 (77, 29.38). Lower shoulder a 4.2–5 at d 15–17.5 (45, 28.64). Ridge a 1.25–2.12 at d 17.3–22.6 (45, 27.2). Roof edge mixed at d 24–25, then low rear roof a 0.55–6.7, d 25.45–27.6 (61, median 3.65, quartiles 3.50 and 4.09)."
+  },
+  "caveats": "Roof mass boundaries and rear cutoff are approximate; smaller scattered peaks omitted. Party walls and rear are plain. Joints, reveals, grille subdivisions, color, carvings, pediment and rail profiles are interpretations, not measured depths. Pole and pavement clutter omitted. The photo does not establish current occupancy."
+}

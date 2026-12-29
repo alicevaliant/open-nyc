@@ -1,0 +1,213 @@
+{
+  "bin": 1047079,
+  "tile": [
+    4826,
+    6155
+  ],
+  "feature": 2488780000,
+  "ring": [
+    [
+      9148,
+      -17456
+    ],
+    [
+      9121,
+      -17471
+    ],
+    [
+      9118,
+      -17465
+    ],
+    [
+      9112,
+      -17469
+    ],
+    [
+      9088,
+      -17426
+    ],
+    [
+      9121,
+      -17407
+    ]
+  ],
+  "bbl": 1015040045,
+  "address": "60 East 93rd Street, Manhattan",
+  "fit": {
+    "front": 16.31,
+    "central": 19.01,
+    "shoulder": 19.31,
+    "rear": 19.6,
+    "side": 7.05,
+    "source": "USGS NY_NewYorkCity EPT, levels 0–8. Metres from east front corner, x west along frontage, d inward.",
+    "ground": 35.09,
+    "groundCount": 36,
+    "grade": "Class 2, 0<x<13.979 and -3.8<d<-0.8. Left and right 4.5 m medians 35.31 and 34.905. One flat sidewalk in the model.",
+    "validation": "Classes 1 and 17. Each row: [area,x0,x1,d0,d1,training count,held out,held-out median absolute error,count within 0.5 m]. Hold out floor(2d) mod 5 = 0 and predict by remaining median. Spatial bands within selected zones only; not a blind test of roof boundaries.",
+    "zones": [
+      [
+        "front",
+        1.5,
+        12.3,
+        2,
+        7.5,
+        123,
+        30,
+        0.14,
+        30
+      ],
+      [
+        "central",
+        1,
+        9,
+        8.25,
+        12,
+        70,
+        11,
+        0.12,
+        10
+      ],
+      [
+        "shoulder",
+        6,
+        12,
+        14.5,
+        17.5,
+        46,
+        10,
+        0.08,
+        10
+      ],
+      [
+        "rear",
+        4.5,
+        14.5,
+        18.25,
+        24.75,
+        161,
+        26,
+        0.18,
+        26
+      ],
+      [
+        "side",
+        14.5,
+        16.5,
+        3,
+        14,
+        41,
+        13,
+        4.3,
+        6
+      ],
+      [
+        "tower",
+        2.7,
+        4.85,
+        16.1,
+        19.75,
+        22,
+        7,
+        0.295,
+        4
+      ],
+      [
+        "rear side",
+        15.65,
+        17,
+        18,
+        24.7,
+        21,
+        3,
+        0.08,
+        3
+      ]
+    ],
+    "profile": "14 near-face points, 1<x<13 and -0.18<d<0.22, median 12.185; further bands near 13.2 at the railing and 16.15 by d=2. Right stack suggested by photo and clusters near 20 m at x=12.6–13.8, d=3–6. Similar high returns near left party wall. Central and rear volumes simplified to steps. Narrow side roof west of x=14.5 has a persistent 7.05 level and two groups near 11.35; the 7.05 estimate fails on several reserved strips."
+  },
+  "identity": "Virginia Graham Fair Vanderbilt Mansion. The Commons caption and small 60 at the right corner agree with the NYC records address 60 E 93 ST, BIN 1047079, BBL 1015040045. The east party wall, narrow recessed passage on the west and the south-side line of East 93rd Street identify the six-corner part, not the other polygon in the same tile feature. The 13.979 m front runs from east to west.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Vanderbilt-60e93.jpg",
+      "credit": "Americasroof",
+      "date": "2009-03-16",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        960,
+        833
+      ],
+      "sha256": "d7d6a7d13d9bb390cdbb08da38a1ea32d89ab54ce8174376dd520a92ab962579",
+      "observed": "Pale three-bay front. Two ranks of deeply set paired windows with high transoms, scrollwork at the sills, clustered carving over lower lights and narrower keys above. Banded corner piers and a projecting cornice below three separated runs of balusters. Three dark curved dormer caps in a grey tiled slope, a tall stack behind. Low segmental grilles and a dark left slot partly masked by cars. The number and steps are at right, before a different building with arched lights.",
+      "frontControlsPx": [
+        [
+          18,
+          153
+        ],
+        [
+          531,
+          335
+        ],
+        [
+          571,
+          725
+        ],
+        [
+          15,
+          766
+        ]
+      ],
+      "headEdgesPx": [
+        [
+          152,
+          279
+        ],
+        [
+          217,
+          296
+        ],
+        [
+          305,
+          322
+        ],
+        [
+          359,
+          338
+        ],
+        [
+          428,
+          361
+        ],
+        [
+          470,
+          372
+        ],
+        [
+          156,
+          540
+        ],
+        [
+          225,
+          548
+        ],
+        [
+          318,
+          555
+        ],
+        [
+          375,
+          559
+        ],
+        [
+          444,
+          566
+        ],
+        [
+          491,
+          569
+        ]
+      ],
+      "reading": "Planar homography to 13.979 m between seams, 12.15 m at the cornice and an estimated 2.25 m at the lower projecting belt. Rectified heads 5.79–5.87 and 10.58–10.65 m; axes 3.25, 6.95 and 10.64 m. Projected the six mesh openings back onto the wall plane. Narrowed the first pair after overlay: worst of 12 head edge distances drops from 3.69 to 2.52 px. The unused intermediate course endpoints (17,466), (552,538) land at 6.79 and 6.80 m versus 6.79 modeled. Not a check on depth or absolute vertical scale."
+    }
+  ],
+  "caveats": "The 2009 view cuts off the foot and branches obscure details. The side stair and shadows mark the entrance area; the door is not visible, so no ornamental portal is assumed. Sash colors, grille curves, keystones, baluster profiles, stack caps and projections are interpretations. Returns and rear walls plain. Rear crest, side levels and narrow stacks approximate; heights near party lines may include neighbors. Upper lights are partly hidden by street trees in the city."
+}

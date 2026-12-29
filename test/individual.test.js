@@ -9,12 +9,37 @@ import { Batch, buildTile, buildLayers, decode } from '../src/tiles.js'
 import { footprintIndex, tileMatcher } from '../src/records.js'
 import { partition } from '../src/districts.js'
 import { drawStudy, studiesFor } from '../src/study.js'
+import { fifth } from '../src/shop-openings.js'
 import { applySelection } from '../src/block.js'
 import { TILE, ORIGIN, unlisted } from '../src/geo.js'
 import { indexSurface } from '../src/surfaces.js'
 import house from '../surveys/3002219.json' with { type: 'json' }
 import carriage from '../surveys/3002222.json' with { type: 'json' }
 import hall from '../surveys/1011370.json' with { type: 'json' }
+import house1006785 from '../surveys/1006785.json' with { type: 'json' }
+import house1013717 from '../surveys/1013717.json' with { type: 'json' }
+import house1019827 from '../surveys/1019827.json' with { type: 'json' }
+import house1034842 from '../surveys/1034842.json' with { type: 'json' }
+import house1035417 from '../surveys/1035417.json' with { type: 'json' }
+import house1036492 from '../surveys/1036492.json' with { type: 'json' }
+import house1047079 from '../surveys/1047079.json' with { type: 'json' }
+import house1083198 from '../surveys/1083198.json' with { type: 'json' }
+import house2009573 from '../surveys/2009573.json' with { type: 'json' }
+import house2015263 from '../surveys/2015263.json' with { type: 'json' }
+import house2018252 from '../surveys/2018252.json' with { type: 'json' }
+import house2019288 from '../surveys/2019288.json' with { type: 'json' }
+import house3004925 from '../surveys/3004925.json' with { type: 'json' }
+import house3022105 from '../surveys/3022105.json' with { type: 'json' }
+import house3040218 from '../surveys/3040218.json' with { type: 'json' }
+import house3104423 from '../surveys/3104423.json' with { type: 'json' }
+import house3118362 from '../surveys/3118362.json' with { type: 'json' }
+import house3207285 from '../surveys/3207285.json' with { type: 'json' }
+import house4003522 from '../surveys/4003522.json' with { type: 'json' }
+import house4112345 from '../surveys/4112345.json' with { type: 'json' }
+import house4437193 from '../surveys/4437193.json' with { type: 'json' }
+import house4444054 from '../surveys/4444054.json' with { type: 'json' }
+import house5082852 from '../surveys/5082852.json' with { type: 'json' }
+import house5083022 from '../surveys/5083022.json' with { type: 'json' }
 import house3002221 from '../surveys/3002221.json' with { type: 'json' }
 import house3002327 from '../surveys/3002327.json' with { type: 'json' }
 import house1009860 from '../surveys/1009860.json' with { type: 'json' }
@@ -45,6 +70,30 @@ import woodrow from '../surveys/5079725.json' with { type: 'json' }
 
 const read = (path) => gunzipSync(readFileSync(new URL(`../public/${path}.gz`, import.meta.url)))
 const sites = new Map([
+  [house1006785, 'bin-1006785'],
+  [house1013717, 'bin-1013717'],
+  [house1019827, 'bin-1019827'],
+  [house1034842, 'bin-1034842'],
+  [house1035417, 'bin-1035417'],
+  [house1036492, 'bin-1036492'],
+  [house1047079, 'bin-1047079'],
+  [house1083198, 'bin-1083198'],
+  [house2009573, 'bin-2009573'],
+  [house2015263, 'bin-2015263'],
+  [house2018252, 'bin-2018252'],
+  [house2019288, 'bin-2019288'],
+  [house3004925, 'bin-3004925'],
+  [house3022105, 'bin-3022105'],
+  [house3040218, 'bin-3040218'],
+  [house3104423, 'bin-3104423'],
+  [house3118362, 'bin-3118362'],
+  [house3207285, 'bin-3207285'],
+  [house4003522, 'bin-4003522'],
+  [house4112345, 'bin-4112345'],
+  [house4437193, 'bin-4437193'],
+  [house4444054, 'bin-4444054'],
+  [house5082852, 'bin-5082852'],
+  [house5083022, 'bin-5083022'],
   [house3002221, 'chauncey'],
   [house3002327, 'joralemon-58'],
   [house1009860, 'grove-16'],
@@ -89,6 +138,7 @@ test('each new street study replaces exactly one matched map part, including on 
     const batches = buildLayers(layers, x, y, tileMatcher(cells, x, y, extra), null, null, {
       study: studiesFor(key),
     })
+    let shopCount = 0
     for (const batch of batches.filter((b) => b.studies)) {
       partition(batch, (x - ORIGIN[0]) * TILE, (y - ORIGIN[1]) * TILE)
       const { position, index, detail, buildings, studies } = batch
@@ -100,6 +150,11 @@ test('each new street study replaces exactly one matched map part, including on 
       for (const { slot, count } of studies) {
         const [, , first, end, bin] = buildings.slice(slot, slot + 5)
         if (!bin) continue // The merged shop shell is checked separately.
+        // The Fifth Avenue storefront shares Cronyn House's tile, not its BIN.
+        if (key === fifth.tile && bin === fifth.bin) {
+          shopCount++
+          continue
+        }
         const entry = [...sites].find(([s]) => s.bin === bin)
         assert.ok(entry)
         seen.push(bin)
@@ -119,6 +174,7 @@ test('each new street study replaces exactly one matched map part, including on 
         }
       }
     }
+    assert.equal(shopCount, key === fifth.tile ? 1 : 0)
   }
   assert.deepEqual(seen.sort(), [...sites.keys()].map((s) => s.bin).sort())
 })

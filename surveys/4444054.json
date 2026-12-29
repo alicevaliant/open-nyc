@@ -1,0 +1,189 @@
+{
+  "bin": 4444054,
+  "tile": [
+    4834,
+    6158
+  ],
+  "feature": 2478391030,
+  "ring": [
+    [
+      41355,
+      -6766
+    ],
+    [
+      41334,
+      -6829
+    ],
+    [
+      41278,
+      -6810
+    ],
+    [
+      41299,
+      -6747
+    ]
+  ],
+  "bbl": 4071170200,
+  "address": "193-20 Horace Harding Expressway, Queens",
+  "identity": "Fresh Meadows Branch of Queens Library, identified by the Commons caption and the signs on both walls. OSM way 248518964 on lot 4071170200 overlaps the city record by about 96% in each direction. The exact tile ring is southwest of the junction of named 194th Street and the Horace Harding Expressway. The laser screen over the entrance aligns with the one left of the corner in this view.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:QPL_Fresh_Meadows_%40_194th_St_%26_HHX_EB_Service_Road.jpg",
+      "credit": "DanTD",
+      "date": "2017-03-13",
+      "license": "CC BY-SA 4.0",
+      "sha256": "d9f180e81c74de2de543faa7aa25fb256462d51a9fe3820d475f2af210a3d37f",
+      "size": [
+        960,
+        720
+      ],
+      "observed": "Looking southwest from the service road at 194th Street. Light horizontal panels, blue wraparound corner window high over the pavement, inset horizontal strip on the two glazed wings. Pair of doors under a projecting dark canopy, a taller dark rectangle behind, sloping rail, silver roof screen with five divisions facing 194th. Cars and shrubs hide most of the base."
+    }
+  ],
+  "fit": {
+    "frame": "Metres from ring[0] toward ring[1] along 194th St (30.056 m), depth d into library (26.764 m), height y above median front ground; model grade -0.68.",
+    "source": "USGS NY_NewYorkCity EPT, levels 0–8",
+    "ground": 14.845,
+    "groundCount": 78,
+    "groundSample": "Class 2, 0 < x < 30.056, -7 < d < 0; median grade along service road about 0.45 m lower.",
+    "roof": "Flat 4.075 m deck. Raised corner rim around 4.44 m and 3.71 m canopy out to d = -2.46. Screen around x 18.8–26, d 6.2–11.55 at 6.57 m enclosing a lower unit near 6.06 m.",
+    "controls": "Approximate [x,y,d,u,v] in metres and photo pixels from top left. Robust pinhole reprojection RMS 3.46 px for 19 fitted points, including the screen and both window bands. Largest mismatch about 7 px at top of projecting corner.",
+    "points": [
+      [
+        0,
+        4.22,
+        -0.16,
+        177,
+        368
+      ],
+      [
+        30.53,
+        4.44,
+        -0.47,
+        545,
+        312
+      ],
+      [
+        29.91,
+        4.22,
+        26.76,
+        830,
+        365
+      ],
+      [
+        21.74,
+        4.44,
+        -0.47,
+        374,
+        332
+      ],
+      [
+        18.72,
+        6.57,
+        6,
+        450,
+        303
+      ],
+      [
+        26.22,
+        6.57,
+        6,
+        563,
+        287
+      ],
+      [
+        26.22,
+        6.57,
+        11.77,
+        634,
+        299
+      ],
+      [
+        18.49,
+        5.25,
+        -0.143,
+        339,
+        319
+      ],
+      [
+        26.42,
+        1.24,
+        -0.33,
+        454,
+        412
+      ],
+      [
+        30.4,
+        1.24,
+        -0.33,
+        545,
+        411
+      ],
+      [
+        30.4,
+        3.4,
+        -0.33,
+        545,
+        340
+      ],
+      [
+        30.38,
+        3.4,
+        1.65,
+        585,
+        344
+      ],
+      [
+        30.38,
+        1.24,
+        1.65,
+        585,
+        411
+      ],
+      [
+        18.12,
+        3.1,
+        0.04,
+        333,
+        372
+      ],
+      [
+        18.12,
+        2.2,
+        0.04,
+        333,
+        390
+      ],
+      [
+        6.04,
+        3.1,
+        0.04,
+        226,
+        377
+      ],
+      [
+        19.58,
+        2.44,
+        0.11,
+        351,
+        384
+      ],
+      [
+        29.88,
+        2.2,
+        12.98,
+        730,
+        390
+      ],
+      [
+        29.82,
+        2.2,
+        25.23,
+        821,
+        391
+      ]
+    ],
+    "check": "Packed mesh in-sample highest surface vs 2769 class 1 and 17 returns with 0.25 < x < 29.806, 0.25 < d < 26.514 and 2.8 < y < 7: median absolute residual 0.030 m, 2624 within 0.5 m."
+  },
+  "caveats": "One oblique 2017 photograph. Panel spacing, glass depths, entrance, rail and equipment behind the screen are estimates. No openings asserted on unseen walls. Ground falls to the intersection; modeled on the flat city surface. Shrubs, flag and curbside items omitted."
+}

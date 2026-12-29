@@ -1,0 +1,156 @@
+{
+  "bin": 4437193,
+  "tile": [
+    4830,
+    6157
+  ],
+  "feature": 37767150,
+  "ring": [
+    [
+      25267,
+      -10712
+    ],
+    [
+      25346,
+      -10723
+    ],
+    [
+      25337,
+      -10786
+    ],
+    [
+      25295,
+      -10780
+    ],
+    [
+      25299,
+      -10748
+    ],
+    [
+      25259,
+      -10743
+    ],
+    [
+      25260,
+      -10736
+    ],
+    [
+      25264,
+      -10737
+    ]
+  ],
+  "bbl": 4016950039,
+  "address": "100-01 Northern Boulevard, Queens",
+  "identity": "NYC records identify BIN 4437193 on lot 4016950039 at 100-01 Northern Boulevard. OSM way 284721150 covers about 94% of the city outline, with 95% reciprocal coverage. The photographer identifies the northeast corner of Northern Boulevard and 100th Street. The short return with projecting blade, longer south facade and rising roof coincide with that corner in the tile and laser returns. The Commons location plots within the rear part of the site, not at the optical viewpoint; the fit uses the visible corner instead.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Langston_Hughes_Library_td_(2025-06-21)_07c.jpg",
+      "credit": "Tdorante10",
+      "date": "2025-06-21",
+      "license": "CC BY-SA 4.0",
+      "sha256": "c0e5f14ba31ae71190e32f2821016e3169b74e0d97aacf6b7f2588e59d8e1340",
+      "size": [
+        960,
+        523
+      ],
+      "observed": "From southwest across Northern Boulevard. Red brick and dark bands around the corner, double and two single upper openings facing the boulevard above a lower pair and four ascending small lights. Four high openings around the return, one paired. Raised metal-clad blade, bracketed flag, sloping ramp, screened entrance and planted window strip below a projecting rust-coloured panelled volume. Street tree, signals and cars obscure portions of the lower wall."
+    }
+  ],
+  "fit": {
+    "frame": "x from ring[0] to ring[1] (36.10 m); d inward, y above Northern Boulevard grade. The viewer uses the walked sidewalk level of -0.68 m.",
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "ground": 23.34,
+    "groundCount": 185,
+    "groundSample": "Median ground class 2 in 0 < x < 36.10, -6 < d < 0. The median along the 100th Street side is 23.84 m (68 points); that rise is flattened.",
+    "roof": "West deck 9.175 m and blade 12.21 m; central roof y = 9.637 + 0.08449x. East deck about 9.2 m. Rear split at x≈28.5 into 5.36 and 7.51 m decks. Screen roof about 9.09 m, extending nearly 2 m toward the sidewalk.",
+    "controls": "[x,y,d,u,v], pixels from top left. Pinhole camera adjusted against these approximate corners and returns: 6.55 px mean Euclidean residual in fit, including occluded feet. Projecting packed glazing back onto the photo showed a shift on the short return; moved those lights rearward and revised the long glazed strip to six inferred divisions.",
+    "points": [
+      [
+        0,
+        10.65,
+        0,
+        215,
+        155
+      ],
+      [
+        0,
+        0,
+        0,
+        220,
+        525
+      ],
+      [
+        0.216,
+        10.65,
+        11.4,
+        97,
+        248
+      ],
+      [
+        0.216,
+        0.5,
+        11.4,
+        87,
+        506
+      ],
+      [
+        -1.64,
+        12.27,
+        11.2,
+        54,
+        199
+      ],
+      [
+        -1.64,
+        0.56,
+        11.2,
+        58,
+        507
+      ],
+      [
+        36.1,
+        -0.15,
+        0,
+        845,
+        453
+      ],
+      [
+        36.1,
+        10.65,
+        0,
+        821,
+        273
+      ],
+      [
+        33.4,
+        13.15,
+        0,
+        770,
+        231
+      ],
+      [
+        6.1,
+        10.65,
+        0,
+        381,
+        192
+      ],
+      [
+        10.6,
+        9.13,
+        -1.94,
+        517,
+        235
+      ],
+      [
+        10.6,
+        9.13,
+        0,
+        483,
+        246
+      ]
+    ],
+    "check": "For the rising roof, iteratively trimmed line fit in x=11–31.8, d=0.8–13.5; excluded 0 mod 5 of floor(2x)+3 floor(2d). Of 153 class 1/17 check points above 4 m in that rectangle, 89.5% within 0.5 m, median absolute error 0.054 m. Across the packed mesh, 2060/2295 class 1/17 points above 4 m with model top above 3 m within 0.5 m; median error 0.05 m, in sample."
+  },
+  "caveats": "One oblique view. Entrance grille, door divisions, planting, ramp rise, sheet joints, west-end openings and relief approximate. Sidewalk grade flattened, distant parapet simplified. No inferred rear windows, lettering or separate small rooftop details beyond the two west rises. Traffic obscures parts of the ramp in the street view."
+}

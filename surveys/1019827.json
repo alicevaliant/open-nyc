@@ -1,0 +1,182 @@
+{
+  "bin": 1019827,
+  "address": "223 East 25th Street, Manhattan",
+  "bbl": "1009060013",
+  "tile": [
+    4825,
+    6158
+  ],
+  "feature": 193137350,
+  "ring": [
+    [
+      4251,
+      -6341
+    ],
+    [
+      4265,
+      -6333
+    ],
+    [
+      4296,
+      -6389
+    ],
+    [
+      4282,
+      -6397
+    ]
+  ],
+  "identity": "The caption gives 223 East 25th Street. The city lot and single map shell match on the north side of East 25th: the short end is 7.41 m from its centerline, the other end about 36 m away. The laser profile corroborates a taller box behind the left cornice.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Engine_16_Passive_House_NYC.jpg",
+      "credit": "Transpoman",
+      "date": "2025-07-01",
+      "license": "CC BY-SA 4.0",
+      "sha256": "9ac21ca39289de82a8085607e6b1ed80ba6288ee0c8c1327deb37f98e246469c",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Former firehouse on East 25th. Dark green paneled ironwork and bosses frame a broad carriage leaf and two narrow glazed doors with a band of colored transom lights. Three tall square heads under a textured red spandrel; three round heads with concentric brick rings above. Cream bands. A narrow ladder climbs at left, and a stair runs from the full lower platform to a two-bay platform above. Bracketed cornice, pointed end caps and a green rooftop box at left."
+    }
+  ],
+  "fit": {
+    "sections": [
+      [
+        0,
+        14.15
+      ],
+      [
+        20.5,
+        13.248
+      ],
+      [
+        26.45,
+        13.641
+      ],
+      [
+        26.45,
+        4.96
+      ],
+      [
+        28.9669,
+        4.96
+      ]
+    ],
+    "bulkhead": [
+      0.12,
+      2.56,
+      1.18,
+      6.76,
+      17.71
+    ],
+    "ground": "USGS NY_NewYorkCity EPT, class 2: 29 points from 0.4 to 3 m outside the front across the 7.30 m width, median elevation 10.09 m. Heights relative to this local reference; game deck -0.68 m.",
+    "roofCheck": "Sections are depth and height in metres. For 0.55 < x < 6.55 and depth 1.6–20.5, excluding x < 3 before depth 7.3, the falling plane has median absolute residual 0.06 m on 249 points (all within 0.5). For depth 20.5–25.4, x 0.5–6.55, rising plane 0.04 m on 79 (78 within 0.5). Rear low roof at depths 27.1–28.6, x 0.3–6.3: 30 samples, 0.05 m median absolute error (28 within 0.5). Upper box [left, right, near, far, height]: at depths 1.3–6.5, x 0.4–2.3, 25 samples, median error magnitude 0.05 m, 22 within 0.5. Front high band (x 0.1–7, depth -0.28 to 0.7, elevation >22): 21 samples, median 14.88 m above grade. In-sample profiles, not a withheld validation; parapets and exact step edges approximate.",
+    "controlCornersPx": [
+      [
+        125,
+        114
+      ],
+      [
+        361,
+        51
+      ],
+      [
+        392,
+        656
+      ],
+      [
+        67,
+        626
+      ]
+    ],
+    "photoCheck": "Front plane 7.298 × 14.82 m. Cornice and feet clockwise from upper left are estimated (trim projects). Reprojected 21 controls: six square-head corners at 8.14 m, left spring, apex and right spring of each arch at 11.86/12.45 m, and six door edges at 3.31 m. Median point offset 0.45 px, maximum 3.81 px. This checks the planar fit to the same marks, not depth or independent accuracy.",
+    "controlsPx": [
+      [
+        143,
+        302
+      ],
+      [
+        180,
+        297
+      ],
+      [
+        212,
+        295
+      ],
+      [
+        248,
+        288
+      ],
+      [
+        285,
+        283
+      ],
+      [
+        329,
+        277
+      ],
+      [
+        158,
+        187
+      ],
+      [
+        174,
+        165
+      ],
+      [
+        191,
+        180
+      ],
+      [
+        221,
+        172
+      ],
+      [
+        238,
+        152
+      ],
+      [
+        255,
+        168
+      ],
+      [
+        286,
+        158
+      ],
+      [
+        305,
+        135
+      ],
+      [
+        324,
+        150
+      ],
+      [
+        117,
+        483
+      ],
+      [
+        157,
+        482
+      ],
+      [
+        174,
+        481
+      ],
+      [
+        282,
+        480
+      ],
+      [
+        298,
+        480
+      ],
+      [
+        343,
+        480
+      ]
+    ]
+  },
+  "caveats": "One oblique view. Ornament, ironwork, sash profiles and reveal depths are estimates. No inference of upper occupancy or of ownership of the pale wall and railing seen beyond the roof. Unseen elevations are plain."
+}

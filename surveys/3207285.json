@@ -1,0 +1,223 @@
+{
+  "bin": 3207285,
+  "tile": [
+    4826,
+    6165
+  ],
+  "feature": 2479213300,
+  "ring": [
+    [
+      11257,
+      21102
+    ],
+    [
+      11255,
+      21083
+    ],
+    [
+      11233,
+      21086
+    ],
+    [
+      11235,
+      21105
+    ],
+    [
+      11237,
+      21105
+    ],
+    [
+      11239,
+      21119
+    ],
+    [
+      11257,
+      21117
+    ],
+    [
+      11255,
+      21102
+    ]
+  ],
+  "bbl": "3075970061",
+  "address": "1128 East 34th Street, Brooklyn",
+  "identity": "Joost Van Nuyse House. Commons identifies the larger part at 1128 East 34th Street (NRHP 06000477); 1128 is legible beside the door. BIN 3207285 on lot 3075970061 matches the connected, stepped outline at OSM w249828363 (Q6276116). East 34th runs past its east side. Looking west, the image shows the smaller wing to the left and the tall stack at the join; both appear independently in the scan at the south end of the main roof.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Van_Nuyse_House_Brooklyn_1.JPG",
+      "credit": "Smallbones",
+      "date": "2013-09-07",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        960,
+        720
+      ],
+      "sha256": "e37a798199f7151f64fa4a570775038ffda6c92f52bf7e5884fc2b6ff943a6f1",
+      "observed": "Broad, pale, horizontally coursed main front with two tall sashes, divided upper panes, pale hoods and blue-green paneled shutters. Short dark attic lights staggered above. Entry to right under a narrow dark transom, with a screen, brick cheeks, pale treads, climbing greenery on a light trellis, number and box. Small brown plaque at left. Deep white soffit, flared shingle courses and brick chimney with pale flashing near the left end of the ridge. A sliver of the smaller house at far left shows one window edge, part of a door and a strip of glazing above."
+    }
+  ],
+  "fit": {
+    "frame": "Metres above grade. x starts at the south end of the main front and increases north along ring[0:2]; d inward. Main wall 0.35 m forward of the mapped edge, sides squared. t=d−0.04x follows the scan ridge skew.",
+    "lidar": "USGS NY_NewYorkCity EPT through level 8. Median class 2 ground 8.29 m (41 points, 0<x<8.647, −8<d<−1; front yard, not sidewalk). Stack returns 10.17 and 10.34 above this grade near x=0.67, −0.01. Roof sections below [t,h]. For all returns in 0<x<8, −2.05<t<10.65, median absolute vertical residual 0.090 m; 285/336 within 0.5 m. Main pitches −0.72<t<8.1 alone: 194/196 within 0.5 m. Wing −6<x<−1, 0.7<t<9.2: median 0.142 m; 123/136 within 0.5 m. In-sample; perimeter includes low returns as well as roof.",
+    "main": [
+      [
+        -2.03,
+        4.52
+      ],
+      [
+        -1.54,
+        4.78
+      ],
+      [
+        -0.72,
+        5.07
+      ],
+      [
+        1.65,
+        6.84
+      ],
+      [
+        4.42,
+        9.16
+      ],
+      [
+        8.1,
+        5.91
+      ],
+      [
+        10.56,
+        4.58
+      ]
+    ],
+    "wing": [
+      [
+        0.6,
+        3.47
+      ],
+      [
+        1.6,
+        3.88
+      ],
+      [
+        5.5,
+        6.79
+      ],
+      [
+        9.37,
+        4.31
+      ]
+    ],
+    "photo": "Approximate pinhole [eye x,y,d, focal pixels, yaw toward right, pitch up, clockwise image roll in radians] about (480,360). Controls [x,y,d,u,v], including inferred corners behind foliage. Median discrepancy 9.5 px, max 16.1 px; eave extremes less secure than openings. On overlay shifted sashes up ~4–5 cm and door 8 cm left. Five opening centers now within 1.6 px in the wall plane, not independent tests.",
+    "camera": [
+      4.10286,
+      1.45508,
+      -8.69948,
+      774.689,
+      0.02143,
+      0.23751,
+      -0.01763
+    ],
+    "controls": [
+      [
+        0,
+        4.3,
+        -0.35,
+        89,
+        283
+      ],
+      [
+        8.647,
+        4.3,
+        -0.35,
+        865,
+        283
+      ],
+      [
+        0,
+        0.855,
+        -0.35,
+        59,
+        606
+      ],
+      [
+        8.647,
+        0.855,
+        -0.35,
+        900,
+        595
+      ],
+      [
+        0,
+        2.96,
+        -0.35,
+        81,
+        401
+      ],
+      [
+        8.647,
+        2.96,
+        -0.35,
+        883,
+        399
+      ],
+      [
+        -0.09,
+        4.52,
+        -2.03,
+        14,
+        226
+      ],
+      [
+        8.74,
+        4.52,
+        -1.68,
+        925,
+        230
+      ],
+      [
+        -0.2,
+        9.16,
+        4.4,
+        226,
+        134
+      ],
+      [
+        8.6,
+        9.16,
+        4.72,
+        699,
+        141
+      ],
+      [
+        0.36,
+        10.45,
+        4.3,
+        259,
+        68
+      ]
+    ],
+    "centers": [
+      [
+        252,
+        460
+      ],
+      [
+        473,
+        457
+      ],
+      [
+        323,
+        311
+      ],
+      [
+        666,
+        307
+      ],
+      [
+        765,
+        487
+      ]
+    ]
+  },
+  "caveats": "One dated view. The small house is mostly cropped; only its lower right fragments are represented with estimated widths. No other openings recovered on that wing or the main sides and rear. The sloped garden bank ties the raised foundation to the local base, not surveyed terrain. Eaves, under-roof closure, flashing, steps, hardware, planting masses and colors are approximated. The map has slightly skew sides and an offset rear join, simplified here. Grade at the street and actual ground slope not resolved. No interiors or inscription inferred."
+}

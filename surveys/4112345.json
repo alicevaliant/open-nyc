@@ -1,0 +1,108 @@
+{
+  "bin": 4112345,
+  "bbl": 4049770026,
+  "tile": [
+    4831,
+    6157
+  ],
+  "feature": 2481715260,
+  "ring": [
+    [
+      32373,
+      -12090
+    ],
+    [
+      32329,
+      -12075
+    ],
+    [
+      32335,
+      -12057
+    ],
+    [
+      32339,
+      -12059
+    ],
+    [
+      32344,
+      -12045
+    ],
+    [
+      32384,
+      -12060
+    ]
+  ],
+  "address": "Northern Boulevard, Flushing, Queens",
+  "identity": "Flushing Friends Meeting House (Old Quaker House). City footprint BIN 4112345 on BBL 4049770026, recorded year 1694; address field empty. The matching 13 m map part has a west projection. The named, geotagged view from about (14628, -5470) looks southeast at the north wall, with the projection to the right.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Old-quaker-house-flushing.jpg",
+      "credit": "Dmadeo",
+      "date": "2007-12-01",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        720
+      ],
+      "sha256": "8af347e7af24e4a1d88a89f13f755b03bdd7b354258eb2f31d3ec14480c70683",
+      "observed": "Dark horizontal shingle courses above fieldstone. Five upper groups, outer singles with outward shutters and central pairs. Only fragments of the second group show through the tree. A squat screened or dark double lower sash and a taller shuttered sash to its right; small plaque. Deep dark fascia, shallow rim and steep hipped roof. A lower cap at right. No confirmed door on this side.",
+      "frontControlsPx": [
+        [
+          11,
+          325
+        ],
+        [
+          899,
+          143
+        ],
+        [
+          908,
+          601
+        ],
+        [
+          -12,
+          569
+        ]
+      ],
+      "reading": "Rectified shingle field clockwise from upper left to x=0\u201319.09, height 6.64\u20130.72 m. Adjusted hidden lower-left y from 561 to 569 and lap count from 18 to 17 against centre and right seams. Upper centres at pixels (76,337), (~170,321), (317,295), (503,263), (711,225); lower (438,420),(670,442). Projected modeled rectangles back onto the preview. Upper centre pair falls at about x pixels 292\u2013341, lower tall frame about 633\u2013706; lowered that head slightly from the initial projected top at pixel 369. Widths and base heights less certain at left."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT, levels 0\u20138",
+    "frame": "Metres from ring[0], x toward ring[1], d inward normal. Wall at d=1, set back behind eave returns near d=0.4; annex occupies last ~2 m of map width. Model grade -0.68. Ground reference median class 2 in 0<x<21 and -2<d<0, not the sidewalk 0.93 m lower at d=-7 to -4.",
+    "ground": 6.945,
+    "groundCount": 28,
+    "main": {
+      "count": 369,
+      "bounds": [
+        0.25,
+        18.75,
+        0.9,
+        14.2
+      ],
+      "method": "Class 1, minimum of four affine heights, robust soft-L1 scale 0.04 m. Five held-out sets by (floor(x)+3 floor(d)) mod 5; 368 within 0.5 m. Refit all; use level 7.35 apron around fitted planes per eave bands. The error measures interior shape only.",
+      "planes": [
+        "6.422+0.8428d",
+        "18.944-0.8213d",
+        "7.144+0.8853x",
+        "23.644-0.8554x"
+      ],
+      "ridge": [
+        [
+          6.349,
+          7.525,
+          12.764
+        ],
+        [
+          12.718,
+          7.525,
+          12.764
+        ]
+      ],
+      "medianError": 0.077,
+      "maxError": 2.881
+    },
+    "secondary": "In-sample checks, returns between 2.7 and 6.6 m. West cap (x 19.2\u201321.64, d 0.89\u20139.36) from 3.92 to 5.15, median error 0.056 m on 57 points. Rear shed (x 0.54\u201319.04, d 14.25\u201316.61) drops about 0.65 m beyond the mapped wall; median error 0.041 m on 111 points."
+  },
+  "caveats": "No measured street number. The photograph does not establish the entrance, hidden lower left, rear or full side elevations. Pairing and shutters in the tree, panes, plaque, weathering, return courses and reveal depths are inferred. No wall, signs or landscaping outside the footprint; the rear overhang is a measured roof surface only. Grade flattened; squared corners and apron extent approximate."
+}

@@ -1,0 +1,259 @@
+{
+  "bin": 2009573,
+  "tile": [
+    4828,
+    6152
+  ],
+  "feature": 36635490,
+  "ring": [
+    [
+      19668,
+      -32551
+    ],
+    [
+      19647,
+      -32503
+    ],
+    [
+      19690,
+      -32484
+    ],
+    [
+      19700,
+      -32508
+    ],
+    [
+      19696,
+      -32510
+    ],
+    [
+      19707,
+      -32535
+    ]
+  ],
+  "bbl": 2029180001,
+  "address": "Tremont Library, Washington Avenue at East 176th Street, Bronx",
+  "identity": "Bundled city record 2009573 on lot 2029180001 (1904, no street number), library in the exterior register with brick and limestone. The municipal corner [19668,−32551] and the adjacent [19647,−32503] match the mapped 23.713 m edge along Washington Avenue. NYPL Tremont (OSM w276060937, Q69968700) matches the named photograph and TREMONT on the gate. Attached left neighbor, cross street at right and photo proportions support Washington rather than the shorter 21.28 m return on East 176th Street.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:NYPL_Bronx_Tremont_Library_IMG_2803_HLG.jpg",
+      "credit": "Hugo L. González",
+      "date": "2017-11-30",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        720
+      ],
+      "sha256": "fc03d059e3afc607fa05d0b31a22c117c7249d7fdf193023741cf62cc19afe10",
+      "observed": "Six round heads in red brick below six tall divided lights with low iron guards; a longer gap after the first bay and a break in the projecting cornice. The fourth arch holds a green door behind lattice and a lettered bar, between two lanterns. NEW YORK PUBLIC LIBRARY above the middle three upper lights. Stone panels interrupt brick at the crest, two projecting lights above. Red hanging banner, three partly visible grilles at pavement level. Tree and vehicles obscure sills and grade.",
+      "frontControlsPx": [
+        [
+          61,
+          115
+        ],
+        [
+          895,
+          159
+        ],
+        [
+          947,
+          577
+        ],
+        [
+          14,
+          607
+        ]
+      ],
+      "openingsPx": [
+        [
+          92,
+          405,
+          170,
+          522
+        ],
+        [
+          296,
+          404,
+          365,
+          521
+        ],
+        [
+          431,
+          405,
+          493,
+          518
+        ],
+        [
+          561,
+          405,
+          624,
+          null
+        ],
+        [
+          689,
+          406,
+          751,
+          516
+        ],
+        [
+          809,
+          408,
+          871,
+          515
+        ],
+        [
+          111,
+          214,
+          177,
+          369
+        ],
+        [
+          301,
+          222,
+          363,
+          370
+        ],
+        [
+          433,
+          227,
+          492,
+          372
+        ],
+        [
+          558,
+          232,
+          614,
+          374
+        ],
+        [
+          680,
+          236,
+          736,
+          376
+        ],
+        [
+          795,
+          241,
+          848,
+          377
+        ]
+      ],
+      "reading": "Clockwise controls from top left, 12.42 m to estimated grade. Opening edges left, top, right, bottom at side midpoints (lower then upper). Corrected first arch jamb after enlargement. Projected model bounds at x 2.35,7.05,10.43,13.84,17.39,20.86 with 1.72 m arches (1.81–4.75; gate from 0.04) and 1.60 m rectangles (5.63–9.71) through the same plane: median absolute edge displacement 0.94 px, maximum 3.84 across 47 coordinates. Tree-obscured edges approximate; depth and control points not validated by this test."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT, levels 0–8",
+    "frame": "Metres x along Washington Avenue from left corner, d perpendicular in, y relative to grade. Open bounds.",
+    "ground": 14.36,
+    "groundCount": 60,
+    "grade": "Class 2, x 0 to 23.713 and d −6 to −1: median, 10–90% 14.179–14.47 m. First/last 4 m bands give 14.46/14.18; flatten at median.",
+    "crest": "34 returns at x 0.3–23.5, d 0–0.5 and elevations above 26.45 give median 12.42 m above pavement. 31 at x 0–width, d −0.75 to −0.25, elevation above 24 give 11.20 m, consistent with a projecting cornice.",
+    "validation": "Windows below are [x0,x1,d0,d1]. All returns inside each; fit h = a + bx + cd with five successive least-squares refits starting from median level and retaining absolute residuals under max(0.18,2.5 × median absolute residual). Predict all withheld 2 m cells by five folds (floor(x/2)+2 floor(d/2)) mod 5. Rows: window, sample count, median rise, plane, median absolute prediction error, number under 0.5 m. Use front and raised rear planes; two smaller left zones modeled as median levels. Mixed middle strip not a third validated plane; continue the main shallow slope there.",
+    "zones": [
+      [
+        [
+          0.75,
+          23,
+          1,
+          7
+        ],
+        287,
+        11.77,
+        [
+          11.86327,
+          -0.00261,
+          -0.01802
+        ],
+        0.0722,
+        278
+      ],
+      [
+        [
+          5,
+          22.5,
+          7.5,
+          13
+        ],
+        233,
+        11.71,
+        [
+          11.72799,
+          -0.00211,
+          -0.00207
+        ],
+        0.0959,
+        186
+      ],
+      [
+        [
+          0.2,
+          3.8,
+          9,
+          13
+        ],
+        38,
+        6.4,
+        [
+          6.52261,
+          0.00316,
+          -0.0115
+        ],
+        0.065,
+        36
+      ],
+      [
+        [
+          0.2,
+          3.8,
+          15,
+          18.5
+        ],
+        32,
+        10.37,
+        [
+          10.4951,
+          0.02585,
+          -0.01117
+        ],
+        0.1059,
+        32
+      ],
+      [
+        [
+          6.5,
+          21.5,
+          15.4,
+          18.5
+        ],
+        99,
+        14.69,
+        [
+          13.32462,
+          -0.00053,
+          0.08051
+        ],
+        0.0949,
+        96
+      ],
+      [
+        [
+          12.5,
+          21.5,
+          18.5,
+          20.4
+        ],
+        46,
+        14.815,
+        [
+          13.24621,
+          0.00445,
+          0.07637
+        ],
+        0.0843,
+        40
+      ]
+    ],
+    "projections": "Median rises 13.505/13.26/13.5 m in [8,10,8,11], [11.5,13.2,8,10], [15,17,7.6,10.7] (22/10/19 returns); mixed with roof, represent as small boxes. Five above elevation 30.5 at [21,22.2,19.5,20.85] give 17.21 m. Boundaries estimated from 1 m return bins."
+  },
+  "caveats": "One street photograph, not present condition. Foot of wall and door threshold estimated behind cars; left bay setback, lights, lettering, folding banner, lattice, sash, grille and stonework depths and colors interpreted. No side or rear window pattern inferred. Laser levels do not constrain exact edge shapes, roof use or small object outlines. Street slope flattened."
+}
