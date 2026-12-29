@@ -1,0 +1,62 @@
+{
+  "bin": 1024717,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 35741810,
+  "ring": [
+    [
+      3008,
+      -11033
+    ],
+    [
+      2971,
+      -11054
+    ],
+    [
+      2934,
+      -10986
+    ],
+    [
+      2969,
+      -10967
+    ],
+    [
+      2985,
+      -11004
+    ],
+    [
+      3004,
+      -11026
+    ]
+  ],
+  "bbl": 1010160058,
+  "address": "252 West 45th Street, Manhattan",
+  "identity": "City BIN 1024717, BBL 1010160058, 252 W 45 ST. The theater name in the city record agrees with the Commons title and the vertical sign in the photograph; The small numerals over the doors are blurred in the preview and are not used to establish the address. OSM way 266149325 overlaps the city footprint 94–95%. The 19.26 m south-side component has the same centered, raised five-bay gallery above lower shoulders as the measured front roof.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:John_Golden_Theatre_(52302250066).jpg",
+      "credit": "ajay_suresh",
+      "date": "2022-06-19",
+      "license": "CC BY 2.0",
+      "sha256": "9a344da2f362985b1dafb9bbacbae1c5c909cc52b1dae223abd3c4a1337c5b72",
+      "size": [
+        960,
+        960
+      ],
+      "observed": "Photographed June 19; transferred from Flickr to Commons August 22. Right oblique. Four pairs of gold-toned doors and bright transoms, projecting canopy with rows of soffit lights, stone-framed cases in pale rustication. Variegated buff field, three molded arches above deep gridded lights and blind brick panels, small round-headed light visible at right, two carved roundels. Lower scroll parapets flanking a raised gallery, slender posts over alternating balusters and gaps, bracketed cornice and rolled edge. Signs and a projecting frame obscure parts of the left arch and gallery."
+    }
+  ],
+  "fit": {
+    "frame": "X from ring[0] to ring[1] along West 45th Street, D inward, Y above local grade (-0.68 in model), metres.",
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "ground": 12.55,
+    "groundCount": 67,
+    "groundSample": "Class 2, 1<X<18.255, −6<D<−1. Fifth to 95th percentile 12.49–12.69 m.",
+    "roof": "Median 18.57 m at the raised front (20 returns, 6.9<X<13.5 and 0.4<D<2.2). The lower canopy median is 4.06 m (58 returns, 4<X<15, −3.74<D<−0.3, 3.7<Y<4.4). Main roof Y=14.793+0.024D; local raised patch above at 18.27 m (18 returns at 9.65<X<13.2 and 9.6<D<12.4). Tall rear roof 21.24 m (47 returns at 15<X<18, 21.3<D<28.9), with a higher central area at 23.88 m (40 at 8.3<X<14, 23.3<D<26.7). Multiple levels around X=5, D=22–29 approximated by steps.",
+    "check": "Fit the main slope by robust least squares on 294 points at 4<X<17.4, 6<D<20, excluding 9<X<14 at 8<D<13. Held out squares with (floor(X)+2floor(D)) mod 5 = 0. Median absolute prediction error 0.045 m, 69 of 75 within 0.5 m. This does not validate the higher roofs. Across all 1,318 non-ground returns more than a metre inside the ring, refining the rear steps improved packed top-surface median absolute residual from 0.21 m to 0.17 m; only 864 are within 0.5 m. Mixed returns near the back and party walls; 75th percentile residual 1.32 m. This second check is in-sample.",
+    "photo": "Planar rectification with street corners (162,852), (831,880) and outer shoulders (173,373), (820,110) at 15.58 m. Projected the packed glazing onto the image. Entrance opening upper corners near (351,750)/(581,739), read (352,748)/(581,739); roundels near (236,451)/(685,309), read (236,450)/(685,310). Center and right arch crowns projected too low at (425,445)/(510,422). Increased vertical radii by 25%: (425,433)/(510,409), read (421,434)/(509,408). Projection ignores depth; the blade sign covers one post position inferred by spacing."
+  },
+  "caveats": "Single oblique elevation. No reconstruction of signs, posters, logos or temporary barriers. Soffit lights, stone relief, brick accents, bronze finish and trim depths are illustrative. The right gridded light is partly inferred from the adjacent two; no extra window inserted behind the sign. Side and rear fenestration unknown. Upper rear volumes are approximate massing from mixed laser returns, not identified equipment or a precise silhouette. Grade flattened."
+}

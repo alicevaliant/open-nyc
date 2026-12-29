@@ -1,0 +1,68 @@
+{
+  "bin": 1024820,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 2646512290,
+  "ring": [
+    [
+      3664,
+      -12078
+    ],
+    [
+      3592,
+      -12118
+    ],
+    [
+      3564,
+      -12068
+    ],
+    [
+      3567,
+      -12067
+    ],
+    [
+      3562,
+      -12058
+    ],
+    [
+      3632,
+      -12020
+    ]
+  ],
+  "bbl": "1010230054",
+  "address": "250 West 52nd Street, Manhattan",
+  "identity": "The decoded feature polygon and city footprint resolve to BIN 1024820, 250 W 52 ST, BBL 1010230054. The record uses the older name Alvin Theatre; the Commons view names the Neil Simon Theatre. The projecting canopy on the left, central gable and small tower set to the right correspond to the laser returns on the north-facing long side. The map feature groups polygons; this study is limited to the matching ring.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Neil_Simon_Theatre_(48269598196).jpg",
+      "credit": "Ajay Suresh",
+      "date": "2019-07-12",
+      "license": "CC BY 2.0",
+      "sha256": "62d4f3a1f811a376af9c414d5e88c6bba4de0b02d51bb85b7e02411c602b3966",
+      "size": [
+        960,
+        720
+      ],
+      "observed": "Oblique West 52nd Street view. Three tall glazed arches below stone window hoods with iron balconies and three simpler attic lights. Round plaque in a low gable. Fluted outer bays with niches, urns, paired windows and triangular pediments. The right wing rises a storey higher, with a small arched tower. Two bronze-toned door banks below the projecting canopy."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "Metres along the first ring edge, z out over West 52nd Street. 139 class 2 samples (0<x<37, 0<z<5) give median elevation 19.77 m. Use 19.75 m as level datum.",
+    "ground": 19.75,
+    "method": "Class 1 points within each stated x,z rectangle, h = elevation minus 19.75 m. Soft-L1 depth regression at scale 0.07 m with every fifth return held out. Reported coefficients refit on all points; errors on held-out points only.",
+    "auditorium": "3<x<24, -10<z<-5.5: h=11.46−0.689z, median absolute error 0.059 m; 25/25 within 0.5 m. Same x, -20<z<-11: level near 18.90 m; 0.019 m and 38/38. 3<x<23, -26<z<-21: h=32.86+0.680z; 0.078 m and 23/23.",
+    "west": "27<x<36, -25<z<-4.5: median roof 22.32 m; slope fit median error 0.098 m, 42/56 within 0.5 m. Raised structure near x=32, z=-15 reaches about 26 m. Front strip 27.7<x<36, -3.3<z<-0.5: 19.02 m median. Isolated parapet returns at 19.9, turret to 23.3 m.",
+    "canopy": "Returns above 3 m at 3<z<4 span x=4.09–20.47 m. 4<x<20, 1.5<z<3.8: h=4.115−0.007z; 0.032 m median error, 10/12 within 0.5 m. Taller edge pieces interpreted separately.",
+    "projection": "Approximate rectification in full preview pixels (u,v): x=37.278 (u−52)(1585.57−911)/[859(1585.57−u)], h=37.657[675−0.044(u−52)−v]/(1585.57−u). Horizontal convergence and scale jointly fitted from course continuity, roof, turret and gable controls. At (648,153) the tall parapet starts at (18.61,19.91) m versus laser estimate (18.5,19.9). The gable at (502,98) gives h=19.36 vs 19.12. The straight course (315,188)–(645,298) differs by about 0.04 m across the wall.",
+    "openings": "Arch spring centres at (402,382), (503,400), (588,422) rectify to x=8.66,12.20,15.73 m and h=8.83,8.88,8.66 m. Use common 8.83 m spring and 0.91 m radius. Niche centres near u=190,700, upper sills at about 11.2 and 14.3 m.",
+    "overlay": "Reprojected arch heads and all six upper centre windows onto the photograph. The shared spring and centreline fit is close; the right spring projects about 4 px high. The left projecting pediment is less well constrained: the roof trim departs from a flat-wall projection by about 20 px at its left end."
+  },
+  "caveats": [
+    "Street elevation study. Facade relief, finials and railings simplified. Transient graphics, signs and advertising omitted. Projected canopy masks some of the lower openings; far right and upper left partly obscured or cropped.",
+    "The stage roof fit includes equipment outliers. Rear low strip and connecting walls are approximate; no service-side fenestration inferred.",
+    "In the model street view a lamp crosses part of the entrance and parked vehicles mask the lower corners."
+  ]
+}

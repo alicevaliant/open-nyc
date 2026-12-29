@@ -1,0 +1,211 @@
+{
+  "bin": 1024739,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 2646512290,
+  "ring": [
+    [
+      3303,
+      -11117
+    ],
+    [
+      3379,
+      -11074
+    ],
+    [
+      3412,
+      -11134
+    ],
+    [
+      3331,
+      -11179
+    ],
+    [
+      3304,
+      -11131
+    ],
+    [
+      3310,
+      -11128
+    ]
+  ],
+  "bbl": 1010180020,
+  "address": "205 West 46th Street, Manhattan",
+  "identity": "The Commons description gives this address, and its building name agrees with the NYC record for BIN 1024739 and lot 1010180020. The matched ring fronts West 46th just west of Broadway. Five central arches, projecting cornice and lower eastern shoulder face the long canopy on the south, consistent with the laser outline.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Lunt-Fontanne_Theatre_NYC_2003.jpg",
+      "credit": "Andreas Praefcke",
+      "date": "2003",
+      "license": "CC BY 3.0",
+      "sha256": "03cc1146968326de2eb937ca1afc6e3e44e421216c8b0ce41f4cf5633c725572",
+      "size": [
+        512,
+        384
+      ],
+      "observed": "Oblique night view looking west along the north side of the street. Five tall central arches with divided fanlights over rectangular glazed leaves. Small dark vents, projecting capitals, bracketed cornice and continuous iron balcony. Round opening or medallion at either end, layered cornice over the lower wings. Broad canopy with narrow vertical divisions. Two door groups show clearly at right; vehicles hide much of the base."
+    }
+  ],
+  "fit": {
+    "frame": "Partial street elevation. x along the 39.52 m street edge, d into the site from ring[0], y relative to the street; metres. Model grade −0.68.",
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "ground": "Median 13.97 m, 217 class 2 points in 0 < x < 39, −8 < d < −2.",
+    "roof": "Central front plane y ≈ 19.07 + 0.526d m. In x 10–28, d −1.5 to 5.4, 300 returns have median absolute error 0.072 m against that plane; 98.7% within 0.5 m. Hips slope back to a ridge near 22 m. Comparing the entire modeled hip, including its side planes (x 4.69–32.03, d −1.4 to 5.65), gives 0.09 m median absolute error and 92.6% within 0.5 m over 475 returns. West fly loft 25.95 m (x 1.5–14, d 7–18, 261 points, median absolute error 0.10 m but only 65% within 0.5 m due to irregular higher returns); adjoining roof 18.73 m (x 18–34, d 7–12, 204 points, median absolute error 0.06 m). Front canopy 5 m high (x 2–37, d −3.48 to −2.3, 117 points, median absolute error 0.06 m, 76% within 0.5 m). These are in-sample comparisons.",
+    "controls": "Approximate pinhole fit of [x,y,d,u,v] controls, metres and photo pixels from top left. Correcting the arch centers and lowering the door heads gives 5.02 px RMS over 21 points, maximum residual under 10 px. The image is small and the fit does not establish camera height or depth of ornament independently.",
+    "points": [
+      [
+        0.3,
+        17,
+        0,
+        65,
+        165
+      ],
+      [
+        37.3,
+        17,
+        0,
+        341,
+        10
+      ],
+      [
+        37.3,
+        17,
+        5.5,
+        390,
+        39
+      ],
+      [
+        4.7,
+        18.4,
+        -1.5,
+        75,
+        140
+      ],
+      [
+        32.05,
+        18.4,
+        -1.4,
+        259,
+        22
+      ],
+      [
+        37.7,
+        5,
+        0,
+        382,
+        241
+      ],
+      [
+        37.7,
+        5,
+        -3.52,
+        343,
+        232
+      ],
+      [
+        37.3,
+        0,
+        0,
+        383,
+        334
+      ],
+      [
+        4.7,
+        7.5,
+        -1.45,
+        80,
+        240
+      ],
+      [
+        31.6,
+        7.5,
+        -1.45,
+        261,
+        200
+      ],
+      [
+        31.6,
+        6.4,
+        -1.45,
+        261,
+        219
+      ],
+      [
+        31.6,
+        16,
+        -0.7,
+        263,
+        69
+      ],
+      [
+        1.8,
+        14.25,
+        0,
+        78,
+        185
+      ],
+      [
+        34.15,
+        13.7,
+        0,
+        299,
+        89
+      ],
+      [
+        9.6,
+        12.55,
+        -0.47,
+        108,
+        187
+      ],
+      [
+        14.1,
+        12.55,
+        -0.47,
+        131,
+        175
+      ],
+      [
+        18.6,
+        12.55,
+        -0.47,
+        158,
+        165
+      ],
+      [
+        23.1,
+        12.55,
+        -0.47,
+        188,
+        150
+      ],
+      [
+        27.6,
+        12.55,
+        -0.47,
+        222,
+        137
+      ],
+      [
+        30.4,
+        2.74,
+        -0.06,
+        265,
+        287
+      ],
+      [
+        34.45,
+        2.74,
+        -0.06,
+        319,
+        283
+      ]
+    ]
+  },
+  "caveats": [
+    "Only the street elevation is photo-fitted. The 2003 image predates the laser survey. Advertising and signs are omitted. The obscured door spacing repeats the right-hand group by inference. Mouldings, ironwork and relief are simplified; the upper end panels are particularly uncertain.",
+    "Laser coverage is poor across the rear third. Decks are extended through those gaps, the east return and roof equipment are approximate, and non-street walls are plain."
+  ]
+}

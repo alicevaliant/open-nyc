@@ -1,0 +1,137 @@
+{
+  "bin": 1086188,
+  "tile": [
+    4824,
+    6159
+  ],
+  "feature": 2478386780,
+  "ring": [
+    [
+      925,
+      -4018
+    ],
+    [
+      886,
+      -3957
+    ],
+    [
+      984,
+      -3893
+    ],
+    [
+      1023,
+      -3954
+    ]
+  ],
+  "bbl": 1005417501,
+  "address": "237 Thompson Street, Manhattan",
+  "identity": "NYC records identify the matched shell as Furman Hall, 237 THOMPSON ST. The Commons image names NYU Law School. Its camera at 40.730217, −73.999297 plots across Sullivan Street from this end, not on Thompson. The curved crown and right-hand step agree with the laser scan; the Judson campanile is visible to the left.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:NYU_Law_School.JPG",
+      "sha256": "3144b445ad88a1aa159afd079da5b3a5f7b96be14b5c190aea1ba5b3669cbf80",
+      "credit": "PointsofNoReturn",
+      "date": "2014-05-31",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Brick end elevation under a partly visible metal curve. Five vertical stacks: tall upper strips with many horizontal divisions, three rows of shorter lights with paired rails, and a deep bank of tall dark lower lights under projecting metal brows. Narrow vertical grille and stepped pier at right. Dark ground openings, offset glazed doors with bright transoms, low grey base and small wall lamps. Foliage, pedestrians and cars obscure the bottom; the roof is cropped.",
+      "wallQuadPx": [
+        [
+          90,
+          74.75
+        ],
+        [
+          401.69,
+          -63.07
+        ],
+        [
+          486.12,
+          619.35
+        ],
+        [
+          -7.24,
+          604.78
+        ]
+      ],
+      "upperHeadsPx": [
+        [
+          121,
+          79
+        ],
+        [
+          162,
+          61
+        ],
+        [
+          204,
+          42
+        ],
+        [
+          250,
+          23
+        ],
+        [
+          298,
+          3
+        ]
+      ],
+      "lowerHeadsPx": [
+        [
+          78,
+          360
+        ],
+        [
+          128,
+          350
+        ],
+        [
+          180,
+          340
+        ],
+        [
+          239,
+          329
+        ],
+        [
+          302,
+          317
+        ]
+      ],
+      "lowerSillsPx": [
+        [
+          57,
+          511
+        ],
+        [
+          109,
+          505
+        ],
+        [
+          169,
+          501
+        ],
+        [
+          236,
+          499
+        ],
+        [
+          306,
+          496
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "frame": "x south along Sullivan from the first map vertex, d inward toward Thompson, metres. USGS NY_NewYorkCity EPT levels 0–8. Class 2 on the south flank x=33–39, d=0–52: median 8.15 m elevation (293). Sullivan end 8.45 m (141 at x=0–32, d=−5 to −1). Use 8.15 m throughout.",
+    "vault": "Robust cylinder fit at x=3.4–25.2, d=0.75–36: elevation 52.898−13.679+sqrt(13.679²−(x−14.236−0.007d)²). Soft L1 scale 0.06 m, 1609 training returns. Reserve 2 m cells with (floor(x/2)+3 floor(d/2)) mod 5 = 0: 426 points, median absolute residual 0.057 m, 414 within 0.5 m. Use 32 chords from d=0.85 to 37.25.",
+    "tiers": "Medians in strips (x−0.007d, d), absolute metres: main parapet (26.8–27.3,1–37) 43.56 n=54; terrace (29–32,1–36) 26.16 n=231; rear top (5–24,39–43) 47.27 n=203; low wing (5–28,47–52) 22.04 n=284. Wall returns around x=2.8, ground near x=1; leave northern gap.",
+    "photo": "Sullivan brick panel x=2.8–27.5, height 35.41 m to coping. Estimate cropped corners, refine wall homography with shared pitch across upper and lower rows. Shift first axis to 6.33 m and pitch to 3.57 m. Top and bottom controls of the tallest two rows reproject within 3.3 pixels (fitted, not holdouts). Other rows and ground widths from inverse projection; depth estimated."
+  },
+  "caveats": [
+    "Only the Sullivan elevation is photo-fitted. Other walls and terraces are simplified massing; omit signs, banner, planting and street furniture.",
+    "Projected corners outside the photograph are inferred. Approximate sill depths, door leaves and obscured base. Minor roof details and central seam not resolved; ground slope flattened."
+  ]
+}

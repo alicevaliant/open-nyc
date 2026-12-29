@@ -1,0 +1,188 @@
+{
+  "bin": 1011691,
+  "tile": [
+    4823,
+    6158
+  ],
+  "feature": 2504903852,
+  "ring": [
+    [
+      -284,
+      -6447
+    ],
+    [
+      -269,
+      -6562
+    ],
+    [
+      -274,
+      -6565
+    ],
+    [
+      -326,
+      -6471
+    ]
+  ],
+  "bbl": 1006290001,
+  "address": "24 Ninth Avenue, Manhattan",
+  "identity": "BIN and lot records place the five-story 1849 wedge at 24 Ninth Avenue. The photo identifies the junction of Hudson and Ninth between West 13th and 14th. Its Commons camera pin resolves to local (77.13, −21.23), past the narrow north end on the Hudson side. The left-to-right sequence of receding long frontage and single-window return matches the 52.49 m Hudson edge and 2.64 m end face; not the Ninth Avenue elevation.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Herring_Safe_%26_Lock_Company_Building.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2010-12-21",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        728
+      ],
+      "sha256": "ad43cfd021f689d3e4b9af7b3e87c37f1318862312a8ffb5b5587ce76f0a99a3",
+      "observed": "Four ranks of narrow sash openings on brick, with dark projecting sills, head blocks and a bracketed brown panel cornice. Twenty-one top-floor bays plus one on the narrow nose. Iron escape at the two nearest bays, tall dark door at the third level and a diagonal stair crossing the second. Solid masonry behind that stair below the penultimate bay. A wreath masks the second-floor end opening and vehicles hide most street-level bays.",
+      "controlsPx": {
+        "hudsonCornersFromLowerLeft": [
+          [
+            71,
+            638
+          ],
+          [
+            817,
+            678
+          ],
+          [
+            810,
+            5
+          ],
+          [
+            75,
+            319
+          ]
+        ],
+        "noseCorners": [
+          [
+            817,
+            678
+          ],
+          [
+            897,
+            677
+          ],
+          [
+            891,
+            14
+          ],
+          [
+            810,
+            5
+          ]
+        ],
+        "topCentersX": [
+          88,
+          108,
+          126,
+          146,
+          165,
+          188,
+          209,
+          235,
+          260,
+          287,
+          316,
+          348,
+          380,
+          418,
+          461,
+          501,
+          545,
+          591,
+          641,
+          695,
+          757
+        ],
+        "nearTop": [
+          745,
+          105,
+          768,
+          180
+        ],
+        "middleTop": [
+          410,
+          226,
+          425,
+          279
+        ],
+        "farTop": [
+          84,
+          343,
+          92,
+          381
+        ],
+        "noseTop": [
+          834,
+          88,
+          872,
+          166
+        ],
+        "nearDoor": [
+          744,
+          325,
+          768,
+          416
+        ]
+      }
+    }
+  ],
+  "fit": {
+    "grade": 5.14,
+    "datum": "USGS NY_NewYorkCity EPT. x north along Hudson, d inward. 159 class 2 returns at x=1–52 and d=−5 to −1, median 5.14 m, P10–90 5.04–5.22.",
+    "roof": [
+      14.669987,
+      0.0087044,
+      -0.0015212
+    ],
+    "coping": 15.45,
+    "roofCheck": "y = intercept + x·a + d·b. Soft-L1 0.07 m scale on 702 class 1 returns more than 1 m inside all edges. Hold out (floor(x/2)+2 floor(d/2)) mod 5 = 0: median absolute error 0.183 m; 116/136 within 0.5 m; refit all. Coping is median of 47 independent edge returns, x=0–50 and d=−0.5 to 0.3, P10–90 15.28–15.56 m.",
+    "bays": [
+      2.0,
+      4.81,
+      7.2,
+      9.72,
+      11.99,
+      14.59,
+      16.83,
+      19.45,
+      21.81,
+      24.22,
+      26.64,
+      29.13,
+      31.47,
+      34.04,
+      36.73,
+      39.04,
+      41.4,
+      43.67,
+      45.95,
+      48.21,
+      50.59
+    ],
+    "openings": [
+      [
+        3.82,
+        5.64
+      ],
+      [
+        6.48,
+        8.39
+      ],
+      [
+        9.1,
+        10.98
+      ],
+      [
+        11.91,
+        13.67
+      ]
+    ],
+    "photoFit": "Two planar overlays at 15.46 m height (edge median 15.45). Inverse-project top-center x marks along the line (88,362)–(757,142); replaced equal whole-wall divisions, which placed the first and last centers at 1.25 and 51.24 m instead of about 2.00 and 50.59. Shared opening levels estimated from the rows. Reprojected top window head and sill at x=88: y=351/387 vs 343/381; x=418: 228/282 vs 226/279; x=757: 102/174 vs 105/180. Single end bay aligned on the center of the second plane. Corner picks are estimated through traffic and overhang; lower openings near the escape are less certain."
+  },
+  "caveats": "2010 oblique photograph, not current condition. Upper Hudson and narrow north end only. Rear, Ninth Avenue and base retain illustrative wall treatment; no shop or signage edits. Lower escape ends at a shortened landing and two sills are raised to clear the existing storefront. Railing counts, brackets, colors and depths approximate. Roof plane excludes no high outliers from the sample; elevated equipment and billboard omitted."
+}

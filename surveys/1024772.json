@@ -1,0 +1,176 @@
+{
+  "bin": 1024772,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 35655780,
+  "ring": [
+    [
+      3376,
+      -11479
+    ],
+    [
+      3422,
+      -11453
+    ],
+    [
+      3455,
+      -11512
+    ],
+    [
+      3408,
+      -11538
+    ]
+  ],
+  "bbl": 1010200014,
+  "address": "219 West 48th Street, Manhattan",
+  "identity": "NYC address record 1024772 gives 219 W 48 St. OSM theatre way 266151926 (Q7965343) and city polygon overlap 95% in both directions. Photo title and visible lettering identify the same theatre. On the street-facing short side, the high west stack occupies just under a third of the width in both photo and scan. The lower adjoining deck and broad canopy likewise agree.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Walter_Kerr_Theatre_-_Hadestown_(48295952136).jpg",
+      "credit": "Ajay Suresh",
+      "date": "2019-07-15",
+      "license": "CC BY 2.0",
+      "sha256": "5abbf3583dbff709f6d84d8a2ca99799fc492fd01a2cab686cf94878f7259e53",
+      "size": [
+        960,
+        855
+      ],
+      "observed": "A narrow higher left block with patterned brick; a recessed upper gallery with lattice posts and five rail spans, three below at left. Tall window and door openings behind. Diamond band continues down the returns. A broad suspended canopy with scalloped crest and lights over unequal banks of brass-colored glazing. Single door at far left beside blanked display cases.",
+      "controlsPx": "Main 23.915 × 15.30 m wall: lower left (108,790), lower right (886,815), upper right (885,147), upper left (112,393). Top right and part of left top edge extrapolated. West stack corner (286,185), step (284,336), loggia (191,493) to (191,680) along its left edge, central post (467,436) to (463,527).",
+      "comparison": "Back-projected façade extents, rail posts and door banks; raised head of loggia from 10.58 to 10.72 m and lowered door glass tops from 2.48 to 2.33 m. Revised stack top (286,181), step (285,338), loggia (193,494)–(191,681), central upper post (467,435)–(467,528) px. Approximate frontal controls, not a test of balcony depth."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. Local x along West 48th, d inward, metres.",
+    "grade": "52 class 2 returns x 0–23.91 and d −6–0, median 16.65 m, p10–90 16.52–16.75 m. Use flat street grade.",
+    "validation": "Classes 1 and 17, every fifth source index withheld. Rows [x0,x1,d0,d1,train count,median height,test count,median absolute error,number within 50 cm]. Last row samples the canopy. These checks do not locate step boundaries.",
+    "zones": [
+      [
+        1,
+        6,
+        1,
+        10,
+        88,
+        19.31,
+        18,
+        0.04,
+        18
+      ],
+      [
+        2,
+        5.6,
+        12.5,
+        17,
+        24,
+        22.32,
+        6,
+        0.34,
+        4
+      ],
+      [
+        1,
+        6,
+        20,
+        25,
+        40,
+        19.45,
+        10,
+        0.04,
+        10
+      ],
+      [
+        10,
+        16,
+        1,
+        3,
+        27,
+        13.74,
+        9,
+        0.05,
+        9
+      ],
+      [
+        9,
+        14,
+        6,
+        24,
+        165,
+        15.19,
+        40,
+        0.38,
+        25
+      ],
+      [
+        15,
+        19,
+        7,
+        24,
+        141,
+        13.63,
+        32,
+        0.06,
+        25
+      ],
+      [
+        1,
+        8,
+        27.5,
+        29.6,
+        26,
+        11.94,
+        6,
+        0.04,
+        6
+      ],
+      [
+        9,
+        18,
+        -3,
+        -1.9,
+        27,
+        3.69,
+        6,
+        0.08,
+        4
+      ]
+    ],
+    "peaks": "Median of highest non-noise return in each metre of frontage x=1–8 and 8–23, d=−0.5–0.6: 20.60 and 15.30 m. The first 0.5 m mixes wall and roof; its raw zone medians (11.32 m over x=2–7 and 13.77 m over 8–18) miss the parapets.",
+    "towerWidth": 7.8,
+    "parapets": [
+      20.6,
+      15.3
+    ],
+    "loggia": [
+      3.96,
+      21.76,
+      4.01,
+      10.72
+    ],
+    "spans": [
+      3.96,
+      7.48,
+      10.79,
+      14.09,
+      17.53,
+      21.76
+    ],
+    "doorBanks": [
+      [
+        13.11,
+        17.88,
+        6
+      ],
+      [
+        18.76,
+        21.76,
+        4
+      ]
+    ]
+  },
+  "caveats": [
+    "Street elevation only. Signs, lettering and poster art omitted; cases shown empty. Far right return hidden, doors partly obstructed. Interior openings and upper rail repeat by inference. Loggia depth, marquee projection and relief estimated.",
+    "Laser returns beyond the façade also indicate a narrow projection around 9.65 m high (x 6–18, d −1.4 to −0.6). Not clearly separable in the photograph; not added as another roof. Upper center roof is mixed; rear and eastern sections have sparse areas. Simplified as level plates; small mechanical details omitted. The scan and photograph are separate observations."
+  ]
+}

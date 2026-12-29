@@ -1,0 +1,236 @@
+{
+  "bin": 3000350,
+  "tile": [
+    4824,
+    6161
+  ],
+  "feature": 2418397200,
+  "ring": [
+    [
+      3316,
+      5335
+    ],
+    [
+      3378,
+      5336
+    ],
+    [
+      3380,
+      5269
+    ],
+    [
+      3309,
+      5267
+    ],
+    [
+      3307,
+      5326
+    ],
+    [
+      3310,
+      5331
+    ]
+  ],
+  "bbl": 3001480046,
+  "address": "81 Willoughby Street, Brooklyn",
+  "fit": {
+    "south": [
+      5.76,
+      13.45,
+      21.23
+    ],
+    "west": [
+      5.65,
+      13.31,
+      21.06
+    ],
+    "levels": [
+      [
+        [
+          -2.5,
+          5.2,
+          8.5,
+          29,
+          1
+        ],
+        35.68,
+        0.269,
+        160,
+        0.067,
+        152
+      ],
+      [
+        [
+          7.1,
+          14.35,
+          8.5,
+          29,
+          1
+        ],
+        38.945,
+        -0.274,
+        156,
+        0.082,
+        150
+      ],
+      [
+        [
+          2,
+          9,
+          2.1,
+          5.4,
+          2
+        ],
+        34.372,
+        0.377,
+        18,
+        0.022,
+        18
+      ],
+      [
+        [
+          15.6,
+          17.25,
+          3,
+          14,
+          0
+        ],
+        33.51,
+        0.0,
+        18,
+        0.263,
+        17
+      ],
+      [
+        [
+          18,
+          25,
+          3,
+          6,
+          0
+        ],
+        37.78,
+        0.0,
+        19,
+        0.02,
+        19
+      ],
+      [
+        [
+          18.2,
+          26,
+          11,
+          16,
+          0
+        ],
+        37.05,
+        0.0,
+        40,
+        0.152,
+        37
+      ],
+      [
+        [
+          23,
+          25.4,
+          17.85,
+          20.2,
+          0
+        ],
+        40.5,
+        0.0,
+        12,
+        0.255,
+        9
+      ],
+      [
+        [
+          16,
+          26,
+          23.3,
+          29,
+          0
+        ],
+        9.21,
+        0.0,
+        47,
+        0.03,
+        47
+      ],
+      [
+        [
+          -3.8,
+          -3.08,
+          6,
+          28,
+          0
+        ],
+        34.07,
+        0.0,
+        16,
+        0.038,
+        16
+      ],
+      [
+        [
+          21.9,
+          26.8,
+          20.65,
+          21.8,
+          0
+        ],
+        33.19,
+        0.0,
+        7,
+        0.02,
+        7
+      ]
+    ],
+    "projection": [
+      [
+        39.9956898,
+        -7.0223678,
+        2.7093815,
+        595.5860954
+      ],
+      [
+        17.7238486,
+        29.4645349,
+        -28.8604188,
+        1087.4228627
+      ],
+      [
+        0.0198467,
+        0.0289161,
+        0.0074039,
+        1.0
+      ]
+    ],
+    "method": "Homogeneous pixels from [x along Willoughby, depth inward, height above sidewalk, 1]. Fitted the two street planes together using shared sill and arch levels, repeated triplet centers and approximate outer corners. The first independent rectifications disagreed on floor heights; a common perspective recovers similar upper bay pitches (about 7.7 m). South and west lists give upper centers in metres from street left on their respective edges. Compared packed pane triangles over the source; shifted corner lights and added smaller hoods. Approximate plane fit, not a calibration of the deep arch reveals.",
+    "controls": "Near and next Willoughby arch crowns about (681,267), (820,330); Lawrence near to far (310,327), (244,422), (185,500). First middle sill near (717,870) and (304,895) respectively. Corner eye centered near (458,234).",
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "grade": "77 class 2 returns 1–6 m outward across the south edge. Median 13.51 m; 5th–95th percentiles 13.40–13.69. Flat modeled deck −0.68 m.",
+    "roofCheck": "Class 1 returns. Each row: [x min, x max, depth min, depth max, axis], intercept above grade, slope, count, median absolute prediction error (m), count within 0.5 m. Axis 0 median level, 1 slope in x, 2 slope in depth (soft L1 scale 0.16). Predict successive equal depth fifths from other four, using x fifths for axis 2. West, east and south hip pitches; east terrace, two raised shoulders, high block, low court, west eave and rear spur. Tests are local, not validation of the boundaries."
+  },
+  "identity": "The Commons description identifies the northeast corner of Willoughby and Lawrence. The city record for 81 Willoughby Street gives eight floors and follows the same bend as the sole six-edge part here on the tile. Its long Lawrence wall is west of the pronounced roof ridge; the Willoughby frontage runs east into the adjacent building.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:NY-NJ-TT_81_Wil_jeh.JPG",
+      "credit": "Jim.henderson",
+      "date": "2009-02-26",
+      "license": "Public domain (PD-self)",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "sha256": "8d777b0ae4b55dfcf4d909a1538e8c918aa8c7308a9f25a8eb3f6965a4b89dbb",
+      "size": [
+        960,
+        1099
+      ],
+      "observed": "Looking northeast: brown masonry and pale stone on both sides of a rounded entrance under an orange-red hood. Three middle rows above the rusticated base; three broad groups of triplets on Lawrence. Paired shafts flank two upper rows, triangular surrounds with relief in the middle, large round arches with keystones above. Wreath-framed round opening on the bend instead of an arch; a small attic row below a greenish bracketed cornice. Smaller individual fabric hoods on both streets."
+    }
+  ],
+  "caveats": [
+    "Street appearance in February 2009, not evidence of present occupancy or awnings. No lettering or sidewalk equipment reproduced.",
+    "Far right on Willoughby is cropped; grouping there, windows behind scaffolding on Lawrence, stair and door details are inferred. Ornament, hood depth and glazing simplified. Rear and party walls not photo-fitted.",
+    "Scan and photograph do not establish the same date. Roof edge locations, hip intersections and corner curvature estimated. Small raised volumes are approximated as blocks; no attempt to reconstruct every high return."
+  ]
+}

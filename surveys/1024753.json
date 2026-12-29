@@ -1,0 +1,240 @@
+{
+  "bin": 1024753,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 35741810,
+  "address": "261 West 47th Street, Manhattan",
+  "bbl": "1010190005",
+  "ring": [
+    [
+      3161,
+      -11398
+    ],
+    [
+      3200,
+      -11377
+    ],
+    [
+      3202,
+      -11380
+    ],
+    [
+      3207,
+      -11377
+    ],
+    [
+      3240,
+      -11437
+    ],
+    [
+      3210,
+      -11466
+    ],
+    [
+      3206,
+      -11459
+    ],
+    [
+      3197,
+      -11466
+    ]
+  ],
+  "identity": "The NYC footprint record gives 261 W 47 ST, BBL 1010190005, using the former building name. The Commons description explicitly connects the former and later names; the small numerals at the entrance are not a reliable address check at preview resolution. The masonry frontage, narrow recessed return at right and taller adjoining west wall match the north side of West 47th Street. The forward canopy and much higher narrow projection over its center both appear in the scan. Only the architecture of this parcel is modeled.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:W_47_St_Nov_2021_109.jpg",
+      "credit": "Epicgenius",
+      "date": "2021-11-30",
+      "license": "CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/",
+      "sha256": "2d47aeb5e59f59b1af095e5c5ece275132a8c3cdbaa97532e064c3edd14541d0",
+      "size": [
+        500,
+        750
+      ],
+      "observed": "West 47th Street looking obliquely west. Pale brick and stone with incised base courses, inset bank of doors between paired dark display cases and a flat, deep silver canopy. Five divided vertical lights visible and a sixth field behind a street pole. Outer panels framed by four fluted pilasters with spreading capitals. Circular ornaments, frieze, heavy projecting cornice, paired short balustrades on the parapet. Narrow darker brick return on the east."
+    }
+  ],
+  "fit": {
+    "method": "USGS NY_NewYorkCity EPT, levels 0–8. Local x along ring[0] to ring[1], z positive toward street, metres. Subtract median class 2 elevation for 0<x<width and 1<z<6; scene grade −0.68. Levels: [region, open x0 x1 z0 z1 bounds, median height, returns, five-fold median absolute error, number within 0.5 m]. Class 1 and 17; folds (floor(x/2)+2*floor(z/2)) mod 5; predict held-out returns with the remaining median. Tests levels, not boundaries.",
+    "ground": 14.58,
+    "groundCount": 45,
+    "groundP10P90": [
+      14.5,
+      14.696
+    ],
+    "levels": [
+      [
+        "west rear shoulder",
+        [
+          5,
+          8,
+          -29.3,
+          -23.2
+        ],
+        23.7,
+        42,
+        0.695,
+        16
+      ],
+      [
+        "rear high",
+        [
+          4.8,
+          6.7,
+          -32.1,
+          -30.1
+        ],
+        27.6,
+        9,
+        0.11,
+        9
+      ],
+      [
+        "fly roof",
+        [
+          9,
+          22,
+          -28.8,
+          -27
+        ],
+        20.95,
+        52,
+        0.592,
+        23
+      ],
+      [
+        "west crown",
+        [
+          13.2,
+          14.65,
+          -26.1,
+          -21.6
+        ],
+        26.34,
+        10,
+        0.027,
+        10
+      ],
+      [
+        "east crown",
+        [
+          20.1,
+          21.6,
+          -25.5,
+          -20.8
+        ],
+        26.36,
+        16,
+        0.053,
+        16
+      ],
+      [
+        "rear low",
+        [
+          8.4,
+          16,
+          -34.5,
+          -32.8
+        ],
+        7.345,
+        30,
+        0.038,
+        24
+      ],
+      [
+        "canopy",
+        [
+          6.4,
+          16.6,
+          1.3,
+          3.45
+        ],
+        4.3,
+        109,
+        0.17,
+        61
+      ]
+    ],
+    "planes": "Interior auditorium slopes below are [bounds, coefficients a,b,c in y=a+bx+cz, returns, held-out median absolute error, number within 0.5 m]. Same folds, soft-L1 regression at 0.08 m. Ridge moves east toward the rear. Simplified higher rear volumes, a 7.35 m tail and an 11.2 m eastern notch replace a single extrusion. Mixed returns do not validate the west rear or fly roof as flat. The canopy sample includes the ground and high returns from the omitted sign.",
+    "slopes": [
+      [
+        [
+          5.9,
+          12.2,
+          -18.8,
+          -7
+        ],
+        [
+          14.4675,
+          0.3738,
+          0.0521
+        ],
+        175,
+        0.0545,
+        175
+      ],
+      [
+        [
+          12.5,
+          19.5,
+          -18.8,
+          -7
+        ],
+        [
+          22.5928,
+          -0.382,
+          -0.0543
+        ],
+        220,
+        0.0607,
+        210
+      ]
+    ],
+    "projection": "West 47th Street plane 20.05 × 16.32 m. A first transform put the parapet too low at the partly occluded west edge. Corrected top left to (91,291); remaining corners clockwise (399,87), (442,670), (65,640). Upper fields at x=3.45,7.02,9.42,11.69,13.98,17.44 m. Checks [x,y,preview u,v] at the five visible heads and east pilaster foot: discrepancies under 1.9 and 3.6 px respectively; these are alignment checks on the same image.",
+    "checks": [
+      [
+        3.45,
+        6.47,
+        113,
+        478
+      ],
+      [
+        7.02,
+        6.47,
+        158,
+        468
+      ],
+      [
+        9.42,
+        6.47,
+        193,
+        459
+      ],
+      [
+        11.69,
+        6.47,
+        230,
+        450
+      ],
+      [
+        13.98,
+        6.47,
+        273,
+        440
+      ],
+      [
+        19.13,
+        5.13,
+        395,
+        459
+      ]
+    ],
+    "meshCheck": "All 3,229 class 1 or 17 returns within outline intersect the packed mesh vertically. Median absolute error 1.14 m, 1,282 within 0.5 m. Of 1,095 above 30 m, 1,024 lie in the first metre east of the west wall, consistent with overlap of the tall neighbor. On the two sampled auditorium strips the packed roof falls within 0.5 m at 175/175 and 211/220 points. These comparisons are not holdouts."
+  },
+  "caveats": [
+    "No lettering, branding, projecting sign or posters. The sign in the photograph obscures much of the central panel and part of the upper frieze. The repetition across these gaps, trim profiles and entrance depth are inferred. Pole obscures the easternmost field, treated as a closed inset.",
+    "Rear and side openings not surveyed. Sparse high returns and the intersection with the adjacent tall wall limit the rear roof interpretation. A parked vehicle masks the foot of the central doors in the street view."
+  ]
+}

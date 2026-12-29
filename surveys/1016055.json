@@ -1,0 +1,162 @@
+{
+  "bin": 1016055,
+  "feature": 2653017670,
+  "tile": [
+    4824,
+    6157
+  ],
+  "ring": [
+    [
+      3830,
+      -9544
+    ],
+    [
+      3800,
+      -9560
+    ],
+    [
+      3790,
+      -9541
+    ],
+    [
+      3793,
+      -9540
+    ],
+    [
+      3782,
+      -9521
+    ],
+    [
+      3777,
+      -9524
+    ],
+    [
+      3767,
+      -9507
+    ],
+    [
+      3780,
+      -9500
+    ],
+    [
+      3778,
+      -9497
+    ],
+    [
+      3789,
+      -9491
+    ],
+    [
+      3791,
+      -9494
+    ],
+    [
+      3799,
+      -9489
+    ],
+    [
+      3807,
+      -9503
+    ],
+    [
+      3803,
+      -9505
+    ],
+    [
+      3814,
+      -9524
+    ],
+    [
+      3818,
+      -9522
+    ]
+  ],
+  "bbl": "1008410069",
+  "address": "32 West 40th Street, Manhattan",
+  "identity": "BIN 1016055 matches the 1907, twelve-storey record at 32 W 40 ST. Its 15.39 m front is on the south side of West 40th. The Commons caption calls the subject Engineering Societies’ Building at 28–36 West 40th. Its structured “depicts” field and category instead say Engineers’ Club Building. Use the individual address: the photo shows just this slender tall façade between much lower neighbors, with taller buildings rising again beyond. West 40th city record heights east to west are 77.3 m at 24, 16.6 at 28, 59.5 at 32, 23.7 at 36 and 97.6 at 40. The measured projecting cornice bands also fit the photograph.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:W_40_St_Sep_2021_65.jpg",
+      "credit": "Epicgenius",
+      "date": "2021-09-08",
+      "license": "CC BY-SA 4.0",
+      "sha256": "724efc6408dc5bea53f8399381fbc7d8a76ac2bea58e6b71f33bc7cf05b7432c",
+      "size": [
+        500,
+        750
+      ],
+      "observed": "From below: partial rectangular openings, a pale fluted order with three round heads, swags, a patterned frieze, heavy dentiled ledge. Red brick with pale quoins, three columns of framed dark windows in six rows, the lowest partly hidden by the ledge. Another three windows between heavy console pairs, upper triplet of arches, dark brackets and wide overhanging cornice. Neither sidewalk nor door visible.",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "corners": [
+        [
+          133,
+          80
+        ],
+        [
+          348,
+          79
+        ],
+        [
+          510,
+          750
+        ],
+        [
+          -18,
+          750
+        ]
+      ],
+      "controls": [
+        [
+          3.325,
+          34.93,
+          164,
+          183
+        ],
+        [
+          7.694,
+          26.39,
+          242,
+          289
+        ],
+        [
+          12.063,
+          23.34,
+          339,
+          336
+        ],
+        [
+          7.694,
+          19.27,
+          243,
+          411
+        ],
+        [
+          12.2,
+          14.9,
+          370,
+          513
+        ],
+        [
+          3.43,
+          11.57,
+          120,
+          614
+        ],
+        [
+          7.694,
+          44.22,
+          241,
+          103
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "front": "First edge x 0–15.388 m. Perspective plane corners [upper left, upper right, bottom right, bottom left] estimate where the outer wall meets the underside of the projecting cornice and the lower image crop (extrapolated past the frame). Approximate corner levels 47.31 and 7.78 m above pavement, from regression against ledges near pixel rows 55, 130, 445 and 620. Controls [x, height, u, v] are fitted marks, not independent tests. The first overlay placed the right lower arch crown almost 9 px left of its mark; moving the outer pair off the upper grid reduced the seven residuals to 1.05–4.51 px. This tests one plane, not projecting trim.",
+    "roof": "USGS NY_NewYorkCity elevations in metres with local depth positive into lot. Class 2 x 0–15 and 0–5 m outward: 58 returns, median 21.27. Front ledge clusters near x 1–14, depth −1.2 to 0.8: 27.26, 32.52, 39.00, 62.76 and 71.83 m (17, 5, 23, 13 and 35 returns within ±0.24 m of approximate levels 27.2, 32.5, 39, 62.8 and 71.8). Roof medians: front x 2–13 depth 1–2, 74.56 (16); main x 1–14 depth 22–26, 77.33 (107); middle x 6–11 depth 11–16, 80.39 (42); east shoulder x 2.5–5 depth 16–20, 82.21 (17). Rear x 6.68–9.73 depth 27.16–29.55, 87.63 (24). Levels rounded to flat steps; rear high point is not attributed to a particular use."
+  },
+  "caveats": [
+    "Upper elevation only. Below the crop the mass continues without invented openings; the lowest course is based on laser returns. No entrance, signage or shop detail inferred.",
+    "The Commons description conflicts with the category and municipal addresses. See identity. Depths of ornament, panel relief, top of facade behind cornice and roof step extents are approximate. Side and rear walls are plain."
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "bin": 1034531,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 1450384990,
+  "ring": [
+    [
+      5206,
+      -11471
+    ],
+    [
+      5218,
+      -11494
+    ],
+    [
+      5225,
+      -11491
+    ],
+    [
+      5227,
+      -11493
+    ],
+    [
+      5237,
+      -11513
+    ],
+    [
+      5231,
+      -11517
+    ],
+    [
+      5238,
+      -11529
+    ],
+    [
+      5175,
+      -11563
+    ],
+    [
+      5109,
+      -11600
+    ],
+    [
+      5102,
+      -11588
+    ],
+    [
+      5096,
+      -11591
+    ],
+    [
+      5090,
+      -11581
+    ],
+    [
+      5081,
+      -11586
+    ],
+    [
+      5061,
+      -11549
+    ]
+  ],
+  "bbl": 1012690030,
+  "address": "1 West 53rd Street, Manhattan",
+  "identity": "Saint Thomas Church, 1 West 53rd Street, Manhattan. The municipal name and address on BIN 1034531 (BBL 1012690030) match the Commons subject. Street blades 5 Av and W 53 St, south-facing aisle on the left, stepped east entry on the right and a square tower on the near corner fix the view to this northwest lot. The measured tower and nave also occupy those parts of the footprint.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:2013_Saint_Thomas_Church_(New_York_City)1.jpg",
+      "credit": "Chris06",
+      "date": "2013-08",
+      "license": "CC0 1.0",
+      "sha256": "b4d92e3c41c475391dec7b68722aff84727867540f2a97fcc09bd59e13e29c9c",
+      "size": [
+        960,
+        894
+      ],
+      "observed": "Two faces of a pale, square, pinnacled tower; pairs of dark louvered pointed openings over tall shallow niches. A patterned parapet steps past thin vertical rods. Receding pointed clerestory openings on West 53rd above a lower strip of steep little gables. Deeply splayed and stepped entrance under a round tracery window, fine vertical screen, peaked center and smaller turret. The photo cuts off people and parts of the steps.",
+      "version": "Commons summary August 2013; EXIF generation and digitization 2013-07-22 08:57. Preview of Chris06 revision 2025-07-13.",
+      "towerControlsXHeightDepthUV": [
+        [
+          3.5,
+          51,
+          0.8,
+          473,
+          5
+        ],
+        [
+          3.5,
+          51,
+          8.7,
+          390,
+          94
+        ],
+        [
+          11.8,
+          53.8,
+          0.7,
+          574,
+          54
+        ],
+        [
+          24,
+          43.7,
+          -0.1,
+          680,
+          291
+        ],
+        [
+          18.3,
+          38.5,
+          -0.65,
+          646,
+          322
+        ],
+        [
+          11.8,
+          17.9,
+          -4.5,
+          640,
+          570
+        ]
+      ],
+      "roseCenterPx": [
+        644,
+        542
+      ],
+      "portalCrownPx": [
+        690,
+        695
+      ],
+      "southApexesPx": [
+        [
+          316,
+          555
+        ],
+        [
+          277,
+          576
+        ],
+        [
+          238,
+          599
+        ],
+        [
+          201,
+          613
+        ],
+        [
+          176,
+          625
+        ],
+        [
+          151,
+          638
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "scope": "Fifth Avenue entrance, corner tower and West 53rd rhythm. Subordinate wings and north wall are massing only.",
+    "frame": "Origin at the corner of Fifth and West 53rd on the map ring. x along the 11.741 m first edge toward the portal. Depth positive into the lot. Model sidewalk y = -0.68.",
+    "photo": "Approximate cropped perspective fit to 14 roof, edge and base controls. Local eye x=-34.27, height 1.55, depth=-27.91; yaw 0.599 radians toward increasing x from inward normal, upward pitch -0.00665 radians. Focal 773 px, center (218,866). Control errors up to about 24 px. Lowered rose and clerestory crowns after comparison; first visible clerestory offsets still largest.",
+    "projection": "Model rose projects to (630,543), portal apex (683,693). Six upper windows beyond the tower project to (331,549), (283,573), (242,594), (207,612), (176,628), (148,641). Kept a 6.41 m rhythm consistent with high returns crossing the aisle near depths 16,22,29,35 and 41.",
+    "laser": "USGS NY_NewYorkCity class-2 median 20.11 m for 128 ground samples at x=0–30 and 5–10 m beyond the first edge. Nave planes rise to 32.72 m along x=18+0.021 depth; eaves 29.55/29.36 m. Tower deck 44.2 m, four corner crowns about 51–54 m. Lower aisle about 14 m. Cross-wing x=2–8 d=43–55: 228 returns median 20.86 m; west x=2–19 d=68–73: 173 median 17.52 m.",
+    "mesh": "In-sample vertical errors versus packed geometry, all returns within each rectangle. Nave x=11–26 d=11–64: 2,169 samples, median 0.077 m, 97.2% within 0.5 m. Tower x=3.8–10.5 d=2.1–7: 81 samples, median 0.10 m, 90.1% within 0.5 m. Wider x=1.3–28 d=1–65: 5,353 samples, median 0.121 m, only 71.5% within 0.5 m, large residuals around roof steps and wall faces."
+  },
+  "caveats": [
+    "Partial study. The Commons month differs from EXIF. One oblique view does not resolve exact recess depths, door count, stonework, pinnacles or rose tracery. Schematic ribs and steps, no flags or figures.",
+    "The first clerestory bay behind the tower and obscured lower bays continue the visible rhythm by inference. Laser gives roof levels, not all transitions; north and rear outlines simplified inside the matched map part. No common flat-roof fit claimed."
+  ]
+}

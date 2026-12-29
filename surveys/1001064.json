@@ -1,0 +1,122 @@
+{
+  "bin": 1001064,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 2780336332,
+  "ring": [
+    [
+      -1950,
+      909
+    ],
+    [
+      -1980,
+      1008
+    ],
+    [
+      -1977,
+      1015
+    ],
+    [
+      -1922,
+      1046
+    ],
+    [
+      -1917,
+      1044
+    ],
+    [
+      -1902,
+      997
+    ],
+    [
+      -1929,
+      989
+    ],
+    [
+      -1921,
+      965
+    ],
+    [
+      -1886,
+      976
+    ],
+    [
+      -1877,
+      947
+    ],
+    [
+      -1878,
+      944
+    ],
+    [
+      -1944,
+      906
+    ]
+  ],
+  "bbl": 1000560004,
+  "address": "90 West Street, Manhattan",
+  "identity": "Commons address agrees with the city BIN and lot and OSM way 278033633. The broad west face with narrow clipped ends spans Cedar to Albany, across West Street from the greenway. Distinctive high pitched roof behind lower ornamental screen agrees with the steep rise set back about four metres in the scan.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:90_West_Street_April_2017.jpg",
+      "credit": "Godsfriendchuck",
+      "date": "2017-04-28",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        756
+      ],
+      "sha256": "248da1d237715d9ffc0df93df8e7ebc63b07d1a413e34007bd29ecff7e808dd1",
+      "observed": "West elevation in raking light: seven broad segmental arches bracketed by narrow ones. A low belt of paired windows above a toothed course. Thirteen stacked shaft rows with paired lights through the seven main bays, single lights at both sides. Ornamental frieze, three-storey arches with green spandrels, then a tighter arcade under the cornice. Seven prominent twin-window dormers with peaked trim, alternating small dark roof lights, projecting end caps and steep ribbed roof. Vehicles and trees hide the thresholds.",
+      "controlsPx": [
+        [
+          104,
+          57
+        ],
+        [
+          410,
+          135
+        ],
+        [
+          471,
+          682
+        ],
+        [
+          41,
+          693
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "axes": [
+      2.31,
+      6.85,
+      12.3,
+      17.86,
+      23.48,
+      28.85,
+      34.12,
+      39.63,
+      44.75
+    ],
+    "shaft": [
+      14.71,
+      3.735,
+      2.46
+    ],
+    "deck": 83.36,
+    "pitch": [
+      4.4,
+      84.52,
+      2.925,
+      93.42
+    ],
+    "frame": "Metres right x and inward d from the Cedar Street end facing West Street. USGS NY_NewYorkCity EPT levels 0–8: 177 class 2 points at 0<x<46.82, −8<d<−1, median 1.58 m (10–90% 1.47–1.73); use flat grade.",
+    "laser": "Class 1 and 17 returns above 75 m. West slope, 7<x<41 and 4.4<d<7.6: soft-L1 fit (0.25 m) to 166 class 1 gives 84.483 + 2.923(d−4.4). On 203 class 17 median absolute error 0.46 m, 109 within 0.5 m. Combined refit for model. Same x at 2<d<4 and 8<d<10: 254 and 47 combined, medians 83.355 and 93.42. Pitch array [start depth, start height, rise per metre, top]. Approximate stepped rear roof and central boxes: combined medians 98.06 (14<x<26, 12<d<17, n=47), 95.4 (37<x<46, 17<d<24, n=91).",
+    "projection": "Full 46.819 m front, controls clockwise from upper left, eave datum 83.36 m down to estimated grade. Corrected top tilt and far-bay drift using the band under the green spandrels and the ends of the shaft. Axes read from rectified wall, shaft [bottom sill, pitch, light height]. Relief and roof above this plane approximated separately."
+  },
+  "caveats": "Partial study of West Street elevation only, not the flanks or rear. Ends, deep roof plan and ornamental profiles simplified; no store signage. Thresholds obscured; door widths, window recesses and canopy depth inferred. Roof laser comparison is mixed, not a single-plane pass. Date refers to the photograph, not verification of current conditions."
+}

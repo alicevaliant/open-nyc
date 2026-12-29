@@ -1,0 +1,45 @@
+{
+  "bin": 4000465,
+  "address": "46-02 21 ST",
+  "bbl": 4000550001,
+  "tile": [
+    4826,
+    6158
+  ],
+  "feature": 2651592220,
+  "ring": [
+    [
+      10340,
+      -7741
+    ],
+    [
+      10370,
+      -7858
+    ],
+    [
+      10291,
+      -7878
+    ],
+    [
+      10262,
+      -7761
+    ]
+  ],
+  "identity": "21st Street photo caption, postal inscription, two levels and matching 1931 city footprint.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Po11101_LIC_cloudy_day_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2008-04-10 (original upload)",
+      "license": "Public domain (author release)",
+      "sha256": "78fc816293cbfbc16c8e364aeaf75d92329b35cdc1ed59edd9f9ffd731f8e0b5",
+      "size": [
+        960,
+        720
+      ],
+      "observed": "Two registers of dark sash windows on buff brick. Pale aprons below the long lower lights. Four round columns carry a lettered band and a shallow pediment; the railing above the cornice alternates six small balusters with solid piers."
+    }
+  ],
+  "fit": "21st Street east face, 54.67 m. Upper window centers in the 960 px image at u=6,125,228,318,395,464,669,703,736,763,790,813 for bays n=-7..-2,2..7 about the portal. Fractional-linear fit u=574+48.93n/(1+0.05728n), max center residual 7.3 px. Right corner at n≈8. Vertical scale from local cornice and ground; railing estimated separately. USGS returns over 4.05 m local ground: eaves 11.5–11.7 m, transverse crown near depth 15 m at 11.87 m, higher clusters at depths 20 and 30 m.",
+  "caveats": "Southern end cropped; fifteen axes inferred by symmetry and bay spacing. Depths, stair and volutes approximate. Side and rear openings, trees and flag omitted. Roof equipment grouped."
+}

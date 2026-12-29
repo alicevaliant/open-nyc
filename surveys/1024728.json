@@ -1,0 +1,152 @@
+{
+  "bin": 1024728,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 2646519750,
+  "ring": [
+    [
+      3250,
+      -11102
+    ],
+    [
+      3182,
+      -11141
+    ],
+    [
+      3149,
+      -11080
+    ],
+    [
+      3217,
+      -11042
+    ]
+  ],
+  "bbl": 1010170048,
+  "address": "226 West 46th Street, Manhattan",
+  "identity": "NYC BIN 1024728, BBL 1010170048, 226 W 46 ST, 1924; 22.3 m record height agrees with the taller west wing. South side of mapped West 46th Street. The Commons title and Wikidata Q7328714 association identify this theater; 228 is visible on the entrance pier, distinct from the city record’s 226. No separate building at the door is inferred. The 24 m arcaded wing and canopy occupy the east part of the wider shell, consistent with the laser parapet and projecting cover. Feature 2646519750 also carries unrelated polygons; use only this exact ring and BIN.",
+  "sources": [
+    {
+      "credit": "Ajay Suresh",
+      "license": "CC BY 2.0",
+      "size": [
+        960,
+        720
+      ],
+      "date": "2019-07-03",
+      "observed": "Nearly frontal view of a light stone and brick wing. Six giant fluted pilasters ending in urns; three arches with keystones, pendant lamps, recessed balcony and dark diagonal stair behind ironwork. Dentils and deep brackets under the parapet, crossed rectangular panels, prominent side reliefs. Three shallow waves along the projecting canopy. Glazed doors left of center; crowds, signs and poster covers obscure much of the lower wall.",
+      "controls": [
+        [
+          0.93,
+          15.32,
+          41,
+          55
+        ],
+        [
+          25.15,
+          15.32,
+          926,
+          61
+        ],
+        [
+          25.15,
+          0,
+          930,
+          651
+        ],
+        [
+          0.93,
+          0,
+          37,
+          650
+        ]
+      ],
+      "reading": "Controls [x,height,u,v] map the plane of the decorative wing only. Piers and arch crowns picked in the photo; checked against projected heads and edges. Lowered the spring from 9.66 to 9.63 m, and lowered and shifted the far right opening to match its frame. Arc heads reproject within one pixel of the original picks; a check on the reading, not an independent holdout. Canopy and relief depth are not rectified on this plane.",
+      "crownsPx": [
+        [
+          294,
+          204
+        ],
+        [
+          488,
+          204
+        ],
+        [
+          678,
+          205
+        ]
+      ],
+      "projectedPx": [
+        [
+          293.87,
+          203.34
+        ],
+        [
+          487.94,
+          204.38
+        ],
+        [
+          678.02,
+          205.4
+        ]
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:Rodgers_Theater_-_Hamilton_(48193460677).jpg",
+      "sha256": "2553ba33ee8a84ba047851193ecdf4985db4cd698b8776e7201352981d17384a"
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT, levels 0–8",
+    "frame": "Metres along West 46th from east to west (x), inland (d); 116 class 2 ground points 0<x<35.479, −5<d<0. Median 13.63 m, central 80% 13.52–13.75. Heights relative to that level. Flat deck −0.68.",
+    "profile": [
+      13.898177,
+      0.525171,
+      30.437142,
+      -0.524666,
+      20.064014
+    ],
+    "method": "Class 1, 3<x<22 and 3.5<d<27.7. Soft L1, 0.065 m scale; hold out 2 m squares where floor(x/2)+3 floor(d/2) is divisible by 5. Median absolute error 0.051 m on 131 held-out samples, 128 within 0.5 m. Refit all 598 samples. Min of two lines (intercept and slope in d) and a level crest. Excludes the taller west roof, most edge conditions and canopy.",
+    "other": "Class 1 returns at 26<x<34, 2<d<11 (n=88): median 22.09 m; 27<x<33, 13<d<19 (60): 24.73 m; 4<x<6, 14<d<17 (21): 22.33 m. West rear returns mixed, including heights 28–33 m above grade, then a drop near d=27. Simplify the rear.",
+    "axes": [
+      7.82,
+      13.11,
+      18.31
+    ],
+    "piers": [
+      1.68,
+      5.07,
+      10.49,
+      15.87,
+      21.2,
+      24.47
+    ],
+    "caps": [
+      [
+        4.06,
+        13.9,
+        6.26,
+        16.98,
+        19.86,
+        22.33
+      ],
+      [
+        26.15,
+        3.26,
+        28.95,
+        5.81,
+        22,
+        24.93
+      ],
+      [
+        27.23,
+        13.07,
+        32.83,
+        18.93,
+        22,
+        24.73
+      ]
+    ],
+    "front": "On the eastern wing (1<x<25, −1<d<3), 39 class 1 or 17 returns between 15.2 and 15.5 m, x=1.03–23.76. The west wing reaches 22 m near x=25.2. Out front (1<x<24, −5<d<0), 138 returns between 4 and 5 m reach 3.17 m out, consistent with the canopy. Its photographed projection does not give a reliable depth. Width, edge waves and rib spacing are estimates. Roof caps given as [left,front,right,back,base,top], including a simplified west-front cluster near 25 m. Low rear strip approximated at 8.1 m; mixed 5.8–16.1 m class 1 returns at 19<x<30, 28<d<31."
+  },
+  "caveats": "Partial study of the arcaded wing. No advertising, lettering or posters. Approximate doors, façade relief, lamp, rail and stair details, and gallery depth. Unphotographed west stage, sides and low service rear modeled as simple volumes; omit irregular high returns at back, which do not resolve a continuous roof. The city record address differs from the number at the door."
+}

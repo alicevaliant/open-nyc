@@ -1,0 +1,216 @@
+{
+  "bin": 3020373,
+  "address": "126 Seventh Avenue, Brooklyn",
+  "bbl": "3009600043",
+  "tile": [
+    4825,
+    6162
+  ],
+  "feature": 2481596672,
+  "ring": [
+    [
+      5133,
+      9974
+    ],
+    [
+      5155,
+      9931
+    ],
+    [
+      5143,
+      9924
+    ],
+    [
+      5139,
+      9933
+    ],
+    [
+      5120,
+      9924
+    ],
+    [
+      5122,
+      9920
+    ],
+    [
+      5097,
+      9907
+    ],
+    [
+      5095,
+      9912
+    ],
+    [
+      5088,
+      9909
+    ],
+    [
+      5092,
+      9901
+    ],
+    [
+      5064,
+      9887
+    ],
+    [
+      5057,
+      9901
+    ],
+    [
+      5050,
+      9903
+    ],
+    [
+      5042,
+      9919
+    ],
+    [
+      5045,
+      9925
+    ],
+    [
+      5037,
+      9939
+    ],
+    [
+      5130,
+      9986
+    ],
+    [
+      5135,
+      9975
+    ]
+  ],
+  "identity": "BIN 3020373, BBL 3009600043, 126 7 AVE in city records. The named Old First Reformed Church polygon (OSM way 248159667, Q7083989) has 95/95 percent overlap with the candidate; one matched map shell. The closest corner is about 12 m from both Seventh Avenue and Carroll Street centerlines. The tallest returns concentrate at that corner. The photograph names the same address. Its camera metadata places the photographer at x=−25.15, d=−24.40 m, looking toward the visible left return; a narrow peak in the scan coincides with the pictured tower.",
+  "sources": [
+    {
+      "credit": "Beyond My Ken",
+      "date": "2013-03-17",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        680
+      ],
+      "observed": "From across Seventh Avenue at Carroll Street. Dominant pale stone corner tower, stepped buttresses, paired lancets, tall dark louvred bell openings, blind arcaded course, small gabled openings and banded slender spire. An eight-petalled rose over a deep pointed portal with a small roundel above it, three short lancets high in the gable, and a second rose on Carroll. Reduced right gable with three slits and narrow pinnacle. Cars and signal heads obscure the base.",
+      "projection": "Wall plane controls [x or d,height,u,v], pixels from top left. Approximate corners at grade; distances in metres. After aligning rose center and shifting the projected right portal spring from x=8.68 to 9.05, the four front controls miss by 1.25, 0.67, 1.44 and 3.57 px in order (previous maximum 7.12 px). Fitted controls, not independent errors. Side rose traced more loosely; traffic light masks edge.",
+      "front": {
+        "anchors": [
+          [
+            0,
+            0,
+            303,
+            647
+          ],
+          [
+            17.5,
+            0,
+            462,
+            627
+          ],
+          [
+            5.6,
+            25.4,
+            333,
+            327
+          ],
+          [
+            11.9,
+            19.6,
+            398,
+            411
+          ]
+        ],
+        "marks": [
+          [
+            5.35,
+            13.9,
+            343,
+            467
+          ],
+          [
+            6.4,
+            9.35,
+            360,
+            525
+          ],
+          [
+            3.75,
+            6.1,
+            338,
+            564
+          ],
+          [
+            9.05,
+            6.1,
+            391,
+            562
+          ]
+        ]
+      },
+      "side": {
+        "anchors": [
+          [
+            15.5,
+            0,
+            135,
+            654
+          ],
+          [
+            27.4,
+            0,
+            81,
+            651
+          ],
+          [
+            21.4,
+            25.2,
+            114,
+            385
+          ],
+          [
+            27.4,
+            19,
+            87,
+            455
+          ]
+        ],
+        "marks": [
+          [
+            22.96,
+            13.41,
+            104,
+            508
+          ],
+          [
+            22.69,
+            16.36,
+            106,
+            477
+          ],
+          [
+            23.02,
+            10.75,
+            103,
+            536
+          ]
+        ]
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Old_First_Reformed_Church_Park_Slope.jpg",
+      "sha256": "35d0f79ed8b33ee3b4a6e178fcdad0f53737a35b086b4ebf692125f2ef17b22c"
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT depths 0–8. Metres from ring[0] toward ring[1]; d normal into lot. Median elevation 30.00 m of 130 class 2 ground samples 0<x<26, −8<d<−1 (P10–90 29.81–30.19 m). Relative to viewer grade −0.68.",
+    "method": "Classes 1 and 2; robust soft L1, scale 0.10 m. Exclude floor(2d+0.1x) divisible by 5 for prediction. Report fitted training coefficients and median absolute errors on excluded strips.",
+    "nave": "−4.8<x<16.5, 7<d<14 or 29<d<33: h=25.119−1.097|x−5.59−0.0071d|, 372 samples, 85 held out, error 0.108 m; all within 0.50 m.",
+    "transept": "−5<x<−2 or 14<x<17, 16<d<26: h=25.156−1.116|d−21.391|, 95 samples, 21 held out, error 0.111 m; all within 0.50 m.",
+    "rear": "−4.8<x<16.5, 41<d<45: h=17.328−1.012(d−41), 129 samples, 21 held out, error 0.080 m, all within 0.50 m.",
+    "spire": "77 high returns in −7<x<0, −1<d<5, h>43. A radial cone fit h=65.17−10.07r about (−3.8,1.92) has 0.71 m median absolute error on 23 held out, only 5 within 0.50 m; use for axis and taper, not a precise tip. Highest sample 61.4 m, city record 63.1 m. The rendered octagonal section tapers from radius 2.32 m at height 41.92 to 1.09 at 54.19 and 0.44 at 60.36. Absolute radial residual to its circumscribed profile, interpolated on 77 points: median 0.091 m, P90 0.257 m (in sample). Tip set to city record height.",
+    "stages": "Tower course heights estimated by matching the vertical section through y=646 (grade), y=245 (about 34 m, square top), y=26 (tip, 63.1 m). Lower courses near 6.6, 13.3 and 22 m; louvres approximately 24–32 m. Expected uncertainty from different face planes and perspective correction."
+  },
+  "caveats": [
+    "The photograph description dates construction to 1888–93, not the 1931 field in city records; no construction date inferred here.",
+    "Seventh Avenue, tower and transept studies, not a reading of all side or rear bays. Roof valleys, buttresses, glass, louvers and tracery simplified. Door leaves and steps largely hidden.",
+    "The tower follows the laser rather than the straight shell edge. Corner buttresses project about 2 m beyond that edge on Carroll Street, small steps up to 3.8 m. Sparse upper returns constrain taper better than exact height."
+  ]
+}

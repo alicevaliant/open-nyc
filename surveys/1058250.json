@@ -1,0 +1,485 @@
+{
+  "bin": 1058250,
+  "tile": [
+    4826,
+    6153
+  ],
+  "feature": 2718232900,
+  "ring": [
+    [
+      11422,
+      -24806
+    ],
+    [
+      11379,
+      -24830
+    ],
+    [
+      11374,
+      -24820
+    ],
+    [
+      11332,
+      -24843
+    ],
+    [
+      11303,
+      -24792
+    ],
+    [
+      11383,
+      -24747
+    ],
+    [
+      11412,
+      -24798
+    ],
+    [
+      11417,
+      -24796
+    ]
+  ],
+  "bbl": 1019190053,
+  "address": "180 West 135th Street, Manhattan",
+  "identity": "The file identifies 180 West 135th Street explicitly. Municipal outline BIN 1058250, BBL 1019190053, year 1932, has the offset north projection of way 271823290. The paired raised wings either side of a recessed central block and the much taller feature over the eastern wing in the image agree with the laser returns looking south across West 135th. The 22.29 m leading edge is only the low projection, not the whole front.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Harlem_YMCA_180_West_135th_Street_from_below.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2014-03-29",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        910
+      ],
+      "sha256": "e0538288b4872eacfb46cee700457cbceb473edbae0a3f0d34bdd16623641390",
+      "observed": "Above a cropped ground floor, red-brown brick, a long band across both wings, six tall glazed gridded panels with dark inset ventilators and grilles below, a lower run of smaller windows and two three-bay end wings. Pale courses, repeated paired sashes, darker vertical spandrels. Seven upper bays recessed at center. Setback caps, metal ledge at right and a pale, stepped, vertically ribbed tower with round vents above the left wing.",
+      "frontControls": [
+        [
+          [
+            6.8,
+            31.65
+          ],
+          [
+            78,
+            391
+          ]
+        ],
+        [
+          [
+            15.45,
+            31.65
+          ],
+          [
+            197,
+            336
+          ]
+        ],
+        [
+          [
+            35.38,
+            31.65
+          ],
+          [
+            594,
+            178
+          ]
+        ],
+        [
+          [
+            43.65,
+            31.65
+          ],
+          [
+            826,
+            90
+          ]
+        ],
+        [
+          [
+            15.45,
+            17.2
+          ],
+          [
+            155,
+            635
+          ]
+        ],
+        [
+          [
+            35.38,
+            17.2
+          ],
+          [
+            599,
+            541
+          ]
+        ]
+      ],
+      "recessControls": [
+        [
+          [
+            15.45,
+            37.6
+          ],
+          [
+            338,
+            328
+          ]
+        ],
+        [
+          [
+            35.38,
+            37.6
+          ],
+          [
+            598,
+            235
+          ]
+        ],
+        [
+          [
+            15.45,
+            17.2
+          ],
+          [
+            312,
+            600
+          ]
+        ],
+        [
+          [
+            35.38,
+            17.2
+          ],
+          [
+            599,
+            536
+          ]
+        ]
+      ],
+      "checks": [
+        [
+          97,
+          418,
+          9.1,
+          29.36
+        ],
+        [
+          158,
+          395,
+          13.41,
+          29.36
+        ],
+        [
+          45,
+          708,
+          9.1,
+          15.145
+        ],
+        [
+          113,
+          691,
+          13.41,
+          15.145
+        ],
+        [
+          655,
+          225,
+          37.61,
+          28.57
+        ],
+        [
+          717,
+          204,
+          39.72,
+          28.57
+        ],
+        [
+          778,
+          176,
+          41.73,
+          28.57
+        ],
+        [
+          677,
+          691,
+          37.61,
+          12.09
+        ],
+        [
+          745,
+          683,
+          39.72,
+          12.09
+        ],
+        [
+          822,
+          668,
+          41.73,
+          12.09
+        ],
+        [
+          449,
+          614,
+          29.79,
+          15.62
+        ],
+        [
+          482,
+          714,
+          31.45,
+          11.95
+        ],
+        [
+          538,
+          598,
+          33.12,
+          15.62
+        ],
+        [
+          582,
+          705,
+          34.78,
+          11.95
+        ]
+      ],
+      "projection": "Separate plane fits [wall x,height] to [image u,v] at wing parapets and middle roof edges. First overlay put the low row high; lowered it to 6.94–8.96 m and revised the obscured left corner of the inset plane. Checks [u,v,x,height] on the main plane within 7.2 px per axis in sample; no holdout."
+    }
+  ],
+  "fit": {
+    "units": "Metres relative to grade: x left to right along the leading map edge, d positive into lot. Main wall simplified to d=5.24. Window rows [sill,head], columns by center.",
+    "east": [
+      9.1,
+      11.25,
+      13.41
+    ],
+    "west": [
+      37.61,
+      39.72,
+      41.73
+    ],
+    "rows": [
+      [
+        6.94,
+        8.96
+      ],
+      [
+        11.23,
+        12.95
+      ],
+      [
+        14.33,
+        15.96
+      ],
+      [
+        17.28,
+        18.8
+      ],
+      [
+        20.09,
+        21.64
+      ],
+      [
+        22.92,
+        24.48
+      ],
+      [
+        25.65,
+        27.26
+      ],
+      [
+        28.57,
+        30.15
+      ]
+    ],
+    "panels": [
+      17.18,
+      20.62,
+      23.88,
+      27.29,
+      30.62,
+      33.95
+    ],
+    "lower": [
+      16.56,
+      18.97,
+      21.14,
+      23.42,
+      25.51,
+      27.74,
+      30.11,
+      32.32,
+      34.52
+    ],
+    "recess": [
+      17,
+      19.98,
+      22.74,
+      25.67,
+      28.39,
+      31.26,
+      34.21
+    ],
+    "recessRows": [
+      [
+        17.66,
+        19.76
+      ],
+      [
+        21.41,
+        23.46
+      ],
+      [
+        24.77,
+        26.72
+      ],
+      [
+        28.28,
+        30.52
+      ],
+      [
+        31.98,
+        34.05
+      ]
+    ],
+    "heights": {
+      "base": 4.16,
+      "wing": 30.84,
+      "main": 36.72,
+      "forecourt": 16.49,
+      "tower": 54.62,
+      "rear": 13.37,
+      "notch": 10.26
+    },
+    "laser": {
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NY_NewYorkCity/",
+      "grade": "Median class 2 over x 0–22.29 and d −6 to −1: 8.17 m (136 returns, 5–95% 8.01–8.35 m).",
+      "table": "Inset patches [x1,x2,d1,d2,count,median above grade,median absolute deviation], not holdouts. Patch boundaries do not determine exact roof edges.",
+      "samples": [
+        [
+          1,
+          21,
+          0.5,
+          3,
+          169,
+          4.16,
+          0.12
+        ],
+        [
+          16.2,
+          33.6,
+          5.5,
+          12.5,
+          404,
+          16.49,
+          0.05
+        ],
+        [
+          7.6,
+          15,
+          5.1,
+          6.25,
+          28,
+          30.84,
+          0.04
+        ],
+        [
+          35.9,
+          42.8,
+          5.1,
+          6.25,
+          31,
+          30.93,
+          0.19
+        ],
+        [
+          35,
+          42,
+          7.5,
+          16,
+          206,
+          36.73,
+          0.06
+        ],
+        [
+          21,
+          33,
+          15,
+          21,
+          221,
+          36.72,
+          0.07
+        ],
+        [
+          10,
+          12.6,
+          10.7,
+          12.2,
+          9,
+          54.62,
+          0.06
+        ],
+        [
+          7.5,
+          14.6,
+          12.6,
+          17.5,
+          101,
+          51.08,
+          0.77
+        ],
+        [
+          11,
+          19,
+          19,
+          21.4,
+          53,
+          39.8,
+          0.02
+        ],
+        [
+          7,
+          18,
+          24,
+          30,
+          177,
+          13.37,
+          0.03
+        ],
+        [
+          22,
+          32,
+          24,
+          30,
+          163,
+          10.26,
+          0.03
+        ],
+        [
+          3.6,
+          5.4,
+          6.8,
+          10.4,
+          19,
+          9.37,
+          0.03
+        ],
+        [
+          3.7,
+          5.5,
+          17,
+          30,
+          62,
+          2.8,
+          0.02
+        ]
+      ]
+    }
+  },
+  "caveats": [
+    "Partial elevation: the doorway, storefront level and most of the lower base are outside the photograph. Kept the mapped projection low and plain. The roughly 4 m strip of laser returns extends beyond it and may include temporary structures. No strip carried outside the mapped outline.",
+    "Sides, rear and rooftop details simplified. Tower cap and changing setbacks are approximated as steps; exact number of upper return windows, smaller rooftop equipment and wall depths are uncertain. Branding, lettering, flags and air conditioners omitted.",
+    "Strong upward perspective, some glare, foreground tree and poles. The upper middle opening rhythm is approximate; not a full camera solution."
+  ]
+}

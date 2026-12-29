@@ -1,0 +1,309 @@
+{
+  "bin": 1001591,
+  "tile": [
+    4823,
+    6159
+  ],
+  "feature": 36927830,
+  "ring": [
+    [
+      -797,
+      -289
+    ],
+    [
+      -769,
+      -272
+    ],
+    [
+      -716,
+      -361
+    ],
+    [
+      -744,
+      -378
+    ]
+  ],
+  "bbl": 1001457501,
+  "address": "105 Chambers Street, Manhattan",
+  "identity": "City footprints and address records identify BIN 1001591, BBL 1001457501, 105 CHAMBERS ST. The 14.83 × 46.88 m corner polygon runs north from Chambers to Reade with its long east wall on Church Street. Commons names the Cary Building, also legible over the large central arch. The light eight-arch front, long nearly blank return on the right and attached narrower building on the left identify the Chambers end, not Reade, with Church Street to the right.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Cary_Building_001.JPG",
+      "credit": "Gryffindor",
+      "date": "2010",
+      "license": "CC BY-SA 3.0",
+      "sha256": "45a7c3195354c455d17d6b330b9a023bb7ba68f2f582ca9cf1aaa74f784f96dc",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Chambers face with central arch between ranks of freestanding shafts and three glazed display bays to each side. Four eight-light arcades. Paired colonnettes at the piers, stepped arch rims, dark reveals, slim vertical and horizontal glazing bars, strong stringcourses. Heavy brackets, pediment and relief panel at roof. A much darker, sparsely pierced return.",
+      "dateNote": "Commons summary gives 2010, uploaded 7 March 2010; EXIF creation 6 March 2009. Photograph date uncertain.",
+      "controls": [
+        [
+          0,
+          0,
+          14,
+          614
+        ],
+        [
+          14.826,
+          0,
+          410,
+          645
+        ],
+        [
+          0,
+          22.8,
+          95,
+          149
+        ],
+        [
+          14.826,
+          22.8,
+          377,
+          49
+        ]
+      ],
+      "arcades": [
+        [
+          [
+            71,
+            382
+          ],
+          [
+            105,
+            377
+          ],
+          [
+            140,
+            372
+          ],
+          [
+            179,
+            366
+          ],
+          [
+            219,
+            360
+          ],
+          [
+            262,
+            354
+          ],
+          [
+            311,
+            348
+          ],
+          [
+            360,
+            341
+          ]
+        ],
+        [
+          [
+            84,
+            301
+          ],
+          [
+            116,
+            294
+          ],
+          [
+            149,
+            287
+          ],
+          [
+            187,
+            279
+          ],
+          [
+            225,
+            270
+          ],
+          [
+            267,
+            261
+          ],
+          [
+            309,
+            252
+          ],
+          [
+            356,
+            241
+          ]
+        ],
+        [
+          [
+            98,
+            231
+          ],
+          [
+            128,
+            223
+          ],
+          [
+            160,
+            213
+          ],
+          [
+            194,
+            204
+          ],
+          [
+            231,
+            194
+          ],
+          [
+            271,
+            183
+          ],
+          [
+            312,
+            172
+          ],
+          [
+            355,
+            161
+          ]
+        ],
+        [
+          [
+            108,
+            174
+          ],
+          [
+            137,
+            165
+          ],
+          [
+            168,
+            154
+          ],
+          [
+            201,
+            144
+          ],
+          [
+            234,
+            133
+          ],
+          [
+            272,
+            121
+          ],
+          [
+            310,
+            108
+          ],
+          [
+            353,
+            95
+          ]
+        ]
+      ],
+      "reading": "Controls [x,h,u,v] in Chambers frontage metres and preview pixels. Feet estimated behind cars, upper anchors inset from projecting cornice. Arcade [u,v] marks at arch crowns left to right, lowest tier first. Adjusted upper anchors and lowered spring lines after comparing the projected packed mesh. Maximum residual 3.5 pixels on 32 crowns; these are fitting marks, not independent checkpoints."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. Metres from the western Chambers Street corner, x along frontage and d inward. Ground = 8.47 m: 57 class 2 returns at x=0–14.83 and d=−4 to −0.5; 67 at d=47.5–51 near Reade have median 8.17 m. One viewer grade.",
+    "south": 22.8,
+    "north": 22.87,
+    "mid": 24.64,
+    "shed": 27.02,
+    "step": 23.63,
+    "rib": 26.24,
+    "validation": "Class 1 and 17 returns. Hold out floor(2d) mod 5 = 0. Zones [name,x0,x1,d0,d1,all median m,train median m,n train,n test,test median absolute error m,n test within 0.5 m]. Also 39 samples at x=2.5–13, d=23–24 median 26.24 m, no split. The central roof is mixed: the 24.64 m estimate applies to one patch and is extended over nearby areas. Isolated taller returns there approach 30 m.",
+    "zones": [
+      [
+        "Chambers",
+        1.5,
+        13.5,
+        1.5,
+        4.5,
+        22.8,
+        22.8,
+        83,
+        14,
+        0.03,
+        14
+      ],
+      [
+        "Reade",
+        1.5,
+        13.5,
+        41,
+        45.5,
+        22.87,
+        22.89,
+        125,
+        32,
+        0.13,
+        29
+      ],
+      [
+        "core",
+        6.6,
+        10.4,
+        24.5,
+        32.5,
+        24.64,
+        24.64,
+        67,
+        16,
+        0.055,
+        13
+      ],
+      [
+        "west rise",
+        1.1,
+        2.9,
+        13,
+        18,
+        27.02,
+        27.09,
+        23,
+        8,
+        0.18,
+        7
+      ],
+      [
+        "step",
+        7.2,
+        13.5,
+        35,
+        38,
+        23.63,
+        23.66,
+        24,
+        13,
+        0.15,
+        12
+      ]
+    ],
+    "rows": [
+      [
+        6.4,
+        8.87
+      ],
+      [
+        10.68,
+        12.9
+      ],
+      [
+        14.62,
+        16.71
+      ],
+      [
+        18.32,
+        20.13
+      ]
+    ]
+  },
+  "caveats": [
+    "Commons date 2010 conflicts with 2009 EXIF; USGS roof data not contemporaneous. No claim about present businesses. Lettering, fixtures and temporary signs omitted.",
+    "Chambers elevation study; the feet and depth of the entrance are uncertain. Glazing regularized. Only the nearer window stacks on Church Street estimated from the foreshortened photograph. The Reade Street elevation is not fitted.",
+    "Middle roof, steps and low channels generalized from mixed returns. Unresolved high points omitted."
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "bin": 1080842,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 35655770,
+  "ring": [
+    [
+      3059,
+      -10850
+    ],
+    [
+      3113,
+      -10821
+    ],
+    [
+      3118,
+      -10820
+    ],
+    [
+      3120,
+      -10822
+    ],
+    [
+      3153,
+      -10882
+    ],
+    [
+      3087,
+      -10919
+    ],
+    [
+      3054,
+      -10860
+    ],
+    [
+      3062,
+      -10856
+    ]
+  ],
+  "bbl": 1010160015,
+  "address": "225 West 44th Street, Manhattan",
+  "identity": "The Commons file identifies the theater. The matching theater POI (3104,−10871) falls inside this single ring on lot 1010160015, immediately west of the mapped alley. Its rounded southeast corner, two long elevations and two canopy runs agree with the photograph and scan. Street front at left in the photograph.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Shuberttheatre.jpg",
+      "credit": "Mademoiselle Sabina (English Wikipedia)",
+      "date": "2006-03-04",
+      "license": "CC BY-SA 2.5",
+      "size": [
+        700,
+        525
+      ],
+      "sha256": "7a46248e9b6cf2ff7a65283cee0475b0b90617820aa581d11bfa145b28077219",
+      "observed": "Pale rusticated piers, three arches under the street display, three upper triplets with dormers beneath a dark roof edge. The angled entrance has paired windows above and a pediment framing an oval. The alley elevation has triplets flanking a pair, pilasters, patterned reddish fields and a long projecting canopy. Advertisements and vehicles conceal much of the lower walls."
+    }
+  ],
+  "fit": {
+    "front": [
+      [
+        6.4,
+        7.92,
+        9.35
+      ],
+      [
+        13.03,
+        14.56,
+        16.07
+      ],
+      [
+        19.47,
+        21.07,
+        22.45
+      ]
+    ],
+    "side": [
+      [
+        5.3,
+        7.74,
+        10.32
+      ],
+      [
+        15.5,
+        17.6
+      ],
+      [
+        22.55,
+        25,
+        27.5
+      ]
+    ],
+    "orientation": "First edge, West 44th Street; ring[3] to ring[4], alley. Wall planes rectified independently. Controls below are [horizontal coordinate, height, preview u,v], in metres and pixels. Cornice ends are estimated over the continuous curved return; feet extrapolated behind vehicles and pedestrians.",
+    "streetControls": [
+      [
+        0,
+        18.94,
+        100,
+        236
+      ],
+      [
+        27.74,
+        18.94,
+        282,
+        100
+      ],
+      [
+        27.74,
+        0,
+        282,
+        488
+      ],
+      [
+        0,
+        0,
+        99,
+        474
+      ]
+    ],
+    "alleyControls": [
+      [
+        0,
+        18.94,
+        395,
+        95
+      ],
+      [
+        31,
+        18.94,
+        625,
+        168
+      ],
+      [
+        31,
+        0,
+        639,
+        474
+      ],
+      [
+        0,
+        0,
+        409,
+        489
+      ]
+    ],
+    "openingRead": "The front and side arrays give upper sash centerlines in metres from the respective edge starts; height 15.88–17.55 m. Street top controls (127,238),(145,226),(180,202),(226,166) give x=6.15,9.69,15.57,21.80 m and heights 17.31–17.59. Spacings regularized after projecting nine openings over the photo. Ground arches centered at 8.83,13.40,17.97 m; approximate crowns from partly obscured outer bands. Entry and double sash set on the diagonal tangent; corner radius 3.74 m interpolates map chamfer.",
+    "laser": "USGS NY_NewYorkCity EPT. Class 2 ground 1–7 m out across street frontage: 93 points, p10/median/p90 = 13.80/13.94/14.08 m. Class 1 levels above median tested with one fifth of 1 m squares withheld: (floor(x)+2 floor(depth)) mod 5 = 1. Controls all in first-edge frame.",
+    "roofChecks": "[x range, depth range, full count, full median, held count, held median absolute error from training median, fraction within 0.5 m]",
+    "levels": [
+      [
+        [
+          1,
+          27
+        ],
+        [
+          4,
+          18
+        ],
+        497,
+        21.96,
+        101,
+        0.105,
+        0.842
+      ],
+      [
+        [
+          2,
+          15
+        ],
+        [
+          26,
+          32
+        ],
+        98,
+        20.73,
+        18,
+        0.22,
+        0.556
+      ],
+      [
+        [
+          19,
+          25
+        ],
+        [
+          25,
+          32
+        ],
+        72,
+        25.165,
+        15,
+        0.13,
+        1
+      ]
+    ],
+    "edges": "The first ~3 m rise from 21.8 to 23.3 m. A separate high band around 18.9 m outside the wall informs the projecting cornice but is mixed with lower heights; 51 returns in front of the arches x 5–18 m, depth −4 to −1 give a canopy near 4.05 m. Rear equipment, the mixed-height western service strip and canopy limits are schematic."
+  },
+  "caveats": [
+    "EXIF 4 March 2006; the Commons date 22 March is the original upload date. This is a partial reading of the 2006 architecture, not a current tenancy or condition survey.",
+    "No commercial lettering, advertising or display imagery. Behind covered fields, only a neutral surface and simplified borders; sculpture, ornament, door count, opening depths, corner radius and canopy construction are estimates.",
+    "The rear west roof and narrow service strip have mixed returns. Other walls plain; no claim to resolve all plant or setbacks."
+  ]
+}

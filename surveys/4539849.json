@@ -1,0 +1,162 @@
+{
+  "bin": 4539849,
+  "address": "Fort Totten · The Castle, Queens",
+  "tile": [
+    4834,
+    6155
+  ],
+  "feature": 37759640,
+  "bbl": "4059170001",
+  "ring": [
+    [
+      42175,
+      -19261
+    ],
+    [
+      42165,
+      -19269
+    ],
+    [
+      42159,
+      -19262
+    ],
+    [
+      42150,
+      -19270
+    ],
+    [
+      42152,
+      -19271
+    ],
+    [
+      42151,
+      -19277
+    ],
+    [
+      42146,
+      -19282
+    ],
+    [
+      42143,
+      -19279
+    ],
+    [
+      42140,
+      -19282
+    ],
+    [
+      42134,
+      -19275
+    ],
+    [
+      42136,
+      -19273
+    ],
+    [
+      42135,
+      -19272
+    ],
+    [
+      42131,
+      -19276
+    ],
+    [
+      42125,
+      -19269
+    ],
+    [
+      42129,
+      -19266
+    ],
+    [
+      42121,
+      -19256
+    ],
+    [
+      42131,
+      -19248
+    ],
+    [
+      42126,
+      -19242
+    ],
+    [
+      42148,
+      -19224
+    ],
+    [
+      42143,
+      -19216
+    ],
+    [
+      42158,
+      -19203
+    ],
+    [
+      42167,
+      -19213
+    ],
+    [
+      42171,
+      -19210
+    ],
+    [
+      42179,
+      -19220
+    ],
+    [
+      42175,
+      -19223
+    ],
+    [
+      42183,
+      -19233
+    ],
+    [
+      42186,
+      -19232
+    ],
+    [
+      42191,
+      -19238
+    ],
+    [
+      42190,
+      -19245
+    ],
+    [
+      42185,
+      -19248
+    ],
+    [
+      42178,
+      -19247
+    ],
+    [
+      42169,
+      -19254
+    ]
+  ],
+  "identity": "NYC footprint record 4539849 names The Castle at Fort Totten Park on 4059170001. Only one polygon of the multi-building tile feature matches. The photograph looks southeast from the Totten Road side; octagons on either side of a projecting entrance and the side porch on the near return locate this building independently of the caption.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Ft_Totten_Officer_Club_jeh.JPG",
+      "credit": "Jim.henderson",
+      "date": "2009-04-19",
+      "license": "Public domain (author release)",
+      "sha256": "e1a71a797596774a05194117df6186ab51fd9c8fae91dfa6f17cbbe603cee3b6",
+      "size": [
+        960,
+        645
+      ],
+      "observed": "Two octagonal red towers with three tiers of white-trimmed, four-pane windows; alternating white quoins and deep stepped cornices just below the battlements. Lower two-window links flank a taller square entry block. The tree conceals most of the main doors. Right wing has two upper window axes and a small castellated side porch with pale posts, balusters and red steps."
+    }
+  ],
+  "fit": {
+    "frame": "Metres from the first ring point on the porch, x at 220° in the east/south plane, z outward. Model grade on park surface −1.78. Facets regularized to the scans rather than the coarse tower polygons.",
+    "laser": "USGS NY_NewYorkCity. Median class 2 at −10<x<15, 1<z<7 is 13.24 m (52 points). Tower interiors 11.90 and 11.89 m (42, 19 samples); 42 and 36 parapet points at 12.55–14 m give octagon apothems 3.51 m each and median absolute edge errors 0.13 and 0.07 m. Wing roof interiors 10.36 and 10.41 m (103,62); hall 9.54 m (158); porch 4.44 m (7 samples at z −1.5 to −1). Rear fall 0.197 m/m from 162 points in a 0.45 m band around a preliminary pitch.",
+    "projection": "Oblique pinhole fit from the two parapets, plinths, entry corners, side porch and wing. Camera x,y,z ≈ 31.82,2.10,17.50; yaw −43.84° from local −z toward x, elevation 10.22°, focal length 956 px. Near octagon top corners project at (530,94), (636,95) vs (530,94), (637,95); estimated base offsets up to 8 px. Inverse-projected near diagonal sash heads 3.25, 6.88, 9.80 m. Raised side porch crenels to 5 m after the 4.7 m estimate landed 7–9 pixels low.",
+    "verification": "Packed glazing projected back to the 960×645 photograph. White frame margins remain around the near diagonal windows with glass centered near x=585, 588 and 591 from top down. Window over the side steps shifts right against the obscuring post. Opposite octagon openings are several pixels left of the photo."
+  },
+  "caveats": "Partial architectural fit to the 2009 view. Tower lights repeated on exposed facets. Main entry, tree-hidden bays and trim depths estimated; no signs, planting, rear fenestration or complete side treatment. Simplified roof plant, wing parapets and rails. Scan and photo need not coincide in date."
+}

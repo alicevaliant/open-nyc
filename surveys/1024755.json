@@ -1,0 +1,126 @@
+{
+  "bin": 1024755,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 2646519750,
+  "ring": [
+    [
+      3265,
+      -11341
+    ],
+    [
+      3324,
+      -11308
+    ],
+    [
+      3357,
+      -11368
+    ],
+    [
+      3298,
+      -11401
+    ]
+  ],
+  "bbl": 1010190012,
+  "address": "243 West 47th Street, Manhattan",
+  "identity": "Commons caption gives 243 West 47th Street, matching the city BIN and BBL. The matching city outline and OSM way 266149297 overlap about 95% each way. Frontage is the edge along the named West 47th Street centerline. Photo taken looking east from the west: tiered shoulders, rising center coping and projecting canopy correspond to laser returns. The adjacent lower structure at left is excluded.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Ethel_Barrymore_Theatre_NYC.jpg",
+      "credit": "Andreas Praefcke",
+      "date": "2007-05",
+      "license": "CC BY 3.0",
+      "sha256": "b6539ad02651d6052e6d55913d4e3082bb8a6740875d0dc32f36530a199941c9",
+      "size": [
+        500,
+        789
+      ],
+      "observed": "Steep oblique from west. Pale brick wall, two successive steps in the skyline then a shallow curved central coping. Large gridded ornamental screen beneath a second shallow arch; crosses, dark pockets and bright raised details in the repeating panels. Narrow opening on the left above a two-band course and rusticated piers. Deep dark canopy with a curved support. Large sign panels obscure center and lower edge. Far wing mostly hidden."
+    }
+  ],
+  "fit": {
+    "frame": "x from ring[0] toward ring[1] along the 30.60 m street wall; d into the lot and y above median street grade, metres. Model deck -0.68.",
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "ground": 14.925,
+    "groundCount": 126,
+    "groundSample": "Class 2, 0 < x < 30.6, -8 < d < 0. Third medians 14.88, 14.92, 14.99 m.",
+    "roof": "Front coping returns near 14.85 m on left, 16.26 near x 4, 17.74 near x 6, 18.90 near x 15. Central roof strip x 14–16, d 7–19: median 20.52 m (56 returns); rear block x 1–11, d 21–29: 22.015 (197); raised unit x 12–18, d 23–27: 23.745 (25, gappy). Canopy 5.25 median of 98 returns within x 7.5–23, d -3.5 to -1 and 4 < y < 22.",
+    "controls": "Approximate [x,y,d,u,v] metres and top-left pixels. Oblique pinhole fit RMS 3.02 px on ten controls, max 6.07. Canopy sign top exceeded projected shell by over 20 px; excluded sign and used laser height for canopy. Rectified screen at d -0.23 reads about eleven columns between x 8.5 and 22, and courses around y 8, 9.3, 10.55, 11.8 and 13.05. Reprojected against oblique image. Corrected the curved trim over the top panels after street inspection.",
+    "points": [
+      [
+        0,
+        14.9,
+        0,
+        170,
+        162
+      ],
+      [
+        0,
+        0,
+        0,
+        176,
+        744
+      ],
+      [
+        3.36,
+        14.85,
+        0,
+        207,
+        193
+      ],
+      [
+        3.45,
+        16.26,
+        -0.28,
+        216,
+        140
+      ],
+      [
+        5.24,
+        17.72,
+        -0.46,
+        232,
+        102
+      ],
+      [
+        15.15,
+        18.9,
+        -0.49,
+        315,
+        143
+      ],
+      [
+        24.72,
+        17.74,
+        -0.43,
+        369,
+        230
+      ],
+      [
+        26.9,
+        16.29,
+        -0.37,
+        380,
+        280
+      ],
+      [
+        30.48,
+        14.9,
+        0.16,
+        387,
+        340
+      ],
+      [
+        30.48,
+        0,
+        0.24,
+        391,
+        726
+      ]
+    ],
+    "check": "Packed roof vs classes 1 and 17 in-sample: 732 of 769 within 0.5 m in middle roof section x 3–27, d 6–19, median absolute residual 0.122 m. Across wider x 0.5–29.5 and d 0.5–30: 1745 of 2334 within 0.5 m, median 0.16 m. Edge and rear returns include isolated high outliers."
+  },
+  "caveats": "Partial architectural reading of one 2007 photograph. Signage excluded; canopy simplified. Center and right entrance divisions, concealed screen repeats and reflected pier rhythm are estimates, not verified counts. Ornament, colors, relief and coping curvature approximate. Unseen walls and minor roof equipment not detailed. Laser data and dated photo are not assumed simultaneous."
+}

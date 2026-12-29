@@ -1,0 +1,344 @@
+{
+  "bin": 1000829,
+  "address": "87 Beaver Street, Manhattan",
+  "bbl": "1000270017",
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 2780763672,
+  "ring": [
+    [
+      -889,
+      2104
+    ],
+    [
+      -783,
+      2088
+    ],
+    [
+      -773,
+      2074
+    ],
+    [
+      -853,
+      2016
+    ],
+    [
+      -871,
+      2049
+    ],
+    [
+      -866,
+      2053
+    ],
+    [
+      -878,
+      2068
+    ],
+    [
+      -876,
+      2071
+    ],
+    [
+      -894,
+      2071
+    ]
+  ],
+  "identity": "City footprint and BBL match the isolated wedge at Beaver, Wall and Pearl. The Commons file names the same building as the mapped site. Its camera location projects just southeast of this 7.79 m chamfer, showing a long wall receding to the left along Beaver and a two-light short face toward Pearl. This is not the adjoining building farther west.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Munson_Building,_Manhattan,_New_York,_US.jpg",
+      "credit": "Clyde Charles Brown",
+      "date": "2025-06-11",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "277602ffd1277a291d77dbb1ad4667985a2245614eb9c4d7536e36f38d991933",
+      "observed": "Looking steeply up. Base and entrance cropped out. Rich stone band: three tall panes on the chamfer below two lights flanked by pierced-looking relief. Dark square spandrels, a winged relief by the corner, dentils, light cornices. One narrow stack on the long wall beside repeated pairs; fourteen shaft rows in warm brick on the clipped end. Pale panel piers and several compressed bands of glass under projecting crown."
+    }
+  ],
+  "fit": {
+    "cornice": 74.07,
+    "beaver": [
+      [
+        4.5,
+        true
+      ],
+      [
+        10.5,
+        true
+      ],
+      [
+        16.5,
+        true
+      ],
+      [
+        22.5,
+        true
+      ],
+      [
+        28.5,
+        true
+      ],
+      [
+        34.5,
+        true
+      ],
+      [
+        40.5,
+        true
+      ],
+      [
+        45.12,
+        false
+      ]
+    ],
+    "first": 15.31,
+    "pitch": 3.465,
+    "setbacks": [
+      {
+        "low": 74.07,
+        "high": 77.08,
+        "outline": [
+          [
+            0.65,
+            0.8
+          ],
+          [
+            48.1,
+            0.8
+          ],
+          [
+            52.7,
+            5.55
+          ],
+          [
+            22.1,
+            35.6
+          ],
+          [
+            12.6,
+            23.45
+          ],
+          [
+            14.8,
+            21.3
+          ],
+          [
+            8.3,
+            15.5
+          ],
+          [
+            9.6,
+            13.3
+          ],
+          [
+            0.65,
+            14.35
+          ]
+        ]
+      },
+      {
+        "low": 77.08,
+        "high": 84.38,
+        "outline": [
+          [
+            1.8,
+            2.1
+          ],
+          [
+            47.5,
+            2.1
+          ],
+          [
+            50.8,
+            5.55
+          ],
+          [
+            22.2,
+            33.6
+          ],
+          [
+            13.4,
+            23.5
+          ],
+          [
+            15.9,
+            21.3
+          ],
+          [
+            9.7,
+            14.2
+          ],
+          [
+            11.1,
+            12
+          ],
+          [
+            1.8,
+            12.9
+          ]
+        ]
+      },
+      {
+        "low": 84.38,
+        "high": 90.4,
+        "outline": [
+          [
+            4.3,
+            4.5
+          ],
+          [
+            44.6,
+            4.5
+          ],
+          [
+            46.5,
+            6.7
+          ],
+          [
+            22.2,
+            30.5
+          ],
+          [
+            15.8,
+            23.6
+          ],
+          [
+            17.5,
+            21.3
+          ],
+          [
+            12.4,
+            13.7
+          ],
+          [
+            14,
+            11.4
+          ],
+          [
+            4.3,
+            11.9
+          ]
+        ]
+      }
+    ],
+    "plant": [
+      [
+        15.65,
+        12.5,
+        21,
+        18,
+        98.95
+      ],
+      [
+        21,
+        12.5,
+        26,
+        20.6,
+        96.8
+      ],
+      [
+        27.2,
+        8,
+        37,
+        11.7,
+        95.48
+      ],
+      [
+        28.3,
+        11.7,
+        32.8,
+        15.6,
+        95.48
+      ]
+    ],
+    "laser": "USGS NY_NewYorkCity. Heights relative to median 4.59 m for 137 class 2 points 1–6 m out along Beaver (0–48.52 m). Samples: x range from left, depth range inward, minimum absolute elevation, count, median height and median absolute deviation (m). The projecting cornice is not the highest roof. Upper shells follow progressively inset clusters, not fitted individual equipment outlines. Plant entries: left, near, right, far, top.",
+    "samples": [
+      [
+        6,
+        45,
+        -0.4,
+        0,
+        65,
+        35,
+        74.07,
+        0.02
+      ],
+      [
+        10,
+        42,
+        1.1,
+        1.7,
+        70,
+        49,
+        77.08,
+        0.18
+      ],
+      [
+        3,
+        43,
+        2.8,
+        4.05,
+        0,
+        164,
+        84.38,
+        0.165
+      ],
+      [
+        6,
+        44,
+        5.5,
+        6.7,
+        0,
+        57,
+        90.4,
+        0.2
+      ],
+      [
+        15.5,
+        20,
+        12.5,
+        18.5,
+        0,
+        20,
+        98.95,
+        0.18
+      ],
+      [
+        31,
+        36,
+        9,
+        11,
+        0,
+        12,
+        95.48,
+        0.81
+      ]
+    ],
+    "photo": "500 × 667 preview, pixels from top left. Approximated camera from two cornice directions, chamfer corners, projecting ledge at 74.07 m and 14 shaft rows. Chamfer ledge (316,349)–(475,381); crown (264,21)–(326,41). Rectification puts last single near x=45 m on Beaver, nearest paired centers near 40.5, 34.5, 28.5. Beaver entries give centerline and whether paired; first and pitch are shaft sill and floor spacing in metres. Chamfer left window centers by row from bottom:",
+    "shaftY": [
+      350,
+      302,
+      262,
+      229,
+      201,
+      177,
+      157,
+      139,
+      122,
+      106,
+      94,
+      82,
+      72,
+      62
+    ]
+  },
+  "caveats": [
+    "Partial elevation only: upper Beaver Street and Pearl-facing chamfer. The Wall Street return is generated. Glazing below crop continues pier lines without reconstructing doors, signs or tenants. Distant pairs, obscured end, pier depths, relief and crown divisions approximate.",
+    "Scan and photo are not a single dated survey. Simplified upper ledges and plant; no machinery or roof interior identification. The brick shaft rhythm is measured in projection, not an as-built dimension."
+  ]
+}

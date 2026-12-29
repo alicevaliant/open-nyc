@@ -1,0 +1,93 @@
+{
+  "bin": 1000859,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 2780764072,
+  "ring": [
+    [
+      -930,
+      2370
+    ],
+    [
+      -846,
+      2295
+    ],
+    [
+      -897,
+      2233
+    ],
+    [
+      -986,
+      2297
+    ]
+  ],
+  "bbl": 1000310001,
+  "address": "10 Hanover Square, Manhattan",
+  "identity": "The Commons description places 10 Hanover Square at the northeast corner of Water Street and Hanover Square / Old Slip. NYC BIN 1000859, BBL 1000310001 has address 10 HANOVER SQ. Its long southeast edge parallels the Water Street segment and the adjoining southwest edge faces Hanover Square. From the south the short face is left; the address is legible in the photo above both lobby returns.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Water_St_Hanover_Sq_Old_Slip_td_(2018-08-09)_06_-_10_Hanover_Square.jpg",
+      "credit": "Tdorante10",
+      "date": "2018-08-09",
+      "license": "CC BY-SA 4.0",
+      "sha256": "c58618349163bca3f0da6a75d3049978a01ae2024a6b160243785b36cf677c2f",
+      "size": [
+        500,
+        750
+      ],
+      "observed": "Pale ribbed corner at the centre of a strongly converging view. Light vertical piers stand proud of repeated blue-black glass bays. Fine dark transverse joints and asymmetrical window subdivisions; one distinctly darker belt across the left facade. Solid pale lintel above the shadowed ground level with broader columns. At the top a light beam over an open frame with visible dark rails and cross members. The street contact and both far lower corners are cropped.",
+      "waterControlsPx": [
+        [
+          260,
+          32
+        ],
+        [
+          420,
+          231
+        ],
+        [
+          559,
+          752
+        ],
+        [
+          276,
+          676
+        ]
+      ],
+      "squareControlsPx": [
+        [
+          260,
+          32
+        ],
+        [
+          99,
+          202
+        ],
+        [
+          -34,
+          741
+        ],
+        [
+          276,
+          676
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "deck": 86.37,
+    "screen": 92.54,
+    "lintel": 8.08,
+    "waterBays": 17,
+    "squareBays": 15,
+    "rows": 20,
+    "reading": "Separate projective rectifications from the corner down to the top of the lintel. Lower far corners extrapolated with vertical vanishing point near [249,−408] px. On the 570 × 960 Water rectification the high-contrast piers near y=320 appear at x≈41,74,108,141,174,207,240,273,305,339,371,406,438 px. An 18-bay trial drifted off these marks; 17 spans (about 33 px each) align more closely. The 480 × 960 Hanover Square return shows roughly 31 px pitch; carried as 15 bays. Wider ground supports at the third and sixth Water bays. Twenty repeated upper tiers constrained by visible transoms and city record of 21 storeys. The dark belt around y=595–630 on the square side corresponds approximately to tier eight above the lintel.",
+    "laser": "USGS NY_NewYorkCity EPT. Grade 2.58 m from 164 class 2 returns 1–6 m out along the first 51 m of Water Street. Class 1 medians relative to grade by [along, depth] in metres from the south corner: [1–49,1–3] 86.39 m (122), [3–17,30–35] 86.33 m (69), [33–44,26–34] 86.37 m (130); 220/321 within 0.5 m of 86.37 m across these mixed samples. Higher service roof [3–14,7–13] 89.90 m (24), [36–42,10–22] 92.73 m (24). Mixed central block [19–23,12–23] has a high cluster at 92.76 m (9 above 94 m absolute). Water rim [1–51,−1–1]: high cluster 92.54 m (25 above 94.8 m absolute), low ledge 8.08 m (62 between 9–12 m absolute)."
+  },
+  "caveats": [
+    "The 2018 view establishes the two street elevations, not current conditions. Repeated bays and row positions are estimates, especially at the foreshortened ends. Lower base below the crop and unphotographed elevations continued by pattern; no tenant, signage or doorway details inferred.",
+    "Pier relief, truss forms and spandrel depths simplified. City map ring retained despite sub-metre to metre-scale variation against wall returns. Local street slope flattened. Sparse and mixed roof returns support approximate levels, not exact plant boundaries or a validated holdout."
+  ]
+}

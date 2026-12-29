@@ -1,0 +1,300 @@
+{
+  "bin": 1001009,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 2780695672,
+  "ring": [
+    [
+      -867,
+      1778
+    ],
+    [
+      -842,
+      1796
+    ],
+    [
+      -784,
+      1724
+    ],
+    [
+      -811,
+      1701
+    ]
+  ],
+  "bbl": 1000417503,
+  "address": "56 Pine Street, Manhattan",
+  "fit": {
+    "centers": [
+      1.87,
+      4.86,
+      6.26,
+      7.7,
+      9.11,
+      12.11
+    ],
+    "sills": [
+      18.43,
+      22.19,
+      27.04,
+      31.17,
+      35.57,
+      39.68,
+      43.65
+    ],
+    "levels": [
+      [
+        [
+          1,
+          13,
+          1,
+          4,
+          0
+        ],
+        57.685,
+        0.0,
+        33,
+        0.88,
+        7
+      ],
+      [
+        [
+          2,
+          13,
+          4,
+          10,
+          0
+        ],
+        60.615,
+        0.0,
+        43,
+        0.035,
+        42
+      ],
+      [
+        [
+          10,
+          12,
+          16,
+          28,
+          0
+        ],
+        60.285,
+        0.0,
+        19,
+        0.07,
+        17
+      ],
+      [
+        [
+          2,
+          6,
+          19,
+          21,
+          0
+        ],
+        73.305,
+        0.0,
+        8,
+        0.06,
+        7
+      ],
+      [
+        [
+          2,
+          6,
+          22,
+          25,
+          0
+        ],
+        67.425,
+        0.0,
+        10,
+        0.025,
+        8
+      ],
+      [
+        [
+          3,
+          5,
+          25,
+          28,
+          0
+        ],
+        69.915,
+        0.0,
+        6,
+        0.075,
+        6
+      ],
+      [
+        [
+          5,
+          14,
+          31,
+          38,
+          0
+        ],
+        60.54,
+        0.0,
+        42,
+        0.05,
+        42
+      ],
+      [
+        [
+          1,
+          3,
+          32,
+          36,
+          0
+        ],
+        64.275,
+        0.0,
+        8,
+        0.44,
+        4
+      ],
+      [
+        [
+          4,
+          7,
+          10,
+          14,
+          0
+        ],
+        60.785,
+        0.0,
+        7,
+        0.18,
+        7
+      ],
+      [
+        [
+          2,
+          6,
+          17,
+          19,
+          0
+        ],
+        69.055,
+        0.0,
+        5,
+        0.03,
+        5
+      ]
+    ],
+    "projection": [
+      [
+        20.88184156,
+        2.94854624,
+        39.22989123
+      ],
+      [
+        -28.20152452,
+        -11.69024964,
+        985.95784799
+      ],
+      [
+        -0.02534072,
+        0.02372273,
+        1.0
+      ]
+    ],
+    "controls": [
+      [
+        0,
+        6.3,
+        45,
+        787
+      ],
+      [
+        13.94,
+        6.3,
+        452,
+        640
+      ],
+      [
+        13.94,
+        57.7,
+        243,
+        -40
+      ],
+      [
+        0,
+        57.7,
+        94,
+        128
+      ],
+      [
+        0,
+        18.1,
+        57,
+        554
+      ],
+      [
+        13.94,
+        18.1,
+        363,
+        365
+      ],
+      [
+        4.86,
+        18.43,
+        151,
+        483
+      ],
+      [
+        12.11,
+        18.43,
+        308,
+        377
+      ],
+      [
+        12.11,
+        39.68,
+        243,
+        110
+      ],
+      [
+        1.87,
+        39.68,
+        109,
+        251
+      ],
+      [
+        1.87,
+        22.19,
+        92,
+        450
+      ]
+    ],
+    "method": "Fit homogeneous pixels from [metres along Pine edge, height above grade, 1]. Controls [x,y,u,v] include approximate belt ends, estimated eave ends (right extrapolated), and sill marks. Initial two-level rectification tilted upper sash rows. Added intermediate controls and checked the packed glass against the source. Narrowed the lower paired sashes and revised the upper opening heads. Centers and sills describe the six shaft openings in each middle row. Residual skew and parallax remain; not a metric fit to carved or projecting work.",
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "grade": "36 class 2 returns 1–6 m in front of the Pine edge, median 7.555 m (5th–95th percentiles 7.30–7.73). Flat model deck −0.68 m.",
+    "roofCheck": "Highest class 1 return in each occupied 1 m x depth square to reduce side-wall contamination. Rows: [x min, x max, depth min, depth max, 0 for constant], median height above grade, zero slope, sample count, median absolute prediction error (m), count within half a metre. Predict successive depth fifths of the sampled range using other bands. Pine perimeter, front plateau, middle, summit, core, small cap, back plateau, high rear shoulder, front link, summit base. Mixed Pine perimeter and rear shoulder are estimates; sparse summit cells do not prove exact shapes."
+  },
+  "identity": "Commons names 56 Pine Street; three hanging banners in the photograph identify that frontage. The city record for BIN 1001009 on lot 1000417503 uses 26 Cedar Street, on the other end of the through lot. The single matched map part runs from Pine to Cedar. The Pine end is about 14 m wide with both adjacent roofs much lower (class 1 medians 24.02 m and 24.62 m for 25 and 27 points, x −4 to −1 and 15 to 18 m respectively, 1–10 m inward); this agrees with the exposed upper returns on both sides of the photographed wall.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:56-pine.jpg",
+      "credit": "Americasroof",
+      "date": "2009-03-26",
+      "license": "CC BY 3.0 Unported",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "sha256": "77d37c158848eb7e1e69ea7aced3c165e85308f7b2097107d90125f5f68c039c",
+      "size": [
+        500,
+        863
+      ],
+      "observed": "Four dark, round street arches in reddish masonry, four recessed double-height pairs with patterned dark spandrels above, deeply rusticated piers, heavy frieze. Narrow upper openings in a one–four–one arrangement; floral relief panels, tall ribs, light piers. Four banded shafts below a round-headed upper row. Very foreshortened attic and small projecting roofline details."
+    }
+  ],
+  "caveats": [
+    "Commons EXIF records 26 March 2009, upload 27 March 2009. Not a present-day reading. Banners and business lettering omitted.",
+    "Strong foreshortening; upper-right corner cropped. The entrance bases leave the picture. Position, number and division of door leaves, arch depths, carvings and attic detail are approximate or inferred. Openings follow visible tiers rather than inferring a floor behind each or distributing the city record’s 16 floors evenly.",
+    "Only the Pine elevation is photo-fitted. Cedar and flanks plain. The scan suggests side recesses near the middle; their limits are not established, so the matched shell is retained beneath stepped upper volumes. Slender summit and other small structures approximated as blocks.",
+    "Commons object coordinates are rounded and plot about 34 m west of the Pine frontage. The geotag is not used for placement; address, numbered banners and through-lot geometry take precedence."
+  ]
+}

@@ -1,0 +1,246 @@
+{
+  "bin": 1057372,
+  "tile": [
+    4825,
+    6154
+  ],
+  "feature": 2711839860,
+  "bbl": 1018960043,
+  "ring": [
+    [
+      6994,
+      -23168
+    ],
+    [
+      6967,
+      -23129
+    ],
+    [
+      6948,
+      -23095
+    ],
+    [
+      6975,
+      -23080
+    ],
+    [
+      7003,
+      -23130
+    ],
+    [
+      7009,
+      -23131
+    ],
+    [
+      7024,
+      -23121
+    ],
+    [
+      7010,
+      -23097
+    ],
+    [
+      7003,
+      -23101
+    ],
+    [
+      6996,
+      -23088
+    ],
+    [
+      7023,
+      -23073
+    ],
+    [
+      7028,
+      -23082
+    ],
+    [
+      7047,
+      -23071
+    ],
+    [
+      7042,
+      -23062
+    ],
+    [
+      7061,
+      -23051
+    ],
+    [
+      7078,
+      -23081
+    ],
+    [
+      7083,
+      -23078
+    ],
+    [
+      7100,
+      -23107
+    ],
+    [
+      7073,
+      -23123
+    ],
+    [
+      7058,
+      -23097
+    ],
+    [
+      7050,
+      -23101
+    ],
+    [
+      7052,
+      -23105
+    ],
+    [
+      7047,
+      -23107
+    ],
+    [
+      7060,
+      -23130
+    ]
+  ],
+  "address": "425 Riverside Drive, Manhattan",
+  "identity": "The BIN on BBL 1018960043 is a single 50 m map part (OSM way 274982898, Wikidata Q85325507). Two street walls span about 39 m along Riverside Drive between West 115th Street and the next building. The first segment is about 21.47 m wide; the remainder angles back by 1.69 m.",
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. Metres along the frontage and inward from ring[0] on West 115th Street. Grade 26.68: median of 118 class-2 returns, x=0–39 and depth −6 to −1. Heights relative to the median, viewer deck −0.68. The ground rises southward and eastward; flat viewer street.",
+    "method": "Class 1 only. Test each training median on the fifth of 1 m squares with (floor(x)+3floor(depth)) mod 5 = 0. Insets [left,right,near,far], n, median, test n, median absolute error and count within .5 m. The samples check levels only, not the shape of individual setbacks.",
+    "levels": [
+      [
+        [
+          1,
+          6,
+          1,
+          32
+        ],
+        110,
+        47.74,
+        19,
+        0.09,
+        19
+      ],
+      [
+        [
+          2,
+          14,
+          26,
+          32
+        ],
+        48,
+        47.68,
+        13,
+        0.08,
+        13
+      ],
+      [
+        [
+          0,
+          23,
+          44,
+          52
+        ],
+        142,
+        47.77,
+        29,
+        0.09,
+        25
+      ],
+      [
+        [
+          11,
+          34,
+          7,
+          12
+        ],
+        95,
+        50.875,
+        17,
+        0.1,
+        16
+      ]
+    ],
+    "limits": "Some higher equipment zones in the rear and on the front terrace. Six returns over x=24.3–28, d=26.5–29.2 between 56.9 and 58.03 m, no holdout. Borders and courtyard interiors not included in level tests.",
+    "stackX": [
+      3.33,
+      7.54,
+      11.61,
+      14.46,
+      17.24,
+      19.98,
+      22.94,
+      25.69,
+      28.88,
+      32.77,
+      36.36
+    ],
+    "returnDepth": [
+      2.56,
+      6.38,
+      10.29,
+      14.22,
+      17.28,
+      19.52,
+      23.3,
+      27.24,
+      31.45
+    ],
+    "centers": [
+      1.98,
+      4.98,
+      7.86,
+      10.76,
+      13.8,
+      16.56,
+      19.38,
+      22.23,
+      25.08,
+      27.95,
+      30.8,
+      33.67,
+      36.55,
+      39.5,
+      42.2,
+      45.0
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:425_Riverside_Drive_1.jpg",
+      "sha256": "53ecf339472ee20a4dd48e27891e48ccff1ff641ee3278e1cde88c9ba67b62e5",
+      "size": [
+        500,
+        667
+      ],
+      "credit": "Jay Dobkin",
+      "license": "CC BY-SA 4.0",
+      "date": "2019-09-20",
+      "observed": "Looking at the corner of West 115th Street and Riverside Drive. Pale ground floor, two tiers of brown brick and paired openings under segmental stone heads, a wide belt one floor higher. Eleven upper groups along the bright face with singles interposed toward the middle. Two pale-framed tiers on projecting sills below an attic row and a toothed cornice. A matching return with narrow openings at the corner. Trees, parked vehicles and a signal conceal parts of the entrance and lower floors.",
+      "reading": "Approximate uncalibrated projection in [x,height,depth] fitted to the common corner from (167,625) to (184,1), cornice ends about (454,166) and (48,217), plumb stacks, and course marks including (173,400), (304,419), (468,448). Rectified both street faces. Reprojected centers over the original image; adjusted the near return stacks back about .3–.4 m. The first front stack at u≈217 passes through v≈48,69,90,118,147,175,205,237,271,305,342,383,430,476,528,584. Most projected near centers lie inside the openings. Far groups drift by several pixels; retain level courses rather than fitting that distortion.",
+      "projection": [
+        [
+          19.3466,
+          2.843,
+          -2.9968,
+          167.109
+        ],
+        [
+          8.6831,
+          -12.8483,
+          16.8201,
+          625.01
+        ],
+        [
+          0.015476,
+          0.013717,
+          0.027569,
+          1
+        ]
+      ]
+    }
+  ],
+  "caveats": "Photo-fitted Riverside elevation with a partial return. The far side of the bend, shadowed West 115th stacks and tree-obscured entrance are less certain. Lower openings repeated in part from visible neighbors. Simplified sash variations; proportions of trim and balconies estimated. Courtyards, rear wing and roof equipment are massing only, not complete elevations. No inference of current condition."
+}

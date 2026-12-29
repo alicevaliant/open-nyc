@@ -1,0 +1,205 @@
+{
+  "bin": 1087756,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 2780932010,
+  "ring": [
+    [
+      -367,
+      585
+    ],
+    [
+      -415,
+      630
+    ],
+    [
+      -401,
+      649
+    ],
+    [
+      -386,
+      634
+    ],
+    [
+      -377,
+      643
+    ],
+    [
+      -390,
+      656
+    ],
+    [
+      -373,
+      675
+    ],
+    [
+      -329,
+      633
+    ]
+  ],
+  "bbl": 1001007501,
+  "address": "150 Nassau Street, Manhattan",
+  "identity": "City footprint and address 150 NASSAU ST, 1895, lot 1001007501. This is the notched ring of two grouped at 89 m; it runs from the Spruce Street corner southwest along Nassau Street. The city reports 88.9 m; the fitted roof ridge reaches 88.56 m above the Nassau datum. The Commons geotag projects to (−72.45,129.10) m, or x=−161.1, d=−34.9 in the Nassau frame: the nearly frontal wall is Spruce, with the narrow view down Nassau on the right. Its two-bay rise aligns with the tall end of the laser profile.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Amer_Tract_Society_sunny_jeh.jpg",
+      "size": [
+        500,
+        832
+      ],
+      "sha256": "15eb053ca9da0f061220ff5a9ce6a293026a48b5cf760ddebb2008587085af80",
+      "credit": "Jim.henderson (2021 perspective correction by Yarl)",
+      "date": "2010-05-30",
+      "license": "CC0 1.0",
+      "observed": "Looking south from City Hall Park. Pale masonry. Five paired bays facing Spruce; three framed stacks of three rows separated by short single stages, small projecting details below windows and a strongly projecting cornice. Tall rusticated slit pairs with arched heads lower down. Tower over the corner has two much wider round heads on Spruce and more down Nassau. Green eave, balls, green triangular end with small apertures and bright tip. The adjacent building, lamp posts and tree canopy obscure the foot; Nassau is very dark and foreshortened.",
+      "marksPx": [
+        [
+          114,
+          309
+        ],
+        [
+          130,
+          307
+        ],
+        [
+          156,
+          304
+        ],
+        [
+          173,
+          303
+        ],
+        [
+          200,
+          300
+        ],
+        [
+          216,
+          298
+        ],
+        [
+          244,
+          295
+        ],
+        [
+          261,
+          293
+        ],
+        [
+          289,
+          290
+        ],
+        [
+          307,
+          289
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8, metres. Local x along Nassau from Spruce, d inward. Class 2, 0<x<31.04 and −6<d<−1: 66 points, median 11.575 m (P10–90 11.46–11.71). Relative to this datum the Spruce side runs lower (52 class 2 points at −5<x<−1, d=1–26, median −1.175).",
+    "roof": "Class 1. Nassau edge at x=0–30, d=0–1, h>70: 50 returns, median 78.975 (MAD 0.04). Rear wing at x=4–14, d=15–25: 170 returns, median 74.13 (MAD 0.305); higher step at x=15–22, d=14–19: 44 returns, median 78.325. East cluster at x=23–27,d=17–21: 24 returns, median 77.84.",
+    "hip": "204 class 1 returns above 78 m at x=3–28, d=1–10. Robust least squares (soft L1, scale 0.3) on max(79, min(76.699+2.24147d, 100.087−2.17827d, 73.774+2.29265x, 150.766−2.49293x)). Five refits holding out (floor(x/2)+2 floor(d/2)) mod 5 in turn: median absolute error 0.166 m, 178/204 under 0.50 m. This tests selected upper roof returns only.",
+    "axes": [
+      3.7,
+      8.93,
+      14.1,
+      19.3,
+      24.47
+    ],
+    "tiers": [
+      [
+        25.08,
+        27.18
+      ],
+      [
+        28.49,
+        30.58
+      ],
+      [
+        32,
+        34.09
+      ],
+      [
+        35.72,
+        37.81
+      ],
+      [
+        39.59,
+        41.68
+      ],
+      [
+        43,
+        45.09
+      ],
+      [
+        46.47,
+        48.56
+      ],
+      [
+        49.74,
+        51.83
+      ],
+      [
+        52.87,
+        54.97
+      ],
+      [
+        56.23,
+        58.32
+      ],
+      [
+        59.69,
+        61.78
+      ],
+      [
+        63.32,
+        65.41
+      ],
+      [
+        66.94,
+        68.88
+      ],
+      [
+        69.94,
+        71.96
+      ]
+    ],
+    "belts": [
+      9.8,
+      21.06,
+      24.43,
+      35.2,
+      38.91,
+      49.29,
+      52.24,
+      62.89,
+      66.45
+    ],
+    "projection": [
+      [
+        8.29632622104631,
+        0.00105706155225461,
+        97.12318964727368
+      ],
+      [
+        -1.4903042301133125,
+        -8.695189403027618,
+        807.0657284496958
+      ],
+      [
+        -0.0022201802215012036,
+        0.0,
+        1.061517343234671
+      ]
+    ],
+    "photo": "Projection maps (distance along Spruce from ring[7] toward ring[0], height) to corrected preview pixels. Fit to stepped roofline, belts shared across planes, corner foot near (327,766), Nassau eaves near (328,78) and (378,171), left shoulder near (93,153). Ridge tip projects about 9 pixels from the observed point; retain laser ridge. marksPx approximate head centers of the lowest paired row in the highest three-row frames. Overlay led to small horizontal adjustments and lowering of those tiers.",
+    "frame": "axes measure from the south-east end along Spruce; heights and roof levels above the Nassau grade. The hip profile is expressed in the Nassau frame, not along Spruce."
+  },
+  "caveats": [
+    "Partial elevation study, not a floor inventory. Obscured base left as masonry without inferred doors, signs or occupants. Spruce pairs continued behind obstructions. Nassau side bays and spacing inferred from foreshortened rhythms and the principal elevation. Carving and relief simplified; roof apertures omitted. Plain unseen walls.",
+    "The corrected image version is from 2021, the exposure from 2010. Viewer grade is flat, not the measured Spruce slope. Rear step footprints approximate the clusters, not equipment outlines."
+  ]
+}

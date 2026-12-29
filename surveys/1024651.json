@@ -1,0 +1,124 @@
+{
+  "bin": 1024651,
+  "bbl": "1010120038",
+  "address": "208 West 41st Street, Manhattan",
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 2646519750,
+  "ring": [
+    [
+      2957,
+      -10228
+    ],
+    [
+      2892,
+      -10263
+    ],
+    [
+      2860,
+      -10205
+    ],
+    [
+      2881,
+      -10193
+    ],
+    [
+      2885,
+      -10200
+    ],
+    [
+      2929,
+      -10176
+    ]
+  ],
+  "fit": {
+    "lidar": "USGS NY_NewYorkCity EPT. Local x across 41st Street face from east to west and d inward. Grade 16.25 m from 118 class 2 returns 1–6 m in front (quartiles 16.08, 16.36). Five equal depth bands, hold each out against the pooled median of the others: x 5–19, d 1.3–3.9: level 14.16 m above grade (320 returns, median absolute error 0.125 m, 266 within 0.5 m); x 11–20, d 23–25.6: level 14.11 (263 returns, error 0.06, 253 within 0.5). Taller volume x 24–32.5, d 2.4–5.7: 22.83 m (154 returns, error 0.10, 153 within 0.5). High patch x 27.7–31.6, d 7.5–11.3: 25.70 m (47 returns, error 0.035, all within 0.5).",
+    "hall": "Least squares on 2,698 points at x 5–22 and d 5–21.7: 17.797 m level between d 11 and 16.2, falling 0.202 m/m towards street and 0.229 m/m towards rear. Five rotating x bands with break depths fixed: held-out median absolute error 0.038 m, 2,696 within 0.5 m.",
+    "cap": "70 returns above 31.5 m within x 22–28 and d 20–25.5 give a conic profile about (24.27,23.23), apex 33.79 m, slope 0.698; in-sample median absolute residual 0.105 m. Rim radius, drum and support inferred.",
+    "gallery": "At x 5.25–20 and 0.84–4.5 m out, 160 returns between 3 and 5.15 m above grade give a median height of 4.24 m, 90th percentile projection 3.64 m. In the same strip, 86 samples between 12.25 and 13.3 m center at 12.53 m high, projection 1.41 m. Modeled depths 3.8 m and 1.74 m. Middle landing height less well constrained. A separate cluster near x 27–33 m at 5.3 m high has no photo control and is omitted.",
+    "photo": "Assume four equal gallery bays at x 5.42–19.89 m. Fit the first four uprights at 1.74 m projection using the upper apron and lower railing marks in postsPx, and constrain the projected canopy edge against the visible fascia. Fitted upper reference y 8.43 m and lower handrail 5.50 m, maximum fitted post residual 4.06 px. Compare the stair and canopy triangles on the image; corrected the missing openwork apron below the upper landing. Back-project jambsPx to the wall then adjust the common head from 2.56 to 2.54 m: maximum error for seven packed corners falls from 6.60 to 5.37 px. These are fitted points, not holdouts. The first upright’s offset and total bay count outside the frame are estimates.",
+    "projection": "For local [x, height, outward] metres, subtract [18.114011,1.708835,16.037014], negate the last two components, then apply fixed-axis rotations about x, y, z in order by [-0.221375,0.406310,-0.080499] radians. Divide the first two components by the third, multiply by 1118.913 and add [480,360] for preview pixels. Assumes pinhole projection with centered principal point."
+  },
+  "identity": "The venue identified in the photo caption matches the named city record for this BIN at 208 West 41st Street. The shell agrees with the rear step in that footprint and the upper volume on its west side. The long north street edge has a distinctive pair of projecting steps in the laser sample, compatible with the photographed canopy and gallery. The photograph is tightly cropped: centering the whole photo on the entire lot would be misleading.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Nederlander-theatre-rent.jpg",
+      "credit": "Derek Jensen (Tysto)",
+      "date": "2004-10-12",
+      "license": "CC BY 2.0",
+      "size": [
+        960,
+        720
+      ],
+      "sha256": "4c58016b5ec4a882d4aa87469ce7ef63349dcd6000f5abd28fe26b971b570293",
+      "observed": "Oblique night detail. Three complete glazed or paneled entrance bays and part of a fourth below a deep canopy with a bright perimeter row and several returns. Pendant lanterns, pierced iron uprights, ringed horizontal rails, an ornate apron at the next landing, and a stair rising leftwards across warm brickwork. Face above the second railing largely in darkness.",
+      "postsPx": [
+        [
+          141,
+          188
+        ],
+        [
+          320,
+          153
+        ],
+        [
+          535,
+          119
+        ],
+        [
+          789,
+          81
+        ],
+        [
+          131,
+          356
+        ],
+        [
+          312,
+          337
+        ],
+        [
+          536,
+          316
+        ],
+        [
+          801,
+          289
+        ]
+      ],
+      "jambsPx": [
+        [
+          190,
+          543
+        ],
+        [
+          324,
+          543
+        ],
+        [
+          361,
+          539
+        ],
+        [
+          558,
+          534
+        ],
+        [
+          601,
+          530
+        ],
+        [
+          833,
+          527
+        ],
+        [
+          883,
+          526
+        ]
+      ]
+    }
+  ],
+  "caveats": "Historical partial entrance study only. Caption date 12 October 2004; file uploaded 24 May 2005. Scan and photo may differ. No lettering, posters or show graphics. Fourth bay, upper ironwork, unseen door divisions, lanterns, colors and step count inferred or simplified. No openings interpreted outside the photographed area; bare flanks and rear. Secondary equipment masses approximate."
+}

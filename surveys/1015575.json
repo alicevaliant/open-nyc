@@ -1,0 +1,165 @@
+{
+  "bin": 1015575,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 2481436500,
+  "ring": [
+    [
+      2287,
+      -7190
+    ],
+    [
+      2236,
+      -7218
+    ],
+    [
+      2204,
+      -7160
+    ],
+    [
+      2216,
+      -7153
+    ],
+    [
+      2210,
+      -7141
+    ],
+    [
+      2166,
+      -7165
+    ],
+    [
+      2173,
+      -7177
+    ],
+    [
+      2149,
+      -7191
+    ],
+    [
+      2117,
+      -7133
+    ],
+    [
+      2198,
+      -7088
+    ],
+    [
+      2230,
+      -7146
+    ],
+    [
+      2255,
+      -7132
+    ]
+  ],
+  "bbl": 1008250001,
+  "address": "71 West 23rd Street, Manhattan",
+  "identity": "Tile matcher and city footprint: BIN 1015575, BBL 1008250001; city address 71 W 23 ST. Way 265038900, Q16237969, about 95% mutual coverage. The 71 marker fronts the wider south wing. The connected 26.33 m north front faces West 24th Street; the Commons description names this street and its camera coordinates (40.743405, −73.991762) fall immediately north of this wing. Full-width laser ledges at 22 and 75 m agree with the two projecting cornices. Only the West 24th elevation was read.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Masonic_Hall_from_below.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2011-06-15",
+      "license": "CC BY-SA 4.0 International",
+      "size": [
+        500,
+        687
+      ],
+      "sha256": "9c1a42bd826a9fd40a698e2b5cd4702f46c27908b905c0becd34be081a32ae88",
+      "observed": "Upward view of Masonic Hall, West 24th Street, uploaded June 18. Lowest visible register: three tall subdivided glazed bays, triangular outer hoods and curved center hood, hanging ornaments and an inscribed frieze. Deep dentil cornice; arched central opening between smaller crowned windows. Dark red diamond brick field between pale horizontally jointed shoulders. Six windows across three clear rows then four about a central bracketed panel. Pale diamond insets, triple arched upper gallery, deep bracketed crown. No view of sidewalk or entrance."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. Metres from ring[0] along the West 24th frontage to ring[1], d inward, heights relative to sidewalk.",
+    "ground": "Median 10.41 m over 123 class 2 samples at 1 < x < width − 1, −6 < d < −1. Viewer grade −0.68 m.",
+    "method": "Inset class 1 rectangles; reserve floor(x) + 3 floor(d) divisible by five, predict by remaining median. Each row: x bounds, d bounds, training n, height, held n, held median absolute error, held within 0.5 m. Checks of selected plate interiors only.",
+    "levels": [
+      [
+        1,
+        25,
+        1,
+        6,
+        232,
+        79.25,
+        52,
+        0.05,
+        46
+      ],
+      [
+        1,
+        25,
+        8,
+        16,
+        288,
+        79.1,
+        74,
+        0.1,
+        60
+      ],
+      [
+        22,
+        51,
+        45,
+        59,
+        830,
+        78.79,
+        209,
+        0.05,
+        201
+      ],
+      [
+        15,
+        50,
+        38,
+        41,
+        75,
+        84.39,
+        22,
+        0.07,
+        19
+      ],
+      [
+        43,
+        51,
+        32,
+        37,
+        38,
+        84.435,
+        10,
+        0.065,
+        9
+      ],
+      [
+        8,
+        15,
+        24,
+        28,
+        15,
+        87.1,
+        4,
+        0.05,
+        4
+      ],
+      [
+        14,
+        19,
+        31,
+        42,
+        50,
+        84.43,
+        8,
+        0.04,
+        8
+      ]
+    ],
+    "cornices": "For 0 < x < 26.33, −2 < d < 0.5, class 1 ledge clusters 21.8–22.3 m (65 returns; median 22.04) and 74.4–75 m (102; 74.69) span the wall. Additional bands near 55.48, 59.05 and 62.44. Roof at 79.25 rises behind crown.",
+    "projection": "Pixel y at 395 and 39 anchored to the two main ledges; interpolate height linearly in 1/(y+192). Width about 1.215(y+192) pixels around x=250. Overlaid frames, refined the lower square sill row from 31.50 to 31.71 m, reduced surround widths. Example window centers projected vs image from bottom to top: (142,254)/(141,253), (225,192)/(225,190), (272,143)/(273,141), (323,110)/(324,109). Internal checks, not independent accuracy."
+  },
+  "caveats": [
+    "The photo description dates the building on West 24th to 1905–07; the city record for the whole BIN gives 1912. The image is from June 2011. No attempt to assign a single construction date to the linked wings.",
+    "Photo-fitted portion begins around 10.7 m above grade. No ground openings, text or shop details reconstructed. Side and West 23rd walls are massing only. Side margins at low levels, trim depths, crest shapes, rooftop equipment and roof step limits are estimates. The small 87 m sample cannot establish a detailed roof outline."
+  ]
+}

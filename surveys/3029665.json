@@ -1,0 +1,201 @@
+{
+  "bin": 3029665,
+  "tile": [
+    4825,
+    6162
+  ],
+  "feature": 2502299922,
+  "ring": [
+    [
+      6613,
+      10193
+    ],
+    [
+      6604,
+      10204
+    ],
+    [
+      6594,
+      10214
+    ],
+    [
+      6583,
+      10222
+    ],
+    [
+      6570,
+      10227
+    ],
+    [
+      6670,
+      10409
+    ],
+    [
+      6671,
+      10409
+    ],
+    [
+      6677,
+      10418
+    ],
+    [
+      6685,
+      10423
+    ],
+    [
+      6694,
+      10424
+    ],
+    [
+      6701,
+      10423
+    ],
+    [
+      6709,
+      10419
+    ],
+    [
+      6714,
+      10412
+    ],
+    [
+      6717,
+      10403
+    ],
+    [
+      6719,
+      10403
+    ],
+    [
+      6734,
+      10340
+    ],
+    [
+      6683,
+      10326
+    ],
+    [
+      6680,
+      10338
+    ],
+    [
+      6673,
+      10342
+    ],
+    [
+      6649,
+      10297
+    ],
+    [
+      6669,
+      10286
+    ],
+    [
+      6674,
+      10295
+    ],
+    [
+      6687,
+      10286
+    ],
+    [
+      6699,
+      10300
+    ],
+    [
+      6718,
+      10280
+    ],
+    [
+      6728,
+      10266
+    ],
+    [
+      6737,
+      10250
+    ],
+    [
+      6743,
+      10233
+    ],
+    [
+      6725,
+      10227
+    ],
+    [
+      6730,
+      10207
+    ],
+    [
+      6721,
+      10206
+    ],
+    [
+      6722,
+      10184
+    ],
+    [
+      6781,
+      10190
+    ],
+    [
+      6784,
+      10154
+    ],
+    [
+      6626,
+      10141
+    ],
+    [
+      6626,
+      10154
+    ],
+    [
+      6623,
+      10168
+    ],
+    [
+      6619,
+      10181
+    ]
+  ],
+  "bbl": 3011830002,
+  "address": "Grand Army Plaza, Brooklyn",
+  "identity": "Brooklyn Public Library in NYC records, BIN 3029665, BBL 3011830002. No street number in the footprint record. The flared two-wing plan meets the plaza at a concave entrance; the frontal photograph identifies the library by its stone inscription. The high wall follows the scan at the centre of this arc.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Brooklyn_Public_Library_(93880p).jpg",
+      "credit": "Rhododendrites",
+      "date": "2021-07-09",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        559
+      ],
+      "sha256": "0a3d5cba7f94e3a624058f954eb8e972d47a771d62afe701bc4165d1cebd69bd",
+      "observed": [
+        "Light ashlar in long staggered panels. Higher concave centre with projecting coping and name above the deep, dark rectangular entrance. One tall recessed stack of panes on each shoulder.",
+        "Pair of round gilded piers flanks three bays, with three upper lights, paired bosses and five rows of three gold reliefs on a dark ornamental screen. Entrances below; broad light steps with divided handrails and side plinths."
+      ]
+    }
+  ],
+  "fit": {
+    "source": "USGS NYC EPT levels 0–8. Heights above 45.39 m median of 77 class 2 returns, x −10…15 d −14…−12. For sampling x follows the first mapped segment and d is inward; model faces the longer chord between points 34 and 4, zero-based.",
+    "hall": 16.43,
+    "wing": 18.28,
+    "back": 10.67,
+    "round": 14.79,
+    "crown": 24.89,
+    "landing": 1.01,
+    "zones": [
+      "x −12…12 d 17…30: median 16.43 (603). Rear x −12…8 d 46…56: 10.67 (380). Rounded return x 49…54 d 83…92: 14.79 (85).",
+      "Shoulder roofs x −21…−18 d −6…−2, x 19…22 d −1…5: medians 18.30 and 18.28 (23, 46). Raised ends x −16…−12 d −2…1, x 13…16 d 1…11: 23.75, 23.81 (23, 55). Crown x −6…6 d −1.5…0.5: 90th percentile 24.89 (56 mixed-height returns).",
+      "Landing x −4…4 d −4…−1: class 2 median 46.40 m (35). In front at d −10…−9 median 45.48 m (13)."
+    ],
+    "projection": "Approximate centre panel 30.6 m across between the high shoulders; 1.01 to 24.89 m. In the 960 × 559 panorama, controls (270,110),(677,108),(681,434),(269,434). Rectified (406,227) and (543,227) put lintel at 16.17 and 16.14 m, width 10.25 m; screen tops at (431,246),(519,248) give 14.76 and 14.60 m. Upper left ornament (449,306) and low middle (478,393) give 10.35 and 3.99 m."
+  },
+  "caveats": [
+    "Partial plaza elevation. Stitched panorama with curved wall, not a metric orthophoto. Shoulder returns, recess depths, stone joints and tread division estimated. Only the upper stair rise above the near terrace is included.",
+    "Goldwork rendered as abstract reliefs; temporary window display, secondary inscriptions, planting, furniture and concealed edges omitted. Roof levels simplified between scan zones, unphotographed wings plain. Scan and photo are not necessarily contemporaneous."
+  ]
+}

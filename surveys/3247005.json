@@ -1,0 +1,198 @@
+{
+  "bin": 3247005,
+  "tile": [
+    4826,
+    6167
+  ],
+  "feature": 2485155610,
+  "ring": [
+    [
+      9756,
+      31617
+    ],
+    [
+      9726,
+      31551
+    ],
+    [
+      9610,
+      31568
+    ],
+    [
+      9622,
+      31642
+    ],
+    [
+      9695,
+      31658
+    ],
+    [
+      9690,
+      31627
+    ]
+  ],
+  "bbl": 3087700013,
+  "address": "1726 Sheepshead Bay Road, Brooklyn",
+  "identity": "NYC BIN 3247005, BBL 3087700013, three floors at 1726 Sheepshead Bay Rd. The east-facing side parallels the mapped road. Its street corners [9756,31617] and [9726,31551] each differ by two grid units from the city outline. The Commons photograph identifies the former theater; its tagged camera (40.5853, −73.9514, WNW) falls 14.33 m in front, 3.33 m beyond the left corner. The tall middle, low flanks and stepped parapet correspond to the returns on this edge.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Sheepshead_Theatre_HDR_2022_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2022-03-06",
+      "license": "CC BY-SA 4.0",
+      "sha256": "5ce23a85b70ea1cdb1f03e1a8371fb878fe57b04f3c8f90aa1b4560cc8ccb3a7",
+      "size": [
+        960,
+        720
+      ],
+      "observed": "Blue-gray masonry, six rough pale piers with ochre top panels, a five-diamond frieze and a stepped crest. Eight openings above the deep street beam: six square-grid translucent panels flanked by two divided windows. Only the three inner pairs repeat above, separated by tall pale patterned strips. Bright central triptych of reliefs and two projecting horizontal bands. Dark glazed ground arcade, broad pale splitting pier on right. The camera reads the upper facade more clearly than the shop line."
+    }
+  ],
+  "fit": {
+    "axes": [
+      6.11,
+      9.57,
+      12.57,
+      15.68,
+      18.81,
+      21.98,
+      24.83,
+      28.14
+    ],
+    "piers": [
+      4.36,
+      8.06,
+      14.17,
+      20.31,
+      26.14,
+      29.47
+    ],
+    "span": [
+      3.65,
+      30.04
+    ],
+    "rows": [
+      6.66,
+      10.51
+    ],
+    "controls": {
+      "corners": [
+        [
+          204,
+          82
+        ],
+        [
+          707,
+          286
+        ],
+        [
+          741,
+          614
+        ],
+        [
+          159,
+          670
+        ]
+      ],
+      "marks": [
+        [
+          268,
+          400
+        ],
+        [
+          371,
+          415
+        ],
+        [
+          445,
+          427
+        ],
+        [
+          511,
+          436
+        ],
+        [
+          571,
+          441
+        ],
+        [
+          621,
+          446
+        ],
+        [
+          661,
+          451
+        ],
+        [
+          704,
+          458
+        ],
+        [
+          372,
+          289
+        ],
+        [
+          442,
+          307
+        ],
+        [
+          508,
+          328
+        ],
+        [
+          564,
+          345
+        ],
+        [
+          614,
+          360
+        ],
+        [
+          653,
+          368
+        ]
+      ],
+      "reading": "Street plane from left shoulder cornice clockwise; far foot estimated behind vehicles. The high front occupies only x 3.65–30.04 m of the 32.812 m frontage, not the whole shell. Rectified using a 15.4 m shoulder line. Reprojected 14 window centres after adjusting for the narrow outer fields, median 2.63 px and maximum 4.43 px from the marks. Fitted controls, not independent validation."
+    },
+    "vault": [
+      [
+        3.15,
+        13.16
+      ],
+      [
+        4.1,
+        13.16
+      ],
+      [
+        7.9,
+        16.79
+      ],
+      [
+        15.6,
+        19.47
+      ],
+      [
+        23.1,
+        16.79
+      ],
+      [
+        26.9,
+        13.16
+      ],
+      [
+        28.05,
+        13.16
+      ]
+    ],
+    "left": 6.06,
+    "right": 3.61,
+    "front": 16.01,
+    "shoulder": 14.67,
+    "rear": 17.18,
+    "laser": "USGS elevations, m. Ground median 2.13 (91 class-2 returns 1–6 m before full edge). The two shoulders at x 5–9 and 26.4–29 m, depth 1–6 m, give 16.80 (74), versus 18.14 (129) at x 13–24. Central crest: 13 returns above 19 m at x 14–19, within 0.8 m of front line, median 19.68. For the auditorium, X is perpendicular to the right side wall and D follows it inward, both from the front left corner. Across X 3.15–28.05, D 15–40 m, seven-knot pitched section in fit.vault (heights above street) has in-sample median absolute error 0.09 m with 88.8% of 1,557 returns within 0.5 m before separately fitting high clusters. Left X 0.5–1.7, D 4–56 median 8.19 (145), right X 29.6–31, D 15–44 median 5.74 (97), rear X 3–28, D 49–56 median 19.31 (426). High clusters at D 21–27 and 42–46 represented as simple volumes; medians 23.75, 22.99 and 22.76."
+  },
+  "caveats": [
+    "Architectural reading of the 2022 frontage. Ground glass and posts simplified where vehicles and projecting fixtures hide them; no lettering, logos or tenant interiors. Panel patterns and crown relief approximate. Commons licenses the image CC BY-SA 4.0; a camera metadata field separately reads CC3-BY.",
+    "Rear setbacks, footprint of high clusters and joint between front and pitched roof approximate. No photo of side or rear openings. Grade held level."
+  ]
+}

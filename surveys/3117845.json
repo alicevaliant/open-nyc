@@ -1,0 +1,125 @@
+{
+  "bin": 3117845,
+  "tile": [
+    4826,
+    6164
+  ],
+  "feature": 2501329550,
+  "ring": [
+    [
+      8569,
+      16709
+    ],
+    [
+      8571,
+      16739
+    ],
+    [
+      8618,
+      16737
+    ],
+    [
+      8620,
+      16779
+    ],
+    [
+      8760,
+      16768
+    ],
+    [
+      8758,
+      16749
+    ],
+    [
+      8725,
+      16751
+    ],
+    [
+      8743,
+      16733
+    ],
+    [
+      8751,
+      16707
+    ],
+    [
+      8753,
+      16695
+    ],
+    [
+      8763,
+      16687
+    ],
+    [
+      8761,
+      16638
+    ],
+    [
+      8740,
+      16621
+    ],
+    [
+      8705,
+      16623
+    ],
+    [
+      8705,
+      16633
+    ],
+    [
+      8694,
+      16641
+    ],
+    [
+      8681,
+      16644
+    ],
+    [
+      8659,
+      16655
+    ],
+    [
+      8633,
+      16683
+    ],
+    [
+      8634,
+      16695
+    ],
+    [
+      8603,
+      16697
+    ],
+    [
+      8604,
+      16707
+    ]
+  ],
+  "bbl": "3051320018",
+  "address": "1025 Flatbush Avenue, Brooklyn",
+  "identity": "The file identifies the Flatbush theatre and gives a northeast view from 40.645833, -73.958194. This projects 22.6 m in front and 15.0 m along from the north jamb. The short entrance facing Flatbush leads to the broad diagonal roof; one city BIN at 1025 Flatbush Avenue matches the ring in this grouped map feature.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Kings_Theatre_Flatbush_finished_jeh.jpg",
+      "sha256": "92dd58c9cb63dc25c70d5132c91c569d589ae2321accabe80c67d6a5b278a7fd",
+      "credit": "Jim.henderson",
+      "date": "2015-06-16",
+      "license": "CC BY 3.0",
+      "size": [
+        960,
+        1002
+      ],
+      "observed": "A high arched dark panel with ochre relief stands between narrow richly carved piers. Cream rusticated outer bays terminate in squat blocks. Curved central pediment with oval crest. Projecting dark canopy with a high centre, pale metallic edging, side crests and dotted soffit. Multiple glazed doors, a bowed centre and a long plain brick return."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8; x from ring[0] along Flatbush, z toward avenue, metres. Median grade 10.86 m (21 class 2 samples x 0–14, z 4–6).",
+    "sections": "Entry roof 14.03 m (269 returns x 1–12, z -14 to -4). Lower shoulder 11.22 m (133, x 25–32 z -30 to -22). Median at x 2–12 z 2.4–4.2 is 5.49 m (39 returns, canopy mixed with pavement); near central crest, 95th percentile 20.94 m of 51 at x 5–8 z -2 to 1.5.",
+    "ridge": "Diagonal roof check: abs(x−0.88(z+60)+2.41)<22 and -18<0.88x+z+60<22. Fit soft L1 scale 0.08 to 1,851 points, holding out global indices divisible by 5. 24.912−0.0323w−0.20356 max(w−13.535,0), w=abs(x−0.96783(z+60)+2.88). Of 464 held out, 452 within 0.5 m; median absolute error 0.044 m. Outside the patch the model extrapolates and steps down in approximate bands.",
+    "projection": "Preview top left. [204,357],[699,191],[722,995],[182,976] to 13.61 m by 15.39 m; last two extrapolated. Height scaled for crest [434,48] near 21.1 m. Central dark head [435,203] maps to 17.24 m; spring edges [377,310],[492,271] near 15.14 m, separation 3.16 m. Model centres a 3.28 m opening on the two flanking axes (~3.39 and 10.27 m); plane overlay places the panel about 14 px left of the image. Separate canopy not on this plane."
+  },
+  "caveats": [
+    "Partial entrance elevation. Stone relief and polychrome panel reduced to geometric bands and rosettes, canopy fascia unlettered. Door divisions inferred behind barriers and shadows; right edge substantially hidden by leaves.",
+    "Roof return heights are not measurements of individual carvings. The unusual diagonal main roof is fitted on its interior; shoulder joins, rear annexes and parapet depths simplified. No rear elevation or interior study."
+  ]
+}

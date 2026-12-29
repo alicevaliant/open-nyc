@@ -1,0 +1,212 @@
+{
+  "bin": 3064408,
+  "tile": [
+    4826,
+    6158
+  ],
+  "feature": 2746890440,
+  "ring": [
+    [
+      8596,
+      -4422
+    ],
+    [
+      8613,
+      -4288
+    ],
+    [
+      8656,
+      -4294
+    ],
+    [
+      8653,
+      -4318
+    ],
+    [
+      8634,
+      -4315
+    ],
+    [
+      8630,
+      -4317
+    ],
+    [
+      8629,
+      -4324
+    ],
+    [
+      8632,
+      -4326
+    ],
+    [
+      8643,
+      -4327
+    ],
+    [
+      8645,
+      -4330
+    ],
+    [
+      8644,
+      -4340
+    ],
+    [
+      8641,
+      -4342
+    ],
+    [
+      8630,
+      -4341
+    ],
+    [
+      8627,
+      -4342
+    ],
+    [
+      8626,
+      -4349
+    ],
+    [
+      8629,
+      -4351
+    ],
+    [
+      8640,
+      -4352
+    ],
+    [
+      8642,
+      -4354
+    ],
+    [
+      8641,
+      -4364
+    ],
+    [
+      8638,
+      -4367
+    ],
+    [
+      8627,
+      -4365
+    ],
+    [
+      8624,
+      -4367
+    ],
+    [
+      8623,
+      -4373
+    ],
+    [
+      8626,
+      -4375
+    ],
+    [
+      8637,
+      -4376
+    ],
+    [
+      8639,
+      -4379
+    ],
+    [
+      8638,
+      -4389
+    ],
+    [
+      8635,
+      -4392
+    ],
+    [
+      8624,
+      -4391
+    ],
+    [
+      8621,
+      -4393
+    ],
+    [
+      8619,
+      -4402
+    ],
+    [
+      8630,
+      -4404
+    ],
+    [
+      8631,
+      -4409
+    ],
+    [
+      8636,
+      -4410
+    ],
+    [
+      8636,
+      -4407
+    ],
+    [
+      8639,
+      -4405
+    ],
+    [
+      8663,
+      -4408
+    ],
+    [
+      8664,
+      -4400
+    ],
+    [
+      8667,
+      -4398
+    ],
+    [
+      8667,
+      -4395
+    ],
+    [
+      8672,
+      -4394
+    ],
+    [
+      8673,
+      -4386
+    ],
+    [
+      8676,
+      -4385
+    ],
+    [
+      8687,
+      -4386
+    ],
+    [
+      8681,
+      -4433
+    ]
+  ],
+  "bbl": "3025400001",
+  "address": "180 Franklin Street, Brooklyn",
+  "identity": "2008 view north toward the southwest corner, Java Street blade visible. The long Franklin frontage runs north to south. Tile house number 180 near corner, 182, 184, 186 and 190 farther north. Single part (93% and 94% overlap) with long courts and unequal returns. Two high gables match the street faces; no catalog storefront within 46 m of block center.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Astral_Apartments_jeh.JPG",
+      "credit": "Jim.henderson",
+      "date": "2008-08-17",
+      "license": "Public domain (released by copyright holder)",
+      "size": [
+        960,
+        913
+      ],
+      "sha256": "224e47de3c470861500fb3cb3b068ec91deb7620fd9c25b864e319f4cd1d7c7f",
+      "observed": "Red brick corner with paired round arches above a deep belt, two projecting window bays, dark fire escapes on Franklin, broad round entries, stepped and capped gables. Square badge and one upper light on narrow Franklin pier. Trees and traffic hide parts of ground floor."
+    }
+  ],
+  "fit": {
+    "wall": "Planar controls on the 960 × 913 preview (upper left, upper right, lower right, lower left): Java [(420,134),(969,241),(980,832),(422,865)] → 19.65 × 21.75 m, Franklin [(22,532),(418,134),(422,865),(25,845)] → 61.13 × 21.75 m. Ground line and eastern edge extrapolated. Java reads near x=2.7,6,8,11.5,14.4 and 16.8 m. Five upper rows around 5.5–7.5, 8.6–10.6, 11.7–13.7, 14.7–16.4 and 17.9–19.6 m. Projected the packed glass back onto the two planes and corrected the outer Java pair and corner return on Franklin. Added the single high arch at image (397,245) and badge below. Franklin bay glass still sits roughly 10–20 px low in this plane check, which ignores the projecting faces. The gable peak near (155,278) reads x≈33.3, h≈27.4 m; used x=32, h=27.1 from the scan instead.",
+    "roof": "USGS NY_NewYorkCity EPT through level 8. Metres from Franklin/India, x toward Java and d into the lot. Grade 5.67 m, median of 17 class 2 returns at x=24–38, d=−8 to −1. Surface climbs from about 5 to 6.5 m along the block; model flattens it. At x=1–60, d=1–8 above 17 m, 1,351 returns have median 19.91 and MAD 0.22 m. At x=1–9 d=20–38 median 19.89 (405), used for the deck. Fingers at x=16–22,28–33,39–44 d=11–15 have medians 19.31,19.34,19.29 (61,56,50). Stepped across the court by interpolation. Gable face maxima: Franklin x=27–37 d=−0.5 to 0.8, 27.10; Java x=60.4–61.8 d=8–14, 25.46; India x=−0.65 to 0.66 d=11–18, 25.89. Estimated ridge depth from extent of high returns. In-sample only."
+  },
+  "caveats": "Partial 2008 corner study. Far Franklin windows, lower doors and iron stairs repeat or simplify visible rhythms through tree and traffic cover. Projecting depths and spandrels estimated. No storefront lettering, awning, rear openings or India elevation beyond the roof mass. Not a current-condition survey."
+}

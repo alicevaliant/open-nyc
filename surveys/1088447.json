@@ -1,0 +1,186 @@
+{
+  "bin": 1088447,
+  "tile": [
+    4824,
+    6159
+  ],
+  "feature": 2478426700,
+  "ring": [
+    [
+      1916,
+      -3790
+    ],
+    [
+      1949,
+      -3841
+    ],
+    [
+      1838,
+      -3913
+    ],
+    [
+      1805,
+      -3862
+    ],
+    [
+      1833,
+      -3844
+    ],
+    [
+      1838,
+      -3851
+    ],
+    [
+      1866,
+      -3833
+    ],
+    [
+      1861,
+      -3826
+    ]
+  ],
+  "bbl": "1005470030",
+  "address": "721 Broadway, Manhattan",
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "Metres: x from ring[0] toward ring[1], d into building, y above 12.55 m, median of 106 class 2 returns between 1 and 6 m in front of this edge.",
+    "method": "Class 1 returns, by open rectangle. [x0, x1, d0, d1, training count, median roof height, check count, check median absolute error, checks within 0.5 m]. Check sample is every fifth return starting at zero in scan file order. Rectangles chosen after looking at the cloud; errors concern local levels only, not edges or entire roofs.",
+    "levels": [
+      [
+        18.5,
+        25,
+        1.6,
+        13,
+        35,
+        50.86,
+        9,
+        0.07,
+        9
+      ],
+      [
+        3,
+        6,
+        2,
+        12,
+        29,
+        51.01,
+        8,
+        0.07,
+        8
+      ],
+      [
+        12,
+        26,
+        15,
+        55,
+        525,
+        57.28,
+        132,
+        0.05,
+        107
+      ],
+      [
+        11,
+        15.5,
+        3,
+        10,
+        35,
+        55.11,
+        9,
+        0.35,
+        7
+      ],
+      [
+        14.5,
+        20.5,
+        57,
+        59,
+        6,
+        55.12,
+        2,
+        0.03,
+        2
+      ]
+    ],
+    "massing": "Main roof 50.95 m between the two front sample levels. Raised block at about x=12–26 and depths 15–55 at 57.28 m, interrupted by smaller structures. Additional high clusters at x=7–12 near depth 52 and x=12–15 near depth 32 simplified to boxes at 60.9 and 58.88 m. Upper edge of the Broadway wall about 52.2 m. Scan ridges near 10.87, 15.36, 39.1, 43.34 and 50.86 m guide ledges; intermediate floor spacing inferred from weaker bands. Modeled ground reference −0.68 m."
+  },
+  "identity": "The city footprint for 721 Broadway, lot 1005470030, matches the eight-corner shell on the southwest corner of Broadway and Waverly Place. The short Broadway elevation has 27.49 m frontage. The Commons title and flag identify the arts school; the subject link alone would not locate its entrance. The shot looks down Broadway along this wall: a higher light stone lintel, two lower dark projecting bays beyond it, then a different red wall. The scan has a projection around x=13.2–17.5 rising to about 6 m and lower ledges around 5.37 m to its left. The angle and relative spacing fit that sequence, with the notched party line away from the viewer.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Tisch_School_of_the_Arts_NYU.jpg",
+      "credit": "atp_tyreseus (Jere Keys)",
+      "date": "2007-05-12",
+      "license": "CC BY 2.0",
+      "size": [
+        960,
+        720
+      ],
+      "sha256": "4e315f88e422b912634f3077e0d64979cc312248cf5472852809064058bd5d06",
+      "observed": "Looking obliquely along a pale masonry base. A projecting entablature with a dentil course sits on two polished round shafts with curled capitals. Recessed arch behind them, globe lamps at three positions, rusticated pier to the right. Two broad glazed bays under stacked dark hoods recede toward the left. A second projecting stone course with brackets sits above tall dark lights. A flag hides much of this upper band. The frame cuts off the threshold, most floors, the roof and the near end.",
+      "controls": [
+        [
+          13.35,
+          5.96,
+          1.54,
+          504,
+          395
+        ],
+        [
+          17.27,
+          5.96,
+          1.54,
+          628,
+          248
+        ],
+        [
+          17.27,
+          5.96,
+          0.62,
+          720,
+          259
+        ],
+        [
+          6.48,
+          5.37,
+          1.21,
+          395,
+          557
+        ],
+        [
+          11.37,
+          5.37,
+          1.21,
+          467,
+          493
+        ],
+        [
+          11.37,
+          5.37,
+          0.34,
+          527,
+          500
+        ],
+        [
+          0.65,
+          5.37,
+          1.21,
+          335,
+          614
+        ],
+        [
+          5.51,
+          5.37,
+          1.21,
+          379,
+          578
+        ]
+      ],
+      "reading": "Seed controls [x, y, outward, u, v] in metres and pixels from the top left. Approximate pinhole fit: eye (23.94,1.50,5.10 outward), yaw from inward normal toward +x −1.2603, tilt up 0.4221, roll −0.0004 radians; effective focal 960.45 px about (480,360). Fit regularized toward 955 px, 1.62 m eye height and zero roll. These are estimates, not camera metadata. Projecting packed edges placed the centre lamp near (492,395) instead of (518,337); moved its centre to x=12.60, y=7.24, outward=0.92 and adjusted the other two. Spring line raised 0.13 m and hood reduced by 0.16 m per end. Second overlay put globes on their marks; masonry returns and height of the distant bay remain approximate."
+    }
+  ],
+  "caveats": [
+    "Partial study of the Broadway entrance, not a complete façade reading. Commons EXIF capture 12 May 2007 (file modification 14 May); no claim that fixtures or storefronts remain unchanged. Flag and lettering omitted.",
+    "Door panel, concealed glazing divisions and near end are inferred. Severe foreshortening; apparent dimensions depend on assumed offsets from the map edge.",
+    "The upper window grid continues the lower rhythm using scan levels, not individual photo measurements. Other faces are plain; mechanical forms, parapets and breaks in the large raised roof are simplified."
+  ]
+}

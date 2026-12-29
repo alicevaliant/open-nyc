@@ -1,0 +1,118 @@
+{
+  "bin": 1006952,
+  "tile": [
+    4824,
+    6159
+  ],
+  "feature": 2418449220,
+  "ring": [
+    [
+      1554,
+      -1204
+    ],
+    [
+      1610,
+      -1178
+    ],
+    [
+      1623,
+      -1205
+    ],
+    [
+      1685,
+      -1177
+    ],
+    [
+      1695,
+      -1209
+    ],
+    [
+      1573,
+      -1266
+    ]
+  ],
+  "bbl": 1004700061,
+  "address": "130 Bowery, Manhattan",
+  "identity": "The Commons record identifies the Elizabeth and Grand corner and OSM way 247867461, with another entrance on Bowery. The address on the city record is 130 BOWERY, BIN 1006952, BBL 1004700061. The L-shaped city footprint and tile both have a broad Grand frontage, a west return on Elizabeth and a narrower arm east to Bowery. This view is of the Grand Street portico, not the Bowery door. The Commons object location projects inside the footprint, 25.7 m along Grand and 20.5 m back from its street plane.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Bowery_Savings_Bank_(7668943404).jpg",
+      "credit": "Eden, Janine and Jim from New York City",
+      "date": "2012-07-26",
+      "license": "CC BY 2.0",
+      "sha256": "61e058f15027110f1a0e6787182dfbea42b8127da19fbed050c70fe1ed1995c7",
+      "size": [
+        960,
+        720
+      ],
+      "observed": "Four deep fluted shafts rise from the high base to leafy capitals. Dark grilles under heavy projecting hoods flank the raised central door. Short upper openings or framed panels sit above; outer left panel solid. The corner turns into more barred bays on Elizabeth. A dentil band runs under a triangular pediment with a large circular clock and carved groups. A higher wall behind carries a patinated crest. Fence and traffic mask the base; the roof and Bowery arm are not visible.",
+      "columnMarks": [
+        [
+          480,
+          630,
+          470,
+          235
+        ],
+        [
+          616,
+          620,
+          599,
+          275
+        ],
+        [
+          728,
+          611,
+          713,
+          312
+        ],
+        [
+          807,
+          602,
+          790,
+          336
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "columns": [
+      5.84,
+      11.26,
+      16.68,
+      22.1
+    ],
+    "bays": [
+      3.45,
+      8.85,
+      13.97,
+      19.46,
+      24.86
+    ],
+    "projection": [
+      [
+        47.94387,
+        0.65214,
+        15.6976,
+        243.91608
+      ],
+      [
+        16.64385,
+        -37.89838,
+        -23.15454,
+        721.16668
+      ],
+      [
+        0.03049,
+        0.00336,
+        -0.0323,
+        1
+      ]
+    ],
+    "comparison": "Approximate relief projection of the Grand facade (x, height, outward, 1). Estimated grade and cornice corners fix the wall. Base to capital center lines at heights 1.83 and 13.30 m, relief 1.35 m, project within 9 pixels of the four marks. The overlay prompted moving the two inner window axes right from 8.64 and 19.29. Exterior depths are illustrative: laser returns above the walk reach about 4 m outside the mapped edge. Compress the portico and steps to leave pedestrian room.",
+    "laser": "USGS NY_NewYorkCity EPT. Grand class 2 sample 1–6 m out, 0.5 m off ends: n=99, median 9.84 m. Elizabeth median 9.81, Bowery 10.43. Local x follows Grand; d is inward. Hip fit uses r=max(|x−13.73|,|d−13.46|). At 0.6 m inset, withhold squares where (floor(x/2)+3 floor(d/2)) mod 5 = 0 and regress height against r, rejecting training residuals over 1 m three times. Inner r<8.5: n=840, h=28.225−0.3712r, held out 159, median absolute error 0.076 m. Outer 9<r<13: n=899, h=26.084−0.4087r, held out 179, error 0.071 m. Model joins the slopes at a raised square curb and approximates the outer hip to the irregular eaves. Wing x=29–39 / 39–55 m: constant levels 15.64 / 15.78 m, samples 377 / 667, holdouts 85 / 143, errors 0.28 / 0.52 m. Only half of the latter within 0.5 m; use a simplified wing."
+  },
+  "caveats": [
+    "Partial Grand Street study. Elizabeth repeats the visible grille and capital arrangement into the cropped region. Bowery and party walls are only massed.",
+    "Pediment carving, railings, grille patterns, step dimensions and the unseen roof edges are approximations, without inscription, tenant markings or a claimed clock time. Street grades flattened. Photograph and laser returns may show different dates."
+  ]
+}

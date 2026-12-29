@@ -1,0 +1,241 @@
+{
+  "bin": 3001915,
+  "tile": [
+    4824,
+    6161
+  ],
+  "feature": 2418363090,
+  "ring": [
+    [
+      2143,
+      4632
+    ],
+    [
+      2194,
+      4651
+    ],
+    [
+      2219,
+      4584
+    ],
+    [
+      2168,
+      4565
+    ],
+    [
+      2165,
+      4572
+    ],
+    [
+      2168,
+      4573
+    ],
+    [
+      2158,
+      4601
+    ],
+    [
+      2154,
+      4600
+    ]
+  ],
+  "bbl": 3002380001,
+  "address": "129 Pierrepont Street, Brooklyn",
+  "identity": "NYC BIN 3001915, BBL 3002380001, 129 PIERREPONT ST, year 1906, height 47.2 m. Single matching shell on north side of Pierrepont at Clinton. Commons identifies the same corner, address and year; camera geotag 40.694893, −73.992078 plots x=35.05, d=−13.78 m, facing the shorter entrance face on the left and longer Clinton elevation on the right.",
+  "sources": [
+    {
+      "credit": "Beyond My Ken",
+      "date": "2013-01-27",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Pale corner building with jointed stone base, three arched openings along Pierrepont including taller dark central entry, five on Clinton. Narrow intermediate lights on Pierrepont, broad rusticated entrance surround, balustrades on brackets, tall openings with dark divided panes and spandrels, curved hoods at lower tier, repeated straight caps, strong horizontal bands, patterned frieze under a deep cornice.",
+      "pierrepontPx": [
+        [
+          0,
+          38.5,
+          77,
+          164
+        ],
+        [
+          24.632,
+          38.5,
+          280,
+          17
+        ],
+        [
+          24.632,
+          0,
+          327,
+          607
+        ],
+        [
+          0,
+          0,
+          25,
+          601
+        ]
+      ],
+      "clintonPx": [
+        [
+          0,
+          38.5,
+          280,
+          17
+        ],
+        [
+          32.366,
+          38.5,
+          439,
+          211
+        ],
+        [
+          32.366,
+          0,
+          500,
+          586
+        ],
+        [
+          0,
+          0,
+          327,
+          607
+        ]
+      ],
+      "reading": "Rectify each plane on [along, height, u, v] controls, using wall heads rather than eave tips. Joint corner projection on those endpoints and two belts: lower the entry head from 8.14 to 7.64 m; shift the right window toward Clinton and lower upper lights by 0.35–0.41 m. Modeled arch heads then land about 0.5–3 pixels from these approximate marks; placement check, not independent accuracy. Corner and course controls themselves differ by up to about 13 px.",
+      "archMarks": [
+        [
+          68,
+          479
+        ],
+        [
+          132,
+          463
+        ],
+        [
+          246,
+          449
+        ],
+        [
+          339,
+          443
+        ],
+        [
+          390,
+          462
+        ],
+        [
+          417,
+          472
+        ],
+        [
+          441,
+          478
+        ],
+        [
+          470,
+          488
+        ]
+      ],
+      "projectedHeads": [
+        [
+          68.5,
+          479
+        ],
+        [
+          132.9,
+          463.3
+        ],
+        [
+          243.7,
+          447.2
+        ],
+        [
+          339,
+          444.6
+        ],
+        [
+          389,
+          461.4
+        ],
+        [
+          418.8,
+          471.4
+        ],
+        [
+          443.5,
+          479.7
+        ],
+        [
+          472.3,
+          489.3
+        ]
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:Saint_Ann%27s_School_Crescent_Athletic_Club_129_Pierrepont_Street.jpg",
+      "sha256": "819592eeabd666a6bed26de04e8d6fc26c9284ab7d8049f5c9a1a2be458d8003"
+    }
+  ],
+  "fit": {
+    "hip": [
+      39.721431,
+      0.686254,
+      55.75429,
+      -0.677224,
+      37.997857,
+      0.676703,
+      62.39292,
+      -0.714152
+    ],
+    "eave": 38.5,
+    "crown": 46.937,
+    "projections": [
+      [
+        0.05,
+        8.97,
+        0.85,
+        10.85,
+        46.525
+      ],
+      [
+        0.04,
+        29.16,
+        4,
+        32.14,
+        45.21
+      ],
+      [
+        16.94,
+        30.3,
+        19.18,
+        32.08,
+        44.675
+      ],
+      [
+        10.1,
+        21.86,
+        13.55,
+        24.3,
+        47.55
+      ]
+    ],
+    "source": "USGS NY_NewYorkCity EPT, levels 0–8",
+    "frame": "Metres along Pierrepont from the first map vertex toward Clinton (x), then inland (d). Class 2 in 0<x<24.632, −5<d<0: 68 returns, median 25.805 m, central 80% 25.71–25.89. Heights relative to this; level deck −0.68.",
+    "method": "Hipped roof above a broad rim. Class 1, 1.9<x<23.7, 2.6<d<31.5. Soft L1, 0.065 m scale; hold out 2 m squares where floor(x/2)+3 floor(d/2) is divisible by 5. Median absolute error on 310 withheld samples 0.107 m; 282 within 0.5 m before adding projections. Refit all 1,542 samples: take the minimum of four lines (intercept, slope pairs for x, x, d, d) and crown. Start the slopes at 39.90 m; crop west skirt around mapped notch.",
+    "perimeter": "Relative to 25.80 m (grade rounded for these checks only). Class 1 or 17, 37–39 m: front (2<x<22, 1<d<2.5) median 38.49 m, n=77; Clinton (23<x<25, 4<d<30) 38.50 m, n=106. Rim offset from map edge, especially on Pierrepont. High clusters modeled as simple caps [x0,d0,x1,d1,top]. West 8 points above 45 m, median 46.525; rear corners 41 above 44 m, median 45.21 and 14 above 43 m, median 44.675. Ridge extension 28 above 47.15 m, median 47.555. Outlines estimated, not part of the error check.",
+    "pierrepont": [
+      4.18,
+      12.18,
+      20.48
+    ],
+    "clinton": [
+      3.22,
+      9.94,
+      15.03,
+      20.11,
+      27.33
+    ]
+  },
+  "caveats": "Two street faces only; the west notch and rear have no window survey. Infer ornament, sash, recess and balcony depths, and simplify the lowest glazing behind traffic, bicycles and shadow. No inscriptions or temporary decoration. Upper corner clipped; locator controls approximate. Wall planes follow map, not the apparent offsets of the stone rim. Laser roof projections are simplified masses."
+}

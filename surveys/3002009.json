@@ -1,0 +1,240 @@
+{
+  "bin": 3002009,
+  "tile": [
+    4824,
+    6161
+  ],
+  "feature": 2418460720,
+  "ring": [
+    [
+      2229,
+      4844
+    ],
+    [
+      2261,
+      4855
+    ],
+    [
+      2279,
+      4805
+    ],
+    [
+      2247,
+      4793
+    ],
+    [
+      2241,
+      4809
+    ],
+    [
+      2245,
+      4811
+    ],
+    [
+      2240,
+      4824
+    ],
+    [
+      2236,
+      4823
+    ]
+  ],
+  "bbl": 3002440013,
+  "address": "185 Montague Street, Brooklyn",
+  "identity": "Address 185 visible on the right portal. Commons names 185 Montague, links Q126728632 and dates the building to 1930, as in the NYC record. The title and caption differ on the historic building name. Way 241846110 on the same lot (90/93% overlap), matched to BIN 3002009, north side of Montague Street.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:National_Title_Guaranty_Building_185_Montague_Street_Brooklyn.jpg",
+      "date": "2013-01-06",
+      "credit": "Beyond My Ken",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        635
+      ],
+      "sha256": "8d2ce088ced7ecedb45dea26b61adf30cbdfd00d1f557b2f52b7950b9c5f47ef",
+      "observed": "Seven ornamented vertical screens below a row of dark sashes. Tall first and fifth, shorter trio above a broad glazed opening and two medium screens above the nested black-and-pale doorway marked 185. Mirrored diagonals, radial fans, upright strips and stepped piers. The photo ends just above the first row of sashes; cars, pedestrians and a lamp obscure parts of the base."
+    }
+  ],
+  "fit": {
+    "frame": "Metres from left edge of 15.315 m frontage, x right, d inward, y above grade. Viewer sidewalk -0.68.",
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "ground": 23.61,
+    "groundSample": "57 class-2 samples at 0<x<15.315 and -6<d<-0.5. Median 23.61, 5th to 95th percentile 23.42–23.732 m.",
+    "roof": "Three narrow steps at the rear, two broad shoulders, a higher eastern rise and a stepped central crown near the street. Zones [x0,x1,d0,d1,training median m,training count,test count,test median absolute error m,count within 0.5 m]. Class 1, hold out (floor(x)+3 floor(d)) mod 5 = 0 after visual zone selection. 48 of 57 within 0.5 m. Tests interior levels only; sparse, mixed peak and rear edges, two strips without holdouts. Height below a peak cannot establish exact massing or symmetry.",
+    "samples": [
+      [
+        4.65,
+        10.8,
+        0.2,
+        0.95,
+        54.025,
+        12,
+        3,
+        0.135,
+        2
+      ],
+      [
+        4.6,
+        10.9,
+        1.3,
+        1.9,
+        58.645,
+        10,
+        0,
+        null,
+        0
+      ],
+      [
+        5.8,
+        9.8,
+        2.3,
+        6.7,
+        60.445,
+        16,
+        10,
+        0.08,
+        8
+      ],
+      [
+        10.2,
+        11,
+        2.15,
+        7.52,
+        62.425,
+        8,
+        3,
+        1.995,
+        1
+      ],
+      [
+        1,
+        3.9,
+        0.15,
+        1.7,
+        45.88,
+        7,
+        0,
+        null,
+        0
+      ],
+      [
+        11.4,
+        14.5,
+        0.15,
+        1.7,
+        45.8,
+        5,
+        2,
+        0.03,
+        2
+      ],
+      [
+        1.3,
+        14.2,
+        17.6,
+        20.8,
+        45.75,
+        35,
+        10,
+        0.05,
+        10
+      ],
+      [
+        1.4,
+        14.4,
+        21.4,
+        22.2,
+        38.41,
+        27,
+        2,
+        0.05,
+        2
+      ],
+      [
+        1.5,
+        14.5,
+        22.4,
+        23.3,
+        31.7,
+        16,
+        5,
+        0.34,
+        3
+      ],
+      [
+        1.5,
+        14.5,
+        23.5,
+        24.2,
+        24.645,
+        24,
+        3,
+        0.045,
+        2
+      ],
+      [
+        3.5,
+        9.5,
+        10.6,
+        16.2,
+        49.16,
+        35,
+        12,
+        0.025,
+        11
+      ],
+      [
+        11.7,
+        14.9,
+        11,
+        14,
+        52.58,
+        7,
+        3,
+        0.03,
+        3
+      ],
+      [
+        12.7,
+        15,
+        7.3,
+        10.8,
+        55.745,
+        4,
+        4,
+        0.065,
+        4
+      ]
+    ],
+    "points": [
+      [
+        0,
+        0,
+        43,
+        672
+      ],
+      [
+        15.315,
+        0,
+        940,
+        648
+      ],
+      [
+        0,
+        9.8,
+        72,
+        111
+      ],
+      [
+        15.315,
+        9.8,
+        920,
+        153
+      ]
+    ],
+    "controls": "Approximate planar controls [x,y,u,v] in metres and pixels, extrapolating both grade corners. Sill band scaled to 9.8 m by width and apparent courses. Upper pilaster axes and corner grades are estimates, not surveyed heights.",
+    "alignment": "Grille heads at approximately (151,118), (282,121), (400,128), (521,136), (634,141), (743,146), (846,150). Reprojected packed geometry on the frontal plane: shifted the first grille axis from x=1.32 to 1.39 m to center the lower shaft. Lintel endpoints at about (286,264) and (509,271) for the glazed bay and (714,369), (892,374) for the portal. No depth correction in this comparison."
+  },
+  "caveats": "Partial entrance study. Only the base through the first row of sashes is photo-fitted. Ornament, relief, portal depths and obscured fittings are approximations. Tenant fascia, logos and lettering omitted. Repetition above the first visible sash row is inferred. The scan informs the stepped silhouette, not the unpictured rear or upper façade detail."
+}

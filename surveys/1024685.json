@@ -1,0 +1,114 @@
+{
+  "bin": 1024685,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 35655770,
+  "ring": [
+    [
+      3030,
+      -10463
+    ],
+    [
+      3071,
+      -10440
+    ],
+    [
+      3104,
+      -10499
+    ],
+    [
+      3063,
+      -10522
+    ]
+  ],
+  "bbl": "1010140025",
+  "address": "209 West 42nd Street, Manhattan",
+  "identity": "209 W 42 ST, BIN 1024685, BBL 1010140025. The name in the Commons file matches the facade lettering and the city theatre record (Theater vs Theatre). The tile places the corresponding POI and house number 209 together at [3063,−10474] inside the matched ring; only this part of the grouped feature faces West 42nd at this address. Width 21.28 m. Divided stairs face the street; rising returns at the left and a projection near the cornice agree with the photographed elevation.",
+  "sources": [
+    {
+      "date": "2019-07-15",
+      "credit": "Ajay Suresh",
+      "license": "CC BY 2.0",
+      "size": [
+        960,
+        960
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:New_Victory_Theater_(48296064687).jpg",
+      "sha256": "36c3ba75d95b5841fbdde51014b65a9d388cf919da9335482470a763d4ce2d58",
+      "observed": "Nine high openings: four round-headed lights on each side of a tall central framed window in a wreath. A dark coffered cornice projects above the pale masonry. Six small rectangular sash below the upper belt including a close middle pair, then four oculi. Two lower windows with triangular hoods flank double sets of elevated glazed doors and a carved pediment. Twin flights rise inward over the dark base to a landing with grouped globe lamps. Beneath it are three gated bays. People and a car mask the stair feet."
+    }
+  ],
+  "fit": {
+    "scope": "West 42nd Street elevation only. x from street left in metres, y above sidewalk, z toward camera. Simplified adjoining walls.",
+    "projection": {
+      "method": "Nearly frontal, straight verticals; approximate projection u = 530 + 30.96(x−10.638)/(1−z/25), v = 846 − 31(y−1.68)/(1−z/25), in 960 px square. Span and grade anchor the wall; effective camera distance estimated using projected cornice and stair width.",
+      "upperCentersPx": [
+        247,
+        310,
+        375,
+        439,
+        530,
+        621,
+        686,
+        751,
+        815
+      ],
+      "upperCentersM": [
+        1.5,
+        3.53,
+        5.63,
+        7.7,
+        10.638,
+        13.58,
+        15.68,
+        17.78,
+        19.84
+      ],
+      "overlay": "Photo/model v: base belt 722/723, upper belt 467/468 and 447/447, underside band 345/348. Four oculi near v=589. Lip 265/268. Ground door heads 812/811; canopy bottom 786/788. Top of the unlettered canopy is about seven pixels below the bright display edge. The outer corners and low steps fit less closely; perspective correction unknown."
+    },
+    "roof": {
+      "source": "USGS NY_NewYorkCity EPT levels 0–8",
+      "grade": "Median 16.275 m on 46 class 2 returns with x from 1 to 20.28, z from 1 to 6 m. Use 16.28 m. The left and right 5 m end samples differ by 0.2 m; viewer pavement level.",
+      "coverage": "Useful scan concentrated at street left, 1 < x < 9.5. Right half largely missing in the high-rise canyon. All dimensions across that gap extrapolated, including the extent of a transverse high strip. Tall neighboring roofs excluded.",
+      "plate": "Class 1, strips below shown as [depth start, depth end, n, median absolute elevation, median absolute deviation, n within 0.5 m]. The middle includes mixed heights. Class 17 returns include much lower points there; median 32.20 m on 184. Use 18.82 m above datum for both low strips, 21.11 for first raised band (37.39 absolute across all 35 returns) and 21.19 for back. No independent holdout.",
+      "strips": [
+        [
+          1.5,
+          4,
+          31,
+          35.1,
+          0.08,
+          25
+        ],
+        [
+          4,
+          6,
+          25,
+          37.37,
+          0.1,
+          19
+        ],
+        [
+          6,
+          20.3,
+          189,
+          35.1,
+          0.07,
+          133
+        ],
+        [
+          20.7,
+          27.6,
+          85,
+          37.47,
+          0.05,
+          84
+        ]
+      ],
+      "projections": "Front lip: 14 returns at x 1–9.5, z 0.45–1.55, h > 34 m absolute, median 35.6. Landing: 38 at x 6.5–10, z 1.5–3.75, 18.9 < h < 20.5, median 19.65. Stair evidence at z 1.5–3 and 16.9 < h < 21: median 17.71, 18.30, 19.04 across successive metre strips starting x=3, counts 9,12,12."
+    }
+  },
+  "caveats": "2019 view, not current condition. Commons upload July 17 follows capture July 15. Inscribed year appears to be 1900, city record reports 1903; neither adopted as a construction date. No branding, marquee lettering, advertising, rooftop signs or ornamental text reproduced. Carving, wreath, gate design and globe fittings simplified. Eighteen risers per flight interpret the slope, not an observed count. Unseen roof areas, canopy depth, colors, trim and lamp placement estimated. No neighboring architecture modeled."
+}

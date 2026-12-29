@@ -363,42 +363,78 @@ import house5086916 from '../surveys/5086916.json' with { type: 'json' }
 import house5095191 from '../surveys/5095191.json' with { type: 'json' }
 import house5113291 from '../surveys/5113291.json' with { type: 'json' }
 import house5161873 from '../surveys/5161873.json' with { type: 'json' }
+import house1000061 from '../surveys/1000061.json' with { type: 'json' }
+import house1000812 from '../surveys/1000812.json' with { type: 'json' }
+import house1000829 from '../surveys/1000829.json' with { type: 'json' }
+import house1000835 from '../surveys/1000835.json' with { type: 'json' }
+import house1000859 from '../surveys/1000859.json' with { type: 'json' }
+import house1001009 from '../surveys/1001009.json' with { type: 'json' }
+import house1001012 from '../surveys/1001012.json' with { type: 'json' }
+import house1001064 from '../surveys/1001064.json' with { type: 'json' }
 import house1001235 from '../surveys/1001235.json' with { type: 'json' }
 import house1001355 from '../surveys/1001355.json' with { type: 'json' }
+import house1001422 from '../surveys/1001422.json' with { type: 'json' }
+import house1001591 from '../surveys/1001591.json' with { type: 'json' }
+import house1001678 from '../surveys/1001678.json' with { type: 'json' }
+import house1001885 from '../surveys/1001885.json' with { type: 'json' }
+import house1001967 from '../surveys/1001967.json' with { type: 'json' }
 import house1003224 from '../surveys/1003224.json' with { type: 'json' }
 import house1004263 from '../surveys/1004263.json' with { type: 'json' }
+import house1004784 from '../surveys/1004784.json' with { type: 'json' }
+import house1006311 from '../surveys/1006311.json' with { type: 'json' }
+import house1006952 from '../surveys/1006952.json' with { type: 'json' }
 import house1007941 from '../surveys/1007941.json' with { type: 'json' }
 import house1008240 from '../surveys/1008240.json' with { type: 'json' }
+import house1008454 from '../surveys/1008454.json' with { type: 'json' }
 import house1008491 from '../surveys/1008491.json' with { type: 'json' }
 import house1008662 from '../surveys/1008662.json' with { type: 'json' }
 import house1008774 from '../surveys/1008774.json' with { type: 'json' }
 import house1008823 from '../surveys/1008823.json' with { type: 'json' }
 import house1008831 from '../surveys/1008831.json' with { type: 'json' }
+import house1008847 from '../surveys/1008847.json' with { type: 'json' }
 import house1009722 from '../surveys/1009722.json' with { type: 'json' }
 import house1010699 from '../surveys/1010699.json' with { type: 'json' }
+import house1011151 from '../surveys/1011151.json' with { type: 'json' }
+import house1011691 from '../surveys/1011691.json' with { type: 'json' }
 import house1014235 from '../surveys/1014235.json' with { type: 'json' }
 import house1015150 from '../surveys/1015150.json' with { type: 'json' }
 import house1015316 from '../surveys/1015316.json' with { type: 'json' }
 import house1015530 from '../surveys/1015530.json' with { type: 'json' }
+import house1015575 from '../surveys/1015575.json' with { type: 'json' }
 import house1015650 from '../surveys/1015650.json' with { type: 'json' }
 import house1015900 from '../surveys/1015900.json' with { type: 'json' }
 import house1016041 from '../surveys/1016041.json' with { type: 'json' }
+import house1016055 from '../surveys/1016055.json' with { type: 'json' }
 import house1016064 from '../surveys/1016064.json' with { type: 'json' }
 import house1016240 from '../surveys/1016240.json' with { type: 'json' }
 import house1016921 from '../surveys/1016921.json' with { type: 'json' }
 import house1016926 from '../surveys/1016926.json' with { type: 'json' }
 import house1017839 from '../surveys/1017839.json' with { type: 'json' }
+import house1018039 from '../surveys/1018039.json' with { type: 'json' }
 import house1019118 from '../surveys/1019118.json' with { type: 'json' }
 import house1020079 from '../surveys/1020079.json' with { type: 'json' }
 import house1020152 from '../surveys/1020152.json' with { type: 'json' }
 import house1022679 from '../surveys/1022679.json' with { type: 'json' }
+import house1024651 from '../surveys/1024651.json' with { type: 'json' }
+import house1024685 from '../surveys/1024685.json' with { type: 'json' }
 import house1024708 from '../surveys/1024708.json' with { type: 'json' }
+import house1024709 from '../surveys/1024709.json' with { type: 'json' }
 import house1024712 from '../surveys/1024712.json' with { type: 'json' }
 import house1024715 from '../surveys/1024715.json' with { type: 'json' }
+import house1024717 from '../surveys/1024717.json' with { type: 'json' }
+import house1024728 from '../surveys/1024728.json' with { type: 'json' }
+import house1024739 from '../surveys/1024739.json' with { type: 'json' }
+import house1024753 from '../surveys/1024753.json' with { type: 'json' }
+import house1024755 from '../surveys/1024755.json' with { type: 'json' }
 import house1024762 from '../surveys/1024762.json' with { type: 'json' }
+import house1024772 from '../surveys/1024772.json' with { type: 'json' }
+import house1024783 from '../surveys/1024783.json' with { type: 'json' }
 import house1024792 from '../surveys/1024792.json' with { type: 'json' }
+import house1024793 from '../surveys/1024793.json' with { type: 'json' }
+import house1024820 from '../surveys/1024820.json' with { type: 'json' }
 import house1025009 from '../surveys/1025009.json' with { type: 'json' }
 import house1030262 from '../surveys/1030262.json' with { type: 'json' }
+import house1031141 from '../surveys/1031141.json' with { type: 'json' }
 import house1031230 from '../surveys/1031230.json' with { type: 'json' }
 import house1031370 from '../surveys/1031370.json' with { type: 'json' }
 import house1031371 from '../surveys/1031371.json' with { type: 'json' }
@@ -406,18 +442,27 @@ import house1031645 from '../surveys/1031645.json' with { type: 'json' }
 import house1032193 from '../surveys/1032193.json' with { type: 'json' }
 import house1033195 from '../surveys/1033195.json' with { type: 'json' }
 import house1033308 from '../surveys/1033308.json' with { type: 'json' }
+import house1033929 from '../surveys/1033929.json' with { type: 'json' }
+import house1033933 from '../surveys/1033933.json' with { type: 'json' }
+import house1034200 from '../surveys/1034200.json' with { type: 'json' }
 import house1034213 from '../surveys/1034213.json' with { type: 'json' }
 import house1034223 from '../surveys/1034223.json' with { type: 'json' }
+import house1034531 from '../surveys/1034531.json' with { type: 'json' }
+import house1035420 from '../surveys/1035420.json' with { type: 'json' }
 import house1035460 from '../surveys/1035460.json' with { type: 'json' }
 import house1035710 from '../surveys/1035710.json' with { type: 'json' }
 import house1038032 from '../surveys/1038032.json' with { type: 'json' }
 import house1038659 from '../surveys/1038659.json' with { type: 'json' }
+import house1039660 from '../surveys/1039660.json' with { type: 'json' }
 import house1043977 from '../surveys/1043977.json' with { type: 'json' }
 import house1043992 from '../surveys/1043992.json' with { type: 'json' }
+import house1046926 from '../surveys/1046926.json' with { type: 'json' }
 import house1046977 from '../surveys/1046977.json' with { type: 'json' }
 import house1046984 from '../surveys/1046984.json' with { type: 'json' }
 import house1047074 from '../surveys/1047074.json' with { type: 'json' }
 import house1047101 from '../surveys/1047101.json' with { type: 'json' }
+import house1047486 from '../surveys/1047486.json' with { type: 'json' }
+import house1047509 from '../surveys/1047509.json' with { type: 'json' }
 import house1047595 from '../surveys/1047595.json' with { type: 'json' }
 import house1048792 from '../surveys/1048792.json' with { type: 'json' }
 import house1051394 from '../surveys/1051394.json' with { type: 'json' }
@@ -432,38 +477,84 @@ import house1057187 from '../surveys/1057187.json' with { type: 'json' }
 import house1057188 from '../surveys/1057188.json' with { type: 'json' }
 import house1057312 from '../surveys/1057312.json' with { type: 'json' }
 import house1057331 from '../surveys/1057331.json' with { type: 'json' }
+import house1057372 from '../surveys/1057372.json' with { type: 'json' }
+import house1058250 from '../surveys/1058250.json' with { type: 'json' }
 import house1058276 from '../surveys/1058276.json' with { type: 'json' }
 import house1059332 from '../surveys/1059332.json' with { type: 'json' }
+import house1059835 from '../surveys/1059835.json' with { type: 'json' }
 import house1063096 from '../surveys/1063096.json' with { type: 'json' }
+import house1063381 from '../surveys/1063381.json' with { type: 'json' }
+import house1063403 from '../surveys/1063403.json' with { type: 'json' }
 import house1066992 from '../surveys/1066992.json' with { type: 'json' }
+import house1076254 from '../surveys/1076254.json' with { type: 'json' }
 import house1076316 from '../surveys/1076316.json' with { type: 'json' }
+import house1078701 from '../surveys/1078701.json' with { type: 'json' }
 import house1080669 from '../surveys/1080669.json' with { type: 'json' }
 import house1080677 from '../surveys/1080677.json' with { type: 'json' }
 import house1080841 from '../surveys/1080841.json' with { type: 'json' }
+import house1080842 from '../surveys/1080842.json' with { type: 'json' }
+import house1081578 from '../surveys/1081578.json' with { type: 'json' }
+import house1081602 from '../surveys/1081602.json' with { type: 'json' }
 import house1082351 from '../surveys/1082351.json' with { type: 'json' }
+import house1082757 from '../surveys/1082757.json' with { type: 'json' }
 import house1084464 from '../surveys/1084464.json' with { type: 'json' }
+import house1086188 from '../surveys/1086188.json' with { type: 'json' }
 import house1087066 from '../surveys/1087066.json' with { type: 'json' }
 import house1087728 from '../surveys/1087728.json' with { type: 'json' }
+import house1087756 from '../surveys/1087756.json' with { type: 'json' }
+import house1088405 from '../surveys/1088405.json' with { type: 'json' }
+import house1088447 from '../surveys/1088447.json' with { type: 'json' }
+import house1088760 from '../surveys/1088760.json' with { type: 'json' }
 import house1089271 from '../surveys/1089271.json' with { type: 'json' }
+import house2000677 from '../surveys/2000677.json' with { type: 'json' }
 import house2002459 from '../surveys/2002459.json' with { type: 'json' }
+import house2003313 from '../surveys/2003313.json' with { type: 'json' }
+import house2018226 from '../surveys/2018226.json' with { type: 'json' }
 import house2097032 from '../surveys/2097032.json' with { type: 'json' }
 import house2102052 from '../surveys/2102052.json' with { type: 'json' }
 import house3000256 from '../surveys/3000256.json' with { type: 'json' }
+import house3000350 from '../surveys/3000350.json' with { type: 'json' }
+import house3001915 from '../surveys/3001915.json' with { type: 'json' }
+import house3002009 from '../surveys/3002009.json' with { type: 'json' }
 import house3002076 from '../surveys/3002076.json' with { type: 'json' }
+import house3002558 from '../surveys/3002558.json' with { type: 'json' }
+import house3008877 from '../surveys/3008877.json' with { type: 'json' }
+import house3020373 from '../surveys/3020373.json' with { type: 'json' }
+import house3024627 from '../surveys/3024627.json' with { type: 'json' }
+import house3029628 from '../surveys/3029628.json' with { type: 'json' }
+import house3029665 from '../surveys/3029665.json' with { type: 'json' }
 import house3029670 from '../surveys/3029670.json' with { type: 'json' }
+import house3029748 from '../surveys/3029748.json' with { type: 'json' }
 import house3052609 from '../surveys/3052609.json' with { type: 'json' }
 import house3053009 from '../surveys/3053009.json' with { type: 'json' }
 import house3053020 from '../surveys/3053020.json' with { type: 'json' }
+import house3056953 from '../surveys/3056953.json' with { type: 'json' }
 import house3059154 from '../surveys/3059154.json' with { type: 'json' }
+import house3064408 from '../surveys/3064408.json' with { type: 'json' }
 import house3116871 from '../surveys/3116871.json' with { type: 'json' }
+import house3117845 from '../surveys/3117845.json' with { type: 'json' }
 import house3124536 from '../surveys/3124536.json' with { type: 'json' }
 import house3146153 from '../surveys/3146153.json' with { type: 'json' }
+import house3247005 from '../surveys/3247005.json' with { type: 'json' }
 import house3259310 from '../surveys/3259310.json' with { type: 'json' }
 import house3335288 from '../surveys/3335288.json' with { type: 'json' }
+import house3335867 from '../surveys/3335867.json' with { type: 'json' }
 import house3339260 from '../surveys/3339260.json' with { type: 'json' }
+import house4000465 from '../surveys/4000465.json' with { type: 'json' }
+import house4000698 from '../surveys/4000698.json' with { type: 'json' }
+import house4001353 from '../surveys/4001353.json' with { type: 'json' }
 import house4147452 from '../surveys/4147452.json' with { type: 'json' }
 import house4208869 from '../surveys/4208869.json' with { type: 'json' }
 import house4210048 from '../surveys/4210048.json' with { type: 'json' }
+import house4215624 from '../surveys/4215624.json' with { type: 'json' }
+import house4437132 from '../surveys/4437132.json' with { type: 'json' }
+import house4438077 from '../surveys/4438077.json' with { type: 'json' }
+import house4442434 from '../surveys/4442434.json' with { type: 'json' }
+import house4448767 from '../surveys/4448767.json' with { type: 'json' }
+import house4458851 from '../surveys/4458851.json' with { type: 'json' }
+import house4464056 from '../surveys/4464056.json' with { type: 'json' }
+import house4538714 from '../surveys/4538714.json' with { type: 'json' }
+import house4539849 from '../surveys/4539849.json' with { type: 'json' }
 import house5000063 from '../surveys/5000063.json' with { type: 'json' }
 import house3002221 from '../surveys/3002221.json' with { type: 'json' }
 import house3002327 from '../surveys/3002327.json' with { type: 'json' }
@@ -840,42 +931,78 @@ const sites = new Map([
   [house5095191, 'bin-5095191'],
   [house5113291, 'bin-5113291'],
   [house5161873, 'bin-5161873'],
+  [house1000061, 'bin-1000061'],
+  [house1000812, 'bin-1000812'],
+  [house1000829, 'bin-1000829'],
+  [house1000835, 'bin-1000835'],
+  [house1000859, 'bin-1000859'],
+  [house1001009, 'bin-1001009'],
+  [house1001012, 'bin-1001012'],
+  [house1001064, 'bin-1001064'],
   [house1001235, 'bin-1001235'],
   [house1001355, 'bin-1001355'],
+  [house1001422, 'bin-1001422'],
+  [house1001591, 'bin-1001591'],
+  [house1001678, 'bin-1001678'],
+  [house1001885, 'bin-1001885'],
+  [house1001967, 'bin-1001967'],
   [house1003224, 'bin-1003224'],
   [house1004263, 'bin-1004263'],
+  [house1004784, 'bin-1004784'],
+  [house1006311, 'bin-1006311'],
+  [house1006952, 'bin-1006952'],
   [house1007941, 'bin-1007941'],
   [house1008240, 'bin-1008240'],
+  [house1008454, 'bin-1008454'],
   [house1008491, 'bin-1008491'],
   [house1008662, 'bin-1008662'],
   [house1008774, 'bin-1008774'],
   [house1008823, 'bin-1008823'],
   [house1008831, 'bin-1008831'],
+  [house1008847, 'bin-1008847'],
   [house1009722, 'bin-1009722'],
   [house1010699, 'bin-1010699'],
+  [house1011151, 'bin-1011151'],
+  [house1011691, 'bin-1011691'],
   [house1014235, 'bin-1014235'],
   [house1015150, 'bin-1015150'],
   [house1015316, 'bin-1015316'],
   [house1015530, 'bin-1015530'],
+  [house1015575, 'bin-1015575'],
   [house1015650, 'bin-1015650'],
   [house1015900, 'bin-1015900'],
   [house1016041, 'bin-1016041'],
+  [house1016055, 'bin-1016055'],
   [house1016064, 'bin-1016064'],
   [house1016240, 'bin-1016240'],
   [house1016921, 'bin-1016921'],
   [house1016926, 'bin-1016926'],
   [house1017839, 'bin-1017839'],
+  [house1018039, 'bin-1018039'],
   [house1019118, 'bin-1019118'],
   [house1020079, 'bin-1020079'],
   [house1020152, 'bin-1020152'],
   [house1022679, 'bin-1022679'],
+  [house1024651, 'bin-1024651'],
+  [house1024685, 'bin-1024685'],
   [house1024708, 'bin-1024708'],
+  [house1024709, 'bin-1024709'],
   [house1024712, 'bin-1024712'],
   [house1024715, 'bin-1024715'],
+  [house1024717, 'bin-1024717'],
+  [house1024728, 'bin-1024728'],
+  [house1024739, 'bin-1024739'],
+  [house1024753, 'bin-1024753'],
+  [house1024755, 'bin-1024755'],
   [house1024762, 'bin-1024762'],
+  [house1024772, 'bin-1024772'],
+  [house1024783, 'bin-1024783'],
   [house1024792, 'bin-1024792'],
+  [house1024793, 'bin-1024793'],
+  [house1024820, 'bin-1024820'],
   [house1025009, 'bin-1025009'],
   [house1030262, 'bin-1030262'],
+  [house1031141, 'bin-1031141'],
   [house1031230, 'bin-1031230'],
   [house1031370, 'bin-1031370'],
   [house1031371, 'bin-1031371'],
@@ -883,18 +1010,27 @@ const sites = new Map([
   [house1032193, 'bin-1032193'],
   [house1033195, 'bin-1033195'],
   [house1033308, 'bin-1033308'],
+  [house1033929, 'bin-1033929'],
+  [house1033933, 'bin-1033933'],
+  [house1034200, 'bin-1034200'],
   [house1034213, 'bin-1034213'],
   [house1034223, 'bin-1034223'],
+  [house1034531, 'bin-1034531'],
+  [house1035420, 'bin-1035420'],
   [house1035460, 'bin-1035460'],
   [house1035710, 'bin-1035710'],
   [house1038032, 'bin-1038032'],
   [house1038659, 'bin-1038659'],
+  [house1039660, 'bin-1039660'],
   [house1043977, 'bin-1043977'],
   [house1043992, 'bin-1043992'],
+  [house1046926, 'bin-1046926'],
   [house1046977, 'bin-1046977'],
   [house1046984, 'bin-1046984'],
   [house1047074, 'bin-1047074'],
   [house1047101, 'bin-1047101'],
+  [house1047486, 'bin-1047486'],
+  [house1047509, 'bin-1047509'],
   [house1047595, 'bin-1047595'],
   [house1048792, 'bin-1048792'],
   [house1051394, 'bin-1051394'],
@@ -909,38 +1045,84 @@ const sites = new Map([
   [house1057188, 'bin-1057188'],
   [house1057312, 'bin-1057312'],
   [house1057331, 'bin-1057331'],
+  [house1057372, 'bin-1057372'],
+  [house1058250, 'bin-1058250'],
   [house1058276, 'bin-1058276'],
   [house1059332, 'bin-1059332'],
+  [house1059835, 'bin-1059835'],
   [house1063096, 'bin-1063096'],
+  [house1063381, 'bin-1063381'],
+  [house1063403, 'bin-1063403'],
   [house1066992, 'bin-1066992'],
+  [house1076254, 'bin-1076254'],
   [house1076316, 'bin-1076316'],
+  [house1078701, 'bin-1078701'],
   [house1080669, 'bin-1080669'],
   [house1080677, 'bin-1080677'],
   [house1080841, 'bin-1080841'],
+  [house1080842, 'bin-1080842'],
+  [house1081578, 'bin-1081578'],
+  [house1081602, 'bin-1081602'],
   [house1082351, 'bin-1082351'],
+  [house1082757, 'bin-1082757'],
   [house1084464, 'bin-1084464'],
+  [house1086188, 'bin-1086188'],
   [house1087066, 'bin-1087066'],
   [house1087728, 'bin-1087728'],
+  [house1087756, 'bin-1087756'],
+  [house1088405, 'bin-1088405'],
+  [house1088447, 'bin-1088447'],
+  [house1088760, 'bin-1088760'],
   [house1089271, 'bin-1089271'],
+  [house2000677, 'bin-2000677'],
   [house2002459, 'bin-2002459'],
+  [house2003313, 'bin-2003313'],
+  [house2018226, 'bin-2018226'],
   [house2097032, 'bin-2097032'],
   [house2102052, 'bin-2102052'],
   [house3000256, 'bin-3000256'],
+  [house3000350, 'bin-3000350'],
+  [house3001915, 'bin-3001915'],
+  [house3002009, 'bin-3002009'],
   [house3002076, 'bin-3002076'],
+  [house3002558, 'bin-3002558'],
+  [house3008877, 'bin-3008877'],
+  [house3020373, 'bin-3020373'],
+  [house3024627, 'bin-3024627'],
+  [house3029628, 'bin-3029628'],
+  [house3029665, 'bin-3029665'],
   [house3029670, 'bin-3029670'],
+  [house3029748, 'bin-3029748'],
   [house3052609, 'bin-3052609'],
   [house3053009, 'bin-3053009'],
   [house3053020, 'bin-3053020'],
+  [house3056953, 'bin-3056953'],
   [house3059154, 'bin-3059154'],
+  [house3064408, 'bin-3064408'],
   [house3116871, 'bin-3116871'],
+  [house3117845, 'bin-3117845'],
   [house3124536, 'bin-3124536'],
   [house3146153, 'bin-3146153'],
+  [house3247005, 'bin-3247005'],
   [house3259310, 'bin-3259310'],
   [house3335288, 'bin-3335288'],
+  [house3335867, 'bin-3335867'],
   [house3339260, 'bin-3339260'],
+  [house4000465, 'bin-4000465'],
+  [house4000698, 'bin-4000698'],
+  [house4001353, 'bin-4001353'],
   [house4147452, 'bin-4147452'],
   [house4208869, 'bin-4208869'],
   [house4210048, 'bin-4210048'],
+  [house4215624, 'bin-4215624'],
+  [house4437132, 'bin-4437132'],
+  [house4438077, 'bin-4438077'],
+  [house4442434, 'bin-4442434'],
+  [house4448767, 'bin-4448767'],
+  [house4458851, 'bin-4458851'],
+  [house4464056, 'bin-4464056'],
+  [house4538714, 'bin-4538714'],
+  [house4539849, 'bin-4539849'],
   [house5000063, 'bin-5000063'],
   [house3002221, 'chauncey'],
   [house3002327, 'joralemon-58'],

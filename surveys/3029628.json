@@ -1,0 +1,253 @@
+{
+  "bin": 3029628,
+  "tile": [
+    4825,
+    6162
+  ],
+  "feature": 2418371210,
+  "ring": [
+    [
+      7325,
+      10205
+    ],
+    [
+      7378,
+      10227
+    ],
+    [
+      7384,
+      10204
+    ],
+    [
+      7373,
+      10201
+    ],
+    [
+      7378,
+      10183
+    ],
+    [
+      7422,
+      10195
+    ],
+    [
+      7418,
+      10211
+    ],
+    [
+      7405,
+      10208
+    ],
+    [
+      7397,
+      10236
+    ],
+    [
+      7450,
+      10256
+    ],
+    [
+      7456,
+      10232
+    ],
+    [
+      7447,
+      10229
+    ],
+    [
+      7462,
+      10171
+    ],
+    [
+      7473,
+      10174
+    ],
+    [
+      7479,
+      10149
+    ],
+    [
+      7423,
+      10134
+    ],
+    [
+      7419,
+      10150
+    ],
+    [
+      7432,
+      10154
+    ],
+    [
+      7428,
+      10169
+    ],
+    [
+      7385,
+      10158
+    ],
+    [
+      7389,
+      10142
+    ],
+    [
+      7402,
+      10146
+    ],
+    [
+      7407,
+      10129
+    ],
+    [
+      7350,
+      10114
+    ],
+    [
+      7343,
+      10138
+    ],
+    [
+      7354,
+      10141
+    ],
+    [
+      7343,
+      10184
+    ],
+    [
+      7332,
+      10181
+    ]
+  ],
+  "bbl": "3011790047",
+  "address": "135 Eastern Parkway, Brooklyn",
+  "identity": "Commons identifies 135 Eastern Parkway. The tile has number 135 at [7429,10190] inside this footprint between numbers 125 and 159. OSM way 241837121 matches BIN 3029628, BBL 3011790047, with roughly 94–95% outline overlap. City entry lists 1926, 52.2 m, no number. The two broad fronts face Eastern Parkway Service Road; the left return, deep open court and lower adjoining buildings on both ends match the photograph.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Turner_Towers_(3),_135_Eastern_Parkway,_Prospect_Heights,_Brooklyn.jpg",
+      "credit": "Deansfa",
+      "date": "2021-06-13",
+      "license": "CC BY-SA 4.0",
+      "sha256": "c1fdd5a55b58cbe7c9ed1d1601453e48388482424725661525dda819e7748231",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Oblique view across the parkway from the right. Two pale tan wings above a banded stone base. Fifteen tiers including the base; outer window pairs flank seven single axes. At right, sculpted frieze and tall frames unite two rows above the base, then alternate hoods on the next row. Similar tall surrounds, triangular caps and alternating dark blocks near the roof. Three vertical window lines on the left court return. Wine-colored rounded canopy in the gap, entrance hidden. Traffic, trees and poles obscure the base."
+    }
+  ],
+  "fit": {
+    "frame": "Origin ring[0], x toward ring[1] on west front, d inland perpendicular, metres. The east front uses its own edge ring[8]–[9]. Heights relative to pooled frontage grade at model deck −0.68.",
+    "ground": "262 class 2 returns at x=0–61.10, d=−6 to −1 give median 50.365 m, p10–90 49.63–50.95 m. Local grade drops from 51.01 in the first 5 m to 49.58 at x=55–60.",
+    "laser": "USGS NY_NewYorkCity EPT levels 0–8, classes 1 or 17. Each sample is [left, right, near, far, count, median above grade, median absolute deviation, count within 0.5 m]. Half-open rectangles; descriptive in-sample checks, not independent validation.",
+    "samples": [
+      [
+        10,
+        24,
+        0.4,
+        3.1,
+        38,
+        46.36,
+        0.05,
+        38
+      ],
+      [
+        37,
+        58,
+        0.45,
+        3,
+        51,
+        46.34,
+        0.05,
+        49
+      ],
+      [
+        2,
+        22,
+        5,
+        8,
+        37,
+        49.58,
+        0.06,
+        36
+      ],
+      [
+        37,
+        58,
+        5,
+        8,
+        54,
+        49.51,
+        0.05,
+        41
+      ],
+      [
+        6,
+        17,
+        9,
+        15,
+        42,
+        49.58,
+        0.05,
+        42
+      ],
+      [
+        41,
+        53,
+        12,
+        19,
+        73,
+        49.51,
+        0.05,
+        54
+      ],
+      [
+        0,
+        15,
+        34,
+        41,
+        118,
+        46.4,
+        0.06,
+        102
+      ],
+      [
+        35,
+        50,
+        41,
+        46,
+        79,
+        46.36,
+        0.04,
+        79
+      ],
+      [
+        19,
+        37,
+        22,
+        27,
+        79,
+        49.73,
+        0.11,
+        53
+      ],
+      [
+        28,
+        30,
+        10,
+        17,
+        31,
+        3.14,
+        0.08,
+        30
+      ]
+    ],
+    "massing": "46.36 m main decks with 49.56 m raised areas behind the fronts and across the court connector. Returns above 51.8 m separately clustered in four boxes [left,right,near,far,n,median]: [7,11,18,31,30,52.93], [10.5,13.3,30.5,34,8,52.98], [44,47.5,24,37,29,52.92], [25.5,29.9,23,28.2,20,54.55]. Higher fixtures simplified to capped volumes. Returns near 3.14 in the entrance court support a canopy; its curve, width, supports and connection to walk are inferred.",
+    "photoPixels": "500 × 667, top-left origin. West coping [70,231] to [174,171], return to [219,210]. East coping [222,142] to [416,36]. East top row approximate centers x=241,262,278,292,310,327,344,360,392 counting pairs once. Upper west return centers [182,202], [197,213], [210,224]. Right lower paired sill near [433,431].",
+    "projection": "Approximate pinhole in (x,height,−d), eye [70.659,1.854,40.118], world-to-view extrinsic yxz [−38.124,−18.687,0.683] degrees, facing −z; focal length 481.13 px, centered principal point. Fit coping corners and estimated feet of both fronts; control residuals up to 7 px. Rectification suggests ~3.04 m between rows. On comparing reprojected packed triangles, reduced interval to 3.025 and moved return axes from 2.10/5.32/8.56 m to 1.73/5.24/8.63 m along the return."
+  },
+  "caveats": [
+    "Partial 2021 elevation reading. Less visible left wing uses the right wing spacing scaled to fit. Ground windows behind trees, exact decorative patterns and canopy supports are estimates. No reconstruction of the concealed doorway, other courtyard elevations or rear windows.",
+    "Flat game sidewalk omits roughly 1.5 m of street fall. Raised roof outlines and equipment shapes approximate; canopy continuity through unsampled gap assumed."
+  ]
+}

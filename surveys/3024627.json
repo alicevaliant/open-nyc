@@ -1,0 +1,226 @@
+{
+  "bin": 3024627,
+  "tile": [
+    4825,
+    6162
+  ],
+  "feature": 2504412130,
+  "ring": [
+    [
+      6086,
+      10082
+    ],
+    [
+      6090,
+      10080
+    ],
+    [
+      6067,
+      10037
+    ],
+    [
+      6049,
+      9991
+    ],
+    [
+      6041,
+      9987
+    ],
+    [
+      6030,
+      10010
+    ],
+    [
+      6034,
+      10017
+    ],
+    [
+      6038,
+      10019
+    ],
+    [
+      6032,
+      10031
+    ],
+    [
+      6029,
+      10030
+    ],
+    [
+      6027,
+      10034
+    ],
+    [
+      6019,
+      10030
+    ],
+    [
+      6012,
+      10045
+    ]
+  ],
+  "bbl": 3010640024,
+  "address": "47 Plaza Street West, Brooklyn",
+  "identity": "Commons identifies 47 Plaza Street West looking northwest. The city outline (1928; no address field) and the matched way 250441213 share an unusual narrow nose between a straight flank and a bending Plaza Street wall. The 2.02 m tip faces southeast; the photo shows its one-light stack and the long right return, consistent with that corner. Address from the caption, not the city footprint.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:47_Plaza_Street.jpg",
+      "credit": "Kentgordis",
+      "date": "2008-03-23",
+      "license": "Public domain (released by the photographer)",
+      "sha256": "a6d005de3bb0a45200b738296cb6bb027d6605f9d02a063d689fbefbcdd092da",
+      "size": [
+        432,
+        576
+      ],
+      "observed": "Dark brick flanks, pale vertical edging and staggered blocks on the one-bay prow. Tall arched lights with projecting bases on the right. Strong ledges above, a stack of sash windows, short and long projecting balconies, pale boxes under several windows and another balcony just below the crown. Tree covers foot of prow; right return compressed.",
+      "reading": "Approximate pinhole fit to prow, floor cadence, bands and far edge. Frame: x from first to second vertex, d inward. Camera [x,d,h]=[9.591,-14.571,0.80] m, focal length 446.5 px, principal point [216,288]. Yaw -0.44629 rad from d toward x, pitch up 0.66789 rad, clockwise image roll 0.02177 rad. Not the Commons map pin or a surveyed eye height.",
+      "checkPx": [
+        [
+          164,
+          480
+        ],
+        [
+          186,
+          424
+        ],
+        [
+          172,
+          390
+        ],
+        [
+          189,
+          348
+        ],
+        [
+          176,
+          318
+        ],
+        [
+          195,
+          283
+        ],
+        [
+          181,
+          262
+        ],
+        [
+          196,
+          235
+        ],
+        [
+          185,
+          217
+        ],
+        [
+          199,
+          193
+        ],
+        [
+          217,
+          413
+        ],
+        [
+          250,
+          447
+        ],
+        [
+          263,
+          461
+        ],
+        [
+          282,
+          479
+        ]
+      ],
+      "projection": "Opening lower left then upper right from the first tall arched light up five rows on the nose, then the first four arch heads on the right. Packed projection within 4.1 px of those 14 marks after raising the tall sill and refining the lower heads. Internal fit only; the distal parapet and far bays have larger discrepancies."
+    }
+  ],
+  "fit": {
+    "main": 45.44,
+    "setback": 49.01,
+    "peak": 59.76,
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. Class 2 median 41.46 m, 13 returns from 0–22.07 m along first Plaza flank with 0.7–5 m outward offset. Street drops away from apex: 11 returns 0–4 m along the opposite, straight edge and 0.5–6 m outside have median 39.82 m. Viewer uses one grade.",
+    "validation": "x metres from last ring vertex toward first, d inward. Class 1 only, zones [part,x0,x1,d0,d1,training,test,median absolute error m,within 0.5 m]. Hold out floor(2x) mod 5 = 0 against training median, then refit all. Weak utility block sample and mixed roof clutter. Narrow nose parapet up to 47.04–47.18 m, sparse.",
+    "zones": [
+      [
+        "edge",
+        1,
+        36,
+        1,
+        2.7,
+        122,
+        25,
+        0.04,
+        25
+      ],
+      [
+        "wing",
+        1,
+        5,
+        21,
+        27,
+        47,
+        6,
+        0.03,
+        6
+      ],
+      [
+        "setback",
+        13,
+        24,
+        3.4,
+        10,
+        153,
+        30,
+        0.055,
+        27
+      ],
+      [
+        "setback north",
+        8,
+        15,
+        14.7,
+        18,
+        48,
+        6,
+        0.03,
+        6
+      ],
+      [
+        "peak",
+        5.3,
+        10.8,
+        4.3,
+        9,
+        15,
+        6,
+        0.03,
+        6
+      ],
+      [
+        "utility",
+        10.5,
+        13.2,
+        9,
+        11.5,
+        9,
+        2,
+        1.175,
+        1
+      ],
+      [
+        "lip",
+        2,
+        36,
+        -0.34,
+        0.52,
+        48,
+        14,
+        0.045,
+        13
+      ]
+    ]
+  },
+  "caveats": "Partial oblique fit from a small 2008 photo, not present condition. Ground register, distal bay count and balcony depths inferred. Straight flank almost edge-on: plain repeated lights only. No claim for entrances or unseen rear walls. Roof break lines interpolate between scan samples."
+}

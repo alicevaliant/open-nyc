@@ -1,0 +1,155 @@
+{
+  "bin": 4438077,
+  "tile": [
+    4832,
+    6155
+  ],
+  "feature": 2846400640,
+  "bbl": 4047170008,
+  "ring": [
+    [
+      36045,
+      -18202
+    ],
+    [
+      36054,
+      -18174
+    ],
+    [
+      36072,
+      -18180
+    ],
+    [
+      36072,
+      -18179
+    ],
+    [
+      36107,
+      -18190
+    ],
+    [
+      36104,
+      -18198
+    ],
+    [
+      36109,
+      -18200
+    ],
+    [
+      36110,
+      -18204
+    ],
+    [
+      36109,
+      -18209
+    ],
+    [
+      36106,
+      -18211
+    ],
+    [
+      36101,
+      -18209
+    ],
+    [
+      36098,
+      -18218
+    ],
+    [
+      36091,
+      -18215
+    ],
+    [
+      36090,
+      -18219
+    ],
+    [
+      36063,
+      -18210
+    ],
+    [
+      36063,
+      -18208
+    ]
+  ],
+  "address": "14-63 Clintonville Street, Queens",
+  "identity": "Saint Nicholas Orthodox Church. The single BIN shell on BBL 4047170008 corresponds to the named OSM way 284641195 (Wikidata Q9187974). The west end faces Clintonville Street. The map’s roughly 13.3 m front, two projecting transept ends and east apse agree with the crossed vaults and lower, rounded rear termination in the scan.",
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. Metres right and inward from ring[0] looking from Clintonville. Grade 25.82: median of 14 class-2 points at x=0–13 and depth −7 to −5, excluding the high landing. Heights above grade, placed at viewer deck −0.68.",
+    "method": "For each barrel fit h = spring + sqrt(max(0, radius² − offset²)) by soft-L1 at scale .05 m, using class 1 above 8.04 m. Predict each spatial fold (floor(x)+3floor(depth)) mod 5 from the other four, then refit all. Error checks roof interiors only, not endpoints or walls.",
+    "nave": {
+      "bounds": "x=.9–12.7, d=.2–9.8 or 20.2–24.8",
+      "center": 6.663,
+      "radius": 5.317,
+      "spring": 9.123,
+      "n": 186,
+      "medianAbsError": 0.06,
+      "withinHalfMeter": 178
+    },
+    "transept": {
+      "bounds": "x=.1–3 or 10.8–13.5, d=10.6–19.6",
+      "center": 15.243,
+      "radius": 5.265,
+      "spring": 9.163,
+      "n": 69,
+      "medianAbsError": 0.04,
+      "withinHalfMeter": 69
+    },
+    "dome": "152 returns at x=0–14, d=9–20, heights 20.04–25.04. Rotational fit around (6.875,15.183): h=25.183−2.307r+.633r²−.091r³, median absolute error .10 m in sample. Four high returns 28.37–28.83 m constrain the cross but not its terminal. Apse inset x=5–9, d=25.6–27.5: 24 returns, median 8.54 m.",
+    "entrance": "At d=−3.5 to −.1, x=4.3–9: five class-1 returns in .8–1.5 m band, median 1.09. Curved cover near x=6.8, d=−1.92, height 5.95. Small lateral roofs near x=1,12.5 and d=1.8 top 12 m."
+  },
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Whitestone_Blue_Onion_jeh.JPG",
+      "sha256": "e0bbc7001c9d259a55f701bbaea0562dd08e03fec5f7e93cc82179c71dbb6440",
+      "size": [
+        960,
+        848
+      ],
+      "credit": "Jim.henderson",
+      "date": "2008-06-08",
+      "license": "Public domain",
+      "observed": "Blue onion and three-bar cross over a pale cylindrical drum with shuttered vents. Silver segmented nave and round cross vault. The end facing camera has two dark lights with rounded tops and bottoms, three narrow divisions and staggered bars. A shallow arch projects above brown double doors flanked by two dark lanterns. A second brown door on the left and a stair beyond. Tree hides the west wall.",
+      "reading": "Read the broad visible wall as the south transept, not the street end: the camera coordinates place it at x≈48, d≈−6; its west return runs to the side door and the much-obscured west porch. A whole-image pinhole trial missed the drum base by over 50 px. Refit the transept alone in d and height with approximate anchors [d,h,u,v], including the hidden right foot. Moved the first light center from 14.10 to 14.32 m and second from 16.38 to 16.64 after overlay. Projected tops (626,418), (691,421), feet (629,546), (693,545) versus image about (626,417),(690,420),(629,545),(692,546). Door head (643,610)–(681,609).",
+      "controls": [
+        [
+          10,
+          0,
+          506,
+          705
+        ],
+        [
+          10,
+          9.16,
+          506,
+          470
+        ],
+        [
+          15.24,
+          14.43,
+          646,
+          329
+        ],
+        [
+          15.24,
+          1.09,
+          663,
+          678
+        ],
+        [
+          15.24,
+          6,
+          661,
+          546
+        ],
+        [
+          20.5,
+          0,
+          798,
+          701
+        ]
+      ]
+    }
+  ],
+  "caveats": "Partial south elevation. The original upload note says southwest, the current description northeast; camera coordinates and the side door favor the latter. West glazing and relief repeat the measured south treatment by analogy. Tree cover, image crop and lack of low scan returns leave the west towers, stair and portal depths approximate. Lower bulb and drum proportions are visual estimates. Unseen returns, apse and cross detail simplified; no claim of current condition."
+}

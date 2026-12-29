@@ -1,0 +1,260 @@
+{
+  "bin": 2018226,
+  "tile": [
+    4829,
+    6150
+  ],
+  "feature": 2763010510,
+  "ring": [
+    [
+      23521,
+      -40693
+    ],
+    [
+      23531,
+      -40688
+    ],
+    [
+      23533,
+      -40690
+    ],
+    [
+      23535,
+      -40689
+    ],
+    [
+      23543,
+      -40720
+    ],
+    [
+      23536,
+      -40722
+    ],
+    [
+      23516,
+      -40755
+    ],
+    [
+      23522,
+      -40780
+    ],
+    [
+      23536,
+      -40777
+    ],
+    [
+      23535,
+      -40775
+    ],
+    [
+      23548,
+      -40772
+    ],
+    [
+      23549,
+      -40769
+    ],
+    [
+      23563,
+      -40767
+    ],
+    [
+      23563,
+      -40765
+    ],
+    [
+      23580,
+      -40762
+    ],
+    [
+      23581,
+      -40764
+    ],
+    [
+      23598,
+      -40760
+    ],
+    [
+      23588,
+      -40721
+    ],
+    [
+      23568,
+      -40714
+    ],
+    [
+      23561,
+      -40715
+    ],
+    [
+      23554,
+      -40685
+    ],
+    [
+      23556,
+      -40684
+    ],
+    [
+      23556,
+      -40682
+    ],
+    [
+      23562,
+      -40681
+    ],
+    [
+      23612,
+      -40698
+    ],
+    [
+      23632,
+      -40782
+    ],
+    [
+      23602,
+      -40790
+    ],
+    [
+      23601,
+      -40788
+    ],
+    [
+      23535,
+      -40804
+    ],
+    [
+      23534,
+      -40807
+    ],
+    [
+      23502,
+      -40815
+    ],
+    [
+      23487,
+      -40751
+    ]
+  ],
+  "bbl": 2033430260,
+  "address": "3388–3400 Wayne Avenue, Bronx",
+  "identity": "The Commons caption identifies the 1928 building and Wayne Avenue range facing Williamsbridge Oval. The city row supplies year, BIN and BBL but no number. OSM way 276408195 (Q20979307) agrees with the city outline at about 94/95% coverage. The unique pair of short, staggered wing heads enclosing a deep court lies between Wayne and Tryon on Reservoir Oval West, matching the photographed split and diagonal returns.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:The_Lenru.jpg",
+      "credit": "Clockwork Ballerina",
+      "date": "2014-10-24",
+      "license": "CC BY-SA 4.0",
+      "sha256": "deacb8464b2611394071e5b0d00bc40b68b9fae9b79436038a349d581a409305",
+      "size": [
+        960,
+        673
+      ],
+      "observed": "Looking into the courtyard from the Oval. Two crenellated brick bays with pale alternating quoins, small shields, corbels and a continuous thin light band above the fifth row. Six main sash rows on the left, with a low opening below the carved stone panel. Four clear rows on the right. A dark stone base at left. Four light square posts with caps, an iron grille and low lateral walls. Timbered gables on the court side, dark escape galleries on both outward faces. Foliage covers much of the two bases."
+    }
+  ],
+  "fit": {
+    "frame": "Metres along the 5.06 m left wing head from ring[0]. Depth normal into the wing. Grade -0.68.",
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "grade": "56.39 m median from 24 class-2 points 1–6 m outside edge 0. The courtyard is a little higher and Tryon Avenue lower; the city deck is flat.",
+    "roof": "3,876 class-1 returns at least 1 m inside the polygon; median 76.69 m, 20.30 m above the local datum. Hold out (floor(x/2) + 2 floor(depth/2)) mod 5 = 0: training median 20.30; 747 held out, median absolute error 0.07 m, 92% within 0.50 m. Six separate clusters near 23.6 m above grade approximated as boxes; isolated highs omitted. Front edge highs near 79 m guide the taller merlons.",
+    "projection": "Independent planar transforms for left head and narrower right head. Clockwise from extrapolated upper left, with nominal 22.87 m top and hidden feet estimated by extending quoins. Right base corrected using upper sash midpoints. Left face spans an apparent step in the photo, flattened to the mapped edge.",
+    "leftControlsPx": [
+      [
+        266,
+        18
+      ],
+      [
+        384,
+        21
+      ],
+      [
+        309,
+        625
+      ],
+      [
+        108,
+        625
+      ]
+    ],
+    "rightControlsPx": [
+      [
+        640,
+        45
+      ],
+      [
+        693,
+        47
+      ],
+      [
+        874,
+        591
+      ],
+      [
+        790,
+        582
+      ]
+    ],
+    "leftRowsMetres": [
+      [
+        3.05,
+        4.88
+      ],
+      [
+        6.25,
+        8.13
+      ],
+      [
+        9.54,
+        11.42
+      ],
+      [
+        12.65,
+        14.48
+      ],
+      [
+        15.79,
+        17.36
+      ],
+      [
+        18.76,
+        20.25
+      ]
+    ],
+    "rightSashCheckPx": [
+      [
+        745,
+        302
+      ],
+      [
+        735,
+        258
+      ],
+      [
+        720,
+        229
+      ],
+      [
+        711,
+        194
+      ],
+      [
+        701,
+        168
+      ],
+      [
+        694,
+        139
+      ],
+      [
+        687,
+        115
+      ],
+      [
+        678,
+        86
+      ]
+    ],
+    "check": "Reprojection on the 960 px preview places the six left openings on the visible column and the upper four on the right. These are fitting controls, not independent validation."
+  },
+  "caveats": "Partial Oval courtyard study. Right lower openings, narrow returns, gable spacing, escape geometry and gate depth inferred. Tree cover obscures grade and basement. Other walls retain procedural bays. Rear entrance, full crest carving, landscaping and minor roof equipment not reconstructed."
+}

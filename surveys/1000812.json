@@ -1,0 +1,231 @@
+{
+  "bin": 1000812,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 2780534832,
+  "ring": [
+    [
+      -1651,
+      1894
+    ],
+    [
+      -1690,
+      1961
+    ],
+    [
+      -1578,
+      2026
+    ],
+    [
+      -1551,
+      1952
+    ]
+  ],
+  "bbl": 1000220020,
+  "fit": {
+    "levels": [
+      11.2,
+      14.6,
+      18,
+      21.5,
+      25,
+      28.45,
+      31.95,
+      35.36,
+      38.86,
+      42.3,
+      45.72,
+      49.16,
+      52.7,
+      56.85,
+      59.15,
+      62.25,
+      66.4,
+      69.4
+    ],
+    "frame": "x in metres rightward from the first Broadway corner; local +z toward the street, height from grade. levels are window centers.",
+    "registration": "Rectified on the 35.09 m Broadway edge and approximately 75 m parapet with course-line correction for residual shear. Homography below maps local x and height to source pixels, ignoring trim depth. The marked points are the arch crown, both lintel ends, two outer arcade heads, niche crown and seven lower reveal corners. Packed error range 0.9–5.6 px; alignment check, not a held-out test.",
+    "projection": [
+      [
+        34.7075968,
+        7.63645131,
+        -206.087737
+      ],
+      [
+        8.47654361,
+        -10.5490208,
+        815.076581
+      ],
+      [
+        0.0122819107,
+        0.0401589462,
+        1
+      ]
+    ],
+    "roof": "USGS NY_NewYorkCity EPT. Broadway class 2 median 9.16 m (137 returns at x [1,34), z [1,6), 5th–95th percentiles 8.77–9.37 m). At x [10,25), z [-10,-1), median roof above datum is 74.87 m on 282 training returns, median error 0.09 m with 65/76 within 0.5 m where floor(x+z) divisible by five. Other local sample medians below are not predictions. Cut the New Street court between near-vertical return stacks at x 12–13 and 22–24 m, depth 32.6 m onward; step down again near depth 50 m.",
+    "samplesFormat": "x min, x max, z min, z max, count, median elevation above Broadway in metres",
+    "samples": [
+      [
+        3,
+        10,
+        -23,
+        -18,
+        89,
+        77.09
+      ],
+      [
+        27,
+        32,
+        -30,
+        -25,
+        75,
+        77.04
+      ],
+      [
+        3,
+        10,
+        -40,
+        -34,
+        29,
+        85.09
+      ],
+      [
+        4,
+        10,
+        -51,
+        -44,
+        106,
+        79.31
+      ],
+      [
+        13,
+        21,
+        -48,
+        -36,
+        100,
+        16.94
+      ],
+      [
+        15,
+        21,
+        -54,
+        -51,
+        38,
+        11.32
+      ],
+      [
+        24,
+        26,
+        -55,
+        -35,
+        123,
+        74.88
+      ],
+      [
+        28,
+        29,
+        -55,
+        -37,
+        62,
+        81.49
+      ],
+      [
+        20,
+        25,
+        -22,
+        -16,
+        21,
+        84.18
+      ],
+      [
+        5,
+        7.5,
+        -10,
+        -3,
+        55,
+        81.31
+      ],
+      [
+        25,
+        30,
+        -4,
+        -1,
+        54,
+        78.93
+      ]
+    ]
+  },
+  "address": "42 Broadway / 55 New Street, Manhattan",
+  "identity": "City footprint BIN 1000812, 1904, on through-lot 1000220020 uses the New Street address. Its 35.09 m west edge is on Broadway, between the parcels recorded as 32 Broadway to the south and 50 Broadway to the north. Commons names 42 Broadway and links to Q233752, the same identifier associated with way 278053483; its exact shell covers this through-lot. The photo shows a lower neighbor on the right and higher wall to the left, consistent with the city records.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:42_Broadway.JPG",
+      "credit": "Die Normativität (DieNormativität)",
+      "date": "2012-08-08",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        500,
+        750
+      ],
+      "sha256": "5a1f64ae841ab85bca694e9387f30334114e0af04d10ea516e2ae3767c09cda7",
+      "observed": "42 Broadway viewed steeply upward. Dark rectangular portal with inner arch, large lights each side, central group of five narrower windows between projecting pale piers, elaborate surround stepping down in width to three and then one upper niche. Eleven regular interior bays plus one more strongly rusticated bay at either edge. Shallow courses divide shaft rows. Deep arched upper arcade, narrow slot band and upper lights. Scaffold masks entrance base and street contacts.",
+      "marksPx": [
+        [
+          300,
+          570
+        ],
+        [
+          205,
+          532
+        ],
+        [
+          381,
+          538
+        ],
+        [
+          128,
+          54
+        ],
+        [
+          338,
+          103
+        ],
+        [
+          261,
+          273
+        ],
+        [
+          62,
+          316
+        ],
+        [
+          261,
+          341
+        ],
+        [
+          280,
+          369
+        ],
+        [
+          144,
+          369
+        ],
+        [
+          161,
+          401
+        ],
+        [
+          223,
+          300
+        ],
+        [
+          314,
+          332
+        ]
+      ]
+    }
+  ],
+  "caveats": "Partial Broadway elevation, not a present-day storefront study. The transfer in 2014 is not the capture date. Scaffold hides the lower wall. Kept the three registered storefront spans flush below 4.17 m. The base infill, reveal depths, carved details and uppermost compressed rows are schematic. The level list records visible window bands, not a story count. No rear elevation photo. Roof units and court limits approximate; mixed returns including along the right wing and sparse coverage at the rear. Ground slopes down toward New Street; the display uses a single Broadway datum."
+}

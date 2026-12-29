@@ -1,0 +1,209 @@
+{
+  "bin": 1008454,
+  "tile": [
+    4824,
+    6159
+  ],
+  "feature": 1550754640,
+  "ring": [
+    [
+      1622,
+      -3039
+    ],
+    [
+      1668,
+      -3009
+    ],
+    [
+      1688,
+      -3040
+    ],
+    [
+      1683,
+      -3043
+    ],
+    [
+      1699,
+      -3068
+    ],
+    [
+      1661,
+      -3092
+    ],
+    [
+      1646,
+      -3069
+    ],
+    [
+      1643,
+      -3072
+    ]
+  ],
+  "bbl": "1005290072",
+  "address": "65 Bleecker Street, Manhattan",
+  "identity": "The street edge runs parallel to the named Bleecker Street line, across from the T junction. The eight-point outline and rear neck match the city footprint for 65 Bleecker Street (13 floors, recorded 49.1 m). One of eleven rings on this 50 m map feature returns this BIN and lot from the production footprint matcher. The Commons description gives this address and the transom confirms 65. The page camera location is about 9 m beyond the left wall end along the street; it is not an entrance position.",
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT",
+    "grade": 12.05,
+    "reference": "63 class 2 returns 1–5 m in front of the wall, 1 m end margins. Heights above sidewalk in metres; x from street left, depth into lot.",
+    "intercept": 49.46,
+    "slope": -0.02919,
+    "fields": [
+      [
+        5.5,
+        9,
+        4,
+        19
+      ],
+      [
+        15.4,
+        18.4,
+        4,
+        19
+      ],
+      [
+        2.6,
+        9,
+        18,
+        26
+      ]
+    ],
+    "method": "Robust soft-L1 depth fit at 0.12 m scale in three open fields [left,right,near,far]. Train on 258 returns, reserving cells with (floor(x)+3 floor(depth)) divisible by five: 66 test returns, median absolute error 0.108 m, 59 within 0.50 m. Refit to all 324. Edge projection indicated by 49.62 m median over 63 returns 0.5–1.5 m outside. This does not test the perimeter or upper volumes.",
+    "upper": [
+      [
+        0.3,
+        4.52,
+        3.35,
+        8.23,
+        53.07
+      ],
+      [
+        0.27,
+        3.12,
+        8.23,
+        11.75,
+        53.99
+      ],
+      [
+        19.25,
+        23.94,
+        3.38,
+        12.78,
+        52.88
+      ],
+      [
+        10,
+        13.9,
+        9,
+        16.2,
+        50.75
+      ],
+      [
+        9.51,
+        14.9,
+        20.4,
+        24.5,
+        51.98
+      ],
+      [
+        9.95,
+        14.92,
+        26.72,
+        29,
+        53.86
+      ],
+      [
+        17.62,
+        20.82,
+        25.35,
+        28.9,
+        58.01
+      ]
+    ],
+    "upperMethod": "Simplified [left,right,near,far,height] bands around elevated returns, not individual equipment. Medians on inset samples of 18, 11, 51, 45, 44, 16 and 34 respectively. Rear right group is mixed (55.11–58.37 m, 10th–90th percentile)."
+  },
+  "front": {
+    "axis": 2.68,
+    "step": 3.95,
+    "controls": [
+      [
+        -1.21,
+        0.16,
+        144,
+        620
+      ],
+      [
+        1.21,
+        0.16,
+        375,
+        614
+      ],
+      [
+        1.21,
+        3.18,
+        370,
+        338
+      ],
+      [
+        -1.21,
+        3.18,
+        147,
+        329
+      ]
+    ],
+    "checks": [
+      [
+        -1.92,
+        4.1,
+        78,
+        240
+      ],
+      [
+        1.92,
+        4.1,
+        432,
+        261
+      ],
+      [
+        0,
+        6.36,
+        258,
+        55
+      ],
+      [
+        0,
+        6.92,
+        258,
+        8
+      ],
+      [
+        -1.92,
+        0.16,
+        74,
+        620
+      ],
+      [
+        1.92,
+        0.16,
+        436,
+        614
+      ]
+    ],
+    "method": "Opening corners define a planar homography [x,height,u,v] in the adjusted preview. Metres relative to portal axis and sidewalk, pixels from top left. Assume 2.42 m clear width and 3.02 m height above 0.16 m step. Center the hood over the opening; project ribs 1.92 m either side and crest to 6.92 m. The additional marks compare proportions on that plane, not absolute size or reveal depth."
+  },
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Bayard-Condict_Building_entrance.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2010-11-17",
+      "license": "CC BY-SA 4.0",
+      "sha256": "91e10972774f068e239804be6b18b49a07fbecae96d044077eb9164017a1657a",
+      "size": [
+        500,
+        658
+      ],
+      "observed": "Number 65 above recessed paired dark doors, glazed sidelights and warm transom. Single pale step. Light block jambs, ribbed pilasters with flared darker feet; leaf bands from door head to a projecting beaded cornice. Paired scrolls, urn-like side finials, high curved hood with a tablet, mirrored spirals and crest overlap the window above. Solid return at left, edge of a larger opening at right."
+    }
+  ],
+  "caveats": "Entrance study only. Capture 2010; Commons file adjusted in 2013. Assume left end bay from uninterrupted masonry at left, opening at right and nearby window spacing; exact offset unconfirmed. Upper and adjacent openings continue the visible spacing across 13 recorded floors as context only; their trim, count and layout are not individually verified. Depth, scroll and leaf shapes, door scale and finishes estimated. No lettering, interior, tenants or rear elevation studied."
+}

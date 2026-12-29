@@ -1,0 +1,277 @@
+{
+  "bin": 1033933,
+  "tile": [
+    4825,
+    6155
+  ],
+  "feature": 36207100,
+  "ring": [
+    [
+      4494,
+      -18827
+    ],
+    [
+      4478,
+      -18799
+    ],
+    [
+      4480,
+      -18798
+    ],
+    [
+      4478,
+      -18794
+    ],
+    [
+      4482,
+      -18792
+    ],
+    [
+      4481,
+      -18791
+    ],
+    [
+      4493,
+      -18784
+    ],
+    [
+      4470,
+      -18742
+    ],
+    [
+      4458,
+      -18749
+    ],
+    [
+      4458,
+      -18747
+    ],
+    [
+      4454,
+      -18749
+    ],
+    [
+      4450,
+      -18746
+    ],
+    [
+      4434,
+      -18719
+    ],
+    [
+      4434,
+      -18715
+    ],
+    [
+      4438,
+      -18712
+    ],
+    [
+      4437,
+      -18710
+    ],
+    [
+      4498,
+      -18677
+    ],
+    [
+      4517,
+      -18711
+    ],
+    [
+      4494,
+      -18724
+    ],
+    [
+      4497,
+      -18729
+    ],
+    [
+      4502,
+      -18727
+    ],
+    [
+      4522,
+      -18762
+    ],
+    [
+      4515,
+      -18765
+    ],
+    [
+      4520,
+      -18773
+    ],
+    [
+      4564,
+      -18748
+    ],
+    [
+      4563,
+      -18745
+    ],
+    [
+      4570,
+      -18741
+    ],
+    [
+      4589,
+      -18776
+    ],
+    [
+      4525,
+      -18813
+    ],
+    [
+      4526,
+      -18816
+    ],
+    [
+      4502,
+      -18829
+    ],
+    [
+      4501,
+      -18828
+    ],
+    [
+      4497,
+      -18829
+    ],
+    [
+      4495,
+      -18826
+    ]
+  ],
+  "bbl": "1012480001",
+  "address": "348 West 87th Street, Manhattan",
+  "identity": "NYC BIN 1033933 and BBL 1012480001 resolve to 348 West 87th Street. The Commons category identifies 140 Riverside Drive. The same lot spans West 87th to West 86th on Riverside; the paired west wings, rounded court returns and roughly 9 m recess align with the view looking north along the drive. The matched ring is one member of grouped feature 36207100.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:The_Normandy,_view_from_Riverside_Drive,_Upper_West_Side,_Manhattan,_New_York.jpg",
+      "sha256": "5e4ab7a55f116b337c9b8a8cee50de09109566c815c25ce25683f51afeb2e308",
+      "credit": "Deansfa",
+      "license": "CC BY-SA 4.0 International",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "date": "2017-12-25",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Two pale wings and a deep street court. At the left inner corner a stack of horizontal casement windows wraps around a curve. A broad plain pier separates it from shorter court windows. Dark center entrance below narrow paired sashes and wider flanking groups. Horizontal joints across the light two-level base, raised courses, warm upper walls. Trees obscure several rows; photograph crops right wing, base and skyline.",
+      "controls": [
+        499,
+        462,
+        426,
+        393,
+        358,
+        326,
+        295,
+        265,
+        236,
+        207,
+        179,
+        153,
+        130,
+        105,
+        80,
+        59
+      ],
+      "reading": "Approximate row-center ordinates (bottom up, left inner curve, x about 208–218 px). Partial marks interpolated through branches. Projected packed glazing against the photograph. Initial middle rows about ten pixels low. Changed upper pitch from 3.146 to 3.20 m and refit camera with court and near wing controls. Median absolute vertical residual for mean projected centers on left curve about 2.1 px, top residual 11 px; some peripheral controls off by over 20 px. Fit residuals only, not independent validation.",
+      "camera": {
+        "eyeXDepthHeight": [
+          75.32,
+          -28.9175,
+          1.695
+        ],
+        "focalPixels": 685.65,
+        "bearingFromDepthElevationRollRadians": [
+          -1.045335,
+          0.242671,
+          0.007806
+        ]
+      }
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. Metres: x along Riverside Drive toward West 86th from first ring vertex, d into site. Class 2 reference 22.90 (84 points, 0<x<14.6, −7<d<0). Street rises: median 22.91 in first 10 m to 23.26 in last 10. Flat viewer grade −0.68.",
+    "check": "Class 1. Reserve cells where (floor(x)+2 floor(d)) mod 5 = 1. Rows [x0,x1,d0,d1,training N,median above grade,test N,median absolute error]. Rectangles selected from scan; errors test levels, not limits.",
+    "levels": [
+      [
+        0,
+        14,
+        0.15,
+        1.75,
+        34,
+        51.775,
+        8,
+        0.07
+      ],
+      [
+        42,
+        55,
+        0.8,
+        1.91,
+        16,
+        51.92,
+        4,
+        0.1
+      ],
+      [
+        18,
+        37,
+        10,
+        13,
+        71,
+        58.59,
+        16,
+        0.02
+      ],
+      [
+        21,
+        36,
+        14,
+        20,
+        235,
+        58.49,
+        65,
+        0.02
+      ],
+      [
+        2,
+        13,
+        23,
+        36,
+        318,
+        58.55,
+        72,
+        0.03
+      ],
+      [
+        42,
+        55,
+        23,
+        28,
+        155,
+        58.53,
+        33,
+        0.04
+      ],
+      [
+        20,
+        35,
+        23.5,
+        24.8,
+        48,
+        55.105,
+        11,
+        0.11
+      ]
+    ],
+    "crest": "In 3<d<17, x=0–18 and 40–56, 81 and 74 class 1 returns above 70 m. Median heights 73.99 and 74.025, 95th percentiles 78.03 and 77.94. Small peaks near (7,9) and (48,10) reach 80.4 m."
+  },
+  "caveats": [
+    "Partial study of the Riverside elevation. Hidden windows and terrace ranks extrapolated. Door divisions, sash depth and curve radii estimated. Cross streets and rear plain.",
+    "Laser scan, not the photograph, supports the upper steps and twin crests. The small peaks are simplified and the uneven low edges at the far rear are not resolved. The city lists 19 floors; the inferred repetitive spacing is not a floor inventory."
+  ]
+}

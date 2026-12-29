@@ -1,0 +1,139 @@
+{
+  "bin": 1024783,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 35655780,
+  "ring": [
+    [
+      3426,
+      -11605
+    ],
+    [
+      3370,
+      -11637
+    ],
+    [
+      3341,
+      -11585
+    ],
+    [
+      3397,
+      -11553
+    ]
+  ],
+  "bbl": 1010200053,
+  "address": "230 West 49th Street, Manhattan",
+  "identity": "The photographed blade identifies the venue on OSM way 266151909 (Q5407593). City address 230 W 49 ST and BBL 1010200053; city venue field shortens the surname by one letter. About 95/95% overlap with that footprint. The long north-facing edge on West 49th is the only exposed street front. The laser scan places both projecting roofs off its left portion and a taller block behind its right, consistent with the photograph.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Eugene_O%27Neill_Theatre_-_Book_of_Mormon_(48295951286).jpg",
+      "credit": "Ajay Suresh",
+      "date": "2019-07-15",
+      "license": "CC BY 2.0",
+      "sha256": "810eb5adcd4cd19d771aad668f6b49e92b485820f123755372d75b7b42a2b198",
+      "size": [
+        960,
+        720
+      ],
+      "observed": "Oblique evening view. Pale coursed wall, dark layered cornice and a delicate metal arcade over the left two thirds. Five shallow trussed arches between lattice uprights; paired end posts, small fan finials and loopwork rail. Above the grouped bronze doors is a projecting canopy with bright edge lamps. Four door leaves left, six right; tall frames in the intervening and adjacent piers. Two narrow columns of three openings each with box units on the street-right wall. A large projecting sign masks part of the structure; signage and advertisements not modeled."
+    }
+  ],
+  "fit": {
+    "frame": "x in metres from the eastern corner looking across West 49th, d perpendicular into the lot. Local model grade -0.68.",
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "grade": "89 class-2 points 1–6 m out from the 29.19 m long wall; median elevation 17.29 m.",
+    "street": "33 class-1 returns 0–1 m out in the 13.8–16 m band have median 14.68 m. Separate projected roofs: 56 class-1 returns in x 0–20, d −2.3 to −0.3, height 9.8–10.96 give 10.30 m median; 56 in x 0–25, d −5.4 to −2.3, height 3.8–5.2 give 4.49 m median, upper decile boundary 4.83 m.",
+    "roof": "Inset 1 m, class 1, d 4.7–25.8, x <18.8: robust soft-L1 fit on 355 returns, hold out 89 where (floor(x/2)+2 floor(d/2)) mod 5 = 0. Median absolute residual 0.053 m for continuous fit y=15.794−0.2604u−|d−15.307|(0.12659−0.01218u), u=max(0,11.39−x). Triangulated approximation extended to edges. To right (x>20, d 5–21), 156 inset returns give 19.525 m median. Two lower patches near the street: 25 points at x 9–15, d<4 median 15.10; 19 at x 20–24 median 15.51. Small elevated clusters blocked in. Taller returns near the rear lot line not assigned.",
+    "projection": "Wall homography for 29.19 × 14.70 m at the top of the projecting cornice and sidewalk. First 16.17 m trial overstated screen height; reset using measured outer edge. Depth column estimated separately on projecting balcony and canopy. Door groups and right window bays checked on rectification, not independent controls.",
+    "wallCornersPx": [
+      [
+        125,
+        30
+      ],
+      [
+        791,
+        294
+      ],
+      [
+        791,
+        622
+      ],
+      [
+        130,
+        670
+      ]
+    ],
+    "rightColumnCentresM": [
+      22.97,
+      26.41
+    ],
+    "trussTopPx": [
+      [
+        145,
+        199
+      ],
+      [
+        178,
+        211
+      ],
+      [
+        311,
+        248
+      ],
+      [
+        423,
+        277
+      ],
+      [
+        516,
+        303
+      ],
+      [
+        589,
+        327
+      ],
+      [
+        646,
+        340
+      ],
+      [
+        665,
+        345
+      ]
+    ],
+    "canopyCornersPx": [
+      [
+        233,
+        419
+      ],
+      [
+        730,
+        482
+      ],
+      [
+        730,
+        534
+      ],
+      [
+        232,
+        523
+      ]
+    ],
+    "doorGroupsM": [
+      [
+        2.06,
+        5.07,
+        4
+      ],
+      [
+        5.98,
+        10.67,
+        6
+      ]
+    ],
+    "check": "Packed panes reproject onto the two separate lower door banks and two right window columns. Repeated arches fitted to the truss top row; projecting awning depth adjusted separately for street clearance."
+  },
+  "caveats": "West 49th Street architectural elevation, not an interior or tenant reconstruction. No lettering, advertising panels, blade or graphics. The centre of the braced screen and some openings are occluded; repetition, hardware, colours under evening lights, relief depths and rooftop outlines approximate. Rear and party walls plain. Canopy projection reduced to 2.38 m from a scan extent near 4.8 m to clear the generated streetlamp."
+}

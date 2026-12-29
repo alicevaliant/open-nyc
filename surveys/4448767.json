@@ -1,0 +1,214 @@
+{
+  "bin": 4448767,
+  "tile": [
+    4833,
+    6160
+  ],
+  "feature": 2478639550,
+  "ring": [
+    [
+      37399,
+      1044
+    ],
+    [
+      37506,
+      1139
+    ],
+    [
+      37510,
+      1135
+    ],
+    [
+      37519,
+      1143
+    ],
+    [
+      37501,
+      1164
+    ],
+    [
+      37544,
+      1199
+    ],
+    [
+      37549,
+      1193
+    ],
+    [
+      37566,
+      1207
+    ],
+    [
+      37587,
+      1181
+    ],
+    [
+      37583,
+      1178
+    ],
+    [
+      37592,
+      1168
+    ],
+    [
+      37596,
+      1171
+    ],
+    [
+      37659,
+      1095
+    ],
+    [
+      37643,
+      1082
+    ],
+    [
+      37644,
+      1080
+    ],
+    [
+      37632,
+      1070
+    ],
+    [
+      37631,
+      1071
+    ],
+    [
+      37516,
+      974
+    ],
+    [
+      37510,
+      981
+    ],
+    [
+      37503,
+      974
+    ],
+    [
+      37522,
+      950
+    ],
+    [
+      37482,
+      916
+    ],
+    [
+      37478,
+      921
+    ],
+    [
+      37461,
+      907
+    ],
+    [
+      37438,
+      934
+    ],
+    [
+      37442,
+      937
+    ],
+    [
+      37432,
+      947
+    ],
+    [
+      37424,
+      940
+    ],
+    [
+      37368,
+      1007
+    ],
+    [
+      37393,
+      1027
+    ],
+    [
+      37386,
+      1036
+    ],
+    [
+      37398,
+      1046
+    ]
+  ],
+  "bbl": "4097740001",
+  "address": "160-05 Highland Avenue, Queens",
+  "identity": "BIN and lot match the single school footprint. The Commons caption names Hillcrest High School and the Parsons Boulevard intersection. The camera location is southwest of the long stepped face. The projecting nine-bay wing and blank return to its right line up with the two southeast offsets of this shell.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Parsons_Highland_Av_87th_Rd_10_-_Hillcrest_HS.jpg",
+      "credit": "Tdorante10",
+      "date": "2018-03-11",
+      "license": "CC BY-SA 4.0",
+      "sha256": "bc80a85a200c99655f3a749ebb00136a15ccabf213f3920b2092375884d79581",
+      "size": [
+        960,
+        640
+      ],
+      "observed": "Above the fenced rise: pink-beige masonry, three ranks of blue-grey windows on a recessed slab and projecting right wing. Large top lights, narrower vertical panes, deep dark lintels and painted lower panels. A narrow shadow separates the wing from the blind right pier with its dark rectangular relief. Trees obscure the middle and much of the left; ground level hidden."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "x along ring[0] to ring[1], z out toward Parsons Boulevard. Metres above class 2 median 29.02 (442 returns, x=1..64 z=1..5). Ground at x=72..93 z=11..15 falls to 27.73 (129); left x=-21..-10 z=-2..3 rises to 30.28 (103).",
+    "roof": "Class 1 patch medians [x0,x1,z0,z1,count,elevation,MAD]. Low deck and two raised rectangles, central sunken court and two smaller opposed slopes. Front parapet crest estimated from edge highs around 46.66.",
+    "samples": [
+      [
+        1,
+        62,
+        -10,
+        -2,
+        1424,
+        45.66,
+        0.03
+      ],
+      [
+        72,
+        93,
+        -10,
+        8,
+        1050,
+        45.68,
+        0.04
+      ],
+      [
+        -4,
+        10,
+        -42,
+        -15,
+        1090,
+        51.32,
+        0.03
+      ],
+      [
+        76,
+        90,
+        -44,
+        -17,
+        1060,
+        51.29,
+        0.03
+      ],
+      [
+        45,
+        54,
+        -41,
+        -17,
+        611,
+        38.62,
+        0.03
+      ]
+    ],
+    "slopes": "Class 1, elevations 46–50. Left x=-6.6..-0.3 z=-6..1: slope -0.42 along z (104 points, 0.07 m median absolute residual); rear x=87.1..93.4 z=-61..-54: +0.43 (87, 0.03 m).",
+    "projection": "Pinhole estimate from camera geotag, 28 mm equivalent and right corner marks [800,312], [806,316], [875,309]. Refined eye (x,elevation,z) = (106.52,21.84,128.28); local yaw -29.18°, tilt up 12.19°, roll -0.17°, f=741.31 px. Right bay centres around x=651,667,684,701,718,736,753,771,790. Shortened run to 95.5% and added side margins; recessed run corrected from 22 to 21 after checking clear inner centres near x=410,422,434,446,458,470,483.",
+    "check": "Packed mean pane positions on top row x=650.4,666.7,683.2,700.1,717.3,734.8,752.7,771,789.6 px, each <1.3 px horizontally from wing marks. Lowered centre run by 0.42 m after projection. Trees prevent independent count there."
+  },
+  "caveats": [
+    "Partial elevation, not an entrance study. The spacing continues through trees by inference. Window depths and colours estimated; plaque shown only in silhouette. No claim for the obscured base, other elevations or exact mechanical equipment.",
+    "The site rises steeply in the photograph. Terrain stays flat in the viewer, using a single grade at the central facade; lower walls simplified. Raised roof footprints and sunken court edges approximate."
+  ]
+}

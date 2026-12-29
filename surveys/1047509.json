@@ -1,0 +1,226 @@
+{
+  "bin": 1047509,
+  "address": "133 East 80th Street, Manhattan",
+  "bbl": "1015090016",
+  "tile": [
+    4826,
+    6156
+  ],
+  "feature": 2668737160,
+  "ring": [
+    [
+      8430,
+      -15231
+    ],
+    [
+      8472,
+      -15208
+    ],
+    [
+      8501,
+      -15261
+    ],
+    [
+      8466,
+      -15280
+    ],
+    [
+      8450,
+      -15251
+    ],
+    [
+      8443,
+      -15254
+    ]
+  ],
+  "identity": "The photograph identifies 133 East 80th Street. Its short left face and longer right return at an intersection and its high asymmetric corner tower agree with the mapped building at the northwest corner of Lexington Avenue and East 80th, just east of No. 129. City records use 1166 Lexington Avenue for BIN 1047509. The nominal Commons coordinates fall near the East 80th frontage, not at the optical viewpoint. The matched L-shaped map shell has street edges of 21.67 m and 27.34 m and the scan shows a high corner and lower ends on both streets.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:133_East_80th_St_NYC.jpg",
+      "credit": "Smallbones",
+      "date": "2011-05-19",
+      "license": "CC0 1.0",
+      "sha256": "673a87b7b3758decf21845b83562f2c039a2e4f077cb0c6b46d0c46dc9fdd504",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Looking up at a corner with russet brick, pale alternating corner stones and two strong continuous belts. A lower patterned zone and tiers of dark multi-pane sash between the lower and upper belt courses; single and paired openings in different rhythms. Dark diaper pattern at the lower floors and again at the crown. A tall pale frame with two columns of openings, relief panels and a shallow balcony on the shorter face. Receding terraces, short projections under the parapets, and a high tower with pale arched surrounds and small stacks. The foot is cut off. A tree and lights mask the lower floors."
+    }
+  ],
+  "fit": {
+    "levels": [
+      34.32,
+      38.02,
+      41.7,
+      45.31,
+      50.92,
+      58.33
+    ],
+    "ground": "USGS NY_NewYorkCity EPT. East 80th class 2 samples, x 0–21.6 m and depth −6 to −1 m, n=43, median 21.77 m. Lexington side x 22–27, depth 0–27: 64, median 21.91. Use flat street grade. x east along the East 80th frontage; depth north into lot.",
+    "roofCheck": "Inset checks in metres, x and depth intervals followed by target height above grade, count, median absolute residual and count within 0.5 m. In-sample, not validation of terrace boundaries.",
+    "patches": [
+      [
+        0.9,
+        2.6,
+        2.6,
+        10.6,
+        34.32,
+        39,
+        0.07,
+        30
+      ],
+      [
+        4,
+        9,
+        1,
+        1.9,
+        38.02,
+        24,
+        0.075,
+        16
+      ],
+      [
+        16.5,
+        19.6,
+        1.6,
+        2.7,
+        41.7,
+        8,
+        0.135,
+        7
+      ],
+      [
+        4.5,
+        15,
+        24.2,
+        25.7,
+        41.7,
+        60,
+        0.475,
+        31
+      ],
+      [
+        6.5,
+        17.8,
+        17.6,
+        22.1,
+        45.31,
+        143,
+        0.07,
+        124
+      ],
+      [
+        11,
+        17.7,
+        4.2,
+        4.97,
+        50.92,
+        28,
+        0.695,
+        12
+      ],
+      [
+        12.6,
+        16.9,
+        6.1,
+        9.4,
+        58.33,
+        31,
+        0.05,
+        30
+      ],
+      [
+        9.7,
+        12.31,
+        6.1,
+        8.2,
+        63.3,
+        31,
+        0.39,
+        17
+      ],
+      [
+        13.8,
+        15.45,
+        10.2,
+        12.9,
+        63.3,
+        30,
+        0.11,
+        19
+      ]
+    ],
+    "controls": [
+      [
+        21.67,
+        0,
+        42.8,
+        262,
+        74
+      ],
+      [
+        21.67,
+        0,
+        4,
+        272,
+        599
+      ],
+      [
+        21.67,
+        0,
+        28.5,
+        265,
+        231
+      ],
+      [
+        0,
+        0,
+        28.5,
+        38,
+        344
+      ],
+      [
+        0,
+        0,
+        4,
+        0,
+        637
+      ],
+      [
+        0,
+        0,
+        35.6,
+        51,
+        265
+      ],
+      [
+        21.67,
+        27.34,
+        4,
+        495,
+        651
+      ],
+      [
+        21.67,
+        27.34,
+        28.5,
+        469,
+        385
+      ],
+      [
+        21.67,
+        27.34,
+        35.6,
+        453,
+        311
+      ]
+    ],
+    "photoCheck": "Approximate shared projective frame fitted to two street walls. Controls [x,depth,height,u,v] include extrapolations at the tree and far edge. Pixel origin top left. Use the two rectifications to read opening groups and check the projected glass, not to infer exact relief. Least-squares projective fit in the supplied frame, final matrix element fixed to 1. Packed glass projected back into the preview prompted lowering the first two rows, adjusting the uppermost pair and recovering additional lower lights at left. Example centers on the row below the upper belt: East 80th x 19.93 m, projection (244.6,275.9) vs near (242,275); Lexington depth 6.65 m, projection (326,309.1) vs near (329,309). A few pixels of misregistration remain in the center, more at some edges. Not independent validation."
+  },
+  "caveats": [
+    "Partial 2011 street elevations. The source, city records and scan may differ in date. The scan resolves multiple levels where the city lists a single 57.8 m height and 14 floors.",
+    "Base cut off; no tenant treatment. Lower obscured lights inferred from adjacent rows or omitted. Panel and stack relief simplified. The rear, interior court, terrace edges, setback glazing and detailed rooftop equipment are unresolved.",
+    "High clusters modeled as blocks, not a reading of their use. The upper aperture and cornice positions are estimates from a steep view."
+  ]
+}

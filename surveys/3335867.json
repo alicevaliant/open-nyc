@@ -1,0 +1,131 @@
+{
+  "bin": 3335867,
+  "tile": [
+    4824,
+    6160
+  ],
+  "feature": 2503726750,
+  "ring": [
+    [
+      2360,
+      2723
+    ],
+    [
+      2447,
+      2727
+    ],
+    [
+      2451,
+      2650
+    ],
+    [
+      2364,
+      2646
+    ]
+  ],
+  "bbl": "3000367501",
+  "address": "74 Water Street, Brooklyn",
+  "identity": "The city record joins BIN 3335867, 74 WATER ST and lot 3000367501; the tile matcher selects this 39.42 × 34.90 m shell. The caption names the photographed building but calls this the southeast corner of Water and Main. The map puts the shell southwest of that intersection, north of Howard Alley. The camera coordinates are southwest of the lot. The fitted west and alley widths and an independent check on the tall, asymmetric roof core support this identification. The clock is on a separate building beyond.",
+  "sources": [
+    {
+      "date": "2000-08-07",
+      "credit": "Bobulous",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        766
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:Sweeney_Mfg_Co,_Brooklyn.jpg",
+      "sha256": "f5ce96744a0a6e5614e83231183eec6aeb03e61ffc772b8c0f4a5cde26a7d720",
+      "observed": "Bridge view, looking northeast. On the left (west) wall: one broad arch, five sets of three round heads, then a single narrow light. On the right (south): a single, six triples, then a broad head. Rectangular tripartite sash below. Short brackets beneath the arch sills, ruled masonry, broad high frieze, dark projecting cornice with a row of blocks on the right. Bridge steel and other buildings obscure the lower floors."
+    }
+  ],
+  "fit": {
+    "scope": "Historical west and south upper elevations, contemporary scan massing. Ring starts on Howard Alley. The Water Street address does not identify the photographed side.",
+    "projection": {
+      "axes": "From NE corner, x toward NW along Water, y above average pavement, z outward to Water. Camera [x,y,z,yaw,pitch,roll,focal px]; radians from −z toward +x, up, clockwise. Principal point [250,383]. Approximate projective fit, not surveyed position.",
+      "camera": [
+        127.693,
+        30.019,
+        -106.037,
+        -2.317052,
+        -0.018692,
+        0.011024,
+        866.27
+      ],
+      "overlay": "Photo / projection in pixels. Cornice NW [136,267]/[137.5,263.3], SW [309,246]/[309.6,243], SE [461,268]/[461.2,270.1]. Arch sill at those corners [136,311]/[137.1,311.1], [309,300]/[308.9,301.5], [461,318]/[460.5,316.7]. Independent check: upper rectangular core corners [333,182]/[334,181], [353,188]/[354.1,186.5].",
+      "windowControls": "Opening edge intervals near image row 330, west then south; invert each wall separately. Approximate sill levels 38.85, 34.95, 30.90 and 26.83 m; west near u=265 edges v=282–302, 311–331, 343–362 and 373–392.",
+      "west": [
+        [
+          143,
+          155
+        ],
+        [
+          162,
+          176
+        ],
+        [
+          183,
+          199
+        ],
+        [
+          205,
+          222
+        ],
+        [
+          230,
+          248
+        ],
+        [
+          256,
+          274
+        ],
+        [
+          282,
+          290
+        ]
+      ],
+      "south": [
+        [
+          325,
+          329
+        ],
+        [
+          336,
+          350
+        ],
+        [
+          357,
+          370
+        ],
+        [
+          377,
+          390
+        ],
+        [
+          396,
+          409
+        ],
+        [
+          414,
+          425
+        ],
+        [
+          431,
+          441
+        ],
+        [
+          447,
+          454
+        ]
+      ]
+    },
+    "roof": {
+      "source": "USGS NY_NewYorkCity EPT levels 0–8",
+      "grade": "Class 2 median 2.385 m across 90 returns 1–6 m outside Water Street edge and inset 1 m from its ends. East and west ends differ by about 0.6 m. Use 2.39 m as common datum; flatten in viewer.",
+      "geometry": "45.91 m deck, 49 m L set back 4.38 m with a west leg. Central stages 48.99, 50.49 and 52.85 m. High box 58.98 m; cone near [17.37,−17.15], peak 58.59 m, fall 0.622 m/m. Cone fitted on 62 returns above 59 m absolute within x=13–21, depth=14–19.5; median absolute residual 0.075 m.",
+      "check": "Across the full 1 m inset, 4,299 returns, median absolute vertical difference 0.11 m; 3,079 within 0.5 m, including side and mixed returns. For deck and L separately, reserve 2 m squares where (3 floor(x/2) + floor(depth/2)) mod 5 = 0 and use remaining medians: deck 48.34 m absolute on 2,257, median error 0.11 m on 519 (390 within 0.5); L 51.34 on 688, error 0.14 on 197 (152 within 0.5). This tests levels, not region placement."
+    }
+  },
+  "caveats": "The negative dates to 2000; submitted in 2020. The caption reports subsequent conversion and pale blue repainting. Sash detail and color are interpretive; neither the historic signs nor the clock tower is included. This is not a current facade survey. Carry the visible grid down where occluded, simplify it on the unseen north and east, and leave a plain base without conjectural shops. Reveal depth, brackets, cornice rhythm and tank sides estimated. The scan includes a later raised L; minor roof equipment omitted."
+}

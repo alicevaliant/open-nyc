@@ -1,0 +1,285 @@
+{
+  "bin": 1001885,
+  "tile": [
+    4823,
+    6159
+  ],
+  "feature": 33610930,
+  "ring": [
+    [
+      -173,
+      -829
+    ],
+    [
+      -159,
+      -821
+    ],
+    [
+      -121,
+      -892
+    ],
+    [
+      -136,
+      -900
+    ]
+  ],
+  "bbl": 1001747503,
+  "address": "85 Leonard Street, Manhattan",
+  "identity": "Commons identifies 85 Leonard Street, an 1861 Italianate cast-iron front. The 1861 five-floor record, 85 LEONARD ST and the exterior record for this BIN agree. Short south edge on Leonard, immediately west of 87. The tall rear roof return matches the municipal 27 m height while three lower cornice lines register to levels in front of the mapped wall.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Kitchen,_Montross_%26_Wilcox_Store_85_Leonard_Street.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2012-02-10",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        788
+      ],
+      "sha256": "89f4fea75d3dd1d8fccf50aa861d91e25caa91c959e560b0bc79b80d94a314ab",
+      "observed": "Three bays. Cream fluted shafts with square plinths span two stories twice. Paired dark-framed lights; below each hood a pair of small rounded window heads. Rows of slender recessed panels. The two arcades meet flower-like relief, pendant blocks, keys, bracketed shelves and a top frieze with oval centers. The crop shows the transoms and upper portions of three lower arches, not the ground. Right edge partly scaffolded.",
+      "controlsPx": [
+        [
+          113,
+          24
+        ],
+        [
+          379,
+          29
+        ],
+        [
+          514,
+          1066
+        ],
+        [
+          21,
+          1078
+        ]
+      ],
+      "openingChecksPx": [
+        [
+          95,
+          646
+        ],
+        [
+          180,
+          647
+        ],
+        [
+          214,
+          647
+        ],
+        [
+          303,
+          646
+        ],
+        [
+          339,
+          645
+        ],
+        [
+          430,
+          643
+        ],
+        [
+          98,
+          483
+        ],
+        [
+          184,
+          483
+        ],
+        [
+          213,
+          483
+        ],
+        [
+          298,
+          483
+        ],
+        [
+          326,
+          483
+        ],
+        [
+          408,
+          482
+        ],
+        [
+          104,
+          436
+        ],
+        [
+          183,
+          437
+        ],
+        [
+          214,
+          437
+        ],
+        [
+          295,
+          437
+        ],
+        [
+          325,
+          437
+        ],
+        [
+          403,
+          436
+        ],
+        [
+          112,
+          344
+        ],
+        [
+          131,
+          335
+        ],
+        [
+          166,
+          335
+        ],
+        [
+          234,
+          335
+        ],
+        [
+          271,
+          335
+        ],
+        [
+          339,
+          335
+        ],
+        [
+          372,
+          335
+        ],
+        [
+          121,
+          206
+        ],
+        [
+          190,
+          206
+        ],
+        [
+          218,
+          206
+        ],
+        [
+          280,
+          206
+        ],
+        [
+          310,
+          206
+        ],
+        [
+          375,
+          206
+        ],
+        [
+          127,
+          168
+        ],
+        [
+          192,
+          169
+        ],
+        [
+          218,
+          169
+        ],
+        [
+          281,
+          170
+        ],
+        [
+          305,
+          170
+        ],
+        [
+          369,
+          170
+        ],
+        [
+          147,
+          116
+        ],
+        [
+          177,
+          116
+        ],
+        [
+          233,
+          118
+        ],
+        [
+          263,
+          118
+        ],
+        [
+          319,
+          121
+        ],
+        [
+          348,
+          122
+        ]
+      ],
+      "reading": "7.298 m span; 24.42 m top anchor. Both feet extrapolated below the crop. The shelf marks (245,654), (249,273) and (246,26) map to 6.45, 15.53 and 24.44 m. After adjusting the missing baseline, glass width, sills and heads, maximum nearest projected glass vertex error to the 43 marks fell from 10.89 to 5.55 px, median now 2.71 px. Fit residuals, not a holdout; assumes a single wall plane, neglecting cornice projection."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "ground": 8.44,
+    "grade": "Median of 12 class 2 returns 1–4 m in front of the wall. Half-front medians 8.34 and 8.49; modeled flat.",
+    "validation": "Zones are [left, right, near, far, training n, test n, training median, median absolute test error, test count within 0.5 m, final median]. Metres from street left, inward, above local ground. Half-open ranges, all non-ground returns, hold out floor(2 × depth) mod 5 = 0. Checks levels of selected patches, not extents.",
+    "zones": [
+      [
+        1.5,
+        5.4,
+        8.5,
+        29,
+        232,
+        59,
+        26.81,
+        0.04,
+        56,
+        26.81
+      ],
+      [
+        0,
+        0.7,
+        9.5,
+        29,
+        40,
+        12,
+        23.345,
+        0.09,
+        9,
+        23.335
+      ],
+      [
+        1,
+        5,
+        32.2,
+        33.65,
+        9,
+        4,
+        3.81,
+        0.06,
+        4,
+        3.81
+      ]
+    ],
+    "deck": 23.335,
+    "high": 26.81,
+    "low": 3.81,
+    "profile": "Lower deck continues to the street: 11 non-ground returns at x 1.2–6.2 and depth 1–2 m have median 23.39. The tall stage occupies roughly depths 8–30, leaving a lower strip on the left. Returns fall sharply around d=31. Behind the low patch at 32.2–33.65, the last metres are mixed, some below street grade. Front bands at x 0.2–7, d −1.6 to 0.3: 17 points from 5.9 to 6.8 m center on 6.32; 19 from 15 to 15.8 center on 15.33; 30 from 24 to 24.8 center on 24.415. These are height-selected clusters, not independent validation."
+  },
+  "caveats": "No photograph of the lower doors here. Ground glazing inferred below visible transoms. The blue scaffold and street objects are omitted. Small relief and shafts simplified; depths and finishes approximate. Setback boundaries are estimates; low rear patch extended over mixed end returns. Plain party walls and rear. No inference of present-day condition."
+}

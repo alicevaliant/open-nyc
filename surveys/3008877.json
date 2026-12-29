@@ -1,0 +1,316 @@
+{
+  "bin": 3008877,
+  "tile": [
+    4823,
+    6162
+  ],
+  "feature": 2481680482,
+  "ring": [
+    [
+      -441,
+      10818
+    ],
+    [
+      -497,
+      10971
+    ],
+    [
+      -507,
+      10968
+    ],
+    [
+      -562,
+      11117
+    ],
+    [
+      -572,
+      11113
+    ],
+    [
+      -580,
+      11134
+    ],
+    [
+      -549,
+      11146
+    ],
+    [
+      -541,
+      11124
+    ],
+    [
+      -517,
+      11133
+    ],
+    [
+      -505,
+      11098
+    ],
+    [
+      -486,
+      11105
+    ],
+    [
+      -483,
+      11097
+    ],
+    [
+      -475,
+      11100
+    ],
+    [
+      -468,
+      11080
+    ],
+    [
+      -484,
+      11074
+    ],
+    [
+      -450,
+      10980
+    ],
+    [
+      -440,
+      10984
+    ],
+    [
+      -438,
+      10977
+    ],
+    [
+      -431,
+      10979
+    ],
+    [
+      -424,
+      10959
+    ],
+    [
+      -440,
+      10953
+    ],
+    [
+      -406,
+      10858
+    ],
+    [
+      -396,
+      10862
+    ],
+    [
+      -392,
+      10853
+    ],
+    [
+      -387,
+      10855
+    ],
+    [
+      -380,
+      10839
+    ],
+    [
+      -397,
+      10831
+    ],
+    [
+      -400,
+      10828
+    ],
+    [
+      -432,
+      10815
+    ],
+    [
+      -437,
+      10816
+    ]
+  ],
+  "bbl": 3006140001,
+  "address": "685 Columbia Street, Brooklyn",
+  "identity": "NYC footprint and address 685 COLUMBIA ST. The matched single feature encloses the long storage block and attached structures. The exterior view from the north shows the isolated near headhouse, much longer and higher workhouse toward the far end, and a narrow detached-looking tower beyond, at the positions and relative heights of the laser clusters.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Red_Hook_Grain_Terminal,_Brooklyn,_New_York,_US.jpg",
+      "credit": "Clyde Charles Brown",
+      "date": "2025-07-24",
+      "license": "CC BY-SA 4.0",
+      "sha256": "9495d1e09e98f1d35183b18fb7693bff8c1297a6298a0e8929af56ff7cebaf6d",
+      "size": [
+        960,
+        640
+      ],
+      "observed": "Across trees and a wall: tall weathered cylindrical flutes under a dark windowed gallery. The near corner curves around under thin exposed supports. Close-set rectangular multi-pane lights along the gallery; wider-spaced openings on upper blocks. Short upper tower with one axis on each visible face and a longer workhouse with three bands of openings. Two dark pipes descend across the near flutes. Low brown annex with two visible rows of windows, then a separate-looking pale narrow shaft. Trees and fencing conceal the bottom.",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT, levels 0–8. Local x along first edge toward the channel; +z toward photographer. All heights in metres.",
+    "grade": "425 class 2 ground returns in 0<x<145, 6<z<11: median 1.79 m, P10–90 1.55–2.01 m. Use a flat 1.70 m reference, rendered at path grade.",
+    "roof": "Inset samples [x0,x1,z0,z1, model height, count, median absolute residual, number within 0.5 m]. Descriptive check of the surfaces used to choose the steps, not a holdout. First rear shoulder has mixed returns; 30/60 points on the upper level near 39.76 m, consistent with the other two shoulders.",
+    "samples": [
+      [
+        2,
+        70,
+        -4,
+        -2,
+        37.27,
+        336,
+        0.1,
+        336
+      ],
+      [
+        1,
+        8,
+        -14,
+        -7,
+        51.36,
+        128,
+        0.055,
+        120
+      ],
+      [
+        86,
+        125,
+        -14,
+        -7,
+        57.92,
+        692,
+        0.04,
+        680
+      ],
+      [
+        146,
+        155,
+        5,
+        9,
+        32.18,
+        97,
+        0.04,
+        92
+      ],
+      [
+        76,
+        143,
+        1,
+        4,
+        15.4,
+        564,
+        0.05,
+        543
+      ],
+      [
+        58,
+        65,
+        -28,
+        -24,
+        33.61,
+        101,
+        0.07,
+        101
+      ]
+    ],
+    "silos": "Robust periodic circular fit on 198 returns at 1<x<73, −2<z<1, 17<h<32: pitch 3.663 m, radius 3.22 m, first center x=0.944 m, median radial residual 0.040 m. Next 201 at 73<x<125 give 3.666 m pitch. End returns show five outward lobes. Use 35 long scallops and 5 across; this describes the exposed skin, not the internal storage layout.",
+    "camera": "Twelve upper corners, including the end shaft and narrow rear appendage, constrain a perspective fit: local eye [−33.374,1.70,49.649] versus Commons location approximately [−34.89,52.49] in plan. Yaw from −z toward +x 0.87876 rad, upward pitch 0.31421, image roll −0.03399. Principal point (480,320), fitted focal length 819.56 px.",
+    "photoCheck": "Gallery centers, in source pixels from top left. Inversion on z=0 indicates a 5.49 m window pitch, different from the fluting. Packed opening centers reproject with median error 1.58 px, maximum 4.97 px. Added downpipes at two grooves, adjusted the high workhouse row and varied upper concrete tone after overlay. Weathering is illustrative.",
+    "galleryCentersPx": [
+      [
+        280,
+        159
+      ],
+      [
+        331,
+        182
+      ],
+      [
+        380,
+        200
+      ],
+      [
+        424,
+        220
+      ],
+      [
+        462,
+        239
+      ],
+      [
+        496,
+        256
+      ],
+      [
+        529,
+        268
+      ],
+      [
+        555,
+        279
+      ],
+      [
+        582,
+        290
+      ],
+      [
+        606,
+        300
+      ],
+      [
+        628,
+        311
+      ],
+      [
+        651,
+        319
+      ],
+      [
+        670,
+        328
+      ],
+      [
+        688,
+        336
+      ],
+      [
+        705,
+        343
+      ],
+      [
+        720,
+        350
+      ],
+      [
+        734,
+        356
+      ],
+      [
+        748,
+        361
+      ],
+      [
+        762,
+        367
+      ],
+      [
+        774,
+        372
+      ],
+      [
+        785,
+        376
+      ],
+      [
+        796,
+        381
+      ],
+      [
+        807,
+        387
+      ]
+    ]
+  },
+  "caveats": [
+    "Partial elevation of the basin side and near end. Rear faces, connecting blocks and distant secondary structures have approximate laser massing, not individually read façades. Repeated curved profile extrapolated around hidden sides.",
+    "Lower structure screened by trees and fencing; no attempt to reconstruct interiors, inscriptions, graffiti, damage or plant. Colour, mullions, supports and concrete stains schematic. Path location is a model viewpoint, not access guidance."
+  ]
+}

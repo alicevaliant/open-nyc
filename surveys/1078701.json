@@ -1,0 +1,229 @@
+{
+  "bin": 1078701,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 2487736000,
+  "ring": [
+    [
+      2445,
+      -5580
+    ],
+    [
+      2455,
+      -5598
+    ],
+    [
+      2363,
+      -5649
+    ],
+    [
+      2373,
+      -5667
+    ],
+    [
+      2368,
+      -5670
+    ],
+    [
+      2378,
+      -5687
+    ],
+    [
+      2368,
+      -5693
+    ],
+    [
+      2339,
+      -5640
+    ]
+  ],
+  "bbl": "1008440017",
+  "address": "31 Union Square West, Manhattan",
+  "identity": "The city record for BIN 1078701 gives 31 Union Square West on lot 1008440017. It overlaps OpenStreetMap way 248773600 by 89–90%. The tile places number 31 at the corner of East 16th Street. The 9.32 m Union Square face beside the lower, narrow 33 and the 55.13 m return along East 16th match the scale and orientation of the two pictured façades. The camera coordinate maps to x = −20.13, d = −15.07 m, about 5 m from the visual fit.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Bank_of_the_Metropolis.jpg",
+      "credit": "DieNormativität (German Wikipedia)",
+      "date": "2012-08-08",
+      "license": "CC BY-SA 3.0 Unported",
+      "sha256": "e3b057d08bc203b185f60e9e3065d0c9e463d7068bdaecbfb7e878b3fc25fdf4",
+      "size": [
+        500,
+        750
+      ],
+      "observed": "Looking up at a pale masonry corner. Dark round columns under a shallow bow face the square. Horizontal grooves and a long cornice turn the corner above the lower windows. Three vertical stacks face the square, with dark patterned panels below the sills. The first three stacks on the long return repeat this pattern. A darker ten-bay section has a separate intermediate cornice. A deep belt, framed attic windows and a broad dark green cap tie the walls together. Street fixtures, umbrellas and people obscure much of the lower work."
+    }
+  ],
+  "fit": {
+    "scope": "Paired upper street elevations, entrance surround and roof. x from ring[0] to ring[1], d into lot; heights above grade, metres. Keep original lower wall UVs, finish and material under the entry frame and below 5.46 m on the shop side. No tenant details inferred.",
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. Class 2 near Union Square: 75 returns 0 < x < 9.35, −6 < d < 0, P10/50/90 = 12.844/12.93/12.98. East 16th Street: 236 returns −6 < x < 0, 0 < d < 55, median 12.72. Model uses front median and park-side path deck −0.90.",
+    "planes": "Class 1. Name, x limits, d limits, constant, height intercept, slope, count, held-out median absolute error, number within 0.5 m. Five folds by (floor(x/2)+floor(d/2)) mod 5, fitting a constant by least squares with three rejection rounds beyond max(0.45 m, 2.5 times median error). Small samples only indicate possible heights. Merged the long plate and return at 60.48 m.",
+    "levels": [
+      [
+        "front deck",
+        1,
+        8,
+        2,
+        5.9,
+        "c",
+        60.4871,
+        0.0,
+        27,
+        0.049,
+        21
+      ],
+      [
+        "side path",
+        0.9,
+        3.7,
+        7,
+        24,
+        "c",
+        60.4219,
+        0.0,
+        38,
+        0.032,
+        32
+      ],
+      [
+        "middle",
+        1,
+        8.4,
+        28,
+        44,
+        "c",
+        60.4787,
+        0.0,
+        124,
+        0.045,
+        113
+      ],
+      [
+        "raised front",
+        5.5,
+        8.3,
+        8,
+        15.4,
+        "c",
+        67.38,
+        0.0,
+        15,
+        0.047,
+        15
+      ],
+      [
+        "small high cluster",
+        4.7,
+        6.8,
+        20,
+        22,
+        "c",
+        70.844,
+        0.0,
+        5,
+        0.29,
+        5
+      ],
+      [
+        "raised rear",
+        4.4,
+        8.8,
+        48.2,
+        51.9,
+        "c",
+        65.9338,
+        0.0,
+        29,
+        0.05,
+        29
+      ],
+      [
+        "rear edge",
+        2.2,
+        13,
+        53,
+        54.6,
+        "c",
+        63.5307,
+        0.0,
+        29,
+        0.071,
+        29
+      ],
+      [
+        "return",
+        14.8,
+        26.6,
+        51.5,
+        54.5,
+        "c",
+        60.6796,
+        0.0,
+        61,
+        0.113,
+        50
+      ]
+    ],
+    "extra": "Class 1 medians: 31 high (>61 m) returns in 0 < x < 9.3, −0.5 < d < 1 at 61.84 m and 7 in (8,11) at 9.66 m support the upper and lower cornices. Rear cluster 11.55–13.56 x 48.1–51 d: 14 returns, median 66.69. Mixed support 5.45–8.49 x 18.92–25.27 d excluding 4.72–6.76 x 19.8–22.12 d: 23 returns, median 64.18. These are not holdout checks.",
+    "projection": "Two-plane rectification from fitted roof, front belt, corner and street ends. Camera (x,d,y) = (−22.20,−20.04,1.64), bearing 0.70749 rad from +d toward +x, elevation 0.54366, roll 0.00389, focal length 544 px about (250,375). Moved the three front sash axes from 2.18,4.66,7.14 to 2.56,5.09,7.59 m after checking the packed overlay. Rows below are observed then projected pixels: corner belt and roof soffit, lower outer jambs and upper left jamb on the short face, two jambs on the return and both ends of the intermediate cornice. A check on interpretation, not independent precision.",
+    "controls": [
+      [
+        315,
+        451,
+        315,
+        450
+      ],
+      [
+        289,
+        34,
+        289,
+        35
+      ],
+      [
+        338,
+        458,
+        337,
+        458
+      ],
+      [
+        403,
+        483,
+        400,
+        482
+      ],
+      [
+        309,
+        138,
+        309,
+        136
+      ],
+      [
+        287,
+        461,
+        289,
+        461
+      ],
+      [
+        281,
+        147,
+        277,
+        141
+      ],
+      [
+        211,
+        264,
+        214,
+        267
+      ],
+      [
+        75,
+        380,
+        73,
+        383
+      ]
+    ]
+  },
+  "caveats": "Commons gives August 2012; the 8th comes from EXIF. The original upload was on August 19 and transfer to Commons in January 2013. Later laser and material records need not match the photographed condition. The distant end, concealed windows, depth of relief, column bases and crown motifs are estimated. No separate fit for the blind sides, rear façades, shop or doors. Small mixed roof clusters are simplified blocks, not identified equipment."
+}

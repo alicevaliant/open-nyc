@@ -1,0 +1,144 @@
+{
+  "bin": 1008847,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 2478580460,
+  "ring": [
+    [
+      1393,
+      -4393
+    ],
+    [
+      1448,
+      -4363
+    ],
+    [
+      1487,
+      -4434
+    ],
+    [
+      1429,
+      -4466
+    ],
+    [
+      1392,
+      -4400
+    ]
+  ],
+  "bbl": 1005500022,
+  "address": "1 Fifth Avenue",
+  "identity": "NYC records give 1 5 AVE for this BBL and BIN. One chamfered west corner and the measured crown on the east side of Fifth Avenue select the ring, not other polygons of the same map feature. Commons names 1 Fifth Avenue and the Washington Square view. Its location marker falls near the site rather than at a plausible camera station. The visible chamfers, changing widths, terrace heights and right-hand return agree with a park view toward the south elevation.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Art_Deco_Building_on_1_Fifth_Avenue_from_Washington_Square_Park_2019-09-29_23-14.jpg",
+      "credit": "Axel Tschentscher",
+      "date": "2019-09-29",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sha256": "ef516a0257a9a1006e93cbc837330a960f145aa5438c62c7386d8a939c9aa860",
+      "size": [
+        500,
+        750
+      ],
+      "observed": "The upper tower from Washington Square: four window rows on the tall buff setback, each with two close central lights and outer singles. Narrower corner openings wrap onto the chamfers. Twin slots, long ribs and projecting blades break the parapet. Above a nearly blind step, a green pointed hip stands in front of a taller masonry cap. Two rows of the wider tier below are partly obscured by branches; the ground floor is out of frame."
+    }
+  ],
+  "fit": {
+    "scope": "South-facing crown and upper setbacks. Exact mapped wall edges below with the ordinary generated bays. Not a survey of the street frontage.",
+    "frame": "x from ring[0] to ring[1], z positive out toward Washington Square, metres above sidewalk.",
+    "scan": "USGS NY_NewYorkCity class 2, x 0–28, z 0–5: 186 samples, median grade 8.50 m (10–90% 8.40–8.70). Inset class 1 medians above this datum, listed as [x range, z range, n, height]. The two principal decks sit below their higher parapets. Sparse higher machinery and secondary setbacks are simplified.",
+    "levels": [
+      [
+        [
+          7,
+          18
+        ],
+        [
+          -1.2,
+          0.2
+        ],
+        40,
+        46.385
+      ],
+      [
+        [
+          6,
+          20
+        ],
+        [
+          -3.1,
+          -2
+        ],
+        34,
+        52.025
+      ],
+      [
+        [
+          7,
+          20
+        ],
+        [
+          -6,
+          -4.3
+        ],
+        14,
+        57.95
+      ],
+      [
+        [
+          21.55,
+          23.65
+        ],
+        [
+          -10.5,
+          -8.1
+        ],
+        11,
+        67.03
+      ],
+      [
+        [
+          6.5,
+          19
+        ],
+        [
+          -10.5,
+          -8.4
+        ],
+        57,
+        82.24
+      ],
+      [
+        [
+          10,
+          16
+        ],
+        [
+          -13.3,
+          -11.5
+        ],
+        13,
+        92.34
+      ],
+      [
+        [
+          11.2,
+          14.6
+        ],
+        [
+          -19.8,
+          -16.6
+        ],
+        16,
+        106.565
+      ]
+    ],
+    "photo": "Fit an upright perspective projection to ten approximate silhouette controls at the cap, blind tower and main setback. Front parapet from (98,351) to (308,332); shoulder corners (99,562) and (307,544); highest block (212,99) to (257,92). Calibration residual 1.85 px RMS, not independent accuracy. Fitted centres x 8.51,12.01,13.64,17.16 from image columns 135,189,214,269. Projected rows and hip onto the preview; corrected the lower row centres to meet columns 132,188,212,264,301,352. The upper glass pattern repeats at 3.065 m."
+  },
+  "caveats": [
+    "The image is from 2019. Material hues, glazed corner widths, depths of setbacks and fine relief are approximate. Foliage obscures sections of two lower rows.",
+    "No photographed street entrance or shops. The lower body uses the ordinary wall plan. Other elevations and lower setbacks represent massing, not measured openings."
+  ]
+}

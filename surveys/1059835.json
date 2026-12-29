@@ -1,0 +1,53 @@
+{
+  "bin": 1059835,
+  "tile": [
+    4825,
+    6154
+  ],
+  "feature": 2749862572,
+  "ring": [
+    [
+      7460,
+      -23918
+    ],
+    [
+      7407,
+      -23824
+    ],
+    [
+      7520,
+      -23760
+    ],
+    [
+      7573,
+      -23855
+    ]
+  ],
+  "bbl": 1019910001,
+  "address": "61 Claremont Avenue, Manhattan",
+  "identity": "Interchurch Center. City record at 61 Claremont Avenue identifies the single full-block footprint between West 119th and 120th. The photo looks at its opposite Riverside Drive entrance: the 49 m short face matches the stepped silhouette with projecting middle and a recessed door bank. Evening sunlight on 17 March (EXIF 18:30) and the broad roadway favor the west over the east side.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Interchurch-center.jpg",
+      "credit": "Americasroof",
+      "date": "2009-03-17",
+      "license": "CC BY 3.0",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "e520ac9bac777ed138a0cd51b75d8fc5c450dda0cf318ac62e49349d177bcd1d",
+      "observed": "Warm pale blocks with a projecting centre, seven window stacks between finely ribbed spandrels. Five stacks each side with similar square-edged deep lights. Four more rows over the centre; stepped shoulders. Solid first-storey apron cut by a recessed bronze-coloured glazed entry, high transoms and shallow steps. Cars, trees and lamp obscure lower wall, glass and part of left setback."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8; x right along the 48.84 m first edge (toward West 119th), d inward. Heights in metres.",
+    "grade": "36.33 m median of 271 class 2 returns 0<x<48.84, −8<d<−1; 10th–90th percentiles 35.82–36.77. Model uses level street.",
+    "roof": "Class 1 and 17 samples above that grade: 1<x<3 and 1<d<56, 268 at median 54.28 m (99% within 0.5); 15<x<33 and 1<d<10, 118 at 68.74 (88%); 5<x<8 and 6<d<51, 92 at 68.82 (91%); 10<x<15 and 14<d<46, 102 at 73.57 (91%). Corresponding class 1 alone: 59 at 54.32, 41 at 68.79, 23 at 68.85, 15 at 73.62. Mixed core 17<x<32 and 12<d<46: 853, 10th/50th/90th percentiles 73.56/78.17/83.27. Approximate high screens and volumes from 2 m sections, not a continuous 83 m slab. Façade returns about 1 m farther out across centre than wings; normalize wings to map edge.",
+    "projection": "Fit approximate pinhole with radial distortion to shoulder corners, central edges and window centres (500 × 667 preview; nominal eye 1.6 m, x=34.96 d=−44.29; yaw −0.203 rad from inward, elevation 0.434, image rotation −0.057, focal length 526 px, radial coefficient −0.060 normalized to focal length). First central row end and middle panes observed near (163,498), (243,490), (325,483), projected (163,497), (241,490), (325,483). Overlay of packed panes led to shortening upper row pitch to 3.39 m. Left top light projects near (172,43), read about (172,44). Lower door bank spans about u=196–314; narrowed model glazing from projected 184–328 to 195–315. Approximate controls, not an independent calibration."
+  },
+  "caveats": [
+    "Only Riverside Drive fitted; other elevations mass only.",
+    "Riverside orientation inferred from evening lighting and road width, not a geotag. Left setback windows partly inferred from right. Recess, steps and rib depths are approximate, door subdivisions simplified. Flat street does not follow local grade. Laser envelopes do not resolve the individual high rooftop fixtures."
+  ]
+}

@@ -1,0 +1,291 @@
+{
+  "bin": 1001967,
+  "tile": [
+    4823,
+    6159
+  ],
+  "feature": 2496648020,
+  "ring": [
+    [
+      -570,
+      -1030
+    ],
+    [
+      -595,
+      -989
+    ],
+    [
+      -567,
+      -972
+    ],
+    [
+      -577,
+      -955
+    ],
+    [
+      -533,
+      -931
+    ],
+    [
+      -568,
+      -871
+    ],
+    [
+      -541,
+      -854
+    ],
+    [
+      -511,
+      -904
+    ],
+    [
+      -496,
+      -895
+    ],
+    [
+      -456,
+      -962
+    ]
+  ],
+  "bbl": 1001760018,
+  "address": "185 West Broadway, Manhattan",
+  "identity": "NYC footprints 1001967, 43 Worth St, lot 1001760018. The irregular campus spans the block. Commons identifies the New York Law School entrance at 185 West Broadway; number visible, accurate corner position north of 179 and beside Leonard Street. The 21.7 m northwestern edge matches this stepped glass front, not the narrow Worth return.",
+  "sources": [
+    {
+      "credit": "Leonora1805 at English Wikipedia",
+      "date": "2013-10-16",
+      "license": "CC BY-SA 3.0 Unported",
+      "size": [
+        500,
+        750
+      ],
+      "observed": "The number 185 is on the glazing beside two pairs of silver-framed doors. A comb-like canopy projects above them. A pale fascia divides the lobby from a broad screen, with seven fields between thin vertical bars, narrow outer fields and closely spaced horizontal blades. Narrow bluer recessed left strip with a column, pale projecting right pier and roof screen above. Tree, car, people and crop obscure threshold and right side.",
+      "controls": [
+        [
+          3.25,
+          22.2,
+          148,
+          164
+        ],
+        [
+          14.5,
+          22.2,
+          400,
+          160
+        ],
+        [
+          3.25,
+          4.95,
+          105,
+          570
+        ],
+        [
+          14.5,
+          4.95,
+          470,
+          565
+        ]
+      ],
+      "coursesYpx": [
+        570,
+        553,
+        528,
+        502,
+        478,
+        455,
+        431,
+        409,
+        396,
+        375,
+        355,
+        335,
+        317,
+        298,
+        282,
+        271,
+        255,
+        240,
+        225,
+        211,
+        198,
+        184,
+        175,
+        164
+      ],
+      "doorJointsXpx": [
+        123,
+        160,
+        196,
+        225,
+        260,
+        295
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:New_York_Law_School_main_entrance.jpg",
+      "sha256": "364c96462f80d0dd9da6f1191775d888c89101a8e4f8f3ade2b83ce30d470d15"
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8; coordinates in metres from first ring vertex, x along first edge, d inward. Heights above frontage datum.",
+    "regions": "Class 1 open boxes [xmin, xmax, dmin, dmax, count, median m, median absolute prediction error m, count within 0.5 m]. Predict by median of other bands, withholding each floor(2x) mod 5 in turn. Exploratory sections, not a test of the entire footprint or setback boundaries.",
+    "boxes": [
+      [
+        1,
+        5,
+        4,
+        38,
+        240,
+        21.125,
+        0.06,
+        199
+      ],
+      [
+        1,
+        5,
+        41,
+        56,
+        80,
+        26.415,
+        0.093,
+        68
+      ],
+      [
+        6,
+        21,
+        2,
+        4,
+        22,
+        26.255,
+        0.043,
+        21
+      ],
+      [
+        17,
+        52,
+        45,
+        51,
+        287,
+        33.02,
+        0.04,
+        262
+      ],
+      [
+        56,
+        60,
+        40,
+        50,
+        64,
+        26.095,
+        0.03,
+        64
+      ],
+      [
+        16,
+        25,
+        26,
+        29,
+        42,
+        32.96,
+        0.05,
+        34
+      ],
+      [
+        22,
+        29,
+        31,
+        36,
+        48,
+        6.59,
+        1.015,
+        13
+      ],
+      [
+        24,
+        30,
+        16,
+        20,
+        31,
+        32.97,
+        0.025,
+        31
+      ],
+      [
+        22,
+        27,
+        40,
+        43,
+        26,
+        36.63,
+        0.035,
+        26
+      ],
+      [
+        8,
+        17,
+        9,
+        14,
+        90,
+        33.825,
+        0.285,
+        53
+      ]
+    ],
+    "grade": "43 class 2 returns, x within frontage and −5 < d < −1. Median 3.42 m; P10–90 3.33–3.51. Level model sidewalk. Leonard side rises over a metre in the scan.",
+    "roof": "West Broadway corner roof 21.12, deeper slab 26.26, high wings 33.02, east projection and rear edge simplified at the intermediate slab height. A well-supported high box at 36.63. Low court and mixed returns at front mechanical enclosure generalized. Front-edge samples within one metre reach 22.3 on the screen and 27.9 on the pale pier.",
+    "rectification": "Planar fit from [x, height, u, v] controls in preview pixels, using inferred fascia elevation and scan edge heights. Packed glazing overlay used to lower the top of the left strip and shift its transoms. Three screen joints, two course and two door-head fitting checks within 4 px. At the offset pier cap the planar prediction misses by 7 px. This does not verify projection depths.",
+    "comparison": "[x, height, u, v] from top left. Fitting checks, not holdouts.",
+    "alignment": [
+      [
+        14.45,
+        27.7,
+        380,
+        74
+      ],
+      [
+        6.07,
+        4.95,
+        197,
+        570
+      ],
+      [
+        8.03,
+        4.95,
+        260,
+        570
+      ],
+      [
+        11.97,
+        4.95,
+        388,
+        570
+      ],
+      [
+        7.75,
+        16.22,
+        250,
+        271
+      ],
+      [
+        7.75,
+        9.45,
+        250,
+        431
+      ],
+      [
+        4.04,
+        2.22,
+        123,
+        670
+      ],
+      [
+        8.99,
+        2.22,
+        295,
+        670
+      ]
+    ]
+  },
+  "caveats": [
+    "The file summary says October 16; EXIF says October 15, 2013. Not necessarily the present entrance.",
+    "Partial West Broadway elevation only. Lettering omitted. Pier width, hidden right-hand bays, fin and canopy depths, lower glazing and cutoff sill inferred. Unseen wings use massing, not photographed elevations. Roof details and court boundaries approximate."
+  ]
+}

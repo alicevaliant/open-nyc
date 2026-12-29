@@ -1,0 +1,134 @@
+{
+  "bin": 1076254,
+  "address": "222 Riverside Drive, Manhattan",
+  "tile": [
+    4825,
+    6155
+  ],
+  "feature": 2708995510,
+  "bbl": "1012537502",
+  "ring": [
+    [
+      5180,
+      -19916
+    ],
+    [
+      5182,
+      -19911
+    ],
+    [
+      5202,
+      -19900
+    ],
+    [
+      5207,
+      -19901
+    ],
+    [
+      5220,
+      -19894
+    ],
+    [
+      5221,
+      -19889
+    ],
+    [
+      5234,
+      -19882
+    ],
+    [
+      5238,
+      -19883
+    ],
+    [
+      5242,
+      -19890
+    ],
+    [
+      5266,
+      -19876
+    ],
+    [
+      5277,
+      -19897
+    ],
+    [
+      5247,
+      -19914
+    ],
+    [
+      5254,
+      -19926
+    ],
+    [
+      5241,
+      -19932
+    ],
+    [
+      5238,
+      -19925
+    ],
+    [
+      5225,
+      -19932
+    ],
+    [
+      5219,
+      -19933
+    ],
+    [
+      5225,
+      -19944
+    ],
+    [
+      5201,
+      -19958
+    ],
+    [
+      5195,
+      -19957
+    ],
+    [
+      5191,
+      -19947
+    ],
+    [
+      5193,
+      -19943
+    ],
+    [
+      5189,
+      -19939
+    ],
+    [
+      5188,
+      -19932
+    ],
+    [
+      5185,
+      -19931
+    ]
+  ],
+  "identity": "NYC BIN 1076254 on BBL 1012537502 is 222 Riverside Drive, at West 94th Street. The Commons description, mapped street corner, angled corner light, projecting five-bay plane, recessed pair and rising terraces identify the subject. The pale curved building on the right edge is separate.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:222_Riverside_Drive,_corner_of_94th_Street,_Upper_West_Side,_Manhattan,_New_York.jpg",
+      "credit": "Deansfa",
+      "date": "2017-12-25",
+      "license": "CC BY-SA 4.0",
+      "sha256": "7f1d4655718a291a6e6236ed3c9b9c0363e8f8b776090263e5c1840f594f3071",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Chamfered corner with tall transomed windows. Five lights across the brick bay, including two narrow ones and stacked dark grilles. Recess to the right has two broad multi-light groups. Pale two-row base over a low plinth, repeated ivory bands high on the shaft, stepped terraces, narrow curved stack on the left. Tree limbs and cars cover the lowest courses. Top and east end beyond the frame."
+    }
+  ],
+  "fit": {
+    "frame": "Metres from western chamfer start. East/south grid rotated 29°, x along 94th, z out. Model street grade −0.68 m.",
+    "laser": "USGS NY_NewYorkCity: 127 class 2 returns at 0<x<30, 2.5<z<8, median 16.38 m. Grade rises roughly 0.82 m between outer six-metre bins. Heights above median: 42.64 m (28 points x=1–13,z=.06–1), 49.15 (12 points x=33–40,z=−5.8 to −5.1), 55.39 (93 points x=3–5,z=−20 to −9), 61.79 (162 points x=6–11,z=−19 to −7). Easternmost wing interior 55.46 m (139 points), lower than west terrace. A mixed central crown climbs through 68 to about 73 m.",
+    "projection": "Approximate pinhole camera x,y,z −8.50,1.38,39.09 m; yaw 17.96° from −z toward x, elevation 19.71°, roll −3.35°, f 575 px. Initial 42.64 m identification of first high belt missed the right corner by 23 px. Placing this band at the 36.85 m cluster and stone transition at 8.6 m aligns the five-bay field. Upper corners project at (244,93),(353,126) vs (242,94),(356,127); lower at (220,425),(355,441) vs (214,427),(358,440). Side return residuals up to 15 px.",
+    "verification": "Projected packed pane outlines on the 500×667 preview. The five near-corner columns and adjoining two broad stacks follow the image, with larger offsets in the partly hidden base and on the narrower return. Top two tiers of shaft glazing lowered 0.32 m to clear the first setback trim."
+  },
+  "caveats": "Partial fit of 94th Street corner and shorter Riverside return. Curved stack and grilles simplified. Farther bays and terraces extrapolate patterns; parapets, mechanical housings and setbacks approximate. Ground flattened, lowest level partly hidden; no entrance or rear opening claim. Photography and laser dates may differ."
+}

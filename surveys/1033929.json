@@ -1,0 +1,289 @@
+{
+  "bin": 1033929,
+  "tile": [
+    4825,
+    6155
+  ],
+  "feature": 2693059470,
+  "ring": [
+    [
+      4397,
+      -18657
+    ],
+    [
+      4363,
+      -18595
+    ],
+    [
+      4391,
+      -18579
+    ],
+    [
+      4395,
+      -18585
+    ],
+    [
+      4416,
+      -18573
+    ],
+    [
+      4426,
+      -18591
+    ],
+    [
+      4412,
+      -18599
+    ],
+    [
+      4411,
+      -18597
+    ],
+    [
+      4406,
+      -18600
+    ],
+    [
+      4414,
+      -18615
+    ],
+    [
+      4438,
+      -18601
+    ],
+    [
+      4448,
+      -18617
+    ],
+    [
+      4450,
+      -18616
+    ],
+    [
+      4455,
+      -18626
+    ]
+  ],
+  "bbl": 1012470057,
+  "address": "350 West 86th Street, Manhattan",
+  "identity": "The Commons caption gives 137 Riverside Drive at West 86th Street. The city building record gives 350 W 86 ST for this same southwest corner. The two long uninterrupted walls meet at the northwest corner of the mapped ring, opposite Riverside Park. The oblique view from the intersection puts the north wall in shade at left, the west wall in sun at right. Both have the deep upper cornice seen in the edge returns.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:The_Clarendon,_137_Riverside_Drive,_86th_Street_corner,_Upper_West_Side,_Manhattan,_New_York.jpg",
+      "credit": "Deansfa",
+      "date": "2017-12-25",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "81a5ea092984d490f7b8278359f4685cd91d8dd6b57ec2fb5c58a3899a44d2f2",
+      "observed": "Warm dark brick shaft over three storeys of pale masonry. Pair at left of the shaded wall, one slit-width bay, then regular singles. Closer pairs face Riverside. Dark sashes with a horizontal rail; pale individual sills. Elaborate rectangular heads in the lowest brick row, three small contrasting keys above the next; light bands and recessed brick panels below a cream attic with a broad bracketed eave. A dark canopy under scaffolding on the north side.",
+      "controlsPx": {
+        "West86frame": [
+          [
+            29,
+            539
+          ],
+          [
+            294,
+            553
+          ],
+          [
+            275,
+            -24
+          ],
+          [
+            70,
+            124
+          ]
+        ],
+        "RiversideFrame": [
+          [
+            294,
+            553
+          ],
+          [
+            473,
+            531
+          ],
+          [
+            422,
+            159
+          ],
+          [
+            275,
+            -24
+          ]
+        ],
+        "West86MidRow": [
+          [
+            74,
+            290
+          ],
+          [
+            84,
+            287
+          ],
+          [
+            108,
+            274
+          ],
+          [
+            118,
+            271
+          ],
+          [
+            132,
+            267
+          ],
+          [
+            158,
+            256
+          ],
+          [
+            191,
+            244
+          ],
+          [
+            222,
+            231
+          ],
+          [
+            262,
+            216
+          ]
+        ],
+        "RiversideMidRow": [
+          [
+            299,
+            210
+          ],
+          [
+            313,
+            220
+          ],
+          [
+            332,
+            232
+          ],
+          [
+            341,
+            237
+          ],
+          [
+            355,
+            248
+          ],
+          [
+            364,
+            254
+          ],
+          [
+            378,
+            264
+          ],
+          [
+            391,
+            272
+          ],
+          [
+            400,
+            279
+          ],
+          [
+            411,
+            287
+          ]
+        ],
+        "stoneCourseCorner": [
+          287,
+          350
+        ]
+      }
+    }
+  ],
+  "fit": {
+    "scope": "West 86th and Riverside, metres above a common sidewalk. Rectification from grade to eave on each wall, order lower left, lower right, upper right, upper left. Upper shared corner extrapolated beyond image. A second pass straightened the far north-wall columns. Mid-row marks are alignment checks, not an independent holdout. Outer eave corner controls adjusted by a few pixels for common-floor alignment. Approximate homographies map north and west mid-row positions into the photo.",
+    "floors": [
+      [
+        5.56,
+        7.67
+      ],
+      [
+        8.95,
+        11.13
+      ],
+      [
+        12.23,
+        14.46
+      ],
+      [
+        15.94,
+        17.94
+      ],
+      [
+        18.85,
+        20.87
+      ],
+      [
+        21.87,
+        23.91
+      ],
+      [
+        25.21,
+        27.27
+      ],
+      [
+        28.47,
+        30.51
+      ],
+      [
+        32.03,
+        33.99
+      ],
+      [
+        35.44,
+        37.58
+      ],
+      [
+        38.92,
+        40.91
+      ]
+    ],
+    "north": [
+      3.53,
+      5.37,
+      9.02,
+      10.64,
+      12.6,
+      16.3,
+      20.31,
+      23.76,
+      27.78
+    ],
+    "west": [
+      2,
+      4,
+      6.75,
+      8.15,
+      10.82,
+      12.65,
+      15.36,
+      18.1,
+      20.1,
+      22.94,
+      27.3,
+      29.3
+    ],
+    "grade": "USGS NY_NewYorkCity lidar: 117 class-2 returns 2–8 m out from Riverside along the 32 m wall, median 23.31 m.",
+    "laser": "Riverside frame x along street, d inwards. Edge sample: x=1–31 and 0<d<0.72 for the cornice: 79 returns, median 43.64 m. Wing samples x=2.3–9 d=2.8–8 and x=23–29.8 d=2.5–7.9: 175 returns at 49.04 m median. Predict withheld squares (floor(x)+2 floor(d)) mod 5=1 by training median: 14 edge and 28 wing samples with median absolute errors 0.075 and 0.045 m. Rear x=3–6.3 d=10–26: median 43.32 m, n=145. Central 11–22 by 10–14: n=159, median 53.29 m with mixed levels. Higher profile around x=16 d=8 and smaller terraces simplified.",
+    "eave": 43.64,
+    "roof": 43.32,
+    "wing": 49.04,
+    "center": 53.29
+  },
+  "caveats": [
+    "The base was scaffolded in 2017. The north canopy is visible; door placement, grade-level openings, relief, sill heights and materials are approximate. Temporary scaffolding omitted.",
+    "Branches obscure the far Riverside bays; narrow windows and upper repeats are interpreted. Roof levels combine mixed returns; the central slope, small plant, attic and courtyard profiles are approximate. Side and courtyard walls plain."
+  ]
+}

@@ -1,0 +1,395 @@
+{
+  "bin": 1001012,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 2779047330,
+  "ring": [
+    [
+      -933,
+      1725
+    ],
+    [
+      -903,
+      1747
+    ],
+    [
+      -902,
+      1745
+    ],
+    [
+      -901,
+      1746
+    ],
+    [
+      -861,
+      1692
+    ],
+    [
+      -889,
+      1667
+    ]
+  ],
+  "bbl": "1000410022",
+  "address": "60 William Street, Manhattan",
+  "identity": "Our Lady of Victory at 60 William Street, per the Commons description and city BIN. Short gable faces Pine, longer wall with secondary door faces William at the shared corner. City footprint year 1947; caption says built 1946 and filename suggests a different date.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:20110121.17.NYC.Downtown.WmSt.ChasePlaza.OurLadyofVictory.1945-5.d.Eggers%26Higgins_taken_by_James_Russiello.jpg",
+      "credit": "James Russiello (James Russiello2); visibility adjustment by Beyond My Ken",
+      "date": "2011-01-21",
+      "license": "Public domain (released by author)",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "e641206f5c9574404cc2776cb9be766e5078a027a86268e2f9603b1e354cabb6",
+      "observed": "Red brick with pale continuous bands. Pine side has a cross and small pediment over a framed inscription, a tall recessed arch with stone reveals and dark gridded glazing, and a projecting canopy on round columns below clustered figures. On William, a panelled door, small cross and wall sculpture by the corner; one tall arched window and smaller low light, glimpses of upper glazing over the parapet. Street signs, people, a pole and plantings obscure parts of the base."
+    }
+  ],
+  "fit": {
+    "anchors": [
+      [
+        0,
+        0.33,
+        135,
+        647
+      ],
+      [
+        0,
+        14.335,
+        150,
+        130
+      ],
+      [
+        16.84,
+        14.335,
+        474,
+        286
+      ],
+      [
+        2.6,
+        19.55,
+        226,
+        30
+      ],
+      [
+        8.44,
+        21.58,
+        338,
+        66
+      ],
+      [
+        14.2,
+        19.55,
+        426,
+        173
+      ],
+      [
+        0,
+        4.4,
+        136,
+        472
+      ],
+      [
+        16.84,
+        4.4,
+        500,
+        506
+      ],
+      [
+        16.84,
+        0,
+        509,
+        612
+      ],
+      [
+        2.6,
+        15.27,
+        218,
+        138
+      ],
+      [
+        14.4,
+        15.27,
+        435,
+        253
+      ]
+    ],
+    "pineControls": [
+      [
+        5.5,
+        4.96,
+        301,
+        469
+      ],
+      [
+        10.5,
+        4.96,
+        401,
+        478
+      ],
+      [
+        5.5,
+        10.1,
+        294,
+        313
+      ],
+      [
+        10.5,
+        10.1,
+        391,
+        343
+      ],
+      [
+        8,
+        13.55,
+        342,
+        242
+      ],
+      [
+        6.7,
+        3.63,
+        330,
+        512
+      ],
+      [
+        9.85,
+        3.63,
+        394,
+        518
+      ],
+      [
+        6.7,
+        0,
+        331,
+        636
+      ],
+      [
+        9.85,
+        0,
+        399,
+        629
+      ],
+      [
+        6.51,
+        4.7,
+        324,
+        479
+      ],
+      [
+        10.75,
+        4.7,
+        407,
+        487
+      ]
+    ],
+    "williamControls": [
+      [
+        1.64,
+        3.56,
+        96,
+        509
+      ],
+      [
+        2.76,
+        3.56,
+        70,
+        514
+      ],
+      [
+        1.26,
+        4.07,
+        106,
+        490
+      ],
+      [
+        3.42,
+        4.07,
+        57,
+        496
+      ],
+      [
+        4.49,
+        5.39,
+        40,
+        455
+      ],
+      [
+        6.11,
+        5.39,
+        10,
+        461
+      ],
+      [
+        5.3,
+        9.85,
+        33,
+        323
+      ]
+    ],
+    "pine": [
+      [
+        45.3795325,
+        3.726272,
+        133.4519226
+      ],
+      [
+        24.8092215,
+        -34.9172846,
+        662.401941
+      ],
+      [
+        0.0451884,
+        0.0178272,
+        1.0
+      ]
+    ],
+    "william": [
+      [
+        -23.0420495,
+        3.726272,
+        133.4519226
+      ],
+      [
+        25.6820836,
+        -34.9172846,
+        662.401941
+      ],
+      [
+        0.0445699,
+        0.0178272,
+        1.0
+      ]
+    ],
+    "ground": "William side, class 2 at 1–6 m out: 110 returns, median 8.845 m, p05–95 8.42–9.30. First 4 m at rear median 8.47, last full 4 m near corner 9.29. Pine approach at 1–5 m outside the corner line parallel to William transverse axis: 40 returns, median 8.975 m. Heights relative to William median, both sidewalks flattened to −0.68.",
+    "roofCheck": "USGS NY_NewYorkCity EPT, levels 0–8, class 1. Each patch: name, bounds [x min, x max, depth min, depth max], intercept and slope with inward depth (metres), sample count, withheld count, median absolute withheld residual, number within 0.5 m. Withhold squares where floor(x) + floor(depth) is divisible by five, train with median for levels and soft L1 (0.08 m) for slopes. Coefficients shown refit to all returns. For roof patches only, x follows the long William wall starting at its far end, depth runs parallel to Pine to within 1 degree. Slopes give the nave; extend to ridge and eaves, ignore slight plan taper. Keep both aisle decks at 12.915. Last two mixed patches not modeled by their medians: isolate high roof center at x 2.4–4.4, depth 4.3–7.9 (13 returns, median 25.595); 22 returns between 14 and 14.8 m in the front lip patch restricted to x 7.5–32 and depth −.6 to .5 give a 14.34 m parapet. Two points over ridge level near Pine at 22.465 and 23.375 m agree with a cross.",
+    "roof": [
+      [
+        "front slope",
+        [
+          8,
+          31,
+          2.88,
+          8.2
+        ],
+        18.6375,
+        0.3491,
+        106,
+        21,
+        0.057,
+        21
+      ],
+      [
+        "back slope",
+        [
+          8,
+          31,
+          8.65,
+          14
+        ],
+        24.5462,
+        -0.3511,
+        167,
+        36,
+        0.05,
+        36
+      ],
+      [
+        "front aisle",
+        [
+          8,
+          31,
+          0.5,
+          1.8
+        ],
+        12.915,
+        0.0,
+        63,
+        12,
+        0.03,
+        12
+      ],
+      [
+        "rear aisle",
+        [
+          8,
+          31,
+          14.8,
+          16.1
+        ],
+        12.92,
+        0.0,
+        60,
+        10,
+        0.03,
+        10
+      ],
+      [
+        "left wing",
+        [
+          1.5,
+          6.5,
+          0.7,
+          4
+        ],
+        23.835,
+        0.0,
+        15,
+        2,
+        0.02,
+        2
+      ],
+      [
+        "left top",
+        [
+          3,
+          5.9,
+          5.3,
+          7.8
+        ],
+        24.93,
+        0.0,
+        16,
+        6,
+        0.765,
+        2
+      ],
+      [
+        "front lip",
+        [
+          8,
+          31,
+          -0.45,
+          0.33
+        ],
+        5.61,
+        0.0,
+        56,
+        16,
+        4.88,
+        5
+      ]
+    ],
+    "gable": [
+      [
+        2.6,
+        19.55
+      ],
+      [
+        8.44,
+        21.58
+      ],
+      [
+        14.4,
+        19.49
+      ]
+    ],
+    "method": "Pine front first, 16.84 m. Control rows [x, y, u, v]: x in metres from the corner right on Pine, left on William; y above datum, u and v measured in the 500 × 667 preview. Pine homogeneous matrix fitted by soft L1 on approximate mass and belt anchors including one off-frame right base. Lowered lower band from 4.7 to 4.4 m and raised the upper cornice from 14.75 to 15.27. For William estimate orthogonal return from Pine directions assuming centered square-pixel pinhole (f ≈ 725 px; uncertain scale). Re-marked the side sill and arch after overlay. Fitted portal and canopy controls within 4.9 px, side within 1.6 px. This compares wall planes, not sculpture depths or an independent camera calibration."
+  },
+  "caveats": [
+    "Partial fit: principal entrance and the visible corner of William only. Wall beyond crop and rear wing largely plain. Clerestory rhythm, unseen slopes at the wing, sculpture and profiles generalized; not a lettering study.",
+    "2011 source and laser survey may differ. Building date ambiguous (caption 1946; city 1947); current condition not established. Sloping pavement not modeled."
+  ]
+}

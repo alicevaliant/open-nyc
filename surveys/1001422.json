@@ -1,0 +1,145 @@
+{
+  "bin": 1001422,
+  "tile": [
+    4823,
+    6159
+  ],
+  "feature": 36927830,
+  "ring": [
+    [
+      -1261,
+      -192
+    ],
+    [
+      -1245,
+      -182
+    ],
+    [
+      -1215,
+      -233
+    ],
+    [
+      -1231,
+      -243
+    ]
+  ],
+  "bbl": "1001320006",
+  "address": "75 Murray Street, Manhattan",
+  "fit": {
+    "grade": -0.68,
+    "tiers": [
+      [
+        5.1,
+        7.78,
+        0.41,
+        3.15,
+        24.85
+      ],
+      [
+        0.47,
+        6.96,
+        8.56,
+        20.72,
+        24.82
+      ]
+    ],
+    "courses": [
+      [
+        5.69,
+        7.96,
+        7.04
+      ],
+      [
+        10,
+        11.91,
+        11.12
+      ],
+      [
+        14.19,
+        15.6,
+        14.96
+      ],
+      [
+        18.04,
+        19.21,
+        18.81
+      ]
+    ],
+    "source": "USGS NY_NewYorkCity EPT, levels 0–8",
+    "frame": "Metres along Murray from the first corner and back into the footprint. Class 2 between 1 and 6 m out along this edge: 20 samples, median 4.795 m, 5th–95th percentile 4.616–4.871. Heights above 4.80 m. Game sidewalk −0.68.",
+    "roof": "21.77 m deck, approximately 21.44 m at the rear beyond d=21. Tiers [left,right,front,back,height] summarize two elevated clusters. Bounds are estimates, not individually identified rooftop structures. Local level checks on class 1 returns: fit the median leaving out each return in turn, round the prediction to centimetres and score the excluded return. The first four samples test a lower deck, central high mass, rear and front-right high mass; the last straddles the upper cornice. These are checks of representative heights, not of the whole surface or tier edges.",
+    "columns": "[x min,x max,d min,d max,level used,samples,leave-one-out median absolute error,within 0.5 m]",
+    "sections": [
+      [
+        0.8,
+        4.9,
+        1.05,
+        8,
+        21.77,
+        32,
+        0.1,
+        27
+      ],
+      [
+        1,
+        6,
+        9,
+        20,
+        24.82,
+        64,
+        0.04,
+        43
+      ],
+      [
+        1,
+        6,
+        22,
+        26.5,
+        21.44,
+        30,
+        0.735,
+        10
+      ],
+      [
+        5.1,
+        7.8,
+        0.05,
+        3.2,
+        24.85,
+        14,
+        0.21,
+        11
+      ],
+      [
+        1,
+        7.5,
+        -1,
+        1,
+        22.98,
+        22,
+        0.235,
+        14
+      ]
+    ],
+    "photo": "Single-plane fit across 8.54 m with estimated foot corners (112,740),(381,701) and 23 m cap (147,−16),(325,75), allowing adjustment against four course lines. Endpoint marks bottom to top: (139,461)–(367,493), (143,304)–(347,364), (144,178)–(333,260), (155,90)–(324,168). Courses are [sill, twin arch spring, sash bar]. The packed glass overlay ran right of some heads, especially in the upper row; shifted bay centers from 1.60,4.125,6.65 to 1.55,4.065,6.58 m. The two leftmost lower crowns reproject to (174,373) and (193,377) against readings (173,374),(192,377); the next tier’s central-left crown lands at (240,270). The four modeled course centers project at y=479,337,222,133 px. These are alignment checks on the same reading, not independent photo validation."
+  },
+  "identity": "The Commons caption gives 75 Murray Street, Manhattan, and 1857–58 construction, consistent with this address and 1857 city record. The camera coordinates 40.714704, −74.010811 project 8.11 m left of and 9.34 m out from the first corner. The angled view of a narrow five-level front on the north side of Murray agrees with this ring and the taller adjoining mass to its right. The production matcher selects one polygon in the grouped feature.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Hopkins_Store_75_Murray_Street.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2013-07-31",
+      "license": "CC BY-SA 4.0",
+      "sha256": "96b43e7c8afcce60fe1c38f256189886f6d8a53c194f035d06ccd1a763e78f2e",
+      "size": [
+        500,
+        740
+      ],
+      "observed": "Ivory cast-iron front with four diminishing upper tiers, three arched pairs per tier. Roundels above paired heads, ring mouldings, keys, little columns on square pedestals and larger shafts dividing the bays. Corbelled courses and deep bracketed crown. Fluted ground columns, two glazed pairs with dark semicircular transoms over steps; a narrower right-hand opening has gridded lights. Scaffold, truck and branches obscure portions of the doors, sidewalk and cornice."
+    }
+  ],
+  "caveats": [
+    "The 2013 front is combined with separately sampled roof heights. Deck checks are local; central and especially rear returns are mixed. Flat stepped masses approximate the envelope, not roof details. No photographic reading of the back or party walls.",
+    "Upper-left cornice and foot of wall partly extrapolated. Profiles and projections, pane details at the right entrance, step depths and count inferred. Omits temporary scaffolding, vehicles and lettering."
+  ]
+}

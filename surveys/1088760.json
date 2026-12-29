@@ -1,0 +1,306 @@
+{
+  "bin": 1088760,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 2646851960,
+  "ring": [
+    [
+      2925,
+      -10723
+    ],
+    [
+      3112,
+      -10620
+    ],
+    [
+      3123,
+      -10640
+    ],
+    [
+      3129,
+      -10637
+    ],
+    [
+      3153,
+      -10680
+    ],
+    [
+      3161,
+      -10690
+    ],
+    [
+      3174,
+      -10710
+    ],
+    [
+      3164,
+      -10715
+    ],
+    [
+      3175,
+      -10735
+    ],
+    [
+      3138,
+      -10756
+    ],
+    [
+      3140,
+      -10759
+    ],
+    [
+      3103,
+      -10779
+    ],
+    [
+      3101,
+      -10776
+    ],
+    [
+      3071,
+      -10792
+    ],
+    [
+      3041,
+      -10737
+    ],
+    [
+      2958,
+      -10782
+    ]
+  ],
+  "address": "229 West 43rd Street, Manhattan",
+  "bbl": "1010157501",
+  "identity": "The photograph description gives 229 West 43rd Street. NYC BIN 1088760, BBL 1010157501, and the 96.62 m southern edge match one classified polygon on the production tile (OSM way 266149338). The view is from the northwest, not the entrance: the west end with a raised green cap is at right; the taller lantern lies farther east behind the long 44th-facing wing at left. The flat glass strip just east of that cap matches elevated returns on the north pitch. The slope falls away at the opposite end, ruling it out.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Old_NY_Times_Building_01.jpg",
+      "credit": "Trxr4kds (English Wikipedia)",
+      "date": "2010-01-31",
+      "license": "Public domain (author release)",
+      "size": [
+        960,
+        814
+      ],
+      "sha256": "0cae5e2207c8c29d146def0995f60ad5c23682f8b230d862b86d63b493f92827",
+      "dateType": "Commons stated capture; EXIF gives 2009-12-24 instead",
+      "observed": "Oblique upper elevation. A warm pale wall has two rows of windows, mostly triplets but a single by the west end and a pair over a single near the middle of the visible run. Tall pilasters, corbels, fine relief and a raised broken parapet below a short blue glass screen. End wall has outer dark windows, a diamond panel, several carved bands and a green ribbed cap with three narrow headed openings. Farther back, round heads under a steep green square roof with triangular-headed dormers. Small polygonal lantern with dark gallery, shallow pointed cap and thin projections.",
+      "marks": [
+        [
+          52.8,
+          11.97,
+          99.69,
+          327,
+          212
+        ],
+        [
+          52.8,
+          11.97,
+          94.28,
+          328,
+          288
+        ],
+        [
+          46.51,
+          18.26,
+          81.54,
+          264,
+          447
+        ],
+        [
+          0.15,
+          20.75,
+          67.43,
+          587,
+          300
+        ],
+        [
+          0.15,
+          19.2,
+          72.8,
+          611,
+          190
+        ],
+        [
+          0.15,
+          8.72,
+          72.8,
+          841,
+          236
+        ],
+        [
+          0.15,
+          16.84,
+          77.24,
+          665,
+          110
+        ],
+        [
+          0.15,
+          11.03,
+          77.24,
+          789,
+          135
+        ],
+        [
+          0.15,
+          17.91,
+          63.82,
+          645,
+          395
+        ],
+        [
+          0.15,
+          10,
+          63.82,
+          826,
+          428
+        ],
+        [
+          0.15,
+          12.19,
+          75.67,
+          768,
+          164
+        ],
+        [
+          0.15,
+          14.1,
+          75.67,
+          724,
+          153
+        ],
+        [
+          0.15,
+          15.92,
+          75.67,
+          686,
+          144
+        ],
+        [
+          2.8,
+          20.83,
+          63.68,
+          555,
+          411
+        ],
+        [
+          8.42,
+          20.83,
+          63.68,
+          501,
+          470
+        ],
+        [
+          14.43,
+          20.83,
+          63.68,
+          446,
+          515
+        ],
+        [
+          20.25,
+          20.83,
+          63.68,
+          398,
+          552
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "grade": 16.27,
+    "deck": 52.08,
+    "annex": 24.65,
+    "eave": 66,
+    "peak": 74.95,
+    "method": "Metres along the 43rd Street edge, depth toward 44th. Ground median of 325 USGS class-2 returns 1–7 m out with 0.5 m end exclusions. Flat windows: x min/max, depth min/max, count, training median above grade, holdout count, holdout median absolute error, fraction within 0.5 m; every fifth return held back starting with the first.",
+    "roofWindows": [
+      [
+        5,
+        40,
+        2,
+        5.5,
+        295,
+        52.08,
+        59,
+        0.05,
+        0.949
+      ],
+      [
+        87,
+        95,
+        6,
+        23,
+        288,
+        24.65,
+        58,
+        0.065,
+        0.983
+      ],
+      [
+        68,
+        82,
+        48,
+        55,
+        227,
+        51.94,
+        46,
+        0.05,
+        1
+      ],
+      [
+        17,
+        38,
+        24,
+        24.85,
+        39,
+        37.06,
+        8,
+        0.12,
+        1
+      ],
+      [
+        6,
+        39,
+        26,
+        26.9,
+        68,
+        24.41,
+        14,
+        0.075,
+        1
+      ],
+      [
+        7,
+        38,
+        28.5,
+        29.8,
+        81,
+        9.94,
+        17,
+        0.15,
+        0.706
+      ],
+      [
+        61,
+        65,
+        23,
+        27,
+        43,
+        64.94,
+        9,
+        0.05,
+        1
+      ]
+    ],
+    "section": "Long ridge from the two fitted pitches, simplified to common eaves at 66 m and peak at 74.95 m. Least squares in x=18–42, depth 8.4–13.6: h=55.163+1.407d; 97 held out of 485, median absolute miss 0.235 m. In x=24–42, depth 14.8–19.6: h=95.526−1.470d; 65 of 323 held out, miss 0.165 m. At x=7–21, depth 15.5–18, median 74.71 m over 76 samples supports the glass addition. End cap and lantern use envelopes, not level fits. At x=50–54, depth 10–14, 61 returns span the upper lantern and roof with quartiles 91.43, 94.32 and 97.88 m. A few higher returns around 110–112 m are not treated as roof.",
+    "projection": "Approximate pinhole from x=−116.718, depth 75.347, eye 1.68 m, looking east and south at azimuth −0.404575 rad from local x toward depth; elevation 0.441917 rad. Principal point (480,407), focal length 3582.7 px. Marks list x, depth, height and x,y in the 960 × 814 preview. Joint fit residuals, not independent survey accuracy."
+  },
+  "caveats": [
+    "Upper northwest view only. 43rd Street entrance, lower stories and most of the east half are out of frame. Retain original street planes and independent shop geometry; lower wall bays are generated. Farther triplets and unseen tower faces extrapolate the visible pattern. Ornamental shapes, relief and roof equipment simplified. Antennas omitted.",
+    "The Commons caption gives 31 January 2010 while EXIF gives 24 December 2009. Heights may postdate the picture. The city record gives 95.1 m; the lantern rises above that. Street grade varies (western 20 m median 15.19 m, eastern segment 16.62 m) but the model uses a single reference."
+  ]
+}

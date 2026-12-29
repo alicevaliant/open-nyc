@@ -1,0 +1,155 @@
+{
+  "bin": 1034200,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 2652748540,
+  "ring": [
+    [
+      4310,
+      -9829
+    ],
+    [
+      4342,
+      -9887
+    ],
+    [
+      4269,
+      -9928
+    ],
+    [
+      4237,
+      -9869
+    ]
+  ],
+  "bbl": 1012580040,
+  "address": "510 Fifth Avenue, Manhattan",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Manufacturers_Trust_Company_Building_510_Fifth_Avenue.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2013-10-10",
+      "license": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "size": [
+        960,
+        672
+      ],
+      "sha256": "0dc6bfdf7f96f67022fad04abc1338dd066211d24ce8734912e7642f3603ad35",
+      "observed": "Ten glazed intervals along Fifth Avenue and twelve on the longer West 43rd return. Narrow silver verticals through three dark spandrels, strongly lit double-height band above the first transom, horizontal ceiling grids and partly drawn vertical drapes, narrow raised roof lip, dark pier at the far end of the return. Pale setback behind the front and taller flat-sided rear volume."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. Metres: x from ring[0] toward ring[1], d inward perpendicular to that edge.",
+    "validation": "Classes 1 and 2, all edges inset 0.8 m. Partition by (floor(x/2)+3 floor(d/2)) mod 4; predict cells with residue 1 by training median. Zones list [area, training count, training elevation, withheld count, median absolute error, fraction within 0.5 m]. Checks selected levels only, not the fit of their boundaries.",
+    "ground": 21.14,
+    "grade": "74 class-2 returns 1–6 m outside the Fifth Avenue face; 5th–95th percentiles 20.93–21.37. Use median at viewer sidewalk −0.68. The 96 class-2 returns off the 43rd Street return have median 20.91.",
+    "terrace": 18.79,
+    "upper": 22.69,
+    "ridge": 23.64,
+    "rear": 27.65,
+    "high": 34.95,
+    "zones": [
+      [
+        "terrace: d<29.5 and (x<5 or x>25 or d<2)",
+        315,
+        39.93,
+        106,
+        0.09,
+        0.7
+      ],
+      [
+        "upper: 8.5<x<23, 3.5<d<29 and (x<12 or x>17)",
+        244,
+        43.83,
+        79,
+        0.05,
+        0.89
+      ],
+      [
+        "ridge: 13.5<x<16, 7<d<29",
+        50,
+        44.775,
+        10,
+        0.015,
+        1
+      ],
+      [
+        "rear: 12<x<26, d>31",
+        88,
+        48.785,
+        32,
+        0.315,
+        0.69
+      ],
+      [
+        "corner: x<4, d>32",
+        23,
+        56.09,
+        5,
+        0.04,
+        1
+      ]
+    ],
+    "controls": "Separate planar rectifications. [metres from the start of each edge, height, pixel x, pixel y] at grade and the upper mullion junction, not the projecting lip. The vehicles hide the rear foot of the return.",
+    "fifth": [
+      [
+        0,
+        0,
+        61,
+        605
+      ],
+      [
+        29.981,
+        0,
+        562,
+        625
+      ],
+      [
+        29.981,
+        18.79,
+        549,
+        44
+      ],
+      [
+        0,
+        18.79,
+        91,
+        241
+      ]
+    ],
+    "west43": [
+      [
+        0,
+        0,
+        562,
+        625
+      ],
+      [
+        37.89,
+        0,
+        914,
+        594
+      ],
+      [
+        37.89,
+        18.79,
+        883,
+        303
+      ],
+      [
+        0,
+        18.79,
+        549,
+        44
+      ]
+    ],
+    "panels": "Straighten each grid independently, then share 3.2 m cross rail and dark bands at 10–11.04, 13.71–14.74, and 17.44–18.79 m. Front axes span x=0.165–29.816 in 10 intervals; return 0.165–35.82 in 12. Recess the first two lower bays on the return behind the existing 4 m frontage.",
+    "comparison": "Reprojected packed mullion stems and sill trims through both fits. First return estimate at [903,584] pulled the lower rail down about 0.7 m relative to the corner; the revised [914,594] with rear upper edge [883,303] levels the black bands and seats the last stem against the dark pier. Front rail check at ninth interior stem [480,519] against observed [482,516]; return [788,532] at sixth against [786,532]."
+  },
+  "identity": "City record BIN 1034200, 2 W 43 ST, 1954, five floors. Mapped 29.98 m Fifth Avenue face and 37.89 m West 43rd Street return on the southwest corner. The photograph names Fifth at West 43rd and dates the building to 1954. The longer flank ends at a dark pier while a low, free-standing glass corner faces the taller neighboring walls. The city record and the existing frontage use the cross-street address.",
+  "caveats": [
+    "The 2013 photograph constrains the two street elevations, not the rear or interiors. Window tones and ceiling lines use shallow opaque relief, not a through-view; no reproduction of displays, brands or signs. The separate street frontage is unchanged.",
+    "Mechanical roof steps are envelope estimates, especially the mixed rear strip and small high cluster by the shared wall. No roof garden or small equipment inventory. No attempt to model the neighbors."
+  ]
+}

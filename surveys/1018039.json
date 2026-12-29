@@ -1,0 +1,216 @@
+{
+  "bin": 1018039,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 2478525440,
+  "ring": [
+    [
+      3507,
+      -6360
+    ],
+    [
+      3538,
+      -6343
+    ],
+    [
+      3564,
+      -6391
+    ],
+    [
+      3563,
+      -6404
+    ],
+    [
+      3568,
+      -6413
+    ],
+    [
+      3547,
+      -6425
+    ],
+    [
+      3544,
+      -6419
+    ],
+    [
+      3541,
+      -6421
+    ]
+  ],
+  "bbl": "1008790015",
+  "address": "127 East 23rd Street, Manhattan",
+  "identity": "The file names 127 E23 St and shows the north side of East 23rd Street. The mapped venue point sits inside this low single polygon just west of Lexington Avenue, between taller neighbours; the footprint and lot select BIN 1018039. High front corners with a depressed centre and the deep right-of-centre canopy independently appear in the laser returns.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Gramercy_Theatre_127_E23_St_sun_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2013-03-24",
+      "license": "CC BY-SA 3.0",
+      "sha256": "ffb4e2c863ff62acae45d8d106d00f72b8a364c94201cb950a5d1406bb07a2e5",
+      "size": [
+        960,
+        960
+      ],
+      "observed": "Broad brown-brick elevation with two stepped shoulders descending to a flat dark cap. Seven tall pale strips, two narrow chevron grilles above light sills, a belt of twelve pale outlined squares with inset centres and soldier courses. Multiple glazed openings below, the largest shadowed by a deep metal canopy to the right of centre."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "Metres from ring[0] facing the facade; x along the 16.002 m front, z positive toward East 23rd Street. Class 2 median grade 8.91 m at x=1..15 z=2..6 (38 returns, MAD 0.035).",
+    "roof": "807 class 1 returns at x=2..12, z=-34..-1. Equipment contaminates the roof, so fit 18th percentile elevations at median z in 1 m strips by soft L1, scale 0.07. Odd strips withheld in order of increasing z (zero-based): median absolute error 0.048 m across 16 withheld strip estimates, 15 within 0.5 m. Refit all 33: elevation 20.61 + 0.0618z. Whole-cloud median absolute residual 0.29 m, upper quartile 1.51 m; the strip result is not a whole-roof error.",
+    "raised": "Four class 1 patches [x0,x1,z0,z1,count,elevation median]: longitudinal and crosswise highs approximated as boxes. Canopy deck x=6.8..12 z=2..5: 34 samples median 13.69, MAD 0.05. Elevated front lip returns to z=5.91.",
+    "patches": [
+      [
+        2,
+        3.6,
+        -24,
+        -10,
+        67,
+        21.6
+      ],
+      [
+        7.6,
+        9.5,
+        -23,
+        -16,
+        44,
+        20.93
+      ],
+      [
+        5,
+        6.9,
+        -15,
+        -13,
+        16,
+        22.05
+      ],
+      [
+        9,
+        11,
+        -28,
+        -26,
+        12,
+        21.81
+      ]
+    ],
+    "projection": "Planar wall control from top corners (204,49), (844,157) and estimated feet (913,925), (151,951). Height 17.91 m over grade from edge returns near 26.8 m on both sides. Laser points at x=3.4 near 23.82 and x=5.5 near 22.50 support the drop to the lower cap. Rectified steps at x=0.95,1.57,2.24,2.88,3.65; mirror the right. Seven vertical strips span heights 8.6–13.65. Centre cap about 14.07 m.",
+    "verification": "On the rectified wall, reprojected packed rib ends within 2.4 px of 14 marked midpoints. The twelve square centres initially differed by up to 3.42 px. Fitting their baseline and spacing reduced this to 2.74 px (same controls, not a holdout). Does not test projection depths.",
+    "marks": {
+      "squareCentres": [
+        [
+          221,
+          560
+        ],
+        [
+          287,
+          563
+        ],
+        [
+          351,
+          568
+        ],
+        [
+          414,
+          571
+        ],
+        [
+          474,
+          573
+        ],
+        [
+          531,
+          575
+        ],
+        [
+          591,
+          577
+        ],
+        [
+          646,
+          580
+        ],
+        [
+          698,
+          583
+        ],
+        [
+          749,
+          584
+        ],
+        [
+          800,
+          587
+        ],
+        [
+          849,
+          590
+        ]
+      ],
+      "stripEnds": [
+        [
+          386,
+          258
+        ],
+        [
+          444,
+          264
+        ],
+        [
+          499,
+          273
+        ],
+        [
+          554,
+          280
+        ],
+        [
+          608,
+          286
+        ],
+        [
+          660,
+          294
+        ],
+        [
+          708,
+          300
+        ],
+        [
+          382,
+          490
+        ],
+        [
+          445,
+          495
+        ],
+        [
+          503,
+          497
+        ],
+        [
+          557,
+          503
+        ],
+        [
+          615,
+          506
+        ],
+        [
+          669,
+          509
+        ],
+        [
+          719,
+          512
+        ]
+      ]
+    }
+  },
+  "caveats": [
+    "2013 street photograph; no claim for current occupants or finishes. Branding, sign faces, awnings, sidewalk objects and hanging equipment excluded. Openings under the canopy and proportions in deep shadow are estimates.",
+    "Datum from two high front edges; the ground corners are partly obstructed. Projecting canopy depth is from the scan, not the wall-plane fit. Roof highs are mixed; only the main runs are suggested. Side and rear openings unknown.",
+    "The existing shop layer supplies the left foreground slot (x=0.25–6.19 m), separately from this study. That span has only a plain backing here. The canopy starts to its right."
+  ]
+}

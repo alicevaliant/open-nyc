@@ -1,0 +1,337 @@
+{
+  "bin": 1082757,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 2780932262,
+  "ring": [
+    [
+      -633,
+      186
+    ],
+    [
+      -609,
+      145
+    ],
+    [
+      -633,
+      131
+    ],
+    [
+      -640,
+      142
+    ],
+    [
+      -653,
+      134
+    ],
+    [
+      -646,
+      122
+    ],
+    [
+      -666,
+      110
+    ],
+    [
+      -656,
+      93
+    ],
+    [
+      -684,
+      76
+    ],
+    [
+      -710,
+      118
+    ],
+    [
+      -712,
+      116
+    ],
+    [
+      -722,
+      133
+    ]
+  ],
+  "bbl": 1001347501,
+  "address": "253 Broadway, Manhattan",
+  "identity": "NYC 1082757, tax lot 1001347501, 253 Broadway, record year 1894. The caption places 253 in front at Murray; 253 visible in the center of the lower Broadway face. Model the foreground beige corner only, not the taller white neighbor despite a reported internal connection. The corresponding 21.50 m east face and 46.88 m south return meet at the southern end of the Broadway frontage; the front roof is near 56 m and the adjacent northern one rises to about 63 m.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Postal_Telegraph_and_Home_Life_Insurance_Buildings.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2012-02-15",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "1a065c9959df57dfde694b3c5a2092766cff17ee7aa90e9ba6f443fef6437824",
+      "observed": "Pale stone corner block with five Broadway axes above the broad dark recess, three wider paired centers and single flanks. Seven rows above the low transition windows, expressed horizontal bands, shadowed three-part top opening, small flank openings and deep dark eaves. The Murray return has a tall corner opening with two tiers of smaller lights farther along, then a narrow projecting course on blocks and repeating paired upper lights. White building on the right excluded.",
+      "controlsPx": [
+        [
+          220,
+          -4
+        ],
+        [
+          357,
+          117
+        ],
+        [
+          398,
+          661
+        ],
+        [
+          204,
+          673
+        ]
+      ],
+      "sideCoursesPx": [
+        [
+          570,
+          576
+        ],
+        [
+          425,
+          474
+        ],
+        [
+          370,
+          431
+        ],
+        [
+          308,
+          388
+        ],
+        [
+          258,
+          350
+        ],
+        [
+          212,
+          315
+        ],
+        [
+          168,
+          282
+        ],
+        [
+          127,
+          248
+        ],
+        [
+          90,
+          218
+        ],
+        [
+          55,
+          188
+        ]
+      ],
+      "frontStackPx": [
+        [
+          238,
+          336,
+          376
+        ],
+        [
+          238,
+          284,
+          318
+        ],
+        [
+          239,
+          239,
+          269
+        ],
+        [
+          239,
+          194,
+          224
+        ],
+        [
+          239,
+          153,
+          183
+        ],
+        [
+          239,
+          117,
+          143
+        ],
+        [
+          239,
+          82,
+          107
+        ],
+        [
+          240,
+          50,
+          65
+        ]
+      ],
+      "sideStackPx": [
+        [
+          181,
+          336,
+          372
+        ],
+        [
+          184,
+          282,
+          315
+        ],
+        [
+          185,
+          236,
+          265
+        ],
+        [
+          188,
+          193,
+          219
+        ],
+        [
+          190,
+          153,
+          179
+        ],
+        [
+          192,
+          116,
+          141
+        ],
+        [
+          193,
+          81,
+          104
+        ],
+        [
+          196,
+          48,
+          62
+        ]
+      ],
+      "projection": "Top left clockwise x=0–21.502 m at heights 56 and 0 m, extrapolating the cropped corner, grade and party edge. Murray shares the vertical projective scale. Fit the return vanishing point to [corner y,left crop y] courses, then scale the first bays close to the 3.8 m Broadway cadence: replace the first homography column by [11,−10.22006,−0.01639] for negative depth as horizontal coordinate, H33 = 1. Overlay led to raising the upper rows and correcting the small outer attic lights. Compare [x center, head y, sill y] for both nearest stacks, including the partly obscured top: 48 in-fit coordinate residuals, median absolute 0.60 px, 95th percentile 2.62 px, max 4.24 px. Weaker constraint away from the corner."
+    }
+  ],
+  "fit": {
+    "deck": 55.87,
+    "steps": [
+      [
+        12.5,
+        20.01,
+        21.14,
+        29.87,
+        61.65
+      ],
+      [
+        13.12,
+        22.39,
+        16.29,
+        25.74,
+        66.83
+      ],
+      [
+        9.84,
+        33.4,
+        30.57,
+        44.77,
+        58.61
+      ]
+    ],
+    "front": [
+      2.68,
+      7.04,
+      10.76,
+      14.48,
+      19.24
+    ],
+    "returnDepths": [
+      2.58,
+      6.4,
+      10.11,
+      13.84,
+      17.83,
+      21.45,
+      24.9,
+      28.5,
+      32.2,
+      35.85,
+      39.54,
+      43.97
+    ],
+    "rows": [
+      [
+        19.84,
+        22.87
+      ],
+      [
+        24.53,
+        27.35
+      ],
+      [
+        28.72,
+        31.44
+      ],
+      [
+        32.97,
+        35.76
+      ],
+      [
+        36.96,
+        39.85
+      ],
+      [
+        41.02,
+        43.85
+      ],
+      [
+        44.88,
+        47.68
+      ],
+      [
+        49.45,
+        51.46
+      ]
+    ],
+    "patches": [
+      [
+        1.8,
+        20.7,
+        1,
+        11.7
+      ],
+      [
+        1.7,
+        8,
+        12,
+        44
+      ],
+      [
+        17,
+        20.9,
+        20.4,
+        29.4
+      ],
+      [
+        13.1,
+        16.25,
+        22.5,
+        25.2
+      ],
+      [
+        10.5,
+        29.8,
+        34.2,
+        44.4
+      ]
+    ],
+    "source": "USGS NY_NewYorkCity EPT levels 0–8; x right on Broadway, d behind. Median of 65 class 2 ground returns at x 0–15 m, d −5–0 is 11.82 m (10–90% 11.73–11.88). Side street drops, class 2 median −1.08 m at x −5 to −1, d 40–48 (39 returns).",
+    "units": "Metres. Front center axes and side depths from shared corner; rows [sill,head] for flanks. Seven main rows and attic. Steps [x min,d min,x max,d max,height] approximate, not a complete mechanical survey.",
+    "validation": "Patches [x min,x max,d min,d max], class 1 returns: n=241/203/48/11/198 and median heights relative to Broadway 55.85/55.91/61.65/66.83/58.61. Hold out metre squares with (floor(x)+2 floor(d)) mod 5 = 0. Remaining medians predict 52/52, 43/43, 8/8, 1/1, 27/37 returns within 0.5 m (median absolute errors 0.09, 0.07, 0.055, 0.115, 0.22 m). Small high cap sparse, rear roof mixed; modeled as envelopes. Not a test of step edges or final levels."
+  },
+  "caveats": "2012 photo only, not necessarily contemporaneous with survey. Partial above-shop fit. Preserve the existing frontage layer and underlying street plane; no new signs, brands, flag, air conditioners or ground-floor detailing. First six Murray axes and part of a seventh visible; remaining western cadence inferred. Projection and window details, trim, depths, flattened podium and cornice estimated. Rear and north faces plain; viewer ground flat."
+}

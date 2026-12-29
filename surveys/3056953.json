@@ -1,0 +1,80 @@
+{
+  "bin": 3056953,
+  "tile": [
+    4826,
+    6161
+  ],
+  "feature": 2418230650,
+  "ring": [
+    [
+      8294,
+      7599
+    ],
+    [
+      8306,
+      7598
+    ],
+    [
+      8310,
+      7600
+    ],
+    [
+      8312,
+      7598
+    ],
+    [
+      8312,
+      7594
+    ],
+    [
+      8323,
+      7593
+    ],
+    [
+      8310,
+      7513
+    ],
+    [
+      8296,
+      7515
+    ],
+    [
+      8299,
+      7536
+    ],
+    [
+      8288,
+      7538
+    ],
+    [
+      8292,
+      7561
+    ],
+    [
+      8288,
+      7561
+    ]
+  ],
+  "bbl": "3019840078",
+  "address": "65 Putnam Avenue, Brooklyn",
+  "identity": "The Commons caption identifies the Lincoln Club / United Mechanics, looking northeast. On the north side of Putnam Avenue the tile house number 65 at (8303,7549) falls inside this BIN; the 63 and farther-west 65 points are outside. City building row has the matching BIN and BBL but no address. One matched part, 96% reciprocal coverage. The turret between a tall left gable and a lower right roof matches the isolated high returns over this projecting center. No catalog storefront in a 46 m radius.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Lincoln_Club_Mechanics_Temple_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2010-07-09",
+      "license": "CC0 1.0",
+      "size": [
+        500,
+        783
+      ],
+      "sha256": "91f2784009e9f61b50f80afb09fbd66adcb820ea2273c9d61fb1ecc020a8aeb0",
+      "observed": "Brown stone elevation. Tall gable with ornament, two stacked projecting bands of mullioned sash, left chimney, rounded corbel under cylindrical tower and pale green pointed cap. Recessed wing has smaller triangular heads, one arched upper opening, a four-light band and a small cellar grille. Four ochre arches across the base; stairs to the third opening from the left."
+    }
+  ],
+  "fit": {
+    "wall": "Left wall at d=0, right wing at d=1.61 m. Fitted a pinhole projection to eight marks on the 500 × 783 view: left foot and eave (53,781),(64,143), gable (161,75), chimney (66,30), cap (218,63), right foot and cornice (427,716),(350,346) and right dormer (306,253). Approximate camera x=−6.36, h=1.60, d=−14.90 m, focal 708 px. Read back the arch spring centers, bow, narrow turret light and right transoms on their respective planes. Adjusted the bow and turret opening against a projected packed mesh. The four modeled arch springs at x=1.62,4.83,8.87,11.83 m project near (123,590),(233,591),(306,600),(372,601); image readings around (120,589),(230,592),(303,597),(366,596). Turret cap projects to (227,67) and gable to (156,92). Kept the measured roof heights despite the projection residual. The two-tier bay has a probable fourth side light, nearly edge-on.",
+    "roof": "USGS NY_NewYorkCity EPT, levels 0–8. Metres relative to street-left corner; x along first edge, d inland. Grade 19.355 m (median, 16 class 2 returns at x=0–5.45,d=−8 to −1). Deck x=1–11,d=5–14 has 202 returns, median 16.525 m above grade, MAD 0.08. One-metre strips at d=5 and d=14 give medians 16.64 and 16.345; fall approximated in the deck triangulation. Mixed at d=15–16; stepped at 15.35. Rear x=2–10,d=17–27 median 9.665 (169), x=5–9,d=29–37 median 9.635 (69). Turret x=6–8,d=−0.3 to 1.9 above 18.5 has 16 returns and max 23.185 near (6.97,0.54). Left ridge x=3–4,d=−0.3 to 1 max 19.575, right x=10–12,d=2.5–3.75 max 18.015, chimney x=0.05–0.8,d=−0.4 to 1.4 max 19.465. In-sample checks, not a holdout."
+  },
+  "caveats": "2010 view. Architectural reading only; no lettering, organization names, banner or fence. Rear wall openings not visible. Nominal address from map label; height and plan from map and laser returns. Stepped wall, relief, stair and turret depths approximate."
+}

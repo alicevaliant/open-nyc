@@ -1260,17 +1260,49 @@ references, not embedded images; individual links, fit limits and credits:
 - Our Lady of Pity: Jpangili94, 2016-10-16, CC BY-SA 4.0
   (surveys/5113291.json).
 - Voorlezer's House: Dmadeo, 2007-12-03, CC BY-SA 4.0 (surveys/5161873.json).
+- 377 Rector Place: Kidfly182, 2022-11-10, CC BY-SA 4.0
+  (surveys/1000061.json).
+- 42 Broadway: Die Normativität (DieNormativität), 2012-08-08, CC BY-SA 3.0
+  (surveys/1000812.json).
+- 87 Beaver Street: Clyde Charles Brown, 2025-06-11, CC BY-SA 4.0
+  (surveys/1000829.json).
+- 1 Wall Street Court: Jim.henderson, 2011-12-10, CC BY-SA 3.0
+  (surveys/1000835.json).
+- 10 Hanover Square: Tdorante10, 2018-08-09, CC BY-SA 4.0
+  (surveys/1000859.json).
+- 56 Pine Street: Americasroof, 2009-03-26, CC BY 3.0 Unported
+  (surveys/1001009.json).
+- 60 William Street: James Russiello (James Russiello2); visibility adjustment
+  by Beyond My Ken, 2011-01-21, Public domain (released by author)
+  (surveys/1001012.json).
+- 90 West Street: Godsfriendchuck, 2017-04-28, CC BY-SA 4.0
+  (surveys/1001064.json).
 - 20 Vesey Street: Beyond My Ken, 2012-01-31, CC BY-SA 4.0
   (surveys/1001235.json).
 - 8 Beekman Street: Beyond My Ken, 2012-01-31, CC BY-SA 4.0
   (surveys/1001355.json).
+- 75 Murray Street: Beyond My Ken, 2013-07-31, CC BY-SA 4.0
+  (surveys/1001422.json).
+- 105 Chambers Street: Gryffindor, 2010, CC BY-SA 3.0 (surveys/1001591.json).
+- 150 Park Row: Jim.henderson, 2010-03-25, CC0 1.0 (surveys/1001678.json).
+- 85 Leonard Street: Beyond My Ken, 2012-02-10, CC BY-SA 4.0
+  (surveys/1001885.json).
+- 185 West Broadway: Leonora1805 at English Wikipedia, 2013-10-16, CC BY-SA
+  3.0 Unported (surveys/1001967.json).
 - 227 Madison Street: Halil Serkan Kutun, 2013-10-27, CC BY-SA 3.0
   (surveys/1003224.json).
 - 10 Clinton Street: team_klzwick, 2008-10-04, CC BY-SA 3.0
   (surveys/1004263.json).
+- 143 Avenue B: Americasroof, 2009-04-02, CC BY 3.0 (surveys/1004784.json).
+- 126 Second Avenue: Beyond My Ken, 2010-11-10, CC BY-SA 4.0
+  (surveys/1006311.json).
+- 130 Bowery: Eden, Janine and Jim from New York City, 2012-07-26, CC BY 2.0
+  (surveys/1006952.json).
 - 281 Mulberry Street: Beyond My Ken, 2010-10-26, CC BY-SA 4.0
   (surveys/1007941.json).
 - 611 Broadway: Tony Hisgett, 2011-09-18, CC BY 2.0 (surveys/1008240.json).
+- 65 Bleecker Street: Beyond My Ken, 2010-11-17, CC BY-SA 4.0
+  (surveys/1008454.json).
 - 330 Bowery: Beyond My Ken, 2011-03-30, CC BY-SA 4.0
   (https://creativecommons.org/licenses/by-sa/4.0/) (surveys/1008491.json).
 - 61 Washington Square South: PointsofNoReturn, 2014-05-31, CC BY-SA 3.0
@@ -1280,9 +1312,15 @@ references, not embedded images; individual links, fit limits and credits:
 - 29 Washington Place: Epicgenius, 2025-10-01, CC BY-SA 4.0
   (surveys/1008823.json).
 - 715 Broadway: Jim.henderson, 2010-08-29, CC0 1.0 (surveys/1008831.json).
+- 1 Fifth Avenue: Axel Tschentscher, 2019-09-29, CC BY-SA 4.0
+  (surveys/1008847.json).
 - 55 West 13th Street: Jim.henderson, 2014-03-08, CC BY-SA 3.0 Unported
   (surveys/1009722.json).
 - 45 Christopher Street: Bjeffway, 2011-03-25, CC0 1.0 (surveys/1010699.json).
+- 121 Christopher Street: Beyond My Ken, 2013-04-30, CC BY-SA 4.0
+  (surveys/1011151.json).
+- 24 Ninth Avenue: Beyond My Ken, 2010-12-21, CC BY-SA 4.0
+  (surveys/1011691.json).
 - 221 West 26th Street: Americasroof, 2009-08, CC BY-SA 3.0
   (surveys/1014235.json).
 - 130 West 30th Street: Bluepig83, 2021-08-18, CC BY-SA 4.0
@@ -1291,6 +1329,8 @@ references, not embedded images; individual links, fit limits and credits:
   Library, 1900, Public domain (PD-US) (surveys/1015316.json).
 - 19 West 21st Street: Beyond My Ken, 2011-02-16, CC BY-SA 4.0
   (surveys/1015530.json).
+- 71 West 23rd Street: Beyond My Ken, 2011-06-15, CC BY-SA 4.0 International
+  (surveys/1015575.json).
 - 220 Fifth Avenue: Irving Underhill, Library of Congress Prints and
   Photographs Division, 1912, Public domain (Public Domain Mark 1.0)
   (surveys/1015650.json).
@@ -1298,6 +1338,8 @@ references, not embedded images; individual links, fit limits and credits:
   (surveys/1015900.json).
 - 25 West 39th Street: Americasroof at English Wikipedia, 2008-09, CC BY-SA
   3.0 Unported (surveys/1016041.json).
+- 32 West 40th Street: Epicgenius, 2021-09-08, CC BY-SA 4.0
+  (surveys/1016055.json).
 - 5 Union Square West: Clyde Charles Brown, 2025-05-19, CC BY-SA 4.0
   (surveys/1016064.json).
 - 153 Fifth Avenue: Americasroof at English Wikipedia; rectified by
@@ -1308,6 +1350,8 @@ references, not embedded images; individual links, fit limits and credits:
   (surveys/1016926.json).
 - 44 Union Square: Beyond My Ken, 2010-08-10, CC BY-SA 4.0
   (surveys/1017839.json).
+- 127 East 23rd Street: Jim.henderson, 2013-03-24, CC BY-SA 3.0
+  (surveys/1018039.json).
 - 108 East 38th Street: Beyond My Ken, 2013-01-31, CC BY-SA 4.0
   (surveys/1019118.json).
 - 207 East 32nd Street: Beyond My Ken, 2011-03-04, CC BY-SA 4.0
@@ -1316,20 +1360,46 @@ references, not embedded images; individual links, fit limits and credits:
   current version in 2011, 2008-10-01, CC BY-SA 3.0 (surveys/1020152.json).
 - 138 West 48th Street: Philip Romano, 2022-09-13, CC BY-SA 4.0
   (surveys/1022679.json).
+- 208 West 41st Street: Derek Jensen (Tysto), 2004-10-12, CC BY 2.0
+  (surveys/1024651.json).
+- 209 West 42nd Street: Ajay Suresh, 2019-07-15, CC BY 2.0
+  (surveys/1024685.json).
 - 240 West 44th Street: ajay_suresh, 2021-09-19, CC BY 2.0
   (surveys/1024708.json).
+- 246 West 44th Street: Andreas Praefcke, 2007-05, CC BY 3.0 Unported
+  (surveys/1024709.json).
 - 245 West 44th Street: Andreas Praefcke, 2007-05, CC BY 3.0
   (surveys/1024712.json).
 - 236 West 45th Street: Jim.henderson, 2008-12-29, Public domain (PD-self)
   (surveys/1024715.json).
+- 252 West 45th Street: ajay_suresh, 2022-06-19, CC BY 2.0
+  (surveys/1024717.json).
+- 226 West 46th Street: Ajay Suresh, 2019-07-03, CC BY 2.0
+  (surveys/1024728.json).
+- 205 West 46th Street: Andreas Praefcke, 2003, CC BY 3.0
+  (surveys/1024739.json).
+- 261 West 47th Street: Epicgenius, 2021-11-30, CC BY-SA 4.0,
+  https://creativecommons.org/licenses/by-sa/4.0/ (surveys/1024753.json).
+- 243 West 47th Street: Andreas Praefcke, 2007-05, CC BY 3.0
+  (surveys/1024755.json).
 - 220 West 48th Street: Ajay Suresh, 2019-07-03, CC BY 2.0
   (surveys/1024762.json).
+- 219 West 48th Street: Ajay Suresh, 2019-07-15, CC BY 2.0
+  (surveys/1024772.json).
+- 230 West 49th Street: Ajay Suresh, 2019-07-15, CC BY 2.0
+  (surveys/1024783.json).
 - 219 West 49th Street: Ajay Suresh, 2019-07-15, CC BY 2.0
   (surveys/1024792.json).
+- 1619 Broadway: Ajay Suresh (ajay_suresh), 2024-10-17, CC BY 2.0
+  (surveys/1024793.json).
+- 250 West 52nd Street: Ajay Suresh, 2019-07-12, CC BY 2.0
+  (surveys/1024820.json).
 - 325 West 45th Street: Michael Bednarek, 2015-10-05, CC BY-SA 4.0
   (surveys/1025009.json).
 - 140 West 79th Street: Jim.henderson, 2021-09-19, CC BY-SA 4.0
   (surveys/1030262.json).
+- 4 West 82nd Street: David Shankbone, 2007-05, CC BY-SA 3.0 (migrated)
+  (surveys/1031141.json).
 - Congregation Rodeph Sholom: Jim.henderson, 2011-05-24, CC0 1.0
   (surveys/1031230.json).
 - 253 Central Park West: Jim.henderson, 2012-03-05, CC0 1.0
@@ -1344,10 +1414,19 @@ references, not embedded images; individual links, fit limits and credits:
   (surveys/1033195.json).
 - 205 West 89th Street: Jim.henderson, 2013-02-10, CC0 1.0
   (surveys/1033308.json).
+- 350 West 86th Street: Deansfa, 2017-12-25, CC BY-SA 4.0
+  (surveys/1033929.json).
+- 348 West 87th Street: Deansfa, 2017-12-25, CC BY-SA 4.0 International
+  (surveys/1033933.json).
+- 510 Fifth Avenue: Beyond My Ken, 2013-10-10, CC BY-SA 4.0
+  https://creativecommons.org/licenses/by-sa/4.0/ (surveys/1034200.json).
 - 12 West 44th Street: Kidfly182, 2022-05-10, CC BY-SA 4.0
   (surveys/1034213.json).
 - 27 West 44th Street: Jim.henderson, 2008-03-07, Public domain (released by
   photographer) (surveys/1034223.json).
+- Saint Thomas Church: Chris06, 2013-08, CC0 1.0 (surveys/1034531.json).
+- 400 Madison Avenue: Epicgenius, 2021-03-06, CC BY-SA 4.0
+  (surveys/1035420.json).
 - 20 East 50th Street: Beyond My Ken, 2017-02-22, CC BY-SA 4.0
   (surveys/1035460.json).
 - 11 East 52nd Street: Mamignanga~commonswiki (uploader; photographer not
@@ -1356,16 +1435,24 @@ references, not embedded images; individual links, fit limits and credits:
   BY-SA 3.0 Unported (surveys/1038032.json).
 - 320 East 43rd Street: Stakhanov, 2007-11-19, CC BY 3.0
   (surveys/1038659.json).
+- 351 East 51st Street: Jim.henderson, 2013-04-20, CC0 1.0 Universal
+  (surveys/1039660.json).
 - 210 East 73rd Street: Deansfa, 2019-01-05, CC BY-SA 4.0
   (surveys/1043977.json).
 - 235 East 73rd Street: Deansfa, 2019-01-05, CC BY-SA 4.0
   (surveys/1043992.json).
+- 1067 Fifth Avenue: Jim.henderson, 2021-10-02, CC BY-SA 4.0
+  (surveys/1046926.json).
 - 1112 Park Avenue: Deansfa, 2017-12-10, CC BY-SA 4.0 (surveys/1046977.json).
 - 1261 Madison Avenue: Epicgenius, 2024-05-07, CC BY-SA 4.0
   (surveys/1046984.json).
 - 1160 Park Avenue: Deansfa, 2017-12-25, CC BY-SA 4.0 (surveys/1047074.json).
 - 1120 Fifth Avenue: Jim.henderson (Jim Henderson), 2022-01-19, CC BY-SA 4.0
   (surveys/1047101.json).
+- Unitarian Church of All Souls: Beyond My Ken, 2016-03-22, CC BY-SA 4.0
+  (surveys/1047486.json).
+- 133 East 80th Street: Smallbones, 2011-05-19, CC0 1.0
+  (surveys/1047509.json).
 - 955 Park Avenue: Deansfa, 2017-12-16, CC BY-SA 4.0 (surveys/1047595.json).
 - 225 East 86th Street: Jim.henderson, 2020-08-30, CC BY-SA 4.0
   (surveys/1048792.json).
@@ -1392,67 +1479,157 @@ references, not embedded images; individual links, fit limits and credits:
   (surveys/1057312.json).
 - 610 West 112th Street: Team Boerum (Wikis Take Manhattan), 2008-10-04, CC
   BY-SA 3.0 Unported (surveys/1057331.json).
+- 425 Riverside Drive: Jay Dobkin, 2019-09-20, CC BY-SA 4.0
+  (surveys/1057372.json).
+- 180 West 135th Street: Beyond My Ken, 2014-03-29, CC BY-SA 4.0
+  (surveys/1058250.json).
 - Schomburg Center for Research in Black Culture: Beyond My Ken, 2014-03-29,
   CC BY-SA 4.0 (surveys/1058276.json).
 - 327 St Nicholas Avenue: Americasroof; adjustments by Beyond My Ken, January
   2015, 2009-03-17, CC BY 3.0 (surveys/1059332.json).
+- 61 Claremont Avenue: Americasroof, 2009-03-17, CC BY 3.0
+  (surveys/1059835.json).
 - 142 Audubon Avenue: Beyond My Ken, 2014-05-27, CC BY-SA 4.0
   (surveys/1063096.json).
+- 216 Fort Washington Avenue: Beyond My Ken, 2014-05-27, CC BY-SA 4.0
+  (surveys/1063381.json).
+- 710 West 168th Street: Beyond My Ken, 2014-06-16, CC BY-SA 4.0
+  (surveys/1063403.json).
 - 59 West 12th Street: Bjeffway, 2011-04-14, CC0 1.0 (surveys/1066992.json).
+- 222 Riverside Drive: Deansfa, 2017-12-25, CC BY-SA 4.0
+  (surveys/1076254.json).
 - 321 East 73rd Street: WestportWiki; file straightened and color adjusted by
   -kan-fan- on 2020-05-06, 2013-01-22, CC BY-SA 3.0 (surveys/1076316.json).
+- 31 Union Square West: DieNormativität (German Wikipedia), 2012-08-08, CC
+  BY-SA 3.0 Unported (surveys/1078701.json).
 - 2031 Second Avenue: NewestPiano, 2026-03-20, CC BY 4.0,
   https://creativecommons.org/licenses/by/4.0/ (surveys/1080669.json).
 - 51 West 23rd Street: Beyond My Ken, 2011-07-13, CC BY-SA 4.0
   (surveys/1080677.json).
 - 222 West 45th Street: Ajay Suresh, 2019-07-15, CC BY 2.0
   (surveys/1080841.json).
+- 225 West 44th Street: Mademoiselle Sabina (English Wikipedia), 2006-03-04,
+  CC BY-SA 2.5 (surveys/1080842.json).
+- 455 Central Park West: Beyond My Ken, 2015-06-07, CC BY-SA 4.0
+  (surveys/1081578.json).
+- 163 West 125th Street: Beyond My Ken, 2013-08-11, CC BY-SA 4.0
+  (surveys/1081602.json).
 - Barnard Hall: Billy Hathorn, 2009-07-24, CC BY-SA 3.0
   (surveys/1082351.json).
+- 253 Broadway: Beyond My Ken, 2012-02-15, CC BY-SA 4.0
+  (surveys/1082757.json).
 - St. Paul’s Chapel: Beyond My Ken, 2014-08-08, CC BY-SA 4.0
   (surveys/1084464.json).
+- Furman Hall: PointsofNoReturn, 2014-05-31, CC BY-SA 3.0
+  (surveys/1086188.json).
 - 450 West 37th Street: Beyond My Ken, 2012-04-09, CC BY-SA 4.0
   (surveys/1087066.json).
 - 985 Park Avenue: Deansfa, 2017-12-16, CC BY-SA 4.0 (surveys/1087728.json).
+- 150 Nassau Street: Jim.henderson (2021 perspective correction by Yarl),
+  2010-05-30, CC0 1.0 (surveys/1087756.json).
+- 15 Thompson Street: Tdorante10, 2018-11-07, CC BY-SA 4.0
+  (surveys/1088405.json).
+- 721 Broadway: atp_tyreseus (Jere Keys), 2007-05-12, CC BY 2.0
+  (surveys/1088447.json).
+- 229 West 43rd Street: Trxr4kds (English Wikipedia), 2010-01-31, Public
+  domain (author release) (surveys/1088760.json).
 - Strecker Memorial Laboratory: Autopilot, 2010-12-04, CC BY-SA 3.0
   (surveys/1089271.json).
+- 2792 Third Avenue: Jim.henderson, 2011-01-19, CC0 1.0
+  (surveys/2000677.json).
 - 558 Grand Concourse: Jim.henderson, 2010-03-11, CC0 1.0 Universal
   (surveys/2002459.json).
+- Ogden Avenue at West 168th Street: Deansfa, 2021-05-27, CC BY-SA 4.0
+  (surveys/2003313.json).
+- 3388–3400 Wayne Avenue: Clockwork Ballerina, 2014-10-24, CC BY-SA 4.0
+  (surveys/2018226.json).
 - Saint Jerome Catholic Church: Jim.henderson, 2011-01-19, CC0 1.0
   (surveys/2097032.json).
 - William D. Walsh Library: Howchou, 2013-03-24, CC BY-SA 3.0
   (surveys/2102052.json).
 - Brooklyn Borough Hall: Ad Meskens, 2009-07-31, Attribution only (Ad
   Meskens); also offered under CC BY-SA 3.0 and GFDL (surveys/3000256.json).
+- 81 Willoughby Street: Jim.henderson, 2009-02-26, Public domain (PD-self)
+  (surveys/3000350.json).
+- 129 Pierrepont Street: Beyond My Ken, 2013-01-27, CC BY-SA 4.0
+  (surveys/3001915.json).
+- 185 Montague Street: Beyond My Ken, 2013-01-06, CC BY-SA 4.0
+  (surveys/3002009.json).
 - Cathedral of Our Lady of Lebanon: Jim.henderson, 2009-10-11, CC0 1.0
   (surveys/3002076.json).
+- 210 Joralemon Street: Tdorante10, 2018-07-07, CC BY-SA 4.0
+  (surveys/3002558.json).
+- 685 Columbia Street: Clyde Charles Brown, 2025-07-24, CC BY-SA 4.0
+  (surveys/3008877.json).
+- 126 Seventh Avenue: Beyond My Ken, 2013-03-17, CC BY-SA 4.0
+  (surveys/3020373.json).
+- 47 Plaza Street West: Kentgordis, 2008-03-23, Public domain (released by the
+  photographer) (surveys/3024627.json).
+- 135 Eastern Parkway: Deansfa, 2021-06-13, CC BY-SA 4.0
+  (surveys/3029628.json).
+- Brooklyn Public Library — Central Library: Rhododendrites, 2021-07-09, CC
+  BY-SA 4.0 (surveys/3029665.json).
 - 260 Eastern Parkway: DutchTreat / Wikimedia Commons, 2023-05-13, CC BY-SA
   4.0 (surveys/3029670.json).
+- 23rd Regiment Armory: Jim.henderson, 2010-07-09, CC0 1.0
+  (surveys/3029748.json).
 - 480–482 Nostrand Avenue: Onorland, 2012-09-30, CC BY-SA 3.0
   (surveys/3052609.json).
 - Macon Street at Nostrand Avenue: Jim.henderson, 2010-07-03, CC0 1.0
   (surveys/3053009.json).
 - Girls High School: Jim.henderson, 2010-07-03, CC0 1.0
   (surveys/3053020.json).
+- 65 Putnam Avenue: Jim.henderson, 2010-07-09, CC0 1.0 (surveys/3056953.json).
 - Queen of All Saints Church: Beyond My Ken, 2013-02-17, CC BY-SA 4.0
   (surveys/3059154.json).
+- 180 Franklin Street: Jim.henderson, 2008-08-17, Public domain (released by
+  copyright holder) (surveys/3064408.json).
 - 2273 Church Avenue: Jim.henderson, 2008-12-14, Public domain (author
   release) (surveys/3116871.json).
+- 1025 Flatbush Avenue: Jim.henderson, 2015-06-16, CC BY 3.0
+  (surveys/3117845.json).
 - 419 McDonald Avenue: Jim.henderson, 2008-08-24, Public domain (PD-self)
   (surveys/3124536.json).
 - 7100 Shore Road: C. Osborne (Closborne at English Wikipedia), 2005-05-11,
   Public domain (author release) (surveys/3146153.json).
+- 1726 Sheepshead Bay Road: Jim.henderson, 2022-03-06, CC BY-SA 4.0
+  (surveys/3247005.json).
 - Union Temple, Eastern Parkway: Jim.henderson, 2012-11-17, CC0 1.0
   (surveys/3259310.json).
 - Our Lady of Victory Church: Jim.henderson, 2011-05-26, CC0 1.0
   (surveys/3335288.json).
+- 74 Water Street: Bobulous, 2000-08-07, CC BY-SA 4.0 (surveys/3335867.json).
 - Litchfield Villa: Rhododendrites, 2021-07-11, CC BY-SA 4.0
   (surveys/3339260.json).
+- Long Island City Post Office: Jim.henderson, 2008-04-10 (original upload),
+  Public domain (author release) (surveys/4000465.json).
+- Long Island City Courthouse: Wikist_aces (Wikis Take Manhattan), 2008-10-04,
+  CC BY-SA 3.0 (surveys/4000698.json).
+- 43-23 37th Avenue: Americasroof (English Wikipedia), 2007-07-12, CC BY-SA
+  2.5 (surveys/4001353.json).
 - Robert F. Kennedy Community High School: Tdorante10, 2021-09-12, CC BY-SA
   4.0 (surveys/4147452.json).
 - 89-31 161st Street: jim.henderson, 2012-09-27, CC BY-SA 3.0
   (surveys/4208869.json).
 - 88-40 164th Street: DanTD, 2013-06-10, CC BY-SA 3.0 (surveys/4210048.json).
+- Jamaica Avenue at Guy R. Brewer Boulevard: DanTD, 2017-03-10, CC BY-SA 4.0
+  (surveys/4215624.json).
+- Elmhurst Hospital Center: Jim.henderson, 2020-07-25, CC BY 4.0
+  (surveys/4437132.json).
+- 14-63 Clintonville Street: Jim.henderson, 2008-06-08, Public domain
+  (surveys/4438077.json).
+- 82-01 Parsons Boulevard: Jim.henderson, 2014-09-17, CC0 1.0
+  (surveys/4442434.json).
+- Hillcrest High School: Tdorante10, 2018-03-11, CC BY-SA 4.0
+  (surveys/4448767.json).
+- Queens Museum: Jim.henderson, 2008-06-08, Public domain (author release)
+  (surveys/4458851.json).
+- 14 United Nations Avenue South: Leo Chiou, 2016-08-23, CC BY-SA 4.0
+  (surveys/4464056.json).
+- Townsend Harris High School: Jellybean100, 2013-07-20, CC BY-SA 3.0
+  (surveys/4538714.json).
+- Fort Totten · The Castle: Jim.henderson, 2009-04-19, Public domain (author
+  release) (surveys/4539849.json).
 - Staten Island Borough Hall: Jim.henderson, 2008-06, Public domain (author
   release) (surveys/5000063.json).
 

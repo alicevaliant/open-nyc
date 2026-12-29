@@ -1,0 +1,109 @@
+{
+  "bin": 4000698,
+  "address": "Court Square, Queens",
+  "bbl": 4000830001,
+  "tile": [
+    4826,
+    6158
+  ],
+  "feature": 2806249640,
+  "ring": [
+    [
+      11380,
+      -7932
+    ],
+    [
+      11293,
+      -7887
+    ],
+    [
+      11306,
+      -7863
+    ],
+    [
+      11310,
+      -7865
+    ],
+    [
+      11313,
+      -7860
+    ],
+    [
+      11304,
+      -7855
+    ],
+    [
+      11289,
+      -7884
+    ],
+    [
+      11263,
+      -7870
+    ],
+    [
+      11303,
+      -7793
+    ],
+    [
+      11329,
+      -7807
+    ],
+    [
+      11307,
+      -7849
+    ],
+    [
+      11316,
+      -7853
+    ],
+    [
+      11325,
+      -7835
+    ],
+    [
+      11322,
+      -7833
+    ],
+    [
+      11346,
+      -7788
+    ],
+    [
+      11366,
+      -7799
+    ],
+    [
+      11369,
+      -7795
+    ],
+    [
+      11382,
+      -7802
+    ],
+    [
+      11368,
+      -7828
+    ],
+    [
+      11420,
+      -7856
+    ]
+  ],
+  "identity": "Commons identifies the courthouse complex. The unnumbered city record and the named parcel share the indented outline; low wings and the central crown align with the scan.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Wikist_aces_0011.jpg",
+      "credit": "Wikist_aces (Wikis Take Manhattan)",
+      "date": "2008-10-04",
+      "license": "CC BY-SA 3.0",
+      "sha256": "2507440b595e363b9202ebebc7f22e88e375d609d2653c4f1b8a02e17f8173ca",
+      "size": [
+        960,
+        640
+      ],
+      "observed": "A round arch rises above the central doors and between two pairs of tall columns. Red panels alternate with pale stone on the upper storeys. A ribbed green roof with rounded shoulders and a flat vent rises above the parapet. Low brick wings flank the central block."
+    }
+  ],
+  "fit": "Court Square front; axis at u=476 in the 960 px image and 29.76 m on the northwest edge. Cornice y=169 and approximate base y=480 give 14.3 px/m; portal springs near 360, crown near 318. Column axes 384,423,531,570. USGS returns over 4.67 m ground: wings 5.1–5.4 m, main roof 21.65 m, rear block 25.77 m, drum 26.9 m near depth 5 m rising to 29.8 at 8 m and crest 32 m at 10 m. Roof profile simplified to ten curved sections.",
+  "caveats": "Trees hide outer bays and parts of the low wings. Outer rhythm inferred. Stair and column depths estimated; fountain, flags and fine relief omitted. Rear roofs generalized and hidden elevations plain."
+}

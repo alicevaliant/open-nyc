@@ -1,0 +1,326 @@
+{
+  "bin": 2000677,
+  "tile": [
+    4827,
+    6153
+  ],
+  "feature": 36630880,
+  "ring": [
+    [
+      15796,
+      -24880
+    ],
+    [
+      15855,
+      -24847
+    ],
+    [
+      15879,
+      -24890
+    ],
+    [
+      15832,
+      -24916
+    ],
+    [
+      15795,
+      -24891
+    ]
+  ],
+  "bbl": 2023070054,
+  "address": "2792 Third Avenue, Bronx",
+  "fit": {
+    "east": {
+      "centers": [
+        7.82,
+        11.87,
+        15.85,
+        19.98,
+        23.85
+      ],
+      "columns": [
+        0.59,
+        1.53,
+        4.61,
+        5.58,
+        25.4,
+        26.39,
+        28.99,
+        29.96
+      ],
+      "discs": [
+        9.84,
+        13.86,
+        17.92,
+        21.91
+      ]
+    },
+    "entry": {
+      "centers": [
+        2.5
+      ],
+      "columns": [
+        0.63,
+        4.37
+      ],
+      "discs": []
+    },
+    "third": {
+      "centers": [
+        2.05,
+        5.74,
+        11.98,
+        15.87
+      ],
+      "columns": [
+        8.57,
+        9.51,
+        18.36,
+        19.34
+      ],
+      "discs": [
+        3.9,
+        13.92
+      ]
+    },
+    "blocks": [
+      [
+        16.9,
+        26.91,
+        15.3,
+        22,
+        16.4
+      ],
+      [
+        21,
+        25.68,
+        17.5,
+        20,
+        18.68
+      ],
+      [
+        19.1,
+        20.1,
+        15.4,
+        16.8,
+        19.98
+      ]
+    ],
+    "high": [
+      3.6,
+      27,
+      0.11,
+      15.3,
+      16.46
+    ],
+    "source": "USGS NY_NewYorkCity EPT levels 0\u20138. Class 2 median 8.90 m from 45 samples up to 6 m outside diagonal (10\u201390% 8.81\u20138.95); Third Avenue median 8.87 n=147, East 147th 8.215 n=254. Viewer sidewalk \u22120.68 m.",
+    "units": "Street face centers, columns and discs from each respective street left in metres. Roof frame x along East 147th, d inward. High and blocks [x0,x1,d0,d1,top]. Low roof at 12.10 m above entry, parapet 13.04.",
+    "validation": "Class 1 returns in open rectangles. Predict each of five equal depth strips with median of other four. [x0,x1,d0,d1,count,median height,median absolute error,within 0.5 m]. Last rectangle only four returns; weak evidence for a small high point. These level checks do not measure the exact boundary or the rest of the roof.",
+    "zones": [
+      [
+        4.5,
+        26,
+        1,
+        14,
+        673,
+        16.47,
+        0.05,
+        0.997
+      ],
+      [
+        0,
+        2.7,
+        2,
+        10,
+        54,
+        12,
+        0.075,
+        1
+      ],
+      [
+        5.3,
+        14,
+        16,
+        20,
+        82,
+        12.26,
+        0.057,
+        0.841
+      ],
+      [
+        28,
+        29.8,
+        2,
+        16,
+        63,
+        12.13,
+        0.21,
+        0.921
+      ],
+      [
+        21,
+        26,
+        15.5,
+        16.9,
+        18,
+        16.44,
+        0.07,
+        0.944
+      ],
+      [
+        21,
+        25,
+        17.5,
+        20,
+        23,
+        18.67,
+        0.04,
+        0.87
+      ],
+      [
+        17,
+        20,
+        17.5,
+        20,
+        18,
+        16.4,
+        0.057,
+        0.944
+      ],
+      [
+        19.1,
+        20.1,
+        15.4,
+        16.8,
+        4,
+        19.98,
+        0,
+        1
+      ]
+    ]
+  },
+  "identity": "Corner of East 147th Street and Third Avenue. BIN 2000677, lot 2023070054, 1919, city height 17.0 m. Address field null in city row: use OpenFreeMap housenumber 2792 at [15816,\u221224901], inside this ring at x=3.26, d=12.71, on the Third Avenue side; adjacent 2798 agrees with BIN 2000678 city row. The dated image faces east from about 32 m outside the 5 m chamfer. Its visible E 147 ST sign, corrected Commons caption, five-plus-four arch count around the cut corner and flanking low shop and taller party wall distinguish the site from 134th Street in the original upload comment. No tenant or signage modeled.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Dollar_Savings_Bank_E147_3d_Av_Bx_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2011-01-19",
+      "license": "CC0 1.0",
+      "size": [
+        960,
+        764
+      ],
+      "sha256": "6c3706711ba1939351a5d69eee763820e3d7759fbc18a8dc2d09d2ca1a2f3ada",
+      "observed": "Four tall round-headed openings looking down Third Avenue; five along East 147th Street, with paired pilasters flanking small stacked panels at each end. Painted cool blue-gray base. Cream fluted shafts with scroll heads under a dark dentil line; roundels, keystones and deep gridded fanlights. A separate high arch and small triangular pediment above a closed shutter on the clipped corner. Recessed upper strip of five square-headed windows. Street sign pole obscures part of entry.",
+      "corners": [
+        [
+          [
+            110,
+            268
+          ],
+          [
+            425,
+            114
+          ],
+          [
+            425,
+            672
+          ],
+          [
+            92,
+            650
+          ]
+        ],
+        [
+          [
+            425,
+            114
+          ],
+          [
+            649,
+            121
+          ],
+          [
+            649,
+            677
+          ],
+          [
+            425,
+            672
+          ]
+        ],
+        [
+          [
+            649,
+            123
+          ],
+          [
+            901,
+            328
+          ],
+          [
+            920,
+            643
+          ],
+          [
+            649,
+            677
+          ]
+        ]
+      ],
+      "tops": [
+        [
+          [
+            125,
+            412
+          ],
+          [
+            171,
+            399
+          ],
+          [
+            263,
+            374
+          ],
+          [
+            332,
+            355
+          ]
+        ],
+        [
+          [
+            538,
+            333
+          ]
+        ],
+        [
+          [
+            746,
+            379
+          ],
+          [
+            787,
+            396
+          ],
+          [
+            822,
+            410
+          ],
+          [
+            853,
+            423
+          ],
+          [
+            879,
+            434
+          ]
+        ]
+      ],
+      "projection": "Third Avenue, corner, East 147th in order. Estimated top-left clockwise wall corners; dimensions 20.21 / 5.00 / 30.60 m wide by 13.04 m high. Lower corners refer to level of corner sidewalk, not sloping curb. Three independent projective transforms to 960 \u00d7 764 source. Ten arch tops marked left to right. Adjusted Third and East centers after overlay. Projected wall-plane apex errors 2.02 px median, 6.23 max (furthest East arch); in-sample and not an estimate for recess depth."
+    }
+  ],
+  "caveats": [
+    "Dated view only, not a claim about occupancy or current condition. Commons capture date 19 January 2011 differs from upload on 2 March 2011; original upload description mislocates the building. Street number from the bundled map, not city address data.",
+    "Compressed East 147th Street return, approximate trim, relief and door dimensions. Unseen rear walls plain. Only visible clerestory windows modeled. Roof perimeter parapet inferred from the photo and sparse 13 m rim; small rear high points reduced to boxes. Flat viewer grade, no attempt to reproduce street descent."
+  ]
+}

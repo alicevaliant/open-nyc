@@ -1,0 +1,279 @@
+{
+  "bin": 1046926,
+  "tile": [
+    4826,
+    6155
+  ],
+  "feature": 35832510,
+  "ring": [
+    [
+      8286,
+      -16886
+    ],
+    [
+      8269,
+      -16857
+    ],
+    [
+      8292,
+      -16844
+    ],
+    [
+      8296,
+      -16844
+    ],
+    [
+      8298,
+      -16848
+    ],
+    [
+      8331,
+      -16830
+    ],
+    [
+      8340,
+      -16847
+    ],
+    [
+      8308,
+      -16866
+    ],
+    [
+      8309,
+      -16873
+    ]
+  ],
+  "bbl": 1014990071,
+  "address": "1067 Fifth Avenue, Manhattan",
+  "identity": "City footprints and AddressPoint identify BIN 1046926 and BBL 1014990071 at 1067 5 AVE. The mapped Fifth Avenue face spans 15.21 m between taller neighbors on the east side, between East 87th and East 88th. The 52 m map extrusion follows the peak behind the roof, not the cornice. The Commons caption names 1067 Fifth Avenue and the canopy visibly bears 1067. Its three paired bays, projecting canopy and high roof apron agree with the narrow middle site and scan profile.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:1067_Fifth_Avenue_HDR2021_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2021-10-02",
+      "license": "CC BY-SA 4.0",
+      "sha256": "88e754260e3abd898ffe091ce1e90129d69e8567d5bdb48edde585df282c66c9",
+      "size": [
+        500,
+        889
+      ],
+      "observed": "Pale ashlar, narrow barred opening at far left and rounded openings under a prominent taupe entrance canopy. Three axes, each split by transoms and verticals; three lights across the low right-hand window. Shouldered upper windows beneath short projecting brows. A central low balustrade, an outer pair higher up and a single rounded central balcony below the last full tier. Deep cornice over brackets and a dark roof with three two-stage pointed surrounds, narrower in the middle. Vertical bars on the outer ground lights; short dark railings at the sills above the low balcony.",
+      "controls": [
+        [
+          0,
+          37.4,
+          120,
+          72
+        ],
+        [
+          15.21,
+          37.4,
+          390,
+          138
+        ],
+        [
+          0,
+          0,
+          -10,
+          925
+        ],
+        [
+          15.21,
+          0,
+          510,
+          905
+        ]
+      ],
+      "sills": [
+        [
+          3.36,
+          10.49,
+          151,
+          558
+        ],
+        [
+          7.6,
+          10.49,
+          267,
+          566
+        ],
+        [
+          11.84,
+          10.49,
+          378,
+          577
+        ],
+        [
+          3.36,
+          13.89,
+          159,
+          471
+        ],
+        [
+          7.6,
+          13.89,
+          266,
+          484
+        ],
+        [
+          11.84,
+          13.89,
+          366,
+          499
+        ],
+        [
+          7.6,
+          17.28,
+          263,
+          409
+        ],
+        [
+          7.6,
+          20.69,
+          263,
+          345
+        ],
+        [
+          7.6,
+          24.05,
+          261,
+          286
+        ],
+        [
+          7.6,
+          27.23,
+          262,
+          239
+        ],
+        [
+          7.6,
+          30.64,
+          261,
+          189
+        ],
+        [
+          7.6,
+          34.04,
+          261,
+          145
+        ],
+        [
+          11.84,
+          7,
+          389,
+          672
+        ],
+        [
+          11.84,
+          3.55,
+          398,
+          779
+        ]
+      ],
+      "reading": "[x,h,u,v] in frontage metres and top-left preview pixels. Plane registered to estimated hidden feet of the wall and the projecting cornice, then adjusted for the courses and canopy. Fourteen sill center checks project within 5.2 pixels; overlay of the packed trim and glazing also compared. Same-image checks, not an independent camera solution."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. Coordinates in metres from the left Fifth Avenue corner, x along the facade, d into the building. Elevations above 31.79 m, median of 107 class 2 returns for x=0–15.21 and d=−6 to −1.",
+    "plate": 43.63,
+    "ridge": 46.24,
+    "core": 50.36,
+    "peak": 51.75,
+    "shed": 46.52,
+    "validation": "Zones [name,x0,x1,d0,d1,all median m,train median m,n train,n test,test median absolute error m,n test within 0.5 m]. Hold out floor(2d) mod 5 = 0 on class 1. Front ridge median of 23 points at x=2–13 and d=1.25–1.8. Roughly 50.3–50.5 m along core edges, sparse mixed center; the highest patch is not a reliable fit to the whole core.",
+    "zones": [
+      [
+        "front",
+        1.5,
+        13.8,
+        3,
+        10,
+        43.63,
+        43.63,
+        261,
+        41,
+        0.02,
+        41
+      ],
+      [
+        "rear",
+        6.5,
+        10,
+        22.5,
+        29,
+        43.54,
+        43.53,
+        63,
+        22,
+        0.05,
+        22
+      ],
+      [
+        "peak",
+        7,
+        9,
+        14,
+        20,
+        51.75,
+        51.775,
+        12,
+        3,
+        0.115,
+        3
+      ],
+      [
+        "shed",
+        3.2,
+        5.25,
+        22.5,
+        25,
+        46.52,
+        46.52,
+        17,
+        3,
+        0.2,
+        3
+      ]
+    ],
+    "street": "Class 1 returns: 69 at x=6.5–9.5, d=−7 to −0.5 with median 3.04 m. At x=1–14, d=−0.7 to −0.4, 17 returns above 30 m have median 37.40 m.",
+    "rows": [
+      [
+        10.49,
+        12.84
+      ],
+      [
+        13.89,
+        16.22
+      ],
+      [
+        17.28,
+        19.65
+      ],
+      [
+        20.69,
+        22.98
+      ],
+      [
+        24.05,
+        26.38
+      ],
+      [
+        27.23,
+        29.58
+      ],
+      [
+        30.64,
+        33.01
+      ],
+      [
+        34.04,
+        36.34
+      ]
+    ]
+  },
+  "caveats": [
+    "The car, tree and canopy partly obscure the lower levels, particularly the left bays. Regularized paired lights, inferred feet of walls, simplified carving, recesses, dormer profiles and balustrades.",
+    "Street canopy cut back to clear modeled traffic. No inferred street furniture.",
+    "The scan and 2021 photograph are not contemporaneous. Single flat main plate approximates slight fall; service volumes generalized, other elevations plain."
+  ]
+}

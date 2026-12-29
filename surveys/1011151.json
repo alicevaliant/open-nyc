@@ -1,0 +1,154 @@
+{
+  "bin": 1011151,
+  "tile": [
+    4823,
+    6158
+  ],
+  "feature": 1822404490,
+  "ring": [
+    [
+      -354,
+      -4739
+    ],
+    [
+      -320,
+      -4746
+    ],
+    [
+      -333,
+      -4806
+    ],
+    [
+      -364,
+      -4799
+    ],
+    [
+      -355,
+      -4757
+    ],
+    [
+      -357,
+      -4756
+    ]
+  ],
+  "bbl": "1006190046",
+  "address": "121 Christopher Street, Manhattan",
+  "identity": "NYC footprint record and Commons description agree on 121 Christopher Street. The street edge of the six-vertex footprint faces Christopher Street and is the wider end. The annotated camera falls 7.6 m out and 1.9 m along the edge. Laser returns in front of the 15.71 m wall show the distinctive broad offset canopy. Recorded BIN 1011151, lot 1006190046.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Lucille_Lortel_Theatre.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2013-04-30",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        773
+      ],
+      "sha256": "f1bc0e943d3433016802339d9fc1c64052a4ebc5388eb618cbc5e4d6139bb005",
+      "observed": "Off-white horizontally scored wall over a tawny band, sandy base and dark skirting. Two high sash windows only at left, paired louver panels nearer center; paired tall lights below at either end and four smaller, higher center lights, with a projecting unit at the rightmost. Deep shadow in three separate entry recesses. Framed cases and six glazed divisions under a wide box canopy with a dark upper strip, ochre lower face, pale ends and round lights beneath."
+    }
+  ],
+  "fit": {
+    "frame": "Metres from west end of street edge; d increases into the building, y up. USGS laser grade 6.51 m (median of 37 class-2 returns 0.5–5 m out, 1 m end margins).",
+    "roof": "Front parapet 10.33 m (median of eight edge returns between 10 and 10.6 m). Front roof y=9.045−0.011x−0.063d from robust plane on 131 class-1 returns within x 2–14, d 0.5–7.5; median absolute residual 0.05 m. Split at the footprint notch around 8 m. Lower roof estimated y=6.90+0.025(x−9) with median absolute error 0.05 m on 199 returns at x 7–14, d 9–24; 75th percentile error 0.55 m. Model a 9.53 m box around the compact raised group near x 3.3–5.6, d 18.8–21.7 (15 returns); scattered taller rear hits not assigned to structures.",
+    "wall": "Projective wall fit using 15.71 m width and 10.32 m parapet height; upper left beyond crop, lower corners estimated at the party lines.",
+    "wallPixelsClockwise": [
+      [
+        90,
+        -52
+      ],
+      [
+        870,
+        125
+      ],
+      [
+        895,
+        652
+      ],
+      [
+        53,
+        696
+      ]
+    ],
+    "openingPixelExtents": [
+      [
+        139,
+        59,
+        188,
+        202
+      ],
+      [
+        261,
+        84,
+        306,
+        223
+      ],
+      [
+        127,
+        264,
+        194,
+        410
+      ],
+      [
+        249,
+        279,
+        309,
+        416
+      ],
+      [
+        748,
+        338,
+        786,
+        437
+      ],
+      [
+        818,
+        347,
+        855,
+        441
+      ],
+      [
+        371,
+        250,
+        406,
+        315
+      ],
+      [
+        473,
+        267,
+        508,
+        329
+      ],
+      [
+        593,
+        284,
+        624,
+        343
+      ],
+      [
+        676,
+        294,
+        703,
+        347
+      ],
+      [
+        470,
+        137,
+        511,
+        189
+      ],
+      [
+        590,
+        166,
+        624,
+        210
+      ]
+    ],
+    "canopy": "Top rim median 4.24 m from 9 high returns at x 4–11.6, 2.4–3.3 m out. Lower deck around 3.65 m. Face limits about x 4.14–11.48; projecting 3.07 m. Approximate foreshortening from the receding left fascia and laser depth rather than treating the picture location as a precise pose.",
+    "projection": "Overlay of packed glass and trim on the wall homography, with projecting elements approximated from a virtual eye at (−2.4, 2.08) m, 14.5 m out. First pass put the last glazed section near column 665 rather than 694. Reduced the entry recess from 1.41 to 0.67 m and narrowed the glazing bank. Moved two visible soffit lights west about a metre. The cropped, oblique photo does not independently establish the camera pose or recess depths."
+  },
+  "caveats": [
+    "The city record gives 1868 while the photograph description gives 1926 for construction. No attempt to resolve building history or infer present use. The model interprets architecture in the 2013 image only.",
+    "Canopy hides sill lines. Door counts and depths, lower canopy profile and colors estimated; no graphic content, signage, hanging pole or interiors. Side and rear openings not studied. Rear roof equipment and high scattered returns simplified."
+  ]
+}

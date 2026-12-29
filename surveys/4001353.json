@@ -1,0 +1,309 @@
+{
+  "bin": 4001353,
+  "tile": [
+    4827,
+    6157
+  ],
+  "feature": 2804032880,
+  "ring": [
+    [
+      15855,
+      -9192
+    ],
+    [
+      15838,
+      -9088
+    ],
+    [
+      15830,
+      -9089
+    ],
+    [
+      15828,
+      -9078
+    ],
+    [
+      15837,
+      -9077
+    ],
+    [
+      15834,
+      -9065
+    ],
+    [
+      15813,
+      -9068
+    ],
+    [
+      15810,
+      -9048
+    ],
+    [
+      15832,
+      -9045
+    ],
+    [
+      15825,
+      -9003
+    ],
+    [
+      15882,
+      -9018
+    ],
+    [
+      15884,
+      -9020
+    ],
+    [
+      15883,
+      -9024
+    ],
+    [
+      15885,
+      -9025
+    ],
+    [
+      15886,
+      -9020
+    ],
+    [
+      15888,
+      -9020
+    ],
+    [
+      15919,
+      -9025
+    ],
+    [
+      15918,
+      -9028
+    ],
+    [
+      15965,
+      -9034
+    ],
+    [
+      15966,
+      -9036
+    ],
+    [
+      15968,
+      -9036
+    ],
+    [
+      15971,
+      -9059
+    ],
+    [
+      15973,
+      -9061
+    ],
+    [
+      15979,
+      -9060
+    ],
+    [
+      15980,
+      -9079
+    ],
+    [
+      15975,
+      -9080
+    ],
+    [
+      15979,
+      -9107
+    ],
+    [
+      15989,
+      -9106
+    ],
+    [
+      15992,
+      -9129
+    ],
+    [
+      15991,
+      -9147
+    ],
+    [
+      15986,
+      -9165
+    ],
+    [
+      15988,
+      -9180
+    ],
+    [
+      15963,
+      -9184
+    ],
+    [
+      15958,
+      -9153
+    ],
+    [
+      15941,
+      -9155
+    ],
+    [
+      15928,
+      -9179
+    ],
+    [
+      15926,
+      -9172
+    ],
+    [
+      15915,
+      -9184
+    ],
+    [
+      15913,
+      -9178
+    ],
+    [
+      15900,
+      -9188
+    ],
+    [
+      15898,
+      -9182
+    ],
+    [
+      15885,
+      -9189
+    ],
+    [
+      15883,
+      -9185
+    ],
+    [
+      15870,
+      -9191
+    ],
+    [
+      15867,
+      -9185
+    ]
+  ],
+  "bbl": 4001430350,
+  "address": "43-23 37th Avenue, Queens",
+  "identity": "New York Presbyterian Church. The Commons caption identifies both church and railroad. The mapped worship POI at grid (15909,−9098) falls within this single building on lot 4001430350. Rail tracks south of 37th Avenue are at right in the view looking east. From left to right the serrated north end, long west wall, narrow projecting tower and wider glazed projection match this ring and the laser section.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Korean-church-train.jpg",
+      "credit": "Americasroof (English Wikipedia)",
+      "date": "2007-07-12",
+      "license": "CC BY-SA 2.5",
+      "size": [
+        960,
+        289
+      ],
+      "sha256": "5c5f453992755a4241dfa37e34eeb52f0b61096a395cab23c53b2343fb464d2f",
+      "observed": "Gray end framed by exposed sloping steel, pale gridded panel set inside a darker wall, seven asymmetrically grouped rows of dark slits. Stairs and rail descend from its left; a tall split vertical panel with one high crossbar stands to its right. Dark return to a lower glazed projection with fine mullions; train at far right."
+    }
+  ],
+  "fit": {
+    "front": "West parking-lot elevation, facing across toward 43rd Street. Local X runs along the 47.69 m first edge toward 37th Avenue.",
+    "controlsPxXY": "Wall coordinates x,y metres then preview pixels u,v. Left corner is 10.31 m south of the first vertex; base line partly obscured and extrapolated through parked cars.",
+    "controls": [
+      [
+        10.31,
+        19.9,
+        270,
+        58
+      ],
+      [
+        47.69,
+        19.9,
+        609,
+        104
+      ],
+      [
+        47.69,
+        0,
+        609,
+        279
+      ],
+      [
+        10.31,
+        0,
+        264,
+        282
+      ]
+    ],
+    "screen": "Upper left and lower right of pale field (296,101), (597,258) rectify to (12.67,16.29) and (46.03,2.35) m; adopted 12.72–46.04 m and 2.33–16.25 m. Slit centers at (316,106), (304,157), (305,228), (589,137) and others checked by projection. Each row below gives center height and the 27 slots from left to right; # denotes dark glass. The lower left is partly behind the ramp.",
+    "rows": [
+      [
+        3.3,
+        ".#.#.#.#.#.#.#.#.#.#.#.#.#."
+      ],
+      [
+        4.7,
+        "###.#.###.#.###.#.###.#.###"
+      ],
+      [
+        8.3,
+        "#.#.#.#.#.#.#.#.#.#.#.#.#.#"
+      ],
+      [
+        9.7,
+        "####.#####.#####.#####.####"
+      ],
+      [
+        11.2,
+        "#.#.#.#.#.#.#.#.#.#.#.#.#.#"
+      ],
+      [
+        14.6,
+        "###.#.###.#.###.#.###.#.###"
+      ],
+      [
+        15.94,
+        ".#.#.#.#.#.#.#.#.#.#.#.#.#."
+      ]
+    ],
+    "laser": "USGS NY_NewYorkCity EPT, class 2 ground 1–7 m out from the first edge: 378 returns, p10/50/90 = 10.82/10.91/10.99 m. The first south wing edge at 37th Avenue has median 13.30 m; use 13.25 m as a common south reference and add 2.34 m to these roof levels for the west model.",
+    "vault": [
+      17.49,
+      17.95,
+      18.54,
+      19.11,
+      19.48,
+      19.76,
+      20.06,
+      20.35,
+      20.6,
+      20.9,
+      21.2,
+      20.99,
+      20.71,
+      20.43,
+      19.91,
+      19.19,
+      18.42,
+      17.87,
+      17.57,
+      17.31,
+      17.08,
+      17.6,
+      18.2,
+      18.74,
+      19.1,
+      19.37,
+      19.66,
+      19.54,
+      18.82,
+      18.08,
+      17.73,
+      17.8
+    ],
+    "profile": "Class 1 roof returns; factory frame from ring[9], transverse axis (104,17) and depth (17,-104), normalized. Vault controls at x=0,2,…,60,61 m: medians within 0.5 m of station, depths 37–75 m excluding 48–55 m. 4,976 pool points and 1,121 held out; linear interpolation gives median absolute error 0.032 m and 99.9% within 0.5 m on the held-out strip. The wall edges extend the outer controls to -0.4 and 61.2 m.",
+    "secondary": "Two low-wing samples at x 2–20/depth 10–17 and x 40–52/depth 23–31 have medians 7.45 and 7.51 (331 and 249 returns); adopted 7.48. Intermediate and rear roofs sampled separately: 12.27 (128), 14.29 (146), 12.28 (95). Shaft x 48–53 in the west elevation reaches about 21.4 m above west grade. No holdout on secondary masses."
+  },
+  "caveats": [
+    "EXIF 12 July 2007; the Commons date 13 July refers to original upload. No claim about current condition.",
+    "The photograph constrains the west elevation only. Hidden bases, stair slope, framing sections and recess depths are estimates; no lettering. The northern trusses, rear slopes and secondary wings are abbreviated; the other fronts are plain masses. Terrain is flattened despite the rise toward 37th Avenue."
+  ]
+}

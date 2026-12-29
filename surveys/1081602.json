@@ -1,0 +1,365 @@
+{
+  "bin": 1081602,
+  "tile": [
+    4826,
+    6154
+  ],
+  "feature": 2717989072,
+  "ring": [
+    [
+      10581,
+      -23395
+    ],
+    [
+      10599,
+      -23427
+    ],
+    [
+      10594,
+      -23430
+    ],
+    [
+      10595,
+      -23434
+    ],
+    [
+      10591,
+      -23436
+    ],
+    [
+      10593,
+      -23440
+    ],
+    [
+      10589,
+      -23442
+    ],
+    [
+      10587,
+      -23439
+    ],
+    [
+      10583,
+      -23441
+    ],
+    [
+      10585,
+      -23445
+    ],
+    [
+      10577,
+      -23449
+    ],
+    [
+      10576,
+      -23446
+    ],
+    [
+      10572,
+      -23448
+    ],
+    [
+      10574,
+      -23450
+    ],
+    [
+      10556,
+      -23460
+    ],
+    [
+      10531,
+      -23475
+    ],
+    [
+      10530,
+      -23473
+    ],
+    [
+      10512,
+      -23484
+    ],
+    [
+      10511,
+      -23482
+    ],
+    [
+      10507,
+      -23484
+    ],
+    [
+      10509,
+      -23487
+    ],
+    [
+      10501,
+      -23491
+    ],
+    [
+      10499,
+      -23489
+    ],
+    [
+      10496,
+      -23490
+    ],
+    [
+      10498,
+      -23494
+    ],
+    [
+      10493,
+      -23496
+    ],
+    [
+      10491,
+      -23492
+    ],
+    [
+      10487,
+      -23495
+    ],
+    [
+      10485,
+      -23491
+    ],
+    [
+      10480,
+      -23494
+    ],
+    [
+      10462,
+      -23462
+    ],
+    [
+      10467,
+      -23459
+    ],
+    [
+      10465,
+      -23455
+    ],
+    [
+      10469,
+      -23453
+    ],
+    [
+      10467,
+      -23449
+    ],
+    [
+      10472,
+      -23447
+    ],
+    [
+      10474,
+      -23450
+    ],
+    [
+      10477,
+      -23449
+    ],
+    [
+      10475,
+      -23446
+    ],
+    [
+      10484,
+      -23441
+    ],
+    [
+      10485,
+      -23443
+    ],
+    [
+      10489,
+      -23441
+    ],
+    [
+      10487,
+      -23439
+    ],
+    [
+      10492,
+      -23436
+    ],
+    [
+      10493,
+      -23439
+    ],
+    [
+      10497,
+      -23436
+    ],
+    [
+      10495,
+      -23432
+    ],
+    [
+      10539,
+      -23408
+    ],
+    [
+      10541,
+      -23412
+    ],
+    [
+      10545,
+      -23410
+    ],
+    [
+      10544,
+      -23408
+    ],
+    [
+      10548,
+      -23405
+    ],
+    [
+      10549,
+      -23407
+    ],
+    [
+      10553,
+      -23405
+    ],
+    [
+      10552,
+      -23403
+    ],
+    [
+      10560,
+      -23398
+    ],
+    [
+      10561,
+      -23401
+    ],
+    [
+      10565,
+      -23399
+    ],
+    [
+      10563,
+      -23396
+    ],
+    [
+      10567,
+      -23394
+    ],
+    [
+      10569,
+      -23398
+    ],
+    [
+      10574,
+      -23395
+    ],
+    [
+      10575,
+      -23398
+    ]
+  ],
+  "bbl": "1019100001",
+  "address": "163 West 125th Street, Manhattan",
+  "identity": "The source identifies the State Office Building at 163 West 125th Street. City footprint BIN 1081602 and BBL 1019100001, 88.9 m record height. Broad south wall across the plaza, short cantilevered east end on the right. Tall ribs and narrower flanking bays register with the stepped outline. Use the 16.62 m eastern edge as datum and follow the long southern return back toward the east.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Adam_Clayton_Powell_Jr._State_Office_Building_from_east.jpg",
+      "credit": "Beyond My Ken",
+      "license": "CC BY-SA 4.0",
+      "date": "2013-08-11",
+      "sha256": "e5a7134b8907ef65770c6cffc5036438ef515f49b1c32db32a148ba7826fc61e",
+      "size": [
+        500,
+        662
+      ],
+      "observed": "Pale exposed concrete fins and high solid central brow. Central gridded curtain wall with thin bright vertical bars crossing dark horizontal windows and broad bronze spandrels. Two narrow flanking stacks with a deep horizontal break halfway up. East block overhangs the recessed lower elevation. Broad pale fascia above shadowed ground level and thicker pier feet; much of entrance obscured by trees and vehicles."
+    }
+  ],
+  "fit": {
+    "low": 79.05,
+    "high": 84.23,
+    "rail": 88.07,
+    "laser": {
+      "method": "USGS NY_NewYorkCity EPT. x along first edge, d inward perpendicular, metres. Reference: class 2 median over frontage with -6 < d < 0. Roof windows use class 1 only; median excluding every fifth point from index 0, tested on those points. Windows chosen after inspecting the scans; descriptive residuals, not an independent survey.",
+      "columns": "[x min, x max, d min, d max, n, fitted m, check n, check median absolute error m, check fraction within 0.5 m]",
+      "grade": 8,
+      "groundCount": 102,
+      "levels": [
+        [
+          2,
+          15,
+          0.7,
+          4.8,
+          216,
+          79.05,
+          44,
+          0.05,
+          0.818
+        ],
+        [
+          6,
+          10,
+          11,
+          51,
+          105,
+          84.23,
+          21,
+          0.04,
+          0.857
+        ],
+        [
+          2,
+          15,
+          57.5,
+          61,
+          155,
+          79.05,
+          31,
+          0.02,
+          1
+        ],
+        [
+          -1.6,
+          -0.3,
+          9,
+          51,
+          51,
+          88.07,
+          11,
+          0.03,
+          0.636
+        ]
+      ],
+      "details": "South facade x -5 to -2 and d 19–43: 47 class 1 points between 7 and 42 m, median 12.11 m; 68 between 86 and 89.5 m, median 88.95. East face x 2–14 and d -1 to 6: 19 between 42 and 74 m, median 47.77 m. South rib x -5 to 0 and d 15–18: 12 above 89.5 and below 100 m, median 91.21 m. 88.07 m band is a variable side shoulder, not the full roof."
+    },
+    "centralControls": [
+      [
+        151,
+        101
+      ],
+      [
+        262,
+        46
+      ],
+      [
+        273,
+        516
+      ],
+      [
+        118,
+        529
+      ]
+    ],
+    "rectification": "Clockwise from top left on the 22.68 m south central panel, using 89.05 m crown and 12.10 m fascia. Approximate edges, not a calibrated camera. At 12 px/m the central dark bands on the expanded view run from around y=174 to y=884 at about 47 px pitch. Fourteen bright interior mullions divide fifteen lights across, three in each narrow panel. Depth estimated from overlap of ribs and curtain wall.",
+    "fascia": 12.1,
+    "band": 47.77,
+    "crown": 89.05,
+    "fin": 91.2,
+    "pitch": 3.94
+  },
+  "caveats": [
+    "2013 appearance. South and upper east elevations read from one oblique photograph. The narrow eastern face is strongly foreshortened; lower glazing and door divisions, pier returns and relief are approximate. Lettering, vehicles and plaza contents excluded.",
+    "North and west elevations use inferred repeats on their own mapped edges. Main roof, low end roofs, higher shoulders and fins are simplified steps. Roof equipment, upper slots and the inner plan of the lobby are not surveyed."
+  ]
+}

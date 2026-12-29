@@ -1,0 +1,185 @@
+{
+  "bin": 1024793,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 2646512480,
+  "ring": [
+    [
+      3604,
+      -11555
+    ],
+    [
+      3641,
+      -11630
+    ],
+    [
+      3593,
+      -11657
+    ],
+    [
+      3585,
+      -11642
+    ],
+    [
+      3570,
+      -11650
+    ],
+    [
+      3538,
+      -11591
+    ]
+  ],
+  "bbl": "1010217502",
+  "address": "1619 Broadway, Manhattan",
+  "identity": "City footprint BIN 1024793, BBL 1010217502 at 1619 Broadway matches a single polygon of the grouped feature. The record name agrees with the Commons file title. Tile street labels place the exposed southeast corner at Broadway and West 49th Street. Looking from across the junction, Broadway runs right (37.85 m), West 49th left (34.03 m). The photographed corner, paired-bay counts and two levels of central parapet also agree with the widths and laser heights.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:The_Brill_Building_(54077164908).jpg",
+      "credit": "Ajay Suresh (ajay_suresh)",
+      "date": "2024-10-17",
+      "license": "CC BY 2.0",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "bd8db414d63dea9587ca16288920c10ccea2b96ad74c1ec56899342c3efeb123",
+      "observed": "Oblique across the intersection. Light masonry above a darker band and tall divided glazing. Seven stacked levels of paired windows: nine groups across the longer right-hand wall and seven on the return. The middle three groups on each face have deeper patterned spandrels. Round medallions above the outer groups. The longer face has two small round-headed openings high on its stepped centre and a projecting central relief. Side and corner screens obscure the base."
+    }
+  ],
+  "fit": {
+    "wing": 39.06,
+    "lip": 40.6,
+    "core": 42.7,
+    "upper": 43.7,
+    "crest": 45.25,
+    "rear": [
+      51.79,
+      49.28,
+      46.34
+    ],
+    "rows": [
+      15.03,
+      18.7,
+      22.37,
+      26.04,
+      29.71,
+      33.38,
+      37.05
+    ],
+    "broadway": [
+      2.85,
+      6.93,
+      10.94,
+      14.94,
+      18.94,
+      22.94,
+      26.94,
+      30.94,
+      34.94
+    ],
+    "south": [
+      3.32,
+      8.03,
+      12.68,
+      17.22,
+      21.87,
+      26.46,
+      31.03
+    ],
+    "photo": "Full 500 × 667 preview. Perspective controls from the 40.6 m lip to extrapolated grade. Broadway clockwise from upper left: [209,39], [453,283], [467,618], [205,624]. West 49th: [62,294], [209,39], [205,624], [49,622]. The centre relief and light top steps register over the fourth through sixth Broadway pairs. Position and counts from separate rectifications, all centres in metres. Farthest top edges are approximate; the short end of each stepped parapet is small in this view. Overlay of 126 and 98 packed panes against the two rectifications: shifted the near two West 49th pairs toward the corner by 0.13 m, with smaller adjustments to the other stacks. Foreshortened far pairs and reflected edges remain uncertain by several pixels. Broadway corner at x=231 px: dark scanline runs centred at y=104.5, 150.5, 248 and 348 px project from the fitted openings to y=106.0, 152.8, 249.1 and 349.2 px. These local checks do not bound error across the entire facade.",
+    "roof": "USGS NY_NewYorkCity EPT through depth 8. Median elevation 17.20 m, 191 class 2 points 1–6 m outside the Broadway edge (5–95% relative heights −0.41 to +0.48 m). Ground rises towards the right. For each [left,right,near,far] metre rectangle along Broadway and into lot, omit cells where (floor(1.5x)+2floor(1.5d)) mod 5 = 0. Entries give total, omitted, training median and median absolute error on omitted points. The right rear sample mixes levels; the side lip, projected front parapet and short shoulder heights are approximate. Eighteen front edge returns in the 44.8–45.7 m interval fall around the central crest; sparse narrow lines near 59–60 m behind it do not describe an occupied roof and are omitted.",
+    "checks": [
+      [
+        [
+          1.8,
+          8,
+          1.5,
+          30
+        ],
+        363,
+        73,
+        39.02,
+        0.05
+      ],
+      [
+        [
+          30,
+          37,
+          1.5,
+          21
+        ],
+        306,
+        56,
+        39.12,
+        0.07
+      ],
+      [
+        [
+          10,
+          27,
+          1.5,
+          20.5
+        ],
+        664,
+        130,
+        42.73,
+        0.11
+      ],
+      [
+        [
+          23,
+          27.5,
+          2,
+          21
+        ],
+        179,
+        38,
+        42.66,
+        0.03
+      ],
+      [
+        [
+          15,
+          22,
+          22.4,
+          26.7
+        ],
+        63,
+        15,
+        51.79,
+        0.04
+      ],
+      [
+        [
+          16,
+          23,
+          27.5,
+          32.7
+        ],
+        75,
+        14,
+        49.28,
+        0.03
+      ],
+      [
+        [
+          27.5,
+          30,
+          25.2,
+          32
+        ],
+        35,
+        5,
+        46.2,
+        1.51
+      ]
+    ]
+  },
+  "caveats": [
+    "Partial upper Broadway and West 49th Street elevations. Lower glazing rhythm behind screens is inferred, not an individual shop fit; existing shop slot left clear. No screens, tenants, text or advertisements reconstructed.",
+    "Colours, relief, sash and recess depths approximate. Rounded and sculpted detail reduced to simple shapes; levels follow a single flat street datum rather than the measured grade change.",
+    "North and rear walls, roof plant and concealed setbacks are simplified. The tall narrow structures above the roof are not fitted."
+  ]
+}

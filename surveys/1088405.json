@@ -1,0 +1,212 @@
+{
+  "bin": 1088405,
+  "tile": [
+    4823,
+    6159
+  ],
+  "feature": 2496644682,
+  "ring": [
+    [
+      -162,
+      -2175
+    ],
+    [
+      -206,
+      -2108
+    ],
+    [
+      -213,
+      -2112
+    ],
+    [
+      -219,
+      -2095
+    ],
+    [
+      -177,
+      -2070
+    ],
+    [
+      -155,
+      -2103
+    ],
+    [
+      -171,
+      -2113
+    ],
+    [
+      -140,
+      -2160
+    ]
+  ],
+  "bbl": "1002270052",
+  "address": "15 Thompson Street, Manhattan",
+  "identity": "City footprint 1088405 gives 15 Thompson Street. The Commons description gives 27 Grand Street. Its camera projects to x=94.83, d=−13.60 looking back towards this tower between Sixth Avenue and Thompson just south of Grand. The broad south end of the map polygon is low, not the high wall. The long-axis tower positions, the narrow open T at its south end, lower glazing and asymmetric crown fit that view. A mapped accommodation point also falls on the same part. Use the city number here, not the caption address.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Canal_St_6th_Av_td_(2018-11-07)_03_-_The_James_New_York_-_SoHo.jpg",
+      "credit": "Tdorante10",
+      "date": "2018-11-07",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "size": [
+        500,
+        750
+      ],
+      "sha256": "fb07591389f919189df24e01c0e133fbace38aabb7108bbf4754d5ed3f73b443",
+      "observed": "Two visible elevations of the tower looking north. At the bright end, ten narrow panes with four paler center lights, high transoms and light gray horizontal bands with fine ridges. Fourteen full ribbon rows and a shallow strip above. Open beam at roof with offset pier. Deeper volume recessed behind. Wide, darker Sixth Avenue side; below the projecting concrete slab is a bowed glass bay with a pale bottom edge. Trees and walls mask much of the ground level."
+    }
+  ],
+  "fit": {
+    "frame": "x from ring[0] along the long wall towards Canal, d inward, metres above a flat −0.68 model sidewalk. South return control x is measured across the return from its west corner.",
+    "photo": "Near end controls [distance across, height, pixel x, pixel y]. Initial 12 m underside from assumed podium scale failed to align repeated ribbons; corrected to 15.9 m using the scan and upper beam. In-sample planar projection by linear least squares with normalized denominator: 1.41 px median residual and 3.04 px maximum. Offset piers estimated on this rectified plane. Upper beam joints and ledges simplified.",
+    "controls": [
+      [
+        0,
+        75.3,
+        237,
+        37
+      ],
+      [
+        11.84,
+        75.3,
+        313,
+        87
+      ],
+      [
+        0,
+        67.1,
+        238,
+        84
+      ],
+      [
+        11.84,
+        67.1,
+        319,
+        129
+      ],
+      [
+        0,
+        15.9,
+        250,
+        506
+      ],
+      [
+        11.84,
+        15.9,
+        374,
+        531
+      ],
+      [
+        11.84,
+        18.78,
+        370,
+        497
+      ],
+      [
+        11.84,
+        32.18,
+        352,
+        365
+      ],
+      [
+        11.84,
+        45.58,
+        336,
+        259
+      ],
+      [
+        11.84,
+        62.33,
+        323,
+        155
+      ],
+      [
+        0,
+        18.78,
+        249,
+        470
+      ],
+      [
+        0,
+        22.13,
+        248,
+        434
+      ],
+      [
+        0,
+        25.48,
+        247,
+        398
+      ],
+      [
+        0,
+        28.83,
+        246,
+        365
+      ],
+      [
+        0,
+        32.18,
+        245,
+        333
+      ],
+      [
+        0,
+        35.53,
+        244,
+        302
+      ],
+      [
+        0,
+        38.88,
+        243,
+        272
+      ],
+      [
+        0,
+        42.23,
+        243,
+        244
+      ],
+      [
+        0,
+        45.58,
+        242,
+        218
+      ],
+      [
+        0,
+        48.93,
+        241,
+        194
+      ],
+      [
+        0,
+        52.28,
+        240,
+        171
+      ],
+      [
+        0,
+        55.63,
+        240,
+        149
+      ],
+      [
+        0,
+        58.98,
+        239,
+        129
+      ],
+      [
+        0,
+        62.33,
+        239,
+        109
+      ]
+    ],
+    "laser": "USGS NY_NewYorkCity EPT. Median of 20 ground class 2 points at x 1–35.28, d −7 to −1 is 2.30 m. Class 1, in-sample: x 25–33.3 and d 2.2–11.6 main plate 65.72 m, 108 returns, median absolute error 0.04 m, 98% within 0.5 m. Median 74.02 m at x 7.5–10.8, d 2.5–6 (13 points); 82.8 m inset crown at x 13–18, d 4.5–7.2 (28). High frame supports a separate 75.30 m line, median of 90 points above 73 at x 24–35, d 0.9–13. Projecting 1,106 side and end wall returns from 18.8–64 m onto a periodic grid gives a 3.349 m pitch by maximizing first harmonic magnitude over periods 3.15–3.55. Class 1 wall intervals x 7–33 d 0.7–1.8 and x 33.5–35 d 1.3–12. Low end medians 5.10 m at x 1–5 d 2–10 and 6.97 m at x 36.5–42 d 1–4."
+  },
+  "caveats": "Partial south and Sixth Avenue elevations. The two long wall returns at about d 1.33 and 13.19 m imply the tower is offset inward about 1.2 m from the map. Preserve width but shift to d 0.16–12.0 so the tower stays on the narrow mapped part. Hidden walls repeat the bands by inference. Dark side subdivisions, lobby curvature, roof equipment and podium levels approximate. Street doors, plantings, art, lettering and signs not reconstructed."
+}

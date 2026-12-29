@@ -1,0 +1,175 @@
+{
+  "bin": 1063403,
+  "tile": [
+    4826,
+    6152
+  ],
+  "feature": 2750384820,
+  "ring": [
+    [
+      11446,
+      -31516
+    ],
+    [
+      11455,
+      -31544
+    ],
+    [
+      11427,
+      -31553
+    ],
+    [
+      11432,
+      -31568
+    ],
+    [
+      11341,
+      -31598
+    ],
+    [
+      11320,
+      -31538
+    ],
+    [
+      11313,
+      -31540
+    ],
+    [
+      11305,
+      -31511
+    ],
+    [
+      11333,
+      -31502
+    ],
+    [
+      11335,
+      -31509
+    ],
+    [
+      11348,
+      -31505
+    ],
+    [
+      11351,
+      -31516
+    ],
+    [
+      11355,
+      -31515
+    ],
+    [
+      11364,
+      -31542
+    ],
+    [
+      11409,
+      -31528
+    ],
+    [
+      11401,
+      -31501
+    ],
+    [
+      11421,
+      -31495
+    ],
+    [
+      11428,
+      -31521
+    ]
+  ],
+  "address": "710 West 168th Street, Manhattan",
+  "bbl": "1021390085",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Columbia_University_Medical_Center_Neurological_Institute_of_New_York.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2014-06-16",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        659
+      ],
+      "sha256": "54cc49cadc0fec7b2954b3a14335e4719d7db39b512bd94f9484388e0fc5695d",
+      "observed": "Oblique view. A shorter mottled buff entrance wing has three vertical recesses of eight sash levels above a dark suspended canopy. Pale portal jambs and narrow sidelights; ribbed brown spandrels; several protruding air conditioners. Three stacks continue on the return, over a patterned band wrapping the corner. A taller receding elevation carries long pale verticals; paired lights on the far projecting wing. A low dark window band, tree canopy and signals occupy the lower right.",
+      "reading": "Approximate planar projection of the entrance wall, estimated from parapet, base band, canopy and opening controls. [x in metres along frontage, height, observed pixel x, y]. Outer and central stack centers read at the first, fourth and eighth levels. Right-hand return and shaft are off this plane.",
+      "marks": [
+        [
+          4.16,
+          5.66,
+          104,
+          522
+        ],
+        [
+          6.6,
+          5.66,
+          139,
+          520
+        ],
+        [
+          9.04,
+          5.66,
+          176,
+          514
+        ],
+        [
+          4.16,
+          16.22,
+          118,
+          331
+        ],
+        [
+          6.6,
+          16.22,
+          148,
+          322
+        ],
+        [
+          9.04,
+          16.22,
+          181,
+          313
+        ],
+        [
+          4.16,
+          30.3,
+          132,
+          148
+        ],
+        [
+          6.6,
+          30.3,
+          157,
+          131
+        ],
+        [
+          9.04,
+          30.3,
+          182,
+          118
+        ]
+      ]
+    }
+  ],
+  "identity": "The Commons description names the Neurological Institute at 710 West 168th Street and Fort Washington Avenue. NYC footprint BIN 1063403, BBL 1021390085 has the same address and institutional name. The camera tag gives a view from the northeast (in local metres, about 34 right and 20 out from the left corner of the Fort Washington end). The projecting short wing, suspended canopy returns and tall spine match that end of the single stepped map ring.",
+  "fit": {
+    "front": "Fort Washington Avenue end, 13.31 m on plan. Laser returns above 20 m in first 7.8 m of depth span x 1.46–11.94, narrower than the base. Upper face fitted x 1.45–11.60. Three stack centers x 4.16, 6.60, 9.04; 3.52 m repeated spacing vertically. Depth positive into lot.",
+    "projection": [
+      12.1674436,
+      3.426739,
+      38.655934,
+      -9.906649,
+      -13.059792,
+      650.3973,
+      -0.016709624,
+      0.017234093,
+      1
+    ],
+    "laser": "USGS NY_NewYorkCity EPT. Ground class 2 median 51.42 m (61 returns, x 0–13, depth −6 to −1). Relative class 1 medians in metres: 32.36 over entrance (115, x 1–10, depth 1–7); 3.88 canopy (54 above elevation 54 m, x 3.5–9.8, depth −4.7 to −1); 45.86 on shoulder (32, x 1–3, depth 13–37); 49.97 over central span (53, x 6–12, depth 23–35); 58.17 and 58.21 on the taller blocks (24 at x 5–12, depth 14–19 and 16 at x 6–12, depth 39–43). Lower link 7.31 (195, x 15–20, depth 15–35)."
+  },
+  "caveats": [
+    "The city record lists 1948; the Commons caption dates the initial building to 1928 and an addition to 1948. The photograph shows 2014, not necessarily the current entrance.",
+    "Partial entrance elevation, not a complete hospital reconstruction. Sash and panel patterns simplified, dark doorway partly obscured, return spacing and tall-wall repeats inferred from foreshortened strips. Trees, traffic hardware and signs not copied. Roof edges, irregular rear wings and small steps simplified; grade variation flattened."
+  ]
+}

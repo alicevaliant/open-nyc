@@ -1,0 +1,267 @@
+{
+  "bin": 1000835,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 2780695680,
+  "ring": [
+    [
+      -821,
+      2138
+    ],
+    [
+      -818,
+      2131
+    ],
+    [
+      -821,
+      2125
+    ],
+    [
+      -828,
+      2121
+    ],
+    [
+      -904,
+      2132
+    ],
+    [
+      -885,
+      2187
+    ],
+    [
+      -849,
+      2163
+    ]
+  ],
+  "bbl": 1000287501,
+  "address": "1 Wall Street Court, Manhattan",
+  "identity": "City lot 1000287501 and mapped way 278076379 agree on the distinctive taper between Pearl and Beaver Streets. The title names the street address; caption looks west. Projected geotag (−339.48,946.72) is east of the curved tip, consistent with the three front facets and long Beaver elevation on the right.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:1_Wall_St_Court_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2011-12-10",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        500,
+        829
+      ],
+      "sha256": "93635f3fea00e625eec9f73baf0a46427287d32db9e5a3e5b4f3921486d20b8d",
+      "observed": "Rounded masonry prow with a deep central entrance and stacked rectangular transoms under divided glazing. Two oval reliefs flanking it. Tall dark street openings with pale fluted-looking piers on the long right side, small paired windows above. Bracketed stone course under nine repeating rows of brown masonry with thin pale sills. Six groups of paired lights along the side. Ornamented pale crown with two rows between continuous decorated strips, shorter attic row and a deep cornice. Street crowd and vehicles obscure much of the base.",
+      "marksPx": [
+        [
+          36.4,
+          1,
+          -2.39,
+          140,
+          777
+        ],
+        [
+          39.29,
+          1,
+          -4.27,
+          179,
+          788
+        ],
+        [
+          39.67,
+          1,
+          -7.28,
+          242,
+          784
+        ],
+        [
+          38.03,
+          1,
+          -10.54,
+          300,
+          781
+        ],
+        [
+          6.65,
+          1,
+          -25.48,
+          435,
+          760
+        ],
+        [
+          39.29,
+          61.8,
+          -4.27,
+          154,
+          20
+        ],
+        [
+          39.67,
+          61.8,
+          -7.28,
+          199,
+          17
+        ],
+        [
+          38.03,
+          61.8,
+          -10.54,
+          232,
+          41
+        ],
+        [
+          6.65,
+          61.8,
+          -25.48,
+          349,
+          251
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. x,d in metres from ring[5] along ring[6], d positive inward. Datum 4.82 m: median of 83 class 2 returns 0<x<26, −9<d<−1 (10–90% 4.72–4.89).",
+    "roof": "Class 1; reserve every fifth file row and use training medians. [x bounds, d bounds, n, test n, height, test median error, share within 0.5 m]. Broad deck 61.8 m and two approximate higher masses; mixed and sparse samples, not uniform levels.",
+    "samples": [
+      [
+        2,
+        21,
+        0.8,
+        3.8,
+        55,
+        13,
+        61.8,
+        0.07,
+        0.77
+      ],
+      [
+        29,
+        36,
+        3.3,
+        8.9,
+        50,
+        11,
+        61.81,
+        0.13,
+        0.73
+      ],
+      [
+        16,
+        23,
+        13,
+        16,
+        14,
+        4,
+        61.745,
+        0.05,
+        1
+      ],
+      [
+        11,
+        25,
+        6.2,
+        9.8,
+        44,
+        6,
+        65.47,
+        0.11,
+        0.67
+      ],
+      [
+        5,
+        9.4,
+        7,
+        17,
+        30,
+        9,
+        69.38,
+        0.19,
+        0.78
+      ]
+    ],
+    "projection": [
+      [
+        -216.1042,
+        68.2922,
+        -682.53629,
+        11331.67663
+      ],
+      [
+        -679.05225,
+        -405.56837,
+        22.78104,
+        53203.34015
+      ],
+      [
+        -0.88643,
+        0.46117,
+        -0.03948,
+        67.22898
+      ]
+    ],
+    "controls": "Approximate pinhole projection. marksPx are x, height, outward (−d), u, v. Facet and cornice limits inferred from the curved outline. Camera solution x 77.1, d 7.6. Heights read on center facet, checked against long side; bays in metres from end of curved return.",
+    "bays": [
+      3.33,
+      8.93,
+      14.53,
+      20.13,
+      25.73,
+      31.33
+    ],
+    "floors": [
+      [
+        11.9,
+        14.53
+      ],
+      [
+        15.99,
+        18.48
+      ],
+      [
+        19.63,
+        22.12
+      ],
+      [
+        23.27,
+        25.76
+      ],
+      [
+        26.91,
+        29.4
+      ],
+      [
+        30.55,
+        33.04
+      ],
+      [
+        34.19,
+        36.68
+      ],
+      [
+        37.83,
+        40.32
+      ],
+      [
+        41.47,
+        43.96
+      ],
+      [
+        45.11,
+        47.6
+      ],
+      [
+        49.1,
+        52.28
+      ],
+      [
+        53.05,
+        56.1
+      ],
+      [
+        57.32,
+        59.61
+      ]
+    ]
+  },
+  "caveats": [
+    "Beaver Street and curved tip only. Pearl and party elevations are plain returns. Arc smoothed through three map facets; details, profile depths, far bays and obscured base regularized. No signs or occupancy inferred. Setback boundaries are approximate, not surveyed outlines."
+  ]
+}
