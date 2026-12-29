@@ -113,8 +113,8 @@ test('a dry street never samples the mirror, and drawn buildings are never fogge
   // Without the define neither the sampler nor the lookups exist.
   assert.equal(material.defines.WET, undefined)
   assert.ok(gate > 0 && end > gate)
-  assert.equal(code.split('textureLod(mirrorMap').length - 1, 2)
-  assert.equal(code.slice(gate, end).split('textureLod(mirrorMap').length - 1, 2)
+  assert.equal(code.split('textureLod(mirrorMap').length - 1, 3)
+  assert.equal(code.slice(gate, end).split('textureLod(mirrorMap').length - 1, 3)
   assert.match(code, /#ifdef WET\s+uniform sampler2D mirrorMap/)
   // Geometry view returns before any of it.
   assert.ok(code.indexOf('if(geometryView)') < gate)
