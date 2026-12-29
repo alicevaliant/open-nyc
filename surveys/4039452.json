@@ -1,0 +1,210 @@
+{
+  "bin": 4039452,
+  "tile": [
+    4829,
+    6158
+  ],
+  "feature": 2505878660,
+  "ring": [
+    [
+      23516,
+      -6431
+    ],
+    [
+      23486,
+      -6462
+    ],
+    [
+      23475,
+      -6451
+    ],
+    [
+      23477,
+      -6449
+    ],
+    [
+      23441,
+      -6415
+    ],
+    [
+      23439,
+      -6417
+    ],
+    [
+      23424,
+      -6402
+    ],
+    [
+      23433,
+      -6393
+    ],
+    [
+      23431,
+      -6390
+    ],
+    [
+      23443,
+      -6378
+    ],
+    [
+      23445,
+      -6380
+    ],
+    [
+      23454,
+      -6371
+    ],
+    [
+      23469,
+      -6385
+    ],
+    [
+      23467,
+      -6387
+    ],
+    [
+      23486,
+      -6405
+    ],
+    [
+      23498,
+      -6392
+    ],
+    [
+      23496,
+      -6390
+    ],
+    [
+      23502,
+      -6384
+    ],
+    [
+      23504,
+      -6386
+    ],
+    [
+      23508,
+      -6382
+    ],
+    [
+      23475,
+      -6350
+    ],
+    [
+      23498,
+      -6326
+    ],
+    [
+      23540,
+      -6367
+    ],
+    [
+      23536,
+      -6371
+    ],
+    [
+      23539,
+      -6374
+    ],
+    [
+      23513,
+      -6401
+    ],
+    [
+      23515,
+      -6403
+    ],
+    [
+      23500,
+      -6418
+    ],
+    [
+      23503,
+      -6422
+    ],
+    [
+      23505,
+      -6420
+    ]
+  ],
+  "bbl": 4015820001,
+  "address": "84-07 Broadway, Queens",
+  "identity": "BIN 4039452 resolves to 84-07 Broadway. The single ground polygon on this lot matches the St. James Episcopal Church outline (OSM way 280516259, 94% overlap in each direction). The Commons camera at 40.740100, -73.877120 is across the cemetery at u 77.08, v 58.27 in the frame below. The two levels projecting in front of the gable, transverse roof at left and lower connecting roof all register there. This is the church behind the monuments, not the cemetery itself. Only this ring of the shared map feature is used.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:St._James_Episcopal_Church_Cemetery_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2020-07-25",
+      "license": "CC BY 4.0",
+      "sha256": "30ffdce55865f836245dd895856f3fb57dae77ca0ea7c0517daff359d5cc4910",
+      "size": [
+        960,
+        720
+      ],
+      "observed": "Looking northwest through the cemetery. A pale gable with a narrow dark rake behind a pale flat-roofed end block; cap steps up at a dark vertical strip. Two small divided openings visible low down, the right head higher. A long light grey roof runs back to a smaller orange gable on the left, above a much lower grey pitch and ochre wall. Trees, stonework and the rise in the lawn interrupt this reading."
+    }
+  ],
+  "fit": {
+    "scope": "Partial cemetery elevation plus roof study; not a reconstruction of the principal entrance.",
+    "frame": "Metres u northeast and v southeast along the diagonals of the viewer grid, first ring point at (39.08,20.32). Street grade -0.68. Local scan elevations reduced by 11.55 m: class 2 median 11.56 (529 returns at u 28–45 v 10–45). The model flattens the slope; ground near the end block is higher (median 12.56 for 90 returns at u 39–44 v 1–20).",
+    "laser": "USGS laser elevations in metres. Fit opposing planes in interior strips, simplify to symmetric pitches. In-sample checks below include all returns within each listed box, including vegetation. Each row gives [u0,u1,v0,v1, samples, median absolute difference m, count within 0.50 m] before coping. The west cross roof is less certain at the junction. The last two metres of the southern hall step down (near u 27.5 v 40.5 returns around 18.7); termination and link intersections simplified.",
+    "profiles": {
+      "21.51 - 0.65 |v - 10.35|": [
+        10,
+        32,
+        2.3,
+        18.7,
+        716,
+        0.097,
+        684
+      ],
+      "22.58 - 1.16 |v - 40.65|": [
+        0,
+        24,
+        34,
+        47,
+        591,
+        0.158,
+        582
+      ],
+      "16.62 - 0.75 |u - 24.75|": [
+        21,
+        28,
+        20,
+        33,
+        173,
+        0.131,
+        165
+      ],
+      "20.36 - 0.99 |u - 5|": [
+        0,
+        9,
+        0,
+        20,
+        348,
+        0.36,
+        212
+      ],
+      "16.67": [
+        33,
+        39,
+        6,
+        15,
+        135,
+        0.05,
+        96
+      ],
+      "14.85": [
+        33,
+        39,
+        16,
+        20,
+        51,
+        0.04,
+        42
+      ]
+    },
+    "photo": "Approximate pinhole from u 76.07, v 57.49, elevation 12.50; heading 57.775 degrees from decreasing u toward decreasing v; focal 771 px, horizon y 392.45. Fit to roof breaks and gable ends, not window heads. Left cross peak about (37,308), model (36,305); obscured main apex estimated (327,281), model (334,283); slope foot about (258,351), model (250,346). Reduced central coping by 0.13 m after projection against step at (359,334). Packed glass heads project x 330–342 at y 379 and x 372–383 at y 368 vs visible dark openings around (335,380), (376,367). Window centers 2.63 and 7.03 m along the first wall; bottom edges, divisions and depths approximate."
+  },
+  "caveats": "One 2020 view; scan date not established here. The steep southern wing falls largely outside the photograph: its profile is from laser returns, color inferred. No fenestration claimed on unobserved sides, no landscape, monument or entrance details. Flat grade, simplified roof valleys and ends; trees partly interrupt the street view. No other parts for this BIN in the tile match; all neighboring geometry retained."
+}

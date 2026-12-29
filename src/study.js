@@ -1447,6 +1447,34 @@ import { draw as house1083136 } from './house-1083136.js'
 import spec1083136 from '../surveys/1083136.json' with { type: 'json' }
 import { draw as house1087469 } from './house-1087469.js'
 import spec1087469 from '../surveys/1087469.json' with { type: 'json' }
+import { draw as house1000828 } from './house-1000828.js'
+import spec1000828 from '../surveys/1000828.json' with { type: 'json' }
+import { draw as house1001674 } from './house-1001674.js'
+import spec1001674 from '../surveys/1001674.json' with { type: 'json' }
+import { draw as house1001905 } from './house-1001905.js'
+import spec1001905 from '../surveys/1001905.json' with { type: 'json' }
+import { draw as house1004990 } from './house-1004990.js'
+import spec1004990 from '../surveys/1004990.json' with { type: 'json' }
+import { draw as house1014951 } from './house-1014951.js'
+import spec1014951 from '../surveys/1014951.json' with { type: 'json' }
+import { draw as house1015277 } from './house-1015277.js'
+import spec1015277 from '../surveys/1015277.json' with { type: 'json' }
+import { draw as house1035778 } from './house-1035778.js'
+import spec1035778 from '../surveys/1035778.json' with { type: 'json' }
+import { draw as house1036082 } from './house-1036082.js'
+import spec1036082 from '../surveys/1036082.json' with { type: 'json' }
+import { draw as house1036465 } from './house-1036465.js'
+import spec1036465 from '../surveys/1036465.json' with { type: 'json' }
+import { draw as house1080939 } from './house-1080939.js'
+import spec1080939 from '../surveys/1080939.json' with { type: 'json' }
+import { draw as house1087537 } from './house-1087537.js'
+import spec1087537 from '../surveys/1087537.json' with { type: 'json' }
+import { draw as house1087769 } from './house-1087769.js'
+import spec1087769 from '../surveys/1087769.json' with { type: 'json' }
+import { draw as house1087954 } from './house-1087954.js'
+import spec1087954 from '../surveys/1087954.json' with { type: 'json' }
+import { draw as house4039452 } from './house-4039452.js'
+import spec4039452 from '../surveys/4039452.json' with { type: 'json' }
 import { draw as joralemon } from './joralemon.js'
 import joralemonSpec from '../surveys/3002219.json' with { type: 'json' }
 import { draw as carriage } from './carriage.js'
@@ -2250,6 +2278,20 @@ const individual = [
   [spec1076192, house1076192],
   [spec1083136, house1083136],
   [spec1087469, house1087469],
+  [spec1000828, house1000828],
+  [spec1001674, house1001674],
+  [spec1001905, house1001905],
+  [spec1004990, house1004990],
+  [spec1014951, house1014951],
+  [spec1015277, house1015277],
+  [spec1035778, house1035778],
+  [spec1036082, house1036082],
+  [spec1036465, house1036465],
+  [spec1080939, house1080939],
+  [spec1087537, house1087537],
+  [spec1087769, house1087769],
+  [spec1087954, house1087954],
+  [spec4039452, house4039452],
   [spec3002221, house3002221],
   [spec3002327, house3002327],
   [spec1009860, house1009860],
@@ -2292,6 +2334,9 @@ const openings = new Map([fifth, hudson].map((site) => [site.tile, openingStudy(
 // Only hide the recorded copy in Illustrated; leave other parts of the BIN alone.
 const buffersByTile = new Map()
 for (const [tile, bin, feature, height, ring] of [
+  ['4824,6159', 1001674, 2862750682, 165, [[-6,3635],[52,3672],[-58,3847],[-64,3843],[-64,3803],[18,3674],[-16,3652],[-6,3635]]],
+  ['4824,6159', 1001905, 33633700, 30, [[-54,3221],[-50,3215],[-64,3206],[-64,3188],[-59,3179],[37,3236],[18,3265],[-54,3221]]],
+  ['4825,6156', 1036082, 1461172232, 215, [[1781,4125],[1844,4160],[1690,4160],[1687,4159],[1720,4099],[1778,4131],[1781,4125]]],
   ['4824,6157', 1034221, 2661706662, 31, [[4160,2050],[4125,2030],[4158,1971],[4160,1972],[4160,2050]]],
   ['4824,6160', 1001143, 2780763692, 20, [[-57,1991],[-34,2016],[-46,2026],[-64,2006],[-64,1957],[-45,1980],[-57,1991]]],
   ['4823,6160', 1001320, 36963790, 19, [[4160,1713],[4142,1685],[4159,1674],[4152,1663],[4160,1657],[4160,1713]]],

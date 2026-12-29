@@ -1,0 +1,68 @@
+{
+  "bin": 1036465,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 1453412972,
+  "ring": [
+    [
+      5912,
+      -11005
+    ],
+    [
+      5865,
+      -10921
+    ],
+    [
+      5915,
+      -10893
+    ],
+    [
+      5924,
+      -10909
+    ],
+    [
+      5941,
+      -10899
+    ],
+    [
+      5969,
+      -10950
+    ],
+    [
+      5952,
+      -10959
+    ],
+    [
+      5962,
+      -10977
+    ]
+  ],
+  "bbl": 1013070001,
+  "address": "375 Park Avenue, Manhattan",
+  "identity": "The Commons caption identifies the tower by name. Its two visible elevations meet at a narrow corner: 30 lights on the bright face against 18 on the dark return. At a common module this matches the long Park Avenue front (43.56 m) and short north return (25.94 m) of the tall part, not the shallow rear wings. Northwest view inferred from that order. City record: 375 Park Avenue, BBL 1013070001, BIN 1036465, height 161.8 m. Only the 162 m ground feature on tile 4825/6157 is replaced.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Seagrambuilding.JPG",
+      "credit": "Max Hermus, Wikimedia Commons",
+      "date": "2006-06-30 (EXIF); originally uploaded 2006-07-17",
+      "license": "Public domain (released by author)",
+      "sha256": "06ffe6e4928f221e28de95fd03792a64e02a8be3f15ebc216a2500ccc7040922",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "A steep upward view. A slender dark corner flanked by two bright vertical strokes runs from around (230,650) to (238,2). The right wall reflects pale sky over warmer dark panes at the bottom; the left wall stays blue-black. Projecting bronze-coloured strips run through broad opaque spandrels to a darker vertically divided screen at the top. No ground contact visible. Foliage obscures much of the lower left."
+    }
+  ],
+  "fit": {
+    "scope": "Office curtains on the Park Avenue front and north return; inferred continuation on other faces of the same tower. Low rear parts 1453412582 and 2898668492 stay generated at their mapped 20 and 40 m.",
+    "projection": "Pixels from top left. Projected equal seam indices i by a + b*i/(1-c*i), omitting i mod 3 = 1 when fitting. Across y=460, x=238 to 428 on right, 30 intervals: (237.805,12.005,-0.03002), median held seam error 0.26 px (10). Across y=260, x=233 to 113 on left, 18 intervals: (232.128,-10.038,-0.02861), 0.34 px (6). The 1.452 and 1.441 m pitches are consistent. Near x=243 the rail series y=19 to 617 supports 36 repetitions: (19.288,4.533,0.02021), held median 1.11 px (12). Four pitches above the first rail project to y=2.5 by the crown. Use a 7.7 m inferred base and 40 pitches of 3.74 m to the measured rim. This checks spacing, not absolute floor elevations or occupancy.",
+    "laser": "USGS returns in metres; x along the frontage from its north corner, d inward. Class 2 at x=0–43 and d=-5 to -1: 191 points, median 16.65. For elevated returns over 150 m absolute, subtract that grade. Front rim x=1–42, d=0.1–1.8, median 157.30; 53/53 within 0.50 m. Rear check x=11–34, d=31–34: 46/46 within 0.50 m, median 157.26. Raised centre x=13–26: d=12–15 median 161.92 (24/26 within 0.50 m), d=18–24 median 160.59 (44/71 within 0.50 m of 160.5). Use a continuous rim plane and two simplified central volumes. This is not a uniform roof: lower patches inside the front rim and scattered plant omitted."
+  },
+  "caveats": [
+    "Photograph and laser are separate observations. EXIF gives June 30; July 17 is the upload, not the capture. No claim of present-day glazing or reflections.",
+    "The base is cropped; use a dark closure without entrances, plaza or a measured lobby. Rear fenestration, fin depth, spandrel and screen proportions are estimates; narrow fins can alias in distant views."
+  ]
+}

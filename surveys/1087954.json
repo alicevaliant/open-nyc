@@ -1,0 +1,97 @@
+{
+  "bin": 1087954,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 2742784800,
+  "ring": [
+    [
+      -1238,
+      2146
+    ],
+    [
+      -1212,
+      2145
+    ],
+    [
+      -1177,
+      2137
+    ],
+    [
+      -1174,
+      2140
+    ],
+    [
+      -1166,
+      2123
+    ],
+    [
+      -1159,
+      2088
+    ],
+    [
+      -1160,
+      2073
+    ],
+    [
+      -1169,
+      2063
+    ],
+    [
+      -1181,
+      2072
+    ],
+    [
+      -1185,
+      2085
+    ],
+    [
+      -1188,
+      2102
+    ],
+    [
+      -1196,
+      2101
+    ],
+    [
+      -1218,
+      2107
+    ],
+    [
+      -1220,
+      2114
+    ],
+    [
+      -1242,
+      2116
+    ]
+  ],
+  "bbl": 1000257501,
+  "address": "51 Beaver Street, Manhattan",
+  "identity": "City record BIN 1087954, BBL 1000257501: 51 Beaver Street, 44 stories. Tile number 51 is at (-543.11,975.34 m) beside the Beaver frontage, west of William Street. The Commons caption identifies the same William and Beaver corner by its alternative 15 William address; the tile also labels 13 on the William flank. The view from the south shows a shallow change of plane between two broad glazed faces, a short right turn, and yellow setbacks above a lower left shoulder. These agree with the two long south edges, southeast bevel and separate roof polygons. Only the 15-vertex main ring of ground feature 2742784800 is fitted.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:William_Beaver_House_August_2012.jpg",
+      "credit": "King of Hearts",
+      "date": "2012-08-19",
+      "license": "CC BY-SA 3.0 Unported",
+      "sha256": "ecf97d6ac77763af77414ca24afba0d3a9471ebba751699de9c3c323c6224508",
+      "size": [
+        330,
+        660
+      ],
+      "observed": "Dark grey spandrels and dense upright blue-grey lights, grouped in threes and a wider four. Bright yellow infill between groups is widest and most frequent at the top, thinning into scattered slivers down the shaft. A gold-clad setback projects over a long dark recess. The window rails bend near x=160. Nearer buildings hide the base."
+    }
+  ],
+  "fit": {
+    "scope": "Partial upper Beaver Street elevation; two long facets and the short bevel above the podium. The other two disjoint 150 m components, both 15 m podiums and the 150–153/155/159 m upper parts remain generated. The hidden overall outline is not a rendered tower.",
+    "photo": "Assigned x=94,160,237,246 in the 330 px preview to corners 0–3 along the street, using the bend, ends of the window groups and change of parapet. The first two spans are 11.78 and 16.25 m on the map. Counted 3, 4 and 1 groups of tall lights. Read the yellow intervals on 28 successive courses; one plate crosses the fold. Compared the packed glass and yellow triangles against the photograph, then replaced coarse width classes with traced intervals and trimmed the adjacent glass to clear them.",
+    "projection": "Approximate row warp, not camera calibration. For preview abscissa x and courses n below first full rail, v=82+0.05(min(x,160)-100)+0.181 max(0,x-160). Sample at x+0.0009n(x-90), v+15.76n+0.018n²-(v-82)n/36. At x=105 the 28 dark rail minima differ by median 0.62 px, maximum 3.26 px; at x=185, 25 minima differ by median 0.91 px and at most 2.51 px. These check the fitted rhythm, not independent dimensions. Estimated 3.42 m step places 38 tiers below the shadow band and above the podium.",
+    "laser": "USGS elevations in metres. Median of 101 class 2 ground returns at x -562 to -531, z 978 to 986 is 3.53 (10–90%: 3.36–3.89). Within this ring south of z=966, 121 returns at elevation ≥150: the lower 23 under 151 m above grade have median 149.10 m above grade, the other 98 median 153.68 m. Over the three separate map caps within this ring the same elevation cut yields medians of 153.68, 153.76 and 160.59 m above grade (279, 512 and 136 returns). Kept the map joint at world y=150 m, 150.68 m above rendered sidewalk, rather than carrying the higher roof through the shaft."
+  },
+  "caveats": [
+    "The photo is dated 2012; the record year is 2005, not a photo date. No contemporaneous scan date established. Scan coverage clips the far east edge, not the Beaver-facing roof strip. Separate generated cap heights differ from the laser returns.",
+    "The lower part is obscured. Glazing below the traced courses, unmeasured return rhythms, exact corner limits, panel depths and colors are inferred. No ground entrance, podium, adjoining shaft, or yellow crown detail is reconstructed."
+  ]
+}

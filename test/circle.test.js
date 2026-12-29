@@ -36,9 +36,9 @@ test('A buffered copy, moved corner, changed roof or another BIN cannot inherit 
 test('Across the Circle seam, five building identities survive partitioning and both interpretations', () => {
   const rows = ['nyc', 'districts'].flatMap((name) => JSON.parse(read('records/' + name)))
   const { cells } = footprintIndex(rows)
-  // Two East Side studies share the eastern tile's buffer, not the Circle.
-  // They draw on 4826,6156; only their Geometry copies belong here.
-  const neighbors = [1046670, 1046765]
+  // The Fifth Avenue tower draws on 4825,6157 and the two East Side
+  // studies on 4826,6156. Only their Geometry copies belong here.
+  const neighbors = [1036082, 1046670, 1046765]
   const bins = [],
     empty = []
   let triangles = 0

@@ -1,0 +1,191 @@
+{
+  "bin": 1087537,
+  "tile": [
+    4825,
+    6158
+  ],
+  "feature": 2797075810,
+  "ring": [
+    [
+      4192,
+      -8044
+    ],
+    [
+      4196,
+      -8032
+    ],
+    [
+      4193,
+      -8032
+    ],
+    [
+      4209,
+      -7974
+    ],
+    [
+      4211,
+      -7974
+    ],
+    [
+      4214,
+      -7963
+    ],
+    [
+      4226,
+      -7966
+    ],
+    [
+      4226,
+      -7964
+    ],
+    [
+      4282,
+      -7979
+    ],
+    [
+      4284,
+      -7979
+    ],
+    [
+      4284,
+      -7981
+    ],
+    [
+      4295,
+      -7984
+    ],
+    [
+      4292,
+      -7996
+    ],
+    [
+      4294,
+      -7997
+    ],
+    [
+      4290,
+      -8015
+    ],
+    [
+      4279,
+      -8055
+    ],
+    [
+      4277,
+      -8054
+    ],
+    [
+      4274,
+      -8066
+    ],
+    [
+      4262,
+      -8063
+    ],
+    [
+      4261,
+      -8065
+    ],
+    [
+      4204,
+      -8049
+    ],
+    [
+      4204,
+      -8047
+    ]
+  ],
+  "bbl": 1008897501,
+  "address": "3 Park Avenue, Manhattan",
+  "identity": "Commons identifies 3 Park Avenue. City record at the picked tower: 3 PARK AVE, BIN 1087537, BBL 1008897501, 1977, 42 floors. The rotated, nearly square tower has three separately mapped bays between blades on each face, matching the distinctive triplet in the photograph. The study selects the 22-corner core, not the many small same-feature rings.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:3_Park_Avenue.JPG",
+      "credit": "ButtonwoodTree at the English-language Wikipedia",
+      "date": "2007-02-03 (original upload)",
+      "license": "CC BY-SA 3.0 Unported",
+      "size": [
+        500,
+        677
+      ],
+      "sha256": "69f21e6483c0d70a2284c85c2c7abbbb8fc04e01d97d5b69dc98de828bab2636",
+      "observed": "Warm masonry tower with a small dark window at either shoulder of three broader glazed bays. The strips stop below the deep shadowed head. Outer silhouette slopes inward. Twenty-eight rows readable along left shoulder. Podium obscured.",
+      "shoulderWindowsPx": [
+        [
+          176,
+          142,
+          183,
+          154
+        ],
+        [
+          176,
+          159,
+          183,
+          171
+        ],
+        [
+          175,
+          589,
+          182,
+          603
+        ]
+      ],
+      "spandrelCentersPx": [
+        156,
+        173,
+        189,
+        207,
+        222,
+        239,
+        256,
+        272,
+        288,
+        305,
+        321,
+        338,
+        357,
+        374,
+        393,
+        409,
+        426,
+        442,
+        459,
+        474,
+        492,
+        507,
+        523,
+        540,
+        556,
+        572,
+        588
+      ]
+    }
+  ],
+  "fit": {
+    "deck": 159.52,
+    "head": 154.5,
+    "runs": [
+      [
+        11,
+        3.41
+      ],
+      [
+        3,
+        3.77
+      ],
+      [
+        16,
+        3.35
+      ]
+    ],
+    "scope": "Tower corner shafts only. First edge starts at the northwest arris. The short masonry returns are about 5.2\u20135.7 m wide; each receives one shoulder strip. Projecting central bays, cap beams, vertical blades and lower buildings are not redrawn.",
+    "projection": "Approximate frontal template: 4.85 px/m from ~41 px between successive bay seams over ~8.45 m. First window head at y=142, about 2.5 m below the generated 157 m cap. From inner seam x\u2248185, glazing opening centered 1.12 m out, 1.44 m wide by 2.48 m high. Fitted 11, 3 and 16 intervals down from top. Three longer intervals correct the mid-run drift of a single spacing. Packed mesh reprojects all 27 observed bands to within two pixels; a fit residual, not independent validation.",
+    "laser": "USGS laser returns around the tower. In a centered 34 m square turned 15\u00b0 with the tower (center x 1920.36, z -3627.09 m), 1,061 returns above elevation 160 m: p25 176.55, median 177.02, p90 182.87. Of 524 in the dense 176\u2013177 m slice, 502 within 0.25 m of 176.55. Subtract median class-2 elevation 17.03 m (984 nearby returns, p10\u201390 14.86\u201318.55) for the 159.52 m inner deck. Peak elevation 184.38 m. Outer bay strips have a separate lower level near elevation 168 m.",
+    "screen": "Keep the map screen aligned with adjacent blades at world y=170, not a measured roof. This exceeds the highest sampled return relative to ground by about 3 m. City record height 161.7 m is closer to the internal deck."
+  },
+  "caveats": [
+    "Original upload and file-change date 3 February 2007 precede EXIF generation date 5 March 2007. Capture date uncertain.",
+    "A single distant view does not resolve compass side. The left shoulder supplies the template; its opposite and the other sides repeat it by the rotational map plan. Last three rows below the visible run, reveal depth, frame, palette and uninterrupted roof screen inferred. Roof equipment omitted.",
+    "The 40 m podium, 50 m wing, projected glazed bays (40\u2013155 m), beam rings (155\u2013157 m) and narrow blade parts remain generated, including their generic finishes. Their windows and the raked outer silhouette are not fitted. Under the podium cap the enclosed core steps slightly inward to avoid coincident walls."
+  ]
+}

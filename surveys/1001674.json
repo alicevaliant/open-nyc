@@ -1,0 +1,69 @@
+{
+  "bin": 1001674,
+  "tile": [
+    4823,
+    6159
+  ],
+  "feature": 2862750682,
+  "ring": [
+    [
+      -58,
+      -249
+    ],
+    [
+      52,
+      -424
+    ],
+    [
+      -6,
+      -461
+    ],
+    [
+      -16,
+      -444
+    ],
+    [
+      18,
+      -422
+    ],
+    [
+      -70,
+      -284
+    ],
+    [
+      -105,
+      -306
+    ],
+    [
+      -118,
+      -287
+    ]
+  ],
+  "bbl": 1001560001,
+  "address": "26 Federal Plaza, Manhattan",
+  "identity": "City footprint record: BIN 1001674, BBL 1001560001, 26 FEDERAL PLZ. The Commons view identifies the Javits Building and looks west from Worth and Centre. The broad pale face and much narrower right return match the southeast and northeast edges of the 165 m east wing, not the taller slab visible above and behind it. The two wings share a BIN.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Javits_Federal_Bldg_sunny_morn_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2010-08-14",
+      "license": "CC0 1.0 Universal",
+      "size": [
+        500,
+        660
+      ],
+      "sha256": "cf95312ed79c908921e6ff29b20ffbcdc98edb7052ba8e76f5233da935d0a664",
+      "observed": "Tall pale ribs and short alternating white bridges frame blue-grey paired windows. A darker band crosses the lower third. The oblique right return has aligned lights with bright edges and dark feet. Below a thin pale lip is a dark recessed base with posts and horizontal glazing bars. Trees hide much of the left and lower façade."
+    }
+  ],
+  "fit": {
+    "scope": "Feature 2862750682 only. First edge 93.55 m across Federal Plaza; 31.14 m return to Worth Street. The 4824/6159 copy clips this same wing at grid x = −64; suppress only its matching 165 m ring in Illustrated.",
+    "laser": "USGS elevations in metres; x along the first edge, depth inward. Median of 555 class 2 samples 0–9 m outside at x 0–93: 8.56 (IQR 8.51–8.61). For non-ground returns above 100 m at x 12–79, depth 1–5, all 176 lie within 0.25 m of 172.65, median 172.66. At x 86–90, depth 2–30, 69 such points have median 172.69. Use 164.10 m above local grade for the lower deck. Depth 8–13 in the first strip has median 187.00 over 511 high points; the higher mass reaches farther forward in the scan than in the map. Keep the mapped division.",
+    "photo": "Top corners (91,110), (337.5,8.5), (368,80); base lip near (394,565) and (423,571). Pinhole check with 164 m shoulder and estimated eye 1.68 m gave x 148.66, z −148.58 m, yaw 276.93°, pitch −23.51°, roll −0.73°, f 604 px. Projected corners (91.5,108.8), (337.8,8.8), (366.3,80.2); lip (392.9,566.1), (423.9,570.1). Fit lip at 6.3 m. Rectified top strip gives 60 vertical slots, about 1.56 m pitch. Use 40 light courses, not a count of floors. Adjusted uniform spacing to two pitches from the least obstructed right columns. Last-column centres at courses 1, 20, 27 and 40 project near (336,17), (355,214), (365,314), (387,547), all on dark glazing. The compressed return suggests roughly ten openings across; use regular rows there."
+  },
+  "caveats": [
+    "The fitted camera differs by about 26 m from the Commons geotag. Lens distortion, hidden corners and occlusion make this an approximate elevation fit, not a calibrated survey. The 2010 image does not establish present conditions.",
+    "Pier relief, glass depths, colour changes and base divisions are estimates. No individual entrance fit. Unseen end walls use simplified strips. No separate parapet equipment or rear detail.",
+    "Keep the 179 m slab and low 10 m part generated. The 5 m hidden polygon is not a visible podium. The city height and floor total describe the combined building, not this wing."
+  ]
+}

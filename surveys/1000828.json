@@ -1,0 +1,125 @@
+{
+  "bin": 1000828,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 3745414250,
+  "ring": [
+    [
+      -853,
+      2016
+    ],
+    [
+      -910,
+      1980
+    ],
+    [
+      -917,
+      1983
+    ],
+    [
+      -929,
+      2015
+    ],
+    [
+      -915,
+      2021
+    ],
+    [
+      -910,
+      2009
+    ],
+    [
+      -902,
+      2007
+    ],
+    [
+      -862,
+      2032
+    ]
+  ],
+  "bbl": 1000270009,
+  "address": "3 Hanover Street, Manhattan",
+  "fit": {
+    "height": 56.5,
+    "wall": {
+      "bays": [
+        4.54,
+        9.84,
+        15.14,
+        20.44,
+        25.74
+      ],
+      "piers": [
+        1.89,
+        7.19,
+        12.49,
+        17.79,
+        23.09,
+        28.39
+      ]
+    },
+    "hanover": {
+      "bays": [
+        4.77,
+        10.07,
+        14.19
+      ],
+      "piers": [
+        2.12,
+        7.42,
+        12.23
+      ]
+    },
+    "sashPitch": 3.54,
+    "laser": "USGS NY_NewYorkCity samples, metres. Median class 2 in the 0\u20135 m exterior strips on Wall (26 returns) and Hanover (24) is 5.93 m pooled. Within the target polygon, subtract overlap with 3745414390: 436 exposed returns, median elevation 62.38 m including scattered low hits. The dense 60\u201364 m band (270) has median 62.49 m, IQR 62.38\u201362.68. Use 56.5 m above viewer grade \u22120.68 for this first ledge. The 1,037 samples in the overlap have median elevation 79.31 m and do not set this roof.",
+    "reading": "Horizontal metres from street left on each face. Infer a 5.30 m rhythm from roundel centers and split the upper pairs about each large bay. Retain the map bevel despite its being slightly narrow in projection. Approximate pinhole pose from the two ledges, roundels and repeated shaft centers, world x,z = \u2212417.23,869.70, eye 1.6, heading 165.25\u00b0, elevation 36\u00b0, image rotation \u22123.45\u00b0, focal length 498 px about (250,333.5). On Wall the five roundel centers read (96,511), (127,495), (163,477), (205,455), (256,429); four lower band window centers near x 111,145,183,230 project to x 111,144,184,230. Chamfer dentil top reads (273,382)\u2013(339,381); pediment apex (334,608) about 4.8 m above grade. Packed glass center overlay suggested reducing the vertical pitch from 3.58 to 3.54 m; shaft y in preview pixels, bottom to top:",
+    "observedY": [
+      368,
+      324,
+      285,
+      249,
+      218,
+      190,
+      165,
+      141,
+      120,
+      101,
+      84
+    ],
+    "projectedY": [
+      367.6,
+      323.5,
+      284.5,
+      249.8,
+      218.6,
+      190.5,
+      165.1,
+      142,
+      120.8,
+      101.4,
+      83.5
+    ]
+  },
+  "identity": "The Commons description names 63 Wall Street. The city record uses 3 Hanover Street on BBL 1000270009. The same BIN has frontage slots on Wall and Beaver; the Wall side meets Hanover on a 3.45 m bevel. Viewed from the northwest, Wall recedes left and Hanover right. That angle, the projecting lower corner under a stepped tower and the alignment of both bands of openings identify the Wall side, not the separate Beaver ring with the same feature ID.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:63-wall-street.jpg",
+      "credit": "Americasroof",
+      "date": "2009-03-26",
+      "license": "CC BY 3.0",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "a7d1a364c7209e351049e9a6f6afc80e6e16f58213d2685aff90f366d8278ffe",
+      "observed": "Steep view into a chamfer. Four tall glazed bays visible to the left below an alternating band of five round reliefs and four broad windows; fluted piers, ribbed panels and a dentil course. More roundels recede right. Triangular pediment partly above the crop, bracketed panel and stacked openings on the chamfer. Eleven lights in its single dark shaft strip up to the first break; paired strips in warm masonry to either side."
+    }
+  ],
+  "caveats": [
+    "Partial elevation, not a tower reconstruction. Replace only the northern ground ring of 3745414250. The 20 m Hanover wing, other 56 m Beaver ring, 55\u201375 m setback and higher map parts remain generated. The hidden 5 m outline is not a visible base. Return and party walls are plain.",
+    "The far left bay is extrapolated behind an obstruction. The Hanover rhythm ends at a part seam: compress the last opening and use one shaft strip there. Relief subjects, colors, mullions, trim depths and the entrance below the crop are interpretive. The two existing Wall shop meshes retain their own spaces; signage and flags are not part of the reading.",
+    "Commons and EXIF date the photo to 26 March 2009; upload was 27 March. Scan and current map are not assumed contemporaneous. Partial laser coverage misses the northernmost 2.2 m including the bevel tip. A level cap and viewer grade simplify local slopes."
+  ]
+}

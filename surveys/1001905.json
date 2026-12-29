@@ -1,0 +1,117 @@
+{
+  "bin": 1001905,
+  "tile": [
+    4823,
+    6159
+  ],
+  "feature": 2496647960,
+  "ring": [
+    [
+      18,
+      -831
+    ],
+    [
+      37,
+      -860
+    ],
+    [
+      -59,
+      -917
+    ],
+    [
+      -72,
+      -895
+    ],
+    [
+      -50,
+      -881
+    ],
+    [
+      -54,
+      -875
+    ]
+  ],
+  "address": "361 Broadway, Manhattan",
+  "bbl": "1001747505",
+  "identity": "BIN 1001905 on the southwest corner of Broadway and Franklin Street. The photograph titles 361 Broadway, shows 361 in the fourth transom, and looks west along Franklin from the far side of Broadway (camera metadata 40.717469, -74.003317). The six bays face the 15.69 m Broadway edge, with the much longer elevation returning along the 50.53 m north edge.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:361_Broadway_-_James_White_Building_(51522453870).jpg",
+      "date": "2021-09-26",
+      "credit": "Ajay Suresh (ajay_suresh)",
+      "license": "CC BY 2.0",
+      "sha256": "3e6a45f1489b7c6eb87aa4183bc629feebe3fdaebfb51b44b1cf079bcbcd8def",
+      "size": [
+        960,
+        960
+      ],
+      "observed": "Six stories of warm white trim. Tall brown transoms below, four tiers of sash decreasing in height, then a shallow attic between two prominent bracketed cornices. Spiral relief on lower column shafts, flared caps, square ornamented corner piers. A small central pediment rises over Broadway. Two heavy uprights break the colonnade on Franklin; raised sills on that side with steps near the fourth opening."
+    }
+  ],
+  "fit": {
+    "roof": 28.94,
+    "fall": 0.011,
+    "cornice": 30.15,
+    "tiers": [
+      [
+        0,
+        5.32
+      ],
+      [
+        7.08,
+        10.65
+      ],
+      [
+        12.24,
+        15.37
+      ],
+      [
+        16.87,
+        19.69
+      ],
+      [
+        21.34,
+        24.13
+      ],
+      [
+        26.67,
+        28.49
+      ]
+    ],
+    "front": [
+      0.83,
+      3.22,
+      5.6,
+      7.96,
+      10.31,
+      12.65,
+      15.0
+    ],
+    "side": [
+      0.45,
+      2.7,
+      5.02,
+      7.34,
+      9.66,
+      11.98,
+      15.38,
+      17.48,
+      19.88,
+      22.28,
+      24.68,
+      27.08,
+      30.95,
+      33.22,
+      35.62,
+      38.02,
+      40.42,
+      42.82,
+      45.22,
+      47.62,
+      50.05
+    ],
+    "laser": "USGS: Broadway class 2 ground 1–6 m in front, 112 samples, median 9.29 m. Franklin drops to about 8.2 m toward the rear. Interior 3–12 m across Broadway, 1–49 m deep: 967 returns, median 38.04 m. Approximate roof elevation 38.23 minus 0.011 per metre of depth; median absolute deviation from this profile 0.10 m, 91% within 0.5 m in sample. Central 6–9 m strip in first 5 m reaches 41.28 m (95th percentile at x=7–8), consistent with pediment. Mixed high returns further back excluded from modeled detail.",
+    "projection": "Perspective controls TL, TR, BR, BL of main wall at estimated +30.15 m to ground: Broadway (188,306) (461,61) (481,900) (190,880), Franklin (461,61) (781,535) (794,855) (481,900). Rectified at about 30 pixels per metre. Projected sash grid back, lowered heads and shifted left columns rightward. Tiers give sill/head above grade, front and side give pier stations along each edge. Positions approximate: deep reveals, vehicle occlusion and a falling street, particularly toward the far end."
+  },
+  "caveats": "Only feature 2496647960 modeled. The adjacent map tile 4824/6159 repeats most of the footprint as a clipped 30 m extrusion (33633700), not a second building or upper tier. Hide this clipped copy only in Illustrated so its roof cannot mask the measured lower plane. No new commercial graphics. Door leaves, distant bay count and spacing, pier carving, helical motifs, colors, projections, parapet and pediment heights estimated. Side steps and roof equipment omitted. Grade flattened; party and rear walls plain. The photo describes 2021, not necessarily the scan date or present condition."
+}

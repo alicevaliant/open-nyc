@@ -739,6 +739,20 @@ import house1051479 from '../surveys/1051479.json' with { type: 'json' }
 import house1076192 from '../surveys/1076192.json' with { type: 'json' }
 import house1083136 from '../surveys/1083136.json' with { type: 'json' }
 import house1087469 from '../surveys/1087469.json' with { type: 'json' }
+import house1000828 from '../surveys/1000828.json' with { type: 'json' }
+import house1001674 from '../surveys/1001674.json' with { type: 'json' }
+import house1001905 from '../surveys/1001905.json' with { type: 'json' }
+import house1004990 from '../surveys/1004990.json' with { type: 'json' }
+import house1014951 from '../surveys/1014951.json' with { type: 'json' }
+import house1015277 from '../surveys/1015277.json' with { type: 'json' }
+import house1035778 from '../surveys/1035778.json' with { type: 'json' }
+import house1036082 from '../surveys/1036082.json' with { type: 'json' }
+import house1036465 from '../surveys/1036465.json' with { type: 'json' }
+import house1080939 from '../surveys/1080939.json' with { type: 'json' }
+import house1087537 from '../surveys/1087537.json' with { type: 'json' }
+import house1087769 from '../surveys/1087769.json' with { type: 'json' }
+import house1087954 from '../surveys/1087954.json' with { type: 'json' }
+import house4039452 from '../surveys/4039452.json' with { type: 'json' }
 import house3002221 from '../surveys/3002221.json' with { type: 'json' }
 import house3002327 from '../surveys/3002327.json' with { type: 'json' }
 import house1009860 from '../surveys/1009860.json' with { type: 'json' }
@@ -770,6 +784,9 @@ import woodrow from '../surveys/5079725.json' with { type: 'json' }
 const read = (path) => gunzipSync(readFileSync(new URL(`../public/${path}.gz`, import.meta.url)))
 // Keys identify the neighboring tile and the repeated BIN, not the owner tile.
 const bufferCounts = new Map([
+  ['4824,6159/1001674', 1],
+  ['4824,6159/1001905', 1],
+  ['4825,6156/1036082', 1],
   ['4824,6157/1034221', 1],
   ['4824,6160/1001143', 1],
   ['4823,6160/1001320', 1],
@@ -1556,6 +1573,20 @@ const sites = new Map([
   [house1076192, 'bin-1076192'],
   [house1083136, 'bin-1083136'],
   [house1087469, 'bin-1087469'],
+  [house1000828, 'bin-1000828'],
+  [house1001674, 'bin-1001674'],
+  [house1001905, 'bin-1001905'],
+  [house1004990, 'bin-1004990'],
+  [house1014951, 'bin-1014951'],
+  [house1015277, 'bin-1015277'],
+  [house1035778, 'bin-1035778'],
+  [house1036082, 'bin-1036082'],
+  [house1036465, 'bin-1036465'],
+  [house1080939, 'bin-1080939'],
+  [house1087537, 'bin-1087537'],
+  [house1087769, 'bin-1087769'],
+  [house1087954, 'bin-1087954'],
+  [house4039452, 'bin-4039452'],
   [house3002221, 'chauncey'],
   [house3002327, 'joralemon-58'],
   [house1009860, 'grove-16'],

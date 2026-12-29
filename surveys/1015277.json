@@ -1,0 +1,104 @@
+{
+  "bin": 1015277,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 2833537640,
+  "ring": [
+    [
+      3406,
+      -9767
+    ],
+    [
+      3390,
+      -9776
+    ],
+    [
+      3362,
+      -9727
+    ],
+    [
+      3341,
+      -9679
+    ],
+    [
+      3356,
+      -9672
+    ],
+    [
+      3384,
+      -9716
+    ]
+  ],
+  "bbl": 1008150021,
+  "address": "104 West 40th Street, Manhattan",
+  "identity": "The Commons description gives 104 West 40th Street and 21 stories. Camera coordinates 40.753777, -73.985439 project about 20 m in front of the narrow end and 8 m east of its east corner. The photograph looks southwest over the recessed forecourt, showing the splayed east return at left. This agrees with the 8.31 m north end of the 88 m map part, not the low West 39th Street wing. The tile labels West 40th opposite this end.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:2019_Springs_Mills_Building.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2019-10-30",
+      "license": "CC BY-SA 4.0",
+      "sha256": "d06ddf4571b9372e76ec38235a310693ebc677b65a02da2e038a5c1663534817",
+      "size": [
+        330,
+        628
+      ],
+      "observed": "Four bright projecting uprights frame three paired vision bays plus two narrow end lights. Fine dark subdivisions alternate with silver blades, crossing broad almost black spandrels. Tall second-floor lights over warm full-height lobby glass. A dark horizontal recess-like strip below the bright crown. Slim silver lines and the bands turn down the east side. Street lamp and pedestrians mask portions of the lobby."
+    }
+  ],
+  "fit": {
+    "roof": 85.1,
+    "rim": 86.1,
+    "screen": 87.9,
+    "laser": "USGS returns in metres, coordinates along original map first edge from west to east, depth south. Grade proxy 18.15: 158 class-2 samples beyond depth 56 and x 0–9 median 18.00 on the opposite street; 24 unclassified returns below 20 near front (depth <10, x 0–9) median 18.22. No direct north sidewalk coverage. Disregard anomalously low class-2 points near 9 outside the east wall. Deck x 2–8 depth 36–46 n=38 median 103.25 (range 103.18–103.42); rim strip x 9–10.5 depth 18–40 n=28 median 104.315. Raised central patch x 2–7 depth 20–30 n=36 median 106.045. Front east patch x 6–8 depth 4–12 n=13 median 106.07 including low returns. Mixed 96–104 front interior not resolved; approximate as continuous deck. Screen extents approximate.",
+    "seams": [
+      0.82,
+      3.02,
+      5.29,
+      7.49
+    ],
+    "lobby": 4.15,
+    "shaft": [
+      8.8,
+      12.6,
+      16.28
+    ],
+    "pitch": 3.9,
+    "corners": [
+      [
+        155.5,
+        18.8
+      ],
+      [
+        193.5,
+        37
+      ],
+      [
+        268,
+        591
+      ],
+      [
+        112,
+        600
+      ]
+    ],
+    "projection": [
+      30.2432577,
+      7.20122709,
+      98.8735758,
+      15.5923741,
+      -8.722399,
+      635.490528,
+      0.02612663,
+      0.04303094,
+      -0.11106188
+    ],
+    "reading": "Plane fit from corners and lower outer mullion crossings, with radial correction about (165,314) to approximate bowed lines. Raised lobby head from 3.9 to 4.15 m and adjusted outer post spacing. Interior post checks in preview pixels at (175,500), (173,412), (205,316). Upper rhythm regularized to the compressed rail pattern, not a floor survey."
+  },
+  "caveats": [
+    "Only the north elevation is photo-fitted. Return spacing, hidden faces, projected depths, tint and lobby divisions inferred. Not an interior study.",
+    "Only feature 2833537640. The 25 m base 2586461490 stays generated; envelope 18605670 is suppressed by the tile. Scan capture date not verified against the 2019 view."
+  ]
+}

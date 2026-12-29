@@ -1,0 +1,123 @@
+{
+  "bin": 1036082,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 1461172232,
+  "ring": [
+    [
+      5816,
+      -12285
+    ],
+    [
+      5783,
+      -12225
+    ],
+    [
+      5842,
+      -12193
+    ],
+    [
+      5838,
+      -12187
+    ],
+    [
+      5908,
+      -12148
+    ],
+    [
+      5912,
+      -12155
+    ],
+    [
+      5957,
+      -12129
+    ],
+    [
+      5990,
+      -12188
+    ],
+    [
+      5944,
+      -12214
+    ],
+    [
+      5947,
+      -12220
+    ],
+    [
+      5877,
+      -12259
+    ],
+    [
+      5874,
+      -12253
+    ]
+  ],
+  "bbl": 1012940001,
+  "address": "767 Fifth Avenue",
+  "fit": {
+    "rim": 213.17,
+    "deck": 203.75,
+    "bays": [
+      10,
+      10,
+      0,
+      12,
+      0,
+      8,
+      10,
+      8,
+      0,
+      12,
+      0,
+      10
+    ],
+    "plant": [
+      [
+        9,
+        16,
+        23,
+        32,
+        209.38
+      ],
+      [
+        9,
+        41,
+        22,
+        48,
+        218.88
+      ],
+      [
+        9,
+        64,
+        23,
+        84,
+        213.27
+      ]
+    ],
+    "laser": "USGS NY_NewYorkCity; coordinates in metres from the northwest corner, x toward the southwest corner, d perpendicular into the tower. Class 2 apron median elevation 15.19 m (374 points, x -4 to 35, d -12 to -1). For the roof, elevations over 200 m: north rim 228.36 (155, x 0–3, d 2–87), lower deck 218.92 (22, x 5–8, d 4–15), west equipment 224.57 (91, x 10–22, d 20–29), central high 234.07 (41, x 10–21, d 42–47), east equipment 228.46 (160, x 11–21, d 67–83). Medians, not held-out estimates. Block outlines simplified from the distribution of returns.",
+    "projection": "Approximate pinhole fit at x -29.41, d -55.26, eye 1.7 m, focal length 535 px about image centre, yaw 32.18° from d toward x and elevation 50.56°. Roof corners read (176,24), (242,65), (137,87), (131,84); projected (175,23), (242,66), (137,88), (131,84). Inset outer axes 0.65 m and repeat at 2.97 m instead of dividing corner to corner. At row 470, pier centres read approximately 155,175,195,214,233,250,267,283,299,313,328; packed fronts project to 158,178,198,217,235,252,269,284,299,314,328. Near the first slot, band highlights around rows 466,435,414,391,364,344 suggest roughly 4 m repeats; trial joint projections 465,436,410,386,363,343. Height and recess not independently surveyed."
+  },
+  "identity": "NYC record 1036082, 767 5 AVE, lot 1012940001, 50 floors. The Commons identification at Fifth and 59th and the short face to the right of a long stepped return place the view northwest of the tower. The first edge faces Fifth. In the fitted projection the 30 m break on the north return agrees with the change of plane at the roofline.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:General_Motors_Building_at_5th_Avenue_and_59th_Street,_Manhattan.jpg",
+      "credit": "Scalleja (Flickr)",
+      "date": "2007-06-27",
+      "license": "CC BY-SA 2.0",
+      "size": [
+        375,
+        500
+      ],
+      "sha256": "43f22f5b29242bce68dbea23ac73b9ca276d420a8e8e74426fd0b3722946b92a",
+      "observed": "Flickr upload date per Commons, not a verified capture date. Looking up: ten tall slots in the bright short face at right. Wide pale piers run through alternating dark glazing and muted warm-gray bands; narrow light rim. At left a cooler ribbed wall, then a deep vertical shadow and another projecting run. Top edge breaks at the same line. The bottom of the building is outside the image."
+    }
+  ],
+  "caveats": [
+    "Partial tower study. Retain the generated 15 m podium (2609040710 and 2653458760), not visible in this crop. The hidden whole-building outline 862169072 is not a second tower. Suppress only the matching clipped copy of 1461172232 on 4825/6156 in Illustrated.",
+    "Map extrusion 215 m and city record 210.4 m differ from the laser rim and central high return. Grade slopes away from the Fifth apron. A single grade, simplified rectangular roof plant and approximate screen depth stand in for a more complex assembly.",
+    "The near north return suggests ten intervals; distant spacing is uncertain. Carry the rhythm around unseen faces and down to the podium as an inference. The 49 repeated bands represent a visual cadence, not a floor census. Glazing shades and the dark skirt are schematic; no entrance or current finish claim. No exact capture date or demonstrated temporal match to the scan."
+  ]
+}

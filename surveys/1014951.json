@@ -1,0 +1,53 @@
+{
+  "bin": 1014951,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 4655966702,
+  "ring": [
+    [
+      1884,
+      -7262
+    ],
+    [
+      1920,
+      -7242
+    ],
+    [
+      1925,
+      -7251
+    ],
+    [
+      1889,
+      -7271
+    ]
+  ],
+  "address": "123 West 23rd Street, Manhattan",
+  "bbl": "1007990024",
+  "identity": "Commons places St. Vincent de Paul Church at 123 West 23rd between Sixth and Seventh. The inscription confirms the subject. The shallow southwest end facing 23rd matches the mapped church, lot, city BIN and the high gable immediately above the street. Feature 4655966692 continues inland as the nave; 1588587600 is a suppressed outline.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:St._Vincent_de_Paul_Church.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2011-03-08",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        1047
+      ],
+      "sha256": "320612b73914147e32117b733bda47048e26da21b2587333915428310f9c1816",
+      "observed": "Street front looking past its left return: pale stone, four fluted pilasters with curling capitals under SAINT VINCENT DE PAUL. Three green patterned doorways with a taller broken curved crown and sculpture at center. Paired round-headed lights and small circles in two high arches flank a twelve-spoke glazed oculus. Block brackets under both horizontal and raking cornices; ridge cross.",
+      "reading": "Plane control in pixels from upper left, clockwise from estimated wall eave: (148,181), (811,360), (838,966), (128,1006), mapped to 18.639 by 17.30 m. Door heads at (260,806), (540,772), (714,820) rectify to 4.00, 4.97, 3.91 m. Arch crowns (298,411), (723,491) give 12.82, 12.85 m. Round opening extents (451,505)–(609,528), (529,426)–(529,602) give 4.44 by 4.46 m. Average mirrored bays; treat projecting trim separately."
+    }
+  ],
+  "fit": {
+    "grade": 9.61,
+    "ridge": 21.65,
+    "eave": 17.3,
+    "source": "USGS NYC laser returns in metres. x from left along the front, d inward. Median elevation 9.61 for 60 class-2 points across the frontage 2–5 m out.",
+    "measurement": "124 returns above elevation 21 at 0–3.15 m depth across 18.639 m. Robust symmetric section peaks at x=9.35, h=21.646, slope ±0.4667. Centering on the ring and rounding to 21.65 − 0.467 |x − 9.3195| gives median absolute residual 0.034 m and 90th percentile 0.063 m (in sample). At 3.75–4.66 m depth, 36 returns over 21: median 19.05 m above grade within 1 m of axis and about 16 m at 6–9 m from axis. Approximate that drop as a step at depth 3.45.",
+    "projection": "After adjusting for the cornice overhang at upper right, reprojected side arch spring-plus-radius points differ by 1.7 and 1.2 pixels, the oculus vertical extrema by 3.4 and 6.5, and the three door-head controls by 3.6, 4.2 and 6.8. These are fit checks, not independent observations. The gable apex projects to (527,123) vs the projecting rake near (535,103); retain the measured ridge rather than stretch the wall."
+  },
+  "caveats": "2011 appearance; no claim of current access or condition. Front part only. Nave remains the 17 m map extrusion. Lower roof transition and unseen returns approximate. Projection depth, pilaster carving, door patterns, sculpture, cross and threshold inferred; tree, lamp and pedestrians obscure portions. Omit notice text and street furniture."
+}

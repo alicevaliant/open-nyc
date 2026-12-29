@@ -1,0 +1,65 @@
+{
+  "bin": 1035778,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 1484570732,
+  "ring": [
+    [
+      5757,
+      -11795
+    ],
+    [
+      5784,
+      -11780
+    ],
+    [
+      5837,
+      -11877
+    ],
+    [
+      5742,
+      -11929
+    ],
+    [
+      5727,
+      -11900
+    ]
+  ],
+  "bbl": 1012920015,
+  "address": "590 Madison Avenue",
+  "identity": "City BIN 1035778, lot 1012920015, 590 MADISON AVE. Commons caption identifies the New York tower by its former name. The five-sided map part has a 49.42 m diagonal turning through 45° onto a 13.98 m short end on the 56th Street side. The projecting short end, diagonal behind to the left and the three projected roof corners agree with that view, not the square turn at the other short end. Only tower feature 1484570732 is fitted; 20 m feature 2653453932 remains generated.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:IBM_Building_by_Matthew_Bisanz.jpg",
+      "credit": "Matthew G. Bisanz, Wikimedia Commons",
+      "date": "2010-07-04",
+      "license": "CC BY-SA 3.0 Unported",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "sha256": "beac570c650ed6233847b79b2ff44a4ffb5c9d31720a99041ff6c0adb6eb0541",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Low oblique view. Dark reflective stone-coloured spandrels deeper than blue-green vision strips. Near-black edges below panes, regular fine divisions, much stronger paired vertical seams on narrow end. Continuous dark grille below the lowest bright strip. On a rectified lower row the short face runs about x=521–790 with seams at 552,582,614,646,677,708,740,771 (strong at 582,708); adjacent diagonal shows seams at 479,448,421,397,369,343 with strong joints roughly four lights apart. Lower left blocked, end roof washed white."
+    }
+  ],
+  "fit": {
+    "grade": -0.68,
+    "roof": 178.3,
+    "rim": 183.8,
+    "core": 184,
+    "bottom": 20.68,
+    "first": 28.18,
+    "pitch": 4.09,
+    "rows": 37,
+    "usgs": "USGS NY_NewYorkCity, elevations in metres. Class 2 within 18 m outside short end, between jambs: n=284, median 15.55. Inside exact tower polygon the 193.45–194.2 and 198.7–200 bands each contain 845 points (medians 193.84 and 199.30). Upper perimeter within 1 m of each edge, 198–201: n=27,89,69,33,42; medians 199.37,199.35,199.36,199.31,199.42. From short end left jamb, local x -15 to -4, depth 22–34 m: 86 returns between 191 and 204, median 199.55, p10–90 199.50–199.60. Model lower deck, tall perimeter screen and this central high patch only. City record height 178.3 m agrees with deck.",
+    "projection": "Approximate pinhole in short-end frame, camera 13.50 m right, 30.04 m out, eye 1.68; yaw -17.18°, elevation 58.27°, image rotation 8.61°, f=694 px. Roof corners projected (171,211),(275,60),(331,51) vs (167,222),(278,59),(329,51). Alternative 90° corner predicts reversed roof slope. At x=6.75 m measured strip sills y=556,503,457,419,385,355,329,306,285,267,250,235. Refined to 4.09 m pitch from first 28.18 m (projects 556,502,418,355,306,267,234 for rows 1,2,4,6,8,10,12). Grille upper edge projects to y=613. Rectification sample width 790 px spans 27 m on diagonal plus 14 m on short face."
+  },
+  "caveats": [
+    "Commons lists 4 July 2010; EXIF reports 9 April 2008. Date unresolved.",
+    "Partial elevation study above generated podium. Pitch continued through overexposed top; pane widths, rail thickness, diagonal count, colour and vertical division of spandrel and glass estimated. Other three sides are simplified continuations, not photographed.",
+    "Roof screen thickness, high patch boundaries and top termination inferred. Smaller roof steps, equipment and lower entrance not modelled."
+  ]
+}

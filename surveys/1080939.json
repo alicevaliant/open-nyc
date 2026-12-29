@@ -1,0 +1,54 @@
+{
+  "bin": 1080939,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 2646512220,
+  "ring": [
+    [
+      2287,
+      -11887
+    ],
+    [
+      2298,
+      -11881
+    ],
+    [
+      2315,
+      -11912
+    ],
+    [
+      2304,
+      -11918
+    ]
+  ],
+  "address": "433 West 47th Street, Manhattan",
+  "bbl": 1010570018,
+  "identity": "433 W 47 ST, NYC BIN 1080939, west of 431 (1080938) on the same BBL. The Commons subject Q7586693 matches the mapped subject at this lot, the street category and northwest view agree with the north-side frontage. Read the two repeated entrances from left to right as 433 then 431, consistent with two equal 5.67 m fronts and shared roof projections along their seam. This is a frontage-type inference: no legible street number or lot line. Only the western ring is fitted.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:St._Adelbert%27s_Church_2025_jeh.jpg",
+      "sha256": "b3c2f6634a744011d073d7063c390f2b0fc7d12fc8399e46fe6db53627b86d9a",
+      "size": [
+        960,
+        748
+      ],
+      "credit": "Jim.henderson",
+      "license": "CC BY-SA 4.0",
+      "date": "2025-10-02",
+      "observed": "Oblique view along West 47th: two blue-green entries under ivy with pale lanterns, black iron planting guards, red paving and narrow two-light sashes. Tree and plants hide much of the left entry; at right see paired leaves with four tall, four short and four lower panels, bright pulls and brown stone courses. The wall is almost entirely veiled above the door heads."
+    }
+  ],
+  "fit": {
+    "source": "USGS New York City lidar; local x east along street from left corner, d inward, heights in metres above street unless noted.",
+    "grade": "11 class 2 returns 0 < x < 5.67 and 1–4 m out: median elevation 12.78 m, p10–90 12.75–12.87. Use viewer sidewalk −0.68, carry paving to the rail ends.",
+    "roof": "Map height 16 m vs NYC 12.6 m. Within x=0.50–5.17 and elevations 23–27 m in first band, 24–27 thereafter: d=1–2, 2–7, 7–14, 14–15.6 m, medians 13.145, 12.71, 12.39, 12.65 above grade (16,59,73,27 returns). Interpolate the fall and shallow rear rise. Two higher groups: x=4.1–5.3 d=4–7 above 27 m elevation, 10 points at median 15.285 above grade; x=3.3–5.3 d=8–12 above 29 m, 20 points at 17.205. Approximate these as separate boxes clipped short of the party edge.",
+    "projection": "First upper sash centres near (265,397), (350,383), (444,370), (553,357) across the repeating front. Three pitches per door interval, pitch 5.671/3 m. With s measured along the row from the first centre, fit pixel u=(34.933s+265)/(1−0.028665s) through first, second and fourth. Predict 445.3 vs 444 px at the third. Right doorway roughly x=515–667, y=487–669. Use its visible divisions for the obscured companion, about 2 m clear by 2.7 m. Vertical scale, recess and end margins estimated, not a full rectification."
+  },
+  "caveats": [
+    "Partial West 47th study. Left door panel layout, fittings and outer bays inferred from the repeated front; image cannot resolve individual differences. Ivy is simplified relief, upper rhythm continued beyond crop. No inscription, planting species or interior claimed.",
+    "October 2025 capture; current Commons revision uploaded November 2025. Image and laser epochs may differ. Higher returns constrain approximate volumes, not their function or exact boundaries.",
+    "One mapped ground part. The adjacent 431 frontage and rest of row remain generated despite continuity in the photograph. City footprint and tile front differ by about a metre; keep tile alignment. No side or rear openings surveyed."
+  ]
+}

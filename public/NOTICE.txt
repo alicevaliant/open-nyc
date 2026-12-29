@@ -1994,6 +1994,34 @@ references, not embedded images; individual links, fit limits and credits:
   (surveys/1083136.json).
 - 3940 Broadway: Beyond My Ken, 2014-06-04, CC BY-SA 4.0
   (surveys/1087469.json).
+- 3 Hanover Street: Americasroof, 2009-03-26, CC BY 3.0
+  (surveys/1000828.json).
+- 26 Federal Plaza: Jim.henderson, 2010-08-14, CC0 1.0 Universal
+  (surveys/1001674.json).
+- 361 Broadway: Ajay Suresh (ajay_suresh), 2021-09-26, CC BY 2.0
+  (surveys/1001905.json).
+- Church of the Most Holy Redeemer: Beyond My Ken, 2011-01-26, CC BY-SA 4.0
+  (surveys/1004990.json).
+- 123 West 23rd Street: Beyond My Ken, 2011-03-08, CC BY-SA 4.0
+  (surveys/1014951.json).
+- 104 West 40th Street: Beyond My Ken, 2019-10-30, CC BY-SA 4.0
+  (surveys/1015277.json).
+- 590 Madison Avenue: Matthew G. Bisanz, Wikimedia Commons, 2010-07-04, CC
+  BY-SA 3.0 Unported (surveys/1035778.json).
+- 767 Fifth Avenue: Scalleja (Flickr), 2007-06-27, CC BY-SA 2.0
+  (surveys/1036082.json).
+- 375 Park Avenue: Max Hermus, Wikimedia Commons, 2006-06-30 (EXIF);
+  originally uploaded 2006-07-17, Public domain (released by author)
+  (surveys/1036465.json).
+- 433 West 47th Street: Jim.henderson, 2025-10-02, CC BY-SA 4.0
+  (surveys/1080939.json).
+- 3 Park Avenue: ButtonwoodTree at the English-language Wikipedia, 2007-02-03
+  (original upload), CC BY-SA 3.0 Unported (surveys/1087537.json).
+- 23 East 22nd Street: Eden, Janine and Jim from New York City; cropped by
+  Beyond My Ken in 2018, 2013-03-13, CC BY 2.0 (surveys/1087769.json).
+- 51 Beaver Street: King of Hearts, 2012-08-19, CC BY-SA 3.0 Unported
+  (surveys/1087954.json).
+- 84-07 Broadway: Jim.henderson, 2020-07-25, CC BY 4.0 (surveys/4039452.json).
 
 Photographs above are on Wikimedia Commons unless otherwise noted.
 https://creativecommons.org/publicdomain/zero/1.0/

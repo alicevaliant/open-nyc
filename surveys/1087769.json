@@ -1,0 +1,138 @@
+{
+  "bin": 1087769,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 1609677382,
+  "ring": [
+    [
+      2939,
+      -6586
+    ],
+    [
+      2923,
+      -6556
+    ],
+    [
+      2951,
+      -6540
+    ],
+    [
+      2968,
+      -6570
+    ]
+  ],
+  "bbl": 1008517505,
+  "address": "23 East 22nd Street, Manhattan",
+  "identity": "City footprint 1087769, BBL 1008517505 at 23 EAST 22 STREET, lists 190.5 m and 51 floors. The Commons description identifies One Madison Park. Seen from the northwest, the left face has a stack of pale projecting volumes next to the continuous right face: the same asymmetric arrangement as the north/east L-shaped parts wrapped around this narrow tower on the East 23rd Street side of the site. The address belongs to the whole property, not a pictured entrance.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:One_Madison_2013_crop.jpg",
+      "credit": "Eden, Janine and Jim from New York City; cropped by Beyond My Ken in 2018",
+      "date": "2013-03-13",
+      "license": "CC BY 2.0",
+      "sha256": "ed7a592285d80f2e90e3ac1992f5b493745cfef63568d06a79831a277fcedcba",
+      "size": [
+        500,
+        872
+      ],
+      "observed": "West wall on right has about twelve narrow vertical lights across, continuous dark uprights, paired horizontal seams with a wider muted strip between, and a solitary dark rectangle just below the black ribbed crown near the right end. The bright sky reflection shifts from pink to gold. The north return is cooler and mostly obscured by stacked boxes. Street contact hidden."
+    }
+  ],
+  "fit": {
+    "frame": "Metres along west face from northwest corner toward south, depth inward. Viewer grade −0.68 m.",
+    "laser": "USGS NY_NewYorkCity EPT. Class 2 ground at along −20 to −3, depth 0–15: 100 points, median 11.185 m. Inset square 1–14 m on both axes: 678 mixed returns including many low points, 261 above 185 m. Upper cluster 199–201.5 m: 96 returns (classes 1 and 17), median 200.255, 74 within 0.5 m. Use 189.07 m above grade as screen height. The separate projection at depths 16.5–19, along 0–15 has 47 returns above 175, median 180.76, max 182.15; not part of this roof.",
+    "roof": 189.07,
+    "levels": [
+      23.2,
+      27.3,
+      31.2,
+      35.0,
+      39.0,
+      43.0,
+      47.5,
+      52.0,
+      55.8,
+      59.8,
+      63.7,
+      68.1,
+      72.6,
+      76.5,
+      80.3,
+      84.3,
+      88.3,
+      92.7,
+      97.1,
+      101.0,
+      104.9,
+      108.9,
+      113.2,
+      117.6,
+      121.5,
+      125.5,
+      129.4,
+      133.2,
+      137.6,
+      142.0,
+      145.7,
+      149.8,
+      153.6,
+      157.5,
+      161.5,
+      165.8,
+      170.1,
+      174.0,
+      178.7,
+      183.0
+    ],
+    "projection": "Preview coordinates from top left. West top endpoints (236.7,44.4) and (297.8,74.5); top glass (237,68) to (298,98). Sampled horizontal seam minima after correcting for slope, at left-edge y below. Approximate vertical projective scale from fitting the near corner using projecting stack levels for scale only: y=(44.4+3.81274d)/(1−0.00073841d), d below coping. Stack faces differ by up to about 17 px from this estimate, so individual heights approximate. Paired seams about 3 px apart near the top. Dark light at x=284–289 near y=96.",
+    "seams": [
+      68,
+      84.5,
+      103,
+      118.5,
+      135.5,
+      152.5,
+      168.5,
+      184.5,
+      200,
+      216.5,
+      232,
+      250,
+      268.5,
+      284.5,
+      301,
+      318,
+      334.5,
+      353.5,
+      372,
+      389.5,
+      406.5,
+      424,
+      443.5,
+      463,
+      481,
+      499,
+      516.5,
+      534.5,
+      555,
+      575.5,
+      594,
+      613,
+      631,
+      652.5,
+      674,
+      693.5,
+      713,
+      731.5,
+      751,
+      771.5
+    ]
+  },
+  "caveats": [
+    "Feature 1609677382 only; podium, connecting wings and all seven L-shaped volumes retain map geometry, including the 165 m upper projection despite the higher scan cluster. Outer envelope 2647689102 remains suppressed.",
+    "Map height 188 m and city height 190.5 m differ. Scan is mixed, not one plane: 19 inset points above 203 m are not modeled separately. Screen top estimated; roof interior simplified.",
+    "City year field 2008 is not the photo date. The 2013 photograph, cropped in 2018, need not show a finished or current condition. Seams are not a floor count. Return grid, hidden sides, trim depths and tones inferred; no attempt to freeze sunset reflections or identify the dark pane."
+  ]
+}
