@@ -140,6 +140,7 @@ export function paint(imagery) {
       }
       vec3 col=color;
       float light=info.y;
+      float ledge=0.;
       vec4 photo=vec4(0.);
       ${pathFinish} else if(info.z< -6.5){
         // Local across/along coordinates for the timber deck.
@@ -419,6 +420,9 @@ export function paint(imagery) {
           col*=mix(vec3(1.),vec3(.87,.94,1.03),shadow);
         }
         vec3 shaded=col*light+vec3(.065,.085,.145)*max(0.,1.-light);
+        // A rounded granite edge sees the open sky even when the street doesn't. Added, not
+        // multiplied: it separates curb from gutter in shade and cannot blow out in sun.
+        shaded+=ledge*vec3(.19,.215,.255);
         vec3 evening=shaded*vec3(1.10,.80,.63)+vec3(.055,.026,.083);
         vec3 dark=shaded*vec3(.16,.23,.34)+vec3(.014,.022,.05);
         // Soft floodlighting for sculpted landmarks and painted storefront signs.

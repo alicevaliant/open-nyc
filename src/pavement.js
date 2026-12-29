@@ -82,6 +82,7 @@ export const pavement = `
               // The granite lip catches light above a splash-stained toe.
               float lip=1.-smoothstep(.012,.05+aa.y,abs(info.y));
               value+=.12*lip-.43*(1.-smoothstep(-.86,-.68,world.y))+.19*grit;
+              ledge=lip*fade;
             }
           }
           col*=1.+fade*(value+vec3(.045,.01,-.045)*wear);
