@@ -1,0 +1,131 @@
+{
+  "bin": 1024795,
+  "bbl": 1010210026,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 2615264582,
+  "ring": [
+    [
+      3789,
+      -11564
+    ],
+    [
+      3722,
+      -11599
+    ],
+    [
+      3685,
+      -11528
+    ],
+    [
+      3752,
+      -11493
+    ]
+  ],
+  "address": "750 Seventh Avenue",
+  "fit": {
+    "roof": 148.2,
+    "tiers": [
+      [
+        0,
+        10.99,
+        23.72
+      ],
+      [
+        2.65,
+        12.65,
+        25.48
+      ],
+      [
+        4.9,
+        13.98,
+        27.15
+      ]
+    ],
+    "first": 72.2,
+    "pitch": 4,
+    "projection": "Shoulder marks [left x,y, right x,y] in the preview, grouped top down and east to west within each group. Fit a single approximate plane to the staggered heads; the narrower upper tiers and three split positions were adjusted against these marks. Packed glass corners compare to four independent window edges within 5 pixels. The rightmost lower roof edge is uncertain by about 7 pixels. Tier arrays are the left edge and two splits in metres, listed from the bottom.",
+    "laser": "USGS NY_NewYorkCity EPT through depth 8. No classified ground immediately outside this wall. Datum 16.26 m from 273 class 2 returns 1–8 m outside the adjacent Seventh Avenue edge. Local x westward along the first edge, d inward. Class 1 within x 6–32, d 5–25 m, inset 1 m and excluding the other rendered part plus 1 m: 744 returns, median 148.025 m, interquartile range 144.01–150.70 m. Use 148.2 m to close the rakes rather than the 160 m map top. For class 1 points 130–165 m high, x 5–13.5, 14–25.5, 28–34.2 and d 1–4.2 (1–3.4 last), median absolute differences from planes rising 4 m per metre of depth, through 136.2, 140.2 and 144.2 m at d 2, are 0.26, 0.49 and 2.08 m (23, 34 and 11 samples). These are local extrapolated sections, not a whole-roof validation. The last slope fits poorly; the common setback is approximate."
+  },
+  "identity": "The Commons description gives 750 7th Avenue; NYC records match this lot and BIN to visible part 2615264582. This is the north-facing wall, not the avenue elevation: the three rising shoulders, bright return at left and high fin to the right agree with the laser section across the northern edge running west from Seventh. The broader outline 2661519412 is suppressed in the map. The separate 188 m feature 2615264592 remains generated.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:750seventh.jpg",
+      "credit": "Americasroof at English Wikipedia",
+      "date": "2008-10-07",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        500,
+        835
+      ],
+      "sha256": "6fef95c83efad60df8eda8171fc72777fd41342f27737096fa0cd9433fc73c80",
+      "observed": "Upper shaft only. Three successive rows of raking blue shoulders, each in three sections stepping up toward the right. Dark uprights isolate repeated pairs of blue lights, with narrow low rails, occasional single and triple end groups and seven window rows between successive rakes. A horizontal grille projects above the low end of the crown. The fin is visible beyond; no entrance, street or complete side is shown.",
+      "dateNote": "Camera metadata 7 October 2008; description October 2008, transferred to Commons October 2009.",
+      "shouldersPx": [
+        [
+          [
+            138,
+            278,
+            212,
+            282
+          ],
+          [
+            211,
+            256,
+            316,
+            264
+          ],
+          [
+            313,
+            240,
+            364,
+            242
+          ]
+        ],
+        [
+          [
+            145,
+            499,
+            232,
+            503
+          ],
+          [
+            229,
+            473,
+            339,
+            478
+          ],
+          [
+            336,
+            450,
+            413,
+            454
+          ]
+        ],
+        [
+          [
+            150,
+            748,
+            253,
+            749
+          ],
+          [
+            251,
+            715,
+            365,
+            717
+          ],
+          [
+            363,
+            685,
+            465,
+            687
+          ]
+        ]
+      ]
+    }
+  ],
+  "caveats": "Partial upper north elevation, not current conditions. The photograph cuts off within the lowest modeled tier. Pattern continued a short way down; lowest floors and other walls use generic glass. Unmeasured side setbacks, screen depth, lower rake depths and colors are approximate. Mechanical surfaces simplified. The map fin is displaced toward the middle relative to the scan and photograph: ten returns over 175 m have median x 31.68 m, d 27.78 m, height 187.58 m, while its map ring spans x 17.2–26.1 m. No change to that part or attempt to duplicate it."
+}

@@ -1,0 +1,164 @@
+{
+  "bin": 1001029,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 2780394480,
+  "ring": [
+    [
+      -1529,
+      1268
+    ],
+    [
+      -1376,
+      1355
+    ],
+    [
+      -1356,
+      1320
+    ],
+    [
+      -1357,
+      1313
+    ],
+    [
+      -1506,
+      1228
+    ]
+  ],
+  "bbl": "1000490002",
+  "address": "95 Trinity Place, Manhattan",
+  "identity": "City BIN 1001029, BBL 1000490002 (1905; 22 floors), 95 Trinity Place. Commons title Trinity Building in New York, with no description. View aligns to the long south face above the churchyard, Broadway end at right: angled short return, high eastern crown and narrow Thames Street gap to next building match this polygon. Mailing street is the opposite end.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Trinity_Building_in_New_York.jpg",
+      "credit": "Gryffindor; composite uploaded by Gothika",
+      "date": "2010-05-15",
+      "license": "CC BY-SA 3.0 Unported, https://creativecommons.org/licenses/by-sa/3.0/",
+      "size": [
+        500,
+        792
+      ],
+      "sha256": "8b82e1cf440e2bc700ac899270c5e4070c2f024d93604834355f21940074a67b",
+      "observed": "Long pale elevation beside a churchyard. Eleven tall round-arched lights across the top center, projecting dark cornice, high flanking bays. Repeated pairs of rectangular windows, two horizontal courses through the shaft, stacks of hoods and shallow stone rails alternating with plainer pairs. Lower arcade and a gabled multi-light bay at the near end. Trees and a freestanding stone memorial obscure the lower floors; large wall at right is across a narrow street."
+    }
+  ],
+  "fit": {
+    "reference": "Metres parallel to the 79.66 m south face from the Trinity Place end. Heights relative to the south strip; viewer grade −0.68 m.",
+    "laser": "USGS NYC lidar. Class 2: 163 points 0–55 m along and 0–6 m outside south face, median elevation 11.06 m (P10–P90 10.98–11.15). Broadway-side strip x 80–86, depth 0–20: 100 points median 0.07 m lower; west x −7 to −1, depth 0–18: 30 points median 4.19 m lower. Class 1 returns >70 m above reference: x 10–50 depth 2–6 median 86.32 m (88); x 70–78 depth 1–8 median 86.84 m (28); higher center x 10–47 depth 8–11.5 median 89.39 m (75). Tower area x 73–78 depth 13–19 median 107.87 m (45); the tower is separate mapped geometry.",
+    "anchors": [
+      [
+        0,
+        0,
+        0,
+        792
+      ],
+      [
+        79.66,
+        0,
+        392,
+        792
+      ],
+      [
+        0,
+        84,
+        13,
+        350
+      ],
+      [
+        79.66,
+        84,
+        370,
+        55
+      ],
+      [
+        0,
+        73.4,
+        5,
+        427
+      ],
+      [
+        79.66,
+        73.4,
+        375,
+        146
+      ]
+    ],
+    "plane": [
+      [
+        2.751358,
+        0.072887,
+        2.387695
+      ],
+      [
+        -4.270423,
+        -4.989458,
+        793.59835
+      ],
+      [
+        -0.00537,
+        0.000436,
+        1
+      ]
+    ],
+    "controls": [
+      [
+        72.52,
+        20.34,
+        330,
+        618
+      ],
+      [
+        72.52,
+        4.61,
+        332,
+        752
+      ],
+      [
+        72.52,
+        85.21,
+        318,
+        90
+      ],
+      [
+        63.14,
+        81.23,
+        264,
+        168
+      ],
+      [
+        58.17,
+        81.23,
+        235,
+        192
+      ],
+      [
+        53.2,
+        81.23,
+        208,
+        216
+      ],
+      [
+        72.52,
+        61.87,
+        326,
+        278
+      ],
+      [
+        58.17,
+        41.84,
+        231,
+        476
+      ],
+      [
+        58.17,
+        65.28,
+        230,
+        305
+      ]
+    ],
+    "projection": "Rectified the 500 × 792 Commons preview on estimated corner levels and the projecting cornice, then counted eleven central upper arches. Anchor rows and control rows: [metres along, height, pixel u, pixel v]. Raised center arches 0.70 m and end arch 0.94 m after comparing crowns in a crop. Nine near-end inner arch and outer hood peaks project within 4 px using this plane; these are fit checks, not holdouts. Anchor errors up to 14 px at far end. Partial width, depth and obscured divisions estimated."
+  },
+  "caveats": "Partial architectural study of the south wall only. Stitched view with no caption: two sources listed, year 2010, capture EXIF May 15, upload August 22. Hidden bays completed by repetition. Stonework, profiles, depths and railings simplified. Other walls retain generated windows; west grade difference not modeled. No changes to hidden footprint 36933340 or generated tower stages 3752011442 and 3752011452 (86–96–105 m); scan suggests higher crown. No retail detail."
+}

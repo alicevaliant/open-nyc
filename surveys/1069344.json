@@ -1,0 +1,188 @@
+{
+  "bin": 1069344,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 4112866430,
+  "ring": [
+    [
+      3821,
+      -5111
+    ],
+    [
+      3835,
+      -5136
+    ],
+    [
+      3737,
+      -5189
+    ],
+    [
+      3728,
+      -5172
+    ],
+    [
+      3735,
+      -5168
+    ],
+    [
+      3719,
+      -5140
+    ],
+    [
+      3738,
+      -5129
+    ],
+    [
+      3748,
+      -5149
+    ],
+    [
+      3760,
+      -5143
+    ],
+    [
+      3756,
+      -5136
+    ],
+    [
+      3784,
+      -5121
+    ],
+    [
+      3791,
+      -5133
+    ],
+    [
+      3798,
+      -5129
+    ],
+    [
+      3796,
+      -5125
+    ]
+  ],
+  "bbl": 1008987501,
+  "address": "305 Second Avenue, Manhattan",
+  "identity": "Bundled city footprint BIN 1069344, BBL 1008987501, 305 2 AVE. Commons identifies the former Lying-in Hospital at that address. The right-hand five-bay pavilion in the avenue view has the long street return at its right corner. Of the two 37 m rings sharing the feature id, this is the northeast corner with the long north wall, not the short southern wing; the taller central entrance is a third ground part.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Lying-in_hospital_305_Second_Ave_with_detail.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2010-08-05",
+      "license": "CC BY-SA 4.0",
+      "sha256": "f652d0b3c48f089db0fcbf74990ccdc7821b8986e98978be61d969e245f1a702",
+      "size": [
+        500,
+        690
+      ],
+      "observed": "Right pavilion only: five stacked upper openings in each row. Paler short row above brick, cream rectangular surrounds on middle two tiers, sculpted keys on the tall upper tier. Rusticated corner strips, continuous sill bands, prominent projecting cornice and brackets. Triple-light return with central relief. Inset shows a swaddled infant ornament but covers most of the base. South end shows four lower openings, one wider and divided, below five above."
+    }
+  ],
+  "fit": {
+    "frame": "x follows the avenue from ring[0] to ring[1] (12.968 m); d inward. USGS NY_NewYorkCity EPT levels 0–8. 44 class 2 returns at x0–13, d−9 to −1 give grade 6.63 m (median; P10–90 6.51–6.70).",
+    "roof": "Inset x3–10, d1–13: 162 class 1 points, median 42.79 m, P10–90 42.72–43.15. Front slab 36.16 m above grade with parapet to 36.70 m. The higher rear x3–10 d16–44 has median 46.50 m (324 points). Its upper volume stays generated: support meets the 37 m map base there. Transition near d15 confirmed by medians 42.97 then 46.09 in the two one-metre strips bracketing d15 at x2–12.",
+    "imagePlane": "x0–12.968 m, h0–36.70 m. Estimated wall corners top left clockwise in preview pixels: [230,123], [365,10], [375,665], [218,658]. Grade, cornice projection and left edge behind the projecting center constrained by the visible lower left wall, return and alignment of the five bays. Rectified at 25 px/m.",
+    "axes": [
+      2.56,
+      4.49,
+      6.42,
+      8.35,
+      10.28
+    ],
+    "openings": [
+      [
+        10.56,
+        12.55
+      ],
+      [
+        14.28,
+        17.44
+      ],
+      [
+        19.47,
+        22.91
+      ],
+      [
+        24.94,
+        28.53
+      ],
+      [
+        30.4,
+        33.8
+      ]
+    ],
+    "projection": {
+      "read": "Approximate top centers of glass on short, first brick and top limestone rows, left to right in 500 × 690 image. Grade corner moved from x231 to x218 to allow for overlap behind the projecting entrance block.",
+      "points": [
+        [
+          247,
+          452
+        ],
+        [
+          266,
+          447
+        ],
+        [
+          287,
+          443
+        ],
+        [
+          310,
+          438
+        ],
+        [
+          333,
+          431
+        ],
+        [
+          248,
+          375
+        ],
+        [
+          267,
+          369
+        ],
+        [
+          287,
+          361
+        ],
+        [
+          310,
+          351
+        ],
+        [
+          333,
+          342
+        ],
+        [
+          253,
+          144
+        ],
+        [
+          271,
+          130
+        ],
+        [
+          291,
+          114
+        ],
+        [
+          312,
+          98
+        ],
+        [
+          335,
+          78
+        ]
+      ],
+      "check": "Packed pane edges projected onto wall plane; 2.07 px RMS distance, 4.30 px maximum (rounded up). Calibration check, not independent validation."
+    }
+  },
+  "caveats": [
+    "Partial northeast pavilion. The central front, south wing, rear upper stack and rooftop projections are separate parts and remain generated. Unseen courtyard and street-return windows beyond the fitted corner are procedural.",
+    "2010 composition: estimated wall-plane fit, not a calibrated camera. The Commons location plots slightly left of the pavilion, inconsistent with the visible right return; the visible corner governs. The inset obscures most lower detail, so the first two rows are inferred from the opposite pavilion, surviving low openings and stone courses. Relief motifs, return depth, glazing, rustication and fence spacing simplified.",
+    "The city record year 1950 differs from 1902 in the Commons description. No date of construction inferred from the geometry."
+  ]
+}

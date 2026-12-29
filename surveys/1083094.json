@@ -1,0 +1,187 @@
+{
+  "bin": 1083094,
+  "tile": [
+    4823,
+    6159
+  ],
+  "feature": 2780932222,
+  "ring": [
+    [
+      -333,
+      -183
+    ],
+    [
+      -191,
+      -96
+    ],
+    [
+      -141,
+      -178
+    ],
+    [
+      -139,
+      -176
+    ],
+    [
+      -128,
+      -195
+    ],
+    [
+      -146,
+      -206
+    ],
+    [
+      -147,
+      -204
+    ],
+    [
+      -157,
+      -210
+    ],
+    [
+      -156,
+      -212
+    ],
+    [
+      -244,
+      -266
+    ],
+    [
+      -245,
+      -265
+    ],
+    [
+      -255,
+      -271
+    ],
+    [
+      -254,
+      -272
+    ],
+    [
+      -271,
+      -283
+    ]
+  ],
+  "bbl": 1001540001,
+  "address": "290 Broadway, Manhattan",
+  "fit": {
+    "camera": [
+      70.668,
+      -4.615,
+      2.272,
+      0.928469,
+      0.845573,
+      577.69,
+      -0.007931
+    ],
+    "controls": [
+      [
+        53.56,
+        -0.38,
+        20.83,
+        86,
+        335
+      ],
+      [
+        52.71,
+        1.31,
+        25.85,
+        132,
+        291
+      ],
+      [
+        41.4,
+        0.42,
+        58.27,
+        115,
+        171
+      ],
+      [
+        40.14,
+        1.92,
+        66.6,
+        137,
+        148
+      ],
+      [
+        36.82,
+        4.92,
+        111.66,
+        179,
+        68
+      ],
+      [
+        45.9,
+        9.5,
+        127.88,
+        228,
+        16
+      ],
+      [
+        53.34,
+        2.32,
+        18.65,
+        137,
+        401
+      ],
+      [
+        53.34,
+        7.73,
+        18.65,
+        242,
+        447
+      ],
+      [
+        53.34,
+        10.53,
+        18.65,
+        291,
+        468
+      ],
+      [
+        53.34,
+        14.87,
+        18.65,
+        356,
+        495
+      ],
+      [
+        45.94,
+        10.52,
+        39.28,
+        214,
+        297
+      ],
+      [
+        45.94,
+        12.48,
+        96.68,
+        239,
+        77
+      ]
+    ],
+    "frame": "First ring edge along Reade. Measurement x runs south on the Broadway edge from the last vertex to the first; depth positive inward toward the east; heights from a single local grade. Camera: x, depth, height, yaw and upward tilt in radians, focal pixels, roll radians about image center 250,333.5. Controls: packed corner x, depth, height, marked u, v. Camera is a fitted pinhole approximation, not EXIF calibration.",
+    "reading": "First projection put the second podium edge too low. A shallower inset at the upper band and new fit using paired opening heads brought 12 controls on parapets, windows and tower setbacks within 6 px. Pitch between occupied rows estimated as 4.1 m. The rising profile of the central face is approximated with successive strips.",
+    "lidar": "USGS NY_NewYorkCity EPT: 282 class-2 ground points 1–8 m outside the Broadway wall, median elevation 9.57 m (10th–90th 9.31–9.85). Measured relative medians in metres by x / depth rectangles: 47–52 / 4–9: 24.82 (59 returns); 15–37 / 1–1.6: 57.81 (52); 16–37 / 2.2–4.6: 66.14 (183); 16–36 / 5.4–7.5: 111.20 (26); 15–20 / 9–18: 119.43 (48); 36–45 / 10–13: 127.85 (18). Tower x=21–36, depth 16–59, 1233 mixed returns median 144.01, 90th 149.14. In half-metre slices across qualifying 140–151 m returns the 91st percentile approaches 150.05 m at x≈29, dropping toward 141 at x≈21 and 37. Model uses a half ellipse, not the full-height 145 m map slab. The city record reports 144.5 m."
+  },
+  "identity": "Ted Weiss Federal Building. The Commons photographer names the subject and places the camera at 40.714583, −74.005889 by the southwest corner of the city record for 290 Broadway. Mapped way 278093222 on the same lot. The oblique view along Reade Street, successively smaller Broadway terraces and projecting central bank of windows match the sampled footprint and height profile. The street corner is not a door location.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Ted_Weiss_Federal_Building,_Manhattan,_New_York,_US.jpg",
+      "credit": "Clyde Charles Brown",
+      "date": "2025-05-19",
+      "license": "CC BY-SA 4.0 International",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "bec9d2f234ee137831817a79394da28d42aaa11f7c474b9ef8520f9b8d1570ae",
+      "observed": "Looking up from Broadway and Reade. Light gridded stone over dark window frames, mostly paired vertical panes. On Reade a single pair then groups of three paired openings below the projecting band. The fifth level is set back. Above, a sequence of deeper shoulders has a single paired stack, then three, then taller narrow ribs and a wide horizontally striped central window bank. Some four-pane openings on the lower western shoulder. Cropped at street level and to the east; part of an unrelated facade at upper right."
+    }
+  ],
+  "caveats": [
+    "Partial study of the Reade Street elevation and visible Broadway return. Repeated fields toward the east are inferred by reflection; opening depths, upper podium rhythm and stone joints approximate. Street entrances are below the photograph. No entrance, plaques, art or signage inferred.",
+    "The scan and 2025 image are from different surveys. The lower northern roof and inaccessible upper equipment are simplified from height clusters. North and east faces are largely plain. Highest isolated returns above the continuous vault are not modeled. No separate upper tile part for this BIN."
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "bin": 1035404,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 7719166402,
+  "ring": [
+    [
+      5034,
+      -10307
+    ],
+    [
+      4970,
+      -10189
+    ],
+    [
+      5099,
+      -10119
+    ],
+    [
+      5156,
+      -10225
+    ],
+    [
+      5150,
+      -10245
+    ]
+  ],
+  "bbl": 1012820021,
+  "address": "383 Madison Avenue, Manhattan",
+  "identity": "City BIN 1035404 at 383 MADISON AVE, BBL 1012820021, year 1999. The photograph’s address, the stack of clipped corners above a rectangular podium, upper faceted lantern and Madison-side geotag identify the building. The west frontage is between East 46th and 47th Streets. The 221.1 m city height refers to the whole building, not the nominated base.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:383_Madison_Ave_Bear_Stearns_C_R_Flickr_3.jpg",
+      "credit": "C R (Flickr, via Wikimedia Commons)",
+      "date": "19 December 2005 (EXIF); published on Flickr 20 December and uploaded to Commons 30 December 2005",
+      "license": "CC BY-SA 2.0 Generic",
+      "sha256": "3dd9b7609abd27d96a72979be9acc6c94b21c0f33baec6dc0ee734028f7b4d82",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Upward crop of the tower over a sharp right-angle corner. Below the pale glazed return at the setback are five readable rows of stone-framed openings with dark spandrel lines. Wide corner glass on both sides; on the right a single narrow opening follows it, then repeating pairs divided by narrow fins with much wider stone piers between pairs. Windows on the left reflect sky; the ground is outside the picture."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "Metres from the northwest corner, x south along Madison, d east along the north return. Datum 17.68 m median of 302 class 2 returns at x 0–40 and d −6–0; interquartile 17.61–17.79. Model at flat sidewalk grade.",
+    "patches": "[x0,x1,d0,d1,n,median,median absolute prediction error,n within 0.5 m]. Class 1; withhold (floor(x/2)+2 floor(d/2)) mod 5 in turn and predict with the remaining patch median. First two ledges strongest, Madison strip includes the higher parapet.",
+    "levels": [
+      [
+        0.5,
+        2,
+        1,
+        9,
+        20,
+        46.21,
+        0.04,
+        18
+      ],
+      [
+        1,
+        3,
+        10,
+        54,
+        132,
+        46.2,
+        0.03,
+        114
+      ],
+      [
+        2,
+        57,
+        1,
+        3,
+        45,
+        46.29,
+        0.23,
+        26
+      ],
+      [
+        58,
+        60,
+        8,
+        54,
+        310,
+        46.21,
+        0.04,
+        260
+      ],
+      [
+        10,
+        52,
+        63,
+        65,
+        261,
+        46.24,
+        0.05,
+        211
+      ]
+    ],
+    "roof": "Podium deck 46.2 m plus raised lip to about 47. Returns around the upper setback are distinct: 29 between 60 and 64 m within the northwest 19 × 20 m patch (median 62.7), unlike the map part with top 55. Leave that setback and the main tower alone.",
+    "photo": "Trial pinhole perspective, 500 × 667 preview, top-left origin. Assign the projecting stone corner (264,334) to the podium lip and (267,275) to the higher setback; use approximate upper octagon edges as checks. Local eye (−25.95,−34.04), height 1.6, yaw 0.62 rad from d toward x, upward tilt 0.814, roll 0.017, f 613 px. The two corner anchors project to (263,333) and (267,275); upper setbacks can disagree by 21 px. Inverting first light edges at (264,357)–(282,366) gives 2.24 m, next (286,369)–(293,374) 0.88 m, first two pairs start near x 5.0 and 8.75 m. At the arris y pixels 357/383,409/438,459/493,520/556,594/633 imply heads/sills near 43.6/40.2,37/33.8,31.6/28.3,25.9/23,20.2/17.5 m. Regularized and transferred to the shorter return; [sill,head] below.",
+    "rows": [
+      [
+        17.4,
+        20.3
+      ],
+      [
+        22.94,
+        25.93
+      ],
+      [
+        28.31,
+        31.61
+      ],
+      [
+        33.8,
+        37.13
+      ],
+      [
+        40.14,
+        43.58
+      ]
+    ]
+  },
+  "caveats": [
+    "Upper podium corner study, not a tower or entrance reconstruction. The cropped source does not establish doors, base or full bay counts. Window pitch extended along the two faces, reveal depths estimated. The lower walls and other sides use procedural glass.",
+    "The file geotag across Madison is about 10 m south of the northwest corner, not the solved viewpoint further northwest. Use the north return as the likely side based on proximity and the sharp corner, not a unique camera registration. Which line belongs to the setback and the vertical scale are uncertain by several metres.",
+    "Only 7719166402 is replaced. Outline 425007332 is hidden; nine upper parts beginning at 45 m remain generated, including the glazed setback. No change to the measured versus mapped discrepancy above this joint."
+  ]
+}

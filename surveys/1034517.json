@@ -1,0 +1,90 @@
+{
+  "bin": 1034517,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 2597379502,
+  "ring": [
+    [
+      5083,
+      -11287
+    ],
+    [
+      5020,
+      -11323
+    ],
+    [
+      4993,
+      -11274
+    ],
+    [
+      5057,
+      -11239
+    ]
+  ],
+  "bbl": "1012670041",
+  "address": "650 Fifth Avenue",
+  "identity": "City BIN 1034517, BBL 1012670041, 650 5 AVE. The Commons caption gives this address. Matched two visible OFM ground parts: tall rectangle fronting West 52nd Street, behind the lower wing on Fifth Avenue. Only the 150 m rectangle is fitted.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:650-fifth-avenue.jpg",
+      "credit": "Americasroof",
+      "date": "2009-03-04",
+      "license": "CC BY-SA 3.0",
+      "sha256": "c061b332b192e74b4a684b9cb249c1ec46e0e8cd3b0ff2107227eff7f8b421cb",
+      "size": [
+        500,
+        858
+      ],
+      "observed": "Tower behind a horizontally banded lower wing. Narrow sunlit plane has two separated dark slots above continuous strip windows; darker broad return has three slots. Pale cladding folds around corner, fine vertical joints, dark lower openings above foreground wing. Top corner cropped."
+    }
+  ],
+  "fit": {
+    "frame": "First edge on West 52nd Street. Metres along facade and inward from the northeast corner. Heights relative to sidewalk; mesh grade -0.68.",
+    "photo": {
+      "trace": "On the bright face along x=212+0.096y (top-left pixels), 29 dark troughs including the crown slot. A crop separates that slot from 28 continuous glazed bands.",
+      "y": [
+        36,
+        45,
+        55,
+        64,
+        74,
+        84,
+        95,
+        106,
+        117,
+        129,
+        141,
+        154,
+        167,
+        182,
+        197,
+        212,
+        230,
+        248,
+        266,
+        282,
+        302,
+        323,
+        350,
+        370,
+        394,
+        422,
+        455,
+        479,
+        518
+      ],
+      "check": "Projected centres (144.24 m then 3.82 m steps down) with y=(1021.78\u22126.30325h)/(1+0.014194h). Fit on indices other than 2 mod 4; seven omitted picks within 4 px. Cadence check, not independent verification of heights. Approximate glass height 1.52 m. Joints approximated as 18 and 24 modules."
+    },
+    "roof": {
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NY_NewYorkCity/ept.json",
+      "ground": "65 class-2 samples 1\u20136 m out from first edge; median 21.21 m. Roof subset class 1, >140 m relative to grade.",
+      "levels": "North 1<x<31, 1<depth<10: 140 of 157 above cutoff; median 148.59 m (10\u201390% 148.54\u2013148.68). Rear plate 17\u201327 by 12\u201318: 26 returns median 151.53. Smaller 6\u201310 by 17\u201321: 11 median 150.08. Rear edge 2\u201328 by 24\u201325: 21 median 151.23. Mixed southeast cluster roughly 144.6\u2013151 m approximated by lowered court and one enclosure."
+    }
+  },
+  "caveats": [
+    "Upper tower study only. Feature 2597379522 (30 m L-shaped wing) stays generated; 35724570 is hidden in 3D. The date is EXIF; Commons gives March 2009. No claim about later changes.",
+    "The photo constrains north and east upper planes. Lower shaft treatment and continuation around unseen faces inferred; slots, joint count, depth and roof boundaries approximate. No storefront reconstruction."
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "bin": 1001280,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 2780878222,
+  "ring": [
+    [
+      -400,
+      1013
+    ],
+    [
+      -446,
+      1074
+    ],
+    [
+      -304,
+      1169
+    ],
+    [
+      -255,
+      1110
+    ]
+  ],
+  "bbl": 1000930001,
+  "address": "95 Fulton Street, Manhattan",
+  "identity": "City records give BIN 1001280, BBL 1000930001, 95 FULTON ST, 1927, 20 floors. The short end faces William Street, with Ann at left and Fulton at right. The 45 m outer footprint contains a separate 53 m extrusion rising from ground and an upper stack. Only the outer footprint is fitted. The photograph uses the alternate address 150 William Street. Its listed camera projects to x 50.55, d −15.14 m, looking at this William/Fulton corner across the intersection; Commons assigns it to the building category also associated with the matched OSM way 278087822. The short paired front and long return with setbacks agree.",
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8.",
+    "frame": "Metres from the Ann corner of the William front. x right, d inward. Grade 9.21 m (115 class 2 returns x 0–34.58, d −7 to −1, P10–90 9.03–9.28).",
+    "deck": "21 class 1 returns over x 1–33.58, d 0–0.5 have median 42.48 m above grade (P10–90 42.35–42.58). Just outside, d −0.75–0, 40 points give median 42.895 and P90 43.73, consistent with parapet and raised trim. At d 1.5–2.5 already on the next level: 47 returns with median 50.81 m. Do not substitute stack or city height.",
+    "sides": "For d 3–74 take x+0.057d in 0.08–0.62 at left (34 returns, median 42.545 m), 33.958–34.498 right (37, median 42.87 m). Predict floor(d) mod 5 = 0 from remaining medians: respective errors 0.225 and 0.095 m median absolute, 7/8 and 9/10 within 0.5 m. No attempt to follow minor steps.",
+    "projection": [
+      [
+        6.471064,
+        4.953491,
+        16.230434,
+        -83.55255
+      ],
+      [
+        -13.79449,
+        -6.397508,
+        11.828036,
+        845.97104
+      ],
+      [
+        -0.01715835,
+        0.01888129,
+        0.01421867,
+        1
+      ]
+    ],
+    "photo": "Fit perspective from near corner, receding courses and verticals, constrained by Commons camera and 28 mm equivalent focal length. Matrix multiplies [x,height,d,1]; divide by third entry. Trial 42.48 m roof at the main cornice near (290,80), not the top of the tower. Refit horizontal bands to near/far edge marks; inferred camera x 48.08, d −14.54, f 569 px. On the resulting William rectification at 20 px/m, paired centers about (40,78) through (612,650) and six shaft sills at roughly 574, 498, 422, 348, 272, 194 px from 44 m datum. Regularize to 3.8 m pitch. More distant and obscured openings continued by symmetry. Checks [x,height,d,u,v] compare approximate opening and relief centers. The central relief first landed at (77,643) instead of (75,622); raising it to 9.11 m and deepening its modeled projection brings it to (75,626). Placement checks, not an independent test.",
+    "pairs": [
+      2.98,
+      8.28,
+      12.8,
+      17.3,
+      21.8,
+      26.4,
+      31.57
+    ],
+    "shaftSills": [
+      15.5,
+      19.3,
+      23.1,
+      26.9,
+      30.7,
+      34.5
+    ],
+    "returnAxes": [
+      1.95,
+      4.62,
+      7.25,
+      9.94,
+      11.79,
+      14.25,
+      16.1,
+      18.55,
+      20.4
+    ],
+    "checks": [
+      [
+        32.52,
+        16.7,
+        0,
+        278,
+        384
+      ],
+      [
+        32.52,
+        20.5,
+        0,
+        277,
+        324
+      ],
+      [
+        32.52,
+        24.3,
+        0,
+        275,
+        270
+      ],
+      [
+        32.52,
+        28.1,
+        0,
+        274,
+        225
+      ],
+      [
+        32.52,
+        31.9,
+        0,
+        272,
+        187
+      ],
+      [
+        32.52,
+        35.7,
+        0,
+        272,
+        154
+      ],
+      [
+        30.62,
+        16.7,
+        0,
+        250,
+        404
+      ],
+      [
+        34.32,
+        16.7,
+        4.62,
+        375,
+        410
+      ],
+      [
+        17.29,
+        9.11,
+        -0.49,
+        75,
+        622
+      ]
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:150_William_Street,_Manhattan,_New_York,_US.jpg",
+      "credit": "Clyde Charles Brown",
+      "date": "2025-06-11",
+      "license": "CC BY-SA 4.0",
+      "sha256": "c5fc2ecde4c5160c549191ae8e491a773bc43e8c4c82f5f342dc84a40b8835ec",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Oblique upward corner view, not the entrance or sidewalk. Rusticated base with sash windows, a projecting relief and roundel frieze; second tier alternating framed sashes with inset vertical panels. Two strong stringcourses. William face above: seven pairs between broad piers and narrow internal strips, six high rows with transoms and framed stone spandrels under a short attic band and built-up cornice. First Fulton group instead has narrow outer sashes and a doubled center. Wires obscure some sashes, air conditioners in several openings. Further set-back levels look over the cornice."
+    }
+  ],
+  "caveats": "Only the outer base. Retain the nested 53 m ground part (3705870182), all eight higher polygons and generated street-level treatment. No ground-floor information in this photograph. The upper portion of William and first eight generated bay widths on Fulton are interpreted. Remaining returns generated; some panels, rustication, reliefs, mullions and paired axes are simplified or repeated, air conditioners omitted. Exact position of deck under the cornice and first setback is uncertain. Photo taken 11 June 2025, uploaded 20 June."
+}

@@ -1,0 +1,146 @@
+{
+  "bin": 1087152,
+  "tile": [
+    4824,
+    6159
+  ],
+  "feature": 3113847452,
+  "ring": [
+    [
+      2415,
+      -3863
+    ],
+    [
+      2340,
+      -3879
+    ],
+    [
+      2319,
+      -3845
+    ],
+    [
+      2332,
+      -3837
+    ],
+    [
+      2336,
+      -3844
+    ],
+    [
+      2340,
+      -3857
+    ],
+    [
+      2345,
+      -3862
+    ],
+    [
+      2349,
+      -3864
+    ],
+    [
+      2353,
+      -3864
+    ],
+    [
+      2368,
+      -3858
+    ],
+    [
+      2392,
+      -3855
+    ],
+    [
+      2396,
+      -3853
+    ],
+    [
+      2399,
+      -3847
+    ],
+    [
+      2398,
+      -3840
+    ],
+    [
+      2394,
+      -3831
+    ],
+    [
+      2393,
+      -3824
+    ],
+    [
+      2405,
+      -3821
+    ]
+  ],
+  "bbl": 1005447502,
+  "address": "445 Lafayette Street, Manhattan",
+  "identity": "BIN 1087152, BBL 1005447502: city footprint for 445 LAFAYETTE ST, 22 floors, recorded 81.7 m. The Commons page identifies 445 Lafayette Street; camera 40.730833, −73.990389 is roughly 137 m in front of the long Astor Place face. The narrow low wrap extends to the right of the curved glass mass in that view, as in the separate map parts. Only the low wrap is studied.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Related_Co_Astor_Pl_glass_bldg_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2010-08-14",
+      "license": "CC0 1.0",
+      "sha256": "ded146ac069b731c17637fe60a52e8c01ae80e6f56334f955ebb4995c1c315f5",
+      "size": [
+        500,
+        738
+      ],
+      "observed": "At the foot of the curved tower, a pale three-course horizontal fascia projects above the dark upper-level glazing. A slim top rail and repeated verticals are visible against the setback. Light mullions run past two thin horizontal bars and a green-gray opaque band to street-level glass below. The tree hides much of the left half; poles, vehicles and pedestrians interrupt the base."
+    }
+  ],
+  "fit": {
+    "frame": "Metres along the 34.708 m north face from [2415,−3863] toward Lafayette Street, depth positive into the lot. Heights above street; viewer grade −0.68.",
+    "laser": "USGS NY_NewYorkCity EPT. Class 2 in x = 0 to 35 and depth −9 to −2: n = 174, median 12.29 m, 5th–95th percentiles 12.14–12.41. Class 1 above that median, x = 5 to 31 and depth 1.7 to 4.4: n = 86, median 9.60 m, 80.2% within 0.5 m, high tail to 12.78 m at p95. Narrow edge x = 17.5 to 33 at depth 0.1 to 1: n = 12, median 10.24 m, all within 0.5 m. Use these levels for terrace and coping, not the 12 m map height or the high tower returns. In-sample checks only.",
+    "projection": {
+      "wallPx": [
+        [
+          124,
+          582
+        ],
+        [
+          399,
+          583
+        ],
+        [
+          399,
+          662
+        ],
+        [
+          124,
+          665
+        ]
+      ],
+      "mullionsPx": [
+        286,
+        302,
+        318,
+        333,
+        349,
+        364,
+        379,
+        394
+      ],
+      "railAndJointYpx": [
+        583,
+        588,
+        593,
+        597,
+        599,
+        619,
+        623,
+        633,
+        637
+      ],
+      "reading": "Estimated plane from fascia corners and sidewalk, extrapolating left edge through the tree. Rectified visible uprights x = 20.03, 22.07, 24.13, 26.06, 28.14, 30.10, 32.07 and 34.05 m. Use 2 m centers starting at 20.08 m on the readable run; project packed glazing back against the photo. Horizontal breaks near 8.4, 5.6, 5.1 and 3.3 m.",
+      "check": "Reprojecting the eight packed glass boundaries at 7.14 m high through the estimated plane gives a largest horizontal residual of 0.45 px against those same controls. The lower transom moved up from about 5.0 to 5.09 m to meet the second horizontal break. This is a consistency check, not independent validation; the left corner is obscured."
+    }
+  },
+  "caveats": [
+    "A partial elevation, not a tower reconstruction. Features 3113847472, 3113847422, 3113847432 and 3113847442 retain the map meshes; 2478385842 is hidden by the map.",
+    "The photo resolves the upper parts of the right-hand bays best. The obscured left end and short returns continue the pattern by inference. Rail height, panel joints, glazing color, depths and lower divisions are approximate. Door positions, tenants, graphics, roof plantings and interior arrangements are not reconstructed. The image dates to 2010."
+  ]
+}

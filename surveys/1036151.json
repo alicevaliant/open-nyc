@@ -1,0 +1,83 @@
+{
+  "bin": 1036151,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 2908058552,
+  "ring": [
+    [
+      4874,
+      -9259
+    ],
+    [
+      4853,
+      -9220
+    ],
+    [
+      4927,
+      -9179
+    ],
+    [
+      4991,
+      -9295
+    ],
+    [
+      4917,
+      -9336
+    ],
+    [
+      4895,
+      -9297
+    ],
+    [
+      4931,
+      -9278
+    ],
+    [
+      4910,
+      -9239
+    ]
+  ],
+  "bbl": "1012960001",
+  "address": "125 Park Avenue",
+  "identity": "City records: 125 PARK AVE, BIN 1036151. The 1936 NYPL caption places the camera west of Park looking east on East 41st Street at the northeast corner. The U plan opening toward Park, lower central part behind the viaduct and narrow exposed right pavilion all match. The first edge is that 20.05 m right (south) Park pavilion, not the recessed center face or East 41st Street return.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Pershing_Square_Building_1936.jpg",
+      "credit": "Works Project Administration, Federal Writers Project; New York Public Library, Irma and Paul Milstein Division, digital ID 722560f",
+      "date": "1936",
+      "license": "Public domain",
+      "size": [
+        248,
+        474
+      ],
+      "sha256": "69438acbae4fca3d917d68eb409a0cdb9252ae306d2200b5df60ddc730981f3a",
+      "observed": "Right pavilion on the Park side: wide arch behind the viaduct, then two short tiers under a belt. Fourteen repeated rows of three pairs, outer openings narrower than the center pair. A shadowed vertical center channel and small corbel-like interruptions. Attic with a pair of tall round arches above a lower course, flanked by two levels of small windows. Dark overhanging cornice below the stepped mass beyond."
+    }
+  ],
+  "fit": {
+    "photo": "Rectify the right pavilion plane between cornice ends and inferred street level, checking the adjacent low roof at y≈307. Six shafts in three pairs. Pixel traces at x=117–120, 140–143, 169–172 distinguish fourteen rows; set centers at 22.25 to 69.05 m, 3.60 m pitch. Recess the middle pair; depth inferred.",
+    "cornersPx": [
+      [
+        107,
+        72
+      ],
+      [
+        189,
+        61
+      ],
+      [
+        191,
+        421
+      ],
+      [
+        107,
+        421
+      ]
+    ],
+    "checks": "Reprojected [x,h] m → pixels vs observations: first light [2.97,22.25] → [119,329.5] vs [119,329]; [2.97,47.38] → [119,227.4] vs [119,227.5]; rightmost upper light [17.12,69.05] → [177,134.2] vs [177,135]. Upper arch apices [8.55 and 11.49,81.5] → [141.4,88.1] and [153.4,86.6] vs approximately [142,88] and [154,86]. Portal apex [10.02,12.15] → [148.2,370.3] vs [148,370].",
+    "laser": "USGS NY_NewYorkCity EPT, metres along first edge with depth positive inward. Park-side grade 17.80 m (113 class-2 points, 0.4–6 m out); north pavilion sidewalk median 16.53 m. The narrow outer deck is distinct from the 96 m and 105 m map masses. Use 86.65 m above local grade, not the taller central returns: x 0–20 m, d 0.25–1.35 m, 26 points, median 86.64 m, interquartile 86.58–86.73. Opposite lip x −39 to −21, d 0.8–1.7 m: 20 points, median 86.65 m. Inset x 2–18, d 3.2–16.5 m median 91.52 m (168 returns) belongs to the retained stack. Lower center part x −18 to −2, d 1–16 median 27.8 m (599 returns); used only for scale."
+  },
+  "caveats": "Partial historical elevation. The 1936 monochrome photograph is not a current condition survey; palette, depth, trim, sash bars and pier profiles inferred. The viaduct hides the foot of the wall and part of the modeled ground arch. Remaining U walls use a generated pattern. Only part 2908058552 changes; 2908058432 (low center), 2908058512 and 2908058492 (inset heights) remain map geometry. Hidden 35724570 stays suppressed. Flat viewer grade and deck; retained setback heights have not been adjusted to the scan."
+}

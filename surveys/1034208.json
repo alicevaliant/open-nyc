@@ -1,0 +1,76 @@
+{
+  "bin": 1034208,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 3904039052,
+  "ring": [
+    [
+      4231,
+      -9997
+    ],
+    [
+      4290,
+      -9965
+    ],
+    [
+      4315,
+      -10011
+    ],
+    [
+      4257,
+      -10043
+    ]
+  ],
+  "bbl": 1012590029,
+  "address": "7 West 43rd Street, Manhattan",
+  "identity": "Tile feature 3904039052 and city record on lot 1012590029 at 7 W 43 ST. Commons identifies this exact address, consistent with the 1891 city date, street-edge width and position north of West 43rd. The geotag is across the street but toward the right end, at odds with the larger leftmost bays in the image; use the photograph itself rather than geotag for perspective.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Century_Association_7_West_43rd_Street.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2013-10-10",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        720
+      ],
+      "sha256": "d380100ee7ba71bfb774953e0b23afb14e7a7c3fe4def18a8b1b02a97831729f",
+      "observed": "Rusticated lower level with gridded basement windows, four square-headed windows, narrow ornate grilles and a deep central arched entrance with metal lattice. Projecting balcony. Upper tier of fluted pilasters, four cross windows with round lights above, and a larger central arch over a greenish three-part glazed opening. Deep dentilled cornice and open balustrade with central crest. Vehicles, scaffolding and crop obscure grade, lower right openings and upper left rail.",
+      "corniceToGradePx": [
+        [
+          84,
+          -35
+        ],
+        [
+          887,
+          206
+        ],
+        [
+          980,
+          664
+        ],
+        [
+          -20,
+          751
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "bays": [
+      3.9,
+      7.7,
+      22.68,
+      26.48
+    ],
+    "reading": "Face rectified to 30.38 m between lot lines, 17.95 m to main projecting cornice. Corners extrapolated along flanks at top left and grade. Reprojected sill, lintel and oculus outlines: moved left limit right and brought inner bays out toward the flanks. Sill checks on y=10 m at x=3.9,7.7,22.68,26.48 m project to (226,284),(373,306),(782,368),(856,380); within about ten pixels of photographed centers. Symmetry assumed across covered lower openings.",
+    "laser": "USGS NY_NewYorkCity EPT, metres along and inward from 43rd Street. Class 2 median 21.03 (29 samples out 1–6 m). Class 1 in 1–4 m strip, along 1–29 m: 96 returns, p10/median/p90 39.61/39.70/39.94, giving 18.67 m terrace. Street edge clusters near 38.95 and 40.8 support 17.95 m cornice and 19.75 m balustrade. At 4.7–6.5 m depth median rises to 43.88 (85 including outliers); separate upper stack, not the terrace.",
+    "step": "Front step runs back to the mapped 3904039022 line from [4237,-10007] to [4295,-9975], about 5.2 m. Set back the rest of the base cap to the existing absolute y=14 junction. No new upper volume there."
+  },
+  "caveats": [
+    "Only the street elevation and front terrace of the nominated base are fitted. Rear 3904039042, upper 3904039022 and two high 3904039030 parts remain generated; 35724570 is hidden. The 14 m map base and 25.5 m full building record do not describe the scanned front terrace.",
+    "Ornament, grille patterns, rail and entry depth simplified. Grade estimated from partially obscured opening. Scaffolding, poles, lettering and vehicles not modeled."
+  ]
+}

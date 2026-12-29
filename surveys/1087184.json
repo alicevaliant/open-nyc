@@ -1,0 +1,166 @@
+{
+  "bin": 1087184,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 35345253,
+  "ring": [
+    [
+      1910,
+      -11010
+    ],
+    [
+      1867,
+      -11034
+    ],
+    [
+      1864,
+      -11033
+    ],
+    [
+      1815,
+      -10943
+    ],
+    [
+      1888,
+      -10903
+    ],
+    [
+      1906,
+      -10935
+    ],
+    [
+      1885,
+      -10966
+    ]
+  ],
+  "bbl": 1010517501,
+  "address": "422 West 42nd Street, Manhattan",
+  "identity": "The photo description says across 42nd Street at Dyer Avenue, and the view shows the side street and ramp, chamfered corner, an address reading 420 W42 on the left hood and a taller setback stack. These agree with the south side east of Dyer, the matched 22.29 m front, chamfer, podium and tower on city lot 1010517501. The filename says 440; use the city building address 422 rather than treating either 440 or a door number as the lot address.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:440_W42_St-b_jeh.JPG",
+      "credit": "Jim.henderson",
+      "date": "2012-07-10",
+      "license": "CC0 1.0",
+      "size": [
+        960,
+        720
+      ],
+      "sha256": "8c9a28d8f2420a0c2d9997fc21930332408dc4c0fe87eeef4e41acf1c517fb51",
+      "observed": "At the Dyer Avenue corner: a shallow curved blue-gray entrance canopy with a slim center support, radial cross members and edge lamps. Two pairs of glazed doors, pale metal framing and tall flanking cases. A smaller suspended hood and darker door to the left. Glazed corner, red fascias wrapping to the side wall. Pale and chocolate tile courses with scattered blue accents. People and barriers cover the door feet. Commercial displays, names and graphics omitted."
+    }
+  ],
+  "fit": {
+    "laser": {
+      "source": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NY_NewYorkCity/",
+      "credit": "USGS 3DEP, NY_NewYorkCity EPT",
+      "frame": "x in metres toward Dyer along the 42nd Street frontage. Ground 8.27 m median elevation from 65 class-2 returns 0.4\u20134 m out. Heights relative to that median. Class-1 roof and canopy returns.",
+      "roof": "x=3\u201318, depth 15\u201321 m behind the sidewalk: 125 samples, median 17.77 m and MAD 0.03 m. Further back, x=3\u201317, depth 29\u201339 m: 86 samples, median 119.05 m, 10th\u201390th percentiles 115.66\u2013128.04 m. Neither roof belongs to this 4 m map part. Keep the generated podium bands and tower; the 4 m seam sits 4.68 m above the modeled sidewalk.",
+      "canopy": "[x, outward, height] m, 7 points in the arch band, excluding higher returns at the central sign. Quadratic crown 5.15\u22120.076(x\u221211.85)\u00b2 has median absolute residual 0.080 m and maximum 0.132 m on these rounded samples. Outermost support and projection estimated; this is the canopy, not a roof for the tower.",
+      "points": [
+        [
+          8.73,
+          0.92,
+          4.4
+        ],
+        [
+          10.04,
+          1.19,
+          4.87
+        ],
+        [
+          10.76,
+          1.74,
+          5.14
+        ],
+        [
+          12.45,
+          1.42,
+          5.04
+        ],
+        [
+          13.57,
+          0.85,
+          4.84
+        ],
+        [
+          13.94,
+          1.42,
+          4.95
+        ],
+        [
+          14.83,
+          1.14,
+          4.54
+        ]
+      ]
+    },
+    "scope": "Only ground part 35345253. The next three bands 35345273, 35345293, 35345333 and all tower masses stay generated. 2631944272 is a hidden overall outline. The flat top at y=4 closes the interface. The entrance canopy rises just beyond this on the outside only.",
+    "front": "Across West 42nd, x in metres toward Dyer, using 22.288 m mapped frontage and estimated 17.77 m podium corners. Top right anchor extrapolated. Anchors and comparisons [along, height, pixel x, pixel y]. After excluding both flanking shop footprints, checks use only visible door stiles (up to 5.7 px on the wall plane, not an independent depth check). The center support hides the middle joint.",
+    "anchors": [
+      [
+        0,
+        0,
+        142,
+        504
+      ],
+      [
+        22.288,
+        0,
+        635,
+        545
+      ],
+      [
+        0,
+        17.77,
+        181,
+        111
+      ],
+      [
+        22.288,
+        17.77,
+        635,
+        6
+      ]
+    ],
+    "checks": [
+      [
+        10.98,
+        0,
+        339,
+        524
+      ],
+      [
+        10.98,
+        2.32,
+        343,
+        458
+      ],
+      [
+        12.8,
+        2.32,
+        391,
+        458
+      ],
+      [
+        13.73,
+        0,
+        405,
+        527
+      ],
+      [
+        13.73,
+        2.32,
+        408,
+        457
+      ]
+    ],
+    "clearance": "An initial full-base reading conflicted with the retained city shop overlays. Existing frontage spans x=3.23\u201310.73 m and 14.58\u201322.04 m. Leave both clear. Restrict the entrance to x=10.84\u201314.46 m and model three door leaves, not four. Shorten the arch from the estimated 8 m span to x=8.65\u201315.05 m, keeping the ribs above those fascias. Narrow band and a few contrasting tiles stand in for the lower edge of the patterned wall."
+  },
+  "caveats": [
+    "Entrance study of 2012 conditions, not the full building. Address discrepancy: photo filename 440, entrance hood 420, city lot address 422. Upper generated podium ends at 14 map metres, below sampled 17.77 m. Retained tower stack and podium not fitted.",
+    "Hardware and depth estimated. Other storefronts remain generated and do not represent this photo or necessarily the same year. No new signage. Tile accents and canopy lamps simplified. Flanks and hidden returns schematic."
+  ]
+}

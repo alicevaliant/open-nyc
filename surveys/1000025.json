@@ -1,0 +1,225 @@
+{
+  "bin": 1000025,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 2780535222,
+  "ring": [
+    [
+      -1545,
+      2453
+    ],
+    [
+      -1546,
+      2538
+    ],
+    [
+      -1460,
+      2540
+    ],
+    [
+      -1456,
+      2456
+    ]
+  ],
+  "bbl": 1000100016,
+  "address": "90 Broad Street, Manhattan",
+  "identity": "The Commons annotations put No. 90 in the middle (annotation 7, original 2200 × 1600 rectangle x=723 y=484 w=407 h=855), between No. 80 at left and No. 104 at right. Their positions north and south along Broad Street identify a view east toward the west wall, not the principal Broad Street elevation. The central tower narrows in stages from ten bays to eight and six. City record for this ground ring: 90 Broad Street, 1930, 24 floors, 97.4 m overall.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:New_York_-_New_York_City_-_NARA_-_68145718_cutout.jpg",
+      "credit": "Unknown photographer, U.S. National Archives and Records Administration, NAID 68145718, local identifier 18-AA-90-50 (War Department, Army Air Forces)",
+      "date": "1936-03-10 to 1936-04-02",
+      "license": "Public domain in the United States (U.S. federal work; Commons PD-USGov-Military-Air Force)",
+      "sha256": "8b5b443ec65b2482507b4ed14d6e5d2022f85898cb51d52701767f520570408a",
+      "size": [
+        960,
+        698
+      ],
+      "observed": "Historic monochrome aerial. Ten columns of nearly square punched openings along the west podium. The center pair is closer together. Two equal flanking pairs stand in pale fields; a darker central six-window grid with light joints spans most of the visible zone. Some windows have much lighter upper portions. A modulated projecting cornice below narrower courses. Ten rows visible above a partly hidden row and foreground roof.",
+      "controlsPx": [
+        [
+          297,
+          403
+        ],
+        [
+          499,
+          418
+        ],
+        [
+          481,
+          607
+        ],
+        [
+          285,
+          591
+        ]
+      ],
+      "controlDescription": "West face, clockwise from NW corner at parapet. Bottom edge inferred at the foreground roof line, not ground. Plane scaled to 38.47 m wide, 63.68 to 23.9 m high. Checks are visible opening centers.",
+      "checksPx": [
+        [
+          315,
+          422
+        ],
+        [
+          334,
+          424
+        ],
+        [
+          353,
+          425
+        ],
+        [
+          372,
+          426
+        ],
+        [
+          391,
+          429
+        ],
+        [
+          404,
+          430
+        ],
+        [
+          423,
+          431
+        ],
+        [
+          443,
+          432
+        ],
+        [
+          462,
+          435
+        ],
+        [
+          481,
+          436
+        ],
+        [
+          313,
+          440
+        ],
+        [
+          310,
+          490
+        ],
+        [
+          303,
+          573
+        ],
+        [
+          377,
+          565
+        ],
+        [
+          467,
+          587
+        ]
+      ],
+      "checksXYm": [
+        [
+          3.45,
+          59.94
+        ],
+        [
+          7.15,
+          59.94
+        ],
+        [
+          10.9,
+          59.94
+        ],
+        [
+          14.55,
+          59.94
+        ],
+        [
+          18.2,
+          59.94
+        ],
+        [
+          20.72,
+          59.94
+        ],
+        [
+          24.4,
+          59.94
+        ],
+        [
+          28.1,
+          59.94
+        ],
+        [
+          31.76,
+          59.94
+        ],
+        [
+          35.38,
+          59.94
+        ],
+        [
+          3.45,
+          56.4
+        ],
+        [
+          3.45,
+          45.78
+        ],
+        [
+          3.45,
+          28.08
+        ],
+        [
+          18.2,
+          31.62
+        ],
+        [
+          35.38,
+          28.08
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "laser": "USGS NY_NewYorkCity EPT. Class 2 medians at 1–6 m: Broad 1.88 m (115), west 2.71 m (57). With Broad as datum, 216 class 1 returns 1 m or more inside the base and over 0.4 m clear of every upper outline give median ledge 61.52 m (median absolute deviation 0.05 m; 162 within half a metre). Upper roofs reach about 98 m and are excluded.",
+    "ledge": 61.52,
+    "parapet": 63.68,
+    "axes": [
+      3.45,
+      7.15,
+      10.9,
+      14.55,
+      18.2,
+      20.72,
+      24.4,
+      28.1,
+      31.76,
+      35.38
+    ],
+    "rowCenters": [
+      59.94,
+      56.4,
+      52.86,
+      49.32,
+      45.78,
+      42.24,
+      38.7,
+      35.16,
+      31.62,
+      28.08
+    ],
+    "aperture": [
+      1.56,
+      1.97
+    ],
+    "plate": "Relative to viewer grade −0.68 m, place the lower projecting band 0.03 m above the laser level, retaining the original 63 m map cap (63.68 m above grade) to meet the upper rings."
+  },
+  "caveats": [
+    "Historical west elevation only. The Commons date is a range in 1936, before the 1941–47 Army Air Forces creator interval in the archival description. Unknown photographer. Not evidence for current fenestration or color.",
+    "Approximate sill, glass division, depth and ornament. The foreground conceals the lower wall. Street elevations and lower levels use procedural windows. Later neighboring construction screens much of the north end.",
+    "Preserve all eleven upper rings. The measured ledges sit lower than the drawn roof. The laser datum anchors the outer cornice, not the hidden cap. No higher tiers fitted."
+  ]
+}

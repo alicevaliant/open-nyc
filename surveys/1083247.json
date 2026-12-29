@@ -1,0 +1,282 @@
+{
+  "bin": 1083247,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 14294301240,
+  "ring": [
+    [
+      2622,
+      -5210
+    ],
+    [
+      2635,
+      -5061
+    ],
+    [
+      2813,
+      -4963
+    ],
+    [
+      2834,
+      -5001
+    ],
+    [
+      2775,
+      -5033
+    ],
+    [
+      2771,
+      -5026
+    ],
+    [
+      2764,
+      -5030
+    ],
+    [
+      2760,
+      -5023
+    ],
+    [
+      2714,
+      -5049
+    ],
+    [
+      2718,
+      -5056
+    ],
+    [
+      2711,
+      -5060
+    ],
+    [
+      2715,
+      -5067
+    ],
+    [
+      2681,
+      -5085
+    ],
+    [
+      2707,
+      -5133
+    ],
+    [
+      2741,
+      -5114
+    ],
+    [
+      2745,
+      -5121
+    ],
+    [
+      2752,
+      -5117
+    ],
+    [
+      2756,
+      -5124
+    ],
+    [
+      2767,
+      -5118
+    ],
+    [
+      2769,
+      -5122
+    ],
+    [
+      2793,
+      -5108
+    ],
+    [
+      2791,
+      -5105
+    ],
+    [
+      2802,
+      -5099
+    ],
+    [
+      2798,
+      -5092
+    ],
+    [
+      2805,
+      -5088
+    ],
+    [
+      2801,
+      -5081
+    ],
+    [
+      2860,
+      -5048
+    ],
+    [
+      2881,
+      -5086
+    ],
+    [
+      2630,
+      -5225
+    ]
+  ],
+  "bbl": 1008707501,
+  "address": "117 East 14th Street, Manhattan",
+  "fit": {
+    "terrace": 27.595,
+    "first": 2.46,
+    "pitch": 3.693,
+    "rows": [
+      [
+        5.83,
+        7.81,
+        2.91
+      ],
+      [
+        9.72,
+        11.5,
+        2.91
+      ],
+      [
+        13.43,
+        15.17,
+        2.91
+      ],
+      [
+        17.15,
+        19.25,
+        2.91
+      ],
+      [
+        22.09,
+        24.2,
+        1.13
+      ],
+      [
+        24.74,
+        26.9,
+        1.13
+      ]
+    ],
+    "scope": "West and short chamfer above 3.30 m. First and pitch give metres along west edge from north to south, lower group axes midway between each pair of upper axes. Rows [sill, head, half-width].",
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. x along west face from left; d positive inland. Metres relative to class 2 sidewalk median.",
+    "ground": 13.535,
+    "grade": "270 class 2 returns with 0<x<67.693 and -6<d<-1; 10/50/90 percentiles 13.39/13.535/13.62 m.",
+    "roof": "Class 1 terrace x 4–49, d 5–10: 231 returns, 10/50/90 percentiles 27.545/27.595/27.665 m relative to grade. Hold out floor(x) mod 5 = 0. Other 186 median 27.605 m; test median absolute error 0.03 m, 45/45 within 0.5 m. Fitted terrace stops at d=10 and before the south stack; behind it retain 29 m map datum (29.68 above walk) for generated upper parts. Not a laser fit there: raised area x19–37 d12–21 median 28.525 m and south tower zone x60–66 d10–18 median 95.24 m.",
+    "photo": "Full preview, top left pixel origin. Homography using estimated grade and visible west parapet. Adjusted bottom sill 5.99 to 5.83 m against the right opening. Nine fitted controls [x,height,u,v] within 1.74 px on the wall plane; not holdout evidence or a depth fit.",
+    "world": [
+      [
+        0,
+        0
+      ],
+      [
+        67.69281003738406,
+        0
+      ],
+      [
+        67.69281003738406,
+        27.6
+      ],
+      [
+        0,
+        27.6
+      ]
+    ],
+    "pixels": [
+      [
+        161,
+        824
+      ],
+      [
+        753,
+        815
+      ],
+      [
+        742,
+        578
+      ],
+      [
+        171,
+        574
+      ]
+    ],
+    "checks": [
+      [
+        1.33,
+        26.9,
+        182,
+        581
+      ],
+      [
+        28.311,
+        26.9,
+        417.5,
+        582
+      ],
+      [
+        66.371,
+        24.74,
+        731,
+        601
+      ],
+      [
+        1.33,
+        24.2,
+        182,
+        604
+      ],
+      [
+        66.371,
+        22.09,
+        733,
+        624
+      ],
+      [
+        1.3965,
+        19.25,
+        179,
+        647
+      ],
+      [
+        66.3045,
+        17.15,
+        735,
+        666
+      ],
+      [
+        7.2165,
+        13.43,
+        232,
+        699
+      ],
+      [
+        66.3045,
+        5.83,
+        738,
+        764
+      ]
+    ]
+  },
+  "identity": "117 E 14 ST, BIN 1083247, BBL 1008707501. City footprint and map identify feature 14294301240; select the 29-vertex, grade-based outer podium only, not the separate quadrilateral with the same feature ID. The west face on Union Square East is the 67.693 m edge from [2622,-5210] to [2635,-5061]. The Commons description, camera location (about 115 m west in the city frame), four-tower silhouette and short chamfer at left identify this face.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Zeckendorf_quad_towers_jeh.JPG",
+      "credit": "Jim.henderson, Wikimedia Commons",
+      "date": "2008-06-01",
+      "license": "Public domain (released by author)",
+      "size": [
+        960,
+        801
+      ],
+      "sha256": "dd3da9e332dcfe7932465d2889b0acc03c364e05a5f8c3b2516936722c5532a6",
+      "observed": "Looking east across Union Square. Red-brown brick west podium below four stepped towers. Two upper rows of 18 dark rectangular window groups with narrow lower divisions, continuing around a short left chamfer with two groups per row. Below: much wider strip lights with shallow trapezoidal tops, then plain horizontal groups. Roof rail visible on left. A truck, trees, poles and signs obscure most lower and central bays."
+    }
+  ],
+  "caveats": [
+    "Partial west elevation and north chamfer, not a study of the four towers. Keep the courtyard, other ground parts and all raised stacks generated. The 105 m outer envelope is a hidden map record. No sign or shop geometry authored. The original six street-facing base layouts and all 29 map wall endpoints and fitted bay codes are retained.",
+    "The clear upper rows and the visible ends of the lower rows constrain pitch and height. Lower central openings behind trees, lower chamfer rows and rail extent are interpolated, not individually observed. Relief, sash divisions, brick tone and roof step line are approximate. Ground corners hidden; original grade used in model. The 2008 image is not a current condition survey. The 1988 property year and 2022 exterior record are not photograph dates."
+  ]
+}

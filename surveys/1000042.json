@@ -1,0 +1,168 @@
+{
+  "bin": 1000042,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 10022051372,
+  "ring": [
+    [
+      -1769,
+      2335
+    ],
+    [
+      -1897,
+      2333
+    ],
+    [
+      -1897,
+      2337
+    ],
+    [
+      -1901,
+      2336
+    ],
+    [
+      -1906,
+      2369
+    ],
+    [
+      -1904,
+      2370
+    ],
+    [
+      -1923,
+      2497
+    ],
+    [
+      -1925,
+      2497
+    ],
+    [
+      -1929,
+      2529
+    ],
+    [
+      -1877,
+      2531
+    ],
+    [
+      -1876,
+      2523
+    ],
+    [
+      -1876,
+      2496
+    ],
+    [
+      -1860,
+      2397
+    ],
+    [
+      -1813,
+      2398
+    ],
+    [
+      -1798,
+      2498
+    ],
+    [
+      -1798,
+      2533
+    ],
+    [
+      -1740,
+      2534
+    ],
+    [
+      -1744,
+      2501
+    ],
+    [
+      -1747,
+      2501
+    ],
+    [
+      -1763,
+      2372
+    ],
+    [
+      -1760,
+      2371
+    ],
+    [
+      -1764,
+      2338
+    ],
+    [
+      -1769,
+      2338
+    ]
+  ],
+  "bbl": 1000120001,
+  "address": "1 Bowling Green, Manhattan",
+  "identity": "Alexander Hamilton U.S. Custom House. The credited northwest photograph looks across the north entrance (at left, monument and stair) to the longer angled western return. These join at the west end of the 57.94 m Bowling Green edge of the city-matched U-shaped shell. Feature 36957530 is a hidden envelope; the courtyard, south connector and equipment are separate parts.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Alexander_Hamilton_U.S._Custom_House_(51520726607).jpg",
+      "sha256": "a94b795c6aba9bb9de3edf8d2f8d4e106d171b95adf2cfe8e7468447543bba21",
+      "credit": "ajay_suresh, via Flickr and Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "date": "2021-09-26",
+      "size": [
+        960,
+        600
+      ],
+      "observed": "Rusticated plinth and steps with stone sculpture groups. Broad central round arch, three pedimented windows to either side, two more ranks between giant round shafts, paired columns at ends and flanking entry. Carved frieze, deep bracketed cornice, sculptural attic, crest, green roof trim. Longer west order with narrower intercolumniations."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8; metres x west on north face, d south. Viewer sidewalk −0.68. Class 2 north grade median from 156 points 0<x<57.94 and −6<d<−1 (IQR 5.435–5.735). West sidewalk medians drop from 0.76 to 1.56 m below this datum; scene flattens that fall.",
+    "ground": 5.595,
+    "cornice": 26.205,
+    "attic": 32.435,
+    "ridge": 38.025,
+    "validation": "North face classes 1 and 17. [x0,x1,d0,d1,train,test,level,median absolute error,within 0.5]. Hold out floor(2d) mod 5 = 0; use x instead of d for thin cornice strip, filtering y > 20 there. Median of remainder. Mixed middle strip contains some higher trim.",
+    "zones": [
+      [
+        5,
+        52,
+        0.1,
+        2,
+        148,
+        28,
+        26.205,
+        0.075,
+        28
+      ],
+      [
+        5,
+        52,
+        3.75,
+        5.2,
+        185,
+        39,
+        32.435,
+        0.17,
+        25
+      ],
+      [
+        5,
+        52,
+        8,
+        13,
+        445,
+        111,
+        38.025,
+        0.05,
+        109
+      ]
+    ],
+    "steps": "Medians in 1 m strips x 24–34, heights −1 to 8 m, centers d −6.5 / −5.5 / −4.5 / −3.5 / −2.5 / −1.5 / −0.5: 0.29, 0.69, 1.09, 1.17, 1.42, 1.87, 2.24. Two runs with intermediate landing inferred.",
+    "photo": "North plane perspective check using [48,309] [420,156] [420,556] [53,539] for cornice and base. Projecting a 57.94 m span yields right pediment window heads near x 255, 298 and 347 vs roughly 246, 293 and 337 read in the oblique preview. Regularized spacing; supports and wall are not coplanar. West side rhythm inferred from visible receding bays."
+  },
+  "caveats": [
+    "North elevation study and simplified west return only. Sculpture groups and crest are abstract masses, not figures; railings, carving and dormers reduced. Entrance depth, window widths and details behind columns are estimates.",
+    "Only north roof strip follows surveyed rise to 38 m. Otherwise the roof stays at viewer y=29 to meet nine retained rooftop parts at y=29–33, despite returns near 38–43 m in that area. Rear, courtyard and opposite wing remain schematic; central oval and south connector are separate map parts."
+  ]
+}

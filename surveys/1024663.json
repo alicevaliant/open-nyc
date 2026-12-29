@@ -1,0 +1,98 @@
+{
+  "bin": 1024663,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 2930018912,
+  "ring": [
+    [
+      2986,
+      -10415
+    ],
+    [
+      2938,
+      -10441
+    ],
+    [
+      2909,
+      -10387
+    ],
+    [
+      2956,
+      -10360
+    ]
+  ],
+  "bbl": "1010130042",
+  "address": "221 West 41st Street, Manhattan",
+  "identity": "City record 1024663 (BBL 1010130042) names the Candler Building, 221 W 41 ST. The nominated broad ground part faces West 42nd Street, not the 41st Street address of the through lot. The Commons title and name on the belt agree with the record. Its approximately 40.75611, −73.98833 object location is on this block. The three central bays under a raised center flanked by low shoulders match the 42nd Street shaft and the center projection of its retained upper part. The 41st Street wing is only about 8 m wide.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Candler-building.jpg",
+      "sha256": "67be5f7444a126d866f0a3d74499ba085418570f815a0333eff4d0a01f340e49",
+      "credit": "Americasroof at English Wikipedia",
+      "date": "2008-10-07",
+      "license": "CC BY-SA 3.0 Unported (https://creativecommons.org/licenses/by-sa/3.0/)",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Looking up the pale masonry front: three large sub-divided arches, narrow ornament band and six small openings in pairs. Three dark vertical window strips, each split by a mullion, culminate in round heads. Isolated windows in both outer piers; pediments on the lowest visible pair. A belt and two grouped window tiers precede the shoulder cornice. Ground cut off and partly hidden."
+    }
+  ],
+  "fit": {
+    "planePx": [
+      [
+        144,
+        27
+      ],
+      [
+        319,
+        27
+      ],
+      [
+        604,
+        754
+      ],
+      [
+        24,
+        794
+      ]
+    ],
+    "front": "Approximate frontal rectification to 24.71 × 80.8 m. Left and right outer window axes give a vertical vanishing point near (195, −289); foot extrapolated past crop. Paired side window checks (41,40; 188,185; 461,447 px from top) yield heights (76.0,76.3), (42.4,42.4), (14.8,14.9) m. Side rows and dark shaft lights regularized across width; belt under the little arches at 13.5 m.",
+    "axes": [
+      7.72,
+      12.38,
+      17.04
+    ],
+    "sideRows": [
+      6.48,
+      10.82,
+      14.82,
+      19.02,
+      22.84,
+      26.91,
+      31.01,
+      34.84,
+      38.77,
+      42.37,
+      46.25,
+      49.85,
+      53.81,
+      57.57,
+      61.06,
+      64.91,
+      69.55,
+      72.52,
+      76.08
+    ],
+    "shoulder": 80.01,
+    "parapet": 80.74,
+    "lidar": "USGS NYC EPT. Relative to 15.78 m median of 75 class 2 points 1–6 m out (p10–90 15.66–15.95). Corner strips x1.6–4.4 or 20.4–23, d1.5–5.8 or 23–27: 20 class 1 points between 78 and 82 m median 80.01, median absolute deviation 0.03; six near 93.2 m excluded at upper stack edge. Seven front returns above 75 m (d0–1.25, x2–23) at 80.67–80.76. Center x6–18, d5–21 instead has 89 high returns median 101.76 m, in the detached map crown.",
+    "reprojection": "Forward project adjusted wall controls in the 500 × 667 preview. Left/right outer lights at height 42.37: (148,188), (353,185) vs readings (146,188), (353,185); lower central arch top (289,498) vs (284,500), high arch (238,77) vs (240,77). Approximate fit checks, not independent validation."
+  },
+  "caveats": [
+    "Source date from EXIF, October 2008 on Commons. Fitted only the 42nd Street front above the obscured ground. No lettering or tenant details. Recesses, relief, band depths and hidden areas inferred. Plain sides and rear.",
+    "Retain 4 m projection, 60 m south wing, 82–92 m and 92–104 m upper parts. The 5 m hidden lot outline is not a roof. A short joint above the measured shoulders meets the raised map footprint at 82 m world elevation; upper storeys and crown not reconstructed."
+  ]
+}

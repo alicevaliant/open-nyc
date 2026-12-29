@@ -1,0 +1,79 @@
+{
+  "bin": 1048902,
+  "tile": [
+    4826,
+    6155
+  ],
+  "feature": 2488781160,
+  "ring": [
+    [
+      9897,
+      -16433
+    ],
+    [
+      9873,
+      -16446
+    ],
+    [
+      9864,
+      -16442
+    ],
+    [
+      9836,
+      -16389
+    ],
+    [
+      9868,
+      -16371
+    ],
+    [
+      9896,
+      -16424
+    ]
+  ],
+  "bbl": 1015350033,
+  "address": "232 East 90th Street, Manhattan",
+  "identity": "232 E 90 ST city record for the 90th Street church, matched to central nave feature 2488781160, including the distinctive stepped parapet and pitched roof in the returns. Exact buffered duplicate 2646223290 on 4826/6156 kept only in Geometry. Wider envelope 2669157592 is hide_3d.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Our_Lady_of_Good_Counsel_Church,_90th_Street_between_2nd_and_3rd_Avenue,_Yorkville,_Manhattan.jpg",
+      "credit": "Deansfa, Wikimedia Commons",
+      "date": "2021-01-22",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "921aaa830811dd1194476a2300c425366a371053f12d9ae1064bbfb11c6b4073",
+      "observed": "Oblique 90th Street front of Our Lady of Good Counsel. A stepped central gable with cross rises behind a steep hood and roundel. Five lights under branched tracery, interrupted lower edge at porch peak. Two groups of three slender lights, a floral frieze and three pointed openings in the projecting lower front. Towers, large flanking arches and stairs extend outside the nominated central part.",
+      "reading": "Approximate planar rectification from envelope ends, cornice and stepped crest levels. Nominated 12.35 m face projected with corners at 27.8 m and estimated grade. Corrected main light center toward x=6.26 and arch crown to 18.51 m after reading (219,242) at x=6.45 and 18.53 m. Belt check at (169,385),(247,365): 10.11 and 10.15 m. Porch observed outer crown points (172,506),(196,506),(220,509); projects off wall plane. Packed main aperture projects at (216.9,243.3) at its peak. Portal height revised to 2.75 m and estimated projection reduced 1.08→0.56 m. With centered principal point and approximate 602 px focal length from the plane vanishing points this shifts projected crowns from x=161,185,212 to 169,194,220 at y≈507. A consistency check, not independent depth measurement.",
+      "corners": [
+        [
+          164.6,
+          158.05
+        ],
+        [
+          294.17,
+          68.43
+        ],
+        [
+          291.54,
+          569.78
+        ],
+        [
+          131.76,
+          555.58
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8, metres; x west from front-left corner of nave, d inward from 90th.",
+    "ground": 17.05,
+    "grade": "Median of 55 class 2 points in 0<x<12.35 and −5<d<−1; 16.69–17.44, flattened.",
+    "ridge": 22.733,
+    "slope": 0.4482,
+    "validation": "Classes 1,17; −0.75<x<13.7, 2<d<30, 18<h<24 above grade. Least squares h = ridge − slope × abs(x−6.12). Holding out floor(2d) mod 5 = 0 leaves 880 to fit; median absolute error 0.052 m, 209/209 within 0.5 m. Tests selected roof surface only. High front returns at d<1.15 cluster near 22.7, 24.0 and 25.6 m; highest central pair 27.80, 27.81 m."
+  },
+  "caveats": "Central nave and porch only, not the whole church. Wings and towers outside this part omitted; no reconstruction of flanking side arches or stairs. Side fields left simple. Plane fit is approximate (projecting ornament, branches, car and fence); depths, tracery, crosses, relief, masonry and glass are interpretations. Roof interior fitted separately from stepped front. No inscriptions, gate details or sculpture claimed."
+}

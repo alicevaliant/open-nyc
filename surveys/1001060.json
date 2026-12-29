@@ -1,0 +1,158 @@
+{
+  "bin": 1001060,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 3750714592,
+  "ring": [
+    [
+      -2019,
+      1153
+    ],
+    [
+      -2036,
+      1208
+    ],
+    [
+      -2016,
+      1214
+    ],
+    [
+      -2021,
+      1233
+    ],
+    [
+      -1985,
+      1244
+    ],
+    [
+      -1990,
+      1262
+    ],
+    [
+      -1954,
+      1273
+    ],
+    [
+      -1950,
+      1259
+    ],
+    [
+      -1943,
+      1261
+    ],
+    [
+      -1928,
+      1211
+    ],
+    [
+      -1954,
+      1203
+    ],
+    [
+      -1961,
+      1229
+    ],
+    [
+      -1997,
+      1217
+    ],
+    [
+      -1981,
+      1165
+    ]
+  ],
+  "bbl": 1000550014,
+  "address": "75 West Street, Manhattan",
+  "identity": "75 West Street is the west frontage of the through parcel recorded at 110 Washington Street (BBL 1000550014, BIN 1001060). Tile 4823/6160 puts the shorter return along Carlisle Street, with separate low wings on both sides of the West face and a smaller inset upper block. This matches the view looking across the corner: six lights on the shorter face above the near wing, eight over the broad stone base, and a central setback above. The Commons object position is approximate, not the camera.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Ny-evening-post-75-west.jpg",
+      "credit": "Americasroof (visibility adjustments by Beyond My Ken, 2017-04-04)",
+      "date": "2009-04-03",
+      "license": "CC BY 3.0 https://creativecommons.org/licenses/by/3.0/",
+      "size": [
+        330,
+        641
+      ],
+      "sha256": "c35c1d64102d8dafc2d972952d3f452520b32ff58a04e932ddf3f6870a98fe35",
+      "observed": "Five tall openings cut into pale stone between the shorter wings. Broader central bay with upper divisions and a warm dark panel; lower center obscured by truck. Deep jamb shadows, thin corbel line under alternating stone and dark slots. Shaft: eight columns of divided windows with narrow outer lights, about twelve rows above the belt and below the first major setback. Vertical ribs and pale crenellated accents near the shoulder. On the darker left return, six upper stacks above the wing."
+    }
+  ],
+  "fit": {
+    "roof": 54.32,
+    "west": [
+      1.76,
+      5.41,
+      8.68,
+      11.53,
+      14.18,
+      17.18,
+      20.94,
+      24.32
+    ],
+    "returnAxes": [
+      2.36,
+      5.29,
+      8.04,
+      10.81,
+      13.27,
+      15.94
+    ],
+    "sills": [
+      10.84,
+      14.8,
+      18.44,
+      22.08,
+      25.65,
+      29.27,
+      32.8,
+      36.28,
+      39.78,
+      43.25,
+      46.8,
+      50.28
+    ],
+    "corners": [
+      [
+        153,
+        75
+      ],
+      [
+        261,
+        190
+      ],
+      [
+        300,
+        627
+      ],
+      [
+        151,
+        642
+      ]
+    ],
+    "returnControls": [
+      [
+        30,
+        142
+      ],
+      [
+        153,
+        75
+      ],
+      [
+        150,
+        275
+      ],
+      [
+        10,
+        307
+      ]
+    ],
+    "projection": "330 × 641 adjusted Commons preview, pixels from upper left. West 26.05 m wide, 54.3 m terrace to estimated foot, clockwise from upper left. Shifted the foot to the right and raised the far control from the cropped cars to reduce shaft drift. Five-bay base head checks at x5.41, 13 and 20.94, y8.05 project (189,528), (234,534), (272,540) vs (190,529), (235,535), (272,539). Return rectified separately, 18.04 m wide at 54.3 to 29.4 m. Axes averaged through the foreshortening.",
+    "grade": "USGS NY_NewYorkCity EPT levels 0–8. Class 2 within frontage 1–7 m out n=60, median 2.00 m (10–90% 1.87–2.08). Flat model grade.",
+    "laser": "Exclude all positive-base map footprints from the nominated polygon for shoulder estimates. Class 1 relative to local grade: x0.5–3.5, depth 2–16 m, n=49 median 54.38 m (10–90% 54.17–55.14); x23–25, depth 2–9 m, n=23 median 54.29 (54.13–61.88). Interior under upper parts, n=1326, median 64.17 m with 90th percentile 73.45: not the terrace. Left/right flanking lower roofs, depth 1–8 m at x−4.7 to −0.4 and x26.7–34.3, medians 29.39 and 29.43 m (n=35,79), not the generated 26 m."
+  },
+  "caveats": "Only map part 3750714592. West central front and upper Carlisle return fitted; tower and lower wings remain generated, including the map’s 26 m wing heights. Bring nominal 52 m slab to measured terrace level, overlapping the inset upper part at its 51 m base. Other elevations plain. Hidden threshold and doors inferred, masonry details simplified, no signs or tenants. Photo date is 2009, not the 2017 file revision or a present-day verification."
+}

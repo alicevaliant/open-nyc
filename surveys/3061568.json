@@ -1,0 +1,211 @@
+{
+  "bin": 3061568,
+  "tile": [
+    4826,
+    6159
+  ],
+  "feature": 2797679400,
+  "ring": [
+    [
+      9402,
+      -1395
+    ],
+    [
+      9385,
+      -1374
+    ],
+    [
+      9393,
+      -1367
+    ],
+    [
+      9387,
+      -1361
+    ],
+    [
+      9393,
+      -1356
+    ],
+    [
+      9392,
+      -1355
+    ],
+    [
+      9415,
+      -1336
+    ],
+    [
+      9416,
+      -1338
+    ],
+    [
+      9422,
+      -1333
+    ],
+    [
+      9423,
+      -1335
+    ],
+    [
+      9428,
+      -1334
+    ],
+    [
+      9450,
+      -1361
+    ],
+    [
+      9447,
+      -1365
+    ],
+    [
+      9450,
+      -1367
+    ],
+    [
+      9444,
+      -1372
+    ],
+    [
+      9445,
+      -1373
+    ],
+    [
+      9422,
+      -1392
+    ],
+    [
+      9421,
+      -1390
+    ],
+    [
+      9415,
+      -1395
+    ],
+    [
+      9410,
+      -1389
+    ]
+  ],
+  "bbl": 3022920001,
+  "address": "Driggs Avenue at North 12th Street, Brooklyn",
+  "identity": "Russian Orthodox Cathedral of the Transfiguration of Our Lord. The city record has no street number. This lot abuts the intersection on tile 4826/6159. The Commons camera projects to local x 35.7 m, 16.6 m out from the front, showing the Driggs entrance and the return to its right. The cross plan, four corner turrets and much higher central roof agree with the lasers and separate map drum.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:RO_Transfig_Cathedral_Greenpoint_jeh.JPG",
+      "credit": "Jim.henderson",
+      "date": "2007-10-02",
+      "license": "Public domain (author release)",
+      "sha256": "ef491569ab9377b304ca7f4d1487634b9413dae385a1ca5be237cbb3cb649c55",
+      "size": [
+        500,
+        630
+      ],
+      "observed": "Oblique view looking east. Three doors above stairs beneath a single tall gridded lunette. Pale yellow brick, layered pale cornices and white recessed panels. Right return has paired levels of narrow arched openings. A second monumental round-headed window rises under a transverse pediment, with its foot hidden by foliage. Four small drums with dark copper caps and crosses surround a much larger central dome.",
+      "controlsXYuv": [
+        [
+          0,
+          0,
+          66,
+          550
+        ],
+        [
+          12.228,
+          0,
+          157,
+          560
+        ],
+        [
+          0,
+          14.4,
+          60,
+          321
+        ],
+        [
+          12.228,
+          14.4,
+          158,
+          287
+        ],
+        [
+          6.3,
+          17.2,
+          105,
+          249
+        ],
+        [
+          6.3,
+          1.5,
+          116,
+          526
+        ]
+      ],
+      "frontToPixels": [
+        5.4908271,
+        -0.901259217,
+        68.0806281,
+        -5.94654195,
+        -17.7008654,
+        549.086943,
+        -0.0120211501,
+        -0.0055651479
+      ],
+      "checkXYuv": [
+        [
+          3.8,
+          7.4,
+          92,
+          434
+        ],
+        [
+          9.56,
+          7.4,
+          137,
+          426
+        ],
+        [
+          6.68,
+          13.85,
+          115,
+          313
+        ],
+        [
+          4.63,
+          5.01,
+          100,
+          470
+        ],
+        [
+          6.68,
+          5.15,
+          115,
+          469
+        ],
+        [
+          8.73,
+          5.01,
+          132,
+          473
+        ],
+        [
+          6.68,
+          1.68,
+          116,
+          527
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "lidar": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NY_NewYorkCity/",
+    "grade": "Class-2 median 2.49 m, n=52 in the 0.1–7 m strip outside the 12.228 m frontage. Grade in the scene −0.68 m.",
+    "roof": "In the front frame, fit h = ridge − slope × |coordinate − centre| by robust least squares. Class 1 restricted to 14–17.9 m to isolate roof slopes. Front arm (x 0.2–12, depth 1–8 m): 72 returns, ridge 17.20 at x 6.38, slope 0.456, median absolute residual 0.128 m. Transverse (depth 8–20 m, x −4.4 to 0.1 and 12.7 to 16.8): 77 returns, ridge 17.15 at depth 14.47, slope 0.377, median residual magnitude 0.145 m. Both in sample. Corner clusters above 18 m in 2.2 m circles near (−1.6 or 13.9, 6.8 or 22.3) have medians 21.85–22.10 m, three with tips 26.3–26.8 m. The high central returns are excluded from this ground part.",
+    "front": "Front wall only. Approximate plane homography from [metres x,y; pixels u,v] eave, apex and estimated grade/landing. Repositioned group right from x 6.25 toward the measured opening marks at x ≈7.0. Seven aperture and landing comparisons, not independent holdouts.",
+    "windowAxis": 6.68
+  },
+  "caveats": [
+    "Photo dated by EXIF and description, uploaded 20 September 2008. Camera location and foreshortened panel corners are approximate. Step count and run, fine divisions, door leaves and cap profiles inferred.",
+    "Only the Driggs entrance and visible upper return are photo-fitted. Lower return partly hidden by foliage. Opposite window, tower profiles and secondary arches repeated by analogy; rear and roof junctions simplified.",
+    "The large central dome and cross are not reconstructed: separate generated upper feature 3339311552 is unchanged. The crossing below is continued up to its map base; only the four small corner towers belong to this mesh."
+  ]
+}

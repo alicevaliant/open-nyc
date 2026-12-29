@@ -1,0 +1,257 @@
+{
+  "bin": 1079216,
+  "tile": [
+    4823,
+    6159
+  ],
+  "feature": 1094581250,
+  "ring": [
+    [
+      -280,
+      17
+    ],
+    [
+      -250,
+      36
+    ],
+    [
+      -231,
+      4
+    ],
+    [
+      -209,
+      18
+    ],
+    [
+      -228,
+      50
+    ],
+    [
+      -210,
+      61
+    ],
+    [
+      -157,
+      -24
+    ],
+    [
+      -178,
+      -37
+    ],
+    [
+      -193,
+      -11
+    ],
+    [
+      -214,
+      -23
+    ],
+    [
+      -199,
+      -49
+    ],
+    [
+      -227,
+      -67
+    ]
+  ],
+  "bbl": "1001537501",
+  "address": "49 Chambers Street, Manhattan",
+  "fit": {
+    "rows": [
+      [
+        12.82,
+        14.62
+      ],
+      [
+        16.02,
+        18.18
+      ],
+      [
+        19.33,
+        21.41
+      ],
+      [
+        22.72,
+        24.78
+      ],
+      [
+        26.15,
+        28.27
+      ],
+      [
+        29.51,
+        31.67
+      ],
+      [
+        32.91,
+        35.14
+      ],
+      [
+        36.61,
+        38.76
+      ],
+      [
+        40.28,
+        42.47
+      ],
+      [
+        44.03,
+        46.31
+      ],
+      [
+        47.52,
+        49.68
+      ],
+      [
+        52.08,
+        54.86
+      ]
+    ],
+    "ground": "USGS NY_NewYorkCity EPT: class 2 median elevation 11.80 m, 70 points x=0–37 m along front from left and 0.3–5 m outward. Modeled heights above local deck −0.68 m.",
+    "roofCheck": "Class 1, d inward normal to the western frontage. At x=6–31, d=18–27 m the 63.4 m deck gives median absolute residual 0.09 m (377 points). Two high roof boxes at d=9–15, x=2–6 and 32–36 fit 71.2 m; median absolute residuals 0.075 and 0.07 m (24 and 38 points). Footprints approximate, other rooftop equipment and raised edges omitted. In-sample checks only.",
+    "alignment": "Independent planar fits for each wing, using nominal 63.4 m top line and 0 m sidewalk. Anchors in pixels, clockwise from upper left; paving and edges partly extrapolated. Bay axes adjusted to 0.245, 0.50 and 0.755 of each map wing. Projected centers at heights 7.31, 17.10 and 48.60 m checked left to right against 9 approximate marks per wing. The horizontal scale differs between wings. Rows give lower and upper window heights between base and crown.",
+    "projection": [
+      {
+        "anchors": [
+          [
+            31,
+            65
+          ],
+          [
+            131,
+            65
+          ],
+          [
+            126,
+            601
+          ],
+          [
+            -5,
+            601
+          ]
+        ],
+        "checkedCenters": [
+          [
+            32,
+            529
+          ],
+          [
+            64,
+            529
+          ],
+          [
+            95,
+            529
+          ],
+          [
+            38,
+            429
+          ],
+          [
+            68,
+            429
+          ],
+          [
+            98,
+            429
+          ],
+          [
+            49,
+            168
+          ],
+          [
+            77,
+            168
+          ],
+          [
+            106,
+            168
+          ]
+        ],
+        "maxErrorPx": 6.2
+      },
+      {
+        "anchors": [
+          [
+            209,
+            65
+          ],
+          [
+            309,
+            65
+          ],
+          [
+            331,
+            601
+          ],
+          [
+            206,
+            601
+          ]
+        ],
+        "checkedCenters": [
+          [
+            235,
+            529
+          ],
+          [
+            266,
+            529
+          ],
+          [
+            297,
+            529
+          ],
+          [
+            234,
+            429
+          ],
+          [
+            265,
+            429
+          ],
+          [
+            296,
+            429
+          ],
+          [
+            232,
+            168
+          ],
+          [
+            261,
+            168
+          ],
+          [
+            290,
+            168
+          ]
+        ],
+        "maxErrorPx": 3.3
+      }
+    ]
+  },
+  "identity": "NYC footprint matcher: 49 Chambers Street, 1910, 15 floors, 64.9 m. The mapped OSM outline (way 157880278) names the same building as the photograph. The south notch is on Chambers Street, 12.34 m from the mapped street axis at the western end. The tall twin fronts with a deep court and low center in the image agree with the H plan and scan, but not its precise proportions.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Emigrant_Industrial_Savings_Bank_001_002_003_combined.JPG",
+      "credit": "Gryffindor, panorama by Fpo",
+      "date": "2009-03-06",
+      "license": "CC BY-SA 3.0",
+      "sha256": "17d16ffa087a8d8e69c94f31f0217c21f651eb497573385aafbee72f9bdbd1a5",
+      "size": [
+        330,
+        643
+      ],
+      "observed": "Stitched front view. Three tall gridded lower lights separated by banded columns on each flank. Dentils, short second-story windows, then three shafts of paired sash on both wings. Deep upper cornices, roundels and broken pediment silhouettes. Bowed window groups inside the recessed court. Low center doorway and crest outside the replacement polygon. Left lower corner behind scaffolding."
+    }
+  ],
+  "caveats": [
+    "The panorama description dates capture to 6 March 2009 and assembly to 24 April 2010. Original upload notes give 2010. Later alterations not surveyed.",
+    "A partial fit to the two Chambers Street ends of the tall H only. Photograph shows nearly equal widths; mapped frontage is 16.07 and 9.55 m. Laser samples at x=25–27, d=1–14 m include 47 high returns where the map still shows court. Retain the exact asymmetric map cut and fit each end separately rather than widen over a different part.",
+    "The two 12 m cross-pieces, including central entrance, stay generated; the outer hidden polygon is not a solid. Lower central returns near 14.45 m are not used to lift the center. Buffered tile 4823,6160 retains a 68 m copy, so the measured deck and parts of the crown silhouette are masked.",
+    "Simple bowed returns inferred from the court view. Depth, small sculpture, color, edges of roof boxes and hidden openings approximate. Rear and outer walls plain.",
+    "The two lower screens stop 4.5 m above sidewalk to leave existing shopfronts and awnings intact. No storefront or entrance reconstruction."
+  ]
+}

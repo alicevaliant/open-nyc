@@ -1,0 +1,69 @@
+{
+  "bin": 3002108,
+  "tile": [
+    4824,
+    6161
+  ],
+  "feature": 2418331352,
+  "ring": [
+    [
+      2481,
+      4991
+    ],
+    [
+      2403,
+      4962
+    ],
+    [
+      2387,
+      5005
+    ],
+    [
+      2418,
+      5016
+    ],
+    [
+      2412,
+      5033
+    ],
+    [
+      2459,
+      5050
+    ]
+  ],
+  "bbl": "3002500044",
+  "address": "16 Court Street, Brooklyn",
+  "identity": "The Commons view names the building, looks southwest from beyond Court and Montague and shows a short east side and longer north side. The geotag, side lengths, L-plan city lot and stepped scan agree with the single matched map feature for 16 Court Street. The taller dark structure to the left is outside this fit.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Montague-court_J21_jeh.JPG",
+      "sha256": "dbf02bb0c69395148396e4c9e324263071f447331b1dfde73f83c4ee6ddf0d1c",
+      "credit": "Jim Henderson (Wikis Take Manhattan)",
+      "date": "2008-10-04",
+      "license": "Public domain (author release); also tagged CC BY-SA 3.0 Unported",
+      "size": [
+        500,
+        819
+      ],
+      "observed": "Southwest-looking view with the Court Street elevation to the left and Montague Street to the right. A pale lower band with columns, darker relief spandrels, tan masonry with seven paired axes on the broad front and five pairs on the short return. Twelve visible courses of pairs beneath a narrow arched attic. Recessed corner, another six tiers, then a narrower shaft with single lights flanking three double axes on Montague and four broad openings across Court. Crowning bracket course and dark raised roof block. Trees hide lower right detail; base below the pale column heads is cropped."
+    }
+  ],
+  "fit": {
+    "frame": "Origin at Court and Montague. x west along Montague; d south along Court. Heights relative to a flat sidewalk in metres.",
+    "ground": "USGS NY_NewYorkCity EPT. Class 2 ground 1–6 m off Court, over the 28.5 m edge: 37 returns, median 20.55 m (5–95% 20.37–20.67). No equivalent class 2 sample off Montague. Building deck −0.68; viewpoint on lower paving across intersection.",
+    "roofCheck": "Hold out 1 m squares where (floor(x)+floor(d)) mod 5 = 0. Median levels relative to Court walk. x and d bounds: level, train/test, median absolute error and test count within 0.5 m. East shoulder 1.7–5.1,5.5–24: 62.51,135/38,0.06,35. North 8–30,1.5–3.8: 63.70,140/43,0.06,38. West shoulder 33–36.7,8–17: 89.23,25/6,0.15,4. Crown centre 11.5–26.5,10–17.5: 137.52,111/33,0.27,22. Last two mixed/sparse, not clean planes. Cross-sections indicate parapet near 65.3, middle stage starting d≈4.4, upper shaft x≈7.2–31.2 at d≈6.5 and terminating near 127–131. Narrower top on x≈10–28. Small returns to 146 m omitted.",
+    "roof": [
+      62.51,
+      63.7,
+      89.23,
+      127.35,
+      137.52
+    ],
+    "photoCheck": "Pinhole estimate in 500×819 preview, top-left pixels. Nine controls from shoulder, upper cornice and cap with a soft position constraint from the Commons camera coordinates (x −54.94,d −77.43). Estimated x −54.19,d −75.02,h 1.7, focal 901.8 px, optical centre (250,406.56), 38.82° toward west from local d, up 31.11°, roll −0.43°. Rectified planes separately. Adjusted middle cornice from 90 to 91.6 m and upper from 130.8 to 128.8: corner projections (235,236), (228,76) vs marks (235,234), (232,73). Cap still low in projection by about 8 px. Pale band h17.5 projects (203,761) vs (200,760). Window checks at (x,d,h): (2.1,0,58.5) projects (224,405) vs (224,406); (0,4,58.5) (191,413) vs (191,413). Lower paired rows regularized to a 3.33 m pitch; shoulder and crown grids read separately."
+  },
+  "caveats": [
+    "The street entrance and most of the podium are below frame. Lower grids continue the visible column rhythm by inference, without asserting a door or tenant. No fit of rear or party walls.",
+    "Upper setbacks, reveal depth and carved brackets simplified. Roof perimeter and equipment uncertain; map height 137 m and city record 136.5 m are overall levels, not podium heights. The 2008 image predates the laser survey.",
+    "The Commons description includes a CC BY-SA 3.0 event template; the separate Licensing section has an explicit public domain release from the author."
+  ]
+}

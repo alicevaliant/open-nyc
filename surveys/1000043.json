@@ -1,0 +1,180 @@
+{
+  "bin": 1000043,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 2780535242,
+  "ring": [
+    [
+      -2023,
+      2233
+    ],
+    [
+      -1927,
+      2259
+    ],
+    [
+      -1916,
+      2255
+    ],
+    [
+      -1899,
+      2200
+    ],
+    [
+      -1941,
+      2185
+    ],
+    [
+      -1946,
+      2203
+    ],
+    [
+      -1939,
+      2205
+    ],
+    [
+      -1943,
+      2220
+    ],
+    [
+      -1967,
+      2213
+    ],
+    [
+      -1963,
+      2201
+    ],
+    [
+      -1983,
+      2195
+    ],
+    [
+      -1981,
+      2190
+    ],
+    [
+      -1977,
+      2191
+    ],
+    [
+      -1973,
+      2177
+    ],
+    [
+      -2009,
+      2166
+    ],
+    [
+      -2028,
+      2224
+    ]
+  ],
+  "bbl": "1000130001",
+  "address": "1 Broadway, Manhattan",
+  "identity": "City address and Commons title identify 1 Broadway. The west and south edges of the map polygon meet Greenwich Street and Battery Place across a 4.66 m chamfer. Looking northeast, the six-bay 27.62 m return is on the left and nine-bay 45.01 m frontage on the right; the narrower Broadway frontage is beyond it.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:One_Broadway_May_2010.jpg",
+      "credit": "Gryffindor (two photographs); Gothika (composite)",
+      "date": "2010-05-13",
+      "license": "CC BY-SA 3.0",
+      "sha256": "ee03d3f8ccbbacabf47b0ef2a62810350c2c198584f2ceace7760e8c419b2385",
+      "size": [
+        588,
+        599
+      ],
+      "observed": "Southwest cut corner with oculus and single lights. To its right the long pale stone wall has nine arch bays, two narrow windows per bay in six tiers, reliefs between the lowest pairs, a tall round-headed band and short attic pairs over a strong cornice. The Greenwich return has six bays. Blue-edged awnings visible near the corner. No text reproduced."
+    }
+  ],
+  "fit": {
+    "grade": "USGS NY_NewYorkCity EPT. Battery Place edge x 0–45 m, 1–6 m out, 117 class 2 returns, median 4.13 m; 10th–90th 3.64–4.66. Ground rises eastward; flattened to viewer −0.68.",
+    "roof": "Local Battery Place x 1–44, 0.95–1.4 m behind edge, 72 returns median 45.46 m above grade (MAD .07; 59 within .5 m). Main projecting cornice constrained by 169 returns at 41.5–42 m within 1 m out/1.1 m in. Roof beyond: 235 returns x 2–43 at 6–8 m behind edge median 54.43 m, confirming separate taller mass, not the level of this outer rim.",
+    "battery": [
+      [
+        0,
+        0,
+        231,
+        606
+      ],
+      [
+        45,
+        0,
+        544,
+        598
+      ],
+      [
+        45,
+        41.75,
+        525,
+        327
+      ],
+      [
+        0,
+        41.75,
+        230,
+        160
+      ]
+    ],
+    "greenwich": [
+      [
+        0,
+        0,
+        74,
+        587
+      ],
+      [
+        27.62,
+        0,
+        182,
+        605
+      ],
+      [
+        27.62,
+        41.75,
+        182,
+        162
+      ],
+      [
+        0,
+        41.75,
+        78,
+        314
+      ]
+    ],
+    "axes": [
+      3.32,
+      7.86,
+      12.54,
+      17.86,
+      22.82,
+      28.1,
+      33.5,
+      37.9,
+      42.26
+    ],
+    "westAxes": [
+      4.29,
+      8.3,
+      12.53,
+      16.8,
+      20.77,
+      24.91
+    ],
+    "levels": [
+      13.1,
+      16.78,
+      20.48,
+      24.1,
+      27.83,
+      31.42
+    ],
+    "projection": "Separate approximate transforms [metres across, height, u, v] at 41.75 m cornice and inferred feet. Overlay corrected the right edge and western axes against pairs and belts. Front first and second arch centers at 6.1 m project to (268,538), (313,541) vs approximately (269,539), (313,540). Composite distortion especially apparent toward ends and crown."
+  },
+  "caveats": [
+    "Only exterior of the ground part 2780535242. The shared court and 55 m core 3781277912, raised upper strips 3781277920 and roof structures 3781277930 remain generated. Broadway-facing return uses ordinary wall treatment, not fitted.",
+    "Street trees, signal arms and cars obscure the lower eastern bays. Arch profiles, panes, shield relief, sill heights, awning depths and stone projections are estimated. The existing independent 4.04 m Battery Place storefront retains its original wall plane under the sixth arch, without new lettering or tenant promotion.",
+    "Commons lists 14:19 UTC on May 13, 2010; embedded EXIF says 14:26 on that date. This is a two-photo composite, not a single calibrated exposure."
+  ]
+}

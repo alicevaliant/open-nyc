@@ -1,0 +1,167 @@
+{
+  "bin": 1010379,
+  "tile": [
+    4823,
+    6159
+  ],
+  "feature": 2139099162,
+  "bbl": 1005990064,
+  "ring": [
+    [
+      -847,
+      -3637
+    ],
+    [
+      -860,
+      -3537
+    ],
+    [
+      -857,
+      -3530
+    ],
+    [
+      -854,
+      -3528
+    ],
+    [
+      -651,
+      -3503
+    ],
+    [
+      -644,
+      -3507
+    ],
+    [
+      -643,
+      -3509
+    ],
+    [
+      -630,
+      -3611
+    ],
+    [
+      -634,
+      -3618
+    ],
+    [
+      -839,
+      -3643
+    ],
+    [
+      -845,
+      -3642
+    ]
+  ],
+  "fit": {
+    "setback": [
+      [
+        -837,
+        -3632
+      ],
+      [
+        -841,
+        -3627
+      ],
+      [
+        -851,
+        -3542
+      ],
+      [
+        -846,
+        -3537
+      ],
+      [
+        -654,
+        -3513
+      ],
+      [
+        -649,
+        -3518
+      ],
+      [
+        -639,
+        -3602
+      ],
+      [
+        -641,
+        -3607
+      ],
+      [
+        -645,
+        -3609
+      ]
+    ],
+    "source": "USGS NY_NewYorkCity EPT levels 0–8",
+    "frame": "x along Greenwich, south from first ring point; d east in metres. Viewer grade −0.68. Median of 216 class-2 returns x 0–45, d −8..−2 m.",
+    "ground": 3.77,
+    "roof": "Podium return strip x 0–45, d 0.35..3.2 m; 323 returns in 37–45 m band; 10/50/90th percentiles 41.89/41.95/42.03 m. Houston strip x −3..−0.5, d 4–50 m median 41.96 m, p99 42.36 m (324 returns). Use 41.95 m terrace and 42.3 m parapet. Inward Greenwich strip x 4–40 d 6–8 m instead has median 57.5 m: next level, not a podium measure.",
+    "controls": "Preview px from top left. Short return limits near (232,649), (435,657), (430,367), (232,242). Approximate projective fit also used Houston tangent, opening heads and the corner chord. Greenwich pier marks (232,547), (272,553), (325,562), (373,571), (414,579), (433,581).",
+    "scan318": [
+      311,
+      330,
+      340,
+      359,
+      369,
+      388,
+      399,
+      420,
+      429,
+      450,
+      460,
+      482,
+      492,
+      514,
+      524,
+      547
+    ],
+    "axes": [
+      0,
+      7.05,
+      17.6,
+      28.5,
+      39.5,
+      45.64
+    ],
+    "ribbonEdges": [
+      11.99,
+      14.58,
+      15.73,
+      18.25,
+      19.47,
+      22.08,
+      23.27,
+      25.79,
+      26.88,
+      29.45,
+      30.8,
+      33.16,
+      34.41,
+      36.8,
+      38.07,
+      40.5
+    ],
+    "adjustment": "The first packed overlay at column 318 put several edges 3–4 pixels too high. Refit sill and head levels from columns 250, 318 and 407; projecting the resulting heights on the wall plane gives 311,330,340,359,369,388,399,420,429,450,460,482,492.4,514,524,546.6 px at column 318. Fit controls, not a held-out error estimate.",
+    "crosscheck": "Additional column 385. For each projected ribbon edge, nearest local match by strongest expected four-pixel intensity change within ±6 px (five-column average). Top to bottom y 354,371,379,397,404,423,430,447,457,474,484,502,515,533,542,557. Median absolute difference 1.45 px, worst 3.5. Local alignment diagnostic, not a free search or a survey accuracy claim.",
+    "residual": "Selected Greenwich roof strip: median absolute deviation from 41.95 m is 0.04 m."
+  },
+  "address": "299 West Houston Street (375 Hudson Street), Manhattan",
+  "identity": "The city record for BIN 1010379, lot 1005990064, uses West Houston. The Commons view uses the Hudson Street address. The rounded northwest corner, stacked setbacks, long face receding east and short return to King Street match this block between Greenwich and Hudson. Published camera 40.729, −74.009 is northwest of the part.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:375_Hudson_Street_HDR_2022_jeh.jpg",
+      "date": "2022-02-23",
+      "license": "CC BY-SA 4.0",
+      "credit": "Jim.henderson, Wikimedia Commons",
+      "sha256": "0092327a711fccf7962b0828fb0a122670978df2275181d27557b9fcae6ee79d",
+      "size": [
+        500,
+        750
+      ],
+      "observed": "Tall dark framed openings with a high transom band, pale piers, three broad openings between narrower end lights on the Greenwich return. Eight continuous horizontal window ribbons turn the northwest curve under the first setback. The Houston Street wall leaves the left edge of the view."
+    }
+  ],
+  "caveats": [
+    "First 42 m only. All six upper features from y=44 remain map geometry, including the separate mechanical housings. No tower fit. The inset infill under the first original setback bridges the offset from measured terrace to map datum.",
+    "Ground glazing partly hidden by traffic, birds and street fittings. Opening widths beyond the pictured corner and the two unseen elevations inferred by repetition. No entrance, commercial signage or tenancy claim. Curve radius, glazing reveals, panel subdivisions and color approximate."
+  ]
+}

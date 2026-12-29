@@ -1,0 +1,127 @@
+{
+  "bin": 1001031,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 3738549442,
+  "ring": [
+    [
+      -1708,
+      1501
+    ],
+    [
+      -1666,
+      1417
+    ],
+    [
+      -1694,
+      1406
+    ],
+    [
+      -1718,
+      1452
+    ],
+    [
+      -1738,
+      1444
+    ],
+    [
+      -1724,
+      1395
+    ],
+    [
+      -1752,
+      1385
+    ],
+    [
+      -1781,
+      1470
+    ]
+  ],
+  "bbl": 1000510001,
+  "address": "64 Trinity Place, Manhattan",
+  "identity": "The photograph is titled Two Rector Street; the city record uses 64 Trinity Place. From the recorded camera (40.707500, -74.012056), the left edge aligns with the north side of Rector, looking across the fenced church grounds toward the long east wall on Trinity Place. The street bend and corner correspond to lot 1000510001. The photograph also shows higher parts set back behind this face; they are not the selected ground feature.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Two_Rector_Street_Building,_Manhattan,_New_York,_US.jpg",
+      "credit": "Clyde Charles Brown",
+      "date": "2025-05-12",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "815f4011f195a9129208d855a3e7074c0ca92dec1f43789abaa041ca86b09c1e",
+      "observed": "Six pairs of dark windows framed by one single on either end repeat up a pale masonry shaft. Broad horizontal courses, scored base, splayed pale lintels and arch crowns at the lower left. Square ornamental blocks and deep ledge at the change to the fluted top section, where the pairs continue. Trees obscure much of the lower right; fence cuts off the ground and street furniture interrupts the lower center.",
+      "controlsPx": [
+        [
+          177,
+          135
+        ],
+        [
+          391,
+          149
+        ],
+        [
+          426,
+          551
+        ],
+        [
+          156,
+          551
+        ]
+      ],
+      "controls": "Measured ledge line, then estimated right and left ground contacts. Rectified as 42.5 m wide by 76.08 m. Heights above local grade except cap."
+    }
+  ],
+  "fit": {
+    "axes": [
+      3.22,
+      6.54,
+      8.32,
+      12.15,
+      13.93,
+      17.72,
+      19.5,
+      23.33,
+      25.11,
+      28.94,
+      30.72,
+      34.58,
+      36.36,
+      39.7
+    ],
+    "centers": [
+      8.33,
+      12.38,
+      16.2,
+      20.47,
+      24.68,
+      28.31,
+      31.85,
+      35.46,
+      39.17,
+      42.76,
+      46.64,
+      50.41,
+      54.06,
+      58,
+      61.6,
+      65.5,
+      69.26,
+      72.65,
+      78.62,
+      82.03
+    ],
+    "ledge": 76.08,
+    "cap": 83,
+    "laser": "USGS NY_NewYorkCity: Trinity grade 6.29 m (21 class 2 points 1–5 m out); along Rector median 4.73 m. In a ledge strip 0–1.5 m out on Trinity, excluding 1 m each end and using +74 to +78 m to separate wall, 100 returns predict +76.08 m. With every fifth 1 m along-wall bin held out, all 23 within 0.25 m, median absolute error 0.03 m. Inside the main outline by 1 m the 1,420 returns instead span the higher retained stack: median +105.26 m, 10th to 90th percentiles +95.99 to +108.55 m. These do not measure the covered top of this part; preserve the map split at world y=83 m.",
+    "base": 6.4375,
+    "check": "A projected overlay of the packed glass follows the header rows and the six central pairs. The single at photo left projects near (195,111) on the uppermost fitted row, against an observed center near (195,111); shaft rows below the ledge were adjusted by up to 0.37 m against the rectified left-hand centers. Do not infer an independent measurement for obscured groups."
+  },
+  "caveats": [
+    "Partial Trinity elevation only. Retain the 18 m rear court part and all upper parts starting at 82 m and above. The obscured cap is a map constraint; the measured projection is below it. Upper generated roof differs from the scan.",
+    "Ground corners are extrapolated. Keep the existing mapped shop plane, bay spacing and frontage below the fitted work; no attempt to reconstruct the obscured arcades or lettering. Hidden window runs inferred; grades and relief simplified. Returns and court walls use shared procedural finishes."
+  ]
+}

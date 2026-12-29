@@ -1,0 +1,166 @@
+{
+  "bin": 1001241,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 2761824102,
+  "ring": [
+    [
+      -859,
+      536
+    ],
+    [
+      -827,
+      484
+    ],
+    [
+      -898,
+      439
+    ],
+    [
+      -931,
+      491
+    ]
+  ],
+  "bbl": 1000880018,
+  "address": "225 Broadway, Manhattan",
+  "identity": "The photo caption names 225 Broadway. The city record for this address on lot 1000880018 gives 44 floors, 1927 and a height of 166.8 m. The short face of the nominated part looks across Broadway toward Park Row. The view includes the darker Barclay Street return at right, with the neighboring tower identified separately on Commons. Narrowing stairs to a four-window upper shaft match the orientation and reduction in width of the map stack.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Transportation_Building_9495.JPG",
+      "credit": "Gryffindor; cropped by Beyond My Ken",
+      "date": "2010-05-31",
+      "license": "CC BY-SA 3.0",
+      "sha256": "b7fceb1bceb7117d1a71d2da866361af48fae85123eb2dd383dfbd8080ed8385",
+      "size": [
+        500,
+        797
+      ],
+      "observed": "High oblique crop: buff wall, five groups of two distinct sash windows across the Broadway face. Ten complete regular rows and part of the next below a row with semicircular heads. Three recessed middle pairs, outlines between narrow piers, and an extra square-headed pair at each end. Repetitive little scallops run along the parapets. Further setbacks extend well above. Street, entrances and lower floors absent."
+    }
+  ],
+  "fit": {
+    "scope": "Partial Broadway elevation, upper portion of the 87 m ground-based part only. x follows the 27.634 m Broadway edge from the south, d measures inward. y above grade, all metres. Flat model grade −0.68.",
+    "measurement": "USGS NY_NewYorkCity EPT levels 0–8. Ground median 10.59 m over 32 class 2 returns at 1 < x < 26.634, −8 < d < −1; 10th–90th percentiles 10.52–10.678 m.",
+    "roof": "The laser edges fall outside the smaller nominated polygon but within or near the larger suppressed footprint. South ledge x −0.95 to −0.4, d 3–33: 25 class 1 returns, median 83.64; 88% within 0.5 m of modeled 83.56. Opposite x 28.5–29, d 3–33: 13 returns, median 83.59. Initially placed the high end bays on that ledge. The street edge instead supports a higher parapet. In −2 < d < 0, class 1 and 80 < y < 89 to isolate the first step, x 1–6.8 gives 8 returns, median 87.31, vs 22 at x 6.8–21.08, median 84.18. Raised the outer bays to 87.31, recessed center to 83.75 using the photographed step. The north end is mirrored: only 3 returns in that height band at x 21.08–27.63 (median 83.29); higher roofs overlap. Not a held-out fit.",
+    "parts": "The generated ground walls continue below 38.97 and on the sides and back using the original map plan and tax-lot role. Support reaches world y=87, not the tower roof. Features 2761824122, 2761824052, 2761824032 and 2761824072 remain generated (87–166 m). Larger footprint 2779047502 is hidden, not an extra podium. Higher terraces differ: x 0.3–1.3, d 3–33 reads 90.43 median (35 returns), not the map’s 93. No tower-height correction.",
+    "projection": "Planar controls [x,y,u,v] in the 500 × 797 preview. Upper corners taken at parapet edges, lower corners extrapolated from window rows and sides, not the street. Scale adjusted from an initial 3.15 m pitch to 3.39 m using the roughly 6.8 m two-storey ledge interval. Packed pane centers versus ten marked below round heads and eleven down the central left stack: 0.75 px median and 2.67 px maximum in sample. Recess depth not measured by the projection.",
+    "controls": [
+      [
+        0,
+        87.31,
+        91,
+        433
+      ],
+      [
+        27.634,
+        87.31,
+        351,
+        394
+      ],
+      [
+        0,
+        43.75,
+        44,
+        799
+      ],
+      [
+        27.634,
+        43.75,
+        355,
+        759
+      ]
+    ],
+    "centers": [
+      [
+        110,
+        482
+      ],
+      [
+        127,
+        480
+      ],
+      [
+        162,
+        475
+      ],
+      [
+        178,
+        473
+      ],
+      [
+        210,
+        468
+      ],
+      [
+        226,
+        466
+      ],
+      [
+        257,
+        461
+      ],
+      [
+        274,
+        459
+      ],
+      [
+        311,
+        452
+      ],
+      [
+        328,
+        450
+      ],
+      [
+        211,
+        497
+      ],
+      [
+        208,
+        521
+      ],
+      [
+        206,
+        548
+      ],
+      [
+        204,
+        576
+      ],
+      [
+        203,
+        605
+      ],
+      [
+        201,
+        633
+      ],
+      [
+        199,
+        663
+      ],
+      [
+        197,
+        694
+      ],
+      [
+        196,
+        727
+      ],
+      [
+        193,
+        758
+      ],
+      [
+        191,
+        794
+      ]
+    ]
+  },
+  "caveats": [
+    "Caption date 2010; May 31 from EXIF. Commons crop uploaded June 12, 2017. The original photo and later laser returns do not establish current conditions.",
+    "Window relief, mullions, scallops and 0.45 m recess simplified. The bottom cut-off row is continued. The photo does not establish a door or storefront. No upper map part, side elevation or unphotographed lower floors claimed as a photo reconstruction."
+  ]
+}

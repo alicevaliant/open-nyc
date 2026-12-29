@@ -1,0 +1,159 @@
+{
+  "bin": 1085950,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 2795128952,
+  "ring": [
+    [
+      -761,
+      2216
+    ],
+    [
+      -711,
+      2168
+    ],
+    [
+      -712,
+      2163
+    ],
+    [
+      -709,
+      2135
+    ],
+    [
+      -724,
+      2120
+    ],
+    [
+      -756,
+      2121
+    ],
+    [
+      -758,
+      2119
+    ],
+    [
+      -807,
+      2167
+    ],
+    [
+      -807,
+      2200
+    ],
+    [
+      -809,
+      2201
+    ],
+    [
+      -794,
+      2216
+    ],
+    [
+      -767,
+      2215
+    ]
+  ],
+  "bbl": 1000317501,
+  "address": "75 Wall Street, Manhattan",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Water_St_Gouverneur_Ln_td_(2018-08-09)_02_-_75_Wall_Street.jpg",
+      "credit": "Tdorante10",
+      "date": "2018-08-09",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        750
+      ],
+      "sha256": "1d9a2e4ca129c814582e8c58e837f81396539e18359dae7ce3065eb2a744cf56",
+      "observed": "Tall reddish stone piers between dark vertical strips of paired reflective windows. Lighter, pink-grey base separated by a dark line. On the right face a row of tall inset openings with dark projecting heads, narrow slots beneath and deeper open or glazed ground bays. Sidewalk cover, foliage and equipment obscure the bottom. Narrower end openings lie on separate corner parts. Stepped crown is visible but not on the selected part."
+    }
+  ],
+  "identity": "Commons description places 75 Wall at Water Street and Gouverneur Lane. The recorded camera projects 34.6 m left and 23.3 m out from the southwest end of the modeled Water Street run. This is the foreshortened right face, not the wide-looking left elevation. The city record matches BIN 1085950 and lot 1000317501; Water Street parallels the 31.37 m selected edge. Only the central seven of eleven visually aligned openings belong to this run.",
+  "fit": {
+    "width": 31.37,
+    "base": 15.38,
+    "floorPitch": 3.807,
+    "rows": 30,
+    "projection": [
+      6.39519,
+      2.29209,
+      355.90858,
+      7.58587,
+      -3.86654,
+      768.12906,
+      0.009388,
+      0.010356
+    ],
+    "controls": "Approximate planar homography for Water Street from edge metres and height above grade to pixels, last coefficient 1. Fit to podium seam and estimated outer edges at several levels. Use only at base; oblique crown controls differ up to 33 px. In rectified view slots at about 9 m, raised windows from about 11 to 13.5 m, shaft starts near 15.4 m.",
+    "podiumAxesPx": [
+      [
+        343,
+        615
+      ],
+      [
+        355,
+        621
+      ],
+      [
+        367,
+        627
+      ],
+      [
+        377,
+        633
+      ],
+      [
+        387,
+        639
+      ],
+      [
+        396,
+        644
+      ],
+      [
+        404,
+        649
+      ]
+    ],
+    "slotsPx": [
+      [
+        349,
+        671
+      ],
+      [
+        362,
+        677
+      ],
+      [
+        373,
+        682
+      ],
+      [
+        385,
+        686
+      ],
+      [
+        395,
+        691
+      ],
+      [
+        405,
+        695
+      ],
+      [
+        413,
+        698
+      ]
+    ],
+    "laser": "USGS NY_NewYorkCity EPT. Class 2 median 2.75 m (83, 1–6 m in front of the selected wall). Within 1 m of the Water plane across the tower, x −10 to 41 m and elevation 18–130 m, 1,350 returns. Scanning periods 3.4–4.7 m at 1 mm intervals for strongest circular concentration gives 4.478 m horizontally and 3.807 m vertically. Fit seven equal bays with horizontal pitch 4.481 m and repeat the vertical rhythm to the map seam.",
+    "roof": "The 130 m level is a part boundary, not the roof. Keep the tile joint at viewer y=130. At depth 1.5–3.5 m and x inset 1 m, 36 elevations in the 133–139 m cluster have median 136.34 m (133.59 m above street). Core x=11–17 m, depth 11–18 m: 38 returns, median 155.04 m (152.29 m above street). Compare city height 151.1 m and generated highest part 150 m. Do not extrude this shell to either measured height."
+  },
+  "caveats": [
+    "Partial Water Street elevation only. All separate 109–125 m corners and 130–150 m upper parts remain generated; hidden 5 m envelope stays hidden. Other walls are procedural. Generated corners do not continue this detailing.",
+    "Paired windows and reddish finish read more clearly on the adjacent elevation. The Water Street repeat uses the photograph and return spacing; the exact row phase, colors and reveals are estimated.",
+    "Base partly obscured or below the image. Dark recesses inferred. Keep the original plane behind the generated 5.94 m Water Street frontage, not a reconstructed shop or entrance. No new signage, cover or interiors. The scan and photograph need not be contemporaneous."
+  ]
+}

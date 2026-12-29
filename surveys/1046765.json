@@ -1,0 +1,239 @@
+{
+  "bin": 1046765,
+  "tile": [
+    4826,
+    6156
+  ],
+  "feature": 35831350,
+  "ring": [
+    [
+      8246,
+      -15894
+    ],
+    [
+      8232,
+      -15902
+    ],
+    [
+      8208,
+      -15860
+    ],
+    [
+      8214,
+      -15857
+    ],
+    [
+      8220,
+      -15867
+    ],
+    [
+      8228,
+      -15862
+    ]
+  ],
+  "bbl": 1014940047,
+  "address": "52 East 83rd Street, Manhattan",
+  "identity": "City footprint and PLUTO 52 E 83 ST match the E 83rd Street frontage, east end left. Tile 4825/6156 carries a buffered copy (2048762140) of the identical plan, not an adjoining wing. Only the exact 4826/6156 feature is studied.",
+  "fit": {
+    "main": [
+      17.974,
+      0.0395
+    ],
+    "wing": [
+      10.957,
+      0.0247
+    ],
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. Local x from east corner to west; d positive inward. Roofs [intercept, fall per metre], metres above sidewalk.",
+    "ground": 28.26,
+    "grade": "22 class 2 returns, 0 < x < 7.298 and -6 < d < -4: 10/50/90 percentiles 28.22/28.26/28.299 m. Avoid lower points in the area immediately in front.",
+    "validation": "Class 1, soft-L1 straight line fit (scale 0.04 m). Withhold floor(2d) mod 5 = 0; report training count, holdout count, median absolute error and number within 0.5 m. Refit on all samples. Main x=0.6–6.65, d=1–16: 231, 58, 0.083 m, 48. Wing x=4.65–6.9, d=17.5–21.25: 18, 7, 0.055 m, 7. Front edge x=0.6–6.65, d=0–0.6: median 18.76 m (11).",
+    "rows": [
+      [
+        [
+          3.38,
+          0.18,
+          4.34,
+          1.97
+        ],
+        [
+          5.77,
+          0.18,
+          6.68,
+          1.97
+        ]
+      ],
+      [
+        [
+          0.68,
+          2.47,
+          2.18,
+          5.33
+        ],
+        [
+          3.2,
+          3,
+          4.36,
+          5.33
+        ],
+        [
+          5.58,
+          3,
+          6.68,
+          5.33
+        ]
+      ],
+      [
+        [
+          0.88,
+          7.17,
+          1.95,
+          9.4
+        ],
+        [
+          3.29,
+          7.17,
+          4.31,
+          9.4
+        ],
+        [
+          5.61,
+          7.17,
+          6.63,
+          9.4
+        ]
+      ],
+      [
+        [
+          0.86,
+          10.97,
+          1.92,
+          13.05
+        ],
+        [
+          3.3,
+          10.97,
+          4.28,
+          13.05
+        ],
+        [
+          5.59,
+          10.97,
+          6.57,
+          13.05
+        ]
+      ]
+    ],
+    "photo": "Photo pixels from top left, unrotated full preview. Wall homography: estimated grade corners (car and fence) and lower cornice. Heights checked against laser edge and projecting ledge returns near 15.2 m. Rows are [left,bottom,right,top] in local wall metres. Compared predicted positions to marked features; widened door right edge from 2.10 to 2.18 m (5.21 to 2.60 px error). Nine checks below [x,y,pixel x,pixel y], max discrepancy 3.51 px. Fitting checks, not independent validation or depth measurements.",
+    "world": [
+      [
+        0,
+        0
+      ],
+      [
+        7.298,
+        0
+      ],
+      [
+        7.298,
+        14.1
+      ],
+      [
+        0,
+        14.1
+      ]
+    ],
+    "pixels": [
+      [
+        155,
+        703
+      ],
+      [
+        482,
+        680
+      ],
+      [
+        406,
+        141
+      ],
+      [
+        160,
+        149
+      ]
+    ],
+    "checks": [
+      [
+        1.92,
+        13.05,
+        227,
+        179
+      ],
+      [
+        4.28,
+        10.97,
+        311,
+        240
+      ],
+      [
+        3.29,
+        9.4,
+        281,
+        295
+      ],
+      [
+        4.31,
+        7.17,
+        323,
+        373
+      ],
+      [
+        5.58,
+        5.33,
+        382,
+        442
+      ],
+      [
+        4.36,
+        3,
+        339,
+        545
+      ],
+      [
+        0.68,
+        2.47,
+        185,
+        577
+      ],
+      [
+        2.18,
+        5.33,
+        247,
+        452
+      ],
+      [
+        7.298,
+        15.2,
+        405,
+        109
+      ]
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Schickel-house-52e83.jpg",
+      "credit": "Americasroof, Wikimedia Commons",
+      "date": "2009-03-16",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "size": [
+        500,
+        736
+      ],
+      "sha256": "57663b71b0f4b882161d502ff9198643a9c329d22a5c88bef429c0201dc1213d",
+      "observed": "Commons identifies 52 E 83rd. From E 83rd looking south: narrow red brick front, raised left stoop and dark glazed door, two segmental-headed windows to right. Pale plinth, iron front fence, fluted porch piers, three heavy brackets and balustrade below the left window. Two full three-bay sash rows have pale stepped heads, keys and sills. Broad dark bracket cornice; grey tiled attic with one large central pedimented dormer between two small ones."
+    }
+  ],
+  "caveats": [
+    "The 4825/6156 buffered extrusion must be suppressed in Illustrated only; both copies remain available in Geometry. No other parts altered.",
+    "Stoop foot and much of basement hidden by car, railing and tree. Lower opening boundaries, step count, ironwork, classical profiles, colours and depths approximate. Full-width top of slate inferred from upper silhouette; low parapet follows the higher edge returns. Side and rear openings, light wells, ornaments and equipment not resolved. The 2009 view does not establish later alterations."
+  ]
+}

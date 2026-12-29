@@ -1,0 +1,105 @@
+{
+  "bin": 1034215,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 2651479620,
+  "ring": [
+    [
+      4164,
+      -10189
+    ],
+    [
+      4134,
+      -10206
+    ],
+    [
+      4107,
+      -10157
+    ],
+    [
+      4137,
+      -10140
+    ]
+  ],
+  "bbl": 1012590054,
+  "address": "30 West 44th Street, Manhattan",
+  "fit": {
+    "terrace": 44.115,
+    "step": 49.28,
+    "roof": 55.595,
+    "cap": 62.92,
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. Local x along frontage to the right, d back, h above sidewalk, all in metres.",
+    "ground": 20.23,
+    "grade": "Median of 34 class 2 points over 0≤x≤15.61, −6<d<−1. Left and right half medians 20.15 and 20.27; sidewalk flattened for the model.",
+    "validation": "Class 1. Withhold floor(2d) mod 5 = 0; [x0,x1,d0,d1,training count,check count,training median,median absolute error on checks,count within 0.5m]. Depth bands approximate. The 49 m and front terraces are mixed, not validated levels.",
+    "zones": [
+      [
+        1.5,
+        14,
+        2.1,
+        4.6,
+        36,
+        15,
+        44.115,
+        0.465,
+        9
+      ],
+      [
+        3.5,
+        12,
+        5,
+        8,
+        21,
+        6,
+        49.28,
+        0.755,
+        3
+      ],
+      [
+        2,
+        13,
+        10,
+        13,
+        36,
+        18,
+        55.595,
+        0.055,
+        16
+      ],
+      [
+        6,
+        10,
+        17,
+        21.5,
+        34,
+        7,
+        62.92,
+        0.19,
+        6
+      ]
+    ],
+    "ledges": "At −0.82<d<1 and 0.5<x<15, horizontal concentrations in h 15–16 (27, median 15.49), 28–29 (5, median 28.60), 34–35 (9, median 34.94) and 35–36 (15, median 35.13). Taken as balcony rail, hood and projecting cornice estimates.",
+    "projection": "Approximate rectification. Wall limits at x 0,15.606 m mapped to (131,121),(377,321) px at h31.5 and (82,570),(444,733) at h12.6. Levels estimated below projecting ledges; not an independent height check. Reprojecting the two intermediate left-bay window centres initially gave y368 and 296 vs about 387 and 312. Lowered the rows against rectified sills: predictions (167,387) and (170,313); right centre opening sill (287,296) vs (287,295). Recess and overhang depths not recovered by planar fitting."
+  },
+  "identity": "30 West 44th Street. The Commons caption gives 30–32; the city match gives 30 on the same lot. South side of the street, four opening axes between two taller walls. Measured balcony and deep bracketed cornice levels corroborate the elevation. Feature 2651479620 has the complete outline. Same-BIN 2652729940 at 4824,6157 repeats the 57 m ground shell inside the x=4160 buffer, clipped at one corner; the exact duplicate portion is kept in Geometry and suppressed in Illustrated.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:W_44_St_Sep_2021_104.jpg",
+      "credit": "Epicgenius, Wikimedia Commons",
+      "date": "2021-09-30",
+      "license": "CC BY-SA 4.0",
+      "sha256": "41de19ff7d215357fedb404c6a38dd9f478c1fabfa551272aef0a335cd2a93a9",
+      "size": [
+        500,
+        750
+      ],
+      "observed": "Looking up along West 44th: dark brick field around four bays, middle pair closer. Three rows of recessed rectangular lights with pale tapered keys, projecting hoods on the two outside bays above, oval crest on pale course, paired consoles under dark green cornice. Projecting central balcony has pierced crossing rails; shallow pediments on the flanks and four round plaques in the lower band. Image excludes street level and most of the upper stack."
+    }
+  ],
+  "caveats": [
+    "Partial upper elevation. Entry and lower floors outside the frame: generic masonry, not a surveyed base. Returns plain. Piercing, sashes, bracket profiles and the top row hidden by the cornice are simplified or inferred.",
+    "The high terraces are laser massing only. Mixed returns, especially near the front setbacks and rear plant, do not support an exact equipment outline or flat levels across entire zones."
+  ]
+}

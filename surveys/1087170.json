@@ -1,0 +1,166 @@
+{
+  "bin": 1087170,
+  "tile": [
+    4823,
+    6159
+  ],
+  "feature": 3591800642,
+  "ring": [
+    [
+      -1657,
+      -565
+    ],
+    [
+      -1679,
+      -443
+    ],
+    [
+      -1518,
+      -350
+    ],
+    [
+      -1529,
+      -334
+    ],
+    [
+      -1447,
+      -314
+    ],
+    [
+      -1425,
+      -427
+    ]
+  ],
+  "bbl": "1001427501",
+  "address": "171 West Street, Manhattan",
+  "identity": "The city record gives BIN 1087170 and BBL 1001427501 at 171 West Street. The Commons title uses the complex’s 101 Warren Street address. Its camera (40.715250, −74.013778) looks northeast across West and Murray. Projecting onto the two sides of the low podium places the pale panel corner in front of the 120 m tower part, not on that tower. The lower corner has about 25 m of West frontage before the tower, agreeing with its setback in the map. The 126.5 m city height belongs to the complex, not to this low part.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:101_Warren_St_from_south_2013-10_jeh.jpg",
+      "credit": "Jim.henderson",
+      "license": "CC BY-SA 3.0",
+      "date": "2013-10-24",
+      "sha256": "4c03f3def0125b711a45ec395f4559bd942984cbad6c394f392702df541d4310",
+      "size": [
+        500,
+        889
+      ],
+      "observed": "The Commons description dates the view to October 2013; camera metadata gives 24 October. The southwest corner below the glazed tower has pale near-square panels in about six courses, with a broad dark field, a thin pale band and a narrow dark strip on the left of the corner. Slender top rim, darker horizontal edge at the tree line. Panel joints remain visible on the right return until another building cuts it off."
+    }
+  ],
+  "fit": {
+    "scope": "Upper cladding over the southwest corner of the 16 m map part only. From ring[1], 25.25 m towards ring[0] and 10.3 m towards ring[2]. The headwall is above a canopy at 5.50 m. Its top is at 15.69 m, including coping.",
+    "photo": "Image controls in source pixels: upper corner (257,657), lower edge about (257,732); broad dark interval x≈214–244 and narrow x≈199–203. Used camera offset 35.0 m left of the corner and 85.4 m out in the return frame, 1.68 m eye and approximate 692 px focal scale. Projected packed vertices onto the image and shifted the strip farther up West. Dark edges now project near 215, 245 and 200, 204 px; the corner base near y=733. This checks the fit against its own controls. Depth and the ends of the fields remain approximate.",
+    "darkIntervalsM": [
+      [
+        2.34,
+        8.93
+      ],
+      [
+        11.44,
+        12.39
+      ]
+    ],
+    "coursesM": [
+      5.66,
+      7.25,
+      8.87,
+      10.49,
+      12.11,
+      13.58,
+      15.38
+    ],
+    "roof": "USGS NY_NewYorkCity EPT. Class 2, 5–9 m outside West wall over first 24 m from corner: 49 returns, median elevation 2.33 m. Box columns: wall, distance bounds from corner, inward depth bounds (m), count, median above this grade, withheld count, median absolute residual (m), count within 0.50 m. Withhold every fifth point from index zero in scan order against remaining median. Return boxes stop before the tower footprints. One-metre bands on the return side suggest six raised strips at about 20.8 m above a 19 m platform; no assumption about function.",
+    "boxes": [
+      [
+        "West",
+        0,
+        24,
+        -2.5,
+        -0.5,
+        119,
+        5.5,
+        24,
+        0.04,
+        24
+      ],
+      [
+        "West",
+        24,
+        55,
+        -2.5,
+        -0.5,
+        148,
+        5.53,
+        30,
+        0.05,
+        30
+      ],
+      [
+        "West",
+        0,
+        24,
+        1,
+        1.9,
+        98,
+        15.63,
+        20,
+        0.115,
+        17
+      ],
+      [
+        "return",
+        0,
+        8,
+        1,
+        12,
+        384,
+        15.6,
+        77,
+        0.04,
+        76
+      ],
+      [
+        "return",
+        11,
+        13,
+        2,
+        11,
+        44,
+        18.965,
+        9,
+        0.06,
+        9
+      ],
+      [
+        "return",
+        15,
+        19,
+        1,
+        11,
+        99,
+        20.82,
+        20,
+        0.02,
+        20
+      ],
+      [
+        "return",
+        32,
+        37,
+        1,
+        11,
+        124,
+        18.98,
+        25,
+        0.04,
+        25
+      ]
+    ]
+  },
+  "caveats": [
+    "Partial study of the upper southwest podium corner and canopy, not the towers or a storefront survey. The 2013 photograph predates changes to the neighboring block. Trees, a pole and another building obscure most of the lower wall and the far ends. No lettering or branding is reproduced.",
+    "Only feature 3591800642 changes. The two 48 m wings of 1840719460, the 42 m and 120 m volumes and all upper parts remain generated. The two hidden rings of 753094750 remain hidden. The base and unseen sides retain the map wall plans, not measured openings.",
+    "The dark fields are treated as recesses, not identified as glazing. Joints, depths, canopy thickness and the short end return are estimates. The low roof uses a common datum and simplified raised strips; isolated and mixed returns are omitted. The model view is at the paved edge of West Street beside the median. Generated trees hide parts of the canopy."
+  ]
+}

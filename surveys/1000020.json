@@ -1,0 +1,113 @@
+{
+  "bin": 1000020,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 2744831972,
+  "ring": [
+    [
+      -1916,
+      2678
+    ],
+    [
+      -1917,
+      2692
+    ],
+    [
+      -1916,
+      2708
+    ],
+    [
+      -1911,
+      2723
+    ],
+    [
+      -1902,
+      2738
+    ],
+    [
+      -1891,
+      2748
+    ],
+    [
+      -1875,
+      2756
+    ],
+    [
+      -1856,
+      2759
+    ],
+    [
+      -1842,
+      2759
+    ],
+    [
+      -1839,
+      2680
+    ]
+  ],
+  "bbl": 1000090014,
+  "address": "17 State Street, Manhattan",
+  "identity": "17 STATE ST on BBL 1000090014: 1987, 42 stories, city height 167 m. The Commons address and the pale ends of a convex blue façade seen beyond the trees match the quarter-round plan at State Street facing the Battery. City exterior record: glass and metal curtain wall (2025).",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:17_State_Street.jpg",
+      "credit": "BigMacSC99",
+      "date": "2005-09-09",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        500,
+        631
+      ],
+      "sha256": "c306115bced53d28d7911f6b1cbf2aab288e4aecf689231f8a139e836964563d",
+      "observed": "The curved field has close, nearly continuous vertical divisions and subtler horizontal joints. A bright reflection at left of center, much darker blue to the right. Short flat returns carry alternating pale bands and dark slit windows below the light metal rim. The crown rises beyond it. Trees and a monument hide the base."
+    }
+  ],
+  "fit": {
+    "scope": "Two ~6.35 m wide pale end strips of the upper office block: 30 fitted dark ribbons on each, plus the exposed blue collar above the separate curved wall and the roof rim. Only feature 2744831972 changes. Retain the office wall plan below 46.5 m, behind the bowed overlay and on the long side returns.",
+    "ground": "USGS NY_NewYorkCity: 425 class 2 returns 1–5 m outside the ring, median elevation 2.83 m (2.35–3.18). Viewer grade −0.68 m.",
+    "roof": "Class 1 above 145 m inside outline. 132 samples within 1.5 m of edge: median 162.92 m (160.09 above grade). At 2–6 m inset, >1 m outside mapped upper stack: 111 samples, median 159.12 m (156.29 above grade). Mixed equipment up to 170.35 m in that sample; no independent holdout. Median of 212 such returns inside upper ring 170.10 m. Keep its generated elevations, not an extension of the main volume.",
+    "projection": "Approximate pinhole fit; eye x,z offsets −194.79,+129.04 m from ring[0], 1.68 m above grade. Yaw 1.07579 rad clockwise from north, up 0.36154 rad, image roll −0.00125 rad, focal length 943.7 px, principal point [252.72,342.31]. Included offsets for a cropped photo. Not a recovered camera position.",
+    "controls": "Left and right roof corners observed [181,115], [343,139], projected [180,115], [342,138]. Lower inner rim ends observed [198,117], [335,141], projected [198,120], [334,139]. Near crest between vertices 3 and 4 observed [255,98], projected [259,100].",
+    "leftBandCentersPx": [
+      130.5,
+      141.5,
+      152.5,
+      163.5,
+      175,
+      186.5,
+      197.5,
+      209.5,
+      221,
+      233,
+      245,
+      257,
+      269,
+      281.5,
+      294,
+      307,
+      319,
+      332,
+      345,
+      358.5,
+      371.5,
+      385,
+      398.5,
+      412.5,
+      426,
+      439.5,
+      453.5,
+      467.5
+    ],
+    "pitch": "Reference band centers on the left constrain a 3.64 m repeat below a 153.88 m top center; dark openings occupy about 5 of the first 11 pixels per row. Two further rows reach the foliage. Main glass divisions at roughly 5 px near center suggest around 30 panels across the six facets.",
+    "check": "Revising the crest reference from a single facet corner to midway along the crest chord changed the pitch estimate from 3.76 to 3.64 m. The two lower predicted centers at y=482.3 and 496.9 px, not used in the fit, land inside separate dark bands at y=479–485 and 493–499 (x=173–179) beside foliage. The narrow right strip is repeated from the left, not independently surveyed.",
+    "roofJoint": "A 1.3 m wide parapet surrounds the lower roof. The central seat at viewer height 157 m closes against the unchanged setback; 5 m inset approximates the shoulder, not a measured break."
+  },
+  "caveats": [
+    "September 2005 exposure (uploaded in 2006); do not infer 2025 condition from the picture.",
+    "Photo does not show the base, entrance or long rear faces. No site-specific model there. Spacing of joints, blue tones, obscured panes and the narrower right strips are approximate. The reflection is not reproduced as a fixed highlight.",
+    "The hidden map outline 36933340 remains suppressed. The upper setback 1571069612 (157–165 m) and narrow high part 15502603982 (174 m) remain generated. Laser levels are not a full survey of their equipment.",
+    "Raised feature 424557192 (world y=10–153 m) is a separate, thin convex curtain over six chords. Its glass remains generated, not part of this fit. The pale strips stop at the photo limit; a change to the map treatment below is visible. The upper glass joints are approximated only in the exposed collar."
+  ]
+}

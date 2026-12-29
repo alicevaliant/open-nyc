@@ -1,0 +1,200 @@
+{
+  "bin": 1000820,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 3786050082,
+  "ring": [
+    [
+      -1430,
+      2048
+    ],
+    [
+      -1428,
+      2028
+    ],
+    [
+      -1464,
+      2029
+    ],
+    [
+      -1467,
+      2023
+    ],
+    [
+      -1467,
+      2016
+    ],
+    [
+      -1464,
+      2010
+    ],
+    [
+      -1426,
+      2010
+    ],
+    [
+      -1424,
+      1994
+    ],
+    [
+      -1456,
+      1987
+    ],
+    [
+      -1498,
+      1989
+    ],
+    [
+      -1496,
+      2025
+    ],
+    [
+      -1508,
+      2024
+    ],
+    [
+      -1509,
+      2049
+    ]
+  ],
+  "bbl": 1000240036,
+  "address": "50 Broad Street, Manhattan",
+  "identity": "City record: 50 Broad Street, BBL 1000240036, 1913, 20 floors, BIN 1000820. The photo identifies 50 Broad Street by address and annotation. The paired tall elevations, splayed inner walls, contiguous low center and higher neighbor to the south place the view on Broad, not New Street. Only the U-shaped main part is replaced.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:50_Broad_Street_(1).JPG",
+      "credit": "Elisa.rolle",
+      "date": "2013-10-06",
+      "license": "CC BY-SA 4.0",
+      "sha256": "41ebd0bbf2e67402632d0f02555681911289c60435ff89253eb51c4720d025d8",
+      "size": [
+        500,
+        747
+      ],
+      "observed": "Two matching projecting fronts in warm light masonry flank a deep splayed court. A four-light window group over another, block-jointed piers with leafy caps, two paired tiers punctuated by oval reliefs and a toothed cornice. Eleven tiers of paired, dark-framed shaft windows with horizontal bars. A strong projecting ledge, paired arched lights and a short attic row below a notched cap on each arm. The left court return has more paired openings. The photograph cuts off the ground floor.",
+      "marksPx": [
+        [
+          0,
+          0.325,
+          20,
+          118,
+          483
+        ],
+        [
+          0,
+          0.685,
+          20,
+          149,
+          474
+        ],
+        [
+          1,
+          0.325,
+          20,
+          309,
+          421
+        ],
+        [
+          1,
+          0.685,
+          20,
+          352,
+          407
+        ],
+        [
+          0,
+          0.325,
+          22.24,
+          124,
+          457
+        ],
+        [
+          1,
+          0.325,
+          22.24,
+          310,
+          391
+        ],
+        [
+          0,
+          0.325,
+          44.1,
+          172,
+          276
+        ],
+        [
+          1,
+          0.685,
+          55.99,
+          339,
+          119
+        ],
+        [
+          1,
+          0.325,
+          58.51,
+          313,
+          122
+        ],
+        [
+          0,
+          1,
+          75.9,
+          244,
+          106
+        ],
+        [
+          1,
+          1,
+          75.9,
+          354,
+          31
+        ],
+        [
+          1,
+          0,
+          75.9,
+          296,
+          70
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "axes": [
+      0.325,
+      0.685
+    ],
+    "projection": [
+      11.275678,
+      6.584664,
+      -0.928547,
+      -11.774531,
+      -6.075685,
+      814.808964,
+      -0.015408,
+      0.020662
+    ],
+    "rectifiedArms": [
+      [
+        0,
+        8.303
+      ],
+      [
+        16.27,
+        24.591
+      ]
+    ],
+    "controls": "Rectified the two front faces together, using the 24.59 m frontage, estimated 4.65 m first-storey head and 75.9 m coping. Checked the reprojected rows against a source overlay. Marks are [arm, fraction from left, height, u, v]. The measured photo widths are closer to equal than the map arms (9.10 and 7.30 m); stretch each separately to its designated edge. No claim of metric accuracy at window scale.",
+    "frame": "x north on the chord from ring[0] to ring[7]; d west inward in metres. USGS NYC lidar levels 0–8. 90 class 2 returns 1–6 m out from that chord: median 3.485 m, P10–90 3.388–3.591 m.",
+    "roof": 74.855,
+    "step": 79.575,
+    "roofCheck": "Two levels, higher for (x < 13.8 and d ≥ 24.65) or (x < 1.1 and d ≥ 19). 1,556 returns inset 1.25 m inside this part only. Fit medians excluding 1 m cells where (floor(x) + 2 floor(d)) mod 5 = 0. Those 313 check returns: median absolute error 0.09 m; 203/226 main, 61/87 rear within 0.5 m. Step boundary chosen visually from full scan; rear is mixed, including higher plant not reproduced."
+  },
+  "caveats": [
+    "Separate central 24 m podium 3786050102 and west 75 m arm 3786050092 remain generated. The mapped center is higher than the visible midline relief band and its low scan cluster near 19 m. No attempt to carry the crest across this part. The full map perimeter 36933340 is suppressed.",
+    "Only the two Broad Street fronts above the lowest storey have a photo fit. Base closures, inner court and north return rhythms, relief, carving and depths inferred. No shops, text, entrance detail, interior or rear window survey."
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "bin": 1017019,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 2866071822,
+  "ring": [
+    [
+      3996,
+      -7892
+    ],
+    [
+      4047,
+      -7986
+    ],
+    [
+      3969,
+      -8029
+    ],
+    [
+      3963,
+      -8017
+    ],
+    [
+      3953,
+      -8022
+    ],
+    [
+      3915,
+      -7953
+    ],
+    [
+      3925,
+      -7947
+    ],
+    [
+      3918,
+      -7934
+    ]
+  ],
+  "bbl": 1008620029,
+  "address": "2 Park Avenue, Manhattan",
+  "identity": "BIN 1017019, 1928 on BBL 1008620029. The camera at 40°44′44.3″ N, 73°58′55.47″ W is southeast of 2 Park Avenue between East 32nd and East 33rd. Despite the file title, the long face seen on the right is the east wall. The 48.40 m tier sits about 6 m behind the lower frontage and ahead of the separately mapped high blocks.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:2_Park_Avenue_from_south.jpg",
+      "credit": "Beyond My Ken/Above",
+      "date": "2011-05-19",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "fcd96749d9fa1496eebf9eb213665962c1e06e75eb0bc146c48bd4b6f4787dfa",
+      "observed": "Above the nearer long parapet, the pale setback has two striped end fields, each with two columns of windows. Five central groups of four between broader vertical ribs. Deep dark lintel shadows, blue-gray sash lights and small dark marks between the top two ranks. A broken, colored strip crowns the end bays. Most of the return, the lower rows on this setback and the roof are screened or cropped."
+    }
+  ],
+  "fit": {
+    "front": "Mapped 92 m middle tier. Local x along Park Avenue from the southern corner; d into the block. Width 48.40 m. Viewer deck −0.68 m.",
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. Class 2 ground: 284 points, d −12 to −7, x 0–48, median elevation 14.545 m; south and north 12 m bands about −0.87 and +0.56 m relative to this.",
+    "roof": "Class 1 medians above this grade. Lower podium at d −5 to −1, x 2–46: 372 at 65.80 m. Edge transition d 0.65–1.4, x 0–48: 113 at 91.76 m (mixed). Inset upper deck d 1.8–5.7, x 3–44: 103 at 94.94 m. Plant block at d 9–25, x 15–30: 177 at 105.56 m, excluded. Retain mapped 65 and 106 m surrounding parts; fit this tier with a 91.8 m outer parapet and 94.94 m inset roof.",
+    "photo": "The middle cornice projects from just past the top at left down to (376,125) at right. Approximate projective controls for x 0–48.40 and y 91.8–75.0 m: (112.1,−5.7), (376.5,125.5), (395.45,196.4), (104.65,66.3). Rectify then refine against the five quartets. Main repeat 6.66 m, light pitch 1.52 m, isolated ends x 3.20 and 5.45 m and mirrors. Seven heads at 3.66 m spacing starting at 89.31 m. Only the upper four rows are well visible. As an alignment check, projected packed lintel midpoints in these rows at the wall plane. Compared vertical position with the darkest three-pixel mean within four pixels at that column: median absolute offset 0.35 px, maximum 1.18 px for 96 positions. This rechecks the same photograph, not the inferred lower rows or depth."
+  },
+  "caveats": "Partial upper elevation only. The two 65 m wings, 40 m shoulders and both 106 m blocks stay generated, as do the buffered copies on tile 4825/6158. No ground-floor intervention. East relief projects slightly past the coincident northeast buffer. Unseen rows repeated; roof transition depth, ornament, colors and glazing inferred. Unphotographed sides use generic masonry. Street slope flattened."
+}

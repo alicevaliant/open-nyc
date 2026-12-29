@@ -1,0 +1,112 @@
+{
+  "bin": 1034207,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 3904052282,
+  "ring": [
+    [
+      4187,
+      -10022
+    ],
+    [
+      4231,
+      -9997
+    ],
+    [
+      4264,
+      -10056
+    ],
+    [
+      4220,
+      -10080
+    ]
+  ],
+  "bbl": 1012590025,
+  "address": "15 West 43rd Street, Manhattan",
+  "identity": "NYC 15 W 43 ST (1962, nine floors), Princeton Club of N.Y., BIN 1034207. The Commons description and file history identify the club. The coordinate of the depicted place projects 12.34 m along this section and 6.02 m behind its front. Six upper bays on the north side of West 43rd under a stepped roof align with the main 22.90 m frontage, not the western 12 m wing. City height 47.6 m covers the whole complex, not this part.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Princeton-club.jpg",
+      "credit": "Americasroof at English Wikipedia",
+      "date": "2008-10-06",
+      "license": "CC BY-SA 3.0",
+      "sha256": "5285197ab055d6916bec00bda4d12d9c2419230e1fa4faa8a162dd7e3db203e5",
+      "size": [
+        500,
+        733
+      ],
+      "observed": "EXIF 6 October 2008, original upload 7 October. Warm gray panel joints; five rows of six small rectangular windows, the lowest row with three pivoted leaves visible at left. A rank of much wider windows with sidelights above a projecting sill. Two taller lower rows, blinds, canopy edge. Crest above, flags in front. Lower flanks and entrance cropped."
+    }
+  ],
+  "fit": {
+    "deck": 33.31,
+    "lip": 34,
+    "canopy": 3.45,
+    "join": 35.78,
+    "ground": 21.07,
+    "groundCount": 39,
+    "method": "USGS NY_NewYorkCity EPT levels 0–8. x east along the frontage from the west corner, d inland, metres. Class 2 sidewalk median for full frontage and -4 ≤ d < 0. Class 1 zones [x0,x1,d0,d1,train count,held count,train median above sidewalk,held median absolute error,held within 0.5 m]. Hold out floor(2x) mod 5 = 0. These checks test sampled levels, not their limits.",
+    "zones": [
+      [
+        17.9,
+        21.6,
+        0.1,
+        1.1,
+        3,
+        1,
+        33.31,
+        0.02,
+        1
+      ],
+      [
+        6,
+        16,
+        0.5,
+        8.6,
+        87,
+        33,
+        37.3,
+        0.03,
+        32
+      ],
+      [
+        9,
+        15.2,
+        -3.8,
+        -0.3,
+        47,
+        10,
+        3.45,
+        0.06,
+        10
+      ],
+      [
+        3,
+        19,
+        27.7,
+        29.8,
+        57,
+        7,
+        7.18,
+        0.07,
+        4
+      ],
+      [
+        11.5,
+        16.5,
+        11.4,
+        15.8,
+        12,
+        3,
+        45.7,
+        0.02,
+        3
+      ]
+    ],
+    "profile": "Sidewalk halves 21.05 and 21.09 m. Zones in order: east shoulder (sparse), top of central front block, projecting entrance canopy, rear low zone, upper plant. Shoulder deck and ~34 m parapet extrapolated across both exposed corners; central portion meets the retained stack at 35.78 m above grade, 0.1 m above its lower edge. Aperture and canopy do not set the upper stack height. Canopy y≈3.45 m from x≈9–15 m extends roughly 3.6 m beyond wall.",
+    "projection": "Stepped roof outline (49,36), (135,41), (138,4), (359,21), (374,56), (448,62) and canopy at (282,684) constrain an oblique pinhole fit. Refined aperture axes from the initial 3.68 m pitch to x=2.723 + 3.578j m and estimated eight sill levels. Third-axis sill centers held out on alternating rows, bottom to top: projected (295,654),(261,352),(243,201),(233,112); read (293,652),(261,350),(242,201),(233,111). Roof corners and canopy less precise, residuals up to about 14 pixels; widths and projected leaves estimated."
+  },
+  "caveats": "Partial 2008 elevation, not current occupancy. Hidden bays continued by rhythm. Canopy mass only; doors, flags and emblem omitted. The 12 m wing 3904052362 and upper map parts 3904052242, 3904052332 and 3904052312 remain generated; 2661705952 is hidden. These simplified upper forms do not reproduce measured roof heights (front center 37.30 m and mechanical zone 45.70 m above sidewalk), or lower rear terraces around 7–22 m. Preserve supporting mass to avoid a floating map stack. The two upper shoulder widths and parapet depths are approximate."
+}

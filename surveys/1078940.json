@@ -1,0 +1,138 @@
+{
+  "bin": 1078940,
+  "tile": [
+    4824,
+    6160
+  ],
+  "feature": 3173541472,
+  "ring": [
+    [
+      3830,
+      747
+    ],
+    [
+      3822,
+      663
+    ],
+    [
+      3745,
+      670
+    ],
+    [
+      3752,
+      754
+    ],
+    [
+      3755,
+      759
+    ],
+    [
+      3761,
+      762
+    ],
+    [
+      3766,
+      760
+    ],
+    [
+      3770,
+      754
+    ],
+    [
+      3766,
+      702
+    ],
+    [
+      3807,
+      699
+    ],
+    [
+      3812,
+      750
+    ],
+    [
+      3815,
+      754
+    ],
+    [
+      3818,
+      755
+    ],
+    [
+      3824,
+      755
+    ],
+    [
+      3828,
+      752
+    ]
+  ],
+  "bbl": "1002440040",
+  "address": "621 Water Street, Manhattan",
+  "identity": "621 Water Street, former Gouverneur Hospital building. City BIN 1078940 lot 1002440040 matches the photo address and U-shaped map part. Photo looks from South Street toward the court between the two round ends. The longer receding wall to the right faces Gouverneur Slip East; the north Water Street face lies behind it.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Gouvenerneur-hospital-621-water.jpg",
+      "credit": "Americasroof",
+      "date": "2009-04-02",
+      "license": "CC BY 3.0",
+      "size": [
+        960,
+        788
+      ],
+      "observed": "Two brick round ends with ribbed parapets, three stacked iron-railed galleries under a common curved canopy. Tall near-paired sash behind the galleries, grilles, round-headed openings beneath. East wall has several single and paired bays, red splayed heads and keyed arches, a high band of corbelled brick. Cars, signs and a pole obscure portions of the lower and central openings.",
+      "sha256": "bd3f58e6261a809e481e022350823a35194da318623e92aa7a8372930d104a08",
+      "controls": {
+        "format": "Approximate [x, height, outward z, image u, v]. Also used top and left silhouette limits for each round end and canopy.",
+        "points": [
+          [
+            0,
+            24.8,
+            0,
+            400,
+            31
+          ],
+          [
+            38.19,
+            24.8,
+            0,
+            925,
+            249
+          ],
+          [
+            0,
+            0,
+            0,
+            438,
+            729
+          ],
+          [
+            0,
+            23.55,
+            0,
+            405,
+            62
+          ],
+          [
+            38.19,
+            23.55,
+            0,
+            929,
+            270
+          ]
+        ]
+      },
+      "check": "Approximate pinhole camera at (-17.20,1.31,24.96) with focal length 946 px. Compared projected gallery and opening bands with source. Canopy and gallery rims at (370,149), (370,254), (378,372), (385,504) suggest 18.22,14.44,10.50,6.42 m. At (590,541) and (596,620) first full arch projects to station 7.1 m with head 5.9 and sill 3.1. Adjusted east window widths and reduced pair count below top floor; individual openings less certain near the pole."
+    }
+  ],
+  "fit": {
+    "frame": "Model x runs from the southeast tangent north along Gouverneur Slip East, outward z faces the street. First side 38.19 m. Viewer deck -0.68 m. Laser sampling uses separate Water Street coordinates u west and d south, relative to the northeast corner of the footprint.",
+    "grade": "412 class 2 returns south of the two drums (0<u<35, d>43 m) give 2.49 m median elevation. North sidewalk is higher: 4.44 m median from 322 ground points. Use one South Street level for the flat city.",
+    "roof": "USGS roof interiors east (0.8<u<7, 21<d<39), west (28<u<34, 16<d<39), north (0.8<u<34.2, 1<d<7). Reserve squares where (floor(u/2)+2*floor(d/2)) mod 5 = 0. Respective training medians above south grade 23.53, 23.62, 23.63 m. On 57, 77, 107 reserved samples, median absolute errors 0.05, 0.08, 0.07 m, within half a metre 100%, 75%, 95%. Use one 23.58 m roof. East coping 24.79 m median among 67 returns above 24 m at -0.7<u<0.5 and 4<d<38. East gallery canopy median 18.22 m on 42 high samples (-2.4<u<10, d>42, elevation>19).",
+    "parts": "Central raised part has returns near 26.85 m (107 samples at 14<u<22, 10<d<15); keep mapped 24–27 m part 3173541452, seating it on a short plinth. Preserve service parts 3173541440 and low courtyard mass 3173541482. Ignore hidden 2780795850 per tile rendering."
+  },
+  "caveats": [
+    "Study of the east elevation and two round ends only. No photographed entrance. North, west and courtyard walls are plain; extrapolated unseen railing returns, far drum bays, partial windows and depth of decoration. Street fence and signs omitted.",
+    "Model uses mapped facets rather than precise curves for the masonry. It simplifies the floor levels, roof plant and a higher cluster on the west wing, and does not reproduce the full street slope. Upper and service map parts remain generated; the distinct projection and roof heights do not agree exactly with the scan."
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "bin": 2014129,
+  "tile": [
+    4828,
+    6150
+  ],
+  "feature": 2751235920,
+  "ring": [
+    [
+      19436,
+      -36922
+    ],
+    [
+      19452,
+      -36912
+    ],
+    [
+      19449,
+      -36906
+    ],
+    [
+      19465,
+      -36897
+    ],
+    [
+      19472,
+      -36910
+    ],
+    [
+      19481,
+      -36904
+    ],
+    [
+      19489,
+      -36907
+    ],
+    [
+      19493,
+      -36914
+    ],
+    [
+      19491,
+      -36919
+    ],
+    [
+      19498,
+      -36930
+    ],
+    [
+      19496,
+      -36931
+    ],
+    [
+      19503,
+      -36943
+    ],
+    [
+      19506,
+      -36941
+    ],
+    [
+      19516,
+      -36957
+    ],
+    [
+      19511,
+      -36960
+    ],
+    [
+      19516,
+      -36970
+    ],
+    [
+      19498,
+      -36981
+    ],
+    [
+      19492,
+      -36971
+    ],
+    [
+      19489,
+      -36973
+    ],
+    [
+      19471,
+      -36942
+    ],
+    [
+      19444,
+      -36957
+    ],
+    [
+      19427,
+      -36927
+    ],
+    [
+      19429,
+      -36925
+    ],
+    [
+      19426,
+      -36920
+    ],
+    [
+      19432,
+      -36916
+    ]
+  ],
+  "bbl": 2031900001,
+  "address": "St. James Episcopal Church, Bronx",
+  "identity": "City match to 1865 record on lot 2031900001. No street number in matched record. The Commons view looks north towards the south side of the church; the low porch on the left, recessed two-window wall and broad projecting gable to the right line up with the south edges. The main ridge and transverse lower peak agree with the scan.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:St._James_Episcopal_Church,_Bronx,_NY.jpg",
+      "credit": "Jim.henderson",
+      "license": "CC0 1.0",
+      "date": "2010-12-11",
+      "size": [
+        960,
+        609
+      ],
+      "sha256": "56bb832efdd74f2c7e3bb165ed00f9f8cbe47251ac1fdd1fc2a8b09988b05349",
+      "observed": "Grey-brown irregular masonry, warm stone arch rings, grey slate, pointed porch with pale boards and red double door. Two tall paired lights behind trees. Cross gable: sixfold traceried rose, two single lancets and a narrower red pair of doors on a railed landing. Tiny rooflet above the porch. Far right end partly hidden.",
+      "controlsPx": {
+        "aisleWindowCenters": [
+          [
+            327,
+            419
+          ],
+          [
+            475,
+            419
+          ]
+        ],
+        "porchDoor": [
+          120,
+          395,
+          189,
+          522
+        ],
+        "rose": [
+          674,
+          280,
+          54
+        ],
+        "singleLights": [
+          [
+            600,
+            364,
+            466
+          ],
+          [
+            759,
+            364,
+            465
+          ]
+        ],
+        "door": [
+          662,
+          411,
+          699,
+          506
+        ],
+        "gable": [
+          [
+            538,
+            325
+          ],
+          [
+            665,
+            79
+          ],
+          [
+            815,
+            325
+          ]
+        ]
+      }
+    }
+  ],
+  "fit": {
+    "aisle": 5.61,
+    "ridge": 15.35,
+    "rosePeak": 12.85,
+    "ground": "USGS NY_NewYorkCity EPT. Local metres from first vertex along aisle (x), depth inland (d). Median of 83 class 2 hits at −4 < x < 17, −8 < d < −3.3: 40.43 m, 10–90% 40.26–40.50 m. Flat world; terrain drops around the apse and at rear. The view stands on bare terrain (−2 m); modeled openings use the nearby pavement datum (−0.68 m) and the bases extend down to terrain.",
+    "roof": "Class 1 points above 5 m. At x 0.3 to 8 and d 0.05 to 3.4, slope 0.536, eave 5.61 m on 36 hits. Nine withheld hits in 1 m cells (floor(x) + 2 floor(d)) mod 5 = 0: median absolute error 0.034 m, all within half a metre. Steeper south slope (d 3.65–7.5, x −3 to 8) less certain: 1.76 slope, 2/4 held hits within half a metre. Ten ridge hits at x 0–7.5 and d 7–8.5 have median 15.2 m; next ten at x 9–16 median 15.3 m. Cross gable east slope −1.76 (x 12.7 to 16.25, d −2.5 to 3.7), 3/4 held hits within half a metre. Rear slopes mixed, peak approximated from 11 m high returns.",
+    "reading": "Widths from mapped edges: aisle 8.54 m, projecting cross gable 8.31 m and porch 3.26 m. Use separate scales for the stepped planes. The gable is about 33 px/m, with a 1.5 m glass radius. Heights referred to the front foot of the wall; side steps hide the actual bottom of the door.",
+    "projection": "Separate approximate wall planes, not a camera calibration. Cross gable local x,y to pixels (536 + 32.9x − 0.7y, 510 − 33.15y); rose shifted from (4.12,7.07) to (4.28,6.94) m after overlay, projecting to (672,280) versus (674,280). Lancet tips raised to 4.41 m, projecting near (598,364) and (755,364). Aisle lights referenced to (246,517) at 32.7 px/m across and 31 px/m up; tips raised to 4.86 m."
+  },
+  "caveats": [
+    "Only the south elevation is photo-fitted. The porch top and second paired light are partly obscured. Rail, tracery, masonry colors, pane divisions, joint depths and roof edges simplified. No survey of interior, later work or unseen openings. Rear roofs and lower apse are approximate masses, not separately validated planes.",
+    "The same 18 m extrusion is clipped at local −64 in tile 4828,6151 (feature 2760618820). All thirteen off-clip vertices coincide, with both cut endpoints truncated to integer grid. Suppress this particular duplicate only in Illustrated."
+  ]
+}

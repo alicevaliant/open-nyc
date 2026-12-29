@@ -1,0 +1,200 @@
+{
+  "bin": 2118170,
+  "address": "LuEsther T. Mertz Library, New York Botanical Garden, Bronx",
+  "bbl": "2032720001",
+  "tile": [
+    4829,
+    6150
+  ],
+  "feature": 2848357682,
+  "ring": [
+    [
+      23292,
+      -37597
+    ],
+    [
+      23310,
+      -37566
+    ],
+    [
+      23323,
+      -37574
+    ],
+    [
+      23350,
+      -37529
+    ],
+    [
+      23328,
+      -37517
+    ],
+    [
+      23345,
+      -37488
+    ],
+    [
+      23371,
+      -37503
+    ],
+    [
+      23370,
+      -37505
+    ],
+    [
+      23374,
+      -37508
+    ],
+    [
+      23385,
+      -37489
+    ],
+    [
+      23353,
+      -37470
+    ],
+    [
+      23368,
+      -37445
+    ],
+    [
+      23417,
+      -37474
+    ],
+    [
+      23403,
+      -37499
+    ],
+    [
+      23391,
+      -37492
+    ],
+    [
+      23380,
+      -37511
+    ],
+    [
+      23394,
+      -37519
+    ],
+    [
+      23379,
+      -37544
+    ],
+    [
+      23375,
+      -37541
+    ],
+    [
+      23368,
+      -37552
+    ],
+    [
+      23399,
+      -37570
+    ],
+    [
+      23388,
+      -37588
+    ],
+    [
+      23386,
+      -37587
+    ],
+    [
+      23352,
+      -37646
+    ],
+    [
+      23323,
+      -37629
+    ],
+    [
+      23301,
+      -37666
+    ],
+    [
+      23306,
+      -37669
+    ],
+    [
+      23292,
+      -37693
+    ],
+    [
+      23268,
+      -37679
+    ],
+    [
+      23267,
+      -37681
+    ],
+    [
+      23241,
+      -37666
+    ],
+    [
+      23258,
+      -37638
+    ],
+    [
+      23279,
+      -37650
+    ],
+    [
+      23305,
+      -37605
+    ]
+  ],
+  "identity": "Named by the photograph, whose listed position projects to x −6.93 m and depth −43.56 relative to the stepped entrance. The view toward the east-southeast agrees with this orientation and the longer exposed right wing. Linked way 284835768 (Q31079305), overlap 95/95%, and the full stepped city footprint match BIN and lot. Only the ground feature is fitted.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Mertz_Library_NYBG_sun_midday_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2016-06-15",
+      "license": "CC0 1.0",
+      "size": [
+        960,
+        720
+      ],
+      "sha256": "0d27262416c648437a83c0d750da0b49ca599f30628ac5f6499c1c75948a4aae",
+      "observed": "From the west. Four tall pale shafts, an open balustrade and low triangular crest; three portal bays (center partly hidden by a banner); seven upper lights grouped 2/3/2. To the right, tall divided round heads over square windows, three raised dormers on a dark attic, then the projecting pavilion. Only part of the left wing is visible. Hedges and a fountain hide lower work. Small green dome just visible over the central block.",
+      "controls": "Central wall-plane anchors [x,h,u,v] on the 960 px preview; grade and obscured corners estimated.",
+      "plane": [
+        [
+          0,
+          23.0,
+          246,
+          207
+        ],
+        [
+          16.22,
+          23,
+          495,
+          254
+        ],
+        [
+          16.22,
+          4,
+          493,
+          500
+        ],
+        [
+          0,
+          4,
+          226,
+          502
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "grade": "USGS NY_NewYorkCity. Approximate front grade 29.45 m from class 2 returns: x −19 to −7, depth 0–4 median 29.47 (49); x 18–26, depth −8 to 3 median 29.42 (81). Viewer grade −1.56.",
+    "roof": "Class 1 wing interiors: x −17 to −4 and 19 to 36, depth 8–17 m, medians 51.21 and 51.19 m (102 and 148 returns). Exclude (floor(x/2)+3 floor(depth/2)) mod 5 = 0 for fits of 51.21 and 51.19, withheld median absolute errors 0.12 and 0.10 m, all 21 and 27 within 0.5 m. Use 21.75 m over grade. Central slab median 52.65 (104); rear deck x 0–24, depth 29–34 median 48.98 (127); rear right x 27–34 depth 30–34 median 42.82 (22). Far extension x 65–75, depth −3 to 20 median 31.87 (269); adjacent ground about 27.7. Its deck is low relative to entrance grade, not another tall wing.",
+    "entrance": "Returns in front of the wall near x 4–12 show a landing at about 33.44 m, a projecting entablature near 47.1, and falling tread heights toward depth −8. Flat park grade requires an extrapolated lower run.",
+    "projection": "Wall-plane check: initial central crown (378,340) against (373,337); right crown (451,357) against (447,361). Adjusted center lines and heights to (3.10,14.67), (7.96,15.27), (12.86,14.22) for final projected residuals at three heads 0.6, 2.8, 1.9 px. Crest apex and base center residuals below 3 px. Packed wall trim visually checked; frontal-plane alignment, not independent validation of depth."
+  },
+  "caveats": [
+    "Partial entrance and adjoining wing study. Left extension mirrored from the right; far ends, back and low annex plain. Flags, temporary banner, fountain, planting and fine carving omitted. Lower openings and stair count inferred.",
+    "The retained generated 32–40 m upper part 3349655452 conflicts with a rounded scan profile cresting around 32 m above grade. The drum is a transition to that polygon, not a reconstruction of the dome."
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "bin": 1015937,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 1629792532,
+  "ring": [
+    [
+      3704,
+      -8876
+    ],
+    [
+      3754,
+      -8848
+    ],
+    [
+      3791,
+      -8915
+    ],
+    [
+      3741,
+      -8943
+    ]
+  ],
+  "bbl": 1008387501,
+  "address": "400 Fifth Avenue, Manhattan",
+  "identity": "City BIN, lot and 400 5 Avenue address match the named Commons subject. Corner seen looking northwest: shorter face on West 36th Street to left and longer face on Fifth Avenue to right. Only the inner tower ring is visible in map dispatch.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:400_Fifth_Ave_May_2017.png",
+      "credit": "Godsfriendchuck",
+      "date": "2017-05-06",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        735
+      ],
+      "sha256": "1ba3c32c0b1d47c02fc776796595b873076da9b2f3251394fb022a7b8eed9f69",
+      "observed": "Cool glazed tower with light vertical ribs, rows of paired faceted panes, pale aprons, a dark break between tiers and raised blue cap sections with horizontal divisions. The nearer, wider base has a rounded corner and is distinct from this tower ring. Street level not shown."
+    }
+  ],
+  "fit": {
+    "datum": "USGS NY_NewYorkCity EPT. Median 21.40 m, 50 class 2 returns within 1–6 m south of W 36th edge; farther 5–10 m strip 21.35 m (163). Grade varies, especially along Fifth; model referenced to -0.68 m.",
+    "roof": "u from west to east along 25.94 m W 36th Street face; d into lot. Of returns above 179 m relative to datum, split by floor(u) parity: on rim (2<u<25, 0.5<d<34, and u<3.1 or u>24.65 or d<1.2 or d>33.3), 90th percentile 193.32 / 193.34 m (228 / 32); front interior (11<u<21, 2.8<d<8.2) median 185.53 / 185.56 (18 / 30); rear (5<u<19, 23<d<32) 191.23 / 191.19 (82 / 71). Use screen crest 193.33, inner deck 185.53 and simplified raised shelf 191.2 m. This checks levels, not boundaries. High rim agrees better with map 193 than city height 180.4. A few interior returns up to 206 m not resolved.",
+    "photo": "Rectify to bay grids between the cap and dark transverse band: W 36th pixels clockwise from upper left [204,68] [257,13] [236,194] [143,277]; Fifth [257,13] [336,100] [371,307] [236,194]. Five and eight paired strips. Below band, use corresponding edge points [97,462] [212,403] [402,523] near obstruction by rounded base. About thirteen modules below band, thirty-one above to the screen; repeat estimates, not independently surveyed floors. Fit lower edge 35.5 m from nearby ledge returns outside tower (median 35.58 m of 380 higher than 10 m, 0<u<26 and −4<d<−0.4). Approximate 78–81.5 m belt, 181.4 m screen onset, four screen divisions. No calibration for small projections.",
+    "comparison": "Reproject equally spaced upper axes between screen rim and top of belt onto both source quadrilaterals. At 125 m the center of the short face projects to [210,132]; the first and last Fifth Avenue axes to [255,105] and [347,195]. Pattern agrees approximately; perspective and variations at outside bays preclude a pane-by-pane fit. Keep the freestanding dark belt sections between closed corners; extend upper glazing to the corner."
+  },
+  "caveats": [
+    "Partial upper elevation study. Lower walls and opposite faces retain generated treatment. The separate outline 863371422 is hide_3d; no attempt to restore the wider rounded podium or openings on it. The ring is slightly wider than high wall returns, especially on the west.",
+    "Bay folds, projected ribs, floor cadence, mechanical-screen arrangement and inner roof limits are estimates. Shadow, steep perspective, rounded base and small image limit precision. No claim of current condition."
+  ]
+}

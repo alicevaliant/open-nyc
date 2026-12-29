@@ -1,0 +1,128 @@
+{
+  "bin": 1036890,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 2940094042,
+  "ring": [
+    [
+      6431,
+      -11515
+    ],
+    [
+      6435,
+      -11523
+    ],
+    [
+      6422,
+      -11531
+    ],
+    [
+      6430,
+      -11546
+    ],
+    [
+      6423,
+      -11550
+    ],
+    [
+      6421,
+      -11546
+    ],
+    [
+      6396,
+      -11560
+    ],
+    [
+      6398,
+      -11564
+    ],
+    [
+      6391,
+      -11568
+    ],
+    [
+      6379,
+      -11547
+    ],
+    [
+      6402,
+      -11535
+    ],
+    [
+      6396,
+      -11525
+    ],
+    [
+      6374,
+      -11537
+    ],
+    [
+      6363,
+      -11519
+    ],
+    [
+      6386,
+      -11508
+    ],
+    [
+      6385,
+      -11507
+    ],
+    [
+      6393,
+      -11502
+    ],
+    [
+      6388,
+      -11492
+    ],
+    [
+      6410,
+      -11479
+    ],
+    [
+      6415,
+      -11487
+    ],
+    [
+      6411,
+      -11489
+    ],
+    [
+      6426,
+      -11517
+    ]
+  ],
+  "bbl": 1013110058,
+  "address": "696 Lexington Avenue, Manhattan",
+  "identity": "The 1922 city record ties 696 Lexington Avenue and lot 1013110058 to this BIN. The tile number 696 lies near the Lexington projection, 134 on the distinct low corner. The Commons location falls northeast of the intersection looking southwest. The two taller brick arms wrapping the short corner and the separate setback stack agree with the photograph. Only feature 2940094042 is fitted.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Allerton_Renaissance_Lex_57_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2010-12-28",
+      "license": "CC0 1.0",
+      "size": [
+        500,
+        603
+      ],
+      "sha256": "159c77ff994481678174a9b95b837e4ba4372a45efed85d5a9a2780fb101d97d",
+      "observed": "The two end piers wrap around a much lower, lighter building. A narrow vertical light on each side of the reentrant angle, a broader sash stack on each return, single stacks on the street ends. Dark inset heads, dark panels below some sills, light coping on corbels with small pale squares below it. Left end of the nearer Lexington pier has a blank decorated strip above the upper sash. Snow, signs and the corner building interrupt the lower courses."
+    }
+  ],
+  "fit": {
+    "grade": "USGS class 2 in the two street strips (x=13–21 m or d=32–41 m in the south-wall frame): 784 samples, 12.17 m median, 10–90% 12.01–12.53. Flat viewer grade −0.68.",
+    "frame": "Photo controls and laser samples use [6388,−11492] toward [6410,−11479] as +x with depth d positive north along Lexington. Ring starts instead on the nearer Lexington end.",
+    "laser": "Class 1 above 45 m elevation: at x=7–8.5, d=6–17, 53 samples, median 64.89. East 57th end strips x=1–3 and −16 to −13, d=28.5–30.5, medians 64.93 and 65.02 (15, 20 samples). Lexington north end x=8–11, d=19–22.5, 32 samples, 90th percentile 66.0. Separate lower fields are ~58.5, higher setbacks ~69.1 and 76.5 m elevation.",
+    "height": "The measured 52.73 m deck would swallow the retained 52 m map part (52.68 above viewer grade). Anchor the deck by the 4.2 m measured relative rise to that upper tier: 48.5 m, coping 49.55. Scale the photographed opening heights by 0.92 to retain both steps; no absolute laser fit claimed.",
+    "projection": "Approximate pinhole fit: local x=33.34, d=58.14, eye=1.36 m; yaw −136.2° relative to +d, upward tilt 22.25°, roll −2.99°, focal length 529 px, centre [250,345]. At unscaled parapet height 53.7 m, roof vertices near [11.2,22.9], [4.3,23], [3.9,30.7] project to [157,46], [208,80], [255,36] vs [158,48], [206,78], [256,37].",
+    "openings": "Lexington near-end centres y=97,119,142,168,193,220,248,280,312,345,379,415,450. Recovered heights ~47.7 to 10.0 m, pitch 3.14. Shift the axis toward the corner from d=21.0 to 21.25 for predicted [146,96] and [134,449]. The 57th end adds the row near [270,64]; the inner angle lights at [204,116] and [212,116] flank the return stacks at [180,101] and [235,95].",
+    "retention": "In the built tile, all 44 lower edge vertices including the four retail endpoints preserve map coordinates, colours, wall codes and bay phase. No part change to the low corner or recessed strips."
+  },
+  "caveats": [
+    "Partial upper-wall study only. The adjacent 19 m corner (2662334462), 43 m fields, 10 m rear strip, 52 and 59 m setback parts remain generated. The overall footprint 35724570 is suppressed. No shop surveys or changes to shop layout.",
+    "Retained heights are lower than the laser profiles. Only the two exposed end pairs, inner returns and visible upper strips of this part are interpreted; repeat pattern, recess depth, hardware and trim spacing approximate. Occluded areas are not independently fitted."
+  ]
+}

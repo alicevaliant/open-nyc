@@ -1,0 +1,129 @@
+{
+  "bin": 1072695,
+  "tile": [
+    4826,
+    6156
+  ],
+  "feature": 2668696480,
+  "ring": [
+    [
+      9583,
+      -12846
+    ],
+    [
+      9543,
+      -12774
+    ],
+    [
+      9617,
+      -12733
+    ],
+    [
+      9657,
+      -12805
+    ]
+  ],
+  "bbl": 1014837501,
+  "address": "525 East 71st Street",
+  "identity": "City footprint match for BIN 1072695, BBL 1014837501, 525 E 71 ST. Tower between East 71st and 72nd, across First Avenue from the photographer. File identification and the stepped crown, asymmetrical shaft and street grid support a view looking east.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Belaire_Condominium,_12_October_2006_(100_1498).JPG",
+      "credit": "RatSkrew~commonswiki (own work, listed as Self), Wikimedia Commons",
+      "date": "2006-10-12 (description); upload logged 2006-10-11",
+      "license": "Public domain (author release, PD-self)",
+      "sha256": "1967d2f3715699d21d1dcdce427a13d5d2f7fb1ea3e27a2bdeb0dbaaeec76b48",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Over First Avenue toward a red-brown tower. Three staggered vertical window lines at left, broad blind pier, slender slots and wider windows, thin projecting right edge. Four larger upper rows and a stepped crown. Lower floors occluded, smoke covers part of the upper face.",
+      "controlsPx": [
+        [
+          339,
+          167
+        ],
+        [
+          462,
+          167
+        ],
+        [
+          469,
+          443
+        ],
+        [
+          345,
+          443
+        ]
+      ],
+      "controls": "Approximate shaft envelope between shoulder at 126.9 m and occluding roof line at 69.3 m above grade. Last line estimated by 18 repeats; width 22.9 m. Horizontal marks include returns projected to this plane.",
+      "centresPx": [
+        [
+          348,
+          254
+        ],
+        [
+          365,
+          262
+        ],
+        [
+          377,
+          258
+        ],
+        [
+          418,
+          258
+        ],
+        [
+          433,
+          257
+        ],
+        [
+          462,
+          258
+        ]
+      ],
+      "penthouseRowY": [
+        159,
+        140,
+        120,
+        102
+      ]
+    }
+  ],
+  "fit": {
+    "base": 15.33,
+    "shoulder": 126.9,
+    "axes": [
+      6.02,
+      8.87,
+      11.56,
+      19.12,
+      21.98,
+      27.11
+    ],
+    "widths": [
+      1,
+      1.26,
+      1.37,
+      0.76,
+      1.42,
+      0.93
+    ],
+    "pitch": 3.2,
+    "high": [
+      131.1,
+      135.5,
+      139.6,
+      144.03,
+      150.6,
+      157.76
+    ]
+  },
+  "laser": "USGS NY_NewYorkCity EPT. Local x along west wall toward 71st, d east from wall. Class 2 within x=38–43 d=1–36 (m): n=63 median 9.20 m, 94% within 0.5 m. Class 1 at x=30–36 d=3–36: n=183 median 24.53 m, 68% within 0.5 m. Inside x=0–36 d=0–39, band medians nearest integer ±0.5 m: 136.11 (67), 140.29 (47), 144.68 (32), 148.39 (34), 153.23 (53), 159.30 (66), 166.96 (22). x=8–20 d=10–20 has 112 returns from the mixed high roof, p95 166.96 and max 167.06. Replace the 147 m slab with a low base, 126.9 m shoulder and setbacks to 157.76 m; city 146 m record more nearly fits the upper apartments.",
+  "caveats": [
+    "Source date differs from upload by one day. Do not infer accident damage or exact date. Smoke obscures several bays. No emergency scene reconstructed.",
+    "Photo fit covers the upper west aspect only; edge steps treated as a single plane for pixel checks. Terrace depths, red masonry hues and window depths inferred; continued bays below the visible rows and on the returns illustrative. Base openings unknown.",
+    "Height clusters include façade hits. Setback runs approximated from scan extent, not surveyed corners."
+  ]
+}

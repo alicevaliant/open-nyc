@@ -1632,17 +1632,45 @@ references, not embedded images; individual links, fit limits and credits:
   release) (surveys/4539849.json).
 - Staten Island Borough Hall: Jim.henderson, 2008-06, Public domain (author
   release) (surveys/5000063.json).
+- 17 State Street: BigMacSC99, 2005-09-09, CC BY-SA 3.0
+  (surveys/1000020.json).
+- 90 Broad Street: Unknown photographer, U.S. National Archives and Records
+  Administration, NAID 68145718, local identifier 18-AA-90-50 (War Department,
+  Army Air Forces), 1936-03-10 to 1936-04-02, Public domain in the United
+  States (U.S. federal work; Commons PD-USGov-Military-Air Force)
+  (surveys/1000025.json).
+- 2 Broadway: Radiant Luv, 2014-03-09, CC BY 3.0 (surveys/1000029.json).
+- 1 Bowling Green: ajay_suresh, via Flickr and Wikimedia Commons, 2021-09-26,
+  CC BY 2.0 (surveys/1000042.json).
+- 1 Broadway: Gryffindor (two photographs); Gothika (composite), 2010-05-13,
+  CC BY-SA 3.0 (surveys/1000043.json).
 - 1 Exchange Plaza: Clyde Charles Brown, 2008-09-07, CC BY-SA 4.0
   (surveys/1000807.json).
 - 65 Broadway: Gryffindor, 2010-05-02, CC BY-SA 3.0 (surveys/1000809.json).
+- 71 Broadway: Americasroof, 2009-04-03, CC BY 3.0 (surveys/1000810.json).
+- 50 Broad Street: Elisa.rolle, 2013-10-06, CC BY-SA 4.0
+  (surveys/1000820.json).
 - 55 Broad Street: SnowFire, 2024-05-03, CC BY 4.0 (surveys/1000821.json).
 - 41 Broad Street: Americasroof, 2009-03-26, CC BY 3.0 (surveys/1000823.json).
 - 25 Broad Street: Gryffindor, 2010-04-20, CC BY-SA 3.0
   (https://creativecommons.org/licenses/by-sa/3.0/) (surveys/1000824.json).
+- 90 Pine Street: Joe Mabel, 2013-07-13, CC BY-SA 3.0 (surveys/1000874.json).
 - 88 Pine Street: SnowFire, 2025-03-18, CC BY 4.0 (surveys/1000876.json).
 - 100 Broadway: Gryffindor, 2010-05-15, CC BY-SA 3.0 (surveys/1001024.json).
 - 14 Wall Street: ChrisRuvolo (attributed by Wikimedia Commons), 2007-03-06,
   CC BY-SA 3.0 (surveys/1001025.json).
+- 95 Trinity Place: Gryffindor; composite uploaded by Gothika, 2010-05-15, CC
+  BY-SA 3.0 Unported, https://creativecommons.org/licenses/by-sa/3.0/
+  (surveys/1001029.json).
+- 64 Trinity Place: Clyde Charles Brown, 2025-05-12, CC BY-SA 4.0
+  (surveys/1001031.json).
+- 100 Trinity Place: Tdorante10, 2018-02-01, CC BY-SA 4.0
+  (surveys/1001037.json).
+- 75 West Street: Americasroof (visibility adjustments by Beyond My Ken,
+  2017-04-04), 2009-04-03, CC BY 3.0
+  https://creativecommons.org/licenses/by/3.0/ (surveys/1001060.json).
+- 45 Nassau Street: Beyond My Ken, 2013-04-07, CC BY-SA 4.0
+  (surveys/1001084.json).
 - 33 Liberty Street: Beyond My Ken; proportions adjusted by Philafrenzy
   (2021-03-17), 2015-04-28, CC BY-SA 4.0 (surveys/1001108.json).
 - 170 John Street: Dmadeo, 2008-04-04, CC BY-SA 3.0 (surveys/1001143.json).
@@ -1651,10 +1679,14 @@ references, not embedded images; individual links, fit limits and credits:
   (surveys/1001230.json).
 - 30 Vesey Street: Irving Underhill, Library of Congress, cph.3c26729, 1911,
   Public domain (Public Domain Mark 1.0) (surveys/1001237.json).
+- 225 Broadway: Gryffindor; cropped by Beyond My Ken, 2010-05-31, CC BY-SA 3.0
+  (surveys/1001241.json).
 - 93 Nassau Street: Jim.henderson; visibility adjustments by Beyond My Ken
   (2017), 2010-03-06, CC0 1.0 (surveys/1001242.json).
 - 15 Park Row: Nyjockboy2 at the English Wikipedia, 2008-01, CC BY-SA 3.0
   (surveys/1001249.json).
+- 95 Fulton Street: Clyde Charles Brown, 2025-06-11, CC BY-SA 4.0
+  (surveys/1001280.json).
 - 19 Fulton Street: Jim.henderson, 2021-05-06, CC BY 4.0
   (surveys/1001320.json).
 - 140 Nassau Street: Jim.henderson, 2010-03-27, CC0 1.0
@@ -1677,6 +1709,8 @@ references, not embedded images; individual links, fit limits and credits:
   4.0 (surveys/1007378.json).
 - Bobst Library: Beyond My Ken, 2011-03-29, CC BY-SA 4.0
   (surveys/1008626.json).
+- 375 Hudson Street: Jim.henderson, Wikimedia Commons, 2022-02-23, CC BY-SA
+  4.0 (surveys/1010379.json).
 - 81 Christopher Street: Beyond My Ken, 2013-04-30, CC BY-SA 4.0
   (surveys/1011170.json).
 - Church of Our Lady of Guadalupe and Saint Bernard: James Russiello (James
@@ -1691,6 +1725,8 @@ references, not embedded images; individual links, fit limits and credits:
   (surveys/1015177.json).
 - 1 West 29th Street: Gryffindor (uploaded as Marku1988), 2007-08, Public
   domain (author release) (surveys/1015764.json).
+- 400 Fifth Avenue: Godsfriendchuck, 2017-05-06, CC BY-SA 4.0
+  (surveys/1015937.json).
 - 424 Fifth Avenue: Jim.henderson, 2009-03-08, Public domain
   (surveys/1016004.json).
 - 41 East 14th Street: Jim.henderson, 2008-11-11, Public domain (PD-self)
@@ -1702,10 +1738,14 @@ references, not embedded images; individual links, fit limits and credits:
 - 41 Madison Avenue: Beyond My Ken, 2010-08-09, CC BY-SA 4.0
   (https://creativecommons.org/licenses/by-sa/4.0/) (surveys/1016749.json).
 - 51 Madison Avenue: Dmadeo, 2007-07-30, CC BY-SA 3.0 (surveys/1016880.json).
+- 2 Park Avenue: Beyond My Ken/Above, 2011-05-19, CC BY-SA 4.0
+  (surveys/1017019.json).
 - 4 Park Avenue: Beyond My Ken, 2011-03-04, CC BY-SA 4.0
   (surveys/1017084.json).
 - 16 East 35th Street: David Shankbone, 2007-08, CC BY-SA 3.0
   (surveys/1017097.json).
+- 207 Madison Avenue: Beyond My Ken, 2011-05-19, CC BY-SA 4.0
+  (surveys/1017124.json).
 - 219 Madison Avenue: Mike Peel (www.mikepeel.net), 2017-05-28, CC BY-SA 4.0
   (surveys/1017181.json).
 - 27 East 39th Street: Aquintero82, 2024-03-01, CC0 1.0
@@ -1720,26 +1760,54 @@ references, not embedded images; individual links, fit limits and credits:
   (surveys/1018895.json).
 - 59 Park Avenue: Beyond My Ken, Wikimedia Commons, 2012-08-17, CC BY-SA 4.0
   (surveys/1019119.json).
+- 130 West 42nd Street: Franny Wentzel at English Wikipedia, 2002-05-06, CC
+  BY-SA 3.0 Unported (https://creativecommons.org/licenses/by-sa/3.0/)
+  (surveys/1022577.json).
 - Church of Saint Mary the Virgin: Americasroof at English Wikipedia, October
   2008, CC BY-SA 3.0 Unported (surveys/1022665.json).
 - 125 West 53rd Street: Jim.henderson, 2010-07-31, CC0 1.0
   (surveys/1023163.json).
+- 221 West 41st Street: Americasroof at English Wikipedia, 2008-10-07, CC
+  BY-SA 3.0 Unported (https://creativecommons.org/licenses/by-sa/3.0/)
+  (surveys/1024663.json).
 - 235 West 46th Street: Jim.henderson, 2010-04-02, CC0 1.0
   (surveys/1024737.json).
 - 241 West 49th Street: Jim.henderson, 2008-03-15, Public domain (author
   release) (surveys/1024788.json).
+- 750 Seventh Avenue: Americasroof at English Wikipedia, 2008-10-07, CC BY-SA
+  3.0 (surveys/1024795.json).
+- 630 Ninth Avenue: Beyond My Ken, 2012-03-30, CC BY-SA 4.0
+  (surveys/1024982.json).
 - 302 West 45th Street: Mademoiselle Sabina, 2006-03-04, CC BY-SA 2.5
   (surveys/1024993.json).
+- 368 West End Avenue: Jim.henderson, 2008-11-09, Public domain (released by
+  author) (surveys/1030880.json).
 - 307 West 79th Street: Jim.henderson, 2010-07-18, CC0 1.0
   (surveys/1033718.json).
 - 44 West 44th Street: Americasroof at English Wikipedia, via Wikimedia
   Commons, 2008-10, CC BY-SA 3.0 (surveys/1034203.json).
+- 15 West 43rd Street: Americasroof at English Wikipedia, 2008-10-06, CC BY-SA
+  3.0 (surveys/1034207.json).
+- 7 West 43rd Street: Beyond My Ken, 2013-10-10, CC BY-SA 4.0
+  (surveys/1034208.json).
+- 30 West 44th Street: Epicgenius, Wikimedia Commons, 2021-09-30, CC BY-SA 4.0
+  (surveys/1034215.json).
 - 55 West 46th Street: Larry Platman, 2014-05, CC BY-SA 3.0
   (surveys/1034346.json).
+- 650 Fifth Avenue: Americasroof, 2009-03-04, CC BY-SA 3.0
+  (surveys/1034517.json).
+- 63 West 54th Street: Lamro at English Wikipedia, 2005-04-26, Public domain
+  (author release) (surveys/1034786.json).
 - Fifth Avenue Presbyterian Church: Ajay Suresh (ajay_suresh), 2021-08-21, CC
   BY 2.0 (surveys/1034827.json).
 - 730 Fifth Avenue: Ingfbruno, 2013-04-26, CC BY-SA 3.0
   (surveys/1035053.json).
+- 383 Madison Avenue: C R (Flickr, via Wikimedia Commons), 19 December 2005
+  (EXIF); published on Flickr 20 December and uploaded to Commons 30 December
+  2005, CC BY-SA 2.0 Generic (surveys/1035404.json).
+- 12 East 49th Street: Franny Wentzel at English Wikipedia, 26 January 2006
+  (original upload; exposure date unknown), CC BY-SA 3.0
+  (surveys/1035434.json).
 - 49 East 52nd Street: Americasroof, edited by MenkinAlRire, January 2009;
   edited file uploaded 17 December 2026, CC BY-SA 3.0 (surveys/1035712.json).
 - 370 Park Avenue: Beyond My Ken, 2012-08-04, CC BY-SA 4.0
@@ -1748,23 +1816,42 @@ references, not embedded images; individual links, fit limits and credits:
 - 727 Fifth Avenue: Tom in NYC, 2005-12-10, CC BY 2.0 (surveys/1035792.json).
 - 595 Madison Avenue: Tdorante10 / Wikimedia Commons, 2018-03-22, CC BY-SA 4.0
   (surveys/1036061.json).
+- 125 Park Avenue: Works Project Administration, Federal Writers Project; New
+  York Public Library, Irma and Paul Milstein Division, digital ID 722560f,
+  1936, Public domain (surveys/1036151.json).
+- 526 Lexington Avenue: Jim.henderson, 2011-05-25, CC0 1.0
+  (surveys/1036224.json).
 - 345 Park Avenue: Americasroof at English Wikipedia, 2008-10, CC BY-SA 3.0
   (surveys/1036460.json).
+- 696 Lexington Avenue: Jim.henderson, 2010-12-28, CC0 1.0
+  (surveys/1036890.json).
 - 212 East 42nd Street: DanTD, 2021-11-27, CC BY-SA 4.0
   (surveys/1037547.json).
 - 1 Dag Hammarskjold Plaza: Americasroof, 2009-08-27, CC BY-SA 3.0
   (surveys/1037988.json).
+- 767 Third Avenue: Tdorante10, 2018-04-23, CC BY-SA 4.0
+  (surveys/1037996.json).
+- 919 Third Avenue: Americasroof at English Wikipedia, 2008-04, CC BY-SA 3.0
+  (surveys/1038577.json).
 - 251 East 71st Street: Jim.henderson, Wikimedia Commons, 2024-11-03, CC BY-SA
   4.0 (surveys/1043957.json).
+- 944 Park Avenue: Jim.henderson, 2022-04-08, CC BY-SA 4.0
+  (surveys/1046670.json).
+- 52 East 83rd Street: Americasroof, Wikimedia Commons, 2009-03-16, CC BY-SA
+  3.0 (surveys/1046765.json).
 - 1049 Fifth Avenue: Godsfriendchuck, 2018-06-26, CC BY-SA 4.0
   (surveys/1046842.json).
 - 1049 Park Avenue: Deansfa, 2017-12-10, CC BY-SA 4.0 (surveys/1047971.json).
+- 232 East 90th Street: Deansfa, Wikimedia Commons, 2021-01-22, CC BY-SA 4.0
+  (surveys/1048902.json).
 - Church of Notre Dame: Ndparish at en.wikipedia, 2007-08-31, CC BY-SA 3.0
   (surveys/1056039.json).
 - St. Aloysius Church: Beyond My Ken, 2014-03-29, CC BY-SA 4.0
   (surveys/1058803.json).
 - Casa Italiana: Beyond My Ken, 2014-08-08, CC BY-SA 4.0
   (surveys/1059496.json).
+- Church of St. Catherine of Genoa: Beyond My Ken, 2014-07-11, CC BY-SA 4.0
+  (surveys/1062235.json).
 - Holy Fathers Russian Orthodox Church: Nina Нина, 2010-08-14, CC BY 2.0
   (surveys/1062244.json).
 - 21 Wadsworth Avenue: Jim.henderson, 2011-04-07, CC0 1.0
@@ -1773,34 +1860,65 @@ references, not embedded images; individual links, fit limits and credits:
   (surveys/1064262.json).
 - 551 Fort Washington Avenue: karel.teifer, 2012-09-12, CC BY-SA 3.0
   (surveys/1064361.json).
+- 305 Second Avenue: Beyond My Ken, 2010-08-05, CC BY-SA 4.0
+  (surveys/1069344.json).
 - 461 Fifth Avenue: Matthew G. Bisanz (MBisanz), 2009-06-20, CC BY-SA 3.0
   (surveys/1071438.json).
+- 525 East 71st Street: RatSkrew~commonswiki (own work, listed as Self),
+  Wikimedia Commons, 2006-10-12 (description); upload logged 2006-10-11,
+  Public domain (author release, PD-self) (surveys/1072695.json).
+- 1776 Second Avenue: Deansfa, 2021-02-26, CC BY-SA 4.0
+  (surveys/1073539.json).
 - Elmendorf Reformed Church: Beyond My Ken, 2013-06-30, CC BY-SA 4.0
   (surveys/1074330.json).
 - 25 West 52nd Street: David Shankbone, 2006-08-07, CC BY 2.5
   (surveys/1076265.json).
 - Jerome L. Greene Hall: Behack at English Wikipedia, 2004-10, CC BY-SA 3.0
   Unported (surveys/1076680.json).
+- 29 Gold Street: Beyond My Ken, 2013-04-07, CC BY-SA 4.0
+  (surveys/1077403.json).
 - 11 Warren Street: Ajay Suresh, 2026-05-26, CC BY 4.0 (surveys/1077426.json).
+- 621 Water Street: Americasroof, 2009-04-02, CC BY 3.0
+  (surveys/1078940.json).
+- 1 Police Plaza: Francesco Dazzi, 2005-12-30, CC BY-SA 2.0
+  (surveys/1079143.json).
 - 52 Chambers Street: Upstateherd, 2012-10-21, CC BY-SA 4.0
   (surveys/1079146.json).
 - 280 Broadway: Beyond My Ken, 2013-02-05, CC BY-SA 4.0
   (surveys/1079215.json).
+- 49 Chambers Street: Gryffindor, panorama by Fpo, 2009-03-06, CC BY-SA 3.0
+  (surveys/1079216.json).
 - 25 Mott Street: Americasroof, 2009-04-03, CC BY 3.0 (surveys/1079245.json).
 - 256 Mulberry Street: Jim.henderson, 2008-08-07, Public domain (creator
   release) (surveys/1079992.json).
+- 1350B Broadway: Eden, Janine and Jim, 2021-08-23, CC BY 2.0
+  (surveys/1080606.json).
 - 59 West 44th Street: Epicgenius, 2021-09-23, CC BY-SA 4.0
   (surveys/1081059.json).
 - 290 Henry Street: Beyond My Ken, 2011-09-03, CC BY-SA 4.0
   (surveys/1081966.json).
+- 290 Broadway: Clyde Charles Brown, 2025-05-19, CC BY-SA 4.0 International
+  (surveys/1083094.json).
 - 110 East 42nd Street: Jim.henderson, 2008-08-09, Public domain (author
   release) (surveys/1083181.json).
+- 117 East 14th Street: Jim.henderson, Wikimedia Commons, 2008-06-01, Public
+  domain (released by author) (surveys/1083247.json).
 - 55 Water Street: Beyond My Ken, 2010-09-02, CC BY-SA 4.0
   (surveys/1083346.json).
+- 75 Wall Street: Tdorante10, 2018-08-09, CC BY-SA 4.0 (surveys/1085950.json).
 - 300 Madison Avenue: Eden, Janine and Jim from New York City, 2012-11-04, CC
   BY 2.0 (surveys/1085972.json).
+- 19 East 57th Street: Portzamparc Francais at French Wikipedia (original
+  uploader); description credits Atelier Christian de Portzamparc, 2008-01-21,
+  CC BY-SA 2.0 France (surveys/1086164.json).
 - 3 Bryant Park: Americasroof at English Wikipedia, 2008-10, CC BY-SA 3.0
   Unported (surveys/1087119.json).
+- 445 Lafayette Street: Jim.henderson, 2010-08-14, CC0 1.0
+  (surveys/1087152.json).
+- 171 West Street: Jim.henderson, 2013-10-24, CC BY-SA 3.0
+  (surveys/1087170.json).
+- 422 West 42nd Street: Jim.henderson, 2012-07-10, CC0 1.0
+  (surveys/1087184.json).
 - 104 West 32nd Street: Jim.henderson, 2017-09-24, CC BY-SA 4.0
   (surveys/1088533.json).
 - 161 Front Street: Clyde Charles Brown, 2025-06-11, CC BY-SA 4.0
@@ -1809,17 +1927,26 @@ references, not embedded images; individual links, fit limits and credits:
   (surveys/2002870.json).
 - Hunts Point Library: Jim.henderson, 2013-05-10, CC0 1.0
   (surveys/2005755.json).
+- St. James Episcopal Church: Jim.henderson, 2010-12-11, CC0 1.0
+  (surveys/2014129.json).
 - Parkchester Library: Hugo L. González, 2019-06-15, CC BY-SA 4.0
   (surveys/2028890.json).
 - Kingsbridge Armory: © Caleb Long (CPacker at English Wikipedia), 2005, CC
   BY-SA 2.5 (surveys/2098784.json).
+- LuEsther T. Mertz Library: Jim.henderson, 2016-06-15, CC0 1.0
+  (surveys/2118170.json).
 - 340 Jay Street: BrokenSegue, 2023-05-16, CC BY-SA 4.0
   (surveys/3000259.json).
+- 16 Court Street: Jim Henderson (Wikis Take Manhattan), 2008-10-04, Public
+  domain (author release); also tagged CC BY-SA 3.0 Unported
+  (surveys/3002108.json).
 - Old Stone House: Dmadeo, 2008-10-05, CC BY-SA 3.0 (surveys/3021055.json).
 - Park Slope Jewish Center: Beyond My Ken, 2013-02-24, CC BY-SA 4.0
   (surveys/3026500.json).
 - Park Slope Armory: Beyond My Ken, 2013-02-24, CC BY-SA 4.0
   (surveys/3026581.json).
+- Transfiguration Cathedral: Jim.henderson, 2007-10-02, Public domain (author
+  release) (surveys/3061568.json).
 - 179 Moore Street: Jim.henderson, 2023-04-22, CC BY-SA 4.0
   (surveys/3071480.json).
 - Saint James Cathedral: Jim.henderson, Wikimedia Commons, 2010-05-30, CC0 1.0
@@ -1828,6 +1955,9 @@ references, not embedded images; individual links, fit limits and credits:
   release) (surveys/3319505.json).
 - 64 Avenue X: Jim.henderson, 2008-09-07, Public domain (author release)
   (surveys/3385667.json).
+- 14 MetroTech Center: GrissJr, 2016-09-20, CC BY-SA 4.0
+  (surveys/3397012.json).
+- 461 Dean Street: GrissJr, 2017-08-01, CC BY-SA 4.0 (surveys/3398591.json).
 - 119-17 Union Turnpike: Jim.henderson, 2009-11-22, CC0 1.0
   (surveys/4079979.json).
 - Flushing Town Hall: Jim.henderson, 2009-04-19, Public domain

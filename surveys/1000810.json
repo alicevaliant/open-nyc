@@ -1,0 +1,52 @@
+{
+  "bin": 1000810,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 2780534810,
+  "ring": [
+    [
+      -1555,
+      1645
+    ],
+    [
+      -1529,
+      1599
+    ],
+    [
+      -1668,
+      1539
+    ],
+    [
+      -1681,
+      1570
+    ]
+  ],
+  "bbl": "1000210006",
+  "address": "71 Broadway, Manhattan",
+  "identity": "City record 71 BROADWAY matches the Commons caption and 71 in the view. Short 23.91 m Broadway wall at left meets the bright attached neighbor (89 m feature 2780536112). Long wall at right faces Rector Street. The mapped street intersection and fixed shop positions agree with this northeast corner; the Commons object coordinates are offset roughly 50 m from the footprint centre and are not a camera control.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Empire-building-71-broadway.jpg",
+      "credit": "Americasroof",
+      "date": "2009-04-03",
+      "license": "CC BY 3.0",
+      "sha256": "114e96e79f8c44c2dc68edaf67afe06c06538ed5e70981e9dc82ebf5dc127208",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Pale horizontally coursed wall turning around a narrow windowed corner. On the short left wall, several dark groups between the attached bright neighbor and corner. Right return: a broad pedimented bay, narrow slit, grouped lights and a run of at least four round heads. Pale balcony ledges and dark railings. Smaller arched row over a strong course, then twelve shaft rows visible at corner, with wider belts interrupting them. Upper termination and ground details not fitted."
+    }
+  ],
+  "fit": {
+    "laser": "USGS NY_NewYorkCity EPT, x from Broadway left, z toward street. Class 2 grade median 10.58 m, 83 returns in x 0–23, z 1–7. For x 2–21 and z −13 to −4, 173 points at median 100.60 m (P10–90 100.53–100.68), or 90.02 above sidewalk. Further back, x 2–17, z −44 to −21, 489 points at 107.70 median, P90 113.46. These are the stacked roofs, not the interface to the modeled part. Preserve the mapped absolute 77 m interface to avoid a gap or overlap with the separate upper parts.",
+    "projection": "Perspective check on the near corner in preview pixels: y=(655−6.589h)/(1+.016063h), with grade 655, h20 at 396 and h77 at 66 as scale assumptions. Courses at h5.9,10.1,14.7,24.6 predict 563,506,452,353 vs 563,506,451,352. Twelve shaft centres between y337 and 74; use increasing intervals from 4.2 to 4.5 m to follow the image. Rough Broadway rectangle (109,664) (219,655) (205,392) (126,470) to x0–22 h0–20 suggests lower groups at x4,7.6,11.5,15.8,20. Rector rectangle (251,654) (491,640) (481,450) (242,395) to x2–24 h0–20. At h16.8, x13.9,16.9,19.9,22.9 reproject near (391,463) (421,469) (448,474) (474,478) vs marks (390,465) (419,470) (445,471) (474,477). Approximate scale, not independent camera recovery.",
+    "retained": "The 77 m map top meets the generated inset, including its corner above a shallow shelf. Ground story keeps the Broadway and Trinity Place shop planes clear. West upper wall uses the generic shader; lower Rector glazing and distant openings are schematic."
+  },
+  "caveats": [
+    "Only the exposed Broadway and near Rector architecture above retained shop slots is photo-led. Rounded corner simplified to a facet, grouping, depths and balcony detail estimated. Beyond the crop the Rector rhythm is extrapolated. No claim to the distant rear or interiors.",
+    "Features 3752030692 and 3752030662 remain generated at map elevations 77–83 and 83–89; their tops undershoot lidar. Commons description dates the photograph April 3, 2009, EXIF April 2."
+  ]
+}

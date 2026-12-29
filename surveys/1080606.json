@@ -1,0 +1,105 @@
+{
+  "bin": 1080606,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 3025949912,
+  "ring": [
+    [
+      3062,
+      -9084
+    ],
+    [
+      3089,
+      -9068
+    ],
+    [
+      3099,
+      -9087
+    ],
+    [
+      3103,
+      -9084
+    ],
+    [
+      3123,
+      -9120
+    ],
+    [
+      3115,
+      -9124
+    ],
+    [
+      3119,
+      -9131
+    ],
+    [
+      3079,
+      -9153
+    ],
+    [
+      3076,
+      -9147
+    ],
+    [
+      3067,
+      -9152
+    ],
+    [
+      3061,
+      -9111
+    ],
+    [
+      3066,
+      -9111
+    ]
+  ],
+  "bbl": 1008110031,
+  "address": "1350B Broadway, Manhattan",
+  "identity": "The tile matcher identifies feature 3025949912 as part of the Herald Square Building, BIN 1080606, BBL 1008110031. The city address is 1350B Broadway; the Commons description uses 1350 Broadway. The camera coordinates (40.749861, −73.987970) place the photographer south of the tower. Its stepped side bays and narrow upper face behind a separate low end block agree with the tile layout.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Herald_Square_Building_(51399161249).jpg",
+      "credit": "Eden, Janine and Jim",
+      "date": "2021-08-23",
+      "license": "CC BY 2.0",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "1c6845de81357f76c0b5f485bb980c938a52d2bd102cb92416202344dc8c3df6",
+      "observed": "Above the low roof, five narrow vertical files in the central panel: dark central slot, pale rib either side rising above the rim, thinner warm-toned piers and repeating sash lights. Horizontal dark heads and mid rails read best on the outer two files. Outside the panel, three more openings on either side step down towards the street walls. Lower openings disappear behind the foreground block.",
+      "licenseURL": "https://creativecommons.org/licenses/by/2.0/",
+      "controlsPx": [
+        [
+          230,
+          183
+        ],
+        [
+          287.5,
+          165
+        ],
+        [
+          285,
+          486
+        ],
+        [
+          207,
+          491
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. In metres: x along ring[0] to ring[1], d into the site. The low separate wing blocks a ground measurement directly in front. Sidewalk median 15.39 m on 139 class 2 returns at 20.9<x<27 and −15<d<15. Model grade −0.68 m.",
+    "roof": "Class 1 heights relative to sidewalk. Between x=1–13 and d=1–4, 30 returns give median deck 88.15 m. Withhold every fifth sample in scan order rotating five times; training medians predict 25 within 0.5 m and median absolute error 0.03 m. At x=10–13 d=5–15, 36 returns, median 88.10 m, 22 within 0.5 m, median error 0.065 m. Not one constant roof: central upper returns at x=3–9 d=6–15 have median 95.51 m (57), x=−4–8 d=17–26 median 100.09 m (122).",
+    "parts": "Only the 91 m ground-based central ring is changed. Model its lower measured deck and continue up to map y=91 under the two exact upper rings so they remain supported. Leave generated 94/100 m caps, 66–88 m stepped shoulders and 18 m low wing untouched. The hidden 100 m outer outline is not a wall.",
+    "photo": "Rectify the central south panel only, clockwise from upper left, between estimated 89.4 m coping and 18 m at the adjoining roof; lower left is occluded. Width 14.20 m. Widened lower image controls from 69 to 78 px to align the outer files. Read axes at 2.34, 4.48, 6.72, 9.33, 11.73 m. Repeated heads and sills suggest 19 rows on a 3.57 m pitch. Bottom and centre lights less clear; regularized to visible outer rows.",
+    "check": "Glazing midpoints projected back to source: top outer pair (238,193), (277,182); compare approximately (238,194), (277,181). Ten rows below: (230,329), (274,320), compared with (230,330), (274,321). Sixteen below: (223,433), (272,427), against (223,432), (272,427). These check the plane, not fin projection."
+  },
+  "caveats": [
+    "Partial upper south elevation only. Photo and lidar are not contemporaneous. No survey of the entry, neighboring wings or other elevations. The side and rear walls retain a procedural treatment.",
+    "Window subdivisions, narrow center slit and vertical rib relief are schematic. Lowest rows extrapolated behind low wing. Tower parapet and contact with generated caps are estimated; the scan does not verify exact extents."
+  ]
+}

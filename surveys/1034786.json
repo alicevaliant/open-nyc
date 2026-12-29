@@ -1,0 +1,78 @@
+{
+  "bin": 1034786,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 2651492842,
+  "ring": [
+    [
+      4758,
+      -11920
+    ],
+    [
+      4785,
+      -11905
+    ],
+    [
+      4789,
+      -11912
+    ],
+    [
+      4802,
+      -11904
+    ],
+    [
+      4798,
+      -11897
+    ],
+    [
+      4827,
+      -11880
+    ],
+    [
+      4866,
+      -11949
+    ],
+    [
+      4853,
+      -11956
+    ],
+    [
+      4850,
+      -11949
+    ],
+    [
+      4793,
+      -11981
+    ]
+  ],
+  "bbl": "1012700001",
+  "address": "63 West 54th Street, Manhattan",
+  "identity": "The Commons description locates this eastward view across Sixth Avenue and 54th Street. The southwest corner of the mapped 1926, 35-floor building at 63 W 54 ST has a divided 54th Street front with a central notch; its single mapped ground shell matches this BIN. The two distinct hipped profiles and higher northwest cap are also identifiable in the laser returns. The higher slab against the back is a separate footprint, not part of this study.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Warwick_Hotel.JPG",
+      "credit": "Lamro at English Wikipedia",
+      "date": "2005-04-26",
+      "license": "Public domain (author release)",
+      "size": [
+        500,
+        668
+      ],
+      "sha256": "397bd7406fb276bd930450fba01e08cf7179a880cb1314ace46602e1e80c9530",
+      "observed": "Upper southwest oblique only. Tan masonry above successive pale parapets. Above the shoulder are four floors of pair/single/pair on Sixth and five pairs along 54th, with a columned level above. Twin arches and little balcony rails under shaped gables on both faces. Green hipped roofs at two heights, upper oculus, finial and dark-topped chimney."
+    }
+  ],
+  "fit": {
+    "scope": "Upper architecture from about 61 m above grade. x runs along 54th from Sixth, depth d increases north along Sixth. Original ten-point ground polygon. Shared wallPlan over 18 inferred lower levels; grade −0.68. Upper ledges at 67.64, 80.29, 97.15 m.",
+    "photo": "Pinhole fit from approximate tier corners: station (x −58.94, h 94.89, d −37.97 m), focal length 851 px, principal point (250,334). Adjusted west shaft window axes and shoulder group count after projecting packed mesh. Lower shaft row just under gallery: centers read near x130,140,171,207,218 at y317–319, predicted x130,139,170,205,216 at y314–317. Upper ledge corners read (110,258), (228,254), (346,255), projected near (107,258), (230,255), (342,260). Shoulder and base corners less certain, differences of 10–20 px.",
+    "lidar": "USGS NY_NewYorkCity EPT. Grade 19.05 m, median of 260 class 2 points 1–6 m beyond the two street sides. Front bands d=.3–1.7 over x=1–12 and 22–34 have non-ground medians 67.64 and 67.62 (29 and 53 points). Southwest terrace x=3–9 d=3.3–5.3 gives 80.27 (8). Returns also cluster about 96–97 on the south tower ledge but include extensive wall returns.",
+    "roof": "Robust four-plane fits to non-ground interiors, then simplified eaves. Lower ridge x=14.2–21.39 at d=14.6, h=109.96; cap x=14.97 d=19.45 h=117.135 with finial up to 118.43. In-sample absolute height error for drawn slopes: median 0.194 m, 108/151 within 0.5 m on lower hip (x 9–27.7, d 9.2–20, excluding the northwest rectangle x 9.33–19.67 at d≥14.33); median 0.099 m, 64/79 within 0.5 m on cap (x 10.5–18.5, d 15.5–24). Mixed at edges, not an independent validation."
+  },
+  "caveats": [
+    "EXIF date 26 April 2005; Commons gives 20 May 2007 as original upload, not capture.",
+    "Partial upper study. Street-level openings and lower floor pitch are generated, not a reading of an entrance or shop. Side returns, rear tower walls, rail spacing and ornament simplified; obscured bay repetitions inferred. No other map parts replaced.",
+    "Terrace boundaries approximate. Some west returns near 74 m are not separately stepped. The street view exposes the new setback silhouette, arcade and upper windows but not the full roof slopes seen from above."
+  ]
+}

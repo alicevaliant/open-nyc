@@ -1,0 +1,151 @@
+{
+  "bin": 1062235,
+  "tile": [
+    4826,
+    6153
+  ],
+  "feature": 2718146060,
+  "ring": [
+    [
+      11082,
+      -28662
+    ],
+    [
+      11053,
+      -28679
+    ],
+    [
+      11021,
+      -28619
+    ],
+    [
+      11050,
+      -28603
+    ]
+  ],
+  "bbl": "1020840037",
+  "address": "504 West 153rd Street, Manhattan",
+  "bufferClip": {
+    "bin": 1062235,
+    "tile": [
+      4826,
+      6152
+    ],
+    "feature": 36607160,
+    "ring": [
+      [
+        11021,
+        -28619
+      ],
+      [
+        11041,
+        -28608
+      ],
+      [
+        11052,
+        -28608
+      ],
+      [
+        11082,
+        -28662
+      ],
+      [
+        11053,
+        -28679
+      ]
+    ]
+  },
+  "fit": {
+    "laser": "USGS NY_NewYorkCity EPT levels 0–8. Local x from street left; d inward perpendicular to the edge in metres. Grade 41.94 m from 133 class-2 points 1–8 m outside that face, 10th–90th percentile 41.79–42.06. Rendered at flat deck −0.68 m.",
+    "roof": "Class 1, 1 < x < 13.4, 2 < d < 29. Soft L1 fit (scale 0.06 m) on 383 returns: ridge x = 7.488 − 0.021d, height 11.927 m; pitches +0.809 left, −0.803 right. On 106 returns withheld where floor(d) mod 5 = 3 the rounded model has median absolute error 0.07 m; 102 within 25 cm and 106 within 50 cm. These checks exclude the façade and outer roof edges.",
+    "seam": "Tile 4826/6152 contains the same BIN and render height (13 m) with three identical corners and only a clipped rear corner at local y=4160. Keep its map extrusion in Geometry, omit that exact buffered copy in Illustrated.",
+    "wall": "Least-squares homography from [x, height, u, v] controls in metres and preview pixels from top left. Approximate grade ends and side shoulders scaled with ~9.2 m near-front laser returns; axis, band and sill marks regularize perspective. Control discrepancies up to 11 px, not independent accuracy. The highest step is estimated: frontage returns reach 13.20 m and the top is partly hidden. Repeated openings and steps regularized. Compared packed straight edges on the wall plane; projecting porch and trim do not share this plane. Shifted the paired tracery centers toward street right after projection to 2.31 and 13.12 m."
+  },
+  "identity": "City BIN 1062235 at 504 West 153rd Street lies between the separately mapped 506 and 1872 Amsterdam Avenue. The mapped north-facing 15.214 m edge runs parallel to West 153rd. The Commons caption places the church at this exact address between Broadway and Amsterdam; the narrow frontage and nave ridge running back from the stepped façade agree with the lot and laser section. The tall adjacent buildings are not part of this fit.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Church_of_St._Catherine_of_Genoa_504_West_153rd_Street.jpg",
+      "credit": "Beyond My Ken",
+      "license": "CC BY-SA 4.0",
+      "date": "2014-07-11",
+      "sha256": "fa5f0a55153c4a20c09f01e057d33aa63c38c6842c6447d3b160f930ad29152a",
+      "size": [
+        960,
+        877
+      ],
+      "observed": "Street elevation, viewed obliquely from the right. Red brick screen with pale coping and a stair-stepped inset band. Bell visible within the round opening over eight narrow arched lights. Each outer bay has a pointed ogee hood and six tall lights with small circular details below, above three square-headed lights. Three dark recessed doors, three pendant lanterns, four banded piers with paired corbels and a sloping red scalloped roof. Stone-block base. Leaves mask the summit; a pole crosses the right pier. The camera does not establish rear treatment.",
+      "marks": [
+        [
+          0,
+          0,
+          74,
+          821
+        ],
+        [
+          15.214,
+          0,
+          896,
+          864
+        ],
+        [
+          15.214,
+          9.23,
+          861,
+          166
+        ],
+        [
+          0,
+          9.23,
+          100,
+          359
+        ],
+        [
+          7.607,
+          14.4,
+          416,
+          15
+        ],
+        [
+          7.607,
+          10.9,
+          410,
+          205
+        ],
+        [
+          7.607,
+          0,
+          403,
+          833
+        ],
+        [
+          0,
+          6.05,
+          99,
+          508
+        ],
+        [
+          15.214,
+          6.05,
+          866,
+          381
+        ],
+        [
+          4.1,
+          7.1,
+          245,
+          436
+        ],
+        [
+          11.114,
+          7.1,
+          596,
+          368
+        ]
+      ]
+    }
+  ],
+  "caveats": [
+    "The caption gives 1890 for construction, the city record 1899; neither is treated as a precise construction date.",
+    "The roof planes are laser-based, not the taller street screen. Finials, tracery, bell, blocks, porch depths and door details are simplified. No lettering, street signs or temporary notices. Side and rear walls are plain; slate color inferred."
+  ]
+}

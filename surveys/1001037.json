@@ -1,0 +1,202 @@
+{
+  "bin": 1001037,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 3726707502,
+  "ring": [
+    [
+      -1560,
+      1199
+    ],
+    [
+      -1525,
+      1139
+    ],
+    [
+      -1572,
+      1112
+    ],
+    [
+      -1607,
+      1172
+    ]
+  ],
+  "bbl": "1000520001",
+  "address": "100 Trinity Place, Manhattan",
+  "identity": "The Commons description names the High School of Economics and Finance, Trinity Place at Cedar Street, 100 Trinity Place. The school name above the doors, partially visible street number at right and camera location at the Trinity Place face agree with the city address, BIN and lot. The mapped lower wing lies behind this facade, not on the avenue.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:HS_Economics_%26_Finance_04.jpg",
+      "credit": "Tdorante10",
+      "date": "2018-02-01",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        720
+      ],
+      "sha256": "87d966017c9c152b0c11c6b9b04be2d5fa083b7cce895c7b5329ce6a73476713",
+      "observed": "Entrance crop only. Two dark polished piers with metal trim, yellow running-bond base, a band of windows above that base, pale masonry above horizontal metal fascia. Five large transom panes, two open angled glass leaves flanked by closed side doors, central fixed glass, narrow sidelights, kick plates and horizontal bars. Vertical blinds at right. No view of the roof or upper floors."
+    }
+  ],
+  "fit": {
+    "anchors": [
+      [
+        16.24,
+        0,
+        177,
+        519
+      ],
+      [
+        16.24,
+        3.88,
+        185,
+        222
+      ],
+      [
+        23.04,
+        0,
+        702,
+        627
+      ],
+      [
+        23.04,
+        3.88,
+        697,
+        91
+      ]
+    ],
+    "matrix": [
+      [
+        14.75299564,
+        1.47436479,
+        -154.37585341
+      ],
+      [
+        -12.37500028,
+        -36.27351834,
+        450.83125301
+      ],
+      [
+        -0.03193176,
+        0.00260394,
+        1.0
+      ]
+    ],
+    "controls": [
+      [
+        17.6,
+        2.425,
+        245,
+        327
+      ],
+      [
+        18.98,
+        2.425,
+        323,
+        319
+      ],
+      [
+        20.36,
+        2.425,
+        420,
+        313
+      ],
+      [
+        21.79,
+        2.425,
+        550,
+        300
+      ],
+      [
+        17.82,
+        0.04,
+        252,
+        531
+      ],
+      [
+        19.04,
+        0.04,
+        323,
+        544
+      ],
+      [
+        20.5,
+        0.04,
+        429,
+        566
+      ],
+      [
+        21.69,
+        0.04,
+        539,
+        588
+      ],
+      [
+        22.06,
+        0.01,
+        579,
+        600
+      ]
+    ],
+    "opening": [
+      16.24,
+      23.04
+    ],
+    "projection": "[frontage metres, height above sidewalk, u, v]. Jamb and transom edges on one plane; dimensions inferred with ~2.16 m tall doors, including 3.88 m total height. Normalizing the homography near principal point (480,360), f ≈ 680 px gives width 6.77 m, viewpoint 8.36 m right of the left jamb and 4.91 m out. Rounded geotag gives local x 24.3, 2.2 m out, so do not take it as surveyed. Four equal 7.86 m modules put the third opening at x 16.24–23.04, compatible laterally within half a metre. The neighboring intervals are an extrapolation.",
+    "roof": 38.08,
+    "laser": "USGS NY_NewYorkCity EPT. Class 2 ground, x 0.5–30.94 m, 1–4 m ahead of frontage: 86 returns, median 6.27 m. Probes below [x1,depth1,x2,depth2,n,median height above grade,median absolute deviation] distinguish main roof from the taller setbacks. City height 47.2 m is not the height at the sidewalk.",
+    "probes": [
+      [
+        1,
+        1.5,
+        30,
+        5,
+        287,
+        38.08,
+        0.05
+      ],
+      [
+        25,
+        3,
+        30,
+        9,
+        81,
+        38.06,
+        0.04
+      ],
+      [
+        8,
+        8,
+        15,
+        20,
+        211,
+        46.66,
+        0.04
+      ],
+      [
+        2,
+        11,
+        6,
+        21,
+        136,
+        43.28,
+        0.12
+      ],
+      [
+        24,
+        12,
+        29,
+        21,
+        139,
+        43.22,
+        0.06
+      ]
+    ]
+  },
+  "caveats": [
+    "Partial entrance study. Scale, lateral position and depths are estimates from the photographed doors and camera location, not a measured elevation. Extrapolated masonry and window bands beside the entrance; procedural upper floors and side walls. Inscription, flagpoles and interior omitted.",
+    "Only feature 3726707502 is replaced. Retain 3726707482 (rear), both elevated 3726707460 parts and 3726707492. A short inferred base joins the measured roof to the generated upper parts beginning at world y=39 m. Hidden aggregate 2780335902 remains hidden."
+  ]
+}

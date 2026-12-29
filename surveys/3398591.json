@@ -1,0 +1,180 @@
+{
+  "bin": 3398591,
+  "tile": [
+    4825,
+    6161
+  ],
+  "feature": 3683969742,
+  "ring": [
+    [
+      5260,
+      7877
+    ],
+    [
+      5380,
+      7910
+    ],
+    [
+      5392,
+      7869
+    ],
+    [
+      5231,
+      7824
+    ]
+  ],
+  "bbl": 3011180002,
+  "address": "461 Dean Street",
+  "fit": {
+    "base": 5.42,
+    "redWidth": 14.4,
+    "silverStart": 28.6,
+    "towerEnd": 42.11,
+    "inset": 2.1,
+    "cityHeight": 106.1,
+    "silverSoffit": 18,
+    "redBays": [
+      [
+        1.88,
+        7.03,
+        11.72
+      ],
+      [
+        1.88,
+        7.03,
+        11.72
+      ],
+      [
+        1.87,
+        7.6,
+        11.69
+      ],
+      [
+        2.51,
+        7.08,
+        12.13
+      ],
+      [
+        1.91,
+        7.09,
+        11.87
+      ]
+    ],
+    "bands": [
+      0,
+      3,
+      6,
+      10,
+      14,
+      18
+    ],
+    "crownAxes": [
+      1.55,
+      6.42,
+      11.08,
+      14.76,
+      19.42,
+      23.2,
+      27.47,
+      31.65,
+      35.69,
+      39.97
+    ],
+    "scan": "USGS NY_NewYorkCity EPT; metres along Dean from the Flatbush corner, depth inward. Grade from 173 class 2 returns one to six metres out, 1 m clear of ends: p10/median/p90 15.73/15.88/16.23 m. At x 1–55 and depth 1–18 m, 3256 returns: median 13.93, p95 17.50, max 62.97 m above grade. Incompatible with the completed tower; likely construction period. No measured finished roof here.",
+    "heightMethod": "Use municipal 106.1 m as proxy rather than the 114 m extrusion. Fit 30 visible intervals above 5.42 m at 3.356 m pitch, not an independent count of the recorded 32 floors. Inferred shoulders 65.83 and 79.25 m. The east setback and terrace depths are estimates, not survey altitudes.",
+    "projection": "Approximate perspective fit to red stack verticals, register boundaries and crown ends with 106.1 m top constraint, then plane rectification. Controls clockwise from upper left, including extrapolated off-image points. Widths 14.4 red, 27.35 angled, 42.11 top, about 27 m east. Moved east block edge toward center (29.3 to 28.6 m), lower lip down from 18.84 to 18 m to approach the visible corner near (447,621). Red plane x=0 at 38.98, 52.40 m projects to (113,409), (118,301) vs (111,411), (117,305); inner bay centers (130,522), (195,521), (241,520) near level 27.2 m."
+  },
+  "identity": "461 Dean Street, Brooklyn. Commons names this address; the municipal record for BIN 3398591, BBL 3011180002 and the matched sole ground part agree. The straight Dean face turns into a long angled Flatbush return at its left, matching the photo’s red panel wrap. Municipal polygon extends farther east than the map. The Commons geotag projects about 73 m west and 66 m inward in this frame, not a usable street camera; placement by wall geometry.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:461Dean.jpg",
+      "credit": "GrissJr",
+      "date": "2017-08-01",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        889
+      ],
+      "sha256": "0632e133cf76e9e9e8381282e50e1622a363b096527beb5bcb8fc1152dfd94b8",
+      "observed": "Three paired lights across a red face, wrapping to a wider angled red return. Eighteen registers above dark ground glazing, silver strips shifting sides, dark recessed field of four paired bays, and high white cantilever at right. Above, twelve visible intervals of a gray glazed tower with strong vertical ribs. Right edge cropped and ground behind scaffolding partly hidden.",
+      "controlsPx": {
+        "red": [
+          [
+            122,
+            212
+          ],
+          [
+            246,
+            213
+          ],
+          [
+            294,
+            796
+          ],
+          [
+            95,
+            806
+          ]
+        ],
+        "side": [
+          [
+            -7,
+            326
+          ],
+          [
+            122,
+            212
+          ],
+          [
+            95,
+            806
+          ],
+          [
+            -90,
+            832
+          ]
+        ],
+        "upper": [
+          [
+            135,
+            34
+          ],
+          [
+            415,
+            44
+          ],
+          [
+            470,
+            233
+          ],
+          [
+            125,
+            222
+          ]
+        ],
+        "silver": [
+          [
+            359,
+            140
+          ],
+          [
+            567,
+            145
+          ],
+          [
+            763,
+            607
+          ],
+          [
+            447,
+            621
+          ]
+        ]
+      }
+    }
+  ],
+  "caveats": [
+    "Municipal year field 2013 is not a completion date; 2017 photo shows enclosed tower and some scaffolding. Finished roof inferred entirely from city height and image, not a laser fit.",
+    "Preserve map footprint. Unobserved rear, clipped ends, glass tints and module subdivision, entry under shadows, recessed depth and return patterns are illustrative. Roof plant not attempted. Grade flattened."
+  ]
+}

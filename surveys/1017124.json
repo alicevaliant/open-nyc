@@ -1,0 +1,138 @@
+{
+  "bin": 1017124,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 2646512250,
+  "ring": [
+    [
+      4054,
+      -8527
+    ],
+    [
+      4032,
+      -8487
+    ],
+    [
+      4118,
+      -8440
+    ],
+    [
+      4147,
+      -8492
+    ],
+    [
+      4111,
+      -8512
+    ],
+    [
+      4104,
+      -8499
+    ]
+  ],
+  "bbl": 1008650019,
+  "address": "207 Madison Avenue, Manhattan",
+  "identity": "City records match 207 MADISON AVENUE, BBL 1008650019, BIN 1017124 (1864) to the six-sided corner footprint at Madison and East 35th Street. The same shell is buffered on tile 4825/6157, feature 2651492260; only the 4824 copy draws the study.",
+  "fit": {
+    "source": "USGS NY_NewYorkCity laser returns (EPT levels 0–8).",
+    "frame": "Metres from the northern end of the Madison front, x right, d inward. Height above 20.42 m (median of 61 class 2 returns within frontage, d −7 to −1, 10th to 90th percentiles 19.90–20.71). Grade falls about 0.7 m across the facade; flat in viewer.",
+    "aisles": "Class 1, robust soft-L1 (scale 0.08) planes in x,d. Left x 0.6–5.9 d 1–25: 143 returns, H=9.559+0.506x−0.00125d. Right x 15.2–20.2 d 9–35: 179 returns, H=20.377−0.515x+0.00038d. Withholding (floor(x)+floor(d/2)) mod 5 = 0 and refitting gives median absolute errors 0.110 and 0.045 m, 31/31 and 31/32 within 0.5 m. Ignore tiny depth terms.",
+    "ridge": "45 class 1 returns at x 10–11.2 d 2–35, median 18.17, P10–90 17.97–18.24. Nave interpolated over sparse pitches. Cross gable over the rear projection: soft-L1 12.54−0.523|d−31.34| over x −6–2 d 26–36.5 (134 returns, in-sample median absolute error 0.062 m). Rear junction simplified to a second transverse ridge at 14.76 m (26 returns across x −6–20 d 39.8–40.6); rear fall inferred.",
+    "projection": [
+      [
+        9.3472607,
+        3.7911743,
+        15.1788725,
+        42.4384767
+      ],
+      [
+        -9.1283424,
+        -9.4634441,
+        11.3879307,
+        666.0852459
+      ],
+      [
+        -0.0149978,
+        0.0134794,
+        0.0194257,
+        1
+      ]
+    ],
+    "apices": [
+      [
+        10.27,
+        19.28,
+        0,
+        188,
+        346
+      ],
+      [
+        10.32,
+        15.38,
+        0,
+        184,
+        404
+      ],
+      [
+        10.32,
+        7.32,
+        -1.6,
+        160,
+        527
+      ],
+      [
+        17.73,
+        25.31,
+        0,
+        289,
+        249
+      ],
+      [
+        17.73,
+        54.4,
+        3.23,
+        300,
+        20
+      ],
+      [
+        20.66,
+        8.85,
+        9.48,
+        413,
+        506
+      ],
+      [
+        20.66,
+        8.85,
+        15.12,
+        453,
+        515
+      ],
+      [
+        20.66,
+        8.85,
+        20.76,
+        481,
+        522
+      ]
+    ],
+    "photo": "Approximate oblique projection on [x,height,d,1], top-left pixel origin; divide by third component. Fit to outline and belts using inferred tower stages and extrapolated feet, not a calibrated camera. Comparing apex controls [x,height,d,u,v], lowered initial tower shoulder estimate from 32.7 to 27.1 m and reduced porch depth from 2.67 to 1.60 m. Listed marks are fit checks, not independent accuracy.",
+    "tower": "Class 1 samples within x 14–21 and d 0–6: 119 returns with median 38.55 and 90th percentile 43.32 m. A broader x 12–22, d −2 to 8 search tops out at 44.12 m. High points are spread several metres apart; the cone and 54.4 m apex are scaled from the photograph, NOT measured by laser."
+  },
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Church_of_the_Incarnation.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2011-05-19",
+      "license": "CC BY-SA 4.0",
+      "sha256": "257ceda817b3edc6f7f82b7866af55e6d2bba34f0deacd2c689b33ae695386a7",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "The description locates the church at 205–209 Madison at 35th. Square brown stone tower at right, pale seams and stepped corner buttresses; paired openings, tall pointed belfry with grouped lights, flared transition to a steep spire with projecting miniature pinnacles. At left a cross-topped gable has a large traceried window over a projecting gabled entrance. On East 35th, alternating buttresses and pointed windows beneath steep dormers. Traffic signals and foliage obscure much of the base."
+    }
+  ],
+  "caveats": "Single 2011 view. Porch returns, steps and doors behind foliage inferred. Simplified tracery, stone courses, finials and side rhythm; latter continued past crop. North and rear are massing only. Spire height is an extrapolation beyond laser returns. Nominal city year 1864 does not date all phases: source describes rebuilding after 1882 and a later spire."
+}

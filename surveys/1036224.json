@@ -1,0 +1,77 @@
+{
+  "bin": 1036224,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 1449198732,
+  "ring": [
+    [
+      5571,
+      -10258
+    ],
+    [
+      5696,
+      -10189
+    ],
+    [
+      5761,
+      -10307
+    ],
+    [
+      5636,
+      -10376
+    ]
+  ],
+  "bbl": "1013030014",
+  "address": "526 Lexington Avenue, Manhattan",
+  "identity": "The city's BIN 1036224 and BBL 1013030014 give the Lexington Avenue address. The photo filename says E43 but the corrected caption says 48th. The Commons camera (40.755306, −73.973556) projects 14.85 m outside the southwest-facing E 48th frontage, 53.02 m from its west end. The open court, projecting canopy and upper H-plan return agree with the photo. Study confined to the low part 1449198732; the tall wings and inner return belong to 1449198562, retained from the map.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Inter-Continental_The_Barclay_E43_NYC_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2011-05-25",
+      "license": "CC0 1.0",
+      "sha256": "6fae75c3f298fc571faface3693346940687cccdc5df9635bcbc863261436b62",
+      "size": [
+        500,
+        750
+      ],
+      "observed": "Looking into a deep court. Three fanlight heads, radial black bars and incised stone arches above a dark projecting canopy with pale metallic edges, tiny repeating round ornaments, diagonal ties and a divided soffit. Recessed dark doors and warm pendant globes below. Right lantern, deeply ruled courses, one square barred opening in a flatter panel. Cut balusters above a thick cornice. Left end cropped and cars hide thresholds."
+    }
+  ],
+  "fit": {
+    "controlsPx": [
+      [
+        140,
+        461
+      ],
+      [
+        452,
+        387
+      ],
+      [
+        488,
+        727
+      ],
+      [
+        140,
+        705
+      ]
+    ],
+    "controlPlane": "x 34 to 45, grade to parapet 8.52 m; top left clockwise. Foot partly hidden. x anchored to laser canopy midpoint and right edge of mapped court. Reprojected three fanlights, grille and cornices. Right grille narrowed to the visible frame; fan heads regularized at 4.6 m intervals.",
+    "centres": [
+      29.4,
+      34,
+      38.6
+    ],
+    "ground": 15.47,
+    "canopy": 4,
+    "front": 6.8,
+    "court": 5.32,
+    "pad": 5.95,
+    "parapet": 8.52,
+    "validation": "USGS NY_NewYorkCity EPT. x from left along front, d inward. Class 2, x 28–36, d −5 to −0.25: 13 returns, median 15.47 m. Across x 19.65–45 grade ranges 14.98–16.09 m. Class 1 medians on exposed low roof, [x range, d range]: [28–40, 1–4] 22.27 m n125; [25–37, 8–12] 20.79 n163; [30–39, 15–19] 21.42 n123. Rotate (floor(x)+2 floor(d)) mod 5 predicting median on remaining strips, respective median absolute errors 0.04, 0.03, 0.04 m. Separate canopy returns x 24–44 d −6 to −0.5 between 19 and 20: n124 median 19.47, extent x 27.08–41.32 to d −4.20. Parapet candidates x 20–45 d −1 to 1 between 23.8 and 24.2: n45 median 23.99. Not a fit to the overlying wings."
+  },
+  "caveats": "2011 entrance, not evidence of current finishes. Canopy length and depth blend the oblique photo with a potentially different laser epoch. Simplified recesses, hardware, pendants, inferred left tie and doorway divisions; no lettering, plaques or flags. Sidewalk slope flattened. Roof steps approximated inside the map court; concealed base meets the retained upper part at world y=8. Remaining podium elevations keep map-style windows and are not photo readings."
+}

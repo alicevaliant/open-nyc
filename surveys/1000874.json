@@ -1,0 +1,69 @@
+{
+  "bin": 1000874,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 683125522,
+  "ring": [
+    [
+      -259,
+      2198
+    ],
+    [
+      -238,
+      2178
+    ],
+    [
+      -236,
+      2112
+    ],
+    [
+      -255,
+      2091
+    ],
+    [
+      -321,
+      2089
+    ],
+    [
+      -343,
+      2108
+    ],
+    [
+      -345,
+      2175
+    ],
+    [
+      -326,
+      2195
+    ]
+  ],
+  "bbl": 1000370023,
+  "address": "90 Pine Street, Manhattan",
+  "identity": "The Commons crop identifies the tower and names its East River source panorama. The map marks 180 by Maiden Lane on the same multipart outline that the city indexes at 90 Pine Street (BBL 1000370023). The short southeast bevel, two broad returns, lower shoulders and offset inset crown align with the river view; the pointed tower west of this site appears to the left. Matched the 160 m ground feature 683125522 only, not the four surrounding wings, hidden envelope or separate upper feature 1569737232.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Continental_Center_NYC.jpg",
+      "credit": "Joe Mabel",
+      "date": "2013-07-13",
+      "license": "CC BY-SA 3.0",
+      "sha256": "6594a5930bf5c2b0689b40706b2b93ad456213bd239bf714b8cc46cbf5a81f5c",
+      "size": [
+        500,
+        792
+      ],
+      "observed": "Blue-green glass tower seen from the East River. Light narrow bevel between a broad south return with dark building reflections and a darker blue east return. Dark slender seams down from the parapet at the top of the bevel. Repeated close black lines, about 12 lights across the bevel and 22 across a long face. Inset opaque rooftop, much lower bodies and an elevated roadway conceal the lower wall."
+    }
+  ],
+  "fit": {
+    "scope": "Curtain wall and roof shoulder only. The southeast elevation and two adjacent returns are read from the photograph. Module continuation elsewhere is inferred.",
+    "photo": "Rectified the short face using (238,100), (284,100), (296,658), (245,658) clockwise from upper left. The bottom is extrapolated below the elevated road. At row 222, vertical dark lines are roughly 3.9 pixels apart over the centre and 3.0–4.1 on the foreshortened returns. Reprojected a subset of the 12, 22 and 22 subdivisions over the bevel and the two broader walls. Tested 84–88 horizontal divisions up the tower: 86 brought the median absolute error on the central 66 dark troughs to 0.98 pixels, versus 3.35 at 85 and 4.18 at 87. These are panel lines, not floors. Tinted strips, narrow raised mullions, joint returns and the two stronger top seams abstract the photographed grid.",
+    "laser": "USGS metres; x runs along the 13.13 m bevel, depth inland. Median of 37 class 2 points 1–6 m out is 1.71 m (10th–90th percentile 1.62–1.84). Among class 1 points over 100 m above that grade and 3–6 m from an octagon edge, median 166.66 m, 43 of 77 within 0.5 m. Near-edge strip within 3 m has median 166.78 m but only 68 of 204 within 0.5 m; returns are mixed. This is a representative shoulder, not a fitted flat roof throughout. The inset centre is higher: x 0–9 at depth 18–31 gives 21 points, median 181.82 m."
+  },
+  "caveats": [
+    "The generated rooftop remains at map elevations 160–169 m. Its lower portion is within the measured shell and the visible cap is lower than both the photograph and the centre returns suggest. The four low wings remain separate.",
+    "No surveyed entrance, base or interior. The roadway and reflections screen the lower storeys. Exact pane widths, depth, colour and the five unphotographed faces are inferred. No attempt to reproduce reflections, small suspended objects or temporary fixtures.",
+    "Joint widths are exaggerated for the street view. The narrow spacing can alias near the top at low resolution."
+  ]
+}

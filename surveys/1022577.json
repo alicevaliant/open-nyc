@@ -1,0 +1,83 @@
+{
+  "bin": 1022577,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 2653020590,
+  "ring": [
+    [
+      3470,
+      -10144
+    ],
+    [
+      3441,
+      -10160
+    ],
+    [
+      3410,
+      -10104
+    ],
+    [
+      3395,
+      -10112
+    ],
+    [
+      3392,
+      -10108
+    ],
+    [
+      3383,
+      -10113
+    ],
+    [
+      3371,
+      -10090
+    ],
+    [
+      3365,
+      -10093
+    ],
+    [
+      3346,
+      -10059
+    ],
+    [
+      3405,
+      -10027
+    ]
+  ],
+  "address": "130 West 42nd Street, Manhattan",
+  "bbl": "1009940045",
+  "identity": "The photographer names the tower and West 42nd Street. The 130 marker at [3445,−10148] falls in the 14.99 m wide end facing West 42nd (centerline about 14.75 m out). The city BIN/BBL match the entire ring including a much wider rear toward West 41st. USGS returns place the tall shaft at the narrow north end. The photograph looks up from the northeast: seven bays on the narrow face, a tall dark slot on the longer east side.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Bush_Tower-04.jpg",
+      "credit": "Franny Wentzel at English Wikipedia",
+      "date": "2002-05-06",
+      "license": "CC BY-SA 3.0 Unported (https://creativecommons.org/licenses/by-sa/3.0/)",
+      "sha256": "254642861c19eda693e4f86d4df9926b44e306e3becdbdc370876e37bffe193d",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Steep upward view; no base. Pale outer piers, seven vertical strips of dark windows grouped 2–3–2 with small light spandrel bars. Heavy band and taller upper lights below an inset high cap. Small green pinnacles at shoulders. Longer return in shadow has paired horizontal courses, narrow windows in patches and a major recessed strip with dark crossbars; this strip continues into an arch above the inset."
+    }
+  ],
+  "fit": {
+    "shoulder": 90.5,
+    "deck": 113.7,
+    "peak": 128.24,
+    "ridgeX": 8.03,
+    "wing": 42.61,
+    "back": 44.5,
+    "plant": 48.03,
+    "ground": "USGS NY_NewYorkCity EPT, class 2, across x 0–15 m and 5–8 m out: 55 returns, median 17.77 m (5–95%: 17.63–17.84 m). Only four closer ground points, median 17.84 m, under apparent canopy.",
+    "roof": "Heights above 17.77 m; d inward. Withhold (floor(x)+2 floor(d)) mod 5 = 0. Robust least squares for h=peak−slope |x−ridgeX| at x 3.75–12.2 and d 7–22: 128.24, 0.992, 8.03. Median absolute error 0.09 m, 21/21 withheld within 0.5 m (104 total). Shoulder of roof at x 0.8–2.6 / 13.25–14.55, d 6–23: train medians 113.40 and 113.92 m; only 4/8 and 4/6 held out within 0.5 m, so use 113.7 m as a generalized terrace level. Lower rear d 44–55, x 3–11.6 / 18–28: medians 44.52 / 44.50, held-out errors 0.05 / 0.04 m, 25/28 and 32/37 within 0.5. Raised patch at x 12.7–16 d 45–55: median 48.03, 9/10 held out within 0.5. Intervening wing d 34–42 x 3.5–11.5 median 42.61 m; 10/18 within 0.5. Little coverage d 29–33; bridge with adjacent height. Raised side area at x 18.9–26 d 37–42 median 44.40 (9/11 within 0.5); far edge d 59–60.3 x 1–28 full median 39.83, much noisier. Roof hips and transitions simplified.",
+    "projection": "Two-plane pinhole approximation to the 500×667 preview. Front-left, front-right and rear-left shoulder controls at (299,103), (378,161), (158,225), with inferred terrace at (307,38), (348,86), (187,144). Fit center (250,333), focal length ≈744 px, camera (x,d,h)≈(−33,−31,1.6), yaw from inward toward +x 0.720, elevation 0.789, roll 0.069 radians. This yields a 90.5 m shoulder and ~2.1 m lateral setback; upper control residuals up to 10 px. Geotag gives a different approximate camera (−40,−26) so no survey precision is implied. Packed mesh overlay checked against near piers and side strip; rectified window intervals about 4.35 m. Model starts at 18.3 m; no street-level photo evidence."
+  },
+  "caveats": [
+    "Historic upper façade study only. Photo dated 2002, uploaded 2008 and transferred 2010. Not evidence of present condition. Retained procedural street-level walls, no entry claim.",
+    "The acute angle compresses far-side details. Storey spacing regularized; first modeled row and partly hidden piers extrapolated. Side opening depth, upper setback, ornaments and cap lights are approximations. Rear and hidden sides use simplified massing with generated walls, not a reconstruction of those elevations."
+  ]
+}

@@ -1,0 +1,263 @@
+{
+  "bin": 1035434,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 2660103992,
+  "ring": [
+    [
+      5067,
+      -10671
+    ],
+    [
+      5020,
+      -10697
+    ],
+    [
+      5001,
+      -10691
+    ],
+    [
+      4994,
+      -10678
+    ],
+    [
+      5003,
+      -10674
+    ],
+    [
+      4988,
+      -10646
+    ],
+    [
+      4965,
+      -10659
+    ],
+    [
+      4958,
+      -10646
+    ],
+    [
+      4963,
+      -10627
+    ],
+    [
+      5009,
+      -10602
+    ],
+    [
+      5028,
+      -10608
+    ],
+    [
+      5034,
+      -10619
+    ],
+    [
+      5026,
+      -10624
+    ],
+    [
+      5041,
+      -10652
+    ],
+    [
+      5065,
+      -10639
+    ],
+    [
+      5071,
+      -10651
+    ]
+  ],
+  "bbl": 1012840007,
+  "address": "12 East 49th Street, Manhattan",
+  "identity": "The Commons filename and Q1551686 lead alone lack an address. The image matches the unusual two offset bars and inset neck of the single bundled part: seven roof breaks project within seven pixels. The city record assigns this feature BIN 1035434, 12 E 49 ST, lot 1012840007. Its long street faces parallel East 49th and East 48th. A Madison Avenue approach northeast of the site best reconciles the oblique tower edges with the lower corner building in front.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Tower_49-01.jpg",
+      "sha256": "70b45c83e91b157e1778bd0bbd27d88abcf8a200ca1e55c0c40560fb89c1e645",
+      "credit": "Franny Wentzel at English Wikipedia",
+      "date": "26 January 2006 (original upload; exposure date unknown)",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        500,
+        667
+      ],
+      "observed": "Two staggered, bevel-ended high wings in blue-green glass. A narrow return reads nearly white beside a darker six-part chamfer picked out by full-height silver mullions. Finer vertical seams between them. Thin paired horizontal divisions continue across the neighboring long facet, where uprights are much less prominent. Squared parapet against the sky; street entrance and roof surfaces not visible.",
+      "roofPx": [
+        [
+          188,
+          137
+        ],
+        [
+          212,
+          126
+        ],
+        [
+          223,
+          145
+        ],
+        [
+          241,
+          77
+        ],
+        [
+          266,
+          64
+        ],
+        [
+          302,
+          74
+        ],
+        [
+          346,
+          151
+        ]
+      ],
+      "chamferPx": [
+        [
+          106,
+          262,
+          269,
+          276,
+          283,
+          289,
+          296,
+          302
+        ],
+        [
+          209,
+          254,
+          263,
+          271,
+          280,
+          288,
+          296,
+          304
+        ],
+        [
+          285,
+          248,
+          258,
+          268,
+          278,
+          287,
+          296,
+          306
+        ]
+      ],
+      "coursePx": [
+        96,
+        102.5,
+        109.5,
+        117,
+        124.5,
+        140.5,
+        149.5,
+        158,
+        166.5,
+        177.5,
+        187.5,
+        198,
+        209,
+        220.5,
+        232,
+        245,
+        258.5,
+        272,
+        286,
+        301.5,
+        317.5
+      ]
+    }
+  ],
+  "fit": {
+    "method": "Upper curtain-wall fit only. Least-squares camera on the two bar outlines and vertical lines, allowing roll. Projection multiplies [x,y,d,1], metres right, up, inward relative to ring start. Roof marks refer to ring vertices 10,11,12,14,15,0,1. Luminance maxima near y=106,209,285 independently locate silver shafts. Horizontal repeats on chamfer center line: roughly 3.79 m, carried across other facets. Six units on the bevel, four on the return; module counts elsewhere inferred by spacing.",
+    "projection": [
+      [
+        516.93806632,
+        228.33436542,
+        -584.26276529,
+        14111.26492216
+      ],
+      [
+        706.85257163,
+        -242.56151803,
+        388.11966931,
+        58402.30784468
+      ],
+      [
+        0.54135265,
+        0.76454346,
+        0.34987227,
+        44.82410716
+      ]
+    ],
+    "screen": 185.93,
+    "deck": 180.27,
+    "core": 187.42,
+    "firstJoint": 184.61,
+    "pitch": 3.79,
+    "laser": "USGS NY_NewYorkCity EPT. For the following sampling rectangles only, measure from ring[8] along edge 8–9 (East 48th), depth inward. Class 2: x 9–31, d 40–45, n=121 median 20.23 m at East 49th; x 1–22, d −6–0, n=145 median 20.03 m opposite. Use 20.23 m reference. Class 1 above 195 m, [x limits, depth limits, count, median elevation, count within half metre]. Thin screen at the perimeter stands above the lower deck. Higher central strip generalized to a rectangular penthouse.",
+    "roofSamples": [
+      [
+        [
+          7,
+          31
+        ],
+        [
+          39,
+          40.5
+        ],
+        15,
+        206.16,
+        15
+      ],
+      [
+        [
+          0,
+          23
+        ],
+        [
+          -0.45,
+          0.2
+        ],
+        12,
+        206.1,
+        9
+      ],
+      [
+        [
+          0,
+          12
+        ],
+        [
+          1,
+          9
+        ],
+        92,
+        200.5,
+        87
+      ],
+      [
+        [
+          13,
+          21
+        ],
+        [
+          6,
+          30
+        ],
+        135,
+        207.65,
+        117
+      ]
+    ]
+  },
+  "caveats": [
+    "The plan almost repeats under a half turn; the opposite approach fits the upper silhouette too. The photograph does not uniquely establish which end. The measured six-part rhythm is repeated on the other bevels; side colors, frame depths, neck and far elevations are inferred.",
+    "Forty-five floors and 187.9 m city height; grid lines need not be occupied floors. The photo does not constrain the base. Glazing below the visible portion continues schematically, without signage, shops, doors or a reconstructed lobby. No other map part assigned to this BIN."
+  ]
+}

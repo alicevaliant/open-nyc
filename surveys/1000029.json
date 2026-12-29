@@ -1,0 +1,141 @@
+{
+  "bin": 1000029,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 1571090322,
+  "bbl": 1000110001,
+  "address": "2 Broadway, Manhattan",
+  "identity": "City BIN 1000029, lot 1000110001, lists 3 Stone Street (the tile number 3 lies in the southern 30 m part), 32 floors and 128.4 m overall. The block fronts Broadway at Bowling Green, between Beaver and Stone Streets. Study restricted to the ground-based part 1571090322 and its 88.42 m Broadway elevation. The image describes 2 Broadway. The nearly frontal broad face, then narrower step at left, tall centered curtain wall and foreshortened right return agree with the Broadway side, not the shorter Stone Street elevation. The listed camera position southwest of the site is only an orientation check.",
+  "ring": [
+    [
+      -1733,
+      2224
+    ],
+    [
+      -1710,
+      2418
+    ],
+    [
+      -1672,
+      2413
+    ],
+    [
+      -1573,
+      2402
+    ],
+    [
+      -1577,
+      2365
+    ],
+    [
+      -1530,
+      2359
+    ],
+    [
+      -1538,
+      2295
+    ],
+    [
+      -1640,
+      2308
+    ],
+    [
+      -1649,
+      2231
+    ],
+    [
+      -1675,
+      2235
+    ],
+    [
+      -1677,
+      2217
+    ]
+  ],
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:2_Broadway_(65167323).jpeg",
+      "credit": "Radiant Luv",
+      "date": "2014-03-09",
+      "license": "CC BY 3.0",
+      "sha256": "5e285c89403ed43e4541c95244457fdb3fe55313e265eb47d220b3350e690b82",
+      "size": [
+        777,
+        693
+      ],
+      "observed": "The broad foreground roof line at y≈611 separates the nominated podium from taller setbacks. Below it: two rows of teal and dark glazing, pale spandrels and a contrasting dark central field spanning 15 bays; fine vertical divisions continue through the bands. Variable upper green fractions in the lights, right in shadow. Only a sliver of a third band, no base, no complete right edge. Upper stack is a separate map part, not the study.",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "title": "Untitled (2 Broadway, Manhattan)"
+    }
+  ],
+  "fit": {
+    "roof": "USGS NY_NewYorkCity EPT, metres, x right from first ring vertex along first edge, d perpendicular inward. Broadway sidewalk class 2 median 4.98 m (281, x 2–86, d −5 to −1). Exposed podium rim class 1 median 69.08 m (788, x 3–86, d 1.5–5.7, in-sample median absolute deviation 0.06; 71.6% within 0.5 m including many very low returns). Relative cap 64.10 m. Deeper, x 12–73 d 12–18, class 1 median 125.645 (328), consistent with a separate upper mass, not this rim.",
+    "photo": {
+      "controls": [
+        [
+          0,
+          64.1,
+          0,
+          20,
+          612
+        ],
+        [
+          34.00769230769231,
+          64.1,
+          0,
+          315,
+          612
+        ],
+        [
+          54.41230769230769,
+          64.1,
+          0,
+          504,
+          612
+        ],
+        [
+          81.61846153846153,
+          64.1,
+          0,
+          770,
+          608
+        ],
+        [
+          0,
+          56.71,
+          0,
+          17,
+          679
+        ],
+        [
+          34.00769230769231,
+          56.71,
+          0,
+          315,
+          681
+        ],
+        [
+          54.41230769230769,
+          56.71,
+          0,
+          504,
+          682
+        ],
+        [
+          81.61846153846153,
+          56.71,
+          0,
+          771,
+          684
+        ]
+      ],
+      "reading": "[x, height, d, u, v] from upper edge and foot of second strip in 777 × 693 preview. On y=635–645, vertical edges at u≈19,315,504,770 index 0,25,40,60. Assume symmetric 25+15+25 bays, giving 1.36 m pitch; the 45-bay higher range over ~60.6 m is consistent. Fit a planar projection with nonuniform spacing. Window heads ~y631 and 663; bottom edges ~647 and 681. Estimate 3.57 m storey pitch using the roughly 32 px repeat, and seven intervals up to the ~94 m laser level behind the podium. Quarter-height divisions approximate bright green portions in the first two rows only; shades vs reflections cannot be distinguished. Carry system down to 6.56 m above sidewalk as an inference; this does not establish a floor count.",
+      "observedRows": 2,
+      "inferredRows": 14,
+      "comparison": "The initially scaled strip height of 3.695 m was reduced to 3.57 m for the modeled repeats after reading the two head lines and reserving a 0.42 m cap. Packed edges projected onto the photo: fitted control residuals ≤1.8 px. Center axis at x≈44.2 m projects near u=408 between the observed 402 and 414 lines (center of a bay); projected contrast breaks align near 315 and 504. Two head marks near u=315 back-project to 62.01 and 58.51 m versus modeled 61.93 and 58.36 m. These comparisons test the reading of the cropped strip, not unseen elevations."
+    }
+  },
+  "caveats": "Partial elevation: only top two Broadway podium rows visible. Five bays at right inferred by symmetry; 14 lower repetitions, glazing shades and mullion relief estimated. Generated street base and side treatment retained, no entrance study. 30 m parts and the separate 85 m and 128 m forms left generated; 128 m hidden envelope not rendered. Upper heights and building-wide city floor count do not determine podium alone. Date is the Commons capture day, not the 2019 upload."
+}

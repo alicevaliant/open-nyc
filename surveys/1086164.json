@@ -1,0 +1,287 @@
+{
+  "bin": 1086164,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 2653453462,
+  "ring": [
+    [
+      5809,
+      -11971
+    ],
+    [
+      5819,
+      -11967
+    ],
+    [
+      5824,
+      -11972
+    ],
+    [
+      5835,
+      -11956
+    ],
+    [
+      5844,
+      -11950
+    ],
+    [
+      5870,
+      -11997
+    ],
+    [
+      5857,
+      -12004
+    ],
+    [
+      5862,
+      -12013
+    ],
+    [
+      5850,
+      -12020
+    ],
+    [
+      5834,
+      -12016
+    ]
+  ],
+  "bbl": 1012930014,
+  "address": "19 East 57th Street, Manhattan",
+  "identity": "19 E 57 ST, BIN and BBL matched by the bundled city polygon, 24 floors and 98.5 m. The single map part has a distinctive offset fold between two shorter street edges on the north side of East 57th Street. The photo looks westward along this street face from the southeast: lower neighbor at right obscures part of the tower, whose low left block, pale diagonal and setback align with independent height clusters.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:1995-1999_LVMH_Tower,_New_York,.jpg",
+      "credit": "Portzamparc Francais at French Wikipedia (original uploader); description credits Atelier Christian de Portzamparc",
+      "date": "2008-01-21",
+      "license": "CC BY-SA 2.0 France",
+      "size": [
+        461,
+        587
+      ],
+      "sha256": "a9d1055b3a9996e1a7a47f0721efd538c4349dcb3a4ea29eee64f8b5cf4f9cf8",
+      "observed": "Low oblique architectural image. Above a long light canopy the left aqua box has seven dark divided ribbons. Just to its right a blue fold rises into a narrow white prow with two full slit openings and part of a third per level. The oblique setback tower has pale vertical lights in a banded white skin below a taller gridded cap. A dark glass wedge narrows downward from under the left cornice to the podium. Right side blue-grey with vertical divisions. Foreground masonry building cuts off most of the right and traffic hides the base.",
+      "dateNote": "Original upload, not capture date. Title spans 1995–1999; city record says 1998. XMP dates the Photoshop document to 2007-09-04 with edits 2008-01-16, not the exposure. Architectural street photograph, possibly retouched; photographer and capture date not specified separately.",
+      "marksPx": [
+        [
+          0,
+          0,
+          0,
+          178,
+          540
+        ],
+        [
+          4.81,
+          0,
+          0.78,
+          207,
+          540
+        ],
+        [
+          0,
+          37.6,
+          0,
+          178,
+          344
+        ],
+        [
+          4.81,
+          37.6,
+          0.78,
+          207,
+          337
+        ],
+        [
+          5.59,
+          37.6,
+          3.88,
+          215,
+          323
+        ],
+        [
+          13.58,
+          45,
+          0.23,
+          249,
+          272
+        ],
+        [
+          -0.2,
+          98,
+          6.6,
+          207,
+          83
+        ],
+        [
+          18,
+          98,
+          7.8,
+          280,
+          12
+        ],
+        [
+          13.58,
+          9,
+          0.23,
+          249,
+          486
+        ],
+        [
+          0,
+          9,
+          0,
+          178,
+          494
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "laser": {
+      "source": "USGS NY_NewYorkCity EPT levels 0–8. All distances metres, x runs along the street from the first ring vertex to the fifth, d inward. Heights relative to a flat sidewalk at class-2 median (−6 < d < −0.8, excluding 0.5 m at either end).",
+      "groundN": 91,
+      "groundMedian": 15.26,
+      "groundInterdecile": [
+        15.17,
+        15.37
+      ],
+      "inset08N": 728,
+      "sampling": "Plan-clipped patches including mixed returns. Columns x0,x1,d0,d1,n,median above sidewalk. Not a full roof-plane fit.",
+      "patches": [
+        [
+          0.3,
+          4.5,
+          0.3,
+          2.2,
+          35,
+          37.59
+        ],
+        [
+          7,
+          11,
+          3,
+          5.5,
+          28,
+          41.49
+        ],
+        [
+          12,
+          16,
+          1,
+          6,
+          63,
+          44.43
+        ],
+        [
+          0.5,
+          15,
+          7,
+          10,
+          107,
+          44.53
+        ],
+        [
+          0.5,
+          4,
+          12,
+          20,
+          23,
+          101.15
+        ],
+        [
+          5,
+          11,
+          16,
+          20,
+          23,
+          102.95
+        ],
+        [
+          5,
+          10,
+          25,
+          28,
+          8,
+          101.09
+        ],
+        [
+          0,
+          18,
+          6,
+          24,
+          610,
+          97.765
+        ]
+      ]
+    },
+    "roof": "Left step 37.6 m, middle 41.49, right 44.43. A few 42 m returns behind the left step are simplified. Footprint-wide setback from d ≈ 6.6–7.8, not a full-depth 99 m extrusion: 179 plan returns in the 97–99 m band have median 97.99; 140 in 99–102 median 101.11; 34 above 102 up to 109 median 102.96. Coarse nested equipment blocks. Right side has mixed lower returns (~65 m) near the shared edge.",
+    "projection": [
+      [
+        2.325301,
+        0.0,
+        12.088852,
+        179.587906
+      ],
+      [
+        -5.671133,
+        -5.208914,
+        10.85271,
+        542.044736
+      ],
+      [
+        -0.010929,
+        0.0,
+        0.040816,
+        1.0
+      ]
+    ],
+    "control": "Approximate vertical-preserving pinhole mapping of [x,height,d,1] to the image, marks [x,height,d,u,v]. For major folds and crown only. A single matrix biased the slopes of intermediate ribbons, especially across the deep crease. Used separate vertical strips instead: [photo column, bottom to top y marks, model first level, pitch]. Not a camera calibration.",
+    "strips": [
+      [
+        197,
+        [
+          476,
+          456,
+          435,
+          415,
+          394,
+          372,
+          351
+        ],
+        11.47,
+        3.98
+      ],
+      [
+        245,
+        [
+          479,
+          455,
+          431,
+          408,
+          385,
+          361,
+          338,
+          315,
+          293
+        ],
+        10.08,
+        3.94
+      ],
+      [
+        280,
+        [
+          170,
+          151,
+          132,
+          113,
+          94
+        ],
+        64.32,
+        4.1
+      ]
+    ],
+    "wedge": "Approximate intersections (214,300), (226,178), (268,25) give piecewise break near x=5.5, h=70.75. Pale shaft rhythm about 2 m between lights. Upper pitches extended through occlusions."
+  },
+  "caveats": "Partial architectural study, not a reconstruction of occupancy. Left ribbons and narrow prow read most clearly. Upper lights, depths and occluded right-hand bays approximated; street glazing simplified. The independent 4.3 m frontage stays on its original right-hand edge. No new sign. No dated record of later changes. Roof housings generalized; no reading of the rear or interior."
+}

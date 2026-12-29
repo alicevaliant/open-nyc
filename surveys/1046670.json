@@ -1,0 +1,113 @@
+{
+  "bin": 1046670,
+  "tile": [
+    4826,
+    6156
+  ],
+  "feature": 2668701380,
+  "ring": [
+    [
+      8253,
+      -15574
+    ],
+    [
+      8270,
+      -15605
+    ],
+    [
+      8224,
+      -15630
+    ],
+    [
+      8210,
+      -15606
+    ],
+    [
+      8237,
+      -15591
+    ],
+    [
+      8234,
+      -15584
+    ]
+  ],
+  "bbl": "1014937504",
+  "address": "944 Park Avenue, Manhattan",
+  "identity": "City footprint and Park Avenue address agree with the Commons title and number on the canopy. The 16.00 m east-facing short edge on the west side of Park between East 81st and 82nd fronts the two laser terraces; the longer sides adjoin neighbors. Full polygon on tile 4826, not the clipped western buffer.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:944_Park_Avenue_HDR_2022_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2022-04-08",
+      "license": "CC BY-SA 4.0",
+      "sha256": "5270450b5be8766ced1f39d4be6a2311dd1a672b17768a1fca77f0ff94913d85",
+      "size": [
+        500,
+        889
+      ],
+      "observed": "Narrow pale tan brick facade, dark two-light windows in 2 + 3 + 3 groups. Fourteen rows above a light rusticated base. Vertical fluting on the four wide piers below ochre pointed reliefs, textured paired spandrels, projecting cap blocks and dark green arched canopy marked 944 right of center."
+    }
+  ],
+  "fit": {
+    "width": 16.0,
+    "grade": "USGS NY_NewYorkCity EPT class 2, first 1–6 m outside Park edge, 32 points: median 28.04 m (10th–90th 27.96–28.16). Flattened to viewer −0.68.",
+    "roof": "Metres right/back from south jamb of map edge. Median heights above walk: x 1–15, d 0.75–2.75, 72 returns 47.29 (MAD .02); x 2.5–15, d 4–8.5, 174 returns 50.71 (MAD .03); two noisier rear strips x 5.6–10.6, d 13–20 and x 11.2–15.2, d 13–17.5, 110 and 60 returns 53.96 and 54.00. Rear lip x 5–12 d 21.5–23 median 47.28 (39). Small peak at x 14.15 d 21.48: 22 returns above 57 m within x 12.5–15.9 d 19.4–23.4 fit 61.17 − .67 × radius with median residual .095 m absolute. Cap radius and support inferred.",
+    "anchors": [
+      [
+        0,
+        0,
+        83,
+        816
+      ],
+      [
+        16,
+        0,
+        318,
+        813
+      ],
+      [
+        16,
+        47.29,
+        297,
+        204
+      ],
+      [
+        0,
+        47.29,
+        128,
+        99
+      ]
+    ],
+    "openingCentersX": [
+      1.74,
+      3.52,
+      5.61,
+      7.19,
+      8.8,
+      10.87,
+      12.5,
+      14.16
+    ],
+    "openingCentersY": [
+      4.46,
+      7.29,
+      10.19,
+      13.17,
+      16.15,
+      19.17,
+      22.18,
+      25.43,
+      28.6,
+      31.71,
+      34.76,
+      37.92,
+      41.02,
+      44.17
+    ],
+    "projection": "Approximate perspective fit [x, height, u, v], top-left pixels. Initial base tilted through the stone belt; corrected the right foot to v=813 and shifted the eave points. Opening boxes of 0.98 × 1.98 m overlaid on the photo. Top left center projects to (147.5,145.7) vs (146,145); lowest right (293.9,737.1) vs (292,737). The wall projects 0.30 m from the map, consistent with front laser returns between 6 and 36 m high."
+  },
+  "caveats": [
+    "Park elevation only. Trees, truck and cars hide much of the ground story; pavement endpoints, left window, door divisions, canopy depth, concealed openings and relief profiles inferred. Sides and rear undecorated.",
+    "Terrace boundaries approximate. The peak is consistent with a tank roof; the cylindrical support is schematic. The city record height 54.3 m is close to the rear tier, not this small peak. The 55 m clipped duplicate 2651479750 on 4825/6156 is excluded only in Illustrated."
+  ]
+}

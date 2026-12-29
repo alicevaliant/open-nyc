@@ -1,0 +1,140 @@
+{
+  "bin": 1037996,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 2610752222,
+  "ring": [
+    [
+      6091,
+      -9907
+    ],
+    [
+      6060,
+      -9924
+    ],
+    [
+      6057,
+      -9928
+    ],
+    [
+      6053,
+      -9944
+    ],
+    [
+      6034,
+      -9955
+    ],
+    [
+      6030,
+      -9954
+    ],
+    [
+      6011,
+      -9918
+    ],
+    [
+      6012,
+      -9913
+    ],
+    [
+      6015,
+      -9911
+    ],
+    [
+      6023,
+      -9925
+    ],
+    [
+      6076,
+      -9896
+    ],
+    [
+      6068,
+      -9882
+    ],
+    [
+      6076,
+      -9878
+    ],
+    [
+      6079,
+      -9878
+    ],
+    [
+      6092,
+      -9900
+    ],
+    [
+      6092,
+      -9905
+    ]
+  ],
+  "bbl": 1013210047,
+  "address": "767 Third Avenue, Manhattan",
+  "identity": "City footprint BIN 1037996, lot 1013210047 at the southeast corner of Third Avenue and East 48th Street. Source caption identifies that corner. Geotag projects to (2735.46, −4524.01), northwest of the parcel. The west shoulder projects north beyond the eastern face; the S-shaped transition above the lower street wall matches feature 2610752222.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:48th_St_3rd_Av_td_07_-_767_Third_Avenue.jpg",
+      "credit": "Tdorante10",
+      "date": "2018-04-23",
+      "license": "CC BY-SA 4.0",
+      "sha256": "1810000ea397f54ab651aceb1ccbb8926aaaae707e6222ef15d6014ed5ad544c",
+      "size": [
+        500,
+        750
+      ],
+      "observed": "Steep view from 48th Street: two offset vertical stacks of dark ribbon glazing divided by reddish brown spandrels, joined through a broad reverse curve. Narrow mullions and intermittent dark panels. The west end rolls around the corner. About thirty blue/dark stripes on the near shoulder above the broad lower block. No entrance or rear in view.",
+      "marksPx": [
+        343.6,
+        312.8,
+        291.6,
+        271.2,
+        252,
+        233,
+        217.2,
+        201.2,
+        189.6,
+        177.4,
+        166.2,
+        156,
+        146.4,
+        137.4,
+        129.4,
+        121.4,
+        114.4,
+        107.4,
+        101.2,
+        95,
+        89.4,
+        84,
+        78.8,
+        74,
+        69.8,
+        65.4,
+        61.2,
+        57.4,
+        53.8,
+        48.4
+      ]
+    }
+  ],
+  "fit": {
+    "grade": 11.44,
+    "roof": 135.3,
+    "start": 30.73,
+    "bands": 30,
+    "projection": [
+      1034.76181,
+      -5.01369864,
+      0.0474152543
+    ],
+    "projectionCheck": "Strip on near 48th Street shoulder; from the top left, x = 326 + 0.048(y − 41). Read local peaks in blue minus red, taking a median over ±8 px following the image slope of the bands. marksPx gives centre y, low to high. Fitted image row (A+B·h)/(1+C·h) for metres h above grade. Thirty uniformly spaced centres across the exposed height, maximum residual 3.1 px. This is a spacing and count check, not an independent altitude. Very top may include crown glazing.",
+    "check": "USGS NY_NewYorkCity EPT. Axes from east end of first 48th Street run, positive station toward Third and positive depth into lot. Ground class 2 at 0–30 m, 7.75–13.5 m out: 127 points, median 11.44 m (p10–90 11.236–11.740). Class 1 on the west shoulder, stations 23–31 m and 0–7 m deep: 51 returns at median 135.30 m above reference. Four folds by metre of station mod 4: held-out absolute median 0.04 m, 45/51 within 0.5 m. Contrast the generated podium zone, 59 returns at stations 4–16 m, 1–4 m out, median 26.10 m above grade. Not used for tower height."
+  },
+  "caveats": [
+    "Only the exposed north tower and returns are photo-fitted. Band proportions, shades and mullion divisions are approximate and continued onto the less visible returns. Curved corners interpolate between mapped segments above the podium; no interior, entrance or individual roof plant is inferred.",
+    "Tower laser returns vary across the footprint. The sampled shoulder is well below the map’s 156 m extrusion. Keep the adjacent 160 m spine (2610752232) and 30 m podium (2612251702) generated, even though that overstates their contrast. The lowest course meets the mapped podium height rather than the scan. The hidden outline (35724570) contributes no mesh."
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "bin": 1073539,
+  "tile": [
+    4826,
+    6155
+  ],
+  "feature": 2669165762,
+  "ring": [
+    [
+      10327,
+      -16721
+    ],
+    [
+      10363,
+      -16701
+    ],
+    [
+      10366,
+      -16707
+    ],
+    [
+      10373,
+      -16709
+    ],
+    [
+      10380,
+      -16705
+    ],
+    [
+      10394,
+      -16730
+    ],
+    [
+      10385,
+      -16735
+    ],
+    [
+      10391,
+      -16746
+    ],
+    [
+      10385,
+      -16749
+    ],
+    [
+      10379,
+      -16738
+    ],
+    [
+      10344,
+      -16758
+    ],
+    [
+      10341,
+      -16753
+    ],
+    [
+      10337,
+      -16755
+    ],
+    [
+      10332,
+      -16745
+    ],
+    [
+      10336,
+      -16743
+    ],
+    [
+      10330,
+      -16732
+    ],
+    [
+      10331,
+      -16728
+    ]
+  ],
+  "bbl": 1015557501,
+  "address": "1776 Second Avenue, Manhattan",
+  "identity": "The Commons caption locates 300 East 93rd Street at Second Avenue. NYC associates this corner lot and BIN with 1776 2 Avenue. Sole high-rise on the southeast corner, above the adjoining low roofs to the south. From the Commons camera location (40.781547, -73.949189), bearings to footprint vertices span 48–68°, consistent with its 62° heading. Stepped top, narrow western peak and offset avenue bays agree with the scan and the one mapped part. Map extrusion 150 m, city record 136.2 m; the highest returns are confined to the western crown.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Waterford_Condominium,_300_East_93rd_Street,_2nd_Avenue,_Yorkville,_Manhattan.jpg",
+      "credit": "Deansfa",
+      "date": "2021-02-26",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "c229ac5e89f5d037d80b04bb3e6779abd7b9ac3e79d455ec7896d8e89e379f44",
+      "observed": "From the south: blue glass, dark verticals of unequal pitch, narrow light slab edges and dark shadow bands. Sixteen open corner decks between two glazed sections, a faceted oriel and a second stack on the avenue side. Upper floors step in under a salmon-red cap at the west. Base hidden by low-rise buildings."
+    }
+  ],
+  "fit": {
+    "ground": 6.89,
+    "datum": "USGS NY_NewYorkCity EPT elevations, metres. From first ring point, x along first edge, d inward. Class 2 at -11<x<-4 and 0<d<18: 89, median 6.89; on 93rd, 0<x<17 and 19<d<29: 186, median 6.40. Use avenue datum throughout.",
+    "roof": "Interior elevation clusters, stated as x,d bounds; sample height interval; count and median. Main [6,16] × [14,17]; 136–138: 29 at 137.10. Centre [7,16] × [8,12]; 142–143.6: 35 at 142.81. West [-3.5,5.6] × [10,15.6]; 149–152: 43 at 150.13. Low projection [17,19.4] × [20,23.4]; 22–24: 13 at 22.94. These selected clusters locate levels, not independent residual checks.",
+    "slabs": "Scan ledge peaks at 29.0, 31.7, 34.6 and 37.2 continue at about 2.75 m to 78.6, then 81.8 to 123.0; upper breaks near 126.5, 129.8 and 133.4. The 37.3–81.8 m stack spans the 16 open intervals at left.",
+    "southProjection": [
+      9.66532,
+      1.443775,
+      245.0291,
+      3.992,
+      -4.583,
+      665.7467,
+      0.00975709,
+      0.00605815
+    ],
+    "controls": "Project x and absolute elevation on the south plane to preview pixels. Left at 129.8, 81.8, 37.3: (243,40), (243,194), (243,404); right at 126.5, 81.8 and 59.3: (310,81), (325,221), (332,302). Intermediate slab lips at x≈245 read y=230,265,303,344,388. Repeated dark divisions near x=2.65,5.6,8.5,12.35 and 16.7 m in rectified middle courses."
+  },
+  "caveats": "Partial south and avenue elevation study. Lower storeys are obscured, not an entry survey. Return glazing, balcony depths, rear and sides inferred; roof steps and housings simplified from mixed returns. The 93rd Street projection is treated as low, not tower height."
+}

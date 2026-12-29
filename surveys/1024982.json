@@ -1,0 +1,210 @@
+{
+  "bin": 1024982,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 2653202432,
+  "ring": [
+    [
+      2383,
+      -11381
+    ],
+    [
+      2318,
+      -11263
+    ],
+    [
+      2360,
+      -11241
+    ],
+    [
+      2359,
+      -11240
+    ],
+    [
+      2371,
+      -11233
+    ],
+    [
+      2413,
+      -11309
+    ],
+    [
+      2402,
+      -11315
+    ],
+    [
+      2404,
+      -11318
+    ],
+    [
+      2414,
+      -11312
+    ],
+    [
+      2436,
+      -11352
+    ]
+  ],
+  "bbl": 1010350001,
+  "address": "630 Ninth Avenue, Manhattan",
+  "identity": "Commons description names 630 Ninth between West 44th and 45th. The city record identifies the exact 13-storey 1929 part. The photo camera projects to local x 92 m, 26 m outside the avenue edge, beyond its 61 m south end. The long elevation is on the left and the short 44th Street return to the right. Only the ground part is replaced.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Film_Center_Building.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2012-03-30",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        636
+      ],
+      "sha256": "5d1854536f88402bb10ed73823907ebb1fe86438f1106aa149696bde7c33efa0",
+      "observed": "Pale horizontally scored second-storey band wrapping the corner. Twelve upper rows. Paired outer windows flank nine central fields on the long face, three fields on the return with narrower lights at its far end. Four-light bands with ribbed spandrels change to separate triplets on the top three rows. Paired corner stacks have projecting courses. Tiny ribs crest the parapet.",
+      "cornerControlsPx": [
+        [
+          15,
+          267
+        ],
+        [
+          256,
+          11
+        ],
+        [
+          471,
+          132
+        ],
+        [
+          249,
+          477
+        ],
+        [
+          248,
+          560
+        ]
+      ],
+      "baseStripPx": [
+        [
+          1,
+          535
+        ],
+        [
+          249,
+          477
+        ],
+        [
+          490,
+          517
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "rows": [
+      [
+        6.46,
+        8.89
+      ],
+      [
+        10.39,
+        12.89
+      ],
+      [
+        14.39,
+        16.74
+      ],
+      [
+        18.17,
+        20.46
+      ],
+      [
+        21.89,
+        24.1
+      ],
+      [
+        25.46,
+        27.67
+      ],
+      [
+        29.1,
+        31.24
+      ],
+      [
+        32.6,
+        34.81
+      ],
+      [
+        35.89,
+        37.96
+      ],
+      [
+        39.24,
+        41.31
+      ],
+      [
+        42.46,
+        44.31
+      ],
+      [
+        45.53,
+        47.03
+      ]
+    ],
+    "supports": [
+      [
+        [
+          2398,
+          -11282
+        ],
+        [
+          2410,
+          -11303
+        ],
+        [
+          2398,
+          -11309
+        ],
+        [
+          2396,
+          -11305
+        ],
+        [
+          2386,
+          -11311
+        ],
+        [
+          2376,
+          -11294
+        ]
+      ],
+      [
+        [
+          2361,
+          -11293
+        ],
+        [
+          2372,
+          -11287
+        ],
+        [
+          2396,
+          -11330
+        ],
+        [
+          2385,
+          -11336
+        ]
+      ]
+    ],
+    "grade": -0.68,
+    "laser": "USGS NY_NewYorkCity EPT. x south along Ninth, depth inward, in metres. Grade 10.09 m: median of 259 class 2 points at x 1–60, 0–5 m in front. Roof x 4–58 depth 2–6 median +47.05 m (647 points). Separate check x 41–58 depth 9–19: median +46.97, median absolute error to 47 m 0.08 m, 85.5% of 502 within 0.5 m. Rear x 41–58, depth 22–26, median +50.31 m n=265; stepped forms simplified. Parapet 48.6 estimated from high edge returns and photo.",
+    "stackCheck": "Centre of 2937290462: x 17–39 depth 11–16 median +57.33 m n=288; rear under 2937290472 x 27–35 depth 21–26 median +54.13 m n=97. Keep the two mapped elevated parts intact, at their original heights (57–64 and 57–60). The walls below them are supports up to the original map base at y=57; the map overstates both peaks.",
+    "photo": "Separate wall homographies anchored at the roof corners and pale base. Read opening y spans on a 14 px/m rectification against the estimated 48.6 m parapet. Six rows above the ground storey, the last three avenue strips project near (135,340), (162,324), (192,305). Across the return shift the nearest field 0.6 m farther from the corner, improving its centre from (334,293) to (340,295). Compress the return pitch to 5.09 m because the map jog at 21.46 m cuts through the apparent last field. Its centre still projects about 12–15 px left of the reading. Pale corner courses at y=5.1,10.39 project about 2–6 px off.",
+    "rowsUnit": "Sill and head in metres above curb, ascending, not a survey of interior floor levels."
+  },
+  "caveats": [
+    "Architectural reading of upper Ninth Avenue and West 44th Street walls only. Retain procedural street-level retail treatment; no reconstruction of shops, signs or interiors. North and rear walls plain.",
+    "Map rooftop parts rise above the measured skyline; supports under them maintain continuity without extending the entire podium. Rear rises simplified; equipment omitted. Oblique preview, vehicles, poles, cropping and foreshortening limit far end and setback positions."
+  ]
+}

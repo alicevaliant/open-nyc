@@ -1,0 +1,210 @@
+{
+  "bin": 1077403,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 2780789292,
+  "ring": [
+    [
+      -411,
+      1299
+    ],
+    [
+      -377,
+      1262
+    ],
+    [
+      -373,
+      1266
+    ],
+    [
+      -320,
+      1206
+    ],
+    [
+      -378,
+      1167
+    ],
+    [
+      -405,
+      1198
+    ],
+    [
+      -380,
+      1220
+    ],
+    [
+      -387,
+      1228
+    ],
+    [
+      -411,
+      1206
+    ],
+    [
+      -440,
+      1242
+    ],
+    [
+      -416,
+      1263
+    ],
+    [
+      -425,
+      1272
+    ],
+    [
+      -441,
+      1257
+    ],
+    [
+      -453,
+      1270
+    ],
+    [
+      -460,
+      1264
+    ],
+    [
+      -466,
+      1272
+    ],
+    [
+      -488,
+      1296
+    ],
+    [
+      -478,
+      1306
+    ],
+    [
+      -473,
+      1300
+    ],
+    [
+      -477,
+      1296
+    ],
+    [
+      -460,
+      1277
+    ],
+    [
+      -418,
+      1316
+    ],
+    [
+      -407,
+      1303
+    ]
+  ],
+  "bbl": 1000770024,
+  "address": "29 Gold Street",
+  "identity": "NYC BIN 1077403, lot 1000770024, 29 GOLD ST. Commons gives a different address range (33–48 Gold). Camera 40.708758, −74.005878 projects to station 20.21 m along the 22.74 m recessed street wall, 8.13 m outside. The broad single arch aligns with the isolated high roof patch at station 7.5; its right arcade fits between that axis and the 2.56 m return. City exterior record identifies red brick and rough brownstone on this former power house. Model the architecture, not the address numerals.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Excelsior_Power_Company_Building_33-48_Gold_Street.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2013-04-07",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        712
+      ],
+      "sha256": "0fcc425825d441aa6436fa08559ee59faa7720ac33b2042cb9a0e51a925b3e2b",
+      "observed": "Low oblique view along a red brick arcade. A broader arch springs lower over a green lintel, barred pairs and rock-faced alternating blocks. Three arches to its right have patterned square spandrels, deep radiating brick reveals, pale modern sashes, stone imposts, a white door in the first bay and basement grilles. Segmental heads and paired upper openings visible in part.",
+      "controlsPx": [
+        [
+          -63.3,
+          132.5
+        ],
+        [
+          1022.5,
+          -298.8
+        ],
+        [
+          1074.8,
+          717.1
+        ],
+        [
+          -121.2,
+          639.9
+        ]
+      ],
+      "controls": "Plane rectangle x 0–22.743 m, height 12 m to grade, clockwise from estimated upper left. Extrapolated edges. Fit the spring and sash lines, first door and pier edges, then adjust arch crowns to the preview. Scale inferred from recessed span, axial roof projection and assumed door height about 2.4 m.",
+      "archCrownsPx": [
+        [
+          138,
+          256
+        ],
+        [
+          336,
+          209
+        ],
+        [
+          552,
+          148
+        ],
+        [
+          855,
+          67
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "axes": [
+      2.55,
+      7.48,
+      12.55,
+      16.45,
+      20.69
+    ],
+    "radii": [
+      1.17,
+      1.79,
+      1.01,
+      1.21,
+      1.25
+    ],
+    "springs": [
+      5.56,
+      4.73,
+      5.56,
+      5.56,
+      5.56
+    ],
+    "outer": [
+      1.8,
+      2.43,
+      1.77,
+      1.85,
+      1.86
+    ],
+    "crowns": [
+      7.52,
+      7.54,
+      7.55,
+      7.69,
+      7.78
+    ],
+    "heads": [
+      6.8,
+      6.94,
+      6.81,
+      6.81,
+      6.88
+    ],
+    "roof": 33.68,
+    "laser": {
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NY_NewYorkCity/",
+      "reading": "USGS EPT levels 0–8, metres from left jamb of recessed wall, depth inward. Street class-2 scarce: 8 samples off left wing median 6.965, 31 opposite recess out to 14 m median 7.55. Adopt 7.25 as a local estimate. x11–21 d8–21: n331 median 40.46 MAD 0.07; x12–21 d1–6: n120 median 40.28 MAD 0.04. x4–11 d4–6.5: n52 median 43.19. x6.25–8.7 d1–3: n22 median 49.515, MAD 0.38. Lower right street edge x37–55 d−1 to 2.5: n240 median 36.175."
+    }
+  },
+  "caveats": [
+    "Partial Gold Street study. The address range in the caption differs from the city record. The caption dates construction to 1888; the city record reports 1900. Neither establishes the condition after 2013.",
+    "Arches and first upper tier from the photograph; left edge, repetition higher up, depth, hidden feet and grille details inferred. No lettering. Outer wings use illustrative openings. Roof projection shape simplified from returns, not from the photograph.",
+    "Only ground part 2780789292 replaced. Main roof approximated slightly high at world y 33 m to meet retained upper parts 3758909892, 3758909902 and 3758909912. Flat scene grade."
+  ]
+}

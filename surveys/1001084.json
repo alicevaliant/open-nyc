@@ -1,0 +1,161 @@
+{
+  "bin": 1001084,
+  "tile": [
+    4823,
+    6160
+  ],
+  "feature": 2780422562,
+  "ring": [
+    [
+      -1057,
+      1269
+    ],
+    [
+      -1023,
+      1292
+    ],
+    [
+      -985,
+      1247
+    ],
+    [
+      -1020,
+      1222
+    ]
+  ],
+  "bbl": 1000640008,
+  "address": "45 Nassau Street, Manhattan",
+  "identity": "NYC tile records give 45 Nassau Street on BBL 1000640008. Commons names the corner building at 55 Liberty Street and Nassau; alternate street front, not an additional part. Footprint with the narrow Liberty Street end and a long Liberty Place return agrees with the pictured southwest corner. The mapped 118 m height agrees with the upper laser returns.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Liberty_Tower_from_west.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2013-04-07",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        787
+      ],
+      "sha256": "20923505538feb22d717c2e3ee1d91f72e9e01e33e6a98a55ec236fc2a2f29d7",
+      "observed": "Steep view from west. On the sunlit short wall three groups of two dark sash openings ride between broad pale piers. The middle pair is wider. Sixteen narrow rows of barred spandrels separate seventeen shaft levels. Below the first broad belt a projecting central three-light bay has a notched crest, carved flanks and emphatic ledges. Strong upper cornice, smaller paired openings and peaked center. On the shaded return the nearest three windows give way to pairs and another end group. The frame ends above street level.",
+      "controlsPx": [
+        [
+          181,
+          77
+        ],
+        [
+          304,
+          154
+        ],
+        [
+          452,
+          612
+        ],
+        [
+          217,
+          540
+        ]
+      ],
+      "controlsCheck": [
+        [
+          2.16,
+          18.52,
+          249,
+          550
+        ],
+        [
+          10.48,
+          18.52,
+          360,
+          583
+        ],
+        [
+          2.16,
+          21.88,
+          242,
+          499
+        ],
+        [
+          4.24,
+          21.88,
+          272,
+          505
+        ],
+        [
+          2.16,
+          48.76,
+          212,
+          224
+        ],
+        [
+          7.85,
+          48.76,
+          262,
+          250
+        ],
+        [
+          10.48,
+          48.76,
+          285,
+          262
+        ],
+        [
+          16.26,
+          48.76,
+          332,
+          287
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "eave": 97.19,
+    "peak": 117.17,
+    "crown": [
+      [
+        8.264,
+        9.469
+      ],
+      [
+        9.953,
+        9.469
+      ],
+      [
+        11.139,
+        20.552
+      ],
+      [
+        9.066,
+        20.606
+      ]
+    ],
+    "laser": "USGS NY_NewYorkCity EPT, levels 0–8. x across the Liberty Street face, d into the lot, in metres. Reference 9.65 m, median of nine class-2 points 0.7–6 m out, all at the Nassau end. Cross-check: 114 class-2 returns west of the building (x < −1, 0 < d < 25) median 9.53 m. Uniform grade despite slope northwards. Fit a truncated hip: h = min(117.17, 97.19 + min(2.11d, 2.073(18.578 + 0.107d − x), 3.217(27 − 0.026(x − 2) − d), 2.635(x − 0.072d))). Robust fit to returns above 96 m for 2 < d < 23 and 2 + .072d < x < 16.6 + .107d. Hold out floor(d) mod 4 = 0: 106 of 450 returns, 0.42 m median absolute residual and 1.53 m 95th percentile. Approximate envelope, not all cross gables; other peaks at front center (about 111 m) and northwest (116.4 m) interrupt it.",
+    "belt": 18.52,
+    "ledge": 75.635,
+    "cornice": 92.37,
+    "axes": [
+      2.16,
+      4.24,
+      7.85,
+      10.48,
+      14.23,
+      16.26
+    ],
+    "flank": [
+      1.84,
+      3.58,
+      5.32,
+      8.1,
+      9.87,
+      12.58,
+      14.35,
+      17.03,
+      18.8,
+      21.74,
+      23.53,
+      25.32
+    ],
+    "alignment": "Starting at the southwest corner, clockwise image controls from upper left on the short Liberty Street shaft between the two projecting courses. [x, height, u, v] check tuples on that plane; no parallax correction for trim. Assumed the principal cornice much higher at first. Revised after sampling returns within 0.32 m of prominent ledge clusters on the two long sides: 30 at median 18.52 m, 30 at 75.635, 69 at 92.37, 27 at 98.49. The lower ledge projects at about 11.2 m (11 returns, median 11.36). The same end planes applied to the strongly foreshortened Liberty Place return suggest groups of 3/2/2/2/3. The last group and lower levels are particularly uncertain."
+  },
+  "caveats": "Partial fit above street level. Liberty Street is clearer than Liberty Place. Shaft counts refer to visible openings, not legal floor count. Nassau and rear use inferred repeats, not direct readings. Street base is extrapolated; no entrance, shops, lettering or statues reconstructed. Tracery and buttresses simplified; approximate hip, dormer projections and high rear rise, not a complete roof survey."
+}

@@ -1,0 +1,251 @@
+{
+  "bin": 1079143,
+  "tile": [
+    4824,
+    6160
+  ],
+  "feature": 2781128932,
+  "ring": [
+    [
+      356,
+      328
+    ],
+    [
+      322,
+      385
+    ],
+    [
+      348,
+      401
+    ],
+    [
+      322,
+      445
+    ],
+    [
+      369,
+      473
+    ],
+    [
+      366,
+      477
+    ],
+    [
+      328,
+      455
+    ],
+    [
+      322,
+      465
+    ],
+    [
+      316,
+      461
+    ],
+    [
+      323,
+      450
+    ],
+    [
+      287,
+      428
+    ],
+    [
+      280,
+      439
+    ],
+    [
+      273,
+      435
+    ],
+    [
+      290,
+      408
+    ],
+    [
+      270,
+      395
+    ],
+    [
+      226,
+      467
+    ],
+    [
+      247,
+      480
+    ],
+    [
+      241,
+      488
+    ],
+    [
+      258,
+      499
+    ],
+    [
+      253,
+      508
+    ],
+    [
+      305,
+      539
+    ],
+    [
+      310,
+      532
+    ],
+    [
+      328,
+      542
+    ],
+    [
+      333,
+      534
+    ],
+    [
+      350,
+      544
+    ],
+    [
+      386,
+      484
+    ],
+    [
+      430,
+      511
+    ],
+    [
+      436,
+      501
+    ],
+    [
+      461,
+      516
+    ],
+    [
+      472,
+      498
+    ],
+    [
+      506,
+      519
+    ],
+    [
+      539,
+      463
+    ],
+    [
+      488,
+      432
+    ],
+    [
+      538,
+      348
+    ],
+    [
+      500,
+      325
+    ],
+    [
+      491,
+      340
+    ],
+    [
+      457,
+      319
+    ],
+    [
+      431,
+      362
+    ],
+    [
+      387,
+      335
+    ],
+    [
+      381,
+      344
+    ]
+  ],
+  "bbl": 1001190001,
+  "address": "1 Police Plaza, Manhattan",
+  "identity": "City record 1 POLICE PLZ, BBL 1001190001. Commons camera in local coordinates x34.66, d−45.69, looking past low brick wing at a square tower. Mapped low wing spans bearings −37° to −6° from its normal; tower front behind spans about −33° to +18°. Consistent with left wing projecting beyond left edge of tower and ending right of picture center.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:NYPDHQNewYorkCityNY.jpg",
+      "credit": "Francesco Dazzi",
+      "date": "2005-12-30",
+      "license": "CC BY-SA 2.0",
+      "size": [
+        960,
+        720
+      ],
+      "sha256": "c8a9b476aaa7ae25f27eb3febe021ef655b67ead6735fa3f603342c9075f2afa",
+      "observed": "Low wing to the left of the tower entrance: broad russet masonry field, pale coping, small projecting boxes high on wall, ochre-brown band over a low dark ribbon with fine verticals and brick interruptions. Two short sections on the sunlit return. Trees, fence and streetlamps mask most of the lower edge.",
+      "controlsPx": [
+        [
+          120,
+          608
+        ],
+        [
+          512,
+          602
+        ],
+        [
+          512,
+          697
+        ],
+        [
+          119,
+          698
+        ]
+      ],
+      "headerPx": [
+        [
+          136,
+          671
+        ],
+        [
+          233,
+          671
+        ],
+        [
+          344,
+          670
+        ]
+      ],
+      "boxCentersPx": [
+        [
+          188,
+          615
+        ],
+        [
+          307,
+          614
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "datum": "Local metres from ring[0], x across plaza-facing wall, d behind. USGS class 2, d−4.5 to −0.5 at x18–30: n30 median 11.45 m, used for the level model. At x0–16: n42 median 10.52 m. Preserve map grade in the plaza, not this change of level.",
+    "roof": 7.42,
+    "returns": "Class 1 absolute elevation medians (x range; d range; n): 18.87 (2–29; 2–12; 277), parapet 19.40 (2–30; 0–1.5; 15). Lower wings 14.23 (48–83; −16 to −4; 361) and 15.27 (12–37; 86–100; 346); raised roofs 22.62 (−25 to −7; 39–64; 317), 22.76 (57–84; 21–45; 478), 26.26 (20–48; 76–84; 203). Tower returns 74.02 (2–24; 19–64; 561) excluded.",
+    "posts": [
+      1.35,
+      9.04,
+      17.59,
+      26.03,
+      29.46
+    ],
+    "highBoxes": [
+      5.45,
+      14.74,
+      24.03
+    ],
+    "projection": "30.04 × 7.97 m wall. Fit coping corners and extrapolate foot of plane behind furniture, clockwise from upper left. Lintel begins near x1.35, height 2.38 m. Two clear high boxes invert to x5.45,14.74; third inferred behind branches. Interruption at x9.04; subdivisions to right, spacing of fine verticals and recesses schematic. A horizontal perspective check using estimated tower edges x158/815 px gives x99/510 for the low wall versus observed x120/512, consistent to about one bay of the lower ribbon but not a precise camera solution."
+  },
+  "caveats": [
+    "Plaza-facing low wing only. The nominated polygon continues beneath the tower at low datum. Separate feature 2747878442 remains generated, including the tower and its entrance. No claim about current condition. Commons capture and EXIF agree on 2005; file modification dated 2006.",
+    "Undercroft obscured: glazing versus screening and bay divisions uncertain. Side return approximate; unpictured walls plain, roof breaks simplified, no plaza furniture. Flat mapped grade ignores stepped plaza and streets below it."
+  ]
+}

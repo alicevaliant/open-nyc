@@ -1,0 +1,189 @@
+{
+  "bin": 1030880,
+  "tile": [
+    4825,
+    6155
+  ],
+  "feature": 36068780,
+  "ring": [
+    [
+      4101,
+      -16996
+    ],
+    [
+      4202,
+      -16941
+    ],
+    [
+      4233,
+      -16998
+    ],
+    [
+      4228,
+      -17001
+    ],
+    [
+      4226,
+      -16998
+    ],
+    [
+      4215,
+      -17004
+    ],
+    [
+      4218,
+      -17010
+    ],
+    [
+      4132,
+      -17057
+    ],
+    [
+      4113,
+      -17022
+    ],
+    [
+      4116,
+      -17020
+    ],
+    [
+      4106,
+      -17002
+    ],
+    [
+      4105,
+      -17003
+    ],
+    [
+      4102,
+      -17002
+    ],
+    [
+      4100,
+      -16999
+    ]
+  ],
+  "bbl": "1011690001",
+  "address": "368 West End Avenue, Manhattan",
+  "identity": "West End Collegiate Church, northeast corner of West End Avenue and West 77th Street seen from across West 77th Street. City BIN and BBL at 368 West End Avenue, city year 1892, same as Commons caption. Faceted western corner, stepped front, lantern above ridge and projecting low connector align with the polygon and scan.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:West_End_Collegiate_Church_77_jeh.JPG",
+      "credit": "Jim.henderson",
+      "date": "2008-11-09",
+      "license": "Public domain (released by author)",
+      "size": [
+        960,
+        987
+      ],
+      "sha256": "3d749f23233dc7e9df587d008b0e4e9dbd85b727de4af4b75037fe7bcd77cfb3",
+      "observed": "Looking northeast across 77th: warm narrow brick and contrasting stone bands. Stepped gable with capped returns, finials and paired ornament fields above a large round light divided by four horizontal and four vertical bars. Raised broad steps; two red panelled side doors and deeper central arch with glazed doors, fanlight, bracketed cornice and two lamps. Low faceted corner turret, hipped tile roof and small square apertures, taller lantern over nave. One multi-light bay of lower wing clear at right."
+    }
+  ],
+  "fit": {
+    "reference": "Metres along the 52.05 m West 77th Street face from West End Avenue, heights relative to the front pavement. Viewer grade −0.68 m.",
+    "laser": "USGS NYC lidar. Median 24.55 m elevation among 286 class-2 points in 0–55 m by 0–6 m front strip (P10–P90 24.26–24.85). Grade falls east; modeled flat. Over x 4–9 and 11–16, depth 2–24, slope estimates after residual trimming give y=1.502x+3.594 and y=34.010−1.527x. Tested together over x 4–16, same depth, all 577 class-1 points: median absolute residual 0.13 m, 83% within 0.5 m. In-sample check, not a holdout. Peak over ridge at x 9.9 and depth 13.2 is 25.4 m. Two smaller ridges near 23 and 33 m, approx. 13.4 and 14.9 m high. Low connecting roof x 18–39, depth 0.1–1.6: 44 points median 4.35 m. East end x 40–44, depth 0.3–3.5: 28 points P10/median/P90 19.68/21.4/22.92 m; x 44–51, depth 0.3–8: 104 points median 15.38 m.",
+    "clip": "Feature 2692419310 on 4824/6155 is a clipped buffer copy at grid x=4160 with identical 0–19 m interval and intervening vertices. Clipping feature 36068780 gives −16963.87 and −17041.70, rounding to both endpoints. Suppress this exact copy only in Illustrated.",
+    "anchors": [
+      [
+        3.2,
+        0.82,
+        298,
+        950
+      ],
+      [
+        17.38,
+        0.82,
+        790,
+        909
+      ],
+      [
+        3.2,
+        10.9,
+        294,
+        462
+      ],
+      [
+        17.38,
+        10.9,
+        785,
+        553
+      ],
+      [
+        10.04,
+        20.12,
+        550,
+        69
+      ],
+      [
+        10.04,
+        12.55,
+        565,
+        439
+      ]
+    ],
+    "plane": [
+      [
+        55.347682,
+        -5.320403,
+        159.562647
+      ],
+      [
+        19.734582,
+        -55.579068,
+        1001.696858
+      ],
+      [
+        0.024742,
+        -0.007621,
+        1
+      ]
+    ],
+    "controls": [
+      [
+        10.17,
+        9.6,
+        572,
+        572
+      ],
+      [
+        10.17,
+        15.36,
+        554,
+        303
+      ],
+      [
+        7.29,
+        12.48,
+        468,
+        413
+      ],
+      [
+        13.05,
+        12.48,
+        663,
+        462
+      ],
+      [
+        6.03,
+        4.49,
+        423,
+        783
+      ],
+      [
+        14.76,
+        4.49,
+        725,
+        783
+      ],
+      [
+        10.28,
+        8.7,
+        583,
+        599
+      ]
+    ],
+    "projection": "Plane fit: anchors and controls are [x, height, preview u, preview v]. Oculus center estimated separately from rose frame, upper steps and riser grade estimated from the gable scan. Correcting an initial shallow perspective fit moved the door heads to x=6.03/14.76 and portal cornice to 8.70 m. Final seven oculus cardinals and lintel/cornice center checks range 2–12 px in the 960 px view; relief not corrected. Use as proportion checks, not independent metric validation."
+  },
+  "caveats": "Photo study of the principal West 77th Street gable and entrance, not the whole complex. Base partly obscured. Aperture depths, lantern, rails, trim and stair count estimated; ornament reduced to relief, flag and inscriptions omitted. West End Avenue side, far eastern wing, rear, and roof junctions use simplified volumes without a full window reading. Heights approximate on the flat world pavement."
+}
