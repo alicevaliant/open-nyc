@@ -49,6 +49,22 @@ Other illustrated storefronts are still on their blocks, without landmark pins. 
 
 Shop windows have displays based on the kind of business. A bakery might have trays of bread; a grocery might have fruit crates. Like the stoops, ironwork and fire escapes on nearby buildings, these are illustrations unless a specific detail is documented in `blocks/`. So are the shelves behind ordinary shop glass and the lit rooms upstairs at night.
 
+## Walk from code
+
+The page has a small API for scripts and agents, `window.pilot`. It walks the way you do, so walls, cars and curbs get in the way. Open [Sylvan Terrace](https://alicevaliant.github.io/open-nyc/#walk=sylvan) and try it in the browser console:
+
+```js
+pilot.sense() // { x, y, z, yaw, pitch, lat, lon, street, heading, tilt }, or null in the air
+await pilot.land() // down to the sidewalk below, if you are in the air
+await pilot.walk(10) // meters, backwards if negative. Adds `went` and `stopped`
+pilot.turn(-90) // degrees, right is positive
+pilot.tilt(20) // degrees above level
+const here = await pilot.look() // adds `image`, a JPEG data URL, when loaded, or after 15 seconds
+await pilot.resume(here) // back to exactly that spot, or false if the ground has changed
+```
+
+There is one walker per page. Wait for each move to finish before starting the next. `pilot.ready()` checks whether the map is ready (optional photo textures may still be loading); `pilot.sense()` returns the pose to keep. Save it to carry on another day, or resume the same one twice to compare two walks.
+
 ## Midtown, Downtown and the East River
 
 Start on [Broadway in Times Square](https://alicevaliant.github.io/open-nyc/#walk=times-square) and spot the theater stage projecting from the screens on the right. At the [red steps in Duffy Square](https://alicevaliant.github.io/open-nyc/#walk=duffy), switch to Night and zoom in on the sunburst above “TIMES SQUARE” to find the eye sigil. Cross [Bryant Park](https://alicevaliant.github.io/open-nyc/#walk=bryant) or look up at [Grand Central](https://alicevaliant.github.io/open-nyc/#walk=grand-central) and the [Flatiron](https://alicevaliant.github.io/open-nyc/#walk=flatiron). The billboards are original illustrations, best seen in Night mode.

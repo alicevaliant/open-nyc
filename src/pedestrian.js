@@ -53,12 +53,30 @@ export function pedestrian(view, p) {
     view.setWalking(true)
     return true
   }
+  // Stand exactly where somebody stood before, or not at all: never on the next street over.
+  // Undefined until the block has loaded, false if the ground is not where it was.
+  function restore(q) {
+    if (!view.tileAt(q.x, q.z)) return
+    const roads = nearby(q, 200)
+      .map((t) => t.roads)
+      .filter((r) => r.length)
+    const i = parkIndex(q.x, q.z)
+    if (!roads.length && !(i >= 0 && view.parkSurface?.(i))) return
+    view.street.update(q, roads)
+    const deck = surface(q.x, q.z, q.y - eye)
+    if (deck === null || !(Math.abs(deck + eye - q.y) <= 0.05)) return false
+    Object.assign(p, { x: q.x, y: deck + eye, z: q.z, yaw: q.yaw, pitch: q.pitch })
+    look()
+    view.setWalking(true)
+    return true
+  }
   function look() {
     p.pitch = clamp(p.pitch, -1.48, 1.38)
     p.yaw = angle(p.yaw)
   }
   return {
     drop,
+    restore,
     look,
     path: (direction) => sightline(p, direction, surface),
     label: () =>

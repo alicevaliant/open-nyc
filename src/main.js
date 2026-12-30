@@ -10,6 +10,7 @@ import { atlas } from './atlas.js'
 import { Vector3 } from 'three'
 import { eye, glide } from './walk.js'
 import { pedestrian } from './pedestrian.js'
+import { pilot } from './pilot.js'
 import { viewport } from './viewport.js'
 import { dolly, magnify, wheelDelta, wheelZoom } from './zoom.js'
 import { icon } from './icons.js'
@@ -726,6 +727,7 @@ function walkUI() {
   invalidate()
 }
 function leaveWalk() {
+  restoring = null
   closeBuilding()
   walkNotice = null
   clearTimeout(noticeTimer)
@@ -754,6 +756,65 @@ function toggleWalk() {
   dropTarget = { x, z, y: 1, yaw: camera.yaw, pitch: 0.025, streetView }
   walkUI()
 }
+function onFoot() {
+  flight.start = { ...p }
+  walking = true
+  loadSubway().catch((error) => console.warn('Subway stairs unavailable', error))
+  locked = false
+  dropTarget = null
+  $('#hint').textContent =
+    'Drag to look  ·  Scroll or pinch to zoom  ·  Tap ground to move  ·  Tap buildings to inspect'
+  walkUI()
+}
+let restoring = null,
+  streetsReady = false
+const hand = pilot({
+  p,
+  canvas,
+  walker,
+  walking: () => walking && !travel && !dropTarget,
+  ready: () =>
+    streetsReady && !travel && !dropTarget && !restoring && !routeError && (focus != null || $('#info').hidden),
+  wake: invalidate,
+  async land() {
+    if (!flight) toggleWalk()
+    const late = performance.now() + 20000
+    while (flight && !walking && performance.now() < late) await hand.frame()
+  },
+  async come(q) {
+    const camera = constrain({ x: q.x, y: 60, z: q.z, yaw: q.yaw, pitch: 0.9 })
+    if (camera.x !== q.x || camera.z !== q.z || routeError || restoring) return false
+    if (!focus && !$('#info').hidden) return false
+    // Prioritize the saved block like a landing. Don't move the camera until
+    // the pavement is there and we know the saved height still matches.
+    restoring = q
+    try {
+      const late = performance.now() + 20000
+      while (restoring === q && performance.now() < late) {
+        const stood = walker.restore(q)
+        if (stood === undefined) {
+          await hand.frame()
+          continue
+        }
+        if (!stood) return false
+        tour.stop()
+        closeSubway()
+        closeBuilding()
+        travel = null
+        flight = { camera, locked: false, hint }
+        onFoot()
+        restoring = null
+        await hand.frame()
+        return true
+      }
+      return false
+    } finally {
+      if (restoring === q) restoring = null
+      invalidate()
+    }
+  },
+})
+globalThis.pilot = hand.api
 function tryLanding(pending) {
   if (walker.drop(dropTarget)) {
     if (dropTarget.entrance) {
@@ -765,14 +826,7 @@ function tryLanding(pending) {
       const { yaw, pitch } = dropTarget.streetView
       Object.assign(p, { yaw, pitch })
     }
-    flight.start = { ...p }
-    walking = true
-    loadSubway().catch((error) => console.warn('Subway stairs unavailable', error))
-    locked = false
-    dropTarget = null
-    $('#hint').textContent =
-      'Drag to look  ·  Scroll or pinch to zoom  ·  Tap ground to move  ·  Tap buildings to inspect'
-    walkUI()
+    onFoot()
   } else if (!pending) {
     leaveWalk()
     walkNotice = 'No clear sidewalk nearby. Try another block.'
@@ -1012,9 +1066,11 @@ function frame(t) {
     zoom(wheelX, wheelY, wheel.step(elapsed))
   }
   const moving = !!gliding || keys.size > 0 || wheel.active
-  const status = view.draw(p, t, dropTarget || travel?.to, mode, moving)
+  const status = view.draw(p, t, restoring || dropTarget || travel?.to, mode, moving)
   if (gliding) showTarget(targetPoint)
   if (dropTarget) tryLanding(status.pending)
+  // Missing optional photo textures don't keep scripts from walking the loaded map.
+  streetsReady = !status.pending && !status.missing && !status.failed && !status.outside
   failed = status.failed || status.photos.failed
   message.hidden =
     !walkNotice &&
@@ -1044,7 +1100,11 @@ function frame(t) {
   }
   if (travel || moving) invalidate()
   // After rain the picture comes in two parts, reflections first.
-  return status.finish
+  if (!status.finish) return hand.drawn(status)
+  return () => {
+    status.finish()
+    hand.drawn(status)
+  }
 }
 setInterval(() => {
   if (failed) invalidate()
