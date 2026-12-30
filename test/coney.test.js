@@ -3,12 +3,12 @@ import test from 'node:test'
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
 import { coney, coneyClearing } from '../src/coney.js'
-import { buildLayers, decode } from '../src/tiles.js'
+import { buildLayers, decode, features } from '../src/tiles.js'
 import { shellFor } from '../src/inventory.js'
 import { walkSurface } from '../src/blocks.js'
 import { indexSurface } from '../src/surfaces.js'
 import { landing, stride } from '../src/walk.js'
-import { places, rad } from '../src/geo.js'
+import { ORIGIN, places, rad, TILE } from '../src/geo.js'
 
 const data = gunzipSync(readFileSync(new URL('../public/harbor/14-4824-6168.gz', import.meta.url)))
 const tile = buildLayers(decode(data), 4824, 6168, () => null, undefined, undefined, {
@@ -80,7 +80,69 @@ test('A single sculpted Jump replaces the extrusion, keeping the pier, pavilions
   assert.ok(Math.abs(sample(...at(69, 90)) + 1.31) < 0.01)
 })
 
+test('Timber courses cover the full boardwalk, including clipped ends', () => {
+  const { position, detail, walkIndex } = batch
+  let area = 0
+  for (let i = 0; i < walkIndex.length; i += 3) {
+    const a = 3 * walkIndex[i],
+      b = 3 * walkIndex[i + 1],
+      c = 3 * walkIndex[i + 2]
+    if (detail[a + 2] !== -7) continue
+    const width = [detail[a], detail[b], detail[c]]
+    assert.equal(Math.min(...width), 0)
+    assert.equal(Math.max(...width), 1)
+    const twice = Math.abs(
+      (position[b] - position[a]) * (position[c + 2] - position[a + 2]) -
+        (position[c] - position[a]) * (position[b + 2] - position[a + 2]),
+    )
+    assert.ok(twice > 0.001)
+    area += twice / 2
+  }
+  // Float32 positions on the long straight edges round by up to half a millimetre.
+  assert.ok(Math.abs(area - 239 * 25.36) < 0.25)
+})
+
+test('Harbor drinking water and bicycle parking sit on the boardwalk and park apron', () => {
+  const points = new Map(Array.from(features(decode(data).poi), (f) => [f.id, f]))
+  for (const [id, ground] of [
+    [93334966711, 1.59],
+    [129804181261, 1.59],
+    [93334966721, 1.335],
+    [98908156571, 1.488],
+  ]) {
+    const feature = points.get(id)
+    assert.equal(feature.properties.class, id === 98908156571 ? 'bicycle_parking' : 'drinking_water')
+    const [[p]] = feature.loadGeometry()
+    const x = TILE * (4824 - ORIGIN[0] + p.x / feature.extent),
+      z = TILE * (6168 - ORIGIN[1] + p.y / feature.extent)
+    assert.ok(coneyClearing(x, z))
+    const rise = sample(x, z) - ground
+    assert.ok(rise > 0.75 && rise < 1.1, `missing or misplaced fixture ${id}`)
+  }
+  // NYC Parks B369 bottle3: full-height filler between its two side bowls.
+  assert.ok(coneyClearing(1670.5, 15689.6))
+  assert.ok(Math.abs(sample(1670.5, 15689.6) - 2.464) < 0.01)
+})
+
 const routes = {
+  // Both bridge seams, plus passing space on the inside of each water point.
+  westEnd: [
+    [-79, 37.37],
+    [-70, 37.37],
+  ],
+  eastEnd: [
+    [164, 37.37],
+    [175, 37.37],
+  ],
+  beachRail: [
+    [77, 47.7],
+    [118, 47.7],
+  ],
+  gardenEdge: [
+    [-3, 23.66],
+    [3, 23.66],
+    [10, 22.6],
+  ],
   boardwalk: [
     [-72, 37.4],
     [165, 37.4],
@@ -121,6 +183,11 @@ const routes = {
     [-56, 37],
     [-56, 23],
     [-35, 23],
+    // Harbor footway 56749150 used to stop at the west wall of the apron.
+    [-23.73, 23.11],
+    [-21.53, 20.71],
+    [-20.97, 17.13],
+    [-21.13, 3.37],
   ],
   stadium: [
     [31, 37],

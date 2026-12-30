@@ -85,12 +85,14 @@ export function richmond() {
     }
   }
 
-  // A turf shoulder below the city footways, falling back to the park lawn.
+  // Keep both branches of the east walk on the level lawn: the 2 m path
+  // reaches u=8.32, then turns at (8.29, -9.49). Stop the bank short of
+  // the neighboring buildings at u=9.10 and v=-12.01.
   const edge = [
     [-39, -44],
-    [6, -44],
-    [6, -6],
-    [18, -6],
+    [8.4, -44],
+    [8.4, -10.85],
+    [18, -10.85],
     [18, 32],
     [-16, 32],
     [-16, 7],
@@ -98,21 +100,22 @@ export function richmond() {
   ]
   const outer = [
     [-43, -48],
-    [9, -48],
-    [9, -10],
-    [22, -10],
+    [9.05, -48],
+    [9.05, -12],
+    [22, -12],
     [22, 36],
     [-20, 36],
     [-20, 11],
     [-43, 11],
   ]
   const grass = 0x92ae55
-  for (const [x, X, z, Z] of [
-    [-39, 6, -44, 7],
-    [6, 18, -6, 7],
-    [-16, 18, 7, 32],
+  // Share the rim vertices with the bank. Splitting rectangles at the
+  // inside corners left cracks on the long edges after Float32 packing.
+  for (const polygon of [
+    [0, 1, 2, 6, 7],
+    [2, 3, 4, 5, 6],
   ])
-    face(rect(x, X, z, Z, -0.99), grass, 1, 8)
+    face(polygon.map((i) => [...edge[i], -0.99]), grass, 1, 8)
   for (let i = 0; i < 8; i++) {
     const j = (i + 1) % 8
     face(
@@ -127,6 +130,46 @@ export function richmond() {
       8,
     )
   }
+  // Court Place and the two flanking footways, clipped to the lawn and
+  // short of the diagonal crossing and east fork. The city supplies the
+  // actual paving at -0.90. Return its open edges to the turf below;
+  // the stone courses, worn margins and their widths are illustrative.
+  // x and X follow the clipped centerline; offset is signed half-width (+west).
+  function verge(x, X, end, offset) {
+    const start = -43.96,
+      length = Math.hypot(X - x, end - start),
+      p = frame(x, start, (X - x) / length, (end - start) / length),
+      d = Math.sign(offset),
+      inner = offset - d * 0.008,
+      court = Math.abs(offset) === 2,
+      outer = offset + d * (court ? 0.33 : 0.22),
+      lip = offset + d * 0.275
+    const top = (t) => p(t, inner, -0.903),
+      bevel = (t) => p(t, lip, -0.93),
+      foot = (t) => p(t, outer, -0.99)
+    for (const t of [0, length]) {
+      const cap = [p(t, inner, -0.99), top(t)]
+      if (court) cap.push(bevel(t))
+      face([...cap, foot(t)], court ? stone : 0x917d58, 0.8)
+    }
+    // The narrower walks have an earthen margin on the lawn side.
+    if (!court) {
+      face([top(0), top(length), foot(length), foot(0)], 0x917d58, 1, -9)
+      return
+    }
+    const count = Math.round(length / 0.98)
+    for (let i = 0; i < count; i++) {
+      const a = (length * i) / count,
+        b = (length * (i + 1)) / count,
+        color = [0xa29784, 0xb5aa96, 0xaea290][i % 3]
+      face([top(a), top(b), bevel(b), bevel(a)], color, 1, -8)
+      face([bevel(a), bevel(b), foot(b), foot(a)], color, 0.83)
+    }
+  }
+  verge(0.02, -0.243, -5.3, 2)
+  verge(0.02, -0.267, -1.9, -2)
+  verge(-7.102, -7.6, -11.6, -1)
+  verge(7.315, 7.046, -11.6, 1)
   // Continue the mapped north-south allee up the two flights. The narrower
   // upper run fits between the inboard columns and opens onto a deep stoop.
   box(-1.8, 1.8, 0.3, 2.4, -1.03, -0.86, 0xccbaa2, local, 0, -10)

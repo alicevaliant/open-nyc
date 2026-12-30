@@ -86,6 +86,66 @@ test('Gantry Plaza landing looks through the seating aisle toward the central op
   }
 })
 
+test('Pier boards fit all three decks and stay inside the café corner', () => {
+  const { position, detail, walkIndex } = batch
+  const boards = []
+  let area = 0
+  for (let i = 0; i < walkIndex.length; i += 3) {
+    const a = walkIndex[i] * 3,
+      b = walkIndex[i + 1] * 3,
+      d = walkIndex[i + 2] * 3
+    if (detail[a + 2] !== -7) continue
+    boards.push(walkIndex[i], walkIndex[i + 1], walkIndex[i + 2])
+    const u = position[b] - position[a],
+      v = position[b + 2] - position[a + 2],
+      x = position[d] - position[a],
+      z = position[d + 2] - position[a + 2]
+    assert.ok(u * z - v * x > 0, 'inverted or pinched board')
+    area += (u * z - v * x) / 2
+  }
+  // Plan areas of the three original authored outlines (including the gate tab).
+  assert.ok(Math.abs(area - (1828.685 + 535.37 + 787.65)) < 0.05)
+  const timber = indexSurface(position, boards)
+  for (const [u, v] of [
+    [-25.99, 23],
+    [-26, 22.45],
+    [-8, -8],
+    [-40, 74],
+    [-67, 109],
+  ]) {
+    const pt = at(u, v)
+    assert.equal(timber(...pt), -Infinity)
+    assert.equal(sample(...pt), base(...pt))
+  }
+  for (const [u, v, h] of [
+    [-26, 24, 0.54],
+    [26, 31, 0.54],
+    [-41, 74, 1.14],
+    [-60, 108, 1.14],
+  ])
+    assert.ok(Math.abs(timber(...at(u, v)) - h) < 0.001)
+})
+
+test('The guarded neck stays open to the bowed bridge and inland path', () => {
+  for (const v of [31.5, 34, 36.25]) {
+    const floor = sample(...at(26, v))
+    assert.ok(floor > 0.54 && floor < 0.56)
+    for (const u of [23.2, 28.8]) assert.ok(sample(...at(u, v)) > floor + 1)
+    for (const u of [23.6, 28.4]) assert.ok(Math.abs(sample(...at(u, v)) - floor) < 0.01)
+  }
+  assert.ok(sample(...at(28.8, 39)) < 0.6)
+  assert.ok(sample(...at(23.2, 40)) < 0.85)
+})
+
+test('Rail heads stay low and continuous at the break from planking to inclined apron', () => {
+  for (const v of [-11, -7, 11, 15]) {
+    const deck = sample(...at(29.98, v)),
+      apron = sample(...at(30.02, v))
+    assert.ok(deck > 0.58 && deck < 0.61)
+    assert.ok(Math.abs(apron - deck) < 0.005)
+  }
+})
+
 const routes = {
   overlook: [
     [42.4, -41.5],

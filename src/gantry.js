@@ -1,6 +1,5 @@
 import { Batch } from './tiles.js'
 import { rad } from './geo.js'
-import earcut from 'earcut'
 
 // Grid metres along the tracks (u inland) and south (v), fitted to harbor
 // 4826,6158: shells 2651590730 & 2651592470, paths 3065207410 & 2961998362.
@@ -162,6 +161,8 @@ export function gantry() {
   // Four lattice legs per span. SWA project photographs (GPSP_55,
   // GPSP_202, GPSP_319): X bracing, vents and the two levels of glazing.
   // https://www.swagroup.com/projects/gantry-plaza-state-park/
+  // Joint plates, flanges, sill and coping profiles here are illustrative
+  // details of the existing fit, not measurements from the photographs.
   function span(x, v, w, word) {
     const a = v - w,
       b = v + w,
@@ -178,6 +179,8 @@ export function gantry() {
             beam([u, z + j * 0.92, y], [u, z - j * 0.92, y + 2.36], 0.13, 0.2, steel)
             beam([x + 1.52 * j, t, y], [x - 1.52 * j, t, y + 2.36], 0.12, 0.18, iron)
           }
+          // Joint plate at the crossing of each pair of lattice bars.
+          box(u - 0.088, u + 0.088, z - 0.23, z + 0.23, y + 1.04, y + 1.52, 0x667379)
           box(u - 0.16, u + 0.16, z - 1.06, z + 1.06, y, y + 0.14, iron)
           box(x - 1.52, x + 1.52, t - 0.11, t + 0.11, y, y + 0.14, iron)
         }
@@ -190,14 +193,25 @@ export function gantry() {
       box(x + j * 0.51 - 0.15, x + j * 0.51 + 0.15, v - 0.52, v + 0.52, 8.6, 10.5, steel)
       post(x + j * 0.51, v, 0.11, 8.12, 8.6, iron)
     }
+    flat(x - 2.22, x + 2.22, a, b, h - 0.2, 0x1b252a)
     box(x - 2.22, x + 2.22, a, b, h - 0.2, h, iron)
-    box(x - 1.71, x + 1.71, a, b, h, h + 2.8, 0x495055)
+    const flange = h + 2.68
+    box(x - 1.71, x + 1.71, a, b, h, flange, 0x495055)
+    box(x - 1.98, x + 1.98, a, b, flange, h + 2.8, steel)
     box(x - 1.96, x + 1.96, a, b, h + 2.8, h + 5.75, iron)
     for (const side of [-1, 1]) {
       const u = x + side * 2
       for (let i = 0; i <= 14; i++) {
-        const z = a + (2 * w * i) / 14
-        box(x + side * 1.74 - 0.063, x + side * 1.74 + 0.063, z - 0.041, z + 0.041, h, h + 2.8, iron)
+        const z = a + 0.05 + ((2 * w - 0.1) * i) / 14
+        // Stiffener returns into the lower flange; no hidden box faces.
+        const web = x + side * 1.71,
+          lip = x + side * 1.87
+        for (const t of [z - 0.05, z + 0.05])
+          face([[web, t, h], [lip, t, h], [lip, t, flange], [web, t, flange]], iron)
+        face(
+          [[lip, z - 0.05, h], [lip, z + 0.05, h], [lip, z + 0.05, flange], [lip, z - 0.05, flange]],
+          0x66747a,
+        )
       }
       face(
         [
@@ -221,7 +235,8 @@ export function gantry() {
       for (const d of [0.11, 0.69]) post(x, v + side * w * d, 0.097, h + 6.58, h + 7.89, iron)
     }
     for (const z of [v - w * 0.66, v, v + w * 0.66]) {
-      box(x + 1.97, x + 2.02, z - 0.73, z + 0.73, h + 3.4, h + 5.41, steel)
+      box(x + 1.95, x + 2.02, z - 0.73, z + 0.73, h + 3.4, h + 5.41, steel)
+      box(x + 1.95, x + 2.14, z - 0.83, z + 0.83, h + 3.32, h + 3.43, 0x798488)
       for (const j of [-1, 1])
         for (let i = 0; i < 3; i++) {
           const y = h + 3.51 + 0.64 * i,
@@ -244,7 +259,15 @@ export function gantry() {
     span(x, v + w + 0.34, w, 'ISLAND')
     box(x - 2.4, x + 2.4, v - 3, v + 3, 5, 8.4, iron)
     box(x - 2.6, x + 2.6, v - 3.2, v + 3.2, 8.4, 8.56, steel)
-    for (const u of [x - 2.43, x + 2.43])
+    // Close the soffit seen from the piers; return the cabin sill and lower
+    // frame along its otherwise blank sides. Keep the five existing panes.
+    flat(x - 2.4, x + 2.4, v - 3, v + 3, 5, 0x171e22)
+    for (const y of [5, 6.52, 7.98])
+      box(x - 2.51, x + 2.51, v - 3.12, v + 3.12, y, y + 0.14, 0x59666b)
+    for (const side of [-1, 1]) {
+      const u = x + side * 2.43
+      for (let j = 0; j <= 5; j++)
+        post(u, v + (j - 2.5) * 1.1, 0.065, 5.14, 6.52, steel)
       for (let j = -2; j <= 2; j++) {
         const z = v + j * 1.1
         face(
@@ -257,6 +280,7 @@ export function gantry() {
           0x779199,
         )
       }
+    }
   }
   pair(25.7, 2, 9.05)
   pair(-29, 91.8, 7.08)
@@ -293,14 +317,48 @@ export function gantry() {
         zinc,
       )
   }
+  // Split only at outline corners. Within each strip, intersecting edges stay
+  // in order, even where the two fingers are separated by the open slip.
+  // These are the deck faces, not raised seam decals above (or beyond) it.
+  // As on Bow Bridge, board width, timber tones and grain are illustrative.
+  const planks = [0xcca277, 0xd4ac82, 0xc69e77, 0xcfaa81, 0xd3a679, 0xc8a381, 0xd3ac88]
+  function decking(outline, level) {
+    const cuts = [...new Set(outline.map(([u]) => u))].sort((a, b) => a - b)
+    for (let i = 1; i < cuts.length; i++) {
+      const left = cuts[i - 1],
+        right = cuts[i],
+        mid = (left + right) / 2,
+        n = Math.ceil((right - left) / 0.26)
+      const edges = []
+      for (let j = 0; j < outline.length; j++) {
+        const [a, l] = outline[j],
+          [b, r] = outline[(j + 1) % outline.length]
+        if ((a < mid) !== (b < mid)) edges.push((u) => l + ((r - l) * (u - a)) / (b - a))
+      }
+      edges.sort((a, b) => a(mid) - b(mid))
+      for (let j = 0; j < edges.length; j += 2) {
+        const lo = edges[j],
+          hi = edges[j + 1]
+        for (let k = 0; k < n; k++) {
+          const a = left + ((right - left) * k) / n,
+            b = left + ((right - left) * (k + 1)) / n,
+            tint = planks[(k + j + i + Math.floor(k / 5)) % planks.length]
+          const board = (u, v, t) =>
+            m.vertex(3785 + u * c - v * s, level, -3440 + u * s + v * c, tint, v + k * 3, -7, t)
+          const p = board(a, lo(a), 0),
+            q = board(b, hi(b), 1)
+          if (hi(b) - lo(b) > 0.001) m.indices.push(p, board(b, lo(b), 1), q)
+          if (hi(a) - lo(a) > 0.001) m.indices.push(p, q, board(a, hi(a), 0))
+        }
+      }
+    }
+  }
   function pier(outline, level) {
-    const origin = m.pos.length / 3
-    for (const [u, v] of outline) m.vertex(3785 + u * c - v * s, level, -3440 + u * s + v * c, 0xdbb88b)
-    for (const i of earcut(outline.flat())) m.indices.push(origin + i)
+    decking(outline, level)
     for (let i = 1; i < outline.length; i++) {
       const [a, l] = outline[i - 1],
         [b, r] = outline[i]
-      if (a !== 23.2) fence([a, l, level], [b, r, level]) // footbridge gate
+      if (a !== gateWest || b !== gateEast) fence([a, l, level], [b, r, level])
       face(
         [
           [a, l, level],
@@ -316,7 +374,10 @@ export function gantry() {
     }
   }
   const north = 0.54,
-    south = 1.14
+    south = 1.14,
+    gateWest = 23.2,
+    gateEast = 28.8,
+    gateEnd = 31.2
   pier(
     [
       [30, -27],
@@ -336,10 +397,10 @@ export function gantry() {
       [-6.8, 36],
       [-6.8, 27],
       [20.6, 27],
-      [21, 31.2],
-      [23.2, 31.2],
-      [28.8, 31.2],
-      [30, 31.2],
+      [21, gateEnd],
+      [gateWest, gateEnd],
+      [gateEast, gateEnd],
+      [30, gateEnd],
     ],
     north,
   )
@@ -383,14 +444,6 @@ export function gantry() {
     ],
     south,
   )
-  // Seams change direction beyond the knuckles of the sun deck.
-  function boards(a, b, l, r, h) {
-    for (let i = a; i < b; i += 0.47) flat(i, i + 0.028, l, r, h + 0.014, 0xa07954)
-  }
-  boards(-56, 18, -25.9, -19.25, north)
-  boards(-26, 18, 22.2, 26.9, north)
-  boards(-77, -42, 71.6, 74.5, south)
-  boards(-111, -25, 111.3, 117.25, south)
   // Paired cedar recliners on the sunning pier, tables on the café pier,
   // stainless cleaning stations on the fishing pier.
   for (const [x, z] of [
@@ -490,18 +543,33 @@ export function gantry() {
         }
         const p = arc(i, 0, y),
           q = arc(i + 1, 0, y),
-          t = arc(i + 1, 1.15, y),
-          w = arc(i, 1.15, y)
-        face([p, q, t, w], i % 3 ? granite : 0xcab59e)
-        face([p, q, arc(i + 1, 0, -0.74), arc(i, 0, -0.74)], 0xae9c89)
-        if (i === 0) face([p, w, arc(i, 1.15, -0.74), arc(i, 0, -0.74)], 0xa49480)
-        if (i === 14) face([q, t, arc(i + 1, 1.15, -0.74), arc(i + 1, 0, -0.74)], 0xa49480)
-        if (row === 3) face([t, w, arc(i, 1.15, -0.74), arc(i + 1, 1.15, -0.74)], 0xa49480)
+          t = arc(i + 1, 1.17, y),
+          w = arc(i, 1.17, y)
+        // Carry the seat cap and recessed bedding line around the aisle ends.
+        const cap = i % 3 ? granite : 0xcab59e
+        face([p, q, t, w], cap)
+        function riser([u, v], [a, b]) {
+          const course = (l, h, color) => face([[u, v, l], [a, b, l], [a, b, h], [u, v, h]], color)
+          course(-0.74, y - 0.16, 0xa49480)
+          course(y - 0.16, y - 0.13, 0x726557)
+          course(y - 0.13, y, cap)
+        }
+        riser(p, q)
+        if (i === 0) riser(p, w)
+        if (i === 14) riser(q, t)
+        if (row === 3) riser(t, w)
       }
     }
     for (const z of [2 + 9 * d, 2 + 13 * d]) {
-      beam([30, z, north + 0.02], [39, z, apron(39) + 0.02], 0.21, 0.024, rust)
-      flat(19, 30, z - 0.1, z + 0.1, north + 0.03, rust)
+      // The existing rail strips follow the break in grade. Bed the feet
+      // in both surfaces and keep the narrower running heads continuous.
+      for (const [a, b, y, h] of [
+        [19, 30, north, north],
+        [30, 39, north, apron(39)],
+      ]) {
+        beam([a, z, y], [b, z, h], 0.21, 0.03, rust)
+        beam([a, z, y + 0.03], [b, z, h + 0.03], 0.08, 0.022, steel)
+      }
     }
   }
   function route(points, width, color = 0xdacaad) {
@@ -565,11 +633,11 @@ export function gantry() {
   // Bowed footbridge over the inlet; rails tuck into open landings at either end.
   route(
     [
-      [26, 30, north],
+      [26, gateEnd, north],
       [26, 38.8, 0.56],
       [29, 39.2, 0.45],
     ],
-    5.6,
+    gateEast - gateWest,
   )
   const bridge = [
     [26, 38.8, 0.56],
@@ -582,6 +650,13 @@ export function gantry() {
     [-0.6, 65.8, south],
   ]
   route(bridge, 4.7, 0xa39584)
+  // Continue the deck guards down the exposed sides of the 5.6 m neck.
+  // Inferred returns stop at the bowed rail and the inland path, not across
+  // the fork. The post at the east gate is already part of the pier.
+  const neck = (u, v) => [u, v, north + ((v - gateEnd) * (0.56 - north)) / (38.8 - gateEnd)]
+  const bend = neck(gateWest, 37.75)
+  fence([gateWest, gateEnd, north], bend, zinc)
+  fence(neck(gateEast, 36.5), [gateEast, gateEnd, north], zinc)
   for (const side of [-1, 1]) {
     let last
     for (let i = 0; i < bridge.length; i++) {
@@ -589,7 +664,7 @@ export function gantry() {
         [a, b] = bridge[Math.max(0, i - 1)],
         [A, B] = bridge[Math.min(bridge.length - 1, i + 1)]
       const k = (side * 2.13) / Math.hypot(B - b, A - a),
-        p = [x + k * (B - b), z + k * (a - A), y]
+        p = i === 0 && side < 0 ? bend : [x + k * (B - b), z + k * (a - A), y]
       if (last) fence(last, p, zinc)
       if (i % 2) post(p[0], p[1], 0.18, -0.24, y - 0.08, steel)
       last = p

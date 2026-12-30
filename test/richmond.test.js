@@ -95,6 +95,51 @@ function walk(route) {
     assert.ok(Math.hypot(X - p.x, Z - p.z) < 0.01, `blocked toward ${u},${v} at ${p.x},${p.z}`)
   }
 }
+
+test('Court Place and the east fork meet the lawn without a drop off the paving', () => {
+  // The 4 m Court Place paving and the 2 m flanking footways stay at map grade.
+  for (const [x, z] of [
+    [-0.11, -24.5],
+    [-7.4, -24.5],
+    [7.15, -24.5],
+    [7.2, -5],
+    [16, -9.48],
+  ]) {
+    const p = at(x, z)
+    assert.ok(Math.abs(base(...p) + 0.9) < 0.001)
+    assert.equal(ground(...p), base(...p))
+  }
+  // Step off both branches while leaving clearance for the adjacent walls.
+  for (const route of [
+    [
+      [-7.4, -25.3],
+      [8.75, -25.3],
+    ],
+    [
+      [7.2, -39],
+      [9.2, -39],
+    ],
+    [
+      [16, -8],
+      [16, -11.6],
+    ],
+  ]) {
+    walk(route)
+    walk(route.toReversed())
+  }
+  for (const p of [
+    [8.3, -40],
+    [8.3, -25],
+    [15, -10.75],
+    [6, -5], // Former T-junction between lawn panels
+  ])
+    assert.ok(Math.abs(ground(...at(...p)) + 0.99) < 0.001)
+  for (const x of [-6.3, -2.25, 2.02, 6.05]) {
+    const h = ground(...at(x, -24.5))
+    assert.ok(h > -0.99 && h < -0.9)
+  }
+})
+
 test('Both flights, portico, museum stoop and mapped pedestrian approaches are passable both ways', () => {
   assert.ok(Math.abs(ground(...at(0, 10)) - 1.01) < 0.01)
   assert.ok(Math.abs(ground(...at(-26.1, -14.9)) + 0.11) < 0.01)

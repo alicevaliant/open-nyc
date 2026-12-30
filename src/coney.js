@@ -1,3 +1,4 @@
+import { furnish } from './amenities.js'
 import { Batch } from './tiles.js'
 import { rad } from './geo.js'
 
@@ -76,51 +77,61 @@ export function coney() {
     web(-w * Math.cos(t) * Math.sin(k), -w * Math.sin(t) * Math.sin(k), w * Math.cos(k), 0.8)
   }
 
-  // Walking heights sit just above the tile's +1.5 m bridge paths. The
-  // Approximately 80-foot width and chevron/straight runs follow NYC LPC LP-2583.
+  // Harbor bridge paths sit at +1.5 m. Keep this walking surface just above
+  // them. Approx. 80-foot width and chevron/straight runs: NYC LPC LP-2583.
+  // The board pitch and weathering are illustrative, not a plank survey.
   const start = -73,
     finish = 166,
     near = 24,
     far = 49.36
-  const colors = [0xc2946e, 0xd6b28b, 0xc6a182, 0xbf9476, 0xd0aa89, 0xb98b67, 0xd4ad8c]
+  const planks = [0xb89679, 0xc3a387, 0xc9ad95, 0xb9967a, 0xc3a68c, 0xb89c81, 0xc8a98b]
   box(start, finish, near, far, 1.11, deck - 0.065, timber)
+  // As on Bow Bridge, material -7 takes a normalized width and a grain
+  // coordinate along the plank. Vary the latter so adjacent boards differ.
+  function plank(u, v, across, along, i) {
+    const color = planks[(i + Math.floor(i / 9)) % planks.length]
+    return m.vertex(x0 + c * u - s * v, deck, z0 + s * u + c * v, color, along + i * 3, -7, across)
+  }
+  const boardCount = 750,
+    skew = 15,
+    run = Math.hypot(5.7, ((finish - start) * skew) / boardCount)
   for (let row = 0; row < 4; row++) {
-    const v = 25.3 + row * 5.7,
-      n = 600,
-      at = (i) => mix(start, finish, i / n),
-      left = (i) => at(i + (row % 2 ? 12 : 0)),
-      right = (i) => at(i + (row % 2 ? 0 : 12))
-    for (let i = 0; i < n - 12; i++) {
-      face(
-        [
-          [left(i), v, deck],
-          [left(i + 1), v, deck],
-          [right(i + 1), v + 5.7, deck],
-          [right(i), v + 5.7, deck],
-        ],
-        colors[(i + 3 * row) % 7],
-      )
-    }
-    for (const [end, i] of [
-      [start, 0],
-      [finish, n - 12],
-    ]) {
-      face(
-        [
-          [end, v, deck],
-          [end, v + 5.7, deck],
-          [left(i) === end ? right(i) : left(i), left(i) === end ? v + 5.7 : v, deck],
-        ],
-        0xbb936e,
-      )
+    // Clip each diagonal to the two ends in whole board widths. The first
+    // and last boards in a row taper to a point rather than a blank wedge.
+    const v = 25.3 + row * 5.7
+    for (let i = -skew; i < boardCount; i++) {
+      const seed = i + skew + row * (boardCount + skew)
+      function corner(edge, k) {
+        const t = k / skew
+        return plank(
+          mix(start, finish, (i + edge + k) / boardCount),
+          v + (row % 2 ? 1 - t : t) * 5.7,
+          edge,
+          t * run,
+          seed,
+        )
+      }
+      const a = corner(0, Math.max(0, -i)),
+        b = corner(1, Math.max(0, -i - 1)),
+        end = i === boardCount - 1 ? b : corner(1, Math.min(skew, boardCount - i - 1))
+      if (b !== end) m.indices.push(a, b, end)
+      if (i > -skew) m.indices.push(a, end, corner(0, Math.min(skew, boardCount - i)))
     }
   }
   for (const [a, b] of [
-    [24, 25.3],
+    [near, 25.3],
     [48.1, far],
   ]) {
-    for (let i = 0; i < 5; i++)
-      face(plane(start, finish, mix(a, b, i / 5), mix(a, b, (i + 1) / 5), deck), colors[(2 * i) % 7])
+    for (let i = 0; i < 5; i++) {
+      const v = mix(a, b, i / 5),
+        V = mix(a, b, (i + 1) / 5)
+      m.quad(
+        plank(start, v, 0, start, i),
+        plank(finish, v, 0, finish, i),
+        plank(finish, V, 1, finish, i),
+        plank(start, V, 1, start, i),
+      )
+    }
   }
   // Under-deck concrete bents and an open view between the piers.
   for (let u = -71; u < finish; u += 6) {
@@ -194,9 +205,9 @@ export function coney() {
   for (const x of [-29, 69]) incline(x - 2.5, x + 2.5, far, 70, deck, sand + 0.04)
 
   // Apron and flared walks return to the park's paths (56749150),
-  // stopping short of the service loop to the north and west.
-  face(plane(-23, 64, 1, 24, paving, deck), 0xe0c9ab)
-  face(plane(-23, 64, -7, 1, paving), 0xd3bfa8)
+  // stopping short of the service loop. Paver pattern is illustrative.
+  face(plane(-23, 64, 1, 24, paving, deck), 0xe0c9ab, 1, -10)
+  face(plane(-23, 64, -7, 1, paving), 0xd3bfa8, 1, -10)
   face(
     [
       [-23, -7, paving],
@@ -205,8 +216,53 @@ export function coney() {
       [64, -7, paving],
     ],
     0xd3bfa8,
+    1,
+    -10,
   )
   const grade = (v) => paving + (Math.max(0, v - 1) * (deck - paving)) / 23
+  // Footway 56749150 runs east from the western spur, then turns into
+  // the apron at (-23.73, 23.11). The flat tile walk otherwise ends at a
+  // 2.3 m wall. Keep the low landing; infer a flared return up to the
+  // existing apron grade. Width and rail details follow the nearby ramps.
+  const toe = -35,
+    join = -23,
+    outer = 22.22,
+    inner = 23.92,
+    turn = 21.4,
+    landing = -0.9
+  face(
+    [
+      [toe, outer, landing],
+      [toe, inner, landing],
+      [join, inner, grade(inner)],
+      [join, turn, grade(turn)],
+    ],
+    0xaaa399,
+    1,
+    -8,
+  )
+  for (const [a, b] of [
+    [outer, turn],
+    [inner, inner],
+  ]) {
+    face(
+      [
+        [toe, a, landing],
+        [join, b, grade(b)],
+        [join, b, -2],
+        [toe, a, -2],
+      ],
+      granite,
+      0.8,
+    )
+    for (const rise of [0.48, 1.04])
+      bar([toe, a, landing + rise], [join, b, grade(b) + rise], 0.095, iron)
+    for (let i = 0; i <= 5; i++) {
+      const t = i / 5,
+        h = mix(landing, grade(b), t)
+      post(mix(toe, join, t), mix(a, b, t), h - 0.04, h + 1.08, 0.06, iron)
+    }
+  }
   for (const u of [-23, 64])
     face(
       [
@@ -314,6 +370,32 @@ export function coney() {
     post(x, z, h + 4.12, h + 4.22, 0.29, iron)
   }
 
+  // Parks qnv7-p7a2 (amenities.gz) has two B169 fountain clusters at
+  // or beyond the rail. Use one pedestal per Harbor drinking_water point
+  // inside the deck (93334966711, 129804181261), not both inventories.
+  // The apron has 93334966721 and the distinct B369 three-outlet filler.
+  // The shared profiles and facing are illustrative, not measurements.
+  const water = [
+    [81.33, 48.56, 'fountain', -0.154],
+    [116.08, 48.91, 'fountain', -0.154],
+    [7.2, 21.5, 'fountain', 2.988],
+    [21.95, 17.78, 'bottle3', 2.988],
+  ]
+  furnish(
+    m,
+    water.map(([u, v, kind, angle]) => [x0 + c * u - s * v, z0 + s * u + c * v, kind, angle]),
+    (x, z) => grade(Math.min(near, (z - z0) * c - (x - x0) * s)),
+  )
+  // Bicycle parking 98908156571; show one illustrative loop between
+  // the outer garden and the straight boards, not an inferred rack count.
+  const rack = grade(23),
+    steel = 0xc2cfcd
+  for (const u of [-1.2, -0.44]) {
+    post(u, 23, rack - 0.015, rack + 0.05, 0.082, iron)
+    post(u, 23, rack + 0.05, rack + 0.75, 0.028, steel)
+  }
+  box(-1.228, -0.412, 22.972, 23.028, rack + 0.75, rack + 0.806, steel)
+
   // Slatted benches and paired globe standards.
   for (let u = -66; u < finish; u += 18) {
     const v = 46.6
@@ -364,6 +446,7 @@ export function coney() {
 
   // Steeplechase Pier centerline (1011228812) over the beach. The narrow
   // seaward deck continues at +1.5 in the tile; no geometry on the water.
+  const colors = [0xc2946e, 0xd6b28b, 0xc6a182, 0xbf9476, 0xd0aa89, 0xb98b67, 0xd4ad8c]
   const center = (v) => 27.2 + 0.016 * (v - 49.3)
   const pier = (v, d, y) => [center(v) + d, v, y]
   for (let i = 0; i < 40; i++) {

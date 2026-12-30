@@ -11,18 +11,18 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
-import { buildLayers, decode } from '../src/tiles.js'
+import { buildLayers, decode, features } from '../src/tiles.js'
 import { nybg, nybgClearing } from '../src/nybg.js'
 import { shellFor } from '../src/inventory.js'
 import { walkSurface, streetCanopy } from '../src/blocks.js'
 import { indexSurface } from '../src/surfaces.js'
 import { landing, stride } from '../src/walk.js'
-import { places, TILE } from '../src/geo.js'
+import { ORIGIN, places, TILE } from '../src/geo.js'
 
+const harbor = (ty) =>
+  decode(gunzipSync(readFileSync(new URL(`../public/harbor/14-4829-${ty}.gz`, import.meta.url))))
 const tiles = [6150, 6151].map((ty) => {
-  const layers = decode(
-    gunzipSync(readFileSync(new URL(`../public/harbor/14-4829-${ty}.gz`, import.meta.url))),
-  )
+  const layers = harbor(ty)
   return buildLayers(layers, 4829, ty, () => null, undefined, undefined, {
     replacement: shellFor(`4829,${ty}`),
   }).map((t) => indexSurface(t.position, t.index))
@@ -86,6 +86,30 @@ test('All eleven NYBG houses replace only the glasshouse shells, retaining lily 
   assert.ok(tile(...at(0, 75)) > 3)
 })
 
+test('Coping follows both packed pond outlines without filling the stepped corners', () => {
+  const { water } = harbor(6150)
+  for (const id of [3352219832, 3352220642]) {
+    const pond = [...features(water)].find((f) => f.id === id)
+    const ring = pond.loadGeometry()[0].map(({ x, y }) => [
+      (4829 - ORIGIN[0] + x / pond.extent) * TILE,
+      (6150 - ORIGIN[1] + y / pond.extent) * TILE,
+    ])
+    for (let i = 1; i < ring.length; i++) {
+      const [x, z] = ring[i - 1],
+        [X, Z] = ring[i],
+        d = Math.hypot(X - x, Z - z)
+      const point = (offset) => [
+        (x + X) / 2 + (offset * (Z - z)) / d,
+        (z + Z) / 2 - (offset * (X - x)) / d,
+      ]
+      assert.ok(Math.abs(sample(...point(0)) - 0.22) < 0.01)
+      assert.ok(Math.abs(sample(...point(0.65)) + 0.78) < 0.01, `${id} turn ${i}: deck`)
+      assert.equal(tile(...point(-0.65)), 0)
+      assert.equal(sample(...point(-0.65)), 0, `${id} turn ${i}: water`)
+    }
+  }
+})
+
 test('NYBG landing frames the Palm House across the lily pond with clear sight to the dome', () => {
   const target = places.find((p) => p.walk === 'nybg')
   const p = landing([], target, sample)
@@ -119,6 +143,32 @@ function route(path) {
     assert.ok(Math.hypot(X - p.x, Z - p.z) < 0.01, `blocked approaching ${u},${v}`)
   }
 }
+
+test('Planting clears both shoulders of the skew garden paths and the return to the service drive', () => {
+  // Paved footway 1530082300, including narrow turns of all three loops.
+  for (const [u, v, U, V] of [
+    [18.84, -30.39, 10.82, -29.6],
+    [20.66, -39.97, 15.14, -39.73],
+    [32.98, -39.09, 28.71, -39.13],
+    [45.35, -48.38, 51.25, -48.38],
+  ]) {
+    const d = Math.hypot(U - u, V - v)
+    for (let i = 0; i <= d; i += 0.2) {
+      for (const offset of [-0.8, 0, 0.8]) {
+        const x = u + ((U - u) * i - (V - v) * offset) / d,
+          z = v + ((V - v) * i + (U - u) * offset) / d
+        const h = sample(...at(x, z))
+        assert.ok(h > -0.91 && h < -0.77, `path shoulder at ${x},${z}: ${h}`)
+      }
+    }
+  }
+  for (const u of [-30, 30]) {
+    route([[u, -60], [u, -63]])
+    route([[u, -63], [u, -60]])
+    assert.equal(sample(...at(u, -63)), tile(...at(u, -63)))
+  }
+})
+
 test('Walk through both portals, around each lily pond and back onto mapped drives and paths', () => {
   const paths = [
     [

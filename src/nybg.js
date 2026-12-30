@@ -364,7 +364,9 @@ export function nybg() {
   // behind the ranges. Match path groups 1081903120, 1530082300 and
   // 1031099490. No raised mesh on the service drive at v = -63.
   const gravel = 0xdac6a3
-  slab(-89.6, 87.4, -60.65, 61.9, -0.31, 0x91ad5e, local, 8)
+  // Carry the lawn under the edge of the service drive (-0.9 m) rather
+  // than leaving a narrow strip of underlying garden at -1.56 m.
+  slab(-89.6, 87.4, -61.5, 61.9, -0.31, 0x91ad5e, local, 8)
   slab(-60, 60, -4.45, 44, 0, 0xd4cabe, local, -2)
   slab(-18, 18, -18, -4.45, 0, 0xd4cabe, local, -2)
   slab(-25, 25, 44, 50, 0, 0xd4cabe, local, -2)
@@ -407,26 +409,77 @@ export function nybg() {
       round(x + 0.24 * cos(a), z + 0.24 * sin(a), 0.17, 0, h + 0.26, h + 0.42 + rand() * 0.19, 5, color)
     }
   }
-  // The city already supplies the water surfaces (3352219832, 3352220642)
-  // at y=0. Overlap the surveyed stepped corners with broad stone coping.
+  // Harbor 14/4829/6150 water 3352220642 and 3352219832 (also on 6151),
+  // rounded to centimetres in the House frame. Follow all twelve returns of
+  // each ring; the city supplies the water at y=0. Coping section, block
+  // joints and planting are illustrative, not dimensions from the map.
+  function pool(ring) {
+    const normals = ring.map(([u, v], i) => {
+      const [x, z] = ring[(i + 1) % ring.length]
+      const d = Math.hypot(x - u, z - v)
+      return [(z - v) / d, (u - x) / d, d]
+    })
+    // Offset both sides of each turn along the same mitre. The inside
+    // corners of the steps then meet instead of filling the recess.
+    const turns = ring.map(([u, v], i) => {
+      const [a, b] = normals.at(i - 1),
+        [c, d] = normals[i],
+        scale = 1 + a * c + b * d
+      return (r, h) => [u + ((a + c) * r) / scale, v + ((b + d) * r) / scale, h]
+    })
+    for (let i = 0; i < turns.length; i++) {
+      const a = turns[i],
+        b = turns[(i + 1) % turns.length],
+        [du, dv, length] = normals[i],
+        light = 0.85 + 0.09 * du - 0.1 * dv
+      const band = (r, h, R, H, color, shade) => face([a(r, h), b(r, h), b(R, H), a(R, H)], color, shade)
+      band(-0.36, 0, -0.36, 0.83, stone, 0.72)
+      band(-0.36, 0.83, -0.45, 0.87, stone, 0.56)
+      band(-0.45, 0.87, -0.45, 1, cap, 0.84)
+      band(0.41, 1, 0.45, 0.96, cap, 1.03)
+      band(0.45, 0.87, 0.36, 0.83, stone, 0.58)
+      band(0.36, 0.18, 0.4, 0.14, cap, 0.93)
+      band(0.4, 0.14, 0.4, 0, stone, light * 0.84)
+      const n = Math.round(length / 1.4)
+      const at = (t, r, h) => {
+        const [x, z] = a(r, h),
+          [X, Z] = b(r, h)
+        return [x + (X - x) * t, z + (Z - z) * t, h]
+      }
+      // Split the faces for mortar rather than laying strips over the stone.
+      for (let j = 0; j < n; j++) {
+        const joint = j / n + 0.028 / length
+        for (const [lo, hi, shade] of [
+          [j / n, joint, 0.61],
+          [joint, (j + 1) / n, 1 - 0.024 * ((i + 3 * j) % 5)],
+        ]) {
+          const course = (r, h, R, H, color, sun) =>
+            face([at(lo, r, h), at(hi, r, h), at(hi, R, H), at(lo, R, H)], color, shade * sun)
+          course(-0.45, 1, 0.41, 1, cap, 1)
+          course(0.45, 0.96, 0.45, 0.87, cap, light)
+          course(0.36, 0.83, 0.36, 0.18, stone, light)
+        }
+      }
+    }
+  }
+  pool([
+    [-50.52, 16.09], [-49.27, 15.82], [-49.3, 14.19], [-23.44, 14.04],
+    [-23.41, 15.67], [-21.78, 15.64], [-21.55, 27.06], [-23.56, 26.85],
+    [-23.53, 28.48], [-48.76, 28.49], [-48.8, 26.86], [-50.81, 26.65],
+  ])
+  pool([
+    [19.91, 15.92], [21.54, 15.88], [21.51, 14.25], [47.37, 14.1],
+    [47.4, 15.73], [49.03, 15.7], [48.88, 26.88], [47.25, 26.91],
+    [47.29, 28.54], [22.05, 28.55], [22.26, 26.54], [20, 26.71],
+  ])
   for (const x of [-36.15, 34.45]) {
-    const p = frame(x, 21.36)
-    function rim(a, b, d, e) {
-      box(a, b, d, e, 0, 0.88, stone, p)
-      box(a - 0.05, b + 0.05, d - 0.05, e + 0.05, 0.86, 1, cap, p)
-    }
-    for (const side of [-1, 1]) {
-      const v = side * 7.17,
-        u = side * 14.46
-      rim(-13.17, 13.17, v - 0.42, v + 0.42)
-      rim(u - 0.42, u + 0.42, -5.62, 5.62)
-      for (const sign of [-1, 1])
-        rim(u * 0.944 - 1.22, u * 0.944 + 1.22, sign * 6.28 - 1.27, sign * 6.28 + 1.27)
-    }
     for (let i = 0; i < 58; i++) {
-      const u = x + (rand() - 0.5) * 24,
-        v = 21.36 + (rand() - 0.5) * 11
-      const r = (i % 6 ? 0.3 : 0.76) + rand() * 0.31,
+      // Jitter within a 23 × 12.6 m inset, leaving the notches and the
+      // upturned edges of neighbouring giant pads clear of one another.
+      const cell = (i * 23 + 9) % 60,
+        r = (i % 6 ? 0.3 : 0.72) + rand() * 0.31,
+        u = x + ((cell % 10) - 4.5) * 2.3 + (rand() - 0.5) * (2.26 - 2 * r),
+        v = 21.36 + (Math.floor(cell / 10) - 2.5) * 2.1 + (rand() - 0.5) * (2.06 - 2 * r),
         h = 0.811 + 0.028 * rand()
       const pad = (j) => [u + r * cos(j * 0.645 + i), v + r * sin(j * 0.645 + i), h]
       const color = [0x819347, 0x599452, 0x92a849, 0x6f833f][i % 4]
@@ -441,11 +494,12 @@ export function nybg() {
           const a = (j * PI) / 4,
             p = frame(u, v, a)
           face(
-            [p(0, 0, h), p(0.18, 0.09, h + 0.12), p(0.26, 0, h + 0.28), p(0.18, -0.09, h + 0.12)],
+            [p(0, 0, h - 0.024), p(0.16, 0.06, h + 0.13), p(0.27, 0, h + 0.24), p(0.16, -0.06, h + 0.13)],
             j % 2 ? 0xffe0dc : 0xee7f99,
           )
         }
-        round(u, v, 0.09, 0, h + 0.1, h + 0.31, 6, 0xffce54)
+        round(u, v, 0.085, 0, h + 0.23, h - 0.024, 6, 0xf8aa3b)
+        round(u, v, 0.085, 0, h + 0.23, h + 0.29, 6, 0xffde66)
       }
     }
     for (let j = 0; j < 11; j++) {
@@ -463,32 +517,65 @@ export function nybg() {
   // Perennial and Herb Gardens (4740781482). Keep the cross aisle and
   // each of the three narrow rectangular footway loops open to walkers.
   slab(9.35, 12.05, -30.6, -21.3, -0.046, gravel, local, -2)
-  slab(2.74, 45.45, -46.98, -43.61, -0.059, gravel, local, -2)
-  slab(49.91, 87.23, -41.49, -38.45, -0.056, gravel, local, -2)
-  for (const [x, z, w, d] of [
-    [18.23, -45.1, 5.6, 10.73],
-    [30.92, -46.3, 4.24, 14.56],
-    [48.3, -44.65, 6.14, 7.5],
+  // Continue the short return from (18.84,-30.39) to (10.82,-29.6).
+  face(
+    [[12.05, -30, -0.07], [12.05, -28.7, -0.07], [17, -29.2, -0.07], [17, -30, -0.07]],
+    gravel, 1, -2,
+  )
+  // The paved links of 1530082300 veer slightly across the first bed,
+  // then jog at the third loop. Stop at each loop apron rather than running
+  // a second almost-coplanar slab under the walk. Border stone is illustrative.
+  function aisle(x, v, X, V) {
+    const a = (offset, h = -0.04) => local(x, v + offset, h),
+      b = (offset, h = -0.04) => local(X, V + offset, h)
+    face([a(-1.3), a(1.3), b(1.3), b(-1.3)], gravel, 1, -2)
+    for (const k of [-1, 1]) {
+      const d = k * 1.55
+      face([a(k * 1.3), a(d), b(d), b(k * 1.3)], stone, 1, -2)
+      face([a(d), a(d, -0.31), b(d, -0.31), b(d)], stone, 0.78)
+    }
+  }
+  aisle(3.5, -45.98, 14.31, -45.45)
+  aisle(22.15, -44.61, 27.68, -44.58)
+  aisle(34.16, -44.55, 44.11, -44.5)
+  aisle(52.49, -40.57, 61.8, -39.91)
+  aisle(65.8, -39.78, 87.23, -39.41)
+
+  // Low perennial clumps inside the existing beds. Heights, spacing and
+  // bloom colours illustrate the garden, not a species or season survey.
+  function clump(x, z, y, r, color, foliage) {
+    const h = y + 0.23 + 0.48 * r
+    round(x, z, r, r * 0.58, y, h, 6, foliage)
+    round(x, z, r * 0.58, 0, h, h + 0.14, 6, leaf)
+    for (let j = 0; j < 4; j++) {
+      const a = (j * PI) / 2 + rand() * 0.2,
+        u = x + 0.48 * r * cos(a),
+        v = z + 0.48 * r * sin(a),
+        top = h + 0.22 + rand() * 0.32,
+        radius = Math.min(0.18, r * 0.27)
+      round(u, v, radius, 0, top, h, 5, color)
+      round(u, v, radius, 0, top, top - 0.07, 5, 0xffd575)
+    }
+  }
+  // Plant inside the narrowest return of each packed loop, allowing a
+  // metre to either side of its centreline even at the skew corners.
+  for (const [apron, bed, cross, cols] of [
+    [[14.31, 22.15, -51.79, -38.61], [16.67, 19.66, -49.28, -40.97], -45.1, 3],
+    [[27.68, 34.16, -54.69, -37.97], [29.79, 31.98, -52.53, -40.13], -44.55, 2],
+    [[44.11, 52.49, -49.5, -39.02], [46.35, 50.25, -47.38, -42.09], -44.5, 3],
   ]) {
-    slab(
-      x - w / 2 - 1.12,
-      x + w / 2 + 1.12,
-      z - d / 2 - 1.12,
-      z + d / 2 + 1.12,
-      -0.04,
-      gravel,
-      local,
-      -2,
-    )
-    for (const side of [-1, 1]) {
-      const aisle = x < 20 ? -45.2 : -44.61
-      const start = aisle + side * 1.17,
-        end = z + side * (d / 2 - 1.13)
-      const a = (start + end) / 2,
-        depth = Math.abs(end - start) / 2
-      box(x - w / 2 + 1.1, x + w / 2 - 1.1, a - depth, a + depth, -0.04, 0.44, leaf)
-      for (let i = 0; i < 6; i++)
-        bouquet(x + rand() - 0.5, a + (depth * (i - 2.5)) / 3, 0.45, flowers[i % 3])
+    slab(...apron, -0.04, gravel, local, -2)
+    const [a, b, d, e] = bed
+    for (const [lo, hi] of [[d, cross - 1.2], [cross + 1.2, e]]) {
+      box(a, b, lo, hi, -0.04, 0.44, leaf)
+      const width = (b - a) / cols,
+        depth = (hi - lo) / (6 / cols),
+        r = Math.min(width, depth) * 0.44
+      for (let i = 0; i < 6; i++) {
+        const u = a + width * ((i % cols) + 0.45 + 0.1 * rand()),
+          v = lo + depth * (Math.floor(i / cols) + 0.5)
+        clump(u, v, 0.44, r, flowers[i % 5], i % 2 ? 0x718b42 : 0x447444)
+      }
     }
   }
   for (const k of [-1, 1]) {
@@ -496,11 +583,11 @@ export function nybg() {
     for (const v of [-55, -41, -19, 22, 38, 46]) lamp(k * 4.75, v)
     for (const u of [25, 45, 59, 69]) lamp(k * u, -17.45)
     for (const u of [33, 49]) bench(k * u, -17.33, 0)
-    for (const [a, b, d, e] of [
+    for (const [a, b, d, e, herb] of [
       [5, 9, -29, -23.7],
-      [12.4, 16, -29, -23.7],
-      [6, 13, -53.5, -48.4],
-      [6, 13, -42.1, -36],
+      [12.4, 16, k > 0 ? -28.25 : -29, k > 0 ? -23.4 : -23.7],
+      [k > 0 ? 7.4 : 6, 13, -53.5, -48.4, k > 0],
+      [k > 0 ? 7.4 : 6, 13, -42.1, -36, k > 0],
       [7, 13, 22.2, 39.3],
       [24, 56, -15.09, -9.57],
     ]) {
@@ -509,6 +596,14 @@ export function nybg() {
       box(lo, hi, d, e, -0.32, 0.26, 0x658837)
       for (const u of [lo, hi]) box(u - 0.39, u + 0.39, d, e, -0.31, 0.74, leaf)
       for (const v of [d, e]) box(lo, hi, v - 0.38, v + 0.38, -0.31, 0.69, leaf)
+      if (herb) {
+        for (let i = 0; i < 4; i++) {
+          const u = lo + (hi - lo) * (i % 2 ? 0.71 : 0.29),
+            v = d + (e - d) * (i < 2 ? 0.29 : 0.71)
+          clump(u, v, 0.26, 1.06, flowers[i + 1], i % 2 ? 0x6f963e : 0x488858)
+        }
+        continue
+      }
       const n = Math.floor(Math.max(b - a, e - d) / 1.59)
       for (let i = 0; i < n; i++) {
         const t = (i + 0.5) / n,
