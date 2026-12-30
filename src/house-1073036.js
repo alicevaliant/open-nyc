@@ -1,13 +1,10 @@
 import { TILE } from './geo.js'
 import { wallPlan } from './facades.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const grade = -0.68, trim = 0xe1d9cc, warm = 0xb8ada0, iron = 0x21232c
 const blue = 0x333f4a, shadow = 0x56332e, brick = 0xad5e50
-
-function rect({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // Open all four tiers. The square cut for each oculus is closed back to
 // the circular moulding with the same bond and horizontal texture phase.
@@ -69,15 +66,15 @@ function guard({ box, face }, x, radius, z) {
 
 function sash(f, [l, y, r, h], central) {
   const { box } = f, tall = y > 5 && y < 7, x = (l + r) / 2, mid = (y + h) / 2
-  rect(f, l, y, r, h, -0.224, tall ? 0x424f62 : 0x62717a, 9.375)
-  for (const t of [l, r - 0.057]) rect(f, t, y, t + 0.057, h, -0.186, iron)
-  for (const u of [x - 0.201, x + 0.201]) rect(f, u - 0.014, y, u + 0.014, h, -0.191, iron)
-  for (const t of [y, mid - 0.03, h - 0.06]) rect(f, l + 0.056, t, r - 0.056, t + 0.06, -0.146, iron)
+  panel(f, l, y, r, h, -0.224, tall ? 0x424f62 : 0x62717a, 9.375)
+  for (const t of [l, r - 0.057]) panel(f, t, y, t + 0.057, h, -0.186, iron)
+  for (const u of [x - 0.201, x + 0.201]) panel(f, u - 0.014, y, u + 0.014, h, -0.191, iron)
+  for (const t of [y, mid - 0.03, h - 0.06]) panel(f, l + 0.056, t, r - 0.056, t + 0.06, -0.146, iron)
   for (const t of [mid, y]) {
     const n = tall ? 3 : 2
     for (let j = 1; j < n; j++) {
       const u = t + (mid - y) * j / n
-      rect(f, l + 0.05, u, r - 0.05, u + 0.03, -0.183, iron)
+      panel(f, l + 0.05, u, r - 0.05, u + 0.03, -0.183, iron)
     }
   }
   box(l - 0.156, h, -0.01, r + 0.156, h + 0.242, 0.052, trim)
@@ -85,10 +82,10 @@ function sash(f, [l, y, r, h], central) {
   for (const s of [l - 0.652, r + 0.023]) {
     box(s, y + 0.032, 0, s + 0.63, h - 0.025, 0.083, blue)
     for (const [low, high] of [[y + 0.112, mid - 0.057], [mid + 0.055, h - 0.102]]) {
-      rect(f, s + 0.058, low, s + 0.572, high, 0.089, iron)
+      panel(f, s + 0.058, low, s + 0.572, high, 0.089, iron)
       for (let j = 1; j < 5; j++) {
         const t = low + (high - low) * j / 5
-        rect(f, s + 0.064, t, s + 0.566, t + 0.021, 0.094, 0x353d45)
+        panel(f, s + 0.064, t, s + 0.566, t + 0.021, 0.094, 0x353d45)
       }
     }
   }
@@ -98,7 +95,7 @@ function sash(f, [l, y, r, h], central) {
 function porch(f, x) {
   const { face, box } = f
   const spring = 3.472
-  rect(f, x - 0.94, 0, x + 0.94, 5.13, -0.28, iron)
+  panel(f, x - 0.94, 0, x + 0.94, 5.13, -0.28, iron)
   for (let j = 0; j < 20; j++) {
     const arc = (i, z) => [x + Math.cos(i * Math.PI / 20) * 0.94, spring + Math.sin(i * Math.PI / 20) * 1.09, z]
     const a = arc(j, 0.58), b = arc(j + 1, 0.58)
@@ -135,7 +132,7 @@ function elevation(m, a, b, fit, side) {
   for (const hole of holes) sash(f, hole, side && Math.abs((hole[0] + hole[2]) / 2 - center) < 0.1)
   if (side) porch(f, center)
   for (const [l, y, r, h] of low) {
-    rect(f, l, y, r, h, -0.161, 0x333b45, 9.375)
+    panel(f, l, y, r, h, -0.161, 0x333b45, 9.375)
     for (let j = 1; j < 6; j++) f.box(l + j * 0.156, y, -0.03, l + j * 0.156 + 0.031, h, 0.029, iron)
   }
   const ends = [0, ...[...low, ...entry].flatMap(([l, , r]) => [l, r]), f.length]
@@ -160,7 +157,7 @@ function elevation(m, a, b, fit, side) {
     for (let j = 0; j < count; j++) {
       const v = u + 0.302 + ((w - 0.604) / axes.length - 0.604) * (j + 0.5) / count
       f.box(v - 0.054, 18.911, -0.27, v + 0.054, 19.81, -0.108, trim)
-      rect(f, v - 0.099, 19.162, v + 0.099, 19.448, -0.105, warm)
+      panel(f, v - 0.099, 19.162, v + 0.099, 19.448, -0.105, warm)
     }
   }
   return f

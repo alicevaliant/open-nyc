@@ -1,16 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { packMatchedRing, rotatedPoints, assertTriangleAreas, meshProbe } from '../support/house-mesh.js'
-import { readFileSync } from 'node:fs'
-import { gunzipSync } from 'node:zlib'
-import { Batch, decode, features } from '../src/tiles.js'
+import { loadHouseFixture, loadHouseTile, packMatchedRing, rotatedPoints, assertTriangleAreas, meshProbe } from '../support/house-mesh.js'
+import { Batch, features } from '../src/tiles.js'
 import { studiesFor } from '../src/study.js'
 import spec from '../surveys/1006836.json' with { type: 'json' }
 
-const file = new URL(`../public/harbor/14-${spec.tile.join('-')}.gz`, import.meta.url)
-const tile = decode(gunzipSync(readFileSync(file)))
-const match = studiesFor(spec.tile.join(','))
-const feature = [...features(tile.building)].find(f => f.id === spec.feature)
+const { match, feature } = loadHouseFixture(spec, studiesFor)
 const { position, index, detail } = packMatchedRing(match, feature, 1006836)
 const points = rotatedPoints(position, spec.ring)
 
@@ -48,7 +43,7 @@ test('Second Avenue: stepped front and sloping hall edges survive packing', () =
 })
 
 test('Second Avenue: only the duplicate in the 64-unit margin is suppressed', () => {
-  const other = decode(gunzipSync(readFileSync(new URL('../public/harbor/14-4824-6159.gz', import.meta.url))))
+  const other = loadHouseTile('4824-6159')
   const f = [...features(other.building)].find(f => f.id === 33403970)
   const select = studiesFor('4824,6159')
   const clipped = f.loadGeometry().filter(r => select(f, [r], spec.bin))

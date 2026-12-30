@@ -1,6 +1,7 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
 import { TILE } from './geo.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0xb95647, dark = 0x753f34, arch = 0xd18766
 const stone = 0xaa9082, shade = 0x725c54, pale = 0xd6bcaa, slate = 0x655f60
@@ -34,10 +35,6 @@ function mass({ face, box }, ring) {
   ]) box(x,b>31?8:20.6,-b,r,h,-d,slate,5)
 }
 
-function rect(f,l,y,r,h,z,c,kind=0) {
-  f.face([[l,y,z],[r,y,z],[r,h,z],[l,h,z]],c,kind)
-}
-
 function disk(f,x,y,r,z,c,n=8) {
   const edge = a => [x+r*Math.cos(a*2*Math.PI/n), y+r*Math.sin(a*2*Math.PI/n), z]
   for (let i=1; i<n-1; i++) f.face([edge(0),edge(i),edge(i+1)],c)
@@ -56,20 +53,20 @@ function bay(f,x,z,l,r,level,outer,door) {
   const c=base?stone:brick, inset=z-0.37, radius=R-0.15
   for (const sign of [-1,1]) {
     const a=x+sign*R, b=sign===-1?l:r
-    rect(f,a,y0,b,y1,z,c)
+    panel(f,a,y0,b,y1,z,c)
     face([[a,sill,z],[a,spring,z],[a,spring,inset],[a,sill,inset]],shade)
-    rect(f,a,sill,a-sign*0.13,spring,inset+0.03,base?shade:stone)
-    rect(f,a-sign*0.12,spring-0.11,a+sign*0.09,spring+0.07,z+0.064,pale)
+    panel(f,a,sill,a-sign*0.13,spring,inset+0.03,base?shade:stone)
+    panel(f,a-sign*0.12,spring-0.11,a+sign*0.09,spring+0.07,z+0.064,pale)
     if(base && Math.abs(a-b)>0.08) {
       for (let j=0;j<9;j++) {
         const h=1+j*0.59
-        rect(f,a,h,b,h+0.075,z+0.02,shade)
-        rect(f,a,h+0.075,b,h+0.104,z+0.023,pale)
+        panel(f,a,h,b,h+0.075,z+0.02,shade)
+        panel(f,a,h+0.075,b,h+0.104,z+0.023,pale)
       }
     }
   }
-  rect(f,x-R,y0,x+R,sill,z,c)
-  rect(f,x-R,sill,x+R,spring+R,inset,door?metal:glass,9.25)
+  panel(f,x-R,y0,x+R,sill,z,c)
+  panel(f,x-R,sill,x+R,spring+R,inset,door?metal:glass,9.25)
   const point=(i,rad,depth) => [x+Math.cos(i*Math.PI/8)*rad,spring+Math.sin(i*Math.PI/8)*rad,depth]
   for (let j=0;j<8;j++) {
     const a=point(j,R,z), b=point(j+1,R,z)
@@ -79,7 +76,7 @@ function bay(f,x,z,l,r,level,outer,door) {
     face([point(j,radius,inset+0.033),point(j+1,radius,inset+0.033),point(j+1,R,inset+0.04),point(j,R,inset+0.04)],base?shade:stone)
   }
   const post=level && !outer ? stone : base?metal:arch
-  rect(f,x-0.075,sill,x+0.075,spring,inset+0.108,post)
+  panel(f,x-0.075,sill,x+0.075,spring,inset+0.108,post)
   for (const dir of [-1,1]) {
     const half=radius/2
     const p=(i,r)=>[x+dir*half+r*Math.cos(i*Math.PI/5),spring+r*Math.sin(i*Math.PI/5),inset+0.12]
@@ -102,12 +99,12 @@ function bay(f,x,z,l,r,level,outer,door) {
       disk(f,t,1.33,0.16,z+0.035,stone)
     }
   }
-  if (level<=1) rect(f,x-radius,2.95+level*6.3,x+radius,3.01+level*6.3,inset+0.08,metal)
+  if (level<=1) panel(f,x-radius,2.95+level*6.3,x+radius,3.01+level*6.3,inset+0.08,metal)
   if (!door) {
     face([[x-R,sill,inset],[x+R,sill,inset],[x+R,sill,z+0.1],[x-R,sill,z+0.1]],pale)
-    rect(f,x-R,sill-0.1,x+R,sill,z+0.1,shade)
+    panel(f,x-R,sill-0.1,x+R,sill,z+0.1,shade)
   } else {
-    rect(f,x-R,2.48,x+R,2.62,inset+0.17,stone)
+    panel(f,x-R,2.48,x+R,2.62,inset+0.17,stone)
     face([[x-R,0,inset],[x+R,0,inset],[x+R,0,z+0.05],[x-R,0,z+0.05]],shade)
   }
 }
@@ -150,7 +147,7 @@ export function draw(batch,spec) {
         bay(f,x,d,edge[j],edge[j+1],level,outer,level===0&&center&&!outer)
       }
       if(!outer) {
-        if(j===2) rect(f,x-0.78,12.52,x+0.78,13.39,z+0.034,stone)
+        if(j===2) panel(f,x-0.78,12.52,x+0.78,13.39,z+0.034,stone)
         disk(f,x,12.94,0.325,z+0.055,shade)
         disk(f,x,12.94,0.18,z+0.071,dark)
       }

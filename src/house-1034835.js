@@ -1,15 +1,12 @@
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // 12 West 56th, looking south. The portal stands east of the three taller bays.
 const brick = 0xa55d4c, header = 0x884c40, buff = 0xe1d5be, cut = 0xf0e6d2
 const shade = 0xb8a68e, iron = 0x242429, slate = 0x57575c
 const portal = 2.97
 const bays = [5.196, 9.03, 12.9]
-
-function flat({ face }, l, b, r, t, z, tint, kind = 0) {
-  face([[l, b, z], [r, b, z], [r, t, z], [l, t, z]], tint, kind)
-}
 
 function shell(f, { ring, fit }) {
   const { face, length: w } = f
@@ -45,8 +42,8 @@ function shell(f, { ring, fit }) {
   deck(0, w, 15.25, depth, rear)
   end(0, w, depth, -1.25, rear)
   // The visible brick return behind the portal has a single pale-headed light.
-  flat(f, 0.85, 6.22, 2.13, 7.88, -3.39, iron)
-  flat(f, 0.95, 6.27, 2.03, 7.77, -3.365, 0x565354, 9.375)
+  panel(f, 0.85, 6.22, 2.13, 7.88, -3.39, iron)
+  panel(f, 0.95, 6.27, 2.03, 7.77, -3.365, 0x565354, 9.375)
   f.box(1.45, 6.28, -3.38, 1.53, 7.77, -3.30, iron)
   f.box(0.73, 7.88, -3.45, 2.25, 8.12, -3.23, shade)
   f.box(0.04, 9.19, -3.55, portal, 9.28, -3.31, header)
@@ -65,7 +62,7 @@ function opening(f, x, radius, b, t, depth, color, bars) {
   for (const i of [l, r]) face([[i, b, z], [i, t, z], [i, t, 0], [i, b, 0]], shade, 0, 0.68)
   face([[l, b, 0], [l, b, z], [r, b, z], [r, b, 0]], shade)
   face([[l, t, 0], [l, t, z], [r, t, z], [r, t, 0]], 0x806b58)
-  flat(f, l, b, r, t, z, color, 9.375)
+  panel(f, l, b, r, t, z, color, 9.375)
   for (const a of [l + 0.031, r - 0.031]) box(a - 0.031, b, z, a + 0.031, t, z + 0.089, iron)
   for (const a of [b, t - 0.068]) box(l, a, z, r, a + 0.068, z + 0.092, iron)
   if (bars.length) box(x - 0.03, b, z, x + 0.03, t, z + 0.094, iron)
@@ -80,11 +77,11 @@ function disk({ face }, x, y, z, a, b, color) {
 function gate(f, h) {
   const { box, face } = f, x = 1.89, radius = 0.83, l = x - radius, r = x + radius
   const b = 0.278, spring = 2.865, z = -0.38
-  flat(f, 0, -1.25, l, h, 0, buff)
-  flat(f, r, -1.25, portal, h, 0, buff)
-  flat(f, l, -1.25, r, b, 0, shade)
+  panel(f, 0, -1.25, l, h, 0, buff)
+  panel(f, r, -1.25, portal, h, 0, buff)
+  panel(f, l, -1.25, r, b, 0, shade)
   for (const i of [l, r]) face([[i, b, z], [i, spring, z], [i, spring, 0], [i, b, 0]], shade)
-  flat(f, l, b, r, spring, z, 0x262735, 9.375)
+  panel(f, l, b, r, spring, z, 0x262735, 9.375)
   const arc = (i, d, a = radius) => [x - a * Math.cos(Math.PI * i / 20), spring + a * Math.sin(Math.PI * i / 20), d]
   for (let i = 0; i < 20; i++) {
     const p = arc(i, 0), q = arc(i + 1, 0)
@@ -157,19 +154,19 @@ function lunette(f, x) {
 function front(f, h) {
   const { box, face, length: w } = f
   function brickwork(l, b, r, t) {
-    flat(f, l, b, r, t, 0, brick)
+    panel(f, l, b, r, t, 0, brick)
     for (let k = Math.ceil(b * 10); k / 10 < t - 0.025; k++) {
       const y = k / 10
-      flat(f, l, y, r, y + 0.011, 0.006, 0xb77762)
+      panel(f, l, y, r, y + 0.011, 0.006, 0xb77762)
       const i = l + (r - l) * ((k * 19) % 37) / 37
-      if (y + 0.094 < t && i + 0.211 < r) flat(f, i, y + 0.018, i + 0.211, y + 0.094, 0.008, k % 3 ? 0x9b5749 : 0xae6652)
+      if (y + 0.094 < t && i + 0.211 < r) panel(f, i, y + 0.018, i + 0.211, y + 0.094, 0.008, k % 3 ? 0x9b5749 : 0xae6652)
     }
   }
-  flat(f, portal, -1.25, w, 1.27, 0, buff)
-  flat(f, portal, 3.93, w, 5.22, 0, buff)
+  panel(f, portal, -1.25, w, 1.27, 0, buff)
+  panel(f, portal, 3.93, w, 5.22, 0, buff)
   box(3.4, -0.09, 0, w, 0.732, 0.105, shade)
   box(3.4, 0.732, 0, w, 0.825, 0.149, cut)
-  for (let x = 3.6; x < w; x += 0.717) flat(f, x, 0.01, x + 0.015, 0.731, 0.116, 0x887963)
+  for (let x = 3.6; x < w; x += 0.717) panel(f, x, 0.01, x + 0.015, 0.731, 0.116, 0x887963)
   brickwork(portal, 8.32, w, 10.32)
   brickwork(portal, 12.316, w, 13.96)
   brickwork(portal, 15.4, w, h)
@@ -182,8 +179,8 @@ function front(f, h) {
   for (let i = 0; i < 3; i++) {
     const l = i ? 7.15 + (i - 1) * 3.85 : portal, r = i < 2 ? 7.15 + i * 3.85 : w
     const x = bays[i], a = [5.174, 9.065, 12.964][i], half = i === 1 ? 1.096 : 0.732
-    flat(f, l, 1.27, a - half, 3.93, 0, buff)
-    flat(f, a + half, 1.27, r, 3.93, 0, buff)
+    panel(f, l, 1.27, a - half, 3.93, 0, buff)
+    panel(f, a + half, 1.27, r, 3.93, 0, buff)
     opening(f, a, half, 1.27, 3.93, 0.237, i === 1 ? 0xa1afb1 : 0x3a4649, [])
     if (i !== 1) {
       for (const s of [-1, 1]) {
@@ -192,8 +189,8 @@ function front(f, h) {
       }
     }
     for (let y = 1.29; y < 3.91; y += 0.43) {
-      flat(f, l, y, a - half, y + 0.026, 0.005, 0x928572)
-      flat(f, a + half, y, r, y + 0.026, 0.005, 0x928572)
+      panel(f, l, y, a - half, y + 0.026, 0.005, 0x928572)
+      panel(f, a + half, y, r, y + 0.026, 0.005, 0x928572)
     }
     for (const q of [-1, -0.32, 0.32, 1]) {
       const p = a + half * q, j = a + (half + 0.35) * q

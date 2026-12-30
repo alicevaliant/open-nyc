@@ -1,7 +1,7 @@
 import earcut from 'earcut'
-import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
 import { panel } from './kit/panel.js'
+import { frontPlan } from './kit/plan.js'
 
 const brick = 0x974a42, stone = 0xe5d8c1, shade = 0xb0997f, iron = 0x393738
 const returns = 0x59483e, crown = 0x454547
@@ -115,11 +115,7 @@ export function draw(m, { ring, fit }) {
   const f = rowFrame(m,ring[0],ring[1],-0.68)
   street(f,fit.park,fit.levels,false)
   street(rowFrame(m,ring.at(-1),ring[0],-0.68),fit.cross,fit.levels,true)
-  const unit = TILE/4096, [a,b] = ring, u = (b[0]-a[0])*unit/f.length, v = (b[1]-a[1])*unit/f.length
-  const plan = ring.map(([i,j]) => {
-    const x = (i-a[0])*unit, z = (j-a[1])*unit
-    return [x*u+z*v,z*u-x*v]
-  })
+  const plan = frontPlan(ring)
   const at = (i,h) => [plan[i][0],h,plan[i][1]]
   for (let i = 1; i < plan.length-1; i++) {
     f.face([at(i,-0.56),at(i+1,-0.56),at(i+1,43.39),at(i,43.39)],0x95634f)

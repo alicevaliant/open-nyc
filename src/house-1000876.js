@@ -1,19 +1,16 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // Water Street first. The open service well is at the Pine Street end.
 const white = 0xe6e7e4, joint = 0x89969d, lintel = 0xc4cdcd, metal = 0x303d46
 const blue = [0x385366, 0x30495e, 0x435f72, 0x344d60]
-
-function sheet({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function base(f, i, l, r, header, water) {
   // The heavy intermediate beam stops short of the tall dark corner light.
   const divided = water && i >= 1 && i <= 3
   const z = divided ? -0.92 : -0.36
   const { box } = f
-  sheet(f, l, -1.1, r, header, z, 0x20303c, 9.375)
+  panel(f, l, -1.1, r, header, z, 0x20303c, 9.375)
   box(l, -1.1, z, r, 0.21, -0.11, 0x62696c)
   for (let j = 1; j < 6; j++) {
     const a = l + j * (r - l) / 6
@@ -28,7 +25,7 @@ function base(f, i, l, r, header, water) {
       const a = (l + r) / 2
       for (const x of [a - 0.69, a + 0.69]) {
         box(x - 0.69, 0.04, z, x + 0.69, 2.62, z + 0.13, metal)
-        sheet(f, x - 0.61, 0.18, x + 0.61, 2.51, z + 0.15, 0x334756, 9.25)
+        panel(f, x - 0.61, 0.18, x + 0.61, 2.51, z + 0.15, 0x334756, 9.25)
         box(x - 0.51, 0.98, z + 0.15, x + 0.51, 1.04, z + 0.23, lintel)
       }
     }
@@ -54,24 +51,24 @@ function elevation(f, side, fit) {
     base(f, i, r, end, beam - 0.54, side === 0)
     for (let floor = 0; floor < 30; floor++) {
       const y = beam + pitch * floor
-      sheet(f, r, y + 0.52, end, y + pitch - 0.51, -0.266,
+      panel(f, r, y + 0.52, end, y + pitch - 0.51, -0.266,
         blue[(floor + i * 3 + side) % 4], 9.375)
     }
     for (let j = 1; j < 4; j++) {
       const a = r + j * (end - r) / 4
-      sheet(f, a - 0.032, beam, a + 0.032, roofLine, -0.21, metal)
+      panel(f, a - 0.032, beam, a + 0.032, roofLine, -0.21, metal)
     }
-    sheet(f, r, roofLine, end, cap, -0.22, 0xd6dad8)
+    panel(f, r, roofLine, end, cap, -0.22, 0xd6dad8)
     for (let j = 1; j < 4; j++) {
       const a = r + j * (end - r) / 4
-      sheet(f, a - 0.023, roofLine, a + 0.023, cap, -0.19, 0xb0bbbf)
+      panel(f, a - 0.023, roofLine, a + 0.023, cap, -0.19, 0xb0bbbf)
     }
   }
   for (let i = 0; i <= 30; i++) {
     const y = beam + pitch * i
     box(0.34, y - 0.55, i === 0 ? -1 : -0.39, w - 0.34, y + 0.55, 0.05, white)
-    sheet(f, 0.38, y - 0.7, w - 0.38, y - 0.53, -0.18, metal)
-    sheet(f, 0.38, y + 0.54, w - 0.38, y + 0.63, -0.14, joint)
+    panel(f, 0.38, y - 0.7, w - 0.38, y - 0.53, -0.18, metal)
+    panel(f, 0.38, y + 0.54, w - 0.38, y + 0.63, -0.14, joint)
   }
   box(0, cap - 0.91, -0.24, w, cap - 0.78, 0.09, joint)
   box(0, cap - 0.28, -0.52, w, cap, 0.12, white)

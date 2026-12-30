@@ -1,15 +1,10 @@
 import earcut from 'earcut'
-import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { frontPlan } from './kit/plan.js'
 
 // Shell in the mapped part, including its re-entrant corners. Heights above sidewalk.
 function mass({ face, length }, ring, roof, wall, cap) {
-  const [a, b] = ring, unit = TILE / 4096
-  const u = (b[0] - a[0]) * unit / length, v = (b[1] - a[1]) * unit / length
-  const plan = ring.map(([x, z]) => {
-    const dx = (x - a[0]) * unit, dz = (z - a[1]) * unit
-    return [dx * u + dz * v, dz * u - dx * v]
-  })
+  const plan = frontPlan(ring)
   const top = earcut(plan.flat())
   for (let i = 0; i < top.length; i += 3) {
     face(top.slice(i, i + 3).map(k => [plan[k][0], roof, plan[k][1]]), cap, 5)

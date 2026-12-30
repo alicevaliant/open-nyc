@@ -1,6 +1,6 @@
 import earcut from 'earcut'
-import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { frontPlan } from './kit/plan.js'
 
 // 180 West 135th. Only the upper street elevation is photographed.
 const brick = 0x9d4d39, red = 0xb05b40, dark = 0x763c31, terra = 0xba7759
@@ -14,9 +14,7 @@ function flat({ face }, l, y, r, t, z, color, kind = 0) {
 
 function shell(f, { ring, fit: { heights: h } }) {
   const { face, box } = f
-  const [[x, y], [u, v]] = ring, scale = TILE / 4096 / Math.hypot(u - x, v - y)
-  const outline = ring.map(([i, j]) => [scale * ((i - x) * (u - x) + (j - y) * (v - y)),
-    scale * ((j - y) * (u - x) - (i - x) * (v - y))])
+  const outline = frontPlan(ring)
   // Keep the mapped low forepart, not the entire strip of low returns on the sidewalk.
   function base(loop, bottom, top) {
     const at = (i, t) => [loop[i][0], t, loop[i][1]]

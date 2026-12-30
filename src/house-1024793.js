@@ -1,17 +1,12 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
-import { TILE } from './geo.js'
+import { depthPlan } from './kit/plan.js'
 
 const stone = 0xdacfbf, trim = 0xece1cf, taupe = 0x98877b, bronze = 0xb59b75
 const shadow = 0x534f4d, iron = 0x494345, cool = 0x606771, reflected = 0x83909b
 
 function cap({ face, box, length }, { fit, ring }) {
-  const [[a, b], [c, d]] = ring
-  const scale = (TILE / 4096) ** 2 / length
-  const plan = ring.map(([x, z]) => [
-    ((x - a) * (c - a) + (z - b) * (d - b)) * scale,
-    ((x - a) * (d - b) - (z - b) * (c - a)) * scale,
-  ])
+  const plan = depthPlan(ring)
   const { wing, core, upper, crest, rear } = fit
   const at = (i, y) => [plan[i][0], y, -plan[i][1]]
   for (let i = 1; i < plan.length - 1; i++) {

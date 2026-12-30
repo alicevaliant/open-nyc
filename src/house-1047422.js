@@ -1,7 +1,7 @@
 import earcut from 'earcut'
-import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
 import { panel } from './kit/panel.js'
+import { frontPlan } from './kit/plan.js'
 
 const brick = 0xc57d65, clay = 0xa56253, stone = 0xe8d9c4, edge = 0xffefd6,
   shadow = 0xab8f79, wood = 0x643b25, iron = 0x3c3532, ash = 0x70695e
@@ -9,12 +9,7 @@ const brick = 0xc57d65, clay = 0xa56253, stone = 0xe8d9c4, edge = 0xffefd6,
 // The western return is open to a garden. Its low roof is not a separate
 // building, nor does the full-height rear bar continue to the sidewalk.
 function shell(f, ring, { main, ledge, setback, bulkhead, rim }) {
-  const [[a, b], [c, d]] = ring
-  const span = Math.hypot(c - a, d - b), k = TILE / (4096 * span)
-  const plan = ring.map(([x, z]) => [
-    ((x - a) * (c - a) + (z - b) * (d - b)) * k,
-    ((z - b) * (c - a) - (x - a) * (d - b)) * k,
-  ])
+  const plan = frontPlan(ring)
   const at = ([x, z], y) => [x, y, z]
   function wall(p, q, lo, hi) {
     f.face([at(p, lo), at(q, lo), at(q, hi), at(p, hi)], clay)

@@ -1,15 +1,12 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
 import { lettering } from './lettering.js'
+import { panel } from './kit/panel.js'
 
 const stone = 0xc9b9a8, edge = 0xe1d4c5, joint = 0xb3a594, shadow = 0x867768
 const iron = 0x343534, dark = 0x242725, glass = 0x4b5d65, roof = 0x817e73
 const brass = 0xc39949, gold = 0xf3ce73, granite = 0xa7a299
 const slabs = [0xd2c4b4, 0xd5c6b9, 0xcbbcab, 0xdacdc1, 0xd4c5b4, 0xd1c0b0, 0xe0d4c9]
-
-function panel({face},l,b,r,t,z,c,kind=0) {
-  face([[l,b,z],[r,b,z],[r,t,z],[l,t,z]],c,kind)
-}
 
 // Shell divided at the roof breaks, not made into one tall extrusion. Use
 // the mapped arc except for a short straight chord at the door opening.

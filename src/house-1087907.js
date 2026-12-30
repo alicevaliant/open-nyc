@@ -1,14 +1,11 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // Western lot only. The long dark ribbons continue across the lot line in
 // the High Line photograph; the inclined east wing belongs to the next BIN.
 const charcoal = 0x242935, seam = 0x151b25, silver = 0xd7e0df, zinc = 0xadb9c1
 const aluminum = 0x82929d, roof = 0x727d84, shade = 0x343f4c
 const panes = [0x678291, 0x45646f, 0x839b9c, 0x95aaac]
-
-function panel({face},l,y,r,h,z,color,kind=0) {
-  face([[l,y,z],[r,y,z],[r,h,z],[l,h,z]],color,kind)
-}
 
 function ribbon(f, l, r, y, h, z, row, light) {
   const {box,face}=f

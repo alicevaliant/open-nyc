@@ -1,15 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { rotatedPoints, assertTriangleAreas } from '../support/house-mesh.js'
-import { readFileSync } from 'node:fs'
-import { gunzipSync } from 'node:zlib'
+import { loadHouseTile, rotatedPoints, assertTriangleAreas } from '../support/house-mesh.js'
 import { Ray, Vector3 } from 'three'
-import { Batch, decode, features } from '../src/tiles.js'
+import { Batch, features } from '../src/tiles.js'
 import { studiesFor } from '../src/study.js'
 import spec from '../surveys/1015277.json' with { type: 'json' }
 
-const path = new URL('../public/harbor/14-4824-6157.gz', import.meta.url)
-const tile = decode(gunzipSync(readFileSync(path)))
+const tile = loadHouseTile('4824-6157')
 const match = studiesFor('4824,6157')
 const parts = []
 for (const f of features(tile.building)) {

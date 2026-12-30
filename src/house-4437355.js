@@ -1,14 +1,11 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // Tifereth Israel. In this frame positive z is out toward 54th Avenue.
 const blue = 0xc1cdd1, seam = 0x83949e, cream = 0xffeed0, shade = 0xbfae95
 const gold = 0xc38d46, gilt = 0xe3b873, iron = 0x302d2c, pane = 0x41444a
 const stone = 0xd5c6b4, oak = 0x763f31, walnut = 0x4a2721, copper = 0x536863
 const mid = 3.447
-
-function rect({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // A narrow strip lying on a vertical plane, also used for the diagonal ironwork.
 function strip({ face }, [x, y], [a, b], w, z, color) {
@@ -41,7 +38,7 @@ function light(f, x, y, w, spring, lift, bar, pointed) {
   const l = x - w, r = x + w
   f.box(l - 0.14, y - 0.104, -0.04, r + 0.14, y, 0.154, cream)
   for (const a of [l - 0.105, r]) f.box(a, y, 0, a + 0.105, spring, 0.13, cream)
-  rect(f, l, y, r, spring, 0.042, pane, 9.375)
+  panel(f, l, y, r, spring, 0.042, pane, 9.375)
   f.box(l, bar, 0.035, r, bar + 0.054, 0.113, cream)
   if (!lift) return
   arc(f, x, spring, w + 0.061, lift + 0.068, 0.055, shade, cream, 0.132, 0, pointed)
@@ -86,7 +83,7 @@ function front(f) {
   box(3.36, 4.97, 0.28, 3.534, 5.22, 0.32, shade)
   f.face([[3.306, 5.27, 0.32], [3.588, 5.27, 0.32], [mid, 5.44, 0.196]], iron)
   box(0.2, 3.94, 0, 0.69, 4.22, 0.07, walnut)
-  for (const y of [4, 4.1, 4.16]) rect(f, 0.24, y, 0.65, y + 0.017, 0.08, shade)
+  for (const y of [4, 4.1, 4.16]) panel(f, 0.24, y, 0.65, y + 0.017, 0.08, shade)
   for (const s of [-1, 1]) arc(f, 2.11, 4.04, 0.106, s * 0.106, 0.07, gold, iron, 0.012)
 }
 
@@ -179,18 +176,18 @@ function steps(f) {
     box(a - 0.011, base - 0.045, 2.792, a + 0.011, 2.92, 2.82, iron)
   }
   for (const h of [2.17, 2.79, 2.89]) box(2.19, h, 2.775, 4.7, h + 0.033, 2.84, iron)
-  rect(f, 2.215, -0.447, 4.679, base, z + 0.011, 0x873f30)
+  panel(f, 2.215, -0.447, 4.679, base, z + 0.011, 0x873f30)
   for (let j = -3; j < 21; j++) {
     const y = j * 0.092, l = 0.04 + Math.max(0, (y - 0.2) * 1.21), r = 2 * mid - l
-    rect(f, l, y, r, y + 0.016, z + 0.035, shade)
+    panel(f, l, y, r, y + 0.016, z + 0.035, shade)
     for (let x = l + 0.18; x < r - 0.05; x += 0.335) {
-      rect(f, x, y + 0.013, x + 0.011, y + 0.091, z + 0.035, 0xb98063)
+      panel(f, x, y + 0.013, x + 0.011, y + 0.091, z + 0.035, 0xb98063)
     }
   }
   box(2.205, 1.907, z - 0.025, 4.689, 2.005, z + 0.046, cream)
   for (const x of [2.974, 3.929]) {
     box(x - 0.319, -0.29, z + 0.005, x + 0.319, 1.367, z + 0.064, iron)
-    for (let i = 0; i < 9; i++) rect(f, x - 0.28, 0.726 + i * 0.066, x + 0.28, 0.751 + i * 0.066, z + 0.081, 0x54403a)
+    for (let i = 0; i < 9; i++) panel(f, x - 0.28, 0.726 + i * 0.066, x + 0.28, 0.751 + i * 0.066, z + 0.081, 0x54403a)
   }
 }
 
@@ -200,12 +197,12 @@ export function draw(batch, { ring }) {
   for (let i = 0; i < 4; i++) {
     const j = (i + 1) % 4, wall = rowFrame(batch, ring[i], ring[j], -0.68)
     const w = wall.length, a = top[i], b = top[j]
-    rect(wall, 0, -0.63, w, 1.91, 0, stone)
+    panel(wall, 0, -0.63, w, 1.91, 0, stone)
     wall.face([[0, 1.91, 0], [w, 1.91, 0], [w, b, 0], [0, a, 0]], blue)
     for (let y = 1.92; y < Math.max(a, b) - 0.034; y += 0.104) {
       const l = y < a ? 0 : (y - a) * w / (b - a)
       const r = y < b ? w : (y - a) * w / (b - a)
-      rect(wall, l, y, r, y + 0.013, 0.012, seam)
+      panel(wall, l, y, r, y + 0.013, 0.012, seam)
     }
     wall.box(0, 1.85, -0.01, w, 1.966, 0.057, cream)
     wall.box(0, 1.96, -0.02, 0.157, a, 0.093, cream)

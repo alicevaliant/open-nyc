@@ -1,17 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { packMatchedRing, rotatedPoints, assertTriangleAreas, meshProbe } from '../support/house-mesh.js'
-import { readFileSync } from 'node:fs'
-import { gunzipSync } from 'node:zlib'
+import { loadHouseFixture, loadHouseTile, packMatchedRing, rotatedPoints, assertTriangleAreas, meshProbe } from '../support/house-mesh.js'
 import { Vector3 } from 'three'
-import { Batch, decode, features } from '../src/tiles.js'
+import { Batch, features } from '../src/tiles.js'
 import { studiesFor } from '../src/study.js'
 import spec from '../surveys/1058803.json' with { type: 'json' }
 
-const file = new URL(`../public/harbor/14-${spec.tile.join('-')}.gz`, import.meta.url)
-const tile = decode(gunzipSync(readFileSync(file)))
-const match = studiesFor(spec.tile.join(','))
-const feature = [...features(tile.building)].find(f => f.id === spec.feature)
+const { match, feature } = loadHouseFixture(spec, studiesFor)
 const { position, index, detail } = packMatchedRing(match, feature, 1058803)
 const points = rotatedPoints(position, spec.ring)
 
@@ -21,7 +16,7 @@ const top = (x, d) => probe([x, 40, -d], [0, -1, 0])
 const near = (a, b) => assert.ok(Math.abs(a - b) < 0.002, `${a} vs ${b}`)
 
 test('St. Aloysius: identical southern buffer only, no second church', () => {
-  const layers = decode(gunzipSync(readFileSync(new URL('../public/harbor/14-4826-6154.gz', import.meta.url))))
+  const layers = loadHouseTile('4826-6154')
   const copy = [...features(layers.building)].find(f => f.id === 35716050)
   const dispatch = studiesFor('4826,6154')
   const ring = copy.loadGeometry().find(r => dispatch(copy, [r], spec.bin))

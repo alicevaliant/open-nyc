@@ -3,6 +3,7 @@ import { TILE } from './geo.js'
 import { wallPlan } from './facades.js'
 import { rowFrame } from './row-frame.js'
 import { panel } from './kit/panel.js'
+import { depthPlan } from './kit/plan.js'
 
 const brick = 0xae927b, stone = 0xdac8b2, warm = 0xc5ab92, shade = 0x624936
 const iron = 0x342d2c, glass = 0x4c5860, slate = 0x786e68
@@ -11,12 +12,7 @@ const grade = -0.68
 // Front deck, shallow ridge, then a fall to the low irregular service roofs.
 function shell(f, ring) {
   const { face, length: w } = f
-  const [a, b] = ring, scale = TILE / 4096
-  const u = (b[0] - a[0]) * scale / w, v = (b[1] - a[1]) * scale / w
-  const outline = ring.map(([x, z]) => [
-    ((x - a[0]) * u + (z - a[1]) * v) * scale,
-    ((x - a[0]) * v - (z - a[1]) * u) * scale,
-  ])
+  const outline = depthPlan(ring)
   const left = d => outline[11][0] * d / outline[11][1]
   const right = d => w + (outline[2][0] - w) * d / outline[2][1]
   function section(d, height) {

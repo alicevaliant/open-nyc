@@ -1,16 +1,14 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
-import { gunzipSync } from 'node:zlib'
+import { loadHouseTile } from '../support/house-mesh.js'
 import { classifyRings } from '@mapbox/vector-tile'
-import { Batch, decode, features } from '../src/tiles.js'
+import { Batch, features } from '../src/tiles.js'
 import { studiesFor } from '../src/study.js'
 import { TILE } from '../src/geo.js'
 import spec from '../surveys/1038002.json' with { type: 'json' }
 
 test('213 East 48th cuts just the visible bay, not the next frontage on the same lot', () => {
-  const path = new URL('../public/harbor/14-4825-6157.gz', import.meta.url)
-  const { building } = decode(gunzipSync(readFileSync(path)))
+  const { building } = loadHouseTile('4825-6157')
   const feature = [...features(building)].find(f => f.id === 2654174200)
   const select = studiesFor('4825,6157')
   const parts = classifyRings(feature.loadGeometry())

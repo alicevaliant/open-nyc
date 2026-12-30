@@ -1,15 +1,10 @@
 import { lettering } from './lettering.js'
-import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
 import { panel } from './kit/panel.js'
+import { frontPlan } from './kit/plan.js'
 
 function local({ length }, ring) {
-  const [a, b] = ring, unit = TILE / 4096
-  const u = (b[0] - a[0]) * unit / length, v = (b[1] - a[1]) * unit / length
-  return ring.map(([x, z]) => {
-    const dx = (x - a[0]) * unit, dz = (z - a[1]) * unit
-    return [dx * u + dz * v, dz * u - dx * v]
-  })
+  return frontPlan(ring)
 }
 
 const brick = 0xc09168, belt = 0xb2a38f, ledge = 0xd1c0a1, sash = 0xd1c5ad

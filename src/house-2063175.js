@@ -1,16 +1,11 @@
 import earcut from 'earcut'
-import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
 import { panel } from './kit/panel.js'
 import { lettering } from './lettering.js'
+import { frontPlan } from './kit/plan.js'
 
 function roof(f, ring) {
-  const [[x0, z0], [x1, z1]] = ring
-  const u = x1 - x0, v = z1 - z0, scale = TILE / 4096 / Math.hypot(u, v)
-  const outline = ring.map(([x, z]) => [
-    ((x - x0) * u + (z - z0) * v) * scale,
-    ((z - z0) * u - (x - x0) * v) * scale,
-  ])
+  const outline = frontPlan(ring)
   // A second roof over the centre follows the rear jogs in plan.
   for (const [plan, y] of [[outline, 7.36], [[
     [9.25, -9.21], [23.4, -9.21], [23.4, -13.26], ...outline.slice(5, 10),

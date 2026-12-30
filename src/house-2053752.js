@@ -1,8 +1,8 @@
 import earcut from 'earcut'
-import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
 import { panel } from './kit/panel.js'
 import { lettering } from './lettering.js'
+import { frontPlan } from './kit/plan.js'
 
 const buff = 0xd6b082, mortar = 0xad875e, jamb = 0xf3ddba, precast = 0xbca381
 const aluminum = 0xbcbab0, light = 0xe5e1cf, dark = 0x413b36, shadow = 0x6a635b
@@ -19,12 +19,7 @@ const bands = [
 const portal = [15.41, 1.1, 17.28, 4.04]
 
 function shell(f, ring) {
-  const dx = ring[1][0] - ring[0][0], dz = ring[1][1] - ring[0][1]
-  const scale = TILE / 4096 / Math.hypot(dx, dz)
-  const outline = ring.map(([x, z]) => {
-    const a = x - ring[0][0], b = z - ring[0][1]
-    return [(dx * a + dz * b) * scale, (dx * b - dz * a) * scale]
-  })
+  const outline = frontPlan(ring)
   const at = ([x, z], h) => [x, h, z]
   const mesh = earcut(outline.flat())
   for (let i = 0; i < mesh.length; i += 3) {

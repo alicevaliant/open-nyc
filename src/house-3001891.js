@@ -1,4 +1,5 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // Zion, Henry Street. +z faces the street. The exposed tower returns run along −z.
 const brick = 0xbb6043, red = 0x9b4936, light = 0xd17a55, shadow = 0x60382f
@@ -12,16 +13,12 @@ function turn({ face, box }, x) {
   }
 }
 
-function rect(f, l, b, r, t, z, c, kind = 0) {
-  f.face([[l,b,z], [r,b,z], [r,t,z], [l,t,z]], c, kind)
-}
-
 function lancet(f, x, b, t, w, style) {
   const { face, box } = f, r = w / 2
   const door = style === 'door', vent = style === 'vent', rose = style === 'tracery'
   const z = door ? -0.47 : -0.205, shoulder = t - r * (rose ? 1.27 : 1.43)
   const fill = vent ? dark : door ? 0x293039 : 0x526568, kind = vent ? 0 : 9.375
-  rect(f, x-r, b, x+r, shoulder, z, fill, kind)
+  panel(f, x-r, b, x+r, shoulder, z, fill, kind)
   face([[x-r,b,0], [x+r,b,0], [x+r,b,z], [x-r,b,z]], stone)
   for (const sign of [-1,1]) {
     const a = x + sign*r
@@ -44,18 +41,18 @@ function lancet(f, x, b, t, w, style) {
     if (!door) {
       const edge = a + sign*0.065
       box(edge-0.065,b,-0.02,edge+0.065,shoulder,0.073,sign < 0 ? light : red)
-      rect(f,a-sign*0.051,b,a,shoulder,z+0.075,iron)
+      panel(f,a-sign*0.051,b,a,shoulder,z+0.075,iron)
     }
     if (door) {
       const edge = a+sign*0.14
       box(edge-0.14,b-0.05,-0.02,edge+0.14,shoulder,0.094,light)
       box(edge-0.185,shoulder-0.16,-0.04,edge+0.185,shoulder,0.18,stone)
       const leaf = x + sign*r/2
-      rect(f,leaf-r/2,b,leaf+r/2,shoulder,z+0.02,oak)
+      panel(f,leaf-r/2,b,leaf+r/2,shoulder,z+0.02,oak)
       for (const y of [b+0.14, b+1.07]) {
         const head = y < b+1 ? b+0.96 : shoulder-0.14
-        rect(f,leaf-r*0.39,y,leaf+r*0.39,head,z+0.045,dark)
-        rect(f,leaf-r*0.34,y+0.06,leaf+r*0.34,head-0.06,z+0.059,0x694431)
+        panel(f,leaf-r*0.39,y,leaf+r*0.39,head,z+0.045,dark)
+        panel(f,leaf-r*0.34,y+0.06,leaf+r*0.34,head-0.06,z+0.059,0x694431)
       }
       box(x+sign*0.11-0.025,b+0.95,z,x+sign*0.11+0.025,b+1.31,z+0.14,0xcca769)
     }
@@ -72,7 +69,7 @@ function lancet(f, x, b, t, w, style) {
       face([[x-r,y,-0.04], [x+r,y,-0.04], [x+r,y+0.136,z], [x-r,y+0.136,z]], slate)
     }
   } else {
-    for (let y = b+0.96; y < shoulder; y += 0.96) rect(f,x-r,y,x+r,y+0.045,z+0.055,iron)
+    for (let y = b+0.96; y < shoulder; y += 0.96) panel(f,x-r,y,x+r,y+0.045,z+0.055,iron)
     if (rose) {
       for (const dx of [-0.69,0.69]) box(x+dx-0.047,b,z,x+dx+0.047,shoulder+0.77,z+0.124,cap)
       for (let i=0;i<16;i++) {
@@ -88,13 +85,13 @@ function field(f,l,r,b,t,openings) {
   let left = l
   for (const [x,y,h,w,style] of openings) {
     const a=x-w/2, d=x+w/2
-    rect(f,left,b,a,t,0,brick)
-    rect(f,a,b,d,y,0,brick)
-    rect(f,a,h,d,t,0,brick)
+    panel(f,left,b,a,t,0,brick)
+    panel(f,a,b,d,y,0,brick)
+    panel(f,a,h,d,t,0,brick)
     lancet(f,x,y,h,w,style)
     left=d
   }
-  rect(f,left,b,r,t,0,brick)
+  panel(f,left,b,r,t,0,brick)
 }
 
 function gable(f,l,r,y,x,h,z=0) {
@@ -141,7 +138,7 @@ function belfry(f) {
   field(f,0,5.02,16.7,21.36,[[1.94,16.89,20.26,0.69,'vent'],[3.2,16.89,20.26,0.69,'vent']])
   field(side,0,4.92,12.99,21.36,[[1.81,16.89,20.26,0.7,'vent'],[3.09,16.89,20.26,0.7,'vent']])
   face([[0,-0.5,0],[0,21.36,0],[0.118,21.36,-4.87],[0.118,-0.5,-4.87]], red)
-  rect(f,0.118,-0.5,5.02,21.36,-4.92,red)
+  panel(f,0.118,-0.5,5.02,21.36,-4.92,red)
   face([[0,20.74,0],[5.02,20.74,0],[5.02,20.74,-4.92],[0.118,20.74,-4.87]],slate,5)
   for (const wall of [f,side]) {
     const w=wall===f ? 5.02 : 4.92
@@ -176,12 +173,12 @@ function steps({box,face},l,r,z,run,h,n) {
 
 function spireTower(f) {
   const {box,length:w}=f, side=turn(f,w)
-  rect(f,17.4,12.99,w,15.15,0,brick)
+  panel(f,17.4,12.99,w,15.15,0,brick)
   field(side,0,3.08,-0.5,6.79,[[1.55,1.51,5.59,1.74,'door']])
   field(side,0,3.08,6.79,15.15,[[1.55,7.4,11.43,0.9]])
   side.box(0,6.56,0,3.08,6.79,0.2,cap)
-  rect(f,17.4,11.91,w,15.15,-3.08,red)
-  rect(turn(f,17.4),0,11.91,3.08,15.15,0,red)
+  panel(f,17.4,11.91,w,15.15,-3.08,red)
+  panel(turn(f,17.4),0,11.91,3.08,15.15,0,red)
   box(17.4,15,-3.08,w,15.18,0,slate)
   gable(f,17.4,w,15.15,19.09,16.9)
   gable(side,0,3.08,15.15,1.54,16.9)

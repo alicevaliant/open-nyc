@@ -1,16 +1,13 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { inwardPoints, assertTriangleAreas } from '../support/house-mesh.js'
-import { readFileSync } from 'node:fs'
-import { gunzipSync } from 'node:zlib'
+import { loadHouseTile, inwardPoints, assertTriangleAreas } from '../support/house-mesh.js'
 import { classifyRings } from '@mapbox/vector-tile'
 import { Ray, Vector3 } from 'three'
-import { Batch, decode, features } from '../src/tiles.js'
+import { Batch, features } from '../src/tiles.js'
 import { studiesFor } from '../src/study.js'
 import spec from '../surveys/3071480.json' with { type: 'json' }
 
-const tile = new URL('../public/harbor/14-4827-6160.gz', import.meta.url)
-const layers = decode(gunzipSync(readFileSync(tile)))
+const layers = loadHouseTile('4827-6160')
 const feature = [...features(layers.building)].find((f) => f.id === spec.feature)
 const select = studiesFor(spec.tile.join(','))
 const rings = classifyRings(feature.loadGeometry()).find((part) => select(feature, part, spec.bin))
@@ -44,8 +41,7 @@ test('179 Moore Street: exact map part, finite mesh and only its west tile dupli
   assert.ok(position.every(Number.isFinite) && detail.every(Number.isFinite))
   assert.ok(index.length / 3 <= 12000)
   assertTriangleAreas(points, index, 0)
-  const west = new URL('../public/harbor/14-4826-6160.gz', import.meta.url)
-  const layer = decode(gunzipSync(readFileSync(west))).building
+  const layer = loadHouseTile('4826-6160').building
   const copy = [...features(layer)].find(f => f.id === 2411593170)
   const match = studiesFor('4826,6160')
   const clip = classifyRings(copy.loadGeometry()).find(r => match(copy, r, spec.bin))

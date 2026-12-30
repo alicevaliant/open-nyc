@@ -1,6 +1,6 @@
 import { rowFrame } from './row-frame.js'
 import { panel } from './kit/panel.js'
-import { TILE } from './geo.js'
+import { depthPlan } from './kit/plan.js'
 
 const rubble = 0x6a6160, dark = 0x493e3d, stone = 0x978778, pale = 0xc3b098,
   iron = 0x302932, pane = 0x38455b, slate = 0x484954, red = 0x872837
@@ -215,9 +215,7 @@ function porch(f) {
 
 export function draw(batch, { ring }) {
   const f = rowFrame(batch, ring[0], ring[1], -0.68)
-  const [x, z] = ring[0], unit = TILE / 4096
-  const angle = Math.atan2(ring[1][1] - z, ring[1][0] - x), u = Math.cos(angle), v = Math.sin(angle)
-  const p = ring.map(([a, b]) => [unit * (u * (a - x) + v * (b - z)), unit * (v * (a - x) - u * (b - z))])
+  const p = depthPlan(ring)
   roofs(f, p)
   tower(batch, f, p, ring)
   greatWindow(rowFrame(batch, ring[18], ring[3], -0.68))

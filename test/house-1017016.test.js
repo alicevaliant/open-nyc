@@ -1,17 +1,15 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
-import { gunzipSync } from 'node:zlib'
+import { loadHouseTile } from '../support/house-mesh.js'
 import { classifyRings } from '@mapbox/vector-tile'
 import { TILE } from '../src/geo.js'
-import { Batch, decode } from '../src/tiles.js'
+import { Batch } from '../src/tiles.js'
 import { studiesFor } from '../src/study.js'
 import { indexSurface } from '../src/surfaces.js'
 import spec from '../surveys/1017016.json' with { type: 'json' }
 
 test('29 East 32nd: stacked lights, high grille and four sashes below the sloping roof', () => {
-  const tile = new URL('../public/harbor/14-4824-6158.gz', import.meta.url)
-  const { building } = decode(gunzipSync(readFileSync(tile)))
+  const { building } = loadHouseTile('4824-6158')
   const match = studiesFor('4824,6158'), batch = new Batch()
   let drawn = 0
   for (let i = 0; i < building.length; i++) {

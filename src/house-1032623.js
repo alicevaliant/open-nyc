@@ -1,6 +1,7 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
 import { TILE } from './geo.js'
+import { panel } from './kit/panel.js'
 
 const stone = 0xb8afa1, cap = 0xd2c9ba, shade = 0x887c71, warm = 0xad9a86
 const iron = 0x342f31, voidColor = 0x393437, glass = 0x465361, tile = 0x8a4336
@@ -14,17 +15,13 @@ function along(f, x, z, endX, endZ) {
   return { face, length }
 }
 
-function rect({ face }, l, y, r, h, z, col, kind = 0) {
-  face([[l,y,z],[r,y,z],[r,h,z],[l,h,z]],col,kind)
-}
-
 // Round heads with a projecting outer rim and shaded reveal.
 function arch(f, x, y, spring, r, z, pane, rim = cap, w = 0.09) {
   const { face } = f, kind = pane === glass ? 9.375 : 0
-  rect(f,x-r,y,x+r,spring,z,pane,kind)
+  panel(f,x-r,y,x+r,spring,z,pane,kind)
   for (const u of [x-r,x+r]) {
     const v = u < x ? u-w : u+w
-    rect(f,Math.min(u,v),y,Math.max(u,v),spring,z+0.1,rim)
+    panel(f,Math.min(u,v),y,Math.max(u,v),spring,z+0.1,rim)
     face([[u,y,z],[u,spring,z],[u,spring,z+0.1],[u,y,z+0.1]],shade)
   }
   const p = (i,b,t) => [x+b*Math.cos(pi*i/8),spring+b*Math.sin(pi*i/8),t]
@@ -52,7 +49,7 @@ function vestibule(f) {
   for (const y of [3.32,3.59,5.28,5.49]) box(2.64,y,-0.56,8.54,y+0.1,-0.39,cap)
   for (const x of [4.1,7.08]) {
     box(x-1.22,0.36,-0.69,x+1.22,3.28,-0.48,0x802d29)
-    for (let j = -5; j <= 5; j++) rect(f,x+j*0.2-0.016,0.37,x+j*0.2+0.016,3.27,-0.45,0x521f1e)
+    for (let j = -5; j <= 5; j++) panel(f,x+j*0.2-0.016,0.37,x+j*0.2+0.016,3.27,-0.45,0x521f1e)
     for (const u of [x-1.31,x+1.31]) {
       box(u-0.09,0.35,-0.64,u+0.09,3.29,-0.25,cap)
       box(u-0.16,3.04,-0.62,u+0.16,3.28,-0.21,shade)
@@ -61,7 +58,7 @@ function vestibule(f) {
   }
   roundel(f,5.59,4.42,0.37,-0.49,warm,cap)
   for (let j = 0; j < 3; j++) box(2.42,0,-0.51+j*0.36,8.76,0.42-0.14*j,-0.15+j*0.36,shade)
-  rect(f,2.65,5.57,8.53,8.75,-0.63,iron)
+  panel(f,2.65,5.57,8.53,8.75,-0.63,iron)
   for (const x of [3.62,7.56]) arch(f,x,5.67,7.67,0.66,-0.54,glass,iron)
   for (const x of [4.72,5.59,6.46]) arch(f,x,5.67,6.78,0.38,-0.54,glass,iron,0.05)
   roundel(f,5.59,8.57,1.31,-0.53,glass,iron,9.375)
@@ -69,8 +66,8 @@ function vestibule(f) {
     const t = (i+1)*pi/6
     roundel(f,5.59+2.12*Math.cos(t),8.34+2.12*Math.sin(t),0.5,-0.51,i%2 ? 0x51525a : 0x4e6778,iron,9.375)
   }
-  for (const y of [6.37,8.05,8.93]) rect(f,2.85,y,8.33,y+0.055,-0.42,iron)
-  for (const x of [5.02,6.16]) rect(f,x,7.42,x+0.047,9.75,-0.42,iron)
+  for (const y of [6.37,8.05,8.93]) panel(f,2.85,y,8.33,y+0.055,-0.42,iron)
+  for (const x of [5.02,6.16]) panel(f,x,7.42,x+0.047,9.75,-0.42,iron)
   // Successive recessed, carved and smooth rings share a single spring.
   const p = (j,r,z) => [5.59+r*Math.cos(j*pi/32),8.75+r*Math.sin(j*pi/32),z]
   const profile = [[2.92,-0.58,shade],[2.92,-0.27,shade],[3.16,-0.17,cap],
@@ -105,7 +102,7 @@ function vestibule(f) {
     box(cx-0.08,4.76,0.11,cx+0.08,5.77,0.44,iron)
     for (const dx of [-0.31,0.31]) box(cx+dx-0.11,5.36,0.32,cx+dx+0.11,5.74,0.53,0xead9af)
     box(cx-0.66,1.58,0,cx+0.66,3.34,0.13,iron)
-    rect(f,cx-0.53,1.76,cx+0.53,3.17,0.153,stone)
+    panel(f,cx-0.53,1.76,cx+0.53,3.17,0.153,stone)
     face([[cx-0.85,3.33,0.16],[cx+0.85,3.33,0.16],[cx,3.91,0.16]],iron)
   }
   for (const [y,h,z,c] of [[16.18,16.44,0.2,cap],[16.44,16.82,0.1,shade],[16.82,17,0.31,cap],
@@ -180,8 +177,8 @@ function turret(f, x, z, r, peak) {
     drum(f,...pos(i),base,0.096,level-0.83,0.103,stone,6)
     drum(f,...pos(i),level-1.36,0.16,level-1.15,0.17,cap,6)
     if (!(i%3)) {
-      rect(g,0.35,5.5,g.length-0.35,6.88,0.12,iron)
-      rect(g,0.39,5.58,g.length-0.39,6.83,0.13,glass,9.375)
+      panel(g,0.35,5.5,g.length-0.35,6.88,0.12,iron)
+      panel(g,0.39,5.58,g.length-0.39,6.83,0.13,glass,9.375)
     }
   }
   drum(f,x,z,level-0.59,r+0.07,level-0.22,r+0.16,stone)
@@ -194,27 +191,27 @@ function aisle(g, count) {
   for (let i = 0; i < count; i++) {
     const x = (i+0.5)*g.length/count
     arch(g,x,1.07,6.03,0.64,0.063,glass,cap,0.17)
-    for (const y of [2.16,3.78,5.62]) rect(g,x-0.62,y,x+0.62,y+0.095,0.11,iron)
-    rect(g,x-0.035,1.12,x+0.035,6.57,0.12,iron)
-    rect(g,x-0.78,5.85,x-0.56,6.1,0.21,warm)
+    for (const y of [2.16,3.78,5.62]) panel(g,x-0.62,y,x+0.62,y+0.095,0.11,iron)
+    panel(g,x-0.035,1.12,x+0.035,6.57,0.12,iron)
+    panel(g,x-0.78,5.85,x-0.56,6.1,0.21,warm)
   }
-  rect(g,0,0,g.length,0.92,0.086,shade)
-  rect(g,0,7.11,g.length,7.26,0.23,cap)
+  panel(g,0,0,g.length,0.92,0.086,shade)
+  panel(g,0,7.11,g.length,7.26,0.23,cap)
 }
 
 function annex(f) {
   // Broadway wing beyond the right-hand turret.
   const g = along(f,11.18,0,26.13,-12.13)
-  rect(g,8.69,7.21,19.26,8.86,0.01,stone)
+  panel(g,8.69,7.21,19.26,8.86,0.01,stone)
   for (let j = 0; j < 4; j++) {
     const x = 10.88+2.19*j
     arch(g,x,5.08,7.36,0.68,0.084,glass,cap,0.16)
-    rect(g,x-0.83,4.02,x+0.83,4.83,0.108,shade)
-    rect(g,x-0.61,0.79,x+0.61,3.78,0.09,j===1 ? 0x782f2a : glass,j===1 ? 0 : 9.375)
-    rect(g,x-0.035,0.8,x+0.035,3.76,0.11,iron)
-    rect(g,x-0.035,5.1,x+0.035,7.9,0.12,iron)
+    panel(g,x-0.83,4.02,x+0.83,4.83,0.108,shade)
+    panel(g,x-0.61,0.79,x+0.61,3.78,0.09,j===1 ? 0x782f2a : glass,j===1 ? 0 : 9.375)
+    panel(g,x-0.035,0.8,x+0.035,3.76,0.11,iron)
+    panel(g,x-0.035,5.1,x+0.035,7.9,0.12,iron)
   }
-  for (const h of [0.51,3.84,4.89,8.65]) rect(g,9.34,h,19.29,h+0.18,0.21,cap)
+  for (const h of [0.51,3.84,4.89,8.65]) panel(g,9.34,h,19.29,h+0.18,0.21,cap)
 }
 
 function nave(f) {
@@ -238,7 +235,7 @@ function wing(g, start, eave, peak, depth) {
   const ridge = -depth/2
   for (const z of [0,-depth]) {
     face([[start,eave,z],[length,eave,z],[length,peak,ridge],[start,peak,ridge]],tile)
-    if (eave>7.23) rect(g,start,7.21,length,eave,z,stone)
+    if (eave>7.23) panel(g,start,7.21,length,eave,z,stone)
   }
   for (const x of [start,length]) {
     face([[x,eave,0],[x,peak,ridge],[x,eave,-depth]],stone)

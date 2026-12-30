@@ -1,12 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { packHouse, assertTriangleAreas } from '../support/house-mesh.js'
+import { loadHouseTile, packHouse, assertTriangleAreas } from '../support/house-mesh.js'
 import { Ray, Vector3 } from 'three'
-import { readFileSync } from 'node:fs'
-import { gunzipSync } from 'node:zlib'
 import { classifyRings } from '@mapbox/vector-tile'
 import { TILE } from '../src/geo.js'
-import { decode } from '../src/tiles.js'
 import { studiesFor } from '../src/study.js'
 import { draw } from '../src/house-1024762.js'
 import spec from '../surveys/1024762.json' with { type: 'json' }
@@ -40,8 +37,7 @@ const near = (v, expected) => assert.ok(Math.abs(v - expected) < 0.003, `${v} vs
 
 test('220 West 48th Street: only the exact street polygon selects the illustrated mesh', () => {
   const key = spec.tile.join('-'), study = studiesFor(spec.tile.join(','))
-  const file = new URL(`../public/harbor/14-${key}.gz`, import.meta.url)
-  const { building } = decode(gunzipSync(readFileSync(file)))
+  const { building } = loadHouseTile(key)
   let matches = 0
   for (let i = 0; i < building.length; i++) {
     const f = building.feature(i)

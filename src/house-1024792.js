@@ -1,13 +1,10 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0xa77f65, light = 0xbf987b, sill = 0x836352, shade = 0x70564d
 const iron = 0x303238, glazing = 0x48515b, brass = 0xc19b70, copper = 0x7a8d80
 const tangent = 19.6, radius = 3.6, step = 13.55
-
-function sheet({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // Roof outlines in local x and inward distance. Omit faces drawn by the street front.
 function volume({ face }, outline, low, high, color, skip = 0, roofColor = 0x817974) {
@@ -34,15 +31,15 @@ function mass(f) {
 
 function opening(f, x, l, r, y, h, low, high) {
   const { box, face } = f, a = x - 0.37, b = x + 0.37
-  sheet(f, l, low, a, high, 0, brick)
-  sheet(f, b, low, r, high, 0, brick)
-  sheet(f, a, low, b, y, 0, brick)
-  sheet(f, a, h, b, high, 0, brick)
+  panel(f, l, low, a, high, 0, brick)
+  panel(f, b, low, r, high, 0, brick)
+  panel(f, a, low, b, y, 0, brick)
+  panel(f, a, h, b, high, 0, brick)
   for (const k of [a, b]) face([[k, y, 0], [k, y, -0.21], [k, h, -0.21], [k, h, 0]], shade)
   face([[a, h, 0], [b, h, 0], [b, h, -0.21], [a, h, -0.21]], shade)
-  sheet(f, a, y, b, h, -0.21, iron)
-  sheet(f, a + 0.055, y, b - 0.055, h - 0.07, -0.19, glazing, 9.375)
-  sheet(f, a, (h + y) / 2, b, (h + y) / 2 + 0.07, -0.14, iron)
+  panel(f, a, y, b, h, -0.21, iron)
+  panel(f, a + 0.055, y, b - 0.055, h - 0.07, -0.19, glazing, 9.375)
+  panel(f, a, (h + y) / 2, b, (h + y) / 2 + 0.07, -0.14, iron)
   box(a - 0.045, y - 0.09, -0.225, b + 0.045, y, 0.07, sill)
 }
 
@@ -88,7 +85,7 @@ function street(f, openings) {
     eaves(f, l, r, h)
   }
   for (const [l, r] of [[1.96, 4.23], [6.26, 8.38], [10.44, 12.8]]) header(f, l, r, 17.52)
-  sheet(f, 0, 3.28, tangent, 15.6, 0, brick)
+  panel(f, 0, 3.28, tangent, 15.6, 0, brick)
   for (const [y, h, z, color] of [[14.12, 14.24, 0.31, light], [14.24, 14.38, 0.12, sill],
     [15.44, 15.61, 0.2, shade], [15.61, 15.69, 0.25, light], [15.69, 15.76, 0.13, sill]])
     box(0, y, -0.08, tangent, h, z, color)
@@ -142,18 +139,18 @@ function corner(f) {
     if (i % 2 === 0) {
       opening(section, x, 0, w, 15.87, 16.78, 14.2, 17.6)
       opening(section, x, 0, w, 18.33, 19.92, 17.6, 22.15)
-    } else sheet(section, 0, 14.2, w, 22.15, 0, brick)
-    sheet(section, 0, 3.31, w, 14.2, 0, light)
+    } else panel(section, 0, 14.2, w, 22.15, 0, brick)
+    panel(section, 0, 3.31, w, 14.2, 0, light)
     for (let j = 0; j < 28; j++) {
       const y = 4.91 + j * 0.318
-      sheet(section, 0, y, w, y + 0.017, 0.01, 0xa58068)
+      panel(section, 0, y, w, y + 0.017, 0.01, 0xa58068)
     }
     corbel(section, x)
-    if (i === 1 || i === 7) sheet(section, 0, -0.51, w, 3.31, 0, sill)
+    if (i === 1 || i === 7) panel(section, 0, -0.51, w, 3.31, 0, sill)
     else {
-      sheet(section, 0, 0.27, w, 3.31, -0.32, brass)
-      sheet(section, 0.04, 0.49, w - 0.04, 2.69, -0.28, 0xc69968, 9.25)
-      sheet(section, 0.04, 2.77, w - 0.04, 3.21, -0.28, 0xffe6b5, 9.25)
+      panel(section, 0, 0.27, w, 3.31, -0.32, brass)
+      panel(section, 0.04, 0.49, w - 0.04, 2.69, -0.28, 0xc69968, 9.25)
+      panel(section, 0.04, 2.77, w - 0.04, 3.21, -0.28, 0xffe6b5, 9.25)
       section.box(-0.065, 0.26, -0.35, 0.04, 3.31, -0.13, brass)
       section.box(w - 0.04, 0.26, -0.35, w + 0.065, 3.31, -0.13, brass)
       if (i % 2 === 0) {
@@ -181,13 +178,13 @@ function corner(f) {
 
 function marquee(f) {
   const { box } = f
-  sheet(f, 0, -0.51, tangent, 3.28, 0, sill)
+  panel(f, 0, -0.51, tangent, 3.28, 0, sill)
   for (const l of [4.08, 8.5, 12.92]) {
     box(l, 0, -0.06, l + 3.84, 3.14, 0.085, iron)
     for (let i = 0; i < 4; i++) {
       const a = l + 0.075 + 0.94 * i
-      sheet(f, a, 0.19, a + 0.86, 2.46, 0.12, 0x886955, 9.25)
-      sheet(f, a, 2.55, a + 0.86, 3, 0.12, glazing, 9.375)
+      panel(f, a, 0.19, a + 0.86, 2.46, 0.12, 0x886955, 9.25)
+      panel(f, a, 2.55, a + 0.86, 3, 0.12, glazing, 9.375)
       box(a, 0.94, 0.1, a + 0.86, 1.02, 0.16, brass)
     }
   }

@@ -1,17 +1,14 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { assertTriangleAreas } from '../support/house-mesh.js'
-import { readFileSync } from 'node:fs'
-import { gunzipSync } from 'node:zlib'
+import { loadHouseTile, assertTriangleAreas } from '../support/house-mesh.js'
 import { Ray, Vector3 } from 'three'
-import { Batch, decode, features } from '../src/tiles.js'
+import { Batch, features } from '../src/tiles.js'
 import { TILE } from '../src/geo.js'
 import { studiesFor } from '../src/study.js'
 import spec from '../surveys/2118170.json' with { type: 'json' }
 
 function match(tile, id) {
-  const url = new URL(`../public/harbor/14-${tile.join('-')}.gz`, import.meta.url)
-  const map = decode(gunzipSync(readFileSync(url)))
+  const map = loadHouseTile(tile.join('-'))
   const select = studiesFor(tile.join(','))
   const draws = []
   for (const f of features(map.building)) {
@@ -71,7 +68,7 @@ test('wings, lower decks and retained upper map feature stay distinct', () => {
   near(top(30,31),13.37)
   near(top(70,10),2.43)
   assert.ok(vertices.every(p => p.y <= 33.571))
-  const map = decode(gunzipSync(readFileSync(new URL('../public/harbor/14-4829-6150.gz', import.meta.url))))
+  const map = loadHouseTile('4829-6150')
   const upper = [...features(map.building)].find(f => f.id === 3349655452)
   assert.equal(studiesFor('4829,6150')(upper, upper.loadGeometry(), spec.bin), undefined)
 })

@@ -1,16 +1,13 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
-import { TILE } from './geo.js'
+import { depthPlan } from './kit/plan.js'
 
 const brick = 0x906b56, umber = 0x6e5043, pale = 0xe2d3bc, buff = 0xc4b39e
 const reveal = 0x51433d, sash = 0xe4dfd1, shadow = 0x38353a, glass = 0x495c68
 
 function mass({ face, box, length: w }, { ring, fit }) {
   const { terrace, setback, crown } = fit
-  const [[a, b], [c, d]] = ring
-  const u = (c - a) * TILE / (4096 * w), v = (d - b) * TILE / (4096 * w)
-  const plan = ring.map(([x, z]) => [u * (x - a) + v * (z - b), v * (x - a) - u * (z - b)]
-    .map(n => n * TILE / 4096))
+  const plan = depthPlan(ring)
   const at = (i, y) => [plan[i][0], y, -plan[i][1]]
   for (let i = 1; i < plan.length; i++) {
     const j = (i + 1) % plan.length

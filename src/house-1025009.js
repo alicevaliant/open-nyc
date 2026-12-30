@@ -1,6 +1,7 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
 import { TILE } from './geo.js'
+import { panel } from './kit/panel.js'
 
 // The map retains all six notches. Keep the 28.27 m roof behind a separate
 // parapet rather than raising the whole building to the front edge return.
@@ -22,24 +23,20 @@ function roof(batch, ring, f, { deck, parapet, center, tower, peak }) {
 const brick = 0xc8ae90, masonry = 0xb3997e, stone = 0xd5c7ae, pale = 0xebe0cf
 const metal = 0x283e3d, recess = 0x715c4b, glass = 0x546472, dark = 0x354551
 
-function pane({ face }, l, y, r, h, z, tint, kind = 0) {
-  face([[l,y,z], [r,y,z], [r,h,z], [l,h,z]], tint, kind)
-}
-
 function opening(f, l, y, r, h, floor, shade) {
   const { face } = f
   for (const x of [l, r]) face([[x,y,0], [x,h,0], [x,h,-0.19], [x,y,-0.19]], recess)
   for (const t of [y, h]) face([[l,t,0], [r,t,0], [r,t,-0.19], [l,t,-0.19]], t === y ? stone : recess)
-  pane(f, l, y, r, h, -0.19, metal)
+  panel(f, l, y, r, h, -0.19, metal)
   const mid = (y+h)/2
-  pane(f, l+0.05, y+0.05, r-0.05, mid-0.03, -0.17, dark, 9.375)
-  pane(f, l+0.05, mid+0.03, r-0.05, h-0.05, -0.17, shade, 9.375)
+  panel(f, l+0.05, y+0.05, r-0.05, mid-0.03, -0.17, dark, 9.375)
+  panel(f, l+0.05, mid+0.03, r-0.05, h-0.05, -0.17, shade, 9.375)
   if (floor === 0) {
     for (let i = 1; i < 7; i++) {
       const x = l + (r-l)*i/7
-      pane(f, x-0.014, y, x+0.014, h, -0.03, 0x1c2326)
+      panel(f, x-0.014, y, x+0.014, h, -0.03, 0x1c2326)
     }
-    for (const t of [y+0.3, mid, h-0.23]) pane(f, l, t, r, t+0.03, -0.02, 0x1c2326)
+    for (const t of [y+0.3, mid, h-0.23]) panel(f, l, t, r, t+0.03, -0.02, 0x1c2326)
   }
 }
 
@@ -61,8 +58,8 @@ function pair(f, a, b) {
   f.box(a-0.68, 4.94, 0, b+0.68, 5.48, 0.14, stone)
   f.box(a-0.55, 2.06, 0, b+0.55, 2.91, 0.105, stone)
   f.box(a-0.61, 2.85, 0, b+0.61, 2.99, 0.21, pale)
-  pane(f, a-0.46, 2.18, b+0.46, 2.77, 0.12, masonry)
-  pane(f, a-0.42, 2.22, b+0.42, 2.73, 0.13, stone)
+  panel(f, a-0.46, 2.18, b+0.46, 2.77, 0.12, masonry)
+  panel(f, a-0.42, 2.22, b+0.42, 2.73, 0.13, stone)
   const p = (i, r, z) => [x+r*Math.cos(i*Math.PI/8), 2.48+r*Math.sin(i*Math.PI/8), z]
   for (let i = 0; i < 16; i++) {
     f.face([p(i,0.25,0.15), p(i+1,0.25,0.15), p(i+1,0.19,0.19), p(i,0.19,0.19)], recess)
@@ -84,20 +81,20 @@ function wall(f, axes, { sills, heads, base, belt, deck }, center) {
   let bottom = -0.55
   for (const [i, y] of sills.entries()) {
     const h = heads[i]
-    pane(f, 0, bottom, w, y, 0, i === 0 ? masonry : brick)
+    panel(f, 0, bottom, w, y, 0, i === 0 ? masonry : brick)
     let prev = 0
     for (const [j, x] of axes.entries()) {
       const single = !center && (j === 0 || j === 5)
       const r = single ? 0.59 : 0.45
-      pane(f, prev, y, x-r, h, 0, brick)
+      panel(f, prev, y, x-r, h, 0, brick)
       opening(f, x-r, y, x+r, h, i, (i+j)%5 === 1 ? 0x78858a : glass)
       if (single && i === 1) box(x-r-0.08, y-0.12, 0, x+r+0.08, y, 0.14, pale)
       prev = x+r
     }
-    pane(f, prev, y, w, h, 0, brick)
+    panel(f, prev, y, w, h, 0, brick)
     bottom = h
   }
-  pane(f, 0, bottom, w, deck, 0, brick)
+  panel(f, 0, bottom, w, deck, 0, brick)
   for (let i = center ? 0 : 1; i < 5; i+=2) pair(f, axes[i], axes[i+1])
   for (const h of [base, belt, 29.35]) {
     box(-0.07,h-0.23,-0.04,w+0.07,h-0.12,0.18,recess)
@@ -111,9 +108,9 @@ function court(f, w, { sills, heads, base, belt }) {
   for (const y of [base,belt]) f.box(0,y-0.17,0,w,y+0.06,0.14,stone)
   for (const [i, y] of sills.entries()) {
     const x = w * 0.49
-    pane(f, x-0.47,y,x+0.47,heads[i],0.02,metal)
-    pane(f, x-0.42,y+0.06,x+0.42,heads[i]-0.06,0.035,dark,9.375)
-    pane(f, x-0.47,y+0.8,x+0.47,y+0.87,0.05,metal)
+    panel(f, x-0.47,y,x+0.47,heads[i],0.02,metal)
+    panel(f, x-0.42,y+0.06,x+0.42,heads[i]-0.06,0.035,dark,9.375)
+    panel(f, x-0.47,y+0.8,x+0.47,y+0.87,0.05,metal)
   }
 }
 
@@ -136,7 +133,7 @@ export function draw(batch, { ring, fit }) {
     const f = frame(i)
     if (i === 0 || i === 4 || i === 8) wall(f, fit.axes[i/4], fit, i === 4)
     else {
-      pane(f, 0,-0.55,f.length,fit.deck,0,i < 9 ? brick : masonry)
+      panel(f, 0,-0.55,f.length,fit.deck,0,i < 9 ? brick : masonry)
       if (i === 1 || i === 5) court(f, f.length, fit)
     }
   }

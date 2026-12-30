@@ -1,7 +1,7 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
 import { panel } from './kit/panel.js'
-import { TILE } from './geo.js'
+import { frontPlan } from './kit/plan.js'
 
 const stone = 0x817b77, trim = 0xb4aca0, joint = 0x716a64, coping = 0x9b978b
 const reveal = 0x544f48, roof = 0x6a7376, iron = 0x323432, bronze = 0x69553c
@@ -195,12 +195,7 @@ function roofscape(f, plan) {
 
 export function draw(batch, { ring }) {
   const f = rowFrame(batch,ring[0],ring[1],-0.68)
-  const dx = ring[1][0]-ring[0][0], dz = ring[1][1]-ring[0][1]
-  const scale = TILE / 4096 / Math.hypot(dx,dz)
-  const plan = ring.map(([x,z]) => {
-    const u = x-ring[0][0], v = z-ring[0][1]
-    return [(u*dx+v*dz)*scale, (v*dx-u*dz)*scale]
-  })
+  const plan = frontPlan(ring)
   roofscape(f,plan)
   facade(f)
 }

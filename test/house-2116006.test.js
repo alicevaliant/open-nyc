@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { assertTriangleAreas } from '../support/house-mesh.js'
+import { loadHouseTile, assertTriangleAreas } from '../support/house-mesh.js'
 import { BufferGeometry, BufferAttribute, Ray, Vector3 } from 'three'
 import { existsSync, readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
@@ -45,8 +45,7 @@ const near = (v, expected) => assert.ok(Math.abs(v - expected) < 0.003, `${v} vs
 
 test('Bronx Library Center: only the exact street polygon selects the illustrated mesh', () => {
   const key = spec.tile.join('-'), study = studiesFor(spec.tile.join(','))
-  const file = new URL(`../public/harbor/14-${key}.gz`, import.meta.url)
-  const { building } = decode(gunzipSync(readFileSync(file)))
+  const { building } = loadHouseTile(key)
   let matches = 0
   for (let i = 0; i < building.length; i++) {
     const f = building.feature(i)

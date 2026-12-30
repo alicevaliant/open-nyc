@@ -1,15 +1,10 @@
 import earcut from 'earcut'
-import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
 import { panel } from './kit/panel.js'
+import { depthPlan } from './kit/plan.js'
 
 function plan(ring) {
-  const [[a, b], [c, d]] = ring
-  const s = TILE / 4096 / Math.hypot(c - a, d - b)
-  return ring.map(([x, z]) => [
-    ((x - a) * (c - a) + (z - b) * (d - b)) * s,
-    ((x - a) * (d - b) - (z - b) * (c - a)) * s,
-  ])
+  return depthPlan(ring)
 }
 
 const limestone = 0xccb18a, pale = 0xe0c89f, shadow = 0x967453, stone = 0xb69a74

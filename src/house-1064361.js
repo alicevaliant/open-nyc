@@ -1,6 +1,6 @@
 import earcut from 'earcut'
-import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { frontPlan } from './kit/plan.js'
 
 const stone = 0xd7cdbb, ash = 0xb6aa99, trim = 0xe7ddca, shade = 0x887e70
 const glass = 0x3f5059, grille = 0x504d4a, roof = 0x89857d
@@ -65,8 +65,7 @@ function cap({ face }) {
 export function draw(batch, { ring }) {
   const f = rowFrame(batch, ring[0], ring[1], -0.68)
   const { length: w, face, box } = f
-  const [a, b] = ring, unit = TILE / 4096, u = (b[0] - a[0]) * unit / w, v = (b[1] - a[1]) * unit / w
-  const xy = ring.map(([x, z]) => [unit * (u * (x - a[0]) + v * (z - a[1])), unit * (u * (z - a[1]) - v * (x - a[0]))])
+  const xy = frontPlan(ring)
   for (let i = 0; i < xy.length; i++) {
     const [x, z] = xy[i], [X, Z] = xy[(i + 1) % xy.length]
     face([[x, -1.32, z], [X, -1.32, Z], [X, 4.95, Z], [x, 4.95, z]], ash)

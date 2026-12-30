@@ -1,18 +1,13 @@
 import earcut from 'earcut'
-import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { depthPlan } from './kit/plan.js'
 
 const brick = 0xb49878, pale = 0xd7c4a5, edge = 0xeadabe, stone = 0xc3af94
 const shadow = 0x897258, sash = 0x272729, coping = 0x716961
 
 function mass({ face, box }, ring) {
   // Project the complete H plan into the west frontage frame. d increases inland.
-  const [a, b] = ring
-  const u = b[0] - a[0], v = b[1] - a[1], k = TILE / (4096 * Math.hypot(u, v))
-  const outline = ring.map(([x, z]) => [
-    ((x - a[0]) * u + (z - a[1]) * v) * k,
-    ((x - a[0]) * v - (z - a[1]) * u) * k,
-  ])
+  const outline = depthPlan(ring)
   function shell(path, low, y) {
     const cap = path.map(([x, d]) => [x, y, -d])
     const ids = earcut(path.flat())

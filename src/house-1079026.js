@@ -1,14 +1,11 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // Bialystoker Synagogue. Local X runs to the right along Willett Street;
 // positive Z comes toward the steps. All elevations relative to the walk.
 const ash = 0x837f75, mortar = 0xaaa492, trim = 0xe2d9bf, shade = 0x918875
 const metal = 0x383537, iron = 0x272632, gold = 0xb99558, wood = 0x63351e
 const middle = 8.53, axes = [3.59, middle, 13.46], platform = 1.445
-
-function plane({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function stroke({ face }, a, b, z, width, color) {
   const dx = b[0] - a[0], dy = b[1] - a[1], t = width / (2 * Math.hypot(dx, dy))
@@ -24,7 +21,7 @@ function star(f, x, y, z, r, color) {
 // Separate courses on the street face. Vary joints and stone tones, not
 // the actual opening dimensions; individual rubble outlines are illustrative.
 function stonework(f, l, y, r, h, gable = false) {
-  if (!gable) plane(f, l, y, r, h, 0, mortar)
+  if (!gable) panel(f, l, y, r, h, 0, mortar)
   const colors = [0x817d74, 0x696667, 0x746c63, 0x625e5b, 0x878176, 0x756f64]
   let seed = Math.round(419 * l + 137 * y) + 13
   const next = () => (seed = (seed * 48271) % 2147483647) / 2147483647
@@ -105,19 +102,19 @@ function light(f, x) {
     for (let k = 1; k < rows.length; k++) {
       const y = rows[k - 1], h = rows[k]
       const color = center && k === 1 && j < 4 ? (j % 2 ? 0x684233 : 0x986432) : colors[(j + 2 * k) % 5]
-      plane(f, a, y, b, h, -0.207, color, 9.375)
+      panel(f, a, y, b, h, -0.207, color, 9.375)
       if (!center && k > 1 && k < rows.length - 1) line([a, x < middle ? y : h], [b, x < middle ? h : y])
     }
     if (j > 0) line([a, base], [a, spring + Math.sqrt(r * r - (a - x) ** 2)])
   }
-  for (const y of rows.slice(1)) plane(f, l, y - 0.018, right, y + 0.018, -0.131, metal)
+  for (const y of rows.slice(1)) panel(f, l, y - 0.018, right, y + 0.018, -0.131, metal)
   if (center) star(f, x, 8.62, -0.096, 0.261, 0xe7e7de)
 }
 
 function door(f, x) {
   const { box } = f, r = 0.875
   arch(f, x, platform, 3.81, r, r, 5.06, 0.237, false)
-  plane(f, x - r, platform, x + r, 3.81, -0.237, wood)
+  panel(f, x - r, platform, x + r, 3.81, -0.237, wood)
   for (const s of [-1, 1]) {
     const m = x + s * r / 2
     for (const y of [2.074, 3.305]) {
@@ -128,7 +125,7 @@ function door(f, x) {
       }
     }
     box(m - 0.357, 2.502, -0.244, m + 0.357, 2.872, -0.19, 0x47281b)
-    plane(f, m - 0.296, 2.555, m + 0.296, 2.819, -0.181, 0x7d4228)
+    panel(f, m - 0.296, 2.555, m + 0.296, 2.819, -0.181, 0x7d4228)
     box(m - 0.418, platform, -0.244, m + 0.418, 1.69, -0.192, gold)
     const a = x + 0.075 * s
     box(a - 0.016, 2.54, -0.24, a + 0.016, 2.77, -0.112, 0xe6c783)
@@ -146,12 +143,12 @@ function notices(f) {
   const { box } = f
   for (const x of [6.05, 11.02]) {
     box(x - 0.395, 2.69, -0.017, x + 0.395, 3.714, 0.165, iron)
-    plane(f, x - 0.326, 2.773, x + 0.326, 3.622, 0.173, x < middle ? 0xe6e1d6 : 0x25465a)
-    plane(f, x - 0.202, 2.926, x + 0.202, 3.333, 0.184, x < middle ? 0xaa747c : 0xd1e0db)
+    panel(f, x - 0.326, 2.773, x + 0.326, 3.622, 0.173, x < middle ? 0xe6e1d6 : 0x25465a)
+    panel(f, x - 0.202, 2.926, x + 0.202, 3.333, 0.184, x < middle ? 0xaa747c : 0xd1e0db)
     for (const y of [3.964, 5.44]) box(x - 0.11, y, 0, x + 0.11, y + 0.12, 0.239, metal)
   }
   box(7.919, 5.12, -0.019, 9.14, 5.639, 0.094, 0x47362c)
-  for (const y of [5.17, 5.589]) plane(f, 7.96, y, 9.1, y + 0.017, 0.102, gold)
+  for (const y of [5.17, 5.589]) panel(f, 7.96, y, 9.1, y + 0.017, 0.102, gold)
 }
 
 function stairs(f) {
@@ -159,7 +156,7 @@ function stairs(f) {
   box(0, -1.2, -0.049, low, platform - 0.218, end, ash)
   box(high, -1.2, -0.049, length, platform - 0.218, end, ash)
   box(0, platform - 0.218, -0.247, length, platform, end + 0.036, trim)
-  plane(f, low, -0.2, high, platform - 0.214, 1.31, 0x2b211d)
+  panel(f, low, -0.2, high, platform - 0.214, 1.31, 0x2b211d)
   for (const a of [low + 0.04, middle, high - 0.04]) box(a - 0.03, 0, 1.29, a + 0.03, 1.23, 1.42, metal)
   for (const [l, r] of [[3.35, low], [high, 13.71]]) {
     for (let j = 1; j <= 7; j++) {
@@ -191,7 +188,7 @@ function stairs(f) {
 
 function facade(f) {
   const { face, length } = f
-  plane(f, 0, -1.2, length, platform, 0, ash)
+  panel(f, 0, -1.2, length, platform, 0, ash)
   for (const [y, h, r] of [[platform, 5.06, 1.122], [5.88, 10.05, 1.082]]) {
     let last = 0
     for (const x of axes) {
@@ -218,9 +215,9 @@ function facade(f) {
   stonework(f, l, h, r, 15.51, true)
   arch(f, 8.5, y, y, 1.28, 0.87, h, 0.233, true)
   for (const x of [-0.67, -0.23, 0.23, 0.67]) {
-    plane(f, 8.5 + x - 0.024, y, 8.5 + x + 0.024, y + 0.87 * Math.sqrt(1 - (x / 1.28) ** 2), -0.18, metal)
+    panel(f, 8.5 + x - 0.024, y, 8.5 + x + 0.024, y + 0.87 * Math.sqrt(1 - (x / 1.28) ** 2), -0.18, metal)
   }
-  plane(f, 7.39, y + 0.29, 9.61, y + 0.332, -0.162, trim)
+  panel(f, 7.39, y + 0.29, 9.61, y + 0.332, -0.162, trim)
 }
 
 export function draw(batch, { ring }) {

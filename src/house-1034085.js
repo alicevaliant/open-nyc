@@ -1,15 +1,14 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
 import { panel } from './kit/panel.js'
-import { TILE } from './geo.js'
+import { depthPlan } from './kit/plan.js'
 
 const ashlar = 0xada9a1, pale = 0xd4cfc1, shade = 0x88837f, stone = 0xbbb6ad
 const slate = 0x575861, edge = 0x44474f, iron = 0x30323c, pane = 0x354353
 
 function mass(f, { ring, fit }) {
   const { face, box } = f
-  const [[a,b],[c,d]] = ring, k = TILE/4096/Math.hypot(c-a,d-b)
-  const outline = ring.map(([x,z]) => [((x-a)*(c-a)+(z-b)*(d-b))*k, ((x-a)*(d-b)-(z-b)*(c-a))*k])
+  const outline = depthPlan(ring)
   const wall = ([x,z],[X,Z],y,h,base=7.7) =>
     face([[x,base,-z],[X,base,-Z],[X,h,-Z],[x,y,-z]],ashlar,0,0.87)
   const rear = t => 12.66 - 0.83 * (t-32.4)

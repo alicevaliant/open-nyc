@@ -1,20 +1,17 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const iron = 0xd6cbb9, light = 0xf1e7d6, shade = 0x95887c, sash = 0x473d37
 const metal = 0x484b50, rail = 0x989da0
 
-function rect({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
-
 // One recessed sash, with a round return and projecting keystone.
 function round(f, x, r, sill, top) {
   const spring = top - r - 0.24, l = x - r, right = x + r
-  rect(f, l, sill, right, top, -0.22, 0x605955, 9.375)
-  rect(f, x - 0.035, sill, x + 0.035, spring, -0.16, sash)
-  for (const y of [spring, (spring + sill) / 2]) rect(f, l, y - 0.04, right, y + 0.04, -0.15, sash)
+  panel(f, l, sill, right, top, -0.22, 0x605955, 9.375)
+  panel(f, x - 0.035, sill, x + 0.035, spring, -0.16, sash)
+  for (const y of [spring, (spring + sill) / 2]) panel(f, l, y - 0.04, right, y + 0.04, -0.15, sash)
   for (const u of [l, right])
     f.face([[u, sill, 0], [u, spring, 0], [u, spring, -0.22], [u, sill, -0.22]], shade)
   const arc = (i, d, z) => [x + (r + d) * Math.cos(i * Math.PI / 8), spring + (r + d) * Math.sin(i * Math.PI / 8), z]
@@ -35,8 +32,8 @@ function shaft(f, x, w, lo, hi) {
     const [a, b] = p[i], [c, d] = p[i + 1]
     face([[a, lo, b], [c, lo, d], [c, hi, d], [a, hi, b]], [shade, light, iron][i])
   }
-  rect(f, x - w - 0.075, hi - 0.08, x + w + 0.075, hi + 0.05, 0.2, light)
-  rect(f, x - w - 0.05, lo, x + w + 0.05, lo + 0.105, 0.19, light)
+  panel(f, x - w - 0.075, hi - 0.08, x + w + 0.075, hi + 0.05, 0.2, light)
+  panel(f, x - w - 0.05, lo, x + w + 0.05, lo + 0.105, 0.19, light)
 }
 
 function arcade(f, courses, broadway) {
@@ -47,23 +44,23 @@ function arcade(f, courses, broadway) {
     const y = courses[i - 1], sill = y + 1.1, top = courses[i]
     box(0, y, -0.32, w, y + 0.43, 0.29, shade)
     box(-0.14, y + 0.35, -0.14, w + 0.14, y + 0.54, 0.42, light)
-    rect(f, 0, y + 0.54, w, sill, 0, shade)
+    panel(f, 0, y + 0.54, w, sill, 0, shade)
     box(0, sill - 0.15, -0.28, w, sill, 0.19, iron)
     let last = 0
     for (let j = 0; j < n; j++) {
       const x = start + (j + 0.5) * pitch
-      rect(f, last, sill, x - r, top, 0, iron)
+      panel(f, last, sill, x - r, top, 0, iron)
       last = x + r
       round(f, x, r, sill, top)
       for (let k = -2; k <= 2; k++)
-        rect(f, x + k * 0.29 - 0.06, y + 0.54, x + k * 0.29 + 0.06, sill - 0.15, 0.06, light)
+        panel(f, x + k * 0.29 - 0.06, y + 0.54, x + k * 0.29 + 0.06, sill - 0.15, 0.06, light)
     }
-    rect(f, last, sill, w, top, 0, iron)
+    panel(f, last, sill, w, top, 0, iron)
     for (let j = 0; j <= n; j++) {
       const x = start + j * pitch, half = j === 0 || j === n ? 0.17 : 0.25
       shaft(f, Math.max(half, Math.min(w - half, x)), half, sill, top)
-      rect(f, Math.max(0, x - half), y + 0.54, Math.min(w, x + half), sill, 0.1, iron)
-      rect(f, x - 0.33, top - r - 0.34, x + 0.33, top - r - 0.19, 0.2, light)
+      panel(f, Math.max(0, x - half), y + 0.54, Math.min(w, x + half), sill, 0.1, iron)
+      panel(f, x - 0.33, top - r - 0.34, x + 0.33, top - r - 0.19, 0.2, light)
     }
   }
   // A shorter rank of freestanding columns in front of the ground-floor infill.
@@ -71,14 +68,14 @@ function arcade(f, courses, broadway) {
   for (let j = 0; j < bays; j++) {
     const l = j * step, x = l + step / 2, door = broadway && j === 2
     const glass = broadway ? j >= 2 : j < 2
-    rect(f, l, -0.44, l + step, courses[0], -0.3, glass ? 0x837364 : 0xc1b9aa, glass ? 9.25 : 0)
+    panel(f, l, -0.44, l + step, courses[0], -0.3, glass ? 0x837364 : 0xc1b9aa, glass ? 9.25 : 0)
     if (glass) {
       for (const p of door ? [x - 1.34, x, x + 1.34] : [x])
-        rect(f, p - 0.06, 0, p + 0.06, 4.1, -0.23, sash)
+        panel(f, p - 0.06, 0, p + 0.06, 4.1, -0.23, sash)
       box(l, 3.03, -0.31, l + step, 3.17, -0.2, sash)
       if (door) for (const p of [x - 0.17, x + 0.17]) box(p, 0.84, -0.31, p + 0.05, 1.51, -0.13, light)
     } else {
-      for (let k = 1; k < 4; k++) rect(f, l + k * step / 4, 0, l + k * step / 4 + 0.06, 4.1, -0.22, shade)
+      for (let k = 1; k < 4; k++) panel(f, l + k * step / 4, 0, l + k * step / 4 + 0.06, 4.1, -0.22, shade)
     }
     box(l, -0.42, -0.31, l + step, door ? 0.05 : 0.39, -0.085, shade)
   }
@@ -105,7 +102,7 @@ function escape(f, courses) {
     for (const h of [0.51, 1.48]) box(2.5, y + h, 1.47, 10.4, y + h + 0.06, 1.57, rail)
     for (let j = 0; j <= 16; j++) {
       const a = 2.5 + 7.9 * j / 16
-      rect(f, a, y + 0.46, a + 0.044, y + 1.5, 1.53, rail)
+      panel(f, a, y + 0.46, a + 0.044, y + 1.5, 1.53, rail)
       if (j < 16) {
         const b = a + 7.9 / 16, p = j % 2 ? 0.52 : 1.48, q = 2 - p
         face([[a, y + p, 1.54], [b, y + q, 1.54], [b, y + q + 0.08, 1.54], [a, y + p + 0.08, 1.54]], rail)
@@ -119,7 +116,7 @@ function escape(f, courses) {
       face([[3.1, y + b, 1.48], [7.6, h + b, 1.48], [7.6, h + b + 0.1, 1.48], [3.1, y + b + 0.1, 1.48]], rail)
   }
   for (const x of [8.7, 9.4]) box(x, 3.31, 1.57, x + 0.07, 19.02, 1.64, rail)
-  for (let j = 0; j < 48; j++) rect(f, 8.7, 3.4 + j * 0.33, 9.46, 3.45 + j * 0.33, 1.61, rail)
+  for (let j = 0; j < 48; j++) panel(f, 8.7, 3.4 + j * 0.33, 9.46, 3.45 + j * 0.33, 1.61, rail)
 }
 
 function clock({ box, face }) {

@@ -1,8 +1,8 @@
 import earcut from 'earcut'
-import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
 import { panel } from './kit/panel.js'
 import { lettering } from './lettering.js'
+import { depthPlan } from './kit/plan.js'
 
 const brick = 0x9e5141, fired = 0x79392b, mortar = 0xb7775e
 const stone = 0xe8cfa8, shade = 0xbca380, trim = 0xf2dcb6
@@ -172,12 +172,7 @@ function entrance(f, x, back) {
 }
 
 function roof(f, ring) {
-  const dx = ring[1][0] - ring[0][0], dz = ring[1][1] - ring[0][1]
-  const scale = TILE / 4096 / Math.hypot(dx, dz)
-  const outline = ring.map(([a, b]) => {
-    const x = a - ring[0][0], z = b - ring[0][1]
-    return [(dx * x + dz * z) * scale, (dz * x - dx * z) * scale]
-  })
+  const outline = depthPlan(ring)
   const [A, B, C, D, E, F] = outline
   const lerp = (a, b, i, value) => a.map((v, k) => v + (b[k] - v) * (value - a[i]) / (b[i] - a[i]))
   const plane = (x, d) => 11.86327 - 0.00261 * x - 0.01802 * d

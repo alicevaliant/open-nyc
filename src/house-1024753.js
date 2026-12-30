@@ -1,14 +1,11 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // 261 West 47th Street. Architectural fabric only; leave the projecting
 // advertising, lettering and changing displays out of the reconstruction.
 const brick = 0xe2ded3, stone = 0xd3c4b4, light = 0xefe3d3, joint = 0x998b81
 const shadow = 0x726660, dark = 0x302f32, steel = 0x968f85, pane = 0x50626a
 const roof = 0x706c67, side = 0x998c7f
-
-function panel({face},l,b,r,t,z,c,kind=0) {
-  face([[l,b,z],[r,b,z],[r,t,z],[l,t,z]],c,kind)
-}
 
 function entrance(f) {
   const {box,face,length:w} = f

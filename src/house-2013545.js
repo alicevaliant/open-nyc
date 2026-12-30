@@ -1,19 +1,14 @@
-import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
 import { roofCap } from './kit/roofs.js'
 import { panel } from './kit/panel.js'
+import { frontPlan } from './kit/plan.js'
 
 const mortar = 0x937767, brick = 0x874d3e, slate = 0x655e59, stone = 0xc3b9ad
 const edge = 0x827166, dark = 0x393338, paint = 0xe1dcd5
 
 // Ridge of the narrow northern section, then the broad, hipped south roof.
 function shell(f, ring) {
-  const [a, b] = ring, u = TILE / 4096
-  const dx = (b[0] - a[0]) * u / f.length, dz = (b[1] - a[1]) * u / f.length
-  const plan = ring.map(([x, z]) => [
-    ((x - a[0]) * dx + (z - a[1]) * dz) * u,
-    ((z - a[1]) * dx - (x - a[0]) * dz) * u,
-  ])
+  const plan = frontPlan(ring)
   const c = f.length / 2
   const heights = [3.08, 3.08, 3.04, 3.71, 2.67, 2.8, 2.7, 2.7, 2.8, 2.65, 3.7, 3.04]
   const pt = i => [plan[i][0], heights[i], plan[i][1]]

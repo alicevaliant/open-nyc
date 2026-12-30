@@ -1,10 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { packHouse, assertTriangleAreas } from '../support/house-mesh.js'
-import { readFileSync } from 'node:fs'
-import { gunzipSync } from 'node:zlib'
+import { loadHouseTile, packHouse, assertTriangleAreas } from '../support/house-mesh.js'
 import { Ray, Vector3 } from 'three'
-import { decode, features } from '../src/tiles.js'
+import { features } from '../src/tiles.js'
 import { TILE } from '../src/geo.js'
 import { draw } from '../src/house-3002221.js'
 import spec from '../surveys/3002221.json' with { type: 'json' }
@@ -41,8 +39,7 @@ const near = (actual, expected, tolerance = 0.001) =>
 test('129 Joralemon occupies the entire ten-corner part on the south front of the block', () => {
   assert.equal(spec.bin, 3002221)
   assert.deepEqual(spec.tile, [4824, 6161])
-  const path = new URL('../public/harbor/14-4824-6161.gz', import.meta.url)
-  const layers = decode(gunzipSync(readFileSync(path)))
+  const layers = loadHouseTile('4824-6161')
   const part = [...features(layers.building)].find((f) => f.id === 2418209780)
   assert.equal(part.id, spec.feature)
   const ring = part.loadGeometry().find((r) => r.some((p) => p.x === 1749 && p.y + 4096 === 5114))

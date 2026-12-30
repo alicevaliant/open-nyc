@@ -1,5 +1,6 @@
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // Allen-Beville House. The southwest veranda lies inside the mapped
 // outline. Coordinates measure from its left corner, across the lawn face.
@@ -7,15 +8,11 @@ const paint = 0xece8df, trim = 0xfffaf0, joint = 0xb8b2a7, shade = 0x958d80
 const shutter = 0x333732, inset = 0x464a40, iron = 0x342f2b, pane = 0x465461
 const stone = 0x968f82, slate = 0x666769
 
-function rect(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
-
 function boards(f, l, r, y, h) {
   if (l >= r) return
-  rect(f, l, y, r, h, 0, paint)
+  panel(f, l, y, r, h, 0, paint)
   for (let i = Math.ceil(y / 0.221); i * 0.221 + 0.013 < h; i++) {
-    rect(f, l, i * 0.221, r, i * 0.221 + 0.013, 0.012, joint)
+    panel(f, l, i * 0.221, r, i * 0.221 + 0.013, 0.012, joint)
   }
 }
 
@@ -23,10 +20,10 @@ function leaf(f, l, r, y, h) {
   f.box(l, y, 0.022, r, h, 0.097, shutter)
   const mid = (y + h) / 2
   for (const [a, b] of [[y, mid], [mid, h]]) {
-    rect(f, l + 0.044, a + 0.042, r - 0.044, b - 0.042, 0.109, inset)
+    panel(f, l + 0.044, a + 0.042, r - 0.044, b - 0.042, 0.109, inset)
     for (let i = 1; i < 9; i++) {
       const v = a + i * (b - a) / 9
-      rect(f, l + 0.047, v, r - 0.047, v + 0.014, 0.125, shutter)
+      panel(f, l + 0.047, v, r - 0.047, v + 0.014, 0.125, shutter)
     }
   }
 }
@@ -34,7 +31,7 @@ function leaf(f, l, r, y, h) {
 function sash(f, x, y, h, w, type) {
   const { box } = f, l = x - w / 2, r = x + w / 2
   const attic = type === 'attic', low = type === 'low'
-  rect(f, l, y, r, h, -0.14, low ? 0x37414a : pane, 9.375)
+  panel(f, l, y, r, h, -0.14, low ? 0x37414a : pane, 9.375)
   for (const u of [l - 0.061, r - 0.015]) box(u, y, -0.156, u + 0.076, h, 0.059, trim)
   for (const v of [y - 0.049, h - 0.014]) box(l - 0.066, v, -0.147, r + 0.066, v + 0.065, 0.071, trim)
   box(x - 0.016, y, -0.143, x + 0.016, h, -0.088, paint)
@@ -53,7 +50,7 @@ function sash(f, x, y, h, w, type) {
 
 function entry(f, x, y, h, w) {
   const { box } = f, l = x - w / 2, r = x + w / 2
-  rect(f, l, y, r, h, -0.254, 0x2d3539, 9.25)
+  panel(f, l, y, r, h, -0.254, 0x2d3539, 9.25)
   for (const u of [l - 0.073, r - 0.034]) box(u, y, -0.27, u + 0.107, h + 0.08, 0.09, paint)
   box(l - 0.14, h, -0.28, r + 0.14, h + 0.126, 0.131, trim)
   box(l, y - 0.025, -0.26, r, y + 0.043, 0, stone)
@@ -120,7 +117,7 @@ function column({ face, box }, x, d) {
 }
 
 function lattice(f, l, r) {
-  rect(f, l, -0.64, r, 1.039, -0.141, iron)
+  panel(f, l, -0.64, r, 1.039, -0.141, iron)
   for (const sign of [1, -1]) {
     for (let t = l - 1.07; t < r; t += 0.154) {
       const a = Math.max(t, l), b = Math.min(t + 1.07, r)
@@ -207,7 +204,7 @@ function chimney({ box, face }, x, d, h) {
   box(x - 0.251, 10.19, -d - 0.545, x + 0.251, h - 0.36, -d + 0.545, brick)
   for (let i = 0; i < 15; i++) {
     const y = h - 0.437 - i * 0.092
-    rect({ face }, x - 0.256, y, x + 0.256, y + 0.014, -d + 0.56, cap)
+    panel({ face }, x - 0.256, y, x + 0.256, y + 0.014, -d + 0.56, cap)
     const u = x + (x > 7 ? 0.265 : -0.265)
     face([[u, y, -d - 0.546], [u, y, -d + 0.546], [u, y + 0.014, -d + 0.546], [u, y + 0.014, -d - 0.546]], cap)
   }

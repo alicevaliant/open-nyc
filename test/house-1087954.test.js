@@ -1,14 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
-import { gunzipSync } from 'node:zlib'
+import { loadHouseTile } from '../support/house-mesh.js'
 import { TILE } from '../src/geo.js'
 import { studiesFor } from '../src/study.js'
-import { Batch, decode, features } from '../src/tiles.js'
+import { Batch, features } from '../src/tiles.js'
 import spec from '../surveys/1087954.json' with { type: 'json' }
 
-const file = new URL(`../public/harbor/14-${spec.tile.join('-')}.gz`, import.meta.url)
-const layer = decode(gunzipSync(readFileSync(file))).building
+const layer = loadHouseTile(spec.tile.join('-')).building
 const match = studiesFor(spec.tile.join(','))
 const parts = [...features(layer)].filter(f => f.id === spec.feature)
   .flatMap(f => f.loadGeometry().map(ring => [f, [ring]]))

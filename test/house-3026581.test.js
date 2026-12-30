@@ -1,18 +1,13 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { packMatchedRing, assertTriangleAreas, meshProbe } from '../support/house-mesh.js'
-import { readFileSync } from 'node:fs'
-import { gunzipSync } from 'node:zlib'
+import { loadHouseFixture, loadHouseTile, packMatchedRing, assertTriangleAreas, meshProbe } from '../support/house-mesh.js'
 import { Vector3 } from 'three'
 import { TILE } from '../src/geo.js'
-import { Batch, decode, features } from '../src/tiles.js'
+import { Batch, features } from '../src/tiles.js'
 import { studiesFor } from '../src/study.js'
 import spec from '../surveys/3026581.json' with { type: 'json' }
 
-const file = new URL(`../public/harbor/14-${spec.tile.join('-')}.gz`, import.meta.url)
-const tile = decode(gunzipSync(readFileSync(file)))
-const match = studiesFor(spec.tile.join(','))
-const feature = [...features(tile.building)].find(f => f.id === spec.feature)
+const { match, feature } = loadHouseFixture(spec, studiesFor)
 const { position, index, detail } = packMatchedRing(match, feature, 3026581)
 const a = spec.ring[0], b = spec.ring[13]
 const angle = Math.atan2(b[1] - a[1], b[0] - a[0])
@@ -34,7 +29,7 @@ test('3026581 dispatches a bounded mesh on the nominated ground part', () => {
 })
 
 test('Armory: the nested east buffer has no second illustrated gatehouse', () => {
-  const data = decode(gunzipSync(readFileSync(new URL('../public/harbor/14-4825-6163.gz', import.meta.url))))
+  const data = loadHouseTile('4825-6163')
   const east = [...features(data.building)].find(f => f.id === 2418119690)
   const matchEast = studiesFor('4825,6163')
   const clip = east.loadGeometry().filter(r => matchEast(east,[r],spec.bin))

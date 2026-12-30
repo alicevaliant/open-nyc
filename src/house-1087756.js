@@ -1,14 +1,11 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const stone = 0xd0baa4, high = 0xeadaca, trim = 0xdac8b5, shadow = 0x937863
 const slate = 0x466c65, copper = 0x478c83, iron = 0x212734, glass = 0x455b72
 const deck = 74.13, eaves = 79
-
-function panel(f,l,y,r,h,z,color,kind=0) {
-  f.face([[l,y,z],[r,y,z],[r,h,z],[l,h,z]],color,kind)
-}
 
 // Shoulder terrace follows the re-entrant wall. A much taller hip sits over
 // Nassau, its ridge almost parallel to the street. See the four plane fits.

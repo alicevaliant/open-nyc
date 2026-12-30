@@ -1,18 +1,13 @@
 import earcut from 'earcut'
-import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
 import { panel } from './kit/panel.js'
+import { frontPlan } from './kit/plan.js'
 
 const stone = 0xead7b4, pale = 0xffecc8, relief = 0xd1b891, shade = 0x9c8263
 const bronze = 0x473626, gold = 0xbc9256, dark = 0x2f2622, pane = 0x364049
 
 function mass(f, ring, fit) {
-  const [a, b] = ring, u = (b[0] - a[0]) * TILE / 4096 / f.length
-  const v = (b[1] - a[1]) * TILE / 4096 / f.length
-  const local = ring.map(([x, z]) => [
-    ((x - a[0]) * u + (z - a[1]) * v) * TILE / 4096,
-    ((z - a[1]) * u - (x - a[0]) * v) * TILE / 4096,
-  ])
+  const local = frontPlan(ring)
   const at = (i, j, d) => {
     const [x, z] = local[i], [X, Z] = local[j]
     return [x + (X - x) * (-d - z) / (Z - z), -d]

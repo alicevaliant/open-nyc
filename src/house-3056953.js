@@ -1,6 +1,7 @@
 import earcut from 'earcut'
-import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { frontPlan } from './kit/plan.js'
+import { panel } from './kit/panel.js'
 
 // Putnam Avenue: all lengths from the left street corner. The ground
 // entrance is set back behind the turret, not at the tip of the map ring.
@@ -8,18 +9,9 @@ const wall = 0x987565, ashlar = 0x89685b, stone = 0xb09380, reveal = 0x503931
 const coping = 0xc0a897, gold = 0xc6944b, oak = 0x73482f, bronze = 0x966021
 const iron = 0x312e30, slate = 0x565154, glass = 0x475767, sky = 0x657584
 
-function rect({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
-
 function shell(f, ring) {
   const { face, box } = f
-  const [[x0, z0], [x1, z1]] = ring
-  const u = (x1 - x0) * TILE / 4096 / f.length, v = (z1 - z0) * TILE / 4096 / f.length
-  const points = ring.map(([x, z]) => [
-    ((x - x0) * u + (z - z0) * v) * TILE / 4096,
-    ((z - z0) * u - (x - x0) * v) * TILE / 4096,
-  ])
+  const points = frontPlan(ring)
   const join = (i, j) => {
     const [a, b] = points[i], [c, d] = points[j]
     const t = (-15.35 - b) / (d - b)
@@ -41,7 +33,7 @@ function shell(f, ring) {
   // triangulation would pull the roof down by two metres midway back.
   part([[0, 0], [6.47, 0], [6.47, -3.1], [13.19, -3.1], right, left],
     z => 16.84 + 0.035 * Math.min(-4, z), true)
-  rect(f, 6.47, -1, 13.31, 13.71, -1.61, wall)
+  panel(f, 6.47, -1, 13.31, 13.71, -1.61, wall)
   face([[13.31, -1, -1.61], [13.19, -1, -3.1], [13.19, 17.94, -3.1], [13.31, 13.71, -1.61]], ashlar)
   part([left, right, ...points.slice(6)], () => 9.65, false)
 
@@ -92,10 +84,10 @@ function turret({ face }) {
   const window = { face(points, color, kind) {
     face(points.map(([x, y, z]) => point(x / 1.27 - 0.18, z + 1.27, y - 0.61)), color, kind)
   } }
-  rect(window, -0.43, 14.7, 0.43, 15.94, 0.104, reveal)
-  rect(window, -0.31, 14.7, 0.31, 15.94, 0.126, glass, 9.375)
+  panel(window, -0.43, 14.7, 0.43, 15.94, 0.104, reveal)
+  panel(window, -0.31, 14.7, 0.31, 15.94, 0.126, glass, 9.375)
   arch(window, 0, 15.94, 0.31, 0.38, 0.126, 0.13, reveal, glass)
-  rect(window, -0.04, 14.7, 0.04, 16.23, 0.162, gold)
+  panel(window, -0.04, 14.7, 0.04, 16.23, 0.162, gold)
 }
 
 // Arch spring and intrados are independent of the thickness of the molding.
@@ -113,7 +105,7 @@ function arch(f, x, y, r, rise, z, w, color, fill, kind = 9.375) {
 
 function opening(f, x, r, z, door = false) {
   const { box } = f, b = door ? 1.57 : 2.12
-  rect(f, x - r, b, x + r, 3.92, z + 0.048, reveal)
+  panel(f, x - r, b, x + r, 3.92, z + 0.048, reveal)
   arch(f, x, 3.92, r, r * 0.93, z + 0.043, 0.074, bronze, door ? iron : sky, door ? 0 : 9.375)
   arch(f, x, 3.92, r + 0.074, r * 0.93 + 0.074, z + 0.081, 0.11, gold)
   arch(f, x, 3.92, r + 0.18, r * 0.93 + 0.18, z + 0.123, 0.071, bronze)
@@ -126,21 +118,21 @@ function opening(f, x, r, z, door = false) {
   if (door) {
     for (const s of [-1, 1]) {
       const t = x + s * r * 0.475
-      rect(f, t - 0.39, b, t + 0.39, 3.75, z + 0.06, oak)
+      panel(f, t - 0.39, b, t + 0.39, 3.75, z + 0.06, oak)
       for (let i = -1; i <= 1; i++) {
         const k = t + i * 0.245
-        rect(f, k - 0.09, 2.03, k + 0.09, 3.25, z + 0.081, ashlar)
-        rect(f, k - 0.045, 3.47, k + 0.045, 3.58, z + 0.091, coping)
+        panel(f, k - 0.09, 2.03, k + 0.09, 3.25, z + 0.081, ashlar)
+        panel(f, k - 0.045, 3.47, k + 0.045, 3.58, z + 0.091, coping)
       }
     }
     for (let i = 1; i < 4; i++) arch(f, x, 3.92, 0.23 * i, 0.22 * i, z + 0.08, 0.024, stone)
   } else {
     for (let i = 0; i < 3; i++) {
       const l = x - r + 2 * i * r / 3
-      rect(f, l + 0.076, b + 0.09, l + 2 * r / 3 - 0.076, 3.84, z + 0.073, glass, 9.375)
+      panel(f, l + 0.076, b + 0.09, l + 2 * r / 3 - 0.076, 3.84, z + 0.073, glass, 9.375)
       if (i > 0) box(l - 0.039, b, z + 0.022, l + 0.039, 3.91, z + 0.139, gold)
     }
-    for (const t of [x - 0.45 * r, x + 0.45 * r]) rect(f, t - 0.029, 3.91, t + 0.029, 3.92 + r * 0.818, z + 0.083, oak)
+    for (const t of [x - 0.45 * r, x + 0.45 * r]) panel(f, t - 0.029, 3.91, t + 0.029, 3.92 + r * 0.818, z + 0.083, oak)
     box(x - r - 0.11, b - 0.123, z, x + r + 0.11, b, z + 0.235, stone)
   }
   box(x - r - 0.04, 3.85, z, x + r + 0.04, 3.952, z + 0.146, oak)
@@ -148,13 +140,13 @@ function opening(f, x, r, z, door = false) {
 
 function sash(f, x, b, w, h, z, transom = true) {
   const l = x - w / 2, r = x + w / 2, head = b + h
-  rect(f, l, b, r, head, z + 0.024, reveal)
-  rect(f, l + 0.076, b + 0.074, r - 0.076, head - 0.08, z + 0.05, oak)
-  rect(f, l + 0.135, b + 0.101, r - 0.135, head - 0.14, z + 0.071, glass, 9.375)
+  panel(f, l, b, r, head, z + 0.024, reveal)
+  panel(f, l + 0.076, b + 0.074, r - 0.076, head - 0.08, z + 0.05, oak)
+  panel(f, l + 0.135, b + 0.101, r - 0.135, head - 0.14, z + 0.071, glass, 9.375)
   if (transom) {
-    rect(f, l + 0.138, head - 0.55, r - 0.138, head - 0.14, z + 0.085, 0x464040, 9.375)
-    rect(f, l, head - 0.642, r, head - 0.55, z + 0.12, stone)
-    rect(f, l + 0.115, b + 0.77, r - 0.115, b + 0.829, z + 0.097, oak)
+    panel(f, l + 0.138, head - 0.55, r - 0.138, head - 0.14, z + 0.085, 0x464040, 9.375)
+    panel(f, l, head - 0.642, r, head - 0.55, z + 0.12, stone)
+    panel(f, l + 0.115, b + 0.77, r - 0.115, b + 0.829, z + 0.097, oak)
   }
 }
 
@@ -175,7 +167,7 @@ function bow(f) {
     const facet = { face(points, ...args) {
       f.face(points.map(([u, y, t]) => [u, y, z + slope * (u - a) + t]), ...args)
     } }
-    rect(facet, a, 6.14, b, 13.79, 0.012, wall)
+    panel(facet, a, 6.14, b, 13.79, 0.012, wall)
     for (const y of [6.61, 10.52]) {
       const mid = (a + b) / 2
       if (i === 1) {
@@ -184,8 +176,8 @@ function bow(f) {
       } else sash(facet, mid, y, 0.91, 2.46, 0.013)
     }
     for (const h of [6.16, 6.5, 9.49, 10.39, 13.21, 13.76]) {
-      rect(facet, a, h - 0.092, b, h + 0.032, 0.099, stone)
-      rect(facet, a, h - 0.145, b, h - 0.092, 0.074, reveal)
+      panel(facet, a, h - 0.092, b, h + 0.032, 0.099, stone)
+      panel(facet, a, h - 0.145, b, h - 0.092, 0.074, reveal)
       f.face([[a, h + 0.032, z + 0.099], [b, h + 0.032, d + 0.099],
         [b, h + 0.032, 0], [a, h + 0.032, 0]], coping)
     }
@@ -239,13 +231,13 @@ function steps(f) {
 function elevation(f) {
   const { box } = f
   for (const [l, r, z] of [[0, 6.47, 0], [6.47, 13.31, -1.61]]) {
-    rect(f, l, -0.61, r, 6.03, z + 0.014, ashlar)
+    panel(f, l, -0.61, r, 6.03, z + 0.014, ashlar)
     const tones = [0x926e5d, 0x886354, 0x956f5e, 0x906a5b]
     for (let i = 0; i < 14; i++) {
       const y = 0.22 + i * 0.411
       for (let j = 0; j < 6; j++) {
         const a = l + 1.34 * j - 0.67 * (i % 2)
-        if (a < r) rect(f, Math.max(l, a), y, Math.min(r, a + 1.326), y + 0.377,
+        if (a < r) panel(f, Math.max(l, a), y, Math.min(r, a + 1.326), y + 0.377,
           z + 0.032, tones[(i * 3 + j) % tones.length])
       }
     }
@@ -262,13 +254,13 @@ function elevation(f) {
   arch(f, 11.77, 0.18, 0.865, 0.68, -1.54, 0.149, stone, iron, 0)
   for (let i = -4; i <= 4; i++) {
     const x = 11.77 + i * 0.169
-    rect(f, x, 0.18, x + 0.027, 0.79 - i * i * 0.016, -1.51, slate)
+    panel(f, x, 0.18, x + 0.027, 0.79 - i * i * 0.016, -1.51, slate)
   }
   for (let i = 0; i < 4; i++) sash(f, 8.25 + i * 1.028, 6.9, 0.957, 2.23, -1.61)
   box(7.67, 9.12, -1.62, 11.96, 9.42, -1.42, stone)
-  rect(f, 10.53, 10.03, 11.79, 11.32, -1.56, glass, 9.375)
+  panel(f, 10.53, 10.03, 11.79, 11.32, -1.56, glass, 9.375)
   arch(f, 11.16, 11.32, 0.63, 0.71, -1.56, 0.176, ashlar, glass)
-  rect(f, 10.53, 10.76, 11.79, 10.83, -1.51, oak)
+  panel(f, 10.53, 10.76, 11.79, 10.83, -1.51, oak)
   box(7.6, 9.91, -1.66, 13.29, 10.04, -1.48, coping)
   bow(f)
   gables(f)

@@ -1,17 +1,15 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { assertTriangleAreas } from '../support/house-mesh.js'
-import { readFileSync } from 'node:fs'
-import { gunzipSync } from 'node:zlib'
+import { loadHouseTile, assertTriangleAreas } from '../support/house-mesh.js'
 import { classifyRings } from '@mapbox/vector-tile'
 import { Ray, Vector3 } from 'three'
-import { Batch, decode, features } from '../src/tiles.js'
+import { Batch, features } from '../src/tiles.js'
 import { studiesFor } from '../src/study.js'
 import { TILE } from '../src/geo.js'
 import spec from '../surveys/3335867.json' with { type: 'json' }
 
 const [tx, ty] = spec.tile
-const tile = decode(gunzipSync(readFileSync(new URL(`../public/harbor/14-${tx}-${ty}.gz`, import.meta.url))))
+const tile = loadHouseTile(`${tx}-${ty}`)
 const part = [...features(tile.building)].find(f => f.id === spec.feature)
 const study = studiesFor(spec.tile.join(','))
 const matches = classifyRings(part.loadGeometry()).filter(r => study(part, r, spec.bin))

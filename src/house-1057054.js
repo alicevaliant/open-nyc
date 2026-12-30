@@ -1,14 +1,11 @@
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0xb87e58, dark = 0x804c38, warm = 0xca9870, lintel = 0x8d674e
 const stone = 0xe6decd, shade = 0xb9b1a3, iron = 0x2a272a
 const bays = [3.74, 6.43, 8.26, 10.09, 12.74, 15.43, 17.26, 19.96, 22.74, 24.56, 26.43, 29.22]
 const sills = [1.35, 4.43, 7.65, 10.87, 14, 17.17, 20.35, 23.48, 26.65, 29.78, 32.91, 36.13]
-
-function pane({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function recess(f, l, y, r, h, door, light) {
   const z = door ? -0.5 : -0.19
@@ -17,18 +14,18 @@ function recess(f, l, y, r, h, door, light) {
     const a = corners[i], b = corners[(i + 1) % 4]
     f.face([[...a, 0], [...b, 0], [...b, z], [...a, z]], dark, 0, [1, 0.76, 0.51, 0.84][i])
   }
-  pane(f, l, y, r, h, z, iron)
+  panel(f, l, y, r, h, z, iron)
   if (door) {
     for (const a of [l + 0.1, (l + r) / 2 + 0.05]) {
-      pane(f, a, 0.47, a + 1, 2.36, z + 0.03, 0x354049, 9.375)
+      panel(f, a, 0.47, a + 1, 2.36, z + 0.03, 0x354049, 9.375)
       f.box(a + 0.46, 1, z + 0.04, a + 0.5, 1.46, z + 0.11, 0xc49861)
     }
-    pane(f, l + 0.1, 2.5, r - 0.1, h - 0.09, z + 0.03, 0x59616a, 9.375)
+    panel(f, l + 0.1, 2.5, r - 0.1, h - 0.09, z + 0.03, 0x59616a, 9.375)
     return
   }
   const mid = y + 0.97
-  pane(f, l + 0.065, y + 0.08, r - 0.065, mid, z + 0.022, light ? 0x717c83 : 0x49545d, 9.375)
-  pane(f, l + 0.065, mid + 0.065, r - 0.065, h - 0.09, z + 0.04, light ? 0x93a4ae : 0x66747f, 9.375)
+  panel(f, l + 0.065, y + 0.08, r - 0.065, mid, z + 0.022, light ? 0x717c83 : 0x49545d, 9.375)
+  panel(f, l + 0.065, mid + 0.065, r - 0.065, h - 0.09, z + 0.04, light ? 0x93a4ae : 0x66747f, 9.375)
   f.box(l - 0.065, y - 0.1, -0.025, r + 0.065, y, 0.116, lintel)
 }
 
@@ -39,24 +36,24 @@ function front(f) {
     const head = sill + 1.94
     let x = 0
     // The entry occupies the middle pair and begins at sidewalk level.
-    if (i) pane(f, 0, last, w, sill, 0, brick)
+    if (i) panel(f, 0, last, w, sill, 0, brick)
     for (const [j, axis] of bays.entries()) {
       if (!i && j === 6) continue
       const door = !i && j === 5
       const l = door ? 15.14 : axis - 0.59, r = door ? 17.55 : axis + 0.59
-      pane(f, x, i ? sill : last, l, head, 0, brick)
-      if (!i) pane(f, l, last, r, door ? 0 : sill, 0, brick)
+      panel(f, x, i ? sill : last, l, head, 0, brick)
+      if (!i) panel(f, l, last, r, door ? 0 : sill, 0, brick)
       recess(f, l, door ? 0 : sill, r, head, door, i > 5)
       x = r
     }
-    pane(f, x, i ? sill : last, w, head, 0, brick)
+    panel(f, x, i ? sill : last, w, head, 0, brick)
     if (i > 2 && i < 11) {
       box(2.08, head + 0.11, -0.02, w - 2.08, head + 0.18, 0.054, warm)
-      pane(f, 2.08, head + 0.19, w - 2.08, head + 0.25, 0.018, dark)
+      panel(f, 2.08, head + 0.19, w - 2.08, head + 0.25, 0.018, dark)
     }
     last = head
   }
-  pane(f, 0, last, w, 39.89, 0, brick)
+  panel(f, 0, last, w, 39.89, 0, brick)
   box(0, 0, -0.02, 14.33, 0.45, 0.13, stone)
   box(18.38, 0, -0.02, w, 0.45, 0.13, stone)
   for (const start of [0, w - 2.02]) {
@@ -143,12 +140,12 @@ function crest(f, top) {
   box(10.5, 39.89, -0.39, 21.85, 42.45, 0.061, brick)
   box(10.5, 42.45, -0.42, 21.85, 42.63, 0.18, warm)
   for (const x of [11.72, 19.97]) {
-    pane(f, x, 39.53, x + 0.96, 41.92, 0.091, iron)
-    pane(f, x + 0.09, 39.71, x + 0.87, 41.85, 0.104, 0x768996, 9.375)
+    panel(f, x, 39.53, x + 0.96, 41.92, 0.091, iron)
+    panel(f, x + 0.09, 39.71, x + 0.87, 41.85, 0.104, 0x768996, 9.375)
   }
   const spring = 40.88
   const arc = (i, r, z) => [c - r * Math.cos(i * Math.PI / 20), spring + r * Math.sin(i * Math.PI / 20), z]
-  pane(f, c - 1.78, 39.43, c + 1.78, spring, 0.165, 0x6b8597, 9.375)
+  panel(f, c - 1.78, 39.43, c + 1.78, spring, 0.165, 0x6b8597, 9.375)
   for (let i = 0; i < 20; i++) {
     const j = i + 1
     face([[c, spring, 0.165], arc(i, 1.78, 0.165), arc(j, 1.78, 0.165)], 0x6b8597, 9.375)
@@ -161,7 +158,7 @@ function crest(f, top) {
   for (const r of [-0.99, 0.99]) box(c + r - 0.044, 39.43, 0.16, c + r + 0.044, 42.34, 0.23, iron)
   box(21.72, 39.58, -0.12, w, top, 0.02, 0x4e5b58)
   for (let x = 22; x < w; x += 1.03) {
-    if (x < w - 1) pane(f, x + 0.07, 39.9, x + 0.97, top - 0.26, 0.05, 0x557376, 9.375)
+    if (x < w - 1) panel(f, x + 0.07, 39.9, x + 0.97, top - 0.26, 0.05, 0x557376, 9.375)
     box(x, 39.46, -0.1, x + 0.046, top + 0.81, 0.09, iron)
   }
   box(21.9, top + 0.77, -0.1, w, top + 0.83, 0.09, iron)
@@ -172,13 +169,13 @@ function escape(f) {
   const { box, face } = f
   for (let i = 0; i < sills.length; i++) {
     const y = sills[i]
-    for (const l of [0.84, 3.31, 6.74]) pane(f, l, y, l + (l < 1 ? 0.45 : 1.02), y + 1.92, 0.055, 0x383a40, 9.375)
+    for (const l of [0.84, 3.31, 6.74]) panel(f, l, y, l + (l < 1 ? 0.45 : 1.02), y + 1.92, 0.055, 0x383a40, 9.375)
     const bottom = y - 1.2, h = (sills[i + 1] ?? 39.45) - 1.2
     box(2.56, h - 0.14, -0.05, 8.26, h, 1.36, iron)
     box(2.56, h + 0.83, 1.25, 8.26, h + 0.9, 1.36, iron)
     for (let j = 0; j <= 12; j++) {
       const x = 2.59 + j * 0.464
-      pane(f, x, h, x + 0.046, h + 0.85, 1.33, iron)
+      panel(f, x, h, x + 0.046, h + 0.85, 1.33, iron)
     }
     for (const x of [2.59, 8.18]) box(x, h + 0.83, -0.03, x + 0.055, h + 0.9, 1.34, iron)
     for (const z of [0.35, 1.14]) {

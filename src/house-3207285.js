@@ -1,12 +1,9 @@
 import { rowFrame } from './row-frame.js'
 import { lettering } from './lettering.js'
+import { panel } from './kit/panel.js'
 
 const siding = 0xeae8d9, white = 0xfffae9, trim = 0xd5d3bd, blue = 0x6f979e,
   shadow = 0x434144, cedar = 0x96664a, brick = 0xa65c42
-
-function panel({ face }, l, y, r, h, z, color, kind = 0, light = 1) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind, light)
-}
 
 // The shutters flank the long windows only. Short, slightly offset lights
 // almost touch the soffit. The right-hand entry has a single dark transom.

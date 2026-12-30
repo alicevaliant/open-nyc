@@ -1,5 +1,5 @@
 import { rowFrame } from './row-frame.js'
-import { TILE } from './geo.js'
+import { depthPlan } from './kit/plan.js'
 
 const stone = 0xc6a99a, shadow = 0x977868, ledge = 0xd6bbae, joint = 0x825f50
 const iron = 0x28262c, sash = 0x44383b, pane = 0x627284, oak = 0x5d3021, brass = 0xe1b669
@@ -223,9 +223,7 @@ function plate({ face }, corners, height, start = 0) {
 }
 
 function roofs(f, ring) {
-  const [a, b] = ring, scale = (TILE / 4096) ** 2 / f.length
-  const u = (b[0] - a[0]) * scale, v = (b[1] - a[1]) * scale
-  const p = ring.map(([x, z]) => [(x - a[0]) * u + (z - a[1]) * v, (x - a[0]) * v - (z - a[1]) * u])
+  const p = depthPlan(ring)
   const at = ([x, z], [s, t], d) => [x + (d - z) * (s - x) / (t - z), d]
   const right = d => at(p[1], p[2], d), left = d => at(p[6], p[5], d)
   const notch = right(p[6][1]), rear = left(p[2][1])

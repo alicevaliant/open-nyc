@@ -1,15 +1,10 @@
-import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
 import { archHead } from './kit/arches.js'
 import { panel } from './kit/panel.js'
+import { frontPlan } from './kit/plan.js'
 
 function local({ length }, ring) {
-  const [a, b] = ring, unit = TILE / 4096
-  const u = (b[0] - a[0]) * unit / length, v = (b[1] - a[1]) * unit / length
-  return ring.map(([x, z]) => {
-    const dx = (x - a[0]) * unit, dz = (z - a[1]) * unit
-    return [dx * u + dz * v, dz * u - dx * v]
-  })
+  return frontPlan(ring)
 }
 
 const brick = 0xb78b71, buff = 0xe5cdad, stone = 0xe9dbbf, reveal = 0x886449

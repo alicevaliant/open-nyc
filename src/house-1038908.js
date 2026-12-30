@@ -1,5 +1,6 @@
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // Japan Society, East 47th Street. The dark side walls stand forward of
 // the grilles and glazing. Local +x follows the street east, +z faces out.
@@ -66,18 +67,14 @@ function shell({ face, box, length: w }, ring, fit) {
   }
 }
 
-function pane({ face }, l, b, r, t, z, tint, kind = 0) {
-  face([[l, b, z], [r, b, z], [r, t, z], [l, t, z]], tint, kind)
-}
-
 function lobby(f) {
   const { box, face, length: w } = f
   box(0.13, -1.4, -2.41, w - 0.13, 0.028, -0.02, 0x787473)
-  pane(f, 0.13, 0.025, w - 0.13, 2.151, -1.62, 0x252327)
+  panel(f, 0.13, 0.025, w - 0.13, 2.151, -1.62, 0x252327)
   // The offset door is visible under the overhang, not between the two
   // street banners. Carry the darker entrance glazing to either side.
   for (const [l, r] of [[3.6, 4.75], [4.75, 5.675], [5.675, 6.6], [6.6, 7.71]]) {
-    pane(f, l, 0.029, r, 2.01, -1.151, 0x364244, 9.375)
+    panel(f, l, 0.029, r, 2.01, -1.151, 0x364244, 9.375)
     box(l - 0.032, 0.028, -1.167, l + 0.032, 2.15, -1.088, iron)
     box(l, 0.028, -1.168, r, 0.171, -1.086, iron)
     box(l, 0.963, -1.168, r, 1.026, -1.083, iron)
@@ -89,7 +86,7 @@ function lobby(f) {
     for (const y of [0.8, 1.154]) box(x - 0.021, y, -1.156, x + 0.021, y + 0.034, -1.031, alloy)
   }
   for (const [l, r, n] of [[0.18, 3.6, 20], [7.71, w - 0.18, 138]]) {
-    pane(f, l, 0.025, r, 2.15, -1.1, iron)
+    panel(f, l, 0.025, r, 2.15, -1.1, iron)
     for (const x of [l, r]) box(x - 0.052, 0.02, -1.624, x + 0.052, 2.15, -0.347, rib)
     for (let i = 1; i < n; i++) {
       const x = l + i * (r - l) / n
@@ -113,7 +110,7 @@ function facade(f, pitch) {
   // successive layers keep the shadow gap visible when looking up.
   for (const [b, t, z, tint] of [[3.57, 5.76, -1.19, 0x3d544e], [6.84, 9.66, -1.36, 0x64707a],
     [10.74, 13.46, -1.36, 0x667481], [14.36, 17.96, -2.34, 0xadb9c2]]) {
-    pane(f, 0.13, b, w - 0.13, t, z, tint, 9.375)
+    panel(f, 0.13, b, w - 0.13, t, z, tint, 9.375)
     for (let i = 1; i < 24; i++) {
       const x = 0.08 + i * pitch
       box(x - 0.043, b, z - 0.012, x + 0.043, t, z + 0.073, b > 14 ? reveal : iron)
@@ -132,11 +129,11 @@ function facade(f, pitch) {
       const a = 0.169 + i * (w - 0.338) / 12, l = a + 0.03, r = a + (w - 0.338) / 12 - 0.03
       for (let j = 0; j < 14; j++) {
         const y = b + 0.117 + j * (t - b - 0.363) / 14
-        pane(f, l, y, r, y + 0.082, -0.484, j % 3 === 2 ? reveal : 0x79797c)
+        panel(f, l, y, r, y + 0.082, -0.484, j % 3 === 2 ? reveal : 0x79797c)
       }
       for (let j = 1; j < 16; j++) {
         const x = l + j * (r - l) / 16
-        pane(f, x - 0.027, b + 0.102, x + 0.027, t - 0.241, -0.473, rib)
+        panel(f, x - 0.027, b + 0.102, x + 0.027, t - 0.241, -0.473, rib)
       }
     }
   }
@@ -148,7 +145,7 @@ function facade(f, pitch) {
     if (t < 8) box(0.14, t + 0.103, -0.565, w - 0.14, 7.02, -0.015, alloy)
     for (let i = 1; i < 12; i++) {
       const x = 0.08 + i * pitch * 2
-      pane(f, x - 0.013, b + 0.056, x + 0.013, t - 0.109, 0.003, reveal)
+      panel(f, x - 0.013, b + 0.056, x + 0.013, t - 0.109, 0.003, reveal)
     }
   }
 }

@@ -1,14 +1,11 @@
 import { rowFrame } from './row-frame.js'
 import { TILE } from './geo.js'
 import { wallPlan } from './facades.js'
+import { panel } from './kit/panel.js'
 
 const wall = 0xd3cbb8, trim = 0xece1cf, sand = 0xc2b49d, shadow = 0x756e65
 const glass = 0x394853, pane = 0x495867, sash = 0x333235, roof = 0x867e74
 const grade = -0.68
-
-function panel({ face }, l,y,r,h,z,color,kind=0) {
-  face([[l,y,z],[r,y,z],[r,h,z],[l,h,z]],color,kind)
-}
 
 function light(f,x,y,w,h,pair=true,z=0.02) {
   const a=x-w/2,b=x+w/2

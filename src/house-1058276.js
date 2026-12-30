@@ -1,5 +1,6 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // Local plan coordinates are [x, depth], depth positive behind the Lenox wall.
 function slab({ face }, plan, y, top, color) {
@@ -40,16 +41,12 @@ function masses(f) {
 const brick = 0x98472f, course = 0x80341f, roof = 0x625d59, metal = 0x655e54
 const sash = 0x27282a, stone = 0xc4b896, glass = 0x58717a, pale = 0xacc4bf
 
-function pane({ face }, x, y, r, h, z, color, kind = 0) {
-  face([[x, y, z], [r, y, z], [r, h, z], [x, h, z]], color, kind)
-}
-
 function ribbon(f, l, y, r, h, count, rows, tint, z) {
   const { box } = f
   const dx = (r - l) / count, dy = (h - y) / rows
   for (let i = 0; i < count; i++) {
     const a = l + i * dx
-    pane(f, a, y, a+dx, h, z, tint, i % 3 ? 9.25 : 9.375)
+    panel(f, a, y, a+dx, h, z, tint, i % 3 ? 9.25 : 9.375)
   }
   for (let i = 0; i <= count; i++) {
     const x = l + i * dx
@@ -72,7 +69,7 @@ function upper(f) {
     box(x - 0.36, 13.30, 0.14, x + 0.36, 18.08, 0.186, sash)
     for (let j = 0; j < 16; j++) {
       const y = 13.36 + 0.292 * j
-      for (const a of [x - 0.299, x + 0.013]) pane(f, a, y, a + 0.285, y + 0.272, 0.202, pale, 9.25)
+      for (const a of [x - 0.299, x + 0.013]) panel(f, a, y, a + 0.285, y + 0.272, 0.202, pale, 9.25)
     }
     for (const a of [x - 0.352, x + 0.302]) box(a, 13.27, 0.163, a + 0.05, 18.09, 0.249, course)
   }
@@ -95,7 +92,7 @@ function lower(f) {
   for (const y of [0.69, 4.48]) {
     const h = y === 0.69 ? 3.51 : 6.27
     box(53.26, y, -0.54, 54.93, h, -0.294, sash)
-    pane(f, 53.38, y + 0.1, 54.79, h - 0.09, -0.278, glass, 9.375)
+    panel(f, 53.38, y + 0.1, 54.79, h - 0.09, -0.278, glass, 9.375)
   }
 }
 
@@ -107,7 +104,7 @@ function entry(f) {
   for (let i = 0; i < 24; i++) {
     const x = 1.9 + i * 0.977
     const y = i < 20 ? 3.5 : 6.29
-    pane(f, x, y, x + 0.978, 8.51, 0.121, pale, 9.25)
+    panel(f, x, y, x + 0.978, 8.51, 0.121, pale, 9.25)
     box(x - 0.033, y, 0.087, x + 0.033, 8.49, 0.177, stone)
   }
   box(1.87, 8.48, -0.39, 25.37, 8.6, 0.236, stone)
@@ -136,8 +133,8 @@ function ends(f) {
   // Vertical glazed joint at the near tower and the striped stair enclosure.
   f.box(53.89, 6.24, -0.76, 54.96, 19.03, 0.055, stone)
   for (const [y, h] of [[9.03, 12.05], [13.31, 18.09]]) {
-    pane(f, 53.93, y, 54.86, h, 0.072, glass, 9.375)
-    for (let t = y; t < h; t += 0.29) pane(f, 53.94, t, 54.85, t + 0.026, 0.082, sash)
+    panel(f, 53.93, y, 54.86, h, 0.072, glass, 9.375)
+    for (let t = y; t < h; t += 0.29) panel(f, 53.94, t, 54.85, t + 0.026, 0.082, sash)
   }
   f.box(53.9, -0.63, -0.56, 54.94, 0.66, -0.016, sash)
   f.box(54.91, -0.63, -8.25, 56.73, 19.01, -6.24, 0x987052)

@@ -1,5 +1,6 @@
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // The separately mapped bell tower is not part of this mesh.
 function nave({ face }, ring, { ridge, peak, slope }) {
@@ -41,10 +42,6 @@ const stone = 0x968f85, side = 0x88817a, slate = 0x59595a
 const brown = 0x594338, edge = 0x705449, dark = 0x292326
 const wood = 0x49332c, iron = 0x352e2b, glass = 0x303638
 
-function plane({ face }, l, bottom, r, top, z, color, kind = 0) {
-  face([[l, bottom, z], [r, bottom, z], [r, top, z], [l, top, z]], color, kind)
-}
-
 // Cut rectangular reveals first, then fill above each pointed head.
 function masonry(f, top, cuts, color, center = []) {
   const levels = [...new Set([-0.65, top, ...cuts.flatMap(({ y, h }) => [y, h])])].sort((a, b) => a - b)
@@ -54,9 +51,9 @@ function masonry(f, top, cuts, color, center = []) {
     ends.sort((a, b) => a - b)
     for (let j = 0; j < ends.length; j += 2) {
       const l = ends[j], r = ends[j + 1]
-      plane(f, l, low, r, high, 0, color)
+      panel(f, l, low, r, high, 0, color)
       for (let n = Math.floor(low / 0.23) + 1; n * 0.23 < high - 0.012; n++) {
-        plane(f, l, n * 0.23, r, n * 0.23 + 0.021, 0.022, 0x80776e)
+        panel(f, l, n * 0.23, r, n * 0.23 + 0.021, 0.022, 0x80776e)
       }
     }
   }
@@ -64,7 +61,7 @@ function masonry(f, top, cuts, color, center = []) {
 
 function lancet(f, { x, y, h, r, spring, entry }, color) {
   const { face, box } = f
-  plane(f, x - r, y, x + r, h, -0.23, entry ? wood : glass, entry ? 0 : 9.375)
+  panel(f, x - r, y, x + r, h, -0.23, entry ? wood : glass, entry ? 0 : 9.375)
   box(x - r - 0.29, y - 0.16, -0.24, x + r + 0.29, y, 0.16, brown)
   function arch(cx, radius, base, rise, width, z, surround) {
     for (const s of [-1, 1]) {
@@ -108,7 +105,7 @@ function lancet(f, { x, y, h, r, spring, entry }, color) {
     const u = x + i * r / 4, w = i === 0 ? 0.055 : 0.016
     box(u - w, y, -0.24, u + w, cross, -0.11, iron)
   }
-  for (let t = y + 0.8; t < cross; t += 0.8) plane(f, x - r, t, x + r, t + 0.033, -0.17, dark)
+  for (let t = y + 0.8; t < cross; t += 0.8) panel(f, x - r, t, x + r, t + 0.033, -0.17, dark)
   if (y < 2) {
     for (const t of [4.46, 5.01]) box(x - r, t, -0.24, x + r, t + 0.09, -0.065, iron)
   }

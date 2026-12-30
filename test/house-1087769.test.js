@@ -1,15 +1,13 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
-import { gunzipSync } from 'node:zlib'
+import { loadHouseTile } from '../support/house-mesh.js'
 import { Ray, Vector3 } from 'three'
 import { TILE, unlisted } from '../src/geo.js'
-import { Batch, decode, features } from '../src/tiles.js'
+import { Batch, features } from '../src/tiles.js'
 import { studiesFor } from '../src/study.js'
 import spec from '../surveys/1087769.json' with { type: 'json' }
 
-const url = new URL('../public/harbor/14-4824-6158.gz', import.meta.url)
-const tile = decode(gunzipSync(readFileSync(url)))
+const tile = loadHouseTile('4824-6158')
 const match = studiesFor('4824,6158')
 const batch = new Batch()
 const ids = []

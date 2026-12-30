@@ -1,7 +1,7 @@
 import earcut from 'earcut'
-import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
 import { panel } from './kit/panel.js'
+import { frontPlan } from './kit/plan.js'
 
 const brick = 0x765046, stone = 0xd3c4ae, pale = 0xe4d7c2, shadow = 0x553933
 const metal = 0x373536, pane = 0x35465a, base = 0xc6b59f
@@ -20,9 +20,7 @@ function cap({ face }, x, d, base, radius, apex, slope) {
 
 function envelope(frame, ring) {
   const { face, length, box } = frame
-  const [a, b] = ring, scale = (TILE / 4096) ** 2 / length
-  const u = (b[0] - a[0]) * scale, v = (b[1] - a[1]) * scale
-  const plan = ring.map(([x, z]) => [(x - a[0]) * u + (z - a[1]) * v, (z - a[1]) * u - (x - a[0]) * v])
+  const plan = frontPlan(ring)
   const top = plan.map(([x, z]) => [x, 43.83, z]), tris = earcut(plan.flat())
   for (let i = 0; i < tris.length; i += 3) face(tris.slice(i, i + 3).map(j => top[j]), 0x827e78, 5)
   // Keep both open courts. The avenue wall is built around the lights below.

@@ -1,4 +1,5 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const stone = 0xaa7768, pier = 0xb3806d, trim = 0x724d44, shade = 0x483839,
   sill = 0x675554, slate = 0x514d4f, bead = 0xbe9876, glass = 0x404355
@@ -64,15 +65,11 @@ function peak({ face }, x, z, half, base, top, color) {
   face(p, shade)
 }
 
-function rect({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
-
 // Ribbed surround with dark inner return. The apex and spring are shared
 // across the two halves; keep each curved triangle clear of the wall.
 function arch(f, x, y, top, r, color, edge, z, width, kind = 0) {
   const spring = top - 1.47 * r
-  rect(f, x - r, y, x + r, spring, z, color, kind)
+  panel(f, x - r, y, x + r, spring, z, color, kind)
   for (const s of [-1, 1]) {
     const trace = (t, w, v) => [x + s * (r + w) * (1 - t ** 2), spring + t * (top - spring + w), v]
     let a = [x + s * r, y, z], b = [x + s * r, y, z + width], c = [x + s * (r + width), y, z + width]
@@ -89,9 +86,9 @@ function arch(f, x, y, top, r, color, edge, z, width, kind = 0) {
 function lancet(f, x, base, top, r) {
   arch(f, x, base, top, r, glass, trim, 0.036, 0.135, 9.375)
   f.box(x - r - 0.16, base - 0.16, -0.02, x + r + 0.16, base, 0.25, sill)
-  for (const s of [-1, 0, 1]) rect(f, x + s * r * 0.5 - 0.027, base, x + s * r * 0.5 + 0.027,
+  for (const s of [-1, 0, 1]) panel(f, x + s * r * 0.5 - 0.027, base, x + s * r * 0.5 + 0.027,
     top - (s ? r : 0.14), 0.07, shade)
-  for (let y = base + 0.73; y < top - r * 1.45; y += 0.73) rect(f, x - r, y, x + r, y + 0.04, 0.08, trim)
+  for (let y = base + 0.73; y < top - r * 1.45; y += 0.73) panel(f, x - r, y, x + r, y + 0.04, 0.08, trim)
 }
 
 function belfry(f) {
@@ -105,7 +102,7 @@ function belfry(f) {
     arch(f, x, 18.57, 23.99, 0.417, 0x261e22, bead, 0.075, 0.063)
     for (let i = 0; i < 28; i++) {
       const y = 18.65 + i * 0.17
-      rect(f, x - 0.409, y, x + 0.409, y + 0.067, 0.11, 0x867063)
+      panel(f, x - 0.409, y, x + 0.409, y + 0.067, 0.11, 0x867063)
     }
   }
   for (let i = -3; i <= 3; i++) arch(f, i * 0.59, 25.62, 26.47, 0.172, shade, trim, 0.036, 0.055)
@@ -125,8 +122,8 @@ function tower(f) {
   for (const x of [0.37, 6.3]) for (const d of [0.45, 6.68]) {
     box(x - 0.59, -0.67, -d - 0.59, x + 0.59, 30.08, -d + 0.59, pier, -1)
     for (let y = 0.5; y < 30; y += 1.1) {
-      rect(f, x - 0.59, y, x + 0.59, y + 0.14, -d + 0.6, 0x916153)
-      rect(elevation(f, x - 0.59, -d, true), -0.59, y, 0.59, y + 0.14, 0.01, 0x956354)
+      panel(f, x - 0.59, y, x + 0.59, y + 0.14, -d + 0.6, 0x916153)
+      panel(elevation(f, x - 0.59, -d, true), -0.59, y, 0.59, y + 0.14, 0.01, 0x956354)
     }
     box(x - 0.63, 29.88, -d - 0.63, x + 0.63, 30.08, -d + 0.63, trim)
     peak(f, x, -d, 0.72, 30.08, 33.42, slate)

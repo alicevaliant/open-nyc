@@ -2,6 +2,7 @@ import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { wallPlan } from './facades.js'
 import { rowFrame } from './row-frame.js'
+import { frontPlan } from './kit/plan.js'
 
 // West 86th Street at Riverside. The entry face and the longer park face have
 // different spacing, but the masonry bands turn the corner at the same heights.
@@ -122,12 +123,7 @@ function street(batch, a, b, fit, north) {
 
 function roof(f, ring, fit) {
   const { face, box, length } = f
-  const [a, b] = ring
-  const u = (b[0] - a[0]) * TILE / 4096 / length, v = (b[1] - a[1]) * TILE / 4096 / length
-  const path = ring.map(([x, z]) => [
-    ((x - a[0]) * u + (z - a[1]) * v) * TILE / 4096,
-    ((z - a[1]) * u - (x - a[0]) * v) * TILE / 4096,
-  ])
+  const path = frontPlan(ring)
   const at = (i, y) => [path[i][0], y, path[i][1]]
   const tris = earcut(path.flat())
   for (let i = 0; i < tris.length; i += 3) {

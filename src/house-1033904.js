@@ -1,6 +1,7 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const cream = 0xe5d9c7, pale = 0xf3e7d5, taupe = 0xb8a897, sand = 0xcfbea8
 const brick = 0xc4ad98, buff = 0xcabbb0, brown = 0x776051, black = 0x372f2f
@@ -9,10 +10,6 @@ const panes = [0x535768, 0x716968, 0x525463, 0x424758, 0x606875, 0x66636a]
 const axes = [2.51, 5.85, 9.49, 13.41, 17.05, 20.39]
 const sills = [1.38, 4.84, 8.12, 11.57, 14.66, 17.71, 20.83, 24.24]
 const heads = [3.53, 6.8, 10.08, 13.43, 16.48, 19.54, 22.61, 25.99]
-
-function panel({ face }, l,y,r,h,z,color,kind=0) {
-  face([[l,y,z],[r,y,z],[r,h,z],[l,h,z]],color,kind)
-}
 
 function key({ face, box }, x, y, z) {
   const point=(s,t,d) => [x+s*(0.128+0.085*t), y+t*0.432, d]

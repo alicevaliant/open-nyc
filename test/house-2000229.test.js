@@ -1,10 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { packHouse, assertTriangleAreas } from '../support/house-mesh.js'
-import { readFileSync } from 'node:fs'
-import { gunzipSync } from 'node:zlib'
+import { loadHouseTile, packHouse, assertTriangleAreas } from '../support/house-mesh.js'
 import { Ray, Vector3 } from 'three'
-import { decode, features } from '../src/tiles.js'
+import { features } from '../src/tiles.js'
 import { TILE } from '../src/geo.js'
 import { draw } from '../src/house-2000229.js'
 import spec from '../surveys/2000229.json' with { type: 'json' }
@@ -41,8 +39,7 @@ function near(value, target, eps = 0.003) {
 test('417 East 136th matches its exact polygon in a shared map feature', () => {
   assert.equal(spec.bin, 2000229)
   assert.deepEqual(spec.tile, [4827, 6154])
-  const path = new URL('../public/harbor/14-4827-6154.gz', import.meta.url)
-  const { building } = decode(gunzipSync(readFileSync(path)))
+  const { building } = loadHouseTile('4827-6154')
   const rings = []
   for (const f of features(building)) {
     if (f.id !== spec.feature) continue

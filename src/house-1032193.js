@@ -1,6 +1,7 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const stone = 0xc1b6aa, ivory = 0xdacfc0, shade = 0x8d8077, metal = 0x302d2e
 const brick = 0x93655c, granite = 0x736761
@@ -38,10 +39,6 @@ function mass(f, ring, fit) {
     f.box(x, front, -D, X, h - 0.13, -d, 0x987e72)
     f.box(x-0.06,h-0.13,-D-0.06,X+0.06,h,-d+0.06,0x7f736e,5)
   }
-}
-
-function panel(f,l,y,r,h,z,color,kind=0) {
-  f.face([[l,y,z],[r,y,z],[r,h,z],[l,h,z]],color,kind)
 }
 
 function arch(f, x, y, spring, r, door) {

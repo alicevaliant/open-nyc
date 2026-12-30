@@ -1,4 +1,5 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const render = 0xeaddc3, sill = 0xd1c3aa, base = 0x682f40, iron = 0x312c2b
 const reveal = 0x4c4140, gate = 0xd0c9bb, brick = 0xa45c45, stone = 0x91897d
@@ -13,15 +14,11 @@ function row({ box, length }, y, top, openings, color) {
   box(start, y, -0.29, length, top, 0, color)
 }
 
-function pane({ face }, l, y, r, top, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, top, z], [l, top, z]], color, kind)
-}
-
 function sash(f, l, y, r, top, barred) {
   const { box } = f
   const center = (l + r) / 2
-  pane(f, l, y, r, top, -0.165, iron)
-  pane(f, l + 0.055, y + 0.05, r - 0.055, top - 0.06, -0.14, barred ? 0x343336 : 0x53616e, 9.25)
+  panel(f, l, y, r, top, -0.165, iron)
+  panel(f, l + 0.055, y + 0.05, r - 0.055, top - 0.06, -0.14, barred ? 0x343336 : 0x53616e, 9.25)
   box(l - 0.024, y - 0.05, -0.19, r + 0.024, y, barred ? 0.012 : 0.059, barred ? reveal : sill)
   if (barred) {
     for (let i = 0; i < 7; i++) {
@@ -43,9 +40,9 @@ function entry(f) {
   for (const x of [l, r - 0.263]) {
     box(x, 0.05, -0.37, x + 0.263, 1.6, 0.008, base)
     box(x, 1.6, -0.37, x + 0.263, 2.25, 0.008, brick)
-    for (let h = 1.66; h < 2.25; h += 0.079) pane(f, x, h, x + 0.263, h + 0.009, 0.015, sill)
+    for (let h = 1.66; h < 2.25; h += 0.079) panel(f, x, h, x + 0.263, h + 0.009, 0.015, sill)
   }
-  pane(f, l, 2.25, r, 4.33, -0.229, 0x485766, 9.25)
+  panel(f, l, 2.25, r, 4.33, -0.229, 0x485766, 9.25)
   for (const h of [2.21, 3.73, 4.27]) box(l, h, -0.33, r, h + 0.068, -0.055, gate)
   for (const x of [l, r - 0.053]) box(x, 2.25, -0.25, x + 0.053, 4.33, -0.065, gate)
   // Fine upright bars with paired shoulders over the door and in the tall light.
@@ -69,7 +66,7 @@ function entry(f) {
     box(edge - 0.017, 0.06, -0.24, edge + 0.017, 2.23, -0.102, gate)
   }
   for (const h of [0.09, 1, 1.12, 2.14]) box(l + 0.26, h, -0.20, r - 0.26, h + 0.027, -0.082, gate)
-  for (let x = l + 0.1; x < r; x += 0.071) pane(f, x, 3.79, x + 0.015, 4.3, -0.1, gate)
+  for (let x = l + 0.1; x < r; x += 0.071) panel(f, x, 3.79, x + 0.015, 4.3, -0.1, gate)
   box(l - 0.19, 4.32, -0.21, r + 0.2, 4.46, 0.265, sill)
   box(12.67, 2.69, 0, 12.82, 3.14, 0.104, iron)
   box(12.68, 1.11, 0, 13.02, 1.48, 0.147, stone)

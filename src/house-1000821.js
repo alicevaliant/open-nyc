@@ -1,7 +1,7 @@
 import earcut from 'earcut'
-import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
 import { panel } from './kit/panel.js'
+import { depthPlan } from './kit/plan.js'
 
 const grade = -0.68
 const shoulder = 48 - grade // Shared plane with the taller of the two retained setback rings.
@@ -40,12 +40,7 @@ function wall(f, { bays, margin }, { pitch, firstSill, crown }) {
 }
 
 function roof(f, ring) {
-  const [a, b] = ring, unit = TILE / 4096
-  const u = (b[0] - a[0]) * unit / f.length, v = (b[1] - a[1]) * unit / f.length
-  const plan = ring.map(([x, z]) => [
-    ((x - a[0]) * u + (z - a[1]) * v) * unit,
-    ((x - a[0]) * v - (z - a[1]) * u) * unit,
-  ])
+  const plan = depthPlan(ring)
   function deck(outline, y) {
     const ix = earcut(outline.flat())
     const pt = i => [outline[i][0], y, -outline[i][1]]

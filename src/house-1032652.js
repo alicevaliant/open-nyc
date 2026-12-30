@@ -1,17 +1,12 @@
 import earcut from 'earcut'
-import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { depthPlan } from './kit/plan.js'
 
 const brick = 0xc78372, ash = 0xe9d8b9, buff = 0xb59c80, stone = 0xd1bc9d
 const shade = 0x54473e, oak = 0x503427, steel = 0x30353c, pane = 0x475e6b
 
 function shell({ face, box, length: w }, ring, { roof }) {
-  const [a, b] = ring, scale = TILE / 4096
-  const u = (b[0] - a[0]) * scale / w, v = (b[1] - a[1]) * scale / w
-  const plan = ring.map(([x, z]) => {
-    const l = (x - a[0]) * scale, r = (z - a[1]) * scale
-    return [u * l + v * r, v * l - u * r]
-  })
+  const plan = depthPlan(ring)
   const side = (i, d) => plan[i][0] + (plan[i === 0 ? 9 : 2][0] - plan[i][0]) * d / plan[i === 0 ? 9 : 2][1]
   const wall = (p, q, y = -0.52) => face([p, q, [q[0], y, q[2]], [p[0], y, p[2]]], 0xa57560)
   // The shallow front slope changes twice before it joins the flat deck.

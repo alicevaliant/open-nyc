@@ -1,7 +1,7 @@
 import earcut from 'earcut'
-import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
 import { panel } from './kit/panel.js'
+import { depthPlan } from './kit/plan.js'
 
 // Victory, Throop Avenue. Frontage coordinates, positive depth east into the lot.
 const rock = 0x625c56, slate = 0x515254, ash = 0xbab3a1, cream = 0xded6c5
@@ -10,11 +10,7 @@ const point = (x, d, h) => [x, h, -d]
 
 function volumes(f, ring) {
   const { face, box } = f
-  const [[ax, az], [bx, bz]] = ring, scale = TILE / 4096 / Math.hypot(bx - ax, bz - az)
-  const plan = ring.map(([x, z]) => [
-    ((x - ax) * (bx - ax) + (z - az) * (bz - az)) * scale,
-    ((x - ax) * (bz - az) - (z - az) * (bx - ax)) * scale,
-  ])
+  const plan = depthPlan(ring)
   const level = 7.5
   for (let i = 0; i < ring.length; i++) {
     const a = plan[i], b = plan[(i + 1) % ring.length]

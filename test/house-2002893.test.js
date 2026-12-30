@@ -1,17 +1,15 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
-import { gunzipSync } from 'node:zlib'
+import { loadHouseTile } from '../support/house-mesh.js'
 import { Ray, Vector3 } from 'three'
-import { Batch, decode, features } from '../src/tiles.js'
+import { Batch, features } from '../src/tiles.js'
 import { TILE } from '../src/geo.js'
 import { studiesFor } from '../src/study.js'
 import spec from '../surveys/2002893.json' with { type: 'json' }
 
 const batch = new Batch()
 const select = studiesFor(spec.tile.join(','))
-const path = new URL(`../public/harbor/14-${spec.tile.join('-')}.gz`, import.meta.url)
-const { building } = decode(gunzipSync(readFileSync(path)))
+const { building } = loadHouseTile(spec.tile.join('-'))
 let matches = 0
 for (const f of features(building)) {
   if (f.id !== spec.feature) continue

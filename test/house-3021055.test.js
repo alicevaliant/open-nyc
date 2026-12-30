@@ -1,10 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { packHouse, assertTriangleAreas } from '../support/house-mesh.js'
-import { readFileSync } from 'node:fs'
-import { gunzipSync } from 'node:zlib'
+import { loadHouseTile, packHouse, assertTriangleAreas } from '../support/house-mesh.js'
 import { Ray, Vector3 } from 'three'
-import { decode, features } from '../src/tiles.js'
+import { features } from '../src/tiles.js'
 import { TILE } from '../src/geo.js'
 import { studiesFor } from '../src/study.js'
 import { draw } from '../src/house-3021055.js'
@@ -41,8 +39,7 @@ function near(value, target, eps = 0.003) {
 }
 
 test('the exact tile ring selects the mesh, not other parts of the site', () => {
-  const path = new URL(`../public/harbor/14-${spec.tile.join('-')}.gz`, import.meta.url)
-  const tile = decode(gunzipSync(readFileSync(path)))
+  const tile = loadHouseTile(spec.tile.join('-'))
   const study = studiesFor(spec.tile.join(','))
   let matches = 0
   for (const feature of features(tile.building)) {

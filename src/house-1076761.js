@@ -1,7 +1,7 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
 import { panel } from './kit/panel.js'
-import { TILE } from './geo.js'
+import { frontPlan } from './kit/plan.js'
 
 const brick = 0xcbbeb0, mortar = 0xb2a597, cap = 0xe1d7bf, concrete = 0xb0a99a
 const iron = 0x343332, dark = 0x34383b, glass = 0x7592ab, tile = 0x61544a
@@ -114,12 +114,7 @@ export function draw(batch, { ring }) {
   parapet(f,0,3.35,5)
   for (const y of [16.48,23.37]) end.box(0,y,-0.06,end.length,y+0.074,0.06,cap)
   // Follow the short splayed returns of the mapped bay, not a rectangular infill.
-  const dx = ring[1][0]-ring[0][0], dz = ring[1][1]-ring[0][1]
-  const s = TILE / 4096 / Math.hypot(dx,dz)
-  const plan = ring.map(([x,z]) => {
-    const u=x-ring[0][0], v=z-ring[0][1]
-    return [(u*dx+v*dz)*s, (v*dx-u*dz)*s]
-  })
+  const plan = frontPlan(ring)
   const at = ([x,z],y) => [x,y,z]
   for (let i = 2; i < plan.length; i++) {
     const a = plan[i], b = plan[(i+1)%plan.length]

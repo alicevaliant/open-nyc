@@ -1,17 +1,15 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
-import { gunzipSync } from 'node:zlib'
+import { loadHouseTile } from '../support/house-mesh.js'
 import { classifyRings } from '@mapbox/vector-tile'
 import { TILE, unlisted } from '../src/geo.js'
-import { Batch, decode, features } from '../src/tiles.js'
+import { Batch, features } from '../src/tiles.js'
 import { studiesFor } from '../src/study.js'
 import { indexSurface } from '../src/surfaces.js'
 import spec from '../surveys/1057375.json' with { type: 'json' }
 
 test('633 West 115th: the fan, jambs and low rear roof belong to one part only', () => {
-  const url = new URL('../public/harbor/14-4825-6154.gz', import.meta.url)
-  const tile = decode(gunzipSync(readFileSync(url)))
+  const tile = loadHouseTile('4825-6154')
   const part = [...features(tile.building)].find(f => f.id === spec.feature)
   const select = studiesFor('4825,6154')
   const draws = classifyRings(part.loadGeometry()).map(r => select(part, r, spec.bin)).filter(Boolean)

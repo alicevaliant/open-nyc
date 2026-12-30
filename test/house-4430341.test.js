@@ -1,10 +1,8 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { packHouse, assertTriangleAreas, depthHit } from '../support/house-mesh.js'
-import { readFileSync } from 'node:fs'
-import { gunzipSync } from 'node:zlib'
+import { loadHouseTile, packHouse, assertTriangleAreas, depthHit } from '../support/house-mesh.js'
 import { Vector3 } from 'three'
-import { Batch, decode, features } from '../src/tiles.js'
+import { Batch, features } from '../src/tiles.js'
 import { TILE } from '../src/geo.js'
 import { draw } from '../src/house-4430341.js'
 import spec from '../surveys/4430341.json' with { type: 'json' }
@@ -13,8 +11,7 @@ import { studiesFor } from '../src/study.js'
 import { classifyRings } from '@mapbox/vector-tile'
 
 test('Kingsland frontage matches the eight-sided homestead, not another BIN', () => {
-  const url = new URL(`../public/harbor/14-${spec.tile.join('-')}.gz`, import.meta.url)
-  const tile = decode(gunzipSync(readFileSync(url)))
+  const tile = loadHouseTile(spec.tile.join('-'))
   const feature = [...features(tile.building)].find((f) => f.id === spec.feature)
   const match = studiesFor(spec.tile.join(','))
   const parts = classifyRings(feature.loadGeometry())
@@ -44,8 +41,7 @@ function near(value, expected, epsilon = 0.005) {
 const top = (x, d) => hit(x, 50, d, 0, -1, 0)?.y
 
 test('Homestead: only the matching 4160 buffer remnant is empty in Illustrated', () => {
-  const url = new URL('../public/harbor/14-4832-6156.gz', import.meta.url)
-  const tile = decode(gunzipSync(readFileSync(url)))
+  const tile = loadHouseTile('4832-6156')
   const feature = [...features(tile.building)].find((f) => f.id === 2488660610)
   assert.equal(feature.properties.render_height, 11)
   const match = studiesFor('4832,6156')

@@ -1,6 +1,7 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
 import { TILE } from './geo.js'
+import { panel } from './kit/panel.js'
 
 // West 156th Street. Local +z comes out of the wall toward the viewer.
 const stone = 0xd4c6ad, cream = 0xfff1d6, shade = 0xa29178, reveal = 0x746452
@@ -64,9 +65,6 @@ function band({face},inner,outer,z,t,color) {
   for (let i=1; i<inner.length; i++) {
     face([[...inner[i-1],z],[...inner[i],z],[...outer[i],t],[...outer[i-1],t]],color)
   }
-}
-function panel({face},x,y,r,h,z,color,kind=0) {
-  face([[x,y,z],[r,y,z],[r,h,z],[x,h,z]],color,kind)
 }
 function recess(f,cut,z,color,kind=0) {
   const loop = cut.concat([cut[0]])

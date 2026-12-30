@@ -1,18 +1,16 @@
-import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
 import { panel } from './kit/panel.js'
 import { corniceBands } from './kit/cornice.js'
 import { dividedLight } from './kit/windows.js'
 import { archHead } from './kit/arches.js'
 import { roofCap } from './kit/roofs.js'
+import { frontPlan } from './kit/plan.js'
 
 const wall = 0xc7b8a0, trim = 0xe1d4ba, ash = 0x93806b, umber = 0x605345
 const brick = 0x825045, glass = 0x415565, frame = 0x2f3032, slate = 0x42434a
 
 function shell(f, ring, blocks) {
-  const [a, b] = ring, u = b[0] - a[0], v = b[1] - a[1]
-  const scale = TILE / 4096 / Math.hypot(u, v)
-  const plan = ring.map(([x, z]) => [((x-a[0])*u + (z-a[1])*v)*scale, ((z-a[1])*u - (x-a[0])*v)*scale])
+  const plan = frontPlan(ring)
   // Carry the valley at the notch to the long party wall.
   const end = plan[8], corner = plan[2]
   const split = [f.length + (corner[0]-f.length)*end[1]/corner[1],end[1]]

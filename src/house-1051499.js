@@ -2,13 +2,10 @@ import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { wallPlan } from './facades.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0xb47e5b, dark = 0x684733, stone = 0xe0dac6, reveal = 0xa09580
 const iron = 0x363942, pane = 0x505f6b, cream = 0xebe4cc, frame = 0xccc5ac, roof = 0x797878
-
-function sheet(f, l, b, r, t, z, tint, kind = 0) {
-  f.face([[l, b, z], [r, b, z], [r, t, z], [l, t, z]], tint, kind)
-}
 
 function arc(x, y, r, i) {
   return [x + r * Math.cos(i * Math.PI / 12), y + r * Math.sin(i * Math.PI / 12)]
@@ -28,7 +25,7 @@ function opening(f, x, tier, [b, t, w], holes, door) {
         f.face([[x - 0.027, y, -0.117], [x + 0.027, y, -0.117], [c[0] + 0.027, c[1], -0.117], [c[0] - 0.027, c[1], -0.117]], tint)
       }
     }
-    sheet(f, l, y - 0.045, r, y + 0.057, -0.115, tint)
+    panel(f, l, y - 0.045, r, y + 0.057, -0.115, tint)
     f.box(x - 0.121, t + 0.029, -0.01, x + 0.121, t + 0.273, 0.117, stone)
   } else edge.push([l, y])
   holes.push(edge)
@@ -36,22 +33,22 @@ function opening(f, x, tier, [b, t, w], holes, door) {
     const a = edge[i], c = edge[(i + 1) % edge.length]
     f.face([[...a, 0], [...c, 0], [...c, -0.244], [...a, -0.244]], tier ? dark : reveal, 0, 0.86)
   }
-  sheet(f, l, b, r, y, -0.229, door ? 0x663d26 : tier === 0 ? 0x303940 : pane, door ? 0 : 9.375)
+  panel(f, l, b, r, y, -0.229, door ? 0x663d26 : tier === 0 ? 0x303940 : pane, door ? 0 : 9.375)
   if (tier) {
     const n = tier === 5 ? 2 : 4
     for (let j = 1; j < n; j++) {
       const u = l + 2 * w * j / n, a = tier === 5 ? 0.061 : 0.019
-      sheet(f, u - a, b, u + a, y, -0.141, tint)
+      panel(f, u - a, b, u + a, y, -0.141, tint)
     }
     const rows = [0, 6, 4, 4, 3, 2][tier]
     for (let j = 1; j < rows; j++) {
       const v = b + j * (y - b) / rows, a = j * 2 === rows ? 0.043 : 0.018
-      sheet(f, l, v - a, r, v + a, -0.129, tint)
+      panel(f, l, v - a, r, v + a, -0.129, tint)
     }
-    for (const u of [l, r - 0.052]) sheet(f, u, b, u + 0.052, y, -0.105, tint)
+    for (const u of [l, r - 0.052]) panel(f, u, b, u + 0.052, y, -0.105, tint)
     if (tier === 1) {
-      for (const u of [l - 0.124, r]) sheet(f, u, b, u + 0.124, y, 0.04, stone)
-      sheet(f, l - 0.124, y, r + 0.124, y + 0.164, 0.04, stone)
+      for (const u of [l - 0.124, r]) panel(f, u, b, u + 0.124, y, 0.04, stone)
+      panel(f, l - 0.124, y, r + 0.124, y + 0.164, 0.04, stone)
     }
   }
   if (!door) f.box(l - 0.063, b - 0.082, -0.226, r + 0.063, b, 0.115, stone)
@@ -87,13 +84,13 @@ function wing(m, a, b, fit, south) {
     [27.259, 27.682, 0.221, cream], [27.682, 27.819, 0.26, reveal],
   ]) box(0, y, -0.315, w, h, z, tint)
   const edges = [0, ...fit.axes.flatMap(x => [x - 0.856, x + 0.856]), w]
-  for (let i = 0; i < edges.length; i += 2) sheet(f, edges[i], 5.905, edges[i + 1], 6.72, 0.023, stone)
+  for (let i = 0; i < edges.length; i += 2) panel(f, edges[i], 5.905, edges[i + 1], 6.72, 0.023, stone)
   for (const [i, x] of fit.axes.entries()) {
     for (const u of [x - 1.173, x + 1.173]) box(u - 0.118, 22.33, -0.03, u + 0.118, 26.53, 0.125, 0xc08d6a)
     if (i === 0 || i === 4) continue
     for (let j = -5; j <= 5; j++) {
       const u = x + j * 0.153
-      sheet(f, u - 0.031, 22.453, u + 0.031, 23.342, 0.031, dark)
+      panel(f, u - 0.031, 22.453, u + 0.031, 23.342, 0.031, dark)
     }
   }
   for (let i = 0; i < 35; i++) {
@@ -102,7 +99,7 @@ function wing(m, a, b, fit, south) {
   }
   if (south) for (const x of [fit.axes[3], fit.axes[4]]) {
     box(x - 0.47, 15.236, -0.019, x + 0.294, 15.721, 0.323, reveal)
-    sheet(f, x - 0.391, 15.337, x + 0.207, 15.647, 0.329, iron)
+    panel(f, x - 0.391, 15.337, x + 0.207, 15.647, 0.329, iron)
   }
 }
 
@@ -163,9 +160,9 @@ function court(m, ring) {
   for (const [y, h] of [[6.203, 8.731], [10.506, 12.743], [14.438, 16.655], [18.527, 20.752], [22.435, 25.298]]) {
     for (let i = 0; i < 7; i++) {
       const x = back.length / 2 + (i - 3) * 3.159
-      sheet(back, x - 0.816, y, x + 0.816, h, 0.04, pane, 9.375)
-      sheet(back, x - 0.038, y, x + 0.038, h, 0.082, frame)
-      sheet(back, x - 0.816, y + 0.965, x + 0.816, y + 1.033, 0.082, frame)
+      panel(back, x - 0.816, y, x + 0.816, h, 0.04, pane, 9.375)
+      panel(back, x - 0.038, y, x + 0.038, h, 0.082, frame)
+      panel(back, x - 0.816, y + 0.965, x + 0.816, y + 1.033, 0.082, frame)
       back.box(x - 0.892, y - 0.11, -0.01, x + 0.892, y, 0.144, stone)
     }
   }
@@ -177,8 +174,8 @@ function court(m, ring) {
   box(23.486, 0.561, -12.331, 39.19, 4.877, -12.088, iron)
   for (let j = 0; j < 10; j++) {
     const x = 23.674 + j * 1.528
-    sheet(f, x, 0.883, x + 1.447, 3.79, -12.038, 0x5e756e, 9.375)
-    sheet(f, x, 3.938, x + 1.447, 4.693, -12.038, pane, 9.375)
+    panel(f, x, 0.883, x + 1.447, 3.79, -12.038, 0x5e756e, 9.375)
+    panel(f, x, 3.938, x + 1.447, 4.693, -12.038, pane, 9.375)
     if (j === 4 || j === 5) box(x + (j === 4 ? 1.23 : 0.12), 1.54, -12.04, x + (j === 4 ? 1.31 : 0.2), 2.67, -11.927, stone)
   }
   for (const x of [23.44, 28.001, 34.437, 39.02]) box(x - 0.178, 0.512, -12.392, x + 0.178, 5.266, -11.818, stone)

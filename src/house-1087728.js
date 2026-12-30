@@ -1,11 +1,8 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const stone = 0xc8b59b, cap = 0xecd9be, joint = 0x948577, trim = 0x3e403e
 const bronze = 0x524d42, glass = 0x546572, shadow = 0x28292b
-
-function plane({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function mass({ face, box, length: w }) {
   const roof = [[0, 45.34, 0], [w, 45.34, 0], [8.25, 45.34, -17.23], [0.35, 45.34, -17.62]]
@@ -27,21 +24,21 @@ function mass({ face, box, length: w }) {
 
 function lights(f, l, r, y, h, middle) {
   const z = -0.115
-  plane(f, l, y, r, h, z, middle ? 0x485360 : glass, 9.375)
+  panel(f, l, y, r, h, z, middle ? 0x485360 : glass, 9.375)
   const n = middle ? 4 : 3
   for (let i = 1; i < n; i++) {
     const x = l + i * (r - l) / n, d = i * 2 === n ? 0.048 : 0.019
-    plane(f, x - d, y, x + d, h, -0.084, trim)
+    panel(f, x - d, y, x + d, h, -0.084, trim)
   }
   for (const t of [0.25, 0.5, 0.75]) {
     const a = y + t * (h - y)
-    plane(f, l, a - 0.02, r, a + 0.02, -0.078, trim)
+    panel(f, l, a - 0.02, r, a + 0.02, -0.078, trim)
   }
 }
 
 function pair(f, y, h) {
   const { box, length: w } = f, x = w / 2, m = (h + y) / 2
-  plane(f, 1.27, y, w - 1.27, h, -0.16, shadow)
+  panel(f, 1.27, y, w - 1.27, h, -0.16, shadow)
   for (const [a, b] of [[1.25, 1.37], [2.56, 2.95], [w - 2.95, w - 2.56], [w - 1.37, w - 1.25]])
     box(a, y, -0.17, b, h, -0.045, trim)
   for (const [l, r] of [[1.37, 2.56], [2.95, w - 2.95], [w - 2.56, w - 1.37]]) {
@@ -71,10 +68,10 @@ function entry(f) {
   box(6.57, -0.52, -0.48, w, 3.65, 0, stone)
   box(2.22, -0.52, -0.58, 6.57, 0.06, 0.11, joint)
   box(2.22, 3, -0.58, 6.57, 3.65, 0, stone)
-  plane(f, 2.22, 0, 6.57, 3.1, -0.47, bronze)
+  panel(f, 2.22, 0, 6.57, 3.1, -0.47, bronze)
   for (const x of [2.33, 3.36, 4.39, 5.42]) {
-    plane(f, x, 0.17, x + 0.94, 2.56, -0.405, 0xd1a865, 9.25)
-    plane(f, x, 2.65, x + 0.94, 3, -0.405, 0xffdfa2, 9.25)
+    panel(f, x, 0.17, x + 0.94, 2.56, -0.405, 0xd1a865, 9.25)
+    panel(f, x, 2.65, x + 0.94, 3, -0.405, 0xffdfa2, 9.25)
   }
   for (const x of [4.21, 4.47]) box(x, 0.88, -0.42, x + 0.04, 1.41, -0.32, 0xc3a452)
   function curve(i, z) {
@@ -96,7 +93,7 @@ export function draw(batch, { ring: [a, b], fit: { bands } }) {
     box(l, 3.65, -0.25, l + 1.3, 44.45, 0, stone)
     for (let i = 1; i < 55; i++) {
       const y = 3.65 + i * 0.74
-      plane(f, l, y, l + 1.3, y + 0.018, 0.009, 0xb3a18b)
+      panel(f, l, y, l + 1.3, y + 0.018, 0.009, 0xb3a18b)
     }
   }
   bands.forEach((y, i) => pair(f, y, bands[i + 1] ?? 44.62))

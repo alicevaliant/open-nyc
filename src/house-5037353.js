@@ -1,13 +1,10 @@
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const grade = -1.78
 const rock = 0x64524b, mortar = 0x89776b, granite = 0xa4927f
 const recess = 0x322c2b, jamb = 0x776154, slate = 0x536171
-
-function rect({ face }, l, y, r, h, d, color, kind = 0) {
-  face([[l,y,d],[r,y,d],[r,h,d],[l,h,d]],color,kind)
-}
 
 function courses(f, height) {
   const w = f.length
@@ -15,9 +12,9 @@ function courses(f, height) {
   f.box(0, 0.5, -0.01, w, 0.61, 0.091, mortar)
   for (let i = 0; i < (height - 0.84) / 0.28; i++) {
     const y = 0.61 + i * 0.28
-    rect(f, 0, y, w, y+0.021, 0.012, mortar)
+    panel(f, 0, y, w, y+0.021, 0.012, mortar)
     for (let x = 0.2 + (i % 3)*0.32; x < w-0.03; x += 0.93) {
-      rect(f, x, y+0.021, x+0.023, y+0.28, 0.012, mortar)
+      panel(f, x, y+0.021, x+0.023, y+0.28, 0.012, mortar)
     }
   }
 }
@@ -28,7 +25,7 @@ function arch(f, x, width, bottom, top, door = false) {
   const color = door ? 0x432f28 : 0x273c50
   const arc = (i,r,d) => [x-r*Math.cos(i*Math.PI/12),spring+r*Math.sin(i*Math.PI/12),d]
   const l = x-radius, r = x+radius
-  rect(f,l,bottom,r,spring,0.095,color,door ? 0 : 9.375)
+  panel(f,l,bottom,r,spring,0.095,color,door ? 0 : 9.375)
   for (let i = 0; i < 12; i++) {
     const a = i+1, p = arc(i,radius,0.095), q = arc(a,radius,0.095)
     const u = arc(i,radius,depth), v = arc(a,radius,depth)
@@ -43,7 +40,7 @@ function arch(f, x, width, bottom, top, door = false) {
     box(a,bottom,0,a+trim,spring,depth,jamb)
     box(a-0.04,spring-0.1,0,a+trim+0.04,spring,depth+0.067,granite)
     for (let y = bottom+0.24; y < spring-0.12; y += 0.31) {
-      rect(f,a,y,a+trim,y+0.032,depth+0.004,granite)
+      panel(f,a,y,a+trim,y+0.032,depth+0.004,granite)
     }
   }
   if (door) {
@@ -56,7 +53,7 @@ function arch(f, x, width, bottom, top, door = false) {
   } else {
     box(l-0.21,bottom-0.12,0,r+0.21,bottom,depth+0.06,granite)
     box(x-0.026,bottom,0.09,x+0.026,top,0.155,recess)
-    for (let y = bottom+0.54; y < spring; y += 0.56) rect(f,l,y,r,y+0.038,0.16,recess)
+    for (let y = bottom+0.54; y < spring; y += 0.56) panel(f,l,y,r,y+0.038,0.16,recess)
   }
 }
 

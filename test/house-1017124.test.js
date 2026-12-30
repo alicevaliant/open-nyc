@@ -1,17 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { rotatedPoints, assertTriangleAreas, meshProbe } from '../support/house-mesh.js'
-import { readFileSync } from 'node:fs'
-import { gunzipSync } from 'node:zlib'
+import { loadHouseFixture, loadHouseTile, rotatedPoints, assertTriangleAreas, meshProbe } from '../support/house-mesh.js'
 import { TILE } from '../src/geo.js'
-import { Batch, decode, features } from '../src/tiles.js'
+import { Batch, features } from '../src/tiles.js'
 import { studiesFor } from '../src/study.js'
 import spec from '../surveys/1017124.json' with { type: 'json' }
 
-const file = new URL(`../public/harbor/14-${spec.tile.join('-')}.gz`, import.meta.url)
-const tile = decode(gunzipSync(readFileSync(file)))
-const match = studiesFor(spec.tile.join(','))
-const feature = [...features(tile.building)].find(f => f.id === spec.feature)
+const { match, feature } = loadHouseFixture(spec, studiesFor)
 const rings = feature.loadGeometry().filter(r => match(feature, [r], 1017124))
 assert.equal(rings.length, 1)
 assert.equal(match(feature, rings, 0), undefined)
@@ -37,7 +32,7 @@ test('Madison: aisle and ridge heights match laser sections, including cross gab
 })
 
 test('The identical eastern buffer is hidden only for the exact ring', () => {
-  const east = decode(gunzipSync(readFileSync(new URL('../public/harbor/14-4825-6157.gz', import.meta.url))))
+  const east = loadHouseTile('4825-6157')
   const f = [...features(east.building)].find(f => f.id === 2651492260)
   const match = studiesFor('4825,6157')
   const ring = f.loadGeometry().find(r => match(f, [r], spec.bin))

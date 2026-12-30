@@ -1,14 +1,13 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
-import { gunzipSync } from 'node:zlib'
+import { loadHouseTile } from '../support/house-mesh.js'
 import { TILE } from '../src/geo.js'
-import { Batch, decode, features } from '../src/tiles.js'
+import { Batch, features } from '../src/tiles.js'
 import { studiesFor } from '../src/study.js'
 import spec from '../surveys/1001905.json' with { type: 'json' }
 
 test('361 Broadway: six iron orders turn onto Franklin below a central pediment', () => {
-  const tile = decode(gunzipSync(readFileSync(new URL('../public/harbor/14-4823-6159.gz', import.meta.url))))
+  const tile = loadHouseTile('4823-6159')
   const f = [...features(tile.building)].find(feature => feature.id === 2496647960)
   const match = studiesFor(spec.tile.join(',')), all = f.loadGeometry()
   const rings = [all.find(([p]) => p.x === 4042 && p.y === 3221)]

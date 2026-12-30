@@ -1,13 +1,11 @@
-import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { frontPlan } from './kit/plan.js'
 
 const brick = 0x995c41, shadow = 0x633e33, stone = 0xe0c9a6, high = 0xf0dcbc
 const buff = 0xc3a57e, joint = 0x997e63, frame = 0x392d29, wood = 0x7f4428
 
 function roof({ face, length: w }, ring, fit) {
-  const [a, b] = ring, k = TILE / 4096
-  const u = (b[0] - a[0]) * k / w, v = (b[1] - a[1]) * k / w
-  const points = ring.map(([x, z]) => [k * ((x-a[0])*u + (z-a[1])*v), k * ((z-a[1])*u - (x-a[0])*v)])
+  const points = frontPlan(ring)
   // Split the short low tail off along the line of the long rear wall.
   const [x3, z3] = points[3], [x2, z2] = points[2], [x5, z5] = points[5]
   const slope = (z2-z3) / (x2-x3), t = (z3-slope*x3) / (z5-slope*x5)

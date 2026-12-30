@@ -1,5 +1,6 @@
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const stucco = 0xceb9a7, trim = 0xe3d0b7, base = 0xae9480, shadow = 0x806958
 const grille = 0x3e4944, verdigris = 0x54736c, bronze = 0x9d8b6f, edge = 0xc2ae89
@@ -39,10 +40,6 @@ function massing(f, { ring, fit }) {
   // Narrow upstand in front of the two roof levels.
   box(0,21.56,-0.54,9.32,24,-0.02,stucco)
   box(9.32,22.67,-0.54,w,24,-0.02,stucco)
-}
-
-function panel({face},l,b,r,t,z,c,k=0) {
-  face([[l,b,z],[r,b,z],[r,t,z],[l,t,z]],c,k)
 }
 
 function attic(f,lights) {

@@ -1,14 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { rotatedPoints, assertTriangleAreas, meshProbe } from '../support/house-mesh.js'
-import { readFileSync } from 'node:fs'
-import { gunzipSync } from 'node:zlib'
-import { Batch, decode, features } from '../src/tiles.js'
+import { loadHouseTile, rotatedPoints, assertTriangleAreas, meshProbe } from '../support/house-mesh.js'
+import { Batch, features } from '../src/tiles.js'
 import { studiesFor } from '../src/study.js'
 import spec from '../surveys/1074330.json' with { type: 'json' }
 
-const file = new URL(`../public/harbor/14-${spec.tile.join('-')}.gz`, import.meta.url)
-const tile = decode(gunzipSync(readFileSync(file)))
+const tile = loadHouseTile(spec.tile.join('-'))
 const match = studiesFor(spec.tile.join(','))
 const feature = [...features(tile.building)].find(f => f.id === spec.feature)
 const rings = feature.loadGeometry().filter(r => match(feature, [r], 1074330))
@@ -58,8 +55,7 @@ test('Elmendorf: reproject packed front hits to church photograph', () => {
 })
 
 test('Elmendorf: only the exact cropped duplicate has an empty drawing', () => {
-  const file = new URL('../public/harbor/14-4827-6154.gz', import.meta.url)
-  const tile = decode(gunzipSync(readFileSync(file)))
+  const tile = loadHouseTile('4827-6154')
   const clip = [...features(tile.building)].find(f => f.id === 36257080)
   const match = studiesFor('4827,6154')
   const mesh = new Batch()

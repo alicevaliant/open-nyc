@@ -1,18 +1,13 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
-import { TILE } from './geo.js'
+import { frontPlan } from './kit/plan.js'
 
 const brick = 0x87594a, edge = 0xcaba9f, stone = 0xb0a18e, shade = 0x776b5d
 const dark = 0x292728, trim = 0xdfcfb4, roof = 0x736e68
 
 // The tall body stops well short of both ends of the map outline.
 function terraces({ face, box }, ring) {
-  const [a, b] = ring
-  const u = b[0] - a[0], v = b[1] - a[1], s = TILE / (4096 * Math.hypot(u, v))
-  const outline = ring.map(([x, z]) => [
-    ((x - a[0]) * u + (z - a[1]) * v) * s,
-    ((z - a[1]) * u - (x - a[0]) * v) * s,
-  ])
+  const outline = frontPlan(ring)
   function tier(plan, low, high) {
     const cap = plan.map(([x, z]) => [x, high, z])
     const indices = earcut(plan.flat())

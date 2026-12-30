@@ -1,7 +1,7 @@
 import earcut from 'earcut'
-import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
 import { panel } from './kit/panel.js'
+import { frontPlan } from './kit/plan.js'
 
 const brick = 0xaa8875, cream = 0xe5d5bb, stone = 0xc4ac91, bronze = 0x85684e
 const pane = 0x45515a, mortar = 0x8d786d
@@ -58,12 +58,7 @@ function frieze(f) {
 export function draw(batch, { ring, fit }) {
   const f = rowFrame(batch, ring[0], ring[1], -0.68)
   const { face, box, length: w } = f
-  const dx = ring[1][0] - ring[0][0], dz = ring[1][1] - ring[0][1]
-  const scale = TILE / (4096 * Math.hypot(dx, dz))
-  const plan = ring.map(([x, z]) => {
-    const a = x - ring[0][0], b = z - ring[0][1]
-    return [(a * dx + b * dz) * scale, (b * dx - a * dz) * scale]
-  })
+  const plan = frontPlan(ring)
   const { low, belt, shoulder, crown, paired, west, east, rear } = fit.roofs
   const base = 26.8
   function wall([x, z], [u, v], b, t) {

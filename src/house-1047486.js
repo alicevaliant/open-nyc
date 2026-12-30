@@ -1,6 +1,6 @@
 import earcut from 'earcut'
-import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { frontPlan } from './kit/plan.js'
 
 const brick = 0xa15e4c, dark = 0x79473c, stone = 0xe4dbc3, edge = 0xfff5df,
   ash = 0xb3a58d, glass = 0x50606c, slate = 0x686366, shadow = 0x503834
@@ -213,11 +213,7 @@ export function draw(batch, spec) {
   const { ring, fit } = spec
   const f = rowFrame(batch, ring[0], ring[1], -0.68)
   const { face, length: w } = f
-  const [[a, b], [c, d]] = ring, k = TILE ** 2 / 4096 ** 2 / w
-  const plan = ring.map(([x, z]) => [
-    ((x - a) * (c - a) + (z - b) * (d - b)) * k,
-    ((z - b) * (c - a) - (x - a) * (d - b)) * k,
-  ])
+  const plan = frontPlan(ring)
   const skew = (plan[2][0] - w) / -plan[2][1]
   const side = (pts, ...args) => face(pts.map(([x, y, z]) => [w + skew * x + z, y, -x]), ...args)
   sanctuary(f, side, plan, fit)

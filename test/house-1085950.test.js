@@ -1,19 +1,16 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { meshProbe } from '../support/house-mesh.js'
-import { readFileSync } from 'node:fs'
-import { gunzipSync } from 'node:zlib'
+import { loadHouseTile, meshProbe } from '../support/house-mesh.js'
 import { Vector3 } from 'three'
 import { classifyRings } from '@mapbox/vector-tile'
 import { TILE } from '../src/geo.js'
-import { Batch, decode, features } from '../src/tiles.js'
+import { Batch, features } from '../src/tiles.js'
 import { studiesFor } from '../src/study.js'
 import spec from '../surveys/1085950.json' with { type: 'json' }
 
 function mesh(tile, id) {
   const match = studiesFor(tile.join(',')), selected = []
-  const url = new URL(`../public/harbor/14-${tile.join('-')}.gz`, import.meta.url)
-  for (const f of features(decode(gunzipSync(readFileSync(url))).building)) {
+  for (const f of features(loadHouseTile(tile.join('-')).building)) {
     if (f.id !== id) continue
     for (const rings of classifyRings(f.loadGeometry())) {
       const draw = match(f, rings, spec.bin)
@@ -46,8 +43,7 @@ test('1085950: finite packed mesh within the individual budget', () => {
 
 test('Water Street: only the central part draws; stop at the map joint under the crown', () => {
   const match = studiesFor(spec.tile.join(','))
-  const url = new URL('../public/harbor/14-4823-6160.gz', import.meta.url)
-  for (const f of features(decode(gunzipSync(readFileSync(url))).building)) {
+  for (const f of features(loadHouseTile('4823-6160').building)) {
     if (f.id === spec.feature) continue
     for (const rings of classifyRings(f.loadGeometry())) {
       assert.equal(match(f, rings, spec.bin), undefined)

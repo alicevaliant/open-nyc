@@ -1,9 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
-import { gunzipSync } from 'node:zlib'
+import { loadHouseTile } from '../support/house-mesh.js'
 import { classifyRings } from '@mapbox/vector-tile'
-import { Batch, decode, features } from '../src/tiles.js'
+import { Batch, features } from '../src/tiles.js'
 import { TILE } from '../src/geo.js'
 import { studiesFor } from '../src/study.js'
 import { indexSurface } from '../src/surfaces.js'
@@ -11,8 +10,7 @@ import spec from '../surveys/1016184.json' with { type: 'json' }
 
 test('Goelet: three raised roof masses, two tanks and the Broadway turn', () => {
   const key = spec.tile.join('-')
-  const path = new URL(`../public/harbor/14-${key}.gz`, import.meta.url)
-  const { building } = decode(gunzipSync(readFileSync(path)))
+  const { building } = loadHouseTile(key)
   const site = [...features(building)].find(f => f.id === spec.feature)
   const get = studiesFor(spec.tile.join(','))
   const matches = classifyRings(site.loadGeometry()).filter(part => get(site, part, spec.bin))

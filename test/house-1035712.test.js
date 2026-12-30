@@ -1,17 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { packMatchedRing, rotatedPoints, meshProbe } from '../support/house-mesh.js'
-import { readFileSync } from 'node:fs'
-import { gunzipSync } from 'node:zlib'
+import { loadHouseFixture, packMatchedRing, rotatedPoints, meshProbe } from '../support/house-mesh.js'
 import { Vector3 } from 'three'
-import { decode, features } from '../src/tiles.js'
 import { studiesFor } from '../src/study.js'
 import spec from '../surveys/1035712.json' with { type: 'json' }
 
-const file = new URL(`../public/harbor/14-${spec.tile.join('-')}.gz`, import.meta.url)
-const tile = decode(gunzipSync(readFileSync(file)))
-const match = studiesFor(spec.tile.join(','))
-const feature = [...features(tile.building)].find(f => f.id === spec.feature)
+const { match, feature } = loadHouseFixture(spec, studiesFor)
 const { position, index, detail } = packMatchedRing(match, feature, 1035712)
 const points = rotatedPoints(position, spec.ring)
 

@@ -1,7 +1,32 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { gunzipSync } from 'node:zlib'
 import { Ray, Triangle, Vector3 } from 'three'
 import { TILE } from '../src/geo.js'
-import { Batch } from '../src/tiles.js'
+import { Batch, decode, features } from '../src/tiles.js'
+
+export function loadHouseTile(key) {
+  const file = new URL(`../public/harbor/14-${key}.gz`, import.meta.url)
+  return decode(gunzipSync(readFileSync(file)))
+}
+
+// Only for tests that select the first feature with this ID. Some tiles
+// require a ring check or multiple parts; those tests select from the tile.
+function firstFeature(tile, spec) {
+  return [...features(tile.building)].find(f => f.id === spec.feature)
+}
+
+export function loadHouseFeature(spec) {
+  return firstFeature(loadHouseTile(spec.tile.join('-')), spec)
+}
+
+// Pass the registry lookup in so mesh-only tests don't import every house.
+export function loadHouseFixture(spec, studiesFor) {
+  const tile = loadHouseTile(spec.tile.join('-'))
+  const match = studiesFor(spec.tile.join(','))
+  const feature = firstFeature(tile, spec)
+  return { tile, match, feature }
+}
 
 export function packHouse(draw, spec) {
   const batch = new Batch()

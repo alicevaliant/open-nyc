@@ -2,15 +2,13 @@ import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
 import { wallPlan } from './facades.js'
+import { frontPlan } from './kit/plan.js'
 
 const brick = 0x948278, sandstone = 0xd9ccba, white = 0xf3eadb, shadow = 0x685b52
 const glass = 0x363740, bronze = 0x282528, copper = 0x51706a
 
 function roof({ box, face, length }, ring) {
-  const [a, b] = ring
-  const unit = (TILE / 4096) ** 2 / length
-  const u = (b[0] - a[0]) * unit, v = (b[1] - a[1]) * unit
-  const outline = ring.map(([x, z]) => [(x - a[0]) * u + (z - a[1]) * v, (z - a[1]) * u - (x - a[0]) * v])
+  const outline = frontPlan(ring)
   // Lower patches in the deck, simplified to rectangles wholly within the footprint.
   const holes = []
   for (const [l, r, near, far, h] of [[3, 14, 5, 17, 45.92], [19, 30, 13, 20, 46.45], [16, 33, 24, 42, 45.99]]) {

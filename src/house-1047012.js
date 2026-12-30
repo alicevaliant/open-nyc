@@ -1,6 +1,6 @@
 import { rowFrame } from './row-frame.js'
 import { panel } from './kit/panel.js'
-import { TILE } from './geo.js'
+import { depthPlan } from './kit/plan.js'
 
 // John Henry Hammond House. The drive opens to the left of the front;
 // the fourth register is much shorter than the tall columned second floor.
@@ -262,9 +262,7 @@ function west(f) {
 }
 
 function shell(f, ring) {
-  const [[a, b], [c, d]] = ring, t = TILE / 4096 / Math.hypot(c - a, d - b)
-  const coords = ring.map(([x, z]) => [((x - a) * (c - a) + (z - b) * (d - b)) * t,
-    ((x - a) * (d - b) - (z - b) * (c - a)) * t])
+  const coords = depthPlan(ring)
   const [, [w], C, D, E, F] = coords
   const A = [0, 0.94], B = [w, 0.94]
   const cut = [w + (C[0] - w) * (23.56 - 0.94) / (C[1] - 0.94), 23.56]

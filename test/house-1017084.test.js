@@ -1,16 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { packMatchedRing, rotatedPoints, meshProbe } from '../support/house-mesh.js'
-import { readFileSync } from 'node:fs'
-import { gunzipSync } from 'node:zlib'
-import { Batch, decode, features } from '../src/tiles.js'
+import { loadHouseTile, loadHouseFixture, packMatchedRing, rotatedPoints, meshProbe } from '../support/house-mesh.js'
+import { Batch, features } from '../src/tiles.js'
 import { studiesFor } from '../src/study.js'
 import spec from '../surveys/1017084.json' with { type: 'json' }
 
-const file = new URL(`../public/harbor/14-${spec.tile.join('-')}.gz`, import.meta.url)
-const tile = decode(gunzipSync(readFileSync(file)))
-const match = studiesFor(spec.tile.join(','))
-const feature = [...features(tile.building)].find(f => f.id === spec.feature)
+const { match, feature } = loadHouseFixture(spec, studiesFor)
 const { position, index, detail } = packMatchedRing(match, feature, 1017084)
 const points = rotatedPoints(position, spec.ring)
 
@@ -27,8 +22,7 @@ test('4 Park Avenue: only one packed podium, upper parts left in place', () => {
   near(top(41, 5).y, 12.56)
   for (const x of [6, 29, 51]) near(top(x, 7).y, 15.68)
   for (const key of ['4824,6158', '4825,6158', '4824,6157', '4825,6157']) {
-    const url = new URL(`../public/harbor/14-${key.replace(',', '-')}.gz`, import.meta.url)
-    const map = decode(gunzipSync(readFileSync(url)))
+    const map = loadHouseTile(key.replace(',', '-'))
     const select = studiesFor(key)
     const part = [...features(map.building)].find(f => f.id === 2652748622)
     const batch = new Batch()

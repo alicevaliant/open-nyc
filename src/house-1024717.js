@@ -1,16 +1,14 @@
 import earcut from 'earcut'
-import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
 import { panel } from './kit/panel.js'
+import { depthPlan } from './kit/plan.js'
 
 const brick = 0xbc926b, sand = 0xcba373, brown = 0x805d45, roof = 0x746c64
 const stone = 0xdacbb7, ash = 0xa39482, light = 0xf4e3c8, shade = 0x6f5948
 const bronze = 0x745332, gold = 0xc59a5d, iron = 0x292528, glass = 0x473c35
 
 function footprint(ring, length) {
-  const k = TILE / 4096, [x, z] = ring[0]
-  const u = (ring[1][0] - x) * k / length, v = (ring[1][1] - z) * k / length
-  return ring.map(([a, b]) => [((a - x) * u + (b - z) * v) * k, ((a - x) * v - (b - z) * u) * k])
+  return depthPlan(ring)
 }
 
 function mass(f, ring) {

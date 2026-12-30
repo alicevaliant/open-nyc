@@ -1,16 +1,11 @@
-import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { depthPlan } from './kit/plan.js'
 
 // The sloping nave, not the separate towers. x runs north along Fifth Avenue.
 const stone = 0x926959
 
 function nave({ face }, { ring, fit }) {
-  const [[a, b], [p, q]] = ring
-  const unit = TILE / 4096 / Math.hypot(p - a, q - b)
-  const plan = ring.map(([x, z]) => [
-    ((x - a) * (p - a) + (z - b) * (q - b)) * unit,
-    ((x - a) * (q - b) - (z - b) * (p - a)) * unit,
-  ])
+  const plan = depthPlan(ring)
   const axis = d => fit.axis + fit.drift * d
   const roof = ([x, d]) => {
     const off = x - axis(d)

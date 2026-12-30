@@ -1,14 +1,12 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
-import { TILE } from './geo.js'
+import { depthPlan } from './kit/plan.js'
 
 const brick = 0xd0b38f, ashlar = 0xc7b9a3, stone = 0xe0d3bb, shade = 0x998574
 const steel = 0x3a3833, pane = 0x53616c, tar = 0x807973
 
 function plan(f, ring) {
-  const [a, b] = ring, scale = (TILE / 4096) ** 2 / f.length
-  const u = (b[0] - a[0]) * scale, v = (b[1] - a[1]) * scale
-  return ring.map(([x, z]) => [(x - a[0]) * u + (z - a[1]) * v, (x - a[0]) * v - (z - a[1]) * u])
+  return depthPlan(ring)
 }
 
 function volume(f, outline, floor, roof, color) {

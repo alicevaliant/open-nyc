@@ -1,7 +1,7 @@
 import earcut from 'earcut'
-import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
 import { panel } from './kit/panel.js'
+import { depthPlan } from './kit/plan.js'
 
 const brick = 0xbaa58c, mortar = 0xb09a82, trim = 0xdad1bf, ledge = 0x998f80
 const metal = 0x484950, roof = 0x86817c, blue = 0x247ca2, shadow = 0x463f38
@@ -9,10 +9,7 @@ const metal = 0x484950, roof = 0x86817c, blue = 0x247ca2, shadow = 0x463f38
 // x runs south along the Byron Avenue side, d east (inward). Keep the return
 // at the two southern corners and the narrower low wings around the back.
 function mass({ face, box, length: w }, ring) {
-  const [a, b] = ring
-  const dx = b[0] - a[0], dz = b[1] - a[1], k = (TILE / 4096) ** 2 / w
-  const p = ring.map(([x, z]) => [((x - a[0]) * dx + (z - a[1]) * dz) * k,
-    ((x - a[0]) * dz - (z - a[1]) * dx) * k])
+  const p = depthPlan(ring)
   const on = (i, j, t) => p[i].map((n, axis) => n + (p[j][axis] - n) * t)
   function slab(outline, y, h, open, step = -1) {
     const cap = outline.map(([x, d]) => [x, h, -d])

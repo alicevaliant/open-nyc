@@ -1,14 +1,12 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { inwardPoints, assertTriangleAreas, depthHit } from '../support/house-mesh.js'
-import { readFileSync } from 'node:fs'
-import { gunzipSync } from 'node:zlib'
-import { Batch, decode, features } from '../src/tiles.js'
+import { loadHouseTile, inwardPoints, assertTriangleAreas, depthHit } from '../support/house-mesh.js'
+import { Batch, features } from '../src/tiles.js'
 import { studiesFor } from '../src/study.js'
 import spec from '../surveys/4006862.json' with { type: 'json' }
 
 const batch = new Batch()
-const tile = decode(gunzipSync(readFileSync(new URL('../public/harbor/14-4827-6156.gz', import.meta.url))))
+const tile = loadHouseTile('4827-6156')
 const feature = [...features(tile.building)].find((f) => f.id === spec.feature)
 const match = studiesFor(spec.tile.join(','))
 const rings = feature.loadGeometry().filter(r => match(feature, [r], 4006862))

@@ -1,19 +1,17 @@
-import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
 import { panel } from './kit/panel.js'
 import { archHead } from './kit/arches.js'
 import { dividedLight } from './kit/windows.js'
 import { corniceBands } from './kit/cornice.js'
 import { roofCap } from './kit/roofs.js'
+import { frontPlan } from './kit/plan.js'
 
 const brick = 0xa05a50, red = 0x81453c, clay = 0xc57c65
 const stone = 0xcac2ac, cream = 0xede4cd, shade = 0x8b8076
 const sash = 0x322f32, iron = 0x37373e, glass = 0x799099
 
 function shell(f, ring) {
-  const [a, b] = ring, u = b[0] - a[0], v = b[1] - a[1]
-  const unit = TILE / 4096 / Math.hypot(u, v)
-  const plan = ring.map(([x, z]) => [((x-a[0])*u+(z-a[1])*v)*unit, ((z-a[1])*u-(x-a[0])*v)*unit])
+  const plan = frontPlan(ring)
   const floor = ([x, , z]) => [x, -1.32, z]
   const wall = (p, q) => f.face([floor(p), floor(q), q, p], brick)
   let l = [0, 27.35, 0], r = [f.length, 27.35, 0]

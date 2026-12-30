@@ -1,4 +1,5 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const limestone = 0xc2b9a6, ash = 0xa59c8b, light = 0xddd5c3, deep = 0x786f60
 const slate = 0x686866, dusk = 0x3a3939, glass = 0x35404c
@@ -10,10 +11,6 @@ function south(f) {
     face: (points, ...style) => f.face(points.map(([x,y,z]) => [-z,y,x]), ...style),
     box: (l,b,z,r,t,p,...style) => f.box(-p,b,l,-z,t,r,...style),
   }
-}
-
-function panel(f,l,b,r,t,z,c,kind=0) {
-  f.face([[l,b,z],[r,b,z],[r,t,z],[l,t,z]],c,kind)
 }
 
 // Project a pair of pointed arcs inward through the visible reveal.

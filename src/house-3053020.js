@@ -1,19 +1,14 @@
 import earcut from 'earcut'
-import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
 import { panel } from './kit/panel.js'
+import { frontPlan } from './kit/plan.js'
 
 const brick = 0xa65140, red = 0x894338, stone = 0xb2947c, pale = 0xdbc9b5
 const dark = 0x483b37, sash = 0xdcd5c7, slate = 0x455364, iron = 0x323d46
 
 function envelope(f, ring) {
   const { face, length } = f
-  const [[x, z], [X, Z]] = ring
-  const scale = (TILE / 4096) ** 2 / length
-  const plan = ring.map(([a, b]) => [
-    ((a - x) * (X - x) + (b - z) * (Z - z)) * scale,
-    ((b - z) * (X - x) - (a - x) * (Z - z)) * scale,
-  ])
+  const plan = frontPlan(ring)
   const at = (i, h) => [plan[i][0], h, plan[i][1]]
   for (let i = 0; i < plan.length; i++) {
     const j = (i + 1) % plan.length

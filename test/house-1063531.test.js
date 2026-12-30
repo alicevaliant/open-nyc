@@ -1,16 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { packMatchedRing, rotatedPoints, assertTriangleAreas, meshProbe } from '../support/house-mesh.js'
-import { readFileSync } from 'node:fs'
-import { gunzipSync } from 'node:zlib'
-import { Batch, decode, features } from '../src/tiles.js'
+import { loadHouseFixture, loadHouseTile, packMatchedRing, rotatedPoints, assertTriangleAreas, meshProbe } from '../support/house-mesh.js'
+import { Batch, features } from '../src/tiles.js'
 import { studiesFor } from '../src/study.js'
 import spec from '../surveys/1063531.json' with { type: 'json' }
 
-const file = new URL(`../public/harbor/14-${spec.tile.join('-')}.gz`, import.meta.url)
-const tile = decode(gunzipSync(readFileSync(file)))
-const match = studiesFor(spec.tile.join(','))
-const feature = [...features(tile.building)].find(f => f.id === spec.feature)
+const { match, feature } = loadHouseFixture(spec, studiesFor)
 const { position, index, detail } = packMatchedRing(match, feature, 1063531)
 const points = rotatedPoints(position, spec.ring)
 
@@ -38,8 +33,7 @@ test('Wadsworth: recessed colonnade, arched louver, lantern void and measured ga
 })
 
 test('only the western tile buffer copy of the church is suppressed', () => {
-  const west = new URL('../public/harbor/14-4826-6152.gz', import.meta.url)
-  const layer = decode(gunzipSync(readFileSync(west))).building
+  const layer = loadHouseTile('4826-6152').building
   const western = [...features(layer)].find(f => f.id === 2718820390)
   const select = studiesFor('4826,6152')
   const copies = western.loadGeometry().filter(r => select(western, [r], spec.bin))

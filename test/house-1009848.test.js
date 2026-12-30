@@ -1,11 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { assertTriangleAreas } from '../support/house-mesh.js'
-import { readFileSync } from 'node:fs'
-import { gunzipSync } from 'node:zlib'
+import { loadHouseTile, assertTriangleAreas } from '../support/house-mesh.js'
 import { Matrix3, Ray, Vector3 } from 'three'
 import { TILE } from '../src/geo.js'
-import { Batch, decode, features } from '../src/tiles.js'
+import { Batch, features } from '../src/tiles.js'
 import { draw } from '../src/house-1009848.js'
 import spec from '../surveys/1009848.json' with { type: 'json' }
 
@@ -44,8 +42,7 @@ const front = (x, y, z = -2) => probe([x, y, z], [0, 0, 1])
 const top = (x, d) => probe([x, 20, d], [0, -1, 0])
 
 test('41 Commerce is the Barrow end, not the other ring of the same map feature', () => {
-  const file = new URL('../public/harbor/14-4823-6158.gz', import.meta.url)
-  const tile = decode(gunzipSync(readFileSync(file)))
+  const tile = loadHouseTile('4823-6158')
   const f = [...features(tile.building)].find((f) => f.id === spec.feature)
   assert.equal(f.properties.render_height, 12)
   const rings = f.loadGeometry().map((ring) => ring.slice(0, -1).reverse()

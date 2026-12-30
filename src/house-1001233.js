@@ -1,12 +1,9 @@
 import { rowFrame } from './row-frame.js'
 import { TILE } from './geo.js'
+import { panel } from './kit/panel.js'
 
 const wall = 0xddd7cc, trim = 0xeee8da, grout = 0xada498, recess = 0xa49c94
 const iron = 0x25252d, sash = 0x313036
-
-function rect(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function strip(f, x, y, u, v, w, d, c) {
   const s = w / (2 * Math.hypot(v - y, u - x))
@@ -27,7 +24,7 @@ function guard(f, x) {
   const l = x - 1.46, y = 5.234
   for (let i = 0; i <= 16; i++) {
     const u = l + i * 0.1825
-    rect(f, u - 0.017, y, u + 0.017, y + 1.01, 0.43, iron)
+    panel(f, u - 0.017, y, u + 0.017, y + 1.01, 0.43, iron)
     if (i < 16) {
       const s = i % 2 === 0 ? 1 : -1
       strip(f, u + 0.091 * (1 + s), y + 0.146, u + 0.091 * (1 - s), y + 0.857, 0.024, 0.435, iron)
@@ -50,15 +47,15 @@ function opening(f, x, [y, head, width], door, level) {
     f.face([[...a, 0], [...b, 0], [...b, depth], [...a, depth]], recess, 0, [1, 0.93, 0.64, 0.8][i])
   }
   const color = door ? 0x272838 : [0x444e50, 0x516174, 0x737c87][level]
-  rect(f, l, s, r, h, depth, color, 9.375)
+  panel(f, l, s, r, h, depth, color, 9.375)
   for (let i = 0; i <= 4; i++) {
     const a = l + w * i / 4, t = i === 2 ? 0.045 : 0.027
-    rect(f, a - t, s, a + t, h, depth + 0.043, sash)
+    panel(f, a - t, s, a + t, h, depth + 0.043, sash)
   }
   const divisions = [4, 6, 3][level]
   for (let i = 0; i <= divisions; i++) {
     const v = s + (h - s) * i / divisions, d = i === divisions - 2 ? 0.06 : 0.029
-    rect(f, l, v - d, r, v + d, depth + 0.071, sash)
+    panel(f, l, v - d, r, v + d, depth + 0.071, sash)
   }
   if (door) {
     f.box(l - 0.162, h, -0.023, r + 0.162, h + 0.119, 0.124, trim)
@@ -86,25 +83,25 @@ function bays(f, fit) {
     for (const [i, x] of fit.axes.entries()) {
       const door = i === 2 && !level
       const [l, r] = opening(f, x, tier, door, level)
-      rect(f, end, last, l, h, 0, wall)
-      rect(f, l, last, r, door ? 0 : y, 0, wall)
-      if (level === 0 && !door) rect(f, l, h, r, 3.843, 0, wall)
-      if (level === 0) rect(f, end, h, l, 3.843, 0, wall)
+      panel(f, end, last, l, h, 0, wall)
+      panel(f, l, last, r, door ? 0 : y, 0, wall)
+      if (level === 0 && !door) panel(f, l, h, r, 3.843, 0, wall)
+      if (level === 0) panel(f, end, h, l, 3.843, 0, wall)
       if (!level) {
         for (let j = 1; j <= 6; j++) {
           const v = h - j * 0.468
-          rect(f, end, v, l, v + 0.019, 0.012, grout)
-          if (j % 2) rect(f, (l + end) / 2, v, (l + end) / 2 + 0.021, v + 0.468, 0.012, grout)
+          panel(f, end, v, l, v + 0.019, 0.012, grout)
+          if (j % 2) panel(f, (l + end) / 2, v, (l + end) / 2 + 0.021, v + 0.468, 0.012, grout)
         }
         if (!door) for (let j = -2; j <= 2; j++) strip(f, x + j * 0.49, h, x + j * 0.72, 4.84, 0.027, 0.016, grout)
       }
       end = r
     }
-    rect(f, end, last, w, h, 0, wall)
+    panel(f, end, last, w, h, 0, wall)
     last = level === 0 ? 3.843 : h
-    if (level === 0) rect(f, end, h, w, last, 0, wall)
+    if (level === 0) panel(f, end, h, w, last, 0, wall)
   }
-  rect(f, 0, last, w, 17.815, 0, wall)
+  panel(f, 0, last, w, 17.815, 0, wall)
 }
 
 function sculpture(f, x, i) {
@@ -144,8 +141,8 @@ function pilaster(f, x, edge) {
   }
   for (let j = 0; j < (edge ? 4 : 8); j++) {
     const u = x - r + 0.061 + j * 0.122
-    rect(f, u - 0.026, 6.21, u + 0.026, 13.93, 0.125, grout)
-    rect(f, u + 0.027, 6.21, u + 0.061, 13.93, 0.129, trim)
+    panel(f, u - 0.026, 6.21, u + 0.026, 13.93, 0.125, grout)
+    panel(f, u + 0.027, 6.21, u + 0.061, 13.93, 0.129, trim)
   }
   for (const dx of edge ? [0] : [-0.38, 0, 0.38]) {
     const u = x + dx
@@ -202,7 +199,7 @@ function entrance(f, x) {
     for (const y of [0.194, 1.56]) box(Math.min(u, end), y, 0.985, Math.max(u, end), y + 0.067, 1.035, iron)
     for (let i = 1; i <= 47; i++) {
       const q = u + (end - u) * i / 47
-      rect(f, q - 0.015, 0, q + 0.015, 1.696, 1.014, iron)
+      panel(f, q - 0.015, 0, q + 0.015, 1.696, 1.014, iron)
       face([[q - 0.045, 1.69, 1.014], [q + 0.045, 1.69, 1.014], [q, 1.821, 1.014]], iron)
     }
   }

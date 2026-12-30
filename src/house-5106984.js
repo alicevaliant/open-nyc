@@ -1,14 +1,11 @@
 import { rowFrame } from './row-frame.js'
 import { lettering } from './lettering.js'
+import { panel } from './kit/panel.js'
 
 // Temple Emanu-El, Post Avenue. The captioned view looks across the
 // street-left corner, almost down the front wall. +z points to the street.
 const green = 0x37655e, lap = 0x284644, white = 0xeeeae1, shadow = 0xaeb6bd,
   lining = 0xd3d7d9, metal = 0x443e36, roof = 0x554f49, glass = 0x4b5961
-
-function panel({ face }, l, y, r, h, z, color, kind = 0, light = 1) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind, light)
-}
 
 // Keep the arch clear, including the return to the glass. The wide side
 // opening continues below the neighboring roof in the photograph.

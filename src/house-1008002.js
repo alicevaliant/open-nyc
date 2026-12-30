@@ -1,7 +1,7 @@
 import earcut from 'earcut'
-import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
 import { panel } from './kit/panel.js'
+import { frontPlan } from './kit/plan.js'
 
 const ivory = 0xf3e8d5, stone = 0xe5d5bd, cream = 0xfff6e6, shadow = 0xb6a58f
 const frame = 0xbeb8aa, dark = 0x443c36, glass = 0x485a68, roof = 0x836e61
@@ -158,9 +158,7 @@ export function draw(batch, { ring }) {
   pediment(g)
   for (const f of walls.slice(3)) panel(f, 0, -1.4, f.length, 24.12, 0, 0x977362)
 
-  const [a,b] = ring, dx = b[0]-a[0], dz = b[1]-a[1]
-  const scale = TILE / (4096 * Math.hypot(dx,dz))
-  const plan = ring.map(([x,z]) => [((x-a[0])*dx+(z-a[1])*dz)*scale, ((z-a[1])*dx-(x-a[0])*dz)*scale])
+  const plan = frontPlan(ring)
   const ids = earcut(plan.flat())
   for (let i = 0; i < ids.length; i += 3) {
     p.face(ids.slice(i,i+3).map((j) => [plan[j][0],23.97,plan[j][1]]), roof, 5)

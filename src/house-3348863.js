@@ -1,12 +1,9 @@
 import { rowFrame } from './row-frame.js'
 import { lettering } from './lettering.js'
+import { panel } from './kit/panel.js'
 
 const stucco = 0xd6c5ad, ledge = 0xe7d9c7, terra = 0xb38a72, bronze = 0x473730,
   iron = 0x25282b, cream = 0xf4eede, slate = 0x354456
-
-function panel({ face }, l, y, r, h, z, color, kind = 0, light = 1) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind, light)
-}
 
 // Segmental heads. The underside of the arch runs back to the glazing
 // (or entrance), not just to the face of the wall.

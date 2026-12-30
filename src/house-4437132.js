@@ -1,6 +1,6 @@
 import earcut from 'earcut'
-import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { depthPlan } from './kit/plan.js'
 
 const brick = 0xca9178, block = 0xb9b0a6, trim = 0xe2dcd0, course = 0x9f8a80
 const glass = 0x4b6471, metal = 0xa4afb1, roof = 0x878480, shadow = 0x574945
@@ -18,12 +18,7 @@ function slab({ face }, polygon, y, h, color) {
 function wings(f, ring, levels) {
   const [base, low, , , , , spine, , west, east, court, far, branch, rear] = levels
   // Keep the many shallow Broadway notches rather than squaring off the campus.
-  const [[x, z], [u, v]] = ring
-  const scale = TILE / 4096 / Math.hypot(u - x, v - z)
-  const outline = ring.map(([a, b]) => [
-    ((a - x) * (u - x) + (b - z) * (v - z)) * scale,
-    ((a - x) * (v - z) - (b - z) * (u - x)) * scale,
-  ])
+  const outline = depthPlan(ring)
   slab(f, outline, -1, base, block)
   const { box } = f
   box(-67.86, base, -27.56, -54, west, -14.62, brick)

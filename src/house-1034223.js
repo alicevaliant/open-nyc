@@ -1,7 +1,7 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
 import { panel } from './kit/panel.js'
-import { TILE } from './geo.js'
+import { frontPlan } from './kit/plan.js'
 
 const brick = 0x92564c, darkBrick = 0x78473f, stone = 0xd6c9b8, cap = 0xecdfcd
 const shadow = 0xa49687, iron = 0x373435, cream = 0xebe1ce, roof = 0x776f68
@@ -11,12 +11,7 @@ const axis = 30.42
 // underneath the 36.57 m return at the front, not at the through-lot centroid.
 function envelope(f, ring) {
   const { face, box, length: w } = f
-  const dx = ring[1][0] - ring[0][0], dz = ring[1][1] - ring[0][1]
-  const scale = TILE / 4096 / Math.hypot(dx, dz)
-  const plan = ring.map(([x, z]) => {
-    const u = x - ring[0][0], v = z - ring[0][1]
-    return [(u * dx + v * dz) * scale, (v * dx - u * dz) * scale]
-  })
+  const plan = frontPlan(ring)
   const triangles = earcut(plan.flat())
   for (let i = 0; i < triangles.length; i += 3) {
     face(triangles.slice(i, i + 3).map(j => [plan[j][0], 14.55, plan[j][1]]), roof, 5)

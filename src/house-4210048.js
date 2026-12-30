@@ -1,6 +1,6 @@
 import earcut from 'earcut'
-import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { frontPlan } from './kit/plan.js'
 
 // 164th Street, Jamaica. Metres along the inset central run. Only the lower
 // entry is recorded in the close-up; use the scan for the projecting gable.
@@ -9,10 +9,7 @@ const slate = 0x685f56, bronze = 0x342e29, lite = 0x334044, muntin = 0xe3d6b9
 const axis = 22.54
 
 function shell(batch, ring, { box, face }) {
-  const [[x, z], [b, d]] = ring
-  const angle = Math.atan2(d - z, b - x)
-  const u = Math.cos(angle) * TILE / 4096, v = Math.sin(angle) * TILE / 4096
-  const plan = ring.map(([a, c]) => [(a - x) * u + (c - z) * v, (c - z) * u - (a - x) * v])
+  const plan = frontPlan(ring)
   const triangles = earcut(plan.flat())
   for (let i = 0; i < triangles.length; i += 3) {
     face(triangles.slice(i, i + 3).map(j => [plan[j][0], 13.17, plan[j][1]]), slate, 5)

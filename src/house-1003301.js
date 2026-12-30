@@ -1,7 +1,7 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
 import { panel } from './kit/panel.js'
-import { TILE } from './geo.js'
+import { frontPlan } from './kit/plan.js'
 
 // 51 Market Street. x runs north from the left end of the cornice.
 const brick = 0xad5944, stone = 0x815c50, shadow = 0x472d29, sandstone = 0xb48669
@@ -23,9 +23,7 @@ const openings = [
 
 function shell(f, ring) {
   const { face, length: w } = f
-  const [[a, b], [c, d]] = ring, scale = TILE/4096
-  const u = (c-a)*scale/w, v = (d-b)*scale/w
-  const points = ring.map(([i, j]) => [((i-a)*u+(j-b)*v)*scale, ((j-b)*u-(i-a)*v)*scale])
+  const points = frontPlan(ring)
   // Intersection of the long north wall with the rear step.
   const [x, z] = points[2], cut = points[6][1]
   points.push([w+(x-w)*cut/z, cut])

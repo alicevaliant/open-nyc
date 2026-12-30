@@ -1,18 +1,16 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
-import { gunzipSync } from 'node:zlib'
+import { loadHouseTile } from '../support/house-mesh.js'
 import { Ray, Vector3 } from 'three'
 import { TILE, unlisted } from '../src/geo.js'
-import { Batch, decode, features } from '../src/tiles.js'
+import { Batch, features } from '../src/tiles.js'
 import { studiesFor } from '../src/study.js'
 import { indexSurface } from '../src/surfaces.js'
 import spec from '../surveys/1036061.json' with { type: 'json' }
 
 test('595 Madison Avenue: clock bay, gallery piers, paired upper lights and setback tower', () => {
   const [tx, ty] = spec.tile
-  const file = new URL(`../public/harbor/14-${tx}-${ty}.gz`, import.meta.url)
-  const tile = decode(gunzipSync(readFileSync(file)))
+  const tile = loadHouseTile(`${tx}-${ty}`)
   const study = studiesFor(spec.tile.join(','))
   const feature = [...features(tile.building)].find((f) => f.id === spec.feature)
   const rings = feature.loadGeometry()

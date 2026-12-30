@@ -1,15 +1,13 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
-import { gunzipSync } from 'node:zlib'
-import { Batch, decode, features } from '../src/tiles.js'
+import { loadHouseTile } from '../support/house-mesh.js'
+import { Batch, features } from '../src/tiles.js'
 import { studiesFor } from '../src/study.js'
 import { TILE } from '../src/geo.js'
 import spec from '../surveys/1015700.json' with { type: 'json' }
 
 test('28 West 28th: grouped part, paired lights, arch crown above retained shop and shallow roof fall', () => {
-  const url = new URL('../public/harbor/14-4824-6158.gz', import.meta.url)
-  const layer = decode(gunzipSync(readFileSync(url))).building
+  const layer = loadHouseTile('4824-6158').building
   const part = [...features(layer)].find(f => f.id === 2418449440)
   const select = studiesFor('4824,6158')
   const matches = part.loadGeometry().map(r => select(part, [r], spec.bin)).filter(Boolean)

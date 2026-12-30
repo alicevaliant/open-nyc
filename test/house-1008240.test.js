@@ -1,17 +1,13 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { assertTriangleAreas } from '../support/house-mesh.js'
-import { readFileSync } from 'node:fs'
-import { gunzipSync } from 'node:zlib'
+import { loadHouseFeature, assertTriangleAreas } from '../support/house-mesh.js'
 import { Ray, Vector3 } from 'three'
 import { TILE } from '../src/geo.js'
-import { Batch, decode, features } from '../src/tiles.js'
+import { Batch } from '../src/tiles.js'
 import { studiesFor } from '../src/study.js'
 import spec from '../surveys/1008240.json' with { type: 'json' }
 
-const url = new URL(`../public/harbor/14-${spec.tile.join('-')}.gz`, import.meta.url)
-const { building } = decode(gunzipSync(readFileSync(url)))
-const feature = [...features(building)].find(f => f.id === spec.feature)
+const feature = loadHouseFeature(spec)
 const study = studiesFor(spec.tile.join(','))
 const draws = feature.loadGeometry().map(r => study(feature, [r], spec.bin)).filter(Boolean)
 assert.equal(draws.length, 1)

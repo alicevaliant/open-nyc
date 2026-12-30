@@ -1,14 +1,11 @@
 import { TILE } from './geo.js'
 import { wallPlan } from './facades.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const stone = 0x947972, trim = 0x775f58, base = 0x654d49, shadow = 0x392f32
 const paint = 0xf1ede6, iron = 0x272932, brass = 0xc8a670, glass = 0x414554
 const grade = -0.68
-
-function slab({ face }, l, y, r, t, z, col, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, t, z], [l, t, z]], col, kind)
-}
 
 // Cut the wall at both jambs. The rounded pieces above each light are filled below.
 function wall(f, holes) {
@@ -17,7 +14,7 @@ function wall(f, holes) {
     const y = cuts[i - 1], t = cuts[i], ends = [0, f.length]
     for (const [l, low, r, high] of holes) if (low <= y && t <= high) ends.push(l, r)
     ends.sort((a, b) => a - b)
-    for (let j = 0; j < ends.length; j += 2) slab(f, ends[j], y, ends[j + 1], t, 0, y < 4.45 ? base : stone)
+    for (let j = 0; j < ends.length; j += 2) panel(f, ends[j], y, ends[j + 1], t, 0, y < 4.45 ? base : stone)
   }
   for (const [l, y, r, h] of holes) {
     const corners = [[l, y], [r, y], [r, h], [l, h]]
@@ -49,13 +46,13 @@ function arch({ face, box }, x, spring, rx, ry, center) {
 
 function light(f, x, y, radius, spring, split) {
   const { box, face } = f, l = x - radius, r = x + radius
-  slab(f, l, y, r, spring, -0.22, glass, 9.375)
+  panel(f, l, y, r, spring, -0.22, glass, 9.375)
   for (const p of split ? [l + 0.04, x, r - 0.04] : [l + 0.04, r - 0.04]) {
     box(p - 0.04, y, -0.24, p + 0.04, spring, -0.127, paint)
   }
   for (const t of [y, spring - 2.22, spring - 0.075]) box(l, t, -0.235, r, t + 0.075, -0.126, paint)
   // Narrow amber perimeter panes and the diamond lattice between the meeting rails.
-  for (const p of [l + 0.1, r - 0.16]) slab(f, p, y + 0.13, p + 0.06, spring - 0.11, -0.205, 0x9e7444)
+  for (const p of [l + 0.1, r - 0.16]) panel(f, p, y + 0.13, p + 0.06, spring - 0.11, -0.205, 0x9e7444)
   const n = split ? 6 : 2, m = Math.round((spring - y) / 0.42)
   for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) {
     const dx = 2 * radius / n, dy = (spring - y) / m, a = l + i * dx, b = y + j * dy
@@ -67,7 +64,7 @@ function light(f, x, y, radius, spring, split) {
 
 function portico(f, x) {
   const { box } = f
-  slab(f, x - 1.21, 0.42, x + 1.21, 3.05, -0.32, 0xdcded6)
+  panel(f, x - 1.21, 0.42, x + 1.21, 3.05, -0.32, 0xdcded6)
   for (const s of [-1, 1]) {
     for (const a of [0.3, 0.88]) {
       const u = x + a * s
@@ -83,7 +80,7 @@ function portico(f, x) {
     box(p - 0.095, 2.88, 0.75, p + 0.095, 2.92, 0.97, iron)
     const q = x + s * 2.68
     box(q - 0.51, 0.56, -0.01, q + 0.51, 1.98, 0.12, iron)
-    slab(f, q - 0.4, 0.74, q + 0.4, 1.76, 0.132, s < 0 ? 0xbac5cb : shadow)
+    panel(f, q - 0.4, 0.74, q + 0.4, 1.76, 0.132, s < 0 ? 0xbac5cb : shadow)
     box(q - 0.52, 2.14, 0, q + 0.52, 2.6, 0.084, 0xd7cdc1)
   }
   for (let i = 0; i < 3; i++) box(x - 1.27, -0.05, i ? 0.59 + (i - 1) * 0.29 : -0.34, x + 1.27, 0.42 - i * 0.14, 0.59 + i * 0.29, trim)
@@ -112,7 +109,7 @@ function shell(m, f, [a, b, c, d], ridge) {
       side.box(0.43, 0, 0, 0.56, 12.34, 0.14, 0xc6c3c0)
       side.box(2.53, 8.13, 0, 3.37, 8.65, 0.24, 0x8f8981)
       for (const p of [16.5, 20.6]) {
-        slab(side, p - 0.76, 3.12, p + 0.76, 8.55, 0.014, shadow)
+        panel(side, p - 0.76, 3.12, p + 0.76, 8.55, 0.014, shadow)
         for (let i = 0; i < 12; i++) {
           const point = j => [p + 0.76 * Math.cos(j * Math.PI / 12), 8.55 + 0.76 * Math.sin(j * Math.PI / 12), 0.014]
           side.face([[p, 8.55, 0.014], point(i), point(i + 1)], shadow)
@@ -183,7 +180,7 @@ export function draw(m, { ring, fit }) {
     box(p - 1, 3.02, -0.14, p + 1, 3.16, 0.18, trim)
     for (const u of [-0.81, 0.81]) box(p + u - 0.105, 2.86, 0, p + u + 0.105, 3.02, 0.13, shadow)
     holes.push([p - 0.68, 0.49, p + 0.68, 1.75])
-    slab(f, p - 0.68, 0.49, p + 0.68, 1.75, -0.2, glass, 9.375)
+    panel(f, p - 0.68, 0.49, p + 0.68, 1.75, -0.2, glass, 9.375)
     for (let i = -4; i <= 4; i++) box(p + i * 0.148 - 0.017, 0.49, -0.09, p + i * 0.148 + 0.017, 1.75, 0.018, iron)
     for (const y of [0.48, 1.12, 1.72]) box(p - 0.69, y, -0.1, p + 0.69, y + 0.046, 0.02, iron)
     box(p - 0.05, 0.51, -0.22, p + 0.05, 1.72, -0.1, paint)

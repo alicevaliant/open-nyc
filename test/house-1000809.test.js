@@ -1,17 +1,15 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
-import { gunzipSync } from 'node:zlib'
+import { loadHouseTile } from '../support/house-mesh.js'
 import { Ray, Vector3 } from 'three'
 import { classifyRings } from '@mapbox/vector-tile'
 import { TILE } from '../src/geo.js'
-import { Batch, decode, features } from '../src/tiles.js'
+import { Batch, features } from '../src/tiles.js'
 import { studiesFor } from '../src/study.js'
 import spec from '../surveys/1000809.json' with { type: 'json' }
 
 function build(tile, id) {
-  const file = new URL(`../public/harbor/14-${tile.join('-')}.gz`, import.meta.url)
-  const layer = decode(gunzipSync(readFileSync(file))).building
+  const layer = loadHouseTile(tile.join('-')).building
   const f = [...features(layer)].find(f => f.id === id)
   const match = studiesFor(tile.join(','))
   const groups = classifyRings(f.loadGeometry()).filter(g => match(f, g, spec.bin))
@@ -54,7 +52,7 @@ test('65 Broadway: open court in the H shell, untouched bridge, podium and mecha
   near(front(13, 26).z, -17.62)
   near(roof(13, 30), 77.68)
   const { tile, bin } = spec
-  const layer = decode(gunzipSync(readFileSync(new URL(`../public/harbor/14-${tile.join('-')}.gz`, import.meta.url))))
+  const layer = loadHouseTile(tile.join('-'))
   const other = new Set([3752030670, 3752030620, 3752030610, 3752030652])
   for (const f of features(layer.building)) if (other.delete(f.id)) {
     for (const g of classifyRings(f.loadGeometry())) assert.equal(studiesFor(tile.join(','))(f, g, bin), undefined)

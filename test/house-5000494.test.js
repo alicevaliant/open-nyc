@@ -1,17 +1,14 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { packHouse, assertTriangleAreas, depthHit } from '../support/house-mesh.js'
-import { readFileSync } from 'node:fs'
-import { gunzipSync } from 'node:zlib'
+import { loadHouseTile, packHouse, assertTriangleAreas, depthHit } from '../support/house-mesh.js'
 import { Vector3 } from 'three'
-import { decode, features } from '../src/tiles.js'
+import { features } from '../src/tiles.js'
 import { TILE } from '../src/geo.js'
 import { draw } from '../src/house-5000494.js'
 import spec from '../surveys/5000494.json' with { type: 'json' }
 
 test('327 Westervelt is the projecting 13-edge part, not the whole 14 m map feature', () => {
-  const file = new URL('../public/harbor/14-4820-6164.gz', import.meta.url)
-  const tile = decode(gunzipSync(readFileSync(file)))
+  const tile = loadHouseTile('4820-6164')
   const feature = [...features(tile.building)].find((f) => f.id === spec.feature)
   assert.equal(feature.properties.render_height, 14)
   assert.deepEqual(spec.tile, [4820, 6164])

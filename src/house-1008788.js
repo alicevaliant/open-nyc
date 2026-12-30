@@ -1,6 +1,7 @@
 import { lettering } from './lettering.js'
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const sandstone = 0xbd947c, trim = 0xd4ac94, shadow = 0x865f50, lip = 0xe4bca6
 const glass = 0x6b7c80, dark = 0x39302b, roof = 0x81716d, cream = 0xfff1d1
@@ -41,10 +42,6 @@ function roofscape(f) {
   box(18.24,33.13,-23.73,23.14,36.51,-17.95,roof)
   box(18.12,33.5,-11.02,21.07,37.21,-6.87,roof)
   box(13,37.89,-2.77,13.12,47.3,-2.65,dark)
-}
-
-function panel({ face },l,b,r,t,z,color,kind=0) {
-  face([[l,b,z],[r,b,z],[r,t,z],[l,t,z]],color,kind)
 }
 
 // Cut-stone arch and recess. Thin lights use fewer facets than the great windows.

@@ -1,13 +1,10 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // First Unitarian, Pierrepont elevation. Local +z faces the street.
 const stone = 0x947565, ashlar = 0x9e7e6c, pale = 0xbea48c, deep = 0x6f554c
 const reveal = 0x473b3b, cap = 0xbaa08b, slate = 0x544f52, iron = 0x2f292a
 const glass = 0x466783, lead = 0x302e36, oak = 0x523529
-
-function rect({face}, l, b, r, t, z, color, kind = 0) {
-  face([[l,b,z], [r,b,z], [r,t,z], [l,t,z]], color, kind)
-}
 
 function volumes({face,box,length:w}, fit) {
   const [base,top,dx,ml,mr] = fit.nave
@@ -105,7 +102,7 @@ function tracery(f,x,b,y,r,z,n) {
     const u = x-r+i*pitch
     box(u-0.047,b,z,u+0.047,y+0.07,z+0.12,lead)
   }
-  for (let h=b+0.8;h<y;h+=0.87) rect(f,x-r,h,x+r,h+0.03,z+0.044,lead)
+  for (let h=b+0.8;h<y;h+=0.87) panel(f,x-r,h,x+r,h+0.03,z+0.044,lead)
   for (let i=0;i<n;i++) {
     const u = x-r+i*pitch
     for (const sign of [-1,1]) {
@@ -126,14 +123,14 @@ function tracery(f,x,b,y,r,z,n) {
 }
 
 function leaves(f, x, b, y, r, z) {
-  rect(f,x-r,b,x+r,y,z+0.015,oak)
+  panel(f,x-r,b,x+r,y,z+0.015,oak)
   for (let i=0;i<16;i++) {
     const l=x-r+i*r/8
-    rect(f,l,b,l+0.016,y,z+0.045,iron)
+    panel(f,l,b,l+0.016,y,z+0.045,iron)
   }
   for (const sign of [-1,1]) {
     const c=x+sign*r*0.5
-    for (const h of [b+0.21,y-0.45]) rect(f,c-r*0.44,h,c+r*0.44,h+0.11,z+0.055,iron)
+    for (const h of [b+0.21,y-0.45]) panel(f,c-r*0.44,h,c+r*0.44,h+0.11,z+0.055,iron)
     f.box(x+sign*0.13-0.03,b+0.99,z,x+sign*0.13+0.03,b+1.34,z+0.13,cap)
   }
   f.box(x-0.036,b,z,x+0.036,y,z+0.071,deep)
@@ -145,7 +142,7 @@ function opening(f, x, b, head, width, front, count) {
   const r = width/2, depth = front-(count ? 0.32 : 0.58)
   const spring = head - r*(count ? 1.64 : 1.51)
   const {face,box} = f
-  rect(f,x-r,b,x+r,spring,depth,glass,9.375)
+  panel(f,x-r,b,x+r,spring,depth,glass,9.375)
   if (count) tracery(f,x,b,spring,r,depth,count)
   else leaves(f,x,b,spring,r,depth)
   for (const sign of [-1,1]) {
@@ -178,12 +175,12 @@ function opening(f, x, b, head, width, front, count) {
 }
 
 function wall(f,l,r,b,t,z) {
-  rect(f,l,b,r,t,z,stone)
+  panel(f,l,b,r,t,z,stone)
   for (let i=Math.ceil(b/0.39);i*0.39+0.018<t;i++) {
     const y=i*0.39
-    rect(f,l,y,r,y+0.018,z+0.012,0xad9180)
+    panel(f,l,y,r,y+0.018,z+0.012,0xad9180)
     for (let u=l+0.47*(i%2+1);u+0.02<r;u+=0.96) {
-      rect(f,u,y,u+0.02,Math.min(y+0.39,t),z+0.013,0xa48676)
+      panel(f,u,y,u+0.02,Math.min(y+0.39,t),z+0.013,0xa48676)
     }
   }
 }

@@ -1,12 +1,9 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const stone = 0xc6bba8, cool = 0xb1a998, shade = 0x847b70, light = 0xe0d0b6
 const reveal = 0x71675d, glass = 0x332f35, lead = 0x504c4d, slate = 0x686868
 const tau = Math.PI * 2
-
-function rect(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l,y,z], [r,y,z], [r,h,z], [l,h,z]], color, kind)
-}
 
 // Two tapered arcs meet at the apex. Parameter t runs from impost to apex.
 function point(x, y, r, rise, z, sign, t) {
@@ -45,7 +42,7 @@ function greatWindow(f, x) {
   box(0,-0.62,-1.41,8.71,24,-1.27,cool)
   box(0,-0.61,-1.32,8.71,sill,-0.88,shade)
   box(0,sill-0.31,-0.94,8.71,sill,-0.53,stone)
-  rect(f,x-3.01,sill,x+3.01,spring,-1.219,glass,9.25)
+  panel(f,x-3.01,sill,x+3.01,spring,-1.219,glass,9.25)
   for (const s of [-1,1]) {
     const side = x + s * 4.463
     const jamb = x + s * 3.82
@@ -82,7 +79,7 @@ function greatWindow(f, x) {
     if (i===5) break
     arch(f,u+0.592,15.27,0.49,1.092,-0.983,0.608,1.306,-0.976,light,6)
     arch(f,u+0.592,15.19,0.358,0.729,-0.99,0.399,0.84,-0.977,stone,5)
-    for (let j = 1; j < 6; j++) rect(f,u+0.09,sill+j*1.29,u+1.094,sill+j*1.29+0.028,-1.168,lead)
+    for (let j = 1; j < 6; j++) panel(f,u+0.09,sill+j*1.29,u+1.094,sill+j*1.29+0.028,-1.168,lead)
   }
 }
 
@@ -104,7 +101,7 @@ function tower(f,x,z,w,north) {
     box(a-0.295,25.96,-1.41,a+0.295,26.69,z-0.137,cool)
     box(a-0.372,25.89,z-0.364,a+0.372,26.0,z+0.066,light)
     const b=x+s*0.788, r=0.333, y=23.42
-    rect(f,b-r,18.75,b+r,y,z-0.238,glass)
+    panel(f,b-r,18.75,b+r,y,z-0.238,glass)
     for (let j = 0; j < 10; j++) {
       const a = t => [b+r*Math.cos(t*Math.PI/10),y+r*Math.sin(t*Math.PI/10),z-0.238]
       face([[b,y,z-0.238],a(j),a(j+1)],glass)
@@ -132,13 +129,13 @@ function tower(f,x,z,w,north) {
     pyramid(f,x,z+0.32,0.326,0.312,17.48,18.86,stone)
   } else {
     box(x-0.205,11.63,z+0.09,x+0.205,12.83,z+0.193,light)
-    rect(f,x-0.103,11.8,x+0.103,12.68,z+0.201,lead)
+    panel(f,x-0.103,11.8,x+0.103,12.68,z+0.201,lead)
   }
 }
 
 function lateral(f,x) {
   const {box,face}=f, spring=16.9, bottom=9.51
-  rect(f,x-2.18,bottom,x+2.18,spring,0.037,glass,9.25)
+  panel(f,x-2.18,bottom,x+2.18,spring,0.037,glass,9.25)
   for (const s of [-1,1]) {
     const p=i => point(x,spring,2.18,3.04,0.037,s,i/9)
     for (let i=0; i<9; i++) face([[x,spring,0.037],p(i),p(i+1)],glass,9.25)
@@ -155,7 +152,7 @@ function lateral(f,x) {
   }
   tracery(f,x,18.49,1.047,0.091,8)
   for (const s of [-1,1]) ring(f,x+s*1.389,17.61,0.448,0.073,0.113,light,13)
-  for (let i=1; i<5; i++) rect(f,x-2.18,bottom+1.41*i,x+2.18,bottom+1.41*i+0.054,0.067,lead)
+  for (let i=1; i<5; i++) panel(f,x-2.18,bottom+1.41*i,x+2.18,bottom+1.41*i+0.054,0.067,lead)
   box(x-2.48,bottom-0.15,-0.056,x+2.48,bottom,0.245,cool)
 }
 
@@ -181,10 +178,10 @@ function northWall(f) {
   // Staggered ashlar joints kept off the window plane.
   for (let i=0; i<41; i++) {
     const y=6.77+0.386*i
-    rect(f,0,y,w,y+0.012,0.009,0xb4a998)
+    panel(f,0,y,w,y+0.012,0.009,0xb4a998)
     for (let j=0; j<7; j++) {
       const u=(i*11.21+j*6.1)%43.55
-      rect(f,u,y+0.014,u+1.17,y+0.369,0.013,(i+j)%2 ? 0xbfb5a3 : 0xcfc2af)
+      panel(f,u,y+0.014,u+1.17,y+0.369,0.013,(i+j)%2 ? 0xbfb5a3 : 0xcfc2af)
     }
   }
   for (const d of [19.38,27.75,36.12]) lateral(f,46.64-d)
@@ -194,7 +191,7 @@ function northWall(f) {
     buttress(f,46.64-d,19.52,0.329,1.01)
     box(46.64-d-0.28,22.67,-0.272,46.64-d+0.28,23.72,0.352,cool)
   }
-  rect(f,w-1.057,8.87,w-0.831,10.28,0.049,lead)
+  panel(f,w-1.057,8.87,w-0.831,10.28,0.049,lead)
 }
 
 function nave(f) {

@@ -1,17 +1,15 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
-import { gunzipSync } from 'node:zlib'
+import { loadHouseTile } from '../support/house-mesh.js'
 import { classifyRings } from '@mapbox/vector-tile'
-import { Batch, decode, features } from '../src/tiles.js'
+import { Batch, features } from '../src/tiles.js'
 import { TILE } from '../src/geo.js'
 import { studiesFor } from '../src/study.js'
 import { indexSurface } from '../src/surfaces.js'
 import spec from '../surveys/3008877.json' with { type: 'json' }
 
 test('685 Columbia Street: exact part selection and packed roof profile', () => {
-  const path = new URL(`../public/harbor/14-${spec.tile.join('-')}.gz`, import.meta.url)
-  const tile = decode(gunzipSync(readFileSync(path)))
+  const tile = loadHouseTile(spec.tile.join('-'))
   const feature = [...features(tile.building)].find(f => f.id === spec.feature)
   const select = studiesFor(spec.tile.join(','))
   const matches = classifyRings(feature.loadGeometry()).filter(r => select(feature, r, spec.bin))

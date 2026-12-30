@@ -1,7 +1,7 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
 import { panel } from './kit/panel.js'
-import { TILE } from './geo.js'
+import { depthPlan } from './kit/plan.js'
 
 const cream = 0xe7cba0, band = 0xc48165, brick = 0xb3634c, cap = 0xaca197
 const dark = 0x302c30, rail = 0x433733, lintel = 0xf0dfc3
@@ -11,12 +11,7 @@ const floor = 2.99
 // volume occupies the whole polygon. The tower stops short of both lot ends.
 function mass(f, ring) {
   const { face, box, length } = f
-  const [[x, z], [X, Z]] = ring
-  const scale = (TILE / 4096) ** 2 / length
-  const base = ring.map(([a, b]) => [
-    ((a - x) * (X - x) + (b - z) * (Z - z)) * scale,
-    ((a - x) * (Z - z) - (b - z) * (X - x)) * scale,
-  ])
+  const base = depthPlan(ring)
   const lerp = (a, b, t) => a.map((q, i) => q + (b[i] - q) * t)
   const north = lerp(base[0], base[8], 0.52), south = lerp(base[1], base[2], 0.55)
   const plan = [base[0], base[1], south, [19.62, 20.47], [16.47, 21.92], ...base.slice(4, 6), north]

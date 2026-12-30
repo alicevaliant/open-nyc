@@ -1,6 +1,6 @@
 import { rowFrame } from './row-frame.js'
 import { lettering } from './lettering.js'
-import { TILE } from './geo.js'
+import { frontPlan } from './kit/plan.js'
 
 const limestone = 0xd9ceba, trim = 0xeee3d0, shade = 0xa39787, bronze = 0x3b3834
 const patina = 0x78a39d, glass = 0x344451, roof = 0x648a8d, iron = 0x26282b
@@ -9,12 +9,7 @@ const patina = 0x78a39d, glass = 0x344451, roof = 0x648a8d, iron = 0x26282b
 // on either side of the ridge. The two outer wings have different sections.
 function shell(f, ring) {
   const { face } = f
-  const [a, b] = ring, dx = b[0] - a[0], dz = b[1] - a[1]
-  const scale = TILE / 4096 / Math.hypot(dx, dz)
-  const plan = ring.map(([x, z]) => [
-    ((x - a[0]) * dx + (z - a[1]) * dz) * scale,
-    ((z - a[1]) * dx - (x - a[0]) * dz) * scale,
-  ])
+  const plan = frontPlan(ring)
   const at = ([x, z], y) => [x, y, z]
   for (let i = 0; i < plan.length; i++) {
     if (i === 2) continue // recessed vestibule

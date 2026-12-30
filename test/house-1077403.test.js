@@ -1,17 +1,15 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
-import { gunzipSync } from 'node:zlib'
+import { loadHouseTile } from '../support/house-mesh.js'
 import { classifyRings } from '@mapbox/vector-tile'
 import { Ray, Triangle, Vector3 } from 'three'
 import { TILE } from '../src/geo.js'
-import { Batch, decode, features } from '../src/tiles.js'
+import { Batch, features } from '../src/tiles.js'
 import { studiesFor } from '../src/study.js'
 import spec from '../surveys/1077403.json' with { type: 'json' }
 
 function part(tile, id) {
-  const file = new URL(`../public/harbor/14-${tile.join('-')}.gz`, import.meta.url)
-  const layer = decode(gunzipSync(readFileSync(file))).building
+  const layer = loadHouseTile(tile.join('-')).building
   const feature = [...features(layer)].find(f => f.id === id)
   const match = studiesFor(tile.join(','))
   const matches = []
@@ -84,7 +82,7 @@ test('Gold Street: lower wing and distinct roof projection, leaving mapped upper
   near(top(40, 0.7), 28.95)
   near(top(16, 10), 33.68)
   for (const [x, d] of [[42, 6], [27, 8], [33, 10]]) near(top(x, d), 33.68)
-  const layer = decode(gunzipSync(readFileSync(new URL('../public/harbor/14-4823-6160.gz', import.meta.url)))).building
+  const layer = loadHouseTile('4823-6160').building
   const match = studiesFor('4823,6160')
   for (const id of [3758909892, 3758909902, 3758909912]) {
     const feature = [...features(layer)].find(f => f.id === id)

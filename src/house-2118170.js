@@ -1,6 +1,7 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const stone = 0xd2bc9f, light = 0xeee1cc, shade = 0xaa957a, trim = 0xbfab90
 const bronze = 0x726859, frame = 0x756853, glass = 0x536571, roof = 0x716359
@@ -53,20 +54,16 @@ function mass(f, ring) {
   }
 }
 
-function sheet(f,l,y,r,h,z,color,kind=0) {
-  f.face([[l,y,z],[r,y,z],[r,h,z],[l,h,z]],color,kind)
-}
-
 function panes(f,x,y,w,h,n,door=false) {
   const l=x-w/2,r=x+w/2
-  sheet(f,l,y,r,h,0.056,frame)
-  sheet(f,l+0.09,y+0.08,r-0.09,h-0.08,0.084,door ? 0x313334 : glass,door ? 9.25 : 9.375)
+  panel(f,l,y,r,h,0.056,frame)
+  panel(f,l+0.09,y+0.08,r-0.09,h-0.08,0.084,door ? 0x313334 : glass,door ? 9.25 : 9.375)
   for (let i=1; i<n; i++) {
     const p = l+w*i/n
-    sheet(f,p-0.044,y,p+0.044,h,0.111,door ? light : frame)
+    panel(f,p-0.044,y,p+0.044,h,0.111,door ? light : frame)
   }
   const transom = h-(h-y)*0.28
-  sheet(f,l,transom-0.065,r,transom+0.065,0.118,door ? light : frame)
+  panel(f,l,transom-0.065,r,transom+0.065,0.118,door ? light : frame)
   if (door) {
     for (const p of [l,r]) f.box(p-0.13,y,0,p+0.13,h,0.212,light)
   }
@@ -89,7 +86,7 @@ function arch(f,x,y,r,top) {
   f.box(x-r-0.2,y-0.17,0,x+r+0.2,y,0.21,light)
   for (let i=0; i<=12; i++) {
     const p=x+r*(i/6-1)
-    sheet(f,p-0.026,y,p+0.026,y+0.49,0.23,frame)
+    panel(f,p-0.026,y,p+0.026,y+0.49,0.23,frame)
   }
   f.box(x-r,y+0.46,0.19,x+r,y+0.54,0.261,bronze)
 }
@@ -115,7 +112,7 @@ function cornice(f,y,depth) {
   f.box(-0.09,y-0.54,0,f.length+0.09,y-0.32,depth-0.13,trim)
   f.box(-0.17,y-0.14,0,f.length+0.17,y+0.12,depth,light)
   for (let x=0.28; x<f.length; x+=0.49) {
-    sheet(f,x-0.104,y-0.35,x+0.104,y-0.123,depth-0.039,light)
+    panel(f,x-0.104,y-0.35,x+0.104,y-0.123,depth-0.039,light)
   }
 }
 
@@ -124,8 +121,8 @@ function wing(f,n,attic) {
   for (const y of [3.74,8.38,15.48]) box(0,y-0.18,0,w,y+0.13,0.21,light)
   cornice(f,17.33,0.49)
   if (attic) {
-    sheet(f,0,17.41,w,21.77,0.015,roof)
-    for (let x=0.15; x<w; x+=0.68) sheet(f,x,17.45,x+0.042,21.74,0.036,bronze)
+    panel(f,0,17.41,w,21.77,0.015,roof)
+    for (let x=0.15; x<w; x+=0.68) panel(f,x,17.45,x+0.042,21.74,0.036,bronze)
   }
   for (let i=0; i<n; i++) {
     const x = step*(i+0.5)
@@ -175,7 +172,7 @@ function portico(f) {
     const z=3.94+0.34*i
     const t = 4*(24-i)/25
     box(0.56,-0.56,z,w-0.56,t,z+0.34,light)
-    sheet(f,0.56,t-0.151,w-0.56,t-0.022,z+0.345,shade)
+    panel(f,0.56,t-0.151,w-0.56,t-0.022,z+0.345,shade)
   }
   for (const x of [0.47,w-0.47]) {
     for (let i=0; i<4; i++) {

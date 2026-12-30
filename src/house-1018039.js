@@ -1,6 +1,6 @@
 import earcut from 'earcut'
-import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { frontPlan } from './kit/plan.js'
 
 const shadeColor = 0x26272a
 const brick = 0x986e58, stone = 0xdecdb4, metal = 0x37363a, reveal = 0x644b41
@@ -10,13 +10,7 @@ const level = z => 11.70 + 0.0618 * z
 // Sloped roof continued across the tapered rear. The two narrow high runs
 // and two crosswise ones are masses from the scan, not identified equipment.
 function shell(f, ring) {
-  const [a, b] = ring
-  const unit = TILE / 4096
-  const u = (b[0] - a[0]) * unit / f.length, v = (b[1] - a[1]) * unit / f.length
-  const plan = ring.map(([x, z]) => [
-    ((x - a[0]) * u + (z - a[1]) * v) * unit,
-    ((z - a[1]) * u - (x - a[0]) * v) * unit,
-  ])
+  const plan = frontPlan(ring)
   const ids = earcut(plan.flat())
   const pt = (i, y) => [plan[i][0], y ?? level(plan[i][1]), plan[i][1]]
   for (let i = 0; i < ids.length; i += 3)

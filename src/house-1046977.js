@@ -1,14 +1,11 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0x735449, shadow = 0x4a3530, lintel = 0x916e5d
 const limestone = 0xbfae96, pale = 0xd9c9b1, reveal = 0x785f51, steel = 0x302e2d
 const glass = 0x475360, slate = 0x606066
-
-function panel({face},l,b,r,t,z,c,kind=0) {
-  face([[l,b,z],[r,b,z],[r,t,z],[l,t,z]],c,kind)
-}
 
 // The front and the adjoining long north elevation meet at the corner.
 function roof(f,ring) {

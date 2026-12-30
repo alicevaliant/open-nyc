@@ -1,18 +1,13 @@
 import earcut from 'earcut'
-import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { frontPlan } from './kit/plan.js'
 
 const brick = 0x978c80, stone = 0xdbcdb5, pale = 0xefe2ce, shadow = 0x887967
 const iron = 0x292d31, bronze = 0x55514a, deck = 27.5
 
 // Preserve both light courts, including the slight skew between the wings.
 function shell({ face, box, length }, ring) {
-  const [a, b] = ring
-  const s = (TILE / 4096) ** 2 / length
-  const u = (b[0] - a[0]) * s, v = (b[1] - a[1]) * s
-  const plan = ring.map(([x, z]) => [
-    (x - a[0]) * u + (z - a[1]) * v, (z - a[1]) * u - (x - a[0]) * v,
-  ])
+  const plan = frontPlan(ring)
   const at = (i, y) => [plan[i][0], y, plan[i][1]]
   for (let i = 1; i < plan.length; i++) {
     const j = (i + 1) % plan.length

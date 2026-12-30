@@ -2,7 +2,7 @@ import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
 import { panel } from './kit/panel.js'
 import { lettering } from './lettering.js'
-import { TILE } from './geo.js'
+import { frontPlan } from './kit/plan.js'
 
 // Transfiguration, Maspeth. Perry Avenue is the high end of the site.
 const brick = 0xb46c49, roof = 0x544841, frame = 0x9fb79f, seam = 0xccd4be
@@ -145,9 +145,7 @@ function nave({ face, box }) {
 }
 
 function aisles(batch, f, ring) {
-  const [a, b] = ring, dx = b[0] - a[0], dz = b[1] - a[1]
-  const s = TILE / (4096 * Math.hypot(dx, dz))
-  const plan = ring.map(([x, z]) => [((x - a[0]) * dx + (z - a[1]) * dz) * s, ((z - a[1]) * dx - (x - a[0]) * dz) * s])
+  const plan = frontPlan(ring)
   const indices = earcut(plan.flat())
   for (let i = 0; i < indices.length; i += 3) {
     f.face(indices.slice(i, i + 3).map(j => [plan[j][0], 4.42, plan[j][1]]), roof)

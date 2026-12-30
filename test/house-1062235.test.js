@@ -1,15 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { inwardPoints, meshProbe } from '../support/house-mesh.js'
-import { readFileSync } from 'node:fs'
-import { gunzipSync } from 'node:zlib'
-import { Batch, decode, features } from '../src/tiles.js'
+import { loadHouseTile, inwardPoints, meshProbe } from '../support/house-mesh.js'
+import { Batch, features } from '../src/tiles.js'
 import { studiesFor } from '../src/study.js'
 import spec from '../surveys/1062235.json' with { type: 'json' }
 
 const [tx, ty] = spec.tile
-const file = new URL(`../public/harbor/14-${tx}-${ty}.gz`, import.meta.url)
-const tile = decode(gunzipSync(readFileSync(file)))
+const tile = loadHouseTile(`${tx}-${ty}`)
 const feature = [...features(tile.building)].find((f) => f.id === spec.feature)
 const match = studiesFor(spec.tile.join(','))
 const rings = feature.loadGeometry().filter((ring) => match(feature, [ring], 1062235))
@@ -34,8 +31,7 @@ test('1062235: pitched nave and drifting ridge; only the clipped northern copy i
   near(top(3, 20).y, 8.636, 0.01)
   near(top(12, 20).y, 7.967, 0.01)
   const { tile: [x, y], feature: id } = spec.bufferClip
-  const path = new URL(`../public/harbor/14-${x}-${y}.gz`, import.meta.url)
-  const layer = decode(gunzipSync(readFileSync(path))).building
+  const layer = loadHouseTile(`${x}-${y}`).building
   const adjacent = [...features(layer)].find((f) => f.id === id)
   const select = studiesFor(`${x},${y}`)
   const copies = adjacent.loadGeometry().filter((ring) => select(adjacent, [ring], spec.bin))

@@ -1,10 +1,8 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { packHouse, assertTriangleAreas, depthHit } from '../support/house-mesh.js'
-import { readFileSync } from 'node:fs'
-import { gunzipSync } from 'node:zlib'
+import { loadHouseTile, packHouse, assertTriangleAreas, depthHit } from '../support/house-mesh.js'
 import { Vector3 } from 'three'
-import { decode, features } from '../src/tiles.js'
+import { features } from '../src/tiles.js'
 import { wallStyle } from '../src/facades.js'
 import { TILE } from '../src/geo.js'
 import { draw } from '../src/house-1078701.js'
@@ -14,8 +12,7 @@ import { studiesFor } from '../src/study.js'
 import { classifyRings } from '@mapbox/vector-tile'
 
 test('31 Union Square West selects the corner and not the adjacent narrow building', () => {
-  const url = new URL(`../public/harbor/14-${spec.tile.join('-')}.gz`, import.meta.url)
-  const tile = decode(gunzipSync(readFileSync(url)))
+  const tile = loadHouseTile(spec.tile.join('-'))
   const feature = [...features(tile.building)].find((f) => f.id === spec.feature)
   const match = studiesFor(spec.tile.join(','))
   const parts = classifyRings(feature.loadGeometry())

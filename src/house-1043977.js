@@ -1,18 +1,14 @@
 import earcut from 'earcut'
-import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
 import { lettering } from './lettering.js'
+import { frontPlan } from './kit/plan.js'
 
 const brick = 0x996449, ash = 0x826655, buff = 0xc6ab83, pale = 0xe3cfaa,
   iron = 0x322f2a, glass = 0x45555b, gold = 0xab8951, canvas = 0x27252b
 
 function mass(f, ring, { base, upper, rim }) {
   const { face, box, length } = f
-  const [[a, b], [c, d]] = ring, k = TILE ** 2 / 4096 ** 2 / length
-  const plan = ring.map(([x, z]) => [
-    ((x - a) * (c - a) + (z - b) * (d - b)) * k,
-    ((z - b) * (c - a) - (x - a) * (d - b)) * k,
-  ])
+  const plan = frontPlan(ring)
   const p = ([x, z], y) => [x, y, z]
   function slab(loop, lo, hi, first) {
     for (let i = first; i < loop.length; i++) {

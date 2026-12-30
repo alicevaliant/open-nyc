@@ -1,12 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { packHouse, assertTriangleAreas } from '../support/house-mesh.js'
+import { loadHouseTile, packHouse, assertTriangleAreas } from '../support/house-mesh.js'
 import { Ray, Vector3 } from 'three'
-import { readFileSync } from 'node:fs'
-import { gunzipSync } from 'node:zlib'
 import { classifyRings } from '@mapbox/vector-tile'
 import { TILE } from '../src/geo.js'
-import { Batch, decode } from '../src/tiles.js'
+import { Batch } from '../src/tiles.js'
 import { studiesFor } from '../src/study.js'
 import { draw } from '../src/house-2002870.js'
 import spec from '../surveys/2002870.json' with { type: 'json' }
@@ -40,8 +38,7 @@ const near = (v, expected) => assert.ok(Math.abs(v - expected) < 0.003, `${v} vs
 
 test('All Hallows: only the exact street polygon selects the illustrated mesh', () => {
   const key = spec.tile.join('-'), study = studiesFor(spec.tile.join(','))
-  const file = new URL(`../public/harbor/14-${key}.gz`, import.meta.url)
-  const { building } = decode(gunzipSync(readFileSync(file)))
+  const { building } = loadHouseTile(key)
   let matches = 0
   for (let i = 0; i < building.length; i++) {
     const f = building.feature(i)
@@ -88,8 +85,7 @@ test('All Hallows: the front and rear blocks sit above three lower roofs', () =>
 
 test('BIN 2002870: only the matched neighboring buffer yields no Illustrated vertices', () => {
   const study = studiesFor('4827,6152')
-  const file = new URL('../public/harbor/14-4827-6152.gz', import.meta.url)
-  const { building } = decode(gunzipSync(readFileSync(file)))
+  const { building } = loadHouseTile('4827-6152')
   let matches = 0
   for (let i = 0; i < building.length; i++) {
     const f = building.feature(i)

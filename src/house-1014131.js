@@ -1,5 +1,6 @@
 import { rowFrame } from './row-frame.js'
 import { lettering } from './lettering.js'
+import { panel } from './kit/panel.js'
 
 // Emunath Israel. The three lights sit between four thin, projecting piers.
 // Height and depth are relative to the West 23rd Street end of the lot.
@@ -7,17 +8,13 @@ const cream = 0xead3ba, ashlar = 0xd3b89d, band = 0xc5b39d, base = 0xa99c91
 const cap = 0xf3e5d0, reveal = 0x857566, metal = 0x221f24, lead = 0x302e39
 const bronze = 0xa48b56, gilt = 0xc2a260, blue = 0x354674, indigo = 0x353753
 
-function rect({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
-
 function blocks(f, l, y, r, h) {
   let a = y
   for (let i = Math.floor(y / 0.492); a < h - 0.0001; i++) {
     const b = Math.min(h, (i + 1) * 0.492)
     if (b > a + 0.001) {
-      rect(f, l, a, r, b, 0, i % 4 === 2 ? 0xe6cfb9 : cream)
-      if (b < h) rect(f, l, b - 0.012, r, b, 0.018, 0xd3c0ad)
+      panel(f, l, a, r, b, 0, i % 4 === 2 ? 0xe6cfb9 : cream)
+      if (b < h) panel(f, l, b - 0.012, r, b, 0.018, 0xd3c0ad)
     }
     a = b
   }
@@ -54,7 +51,7 @@ function opening(f, x, r, y, spring, rise, top, low = false) {
       face([point(i, lo, z), point(i + 1, lo, z), point(i + 1, hi, z), point(i, hi, z)], paint)
     }
   }
-  rect(f, left, y, right, spring, -0.212, low ? color : indigo, 9.375)
+  panel(f, left, y, right, spring, -0.212, low ? color : indigo, 9.375)
   for (const a of [left, right]) {
     face([[a, y, 0], [a, spring, 0], [a, spring, -0.212], [a, y, -0.212]], reveal)
     box(a - 0.02, y, -0.217, a + 0.02, spring, -0.151, metal)
@@ -88,11 +85,11 @@ function stained(f, x, main, left = false) {
     f.box(x - a, h - 0.029, -0.209, x + a, h + 0.029, -0.067, metal)
     if (!i) continue
     const l = rows[i - 1]
-    if (h < spring && i % 2 === 0) rect(f, x - r + 0.04, l, x + r - 0.04, h, -0.2, blue, 9.375)
+    if (h < spring && i % 2 === 0) panel(f, x - r + 0.04, l, x + r - 0.04, h, -0.2, blue, 9.375)
     for (const offset of borders) {
       if (!offset) continue
       const q = x + offset + Math.sign(offset) * (main ? 0.196 : 0.08)
-      rect(f, q - 0.032, l + 0.08, q + 0.032, h - 0.08, -0.181, 0x666178)
+      panel(f, q - 0.032, l + 0.08, q + 0.032, h - 0.08, -0.181, 0x666178)
     }
   }
   ring(f, x, spring, r - 0.109, 0.043, -0.184, lead, 0, Math.PI)
@@ -101,7 +98,7 @@ function stained(f, x, main, left = false) {
     for (const h of [4.815, 6.353, 7.104, 8.651]) {
       for (let i = -6; i <= 6; i++) {
         const a = x + i * 0.129
-        rect(f, a - 0.019, h - 0.231, a + 0.019, h + 0.221, -0.173, 0x696982)
+        panel(f, a - 0.019, h - 0.231, a + 0.019, h + 0.221, -0.173, 0x696982)
       }
     }
     medallion(f, x, 10.881, 0.745, 0x706c67)
@@ -110,9 +107,9 @@ function stained(f, x, main, left = false) {
     // Seven-branched lamp in the visible left light.
     for (const rad of [0.12, 0.229, 0.338]) {
       ring(f, x, 7.978, rad, 0.026, -0.166, gilt, Math.PI, Math.PI)
-      for (const s of [-1, 1]) rect(f, x + s * rad - 0.014, 7.971, x + s * rad + 0.014, 8.157, -0.166, gilt)
+      for (const s of [-1, 1]) panel(f, x + s * rad - 0.014, 7.971, x + s * rad + 0.014, 8.157, -0.166, gilt)
     }
-    rect(f, x - 0.025, 6.11, x + 0.025, 8.163, -0.166, gilt)
+    panel(f, x - 0.025, 6.11, x + 0.025, 8.163, -0.166, gilt)
     for (const a of [-0.241, 0.241]) stroke(f, x, 6.391, x + a, 6.041, -0.166, 0.042, gilt)
   }
 }
@@ -122,7 +119,7 @@ function grille(f, x) {
   opening(f, x, r, sill, spring, 0.189, 2.866, true)
   for (const y of [0.954, 1.427]) box(x - r, y, -0.181, x + r, y + 0.069, -0.039, cap)
   box(x - 0.051, sill, -0.18, x + 0.051, 2.068, -0.033, cap)
-  rect(f, x - r, sill, x + r, sill + 0.166, -0.125, cap)
+  panel(f, x - r, sill, x + r, sill + 0.166, -0.125, cap)
   for (let i = 0; i < 16; i++) {
     const a = x - 1.167 + i * 0.145
     for (let j = 0; j < 5; j++) {
@@ -166,11 +163,11 @@ function portal(f, x) {
     box(a - 0.471, 0.097, -0.384, a + 0.471, 2.513, -0.283, dark)
     for (let j = -2; j <= 2; j++) {
       const b = a + j * 0.185
-      rect(f, b - 0.089, 0.244, b + 0.089, 2.485, -0.276, wood)
+      panel(f, b - 0.089, 0.244, b + 0.089, 2.485, -0.276, wood)
     }
     box(a - 0.455, 0.122, -0.29, a + 0.455, 0.306, -0.228, gilt)
-    rect(f, a - 0.161, 0.912, a + 0.161, 1.879, -0.257, metal)
-    if (i) rect(f, a - 0.108, 0.989, a + 0.108, 1.763, -0.23, 0xdadce0)
+    panel(f, a - 0.161, 0.912, a + 0.161, 1.879, -0.257, metal)
+    if (i) panel(f, a - 0.108, 0.989, a + 0.108, 1.763, -0.23, 0xdadce0)
   }
   lettering(f, '236', x, 2.044, -0.219, 0.448, 0.143, gilt, 1, 0)
   for (const s of [-1, 1]) {
@@ -179,7 +176,7 @@ function portal(f, x) {
     box(b - 0.04, 1.02, -0.288, b + 0.04, 1.527, -0.171, gilt)
     box(u - 0.336, 1.19, 0.001, u + 0.336, 2.247, 0.139, metal)
     face([[u - 0.336, 2.239, 0.139], [u + 0.336, 2.239, 0.139], [u, 2.432, 0.139]], metal)
-    rect(f, u - 0.268, 1.267, u + 0.268, 2.156, 0.15, s === 1 ? 0xd7dee0 : 0x56404c)
+    panel(f, u - 0.268, 1.267, u + 0.268, 2.156, 0.15, s === 1 ? 0xd7dee0 : 0x56404c)
   }
   box(x - 1.736, 2.501, -0.404, x + 1.736, 2.983, 0.136, 0x9c806a)
   box(x - 1.63, 2.981, -0.12, x + 1.63, 3.964, 0.062, band)
@@ -189,7 +186,7 @@ function portal(f, x) {
     box(a - 0.186, 2.99, 0.054, a + 0.186, 3.723, 0.154, cream)
     const arc = (t) => [a + 0.186 * Math.cos(t), 3.723 + 0.186 * Math.sin(t), 0.154]
     for (let j = 0; j < 10; j++) face([[a, 3.723, 0.154], arc(j * Math.PI / 10), arc((j + 1) * Math.PI / 10)], cream)
-    for (let i = 0; i < 5; i++) rect(f, a - 0.102, 3.166 + i * 0.109, a + 0.102, 3.193 + i * 0.109, 0.168, reveal)
+    for (let i = 0; i < 5; i++) panel(f, a - 0.102, 3.166 + i * 0.109, a + 0.102, 3.193 + i * 0.109, 0.168, reveal)
     const pt = (t, y) => [x + s * t, y, 0.129]
     face([pt(0.48, 3.757), pt(0.77, 3.794), pt(1.085, 3.364), pt(0.824, 3.284)], ashlar)
     for (const [l, y, r, h] of [[0.692, 3.827, 0.64, 3.66], [0.596, 3.596, 0.39, 3.497], [1.01, 3.377, 0.866, 3.123], [1.051, 3.386, 1.188, 3.604]]) {
@@ -212,8 +209,8 @@ function bay(f, l, r, x, left) {
   const { box } = f, top = 14.528
   const center = left ? 2.229 : 13.243
   grille(f, center)
-  for (const [a, b] of [[l, center - 1.186], [center + 1.186, r]]) rect(f, a, -1.201, b, 2.866, 0, base)
-  rect(f, center - 1.186, -1.201, center + 1.186, 0.266, 0, base)
+  for (const [a, b] of [[l, center - 1.186], [center + 1.186, r]]) panel(f, a, -1.201, b, 2.866, 0, base)
+  panel(f, center - 1.186, -1.201, center + 1.186, 0.266, 0, base)
   box(l, 2.836, -0.67, r, 3.011, 0.477, band)
   box(l, 2.948, -0.67, r, 3.04, 0.511, ashlar)
   box(l, 3.033, -0.683, r, 4.217, -0.026, band)
@@ -260,7 +257,7 @@ export function draw(batch, { ring }) {
   bay(f, 0, 4.02, 2.1, true)
   bay(f, 11.53, 14.99, 13.175, false)
   for (const a of [0.41, 4.02, 11.53, 14.61]) pier(f, a)
-  for (const [a, b] of [[4.02, x - 1.703], [x + 1.703, 11.53]]) rect(f, a, -1.201, b, 2.98, 0, base)
+  for (const [a, b] of [[4.02, x - 1.703], [x + 1.703, 11.53]]) panel(f, a, -1.201, b, 2.98, 0, base)
   box(x - 1.703, -1.203, -0.326, x + 1.703, 0.029, 0.027, base)
   portal(f, x)
   lintel(f, x)

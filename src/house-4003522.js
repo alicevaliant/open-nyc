@@ -1,14 +1,11 @@
 import { lettering } from './lettering.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // NYPL Library Services Center, Thomson Avenue. The two truck bays share
 // a valance but not a shutter position. Positive z faces the avenue.
 const brick = 0x80513e, inset = 0x704536, coping = 0xe5e2cb, concrete = 0xd3d2bf
 const iron = 0x383f42, steel = 0x697377, dark = 0x252c2f, glass = 0x4f6a7a
-
-function panel({ face }, l, y, r, h, z, color, kind = 0, light = 1) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind, light)
-}
 
 function ribbon(f, l, r, y, h, upper = false) {
   const { box } = f

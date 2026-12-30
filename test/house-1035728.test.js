@@ -1,14 +1,13 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
-import { gunzipSync } from 'node:zlib'
+import { loadHouseTile } from '../support/house-mesh.js'
 import { TILE } from '../src/geo.js'
-import { Batch, decode, features } from '../src/tiles.js'
+import { Batch, features } from '../src/tiles.js'
 import { studiesFor } from '../src/study.js'
 import spec from '../surveys/1035728.json' with { type: 'json' }
 
 test('515 Madison: only the 150 m shaft, with recessed triplet, divided bay and aerial', () => {
-  const tile = decode(gunzipSync(readFileSync(new URL('../public/harbor/14-4825-6157.gz', import.meta.url))))
+  const tile = loadHouseTile('4825-6157')
   const select = studiesFor('4825,6157'), batch = new Batch()
   const seen = []
   for (const f of features(tile.building)) {

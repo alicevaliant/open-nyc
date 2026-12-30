@@ -1,14 +1,13 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
-import { gunzipSync } from 'node:zlib'
+import { loadHouseTile } from '../support/house-mesh.js'
 import { Ray, Vector3 } from 'three'
-import { Batch, decode, features } from '../src/tiles.js'
+import { Batch, features } from '../src/tiles.js'
 import { TILE } from '../src/geo.js'
 import { studiesFor } from '../src/study.js'
 import spec from '../surveys/1000828.json' with { type: 'json' }
 
-const tile = decode(gunzipSync(readFileSync(new URL('../public/harbor/14-4823-6160.gz', import.meta.url))))
+const tile = loadHouseTile('4823-6160')
 const match = studiesFor('4823,6160')
 const parts = [...features(tile.building)].filter(f => f.id === 3745414250)
   .flatMap(f => f.loadGeometry().map(r => [f, [r]]))

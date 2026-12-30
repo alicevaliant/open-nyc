@@ -1,12 +1,9 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // 5910 Amboy Road. x increases westward; +z runs out to the walk.
 const board = 0xd6d9d4, lip = 0xb3bab9, trim = 0xf6f2e5, shade = 0x929492,
   slate = 0x645959, brick = 0x935f4b, dark = 0x443f39
-
-function panel({ face }, l, y, r, h, z, color, kind = 0, light = 1) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind, light)
-}
 
 // The lower board laps a little over the one below. Split at head and
 // sill levels so the reveals turn back into an actual hole in the wall.

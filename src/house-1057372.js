@@ -1,7 +1,7 @@
 import earcut from 'earcut'
-import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
 import { panel } from './kit/panel.js'
+import { frontPlan } from './kit/plan.js'
 
 const brick = 0xa66f50, dark = 0x4d403d, stone = 0xd9c9ac, light = 0xeee1c6
 const shadow = 0x8c7363, sill = 0xb69f85, slate = 0x767168
@@ -82,9 +82,7 @@ function entry(f) {
 // Keep the whole irregular courtyard in plan. The upper wings are coarse envelopes
 // of distinct high returns rather than a level extended over all three wings.
 function shell(f, ring) {
-  const [a, b] = ring
-  const u = b[0] - a[0], v = b[1] - a[1], scale = TILE / (4096 * Math.hypot(u, v))
-  const outline = ring.map(([x, z]) => [((x - a[0]) * u + (z - a[1]) * v) * scale, ((z - a[1]) * u - (x - a[0]) * v) * scale])
+  const outline = frontPlan(ring)
   const volume = (plan, base, top, color) => {
     const at = (i, y) => [plan[i][0], y, plan[i][1]]
     const tri = earcut(plan.flat())

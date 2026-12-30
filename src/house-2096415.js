@@ -1,5 +1,6 @@
 import { rowFrame } from './row-frame.js'
 import { lettering } from './lettering.js'
+import { panel } from './kit/panel.js'
 
 const stone = 0xaea89e, ashlar = [0xa69f97, 0xb7b3aa, 0xada9a3, 0xb0aaa0, 0xa8a39a]
 const coping = 0xd4cec1, slate = 0x5c6267, shade = 0x736d67, bronze = 0x392e27
@@ -47,10 +48,6 @@ function roofs({ face, box }, { ridge, slope, peak, drift, crosses }) {
   }
 }
 
-function plane({ face }, l, b, r, h, z, color, kind = 0) {
-  face([[l, b, z], [r, b, z], [r, h, z], [l, h, z]], color, kind)
-}
-
 // Varied stone courses within the visible bays, not a citywide wall treatment.
 function blocks(f, l, b, r, h, z = 0) {
   const count = Math.max(1, Math.round((h - b) / 0.52))
@@ -59,7 +56,7 @@ function blocks(f, l, b, r, h, z = 0) {
     const y = b + (h - b) * j / count
     while (x < r) {
       const end = Math.min(r, x + (j % 2 && x === l ? 0.69 : 1.18 + (n % 3) * 0.19))
-      plane(f, x, y, end, b + (h - b) * (j + 1) / count, z, ashlar[n % 5])
+      panel(f, x, y, end, b + (h - b) * (j + 1) / count, z, ashlar[n % 5])
       n++
       x = end
     }
@@ -76,7 +73,7 @@ function lancet(f, x, b, y, r, rise, z, head, door = false) {
     return [x + (r + offset) * t, y + (rise + offset) * Math.sqrt((1 - Math.abs(t)) * (1 + 0.28 * Math.abs(t)))]
   }
   const fill = door ? bronze : pane
-  plane(f, x - r, b, x + r, y, recess, fill, door ? 0 : 9.375)
+  panel(f, x - r, b, x + r, y, recess, fill, door ? 0 : 9.375)
   for (const a of [x - r, x + r]) {
     face([[a, b, z], [a, y, z], [a, y, recess], [a, b, recess]], shade)
   }
@@ -106,7 +103,7 @@ function tracery(f, x, width, bottom, spring, rise, lights) {
     box(a - u, bottom, -0.28, a + u, limit(a), -0.095, coping)
     if (j === lights) continue
     const mid = a + step / 2, head = limit(mid)
-    plane(f, mid - 0.012, bottom, mid + 0.012, head - 0.18, -0.215, lead)
+    panel(f, mid - 0.012, bottom, mid + 0.012, head - 0.18, -0.215, lead)
     const rows = lights === 7 ? [spring - 1.54, head - 0.76] : [spring - 0.65]
     for (const y of rows) {
       for (const s of [-1, 1]) {
@@ -116,7 +113,7 @@ function tracery(f, x, width, bottom, spring, rise, lights) {
       }
     }
   }
-  for (let y = bottom + 0.7; y < spring; y += 1.56) plane(f, x - width / 2, y, x + width / 2, y + 0.035, -0.18, lead)
+  for (let y = bottom + 0.7; y < spring; y += 1.56) panel(f, x - width / 2, y, x + width / 2, y + 0.035, -0.18, lead)
 }
 
 function doors(f, x) {
@@ -174,7 +171,7 @@ function front(f, { portals, window }) {
   for (const a of [2.44, 12.7]) {
     buttress(f, a, 0.39, false)
     box(a - 0.16, 6.62, 1.04, a + 0.16, 7.3, 1.31, bronze)
-    plane(f, a - 0.12, 6.7, a + 0.12, 7.19, 1.33, 0xba9556)
+    panel(f, a - 0.12, 6.7, a + 0.12, 7.19, 1.33, 0xba9556)
   }
   // Ashlar courses taper up to the parapet cross.
   for (let i = 0; i < 8; i++) {
@@ -185,7 +182,7 @@ function front(f, { portals, window }) {
     face(points, ashlar[(i * 2) % 5])
   }
   face([[0, 18.19, -0.52], [length, 18.19, -0.52], [7.78, 22.34, -0.52]], stone)
-  plane(f, 0, 16.12, length, 18.19, -0.52, stone)
+  panel(f, 0, 16.12, length, 18.19, -0.52, stone)
   for (const a of [0, length]) {
     face([[a, 18.19, 0], [7.78, 22.34, 0], [7.78, 22.34, -0.52], [a, 18.19, -0.52]], coping)
     face([[a, 16.24, 0], [a, 18.19, 0], [a, 18.19, -0.52], [a, 16.24, -0.52]], stone)
@@ -214,10 +211,10 @@ function drive(f, { flank, peak, slope, ridge, drift }) {
     blocks(f, l, 0, r, 8.08, proj + 0.02)
     box(l, 8.08, 0, r, 8.26, proj + 0.12, slate)
     const x = (l + r) / 2
-    plane(f, x - 0.42, 4.33, x + 0.42, 6.95, proj + 0.05, pane, 9.375)
+    panel(f, x - 0.42, 4.33, x + 0.42, 6.95, proj + 0.05, pane, 9.375)
     for (let t = -2; t <= 2; t++) {
       const a = x + t * 0.17
-      plane(f, a - 0.018, 4.33, a + 0.018, 6.95, proj + 0.075, lead)
+      panel(f, a - 0.018, 4.33, a + 0.018, 6.95, proj + 0.075, lead)
     }
   }
 }

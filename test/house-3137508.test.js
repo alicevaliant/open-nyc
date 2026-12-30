@@ -1,17 +1,12 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { packHouse, inwardPoints, depthHit } from '../support/house-mesh.js'
-import { readFileSync } from 'node:fs'
-import { gunzipSync } from 'node:zlib'
-import { decode, features } from '../src/tiles.js'
+import { loadHouseFeature, packHouse, inwardPoints, depthHit } from '../support/house-mesh.js'
 import { studiesFor } from '../src/study.js'
 import { draw } from '../src/house-3137508.js'
 import spec from '../surveys/3137508.json' with { type: 'json' }
 
 test('only the matched building part selects the 3137508 reconstruction', () => {
-  const file = new URL(`../public/harbor/14-${spec.tile.join('-')}.gz`, import.meta.url)
-  const tile = decode(gunzipSync(readFileSync(file)))
-  const feature = [...features(tile.building)].find((f) => f.id === spec.feature)
+  const feature = loadHouseFeature(spec)
   const study = studiesFor(spec.tile.join(','))
   const matches = feature.loadGeometry().filter((ring) => study(feature, [ring], 3137508))
   assert.equal(matches.length, 1)

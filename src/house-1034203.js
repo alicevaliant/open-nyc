@@ -1,17 +1,14 @@
 import earcut from 'earcut'
-import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
 import { panel } from './kit/panel.js'
+import { depthPlan } from './kit/plan.js'
 
 const brick = 0xb2997f, limestone = 0xe1d8c6, cream = 0xf5e8d1, sand = 0xb4a38d
 const shadow = 0x75685c, iron = 0x262429, glass = 0x526377
 const axis = 7.69
 
 function shell({ face, box, length }, ring, fit) {
-  const [a, b] = ring, scale = TILE / 4096
-  const u = (b[0] - a[0]) * scale / length, v = (b[1] - a[1]) * scale / length
-  const plan = ring.map(([x, z]) => [scale * ((x - a[0]) * u + (z - a[1]) * v),
-    scale * ((x - a[0]) * v - (z - a[1]) * u)])
+  const plan = depthPlan(ring)
   const cut = (p, q, d) => [p[0] + (q[0] - p[0]) * (d - p[1]) / (q[1] - p[1]), d]
   const l = (d) => cut(plan[0], plan[9], d), r = (d) => cut(plan[1], plan[2], d)
   const point = ([x, d], y) => [x, y, -d]

@@ -1,5 +1,5 @@
-import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { frontPlan } from './kit/plan.js'
 
 // 18–20 East 50th Street, looking south. Keep the paired lights behind
 // the continuous mullions and the broader terracotta shafts in front.
@@ -7,13 +7,7 @@ const gray = 0xbebbb4, trim = 0xdad7cf, joint = 0x8b8881, shadow = 0x696865
 const metal = 0x373838, pane = 0x35434e, roof = 0x797875
 
 function mass({ box, face, length: w }, ring, fit) {
-  const [a, b] = ring, scale = TILE / 4096
-  const u = (b[0] - a[0]) * scale / w, v = (b[1] - a[1]) * scale / w
-  const plan = ring.map(([x, z]) => {
-    x = (x - a[0]) * scale
-    z = (z - a[1]) * scale
-    return [u * x + v * z, u * z - v * x]
-  })
+  const plan = frontPlan(ring)
   const { deck, strip, crown, high, inner, outer } = fit
   const rim = (i, h) => [plan[i][0], h, plan[i][1]]
   for (let i = 1; i < 4; i++) {

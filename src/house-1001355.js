@@ -1,5 +1,6 @@
 import { rowFrame } from './row-frame.js'
 import { TILE } from './geo.js'
+import { panel } from './kit/panel.js'
 
 const wall = 0xa15540, terra = 0xc27552, lip = 0xdf956f, inset = 0x70382f
 const iron = 0x343744, edge = 0x62616a, coal = 0x222430
@@ -37,10 +38,6 @@ function decks(f, ring) {
   slab([[33,12],right(12),right(20),[33,20]],48.17)
   slab([[33,20],right(20),[rx,rd],rear(33)],47.27)
   f.box(11.7,49.48,-10.6,17.1,52.43,-3.6,0x8a7869)
-}
-
-function panel(f,l,y,r,h,z,color,kind=0) {
-  f.face([[l,y,z],[r,y,z],[r,h,z],[l,h,z]],color,kind)
 }
 
 function gable(f,x,y,w,h,z,c) {

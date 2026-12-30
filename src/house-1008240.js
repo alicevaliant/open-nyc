@@ -1,7 +1,7 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
 import { panel } from './kit/panel.js'
-import { TILE } from './geo.js'
+import { depthPlan } from './kit/plan.js'
 
 const stone = 0xe1d7c6, buff = 0xc8a07f, trim = 0xf2dfc2, shade = 0x966e56
 const dark = 0x453c39, glass = 0x48596a, bronze = 0x456360, iron = 0x343237
@@ -121,8 +121,7 @@ function escape(f, x) {
 }
 
 function roof(f, ring, h) {
-  const [a,b] = ring, scale = TILE/4096, u = (b[0]-a[0])*scale/f.length, v = (b[1]-a[1])*scale/f.length
-  const outline = ring.map(([x,z]) => [scale*(u*(x-a[0])+v*(z-a[1])),scale*(v*(x-a[0])-u*(z-a[1]))])
+  const outline = depthPlan(ring)
   const wells = [[13,17,23,27,15.91],[26.8,17,37,27,12.99]]
   const points = [...outline], holes = []
   for (const [l,d,r,D,y] of wells) {

@@ -1,16 +1,14 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
-import { gunzipSync } from 'node:zlib'
+import { loadHouseTile } from '../support/house-mesh.js'
 import { Vector3, Ray } from 'three'
-import { Batch, decode, features } from '../src/tiles.js'
+import { Batch, features } from '../src/tiles.js'
 import { TILE } from '../src/geo.js'
 import { studiesFor } from '../src/study.js'
 import site from '../surveys/1062244.json' with { type: 'json' }
 
 function selected(tile, id) {
-  const file = new URL(`../public/harbor/14-${tile.join('-')}.gz`, import.meta.url)
-  const buildings = decode(gunzipSync(readFileSync(file))).building
+  const buildings = loadHouseTile(tile.join('-')).building
   const match = studiesFor(tile.join(','))
   const batch = new Batch()
   let count = 0

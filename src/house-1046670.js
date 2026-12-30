@@ -1,15 +1,12 @@
 import earcut from 'earcut'
-import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
 import { panel } from './kit/panel.js'
+import { depthPlan } from './kit/plan.js'
 
 // Heights relative to the Park Avenue walk. The two setbacks are independent
 // of the small conical return at the far north-west corner.
 function decks({ face, length: w }, ring) {
-  const [a, b] = ring
-  const k = (TILE / 4096) ** 2 / w
-  const u = (b[0] - a[0]) * k, v = (b[1] - a[1]) * k
-  const plan = ring.map(([x, z]) => [(x - a[0]) * u + (z - a[1]) * v, (x - a[0]) * v - (z - a[1]) * u])
+  const plan = depthPlan(ring)
   function tier(points, low, high) {
     const p = (i, y) => [points[i][0], y, -points[i][1]]
     const indices = earcut(points.flat())

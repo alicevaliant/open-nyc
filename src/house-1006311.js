@@ -2,14 +2,13 @@ import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
 import { panel } from './kit/panel.js'
 import { wallPlan } from './facades.js'
+import { depthPlan } from './kit/plan.js'
 
 const brick = 0x974c40, stone = 0xc3bcab, cap = 0xe4d8be, reveal = 0x887969
 const roof = 0x746d64, iron = 0x252329, dark = 0x342527, glass = 0x627684
 
 function shell(f, ring, fit) {
-  const [a, b] = ring, u = b[0] - a[0], v = b[1] - a[1]
-  const k = TILE / (4096 * Math.hypot(u, v))
-  const P = ring.map(([x, z]) => [k * ((x - a[0]) * u + (z - a[1]) * v), k * ((x - a[0]) * v - (z - a[1]) * u)])
+  const P = depthPlan(ring)
   const at = ([x, d], y) => [x, y, -d]
   const left = d => [P[5][0] * d / P[5][1], d]
   const right = d => [f.length + (P[2][0] - f.length) * d / P[2][1], d]

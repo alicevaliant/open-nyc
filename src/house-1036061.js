@@ -1,7 +1,7 @@
 import earcut from 'earcut'
-import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
 import { panel } from './kit/panel.js'
+import { depthPlan } from './kit/plan.js'
 
 const granite = 0x34333b, joint = 0x211f26, bronze = 0x816650, gilt = 0xb89c78
 const limestone = 0xc7bbaa, arris = 0xe3d8c6, shade = 0x978c81, sash = 0x393a40
@@ -139,10 +139,7 @@ function tier(f, plan, bottom, top, color) {
 }
 
 function base(f, ring, fit) {
-  const [[x, z], [x1, z1]] = ring
-  const dx = x1 - x, dz = z1 - z
-  const k = TILE / (4096 * Math.hypot(dx, dz))
-  const plan = ring.map(([u, v]) => [((u - x) * dx + (v - z) * dz) * k, ((u - x) * dz - (v - z) * dx) * k])
+  const plan = depthPlan(ring)
   tier(f, plan, -1, fit.belt, granite)
   tier(f, plan, fit.belt, 41.8, limestone)
   // Each change of plan leaves a horizontal terrace. Keep the tower back

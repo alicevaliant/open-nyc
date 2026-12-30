@@ -1,5 +1,5 @@
-import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { depthPlan } from './kit/plan.js'
 
 // Our Lady of Peace. The high gable ends just behind the street wall.
 const brick = 0x9e5245, side = 0x855046, slate = 0x676365, base = 0xa9a295
@@ -7,12 +7,7 @@ const white = 0xe9e3d7, stone = 0xd0c8bb, shade = 0x958d84, dark = 0x302929, iro
 const glass = 0x34404e, axis = 7.64
 
 function shell({ face, length }, ring) {
-  const [a, b] = ring, k = TILE / 4096
-  const u = (b[0]-a[0])*k/length, v = (b[1]-a[1])*k/length
-  const plan = ring.map(([i,j]) => {
-    const x = (i-a[0])*k, z = (j-a[1])*k
-    return [x*u+z*v, x*v-z*u]
-  })
+  const plan = depthPlan(ring)
   const [A,B,C,D,E,F,G,H,I,J,K,L] = plan
   const along = ([x,d],[X,t],y) => [x+(X-x)*(y-d)/(t-d),y]
   const p = ([x,d],h) => [x,h,-d]

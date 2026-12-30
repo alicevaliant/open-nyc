@@ -1,6 +1,6 @@
 import earcut from 'earcut'
-import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { frontPlan } from './kit/plan.js'
 
 const siding = 0xded3b6, line = 0xb9ad94, cream = 0xf5ecda, edge = 0xe5d7bb
 const shade = 0x887d6d, trim = 0xfff7e8, slate = 0x756e6b, seam = 0x534e4e, pane = 0x57616a
@@ -15,12 +15,7 @@ function street({ face, box }) {
 }
 
 function base(f, ring) {
-  const dx = ring[1][0] - ring[0][0], dz = ring[1][1] - ring[0][1]
-  const k = TILE / 4096 / Math.hypot(dx, dz)
-  const outline = ring.map(([x, z]) => {
-    const a = x - ring[0][0], b = z - ring[0][1]
-    return [(a * dx + b * dz) * k, (b * dx - a * dz) * k]
-  })
+  const outline = frontPlan(ring)
   const order = earcut(outline.flat())
   const at = (i, y) => [outline[i][0], y, outline[i][1]]
   for (let i = 0; i < order.length; i += 3) f.face(order.slice(i, i + 3).map(j => at(j, 1.31)), shade)

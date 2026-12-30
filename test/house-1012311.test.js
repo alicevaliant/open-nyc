@@ -1,17 +1,14 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
-import { gunzipSync } from 'node:zlib'
+import { loadHouseFeature } from '../support/house-mesh.js'
 import { Ray, Vector3 } from 'three'
 import { TILE } from '../src/geo.js'
-import { Batch, decode, features } from '../src/tiles.js'
+import { Batch } from '../src/tiles.js'
 import { studiesFor } from '../src/study.js'
 import spec from '../surveys/1012311.json' with { type: 'json' }
 
 test('185 Tenth: portal, wheel, crest and low outer aisle only', () => {
-  const url = new URL(`../public/harbor/14-${spec.tile.join('-')}.gz`, import.meta.url)
-  const { building } = decode(gunzipSync(readFileSync(url)))
-  const feature = [...features(building)].find(f => f.id === spec.feature)
+  const feature = loadHouseFeature(spec)
   const select = studiesFor(spec.tile.join(','))
   const m = new Batch()
   select(feature, feature.loadGeometry(), spec.bin)(m)

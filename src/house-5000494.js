@@ -1,5 +1,6 @@
 import { rowFrame } from './row-frame.js'
 import { TILE } from './geo.js'
+import { panel } from './kit/panel.js'
 
 // Vanderzee-Harper House. x runs south along Westervelt, z projects west.
 // Independent frames keep the three lights of the bow and those of the
@@ -14,10 +15,6 @@ const cedar = 0xa47c6c,
   shadow = 0x433939,
   cornice = 0x45443b,
   roof = 0xb08d72
-
-function panel({ face }, l, y, r, h, z, color, kind = 0, light = 1) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind, light)
-}
 
 // Each strip ends at the opening, including the little offset shoulders
 // in the alternating courses. The glass isn't applied to an opaque wall.
