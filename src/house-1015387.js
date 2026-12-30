@@ -1,5 +1,5 @@
 import earcut from 'earcut'
-import { rowFrame } from './row-frame.js'
+import { brickFace, rowFrame } from './row-frame.js'
 import { panel } from './kit/panel.js'
 import { dividedLight } from './kit/windows.js'
 import { corniceBands } from './kit/cornice.js'
@@ -49,7 +49,7 @@ function streetWall(f, openings) {
   }
   const ids = earcut(points.flat(), holes)
   for (let j = 0; j < ids.length; j += 3)
-    f.face(ids.slice(j, j + 3).map(i => [...points[i], 0]), brick)
+    f.face(ids.slice(j, j + 3).map(i => [...points[i], 0]), brick, brickFace)
   panel(f, 0, -0.65, f.length, 1.74, 0, brownstone)
   f.box(0, 1.74, 0, 4.47, 2, 0.05, brownstone)
 }

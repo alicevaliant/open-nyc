@@ -1,4 +1,4 @@
-import { rowFrame } from './row-frame.js'
+import { brickFace, rowFrame } from './row-frame.js'
 import { panel } from './kit/panel.js'
 import { dividedLight } from './kit/windows.js'
 import { corniceBands } from './kit/cornice.js'
@@ -61,16 +61,16 @@ function front(f) {
   ]) {
     let from = 0
     for (const x of xs) {
-      panel(f, from, y, x - 0.63, t, 0, brick)
+      panel(f, from, y, x - 0.63, t, 0, brick, brickFace)
       sash(x, y, t)
       from = x + 0.63
     }
-    panel(f, from, y, stop, t, 0, brick)
+    panel(f, from, y, stop, t, 0, brick, brickFace)
   }
-  panel(f, 0, landing, 5.1, 2.28, 0, brick)
-  panel(f, 0, 5.4, 5.1, 5.45, 0, brick)
-  panel(f, 6.83, landing, w, 5.45, 0, brick)
-  for (const [y, t] of [[5.45, 6.98], [9.47, 10.96], [12.83, 15.025]]) panel(f, 0, y, w, t, 0, brick)
+  panel(f, 0, landing, 5.1, 2.28, 0, brick, brickFace)
+  panel(f, 0, 5.4, 5.1, 5.45, 0, brick, brickFace)
+  panel(f, 6.83, landing, w, 5.45, 0, brick, brickFace)
+  for (const [y, t] of [[5.45, 6.98], [9.47, 10.96], [12.83, 15.025]]) panel(f, 0, y, w, t, 0, brick, brickFace)
   recess(5.1, landing, 6.83, 5.45, 0.44)
   panel(f, 5.1, landing, 6.83, 5.45, -0.44, 0x301f20)
   panel(f, 5.22, 4.74, 6.71, 5.29, -0.40, 0x2e2828, 9.375)

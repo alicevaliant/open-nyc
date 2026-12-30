@@ -1,5 +1,8 @@
 import { TILE } from './geo.js'
 
+// Opt in on front panels only. Keep the same X across adjoining patches.
+export const brickFace = 0.125
+
 // Local x follows a frontage or the lane, +z projects toward the viewer.
 // Only the final mesh is rounded to float32, not the control points.
 export function rowFrame(m, a, b, grade = 0) {
@@ -19,7 +22,7 @@ export function rowFrame(m, a, b, grade = 0) {
         light,
         kind,
         // Glass: negative distance from the left seam, rather than a city-scale projection.
-        kind > 9.125 ? -x : 0,
+        kind > 9.125 ? -x : kind === brickFace ? x : 0,
       ),
     )
     if (ids.length === 3) m.indices.push(...ids)

@@ -1,4 +1,4 @@
-import { rowFrame } from './row-frame.js'
+import { brickFace, rowFrame } from './row-frame.js'
 import { panel } from './kit/panel.js'
 import { dividedLight } from './kit/windows.js'
 import { cappedSteps } from './kit/entrances.js'
@@ -44,13 +44,13 @@ function elevation(f) {
   let prev = 2
   for (const [bottom, top] of [[2, 4.94], [6.74, 8.96], [10.34, 12.49], [14.28, 14.84]]) {
     const low = bottom === 2, high = bottom > 14
-    if (!low) panel(f, 0, prev, w, bottom, 0, brick)
+    if (!low) panel(f, 0, prev, w, bottom, 0, brick, brickFace)
     let start = 0
     for (const x of [1.17, 3.54, 6.05]) {
       const door = low && x === 1.17
       const half = door ? 0.76 : low ? 0.65 : 0.59
       const l = x - half, r = x + half
-      panel(f, start, bottom, l, top, 0, high ? attic : brick)
+      panel(f, start, bottom, l, top, 0, high ? attic : brick, high ? 0 : brickFace)
       for (const j of [l, r]) {
         face([[j, bottom, 0], [j, top, 0], [j, top, -0.13], [j, bottom, -0.13]], shadow)
       }
@@ -70,7 +70,7 @@ function elevation(f) {
       ])
       start = r
     }
-    panel(f, start, bottom, w, top, 0, high ? attic : brick)
+    panel(f, start, bottom, w, top, 0, high ? attic : brick, high ? 0 : brickFace)
     prev = top
   }
   corniceBands(f, 0, w, 14.02, [[14.12, -0.04, 0.15, rail], [14.21, 0, 0.22, attic]])

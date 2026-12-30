@@ -7,6 +7,7 @@ import { sunField, sunlight } from './sun.js'
 import { lightField } from './light-field.js'
 import { pathFinish } from './path-finish.js'
 import { pavement } from './pavement.js'
+import { wallFinish } from './wall-finish.js'
 import { roofFinish } from './roof-finish.js'
 import { towerFinish } from './tower-finish.js'
 import { grass } from './grass.js'
@@ -116,6 +117,7 @@ export function paint(imagery) {
     ${grass}
     ${towerFinish}
     ${roofFinish}
+    ${wallFinish}
     ${shopDepth}
     ${farLights}
     ${tide}
@@ -244,6 +246,11 @@ export function paint(imagery) {
         vec3 shopGlow=vec3(0.),home=vec3(0.),afar=vec3(0.);
         float indoors=0.;
         vec3 lampTint=vec3(1.,.77,.47);
+        // Opt-in brick on authored panels, not their trim or glazing.
+        if(abs(info.z-.125)<.01 && d<210.){
+          vec3 wall=wallSurface(col,vec2(info.x,world.y+.68),facadeWidth,1.,false);
+          col=mix(wall,col,smoothstep(135.,210.,d));
+        }
         if(info.z>.5 && info.z<2.5){
           float role=floor(facade.x+.5);
           bool glass=info.z>1.5 && role!=1.;
@@ -342,6 +349,13 @@ export function paint(imagery) {
             gleam=panes*lowSun(ray,normalize(facing),grid,aa,floor(color.rg*145.+.001));
           }
           #endif
+          if(!glass && d<210. && panes<1.){
+            float scale=role==0.?1.:(row?2.45:2.85);
+            vec2 uv=vec2(info.x*scale,world.y+.68);
+            vec2 span=facadeWidth*vec2(scale,1.);
+            vec3 wall=wallSurface(col,uv,span,family,rusticated);
+            col=mix(col,wall,(1.-panes)*(1.-smoothstep(135.,210.,d)));
+          }
           col=mix(col,windowColor,panes*(glass?.94:.85));
           // Window reveals, sills and mullions. Fade before the trim aliases.
           if(d<135.){
@@ -361,17 +375,6 @@ export function paint(imagery) {
                 home*=1.-.82*closeup*max(jamb,sash);
                 col+=closeup*((jamb*.14+sash*.18)*panes+.16*sill-.105*reveal-.12*head);
                 col*=1.-.28*smoothstep(.54,.83,cell.y)*panes*closeup;
-              }
-              if(d<90. && (family<=2. || family==5. || rusticated)){
-                bool stone=family==2. || rusticated, boards=family==5.;
-                vec2 units=stone?vec2(3.,7.):(boards?vec2(0.,20.):vec2(11.,41.));
-                vec2 block=grid*units;
-                block.x+=mod(floor(block.y),2.)*.5;
-                vec2 seam=abs(fract(block)-.5);
-                float mortar=smoothstep(stone?.463:.43,.497,boards?seam.y:max(seam.x,seam.y));
-                float clear=1.-smoothstep(.11,.49,max(aa.x*units.x,aa.y*units.y));
-                float joint=rusticated?-.22:stone?-.128:boards?-.17:.089;
-                col+=(.088*(hash(floor(block))-.5)+joint*mortar)*(1.-panes)*clear*(1.-smoothstep(60.,90.,d));
               }
             }
           }
