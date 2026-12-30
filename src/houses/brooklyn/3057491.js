@@ -1,3 +1,4 @@
+import { cornice } from '../../kit/cornice.js'
 import { rowFrame } from '../../row-frame.js'
 import { archHead } from '../../kit/arches.js'
 import { panel } from '../../kit/panel.js'
@@ -7,13 +8,20 @@ const cream = 0xe9d9c1, ivory = 0xffecd2, sand = 0xb8a387, shade = 0x897660
 const slate = 0x56565b, glass = 0x546878, bronze = 0x443630
 const eave = 10.93
 
-function cornice({ box, length: w }, dentils) {
-  box(0, 9.43, -0.07, w, 9.68, 0.17, sand)
-  box(0, 9.68, -0.07, w, 10.18, 0.236, cream)
-  box(0, 10.18, -0.07, w, 10.31, 0.307, ivory)
-  box(0, 10.31, -0.07, w, 10.74, 0.18, shade)
-  box(0, 10.74, -0.074, w, eave, 0.49, cream)
-  if (dentils) for (let x = 0.114; x < w - 0.16; x += 0.432) box(x, 10.47, 0.135, x + 0.15, 10.74, 0.382, cream)
+const coping = {
+  bottom: 9.43,
+  courses: [
+    [9.68, -0.07, 0.17, sand], [10.18, -0.07, 0.236, cream],
+    [10.31, -0.07, 0.307, ivory], [10.74, -0.07, 0.18, shade],
+    [eave, -0.074, 0.49, cream],
+  ],
+}
+const dentilled = {
+  ...coping,
+  brackets: {
+    pitch: 0.432, width: 0.15, left: 0.114, right: 0.01,
+    steps: [[10.47, 10.74, 0.135, 0.382, cream]],
+  },
 }
 
 function pediment({ face }, w, x, bottom, top, z, thickness) {
@@ -93,7 +101,7 @@ function elevation(f, axes, pilasters, y, h, width) {
   panel(f, start, y, w, 9.5, 0, brick)
   if (!pilasters.length) box(0, y - 0.159, -0.062, w, y - 0.03, 0.191, cream)
   for (const x of pilasters) pilaster(f, x)
-  cornice(f, true)
+  cornice(f, dentilled)
 }
 
 function column(f, x) {
@@ -139,7 +147,7 @@ function portico(f) {
   for (const x of [1.06, 4.64, 8.14, 11.56]) column(f, x)
   for (const x of [0.456, 12.17]) pilaster(f, x, -1.8)
   box(0, 9.43, -1.87, w, 9.77, -0.012, sand)
-  cornice(f, true)
+  cornice(f, dentilled)
   pediment(f, w, 6.3, eave, 14.3, 0, 0.403)
 }
 
@@ -194,7 +202,7 @@ export function draw(batch, { ring }) {
     const f = wall(i)
     panel(f, 0, -1.2, f.length, 1.45, 0, sand)
     panel(f, 0, 1.45, f.length, 9.49, 0, brick)
-    cornice(f, false)
+    cornice(f, coping)
   }
-  for (const i of [1, 15]) cornice(wall(i), false)
+  for (const i of [1, 15]) cornice(wall(i), coping)
 }

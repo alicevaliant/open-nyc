@@ -1,8 +1,9 @@
+import { sweptRail, turned } from '../../kit/profiles.js'
 import earcut from 'earcut'
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
-import { corniceBands } from '../../kit/cornice.js'
+import { cornice } from '../../kit/cornice.js'
 
 // 76 Pierrepont. +z projects toward the street, y=0 is the sidewalk.
 const brick = 0xb25643, joint = 0xd18169, stone = 0x94604b, lip = 0xb37c5f
@@ -179,19 +180,6 @@ function windowBay(f, { x, l, y, r, h, type, warm, hole }) {
   }
 }
 
-// Turn a sequence of (height, radius) pairs about a vertical axis.
-function turned({ face }, x, z, profile, color, count) {
-  const section = (i) => {
-    const t = i * Math.PI * 2 / count
-    return profile.map(([y, r]) => [x + Math.cos(t) * r, y, z + Math.sin(t) * r])
-  }
-  for (let i = 0; i < count; i++) {
-    const a = section(i), b = section(i + 1)
-    for (let j = 1; j < a.length; j++)
-      face([a[j - 1], b[j - 1], b[j], a[j]], color, 0, 0.85 + 0.14 * Math.sin(2 * Math.PI * i / count))
-  }
-}
-
 function doorway(f) {
   const { face, box } = f
   reveal(f, entry, -0.27, 0.1, shade)
@@ -223,14 +211,19 @@ function doorway(f) {
   }
 }
 
+const column = {
+  color: stone, segments: 12,
+  profile: [[3.45, 0.212], [3.52, 0.212], [3.565, 0.172], [5.93, 0.147],
+    [5.97, 0.196], [6.09, 0.196], [6.16, 0.232]],
+}
+
 function portico(f) {
   const { box, face } = f
   for (const x of [0.77, 3.23]) {
     box(x - 0.217, 2.585, 0, x + 0.217, 3.34, 1.03, stone)
     box(x - 0.25, 3.34, -0.02, x + 0.25, 3.45, 1.071, lip)
     box(x - 0.157, 3.45, -0.02, x + 0.157, 6.19, 0.175, stone)
-    turned(f, x, 0.82, [[3.45, 0.212], [3.52, 0.212], [3.565, 0.172], [5.93, 0.147],
-      [5.97, 0.196], [6.09, 0.196], [6.16, 0.232]], stone, 12)
+    turned(f, x, 0.82, column)
     box(x - 0.242, 6.16, -0.01, x + 0.242, 6.25, 1.07, lip)
   }
   for (const [y, h, w, z, color] of [
@@ -259,7 +252,22 @@ function portico(f) {
   }
 }
 
-function cornice(f) {
+const crown = {
+  bottom: 14.45,
+  courses: [
+    [14.58, -0.01, 0.14, iron],
+    [15.12, -0.02, 0.09, ebony],
+    [15.29, -0.025, 0.33, iron],
+    [15.49, -0.04, 0.395, ebony],
+    [15.6, -0.08, 0.48, iron],
+  ],
+  brackets: {
+    count: 20, width: 0.127, left: 0.09, right: 0.093,
+    steps: [[14.84, 15.12, 0.05, 0.291, iron], [14.69, 14.84, 0.054, 0.191, ebony]],
+  },
+}
+
+function attic(f) {
   const { length: w, box } = f
   let l = 0
   for (const x of [2, 5.19, 7.64, w + 0.43]) {
@@ -267,53 +275,43 @@ function cornice(f) {
     box(l, 13.78, 0.046, x - 0.43, 13.84, 0.107, iron)
     l = x + 0.43
   }
-  corniceBands(f, 0, w, 14.45, [
-    [14.58, -0.01, 0.14, iron],
-    [15.12, -0.02, 0.09, ebony],
-    [15.29, -0.025, 0.33, iron],
-    [15.49, -0.04, 0.395, ebony],
-    [15.6, -0.08, 0.48, iron],
-  ])
-  for (let i = 0; i < 20; i++) {
-    const x = 0.09 + i * (w - 0.31) / 19
-    box(x, 14.84, 0.05, x + 0.127, 15.12, 0.291, iron)
-    box(x, 14.69, 0.054, x + 0.127, 14.84, 0.191, ebony)
-  }
+  cornice(f, crown)
   box(w - 0.1, 0, 0.01, w - 0.02, 14.69, 0.12, iron)
 }
 
+const rail = {
+  path: [[1.03, 3.43], [1.18, 3.4], [1.31, 3.28], [1.39, 3.1], [2.2, 2.45],
+    [2.32, 2.41], [2.79, 2.41], [2.91, 2.375], [4.13, 1.5], [4.28, 1.46], [4.4, 1.46]],
+  section: [
+    [-0.115, -0.19, stone], [-0.115, -0.122, shade], [-0.155, -0.102, stone],
+    [-0.155, -0.046, shade], [-0.124, 0, lip], [0.124, 0, shade], [0.155, -0.046, stone],
+    [0.155, -0.102, shade], [0.115, -0.122, stone], [0.115, -0.19, shade],
+  ],
+}
+const finial = {
+  color: lip, segments: 10,
+  profile: [[1.556, 0.269], [1.603, 0.244], [1.636, 0.107], [1.678, 0.038]],
+}
+
 function banister(f, x) {
-  const { face, box } = f
-  // Swept cap, continuous across the flat intermediate landing. Coordinates
-  // along the sweep are (projection, height above the sidewalk).
-  const path = [[1.03, 3.43], [1.18, 3.4], [1.31, 3.28], [1.39, 3.1], [2.2, 2.45],
-    [2.32, 2.41], [2.79, 2.41], [2.91, 2.375], [4.13, 1.5], [4.28, 1.46], [4.4, 1.46]]
-  const profile = [[-0.115, -0.19], [-0.115, -0.122], [-0.155, -0.102], [-0.155, -0.046],
-    [-0.124, 0], [0.124, 0], [0.155, -0.046], [0.155, -0.102], [0.115, -0.122], [0.115, -0.19]]
-  let prev
-  for (const [z, y] of path) {
-    const row = profile.map(([a, b]) => [x + a, y + b, z])
-    if (prev) for (let i = 0; i < row.length; i++) {
-      const j = (i + 1) % row.length
-      face([row[i], prev[i], prev[j], row[j]], i === 4 ? lip : i % 2 ? shade : stone)
-    }
-    prev = row
-  }
+  const { box } = f
+  const railHeight = sweptRail(f, x, rail)
   // Turned uprights meet the sloped underside instead of using one height.
   for (const z of [1.24, 1.47, 1.7, 1.93, 2.16, 2.4, 2.63, 2.86, 3.09, 3.32, 3.55, 3.78, 4.01, 4.24]) {
-    const i = path.findIndex((p) => p[0] >= z)
-    const [a, b] = path[i - 1], [c, d] = path[i]
-    const h = b + (d - b) * (z - a) / (c - a) - 0.147
+    const h = railHeight(z) - 0.147
     const y = stairs.findLast((s) => s.z >= z).y
     const mid = (y + h) / 2
-    turned(f, x, z, [[y, 0.087], [y + 0.08, 0.087], [mid, 0.039], [mid + 0.08, 0.083],
-      [h - 0.074, 0.05], [h, 0.076]], lip, 6)
+    turned(f, x, z, {
+      color: lip, segments: 6,
+      profile: [[y, 0.087], [y + 0.08, 0.087], [mid, 0.039], [mid + 0.08, 0.083],
+        [h - 0.074, 0.05], [h, 0.076]],
+    })
   }
   box(x - 0.258, -0.21, 4.21, x + 0.258, 1.362, 4.726, stone)
   for (const [y, h, r, color] of [[0, 0.21, 0.29, shade], [1.362, 1.427, 0.28, shade],
     [1.427, 1.5, 0.316, lip], [1.5, 1.556, 0.34, stone]])
     box(x - r, y, 4.468 - r, x + r, h, 4.468 + r, color)
-  turned(f, x, 4.468, [[1.556, 0.269], [1.603, 0.244], [1.636, 0.107], [1.678, 0.038]], lip, 10)
+  turned(f, x, 4.468, finial)
   box(x - 0.04, 1.637, 4.428, x + 0.04, 1.683, 4.508, stone)
 }
 
@@ -357,7 +355,7 @@ export function draw(m, spec) {
   shell(f, spec)
   masonry(f, spec.fit.main.profile[0][1])
   for (const bay of lights) windowBay(f, bay)
-  cornice(f)
+  attic(f)
   doorway(f)
   portico(f)
   stoop(f)

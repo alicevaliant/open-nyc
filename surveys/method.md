@@ -56,8 +56,15 @@ Pass a [row frame](../src/row-frame.js) to the parts below. Distances are metres
 | Continuous mullions | [curtainGrid](../src/kit/curtain.js) | [Unequal bays and floor rails](../src/houses/brooklyn/3395389.js) |
 | Round or elliptical head | [archHead](../src/kit/arches.js) | [Layered brick and stone](../src/houses/manhattan/1001871.js) |
 | Straight flight below a landing | [cappedSteps](../src/kit/entrances.js) | [Stoop with rails](../src/houses/manhattan/1019943.js) |
-| Stepped cornice | [corniceBands](../src/kit/cornice.js) | [Five courses](../src/houses/brooklyn/3001980.js) |
+| Stepped courses over part of a wall | [corniceBands](../src/kit/cornice.js) | [Two returns](../src/houses/brooklyn/3001084.js) |
+| Full-width cornice | [cornice](../src/kit/cornice.js) | [Fitted brackets](../src/houses/brooklyn/3001980.js) or [fixed-pitch dentils](../src/houses/brooklyn/3057491.js) |
+| Round column, baluster or finial | [turned](../src/kit/profiles.js) | [Portico column profile](../src/houses/brooklyn/3001980.js) |
+| Moulded handrail | [sweptRail](../src/kit/profiles.js) | [Two flights and a landing](../src/houses/brooklyn/3001980.js) |
 | Flat or sloping roof, optionally around one court | [roofCap](../src/kit/roofs.js) | [Court walls sharing the rim](../src/houses/queens/4448767.js) |
+
+Keep ornament recipes beside the drawing, separate from the survey evidence. For a cornice, set `bottom` and list courses as `[top, back, front, color]`. Add `brackets` only where supported: use `count` when you can count them or `pitch` for a known spacing. A single fitted bracket is centered between the insets. Each bracket can have several steps.
+
+For a turned part, trace `[height, radius]` from bottom to top. For a handrail, trace `[projection, height]` out from the wall and give each edge of the closed section its own color. The returned function gives the rail height at a post’s projection; the study still decides where the post lands on the stairs.
 
 Keep the new building’s footprint, measured heights, opening positions, materials and uncertainty in its own study. Use a custom profile when the kit doesn’t fit. Check the new mesh and street view in both Illustrated and Geometry. When extracting an existing detail without changing its appearance, compare `Batch.pack()` buffers before and after, including tint, detail and index order.
 
