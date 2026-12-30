@@ -18,6 +18,7 @@ export function mesh(batch, material) {
   geometry.setAttribute('detail', new THREE.BufferAttribute(batch.detail, 3))
   geometry.setAttribute('tint', new THREE.BufferAttribute(batch.tint, 3, true))
   geometry.userData.buildings = batch.buildings
+  if (batch.upperStart != null) geometry.userData.upperStart = batch.upperStart
   if (batch.studies) geometry.userData.studies = batch.studies
   geometry.setIndex(new THREE.BufferAttribute(batch.index, 1))
   return new THREE.Mesh(geometry, material)

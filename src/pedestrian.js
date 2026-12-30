@@ -10,7 +10,7 @@ export function pedestrian(view, p) {
   const ground = citySurface(view)
   let arriving = false
   function surface(x, z, previous = p.y - eye) {
-    const y = ground(x, z)
+    const y = ground(x, z, arriving ? -Infinity : previous)
     return y === null || !view.walkGrade ? y : view.walkGrade(x, z, y, arriving ? undefined : previous)
   }
   function nearby(point, reach) {

@@ -25,7 +25,7 @@ function indexCars(cars, furniture = []) {
     insert(buckets, car.x - carReach, car.x + carReach, car.z - carReach, car.z + carReach, car)
   return buckets
 }
-export function indexSurface(position, index) {
+export function indexSurface(position, index, upperStart = Infinity) {
   const buckets = new Map()
   for (let k = 0; k < index.length; k += 3) {
     const a = index[k] * 3,
@@ -47,7 +47,7 @@ export function indexSurface(position, index) {
       k,
     )
   }
-  return (x, z, highest = -Infinity) => {
+  return (x, z, highest = -Infinity, previous = Infinity) => {
     const hits = buckets.get(key(Math.floor(x / cell), Math.floor(z / cell)))
     if (!hits) return highest
     for (const k of hits) {
@@ -67,8 +67,12 @@ export function indexSurface(position, index) {
       const det = u * s - v * r
       const f = (dx * s - dz * r) / det,
         g = (dz * u - dx * v) / det
-      if (f >= -1e-6 && g >= -1e-6 && f + g <= 1.000001)
+      if (f >= -1e-6 && g >= -1e-6 && f + g <= 1.000001) {
+        // Only the tagged overhead vertices at Park Avenue have a second
+        // floor. Keep flight and the solid ramp approach on the upper level.
+        if (index[k] >= upperStart && previous < 2) continue
         highest = Math.max(highest, h + (hb - h) * f + (hc - h) * g)
+      }
     }
     return highest
   }
@@ -76,24 +80,28 @@ export function indexSurface(position, index) {
 export function citySurface(view) {
   const cache = new WeakMap()
   let carSnapshot, carBuckets
-  function sample({ geometry }, x, z, h) {
+  function sample({ geometry }, x, z, h, previous) {
     const pos = geometry.attributes.position
     let record = cache.get(geometry)
     // Survey roofs temporarily mask the base model. Keep the footprint solid
     // even if a replacement loads or is cleared in the middle of a walk.
     const indices = geometry.userData?.original ?? geometry.index.array
     if (record?.version !== pos.version || record.indices !== indices) {
-      record = { version: pos.version, indices, query: indexSurface(pos.array, indices) }
+      record = {
+        version: pos.version,
+        indices,
+        query: indexSurface(pos.array, indices, geometry.userData?.upperStart),
+      }
       cache.set(geometry, record)
     }
-    return record.query(x, z, h)
+    return record.query(x, z, h, previous)
   }
-  return (x, z) => {
+  return (x, z, previous) => {
     const tile = view.tileAt(x, z)
     if (!tile) return null
     const terrain = view.ground(x, z)
     let h = terrain || -2
-    for (const mesh of tile) h = sample(mesh, x, z, h)
+    for (const mesh of tile) h = sample(mesh, x, z, h, previous)
     const { paving, cars } = view.street
     if (paving && paving.parent.visible && h < 2) {
       h = sample(paving, x, z, h)

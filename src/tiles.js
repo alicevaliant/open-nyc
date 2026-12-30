@@ -1,5 +1,6 @@
 import { VectorTile, classifyRings } from '@mapbox/vector-tile'
 import Pbf from 'pbf'
+import { parkViaduct } from './park-viaduct.js'
 import { approaches } from './grade.js'
 import { parking } from './parking.js'
 import { memorial } from './memorial.js'
@@ -303,7 +304,10 @@ export function buildLayers(
       } else if (f.properties.class === 'sand') polygon(f, main, -1.35, 0xf4dfb7, 6)
     }
   }
+  const viaduct = tx === 4825 && ty === 6157 && parkViaduct(features(layers.transportation))
   for (const f of features(layers.transportation)) {
+    const fitted = viaduct && viaduct.has(f.id)
+    if (fitted && f.type === 3) continue
     const { class: type, brunnel } = f.properties
     if (brunnel === 'tunnel' || deckIds.has(f.id)) continue
     if (f.id === 8047149132 || f.id === 8047149142 || f.id === 14943873890 || f.id === 14943873850)
@@ -366,6 +370,7 @@ export function buildLayers(
         const factor = (w * 0.5) / Math.hypot(X - x, Z - z)
         if (!Number.isFinite(factor)) continue
         plants.road(x, z, X, Z, w)
+        if (fitted) continue
         const u = (Z - z) * factor,
           v = (x - X) * factor
         if (street) {
@@ -535,8 +540,11 @@ export function buildLayers(
   }
   aprons.finish(near)
   gardens?.(main, near, mid)
+  // Partition sorts triangle indices but leaves vertex order intact. Only
+  // the open spans are overhead; the ramp retains its full solid footprint.
+  const upperStart = viaduct && viaduct.draw(main)
   return [
-    { ...main.pack(), crowns: plants.crowns(), bays, roads: new Float32Array(roads) },
+    { ...main.pack(), ...(viaduct && { upperStart }), crowns: plants.crowns(), bays, roads: new Float32Array(roads) },
     near.pack(),
     mid.pack(),
   ]
