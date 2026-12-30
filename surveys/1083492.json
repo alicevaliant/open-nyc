@@ -1,0 +1,64 @@
+{
+  "bin": 1083492,
+  "tile": [4824, 6159],
+  "feature": 2418449220,
+  "ring": [
+    [417, -2072],
+    [437, -2103],
+    [436, -2108],
+    [411, -2124],
+    [389, -2090]
+  ],
+  "bbl": 1004750046,
+  "address": "Gunther Building, Broome Street at Greene Street, Manhattan",
+  "identity": "The Commons caption locates the Gunther Building at Broome and Greene; the curved corner panel also reads GUNTHER BUILDING. The 1872 city footprint for 1083492 (27.6 m, no street number in the record) turns the corner, with short facets near [436, -2107]. On OFM feature 2418449220 only the pentagon has this corner. Stop at the 389,-2090 to 411,-2124 seam: beyond it along Broome is BIN 1084911 on the SAME lot 46 and feature, not part of this fit. On Greene the darker wall at far left belongs outside this scope; 53 Greene Street is BIN 1007078, different lot 7511.",
+  "photo": {
+    "url": "https://commons.wikimedia.org/wiki/File:Gunther_Building_Broome_and_Greene_St.jpg",
+    "credit": "Tony Hisgett",
+    "date": "2011-09-18",
+    "license": "CC BY 2.0",
+    "size": [500, 762],
+    "sha256": "3c045067764f9a297402327efd4ce7f7333f6c3ea11dd5daf71a2970d93ad24d",
+    "observed": "Looking into the corner. Left, Greene: six narrow upper axes between rusticated ends. Right, Broome: four full axes, then an offset with pale open metal landings at a fifth partly cropped stack. One convex axis between them. Pale gray-white ironwork, tall glazed ground under a bracketed fascia, paired corner door leaves below a high transom. Diminishing five tiers above; low spindle balustrade at first upper sills. Single dark divided sashes in deep openings, subtly rounded head corners, slender shafts with spreading foliage-like capitals; projecting shelf on each straight face between third and fourth floors. Corner sash and rails curve, not a diagonal stack of planar windows. Scroll-topped name tablet on a shelf above the second-floor corner window. Heavy stepped cornice with large consoles and closely spaced small blocks, curving through the corner. Reddish vertical projection against sky at left.",
+    "controlsPx": {
+      "greeneApproxPierLimitsClockwise": [
+        [80, 268],
+        [203, 86],
+        [195, 702],
+        [75, 689]
+      ],
+      "cornerCrownToPaving": [
+        [248, 52],
+        [244, 704]
+      ],
+      "cornerCourseTopsBottomUp": [
+        [242, 568],
+        [242, 432],
+        [242, 321],
+        [242, 226],
+        [242, 144],
+        [248, 52]
+      ],
+      "cornerDoorBelowTransom": [225, 635, 263, 701],
+      "cornerSecondGlass": [223, 464, 264, 542],
+      "cornerFourthGlass": [227, 266, 263, 321],
+      "greeneSecondApproxCentersX": [87, 102, 119, 138, 159, 185],
+      "broomeSecondApproxCentersX": [314, 362, 405, 446, 485]
+    },
+    "reading": "Top-left origin in the inspected thumbnail. Corner bounds approximate, not rectified; the tablet rises to y ~395 above the course at 432. A pole hides part of the entrance; truck masks lower Broome. The Greene end pier and corner are visible; the image runs out at the Broome landings and does not establish the part seam. Five Broome bays within this part is a pitch estimate (13.43/5 vs 16.70/6), not evidence for extending to another BIN."
+  },
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT, depths 0–8",
+    "frame": "Metres; origin ring[0], u along Greene toward ring[1] in direction (20,-31)/sqrt(1361), v inward (-31,-20)/sqrt(1361). Open bounds. Greene 16.697 m, corner chord 2.308 m to ring[2], Broome 13.434 m to ring[3].",
+    "ground": 5.24,
+    "groundCount": 57,
+    "grade": "Median class 2 in 1<u<16, -2<v<-0.5 (34 at median 5.28) pooled with 18.85<u<20.35, 3<v<14 (23 at 4.99). Corner check 16.7<u<19.7, -1.5<v<1.61 gives 14 at 5.32. Flat viewer grade approximates a changing sidewalk.",
+    "height": 27.3,
+    "courses": [5.73, 10.86, 15.28, 19.39, 23.33, 27.3],
+    "edges": "Greene rim: 50 class 1 returns at 0<u<16.7, -0.8<v<0.9, elevations 32–33 give median 32.54. Broome: 17.45<u<19.15, 1.61<v<15, class 1 within 0.25 m of absolute 10.96/16.11/20.52/24.63/28.57/32.54 peaks gives 17/17/29/22/11/32 returns, medians 10.97/16.10/20.52/24.63/28.57/32.535. Interpret as projecting course levels, not floor slabs.",
+    "roof": "Street edges high; estimated drainage surface above grade 27.30 - 0.00343846 × (18.35 - u) × v. Selected class 1 interior strips 3<u<16 and 1<v<12.5 where v<2 OR 8<v<10 OR (v>10 and u<11) OR 11<u<12 OR u>15.5. Median of (32.54 minus elevation) divided by ((18.35 - u) × v).",
+    "validation": "Rotate five equal v bands (39/11/10/70/61), estimating coefficient from other bands with fixed rim. Median absolute error 0.054 m, 178/191 within 0.5 m. Selected strips avoid many elevated patches; not a check of the entire mixed roof, rim or fittings.",
+    "raised": "Measured clusters, not identified objects. Open u,v,elevation ranges: (0–2.2,1–4.5,36–40) 15 points median rise 32.28 m; (0–3,8–15,35–37) 50 at 30.66 m; (6–10,12–15,40–45) 19 at 36.24 m. High returns continue across seams; do not complete outside this ring. Other low bumps include 70 points at 3<u<10,3<v<7 median rise 27.72 m."
+  },
+  "caveats": "City and OFM walls differ by roughly a metre in places. Preserve the map ring and limit a rounded treatment to the corner. Curvature, ornament profiles, recesses, palette, partially obscured storefront and final Broome axis are approximations. No view of party walls or roof plan. No attribution of seam-crossing equipment to this BIN alone. Photo and scan need not depict the same date."
+}

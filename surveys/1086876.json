@@ -1,0 +1,66 @@
+{
+  "bin": 1086876,
+  "address": "113 East 73rd Street, Manhattan (Buckley School, west frontage only)",
+  "tile": [4825, 6156],
+  "feature": 2048762140,
+  "ring": [
+    [7709, -14171],
+    [7721, -14165],
+    [7747, -14212],
+    [7735, -14219]
+  ],
+  "identity": "NYC Building Footprints and tileMatcher: BIN 1086876, BBL 1014080008. The 19.7 m, eight-floor, 1962 record covers the site, not just this elevation. Only the 19 m OFM part east of the numbered 109 pier (1043028) and west of the glazed school wing (36062030, same BIN) is fitted. The city outline has consecutive street edges of 6.07 and 7.30 m there; the map has 6.07 and 7.69 m. The front-plane projection of the glazed wing’s far seam (424,425) is x ≈ 13.40 m, consistent with that order and split. The number on the pale pier at (125,520) is too small to rely on. The address is the school record, not a separate assertion about that door.",
+  "photo": {
+    "url": "https://commons.wikimedia.org/wiki/File:Buckley_School_NYC.jpg",
+    "credit": "Transpoman",
+    "date": "2025-11-18",
+    "license": "CC BY-SA 4.0",
+    "size": [500, 667],
+    "sha256": "4bfb736d7105fa1f37062986945c977049d5422ef1dd4a330329f3402328f911",
+    "observed": "From across East 73rd, looking up from the left. Pale ashlar-like facing, low plinth. Three round openings with narrow concentric steps, impost line and jutting wedge keys. Radiating dark fanlights over gridded glazed doors at either end and a shorter divided sash with projecting sill at center. Short black iron guards at the jambs. Above, three broad rectangles each divided by four pale uprights into five tall narrow, densely gridded lights over continuous thin sills. Darker glass below, sky reflections higher up. A repeated circular relief band between end ornaments; above, five squat lights left of center below a strong dark eave with pale lip and a high slender bent-tip screen. Car, pole, bench and branches obscure parts of the opening edges and pavement.",
+    "frontControlsPx": [
+      [101, 43],
+      [262, 122],
+      [262, 590],
+      [14, 611]
+    ],
+    "archesPx": [
+      [55, 542, 113, 95, 472],
+      [132, 535, 181, 166, 476],
+      [198, 535, 243, 224, 480]
+    ],
+    "windowGroupsPx": [
+      [
+        [94, 292],
+        [241, 328],
+        [240, 398],
+        [85, 375]
+      ],
+      [
+        [108, 193],
+        [240, 238],
+        [244, 292],
+        [99, 252]
+      ],
+      [
+        [116, 110],
+        [240, 160],
+        [241, 207],
+        [114, 156]
+      ]
+    ],
+    "reading": "Pixels from top left of the 500 px derivative. Control quadrilateral clockwise: estimated outer seams at parapet level, then grade (left foot behind car). Arches: left jamb x, sample y, right jamb x, crown x,y; center sill (158,566), impost (146,506). Group edges clockwise from top left, bottom tier first. Upper corners partly interpolated through foliage. Rectified to 6.0722 × 15.66 m: arches at x ≈ 1.3, 3.0, 4.8 m, about 1.3 m wide, spring ≈ 2.05, crowns ≈ 2.76, center sill ≈ 0.70. Window groups x ≈ 0.8–5.3 m, sill/head ≈ 5.06/7.28, 8.49/10.40, 11.65/13.43. Frieze near 15.0, eave (105,24) to (241,92) near 16.5 m if projected onto front plane; depth unknown.",
+    "scale": "Estimated from the ratio of vertical to horizontal column norms of the unit-square-to-image homography after inverse camera calibration, times mapped width. Assumed principal point (250,333), focal length 501 px from 26 mm-equivalent EXIF, square pixels, no lens correction. Not a survey of the parapet itself."
+  },
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT, depths 0–8 except missing 7-68-83-63, 8-136-165-126 and 8-136-166-126.",
+    "frame": "Metres from street left toward street right, d perpendicular inward, y above pavement. Rear right (7.08423,24.28879), rear left (0.80963,24.69360). All sample bounds open.",
+    "ground": 18.78,
+    "groundCount": 9,
+    "grade": "Class 2, 0 < x < 6.0722, −11 < d < −0.25, median elevation; range 18.73–18.88. Two more at d ≈ 0.2 read 18.88 and 18.92.",
+    "front": "Independent check: all returns with 0.5 < x < 5.5722, −0.35 < d < 0.7 and elevation > 22 give rises 4.96, 5.01, 5.24; 8.43, 8.62; 11.41; 15.03, 15.15, 15.87. Consistent with projecting sills and crown zone, not unique identifications.",
+    "height": 18.44,
+    "roof": "Interior strip 0.5 + 2d/61 < x < 5.5722 + d/24; all classes. Front 1 < d < 8.5: 13 returns, median 18.44 above street, median absolute deviation 0.43, range 17.49–20.67. Nearest at d = 1.41, rise 17.49. Middle 8.5 < d < 21.5: 13 returns, median 20.75, MAD 0.71, range 19.24–23.70. Use those medians as broad masses behind the lower front, not as measured break locations or validated planes. Last 21.5 < d < 24.28 mixed: seven returns 4.61–19.46, insufficient to delineate a rear drop or a court. Do not assign isolated high points to towers or plant."
+  },
+  "caveats": "Frontage study, not reconstruction of the whole school. Keep the surveyed map ring and leave the larger same-BIN polygon and neighbors untouched. The west edge of this map part overlaps the party wall of 109 by up to about 0.30 m at rear; keep new work east of x = 6d/133 there. Rear, sides, roof finish, precise setback positions and screen attachment unseen. No verified rear height; any continuation to the back edge is inferred. Material, relief, muntin details and threshold depths approximate."
+}

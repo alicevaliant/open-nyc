@@ -1,0 +1,106 @@
+{
+  "bin": 2000230,
+  "address": "415 East 136th Street, Bronx",
+  "tile": [4827, 6154],
+  "feature": 36257080,
+  "ring": [
+    [15058, -23058],
+    [15067, -23053],
+    [15080, -23077],
+    [15071, -23082]
+  ],
+  "identity": "LPC Bertine Block Historic District: 415 East 136th Street, BBL 2022810071, brick Romanesque Revival house, 1892–93. City record for the same lot and BIN gives 1893, no street field, height 13.2 m. City front (15057,−23060) to (15067,−23055) lies north of the mapped front. The tile footprint matcher identifies just one part here; feature 36257080 groups many polygons of mapped height 14 m. First of six narrow fronts, immediately right of the taller fire-escape building and left of pink 417 (BIN 2000229, lot 70). The faint transom numerals are consistent with 415 but not the basis of identification.",
+  "photo": {
+    "url": "https://commons.wikimedia.org/wiki/File:Bertine_Block_Historic_District_17.jpg",
+    "credit": "RoySmith",
+    "date": "2021-04-07",
+    "license": "CC BY-SA 4.0",
+    "size": [960, 720],
+    "sha256": "c468cfde9c708827d8f00163085358450674199d2331d668ff0890afa812a45d",
+    "observed": "Oblique from the west, across the street. Rust-red brick immediately left of the pink house. The shadowed entry has paired dark glazed leaves and a round transom, a lamp and call box to the right, a tan stair with curled black ironwork. Two tall, separate square-headed parlor sashes have projecting lintel caps, pale curtains and low bars. Two barred basement lights under a heavy buff belt, black picket fence out front. Above: round, pointed, round hoods over rectangular second-tier sashes, ribs like a folded fan in the pointed center; the third tier has a decorated round center hood between flat heads. Recessed little arches below a stepped sawtooth band and thin coping.",
+    "frontControlsPx": [
+      [195, 78],
+      [394, 139],
+      [414, 605],
+      [171, 615]
+    ],
+    "marksPx": [
+      [225, 613],
+      [226, 501],
+      [226, 468],
+      [310, 573],
+      [369, 572],
+      [312, 467],
+      [369, 470],
+      [232, 403],
+      [296, 407],
+      [362, 413],
+      [235, 322],
+      [299, 333],
+      [364, 340],
+      [300, 296],
+      [235, 265],
+      [298, 276],
+      [360, 285],
+      [238, 191],
+      [300, 207],
+      [362, 219],
+      [300, 188],
+      [318, 635],
+      [374, 631],
+      [310, 452],
+      [300, 160],
+      [300, 124]
+    ],
+    "marks": "From top left in pixels; groups left to right. Entry threshold, spring, transom crown; parlor sills then heads; middle sills then sash heads and center inner apex; upper sills then sash heads and center inner apex; basement heads; left parlor cap, arcade and sawtooth. Leftmost bay in shadow, partly blocked by the nearer wall; center marks there are estimates."
+  },
+  "across": {
+    "url": "https://commons.wikimedia.org/wiki/File:Bertine_Block_Historic_District_16.jpg",
+    "credit": "RoySmith",
+    "date": "2021-04-07",
+    "license": "CC BY-SA 4.0",
+    "size": [960, 720],
+    "sha256": "7ce37c328d783e3b9036117a1a025651945a4395e2bc8b09854cb0b0f634dae9",
+    "observed": "More frontal, far left. Three axes with dark rails, matching light spring and sill courses, pale center fans, repeated corbel tips beneath a second band of stepped points. Small units project from the lower edges of both center sashes. A truck and tree hide the entrance and parlor.",
+    "frontControlsPx": [
+      [104, 206],
+      [246, 196],
+      [213, 574],
+      [44, 580]
+    ],
+    "marksPx": [
+      [113, 373],
+      [157, 371],
+      [203, 368],
+      [122, 332],
+      [164, 330],
+      [209, 328],
+      [123, 281],
+      [168, 278],
+      [215, 275],
+      [158, 346],
+      [169, 266]
+    ],
+    "marks": "Middle sash heads, upper sills and upper heads, each left to right; pointed and rounded center inner apices. Leftmost sash centers approximate."
+  },
+  "front": {
+    "method": "Projective wall-plane reading, controls clockwise from upper left at coping (14.48 m) and across landing (2.35 m). Left seam extrapolated in view 17; entire landing line estimated in 16. Map width fixes scale. Measurements below are approximate, not a survey of trim depth.",
+    "centers": "View 17, x from street left, heights above pavement. Door near x=0.9, spring 4.55, inner crown 5.23. Parlor x≈2.5 and 3.7, sill 3.09 and head 5.36, separate caps to about 5.7. Cellar heads about 1.84. Upper axes x≈0.95, 2.26 and 3.69; rectangular sashes 6.68–8.50 and 9.91–11.77, widths about 0.65–0.75; inner center peaks near 9.39 and 12.25. Small arches near 13.0, stepped course near 14.1.",
+    "check": "The 11 corresponding upper marks from view 16 differ from 17 by about 0.11 m median in height, up to 0.20 m. Horizontal differences reach about 0.27 m. Treat axes as estimates; both readings share scale assumptions."
+  },
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT, depths 0–8",
+    "frame": "Metres, x along mapped frontage from left, d perpendicular inward, u = x + 3d/281 follows party lines; bounds open. Viewer pavement −0.68. Heights relative to scan ground.",
+    "width": 4.659749,
+    "depth": 12.35273,
+    "ground": 13.91,
+    "groundCount": 9,
+    "grade": "Class 2 median at 0 < u < width and −7 < d < −5. Seven closer returns in −4 < d < −1 give 13.51, likely the lower areaway. Eight returns at 0 < u < 1.85, −1.7 < d < −0.8 and elevations 15.7–16.6 give median rise 2.345 m. The left flight descends to near pavement by d≈−4.7.",
+    "plane": [13.16702, -0.034284],
+    "height": 14.48,
+    "crest": 14.48,
+    "validation": "Deck h = intercept + slope × d. Least squares on all 87 returns in 0.90 < u < width − 0.90, 0.65 < d < depth − 0.65 (36 class 1, 51 class 17). Predict each of five equal depth bands from the other four: 15/17/17/17/21, median absolute error 0.064 m, maximum 0.372 m; all within 0.5 m. Refit all for deck. Widening to 0.65 m side margins picks up a high point at u≈3.81, d≈9.73: 105/106 within 0.5 m, worst 2.15 m.",
+    "edges": "Front crest uses median of 11 returns above elevation 28 at 0 < u < width, −1.6 < d < −0.6. Scanned lip about a metre forward of mapped wall; keep the mapped wall and shift the flight with it. Five high returns above elevation 28 inside the footprint lie near the right side at depths 0.99–1.97 and 9.52–10.73. They do not establish distinct stacks here; adjacent 417 already models that seam."
+  },
+  "caveats": "April 2021 appearance only. The nearer fire-escape building masks the left jamb and part of the door; cars and fence hide the foot of the stair and cellar sills. Riser count, recess depths, cap profile, exact metalwork, arch relief and roof finish inferred. No photograph of rear or roof surface. Leave party walls and rear plain and viewer paving intact."
+}

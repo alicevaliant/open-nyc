@@ -1,0 +1,72 @@
+{
+  "bin": 1038001,
+  "address": "209 East 48th Street, Manhattan",
+  "bbl": 1013220007,
+  "tile": [4825, 6157],
+  "feature": 2654174300,
+  "ring": [
+    [6134, -9947],
+    [6145, -9942],
+    [6164, -9976],
+    [6153, -9982]
+  ],
+  "identity": "North side, looking obliquely from the southwest. The 209 plate beside the left doorway at (218,812) identifies the pale four-level front immediately west of the projecting glass blocks of 211. The latter is BIN 1038032, NOT this wall, despite sharing the map feature and appearing centrally in the Commons view. Local city footprint match gives 209 E 48 ST, BBL 1013220007, four floors, height 12.8 m, year field 1920. The 211 front starts 1.61 m farther out in the frame below, consistent with the photo. Only replace the 209 ring.",
+  "photo": {
+    "url": "https://commons.wikimedia.org/wiki/File:Renz-ny.jpg",
+    "date": "2008-09-30",
+    "credit": "Americasroof at English Wikipedia",
+    "license": "CC BY-SA 3.0 Unported",
+    "size": [960, 1028],
+    "sha256": "6343f9b5a9c65b4d1eed95e11f43e6741927a916f2d834f62c916e854a2b98cd",
+    "observed": "September 2008 per Commons, day per EXIF. Smooth near-white façade with fine large rectangular joints, blank gray west return and thin roof edge. Dark opening and 209 plaque at left beneath a thin, wide, dark-edged cantilever. Small fixtures on and below it. Planter with foliage and black rail in front. Two low, nearly square dark windows with pale sills and light curtains, then two taller lights with high horizontal divisions and an air conditioner at lower left. A single long, dark ribbon above with multiple narrow vertical divisions, a pale ledge, projecting upper shade and another box on brackets left of center. Tall plain wall above the strip. Lamp pole crosses the right edge. Car, planting and rail screen much of street level.",
+    "frontControlsPx": [
+      [176, 73],
+      [419, 181],
+      [459, 741],
+      [190, 741]
+    ],
+    "openingsPx": [
+      [
+        234,
+        794,
+        289,
+        null
+      ],
+      [230, 611, 297, 699],
+      [364, 622, 411, 702],
+      [223, 385, 280, 489],
+      [359, 416, 405, 512],
+      [218, 244, 396, 311]
+    ],
+    "reading": "Preview pixels from upper left. Controls clockwise: parapet at 13.505 m, then horizontal joint near the 3.04 m canopy, x=0 and 5.469 m on the wall plane. East seam and shade line approximate, grade obscured. [left,top,right,bottom] at edge midpoints, visible door head first then the two pairs and top strip. Right lower jamb partly hidden. The upper shade near (217,201) maps to y=11.52 m, consistent with high returns at 11.56; a projecting edge is not exactly in this plane. AC boxes near (249,478) and (294,285). Horizontal division of taller lights near (249,411) and (380,440). Visible entrance canopy terminates near (364,740); its depth is uncertain."
+  },
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT, depths 0–8. All bounds open.",
+    "frame": "Metres from southwest front corner, x east along 5.468724 m frontage, d normal inward, y above sidewalk. Rear east corner (x,d)=(6.930,17.567), west (1.274,17.979). Viewer sidewalk −0.68.",
+    "ground": 11.05,
+    "groundCount": 20,
+    "grade": "Median of class 2 at 0<x<5.468724, −6<d<−0.5; range 10.85–11.19 m.",
+    "height": 13.505,
+    "plane": [13.053187, -0.0628615],
+    "breakDepth": 14.2,
+    "rearHeight": 2.61,
+    "roof": "Deck y = intercept + slope × d. Class 1 or 17, inset 0.65 m horizontally from both side lines (0.070833d and 5.468724+0.083156d). 0.6<d<13.9: 129 returns; median pair slope for |Δd|>1, then median intercept. Rear 14.7<d<17.5: 28 returns, median height. Mixed tail of deck and drop to low wing at d≈14–14.7; 14.2 m break is an estimate. Use the mapped rear edge. Map 13 m is not a uniform measured height.",
+    "validation": "Withhold (floor(x)+3 floor(d)) mod 5 in turn, refitting each time. Deck test counts 26/23/30/20/30: median absolute error 0.034 m, 124/129 within 0.5 m. Rear 6/7/7/4/4: 0.040 m, 24/28 within 0.5 m. Final heights refit on all samples. Split chosen from section, not validated by these errors.",
+    "edges": "Class 1 or 17 at −1<d<0.4 and 0<x<5.1: 6 returns at 13.3<y<13.8 median 13.505 m for parapet, 11 at 11.2<y<11.9 median 11.56 m for upper shade. For 0<x<3.5 and 2.9<y<3.2, same d and classes, 6 returns median 3.04 m for entry canopy. Front projections reach sampled d≈−0.7 m; not a measured outer limit.",
+    "openingBounds": [
+      [
+        0.73,
+        2.29,
+        1.73,
+        null
+      ],
+      [0.73, 4.97, 1.99, 3.65],
+      [3.37, 4.97, 4.44, 3.66],
+      [0.72, 8.54, 1.83, 6.84],
+      [3.51, 8.57, 4.6, 6.84],
+      [0.71, 11.33, 4.68, 10.1]
+    ],
+    "controls": "Approximate wall-plane [left x, head y, right x, sill y] in same order as openingsPx, rounded to centimetres only for reprojection. Null denotes hidden threshold. Not measurements of depth."
+  },
+  "caveats": "One 2008 view only. No secure reading of lower right wall, door below planting, roof finish, rear or concealed party wall openings. Material, joints, sash pattern, sill and canopy depths, fixtures, planter and railing extents are approximations. Mixed high returns at rear do not establish individual roof structures. Do not transfer 211’s white projecting box, glass blocks or blue post to 209."
+}

@@ -1,0 +1,117 @@
+{
+  "bin": 2000226,
+  "address": "423 East 136th Street, Bronx",
+  "tile": [4827, 6154],
+  "feature": 36257080,
+  "ring": [
+    [15097, -23036],
+    [15106, -23031],
+    [15120, -23055],
+    [15110, -23060]
+  ],
+  "identity": "Bertine Block Historic District. The cached survey’s LPC lot identification assigns 423 to BBL 2022810067. The city matcher on this ring gives that lot, BIN 2000226, 1893 and height 13.2 m, no street number. City front (15097, −23038) to (15106, −23033) is two grid units north of the map. Fifth of six adjoining fronts from 415 (same OFM feature, different ring), between lots 68 and 66. In view 15, immediately right of the white projecting grille at 421 and one house short of the tall curved bay. Tiny door marks not legible enough for identification alone.",
+  "photo": {
+    "url": "https://commons.wikimedia.org/wiki/File:Bertine_Block_Historic_District_15.jpg",
+    "credit": "RoySmith",
+    "date": "2021-04-07",
+    "license": "CC BY-SA 4.0",
+    "size": [960, 720],
+    "sha256": "3199540e74004fa499a6a9291a6668243ddbee9179fcf46847ebd4ec496166cc",
+    "observed": "View across East 136th. Second narrow house from the right: cream brick parlor beneath two dark reddish brown brick stories. On the left a straight reddish brown stair with open curling dark rails rises to a white threshold and recessed paneled wood door with narrow decorative glass, dark transom and a lantern on the right jamb side. Broad flat splayed brick head split by a vertical key. Separate round-headed parlor windows to the right, pale shades, projecting keys, spring blocks and brown sills. Two rectangular cellar heads below a reddish belt, red circular fitting between. Cars hide the stair foot and cellar sills, branches cross the right side.",
+    "frontControlsPx": [
+      [523, 163],
+      [666, 178],
+      [704, 536],
+      [544, 536]
+    ],
+    "openingsPx": [
+      [556, 438, 598, 536],
+      [619, 438, 644, 512],
+      [659, 439, 682, 512],
+      [550, 335, 578, 394],
+      [598, 339, 624, 395],
+      [646, 337, 672, 395],
+      [543, 241, 569, 297],
+      [590, 245, 614, 299],
+      [636, 248, 660, 300],
+      [
+        632,
+        554,
+        655,
+        null
+      ],
+      [
+        670,
+        554,
+        695,
+        null
+      ]
+    ],
+    "marksPx": [
+      [576, 438],
+      [630, 438],
+      [670, 439],
+      [562, 335],
+      [610, 339],
+      [657, 337],
+      [555, 241],
+      [601, 245],
+      [646, 248],
+      [566, 394],
+      [613, 395],
+      [662, 395],
+      [557, 297],
+      [604, 299],
+      [650, 300]
+    ]
+  },
+  "across": {
+    "url": "https://commons.wikimedia.org/wiki/File:Bertine_Block_Historic_District_16.jpg",
+    "credit": "RoySmith",
+    "date": "2021-04-07",
+    "license": "CC BY-SA 4.0",
+    "size": [960, 720],
+    "sha256": "7ce37c328d783e3b9036117a1a025651945a4395e2bc8b09854cb0b0f634dae9",
+    "observed": "Closer to the right image edge; lower right cropped. Pale projecting course under three upper sashes with divided upper lights, low dark guards, and a broad dentilled round hood over the central fan only. Top trio each has a light decorative fan on dark ground; a larger concentric brick arch singles out the center. Stepped downward corbels below a separate shallow scalloped band and a dark rolled-looking cap.",
+    "frontControlsPx": [
+      [720, 160],
+      [892, 150],
+      [974, 557],
+      [779, 558]
+    ],
+    "marksPx": [
+      [806, 449],
+      [871, 447],
+      [925, 446],
+      [782, 338],
+      [836, 336],
+      [896, 331],
+      [764, 238],
+      [818, 236],
+      [874, 232],
+      [790, 402],
+      [845, 399],
+      [904, 397],
+      [772, 296],
+      [826, 292],
+      [881, 290]
+    ]
+  },
+  "front": {
+    "method": "Pixels from upper left. Controls clockwise from estimated left coping to right coping, right and left seams at threshold. Lower corners extrapolated, especially off-frame in 16. Planar correction to 4.660 m wide, heights 14.625 and 2.46 m above pavement. Opening boxes in 15 at edge midpoints, left/top/right/bottom: entry including transom, two parlor arches including rise, middle and top trios excluding fans, cellar pair with hidden bottoms.",
+    "reading": "Approximate centers from left: entry 1.02, parlor 2.65 and 3.83, upper axes 0.85, 2.28, 3.77 m. Parlor sill, spring and crown near 3.18, 5.0, 5.46. Middle sash from 6.8 to 8.7, central hood to 9.64; top from 10.0 to 11.9, central hood to 12.84. Cellar heads near 1.93 m.",
+    "check": "Marks: three heads at each tier from parlor up, followed by three middle and three top sills. Transfer the 15 center marks from view 15 to 16 using both rectifications. Median Euclidean offset 3.36 px, maximum 5.23. Not an independent scale test; projecting details and deep reveals are off-plane."
+  },
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT, depths 0–8. Cached BIN cutout shares 1,919 exact point records with the 419 cutout.",
+    "frame": "Metres above sidewalk. x along front from mapped left corner toward 425; d perpendicular inward. Width 4.659749, rear corners left (−0.131880, 12.352730), right (4.923508, 12.572529). Keep the skew boundaries and oblique back edge.",
+    "ground": 13.96,
+    "groundCount": 6,
+    "grade": "Median class 2 at 0 < x < width, −8 < d < −5. Nine nearer ground points at −4 < d < 0 give median 13.54, consistent with a depressed area rather than pavement. Five points at 0 < x < 2, −1.3 < d < −0.6 and elevations 16–17 give median 16.42; adopt 2.46 m for threshold. Stoop points descend toward d ≈ −4.5.",
+    "plane": [13.11494, -0.05252],
+    "validation": "Deck h = intercept + slope × d. Soft L1 scale 0.05 m, 30 reweighted least squares steps starting at (13, −0.05). Classes 1 and 17, 0.65 < x < width − 0.65, 0.65 < d < 11.70. Predict each of five equal depth bands from the other four (16/19/20/28/21 points); median absolute error 0.054 m, 100/104 within 0.5 m. Four low points around d=5.78–7.18 are 3.22–3.50 m off; retained, too sparse to establish a roof opening. All other errors ≤0.39 m. Refit all 104. No check of edge detail.",
+    "crest": 14.625,
+    "edges": "Ten returns at 0 < x < width, −1.6 < d < 0 and elevation above 28 m give median 28.585. Scanned crest is roughly 0.8 m forward of the mapped front. Preserve mapped wall, bring the stair back with it. High groups around d≈2 on the right and d≈10 on the left straddle or lie beyond party lines; attribution unclear."
+  },
+  "caveats": "Photographs show April 2021 only. No rear view or roof surface visible. Finish, trim relief, opening depths, fan and ironwork patterns, sill bases, stair run and riser count are interpretations. Do not excavate the area or assign shared roof stacks from isolated returns."
+}

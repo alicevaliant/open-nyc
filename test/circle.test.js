@@ -58,7 +58,7 @@ test('Circle parts and individual studies share a tile through partitioning and 
       for (const { slot, count } of studies) {
         const n = buildings[slot + 3] - buildings[slot + 2] - count
         const bin = buildings[slot + 4]
-        if (bin === 1041224) {
+        if (bin === 1041224 || bin === 1086876) {
           assert.equal(x, 4825)
           assert.ok(count > 0 && n > 0)
         }
@@ -89,7 +89,7 @@ test('Circle parts and individual studies share a tile through partitioning and 
       }
     }
   }
-  assert.deepEqual(bins.sort(), parts.map((p) => p.bin).concat(neighbors, 1041224).sort())
+  assert.deepEqual(bins.sort(), parts.map((p) => p.bin).concat(neighbors, 1041224, 1086876).sort())
   assert.deepEqual(empty.sort(), [1024910, 1026318, 1027191, ...neighbors])
   assert.ok(triangles > 0 && triangles < 52000)
 })
