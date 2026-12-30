@@ -1,0 +1,175 @@
+{
+  "bin": 1046764,
+  "tile": [
+    4826,
+    6156
+  ],
+  "feature": 35831350,
+  "ring": [
+    [
+      8268,
+      -15882
+    ],
+    [
+      8246,
+      -15894
+    ],
+    [
+      8228,
+      -15862
+    ],
+    [
+      8231,
+      -15861
+    ],
+    [
+      8221,
+      -15839
+    ],
+    [
+      8229,
+      -15835
+    ],
+    [
+      8236,
+      -15848
+    ],
+    [
+      8242,
+      -15845
+    ],
+    [
+      8246,
+      -15853
+    ],
+    [
+      8251,
+      -15850
+    ]
+  ],
+  "bbl": 1014940045,
+  "address": "54 East 83rd Street, Manhattan",
+  "identity": "Commons identifies the middle building as 52 East 83rd and gives SSW camera bearing. Looking across the street toward the even south side, street numbers increase leftward. City records place 54 immediately east of 52 (BIN 1046765), before 58. Their mapped footprints share the full party edge from [8246,-15894] to [8228,-15862]. Only the west end of this wider five-floor frontage is identifiable beside 52. OpenMapTiles groups both houses under feature 35831350; the two individual rings match distinct BINs in the tile and its western buffer.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Schickel-house-52e83.jpg",
+      "credit": "Americasroof, Wikimedia Commons",
+      "date": "2009-03-16",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "size": [
+        500,
+        736
+      ],
+      "sha256": "57663b71b0f4b882161d502ff9198643a9c329d22a5c88bef429c0201dc1213d",
+      "observed": "Left edge of the photograph only. Beside No. 52 a brown stone base has basement lights behind planting and paired barred openings with glazed transoms and rounded heads. A dark curved three-light oriel projects above, between banded red brick piers. Two sash windows above; bracketed cornice and brick gabled attic pair with a central crest."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT. x east to west along front, d inward, heights above sidewalk in metres.",
+    "ground": 28.24,
+    "grade": "30 class 2 points on 0 < x < 11.342, -5 < d < -3. P10/50/90: 28.197/28.24/28.302 m.",
+    "main": [
+      18.2326,
+      0.052995
+    ],
+    "rear": [
+      10.8111,
+      0.010354
+    ],
+    "roof": "Class 1 soft-L1 (0.06 m) fits intercept minus fall times d. Withheld floor(2d) mod 5 = 0, then refit all. Main x .4–10.95 d 1–15.8 excluding rooftop plant zone x 3.6–9.4 d 6.3–10: 303 train, 91 held, median absolute error .051 m, 75 within .5 m. Rear x 2.9–9.4 d 17–19.8 plus x 5.8–9.1 d 20.8–26.5: 103 train, 27 held, .053 m, 23 within .5 m. Front edge median 18.81 m (12). Raised returns at x 4–6 d 7.5–9.5 and x 6.4–9 d 7.7–9.3, medians 21.09 and 20.355 m (11,14); simplified boxes.",
+    "photo": "500×736 from top left. Extend the plane of 52 from the shared seam. Its grade corners [155,703],[482,680] and 14.1 m corners [160,149],[406,141] correspond to x=11.342 and 18.640. Sash bounds [left,bottom,right,top] in metres. Checks are fitted corner [x,h,u,v] controls, not independent tests. Treat bow as projected onto wall. Shift gable tip from x 9.40 to 9.51 to match pixel 103 rather than 100. Seven corner reprojections differ by 0.29–3.06 pixels.",
+    "pairs": [
+      [
+        [
+          8.13,
+          3,
+          8.9,
+          5.4
+        ],
+        [
+          9.76,
+          3,
+          10.65,
+          5.4
+        ]
+      ],
+      [
+        [
+          8.16,
+          10.66,
+          8.91,
+          12.68
+        ],
+        [
+          9.83,
+          10.66,
+          10.65,
+          12.68
+        ]
+      ],
+      [
+        [
+          8.14,
+          14.69,
+          9.02,
+          16.12
+        ],
+        [
+          9.79,
+          14.69,
+          10.6,
+          16.12
+        ]
+      ]
+    ],
+    "checks": [
+      [
+        8.13,
+        3,
+        18,
+        564
+      ],
+      [
+        10.65,
+        5.4,
+        130,
+        454
+      ],
+      [
+        8.16,
+        10.66,
+        42,
+        260
+      ],
+      [
+        10.65,
+        12.68,
+        135,
+        194
+      ],
+      [
+        9.02,
+        16.12,
+        85,
+        94
+      ],
+      [
+        10.6,
+        16.12,
+        134,
+        90
+      ],
+      [
+        9.51,
+        19.04,
+        103,
+        17
+      ]
+    ]
+  },
+  "caveats": [
+    "Partial elevation only, x ≈ 7.75–11.34 m. The rest, including entrance location, is outside the frame; generic wall shader there, not a photographic reading. Plants and car hide basement edges. Approximate projections, decorative carving, colours, and gable geometry. No side or rear opening study.",
+    "Captured 16 March 2009; uploaded 17 March. Later changes unknown. The clipped 4825/6156 copy of the same footprint is suppressed only in Illustrated. No upper map parts replaced."
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "bin": 1046986,
+  "tile": [
+    4826,
+    6155
+  ],
+  "feature": 35833540,
+  "ring": [
+    [
+      8869,
+      -17051
+    ],
+    [
+      8884,
+      -17043
+    ],
+    [
+      8906,
+      -17082
+    ],
+    [
+      8891,
+      -17090
+    ]
+  ],
+  "bbl": 1015020026,
+  "address": "55 East 90th Street, Manhattan",
+  "identity": "The city point for the six-story lot falls inside this single ring. Its west street corner is also the east corner of No. 51. The photograph names No. 51, not this building: at its immediate right the elevation steps down to six stories before the lower brownstone toward No. 57. This distinguishes the 7.694 m front on East 90th from the nine-story subject and the taller towers behind.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:51_East_90th_Street,_Upper_East_Side,_Manhattan,_New_York.jpg",
+      "credit": "Deansfa",
+      "date": "2018-11-25",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "4b1b3b6d0c697f83d7b43139ba0b4de6a275d8867b7a1d199130ddc8393030f2",
+      "observed": "At right, oblique: flat red parapet, pale head band, three tall dark upper openings with horizontal divisions over three pale aprons. Five rows above the dark base, thin light ledges and red piers interrupted by branches. Broad dark portal with nested pale arcs; smaller dark inset at left. Pale lower trim. Tree, pole and vehicles interrupt the lower wall.",
+      "controlsPx": [
+        [
+          345,
+          262
+        ],
+        [
+          380,
+          286
+        ],
+        [
+          405,
+          529
+        ],
+        [
+          366.5,
+          535
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "axes": [
+      1.93,
+      4.01,
+      6.08
+    ],
+    "rows": [
+      [
+        4.67,
+        6.74
+      ],
+      [
+        7.99,
+        10.02
+      ],
+      [
+        11.4,
+        13.48
+      ],
+      [
+        14.78,
+        16.81
+      ],
+      [
+        18.15,
+        20.38
+      ]
+    ],
+    "source": "USGS NY_NewYorkCity laser returns. x along the front from west corner and d inward in metres. Ground median 31.06 m from 29 class 2 samples x 0–7.69 d −8 to −1 (10th–90th 30.98–31.23). Class 1 and 17 windows [x0,x1,d0,d1,n,median height above grade]: front plane, rear left and right, front parapet, then two higher clusters. Main cap 21.10 m, not the 24 m map extrusion.",
+    "samples": [
+      [
+        0.4,
+        7.4,
+        1.4,
+        5,
+        59,
+        21.13
+      ],
+      [
+        1.3,
+        3,
+        12.8,
+        18.9,
+        15,
+        21.03
+      ],
+      [
+        5.2,
+        7.1,
+        12.3,
+        18.5,
+        18,
+        21.08
+      ],
+      [
+        2.7,
+        7.3,
+        0,
+        0.65,
+        12,
+        22.15
+      ],
+      [
+        1,
+        2.8,
+        5.2,
+        11,
+        42,
+        23.68
+      ],
+      [
+        4.6,
+        6.7,
+        6.4,
+        10.9,
+        46,
+        22.6
+      ]
+    ],
+    "projection": "Clockwise from upper left at 22.2 m down to inferred grade. Rectified on a 7.694 m plane. Rows are sill and head, axes in metres. In the 500 × 667 image the upper row projects to approximate diagonal bounds [353,285,361,312], [363,291,371,317], [372,297,380,322], with the portal crown near [384,489]. Checked the ledges and openings over a rectified strip. At only 35 pixels across the top these are alignment checks, not surveyed dimensions."
+  },
+  "caveats": "Single peripheral reading, not a full survey. The right seam and both feet are approximate. Middle windows partly hidden by the tree: row spacing and alignment carried through those interruptions. Reveal depths, door leaves, lower trim and the small inset shape are inferred. Omit lettering, parked cars, poles and transient items. Roof upstands simplify scattered higher returns; no attempt to reconstruct equipment, rear openings or adjacent buildings. No other map parts on this BIN. The taller buildings behind it in the photograph are not reconstructed here."
+}

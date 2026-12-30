@@ -1,0 +1,272 @@
+{
+  "bin": 1019795,
+  "tile": [
+    4825,
+    6158
+  ],
+  "feature": 2481431050,
+  "ring": [
+    [
+      4353,
+      -6239
+    ],
+    [
+      4330,
+      -6252
+    ],
+    [
+      4323,
+      -6239
+    ],
+    [
+      4326,
+      -6237
+    ],
+    [
+      4327,
+      -6235
+    ],
+    [
+      4326,
+      -6233
+    ],
+    [
+      4325,
+      -6233
+    ],
+    [
+      4306,
+      -6199
+    ],
+    [
+      4321,
+      -6191
+    ],
+    [
+      4340,
+      -6225
+    ],
+    [
+      4338,
+      -6226
+    ],
+    [
+      4339,
+      -6228
+    ],
+    [
+      4343,
+      -6228
+    ],
+    [
+      4346,
+      -6226
+    ]
+  ],
+  "bbl": "1009050038",
+  "address": "240 East 25th Street, Manhattan",
+  "identity": "The photo names 242, not 240. The right edge of that tall light facade meets the left edge of the six-storey brick house. Looking south across East 25th Street, west is right. The 11.96 m edge runs from the shared corner [4353,-6239] west to [4330,-6252], between 242 and 234. The 240 and 234 city address points sit just north of the respective east corners. The six-storey record, continuous cornice returns and lower roof height corroborate the assignment; the tiny door numerals are not the basis for identification. The single matched ground part narrows behind the front block.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:242_East_25th_Street_HDR_March_2022_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2022-03-14",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        500,
+        667
+      ],
+      "sha256": "15616e138501f8ed1b085cf44169a00890f241578054aa8b6c4e48442e915411",
+      "observed": "Right margin, pixels 325–499: tan brick, five rows of dark sash over a paler barred base. Pale splayed lintels with raised keys, dark projecting green cornice with bracket rhythm, a small perforated area beneath some sills. Iron platforms span the third and fourth visible axes; flights descend to the right. Car and tree mask the base. Only the left edge of the entry and a sliver of another upper opening are in frame.",
+      "heads": [
+        [
+          [
+            355,
+            466
+          ],
+          [
+            406,
+            460
+          ],
+          [
+            454,
+            455
+          ]
+        ],
+        [
+          [
+            351,
+            392
+          ],
+          [
+            399,
+            379
+          ],
+          [
+            443,
+            371
+          ],
+          [
+            495,
+            357
+          ]
+        ],
+        [
+          [
+            349,
+            325
+          ],
+          [
+            394,
+            310
+          ],
+          [
+            435,
+            298
+          ],
+          [
+            485,
+            280
+          ]
+        ],
+        [
+          [
+            347,
+            269
+          ],
+          [
+            389,
+            251
+          ],
+          [
+            427,
+            234
+          ],
+          [
+            474,
+            214
+          ]
+        ],
+        [
+          [
+            344,
+            214
+          ],
+          [
+            383,
+            194
+          ],
+          [
+            419,
+            176
+          ],
+          [
+            463,
+            154
+          ]
+        ]
+      ],
+      "projection": [
+        10.33701,
+        6.41659,
+        333.32218,
+        -19.01516,
+        -18.0262,
+        647.55182,
+        -0.03433,
+        0.02125
+      ],
+      "reading": "Sash heads in preview pixels, bottom to top, from the party wall. Joint planar estimate from heads and sills with vertical alignment, shared seam, inferred base behind car, laser eave and the adjacent 17.63 m frontage as scale. Projection is row-major from x,height in metres to pixels; append 1. Not an independent accuracy test. The fourth axis is cropped at lower levels. Packed pane head centres compared with 19 marks: median 1.15 pixels and maximum 2.11 pixels from the planar estimate."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity lidar",
+    "ground": 9.31,
+    "roof": 19.45,
+    "bulkhead": 21.9,
+    "cornice": 20.17,
+    "bays": [
+      1.26,
+      3.52,
+      5.37,
+      7.35
+    ],
+    "rows": [
+      [
+        4.45,
+        6.33
+      ],
+      [
+        7.76,
+        9.42
+      ],
+      [
+        10.8,
+        12.47
+      ],
+      [
+        13.75,
+        15.41
+      ],
+      [
+        16.9,
+        18.49
+      ]
+    ],
+    "frame": "x west from the shared corner along the front, d inward perpendicular, metres. Class 2, x 0.5–11.5 and d −2.5–0: 19 returns; median 9.31 m. Horizontal reference simplifies street slope. The more distant −4 to −1 strip gives 9.27 m.",
+    "zones": [
+      "x0",
+      "x1",
+      "d0",
+      "d1",
+      "height",
+      "returns",
+      "median absolute residual",
+      "within 0.5 m"
+    ],
+    "measurements": [
+      [
+        0.5,
+        11.5,
+        -0.7,
+        0.1,
+        20.17,
+        54,
+        0.06,
+        43
+      ],
+      [
+        0.7,
+        11.2,
+        1,
+        6,
+        19.45,
+        132,
+        0.09,
+        132
+      ],
+      [
+        2.7,
+        9,
+        12,
+        25,
+        19.45,
+        203,
+        0.08,
+        203
+      ],
+      [
+        4.8,
+        8.95,
+        8.5,
+        11.05,
+        21.9,
+        37,
+        0.08,
+        32
+      ]
+    ],
+    "profile": "Direct laser comparisons without holdout: projecting cornice, front roof, rear wing and simplified central roof box. A smaller high strip on the east side of the wing is omitted."
+  },
+  "caveats": "Partial street elevation only. Fourth window column carried down from its visible upper rows. Unseen end left plain, not mirrored. Brick, base and cornice continue across it. Ground opening bottoms, entry extent, small trim, stair and guard dimensions are inferred. Plain sides and back; the apparent projections in the photograph are not depth measurements. The March 2022 view establishes neither the unseen bay count nor current conditions. This is not a fit of the taller adjoining 242."
+}

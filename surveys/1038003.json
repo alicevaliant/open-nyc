@@ -1,0 +1,80 @@
+{
+  "bin": 1038003,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 2654174200,
+  "ring": [
+    [
+      6164,
+      -9931
+    ],
+    [
+      6174,
+      -9926
+    ],
+    [
+      6189,
+      -9954
+    ],
+    [
+      6179,
+      -9959
+    ]
+  ],
+  "bbl": 1013220008,
+  "address": "215 East 48th Street, Manhattan",
+  "identity": "The view centers on glass-block No. 211 (Commons description “Rensaller House”, category Lescaze House), to the right of the entrance marked 209. Next east on the north side are two recessed fronts, 213 and 215, on one tax lot and map feature. The paired brackets at their seam split the long dark cornice. Only the right half, between that seam and the lower peach wall at 217, is assigned to 215. Its left stoop is independently visible in laser returns. No legible number at 215; identification by order, proportions, and stoop rather than a plaque.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Renz-ny.jpg",
+      "credit": "Americasroof at English Wikipedia",
+      "date": "2008-09-30",
+      "license": "CC BY-SA 3.0 Unported",
+      "size": [
+        960,
+        1028
+      ],
+      "sha256": "6343f9b5a9c65b4d1eed95e11f43e6741927a916f2d834f62c916e854a2b98cd",
+      "observed": "At right of 211 and the lighter, outlined surrounds of 213: warm pale wall, dark stepped cornice with end and middle brackets, two tall segmental-headed bays. Short upper left guard, dark sash divisions and projecting boxes below three sashes. Steps with slender black rails to a deep dark arch at left. Branches cross the right bay; cars cut off the foot. Commons dates the photograph to September 2008, EXIF to September 30."
+    }
+  ],
+  "fit": {
+    "frame": "x east along the 5.060 m frontage from the 213 seam, d normal into the lot, y above sidewalk, all metres. Rear at d=14.371, shifted 0.405 along the wall. Scene sidewalk -0.68.",
+    "source": "USGS NY_NewYorkCity laser returns",
+    "ground": 10.74,
+    "groundSample": "17 class-2 returns 0<x<5.06, -7<d<-0.5; median 10.74, 5th–95th percentiles 10.626–11.014 m.",
+    "roof": "Class 1, 0.45<d<14.37 and 0.35+0.02817d<x<4.71+0.02817d. Soft-L1 fit (scale 0.06) on 71 returns: 13.431−0.0679 min(d,12.5)+0.08046 max(0,d−12.5). Held out (floor(x)+3 floor(d)) mod 5 = 0: median absolute error 0.043 m, 22/22 within 0.5 m. Break depth selected from full profile, so this tests heights only. Front cornice median 13.58 m (10 class-1 returns 0<x<5.06, -1<d<0.3, y>13.35).",
+    "stoop": "At x=1, d=0.1 the laser gives y=2.33; descending samples at (x,d,y)≈(1.14,-1.18,1.80), (1.49,-1.83,1.32), (1.29,-2.56,0.86), (0.27,-2.82,0.56). Estimated 13 risers. Immediately east of the party seam (0<x<2) there are 11 class-1 returns at −3.1<d<−0.15 and 0.45<y<2.5 describing the descending run. The corresponding 2 m strip west of the seam has only three, none beyond d=−0.56 approximately.",
+    "controls": "Approximate wall-plane controls [x,y,u,v], preview pixels from upper left. Projected wall behind cornice; right landing level extrapolated, not surveyed.",
+    "points": [
+      [
+        0,
+        13.58,
+        709,
+        324
+      ],
+      [
+        5.06,
+        13.58,
+        807,
+        370
+      ],
+      [
+        0,
+        2.32,
+        764,
+        770
+      ],
+      [
+        5.06,
+        2.32,
+        851,
+        745
+      ]
+    ],
+    "alignment": "Upper left crown projects near (743,403), middle left (758,513), doorway (768,639). Upper right appeared slightly high against the arch near (793,422); dropped the head 5 cm. Tree masks much of the middle right and the lower head; widths and sill heights there are approximate."
+  },
+  "caveats": "One oblique 2008 view, not a current condition report. Reveals, door, sash and fixtures, riser count and rail profile simplified; obscured basement left plain. No rear fenestration or ambiguous roof-edge spikes modeled. Roof continuity at the west party line cannot separate 213 from 215; split follows the map and cornice. Only this ground ring is fitted. The other ring of feature 2654174200 at 213 and adjoining 217 stay generated; 211 is a separate study."
+}

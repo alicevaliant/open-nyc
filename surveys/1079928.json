@@ -1,0 +1,166 @@
+{
+  "bin": 1079928,
+  "tile": [
+    4824,
+    6159
+  ],
+  "feature": 33574330,
+  "ring": [
+    [
+      782,
+      -2016
+    ],
+    [
+      790,
+      -2027
+    ],
+    [
+      717,
+      -2075
+    ],
+    [
+      710,
+      -2064
+    ]
+  ],
+  "bbl": 1004840023,
+  "address": "499 Broadway, Manhattan",
+  "identity": "One ground part, immediately north of the photographed 495 Broadway. They share the Broadway vertex [782,-2016]. The narrow four-storey wall before the glazed frontage toward 501 matches the 6.16 m span, the abrupt drop from 495 and the laser height. The city point is near this end; the same lot also lists 70 Mercer (1079929) at the opposite end. Neither that building nor the tall exposed brick flank of 495 belongs to this study.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:New_Era_Bldg_495_Broadway_1.jpg",
+      "credit": "Station1",
+      "date": "2011-07-28",
+      "license": "CC BY-SA 3.0 Unported",
+      "size": [
+        960,
+        1088
+      ],
+      "sha256": "6a94032901e286944532d4ff2c5126cf6f7297ec2c49ffa8a79bcb567f4fea8a",
+      "observed": "Right of the copper roof: three ranks of three openings in a buff wall. Tall straight lights low down, projecting square hoods in the middle, three shallow curved heads above. Dark sash with some pale bars, projecting air conditioners, black iron escape over the left two bays, dark bracketed cornice. Pale shop frame with narrow column near the right and glazing to either side.",
+      "controlsPx": [
+        [
+          541,
+          555
+        ],
+        [
+          642,
+          510
+        ],
+        [
+          657,
+          1006
+        ],
+        [
+          540,
+          1001
+        ]
+      ],
+      "marksPx": [
+        [
+          561,
+          781
+        ],
+        [
+          593,
+          774
+        ],
+        [
+          629,
+          766
+        ],
+        [
+          560,
+          673
+        ],
+        [
+          591,
+          666
+        ],
+        [
+          626,
+          655
+        ],
+        [
+          558,
+          596
+        ],
+        [
+          591,
+          581
+        ],
+        [
+          625,
+          565
+        ],
+        [
+          628,
+          725
+        ],
+        [
+          623,
+          620
+        ],
+        [
+          650,
+          883
+        ]
+      ],
+      "method": "Broadway plane, clockwise from upper left at the cornice root, bottom corners extrapolated behind traffic. Marks approximate centres at top of lights from lowest row upwards, then right two upper sills (middle row first) and right shop head. Ignore projection of trim. Some heads obscured by the escape."
+    }
+  ],
+  "fit": {
+    "width": 6.155955,
+    "axes": [
+      1.2,
+      3.13,
+      5.07
+    ],
+    "rows": [
+      [
+        5.14,
+        7.94,
+        1.18
+      ],
+      [
+        9.49,
+        12.04,
+        1.08
+      ],
+      [
+        13.34,
+        15.44,
+        1.0
+      ]
+    ],
+    "profile": [
+      [
+        0,
+        17.46
+      ],
+      [
+        1.8,
+        17.16
+      ],
+      [
+        17.5,
+        16.4
+      ],
+      [
+        31.3,
+        16.85
+      ],
+      [
+        31.3,
+        5.15
+      ]
+    ],
+    "grade": "USGS NY_NewYorkCity EPT: 47 class 2 points within 7 m outside the front span, median 8.02 m, 10th to 90th percentile 7.91–8.16.",
+    "method": "Roof profile [inward depth, height above grade] in metres. X = distance across at depth d normalized to front width. Non-ground, X inset 0.75 m. First metre median 17.44 m (10 points). Soft L1 lines, scale 0.08, from 1.8 to 17.5 and 17.5 to 31 m; hold out floor(X)+3 floor(d) divisible by 5. Of 178 and 148 points, 34 and 26 held out; rounded profile median absolute errors 0.033 and 0.035 m, 33 and 22 within 0.5 m. Step near 31 m; use rear median (56 points at 32–37.5 m) to the mapped back line. Mixed rear returns are not a resolved plane."
+  },
+  "caveats": [
+    "Partial Broadway fit. Commons dates the photograph July 28, 2011; file history shows July 29 uploads. Not evidence of current tenants or surfaces.",
+    "Traffic hides the street threshold. Lower shop glazing and entry split schematic; no signs, existing storefront overlays independent. Escape masks several window edges. Projection, sash divisions, escape structure and cornice details approximate.",
+    "No view of the roof, rear or side walls. Rear step inferred, last metres poorly sampled; omit scattered high returns and smaller roof objects. Keep mapped side boundaries without bridging the slight offset toward 501."
+  ]
+}

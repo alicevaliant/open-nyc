@@ -1,0 +1,229 @@
+{
+  "bin": 1057277,
+  "tile": [
+    4825,
+    6154
+  ],
+  "feature": 36229960,
+  "ring": [
+    [
+      6500,
+      -21872
+    ],
+    [
+      6505,
+      -21866
+    ],
+    [
+      6512,
+      -21866
+    ],
+    [
+      6530,
+      -21899
+    ],
+    [
+      6526,
+      -21902
+    ],
+    [
+      6532,
+      -21914
+    ],
+    [
+      6525,
+      -21918
+    ]
+  ],
+  "bbl": 1018920039,
+  "address": "317 West 107th Street, Manhattan",
+  "identity": "The Commons subject is 319, the exposed end of the north row on West 107th. Immediately to its right is the pale bow with a left-hand glazed entrance. The map shares the entire west party wall from [6500,-21872] to [6525,-21918] with BIN 1057276 (319, lot 38); the next lot east is 39 (317), followed by 40 (315, darker curved cornice). Only the single ground part for 317 is replaced.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:WTM3_The_Fixers_0015.jpg",
+      "credit": "The Fixers (Wikis Take Manhattan 2009)",
+      "date": "2009-10-10",
+      "license": "CC BY-SA 3.0",
+      "sha256": "42d6846c78035e8400fe87354a7f3772d2bf424cbe433f77a6859fee42c39778",
+      "size": [
+        500,
+        752
+      ],
+      "observed": "Left wood-and-glass door with flanking lamps and dark rail, two barred openings to right. Short balustrades below tall sashes with carved crests, then plain sashes, then segmental arches. Two clear columns; the narrow eastern return shows a sliver of another arch, part of a crest and grille below, with foliage crossing the rest. Projecting angled cornice under a thin railing; two round pediments on a recessed attic with a dark roof behind. Vines, lamp post and vehicles obscure details.",
+      "controlsPx": [
+        [
+          284,
+          528
+        ],
+        [
+          321,
+          609
+        ],
+        [
+          288,
+          408
+        ],
+        [
+          331,
+          478
+        ],
+        [
+          354,
+          411
+        ],
+        [
+          282,
+          304
+        ],
+        [
+          315,
+          362
+        ],
+        [
+          345,
+          312
+        ],
+        [
+          379,
+          367
+        ],
+        [
+          294,
+          221
+        ],
+        [
+          352,
+          229
+        ],
+        [
+          290,
+          143
+        ],
+        [
+          351,
+          168
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT",
+    "frame": "Metres from west to east along 6.072 m chord, +z streetward. Ground 33.775 m (18 class 2 at 0<x<6.07, 1<z<6, p10–90 33.672–33.889).",
+    "levels": "Classes 1 and 17; d=-z. Raised deck 5.8<d<13, .85<x<5.9 median 20.755 m; rotating holdout of integer depth strips against remaining median: 109 samples, median absolute error .05 m, all within .5. Behind it 14<d<17, 1.1<x<5.4 median 17.625 m (35), continuing into rear wing (18–20, 1.1–3.8: 17.57 m, 16); tail 20.6–23, 1.55–3.85 median 14.325 m (13). Front groups near 14.6 at the lip, 17.4 at d 0–2, 19.3 at 3–4, 18 at 5. Breaks approximate; only raised deck cross-checked.",
+    "projection": [
+      [
+        619.3082246,
+        81.6735721,
+        102.2171905,
+        3893.8606207
+      ],
+      [
+        285.0979302,
+        -399.871684,
+        -488.2206578,
+        9473.7715374
+      ],
+      [
+        0.4852485,
+        0.3718702,
+        -0.7913574,
+        14.2024458
+      ]
+    ],
+    "reading": "Rebased 319 camera to this chord and local grade. Rectified preview on three facets; increased central projection to bring central upper sill nearer the photographed line. Pixel controls are entrance and sash corners (central lower bottom hidden), arch and attic crowns. Approximate opening outlines, not glass depths.",
+    "bow": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        0.56
+      ],
+      [
+        4.2,
+        0.94
+      ],
+      [
+        6.072196,
+        0
+      ]
+    ],
+    "lights": [
+      [
+        [
+          0.34,
+          1.35,
+          1.31,
+          3.37
+        ],
+        [
+          0.61,
+          1.78,
+          4.66,
+          6.78
+        ],
+        [
+          0.55,
+          1.63,
+          8.24,
+          10.18
+        ],
+        [
+          0.53,
+          1.63,
+          11.46,
+          13.41
+        ]
+      ],
+      [
+        [
+          2.45,
+          3.67,
+          1.65,
+          3.48
+        ],
+        [
+          2.69,
+          3.91,
+          4.66,
+          6.85
+        ],
+        [
+          2.68,
+          3.8,
+          8.24,
+          10.18
+        ],
+        [
+          2.6,
+          3.82,
+          11.46,
+          13.49
+        ]
+      ],
+      [
+        [
+          4.43,
+          5.64,
+          1.65,
+          3.48
+        ],
+        [
+          4.57,
+          5.76,
+          4.66,
+          6.85
+        ],
+        null,
+        [
+          4.68,
+          5.78,
+          11.46,
+          13.43
+        ]
+      ]
+    ]
+  },
+  "caveats": "2009 photograph and separate laser epoch; no claim of present condition. Mapped two-edge bow refined to three planes inside its maximum reach. Eastern openings approximate from visible fragments; missing middle sash left unresolved. Front rail, steps, carving, attic glazing and palette simplified; cars hide grade. No inferred rear windows, party stacks, roof equipment or adjoining houses. Generated 23 m height not supported as a continuous deck."
+}

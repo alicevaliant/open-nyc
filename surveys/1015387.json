@@ -1,0 +1,112 @@
+{
+  "bin": 1015387,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 33574330,
+  "ring": [
+    [
+      1815,
+      -5934
+    ],
+    [
+      1830,
+      -5926
+    ],
+    [
+      1852,
+      -5967
+    ],
+    [
+      1838,
+      -5975
+    ]
+  ],
+  "bbl": "1008180024",
+  "address": "19 West 16th Street, Manhattan",
+  "identity": "North side of West 16th. The caption fixes the bowed house on the right as No. 17. The next house left, before the light-trimmed No. 21, is No. 19. Its straight front shares [1830, -5926] with the west edge of the bow. City lot 24 falls between lots 23 and 25; their record points project to −0.37, 7.40 (lot 24), 17.73 m along this frontage. One ground ring for this BIN, no separate raised part; the adjacent rings of the same feature are not included.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:17-23_West_16th_St.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2010-12-06",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        722
+      ],
+      "sha256": "f73dfc8b743ec8e6e30ad5cd458d131f1cef2a1fb4804e104a342822ee71899d",
+      "observed": "Second house from right. Red brick, dark projecting eaves with spaced blocks. Three sashes at each of two upper levels; conspicuous built-up black heads over the middle row. Four pale window units, two side by side on that row. Two tall divided parlor lights with solid black aprons. Stone-framed portal at right above iron-railed steps. Trunk crosses the right bays and hides most of the door; another limb crosses the parlor heads.",
+      "wallPixels": [
+        [
+          283,
+          162
+        ],
+        [
+          474,
+          76
+        ],
+        [
+          457,
+          701
+        ],
+        [
+          245,
+          681
+        ]
+      ],
+      "reading": "Wall corners estimated at cornice and inferred grade. Rectified as 7.694 × 15 m. Adjusting the top edge to follow the window heads, rather than branches and projecting eaves, brings the middle sills near y 7.12 m across all three bays. Reprojected packed glass corners on the wall plane at the ten controls below: median absolute coordinate difference 1.37 pixels, worst 3.73. These are fit controls, not holdouts. No perspective correction for reveal depth.",
+      "controls": "Glass corners in pixels: parlor outer lower pair; middle left and center lower left / upper right, middle right lower right / upper right; top right lower pair.",
+      "glassPixels": [
+        [
+          272,
+          569
+        ],
+        [
+          359,
+          569
+        ],
+        [
+          278,
+          416
+        ],
+        [
+          311,
+          329
+        ],
+        [
+          336,
+          406
+        ],
+        [
+          374,
+          309
+        ],
+        [
+          441,
+          390
+        ],
+        [
+          444,
+          290
+        ],
+        [
+          410,
+          246
+        ],
+        [
+          448,
+          236
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity EPT laser returns",
+    "ground": 10.62,
+    "frame": "x runs 7.694 m from front left to front right, d perpendicular inward. Median of 13 class 2 points at x 0–7.69 m, d −6 to −4 m, range 10.57–10.70 m. Heights above this grade. Low returns at x 4.57 and 5.54 rise 0.67 and 0.64 m near d −2.45, consistent with the flight.",
+    "roof": "Class 1 x 0.8–6.9 m. Six linear least-squares iterations, dropping residuals above max(0.15 m, 3 × median absolute error). Each depth fifth predicted from the other four. d 0–9.8: 14.9511 + 0.18061d; 140 predictions, median absolute error 0.076 m, 135 within 0.5 m. d 10.1–15: 17.7895 − 0.10230d; 74, 0.064 m, all within 0.5 m. d 15.6–20.65: 12.6862 − 0.10967d; 82, 0.040 m, 80 within 0.5 m. Ridge at d 10.03 m and abrupt fall to the rear roof near d 15.3 m."
+  },
+  "caveats": "2010 appearance only. Tree and planting mask the door, stoop sides and basement. Landing, step count, ironwork, sash divisions, depths and individual cornice blocks approximate. Basement left plain; no attempt to recover door ornament. Plain side and rear walls. Roof profile omits isolated high returns and extrapolates to the lot edges."
+}

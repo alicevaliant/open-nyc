@@ -1,0 +1,317 @@
+{
+  "bin": 1087558,
+  "tile": [
+    4824,
+    6159
+  ],
+  "feature": 2478397470,
+  "ring": [
+    [
+      789,
+      -2031
+    ],
+    [
+      798,
+      -2046
+    ],
+    [
+      686,
+      -2120
+    ],
+    [
+      676,
+      -2104
+    ]
+  ],
+  "bbl": 1004847501,
+  "address": "501 Broadway, Manhattan",
+  "identity": "Broadway end of the single mapped through lot. The photograph names 495, the copper roof at left. Continuing right past the low narrow 499 fire-escape front (map height 17 m, feature 33574330) reaches this modern wall before the pale columned block. The city point for 501 is at this Broadway edge and its 2005 record is consistent with the wall. The map reuses the 495 feature ID for this separate ring. The laser step to a roughly 27 m parapet agrees with the photograph; the little right jamb plaque alone is not legible evidence.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:New_Era_Bldg_495_Broadway_1.jpg",
+      "date": "2011-07-28",
+      "credit": "Station1",
+      "license": "CC BY-SA 3.0 Unported",
+      "sha256": "6a94032901e286944532d4ff2c5126cf6f7297ec2c49ffa8a79bcb567f4fea8a",
+      "size": [
+        960,
+        1088
+      ],
+      "observed": "At right, nine dark rounds between projecting metal lips, pale coursed perimeter and two stacked four-bay window groups. Glass changes from smoky green to blue, with two-tone light green spandrels, splayed lower aprons and strong blade dividers flanking a thinner center seam. Cross-divided top lights; three-part ground glazing with a slender right door. Vehicles and people hide much of the base.",
+      "controlsPx": [
+        [
+          631,
+          282
+        ],
+        [
+          810,
+          151
+        ],
+        [
+          906,
+          1023
+        ],
+        [
+          664,
+          1011
+        ]
+      ],
+      "method": "Clockwise parapet left and right at 27.04 m then pavement right and extrapolated left. Rectified as a single plane. Checks below pair approximate wall coordinates in metres with observed pixels on header centers and horizontal trim; ignores reveal depth.",
+      "marks": [
+        [
+          0.73,
+          26.06,
+          646,
+          294
+        ],
+        [
+          4.11,
+          26.06,
+          718,
+          243
+        ],
+        [
+          6.64,
+          26.06,
+          779,
+          198
+        ],
+        [
+          2.53,
+          14.98,
+          700,
+          546
+        ],
+        [
+          4.21,
+          14.98,
+          742,
+          528
+        ],
+        [
+          5.91,
+          14.98,
+          787,
+          509
+        ],
+        [
+          0.52,
+          6.45,
+          665,
+          803
+        ],
+        [
+          7.62,
+          6.45,
+          868,
+          774
+        ],
+        [
+          0.52,
+          5.48,
+          666,
+          834
+        ],
+        [
+          7.62,
+          5.48,
+          870,
+          811
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "width": 7.917175,
+    "parapet": 27.04,
+    "seams": [
+      0.82,
+      2.53,
+      4.21,
+      5.91,
+      7.45
+    ],
+    "windows": [
+      [
+        7.72,
+        10.3
+      ],
+      [
+        11.8,
+        14.17
+      ],
+      [
+        16.18,
+        18.33
+      ],
+      [
+        20,
+        22.65
+      ],
+      [
+        22.65,
+        24.54
+      ]
+    ],
+    "grade": "USGS NY_NewYorkCity laser returns: 53 class 2 points from 0 to 7 m out between Broadway endpoints, median 8.24 m (central 80% 8.004–8.328). Seven non-ground points within 1 m out, 1 m inset from jambs, 26.94–27.06 m above this grade.",
+    "method": "Non-ground sample boxes [depth start, end, left fraction, right fraction, count, median height above grade]. Depth normal from Broadway, fraction across tapering lot approximated by (x−2.018d/60.85)/(7.917+.621d/60.85). Main roof strips [end depth, height], then smaller rises [start depth, end depth, left fraction, right fraction, base, top]. Step edges approximate.",
+    "samples": [
+      [
+        0,
+        9,
+        0.1,
+        0.57,
+        79,
+        26.84
+      ],
+      [
+        3,
+        8.9,
+        0.65,
+        0.95,
+        40,
+        31.375
+      ],
+      [
+        9,
+        14,
+        0.08,
+        0.23,
+        19,
+        26.86
+      ],
+      [
+        9,
+        14,
+        0.28,
+        0.92,
+        60,
+        30.04
+      ],
+      [
+        14,
+        21.5,
+        0.1,
+        0.55,
+        66,
+        30.28
+      ],
+      [
+        14,
+        21.5,
+        0.6,
+        0.88,
+        53,
+        31.23
+      ],
+      [
+        24,
+        36,
+        0.15,
+        0.75,
+        142,
+        7.37
+      ],
+      [
+        37.9,
+        52,
+        0.12,
+        0.4,
+        83,
+        30.91
+      ],
+      [
+        42,
+        52,
+        0.64,
+        0.86,
+        52,
+        34.835
+      ],
+      [
+        54,
+        60,
+        0.15,
+        0.38,
+        25,
+        35.09
+      ],
+      [
+        54,
+        60,
+        0.4,
+        0.8,
+        54,
+        32.76
+      ]
+    ],
+    "strips": [
+      [
+        14,
+        26.84
+      ],
+      [
+        22.6,
+        30.28
+      ],
+      [
+        37.6,
+        7.37
+      ],
+      [
+        53,
+        30.91
+      ],
+      [
+        60.85,
+        32.76
+      ]
+    ],
+    "rises": [
+      [
+        3.25,
+        8.8,
+        0.63,
+        0.97,
+        26.84,
+        31.38
+      ],
+      [
+        9.1,
+        13.99,
+        0.26,
+        0.97,
+        26.84,
+        30.04
+      ],
+      [
+        14.1,
+        21.5,
+        0.6,
+        0.88,
+        30.28,
+        31.23
+      ],
+      [
+        42,
+        52,
+        0.62,
+        0.86,
+        30.91,
+        34.84
+      ],
+      [
+        54,
+        59.9,
+        0.1,
+        0.39,
+        32.76,
+        35.09
+      ]
+    ]
+  },
+  "caveats": [
+    "The photograph centers 495; only the oblique Broadway upper elevation of 501 at right is fitted. Right cornice partly hidden. Depths, relief and materials approximate. People and vehicles obscure the entrance: only a neutral backing and transom behind the independent storefront, no lettering or reconstruction of the 2011 shop. The photograph does not establish current conditions.",
+    "One 36 m map extrusion in Geometry. The scan instead shows separate high ends and a low mid-lot span with mixed returns. Simplified levels, no inferred equipment or reconstruction of the unseen Mercer facade. The seven-floor record is not a count of visible Broadway window rows. Heights reference Broadway throughout; real grade falls toward Mercer."
+  ]
+}

@@ -2100,6 +2100,36 @@ references, not embedded images; individual links, fit limits and credits:
   (surveys/1080930.json).
 - St. Raphael Roman Catholic Church: Benoît Prieur, 2023-05-22, CC0 1.0
   (surveys/4436691.json).
+- 491 Broadway: Station1, 2011-07-28, CC BY-SA 3.0 Unported
+  (surveys/1007253.json).
+- 231 West 14th Street: Beyond My Ken, 2011-02-07, CC BY-SA 4.0
+  (surveys/1013720.json).
+- 23 West 16th Street: Beyond My Ken, 2010-12-06, CC BY-SA 4.0
+  (surveys/1015385.json).
+- 21 West 16th Street: Beyond My Ken, 2010-12-06, CC BY-SA 4.0
+  (surveys/1015386.json).
+- 19 West 16th Street: Beyond My Ken, 2010-12-06, CC BY-SA 4.0
+  (surveys/1015387.json).
+- 240 East 25th Street: Jim.henderson, 2022-03-14, CC BY-SA 4.0
+  (surveys/1019795.json).
+- 210 East 30th Street: Jim.henderson, 2022-12-27, CC BY-SA 3.0
+  (surveys/1019942.json).
+- 206 East 30th Street: Jim.henderson, 2022-12-27, CC BY-SA 3.0
+  (surveys/1019944.json).
+- 213 East 48th Street: Americasroof at English Wikipedia, 2008-09-30, CC
+  BY-SA 3.0 Unported (surveys/1038002.json).
+- 215 East 48th Street: Americasroof at English Wikipedia, 2008-09-30, CC
+  BY-SA 3.0 Unported (surveys/1038003.json).
+- 54 East 83rd Street: Americasroof, Wikimedia Commons, 2009-03-16, CC BY-SA
+  3.0 (surveys/1046764.json).
+- 55 East 90th Street: Deansfa, 2018-11-25, CC BY-SA 4.0
+  (surveys/1046986.json).
+- 317 West 107th Street: The Fixers (Wikis Take Manhattan 2009), 2009-10-10,
+  CC BY-SA 3.0 (surveys/1057277.json).
+- 499 Broadway: Station1, 2011-07-28, CC BY-SA 3.0 Unported
+  (surveys/1079928.json).
+- 501 Broadway: Station1, 2011-07-28, CC BY-SA 3.0 Unported
+  (surveys/1087558.json).
 
 Photographs above are on Wikimedia Commons unless otherwise noted.
 https://creativecommons.org/publicdomain/zero/1.0/

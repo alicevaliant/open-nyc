@@ -1,0 +1,51 @@
+{
+  "bin": 1015386,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 33574330,
+  "ring": [
+    [
+      1800,
+      -5942
+    ],
+    [
+      1815,
+      -5934
+    ],
+    [
+      1838,
+      -5975
+    ],
+    [
+      1823,
+      -5983
+    ]
+  ],
+  "bbl": "1008180023",
+  "address": "21 West 16th Street, Manhattan",
+  "identity": "The photograph places No. 23 at far left and the projecting bow of No. 17 at right. Facing the north side of West 16th Street the city lots increase eastward: 22, 23, 24, 25 correspond to Nos. 23, 21, 19, 17. Thus the second house from left, with light sash and the paired entry lamps, is No. 21, not the darker-trimmed No. 19. Only its single ground polygon is fitted; the feature number is shared.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:17-23_West_16th_St.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2010-12-06",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        722
+      ],
+      "sha256": "f73dfc8b743ec8e6e30ad5cd458d131f1cef2a1fb4804e104a342822ee71899d",
+      "observed": "Lighter red brick, three pale divided sashes across each of two upper rows, flat lintels and sills. Shorter windows at the top. Dark bracketed eaves. Two lower sashes to left of a deep dark entrance between pale stone jambs with two small globe lights. The stoop rises between fine dark railings on the right.",
+      "reading": "Estimated wall corners clockwise from upper left (148,218), (284,156), (256,692), (108,680); eave and grade partly obscured. Projected a 7.694 by 15.04 m plane and adjusted the upper sash centers and heights on the overlay. At 24 approximate upper jamb corners the final median absolute coordinate error was 1.27 px, worst 3.67 px (fit controls, not independent)."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity laser returns",
+    "ground": 10.535,
+    "frame": "Origin at first front point; x across frontage, d positive inward, metres. Median of 16 class 2 returns at 0 < x < 7.694 and -6 < d < -4 m, range 10.42–10.64. Lower points closer to the facade excluded. In scene the sidewalk is at -0.68.",
+    "roof": "Class 1, 0.6 m side margins accounting for d/47 skew. Seven iterated linear fits retaining residuals below max(0.16 m, 2.5 times median). Every fifth return withheld in turn. From d 0–10 m: 15.025 + 0.1781d, median absolute error 0.043 m, 149/153 within half a metre. From 10.6–15.3: 18.051 − 0.1103d, median 0.072, 59/78. From 15.9–20.48: 12.860 − 0.1126d, median 0.090, 74/90. Ridge d 10.49, abrupt rear step estimated at 15.55 m."
+  },
+  "caveats": "2010 view, not evidence of current condition. Foreshortening, branches and shrubs obscure the lower left and railings. Parlor sill height, pane and door subdivisions, lamp and bracket shapes, landing depth and step count are estimates. No conjectural basement openings. Temporary window equipment, yard and planting omitted. Simplified straight roof planes omit local high and low clusters, especially at rear; no side or rear opening evidence."
+}

@@ -1,0 +1,175 @@
+{
+  "bin": 1019942,
+  "tile": [
+    4825,
+    6158
+  ],
+  "feature": 2481431150,
+  "ring": [
+    [
+      4580,
+      -7103
+    ],
+    [
+      4568,
+      -7109
+    ],
+    [
+      4552,
+      -7079
+    ],
+    [
+      4564,
+      -7073
+    ]
+  ],
+  "bbl": "1009100056",
+  "address": "210 East 30th Street, Manhattan",
+  "fit": {
+    "roof": [
+      [
+        0,
+        12.98
+      ],
+      [
+        0.53,
+        12.98
+      ],
+      [
+        1.7,
+        12.61
+      ],
+      [
+        14.4,
+        11.73
+      ],
+      [
+        null,
+        11.73
+      ]
+    ],
+    "sashRows": [
+      [
+        8.84,
+        10.49,
+        3.06,
+        5.03
+      ],
+      [
+        5.84,
+        7.64,
+        3.11,
+        5.08
+      ]
+    ],
+    "entry": [
+      4.84,
+      5.98,
+      2.13,
+      4.89
+    ],
+    "ground": "USGS NY_NewYorkCity EPT: 19 class 2 returns across the frontage 1\u20135 m out, median 11.03 m, 10th\u201390th percentiles 10.92\u201311.16. Model deck -0.68. Near the right side, returns around 1.9 m above grade at 0.5\u20131 m out and 0.5 m at 3\u20133.5 m constrain the stair.",
+    "roofCheck": "Roof [depth, height above ground] in metres; null ends at the mapped rear. Within x=0.40\u20135.67 m, depth 0\u20130.7 m: 18 returns median 12.97 m; 0.7\u20132.5 m: 28 median 12.63. At 2.5\u201314.4 m, 161 returns. Theil\u2013Sen on 123 yields 12.725 - 0.0693 \u00d7 depth. For the 38 withheld where floor(2x)+floor(2 depth) divisible by 5, median absolute residual 0.061 m, 37 within 0.5. End strip mixed; flatten to rear. One ground part, no upper parts.",
+    "controlCornersPx": [
+      [
+        157,
+        86
+      ],
+      [
+        78,
+        584
+      ],
+      [
+        -294,
+        560
+      ],
+      [
+        -94,
+        107
+      ]
+    ],
+    "controlsPx": [
+      [
+        78,
+        155
+      ],
+      [
+        115,
+        153
+      ],
+      [
+        70,
+        203
+      ],
+      [
+        105,
+        202
+      ],
+      [
+        62,
+        241
+      ],
+      [
+        101,
+        240
+      ],
+      [
+        50,
+        304
+      ],
+      [
+        89,
+        304
+      ],
+      [
+        46,
+        342
+      ],
+      [
+        111,
+        340
+      ],
+      [
+        24,
+        464
+      ],
+      [
+        92,
+        466
+      ],
+      [
+        23,
+        160
+      ],
+      [
+        13,
+        207
+      ],
+      [
+        3,
+        246
+      ],
+      [
+        147,
+        131
+      ]
+    ],
+    "photoCheck": "Planar 6.072 \u00d7 12.98 m projection: corners from top right down the party seam, then inferred bottom and top left. Adjusted seam to clear door surround. Sash rows [sill, spring, centres...] with width 0.76; entry [left, right, threshold, spring]. Controls: right upper sash, next sash and entry (each TL TR BL BR); clipped sash right edge top then bottom; clipped head right end; cornice base right. Median discrepancy 1.43 px, maximum 3.54 px on these same 16 marks, not an independent test."
+  },
+  "identity": "Partial elevation at the left edge of the photo of No. 208, not the central dark facade. Looking south, the immediate neighbor on the left is east. City footprint 1019942 runs from (4580,-7105) to (4568,-7111) along the street, sharing the latter corner with 208 and the former with 212. The matching single map part runs two grid units south of this front. The rising band of stair returns on the west side also agrees with the photograph.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Polish_Inst_Arts_and_Sciences_of_America_208_E30_in_2023_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2022-12-27",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        500,
+        750
+      ],
+      "sha256": "436da69acd65aa0bf453543a1afba75040abd02b2ac7a6daa90a972c00928f7c",
+      "observed": "Peach coursed front with a dark plinth. Tall right-hand opening under a slight bow, shadowed reveal, transom, warm wood panels. Light caps on solid stair cheeks, thin iron rails. Two right sashes with pale frames, dark projecting sills and shallow eyebrows. Part of another upper sash, just the tip of the head below it, and a deep dark projecting cornice. The house continues beyond the left image edge."
+    }
+  ],
+  "caveats": "The file title says 2023; capture and initial upload were 27 December 2022. The current crop was uploaded 1 January 2023. Only the western portion of No. 210 is studied. The far corner is extrapolated; the clipped upper sash dimensions and especially the opening below its visible head are inferred from the surviving edges and courses. No lower window or additional bay assumed. Blank areas are unknown, not evidence for solid walls. Course spacing, cornice profile, stair count, door panels and recess depth approximate. Sides and rear plain; roof obstructions omitted."
+}

@@ -1,0 +1,216 @@
+{
+  "bin": 1007253,
+  "tile": [
+    4824,
+    6159
+  ],
+  "feature": 2478387360,
+  "ring": [
+    [
+      752,
+      -1970
+    ],
+    [
+      764,
+      -1988
+    ],
+    [
+      697,
+      -2033
+    ],
+    [
+      690,
+      -2030
+    ],
+    [
+      674,
+      -2007
+    ],
+    [
+      689,
+      -1998
+    ],
+    [
+      701,
+      -2017
+    ],
+    [
+      720,
+      -2005
+    ],
+    [
+      714,
+      -1996
+    ]
+  ],
+  "bbl": 1004840026,
+  "address": "491 Broadway, Manhattan",
+  "identity": "The photograph names 495 Broadway, the copper roof at center. Immediately to its left toward Broome the taller narrow face shares corner [764,-1988] with the 495 Broadway frontage of BIN 1007252 (city address 66 Mercer Street). This single map part runs southwest to [752,-1970] at the next lower neighbor. The city point for 491 is by the common corner. Twelve visible levels including the small top lights agree with the city count and the abrupt step to the approximately 51 m roof confirms the order.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:New_Era_Bldg_495_Broadway_1.jpg",
+      "credit": "Station1",
+      "date": "2011-07-28",
+      "license": "CC BY-SA 3.0 Unported",
+      "sha256": "6a94032901e286944532d4ff2c5126cf6f7297ec2c49ffa8a79bcb567f4fea8a",
+      "size": [
+        960,
+        1088
+      ],
+      "observed": "Left of the copper roof: tall pale three-bay wall, narrow outer openings and broader paired middle lights. Dark broad glazed base. Blocked piers, deep belt above third level, five ranks of rectangular windows and a double register under the main cornice. One round central head flanked by two small peaked hoods below the outer sashes. Low attic lights then three dark projecting peaked caps against the sky. Reddish exposed side toward 495.",
+      "controlsPx": [
+        [
+          325,
+          220
+        ],
+        [
+          404,
+          133
+        ],
+        [
+          351,
+          987
+        ],
+        [
+          269,
+          980
+        ]
+      ],
+      "method": "Approximate wall-plane corners clockwise from top left at 50.55 m and grade, extrapolated past the projecting caps and pavement obstructions. Rectify at 30 px/m. Marks below: near left head of side and middle sashes at several levels. The trim and the tops of dormers project off this plane.",
+      "marksPx": [
+        [
+          295,
+          738
+        ],
+        [
+          310,
+          734
+        ],
+        [
+          299,
+          665
+        ],
+        [
+          315,
+          659
+        ],
+        [
+          305,
+          603
+        ],
+        [
+          320,
+          595
+        ],
+        [
+          309,
+          542
+        ],
+        [
+          325,
+          532
+        ],
+        [
+          313,
+          485
+        ],
+        [
+          329,
+          474
+        ],
+        [
+          318,
+          428
+        ],
+        [
+          334,
+          416
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "width": 9.791122,
+    "axes": [
+      1.67,
+      4.87,
+      7.94
+    ],
+    "floors": [
+      [
+        6.73,
+        10.02
+      ],
+      [
+        11.8,
+        14.7
+      ],
+      [
+        16.38,
+        19.35
+      ],
+      [
+        20.61,
+        23.4
+      ],
+      [
+        24.9,
+        27.45
+      ],
+      [
+        28.65,
+        31.3
+      ],
+      [
+        32.52,
+        35.1
+      ],
+      [
+        36.48,
+        38.53
+      ],
+      [
+        39.49,
+        41.77
+      ],
+      [
+        44.09,
+        45.4
+      ],
+      [
+        46.8,
+        49.1
+      ]
+    ],
+    "grade": "USGS NYC laser, local x along Broadway from the Broome end and d inward, metres. Median 7.79 m on 66 class 2 returns 0–6 m out from the frontage (5–95% 7.61–7.90). Model deck −0.68.",
+    "roof": "USGS: front roof plane 50.62 − 0.03d above grade. Within x 0.6–9.19 and d 2–19, 288 training returns, median absolute residual 0.047 m. On 73 reserved returns with floor(x)+3 floor(d) divisible by 5, median absolute residual 0.036 m; 82% within 0.5 m including raised features. Simplify shallow valley around d 20 to a rear rise: 73 returns x −5 to 4, d 34–37 median 50.36 m. Four edge hits around 43 m support the main cornice.",
+    "raised": "Raised masses [left, right, near, far, height], limits approximate. Interior samples: x 0.5–2.8 d 5–11 median 52.68 m (28), x 7–9 d 18–33 median 54.14 (75), x 0–5 d 31–33.5 median 52.79 (20).",
+    "blocks": [
+      [
+        0.45,
+        2.85,
+        5,
+        11.5,
+        52.68
+      ],
+      [
+        6.4,
+        9.22,
+        17.7,
+        33.3,
+        54.14
+      ],
+      [
+        -0.7,
+        5.35,
+        31.3,
+        33.5,
+        52.79
+      ]
+    ]
+  },
+  "caveats": [
+    "Broadway elevation only. The oblique 2011 view is of the neighboring property, not a current inventory. Street signs cut across the second story and cart and pedestrians hide parts of the base. Existing shop overlay retained independently, not dated to the photo. Only a dark backing and high transom below the first belt. Pier blocks simplified; no signs added.",
+    "Projection and relief approximate. Fine carving, sash divisions, outer bays partly hidden by 495 and the exact shape of the top lights are uncertain. Rear and party walls plain. Raised roof volumes summarize return clusters without assigning use. Small isolated high points omitted."
+  ]
+}

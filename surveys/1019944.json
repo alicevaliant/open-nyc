@@ -1,0 +1,129 @@
+{
+  "bin": 1019944,
+  "tile": [
+    4825,
+    6158
+  ],
+  "feature": 2478642150,
+  "ring": [
+    [
+      4559,
+      -7115
+    ],
+    [
+      4548,
+      -7121
+    ],
+    [
+      4527,
+      -7081
+    ],
+    [
+      4537,
+      -7075
+    ]
+  ],
+  "bbl": "1009100058",
+  "address": "206 East 30th Street, Manhattan",
+  "identity": "Partial elevation, viewer right of the numbered door at 208. Looking south from East 30th, west is right. City records step west 210, 208, 206 to Third Avenue. The exact east party line [(4559,-7115),(4537,-7075)] is also the west line of BIN 1019943. The extra gable at right agrees with laser returns and the four-storey record. No number visible for 206 itself; single ground part.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Polish_Inst_Arts_and_Sciences_of_America_208_E30_in_2023_jeh.jpg",
+      "credit": "Jim.henderson",
+      "date": "2022-12-27",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        500,
+        750
+      ],
+      "sha256": "436da69acd65aa0bf453543a1afba75040abd02b2ac7a6daa90a972c00928f7c",
+      "observed": "Right margin of the photograph of 208. Blue-grey wall, three pale sash with shallow segmental heads. Wider four-light lower sash with thin vertical divisions, a projecting dark box below and part of a barred vent at right. Two grated landings with thin pickets and an ascending diagonal stair. Warm buff cornice in steps; dark gable with a divided light above."
+    }
+  ],
+  "fit": {
+    "openings": [
+      [
+        0.69,
+        2.91,
+        1.65,
+        4.82
+      ],
+      [
+        0.69,
+        6.44,
+        1.54,
+        7.62
+      ],
+      [
+        0.71,
+        9.47,
+        1.59,
+        10.44
+      ]
+    ],
+    "controlsPx": [
+      [
+        [
+          404,
+          348
+        ],
+        [
+          460,
+          345
+        ],
+        [
+          462,
+          440
+        ],
+        [
+          406,
+          440
+        ]
+      ],
+      [
+        [
+          394,
+          232
+        ],
+        [
+          438,
+          230
+        ],
+        [
+          441,
+          277
+        ],
+        [
+          398,
+          277
+        ]
+      ],
+      [
+        [
+          390,
+          134
+        ],
+        [
+          430,
+          132
+        ],
+        [
+          432,
+          165
+        ],
+        [
+          388,
+          165
+        ]
+      ]
+    ],
+    "photoCheck": "Openings [left, sill, right, spring] in metres above grade from the shared edge. Extend the adjacent 4.90 × 12.98 m reference plane at [151,75], [352,61], [373,604], [73,584] (clockwise). Aperture corners clockwise from top left. Narrowed bottom sash after a 7.1 px miss; final maximum 4.64 px over 12 fit marks, not a holdout. Upper sills estimated through grating. No projection check on setbacks or escape depth.",
+    "ground": "USGS NYC laser returns, class 2, across frontage 1–6 m out: 21 points, median elevation 10.94 m, 10–90% 10.85–11.01 m. Render deck −0.68 m.",
+    "roofCheck": "Local x from east, depth d inward. In 0.40 < x < width − 0.46 and 1.4 ≤ d < 14.3 m, robust soft-L1 fit on 165 returns: height 16.671 − .00465d − .760 |x − 3.414 − .00425d|. Held out floor(2x)+floor(2d) divisible by five: 38 points, median absolute error .074 m; 35 within .5 m. Same x range: front −.25 < d < 1.12 above 11 m median 13.07 (15 points); 15–16.08 median 12.13 (24), 16.2–18.65 median 9.93 (47).",
+    "landings": [
+      6.02,
+      8.99
+    ]
+  },
+  "caveats": "EXIF 27 December 2022; title says 2023, current revision uploaded 1 January 2023. Only the east stack is in frame. No mirrored bays, door or steps: western half and shrub-screened base left plain. Opening depths, bars, arch profiles, cornice projection, landing width and stair run inferred. Projected gable offset uncertain; use measured ridge rather than the apparent peak on the lower wall plane. Rear returns mixed with ground and high outliers; lower terraces are approximate, last level carried to map edge despite sparse coverage. Sides and rear plain. Neighboring 208 unchanged."
+}

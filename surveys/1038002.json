@@ -1,0 +1,116 @@
+{
+  "bin": 1038002,
+  "tile": [
+    4825,
+    6157
+  ],
+  "feature": 2654174200,
+  "ring": [
+    [
+      6154,
+      -9937
+    ],
+    [
+      6164,
+      -9931
+    ],
+    [
+      6179,
+      -9959
+    ],
+    [
+      6170,
+      -9964
+    ]
+  ],
+  "address": "213 East 48th Street, Manhattan",
+  "bbl": 1013220008,
+  "identity": "Partial elevation. The plate at 209 and glass-block front of 211 locate the odd row, increasing rightward. The Commons description “Rensaller House” does not identify 213. The first recessed front begins 1.4 m behind the east corner of 211. Its 5.28 m span ends at the paired cornice brackets, not at the next color change: 215 shares this tax lot and a second, separate 5.06 m front under that cornice. The stair returns at x≈5.5–7 lie east of this ring. Only the western ring is replaced.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Renz-ny.jpg",
+      "credit": "Americasroof at English Wikipedia",
+      "date": "2008-09-30",
+      "license": "CC BY-SA 3.0 Unported",
+      "sha256": "6343f9b5a9c65b4d1eed95e11f43e6741927a916f2d834f62c916e854a2b98cd",
+      "size": [
+        960,
+        1028
+      ],
+      "observed": "September 2008 on Commons; day from EXIF. At photo right beyond the white projecting wall: light painted masonry, dark projecting bracketed cornice, one visible stack of segmental arches with pale rims, a small guard above a broader iron balcony, gridded lower window, dark vents, two low courses and heads of two basement openings behind a fence. Foliage masks the middle sill and parked cars obscure grade."
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity lidar, elevations in metres",
+    "frame": "x eastward from the west front corner, d inward perpendicular to the frontage, heights relative to sidewalk.",
+    "ground": 10.85,
+    "groundSample": "Median 22 class 2 points, 0<x<5.278 and -6<d<-0.5. Viewer deck -0.68.",
+    "roof": "Class 1 between d=1 and 14 m, inset 0.5 m in x from both mapped side lines. Soft L1 scale 0.06 on 60 training points: y=13.288−0.0614d. Withhold (floor(x)+3 floor(d)) mod 5 = 0: median absolute error 0.050 m, 22/23 within 0.5 m. Same x mask, |d|<1 and y>13: 13 points median 13.44 m for cornice. Map height 14 m retained only in Geometry.",
+    "controls": "Approximate seam at (719,323), grade behind cars (779,866), next cornice break (818,370), horizontal vanishing point estimated (1520,703). Bracket valley rather than door jamb sets the seam. Observations [x,y,u,v] compare opening crowns and sills with an approximate planar projection, not a metric camera solution. Max coordinate discrepancy 5 px; middle sill partly hidden.",
+    "points": [
+      [
+        3.81,
+        11.54,
+        691,
+        378
+      ],
+      [
+        3.81,
+        9.71,
+        700,
+        458
+      ],
+      [
+        3.81,
+        8.66,
+        706,
+        496
+      ],
+      [
+        3.81,
+        6.64,
+        716,
+        588
+      ],
+      [
+        3.81,
+        5.37,
+        718,
+        634
+      ],
+      [
+        3.81,
+        3,
+        726,
+        744
+      ]
+    ],
+    "projection": [
+      [
+        693,
+        382
+      ],
+      [
+        701,
+        457
+      ],
+      [
+        705,
+        500
+      ],
+      [
+        714,
+        584
+      ],
+      [
+        720,
+        638
+      ],
+      [
+        731,
+        740
+      ]
+    ]
+  },
+  "caveats": "2008 partial view only. West of the visible bay the projecting neighbor hides the wall; left plain, not evidence of blank masonry. Exclude adjacent entrance, stairs and generated 215. Guard widths, colors, arch profiles, divisions, vent details, basement extents and cornice depth estimated; omit fence and ambiguous high edge returns. Side and rear walls plain."
+}

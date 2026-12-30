@@ -1,0 +1,105 @@
+{
+  "bin": 1013720,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 33574370,
+  "ring": [
+    [
+      541,
+      -6231
+    ],
+    [
+      555,
+      -6223
+    ],
+    [
+      579,
+      -6267
+    ],
+    [
+      565,
+      -6275
+    ]
+  ],
+  "bbl": 1007640022,
+  "address": "231 West 14th Street, Manhattan",
+  "identity": "The photograph names 229 West 14th Street; its numbered doorway and cream screen are immediately right of this elevation. Facing the north side, the next lot west is 231, then 233. The shorter ring of 231 shares the street corner [555,−6223] with 229, on the same tile feature.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Iglesia_Nuestra_Senora_de_la_Guadalupe.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2011-02-07",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        720
+      ],
+      "sha256": "d01df34d6d91e349d77e1a536bcddf9a49aef495d059926c4f88a62c1b49ad50",
+      "observed": "Left side of the image: muted green-gray base and lighter projecting bay with a dark paired gate under a blind arch, narrow light above, ochre stone steps rising left across a gated curved opening, thin iron rails. A smaller arched opening behind the lower landing. Two tall pale-framed windows. Red pantile skirt, brown upper wall with three bays of pale sash under shallow heads. Tree crosses the right bay.",
+      "controlsPx": [
+        [
+          43,
+          268
+        ],
+        [
+          463,
+          269
+        ],
+        [
+          462,
+          656
+        ],
+        [
+          24,
+          656
+        ]
+      ],
+      "aperturesPx": [
+        [
+          54,
+          473,
+          149,
+          656
+        ],
+        [
+          85,
+          339,
+          130,
+          435
+        ],
+        [
+          235,
+          331,
+          295,
+          471
+        ],
+        [
+          367,
+          330,
+          428,
+          470
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity laser returns, local metres x from left along the street, d inward. Heights above 7.63 m (median of 11 class 2 returns with 0<x<7.3 and −6<d<0).",
+    "main": [
+      19.393,
+      -0.06046
+    ],
+    "wing": [
+      13.082,
+      -0.26991
+    ],
+    "step": 19.65,
+    "check": "Height = intercept + slope × d. Class 1, 0.4<x<6.5. Main 0.55<d<19 excluding heights over 20 m, rear 20.1<d<22.65. Holding out successive floor(d/2) bands: main 95 predictions, median absolute error 0.075 m, 94 within 0.5 m; rear 13 predictions, median 0.103 m, all within 0.5 m. Sparse rear plane. Front lip near 20.44 m and localized rise near x=1, d=12–14 to 21.9 m.",
+    "projection": "Lower silhouette controls clockwise from left eave to grade, 7.30 × 7.0 m reference plane. Gate bounds x=0.4–2.08, crown y=3.23. Landing at (232,497) maps to (3.39,2.80). Upper lights shifted left relative to that plane to allow for setback. Laser hits near x=1.45, d=−1.89 at 6.90 m and x=5.69, d=−0.92 at 7.28 m locate the two eave projections."
+  },
+  "caveats": [
+    "Partial 2011 elevation, not confirmation of present condition. Tree and snow hide the lower stair turn, landing and portions of openings. Sash divisions, gate detail and stair depths simplified; uppermost row and cropped heads inferred.",
+    "One nominated footprint. Rear drop position and rooftop rise extents approximate. No rear opening pattern claimed. The adjacent screen at 229 is a separate study."
+  ]
+}

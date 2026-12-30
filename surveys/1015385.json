@@ -1,0 +1,117 @@
+{
+  "bin": 1015385,
+  "tile": [
+    4824,
+    6158
+  ],
+  "feature": 35567440,
+  "ring": [
+    [
+      1786,
+      -5950
+    ],
+    [
+      1800,
+      -5942
+    ],
+    [
+      1823,
+      -5983
+    ],
+    [
+      1809,
+      -5991
+    ]
+  ],
+  "bbl": "1008180022",
+  "address": "23 West 16th Street, Manhattan",
+  "identity": "The Commons caption explicitly places No. 23 and its cast-iron balcony at far left, No. 17 with the curved front at right. North side of West 16th: city records 23, 21, 19, 17 in that order eastward (lots 22–25). In frontage coordinates their mapped street edges begin at 0, 7.30, 14.99 and 22.68 m. The light wall just beyond the red brick at left belongs to the next lot. Only the one 7.30 m wide ground ring for No. 23, not other polygons sharing feature 35567440.",
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:17-23_West_16th_St.jpg",
+      "credit": "Beyond My Ken",
+      "date": "2010-12-06",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        960,
+        722
+      ],
+      "sha256": "f73dfc8b743ec8e6e30ad5cd458d131f1cef2a1fb4804e104a342822ee71899d",
+      "observed": "Far left: three bays on salmon brick, pale divided sashes and layered brown hoods in two upper rows. A dark band with short light patches below projecting eaves. Two taller openings behind a dark balcony and a shadowed opening with light spots to their left. Branches obscure parts of the left windows, foliage and railings obscure most of the lower front.",
+      "reading": "Approximate wall-plane rectification from (51,273), (148,228), (105,665), (−3,661) at 7.298 × 15.15 m; grade corners extrapolated. Adjusted the upper datum from the lower band to the projecting roof edge. Fitted upper sash centers 1.17, 3.54, 6.05 m, widths 1.18 m, heights 6.74–8.96 and 10.34–12.49 m. Lower pair 1.30 m wide to 4.94 m high. Against the listed head ends in pixels (middle row, upper row, then lower pair), median absolute coordinate residual 1.12 px, worst 2.93 px. In-sample; not a check of trim depth or obscured detail.",
+      "headEnds": [
+        [
+          38,
+          412
+        ],
+        [
+          51,
+          408
+        ],
+        [
+          67,
+          409
+        ],
+        [
+          84,
+          401
+        ],
+        [
+          104,
+          398
+        ],
+        [
+          122,
+          392
+        ],
+        [
+          49,
+          330
+        ],
+        [
+          63,
+          327
+        ],
+        [
+          78,
+          317
+        ],
+        [
+          96,
+          313
+        ],
+        [
+          113,
+          306
+        ],
+        [
+          131,
+          300
+        ],
+        [
+          55,
+          515
+        ],
+        [
+          75,
+          511
+        ],
+        [
+          90,
+          510
+        ],
+        [
+          109,
+          506
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "source": "USGS NY_NewYorkCity laser returns",
+    "ground": 10.48,
+    "frame": "Metres across from the first vertex and perpendicular depth inward. Median of 24 class 2 returns 3–6 m outside this front is 10.48 m (10.41–10.59). Stair-like returns at x 0.75–1.86 rise from 0.60–0.77 m at 2.85–2.99 m out to 1.37–1.48 m at 1.90–2.05 m out. Left landing estimated at 2 m.",
+    "roof": "Instead of the 18 m map extrusion: front edge 15.18 m, 15.66 at depth 0.85, ridge 16.407 at 7.9, then 15.63 at 15.6. Drop to 13.54 falling to 13.1 by depth 19.3, then 10.86 to rear. Based on trimmed linear fits along depth and inspection of transitions. Class 1 inset 0.55 m from sides: approximate profile residuals in depth ranges 0–15.45, 15.9–19, 19.6–21 m respectively: median 0.026, 0.037, 0.055 m; 222/226, 48/48 and 18/21 within 0.5 m. In-sample. Four points over 18 m near east party line not resolved."
+  },
+  "caveats": "Partial elevation only. Small oblique area of the 2010 photograph, not a current survey. Entrance, stair run, balcony depth, pickets, sash divisions and attic lights are schematic; neither fine ironwork nor the basement can be recovered. Side and rear walls plain. Tree masks part of the entry in the street view."
+}

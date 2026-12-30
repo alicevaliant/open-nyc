@@ -38,7 +38,7 @@ test('Circle parts and individual studies share a tile through partitioning and 
   const { cells } = footprintIndex(rows)
   // The Fifth Avenue tower draws on 4825,6157 and the two East Side
   // studies on 4826,6156. Only their Geometry copies belong here.
-  const neighbors = [1036082, 1046670, 1046765]
+  const neighbors = [1036082, 1046670, 1046764, 1046765]
   const bins = [],
     empty = []
   let triangles = 0
