@@ -6,6 +6,8 @@ import { archHead } from '../../kit/arches.js'
 import { roofCap } from '../../kit/roofs.js'
 import { corniceBands } from '../../kit/cornice.js'
 import { dividedLight } from '../../kit/windows.js'
+import { rectReveal } from '../../kit/sash.js'
+import { trimBands } from '../../kit/trim.js'
 
 const brick = 0xb36c57, base = 0x81463a, pale = 0xf1e3c7, limestone = 0xdcc8a7
 const dark = 0x352c2b, glass = 0x495460, frame = 0x373534, shadow = 0x673f35
@@ -14,11 +16,7 @@ const dark = 0x352c2b, glass = 0x495460, frame = 0x373534, shadow = 0x673f35
 // are distinct from the thin continuous ledges at the story divisions.
 function sash(f, x, bottom, sill, head) {
   const l = x - 0.66, r = x + 0.66
-  const corners = [[l, sill], [r, sill], [r, head], [l, head]]
-  for (let i = 0; i < 4; i++) {
-    const a = corners[i], b = corners[(i + 1) % 4]
-    f.face([[...a, 0], [...b, 0], [...b, -0.21], [...a, -0.21]], shadow)
-  }
+  rectReveal(f, l, sill, r, head, { to: -0.21, color: shadow })
   panel(f, l, bottom, r, sill, 0, brick)
   f.box(l + 0.06, bottom + 0.18, 0, r - 0.06, sill - 0.06, 0.053, limestone)
   f.box(l - 0.05, sill - 0.11, -0.21, r + 0.05, sill, 0.094, pale)
@@ -47,9 +45,10 @@ function entrance(f) {
     const jamb = x + side * radius
     f.box(jamb - 0.01, 0, -0.39, jamb + 0.01, spring, 0.01, shadow)
     const lip = jamb + side * 0.06
-    f.box(lip - 0.06, 0, 0, lip + 0.06, spring, 0.09, pale)
-    f.box(lip - 0.18, 0, 0.01, lip + 0.18, 1.08, 0.15, limestone)
-    f.box(lip - 0.22, 1.08, 0.01, lip + 0.22, 1.17, 0.2, pale)
+    trimBands(f, lip, lip, [
+      [0, spring, 0.06, 0, 0.09, pale],
+      [0, 1.08, 0.18, 0.01, 0.15, limestone], [1.08, 1.17, 0.22, 0.01, 0.2, pale],
+    ])
     const leaf = x + side * 0.64
     panel(f, leaf - 0.62, 0.06, leaf + 0.62, 2.28, -0.36, 0x4b332b)
   }

@@ -2,6 +2,9 @@ import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
 import { frontPlan } from '../../kit/plan.js'
+import { bars } from '../../kit/bars.js'
+import { rectReveal, sashFrame } from '../../kit/sash.js'
+import { trimBands } from '../../kit/trim.js'
 
 const brick = 0xcaa77e, buff = 0xd2b992, pale = 0xe5d5b9, shadow = 0x846b52
 const stone = 0xbaa484, cream = 0xf1e4ca, sash = 0xe6e2d7, iron = 0x35393a
@@ -33,12 +36,8 @@ function envelope(f, ring, { terrace, penthouse, cornice }) {
   }
 }
 
-function reveal({ face }, l, r, y, h, depth) {
-  const loop = [[l, y], [r, y], [r, h], [l, h]]
-  for (let i = 0; i < 4; i++) {
-    const p = loop[i], q = loop[(i + 1) % 4]
-    face([[...p, 0], [...q, 0], [...q, -depth], [...p, -depth]], shadow, 0, i === 2 ? 0.65 : 0.92)
-  }
+function reveal(f, l, r, y, h, depth) {
+  rectReveal(f, l, y, r, h, { to: -depth, color: shadow, light: [0.92, 0.92, 0.65, 0.92] })
 }
 
 function light(f, l, r, y, h, i, j) {
@@ -51,7 +50,7 @@ function light(f, l, r, y, h, i, j) {
   f.box(l - 0.09, y - 0.09, -0.17, r + 0.09, y, 0.123, pale)
   panel(f, l - 0.06, h, r + 0.06, h + 0.085, 0.016, stone)
   if (j < 4 || j > 9) {
-    for (const x of [l - 0.083, r]) panel(f, x, y, x + 0.083, h, 0.041, pale)
+    sashFrame(f, l - 0.083, y, r + 0.083, h, { stiles: [0.083, 0.041, pale] })
   }
   // The pale boxes are sporadic, not continuous strips across the windows.
   if ((j === 5 && [0, 3, 4, 5, 8].includes(i)) || (j === 6 && [2, 10, 11, 12].includes(i)) ||
@@ -114,13 +113,13 @@ function facade(f, fit) {
   panel(f, 0, base, w, terrace, 0, brick)
 }
 
-function balcony({ box }, x, half) {
+function balcony(f, x, half) {
+  const { box } = f
   box(x - half, 3.28, -0.025, x + half, 3.41, 0.32, shadow)
   box(x - half - 0.05, 3.96, -0.03, x + half + 0.05, 4.06, 0.39, pale)
-  for (let j = -3; j <= 3; j++) {
-    const t = x + j * (half - 0.095) / 3
-    box(t - 0.052, 3.41, 0.148, t + 0.052, 3.96, 0.279, stone)
-  }
+  bars(f, { x, count: 7, span: half - 0.095, divisions: 3, first: -3 }, [
+    [0.052, 3.41, 3.96, 0.148, 0.279, stone],
+  ])
 }
 
 function hood({ face, box }, x, curved) {
@@ -148,11 +147,12 @@ function courses(f, { axes, cornice }) {
     box(x - 0.9, 37.12, 0, x + 0.9, 37.22, 0.3, pale)
     for (const k of [-0.65, 0.53]) box(x + k, 35.95, 0, x + k + 0.12, 36.87, 0.12, pale)
   }
-  for (const [y, h, d, color] of [
-    [10.1, 10.65, 0.07, stone], [10.65, 10.8, 0.22, pale],
-    [13.05, 13.22, 0.23, cream], [33.56, 33.77, 0.23, pale], [39.73, 39.93, 0.15, stone],
-    [39.93, 40.54, 0.17, buff], [40.54, 40.98, 0.21, shadow], [40.98, cornice, 0.54, pale],
-  ]) box(0, y, 0, w, h, d, color)
+  trimBands(f, 0, w, [
+    [10.1, 10.65, 0, 0, 0.07, stone], [10.65, 10.8, 0, 0, 0.22, pale],
+    [13.05, 13.22, 0, 0, 0.23, cream], [33.56, 33.77, 0, 0, 0.23, pale],
+    [39.73, 39.93, 0, 0, 0.15, stone], [39.93, 40.54, 0, 0, 0.17, buff],
+    [40.54, 40.98, 0, 0, 0.21, shadow], [40.98, cornice, 0, 0, 0.54, pale],
+  ])
   for (const [l, r] of [[0, 13.27], [17.47, w]]) box(l, 0.33, 0, r, 0.48, 0.07, stone)
   box(11.01, 26.5, 0, 19.74, 26.83, 0.105, stone)
   for (let i = 0; i < 54; i++) {

@@ -1,10 +1,13 @@
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
+import { corniceBands } from '../../kit/cornice.js'
+import { bars } from '../../kit/bars.js'
 
 const buff = 0xd0a77e, stone = 0xbdb8a9, slate = 0x888d91, pale = 0xd5d2c9
 const dark = 0x49423d, glass = 0x586e82, ash = 0x948b7f
 
-function shell({ face, box, length }, ring) {
+function shell(f, ring) {
+  const { face, box, length } = f
   const [a, b] = ring, unit = TILE / 4096
   const u = (b[0] - a[0]) * unit / length, v = (b[1] - a[1]) * unit / length
   const roof = (x, d) => [x, 21.327 + 0.03757 * Math.abs(d - 13.163), -d]
@@ -24,11 +27,11 @@ function shell({ face, box, length }, ring) {
   for (const ids of [[0,1,3,10], [0,10,11], [1,2,3], [10,3,12,13], [13,12,4,9],
     [9,4,6,7], [4,5,6], [7,8,9]]) face(ids.map(i => p[i]), 0x807c78, 5)
   box(5, 21.3, -9.1, 9.15, 24.4, -4.05, 0x967966, 5)
-  box(0, 21.8, -0.27, length, 22.9, 0, buff)
-  box(0, 22.9, -0.31, length, 22.95, 0.045, ash)
+  corniceBands(f, 0, length, 21.8, [[22.9, -0.27, 0, buff], [22.95, -0.31, 0.045, ash]])
 }
 
-function facade({ box, face, length }, { pairs, attic, tiers }) {
+function facade(f, { pairs, attic, tiers }) {
+  const { box, face, length } = f
   function panel(a, y, b, h, z, color, kind = 0) {
     face([[a,y,z], [b,y,z], [b,h,z], [a,h,z]], color, kind)
   }
@@ -76,11 +79,13 @@ function facade({ box, face, length }, { pairs, attic, tiers }) {
   function balustrade(l,r,y) {
     cap(l,y-0.155,r,y,0.46,stone)
     box(l,y+0.48,0.243,r,y+0.568,0.465,pale)
-    for (let i = 0; i <= 16; i++) {
-      const m = l + 0.1 + (r-l-0.2)*i/16, w = i%8 ? 0.043 : 0.106
-      box(m-w,y,0.271,m+w,y+0.48,0.413,stone)
-      box(m-w-0.018,y+0.245,0.255,m+w+0.018,y+0.355,0.43,pale)
-    }
+    const profile = half => [
+      [half, y, y + 0.48, 0.271, 0.413, stone],
+      [half + 0.018, y + 0.245, y + 0.355, 0.255, 0.43, pale],
+    ]
+    const baluster = profile(0.043), post = profile(0.106)
+    bars(f, { x: l + 0.1, count: 17, span: r - l - 0.2, divisions: 16 },
+      i => i % 8 ? baluster : post)
   }
   const outer = pairs.filter((_,i) => i !== 2 && i !== 3)
   row(outer, 0.94, 2.82, 0.559, stone, -0.48, 3.25)
@@ -130,8 +135,7 @@ function facade({ box, face, length }, { pairs, attic, tiers }) {
     face([rim(i),rim(i+1),[7.58,7.882,0.137]],stone)
   }
   row(attic, 17.47, 18.875, 0.713, buff, 17.29, 21.8, true)
-  cap(0,17.13,length,17.35,0.184,slate)
-  cap(0,17.35,length,17.467,0.258,pale)
+  corniceBands(f, 0, length, 17.13, [[17.35, -0.02, 0.184, slate], [17.467, -0.02, 0.258, pale]])
   for (const x of [2.61,12.42]) {
     // A shallow bow with two inset lights. Curve the spandrel and its two lips separately.
     const relief = s => 0.54-0.117*s*s

@@ -1,6 +1,8 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
 import { TILE } from '../../geo.js'
+import { trimBands } from '../../kit/trim.js'
+import { bars } from '../../kit/bars.js'
 
 const stone = 0x865f53, bevel = 0xab8170, shadow = 0x5f4139, frame = 0x312d30
 const iron = 0x202732, green = 0x2b574b, glass = 0x668097
@@ -103,18 +105,23 @@ function stairs({ face, box }, x) {
   }
 }
 
-function cornice({ box, length: w }) {
-  box(0, 12.54, -0.33, w, 14.12, 0.104, 0x464246)
-  for (const [y, h, z] of [[12.55, 12.64, 0.21], [12.69, 12.79, 0.175], [13.08, 13.16, 0.215], [13.67, 13.81, 0.55], [13.81, 13.96, 0.454], [13.96, 14.12, 0.59]]) {
-    box(0, y, 0.104, w, h, z, 0x706a67)
-  }
-  for (let i = 0; i <= 9; i++) {
-    const x = 0.21 + (w - 0.42) * i / 9, large = i % 3 === 0, r = large ? 0.131 : 0.079
-    box(x - r, large ? 12.71 : 13.17, 0.112, x + r, 13.52, 0.285, 0x5c5655)
-    box(x - r - 0.029, 13.45, 0.285, x + r + 0.029, 13.63, large ? 0.53 : 0.408, 0x8b8681)
-    box(x - r, 13.52, 0.105, x + r, 13.67, 0.285, 0x706b69)
-    if (large) box(x - r, 12.76, 0.285, x + r, 12.945, 0.425, 0x87817b)
-  }
+function cornice(f) {
+  const { length: w } = f
+  const fascia = 0x706a67
+  trimBands(f, 0, w, [
+    [12.54, 14.12, 0, -0.33, 0.104, 0x464246],
+    [12.55, 12.64, 0, 0.104, 0.21, fascia], [12.69, 12.79, 0, 0.104, 0.175, fascia],
+    [13.08, 13.16, 0, 0.104, 0.215, fascia], [13.67, 13.81, 0, 0.104, 0.55, fascia],
+    [13.81, 13.96, 0, 0.104, 0.454, fascia], [13.96, 14.12, 0, 0.104, 0.59, fascia],
+  ])
+  const bracket = (half, foot, cap) => [
+    [half, foot, 13.52, 0.112, 0.285, 0x5c5655],
+    [half + 0.029, 13.45, 13.63, 0.285, cap, 0x8b8681],
+    [half, 13.52, 13.67, 0.105, 0.285, 0x706b69],
+  ]
+  const small = bracket(0.079, 13.17, 0.408)
+  const large = [...bracket(0.131, 12.71, 0.53), [0.131, 12.76, 12.945, 0.285, 0.425, 0x87817b]]
+  bars(f, { x: 0.21, count: 10, span: w - 0.42, divisions: 9 }, i => i % 3 ? small : large)
 }
 
 export function draw(batch, { ring, fit }) {

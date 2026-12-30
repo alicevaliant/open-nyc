@@ -1,6 +1,8 @@
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
 import { wallPlan } from '../../facades.js'
+import { sashFrame } from '../../kit/sash.js'
+import { trimBands } from '../../kit/trim.js'
 
 const brick = 0x944e43, sandstone = 0x7b4940, dark = 0x482f30, granite = 0xa69185
 const bronze = 0x496454, mint = 0x91b3a2, iron = 0x3d3939, trim = 0xd2d2cb
@@ -111,9 +113,13 @@ function gallery(f, x, r) {
 }
 
 function sash(f, x, y, h, r, z, paint) {
-  pane(f, x - r, y, x + r, h, z, 0x96a1ab)
-  for (const u of [x - r, x + r - 0.067]) f.box(u, y, z - 0.025, u + 0.067, h, z + 0.128, paint)
-  for (const v of [y, y + (h - y) * 0.44, h - 0.078]) f.box(x - r, v, z - 0.01, x + r, v + 0.078, z + 0.11, paint)
+  const l = x - r, right = x + r
+  pane(f, l, y, right, h, z, 0x96a1ab)
+  sashFrame(f, l, y, right, h, {
+    stiles: [0.067, z - 0.025, z + 0.128, paint],
+    rails: [0.078, z - 0.01, z + 0.11, paint],
+    at: [y, y + (h - y) * 0.44, h - 0.078],
+  })
 }
 
 function dormer(f, x, r, h, peak, color) {
@@ -212,8 +218,10 @@ export function draw(batch, { ring, fit }) {
     sash(f, x, 14.76, 16.59, 0.51, -0.25, bronze)
     box(x - 0.59, 16.59, -0.03, x + 0.59, 16.73, 0.069, sandstone)
   }
-  for (const [y, h, z, color] of [[5.36, 5.62, 0.19, sandstone], [5.62, 5.75, 0.31, dark],
-    [13.94, 14.09, 0.22, dark], [14.09, 14.41, 0.31, sandstone], [14.41, 14.56, 0.41, dark],
-    [17.03, 17.15, 0.19, sandstone], [17.71, 17.94, 0.27, dark], [17.94, 18.21, 0.39, mint]])
-    box(0, y, -0.079, w, h, z, color)
+  trimBands(f, 0, w, [
+    [5.36, 5.62, 0, -0.079, 0.19, sandstone], [5.62, 5.75, 0, -0.079, 0.31, dark],
+    [13.94, 14.09, 0, -0.079, 0.22, dark], [14.09, 14.41, 0, -0.079, 0.31, sandstone],
+    [14.41, 14.56, 0, -0.079, 0.41, dark], [17.03, 17.15, 0, -0.079, 0.19, sandstone],
+    [17.71, 17.94, 0, -0.079, 0.27, dark], [17.94, 18.21, 0, -0.079, 0.39, mint],
+  ])
 }

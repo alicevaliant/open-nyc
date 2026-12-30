@@ -2,6 +2,8 @@ import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
 import { corniceBands } from '../../kit/cornice.js'
+import { rectReveal, sashFrame } from '../../kit/sash.js'
+import { bars } from '../../kit/bars.js'
 import { wallPlan } from '../../facades.js'
 import { lettering } from '../../lettering.js'
 
@@ -29,12 +31,8 @@ function wall(m, [a, b], w, holes, eave, base) {
   }
 }
 
-function recess({ face }, [l, y, r, h], z) {
-  const corners = [[l, y], [r, y], [r, h], [l, h]]
-  corners.forEach((a, i) => {
-    const b = corners[(i + 1) % 4]
-    face([[...a, 0], [...b, 0], [...b, z], [...a, z]], shadow, 0, [1.1, 0.7, 0.48, 0.84][i])
-  })
+function recess(f, [l, y, r, h], z) {
+  rectReveal(f, l, y, r, h, { to: z, color: shadow, light: [1.1, 0.7, 0.48, 0.84] })
 }
 
 function sash(f, hole) {
@@ -43,9 +41,10 @@ function sash(f, hole) {
   recess(f, hole, -0.2)
   panel(f, l, y, r, h, -0.2, 0x354456, 9.375)
   if (attic && x < 6) panel(f, l, split, r, h, -0.19, 0xcec9bb)
-  for (const a of [l, r - 0.06]) box(a, y, -0.2, a + 0.06, h, -0.087, ivory)
-  for (const a of [y, split - 0.03, h - 0.06])
-    box(l + 0.06, a, -0.2, r - 0.06, a + 0.06, -0.098, ivory)
+  sashFrame(f, l, y, r, h, {
+    stiles: [0.06, -0.2, -0.087, ivory],
+    rails: [0.06, -0.2, -0.098, ivory], at: [y, split - 0.03, h - 0.06], inset: 0.06,
+  })
   if (row) {
     for (const a of [x - 0.18, x + 0.18]) box(a - 0.014, y, -0.18, a + 0.014, h, -0.139, ivory)
     if (!attic) for (const b of [(y + split) / 2, (split + h) / 2])
@@ -81,10 +80,9 @@ function cornice(f, h) {
     [h - 0.11, 0, 0.38, stone],
     [h, 0, 0.48, 0xe4d8cb],
   ])
-  for (let i = 0; i < 13; i++) {
-    const x = w * (i + 0.5) / 13
-    box(x - 0.123, h - 0.77, 0.15, x + 0.123, h - 0.46, 0.352, 0xe4d8cb)
-  }
+  bars(f, { x: 0, count: 13, span: w, first: 0.5 }, [
+    [0.123, h - 0.77, h - 0.46, 0.15, 0.352, 0xe4d8cb],
+  ])
 }
 
 function entrance(f, hole) {
@@ -210,10 +208,9 @@ export function draw(m, { ring, fit, front }) {
   for (let i = 1; i <= 3; i++) panel(f, 3.02, i * 0.5, f.length, i * 0.5 + 0.024, 0.012, 0x4b3935)
   // Partial barred lower light below the right parlor window.
   panel(f, 6.8, 0, 7.94, 1.37, 0.02, 0x302932)
-  for (let i = 0; i <= 6; i++) {
-    const x = 6.8 + 0.19 * i
-    f.box(x - 0.015, -0.1, 0.04, x + 0.015, 1.37, 0.089, iron)
-  }
+  bars(f, { x: 6.8, count: 7, pitch: 0.19 }, [
+    [0.015, -0.1, 1.37, 0.04, 0.089, iron],
+  ])
   f.box(8.39, 0, 0, 8.51, fit.eave - 0.7, 0.157, 0x555458)
   for (const y of [1, 4.11, 7.21, 10.31, 13.41, 16.51])
     f.box(8.36, y, 0, 8.54, y + 0.064, 0.18, iron)

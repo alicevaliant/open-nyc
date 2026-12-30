@@ -1,5 +1,7 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { rectReveal } from '../../kit/sash.js'
+import { trimBands } from '../../kit/trim.js'
 import { TILE } from '../../geo.js'
 
 // William B. Cronyn House. x right along 9th Street, z toward the fence.
@@ -10,12 +12,8 @@ const bays = [2.04, 4.97, 8.55]
 // Leave real holes in each wall strip. The side lights of the lower bays
 // use this same detail in their own oblique frames.
 function opening(f, x, span, y, h, z, pairs, bars, color = pale) {
-  const { face, box } = f, l = x - span / 2, r = l + span
-  const loop = [[l, y], [r, y], [r, h], [l, h]]
-  for (let i = 0; i < 4; i++) {
-    const p = loop[i], q = loop[(i + 1) % 4]
-    face([[...p, z], [...q, z], [...q, 0.04], [...p, 0.04]], trim, 0, 0.68)
-  }
+  const { box } = f, l = x - span / 2, r = l + span
+  rectReveal(f, l, y, r, h, { from: z, to: 0.04, color: trim, light: 0.68 })
   for (let j = 0; j < pairs; j++) {
     const a = l + j * span / pairs, b = a + span / pairs
     panel(f, a, y, b, h, z, pairs === 2 ? 0x9a7772 : 0x516970, pairs === 2 ? 9.25 : 9.375)
@@ -96,8 +94,9 @@ function bay(f, frame, x) {
       box(t - 0.068, 1.6, -0.004, t + 0.068, 4.15, 0.044, pale)
       panel(g, t - 0.025, 1.9, t + 0.025, 3.94, 0.055, slate)
     }
-    for (const [y, d, color] of [[1.06, 0.12, slate], [1.52, 0.096, pale], [4.18, 0.11, dark],
-      [4.27, 0.147, trim], [4.38, 0.179, slate]]) box(-0.065, y, -0.02, w + 0.065, y + 0.09, d, color)
+    trimBands(g, 0, w, [
+      [1.06, 0.12, slate], [1.52, 0.096, pale], [4.18, 0.11, dark], [4.27, 0.147, trim], [4.38, 0.179, slate],
+    ].map(([y, d, color]) => [y, y + 0.09, 0.065, -0.02, d, color]))
     const eave = ([u, z]) => [x + (u - x) * 1.15, 4.47, z * 1.15]
     f.face([eave(a), eave(b), peak], 0x958e85, 5, i === 2 ? 1 : 0.76)
     for (const t of [0, 0.5]) {
@@ -167,10 +166,10 @@ function entry(f) {
 
 function mansard(f, frame) {
   const { face, box } = f
-  for (const [y, h, r, color] of [
+  trimBands(f, -0.32, f.length, [
     [7.79, 7.88, 0.119, trim], [7.88, 8.04, 0.156, pale], [8.04, 8.47, 0.212, slate],
     [8.47, 8.58, 0.474, trim], [8.58, 8.67, 0.565, dark], [8.67, 8.75, 0.634, pale],
-  ]) box(-r - 0.32, y, -11.02 - r, f.length + r, h, r, color)
+  ].map(([y, h, r, color]) => [y, h, r, -11.02 - r, r, color]))
   for (let i = 0; i < 83; i++) {
     const x = -0.149 + i * 0.139
     box(x, 8.006, 0.14, x + 0.074, 8.132, 0.267, pale)

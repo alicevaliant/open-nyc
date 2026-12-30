@@ -1,5 +1,7 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { trimBands } from '../../kit/trim.js'
+import { bars } from '../../kit/bars.js'
 import { lettering } from '../../lettering.js'
 
 const brick = 0xa94d40, mortar = 0xb55f50, iron = 0x91a099, highlight = 0xcad3c3
@@ -125,18 +127,25 @@ function portal(f) {
   box(0.78, 3.8, -0.047, 6.535, 3.87, 0.306, iron)
 }
 
-function cornice({ length:w, box, face }) {
-  box(0.1, 10.935, -0.075, w - 0.1, 12.29, 0.132, trim)
-  box(0.29, 11.12, 0.099, w - 0.29, 11.79, 0.148, iron)
-  for (const [y, h, z, col] of [[10.91, 11, 0.214, shadow], [11, 11.06, 0.236, highlight],
-    [11.8, 11.93, 0.265, shadow], [11.93, 12.03, 0.304, trim], [12.24, 12.37, 0.61, shadow],
-    [12.37, 12.43, 0.62, highlight], [12.43, 12.65, 0.56, trim], [12.65, 12.75, 0.65, highlight],
-    [12.75, 12.84, 0.692, shadow]]) box(0, y, -0.04, w, h, z, col)
-  for (let i = 0; i<11; i++) {
-    const x = 0.842 + i * 0.561
-    box(x - 0.099, 11.88, 0.123, x + 0.099, 12.263, 0.515, shadow)
-    box(x - 0.111, 12.061, 0.41, x + 0.111, 12.18, 0.536, iron)
-  }
+function cornice(f) {
+  const { length: w, face } = f
+  trimBands(f, 0, w, [
+    [10.935, 12.29, -0.1, -0.075, 0.132, trim],
+    [11.12, 11.79, -0.29, 0.099, 0.148, iron],
+    [10.91, 11, 0, -0.04, 0.214, shadow],
+    [11, 11.06, 0, -0.04, 0.236, highlight],
+    [11.8, 11.93, 0, -0.04, 0.265, shadow],
+    [11.93, 12.03, 0, -0.04, 0.304, trim],
+    [12.24, 12.37, 0, -0.04, 0.61, shadow],
+    [12.37, 12.43, 0, -0.04, 0.62, highlight],
+    [12.43, 12.65, 0, -0.04, 0.56, trim],
+    [12.65, 12.75, 0, -0.04, 0.65, highlight],
+    [12.75, 12.84, 0, -0.04, 0.692, shadow],
+  ])
+  bars(f, { x: 0.842, count: 11, pitch: 0.561 }, [
+    [0.099, 11.88, 12.263, 0.123, 0.515, shadow],
+    [0.111, 12.061, 12.18, 0.41, 0.536, iron],
+  ])
   for (const x of [0.284, w - 0.284]) {
     const at = (s, i)=>[x + s * 0.166, 10.942 + i * 0.108, 0.413 + 0.103*Math.cos(i*Math.PI/6)]
     for (let i = 0; i<12; i++) {

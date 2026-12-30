@@ -1,4 +1,6 @@
 import { rowFrame } from '../../row-frame.js'
+import { corniceBands } from '../../kit/cornice.js'
+import { trimBands } from '../../kit/trim.js'
 
 // John Rankin House. Local z is positive toward Clinton Street.
 const brick = 0xae523f, mortar = 0xb86651, shadow = 0x713d32, cream = 0xe8e5da
@@ -68,10 +70,12 @@ function sash(f, x, b, h, z, tier) {
   for (const a of [l, r - 0.077]) box(a, b, s, a + 0.077, h, z - 0.045, cream)
   for (const a of [x - 0.25, x + 0.25]) plane(f, a - 0.014, b, a + 0.014, h, s + 0.062, cream)
   box(l, h - 0.065, s, r, h, z - 0.058, cream)
-  box(l - 0.09, b - 0.16, z - 0.015, r + 0.09, b, z + 0.122, edge)
-  box(l - 0.085, h, z - 0.015, r + 0.085, h + 0.21, z + 0.123, stone)
-  box(l - 0.121, h + 0.21, z - 0.01, r + 0.121, h + 0.268, z + 0.181, slate)
-  box(l - 0.165, h + 0.268, z - 0.01, r + 0.165, h + 0.345, z + 0.229, edge)
+  trimBands(f, l, r, [
+    [b - 0.16, b, 0.09, z - 0.015, z + 0.122, edge],
+    [h, h + 0.21, 0.085, z - 0.015, z + 0.123, stone],
+    [h + 0.21, h + 0.268, 0.121, z - 0.01, z + 0.181, slate],
+    [h + 0.268, h + 0.345, 0.165, z - 0.01, z + 0.229, edge],
+  ])
   if (!tier) shutters(f, x, b, h)
 }
 
@@ -106,9 +110,11 @@ function front(f, { axes, tiers, eave }) {
     box(x - 0.68, 13.17, 0.2, x + 0.68, 13.37, 0.41, edge)
     for (let i = 0; i < 15; i++) box(x - 0.65 + i * 0.087, 13.06, 0.33, x - 0.6 + i * 0.087, 13.17, 0.39, edge)
   }
-  for (const [b, t, p, c] of [[13.37, 13.55, 0.38, cream], [13.55, 13.63, 0.43, edge],
-    [13.63, 14, 0.31, cream], [14, 14.19, 0.36, stone], [14.19, 14.32, 0.59, cream],
-    [14.32, 14.47, 0.52, slate], [14.47, eave, 0.65, cream]]) box(-0.035, b, -0.021, w + 0.035, t, p, c)
+  corniceBands(f, -0.035, w + 0.035, 13.37, [
+    [13.55, -0.021, 0.38, cream], [13.63, -0.021, 0.43, edge], [14, -0.021, 0.31, cream],
+    [14.19, -0.021, 0.36, stone], [14.32, -0.021, 0.59, cream], [14.47, -0.021, 0.52, slate],
+    [eave, -0.021, 0.65, cream],
+  ])
   for (let i = 0; i < 126; i++) {
     const x = 0.04 + i * (w - 0.155) / 125
     box(x, 14.035, 0.33, x + 0.075, 14.19, 0.492, edge)

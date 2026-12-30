@@ -1,4 +1,6 @@
 import { rowFrame } from '../../row-frame.js'
+import { corniceBands } from '../../kit/cornice.js'
+import { trimBands } from '../../kit/trim.js'
 
 const butter = 0xf3db92, ochre = 0xb69b58, seam = 0xa38750, trim = 0xfff8ed,
   shade = 0xb4aa99, glass = 0x435060, iron = 0x292b32, slate = 0x434c5e
@@ -76,10 +78,12 @@ function trimOpening(f, [l, b, r, t], deep) {
     box(x, b - 0.13, z, x + 0.148, t + 0.108, 0.093, shade)
     box(x + 0.015, b - 0.12, 0.08, x + 0.137, t + 0.093, 0.136, trim)
   }
-  box(l - 0.15, b - 0.142, z, r + 0.15, b, 0.17, trim)
-  box(l - 0.15, t, z, r + 0.15, t + 0.124, 0.14, trim)
-  box(l - 0.204, t + 0.124, -0.03, r + 0.204, t + 0.174, 0.191, shade)
-  box(l - 0.23, t + 0.174, -0.058, r + 0.23, t + 0.211, 0.235, trim)
+  trimBands(f, l, r, [
+    [b - 0.142, b, 0.15, z, 0.17, trim],
+    [t, t + 0.124, 0.15, z, 0.14, trim],
+    [t + 0.124, t + 0.174, 0.204, -0.03, 0.191, shade],
+    [t + 0.174, t + 0.211, 0.23, -0.058, 0.235, trim],
+  ])
 }
 
 function sash(f, bounds) {
@@ -134,10 +138,13 @@ function entry(f, bounds, landing) {
   }
 }
 
-function cornice({ box, length: w }, h) {
-  box(0, h - 0.8, -0.02, w, h - 0.23, 0.077, trim)
-  box(0, h - 0.23, -0.03, w, h - 0.07, 0.4, trim)
-  box(0, h - 0.07, -0.06, w, h, 0.462, slate)
+function cornice(f, h) {
+  const { box, length: w } = f
+  corniceBands(f, 0, w, h - 0.8, [
+    [h - 0.23, -0.02, 0.077, trim],
+    [h - 0.07, -0.03, 0.4, trim],
+    [h, -0.06, 0.462, slate],
+  ])
   for (let i = 0; i <= 3; i++) {
     const x = 0.137 + i * (w - 0.274) / 3
     box(x - 0.054, h - 0.76, 0.064, x + 0.054, h - 0.23, 0.236, shade)

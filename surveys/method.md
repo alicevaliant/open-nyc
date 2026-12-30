@@ -52,6 +52,9 @@ Pass a [row frame](../src/row-frame.js) to the parts below. Distances are metres
 | Detail | Part | Worked example |
 | --- | --- | --- |
 | Flat rectangle, including glass | [panel](../src/kit/panel.js) | [A wall with raised trim](../src/houses/bronx/2012219.js) |
+| Stepped lintel, sill or inset course | [trimBands](../src/kit/trim.js) | [Projected heads and sills](../src/houses/manhattan/1007810.js) |
+| Solid pickets, dentils or brackets | [bars](../src/kit/bars.js) | [Fitted two-step brackets](../src/houses/manhattan/1015386.js) |
+| Window recess and frame | [rectReveal and sashFrame](../src/kit/sash.js) | [Recessed sashes](../src/houses/manhattan/1008082.js) |
 | Divided sash | [dividedLight](../src/kit/windows.js) | [Alternating bar widths](../src/houses/manhattan/1018895.js) |
 | Continuous mullions | [curtainGrid](../src/kit/curtain.js) | [Unequal bays and floor rails](../src/houses/brooklyn/3395389.js) |
 | Round or elliptical head | [archHead](../src/kit/arches.js) | [Layered brick and stone](../src/houses/manhattan/1001871.js) |
@@ -63,6 +66,10 @@ Pass a [row frame](../src/row-frame.js) to the parts below. Distances are metres
 | Flat or sloping roof, optionally around one court | [roofCap](../src/kit/roofs.js) | [Court walls sharing the rim](../src/houses/queens/4448767.js) |
 
 Keep ornament recipes beside the drawing, separate from the survey evidence. For a cornice, set `bottom` and list courses as `[top, back, front, color]`. Add `brackets` only where supported: use `count` when you can count them or `pitch` for a known spacing. A single fitted bracket is centered between the insets. Each bracket can have several steps.
+
+Use `trimBands` when courses have different widths or leave gaps. Each row gives `[bottom, top, overhang, back, front, color]`; a negative overhang insets both ends. For repeating details use `bars` instead. Its rows start with **half-width**, then `bottom, top, back, front, color`. Give the distance between centers (`pitch`) or divide a measured `span`. Set `first: 0.5` to put one bracket in the middle of each bay.
+
+For a rectangular opening, `rectReveal` lines the sill, right jamb, head and left jamb in that order. `sashFrame` draws vertical stiles before horizontal rails. If the glazing intervenes, draw just the stiles, add the glass, then draw the rails. Keep curved openings and unusual winding in the drawing rather than forcing a match.
 
 For a turned part, trace `[height, radius]` from bottom to top. For a handrail, trace `[projection, height]` out from the wall and give each edge of the closed section its own color. The returned function gives the rail height at a post’s projection; the study still decides where the post lands on the stairs.
 

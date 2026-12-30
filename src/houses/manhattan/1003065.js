@@ -1,5 +1,7 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { corniceBands } from '../../kit/cornice.js'
+import { trimBands } from '../../kit/trim.js'
 
 const stone = 0xa58a72, ash = 0x9a806c, joint = 0x775d51, brown = 0x795d47
 const cap = 0xc3ac91, pale = 0xe2d6be, chalk = 0xb2b2a2, frame = 0x605b52
@@ -71,18 +73,16 @@ function base(f, side) {
   }
   pier(a, f.length)
   panel(f, 0, 3.58, f.length, 5.54, 0, stone)
-  f.box(0, 4.126, 0, f.length, 4.795, 0.184, ash)
-  f.box(0, 4.795, 0, f.length, 4.942, 0.357, cap)
+  corniceBands(f, 0, f.length, 4.126, [[4.795, 0, 0.184, ash], [4.942, 0, 0.357, cap]])
 }
 
 function pilaster(f, x, fluted) {
-  const { box } = f
-  for (const [y, h, r, d, c] of [
-    [4.942, 6.33, 0.807, 0.294, stone], [6.33, 6.67, 0.857, 0.414, joint],
-    [6.67, 6.811, 0.899, 0.51, cap], [6.811, 6.99, 0.724, 0.444, ash],
-    [6.99, 17.37, 0.484, 0.335, stone], [17.37, 17.52, 0.533, 0.383, cap],
-    [17.52, 18.24, 0.549, 0.37, joint], [18.24, 18.43, 0.682, 0.449, cap],
-  ]) box(x - r, y, -0.033, x + r, h, d, c)
+  trimBands(f, x, x, [
+    [4.942, 6.33, 0.807, -0.033, 0.294, stone], [6.33, 6.67, 0.857, -0.033, 0.414, joint],
+    [6.67, 6.811, 0.899, -0.033, 0.51, cap], [6.811, 6.99, 0.724, -0.033, 0.444, ash],
+    [6.99, 17.37, 0.484, -0.033, 0.335, stone], [17.37, 17.52, 0.533, -0.033, 0.383, cap],
+    [17.52, 18.24, 0.549, -0.033, 0.37, joint], [18.24, 18.43, 0.682, -0.033, 0.449, cap],
+  ])
   if (fluted) for (let i = -3; i <= 3; i++) {
     const a = x + i * 0.128
     panel(f, a - 0.043, 7.046, a + 0.043, 17.338, 0.348, brown)
@@ -144,11 +144,11 @@ function elevation(f, side = false) {
     box(x - 0.79, 9.387, 0, x + 0.79, 9.502, 0.137, cap)
   }
   for (const x of columns) pilaster(f, x, !side)
-  for (const [y, h, d, c] of [
-    [18.43, 18.56, 0.388, cap], [18.56, 18.72, 0.249, brown], [18.72, 18.91, 0.395, cap],
-    [18.91, 19.94, 0.213, ash], [19.94, 20.106, 0.341, brown], [20.106, 20.621, 0.414, frame],
-    [20.621, 20.813, 0.77, cap], [20.813, 20.95, 0.834, chalk],
-  ]) box(0, y, -0.01, w, h, d, c)
+  corniceBands(f, 0, w, 18.43, [
+    [18.56, -0.01, 0.388, cap], [18.72, -0.01, 0.249, brown], [18.91, -0.01, 0.395, cap],
+    [19.94, -0.01, 0.213, ash], [20.106, -0.01, 0.341, brown], [20.621, -0.01, 0.414, frame],
+    [20.813, -0.01, 0.77, cap], [20.95, -0.01, 0.834, chalk],
+  ])
   for (let a = 0.124; a < w - 0.18; a += 0.421) box(a, 20.263, 0.384, a + 0.166, 20.621, 0.694, stone)
   panel(f, 0, 20.95, w, 21.29, 0, brick)
   tier(f, centers, 21.29, 23.22, true)

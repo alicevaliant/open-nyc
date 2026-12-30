@@ -3,6 +3,9 @@ import { panel } from '../../kit/panel.js'
 import { dividedLight } from '../../kit/windows.js'
 import { corniceBands } from '../../kit/cornice.js'
 import { cappedSteps } from '../../kit/entrances.js'
+import { bars } from '../../kit/bars.js'
+import { rectReveal } from '../../kit/sash.js'
+import { trimBands } from '../../kit/trim.js'
 
 const brick = 0xc96e50, stone = 0xaf8775, cap = 0xc29e86, shade = 0x674a43
 const cream = 0xede7d5, iron = 0x25252b, door = 0x62352b, glass = 0x455763
@@ -31,26 +34,21 @@ function shell({ face, length: w }) {
 }
 
 function front(f) {
-  const { box, face, length: w } = f
-  function recess(l, y, r, t, depth) {
-    const rim = [[l, y], [r, y], [r, t], [l, t]]
-    for (let i = 0; i < 4; i++) {
-      const a = rim[i], b = rim[(i + 1) % 4]
-      face([[...a, 0], [...b, 0], [...b, -depth], [...a, -depth]], shade)
-    }
-  }
+  const { box, length: w } = f
   function sash(x, y, t) {
     const l = x - 0.63, r = x + 0.63
-    recess(l, y, r, t, 0.13)
+    rectReveal(f, l, y, r, t, { to: -0.13, color: shade })
     dividedLight(f, l, y, r, t, -0.13, glass, {
       trim: cream, bars: [
         { columns: 3, z: -0.10, half: i => !i || i === 3 ? 0.055 : 0.014 },
         { rows: 4, z: -0.09, half: i => i % 2 ? 0.015 : 0.041 },
       ],
     })
-    box(l - 0.08, y - 0.10, -0.15, r + 0.08, y, 0.12, cap)
-    box(l - 0.11, t, -0.12, r + 0.11, t + 0.27, 0.07, stone)
-    box(l - 0.14, t + 0.27, -0.02, r + 0.14, t + 0.33, 0.11, cap)
+    trimBands(f, l, r, [
+      [y - 0.10, y, 0.08, -0.15, 0.12, cap],
+      [t, t + 0.27, 0.11, -0.12, 0.07, stone],
+      [t + 0.27, t + 0.33, 0.14, -0.02, 0.11, cap],
+    ])
   }
   panel(f, 0, -1.35, w, landing, 0, stone)
   // Split the front around the actual openings, including the tall recess at right.
@@ -71,7 +69,7 @@ function front(f) {
   panel(f, 0, 5.4, 5.1, 5.45, 0, brick, brickFace)
   panel(f, 6.83, landing, w, 5.45, 0, brick, brickFace)
   for (const [y, t] of [[5.45, 6.98], [9.47, 10.96], [12.83, 15.025]]) panel(f, 0, y, w, t, 0, brick, brickFace)
-  recess(5.1, landing, 6.83, 5.45, 0.44)
+  rectReveal(f, 5.1, landing, 6.83, 5.45, { to: -0.44, color: shade })
   panel(f, 5.1, landing, 6.83, 5.45, -0.44, 0x301f20)
   panel(f, 5.22, 4.74, 6.71, 5.29, -0.40, 0x2e2828, 9.375)
   for (const x of [5.61, 6.32]) {
@@ -96,11 +94,10 @@ function front(f) {
     [14.33, -0.01, 0.15, iron], [14.77, -0.01, 0.1, 0x40504f],
     [14.89, -0.02, 0.46, iron], [15.025, -0.01, 0.52, 0x495654],
   ])
-  for (let i = 0; i < 12; i++) {
-    const x = (i + 0.5) * w / 12
-    box(x - 0.08, 14.39, 0.09, x + 0.08, 14.77, 0.27, iron)
-    box(x - 0.10, 14.59, 0.24, x + 0.10, 14.77, 0.4, 0x35413f)
-  }
+  bars(f, { x: 0, count: 12, span: w, first: 0.5 }, [
+    [0.08, 14.39, 14.77, 0.09, 0.27, iron],
+    [0.10, 14.59, 14.77, 0.24, 0.4, 0x35413f],
+  ])
 }
 
 function stoop(f) {

@@ -2,6 +2,9 @@ import earcut from 'earcut'
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { bars } from '../../kit/bars.js'
+import { sashFrame } from '../../kit/sash.js'
+import { trimBands } from '../../kit/trim.js'
 
 const brick = 0x9e5043,
   returnBrick = 0x844539,
@@ -62,21 +65,22 @@ function wall(f, outline, bays, color = brick, joint = 0xb6705e) {
     }
     if (typeof count !== 'number') continue
     const span = (r - l) / count
-    f.box(l - 0.055, y - 0.082, -0.03, r + 0.055, y, 0.105, stone)
-    f.box(l - 0.035, h, -0.03, r + 0.035, h + 0.062, 0.04, stone)
+    trimBands(f, l, r, [
+      [y - 0.082, y, 0.055, -0.03, 0.105, stone],
+      [h, h + 0.062, 0.035, -0.03, 0.04, stone],
+    ])
     for (let i = 0; i < count; i++) {
       const a = l + span * i, b = a + span, x = (a + b) / 2
       const mid = (y + h) / 2, warm = i === lit
       panel(f, a, y, b, h, z, warm ? 0xb99e74 : 0x566977, warm ? 9.25 : 9.375)
-      for (const u of [a, b - 0.045]) panel(f, u, y, u + 0.045, h, z + 0.032, iron)
-      for (const v of [y, mid, h - 0.05]) f.box(a, v, z, b, v + 0.05, z + 0.046, iron)
+      sashFrame(f, a, y, b, h, {
+        stiles: [0.045, z + 0.032, iron],
+        rails: [0.05, z, z + 0.046, iron], at: [y, mid, h - 0.05],
+      })
       f.face([[x - 0.085, h + 0.062, 0.037], [x + 0.085, h + 0.062, 0.037],
         [x + 0.119, h + 0.37, 0.037], [x - 0.119, h + 0.37, 0.037]], stone)
     }
-    for (let i = 0; i <= count; i++) {
-      const x = l + span * i
-      f.box(x - 0.028, y, -0.13, x + 0.028, h, 0.024, stone)
-    }
+    bars(f, { x: l, count: count + 1, pitch: span }, [[0.028, y, h, -0.13, 0.024, stone]])
   }
 }
 
@@ -92,8 +96,10 @@ function lantern(f, x, y, z) {
 function grille(f, l, y, r, h, z) {
   const x = (l + r) / 2, mid = (y + h) / 2
   panel(f, l, y, r, h, z, 0x473b34, 9.375)
-  for (const a of [l, r - 0.066]) f.box(a, y, z, a + 0.066, h, z + 0.079, iron)
-  for (const b of [y, mid - 0.04, h - 0.08]) f.box(l, b, z + 0.008, r, b + 0.08, z + 0.084, iron)
+  sashFrame(f, l, y, r, h, {
+    stiles: [0.066, z, z + 0.079, iron],
+    rails: [0.08, z + 0.008, z + 0.084, iron], at: [y, mid - 0.04, h - 0.08],
+  })
   for (let i = 1; i < 6; i++) {
     const a = l + (r - l) * i / 6
     panel(f, a - 0.012, y, a + 0.012, h, z + 0.048, iron)
@@ -252,10 +258,7 @@ function stoop(f, entry, section) {
     const gate = section(a, b)
     const hinge = a[0] < 4 ? 0 : gate.length
     gate.box(hinge - 0.026, 0.168, -0.036, hinge + 0.026, 1.515, 0.036, iron)
-    for (let j = 0; j <= 5; j++) {
-      const x = j * gate.length / 5
-      gate.box(x - 0.012, 0.58, -0.015, x + 0.012, 1.49, 0.015, iron)
-    }
+    bars(gate, { x: 0, count: 6, span: gate.length, divisions: 5 }, [[0.012, 0.58, 1.49, -0.015, 0.015, iron]])
     for (const h of [0.58, 1.33, 1.46]) gate.box(0, h, -0.021, gate.length, h + 0.032, 0.021, iron)
   }
   const rail = section([3.995, 0], [3.995, 2.6])

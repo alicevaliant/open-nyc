@@ -2,6 +2,8 @@ import earcut from 'earcut'
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { corniceBands } from '../../kit/cornice.js'
+import { trimBands } from '../../kit/trim.js'
 import { wallPlan } from '../../facades.js'
 
 // Use the standard residential side-wall shader on unsurveyed returns.
@@ -42,13 +44,18 @@ function quoin(f, edge, sign) {
 }
 
 function crown(f, l, r, y, n) {
-  f.box(l, 20.29, -0.26, r, y, 0, brick)
-  f.box(l, y, -0.29, r, y + 0.073, 0.04, trim)
+  corniceBands(f, l, r, 20.29, [
+    [y, -0.26, 0, brick],
+    [y + 0.073, -0.29, 0.04, trim],
+  ])
   const w = (r - l) / (n - 0.46)
+  const merlon = [
+    [y + 0.073, y + 0.498, 0, -0.26, 0, brick],
+    [y + 0.498, y + 0.59, 0.024, -0.3, 0.073, stone],
+  ]
   for (let i = 0; i < n; i++) {
     const x = l + i * w
-    f.box(x, y + 0.073, -0.26, x + w * 0.54, y + 0.498, 0, brick)
-    f.box(x - 0.024, y + 0.498, -0.3, x + w * 0.54 + 0.024, y + 0.59, 0.073, stone)
+    trimBands(f, x, x + w * 0.54, merlon)
   }
 }
 

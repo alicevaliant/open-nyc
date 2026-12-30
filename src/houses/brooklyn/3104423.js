@@ -1,5 +1,7 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { sashFrame } from '../../kit/sash.js'
+import { trimBands } from '../../kit/trim.js'
 
 // 5224 Tilden Avenue. The enclosing wall stops at the balcony floor;
 // the upstairs doors and lights are a full two metres behind its edge.
@@ -29,8 +31,10 @@ function scroll({ face }, x, y, z, r, sign) {
 
 function lights(f, l, y, r, h, z, n, upper = false) {
   const { box } = f, width = (r - l) / n
-  box(l - 0.067, y - 0.09, z - 0.12, r + 0.067, y, z + 0.108, chalk)
-  box(l - 0.052, h, z - 0.12, r + 0.052, h + 0.047, z + 0.056, pearl)
+  trimBands(f, l, r, [
+    [y - 0.09, y, 0.067, z - 0.12, z + 0.108, chalk],
+    [h, h + 0.047, 0.052, z - 0.12, z + 0.056, pearl],
+  ])
   for (let i = 0; i <= n; i++) {
     const x = l + width * i
     box(x - 0.052, y, z - 0.13, x + 0.052, h, z + 0.029, chalk)
@@ -70,7 +74,9 @@ function front(f) {
   box(3.81, 3.49, 0, 5.56, 3.538, 0.048, chalk)
   box(4.39, 1.47, -0.19, 5.25, 2.1, -0.076, pearl)
   panel(f, 4.39, 2.1, 5.25, 3.5, -0.123, 0x4c5761, 9.25)
-  for (const y of [2.1, 2.56, 3.02, 3.46]) box(4.39, y, -0.134, 5.25, y + 0.041, -0.036, chalk)
+  sashFrame(f, 4.39, 2.1, 5.25, 3.5, {
+    rails: [0.041, -0.134, -0.036, chalk], at: [2.1, 2.56, 3.02, 3.46],
+  })
   for (const sign of [-1, 1]) {
     for (const y of [2.33, 2.89, 3.36]) scroll(f, 4.82 + sign * 0.321, y, 0.009, 0.101, sign)
     const edge = (y, t) => [4.82 + sign * t, y, 0.012]

@@ -1,5 +1,7 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { sashFrame } from '../../kit/sash.js'
+import { trimBands } from '../../kit/trim.js'
 import { lettering } from '../../lettering.js'
 
 // The mapped west edge includes a full-depth porch. The wall is behind it.
@@ -22,9 +24,11 @@ function section(f, l, r, marks) {
 function light(f, x, y, top, w, z, large = false) {
   const l = x - w / 2, r = x + w / 2, mid = (y + top) / 2
   panel(f, l, y, r, top, z - 0.066, pane, 9.375)
-  for (const a of [l - 0.077, r]) f.box(a, y, z - 0.085, a + 0.077, top, z + 0.04, white)
-  f.box(l - 0.13, y - 0.073, z - 0.085, r + 0.13, y, z + 0.098, sash)
-  f.box(l - 0.095, top, z - 0.085, r + 0.095, top + 0.075, z + 0.046, white)
+  sashFrame(f, l - 0.077, y, r + 0.077, top, { stiles: [0.077, z - 0.085, z + 0.04, white] })
+  trimBands(f, l, r, [
+    [y - 0.073, y, 0.13, z - 0.085, z + 0.098, sash],
+    [top, top + 0.075, 0.095, z - 0.085, z + 0.046, white],
+  ])
   panel(f, l, mid - 0.025, r, mid + 0.026, z - 0.01, sash)
   if (!large) return
   for (let i = 1; i < 4; i++) {
@@ -72,8 +76,10 @@ function roof(f) {
     f.face(strip.map(([x, y, z]) => [x, y - 0.11, z]), cream)
     for (const x of [5.13, 18.77]) f.face([[x, y, -d], [x, h, -e], [x, h - 0.11, -e], [x, y - 0.11, -d]], white)
   }
-  f.box(5.13, 3.96, -0.21, 18.77, 4.16, 0.331, white)
-  f.box(5.09, 4.14, 0.21, 18.81, 4.23, 0.39, ridge)
+  trimBands(f, 5.13, 18.77, [
+    [3.96, 4.16, 0, -0.21, 0.331, white],
+    [4.14, 4.23, 0.04, 0.21, 0.39, ridge],
+  ])
   f.box(5.24, 7.916, -6.01, 18.69, 8.003, -5.83, ridge)
   for (const [x, d, h] of [[6, 5.6, 9.09], [17.97, 6.1, 9.22]]) {
     f.box(x - 0.29, 6.66, -d - 0.39, x + 0.29, h, -d + 0.39, brick)

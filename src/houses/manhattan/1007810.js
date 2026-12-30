@@ -2,6 +2,10 @@ import { TILE } from '../../geo.js'
 import { wallPlan } from '../../facades.js'
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { corniceBands } from '../../kit/cornice.js'
+import { rectReveal, sashFrame } from '../../kit/sash.js'
+import { trimBands } from '../../kit/trim.js'
+import { bars } from '../../kit/bars.js'
 
 const iron = 0x332f32, lintel = 0x554744, shade = 0x4a302b, ivory = 0xe4ded0
 const grade = -0.68
@@ -25,13 +29,8 @@ function frontWall(m, a, b, h, holes) {
       m.quad(brick(l, y), brick(r, y), brick(r, top), brick(l, top))
     }
   }
-  for (const [l, y, r, t] of holes) {
-    const corners = [[l, y], [r, y], [r, t], [l, t]]
-    for (let i = 0; i < 4; i++) {
-      const p = corners[i], q = corners[(i + 1) % 4]
-      f.face([[...p, 0], [...q, 0], [...q, -0.35], [...p, -0.35]], shade, 0, [1, 0.81, 0.52, 0.73][i])
-    }
-  }
+  for (const [l, y, r, t] of holes)
+    rectReveal(f, l, y, r, t, { to: -0.35, color: shade, light: [1, 0.81, 0.52, 0.73] })
   return f
 }
 
@@ -46,12 +45,16 @@ function windowBay(f, [l, y, r, h]) {
       box(l, (s + t) / 2, z, r, (s + t) / 2 + 0.025, z + 0.035, ivory)
     }
   }
-  for (const x of [l, r - 0.055]) box(x, y, -0.21, x + 0.055, h, -0.063, ivory)
-  for (const t of [y, mid, h - 0.058]) box(l, t, -0.21, r, t + 0.058, -0.085, ivory)
-  box(l - 0.075, y - 0.12, -0.23, r + 0.075, y, 0.115, lintel)
-  box(l - 0.065, h, -0.1, r + 0.065, h + 0.18, 0.092, lintel)
-  box(l - 0.104, h + 0.18, -0.01, r + 0.104, h + 0.24, 0.144, iron)
-  box(l - 0.153, h + 0.24, -0.02, r + 0.153, h + 0.31, 0.21, 0x69574e)
+  sashFrame(f, l, y, r, h, {
+    stiles: [0.055, -0.21, -0.063, ivory],
+    rails: [0.058, -0.21, -0.085, ivory], at: [y, mid, h - 0.058],
+  })
+  trimBands(f, l, r, [
+    [y - 0.12, y, 0.075, -0.23, 0.115, lintel],
+    [h, h + 0.18, 0.065, -0.1, 0.092, lintel],
+    [h + 0.18, h + 0.24, 0.104, -0.01, 0.144, iron],
+    [h + 0.24, h + 0.31, 0.153, -0.02, 0.21, 0x69574e],
+  ])
 }
 
 function entrance(f) {
@@ -112,7 +115,8 @@ function entrance(f) {
   }
 }
 
-function escapes({ box, face }) {
+function escapes(f) {
+  const { box, face } = f
   for (const [l, r, y] of [[0.5, 2.39, 5.62], [0.46, 4.51, 9.09], [2.77, 4.47, 12.09]]) {
     for (let i = 0; i < 9; i++) box(l, y - 0.054, 0.12 * i, r, y, 0.12 * i + 0.081, iron)
     box(l, y - 0.126, 1, r, y, 1.061, lintel)
@@ -121,10 +125,9 @@ function escapes({ box, face }) {
       for (const x of [l, r]) box(x - 0.02, y + t, 0, x + 0.02, y + t + 0.034, 1.045, iron)
     }
     const n = Math.ceil((r - l) / 0.129)
-    for (let i = 0; i <= n; i++) {
-      const x = l + (r - l) * i / n
-      box(x - 0.013, y, 1.01, x + 0.013, y + 0.942, 1.042, iron)
-    }
+    bars(f, { x: l, count: n + 1, span: r - l, divisions: n }, [
+      [0.013, y, y + 0.942, 1.01, 1.042, iron],
+    ])
     for (const x of [l, r]) {
       for (let i = 1; i < 8; i++) box(x - 0.012, y, i * 0.13, x + 0.012, y + 0.94, i * 0.13 + 0.024, iron)
       for (const s of [-0.026, 0.026]) face([[x + s, y - 0.77, 0], [x + s, y - 0.082, 1.024],
@@ -138,7 +141,8 @@ function escapes({ box, face }) {
   }
 }
 
-function roof({ face, box, length }, profile) {
+function roof(f, profile) {
+  const { face, length } = f
   // Carry depth breaks to the two skewed edges, then join the unequal rear endpoints.
   const wall = (a, b) => face([[a[0], -0.5, a[2]], [b[0], -0.5, b[2]], b, a], 0x925448)
   const sections = profile.map(([d, y]) => [
@@ -161,14 +165,16 @@ function roof({ face, box, length }, profile) {
       face([[s[0], 14.83, s[2]], [t[0], 14.83, t[2]], t, s], 0x786a64)
     }
   }
-  for (const [low, high, z, tint] of [[14.66, 14.75, 0.16, lintel], [14.75, 15.14, 0.09, 0x514b48],
-    [15.14, 15.32, 0.24, iron], [15.32, 15.48, 0.4, 0x655d55], [15.48, 15.7, 0.52, 0x484444]]) {
-    box(0, low, -0.03, length, high, z, tint)
-  }
-  for (let i = 0; i < 20; i++) {
-    const x = (i + 0.5) * length / 20
-    box(x - 0.066, 14.93, 0.07, x + 0.066, 15.35, 0.308, 0x6d6358)
-  }
+  corniceBands(f, 0, length, 14.66, [
+    [14.75, -0.03, 0.16, lintel],
+    [15.14, -0.03, 0.09, 0x514b48],
+    [15.32, -0.03, 0.24, iron],
+    [15.48, -0.03, 0.4, 0x655d55],
+    [15.7, -0.03, 0.52, 0x484444],
+  ])
+  bars(f, { x: 0, count: 20, span: length, first: 0.5 }, [
+    [0.066, 14.93, 15.35, 0.07, 0.308, 0x6d6358],
+  ])
 }
 
 export function draw(m, { ring: [a, b], fit }) {

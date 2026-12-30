@@ -5,6 +5,8 @@ import { archHead } from '../../kit/arches.js'
 import { panel } from '../../kit/panel.js'
 import { cappedSteps } from '../../kit/entrances.js'
 import { roofCap } from '../../kit/roofs.js'
+import { bars } from '../../kit/bars.js'
+import { trimBands } from '../../kit/trim.js'
 
 const brick = 0xd2b392, marble = 0xe8dfd3, pale = 0xfff7eb, joint = 0xb3a49a
 const mint = 0x74b4a3, green = 0x478577, light = 0x9dcec0, shade = 0x33564b
@@ -89,10 +91,7 @@ function portal(f) {
       panel(f, x-0.125, y, x+0.125, y+0.009, 0.067, joint)
   }
   box(axis-0.08, 4.04, 0.03, axis+0.08, 4.36, 0.18, joint)
-  for (let i = -2; i <= 2; i++) {
-    const x = axis + 0.034 * i
-    box(x-0.011, 4.06, 0.17, x+0.011, 4.36, 0.21, pale)
-  }
+  bars(f, { x: axis, count: 5, pitch: 0.034, first: -2 }, [[0.011, 4.06, 4.36, 0.17, 0.21, pale]])
   box(axis-0.123, 4.36, 0, axis+0.123, 4.43, 0.23, marble)
   fanlight(f)
   slab(1.01, landing, spring, -0.38, green)
@@ -107,15 +106,12 @@ function portal(f) {
   for (const t of [-1,1]) {
     const x = axis + 0.6 * t, side = axis + 0.797 * t
     panel(f, side-0.1, 1.415, side+0.1, 2.58, -0.36, glass, 9.375)
-    box(x-0.093, landing, -0.38, x+0.093, 2.68, -0.27, mint)
-    box(x-0.112, landing, -0.37, x+0.112, 0.595, -0.22, light)
-    box(x-0.118, 2.64, -0.37, x+0.118, 2.945, -0.205, mint)
-    for (const y of [2.65, 2.71, 2.95, 3.02])
-      box(x-0.16, y, -0.365, x+0.16, y+0.032, -0.17, light)
-    for (let i = -3; i <= 3; i++) {
-      const dx = x + 0.037 * i
-      box(dx-0.01, 2.91, -0.23, dx+0.01, 2.95, -0.18, shade)
-    }
+    trimBands(f, x, x, [
+      [landing, 2.68, 0.093, -0.38, -0.27, mint],
+      [landing, 0.595, 0.112, -0.37, -0.22, light], [2.64, 2.945, 0.118, -0.37, -0.205, mint],
+      ...[2.65, 2.71, 2.95, 3.02].map(y => [y, y + 0.032, 0.16, -0.365, -0.17, light]),
+    ])
+    bars(f, { x, count: 7, pitch: 0.037, first: -3 }, [[0.01, 2.91, 2.95, -0.23, -0.18, shade]])
     const p = (i, dy) => [axis + t*(0.025 + 0.045*i), 2.49 - 0.11*Math.sin(i*Math.PI/16)**2 + dy, -0.28]
     for (let i = 0; i < 8; i++) face([p(i,0), p(i+1,0), p(i+1,0.019), p(i,0.019)], green)
   }

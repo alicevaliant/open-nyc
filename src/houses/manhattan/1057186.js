@@ -1,6 +1,8 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
 import { TILE } from '../../geo.js'
+import { bars } from '../../kit/bars.js'
+import { trimBands } from '../../kit/trim.js'
 
 // x follows the chord of the three mapped bow faces, d increases into the lot.
 function shell({ face, box, length: w }, ring, { brow, rim, strip, cap }) {
@@ -111,15 +113,15 @@ function facet(f, opening, left) {
       box(l, b + 1.07, -0.145, r, b + 1.14, -0.05, iron)
     }
     panel(f, l, 6.1, r, 6.77, 0.021, joint)
-    for (let i = 0; i < 7; i++) {
-      const x = l + 0.13 + i * 0.26
-      box(x - 0.047, 6.085, 0, x + 0.047, 6.806, 0.093, stone)
-      box(x - 0.081, 6.22, 0.08, x + 0.081, 6.45, 0.127, pale)
-    }
+    bars(f, { x: l + 0.13, count: 7, pitch: 0.26 }, [
+      [0.047, 6.085, 6.806, 0, 0.093, stone], [0.081, 6.22, 6.45, 0.08, 0.127, pale],
+    ])
   } else panel(f, 0, 5.62, w, 13.38, 0, stone)
-  box(0, 13.38, -0.01, w, 14.22, 0.14, dark)
-  for (const [y, r] of [[13.38, 0.21], [13.91, 0.42], [14.12, 0.49]])
-    box(0, y, 0, w, y + 0.1, r, iron)
+  trimBands(f, 0, w, [
+    [13.38, 14.22, 0, -0.01, 0.14, dark],
+    [13.38, 13.38 + 0.1, 0, 0, 0.21, iron], [13.91, 13.91 + 0.1, 0, 0, 0.42, iron],
+    [14.12, 14.12 + 0.1, 0, 0, 0.49, iron],
+  ])
   const n = Math.round(w / 0.42)
   for (let j = 0; j < n; j++) {
     const x = (j + 0.5) * w / n
@@ -153,8 +155,5 @@ export function draw(batch, { ring, fit }) {
     panel(f, 0, y, w, y + 0.04, -0.571, 0x798992)
   }
   box(0, 15.15, -0.21, w, 15.22, -0.13, iron)
-  for (let i = 0; i <= 6; i++) {
-    const x = 0.05 + (w - 0.1) * i / 6
-    box(x - 0.028, 14.215, -0.2, x + 0.028, 15.21, -0.14, iron)
-  }
+  bars(f, { x: 0.05, count: 7, span: w - 0.1, divisions: 6 }, [[0.028, 14.215, 15.21, -0.2, -0.14, iron]])
 }

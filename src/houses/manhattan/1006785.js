@@ -2,6 +2,8 @@ import { TILE } from '../../geo.js'
 import { wallPlan } from '../../facades.js'
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { corniceBands } from '../../kit/cornice.js'
+import { rectReveal, sashFrame } from '../../kit/sash.js'
 
 const iron = 0x302d35, sill = 0xa47463, stone = 0xb6907e, cream = 0xe7e5df
 const green = 0x86a9a0, shutter = 0x445d57, shade = 0x57342f
@@ -26,19 +28,14 @@ function frontWall(m, a, b, h, holes) {
       m.quad(brick(l, y), brick(r, y), brick(r, top), brick(l, top))
     }
   }
-  for (const [l, y, r, t] of holes) {
-    const corners = [[l, y], [r, y], [r, t], [l, t]]
-    for (let i = 0; i < 4; i++) {
-      const p = corners[i], q = corners[(i + 1) % 4]
-      f.face([[...p, 0], [...q, 0], [...q, -0.35], [...p, -0.35]], shade, 0, [1, 0.81, 0.52, 0.73][i])
-    }
-  }
+  for (const [l, y, r, t] of holes)
+    rectReveal(f, l, y, r, t, { to: -0.35, color: shade, light: [1, 0.81, 0.52, 0.73] })
   return f
 }
 
 function sash(f, [l, y, r, h], rows) {
   const { box, face } = f, mid = (y + h) / 2
-  for (const x of [l, r - 0.065]) box(x, y, -0.23, x + 0.065, h, -0.053, cream)
+  sashFrame(f, l, y, r, h, { stiles: [0.065, -0.23, -0.053, cream] })
   for (const [low, high, z] of [[y, mid, -0.17], [mid, h, -0.198]]) {
     panel(f, l + 0.054, low, r - 0.054, high, z, rows === 2 ? 0x748499 : 0x536478, 9.375)
     for (const x of [l + (r - l) / 3, r - (r - l) / 3]) {
@@ -49,7 +46,9 @@ function sash(f, [l, y, r, h], rows) {
       box(l + 0.06, t - 0.011, z - 0.005, r - 0.06, t + 0.011, z + 0.024, cream)
     }
   }
-  for (const t of [y, mid - 0.028, h - 0.056]) box(l + 0.06, t, -0.21, r - 0.06, t + 0.056, -0.094, cream)
+  sashFrame(f, l, y, r, h, {
+    rails: [0.056, -0.21, -0.094, cream], at: [y, mid - 0.028, h - 0.056], inset: 0.06,
+  })
   box(l - 0.078, y - 0.11, -0.22, r + 0.078, y, 0.103, sill)
   box(l - 0.05, y - 0.146, -0.02, r + 0.05, y - 0.11, 0.066, shade)
   const trap = (z) => [[l, h, z], [r, h, z], [r + 0.082, h + 0.21, z], [l - 0.082, h + 0.21, z]]
@@ -182,8 +181,12 @@ function shell(f, fit) {
   for (let i = 1; i <= 3; i++) wall(wing[i], wing[(i + 1) % 4])
   box(1.98, 12.31, -15.41, 5.89, 14.56, -11.28, 0x736c6a, 5)
   for (const x of [2.96, 6.08]) dormer(f, x)
-  for (const [y, h, z, col] of [[12.02, 12.08, 0.16, 0x908a82], [12.08, 12.34, 0.104, cream],
-    [12.34, 12.44, 0.31, 0xb4b4b9], [12.44, 12.56, 0.382, cream]]) box(0, y, -0.23, length, h, z, col)
+  corniceBands(f, 0, length, 12.02, [
+    [12.08, -0.23, 0.16, 0x908a82],
+    [12.34, -0.23, 0.104, cream],
+    [12.44, -0.23, 0.31, 0xb4b4b9],
+    [12.56, -0.23, 0.382, cream],
+  ])
 }
 
 export function draw(m, { ring: [a, b], fit }) {

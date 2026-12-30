@@ -1,6 +1,9 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
 import { corniceBands } from '../../kit/cornice.js'
+import { rectReveal, sashFrame } from '../../kit/sash.js'
+import { trimBands } from '../../kit/trim.js'
+import { bars } from '../../kit/bars.js'
 import { wallPlan } from '../../facades.js'
 import { TILE } from '../../geo.js'
 
@@ -30,12 +33,8 @@ function wall(m, [a, b], w, holes, cap) {
   }
 }
 
-function reveal({ face }, [l, y, r, h], depth, color) {
-  const corners = [[l, y], [r, y], [r, h], [l, h]]
-  corners.forEach((a, i) => {
-    const b = corners[(i + 1) % 4]
-    face([[...a, 0], [...b, 0], [...b, depth], [...a, depth]], color, 0, [1, 0.8, 0.52, 0.69][i])
-  })
+function reveal(f, [l, y, r, h], depth, color) {
+  rectReveal(f, l, y, r, h, { to: depth, color, light: [1, 0.8, 0.52, 0.69] })
 }
 
 function shutter(f, x, y, h, tiers) {
@@ -61,26 +60,29 @@ function sash(f, hole, index) {
   const middle = (y + h) / 2
   panel(f, l, middle, r, h, -0.245, upper ? 0x52627a : 0x343445, 9.375)
   panel(f, l, y, r, middle, -0.245, index <= 1 ? 0xd9cfbf : 0x38465a, index <= 1 ? 0 : 9.375)
-  for (const x of [l, r - 0.061]) box(x, y, -0.245, x + 0.061, h, -0.09, ivory)
-  for (const a of [y, middle - 0.031, h - 0.062]) box(l, a, -0.235, r, a + 0.062, -0.105, ivory)
+  sashFrame(f, l, y, r, h, {
+    stiles: [0.061, -0.245, -0.09, ivory],
+    rails: [0.062, -0.235, -0.105, ivory], at: [y, middle - 0.031, h - 0.062],
+  })
   for (const a of [1 / 3, 2 / 3]) {
     const x = l + (r - l) * a
     box(x - 0.013, y, -0.24, x + 0.013, h, -0.149, ivory)
   }
   if (base) {
-    for (let j = 0; j < 10; j++) {
-      const x = l + (r - l) * (j + 0.5) / 10
-      box(x - 0.02, y, -0.06, x + 0.02, h, 0.025, iron)
-    }
+    bars(f, { x: l, count: 10, span: r - l, first: 0.5 }, [
+      [0.02, y, h, -0.06, 0.025, iron],
+    ])
     box(l, y + 0.12, 0, r, y + 0.182, 0.061, iron)
     return
   }
   for (const a of [(y + middle) / 2, (middle + h) / 2])
     box(l, a - 0.013, -0.23, r, a + 0.013, -0.16, ivory)
   for (const x of [l - 0.526, r + 0.02]) shutter(f, x, y, h, upper ? 2 : 3)
-  box(l - 0.074, y - 0.105, -0.06, r + 0.074, y, 0.152, trim)
-  box(l - 0.073, h, -0.03, r + 0.073, h + 0.193, 0.102, stone)
-  box(l - 0.119, h + 0.193, 0, r + 0.119, h + 0.254, 0.167, trim)
+  trimBands(f, l, r, [
+    [y - 0.105, y, 0.074, -0.06, 0.152, trim],
+    [h, h + 0.193, 0.073, -0.03, 0.102, stone],
+    [h + 0.193, h + 0.254, 0.119, 0, 0.167, trim],
+  ])
 }
 
 function entrance(f, [l, y, r, h]) {
@@ -189,10 +191,9 @@ function cornice(f, h) {
     if (i === 3) continue
     box(x + 0.19, h - 1.05, 0.13, x + spacing - 0.19, h - 0.76, 0.154, iron)
     box(x + 0.24, h - 1, 0.154, x + spacing - 0.24, h - 0.81, 0.181, 0x675248)
-    for (let j = 1; j < 4; j++) {
-      const a = x + spacing * j / 4
-      box(a - 0.076, h - 0.58, 0.13, a + 0.076, h - 0.35, 0.402, 0x715c4f)
-    }
+    bars(f, { x, count: 3, span: spacing, divisions: 4, first: 1 }, [
+      [0.076, h - 0.58, h - 0.35, 0.13, 0.402, 0x715c4f],
+    ])
   }
 }
 

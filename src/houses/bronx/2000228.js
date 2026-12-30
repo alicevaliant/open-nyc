@@ -2,6 +2,8 @@ import earcut from 'earcut'
 import { TILE } from '../../geo.js'
 import { lettering } from '../../lettering.js'
 import { rowFrame } from '../../row-frame.js'
+import { bars } from '../../kit/bars.js'
+import { corniceBands } from '../../kit/cornice.js'
 
 const brick = 0xd1a479,
   fired = 0xb3815a,
@@ -128,11 +130,11 @@ function sash(f, { l, r, sill, head, z }, high, low, lit = false, blind = false)
   }
 }
 
-function grille({ box }, l, r, y, h, n) {
-  for (let i = 0; i <= n; i++) {
-    const x = l + (r - l) * i / n
-    box(x - 0.012, y, -0.066, x + 0.012, h, -0.037, iron)
-  }
+function grille(f, l, r, y, h, n) {
+  const { box } = f
+  bars(f, { x: l, count: n + 1, span: r - l, divisions: n }, [
+    [0.012, y, h, -0.066, -0.037, iron],
+  ])
   for (const v of [y + 0.045, (y + h) / 2, h - 0.106]) {
     box(l - 0.02, v, -0.04, r + 0.02, v + 0.035, -0.015, enamel)
   }
@@ -196,10 +198,12 @@ function upperTrim(f) {
       archBand(f, hood(0.671), hood(0.751), 0, 0.15, [fired])
     } else box(b.l - 0.1, b.head, 0, b.r + 0.1, b.head + 0.217, 0.088, red)
   }
-  for (const [y, h, z, color] of [
-    [6.414, 6.471, 0.06, fired], [6.471, 6.534, 0.115, 0x764838], [6.534, 6.68, 0.144, red],
-    [9.857, 9.975, 0.06, 0xac5755],
-  ]) box(0.008, y, -0.008, w - 0.001, h, z, color)
+  corniceBands(f, 0.008, w - 0.001, 6.414, [
+    [6.471, -0.008, 0.06, fired],
+    [6.534, -0.008, 0.115, 0x764838],
+    [6.68, -0.008, 0.144, red],
+  ])
+  box(0.008, 9.857, -0.008, w - 0.001, 9.975, 0.06, 0xac5755)
   for (const tier of [middle, upper]) {
     const h = tier[0].head
     for (let i = 0; i <= 3; i++) {
@@ -396,17 +400,21 @@ function corbelTable(f, count, paint) {
     }
     box(Math.max(0.011, x - 0.11 * pitch), 12.993, 0, Math.min(w, x + 0.11 * pitch), 13.498, 0.162, paint)
   }
-  box(0.011, 13.498, 0, w, 13.568, 0.17, 0x553926)
-  box(0.011, 13.568, 0, w, 13.698, 0.226, sand)
-  box(0.011, 13.698, 0, w, 14.007, 0.122, 0x654533)
+  corniceBands(f, 0.011, w, 13.498, [
+    [13.568, 0, 0.17, 0x553926],
+    [13.698, 0, 0.226, sand],
+    [14.007, 0, 0.122, 0x654533],
+  ])
   for (let j = 0; j < 3; j++) {
     const y = 13.698 + j * 0.103, b = (w - 0.011) / 48
     for (let i = j % 2; i < 48; i += 2) {
       box(i * b + 0.011, y, 0.112, (i + 1) * b + 0.011, y + 0.103, 0.197, j === 1 ? brick : sand)
     }
   }
-  box(0.011, 14.007, 0, w, 14.068, 0.177, fired)
-  box(0.011, 14.068, 0, w, 14.175, 0.212, brick)
+  corniceBands(f, 0.011, w, 14.007, [
+    [14.068, 0, 0.177, fired],
+    [14.175, 0, 0.212, brick],
+  ])
 }
 
 function roof(f, ring, { plane, crest }) {

@@ -1,5 +1,6 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { trimBands } from '../../kit/trim.js'
 import { lettering } from '../../lettering.js'
 
 // Valentine–Varian House. The west wall faces Bainbridge Avenue. The
@@ -51,8 +52,10 @@ function sash(f, x, y, top, upper) {
   panel(f, l, y, r, top, -0.121, 0x334353, upper ? 9.375 : 9.25)
   for (const t of [(mid + y) / 2, (mid + top) / 2]) panel(f, l, t - 0.014, r, t + 0.014, -0.088, ivory)
   box(l, mid - 0.03, -0.116, r, mid + 0.03, -0.041, ivory)
-  box(l - 0.049, y - 0.081, -0.161, r + 0.049, y, 0.131, ivory)
-  box(l - 0.039, top, -0.164, r + 0.039, top + 0.079, 0.076, putty)
+  trimBands(f, l, r, [
+    [y - 0.081, y, 0.049, -0.161, 0.131, ivory],
+    [top, top + 0.079, 0.039, -0.164, 0.076, putty],
+  ])
 }
 
 function entry(f) {
@@ -121,8 +124,10 @@ function west(f) {
     }
     stone(f, l, upper ? 3.17 : -0.53, w, upper ? 5.83 : 3.17)
   }
-  box(-0.033, 5.533, -0.12, w + 0.033, 5.798, 0.101, putty)
-  box(-0.074, 5.741, -0.108, w + 0.074, 5.815, 0.211, ivory)
+  trimBands(f, 0, w, [
+    [5.533, 5.798, 0.033, -0.12, 0.101, putty],
+    [5.741, 5.815, 0.074, -0.108, 0.211, ivory],
+  ])
   f.face([[0, 5.79, 0], [w, 5.79, 0], [w, 6.026, 0], [0, 5.885, 0]], putty)
   box(0.39, -0.16, 0.054, 0.491, 5.779, 0.155, putty)
 }

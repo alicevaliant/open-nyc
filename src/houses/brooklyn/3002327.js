@@ -1,6 +1,10 @@
 import { TILE } from '../../geo.js'
 import { lettering } from '../../lettering.js'
 import { rowFrame } from '../../row-frame.js'
+import { bars } from '../../kit/bars.js'
+import { corniceBands } from '../../kit/cornice.js'
+import { sashFrame } from '../../kit/sash.js'
+import { trimBands } from '../../kit/trim.js'
 
 const brick = 0xa75250,
   black = 0x24242c,
@@ -96,8 +100,10 @@ function sash(f, [l, y, r, h]) {
   box(l - 0.12, h, -0.19, r + 0.12, h + 0.245, 0.086, iron)
   box(l - 0.07, y - 0.12, -0.19, r + 0.07, y, 0.125, iron)
   box(l - 0.04, y - 0.15, -0.03, r + 0.04, y - 0.12, 0.079, black)
-  for (const x of [l, r - 0.068]) box(x, y, -0.19, x + 0.068, h, -0.055, iron)
-  for (const s of [y, h - 0.09]) box(l, s, -0.184, r, s + 0.09, -0.07, black)
+  sashFrame(f, l, y, r, h, {
+    stiles: [0.068, -0.19, -0.055, iron],
+    rails: [0.09, -0.184, -0.07, black], at: [y, h - 0.09],
+  })
   const mid = (y + h) / 2
   for (const upper of [true, false]) {
     const z = upper ? -0.14 : -0.18
@@ -114,20 +120,17 @@ function sash(f, [l, y, r, h]) {
 }
 
 function cornice(f, h) {
-  const { box, length: w } = f
+  const w = f.length
   plane(f, 0.38, 11.36, w - 0.38, 11.4, 0.014, 0x7d3431)
-  box(0.38, 11.4, -0.02, w - 0.38, 11.8, 0.066, 0xb05a54)
-  box(0.22, 11.78, -0.02, w - 0.22, 11.86, 0.135, black)
-  box(0.15, 11.86, -0.04, w - 0.15, 12.04, 0.105, black)
-  const pitch = (w - 0.34) / 51
-  for (let i = 0; i < 51; i++) {
-    const x = 0.17 + (i + 0.5) * pitch
-    box(x - 0.037, 11.88, 0.092, x + 0.037, 12.04, 0.228, edge)
-  }
-  box(0.08, 12.04, -0.12, w - 0.08, 12.12, 0.27, iron)
-  box(0.04, 12.12, -0.17, w - 0.04, 12.23, 0.315, black)
-  box(0.014, 12.23, -0.19, w, h - 0.09, 0.365, iron)
-  box(0.014, h - 0.09, -0.19, w, h, 0.425, edge)
+  trimBands(f, 0, w, [
+    [11.4, 11.8, -0.38, -0.02, 0.066, 0xb05a54], [11.78, 11.86, -0.22, -0.02, 0.135, black],
+    [11.86, 12.04, -0.15, -0.04, 0.105, black],
+  ])
+  bars(f, { x: 0.17, count: 51, pitch: (w - 0.34) / 51, first: 0.5 }, [[0.037, 11.88, 12.04, 0.092, 0.228, edge]])
+  trimBands(f, 0, w, [
+    [12.04, 12.12, -0.08, -0.12, 0.27, iron], [12.12, 12.23, -0.04, -0.17, 0.315, black],
+  ])
+  corniceBands(f, 0.014, w, 12.23, [[h - 0.09, -0.19, 0.365, iron], [h, -0.19, 0.425, edge]])
 }
 
 // The door detail shows paired leaves, not a single dark slab. Cut the

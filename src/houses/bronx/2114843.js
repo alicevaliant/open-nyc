@@ -1,5 +1,8 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { bars } from '../../kit/bars.js'
+import { sashFrame } from '../../kit/sash.js'
+import { trimBands } from '../../kit/trim.js'
 
 const slate = 0x404246, lead = 0x3d4041, pale = 0xf1ebdd, cream = 0xd9d5c6
 const brick = 0x925c43, mortar = 0xb19c83, shadow = 0x483c31, glass = 0x31414c
@@ -60,9 +63,11 @@ function sash(f, x, b, w, h, z, shade, dormer = false) {
   const { box, face } = f, l = x - w / 2, r = x + w / 2, t = b + h
   const a = dormer ? 0.134 : 0.117, n = dormer ? 3 : 4, rows = dormer ? 4 : 6
   panel(f, l, b, r, t, z - 0.145, shade, shade === glass ? 9.375 : 0)
-  for (const e of [l, r - a]) box(e, b, z - 0.15, e + a, t, z + 0.036, pale)
-  box(l - 0.045, b, z - 0.15, r + 0.045, b + 0.115, z + 0.1, pale)
-  box(l, t - 0.114, z - 0.15, r, t, z + 0.04, pale)
+  sashFrame(f, l, b, r, t, { stiles: [a, z - 0.15, z + 0.036, pale] })
+  trimBands(f, l, r, [
+    [b, b + 0.115, 0.045, z - 0.15, z + 0.1, pale],
+    [t - 0.114, t, 0, z - 0.15, z + 0.04, pale],
+  ])
   for (let i = 1; i < n; i++) {
     const u = l + a + i * (w - 2 * a) / n
     panel(f, u - 0.019, b + 0.114, u + 0.019, t - 0.111, z - 0.108, pale)
@@ -92,7 +97,7 @@ function cellar(f, x) {
   panel(f, x - 0.34, -0.36, x + 0.34, 0.586, -0.142, shadow)
   for (const e of [x - 0.34, x + 0.278]) box(e, -0.36, -0.15, e + 0.062, 0.59, 0.032, pale)
   box(x - 0.34, 0.524, -0.15, x + 0.34, 0.59, 0.034, pale)
-  for (let i = -2; i <= 2; i++) box(x + 0.11 * i - 0.015, -0.232, -0.055, x + 0.11 * i + 0.015, 0.54, 0.001, cream)
+  bars(f, { x, count: 5, pitch: 0.11, first: -2 }, [[0.015, -0.232, 0.54, -0.055, 0.001, cream]])
   const p = (i, r) => [x + (0.34 + r) * Math.sin(i), 0.586 + (0.151 + r) * Math.cos(i), 0.026]
   for (let i = -6; i < 6; i++) {
     const a = i * Math.PI / 12, b = a + Math.PI / 12
@@ -128,7 +133,7 @@ function portico(f) {
   box(x - 0.038, 2.76, -0.024, x + 0.038, 3.064, 0.088, lead)
   box(x - 0.923, 3.41, -0.153, x + 0.923, 3.692, 0.158, cream)
   panel(f, x - 0.857, 3.692, x + 0.857, 3.979, -0.095, glass, 9.375)
-  for (let i = -2; i <= 2; i++) box(x + i * 0.339 - 0.023, 3.68, -0.1, x + i * 0.339 + 0.023, 3.996, -0.04, cream)
+  bars(f, { x, count: 5, pitch: 0.339, first: -2 }, [[0.023, 3.68, 3.996, -0.1, -0.04, cream]])
   box(x - 0.94, 3.979, -0.15, x + 0.94, 4.125, 0.162, pale)
   box(x - 1.494, -0.51, -0.185, x + 1.494, 0.915, 1.658, cream)
   box(x - 1.54, 0.914, 0, x + 1.54, 0.98, 1.672, 0x726457)
@@ -201,10 +206,12 @@ function front(f) {
   portico(f)
   box(16.245, 2.376, -0.013, 16.87, 2.924, 0.09, lead)
   panel(f, 16.29, 2.42, 16.822, 2.882, 0.104, 0x373229)
-  box(-0.12, 7.979, -0.233, length + 0.12, 8.092, 0.133, pale)
-  box(-0.08, 8.092, -0.233, length + 0.08, 8.491, 0.065, cream)
-  box(-0.245, 8.46, -0.238, length + 0.245, 8.548, 0.231, pale)
-  for (let i = 0; i < 34; i++) box(0.157 + i * 0.504, 8.357, 0.057, 0.284 + i * 0.504, 8.46, 0.194, pale)
+  trimBands(f, 0, length, [
+    [7.979, 8.092, 0.12, -0.233, 0.133, pale],
+    [8.092, 8.491, 0.08, -0.233, 0.065, cream],
+    [8.46, 8.548, 0.245, -0.238, 0.231, pale],
+  ])
+  bars(f, { x: 0.2205, count: 34, pitch: 0.504 }, [[0.0635, 8.357, 8.46, 0.057, 0.194, pale]])
   for (const e of [-0.043, length - 0.07]) box(e, -0.1, -0.024, e + 0.114, 8.43, 0.136, 0x766f61)
   for (const [x, base] of [[3.58, 8.746], [8.39, 8.738], [13.342, 8.706]]) dormer(f, x, base)
 }

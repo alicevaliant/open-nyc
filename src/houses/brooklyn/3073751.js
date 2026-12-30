@@ -1,6 +1,8 @@
 import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { dividedLight } from '../../kit/windows.js'
+import { trimBands } from '../../kit/trim.js'
 import { lettering } from '../../lettering.js'
 
 // DeKalb Library. Local z projects into the garden; d in the survey points inward.
@@ -9,11 +11,13 @@ const joint = 0xa19484, iron = 0x292732, pane = 0x89999e
 
 function crown(f, l, r, z, center) {
   const { box } = f
-  for (const [y, h, out, color] of [
-    [7.65, 7.89, 0.09, stone], [7.89, 7.95, 0.15, cap], [8.3, 8.39, 0.13, joint],
-    [8.39, 8.48, 0.18, stone], [8.63, 8.74, 0.32, joint], [8.74, 8.86, 0.5, stone],
-    [8.86, 8.98, 0.62, cap], [8.98, 9.17, 0.37, stone],
-  ]) box(l, y, z - 0.45, r, h, z + out, color)
+  const back = z - 0.45
+  trimBands(f, l, r, [
+    [7.65, 7.89, 0, back, z + 0.09, stone], [7.89, 7.95, 0, back, z + 0.15, cap],
+    [8.3, 8.39, 0, back, z + 0.13, joint], [8.39, 8.48, 0, back, z + 0.18, stone],
+    [8.63, 8.74, 0, back, z + 0.32, joint], [8.74, 8.86, 0, back, z + 0.5, stone],
+    [8.86, 8.98, 0, back, z + 0.62, cap], [8.98, 9.17, 0, back, z + 0.37, stone],
+  ])
   for (let x = l + 0.21; x < r - 0.1; x += 0.486) {
     box(x - 0.084, 8.43, z, x + 0.084, 8.67, z + 0.43, stone)
   }
@@ -57,11 +61,10 @@ function bay(f, l, r, z, cx, entry = false) {
   }
   for (const x of [a - 0.72, b]) box(x, 6.8, z - 0.13, x + 0.72, 7.66, z + 0.105, stone)
   box(a - 0.12, low - 0.14, z - 0.22, b + 0.12, low, z + 0.14, cap)
-  panel(f, a, low, b, 6.8, z - 0.183, pane, 9.375)
-  for (let i = -3; i <= 3; i++) {
-    const x = cx + i * w / 3, t = Math.abs(i) > 1 ? 0.054 : 0.017
-    panel(f, x - t, low, x + t, 6.8, z - 0.14, iron)
-  }
+  dividedLight(f, a, low, b, 6.8, z - 0.183, pane, {
+    trim: iron, width: 2 * w,
+    bars: [{ columns: 6, z: z - 0.14, half: i => Math.abs(i - 3) > 1 ? 0.054 : 0.017 }],
+  })
   for (const y of [low, 3.76, 4.38, 5.01, 5.88, 6.72]) {
     panel(f, a, y, b, y + (y > 5.8 ? 0.087 : 0.029), z - 0.113, iron)
   }

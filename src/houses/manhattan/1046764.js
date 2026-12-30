@@ -6,6 +6,7 @@ import { corniceBands } from '../../kit/cornice.js'
 import { dividedLight } from '../../kit/windows.js'
 import { archHead } from '../../kit/arches.js'
 import { panel } from '../../kit/panel.js'
+import { bars } from '../../kit/bars.js'
 
 const brick = 0xb66c50, stone = 0x907767, sill = 0xad9481, shade = 0x5c493f
 const iron = 0x342f31, glass = 0x526169, slate = 0x484745
@@ -60,10 +61,7 @@ export function draw(m, { ring, fit }) {
     box((l + r) / 2 - 0.09, top + 0.15, 0, (l + r) / 2 + 0.09, top + 0.34, 0.2, stone)
     box(l, 4.77, 0.08, r, 4.88, 0.14, shade)
     for (const z of [3.01, 3.87, 4.12]) box(l - 0.05, z, 0.2, r + 0.05, z + 0.035, 0.25, iron)
-    for (let i = 0; i <= 8; i++) {
-      const x = l + (r - l) * i / 8
-      box(x - 0.013, 3, 0.21, x + 0.013, 4.22, 0.24, iron)
-    }
+    bars(f, { x: l, count: 9, span: r - l, divisions: 8 }, [[0.013, 3, 4.22, 0.21, 0.24, iron]])
   }
   oriel(f)
   for (const [l,y,r,t] of fit.pairs[1]) sash(f,l,y,r,t,2)
@@ -71,10 +69,7 @@ export function draw(m, { ring, fit }) {
     [13.78, 0, 0.26, stone], [13.88, 0, 0.32, iron], [14.24, 0, 0.14, shade],
     [14.37, 0, 0.54, iron], [14.47, 0, 0.45, slate], [14.55, 0, 0.55, iron],
   ])
-  for (let i = 0; i < 10; i++) {
-    const x = 7.85 + 0.365 * i
-    box(x, 13.87, 0.14, x + 0.16, 14.24, 0.42, slate)
-  }
+  bars(f, { x: 7.85 + 0.08, count: 10, pitch: 0.365 }, [[0.08, 13.87, 14.24, 0.14, 0.42, slate]])
   for (const [l,y,r,t] of fit.pairs[2]) sash(f,l,y,r,t,2)
   corniceBands(f, start, length, 16.44, [[16.71,0,0.24,stone], [16.92,0,0.36,slate], [17.11,0,0.43,iron]])
   panel(f, start, 17.11, length, h, 0.02, slate)

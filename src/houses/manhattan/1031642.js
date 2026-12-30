@@ -1,5 +1,6 @@
 import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
+import { sashFrame } from '../../kit/sash.js'
 
 const common = 0xb7997c, buff = 0xd6b48a, limestone = 0xeadbc2, trim = 0xffedd0,
   shade = 0xad9277, dark = 0x54413a, iron = 0x483f3b
@@ -40,15 +41,18 @@ function shell({ face, box, length }, { ring, fit }) {
   }
 }
 
-function pane({ face, box }, x, y, top, half, floor) {
+function pane(f, x, y, top, half, floor) {
+  const { face, box } = f
   const l = x - half, r = x + half, wide = half > 1
   const panel = (a, b, u, v, z, color, kind = 0) =>
     face([[a,b,z], [u,b,z], [u,v,z], [a,v,z]], color, kind)
   for (const p of [l, r]) face([[p,y,0], [p,y,-0.23], [p,top,-0.23], [p,top,0]], shade)
   face([[l,top,0], [r,top,0], [r,top,-0.23], [l,top,-0.23]], shade)
   panel(l, y, r, top, -0.23, floor < 2 ? 0x4b4b4c : 0x525862, 9.375)
-  for (const p of [l, r - 0.09]) panel(p, y, p + 0.09, top, -0.19, dark)
-  for (const p of [y, (y + top) / 2, top - 0.08]) panel(l, p, r, p + 0.08, -0.18, dark)
+  sashFrame(f, l, y, r, top, {
+    stiles: [0.09, -0.19, dark],
+    rails: [0.08, -0.18, dark], at: [y, (y + top) / 2, top - 0.08],
+  })
   if (wide) for (const p of [x - 0.74, x + 0.74])
     box(p - 0.085, y, -0.23, p + 0.085, top, -0.05, limestone)
   box(l - 0.2, y - 0.13, -0.25, r + 0.2, y, 0.23, trim)

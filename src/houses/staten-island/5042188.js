@@ -1,4 +1,6 @@
 import { rowFrame } from '../../row-frame.js'
+import { sashFrame } from '../../kit/sash.js'
+import { trimBands } from '../../kit/trim.js'
 
 // Alice Austen House. Plan is [x, d] from the left end of the harbor porch,
 // d positive inland. Wall details use distance along the wall and outward relief.
@@ -94,9 +96,13 @@ function sash(f, l, y, r, h, type) {
       i === 0 ? trim : shadow,
     )
   }
-  for (const a of [l - 0.068, r]) box(a, y - 0.036, -0.01, a + 0.068, h + 0.036, 0.046, trim)
-  box(l - 0.092, h, -0.011, r + 0.092, h + 0.078, 0.063, trim)
-  box(l - 0.09, y - 0.06, -0.02, r + 0.09, y, 0.105, door ? 0xb7aea0 : trim)
+  sashFrame(f, l - 0.068, y - 0.036, r + 0.068, h + 0.036, {
+    stiles: [0.068, -0.01, 0.046, trim],
+  })
+  trimBands(f, l, r, [
+    [h, h + 0.078, 0.092, -0.011, 0.063, trim],
+    [y - 0.06, y, 0.09, -0.02, 0.105, door ? 0xb7aea0 : trim],
+  ])
   const bottom = door ? y + 0.57 : y
   if (door) {
     rect(l, y, r, h, z - 0.01, 0xd4cfc0)
@@ -492,10 +498,12 @@ function bay(face) {
     const f = frame(face, path[i], path[i + 1]),
       w = f.width
     wall(f, -0.37, 2.86, [[w / 2, w - (i === 1 ? 0.34 : 0.59), 0.36, 2.65, 'bay']], false)
-    f.box(-0.015, 0.115, -0.01, w + 0.015, 0.237, 0.087, shadow)
-    f.box(-0.026, 0.21, -0.014, w + 0.026, 0.305, 0.104, trim)
-    f.box(-0.065, 2.838, -0.028, w + 0.065, 2.949, 0.166, clap)
-    f.box(-0.077, 2.944, -0.036, w + 0.077, 2.994, 0.199, trim)
+    trimBands(f, 0, w, [
+      [0.115, 0.237, 0.015, -0.01, 0.087, shadow],
+      [0.21, 0.305, 0.026, -0.014, 0.104, trim],
+      [2.838, 2.949, 0.065, -0.028, 0.166, clap],
+      [2.944, 2.994, 0.077, -0.036, 0.199, trim],
+    ])
     for (const x of [0.064, w - 0.113]) {
       f.box(x, 2.66, -0.02, x + 0.048, 2.845, 0.092, trim)
       f.box(x - 0.019, 2.769, 0, x + 0.064, 2.84, 0.149, trim)

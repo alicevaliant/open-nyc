@@ -1,6 +1,9 @@
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
+import { bars } from '../../kit/bars.js'
 import { panel } from '../../kit/panel.js'
+import { sashFrame } from '../../kit/sash.js'
+import { trimBands } from '../../kit/trim.js'
 
 // 159 Willow. The third tier has shorter sash, not dormers. Heights
 // are relative to the sidewalk; +z projects from the wall toward Willow.
@@ -67,8 +70,10 @@ function lintel(f, l, h, r) {
 function sash(f, [l, y, r, h, depth], warm) {
   const z = -depth, mid = (y + h) / 2
   panel(f, l, y, r, h, z, warm ? 0x9b8975 : y > 9 ? 0x6987a0 : 0x596874, warm ? 9.25 : 9.375)
-  for (const a of [l, r - 0.061]) f.box(a, y, z - 0.01, a + 0.061, h, z + 0.082, iron)
-  for (const a of [y, h - 0.059]) panel(f, l, a, r, a + 0.059, z + 0.085, iron)
+  sashFrame(f, l, y, r, h, {
+    stiles: [0.061, z - 0.01, z + 0.082, iron],
+    rails: [0.059, z + 0.085, iron], at: [y, h - 0.059],
+  })
   for (const b of [y, mid]) {
     const d = z + (b === y ? 0.052 : 0.026), center = b + (h - y) / 4
     for (const i of [1, 2]) {
@@ -240,15 +245,12 @@ function frontage(f, { cornice }) {
   }
   // The roof rolls down behind the tall dark fascia, not to the lip.
   box(0.009, 11.9, -0.18, w, cornice, 0.094, iron)
-  for (const [y, h, z, color] of [
-    [11.90, 11.965, 0.154, glint], [12.205, 12.238, 0.138, glint],
-    [12.405, 12.478, 0.271, glint], [12.478, 12.619, 0.325, iron],
-    [12.619, cornice, 0.413, 0x443e42],
-  ]) box(0.006, y, 0.085, w - 0.006, h, z, color)
-  for (let i = 0; i < 52; i++) {
-    const x = w * (i + 0.5) / 52
-    box(x - 0.04, 12.234, 0.087, x + 0.04, 12.405, 0.206, 0x484245)
-  }
+  trimBands(f, 0.006, w - 0.006, [
+    [11.90, 11.965, 0, 0.085, 0.154, glint], [12.205, 12.238, 0, 0.085, 0.138, glint],
+    [12.405, 12.478, 0, 0.085, 0.271, glint], [12.478, 12.619, 0, 0.085, 0.325, iron],
+    [12.619, cornice, 0, 0.085, 0.413, 0x443e42],
+  ])
+  bars(f, { x: 0, count: 52, span: w, first: 0.5 }, [[0.04, 12.234, 12.405, 0.087, 0.206, 0x484245]])
   stoop(f)
   planting(f)
 }

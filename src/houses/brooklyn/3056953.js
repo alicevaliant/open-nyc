@@ -2,6 +2,7 @@ import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
 import { frontPlan } from '../../kit/plan.js'
 import { panel } from '../../kit/panel.js'
+import { trimBands } from '../../kit/trim.js'
 
 // Putnam Avenue: all lengths from the left street corner. The ground
 // entrance is set back behind the turret, not at the tip of the map ring.
@@ -189,8 +190,10 @@ function gables(f) {
   const { box, face } = f
   for (const x of [2.42, 4.28]) {
     sash(f, x, 13.82, 1.04, 1.88, 0.02, false)
-    box(x - 0.74, 15.67, -0.02, x + 0.74, 16.61, 0.097, stone)
-    box(x - 0.81, 16.54, 0.02, x + 0.81, 16.75, 0.173, reveal)
+    trimBands(f, x, x, [
+      [15.67, 16.61, 0.74, -0.02, 0.097, stone],
+      [16.54, 16.75, 0.81, 0.02, 0.173, reveal],
+    ])
   }
   face([[1.55, 17.07, 0.11], [3.36, 19.15, 0.11], [5.24, 17.07, 0.11]], reveal)
   for (const [x, y, r] of [[2.35, 17.44, 0.32], [3.37, 18.51, 0.31], [4.47, 17.44, 0.32], [3.4, 17.76, 0.59]]) ornament(f, x, y, 0.13, r)
@@ -241,9 +244,11 @@ function elevation(f) {
           z + 0.032, tones[(i * 3 + j) % tones.length])
       }
     }
-    box(l, 5.87, z - 0.03, r, 6.02, z + 0.148, reveal)
-    box(l, 6.02, z - 0.02, r, 6.18, z + 0.217, stone)
-    box(l, 1.88, z - 0.012, r, 2.01, z + 0.129, coping)
+    trimBands(f, l, r, [
+      [5.87, 6.02, 0, z - 0.03, z + 0.148, reveal],
+      [6.02, 6.18, 0, z - 0.02, z + 0.217, stone],
+      [1.88, 2.01, 0, z - 0.012, z + 0.129, coping],
+    ])
   }
   opening(f, 1.62, 0.945, 0)
   opening(f, 4.83, 0.91, 0)

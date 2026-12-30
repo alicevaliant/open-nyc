@@ -1,5 +1,7 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { rectReveal, sashFrame } from '../../kit/sash.js'
+import { trimBands } from '../../kit/trim.js'
 
 const brick = 0x995747, mortar = 0xc9957b, ash = 0x93776a, shadow = 0x70544a
 const trim = 0xe5e0d4, pale = 0xfff8e9, gray = 0xb3aaa0, iron = 0x343438, slate = 0x494c55
@@ -75,15 +77,13 @@ function masonry(f) {
 function opening(f, hole) {
   const { face, box } = f, [l, y, r, h] = hole, mid = (r + l) / 2
   const z = -0.17
-  const corners = [[l, y], [r, y], [r, h], [l, h]]
-  for (let i = 0; i < 4; i++) {
-    const p = corners[i], q = corners[(i + 1) % 4]
-    face([[...p, 0], [...q, 0], [...q, z], [...p, z]], trim, 0, [0.83, 0.62, 0.51, 0.75][i])
-  }
+  rectReveal(f, l, y, r, h, { to: z, color: trim, light: [0.83, 0.62, 0.51, 0.75] })
   panel(f, l, y, r, h, z, 0x6b8490, 9.375)
-  box(l - 0.071, h, -0.1, r + 0.071, h + 0.205, 0.096, trim)
-  box(l - 0.079, y - 0.117, z, r + 0.079, y, 0.135, gray)
-  for (const a of [l, r - 0.047]) box(a, y, z, a + 0.047, h, z + 0.062, trim)
+  trimBands(f, l, r, [
+    [h, h + 0.205, 0.071, -0.1, 0.096, trim],
+    [y - 0.117, y, 0.079, z, 0.135, gray],
+  ])
+  sashFrame(f, l, y, r, h, { stiles: [0.047, z, z + 0.062, trim] })
   const rail = (h + y) / 2
   box(mid - 0.013, y, z, mid + 0.013, h, z + 0.032, pale)
   box(l, rail - 0.03, z, r, rail + 0.03, z + 0.074, gray)

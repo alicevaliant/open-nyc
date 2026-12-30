@@ -1,6 +1,7 @@
 import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
 import { frontPlan } from '../../kit/plan.js'
+import { trimBands } from '../../kit/trim.js'
 
 const siding = 0xded3b6, line = 0xb9ad94, cream = 0xf5ecda, edge = 0xe5d7bb
 const shade = 0x887d6d, trim = 0xfff7e8, slate = 0x756e6b, seam = 0x534e4e, pane = 0x57616a
@@ -54,9 +55,12 @@ function window(f, x, y, w, h, z, blind = false) {
   box(l, y, z + 0.128, r, h, z + 0.15, shade)
   face([[l + 0.046, y + 0.05, z + 0.16], [r - 0.046, y + 0.05, z + 0.16],
     [r - 0.046, h - 0.05, z + 0.16], [l + 0.046, h - 0.05, z + 0.16]], pane, 9.375)
-  box(l - 0.107, y - 0.103, z, r + 0.107, y - 0.057, z + 0.215, edge)
-  box(l - 0.117, h + 0.08, z, r + 0.117, h + 0.132, z + 0.195, edge)
-  box(l, (y + h) / 2, z + 0.15, r, (y + h) / 2 + 0.055, z + 0.19, cream)
+  const mid = (y + h) / 2
+  trimBands(f, l, r, [
+    [y - 0.103, y - 0.057, 0.107, z, z + 0.215, edge],
+    [h + 0.08, h + 0.132, 0.117, z, z + 0.195, edge],
+    [mid, mid + 0.055, 0, z + 0.15, z + 0.19, cream],
+  ])
   if (blind) {
     for (let a = h - 0.07; a > h - 0.55; a -= 0.05) {
       face([[l, a, z + 0.169], [r, a, z + 0.169], [r, a + 0.043, z + 0.169], [l, a + 0.043, z + 0.169]], line)
@@ -143,10 +147,11 @@ function porch(f, end) {
   box(8.56, 4.34, -1.61, 14.38, 4.58, 0.035, line)
   face([[8.51, 4.63, 0.11], [14.49, 4.63, 0.11], [14.49, 4.94, -1.66], [8.51, 4.94, -1.66]], slate)
   box(8.56, 4.48, -0.13, 14.45, 4.65, 0.12, edge)
-  for (const a of [8.76, 11.32, 13.88]) {
-    box(a - 0.077, 1.41, -0.14, a + 0.077, 4.39, 0.035, cream)
-    for (const y of [1.43, 3.7, 4.29]) box(a - 0.117, y, -0.17, a + 0.117, y + 0.085, 0.064, trim)
-  }
+  const postProfile = [
+    [1.41, 4.39, 0.077, -0.14, 0.035, cream],
+    ...[1.43, 3.7, 4.29].map(y => [y, y + 0.085, 0.117, -0.17, 0.064, trim]),
+  ]
+  for (const a of [8.76, 11.32, 13.88]) trimBands(f, a, a, postProfile)
   for (const l of [8.76, 11.32]) {
     for (const s of [-1, 1]) {
       const x = l + 1.28 + s * 1.28

@@ -1,5 +1,8 @@
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
+import { rectReveal, sashFrame } from '../../kit/sash.js'
+import { trimBands } from '../../kit/trim.js'
+import { bars } from '../../kit/bars.js'
 
 // East 83rd. u increases westward; positive z is out toward the street.
 function shell({ face, length }, { ring, fit }) {
@@ -43,14 +46,6 @@ function band({ face, length }, y, top, color, openings) {
   panel(face, x, y, length, top, 0, color)
 }
 
-function reveal({ face }, l, b, r, h, z, color) {
-  const rim = [[l,b], [r,b], [r,h], [l,h]]
-  for (let i = 0; i < 4; i++) {
-    const a = rim[i], p = rim[(i + 1) % 4]
-    face([[...a, 0], [...p, 0], [...p, z], [...a, z]], color, 0, [1, .76, .54, .81][i])
-  }
-}
-
 const brick = 0xb76d52, stone = 0xd6cbb2, shadow = 0x8a7d68, edge = 0xf2e3c9
 const dark = 0x322c27, iron = 0x2e3031, metal = 0x353c42, slate = 0x77848f
 
@@ -58,7 +53,7 @@ function windowBay(f, [l, b, r, h], level, bay) {
   const { box, face } = f
   const x = (l + r) / 2, door = level === 1 && bay === 0
   const depth = door ? -0.41 : -0.24, revealColor = level === 0 ? shadow : 0x98543b
-  reveal(f, l, b, r, h, depth, revealColor)
+  rectReveal(f, l, b, r, h, { to: depth, color: revealColor, light: [1, .76, .54, .81] })
   const z = depth + 0.065
   if (door) {
     panel(face, l, b, r, h, depth, 0x231d1d)
@@ -70,10 +65,7 @@ function windowBay(f, [l, b, r, h], level, bay) {
       box(a + 0.105, b + 0.13, z, end - 0.105, b + 0.42, z + 0.03, dark)
       box(end - 0.11, b + 0.79, z, end - 0.07, b + 1.02, z + 0.075, 0xc59451)
     }
-    for (let i = -2; i <= 2; i++) {
-      const a = x + i * 0.3
-      box(a - 0.015, h - 0.52, depth, a + 0.015, h, z, dark)
-    }
+    bars(f, { x, count: 5, pitch: 0.3, first: -2 }, [[0.015, h - 0.52, h, depth, z, dark]])
     box(l, h - 0.58, z, r, h - 0.5, z + 0.04, dark)
     for (const a of [l + 0.06, x, r - 0.06]) box(a - 0.04, b, z + 0.005, a + 0.04, h - 0.57, z + 0.052, 0x533525)
     box(l + 0.25, b + 0.31, z + 0.025, l + 0.58, b + 0.38, z + 0.087, 0xc69550)
@@ -81,17 +73,16 @@ function windowBay(f, [l, b, r, h], level, bay) {
     box(x - 0.018, h - 0.27, -0.1, x + 0.018, h, -0.06, iron)
   } else {
     panel(face, l, b, r, h, depth, [0x3d4242, 0x435054, 0x70848c, 0x97a9aa][level], 9.375)
-    for (const a of [l, r - 0.065]) box(a, b, depth, a + 0.065, h, z, dark)
-    for (const y of [b, (b + h) / 2 - 0.03, h - 0.075]) box(l, y, depth, r, y + 0.075, z + 0.01, dark)
+    sashFrame(f, l, b, r, h, {
+      stiles: [0.065, depth, z, dark], rails: [0.075, depth, z + 0.01, dark],
+      at: [b, (b + h) / 2 - 0.03, h - 0.075],
+    })
     if (level === 1) {
       panel(face, l + 0.07, (b + h) / 2 + 0.047, r - 0.07, h - 0.08, depth + 0.01, 0xb7ac94)
       box(l + 0.07, (b + h) / 2 + 0.07, depth + 0.01, r - 0.07, (b + h) / 2 + 0.12, depth + 0.022, stone)
     }
     if (level < 1) {
-      for (let i = 0; i < 6; i++) {
-        const a = l + (i + 0.5) * (r - l) / 6
-        box(a - 0.015, b, -0.052, a + 0.015, h, -0.017, iron)
-      }
+      bars(f, { x: l, count: 6, span: r - l, first: 0.5 }, [[0.015, b, h, -0.052, -0.017, iron]])
     }
     box(l - 0.2, b - 0.103, -0.05, r + 0.2, b, 0.18, stone)
     if (level > 1) {
@@ -118,7 +109,8 @@ function windowBay(f, [l, b, r, h], level, bay) {
   box(x - 0.044, h + 0.1, 0.16, x + 0.044, h + 0.47, 0.19, stone)
 }
 
-function stoop({ face, box, length }) {
+function stoop(f) {
+  const { face, box, length } = f
   const width = 2.72, rise = 2.47 / 14, landing = 0.68, run = 0.201
   for (let i = 0; i < 14; i++) {
     const z = landing + i * run, y = 2.47 - i * rise
@@ -162,12 +154,10 @@ function stoop({ face, box, length }) {
   }
   box(width, -0.23, 3.05, length, 0.19, 3.36, stone)
   for (const y of [0.29, 1.86, 2.18]) box(width, y, 3.155, length, y + 0.048, 3.22, iron)
-  for (let i = 0; i < 30; i++) {
-    const x = width + 0.05 + i * (length - width - 0.1) / 29
-    const thick = i % 5 ? 0.016 : 0.038
-    box(x - thick, 0.18, 3.17, x + thick, 2.3, 3.21, iron)
-    if (i % 5 === 0) box(x - 0.048, 2.3, 3.14, x + 0.048, 2.45, 3.24, iron)
-  }
+  const picket = [[0.016, 0.18, 2.3, 3.17, 3.21, iron]]
+  const post = [[0.038, 0.18, 2.3, 3.17, 3.21, iron], [0.048, 2.3, 2.45, 3.14, 3.24, iron]]
+  bars(f, { x: width + 0.05, count: 30, span: length - width - 0.1, divisions: 29 },
+    i => i % 5 ? picket : post)
   for (let i = 0; i < 6; i++) {
     const x = width + (i + 0.5) * (length - width) / 6
     const point = (j, r) => [x + r * Math.cos(j * Math.PI / 8), 2.22 + r * Math.sin(j * Math.PI / 8), 3.208]
@@ -175,7 +165,8 @@ function stoop({ face, box, length }) {
   }
 }
 
-function attic({ face, box, length: w }) {
+function attic(f) {
+  const { face, box, length: w } = f
   box(0, 15.15, -0.35, w, 17.974, -0.32, slate)
   const z = y => -0.32 * (y - 15.15) / 2.82
   for (let i = 0; i < 13; i++) {
@@ -213,14 +204,14 @@ function attic({ face, box, length: w }) {
     }
     if (!center) box(x - 0.035, top - 0.04, 0, x + 0.035, top + 0.16, 0.1, iron)
   }
-  for (const [y, h, depth, color] of [[14, 14.12, 0.14, metal], [14.46, 14.59, 0.17, metal],
-    [14.59, 14.84, 0.33, iron], [14.84, 15, 0.51, metal], [15, 15.19, 0.69, iron]])
-    box(0, y, -0.02, w, h, depth, color)
-  for (let i = 0; i < 7; i++) {
-    const x = 0.15 + i * (w - 0.3) / 6
-    box(x - 0.104, 14.11, 0, x + 0.104, 14.87, 0.28, metal)
-    box(x - 0.139, 14.59, 0.28, x + 0.139, 14.85, 0.46, 0x535355)
-  }
+  trimBands(f, 0, w, [
+    [14, 14.12, 0, -0.02, 0.14, metal], [14.46, 14.59, 0, -0.02, 0.17, metal],
+    [14.59, 14.84, 0, -0.02, 0.33, iron], [14.84, 15, 0, -0.02, 0.51, metal],
+    [15, 15.19, 0, -0.02, 0.69, iron],
+  ])
+  bars(f, { x: 0.15, count: 7, span: w - 0.3, divisions: 6 }, [
+    [0.104, 14.11, 14.87, 0, 0.28, metal], [0.139, 14.59, 14.85, 0.28, 0.46, 0x535355],
+  ])
 }
 
 export function draw(batch, spec) {

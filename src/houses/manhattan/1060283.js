@@ -1,12 +1,16 @@
 import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
 import { TILE } from '../../geo.js'
+import { bars } from '../../kit/bars.js'
+import { corniceBands } from '../../kit/cornice.js'
+import { trimBands } from '../../kit/trim.js'
 
 const brick = 0xc9a679, sand = 0xc9b79c, light = 0xe2cfb2, relief = 0x9d8975
 const iron = 0x282225, wood = 0x362928, glass = 0x42424a
 
 export function draw(batch, spec) {
-  const [a, b] = spec.ring, { box, face, length: w } = rowFrame(batch, a, b, -0.68)
+  const [a, b] = spec.ring, f = rowFrame(batch, a, b, -0.68)
+  const { box, face, length: w } = f
   const { openings, roof: [height, slope] } = spec.fit
   const unit = TILE / 4096
   const u = (b[0] - a[0]) * unit / w, v = (b[1] - a[1]) * unit / w
@@ -95,10 +99,9 @@ export function draw(batch, spec) {
     const mid = i === 1 ? 3.69 : (h + y) / 2
     box(l, mid - 0.043, z, r, mid + 0.043, z + 0.067, iron)
     if (i === 1 || i === 8) {
-      for (let k = 1; k <= 7; k++) {
-        const a = l + k * (r - l) / 8
-        box(a - 0.012, y, z, a + 0.012, mid, z + 0.053, iron)
-      }
+      bars(f, { x: l, count: 7, span: r - l, divisions: 8, first: 1 }, [
+        [0.012, y, mid, z, z + 0.053, iron],
+      ])
     }
     if (i === 1 || (i >= 5 && i <= 7)) {
       const radius = (r - l) / 2 + 0.1, rise = i === 1 ? 0.5 : 0.39
@@ -112,8 +115,10 @@ export function draw(batch, spec) {
     }
   }
   for (const y of [6.4, 10.04]) {
-    box(1.12, y - 0.14, -0.05, 4.77, y - 0.069, 0.125, relief)
-    box(1.08, y - 0.08, -0.06, 4.81, y, 0.215, light)
+    trimBands(f, 1.12, 4.77, [
+      [y - 0.14, y - 0.069, 0, -0.05, 0.125, relief],
+      [y - 0.08, y, 0.04, -0.06, 0.215, light],
+    ])
   }
   for (const x of [2.175, 3.795]) {
     for (let j = 0; j < 10; j++) {
@@ -133,24 +138,27 @@ export function draw(batch, spec) {
   box(2.885, 9.57, 0, 2.995, 9.85, 0.18, light)
 
   // Dentil line, projecting eave and pierced balustrade with solid end blocks.
-  box(0, 13.22, -0.28, w, 13.71, 0.077, sand)
-  box(0, 13.19, -0.28, w, 13.26, 0.146, light)
+  trimBands(f, 0, w, [
+    [13.22, 13.71, 0, -0.28, 0.077, sand],
+    [13.19, 13.26, 0, -0.28, 0.146, light],
+  ])
   for (let j = 0; j < 54; j++) {
     const x = j * w / 54
     box(x, 13.3, 0.075, x + 0.069, 13.64, 0.149, light)
   }
-  box(0, 13.62, -0.38, w, 13.76, 0.28, relief)
-  box(0, 13.76, -0.43, w, 13.87, 0.43, light)
+  corniceBands(f, 0, w, 13.62, [
+    [13.76, -0.38, 0.28, relief],
+    [13.87, -0.43, 0.43, light],
+  ])
   for (const x of [0, w - 1.22]) {
     box(x, 13.85, -0.405, x + 1.22, 14.43, 0.043, brick)
     box(x, 14.41, -0.44, x + 1.22, 14.51, 0.08, relief)
   }
   box(1.21, 14.29, -0.32, w - 1.21, 14.41, 0.043, sand)
-  for (let j = 0; j < 13; j++) {
-    const x = 1.36 + j * (w - 2.72) / 12
-    box(x - 0.05, 13.87, -0.214, x + 0.05, 14.29, -0.045, sand)
-    box(x - 0.085, 14.08, -0.25, x + 0.085, 14.24, -0.021, light)
-  }
+  bars(f, { x: 1.36, count: 13, span: w - 2.72, divisions: 12 }, [
+    [0.05, 13.87, 14.29, -0.214, -0.045, sand],
+    [0.085, 14.08, 14.24, -0.25, -0.021, light],
+  ])
 
   box(2.81, 1.64, -0.017, 4.82, 1.86, 0.705, relief)
   for (const x of [2.84, 4.79]) {

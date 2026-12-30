@@ -1,6 +1,7 @@
 import earcut from 'earcut'
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
+import { corniceBands } from '../../kit/cornice.js'
 import { panel } from '../../kit/panel.js'
 
 // 155 Willow, looking east. x follows the cornice, z comes out toward the street.
@@ -186,12 +187,11 @@ function frontage(f) {
     if (y < 3) windowBox(f, bay)
   }
   // Exposed end of the hood, shadow line and thin roll at the gutter.
-  let y = 8.56
-  for (const [h, z, color] of [[8.62, 0.084, trim], [8.72, 0.066, lead], [8.78, 0.128, stone],
-    [8.94, 0.178, trim], [9.01, 0.296, lead], [9.09, 0.376, trim], [9.14, 0.404, lead], [9.23, 0.413, trim]]) {
-    box(0, y, -0.021, w - 0.03, h, z, color)
-    y = h
-  }
+  corniceBands(f, 0, w - 0.03, 8.56, [
+    [8.62, -0.021, 0.084, trim], [8.72, -0.021, 0.066, lead], [8.78, -0.021, 0.128, stone],
+    [8.94, -0.021, 0.178, trim], [9.01, -0.021, 0.296, lead], [9.09, -0.021, 0.376, trim],
+    [9.14, -0.021, 0.404, lead], [9.23, -0.021, 0.413, trim],
+  ])
   box(w - 0.159, 0.04, 0.021, w - 0.053, 8.93, 0.154, trim)
   for (const y of [0.17, 1.63, 4.44, 6.53, 8.45]) box(w - 0.177, y, 0.005, w - 0.039, y + 0.054, 0.177, lead)
 }

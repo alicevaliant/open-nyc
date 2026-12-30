@@ -2,7 +2,9 @@ import earcut from 'earcut'
 import { TILE } from '../../geo.js'
 import { lettering } from '../../lettering.js'
 import { rowFrame } from '../../row-frame.js'
+import { bars } from '../../kit/bars.js'
 import { panel } from '../../kit/panel.js'
+import { trimBands } from '../../kit/trim.js'
 
 // 151 Willow. Local y=0 at the door, +z down the drive. The garage and
 // entrance have segmental heads; only the four upper lights are semicircles.
@@ -193,25 +195,22 @@ function hardware({ face, box }) {
 function cornice(f) {
   const { box, length: w } = f
   box(0.12, 6.46, -0.01, w - 0.12, 7.24, 0.153, black)
-  for (const [h, t, z, color] of [[6.44, 0.043, 0.22, edge], [6.49, 0.033, 0.184, 0x39363d],
-    [6.9, 0.044, 0.195, edge], [7.17, 0.084, 0.39, 0x17161b], [7.25, 0.135, 0.46, edge],
-    [7.375, 0.053, 0.497, black], [7.423, 0.047, 0.52, edge]])
-    box(0.025, h, -0.045, w - 0.025, h + t, z, color)
+  trimBands(f, 0.025, w - 0.025, [
+    [6.44, 6.44 + 0.043, 0, -0.045, 0.22, edge], [6.49, 6.49 + 0.033, 0, -0.045, 0.184, 0x39363d],
+    [6.9, 6.9 + 0.044, 0, -0.045, 0.195, edge], [7.17, 7.17 + 0.084, 0, -0.045, 0.39, 0x17161b],
+    [7.25, 7.25 + 0.135, 0, -0.045, 0.46, edge], [7.375, 7.375 + 0.053, 0, -0.045, 0.497, black],
+    [7.423, 7.423 + 0.047, 0, -0.045, 0.52, edge],
+  ])
   const pairs = [0.35, 2.07, 4.13, 6.22, 7.93]
   for (const [i, mid] of pairs.entries()) {
-    for (const x of [mid - 0.145, mid + 0.145]) {
-      box(x - 0.065, 6.5, 0.135, x + 0.065, 7.18, 0.243, 0x36343d)
-      box(x - 0.071, 6.59, 0.15, x + 0.071, 6.69, 0.28, edge)
-      box(x - 0.078, 6.93, 0.21, x + 0.078, 7.15, 0.37, 0x39373e)
-      box(x - 0.092, 7.1, 0.17, x + 0.092, 7.16, 0.394, edge)
-    }
+    bars(f, { x: mid, count: 2, pitch: 0.29, first: -0.5 }, [
+      [0.065, 6.5, 7.18, 0.135, 0.243, 0x36343d], [0.071, 6.59, 6.69, 0.15, 0.28, edge],
+      [0.078, 6.93, 7.15, 0.21, 0.37, 0x39373e], [0.092, 7.1, 7.16, 0.17, 0.394, edge],
+    ])
     if (!i) continue
     const l = pairs[i - 1] + 0.305, r = mid - 0.305
     field(f, l, 6.575, r, 6.846, 0.232, 0.046, 0x34323b)
-    for (let j = 0; j < 7; j++) {
-      const x = l + (r - l) * (j + 0.5) / 7
-      box(x - 0.04, 7.014, 0.14, x + 0.04, 7.17, 0.29, edge)
-    }
+    bars(f, { x: l, count: 7, span: r - l, first: 0.5 }, [[0.04, 7.014, 7.17, 0.14, 0.29, edge]])
   }
 }
 

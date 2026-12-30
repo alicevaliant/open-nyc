@@ -5,6 +5,8 @@ import { dividedLight } from '../../kit/windows.js'
 import { corniceBands } from '../../kit/cornice.js'
 import { cappedSteps } from '../../kit/entrances.js'
 import { roofCap } from '../../kit/roofs.js'
+import { bars } from '../../kit/bars.js'
+import { rectReveal } from '../../kit/sash.js'
 
 const brick = 0xb95643, brownstone = 0x927466, edge = 0xb19786, dark = 0x322a2a
 const black = 0x25242a, cap = 0x514949, iron = 0x262429, glass = 0x667b83
@@ -42,10 +44,7 @@ function streetWall(f, openings) {
     holes.push(points.length)
     points.push(...loop)
     const back = opening[1] < 2 ? -0.38 : -0.14
-    for (let i = 0; i < 4; i++) {
-      const a = loop[i], b = loop[(i + 1) % 4]
-      f.face([[...a, 0], [...b, 0], [...b, back], [...a, back]], dark)
-    }
+    rectReveal(f, ...opening, { to: back, color: dark })
   }
   const ids = earcut(points.flat(), holes)
   for (let j = 0; j < ids.length; j += 3)
@@ -139,9 +138,8 @@ export function draw(batch, spec) {
     [14.15, 0, 0.18, cap], [14.7, 0, 0.13, black], [14.79, 0, 0.39, cap],
     [14.88, 0, 0.44, black], [14.95, 0, 0.48, 0x625d59],
   ])
-  for (let i = 0; i < 11; i++) {
-    const x = 0.31 + i * 0.703
-    f.box(x - 0.11, 14.44, 0.13, x + 0.11, 14.7, 0.37, cap)
-    f.box(x - 0.12, 14.4, 0.13, x + 0.12, 14.48, 0.39, 0x867970)
-  }
+  bars(f, { x: 0.31, count: 11, pitch: 0.703 }, [
+    [0.11, 14.44, 14.7, 0.13, 0.37, cap],
+    [0.12, 14.4, 14.48, 0.13, 0.39, 0x867970],
+  ])
 }

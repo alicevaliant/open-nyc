@@ -1,5 +1,6 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { trimBands } from '../../kit/trim.js'
 
 // The 1910 apartment-house plate shows both public elevations. The short
 // wall faces the park; the broad wall with the entrance faces Lexington.
@@ -62,9 +63,11 @@ function windows(f, axes, level, bottom, sill, head, top) {
 
 function balcony(f, l, r, y, depth = 0.84) {
   const { box, face } = f
-  box(l, y - 0.31, -0.024, r, y, depth, edge)
-  box(l - 0.05, y - 0.19, -0.012, r + 0.05, y - 0.09, depth + 0.07, base)
-  box(l, y + 0.83, depth - 0.077, r, y + 0.9, depth, iron)
+  trimBands(f, l, r, [
+    [y - 0.31, y, 0, -0.024, depth, edge],
+    [y - 0.19, y - 0.09, 0.05, -0.012, depth + 0.07, base],
+    [y + 0.83, y + 0.9, 0, depth - 0.077, depth, iron],
+  ])
   const n = Math.round((r - l) / 0.206)
   for (let i = 0; i <= n; i++) {
     const x = l + (r - l - 0.039) * i / n
@@ -141,12 +144,12 @@ function elevation(f, axes) {
   windows(f, axes, 10, 33.69, 34.03, 35.72, 37.56)
   panel(f, 0, 37.56, w, 40.13, 0, brick)
   windows(f, axes, 12, 40.13, 40.79, 42.62, 44.78)
-  for (const [y, h, d, color] of [[1.46, 0.16, 0.1, stone], [9.27, 0.26, 0.22, edge],
+  trimBands(f, 0, w, [
+    [1.46, 0.16, 0.1, stone], [9.27, 0.26, 0.22, edge],
     [12.32, 0.19, 0.13, stone], [33.58, 0.18, 0.21, stone], [37.22, 0.27, 0.56, stone],
     [37.49, 0.22, 0.81, edge], [38.11, 0.18, 0.21, base], [43.21, 0.28, 0.32, stone],
-    [44.02, 0.46, 0.69, base], [44.48, 0.3, 0.94, edge]]) {
-    box(0, y, -0.012, w, y + h, d, color)
-  }
+    [44.02, 0.46, 0.69, base], [44.48, 0.3, 0.94, edge],
+  ].map(([y, h, d, color]) => [y, y + h, 0, -0.012, d, color]))
   for (let x = 0.25; x < w - 0.15; x += 0.84) box(x, 43.49, 0, x + 0.19, 44.02, 0.56, edge)
   for (const x of axes) {
     panel(f, x - 0.35, 38.53, x + 0.35, 39.26, 0.067, reveal)

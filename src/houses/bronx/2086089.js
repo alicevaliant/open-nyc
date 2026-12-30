@@ -1,6 +1,8 @@
 import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { bars } from '../../kit/bars.js'
+import { trimBands } from '../../kit/trim.js'
 
 const stone = 0x858483, trim = 0xb7b4aa, shade = 0x585656
 const slate = 0x545761, tin = 0x798593, ivory = 0xe1ded3, dark = 0x3a3332
@@ -22,10 +24,10 @@ function elevation(f, outline, d, lights) {
       face([[u, y, q], [x, t, q], [x, y, q]], 0x405161, 9.375)
       face([[u, y, z + 0.06], [x, t, z + 0.06], [x, t + 0.16, z + 0.06], [u, y + 0.16, z + 0.06]], trim)
     }
-    for (let i = 0; i <= count; i++) {
-      const u = l + w * i / count
-      box(u - 0.049, b, q - 0.03, u + 0.049, t - rise * Math.abs(u - x) * 2 / w, z + 0.047, trim)
-    }
+    // Fit each mullion top to the opening's head, including the rake.
+    bars(f, { x: l, count: count + 1, span: w, divisions: count }, (_, u) => [
+      [0.049, b, t - rise * Math.abs(u - x) * 2 / w, q - 0.03, z + 0.047, trim],
+    ])
     if (door) {
       for (const u of [x - w / 4, x + w / 4]) {
         panel(f, u - 0.35, b + 1, u + 0.35, y - 0.29, q + 0.04, 0x31414a, 9.375)
@@ -72,8 +74,10 @@ function house(f) {
       [9.75, 2.2, 5.94, 7.82, 3, 0], [14.02, 1.41, 6.02, 7.89, 2, 0.28]])
   elevation(f, [[15, -0.6], [22, -0.6], [22, 8.16], [19.63, 11.64], [17.37, 11.64], [15, 8.16]], 3,
     [[18.74, 2.05, 1.49, 4.15, 2, 0.35], [18.74, 1.9, 6.13, 8.23, 2, 0.38], [18.74, 1.92, 9.6, 11.16, 4, 0.48]])
-  box(0, -0.51, -0.18, 7.3, 1.03, 0.055, shade)
-  box(0, 0.96, -0.12, 7.3, 1.1, 0.126, trim)
+  trimBands(f, 0, 7.3, [
+    [-0.51, 1.03, 0, -0.18, 0.055, shade],
+    [0.96, 1.1, 0, -0.12, 0.126, trim],
+  ])
   for (const [x, a, b] of [[0, 0, 7.78], [7.3, 0, 3], [22, 3, 20.18], [15, 16.65, 20.18]])
     face([[x, -0.6, -a], [x, -0.6, -b], [x, 8.16, -b], [x, 8.16, -a]], stone, 0, 0.86)
   panel(f, 15, -0.6, 22, 8.16, -20.18, stone)
@@ -111,9 +115,13 @@ function house(f) {
   roof([9, 17.62, 13.22], [12, 17.62, 8.12], [12, 13, 8.12], [9, 13, 13.22])
   face([[6.8, 8.12, -17.62], [9, 13.22, -17.62], [12, 8.12, -17.62]], stone)
   for (const [x, d, h] of [[9.48, 9.1, 15.75], [9.41, 12.15, 15.73], [18.69, 10.82, 15.78], [-2, 13.15, 15.13]]) {
-    box(x - 0.56, 10, -d - 0.48, x + 0.56, h, -d + 0.48, stone)
-    box(x - 0.66, h - 0.3, -d - 0.58, x + 0.66, h - 0.08, -d + 0.58, shade)
-    for (const u of [-0.32, 0, 0.32]) box(x + u - 0.105, h - 0.04, -d - 0.14, x + u + 0.105, h + 0.115, -d + 0.14, dark)
+    trimBands(f, x, x, [
+      [10, h, 0.56, -d - 0.48, -d + 0.48, stone],
+      [h - 0.3, h - 0.08, 0.66, -d - 0.58, -d + 0.58, shade],
+    ])
+    bars(f, { x, count: 3, pitch: 0.32, first: -1 }, [
+      [0.105, h - 0.04, h + 0.115, -d - 0.14, -d + 0.14, dark],
+    ])
   }
 }
 

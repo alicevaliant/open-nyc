@@ -1,5 +1,7 @@
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
+import { bars } from '../../kit/bars.js'
+import { corniceBands } from '../../kit/cornice.js'
 import { cappedSteps } from '../../kit/entrances.js'
 import { panel, opening, wall, reveal, sash, windowBox, dormer } from './3001784.js'
 
@@ -147,16 +149,12 @@ function frontage(f, { openings, profile }) {
     if (y < 3) windowBox(f, bay)
   }
   // Short blocks beneath the projecting gutter are visible against the dark fascia.
-  let y = 8.64
-  for (const [h, z, color] of [[8.7, 0.083, trim], [8.77, 0.057, lead], [8.835, 0.104, stone],
-    [9.06, 0.142, trim], [9.123, 0.269, iron], [9.19, 0.328, lead], [9.247, 0.39, trim], [eave + 0.044, 0.421, lead]]) {
-    box(0.003, y, -0.022, w - 0.006, h, z, color)
-    y = h
-  }
-  for (let j = 0; j < 23; j++) {
-    const x = (j + 0.5) * w / 23
-    box(x - 0.059, 9.025, 0.113, x + 0.059, 9.146, 0.304, 0x716565)
-  }
+  corniceBands(f, 0.003, w - 0.006, 8.64, [
+    [8.7, -0.022, 0.083, trim], [8.77, -0.022, 0.057, lead], [8.835, -0.022, 0.104, stone],
+    [9.06, -0.022, 0.142, trim], [9.123, -0.022, 0.269, iron], [9.19, -0.022, 0.328, lead],
+    [9.247, -0.022, 0.39, trim], [eave + 0.044, -0.022, 0.421, lead],
+  ])
+  bars(f, { x: 0, count: 23, span: w, first: 0.5 }, [[0.059, 9.025, 9.146, 0.113, 0.304, 0x716565]])
   // Only the joint with 159: the pipe on the other side is part of 155.
   box(w - 0.169, 0.045, 0.043, w - 0.062, 8.99, 0.17, iron)
   for (const y of [0.18, 1.53, 3.15, 4.53, 6.2, 7.68, 8.55])

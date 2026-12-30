@@ -2,6 +2,8 @@ import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
 import { frontPlan } from '../../kit/plan.js'
+import { trimBands } from '../../kit/trim.js'
+import { bars } from '../../kit/bars.js'
 
 // 51 Market Street. x runs north from the left end of the cornice.
 const brick = 0xad5944, stone = 0x815c50, shadow = 0x472d29, sandstone = 0xb48669
@@ -54,9 +56,11 @@ function opening(f, [x, y, w, h, mid], i) {
     box(a, y, 0.016, a+0.044, h, 0.112, 0x605045)
     panel(f, a, y, a+0.016, h, 0.119, shade)
   }
-  box(l-0.121, y-0.136, 0, r+0.121, y, 0.184, stone)
-  box(l-0.137, y-0.044, 0, r+0.137, y, 0.213, sandstone)
-  box(l-0.13, h, 0, r+0.13, h+0.204, 0.163, stone)
+  trimBands(f, l, r, [
+    [y-0.136, y, 0.121, 0, 0.184, stone],
+    [y-0.044, y, 0.137, 0, 0.213, sandstone],
+    [h, h+0.204, 0.13, 0, 0.163, stone],
+  ])
   // Inset lintel panels and the taller fielded central key.
   for (const j of [-1, 0, 1]) {
     const a = x+j*0.37, b = j ? 0.195 : 0.171, top = h+(j ? 0.212 : 0.294)
@@ -66,18 +70,20 @@ function opening(f, [x, y, w, h, mid], i) {
   for (const a of [l-0.1, r+0.1]) box(a-0.046, h+0.044, 0.161, a+0.046, h+0.176, 0.211, shadow)
 }
 
-function cornice({ box, length: w }) {
-  box(0, 15.93, 0, w, 16.61, 0.13, iron)
-  box(-0.02, 15.92, 0, w+0.02, 15.996, 0.23, 0x454249)
-  box(-0.037, 16.462, 0, w+0.037, 16.552, 0.333, 0x49454a)
-  box(-0.05, 16.553, 0, w+0.05, 16.68, 0.414, iron)
-  box(-0.064, 16.68, -0.05, w+0.064, 16.72, 0.452, 0x69646a)
-  for (let i = 0; i < 16; i++) {
-    const x = 0.12+(w-0.24)*i/15
-    box(x-0.084, 16.208, 0.102, x+0.084, 16.47, 0.225, 0x454148)
-    box(x-0.091, 16.32, 0.21, x+0.091, 16.48, 0.327, 0x575459)
-  }
-  for (const x of [4.53, 4.89]) box(x-0.068, 16.22, -1.41, x+0.068, 17.01, -1.27, 0x777675)
+function cornice(f) {
+  const { length: w } = f
+  trimBands(f, 0, w, [
+    [15.93, 16.61, 0, 0, 0.13, iron],
+    [15.92, 15.996, 0.02, 0, 0.23, 0x454249],
+    [16.462, 16.552, 0.037, 0, 0.333, 0x49454a],
+    [16.553, 16.68, 0.05, 0, 0.414, iron],
+    [16.68, 16.72, 0.064, -0.05, 0.452, 0x69646a],
+  ])
+  bars(f, { x: 0.12, count: 16, span: w-0.24, divisions: 15 }, [
+    [0.084, 16.208, 16.47, 0.102, 0.225, 0x454148],
+    [0.091, 16.32, 16.48, 0.21, 0.327, 0x575459],
+  ])
+  for (const x of [4.53, 4.89]) f.box(x-0.068, 16.22, -1.41, x+0.068, 17.01, -1.27, 0x777675)
 }
 
 function column({ box, face }, x, z, r) {

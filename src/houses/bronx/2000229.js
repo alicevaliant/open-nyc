@@ -3,6 +3,9 @@ import { TILE } from '../../geo.js'
 import { lettering } from '../../lettering.js'
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { bars } from '../../kit/bars.js'
+import { corniceBands } from '../../kit/cornice.js'
+import { sashFrame } from '../../kit/sash.js'
 
 // 417 East 136th, as painted in the two April 2021 views.
 const pink = 0xe3a9a3,
@@ -108,10 +111,12 @@ function windowLight(f, bay) {
   panel(f, l, y, b, mid, z + 0.023, tint, warm ? 9.25 : 9.375)
   panel(f, l, mid, b, h, z, low ? 0x383538 : sheer ? 0x85827b : 0x536572, warm ? 9.25 : 9.375)
   if (round) tympanum(f, bay, 0x626162, true)
-  for (const a of [l, b - 0.057]) f.box(a, y, z - 0.005, a + 0.057, h, z + 0.069, sash)
-  for (const k of [y, mid - 0.03, h - 0.06]) {
-    f.box(l + 0.056, k, z - 0.005, b - 0.056, k + 0.06, z + 0.074, iron)
-  }
+  sashFrame(f, l, y, b, h, {
+    stiles: [0.057, z - 0.005, z + 0.069, sash],
+    rails: [0.06, z - 0.005, z + 0.074, iron],
+    at: [y, mid - 0.03, h - 0.06],
+    inset: 0.056,
+  })
   // Gathered curtain pulled to the left of the middle story's first sash.
   if (y === 6.69 && x === 0.95) {
     f.face([[l + 0.062, h - 0.064, z + 0.012], [x + 0.122, h - 0.064, z + 0.012],
@@ -125,7 +130,7 @@ function windowLight(f, bay) {
     }
   }
   if (low) {
-    for (let i = -3; i <= 3; i++) f.box(x + i * 0.116 - 0.014, y, -0.07, x + i * 0.116 + 0.014, h, -0.04, iron)
+    bars(f, { x, count: 7, pitch: 0.116, first: -3 }, [[0.014, y, h, -0.07, -0.04, iron]])
     for (const k of [0.34, 1.67]) f.box(l, k, -0.058, b, k + 0.032, -0.027, iron)
   }
 }
@@ -154,8 +159,10 @@ function arch(f, x, h, inner, outer, z, color, dentils = false) {
 function trim(f) {
   const { box } = f, end = f.length - 0.028
   // Split bands turn into the reveals at the lower two pairs of spring blocks.
-  box(2.09, 2.075, -0.005, end, 2.34, 0.075, pale)
-  box(2.09, 2.34, -0.005, end, 2.39, 0.113, pearl)
+  corniceBands(f, 2.09, end, 2.075, [
+    [2.34, -0.005, 0.075, pale],
+    [2.39, -0.005, 0.113, pearl],
+  ])
   box(2.18, 2.93, -0.005, end, 3.06, 0.054, pearl)
   for (const { x } of pair) {
     box(x - 0.594, 2.95, 0.036, x + 0.594, 3.06, 0.14, pale)
@@ -222,13 +229,11 @@ function entrance(f) {
 function cornice(f, crest) {
   const { box, face } = f, left = 0.015, end = f.length - 0.027
   const pitch = (end - left) / 12
-  for (let i = 0; i < 12; i++) {
-    const x = left + (i + 0.5) * pitch
-    for (let j = 0; j < 4; j++) {
-      const r = 0.047 + 0.036 * j, y = 13.016 + j * 0.082
-      box(x - r, y, -0.003, x + r, y + 0.082, 0.071 + 0.043 * j, j % 2 ? 0xd18e87 : 0xb87c75)
-    }
-  }
+  const brackets = Array.from({ length: 4 }, (_, j) => {
+    const y = 13.016 + j * 0.082
+    return [0.047 + 0.036 * j, y, y + 0.082, -0.003, 0.071 + 0.043 * j, j % 2 ? 0xd18e87 : 0xb87c75]
+  })
+  bars(f, { x: left, count: 12, pitch, first: 0.5 }, brackets)
   box(left, 13.344, -0.003, end, 13.525, 0.217, pink)
   for (let j = 0; j < 3; j++) {
     const y = 13.525 + j * 0.059
@@ -247,8 +252,10 @@ function cornice(f, crest) {
     }
   }
   for (const a of [left, end]) edge(f, [a, 13.835], [a, 14.24], 0, 0.214, clay)
-  box(left, 14.24, -0.004, end, 14.302, 0.26, 0xf0b8aa)
-  box(left, 14.302, -0.004, end, 14.445, 0.195, pink)
+  corniceBands(f, left, end, 14.24, [
+    [14.302, -0.004, 0.26, 0xf0b8aa],
+    [14.445, -0.004, 0.195, pink],
+  ])
   for (let i = 0; i < 37; i++) {
     const x = left + (i + 0.5) * (end - left) / 37
     panel(f, x - 0.042, 14.325, x + 0.042, 14.415, 0.202, 0xdba096)

@@ -5,6 +5,7 @@ import { cappedSteps } from '../../kit/entrances.js'
 import { panel } from '../../kit/panel.js'
 import { roofCap } from '../../kit/roofs.js'
 import { dividedLight } from '../../kit/windows.js'
+import { bars } from '../../kit/bars.js'
 
 const wall = 0xc4b59e, masonry = 0xae9c85, sill = 0xd6c8b0, shadow = 0x826e5d
 const iron = 0x282630, metal = 0x43404a, trim = 0x382e2b, glass = 0x45515c
@@ -62,10 +63,9 @@ function opening(f, x, radius, base, spring, rise, top, detail) {
   } else if (detail === 'guard') {
     // Short guard at the left upper light.
     f.box(l, base+0.47, 0.053, r, base+0.51, 0.098, iron)
-    for (let i = 0; i <= 8; i++) {
-      const a = l + 0.02 + i * (r-l-0.04)/8
-      f.box(a-0.012, base, 0.061, a+0.012, base+0.47, 0.09, iron)
-    }
+    bars(f, { x: l + 0.02, count: 9, span: r - l - 0.04, divisions: 8 }, [
+      [0.012, base, base+0.47, 0.061, 0.09, iron],
+    ])
   }
 }
 

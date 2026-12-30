@@ -1,6 +1,8 @@
 import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
 import { cappedSteps } from '../../kit/entrances.js'
+import { corniceBands } from '../../kit/cornice.js'
+import { trimBands } from '../../kit/trim.js'
 
 // Local z projects towards East 30th. Carry each roof break along both
 // lot edges, including the skewed end of the lower rear deck.
@@ -106,8 +108,10 @@ function front(f, openings) {
       else {
         const bar = y + (h - y) * 0.52
         box(l, bar, z, r, bar + 0.057, -0.079, iron)
-        box(l - 0.16, y - 0.09, -0.17, r + 0.16, y, 0.18, trim)
-        box(l - 0.13, y - 0.024, 0, r + 0.13, y, 0.19, highlight)
+        trimBands(f, l, r, [
+          [y - 0.09, y, 0.16, -0.17, 0.18, trim],
+          [y - 0.024, y, 0.13, 0, 0.19, highlight],
+        ])
       }
       if (basement) {
         for (let j = 1; j < 10; j++) {
@@ -124,7 +128,8 @@ function front(f, openings) {
   }
 }
 
-function details({ box, face, length: w }) {
+function details(f) {
+  const { box, face, length: w } = f
   for (const b of [5.64, 8.49]) {
     box(1.93, b, -0.012, 2.94, b + 0.34, 0.057, trim)
     box(1.98, b + 0.04, 0.05, 2.89, b + 0.3, 0.073, recess)
@@ -138,10 +143,10 @@ function details({ box, face, length: w }) {
     const x = 0.79 + 1.32 * j / 7
     box(x, 2.25, 0.265, x + 0.024, 2.48, 0.29, iron)
   }
-  for (const [b, h, depth, color] of [
-    [11.08, 11.19, 0.25, highlight], [11.19, 11.35, 0.15, trim],
-    [11.35, 12.51, 0.11, iron], [12.51, 12.77, 0.38, trim], [12.77, 12.98, 0.54, highlight],
-  ]) box(0, b, -0.017, w, h, depth, color)
+  corniceBands(f, 0, w, 11.08, [
+    [11.19, -0.017, 0.25, highlight], [11.35, -0.017, 0.15, trim],
+    [12.51, -0.017, 0.11, iron], [12.77, -0.017, 0.38, trim], [12.98, -0.017, 0.54, highlight],
+  ])
   for (let x = 0.06; x < w - 0.07; x += 0.12)
     box(x, 11.4, 0.105, x + 0.052, 11.63, 0.16, highlight)
   for (const x of [0.19, 1.68, 3.25, w - 0.19]) {

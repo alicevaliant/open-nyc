@@ -2,6 +2,8 @@ import earcut from 'earcut'
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { sashFrame } from '../../kit/sash.js'
+import { trimBands } from '../../kit/trim.js'
 
 const stone = 0xd6cec4, pale = 0xebe4d9, joint = 0x9e9186, brick = 0x9a846f
 const bronze = 0x352e2e, black = 0x221f23, pane = 0x48434b
@@ -47,15 +49,17 @@ function shell({ box, face }, ring) {
 // Seven screens with a shared head but three different sill lines. Raised
 // bands over a shadow recess stand in for the open stonework.
 function screen(f, x, i) {
-  const { face, box } = f
+  const { face } = f
   const tall = i === 0 || i === 4
   const bottom = tall ? 2.74 : i >= 5 ? 6 : 7.53
   const top = 9.78, flip = i === 1 || i === 4 || i === 6 ? -1 : 1
-  const width = 0.4
-  panel(f, x - width, bottom, x + width, top, 0.088, black)
-  for (const a of [x - width - 0.08, x + width]) box(a, bottom, 0.056, a + 0.08, top, 0.191, stone)
-  box(x - 0.49, top, 0.077, x + 0.49, top + 0.23, 0.229, stone)
-  box(x - 0.27, top + 0.216, 0.076, x + 0.27, top + 0.44, 0.216, joint)
+  const width = 0.4, l = x - width, r = x + width
+  panel(f, l, bottom, r, top, 0.088, black)
+  sashFrame(f, l - 0.08, bottom, r + 0.08, top, { stiles: [0.08, 0.056, 0.191, stone] })
+  trimBands(f, x, x, [
+    [top, top + 0.23, 0.49, 0.077, 0.229, stone],
+    [top + 0.216, top + 0.44, 0.27, 0.076, 0.216, joint],
+  ])
   const strip = (a, b, c, d, w, z = 0.184, tint = pale) => {
     const k = 0.5 * w / Math.hypot(c - a, d - b)
     const dx = k * (d - b), dy = k * (a - c)

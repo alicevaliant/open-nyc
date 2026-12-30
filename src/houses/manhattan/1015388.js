@@ -1,5 +1,7 @@
 import { rowFrame } from '../../row-frame.js'
 import { lettering } from '../../lettering.js'
+import { bars } from '../../kit/bars.js'
+import { trimBands } from '../../kit/trim.js'
 
 const brick = 0xc6654a, brown = 0x896352, lintel = 0x9f7969, stone = 0xb48c78
 const slate = 0x535259, black = 0x262328, sash = 0x34383d, door = 0x344154, glass = 0x424c58
@@ -82,16 +84,21 @@ function windowBay(f, x, r, y, h) {
     for (const t of [x - 0.195, x + 0.195]) band(f, t - 0.017, t + 0.017, y, h, -0.152, sash, -0.21)
     for (const t of [0.25, 0.75]) rail(y + (h - y) * t, 0.033)
   }
-  band(f, l - 0.079, b + 0.079, y - 0.126, y, 0.142, lintel, -0.032)
-  band(f, l - 0.097, b + 0.097, h, h + 0.27, 0.066, lintel, -0.03)
-  if (h < 12) {
-    band(f, l - 0.138, b + 0.138, h + 0.26, h + 0.298, 0.105, brown, -0.018)
-    band(f, l - 0.173, b + 0.173, h + 0.298, h + 0.358, 0.155, stone, -0.018)
-  }
+  // Keep the curved relief and its face order even when fitting standard courses.
+  const curvedTrim = { box: (l, y, back, r, h, z, color) => band(f, l, r, y, h, z, color, back) }
+  const courses = [
+    [y - 0.126, y, 0.079, -0.032, 0.142, lintel],
+    [h, h + 0.27, 0.097, -0.03, 0.066, lintel],
+  ]
+  if (h < 12) courses.push(
+    [h + 0.26, h + 0.298, 0.138, -0.018, 0.105, brown],
+    [h + 0.298, h + 0.358, 0.173, -0.018, 0.155, stone],
+  )
+  trimBands(curvedTrim, l, b, courses)
 }
 
 function front(f) {
-  const { length: w, box } = f
+  const { length: w } = f
   const columns = [[1.48, 0.67], [4.41, 0.58], [center, 1.23]]
   // End bands exactly at the openings to keep the curved reveals clear.
   for (const [a, b, apertures] of [
@@ -123,11 +130,13 @@ function front(f) {
     band(f, l, r, 14.77, 14.9, 0.406, black, -0.26)
     band(f, l, r, 14.9, 15.046, 0.47, slate, -0.236)
   }
-  for (let i = 0; i < 23; i++) {
-    const x = 0.17 + i * 0.45
-    box(x - 0.091, 14.48, bow(x) - 0.03, x + 0.091, 14.78, bow(x) + 0.38, sash)
-    box(x - 0.111, 14.71, bow(x) + 0.26, x + 0.111, 14.79, bow(x) + 0.409, 0xa7a29b)
-  }
+  bars(f, { x: 0.17, count: 23, pitch: 0.45 }, (_, x) => {
+    const z = bow(x)
+    return [
+      [0.091, 14.48, 14.78, z - 0.03, z + 0.38, sash],
+      [0.111, 14.71, 14.79, z + 0.26, z + 0.409, 0xa7a29b],
+    ]
+  })
 }
 
 function portal(f) {
@@ -164,10 +173,7 @@ function portal(f) {
   box(l, 5.42, -0.65, r, 5.88, 0.211, lintel)
   box(x - 1.37, 5.731, 0.198, x + 1.37, 5.808, 0.286, stone)
   box(x - 1.46, 5.88, -0.04, x + 1.46, 6.02, 0.288, brown)
-  for (let i = -7; i <= 7; i++) {
-    const a = x + 0.195 * i
-    box(a - 0.055, 5.996, 0.185, a + 0.055, 6.11, 0.403, lintel)
-  }
+  bars(f, { x, count: 15, pitch: 0.195, first: -7 }, [[0.055, 5.996, 6.11, 0.185, 0.403, lintel]])
   box(x - 1.61, 6.11, -0.04, x + 1.61, 6.19, 0.484, brown)
   box(x - 1.69, 6.19, -0.04, x + 1.69, 6.32, 0.547, stone)
   box(9.583, 3.22, 0, 10.151, 3.695, 0.071, 0x515557)
@@ -226,10 +232,7 @@ function balcony(f) {
     for (let j = 0; j < 6; j++) box(x - 0.021, 2.045, 0.023 + 0.17 * j, x + 0.021, 2.93, 0.062 + 0.17 * j, black)
     box(x - 0.033, 2.9, 0, x + 0.033, 2.959, rail(x), black)
   }
-  for (let i = 0; i < 33; i++) {
-    const x = 0.071 + i * 0.194
-    box(x - 0.018, -0.06, 3.57, x + 0.018, 1.051, 3.608, black)
-  }
+  bars(f, { x: 0.071, count: 33, pitch: 0.194 }, [[0.018, -0.06, 1.051, 3.57, 3.608, black]])
   for (const y of [0.23, 1.016]) box(0.024, y, 3.548, 6.39, y + 0.054, 3.626, black)
 }
 

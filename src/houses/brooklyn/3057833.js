@@ -1,6 +1,8 @@
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { sashFrame } from '../../kit/sash.js'
+import { trimBands } from '../../kit/trim.js'
 
 // The enclosed porch, pediment and two outer bays have different setbacks.
 // Heights include the rise from the Lefferts sidewalk to the house.
@@ -29,11 +31,12 @@ function boards(f, low, high, cuts, n) {
 }
 
 function casing(f, [l, y, r, h], t = 0.098) {
-  const { box } = f
-  for (const x of [l, r - t]) box(x, y, -0.158, x + t, h, 0.049, white)
-  box(l + t, y, -0.158, r - t, y + t, 0.077, ivory)
-  box(l + t, h - t, -0.158, r - t, h, 0.055, white)
-  box(l - 0.025, h - 0.043, 0.041, r + 0.025, h, 0.094, ivory)
+  sashFrame(f, l, y, r, h, { stiles: [t, -0.158, 0.049, white] })
+  trimBands(f, l, r, [
+    [y, y + t, -t, -0.158, 0.077, ivory],
+    [h - t, h, -t, -0.158, 0.055, white],
+    [h - 0.043, h, 0.025, 0.041, 0.094, ivory],
+  ])
 }
 
 // Round upper sash, with a smaller arch and fan of rays in the porch lights.
@@ -191,10 +194,12 @@ function porch(f, frame) {
     5.81, 6.46, 7.13, 7.44, 8.08, 8.76, 9.41, 9.72, 10.36, 11, 11.64, 11.98, 12.32]) {
     corbel(f, x, 5.61, 0.247, 0.409, 0.088)
   }
-  box(-0.03, 5.135, -0.044, w + 0.03, 5.21, 0.085, ivory)
-  box(-0.08, 5.21, -0.071, w + 0.08, 5.61, 0.02, ivory)
-  box(-0.35, 5.61, -4.75, w + 0.35, 5.826, 0.225, ivory)
-  box(-0.45, 5.826, -4.75, w + 0.45, 5.9, 0.26, white)
+  trimBands(f, 0, w, [
+    [5.135, 5.21, 0.03, -0.044, 0.085, ivory],
+    [5.21, 5.61, 0.08, -0.071, 0.02, ivory],
+    [5.61, 5.826, 0.35, -4.75, 0.225, ivory],
+    [5.826, 5.9, 0.45, -4.75, 0.26, white],
+  ])
   box(5.047, -0.391, 0.061, 5.119, 5.731, 0.141, 0x928872)
   for (const [x, y] of [[0.152, 4.916], [6.34, 4.718], [w - 0.16, 4.91]]) {
     box(x - 0.031, y - 0.166, 0.012, x + 0.031, y + 0.128, 0.198, iron)

@@ -3,6 +3,9 @@ import { TILE } from '../../geo.js'
 import { lettering } from '../../lettering.js'
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { bars } from '../../kit/bars.js'
+import { corniceBands } from '../../kit/cornice.js'
+import { sashFrame } from '../../kit/sash.js'
 
 // Chauncey house. Distances in metres from the west end of the Joralemon wall.
 // The low west room, the central balcony and the gable all have different fronts.
@@ -102,7 +105,7 @@ function windowBay(f, { x, y, h, r, rise, type, rim, hole }, z) {
   const glass = lit ? 0xc1a377 : bottom ? 0x465157 : 0x81909d,
     kind = lit ? 9.25 : 9.375
   panel(f, l, y, right, h, d, glass, kind)
-  for (const a of [l, right - 0.055]) panel(f, a, y, a + 0.055, h, d + 0.05, frame)
+  sashFrame(f, l, y, right, h, { stiles: [0.055, d + 0.05, frame] })
   if (rise) {
     for (let j = 1; j < rim.length; j++) {
       f.face([[x, h, d], [...rim[j - 1], d], [...rim[j], d]], glass, kind)
@@ -127,7 +130,7 @@ function windowBay(f, { x, y, h, r, rise, type, rim, hole }, z) {
       }
     }
   }
-  for (const b of [y, h - 0.065]) panel(f, l, b, right, b + 0.065, d + 0.065, frame)
+  sashFrame(f, l, y, right, h, { rails: [0.065, d + 0.065, frame], at: [y, h - 0.065] })
   if (type === 'attic' || bottom) {
     for (let j = 1; j < 4; j++) {
       const a = l + (j * r) / 2
@@ -262,10 +265,9 @@ function portal(f) {
     [1.338, 0.105, 0.115, sand], [1.443, 0.051, 0.163, rust]]) {
     surround(f, half, 6.38, 8.55 + half - 1.19, width, z, tint)
   }
-  for (let i = -8; i <= 8; i++) {
-    const x = axis + i * 0.157
-    box(x - 0.037, 8.717, 0.111, x + 0.037, 8.785, 0.152, pale)
-  }
+  bars(f, { x: axis, count: 17, pitch: 0.157, first: -8 }, [
+    [0.037, 8.717, 8.785, 0.111, 0.152, pale],
+  ])
 }
 
 // Rounded ends, not a straight rail across the gable: sweep the drip, floor,
@@ -343,12 +345,10 @@ function eaves(f, l, r) {
   swags(f, l + 0.08, r - 0.08, 9.85, 0.101, 2, 0.53, rust)
   box(l, 10.02, -0.012, r, 10.49, 0.157, bronze)
   box(l, 10.43, 0.16, r, 10.59, 1.04, bronze)
-  for (let i = 0; i < 4; i++) {
-    const x = l + 0.25 + (i * (r - l - 0.5)) / 3
-    box(x - 0.072, 10.23, 0.08, x + 0.072, 10.45, 0.87, patina)
-  }
-  box(l, 10.59, -0.02, r, 10.67, 1.1, patina)
-  box(l, 10.67, -0.02, r, 10.76, 1.15, bronze)
+  bars(f, { x: l + 0.25, count: 4, span: r - l - 0.5, divisions: 3 }, [
+    [0.072, 10.23, 10.45, 0.08, 0.87, patina],
+  ])
+  corniceBands(f, l, r, 10.59, [[10.67, -0.02, 1.1, patina], [10.76, -0.02, 1.15, bronze]])
 }
 
 function gable(f, ridge) {
@@ -609,8 +609,7 @@ export function draw(m, spec) {
   f.box(3.62, 2.367, 0.01, 4.66, 2.466, 0.106, granite)
   f.box(8.245, 2.367, 0.01, w, 2.466, 0.106, granite)
   for (const [l, r] of [[0, 4.23], [8.67, w]]) {
-    f.box(l, 6.217, 0.011, r, 6.295, 0.132, bronze)
-    f.box(l, 6.295, 0.011, r, 6.375, 0.208, granite)
+    corniceBands(f, l, r, 6.217, [[6.295, 0.011, 0.132, bronze], [6.375, 0.011, 0.208, granite]])
   }
   for (const x of [4.825, 5.6, 7.167, 7.98]) f.box(x, 9.3, 0.011, x + 0.118, 10.73, 0.18, patina)
   f.box(4.82, 10.537, 0.01, 5.608, 10.693, 0.168, patina)

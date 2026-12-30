@@ -1,5 +1,7 @@
 import { lettering } from '../../lettering.js'
 import { rowFrame } from '../../row-frame.js'
+import { bars } from '../../kit/bars.js'
+import { trimBands } from '../../kit/trim.js'
 
 // The front chord follows Milton rather than the little notch at the canopy.
 function shell(batch, ring, f) {
@@ -61,13 +63,14 @@ function wallBay(f, l, r, z, x, center) {
     pair(f, x, base, 4.05, z + 0.25, 1.12)
     box(x - 1.45, 0.83, z, x + 1.45, base, z + 0.53, trim)
     for (const a of [x - 1.42, x + 1.12]) box(a, 1, z - 0.07, a + 0.3, 4.18, z + 0.42, shade)
-    box(x - 1.52, 4.05, z - 0.06, x + 1.52, 4.44, z + 0.48, trim)
-    box(x - 1.61, 4.44, z - 0.06, x + 1.61, 4.56, z + 0.58, shade)
-    box(x - 1.64, 4.56, z - 0.06, x + 1.64, 4.64, z + 0.62, copper)
-    for (let i = -4; i <= 4; i++) {
-      const a = x + i * 0.32
-      box(a - 0.06, 4.29, z + 0.45, a + 0.06, 4.44, z + 0.56, light)
-    }
+    trimBands(f, x, x, [
+      [4.05, 4.44, 1.52, z - 0.06, z + 0.48, trim],
+      [4.44, 4.56, 1.61, z - 0.06, z + 0.58, shade],
+      [4.56, 4.64, 1.64, z - 0.06, z + 0.62, copper],
+    ])
+    bars(f, { x, count: 9, pitch: 0.32, first: -4 }, [
+      [0.06, 4.29, 4.44, z + 0.45, z + 0.56, light],
+    ])
   }
   pair(f, x, 5.44, 7.37, z - 0.11, 0.87)
   for (const a of [left, x + 0.87]) box(a, 5.35, z - 0.18, a + 0.25, 7.46, z + 0.074, center ? light : shade)
@@ -76,15 +79,16 @@ function wallBay(f, l, r, z, x, center) {
   box(left - 0.1, 7.72, z - 0.12, right + 0.1, 7.83, z + 0.21, light)
   for (const a of [x - 0.92, x, x + 0.92]) box(a - 0.08, 5.12, z, a + 0.08, 5.27, z + 0.149, shade)
 
-  box(l, 8.51, -0.28, r, 8.61, z + 0.18, trim)
-  box(l, 8.61, -0.28, r, 8.99, z + 0.1, shade)
-  box(l, 8.99, -0.28, r, 9.11, z + 0.54, trim)
-  box(l - 0.035, 9.11, -0.25, r + 0.035, 9.19, z + 0.58, light)
-  for (let i = 0; i < 11; i++) {
-    const a = l + (i + 0.5) * (r - l) / 11
-    box(a - 0.061, 8.69, z + 0.06, a + 0.061, 8.99, z + 0.27, trim)
-    box(a - 0.093, 8.86, z + 0.22, a + 0.093, 8.99, z + 0.436, light)
-  }
+  trimBands(f, l, r, [
+    [8.51, 8.61, 0, -0.28, z + 0.18, trim],
+    [8.61, 8.99, 0, -0.28, z + 0.1, shade],
+    [8.99, 9.11, 0, -0.28, z + 0.54, trim],
+    [9.11, 9.19, 0.035, -0.25, z + 0.58, light],
+  ])
+  bars(f, { x: l, count: 11, span: r - l, first: 0.5 }, [
+    [0.061, 8.69, 8.99, z + 0.06, z + 0.27, trim],
+    [0.093, 8.86, 8.99, z + 0.22, z + 0.436, light],
+  ])
 }
 
 function pair({ box }, x, y, h, z, r) {
