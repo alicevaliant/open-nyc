@@ -71,7 +71,7 @@ function area(ring) {
   return Math.abs(sum) / 2
 }
 
-export function catalog() {
+export function catalog({ includeHelpers = false } = {}) {
   const labels = new Map(unlisted.map(({ walk, name }) => [walk, name]))
   const entries = []
   for (const file of readdirSync(new URL('surveys/', root))) {
@@ -91,7 +91,10 @@ export function catalog() {
     // A glass tower can otherwise match a glazed church tower more closely
     // than a study whose author called the wall a screen in the photo notes.
     if (/\bfunction curtain\(/.test(code) || parts.includes('curtainGrid')) terms.add('curtain')
-    entries.push({ bin, name, survey, source, test: `test/${suite}.test.js`, parts, terms, size: area(ring) })
+    const entry = { bin, name, survey, source, test: `test/${suite}.test.js`, parts, terms, size: area(ring) }
+    // A discovery hint, not proof that two implementations do the same thing.
+    if (includeHelpers) entry.helpers = [...code.matchAll(/^function (\w+)\s*\(/gm)].map(m => m[1])
+    entries.push(entry)
   }
   return entries
 }

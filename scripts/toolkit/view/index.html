@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Toolkit · Open NYC</title>
+    <link rel="stylesheet" href="paper.css" />
+    <script defer src="data.js"></script>
+    <script defer src="plot.js"></script>
+    <script defer src="book.js"></script>
+  </head>
+  <body>
+    <header class="wrap">
+      <div class="binding small">
+        <span class="brand"
+          ><svg
+            viewBox="0 0 42 30"
+            width="42"
+            height="30"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+          >
+            <path
+              d="M1 28h40M4 28V15a17 13 0 0 1 34 0v13M8 28V15a13 10 0 0 1 26 0v13M12 28V15a9 7 0 0 1 18 0v13M2 15h12m14 0h12M21 2v6M9 6l6 4m18-4-6 4M2 25h12m14 0h12"
+            />
+          </svg>
+          Open NYC</span
+        >
+        <span>Architectural pattern book</span>
+      </div>
+      <div class="intro">
+        <h1>Toolkit</h1>
+        <p>Start with the photograph. Find a part that fits, or explore a gap and draw something new.</p>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="tools">
+        <nav aria-label="Collection">
+          <button data-tab="all" aria-pressed="true">All <span></span></button>
+          <button data-tab="part" aria-pressed="false">Parts <span></span></button>
+          <button data-tab="gap" aria-pressed="false">Open gaps <span></span></button>
+        </nav>
+        <label class="field">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 20 20"
+            aria-hidden="true"
+            stroke="currentColor"
+            fill="none"
+            stroke-width="1.6"
+          >
+            <circle cx="8" cy="8" r="5.5" />
+            <path d="M12 12l6 6" />
+          </svg>
+          <input
+            type="search"
+            aria-label="Find an observation, function or example BIN"
+            placeholder="Try arches, handrail, sashFrame…"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <kbd>/</kbd>
+        </label>
+      </div>
+      <p id="hint"></p>
+      <p class="sr" role="status" id="status"></p>
+      <section id="plates" aria-label="Index"><p>Loading plates…</p></section>
+      <details id="leads">
+        <summary></summary>
+        <p>
+          These local functions share a name across drawings. They might solve different problems. Compare the
+          first few uses before proposing a shared part.
+        </p>
+        <div></div>
+      </details>
+      <footer>
+        <span id="coverage"></span
+        ><span>Examples show construction methods, not evidence for a new building.</span>
+      </footer>
+    </main>
+    <dialog aria-labelledby="heading">
+      <div class="bar">
+        <span id="folio" class="small"></span>
+        <div class="group">
+          <button id="prev" aria-label="Previous plate" title="Previous plate">←</button>
+          <button id="next" aria-label="Next plate" title="Next plate">→</button>
+          <button id="close" aria-label="Close" title="Close (Escape)">×</button>
+        </div>
+      </div>
+      <div id="sheet"></div>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,74 @@
+[
+  {
+    "name": "ironScroll",
+    "title": "Iron scrolls",
+    "terms": ["scroll", "iron", "ironwork", "curl", "spiral", "volute", "grille", "railing", "stoop", "iron scroll", "rail"],
+    "question": "Can one spiral path serve a flat grille and a solid stoop curl if each drawing picks the plane and section?",
+    "related": ["traceryBar", "sweptRail"],
+    "helper": "scroll",
+    "examples": [2000230, 3104423]
+  },
+  {
+    "name": "dormerCheek",
+    "title": "Dormer cheeks",
+    "terms": ["dormer", "cheek", "roof", "pitch", "gable", "shed", "siding", "shingle", "board"],
+    "question": "Can one cut line trim the cheek boards to the roof pitch under either a gable or a shed cap?",
+    "related": ["roofCap", "rakeBands"],
+    "helper": "dormer",
+    "examples": [1003077, 1064455]
+  },
+  {
+    "name": "curvedBalcony",
+    "title": "Curved balconies",
+    "terms": ["balcony", "curve", "curved", "bow", "rim", "slab", "guard", "balustrade", "spindle", "glass", "rail", "railing"],
+    "question": "Can the slab and rail follow one curved rim while each drawing places spindles or glass panels?",
+    "related": ["sweptRail", "bars"],
+    "helper": "balcony",
+    "examples": [3002221, 1008662]
+  },
+  {
+    "name": "cantedOriel",
+    "title": "Canted oriel windows",
+    "terms": ["oriel", "bay", "canted", "projection", "window", "pane", "spandrel", "mullion", "bay window", "projecting"],
+    "question": "Can four plan points define three bay faces without fixing the pane divisions or spandrel details?",
+    "related": ["panel", "dividedLight"],
+    "helper": "oriel",
+    "examples": [4079228, 1034213]
+  },
+  {
+    "name": "fireEscape",
+    "title": "Fire escape stairs",
+    "terms": ["fire", "escape", "stair", "flight", "tread", "stringer", "landing", "ladder", "platform", "stairwell", "fire escape", "staircase", "step"],
+    "question": "Can one open stair climb left or right while each drawing sets landing widths and ladder positions?",
+    "related": ["cappedSteps", "bars"],
+    "helper": "escape",
+    "examples": [1007207, 1019827]
+  },
+  {
+    "name": "twoCenteredLancet",
+    "title": "Two-centered lancets",
+    "terms": ["lancet", "arch", "pointed", "gothic", "circular", "arc", "cusp", "spring", "two centered", "two centred", "pointed arch"],
+    "question": "Can two circular arcs replace the quadratic lancetHalf where needed, leaving each drawing to shape its stone bands?",
+    "related": ["lancetHalf", "archHead"],
+    "helper": "lancet",
+    "examples": [1079992, 1083200]
+  },
+  {
+    "name": "roofTank",
+    "title": "Rooftop water tanks",
+    "terms": ["tank", "water", "rooftop", "roof", "drum", "barrel", "hoop", "cone", "brace", "water tank", "rooftop tank"],
+    "question": "Can the drum and hoops share a profile while each study distinguishes visible supports from inferred ones?",
+    "related": ["turned"],
+    "helper": "tank",
+    "examples": [1048792, 1016184]
+  },
+  {
+    "name": "clockDial",
+    "title": "Clock dials",
+    "terms": ["clock", "dial", "face", "hour", "mark", "hand", "numeral", "tower", "clock face", "hour mark"],
+    "question": "Can twelve hour marks follow a roundel while each drawing sets the dial contrast and fixed hands?",
+    "related": ["roundel", "traceryBar"],
+    "helper": "clock",
+    "examples": [3381924, 1004990]
+  }
+]
