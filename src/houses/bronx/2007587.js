@@ -1,5 +1,7 @@
 import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
+import { trimBands } from '../../kit/trim.js'
+import { roundel } from '../../kit/roundels.js'
 
 // Tremont Baptist Church. Heights above the garden edge, x north along
 // each front wall. The tower stands forward of the window gable.
@@ -89,18 +91,15 @@ function grille(f, x, w, base, head, bars) {
   }
 }
 
-function ringlet({ face }, x, y, r, z, color) {
-  const point = (i, s) => [x + s * Math.sin(i * Math.PI / 6), y + s * Math.cos(i * Math.PI / 6), z]
-  for (let i = 0; i < 12; i++) {
-    face([point(i, r), point(i + 1, r), point(i + 1, r - 0.049), point(i, r - 0.049)], color)
-  }
+function ringlet(f, x, y, r, z, color) {
+  roundel(f, { x, y, segments: 12, clockwise: true }, ({ band }) => band(r, z, r - 0.049, z, color))
 }
 
 // Five paired roundels in the frieze below the belfry.
 function belfry(f) {
   const { box } = f
   box(0.67, 18.58, -0.08, 5.29, 21.12, 0.085, deep)
-  for (const y of [18.61, 19.01, 20.52, 21.02]) box(0.65, y, 0, 5.3, y + 0.083, 0.165, sill)
+  trimBands(f, 0.65, 5.3, [18.61, 19.01, 20.52, 21.02].map(y => [y, y + 0.083, 0, 0, 0.165, sill]))
   for (let j = 0; j < 5; j++) {
     const x = 1.235 + j * 0.875
     box(x - 0.401, 19.14, 0.07, x + 0.401, 20.92, 0.117, stone)
@@ -110,10 +109,10 @@ function belfry(f) {
     }
   }
   for (const x of [1.68, 4.49]) {
-    for (let i = 0; i < 12; i++) {
-      const y = 21.43 + i * 0.268, w = i === 11 ? 0.26 : 0.414
-      box(x - w, y, -0.231, x + w, y + 0.093, -0.083, 0xa19a8f)
-    }
+    trimBands(f, x, x, Array.from({ length: 12 }, (_, i) => {
+      const y = 21.43 + i * 0.268
+      return [y, y + 0.093, i === 11 ? 0.26 : 0.414, -0.231, -0.083, 0xa19a8f]
+    }))
     for (let i = -2; i <= 2; i++) {
       const u = x + i * 0.284
       panel(f, u - 0.022, 24.99 - Math.abs(i) * 0.283, u + 0.022, 25.75, 0.056, deep)
@@ -148,12 +147,12 @@ function tower(f) {
   ])
   belfry(side)
   for (const t of [f, side]) {
-    for (const y of [4.39, 10.06]) t.box(0, y, -0.021, w, y + 0.432, 0.087, sill)
+    trimBands(t, 0, w, [4.39, 10.06].map(y => [y, y + 0.432, 0, -0.021, 0.087, sill]))
     for (const x of [0.334, w - 0.334]) {
-      for (const [base, top, projection] of [[-0.82, 4.8, 0.364], [4.8, 10.49, 0.29], [10.49, 21, 0.214], [21, 25.75, 0.176]]) {
-        t.box(x - 0.371, base, -0.141, x + 0.371, top, projection, stone)
-        t.box(x - 0.393, top - 0.18, -0.161, x + 0.393, top, projection + 0.043, trim)
-      }
+      trimBands(t, x, x, [[-0.82, 4.8, 0.364], [4.8, 10.49, 0.29], [10.49, 21, 0.214], [21, 25.75, 0.176]]
+        .flatMap(([base, top, projection]) => [
+          [base, top, 0.371, -0.141, projection, stone], [top - 0.18, top, 0.393, -0.161, projection + 0.043, trim],
+        ]))
       for (let i = 0; i < 132; i++) {
         const y = i * 0.193
         panel(t, x - 0.37, y, x + 0.37, y + 0.016, (y < 4.8 ? 0.364 : y < 10.49 ? 0.29 : y < 21 ? 0.214 : 0.176) + 0.01, deep)

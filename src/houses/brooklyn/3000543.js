@@ -1,4 +1,6 @@
 import { rowFrame } from '../../row-frame.js'
+import { roundel } from '../../kit/roundels.js'
+import { rakeBands } from '../../kit/rake.js'
 
 const granite = 0x666268, block = 0x79747a, joint = 0x918783, slate = 0x535258
 const buff = 0xd2b594, reveal = 0x997855, pale = 0xe2d0ad, dark = 0x342e2e
@@ -63,10 +65,10 @@ function masonry({ face },l,r,b,h,z) {
 function ornaments({face,box}) {
   const pt = (x,y,r,i,n,z) => [x+r*Math.cos(i*2*Math.PI/n),y+r*Math.sin(i*2*Math.PI/n),z]
   function disk(x,y,r,z,c,k=0,n=12) {
-    for (let i=0; i<n; i++) face([[x,y,z],pt(x,y,r,i,n,z),pt(x,y,r,i+1,n,z)],c,k)
+    roundel({face},{x,y,segments:n},({disc}) => disc(r,z,c,k))
   }
   function ring(x,y,r,R,z,t,c,n=16) {
-    for (let i=0; i<n; i++) face([pt(x,y,r,i,n,z),pt(x,y,R,i,n,t),pt(x,y,R,i+1,n,t),pt(x,y,r,i+1,n,z)],c)
+    roundel({face},{x,y,segments:n},({radial}) => radial(r,z,R,t,c))
   }
   function rose(x,y,z) {
     disk(x,y,2.115,z,glass,9.375,48)
@@ -189,9 +191,7 @@ export function draw(batch,spec) {
     face([edge,[6.07,19.28,-2.21],[6.07,18.67,-2.21],crest(side,-0.61)],granite)
     face([upper,[6.07,19.51,-2.21],[6.07,19.51,-2.56],[upper[0],upper[1],-2.56]],reveal)
     face([[upper[0],upper[1],-2.56],[6.07,19.51,-2.56],[6.07,18.91,-2.56],[upper[0],upper[1]-0.6,-2.56]],granite)
-    for (const h of [-1.38,0]) {
-      face([crest(side,h),[6.07,19.28+h,-2.21],[6.07,19.51+h,-2.21],crest(side,h+0.23)],buff)
-    }
+    rakeBands(f,edge.slice(0,2),[6.07,19.28],[[-1.38,-1.15,-2.21,buff],[0,0.23,-2.21,buff]])
     const x=side<0 ? -2.08 : 14.03
     masonry(f,x-1.31,x+1.31,0,7.59,-2.204)
     for (const dx of [-1.31,1.31]) box(x+dx-0.055,0,-2.97,x+dx+0.055,7.89,-2.18,buff)

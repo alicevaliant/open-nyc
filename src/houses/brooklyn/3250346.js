@@ -1,6 +1,9 @@
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { bars } from '../../kit/bars.js'
+import { trimBands } from '../../kit/trim.js'
+import { rakeBands } from '../../kit/rake.js'
 
 const grade = -0.68
 const wall = 0x965846, stone = 0xede0cc, shade = 0x694539, roof = 0x57565a
@@ -89,14 +92,12 @@ function pier({ box }, x, y, top, w, z, tint) {
   }
 }
 
-function pediment({ face, box }, x, h, w, rise, z) {
-  const peak = [x, h + rise, z]
-  face([[x - w, h, z], [x + w, h, z], peak], sill)
+function pediment(f, x, h, w, rise, z) {
+  f.face([[x - w, h, z], [x + w, h, z], [x, h + rise, z]], sill)
   for (const a of [x - w, x + w]) {
-    face([[a, h, z + 0.05], [a, h + 0.13, z + 0.05], [x, h + rise + 0.13, z + 0.05], [x, h + rise, z + 0.05]], stone)
-    face([[a, h + 0.13, z + 0.05], [a, h + 0.13, 0], [x, h + rise + 0.13, 0], [x, h + rise + 0.13, z + 0.05]], stone)
+    rakeBands(f, [a, h], [x, h + rise], [[0, 0.13, z + 0.05, stone]], { back: 0, plumbFirst: true })
   }
-  box(x - w, h - 0.12, 0, x + w, h, z + 0.1, stone)
+  f.box(x - w, h - 0.12, 0, x + w, h, z + 0.1, stone)
 }
 
 function portal(f, x, middle) {
@@ -135,9 +136,16 @@ function portal(f, x, middle) {
 function front(f) {
   const { box, length: w } = f
   for (let i = 1; i < 9; i++) panel(f, 0, i * 0.46, w, i * 0.46 + 0.038, 0.027, shade)
-  for (const [y, h, z, color] of [[0, 0.24, 0.21, sill], [4.17, 4.65, 0.33, stone], [4.62, 4.74, 0.39, sill],
-    [5.23, 5.39, 0.24, stone], [11.07, 11.3, 0.32, stone], [11.35, 11.82, 0.36, shade],
-    [11.83, 12.13, 0.51, metal], [12.13, 12.28, 0.68, roof]]) box(-0.07, y, 0, w + 0.07, h, z, color)
+  trimBands(f, 0, w, [
+    [0, 0.24, 0.07, 0, 0.21, sill],
+    [4.17, 4.65, 0.07, 0, 0.33, stone],
+    [4.62, 4.74, 0.07, 0, 0.39, sill],
+    [5.23, 5.39, 0.07, 0, 0.24, stone],
+    [11.07, 11.3, 0.07, 0, 0.32, stone],
+    [11.35, 11.82, 0.07, 0, 0.36, shade],
+    [11.83, 12.13, 0.07, 0, 0.51, metal],
+    [12.13, 12.28, 0.07, 0, 0.68, roof],
+  ])
   for (const x of [2.8, 7.85, 12.6]) portal(f, x, x === 7.85)
   for (const x of [2.74, 12.49]) {
     panel(f, x - 0.9, 5.39, x + 0.9, 9.43, 0.08, glass, 9.375)
@@ -159,10 +167,10 @@ function front(f) {
     }
   }
   pediment(f, 7.75, 12.18, 3.09, 1.18, 0.74)
-  for (let i = -9; i <= 9; i++) {
-    const x = 7.75 + i * 0.29, y = 13.14 - 0.108 * Math.abs(i)
-    box(x - 0.065, y, 0.68, x + 0.065, y + 0.12, 0.79, stone)
-  }
+  bars(f, { x: 7.75, first: -9, count: 19, pitch: 0.29 }, i => {
+    const y = 13.14 - 0.108 * Math.abs(i - 9)
+    return [[0.065, y, y + 0.12, 0.68, 0.79, stone]]
+  })
 }
 
 function belfry(f) {

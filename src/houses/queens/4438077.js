@@ -1,4 +1,5 @@
 import { rowFrame } from '../../row-frame.js'
+import { archHead } from '../../kit/arches.js'
 import { panel } from '../../kit/panel.js'
 
 const wall = 0xd5cfc0, rim = 0xede7d7, shade = 0xaaa69c, roof = 0xa5a7a7
@@ -32,17 +33,13 @@ function turned(f, x, z, rings, count = 32) {
 }
 
 function arch(f, x, spring, inner, outer, back, front, color, n = 20) {
-  function point(i, r, z) {
-    const a = Math.PI * i / n
-    return [x - r * Math.cos(a), spring + r * Math.sin(a), z]
-  }
-  for (let i = 0; i < n; i++) {
-    const a = point(i, inner, front), b = point(i + 1, inner, front)
-    const c = point(i + 1, outer, front), d = point(i, outer, front)
-    f.face([a, b, c, d], color)
-    f.face([a, b, point(i + 1, inner, back), point(i, inner, back)], shade)
-    f.face([d, c, point(i + 1, outer, back), point(i, outer, back)], color)
-  }
+  const mirrored = { face: (points, ...args) => f.face(points.map(([u, y, z]) => [-u, y, z]), ...args) }
+  const bandWidth = outer - inner
+  archHead(mirrored, { x: -x, spring, radius: inner, segments: n }, ({ band }) => {
+    band(0, front, bandWidth, front, color)
+    band(0, front, 0, back, shade)
+    band(bandWidth, front, bandWidth, back, color)
+  })
 }
 
 function roundHead(f, x, base, spring, r, z, color, kind = 0) {

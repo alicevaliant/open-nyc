@@ -1,5 +1,7 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { archHead } from '../../kit/arches.js'
+import { bars } from '../../kit/bars.js'
 
 // Metres right from the west corner of the 67th Street façade; +z faces the street.
 const brick = 0xac6c4b, shade = 0x85513b, tin = 0x716963, lead = 0x646563
@@ -42,12 +44,16 @@ const sandstone = 0xd6c4a7, pale = 0xe4d2b5, gray = 0x9c8c76
 const iron = 0x282831, glass = 0x384655, copper = 0xbc8740
 
 // Fanlights and radial brick courses share the same spring point.
-function arc({ face }, x, y, r, R, z, color, n = 16, joint = false) {
+function arc(f, x, y, r, R, z, color, n = 16, joint = false) {
+  if (r === 0) {
+    archHead(f,{x,spring:y,radius:R,segments:n},({fan}) => fan(z,color))
+    return
+  }
+  const { face } = f
   const point = (i,radius) => [x+radius*Math.cos(i*Math.PI/n),y+radius*Math.sin(i*Math.PI/n),z]
   for (let i = 0; i < n; i++) {
     const a = point(i,R), b = point(i+1,R)
-    if (r === 0) face([a,b,[x,y,z]],color)
-    else face([point(i,r),a,b,point(i+1,r)],joint && i%2 ? shade : color)
+    face([point(i,r),a,b,point(i+1,r)],joint && i%2 ? shade : color)
   }
 }
 
@@ -171,14 +177,13 @@ function portal(f) {
     const plaque = x+s*0.545
     box(plaque-0.52,5.98,0.07,plaque+0.52,7.36,0.24,gray)
     box(plaque-0.45,6.16,0.21,plaque+0.45,7.19,0.28,sandstone)
-    for (let i=-4;i<=4;i++) box(plaque+i*0.09-0.025,7.13,0.28,plaque+i*0.09+0.025,7.22,0.31,copper)
+    bars(f,{x:plaque,first:-4,count:9,pitch:0.09},[[0.025,7.13,7.22,0.28,0.31,copper]])
   }
   box(x-1.31,4.78,0.035,x+1.31,5.69,0.34,sandstone)
-  for (let j=-6;j<=6;j++) {
-    const u = x+j*0.198
-    box(u-0.06,5.21,0.31,u+0.06,5.72,0.43,pale)
-    box(u-0.06,5.48,0.43,u+0.06,5.72,0.55,pale)
-  }
+  bars(f,{x,first:-6,count:13,pitch:0.198},[
+    [0.06,5.21,5.72,0.31,0.43,pale],
+    [0.06,5.48,5.72,0.43,0.55,pale],
+  ])
   box(x-1.44,5.69,0.03,x+1.44,5.92,0.68,gray)
   box(x-1.13,5.92,0.05,x+1.13,6.08,0.34,sandstone)
   box(x-1.14,7.25,0.05,x+1.14,7.42,0.31,pale)

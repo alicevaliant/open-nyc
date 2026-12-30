@@ -1,5 +1,7 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { trimBands } from '../../kit/trim.js'
+import { roundel } from '../../kit/roundels.js'
 import { depthPlan } from '../../kit/plan.js'
 
 const rubble = 0x6a6160, dark = 0x493e3d, stone = 0x978778, pale = 0xc3b098,
@@ -37,10 +39,7 @@ function pointed(f, x, foot, spring, top, width, border, depth, fill, z = 0) {
 }
 
 function ring(f, x, y, z, radius, width, color) {
-  const point = (i, r) => [x + r * Math.cos(i * Math.PI / 10), y + r * Math.sin(i * Math.PI / 10), z]
-  for (let i = 0; i < 20; i++) {
-    f.face([point(i, radius), point(i + 1, radius), point(i + 1, radius - width), point(i, radius - width)], color)
-  }
+  roundel(f, { x, y, segments: 20 }, ({ band }) => band(radius, z, radius - width, z, color))
 }
 
 // Broken courses suggest the rough, uneven faces without reading each
@@ -82,7 +81,7 @@ function greatWindow(f) {
     face([[x, 19.86, 0.17], [edge[0], eave, 0.17], [edge[0], eave - 0.2, 0.17], [x, 19.66, 0.17]], stone)
   }
   box(x - 2.66, 6.33, -0.31, x + 2.66, 6.54, 0.23, pale)
-  for (const y of [7.3, 8.39, 9.41, 10.42]) box(x - r, y, -0.27, x + r, y + 0.041, -0.19, iron)
+  trimBands(f, x - r, x + r, [7.3, 8.39, 9.41, 10.42].map(y => [y, y + 0.041, 0, -0.27, -0.19, iron]))
   for (let i = 0; i < 5; i++) {
     const dx = x + r * (i - 2) * 0.4, y = 10.46 + (2 - Math.abs(i - 2)) * 0.23
     for (const s of [-1, 1]) {
@@ -172,8 +171,10 @@ function tower(batch, f, p, ring) {
       }
       box(x - 0.076, 16, -0.33, x + 0.076, 20.7, 0.018, stone)
     } else panel(side, 0, -0.6, w, 23.56, 0, rubble)
-    for (const y of [10.62, 15.88, 22.85]) box(0, y, -0.15, w, y + 0.23, 0.22, stone)
-    box(0, 23.43, -0.36, w, 24, 0.02, rubble)
+    trimBands(side, 0, w, [
+      [10.62, 10.62 + 0.23, 0, -0.15, 0.22, stone], [15.88, 15.88 + 0.23, 0, -0.15, 0.22, stone],
+      [22.85, 22.85 + 0.23, 0, -0.15, 0.22, stone], [23.43, 24, 0, -0.36, 0.02, rubble],
+    ])
     for (let j = 0; j < 5; j++) {
       const l = Math.max(0, w * j / 4 - 0.43), r = Math.min(w, w * j / 4 + 0.43)
       box(l, 23.91, -0.38, r, 24.55, 0.04, rubble)
@@ -206,9 +207,8 @@ function porch(f) {
     ring(f, x + s * 0.13, 1.58, -0.122, 0.074, 0.023, iron)
     const j = x + s * 1.94
     box(j - 0.24, -0.6, -0.77, j + 0.24, 3.73, 0.37, rubble)
-    for (const [y, z] of [[1, 0.57], [2.38, 0.46], [3.66, 0.4]]) {
-      box(j - 0.3, y, -0.72, j + 0.3, y + 0.17, z, stone)
-    }
+    trimBands(f, j, j, [[1, 0.57], [2.38, 0.46], [3.66, 0.4]].map(([y, z]) =>
+      [y, y + 0.17, 0.3, -0.72, z, stone]))
   }
   for (let i = 0; i < 3; i++) box(0.04, -0.53, -0.23, w - 0.04, 0.47 - i * 0.157, 0.42 + i * 0.33, stone)
 }

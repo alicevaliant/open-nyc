@@ -1,5 +1,7 @@
 import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
+import { roundel } from '../../kit/roundels.js'
+import { trimBands } from '../../kit/trim.js'
 
 const ashlar = 0xd2c2a2, edge = 0xe1d3b6, joint = 0x9d8e74, shade = 0x685c4e
 const slate = 0x615e57, voidColor = 0x221f1d, iron = 0x49433e, bronze = 0x94784c
@@ -108,18 +110,12 @@ function elevation(f,front) {
       box(cx-0.347,0.34,-0.37,cx+0.347,2.2,-0.34,0x554b39)
       for (const y of [0.8,1.7]) {
         box(cx-0.31,y-0.408,-0.34,cx+0.31,y+0.408,-0.327,bronze)
-        for (let i=0;i<16;i++) {
-          const p=(j,r)=>[cx+r*Math.cos(Math.PI*j/8),y+r*Math.sin(Math.PI*j/8),-0.315]
-          face([p(i,0.22),p(i,0.285),p(i+1,0.285),p(i+1,0.22)],iron)
-        }
+        roundel(f, { x: cx, y, segments: 16 }, ({ radial }) => radial(0.22, -0.315, 0.285, -0.315, iron))
       }
       box(x+s*0.088-0.02,1.03,-0.32,x+s*0.088+0.02,1.36,-0.254,edge)
     }
     panel(x-0.75,2.2,x+0.75,2.28,bronze,-0.31)
-    for (let i=0;i<16;i++) {
-      const p=(j,r)=>[x+r*Math.cos(Math.PI*j/8),2.69+r*Math.sin(Math.PI*j/8),-0.345]
-      face([p(i,0.21),p(i,0.28),p(i+1,0.28),p(i+1,0.21)],bronze)
-    }
+    roundel(f, { x, y: 2.69, segments: 16 }, ({ radial }) => radial(0.21, -0.345, 0.28, -0.345, bronze))
     for (let i=0;i<3;i++) box(x-1,0.103*i,-0.04,x+1,0.103*(i+1),0.8-i*0.27,joint)
     h=band(h,4.68,6.2,0.19,[x-0.85,x+0.85],0.18,voidColor,9.375)
   }
@@ -145,9 +141,12 @@ export function draw(batch,{ring,fit}) {
 
   // The photograph cuts through the first tall nave arch. Stop at that
   // opening; the rest of this wall is outside the frame.
-  const { face, box, length } = frame(3)
-  for (const [b,t,z,c] of [[0,0.74,0.085,joint],[0.74,0.86,0.145,edge],[11.92,12.08,0.17,shade]])
-    box(0,b,-0.12,length,t,z,c)
+  const nave = frame(3), { face, box, length } = nave
+  trimBands(nave, 0, length, [
+    [0, 0.74, 0, -0.12, 0.085, joint],
+    [0.74, 0.86, 0, -0.12, 0.145, edge],
+    [11.92, 12.08, 0, -0.12, 0.17, shade],
+  ])
   const cx=2.51, spring=5.87
   function head(i,r,z) {
     return [cx+r*Math.cos(Math.PI*i/20),spring+r*Math.sin(Math.PI*i/20),z]

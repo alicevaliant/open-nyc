@@ -1,5 +1,8 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { lancetHalf } from '../../kit/lancet.js'
+import { roundel } from '../../kit/roundels.js'
+import { trimBands } from '../../kit/trim.js'
 
 // Zion, Henry Street. +z faces the street. The exposed tower returns run along −z.
 const brick = 0xbb6043, red = 0x9b4936, light = 0xd17a55, shadow = 0x60382f
@@ -23,21 +26,16 @@ function lancet(f, x, b, t, w, style) {
   for (const sign of [-1,1]) {
     const a = x + sign*r
     face([[a,b,0], [a,b,z], [a,shoulder,z], [a,shoulder,0]], sign < 0 ? light : shadow)
-    const arc = (i, extra, depth) => {
-      const u = i / 8
-      return [x + sign*(r+extra)*(1-u*u), shoulder + (t-shoulder+extra)*(1.35*u-0.35*u*u), depth]
-    }
-    for (let i = 0; i < 8; i++) {
-      const p = arc(i,0,0), q = arc(i+1,0,0), s = arc(i,0,z), e = arc(i+1,0,z)
-      face([p,q,e,s], shadow)
-      face(i === 7 ? [p,q,[p[0],t,0]] : [p,q,[q[0],t,0],[p[0],t,0]], brick)
-      face([s,e,[x,shoulder,z]], fill, kind)
-      const band = door ? 0.29 : 0.153
-      const a = arc(i,band,0.073), d = arc(i+1,band,0.073)
-      face([arc(i,0,0.073),arc(i+1,0,0.073),d,a], door ? (i%2 ? cap : stone) : (i%2 ? light : red))
-      face([p,q,arc(i+1,0,0.073),arc(i,0,0.073)], shadow)
-      face([a,d,arc(i+1,band,0),arc(i,band,0)], red)
-    }
+    const molding = door ? 0.29 : 0.153
+    lancetHalf(f, { x, spring: shoulder, side: sign, radius: r, rise: t-shoulder, segments: 8, bow: 0.35 },
+      ({ band, spandrel, fan }, i) => {
+        band(0,0,0,z,shadow)
+        spandrel(t,0,brick,true)
+        fan(z,fill,kind,true)
+        band(0,0.073,molding,0.073,door ? (i%2 ? cap : stone) : (i%2 ? light : red))
+        band(0,0,0,0.073,shadow)
+        band(molding,0.073,molding,0,red)
+      })
     if (!door) {
       const edge = a + sign*0.065
       box(edge-0.065,b,-0.02,edge+0.065,shoulder,0.073,sign < 0 ? light : red)
@@ -72,10 +70,7 @@ function lancet(f, x, b, t, w, style) {
     for (let y = b+0.96; y < shoulder; y += 0.96) panel(f,x-r,y,x+r,y+0.045,z+0.055,iron)
     if (rose) {
       for (const dx of [-0.69,0.69]) box(x+dx-0.047,b,z,x+dx+0.047,shoulder+0.77,z+0.124,cap)
-      for (let i=0;i<16;i++) {
-        const p = (j,r) => [x+r*Math.cos(j*Math.PI/8),shoulder+0.63+r*Math.sin(j*Math.PI/8),z+0.084]
-        face([p(i,0.53),p(i+1,0.53),p(i+1,0.61),p(i,0.61)],stone)
-      }
+      roundel(f, { x, y: shoulder+0.63, segments: 16 }, ({ band }) => band(0.53,z+0.084,0.61,z+0.084,stone))
     }
   }
 }
@@ -205,8 +200,7 @@ export function draw(m,spec) {
     box(x-0.23,1.15,-0.03,x+0.23,12.9,0.152,light)
     box(x-0.27,12.9,-0.03,x+0.27,13.04,0.23,cap)
   }
-  box(-0.06,6.53,-0.015,w+0.06,6.67,0.222,shadow)
-  box(-0.08,6.67,-0.015,w+0.08,6.79,0.263,cap)
+  trimBands(f, 0, w, [[6.53,6.67,0.06,-0.015,0.222,shadow], [6.67,6.79,0.08,-0.015,0.263,cap]])
   for (const x of [10.1,13.38]) {
     box(x-0.055,5,0,x+0.055,5.15,0.63,iron)
     box(x-0.156,5.1,0.37,x+0.156,5.62,0.68,0xf7eac2)

@@ -1,6 +1,8 @@
 import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { bars } from '../../kit/bars.js'
+import { trimBands } from '../../kit/trim.js'
 
 const stone = 0xc5b8a8, mortar = 0xdacfc1, ash = 0xb8ada3, brick = 0x9e7461
 const green = 0x36756f, mint = 0x568a7f, deep = 0x1e4444, black = 0x272932
@@ -180,28 +182,22 @@ function roofs(f, fit) {
 function belfry({ box, face }) {
   const x = 5.85, z = -1.88
   const tier = (r,y,t,color) => box(x-r,y,z-r,x+r,t,z+r,color)
-  tier(1.59,8.58,9.6,green)
-  tier(1.65,9.6,9.75,mint)
-  tier(1.72,9.75,9.89,slate)
-  tier(1.36,9.89,12.61,green)
-  tier(1.44,11.99,12.1,deep)
-  tier(1.52,12.1,12.65,green)
-  tier(1.61,12.65,12.91,deep)
-  tier(1.69,12.91,13.01,slate)
+  const stages = [[8.58,9.6,1.59,green],[9.6,9.75,1.65,mint],[9.75,9.89,1.72,slate],
+    [9.89,12.61,1.36,green],[11.99,12.1,1.44,deep],[12.1,12.65,1.52,green],
+    [12.65,12.91,1.61,deep],[12.91,13.01,1.69,slate]]
+  trimBands({box},x,x,stages.map(([y,h,r,color])=>[y,h,r,z-r,z+r,color]))
   // Turn the square stage profile on each side of its axis.
   for (let i=0; i<4; i++) {
     const c=Math.cos(i*Math.PI/2), s=Math.sin(i*Math.PI/2)
     const leg = (u,y,d)=>[x+u*c-d*s,y,z+u*s+d*c]
-    function bar(l,b,r,t,d,color) {
-      box(...leg(l,b,1.36),...leg(r,t,d),color)
-    }
-    for (const u of [-1.14,1.14]) {
-      bar(u-0.105,9.89,u+0.105,11.99,1.47,mint)
-      bar(u-0.14,11.85,u+0.14,11.95,1.53,deep)
-    }
-    for (const u of [-0.55,0.55]) bar(u-0.066,10.23,u+0.066,11.77,1.44,mint)
-    for (const y of [10.23,11.7]) bar(-0.62,y,0.62,y+0.08,1.48,deep)
-    bar(-0.48,10.32,0.48,11.69,1.38,black)
+    const stage = {box: (l,b,back,r,t,d,color) => box(...leg(l,b,back),...leg(r,t,d),color)}
+    bars(stage,{x:-1.14,count:2,pitch:2.28},[
+      [0.105,9.89,11.99,1.36,1.47,mint],
+      [0.14,11.85,11.95,1.36,1.53,deep],
+    ])
+    bars(stage,{x:-0.55,count:2,pitch:1.1},[[0.066,10.23,11.77,1.36,1.44,mint]])
+    for (const y of [10.23,11.7]) stage.box(-0.62,y,1.36,0.62,y+0.08,1.48,deep)
+    stage.box(-0.48,10.32,1.36,0.48,11.69,1.38,black)
     for (let k=0; k<13; k++) {
       const y = 10.33+k*0.105
       face([leg(-0.47,y,1.51),leg(0.47,y,1.51),leg(0.47,y+0.069,1.4),leg(-0.47,y+0.069,1.4)],mint)

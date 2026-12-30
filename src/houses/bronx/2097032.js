@@ -2,6 +2,8 @@ import earcut from 'earcut'
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { rakeBands } from '../../kit/rake.js'
+import { roundel } from '../../kit/roundels.js'
 
 const ashlar = 0xb5a38d, stone = 0xcdbca4, trim = 0xe0d4c0, shadow = 0x817468
 const roof = 0x665f57, bronze = 0x384038, copper = 0x699b83, glass = 0x445456
@@ -14,14 +16,23 @@ function returnWall(f) {
   }
 }
 
-function round(f, x, y, z, r, width, color, full = false) {
+function round(f, x, y, z, r, width, color) {
   const point = (i, k, t) => [x + k * Math.cos(i * Math.PI / 12), y + k * Math.sin(i * Math.PI / 12), t]
-  for (let i = 0; i < (full ? 24 : 12); i++) {
+  for (let i = 0; i < 12; i++) {
     f.face([[x, y, z], point(i, r, z), point(i + 1, r, z)], color, 9.25)
     const t = z + 0.075
     f.face([point(i, r, t), point(i + 1, r, t), point(i + 1, r + width, t), point(i, r + width, t)], i % 2 ? trim : stone)
     f.face([point(i, r, z), point(i + 1, r, z), point(i + 1, r, t), point(i, r, t)], shadow)
   }
+}
+
+function oculus(f, x, y, z, r, width, color) {
+  const t = z + 0.075
+  roundel(f, { x, y, segments: 24 }, ({ disc, band }, i) => {
+    disc(r, z, color, 9.25)
+    band(r, t, r + width, t, i % 2 ? trim : stone)
+    band(r, z, r, t, shadow)
+  })
 }
 
 function arch(f, x, y, z, spring, r) {
@@ -57,12 +68,11 @@ function transept(f) {
     const end = x === 0 ? -0.13 : w + 0.13
     face([[end, 16.82, 0.08], [6.5, 21.02, 0.08], [6.5, 21.85, 0.08], [end, 17.72, 0.08]], ashlar)
     for (const [y, t, z, color] of [[17.24, 0.19, 0.19, shadow], [17.43, 0.29, 0.27, trim]]) {
-      face([[end, y, z], [6.5, y + 4.13, z], [6.5, y + 4.13 + t, z], [end, y + t, z]], color)
-      face([[end, y + t, z], [6.5, y + 4.13 + t, z], [6.5, y + 4.13 + t, -0.31], [end, y + t, -0.31]], stone)
+      rakeBands(f, [end, y], [6.5, y + 4.13], [[0, t, z, color, stone]], { back: -0.31 })
     }
   }
   cross(f, 6.5, 21.78, 0, 1.44)
-  round(f, 6.48, 19.9, 0.05, 0.42, 0.17, glass, true)
+  oculus(f, 6.48, 19.9, 0.05, 0.42, 0.17, glass)
   for (const [l, r] of [[0, 3.39], [9.29, w]]) {
     box(l, 6.65, -0.24, r, 17.32, 0.08, ashlar)
     for (const p of [l, r - 0.67]) {
@@ -143,7 +153,7 @@ function towerFace(f, l, z, side) {
   panel(f, mid - 0.56, 12.42, mid + 0.56, 14.49, z + 0.08, bronze)
   box(mid - 0.052, 12.42, z, mid + 0.052, 14.49, z + 0.14, roof)
   box(mid - 0.84, 14.49, z, mid + 0.84, 14.66, z + 0.16, trim)
-  round(f, mid, 16.78, z + 0.09, 0.52, 0.26, glass, true)
+  oculus(f, mid, 16.78, z + 0.09, 0.52, 0.26, glass)
   for (const x of [mid - 1.77, mid, mid + 1.77]) {
     box(x - 0.72, 20.55, z - 0.04, x + 0.72, 23.58, z + 0.06, stone)
     arch(f, x, 20.65, z + 0.1, 22.32, 0.38)
@@ -171,7 +181,7 @@ function tower(f) {
       const y = 26.24 + j * 0.18
       panel(facet, -0.62, y, 0.62, y + 0.06, 2.8, copper)
     }
-    round(facet, 0, 28.67, 2.78, 0.53, 0.18, copper, true)
+    oculus(facet, 0, 28.67, 2.78, 0.53, 0.18, copper)
     lathe(f, x + u * 1.16 + v * 2.82, z - v * 1.16 + u * 2.82, 8,
       [[26, 0.26], [30, 0.2], [30.23, 0.32], [30.61, 0.32], [31.19, 0.53]], trim)
   }

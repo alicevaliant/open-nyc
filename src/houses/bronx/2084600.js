@@ -1,5 +1,6 @@
 import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
+import { traceryBar } from '../../kit/rake.js'
 import { TILE } from '../../geo.js'
 
 const stone = 0x6d6e64, mortar = 0x7c7a70, shade = 0x534d48, trim = 0x8c6959
@@ -123,16 +124,8 @@ function arch(x, r, spring, top) {
   return left.concat(left.slice(0, 10).reverse().map(([a, b]) => [2 * x - a, b]))
 }
 function course(f, path, width, z, out, tint) {
-  for (let i = 1; i < path.length; i++) {
-    const [a, b] = path[i - 1], [c, d] = path[i]
-    const k = 0.5 * width / Math.hypot(d - b, c - a), u = k * (d - b), v = k * (a - c)
-    const band = [[a + u, b + v], [c + u, d + v], [c - u, d - v], [a - u, b - v]]
-    f.face(band.map(p => ringPoint(p, out)), tint)
-    for (const j of [0, 2]) {
-      const l = band[j], r = band[j + 1]
-      f.face([[...l, z], [...r, z], [...r, out], [...l, out]], shade)
-    }
-  }
+  const reveal = { back: z, shade }
+  for (let i = 1; i < path.length; i++) traceryBar(f, path[i - 1], path[i], width, out, tint, reveal)
 }
 
 // Small variations in the dark faces stand in for the visible irregular courses.
@@ -172,7 +165,7 @@ function glasswork(f, wall) {
     const j = x + s * 0.496
     box(j - 0.055, 2.89, -0.32, j + 0.055, 5.79, -0.04, trim)
     const end = s < 0 ? wall[4] : wall[2]
-    course(f, [end, wall[3]], 0.16, -0.13, 0.19, shade)
+    traceryBar(f, end, wall[3], 0.16, 0.19, shade, { back: -0.13, shade })
   }
   box(0, 1.94, -0.01, length, 2.18, 0.056, trim)
   box(x - 1.78, 2.74, -0.1, x + 1.78, 2.98, 0.116, trim)
@@ -185,7 +178,7 @@ function glasswork(f, wall) {
     for (let j = -3; j <= 3; j++) {
       for (const s of [-1, 1]) {
         const l = a - 0.41, r = a + 0.41, h = 4.35 + j * 0.24
-        course(f, [[l, h], [r, h + s * 1.19]], 0.018, -0.35, -0.27, shade)
+        traceryBar(f, [l, h], [r, h + s * 1.19], 0.018, -0.27, shade, { back: -0.35, shade })
       }
     }
   }
@@ -240,7 +233,7 @@ function towers(f) {
   blocks(f, x - 1.64, x + 1.64, 9.71, 16.92, (l, r, y) =>
     (y < 11.95 && l < x + 0.55 && r > x - 0.55) ||
     y + 0.21 > 17.04 - 2 * Math.max(Math.abs(x - l), Math.abs(x - r)), 0.045)
-  for (const s of [-1, 1]) course(f, [[x + s * 1.69, 13.76], [x, 17.13]], 0.14, -0.95, 0.14, trim)
+  for (const s of [-1, 1]) traceryBar(f, [x + s * 1.69, 13.76], [x, 17.13], 0.14, 0.14, trim, { back: -0.95, shade })
   box(4.91, 16.73, -0.58, 5.21, 18.6, -0.16, stone)
 
   const tower = (h, w) => [[5.28 - w, h, -16.29 + w], [5.28 + w, h, -16.29 + w],

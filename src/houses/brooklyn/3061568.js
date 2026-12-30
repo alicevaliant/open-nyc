@@ -1,6 +1,9 @@
 import earcut from 'earcut'
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
+import { panel } from '../../kit/panel.js'
+import { rakeBands } from '../../kit/rake.js'
+import { trimBands } from '../../kit/trim.js'
 
 const gold = 0xc8a765, stone = 0xdec293, white = 0xf1dfbb, shade = 0x927651
 const iron = 0x413837, metal = 0x63514a, glass = 0x526775, wood = 0x834c32
@@ -15,13 +18,17 @@ export function draw(batch, spec) {
     ((j - a[1]) * u - (i - a[0]) * v) * unit])
   const wall = (i) => rowFrame(batch, spec.ring[i], spec.ring[(i + 1) % plan.length], grade)
   for (let i = 0; i < plan.length; i++) {
-    const { box, length } = wall(i)
+    const f = wall(i), { box, length } = f
     box(0, -0.45, -0.5, length, 14.35, i === 0 ? -0.33 : 0, gold)
     if (i !== 0) {
-      box(0, -0.25, -0.18, length, 1.62, 0.09, shade)
-      box(0, 1.62, -0.15, length, 1.77, 0.15, stone)
-      for (const [y, h, z, color] of [[12.53, 12.7, 0.09, stone], [13.84, 14.04, 0.16, shade],
-        [14.04, 14.27, 0.23, stone], [14.27, 14.39, 0.36, white]]) box(0, y, -0.28, length, h, z, color)
+      trimBands(f, 0, length, [
+        [-0.25, 1.62, 0, -0.18, 0.09, shade],
+        [1.62, 1.77, 0, -0.15, 0.15, stone],
+        [12.53, 12.7, 0, -0.28, 0.09, stone],
+        [13.84, 14.04, 0, -0.28, 0.16, shade],
+        [14.04, 14.27, 0, -0.28, 0.23, stone],
+        [14.27, 14.39, 0, -0.28, 0.36, white],
+      ])
     }
   }
   const triangles = earcut(plan.flat())
@@ -52,11 +59,10 @@ export function draw(batch, spec) {
       face([[x, y, 0], r, back, [x, y, -depth]], metal)
       if (f === frame) face([[x, 14.25, -depth], [axis, 14.25, -depth], back, [x, y, -depth]], gold)
       face([[x, 13.88, 0], [axis, 13.88, 0], r, [x, y, 0]], gold)
-      for (const [dy, h, z, color] of [[-0.39, -0.22, 0.13, stone], [-0.22, -0.14, 0.19, shade],
-        [-0.14, 0, 0.26, white], [0, 0.1, 0.31, metal]]) {
-        face([[x, y + dy, z], [axis, ridge + dy, z], [axis, ridge + h, z], [x, y + h, z]], color)
-        face([[x, y + h, z], [axis, ridge + h, z], [axis, ridge + h, -0.08], [x, y + h, -0.08]], color)
-      }
+      rakeBands(f, [x, y], [axis, ridge], [
+        [-0.39, -0.22, 0.13, stone], [-0.22, -0.14, 0.19, shade],
+        [-0.14, 0, 0.26, white], [0, 0.1, 0.31, metal],
+      ], { back: -0.08 })
     }
   }
   gable(frame, 6.38, 17.2, 0.456, 24.3)
@@ -64,9 +70,6 @@ export function draw(batch, spec) {
   gable(wall(15), 6.92, 17.15, 0.377, 11)
   box(6.31, 17.17, -0.11, 6.45, 19.12, 0.04, 0x69897e)
   box(5.95, 18.47, -0.13, 6.81, 18.61, 0.07, 0x69897e)
-  function panel(f, l, y, r, h, z, c, kind = 0) {
-    f.face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], c, kind)
-  }
   function roundhead(f, x, y, top, r, z, w, c, trim, deep, n = 10) {
     const spring = top - r
     const d = z - deep, kind = c === glass ? 9.375 : 0

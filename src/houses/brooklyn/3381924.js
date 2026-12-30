@@ -2,6 +2,7 @@ import earcut from 'earcut'
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { roundel as roundelProfile } from '../../kit/roundels.js'
 
 const wall = 0x807770, trim = 0xd5cab9, shade = 0xada192, joinery = 0x635c57
 const iron = 0x292831, pane = 0x46515b, roof = 0x525156, white = 0xebe6d8
@@ -99,18 +100,17 @@ function opening(f, x, y, h, r, type = 'sash') {
   return edge
 }
 
-function disk(f, x, y, r, z, color, steps = 24) {
-  const edge = arc(x, y, r, steps, 0, tau)
-  for (let i = 1; i < edge.length; i++) f.face([[x, y, z], [...edge[i - 1], z], [...edge[i], z]], color)
+function disk(f, x, y, r, z, color, segments = 24) {
+  roundelProfile(f, { x, y, segments }, ({ disc }) => disc(r, z, color))
 }
 
 function roundel(f, x, y) {
   disk(f, x, y, 0.62, 0.016, joinery)
   disk(f, x, y, 0.49, 0.023, 0x63666a)
-  const ring = (r) => arc(x, y, r, 24, 0, tau)
-  skin(f, ring(0.5), ring(0.59), 0.03, 0.107, shade)
-  skin(f, ring(0.59), ring(0.67), 0.107, 0.107, trim)
-  skin(f, ring(0.67), ring(0.77), 0.107, 0, shade)
+  for (const [r, z, R, Z, color] of [[0.5, 0.03, 0.59, 0.107, shade],
+    [0.59, 0.107, 0.67, 0.107, trim], [0.67, 0.107, 0.77, 0, shade]]) {
+    roundelProfile(f, { x, y, segments: 24 }, ({ band }) => band(r, z, R, Z, color))
+  }
 }
 
 // A sparse, illustrative suggestion of the broken stone courses. Don't cross

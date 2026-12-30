@@ -1,5 +1,8 @@
 import { rowFrame } from '../../row-frame.js'
 import { archHead } from '../../kit/arches.js'
+import { roundel } from '../../kit/roundels.js'
+import { rakeBands } from '../../kit/rake.js'
+import { trimBands } from '../../kit/trim.js'
 
 // Decatur Street. Local +z faces the pavement; elevation zero is sidewalk grade.
 const brick = 0xc79868, gold = 0xd8ae7b, shade = 0x916244, ashlar = 0xaba193
@@ -11,16 +14,11 @@ function panel({ face }, x, y, w, h, z, color, kind = 0) {
   face([[x, y, z], [x+w, y, z], [x+w, y+h, z], [x, y+h, z]], color, kind)
 }
 
-function arc({ face }, x, y, z, r, width, color, full = false, n = 14) {
-  const p = (i, size) => {
-    const a = i * Math.PI * (full ? 2 : 1) / n
-    return [x + size * Math.cos(a), y + size * Math.sin(a), z]
-  }
-  for (let i = 0; i < n; i++) {
-    const pts = [p(i,r), p(i+1,r)]
-    if (width >= r) face([...pts, [x,y,z]], color)
-    else face([...pts, p(i+1,r-width), p(i,r-width)], color)
-  }
+function arc(f, x, y, z, r, width, color, n = 14) {
+  archHead(f,{x,spring:y,radius:r,segments:n},({fan,band}) => {
+    if (width >= r) fan(z,color)
+    else band(0,z,-width,z,color)
+  })
 }
 
 // Fill the spandrels against the actual curve, with a reveal down to the glass plane.
@@ -31,13 +29,14 @@ function head(f, x, spring, r, top, color) {
     fan(-0.22, glass[1], 9.375)
   })
   for (const [offset, width, z, c] of [[0,0.075,-0.114,oak],[0.078,0.078,0.046,white]])
-    arc(f,x,spring,z,r+offset,width,c,false,20)
+    arc(f,x,spring,z,r+offset,width,c,20)
 }
 
 function rose(f,x,y,r) {
-  arc(f,x,y,-0.182,r,r,0x516e86,true,16)
-  arc(f,x,y,-0.146,r+0.042,0.065,oak,true,16)
-  arc(f,x,y,-0.171,r*0.73,0.029,0xb69a63,true,16)
+  const circle = {x,y,segments:16}
+  roundel(f,circle,({fan}) => fan(r,-0.182,0x516e86))
+  for (const [radius,width,z,c] of [[r+0.042,0.065,-0.146,oak],[r*0.73,0.029,-0.171,0xb69a63]])
+    roundel(f,circle,({band}) => band(radius,z,radius-width,z,c))
   for (let i=0; i<8; i++) {
     const a = i*Math.PI/4, u=x+r*0.48*Math.cos(a), v=y+r*0.48*Math.sin(a)
     f.face([[u-r*0.2,v,-0.16],[u,v+r*0.23,-0.16],[u+r*0.2,v,-0.16],[u,v-r*0.23,-0.16]], i%2 ? ivory : 0x776678)
@@ -72,8 +71,8 @@ function light(f, x, y, r, spring, columns, arched, top) {
   if (columns===4) {
     rose(f,x,spring+1.101,0.474)
     for (const dir of [-1,1]) rose(f,x+dir*0.804,spring+0.555,0.318)
-    arc(f,x,spring,0.116,r+0.18,0.081,ashlar,false,24)
-    arc(f,x,spring,0.16,r+0.283,0.112,white,false,24)
+    arc(f,x,spring,0.116,r+0.18,0.081,ashlar,24)
+    arc(f,x,spring,0.16,r+0.283,0.112,white,24)
     f.face([[x-0.12,11.44,0.177],[x+0.12,11.44,0.177],[x+0.224,12.33,0.248],[x-0.224,12.33,0.248]],ivory)
     box(x-0.25,12.26,0.18,x+0.25,12.35,0.29,white)
   } else {
@@ -104,10 +103,12 @@ function door(f,x) {
     box(p-0.225,1.18,-0.262,p+0.225,1.51,0.202,ivory)
     box(p-0.242,0,0.13,p+0.242,1.32,1.46,0xa8624b)
   }
-  box(x-1.337,4.3,-0.34,x+1.337,5.154,0.152,white)
-  box(x-1.41,4.54,0.126,x+1.41,4.615,0.225,ivory)
-  box(x-1.526,5.11,-0.145,x+1.526,5.235,0.34,ashlar)
-  box(x-1.625,5.234,-0.131,x+1.625,5.318,0.386,white)
+  trimBands(f,x,x,[
+    [4.3,5.154,1.337,-0.34,0.152,white],
+    [4.54,4.615,1.41,0.126,0.225,ivory],
+    [5.11,5.235,1.526,-0.145,0.34,ashlar],
+    [5.234,5.318,1.625,-0.131,0.386,white],
+  ])
   for (const dx of [-1.48,0,1.48]) {
     arc(f,x+dx,5.316,0.224,0.217,0.217,ivory)
     arc(f,x+dx,5.316,0.231,0.197,0.032,ashlar)
@@ -124,8 +125,8 @@ function door(f,x) {
 function frieze(f,l,r,h,z) {
   const { box }=f
   box(l,h-1.544,-0.36,r,h-0.22,z,red)
-  for (const [dy,w,d,c] of [[-1.544,0.086,0.092,wine],[-0.79,0.071,0.065,copper],[-0.54,0.057,0.14,wine],[-0.27,0.13,0.314,wine],[-0.14,0.14,0.405,red]])
-    box(l-d*0.33,h+dy,z-0.012,r+d*0.33,h+dy+w,z+d,c)
+  const courses = [[-1.544,0.086,0.092,wine],[-0.79,0.071,0.065,copper],[-0.54,0.057,0.14,wine],[-0.27,0.13,0.314,wine],[-0.14,0.14,0.405,red]]
+  trimBands(f,l,r,courses.map(([dy,w,d,c]) => [h+dy,h+dy+w,d*0.33,z-0.012,z+d,c]))
   const n=Math.round((r-l)/0.54)
   for(let i=0;i<n;i++) {
     const x=l+(i+0.5)*(r-l)/n
@@ -153,8 +154,7 @@ function crown(f) {
   for (const sign of [-1,1]) {
     const e=9.19+sign*2.77
     face([[e,13.48,0.112],peak,[9.19,15.56,-1.25],[e,13.48,-1.25]],wine)
-    for(const [dy,z,c] of [[-0.39,0.175,wine],[-0.14,0.255,copper]])
-      face([[e,13.48+dy,z],[9.19,15.56+dy,z],[9.19,15.7+dy,z],[e,13.62+dy,z]],c)
+    rakeBands(f,[e,13.48],[9.19,15.56],[[-0.39,-0.25,0.175,wine],[-0.14,0,0.255,copper]])
     for(let i=1;i<=9;i++) {
       const x=9.19+sign*i*0.255, y=15.11-i*0.191
       box(x-0.057,y-0.123,0.106,x+0.057,y,0.219,wine)

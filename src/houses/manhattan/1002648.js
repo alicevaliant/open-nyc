@@ -2,6 +2,9 @@
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { corniceBands } from '../../kit/cornice.js'
+import { trimBands } from '../../kit/trim.js'
+import { roundel } from '../../kit/roundels.js'
 
 function shell({ face, length }, ring, fit) {
   const [a, b] = ring
@@ -112,8 +115,9 @@ function pair(f, x, b, h, r, spacing) {
 function band(f, l, r) {
   f.box(l,8.11,-0.1,r,8.21,0.107,light)
   for (let x = l+0.24; x < r-0.08; x += 0.54) f.box(x-0.09,7.79,0,x+0.09,8.12,0.156,stone)
-  for (const [b,h,z,color] of [[8.2,8.32,0.19,brick],[8.32,8.42,0.24,slate],[8.42,8.53,0.31,light]])
-    f.box(l,b,-0.05,r,h,z,color)
+  corniceBands(f, l, r, 8.2, [
+    [8.32, -0.05, 0.19, brick], [8.42, -0.05, 0.24, slate], [8.53, -0.05, 0.31, light],
+  ])
   for (let x = l+0.05; x < r; x += 0.159) panel(f,x-0.024,8.25,x+0.024,8.33,0.207,light)
 }
 
@@ -141,9 +145,11 @@ function tower(f, w) {
   for (const u of [x-1.075,x+1.075]) column(f,u,4.23,5.935,0.05,0.106)
   band(f,0,w)
   for (const [b,h] of rows) pair(f,x,b,h,0.49,0.595)
-  f.box(-0.054,18.61,-0.33,w+0.054,18.79,0.154,slate)
-  f.box(-0.105,18.79,-0.38,w+0.105,18.93,0.226,0x393333)
-  f.box(0,18.81,-0.34,w,19.27,0,slate)
+  trimBands(f, 0, w, [
+    [18.61, 18.79, 0.054, -0.33, 0.154, slate],
+    [18.79, 18.93, 0.105, -0.38, 0.226, 0x393333],
+    [18.81, 19.27, 0, -0.34, 0, slate],
+  ])
 }
 
 function ramp(f, x1,y1,x2,y2,h,z,color) {
@@ -199,11 +205,10 @@ function nave(f) {
   f.box(0.78,9.89,-0.055,w-0.78,10.1,0.258,light)
   arch(f,x,10.1,14.11,1.55,-0.34,mould,true)
   pair(f,x,10.1,14.79,0.59,0.749)
-  for (let i = 0; i < 20; i++) {
-    const p = (j,r,z) => [x+r*Math.cos(Math.PI*j/10),15.067+r*Math.sin(Math.PI*j/10),z]
-    f.face([[x,15.067,-0.17],p(i,0.375,-0.17),p(i+1,0.375,-0.17)],glass,9.375)
-    f.face([p(i,0.375,-0.17),p(i+1,0.375,-0.17),p(i+1,0.446,0.091),p(i,0.446,0.091)],light)
-  }
+  roundel(f, { x, y: 15.067, segments: 20 }, ({ disc, band }) => {
+    disc(0.375, -0.17, glass, 9.375)
+    band(0.375, -0.17, 0.446, 0.091, light)
+  })
   for (const u of [x-1.74,x+1.74]) column(f,u,10.1,14.11,0.049,0.154)
   arch(f,x,1.13,5.24,2.22,-0.334,[[0,0.39,brick],[0.14,0.425,light],[0.32,0.431,recess],[0.104,0.492,stone]],true)
   const point = (j,r) => [x+r*Math.cos(Math.PI*j/32),5.24+r*Math.sin(Math.PI*j/32),0.445]

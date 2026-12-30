@@ -1,6 +1,7 @@
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { trimBands } from '../../kit/trim.js'
 import { lettering } from '../../lettering.js'
 
 const brick = 0x94544a, buff = 0xb0715e, dark = 0x593734, pale = 0xe4c8a7
@@ -47,9 +48,11 @@ function entrance(f, x, r, step) {
       panel(f, l - 0.13 * r, y, l + 0.13 * r, y + 0.79, 0.105, y > 1 ? shade : dark)
     }
     const a = x + sign * (r + 0.16)
-    f.box(a - 0.22, 3.23, -0.02, a + 0.22, 3.4, 0.41, dark)
-    f.box(a - 0.12, 2.44, 0.31, a + 0.12, 2.71, 0.58, pale)
-    f.box(a - 0.065, 2.16, 0.28, a + 0.065, 2.46, 0.5, iron)
+    trimBands(f, a, a, [
+      [3.23, 3.4, 0.22, -0.02, 0.41, dark],
+      [2.44, 2.71, 0.12, 0.31, 0.58, pale],
+      [2.16, 2.46, 0.065, 0.28, 0.5, iron],
+    ])
   }
   panel(f, x - 0.82 * r, b + 2.38, x + 0.82 * r, 3.33, 0.064, pale)
   for (let i = -2; i <= 2; i++) {
@@ -80,9 +83,11 @@ function pier(f, x, w, top) {
 }
 
 function nave(f) {
-  for (const [y, h, c] of [[-0.55, 0.86, ashlar], [3.28, 3.42, dark], [6.12, 6.28, dark]]) {
-    f.box(5.16, y, -0.06, 23.24, h, 0.08, c)
-  }
+  trimBands(f, 5.16, 23.24, [
+    [-0.55, 0.86, 0, -0.06, 0.08, ashlar],
+    [3.28, 3.42, 0, -0.06, 0.08, dark],
+    [6.12, 6.28, 0, -0.06, 0.08, dark],
+  ])
   for (const x of [7.02, 21.24]) {
     lights(f, x, 6.34, 0.78, 7.46, 2)
     panel(f, x - 0.64, 3.5, x + 0.64, 5.39, 0.099, window, glass)
@@ -164,9 +169,12 @@ function hip(f, depth, y, peak) {
 
 function towerFace(f, tall, door) {
   const w = f.length, x = w / 2
-  for (const [y, h] of [[-0.54, 0.72], [3.21, 3.38], [6.99, 7.18], [11.67, 11.88]]) {
-    f.box(-0.08, y, -0.12, w + 0.08, h, 0.137, y < 0 ? ashlar : dark)
-  }
+  trimBands(f, 0, w, [
+    [-0.54, 0.72, 0.08, -0.12, 0.137, ashlar],
+    [3.21, 3.38, 0.08, -0.12, 0.137, dark],
+    [6.99, 7.18, 0.08, -0.12, 0.137, dark],
+    [11.67, 11.88, 0.08, -0.12, 0.137, dark],
+  ])
   for (const a of [0.37, w - 0.37]) pier(f, a, 0.74, 6.84)
   if (door) entrance(f, x, 1.18, 4)
   else for (const a of [-1.17, 0, 1.17]) lights(f, x + a, 3.49, 0.39, 4.99, 1)
@@ -183,7 +191,7 @@ function belfry(f) {
   const w = f.length, x = w / 2
   for (const a of [x - 0.89, x + 0.89]) lights(f, a, 17.47, 0.58, 21.31, 1, shade)
   arcade(f, 0.56, w - 0.56, 22.76, 6)
-  for (const y of [17.06, 23.65, 24.92]) f.box(-0.1, y, -0.05, w + 0.1, y + 0.18, 0.19, dark)
+  trimBands(f, 0, w, [17.06, 23.65, 24.92].map(y => [y, y + 0.18, 0.1, -0.05, 0.19, dark]))
 }
 
 function side(f) {

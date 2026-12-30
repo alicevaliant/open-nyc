@@ -1,6 +1,7 @@
 import { rowFrame } from '../../row-frame.js'
 import { lettering } from '../../lettering.js'
 import { panel } from '../../kit/panel.js'
+import { trimBands } from '../../kit/trim.js'
 
 // Temple Emanu-El, Post Avenue. The captioned view looks across the
 // street-left corner, almost down the front wall. +z points to the street.
@@ -66,8 +67,10 @@ function entry(f) {
     face([[x, 1.18, -0.31], [x, 4.13, -0.31], [x, 4.13, 0], [x, 1.18, 0]], shadow)
     box(x - 0.058, 1.18, -0.02, x + 0.058, 4.13, 0.069, white)
   }
-  box(4.88, 3.92, -0.32, 7.28, 4.13, 0.11, lining)
-  box(4.79, 4.1, -0.03, 7.37, 4.19, 0.19, white)
+  trimBands(f, 4.98, 7.18, [
+    [3.92, 4.13, 0.10, -0.32, 0.11, lining],
+    [4.1, 4.19, 0.19, -0.03, 0.19, white],
+  ])
   box(4.21, 2.21, 0, 4.82, 3.28, 0.071, 0xb3a68e)
   panel(f, 4.26, 2.27, 4.77, 3.22, 0.08, 0x71604c)
   face([[4.21, 3.28, 0.072], [4.82, 3.28, 0.072], [4.515, 3.46, 0.072]], lining)
@@ -90,9 +93,11 @@ function exterior(f, side, opposite) {
     for (let a = 0.055; a < w - 0.04; a += 0.137) {
       panel(wall, a, 7.1, a + 0.031, 8.68, 0.014, shadow)
     }
-    wall.box(0, 8.58, 0, w, 8.68, 0.081, white)
-    wall.box(0, 8.73, 0, w, 9.03, 0.144, lining)
-    wall.box(0, 9.03, 0, w, 9.16, 0.187, white)
+    trimBands(wall, 0, w, [
+      [8.58, 8.68, 0, 0, 0.081, white],
+      [8.73, 9.03, 0, 0, 0.144, lining],
+      [9.03, 9.16, 0, 0, 0.187, white],
+    ])
   }
   box(-0.058, 0.04, -0.12, 0.061, 7.1, 0.079, lap)
   box(-0.058, 7.1, -0.12, 0.061, 8.76, 0.079, white)
@@ -134,10 +139,12 @@ function portico(f) {
   box(2.26, 7.1, 0, 10, 8.44, 2.22, lining)
   for (let x = 2.32; x < 9.96; x += 0.125) panel(f, x, 7.1, x + 0.02, 8.44, 2.229, shadow)
   lettering(f, 'TEMPLE EMANU-EL', 6.14, 7.49, 2.263, 7.19, 0.437, 0x332c29, 1.08, 0)
-  box(2.2, 8.4, 0, 10.08, 8.55, 2.28, white)
-  box(2.16, 8.55, 0, 10.12, 8.81, 2.34, lining)
-  box(2.05, 8.81, 0, 10.23, 8.94, 2.46, white)
-  box(2.16, 8.94, 0, 10.12, 9.18, 2.26, shadow)
+  trimBands(f, 2.16, 10.12, [
+    [8.4, 8.55, -0.04, 0, 2.28, white],
+    [8.55, 8.81, 0, 0, 2.34, lining],
+    [8.81, 8.94, 0.11, 0, 2.46, white],
+    [8.94, 9.18, 0, 0, 2.26, shadow],
+  ])
   face([[1.96, 9.02, 2.36], [10.32, 9.02, 2.36], [6.14, 10.78, 2.36]], lining)
   for (let i = 1; i <= 10; i++) {
     const y = 9.02 + i * 0.149, w = (10.78 - y) / 0.421

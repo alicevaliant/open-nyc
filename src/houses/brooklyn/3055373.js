@@ -1,6 +1,9 @@
 import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
 import { TILE } from '../../geo.js'
+import { trimBands } from '../../kit/trim.js'
+import { roundel } from '../../kit/roundels.js'
+import { rakeBands } from '../../kit/rake.js'
 
 const stone = 0xc5ab90, gold = 0xddc3a1, shade = 0x856a59, dark = 0x594f4a
 const slate = 0x504f55, glass = 0x43454b, door = 0x302524
@@ -9,9 +12,8 @@ function panel({ face }, l, r, y, h, z = 0, color = stone, kind = 0) {
   face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
 }
 
-function ring({ face }, x, y, z, radius, w, color, count = 20) {
-  const p = (i, r) => [x + r * Math.cos(i * 2 * Math.PI / count), y + r * Math.sin(i * 2 * Math.PI / count), z]
-  for (let i = 0; i < count; i++) face([p(i, radius), p(i + 1, radius), p(i + 1, radius + w), p(i, radius + w)], color)
+function ring(f, x, y, z, radius, w, color, segments = 20) {
+  roundel(f, { x, y, segments }, ({ band }) => band(radius, z, radius + w, z, color))
 }
 
 // Line a real opening. A small offset between the two arcs produces the
@@ -71,10 +73,17 @@ function tower(f, l, r, singleSlit, axes) {
   for (const u of axes) {
     for (const y of [15.3, 16.58, 17.82]) panel(f, u - 0.52, u + 0.52, y, y + 0.084, 0.138, dark)
   }
-  for (const [y, h, z, paint] of [[3.61, 0.136, 0.16, shade], [6.81, 0.14, 0.148, shade],
-    [10.16, 0.137, 0.188, dark], [11.26, 0.197, 0.149, gold], [13.8, 0.183, 0.21, dark],
-    [19.84, 0.132, 0.21, shade], [20.5, 0.185, 0.31, dark], [20.685, 0.107, 0.351, gold], [21.98, 0.17, 0.205, dark]])
-    box(l - 0.02, y, -0.04, r + 0.02, y + h, z, paint)
+  trimBands(f, l, r, [
+    [3.61, 3.61 + 0.136, 0.02, -0.04, 0.16, shade],
+    [6.81, 6.81 + 0.14, 0.02, -0.04, 0.148, shade],
+    [10.16, 10.16 + 0.137, 0.02, -0.04, 0.188, dark],
+    [11.26, 11.26 + 0.197, 0.02, -0.04, 0.149, gold],
+    [13.8, 13.8 + 0.183, 0.02, -0.04, 0.21, dark],
+    [19.84, 19.84 + 0.132, 0.02, -0.04, 0.21, shade],
+    [20.5, 20.5 + 0.185, 0.02, -0.04, 0.31, dark],
+    [20.685, 20.685 + 0.107, 0.02, -0.04, 0.351, gold],
+    [21.98, 21.98 + 0.17, 0.02, -0.04, 0.205, dark],
+  ])
   for (const u of [l + 0.41, r - 0.41]) {
     for (const [y, h, z] of [[-0.45, 3.72, 0.54], [3.72, 6.92, 0.463], [6.92, 10.52, 0.381], [10.52, 13.9, 0.314], [13.9, 19.83, 0.226]]) {
       box(u - 0.397, y, -0.026, u + 0.397, h - 0.19, z, stone)
@@ -86,13 +95,13 @@ function tower(f, l, r, singleSlit, axes) {
   }
 }
 
-function gable({ face }, x, r, spring, peak, z, paint) {
+function gable(f, x, r, spring, peak, z, paint) {
+  const { face } = f
   const a = [x - r, spring, z], b = [x, peak, z], c = [x + r, spring, z]
   face([a, b, c], paint)
   for (const p of [a, c]) {
     face([p, b, [x, peak, 0], [p[0], spring, 0]], slate)
-    face([[p[0], spring, z + 0.04], [x, peak, z + 0.04], [x, peak - 0.14, z + 0.04],
-      [p[0], spring - 0.14, z + 0.04]], dark)
+    rakeBands(f, [p[0], spring], [x, peak], [[0, -0.14, z + 0.04, dark]])
   }
 }
 

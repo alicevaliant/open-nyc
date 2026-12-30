@@ -1,9 +1,12 @@
+import { archHead } from '../../kit/arches.js'
+import { roundel } from '../../kit/roundels.js'
 import { rowFrame } from '../../row-frame.js'
 
 // 23rd Avenue. The scan resolves a taller gable between two lower pitches.
 // Dimensions in metres, d positive away from the street.
 export function draw(batch, spec) {
-  const { face, box } = rowFrame(batch, spec.ring[0], spec.ring[1], -0.68)
+  const f = rowFrame(batch, spec.ring[0], spec.ring[1], -0.68)
+  const { face, box } = f
   const mid = 5.48
   const wall = 0xbebbb5, roof = 0x924c38, edge = 0xe1ded5
 
@@ -38,13 +41,10 @@ export function draw(batch, spec) {
     box(x - 5 * w, y + 7 * w, z - w, x + 5 * w, y + 9 * w, z + w + 0.003, color)
   }
   function arc(x, y, radius, z, color, width = 0, kind = 0, rise = 0) {
-    const point = (i, r) => [x + Math.cos(i * Math.PI / 16) * r, y + Math.sin(i * Math.PI / 16) * (r + rise), z]
-    for (let i = 0; i < 16; i++) {
-      const pts = [point(i, radius), point(i + 1, radius)]
-      if (width) pts.push(point(i + 1, radius - width), point(i, radius - width))
-      else pts.push([x, y, z])
-      face(pts, color, kind)
-    }
+    archHead(f, { x, spring: y, radius, rise: radius + rise, segments: 16 }, ({ band, fan }) => {
+      if (width) band(0, z, -width, z, color)
+      else fan(z, color, kind)
+    })
   }
   // Perforated screens: pale annuli and crossed bars over dark lights.
   function screen(x, y, rows, z, single = false) {
@@ -53,8 +53,8 @@ export function draw(batch, spec) {
     panel(x - w, y, x + w, spring, z, glass, 9.25)
     arc(x, spring, w, z, glass, 0, 9.25)
     function rose(cx, cy) {
-      const p = (i, r) => [cx + r * Math.cos(i * Math.PI / 4), cy + r * Math.sin(i * Math.PI / 4), z + 0.016]
-      for (let i = 0; i < 8; i++) face([p(i, 0.156), p(i + 1, 0.156), p(i + 1, 0.10), p(i, 0.10)], marble)
+      roundel(f, { x: cx, y: cy, segments: 8 }, ({ band }) =>
+        band(0.156, z + 0.016, 0.10, z + 0.016, marble))
       panel(cx - 0.02, cy - 0.107, cx + 0.02, cy + 0.107, z + 0.021, marble)
       panel(cx - 0.107, cy - 0.02, cx + 0.107, cy + 0.02, z + 0.024, marble)
     }

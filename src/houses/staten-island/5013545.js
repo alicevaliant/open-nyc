@@ -1,5 +1,6 @@
 import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
+import { roundel } from '../../kit/roundels.js'
 
 const stone = [0x545455, 0x56575a, 0x595853, 0x494e52, 0x66615d, 0x5d5b58]
 const joint = 0x787571, trim = 0x92816e, cap = 0xafa08b, dark = 0x383638
@@ -71,11 +72,8 @@ function endWall(face, outline, apertures, span, courses) {
 }
 
 function rim(face, x, y, z, radius, thickness, count, color) {
-  const inner = circle(x, y, radius - thickness, count), outer = circle(x, y, radius, count)
-  for (let i = 0; i < count; i++) {
-    const j = (i + 1) % count
-    face([inner[i], inner[j], outer[j], outer[i]].map(p => [...p, z]), color)
-  }
+  roundel({ face }, { x, y, segments: count }, ({ band }) =>
+    band(radius - thickness, z, radius, z, color))
 }
 
 export function draw(batch, spec) {
@@ -152,10 +150,8 @@ export function draw(batch, spec) {
   for (let i = 0; i < 8; i++) {
     const t = i * Math.PI / 4, x = cx + 1.204 * Math.cos(t), y = cy + 1.204 * Math.sin(t)
     rim(face, x, y, -0.151, 0.464, 0.075, 20, dark)
-    const v = circle(x, y, 0.389, 20)
-    for (let j = 0; j < 20; j++) {
-      face([[x, y, -0.22], [...v[j], -0.22], [...v[(j + 1) % 20], -0.22]], j % 3 ? 0x536967 : 0x617477, 9.375)
-    }
+    roundel({ face }, { x, y, segments: 20 }, ({ disc }, j) =>
+      disc(0.389, -0.22, j % 3 ? 0x536967 : 0x617477, 9.375))
   }
   for (const x of [cx - 0.21, cx + 0.21]) rim(face, x, 11.42, -0.18, 0.23, 0.048, 14, trim)
   box(cx - 0.74, cy - 0.026, -0.204, cx + 0.74, cy + 0.026, -0.129, iron)

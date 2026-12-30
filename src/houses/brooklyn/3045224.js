@@ -1,14 +1,17 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { bars } from '../../kit/bars.js'
+import { trimBands } from '../../kit/trim.js'
+import { roundel } from '../../kit/roundels.js'
 
 // 767 Putnam Avenue. In the frontage frame +z runs out toward the avenue.
 const brick = 0x9a554b, dark = 0x64352c, buff = 0xc39470, pale = 0xd5c9b7
 const stone = 0xada699, trim = 0xe3ddcf, gray = 0x868076, slate = 0x605d5b
 const iron = 0x514d4a, gate = 0xa5a7a1, wood = 0x4f352e, glass = 0x394956
 
-function arc({ face }, x, y, inner, outer, z, color, count = 16) {
+function arc({ face }, x, y, inner, outer, z, color) {
   const p = (i, r) => [x + r * Math.cos(i * Math.PI / 16), y + r * Math.sin(i * Math.PI / 16), z]
-  for (let i = 0; i < count; i++) {
+  for (let i = 0; i < 16; i++) {
     const points = [p(i, inner), p(i, outer), p(i + 1, outer)]
     if (inner) points.push(p(i + 1, inner))
     face(points, color)
@@ -115,9 +118,11 @@ function diamond({ face }, x, y, z, r, color) {
 
 function pier(f, x) {
   const { box } = f
-  box(x-1.23,2.35,-0.02,x+1.23,2.88,0.51,stone)
-  box(x-1.34,2.24,-0.02,x+1.34,2.38,0.61,gray)
-  box(x-1.11,2.85,-0.02,x+1.11,3.03,0.47,pale)
+  trimBands(f,x,x,[
+    [2.35,2.88,1.23,-0.02,0.51,stone],
+    [2.24,2.38,1.34,-0.02,0.61,gray],
+    [2.85,3.03,1.11,-0.02,0.47,pale],
+  ])
   box(x-0.81,3,0,x+0.81,15.33,0.29,buff)
   panel(f,x-0.4,3.13,x+0.4,15.17,0.3,brick)
   for (const i of [-1,1]) {
@@ -137,24 +142,17 @@ function pier(f, x) {
   box(x-0.26,9.22,0.27,x+0.26,9.33,0.53,pale)
   panel(f,x-0.65,0,x+0.65,1.73,0.16,wood)
   panel(f,x-0.55,0,x+0.55,1.61,0.17,iron)
-  for (let i=-8; i<=8; i++) {
-    const l=x+i*0.164
-    box(l-0.018,-0.17,3.53,l+0.018,1.68,3.57,gate)
-  }
+  bars(f,{ x, first:-8, count:17, pitch:0.164 },[[0.018,-0.17,1.68,3.53,3.57,gate]])
   for (const y of [0.15,1.45]) box(x-1.39,y,3.52,x+1.39,y+0.053,3.6,gate)
   for (const dx of [-1.37,1.37]) box(x+dx-0.05,-0.15,3.47,x+dx+0.05,1.77,3.62,gray)
 }
 
-function door(f, x, r, bars) {
-  const { box } = f
+function door(f, x, r, bays) {
   panel(f,x-r,1.73,x+r,4.5,0.02,wood)
   panel(f,x-r+0.04,1.86,x+r-0.04,4.43,0.03,0x292224)
-  for (let i=0; i<=bars; i++) {
-    const l=x-r+2*r*i/bars
-    box(l-0.014,1.75,0.17,l+0.014,4.5,0.2,gate)
-  }
-  for (const y of [1.87,3.03,3.21,4.46]) box(x-r,y,0.156,x+r,y+0.047,0.21,gate)
-  for (const dx of bars===8 ? [-0.36,0.36] : [0]) {
+  bars(f,{ x:x-r, count:bays+1, span:2*r, divisions:bays },[[0.014,1.75,4.5,0.17,0.2,gate]])
+  trimBands(f,x-r,x+r,[1.87,3.03,3.21,4.46].map(y => [y,y+0.047,0,0.156,0.21,gate]))
+  for (const dx of bays===8 ? [-0.36,0.36] : [0]) {
     for (const y of [2.37,2.6,3.78,4.01]) {
       diamond(f,x+dx,y,0.218,0.14,gate)
       diamond(f,x+dx,y,0.225,0.091,iron)
@@ -178,17 +176,21 @@ function portal(f, x) {
     panel(f,cx-0.142,2.25,cx+0.142,4.43,0.53,gray)
     box(cx-0.25,4.46,0.3,cx+0.25,4.61,0.59,gray)
   }
-  box(x-3.48,5.31,0,x+3.48,5.58,0.59,stone)
-  box(x-2.88,5.85,0,x+2.88,6.03,0.67,gray)
-  box(x-2.98,6.03,0,x+2.98,6.15,0.8,trim)
+  trimBands(f,x,x,[
+    [5.31,5.58,3.48,0,0.59,stone],
+    [5.85,6.03,2.88,0,0.67,gray],
+    [6.03,6.15,2.98,0,0.8,trim],
+  ])
   arc(f,x,6.17,0,1.35,0.46,stone)
   arc(f,x,6.17,1.29,1.43,0.67,trim)
   arc(f,x,6.17,1.1,1.2,0.68,gray)
-  arc(f,x,6.59,0,0.46,0.57,pale,32)
-  arc(f,x,6.59,0.34,0.46,0.61,gray,32)
+  const medallion = { x, y:6.59, segments:32 }
+  roundel(f,medallion,({ disc }) => disc(0.46,0.57,pale))
+  roundel(f,medallion,({ radial }) => radial(0.34,0.61,0.46,0.61,gray))
   for (const dx of [-1.25,1.25]) {
-    arc(f,x+dx,6.32,0,0.23,0.71,pale,32)
-    arc(f,x+dx,6.32,0.08,0.13,0.72,stone,32)
+    const rosette = { x:x+dx, y:6.32, segments:32 }
+    roundel(f,rosette,({ disc }) => disc(0.23,0.71,pale))
+    roundel(f,rosette,({ radial }) => radial(0.08,0.72,0.13,0.72,stone))
   }
   box(x-0.18,7.53,0.31,x+0.18,7.78,0.69,trim)
   box(x-0.054,7.77,0.41,x+0.054,8.36,0.59,trim)

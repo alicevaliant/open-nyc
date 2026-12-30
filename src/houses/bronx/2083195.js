@@ -1,4 +1,6 @@
 import { rowFrame } from '../../row-frame.js'
+import { archHead } from '../../kit/arches.js'
+import { trimBands } from '../../kit/trim.js'
 import { panel } from '../../kit/panel.js'
 import { TILE } from '../../geo.js'
 
@@ -10,10 +12,13 @@ const ash = 0x8a8079, slate = 0x625d60, iron = 0x27272c, pane = 0x283143
 function head({ face }, x, y, w, h, z, width, color, depth = 0) {
   const p = (i,r,d) => [x+(w+r)*Math.cos(i*Math.PI/16),y+(h+r)*Math.sin(i*Math.PI/16),z-d]
   for (let i = 0; i < 16; i++) {
-    if (width) face([p(i,0,0),p(i,width,0),p(i+1,width,0),p(i+1,0,0)],color)
-    else face([p(i,0,0),p(i+1,0,0),[x,y,z]],color)
+    face([p(i,0,0),p(i,width,0),p(i+1,width,0),p(i+1,0,0)],color)
     if (depth) face([p(i,0,0),p(i+1,0,0),p(i+1,0,depth),p(i,0,depth)],ash)
   }
+}
+
+function headFill(f, x, spring, radius, rise, z, color) {
+  archHead(f,{x,spring,radius,rise,segments:16},({fan})=>fan(z,color))
 }
 
 function gable({ face }, l,r,a,b,peak,pitch,leftRidge,rightRidge) {
@@ -68,7 +73,7 @@ function nave(f, batch, ring) {
   wall.box(-2.47,-1.38,-0.47,16.9,12.8,0.015,brick,-1)
   for (const x of [-1.07,2.93,6.93,10.93]) {
     panel(wall,x-0.85,4.04,x+0.85,10.47,0.14,pane,9.375)
-    head(wall,x,10.47,0.85,0.32,0.14,0,pane)
+    headFill(wall,x,10.47,0.85,0.32,0.14,pane)
     head(wall,x,10.47,0.85,0.32,0.23,0.16,trim,0.10)
     wall.box(x-0.04,4,0.12,x+0.04,10.77,0.2,ash)
     wall.box(x-1,3.91,0,x+1,4.06,0.29,trim)
@@ -104,7 +109,7 @@ function tower(f, x, left) {
     const p = ([u,h,d]) => [x+Math.sin(angle)*d+Math.cos(angle)*u,h,-2+Math.cos(angle)*d-Math.sin(angle)*u]
     const facet = {face: (points,color) => face(points.map(p),color)}
     panel(facet,-0.47,17.12,0.47,18.67,1.79,iron)
-    head(facet,0,18.67,0.47,0.48,1.79,0,iron)
+    headFill(facet,0,18.67,0.47,0.48,1.79,iron)
     head(facet,0,18.67,0.47,0.48,1.82,0.083,trim)
     for (let j=0;j<10;j++) {
       const y=17.17+0.193*j, w=j===9 ? 0.36 : 0.47
@@ -157,8 +162,7 @@ function screen(f) {
     slab(6.49,9.5,-1.4,10.41,0.55)
     for (const dx of [3.69,4.66,5.89,6.61]) {
       const u=c+dx*s
-      box(u-0.088,10.57,0.32,u+0.088,15.88,0.58,light)
-      box(u-0.123,15.81,0.31,u+0.123,15.93,0.61,trim)
+      trimBands(f,u,u,[[10.57,15.88,0.088,0.32,0.58,light],[15.81,15.93,0.123,0.31,0.61,trim]])
     }
     for (const dx of [4.25,5.69,6.73]) {
       const u=c+s*dx, h=dx>6 ? 12.94 : 10.72
@@ -177,7 +181,7 @@ function screen(f) {
     }
   }
   panel(f,c-3.48,5.1,c+3.48,12.84,0.086,pane,9.375)
-  head(f,c,12.84,3.48,1.42,0.585,0,pane)
+  headFill(f,c,12.84,3.48,1.42,0.585,pane)
   head(f,c,12.84,3.48,1.42,0.98,0.22,trim,0.9)
   for (let i=-5;i<=5;i++) {
     const x=c+i*0.635, h=12.84+1.4*Math.sqrt(1-((x-c)/3.48)**2)
@@ -212,7 +216,7 @@ function porch(f) {
   for (const x of doors) {
     panel(f,x-1.47,1.3,x+1.47,4.78,0.64,ash)
     panel(f,x-1.03,1.32,x+1.03,4.01,1.11,0x5e3021)
-    head(f,x,4.01,1.03,0.26,1.11,0,0x5e3021)
+    headFill(f,x,4.01,1.03,0.26,1.11,0x5e3021)
     head(f,x,4.14,1.41,0.49,1.57,0.17,light,0.94)
     head(f,x,4.14,1.19,0.35,1.11,0.18,ash,0.46)
     panel(f,x-0.02,1.42,x+0.02,4.26,1.14,iron)

@@ -3,6 +3,10 @@ import { panel } from '../../kit/panel.js'
 import { roofCap } from '../../kit/roofs.js'
 import { archHead } from '../../kit/arches.js'
 import { cappedSteps } from '../../kit/entrances.js'
+import { bars } from '../../kit/bars.js'
+import { trimBands } from '../../kit/trim.js'
+import { roundel } from '../../kit/roundels.js'
+import { rakeBands } from '../../kit/rake.js'
 
 const brick = 0xa25741, band = 0x884431, shade = 0x582e29, orange = 0xb96a4b
 const buff = 0xddc9a6, slate = 0x555055, blue = 0x425c68, copper = 0x54877f
@@ -34,12 +38,8 @@ function nave(f, ring) {
   }
 }
 
-function disc(f, x, y, z, r, color, n = 16) {
-  function point(i) {
-    const a = i * 2 * Math.PI / n
-    return [x+r*Math.cos(a),y+r*Math.sin(a),z]
-  }
-  for (let i=0; i<n; i++) f.face([[x,y,z],point(i),point(i+1)],color)
+function disc(f, x, y, z, r, color, segments = 16) {
+  roundel(f,{x,y,segments},({disc}) => disc(r,z,color))
 }
 
 function cross(f, x, y, z) {
@@ -116,10 +116,9 @@ function tower(f,x) {
     const w = .48-.034*i*i
     panel(f,x-w,15.06+.157*i,x+w,15.115+.157*i,.53,copper)
   }
-  for (const [y,c] of [[6.54,buff],[10.51,band],[17.67,shade],[17.92,copper]]) {
-    f.box(l-.064,y,-2.85,r+.064,y+.123,.634,c)
-  }
-  for (let i=-3;i<=3;i++) f.box(x+.376*i-.05,17.62,.48,x+.376*i+.05,17.94,.682,copper)
+  trimBands(f,l,r,[[6.54,buff],[10.51,band],[17.67,shade],[17.92,copper]].map(([y,c]) =>
+    [y,y+.123,.064,-2.85,.634,c]))
+  bars(f,{x,count:7,pitch:.376,first:-3},[[.05,17.62,17.94,.48,.682,copper]])
   const p = [[l,18,-2.8],[l,18,.44],[r,18,.44],[r,18,-2.8]]
   for (let i=0;i<4;i++) f.face([p[i],p[(i+1)%4],[x,19.57,-1.18]],copper,5)
   cross(f,x,19.54,-1.18)
@@ -136,16 +135,17 @@ export function draw(batch,spec) {
     f.face([[x,6,.014],[l,6,.014],[l,10.81,.014],[x,15.51,.014]],brick)
     f.face([[x,15.51,.014],[l,10.81,.014],[l,10.81,-.31],[x,15.51,-.31]],slate)
     f.face([[x,15.51,-.31],[l,10.81,-.31],[l,6,-.31],[x,6,-.31]],brick)
-    f.face([[x,15.51,.057],[l,10.81,.057],[l,10.68,.057],[x,15.38,.057]],buff)
+    rakeBands(f,[x,15.51],[l,10.81],[[0,-.13,.057,buff]])
   }
   cross(f,x,15.49,-.12)
   disc(f,x,11.96,.053,1.49,shade,36)
   disc(f,x,11.96,.067,1.42,band,36)
   disc(f,x,11.96,.082,1.12,dark,36)
   flower(f,x,11.96,.101,1.035,8)
-  for (const [y,h,z,c] of [[5.91,6.1,.14,band],[6.1,6.18,.17,buff],[6.18,6.51,.15,brick],[6.51,6.67,.24,buff],[8.75,8.83,.06,band]]) {
-    f.box(2.56,y,-.05,f.length-2.56,h,z,c)
-  }
+  trimBands(f,2.56,f.length-2.56,[
+    [5.91,6.1,0,-.05,.14,band], [6.1,6.18,0,-.05,.17,buff],
+    [6.18,6.51,0,-.05,.15,brick], [6.51,6.67,0,-.05,.24,buff], [8.75,8.83,0,-.05,.06,band],
+  ])
   for (let i=-2;i<=2;i++) opening(f,x+i*1.55,6.67,8.84,.488,.023,'window')
   for (let i=-1;i<=1;i++) opening(f,x+i*3.11,1.08,3.51,.945,.02,'entry')
   f.box(x-4.42,-.5,-.1,x+4.42,1.08,.95,blue)

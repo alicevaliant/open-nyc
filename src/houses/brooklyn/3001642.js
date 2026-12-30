@@ -1,5 +1,7 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { trimBands } from '../../kit/trim.js'
+import { roundel } from '../../kit/roundels.js'
 
 const brick = 0x994537, red = 0xa44e42, rust = 0x723732, stone = 0x915a4c, edge = 0xbc8270
 const slate = 0x575759, copper = 0x597878, cream = 0xf3ebdc, ash = 0xcfc9bd, iron = 0x302d31
@@ -51,11 +53,10 @@ function east(f) {
 
 // The roundel and lead network suggest the colored glass, not its pictorial contents.
 function leadwork(f, x, y, h) {
-  const at = (i, radius) => [x + radius * Math.cos(i * Math.PI / 12), y + radius * Math.sin(i * Math.PI / 12), 0.083]
-  for (let i = 0; i < 24; i++) {
-    f.face([at(i, 0.4), at(i + 1, 0.4), at(i + 1, 0.47), at(i, 0.47)], i % 3 ? light : lead)
-    f.face([at(i, 0.29), at(i + 1, 0.29), at(i + 1, 0.37), at(i, 0.37)], i % 4 ? 0x50677c : 0x926458)
-  }
+  roundel(f, { x, y, segments: 24 }, ({ band }, i) => {
+    band(0.4, 0.083, 0.47, 0.083, i % 3 ? light : lead)
+    band(0.29, 0.083, 0.37, 0.083, i % 4 ? 0x50677c : 0x926458)
+  })
   for (let i = -2; i <= 2; i++) {
     const a = x + 0.24 * i
     panel(f, a - 0.008, y - h, a + 0.008, y + 0.74, 0.078, lead)
@@ -70,9 +71,11 @@ function windowBay(f, x, y, h, r, pediment = true) {
     const c = a === l ? a - 0.11 : a + 0.11
     box(c - 0.06, y, -0.02, c + 0.06, h, 0.22, red)
   }
-  box(l, y, 0.017, u, y + 0.084, 0.137, cream)
-  box(l - 0.16, y - 0.137, -0.036, u + 0.16, y, 0.274, stone)
-  box(l - 0.15, h, 0.011, u + 0.15, h + 0.285, 0.218, stone)
+  trimBands(f, l, u, [
+    [y, y + 0.084, 0, 0.017, 0.137, cream],
+    [y - 0.137, y, 0.16, -0.036, 0.274, stone],
+    [h, h + 0.285, 0.15, 0.011, 0.218, stone],
+  ])
   if (pediment) {
     face([[l - 0.15, h + 0.28, 0.221], [u + 0.15, h + 0.28, 0.221], [x, h + 0.52, 0.221]], stone)
     for (const a of [l - 0.15, u + 0.15]) {
@@ -178,9 +181,12 @@ function porch(f) {
   }
   for (const x of [8.43, 12.45, 16.47]) entry(f, x)
   box(5.98, 3.8, -0.02, 18.92, 4.44, 1.94, ash)
-  for (const [y,h,w,d] of [[3.8, 3.91, 6.55, 2.01], [3.94, 4.01, 6.51, 1.99], [4.32, 4.4, 6.58, 2.08], [4.4, 4.51, 6.68, 2.16]]) {
-    box(12.45 - w, y, -0.04, 12.45 + w, h, d, cream)
-  }
+  trimBands(f, 12.45, 12.45, [
+    [3.8, 3.91, 6.55, -0.04, 2.01, cream],
+    [3.94, 4.01, 6.51, -0.04, 1.99, cream],
+    [4.32, 4.4, 6.58, -0.04, 2.08, cream],
+    [4.4, 4.51, 6.68, -0.04, 2.16, cream],
+  ])
   for (let i = 0; i < 14; i++) {
     const t = 6.02 + i * 0.92
     box(t, 3.975, 1.925, t + 0.073, 4.35, 1.986, cream)

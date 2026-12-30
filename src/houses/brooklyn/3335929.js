@@ -1,13 +1,14 @@
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
+import { bars } from '../../kit/bars.js'
+import { lancetHalf } from '../../kit/lancet.js'
+import { panel } from '../../kit/panel.js'
+import { roundel } from '../../kit/roundels.js'
+import { trimBands } from '../../kit/trim.js'
 
 // Montague elevation: x east, d inward toward the north aisle.
 const stone = 0x986e60, light = 0xbc9080, cap = 0x795649, dark = 0x4d3936
 const louvre = 0x264743, copper = 0x42544a, slate = 0x484447
-
-function panel({ face }, l, y, r, h, z, c) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], c)
-}
 
 function octagon({ face }, x, d, levels, closed = true) {
   const point = (i, [y, r]) => [x + Math.cos((i + 0.5) * Math.PI / 4) * r, y, -d + Math.sin((i + 0.5) * Math.PI / 4) * r]
@@ -24,13 +25,12 @@ function octagon({ face }, x, d, levels, closed = true) {
 // Three lobed ends to each cross. The broad shadow below the arm is a
 // separate stone ledge, not a window through the tower wall.
 function cross(f, x) {
-  const { box, face } = f, y = 22.63
+  const { box } = f, y = 22.63
   for (const [r, z, c] of [[0.22, 0.19, light], [0.153, 0.228, copper]]) {
     box(x - r, y - 2.24, 0, x + r, y + 0.89, z, c)
     box(x - 0.91, y - r, 0, x + 0.91, y + r, z + 0.007, c)
     for (const [u, v] of [[0, 0.94], [0.96, 0], [-0.96, 0]]) {
-      const p = (i) => [x + u + r * 2 * Math.cos(i * Math.PI / 6), y + v + r * 2 * Math.sin(i * Math.PI / 6), z + 0.012]
-      for (let i = 0; i < 12; i++) face([p(i), p(i + 1), [x + u, y + v, z + 0.012]], c)
+      roundel(f, { x: x + u, y: y + v, segments: 12 }, ({ fan }) => fan(r * 2, z + 0.012, c))
     }
   }
   for (let i = 0; i < 4; i++) {
@@ -45,9 +45,11 @@ function belfry(f, visible) {
   panel(f, 0, -1.4, width, base, 0, stone)
   panel(f, 0, base, x - w, 34.38, 0, stone)
   panel(f, x + w, base, width, 34.38, 0, stone)
-  for (const [y, t, depth, c] of [[1.3, 1.53, 0.17, cap], [24.36, 24.57, 0.13, cap], [24.57, 24.89, 0.24, dark], [34.01, 34.17, 0.14, dark], [34.17, 34.38, 0.36, cap]]) {
-    box(0, y, -0.022, width, t, depth, c)
-  }
+  trimBands(f, 0, width, [
+    [1.3, 1.53, 0, -0.022, 0.17, cap],
+    [24.36, 24.57, 0, -0.022, 0.13, cap], [24.57, 24.89, 0, -0.022, 0.24, dark],
+    [34.01, 34.17, 0, -0.022, 0.14, dark], [34.17, 34.38, 0, -0.022, 0.36, cap],
+  ])
   for (let i = 0; i < 70; i++) {
     const y = 0.2 + i * 0.49
     if (y < base) panel(f, 0, y, width, y + 0.018, 0.019, cap)
@@ -64,19 +66,14 @@ function belfry(f, visible) {
       box(b - 0.065, base, -0.02, b + 0.065, spring, depth, c)
     }
     // Two half arches. The cusp sits above the louvre pivots.
-    function arc(i, r, depth) {
-      const t = i / 12
-      return [x + s * (w + r) * (1 - t * t), spring + (h + r) * t, depth]
-    }
-    for (let j = 0; j < 12; j++) {
-      const a = arc(j, 0, 0), b = arc(j + 1, 0, 0)
-      face([a, b, [b[0], 34.38, 0], [a[0], 34.38, 0]], stone)
-      face([a, b, arc(j + 1, 0, z), arc(j, 0, z)], dark)
-      face([[x, spring, z], arc(j, 0, z), arc(j + 1, 0, z)], 0x152421)
-      for (const [l, r, d, c] of [[0, 0.14, 0.08, light], [0.14, 0.23, 0.101, dark], [0.23, 0.38, 0.14, stone]]) {
-        face([arc(j, l, d), arc(j, r, d), arc(j + 1, r, d), arc(j + 1, l, d)], c)
-      }
-    }
+    lancetHalf(f, { x, spring, side: s, radius: w, rise: h, segments: 12 }, ({ spandrel, band, fan, course }) => {
+      spandrel(34.38, 0, stone)
+      band(0, 0, 0, z, dark)
+      fan(z, 0x152421)
+      course(0, 0.14, 0.08, light)
+      course(0.14, 0.23, 0.101, dark)
+      course(0.23, 0.38, 0.14, stone)
+    })
     const m = x + s * w / 3
     box(m - 0.084, base, z, m + 0.084, spring, -0.132, light)
     for (const t of [-1, 1]) {
@@ -128,9 +125,12 @@ function pinnacle(f, x, d, top, base, small) {
 
 function montague(f, pins) {
   const { face, box, length } = f, axes = [0.31, 4.31, ...pins, length - 0.19]
-  for (const [b, h, z] of [[0.95, 1.27, 0.173], [9.94, 10.22, 0.28], [10.34, 10.5, 0.42], [10.86, 11.19, 0.24]]) {
-    box(0, b, -0.04, length, h, z, cap)
-  }
+  trimBands(f, 0, length, [
+    [0.95, 1.27, 0, -0.04, 0.173, cap],
+    [9.94, 10.22, 0, -0.04, 0.28, cap],
+    [10.34, 10.5, 0, -0.04, 0.42, cap],
+    [10.86, 11.19, 0, -0.04, 0.24, cap],
+  ])
   for (let j = 0; j < 20; j++) panel(f, 0, 0.12 + 0.5 * j, length, 0.145 + 0.5 * j, 0.018, cap)
   for (let i = 0; i < axes.length; i++) {
     const x = axes[i], major = i < 2 || i === axes.length - 1
@@ -151,11 +151,10 @@ function montague(f, pins) {
     const left = axes[i - 1], span = x - left
     // The photograph resolves the perforated edge, not what lies behind
     // the construction hoarding. No guessed aisle glazing or portals.
-    for (let j = 0; j < 4; j++) {
-      const t = left + (j + 0.5) * span / 4
-      box(t - 0.27, 10.49, -0.075, t + 0.27, 10.89, 0.26, stone)
-      box(t - 0.24, 18.9, -4.74, t + 0.24, 19.44, -4.14, stone)
-    }
+    bars(f, { x: left, count: 4, span, first: 0.5 }, [
+      [0.27, 10.49, 10.89, -0.075, 0.26, stone],
+      [0.24, 18.9, 19.44, -4.74, -4.14, stone],
+    ])
   }
   box(0.1, 18.44, -4.6, length - 0.08, 18.98, -4.07, cap)
 }

@@ -1,6 +1,9 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
 import { archHead } from '../../kit/arches.js'
+import { trimBands } from '../../kit/trim.js'
+import { roundel } from '../../kit/roundels.js'
+import { rakeBands } from '../../kit/rake.js'
 
 const brick = 0xd7b18a, cream = 0xf3dfbb, ochre = 0xc58e66, rust = 0x995943
 const bronze = 0x634139, shade = 0x312437, lead = 0x282032, gold = 0xd2a471
@@ -32,9 +35,27 @@ function shell(f, ring) {
   for (const d of [-.00052,.17]) f.face([point(0,11.84,d),point(1,11.84,d),point(1,16.1,d),point(0,16.1,d)],d > 0 ? ochre : brick)
 }
 
+function wheel(f, x, y, radius, z, color, bands, segments = 24) {
+  roundel(f, { x, y, segments }, ({ disc, band }) => {
+    let r = radius, depth = z
+    disc(r, depth, color)
+    for (const [next, front, tint] of bands) {
+      band(r, depth, next, front, tint)
+      r = next
+      depth = front
+    }
+  })
+}
+
 // Circular glazing and stepped reveals. Different centres allow for the high
 // outer hood and deep upper soffit seen above the nearly round rose.
-function wheel(f, x, y, radius, z, color, bands, n = 24) {
+function roseHood(f, x, y) {
+  const bands = [
+    [2.27,.1,gold],[2.39,.28,bronze],[2.49,.28,cream],
+    [2.95,.4,rust,.34],[3.04,.45,cream,.38],[3.27,.54,ochre,.54],
+    [3.45,.54,cream,.64],[3.53,.07,bronze,.68],
+  ]
+  const n = 60
   for (let i = 0; i < n; i++) {
     function pair(r, depth, lift = 0) {
       return [i,i+1].map(j => {
@@ -42,8 +63,8 @@ function wheel(f, x, y, radius, z, color, bands, n = 24) {
         return [x+r*Math.cos(a), y+lift+r*Math.sin(a), depth]
       })
     }
-    let [a,b] = pair(radius,z)
-    f.face([[x,y,z],a,b],color)
+    let [a,b] = pair(2.19,.06)
+    f.face([[x,y,.06],a,b],lead)
     for (const [r,depth,tint,lift] of bands) {
       const [c,d] = pair(r,depth,lift)
       f.face([a,b,d,c],tint)
@@ -53,11 +74,7 @@ function wheel(f, x, y, radius, z, color, bands, n = 24) {
 }
 
 function rose(f, x, y) {
-  wheel(f,x,y,2.19,.06,lead,[
-    [2.27,.1,gold],[2.39,.28,bronze],[2.49,.28,cream],
-    [2.95,.4,rust,.34],[3.04,.45,cream,.38],[3.27,.54,ochre,.54],
-    [3.45,.54,cream,.64],[3.53,.07,bronze,.68],
-  ],60)
+  roseHood(f,x,y)
   for (let i=0; i<12; i++) {
     const a = i*Math.PI/6, b = a+Math.PI/12
     const cx = x + 1.72*Math.cos(a), cy = y + 1.72*Math.sin(a)
@@ -116,9 +133,9 @@ export function draw(batch,spec) {
       const j=.77+.56*i
       light(f,at(j),20.54-j,21.26-j,.156,.04)
     }
-    for (const [h,k,tint] of [[0,.18,bronze],[.18,.38,cream],[.38,.51,rust]]) {
-      f.face([p(0,20.44-h,.32),p(3.62,16.67-h,.32),p(3.62,16.67-k,.32),p(0,20.44-k,.32)],tint)
-    }
+    rakeBands(f, [at(0), 20.44], [at(3.62), 16.67], [
+      [0, -.18, .32, bronze], [-.18, -.38, .32, cream], [-.38, -.51, .32, rust],
+    ])
     for (let i=0; i<13; i++) {
       const j=.18+.26*i, h=19.98-1.04*j
       f.box(at(j)-.073,h-.18,.05,at(j)+.073,h,.39,bronze)
@@ -132,9 +149,10 @@ export function draw(batch,spec) {
       for (const y of [8.42,9.78,11.33,13.72,16.08]) f.box(x-.49,y,0,x+.49,y+.14,.36,bronze)
     }
     const l=at(5.76)-2, r=l+4
-    for (const [y,h,d,color] of [[11.11,.21,.25,rust],[11.32,.16,.39,cream],[15.81,.19,.25,bronze],[16,.16,.28,cream]]) {
-      f.box(l,y,0,r,y+h,d,color)
-    }
+    trimBands(f, l, r, [
+      [11.11, 11.11+.21, 0, 0, .25, rust], [11.32, 11.32+.16, 0, 0, .39, cream],
+      [15.81, 15.81+.19, 0, 0, .25, bronze], [16, 16+.16, 0, 0, .28, cream],
+    ])
     for (let i=0; i<13; i++) {
       const c=at(4.59+.2*i)
       f.box(c-.054,11.16,.25,c+.054,11.28,.32,ochre)
@@ -161,9 +179,10 @@ export function draw(batch,spec) {
     }
     wheel(f,at(2.51),6.16,.3,.064,shade,[[.39,.156,cream],[.52,.03,rust]])
   }
-  for (const [y,h,d,color] of [[0,.34,.21,bronze],[5.51,.13,.19,ochre],[8.01,.19,.29,rust],[8.2,.18,.4,cream]]) {
-    f.box(0,y,-.02,f.length,y+h,d,color)
-  }
+  trimBands(f, 0, f.length, [
+    [0, .34, 0, -.02, .21, bronze], [5.51, 5.51+.13, 0, -.02, .19, ochre],
+    [8.01, 8.01+.19, 0, -.02, .29, rust], [8.2, 8.2+.18, 0, -.02, .4, cream],
+  ])
   for (let i=-2;i<=2;i++) light(f,m+i,8.38,9.58,.31,.05)
   rose(f,m,12.87)
   wheel(f,m,18.02,.426,.117,indigo,[[.51,.19,bronze],[.64,.23,cream],[.71,.04,rust]])

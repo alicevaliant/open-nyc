@@ -2,6 +2,8 @@ import { TILE } from '../../geo.js'
 import { wallPlan } from '../../facades.js'
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { trimBands } from '../../kit/trim.js'
+import { bars } from '../../kit/bars.js'
 
 const stone = 0x947972, trim = 0x775f58, base = 0x654d49, shadow = 0x392f32
 const paint = 0xf1ede6, iron = 0x272932, brass = 0xc8a670, glass = 0x414554
@@ -84,9 +86,11 @@ function portico(f, x) {
     box(q - 0.52, 2.14, 0, q + 0.52, 2.6, 0.084, 0xd7cdc1)
   }
   for (let i = 0; i < 3; i++) box(x - 1.27, -0.05, i ? 0.59 + (i - 1) * 0.29 : -0.34, x + 1.27, 0.42 - i * 0.14, 0.59 + i * 0.29, trim)
-  box(x - 2, 3.05, -0.05, x + 2, 3.71, 0.59, base)
-  box(x - 2.11, 3.7, -0.05, x + 2.11, 3.86, 0.73, shadow)
-  box(x - 2.16, 3.86, -0.05, x + 2.16, 3.96, 0.78, trim)
+  trimBands(f, x, x, [
+    [3.05, 3.71, 2, -0.05, 0.59, base],
+    [3.7, 3.86, 2.11, -0.05, 0.73, shadow],
+    [3.86, 3.96, 2.16, -0.05, 0.78, trim],
+  ])
   box(x - 0.41, 4.21, 0.04, x - 0.34, 4.89, 1.14, iron)
   box(x - 0.43, 4.98, 0.02, x - 0.32, 5.05, 1.28, iron)
   for (const z of [0.12, 1.04]) box(x - 0.424, 4.79, z, x - 0.33, 4.82, z + 0.085, brass)
@@ -127,10 +131,13 @@ function gable(f, ridge) {
   const { face, box, length: w } = f, x = w / 2
   face([[0, 11.7, 0], [w, 11.7, 0], [x, ridge, 0]], stone)
   face([[x, ridge, 0], [w, 11.7, 0], [w, 12.28, 0]], stone)
-  for (const [y, height, depth, color] of [[10.11, 0.14, 0.105, trim], [10.42, 0.08, 0.156, base], [11.33, 0.21, 0.24, trim], [11.54, 0.19, 0.43, shadow], [11.73, 0.13, 0.53, base]]) {
-    const inset = y < 11 ? 0.57 : 0
-    box(inset, y, -0.03, w - inset, y + height, depth, color)
-  }
+  trimBands(f, 0, w, [
+    [10.11, 10.11 + 0.14, -0.57, -0.03, 0.105, trim],
+    [10.42, 10.42 + 0.08, -0.57, -0.03, 0.156, base],
+    [11.33, 11.33 + 0.21, 0, -0.03, 0.24, trim],
+    [11.54, 11.54 + 0.19, 0, -0.03, 0.43, shadow],
+    [11.73, 11.73 + 0.13, 0, -0.03, 0.53, base],
+  ])
   for (const s of [-1, 1]) {
     for (const [y, h, z, col] of [[-0.38, -0.2, 0.26, shadow], [-0.2, 0, 0.42, trim], [0, 0.08, 0.51, 0xbebfc0]]) {
       const edge = (dy, t) => [[x, ridge + dy, t], [x + s * (x + 0.1), 12.16 + dy, t]]
@@ -172,16 +179,18 @@ export function draw(m, { ring, fit }) {
     const u = x + s * 1.65
     box(u - 0.14, 3.96, -0.03, u + 0.14, 8.08, 0.1, trim)
     box(q - 0.27, 7.97, 0.04, q + 0.27, 8.12, 0.32, base)
-    box(p - 0.7, 8.08, -0.05, p + 0.7, 8.3, 0.35, trim)
-    box(p - 0.74, 8.3, -0.03, p + 0.74, 8.48, 0.44, base)
-    box(p - 0.79, 8.48, -0.02, p + 0.79, 8.59, 0.57, shadow)
+    trimBands(f, p, p, [
+      [8.08, 8.3, 0.7, -0.05, 0.35, trim],
+      [8.3, 8.48, 0.74, -0.03, 0.44, base],
+      [8.48, 8.59, 0.79, -0.02, 0.57, shadow],
+    ])
   }
   for (const p of [left, right]) {
     box(p - 1, 3.02, -0.14, p + 1, 3.16, 0.18, trim)
     for (const u of [-0.81, 0.81]) box(p + u - 0.105, 2.86, 0, p + u + 0.105, 3.02, 0.13, shadow)
     holes.push([p - 0.68, 0.49, p + 0.68, 1.75])
     panel(f, p - 0.68, 0.49, p + 0.68, 1.75, -0.2, glass, 9.375)
-    for (let i = -4; i <= 4; i++) box(p + i * 0.148 - 0.017, 0.49, -0.09, p + i * 0.148 + 0.017, 1.75, 0.018, iron)
+    bars(f, { x: p, pitch: 0.148, first: -4, count: 9 }, [[0.017, 0.49, 1.75, -0.09, 0.018, iron]])
     for (const y of [0.48, 1.12, 1.72]) box(p - 0.69, y, -0.1, p + 0.69, y + 0.046, 0.02, iron)
     box(p - 0.05, 0.51, -0.22, p + 0.05, 1.72, -0.1, paint)
   }

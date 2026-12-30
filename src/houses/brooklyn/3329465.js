@@ -1,4 +1,6 @@
 import { rowFrame } from '../../row-frame.js'
+import { trimBands } from '../../kit/trim.js'
+import { corniceBands } from '../../kit/cornice.js'
 
 const brick = 0xd8af79, roofTile = 0x827872, trim = 0xc69872, edge = 0xe7c59e
 const shadow = 0x93654a, white = 0xf4ece0, glass = 0x45363c, iron = 0x342f31
@@ -94,8 +96,10 @@ function screen(f, x) {
   arch(f, x, r, 4.44, 6.98, -0.21, trim, white)
   panel(f, x - r, 4.44, x + r, 6.98, -0.21, white)
   arc(f, x, 6.98, 0.75, 0.82, 0.145, edge, 12, 0.15)
-  f.box(x - 0.81, 4.31, 0, x + 0.81, 4.44, 0.17, trim)
-  f.box(x - 0.84, 4.39, 0.15, x + 0.84, 4.45, 0.21, edge)
+  trimBands(f, x, x, [
+    [4.31, 4.44, 0.81, 0, 0.17, trim],
+    [4.39, 4.45, 0.84, 0.15, 0.21, edge],
+  ])
   for (let j = -1; j <= 1; j++) {
     for (let i = 0; i < 8; i++) {
       const y = 4.69 + i * 0.335, a = x + j * 0.363
@@ -183,8 +187,10 @@ function front(f, { axes }) {
   let start = 0
   for (const [x, r, h] of [[2.21, 0.59, 3.88], [7.5, 1.36, 4.09], [12.82, 0.59, 3.88]]) {
     panel(f, start, -0.6, x - r, 4.44, 0, brick)
-    box(start, -0.6, -0.05, x - r, 0.86, 0.08, white)
-    box(start, 0.86, -0.05, x - r, 0.95, 0.115, 0xe0d2c0)
+    corniceBands(f, start, x - r, -0.6, [
+      [0.86, -0.05, 0.08, white],
+      [0.95, -0.05, 0.115, 0xe0d2c0],
+    ])
     panel(f, x - r, h, x + r, 4.44, 0, brick)
     if (r > 1) portal(f, x)
     else sideDoor(f, x)
@@ -195,8 +201,10 @@ function front(f, { axes }) {
   start = 0
   for (const x of axes) {
     panel(f, start, 4.44, x - 0.59, 8.63, 0, brick)
-    box(start, 6.43, 0, x - 0.59, 6.68, 0.045, trim)
-    box(start, 6.67, 0, x - 0.59, 6.74, 0.12, edge)
+    trimBands(f, start, x - 0.59, [
+      [6.43, 6.68, 0, 0, 0.045, trim],
+      [6.67, 6.74, 0, 0, 0.12, edge],
+    ])
     screen(f, x)
     start = x + 0.59
   }
@@ -205,9 +213,11 @@ function front(f, { axes }) {
   face([[0, 9.15, 0], [14.17, 9.26, 0], [7.48, 10.21, 0]], brick)
   for (const x of [0.24, 3.82, 11.21, 14.29]) {
     box(x - 0.17, 1.03, -0.05, x + 0.17, 7.48, 0.18, brick)
-    box(x - 0.24, 0.93, -0.05, x + 0.24, 1.06, 0.25, white)
-    box(x - 0.23, -0.6, -0.05, x + 0.23, 0.93, 0.22, white)
-    box(x - 0.25, 6.65, -0.05, x + 0.25, 6.75, 0.25, edge)
+    trimBands(f, x, x, [
+      [0.93, 1.06, 0.24, -0.05, 0.25, white],
+      [-0.6, 0.93, 0.23, -0.05, 0.22, white],
+      [6.65, 6.75, 0.25, -0.05, 0.25, edge],
+    ])
   }
   for (const x of [9.7, 11.57, 14.02]) {
     const h = x < 11 ? 2.99 : 2.68

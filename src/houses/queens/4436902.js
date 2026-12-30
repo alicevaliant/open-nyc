@@ -1,5 +1,7 @@
 import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
+import { rakeBands } from '../../kit/rake.js'
+import { roundel } from '../../kit/roundels.js'
 
 const mortar = 0x585454, dress = 0xb5aa99, highlight = 0xcebfaa, shade = 0x897e71
 const glass = 0x283744, dark = 0x22252b, slate = 0x55565c
@@ -130,7 +132,8 @@ function lancet(f, cx, sill, spring, width, rise, z, color, rings, steps = 12) {
   }
 }
 
-function tracery({ face }, x, y, z, r, count) {
+function tracery(f, x, y, z, r, count) {
+  const { face } = f
   // Small relief loops meet the centre at the roots of the lobes.
   function loop(cx, cy, angle, length, width, n) {
     const at = (i, t) => {
@@ -141,8 +144,9 @@ function tracery({ face }, x, y, z, r, count) {
       face([at(i, 0), at(i + 1, 0), at(i + 1, r * 0.096), at(i, r * 0.096)], dress)
     }
   }
-  loop(x, y, 0, r, r, 24)
-  loop(x, y, 0, 0.23 * r, 0.23 * r, 12)
+  for (const [radius, segments] of [[r, 24], [0.23 * r, 12]]) {
+    roundel(f, { x, y, segments }, ({ band }) => band(radius, z, radius - r * 0.096, z, dress))
+  }
   for (let i = 0; i < count; i++) {
     const a = Math.PI * (0.5 + 2 * i / count)
     loop(x + 0.56 * r * Math.cos(a), y + 0.56 * r * Math.sin(a), a, 0.39 * r, 0.225 * r, 10)
@@ -173,8 +177,7 @@ function front(f, x) {
   }
   for (const s of [-1, 1]) {
     const u = x + s * 4.13
-    face([[u, 11, 0.07], [x, peak, 0.07], [x, peak + 0.15, 0.07], [u, 11.15, 0.07]], dress)
-    face([[u, 11.15, 0.07], [x, peak + 0.15, 0.07], [x, peak + 0.15, -0.48], [u, 11.15, -0.48]], shade)
+    rakeBands(f, [u, 11], [x, peak], [[0, 0.15, 0.07, dress, shade]], { back: -0.48 })
     const edge = x + 4.01 * s
     box(edge - 0.16, -0.6, -0.58, edge + 0.16, 11.33, 0.18, rock[2])
     box(edge - 0.19, 11.33, -0.61, edge + 0.19, 11.48, 0.19, dress)

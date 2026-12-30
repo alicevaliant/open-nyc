@@ -1,6 +1,8 @@
 import earcut from 'earcut'
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
+import { bars } from '../../kit/bars.js'
+import { trimBands } from '../../kit/trim.js'
 
 const brick = 0x9c5943, shade = 0x744235, stone = 0x986c56, slate = 0x57525a,
   border = 0x493430, oak = 0x784736, cream = 0xe5d5af, iron = 0x312728, gold = 0xdab369
@@ -158,10 +160,9 @@ function entrance(f) {
     }
   }
   box(13.37, 3.49, -0.56, 15.33, 3.61, -0.3, border)
-  for (let i = -3; i <= 3; i++) {
-    const x = center + i * 0.212
-    box(x - 0.023, 3.6, -0.55, x + 0.023, 3.67 + Math.sqrt(0.94 - (x - center) ** 2), -0.46, border)
-  }
+  bars(f, { x: center, first: -3, count: 7, pitch: 0.212 }, (_, x) => [
+    [0.023, 3.6, 3.67 + Math.sqrt(0.94 - (x - center) ** 2), -0.55, -0.46, border],
+  ])
   box(14.21, 5.26, -0.014, 14.49, 5.73, 0.3, iron)
   panel(f, 14.26, 5.32, 14.44, 5.65, 0.318, cream)
   box(12.56, -0.24, -0.56, 16.14, 1.21, 0.83, stone)
@@ -180,14 +181,15 @@ function entrance(f) {
 
 function louvers(f) {
   const { box, length: w, face } = f
-  box(-0.064, 13.1, -0.22, w + 0.064, 13.25, 0.23, border)
-  box(0, 13.25, -0.215, w, 15.98, -0.006, oak)
+  trimBands(f, 0, w, [
+    [13.1, 13.25, 0.064, -0.22, 0.23, border],
+    [13.25, 15.98, 0, -0.215, -0.006, oak],
+  ])
   panel(f, 0.06, 14.93, w - 0.06, 15.92, 0.012, cream)
-  for (let j = 0; j < 10; j++) {
-    const x = (j + 0.5) * w / 10
-    box(x - 0.083, 12.65, -0.03, x + 0.083, 13.12, 0.155, stone)
-    box(x - 0.059, 12.48, -0.03, x + 0.059, 12.66, 0.113, oak)
-  }
+  bars(f, { x: 0, first: 0.5, count: 10, span: w }, [
+    [0.083, 12.65, 13.12, -0.03, 0.155, stone],
+    [0.059, 12.48, 12.66, -0.03, 0.113, oak],
+  ])
   for (const x of [0.13, w - 0.74]) panel(f, x, 13.39, x + 0.61, 14.79, 0.025, cream)
   for (const x of [w / 2 - 1, w / 2, w / 2 + 1]) {
     const curve = arc(x, 14.9, 0.501, 0.492)

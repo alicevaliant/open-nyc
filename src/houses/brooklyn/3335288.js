@@ -1,6 +1,8 @@
 import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { traceryBar } from '../../kit/rake.js'
+import { roundel } from '../../kit/roundels.js'
 import { depthPlan } from '../../kit/plan.js'
 
 // Victory, Throop Avenue. Frontage coordinates, positive depth east into the lot.
@@ -49,12 +51,6 @@ function volumes(f, ring) {
     face([outline(i), outline(i+1), [23.8,49.3,-19.7]], 0x43464a, 0, i % 2 ? 0.85 : 1)
 }
 
-function line(f, a, b, width, z, color) {
-  const u = b[0]-a[0], v = b[1]-a[1], t = width / (2 * Math.hypot(u,v))
-  const at = ([x,y], sign) => [x + sign*v*t, y - sign*u*t, z]
-  f.face([at(a,1), at(b,1), at(b,-1), at(a,-1)], color)
-}
-
 function arch(f, x, r, spring, rise, z, color, band = 0) {
   const p = (side, i, t) => {
     const s = i / 8
@@ -89,16 +85,15 @@ function lancet(f, x, bottom, spring, r, z, vent = false) {
 function rose(f) {
   const x = 11.2, y = 15.33, r = 3.03
   const p = (i,radius) => [x+radius*Math.cos(i*Math.PI/24),y+radius*Math.sin(i*Math.PI/24)]
-  for (let i = 0; i < 48; i++) {
-    const at = (j,r,z) => [...p(j,r),z]
-    f.face([[x,y,0.09],at(i,r,0.09),at(i+1,r,0.09)],0x918879)
-    f.face([at(i,r,0.09),at(i,r,0.29),at(i+1,r,0.29),at(i+1,r,0.09)],metal)
-    f.face([at(i,r,0.29),at(i,r+0.32,0.29),at(i+1,r+0.32,0.29),at(i+1,r,0.29)],cream)
-    line(f,p(i,1.52),p(i+1,1.52),0.082,0.17,deep)
-  }
-  for (let i = 4; i < 52; i+=8) line(f,p(i,r),p(i+16,r),0.085,0.16,deep)
-  for (const dy of [-0.44,0.44]) line(f,[x-1.45,y+dy],[x+1.45,y+dy],0.06,0.19,deep)
-  for (const dx of [-0.55,0.55]) line(f,[x+dx,y-0.44],[x+dx,y+0.44],0.06,0.19,deep)
+  roundel(f, { x, y, segments: 48 }, ({ disc, radial }, i) => {
+    disc(r,0.09,0x918879)
+    radial(r,0.09,r,0.29,metal)
+    radial(r,0.29,r+0.32,0.29,cream)
+    traceryBar(f,p(i,1.52),p(i+1,1.52),0.082,0.17,deep)
+  })
+  for (let i = 4; i < 52; i+=8) traceryBar(f,p(i,r),p(i+16,r),0.085,0.16,deep)
+  for (const dy of [-0.44,0.44]) traceryBar(f,[x-1.45,y+dy],[x+1.45,y+dy],0.06,0.19,deep)
+  for (const dx of [-0.55,0.55]) traceryBar(f,[x+dx,y-0.44],[x+dx,y+0.44],0.06,0.19,deep)
 }
 
 function portal(f) {
@@ -116,7 +111,7 @@ function portal(f) {
     box(c-0.035,0.65,0.23,c+0.035,spring,0.25,deep)
     arch(f,c,0.79,4.93,1,0.22,metal,0.078)
     arch(f,c,0.6,4.93,0.81,0.23,cream,0.11)
-    line(f,[x,10.2],[x+side*3.35,5.31],0.28,0.75,cream)
+    traceryBar(f,[x,10.2],[x+side*3.35,5.31],0.28,0.75,cream)
   }
   for (let i = 0; i < 5; i++) {
     const radius = 1.92+i*0.162, z = 0.37+i*0.082
@@ -170,7 +165,7 @@ export function draw(batch, spec) {
     lancet(f,11.2+side*4.09,2.88,4.8,0.65,0.15)
     for (const dx of [1.65,3.06,4.47]) lancet(f,11.2+side*dx,7.05,9.26,0.55,0.135)
     lancet(f,11.2+side*1.24,19.98,22.13,0.45,0.14)
-    line(f,[11.15,26.07],[11.15+side*6.24,17.78],0.24,0.28,ash)
+    traceryBar(f,[11.15,26.07],[11.15+side*6.24,17.78],0.24,0.28,ash)
   }
   lancet(f,11.2,19.98,22.52,0.62,0.16,true)
   box(6.08,10.84,0,16.35,11.31,0.32,cream)

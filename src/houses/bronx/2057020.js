@@ -1,5 +1,7 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { bars } from '../../kit/bars.js'
+import { trimBands } from '../../kit/trim.js'
 
 // East Gun Hill Road. Local x runs toward Holland Avenue; +z is out.
 const buff = 0xc2a171, ochre = 0xa98960, stone = 0xab937b, cream = 0xd2baa0
@@ -55,10 +57,9 @@ function bells(f) {
     for (const u of [-0.34, 0, 0.34]) panel(f, x + u - 0.086, 18.16, x + u + 0.086, 18.78, 0.024, stone)
     for (const y of [19.88, 20.9, 21.86]) panel(f, x - 0.55, y, x + 0.55, y + 0.047, -0.12, iron)
   }
-  for (let i = -2; i <= 2; i++) {
-    const x = 2.47 + i * 0.65
-    box(x - 0.135, 23.03, -0.08, x + 0.135, 23.44, 0.113, ochre)
-  }
+  bars(f, { x: 2.47, count: 5, pitch: 0.65, first: -2 }, [
+    [0.135, 23.03, 23.44, -0.08, 0.113, ochre],
+  ])
   for (const x of [0.29, 0.69, 4.25, 4.65]) box(x - 0.11, 24.03, -0.17, x + 0.11, 25.42, 0.12, patina)
 }
 
@@ -162,18 +163,14 @@ function front(f) {
     box(x - 0.34, 1.85, -0.05, x + 0.34, 16.47, 0.086, buff)
     for (let j = 0; j < 33; j++) panel(f, x - 0.35, 2 + j * 0.435, x + 0.35, 2.048 + j * 0.435, 0.1, ochre)
   }
-  box(-0.09, 16.42, -5.23, 20.19, 17.32, 0.197, stone)
-  box(-0.34, 17.32, -5.29, 20.44, 17.61, 0.526, trim)
-  box(-0.53, 17.61, -5.37, 20.63, 17.76, 0.642, cream)
-  for (let j = 0; j < 23; j++) {
-    const x = 0.35 + j * 0.88
-    box(x - 0.085, 17.07, 0.19, x + 0.085, 17.42, 0.47, stone)
-  }
+  trimBands(f, 0, 20.1, [
+    [16.42, 17.32, 0.09, -5.23, 0.197, stone],
+    [17.32, 17.61, 0.34, -5.29, 0.526, trim],
+    [17.61, 17.76, 0.53, -5.37, 0.642, cream],
+  ])
+  bars(f, { x: 0.35, count: 23, pitch: 0.88 }, [[0.085, 17.07, 17.42, 0.19, 0.47, stone]])
   box(5.11, 17.76, -0.47, 15.04, 18.08, -0.06, stone)
-  for (let i = 0; i < 31; i++) {
-    const x = 5.25 + i * 0.32
-    box(x - 0.072, 18.08, -0.35, x + 0.072, 18.71, -0.14, cream)
-  }
+  bars(f, { x: 5.25, count: 31, pitch: 0.32 }, [[0.072, 18.08, 18.71, -0.35, -0.14, cream]])
   box(5.11, 18.71, -0.49, 15.04, 18.84, -0.04, stone)
   portico(f)
 }

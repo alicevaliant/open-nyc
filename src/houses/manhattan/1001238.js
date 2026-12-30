@@ -1,6 +1,8 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
 import { cappedSteps } from '../../kit/entrances.js'
+import { corniceBands } from '../../kit/cornice.js'
+import { trimBands } from '../../kit/trim.js'
 
 const stone = 0xddd2c3, bright = 0xf1e6d4, seam = 0xb8a898, shadow = 0x897d73,
   iron = 0x373435, gold = 0xc79440, wood = 0x704331, inset = 0x4c3022
@@ -25,7 +27,8 @@ function frames(batch, ring) {
   return { front, side }
 }
 
-function roof({ length: w, face, box }, [ridge, slope, fall]) {
+function roof(f, [ridge, slope, fall]) {
+  const { length: w, face, box } = f
   const p = (x, rear) => {
     const d = rear ? 36.6569 + 0.3812 * x / w : 0
     return [x, ridge + slope * Math.abs(x - w / 2) + fall * d, -d]
@@ -40,17 +43,24 @@ function roof({ length: w, face, box }, [ridge, slope, fall]) {
   face([[0, -0.72, -porch], [0, -0.72, -36.6569], [0, 15.4, -36.6569], [0, 15.65, -porch]], stone)
   for (const x of [0, w]) {
     const d = x === 0 ? 36.6569 : 37.0381
-    for (const [y, h, t, color] of [[ceiling, 13.65, 0.17, bright], [13.65, 13.8, 0.24, seam],
-      [13.8, 15.21, 0.14, stone], [15.21, 15.43, 0.33, seam], [15.43, 16.07, 0.43, bright]]) {
-      box(x - t, y, -d, x + t, h, -0.02, color)
-    }
+    trimBands(f, x, x, [
+      [ceiling, 13.65, 0.17, -d, -0.02, bright],
+      [13.65, 13.8, 0.24, -d, -0.02, seam],
+      [13.8, 15.21, 0.14, -d, -0.02, stone],
+      [15.21, 15.43, 0.33, -d, -0.02, seam],
+      [15.43, 16.07, 0.43, -d, -0.02, bright],
+    ])
   }
   face([[0, ceiling, 0], [w, ceiling, 0], [w, ceiling, -porch], [0, ceiling, -porch]], shadow)
   for (const x of [4, 8, 12, 16, 20, 24]) box(x, ceiling - 0.048, -porch, x + 0.07, ceiling, -0.35, seam)
   for (const z of [-3.5, -1.99]) box(0, ceiling - 0.057, z, w, ceiling, z + 0.07, seam)
-  for (const [y, h, z, color] of [[ceiling, 13.98, 0.09, bright], [13.98, 14.14, 0.17, seam],
-    [14.14, 15.21, 0.07, stone], [15.21, 15.47, 0.24, seam], [15.47, 15.93, 0.39, bright]])
-    box(0, y, -0.41, w, h, z, color)
+  corniceBands(f, 0, w, ceiling, [
+    [13.98, -0.41, 0.09, bright],
+    [14.14, -0.41, 0.17, seam],
+    [15.21, -0.41, 0.07, stone],
+    [15.47, -0.41, 0.24, seam],
+    [15.93, -0.41, 0.39, bright],
+  ])
   const x = w / 2
   face([[0, 15.6, 0], [x, ridge, 0], [w, 15.6, 0]], 0xc8bbad)
   for (const s of [-1, 1]) {

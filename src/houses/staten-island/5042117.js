@@ -1,4 +1,7 @@
 import { rowFrame } from '../../row-frame.js'
+import { bars } from '../../kit/bars.js'
+import { rakeBands } from '../../kit/rake.js'
+import { trimBands } from '../../kit/trim.js'
 
 // St Mary's, Rosebank. Metres from the north end of the Bay Street wall.
 const wall = 0xd1bb9c, pale = 0xf1dfbf, ledge = 0xb5997d, joint = 0x826956
@@ -96,14 +99,18 @@ function wings(f) {
   // Far end obscured in the postcard: reflect the outer portal and paired lights.
   for(const sign of [-1,1]) {
     const x=9.11+sign*6.98, a=9.11+sign*4.86, b=9.11+sign*1.8
-    for(const [y,h,d,color] of [[0,0.59,0.086,ledge],[4.12,4.43,0.16,pale],[8.28,8.48,0.17,ledge],[8.48,8.79,0.24,pale],[8.79,9.01,0.33,joint]])
-      box(x-2.13,y,-0.08,x+2.13,h,d,color)
+    trimBands(f, x - 2.13, x + 2.13, [
+      [0, 0.59, 0, -0.08, 0.086, ledge], [4.12, 4.43, 0, -0.08, 0.16, pale],
+      [8.28, 8.48, 0, -0.08, 0.17, ledge], [8.48, 8.79, 0, -0.08, 0.24, pale],
+      [8.79, 9.01, 0, -0.08, 0.33, joint],
+    ])
     for(const t of [x-1.94,x+1.94]) box(t-0.18,-0.23,-0.05,t+0.18,8.42,0.13,pale)
     arch(f,x,0.12,3.83,1.04,0.01,true)
     for(const t of [x-0.66,x+0.66]) arch(f,t,4.57,7.25,0.33,0.014)
     face([[a,8.93,0],[b,11.93,0],[b,8.93,0]],wall)
-    for(const [y,d,h,color] of [[8.28,0.17,0.2,ledge],[8.48,0.24,0.31,pale],[8.79,0.33,0.22,joint]])
-      face([[a,y,d],[b,y+3,d],[b,y+h+3,d],[a,y+h,d]],color)
+    rakeBands(f, [a, 8.28], [b, 11.28], [
+      [0, 0.2, 0.17, ledge], [0.2, 0.51, 0.24, pale], [0.51, 0.73, 0.33, joint],
+    ])
     face([[a,9.01,0.33],[b,12.01,0.33],[b,12.33,-1.65],[a,10.51,-1.65]],slate,5)
     face([[a,10.51,-1.65],[b,12.33,-1.65],[b,12.01,-3.85],[a,8.97,-3.85]],slate,5)
     arch(f,9.11+sign*3.46,4.96,7.94,0.38,0.01)
@@ -162,9 +169,8 @@ function tower(f) {
       for(const h of [13.08,16.55]) arch(side,x,h-2.14,h,0.363,2.29)
     }
     for(const x of [-1.29,0,1.29]) arch(side,x,18.55,21.72,0.41,2.25,false,true)
-    for(const y of [17.17,22.11]) for(let n=0;n<10;n++) {
-      const x=(n-4.5)*0.408
-      side.box(x-0.097,y,2.23,x+0.097,y+0.31,2.47,pale)
+    for (const y of [17.17, 22.11]) {
+      bars(side, { x: 0, first: -4.5, pitch: 0.408, count: 10 }, [[0.097, y, y + 0.31, 2.23, 2.47, pale]])
     }
   }
 }

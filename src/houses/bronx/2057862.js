@@ -1,5 +1,8 @@
 import { rowFrame } from '../../row-frame.js'
 import { TILE } from '../../geo.js'
+import { bars } from '../../kit/bars.js'
+import { trimBands } from '../../kit/trim.js'
+import { roundel } from '../../kit/roundels.js'
 
 // Lisanti Chapel, East 215th Street. Outward is north of the nave.
 const ash = 0x968f83, joint = 0x746f67, pale = 0xbdb5a8, charcoal = 0x34302d
@@ -87,34 +90,32 @@ function opening({ face, box },a,door) {
       box(e-0.01,h,0.078,e+0.01,h+(peak-h)*top(q+0.119),0.107,iron)
     }
   }
-  for (const b of door ? [0.43,0.9,1.35,1.79,2.25,2.36] : [1.89,2.6]) {
-    box(a-r,b,0.11,a+r,b+0.032,0.135,iron)
-  }
+  const rails = door ? [0.43,0.9,1.35,1.79,2.25,2.36] : [1.89,2.6]
+  trimBands({ box },a-r,a+r,rails.map(b => [b,b+0.032,0,0.11,0.135,iron]))
 }
 
-function wheel({ face, box }) {
-  function point(i,r,z) {
+function wheel(f) {
+  function point(i,r) {
     const a=i*Math.PI/24
-    return [x+r*Math.cos(a),4.65+r*Math.sin(a),z]
+    return [x+r*Math.cos(a),4.65+r*Math.sin(a),0.12]
   }
-  for (let i=0;i<48;i++) {
-    face([point(0,0,0.025),point(i,0.28,0.025),point(i+1,0.28,0.025)],charcoal)
-    face([point(i,0.28,0.025),point(i+1,0.28,0.025),point(i+1,0.31,0.12),point(i,0.31,0.12)],joint)
-    face([point(i,0.31,0.12),point(i+1,0.31,0.12),point(i+1,0.51,0.06),point(i,0.51,0.06)],mix[Math.floor(i/3)%7])
-    face([point(0,0,0.123),point(i,0.053,0.123),point(i+1,0.053,0.123)],iron)
-    if (i%4===0) face([point(i-1.7,0.04,0.12),point(i+1.7,0.04,0.12),point(i+0.32,0.298,0.12),point(i-0.32,0.298,0.12)],pale)
-  }
-  box(x-0.25,3.73,0,x+0.25,4.04,0.113,joint)
-  for (let i=-2;i<=2;i++) {
-    const a=x+i*0.09
-    box(a-0.026,3.77,0.113,a+0.026,4.04,0.164,pale)
-    box(a-0.039,3.8,0.164,a+0.039,3.89,0.188,ash)
-  }
+  roundel(f,{x,y:4.65,segments:48},({disc,band},i) => {
+    disc(0.28,0.025,charcoal)
+    band(0.28,0.025,0.31,0.12,joint)
+    band(0.31,0.12,0.51,0.06,mix[Math.floor(i/3)%7])
+    disc(0.053,0.123,iron)
+    if (i%4===0) f.face([point(i-1.7,0.04),point(i+1.7,0.04),point(i+0.32,0.298),point(i-0.32,0.298)],pale)
+  })
+  f.box(x-0.25,3.73,0,x+0.25,4.04,0.113,joint)
+  bars(f,{x,count:5,pitch:0.09,first:-2},[
+    [0.026,3.77,4.04,0.113,0.164,pale], [0.039,3.8,3.89,0.164,0.188,ash],
+  ])
 }
 
 function bell({ face, box }) {
-  box(x-0.6,5.38,-0.41,x+0.6,5.5,0.13,pale)
-  box(x-0.51,5.5,-0.42,x+0.51,5.72,0.08,ash)
+  trimBands({ box },x,x,[
+    [5.38,5.5,0.6,-0.41,0.13,pale], [5.5,5.72,0.51,-0.42,0.08,ash],
+  ])
   for (const s of [-1,1]) {
     const a = x+s*0.365
     box(a-0.094,5.72,-0.35,a+0.094,6.73,0.05,mix[3])

@@ -1,4 +1,7 @@
 import { rowFrame } from '../../row-frame.js'
+import { roundel } from '../../kit/roundels.js'
+import { lancetHalf } from '../../kit/lancet.js'
+import { rakeBands } from '../../kit/rake.js'
 
 const stone = 0xb3a897, cap = 0xcfc3ac, joint = 0x847967, roof = 0x49484a
 const recess = 0x302e2d, pane = 0x465056, lead = 0x373635, lime = 0xd7cdba
@@ -51,24 +54,18 @@ function elevation(frame, side = false) {
   const box = (l, y, z, r, h, t, c) => side ? frame.box(-t, y, l, -z, h, r, c) : frame.box(l, y, z, r, h, t, c)
   const panel = (l, y, r, h, z, c, kind) => face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], c, kind)
   function ring(x, y, z, r, w, color, n = 20) {
-    const p = (i, s) => [x + s * Math.sin(i * 2 * Math.PI / n), y + s * Math.cos(i * 2 * Math.PI / n), z]
-    for (let i = 0; i < n; i++) {
-      if (r === 0) face([[x, y, z], p(i, w), p(i + 1, w)], color)
-      else face([p(i, r), p(i + 1, r), p(i + 1, r + w), p(i, r + w)], color)
-    }
+    roundel({ face }, { x, y, segments: n, clockwise: true }, ({ disc, band }) => {
+      if (r === 0) disc(w, z, color)
+      else band(r, z, r + w, z, color)
+    })
   }
   function head(x, h, r, rise, z, w, color, depth = 0, n = 5) {
-    for (const s of [-1, 1]) {
-      const p = (i, a, t = z) => {
-        const k = i / n
-        return [x + s * (r + a) * (1 - k * k), h + (rise + a) * (1.54 * k - 0.54 * k * k), t]
-      }
-      for (let i = 0; i < n; i++) {
-        const a = p(i, 0), b = p(i + 1, 0)
-        if (!w) face([[x, h, z], a, b], color)
-        else face([a, b, p(i + 1, w), p(i, w)], color)
-        if (depth) face([a, b, p(i + 1, 0, z - depth), p(i, 0, z - depth)], joint)
-      }
+    for (const side of [-1, 1]) {
+      lancetHalf({ face }, { x, spring: h, side, radius: r, rise, segments: n, bow: 0.54 }, ({ fan, band }) => {
+        if (!w) fan(z, color)
+        else band(0, z, w, z, color)
+        if (depth) band(0, z, 0, z - depth, joint)
+      })
     }
   }
   function lancet(x, y, h, r, z, color = pane) {
@@ -122,7 +119,7 @@ function elevation(frame, side = false) {
     box(x - r, 3.89, z, x + r, 4.14, z + 0.24, cap)
     for (const s of [-1, 1]) {
       const a = x + s * (r + 0.76)
-      face([[a, h, z + 1.02], [a, h + 0.52, z + 1.02], [x, h + rise + 2.67, z + 1.02], [x, h + rise + 2.15, z + 1.02]], stone)
+      rakeBands({ face }, [a, h], [x, h + rise + 2.15], [[0, 0.52, z + 1.02, stone]], { plumbFirst: true })
     }
     ring(x, h + rise + 1.31, z + 1, 0, 0.61, recess)
     ring(x, h + rise + 1.31, z + 1.03, 0.46, 0.15, cap)

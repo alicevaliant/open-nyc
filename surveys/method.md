@@ -58,6 +58,10 @@ Pass a [row frame](../src/row-frame.js) to the parts below. Distances are metres
 | Divided sash | [dividedLight](../src/kit/windows.js) | [Alternating bar widths](../src/houses/manhattan/1018895.js) |
 | Continuous mullions | [curtainGrid](../src/kit/curtain.js) | [Unequal bays and floor rails](../src/houses/brooklyn/3395389.js) |
 | Round or elliptical head | [archHead](../src/kit/arches.js) | [Layered brick and stone](../src/houses/manhattan/1001871.js) |
+| Full circular window or medallion | [roundel](../src/kit/roundels.js) | [Rose rim, reveal and glass](../src/houses/brooklyn/3026500.js) |
+| Pointed head with quadratic sides | [lancetHalf](../src/kit/lancet.js) | [Spring to cusp on both sides](../src/houses/brooklyn/3020373.js) |
+| Trim following a gable slope | [rakeBands](../src/kit/rake.js) | [Sloping coping](../src/houses/brooklyn/3001917.js) |
+| Straight tracery with optional depth | [traceryBar](../src/kit/rake.js) | [Raised lattice and curved paths made of chords](../src/houses/bronx/2084600.js) |
 | Straight flight below a landing | [cappedSteps](../src/kit/entrances.js) | [Stoop with rails](../src/houses/manhattan/1019943.js) |
 | Stepped courses over part of a wall | [corniceBands](../src/kit/cornice.js) | [Two returns](../src/houses/brooklyn/3001084.js) |
 | Full-width cornice | [cornice](../src/kit/cornice.js) | [Fitted brackets](../src/houses/brooklyn/3001980.js) or [fixed-pitch dentils](../src/houses/brooklyn/3057491.js) |
@@ -66,6 +70,10 @@ Pass a [row frame](../src/row-frame.js) to the parts below. Distances are metres
 | Flat or sloping roof, optionally around one court | [roofCap](../src/kit/roofs.js) | [Court walls sharing the rim](../src/houses/queens/4448767.js) |
 
 Keep ornament recipes beside the drawing, separate from the survey evidence. For a cornice, set `bottom` and list courses as `[top, back, front, color]`. Add `brackets` only where supported: use `count` when you can count them or `pitch` for a known spacing. A single fitted bracket is centered between the insets. Each bracket can have several steps.
+
+For a rose window, give `roundel` the center and segment count. In the callback, draw a disc of glass and bands of stone using absolute radii. Repeat a radius at two depths to line a recess. Keep the spokes and any off-center surrounds in the drawing. A `lancetHalf` instead climbs from one jamb to the point of the arch. Use it only for a matching quadratic curve, not a pair of circular arcs.
+
+Measure a sloping molding before choosing a part. `rakeBands` measures offsets vertically from a sloping edge. `traceryBar` measures width perpendicular to the line between its endpoints. The difference is greatest on a steep gable.
 
 Use `trimBands` when courses have different widths or leave gaps. Each row gives `[bottom, top, overhang, back, front, color]`; a negative overhang insets both ends. For repeating details use `bars` instead. Its rows start with **half-width**, then `bottom, top, back, front, color`. Give the distance between centers (`pitch`) or divide a measured `span`. Set `first: 0.5` to put one bracket in the middle of each bay.
 

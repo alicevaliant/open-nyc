@@ -1,15 +1,17 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { trimBands } from '../../kit/trim.js'
+import { roundel } from '../../kit/roundels.js'
+import { rakeBands } from '../../kit/rake.js'
 
 const brick = 0xa26650, fired = 0x8b5443, ochre = 0xb57857, shadow = 0x473a35
 const limestone = 0xd4c8ae, sill = 0xbba890, glass = 0x323d43, joint = 0x65544b
 
 // Local z projects out of the wall. Openings have an inner soffit and
 // a separate raised archivolt; the dark centres are not through-holes.
-function arc({ face }, x, y, r, w, z, color, full = false, kind = 0) {
-  const n = full ? 24 : 12
+function arc({ face }, x, y, r, w, z, color, kind = 0) {
   const at = (i, a, t) => [x + a * Math.cos(i * Math.PI / 12), y + a * Math.sin(i * Math.PI / 12), t]
-  for (let i = 0; i < n; i++) {
+  for (let i = 0; i < 12; i++) {
     const a = at(i, r, z), b = at(i + 1, r, z)
     if (!w) face([a, b, [x, y, z]], color, kind)
     else {
@@ -21,7 +23,7 @@ function arc({ face }, x, y, r, w, z, color, full = false, kind = 0) {
 
 function arch(f, x, y, r, h, w, z, color, fill = glass) {
   panel(f, x - r, y, x + r, h, 0.024, fill, fill === glass ? 9.375 : 0)
-  arc(f, x, h, r, 0, 0.024, fill, false, fill === glass ? 9.375 : 0)
+  arc(f, x, h, r, 0, 0.024, fill, fill === glass ? 9.375 : 0)
   arc(f, x, h, r, w, z, color)
   for (const dir of [-1, 1]) {
     const a = x + dir * (r + w / 2)
@@ -30,9 +32,16 @@ function arch(f, x, y, r, h, w, z, color, fill = glass) {
   }
 }
 
-function roundel(f, x, y, r, z) {
-  arc(f, x, y, r, 0, 0.04, glass, true, 9.375)
-  arc(f, x, y, r, .11, z, sill, true)
+function oculusMoulding(f, x, y, r, z, color, width) {
+  roundel(f, { x, y, segments: 24 }, ({ radial, band }, i) => {
+    radial(r, z, r + width, z, color, 0, i % 2 ? 1 : .93)
+    band(r, z, r, .01, color, 0, .6)
+  })
+}
+
+function oculus(f, x, y, r, z) {
+  roundel(f, { x, y, segments: 24 }, ({ fan }) => fan(r, .04, glass, 9.375))
+  oculusMoulding(f, x, y, r, z, sill, .11)
   panel(f, x - .034, y - r, x + .034, y + r, z - .02, joint)
   panel(f, x - r, y - .034, x + r, y + .034, z - .02, joint)
 }
@@ -58,11 +67,11 @@ function portals(f) {
       face([point(1.44, a - .017), point(1.54, a - .017), point(1.54, a + .017), point(1.44, a + .017)], joint)
     }
   }
-  for (const x of [5.66, 8.96, 12.26, 15.56]) {
-    box(x - .17, .7, 0, x + .17, 4.45, .48, sill)
-    box(x - .28, .71, .02, x + .28, 1.15, .54, limestone)
-    box(x - .35, 4.26, .04, x + .35, 4.48, .59, limestone)
-  }
+  for (const x of [5.66, 8.96, 12.26, 15.56]) trimBands(f, x, x, [
+    [.7, 4.45, .17, 0, .48, sill],
+    [.71, 1.15, .28, .02, .54, limestone],
+    [4.26, 4.48, .35, .04, .59, limestone],
+  ])
   box(5.4, 6, 0, 15.8, 6.19, .21, limestone)
   box(5.37, 6.62, 0, 15.85, 6.75, .24, sill)
   box(5.36, 6.74, 0, 15.86, 6.92, .46, shadow)
@@ -79,8 +88,8 @@ function rose(f) {
   arch(f, x, 10.54, 1.85, y + .78, .17, .23, limestone, shadow)
   arc(f, x, y + .78, 2.02, .29, .184, ochre)
   arc(f, x, y + .78, 2.31, .067, .14, sill)
-  arc(f, x, y, 1.66, 0, .054, glass, true, 9.375)
-  for (const r of [.44, 1.59]) arc(f, x, y, r, .111, .195, limestone, true)
+  roundel(f, { x, y, segments: 24 }, ({ fan }) => fan(1.66, .054, glass, 9.375))
+  for (const r of [.44, 1.59]) oculusMoulding(f, x, y, r, .195, limestone, .111)
   for (let i = 0; i < 12; i++) {
     const a = Math.PI * i / 6
     const pt = (r, t) => [x + r * Math.cos(a) + t * Math.sin(a), y + r * Math.sin(a) - t * Math.cos(a), .176]
@@ -103,20 +112,21 @@ function towerFace(f) {
   arc(f, x, 8.85, .734, .198, .145, ochre)
   panel(f, x - .58, 7.96, x + .58, 8.03, .058, joint)
   for (const [y, color, w] of [[6.88, shadow, .28], [8.78, sill, .105], [11.32, limestone, .26], [17.79, joint, .27], [22.17, limestone, .235]]) {
-    box(-.045, y, 0, length + .045, y + .145, w, color)
-    if (y !== 8.78) box(-.1, y + .145, 0, length + .1, y + .26, w + .122, color)
+    const courses = [[y, y + .145, .045, 0, w, color]]
+    if (y !== 8.78) courses.push([y + .145, y + .26, .1, 0, w + .122, color])
+    trimBands(f, 0, length, courses)
   }
   arch(f, x, 11.61, 1.034, 15.02, .133, .164, limestone, shadow)
   arc(f, x, 15.02, 1.17, .201, .142, ochre)
   for (const center of [x - .514, x + .514]) {
     panel(f, center - .414, 11.62, center + .414, 14.536, .049, glass, 9.375)
-    arc(f, center, 14.536, .414, 0, .05, glass, false, 9.375)
+    arc(f, center, 14.536, .414, 0, .05, glass, 9.375)
     arc(f, center, 14.536, .417, .064, .176, limestone)
   }
   box(x - .087, 11.62, .033, x + .087, 14.526, .211, limestone)
   box(x - .177, 14.44, .05, x + .177, 14.593, .25, sill)
-  roundel(f, x, 15.37, .373, .138)
-  roundel(f, x, 19.44, .525, .112)
+  oculus(f, x, 15.37, .373, .138)
+  oculus(f, x, 19.44, .525, .112)
   for (const y of [16.87, 21.36]) {
     for (let i = -4; i <= 4; i++) {
       const c = x + i * .4
@@ -167,7 +177,7 @@ function gable(f) {
   for (let i = -1; i <= 1; i++) arch(f, 10.61 + i * .928, 18.2, .291, 19.92 - .31 * Math.abs(i), .098, .106, ochre)
   for (const sign of [-1, 1]) {
     const pt = (t, y, z) => [10.61 + sign * t, 22.67 - .76 * t + y, z]
-    face([pt(0, 0, .26), pt(5.4, 0, .26), pt(5.4, -.26, .26), pt(0, -.26, .26)], limestone)
+    rakeBands(f, [10.61, 22.67], [10.61 + sign * 5.4, 22.67 - .76 * 5.4], [[0, -.26, .26, limestone]])
     face([pt(0, 0, .26), pt(5.4, 0, .26), pt(5.4, 0, -.92), pt(0, 0, -.92)], joint)
     for (let t = .18; t < 5; t += .423) {
       const x = pt(t, 0, 0)[0], y = pt(t, 0, 0)[1]

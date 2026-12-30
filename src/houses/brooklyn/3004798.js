@@ -1,5 +1,8 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { rakeBands } from '../../kit/rake.js'
+import { roundel } from '../../kit/roundels.js'
+import { trimBands } from '../../kit/trim.js'
 
 const field = 0x958c80, cut = 0xc4ad91, sand = 0xd6c5a7, dark = 0x5e544c
 const lead = 0x343437, slate = 0x576573, light = 0x849497
@@ -93,25 +96,25 @@ function pair(f, x, w, sill, tip) {
     [x, a - r * 0.32, 0.14], [x - r * 0.23, a, 0.14]], 0x79919b, 9.375)
 }
 
-function rose({ face }, x, y) {
+function rose(f, x, y) {
   const p = (i, r, z) => [x + r * Math.cos(i * Math.PI / 20), y + r * Math.sin(i * Math.PI / 20), z]
-  for (let i = 0; i < 40; i++) {
-    face([[x, y, 0.07], p(i, 1.54, 0.07), p(i + 1, 1.54, 0.07)], lead)
-    for (const [a, b, z, color] of [[1.48, 1.69, 0.234, cut], [1.69, 1.8, 0.257, dark], [0.21, 0.31, 0.14, field]]) {
-      face([p(i, a, z), p(i + 1, a, z), p(i + 1, b, z), p(i, b, z)], color)
-    }
-    face([p(i, 1.48, 0.07), p(i + 1, 1.48, 0.07), p(i + 1, 1.48, 0.234), p(i, 1.48, 0.234)], dark)
-    if (i % 4) continue
+  roundel(f, { x, y, segments: 40 }, ({ disc, band }, i) => {
+    disc(1.54, 0.07, lead)
+    band(1.48, 0.234, 1.69, 0.234, cut)
+    band(1.69, 0.257, 1.8, 0.257, dark)
+    band(0.21, 0.14, 0.31, 0.14, field)
+    band(1.48, 0.07, 1.48, 0.234, dark)
+    if (i % 4) return
     for (const sign of [-1, 1]) {
-      face([p(i, 0.28, 0.11), p(i + sign * 1.64, 0.92, 0.11), p(i + sign * 1.35, 1.21, 0.11),
+      f.face([p(i, 0.28, 0.11), p(i + sign * 1.64, 0.92, 0.11), p(i + sign * 1.35, 1.21, 0.11),
         p(i, 1.43, 0.11)], i % 8 ? 0x6c89a3 : 0x7999af, 9.375)
     }
-  }
+  })
 }
 
 function gable(f, x, radius, y, peak) {
   for (const a of [x - radius, x + radius]) {
-    f.face([[a, y, 0.132], [a, y + 0.26, 0.132], [x, peak + 0.26, 0.132], [x, peak, 0.132]], cut)
+    rakeBands(f, [a, y], [x, peak], [[0, 0.26, 0.132, cut]], { plumbFirst: true })
     f.box(a - 0.21, y - 0.43, -0.35, a + 0.21, y + 0.6, 0.32, cut)
     f.box(a - 0.29, y + 0.51, -0.41, a + 0.29, y + 0.71, 0.39, dark)
   }
@@ -145,7 +148,7 @@ function porch(f) {
   face([[9.19, 5.06, 2.27], [13.83, 5.06, 2.27], [11.51, 7.72, 2.27]], sand)
   for (const x of [9.19, 13.83]) {
     face([[x, 5.06, 2.27], [11.51, 7.72, 2.27], [11.51, 7.72, 0], [x, 5.06, 0]], slate)
-    face([[x, 5.06, 2.34], [x, 5.33, 2.34], [11.51, 7.99, 2.34], [11.51, 7.72, 2.34]], cut)
+    rakeBands(f, [x, 5.06], [11.51, 7.72], [[0, 0.27, 2.34, cut]], { plumbFirst: true })
   }
   entry(f, 8.55, 1.77, 4.53, 2.24)
   entry(f, 11.52, 2.55, 6.13, 2.3)
@@ -154,9 +157,10 @@ function porch(f) {
 
 function tower(f, side) {
   for (const [wall, l, r, slits] of [[f, 16.95, f.length, [18.87, 21.32]], [side, 0, side.length, [2.29, 5.08]]]) {
-    for (const [y, h, t, color] of [[6.56, 6.71, 0.28, dark], [6.71, 6.89, 0.35, cut], [6.89, 7.13, 0.21, dark], [10.96, 11.14, 0.19, slate]]) {
-      wall.box(l - 0.17, y, -0.11, r + 0.17, h, t, color)
-    }
+    trimBands(wall, l, r, [
+      [6.56, 6.71, 0.17, -0.11, 0.28, dark], [6.71, 6.89, 0.17, -0.11, 0.35, cut],
+      [6.89, 7.13, 0.17, -0.11, 0.21, dark], [10.96, 11.14, 0.17, -0.11, 0.19, slate],
+    ])
     for (const x of slits) lancet(wall, x, 0.24, 8.8, 10.52, 0.06, 0.12, lead)
     for (let x = l; x < r; x += 0.24) panel(wall, x, 6.57, x + 0.118, 6.72, 0.29, sand)
   }

@@ -1,5 +1,8 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { bars } from '../../kit/bars.js'
+import { trimBands } from '../../kit/trim.js'
+import { roundel } from '../../kit/roundels.js'
 
 // St Dominic, looking across Unionport Road. The broad tower face in the
 // photograph is the return toward the nave, not the narrow street face.
@@ -7,15 +10,22 @@ const brick = 0xab785b, shadow = 0x684537, stone = 0xcabda8, white = 0xede5d5
 const shade = 0x928575, dark = 0x413830, pane = 0x303035, roof = 0x995338
 
 // Circular moulding with a separate soffit, also used for the rose.
-function arch({ face }, x, y, r, z, depth, t, color, fill, whole = false) {
-  const n = whole ? 24 : 12
-  const p = (i, radius, out) => [x + radius * Math.cos(i * Math.PI / n), y + radius * Math.sin(i * Math.PI / n), out]
-  for (let j = 0; j < n * (whole ? 2 : 1); j++) {
+function arch({ face }, x, y, r, z, depth, t, color, fill) {
+  const p = (i, radius, out) => [x + radius * Math.cos(i * Math.PI / 12), y + radius * Math.sin(i * Math.PI / 12), out]
+  for (let j = 0; j < 12; j++) {
     const a = p(j, r, z), b = p(j + 1, r, z)
     face([a, b, p(j + 1, r + t, z), p(j, r + t, z)], color)
     face([a, b, p(j + 1, r, depth), p(j, r, depth)], dark, 0, 0.84)
     if (fill) face([[x, y, depth], p(j, r, depth), p(j + 1, r, depth)], fill, fill === pane ? 9.375 : 0)
   }
+}
+
+function oculus(f, x, y, r, z, depth, t, color, fill) {
+  roundel(f, { x, y, segments: 48 }, ({ band, disc }) => {
+    band(r, z, r + t, z, color)
+    band(r, z, r, depth, dark, 0, 0.84)
+    if (fill) disc(r, depth, fill, fill === pane ? 9.375 : 0)
+  })
 }
 
 function slit(f, x, y, w, h) {
@@ -48,7 +58,7 @@ function towerFace(f, street) {
   if (street) {
     box(mid - 0.62, -0.31, 0, mid + 0.62, 2.74, 0.061, shade)
     box(mid - 0.49, -0.3, 0.061, mid + 0.49, 2.57, 0.098, 0x395347)
-    arch(f, mid, 4.2, 0.22, 0.088, 0.04, 0.044, shade, stone, true)
+    oculus(f, mid, 4.2, 0.22, 0.088, 0.04, 0.044, shade, stone)
     slit(f, mid, 15.28, 0.31, 0.75)
   } else {
     slit(f, mid, 1.88, 0.27, 1.4)
@@ -65,7 +75,7 @@ function towerFace(f, street) {
   panel(f, mid - 0.51, 17.91, mid + 0.51, 19.4, 0.021, pane, 9.375)
   box(mid - 0.67, 19.37, -0.02, mid + 0.67, 19.52, 0.229, white)
   arch(f, mid, 19.52, 0.54, 0.179, 0.047, 0.151, white, stone)
-  for (let i = -3; i <= 3; i++) box(mid + i * 0.234 - 0.048, 17.91, 0.19, mid + i * 0.234 + 0.048, 18.26, 0.29, white)
+  bars(f, { x: mid, count: 7, pitch: 0.234, first: -3 }, [[0.048, 17.91, 18.26, 0.19, 0.29, white]])
   box(mid - 0.82, 18.26, 0, mid + 0.82, 18.33, 0.314, white)
 
   // The three high arches have pale opaque infill in this view.
@@ -75,12 +85,10 @@ function towerFace(f, street) {
     arch(f, x, 23.54, 0.49, 0.188, 0.028, 0.128, stone, 0x88837c)
     for (let i = 0; i < 6; i++) panel(f, x - 0.49, 22.02 + i * 0.256, x + 0.49, 22.046 + i * 0.256, 0.047, shade)
   }
-  for (const i of [-1.5, -0.5, 0.5, 1.5]) {
-    const x = mid + i * 1.13
-    box(x - 0.078, 21.91, -0.035, x + 0.078, 23.54, 0.15, white)
-    box(x - 0.12, 23.43, -0.035, x + 0.12, 23.55, 0.21, stone)
-  }
-  for (let i = -5; i <= 5; i++) box(mid + i * 0.45 - 0.124, 24.87, 0, mid + i * 0.45 + 0.124, 25.09, 0.188, stone)
+  bars(f, { x: mid, count: 4, pitch: 1.13, first: -1.5 }, [
+    [0.078, 21.91, 23.54, -0.035, 0.15, white], [0.12, 23.43, 23.55, -0.035, 0.21, stone],
+  ])
+  bars(f, { x: mid, count: 11, pitch: 0.45, first: -5 }, [[0.124, 24.87, 25.09, 0, 0.188, stone]])
 }
 
 function cross({ box }, x, y, z, size) {
@@ -140,9 +148,9 @@ function nave(f) {
 function wheel(f) {
   const { box, face } = f
   const cx = 10, y = 11.69
-  arch(f, cx, y, 1.97, 0.23, 0.025, 0.23, stone, pane, true)
-  arch(f, cx, y, 2.2, 0.355, 0.224, 0.115, white, null, true)
-  arch(f, cx, y, 0.26, 0.176, 0.043, 0.108, stone, pane, true)
+  oculus(f, cx, y, 1.97, 0.23, 0.025, 0.23, stone, pane)
+  oculus(f, cx, y, 2.2, 0.355, 0.224, 0.115, white)
+  oculus(f, cx, y, 0.26, 0.176, 0.043, 0.108, stone, pane)
   const petal = (i, r, w) => {
     const a = i * Math.PI / 6
     return [cx + r * Math.cos(a) - w * Math.sin(a), y + r * Math.sin(a) + w * Math.cos(a), 0.15]
@@ -159,7 +167,7 @@ function wheel(f) {
     for (const h of [6.52, 7.61]) panel(f, x - 0.374, h, x + 0.374, h + 0.049, 0.091, shade)
     arch(f, x, 8.37, 0.375, 0.173, 0.038, 0.124, stone, pane)
   }
-  for (let i = -2.5; i <= 2.5; i++) box(cx + i * 0.98 - 0.104, 5.51, -0.04, cx + i * 0.98 + 0.104, 8.42, 0.18, stone)
+  bars(f, { x: cx, count: 6, pitch: 0.98, first: -2.5 }, [[0.104, 5.51, 8.42, -0.04, 0.18, stone]])
   for (let i = 0; i < 4; i++) {
     const r = 2.56 + i * 0.155, z = 0.24 + i * 0.12
     arch(f, cx, y, r, z, i ? z - 0.12 : 0.016, 0.157, i % 2 ? white : stone)
@@ -202,8 +210,9 @@ function porch(f) {
         face([p(i, 1.32), p(i + 1, 1.32), p(i + 1, 3.55), p(i, 3.55)], stone, 0, 0.9 + 0.14 * Math.cos(i * Math.PI / 5))
       }
     }
-    box(x - 0.278, 3.55, 1.48, x + 0.278, 3.71, 2.109, white)
-    box(x - 0.138, 3.71, 1.53, x + 0.138, 5.21, 2.054, stone)
+    trimBands(f, x, x, [
+      [3.55, 3.71, 0.278, 1.48, 2.109, white], [3.71, 5.21, 0.138, 1.53, 2.054, stone],
+    ])
   }
   box(6.12, 5.21, -0.06, 13.88, 5.51, 2.169, stone)
   box(6.04, 5.51, -0.06, 13.96, 5.62, 2.243, white)

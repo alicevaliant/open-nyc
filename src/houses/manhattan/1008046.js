@@ -2,6 +2,9 @@ import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
 import { TILE } from '../../geo.js'
 import { lettering } from '../../lettering.js'
+import { trimBands } from '../../kit/trim.js'
+import { roundel } from '../../kit/roundels.js'
+import { rakeBands } from '../../kit/rake.js'
 
 const stone = 0xa79a88, ashlar = 0xc5b8a1, trim = 0xd9ceb9, brick = 0xb77152
 const slate = 0x525659, recess = 0x393732, iron = 0x322f2d, pane = 0x344754
@@ -113,9 +116,11 @@ function houston(batch, ring, grade) {
     if (j > 1) arched(lower, x, -0.13, 1.59, 1.05, 0.073, recess)
   }
   for (const x of [2.04, 16.2, 30.36]) lower.box(x, 3, 0, x + 0.11, 14, 0.19, iron)
-  for (const [y, z, color] of [[3.03, 0.16, stone], [13.61, 0.19, 0x965840], [13.86, 0.27, slate]]) {
-    lower.box(0, y, -0.04, w, y + 0.16, z, color)
-  }
+  trimBands(lower, 0, w, [
+    [3.03, 3.03 + 0.16, 0, -0.04, 0.16, stone],
+    [13.61, 13.61 + 0.16, 0, -0.04, 0.19, 0x965840],
+    [13.86, 13.86 + 0.16, 0, -0.04, 0.27, slate],
+  ])
   upper.box(0, 23.5, -0.18, w, 23.76, 0.31, slate)
   for (let j = 0; j < 3; j++) {
     const x = 7 + 9 * j
@@ -127,16 +132,26 @@ function houston(batch, ring, grade) {
 }
 
 const turn = 2 * Math.PI
+
+function oculus(f, x, y, outer, inner, z, dz, color, kind, segments) {
+  roundel(f, { x, y, segments }, ({ fan, band }) => {
+    if (inner) {
+      band(outer, z, inner, z, color, kind)
+      if (dz) band(inner, z, inner, z - dz, color, 0, 0.69)
+    } else fan(outer, z, color, kind)
+  })
+}
+
 function rose(f, x, y) {
   const { face } = f
-  arc(f, x, y, 4.02, 0, 0.047, 0, 0x273748, 9.25, turn, 48)
-  arc(f, x, y, 4.29, 4.02, 0.28, 0.25, ashlar, 0, turn, 48)
-  arc(f, x, y, 0.89, 0.59, 0.33, 0.27, ashlar, 0, turn, 32)
+  oculus(f, x, y, 4.02, 0, 0.047, 0, 0x273748, 9.25, 48)
+  oculus(f, x, y, 4.29, 4.02, 0.28, 0.25, ashlar, 0, 48)
+  oculus(f, x, y, 0.89, 0.59, 0.33, 0.27, ashlar, 0, 32)
   for (let i = 0; i < 16; i++) {
     const a = i * turn / 16
     const pt = (r, u, d) => [x + r * Math.cos(a) - u * Math.sin(a), y + r * Math.sin(a) + u * Math.cos(a), d]
     face([pt(0.08, -0.035, 0.227), pt(4.05, -0.084, 0.227), pt(4.05, 0.084, 0.227), pt(0.08, 0.035, 0.227)], stone)
-    arc(f, x + 3.31 * Math.cos(a + Math.PI / 16), y + 3.31 * Math.sin(a + Math.PI / 16), 0.67, 0.56, 0.195, 0, stone, 0, turn, 12)
+    oculus(f, x + 3.31 * Math.cos(a + Math.PI / 16), y + 3.31 * Math.sin(a + Math.PI / 16), 0.67, 0.56, 0.195, 0, stone, 0, 12)
   }
   for (const [r, s, z, color] of [[5.99, 5.63, 1.05, ashlar], [5.63, 5.15, 0.79, stone], [5.15, 4.77, 0.5, trim], [4.77, 4.44, 0.26, stone]]) {
     arc(f, x, y, r, s, z, 0.31, color, 0, Math.PI, 32)
@@ -171,7 +186,7 @@ function gallery(f, x) {
   face([[3.44, 24.73, 1.19], [18.64, 24.73, 1.19], [x, 30.44, 1.19]], stone)
   for (const end of [3.44, 18.64]) {
     face([[end, 24.73, 1.25], [x, 30.44, 1.25], [x, 30.44, -1], [end, 24.73, -1]], slate)
-    face([[end, 24.41, 1.3], [x, 30.12, 1.3], [x, 30.44, 1.3], [end, 24.73, 1.3]], ashlar)
+    rakeBands(f, [end, 24.73], [x, 30.44], [[-0.32, 0, 1.3, ashlar]])
   }
   for (let i = -3; i <= 3; i++) {
     const u = x + 1.24 * i, h = 28.44 - Math.abs(i) * 0.89
@@ -207,8 +222,8 @@ function entrance(f, x) {
   for (const s of [-1, 1]) {
     const end = x + s * 2.42
     face([[end, 10.04, 1.85], [x, 12.56, 1.85], [x, 12.56, -0.08], [end, 10.04, -0.08]], slate)
-    face([[end, 10.04, 1.86], [x, 12.56, 1.86], [x, 12.32, 1.86], [end, 9.8, 1.86]], trim)
-    arc(f, x + s * 1.44, 8.91, 0.42, 0.27, 1.18, 0.13, stone, 0, turn, 16)
+    rakeBands(f, [end, 10.04], [x, 12.56], [[0, -0.24, 1.86, trim]])
+    oculus(f, x + s * 1.44, 8.91, 0.42, 0.27, 1.18, 0.13, stone, 0, 16)
   }
   // A light standing figure and console at the center of the dark gable.
   turned(f, x, 2.01, [[8.02, 0.12], [8.72, 0.64], [8.83, 0.64]], 10, ashlar)

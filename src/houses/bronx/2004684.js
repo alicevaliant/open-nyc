@@ -1,5 +1,6 @@
 import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
+import { trimBands } from '../../kit/trim.js'
 
 const brick = 0x954f38, fired = 0x80412f, dark = 0x5b382f, ochre = 0xc78a58
 const buff = 0xd4b989, cap = 0xeee2c6, mosaic = 0x728981, blue = 0x34586a
@@ -134,9 +135,11 @@ function arcade(f) {
     box(x - 0.1795, spring, -0.74, x + 0.1795, 6.74, 0, brick)
     const point = (i, y, r) => [x + r * Math.cos(i * Math.PI / 8), y, -0.34 + r * Math.sin(i * Math.PI / 8)]
     for (let i = 0; i < 16; i++) face([point(i, 0.78, 0.232), point(i + 1, 0.78, 0.232), point(i + 1, 4.24, 0.188), point(i, 4.24, 0.188)], buff)
-    box(x - 0.32, 0.63, -0.68, x + 0.32, 1.17, 0.032, light)
-    box(x - 0.26, 4.22, -0.64, x + 0.26, 4.36, -0.032, ochre)
-    box(x - 0.355, 4.36, -0.765, x + 0.355, spring, 0.047, cap)
+    trimBands(f, x, x, [
+      [0.63, 1.17, 0.32, -0.68, 0.032, light],
+      [4.22, 4.36, 0.26, -0.64, -0.032, ochre],
+      [4.36, spring, 0.355, -0.765, 0.047, cap],
+    ])
   }
   box(1.01, -1.2, -3.58, 10.57, 1.28, -1.046, 0xaf9e89)
   for (let j = 0; j < 8; j++) {
@@ -144,8 +147,10 @@ function arcade(f) {
     box(1.03, -0.43, -d - 0.271, 10.55, 0.16 * (j + 1), -d, 0xaf9e89)
   }
   for (const x of [0.32, 11.45]) {
-    box(x - 0.29, -1.2, -3.61, x + 0.29, 2.65, -0.72, brick)
-    box(x - 0.32, 2.65, -3.61, x + 0.32, 2.76, -0.72, buff)
+    trimBands(f, x, x, [
+      [-1.2, 2.65, 0.29, -3.61, -0.72, brick],
+      [2.65, 2.76, 0.32, -3.61, -0.72, buff],
+    ])
     for (const [a, b] of [[0.72, 1.22], [3.1, 3.61]]) box(x - 0.29, 2.76, -b, x + 0.29, 6.74, -a, brick)
     const edge = (j, t, top = false) => [t, top ? 6.74 : 4.62 + 0.98 * Math.sin(j * Math.PI / 16), -2.16 - 0.94 * Math.cos(j * Math.PI / 16)]
     for (let i = 0; i < 16; i++) {
@@ -162,8 +167,10 @@ function arcade(f) {
     }
     for (const a of [x - 0.03, x + 0.03]) face([[a, 1, 1.12], [a, 2.28, -1.048], [a, 2.22, -1.048], [a, 0.94, 1.12]], 0x302a29)
   }
-  box(0, 6.74, -3.61, length, 7.48, 0, brick)
-  box(-0.11, 7.42, -3.62, length + 0.11, 7.59, 0.16, buff)
+  trimBands(f, 0, length, [
+    [6.74, 7.48, 0, -3.61, 0, brick],
+    [7.42, 7.59, 0.11, -3.62, 0.16, buff],
+  ])
   for (let j = 0; j < 56; j++) {
     const x = 0.114 + 0.21 * j
     face([[x - 0.095, 7.1, 0.015], [x, 6.996, 0.015], [x + 0.095, 7.1, 0.015], [x, 7.204, 0.015]], j % 2 ? blue : ochre)

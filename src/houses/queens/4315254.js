@@ -1,6 +1,10 @@
 import { rowFrame } from '../../row-frame.js'
 import { wallPlan } from '../../facades.js'
 import { TILE } from '../../geo.js'
+import { roundel } from '../../kit/roundels.js'
+import { trimBands } from '../../kit/trim.js'
+import { corniceBands } from '../../kit/cornice.js'
+import { bars } from '../../kit/bars.js'
 
 // First Reformed Church of Jamaica. The tower fronts and stair run are
 // inset differently from the mapped apron. +z faces Jamaica Avenue.
@@ -133,15 +137,14 @@ function turret({ face }, x, z, top) {
   }
 }
 
-function oculus({ face }, x, y, z) {
-  const p = (i, r, d) => [x + r * Math.sin(i * Math.PI / 12), y + r * Math.cos(i * Math.PI / 12), d]
-  for (let i = 0; i < 24; i++) {
-    face([[x, y, z + 0.012], p(i, 0.75, z + 0.012), p(i + 1, 0.75, z + 0.012)], 0x5b777b, 9.375)
+function oculus(f, x, y, z) {
+  roundel(f, { x, y, segments: 24, clockwise: true }, ({ disc, radial }) => {
+    disc(0.75, z + 0.012, 0x5b777b, 9.375)
     for (const [a, b, d, color] of [[0.72, 0.83, 0.1, dark], [0.83, 1.07, 0.18, pale], [1.07, 1.29, 0.09, course]]) {
-      face([p(i, a, z + d), p(i, b, z + d), p(i + 1, b, z + d), p(i + 1, a, z + d)], color)
-      for (const r of [a, b]) face([p(i, r, z), p(i, r, z + d), p(i + 1, r, z + d), p(i + 1, r, z)], dark)
+      radial(a, z + d, b, z + d, color)
+      for (const r of [a, b]) radial(r, z, r, z + d, dark)
     }
-  }
+  })
 }
 
 function tower(m, spec, f, tall) {
@@ -159,8 +162,10 @@ function tower(m, spec, f, tall) {
   face([[l, h, z], [r, h, z], [r, h, rear], [l, h, rear]], slate, 5)
   const levels = tall ? [5.8, 13.9, 17.84, 23.42] : [5.8, 11.91, 16.83]
   for (const y of levels) {
-    box(l - 0.11, y - 0.16, rear - 0.11, r + 0.11, y, z + 0.27, dark)
-    box(l - 0.155, y, rear - 0.155, r + 0.155, y + 0.11, z + 0.32, pale)
+    trimBands(f, l, r, [
+      [y - 0.16, y, 0.11, rear - 0.11, z + 0.27, dark],
+      [y, y + 0.11, 0.155, rear - 0.155, z + 0.32, pale],
+    ])
   }
   if (tall) {
     oculus(f, x, 15.5, z)
@@ -190,8 +195,10 @@ function tower(m, spec, f, tall) {
     const j = l + 1 + (i + 0.5) * pitch
     arc(f, j, levels.at(-1) - 0.73, pitch * 0.39, pitch * 0.17, z + 0.185, z, pale, 6)
   }
-  for (const d of [z - 0.2, rear + 0.2]) for (let j = l + 0.76; j < r - 0.55; j += 0.95)
-    box(j - 0.24, h - 0.02, d - 0.22, j + 0.24, h + 0.36, d + 0.22, brick)
+  const firstMerlon = l + 0.76, merlons = Math.ceil((r - 0.55 - firstMerlon) / 0.95)
+  for (const d of [z - 0.2, rear + 0.2]) {
+    bars(f, { x: firstMerlon, count: merlons, pitch: 0.95 }, [[0.24, h - 0.02, h + 0.36, d - 0.22, d + 0.22, brick]])
+  }
 }
 
 export function draw(batch, spec) {
@@ -205,8 +212,7 @@ export function draw(batch, spec) {
     [7.64, 6.62, 0.52, 9.55, 'clear'], [11.42, 6.56, 0.83, 11.64, 'clear'], [15.07, 6.62, 0.52, 9.55, 'clear']]
   wall(batch, spec, 5.95, 17.1, 11.76, z, holes)
   for (const p of holes) arch(f, z, p)
-  box(5.98, 5.52, z - 0.07, 17.08, 5.72, z + 0.22, dark)
-  box(5.98, 5.72, z - 0.07, 17.08, 5.82, z + 0.3, pale)
+  corniceBands(f, 5.98, 17.08, 5.52, [[5.72, z - 0.07, z + 0.22, dark], [5.82, z - 0.07, z + 0.3, pale]])
   for (const sign of [-1, 1]) {
     const x = 11.48 + sign * 5.59
     for (const [y, rise, color, d] of [[15.1, 0.24, dark, 0.16], [15.34, 0.33, pale, 0.27]]) {

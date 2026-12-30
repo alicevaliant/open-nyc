@@ -1,18 +1,20 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
 import { lettering } from '../../lettering.js'
+import { bars } from '../../kit/bars.js'
+import { corniceBands } from '../../kit/cornice.js'
+import { roundel } from '../../kit/roundels.js'
+import { rakeBands } from '../../kit/rake.js'
 
 const brick = 0x955848, pale = 0xe4d8c1, stone = 0xcdbca4, sand = 0xad9982
 const reveal = 0x887561, black = 0x302c2a, glass = 0x404243, roof = 0x838685
 const wood = 0x784334, inset = 0x522e24
 
-function roundel({ face }, x, y, z, r, color, ring, scale = 1) {
-  const point = (i, size) => [x + size * Math.cos(i * Math.PI / 10) * scale,
-    y + size * Math.sin(i * Math.PI / 10), z]
-  for (let i = 0; i < 20; i++) {
-    face([[x,y,z], point(i,r), point(i+1,r)], color)
-    face([point(i,r), point(i+1,r), point(i+1,r*1.18), point(i,r*1.18)], ring)
-  }
+function medallion(f, x, y, z, r, color, ring, scaleX = 1) {
+  roundel(f, { x, y, segments: 20, scaleX }, ({ disc, band }) => {
+    disc(r, z, color)
+    band(r, z, r * 1.18, z, ring)
+  })
 }
 
 // Open to the wall plane behind the arch. For windows the back is glazed;
@@ -70,7 +72,7 @@ function facade(f) {
     arch(f,x,7.2,10.41,0.68,0.17,0.18,pale,sand)
     box(x-0.86,7.04,0,x+0.86,7.2,0.19,pale)
     box(x-0.83,11.98,0,x+0.83,12.87,0.12,stone)
-    roundel(f,x,9.81,0.116,0.19,pale,stone)
+    medallion(f,x,9.81,0.116,0.19,pale,stone)
     face([[x-0.32,7.42,0.14],[x+0.35,7.42,0.14],[x+0.23,9.58,0.14],[x-0.21,9.58,0.14]],pale)
     face([[x-0.44,9.44,0.165],[x-0.36,9.49,0.165],[x+0.42,7.45,0.165],[x+0.34,7.41,0.165]],reveal)
   }
@@ -82,7 +84,7 @@ function facade(f) {
     for (const a of [x-0.95,x+0.95]) box(a-0.14,1.53,-1.53,a+0.14,5.82,-1.33,pale)
     box(x-1.1,5.39,-1.53,x+1.1,6.44,-1.32,stone)
     box(x-1.23,6.35,-1.53,x+1.23,6.58,-1.15,pale)
-    roundel(f,x,6.18,-1.1,0.33,sand,stone,0.74)
+    medallion(f,x,6.18,-1.1,0.33,sand,stone,0.74)
     box(x-0.71,7.62,-1.53,x+0.71,8.79,-1.445,stone)
     panel(f,x-0.7,9.57,x+0.7,12.93,-1.49,glass,9.375)
     box(x-0.79,9.44,-1.53,x+0.79,9.57,-1.31,pale)
@@ -90,18 +92,13 @@ function facade(f) {
   box(0,13.95,-1.57,w,16.43,0.265,stone)
   for (const y of [13.95,14.32,15.88,16.23]) box(-0.11,y,-0.1,w+0.11,y+0.13,0.46,pale)
   lettering(f,'BEATI QVI AMBVLANT IN LEGE DOMINI',c,14.79,0.306,14.5,0.69,reveal,0.7,0)
-  for (let j = 0; j < 44; j++) {
-    const x = (j + 0.5) * w / 44
-    box(x-0.114,16.08,0.24,x+0.114,16.25,0.436,pale)
-  }
+  bars(f, { x: 0, count: 44, span: w, first: 0.5 }, [[0.114, 16.08, 16.25, 0.24, 0.436, pale]])
   face([[0,16.43,0.16],[w,16.43,0.16],[c,22.1,0.16]],stone)
   for (const s of [-1,1]) {
     const end = c + s * (c+0.45)
-    const rake = (a, b, z, color) => face([[end,16.18+a,z],[end,16.18+b,z],
-      [c,22.1+b,z],[c,22.1+a,z]],color)
-    rake(-0.49,-0.23,0.34,reveal)
-    rake(-0.23,0.36,0.6,pale)
-    rake(0.36,0.47,0.64,sand)
+    rakeBands(f, [end, 16.18], [c, 22.1], [
+      [-0.49, -0.23, 0.34, reveal], [-0.23, 0.36, 0.6, pale], [0.36, 0.47, 0.64, sand],
+    ], { plumbFirst: true })
     face([[end,16.65,0.64],[c,22.57,0.64],[11.8,20.23,-1],[end,15.73,-1]],roof)
     face([[end,16.18,0.6],[c,22.1,0.6],[c,22.1,0.16],[end,16.18,0.16]],sand)
     for (let i = 0; i < 4; i++) {
@@ -110,8 +107,8 @@ function facade(f) {
         [c+s*(2.8+i*0.38),y+0.22,0.27],[c+s*1.2,y+0.18,0.27]],pale)
     }
   }
-  roundel(f,c,18.48,0.36,1.18,reveal,pale,0.81)
-  roundel(f,c,18.48,0.39,0.91,stone,sand,0.8)
+  medallion(f,c,18.48,0.36,1.18,reveal,pale,0.81)
+  medallion(f,c,18.48,0.39,0.91,stone,sand,0.8)
 }
 
 function side(f) {
@@ -131,10 +128,10 @@ function side(f) {
     panel(f,x-0.035,9.43,x+0.035,15.08,0.081,black)
   }
   box(22.65,13.96,-0.1,w,14.2,0.064,stone)
-  roundel(f,4,5.25,0.124,0.8,glass,pale,0.92)
-  box(0,15.89,-0.47,w,16.33,0.32,pale)
-  box(0,16.33,-0.4,w,17.45,0.04,stone)
-  box(0,17.45,-0.46,w,17.64,0.17,sand)
+  medallion(f,4,5.25,0.124,0.8,glass,pale,0.92)
+  corniceBands(f, 0, w, 15.89, [
+    [16.33, -0.47, 0.32, pale], [17.45, -0.4, 0.04, stone], [17.64, -0.46, 0.17, sand],
+  ])
   for (let i = 0; i < 9; i++) {
     const a = w * i/9
     panel(f,a+0.37,16.75,a+2.34,17.31,0.062,reveal)

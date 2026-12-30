@@ -1,5 +1,8 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { corniceBands } from '../../kit/cornice.js'
+import { traceryBar } from '../../kit/rake.js'
+import { trimBands } from '../../kit/trim.js'
 
 const sand = 0xd9bb8d, cream = 0xf2d7a9, gold = 0xc69559, joint = 0x8e694a
 const shadow = 0x694931, metal = 0x5b534a, wood = 0x764518, glass = 0x323a41
@@ -76,11 +79,6 @@ function ashlar(f) {
   }
 }
 
-function line(f, [x, y], [r, t], z, w, color) {
-  const k = w / (2 * Math.hypot(r - x, t - y)), u = (y - t) * k, v = (r - x) * k
-  f.face([[x - u, y - v, z], [r - u, t - v, z], [r + u, t + v, z], [x + u, y + v, z]], color)
-}
-
 function fan(f) {
   const point = (i, r, z) => [cx + Math.cos(i * Math.PI / 36) * r, spring + Math.sin(i * Math.PI / 36) * r * 1.08, z]
   const profile = [
@@ -99,38 +97,42 @@ function fan(f) {
       const [r, z] = profile[j - 1], [t, d, color] = profile[j]
       f.face([point(i, r, z), point(i + 1, r, z), point(i + 1, t, d), point(i, t, d)], color, 0, j === 1 && i % 2 ? 0.84 : 1)
     }
-    line(f, point(i, 2.54), point(i + 0.5, 2.73), -0.45, 0.043, cream)
-    line(f, point(i + 0.5, 2.73), point(i + 1, 2.54), -0.45, 0.043, cream)
-    line(f, point(i, 2.31), point(i + 1, 2.31), -0.63, 0.028, sand)
+    traceryBar(f, point(i, 2.54), point(i + 0.5, 2.73), 0.043, -0.45, cream)
+    traceryBar(f, point(i + 0.5, 2.73), point(i + 1, 2.54), 0.043, -0.45, cream)
+    traceryBar(f, point(i, 2.31), point(i + 1, 2.31), 0.028, -0.63, sand)
   }
   for (const s of [-1, 1]) {
     for (let j = 1; j <= 16; j++) {
       const [r, z] = profile[j - 1], [t, d, color] = profile[j]
       f.face([[cx + r*s, 2, z], [cx + t*s, 2, d], [cx + t*s, 9, d], [cx + r*s, 9, z]], color)
     }
-    line(f, [cx + s * 1.01, 9.63], [cx + s * 1.43, 9.19], -0.62, 0.036, cream)
-    line(f, [cx + s * 1.19, 10.98], [cx + s * 1.46, 11.12], -0.62, 0.036, cream)
+    traceryBar(f, [cx + s * 1.01, 9.63], [cx + s * 1.43, 9.19], 0.036, -0.62, cream)
+    traceryBar(f, [cx + s * 1.19, 10.98], [cx + s * 1.46, 11.12], 0.036, -0.62, cream)
   }
   // Star inside two concentric circles and radial lead cames.
   const polar = (i, r) => [cx + Math.sin(i * Math.PI / 18) * r, 10.46 + Math.cos(i * Math.PI / 18) * r]
   for (let i = 0; i < 36; i++) {
     for (const r of [0.69, 1.12, 1.36]) {
       const p = polar(i, r), q = polar(i + 1, r)
-      if (r < 1.36 || p[1] < 11.1 || q[1] < 11.1) line(f, p, q, -0.604, 0.035, cream)
+      if (r < 1.36 || p[1] < 11.1 || q[1] < 11.1) traceryBar(f, p, q, 0.035, -0.604, cream)
     }
-    if (i % 3 === 0) line(f, polar(i, 0.69), polar(i, 1.12), -0.616, 0.026, sand)
-    if (i % 6 === 0) line(f, polar(i, 0.61), polar(i + 12, 0.61), -0.59, 0.071, 0xffeaa3)
+    if (i % 3 === 0) traceryBar(f, polar(i, 0.69), polar(i, 1.12), 0.026, -0.616, sand)
+    if (i % 6 === 0) traceryBar(f, polar(i, 0.61), polar(i + 12, 0.61), 0.071, -0.59, 0xffeaa3)
   }
-  line(f, [cx - 2.3, 9.09], [cx + 2.3, 9.09], -0.62, 0.042, cream)
-  f.box(cx - 3.09, 8.56, -0.88, cx + 3.09, 9, -0.27, sand)
-  f.box(cx - 2.81, 8.86, -0.58, cx + 2.81, 9.01, -0.19, cream)
+  traceryBar(f, [cx - 2.3, 9.09], [cx + 2.3, 9.09], 0.042, -0.62, cream)
+  trimBands(f, cx, cx, [
+    [8.56, 9, 3.09, -0.88, -0.27, sand],
+    [8.86, 9.01, 2.81, -0.58, -0.19, cream],
+  ])
 }
 
 function arcade(f) {
   const { box, face } = f
   box(cx - 3.05, 5.08, -1.31, cx + 3.05, 8.56, -0.94, sand)
-  box(cx - 3.06, 5.12, -1.32, cx + 3.06, 5.37, -0.66, gold)
-  box(cx - 3.06, 5.78, -1.29, cx + 3.06, 6.03, -0.71, cream)
+  trimBands(f, cx - 3.06, cx + 3.06, [
+    [5.12, 5.37, 0, -1.32, -0.66, gold],
+    [5.78, 6.03, 0, -1.29, -0.71, cream],
+  ])
   for (const c of [cx - 1.96, cx, cx + 1.96]) {
     for (const s of [-1, 1]) {
       const x = c + s * 0.418
@@ -216,8 +218,9 @@ function elevation(f) {
     box(a - 0.24, 0, -0.36, a + 0.24, 15.81, 0.29, sand)
     box(a - 0.105, 1.82, 0.27, a + 0.105, 15.65, 0.34, cream)
     const x = cx + s * 5.45
-    box(Math.min(x, a), 15, -0.4, Math.max(x, a), 15.64, 0, joint)
-    box(Math.min(x, a), 15.64, -0.49, Math.max(x, a), 15.79, 0.129, cream)
+    corniceBands(f, Math.min(x, a), Math.max(x, a), 15, [
+      [15.64, -0.4, 0, joint], [15.79, -0.49, 0.129, cream],
+    ])
     doors(f, c, 1.61, 0.09)
     for (const j of [-1, 1]) {
       const p = c + j * 0.93

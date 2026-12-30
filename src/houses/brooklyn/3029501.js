@@ -1,5 +1,7 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { rectReveal, sashFrame } from '../../kit/sash.js'
+import { roundel } from '../../kit/roundels.js'
 import { lettering } from '../../lettering.js'
 
 const stone = 0xc7b59b, cream = 0xf2dbaf, sand = 0xcbac85, bronze = 0x554837
@@ -37,12 +39,8 @@ function roof({ face, length: w }) {
 }
 
 function punched(f, x, y, width, top, door) {
-  const { face, box } = f, l = x - width / 2, r = x + width / 2, z = door ? 0.13 : 0.28
-  const loop = [[l, y], [r, y], [r, top], [l, top]]
-  loop.forEach((p, i) => {
-    const q = loop[(i + 1) % 4]
-    face([[...p, front], [...q, front], [...q, z], [...p, z]], bronze, 0, 0.82)
-  })
+  const { box } = f, l = x - width / 2, r = x + width / 2, z = door ? 0.13 : 0.28
+  rectReveal(f, l, y, r, top, { from: front, to: z, color: bronze, light: 0.82 })
   panel(f, l, y, r, top, z, door ? 0x433936 : 0x7a9fad, door ? 0 : 9.375)
   if (door) {
     panel(f, l + 0.09, 0.44, r - 0.09, 1.9, z + 0.02, iron)
@@ -51,10 +49,8 @@ function punched(f, x, y, width, top, door) {
   }
   box(x - 0.017, y, z, x + 0.017, top, z + 0.05, iron)
   const rows = y > 7 ? 5 : 4
-  for (let i = 1; i < rows; i++) {
-    const t = y + (top - y) * i / rows
-    box(l, t - 0.02, z, r, t + 0.02, z + 0.043, iron)
-  }
+  const at = Array.from({ length: rows - 1 }, (_, i) => y + (top - y) * (i + 1) / rows - 0.02)
+  sashFrame(f, l, y, r, top, { rails: [0.04, z, z + 0.043, iron], at })
   box(l - 0.04, y - 0.06, z, r + 0.04, y, front + 0.026, sand)
 }
 
@@ -102,14 +98,14 @@ function ashlar(f) {
 function rose({ face }, y, z) {
   const colors = [0xa2c8d7, 0xb38c40, 0xbad4e1, 0xacc9d9, 0x92373a, 0x406b6c]
   const p = (i, r, d = z) => [center + r * Math.cos(i * Math.PI / 12), y + r * Math.sin(i * Math.PI / 12), d]
-  for (let i = 0; i < 24; i++) {
-    face([p(i, 0.9), p(i + 1, 0.9), [center, y, z]], iron)
-    face([p(i, 0.9), p(i + 1, 0.9), p(i + 1, 0.93, z - 0.08), p(i, 0.93, z - 0.08)], bronze)
+  roundel({ face }, { x: center, y, segments: 24 }, ({ fan, band }, i) => {
+    fan(0.9, z, iron)
+    band(0.9, z, 0.93, z - 0.08, bronze)
     const a = i + (i % 2 ? 0 : 0.07), b = i + (i % 2 ? 0.93 : 1)
     face([p(a, 0.46, z + 0.01), p(b, 0.46, z + 0.01), p(b, 0.83, z + 0.01), p(a, 0.83, z + 0.01)],
       colors[Math.floor(i / 2)] ?? 0xb6ced9, 9.375)
-    face([p(i, 0.43, z + 0.01), p(i + 1, 0.43, z + 0.01), [center, y, z + 0.01]], 0xe8e1c9, 9.375)
-  }
+    fan(0.43, z + 0.01, 0xe8e1c9, 9.375)
+  })
   for (let i = 2; i < 24; i += 4) {
     face([p(i, 0.49, z + 0.03), p(i + 8, 0.49, z + 0.03), p(i + 8, 0.38, z + 0.03), p(i, 0.38, z + 0.03)], iron)
   }

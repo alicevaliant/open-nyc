@@ -1,5 +1,7 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { bars } from '../../kit/bars.js'
+import { lancetHalf } from '../../kit/lancet.js'
 
 // St. Mary's, Classon Avenue. Local x north, z toward Classon.
 const rose = 0x86645b, ash = 0x9a7669, pale = 0xb6947f, dark = 0x513e3c
@@ -26,22 +28,20 @@ function courses(f, l, r, y, h, z, cuts) {
 function lancet(f, x, z, y, spring, w, rise, type) {
   const shutter = type === 'bell', door = type === 'door', tracery = type === 'east'
   const color = door || shutter ? 0x201b20 : pane, kind = door || shutter ? 0 : 9.375
-  const band = Math.min(0.15, w * 0.27)
+  const molding = Math.min(0.15, w * 0.27)
   panel(f, x-w, y, x+w, spring, z+0.033, color, kind)
   for (const s of [-1,1]) {
-    const edge = (t, off, d) => [x + s*(w+off)*(1-t*t), spring+(rise+off)*t, z+d]
-    for (let i = 0; i < 8; i++) {
-      const p = (a, d) => edge(i/8, a, d), q = (a,d) => edge((i+1)/8, a, d)
-      f.face([[x,spring,z+0.033],p(0,0.033),q(0,0.033)], color, kind)
-      f.face([p(0,0.03),q(0,0.03),q(0,0.184),p(0,0.184)], dark)
-      f.face([p(0,0.184),q(0,0.184),q(band,0.184),p(band,0.184)], i%3 ? ash : pale)
-      f.face([p(band,0.184),q(band,0.184),q(band,0),p(band,0)], rose)
-    }
+    lancetHalf(f, { x, spring, side: s, radius: w, rise, segments: 8 }, ({ fan, band }, i) => {
+      fan(z+0.033,color,kind)
+      band(0,z+0.03,0,z+0.184,dark)
+      band(0,z+0.184,molding,z+0.184,i%3 ? ash : pale)
+      band(molding,z+0.184,molding,z,rose)
+    })
     const a = x + s*w
-    f.box(Math.min(a,a+s*band), y, z-0.015, Math.max(a,a+s*band), spring, z+0.184, ash)
+    f.box(Math.min(a,a+s*molding), y, z-0.015, Math.max(a,a+s*molding), spring, z+0.184, ash)
     if (door || tracery) f.box(a-0.18, spring-0.1, z, a+0.18, spring+0.04, z+0.24, pale)
   }
-  f.box(x-w-band, y-0.12, z, x+w+band, y, z+0.24, dark)
+  f.box(x-w-molding, y-0.12, z, x+w+molding, y, z+0.24, dark)
   if (shutter) {
     for (let b = y+0.14; b < spring+rise-0.1; b += 0.22) {
       const r = w*(1-Math.max(0,(b-spring)/rise)**2)
@@ -202,9 +202,8 @@ export function draw(batch,spec) {
   turret(f)
   // Short iron rail across the east window, well behind the walk.
   for (const h of [0.2,1.16]) f.box(-0.25,h,0.93,7.4,h+0.054,1,iron)
-  for (let i=0;i<=42;i++) {
-    const x = -0.23+i*0.181
+  bars(f, { x: -0.23, count: 43, pitch: 0.181 }, i => {
     const w = i%7 ? 0.013 : 0.039
-    f.box(x-w,-0.36,0.94,x+w,1.27+w*3,0.98,iron)
-  }
+    return [[w,-0.36,1.27+w*3,0.94,0.98,iron]]
+  })
 }

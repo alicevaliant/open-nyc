@@ -1,5 +1,8 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { lancetHalf } from '../../kit/lancet.js'
+import { rakeBands } from '../../kit/rake.js'
+import { trimBands } from '../../kit/trim.js'
 
 // First Unitarian, Pierrepont elevation. Local +z faces the street.
 const stone = 0x947565, ashlar = 0x9e7e6c, pale = 0xbea48c, deep = 0x6f554c
@@ -81,12 +84,9 @@ function pinnacle({face,box}, x, z, h, scale) {
   box(x-0.32*scale,h-0.56*scale,z-0.14*scale,x+0.32*scale,h-0.35*scale,z+0.14*scale,stone)
 }
 
-function coping({face},l,y,r,t,z) {
-  for (const [a,b,c] of [[-0.14,0,deep],[0,0.15,pale]]) {
-    const p = [l,y+b,z+0.15], q = [r,t+b,z+0.15]
-    face([[l,y+a,z+0.15],[r,t+a,z+0.15],q,p],c)
-    face([p,q,[r,t+b,z-0.28],[l,y+b,z-0.28]],c)
-  }
+function coping(f,l,y,r,t,z) {
+  const { face } = f
+  rakeBands(f, [l,y], [r,t], [[-0.14,0,z+0.15,deep],[0,0.15,z+0.15,pale]], { back: z-0.28 })
   for (let i=1;i<9;i+=2) {
     const x = l+(r-l)*i/9, h = y+(t-y)*i/9
     face([[x-0.18,h+0.14,z],[x+0.16,h+0.14,z],[x,h+0.62,z]],pale)
@@ -148,30 +148,26 @@ function opening(f, x, b, head, width, front, count) {
   for (const sign of [-1,1]) {
     const edge = x+sign*r
     face([[edge,b,front],[edge,b,depth],[edge,spring,depth],[edge,spring,front]],sign < 0 ? ashlar : reveal)
-    const p = (j,band,z) => {
-      const t=j/10
-      return [x+sign*(r+band)*(1-t*t),spring+(head-spring+band)*(1.27*t-0.27*t*t),z]
-    }
-    for (let j=0;j<10;j++) {
-      const l=p(j,0,front), a=p(j+1,0,front)
-      face([p(j,0,depth),p(j+1,0,depth),[x,spring,depth]],count ? glass : reveal,count ? 9.375 : 0)
-      face([l,a,p(j+1,0,depth),p(j,0,depth)],reveal)
-      face(j===9 ? [l,a,[l[0],head,front]] : [l,a,[a[0],head,front],[l[0],head,front]],stone)
-    }
+    const sweep = { x, spring, side: sign, radius: r, rise: head-spring, segments: 10, bow: 0.27 }
+    lancetHalf(f, sweep, ({ fan, band, spandrel }) => {
+      fan(depth,count ? glass : reveal,count ? 9.375 : 0,true)
+      band(0,front,0,depth,reveal)
+      spandrel(head,front,stone,true)
+    })
     for (const [inner,outer,out,c] of [[0,0.11,0.065,pale],[0.11,0.21,0.039,deep],[0.21,0.33,0.14,cap]]) {
       const a=edge+inner*sign, t=edge+outer*sign
       box(Math.min(a,t),b,front-0.01,Math.max(a,t),spring,front+out,c)
-      for (let j=0;j<10;j++) {
+      lancetHalf(f, sweep, ({ band }, j) => {
         const z=front+out
-        face([p(j,inner,z),p(j+1,inner,z),p(j+1,outer,z),p(j,outer,z)],
-          outer===0.33 && j%2 ? ashlar : c)
-        face([p(j,outer,z),p(j+1,outer,z),p(j+1,outer,front),p(j,outer,front)],deep)
-        if (inner===0) face([p(j,inner,z),p(j+1,inner,z),p(j+1,inner,front),p(j,inner,front)],deep)
-      }
+        band(inner,z,outer,z,outer===0.33 && j%2 ? ashlar : c)
+        band(outer,z,outer,front,deep)
+        if (inner===0) band(inner,z,inner,front,deep)
+      })
     }
   }
-  box(x-r-0.41,b-0.14,depth,x+r+0.41,b,front+0.26,cap)
-  box(x-r-0.32,b-0.24,front-0.04,x+r+0.32,b-0.14,front+0.19,deep)
+  trimBands(f, x-r, x+r, [
+    [b-0.14,b,0.41,depth,front+0.26,cap], [b-0.24,b-0.14,0.32,front-0.04,front+0.19,deep],
+  ])
 }
 
 function wall(f,l,r,b,t,z) {

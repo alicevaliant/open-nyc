@@ -1,5 +1,9 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { roundel } from '../../kit/roundels.js'
+import { rakeBands } from '../../kit/rake.js'
+import { bars } from '../../kit/bars.js'
+import { trimBands } from '../../kit/trim.js'
 import { lettering } from '../../lettering.js'
 import { TILE } from '../../geo.js'
 
@@ -7,8 +11,8 @@ const stone = 0xc5ae97, pale = 0xe5d3b7, brown = 0x806450, ashlar = 0x99795e
 const iron = 0x302c2c, glass = 0x566878, lead = 0x414454, slate = 0x48424a, copper = 0x669389
 const grade = -0.68
 
-function arc({ face }, x, h, inner, r, z, col, n = 14, turns = 1, joint = false) {
-  const p = (i, t) => [x + t * Math.cos(Math.PI * turns * i/n), h + t * Math.sin(Math.PI * turns * i/n), z]
+function arc({ face }, x, h, inner, r, z, col, n = 14, joint = false) {
+  const p = (i, t) => [x + t * Math.cos(Math.PI * i/n), h + t * Math.sin(Math.PI * i/n), z]
   for (let i = 0; i < n; i++) {
     const j = joint ? i + 0.94 : i + 1
     face(inner ? [p(i,inner),p(i,r),p(j,r),p(j,inner)] : [[x,h,z],p(i,r),p(j,r)],
@@ -21,7 +25,7 @@ function light(f, x, foot, crown, r, tint = glass, band = 0.34) {
   const h = crown - r, l = x - r, right = x + r
   panel(f,l,foot,right,h,0.062,tint,tint === glass ? 9.375 : 0)
   arc(f,x,h,0,r,0.062,tint)
-  arc(f,x,h,r,r+band,0.135,brown,11,1,true)
+  arc(f,x,h,r,r+band,0.135,brown,11,true)
   panel(f,x-0.025,foot,x+0.025,h,0.09,iron)
   for (let y = foot + 0.67; y < h; y += 0.67) panel(f,l,y,right,y+0.032,0.1,iron)
   for (let i = 0; foot + i*0.34 < h; i++) {
@@ -37,7 +41,7 @@ function roseWindow(f) {
   const mid = 4.6
   panel(f,3.14,9.06,6.06,14.27,0.065,glass,9.375)
   arc(f,mid,14.27,0,1.46,0.065,glass)
-  arc(f,mid,14.27,1.46,2.08,0.14,brown,21,1,true)
+  arc(f,mid,14.27,1.46,2.08,0.14,brown,21,true)
   for (let i = 0; i < 15; i++) {
     const y = 9.06 + i*0.347, b = i%2 ? 0.47 : 0.57
     panel(f,3.14-b,y,3.14,y+0.33,0.14,brown)
@@ -48,11 +52,12 @@ function roseWindow(f) {
     for (let i = 1; i < 4; i++) panel(f,x-0.44,9.06+0.73*i,x+0.44,9.09+0.73*i,0.11,lead)
   }
   for (const x of [3.16,4.12,5.08,6.04]) f.box(x-0.056,9,-0.04,x+0.056,12.12,0.155,lead)
-  arc(f,mid,14.25,1.35,1.48,0.15,lead,38,2)
-  arc(f,mid,14.25,0.46,0.58,0.15,lead,20,2)
+  for (const [r,R,segments] of [[1.35,1.48,38],[0.46,0.58,20]]) {
+    roundel(f,{x:mid,y:14.25,segments},({radial}) => radial(r,0.15,R,0.15,lead))
+  }
   for (let i = 0; i < 8; i++) {
-    const a = (i+0.5)*Math.PI/4
-    arc(f,mid+0.95*Math.cos(a),14.25+0.95*Math.sin(a),0.302,0.403,0.16,lead,14,2)
+    const a = (i+0.5)*Math.PI/4, x = mid+0.95*Math.cos(a), y = 14.25+0.95*Math.sin(a)
+    roundel(f,{x,y,segments:14},({radial}) => radial(0.302,0.16,0.403,0.16,lead))
   }
   f.box(0.63,8.87,-0.08,8.71,9.06,0.26,pale)
 }
@@ -107,7 +112,7 @@ function towerWall(f, side) {
   const { box, length: w } = f
   panel(f,0,-0.47,w,25.42,0,stone)
   box(0,-0.46,-0.04,w,2.93,0.046,brown)
-  for (const h of [2.93,7.63,19.92,20.19,24.96]) box(-0.06,h,-0.11,w+0.06,h+0.17,0.2,pale)
+  trimBands(f,0,w,[2.93,7.63,19.92,20.19,24.96].map(h => [h,h+0.17,0.06,-0.11,0.2,pale]))
   for (let i = 0; i < 52; i++) {
     const y = 2.96 + i*0.42, b = i%2 ? 0.54 : 0.78
     panel(f,0,y,b,y+0.39,0.057,ashlar)
@@ -124,13 +129,11 @@ function towerWall(f, side) {
   for (const x of [w/2-1.23,w/2,w/2+1.23]) {
     panel(f,x-0.45,20.46,x+0.45,23.65,0.072,0x221f24)
     arc(f,x,23.65,0,0.45,0.072,0x221f24)
-    arc(f,x,23.65,0.45,0.7,0.22,pale,12,1,true)
+    arc(f,x,23.65,0.45,0.7,0.22,pale,12,true)
   }
-  for (let j = 0; j < 4; j++) {
-    const x = w/2 + (j-1.5)*1.23
-    box(x-0.16,20.37,-0.04,x+0.16,23.64,0.19,pale)
-    box(x-0.235,23.32,-0.06,x+0.235,23.67,0.245,stone)
-  }
+  bars(f,{x:w/2,count:4,pitch:1.23,first:-1.5},[
+    [0.16,20.37,23.64,-0.04,0.19,pale], [0.235,23.32,23.67,-0.06,0.245,stone],
+  ])
   box(-0.11,25.13,-0.21,w+0.11,25.46,0.23,copper)
   for (let i = 0; i < 14; i++) panel(f,w*i/14,25,w*(i+0.53)/14,25.13,0.215,iron)
 }
@@ -183,7 +186,7 @@ export function draw(batch, { ring }) {
     const side = i ? wall(ring[i],ring[i+1]) : f
     const l = i ? 0 : 10.24, w = side.length
     side.box(l,-0.42,-0.02,w,3.13,0.03,brown)
-    for (const y of [3.13,7.66,12.67]) side.box(l-0.056,y,-0.09,w+0.056,y+0.17,0.16,y>12 ? copper : pale)
+    trimBands(side,l,w,[3.13,7.66,12.67].map(y => [y,y+0.17,0.056,-0.09,0.16,y>12 ? copper : pale]))
     if (i === 0) {
       panel(f,10.54,0.08,12.13,2.79,0.07,iron)
       panel(f,10.61,0.1,12.06,2.64,0.09,0x536578)
@@ -208,8 +211,8 @@ export function draw(batch, { ring }) {
   panel(f,-0.19,0,0.13,7.56,0,stone)
   box(-0.1,7.55,-0.07,10.29,7.81,0.25,pale)
   box(4.47,17.35,-0.04,4.62,18.74,0.11,brown)
-  for (const [x,y] of [[0,16.06],[10.25,14.7]])
-    face([[x,y,0.12],[4.55,20.85,0.12],[4.55,21.05,0.12],[x,y+0.2,0.12]],pale)
+  for (const edge of [[0,16.06],[10.25,14.7]])
+    rakeBands(f,edge,[4.55,20.85],[[0,0.2,0.12,pale]])
   box(4.4,20.7,-0.18,4.7,21.43,0.28,ashlar)
   roseWindow(f)
   porch(f)

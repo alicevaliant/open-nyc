@@ -1,5 +1,7 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { roundel } from '../../kit/roundels.js'
+import { trimBands } from '../../kit/trim.js'
 
 // Lafayette Avenue. Heights measured up from the sidewalk, not the raised yard.
 const plaster = 0xe5e1da, lip = 0xf6f0e6, cut = 0xbebbb5, red = 0x5b3531
@@ -58,12 +60,20 @@ function arcade(f, x, h) {
   for (const y of [h-0.24,h-0.32]) panel(f,t-0.092,y,t+0.092,y+0.054,0.166,cut)
 }
 
+function roundRim(f,x,y,r,width,z,color,depth = 0.04) {
+  const segments = Math.ceil(2 * Math.PI * (r < 0.25 ? 2 : 5))
+  roundel(f,{x,y,segments},({band}) => {
+    band(r,z,r+width,z,color)
+    if (depth) band(r,z,r,z-depth,color,0,0.62)
+  })
+}
+
 function medallion(f,x,y) {
   f.box(x-0.684,y-0.7,0,x+0.684,y+0.73,0.106,cut)
   panel(f,x-0.52,y-0.535,x+0.52,y+0.535,0.121,red)
   panel(f,x-0.451,y-0.467,x+0.451,y+0.467,0.137,lip)
   const turn = 2 * Math.PI
-  band(f,x,y,0.335,0.071,0.17,red,0,turn)
+  roundRim(f,x,y,0.335,0.071,0.17,red)
   for (let i = 0; i < 4; i++) {
     const a = i * turn / 4
     band(f,x+0.125*Math.cos(a),y+0.125*Math.sin(a),0.098,0.05,0.188,red,a-turn/4,a+turn/4)
@@ -106,18 +116,25 @@ function facade(f) {
     light(f,c+i*1.073,6.11,i ? 7.36 : 7.84,i ? 0.29 : 0.41)
     eyebrow(f,c+i*1.073,i ? 7.36 : 7.84,i ? 0.39 : 0.482,i===-1?0:i===0?0.29:1.12,i===1?0:i===0?0.29:1.12)
   }
-  box(c-1.92,9.58,0,c+1.92,9.711,0.249,red)
-  box(c-2.24,5.53,0,c+2.24,6.015,0.185,lip)
-  for(const y of [5.51,5.987]) box(c-2.3,y,0,c+2.3,y+0.109,0.246,red)
-  band(f,c,14.48,1.26,0.138,0.179,red,0,2*Math.PI,0.165)
-  band(f,c,14.48,1.057,0.203,0.149,lip,0,2*Math.PI,0.134)
+  trimBands(f,c,c,[
+    [9.58,9.711,1.92,0,0.249,red],
+    [5.53,6.015,2.24,0,0.185,lip],
+    [5.51,5.51+0.109,2.3,0,0.246,red],
+    [5.987,5.987+0.109,2.3,0,0.246,red],
+  ])
+  roundRim(f,c,14.48,1.26,0.138,0.179,red,0.165)
+  roundRim(f,c,14.48,1.057,0.203,0.149,lip,0.134)
   box(c-0.52,13.93,0,c+0.52,15,0.1,cut)
   panel(f,c-0.436,14.038,c+0.436,14.93,0.125,iron)
   for (let i = 0; i < 8; i++) box(c-0.436,14.04+i*0.116,0.105,c+0.436,14.076+i*0.116,0.164,lip)
   box(c-1.58,17.14,-1,c+1.58,19.46,0.316,plaster)
-  for (const [y,r,t,col] of [[18.3,1.69,0.135,lip],[18.49,1.69,0.065,red],[19.26,1.76,0.184,red],[19.444,1.83,0.156,iron]])
-    box(c-r,y,-1.15,c+r,y+t,0.42,col)
-  for (const x of [c-0.81,c+0.81]) band(f,x,18.9,0.013,0.176,0.349,red,0,Math.PI*2)
+  trimBands(f,c,c,[
+    [18.3,18.3+0.135,1.69,-1.15,0.42,lip],
+    [18.49,18.49+0.065,1.69,-1.15,0.42,red],
+    [19.26,19.26+0.184,1.76,-1.15,0.42,red],
+    [19.444,19.444+0.156,1.83,-1.15,0.42,iron],
+  ])
+  for (const x of [c-0.81,c+0.81]) roundRim(f,x,18.9,0.013,0.176,0.349,red)
 }
 
 function roof(f) {
