@@ -1,14 +1,11 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 
 // West 44th Street. Elevation study from the balcony course to the copper cornice.
 const brick = 0x904f44, pier = 0x84483e, recess = 0x552f2e, stone = 0xd9cbb6
 const trim = 0xf0e7d5, relief = 0x998c80, bronze = 0x393a3d, copper = 0x476865
 const bays = [2.48, 6.26, 8.84, 12.76]
-
-function panel({ face }, l, y, r, h, z, color, material = 0) {
-  face([[l,y,z], [r,y,z], [r,h,z], [l,h,z]], color, material)
-}
 
 function plaque({ face }, x, y, r, z) {
   const p = (i, radius, depth) => [x + radius * Math.cos(i*Math.PI/10), y + radius * Math.sin(i*Math.PI/10), depth]

@@ -1,5 +1,6 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 
 // Plan in metres along Union Turnpike and inward. The two long ridges
@@ -58,10 +59,6 @@ function school(batch, ring) {
 
 const brick = 0x764236, tile = 0x445843, felt = 0x625e56
 const trim = 0xf0ebdd, shadow = 0x9f9f98, ash = 0xb5aa95, dark = 0x383739
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l,y,z], [r,y,z], [r,h,z], [l,h,z]], color, kind)
-}
 
 function sash(f, l, r, y, h, z, rows, cols) {
   panel(f, l, y, r, h, z, 0x465969, 9.375)

@@ -1,4 +1,5 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 
 // West 21st Street. x runs along the street, positive z projects out.
@@ -6,10 +7,6 @@ const cream = 0xe6dfd4, pearl = 0xf5eee2, limestone = 0xcac4bb, seam = 0x958d84
 const plinth = 0x87848a, brick = 0xbdb3ab, recess = 0x655c5a, shade = 0x28272b
 const bronze = 0x355157, patina = 0x60807b, glass = 0x3c505b, steel = 0x434550
 const lights = [[5.27, 11.02], [13.14, 18.86], [20.98, 26.73]]
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function mass(f, ring, roof) {
   const { face, box, length: w } = f

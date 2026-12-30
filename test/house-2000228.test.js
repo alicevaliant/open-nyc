@@ -1,14 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { Ray, Triangle, Vector3 } from 'three'
+import { packHouse, assertTriangleAreas } from '../support/house-mesh.js'
+import { Ray, Vector3 } from 'three'
 import { TILE } from '../src/geo.js'
-import { Batch } from '../src/tiles.js'
 import { draw } from '../src/house-2000228.js'
 import spec from '../surveys/2000228.json' with { type: 'json' }
 
-const batch = new Batch()
-draw(batch, spec)
-const { position, index, detail } = batch.pack()
+const { position, index, detail } = packHouse(draw, spec)
 // East 136th Street, from the party line with the pink house. +z out, +x toward 421.
 const points = []
 const span = Math.hypot(10, 6)
@@ -113,8 +111,5 @@ test('the whole packed mesh stays between the skew seams of 417 and 421', () => 
     if (z > 0.3) assert.ok(x > 0.204 && x < 2.304 && y < 3.41)
   }
   assert.ok(index.length / 3 < 9500)
-  for (let i = 0; i < index.length; i += 3) {
-    const t = new Triangle(points[index[i]], points[index[i + 1]], points[index[i + 2]])
-    assert.ok(t.getArea() > 1e-8)
-  }
+  assertTriangleAreas(points, index, 1e-8)
 })

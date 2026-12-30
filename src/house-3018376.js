@@ -1,12 +1,9 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { lettering } from './lettering.js'
 
 const wall = 0xa45240, red = 0x853c30, trim = 0xe6d6bf, base = 0xbbab97,
   shade = 0x87776a, iron = 0x28232a, glass = 0x46424a, tile = 0x675854, deck = 0x89837d
-
-function panel({ face }, x, y, r, h, z, tint, kind = 0) {
-  face([[x, y, z], [r, y, z], [r, h, z], [x, h, z]], tint, kind)
-}
 
 // Each bay occupies one cut in the street wall. Keep the sash behind
 // the masonry plane, with the black grille proud of the opening.

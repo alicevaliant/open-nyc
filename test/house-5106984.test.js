@@ -1,9 +1,10 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { assertTriangleAreas } from '../support/house-mesh.js'
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
 import { classifyRings } from '@mapbox/vector-tile'
-import { Ray, Triangle, Vector3 } from 'three'
+import { Ray, Vector3 } from 'three'
 import { Batch, decode, features } from '../src/tiles.js'
 import { TILE } from '../src/geo.js'
 import { studiesFor } from '../src/study.js'
@@ -38,10 +39,7 @@ test('5106984 requires both its city ID and its exact mapped outline', () => {
 test('5106984 stays bounded with no triangles collapsed by float packing', () => {
   assert.ok(index.length < 8000 * 3)
   for (const { x, y, z } of points) assert.ok(x > -0.75 && x < 12.8 && y > -0.56 && y < 17.86 && z > -24.1 && z < 4.12)
-  for (let i = 0; i < index.length; i += 3) {
-    const tri = new Triangle(points[index[i]], points[index[i + 1]], points[index[i + 2]])
-    assert.ok(tri.getArea() > 1e-9, `triangle ${i / 3}`)
-  }
+  assertTriangleAreas(points, index, 1e-9, 'triangle')
 })
 
 function hit(x, y, z, vertical = false) {

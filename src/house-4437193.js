@@ -1,13 +1,10 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // Langston Hughes Community Library. Local x runs east along Northern
 // Boulevard. The measured roof climbs across the site, not front to back.
 const brick = 0x975842, bed = 0xaa6950, shade = 0x522f28, joint = 0x594439
 const iron = 0x302e2b, stone = 0x928d7d, copper = 0x985430, roof = 0x817d74
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function window(f, l, y, r, h, count = 1) {
   const { box } = f

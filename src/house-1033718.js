@@ -1,4 +1,5 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // West 79th Street. The two high wings frame an open light court; only
 // the arched screen and a low roof connect them at the front.
@@ -6,10 +7,6 @@ const ashlar = 0xdacdbd, brick = 0xe1daca, trim = 0xf1e7d6, relief = 0xb0a392
 const frame = 0x403936, dark = 0x292e35, bronze = 0xa98450, gilding = 0xd9b572
 const inside = 0xa79c8c, deck = 0x867b72, grade = -0.68
 const left = 12.53, right = 17.49, mid = 15.01
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function disc({ face }, x, y, z, rad, color) {
   const p = t => [x + rad * Math.cos(t), y + rad * Math.sin(t), z]

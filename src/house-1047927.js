@@ -1,5 +1,6 @@
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { lettering } from './lettering.js'
 
 // 1025 Park Avenue. Looking east: the highest roof is behind the right wing.
@@ -53,10 +54,6 @@ function shell(f, ring, { terrace, step, left, right, court }) {
   wall(inside, rear(14.55), right, court)
   cap(side, inside, rear(14.55), rear(7.45), court)
   wall(rear(7.45), rear(14.55), court)
-}
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l,y,z], [r,y,z], [r,h,z], [l,h,z]], color, kind)
 }
 
 // A window spans a segment in plan, including the two splayed returns of each oriel.

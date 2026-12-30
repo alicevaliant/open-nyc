@@ -1,13 +1,10 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 
 const stone = 0xcac1ae, light = 0xe3dccb, shadow = 0x998f7d, dark = 0x574f46
 const metal = 0x383739, pane = 0x566769
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function grille(f, center, y, h) {
   const a = center - 0.75, b = center + 0.75

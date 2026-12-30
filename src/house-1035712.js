@@ -1,12 +1,9 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 
 const stone = 0xc6b7a5, trim = 0xe4d9c4, shadow = 0x746355, brick = 0x893f38,
   sash = 0x493e3a, glass = 0x405561, bronze = 0x897056, roof = 0x827c73
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function shell({ face, box, length }, ring) {
   // Follow both tapering sides all the way to their original grid corners.

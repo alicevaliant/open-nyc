@@ -1,15 +1,12 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const stone = 0xc2b9a9, light = 0xd2c9ba, joint = 0xa79988, brick = 0x988777
 const shadow = 0x443b36, iron = 0x2d2c2d, roof = 0x716961
 const center = 11.65, pitch = 1.93
 const blinds = [0x617180, 0x3e4c59, 0x4e5359, 0x394149, 0x485967]
-
-function panel(f, l, b, r, t, z, color, kind = 0) {
-  f.face([[l, b, z], [r, b, z], [r, t, z], [l, t, z]], color, kind)
-}
 
 // Each sash sits behind a four-sided reveal. Wall strips stop at the jambs.
 function sash(f, x, y, w, h, tint, service) {

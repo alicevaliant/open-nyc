@@ -1,5 +1,6 @@
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0xb86850,
   red = 0x944d3c,
@@ -8,10 +9,6 @@ const brick = 0xb86850,
   iron = 0x1d2026,
   blue = 0x424959,
   lead = 0x6b788a
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // Keep the bed joints and occasional darker headers out of the openings.
 function masonry(f, holes, eave, garden) {

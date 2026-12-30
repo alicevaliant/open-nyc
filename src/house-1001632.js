@@ -1,12 +1,9 @@
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const ivory = 0xf4e5c9, cream = 0xd6c4a4, gold = 0xb49b77, shade = 0x806652
 const wood = 0x934f33, slate = 0x363649, iron = 0x292535
-
-function panel(f, a, b, c, d, z, color, kind = 0) {
-  f.face([[a, b, z], [c, b, z], [c, d, z], [a, d, z]], color, kind)
-}
 
 // Model the intrados back to the sash, with the painted archivolt in front.
 function opening(f, x, sill, spring, top, pane, small = false) {

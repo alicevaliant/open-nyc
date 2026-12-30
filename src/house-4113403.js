@@ -1,13 +1,10 @@
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // Bowne House. The nearly level ridge and eave run slightly askew to the map edge.
 const shake = 0xc39e84, joint = 0x8d6b56, edge = 0x423633, dark = 0x2c292b
 const glass = 0x43545a, sash = 0xf8eed6, zinc = 0x514f4e, stone = 0x7a7166
-
-function panel(f, l, y, r, h, z, tint, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], tint, kind)
-}
 
 // Alternating edges of the wide shakes. The wall plane shows through at the laps.
 function laps(f, ceiling) {

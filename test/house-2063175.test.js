@@ -1,18 +1,17 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { Ray, Triangle, Vector3 } from 'three'
+import { packHouse, assertTriangleAreas } from '../support/house-mesh.js'
+import { Ray, Vector3 } from 'three'
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
 import { classifyRings } from '@mapbox/vector-tile'
 import { TILE } from '../src/geo.js'
-import { Batch, decode } from '../src/tiles.js'
+import { decode } from '../src/tiles.js'
 import { studiesFor } from '../src/study.js'
 import { draw } from '../src/house-2063175.js'
 import spec from '../surveys/2063175.json' with { type: 'json' }
 
-const batch = new Batch()
-draw(batch, spec)
-const { position, index, detail } = batch.pack()
+const { position, index, detail } = packHouse(draw, spec)
 const [[x0, z0], [x1, z1]] = spec.ring
 const span = Math.hypot(x1 - x0, z1 - z0), u = (x1 - x0) / span, v = (z1 - z0) / span
 const points = []
@@ -57,10 +56,7 @@ test('Wakefield Library: only the exact street polygon selects the illustrated m
   }
   assert.equal(matches, 1)
   assert.ok(index.length / 3 <= 12000)
-  for (let i = 0; i < index.length; i += 3) {
-    const t = new Triangle(points[index[i]], points[index[i + 1]], points[index[i + 2]])
-    assert.ok(t.getArea() > 1e-8)
-  }
+  assertTriangleAreas(points, index, 1e-8)
 })
 
 test('Wakefield: slightly wider and taller fanlit entrance between the six reading-room arches', () => {

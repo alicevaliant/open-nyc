@@ -1,8 +1,9 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { packHouse, assertTriangleAreas, depthHit } from '../support/house-mesh.js'
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
-import { Ray, Triangle, Vector3 } from 'three'
+import { Vector3 } from 'three'
 import { Batch, decode, features } from '../src/tiles.js'
 import { TILE } from '../src/geo.js'
 import { draw } from '../src/house-4430341.js'
@@ -21,9 +22,7 @@ test('Kingsland frontage matches the eight-sided homestead, not another BIN', ()
   assert.equal(parts.filter((part) => match(feature, part, 0)).length, 0)
 })
 
-const batch = new Batch()
-draw(batch, spec)
-const { position, index, detail } = batch.pack()
+const { position, index, detail } = packHouse(draw, spec)
 const [a, b] = spec.ring, dx = b[0] - a[0], dz = b[1] - a[1], len = Math.hypot(dx, dz)
 const points = []
 for (let i = 0; i < position.length; i += 3) {
@@ -33,23 +32,11 @@ for (let i = 0; i < position.length; i += 3) {
 
 test('bounded mesh with no collapsed triangles after packing', () => {
   assert.ok(index.length < 12000 * 3)
-  for (let i = 0; i < index.length; i += 3) {
-    const tri = new Triangle(points[index[i]], points[index[i + 1]], points[index[i + 2]])
-    assert.ok(tri.getArea() > 1e-9, `triangle ${i / 3}`)
-  }
+  assertTriangleAreas(points, index, 1e-9, 'triangle')
 })
 
 function hit(x, y, d, dx = 0, dy = 0, dd = 1) {
-  const ray = new Ray(new Vector3(x, y, d), new Vector3(dx, dy, dd))
-  const p = new Vector3()
-  let best
-  for (let i = 0; i < index.length; i += 3) {
-    const a = index[i], b = index[i + 1], c = index[i + 2]
-    if (!ray.intersectTriangle(points[a], points[b], points[c], false, p)) continue
-    const distance = ray.origin.distanceTo(p)
-    if (!best || best.distance > distance) best = { y: p.y, d: p.z, kind: detail[3 * a + 2], distance }
-  }
-  return best
+  return depthHit(points, index, detail, [x, y, d], [dx, dy, dd])
 }
 function near(value, expected, epsilon = 0.005) {
   assert.ok(Math.abs(value - expected) < epsilon, `${value} vs ${expected}`)

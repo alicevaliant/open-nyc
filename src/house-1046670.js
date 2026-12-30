@@ -1,6 +1,7 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // Heights relative to the Park Avenue walk. The two setbacks are independent
 // of the small conical return at the far north-west corner.
@@ -38,10 +39,6 @@ const brick = 0xd1b58d, roof = 0x7a7371, pale = 0xe5d3b9, reveal = 0x84644e
 const sash = 0x302c2e, glass = 0x576878, gold = 0xbd854d
 const centers = [1.74, 3.52, 5.61, 7.19, 8.8, 10.87, 12.5, 14.16]
 const levels = [4.46, 7.29, 10.19, 13.17, 16.15, 19.17, 22.18, 25.43, 28.6, 31.71, 34.76, 37.92, 41.02, 44.17]
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function opening(f, l, y, r, h, depth) {
   const { face } = f

@@ -1,13 +1,10 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const granite = 0xbab5ae, ash = 0x9e9894, light = 0xd7d1c9, shade = 0x807977
 const dark = 0x514b4b, iron = 0x362f2c, glass = 0x414449, roof = 0x827f79
-
-function panel({ face }, l, b, r, t, z, color, kind = 0) {
-  face([[l, b, z], [r, b, z], [r, t, z], [l, t, z]], color, kind)
-}
 
 // Local second coordinate in this routine is positive depth from Wall Street.
 function shell(f, { ring, fit }) {

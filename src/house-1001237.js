@@ -1,12 +1,9 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 
 const ashlar = 0xd1c1aa, trim = 0xe7d9c4, shade = 0xa4927e, stone = 0xc4ae94
 const metal = 0x433c37, glass = 0x37434b, roof = 0x746c61
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // Paired recessed lights behind a shared sill. Only the uppermost ceremonial
 // row has round heads; the attic repeats the rectangular sash.

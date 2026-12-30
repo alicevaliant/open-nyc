@@ -1,5 +1,6 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { wallPlan } from './facades.js'
 import { TILE } from './geo.js'
 
@@ -17,10 +18,6 @@ function wall(m, a, b) {
   }
   f.band = (l, y, r, h) => m.quad(corner(l,y), corner(r,y), corner(r,h), corner(l,h))
   return f
-}
-
-function panel(f, l, b, r, t, z, color, kind = 0) {
-  f.face([[l,b,z], [r,b,z], [r,t,z], [l,t,z]], color, kind)
 }
 
 function recess(f, l, b, r, t, z) {

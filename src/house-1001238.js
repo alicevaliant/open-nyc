@@ -1,4 +1,5 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { cappedSteps } from './kit/entrances.js'
 
 const stone = 0xddd2c3, bright = 0xf1e6d4, seam = 0xb8a898, shadow = 0x897d73,
@@ -125,10 +126,6 @@ function steps(f) {
       face([[x + t, 2.9, -0.39], [x + t, 2.95, -0.39], [x + t, 1.04, 2.51], [x + t, 0.99, 2.51]], iron)
     face([[x, 2.95, -0.39], [x + 0.046, 2.95, -0.39], [x + 0.046, 1.04, 2.51], [x, 1.04, 2.51]], iron)
   }
-}
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
 }
 
 // The three masonry walls are made in strips so door leaves and windows

@@ -1,16 +1,13 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { wallPlan } from './facades.js'
 
 const brick = 0x946b53, brickLight = 0xad7756, shadow = 0x473831
 const stone = 0xc4ae91, cap = 0xdecdb3, slate = 0x716a60, iron = 0x24242a
 const canvas = 0x242d35, pane = 0x52606a
 const grade = -0.68
-
-function panel(f, l, b, r, t, z, color, kind = 0) {
-  f.face([[l, b, z], [r, b, z], [r, t, z], [l, t, z]], color, kind)
-}
 
 function heads(f, l, r, y, count, z = 0.035) {
   const w = (r - l) / count, radius = 0.33 * w

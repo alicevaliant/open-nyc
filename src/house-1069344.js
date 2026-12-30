@@ -2,6 +2,7 @@ import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { wallPlan } from './facades.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const stone = 0xd3c2ac, light = 0xede2d0, shadow = 0x9f8873, brick = 0x87413c
 const iron = 0x353134, glass = 0x4d5d6f
@@ -34,10 +35,6 @@ function shell(batch, ring) {
   }
   part([a,b,right,left,plan[12],plan[13]], 36.16 - 0.68, false)
   part([right,...plan.slice(2,12),left], 37, true)
-}
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l,y,z],[r,y,z],[r,h,z],[l,h,z]], color, kind)
 }
 
 // A small carved motif, not a reproduction of the separate inset photograph.

@@ -1,14 +1,11 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 
 const stone = 0xe0d1b6, trim = 0xeadcc5, base = 0xbfac92, recess = 0x96846f
 const frame = 0x867b64, glass = 0x45505a, oak = 0x352821
 const deck = -0.68
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function window(f, x, y, h, basement, hood) {
   const { box } = f

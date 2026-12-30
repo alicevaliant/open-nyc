@@ -1,13 +1,10 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { lettering } from './lettering.js'
 
 const brick = 0x914537, darkBrick = 0x713c32, mortar = 0xb47a65
 const stone = 0xd9cbb5, trim = 0xebe1cb, grey = 0xab9c91, base = 0x91847e
 const iron = 0x302f2d, glass = 0x746e58, wood = 0x874522, blue = 0x244752
-
-function panel({ face }, a, y, b, h, z, color, kind = 0) {
-  face([[a, y, z], [b, y, z], [b, h, z], [a, h, z]], color, kind)
-}
 
 function roof({ box, face, length: w }) {
   function slope(l, r, a, b, y, h, floor, color) {

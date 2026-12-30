@@ -1,12 +1,9 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 
 const stone = 0xd1ccbf, light = 0xe8e3d7, gray = 0xada99f, shade = 0x706c66
 const bronze = 0x363536, glass = 9.375
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // One recessed vertical strip per axis. Projecting masonry spandrels interrupt
 // the glass; the Nassau side has a wider rusticated pier between *pairs*.

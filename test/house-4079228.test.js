@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { Ray, Triangle, Vector3 } from 'three'
+import { assertTriangleAreas } from '../support/house-mesh.js'
+import { Ray, Vector3 } from 'three'
 import { Batch } from '../src/tiles.js'
 import { TILE } from '../src/geo.js'
 import { draw } from '../src/house-4079228.js'
@@ -70,8 +71,5 @@ test('Bunche House: packed mesh stays finite and clear of Grosvenor Road', () =>
   for (const { x, y, z } of points) {
     assert.ok(x > -3.82 && x < 14.98 && y > -1 && y < 11.53 && z > -3.14 && z < 10.07)
   }
-  for (let i = 0; i < index.length; i += 3) {
-    const t = new Triangle(points[index[i]], points[index[i + 1]], points[index[i + 2]])
-    assert.ok(t.getArea() > 1e-9)
-  }
+  assertTriangleAreas(points, index, 1e-9)
 })

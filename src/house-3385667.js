@@ -1,6 +1,7 @@
 import { lettering } from './lettering.js'
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // Local x increases west along Avenue X. Depth in plan is positive into the lot.
 const brick = 0xa95644, wing = 0xb46449, roof = 0x764138, cap = 0xaaa49c
@@ -73,9 +74,6 @@ export function draw(batch, { ring }) {
 }
 
 const frame = 0x416060, shade = 0x68352e, red = 0xb84839, pale = 0xd4d7cc
-function panel({ face }, l, b, r, t, z, color, kind = 0) {
-  face([[l, b, z], [r, b, z], [r, t, z], [l, t, z]], color, kind)
-}
 
 function lights(f, l, r, y, count, d = 0) {
   const p = (r - l) / count

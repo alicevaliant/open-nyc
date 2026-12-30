@@ -1,8 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { rotatedPoints, assertTriangleAreas } from '../support/house-mesh.js'
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
-import { Ray, Triangle, Vector3 } from 'three'
+import { Ray, Vector3 } from 'three'
 import { TILE } from '../src/geo.js'
 import { Batch, decode, features } from '../src/tiles.js'
 import { studiesFor } from '../src/study.js'
@@ -24,22 +25,13 @@ for (const f of features(tile.building)) {
   }
 }
 const { position, index, detail } = m.pack()
-const [a, b] = spec.ring
-const angle = Math.atan2(b[1] - a[1], b[0] - a[0])
-const points = []
-for (let i = 0; i < position.length; i += 3) {
-  const x = position[i] - a[0] * TILE / 4096, z = position[i + 2] - a[1] * TILE / 4096
-  points.push(new Vector3(x, position[i + 1] + 0.68, z).applyAxisAngle(new Vector3(0, 1, 0), angle))
-}
+const points = rotatedPoints(position, spec.ring)
 
 test('1015937: one exact part with finite, noncollapsed triangles', () => {
   assert.equal(selected, 1)
   assert.ok(position.every(Number.isFinite) && detail.every(Number.isFinite))
   assert.ok(index.length > 0 && index.length <= 36000)
-  for (let i = 0; i < index.length; i += 3) {
-    const triangle = new Triangle(points[index[i]], points[index[i + 1]], points[index[i + 2]])
-    assert.ok(triangle.getArea() > 1e-9)
-  }
+  assertTriangleAreas(points, index, 1e-9)
 })
 
 function hit(origin, dir) {

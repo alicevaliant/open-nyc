@@ -1,12 +1,9 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // La Casina. Local x runs down 160th Street; positive z is out over the walk.
 const salmon = 0xb96455, grey = 0x737982, tile = 0x19191f, steel = 0xbeb9b1
 const dark = 0x332e2c, rail = 0x47474b, edge = 0xe0dcd1, shadow = 0x776e67
-
-function panel({ face }, a, y, b, h, z, tint, kind = 0) {
-  face([[a, y, z], [b, y, z], [b, h, z], [a, h, z]], tint, kind)
-}
 
 function shell(f) {
   const { face, box } = f

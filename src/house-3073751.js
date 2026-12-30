@@ -1,14 +1,11 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { lettering } from './lettering.js'
 
 // DeKalb Library. Local z projects into the garden; d in the survey points inward.
 const brick = 0x704042, shadow = 0x573336, stone = 0xc5bbae, cap = 0xd9d2c3
 const joint = 0xa19484, iron = 0x292732, pane = 0x89999e
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function crown(f, l, r, z, center) {
   const { box } = f

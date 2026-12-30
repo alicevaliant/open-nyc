@@ -1,5 +1,6 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // x runs along the recessed gable. In this frame, streetward z is −d.
 function nave({ face, length: width }) {
@@ -41,10 +42,6 @@ function shell(f) {
 
 const brick = 0x93887b, slate = 0x625e59, stone = 0xb6ac9c, light = 0xcdc2af,
   lead = 0x494643, dark = 0x312c2b, glass = 0x455760, shade = 0x756959
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // Two curved shoulders meet at the crown. Return points from left to right.
 function arch(x, y, w, rise) {

@@ -1,8 +1,9 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { assertTriangleAreas } from '../support/house-mesh.js'
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
-import { Ray, Triangle, Vector3 } from 'three'
+import { Ray, Vector3 } from 'three'
 import { Batch, decode, features } from '../src/tiles.js'
 import { TILE } from '../src/geo.js'
 import { studiesFor } from '../src/study.js'
@@ -31,10 +32,7 @@ test('721 Broadway: exact building selection and sound packed mesh', () => {
   assert.equal(pick(feature, [changed], spec.bin), undefined)
   assert.ok(position.every(Number.isFinite) && detail.every(Number.isFinite))
   assert.ok(index.length <= 36000)
-  for (let i = 0; i < index.length; i += 3) {
-    const t = new Triangle(points[index[i]], points[index[i + 1]], points[index[i + 2]])
-    assert.ok(t.getArea() > 1e-9, `triangle ${i / 3}`)
-  }
+  assertTriangleAreas(points, index, 1e-9, 'triangle')
 })
 
 function hit(x, y, z, down = false) {

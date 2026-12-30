@@ -1,11 +1,8 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const ivory = 0xe0d8c7, light = 0xeee7d8, warm = 0xc9bfae, bevel = 0x9e9483
 const shadow = 0x625a52, dark = 0x25282c, glass = 0x283545, roof = 0x696664
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // Arc bands seen from below and their darker inner soffit, or a filled fan.
 function arc({ face }, x, y, r, z, color, trim = 0, depth = 0, kind = 0, full = false) {

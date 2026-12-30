@@ -1,14 +1,11 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { lettering } from './lettering.js'
 
 // The mapped west edge includes a full-depth porch. The wall is behind it.
 const white = 0xece8df, cream = 0xdedbd0, shade = 0xb3ada3
 const sash = 0xf7f1e4, pane = 0x475563, green = 0x132e29, iron = 0x242321
 const slate = 0x86878b, ridge = 0x646467, brick = 0x984f43
-
-function panel(f, l, y, r, top, z, color, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, top, z], [l, top, z]], color, kind)
-}
 
 // Extrude a gable section; front to rear in paired [depth, elevation] marks.
 function section(f, l, r, marks) {

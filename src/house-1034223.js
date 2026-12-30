@@ -1,5 +1,6 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 
 const brick = 0x92564c, darkBrick = 0x78473f, stone = 0xd6c9b8, cap = 0xecdfcd
@@ -46,10 +47,6 @@ function envelope(f, ring) {
   step(4.3, 36.68, 49.6, 56.4, 29.57)
   step(4.3, 36.68, 56.4, 60.67, 21.81)
   return w - axis
-}
-
-function panel({ face }, l, y, r, h, z, c, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], c, kind)
 }
 
 function masonry(f, bounds, openings, z, color) {

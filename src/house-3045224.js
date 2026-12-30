@@ -1,13 +1,10 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // 767 Putnam Avenue. In the frontage frame +z runs out toward the avenue.
 const brick = 0x9a554b, dark = 0x64352c, buff = 0xc39470, pale = 0xd5c9b7
 const stone = 0xada699, trim = 0xe3ddcf, gray = 0x868076, slate = 0x605d5b
 const iron = 0x514d4a, gate = 0xa5a7a1, wood = 0x4f352e, glass = 0x394956
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l,y,z],[r,y,z],[r,h,z],[l,h,z]], color, kind)
-}
 
 function arc({ face }, x, y, inner, outer, z, color, count = 16) {
   const p = (i, r) => [x + r * Math.cos(i * Math.PI / 16), y + r * Math.sin(i * Math.PI / 16), z]

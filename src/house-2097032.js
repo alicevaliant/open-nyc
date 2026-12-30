@@ -1,6 +1,7 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const ashlar = 0xb5a38d, stone = 0xcdbca4, trim = 0xe0d4c0, shadow = 0x817468
 const roof = 0x665f57, bronze = 0x384038, copper = 0x699b83, glass = 0x445456
@@ -11,10 +12,6 @@ function returnWall(f) {
     face: (points, ...args) => f.face(points.map(([x, y, z]) => [26 - z, y, x - 8.2]), ...args),
     box: (l, y, z, r, h, t, ...args) => f.box(26 - t, y, l - 8.2, 26 - z, h, r - 8.2, ...args),
   }
-}
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
 }
 
 function round(f, x, y, z, r, width, color, full = false) {

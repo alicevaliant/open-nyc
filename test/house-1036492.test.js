@@ -1,14 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { Ray, Triangle, Vector3 } from 'three'
+import { packHouse, assertTriangleAreas, meshProbe } from '../support/house-mesh.js'
+import { Vector3 } from 'three'
 import { TILE } from '../src/geo.js'
-import { Batch } from '../src/tiles.js'
 import { draw } from '../src/house-1036492.js'
 import spec from '../surveys/1036492.json' with { type: 'json' }
 
-const mesh = new Batch()
-draw(mesh, spec)
-const { position, index, detail } = mesh.pack()
+const { position, index, detail } = packHouse(draw, spec)
 // Actual street edge, depth increasing toward the back.
 const points = [], span = Math.hypot(-23, -13)
 for (let i = 0; i < position.length; i += 3) {
@@ -17,21 +15,7 @@ for (let i = 0; i < position.length; i += 3) {
   points.push(new Vector3((-23 * x - 13 * z) / span, position[i + 1] + 0.68, (23 * z - 13 * x) / span))
 }
 
-function probe(origin, direction) {
-  const ray = new Ray(new Vector3(...origin), new Vector3(...direction))
-  const p = new Vector3()
-  let hit, distance = Infinity
-  for (let i = 0; i < index.length; i += 3) {
-    const a = index[i], b = index[i + 1], c = index[i + 2]
-    if (!ray.intersectTriangle(points[a], points[b], points[c], false, p)) continue
-    const d = ray.origin.distanceTo(p)
-    if (d < distance) {
-      hit = { depth: p.z, height: p.y, kind: detail[a * 3 + 2] }
-      distance = d
-    }
-  }
-  return hit
-}
+const probe = meshProbe(points, index, detail, (p, kind) => ({ depth: p.z, height: p.y, kind }))
 const front = (x, h) => probe([x, h, -3], [0, 0, 1])
 const top = (x, d) => probe([x, 40, d], [0, -1, 0])
 const near = (a, b) => assert.ok(Math.abs(a - b) < 0.002, `${a} should be near ${b}`)
@@ -70,8 +54,5 @@ test('the court stays inside the curb, no collapsed packed faces', () => {
     assert.ok(x >= -0.31 && x < 11.96 && y <= 21.371 && z < 29.98)
     assert.ok(z >= (y < 3 ? -1.42 : -2.11))
   }
-  for (let i = 0; i < index.length; i += 3) {
-    const triangle = new Triangle(points[index[i]], points[index[i + 1]], points[index[i + 2]])
-    assert.ok(triangle.getArea() > 1e-9)
-  }
+  assertTriangleAreas(points, index, 1e-9)
 })

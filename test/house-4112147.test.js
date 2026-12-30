@@ -1,14 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { Ray, Triangle, Vector3 } from 'three'
-import { Batch } from '../src/tiles.js'
+import { packHouse, assertTriangleAreas } from '../support/house-mesh.js'
+import { Ray, Vector3 } from 'three'
 import { TILE } from '../src/geo.js'
 import { draw } from '../src/house-4112147.js'
 import spec from '../surveys/4112147.json' with { type: 'json' }
 
-const mesh = new Batch()
-draw(mesh, spec)
-const { position, index, detail } = mesh.pack()
+const { position, index, detail } = packHouse(draw, spec)
 const [[x, z], [u, v]] = spec.ring
 const points = []
 for (let i = 0; i < position.length; i += 3) {
@@ -38,9 +36,7 @@ const close = (a, b) => assert.ok(Math.abs(a - b) < 0.006, `${a} vs ${b}`)
 test('4112147: finite packed surface stays within the street-study budget', () => {
   assert.ok(position.every(Number.isFinite) && detail.every(Number.isFinite))
   assert.ok(index.length / 3 <= 12000)
-  for (let i = 0; i < index.length; i += 3) {
-    assert.ok(new Triangle(points[index[i]], points[index[i + 1]], points[index[i + 2]]).getArea() > 1e-9)
-  }
+  assertTriangleAreas(points, index, 1e-9)
 })
 
 test('Flushing Town Hall: crossed ridges, unequal wings, porch, stair and corner pinnacle', () => {

@@ -1,6 +1,7 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { wallPlan } from './facades.js'
 
 // The southwest, south and southeast strips outside 3781277912. The core,
@@ -29,10 +30,6 @@ const iron = 0x383634, pane = 0x455767
 const south = [3.32, 7.86, 12.54, 17.86, 22.82, 28.1, 33.5, 37.9, 42.26]
 const west = [4.29, 8.3, 12.53, 16.8, 20.77, 24.91]
 const floors = [13.1, 16.78, 20.48, 24.1, 27.83, 31.42]
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function jambs(f, l, y, r, h) {
   for (const x of [l, r]) {

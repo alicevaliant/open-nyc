@@ -1,5 +1,6 @@
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0xac5a42, oxblood = 0x874432, rust = 0x99513d, clay = 0xb6684b
 const stone = 0xded5bf, cream = 0xfff5db, glass = 0x354557, iron = 0x322e2c
@@ -74,10 +75,6 @@ function envelope({ length, face, box }, ring) {
   // Concentration of high returns just inside the stepped courtyard.
   box(3.57, 16.76, -13.96, 5.51, 20.64, -11.95, oxblood)
   box(3.53, 20.54, -14, 5.55, 20.68, -11.91, slate, 5)
-}
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
 }
 
 function masonry(frame, l, r, y, h) {

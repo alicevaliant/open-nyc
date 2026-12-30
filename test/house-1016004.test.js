@@ -1,14 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { Ray, Triangle, Vector3 } from 'three'
-import { Batch } from '../src/tiles.js'
+import { packHouse, assertTriangleAreas, meshProbe } from '../support/house-mesh.js'
+import { Vector3 } from 'three'
 import { TILE } from '../src/geo.js'
 import { draw } from '../src/house-1016004.js'
 import spec from '../surveys/1016004.json' with { type: 'json' }
 
-const mesh = new Batch()
-draw(mesh, spec)
-const { position, index, detail } = mesh.pack()
+const { position, index, detail } = packHouse(draw, spec)
 const [[a, b], [c, d]] = spec.ring
 const span = Math.hypot(c - a, d - b), u = (c - a) / span, v = (d - b) / span
 const vertices = []
@@ -17,21 +15,7 @@ for (let i = 0; i < position.length; i += 3) {
   vertices.push(new Vector3(x * u + z * v, position[i + 1] + 0.68, x * v - z * u))
 }
 
-function cast(origin, dir) {
-  const ray = new Ray(new Vector3(...origin), new Vector3(...dir)), point = new Vector3()
-  let distance = Infinity, result
-  for (let i = 0; i < index.length; i += 3) {
-    const a = index[i], b = index[i + 1], c = index[i + 2]
-    if (ray.intersectTriangle(vertices[a], vertices[b], vertices[c], false, point)) {
-      const t = ray.origin.distanceTo(point)
-      if (t < distance) {
-        distance = t
-        result = { y: point.y, depth: point.z, kind: detail[3 * a + 2] }
-      }
-    }
-  }
-  return result
-}
+const cast = meshProbe(vertices, index, detail, (p, kind) => ({ y: p.y, depth: p.z, kind }))
 const front = (x, y) => cast([x, y, -4], [0, 0, 1])
 const top = (x, d) => cast([x, 120, d], [0, -1, 0])
 const near = (a, b) => assert.ok(Math.abs(a - b) < 0.002, `${a} vs ${b}`)
@@ -39,10 +23,7 @@ const near = (a, b) => assert.ok(Math.abs(a - b) < 0.002, `${a} vs ${b}`)
 test('424 Fifth Avenue: nondegenerate geometry within study budget', () => {
   assert.ok(index.length <= 36000)
   assert.ok(position.every(Number.isFinite) && detail.every(Number.isFinite))
-  for (let i = 0; i < index.length; i += 3) {
-    const tri = new Triangle(vertices[index[i]], vertices[index[i + 1]], vertices[index[i + 2]])
-    assert.ok(tri.getArea() > 1e-9)
-  }
+  assertTriangleAreas(vertices, index, 1e-9)
 })
 
 test('Fifth Avenue: recessed arch, broad bays flanking the pinched pair and projected corbel course', () => {

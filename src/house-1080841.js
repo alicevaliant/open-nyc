@@ -1,5 +1,6 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 
 const stone = 0xd3bda3, pale = 0xe8d9c2, edge = 0xf6e9d3, shade = 0x917764,
@@ -11,9 +12,6 @@ function fill(f, points, z, color, kind = 0) {
   const ids = earcut(points.flat())
   for (let i = 0; i < ids.length; i += 3)
     f.face(ids.slice(i, i + 3).map(j => [...points[j], z]), color, kind)
-}
-function panel(f, l, b, r, t, z, color, kind = 0) {
-  f.face([[l, b, z], [r, b, z], [r, t, z], [l, t, z]], color, kind)
 }
 function arc(cx, y, a, b, n = 24, turns = 1) {
   return Array.from({ length: n + 1 }, (_, i) => {

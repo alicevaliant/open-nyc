@@ -1,5 +1,6 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { wallPlan } from './facades.js'
 import { TILE } from './geo.js'
 
@@ -8,10 +9,6 @@ const buff = 0xc4a77f, brick = 0xdbc095, trim = 0xd1b790, reveal = 0x594838
 const coping = 0xb29a7e, lime = 0xead8b8, light = 0xffefcd, metal = 0x2b2d31
 const slate = 0x57616c, charcoal = 0x424346, iron = 0x232326
 const bond = wallPlan(23.3, 28, 1, 23, 9, 1926, 'blank').code
-
-function panel(f, l, b, r, h, z, color, kind = 0) {
-  f.face([[l, b, z], [r, b, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function masonry(m, a, b) {
   const f = rowFrame(m, a, b, -0.68)

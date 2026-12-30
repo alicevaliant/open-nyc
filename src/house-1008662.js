@@ -1,12 +1,9 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const stone = 0xc4ae93, edge = 0xddc6a6, joint = 0x947f69, shade = 0x675c53
 const alloy = 0x999d9b, steel = 0x474c50, glass = 0x587493, ice = 0x95b5c7
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // The tower stands well back from the mapped edge, not above the doors.
 function tower(f, fit) {

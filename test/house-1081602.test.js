@@ -1,8 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { meshProbe } from '../support/house-mesh.js'
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
-import { Ray, Vector3 } from 'three'
+import { Vector3 } from 'three'
 import { Batch, decode, features } from '../src/tiles.js'
 import { TILE } from '../src/geo.js'
 import { studiesFor } from '../src/study.js'
@@ -28,21 +29,7 @@ for (let i = 0; i < position.length; i += 3) {
   points.push(new Vector3(x * u + z * v, position[i + 1] + 0.68, x * v - z * u))
 }
 
-function probe(origin, direction) {
-  const ray = new Ray(new Vector3(...origin), new Vector3(...direction))
-  const p = new Vector3()
-  let best = Infinity, hit
-  for (let i = 0; i < index.length; i += 3) {
-    const a = index[i], b = index[i + 1], c = index[i + 2]
-    if (!ray.intersectTriangle(points[a], points[b], points[c], false, p)) continue
-    const dist = p.distanceTo(ray.origin)
-    if (dist < best) {
-      hit = { x: p.x, h: p.y, depth: p.z, kind: detail[a * 3 + 2] }
-      best = dist
-    }
-  }
-  return hit
-}
+const probe = meshProbe(points, index, detail, (p, kind) => ({ x: p.x, h: p.y, depth: p.z, kind }))
 const front = (x, h) => probe([x, h, -5], [0, 0, 1])
 const roof = (x, d) => probe([x, 110, d], [0, -1, 0])?.h
 const close = (a, b) => assert.ok(Math.abs(a - b) < 0.004, `${a} != ${b}`)

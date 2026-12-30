@@ -1,5 +1,6 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const stone = 0xc0986b, buff = 0xe1bf8d, brown = 0x845939, shade = 0x604736
 const slate = 0x545761, iron = 0x313035, red = 0x892a29, glass = 0x363037
@@ -39,10 +40,6 @@ function shell(f, ring) {
   }
   face([[21.12, H, -T], [hip, 10.36, -T + side], [hip, 10.36, -T - side]], slate)
   face([[30.6, 5.9, -9.41], [30.6, 10.36, -9.41], [30.6, 10.36, -16.83], [30.6, 5.9, -16.83]], stone)
-}
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
 }
 
 function line({ face }, [x, y], [X, Y], z, width, color) {

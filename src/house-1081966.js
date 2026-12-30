@@ -1,4 +1,5 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // Henry Street, looking south. The ridge continues over a narrower
 // projection beyond the main hall, then drops to two flat service roofs.
@@ -26,10 +27,6 @@ function nave({ length: w, face }, wall, roof) {
 
 const mortar = 0xa39887, stone = 0x5c554e, trim = 0xefe5cd, low = 0xbaa98c
 const red = 0x844c46, wood = 0x562b2d, iron = 0x241e23, brass = 0xd1b381
-
-function panel({ face }, l, b, r, t, z, color, kind = 0) {
-  face([[l, b, z], [r, b, z], [r, t, z], [l, t, z]], color, kind)
-}
 
 // Irregular bed joints suggest the schist; the individual blocks aren't a survey.
 function courses(f, a, b, top, z) {

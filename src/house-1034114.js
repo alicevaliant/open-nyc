@@ -1,14 +1,11 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 
 const brick = 0x914938, returnBrick = 0x845343, cream = 0xd9c9ad, ochre = 0xb8a487
 const reveal = 0x553931, sash = 0x282626, water = 0x4b4040, roof = 0x665e58
 const fronts = [0, 6, 10]
-
-function panel({ face }, l, b, r, t, z, color, kind = 0) {
-  face([[l, b, z], [r, b, z], [r, t, z], [l, t, z]], color, kind)
-}
 
 function deck(m, ring, fit) {
   const ids = earcut(ring.flat()), s = TILE / 4096

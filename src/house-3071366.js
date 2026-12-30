@@ -1,12 +1,9 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // Bushwick–Boerum. x runs west along the three lights; z projects north.
 const brick = 0x733f3d, joint = 0x8b5951, plinth = 0x6b6765, iron = 0x4a5053
 const stone = 0xc1b6a7, trim = 0xd2c8b6, jointStone = 0x938578, dark = 0x332f30
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function pier(f, l, low, r, high) {
   f.box(l, low, -0.355, r, high, 0, brick)

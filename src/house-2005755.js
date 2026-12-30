@@ -1,15 +1,12 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 
 const brick = 0xab7166, joint = 0xc89785, shade = 0x734b43
 const terra = 0x914939, ridge = 0xc17b63, dark = 0x502e2a
 const cream = 0xead8bc, stone = 0xc9b499, metal = 0x383431, pane = 0x37404a
 const pitch = 4.02
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // Local roof outlines use positive depth measured into the site.
 function mass({ face }, path, base, height, wall) {

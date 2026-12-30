@@ -2,6 +2,7 @@ import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { lettering } from './lettering.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0xb65742,
   render = 0xdaa87d,
@@ -11,10 +12,6 @@ const brick = 0xb65742,
   buff = 0xe0b488,
   steel = 0x3b3b3b,
   iron = 0x262525
-
-function panel({ face }, l, b, r, t, z, tint, kind = 0) {
-  face([[l, b, z], [r, b, z], [r, t, z], [l, t, z]], tint, kind)
-}
 
 // Both the untrimmed barrels and the cast ornament have visible returns.
 function edges({ face }, outline, back, front, color) {

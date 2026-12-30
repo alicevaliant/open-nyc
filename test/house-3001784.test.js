@@ -1,14 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { Ray, Triangle, Vector3 } from 'three'
-import { Batch } from '../src/tiles.js'
+import { packHouse, assertTriangleAreas } from '../support/house-mesh.js'
+import { Ray, Vector3 } from 'three'
 import { TILE } from '../src/geo.js'
 import { draw } from '../src/house-3001784.js'
 import spec from '../surveys/3001784.json' with { type: 'json' }
 
-const mesh = new Batch()
-draw(mesh, spec)
-const { position, index, detail } = mesh.pack()
+const { position, index, detail } = packHouse(draw, spec)
 const pts = []
 // Independently reconstruct local x, height above curb and positive depth from
 // the Willow edge. The shared starting vertex in the city record isn't a center.
@@ -92,8 +90,5 @@ test('flight rises to a clear landing beside the fence and stays within the fron
     if (z < -0.5) assert.ok(y < 2.61)
     if (z > 13.6 && z < 15.36) assert.ok(x < 3.12)
   }
-  for (let i = 0; i < index.length; i += 3) {
-    const tri = new Triangle(pts[index[i]], pts[index[i + 1]], pts[index[i + 2]])
-    assert.ok(tri.getArea() > 1e-9)
-  }
+  assertTriangleAreas(pts, index, 1e-9)
 })

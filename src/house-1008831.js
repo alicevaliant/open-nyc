@@ -1,13 +1,10 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const stone = 0xeadcc6, trim = 0xfff2da, shade = 0xaa9481
 const metal = 0x43444a, sash = 0x24252a, glass = 0x4c6174
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // A pierced stone frame, backed by one plane of recessed glazing. The dark
 // north range on Broadway has slender metal divisions instead of stone.

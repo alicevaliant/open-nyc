@@ -1,5 +1,6 @@
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const limestone = 0xd3c5b3, light = 0xe2d6c3, shade = 0xac9c8b, joint = 0xb9a999
 const reveal = 0x786d60, sash = 0x514b46, glass = 0x34363f, bronze = 0x74502d, brass = 0xbe9455
@@ -8,10 +9,6 @@ const columns = [4.69, 8.97, 13.29, 17.6, 21.92, 26.14]
 const tall = [11.19, 15.45, 19.81]
 const attic = [6.93, 11.19, 15.45, 19.74, 24]
 const entries = [[5.62, 7.84], [10.25, 12.19], [14.28, 16.67], [18.8, 21.05], [23.21, 25.32]]
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function shell(f, ring) {
   const w = f.length

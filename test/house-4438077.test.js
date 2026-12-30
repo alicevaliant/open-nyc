@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { Ray, Triangle, Vector3 } from 'three'
+import { assertTriangleAreas } from '../support/house-mesh.js'
+import { Ray, Vector3 } from 'three'
 import { Batch } from '../src/tiles.js'
 import { TILE } from '../src/geo.js'
 import { draw } from '../src/house-4438077.js'
@@ -39,10 +40,7 @@ const close = (actual, expected, tol = 0.003) => assert.ok(Math.abs(actual - exp
 test('14-63 Clintonville Street, Queens: packed mesh and triangle budget', () => {
   assert.ok(index.length / 3 < 12000)
   assert.ok(position.every(Number.isFinite) && detail.every(Number.isFinite))
-  for (let i = 0; i < index.length; i += 3) {
-    const t = new Triangle(points[index[i]], points[index[i + 1]], points[index[i + 2]])
-    assert.ok(t.getArea() > 1e-9)
-  }
+  assertTriangleAreas(points, index, 1e-9)
 })
 
 test('Clintonville: nave and cross vault, apse and lower onion profile', () => {

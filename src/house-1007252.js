@@ -1,11 +1,8 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0x895746, limestone = 0xcab798, ivory = 0xebe1c7, ochre = 0xa69072
 const metal = 0x312e2a, glass = 0x425361, copper = 0x608777, green = 0x88af99, oxide = 0x33564a
-
-function panel({ face }, l, b, r, t, z, c, kind = 0) {
-  face([[l, b, z], [r, b, z], [r, t, z], [l, t, z]], c, kind)
-}
 
 // Cut a bay out of a horizontal wall strip. Round arches at the top, low
 // segmental heads at the base; the glazing continues behind the spring line.

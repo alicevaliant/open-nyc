@@ -1,12 +1,9 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0x944d3c, side = 0x984f40, inset = 0x703d34
 const stone = 0xc5b7a5, light = 0xeee0ca, shadow = 0x817365
 const metal = 0x736b64, glass = 0x3b4456, dark = 0x29232a
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function cross(f, x, y, z, h, color) {
   const w = 0.054 * h

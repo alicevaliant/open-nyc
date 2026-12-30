@@ -1,8 +1,9 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { assertTriangleAreas } from '../support/house-mesh.js'
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
-import { Ray, Triangle, Vector3 } from 'three'
+import { Ray, Vector3 } from 'three'
 import { classifyRings } from '@mapbox/vector-tile'
 import { Batch, decode, features } from '../src/tiles.js'
 import { TILE } from '../src/geo.js'
@@ -52,10 +53,7 @@ function close(actual, expected) {
 test('1024737: single part with finite relief within the packed mesh budget', () => {
   assert.ok(position.every(Number.isFinite))
   assert.ok(index.length > 0 && index.length <= 12000 * 3)
-  for (let i = 0; i < index.length; i += 3) {
-    const area = new Triangle(points[index[i]], points[index[i + 1]], points[index[i + 2]]).getArea()
-    assert.ok(area > 1e-9, `triangle ${i / 3}`)
-  }
+  assertTriangleAreas(points, index, 1e-9, 'triangle')
 })
 
 

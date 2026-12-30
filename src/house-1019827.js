@@ -1,15 +1,12 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // Former Engine 16. The frame starts at the west jamb on East 25th;
 // distances into the lot have the opposite sign from projecting ornament.
 const red = 0xb85947, shade = 0x813d32, terra = 0xd37a5d, stone = 0xe2d1b5,
   bronze = 0x335142, trim = 0x58705a, deep = 0x1c3029, iron = 0x353639,
   sash = 0x281f20, roof = 0x867e77
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function shell({ face, box, length: w }, { sections, bulkhead }) {
   function end([d, y]) {

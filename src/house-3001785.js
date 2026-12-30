@@ -2,6 +2,7 @@ import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { lettering } from './lettering.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // 151 Willow. Local y=0 at the door, +z down the drive. The garage and
 // entrance have segmental heads; only the four upper lights are semicircles.
@@ -23,10 +24,6 @@ const bays = [
   bay(7.45, 0.045, 2.98, 0.46, 0.08, -0.32, 9),
   ...centers.map((x) => bay(x, 4.04, 5.47, 0.47, 0.47, -0.16, 16)),
 ]
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function front(f, height) {
   const outline = [[0, -0.88], [f.length, -0.88], [f.length, height], [0, height]]

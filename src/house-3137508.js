@@ -1,12 +1,9 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const sand = 0xd9bb8d, cream = 0xf2d7a9, gold = 0xc69559, joint = 0x8e694a
 const shadow = 0x694931, metal = 0x5b534a, wood = 0x764518, glass = 0x323a41
 const cx = 12.42, spring = 9
-
-function panel({ face }, l, b, r, t, z, color, kind = 0) {
-  face([[l, b, z], [r, b, z], [r, t, z], [l, t, z]], color, kind)
-}
 
 // The high roof is a spherical cap, not a barrel with rounded ends.
 // Four shallower vaults run into it from the perimeter.

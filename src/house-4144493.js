@@ -1,13 +1,10 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0xd5ad98, buff = 0xeac9ad, shade = 0x9d735e, dark = 0x463a36
 const sash = 0xddc692, glass = 0x435261, iron = 0x373131
-
-function panel({ face }, l, y, r, h, d, color, kind = 0) {
-  face([[l, y, d], [r, y, d], [r, h, d], [l, h, d]], color, kind)
-}
 
 // A narrow, inset course with a repeating row of blind panels.
 function band(f, y) {

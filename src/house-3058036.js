@@ -1,13 +1,10 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 import { lettering } from './lettering.js'
 
 const brick = 0x895442, pale = 0xe4cba6, sand = 0xc4ab8b, dark = 0x403633
 const iron = 0x333435, roof = 0x56595b, red = 0x933426, shade = 0x67453a
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // x follows the portico, d inward. First sixteen points lie on the tile ring.
 function shell({ face }, ring) {

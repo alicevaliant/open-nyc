@@ -1,4 +1,5 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 
 // Broadway to New Street: narrow right and left wings around a much lower court.
@@ -39,10 +40,6 @@ function shell(f, ring) {
     [19.98, -22.62, 25.87, -15.39, 77.08, 84.18], [11, -28.46, 18.79, -26.12, 77.08, 83.57],
     [2, -41.84, 11.74, -32.9, 79.31, 85.1], [27.9, -54.5, 29.86, -36.46, 74.85, 81.51],
   ]) box(x, y - 0.06, z, X, h, Z, roof)
-}
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
 }
 
 function arch({ face }, x, y, r, R, z, color, n = 14) {

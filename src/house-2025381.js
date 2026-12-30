@@ -1,15 +1,12 @@
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // Morrison Avenue. Align the curtain wall with the measured parapet;
 // its forward offset grows from half a metre to just under a metre.
 const metal = 0xbbb8ad, light = 0xd5d3c7, dark = 0x525357, seal = 0x323335
 const masonry = 0xab8c72, tar = 0x817c76, red = 0xb93d39, shade = 0x69423f
 const step = 6.694
-
-function panel({ face }, l, y, r, h, z, tint, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], tint, kind)
-}
 
 function brick(f, l, r, height) {
   const colors = [0xc3a687, 0x997e68, 0x8b7161, 0xb49577]

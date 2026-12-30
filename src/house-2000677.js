@@ -1,13 +1,10 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 
 const wall = 0xcebfa7, light = 0xe7dbc6, trim = 0xb9a48a, shadow = 0x776957
 const base = 0x747986, metal = 0x302e2c, glass = 0x414449, stone = 0xbcb1a3
 const plinth = 1.55, frieze = 8.87, parapet = 13.04
-
-function panel({ face }, l, b, r, t, d, c, kind = 0) {
-  face([[l,b,d],[r,b,d],[r,t,d],[l,t,d]], c, kind)
-}
 
 function boss({ face }, x, y, r, d) {
   const p = (i) => [x + r*Math.cos(i*Math.PI/5), y + r*Math.sin(i*Math.PI/5), d]

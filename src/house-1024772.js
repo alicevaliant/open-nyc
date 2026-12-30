@@ -1,12 +1,9 @@
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const buff = 0xb58b69, clay = 0x86634d, stone = 0xd1ae88, earth = 0x795947
 const gold = 0xc89958, bronze = 0x58483e, cream = 0xd9c6a7, shadow = 0x453833
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l,y,z], [r,y,z], [r,h,z], [l,h,z]], color, kind)
-}
 
 function diamond(f, x, y, w, h, z, color) {
   f.face([[x-w,y,z], [x,y+h,z], [x+w,y,z], [x,y-h,z]], color)

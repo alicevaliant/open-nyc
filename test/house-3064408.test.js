@@ -1,14 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { packHouse } from '../support/house-mesh.js'
 import { Ray, Vector3 } from 'three'
-import { Batch } from '../src/tiles.js'
 import { TILE } from '../src/geo.js'
 import { draw } from '../src/house-3064408.js'
 import spec from '../surveys/3064408.json' with { type: 'json' }
 
-const mesh = new Batch()
-draw(mesh, spec)
-const { position, index, detail } = mesh.pack()
+const { position, index, detail } = packHouse(draw, spec)
 const vertices = []
 for (let i = 0; i < position.length; i += 3)
   vertices.push(new Vector3(position[i], position[i + 1] + 0.68, position[i + 2]))

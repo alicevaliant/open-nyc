@@ -1,13 +1,10 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // King Manor, Jamaica. South wall in x; negative z follows the long rear wing.
 const board = 0xe1d4bc, seam = 0xc7bba7, trim = 0xf5eddc, shade = 0xbcae9b
 const glass = 0x3c4147, shutter = 0x262328, ink = 0x1f1e22, roof = 0x463f40
 const bays = [2.6, 5.71, 9.89, 14, 17.79]
-
-function panel(f, l, y, r, t, z, col, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, t, z], [l, t, z]], col, kind)
-}
 
 function siding(f, l, y, r, h) {
   panel(f, l, y, r, h, 0, board)

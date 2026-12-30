@@ -1,8 +1,9 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { assertTriangleAreas, depthHit } from '../support/house-mesh.js'
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
-import { Ray, Triangle, Vector3 } from 'three'
+import { Vector3 } from 'three'
 import { Batch, decode, features } from '../src/tiles.js'
 import { TILE } from '../src/geo.js'
 import { studiesFor } from '../src/study.js'
@@ -36,16 +37,7 @@ for (let i = 0; i < position.length; i += 3) {
 }
 
 function hit(x, y, d, down = false) {
-  const ray = new Ray(new Vector3(x, y, d), down ? new Vector3(0, -1, 0) : new Vector3(0, 0, 1))
-  const p = new Vector3()
-  let best
-  for (let i = 0; i < index.length; i += 3) {
-    const a = index[i], b = index[i + 1], c = index[i + 2]
-    if (!ray.intersectTriangle(points[a], points[b], points[c], false, p)) continue
-    const distance = ray.origin.distanceTo(p)
-    if (!best || best.distance > distance) best = { y: p.y, d: p.z, kind: detail[3 * a + 2], distance }
-  }
-  return best
+  return depthHit(points, index, detail, [x, y, d], down ? [0, -1, 0] : [0, 0, 1])
 }
 
 function near(value, expected, epsilon = 0.006) {
@@ -55,10 +47,7 @@ const top = (x, d) => hit(x, 100, d, true)?.y
 
 test('Lafayette Avenue: hip, raised crossing, drifting nave ridge and low annex', () => {
   assert.ok(index.length / 3 <= 12000)
-  for (let i = 0; i < index.length; i += 3) {
-    const tri = new Triangle(points[index[i]], points[index[i + 1]], points[index[i + 2]])
-    assert.ok(tri.getArea() > 1e-9, `triangle ${i / 3}`)
-  }
+  assertTriangleAreas(points, index, 1e-9, 'triangle')
   near(top(9, 8.55), 33.1)
   near(top(13.5, 9), 34.46)
   near(top(13.57, 30), 33.19)

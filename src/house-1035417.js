@@ -1,13 +1,10 @@
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { lettering } from './lettering.js'
 
 const stone = 0xdccdbb, trim = 0xe8dbca, shade = 0x928070, relief = 0xbbab9a
 const metal = 0x302f32, shadow = 0x52463f
-
-function panel(f, l, y, r, h, depth, color, kind = 0) {
-  f.face([[l, y, depth], [r, y, depth], [r, h, depth], [l, h, depth]], color, kind)
-}
 
 function apertures() {
   const rows = [[3.98, 6.1], [7.68, 9.34], [10.55, 12.65], [13.86, 15.63],

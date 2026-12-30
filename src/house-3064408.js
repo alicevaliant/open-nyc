@@ -1,14 +1,11 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0xa65640, terracotta = 0xc2785c, shadow = 0x5a3029, slate = 0x595252
 const iron = 0x302f31, stone = 0xb1937e, frame = 0xe7ddc8, shade = 0x753829
 const glass = [0x506070, 0x697783, 0x526674, 0x45545f]
-
-function panel({ face }, l, b, r, t, z, color, kind = 0) {
-  face([[l, b, z], [r, b, z], [r, t, z], [l, t, z]], color, kind)
-}
 
 // The three fingers in the court drain below the street wings.
 function shell(batch, ring) {

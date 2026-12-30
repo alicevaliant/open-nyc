@@ -3,13 +3,10 @@ import { TILE } from './geo.js'
 import { wallPlan } from './facades.js'
 import { lettering } from './lettering.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0x916d51, ashlar = 0xc4ae8b, cap = 0xdfcba3, seam = 0x8a7157
 const dark = 0x302922, metal = 0x25262a, pane = 0x50626a, roof = 0x746961
-
-function panel(f, l, b, r, t, z, color, kind = 0) {
-  f.face([[l, b, z], [r, b, z], [r, t, z], [l, t, z]], color, kind)
-}
 
 function reveal(f, l, b, r, t, z) {
   const corners = [[l, b], [r, b], [r, t], [l, t]]

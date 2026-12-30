@@ -1,15 +1,12 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { wallPlan } from './facades.js'
 
 const stone = 0xcdbfab, trim = 0xeadcc8, block = 0xb2a696, joint = 0x948878
 const shade = 0x645949, dark = 0x37343a, frame = 0x312e2c, pane = 0x46545d
 const grade = -0.68
-
-function panel(f, l, b, r, t, z, color, kind = 0) {
-  f.face([[l, b, z], [r, b, z], [r, t, z], [l, t, z]], color, kind)
-}
 
 // Deep masonry returns behind the paired central lights and narrower side sashes.
 function opening(f, x, w, lo, hi, base, top, door, pediment) {

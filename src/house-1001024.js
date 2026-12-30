@@ -1,4 +1,5 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { wallPlan } from './facades.js'
 import { TILE } from './geo.js'
 
@@ -21,10 +22,6 @@ function shell(batch, spec) {
       batch.vertex(u, h, v, stone, 0.93, code, left),
       batch.vertex(x, h, z, stone, 0.93, code, left + bays))
   }
-}
-
-function panel({ face }, a, y, b, h, z, color, kind = 0) {
-  face([[a, y, z], [b, y, z], [b, h, z], [a, h, z]], color, kind)
 }
 
 // Recess with stone jambs, deep head shadow, sash and sloping sill.

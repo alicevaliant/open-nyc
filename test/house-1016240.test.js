@@ -1,14 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { Ray, Vector3 } from 'three'
+import { packHouse, meshProbe } from '../support/house-mesh.js'
+import { Vector3 } from 'three'
 import { TILE } from '../src/geo.js'
-import { Batch } from '../src/tiles.js'
 import { draw } from '../src/house-1016240.js'
 import spec from '../surveys/1016240.json' with { type: 'json' }
 
-const batch = new Batch()
-draw(batch, spec)
-const { position, index, detail } = batch.pack()
+const { position, index, detail } = packHouse(draw, spec)
 const [a, b] = spec.ring
 const dx = b[0] - a[0], dz = b[1] - a[1], len = Math.hypot(dx, dz)
 const points = []
@@ -17,21 +15,7 @@ for (let i = 0; i < position.length; i += 3) {
   points.push(new Vector3((dx*x + dz*z)/len, position[i + 1] + 0.68, (dz*x - dx*z)/len))
 }
 
-function sample(origin, direction) {
-  const ray = new Ray(new Vector3(...origin), new Vector3(...direction))
-  const p = new Vector3()
-  let hit, distance = Infinity
-  for (let i = 0; i < index.length; i += 3) {
-    const [a, b, c] = [index[i], index[i+1], index[i+2]]
-    if (!ray.intersectTriangle(points[a], points[b], points[c], false, p)) continue
-    const d = ray.origin.distanceTo(p)
-    if (d < distance) {
-      hit = { height: p.y, depth: p.z, kind: detail[3*a+2] }
-      distance = d
-    }
-  }
-  return hit
-}
+const sample = meshProbe(points, index, detail, (p, kind) => ({ height: p.y, depth: p.z, kind }))
 const top = (x, d) => sample([x, 80, d], [0, -1, 0]).height
 const front = (x, y) => sample([x, y, -10], [0, 0, 1])
 const close = (a, b) => assert.ok(Math.abs(a-b) < 0.003, `${a} vs ${b}`)

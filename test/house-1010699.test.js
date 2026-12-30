@@ -1,37 +1,14 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { Ray, Triangle, Vector3 } from 'three'
-import { TILE } from '../src/geo.js'
-import { Batch } from '../src/tiles.js'
+import { packHouse, inwardPoints, assertTriangleAreas, meshProbe } from '../support/house-mesh.js'
 import { draw } from '../src/house-1010699.js'
 import spec from '../surveys/1010699.json' with { type: 'json' }
 
-const mesh = new Batch()
-draw(mesh, spec)
-const { position, index, detail } = mesh.pack()
+const { position, index, detail } = packHouse(draw, spec)
 // Recover the study frame from packed city vertices. Positive z is into the lot.
-const [[a, b], [c, d]] = spec.ring, span = Math.hypot(c - a, d - b)
-const u = (c - a) / span, v = (d - b) / span, points = []
-for (let i = 0; i < position.length; i += 3) {
-  const x = position[i] - (a * TILE) / 4096, z = position[i + 2] - (b * TILE) / 4096
-  points.push(new Vector3(u * x + v * z, position[i + 1] + 0.68, v * x - u * z))
-}
+const points = inwardPoints(position, spec.ring)
 
-function probe(origin, direction) {
-  const ray = new Ray(new Vector3(...origin), new Vector3(...direction))
-  const p = new Vector3()
-  let hit, distance = Infinity
-  for (let i = 0; i < index.length; i += 3) {
-    const a = index[i], b = index[i + 1], c = index[i + 2]
-    if (!ray.intersectTriangle(points[a], points[b], points[c], false, p)) continue
-    const d = ray.origin.distanceTo(p)
-    if (d < distance) {
-      hit = { depth: p.z, height: p.y, kind: detail[a * 3 + 2] }
-      distance = d
-    }
-  }
-  return hit
-}
+const probe = meshProbe(points, index, detail, (p, kind) => ({ depth: p.z, height: p.y, kind }))
 const front = (x, h) => probe([x, h, -3], [0, 0, 1])
 const top = (x, d) => probe([x, 80, d], [0, -1, 0])
 const near = (a, b) => assert.ok(Math.abs(a - b) < 0.002, `${a} should be near ${b}`)
@@ -68,8 +45,5 @@ test('45 Christopher Street: packed faces stay finite, clear of the shop plane a
     assert.ok(y >= -0.651 && y <= 61.4)
     if (y < 4.22) assert.ok(z > -0.001)
   }
-  for (let i = 0; i < index.length; i += 3) {
-    const tri = new Triangle(points[index[i]], points[index[i + 1]], points[index[i + 2]])
-    assert.ok(tri.getArea() > 1e-6)
-  }
+  assertTriangleAreas(points, index, 1e-6)
 })

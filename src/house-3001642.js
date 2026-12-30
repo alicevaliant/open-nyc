@@ -1,4 +1,5 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0x994537, red = 0xa44e42, rust = 0x723732, stone = 0x915a4c, edge = 0xbc8270
 const slate = 0x575759, copper = 0x597878, cream = 0xf3ebdc, ash = 0xcfc9bd, iron = 0x302d31
@@ -37,10 +38,6 @@ function shell({ face, box }) {
   strip([22.522, 30.313], [23.618, 30.313], [23.528, 38.472], [22.522, 38.587], rear, [1, 2])
   box(10.49, -1.31, -59.65, 15.36, 17.07, -54.7, brick)
   box(10.46, 16.94, -59.68, 15.39, 17.07, -54.675, slate)
-}
-
-function panel({ face }, l, y, r, h, z, c, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], c, kind)
 }
 
 function east(f) {

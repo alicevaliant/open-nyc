@@ -1,14 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { Ray, Triangle, Vector3 } from 'three'
-import { Batch } from '../src/tiles.js'
+import { packHouse, assertTriangleAreas } from '../support/house-mesh.js'
+import { Ray, Vector3 } from 'three'
 import { TILE } from '../src/geo.js'
 import { draw } from '../src/house-4081481.js'
 import spec from '../surveys/4081481.json' with { type: 'json' }
 
-const mesh = new Batch()
-draw(mesh, spec)
-const { position, index, detail } = mesh.pack()
+const { position, index, detail } = packHouse(draw, spec)
 const points = []
 // Local wall coordinates in metres, positive z into the building.
 for (let i = 0; i < position.length; i += 3) {
@@ -56,8 +54,5 @@ test('Onderdonk: three recessed sashes on the northeast end and a trimmed rear o
   close(front(4.7, 1.5).d, 1.5)
   close(front(4.7, 2.2).d, 1.32)
   assert.ok(index.length / 3 < 3000)
-  for (let i = 0; i < index.length; i += 3) {
-    const t = new Triangle(points[index[i]], points[index[i + 1]], points[index[i + 2]])
-    assert.ok(t.getArea() > 1e-9)
-  }
+  assertTriangleAreas(points, index, 1e-9)
 })

@@ -1,8 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { assertTriangleAreas, meshProbe } from '../support/house-mesh.js'
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
-import { Ray, Triangle, Vector3 } from 'three'
+import { Vector3 } from 'three'
 import { TILE, unlisted } from '../src/geo.js'
 import { Batch, decode, features } from '../src/tiles.js'
 import { studiesFor } from '../src/study.js'
@@ -34,20 +35,7 @@ for (let i = 0; i < position.length; i += 3) {
   points.push(new Vector3(x, position[i + 1] + 0.68, z).applyAxisAngle(new Vector3(0, 1, 0), angle))
 }
 
-function probe(origin, direction) {
-  const ray = new Ray(new Vector3(...origin), new Vector3(...direction))
-  const p = new Vector3()
-  let hit, distance = Infinity
-  for (let i = 0; i < index.length; i += 3) {
-    if (!ray.intersectTriangle(points[index[i]], points[index[i + 1]], points[index[i + 2]], false, p)) continue
-    const d = p.distanceTo(ray.origin)
-    if (d < distance) {
-      distance = d
-      hit = { x: p.x, y: p.y, z: p.z, kind: detail[3 * index[i] + 2] }
-    }
-  }
-  return hit
-}
+const probe = meshProbe(points, index, detail)
 const top = (x, depth) => probe([x, 170, -depth], [0, -1, 0]).y
 const close = (a, b) => assert.ok(Math.abs(a - b) < 0.006, `${a} vs ${b}`)
 
@@ -56,10 +44,7 @@ test('1076680: exact dispatch, packed mesh and walk clearance', () => {
   assert.ok(position.every(Number.isFinite) && detail.every(Number.isFinite))
   const stop = unlisted.find((p) => p.walk === 'bin-1076680')
   assert.equal(indexSurface(position, index)(stop.x, stop.z, -2), -2)
-  for (let i = 0; i < index.length; i += 3) {
-    const tri = new Triangle(points[index[i]], points[index[i + 1]], points[index[i + 2]])
-    assert.ok(tri.getArea() > 1e-7, `triangle ${i / 3}`)
-  }
+  assertTriangleAreas(points, index, 1e-7, 'triangle')
 })
 
 test('1076680: podium, west setback, mechanical screen and cantilever', () => {

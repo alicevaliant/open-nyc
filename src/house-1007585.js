@@ -1,12 +1,9 @@
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const iron = 0x9ba4ae, highlight = 0xc9cbd0, recess = 0x434e5b, dark = 0x282e38
 const grade = -0.68
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // Cross the reveal from the recessed double sash to a raised line on the casting.
 function bay(f, x, w, sill, lintel, floor, n, mercer) {

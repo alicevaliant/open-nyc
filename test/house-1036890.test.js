@@ -1,8 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { meshProbe } from '../support/house-mesh.js'
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
-import { Ray, Vector3 } from 'three'
+import { Vector3 } from 'three'
 import { TILE } from '../src/geo.js'
 import { wallStyle } from '../src/facades.js'
 import { Batch, decode, features } from '../src/tiles.js'
@@ -27,20 +28,7 @@ for (let i = 0; i < position.length; i += 3) {
   points.push(new Vector3(x, position[i + 1] + 0.68, z).applyAxisAngle(new Vector3(0, 1, 0), angle))
 }
 
-function probe(origin, direction) {
-  const ray = new Ray(new Vector3(...origin), new Vector3(...direction))
-  const p = new Vector3()
-  let nearest = Infinity, hit
-  for (let i = 0; i < index.length; i += 3) {
-    if (!ray.intersectTriangle(points[index[i]], points[index[i + 1]], points[index[i + 2]], false, p)) continue
-    const d = p.distanceTo(ray.origin)
-    if (d < nearest) {
-      nearest = d
-      hit = { x: p.x, y: p.y, z: p.z, kind: detail[3 * index[i] + 2] }
-    }
-  }
-  return hit
-}
+const probe = meshProbe(points, index, detail)
 const front = (x, y, z = 3) => probe([x, y, z], [0, 0, -1])
 const top = (x, d) => probe([x, 80, -d], [0, -1, 0])
 const near = (a, b) => assert.ok(Math.abs(a - b) < 0.005, `${a} vs ${b}`)

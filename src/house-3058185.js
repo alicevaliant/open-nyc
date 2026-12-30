@@ -1,12 +1,9 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // Wunsch Building. The front frame looks east; the return looks north.
 const brick = 0xad654f, mortar = 0xba7b64, base = 0x8e6a61, coping = 0xa98774
 const stone = 0x786054, shadow = 0x4e3c36, wood = 0x554039, pale = 0xe4dfd4
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // Split courses at the jambs rather than painting lights over a flat wall.
 function masonry(f, l, y, r, h, color = brick) {

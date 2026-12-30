@@ -1,8 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { assertTriangleAreas, meshProbe } from '../support/house-mesh.js'
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
-import { Ray, Triangle, Vector3 } from 'three'
+import { Vector3 } from 'three'
 import { TILE } from '../src/geo.js'
 import { Batch, decode, features } from '../src/tiles.js'
 import { studiesFor } from '../src/study.js'
@@ -28,20 +29,7 @@ for (let i = 0; i < position.length; i += 3) {
     (v * x - u * z) / span))
 }
 
-function hit(origin, direction) {
-  const ray = new Ray(new Vector3(...origin), new Vector3(...direction))
-  const p = new Vector3()
-  let distance = Infinity, result
-  for (let i = 0; i < index.length; i += 3) {
-    const a = index[i], b = index[i + 1], c = index[i + 2]
-    if (!ray.intersectTriangle(points[a], points[b], points[c], false, p)) continue
-    if (ray.origin.distanceTo(p) < distance) {
-      distance = ray.origin.distanceTo(p)
-      result = { d: p.z, y: p.y, kind: detail[a * 3 + 2] }
-    }
-  }
-  return result
-}
+const hit = meshProbe(points, index, detail, (p, kind) => ({ d: p.z, y: p.y, kind }))
 const front = (x, h) => hit([x, h, -5], [0, 0, 1])
 const top = (x, d) => hit([x, 120, d], [0, -1, 0])
 const close = (a, b) => assert.ok(Math.abs(a - b) < 0.002, `${a} != ${b}`)
@@ -67,10 +55,7 @@ test('the ridge slopes across the nave, with lower service roofs on both sides',
 
 test('packed faces stay finite and nondegenerate; only one map part is replaced', () => {
   assert.ok(index.length / 3 < 12000)
-  for (let i = 0; i < index.length; i += 3) {
-    const triangle = new Triangle(points[index[i]], points[index[i + 1]], points[index[i + 2]])
-    assert.ok(triangle.getArea() > 1e-9, `triangle ${i / 3}`)
-  }
+  assertTriangleAreas(points, index, 1e-9, 'triangle')
   for (const f of features(building)) {
     if (f.id === spec.feature) continue
     for (const ring of f.loadGeometry()) assert.equal(study(f, [ring], spec.bin), undefined)

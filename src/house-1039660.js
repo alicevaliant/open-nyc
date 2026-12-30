@@ -1,13 +1,10 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const buff = 0xd2b996, base = 0x956b55, trim = 0x795040, shade = 0x593a34
 const light = 0xe3d0af, terra = 0xaf7d5e, iron = 0x303338, glass = 9.375
-
-function panel(f, l, b, r, t, z, color, kind = 0) {
-  f.face([[l, b, z], [r, b, z], [r, t, z], [l, t, z]], color, kind)
-}
 
 // First Avenue frame, depth positive into lot. Split off the low rear
 // court and terrace the tower in both directions above the old walls.

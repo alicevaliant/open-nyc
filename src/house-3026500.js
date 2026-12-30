@@ -1,12 +1,9 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0xe4c48a, limestone = 0xf0e2c8, shadow = 0x847564, cap = 0xc7bbaa
 const pane = 0x353a3d, dark = 0x282727, roof = 0x837b72, iron = 0x4b4841
 const grade = -0.68
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l,y,z],[r,y,z],[r,h,z],[l,h,z]],color,kind)
-}
 
 // Section through the moulding: the rim stands proud of the recessed band.
 function arc(f, x, y, radius, width, z, color, start = 0, stop = Math.PI, fill = false) {

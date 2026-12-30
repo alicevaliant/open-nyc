@@ -1,4 +1,5 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 
 // The hipped west wing extends past a much lower court. Depth is positive inward.
@@ -43,10 +44,6 @@ function shell({ face, box, length: w }, ring, levels) {
 const wall = 0xb0846b, ash = 0xbfa38e, metal = 0x697568
 const trim = 0xe5c9a2, light = 0xf6dfba, shade = 0x8d644f, recess = 0x392c2a
 const wood = 0x51413a, glass = 0x526374
-
-function panel(f, x, y, r, h, d, color, kind = 0) {
-  f.face([[x, y, d], [r, y, d], [r, h, d], [x, h, d]], color, kind)
-}
 
 function sash(f, x, y, h, w, d = 0.06) {
   const l = x - w / 2, r = x + w / 2, t = (y + h) / 2

@@ -1,6 +1,7 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0x995444, stone = 0xd7ba89, dark = 0x523831, glass = 0x293544
 const iron = 0x494b4d, rail = 0x898e89, gold = 0xc39459, bulb = 0xffedba
@@ -45,10 +46,6 @@ function envelope(frame, ring) {
   box(26.42, 22.83, -18.97, 31.76, 25.63, -14.38, 0x958779)
   box(22.9, 14.16, -29.4, 25.66, 17.22, -25.52, brick)
   cap(frame, 24.27, 23.23, 22.83, 2.21, 33.79, 0.698)
-}
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
 }
 
 // Only the central entrance and gallery are legible in the night photograph.

@@ -1,15 +1,13 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { Ray, Triangle, Vector3 } from 'three'
-import { Batch } from '../src/tiles.js'
+import { packHouse, assertTriangleAreas, meshProbe } from '../support/house-mesh.js'
+import { Vector3 } from 'three'
 import { wallPlan } from '../src/facades.js'
 import { TILE } from '../src/geo.js'
 import { draw } from '../src/house-1000029.js'
 import spec from '../surveys/1000029.json' with { type: 'json' }
 
-const batch = new Batch()
-draw(batch, spec)
-const { position, index, detail } = batch.pack()
+const { position, index, detail } = packHouse(draw, spec)
 const [[ax, az], [bx, bz]] = spec.ring
 const span = Math.hypot(bx - ax, bz - az)
 const u = (bx - ax) / span, v = (bz - az) / span
@@ -19,21 +17,7 @@ for (let i = 0; i < position.length; i += 3) {
   pts.push(new Vector3(x * u + z * v, position[i+1] + 0.68, x * v - z * u))
 }
 
-function hit(origin, direction) {
-  const ray = new Ray(new Vector3(...origin), new Vector3(...direction))
-  const p = new Vector3()
-  let first, nearest = Infinity
-  for (let i = 0; i < index.length; i += 3) {
-    const a = index[i], b = index[i+1], c = index[i+2]
-    if (!ray.intersectTriangle(pts[a], pts[b], pts[c], false, p)) continue
-    const dist = p.distanceTo(ray.origin)
-    if (dist < nearest) {
-      nearest = dist
-      first = { d: p.z, h: p.y, kind: detail[a * 3 + 2] }
-    }
-  }
-  return first
-}
+const hit = meshProbe(pts, index, detail, (p, kind) => ({ d: p.z, h: p.y, kind }))
 const front = (x, y) => hit([x, y, -6], [0, 0, 1])
 const top = (x, d) => hit([x, 90, d], [0, -1, 0])
 const close = (a, b) => assert.ok(Math.abs(a - b) < 0.01, `${a} vs ${b}`)
@@ -41,10 +25,7 @@ const close = (a, b) => assert.ok(Math.abs(a - b) < 0.01, `${a} vs ${b}`)
 test('2 Broadway: packed mesh is finite within the individual budget', () => {
   assert.ok(index.length <= 36000)
   assert.ok(position.every(Number.isFinite))
-  for (let i = 0; i < index.length; i += 3) {
-    const t = new Triangle(pts[index[i]], pts[index[i + 1]], pts[index[i + 2]])
-    assert.ok(t.getArea() > 1e-9)
-  }
+  assertTriangleAreas(pts, index, 1e-9)
 })
 
 test('Broadway podium: surveyed cap, no second tower or filled court', () => {

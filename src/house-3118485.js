@@ -1,14 +1,11 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const wall = 0xb19a7e, roof = 0x62544d, metal = 0x545156, stone = 0xe3cdab
 const red = 0xb03827, glass = 0x363641
 const ashlar = [0xb28e68, 0xbfa281, 0xc8a176, 0xccb090, 0xc19663, 0xba9977, 0xb69980]
-
-function panel(f, l, b, r, t, z, color, kind = 0) {
-  f.face([[l, b, z], [r, b, z], [r, t, z], [l, t, z]], color, kind)
-}
 
 // Thin facing over mortar; use one surface per block, not six.
 function facing(f, l, b, r, t, z, step = 0.34) {

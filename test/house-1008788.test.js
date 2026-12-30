@@ -1,8 +1,9 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { assertTriangleAreas } from '../support/house-mesh.js'
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
-import { Ray, Triangle, Vector3 } from 'three'
+import { Ray, Vector3 } from 'three'
 import { Batch, decode, features } from '../src/tiles.js'
 import { studiesFor } from '../src/study.js'
 import { TILE } from '../src/geo.js'
@@ -53,10 +54,7 @@ test('1008788: exact shell selected, no degenerate triangles after packing', () 
   assert.ok(index.length / 3 < 12000)
   assert.ok(position.every(Number.isFinite))
   assert.equal(spec.bin, 1008788)
-  for (let i = 0; i < index.length; i += 3) {
-    const tri = new Triangle(points[index[i]], points[index[i + 1]], points[index[i + 2]])
-    assert.ok(tri.getArea() > 1e-9, `triangle ${i / 3}`)
-  }
+  assertTriangleAreas(points, index, 1e-9, 'triangle')
 })
 
 test('Foundation Building: clock, equipment, pitched west roof and recessed north end', () => {

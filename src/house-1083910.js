@@ -1,5 +1,6 @@
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { lettering } from './lettering.js'
 
 const brick = 0x995445, dark = 0x723c32, trim = 0xe1dbce, seam = 0x716e68
@@ -52,10 +53,6 @@ function mass(f, ring, { crown, deck, eave, ridge, rake }) {
     f.box(x, deck, -0.445, x + 0.056, 15.92, -0.389, 0x3d424a)
   }
   for (const h of [12.98, 15.86]) f.box(1.1, h, -0.44, 15.32, h + 0.036, -0.4, 0x434651)
-}
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
 }
 
 // Each aperture includes its horizontal louver bank, not just its glass.

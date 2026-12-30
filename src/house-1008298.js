@@ -1,14 +1,11 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { wallPlan } from './facades.js'
 import { lettering } from './lettering.js'
 import { TILE } from './geo.js'
 
 const red = 0xc57358, dark = 0x9f554c, iron = 0x273436, stone = 0xd0bf9d
 const white = 0xedece4, metal = 0xbcc4c0, deep = 0x384954
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // Split at each sill and head so the glass and door are actually behind the brick.
 function facade(m, f, { ring }, l, r, bottom, top, z, color, holes) {

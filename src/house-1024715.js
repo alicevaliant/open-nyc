@@ -1,13 +1,10 @@
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const cream = 0xe3d3b8, stucco = 0xd3bfa1, terra = 0xbfaa90, base = 0x785446
 const brass = 0xb79761, brick = 0x92715b, glass = 0x394049, iron = 0x514d49
 const dark = 0x302f31, rail = 0x796c5e, gold = 0xdeb574, relief = 0xb7a589
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function shell(f, ring) {
   const [[x, z], [a, b]] = ring

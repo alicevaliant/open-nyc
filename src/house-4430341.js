@@ -1,13 +1,10 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 
 // Kingsland Homestead. Zero depth is the porch edge, not the house wall.
 const clapboard = 0xd9ba80, joinery = 0xfae2aa, dark = 0x735939
 const roof = 0x5c5747, slate = 0x494737, iron = 0x383831
-
-function panel({ face }, a, y, b, h, z, c, kind = 0) {
-  face([[a,y,z], [b,y,z], [b,h,z], [a,h,z]], c, kind)
-}
 
 // Real reveals and a broad meeting rail. The lower pair have open shutters.
 function opening(f, x, upper, door) {

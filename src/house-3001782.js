@@ -1,15 +1,12 @@
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // 159 Willow. The third tier has shorter sash, not dormers. Heights
 // are relative to the sidewalk; +z projects from the wall toward Willow.
 const brick = 0xa95146, joint = 0xb25b4e, stone = 0x9e7969, edge = 0xb8937b,
   shade = 0x76584e, iron = 0x30292a, glint = 0x514747, brass = 0xc49858,
   slab = 0x846a5b, timber = 0x594235, base = -0.6
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function stroke({ face }, x, y, a, b, z, width, color) {
   const k = width / (2 * Math.hypot(a - x, b - y)), u = k * (b - y), v = k * (x - a)

@@ -1,14 +1,11 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { lettering } from './lettering.js'
 
 // Valentine–Varian House. The west wall faces Bainbridge Avenue. The
 // two pitches and the porch have independent profiles in the laser scan.
 const mortar = 0xb8aea0, stones = [0x706b64, 0x8e8272, 0x787572, 0x867a6b, 0x665f59, 0x928b82, 0x81796f]
 const ivory = 0xf3ecd9, putty = 0xd7cebb, iron = 0x211f24, shadow = 0x474344
-
-function panel(f, x, y, r, h, z, color, kind = 0) {
-  f.face([[x, y, z], [r, y, z], [r, h, z], [x, h, z]], color, kind)
-}
 
 // Vary the joints as well as the stone colour. Keep a continuous bed
 // behind the shallow relief and use clipping, not glass over masonry.

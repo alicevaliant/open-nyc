@@ -1,12 +1,9 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const ashlar = 0x998e7e, block = 0xa99f8d, shadow = 0x686259, pale = 0xd5cbb7
 const limestone = 0xe4dcc9, slate = 0x5a6164, red = 0x862e32, bronze = 0x573d33
 const grade = -0.68
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // Pointed heads in the front plane. With a soffit, carry the arch back to
 // the glazing, or through to daylight for the tower openings.

@@ -1,12 +1,9 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const grade = -0.68
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l,y,z],[r,y,z],[r,h,z],[l,h,z]], color, kind)
-}
 
 // Extrude one measured section between the street and the next roof break.
 function gable({ face }, l, x, r, eave, top, front, back, floor) {

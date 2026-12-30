@@ -1,14 +1,11 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { lettering } from './lettering.js'
 
 const limestone = 0xd2c1ae, trim = 0xe3d4bf, reveal = 0x9d8b7a, dark = 0x28242a
 const frame = 0xf0ede1, slate = 0x525565, glass = 0x554e48
-
-function panel({ face }, l, b, r, t, z, color, kind = 0) {
-  face([[l,b,z], [r,b,z], [r,t,z], [l,t,z]], color, kind)
-}
 
 function fill(face, loop, holes, color, kind = 0) {
   const points = loop.slice(), cuts = []

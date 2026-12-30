@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict'
+import { meshProbe } from '../support/house-mesh.js'
 import test from 'node:test'
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
-import { Ray, Triangle, Vector3 } from 'three'
+import { Triangle, Vector3 } from 'three'
 import { TILE } from '../src/geo.js'
 import { Batch, decode, features } from '../src/tiles.js'
 import { studiesFor } from '../src/study.js'
@@ -33,18 +34,7 @@ test('3259310: finite nondegenerate packed geometry inside the per-building budg
   }
 })
 
-function hit(origin,direction) {
-  const ray=new Ray(new Vector3(...origin),new Vector3(...direction)),p=new Vector3()
-  let distance=Infinity,result
-  for(let i=0;i<index.length;i+=3) {
-    const a=index[i], b=index[i+1], c=index[i+2]
-    if(ray.intersectTriangle(vertices[a],vertices[b],vertices[c],false,p) && p.distanceTo(ray.origin)<distance) {
-      distance=p.distanceTo(ray.origin)
-      result={d:p.z,h:p.y,kind:detail[3*a+2]}
-    }
-  }
-  return result
-}
+const hit = meshProbe(vertices, index, detail, (p, kind) => ({ d: p.z, h: p.y, kind }))
 const front=(x,h)=>hit([x,h,-8],[0,0,1])
 const roof=(x,d)=>hit([x,50,d],[0,-1,0])
 const close=(v,t)=>assert.ok(Math.abs(v-t)<0.002,`${v} != ${t}`)

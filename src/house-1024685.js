@@ -1,14 +1,11 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // 209 West 42nd Street. Photo plane at z=0; opening glass backs onto
 // the return walls at −0.18. All heights relative to the sidewalk.
 const brick = 0xd7bfa1, brown = 0x805545, edge = 0x664232, pale = 0xf1dfbc
 const iron = 0x273539, white = 0xffedcc, glass = 0x617077, oak = 0xb47b3e
 const middle = 10.638
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function ring({ face }, x, y, z, radius, thickness, color) {
   const p = (i, r) => [x + r * Math.cos(i * Math.PI / 12), y + r * Math.sin(i * Math.PI / 12), z]

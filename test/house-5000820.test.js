@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { packHouse } from '../support/house-mesh.js'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { gunzipSync } from 'node:zlib'
@@ -6,7 +7,7 @@ import { Ray, Triangle, Vector3 } from 'three'
 import { TILE } from '../src/geo.js'
 import { draw } from '../src/house-5000820.js'
 import { footprintIndex, tileMatcher } from '../src/records.js'
-import { Batch, decode, features } from '../src/tiles.js'
+import { decode, features } from '../src/tiles.js'
 import spec from '../surveys/5000820.json' with { type: 'json' }
 
 test('the 344 Westervelt part, not the other building on the lot, matches the city outline', () => {
@@ -29,9 +30,7 @@ test('the 344 Westervelt part, not the other building on the lot, matches the ci
   assert.equal(tileMatcher(cells, ...spec.tile)(f, matches).bin, spec.bin)
 })
 
-const m = new Batch()
-draw(m, spec)
-const { position, index, detail } = m.pack()
+const { position, index, detail } = packHouse(draw, spec)
 const points = []
 for (let j = 0; j < position.length; j += 3) {
   const dx = position[j] + (14632 * TILE) / 4096,

@@ -1,6 +1,7 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { wallPlan } from './facades.js'
 
 const brick = 0x886053, dark = 0x553931, stone = 0xd6c6b2, metal = 0x322b2c
@@ -20,10 +21,6 @@ function base(m, a, b, i, w, height) {
     light*(0.75 + (y+2)/204), code, u)
   const l = plan.left, r = l + plan.bays
   m.quad(p(b,-2,l),p(a,-2,r),p(a,height+grade,r),p(b,height+grade,l))
-}
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l,y,z],[r,y,z],[r,h,z],[l,h,z]],color,kind)
 }
 
 function windowBay(f, l, y, r, h, vent) {

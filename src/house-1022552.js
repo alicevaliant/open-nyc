@@ -1,14 +1,11 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { lettering } from './lettering.js'
 
 const brick = 0x934b39, side = 0x7f4537, stone = 0xd4c2a6, pale = 0xe6d6b7,
   ashlar = 0xb6a58d, shade = 0x837460, slate = 0x737776, wood = 0x83837b,
   iron = 0x302b29, grille = 0xe2c992, dark = 0x38393f
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l,y,z], [r,y,z], [r,h,z], [l,h,z]], color, kind)
-}
 
 // Surface of revolution: adjacent meridians join each pair of [height,radius] samples.
 function turned({ face }, x, z, profile, n, color, kind = 0) {

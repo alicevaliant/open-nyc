@@ -1,6 +1,7 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // Fort Washington end; depth runs into the block from the shorter canopy wall.
 const buff = 0xb8a289, brown = 0x94806a, pale = 0xc5af99, cap = 0xd2bea1
@@ -36,10 +37,6 @@ function blocks(m, f, ring) {
   box(-6.32,apron,-49.43,0.1,35.54,-39.31,buff)
   box(-18.22,apron,-45.81,-12.94,29.13,-41.04,brown)
   box(0.12,apron,-56.65,12.94,32.35,-49.5,buff)
-}
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l,y,z],[r,y,z],[r,h,z],[l,h,z]],color,kind)
 }
 
 // The photographed lights have a narrow dark surround and a small upper sash.

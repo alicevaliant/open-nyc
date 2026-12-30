@@ -1,14 +1,12 @@
 import assert from 'node:assert/strict'
+import { packHouse, assertTriangleAreas } from '../support/house-mesh.js'
 import test from 'node:test'
-import { Ray, Triangle, Vector3 } from 'three'
+import { Ray, Vector3 } from 'three'
 import { TILE } from '../src/geo.js'
-import { Batch } from '../src/tiles.js'
 import { draw } from '../src/house-3190442.js'
 import spec from '../surveys/3190442.json' with { type: 'json' }
 
-const m = new Batch()
-draw(m, spec)
-const { position, index, detail } = m.pack()
+const { position, index, detail } = packHouse(draw, spec)
 const points = []
 // Independently recover the frontage plane and positive inward depth in metres.
 const ux = 0, uz = -10, span = Math.hypot(ux, uz)
@@ -71,8 +69,5 @@ test('Hubbard: projecting glazed vestibule, three risers and sloping cellar hatc
   }
   assert.ok(index.length / 3 < 5000)
   for (const p of points) assert.ok(p.x > -0.1 && p.x < 10.87 && p.z > -4.48 && p.z < 9.51)
-  for (let i = 0; i < index.length; i += 3) {
-    const t = new Triangle(points[index[i]], points[index[i + 1]], points[index[i + 2]])
-    assert.ok(t.getArea() > 1e-8, `triangle ${i / 3}`)
-  }
+  assertTriangleAreas(points, index, 1e-8, 'triangle')
 })

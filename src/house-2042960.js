@@ -1,13 +1,10 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // St Dominic, looking across Unionport Road. The broad tower face in the
 // photograph is the return toward the nave, not the narrow street face.
 const brick = 0xab785b, shadow = 0x684537, stone = 0xcabda8, white = 0xede5d5
 const shade = 0x928575, dark = 0x413830, pane = 0x303035, roof = 0x995338
-
-function panel({ face }, a, y, b, h, z, tint, kind = 0) {
-  face([[a, y, z], [b, y, z], [b, h, z], [a, h, z]], tint, kind)
-}
 
 // Circular moulding with a separate soffit, also used for the rose.
 function arch({ face }, x, y, r, z, depth, t, color, fill, whole = false) {

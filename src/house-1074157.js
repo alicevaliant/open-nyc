@@ -1,4 +1,5 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { lettering } from './lettering.js'
 
 const brick = 0x994f43, dark = 0x743e38, roof = 0x676569, iron = 0x352f2a
@@ -13,10 +14,6 @@ function wall(f, base, side = 0) {
       f.box(...p(r, y, side > 0 ? back : front), ...p(l, h, side > 0 ? front : back), ...args) :
       f.box(l, y, base + back, r, h, base + front, ...args),
   }
-}
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
 }
 
 function sash(f, x, lo, hi, width, lintel = true) {

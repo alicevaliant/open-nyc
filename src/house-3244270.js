@@ -1,4 +1,5 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { lettering } from './lettering.js'
 
 // Jewish Center of Brighton Beach. Positive local z is out toward Ocean Parkway.
@@ -6,10 +7,6 @@ const ashlar = 0xc69969, buff = 0xd3aa78, sand = 0xe7c595, joint = 0xa97e53
 const limestone = 0xb9a381, tread = 0x999388, coping = 0xc7b691, pale = 0xf0dbad
 const bronze = 0x664537, door = 0x50332d, reveal = 0x402e27, pane = 0x30373e
 const roof = 0x79736b, green = 0x587165
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l,y,z],[r,y,z],[r,h,z],[l,h,z]], color, kind)
-}
 
 function shell({ face }, patches) {
   // Each patch is convex; only perimeter edges drop to the ground.

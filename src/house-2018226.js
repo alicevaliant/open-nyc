@@ -1,11 +1,8 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { wallPlan } from './facades.js'
-
-function panel(f, x, y, r, h, z, color, kind = 0) {
-  f.face([[x, y, z], [r, y, z], [r, h, z], [x, h, z]], color, kind)
-}
 
 // Use the standard residential side-wall shader on unsurveyed returns.
 function side(m, a, b, height) {

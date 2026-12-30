@@ -1,4 +1,5 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // 203 East 37th Street. Keep the stair recess open all the way up:
 // the amber light and paired doors sit on a second plane behind the wings.
@@ -7,10 +8,6 @@ const buff = 0xd6bd95, ochre = 0xb59470, deep = 0x79553e, side = 0xa35c48
 const ash = 0xb5a896, stone = 0xe2d9c8, pale = 0xf1eadc, slate = 0x756f68
 const bronze = 0x453229, walnut = 0x8d4c30, shadow = 0x5e3023, iron = 0x302d31
 const amber = 0xc08b42, glass = 0x383642
-
-function panel({ face }, l, y, r, h, z, tint, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], tint, kind)
-}
 
 // Lower sections behind the flanking parapets; raised hall extends back
 // to the two surveyed rear corners. No side openings resolved.

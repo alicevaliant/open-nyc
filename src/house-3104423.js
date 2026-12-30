@@ -1,13 +1,10 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // 5224 Tilden Avenue. The enclosing wall stops at the balcony floor;
 // the upstairs doors and lights are a full two metres behind its edge.
 const brick = 0x904d41, chalk = 0xece9df, pearl = 0xd2d2d0, iron = 0xc4c7c4
 const red = 0x9f3c36, deep = 0x663631, metal = 0x999b9b
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function bond(f, l, y, r, h, z) {
   panel(f, l, y, r, h, z, brick)

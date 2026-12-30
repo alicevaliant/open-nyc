@@ -1,6 +1,7 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // Young House. The stone front continues as a screen above the low terrace.
 const stone = 0xd9cec1, cap = 0xeee4d6, reveal = 0x968979, trim = 0xc1b2a1
@@ -32,10 +33,6 @@ function shell({ face, box, length }, ring, { step, deck, rear, crown }) {
     box(a, rear, -e, b, h - 0.13, -d, 0xa69b8f)
     box(a - 0.03, h - 0.13, -e - 0.03, b + 0.03, h, -d + 0.03, roof, 5)
   }
-}
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
 }
 
 function wall(f, holes, crown) {

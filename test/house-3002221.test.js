@@ -1,16 +1,15 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { packHouse, assertTriangleAreas } from '../support/house-mesh.js'
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
-import { Ray, Triangle, Vector3 } from 'three'
-import { Batch, decode, features } from '../src/tiles.js'
+import { Ray, Vector3 } from 'three'
+import { decode, features } from '../src/tiles.js'
 import { TILE } from '../src/geo.js'
 import { draw } from '../src/house-3002221.js'
 import spec from '../surveys/3002221.json' with { type: 'json' }
 
-const mesh = new Batch()
-draw(mesh, spec)
-const { position, index, detail } = mesh.pack()
+const { position, index, detail } = packHouse(draw, spec)
 const points = []
 // West to east along the actual tile edge; depth increases to the rear.
 const span = Math.hypot(28, 5)
@@ -102,8 +101,5 @@ test('bounded triangles and a clear footway beyond the stair', () => {
     if (z < -2.53) assert.ok(y < 1.41)
     if (z > 15.51) assert.ok(x > 1.81 && x < 8.84)
   }
-  for (let i = 0; i < index.length; i += 3) {
-    const tri = new Triangle(points[index[i]], points[index[i + 1]], points[index[i + 2]])
-    assert.ok(tri.getArea() > 1e-9)
-  }
+  assertTriangleAreas(points, index, 1e-9)
 })

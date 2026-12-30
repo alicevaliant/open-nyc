@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { packHouse } from '../support/house-mesh.js'
 import { studiesFor } from '../src/study.js'
 import { Ray, Vector3 } from 'three'
 import { TILE } from '../src/geo.js'
@@ -7,9 +8,7 @@ import { Batch } from '../src/tiles.js'
 import { draw } from '../src/house-2014129.js'
 import spec from '../surveys/2014129.json' with { type: 'json' }
 
-const batch = new Batch()
-draw(batch, spec)
-const { position, index, detail, tint } = batch.pack()
+const { position, index, detail, tint } = packHouse(draw, spec)
 const [[a, b], [c, d]] = spec.ring
 const span = Math.hypot(c - a, d - b), unit = TILE / 4096
 const u = (c - a) / span, v = (d - b) / span

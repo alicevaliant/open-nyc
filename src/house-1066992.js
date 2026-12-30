@@ -1,13 +1,10 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0xaa8875, cream = 0xe5d5bb, stone = 0xc4ac91, bronze = 0x85684e
 const pane = 0x45515a, mortar = 0x8d786d
-
-function panel({ face }, l, b, r, t, z, tint, kind = 0) {
-  face([[l, b, z], [r, b, z], [r, t, z], [l, t, z]], tint, kind)
-}
 
 // The pale double-hung lights widen in the middle, with fluted dividers.
 function sash(f, l, b, r, t, z, count) {

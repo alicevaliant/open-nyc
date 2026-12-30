@@ -1,5 +1,6 @@
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const grade = -0.68
 const wall = 0x965846, stone = 0xede0cc, shade = 0x694539, roof = 0x57565a
@@ -62,10 +63,6 @@ function shell(ring, frame) {
 
 const green = 0x96ae9f, iron = 0x313634, glass = 0x444344, bronze = 0xb58b47
 const sill = 0xc2af98, leaf = 0x82431f, metal = 0x453e37
-
-function panel(f, x, y, r, h, d, color, kind = 0) {
-  f.face([[x, y, d], [r, y, d], [r, h, d], [x, h, d]], color, kind)
-}
 
 function opening(f, x, y, spring, r, z, trim, t) {
   const { face, box } = f

@@ -1,14 +1,11 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0xcaa77e, buff = 0xd2b992, pale = 0xe5d5b9, shadow = 0x846b52
 const stone = 0xbaa484, cream = 0xf1e4ca, sash = 0xe6e2d7, iron = 0x35393a
 const verde = 0x29443e, brass = 0xc49e5e, slate = 0x716962
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function envelope(f, ring, { terrace, penthouse, cornice }) {
   const { face, box, length: w } = f

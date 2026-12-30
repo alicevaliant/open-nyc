@@ -3,15 +3,12 @@ import { wallPlan } from './facades.js'
 import { TILE } from './geo.js'
 import { lettering } from './lettering.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0x9f6a5c, jamb = 0x573d37, stone = 0xc2957d, iron = 0x2f2e31
 const green = 0x24514e, rim = 0xe2d9c4
 const grade = -0.68
 const sills = [0.24, 2.85, 5.95, 8.83, 11.71, 14.59, 17.47, 20.35, 23.23, 26.11, 28.99, 31.87]
-
-function panel({ face }, l, y, r, h, d, color, kind = 0) {
-  face([[l, y, d], [r, y, d], [r, h, d], [l, h, d]], color, kind)
-}
 
 function light(f, [l, y, r, t, type, row, vent]) {
   const { face } = f, w = r - l

@@ -1,13 +1,10 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0xb88a61, russet = 0x965744, buff = 0xd8b282, sandstone = 0xba7860
 const coping = 0x614339, shadow = 0x593b34, pane = 0x384552, slate = 0x945f56
-
-function panel({ face }, l, b, r, t, z, color, kind = 0) {
-  face([[l, b, z], [r, b, z], [r, t, z], [l, t, z]], color, kind)
-}
 
 // Each round head has a glass fan, a dark archivolt and a second lighter ring.
 function arch(f, x, y, spring, r, deep = false) {

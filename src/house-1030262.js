@@ -1,6 +1,7 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0x8d4837, buff = 0xb09883, roof = 0x7a736b
 const stone = 0xdacbb1, cap = 0xf1dec2, ash = 0x9d8874, granite = 0x927f74
@@ -37,10 +38,6 @@ function mass(f, ring) {
   ], 42.98, 45.99, buff)
   box(10.77, 45.95, -11.49, 13.16, 48.64, -9.05, roof)
   box(10.34, 45.96, -20.54, 13.15, 51.86, -17.64, roof)
-}
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
 }
 
 function sash(f, l, r, y, h, z, divided) {

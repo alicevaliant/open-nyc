@@ -1,4 +1,5 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const stone = 0xd3cec2, light = 0xece6d8, shade = 0xb0aca3, shadow = 0x938e83
 const lead = 0x686e77, iron = 0x383838, sash = 0x837d6e, glass = 0x4c5a62
@@ -28,10 +29,6 @@ function mass({ box, face }, { eave, ridge }) {
         face([[x, eave, z], [peak, eave, z], [peak, h, z]], shade)
     }
   }
-}
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
 }
 
 function elevation(f, { bays }) {

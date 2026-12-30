@@ -1,13 +1,10 @@
 import { TILE } from './geo.js'
 import { wallPlan } from './facades.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const iron = 0x332f32, lintel = 0x554744, shade = 0x4a302b, ivory = 0xe4ded0
 const grade = -0.68
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // The blank masonry shader supplies the bond but not the windows.
 function frontWall(m, a, b, h, holes) {

@@ -1,9 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { rotatedPoints, assertTriangleAreas, meshProbe } from '../support/house-mesh.js'
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
-import { Ray, Triangle, Vector3 } from 'three'
-import { TILE } from '../src/geo.js'
 import { Batch, decode, features } from '../src/tiles.js'
 import { studiesFor } from '../src/study.js'
 import spec from '../surveys/1006952.json' with { type: 'json' }
@@ -18,28 +17,9 @@ assert.equal(match(feature, rings, 0), undefined)
 const m = new Batch()
 match(feature, rings, 1006952)(m)
 const { position, index, detail } = m.pack()
-const [a, b] = spec.ring
-const angle = Math.atan2(b[1] - a[1], b[0] - a[0])
-const points = []
-for (let i = 0; i < position.length; i += 3) {
-  const x = position[i] - a[0] * TILE / 4096, z = position[i + 2] - a[1] * TILE / 4096
-  points.push(new Vector3(x, position[i + 1] + 0.68, z).applyAxisAngle(new Vector3(0, 1, 0), angle))
-}
+const points = rotatedPoints(position, spec.ring)
 
-function probe(origin, direction) {
-  const ray = new Ray(new Vector3(...origin), new Vector3(...direction))
-  const p = new Vector3()
-  let nearest = Infinity, hit
-  for (let i = 0; i < index.length; i += 3) {
-    if (!ray.intersectTriangle(points[index[i]], points[index[i + 1]], points[index[i + 2]], false, p)) continue
-    const d = p.distanceTo(ray.origin)
-    if (d < nearest) {
-      nearest = d
-      hit = { x: p.x, y: p.y, z: p.z, kind: detail[3 * index[i] + 2] }
-    }
-  }
-  return hit
-}
+const probe = meshProbe(points, index, detail)
 const front = (x, y, z = 3) => probe([x, y, z], [0, 0, -1])
 const top = (x, d) => probe([x, 90, -d], [0, -1, 0])
 const near = (a, b) => assert.ok(Math.abs(a - b) < 0.002, `${a} vs ${b}`)
@@ -47,10 +27,7 @@ const near = (a, b) => assert.ok(Math.abs(a - b) < 0.002, `${a} vs ${b}`)
 test('1006952 exact production ring: packed triangle budget and valid geometry', () => {
   assert.ok(index.length > 0 && index.length <= 36000)
   assert.ok(position.every(Number.isFinite) && detail.every(Number.isFinite))
-  for (let i = 0; i < index.length; i += 3) {
-    const tri = new Triangle(points[index[i]], points[index[i + 1]], points[index[i + 2]])
-    assert.ok(tri.getArea() > 1e-9)
-  }
+  assertTriangleAreas(points, index, 1e-9)
 })
 
 test('Grand Street: shaft axes match the base and capital marks on the portico', () => {

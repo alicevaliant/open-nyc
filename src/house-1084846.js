@@ -1,13 +1,10 @@
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { lettering } from './lettering.js'
 
 const pale = 0xe9dfce, stone = 0xc6bbae, shade = 0x988a7c, clay = 0x884d43
 const iron = 0x373435, brass = 0xb88d49, oak = 0x713e26, pane = 0x587792
-
-function panel({ face }, a, y, b, h, z, c, kind = 0) {
-  face([[a,y,z], [b,y,z], [b,h,z], [a,h,z]], c, kind)
-}
 
 function envelope(f, ring) {
   const { face, length, box } = f, [a,b] = ring, unit = TILE / 4096

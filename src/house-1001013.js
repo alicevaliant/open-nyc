@@ -1,12 +1,9 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const grade = -0.68, stone = 0xc1b7a1, pale = 0xdacbb0, brick = 0xc5a882
 const band = 0xa69880, joint = 0x847362, shadow = 0x645347, cornice = 0x373a3c
 const frame = 0x30292a, steel = 0x50545b, glass = 9.375
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // One aperture per masonry strip. The curve goes from a shallow segment to a round head.
 function opening(f, l, r, base, cap, color, x, radius, y, h, rise = 0, divisions = 1) {

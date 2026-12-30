@@ -1,13 +1,10 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const stone = 0xead7b4, pale = 0xffecc8, relief = 0xd1b891, shade = 0x9c8263
 const bronze = 0x473626, gold = 0xbc9256, dark = 0x2f2622, pane = 0x364049
-
-function panel(f, l, b, r, t, z, tint, kind = 0) {
-  f.face([[l, b, z], [r, b, z], [r, t, z], [l, t, z]], tint, kind)
-}
 
 function mass(f, ring, fit) {
   const [a, b] = ring, u = (b[0] - a[0]) * TILE / 4096 / f.length

@@ -1,4 +1,5 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { lettering } from './lettering.js'
 
 // Bay Terrace Library. x increases toward Bell Boulevard; z is out toward
@@ -6,10 +7,6 @@ import { lettering } from './lettering.js'
 const buff = 0xc5a277, grout = 0xb49773, stone = 0xbdb19d, cap = 0x918e86
 const sash = 0x4a3d33, glass = 0x46545a, bronze = 0x77523c, shade = 0x584536
 const landing = 1.05, header = 4.055, coping = 5.31
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function brick(f, a, y, b, h, z = 0, tint = buff) {
   panel(f, a, y, b, h, z, tint)

@@ -1,12 +1,9 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const stone = 0xd6c7b4, pale = 0xefe2ce, shade = 0x998674, dark = 0x534744
 const brick = 0x904e43, mortar = 0x64372f, glass = 0x303b49, bronze = 0x705638
-
-function panel({ face }, l, b, r, h, z, color, kind = 0) {
-  face([[l, b, z], [r, b, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // This BIN continues across the block, with a narrow neck and open court.
 // The south (mailing address) side is deliberately just massing.

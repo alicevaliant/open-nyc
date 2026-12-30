@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { Ray, Triangle, Vector3 } from 'three'
+import { assertTriangleAreas } from '../support/house-mesh.js'
+import { Ray, Vector3 } from 'three'
 import { TILE } from '../src/geo.js'
 import { Batch } from '../src/tiles.js'
 import { draw } from '../src/house-2096911.js'
@@ -39,10 +40,7 @@ const near = (a, b) => assert.ok(Math.abs(a - b) < 0.004, `${a} not near ${b}`)
 test('Holy Cross: finite nondegenerate packed mesh inside the study budget', () => {
   assert.ok(index.length > 0 && index.length <= 3 * 12000)
   assert.ok(position.every(Number.isFinite))
-  for (let i = 0; i < index.length; i += 3) {
-    const tri = new Triangle(points[index[i]], points[index[i + 1]], points[index[i + 2]])
-    assert.ok(tri.getArea() > 1e-9)
-  }
+  assertTriangleAreas(points, index, 1e-9)
 })
 
 test('Soundview: concave edge of the high roof, curved low nave and cross', () => {

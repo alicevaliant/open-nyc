@@ -1,6 +1,7 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const grade = -0.9
 const masonry = 0x8c7767, stone = 0xb6a394, trim = 0xddd2bd, shadow = 0x574c48
@@ -22,10 +23,6 @@ function bar({ face }, x, y, u, v, z, halfWidth, color) {
   face([[x + a, y + b, z], [u + a, v + b, z], [u - a, v - b, z], [x - a, y - b, z]], color)
 }
 
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // Preserve the slight skew of the nave behind the porch. The ridge tracks
 // the centre of the long side walls rather than the shorter porch edge.

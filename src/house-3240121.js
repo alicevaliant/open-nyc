@@ -1,4 +1,5 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 
 // Along the veranda, from the shed at the East 36th Street end. Laser
@@ -8,10 +9,6 @@ const center = [[0, 5.45], [4.07, 9.25], [6, 9.97], [8.25, 9.02], [13.35, 5.09]]
 const west = [[0.85, 4.55], [5.15, 7.88], [9.5, 4.51]]
 const paint = 0xf6f2e9, wall = 0xe8e6db, seam = 0xc8c6bd, shade = 0xc2beb4
 const roof = 0x675e5a, edge = 0x524b48, stone = 0x75645a, green = 0x263632
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function boards(f, l, r, low, high) {
   panel(f, l, low, r, high, 0, wall)

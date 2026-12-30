@@ -1,15 +1,12 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // 325 Riverside Drive. The long side on 105th has five internal pairs of
 // windows; the shorter, sunlit return facing Riverside has only two.
 const brick = 0xa96d50, joint = 0x754839, trim = 0xe0c7a4, buff = 0xc1a48a
 const glass = 0x48576a, dark = 0x302933, reveal = 0x624034
-
-function panel({ face }, l, b, r, t, z, color, kind = 0) {
-  face([[l, b, z], [r, b, z], [r, t, z], [l, t, z]], color, kind)
-}
 
 function light(f, l, b, r, t, level) {
   const { face, box } = f, z = level === 13 ? -0.26 : -0.178

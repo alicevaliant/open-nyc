@@ -1,4 +1,5 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const slate = 0x404246, lead = 0x3d4041, pale = 0xf1ebdd, cream = 0xd9d5c6
 const brick = 0x925c43, mortar = 0xb19c83, shadow = 0x483c31, glass = 0x31414c
@@ -51,10 +52,6 @@ function roof({ face, box }) {
   box(0.55, 3.17, -31.27, 16.41, 3.81, -30.96, mortar)
   box(0.57, 3.16, -23.68, 9.8, 3.32, -21.75, mortar)
   box(14.86, 3.15, -23.71, 16.39, 4.01, -23.36, mortar)
-}
-
-function panel({ face }, l, b, r, t, z, c, kind = 0) {
-  face([[l, b, z], [r, b, z], [r, t, z], [l, t, z]], c, kind)
 }
 
 // Window dimensions are outside the painted casing. The dormers carry

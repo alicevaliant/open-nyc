@@ -1,4 +1,5 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 
 // x follows the chord of the three mapped bow faces, d increases into the lot.
@@ -32,10 +33,6 @@ function shell({ face, box, length: w }, ring, { brow, rim, strip, cap }) {
 
 const wall = 0x846357, slate = 0x807a76, stone = 0xddd5c4, pale = 0xf4ecdc,
   plinth = 0xb9ad9e, joint = 0x988a7a, iron = 0x292830, dark = 0x49434a, pane = 0x544f4e
-
-function panel({ face }, l, b, r, t, z, color, kind = 0) {
-  face([[l, b, z], [r, b, z], [r, t, z], [l, t, z]], color, kind)
-}
 
 function arcade(f) {
   const { face, box, length } = f

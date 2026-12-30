@@ -1,15 +1,12 @@
 import { TILE } from './geo.js'
 import { lettering } from './lettering.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { wallPlan } from './facades.js'
 
 const unit = TILE / 4096, grade = -0.68
 const bronze = 0x393634, reveal = 0x522728, concrete = 0xd5d1ca, seam = 0x867c74
 const bond = wallPlan(23.9, 6.5, 1, 23.9, 2, 1976, 'blank')
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // Work out from the corner along Tenth and West 205th respectively.
 function along(a, b, distance) {

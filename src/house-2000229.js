@@ -2,6 +2,7 @@ import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { lettering } from './lettering.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // 417 East 136th, as painted in the two April 2021 views.
 const pink = 0xe3a9a3,
@@ -36,10 +37,6 @@ const fans = [
   bay(2.53, 8.635, 8.635, 0.422, -0.13, 0.422),
   ...axes.map((x) => bay(x, 12.1, 12.1, 0.417, -0.072, 0.417)),
 ]
-
-function panel({ face }, l, y, b, h, z, color, kind = 0) {
-  face([[l, y, z], [b, y, z], [b, h, z], [l, h, z]], color, kind)
-}
 
 function edge({ face }, a, b, back, z, color, light = 0.65) {
   face([[...a, back], [...b, back], [...b, z], [...a, z]], color, 0, light)

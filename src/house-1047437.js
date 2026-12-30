@@ -2,6 +2,7 @@ import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { wallPlan } from './facades.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const stone = 0xe3d4b7, edge = 0xf8ebd0, reveal = 0xad997f, shadow = 0x95876e
 const iron = 0x29272a, red = 0xa21620, ruby = 0xcb3032, brass = 0xd6ac64
@@ -49,10 +50,6 @@ function shell(m, f, { ring, fit }) {
   roof(back, fit.rear)
   f.box(3.3, 28.15, -13.1, 4, 29.69, -11.5, 0x877567, 5)
   f.box(5, 28.15, -13.9, 7.2, 28.95, -12.2, 0x8d8580, 5)
-}
-
-function panel({ face }, l, b, r, t, z, color, kind = 0) {
-  face([[l, b, z], [r, b, z], [r, t, z], [l, t, z]], color, kind)
 }
 
 function ribbon({ face }, path, z, width, color) {

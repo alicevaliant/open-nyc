@@ -1,21 +1,13 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { Ray, Triangle, Vector3 } from 'three'
-import { TILE } from '../src/geo.js'
-import { Batch } from '../src/tiles.js'
+import { packHouse, inwardPoints } from '../support/house-mesh.js'
+import { Ray, Vector3 } from 'three'
 import { draw } from '../src/house-1022577.js'
 import spec from '../surveys/1022577.json' with { type: 'json' }
 
-const mesh = new Batch()
-draw(mesh, spec)
-const { position, index, detail } = mesh.pack()
+const { position, index, detail } = packHouse(draw, spec)
 // Recover the study frame from packed city vertices. Positive z is into the lot.
-const [[a, b], [c, d]] = spec.ring, span = Math.hypot(c - a, d - b)
-const u = (c - a) / span, v = (d - b) / span, points = []
-for (let i = 0; i < position.length; i += 3) {
-  const x = position[i] - (a * TILE) / 4096, z = position[i + 2] - (b * TILE) / 4096
-  points.push(new Vector3(u * x + v * z, position[i + 1] + 0.68, v * x - u * z))
-}
+const points = inwardPoints(position, spec.ring)
 
 function probe(origin, direction) {
   const ray = new Ray(new Vector3(...origin), new Vector3(...direction))

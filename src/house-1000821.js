@@ -1,14 +1,11 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const grade = -0.68
 const shoulder = 48 - grade // Shared plane with the taller of the two retained setback rings.
 const metal = 0xa6a39d, shadow = 0x2b2a30, graphite = 0x47474b, nickel = 0xc9c7bd
-
-function panel({ face }, x, y, r, h, z, color, kind = 0) {
-  face([[x, y, z], [r, y, z], [r, h, z], [x, h, z]], color, kind)
-}
 
 // Both street walls use the same vertical controls. Count and end margins differ.
 function wall(f, { bays, margin }, { pitch, firstSill, crown }) {

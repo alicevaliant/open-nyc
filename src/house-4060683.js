@@ -1,5 +1,6 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { lettering } from './lettering.js'
 import { TILE } from './geo.js'
 
@@ -7,10 +8,6 @@ import { TILE } from './geo.js'
 const brick = 0xb46c49, roof = 0x544841, frame = 0x9fb79f, seam = 0xccd4be
 const stone = 0xd1bfa7, wine = 0x74272a, metal = 0x383334, dark = 0x231f21
 const center = 10.46
-
-function panel({ face }, x, y, r, h, z, color, kind = 0) {
-  face([[x, y, z], [r, y, z], [r, h, z], [x, h, z]], color, kind)
-}
 
 function stairs({ box, face }) {
   // The tile underneath the measured forecourt is at −2; ease the visible

@@ -1,5 +1,6 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 
 const brick = 0xcbbeb0, mortar = 0xb2a597, cap = 0xe1d7bf, concrete = 0xb0a99a
@@ -13,10 +14,6 @@ const west = [
   [0.57, 17.28, 4.52, 18.48], [2.02, 19.73, 4.56, 20.86],
   [0.4, 21.92, 2.11, 23.1], [3.62, 21.72, 4.41, 23.04],
 ]
-
-function panel(f, l, y, r, h, z, c, kind = 0) {
-  f.face([[l,y,z], [r,y,z], [r,h,z], [l,h,z]], c, kind)
-}
 
 // Full void between the abutment and pier, including a curved soffit.
 function bridge(f) {

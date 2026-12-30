@@ -1,13 +1,10 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0xaf654b, light = 0xc47957, shadow = 0x773e33, brown = 0x834a3c,
   cornice = 0xefe1c4, metal = 0x95a2a6, slate = 0x717677, frame = 0x393634,
   lead = 0x9b9e97, timber = 0x522b20, gold = 0xd8af68
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function shell({ face, box, length: w }, { planes, vents }) {
   // The two scan planes meet slightly to the right of center toward the back.

@@ -1,13 +1,10 @@
 import { lettering } from './lettering.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0x9e6250, clay = 0x865346, stone = 0xd5ccbb, joint = 0xb4ab9d,
   dark = 0x3a3737, bronze = 0xc69955, gold = 0xe7c074, glass = 0x64788c,
   gray = 0x8a8380, iron = 0x4c4241
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function mass(f, fit) {
   const { face, box, length: w } = f

@@ -1,12 +1,9 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // Gardiner-Tyler House. The street elevation is the narrow end, not the portico.
 const white = 0xf0ede3, joint = 0xbfc6bd, band = 0x234737, dark = 0x162c24
 const cloth = 0x13604b, slate = 0x616a66, stone = 0xa99e88
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function awning({ face }, l, r, h, drop) {
   const point = (x, t) => [x, h - drop * t, 0.102 + 0.77 * t * (0.63 + 0.37 * t)]

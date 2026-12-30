@@ -1,12 +1,9 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // West 47th Street screen, seen obliquely from the west. No sign faces or lettering.
 const brick = 0xddd4bf, stone = 0xeae0ce, trim = 0xf3ebda, sill = 0xb6aa95, shadow = 0x73695e
 const steel = 0x514f4b, iron = 0x333333, bronze = 0x9f8969, brass = 0xd1b78e, dark = 0x262728
-
-function panel(f, x, y, r, h, z, color, kind = 0) {
-  f.face([[x, y, z], [r, y, z], [r, h, z], [x, h, z]], color, kind)
-}
 
 function shell(f) {
   const { face, box, length: w } = f

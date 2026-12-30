@@ -1,13 +1,10 @@
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0xa47b61, bond = 0x916952, stone = 0xd4b795, shade = 0x855c48
 const trim = 0xe6d1b5, roof = 0x594f4b, iron = 0x352f2c, glass = 0x637484
 const tile = 0x95563c, plinth = 0x493b37
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // Preserve the small taper at the back of the map lot. The hipped western
 // roof is a section through the central strip; the two ends fall away.

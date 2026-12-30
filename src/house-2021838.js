@@ -1,12 +1,9 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { lettering } from './lettering.js'
 
 const stone = 0xd7d1c5, reveal = 0xaaa396, metal = 0x554e4a, seam = 0x383435
 const rail = 0x4c4541, silver = 0xbab7af, pane = 0x273134
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // d is positive into the building, normal to the long left street wall.
 // The lower central strip starts behind the open entrance court.

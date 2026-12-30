@@ -1,17 +1,16 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { packHouse, assertTriangleAreas } from '../support/house-mesh.js'
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
-import { Ray, Triangle, Vector3 } from 'three'
-import { Batch, decode, features } from '../src/tiles.js'
+import { Ray, Vector3 } from 'three'
+import { decode, features } from '../src/tiles.js'
 import { TILE } from '../src/geo.js'
 import { studiesFor } from '../src/study.js'
 import { draw } from '../src/house-1047012.js'
 import spec from '../surveys/1047012.json' with { type: 'json' }
 
-const batch = new Batch()
-draw(batch, spec)
-const { position, detail, index } = batch.pack()
+const { position, detail, index } = packHouse(draw, spec)
 const vertices = []
 // From the decoded front seam, metres to street right, up and inward.
 for (let i = 0; i < position.length; i += 3) {
@@ -64,10 +63,7 @@ test('the exact tile ring selects the mesh, not the rest of the shared feature',
 test('packed study triangles stay finite, non-degenerate and within budget', () => {
   assert.ok(index.length < 12000 * 3, `${index.length / 3} triangles`)
   assert.ok(position.every(Number.isFinite) && detail.every(Number.isFinite))
-  for (let i = 0; i < index.length; i += 3) {
-    const triangle = new Triangle(vertices[index[i]], vertices[index[i + 1]], vertices[index[i + 2]])
-    assert.ok(triangle.getArea() > 1e-9, `triangle ${i / 3}`)
-  }
+  assertTriangleAreas(vertices, index, 1e-9, 'triangle')
 })
 
 test('three first-floor arches and three superposed ranks of recessed lights', () => {

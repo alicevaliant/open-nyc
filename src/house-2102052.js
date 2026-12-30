@@ -1,13 +1,10 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 
 const stone = 0x998774, buff = 0xb29e89, cap = 0xe2d1af, bronze = 0x393536
 const glass = 0x37464c, screen = 0x79908a, roof = 0x746e68
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // Cut down the rear arc behind the long upper deck, retaining the mapped facets.
 function shell(f, outline) {

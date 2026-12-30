@@ -1,4 +1,5 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 
 // Feed the measured slope through the two skew party lines. Only the low
@@ -34,9 +35,6 @@ function envelope({ face, box }, ring) {
 }
 
 const plaster = 0xe8e8e6, shade = 0xaaaeb5, iron = 0x24272c
-function panel({ face }, x, y, r, h, z, color, kind = 0) {
-  face([[x, y, z], [r, y, z], [r, h, z], [x, h, z]], color, kind)
-}
 
 function field(f, y, h, rows, casements) {
   const { face, box } = f

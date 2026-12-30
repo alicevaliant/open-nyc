@@ -1,13 +1,10 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { lettering } from './lettering.js'
 
 // Saratoga Library. The street edge turns twice on either side of the door.
 const brick = 0x834e3f, brown = 0x483332, frame = 0x584139, stone = 0xc7ad90
 const edge = 0xe0c9aa, base = 0x937b68, shadow = 0x382829, iron = 0x303131
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function sash(f, x, lit) {
   const { face, box } = f, l = x - 0.953, r = x + 0.953

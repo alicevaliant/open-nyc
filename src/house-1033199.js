@@ -1,4 +1,5 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const wall = 0xa89b8a, coping = 0xd8cdb9, pale = 0xc1b29b, stone = 0xb7a78f
 const deep = 0x725f50, pane = 0x253042, slate = 0x5b6265, iron = 0x393839
@@ -49,10 +50,6 @@ function side(f, x) {
     face: (q, ...args) => f.face(q.map(([t, y, z]) => [x - z, y, t]), ...args),
     box: (l, y, z, r, h, w, ...args) => f.box(x - w, y, l, x - z, h, r, ...args),
   }
-}
-
-function panel({ face }, l, y, r, h, z, c, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], c, kind)
 }
 
 // Two curves meet at the crown. Cut the inner return back to the glazing.

@@ -1,4 +1,5 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0xb9a688, buff = 0xcab899, cream = 0xe0d5c3, terra = 0x998267
 const bronze = 0x726250, iron = 0x433e3a, blue = 0x607483, gold = 0xbba47e
@@ -14,10 +15,6 @@ function court(f) {
       f.box(-t, y, l, -z, h, r, color)
     },
   }
-}
-
-function panel(f, x, y, r, h, z, color, kind = 0) {
-  f.face([[x, y, z], [r, y, z], [r, h, z], [x, h, z]], color, kind)
 }
 
 function light(f, x, y, z, w, h, divided = false) {

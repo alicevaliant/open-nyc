@@ -1,15 +1,12 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { lettering } from './lettering.js'
 
 const sand = 0xcab79b, rock = 0xb6a58e, pale = 0xe6d5b5, shade = 0x89725b
 const bronze = 0x547c71, frame = 0x56544a, iron = 0x292b2c, roof = 0x545a56
 const grade = -0.68
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l,y,z], [r,y,z], [r,h,z], [l,h,z]], color, kind)
-}
 
 // Turn the shafts and the short stone balusters about their vertical axes.
 function turned({ face }, x, z, rings, n) {

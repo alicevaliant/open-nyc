@@ -1,12 +1,9 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 
 const stone = 0xd8c3a8, shade = 0x9a8065, cream = 0xe6d5bd, iron = 0x24252c
 const glass = 0x506075
-
-function panel({ face }, l, y, r, h, d, color, kind = 0) {
-  face([[l, y, d], [r, y, d], [r, h, d], [l, h, d]], color, kind)
-}
 
 // Carry each recessed joint horizontally to the next arch or corner.
 function course(f, l, r, y, h) {

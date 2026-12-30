@@ -1,6 +1,7 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { lettering } from './lettering.js'
 
 function roof(f, ring) {
@@ -39,10 +40,6 @@ const brick = 0x994e3d, joint = 0xc38d72, stone = 0xd3bea1, cap = 0xe2d4bc
 const green = 0x184137, iron = 0x373330, dark = 0x422f2c
 const centre = 15.87
 const bays = [3.17, 7.04, 10.94, 20.91, 24.72, 28.6]
-
-function panel({ face }, l, b, r, t, z, color, kind = 0) {
-  face([[l, b, z], [r, b, z], [r, t, z], [l, t, z]], color, kind)
-}
 
 function wall(f, l, b, r, t) {
   panel(f, l, b, r, t, 0, brick)

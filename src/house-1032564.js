@@ -1,12 +1,9 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const block = 0xbcb5a5, pale = 0xe7d2ac, sand = 0xccac83, stone = 0xb49270
 const granite = 0x868485, shadow = 0x5d4c42, iron = 0x272630, glass = 0x385370
 const timber = 0x8d5e44, dark = 0x533327
-
-function panel({ face }, l, y, r, t, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, t, z], [l, t, z]], color, kind)
-}
 
 // Thin planar strips for leadwork and the shallow incised stone patterns.
 function line({ face }, x, y, u, v, z, width, color) {

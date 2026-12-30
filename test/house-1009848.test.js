@@ -1,8 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { assertTriangleAreas } from '../support/house-mesh.js'
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
-import { Matrix3, Ray, Triangle, Vector3 } from 'three'
+import { Matrix3, Ray, Vector3 } from 'three'
 import { TILE } from '../src/geo.js'
 import { Batch, decode, features } from '../src/tiles.js'
 import { draw } from '../src/house-1009848.js'
@@ -153,8 +154,5 @@ test('compact, nondegenerate mesh; low rail and planting clear the sidewalk path
     assert.ok(x > -0.39 && x < 6.76 && y > -0.66 && y < 12.77 && z > -1.06 && z < 7.74)
     if (z < -0.39) assert.ok(x > 0.3 && x < 4.5 && y < 1.65)
   }
-  for (let i = 0; i < index.length; i += 3) {
-    const tri = new Triangle(points[index[i]], points[index[i+1]], points[index[i+2]])
-    assert.ok(tri.getArea() > 1e-9)
-  }
+  assertTriangleAreas(points, index, 1e-9)
 })

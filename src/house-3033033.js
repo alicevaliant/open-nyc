@@ -1,5 +1,6 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { wallPlan } from './facades.js'
 
 // 770 Eastern Parkway, from the service road. Distances run west (right)
@@ -20,10 +21,6 @@ function facade(m, ring) {
     if (kind === bond) loop.forEach(([x, , z], i) => { m.detail[first + 3 * i] = (x + z) / 2.4 })
   }
   return frame
-}
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
 }
 
 function mass(f, plan, height, color, base = -0.52) {

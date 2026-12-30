@@ -1,4 +1,5 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // Distances along West 112th from the east end. The low rear deck, not
 // the tall classroom block, reaches the back edge of the footprint.
@@ -37,10 +38,6 @@ function envelope({ face, length: w, box }, ring) {
 
 const wall = 0x9e6b61, brick = 0x784139, joint = 0x84534a
 const frame = 0x3b3535, sill = 0xbcaba1, navy = 0x263562
-
-function panel({ face }, l, b, r, h, z, color, kind = 0) {
-  face([[l, b, z], [r, b, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function opening(f, l, r, bottom, head, floor, entry) {
   const { box, face } = f

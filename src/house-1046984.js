@@ -1,14 +1,11 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // 1261 Madison Avenue. Both street faces use the same course heights.
 const stone = 0xd5c5ae, ashlar = 0xc8b69c, edge = 0xeee0c6, shadow = 0x917960
 const slate = 0x645e59, tile = 0x814b4a, iron = 0x29272b, reveal = 0x57473f
 const halfHeight = [1.29, 1.21, 1.12, 1.12, 1.03, 0.92, 0.83]
-
-function panel(f, l, b, r, t, z, color, kind = 0) {
-  f.face([[l,b,z], [r,b,z], [r,t,z], [l,t,z]], color, kind)
-}
 
 // Segmental head above a rectangular recess, also used for curved dormer caps.
 function head(f, x, w, y, rise, z, glass) {

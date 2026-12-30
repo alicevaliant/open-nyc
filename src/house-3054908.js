@@ -1,13 +1,10 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // St. Mary's, Classon Avenue. Local x north, z toward Classon.
 const rose = 0x86645b, ash = 0x9a7669, pale = 0xb6947f, dark = 0x513e3c
 const slate = 0x60443e, lead = 0x46444c, copper = 0x72b2a9, iron = 0x25232c
 const pane = 0x33404e
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l,y,z],[r,y,z],[r,h,z],[l,h,z]], color, kind)
-}
 
 // Sparse larger blocks over a midtone mortar bed. Skip the opening rectangles.
 function courses(f, l, r, y, h, z, cuts) {

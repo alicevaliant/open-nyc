@@ -1,4 +1,5 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 
 const grade = -0.68
@@ -45,10 +46,6 @@ function mass({ face, box, length }, ring) {
 
 const brick = 0xc8b199, stone = 0xdec9ac, ashlar = 0xd1bda6, trim = 0xf0dabb
 const bronze = 0x4f4a48, metal = 0x303239, shadow = 0x786459, head = 0x51463e
-
-function panel({ face }, l, y, r, t, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, t, z], [l, t, z]], color, kind)
-}
 
 // A dark reveal with real soffit and returns between the forward piers.
 function sash(f, l, r, y, top, n, lower) {

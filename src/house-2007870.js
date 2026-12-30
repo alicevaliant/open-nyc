@@ -1,11 +1,8 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0xcbb996, cream = 0xdfceac, joint = 0xbba889
 const iron = 0x1b1c23, coping = 0x423839, glass = 0x273038
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function masonry(f, l, y, r, h, z, color) {
   f.box(l, y, -0.32, r, h, z, color)

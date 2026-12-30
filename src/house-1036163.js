@@ -1,4 +1,5 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 import { lettering } from './lettering.js'
 
@@ -48,10 +49,6 @@ function shell({ face, box, length }, ring) {
   deck([21.55, e[1]], e, f, [21.55, f[1]], 10.38)
   deck([21.55, f[1]], f, g, back(21.55), 10.38)
   box(7.32, 11.75, -3.7, 7.36, 13.35, -2.11, 0x384651, 9.375)
-}
-
-function panel({ face }, x, y, r, h, z, color, kind = 0) {
-  face([[x, y, z], [r, y, z], [r, h, z], [x, h, z]], color, kind)
 }
 
 function curve({ face }, x, y, rad, rise, width, z, color, lo = 0, hi = Math.PI) {

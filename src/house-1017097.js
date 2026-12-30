@@ -1,12 +1,9 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 
 const limestone = 0xd7ccba, ashlar = 0xcabda7, shade = 0x887665, trim = 0xf1e3cb
 const bronze = 0x343333, green = 0x434a44, glass = 9.375
-
-function panel({ face }, l, y, r, h, d, color, kind = 0) {
-  face([[l, y, d], [r, y, d], [r, h, d], [l, h, d]], color, kind)
-}
 
 // Stone strips meet a recessed plane. The two arcade tiers share a head
 // profile but only the attic has the opaque bronze spandrel across it.

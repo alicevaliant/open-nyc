@@ -1,14 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { Ray, Vector3, Triangle } from 'three'
-import { Batch } from '../src/tiles.js'
+import { packHouse, assertTriangleAreas } from '../support/house-mesh.js'
+import { Ray, Vector3 } from 'three'
 import { TILE } from '../src/geo.js'
 import { draw } from '../src/house-4168474.js'
 import spec from '../surveys/4168474.json' with { type: 'json' }
 
-const batch = new Batch()
-draw(batch, spec)
-const { position, index, detail } = batch.pack()
+const { position, index, detail } = packHouse(draw, spec)
 const points = []
 const dx = 18, dz = 31, length = Math.hypot(dx, dz)
 for (let i = 0; i < position.length; i += 3) {
@@ -72,8 +70,5 @@ test('both street approaches stay clear and all triangles have positive area', (
     assert.ok(y > -1.36 && y < 13.06 && x > -4.71 && x < 19.46 && z > -10.05 && z < 19.56)
     if (x < -3 || z < -2.48 || x > 16.5 || z > 16.32) assert.ok(y < -1.3)
   }
-  for (let i = 0; i < index.length; i += 3) {
-    const tri = new Triangle(points[index[i]], points[index[i + 1]], points[index[i + 2]])
-    assert.ok(tri.getArea() > 1e-9)
-  }
+  assertTriangleAreas(points, index, 1e-9)
 })

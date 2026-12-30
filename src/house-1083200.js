@@ -1,14 +1,11 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // Chapel of the Good Shepherd. Local x runs SW across the two porches;
 // negative z follows the ridge SE to the apse, not along Main Street.
 const brick = 0xa9553d, rub = 0x867064, stone = 0xa5836b, cut = 0xc19979
 const slate = 0x493a43, lead = 0x778888, trim = 0x604434, iron = 0x302d2d
 const flint = [0x554f4c, 0x776a60, 0x716766, 0x625e5b, 0x84756b]
-
-function panel(f, a, h, b, H, z, c, kind = 0) {
-  f.face([[a, h, z], [b, h, z], [b, H, z], [a, H, z]], c, kind)
-}
 
 // Pointed head from jambs to crown, with the two centres on the spring line.
 function head(f, x, y, r, rise, z, back, rim, color, interior) {

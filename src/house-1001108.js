@@ -2,13 +2,10 @@ import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { wallPlan } from './facades.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const grade = -0.68, stone = 0xc4b7a2, pale = 0xe3d6c1, ash = 0xa09282
 const shadow = 0x4e443d, iron = 0x25272c, joint = 0x71665b
-
-function panel({ face }, x, y, r, h, z, tint, kind = 0) {
-  face([[x, y, z], [r, y, z], [r, h, z], [x, h, z]], tint, kind)
-}
 
 // Round head with a dark soffit. Only the large ground arches have radial blocks.
 function arch(f, cx, foot, spring, radius, ground) {

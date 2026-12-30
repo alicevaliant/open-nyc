@@ -2,6 +2,7 @@ import { lettering } from './lettering.js'
 import { TILE } from './geo.js'
 import { wallPlan } from './facades.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const grade = -0.68,
   iron = 0x26252c,
@@ -9,10 +10,6 @@ const grade = -0.68,
   belt = 0xc1aca0,
   shadow = 0x69403b,
   unit = TILE / 4096
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // The shader supplies only the running bond (about 76 mm per course).
 // Split the brick at the real openings, including the low lights behind the rail.

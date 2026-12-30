@@ -1,5 +1,6 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 
 const brick = 0x9f5f50, dark = 0x784840, metal = 0x525556, roof = 0x797777
@@ -42,10 +43,6 @@ function shell(f, ring) {
   volume(f, [[10, -10.3], [38.4, -10.3], ...cap], 22.76, 0, 21.02)
   f.box(25.8, 22.74, -21.55, 31, 26.56, -13.2, metal)
   f.box(25.72, 26.46, -21.63, 31.08, 26.58, -13.12, roof)
-}
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
 }
 
 // Paired dark lights between the columns, narrower single lights elsewhere.

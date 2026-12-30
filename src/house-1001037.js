@@ -1,4 +1,5 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 import { wallPlan } from './facades.js'
 
@@ -31,10 +32,6 @@ function shell(batch, ring, roof) {
 const wall = 0xd6cfc0, tile = 0xe3bc54, pearl = 0xeae4d8, grout = 0xcbc1ae
 const metal = 0xa5a6a5, satin = 0xced0ce, black = 0x292633, bevel = 0x626168
 const glass = 0x475c68, smoked = 0x343f48
-
-function panel(f, l, b, r, t, z, color, kind = 0) {
-  f.face([[l, b, z], [r, b, z], [r, t, z], [l, t, z]], color, kind)
-}
 
 function courses(f, l, r, bottom, n, color, joint) {
   const pitch = 0.082

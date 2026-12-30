@@ -1,5 +1,6 @@
 import { lettering } from './lettering.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // Hubbard House, McDonald Avenue. Local x points north, +z toward the yard.
 const ivory = 0xeeeade, white = 0xfff9ee, shade = 0xb9b5a8, seam = 0x928a7b
@@ -22,10 +23,6 @@ function offset(f, distance) {
     }
   }
   return { face, box }
-}
-
-function panel({ face }, l, b, r, h, z, color, kind = 0) {
-  face([[l, b, z], [r, b, z], [r, h, z], [l, h, z]], color, kind)
 }
 
 function roofs({ face }, { high, low }) {

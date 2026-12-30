@@ -1,14 +1,11 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // 130 West 30th Street. The right-hand portal and the eight close-set
 // windows are on the long uninterrupted plane below the first setback.
 const brick = 0xbaa183, light = 0xd9bf99, umber = 0x886944, shadow = 0x665341
 const stone = 0xe8dfcc, deep = 0x968875, relief = 0xc6a982, cream = 0xf0dfbd
 const iron = 0x292e32, pane = 0x627585, bronze = 0x9c713d, brass = 0xd0a55d
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function reveal(f, l, y, r, h, depth, z, color) {
   const ring = d => [[l, y, d], [r, y, d], [r, h, d], [l, h, d]]

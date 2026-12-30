@@ -1,6 +1,7 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // Local plan: x along the frontage, d positive into the lot.
 function footprint(ring) {
@@ -40,10 +41,6 @@ function roof(f, p, fit) {
   mass(f, [[-5.9, 3.72], [8.93, 3.72], [9.09, 9.56], [-4.12, 9.56],
     [-4.12, 7.0], [-5.9, 7.0]], frontRoof, highRoof, brick)
   mass(f, [p[18], p[19], p[20], p[21]], frontRoof, fit.headRoof, brick)
-}
-
-function panel({ face }, l, b, r, t, z, color, kind = 0) {
-  face([[l, b, z], [r, b, z], [r, t, z], [l, t, z]], color, kind)
 }
 
 function pierced(f, h, openings, color) {

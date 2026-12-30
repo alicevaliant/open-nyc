@@ -1,5 +1,6 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { lettering } from './lettering.js'
 import { TILE } from './geo.js'
 
@@ -7,10 +8,6 @@ import { TILE } from './geo.js'
 const buff = 0xb5a58d, limestone = 0xc9b59a, pale = 0xe3cfab, shade = 0x816956
 const iron = 0x262528, bronze = 0x554334, gilt = 0xad793a, glass = 0x49606a
 const axes = [12.65, 20.05, 27.45, 34.85, 42.25]
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function circle(f, x, y, r, z) {
   const p = (i, radius) => [x + radius * Math.cos(i * Math.PI / 12),

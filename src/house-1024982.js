@@ -1,6 +1,7 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { wallPlan } from './facades.js'
 
 const grade = -0.68, unit = TILE / 4096
@@ -13,10 +14,6 @@ function base(m, a, b, width) {
   const { code, left, bays } = wallPlan(span, 58, 1, width, 13, 1929, undefined, 'retail')
   const pt = ([x, z], y, u) => m.vertex(x * unit, y, z * unit, 0x978b7b, 0.72, code, u)
   m.quad(pt(b, -2, left), pt(a, -2, left + bays), pt(a, 5.1 + grade, left + bays), pt(b, 5.1 + grade, left))
-}
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
 }
 
 function light(f, l, y, r, h, count) {

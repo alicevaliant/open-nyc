@@ -1,14 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { Ray, Triangle, Vector3 } from 'three'
-import { Batch } from '../src/tiles.js'
+import { packHouse, assertTriangleAreas } from '../support/house-mesh.js'
+import { Ray, Vector3 } from 'three'
 import { TILE } from '../src/geo.js'
 import { draw } from '../src/house-4043494.js'
 import spec from '../surveys/4043494.json' with { type: 'json' }
 
-const mesh = new Batch()
-draw(mesh, spec)
-const { position, index, detail } = mesh.pack()
+const { position, index, detail } = packHouse(draw, spec)
 const points = []
 // Independent frame at the 107th Street bay; z increases toward the rear.
 for (let i = 0; i < position.length; i += 3) {
@@ -84,8 +82,5 @@ test('packed triangles remain nondegenerate and clear the street and detached re
     }
     if (z < -0.03) assert.ok(y > 2.9)
   }
-  for (let i = 0; i < index.length; i += 3) {
-    const t = new Triangle(points[index[i]], points[index[i + 1]], points[index[i + 2]])
-    assert.ok(t.getArea() > 1e-9)
-  }
+  assertTriangleAreas(points, index, 1e-9)
 })

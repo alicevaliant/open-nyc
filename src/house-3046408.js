@@ -1,13 +1,10 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { lettering } from './lettering.js'
 
 const brick = 0xaa5e4b, rust = 0x884437, stone = 0xd6c4ac, worn = 0xb29c84,
   light = 0xe4d7c5, sash = 0x414955, glass = 0x798688, bronze = 0x352f2b,
   iron = 0x25242a, dark = 0x504339, slate = 0x96938b
-
-function panel({ face }, x, y, r, h, z, color, kind = 0) {
-  face([[x, y, z], [r, y, z], [r, h, z], [x, h, z]], color, kind)
-}
 
 // A white reveal around the dark metal inner frame. Each sash has
 // its own lip; the broad lights have a heavier centre stile.

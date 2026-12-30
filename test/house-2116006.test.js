@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { BufferGeometry, BufferAttribute, Ray, Triangle, Vector3 } from 'three'
+import { assertTriangleAreas } from '../support/house-mesh.js'
+import { BufferGeometry, BufferAttribute, Ray, Vector3 } from 'three'
 import { existsSync, readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
 import { classifyRings } from '@mapbox/vector-tile'
@@ -60,10 +61,7 @@ test('Bronx Library Center: only the exact street polygon selects the illustrate
   }
   assert.equal(matches, 1)
   assert.ok(index.length / 3 <= 12000)
-  for (let i = 0; i < index.length; i += 3) {
-    const t = new Triangle(points[index[i]], points[index[i + 1]], points[index[i + 2]])
-    assert.ok(t.getArea() > 1e-8)
-  }
+  assertTriangleAreas(points, index, 1e-8)
 })
 
 test('Only the clipped copy in the eastern tile is silent in Illustrated', () => {

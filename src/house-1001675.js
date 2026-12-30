@@ -1,13 +1,10 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { lettering } from './lettering.js'
 
 const brick = 0x955848, pale = 0xe4d8c1, stone = 0xcdbca4, sand = 0xad9982
 const reveal = 0x887561, black = 0x302c2a, glass = 0x404243, roof = 0x838685
 const wood = 0x784334, inset = 0x522e24
-
-function panel({ face }, l, b, r, t, z, color, kind = 0) {
-  face([[l,b,z], [r,b,z], [r,t,z], [l,t,z]], color, kind)
-}
 
 function roundel({ face }, x, y, z, r, color, ring, scale = 1) {
   const point = (i, size) => [x + size * Math.cos(i * Math.PI / 10) * scale,

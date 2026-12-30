@@ -1,14 +1,12 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { packHouse } from '../support/house-mesh.js'
 import { Ray, Vector3 } from 'three'
 import { TILE } from '../src/geo.js'
-import { Batch } from '../src/tiles.js'
 import { draw } from '../src/house-1000859.js'
 import spec from '../surveys/1000859.json' with { type: 'json' }
 
-const batch = new Batch()
-draw(batch, spec)
-const { index, position, detail } = batch.pack()
+const { index, position, detail } = packHouse(draw, spec)
 function probe(edge) {
   const [a, b] = spec.ring.slice(edge, edge + 2)
   const dx = b[0] - a[0], dz = b[1] - a[1], span = Math.hypot(dx, dz)

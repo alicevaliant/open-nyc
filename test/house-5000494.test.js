@@ -1,9 +1,10 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { packHouse, assertTriangleAreas, depthHit } from '../support/house-mesh.js'
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
-import { Ray, Triangle, Vector3 } from 'three'
-import { Batch, decode, features } from '../src/tiles.js'
+import { Vector3 } from 'three'
+import { decode, features } from '../src/tiles.js'
 import { TILE } from '../src/geo.js'
 import { draw } from '../src/house-5000494.js'
 import spec from '../surveys/5000494.json' with { type: 'json' }
@@ -26,9 +27,7 @@ test('327 Westervelt is the projecting 13-edge part, not the whole 14 m map feat
   assert.equal(matches.length, 1)
 })
 
-const batch = new Batch()
-draw(batch, spec)
-const { position, index, detail } = batch.pack()
+const { position, index, detail } = packHouse(draw, spec)
 const points = []
 // Transform back to x along Westervelt, y above sidewalk, z east (inland).
 for (let i = 0; i < position.length; i += 3) {
@@ -37,16 +36,7 @@ for (let i = 0; i < position.length; i += 3) {
   points.push(new Vector3((6 * x + 25 * z) / n, position[i + 1] + 0.68, (25 * x - 6 * z) / n))
 }
 function hit(x, y, d, dx = 0, dy = 0, dd = 1) {
-  const ray = new Ray(new Vector3(x, y, d), new Vector3(dx, dy, dd))
-  const p = new Vector3()
-  let best
-  for (let i = 0; i < index.length; i += 3) {
-    const a = index[i], b = index[i + 1], c = index[i + 2]
-    if (!ray.intersectTriangle(points[a], points[b], points[c], false, p)) continue
-    const distance = ray.origin.distanceTo(p)
-    if (!best || best.distance > distance) best = { y: p.y, d: p.z, kind: detail[3 * a + 2], distance }
-  }
-  return best
+  return depthHit(points, index, detail, [x, y, d], [dx, dy, dd])
 }
 function near(value, expected, epsilon = 0.005) {
   assert.ok(Math.abs(value - expected) < epsilon, `${value} vs ${expected}`)
@@ -111,8 +101,5 @@ test('bounded yard and roof relief, no collapsed triangles after city-scale pack
     assert.ok(x > -0.15 && x < 10.54 && z > -4.48 && z < 12.99 && y > -0.49 && y < 12.29)
     if (z < -2.3) assert.ok(y < 1.42 && x > 0.06 && x < 8.8)
   }
-  for (let i = 0; i < index.length; i += 3) {
-    const tri = new Triangle(points[index[i]], points[index[i + 1]], points[index[i + 2]])
-    assert.ok(tri.getArea() > 1e-9, `triangle ${i / 3}`)
-  }
+  assertTriangleAreas(points, index, 1e-9, 'triangle')
 })

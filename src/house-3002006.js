@@ -1,14 +1,11 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { lettering } from './lettering.js'
 
 // Pierrepont and Clinton. Wall coordinates run left to right on each street.
 const brick = 0xa95642, clay = 0xd48464, red = 0x8a392d, oxide = 0x783d34
 const dark = 0x3e302e, bronze = 0x685044, glass = 0x546475, blue = 0x748898
 const green = 0x49554a, gold = 0xd0ae76, roof = 0x525567
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function diamond(f, x, y, w, h, z, color) {
   f.face([[x - w, y, z], [x, y - h, z], [x + w, y, z], [x, y + h, z]], color)

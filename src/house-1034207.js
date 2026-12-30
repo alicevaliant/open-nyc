@@ -1,5 +1,6 @@
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // Only the ground part. The map supplies the upper steps and the west wing.
 const stone = 0xc9c4b9, joint = 0xa9a398, sill = 0xdfdcd4, reveal = 0x827e78
@@ -11,10 +12,6 @@ const rows = [
   [17.942, 19.81, 1.48], [21.214, 23.04, 1.46], [24.486, 26.26, 1.46],
   [27.773, 29.55, 1.46], [30.937, 32.68, 1.46],
 ]
-
-function panel({ face }, l, b, r, t, z, color, kind = 0) {
-  face([[l, b, z], [r, b, z], [r, t, z], [l, t, z]], color, kind)
-}
 
 // Three narrow pivoted leaves read edge-on against the dark rooms in 2008.
 function pivot({ face }, x, y, h, a) {

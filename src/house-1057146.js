@@ -1,6 +1,7 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // 285 Riverside Drive. Positive local z is out toward the drive.
 const brick = 0xb39269, light = 0xc6aa82, stone = 0xd8c9ad, shade = 0x948068
@@ -10,10 +11,6 @@ const bays = [
   [2.25, 2.22], [5.46, 0.82], [8.49, 2.22], [11.44, 0.78], [13.98, 1.36],
   [16.9, 0.87], [20, 1.36], [22.43, 0.78], [25.45, 2.22], [29.71, 2.22],
 ]
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l,y,z],[r,y,z],[r,h,z],[l,h,z]],color,kind)
-}
 
 function windowBay(f, x, w, y, h, i) {
   const a = x-w/2, b = x+w/2

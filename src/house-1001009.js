@@ -1,4 +1,5 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 
 const body = 0xd3b595, terra = 0x9b6451, brick = 0x955f4b, trim = 0xe2bc8e
@@ -29,10 +30,6 @@ function shell({ face, box, length: w }, ring, levels) {
   box(3, core, -27.85, 5.13, cap, -25.16, copper)
   box(3.26, roof, -38.64, 14.06, back, -30.5, body)
   box(0.86, roof, -35.74, 3.26, upper, -32, brick)
-}
-
-function panel(f, l, y, r, h, d, c, kind = 0) {
-  f.face([[l, y, d], [r, y, d], [r, h, d], [l, h, d]], c, kind)
 }
 
 function window(f, x, y, w, h, d) {

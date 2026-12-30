@@ -1,15 +1,12 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const grade = -0.68
 const stone = 0xddcdb8, lip = 0xeee0c9, recess = 0x816556, umber = 0x8d6357
 const mortar = 0xb9a493, glass = 0x384053, frame = 0x514246, copper = 0x6e8985
 const iron = 0x433b40, bronze = 0xa28152
-
-function panel({ face }, l, b, r, h, z, color, kind = 0) {
-  face([[l, b, z], [r, b, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function strip({ face }, x, y, u, v, width, z, color) {
   const scale = width / (2 * Math.hypot(u - x, v - y))

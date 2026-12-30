@@ -1,4 +1,5 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // 336 Third Street: x runs NE along the long wall. Leave the lower wing and
 // both chimney polygons in the tile, including their original heights.
@@ -6,10 +7,6 @@ const mortar = 0xc5b9a9, timber = 0x544740, ash = 0x7c7369, ivory = 0xe1dac8
 const stone = [0x86776c, 0x907e72, 0xaa9889, 0x776e68, 0x988575, 0x756159, 0xaa897c]
 const red = 0x9d5244, roof = 0xab584b, edge = 0x82473f
 const bays = [2.02, 5.4, 8.88]
-
-function panel(f, l, b, r, t, z, color, kind = 0) {
-  f.face([[l, b, z], [r, b, z], [r, t, z], [l, t, z]], color, kind)
-}
 
 // Broken courses suggest the rubble's scale and color, not individual stones.
 function wall(f, l, b, r, t) {

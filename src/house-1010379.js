@@ -1,6 +1,7 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const grade = -0.68
 const granite = 0xafa7a1, sill = 0xcac0b5, seam = 0x302e35, rail = 0x433f45
@@ -30,10 +31,6 @@ function perimeter(ring) {
     }
   }
   return plan
-}
-
-function panel(f, a, y, b, h, z, c, kind = 0) {
-  f.face([[a, y, z], [b, y, z], [b, h, z], [a, h, z]], c, kind)
 }
 
 // A continuous section folded around the corner. The reflective glazing

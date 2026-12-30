@@ -1,13 +1,10 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { lettering } from './lettering.js'
 
 const stone = 0xc7b59b, cream = 0xf2dbaf, sand = 0xcbac85, bronze = 0x554837
 const iron = 0x283238, brick = 0x764d41, slate = 0x656569
 const front = 0.48, center = 3.515, spring = 4.53
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function roof({ face, length: w }) {
   // The long walls drift 52 cm right by the rear seam.

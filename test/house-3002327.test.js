@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { Ray, Triangle, Vector3 } from 'three'
+import { assertTriangleAreas } from '../support/house-mesh.js'
+import { Ray, Vector3 } from 'three'
 import { TILE } from '../src/geo.js'
 import { Batch } from '../src/tiles.js'
 import { draw } from '../src/house-3002327.js'
@@ -99,8 +100,5 @@ test('bounded packed triangles inside tapered party lines with only low work bey
     assert.ok(y >= -0.601 && y < 15.414 && z >= -2.426 && z < 14.025)
     if (z < -0.426) assert.ok(y < 2.55)
   }
-  for (let i = 0; i < index.length; i += 3) {
-    const tri = new Triangle(points[index[i]], points[index[i + 1]], points[index[i + 2]])
-    assert.ok(tri.getArea() > 1e-9)
-  }
+  assertTriangleAreas(points, index, 1e-9)
 })

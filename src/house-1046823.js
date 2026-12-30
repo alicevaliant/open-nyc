@@ -1,12 +1,9 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const rubble = 0x77645d, trim = 0xc8b69f, dark = 0x41383a, sill = 0xa49081
 const slate = 0x505566, iron = 0x403940, pane = 0x544754, door = 0x502b26
 const axis = 21.65
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l,y,z],[r,y,z],[r,h,z],[l,h,z]], color, kind)
-}
 
 // Locally x runs along the opening. Two curved halves meet at a point.
 function arch(f, x, y, spring, rise, width, back, depth, color, wall, lights) {

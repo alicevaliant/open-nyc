@@ -2,15 +2,12 @@ import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { wallPlan } from './facades.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const limestone = 0xe1d8c8, ashlar = 0xccc1b1, trim = 0xf6eddb, reveal = 0x897c71
 const steel = 0x3c4044, grade = -0.68
 // Keep absolute map elevations at both ends of the court and under roof parts.
 const crown = 77 - grade, podium = 17 - grade, bridge = 68 - grade
-
-function panel(f, l, y, r, h, z, c, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], c, kind)
-}
 
 // The centre opening on each pier is divided. Keep the recess visible from below.
 function sash(f, l, r, y, h, split, attic) {

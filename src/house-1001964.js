@@ -1,5 +1,6 @@
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { lettering } from './lettering.js'
 
 const red = 0xb65d4b, wine = 0x873a33, dark = 0x65312e, terra = 0xcc785d
@@ -7,10 +8,6 @@ const buff = 0xceb08a, stone = 0xe3c7a0, ochre = 0x927051
 const iron = 0x33353e, grey = 0x65656b, black = 0x242430
 const bays = [1.264, 3.341, 5.418]
 const stripes = [0.22, 2.302, 4.38, 6.461]
-
-function panel(f, l, b, r, t, z, color, kind = 0) {
-  f.face([[l, b, z], [r, b, z], [r, t, z], [l, t, z]], color, kind)
-}
 
 function cross(f, x, y) {
   panel(f, x - 0.101, y - 0.037, x + 0.101, y + 0.037, 0.013, stone)

@@ -1,14 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { packHouse } from '../support/house-mesh.js'
 import { Ray, Vector3 } from 'three'
 import { TILE } from '../src/geo.js'
-import { Batch } from '../src/tiles.js'
 import { draw } from '../src/house-1019942.js'
 import spec from '../surveys/1019942.json' with { type: 'json' }
 
-const batch = new Batch()
-draw(batch, spec)
-const { position, index, detail } = batch.pack()
+const { position, index, detail } = packHouse(draw, spec)
 const points = []
 for (let i = 0; i < position.length; i += 3) {
   const dx = position[i] - 4580 * TILE / 4096

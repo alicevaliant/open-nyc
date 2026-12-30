@@ -1,12 +1,9 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0x875449, stone = 0xd4c6ad, cream = 0xf3e6cd, joint = 0xb3a38e
 const slate = 0x59616a, dark = 0x333138, shade = 0x807469, blue = 0x364365
 const red = 0xb4282b, oxblood = 0x741923, bronze = 0x847048
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // d runs down West 93rd. Carry the two map tapers through the eaves and
 // keep the narrow low roof behind the south transept, not at nave height.

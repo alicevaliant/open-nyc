@@ -1,14 +1,11 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const cream = 0xe1d3bb, limestone = 0xd4c3a9, trim = 0xf1e3c9, shaded = 0x9d8d78
 const iron = 0x353535, timber = 0x563526, pane = 0x475968, bronze = 0x937753
 const axes = [4.1, 9.2, 14.15]
-
-function panel(f, l, b, r, h, z, color, kind = 0) {
-  f.face([[l, b, z], [r, b, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // Thin wrought details: ribbons parallel to the façade.
 function stroke(f, x, y, u, v, z, w, c = iron) {

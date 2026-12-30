@@ -1,4 +1,5 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // Howard Alley and the west return, seen above the Brooklyn Bridge truss.
 // Bay centres and widths in metres. The narrow lights flank the SW corner.
@@ -7,10 +8,6 @@ const south = [[3.91, 0.87], [7.48, 3.18], [12.28, 3.13], [17.25, 3.33],
 const west = [[2.91, 2.87], [7.58, 3.19], [12.46, 3.46], [17.21, 3.5],
   [22.31, 3.5], [27.23, 3.31], [31.01, 1.41]]
 const wall = 0xd3d6ce, trim = 0xe5e6de, stone = 0xb6bbba, sash = 0x453e39, glass = 0x445969
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function opening(f, l, r, y, arch) {
   const { face } = f, mid = (l + r) / 2, half = mid - l

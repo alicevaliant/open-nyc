@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { Ray, Triangle, Vector3 } from 'three'
+import { assertTriangleAreas, meshProbe } from '../support/house-mesh.js'
+import { Vector3 } from 'three'
 import { TILE } from '../src/geo.js'
 import { Batch } from '../src/tiles.js'
 import { draw } from '../src/house-1036163.js'
@@ -17,20 +18,7 @@ for (let i = 0; i < position.length; i += 3) {
   points.push(new Vector3(u * x + v * z, position[i + 1] + 0.68, v * x - u * z))
 }
 
-function probe(origin, direction) {
-  const ray = new Ray(new Vector3(...origin), new Vector3(...direction)), p = new Vector3()
-  let hit, distance = Infinity
-  for (let i = 0; i < index.length; i += 3) {
-    const a = index[i], b = index[i + 1], c = index[i + 2]
-    if (!ray.intersectTriangle(points[a], points[b], points[c], false, p)) continue
-    const t = ray.origin.distanceTo(p)
-    if (t < distance) {
-      hit = { x: p.x, y: p.y, z: p.z, kind: detail[a * 3 + 2] }
-      distance = t
-    }
-  }
-  return hit
-}
+const probe = meshProbe(points, index, detail)
 const front = (x, h) => probe([x, h, -3], [0, 0, 1])
 const top = (x, depth) => probe([x, 40, depth], [0, -1, 0])
 const close = (a, b) => assert.ok(Math.abs(a - b) < 0.003, `${a} vs ${b}`)
@@ -38,10 +26,7 @@ const close = (a, b) => assert.ok(Math.abs(a - b) < 0.003, `${a} vs ${b}`)
 test('Saint Agnes: finite mesh, no zero-area faces, within budget', () => {
   assert.ok(position.every(Number.isFinite) && detail.every(Number.isFinite))
   assert.ok(index.length / 3 < 12000)
-  for (let i = 0; i < index.length; i += 3) {
-    const tri = new Triangle(points[index[i]], points[index[i + 1]], points[index[i + 2]])
-    assert.ok(tri.getArea() > 1e-9, `triangle ${i / 3}`)
-  }
+  assertTriangleAreas(points, index, 1e-9, 'triangle')
 })
 
 test('Saint Agnes: pitched nave above unequal aisles and both end screens', () => {

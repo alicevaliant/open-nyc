@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { Ray, Triangle, Vector3 } from 'three'
+import { assertTriangleAreas, meshProbe } from '../support/house-mesh.js'
+import { Vector3 } from 'three'
 import { TILE } from '../src/geo.js'
 import { Batch } from '../src/tiles.js'
 import { draw } from '../src/house-1064455.js'
@@ -16,20 +17,7 @@ for (let i = 0; i < position.length; i += 3) {
   vertices.push(new Vector3(u * x + v * z, position[i + 1] + 0.68, v * x - u * z))
 }
 
-function probe(origin, dir) {
-  const ray = new Ray(new Vector3(...origin), new Vector3(...dir)), p = new Vector3()
-  let nearest = Infinity, result
-  for (let i = 0; i < index.length; i += 3) {
-    const a = index[i], b = index[i + 1], c = index[i + 2]
-    if (!ray.intersectTriangle(vertices[a], vertices[b], vertices[c], false, p)) continue
-    const d = p.distanceTo(ray.origin)
-    if (d < nearest) {
-      nearest = d
-      result = { h: p.y, depth: p.z, kind: detail[a * 3 + 2] }
-    }
-  }
-  return result
-}
+const probe = meshProbe(vertices, index, detail, (p, kind) => ({ h: p.y, depth: p.z, kind }))
 const front = (x, y) => probe([x, y, -4], [0, 0, 1])
 const top = (x, d) => probe([x, 42, d], [0, -1, 0])
 const near = (a, b) => assert.ok(Math.abs(a - b) < 0.002, `${a} should be near ${b}`)
@@ -79,8 +67,5 @@ test('Bennett roof: offset ridge, skew eaves and coping; no degenerate faces', (
   assert.equal(top(2, 22), undefined)
   assert.ok(index.length / 3 < 8500)
   for (const p of vertices) assert.ok(p.y >= -0.651 && p.y <= 14.231 && p.z >= -1.351)
-  for (let i = 0; i < index.length; i += 3) {
-    const t = new Triangle(vertices[index[i]], vertices[index[i + 1]], vertices[index[i + 2]])
-    assert.ok(t.getArea() > 1e-9, `degenerate triangle ${i / 3}`)
-  }
+  assertTriangleAreas(vertices, index, 1e-9, 'degenerate triangle')
 })

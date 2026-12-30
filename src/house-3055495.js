@@ -1,16 +1,13 @@
 import earcut from 'earcut'
 import { lettering } from './lettering.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 
 // Washington Avenue: the projecting sign wall is on the right, not in the
 // plane of either the entrance or the larger left wing. +z faces the street.
 const ink = 0x28272a, bronze = 0x494344, sand = 0xd1c4b2, joint = 0xcabcaa
 const buff = 0xe5d7c3, concrete = 0xbfb3a4, metal = 0x676563
-
-function panel({ face }, a, y, b, h, z, tint, kind = 0) {
-  face([[a, y, z], [b, y, z], [b, h, z], [a, h, z]], tint, kind)
-}
 
 function courses(f, l, r, z, top = 2.91) {
   panel(f, l, -1.4, r, top, z, joint)

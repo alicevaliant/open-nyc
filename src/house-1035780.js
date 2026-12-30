@@ -1,4 +1,5 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 
 const granite = 0x424146, dark = 0x28292e, lip = 0x545257, rail = 0x303034
@@ -11,10 +12,6 @@ const triples = [[15.97, 25.41], [30.81, 40.5], [46.03, 55.47], [61.38, 70.94],
   [76.09, 85.65], [91.44, 100.49], [105.78, 114.83]]
 const singles = [[11.82, 13.96], [27.17, 29.05], [42.26, 44.15], [56.75, 58.89],
   [72.45, 74.46], [87.54, 89.3], [102.38, 104.14], [116.59, 118.48]]
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // Shallow camber and clipped corners. Build the surround between the cut
 // and a rectangular outer seam so that the pane really sits behind the stone.

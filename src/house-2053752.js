@@ -1,6 +1,7 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { lettering } from './lettering.js'
 
 const buff = 0xd6b082, mortar = 0xad875e, jamb = 0xf3ddba, precast = 0xbca381
@@ -16,10 +17,6 @@ const bands = [
   [16.27, 6.35, 19.94, 7.84, 3, 3],
 ]
 const portal = [15.41, 1.1, 17.28, 4.04]
-
-function panel({ face }, l, y, r, h, z, c, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], c, kind)
-}
 
 function shell(f, ring) {
   const dx = ring[1][0] - ring[0][0], dz = ring[1][1] - ring[0][1]

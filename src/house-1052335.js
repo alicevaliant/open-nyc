@@ -1,4 +1,5 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // 117th Street faces the two towers. The same map feature also extends to
 // 118th Street; retain the lower wing and link rather than extending the nave.
@@ -22,10 +23,6 @@ function body(f, { planes, rear, link, wing }) {
 
 const wall = 0xb7a690, belt = 0xc8baaa, stone = 0xd8cbb9, shade = 0x877664
 const dark = 0x322e2a, wood = 0x5a3e30, pane = 0x425261, copper = 0x6b9987, slate = 0x494d50
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // A round head with a recessed face, stone archivolt and a dark return.
 function arch({ face }, x, y, r, z, t, depth, inside, rim, kind = 0, full = false) {

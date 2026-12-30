@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { Ray, Triangle, Vector3 } from 'three'
+import { assertTriangleAreas } from '../support/house-mesh.js'
+import { Ray, Vector3 } from 'three'
 import { Batch } from '../src/tiles.js'
 import { TILE } from '../src/geo.js'
 import { draw } from '../src/house-4113403.js'
@@ -37,10 +38,7 @@ const close = (actual, expected) => assert.ok(Math.abs(actual - expected) < 0.04
 
 test('Bowne House: bounded packed mesh without degenerate triangles', () => {
   assert.ok(index.length < 36000 && position.every(Number.isFinite) && detail.every(Number.isFinite))
-  for (let i = 0; i < index.length; i += 3) {
-    const tri = new Triangle(points[index[i]], points[index[i + 1]], points[index[i + 2]])
-    assert.ok(tri.getArea() > 1e-9)
-  }
+  assertTriangleAreas(points, index, 1e-9)
 })
 
 test('Bowne: the ridge is forward of centre; lower east gable and transverse shed', () => {

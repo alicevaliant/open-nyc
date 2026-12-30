@@ -1,12 +1,9 @@
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const limestone = 0xe6e3da, white = 0xf5f2ea, buff = 0xc8c5b9
 const shade = 0x766e63, sash = 0x302f30, glass = 0x151a20, slate = 0x5b6369
-
-function panel({ face }, x, y, r, h, z, color, kind = 0) {
-  face([[x, y, z], [r, y, z], [r, h, z], [x, h, z]], color, kind)
-}
 
 // Continuous strips sit behind the pilasters; no glass drawn on the piers.
 function elevation(f, fit, side, observed) {

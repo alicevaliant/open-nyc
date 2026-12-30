@@ -1,6 +1,7 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const grade = -0.68
 
@@ -11,10 +12,6 @@ function shell(m, ring, height, tint) {
     const { face, length: w } = rowFrame(m, ring[i], ring[(i + 1) % ring.length], grade)
     face([[0, -1.4, 0], [w, -1.4, 0], [w, height, 0], [0, height, 0]], tint, 0, 0.85)
   }
-}
-
-function panel({ face }, l, y, r, h, d, color, kind = 0) {
-  face([[l, y, d], [r, y, d], [r, h, d], [l, h, d]], color, kind)
 }
 
 const pier = 0xd6d2ca, metal = 0x51535a, gasket = 0x27282b

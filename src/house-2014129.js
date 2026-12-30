@@ -1,14 +1,11 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 
 const stone = 0x695d53, mortar = 0x99897a, trim = 0x936953, slate = 0x69717c
 const iron = 0x332f31, paint = 0xc65344, timber = 0xbdafa5
 const grade = -0.68
-
-function panel(f, l, y, r, t, z, color, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, t, z], [l, t, z]], color, kind)
-}
 
 // Gabled prism over a tapered patch. The nave breaks pitch above its aisles.
 function pitch(f, a, b, c, d, base, peak, nave = false) {

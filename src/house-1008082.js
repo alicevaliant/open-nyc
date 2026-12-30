@@ -1,4 +1,5 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { corniceBands } from './kit/cornice.js'
 import { wallPlan } from './facades.js'
 import { TILE } from './geo.js'
@@ -6,10 +7,6 @@ import { TILE } from './geo.js'
 const grade = -0.68, brick = 0xd38662, brown = 0x865141, stone = 0xc0a895
 const trim = 0xe2d5bf, ivory = 0xfff6de, iron = 0x25202b, slate = 0x435161
 const walnut = 0x433737, gold = 0xd5ae62
-
-function panel({ face }, a, y, b, h, z, color, kind = 0) {
-  face([[a, y, z], [b, y, z], [b, h, z], [a, h, z]], color, kind)
-}
 
 // Cut the apertures in a continuous bond. The basement changes to stone at the landing.
 function wall(m, [a, b], w, holes, cap) {

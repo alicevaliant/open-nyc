@@ -1,15 +1,12 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const concrete = 0xb5a89c, cap = 0xd2c6b6, rib = 0xc6b8aa, shade = 0x7a6b64
 const bronze = 0x544b47, dark = 0x343133, sky = 0x7c969e
 const deck = 36.39, top = 37.59, belt = 9.81
 const levels = [belt, 13.62, 17.43, 21.24, 25.05, 28.86, 32.67]
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // Both streets have a long, nearly equal run. The paired windows stop short
 // of the corner where the lights turn into a continuous ribbon instead.

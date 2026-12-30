@@ -1,14 +1,11 @@
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // The enclosed porch, pediment and two outer bays have different setbacks.
 // Heights include the rise from the Lefferts sidewalk to the house.
 const gold = 0xf2c34b, lap = 0xc38d42, white = 0xf8f0dc, ivory = 0xe2d8c2
 const iron = 0x292c2a, shadow = 0x98856c, slate = 0x726e63, stone = 0x918782
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // Clip each lap, including the narrow shadow line, at the casings.
 function boards(f, low, high, cuts, n) {

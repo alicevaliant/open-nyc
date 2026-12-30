@@ -1,5 +1,6 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 
 // 51 Market Street. x runs north from the left end of the cornice.
@@ -19,10 +20,6 @@ const openings = [
   [1.95, 2.31, 1.1, 4.58, 3.39],
   [4.43, 2.3, 1.14, 4.56, 3.35],
 ]
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function shell(f, ring) {
   const { face, length: w } = f

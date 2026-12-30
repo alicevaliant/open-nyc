@@ -1,12 +1,9 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 
 const brick = 0xb37d63, stone = 0xd4bfa1, trim = 0xc4a683, joint = 0x976e57
 const iron = 0x3c3330, glass = 0x526277, cornice = 0x725745
-
-function panel({ face }, l, b, r, t, d, color, kind = 0) {
-  face([[l, b, d], [r, b, d], [r, t, d], [l, t, d]], color, kind)
-}
 
 function opening(f, x, l, r, low, high, y, h, tier, door) {
   const { face, box } = f

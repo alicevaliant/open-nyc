@@ -1,13 +1,10 @@
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { wallPlan } from './facades.js'
 
 const brick = 0x974c40, stone = 0xc3bcab, cap = 0xe4d8be, reveal = 0x887969
 const roof = 0x746d64, iron = 0x252329, dark = 0x342527, glass = 0x627684
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function shell(f, ring, fit) {
   const [a, b] = ring, u = b[0] - a[0], v = b[1] - a[1]

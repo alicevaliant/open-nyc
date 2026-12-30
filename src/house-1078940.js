@@ -1,13 +1,10 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0xa15c42, red = 0x924b35, terra = 0xc38361, band = 0x763e30
 const iron = 0x272328, reveal = 0x322e29, glass = 0x47616a
 const deck = -0.68
-
-function panel({ face }, x, y, r, h, z, color, kind = 0) {
-  face([[x, y, z], [r, y, z], [r, h, z], [x, h, z]], color, kind)
-}
 
 function shell(batch, spec) {
   const ring = spec.ring, first = rowFrame(batch, ring[0], ring[1], deck)

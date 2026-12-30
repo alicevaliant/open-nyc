@@ -1,14 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { Ray, Triangle, Vector3 } from 'three'
+import { packHouse, assertTriangleAreas } from '../support/house-mesh.js'
+import { Ray, Vector3 } from 'three'
 import { TILE } from '../src/geo.js'
-import { Batch } from '../src/tiles.js'
 import { draw } from '../src/house-1009847.js'
 import spec from '../surveys/1009847.json' with { type: 'json' }
 
-const m = new Batch()
-draw(m, spec)
-const { position, detail, index } = m.pack()
+const { position, detail, index } = packHouse(draw, spec)
 const unit = TILE / 4096
 const points = []
 for (let i = 0; i < position.length; i += 3)
@@ -103,8 +101,5 @@ test('open area railing above a shallow base, with a metre clear of the Commerce
     assert.ok(p.clone().sub(road.origin).dot(road.inward) >= 4.5)
     assert.ok(p.clone().sub(rear.origin).dot(rear.inward) >= -0.002)
   }
-  for (let i = 0; i < index.length; i += 3) {
-    const tri = new Triangle(points[index[i]], points[index[i + 1]], points[index[i + 2]])
-    assert.ok(tri.getArea() > 1e-9)
-  }
+  assertTriangleAreas(points, index, 1e-9)
 })

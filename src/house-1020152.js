@@ -1,5 +1,6 @@
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // East 34th Street. Depth runs into the lot, opposite the frame's outward z.
 function mass({ face, box }, { ring, fit }) {
@@ -42,10 +43,6 @@ function mass({ face, box }, { ring, fit }) {
 const stone = 0xded6c8, white = 0xede6d9, ash = 0xb4a999, side = 0xa29284
 const bronze = 0x4d4a47, iron = 0x2c3031, glass = 0x46535b
 const roof = 0x787473, slate = 0x81afab
-
-function panel({ face }, l, b, r, t, z, color, kind = 0) {
-  face([[l, b, z], [r, b, z], [r, t, z], [l, t, z]], color, kind)
-}
 
 // Cut each row into the wall rather than placing opaque panes over a solid block.
 function row(f, openings, low, high, arched = false) {

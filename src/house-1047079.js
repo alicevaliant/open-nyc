@@ -1,15 +1,12 @@
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { lettering } from './lettering.js'
 
 // Vanderbilt, East 93rd. Front-left = the east party wall. Positive z faces the street.
 const ashlar = 0xded5c2, trim = 0xf2e8d5, sand = 0xc9bda8, joint = 0x998d7a
 const slate = 0x566169, lead = 0x394548, iron = 0x282829, sash = 0xa39375
 const axes = [3.25, 6.95, 10.64]
-
-function panel({ face }, l, b, r, h, z, color, kind = 0) {
-  face([[l, b, z], [r, b, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function guard(f, x, b, half) {
   const { box, face } = f, w = half + 0.16

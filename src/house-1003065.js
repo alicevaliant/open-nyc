@@ -1,12 +1,9 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const stone = 0xa58a72, ash = 0x9a806c, joint = 0x775d51, brown = 0x795d47
 const cap = 0xc3ac91, pale = 0xe2d6be, chalk = 0xb2b2a2, frame = 0x605b52
 const glass = 0x4e6973, brick = 0xaf775c, slate = 0x424043, iron = 0x28252a
-
-function panel({ face }, a, y, b, h, d, color, kind = 0) {
-  face([[a, y, d], [b, y, d], [b, h, d], [a, h, d]], color, kind)
-}
 
 function line({ face }, a, y, b, h, d, t, paint) {
   const k = t / (2 * Math.hypot(b - a, h - y))

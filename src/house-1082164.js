@@ -1,4 +1,5 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { wallPlan } from './facades.js'
 import { lettering } from './lettering.js'
 import { TILE } from './geo.js'
@@ -6,10 +7,6 @@ import { TILE } from './geo.js'
 const grade = -0.9
 const brick = 0x87493f, ashlar = 0xbba994, cream = 0xeadbc3, stone = 0xd1c1ae
 const shadow = 0x574b40, iron = 0x302f32, pane = 0x546979, roof = 0x71857c
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l,y,z], [r,y,z], [r,h,z], [l,h,z]], color, kind)
-}
 
 function sash(f, x, y, h, w, hood = false) {
   const l = x - w / 2, r = x + w / 2

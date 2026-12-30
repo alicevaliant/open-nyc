@@ -1,5 +1,6 @@
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // Church of Sweden, East 48th Street. The two street corners rise above
 // the roof deck. The highest return is farther north on the west side.
@@ -48,10 +49,6 @@ function shell(f, ring, fit) {
   wall(mid(22),back,rearL,rearL,rearR)
   wall(back,C,rearR)
   wall(C,r(22),rearR)
-}
-
-function panel({ face }, l, b, r, h, z, tint, kind = 0) {
-  face([[l,b,z], [r,b,z], [r,h,z], [l,h,z]], tint, kind)
 }
 
 function portal(f, center, width, middle) {

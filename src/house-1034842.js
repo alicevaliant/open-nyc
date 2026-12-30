@@ -1,12 +1,9 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 
 const limestone = 0xd8bfa2, pale = 0xe5cfb3, buff = 0xcab093, recess = 0x896e58
 const dark = 0x352f30, glass = 0x647780, slate = 0x593a39, copper = 0x77968a
-
-function panel({ face }, l, b, r, t, z, tint, kind = 0) {
-  face([[l, b, z], [r, b, z], [r, t, z], [l, t, z]], tint, kind)
-}
 
 // Small rosettes on the corbels, balusters and dormer crests.
 function rose({ face }, x, y, z, radius) {

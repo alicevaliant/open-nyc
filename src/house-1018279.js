@@ -2,6 +2,7 @@ import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { wallPlan } from './facades.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0xba6650, dark = 0x733e36, arch = 0xc5806a, stone = 0xa37a70
 const cream = 0xfff1d7, shade = 0x453839, iron = 0x352d36, grade = -0.68
@@ -46,9 +47,6 @@ function shell(batch, ring) {
   return f
 }
 
-function panel(f, l, y, r, h, z, c, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], c, kind)
-}
 function arc(f, x, y, inner, outer, z, c, steps = 18) {
   function point(i, r) {
     const a = Math.PI * i / steps

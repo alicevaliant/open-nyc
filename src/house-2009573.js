@@ -1,16 +1,13 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { lettering } from './lettering.js'
 
 const brick = 0x9e5141, fired = 0x79392b, mortar = 0xb7775e
 const stone = 0xe8cfa8, shade = 0xbca380, trim = 0xf2dcb6
 const iron = 0x24433b, bronze = 0x526654, brass = 0xa88d61
 const bays = [2.35, 7.05, 10.43, 13.84, 17.39, 20.86]
-
-function panel({ face }, l, b, r, t, z, c, kind = 0) {
-  face([[l, b, z], [r, b, z], [r, t, z], [l, t, z]], c, kind)
-}
 
 // 2D flat bars in a vertical plane, including diagonals of the open grilles.
 function bar({ face }, x, y, u, v, w, z, c) {

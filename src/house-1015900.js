@@ -1,6 +1,7 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const grade = -0.68
 
@@ -22,10 +23,6 @@ function roof(m, ring, f, { low, high, wing }) {
 
 const stone = 0xc8b9a5, pale = 0xeee1c8, dark = 0x79695b, iron = 0x28292a
 const bronze = 0x63574d, glass = 0x394856, metal = 0xb6afa3, green = 0x567969
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function reveal(f, l, y, r, h, z) {
   const p = [[l, y], [r, y], [r, h], [l, h]]

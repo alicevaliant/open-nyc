@@ -1,12 +1,9 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { lettering } from './lettering.js'
 
 const stone = 0xe6d4b5, trim = 0xffedcd, buff = 0xd7ba89, shade = 0xb09a7c
 const gray = 0x988d82, lead = 0x4f5052, wood = 0x794528, roof = 0x766e68
-
-function panel({ face }, l, y, r, h, z, c, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], c, kind)
-}
 
 // Radii in metres. Revolve each horizontal course, closing a dome with triangles.
 function turned({ face }, x, z, profile, n, c) {

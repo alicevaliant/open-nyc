@@ -1,12 +1,9 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 
 const stone = 0x865f53, bevel = 0xab8170, shadow = 0x5f4139, frame = 0x312d30
 const iron = 0x202732, green = 0x2b574b, glass = 0x668097
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // Trace the arc into the reveal, with the wall extending from it to the next course.
 function arc(f, x, y, r, rise, thickness, z, d, color, fillTo, kind = 0) {

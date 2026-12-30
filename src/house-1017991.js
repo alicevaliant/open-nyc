@@ -1,4 +1,5 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // The 1910 apartment-house plate shows both public elevations. The short
 // wall faces the park; the broad wall with the entrance faces Lexington.
@@ -6,10 +7,6 @@ const stone = 0xcfbda2, edge = 0xe3d3b9, base = 0x988575, brick = 0x98634b
 const reveal = 0x674639, iron = 0x423d38, glass = 0x52616a, roof = 0x827a71
 const avenue = [3.08, 5.79, 7.13, 8.53, 10.96, 13.05, 15.18, 17.27, 19.34, 21.43, 23.98, 25.28, 26.62, 30.2]
 const park = [1.96, 3.33, 5.19, 6.98, 8.35, 10.45, 11.81, 13.49, 15.25, 16.61]
-
-function panel({ face }, l, b, r, t, z, color, kind = 0) {
-  face([[l, b, z], [r, b, z], [r, t, z], [l, t, z]], color, kind)
-}
 
 function windows(f, axes, level, bottom, sill, head, top) {
   const wall = level < 3 ? stone : brick

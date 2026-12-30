@@ -1,15 +1,12 @@
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0x995e50, pale = 0xdac9ae, cut = 0xb9a288, ashlar = 0xc9b297
 const iron = 0x3e3735, shade = 0x302e2e, gleam = 0x675749
 const sills = [10.46, 13.44, 16.87, 20.54, 23.74, 27.06, 30.18, 33.72, 37.67, 39.87]
 const centers = [9.55, 11.22, 12.89]
 const stacks = [2.14, 5.95, 16.02, 19.75]
-
-function panel({ face }, x, y, r, t, z, color, kind = 0) {
-  face([[x, y, z], [r, y, z], [r, t, z], [x, t, z]], color, kind)
-}
 
 // Three planes of each projecting window, with a folded metal apron below.
 function oriel({ face }, x, y, top, bottom) {

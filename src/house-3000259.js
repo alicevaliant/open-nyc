@@ -1,12 +1,9 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const stone = 0xa79288, shade = 0x766460, pale = 0xc9c1b6, seal = 0x554d4e
 const sash = 0x373c42, silver = 0xaca697, glass = 0x829aaa, blue = 0x697884
-
-function panel(f, x, y, r, h, z, color, kind = 0) {
-  f.face([[x, y, z], [r, y, z], [r, h, z], [x, h, z]], color, kind)
-}
 
 // Local survey coordinates [south, east]. The deep bite out of the south
 // edge is occupied by a different map feature, not a second roof here.

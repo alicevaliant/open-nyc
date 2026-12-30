@@ -1,4 +1,5 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 
 // The two ridges are transverse; the high service roofs are on the longer leg.
@@ -49,10 +50,6 @@ function mass({ face, box, length: w }, ring, { section, roof }) {
 
 const stone = 0xb3a092, lime = 0xdfd0be, bronze = 0x576356, edge = 0xa1a889
 const shade = 0x353537, pane = 0x647484
-
-function panel({ face }, x, y, r, h, z, color, kind = 0) {
-  face([[x, y, z], [r, y, z], [r, h, z], [x, h, z]], color, kind)
-}
 
 function rosette({ face }, x, y, z, r) {
   const p = (i, k, d) => [x + r * k * Math.cos(i * Math.PI / 6),

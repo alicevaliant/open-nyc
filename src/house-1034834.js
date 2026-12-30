@@ -1,5 +1,6 @@
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // Edey House: metres west from the east seam, outward toward West 56th.
 const stone = 0xe6d5b9, cream = 0xf6e8d2, sand = 0xccb797, shadow = 0x997f68
@@ -11,10 +12,6 @@ const high = [
   [1.62, 15.23, 2.99, 17.29], [3.515, 15.23, 4.88, 17.29], [5.41, 15.23, 6.845, 17.29],
 ]
 const lower = [[1.25, 5.14, 2.35, spring], [axis - radius, 5.14, axis + radius, spring], [5.93, 5.14, 6.983, spring]]
-
-function panel({ face }, l, b, r, h, z, tint, kind = 0) {
-  face([[l, b, z], [r, b, z], [r, h, z], [l, h, z]], tint, kind)
-}
 
 function arch(i, r, z) {
   return [axis - r * Math.cos(i * Math.PI / 32), spring + r * Math.sin(i * Math.PI / 32), z]

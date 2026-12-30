@@ -1,12 +1,9 @@
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const limestone = 0xcabeb2, trim = 0xe0d7cb, reveal = 0x89776e, shadow = 0x544748
 const glass = 0x4a4b56, pale = 0x69727c, band = 0xa5978f
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function lozenge(f, x, y, w, h) {
   const points = [[x - w, y, 0.075], [x, y - h, 0.075], [x + w, y, 0.075], [x, y + h, 0.075]]

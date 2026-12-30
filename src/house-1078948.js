@@ -1,11 +1,8 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const stone = 0x82796e, brown = 0x926554, pale = 0xf5ecda, shadow = 0x493d3b
 const iron = 0x31363c, glass = 0x425562, roof = 0x545255
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function coursing(f, length) {
   const rock = [0x797570, 0x777069, 0x716b66, 0x867b70, 0x766e6a]

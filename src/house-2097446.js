@@ -1,6 +1,7 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0xbaa58c, mortar = 0xb09a82, trim = 0xdad1bf, ledge = 0x998f80
 const metal = 0x484950, roof = 0x86817c, blue = 0x247ca2, shadow = 0x463f38
@@ -67,10 +68,6 @@ function lantern({ box, face }) {
     face([[x, y - 0.09, z - 0.08], [x, y + 0.09, z + 0.08],
       [x, y + 1.28 * Math.cos(theta), z + 1.28 * Math.sin(theta)]], 0xc6a978)
   }
-}
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
 }
 
 // Vertical screens with alternating short and tall ends against a dark recess.

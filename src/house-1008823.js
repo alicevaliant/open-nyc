@@ -1,10 +1,7 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
-
-function panel({ face }, l, y, r, t, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, t, z], [l, t, z]], color, kind)
-}
+import { panel } from './kit/panel.js'
 
 function plan(ring) {
   const [[a, b], [c, d]] = ring

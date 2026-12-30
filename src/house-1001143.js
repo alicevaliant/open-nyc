@@ -1,6 +1,7 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const grade = -0.68
 
@@ -13,10 +14,6 @@ function shell(m, ring, height, tint) {
     const d = i >= 5 ? -0.025 : 0
     face([[0, -1.4, d], [w, -1.4, d], [w, height, d], [0, height, d]], tint, 0, 0.85)
   }
-}
-
-function panel({ face }, l, y, r, h, d, color, kind = 0) {
-  face([[l, y, d], [r, y, d], [r, h, d], [l, h, d]], color, kind)
 }
 
 const granite = 0xb7b2aa, light = 0xd0cbc2, trim = 0x8a8275, sash = 0xe5e0da, joint = 0x837d75

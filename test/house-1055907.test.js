@@ -1,9 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { inwardPoints, assertTriangleAreas, meshProbe } from '../support/house-mesh.js'
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
-import { Ray, Triangle, Vector3 } from 'three'
-import { TILE } from '../src/geo.js'
 import { Batch, decode, features } from '../src/tiles.js'
 import { studiesFor } from '../src/study.js'
 import spec from '../surveys/1055907.json' with { type: 'json' }
@@ -19,30 +18,9 @@ assert.equal(match(feature, rings, 0), undefined)
 const m = new Batch()
 match(feature, rings, 1055907)(m)
 const { position, index, detail } = m.pack()
-const [[a, b], [c, d]] = spec.ring
-const length = Math.hypot(c - a, d - b)
-const u = (c - a) / length, v = (d - b) / length
-const points = []
-for (let i = 0; i < position.length; i += 3) {
-  const x = position[i] - a * TILE / 4096, z = position[i + 2] - b * TILE / 4096
-  points.push(new Vector3(x * u + z * v, position[i + 1] + 0.68, x * v - z * u))
-}
+const points = inwardPoints(position, spec.ring)
 
-function hit(from, direction) {
-  const ray = new Ray(new Vector3(...from), new Vector3(...direction))
-  let nearest = Infinity, result
-  const p = new Vector3()
-  for (let i = 0; i < index.length; i += 3) {
-    const a = index[i], b = index[i + 1], c = index[i + 2]
-    if (!ray.intersectTriangle(points[a], points[b], points[c], false, p)) continue
-    const dist = ray.origin.distanceTo(p)
-    if (dist < nearest) {
-      nearest = dist
-      result = { x: p.x, y: p.y, depth: p.z, kind: detail[3 * a + 2] }
-    }
-  }
-  return result
-}
+const hit = meshProbe(points, index, detail, (p, kind) => ({ x: p.x, y: p.y, depth: p.z, kind }))
 const front = (x, h) => hit([x, h, -4], [0, 0, 1])
 const top = (x, z) => hit([x, 50, z], [0, -1, 0])
 function near(actual, target, tolerance = 0.003) {
@@ -53,10 +31,7 @@ test('1055907: packed relief stays on its lot and within the detail budget', () 
   assert.ok(index.length / 3 < 12000)
   assert.ok(position.every(Number.isFinite) && detail.every(Number.isFinite))
   for (const p of points) if (p.y < 3.5) assert.ok(p.z > -0.85)
-  for (let i = 0; i < index.length; i += 3) {
-    const tri = new Triangle(points[index[i]], points[index[i + 1]], points[index[i + 2]])
-    assert.ok(tri.getArea() > 1e-9)
-  }
+  assertTriangleAreas(points, index, 1e-9)
 })
 
 test('Trinity: restore oblique photo framing across both depth planes', () => {

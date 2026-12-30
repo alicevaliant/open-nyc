@@ -1,5 +1,6 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 
 const brick = 0xbcae99, stone = 0xd5c7af, cream = 0xe5dac1, shadow = 0x918577
@@ -41,10 +42,6 @@ function shell(f, ring) {
     f.box(x, 50.9, -rear, right, y - 0.15, -d, metal)
     f.box(x - 0.06, y - 0.15, -rear - 0.06, right + 0.06, y, 0.06 - d, roof)
   }
-}
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
 }
 
 function shaft(f, x) {

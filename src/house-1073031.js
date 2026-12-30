@@ -1,11 +1,8 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const grade = -0.68, stone = 0xe1d5bf, base = 0xcbbca5, cap = 0xefe5cf, shade = 0x91816e
 const joinery = 0xd5c193, iron = 0x292a2c
-
-function panel({ face }, x, y, r, h, z, color, kind = 0) {
-  face([[x, y, z], [r, y, z], [r, h, z], [x, h, z]], color, kind)
-}
 
 // Wall between cut openings. Horizontal joints in the rustication
 // stop at the jambs; the ashlar above the second belt is much smoother.

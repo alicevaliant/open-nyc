@@ -1,5 +1,6 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 
 const stone = 0x817b77, trim = 0xb4aca0, joint = 0x716a64, coping = 0x9b978b
@@ -13,10 +14,6 @@ const slits = [[5.4, 2.16, 3.43, 0.18], [10.55, 2.35, 3.66, 0.15]]
 const upper = [[7.45, 7.41, 10.49, 0.41], [9.02, 7.35, 10.59, 0.39]]
 const belfry = [[6.95, 13.56, 15.53, 0.32, 'bell'], [8.38, 13.54, 15.75, 0.42, 'bell'],
   [9.81, 13.54, 15.5, 0.32, 'bell']]
-
-function panel({ face }, l, y, r, h, z, c, kind = 0) {
-  face([[l,y,z],[r,y,z],[r,h,z],[l,h,z]], c, kind)
-}
 
 function bell(f, x, h, r, z) {
   const { box, face } = f

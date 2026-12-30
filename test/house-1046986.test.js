@@ -1,8 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { assertTriangleAreas } from '../support/house-mesh.js'
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
-import { Ray, Triangle, Vector3 } from 'three'
+import { Ray, Vector3 } from 'three'
 import { TILE } from '../src/geo.js'
 import { Batch, decode, features } from '../src/tiles.js'
 import { studiesFor } from '../src/study.js'
@@ -43,10 +44,7 @@ const near = (a, b) => assert.ok(Math.abs(a - b) < 0.002, `${a} vs ${b}`)
 test('55 East 90th: one intact pack bounded by the skewed party walls', () => {
   assert.ok(position.every(Number.isFinite) && detail.every(Number.isFinite))
   assert.ok(index.length > 0 && index.length <= 36000)
-  for (let i = 0; i < index.length; i += 3) {
-    const tri = new Triangle(points[index[i]], points[index[i + 1]], points[index[i + 2]])
-    assert.ok(tri.getArea() > 1e-9)
-  }
+  assertTriangleAreas(points, index, 1e-9)
   assert.equal(cap(0.23, 19), undefined)
   near(cap(7.95, 19).y, 21.1)
   near(cap(3.7, 0.24).y, 22.15)

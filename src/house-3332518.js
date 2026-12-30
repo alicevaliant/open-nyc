@@ -1,12 +1,9 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const stone = 0xcabca9, highlight = 0xdfd5c4, shade = 0x988b7f, joint = 0xb5a895
 const iron = 0x24272a, glass = 0x58636b, patina = 0x527362, oxidized = 0x354b40
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function spandrel(f, l, r, y, top) {
   const w = (r - l) / 4

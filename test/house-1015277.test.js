@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { rotatedPoints, assertTriangleAreas } from '../support/house-mesh.js'
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
-import { Ray, Triangle, Vector3 } from 'three'
-import { TILE } from '../src/geo.js'
+import { Ray, Vector3 } from 'three'
 import { Batch, decode, features } from '../src/tiles.js'
 import { studiesFor } from '../src/study.js'
 import spec from '../surveys/1015277.json' with { type: 'json' }
@@ -26,13 +26,7 @@ assert.equal(parts.length, 1)
 const batch = new Batch()
 parts[0](batch)
 const { index, position } = batch.pack()
-const [a, b] = spec.ring
-const angle = Math.atan2(b[1] - a[1], b[0] - a[0])
-const points = []
-for (let i = 0; i < position.length; i += 3) {
-  const x = position[i] - a[0] * TILE / 4096, z = position[i + 2] - a[1] * TILE / 4096
-  points.push(new Vector3(x, position[i + 1] + 0.68, z).applyAxisAngle(new Vector3(0, 1, 0), angle))
-}
+const points = rotatedPoints(position, spec.ring)
 
 function first(origin, direction) {
   const ray = new Ray(new Vector3(...origin), new Vector3(...direction))
@@ -49,10 +43,7 @@ const close = (a, b) => assert.ok(Math.abs(a-b) < 0.002, `${a} vs ${b}`)
 
 test('1015277 single tower: central and northeast raised patches, lower rear deck', () => {
   assert.ok(index.length <= 36000)
-  for (let i = 0; i < index.length; i += 3) {
-    const tri = new Triangle(points[index[i]], points[index[i+1]], points[index[i+2]])
-    assert.ok(tri.getArea() > 1e-9)
-  }
+  assertTriangleAreas(points, index, 1e-9)
   const height = (x,d) => first([x,100,-d],[0,-1,0]).y
   close(height(1.3,8), 87.9)
   close(height(4,23), 87.9)

@@ -1,5 +1,6 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // Coordinates here are (across, depth) from the west corner on W 46th.
 function block({ face }, points, base, top, tint) {
@@ -48,10 +49,6 @@ function shell(f) {
 const brick = 0xb2966b, cap = 0xe4dbca, slate = 0x525654, stone = 0xcac2b3
 const shade = 0x706860, recess = 0x403c3a, pane = 0x3e5059, iron = 0x302f32
 const center = 20.95
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // A band between two concentric circles, with optional depth in the moulding.
 function rim({ face }, x, y, r, w, z, t, color) {

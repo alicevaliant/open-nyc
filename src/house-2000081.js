@@ -1,13 +1,10 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const stone = 0xc5b8a8, mortar = 0xdacfc1, ash = 0xb8ada3, brick = 0x9e7461
 const green = 0x36756f, mint = 0x568a7f, deep = 0x1e4444, black = 0x272932
 const slate = 0x595963, silver = 0x98989a, iron = 0x355253
-
-function panel({ face }, l, b, r, t, z, color, kind = 0) {
-  face([[l,b,z],[r,b,z],[r,t,z],[l,t,z]],color,kind)
-}
 
 function fill(f, shape, holes, color) {
   const outline = shape.slice()

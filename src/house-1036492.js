@@ -1,5 +1,6 @@
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0xac6757, dark = 0x895244, ivory = 0xefe2c8, ash = 0xb6a790
 const iron = 0x23242c, blue = 0x384158, slate = 0x4e535e
@@ -43,10 +44,6 @@ function envelope({ face, box, length: w }, ring) {
     box(x, 14.96, -4.44, x + 0.66, 19.08, -2.47, dark)
     box(x - 0.07, 19.08, -4.51, x + 0.73, 19.26, -2.4, brick, 5)
   }
-}
-
-function panel({ face }, x, y, u, h, z, color, kind = 0) {
-  face([[x, y, z], [u, y, z], [u, h, z], [x, h, z]], color, kind)
 }
 
 function light(f, x, bottom, top, width, z, rows) {

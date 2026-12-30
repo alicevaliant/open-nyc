@@ -1,14 +1,12 @@
 import assert from 'node:assert/strict'
+import { packHouse, assertTriangleAreas } from '../support/house-mesh.js'
 import test from 'node:test'
-import { Ray, Triangle, Vector3 } from 'three'
+import { Ray, Vector3 } from 'three'
 import { TILE } from '../src/geo.js'
-import { Batch } from '../src/tiles.js'
 import { draw } from '../src/house-3001980.js'
 import spec from '../surveys/3001980.json' with { type: 'json' }
 
-const m = new Batch()
-draw(m, spec)
-const { position, index, detail } = m.pack()
+const { position, index, detail } = packHouse(draw, spec)
 const points = []
 // Independently project from the straight street edge. Here z is inward.
 const span = Math.hypot(18, 7)
@@ -92,8 +90,5 @@ test('bounded stoop and fence, open footway, finite triangles', () => {
     if (z < -0.01) assert.ok(x > -0.001 && -z < 6.403 - x * 0.028 - 1.45)
     if (z < -1.311 && x > 3.58) assert.ok(y < 0.95)
   }
-  for (let i = 0; i < index.length; i += 3) {
-    const tri = new Triangle(points[index[i]], points[index[i + 1]], points[index[i + 2]])
-    assert.ok(tri.getArea() > 1e-8)
-  }
+  assertTriangleAreas(points, index, 1e-8)
 })

@@ -1,11 +1,8 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const stone = 0xb7a99c, trim = 0xd5c7b3, shadow = 0x675d58, metal = 0xc0a47f
 const bronze = 0x59412d, brass = 0xbf9457, lamp = 0xffcf79, glass = 0x333338
-
-function panel(f, x, y, r, h, z, color, kind = 0) {
-  f.face([[x, y, z], [r, y, z], [r, h, z], [x, h, z]], color, kind)
-}
 
 function strap(f, x, y, r, h, z, t, color) {
   const k = t / (2 * Math.hypot(x - r, h - y)), a = (h - y) * k, b = (x - r) * k

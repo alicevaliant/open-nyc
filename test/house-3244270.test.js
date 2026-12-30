@@ -1,14 +1,12 @@
 import assert from 'node:assert/strict'
+import { packHouse, assertTriangleAreas } from '../support/house-mesh.js'
 import test from 'node:test'
-import { Ray, Triangle, Vector3 } from 'three'
+import { Ray, Vector3 } from 'three'
 import { TILE } from '../src/geo.js'
-import { Batch } from '../src/tiles.js'
 import { draw } from '../src/house-3244270.js'
 import spec from '../surveys/3244270.json' with { type: 'json' }
 
-const m = new Batch()
-draw(m, spec)
-const { position, index, detail } = m.pack()
+const { position, index, detail } = packHouse(draw, spec)
 const points = []
 // Independently recover the frontage plane and positive inward depth in metres.
 const ux = -7, uz = 48, span = Math.hypot(ux, uz)
@@ -68,8 +66,5 @@ test('Two flights above three apron steps; the path beyond stays open', () => {
   assert.equal(top(10.7, -10.5), undefined)
   assert.ok(index.length / 3 < 12000)
   assert.ok(position.every(Number.isFinite) && detail.every(Number.isFinite))
-  for (let i = 0; i < index.length; i += 3) {
-    const t = new Triangle(points[index[i]], points[index[i + 1]], points[index[i + 2]])
-    assert.ok(t.getArea() > 1e-8)
-  }
+  assertTriangleAreas(points, index, 1e-8)
 })

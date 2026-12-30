@@ -1,12 +1,9 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // Lafayette Avenue. Heights measured up from the sidewalk, not the raised yard.
 const plaster = 0xe5e1da, lip = 0xf6f0e6, cut = 0xbebbb5, red = 0x5b3531
 const iron = 0x443938, glass = 0x70685c, brick = 0xd5cec5
-
-function panel(f, l, y, r, h, z, c, k = 0) {
-  f.face([[l,y,z],[r,y,z],[r,h,z],[l,h,z]], c, k)
-}
 
 // Ring segment with a return to the supporting plane along its inner edge.
 function band(f, x, y, r, width, z, color, from = 0, to = Math.PI, depth = 0.04) {

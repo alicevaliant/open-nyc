@@ -2,6 +2,7 @@ import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { wallPlan } from './facades.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0xae927b, stone = 0xdac8b2, warm = 0xc5ab92, shade = 0x624936
 const iron = 0x342d2c, glass = 0x4c5860, slate = 0x786e68
@@ -40,10 +41,6 @@ function shell(f, ring) {
   for (let j = 1; j < lid.length; j++) wall(lid[j], lid[(j + 1) % lid.length])
   const tris = earcut(low.flat())
   for (let i = 0; i < tris.length; i += 3) face(tris.slice(i, i + 3).map(j => lid[j]), slate, 5)
-}
-
-function panel({ face }, x, y, r, t, z, color, kind = 0) {
-  face([[x, y, z], [r, y, z], [r, t, z], [x, t, z]], color, kind)
 }
 
 // Semicircular openings piercing a blank brick shader. Rows occupy separate fields.

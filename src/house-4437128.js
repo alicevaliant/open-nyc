@@ -1,14 +1,11 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { lettering } from './lettering.js'
 
 // 82nd Street elevation. The upper row of three windows is repeated twice
 // below. The tall central glazing wraps a smaller stone-framed opening.
 const brick = 0x995338, stone = 0xd1c6b1, lintel = 0xe1d6bf, shade = 0x887c6c
 const dark = 0x292a30, sash = 0xc3c5bc, pane = 0x557284, gold = 0xeac47c
-
-function panel({ face }, l, y, r, t, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, t, z], [l, t, z]], color, kind)
-}
 
 function glazing(f, l, y, r, t, cols, rows, z = -0.136) {
   panel(f, l, y, r, t, z, pane, 9.375)

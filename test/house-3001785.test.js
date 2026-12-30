@@ -1,14 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { Ray, Triangle, Vector3 } from 'three'
+import { packHouse, assertTriangleAreas } from '../support/house-mesh.js'
+import { Ray, Vector3 } from 'three'
 import { TILE } from '../src/geo.js'
-import { Batch } from '../src/tiles.js'
 import { draw } from '../src/house-3001785.js'
 import spec from '../surveys/3001785.json' with { type: 'json' }
 
-const mesh = new Batch()
-draw(mesh, spec)
-const { position, index, detail } = mesh.pack()
+const { position, index, detail } = packHouse(draw, spec)
 // Relative to the actual northwest corner of 151, entry threshold at y=0.
 const points = []
 const span = Math.hypot(7, 17)
@@ -95,8 +93,5 @@ test('sloped paving, clear walking strip and setback respect the projecting nort
     assert.ok(y > -0.916 && y < 7.471 && z >= -10.401 && z < 19.08)
     if (z < -0.521) assert.ok(x > 0.75 && x < 8.22 && y < 2.11)
   }
-  for (let i = 0; i < index.length; i += 3) {
-    const triangle = new Triangle(points[index[i]], points[index[i + 1]], points[index[i + 2]])
-    assert.ok(triangle.getArea() > 1e-9)
-  }
+  assertTriangleAreas(points, index, 1e-9)
 })

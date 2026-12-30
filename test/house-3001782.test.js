@@ -1,16 +1,15 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { packHouse, assertTriangleAreas } from '../support/house-mesh.js'
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
-import { Ray, Triangle, Vector3 } from 'three'
-import { Batch, decode, features } from '../src/tiles.js'
+import { Ray, Vector3 } from 'three'
+import { decode, features } from '../src/tiles.js'
 import { TILE } from '../src/geo.js'
 import { draw } from '../src/house-3001782.js'
 import spec from '../surveys/3001782.json' with { type: 'json' }
 
-const mesh = new Batch()
-draw(mesh, spec)
-const { position, index, detail } = mesh.pack()
+const { position, index, detail } = packHouse(draw, spec)
 const points = [], span = Math.hypot(6, 15)
 // Inward from the surveyed west edge, independently of the rendering frame.
 for (let i = 0; i < position.length; i += 3) {
@@ -99,8 +98,5 @@ test('eight even rises and an open approach; solid work respects the party line 
     assert.ok(x >= Math.max(0, z * 0.0483) - 0.001)
     assert.ok(x <= 7.322 + Math.max(0, z * 0.0244))
   }
-  for (let i = 0; i < index.length; i += 3) {
-    const triangle = new Triangle(points[index[i]], points[index[i + 1]], points[index[i + 2]])
-    assert.ok(triangle.getArea() > 1e-9)
-  }
+  assertTriangleAreas(points, index, 1e-9)
 })

@@ -1,13 +1,10 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const granite = 0x34333b, joint = 0x211f26, bronze = 0x816650, gilt = 0xb89c78
 const limestone = 0xc7bbaa, arris = 0xe3d8c6, shade = 0x978c81, sash = 0x393a40
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // Five broad ranks in the photo. The pavement contact falls below the crop;
 // keep that backing glass flush, behind independently placed shop geometry.

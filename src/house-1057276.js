@@ -1,12 +1,9 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const cream = 0xe4d8c4, sun = 0xf2ead9, stone = 0xb5a18d, buff = 0xcfb192
 const iron = 0x302f32, wood = 0x864623, dark = 0x583420, glass = 0x536574
 const joint = 3.094956, rise = 0.814462
-
-function panel({ face }, a, y, b, h, z, color, kind = 0) {
-  face([[a, y, z], [b, y, z], [b, h, z], [a, h, z]], color, kind)
-}
 
 function arch(f, [x, r, y, t], i, top) {
   const { face, box } = f, entry = i === 1, grill = i === 0

@@ -1,4 +1,5 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 
 // John Henry Hammond House. The drive opens to the left of the front;
@@ -7,10 +8,6 @@ const stone = 0xd3c4b5, lime = 0xe0d3c5, highlight = 0xeaddcc
 const recess = 0x9a8a7b, joint = 0x786b5e, iron = 0x272526, blue = 0x9eb1bc
 const axes = [3.8, 8.35, 12.96]
 const levels = [[7.24, 11.37], [14.52, 17.47], [20.21, 21.78]]
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function arch(f, x, middle) {
   const { box, face } = f

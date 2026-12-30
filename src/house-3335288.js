@@ -1,6 +1,7 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // Victory, Throop Avenue. Frontage coordinates, positive depth east into the lot.
 const rock = 0x625c56, slate = 0x515254, ash = 0xbab3a1, cream = 0xded6c5
@@ -56,10 +57,6 @@ function line(f, a, b, width, z, color) {
   const u = b[0]-a[0], v = b[1]-a[1], t = width / (2 * Math.hypot(u,v))
   const at = ([x,y], sign) => [x + sign*v*t, y - sign*u*t, z]
   f.face([at(a,1), at(b,1), at(b,-1), at(a,-1)], color)
-}
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l,y,z],[r,y,z],[r,h,z],[l,h,z]], color, kind)
 }
 
 function arch(f, x, r, spring, rise, z, color, band = 0) {

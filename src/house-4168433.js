@@ -1,4 +1,5 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 
 // Cornelius Van Wyck House. From West Drive the frontispiece at left
@@ -6,10 +7,6 @@ import { TILE } from './geo.js'
 const paint = 0xefeadd, seam = 0xbcb7ad, trim = 0xf9faf3, shade = 0xd4d8d5
 const slate = 0x48403f, edge = 0x3f3738, brick = 0x834c3d, red = 0xa04236
 const glass = 0x506778, ink = 0x383338, stone = 0xaaa399
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function course(f, l, r, y) {
   panel(f, l, y, r, y + 0.014, 0.018, seam)

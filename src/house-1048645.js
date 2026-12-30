@@ -2,10 +2,7 @@ import { lettering } from './lettering.js'
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
-
-function panel({ face }, l, b, r, t, z, color, kind = 0) {
-  face([[l, b, z], [r, b, z], [r, t, z], [l, t, z]], color, kind)
-}
+import { panel } from './kit/panel.js'
 
 function skin({ face }, outline, openings, color) {
   const vertices = outline.slice(), holes = []

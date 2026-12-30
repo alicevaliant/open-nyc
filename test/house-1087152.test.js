@@ -1,14 +1,12 @@
 import assert from 'node:assert/strict'
+import { packHouse } from '../support/house-mesh.js'
 import test from 'node:test'
 import { Ray, Vector3 } from 'three'
 import { TILE } from '../src/geo.js'
-import { Batch } from '../src/tiles.js'
 import { draw } from '../src/house-1087152.js'
 import spec from '../surveys/1087152.json' with { type: 'json' }
 
-const mesh = new Batch()
-draw(mesh, spec)
-const { position, index, detail } = mesh.pack()
+const { position, index, detail } = packHouse(draw, spec)
 const points = []
 const dx = -75, dz = -16, span = Math.hypot(dx, dz)
 for (let i = 0; i < position.length; i += 3) {

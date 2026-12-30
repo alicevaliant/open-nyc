@@ -1,11 +1,8 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const field = 0x958c80, cut = 0xc4ad91, sand = 0xd6c5a7, dark = 0x5e544c
 const lead = 0x343437, slate = 0x576573, light = 0x849497
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // Coordinates here are Clinton frontage, depth toward the apse, height.
 // Roll the measured long ridges down independently onto the aisle roofs.

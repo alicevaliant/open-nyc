@@ -1,13 +1,10 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { lettering } from './lettering.js'
 
 const brick = 0xa94d40, mortar = 0xb55f50, iron = 0x91a099, highlight = 0xcad3c3
 const shadow = 0x49504c, trim = 0x646e69, reveal = 0x673b34, black = 0x2d3335
 const bays = [1.22, 3.67, 6.16]
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // Do not square off the rear: both party walls run slightly to the left.
 function shell({ length: w, face, box }) {

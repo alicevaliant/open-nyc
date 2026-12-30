@@ -1,8 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { assertTriangleAreas } from '../support/house-mesh.js'
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
-import { Vector3, Triangle, Ray } from 'three'
+import { Vector3, Ray } from 'three'
 import { TILE } from '../src/geo.js'
 import { Batch, decode, features } from '../src/tiles.js'
 import { studiesFor } from '../src/study.js'
@@ -29,9 +30,7 @@ test('13 West 54th: one ring and finite, non-degenerate packed triangles', t => 
   assert.ok(position.every(Number.isFinite) && detail.every(Number.isFinite))
   t.diagnostic(`${index.length / 3} triangles`)
   assert.ok(index.length / 3 < 12000)
-  for (let i = 0; i < index.length; i += 3) {
-    assert.ok(new Triangle(pts[index[i]], pts[index[i+1]], pts[index[i+2]]).getArea() > 0)
-  }
+  assertTriangleAreas(pts, index, 0)
 })
 
 function distance(x,y,z,dy,dz) {

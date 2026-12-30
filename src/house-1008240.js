@@ -1,13 +1,10 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 
 const stone = 0xe1d7c6, buff = 0xc8a07f, trim = 0xf2dfc2, shade = 0x966e56
 const dark = 0x453c39, glass = 0x48596a, bronze = 0x456360, iron = 0x343237
-
-function panel({ face }, x, y, X, Y, d, color, kind = 0) {
-  face([[x,y,d], [X,y,d], [X,Y,d], [x,Y,d]], color, kind)
-}
 
 // The fanlights and their archivolts share a curve; fill up to the next course.
 function arch(f, x, r, spring, top, wall, small) {

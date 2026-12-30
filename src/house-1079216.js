@@ -1,12 +1,9 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const ash = 0xcbbda6, warm = 0xe1d5bd, pale = 0xf2e7cf, shade = 0x968570,
   sash = 0x564f45, bronze = 0x524442, reveal = 0x776b60, slate = 0x647987
-
-function panel({ face }, l, b, r, t, z, color, kind = 0) {
-  face([[l, b, z], [r, b, z], [r, t, z], [l, t, z]], color, kind)
-}
 
 function mass({ face, length, box }, ring) {
   const [a, b] = ring[0], u = ring[1][0] - a, v = ring[1][1] - b

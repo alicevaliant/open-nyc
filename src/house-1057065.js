@@ -1,13 +1,10 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0xc4aa87, stone = 0xd2bea1, ashlar = 0xb29e85, trim = 0xe1ccaa
 const iron = 0x4b4540, shade = 0x594c41
-
-function panel({ face }, l, b, r, t, z, color, kind = 0) {
-  face([[l,b,z],[r,b,z],[r,t,z],[l,t,z]], color, kind)
-}
 
 function balcony(f,x,y,w) {
   const l=x-w, r=x+w

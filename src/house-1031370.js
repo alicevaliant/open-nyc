@@ -1,13 +1,10 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0x974a42, stone = 0xe5d8c1, shade = 0xb0997f, iron = 0x393738
 const returns = 0x59483e, crown = 0x454547
-
-function panel({ face }, l, b, r, t, d, c, kind = 0) {
-  face([[l,b,d],[r,b,d],[r,t,d],[l,t,d]], c, kind)
-}
 
 // The projecting bays have a peaked or segmental hood at the fourth floor;
 // the keystones and stepped white heads resume above the taller fifth-floor trim.

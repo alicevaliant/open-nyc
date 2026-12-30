@@ -1,13 +1,10 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const buff = 0xb89469, ochre = 0xcda678, sandstone = 0xdabc8f, roof = 0x736f67
 const granite = 0xcfbcb6, steel = 0x807778, nickel = 0xbdb3b0, pale = 0xd9d0c6
 const iron = 0x302d32, dark = 0x1d1a23, brass = 0xc59b61, glint = 0xf4da99
 const pane = 0x465765, blue = 0x4a7286, red = 0xad3a56
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function tower(f, { tiers, floors }) {
   const { box, face } = f

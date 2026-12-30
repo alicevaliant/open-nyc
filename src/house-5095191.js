@@ -1,12 +1,9 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0x92604e, shadow = 0x563b35, stone = 0xd5cebd
 const cap = 0x443f41, slate = 0x424753, metal = 0x27282d, glass = 0x425566
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // Thin light joints read across the brickwork on the doorway and two folds.
 function courses(f, l, r, y, h, z, slope = 0) {

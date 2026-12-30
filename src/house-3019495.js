@@ -1,11 +1,8 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0xa65849, terra = 0xc67660, bed = 0x793f37, stone = 0x80594e
 const trim = 0x64433c, sash = 0x432b25, slate = 0x636b74, metal = 0x353339
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function light(f, x, w, y, h, z = 0, arch = false) {
   const l = x - w / 2, r = l + w

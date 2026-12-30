@@ -1,4 +1,5 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // Work in frontage metres. Each return follows the mapped edge through the
 // changes in level, including both short rear extensions around the notch.
@@ -43,10 +44,6 @@ function mass(f, ring, roof) {
 
 const brick = 0x92584b, burnt = 0x713e36, stone = 0xd1ad90, trim = 0xe5c8a7, pale = 0xf1dfc2
 const shadow = 0x885f4b, dark = 0x312b30, metal = 0x474044, glass = 0x44505b
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function arch(f, x, y, r, height, border, z, color, n = 14) {
   function point(i, inset) {

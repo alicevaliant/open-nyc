@@ -1,12 +1,9 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const clay = 0xae7053, buff = 0xc08460, base = 0x867467, joint = 0x744932
 const steel = 0x98a2a4, shade = 0x51433c, cap = 0x554640, deck = 0x645d59
 const lights = [0x536875, 0x78858a, 0x93a1a8, 0x647987]
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function unit(f, x, y) {
   f.box(x - 0.32, y - 0.5, -0.16, x + 0.32, y, 0.37, steel)

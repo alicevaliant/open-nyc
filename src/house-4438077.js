@@ -1,4 +1,5 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const wall = 0xd5cfc0, rim = 0xede7d7, shade = 0xaaa69c, roof = 0xa5a7a7
 const blue = 0x2773a8, metal = 0x575861, glass = 0x211f30, wood = 0x562c24
@@ -28,10 +29,6 @@ function turned(f, x, z, rings, count = 32) {
       f.face([at(i, a), at(i + 1, a), at(i + 1, b), at(i, b)], b[2], b[3] || 0, 0.92 + 0.15 * Math.cos(i * 2 * Math.PI / count))
     }
   }
-}
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
 }
 
 function arch(f, x, spring, inner, outer, back, front, color, n = 20) {

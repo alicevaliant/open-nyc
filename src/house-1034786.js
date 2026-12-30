@@ -2,15 +2,12 @@ import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { wallPlan } from './facades.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // 63 West 54th. x east along 54th; depth runs up Sixth Avenue. Only the
 // upper storeys are visible in the photograph. The base keeps procedural bays.
 const grade = -0.68, brick = 0xb3977f, limestone = 0xe2d4bf, warm = 0xc4b096
 const shadow = 0x63544a, dark = 0x363332, glass = 0x3a4652, copper = 0x94bcb5
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function cornice({ box, length: w }, y, depth) {
   box(-0.09, y - 0.21, -0.01, w + 0.09, y - 0.1, depth * 0.6, shadow)

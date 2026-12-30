@@ -1,14 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { Ray, Vector3, Triangle } from 'three'
-import { Batch } from '../src/tiles.js'
+import { packHouse, assertTriangleAreas } from '../support/house-mesh.js'
+import { Ray, Vector3 } from 'three'
 import { TILE } from '../src/geo.js'
 import { draw } from '../src/house-4113540.js'
 import spec from '../surveys/4113540.json' with { type: 'json' }
 
-const batch = new Batch()
-draw(batch, spec)
-const { position, index, detail } = batch.pack()
+const { position, index, detail } = packHouse(draw, spec)
 const points = []
 const dx = 23, dz = -8, length = Math.hypot(dx, dz)
 for (let i = 0; i < position.length; i += 3) {
@@ -66,8 +64,5 @@ test('platform, stone treads and lamps leave the pedestrian strip clear', () => 
 test('the Voelker Orth trim is finite and within budget', () => {
   assert.ok(index.length / 3 < 12000)
   assert.ok(position.every(Number.isFinite) && detail.every(Number.isFinite))
-  for (let i = 0; i < index.length; i += 3) {
-    const tri = new Triangle(points[index[i]], points[index[i + 1]], points[index[i + 2]])
-    assert.ok(tri.getArea() > 1e-9)
-  }
+  assertTriangleAreas(points, index, 1e-9)
 })

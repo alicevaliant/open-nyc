@@ -1,11 +1,8 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const metal = 0xe6e2d8, shadow = 0x7c8890, blue = 0x7597ac, dark = 0x283441
 const stone = 0x545557, trim = 0xbec8cb, roof = 0x898785
-
-function panel(f, l, b, r, t, z, color, kind = 0) {
-  f.face([[l,b,z], [r,b,z], [r,t,z], [l,t,z]], color, kind)
-}
 
 // Seams on the silver panels do not continue across the metal mullions.
 function seams(f, l, r, h, z, w) {

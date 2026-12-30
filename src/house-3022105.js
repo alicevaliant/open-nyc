@@ -1,14 +1,11 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 
 // William B. Cronyn House. x right along 9th Street, z toward the fence.
 const blue = 0x94c9e0, red = 0xd34e32, ox = 0x913a28, pale = 0xe0e1d9
 const trim = 0xb9c2bf, slate = 0x687375, dark = 0x394047, iron = 0x302e2c
 const bays = [2.04, 4.97, 8.55]
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // Leave real holes in each wall strip. The side lights of the lower bays
 // use this same detail in their own oblique frames.

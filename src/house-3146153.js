@@ -1,6 +1,7 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // Metres from the Mackay Place end of the Shore Road wall, +z toward the road.
 function roofFields({ face, box }, outline) {
@@ -38,10 +39,6 @@ function roofFields({ face, box }, outline) {
 
 const brick = 0xd4bda6, cream = 0xf1dfcc, shade = 0x947d6a, bronze = 0x675442
 const rail = 0xb2bcc0, edge = 0x859293, cobalt = 0x254773, glass = 0x364652
-
-function panel({ face }, l, y, r, h, d, color, kind = 0) {
-  face([[l, y, d], [r, y, d], [r, h, d], [l, h, d]], color, kind)
-}
 
 // Thin, staggered bed joints stop at the deep reveals.
 function wall(f, l, r, y, h) {

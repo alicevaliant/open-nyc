@@ -1,11 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { inwardPoints, assertTriangleAreas } from '../support/house-mesh.js'
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
 import { classifyRings } from '@mapbox/vector-tile'
-import { Ray, Triangle, Vector3 } from 'three'
+import { Ray, Vector3 } from 'three'
 import { Batch, decode, features } from '../src/tiles.js'
-import { TILE } from '../src/geo.js'
 import { studiesFor } from '../src/study.js'
 import spec from '../surveys/3071366.json' with { type: 'json' }
 
@@ -17,15 +17,7 @@ const rings = classifyRings(feature.loadGeometry()).find((part) => select(featur
 const mesh = new Batch()
 select(feature, rings, 3071366)(mesh)
 const { position, index, detail } = mesh.pack()
-const points = []
-const [[x0, z0], [x1, z1]] = spec.ring
-const span = Math.hypot(x1 - x0, z1 - z0)
-const u = (x1 - x0) / span, v = (z1 - z0) / span
-for (let i = 0; i < position.length; i += 3) {
-  const x = position[i] - (x0 * TILE) / 4096
-  const z = position[i + 2] - (z0 * TILE) / 4096
-  points.push(new Vector3(x * u + z * v, position[i + 1] + 0.68, x * v - z * u))
-}
+const points = inwardPoints(position, spec.ring)
 
 function probe(origin, direction) {
   const ray = new Ray(new Vector3(...origin), new Vector3(...direction))
@@ -50,10 +42,7 @@ test('Bushwick–Boerum Substation uses the exact map shell and keeps finite, no
   const moved = rings[0].map(({ x, y }) => ({ x: x + 1, y }))
   assert.equal(select(feature, [moved], spec.bin), undefined)
   assert.ok(position.every(Number.isFinite) && detail.every(Number.isFinite))
-  for (let i = 0; i < index.length; i += 3) {
-    const tri = new Triangle(points[index[i]], points[index[i + 1]], points[index[i + 2]])
-    assert.ok(tri.getArea() > 1e-9, `triangle ${i / 3}`)
-  }
+  assertTriangleAreas(points, index, 1e-9, 'triangle')
 })
 
 test('Boerum front: two tall banks flank a grille, a transom and a rolling door', () => {

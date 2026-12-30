@@ -1,4 +1,5 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // Metres right from the west corner of the 67th Street façade; +z faces the street.
 const brick = 0xac6c4b, shade = 0x85513b, tin = 0x716963, lead = 0x646563
@@ -39,9 +40,6 @@ function roof({ face }) {
 
 const sandstone = 0xd6c4a7, pale = 0xe4d2b5, gray = 0x9c8c76
 const iron = 0x282831, glass = 0x384655, copper = 0xbc8740
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l,y,z],[r,y,z],[r,h,z],[l,h,z]], color, kind)
-}
 
 // Fanlights and radial brick courses share the same spring point.
 function arc({ face }, x, y, r, R, z, color, n = 16, joint = false) {

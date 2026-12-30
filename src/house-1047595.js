@@ -1,6 +1,7 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0x765046, stone = 0xd3c4ae, pale = 0xe4d7c2, shadow = 0x553933
 const metal = 0x373536, pane = 0x35465a, base = 0xc6b59f
@@ -32,10 +33,6 @@ function envelope(frame, ring) {
   box(9.46, 43.83, -15, 12.64, 49.84, -10.3, 0x918178)
   box(12.9, 43.83, -17.84, 18.47, 46.88, -15.04, 0x96877d)
   cap(frame, 12.65, 21.35, 43.83, 1.73, 53.07, 0.559)
-}
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
 }
 
 function opening(f, x, y, h, tier, pair) {

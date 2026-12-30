@@ -1,8 +1,9 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { assertTriangleAreas } from '../support/house-mesh.js'
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
-import { Ray, Triangle, Vector3 } from 'three'
+import { Ray, Vector3 } from 'three'
 import { Batch, decode, features } from '../src/tiles.js'
 import { TILE } from '../src/geo.js'
 import { studiesFor } from '../src/study.js'
@@ -42,10 +43,7 @@ for (let i = 0; i < position.length; i += 3) {
 test('3026500: exact tile dispatch emits a finite nondegenerate mesh within budget', () => {
   assert.ok(position.every(Number.isFinite) && detail.every(Number.isFinite))
   assert.ok(index.length > 0 && index.length <= 36000)
-  for (let i = 0; i < index.length; i += 3) {
-    const tri = new Triangle(vertices[index[i]], vertices[index[i+1]], vertices[index[i+2]])
-    assert.ok(tri.getArea() > 1e-9, `triangle ${i/3}`)
-  }
+  assertTriangleAreas(vertices, index, 1e-9, 'triangle')
 })
 
 function hit(origin, direction) {

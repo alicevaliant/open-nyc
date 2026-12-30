@@ -1,6 +1,7 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const concrete = 0x9a8c81, flank = 0x877e76, returnWall = 0x776f68
 const sill = 0xb1a89c, seam = 0x80736d, roof = 0x6b6b69
@@ -18,10 +19,6 @@ function mass(f, path, bottom, top, color) {
     const light = 0.91 + 0.09*(b[0]-a[0])/Math.hypot(b[0]-a[0],b[2]-a[2])
     f.face([a,b,[b[0],bottom,b[2]],[a[0],bottom,a[2]]],color,0,light)
   }
-}
-
-function panel(f,l,y,r,h,z,color,kind = 0) {
-  f.face([[l,y,z],[r,y,z],[r,h,z],[l,h,z]],color,kind)
 }
 
 function joints(f,h,color) {

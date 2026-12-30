@@ -7,10 +7,10 @@ import { stride, eye } from '../src/walk.js'
 function street() {
   const p = { x: 0, y: eye - 0.68, z: 0, yaw: 0, pitch: 0 },
     surface = (x, z) => (z < -10 ? 12 : -0.68)
-  const me = { p, foot: true, pending: false, frames: 0, come: async () => true }
+  const me = { p, foot: true, pending: false, photos: 0, come: async () => true }
   const hand = pilot({
     p,
-    canvas: { toDataURL: () => 'data:image/jpeg;base64,' + me.frames },
+    canvas: { toDataURL: () => `data:image/jpeg;base64,${++me.photos}` },
     walker: {
       move: (f, r, dt) => stride(p, surface, f, r, dt * 1.95),
       look() {},
@@ -18,7 +18,7 @@ function street() {
     },
     walking: () => me.foot,
     ready: () => true,
-    wake: () => setTimeout(() => (me.frames++, hand.drawn({ pending: me.pending, missing: 0 }))),
+    wake: () => queueMicrotask(() => hand.drawn({ pending: me.pending, missing: 0 })),
     land: async () => (me.foot = me.pavement ?? true),
     come: (q) => me.come(q),
   })
@@ -75,6 +75,7 @@ test('a look waits until everything in sight has arrived', async () => {
   const first = me.pilot.look()
   const second = me.pilot.look()
   await me.frame()
+  assert.equal(me.photos, 0)
   me.pending = false
   await me.frame()
   const [a, b] = await Promise.all([first, second])

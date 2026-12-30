@@ -1,15 +1,13 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { lettering } from './lettering.js'
 
 // Saint Saviour High School. Local x increases west along Sixth Street.
 const brick = 0xad5a48, dark = 0x592f2b, iron = 0x27282d, frame = 0x3e4044
 const stone = 0xd0c3ae, cream = 0xe5d9c3, shade = 0xa18f7a, red = 0x691e20
 const grade = -0.68
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // Carry the masonry bond across the reveals. Courses stop at the jambs,
 // not at the edges of the projecting dressings.

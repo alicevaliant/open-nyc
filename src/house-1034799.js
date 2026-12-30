@@ -1,5 +1,6 @@
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // 5 West 54th Street. Heights above the walk; positive z faces the street.
 const cream = 0xe9e1cf, stone = 0xd5ccba, shade = 0x9a8a76, brick = 0xb69884
@@ -46,10 +47,6 @@ function body({ face, box, length: w }, ring, fit) {
     wall(j, q, b === mid ? fit.court : -1.4)
     wall(p, q)
   }
-}
-
-function panel({ face }, a, y, b, h, z, tint, kind = 0) {
-  face([[a, y, z], [b, y, z], [b, h, z], [a, h, z]], tint, kind)
 }
 
 // From the rectified wall. Inner edges of clear openings, not the outer trim.

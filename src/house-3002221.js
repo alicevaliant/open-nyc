@@ -2,6 +2,7 @@ import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { lettering } from './lettering.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // Chauncey house. Distances in metres from the west end of the Joralemon wall.
 // The low west room, the central balcony and the gable all have different fronts.
@@ -16,10 +17,6 @@ const buff = 0xe0b77f,
   slate = 0x535864,
   axis = 6.45,
   foot = -0.6
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // A strip of constant width on the elevation, e.g. a spoke or leaf stem.
 function stroke({ face }, [x, y], [a, b], z, w, color) {

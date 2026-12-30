@@ -1,15 +1,12 @@
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { corniceBands } from './kit/cornice.js'
 import { wallPlan } from './facades.js'
 import { lettering } from './lettering.js'
 
 const brick = 0xc0664c, stone = 0xb0957d, shadow = 0x795e53, edge = 0xd1b79e
 const iron = 0x22222b, ivory = 0xf3ede0, unit = TILE / 4096
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // Blank shader supplies only the bond. Cut the wall itself at the photographed openings.
 function wall(m, [a, b], w, holes, eave, base) {

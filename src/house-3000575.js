@@ -1,14 +1,11 @@
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { lettering } from './lettering.js'
 
 const brick = 0x94544a, buff = 0xb0715e, dark = 0x593734, pale = 0xe4c8a7
 const slate = 0x79807f, ashlar = 0x906f60, shade = 0x312723, iron = 0x353336
 const window = 0x85979d, glass = 9.375, wood = 0x80432d
-
-function panel({ face }, l, b, r, h, z, color, kind = 0) {
-  face([[l, b, z], [r, b, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // Cut the head into concentric rings. The outer brick roll projects beyond
 // the inner shadow line; the glazing sits back against the spandrel plane.

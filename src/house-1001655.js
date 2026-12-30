@@ -1,14 +1,11 @@
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { lettering } from './lettering.js'
 
 const brick = 0xa8604c, seam = 0x673f34, buff = 0xc6a77b, tan = 0x907358
 const column = 0xe8dcc7, paint = 0xf0eae0, shadow = 0x675544, iron = 0x393638
 const center = 3.649
-
-function panel({ face }, l, b, r, h, z, color, kind = 0) {
-  face([[l, b, z], [r, b, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function shaft({ face, box }, x, b, h, scale) {
   const foot = b + 0.16 * scale, neck = h - 0.285 * scale

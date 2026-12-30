@@ -1,12 +1,9 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0x825245, russet = 0x894536, dark = 0x512f2c, ash = 0x78554a
 const stone = 0xe6cb9f, gold = 0xd8af74, frame = 0x392f2b, glass = 0x38434a
 const tau = 2 * Math.PI
-
-function panel({ face }, l, low, r, high, z, color, kind = 0) {
-  face([[l, low, z], [r, low, z], [r, high, z], [l, high, z]], color, kind)
-}
 
 // Pointed heads are two intersecting arcs, unlike the window rims within them.
 function arch(f, x, base, spring, r, rise, z, color, pointed = false, rim = 0.12) {

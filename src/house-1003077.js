@@ -1,14 +1,11 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0x995747, mortar = 0xc9957b, ash = 0x93776a, shadow = 0x70544a
 const trim = 0xe5e0d4, pale = 0xfff8e9, gray = 0xb3aaa0, iron = 0x343438, slate = 0x494c55
 // Existing street furniture and retail overlay own the entire ground floor.
 const openings = [
   [0.95, 5.64, 1.97, 7.7], [3.34, 5.67, 4.32, 7.73], [5.67, 5.67, 6.65, 7.7]]
-
-function panel({ face }, x, y, r, h, z, color, kind = 0) {
-  face([[x, y, z], [r, y, z], [r, h, z], [x, h, z]], color, kind)
-}
 
 // Depth section clipped to the two skewed party walls and the rear L.
 function roof({ face, length }) {

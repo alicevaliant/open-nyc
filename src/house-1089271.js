@@ -1,12 +1,9 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0x9b4939, rust = 0xa94e39, dark = 0x68382d, sill = 0xd8d5c3
 const sash = 0x215053, pane = 0x273039, blue = 0x087fbd
 const stones = [0x847f79, 0xa39e94, 0x68666b, 0x948c86, 0x726c69, 0x918980, 0xb5aaa0]
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // Segment the observed stone courses at every opening, leaving the reveals open.
 function masonry(f, cuts) {

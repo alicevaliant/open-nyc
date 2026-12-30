@@ -1,13 +1,10 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0xc57d65, clay = 0xa56253, stone = 0xe8d9c4, edge = 0xffefd6,
   shadow = 0xab8f79, wood = 0x643b25, iron = 0x3c3532, ash = 0x70695e
-
-function panel({ face }, l, b, r, t, z, color, kind = 0) {
-  face([[l, b, z], [r, b, z], [r, t, z], [l, t, z]], color, kind)
-}
 
 // The western return is open to a garden. Its low roof is not a separate
 // building, nor does the full-height rear bar continue to the sidewalk.

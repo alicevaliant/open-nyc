@@ -1,14 +1,12 @@
 import assert from 'node:assert/strict'
+import { packHouse } from '../support/house-mesh.js'
 import test from 'node:test'
 import { Ray, Triangle, Vector3 } from 'three'
 import { TILE } from '../src/geo.js'
-import { Batch } from '../src/tiles.js'
 import { draw } from '../src/house-3002006.js'
 import spec from '../surveys/3002006.json' with { type: 'json' }
 
-const m = new Batch()
-draw(m, spec)
-const { position, index, detail } = m.pack()
+const { position, index, detail } = packHouse(draw, spec)
 const points = []
 // Independently recover the frontage plane and positive inward depth in metres.
 const ux = -48, uz = -18, span = Math.hypot(ux, uz)

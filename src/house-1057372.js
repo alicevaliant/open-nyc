@@ -1,13 +1,10 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0xa66f50, dark = 0x4d403d, stone = 0xd9c9ac, light = 0xeee1c6
 const shadow = 0x8c7363, sill = 0xb69f85, slate = 0x767168
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // A small ledge, including the dark lower edge and sloped top.
 function ledge(f, l, r, y, h, z, color) {

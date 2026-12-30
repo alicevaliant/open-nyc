@@ -1,4 +1,5 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0x954d41, red = 0x863f36, stone = 0xd6c7b1, pale = 0xeee1ce, shade = 0xa1907f
 const glass = 0x39404b, sash = 0x30292a, bronze = 0x8d6647, roof = 0x827975
@@ -27,10 +28,6 @@ function massing({ box, face, length }) {
   box(18.35, -0.3, -3.91, length, 19.02, 0, brick)
   box(18.35, 19.02, -0.35, length, 19.87, 0, brick)
   box(23.48, 19.02, -3.3, 27.18, 23.2, 0.04, brick)
-}
-
-function panel({ face }, l, b, r, h, z, color, kind = 0) {
-  face([[l, b, z], [r, b, z], [r, h, z], [l, h, z]], color, kind)
 }
 
 function light(f, x, b, w, h, trim = true) {

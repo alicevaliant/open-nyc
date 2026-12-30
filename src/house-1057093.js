@@ -1,13 +1,10 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const stone = 0xb2a594, cream = 0xd2c9b7, trim = 0xe4d8bf, reveal = 0x786e63
 const sash = 0x726861, iron = 0x36393a, bronze = 0x535244
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function shell(f, ring, fit) {
   const { face, box, length: w } = f, [a, b] = ring

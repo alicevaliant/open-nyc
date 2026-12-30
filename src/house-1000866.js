@@ -1,11 +1,8 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const stone = 0xc4b7a8, pale = 0xe2d7c5, shade = 0x948576, granite = 0xb8a99b
 const iron = 0x21232d, lead = 0x343641, glass = 0x445665
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // Clip each roof slope against the other three over the actual tapering plan.
 function roof(f, planes) {

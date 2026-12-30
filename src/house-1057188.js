@@ -2,6 +2,7 @@ import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { wallPlan } from './facades.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const grade = -0.68
 const clay = 0xb39365, light = 0xd1b68a, cap = 0xf4e3c3, roof = 0x887b6e
@@ -13,10 +14,6 @@ function cross(l, d, r, D, a, b, c, e, inner) {
   const [L,F,R,B] = inner
   return [[L,F], [a,F], [a,d], [b,d], [b,F], [R,F], [R,c], [r,c], [r,e], [R,e],
     [R,B], [b,B], [b,D], [a,D], [a,B], [L,B], [L,e], [l,e], [l,c], [L,c]]
-}
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l,y,z], [r,y,z], [r,h,z], [l,h,z]], color, kind)
 }
 
 function stack(f, x, rows, bottom, top, vent = false) {

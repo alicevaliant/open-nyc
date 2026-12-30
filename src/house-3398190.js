@@ -1,13 +1,10 @@
 import { wallPlan } from './facades.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { lettering } from './lettering.js'
 
 const red = 0x9d5347, pale = 0xceaf86, cap = 0xd5c09f, navy = 0x273e5b,
   shadow = 0x24272e, glass = 0x435467, steel = 0xd4d8de, cement = 0xa6a09c
-
-function panel({ face }, x, y, r, h, z, color, kind = 0) {
-  face([[x, y, z], [r, y, z], [r, h, z], [x, h, z]], color, kind)
-}
 
 // The threshold is set back from the sandstone bands. Blue stiles,
 // broad kick plates and a silver pull on each of the three leaves.

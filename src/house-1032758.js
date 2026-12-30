@@ -1,13 +1,10 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0x945a46, red = 0x713f31, ochre = 0xbe9162
 const light = 0xe6cc9b, trim = 0xd5ae79, shade = 0x855d49, stone = 0xc2b99e
 const voidColor = 0x261f21, pane = 0x423c39, slate = 0x767772, copper = 0x62927e
 const axis = 11.72
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l,y,z], [r,y,z], [r,h,z], [l,h,z]], color, kind)
-}
 
 // Rings of revolution, including shallow caps. Each pair is radius and elevation.
 function lathe({ face }, x, z, profile, color, n = 20) {

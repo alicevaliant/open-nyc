@@ -1,14 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { Ray, Triangle, Vector3 } from 'three'
+import { packHouse, assertTriangleAreas } from '../support/house-mesh.js'
+import { Ray, Vector3 } from 'three'
 import { TILE } from '../src/geo.js'
-import { Batch } from '../src/tiles.js'
 import { draw } from '../src/house-1009830.js'
 import spec from '../surveys/1009830.json' with { type: 'json' }
 
-const mesh = new Batch()
-draw(mesh, spec)
-const { index, position, detail } = mesh.pack()
+const { index, position, detail } = packHouse(draw, spec)
 const points = []
 // Independent front frame from the tile: (-189,-4289) to (-192,-4295).
 // Local z is depth INTO the lot; local y starts at the sidewalk.
@@ -86,8 +84,5 @@ test('the packed study stays between both party lines, including the step and ho
     assert.ok(y >= -0.601 && y <= 9.301 && z >= -0.871 && z <= 12.23 - x / 12)
     if (z < -0.24) assert.ok(y <= 1.721)
   }
-  for (let i = 0; i < index.length; i += 3) {
-    const tri = new Triangle(points[index[i]], points[index[i + 1]], points[index[i + 2]])
-    assert.ok(tri.getArea() > 1e-9)
-  }
+  assertTriangleAreas(points, index, 1e-9)
 })

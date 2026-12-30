@@ -2,16 +2,13 @@ import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { wallPlan } from './facades.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // Ogden Avenue at West 168th Street. Only the two middle wings and their
 // north-facing outer returns are photo studies. Keep the courts in the plan.
 const grade = -0.73, roof = 22.2
 const brick = 0xd9c09f, light = 0xf5dfb7, buff = 0xbc9972, dark = 0x664a3f
 const iron = 0x302d2a, band = 0x946947
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // Straight fluting in the four middle shafts, nested keys in the outside ones.
 function grille(f, x, y, h, outer) {

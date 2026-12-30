@@ -1,12 +1,9 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { lettering } from './lettering.js'
 
 const brick = 0x843c2e, mortar = 0x633830, bronze = 0x312a29
 const pale = 0xd9dbd1, aluminum = 0xa4a8a0, glass = 0x355055
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // The last four lights have about half the pitch of the first ten.
 function ribbon(f) {

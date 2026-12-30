@@ -1,13 +1,10 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { lettering } from './lettering.js'
 
 const brick = 0x9a5140, stone = 0xe1d8c9, ash = 0xc9bfad, edge = 0xf1e8db
 const shadow = 0x897968, iron = 0x292527, brass = 0xcfaa62, slate = 0x545a60
-
-function panel({ face }, l, b, r, t, z, color, kind = 0) {
-  face([[l, b, z], [r, b, z], [r, t, z], [l, t, z]], color, kind)
-}
 
 // Three separate openings within a common stone casing. The lower lights
 // have three tall shaded panes over a much shorter dark pane.

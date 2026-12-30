@@ -1,13 +1,10 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 
 const stone = 0xc4b49c, light = 0xd8cab1, shadow = 0x877664, ash = 0xb4a48e
 const dark = 0x2a2826, glass = 0x475460, returnWall = 0xa79985
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function windowRow(f, xs, radius, y, h, color, panes = 1, depth = 0.26) {
   const { face } = f

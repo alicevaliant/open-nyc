@@ -1,14 +1,12 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { Ray, Triangle, Vector3 } from 'three'
-import { Batch } from '../src/tiles.js'
+import { packHouse, assertTriangleAreas } from '../support/house-mesh.js'
+import { Ray, Vector3 } from 'three'
 import { TILE } from '../src/geo.js'
 import { draw } from '../src/house-5113291.js'
 import spec from '../surveys/5113291.json' with { type: 'json' }
 
-const batch = new Batch()
-draw(batch, spec)
-const { position, index, detail } = batch.pack()
+const { position, index, detail } = packHouse(draw, spec)
 const [[a, b], [c, d]] = spec.ring
 const span = Math.hypot(c - a, d - b), u = (c - a) / span, v = (d - b) / span
 const points = []
@@ -35,10 +33,7 @@ function near(value, expected, epsilon = 0.005) {
 
 test('Our Lady of Pity packs within budget without collapsed triangles', () => {
   assert.ok(index.length > 0 && index.length <= 36000)
-  for (let i = 0; i < index.length; i += 3) {
-    const t = new Triangle(points[index[i]], points[index[i + 1]], points[index[i + 2]])
-    assert.ok(t.getArea() > 1e-9, `triangle ${i / 3}`)
-  }
+  assertTriangleAreas(points, index, 1e-9, 'triangle')
 })
 
 test('Richmond Avenue: two tall raking fins with a clear opening around the cross', () => {

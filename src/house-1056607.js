@@ -1,6 +1,7 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // West End Avenue, W 105th to the right. Keep both deep court cuts.
 function shell(batch, ring) {
@@ -35,10 +36,6 @@ function shell(batch, ring) {
 const brick = 0x72655d, stone = 0xd8d1c5, trim = 0xf1e8dc, shade = 0x9d8871
 const sash = 0x302c29
 const levels = [1.62, 5.22, 8.77, 12.02, 15.3, 18.6, 21.9, 25.17, 28.47, 31.8, 35.1, 38.78, 41.78]
-
-function panel(f, a, b, c, d, z, color, kind = 0) {
-  f.face([[a, b, z], [c, b, z], [c, d, z], [a, d, z]], color, kind)
-}
 
 // Punched windows: the glass sits behind the plane of the piers.
 function light(f, l, r, y, h, i, door) {

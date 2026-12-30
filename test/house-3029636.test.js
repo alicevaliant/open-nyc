@@ -1,8 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { assertTriangleAreas } from '../support/house-mesh.js'
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
-import { Ray, Triangle, Vector3 } from 'three'
+import { Ray, Vector3 } from 'three'
 import { Batch, decode, features } from '../src/tiles.js'
 import { TILE } from '../src/geo.js'
 import { studiesFor } from '../src/study.js'
@@ -35,10 +36,7 @@ test('3029636: unique map part, finite packed relief under budget', () => {
   assert.equal(count, 1)
   assert.ok(index.length > 0 && index.length <= 36000)
   assert.ok(position.every(Number.isFinite) && detail.every(Number.isFinite))
-  for (let i = 0; i < index.length; i += 3) {
-    const t = new Triangle(points[index[i]], points[index[i + 1]], points[index[i + 2]])
-    assert.ok(t.getArea() > 1e-9, `collapsed triangle ${i / 3}`)
-  }
+  assertTriangleAreas(points, index, 1e-9, 'collapsed triangle')
 })
 
 function probe(origin, dir) {

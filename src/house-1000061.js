@@ -1,5 +1,6 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 
 const cream = 0xe7cba0, band = 0xc48165, brick = 0xb3634c, cap = 0xaca197
@@ -38,10 +39,6 @@ function mass(f, ring) {
   ], 71.5, 77.1)
   box(7.9, 77.09, -16.04, 13.73, 81.1, -6, 0xb59c87)
   box(8.45, 81.05, -12.04, 13.79, 84.35, -6.5, 0x8a8178)
-}
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
 }
 
 function sash(f, l, r, y, z, finish, tint) {

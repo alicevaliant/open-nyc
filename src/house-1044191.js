@@ -1,13 +1,10 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const stone = 0xd4cbbd, shade = 0xa29a91, joint = 0x857b70
 const plinth = 0x684d48, bronze = 0x75483b, gold = 0xcaa45b, dark = 0x382b2b
 const brass = 0x997440, glass = 0x474655, frame = 0x49434a
 const grade = -0.68
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function limestone(f, l, r, h) {
   panel(f, l, -0.5, r, 0.93, 0, stone)

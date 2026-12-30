@@ -1,5 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { packHouse } from '../support/house-mesh.js'
 import { Vector3, Triangle, Ray } from 'three'
 import { TILE } from '../src/geo.js'
 import { Batch } from '../src/tiles.js'
@@ -7,9 +8,7 @@ import { studiesFor } from '../src/study.js'
 import { draw } from '../src/house-1046764.js'
 import spec from '../surveys/1046764.json' with { type: 'json' }
 
-const mesh = new Batch()
-draw(mesh, spec)
-const { index, position, detail } = mesh.pack()
+const { index, position, detail } = packHouse(draw, spec)
 const origin = new Vector3(8268 * TILE / 4096, -0.68, -15882 * TILE / 4096)
 const axis = new Vector3(-22, 0, -12).normalize()
 const out = new Vector3(-axis.z, 0, axis.x)

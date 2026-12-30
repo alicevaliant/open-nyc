@@ -1,5 +1,6 @@
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // Three roof planes. At the rear the right party wall steps inward, then
 // the end splays around the shallow projection in the map footprint.
@@ -35,10 +36,6 @@ function mass(f, ring, { front, main, rear, setback, step }) {
 
 const stone = 0xd4c9b9, ashlar = 0xded5c9, trim = 0xe5dcd0, relief = 0xb7a897
 const shade = 0x89796a, iron = 0x312f31, brass = 0xc29b57
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // The center mullion continues through each transom.
 function sash(f, l, r, y, h, row, center) {

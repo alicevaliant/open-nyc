@@ -1,8 +1,9 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { assertTriangleAreas, meshProbe } from '../support/house-mesh.js'
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
-import { Ray, Triangle, Vector3 } from 'three'
+import { Vector3 } from 'three'
 import { Batch, decode, features } from '../src/tiles.js'
 import { TILE } from '../src/geo.js'
 import { studiesFor } from '../src/study.js'
@@ -35,27 +36,10 @@ test('3010833: unique tile match, sound triangles within the individual budget',
   assert.equal(matches, 1)
   assert.ok(index.length > 0 && index.length <= 36000)
   assert.ok(position.every(Number.isFinite) && detail.every(Number.isFinite))
-  for (let i = 0; i < index.length; i += 3) {
-    const t = new Triangle(vertices[index[i]], vertices[index[i+1]], vertices[index[i+2]])
-    assert.ok(t.getArea() > 1e-9, `collapsed triangle ${i/3}`)
-  }
+  assertTriangleAreas(vertices, index, 1e-9, 'collapsed triangle')
 })
 
-function hit(origin, direction) {
-  const ray = new Ray(new Vector3(...origin), new Vector3(...direction))
-  const p = new Vector3()
-  let nearest = Infinity, result
-  for (let i = 0; i < index.length; i += 3) {
-    const a = index[i], b = index[i+1], c = index[i+2]
-    if (!ray.intersectTriangle(vertices[a], vertices[b], vertices[c], false, p)) continue
-    const distance = p.distanceTo(ray.origin)
-    if (distance < nearest) {
-      nearest = distance
-      result = { y: p.y, out: p.z, kind: detail[a * 3 + 2] }
-    }
-  }
-  return result
-}
+const hit = meshProbe(vertices, index, detail, (p, kind) => ({ y: p.y, out: p.z, kind }))
 const top = (x, d) => hit([x, 50, -d], [0, -1, 0]).y
 const front = (x, y) => hit([x, y, 7], [0, 0, -1])
 function near(actual, expected, eps = 0.01) {

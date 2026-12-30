@@ -2,13 +2,10 @@ import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { wallPlan } from './facades.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0xf1dbb6, trim = 0xe8d5af, shadow = 0x735242
 const clay = 0xb87f59, bronze = 0x453a35, dark = 0x302e30
-
-function panel(f, l, b, r, t, z, tint, kind = 0) {
-  f.face([[l, b, z], [r, b, z], [r, t, z], [l, t, z]], tint, kind)
-}
 
 // Split the wall around the opening. The glazed plane sits behind its jambs.
 function light(f, x, width, bottom, top, center, row, side) {

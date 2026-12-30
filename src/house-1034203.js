@@ -1,6 +1,7 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0xb2997f, limestone = 0xe1d8c6, cream = 0xf5e8d1, sand = 0xb4a38d
 const shadow = 0x75685c, iron = 0x262429, glass = 0x526377
@@ -39,10 +40,6 @@ function shell({ face, box, length }, ring, fit) {
     box(x, fit.rear, -d - span, x + w, h - 0.14, -d, shadow)
     box(x - 0.04, h - 0.14, -d - span - 0.04, x + w + 0.04, h, -d + 0.04, 0x928983, 5)
   }
-}
-
-function panel({ face }, l, b, r, t, z, color, kind = 0) {
-  face([[l, b, z], [r, b, z], [r, t, z], [l, t, z]], color, kind)
 }
 
 // Cut real openings in each course. The middle three bays sit behind the outer pairs.

@@ -1,10 +1,7 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { wallPlan } from './facades.js'
 import { TILE } from './geo.js'
-
-function panel(f, l, b, r, t, z, color, kind = 0) {
-  f.face([[l,b,z],[r,b,z],[r,t,z],[l,t,z]], color, kind)
-}
 
 // Slice the brick field at each change of jamb so the glass can sit behind it.
 function facade(m, f, [a, b], holes, top, base, brick, stone) {

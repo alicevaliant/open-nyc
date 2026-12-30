@@ -1,5 +1,6 @@
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0xa85645,
   chalk = 0xeee9df,
@@ -17,10 +18,6 @@ const windows = [
   [0.65, 5.67, 1.59, 7.5], [2.55, 5.71, 3.53, 7.53], [4.42, 5.71, 5.39, 7.54],
   [0.68, 9, 1.62, 10.59], [2.56, 9.01, 3.51, 10.62], [4.45, 9.03, 5.41, 10.62],
 ]
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function facade(f, top) {
   const holes = [...basement, ...windows, entry]

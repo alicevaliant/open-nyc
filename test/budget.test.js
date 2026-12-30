@@ -15,7 +15,7 @@ test('large, high DPI and ultrawide backbuffers stay bounded', () => {
     assert.ok(Math.max(w, h) * r <= 2048)
   }
 })
-function scheduler(t) {
+function scheduler(t, secondDraws) {
   const canvas = new EventTarget(),
     frames = [],
     drawn = [],
@@ -65,16 +65,15 @@ function scheduler(t) {
     now = time
     frames.shift()(time)
   }
-  let more
   const request = frameLoop(
     canvas,
     (time) => {
       drawn.push(time)
-      return more
+      if (secondDraws) return () => secondDraws.push(now)
     },
     () => gl,
   )
-  return { gl, request, tick, frames, alerts, drawn, canvas, second: (f) => (more = f) }
+  return { gl, request, tick, frames, alerts, drawn, canvas }
 }
 test('frames coalesce, limit cadence and stop permanently on context loss', (t) => {
   const { canvas, request, tick, frames, alerts, drawn } = scheduler(t)
@@ -128,9 +127,8 @@ for (const fault of ['stalled', 'wait failed', 'no fence'])
   })
 
 test('a second picture waits for the first to finish, then goes out alone', (t) => {
-  const { gl, request, tick, frames, drawn, second } = scheduler(t)
   const finished = []
-  second(() => finished.push(performance.now()))
+  const { gl, request, tick, frames, drawn } = scheduler(t, finished)
   gl.result = gl.TIMEOUT_EXPIRED
   request()
   tick(0)

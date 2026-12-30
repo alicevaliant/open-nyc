@@ -1,12 +1,9 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 
 const rubble = 0x6a6160, dark = 0x493e3d, stone = 0x978778, pale = 0xc3b098,
   iron = 0x302932, pane = 0x38455b, slate = 0x484954, red = 0x872837
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // Cut the wall around a two-centred arch. The springing and apex set the
 // radius, including on the much steeper hood over the great window.

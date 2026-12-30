@@ -1,13 +1,10 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 
 // Kingsbridge Avenue. +z points out from the front doors, x toward the right tower.
 const brick = 0xb6a694, side = 0xa99888, light = 0xdbd2c0, trim = 0xeee9dc
 const ash = 0x8a8079, slate = 0x625d60, iron = 0x27272c, pane = 0x283143
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l,y,z],[r,y,z],[r,h,z],[l,h,z]],color,kind)
-}
 
 // Elliptical heads: in addition to the visible band, close the projecting soffit.
 function head({ face }, x, y, w, h, z, width, color, depth = 0) {

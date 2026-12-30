@@ -1,13 +1,10 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 
 const cream = 0xe1d7c9, mortar = 0xc8bcaf, rose = 0xb27366, red = 0x925447
 const frame = 0xe1e5e1, reveal = 0x807a72, glass = 0x587687, dark = 0x34393c
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // The gate and low concave front in the foreground do not belong to this part.
 // The lower 4 m of the high block is a closure, not another street elevation.

@@ -1,5 +1,6 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // One city outline joins the shrine and the Watson House. Plan coordinates
 // below use positive depth into the lot; rowFrame uses positive projection.
@@ -28,10 +29,6 @@ function rear(f) {
 
 const brick = 0x984537, ash = 0xb4a99d, light = 0xe1dbc9, white = 0xf4eee0
 const iron = 0x28272a, pane = 0x526070, dark = 0x4b4541
-
-function panel({ face }, x, y, r, h, z, tint, kind = 0) {
-  face([[x, y, z], [r, y, z], [r, h, z], [x, h, z]], tint, kind)
-}
 
 function ellipse({ face }, x, y, a, b, z, tint, kind = 0, rim = light) {
   const point = (i, w, h, d) => [x + w * Math.cos(i * Math.PI / 10), y + h * Math.sin(i * Math.PI / 10), d]

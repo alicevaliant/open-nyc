@@ -1,15 +1,12 @@
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { lettering } from './lettering.js'
 
 // 219 East 49th. Metres east along the street; positive z toward the curb.
 const cobalt = 0x29324b, mortar = 0x46506a, nickel = 0xc6c4b9
 const ivory = 0xeee6d8, iron = 0x25222a, terra = 0x995045
 const left = 0.525, right = 5.105
-
-function panel({ face }, l, b, r, t, z, color, kind = 0) {
-  face([[l,b,z], [r,b,z], [r,t,z], [l,t,z]], color, kind)
-}
 
 function shell(f, { ring, fit }) {
   const { face, box, length: w } = f

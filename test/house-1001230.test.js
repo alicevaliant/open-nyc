@@ -1,8 +1,9 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { assertTriangleAreas } from '../support/house-mesh.js'
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
-import { Ray, Triangle, Vector3 } from 'three'
+import { Ray, Vector3 } from 'three'
 import { Batch, decode, features } from '../src/tiles.js'
 import { studiesFor } from '../src/study.js'
 import { TILE } from '../src/geo.js'
@@ -53,10 +54,7 @@ function hit(x, y, z = 4, down = false) {
 
 test('90 Church: measured deck and parapet, no duplicate setback mass', () => {
   assert.ok(index.length / 3 < 12000)
-  for (let i = 0; i < index.length; i += 3) {
-    const tri = new Triangle(local[index[i]], local[index[i + 1]], local[index[i + 2]])
-    assert.ok(tri.getArea() > 1e-9)
-  }
+  assertTriangleAreas(local, index, 1e-9)
   assert.ok(local.every(p => p.y < 47.27 && p.y > 4.16))
   for (const z of [-3, -30]) assert.ok(Math.abs(hit(58, 90, z, true).y - 46.29) < 0.001)
   assert.ok(Math.abs(hit(58, 90, 0.1, true).y - 47.26) < 0.001)

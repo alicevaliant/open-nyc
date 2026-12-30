@@ -1,12 +1,9 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { lettering } from './lettering.js'
 
 const brick = 0x663d35, buff = 0xdbc297, brown = 0x4a302f, iron = 0x27272a
 const metal = 0xafa99e, glass = 0x304046, joint = 0xbfaa8c
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // Horizontal landing outside the glass door. The ramp runs right, in front
 // of the name panel; three short risers approach from the opposite end.

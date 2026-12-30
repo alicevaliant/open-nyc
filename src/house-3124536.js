@@ -1,12 +1,9 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0xa15b47, stone = 0xe5d3b8, dark = 0x383638, slate = 0x655f61
 const bonds = [0xa1503c, 0x974c38, 0xad5740, 0x944735, 0x9f503a, 0x8b4535]
-
-function panel(f, l, b, r, t, z, color, kind = 0) {
-  f.face([[l,b,z],[r,b,z],[r,t,z],[l,t,z]], color, kind)
-}
 
 // The north edge of the sorting floor steps down again at the service wing.
 function mass(f, plan, height) {

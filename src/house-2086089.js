@@ -1,12 +1,9 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const stone = 0x858483, trim = 0xb7b4aa, shade = 0x585656
 const slate = 0x545761, tin = 0x798593, ivory = 0xe1ded3, dark = 0x3a3332
-
-function panel(f, l, b, r, t, z, color, kind = 0) {
-  f.face([[l, b, z], [r, b, z], [r, t, z], [l, t, z]], color, kind)
-}
 
 // Each opening has its own reveal. The upper lights come to shallow points.
 function elevation(f, outline, d, lights) {

@@ -1,6 +1,7 @@
 // Frontage plane: Baxter Street. Both outer sections advance beyond the nave.
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 function shell({ face, length }, ring, fit) {
   const [a, b] = ring
@@ -41,10 +42,6 @@ function shell({ face, length }, ring, fit) {
 
 const brick = 0x9e8266, slate = 0x655e5a, stone = 0xd7c7a8, light = 0xeee1c7
 const recess = 0x776653, glass = 0x455057, iron = 0x322f2e, gold = 0xc19953
-
-function panel(f, l, b, r, t, z, color, kind = 0) {
-  f.face([[l,b,z], [r,b,z], [r,t,z], [l,t,z]], color, kind)
-}
 
 // Face the backing wall with coursed stone, leaving space for the recessed lights.
 function ashlar(f, w, t, openings) {

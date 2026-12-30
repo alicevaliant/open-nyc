@@ -1,9 +1,10 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { packHouse, assertTriangleAreas } from '../support/house-mesh.js'
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
-import { Ray, Triangle, Vector3 } from 'three'
-import { Batch, decode, features } from '../src/tiles.js'
+import { Ray, Vector3 } from 'three'
+import { decode, features } from '../src/tiles.js'
 import { TILE } from '../src/geo.js'
 import { draw } from '../src/house-5042188.js'
 import spec from '../surveys/5042188.json' with { type: 'json' }
@@ -25,9 +26,7 @@ test('Alice Austen House identifies just one part of the combined Staten Island 
   assert.equal(feature.properties.render_height, 7)
 })
 
-const mesh = new Batch()
-draw(mesh, spec)
-const { position, detail, index } = mesh.pack()
+const { position, detail, index } = packHouse(draw, spec)
 const points = []
 // Independent conversion from the map's harbor-facing edge to along,
 // height above grade and distance inland.
@@ -126,8 +125,5 @@ test('bounded footprint relief and no collapsed triangles in the packed drawing'
     assert.ok(x >= -0.43 && x < 18.85 && y >= -0.53 && y < 8.41 && z > -0.43 && z < 17.6)
     if (z > 11.26) assert.ok(x > 8.48 && x < 15.41)
   }
-  for (let i = 0; i < index.length; i += 3) {
-    const t = new Triangle(points[index[i]], points[index[i + 1]], points[index[i + 2]])
-    assert.ok(t.getArea() > 1e-9)
-  }
+  assertTriangleAreas(points, index, 1e-9)
 })

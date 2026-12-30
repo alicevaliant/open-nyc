@@ -1,14 +1,11 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { lettering } from './lettering.js'
 import { TILE } from './geo.js'
 
 const stone = 0xc5ae97, pale = 0xe5d3b7, brown = 0x806450, ashlar = 0x99795e
 const iron = 0x302c2c, glass = 0x566878, lead = 0x414454, slate = 0x48424a, copper = 0x669389
 const grade = -0.68
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l,y,z],[r,y,z],[r,h,z],[l,h,z]], color, kind)
-}
 
 function arc({ face }, x, h, inner, r, z, col, n = 14, turns = 1, joint = false) {
   const p = (i, t) => [x + t * Math.cos(Math.PI * turns * i/n), h + t * Math.sin(Math.PI * turns * i/n), z]

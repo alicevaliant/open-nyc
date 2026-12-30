@@ -1,6 +1,7 @@
 import earcut from 'earcut'
 import { lettering } from './lettering.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const stucco = 0xd4c9ba,
   oak = 0x453435,
@@ -9,10 +10,6 @@ const stucco = 0xd4c9ba,
   sill = 0x736861,
   brick = [0x975f4b, 0x69473c, 0x794633, 0x874e3e, 0x936653],
   stone = [0x766b65, 0xa7a098, 0x665e58, 0x958780, 0x615a5a]
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 const rect = (l, y, r, h) => [[l, y], [r, y], [r, h], [l, h]]
 const arc = (x, h, radius, rise = radius) => Array.from({ length: 17 }, (_, i) => {

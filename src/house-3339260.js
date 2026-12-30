@@ -1,13 +1,10 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // Litchfield Villa. The short, low wing to the right defines x = 0;
 // positive z looks out across the lawn. See the surveyed depth sections.
 const brick = 0xa16347, shade = 0x814d38, joint = 0x644639, stone = 0xdcc7a7
 const sill = 0xb59e82, light = 0xefe0c1, pane = 0x445260, iron = 0x434644, slate = 0x777674
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function arc(f, x, y, h, w, z, door = false) {
   const r = w / 2, t = h - r, a = x - r, b = x + r, lip = door ? 0.26 : 0.09

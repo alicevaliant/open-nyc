@@ -1,13 +1,10 @@
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0x9f5042, stone = 0xd3bc98, light = 0xe9d9b9, shade = 0x98846a
 const copper = 0x86604d, ridge = 0xb68565, dark = 0x392d29, iron = 0x322f33
 const glass = 0x43515c, patina = 0x5c826f
-
-function panel({ face }, l, b, r, t, z, color, kind = 0) {
-  face([[l, b, z], [r, b, z], [r, t, z], [l, t, z]], color, kind)
-}
 
 // Follow both party lines through the steep roof, lower well and rear block.
 function shell(f, ring, { cornice, peak, well, rear }) {

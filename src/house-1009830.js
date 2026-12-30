@@ -1,5 +1,6 @@
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // 75½ Bedford. Looking into the lot: +x toward No. 77, +z out to the gate.
 const brick = 0xaa5943,
@@ -15,10 +16,6 @@ const lights = [
   [0.52, 3.39, 2.64, 4.8],
   [0.48, 5.98, 2.59, 7.47],
 ]
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // Mortar and clipped stretchers. The taper and rake belong to the roof,
 // not to this wall; keep the bond continuous through changes of pier width.

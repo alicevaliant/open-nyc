@@ -1,14 +1,11 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 
 // Blackwell House. Across Main Street the low wing is on the right;
 // the last 2.8 m of mapped depth are a separate, much lower roof.
 const paint = 0xeeeae1, rail = 0xfff8ec, shade = 0xc3bfad, reveal = 0x68635b
 const sash = 0xcac4b4, glass = 0x435360, stone = 0x776f67, slate = 0x534f50, lead = 0x43474a
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function boards(f, l, y, r, h) {
   for (let i = Math.floor(y / 0.119); i * 0.119 < h; i++) {

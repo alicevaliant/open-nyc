@@ -1,14 +1,11 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { TILE } from './geo.js'
 
 const sand = 0xc2ad90, jamb = 0xa7957b, dark = 0x2d2a29, wood = 0x83442c
 const rock = [0x6f665c, 0x817a6d, 0x645853, 0x676567, 0x84786c, 0x534f4d, 0x686263, 0x75634e]
 const patina = 0x658c7c, slate = 0x665f5d
-
-function panel({ face }, l, b, r, t, z, color, kind = 0) {
-  face([[l, b, z], [r, b, z], [r, t, z], [l, t, z]], color, kind)
-}
 
 // The mortar plane has actual holes. Clip the facing courses against the
 // stone surrounds and the two different rakes, leaving narrow light joints.

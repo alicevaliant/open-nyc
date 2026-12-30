@@ -1,16 +1,13 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const ivory = 0xf3e8d5, stone = 0xe5d5bd, cream = 0xfff6e6, shadow = 0xb6a58f
 const frame = 0xbeb8aa, dark = 0x443c36, glass = 0x485a68, roof = 0x836e61
 const prince = [2.89, 5.08, 7.6, 10.04, 12.22]
 const greene = [1.44, 4.1, 6.79, 10.29, 12.9, 15.82, 19.1, 21.81, 24.41]
 const levels = [[6.63, 9.51], [11.09, 13.67], [15.36, 17.72], [19.51, 21.46]]
-
-function panel(f, l, y, r, h, z, color, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // The glass is behind the iron face. The low arch closes against the solid
 // strip above each light; the sill sits on the projecting course below it.

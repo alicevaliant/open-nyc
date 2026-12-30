@@ -1,6 +1,7 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const brick = 0xa65140, red = 0x894338, stone = 0xb2947c, pale = 0xdbc9b5
 const dark = 0x483b37, sash = 0xdcd5c7, slate = 0x455364, iron = 0x323d46
@@ -76,10 +77,6 @@ function belfry({ face, box }) {
   rim(31, 31.31, 1.78)
   rim(31.31, 31.5, 2.03)
   slope(31.5, 39.92, 1.86, 0)
-}
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
 }
 
 // Ten radial voussoirs and a shallow fan over each lower sash.

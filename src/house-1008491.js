@@ -1,11 +1,8 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const iron = 0xe3d5bf, light = 0xf7ebd4, shade = 0x948577, wall = 0xc3b19e
 const roof = 0x656267, pane = 0x5a626b, deep = 0x403939
-
-function panel(f, l, y, r, t, z, color, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, t, z], [l, t, z]], color, kind)
-}
 
 // Low line of the roof behind the cornice; two raised back strips and
 // the shallow transverse gable over the central Bond Street bays.

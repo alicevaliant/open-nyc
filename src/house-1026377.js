@@ -1,14 +1,11 @@
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { wallPlan } from './facades.js'
 import { lettering } from './lettering.js'
 
 const unit = TILE / 4096, white = 0xf3f1ea, cream = 0xd3cec0, grey = 0x88857e
 const brick = 0xcc6846, stone = 0x977365, lintel = 0xb89785, iron = 0x28252a
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function front(m, ring, f, holes) {
   const [a, b] = ring, w = f.length, { box } = f

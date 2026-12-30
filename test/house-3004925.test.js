@@ -1,14 +1,12 @@
 import assert from 'node:assert/strict'
+import { packHouse, assertTriangleAreas } from '../support/house-mesh.js'
 import test from 'node:test'
-import { Ray, Triangle, Vector3 } from 'three'
+import { Ray, Vector3 } from 'three'
 import { TILE } from '../src/geo.js'
-import { Batch } from '../src/tiles.js'
 import { draw } from '../src/house-3004925.js'
 import spec from '../surveys/3004925.json' with { type: 'json' }
 
-const m = new Batch()
-draw(m, spec)
-const { position, index, detail } = m.pack()
+const { position, index, detail } = packHouse(draw, spec)
 const points = []
 // Independently recover the frontage plane and positive inward depth in metres.
 const ux = 12, uz = -34, span = Math.hypot(ux, uz)
@@ -67,8 +65,5 @@ test('flight rises between the ironwork; no triangles across mapped footway', ()
   for (let i = 0; i < 10; i++) close(probe([8.22, 2, -2.34 + 0.217 * i], [0, -1, 0]).h, (i + 1) * 0.176)
   assert.ok(index.length / 3 < 9000)
   for (const p of points) assert.ok(p.z > -2.61 && p.z < 17.33 && p.x > -0.04 && p.x < 16.46)
-  for (let i = 0; i < index.length; i += 3) {
-    const t = new Triangle(points[index[i]], points[index[i + 1]], points[index[i + 2]])
-    assert.ok(t.getArea() > 1e-8)
-  }
+  assertTriangleAreas(points, index, 1e-8)
 })

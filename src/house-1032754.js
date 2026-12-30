@@ -1,10 +1,7 @@
 import { lettering } from './lettering.js'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
-
-function panel({ face }, l, b, r, h, z, color, kind = 0) {
-  face([[l, b, z], [r, b, z], [r, h, z], [l, h, z]], color, kind)
-}
+import { panel } from './kit/panel.js'
 
 function local({ length }, ring) {
   const [a, b] = ring, unit = TILE / 4096

@@ -1,14 +1,11 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const stone = 0xdbcdb9, cream = 0xeee4d2, ash = 0xb7a996, shadow = 0x84786d
 const green = 0x659183, bronze = 0x473e32, glass = 0x475667
 const deck = 29.68 // Preserve the map equipment datum outside the measured north strip.
-
-function panel({ face }, l, b, r, h, z, tint, kind = 0) {
-  face([[l, b, z], [r, b, z], [r, h, z], [l, h, z]], tint, kind)
-}
 
 function mass(f, ring, fit) {
   const { length: w, face } = f

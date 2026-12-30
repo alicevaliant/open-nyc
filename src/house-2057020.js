@@ -1,13 +1,10 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // East Gun Hill Road. Local x runs toward Holland Avenue; +z is out.
 const buff = 0xc2a171, ochre = 0xa98960, stone = 0xab937b, cream = 0xd2baa0
 const trim = 0x867360, iron = 0x393333, glass = 0x383638
 const patina = 0x548478, slate = 0x3c4d4a
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // Ring of stone and the reveal underneath. The belfry arches have
 // open throats, while the windows below have pale filled lunettes.

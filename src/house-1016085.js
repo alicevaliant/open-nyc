@@ -1,6 +1,7 @@
 import { TILE } from './geo.js'
 import { lettering } from './lettering.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { wallPlan } from './facades.js'
 
 // 33 Union Square West. The 2008 view starts above street level.
@@ -8,10 +9,6 @@ const grade = -0.9
 const stone = 0xe9dbc1, band = 0xc2aa8e, relief = 0xf5e9d1, buff = 0xd3b494
 const iron = 0x3c3536, reveal = 0x776356, dark = 0x554339
 const W = Math.hypot(9, 17) * TILE / 4096, mid = W / 2
-
-function panel(f, l, y, r, h, z, c, kind = 0) {
-  f.face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], c, kind)
-}
 
 // Repeated diamonds stand in for small carved rosettes, not a carving survey.
 function lace(f, l, y, r, h, z, n) {

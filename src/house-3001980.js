@@ -1,6 +1,7 @@
 import earcut from 'earcut'
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { corniceBands } from './kit/cornice.js'
 
 // 76 Pierrepont. +z projects toward the street, y=0 is the sidewalk.
@@ -55,10 +56,6 @@ function shell({ length: w, face }, { ring, fit }) {
   for (const [p, q] of [[right, C], [C, D]]) wall(p, q, b)
   for (const [p, q] of [[D, E], [E, F], [Q, I], [I, left]]) wall(p, q, a)
   for (const [p, q] of [[F, G], [G, H], [H, Q]]) wall(p, q, low)
-}
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
 }
 
 function rect(l, y, r, h) {

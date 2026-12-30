@@ -1,8 +1,9 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { assertTriangleAreas, depthHit } from '../support/house-mesh.js'
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
-import { Ray, Triangle, Vector3 } from 'three'
+import { Vector3 } from 'three'
 import { Batch, decode, features } from '../src/tiles.js'
 import { studiesFor } from '../src/study.js'
 import { TILE } from '../src/geo.js'
@@ -24,16 +25,7 @@ for (let i = 0; i < position.length; i += 3) {
   points.push(new Vector3(x * u + z * v, position[i + 1] + 0.68, x * v - z * u))
 }
 function hit(x, y, d = -4, down = false) {
-  const ray = new Ray(new Vector3(x, y, d), down ? new Vector3(0, -1, 0) : new Vector3(0, 0, 1))
-  const p = new Vector3()
-  let best
-  for (let i = 0; i < index.length; i += 3) {
-    const a = index[i], b = index[i + 1], c = index[i + 2]
-    if (!ray.intersectTriangle(points[a], points[b], points[c], false, p)) continue
-    const distance = ray.origin.distanceTo(p)
-    if (!best || distance < best.distance) best = { y: p.y, d: p.z, kind: detail[3 * a + 2], distance }
-  }
-  return best
+  return depthHit(points, index, detail, [x, y, d], down ? [0, -1, 0] : [0, 0, 1])
 }
 const top = (x, d) => hit(x, 95, d, true)?.y
 function near(value, expected, epsilon = 0.005) {
@@ -46,10 +38,7 @@ test('1017089 uses one exact polygon and does not transfer to an edited ring', (
   const ring = matches[0]
   ring[1].x++
   assert.equal(fit(feature, [ring], spec.bin), undefined)
-  for (let i = 0; i < index.length; i += 3) {
-    const tri = new Triangle(points[index[i]], points[index[i + 1]], points[index[i + 2]])
-    assert.ok(tri.getArea() > 1e-9, `triangle ${i / 3}`)
-  }
+  assertTriangleAreas(points, index, 1e-9, 'triangle')
 })
 
 test('34th base, paired sashes, relief and main roof survive packing', () => {

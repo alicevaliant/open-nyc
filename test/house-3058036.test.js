@@ -1,17 +1,16 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { packHouse, assertTriangleAreas } from '../support/house-mesh.js'
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
-import { Ray, Triangle, Vector3 } from 'three'
-import { Batch, decode, features } from '../src/tiles.js'
+import { Ray, Vector3 } from 'three'
+import { decode, features } from '../src/tiles.js'
 import { TILE } from '../src/geo.js'
 import { studiesFor } from '../src/study.js'
 import { draw } from '../src/house-3058036.js'
 import spec from '../surveys/3058036.json' with { type: 'json' }
 
-const batch = new Batch()
-draw(batch, spec)
-const { position, detail, index } = batch.pack()
+const { position, detail, index } = packHouse(draw, spec)
 const vertices = []
 // From the decoded front seam, metres to street right, up and inward.
 for (let i = 0; i < position.length; i += 3) {
@@ -59,10 +58,7 @@ test('3058036: exact ring selects one mesh', () => {
 
 test('3058036: no collapsed packed triangles', () => {
   assert.ok(index.length < 12000 * 3)
-  for (let i = 0; i < index.length; i += 3) {
-    const triangle = new Triangle(vertices[index[i]], vertices[index[i + 1]], vertices[index[i + 2]])
-    assert.ok(triangle.getArea() > 1e-9, `triangle ${i / 3}`)
-  }
+  assertTriangleAreas(vertices, index, 1e-9, 'triangle')
 })
 
 test('Walt Whitman: hip ridges, entrance tablet, stepped rear', () => {

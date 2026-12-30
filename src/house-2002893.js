@@ -1,12 +1,9 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { lettering } from './lettering.js'
 
 const ashlar = 0xd9c8b5, brown = 0xaf9986, light = 0xf1e4d4, shade = 0x907765
 const metal = 0x342f33, pane = 0x3e474f, sill = 0xb4aea2, roof = 0x827870
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 // Splayed joints above the round heads; the fanlights continue the iron sash.
 function arch(f, x, z, half, entry, wing) {

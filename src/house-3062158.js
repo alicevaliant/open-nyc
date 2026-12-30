@@ -1,14 +1,11 @@
 import earcut from 'earcut'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 // 66 North 6th Street, looking southwest. The 2013 view shows the
 // opening shuttered. No performance billing or business signs.
 const brick = 0xb4a887, sill = 0x90826a, stone = 0xc6b797, tile = 0x48423d
 const dark = 0x252421, metal = 0x56544e, trim = 0xa09d90, silver = 0xc6c4bc
-
-function panel({ face }, l, y, r, h, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-}
 
 function rectangle(l, y, r, h) {
   return [[l, y], [r, y], [r, h], [l, h]]

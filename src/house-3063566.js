@@ -1,12 +1,9 @@
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 
 const sandstone = 0xd0ad83, rustication = 0xc6a276, joint = 0x927052
 const light = 0xedd2a7, shade = 0x87654c, deep = 0x553e35
 const glass = 0x3e4b49, sash = 0x504137
-
-function panel({ face }, l, y, r, top, z, color, kind = 0) {
-  face([[l, y, z], [r, y, z], [r, top, z], [l, top, z]], color, kind)
-}
 
 function pediment(f, x, y, r, rise, z) {
   f.box(x - r, y - 0.14, -0.05, x + r, y, z, light)

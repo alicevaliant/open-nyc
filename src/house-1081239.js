@@ -1,6 +1,7 @@
 // Saint Catherine of Siena: an East 68th Street front and setback belfry.
 import { TILE } from './geo.js'
 import { rowFrame } from './row-frame.js'
+import { panel } from './kit/panel.js'
 import { wallPlan } from './facades.js'
 
 const red = 0xb55f46, mortar = 0x794133, pale = 0xe5d4b8, shadow = 0x8c7665
@@ -50,10 +51,6 @@ function mason(m, [a,b], length) {
     if (ids.length === 3) m.indices.push(...ids)
     else m.quad(...ids)
   }
-}
-
-function panel(f,l,b,r,t,z,color,kind = 0) {
-  f.face([[l,b,z],[r,b,z],[r,t,z],[l,t,z]],color,kind)
 }
 
 function wall(brick,l,r,t,z,holes) {
