@@ -112,6 +112,16 @@ function render() {
     results.map(card).join('') ||
     `<div class="empty"><h2>${matches.length ? 'Matches in another section' : 'No plate matches yet'}</h2>
     <p>${matches.length ? 'Switch to All to see the other plates.' : 'Try a shorter observation, or keep an unmatched detail in the building’s drawing.'}</p><button id="clear" data-reset="${matches.length === 0}">${matches.length ? 'Show all matches' : 'Reset index'}</button></div>`
+  if (!matches.length && query.length > 1) {
+    const retries = [...new Set(words(search.value))]
+      .filter((word) => plates.some((p) => p.tokens.includes(singular(word))))
+      .slice(0, 5)
+    if (retries.length) {
+      $('.empty p').innerHTML = `Try these details separately:<br>${retries
+        .map((word) => `<button data-retry="${esc(word)}">${esc(word)}</button>`)
+        .join(' ')}`
+    }
+  }
   showLeads(query)
   observe($('#plates'))
 }
@@ -223,7 +233,9 @@ function wireView(p) {
 function route() {
   repaint?.disconnect()
   sheet.querySelectorAll('[data-plot]').forEach((c) => miniature.unobserve(c))
-  current = plates.find((p) => p.id === location.hash.slice(1))
+  // Questions graduate to parts under the same name. Keep old bookmarks useful.
+  const id = location.hash.slice(1)
+  current = plates.find((p) => p.id === id) || parts.find((p) => p.id === id.replace(/^gap\//, 'part/'))
   if (!current) {
     dialog.close()
     return
@@ -273,7 +285,12 @@ dialog.oncancel = (e) => {
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button')
   if (!b) return
-  if (b.dataset.tab || b.id === 'clear') {
+  if (b.dataset.retry) {
+    search.value = b.dataset.retry
+    tab = 'all'
+    render()
+    search.focus()
+  } else if (b.dataset.tab || b.id === 'clear') {
     if (b.dataset.reset === 'true') search.value = ''
     tab = b.dataset.tab || 'all'
     render()

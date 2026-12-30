@@ -4,7 +4,7 @@ import { Triangle, Vector3 } from 'three'
 import { Batch } from '../src/batch.js'
 import { rowFrame } from '../src/row-frame.js'
 import { catalog } from '../scripts/study-references.js'
-import { leads, modules, search, toolkit } from '../scripts/toolkit.js'
+import { leads, modules, search, suggestions, toolkit } from '../scripts/toolkit.js'
 
 const entries = catalog({ includeHelpers: true })
 const byBin = new Map(entries.map(e => [e.bin, e]))
@@ -62,11 +62,25 @@ test('observations find both known parts and unmet needs; function names open di
   assert.deepEqual(names('curved balconies'), ['curvedBalcony'])
   assert.ok(names('pointed arches').includes('lancetHalf'))
   assert.ok(names('pointed arches').includes('twoCenteredLancet'))
+  assert.deepEqual(names('wrought iron scrolls'), ['ironScroll'])
+  assert.deepEqual(names('angled window face'), ['cantedOriel'])
+  assert.deepEqual(names('slatted decks'), ['bars'])
+  assert.deepEqual(names('circular arcs'), ['twoCenteredLancet'])
   assert.deepEqual(names('unmapped feature'), [])
 })
 
+test('a miss can suggest the individual details without claiming the whole assembly', () => {
+  const query = 'fire escape pickets'
+  assert.deepEqual(search(book, query), [])
+  const hints = suggestions(book, query)
+  assert.ok(hints.some(h => h.word === 'pickets' && h.names.includes('bars')))
+  assert.ok(hints.some(h => h.word === 'escape' && h.names.includes('fireEscape')))
+  assert.deepEqual(suggestions(book, 'narrow ladder'), [{ word: 'ladder', names: ['fireEscape'] }])
+  assert.deepEqual(suggestions(book, 'unmapped feature'), [])
+})
+
 test('unreviewed leads count distinct drawings, not uses, reviewed helpers or kit names', () => {
-  const sample = ['one', 'two'].map(source => ({ source, helpers: ['quoin', 'scroll', 'panel'] }))
+  const sample = ['one', 'two'].map(source => ({ source, helpers: ['quoin', book.gaps[0].helper, 'panel'] }))
   sample[0].helpers.push('quoin', 'oneOff', 'oneOff')
   const expected = [{ helper: 'quoin', count: 2, sources: ['one', 'two'] }]
   assert.deepEqual(leads(sample, ''), expected)

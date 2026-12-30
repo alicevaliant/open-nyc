@@ -1,14 +1,5 @@
 [
   {
-    "name": "ironScroll",
-    "title": "Iron scrolls",
-    "terms": ["scroll", "iron", "ironwork", "curl", "spiral", "volute", "grille", "railing", "stoop", "iron scroll", "rail"],
-    "question": "Can one spiral path serve a flat grille and a solid stoop curl if each drawing picks the plane and section?",
-    "related": ["traceryBar", "sweptRail"],
-    "helper": "scroll",
-    "examples": [2000230, 3104423]
-  },
-  {
     "name": "dormerCheek",
     "title": "Dormer cheeks",
     "terms": ["dormer", "cheek", "roof", "pitch", "gable", "shed", "siding", "shingle", "board"],
@@ -27,15 +18,6 @@
     "examples": [3002221, 1008662]
   },
   {
-    "name": "cantedOriel",
-    "title": "Canted oriel windows",
-    "terms": ["oriel", "bay", "canted", "projection", "window", "pane", "spandrel", "mullion", "bay window", "projecting"],
-    "question": "Can four plan points define three bay faces without fixing the pane divisions or spandrel details?",
-    "related": ["panel", "dividedLight"],
-    "helper": "oriel",
-    "examples": [4079228, 1034213]
-  },
-  {
     "name": "fireEscape",
     "title": "Fire escape stairs",
     "terms": ["fire", "escape", "stair", "flight", "tread", "stringer", "landing", "ladder", "platform", "stairwell", "fire escape", "staircase", "step"],
@@ -43,15 +25,6 @@
     "related": ["cappedSteps", "bars"],
     "helper": "escape",
     "examples": [1007207, 1019827]
-  },
-  {
-    "name": "twoCenteredLancet",
-    "title": "Two-centered lancets",
-    "terms": ["lancet", "arch", "pointed", "gothic", "circular", "arc", "cusp", "spring", "two centered", "two centred", "pointed arch"],
-    "question": "Can two circular arcs replace the quadratic lancetHalf where needed, leaving each drawing to shape its stone bands?",
-    "related": ["lancetHalf", "archHead"],
-    "helper": "lancet",
-    "examples": [1079992, 1083200]
   },
   {
     "name": "roofTank",

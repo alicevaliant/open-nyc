@@ -1,4 +1,5 @@
 import { rowFrame } from '../../row-frame.js'
+import { twoCenteredLancet } from '../../kit/two-centered-lancet.js'
 
 const stone = 0x978b7c, trim = 0xd3b7a4, cap = 0xead2ba, sand = 0xbe9f90
 const shadow = 0x63524c, iron = 0x352f2e, lead = 0x92aba6, glass = 0x26393c
@@ -6,9 +7,9 @@ const shadow = 0x63524c, iron = 0x352f2e, lead = 0x92aba6, glass = 0x26393c
 // A two-centred pointed arch. Run a reveal back from its rim; the recessed
 // field in the side bays is plaster, not glazing.
 function lancet({ face, box }, x, sill, spring, top, radius, band, depth, field) {
-  const rise = top - spring
-  const centre = (rise ** 2 - radius ** 2) / (2 * radius)
-  const theta = Math.atan2(rise, centre)
+  const { points, radius: arcRadius } = twoCenteredLancet({
+    halfSpan: radius, rise: top - spring, segments: 10, spacing: 'angle',
+  })
   const recess = depth * 0.25
   const rect = (l, b, r, t, z, col) => face([[l,b,z],[r,b,z],[r,t,z],[l,t,z]], col)
   rect(x-radius, sill, x+radius, spring, recess, field)
@@ -17,12 +18,12 @@ function lancet({ face, box }, x, sill, spring, top, radius, band, depth, field)
     const edge = j + sign * band
     box(Math.min(j, edge), sill, 0, Math.max(j, edge), spring, depth, sand)
     box(j - band, spring - 0.1, 0, j + band, spring + 0.06, depth + 0.07, trim)
+    // Keep the cathedral’s rim wider at the spring line and raised at the cusp.
     const p = (i, b, z) => {
-      const t = i * theta / 10
-      return [x + sign * (radius + b + centre * (1 + b / radius)) * Math.cos(t) -
-        sign * centre * (1 + b / radius), spring + (radius + centre + b) * Math.sin(t), z]
+      const [dx, dy] = points[i]
+      return [x + sign * dx * (1 + b / radius), spring + dy * (1 + b / arcRadius), z]
     }
-    for (let i = 0; i < 10; i++) {
+    for (let i = 0; i < points.length - 1; i++) {
       const next = i + 1
       face([[x,spring,recess],p(i,0,recess),p(next,0,recess)], field)
       face([p(i,0,recess),p(i,0,depth),p(next,0,depth),p(next,0,recess)], shadow)

@@ -1,6 +1,7 @@
 import earcut from 'earcut'
 import { lettering } from '../../lettering.js'
 import { rowFrame } from '../../row-frame.js'
+import { cantedOriel } from '../../kit/oriel.js'
 import { panel } from '../../kit/panel.js'
 
 const stucco = 0xd4c9ba,
@@ -114,20 +115,18 @@ function oriel(f) {
   const { face, box } = f
   // Canted upper window over the flat triplet. Left jamb partly hidden by tree.
   const corners = [[1.71, -0.55], [2.25, -0.04], [3.07, -0.04], [3.61, -0.55]]
-  for (let i = 0; i < 3; i++) {
-    const [x, z] = corners[i], [r, t] = corners[i + 1]
-    const p = (u, y, offset = 0) => [x + u * (r - x), y, z + u * (t - z) + offset]
-    face([p(0, 4.48), p(1, 4.48), p(1, 6.03), p(0, 6.03)], 0x637889, 9.375)
+  cantedOriel(f, { corners }, ({ strip }) => {
+    strip(0, 4.48, 1, 6.03, 0, 0x637889, 9.375)
     for (let k = 0; k <= 3; k++) {
       const a = k / 3, w = k === 0 || k === 3 ? 0.054 : 0.013
-      face([p(a - w, 4.48, 0.029), p(a + w, 4.48, 0.029), p(a + w, 6.03, 0.029), p(a - w, 6.03, 0.029)], oak)
+      strip(a - w, 4.48, a + w, 6.03, 0.029, oak)
     }
     for (let k = 1; k < 6; k++) {
       const h = 4.48 + k * 0.25, t = k === 5 ? 0.08 : 0.018
-      face([p(0, h, 0.042), p(1, h, 0.042), p(1, h + t, 0.042), p(0, h + t, 0.042)], oak)
+      strip(0, h, 1, h + t, 0.042, oak)
     }
-    for (const h of [4.35, 5.98]) face([p(0, h), p(1, h), p(1, h + 0.14), p(0, h + 0.14)], shade)
-  }
+    for (const h of [4.35, 5.98]) strip(0, h, 1, h + 0.14, 0, shade)
+  })
   for (const h of [4.35, 6.12]) face(corners.map(([x, z]) => [x, h, z]), oak)
   for (const x of [2.26, 3.04]) box(x - 0.083, 4.14, -0.55, x + 0.083, 4.35, -0.17, sill)
 }

@@ -62,9 +62,12 @@ export async function toolkit(entries, { meshes = false } = {}) {
   return { studies: entries.length, parts: cards, gaps: questions }
 }
 
+function words(text) {
+  return text.replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase().match(/[a-z0-9]+/g) ?? []
+}
+
 function tokens(text) {
-  const words = text.replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase().match(/[a-z0-9]+/g) ?? []
-  return words.map(s => s.replace(/ies$/, 'y').replace(/(ch|sh|ss|x|z)es$/, '$1').replace(/([^s])s$/, '$1'))
+  return words(text).map(s => s.replace(/ies$/, 'y').replace(/(ch|sh|ss|x|z)es$/, '$1').replace(/([^s])s$/, '$1'))
 }
 
 // Exact names open a recipe; observations can match several parts and gaps together.
@@ -78,6 +81,17 @@ export function search(book, query) {
     const tags = tokens([c.name, c.title, c.family, c.helper, ...c.terms].join(' '))
     return wanted.every(word => tags.includes(word))
   })
+}
+
+// A plate for pickets is not a recipe for a whole fire escape. Let the
+// modeler decide which detail to look up when the full phrase misses.
+export function suggestions(book, query) {
+  const retries = []
+  for (const word of new Set(words(query))) {
+    const hits = search(book, word)
+    if (hits.length) retries.push({ word, names: hits.map(c => c.name) })
+  }
+  return retries.sort((a, b) => a.names.length - b.names.length).slice(0, 5)
 }
 
 // Find new prompts as the city grows. Count drawings, not call sites, and keep
@@ -99,7 +113,7 @@ export function leads(entries, query) {
 }
 
 function printLeads(found) {
-  if (!found.length) return console.log('No repeated local name matched.')
+  if (!found.length) return console.log('No unreviewed name matched. Search without --leads for parts and reviewed questions.')
   console.log('Unreviewed local names, not shared parts. Compare the drawings before extracting anything.')
   for (const { helper, count, sources } of found) console.log(`${helper} (${count})  ${sources.join('  ')}`)
 }
@@ -156,6 +170,12 @@ async function main(args) {
   if (!cards.length) {
     const local = leads(entries, query)
     if (local.length) return printLeads(local)
+    const retries = suggestions(book, query)
+    if (retries.length) {
+      console.log('No card matches the whole phrase. Try these details separately:')
+      for (const { word, names } of retries) console.log(`  ${word} → ${names.join(', ')}`)
+      return
+    }
     console.log('No matching card. Try fewer words, or --leads with a local helper name.')
     return
   }

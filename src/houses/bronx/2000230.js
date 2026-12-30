@@ -5,6 +5,7 @@ import { cappedSteps } from '../../kit/entrances.js'
 import { panel } from '../../kit/panel.js'
 import { frontPlan } from '../../kit/plan.js'
 import { roofCap } from '../../kit/roofs.js'
+import { ironScroll } from '../../kit/scrolls.js'
 import { dividedLight } from '../../kit/windows.js'
 
 const brick = 0xac6846, shaded = 0x86543f, red = 0x965137
@@ -270,11 +271,9 @@ function railCurve(f, x, line, radius, color) {
   }
 }
 
-function scroll(centerY, centerZ, size, sign) {
-  return Array.from({ length: 13 }, (_, i) => {
-    const t = i / 12, a = sign * (0.76 + 7.25 * t), r = size * (1 - 0.84 * t)
-    return [centerY + r * Math.cos(a), centerZ + 0.84 * r * Math.sin(a)]
-  })
+function stairCurl(centerY, centerZ, radius, sign) {
+  return ironScroll({ radius, segments: 12, start: sign * 0.76, sweep: sign * 7.25, taper: 0.84 },
+    (cos, sin, r) => [centerY + r * cos, centerZ + 0.84 * r * sin])
 }
 
 function stoop(f) {
@@ -300,11 +299,11 @@ function stoop(f) {
     for (let i = 0; i < 11; i++) {
       const z = start + 0.13 + 0.315 * i, y = top(z)
       railCurve(f, x, [[y - 0.69, z], [y - 0.38, z], [y - 0.08, z + 0.015]], 0.0115, iron)
-      const curls = [scroll(y - 0.23, z + 0.09, 0.125, -1), scroll(y - 0.53, z + 0.10, 0.119, 1)]
+      const curls = [stairCurl(y - 0.23, z + 0.09, 0.125, -1), stairCurl(y - 0.53, z + 0.10, 0.119, 1)]
       for (const curl of curls) railCurve(f, x, curl, 0.011, iron)
     }
-    railCurve(f, x, scroll(top(start) - 0.25, 0.62, 0.155, 1), 0.014, iron)
-    railCurve(f, x, scroll(top(start) - 0.5, 0.67, 0.145, -1), 0.013, iron)
+    railCurve(f, x, stairCurl(top(start) - 0.25, 0.62, 0.155, 1), 0.014, iron)
+    railCurve(f, x, stairCurl(top(start) - 0.5, 0.67, 0.145, -1), 0.013, iron)
   }
   return foot
 }

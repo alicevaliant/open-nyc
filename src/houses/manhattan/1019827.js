@@ -1,5 +1,6 @@
 import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
+import { bars } from '../../kit/bars.js'
 import { panel } from '../../kit/panel.js'
 
 // Former Engine 16. The frame starts at the west jamb on East 25th;
@@ -163,13 +164,17 @@ function storeys(f) {
   }
 }
 
-function escape({ face, box }) {
+function escape(f) {
+  const { face, box } = f
   const low = 5.03, high = 9.48
+  const firstPicket = 0.21, pitch = 0.14, halfWidth = 0.01
   for (const [y, r] of [[low, 6.38], [high, 4.33]]) {
     box(0.19, y - 0.11, -0.02, r, y, 0.98, iron)
     box(0.19, y + 0.94, 0.94, r, y + 0.98, 0.98, iron)
     for (const x of [0.19, r - 0.038]) box(x, y + 0.94, 0, x + 0.038, y + 0.98, 0.98, iron)
-    for (let x = 0.21; x < r; x += 0.14) box(x, y, 0.95, x + 0.02, y + 0.94, 0.97, iron)
+    bars(f, { x: firstPicket + halfWidth, count: Math.ceil((r - firstPicket) / pitch), pitch }, [
+      [halfWidth, y, y + 0.94, 0.95, 0.97, iron],
+    ])
   }
   for (const z of [0.26, 0.88]) {
     face([[5.68, low, z], [5.84, low, z], [2.27, high, z], [2.11, high, z]], iron)

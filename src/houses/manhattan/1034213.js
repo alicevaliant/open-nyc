@@ -1,6 +1,7 @@
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { cantedOriel } from '../../kit/oriel.js'
 
 const brick = 0x9f5042, stone = 0xd3bc98, light = 0xe9d9b9, shade = 0x98846a
 const copper = 0x86604d, ridge = 0xb68565, dark = 0x392d29, iron = 0x322f33
@@ -40,12 +41,7 @@ function shell(f, ring, { cornice, peak, well, rear }) {
 function oriel(f, x, levels) {
   const { face, box } = f
   const path = [[-1.36, 0.035], [-0.78, 0.72], [0.78, 0.72], [1.36, 0.035]]
-  for (let i = 0; i < 3; i++) {
-    const [a, z] = path[i], [c, v] = path[i + 1]
-    const p = (u, h, relief) => [x + (a + u * (c - a)) * (1 + relief * 0.32), h, z + u * (v - z) + relief]
-    function strip(l, b, r, t, d, tint, kind = 0) {
-      face([p(l, b, d), p(r, b, d), p(r, t, d), p(l, t, d)], tint, kind, i === 1 ? 1 : 0.82)
-    }
+  cantedOriel(f, { corners: path, x, flare: 0.32, sideLight: 0.82 }, ({ point: p, strip }, i) => {
     function course(y, h, d, color) {
       strip(0, y, 1, y + h, d, color)
       for (const t of [y, y + h]) face([p(0, t, 0), p(1, t, 0), p(1, t, d), p(0, t, d)], dark)
@@ -66,7 +62,7 @@ function oriel(f, x, levels) {
         face([p(0.11, y + 1.37, 0.18), p(0.89, y + 1.37, 0.18), p(0.5, y + 1.68, 0.18)], dark)
       }
     }
-  }
+  })
   for (const [u, d] of path) {
     for (const y of levels) {
       box(x + u - 0.051, y - 1.13, d - 0.042, x + u + 0.051, y + 1.08, d + 0.104, copper)

@@ -6,6 +6,7 @@ import { cornice, corniceBands } from '../../src/kit/cornice.js'
 import { curtainGrid } from '../../src/kit/curtain.js'
 import { cappedSteps } from '../../src/kit/entrances.js'
 import { lancetHalf } from '../../src/kit/lancet.js'
+import { cantedOriel } from '../../src/kit/oriel.js'
 import { panel } from '../../src/kit/panel.js'
 import { frontPlan, depthPlan } from '../../src/kit/plan.js'
 import { sweptRail, turned } from '../../src/kit/profiles.js'
@@ -13,7 +14,9 @@ import { rakeBands, traceryBar } from '../../src/kit/rake.js'
 import { roofCap } from '../../src/kit/roofs.js'
 import { roundel } from '../../src/kit/roundels.js'
 import { rectReveal, sashFrame } from '../../src/kit/sash.js'
+import { ironScroll } from '../../src/kit/scrolls.js'
 import { trimBands } from '../../src/kit/trim.js'
+import { twoCenteredLancet } from '../../src/kit/two-centered-lancet.js'
 import { dividedLight } from '../../src/kit/windows.js'
 
 export const parts = {
@@ -43,6 +46,25 @@ export const parts = {
           s.band(0, -0.12, 0, 0.08, 0x775644)
           s.band(0, 0.08, 0.14, 0.08, 0xcc9564)
         })
+      }
+    },
+  },
+  twoCenteredLancet: {
+    family: 'Openings', title: 'Pointed arch from circular arcs', bin: 1083200,
+    terms: ['lancet', 'gothic', 'portal', 'blind', 'recessed', 'cusp', 'spring', 'two centered', 'two centred'],
+    use: 'Mirror the right arc about the opening center. Space points by angle (default) or height. Fit the rim separately.',
+    limit: 'Both centers lie on the spring line. Rise must exceed half the span. For quadratic sides use lancetHalf.',
+    draw(f) {
+      const inner = twoCenteredLancet({ halfSpan: 0.8, rise: 1.1, segments: 10, spacing: 'height' })
+      const rim = twoCenteredLancet({ halfSpan: 0.95, rise: 1.25, segments: 10, spacing: 'height' })
+      for (const side of [-1, 1]) {
+        const point = ([dx, dy], z) => [1 + side * dx, 2 + dy, z]
+        for (let i = 1; i < inner.points.length; i++) {
+          const a = inner.points[i - 1], b = inner.points[i]
+          f.face([point(a, 0.1), point(b, 0.1), point(rim.points[i], 0.1), point(rim.points[i - 1], 0.1)], 0xc19979)
+          f.face([point(a, 0.1), point(b, 0.1), point(b, -0.2), point(a, -0.2)], 0x604434)
+          f.face([[1, 2, -0.2], point(a, -0.2), point(b, -0.2)], 0x334655)
+        }
       }
     },
   },
@@ -113,6 +135,28 @@ export const parts = {
       })
     },
   },
+  cantedOriel: {
+    family: 'Windows', title: 'Canted oriel windows', bin: 1034213,
+    terms: ['oriel', 'bay', 'canted', 'projection', 'window', 'pane', 'spandrel', 'mullion', 'projecting',
+      'angled', 'oblique', 'face', 'polygonal', 'panel', 'slanted', 'cheek'],
+    use: 'Trace four [x, z] corners left to right. Strip ends are fractions of a face. Flare spreads raised details about the supplied x.',
+    limit: 'Relief adds to facade z, not along each face normal. Fit panes, returns and supports separately.',
+    draw(f) {
+      const corners = [[-1.36, 0.035], [-0.78, 0.72], [0.78, 0.72], [1.36, 0.035]]
+      // One tier. Strip: left fraction, bottom, right fraction, top, relief, color, kind.
+      const y = 15.77
+      cantedOriel(f, { corners, x: 3.256, flare: 0.32, sideLight: 0.82 }, ({ strip, point }, i) => {
+        strip(0, y - 1.16, 1, y + 1.09, 0, 0x392d29)
+        strip(0.12, y - 1, 0.88, y + 0.99, 0.012, 0x43515c, 9.375)
+        strip(0.08, y, 0.92, y + 0.084, 0.046, 0x392d29)
+        strip(0, y + 1.075, 1, y + 1.215, 0.132, 0x392d29)
+        strip(0, y + 1.215, 1, y + 1.32, 0.186, 0xb68565)
+        if (i === 1) {
+          f.face([point(-0.03, y + 1.32, 0.17), point(1.03, y + 1.32, 0.17), point(0.5, y + 1.8, 0.17)], 0xb68565)
+        }
+      })
+    },
+  },
   curtainGrid: {
     family: 'Windows', title: 'Curtain wall', bin: 3395389,
     terms: ['curtain', 'curtain wall', 'mullion', 'ribbon', 'glass', 'bay', 'grid'],
@@ -151,14 +195,17 @@ export const parts = {
     },
   },
   bars: {
-    family: 'Masonry', title: 'Pickets and dentils', bin: 1015386,
-    terms: ['bar', 'picket', 'dentil', 'bracket', 'grille', 'guard', 'baluster', 'ironwork'],
-    use: 'Repeat a solid profile at a pitch or divide a span. Each row starts with half-width.',
-    limit: 'These are straight uprights. Keep bends, curls and changing sections in the drawing.',
+    family: 'Masonry', title: 'Pickets, dentils and slats', bin: 1015386,
+    terms: ['bar', 'picket', 'dentil', 'bracket', 'grille', 'guard', 'baluster', 'ironwork', 'slat', 'slatted deck', 'grating'],
+    use: 'Repeat solid pieces at a pitch or divide a span. x centers station zero; first offsets it in pitches. Each row starts with half-width.',
+    limit: 'Straight boxes only. A callback can shorten the slats at a stair opening. Fit the stairs separately.',
     draw(f) {
       bars(f, { x: 0, count: 7, span: 2.1, first: 0.5 }, [
         [0.05, 0, 0.85, 0, 0.1, 0x324c4c],
         [0.09, 0.85, 0.99, -0.04, 0.14, 0x986444],
+      ])
+      bars(f, { x: 0.06, count: 17, pitch: 0.12 }, (i) => [
+        [0.05, -0.05, 0, i < 6 ? -0.2 : -0.85, 0.1, 0x324c4c],
       ])
     },
   },
@@ -203,7 +250,7 @@ export const parts = {
     family: 'Entrances', title: 'Straight stoop', bin: 1019943,
     terms: ['stoop', 'step', 'stair', 'staircase', 'flight', 'tread', 'riser', 'landing'],
     use: 'Descend from a landing toward +z. The landing supplies the first riser; the return value locates the last.',
-    limit: 'Model the landing separately. Check the foot against grade and the space left on the sidewalk.',
+    limit: 'A solid flight, not open fire escape stairs. Model the landing separately and check grade and sidewalk clearance.',
     draw(f) {
       f.box(0, 0, 0, 1.6, 1, 0.65, 0xad6346)
       cappedSteps(f, {
@@ -239,6 +286,22 @@ export const parts = {
       })
       for (const z of [0.1, 0.5, 1.1, 1.7]) {
         f.box(0.16, at(z) - 0.85, z - 0.04, 0.24, at(z), z + 0.04, 0x344d50)
+      }
+    },
+  },
+  ironScroll: {
+    family: 'Entrances', title: 'Iron scrolls', bin: 3104423,
+    terms: ['scroll', 'iron', 'ironwork', 'wrought', 'curl', 'curled', 'spiral', 'volute', 'grille', 'railing', 'stoop', 'rail'],
+    use: 'Trace from the outside in. Give start and signed sweep in radians. Taper is the fraction of radius lost.',
+    limit: 'The radius shrinks linearly. Map each station to two strip edges or a tube centre. The drawing supplies the section.',
+    draw(f) {
+      const edge = ironScroll({ radius: 0.1, segments: 16, sweep: 8 * Math.PI / 3, taper: 0.75 }, (cos, sin, r) => {
+        const point = t => [0.2 + cos * t, 1.2 + sin * t, 0.02]
+        return [point(r), point(r + 0.014)]
+      })
+      for (let i = 1; i < edge.length; i++) {
+        const [inner, outer] = edge[i - 1], [nextInner, nextOuter] = edge[i]
+        f.face([inner, nextInner, nextOuter, outer], 0x394443)
       }
     },
   },

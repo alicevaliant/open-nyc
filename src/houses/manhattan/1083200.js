@@ -1,5 +1,6 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { twoCenteredLancet } from '../../kit/two-centered-lancet.js'
 
 // Chapel of the Good Shepherd. Local x runs SW across the two porches;
 // negative z follows the ridge SE to the apse, not along Main Street.
@@ -9,16 +10,15 @@ const flint = [0x554f4c, 0x776a60, 0x716766, 0x625e5b, 0x84756b]
 
 // Pointed head from jambs to crown, with the two centres on the spring line.
 function head(f, x, y, r, rise, z, back, rim, color, interior) {
-  const arc = (i, sign, w, t) => {
-    const h = (rise + w) * i / 8, a = r + w
-    const center = ((rise + w) ** 2 - a * a) / (2 * a)
-    return [x + sign * (Math.sqrt((a + center) ** 2 - h * h) - center), y + h, t]
-  }
+  const segments = 8, spacing = 'height'
+  const { points: inner } = twoCenteredLancet({ halfSpan: r, rise, segments, spacing })
+  const { points: outer } = twoCenteredLancet({ halfSpan: r + rim, rise: rise + rim, segments, spacing })
+  const at = ([dx, dy], sign, depth) => [x + sign * dx, y + dy, depth]
   for (const sign of [-1, 1]) {
-    for (let i = 0; i < 8; i++) {
-      const a = arc(i, sign, 0, z), b = arc(i + 1, sign, 0, z)
-      const u = arc(i, sign, 0, back), v = arc(i + 1, sign, 0, back)
-      f.face([a, b, arc(i + 1, sign, rim, z), arc(i, sign, rim, z)], color, 0, i % 3 ? 1 : 0.92)
+    for (let i = 0; i < segments; i++) {
+      const a = at(inner[i], sign, z), b = at(inner[i + 1], sign, z)
+      const u = at(inner[i], sign, back), v = at(inner[i + 1], sign, back)
+      f.face([a, b, at(outer[i + 1], sign, z), at(outer[i], sign, z)], color, 0, i % 3 ? 1 : 0.92)
       f.face([a, b, v, u], trim)
       f.face([[x, y, back], u, v], interior)
     }

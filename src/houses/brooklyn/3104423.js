@@ -1,6 +1,7 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
 import { sashFrame } from '../../kit/sash.js'
+import { ironScroll } from '../../kit/scrolls.js'
 import { trimBands } from '../../kit/trim.js'
 
 // 5224 Tilden Avenue. The enclosing wall stops at the balcony floor;
@@ -19,13 +20,14 @@ function bond(f, l, y, r, h, z) {
   }
 }
 
-function scroll({ face }, x, y, z, r, sign) {
-  const point = (i, w) => {
-    const a = i * Math.PI / 6, t = r * (1 - i / 22) + w
-    return [x + sign * Math.cos(a) * t, y + Math.sin(a) * t, z]
-  }
-  for (let i = 0; i < 16; i++) {
-    face([point(i, 0), point(i + 1, 0), point(i + 1, 0.014), point(i, 0.014)], iron)
+function grilleCurl({ face }, x, y, z, radius, sign) {
+  const edge = ironScroll({ radius, segments: 16, sweep: 16 * Math.PI / 6, taper: 16 / 22 }, (cos, sin, r) => {
+    const point = t => [x + sign * cos * t, y + sin * t, z]
+    return [point(r), point(r + 0.014)]
+  })
+  for (let i = 1; i < edge.length; i++) {
+    const [inner, outer] = edge[i - 1], [nextInner, nextOuter] = edge[i]
+    face([inner, nextInner, nextOuter, outer], iron)
   }
 }
 
@@ -78,7 +80,7 @@ function front(f) {
     rails: [0.041, -0.134, -0.036, chalk], at: [2.1, 2.56, 3.02, 3.46],
   })
   for (const sign of [-1, 1]) {
-    for (const y of [2.33, 2.89, 3.36]) scroll(f, 4.82 + sign * 0.321, y, 0.009, 0.101, sign)
+    for (const y of [2.33, 2.89, 3.36]) grilleCurl(f, 4.82 + sign * 0.321, y, 0.009, 0.101, sign)
     const edge = (y, t) => [4.82 + sign * t, y, 0.012]
     face([edge(2.12, 0), edge(2.12, 0.017), edge(3.45, 0.253), edge(3.45, 0.232)], iron)
   }
@@ -113,7 +115,7 @@ function balcony(f) {
   for (const y of [5.17, 5.39]) box(0.14, y, -0.041, 5.84, y + 0.09, 0.049, chalk)
   for (const x of [0.22, 2.06, 3.96, 5.79]) {
     for (const a of [x - 0.074, x + 0.055]) box(a, 5.06, 0.06, a + 0.019, 6.65, 0.091, iron)
-    for (let i = 0; i < 7; i++) scroll(f, x, 5.17 + i * 0.209, 0.083, 0.064, i % 2 ? -1 : 1)
+    for (let i = 0; i < 7; i++) grilleCurl(f, x, 5.17 + i * 0.209, 0.083, 0.064, i % 2 ? -1 : 1)
   }
   // Left side screen, visible through the open iron standard.
   for (let i = 0; i < 19; i++) {

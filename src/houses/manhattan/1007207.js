@@ -4,6 +4,7 @@ import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
 import { corniceBands } from '../../kit/cornice.js'
 import { dividedLight } from '../../kit/windows.js'
+import { bars } from '../../kit/bars.js'
 
 const brick = 0xa15848, trim = 0xbd8471, reveal = 0x543a35, iron = 0x713831
 const openings = [[0.65, 1.77], [2.24, 2.96], [3.41, 4.12], [4.57, 5.27], [5.73, 6.94]]
@@ -54,10 +55,12 @@ function escape(f, y, flight) {
   const { box, face } = f
   // Slatted deck, with a stair well behind the outer guard.
   for (const z of [0.1, 0.94]) box(2.93, y - 0.11, z, 7.03, y, z + 0.045, iron)
-  for (let i = 0; i < 34; i++) {
-    const x = 2.93 + i * 0.12
-    box(x, y - 0.04, 0.08, x + 0.056, y, y > 6 && x > 4.73 && x < 5.97 ? 0.25 : 0.96, iron)
-  }
+  const halfSlat = 0.028
+  bars(f, { x: 2.93 + halfSlat, count: 34, pitch: 0.12 }, (_, center) => {
+    const left = center - halfSlat
+    const depth = y > 6 && left > 4.73 && left < 5.97 ? 0.25 : 0.96
+    return [[halfSlat, y - 0.04, y, 0.08, depth, iron]]
+  })
   for (const x of [2.93, 4.08, 6.95]) {
     box(x, y - 0.16, 0, x + 0.055, y - 0.08, 1, iron)
     face([[x, y - 0.62, 0], [x, y - 0.55, 0], [x, y - 0.12, 0.94], [x, y - 0.18, 0.94]], iron)
