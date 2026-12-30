@@ -27,6 +27,8 @@ Inspect both images on every pass. `overlay.png` marks openings in turquoise and
 3. Review the fit. The script estimates grade from sidewalk returns, then fits half-metre depth strips with robust slopes and a penalty for extra planes. It requires coverage across the lot and at least 90% of strips. On a fixed 20% split, at least 50 returns must be available, median absolute height error must be at most 25 cm and at least 75% must fall within 50 cm. These checks describe the sampled roof, not the accuracy of individual windows. The front width and eave anchor a planar photo transformation. The three reserved course points must land within six pixels. A pass still needs visual review.
 4. After review, copy only the candidate JSON into `src/studies/`, register the spec in `src/study.js`, and test the tile match, camera, inspection and both modes. The worker only builds on an exact BIN, tile, feature and ring match. The compact specifications are bundled, so check worker size before expanding coverage.
 
+For individual buildings, keep drafts outside `src/` and `surveys/`. The viewer and Node tools automatically pair `src/house-<BIN>.js` (export `draw`) with `surveys/<BIN>.json` by seven-digit BIN. Add the `bin-<BIN>` camera to `unlisted` in `src/geo.js` and a focused test in `test/`. Run `node --test test/individual.test.js` to check registration, cameras and tile copies. The earlier named models and the library pilot still have explicit registrations.
+
 ## Reuse a construction detail
 
 Read the new photograph first. Then look for a similar problem that someone has already solved:
