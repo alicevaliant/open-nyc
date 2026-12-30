@@ -1,0 +1,40 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { loadHouseFixture, packMatchedRing, rotatedPoints, meshProbe } from '../../../support/house-mesh.js'
+import { studiesFor } from '../../../src/study.js'
+import spec from '../../../surveys/1016041.json' with { type: 'json' }
+
+const { match, feature } = loadHouseFixture(spec, studiesFor)
+const { position, index, detail } = packMatchedRing(match, feature, 1016041)
+const points = rotatedPoints(position, spec.ring)
+
+const probe = meshProbe(points, index, detail)
+const front = (x, y, z = 3) => probe([x, y, z], [0, 0, -1])
+const top = (x, d) => probe([x, 120, -d], [0, -1, 0])
+const near = (a, b) => assert.ok(Math.abs(a - b) < 0.002, `${a} vs ${b}`)
+
+test('1016041 production match packs finite mesh within individual budget', () => {
+  assert.ok(position.every(Number.isFinite) && detail.every(Number.isFinite))
+  assert.ok(index.length > 0 && index.length <= 36000, `${index.length/3} triangles`)
+})
+
+test('West 39th: three divided windows behind projecting columns and separate balcony grilles', () => {
+  for (const x of [3.82,11.45,19.08]) {
+    near(front(x+0.44,13.7).kind,9.375)
+    near(front(x+0.32,16.3).z,0.048)
+    near(front(x,9.01).z,1.51)
+    near(front(x+0.08,9.01).z,0.27)
+  }
+  for (const x of [6.815,8.455,14.45,16.09])assert.ok(front(x,13).z>1.29)
+  for (const h of [28.9,33.42,37.84,42.25,46.67,51.01])near(front(11.38,h).kind,9.375)
+})
+
+test('Front setbacks, loft, rear raised blocks and recessed rear lot edge', () => {
+  near(top(11,0.45).y,67.36)
+  near(top(11,1.5).y,73.12)
+  near(top(11,4).y,78.1)
+  near(top(11,10).y,80.08)
+  near(top(17,21).y,84.54)
+  near(top(-2,23).y,85.38)
+  assert.equal(top(6,23),undefined)
+})

@@ -1,0 +1,39 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { packHouse, inwardPoints, assertTriangleAreas, meshProbe } from '../../../support/house-mesh.js'
+import { draw } from '../../../src/houses/manhattan/1047437.js'
+import spec from '../../../surveys/1047437.json' with { type: 'json' }
+
+const { position, index, detail } = packHouse(draw, spec)
+// Recover the study frame from packed city vertices. Positive z is into the lot.
+const points = inwardPoints(position, spec.ring)
+
+const probe = meshProbe(points, index, detail, (p, kind) => ({ depth: p.z, height: p.y, kind }))
+const front = (x, h) => probe([x, h, -3], [0, 0, 1])
+const top = (x, d) => probe([x, 40, d], [0, -1, 0])
+const near = (a, b) => assert.ok(Math.abs(a - b) < 0.002, `${a} should be near ${b}`)
+
+test('12 East 96th: deep stepped roof and narrowing rear wing', () => {
+  for (const [x, d, h] of [[3, 0.5, 18.36], [2, 1.7, 21.02], [2, 3.1, 22.65],
+    [4, 4.6, 22.09], [4, 5.6, 26.17], [4, 7.2, 25.13], [3, 17, 28.16], [6, 29, 28.16]]) {
+    near(top(x, d).height, h)
+    assert.equal(top(x, d).kind, 5)
+  }
+  assert.equal(top(2, 28), undefined)
+})
+
+test('street entrance: inset double gate and transom, projecting plaque, balcony and upper sash', () => {
+  near(front(1.305, 1.36).depth, 0.766)
+  near(front(1.59, 2.42).depth, 0.175)
+  near(front(2.63, 1.89).depth, -0.063)
+  near(front(3.17, 2.03).depth, 0.178)
+  near(front(1.46, 3.93).depth, -0.787)
+  near(front(1.69, 5.27).depth, 0.17)
+  assert.equal(front(1.69, 5.27).kind, 9.375)
+})
+
+test('the packed study has finite, nondegenerate triangles within the tile budget', () => {
+  assert.ok(index.length > 0 && index.length <= 36000)
+  assert.ok(position.every(Number.isFinite) && detail.every(Number.isFinite))
+  assertTriangleAreas(points, index, 1e-9, 'triangle')
+})

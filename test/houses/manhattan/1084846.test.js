@@ -1,0 +1,62 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { loadHouseFixture, packMatchedRing, assertTriangleAreas, meshProbe } from '../../../support/house-mesh.js'
+import { Vector3 } from 'three'
+import { TILE } from '../../../src/geo.js'
+import { studiesFor } from '../../../src/study.js'
+import spec from '../../../surveys/1084846.json' with { type: 'json' }
+
+const { match, feature } = loadHouseFixture(spec, studiesFor)
+const { position, index, detail } = packMatchedRing(match, feature, 1084846)
+const [a, b] = spec.ring
+const angle = Math.atan2(b[1] - a[1], b[0] - a[0])
+const points = []
+for (let i = 0; i < position.length; i += 3) {
+  const x = position[i] - a[0] * TILE / 4096, z = position[i + 2] - a[1] * TILE / 4096
+  points.push(new Vector3(x, position[i + 1] + 0.9, z).applyAxisAngle(new Vector3(0, 1, 0), angle))
+}
+
+const probe = meshProbe(points, index, detail)
+const front = (x, y, z = 3) => probe([x, y, z], [0, 0, -1])
+const top = (x, d) => probe([x, 50, -d], [0, -1, 0])
+const near = (a, b) => assert.ok(Math.abs(a - b) < 0.002, `${a} vs ${b}`)
+
+test('1084846 exact production ring: packed triangle budget and valid geometry', () => {
+  assert.ok(index.length > 0 && index.length <= 36000)
+  assert.ok(position.every(Number.isFinite) && detail.every(Number.isFinite))
+  assertTriangleAreas(points, index, 1e-9)
+})
+
+test('Hamilton Hall: three doors and four Ionic shafts register with the photograph', () => {
+  const { projection, columns, doors } = spec.fit
+  const controls = [...doors.map(x => [x,4.88]), ...columns.map(x => [x,7.25]),
+    ...columns.map(x => [x,16.532])]
+  for (const [i,[x,y]] of controls.entries()) {
+    const [u,v] = spec.sources[0].controlsPx[i]
+    const [p,q,w] = projection.map(([a,b,c]) => a*(x-22.42) + b*y + c)
+    assert.ok(Math.hypot(p/w-u,q/w-v) < 6)
+  }
+  for (const x of columns) {
+    const base = front(x,7.09), shaft = front(x,12)
+    near(base.z, 2.218)
+    assert.ok(shaft.z > 2 && shaft.z < base.z)
+  }
+  for (const x of doors) {
+    const door = front(x+0.32,2.11)
+    near(door.kind, 9.375)
+    near(door.z,1.625)
+    for (const y of [8.11,11.24,15.25]) {
+      for (const s of [-1,1]) near(front(x+0.63*s,y).kind, 9.375)
+    }
+  }
+})
+
+test('Hamilton Hall: long hip, low return, cornice edge and stepped landing', () => {
+  near(top(30,-2.43).y,19.88)
+  near(top(27,-3.21).y,0.432)
+  near(top(30,7.968).y,31.202)
+  near(top(31,5).y,27.109 + (31.202-27.109)*5/7.968)
+  near(top(2,7.92).y,28.209)
+  near(top(60,-5).y,5.54)
+  assert.equal(top(51,-5),undefined)
+})

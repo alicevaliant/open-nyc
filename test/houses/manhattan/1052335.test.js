@@ -1,0 +1,47 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { loadHouseFixture, packMatchedRing, assertTriangleAreas, meshProbe } from '../../../support/house-mesh.js'
+import { Vector3 } from 'three'
+import { TILE } from '../../../src/geo.js'
+import { studiesFor } from '../../../src/study.js'
+import spec from '../../../surveys/1052335.json' with { type: 'json' }
+
+const { match, feature } = loadHouseFixture(spec, studiesFor)
+const { position, index, detail } = packMatchedRing(match, feature, 1052335)
+const [a, , , , , b] = spec.ring
+const angle = Math.atan2(b[1] - a[1], b[0] - a[0])
+const points = []
+for (let i = 0; i < position.length; i += 3) {
+  const x = position[i] - a[0] * TILE / 4096, z = position[i + 2] - a[1] * TILE / 4096
+  points.push(new Vector3(x, position[i + 1] + 0.68, z).applyAxisAngle(new Vector3(0, 1, 0), angle))
+}
+
+const probe = meshProbe(points, index, detail)
+const front = (x, y, z = 3) => probe([x, y, z], [0, 0, -1])
+const top = (x, d) => probe([x, 100, -d], [0, -1, 0])
+const near = (a, b) => assert.ok(Math.abs(a - b) < 0.002, `${a} vs ${b}`)
+
+test('1052335 exact production ring: packed triangle budget and valid geometry', () => {
+  assert.ok(index.length > 0 && index.length <= 36000)
+  assert.ok(position.every(Number.isFinite) && detail.every(Number.isFinite))
+  assertTriangleAreas(points, index, 1e-9)
+})
+
+test('East 117th: two spires, pitched nave and lower 118th Street wing', () => {
+  for (const x of [3.27, 26.332 - 3.27]) near(top(x, 3.2).y, 35.77)
+  near(top(4, 18).y, 15.31286 + 4 * 0.497355)
+  near(top(21, 30).y, 28.20856 - 21 * 0.494142)
+  near(top(14, 47).y, 15.41)
+  near(top(-3, 38).y, 7.24)
+  near(top(8, 53).y, 16.78)
+})
+
+test('arched lights, recessed doors and raised stair follow the photographed elevation', () => {
+  for (const x of [2.4, 4, 11.4, 13.16, 14.9, 22.2, 23.85]) near(front(x, 12).kind, 9.375)
+  near(front(13.6, 3).z, -0.24)
+  near(top(13, -2.49).y, 0.151)
+  for (const [x, y, z, u, v] of spec.sources[0].marksPx) {
+    const [a, b, w] = spec.fit.projection.map(([i, j, k, t]) => i*x + j*y + k*z + t)
+    assert.ok(Math.hypot(a/w - u, b/w - v) < 12)
+  }
+})

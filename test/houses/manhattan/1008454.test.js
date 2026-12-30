@@ -1,0 +1,65 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { loadHouseTile, assertTriangleAreas, meshProbe } from '../../../support/house-mesh.js'
+import { Vector3 } from 'three'
+import { TILE } from '../../../src/geo.js'
+import { Batch, features } from '../../../src/tiles.js'
+import { studiesFor } from '../../../src/study.js'
+import spec from '../../../surveys/1008454.json' with { type: 'json' }
+
+const { building } = loadHouseTile('4824-6159')
+const feature = [...features(building)].find((f) => f.id === spec.feature)
+const study = studiesFor(spec.tile.join(','))
+const rings = feature.loadGeometry()
+const matches = rings.map((ring) => study(feature, [ring], 1008454)).filter(Boolean)
+assert.equal(matches.length, 1)
+const m = new Batch()
+matches[0](m)
+const { position, index, detail } = m.pack()
+
+// Convert the packed world mesh to metres along the street and into the lot.
+const [[x0, z0], [x1, z1]] = spec.ring
+const dx = x1 - x0, dz = z1 - z0, span = Math.hypot(dx, dz)
+const points = []
+for (let i = 0; i < position.length; i += 3) {
+  const x = position[i] - x0 * TILE / 4096, z = position[i + 2] - z0 * TILE / 4096
+  points.push(new Vector3((dx * x + dz * z) / span, position[i + 1] + 0.68,
+    (dz * x - dx * z) / span))
+}
+
+const hit = meshProbe(points, index, detail, (p, kind) => ({ d: p.z, y: p.y, kind }))
+const front = (x, h) => hit([x, h, -5], [0, 0, 1])
+const top = (x, d) => hit([x, 80, d], [0, -1, 0])
+const close = (a, b) => assert.ok(Math.abs(a - b) < 0.002, `${a} != ${b}`)
+
+test('Bleecker: falling roof and separated upper groups follow the narrowed plan', () => {
+  for (const [x, d, h] of [[7, 6, 49.285], [16, 22, 48.818], [2, 5, 53.07],
+    [2, 9, 53.99], [22, 8, 52.88], [12, 21, 51.98], [12, 27, 53.86], [19, 27, 58.01]]) {
+    const roof = top(x, d)
+    close(roof.y, h)
+    assert.equal(roof.kind, 5)
+  }
+  assert.equal(top(23, 19), undefined)
+  assert.equal(top(1, 20), undefined)
+})
+
+test('65 Bleecker: recessed door pair, side lights, transom, flanking ribs and raised hood', () => {
+  const x = 2.68
+  for (const s of [-1, 1]) {
+    for (const dx of [0.39, 0.99]) {
+      const pane = front(x + dx*s, 1.6)
+      close(pane.d, dx < 0.5 ? 1.068 : 1.066)
+      assert.equal(pane.kind, 9.25)
+    }
+    close(front(x + s*1.92, 1.6).d, -0.245)
+  }
+  close(front(x, 2.5).d, 1.075)
+  close(front(x, 4.35).d, -0.55)
+  close(front(x, 6.345).d, -0.36)
+})
+
+test('packed study stays finite, nondegenerate and within its triangle budget', () => {
+  assert.ok(index.length <= 3 * 12000)
+  assert.ok(position.every(Number.isFinite) && detail.every(Number.isFinite))
+  assertTriangleAreas(points, index, 1e-9, 'triangle')
+})

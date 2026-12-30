@@ -1,0 +1,57 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { loadHouseFixture, loadHouseTile, rotatedPoints, assertTriangleAreas, meshProbe } from '../../../support/house-mesh.js'
+import { TILE } from '../../../src/geo.js'
+import { Batch, features } from '../../../src/tiles.js'
+import { studiesFor } from '../../../src/study.js'
+import spec from '../../../surveys/1017124.json' with { type: 'json' }
+
+const { match, feature } = loadHouseFixture(spec, studiesFor)
+const rings = feature.loadGeometry().filter(r => match(feature, [r], 1017124))
+assert.equal(rings.length, 1)
+assert.equal(match(feature, rings, 0), undefined)
+const m = new Batch()
+match(feature, rings, 1017124)(m)
+const { position, index, detail } = m.pack()
+const points = rotatedPoints(position, spec.ring)
+
+const probe = meshProbe(points, index, detail)
+const front = (x, y, z = 3) => probe([x, y, z], [0, 0, -1])
+const top = (x, d) => probe([x, 120, -d], [0, -1, 0])
+const near = (a, b) => assert.ok(Math.abs(a - b) < 0.002, `${a} vs ${b}`)
+
+test('1017124 exact production ring: packed triangle budget and valid geometry', () => {
+  assert.ok(index.length > 0 && index.length <= 36000)
+  assert.ok(position.every(Number.isFinite) && detail.every(Number.isFinite))
+  assertTriangleAreas(points, index, 1e-9)
+})
+
+test('Madison: aisle and ridge heights match laser sections, including cross gable', () => {
+  for (const [x,d,y] of [[2.5,5,10.82], [18,17.95,11.12], [10.58,29,18.17], [-3,31.34,12.54], [-4,40.2,14.76]])
+    assert.ok(Math.abs(top(x,d).y-y)<0.08)
+})
+
+test('The identical eastern buffer is hidden only for the exact ring', () => {
+  const east = loadHouseTile('4825-6157')
+  const f = [...features(east.building)].find(f => f.id === 2651492260)
+  const match = studiesFor('4825,6157')
+  const ring = f.loadGeometry().find(r => match(f, [r], spec.bin))
+  const m = new Batch()
+  match(f, [ring], spec.bin)(m)
+  assert.equal(m.indices.length, 0)
+  assert.equal(match(f, [ring.slice(1)], spec.bin), undefined)
+})
+
+test('Pointed lights, gabled vestibule and spire follow the two photographed elevations', () => {
+  for (const x of [8.72, 9.79, 10.86, 11.93]) near(front(x, 8.95).kind, 9.375)
+  const tower = (14.81 + Math.hypot(22, 40) * TILE / 4096) / 2
+  near(front(tower, 22.3).kind, 9.375)
+  near(front(10, 2).z, 1.68)
+  near(top(tower, 3.23).y, 55.6)
+  for (const d of [9.48, 15.12, 20.76])
+    near(probe([24, 5, -d + 0.55], [-1, 0, 0]).kind, 9.375)
+  for (const [x, y, d, u, v] of spec.fit.apices) {
+    const [a, b, w] = spec.fit.projection.map(([p, q, r, s]) => x*p + y*q + d*r + s)
+    assert.ok(Math.hypot(a/w - u, b/w - v) < 9)
+  }
+})

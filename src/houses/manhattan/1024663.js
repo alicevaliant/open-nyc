@@ -1,0 +1,138 @@
+import earcut from 'earcut'
+import { rowFrame } from '../../row-frame.js'
+
+const cream = 0xd6cdbd, edge = 0xeee4cd, shade = 0xa49485, stone = 0xb8ab99
+const iron = 0x3a3634, sill = 0x6b5d53, glass = 0x526576, blue = 0x4c687a
+
+// The through-lot address is on West 41st Street. Only the broad northern
+// shaft is in this ring. The 60 m wing and both crown parts stay in the map.
+export function draw(batch, { ring, fit }) {
+  const { face, box, length: w } = rowFrame(batch, ring[0], ring[1], -0.68)
+  const [[a, b], [c, d]] = ring
+  const scale = w / ((c - a) ** 2 + (d - b) ** 2)
+  const plan = ring.map(([x, z]) => [
+    ((x - a) * (c - a) + (z - b) * (d - b)) * scale,
+    ((z - b) * (c - a) - (x - a) * (d - b)) * scale,
+  ])
+  const pt = ([x, z], y) => [x, y, z]
+  const { shoulder, parapet, sideRows } = fit
+  face(plan.map(p => pt(p, shoulder)), 0x938779, 5)
+  for (let i = 1; i < 4; i++) {
+    const p = plan[i], q = plan[(i + 1) % 4]
+    face([pt(p, -0.65), pt(q, -0.65), pt(q, shoulder), pt(p, shoulder)], stone, 0, 0.88)
+  }
+  // Bring the central support up to the exact map stack base (world y=82).
+  const joint = [[4.65, 0], [19.67, 0], [19.67, -6.42], [24.56, -6.42],
+    [24.56, -22.2], [19.67, -22.2], [19.67, -27.7], [4.65, -27.7],
+    [4.65, -22.2], [0.09, -22.2], [0.09, -6.42], [4.65, -6.42]]
+  for (let i = 0; i < joint.length; i++) {
+    const p = joint[i], q = joint[(i + 1) % joint.length]
+    face([pt(p, shoulder), pt(q, shoulder), pt(q, 82.68), pt(p, 82.68)], cream)
+  }
+  const cap = earcut(joint.flat())
+  for (let j = 0; j < cap.length; j += 3)
+    face(cap.slice(j, j + 3).map(i => pt(joint[i], 82.68)), stone, 5)
+
+  const panel = (l, y, r, h, z, color, kind = 0) =>
+    face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
+  const arc = (x, y, r, i) => [x + r * Math.cos(i * Math.PI / 16), y + r * Math.sin(i * Math.PI / 16)]
+  function archivolt(x, y, r, width, z, color) {
+    const p = (i, radius) => [...arc(x, y, radius, i), z]
+    for (let i = 0; i < 16; i++)
+      face([p(i, r), p(i, r + width), p(i + 1, r + width), p(i + 1, r)], color)
+  }
+  const wall = [[0, -0.66], [w, -0.66], [w, shoulder], [0, shoulder]], holes = []
+  function recess(x, y, r, head, z, color, rounded = false) {
+    const path = [[x - r, y], [x + r, y], [x + r, head]]
+    if (rounded) for (let i = 1; i < 16; i++) path.push(arc(x, head, r, i))
+    path.push([x - r, head])
+    holes.push(wall.length)
+    wall.push(...path)
+    for (let i = 0; i < path.length; i++) {
+      const a = path[i], b = path[(i + 1) % path.length]
+      face([[...a, 0], [...b, 0], [...b, z], [...a, z]], shade)
+      face([[...a, z], [...b, z], [x, (y + head) / 2, z]], color, 9.375)
+    }
+  }
+  // Narrow flanks. Keep the blank base behind the independent street canopy.
+  for (const x of [2.68, 22.02]) {
+    for (const [i, y] of sideRows.entries()) {
+      const r = i === 0 ? 0.89 : i === 15 ? 1.23 : 0.77
+      const h = i < 4 ? 1.16 : i > 15 ? 0.87 : 1.07
+      recess(x, y - h, r, y + h, -0.23, glass)
+      panel(x - r, y - 0.06, x + r, y + 0.06, -0.18, iron)
+      panel(x - r, y + h - 0.13, x + r, y + h, -0.18, iron)
+      box(x - r - 0.06, y - h - 0.1, 0, x + r + 0.06, y - h, 0.11, edge)
+    }
+    for (const s of [-1, 1]) {
+      const p = x + s * 1.06
+      box(p - 0.11, 5.06, 0, p + 0.11, 7.94, 0.15, stone)
+    }
+    box(x - 1.42, 7.84, 0, x + 1.42, 8, 0.34, shade)
+    for (const [r, z, c] of [[1.42, 0.31, sill], [1.04, 0.33, edge]])
+      face([[x - r, 8, z], [x + r, 8, z], [x, 8 + r * 0.39, z]], c)
+    for (const y of [63.14, 70.97]) box(x - 2.4, y, 0, x + 2.4, y + 0.38, 0.46, edge)
+  }
+  // Shallow stone bed joints on the window piers, stopping at the reveals.
+  for (const x of [2.68, 22.02]) {
+    for (let y = 8.92; y < 63; y += 0.76) {
+      panel(x - 2.21, y, x - 0.79, y + 0.026, 0.03, stone)
+      panel(x + 0.79, y, x + 2.21, y + 0.026, 0.03, stone)
+    }
+  }
+  for (const x of fit.axes) {
+    // First three arches span two rows, with a narrower central light.
+    recess(x, 5.18, 2.06, 10, -0.43, 0x4f5759, true)
+    archivolt(x, 10, 2.06, 0.18, 0.12, shade)
+    archivolt(x, 10, 2.24, 0.08, 0.18, edge)
+    for (const dx of [-1.98, 1.98]) box(x + dx - 0.06, 5.18, -0.43, x + dx + 0.06, 10.05, -0.12, sill)
+    for (const dx of [-0.71, 0.71]) box(x + dx - 0.065, 5.18, -0.43, x + dx + 0.065, 11.88, -0.16, sill)
+    for (const y of [7.91, 9.28]) box(x - 2.06, y, -0.42, x + 2.06, y + 0.16, -0.11, stone)
+    for (const s of [-1, 1]) {
+      const a = x + s * 0.92
+      recess(a, 13.76, 0.81, 15.81, -0.32, glass)
+      panel(a - 0.04, 13.76, a + 0.04, 15.81, -0.29, iron)
+      archivolt(a, 15.88, 0.71, 0.18, 0.13, shade)
+      archivolt(a, 15.88, 0.54, 0.17, 0.16, stone)
+      box(a - 0.87, 15.8, 0, a + 0.87, 15.9, 0.12, sill)
+    }
+    // Twelve window tiers share a single arched reveal. The spandrels,
+    // narrow transoms and mullions stand separately forward of the glass.
+    recess(x, 17.27, 1.87, 63.34, -0.41, blue, true)
+    archivolt(x, 63.34, 1.87, 0.32, 0.11, edge)
+    box(x - 0.11, 17.27, -0.41, x + 0.11, 65.2, -0.13, iron)
+    for (const dx of [-1.8, 1.8]) box(x + dx - 0.065, 17.27, -0.41, x + dx + 0.065, 63.34, -0.15, iron)
+    for (const y of sideRows.slice(3, 15)) {
+      panel(x - 1.87, y - 1.79, x + 1.87, y - 1.08, -0.33, iron)
+      panel(x - 1.87, y + 1.04, x + 1.87, y + 1.32, -0.32, sill)
+      panel(x - 1.87, y + 1.32, x + 1.87, y + 1.95, -0.33, iron)
+      for (const dx of [-1.31, -0.67, 0.67, 1.31])
+        panel(x + dx - 0.027, y - 1.08, x + dx + 0.027, y + 1.04, -0.28, iron)
+    }
+    for (const y of [68.04, 73.72]) {
+      const h = y === 68.04 ? 0.95 : 1.84
+      recess(x, y - h, 1.56, y + h, -0.31, glass)
+      panel(x - 0.09, y - h, x + 0.09, y + h, -0.18, iron)
+      box(x - 1.69, y - h - 0.17, 0, x + 1.69, y - h, 0.23, edge)
+    }
+  }
+  const triangles = earcut(wall.flat(), holes)
+  for (let i = 0; i < triangles.length; i += 3)
+    face(triangles.slice(i, i + 3).map(j => [...wall[j], 0]), cream)
+  for (const x of [5.39, 10.05, 14.71, 19.37]) {
+    box(x - 0.24, 17.29, 0, x + 0.24, 63.25, 0.125, edge)
+    box(x - 0.41, 62.87, 0, x + 0.41, 63.31, 0.22, stone)
+    for (const r of [0.39, 0.28]) {
+      const p = (i) => [...arc(x, 12.07, r, i), 0.21 - r * 0.2]
+      for (let i = 0; i < 32; i += 2)
+        face([[x, 12.07, 0.21 - r * 0.2], p(i), p(i + 2)], r > 0.3 ? shade : edge)
+    }
+  }
+  box(5.05, 12.58, 0, 19.72, 13.44, 0.12, stone)
+  for (const y of [13.41, 17.02]) box(4.94, y, 0, 19.82, y + 0.24, 0.43, sill)
+  for (const y of [66.38, 78.86]) {
+    box(0, y, 0, w, y + 0.2, 0.48, shade)
+    box(0, y + 0.2, 0, w, y + 0.51, 0.64, edge)
+  }
+  box(0, shoulder, -0.38, w, parapet, 0.31, stone)
+}

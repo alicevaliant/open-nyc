@@ -1,0 +1,50 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { loadHouseFeature, assertTriangleAreas, depthHit } from '../../../support/house-mesh.js'
+import { Vector3 } from 'three'
+import { Batch } from '../../../src/tiles.js'
+import { TILE } from '../../../src/geo.js'
+import { studiesFor } from '../../../src/study.js'
+import spec from '../../../surveys/4436691.json' with { type: 'json' }
+
+const feature = loadHouseFeature(spec)
+const select = studiesFor(spec.tile.join(','))
+const rings = feature.loadGeometry().filter((ring) => select(feature, [ring], spec.bin))
+assert.equal(rings.length, 1)
+assert.equal(select(feature, rings, spec.bin + 1), undefined)
+const batch = new Batch()
+select(feature, rings, spec.bin)(batch)
+const { position, index, detail } = batch.pack()
+const points = []
+const [[ox, oz], [bx, bz]] = spec.ring
+const w = Math.hypot(bx - ox, bz - oz), u = (bx - ox) / w, v = (bz - oz) / w
+for (let i = 0; i < position.length; i += 3) {
+  const x = position[i] - (ox * TILE) / 4096, z = position[i + 2] - (oz * TILE) / 4096
+  points.push(new Vector3(u * x + v * z, position[i + 1] + 0.68, u * z - v * x))
+}
+function hit(x, y, d, dx = 0, dy = 0, dd = -1) {
+  return depthHit(points, index, detail, [x, y, d], [dx, dy, dd])
+}
+function near(value, expected, epsilon = 0.005) {
+  assert.ok(Math.abs(value - expected) < epsilon, `${value} vs ${expected}`)
+}
+const top = (x, d) => hit(x, 56, d, 0, -1, 0)?.y
+
+test('4436691: no collapsed faces in the packed study', () => {
+  assert.ok(index.length > 0 && index.length <= 12000 * 3)
+  assertTriangleAreas(points, index, 1e-9, 'triangle')
+})
+
+test('Saint Raphael: hipped nave, low service wing and steep tower cap', () => {
+  near(top(8.8, -20), 22.29)
+  near(top(8.8, -1.75), 49.15)
+  near(top(9.04, -1.75), 47.31)
+  near(top(10.17, -1.75), 39.3, 0.4)
+  near(top(11.6, -1.75), 31.56)
+  near(top(-3, -34), 7.65)
+  near(top(13.6, -31.3), 18.52)
+  assert.equal(top(-3, -27), undefined)
+  assert.ok(top(8.8, -35.5) < 18)
+  assert.ok(top(11.15, -26) > 19.9)
+  assert.ok(top(11.15, -24) < 19.7)
+})

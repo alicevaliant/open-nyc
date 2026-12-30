@@ -1,0 +1,80 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { loadHouseFeature, assertTriangleAreas, depthHit } from '../../../support/house-mesh.js'
+import { Vector3 } from 'three'
+import { Batch } from '../../../src/tiles.js'
+import { TILE } from '../../../src/geo.js'
+import { studiesFor } from '../../../src/study.js'
+import spec from '../../../surveys/1016085.json' with { type: 'json' }
+
+const feature = loadHouseFeature(spec)
+const select = studiesFor(spec.tile.join(','))
+const rings = feature.loadGeometry()
+const matching = rings.filter((r) => select(feature, [r], spec.bin))
+
+test('Decker Building: only the exact mapped polygon and BIN are registered', () => {
+  assert.equal(spec.bin, 1016085)
+  assert.equal(matching.length, 1)
+  assert.equal(select(feature, matching, spec.bin + 1), undefined)
+  const changed = matching[0].map(({ x, y }) => ({ x, y }))
+  changed[1].x++
+  assert.equal(select(feature, [changed], spec.bin), undefined)
+})
+
+const batch = new Batch()
+select(feature, matching, spec.bin)(batch)
+const { index, position, detail } = batch.pack()
+const [a, b] = spec.ring, dx = b[0] - a[0], dz = b[1] - a[1], span = Math.hypot(dx, dz)
+const points = []
+for (let i = 0; i < position.length; i += 3) {
+  const x = position[i] - a[0] * TILE / 4096, z = position[i + 2] - a[1] * TILE / 4096
+  points.push(new Vector3((dx * x + dz * z) / span, position[i + 1] + 0.9, (dz * x - dx * z) / span))
+}
+
+function hit(x, y, d, down = false) {
+  return depthHit(points, index, detail, [x, y, d], down ? [0, -1, 0] : [0, 0, 1])
+}
+
+function near(value, expected, epsilon = 0.006) {
+  assert.ok(Math.abs(value - expected) < epsilon, `${value} vs ${expected}`)
+}
+const top = (x, d) => hit(x, 50, d, true)?.y
+
+test('Decker Building: finite and bounded upper study on retained base', () => {
+  assert.ok(index.length <= 3 * 12000)
+  for (const { x, y, z } of points) assert.ok(x > -0.002 && x < 9.8 && y > -1.11 && y < 51.42 && z > -0.6 && z < 40.71)
+  assertTriangleAreas(points, index, 1e-9, 'triangle')
+})
+
+test('Decker Building: street level retains the generated material and orientation', () => {
+  for (const x of [1, 4, 7]) {
+    const base = hit(x, 1, -2)
+    near(base.d, 0)
+    assert.equal(base.kind, 1.1746063232421875)
+  }
+  assert.equal(detail[0], -1.5)
+  assert.equal(detail[3], 1.5)
+  near(points[0].x, 8.706)
+  near(points[1].x, 0)
+})
+
+test('Decker Building: recessed windows and staggered projecting balconies', () => {
+  for (const x of [1.88, 4.83, 6.826]) {
+    const p = hit(x, 12, -2)
+    near(p.d, 0.145)
+    assert.ok(p.kind > 9.125)
+  }
+  near(hit(4.77, 21.28, -2).d, 0.145)
+  near(hit(4.35, 22.84, -2).d, -0.533)
+  near(hit(1.88, 26.68, -2).d, -0.533)
+  near(hit(4.35, 34.25, -2).d, -0.533)
+})
+
+test('Decker Building: five distinct roof levels', () => {
+  const at = (x, d) => hit(x, 55, d, true).y
+  near(at(4.3, 2.7), 51.41)
+  near(at(1.3, 9.4), 49.9)
+  near(at(4.7, 10.2), 46.26)
+  near(at(2, 24.3), 45.86)
+  near(at(2.1, 37.2), 49.25)
+})

@@ -1,0 +1,82 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { loadHouseFeature, assertTriangleAreas, depthHit } from '../../../support/house-mesh.js'
+import { Ray, Vector3 } from 'three'
+import { Batch } from '../../../src/tiles.js'
+import { TILE } from '../../../src/geo.js'
+import { studiesFor } from '../../../src/study.js'
+import spec from '../../../surveys/1057928.json' with { type: 'json' }
+
+const feature = loadHouseFeature(spec)
+const select = studiesFor(spec.tile.join(','))
+const rings = feature.loadGeometry()
+const matching = rings.filter((r) => select(feature, [r], spec.bin))
+
+test('Metropolitan Baptist Church: only the exact mapped polygon and BIN are registered', () => {
+  assert.equal(spec.bin, 1057928)
+  assert.equal(matching.length, 1)
+  assert.equal(select(feature, matching, spec.bin + 1), undefined)
+  const changed = matching[0].map(({ x, y }) => ({ x, y }))
+  changed[1].x++
+  assert.equal(select(feature, [changed], spec.bin), undefined)
+})
+
+const batch = new Batch()
+select(feature, matching, spec.bin)(batch)
+const { index, position, detail } = batch.pack()
+const [a, b] = spec.ring, dx = b[0] - a[0], dz = b[1] - a[1], span = Math.hypot(dx, dz)
+const points = []
+for (let i = 0; i < position.length; i += 3) {
+  const x = position[i] - a[0] * TILE / 4096, z = position[i + 2] - a[1] * TILE / 4096
+  points.push(new Vector3((dx * x + dz * z) / span, position[i + 1] + 0.68, (dz * x - dx * z) / span))
+}
+
+function hit(x, y, d, down = false) {
+  return depthHit(points, index, detail, [x, y, d], down ? [0, -1, 0] : [0, 0, 1])
+}
+
+function near(value, expected, epsilon = 0.006) {
+  assert.ok(Math.abs(value - expected) < epsilon, `${value} vs ${expected}`)
+}
+const top = (x, d) => hit(x, 50, d, true)?.y
+
+test('Metropolitan Baptist Church: finite nondegenerate packed geometry', () => {
+  assert.ok(index.length <= 3 * 12000)
+  assert.ok(position.every(Number.isFinite) && detail.every(Number.isFinite))
+  assertTriangleAreas(points, index, 1e-9, 'triangle')
+})
+
+test('Harlem: steep crossing, low corner and secondary gable on 128th', () => {
+  near(top(11.1, 7), 25.78)
+  near(top(8, 13.37), 25.78)
+  near(top(25, 2), 5.92)
+  near(top(27, 13.12), 15.85)
+  near(top(1, 19), 10.36)
+  near(top(11.1, 0), 28.82)
+  for (const x of [3.82, 18.38]) near(top(x, 0.65), 26.82)
+})
+
+test('Boulevard: five lancets below the rose, low windows on the setback', () => {
+  for (const x of [7.9, 9.29, 10.68, 12.07, 13.46]) assert.ok(hit(x + 0.22, 2.54, -4).kind > 9.125)
+  assert.ok(hit(11.34, 11.59, -4).kind > 9.125)
+  assert.ok(hit(24.61, 7.14, -4).kind > 9.125)
+  near(top(21.1, -0.41), 0.85)
+})
+
+test('128th Street: five pale recesses rather than another row of luminous glass', () => {
+  for (const d of [11.44, 12.49, 13.54, 14.59, 15.64]) {
+    const ray = new Ray(new Vector3(35, 3.32, d + 0.09), new Vector3(-1, 0, 0))
+    const p = new Vector3()
+    let front = -Infinity, kind
+    for (let i = 0; i < index.length; i += 3) {
+      const a = index[i], b = index[i + 1], c = index[i + 2]
+      if (ray.intersectTriangle(points[a], points[b], points[c], false, p) && p.x > front) {
+        front = p.x
+        kind = detail[3 * a + 2]
+      }
+    }
+    near(front, 30.769)
+    assert.equal(kind, 0)
+  }
+  near(top(31.27, 2.48), 0.68)
+})

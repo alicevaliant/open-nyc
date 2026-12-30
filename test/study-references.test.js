@@ -1,9 +1,15 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
+import { houseBin } from '../src/house-path.js'
 import { catalog, references } from '../scripts/study-references.js'
 
 const entries = catalog()
+
+test('a numeric drawing must be filed in the borough its BIN identifies', () => {
+  assert.equal(houseBin('./houses/bronx/2012219.js'), 2012219)
+  assert.throws(() => houseBin('./houses/queens/2012219.js'), /Misfiled/)
+})
 
 test('worked examples point to a survey, drawing and test, including the early named studies', () => {
   assert.ok(entries.some(e => e.source === 'src/joralemon.js'))

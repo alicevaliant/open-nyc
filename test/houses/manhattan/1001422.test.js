@@ -1,0 +1,77 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { loadHouseFeature, assertTriangleAreas, depthHit } from '../../../support/house-mesh.js'
+import { Vector3 } from 'three'
+import { Batch } from '../../../src/tiles.js'
+import { TILE } from '../../../src/geo.js'
+import { studiesFor } from '../../../src/study.js'
+import spec from '../../../surveys/1001422.json' with { type: 'json' }
+
+const feature = loadHouseFeature(spec)
+const select = studiesFor(spec.tile.join(','))
+const rings = feature.loadGeometry()
+const matching = rings.filter((r) => select(feature, [r], spec.bin))
+
+test('75 Murray Street: only the exact mapped polygon and BIN are registered', () => {
+  assert.equal(spec.bin, 1001422)
+  assert.equal(matching.length, 1)
+  assert.equal(select(feature, matching, spec.bin + 1), undefined)
+  const changed = matching[0].map(({ x, y }) => ({ x, y }))
+  changed[1].x++
+  assert.equal(select(feature, [changed], spec.bin), undefined)
+})
+
+const batch = new Batch()
+select(feature, matching, spec.bin)(batch)
+const { index, position, detail } = batch.pack()
+const [a, b] = spec.ring, dx = b[0] - a[0], dz = b[1] - a[1], span = Math.hypot(dx, dz)
+const points = []
+for (let i = 0; i < position.length; i += 3) {
+  const x = position[i] - a[0] * TILE / 4096, z = position[i + 2] - a[1] * TILE / 4096
+  points.push(new Vector3((dx * x + dz * z) / span, position[i + 1] - spec.fit.grade, (dz * x - dx * z) / span))
+}
+
+function hit(x, y, d, down = false) {
+  return depthHit(points, index, detail, [x, y, d], down ? [0, -1, 0] : [0, 0, 1])
+}
+
+function near(value, expected, epsilon = 0.006) {
+  assert.ok(Math.abs(value - expected) < epsilon, `${value} vs ${expected}`)
+}
+const top = (x, d) => hit(x, 50, d, true)?.y
+
+test('75 Murray Street: illustrated mesh is finite, nondegenerate and within budget', () => {
+  assert.ok(index.length <= 3 * 12000)
+  assert.ok(position.every(Number.isFinite) && detail.every(Number.isFinite))
+  assertTriangleAreas(points, index, 1e-9, 'triangle')
+})
+
+test('75 Murray: the two higher roof masses stop short of the rear deck', () => {
+  near(top(3, 3.5), 21.77)
+  near(top(6, 1.25), 24.85)
+  near(top(3, 16), 24.82)
+  near(top(3, 23), 21.44)
+  assert.equal(top(3, 27), undefined)
+  near(top(3, -0.73), 22.98)
+})
+
+test('Murray: twelve bifora, recessed paired lights and roundels behind projecting iron trim', () => {
+  for (const y of [7.96, 11.91, 15.6, 19.21]) {
+    for (const x of [1.55, 4.065, 6.58]) {
+      for (const s of [-1, 1]) {
+        const head = hit(x + 0.332 * s, y + 0.212, -2)
+        assert.ok(head.kind > 9.125)
+        near(head.d, -0.069)
+      }
+      near(hit(x, y + 0.414, -2).d, -0.13)
+      near(hit(x, y + 0.956, -2).d, -0.45)
+      near(hit(x, y - 0.1, -2).d, -0.173)
+    }
+  }
+  for (const x of [1.79, 4.32]) {
+    assert.ok(hit(x, 4.04, -3).kind > 9.125)
+    assert.ok(hit(x + 0.51, 2.75, -3).kind > 9.125)
+    for (let j = 0; j < 3; j++) near(hit(x, 1, -1.05 + j * 0.27, true).y, 0.15 * (j + 1))
+  }
+  assert.equal(hit(6.88, 1, -0.75, true), undefined)
+})

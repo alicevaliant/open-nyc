@@ -51,7 +51,7 @@ function register(spec) {
 }
 for (const spec of [library, woodrowClip, bronxLibraryClip, ...terrace]) register(spec)
 
-// The earliest models predate house-<BIN>.js. Keep their named modules.
+// The earliest models predate the borough directories. Keep their named modules.
 for (const [bin, draw] of [
   ...houses,
   [4538072, latimer],

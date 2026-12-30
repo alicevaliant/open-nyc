@@ -1,0 +1,47 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { loadHouseFixture, packMatchedRing, rotatedPoints, assertTriangleAreas, meshProbe } from '../../../support/house-mesh.js'
+import { studiesFor } from '../../../src/study.js'
+import spec from '../../../surveys/1008831.json' with { type: 'json' }
+
+const { match, feature } = loadHouseFixture(spec, studiesFor)
+const { position, index, detail } = packMatchedRing(match, feature, 1008831)
+const points = rotatedPoints(position, spec.ring)
+
+const probe = meshProbe(points, index, detail)
+const front = (x, y, z = 3) => probe([x, y, z], [0, 0, -1])
+const top = (x, d) => probe([x, 85, -d], [0, -1, 0])
+const near = (a, b) => assert.ok(Math.abs(a - b) < 0.002, `${a} vs ${b}`)
+
+test('1008831: packed study keeps a bounded street projection and valid triangles', () => {
+  assert.ok(index.length <= 36000)
+  assert.ok(position.every(Number.isFinite) && detail.every(Number.isFinite))
+  for (const p of points) assert.ok(p.z < 1.11 && p.y > -0.69)
+  assertTriangleAreas(points, index, 1e-9)
+})
+
+test('715 Broadway: deep paired openings on both faces, stepped rustication and one door', () => {
+  const washington = (u, y) => probe([-2, y, u - 44.19], [1, 0, 0])
+  for (const x of [2.4, 7, 11.7]) {
+    near(front(x, 24.6).z, 0.09)
+    for (const side of [-0.64, 0.64]) assert.ok(front(x + side, 24.6).kind > 9.125)
+  }
+  for (const u of [2.26, 6.85, 11.45, 16.15, 20.95, 25.75, 30.8, 35.91, 41.44]) {
+    assert.ok(washington(u + 0.65, 20.2).kind > 9.125)
+    assert.ok(washington(u, 20.2).x < 0)
+  }
+  assert.ok(washington(30.8, 2.65).x < 0.1)
+  assert.ok(washington(35.91, 2.65).x > 0.1)
+  near(front(4.45, 3.2).z, 0.37)
+  near(front(4.45, 3.03).z, 0.19)
+  near(front(4.45, 15.29).z, 0.88)
+})
+
+test('715 Broadway: lower roof plate, major raised masses and rear recess', () => {
+  near(top(3, 15).y, 50.75)
+  near(top(8, 3).y, 53.77)
+  near(top(16, 6).y, 54.8)
+  near(top(19, 25).y, 56.53)
+  near(top(13, 34).y, 60.2)
+  assert.equal(top(25, 34), undefined)
+})

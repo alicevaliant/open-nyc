@@ -1,0 +1,64 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { loadHouseTile, packMatchedRing, rotatedPoints, assertTriangleAreas, meshProbe } from '../../../support/house-mesh.js'
+import { Matrix3, Vector3 } from 'three'
+import { features } from '../../../src/tiles.js'
+import { studiesFor } from '../../../src/study.js'
+import spec from '../../../surveys/1032652.json' with { type: 'json' }
+
+const tile = loadHouseTile(spec.tile.join('-'))
+const match = studiesFor(spec.tile.join(','))
+const feature = [...features(tile.building)].find(f => f.id === spec.feature && f.loadGeometry().some(r => match(f, [r], spec.bin)))
+const { position, index, detail } = packMatchedRing(match, feature, 1032652)
+const points = rotatedPoints(position, spec.ring)
+
+const probe = meshProbe(points, index, detail)
+const front = (x, y, z = 3) => probe([x, y, z], [0, 0, -1])
+const top = (x, d) => probe([x, 40, -d], [0, -1, 0])
+const near = (a, b) => assert.ok(Math.abs(a - b) < 0.002, `${a} vs ${b}`)
+
+// Map front-plane metres back to the original preview via the two diagonals.
+function projection(corners, width, height) {
+  const [a, b, c, d] = corners.map(([x, y]) => new Vector3(x, y, 1))
+  const basis = new Matrix3().set(b.x, d.x, a.x, b.y, d.y, a.y, 1, 1, 1)
+  const scale = c.applyMatrix3(basis.invert())
+  a.multiplyScalar(-scale.z)
+  b.multiplyScalar(scale.x).sub(a)
+  d.multiplyScalar(scale.y).sub(a)
+  return (x, y, u, v) => {
+    const q = a.clone().addScaledVector(b, x / width).addScaledVector(d, 1 - y / height)
+    assert.ok(Math.hypot(q.x / q.z - u, q.y / q.z - v) < 5, `missed ${u},${v}`)
+  }
+}
+
+test('the selected packed shell is finite and below the study budget', () => {
+  assert.ok(position.every(Number.isFinite) && detail.every(Number.isFinite))
+  assert.ok(index.length > 2000 && index.length <= 36000)
+  assertTriangleAreas(points, index, 1e-9, 'collapsed triangle')
+})
+
+test('All Angels: two arched west sashes, pierced screen, dormers and cross', () => {
+  const photo = spec.sources[0]
+  const check = projection(photo.controlsPx, 15.21419, 15.6)
+  for (const point of photo.checksPx) check(...point)
+  for (const x of spec.fit.left) {
+    near(front(x, 8.1).z, -0.26)
+    near(front(x, 13.4).z, -0.26)
+    near(front(x, 17).z, -0.26)
+    near(top(x, 0.1).y, 20.24)
+  }
+  for (const x of [9.924, 11.36, 12.796]) near(front(x, 6.9).z, -0.36)
+  near(top(11.36, 0.1).y, 25.169)
+  near(front(1.35, 2.65).z, -0.417)
+  near(top(2.2, -1.4).y, 0.64)
+  assert.equal(top(2.2, -2.45), undefined)
+})
+
+test('All Angels: front slope breaks, lower rear return and west bulkhead', () => {
+  near(top(3.8, 1).y, 17.88)
+  near(top(8, 4.1).y, 21.15 + (21.02 - 21.15) * 0.55 / 4.15)
+  near(top(1.85, 11.2).y, 24)
+  near(top(9.16, 14.21).y, 21.02)
+  near(top(10.7, 25.1).y, 19.01)
+  assert.equal(top(1.7, 17.6), undefined)
+})

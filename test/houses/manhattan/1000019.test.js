@@ -1,0 +1,51 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { loadHouseFixture, packMatchedRing, rotatedPoints, assertTriangleAreas, meshProbe } from '../../../support/house-mesh.js'
+import { studiesFor } from '../../../src/study.js'
+import spec from '../../../surveys/1000019.json' with { type: 'json' }
+
+const { match, feature } = loadHouseFixture(spec, studiesFor)
+const { position, index, detail } = packMatchedRing(match, feature, 1000019)
+const points = rotatedPoints(position, spec.ring)
+
+const probe = meshProbe(points, index, detail)
+const front = (x, y, z = 3) => probe([x, y, z], [0, 0, -1])
+const top = (x, d) => probe([x, 40, -d], [0, -1, 0])
+const near = (a, b) => assert.ok(Math.abs(a - b) < 0.002, `${a} vs ${b}`)
+
+test('1000019 exact production ring: packed triangle budget and valid geometry', () => {
+  assert.ok(index.length > 0 && index.length <= 36000)
+  assert.ok(position.every(Number.isFinite) && detail.every(Number.isFinite))
+  assertTriangleAreas(points, index, 1e-9)
+})
+
+test('State Street: separate shrine, tower, Watson pitch, rear decks and low court', () => {
+  for (const [x, d, y] of [[8, 6, 10.46], [5.95, 1.32, 21.52], [5, 17, 12.955],
+    [5, 12, 13.765], [7.6, 24, 11.94], [13.4, 19, 1.74], [8, 34, 6.665],
+    [15, 8, 17.04], [20, 7, 18.21], [19, 10, 19.67]]) near(top(x, d).y, y)
+  const [p, q, r, s] = spec.fit.slope
+  for (const x of [13, 15, 17, 21, 23]) {
+    const t = x - 17
+    for (const d of [1, 3]) assert.ok(Math.abs(top(x, d).y - (p + q * t + r * d + s * t ** 2)) < 0.012)
+  }
+})
+
+test('The four tall columns follow the bow, with open bays and a second level of railings', () => {
+  const { projection, columns, capitalPx, basePx } = spec.fit
+  function error(x, y, z, [u, v]) {
+    const [a, b, w] = projection.map(([p, q, r, s]) => x * p + y * q - z * r + s)
+    return Math.hypot(a / w - u, b / w - v)
+  }
+  for (const [i, x] of columns.entries()) {
+    const z = front(x, 12.42, 6).z - 0.36
+    near(front(x, 3.16, 6).z, z + 0.23)
+    assert.ok(error(x, 12.45, z, capitalPx[i]) < 15)
+    assert.ok(error(x, 5.62, z, basePx[i]) < 6)
+    if (i < 3) assert.ok(front(x + 1.1, 7.02, 6).z < z - 0.05)
+  }
+  for (const x of [1.735, 9.66]) near(front(x + 0.12, 6.52).kind, 9.375)
+  for (const y of [3.11, 7.47, 11.79, 14.28]) {
+    const opening = probe([10.1, y + 0.16, 1.31], [1, 0, 0])
+    near(opening.kind, 9.375)
+  }
+})

@@ -1,8 +1,9 @@
 import { readFileSync, readdirSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
+import { housePath } from '../src/house-path.js'
 import { unlisted } from '../src/geo.js'
 
-// The earliest individual studies predate house-BIN.js. Some share a test.
+// The earliest individual studies predate the borough directories. Some share a test.
 const early = {
   1011370: ['abingdon'], 3002219: ['joralemon', 'individual'], 3002222: ['carriage'],
   5079725: ['woodrow'], 4538072: ['latimer'], 2018218: ['keeper'], 1008785: ['tredwell'],
@@ -77,11 +78,11 @@ export function catalog() {
     if (!/^\d{7}\.json$/.test(file) || file === '1061938.json') continue // separate library pilot
     const survey = `surveys/${file}`
     const { bin, address, ring, sources, photo, sidePhoto } = JSON.parse(read(survey))
-    const [model, suite = model] = early[bin] ?? [`house-${bin}`]
+    const [model, suite = model] = early[bin] ?? [housePath(bin)]
     const source = `src/${model}.js`
     const code = read(source)
     const parts = []
-    for (const [, imports] of code.matchAll(/^import\s*\{([^}]+)\}\s*from\s*['"]\.\/kit\//gm)) {
+    for (const [, imports] of code.matchAll(/^import\s*\{([^}]+)\}\s*from\s*['"](?:\.\/|\.\.\/\.\.\/)kit\//gm)) {
       for (const part of imports.split(',')) if (part.trim()) parts.push(part.trim().split(/\s/)[0])
     }
     const name = labels.get(`bin-${bin}`) ?? labels.get(model) ?? address

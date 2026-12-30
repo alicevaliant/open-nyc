@@ -1,0 +1,69 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { loadHouseFixture, packMatchedRing, assertTriangleAreas, meshProbe } from '../../../support/house-mesh.js'
+import { Vector3 } from 'three'
+import { TILE } from '../../../src/geo.js'
+import { studiesFor } from '../../../src/study.js'
+import spec from '../../../surveys/1002347.json' with { type: 'json' }
+
+const { match, feature } = loadHouseFixture(spec, studiesFor)
+const { position, index, detail } = packMatchedRing(match, feature, 1002347)
+const [a, b] = spec.ring
+const angle = Math.atan2(b[1] - a[1], b[0] - a[0])
+const points = []
+for (let i = 0; i < position.length; i += 3) {
+  const x = position[i] - a[0] * TILE / 4096, z = position[i + 2] - a[1] * TILE / 4096
+  points.push(new Vector3(x, position[i + 1] + 0.68, z).applyAxisAngle(new Vector3(0, 1, 0), angle))
+}
+
+const probe = meshProbe(points, index, detail)
+const top = (x, d) => probe([x, 60, -d], [0, -1, 0])
+const near = (a, b) => assert.ok(Math.abs(a - b) < 0.002, `${a} vs ${b}`)
+
+test('1002347 exact production ring: packed triangle budget and valid geometry', () => {
+  assert.ok(index.length > 0 && index.length <= 36000)
+  assert.ok(position.every(Number.isFinite) && detail.every(Number.isFinite))
+  assertTriangleAreas(points, index, 1e-9)
+})
+
+test('Canal: deck drains back across the deep rear wings and leaves the two cutouts open', () => {
+  const [base, dx, dd] = spec.fit.plane
+  for (const [x, d] of [[1, 1], [28, 3], [18, 15], [3, 22], [15, 22], [26, 23]]) {
+    near(top(x, d).y, base + dx * x + dd * d)
+  }
+  for (const x of [10, 20]) assert.equal(top(x, 22), undefined)
+})
+
+test('254 Canal: top row photo controls and sixteen plus twelve recessed bays on the packed mesh', () => {
+  for (const [i, wall] of spec.fit.walls.entries()) {
+    const [[a, b], [c, d]] = spec.ring
+    const [l, r] = i ? [spec.ring.at(-1), [a, b]] : [[a, b], [c, d]]
+    const width = Math.hypot(r[0] - l[0], r[1] - l[1]) * TILE / 4096
+    const delta = Math.atan2(r[1] - l[1], r[0] - l[0]) - angle
+    const u = Math.cos(delta), v = Math.sin(delta)
+    const hit = (x, y) => {
+      const off = i ? x - width : x
+      return probe([u * off - 2 * v, y, v * off + 2 * u], [v, 0, -u])
+    }
+    const [p, q, s, t, w, f, g, h] = wall.projection
+    const marks = spec.sources[0].topWindowsPx[i]
+    assert.equal(marks.length, i ? 12 : 16)
+    assert.equal(wall.count, marks.length)
+    for (const [j, [cx, top, bottom]] of marks.entries()) {
+      const x = wall.first + (width - 2 * wall.first) * j / (wall.count - 1)
+      for (const [y, py] of [[19.95, top], [17.57, bottom]]) {
+        const div = g * x + h * y + 1
+        assert.ok(Math.abs((t * x + w * y + f) / div - py) < 6)
+        if (py === top) assert.ok(Math.abs((p * x + q * y + s) / div - cx) < 6)
+      }
+      for (const [base, crown] of spec.fit.rows) {
+        const pane = hit(x, base + 0.4)
+        near(pane.kind, 9.375)
+        near(pane.z * u - pane.x * v, -0.23)
+        near(hit(x, crown - 0.21).kind, 9.375)
+        assert.equal(hit(x - 0.48, crown - 0.14).kind === 9.375, base === 6)
+      }
+      near(hit(x + 0.3, 1.9).kind, 9.375)
+    }
+  }
+})

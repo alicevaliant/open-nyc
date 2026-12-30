@@ -1,0 +1,64 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { loadHouseTile, inwardPoints, assertTriangleAreas, meshProbe } from '../../../support/house-mesh.js'
+import { Batch, features } from '../../../src/tiles.js'
+import { studiesFor } from '../../../src/study.js'
+import spec from '../../../surveys/1055907.json' with { type: 'json' }
+
+const [tx, ty] = spec.tile
+const tile = loadHouseTile(`${tx}-${ty}`)
+const feature = [...features(tile.building)].find((f) => f.id === spec.feature)
+const match = studiesFor(spec.tile.join(','))
+const rings = feature.loadGeometry().filter((ring) => match(feature, [ring], 1055907))
+assert.equal(rings.length, 1)
+assert.equal(match(feature, rings, 0), undefined)
+const m = new Batch()
+match(feature, rings, 1055907)(m)
+const { position, index, detail } = m.pack()
+const points = inwardPoints(position, spec.ring)
+
+const hit = meshProbe(points, index, detail, (p, kind) => ({ x: p.x, y: p.y, depth: p.z, kind }))
+const front = (x, h) => hit([x, h, -4], [0, 0, 1])
+const top = (x, z) => hit([x, 50, z], [0, -1, 0])
+function near(actual, target, tolerance = 0.003) {
+  assert.ok(Math.abs(actual - target) < tolerance, `${actual} vs ${target}`)
+}
+
+test('1055907: packed relief stays on its lot and within the detail budget', () => {
+  assert.ok(index.length / 3 < 12000)
+  assert.ok(position.every(Number.isFinite) && detail.every(Number.isFinite))
+  for (const p of points) if (p.y < 3.5) assert.ok(p.z > -0.85)
+  assertTriangleAreas(points, index, 1e-9)
+})
+
+test('Trinity: restore oblique photo framing across both depth planes', () => {
+  const { projection, marks } = spec.sources[0]
+  for (const [x, h, d, u, v] of marks) {
+    const [a, b, c] = projection.map(([i, j, k, l]) => x * i + h * j + d * k + l)
+    assert.ok(Math.hypot(u - a / c, v - b / c) < 7)
+  }
+})
+
+test('Trinity: steep nave, dropped aisles and copper tip rise above the original map height', () => {
+  for (const [x, h] of [[2.2, 10.546], [5, 14.54], [8.99, 19.21], [12.4, 15.21], [15, 10.7]]) {
+    near(top(x, 24.2).y, h, 0.03)
+  }
+  near(top(16.2, 8).y, 13.25)
+  near(top(2.35, 5.6).y, 47.15, 0.01)
+  // At the middle of an octagon facet, not on a raised rib.
+  near(top(2.81, 4.49).y, 36.26, 0.27)
+  assert.equal(top(0, 19), undefined)
+})
+
+test('Trinity: boarded great arch, paired lights, pinnacles and shelter', () => {
+  near(front(9.54, 10).depth, 3.04)
+  near(front(9.5, 15.33).depth, 2.8)
+  for (const x of [14.08, 15.92]) {
+    near(front(x, 9.36).depth, 2.99)
+    assert.ok(front(x, 9.36).kind > 9.125)
+  }
+  near(top(13.13, 2.69).y, 19.33)
+  near(top(17.75, 2.69).y, 19.95)
+  near(top(9.1, -0.35).y, 4.26)
+  near(front(10, 4.56).depth, -1.35)
+})
