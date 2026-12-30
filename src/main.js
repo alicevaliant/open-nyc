@@ -1,9 +1,8 @@
 import './style.css'
 import './finder.css'
 import { phoneControls } from './phone.js'
-import { fitted as storefronts } from './storefronts.js'
-import { finder } from './finder.js'
-import { flyby, tours } from './flyby.js'
+import { placeBrowser } from './ui/place-browser.js'
+import { flyby } from './flyby.js'
 import { motionKeys, motion } from './keyboard.js'
 import { frameLoop } from './budget.js'
 import { atlas } from './atlas.js'
@@ -15,62 +14,23 @@ import { viewport } from './viewport.js'
 import { dolly, magnify, wheelDelta, wheelZoom } from './zoom.js'
 import { icon } from './icons.js'
 import { places, unlisted, move, interpolate, constrain, rad } from './geo.js'
-import { localRoute, profile, frameAddress, orbit } from './address.js'
-import { lotUses, lotLabels } from './uses.js'
-import { buildingRecord, localRecord } from './records.js'
+import { localRoute, frameAddress, orbit } from './address.js'
+import { buildingSelection, streetInspection } from './ui/building-info.js'
 import { pickBuilding } from './pick.js'
-import { exteriors, exteriorFacts } from './exteriors.js'
+import { placeLabels } from './ui/labels.js'
 import { search } from './search.js'
 import shops from 'virtual:shops'
-import { surveyed } from './canopy.js'
-import { streetTrees } from './trees.js'
-import { survey, outline } from './block.js'
 import './park-guide.css'
-import { parkGuide } from './park-guide.js'
-import { neighborhood, directory } from './neighborhoods.js'
-import { property } from './park-directory.js'
-import { rideLink } from './ride.js'
+import { linkedPlace, placeLink, mapLink, subwayLink } from './ui/links.js'
 import { minimap } from './map.js'
 
 const $ = (selector) => document.querySelector(selector)
 const canvas = $('#city'),
   message = $('#message'),
   guide = $('#guide')
-const base = new URL('.', document.baseURI).href
 const initial = localRoute(location.hash),
   localOnly = !!initial
-function linkedPlace() {
-  if (location.hash.startsWith('#tour=')) return tours.find((t) => t.tour === location.hash.slice(6))
-  const shop = storefronts.find((s) => s.hash === location.hash)
-  if (shop) return shop.stop
-  if (!localOnly && location.hash.startsWith('#area=')) return neighborhood(location.hash.slice(6))
-  if (!localOnly && location.hash.startsWith('#park=')) return property(location.hash.slice(6))
-  // A shop link carries just the fitted wall frame, never contributor text.
-  const match =
-    /^#walk=shop:(-?\d{1,5}(?:\.\d{1,2})?),(-?\d{1,5}(?:\.\d{1,2})?),(-?\d(?:\.\d{1,4})?)$/.exec(
-      location.hash,
-    )
-  if (match) {
-    const [x, z, angle] = match.slice(1).map(Number)
-    const yaw = angle + Math.PI,
-      dx = Math.sin(yaw),
-      dz = -Math.cos(yaw)
-    const entry = constrain({ x: x - 5.6 * dx, z: z - 5.6 * dz, y: 1, yaw, pitch: -0.12 })
-    return {
-      walk: 'shop',
-      x: entry.x,
-      z: entry.z,
-      streetView: { yaw, pitch: -0.12, entry: true, shop: true },
-      view: { ...entry, y: 18, pitch: 1.1 },
-    }
-  }
-  return [...places, ...unlisted].find(
-    (l) =>
-      (l.walk && location.hash === `#walk=${l.walk}`) ||
-      (l.slug && location.hash === `#place=${l.slug}`),
-  )
-}
-let selected = linkedPlace() || places[0]
+let selected = linkedPlace(location.hash, localOnly) || places[0]
 const p = initial && !initial.error ? frameAddress(initial) : { ...selected.view },
   keys = new Set()
 let travel = null,
@@ -94,8 +54,7 @@ try {
   message.textContent = 'This view needs WebGL 2. Try a browser with hardware acceleration enabled.'
   throw error
 }
-let focus = null,
-  locked = false,
+let locked = false,
   request,
   routeError = initial?.error
 const walker = pedestrian(view, p)
@@ -131,16 +90,13 @@ function clearSelection() {
   leaveWalk()
   request?.abort()
   unlock()
-  focus = null
   routeError = null
-  $('#info').hidden = true
-  $('#pin').hidden = true
-  view.select(null)
-  view.setTrees(null)
+  selection.clear()
   invalidate()
 }
 function recenter() {
   leaveWalk()
+  const focus = selection.target
   if (!focus) return
   $('#up').ariaLabel = $('#up').title = 'Zoom in'
   $('#down').ariaLabel = $('#down').title = 'Zoom out'
@@ -150,27 +106,12 @@ function recenter() {
 }
 function turn(yaw, pitch, zoom = 1) {
   travel = null
+  const focus = selection.target
   const distance = Math.hypot(p.x - focus.x, p.z - focus.z) / Math.max(0.02, Math.cos(p.pitch))
   Object.assign(p, orbit(focus, yaw, pitch, distance * zoom))
   invalidate()
 }
-function buildingSummary(r) {
-  return [
-    r.lotUse && `Lot: ${lotLabels[r.lotUse]}`,
-    r.year && `Built ${r.year}`,
-    r.floors && `${r.floors} ${r.floors === 1 ? 'floor' : 'floors'}`,
-    r.height && `${Math.round(r.height)} m roof`,
-  ]
-    .filter(Boolean)
-    .join(' · ')
-}
-function facts(r) {
-  const row = r.walls?.get(r.bin)
-  $('#architecture').textContent = row ? exteriorFacts(row).join('\n') : ''
-  $('#address').textContent = r.address || 'Selected location'
-  $('#area').textContent = [r.name, r.neighbourhood, r.borough, r.postalcode].filter(Boolean).join(' · ')
-  $('#facts').textContent = buildingSummary(r)
-}
+const selection = buildingSelection(view, localOnly, recenter)
 async function select(r) {
   closeSubway()
   wheel.stop()
@@ -178,63 +119,7 @@ async function select(r) {
   closeMenus()
   travel = null
   request = new AbortController()
-  const { signal } = request
-  $('#info').hidden = false
-  facts(r)
-  $('#highlight').checked = r.highlight
-  $('#highlight').disabled = true
-  $('#source').textContent = 'Looking up building…'
-  const [details, walls, uses] = await Promise.all([
-    localOnly
-      ? localRecord(base, r.lon, r.lat)
-      : profile(r, AbortSignal.any([signal, AbortSignal.timeout(4500)])),
-    exteriors(base),
-    lotUses(base),
-  ])
-  if (signal.aborted) return
-  focus = {
-    ...r,
-    ...details,
-    lotUse: uses.get(details?.bbl || r.bbl),
-    walls,
-    polys: details?.record ? outline(details.record) : r.ring ? [[r.ring]] : [],
-  }
-  if (r.ring) {
-    for (const k of ['floors', 'height', 'year', 'name']) focus[k] ??= r[k]
-    focus.address = r.address
-  }
-  focus.base = view.ground(r.x, r.z)
-  facts(focus)
-  $('#highlight').disabled = false
-  view.select(focus)
-  recenter()
-  $('#source').textContent = localOnly
-    ? 'Local model'
-    : focus.record
-      ? 'NYC footprint'
-      : r.ring
-        ? 'Local footprint'
-        : 'Map model'
-  if (localOnly || surveyed(focus.x, focus.z)) return
-  streetTrees(focus, AbortSignal.any([signal, AbortSignal.timeout(8000)]), view.ground)
-    .then((trees) => {
-      if (!signal.aborted) view.setTrees(trees)
-    })
-    .catch(() => {}) // Parks coverage is optional
-  const models = await survey(focus, AbortSignal.any([signal, AbortSignal.timeout(12000)])).catch(
-    () => null,
-  )
-  if (signal.aborted || !models) return
-  view.select(focus, models)
-  if (models.has(focus.bin)) {
-    focus.tip = models.get(focus.bin).model.height
-    $('#source').textContent = '2014 survey mesh'
-  }
-}
-$('#highlight').onchange = (e) => {
-  if (!focus) return
-  focus.highlight = e.target.checked
-  view.highlight(focus.highlight)
+  return selection.select(r, request.signal)
 }
 $('#center').onclick = recenter
 $('#dismiss').onclick = clearSelection
@@ -247,10 +132,11 @@ addEventListener('hashchange', () => {
   }
   if (plan.open) plan.close()
   if (!next) {
-    if (mapLink()) return openPlan(mapLink())
-    const station = subwayLink()
+    const map = mapLink(location.hash)
+    if (map) return openPlan(map)
+    const station = subwayLink(location.hash)
     if (station) return showSubway(station.id, station.platform, station.ride)
-    visit(linkedPlace() || places[0])
+    visit(linkedPlace(location.hash, localOnly) || places[0])
     if (selected.walk) toggleWalk()
     return
   }
@@ -306,9 +192,9 @@ $('#reset').onclick = () => {
     rail.reset()
     return invalidate()
   }
-  if (!walking) return focus ? recenter() : visit(selected)
+  if (!walking) return selection.target ? recenter() : visit(selected)
   releaseControls()
-  closeBuilding()
+  inspection.close()
   Object.assign(p, flight.start)
   magnify(view.camera, view.camera.zoom)
   invalidate()
@@ -347,15 +233,7 @@ $('#help').onclick = () => {
 }
 
 function destination(place) {
-  const hash =
-    !localOnly &&
-    (place.tour
-      ? '#tour=' + place.tour
-      : place.walk
-        ? '#walk=' + place.walk
-        : place.slug
-          ? '#place=' + place.slug
-          : place.id && (place.polygons ? '#area=' : '#park=') + place.id)
+  const hash = !localOnly && placeLink(place)
   if (hash && location.hash !== hash) location.hash = hash
   else {
     visit(place)
@@ -363,40 +241,10 @@ function destination(place) {
   }
 }
 const tour = flyby($('#tour'), p, invalidate, destination)
-const guideButton = $('#park-switch')
-const gardenGuide = $('#park-guide')
-function switchGuide(on) {
-  $('#area-guide').hidden = on
-  gardenGuide.hidden = !on
-  guideButton.textContent = on ? '← All areas' : 'Central Park guide →'
-  guideButton.setAttribute('aria-pressed', on)
-  $('#areas-heading').textContent = on ? 'Central Park' : 'Five boroughs'
-  if (on && !gardenGuide.childElementCount) {
-    const stops = places.filter(
-      (s) => s.park || s.streetView?.garden || s.walk === 'columbus' || s.slug === 'columbus',
-    )
-    parkGuide(gardenGuide, stops, (stop) => {
-      $('#boroughs').close()
-      destination(stop)
-    })
-  }
-}
-guideButton.onclick = () => switchGuide(gardenGuide.hidden)
-const openCity = directory($('#boroughs'), destination)
-$('#open-city').hidden = localOnly
-function openAreas(park) {
+placeBrowser(p, localOnly, destination, () => {
   releaseControls()
   closeMenus()
-  switchGuide(park)
-  openCity()
-}
-$('#open-city').onclick = () => openAreas(false)
-const openFinder = finder($('#finder'), p, destination, openAreas, localOnly)
-$('#browse').onclick = () => {
-  releaseControls()
-  closeMenus()
-  openFinder()
-}
+})
 const closeSearch = search({
   input: $('#query'),
   popup: $('#places'),
@@ -407,7 +255,7 @@ const closeSearch = search({
   },
   walkShop(hash) {
     if (location.hash === hash) {
-      visit(linkedPlace())
+      visit(linkedPlace(location.hash, localOnly))
       toggleWalk()
     } else location.hash = hash
   },
@@ -477,16 +325,8 @@ for (const item of document.querySelectorAll('[data-mode],[data-speed]')) {
   }
 }
 
-// Inspect only on a deliberate tap, never as part of a camera update. A new
-// pick or leaving the sidewalk supersedes a pending local record read.
-const building = $('#building')
-let pickId = 0,
-  tap
-function closeBuilding() {
-  pickId++
-  building.hidden = true
-}
-$('#close-building').onclick = closeBuilding
+const inspection = streetInspection(() => walking)
+let tap
 // Only preview once the mouse settles. This uses the cheap indexed floors,
 // never a triangle cast against every building on pointermove.
 const targetRing = $('#landing-ring')
@@ -523,7 +363,7 @@ function preview(e) {
 }
 async function inspectBuilding(x, y, allowMove = false) {
   cancelGlide()
-  closeBuilding()
+  inspection.close()
   const ndc = screenPoint(x, y)
   const station = rail?.pick(ndc)
   if (station) return showSubway(station, true)
@@ -537,35 +377,7 @@ async function inspectBuilding(x, y, allowMove = false) {
     invalidate()
     return
   }
-  if (hit.record) {
-    building.querySelector('h2').textContent = hit.record.address
-    building.querySelector('.summary').textContent = buildingSummary(hit.record)
-    building.querySelector('.architecture').textContent = hit.record.source
-    building.hidden = false
-    return
-  }
-  const id = pickId
-  building.querySelector('h2').textContent = 'Reading building…'
-  building.querySelector('.summary').textContent = ''
-  building.querySelector('.architecture').textContent = ''
-  building.hidden = false
-  const [r, walls, uses] = await Promise.all([
-    buildingRecord(base, hit.bin, hit),
-    exteriors(base),
-    lotUses(base),
-  ])
-  if (id !== pickId || !walking) return
-  const exterior = walls.get(hit.bin)
-  building.querySelector('h2').textContent =
-    hit.bin === 3043688
-      ? '1182–1188 Broadway'
-      : r?.address || r?.name || (hit.bin ? `Building ${hit.bin}` : 'Unidentified building')
-  building.querySelector('.summary').textContent = r
-    ? buildingSummary({ ...r, lotUse: uses.get(r.bbl) })
-    : ''
-  building.querySelector('.architecture').textContent = exterior
-    ? exteriorFacts(exterior).join('\n')
-    : 'Illustrated façade · No matched exterior record'
+  return inspection.show(hit)
 }
 const pointers = new Map()
 function zoom(x, y, scale) {
@@ -582,7 +394,7 @@ canvas.onpointerdown = (e) => {
   wheel.stop()
   canvas.setPointerCapture(e.pointerId)
   pointers.set(e.pointerId, e)
-  if (!building.hidden) closeBuilding()
+  if (inspection.open) inspection.close()
   tap = walking && pointers.size === 1 && e.button === 0 ? e : null
   travel = null
 }
@@ -668,7 +480,6 @@ function cleanMap() {
 plan.onclose = () => {
   if (!plan.open) cleanMap()
 }
-const mapLink = () => /^#map=(streets|1898|1924|1951|1996|2024)$/.exec(location.hash)?.[1]
 $('#open-plan').onclick = () => openPlan()
 $('#plan-close').onclick = () => plan.close()
 async function openPlan(year) {
@@ -713,6 +524,7 @@ function aimPoint() {
       Math.max(0, point.y - view.ground(x, z)) / Math.max(0.01, Math.tan(point.pitch)),
     )
   }
+  const focus = selection.target
   return locked && focus ? focus : atStop ? selected : aim()
 }
 function walkUI() {
@@ -728,7 +540,7 @@ function walkUI() {
 }
 function leaveWalk() {
   restoring = null
-  closeBuilding()
+  inspection.close()
   walkNotice = null
   clearTimeout(noticeTimer)
   if (!flight) return
@@ -746,7 +558,7 @@ function toggleWalk() {
   closeMenus()
   canvas.focus()
   if (flight) return leaveWalk()
-  if ((!focus && !$('#info').hidden) || routeError) return
+  if (selection.pending || routeError) return
   walkNotice = null
   const target = aimPoint()
   const { x, z, streetView } = target.landing ?? target
@@ -774,7 +586,7 @@ const hand = pilot({
   walker,
   walking: () => walking && !travel && !dropTarget,
   ready: () =>
-    streetsReady && !travel && !dropTarget && !restoring && !routeError && (focus != null || $('#info').hidden),
+    streetsReady && !travel && !dropTarget && !restoring && !routeError && !selection.pending,
   wake: invalidate,
   async land() {
     if (!flight) toggleWalk()
@@ -784,7 +596,7 @@ const hand = pilot({
   async come(q) {
     const camera = constrain({ x: q.x, y: 60, z: q.z, yaw: q.yaw, pitch: 0.9 })
     if (camera.x !== q.x || camera.z !== q.z || routeError || restoring) return false
-    if (!focus && !$('#info').hidden) return false
+    if (selection.pending) return false
     // Prioritize the saved block like a landing. Don't move the camera until
     // the pavement is there and we know the saved height still matches.
     restoring = q
@@ -799,7 +611,7 @@ const hand = pilot({
         if (!stood) return false
         tour.stop()
         closeSubway()
-        closeBuilding()
+        inspection.close()
         travel = null
         flight = { camera, locked: false, hint }
         onFoot()
@@ -860,7 +672,7 @@ function streetReadout() {
 function startMotion(k) {
   cancelGlide()
   tour.stop()
-  if (!building.hidden) closeBuilding()
+  if (inspection.open) inspection.close()
   if (dropTarget || (walking && (k === 'q' || k === 'e'))) return
   wheel.stop()
   if (!walking) unlock()
@@ -901,7 +713,7 @@ addEventListener('keydown', (e) => {
       return rail.surface()
     }
     if (!$('#rail-panel').hidden) return closeSubway()
-    if (!building.hidden) return closeBuilding()
+    if (inspection.open) return inspection.close()
     if (flight) leaveWalk()
     wheel.stop()
     closeMenus()
@@ -964,77 +776,7 @@ document.addEventListener('visibilitychange', () => {
 $('#park-label').onclick = () => {
   if (selected.entranceWalk) location.hash = 'walk=' + selected.entranceWalk
 }
-const markers = places
-  .filter((l) => l.height)
-  .map((l) => {
-    const btn = document.createElement('button')
-    btn.className = 'marker'
-    btn.textContent = l.name
-    btn.onclick = () => visit(l)
-    btn.hidden = true
-    $('#markers').append(btn)
-    const pos = new Vector3(l.x, l.height, l.z)
-    if (l.name === 'Brooklyn Bridge') pos.set(470, 83, 744)
-    return { btn, l, pos }
-  })
-function showLabels() {
-  const pin = $('#pin')
-  pin.hidden = true
-  if (focus?.highlight) {
-    const v = new Vector3(
-      focus.x,
-      (focus.tip || focus.height || 10) + (focus.base || 0),
-      focus.z,
-    ).project(view.camera)
-    pin.hidden = Math.abs(v.z) > 1 || Math.abs(v.x) > 1 || Math.abs(v.y) > 1
-    pin.style.left = `${(v.x + 1) * 50}%`
-    pin.style.top = `${(1 - v.y) * 50}%`
-  }
-  if ($('#markers').hidden) return
-  const shown = []
-  const label = $('#park-label')
-  label.hidden = true
-  if (selected.id && !walking && !locked) {
-    const ndc = new Vector3(selected.x, 4, selected.z).project(view.camera)
-    if (Math.abs(ndc.z) < 1 && Math.abs(ndc.x) < 0.72 && Math.abs(ndc.y) < 0.55) {
-      label.disabled = !selected.entranceWalk
-      label.textContent =
-        selected.name + ' · ' + selected.id + (selected.entranceWalk ? '  ·  Walk →' : '')
-      label.style.left = `${50 * (1 + ndc.x)}%`
-      label.style.top = `${50 * (1 - ndc.y)}%`
-      label.hidden = false
-      shown.push({ x: ((1 + ndc.x) * innerWidth) / 2, y: ((1 - ndc.y) * innerHeight) / 2, width: 114 })
-    }
-  }
-  for (const { btn, l, pos } of markers) {
-    btn.hidden = true
-    if (
-      (selected.slug === 'columbus' && Math.hypot(p.x - selected.x, p.z - selected.z) < 40) ||
-      (l.slug && (l === selected || l.landing === selected)) ||
-      (selected.entranceWalk && l.walk === selected.entranceWalk) ||
-      locked ||
-      shown.length >= 4 ||
-      pos.distanceTo(view.camera.position) > 3650
-    )
-      continue
-    const ndc = pos.clone().project(view.camera)
-    const x = ((1 + ndc.x) * innerWidth) / 2,
-      y = ((1 - ndc.y) * innerHeight) / 2
-    const width = 10 + l.name.length * (innerWidth <= 745 ? 3.1 : 3.45)
-    if (Math.abs(ndc.z) > 1 || x < 10 || x > innerWidth - 10 || y < 100 || y > innerHeight - 96) continue
-    const short = y < 145
-    if (y < 121 && (x < 400 + width || x > innerWidth - 250 - width)) continue
-    const shift = Math.min(innerWidth - width - 4, Math.max(width + 4, x)) - x
-    btn.style.setProperty('--shift', shift + 'px')
-    btn.classList.toggle('short', short)
-    if (y > innerHeight - 188 && (x < 190 + width || x > innerWidth - 84 - width)) continue
-    if (shown.some((a) => Math.abs(x - a.x) < width + a.width && Math.abs(y - a.y) < 76)) continue
-    shown.push({ x, y, width })
-    btn.style.left = x + shift + 'px'
-    btn.style.top = y + 'px'
-    btn.hidden = false
-  }
-}
+const showLabels = placeLabels(visit)
 function advance(dt) {
   const { forward, climb, turn, tilt } = motion(keys, dt)
   if (rail?.below) return rail.move(forward * dt * (boosted ? 4 : 1.95), 0, turn, tilt)
@@ -1096,7 +838,7 @@ function frame(t) {
   $('#north b').style.transform = `rotate(${-p.yaw}rad)`
   if (!tour.active) {
     if (document.body.classList.contains('instruments')) drawMap(selected?.id ? selected : null)
-    if (!walking) showLabels()
+    if (!walking) showLabels(view.camera, p, selected, selection.target, locked)
   }
   if (travel || moving) invalidate()
   // After rain the picture comes in two parts, reflections first.
@@ -1109,14 +851,6 @@ function frame(t) {
 setInterval(() => {
   if (failed) invalidate()
 }, 5000)
-function subwayLink() {
-  const trip = rideLink(location.hash)
-  if (trip) return trip
-  const cutaway = /^#subway=([A-Z0-9]+|union-square)$/.exec(location.hash)
-  if (cutaway) return { id: cutaway[1], platform: false }
-  const platform = /^#platform=([A-Z0-9]+)$/.exec(location.hash)
-  if (platform) return { id: platform[1], platform: true }
-}
 function goToStation(to) {
   clearSelection()
   releaseControls()
@@ -1195,8 +929,9 @@ const releaseFlight = phoneControls({
   start: startMotion,
   stop: (key) => keys.delete(key),
 })
-const initialStation = subwayLink()
-if (mapLink()) openPlan(mapLink())
+const initialStation = subwayLink(location.hash)
+const initialMap = mapLink(location.hash)
+if (initialMap) openPlan(initialMap)
 else if (initialStation) showSubway(initialStation.id, initialStation.platform, initialStation.ride)
 else if (initial && !initial.error) select(initial)
 else if (!initial && selected.tour) tour.start(selected.tour)
