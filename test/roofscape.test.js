@@ -117,6 +117,52 @@ test('rowhouse details follow lifted heights and disappear under a survey, not a
   )
 })
 
+test('equal walkups vary in profile without changing equipment when a camera moves', () => {
+  const peaks = []
+  for (let z = 0; z < 140; z += 7) {
+    const lot = shell([row[0].map(([x, a]) => [x, a + z])])
+    const m = roofscape(lot, p)
+    check(m, (x, h, a) => x >= 0 && x <= 14 && a >= z && a <= z + 7 && h >= 10 && h < 12)
+    peaks.push(Math.max(...m.position.filter((_, i) => i % 3 === 1)))
+    assert.deepEqual(roofscape(lot, { x: 35, z: 40 }), m)
+  }
+  assert.ok(peaks.some((h) => h > 11.9), 'pitched access house')
+  assert.ok(peaks.some((h) => h < 11), 'low light or hatch without flues')
+  assert.ok(peaks.some((h) => h > 11 && h < 11.9), 'intermediate plant or chimneys')
+})
+
+test('wide notched roof carries a grounded service house, never roofing across the returns', () => {
+  const ring = [
+    [0, 0],
+    [45, 0],
+    [45, 25],
+  ]
+  const cuts = [39, 29, 19, 9]
+  for (const x of cuts) ring.push([x, 25], [x, 22], [x - 2, 22], [x - 2, 25])
+  ring.push([0, 25])
+  const lot = shell([ring])
+  const batch = roofscape(lot, p)
+  check(
+    batch,
+    (x, y, z) =>
+      x >= 0 && x <= 45 && z >= 0 && z <= 25 && y >= 10 && y < 12 &&
+      !cuts.some((r) => x > r - 2 && x < r && z > 22),
+  )
+  const q = batch.position,
+    top = [],
+    feet = []
+  for (let i = 0; i < q.length; i += 3) {
+    if (q[i + 1] > 11.9) top.push(i)
+    if (q[i + 1] === 10) feet.push(i)
+  }
+  const span = top.map((i) => q[i])
+  assert.ok(Math.max(...span) - Math.min(...span) > 4)
+  for (const i of top)
+    assert.ok(feet.some((j) => Math.hypot(q[j] - q[i], q[j + 2] - q[i + 2]) < 0.5))
+  applySelection(lot[1], { ...p, bin: 1234567 }, new Map([[1234567, {}]]))
+  assert.equal(roofscape(lot, p).index.length, 0)
+})
+
 test('no detail on elevated, tall, sloping, distant or custom roofs', () => {
   const slope = shell(row)
   slope[1].attributes.position.setY(slope[1].index.getX(0), 11)
