@@ -7,6 +7,7 @@ import { sunField, sunlight } from './sun.js'
 import { lightField } from './light-field.js'
 import { pathFinish } from './path-finish.js'
 import { pavement } from './pavement.js'
+import { roofFinish } from './roof-finish.js'
 import { towerFinish } from './tower-finish.js'
 import { grass } from './grass.js'
 import { parkFinish } from './park-finish.js'
@@ -114,6 +115,7 @@ export function paint(imagery) {
     varying vec4 facade;
     ${grass}
     ${towerFinish}
+    ${roofFinish}
     ${shopDepth}
     ${farLights}
     ${tide}
@@ -225,9 +227,11 @@ export function paint(imagery) {
               ${parkFinish}
             }else col=mix(col,photo.rgb,photo.a*.25);
           }
+        } else if(info.z>4.5 && info.z<5.5 && info.x>131071.5) {
+          col=roofMembrane(floor(info.x+.5)-131072.,photo,dx.xz,dy.xz);
         } else if(info.z>2.5) {
           if(info.z>4.5 && info.z<5.5 && photo.a<.999){
-            // Faint roofing membrane under aerial coverage, also offline.
+            // Original finish on authored caps and survey meshes.
             vec2 sheet=world.xz/vec2(1.16,5.75);
             vec2 joint=abs(fract(sheet+.5)-.5);
             float seam=1.-smoothstep(.004,.024,min(joint.x,joint.y));

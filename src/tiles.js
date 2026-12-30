@@ -201,13 +201,44 @@ export function buildLayers(
       const xy = [],
         holes = []
       const start = m ? m.pos.length / 3 : 0
+      let roof = 0
+      if (base !== null) {
+        // One feature can group a block of separate rowhouses. Use a
+        // corner for low roofs but keep coplanar tower parts together.
+        const rim = rings[0],
+          n = feature.extent
+        let corner = Infinity,
+          edge = false,
+          alongX = 0,
+          alongZ = 0
+        for (let i = 1; i < rim.length; i++) {
+          const a = rim[i - 1],
+            b = rim[i]
+          if (a.x <= 64 || a.x >= n - 64 || a.y <= 64 || a.y >= n - 64) edge = true
+          corner = Math.min(corner, a.x * n + a.y)
+          const dx = b.x - a.x,
+            dz = b.y - a.y
+          if (dx * dx + dz * dz > alongX * alongX + alongZ * alongZ) {
+            alongX = dx
+            alongZ = dz
+          }
+        }
+        // Buffered copies can have different IDs AND corners. On the
+        // overlap use only the common source height, before city corrections.
+        const part = y < 45 ? corner : feature.id ?? bin
+        const key = (edge ? 0 : part) + 100 * (feature.properties.render_height || 8)
+        const seed = Math.imul(key, 0x9e3779b1) >>> 24
+        const angle = Math.atan2(alongZ, alongX)
+        // Above survey UVs, exact in Float32: eight seed bits and 512 half-turn directions.
+        roof = 131072 + 512 * seed + (Math.round((angle * 512) / Math.PI) & 511)
+      }
       for (const ring of rings) {
         if (xy.length) holes.push(xy.length / 2)
         for (let i = 0; i < ring.length - 1; i++) {
           const x = x0 + ring[i].x * scale,
             z = z0 + ring[i].y * scale
           xy.push(x, z)
-          m?.vertex(x, y, z, base === null ? color : 0xf0e5d8, 1, base === null ? kind : 5)
+          m?.vertex(x, y, z, base === null ? color : 0xf0e5d8, 1, base === null ? kind : 5, roof)
         }
       }
       const tris = earcut(xy, holes)
