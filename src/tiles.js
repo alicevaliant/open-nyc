@@ -3,6 +3,7 @@ import Pbf from 'pbf'
 import { parkViaduct } from './park-viaduct.js'
 import { approaches } from './grade.js'
 import { parking } from './parking.js'
+import { Batch } from './batch.js'
 import { memorial } from './memorial.js'
 import { excavate } from './pool-cuts.js'
 import { fortId, fortWood, pedestalParts } from './fort-wood.js'
@@ -14,59 +15,14 @@ import { frontage, wallPlan } from './facades.js'
 import { addRoad } from './road-network.js'
 import { greenery, surface } from './greens.js'
 
+export { Batch }
+
 export function decode(data) {
   return new VectorTile(new Pbf(data)).layers
 }
 
 export function* features(layer) {
   for (let i = 0; i < (layer?.length || 0); i++) yield layer.feature(i)
-}
-
-// detail = fitted bays or distance along facade, directional light, surface kind.
-// -10 paving stones, -9 earth, -8 paved path,
-// -7 timber, -6 paint, -5 asphalt, -4 gutter, -3 curb, -2 paving, -1 grain, 0 details, 1 masonry, 2 glass, 3 water, 4 streets, 5 roofs, 6 terrain, 7 survey, 8 park, 9 luminous lettering.
-export class Batch {
-  buildings = []
-  // Hand-planted park trees use the same instanced models as the city inventory.
-  tree(x, y, z, height, spread = 1) {
-    this.trees ??= []
-    this.trees.push({ x, y, z, height, spread })
-  }
-  pos = []
-  detail = []
-  colors = []
-  indices = []
-  vertex(x, y, z, color, light = 1, kind = 0, u = 0) {
-    this.pos.push(x, y, z)
-    this.detail.push(u, light, kind)
-    this.colors.push(color >> 16, (color >> 8) & 255, color & 255)
-    return this.pos.length / 3 - 1
-  }
-  quad(a, b, c, d) {
-    this.indices.push(a, b, c, c, d, a)
-  }
-  flat(points, y, color, kind = 0) {
-    this.quad(...points.map(([x, z]) => this.vertex(x, y, z, color, 1, kind)))
-  }
-  append({ position, detail, tint, index }) {
-    const start = this.pos.length / 3
-    for (const v of position) this.pos.push(v)
-    for (const v of detail) this.detail.push(v)
-    for (const v of tint) this.colors.push(v)
-    for (const v of index) this.indices.push(start + v)
-  }
-  pack() {
-    return {
-      position: new Float32Array(this.pos),
-      detail: new Float32Array(this.detail),
-      tint: new Uint8Array(this.colors),
-      index: new Uint32Array(this.indices),
-      buildings: new Float32Array(this.buildings),
-      ...(this.studies && { studies: this.studies }),
-      ...(this.walkIndex && { walkIndex: new Uint32Array(this.walkIndex) }),
-      ...(this.trees && { trees: this.trees }),
-    }
-  }
 }
 
 const masonry = [
@@ -113,6 +69,14 @@ const asphalt = { color: 0x999490, kind: -8 }
 function pathSurface({ surface, subclass }, area) {
   if (surface === 'unpaved' || (!surface && subclass === 'bridleway')) return earth
   return area || subclass === 'pedestrian' ? paving : asphalt
+}
+function stripCorners(x, z, X, Z, u, v) {
+  return [
+    [x + u, z + v],
+    [X + u, Z + v],
+    [X - u, Z - v],
+    [x - u, z - v],
+  ]
 }
 const widths = {
   motorway: 17,
@@ -391,7 +355,7 @@ export function buildLayers(
       )
         continue
       for (let i = 1; i < line.length; i++) {
-        let a = line[i - 1],
+        const a = line[i - 1],
           b = line[i]
         const x = x0 + a.x * s,
           z = z0 + a.y * s,
@@ -413,35 +377,19 @@ export function buildLayers(
             ty === 6152 &&
             f.extent === 4096 &&
             f.id === 4004564940 &&
-            line[i - 1].x === 3914 &&
-            line[i - 1].y === 3086 &&
-            line[i].x === 3782 &&
-            line[i].y === 3013
+            a.x === 3914 &&
+            a.y === 3086 &&
+            b.x === 3782 &&
+            b.y === 3013
           if (!terrace) addRoad(roads, x0, z0, x, z, X, Z, w, f.properties.oneway)
           // A continuous foundation between curb and building. The near
           // streetscape adds the raised paving, curbstones and joint lines.
           const outer = 1 + (w >= 12 ? 20 : 11) / w
-          const a = u * outer,
-            b = v * outer
-          near.flat(
-            [
-              [x + a, z + b],
-              [X + a, Z + b],
-              [X - a, Z - b],
-              [x - a, z - b],
-            ],
-            -1.02,
-            0xc6bfb4,
-            -0.75, // concrete grain, not a drivable asphalt surface
-          )
+          // Concrete grain, not a drivable asphalt surface.
+          near.flat(stripCorners(x, z, X, Z, u * outer, v * outer), -1.02, 0xc6bfb4, -0.75)
         }
         m.flat(
-          [
-            [x + u, z + v],
-            [X + u, Z + v],
-            [X - u, Z - v],
-            [x - u, z - v],
-          ],
+          stripCorners(x, z, X, Z, u, v),
           raised ? 1.5 : -0.9,
           path?.color ?? 0xb6b4af,
           path?.kind ?? 4,
@@ -455,6 +403,9 @@ export function buildLayers(
   }
   const bays = parking(main, near, lots, plants)
   roadWidth = frontage(roads, aprons.fit)
+  function startsNear({ extent }, { x, y }, cx, cz, radius) {
+    return Math.hypot(x0 + (x * TILE) / extent - cx, z0 + (y * TILE) / extent - cz) < radius
+  }
   for (const f of features(layers.building)) {
     const { hide_3d, render_height, render_min_height, colour } = f.properties
     const y = render_height || 8,
@@ -483,29 +434,13 @@ export function buildLayers(
     }
     for (const rings of classifyRings(f.loadGeometry())) {
       const origin = rings[0][0]
-      if (
-        f.id === 524889980 &&
-        Math.hypot(
-          x0 + (origin.x * TILE) / f.extent - 3537.9,
-          z0 + (origin.y * TILE) / f.extent + 5118.4,
-        ) < 3
-      )
-        continue
+      if (f.id === 524889980 && startsNear(f, origin, 3537.9, -5118.4, 3)) continue
       if (tx === 4824 && ty === 6157 && f.id === 2586192400 && origin.x === 3557 && origin.y === 1159)
         continue // Duffy stairs
-      if (
-        (f.id === 2418222150 || f.id === 33140830) &&
-        Math.hypot(x0 + (origin.x * TILE) / f.extent - 804, z0 + (origin.y * TILE) / f.extent + 5) < 40
-      )
-        continue
+      if ((f.id === 2418222150 || f.id === 33140830) && startsNear(f, origin, 804, -5, 40)) continue
       // Both the Arch and Williamsburg anchorage share features with unrelated buildings.
-      if (f.id === 33574370 || f.id === 2411592910) {
-        const a = rings[0][0],
-          x = x0 + (a.x * TILE) / f.extent,
-          z = z0 + (a.y * TILE) / f.extent
-        if (f.id === 33574370 ? Math.hypot(x - 574, z + 1924) < 14 : Math.hypot(x - 3089, z - 229) < 2)
-          continue
-      }
+      if (f.id === 33574370 && startsNear(f, origin, 574, -1924, 14)) continue
+      if (f.id === 2411592910 && startsNear(f, origin, 3089, 229, 2)) continue
       const record = match(f, rings)
       // Keep setbacks and spires. Only replace low, ground-based massing when
       // there's a city height; don't turn a neighboring podium into a tower.

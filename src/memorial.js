@@ -1,4 +1,4 @@
-import { Batch } from './tiles.js'
+import { Batch } from './batch.js'
 
 // Square fits to water features 6977221782 and 6977221812 in OFM 14-4823-6160.
 // Coordinates © OpenStreetMap contributors (ODbL). Plaza, terrain and walking
