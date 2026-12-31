@@ -20,8 +20,7 @@ export function sunField() {
     sunOrigin: { value: origin },
     sunStrength: strength,
   }
-  let previous = [],
-    initialized = false,
+  let previous = null,
     evening = false
   function write(i, y, opacity) {
     const h = Math.round((y + 32) * 64)
@@ -96,22 +95,40 @@ export function sunField() {
           }
       }
   }
+  // Survey masks and terrain lifts can change the CPU mesh without moving the eye.
+  function unchanged(object, i) {
+    const last = previous[i]
+    return (
+      last.object === object &&
+      last.index === object.geometry?.index &&
+      last.position === object.geometry?.attributes.position &&
+      last.indexVersion === last.index?.version &&
+      last.positionVersion === last.position?.version
+    )
+  }
   function update(p, objects, enabled, sunset = false) {
     strength.value = enabled ? Math.min(1, Math.max(0, (175 - p.y) / 70)) : 0
-    if (!strength.value) return false
+    if (!strength.value) {
+      // Don't pin evicted tiles through the last daylight view.
+      previous = null
+      return false
+    }
     const x = 40 * Math.round(p.x / 40) - span / 2,
       z = 40 * Math.round(p.z / 40) - span / 2
     if (
-      initialized &&
+      previous &&
       evening === sunset &&
       origin.x === x &&
       origin.y === z &&
       previous.length === objects.length &&
-      objects.every((o, i) => previous[i] === o)
+      objects.every(unchanged)
     )
       return false
-    previous = objects.slice()
-    initialized = true
+    previous = objects.map((object) => {
+      const index = object.geometry?.index,
+        position = object.geometry?.attributes.position
+      return { object, index, position, indexVersion: index?.version, positionVersion: position?.version }
+    })
     evening = sunset
     if (sunset) ray.set(1.68, -0.54)
     else ray.set(0.86, -0.51)

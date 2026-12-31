@@ -1,13 +1,14 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { Float32BufferAttribute, Uint16BufferAttribute } from 'three'
 import { sunField, size, step } from '../src/sun.js'
 const origin = { x: 0, y: 4, z: 0 }
 const roof = (y) => ({
   userData: {},
   geometry: {
     userData: {},
-    attributes: { position: { array: [-4, y, -4, 4, y, -4, 4, y, 4, -4, y, 4] } },
-    index: { array: [0, 1, 2, 2, 3, 0] },
+    attributes: { position: new Float32BufferAttribute([-4, y, -4, 4, y, -4, 4, y, 4, -4, y, 4], 3) },
+    index: new Uint16BufferAttribute([0, 1, 2, 2, 3, 0], 1),
   },
 })
 function sample(field, x, z) {
@@ -46,7 +47,31 @@ test('canopies filter daylight but no upload is needed at night or high altitude
     [origin, false],
     [{ ...origin, y: 300 }, true],
   ]) {
+    const map = a.uniforms.sunMap.value,
+      version = map.version
     assert.ok(!a.update(p, [], enabled))
     assert.equal(a.uniforms.sunStrength.value, 0)
+    assert.equal(map.version, version)
+    assert.ok(a.update(origin, trees, true))
+    assert.ok(!a.update(origin, trees, true))
+    assert.equal(map.version, version + 1)
   }
+})
+test('a stationary view redraws shadows once per terrain lift or survey mask', () => {
+  const atlas = sunField(),
+    building = roof(20),
+    { attributes, index } = building.geometry
+  const update = () => atlas.update(origin, [building], true)
+  assert.ok(update())
+  assert.deepEqual(sample(atlas, 17, -10), [20, 255])
+  for (let i = 0; i < attributes.position.count; i++) attributes.position.setY(i, 21)
+  attributes.position.needsUpdate = true
+  assert.ok(update())
+  assert.deepEqual(sample(atlas, 17, -10), [21, 255])
+  assert.ok(!update())
+  index.array.fill(0)
+  index.needsUpdate = true
+  assert.ok(update())
+  assert.equal(sample(atlas, 17, -10)[1], 0)
+  assert.ok(!update())
 })
