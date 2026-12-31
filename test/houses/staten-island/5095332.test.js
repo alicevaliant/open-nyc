@@ -47,6 +47,21 @@ test('the arched closure is recessed behind shaped stones and the separate notic
   for (const { z } of points) assert.ok(z < 1.345)
 })
 
+test('the arch flattens into a flared keystone below the stepped coping', () => {
+  // Above the left spring the red backing remains visible under the stone.
+  near(hit(30.69, 2.7, 1).d, 0.4)
+  assert.ok(hit(30.76, 2.83, 1).d > 0.65)
+  for (const x of [31.55, 31.82]) {
+    // The wider head projects over the thin slabs flanking the key's foot.
+    assert.ok(hit(x, 2.92, 1).d < 0.72)
+    near(hit(x, 3.28, 1).d, 0.748)
+  }
+  near(top(30.44, 0.55), 3.57)
+  near(top(30.85, 0.55), 3.67)
+  near(top(32.6, 0.55), 3.67)
+  near(top(33.1, 0.55), 3.57)
+})
+
 test('the hall has a raised center, a separate parapet and a lower connecting terrace', () => {
   const grade = x => Math.max(0, 1.28 - 0.045 * x)
   near(top(3, -4) + grade(3), 1.988)

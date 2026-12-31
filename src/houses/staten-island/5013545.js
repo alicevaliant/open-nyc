@@ -15,30 +15,53 @@ function lancet(x, sill, spring, peak, r) {
     [x, peak], [x - r * 0.73, y], [x - r, spring]]
 }
 
+// The right light and the opening over the rose pinch in above each
+// shoulder. Each pair gives the outer and inner edges of the same stone.
+function cusped(x, sill, spring, peak, r, inset, depth) {
+  const profile = [
+    [1, 0, 1, 0], [0.98, 0.16, 0.87, 0.13], [0.91, 0.3, 1, 0.26],
+    [0.8, 0.4, 0.94, 0.4], [0.67, 0.48, 0.74, 0.51], [0.63, 0.6, 0.45, 0.56],
+    [0.54, 0.77, 0.52, 0.7], [0.33, 0.91, 0.39, 0.86],
+  ]
+  function contour(i, width, bottom, base, top) {
+    const side = sign => [[x + sign * width, bottom], ...profile.map(p =>
+      [x + sign * width * p[i], base + (top - base) * p[i + 1]])]
+    return [...side(1), [x, top], ...side(-1).reverse()]
+  }
+  return [contour(0, r, sill, spring, peak),
+    contour(2, r - inset, sill + 0.26, spring - 0.12, peak - 0.38), depth]
+}
+
+// Neither the glass under cusped stonework nor the pierced rose can be
+// filled with a triangle fan from a corner.
+function fill(face, outline, openings, z, color, kind = 0) {
+  const points = outline.slice(), holes = []
+  for (const hole of openings) {
+    holes.push(points.length)
+    points.push(...hole)
+  }
+  const triangles = earcut(points.flat(), holes)
+  for (let i = 0; i < triangles.length; i += 3) {
+    face(triangles.slice(i, i + 3).map(k => [...points[k], z]), color, kind)
+  }
+}
+
 // Frontage frame on the west end, transverse frame on the small porch.
 // Both use actual cut-outs, with a chamfer and darker inner reveal.
 function endWall(face, outline, apertures, span, courses) {
-  const all = outline.slice(), holes = []
-  for (const [outer, inner, depth] of apertures) {
-    holes.push(all.length)
-    all.push(...outer)
+  for (const [outer, inner, depth, glass = 0x293542] of apertures) {
     const middle = (p, i) => p.map((a, j) => (a + inner[i][j]) / 2)
     const mid = outer.map(middle)
     for (let i = 0; i < outer.length; i++) {
       const j = (i + 1) % outer.length
       face([[...outer[i], 0], [...outer[j], 0], [...mid[j], 0.088], [...mid[i], 0.088]],
-        outer.length > 10 && i % 2 === 0 ? stone[3] : trim)
+        outer.length === 32 && i % 2 === 0 ? stone[3] : trim)
       face([[...mid[i], 0.088], [...mid[j], 0.088], [...inner[j], -0.058], [...inner[i], -0.058]], cap)
       face([[...inner[i], -0.058], [...inner[j], -0.058], [...inner[j], depth], [...inner[i], depth]], dark)
     }
-    for (let i = 2; i < inner.length; i++) {
-      face([inner[0], inner[i - 1], inner[i]].map(p => [...p, depth]), 0x293542, 9.375)
-    }
+    fill(face, inner, [], depth, glass, 9.375)
   }
-  const triangles = earcut(all.flat(), holes)
-  for (let i = 0; i < triangles.length; i += 3) {
-    face(triangles.slice(i, i + 3).map(k => [...all[k], 0]), stone[1])
-  }
+  fill(face, outline, apertures.map(([outer]) => outer), 0, stone[1])
   // Fit the courses between the actual opening contours, not through the glass.
   for (let i = 0, y = -0.45; y < courses; i++) {
     const top = y + [0.244, 0.36, 0.255, 0.304][i % 4]
@@ -68,6 +91,17 @@ function endWall(face, outline, apertures, span, courses) {
       }
     }
     y = top
+  }
+}
+
+// A shaped block across the thickness of a coping or buttress.
+function block(face, profile, d, half, color) {
+  fill(face, profile, [], -d - half, color)
+  fill(face, profile, [], -d + half, color)
+  for (let i = 0; i < profile.length; i++) {
+    const a = profile[i], b = profile[(i + 1) % profile.length]
+    face([[...a, -d - half], [...b, -d - half], [...b, -d + half], [...a, -d + half]],
+      color, 0, b[0] > a[0] ? 0.68 : 1.08)
   }
 }
 
@@ -138,22 +172,34 @@ export function draw(batch, spec) {
   const [cx, cy, radius] = rose, xl = cx + left, xr = cx + right
   const yl = roof(nave, xl, 0), yr = roof(nave, xr, 0)
   const openings = [
-    [circle(cx, cy, radius + 0.52), circle(cx, cy, radius), -0.285],
-    [lancet(cx, 10.51, 11.69, 12.62, 0.78), lancet(cx, 10.81, 11.61, 12.26, 0.46), -0.33],
-    [lancet(9.78, 3, 5.72, 6.76, 0.625), lancet(9.78, 3.23, 5.58, 6.28, 0.35), -0.31],
+    [circle(cx, cy, radius + 0.52), circle(cx, cy, radius), -0.285, 0x536967],
+    cusped(cx, 10.51, 11.29, 12.62, 0.78, 0.32, -0.33),
+    cusped(9.78, 3, 5.55, 6.76, 0.625, 0.275, -0.31),
     [lancet(3.45, 3, 6.83, 7.8, 0.58), lancet(3.45, 3.23, 6.71, 7.34, 0.34), -0.31],
   ]
   endWall(face, [[xl, -0.45], [xr, -0.45], [xr, yr], [cx, nave[2]], [xl, yl]], openings,
     y => [Math.max(xl, cx + (y - nave[2]) / nave[3]), Math.min(xr, cx - (y - nave[2]) / nave[4])], 13.8)
-  rim(face, cx, cy, -0.192, radius, 0.079, 32, dark)
-  rim(face, cx, cy, -0.162, 0.818, 0.095, 28, iron)
+  // Continuous stone web behind the alternating voussoirs. Return the
+  // cut edges to the glass, which sits farther back in the central light.
+  roundel({ face }, { x: cx, y: cy, segments: 32 }, ({ band }) => {
+    band(radius, -0.1, 1.66, -0.08, trim)
+    band(1.66, -0.08, 1.66, -0.162, dark)
+  })
+  const lights = [circle(cx, cy, 0.71, 24)]
+  roundel({ face }, { x: cx, y: cy, segments: 24 }, ({ band }) => {
+    band(0.71, -0.162, 0.67, -0.202, trim)
+    band(0.67, -0.202, 0.67, -0.285, iron)
+  })
   for (let i = 0; i < 8; i++) {
     const t = i * Math.PI / 4, x = cx + 1.204 * Math.cos(t), y = cy + 1.204 * Math.sin(t)
-    rim(face, x, y, -0.151, 0.464, 0.075, 20, dark)
-    roundel({ face }, { x, y, segments: 20 }, ({ disc }, j) =>
-      disc(0.389, -0.22, j % 3 ? 0x536967 : 0x617477, 9.375))
+    lights.push(circle(x, y, 0.4, 16))
+    roundel({ face }, { x, y, segments: 16 }, ({ band, disc }, j) => {
+      band(0.4, -0.162, 0.37, -0.188, trim)
+      band(0.37, -0.188, 0.37, -0.22, iron)
+      disc(0.37, -0.22, j % 3 ? 0x536967 : 0x617477, 9.375)
+    })
   }
-  for (const x of [cx - 0.21, cx + 0.21]) rim(face, x, 11.42, -0.18, 0.23, 0.048, 14, trim)
+  fill(face, circle(cx, cy, 1.66), lights, -0.162, stone[5])
   box(cx - 0.74, cy - 0.026, -0.204, cx + 0.74, cy + 0.026, -0.129, iron)
   const porchFace = (pts, ...args) => face(pts.map(([x, y, z]) => side([x, y, 18.143 + z])), ...args)
   const px = ridge(porch, 18.143), pl = px - 2.07, pr = px + 2.07
@@ -189,6 +235,17 @@ export function draw(batch, spec) {
   coping(nave, 26.46, left, right, point, 0.24)
   coping(nave, 33.37, left, right, point, 0.32)
   coping(porch, 18.12, -2.07, 2.07, side, 0.43)
+  // Two small projections about a third and two thirds down the visible
+  // rake. The last slab turns up above a much broader supporting stone.
+  for (const fraction of [1 / 3, 2 / 3]) {
+    const x = cx + right * fraction, y = roof(nave, x, 0) + 0.46
+    block(face, [[x - 0.1, y + 0.08], [x + 0.13, y - 0.22], [x + 0.23, y + 0.02],
+      [x + 0.14, y + 0.23], [x - 0.01, y + 0.1]], 0, 0.13, stone[4])
+  }
+  block(face, [[xr - 0.41, yr - 0.65], [xr + 0.04, yr - 0.65], [xr + 0.31, yr - 0.38],
+    [xr + 0.31, yr + 0.32], [xr - 0.41, yr + 0.53]], 0, 0.17, stone[4])
+  block(face, [[xr - 0.12, yr + 0.28], [xr + 0.34, yr + 0.24], [xr + 0.23, yr + 0.56],
+    [xr + 0.08, yr + 0.55], [xr - 0.12, yr + 0.46]], 0, 0.175, trim)
   for (const d of [0, 26.46, 33.37]) {
     const x = ridge(nave, d), z = -d
     box(x - 0.22, 14.08, z - 0.216, x + 0.22, 14.68, z + 0.216, trim)
@@ -213,6 +270,23 @@ export function draw(batch, spec) {
     const sideX = sign < 0 ? xl : xr
     for (const d of [0.44, 7.34, 11.64, 15.96, 20.26, 24.56]) {
       const x = sideX + d * nave[1]
+      // The two clear south shoulders finish below the lancet heads,
+      // with two sloping stones instead of a stack of horizontal shelves.
+      if (sign > 0 && (d === 15.96 || d === 20.26)) {
+        box(x - 0.04, -0.45, -d - 0.32, x + 0.73, 3.58, -d + 0.32, stone[2])
+        // The upper courses turn the corner beneath the weathering.
+        for (const [low, high, color] of [[2.37, 2.77, stone[4]], [2.79, 3.1, stone[3]], [3.12, 3.56, stone[5]]]) {
+          box(x, low, -d - 0.33, x + 0.745, high, -d + 0.33, color)
+        }
+        block(face, [[x - 0.04, 3.58], [x + 0.73, 3.58], [x + 0.73, 3.72], [x - 0.04, 4.49]],
+          d, 0.32, stone[0])
+        for (let step = 0; step < 2; step++) {
+          const a = x - 0.03 + step * 0.4, y = 4.61 - step * 0.4
+          block(face, [[a, y - 0.14], [a + 0.4, y - 0.54], [a + 0.42, y - 0.38], [a, y]],
+            d, 0.355, step ? trim : cap)
+        }
+        continue
+      }
       for (const [low, high, reach] of [[-0.45, 2.71, 0.73], [2.71, 4.43, 0.55], [4.43, 5.83, 0.32]]) {
         const l = sign > 0 ? x - 0.04 : x - reach, r = sign > 0 ? x + reach : x + 0.04
         box(l, low, -d - 0.32, r, high, -d + 0.32, stone[2])

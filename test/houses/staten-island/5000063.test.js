@@ -62,3 +62,29 @@ test('Borough Hall: the five central bays have two glazed tiers; entrance and co
   near(hit(17.8, 4.9, -2).kind, 9.375)
   near(hit(7.1375, 10.72, -2).d, -0.94, 0.02)
 })
+
+test('Borough Hall: broad lower lights and finer upper sashes sit behind stone jambs', () => {
+  for (const x of [9.16, 13.205, 17.25, 21.295, 25.34]) {
+    const lower = hit(x + 0.38, 3.35 + 8.44, -2)
+    near(lower.kind, 9.375)
+    near(lower.d, -0.11)
+    near(hit(x + 0.04, 3.35 + 8.44, -2).d, -0.145) // main upright
+    near(hit(x + 0.9, 3.35 + 8.44, -2).d, -0.3)
+    near(hit(x + 0.38, 3.35 + 9.32, -2).d, -0.16) // transom
+    near(hit(x + 0.38, 3.35 + 12.4, -2).d, -0.145) // upper muntin
+    near(hit(x + 0.18, 3.35 + 13.3, -2).d, -0.16)
+  }
+})
+
+test('Borough Hall: each copper hood frames curved glass below a clear upper dormer', () => {
+  for (const x of [9.16, 13.205, 17.25, 21.295, 25.34]) {
+    const crown = hit(x + 0.15, 3.35 + 19.52, -2)
+    near(crown.kind, 9.375)
+    near(crown.d, 0.29)
+    near(hit(x + 0.73, 3.35 + 19.52, -2).d, 0.06)
+    near(hit(x + 0.15, 3.35 + 20.05, -2).d, -0.1)
+    const upper = hit(x + 0.11, 3.35 + 21.84, -2)
+    near(upper.kind, 9.375)
+    near(upper.d, 1.248)
+  }
+})

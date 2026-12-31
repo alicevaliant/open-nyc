@@ -50,9 +50,10 @@ function opening({rect, relief}, [x, w, b, h, type]) {
     const y = b + i*(h-b)/4, t = i===2 ? .027 : .012
     rect(a,y-t,c,y+t,z+.036,trim)
   }
-  if (type !== 'shutter') return
+  if (type !== 'shutter' && type !== 'left-shutter') return
   const sw = w*.46
-  for (const u of [a-sw-.068,c+.068]) {
+  const leaves = type === 'left-shutter' ? [a-sw-.068] : [a-sw-.068,c+.068]
+  for (const u of leaves) {
     relief(u,b,u+sw,h,-.008,.084,shutter)
     for (let y=b+.057;y<h-.04;y+=.057)
       rect(u+.027,y,u+sw-.027,y+.022,.097,0x4d211f)
@@ -61,7 +62,7 @@ function opening({rect, relief}, [x, w, b, h, type]) {
 }
 
 // Make actual gaps: each wall band can have a different row of lights.
-function wall(f, left, right, base, top, lights, siding = false) {
+function wall(f, left, right, base, top, lights, finish) {
   const levels = [...new Set([base,top,...lights.flatMap(([, ,b,h])=>[b,h])])].sort((a,b)=>a-b)
   for (let i=1;i<levels.length;i++) {
     const y = levels[i-1], h = levels[i], edges = [left]
@@ -69,9 +70,8 @@ function wall(f, left, right, base, top, lights, siding = false) {
     edges.push(right)
     for (let k=1;k<edges.length;k+=2) {
       const l=edges[k-1], r=edges[k]
-      f.rect(l,y,r,h,0,siding ? clap : lime)
-      if (siding) for (let t=Math.ceil(y/.203)*.203; t<h-.018; t+=.203)
-        f.rect(l,t,r,t+.014,.012,joint)
+      if (finish) finish(f,l,y,r,h)
+      else f.rect(l,y,r,h,0,lime)
     }
   }
   for (const light of lights) opening(f,light)
@@ -101,7 +101,10 @@ function roof(face, left, right, profile) {
 
 function dormer(face,x) {
   const f=elevation(face,.61), w=.62
-  wall(f,x-w,x+w,3.88,5.33,[[x,.67,4.22,5.16,'plain']],true)
+  wall(f,x-w,x+w,3.88,5.33,[[x,.67,4.22,5.16,'plain']],(f,l,y,r,h)=>{
+    f.rect(l,y,r,h,0,clap)
+    for (let t=Math.ceil(y/.203)*.203; t<h-.018; t+=.203) f.rect(l,t,r,t+.014,.012,joint)
+  })
   f.patch([[x-w,5.33,0],[x,5.92,0],[x+w,5.33,0]],clap)
   for (const s of [-1,1]) {
     const a=x+s*w, e=x+s*.715
@@ -177,22 +180,52 @@ function steep(face, box) {
   box(21,8.74,8.95,22,8.84,10.07,0x6d4338)
 }
 
+// The two low walls share a lap line at the sash heads. About 10 px at
+// the far end and 12 near the corner both give ~.226 m exposure. Clip a
+// single profile to the wall bands, not a fresh run above each opening.
+function clapboards(f, l, y, r, h, gable) {
+  const pitch = .226, head = 1.86, shadow = .05
+  function edge(t, z) {
+    let a=l, b=r
+    if (gable) {
+      const [[u,p],[x,q],[v,s]]=gable
+      a=Math.max(l,x-(q-t)*(x-u)/(q-p))
+      b=Math.min(r,x+(q-t)*(v-x)/(q-s))
+    }
+    return [[a,t,z],[b,t,z]]
+  }
+  function strip([a,b],[c,d],color) {
+    f.patch(d[0]-c[0] < .0001 ? [a,b,c] : [a,b,d,c],color)
+  }
+  for (let i=Math.floor((y-head)/pitch); head+i*pitch<h; i++) {
+    const base=head+i*pitch, top=base+pitch
+    if (base>=y) strip(edge(base,.005),edge(base,.034),joint)
+    const depth=t=>.005+.029*(top-t)/pitch
+    // Recessed shadow on the top edge, below the next overhang.
+    for (const [start,stop,color] of [[base,top-shadow,clap],[top-shadow,top,0xc7c3b9]]) {
+      const a=Math.max(start,y), b=Math.min(stop,h)
+      if (b-a>.0001) strip(edge(a,depth(a)),edge(b,depth(b)),color)
+    }
+  }
+}
+
 function low(face, box) {
   const front=elevation(face,6.58), end=elevation(face,27.58,true)
-  wall(front,21.92,27.58,-.02,3.26,[[23.98,.69,.6,1.86,'shutter'],[25.98,.69,.6,1.86,'shutter']],true)
-  wall(end,6.58,12.45,-.02,3.26,[[9.78,1,.045,2.06,'door']],true)
-  // The pair upstairs fits between the rakes of the narrow end wall.
-  wall(end,8.21,11.17,3.26,4.25,[[8.93,.57,3.29,4.16,'shutter'],[10.51,.57,3.29,4.16,'shutter']],true)
-  end.patch([[6.58,3.26,0],[8.21,4.25,0],[8.21,3.26,0]],clap)
-  end.patch([[8.21,4.25,0],[9.77,5.37,0],[11.17,4.25,0]],clap)
-  end.patch([[11.17,4.25,0],[12.45,3.47,0],[12.45,3.26,0],[11.17,3.26,0]],clap)
-  front.relief(27.47,0,27.62,3.23,0,.07,trim)
-  front.relief(21.92,3.1,27.65,3.2,0,.15,trim)
+  const profile=[[6.46,3.14],[9.77,5.37],[12.6,3.34]]
+  wall(front,21.92,27.58,-.52,3.22,[
+    [23.98,.69,.6,1.86,'left-shutter'],[25.98,.69,.6,1.86,'shutter'],
+  ],clapboards)
+  wall(end,6.58,12.45,-.52,profile[1][1],[
+    [9.78,1,.045,2.06,'door'],
+    [8.93,.57,3.29,4.16,'shutter'],[10.51,.57,3.29,4.16,'shutter'],
+  ],(f,l,y,r,h)=>clapboards(f,l,y,r,h,profile))
+  // White corner board, stepped gutter and narrow leader just beside it.
+  box(27.5,-.51,6.53,27.63,3.22,6.69,trim)
+  front.relief(21.92,3.04,27.65,3.145,0,.14,trim)
+  front.relief(21.92,3.115,27.65,3.16,.14,.17,trim)
+  box(27.36,-.49,6.435,27.46,3.06,6.535,trim)
   end.relief(9.13,-.07,10.43,.035,0,.16,stone)
-  // Pavement in the viewer ends short of the recess. Carry the wall finish
-  // below the sill toward the lower lot surface, not a floating floor slab.
-  wall(front,21.92,27.58,-.52,-.02,[],true)
-  wall(end,6.58,12.45,-.52,-.02,[],true)
+  // Continue the siding below the sill towards the lower lot surface.
   front.relief(21.92,-.54,27.58,-.47,0,.036,joint)
   end.relief(6.58,-.54,12.45,-.47,0,.036,joint)
   box(21.9,-1.42,6.58,27.58,-.52,12.45,stone)
@@ -200,7 +233,8 @@ function low(face, box) {
   box(21.9,-.02,6.83,27.35,3.23,12.45,clap)
   box(27.35,-.02,12.28,27.58,3.26,12.45,clap)
   box(21.9,3.23,12.27,27.58,3.46,12.45,clap)
-  roof(face,21.92,27.71,[[6.46,3.14],[9.77,5.37],[12.6,3.34]])
+  face([[27.58,-.52,12.45],[27.614,-.52,12.45],[27.614,3.45,12.45],[27.58,3.45,12.45]],clap)
+  roof(face,21.92,27.71,profile)
 }
 
 export function draw(batch,spec) {

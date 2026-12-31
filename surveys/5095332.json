@@ -123,7 +123,7 @@
     "terrain": "Class 2, 0<x<33.58, 1<z<4: 95 returns, soft-L1 fit at scale 0.06 gives elevation 45.498−0.04257x (median absolute residual 0.036 m). Since the viewer flattens this hill to -0.68, subtract max(0,1.28−0.045x) m from roof heights to preserve the rise of the street elevation toward the garage. The rear shelf falls below the viewer ground: only a shallow outline shown.",
     "meshCheck": "Packed vertical hits with the stated grade adjustment. Same masks as the held-out planes, evaluated on all returns: hall 194/210 within 0.5 m (median absolute difference 0.047 m), street pitch 63/64 (0.050 m), garage 42/42 (0.056 m). The whole mapped outline is not one roof: of 869 non-ground returns, 860 hit the model, 598 within 0.5 m, median 0.099 m and 90th percentile 7.752 m including misses as outliers. Includes trees, terrace, sides and low rear shelf."
   },
-  "caveats": "The 2009 photo shows the west end, not the entire site. Stone colors, joints, lettering, door divisions and depths interpreted. No gate, overhead wiring, outer drive piers, plantings or paths in the road reserve. Far wall continues the observed material; hall, roof projection, terrace, cross-walls, parapets and grade transition are inferred from laser only. Unseen sides plain. No downhill levels recovered in the flat viewer.",
+  "caveats": "The 2009 photo shows the west end, not the entire site. The arch profile and left coping step follow the photograph. The stone joints and lower coping on the hidden right end mirror the left; the full count and relief are inferred. Stone colors, lettering, door divisions and depths interpreted. No gate, overhead wiring, outer drive piers, plantings or paths in the road reserve. Far wall continues the observed material; hall, roof projection, terrace, cross-walls, parapets and grade transition are inferred from laser only. Unseen sides plain. No downhill levels recovered in the flat viewer.",
   "sources": [
     {
       "url": "https://commons.wikimedia.org/wiki/File:Marchais_Museum_LH_Av_jeh.JPG",
@@ -135,7 +135,7 @@
         800
       ],
       "sha256": "625f0941f0aacfd027fc3ca96b1602476231482fc38d0f9bec4a23332c6ab8eb",
-      "observed": "Looking southeast from Lighthouse Avenue. Rough, varied gray, ochre and rusty stone, pale cap, a small red door up short steps under a stone lintel. Projecting taller arch with steep radial stones, red multi-panel closure, ochre museum notice, rounded crest. Meter and conduit on left pier. Two capped driveway piers. Tree covers the right arch spring and much of the return; 338 on the gate beyond. The long wall runs out of frame at left.",
+      "observed": "Looking southeast from Lighthouse Avenue. Rough, varied gray, ochre and rusty stone, pale cap, a small red door up short steps under a stone lintel. Projecting taller arch, red multi-panel closure, ochre museum notice, rounded crest. A broad ochre wedge rises from the left spring. Unequal, steep stone slabs follow the shallow curve to a wider, pointed key (top near 540,220 px). The coping steps up just right of the conduit near 445,220 px. Meter and conduit on left pier. Two capped driveway piers. Tree covers the right arch spring and much of the return; 338 on the gate beyond. The long wall runs out of frame at left.",
       "controls": [
         [
           29.8,

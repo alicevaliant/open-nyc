@@ -43,33 +43,60 @@ function masonry({ face }, left, right, base, top, z, close = true) {
   }
 }
 
+// From the exposed spring to the key: inner offset from centre, height,
+// outer offset, height. The narrow slabs stand much steeper than radii of
+// an ellipse. Complete the tree-covered end by reflecting the left joints.
+const joints = [
+  [1.325, 2.32, 1.64, 2.32], [1.29, 2.44, 1.64, 2.46],
+  [1.22, 2.57, 1.60, 2.80], [1.11, 2.66, 1.33, 3.08],
+  [0.99, 2.73, 1.06, 3.15], [0.89, 2.77, 1.00, 3.36],
+  [0.78, 2.79, 0.87, 3.30], [0.59, 2.82, 0.70, 3.40],
+  [0.47, 2.83, 0.52, 3.36], [0.37, 2.84, 0.39, 3.30],
+  [0.22, 2.85, 0.25, 3.37], [0.11, 2.85, 0.16, 3.33],
+]
+
+function archStones({ face }) {
+  const center = 31.685
+  const side = sign => joints.map(([x, y, u, v]) => [[center + sign * x, y], [center + sign * u, v]])
+  const cuts = [...side(-1), ...side(1).reverse()]
+  const tones = [1, 0, 3, 6, 5, 1, 2, 6, 4, 0, 7, 2, 6, 1, 7, 0, 6, 1, 4, 5, 2, 1, 7]
+  for (let i = 0; i < cuts.length - 1; i++) {
+    const [[l, y], a] = cuts[i], [[r, h], b] = cuts[i + 1]
+    const key = i === joints.length - 1
+    const color = rubble[tones[i]], z = key ? 0.748 : 0.686 + (i % 4) * 0.008
+    const bed = [[l, y], [r, h], b, a]
+    if (key) bed.splice(3, 0, [center, 3.43])
+    // Bevel each joint back into the mortar. Return the underside all the
+    // way to the closure, with no daylight between consecutive stones.
+    const front = bed.map(([x, v]) => [x + ((l + r) / 2 - x) * 0.07, v + ((y + h) / 2 - v) * 0.025, z])
+    const back = bed.map(([x, v]) => [x, v, 0.61])
+    face([front[0], front[1], front[2], front.at(-1)], color)
+    if (key) face(front.slice(2), color)
+    for (let j = 0; j < front.length; j++) {
+      const k = (j + 1) % front.length
+      face([front[j], front[k], back[k], back[j]], color, 0, j === 0 ? 0.59 : j === 1 || k === 0 ? 0.68 : 1.08)
+    }
+    face([back[0], back[1], [r, 3.3, 0.61], [l, 3.3, 0.61]], mortar)
+    face([back[0], back[1], [r, h, 0.4], [l, y, 0.4]], color, 0, 0.59)
+    face([[l, y, 0.4], [r, h, 0.4], [r, 2.26, 0.4], [l, 2.26, 0.4]], 0x683437)
+  }
+}
+
 function portal(f) {
   const { box, face } = f
-  // Splayed springers rise from the two jambs. Each stone has an
-  // intrados surface returning to the recessed red closure.
-  const center = 31.685, spring = 2.32, count = 19
-  const arc = (t, r, z) => [center - (1.325 + 0.39 * r) * Math.cos(t * Math.PI),
-    spring + (0.53 + 0.57 * r) * Math.sin(t * Math.PI), z]
+  const spring = joints[0][1]
   masonry(f, 29.8, 30.36, -0.49, spring, 0.62)
   masonry(f, 33.01, 33.57, -0.49, spring, 0.62)
   for (const x of [30.36, 33.01]) {
     face([[x, 0.12, 0.4], [x, 0.12, 0.64], [x, spring, 0.64], [x, spring, 0.4]], shadow)
   }
-  for (let i = 0; i < count; i++) {
-    const a = i / count, b = (i + 1) / count
-    const l = arc(a, 0, 0.61), r = arc(b, 0, 0.61)
-    face([l, r, [r[0], 3.59, 0.61], [l[0], 3.59, 0.61]], mortar)
-    const color = rubble[(i * 5 + 3) % rubble.length], z = i === 9 ? 0.748 : 0.686 + (i % 4) * 0.008
-    const A = a + 0.002, B = b - 0.002
-    const p = arc(A, 0, z), q = arc(B, 0, z), s = arc(B, 1, z), t = arc(A, 1, z)
-    face([p, q, s, t], color)
-    face([p, t, arc(A, 1, 0.605), arc(A, 0, 0.605)], color, 0, 0.62)
-    face([q, s, arc(B, 1, 0.605), arc(B, 0, 0.605)], color, 0, 0.71)
-    face([arc(a, 0, z), arc(b, 0, z), arc(b, 0, 0.4), arc(a, 0, 0.4)], color, 0, 0.59)
-    face([arc(a, 0, 0.4), arc(b, 0, 0.4), [r[0], 2.26, 0.4], [l[0], 2.26, 0.4]], 0x683437)
-  }
-  for (const [l, r] of [[29.8, 30.36], [33.01, 33.57]]) masonry(f, l, r, spring, 3.59, 0.62)
-  box(29.75, 3.57, 0.15, 33.61, 3.67, 0.716, coping)
+  archStones(f)
+  for (const [l, r] of [[29.8, 30.36], [33.01, 33.57]]) masonry(f, l, r, spring, 3.5, 0.62)
+  masonry(f, 30.36, 33.01, 3.29, 3.5, 0.62)
+  box(29.75, 3.47, 0.15, 30.69, 3.57, 0.716, coping)
+  box(32.68, 3.47, 0.15, 33.61, 3.57, 0.716, coping)
+  box(30.69, 3.49, 0.25, 32.68, 3.57, 0.62, mortar)
+  box(30.69, 3.57, 0.15, 32.68, 3.67, 0.716, coping)
   let last = [31.04, 3.67, 0.625]
   for (let i = 1; i <= 12; i++) {
     const t = i * Math.PI / 12
@@ -195,9 +222,9 @@ export function draw(batch, { ring }) {
     face([[a[0], -0.48, a[1]], [b[0], -0.48, b[1]], roof(...b), roof(...a)], mortar)
   }
   for (const x of [29.8, 33.57]) {
-    face([[x, -0.48, 0.31], [x, -0.48, 0.62], [x, 3.6, 0.62], [x, 3.6, 0.31]], mortar)
+    face([[x, -0.48, 0.31], [x, -0.48, 0.62], [x, 3.5, 0.62], [x, 3.5, 0.31]], mortar)
   }
-  box(29.8, 3.41, 0.25, 33.57, 3.58, 0.613, mortar)
+  box(29.8, 3.41, 0.25, 33.57, 3.5, 0.613, mortar)
   // Narrow alley beside the arch. The right wall tapers toward the rear.
   const alley = {
     face(points, ...material) {

@@ -38,6 +38,28 @@ test('Saint Paul’s: recessed rose, lancets and porch flower', () => {
   near(top(18.1, 3.606).h, 8.61)
 })
 
+test('Saint Paul’s: pierced rose and cusps in the west stonework', () => {
+  // Look sideways from inside the recesses, behind the face of the web.
+  const edge = meshProbe(vertices, index, detail, p => p.x)
+  near(edge([6.685, 8.714, 0.21], [1, 0, 0]), 7.055)
+  near(edge([6.685, 7.59, 0.25], [1, 0, 0]), 7.345)
+  near(front(6.685, 8.28).depth, 0.162)
+  for (const [axis, x, shoulder, pinch] of [[6.685, 6.995, 11.42, 11.8], [9.78, 10.04, 5.65, 5.96]]) {
+    assert.equal(front(x, shoulder).kind, 9.375)
+    assert.equal(front(x, pinch).kind, 0)
+    assert.equal(front(axis, pinch).kind, 9.375)
+  }
+})
+
+test('Saint Paul’s: rake stops and the two lower sloping caps beside the south lancets', () => {
+  assert.ok(top(8.84, 0.02).h > 12.1 && top(10.88, 0.02).h > 9.6)
+  for (const d of [15.96, 20.26]) {
+    const wall = 12.79 + 0.013601 * d
+    const inner = top(wall + 0.18, d).h, outer = top(wall + 0.6, d).h
+    assert.ok(inner < 4.5 && outer > 3.9 && inner - outer > 0.39)
+  }
+})
+
 test('Saint Paul’s: rising nave axis, separate rear ridge and steep cross porch', () => {
   for (const d of [2.3, 16.6, 30.2]) {
     const x = 6.68465 + 0.013601 * d

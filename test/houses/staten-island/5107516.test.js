@@ -97,3 +97,20 @@ test('both exposed end gables carry their own openings', () => {
   }
   near(hit(29, 1.32, 9.84, -1, 0, 0).x, 27.416)
 })
+
+test('low wing: three shutters, lapped boards turning the corner and continuing into the gable', () => {
+  const front = (x, y) => 6.58 - hit(x, y, 5, 0, 0, 1).d
+  const end = (d, y) => hit(29, y, d, -1, 0, 0).x - 27.58
+  for (const x of [23.4, 25.4, 26.55]) assert.ok(front(x, 1.12) > .08)
+  // The fourth jamb faces an uninterrupted stretch of boards. Above each
+  // break a board stands proud; its face recedes toward the next lap.
+  for (const at of [y => front(24.55, y), y => end(7.2, y)]) {
+    for (const lap of [1.182, 1.408, 1.634]) {
+      near(at(lap+.02), .032)
+      near(at(lap-.02), .008)
+    }
+  }
+  near(end(9.7, 4.592), .032)
+  near(end(9.7, 4.552), .008)
+  assert.ok(front(27.41, 1.78) > .13)
+})

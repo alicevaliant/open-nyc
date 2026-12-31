@@ -1,4 +1,6 @@
 import earcut from 'earcut'
+import { archHead } from '../../kit/arches.js'
+import { dividedLight } from '../../kit/windows.js'
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
 
@@ -53,6 +55,35 @@ function entrance(f, x, z) {
   box(x - 0.19, 4.91, z, x + 0.19, 5.34, z + 0.19, edge)
 }
 
+function balustrade(f, x, z) {
+  for (let i = -4; i <= 4; i++) panel(f, x + i * 0.224, 6.09, 0.11, 6.89, z + 0.27, edge)
+  panel(f, x, 6.21, 2.14, 6.87, z + 0.252, shade)
+}
+
+// The lower pair has a heavy transom above two broad lights. The narrower
+// upper opening has finer divisions and a meeting rail near mid-height.
+function colonnadeBay(f, x) {
+  const { box } = f
+  box(x - 1.29, 6.04, 0, x + 1.29, 14.97, 0.08, stone)
+  for (const [y, h, half, columns, rows] of [[7, 10.48, 0.77, 2, 3], [12, 14.6, 0.755, 4, 4]]) {
+    const l = x - half, r = x + half
+    dividedLight(f, l, y, r, h, 0.11, glass, {
+      trim: sash,
+      bars: [
+        { columns, z: 0.145, half: i => i === columns / 2 ? 0.058 : i % 2 ? 0.016 : 0.042 },
+        { rows, z: 0.16, half: i => i === 2 ? 0.066 : 0.022 },
+      ],
+    })
+    box(x - 1.1, y, 0.08, l, h, 0.3, stone)
+    box(r, y, 0.08, x + 1.1, h, 0.3, stone)
+    box(x - 1.13, y - 0.13, 0.08, x + 1.13, y, 0.39, edge)
+    box(x - 1.1, h, 0.08, x + 1.1, h + 0.16, 0.3, stone)
+  }
+  box(x - 1.09, 10.64, 0.08, x + 1.09, 11.2, 0.21, seam)
+  box(x - 1.31, 11.2, 0.08, x + 1.31, 11.39, 0.44, edge)
+  balustrade(f, x, 0)
+}
+
 function upper(f, x, z, railing) {
   const { box } = f
   box(x - 1.29, 6.04, z, x + 1.29, 14.97, z + 0.08, stone)
@@ -65,9 +96,7 @@ function upper(f, x, z, railing) {
   for (const y of [6.88, 10.97, 11.35, 11.84]) {
     box(x - 1.31, y, z, x + 1.31, y + 0.13, z + 0.34, edge)
   }
-  if (!railing) return
-  for (let i = -4; i <= 4; i++) panel(f, x + i * 0.224, 6.09, 0.11, 6.89, z + 0.27, edge)
-  panel(f, x, 6.21, 2.14, 6.87, z + 0.252, shade)
+  if (railing) balustrade(f, x, z)
 }
 
 function portico(f) {
@@ -85,7 +114,7 @@ function portico(f) {
       light(f, x, 1.27, 4.56, 0.53, 1.98, 3)
       box(x - 1.14, 1.14, 0.43, x + 1.14, 1.28, 0.71, seam)
     }
-    upper(f, x, 0, true)
+    colonnadeBay(f, x)
   }
   for (const x of [4, 27.95]) box(x, 5.92, 0, x + 2.63, 15.24, 0.66, stone)
   for (let i = 0; i <= 5; i++) {
@@ -138,6 +167,40 @@ function clock(f) {
   for (const i of [0, 2.5]) face([p(i - 6, 0.09, -15.79), p(i + 6, 0.09, -15.79), p(i, i ? 0.53 : 0.84, -15.79)], edge)
 }
 
+// The lower copper hoods return into the slate. The pale sash follows a
+// second, shallower arc behind the dark soffit rather than ending square.
+function dormers(f, x) {
+  const spring = 19.39, radius = 0.66, rise = 0.19
+  panel(f, x, 17.74, radius * 2, spring, -0.29, glass, 9.375)
+  archHead(f, { x, spring, radius, rise, segments: 10 }, ({ fan, band }) => {
+    fan(-0.29, glass, 9.375)
+    band(0, -0.29, 0.08, -0.25, sash)
+    band(0.08, -0.25, 0.08, -0.06, 0x365650)
+    band(0.08, -0.06, 0.4, -0.06, copper)
+    band(0.4, -0.06, 0.4, 0.1, 0x547e78)
+    band(0.4, 0.1, 0.53, 0.1, 0xa8ccc1)
+    band(0.53, 0.1, 0.53, -1.07, copper)
+  })
+  for (const s of [-1, 1]) {
+    const a = x + s * radius, b = x + s * (radius + 0.08)
+    f.face([[a, 17.74, -0.29], [b, 17.74, -0.25], [b, spring, -0.25], [a, spring, -0.29]], sash)
+    const c = x + s * 1.06, d = x + s * 1.19
+    f.face([[c, spring, 0.1], [d, spring, 0.1], [d, spring, -1.07], [c, spring, -1.07]], 0x547e78)
+    const u = x + s * 0.9
+    f.box(u - 0.16, 17.33, -1.07, u + 0.16, spring, -0.06, copper)
+  }
+  for (const i of [-1, 0, 1]) {
+    panel(f, x + i * radius / 2, 17.74, i ? 0.036 : 0.06, spring + rise * Math.sqrt(1 - i * i / 4), -0.25, sash)
+  }
+  f.box(x - 0.74, 17.56, -0.45, x + 0.74, 17.74, -0.21, copper)
+  for (const y of [18.44, 19]) panel(f, x, y, radius * 2, y + 0.05, -0.24, sash)
+
+  // At the foot of the upper dormer the slate is only 1.37 m back.
+  f.box(x - 0.68, 21.22, -3, x + 0.68, 22.7, -1.28, copper)
+  light(f, x, 21.59, 22.45, -1.28, 0.92, 2)
+  f.box(x - 0.78, 22.7, -3, x + 0.78, 22.93, -1.11, copper)
+}
+
 function mansard(f) {
   const { face, box } = f
   const section = [[0, 16], [-0.82, 20.4], [-3.9, 24.98], [-8, 25.78], [-13.7, 26.87], [-19.6, 26.16], [-22.24, 17.37]]
@@ -152,14 +215,7 @@ function mansard(f) {
     }
   }
   box(-1.72, 15.96, -22.26, 35.15, 17.39, -21.48, brick)
-  for (const x of bays) {
-    box(x - 1.05, 17.33, -2.13, x + 1.05, 19.84, -0.06, copper)
-    light(f, x, 17.74, 19.7, -0.06, 1.48)
-    round(f, x, 19.82, 1.06, 0.49, -0.02, copper, 0xa8ccc1, 0.15)
-    box(x - 0.68, 21.22, -4.4, x + 0.68, 22.99, -2.05, copper)
-    light(f, x, 21.58, 22.65, -2.05, 1.02, 2)
-    box(x - 0.78, 22.96, -4.36, x + 0.78, 23.19, -1.88, copper)
-  }
+  for (const x of bays) dormers(f, x)
   for (const x of [2.26, 32.51]) {
     box(x - 0.75, 16.31, -1.17, x + 0.75, 17.39, -0.04, copper)
     for (const s of [-1, 1]) round(f, x, 17.42, 0.53, s * 0.53, 0.01, glass, copper, 0.16)

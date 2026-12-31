@@ -69,7 +69,7 @@
         960,
         720
       ],
-      "observed": "Three arched entries including the one on axis. Four segment-headed openings, two on either side of that entry. Six giant round columns with five paired vertical tiers of sashes, balustrades and stepped entablature. Five large curved and five small square green dormers stand above the central block. Paired pedimented dormers on the right pavilion. Two flights of stairs, dark rails, pale lamp posts. The tree obscures much of the left pavilion.",
+      "observed": "Three arched entries including the one on axis. Four segment-headed openings, two on either side of that entry. Six giant round columns with five paired vertical tiers of sashes, balustrades and stepped entablature. The five lower sashes behind the columns have a strong centre upright and a high transom; the upper tier has finer vertical divisions and a rail near mid-height. Five large curved and five small square green dormers stand above the central block. The large ones have a pale curved sash under a dark strip and a second, projecting green arc. On axis the glass peaks near (453, 261), the hood near (453, 250); the small dormer above spans roughly y 222–246. Paired pedimented dormers on the right pavilion. Two flights of stairs, dark rails, pale lamp posts. The tree obscures much of the left pavilion.",
       "corners": [
         [
           190,
@@ -130,6 +130,7 @@
   ],
   "fit": {
     "front": "The first edge is the 34.077 m northeast recess. Approximate plane corners in preview pixels: upper left, upper right, lower right, lower left. Rectified height from terrace to cornice: 17.30 m. Rechecking the obscured left junction shifted the bay centre from 17.85 to 17.25 m. Controls [x, height above landing, u, v] test one sill, arch heads and sash heads on the same plane. Reprojection discrepancies 0.71–2.30 px; fitted controls, not independent holdouts or a camera solution for projecting elements.",
+    "openings": "The centre lower transom at about (453, 407) and upper meeting rail near (453, 351) project to about 9.3 and 13.2 m above the landing on the front plane. The upper dormer projects to roughly 20.7–22.4 m on that plane. Allowing for setback puts it near 21.2–22.9 m; its face stands just clear of the slate at the foot. Dormer profiles, reveals and fine grid spacing are estimates. Several windows are partly obscured by equipment.",
     "roof": "USGS NY_NewYorkCity laser elevations in metres; x follows the first edge, positive z projects toward Richmond Terrace. Class 2 ground medians x 6–30: at z 2–6, 16.84 (50); z 30–32, 13.49 (28). Landing 3.35 above pavement. Non-ground medians: x 8–28, z −16 to −12, 43.71 (220); left wing x −9 to −4, z −10 to 1, 40.69 (167); right x 37–43, z −12 to 1, 40.77 (249). Main ridge set at 43.71; wing caps 40.75. Front cornice above 32 m at x 6–29, z 0.6–1.3, 34.17 (49). Right stack x 30–33, z −11 to −7, 46.21 (42). Tower core x 15.5–18.5, z −20 to −18, 56.80 (36); high outliers to 65.81 consistent with mast. Section slopes simplified between sample bands."
   },
   "caveats": [
