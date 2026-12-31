@@ -15,9 +15,13 @@ test('219 West 48th: upper loggia, unequal stacks, split entry, canopy and low r
   const [a, b] = spec.ring, unit = TILE / 4096
   const theta = Math.atan2(b[1] - a[1], b[0] - a[0])
   const u = Math.cos(theta), v = Math.sin(theta), local = position.slice()
+  const facade = local.slice(), underside = local.slice()
   for (let i = 0; i < local.length; i += 3) {
     const x = position[i] - a[0]*unit, z = position[i+2] - a[1]*unit
-    local.set([u*x + v*z, position[i+1] + 0.68, u*z - v*x], i)
+    const along = u*x + v*z, height = position[i+1] + .68, out = u*z - v*x
+    local.set([along, height, out], i)
+    facade.set([along, out, height], i)
+    underside.set([along, -height, out], i)
   }
   const at = indexSurface(local, index)
   const close = (a, b) => assert.ok(Math.abs(a-b) < 0.01, `${a} vs ${b}`)
@@ -41,4 +45,21 @@ test('219 West 48th: upper loggia, unequal stacks, split entry, canopy and low r
   assert.ok(vertex(18.8,.18,.13,9.375))
   assert.ok(vertex(16.02,5.32,-1.54,9.375))
   assert.ok(vertex(3.96,7.98,.17))
+
+  // The fourth post is pierced. Sight through it to the loggia wall,
+  // then up to the crossing bars and across the edge of the central stay.
+  const front = indexSurface(facade, index)
+  close(front(14.09,8.56), -1.72)
+  close(front(14.09,8.76), .12)
+  close(front(14.62,5.8), 1.56)
+  close(front(14.64,5.8), -1.72)
+
+  // From below, a rib, clear soffit, then a lamp. Only the light faces emit.
+  const up = indexSurface(underside, index)
+  close(-up(7.67,.37), 3.1)
+  close(-up(7.72,.37), 3.23)
+  close(-up(7.82,.37), 3.16)
+  assert.ok(vertex(7.585,3.29,3.32,9))
+  assert.ok(vertex(7.73,3.16,.28,9))
+  assert.equal(index.filter(i => detail[3*i+2] === 9).length, (49 + 4*48)*6)
 })

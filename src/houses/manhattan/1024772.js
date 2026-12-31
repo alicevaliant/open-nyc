@@ -1,6 +1,7 @@
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { traceryBar } from '../../kit/rake.js'
 
 const buff = 0xb58b69, clay = 0x86634d, stone = 0xd1ae88, earth = 0x795947
 const gold = 0xc89958, bronze = 0x58483e, cream = 0xd9c6a7, shadow = 0x453833
@@ -86,7 +87,7 @@ function rail(f, spans, y) {
     const a = spans[j-1], b = spans[j], mid = (a+b)/2
     for (let i=1; i<25; i++) {
       const x = a+(b-a)*i/25, bottom = Math.abs(x-mid)<.42 ? 1.01 : .02
-      panel(f,x-.016,y+bottom,x+.016,y+1.27,.064,cream)
+      traceryBar(f,[x,y+bottom],[x,y+1.27],.032,.064,cream,{back:.024,shade:stone})
     }
     // Circular wrought panels set within squared frames.
     const ring = (i,r) => [mid+r*Math.cos(i*Math.PI/8),y+.5+r*Math.sin(i*Math.PI/8),.075]
@@ -108,9 +109,10 @@ function gallery(f, fit) {
       const a = x+.112*side
       f.box(a-.023,base,-.02,a+.023,h,.14,cream)
     }
-    for(let t=base+.15; t<h-.1; t+=.4) {
-      diamond(f,x,t,.13,.19,.11,cream)
-      diamond(f,x,t,.087,.13,.12,bronze)
+    // Cross between the two uprights, leaving the diamonds open to the loggia.
+    for(let t=base+.15; t+.4<h; t+=.4) {
+      traceryBar(f,[x-.112,t],[x+.112,t+.4],.032,.12,cream,{back:.09,shade:stone})
+      traceryBar(f,[x+.112,t],[x-.112,t+.4],.032,.09,cream,{back:.06,shade:stone})
     }
     for(const z of [7.81,10.62]) {
       f.box(x-.075,z-.12,-1.72,x+.075,z,.02,bronze)
@@ -153,12 +155,22 @@ function entry(f, fit) {
   f.box(3.87,2.61,.24,4.05,2.75,.36,0xffce76)
   panel(f,3.32,.14,4.59,2.1,.11,0x996a43)
   panel(f,3.32,2.16,4.59,2.38,.11,shadow)
-  for(const [l,r] of [[.47,2.97],[5.84,7.9],[9.15,10.81],[10.81,12.75],[18.04,18.61],[21.94,23.68]]) {
+  for(const [l,r,split] of [[.47,2.97],[5.84,7.9],[9.15,12.75,10.81],[18.04,18.61],[21.94,23.68]]) {
     f.box(l,.81,-.06,r,2.56,.16,bronze)
     f.box(l,.82,.09,r,2.53,.18,gold)
-    panel(f,l+.09,.92,r-.09,2.45,.19,0x59463b)
+    // The touching cases share the backing; keep the two blank recesses separate.
+    panel(f,l+.09,.92,(split ?? r)-.09,2.45,.19,0x59463b)
+    if (split) panel(f,split+.09,.92,r-.09,2.45,.19,0x59463b)
     f.box(l,2.51,.06,r,2.61,.21,bronze)
     f.box(l,.7,.03,r,.82,.25,stone)
+  }
+}
+
+// Join two square sections, whether parallel to the street or to the soffit.
+function sides(f, a, b, color) {
+  for(let i=0; i<4; i++) {
+    const j = (i+1)%4
+    f.face([a[i],a[j],b[j],b[i]],color)
   }
 }
 
@@ -168,7 +180,9 @@ function canopy(f) {
   f.box(l-.06,3.6,0,r+.06,3.74,z+.075,shadow)
   for(let i=0; i<49; i++) {
     const x = l+.17+.3*i
-    f.box(x-.085,3.29,z-.03,x+.085,3.46,z+.08,0xffcf77)
+    const lamp = d => [[x-.085,3.29,d],[x+.085,3.29,d],[x+.085,3.46,d],[x-.085,3.46,d]]
+    sides(f,lamp(z),lamp(z+.08),gold)
+    f.face(lamp(z+.08),0xffcf77,9)
     if(i%2===0) {
       const tip = (k,scale,depth) => {
         const angle = k*Math.PI/6
@@ -176,20 +190,24 @@ function canopy(f) {
       }
       for (let j=0; j<6; j++) {
         f.face([[x,3.73,z],tip(j,1,z),tip(j+1,1,z)],shadow)
+        f.face([tip(j,1,z),tip(j+1,1,z),tip(j+1,1,z+.04),tip(j,1,z+.04)],bronze)
         f.face([tip(j,1,z+.04),tip(j+1,1,z+.04),tip(j+1,.9,z+.04),tip(j,.9,z+.04)],stone)
       }
       f.box(x-.04,3.1,.01,x+.04,3.23,z,0xd29849)
     }
   }
   for(let i=0; i<48; i++) {
-    const x = l+.27+i*.30
-    for(const depth of [.37,1.19,2.01,2.83]) {
-      f.face([[x-.09,3.16,depth-.09],[x+.09,3.16,depth-.09],
-              [x+.09,3.16,depth+.09],[x-.09,3.16,depth+.09]],0xffde93)
+    // Centre the existing pairs between the ribs; the old squares cut into them by 3 cm.
+    const x = l+.32+i*.30
+    for(const d of [.37,1.19,2.01,2.83]) {
+      const lamp = y => [[x-.09,y,d-.09],[x+.09,y,d-.09],[x+.09,y,d+.09],[x-.09,y,d+.09]]
+      sides(f,lamp(3.23),lamp(3.16),gold)
+      f.face(lamp(3.16),0xffde93,9)
     }
   }
   for(const x of [9.15,14.6,20.83]) {
-    f.face([[x,3.67,z-.14],[x,3.77,z-.14],[x,7.87,0],[x,7.74,0]],bronze)
+    const stay = (d,y,h) => [[x-.03,y,d],[x+.03,y,d],[x+.03,h,d],[x-.03,h,d]]
+    sides(f,stay(z-.10,3.62,3.72),stay(-.09,7.86,7.97),bronze)
   }
 }
 
@@ -199,5 +217,5 @@ export function draw(batch, {ring, fit}) {
   brickwork(f)
   gallery(f, fit)
   entry(f, fit)
-  canopy(f)
+  batch.overhang(() => canopy(f))
 }

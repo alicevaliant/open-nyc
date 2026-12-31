@@ -33,6 +33,7 @@ function probe(origin, dir) {
 }
 const front = (x, y) => probe([x, y, 6], [0, 0, -1])
 const above = (x, d) => probe([x, 52, -d], [0, -1, 0])
+const below = (x, z, y = 1.6) => probe([x, y, z], [0, 1, 0])
 const near = (v, expected) => assert.ok(Math.abs(v - expected) < 0.003, `${v} vs ${expected}`)
 
 test('220 West 48th Street: only the exact street polygon selects the illustrated mesh', () => {
@@ -72,6 +73,43 @@ test('Three recessed tall lights, two blind niches and five attic pairs', () => 
     near(front(x, 14.23).z, 0)
   }
   for (const x of [4.69, 8.97, 13.29, 17.6, 21.92, 26.14]) near(front(x + 0.05, 9.4).z, 0.32)
+})
+
+test('Flutes cut into six shafts; round niche and pediment rims return to the wall', () => {
+  for (const x of [4.69, 8.97, 13.29, 17.6, 21.92, 26.14]) {
+    for (let i = -3; i <= 3; i++) {
+      const axis = x + i * 0.108
+      near(front(axis, 9.4).z, 0.29)
+      near(front(axis + 0.05, 9.4).z, 0.32)
+    }
+  }
+  for (const x of [6.79, 24.12]) {
+    near(below(x, 0.1, 8).y, 8.66)
+    near(below(x + 0.23, 0.1, 8).y, 8.2 + Math.sqrt(0.46 ** 2 - 0.23 ** 2))
+  }
+  for (const x of [11.19, 15.45, 19.81]) {
+    near(below(x, 0.28, 9.91).y, 9.74 + 0.88 * 0.83)
+    for (const dx of [-1.54, 1.54]) near(below(x + dx, 0.2, 9.5).y, 9.74)
+  }
+})
+
+test('Canopy rises away from the wall with exposed soffit, fascia and wall lamps', () => {
+  near(probe([15.45, 6, 0.55], [0, -1, 0]).y, 4.343)
+  near(above(15.45, -2.25).y, 4.475)
+  near(above(15.45, -3.6).y, 4.57)
+  for (let i = 0; i < 5; i++) {
+    const x = 8.66 + i * 2.76
+    for (const t of [x + 0.31, x + 2.57]) {
+      for (const z of [0.53, 1.31, 2.09, 2.87]) {
+        const lamp = below(t, z)
+        assert.equal(lamp.kind, 9)
+        near(lamp.y, 3.73)
+      }
+    }
+    assert.equal(below(x + 1.38, 1.31).kind, 0)
+    for (let j = 0; j < 7; j++) assert.equal(front(x + 0.23 + j * 0.39, 3.81).kind, 9)
+  }
+  for (const x of [6.5, 24.34]) assert.equal(front(x, 3.3).kind, 9)
 })
 
 test('Separate entrance leaves, lit projecting canopy and step to the higher rear deck', () => {
