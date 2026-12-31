@@ -2413,3 +2413,10 @@ SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
 CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+Local finder index (src/names/data/names.gz), ODbL 1.0. See src/names/SOURCES.md.
+- Shops, amenities, offices, sights: © OpenStreetMap contributors (ODbL 1.0), via
+  Overpass 2026-12-30 UTC. Query: scripts/names.overpassql
+- Restaurants missing from that map: NYC Department of Health and Mental Hygiene,
+  restaurant inspection results, https://data.cityofnewyork.us/d/43nn-pn8j
+- Street corners: names and lines on the bundled OpenMapTiles map.
