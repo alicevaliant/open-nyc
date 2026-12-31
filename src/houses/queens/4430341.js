@@ -1,5 +1,7 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { bars } from '../../kit/bars.js'
+import { sashFrame } from '../../kit/sash.js'
 import { TILE } from '../../geo.js'
 
 // Kingsland Homestead. Zero depth is the porch edge, not the house wall.
@@ -21,28 +23,47 @@ function opening(f, x, upper, door) {
     box(b - .19, 1.52, -.08, b - .115, 1.59, .015, 0xc8a560)
     return
   }
-  panel(f, a + .075, y, b - .075, h, -.138, upper ? 0x51606a : 0x41525a, 9.25)
-  const mid = (y + h) / 2 - .07
-  for (const dx of [-.207, 0, .207]) box(x + dx - .012, y, -.14, x + dx + .012, h - .07, -.091, joinery)
-  for (let i = 1; i < 6; i++) {
-    const v = y + (h - y - .07) * i / 6
-    if (i !== 3) box(a + .075, v - .011, -.139, b - .075, v + .011, -.105, joinery)
+  // Four lights across. Upstairs the bottom sash is only two rows high;
+  // the outer sash sits forward of it on the far side of the meeting rail.
+  const mid = upper ? 5.22 : 2.46
+  function sash(bottom, top, z, rails) {
+    panel(f, a + .075, bottom, b - .075, top, z, upper ? 0x51606a : 0x41525a, 9.25)
+    bars(f, { x: x - .207, count: 3, pitch: .207 }, [[.016, bottom, top, z, z + .04, joinery]])
+    sashFrame(f, a + .075, bottom, b - .075, top, {
+      rails: [.032, z, z + .032, joinery], at: rails.map(t => t - .016),
+    })
   }
-  box(a + .06, mid, -.15, b - .06, mid + .055, -.058, joinery)
-  if (!upper) for (const l of [a - .412, b + .01]) {
-    box(l, y, .014, l + .402, h, .091, 0xede3ca)
-    for (const v of [y + .11, y + .87]) box(l + .055, v, .089, l + .347, v + .63, .105, 0xe0d5bc)
+  sash(y + .025, mid - .03, -.138, upper ? [4.95] : [1.93, 2.19])
+  sash(mid + .03, h - .07, -.09, upper ? [5.49, 5.75] : [2.74, 3])
+  box(a + .075, mid - .03, -.15, b - .075, mid + .03, -.022, joinery)
+  if (!upper) for (const l of [a - .402, b]) {
+    const r = l + .402, bottom = y + .025, top = h - .07
+    panel(f, l, bottom, r, top, .061, 0xd9cfb9)
+    sashFrame(f, l, bottom, r, top, {
+      stiles: [.055, .018, .105, 0xede3ca], rails: [.076, .018, .105, 0xede3ca],
+      at: [bottom, (bottom + top - .076) / 2, top - .076], inset: .055,
+    })
   }
 }
 
 function elevation(f, bays, front) {
   const { box, length } = f
-  // Horizontal seams follow the long courses on the upper wall.
+  // Six intervals from the upper sills to the seam above the heads.
+  // Clip each lap to the wall patch without restarting the courses at bays.
   function siding(l, r, y, h) {
-    box(l, y, -.21, r, h, 0, clapboard)
-    for (let i = 1; i < 22; i++) {
-      const t = .58 + i * .29
-      if (t > y && t + .018 < h) panel(f, l, t, r, t + .018, .008, 0xa58a5e)
+    box(l, y, -.21, r, h, -.025, clapboard)
+    function strip(a, b, z0, z1, color) {
+      const bottom = Math.max(y, a), top = Math.min(h, b)
+      if (top - bottom < .0001) return
+      const z = t => z0 + (z1 - z0) * (t - a) / (b - a)
+      f.face([[l, bottom, z(bottom)], [r, bottom, z(bottom)],
+        [r, top, z(top)], [l, top, z(top)]], color)
+    }
+    const pitch = .267
+    for (let i = Math.floor((y - 4.62) / pitch); 4.62 + i * pitch < h; i++) {
+      const t = 4.62 + i * pitch
+      strip(t, t + .03, -.012, .014, 0xa58a5e)
+      strip(t + .03, t + pitch, .014, -.012, clapboard)
     }
   }
   box(0, -1, -.22, length, .59, .009, 0x887153)

@@ -45,7 +45,7 @@
         960,
         720
       ],
-      "observed": "View across 160th Street from the right: six steel bands with rolled edges and a projecting vertical nose; successively lower plates out to both sides. Salmon wall above grey, two inset pale panels, paired red service fittings. Black tile at the base of a stepped recess and wood-toned glazed door pair. Landing and rails descend to the right. A car masks the lower left."
+      "observed": "View across 160th Street from the right: six steel bands with rolled edges and a projecting vertical nose; successively lower plates out to both sides. Salmon wall above grey, two inset pale panels, paired red service fittings. Black tile at the base of a stepped recess and wood-toned door pair. Narrow glazed strips flank two pulls. The outer rail crosses the landing on four posts before descending to the right alongside a shorter inner rail. Both double back in round loops at both ends. A third, short rail at left turns back above the parked car. A car masks the lower left."
     }
   ],
   "fit": {
@@ -54,9 +54,10 @@
     "laser": "Classes 1 and 17; 0.35≤x<14.6, 3.5≤d<19.5 plus 0.35≤x<8.9, 19.5≤d<22.8; omit small cap 6.3<x<9.1, 7.7<d<10. Soft L1 (scale .07) fit to max(low plane, min(left, right, front, back, top)); cross-check by withholding each residue of (floor(x)+floor(d)) mod 5. Median absolute held-out error 0.064 m; 637/665 within half a metre. All-point plane equations in order: 5.184−.052d, 4.073+.494x, 12.332−.541x, 3.788+.456d, 12.280−.495d, 6.869−.007d. Simplified mesh uses a level 6.81 m crown. The small patch on top reaches 8.33 m; two rear clusters near d=18 reach about 5.94 and 5.73 m.",
     "front": "Higher central returns project above the pavement (x=7.48–8.53, d=−1.72 to −.8, y=6.84–6.98). Metal wings over the doorway reach about 6.8 m. The lower shoulders and stair-step heights are photo estimates.",
     "projection": "Approximate pinhole fit in local (x,y,−d). Eye [15.451,1.511,12.962], world-to-view extrinsic yxz rotation [−27.963,−19.022,1.571] degrees; camera looks down −z, principal point [480,360], focal length 730.364 px. Used wall feet and belt, marquee, nose and dark jamb edges. Reprojecting packed triangles showed the high right steps too far in; reduced their inset increment from .67 to .555 m, adjusted left to .91 m and narrowed the nose. The right display and nose outline are close but the upper return and bottom rail remain approximate.",
+    "entrance": "In the 960 × 720 view the landing post heads are near x=400,440,483,529 at y=634. The outer rail turns near [384,644] and [701,660], the inner near [534,633] and [714,648]. Projecting onto planes 1.37 and 0.21 m out from the wall puts both right ends about 12.8 m along the front. The left loop at [272,644] and post at [310,632] fit a short run out from the wall. The door lights read as roughly half a leaf wide; the model retains the original leaf centers, projecting the join about 13 px left of the photographed pulls.",
     "photoPixels": "Preview top left origin. Main top edge [311,372] to [583,307], return [622,333], nose top [400,324], bottom [408,525]; left panel [230,573] to [290,641], right [638,544] to [772,625]; right steps bottom to top [817,408], [776,382], [738,360], [702,340], [668,322]. Feet partly hidden."
   },
   "caveats": [
-    "No reading of rear or side openings. The exact cap shape and the rear rooftop objects are inferred from sparse points. Depth of the reveal, step and ramp levels, metal joints and colors are approximate. Display text and small notices omitted."
+    "No reading of rear or side openings. The exact cap shape and the rear rooftop objects are inferred from sparse points. Depth of the reveal, step and ramp levels, metal joints and colors are approximate. Rail profiles and inclinations, the partly hidden left step and the depth of the glazing and pulls are inferred. Display text and small notices omitted."
   ]
 }

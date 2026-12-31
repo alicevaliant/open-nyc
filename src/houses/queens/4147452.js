@@ -1,4 +1,6 @@
 import earcut from 'earcut'
+import { panel } from '../../kit/panel.js'
+import { sashFrame } from '../../kit/sash.js'
 import { lettering } from '../../lettering.js'
 import { rowFrame } from '../../row-frame.js'
 import { TILE } from '../../geo.js'
@@ -50,31 +52,71 @@ function marquee(f) {
   lettering(f, 'COMMUNITY HIGH SCHOOL', 3.15, 3.9, 2.12, 4.78, 0.216, limestone, 0.94, 0)
 }
 
-function lights({box, face}) {
-  // The two horizontal strips sit behind the brick face. Only the photographed run is developed.
-  for (const [l, y, h, n] of [[7.92, 0.73, 1.44, 4], [7.92, 4.76, 5.41, 2]]) {
-    const w = 6.05 / n
-    box(l, y, -0.2, l + 6.05, h, -0.145, shadow)
-    for (let i = 0;i < n;i++) {
-      const a = l + i * w
-      box(a + 0.06, y + 0.065, -0.15, a + w - 0.06, h - 0.07, -0.11, 0x8299a0, 9.375)
-      box(a, y, -0.14, a + 0.055, h, 0.03, metal)
+// The upper ribbon ends at a brick return. The screened strip continues out of frame.
+const upper = [7.92, 9.58, 11.12, 12.68]
+const lower = [7.92, 9.46, 11.08, 12.53, 13.97]
+
+function ribbon(f, edges, y, h, rail, glassDepth) {
+  const l = edges[0], r = edges.at(-1)
+  const front = glassDepth + 0.065
+  sashFrame(f, l, y, r, h, {
+    stiles: [0.14, glassDepth, front, metal],
+    rails: [rail, glassDepth, front, metal], at: [y, h - rail], inset: 0.14,
+  })
+  panel(f, l + 0.14, y + rail, r - 0.14, h - rail, glassDepth, 0x8299a0, 9.375)
+  for (const x of edges.slice(1, -1)) {
+    f.box(x - 0.08, y, glassDepth, x + 0.08, h, front + 0.018, metal)
+  }
+  f.box(l - 0.06, y - 0.095, -0.2, r + 0.05, y, 0.11, 0xa7a798)
+}
+
+function screen({box, face}) {
+  // A pale perimeter and uprights carry the screen in front of the dark sash.
+  const l = lower[0], r = lower.at(-1)
+  const frame = 0xc6c5b7
+  for (const y of [0.73, 1.4]) box(l, y, -0.04, r, y + 0.04, 0.04, frame)
+  for (const x of lower) box(x - 0.024, 0.77, -0.04, x + 0.024, 1.4, 0.04, frame)
+
+  // Clip the weave against both jambs, including the half diamonds at the ends.
+  for (let x = l - 0.4; x < r; x += 0.1) {
+    const a = Math.max(l, x), b = Math.min(r, x + 0.4)
+    if (b - a < 0.01) continue
+    for (const sign of [-1, 1]) {
+      const y = t => 1.085 + sign * (t - x - 0.2) * 1.6
+      face([[a, y(a), 0.015], [a + 0.01, y(a), 0.015], [b + 0.01, y(b), 0.015], [b, y(b), 0.015]], metal)
     }
-    box(l - 0.06, y - 0.095, -0.14, l + 6.1, y, 0.11, 0xa7a798)
   }
-  // Fine diagonal screen on the basement sash.
-  for (let i = 0; i < 45; i++) for (const sign of [-1, 1]) {
-    const a = 8.29 + i * 0.12, b = a + 0.31 * sign, c = a - 0.31 * sign
-    face([[b, 0.75, 0.015], [b + 0.01, 0.75, 0.015], [c + 0.01, 1.42, 0.015], [c, 1.42, 0.015]], metal)
+}
+
+function vents(f) {
+  // Use one skin between the openings: no exposed box undersides at the sill line.
+  let left = 6.15
+  f.face([[left, 2.65, 0], [left, 2.65, -0.24], [left, 3.03, -0.24], [left, 3.03, 0]], buff)
+  for (const x of [8.22, 11.38]) {
+    panel(f, left, 2.65, x, 3.03, 0, buff)
+    left = x + 0.99
+    panel(f, x, 2.65, left, 3.03, -0.11, shadow)
+    for (let i = 0; i < 5; i++) {
+      const y = 2.67 + i * 0.065
+      f.face([[x, y, -0.02], [left, y, -0.02], [left, y + 0.052, -0.09], [x, y + 0.052, -0.09]], slate)
+    }
+    for (const jamb of [x, left]) {
+      f.face([[jamb, 2.65, 0], [jamb, 2.65, -0.11], [jamb, 3.03, -0.11], [jamb, 3.03, 0]], buff, 0, 0.74)
+    }
   }
-  for (const x of [8.22, 11.32]) {
-    box(x, 2.65, 0.01, x + 0.99, 3.01, 0.05, metal)
-    for (let i = 0;i < 5;i++) box(x + 0.04, 2.68 + i * 0.061, 0.048, x + 0.95, 2.715 + i * 0.061, 0.079, slate)
-  }
+  panel(f, left, 2.65, f.length, 3.03, 0, buff)
+}
+
+function lights(f) {
+  const {box} = f
+  ribbon(f, upper, 4.76, 5.41, 0.17, -0.11)
+  ribbon(f, lower, 0.73, 1.44, 0.21, -0.17)
+  screen(f)
+  vents(f)
   for (const x of [8.98, 11.92]) {
-    box(x - 0.35, 4.88, -0.13, x + 0.35, 5.4, 0.34, 0xb9b8aa)
-    box(x - 0.28, 4.96, 0.32, x + 0.28, 5.33, 0.356, shadow)
-    for (let i = 0;i < 7;i++) box(x - 0.27, 4.97 + 0.049 * i, 0.35, x + 0.27, 4.984 + 0.049 * i, 0.37, metal)
+    box(x - 0.35, 4.81, -0.13, x + 0.35, 5.33, 0.34, 0xb9b8aa)
+    box(x - 0.28, 4.89, 0.32, x + 0.28, 5.26, 0.356, shadow)
+    for (let i = 0;i < 7;i++) box(x - 0.27, 4.90 + 0.049 * i, 0.35, x + 0.27, 4.914 + 0.049 * i, 0.37, metal)
   }
   box(7.11, 3.69, 0, 7.14, 5.12, 0.064, metal)
   box(6.96, 5.11, 0, 7.3, 5.32, 0.21, metal)
@@ -94,8 +136,8 @@ export function draw(batch, spec) {
 
   // Door opening below and the two register bands are cut out of the street plane.
   for (const [l, r, y, h, c] of [[0, 6.15, 3.79, 5.41, brick], [6.15, w, -0.6, 0.73, brick],
-    [6.15, 7.92, 0.73, 1.44, buff], [13.97, w, 0.73, 1.44, buff], [6.15, w, 1.44, 3.03, buff],
-    [6.15, w, 3.03, 4.76, brick], [6.15, 7.92, 4.76, 5.41, brick], [13.97, w, 4.76, 5.41, brick],
+    [6.15, lower[0], 0.73, 1.44, buff], [lower.at(-1), w, 0.73, 1.44, buff], [6.15, w, 1.44, 2.65, buff],
+    [6.15, w, 3.03, 4.76, brick], [6.15, upper[0], 4.76, 5.41, brick], [upper.at(-1), w, 4.76, 5.41, brick],
     [0, w, 5.41, 10.44, brick]]) box(l, y, -0.24, r, h, 0, c)
   box(6.08, -0.5, -0.73, 6.22, 3.8, -0.01, buff)
   for (const [l, r] of [[0, 5.98], [6.4, w]]) {

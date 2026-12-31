@@ -65,6 +65,38 @@ test('asymmetric bays sit behind casing; glazed upper row over the door', () => 
   near(hit(5.33, 1.7, 1).d, 2.758)
 })
 
+test('twelve over eight upstairs, with the upper sash forward of the lower', () => {
+  for (const x of [1.79, 5.22, 7.44]) {
+    const depth = y => hit(x + .1, y, 1).d
+    near(depth(4.95), 2.726)
+    near(depth(5.22), 2.642)
+    for (const y of [5.49, 5.75]) near(depth(y), 2.678)
+    for (const y of [4.8, 5.08, 5.36, 5.62, 5.91]) {
+      const glass = hit(x + .1, y, 1)
+      assert.equal(glass.kind, 9.25)
+      near(glass.d, y < 5.22 ? 2.758 : 2.71)
+    }
+    for (const dx of [-.207, 0, .207]) near(hit(x + dx, 5.62, 1).d, 2.67)
+  }
+})
+
+test('porch windows retain six rows and framed shutters; siding laps run between upper sills', () => {
+  for (const x of [5.22, 7.44]) {
+    for (const y of [1.93, 2.19]) near(hit(x + .1, y, 1).d, 2.726)
+    near(hit(x + .1, 2.46, 1).d, 2.642)
+    for (const y of [2.74, 3]) near(hit(x + .1, y, 1).d, 2.678)
+    for (const side of [-.69, .69]) {
+      near(hit(x + side, 2.35, 1).d, 2.515)
+      near(hit(x + side, 2, 1).d, 2.559)
+    }
+  }
+  for (let i = 0; i <= 6; i++) {
+    const seam = 4.62 + i * .267
+    near(hit(6.2, seam + .002, 1).d, 2.63)
+    near(hit(6.2, seam + .028, 1).d, 2.608)
+  }
+})
+
 test('porch slope, four broken roof slopes, stack, rear wing and descending side steps', () => {
   for (const [d, h] of [[1.245,3.84],[4.41,8.265],[7.225,9.99],[9.375,9.925],[12.25,8.2]]) {
     near(top(4,d),h,.025)

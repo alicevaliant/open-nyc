@@ -63,3 +63,28 @@ test('projecting steel nose, six steel ribbons and inset double door above the r
   near(top(12, -0.8), 0.068)
   assert.equal(top(7.8, -2.2), undefined)
 })
+
+test('glazing sits behind the paired stiles and there is room behind each pull', () => {
+  for (const x of [7.195, 8.065]) {
+    near(hit(x, 1.49, -0.6).d, 0.857)
+    for (const side of [-1, 1]) near(hit(x + side * 0.27, 1.49, -0.6).d, 0.796)
+  }
+  for (const x of [7.56, 7.7]) {
+    near(hit(x, 1.4, -0.6).d, 0.674)
+    near(hit(x, 1.4, 0.74).d, 0.796)
+    near(hit(x, 1.18, 0.74).d, 0.8)
+  }
+})
+
+test('ramp rails loop back around open ends; the short rail faces out from the left step', () => {
+  // At mid-height the tips are solid but their throats are open.
+  for (const [d, h] of [[-1.366, 1.02], [-0.21, 1.10]]) {
+    const mid = h - (12.65 - 9.99) * 0.095
+    near(hit(12.785, mid, d - 0.1).d, d - 0.022)
+    assert.ok(hit(12.65, mid, d - 0.1).d > d + 0.05)
+    near(hit(12.65, mid + 0.135, d - 0.1).d, d - 0.022)
+  }
+  near(hit(7.175, 1.02, -2).d, -1.388)
+  near(hit(4.57, 1, -2).d, -1.457)
+  near(hit(4.57, 0.7, -2).d, -1.12)
+})

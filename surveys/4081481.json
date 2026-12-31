@@ -53,7 +53,7 @@
         720
       ],
       "sha256": "4913ecdfaf71378ac0a93db19e15e00aede3317afca537fa13e746ae0e7a0760",
-      "observed": "Long dark shingled gambrel with a bright line across its break. Three red stacks on that roof, two at the far end. Lower white wing at left with its own pitched roof and fourth stack. Deep pale eave above a dark trimmed opening behind shrubs; the end wall turns inward under the overhang. White textured masonry below pale siding. Two tall divided sashes with strong mid-rails and a little four-light above on the near gable. Branches hide the right side.",
+      "observed": "Long dark shingled gambrel with a bright line across its break. Three red stacks on that roof, two at the far end. Lower white wing at left with its own pitched roof and fourth stack. Deep pale eave above a dark trimmed opening behind shrubs; the end wall turns inward under the overhang. White textured masonry below pale siding. Two tall divided sashes with strong mid-rails and a little four-light above on the near gable. The pale upper wall has regular horizontal shadow lines between and above the windows. A narrow white diagonal under the near eave at about (444,397) descends toward a vertical at (472,408). Branches hide the right side.",
       "controls": "[x, height, d, u, v] metres and image pixels. Roof and stack marks for a fitted pinhole comparison, not validation of the geotag.",
       "frontControls": [
         [
@@ -120,7 +120,7 @@
           235
         ]
       ],
-      "reading": "Fitted camera (56.74, 2.97, -31.91) with centred 2314 px lens. The camera tag suggests (56,-21); direction agrees but not distance. The first section put the bright gambrel line 11 px high; moved it downslope to d 4.22 + 0.025x, h 6.79. Nine fitted marks now within 6 px. Read lower sashes at (541,283)–(568,342), (625,283)–(649,342) and upper at (629,207)–(647,232); intersecting the near gable at x 13.22 gives sill heights 3.74, 3.75, 6.52. The wall corner near (472,392) suggests d 1.56; estimate dark opening around u 260 at head v 407."
+      "reading": "Fitted camera (56.74, 2.97, -31.91) with centred 2314 px lens. The camera tag suggests (56,-21); direction agrees but not distance. The first section put the bright gambrel line 11 px high; moved it downslope to d 4.22 + 0.025x, h 6.79. Nine fitted marks now within 6 px. Read lower sashes at (541,283)–(568,342), (625,283)–(649,342) and upper at (629,207)–(647,232); intersecting the near gable at x 13.22 gives sill heights 3.74, 3.75, 6.52. The wall corner near (472,392) suggests d 1.56; estimate dark opening around u 260 at head v 407. On the rectified gable between sashes, successive dark edges near heights 4.00, 4.36, 4.73, 5.09, 5.46, 5.83, 6.19, 6.55 and 6.92 m suggest roughly 0.36 m of exposed siding per course. At image column 606 this corresponds to about 15 px."
     }
   ],
   "fit": {
@@ -131,5 +131,5 @@
     "sections": "Continuous robust linear sections with common depth skew per roof, class 1, Cauchy scale 0.08 m. Main x 0–13.25 d 0.1–12.75: ridge 8.01 at d 6.31 + 0.025x; approximate slope breaks at d 4.53 and 8.10 before skew. Wing x −8.9 to −0.3 d 4.1–10.5: ridge 6.05 at 7.41 + 0.018x. Refined eaves from perimeter returns. Isolated heights 8.46–8.77 at x 0.71–1.39 and 12.25–12.75; wing 7.50–7.58 near x −8.3.",
     "packed": "In-sample absolute errors vs highest packed triangle, class 1 returns including outliers. Main x 0.2–13 d 0.25–12.5 n=359 median 0.060 m, 319 within 0.50 m, max 11.25 m. Wing x −8.9 to −0.3 d 4.1–10.5 n=111 median 0.045 m, 104 within 0.50 m, max 4.39 m. Tree canopy above far slope."
   },
-  "caveats": "Rear and northeast end only. No complete street or wing elevation. Do not infer a blank wall behind foliage or on the unseen faces. Opening below the eave is largely hidden; width, door treatment, wall insets, pane divisions, stone and shingle patterns and stack details estimated. Garden, furnishings, cars and pickets not reconstructed. Flattened yard grade and different observation dates."
+  "caveats": "Rear and northeast end only. No complete street or wing elevation. Do not infer a blank wall behind foliage or on the unseen faces. Opening below the eave is largely hidden; width, door treatment, wall insets, pane divisions, stone and shingle patterns and stack details estimated. Lap projection and continuation under the branches are inferred. The thin diagonal and vertical are treated as a rainwater pipe; its connection and foot are obscured. Garden, furnishings, cars and pickets not reconstructed. Flattened yard grade and different observation dates."
 }

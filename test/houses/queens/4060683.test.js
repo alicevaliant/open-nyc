@@ -58,3 +58,22 @@ test('Perry Avenue stepped approach, paired doors, canopy folds and glazing', ()
   near(top(10.46, -1.37), 4.63)
   assert.equal(hit(8.57, 6.3, -2).kind, 9.375)
 })
+
+test('Perry portal: projecting piers, inset leaves and a narrower head below the folds', () => {
+  for (const x of [7.9, 10.46, 13.1]) near(hit(x, 2.14, -0.5).d, -0.39)
+  for (const x of [8.23, 10.73]) near(hit(x, 2.14, -0.5).d, -0.283)
+  for (const x of [7.52, 13.42]) assert.equal(hit(x, 4, -0.5).kind, 9.375)
+  near(hit(8, 4, -0.5).d, -0.16)
+  near(hit(9.17, 3, -1, 0, 1, 0).y, 4.57)
+})
+
+test('Perry gable: paired rails cross the upper glass; rafters return to the posts', () => {
+  for (const y of [5.18, 5.51, 6.18, 6.51]) near(hit(9.5, y, -1).d, -0.053)
+  assert.equal(hit(9.5, 5.85, -1).kind, 9.375)
+  for (const sign of [-1, 1]) {
+    const x = 10.46 + sign * 3.22
+    near(hit(x, 8.52, -2).d, -1.285)
+    near(hit(x - sign * 0.3, 8.5, -0.7, sign, 0, 0).distance, 0.216)
+    near(hit(x, 8, -0.7, 0, 1, 0).y, 8.39)
+  }
+})

@@ -46,3 +46,26 @@ test('Canopy overhangs the recessed entry; both through-wall coolers sit above t
   close(probe(6.15, 7, 5), 0)
   close(probe(6.8, 7, 5), 0.108)
 })
+
+test('The upper ribbon has three lights and stops short of the basement screen', () => {
+  for (const x of [8.34, 10.95, 12.43]) close(probe(x, 5.1, 5), -0.11)
+  for (const x of [9.58, 11.12]) close(probe(x, 5.1, 5), -0.027)
+  close(probe(10.3, 4.85, 5), -0.045)
+  close(probe(13, 5.1, 5), 0)
+  close(probe(13, 1.1, -0.05), -0.17)
+})
+
+test('Screen uprights stand clear of the basement sashes; both vents are set into the painted course', () => {
+  for (const x of [9.46, 11.08]) {
+    close(probe(x, 1.08, 5), 0.04)
+    close(probe(x, 1.08, -0.05), -0.087)
+  }
+  close(probe(10, 1.08, -0.05), -0.17)
+  close(probe(10, 1.3, -0.05), -0.105)
+  for (const x of [8.7, 11.85]) {
+    close(probe(x, 3, 5), -0.11)
+    close(probe(x, 2.826, 5), -0.055)
+    close(probe(x, 2.6, 5), 0)
+  }
+  close(probe(10, 2.826, 5), 0)
+})

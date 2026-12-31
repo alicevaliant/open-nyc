@@ -1,4 +1,4 @@
-import earcut from 'earcut'
+import { sweptRail } from '../../kit/profiles.js'
 import { rowFrame } from '../../row-frame.js'
 
 const wash = 0xd9d9ce, trim = 0xf2efe5, shadow = 0x8d8a80
@@ -19,6 +19,7 @@ function roof({ face }, section, l, r, skew) {
       face([p(l, u), p(r, u), p(r, v), p(l, v)], shingles[(i + j) % 4], 0, k > h ? 1 : 0.85)
     }
     if (a === 4.22 || a === 8.1) {
+      face([p(l, 0), p(r, 0), p(r, 0, 0.03), p(l, 0, 0.03)], trim)
       face([p(l, 0, 0.03), p(r, 0, 0.03), p(r, 0.6 / n, 0.03), p(l, 0.6 / n, 0.03)], trim)
     }
     face([p(l, 0, -0.13), p(r, 0, -0.13), p(r, 1, -0.13), p(l, 1, -0.13)], shadow)
@@ -44,13 +45,47 @@ function stack({ box, face }, x, d, y, h) {
   }
 }
 
-// On the gable, local horizontal is depth along the wall. Recesses are
-// cut through the upper siding rather than painted over it.
+// Horizontal cuts through the gambrel, at the siding laps and each sash.
+// The lower lip projects above a narrow, shaded bevel. No laps on the unseen end.
 function endWall({ face, box }, outline, cuts) {
-  const points = [outline, ...cuts].flat()
-  const indices = earcut(points.flat(), cuts.map((_, i) => outline.length + 4 * i))
-  for (let i = 0; i < indices.length; i += 3)
-    face(indices.slice(i, i + 3).map(j => [...points[j], 0]), wash)
+  const levels = outline.map(([, y]) => y)
+  for (const [[, y], , [, h]] of cuts) levels.push(y, h)
+  const pitch = 0.365, bevel = 0.03, start = 3.27
+  const lapped = cuts.length > 0
+  if (lapped) for (let i = 1; i <= 12; i++) {
+    const y = start + i * pitch
+    levels.push(y, y + bevel)
+  }
+  function span(y) {
+    const xs = []
+    for (let i = 0; i < outline.length; i++) {
+      const [l, a] = outline[i], [r, b] = outline[(i + 1) % outline.length]
+      if (a !== b && y >= Math.min(a, b) && y <= Math.max(a, b))
+        xs.push(l + (r - l) * (y - a) / (b - a))
+    }
+    const t = (y - start) % pitch
+    const z = lapped ? 0.004 + 0.032 * Math.min(t / bevel, (pitch - t) / (pitch - bevel)) : 0
+    return [Math.min(...xs), Math.max(...xs), z]
+  }
+  const rows = [...new Set(levels)].sort((a, b) => a - b)
+  for (let i = 1; i < rows.length; i++) {
+    const y = rows[i - 1], h = rows[i]
+    let [l, r, z] = span(y), [a, b, t] = span(h)
+    // Return the exposed vertical ends; the sloping edges meet the roof.
+    if (lapped && l === a) face([[l, y, 0], [l, y, z], [a, h, t], [a, h, 0]], wash)
+    if (lapped && r === b) face([[r, y, z], [r, y, 0], [b, h, 0], [b, h, t]], wash)
+    function strip(right, topRight) {
+      const pts = [[l, y, z], [right, y, z], [topRight, h, t]]
+      if (topRight - a > 0.001) pts.push([a, h, t])
+      face(pts, t > z ? 0xb6b5ab : wash)
+    }
+    for (const [[left, sill], [right], [, head]] of cuts) {
+      if (y < sill || h > head) continue
+      strip(left, left)
+      l = a = right
+    }
+    strip(r, b)
+  }
   for (const [[l, y], [r], [, h]] of cuts) {
     const small = h - y < 1
     for (const x of [l, r]) box(x - 0.036, y, -0.145, x + 0.036, h, 0.04, trim)
@@ -94,16 +129,18 @@ export function draw(batch, spec) {
   box(0, -0.56, -11.56, 13.22, 3.31, -1.53, wash)
   stones(gable, 1.53, 11.56, 13)
   const rect = (l, y, r, h) => [[l, y], [r, y], [r, h], [l, h]]
+  // End the wall within the roof thickness, not through the shingles.
+  const rearHead = 4.04
   for (const x of [0, 13.22]) {
     const shift = x * 0.025
     const outline = [[1.53, 3.31], [11.56, 3.31], [11.56, 3.59 + shift],
-      ...gambrel.slice(2, 6).reverse().map(([d, h]) => [d + shift, h - 0.075]), [1.53, 4.16 - shift]]
+      ...gambrel.slice(2, 6).reverse().map(([d, h]) => [d + shift, h - 0.075]), [1.53, rearHead - shift]]
     if (x) {
       endWall(gable, outline, [rect(3.69, 3.74, 4.54, 5.17), rect(6.41, 3.75, 7.2, 5.22), rect(6.56, 6.52, 7.16, 7.13)])
       gable.box(1.48, 3.28, -0.05, 11.61, 3.37, 0.064, trim)
     } else endWall({ face: pts => face(pts.map(([d, y]) => [0, y, -d]), wash) }, outline, [])
   }
-  for (const [d, h] of [[1.53, 4.16], [11.56, 3.59]])
+  for (const [d, h] of [[1.53, rearHead], [11.56, 3.59]])
     face([[0, 3.31, -d], [13.22, 3.31, -d], [13.22, h + (d < 2 ? -0.33 : 0.32), -d], [0, h, -d]], wash)
   // Dark opening and pale jambs partly visible through the shrubs.
   box(4.01, 0.08, -1.54, 5.44, 2.14, -1.5, 0x3f433e)
@@ -111,6 +148,13 @@ export function draw(batch, spec) {
   box(3.88, 2.12, -1.54, 5.57, 2.25, -1.32, trim)
   box(3.91, -0.43, -1.54, 5.53, 0.1, -1.18, shadow)
   for (const x of [0, 13.07]) box(x, 0.02, -1.54, x + 0.15, 3.49, -1.42, trim)
+  // One pale diagonal returns from the rear eave to a vertical at the corner.
+  sweptRail(f, 13.25, {
+    path: [[-1.49, 2.18], [-0.13, 2.66]],
+    section: [[-0.035, -0.035, shadow], [0.035, -0.035, trim],
+      [0.035, 0.035, wash], [-0.035, 0.035, wash]],
+  })
+  box(13.215, 0.02, -1.525, 13.285, 2.215, -1.455, trim)
   roof(f, gambrel, -0.15, 13.4, 0.025)
   for (const args of [[1, 5.03, 7.6, 8.7], [0.95, 7.47, 7.66, 8.75], [12.55, 5.27, 7.64, 8.8]]) stack(f, ...args)
 

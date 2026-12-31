@@ -53,7 +53,7 @@
         960,
         720
       ],
-      "observed": "Winter view through an iron fence: pale yellow courses, dark shingle pitches, a brick stack toward the right end, three unevenly spaced upper sashes; below, a left door and two shuttered windows under a slender-posted shed porch. Slatted skirt, steps descending to the right. Branches cross the gable and a tree hides the left end."
+      "observed": "Winter view through an iron fence: pale yellow courses, dark shingle pitches, a brick stack toward the right end, three unevenly spaced upper sashes; below, a left door and two shuttered windows under a slender-posted shed porch. The upper centre and right sashes show four panes across, three rows above the heavy meeting rail and two below. The lower right shows three rows on each side of the rail. A dark line crosses the pale shutters just below that rail. Slatted skirt, steps descending to the right. Branches cross the gable and a tree hides the left end."
     }
   ],
   "fit": {
@@ -152,10 +152,11 @@
       ]
     ],
     "projection": "Model upper centres projected to (284.4,364.6), (383.8,354.3), (453.6,347.0). The shed tie projects to y=401/377 vs 399/377 read at the ends. Only planar controls, not the projecting porch or stack.",
+    "joinery": "Meeting rails near (384,359) and (454,352) upstairs and (455,445) under the porch project back to about 5.2 and 2.46 m on the wall plane. Seven seams between the centre and right windows, at x≈414 from y≈376 to 323, give six intervals of about 0.27 m from sill level to above the heads.",
     "buffer": "Feature 2488660610 on 4832,6156 is the same 11 m outline clipped to local y=4160. Same BIN, base and matching interior vertices, with two rounded intersections at global z=−12224. Its unmodified extrusion remains in Geometry."
   },
   "caveats": [
-    "The porch spacing, reveal depth, sash bars, deck height and steps are estimates. No fence, tree, flag or text copied from the photograph. Side openings are schematic. Rear and small return are massing only; the main block is squared to the porch.",
+    "The left upper and shaded lower centre windows repeat the clearer divisions to their right. Bar widths, sash offsets, shutter recesses, course relief, porch spacing, reveal depth, deck height and steps are estimates. No fence, tree, flag or text copied from the photograph. Side openings are schematic. Rear and small return are massing only; the main block is squared to the porch.",
     "The canopy differs from the winter photograph. The view is shifted left on the lawn to keep the door and three upper windows visible. The neighboring paved edge rises above part of the right foundation."
   ]
 }

@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { packHouse } from '../../../support/house-mesh.js'
+import { meshProbe, packHouse } from '../../../support/house-mesh.js'
 import { Ray, Vector3, Triangle } from 'three'
 import { TILE } from '../../../src/geo.js'
 import { draw } from '../../../src/houses/queens/4000465.js'
@@ -46,4 +46,40 @@ test('21st Street: roof crown, portico, rail openings and fifteen upper lights',
   near(front(mid+1.775,6),2.016)
   assert.ok(front(1.4,12.67) < -0.5)
   for (let n=-7;n<=7;n++) near(front(mid+n*mid/7.5,8),0.067)
+})
+
+test('21st Street: recessed lights and separate transoms above the stair landing', () => {
+  const mid = span*TILE/8192, bay = mid/7.5
+  const probe = meshProbe(points, index, detail)
+  for (const side of [-1, 1]) {
+    const x = mid + side*6*bay
+    for (const y of [4, 8]) {
+      const pane = probe([x, y, 12], [0, 0, -1])
+      assert.ok(pane.kind > 9.125 && front(x + 1.2, y) - pane.z > 0.16)
+      // A grazing ray inside the opening must meet a jamb, not escape to the next bay.
+      near(probe([x, y, 0.16], [side, 0, 0]).x, x + side*0.9)
+    }
+    for (const y of [2.94, 3.48, 4.5]) assert.ok(probe([x, y, 12], [0, 0, -1]).kind < 1)
+  }
+  for (const x of [mid - bay, mid, mid + bay]) {
+    assert.ok(probe([x + 0.4, 2, 12], [0, 0, -1]).kind < 1)
+    assert.ok(probe([x, 4.5, 12], [0, 0, -1]).kind > 9.125)
+    assert.ok(front(x, 3.6) - front(x, 4.5) > 0.18)
+  }
+})
+
+test('Portico rails descend from the plinths; first parapet bay has seven shouldered balusters', () => {
+  const mid = span*TILE/8192
+  assert.ok(front(mid, 14.15) > front(mid, 13.4) + 0.15)
+  for (const n of [-1.5, -0.5, 0.5, 1.5]) {
+    const x = mid + n*3.55
+    assert.ok(front(x + 0.63, 9.78) > 2.3)
+    assert.ok(front(x, 1.5) > 3 && front(x, 1.5) > front(x, 1.9))
+    assert.ok(front(x + 0.1, 1.5) < 2.2)
+  }
+  for (let i = 0; i < 7; i++) {
+    const x = 0.8 + 0.34*i
+    assert.ok(front(x, 12.31) > front(x, 12.67) + 0.06)
+    if (i < 6) assert.ok(front(x + 0.17, 12.67) < -0.5)
+  }
 })

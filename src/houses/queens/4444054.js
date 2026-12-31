@@ -1,5 +1,6 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { rectReveal, sashFrame } from '../../kit/sash.js'
 import { lettering } from '../../lettering.js'
 
 const metal = 0xa6a7a4, light = 0xced0cb, joint = 0x686a6d, frame = 0x34383c
@@ -16,24 +17,34 @@ function cladding(f, a, b, y, h, count, rows) {
   }
 }
 
-// Dark operable strip in the middle of the blue curtain wall. The first
-// three panels at the south end do not have that horizontal division.
-function ribbon(f, a, b, blank) {
-  const { box } = f, n = blank + 9, step = (b - a) / n
+// The middle panes sit forward of the blue glass but behind black sash edges.
+function stripSash(f, l, r) {
+  const stile = [0.064, -0.052, dark]
+  sashFrame(f, l + 0.036, 2.24, r - 0.036, 3.06, {
+    stiles: stile, rails: stile, inset: stile[0], at: [2.24, 2.996],
+  })
+  rectReveal(f, l + 0.1, 2.304, r - 0.1, 2.996, { from: -0.052, to: -0.133, color: frame })
+  panel(f, l + 0.1, 2.304, r - 0.1, 2.996, -0.133, 0x587180, 9.25)
+}
+
+// Only the 194th Street wing has undivided blue lights before the sash run.
+function ribbon(f, a, b, { start = a, end = b, plain = 0, count }) {
+  const { box } = f
   box(a, -0.56, -0.43, b, 0.34, -0.03, sill)
   box(a, 3.68, -0.43, b, 4.19, 0.122, metal)
   box(a - 0.03, 4.12, -0.43, b + 0.03, 4.22, 0.161, light)
-  for (let i = 0; i < n; i++) {
-    const x = a + i * step
-    panel(f, x, 0.34, x + step, 3.68, -0.176, blue, i % 3 === 0 ? 9.25 : 9.375)
-    if (i >= blank) panel(f, x, 2.2, x + step, 3.1, -0.133, frame, 9.25)
-    if (i) box(x - 0.034, 3.68, 0.12, x + 0.034, 4.12, 0.14, joint)
-  }
-  for (let i = 0; i <= n; i++) {
-    const x = a + i * step
+  if (end < b) box(end, 0.34, -0.43, b, 3.68, 0.011, metal)
+  const seam = i => i < 0 ? start + i * (start - a) / plain : start + i * (end - start) / count
+  for (let i = -plain; i <= count; i++) {
+    const x = seam(i)
     box(x - 0.038, 0.34, -0.205, x + 0.038, 3.68, -0.039, joint)
+    if (i === count) break
+    const r = seam(i + 1)
+    panel(f, x, 0.34, r, 3.68, -0.176, blue, i % 3 === 0 ? 9.25 : 9.375)
+    if (i >= 0) stripSash(f, x, r)
+    if (i > -plain) panel(f, x - 0.015, 3.68, x + 0.015, 4.12, 0.14, joint)
   }
-  for (const y of [2.2, 3.1]) box(a + step * blank, y - 0.044, -0.16, b, y + 0.044, -0.022, frame)
+  for (const y of [2.2, 3.1]) box(start, y - 0.044, -0.16, end, y + 0.044, -0.022, frame)
 }
 
 function corner(f, a, l, r, b, side) {
@@ -69,17 +80,31 @@ function entry(f) {
   box(18.4, 3.052, -0.08, 21.79, 3.159, 2.56, frame)
   box(18.49, 3.64, -4.39, 19.36, 5.251, 0.143, frame)
   box(18.49, 3.7, -0.22, 21.74, 4.09, -0.018, dark)
-  // Sloping landing and pipe rails, terminating before the corner.
+  const edge = (x, h) => [[x, h - 0.19, 0.33], [x, h - 0.19, 1.96], [x, h, 1.96], [x, h, 0.33]]
+  const p = edge(21.74, 0.165), q = edge(29.576, 0)
+  for (let i = 0; i < 4; i++) face([p[i], q[i], q[(i + 1) % 4], p[(i + 1) % 4]], sill)
+  for (const z of [0.56, 1.92]) rampRail(f, z)
+}
+
+// A continuous handrail curves back into the lower rail at the low end.
+function rampRail({ box, face }, z) {
   for (let i = 0; i <= 6; i++) {
     const x = 21.74 + i * 1.306, h = 0.165 - i * 0.0275
-    box(x - 0.031, h, 1.88, x + 0.031, h + 0.98, 1.946, joint)
+    box(x - 0.023, h, z - 0.023, x + 0.023, h + 0.97, z + 0.023, joint)
   }
-  for (const y of [0, 0.518, 0.938]) {
-    const z = y ? 1.88 : 0.33, h = y ? 0.067 : 0.19, t = y || -h
-    const strip = (x, a) => [[x, a, z], [x, a, 1.96], [x, a + h, 1.96], [x, a + h, z]]
-    const p = strip(21.74, t + 0.165), q = strip(29.576, t)
-    for (let i = 0; i < 4; i++) face([p[i], q[i], q[(i + 1) % 4], p[(i + 1) % 4]], y ? joint : sill)
+  function section(x, h, angle) {
+    const point = (r, d) => [x + r * Math.sin(angle), h + 0.76 + r * Math.cos(angle), z + d]
+    return [point(0.18, -0.03), point(0.18, 0.03), point(0.24, 0.03), point(0.24, -0.03)]
   }
+  let a = section(21.74, 0.165, 0)
+  face(a, light)
+  function extend(b) {
+    for (let i = 0; i < 4; i++) face([a[i], b[i], b[(i + 1) % 4], a[(i + 1) % 4]], i % 2 ? joint : light)
+    a = b
+  }
+  for (let i = 0; i <= 6; i++) extend(section(29.576, 0, i * Math.PI / 6))
+  extend(section(21.74, 0.165, Math.PI))
+  face(a.reverse(), light)
 }
 
 function screen({ box }) {
@@ -102,13 +127,15 @@ function screen({ box }) {
 export function draw(m, { ring: [a, b, c, d] }) {
   const east = rowFrame(m, a, b, -0.68), north = rowFrame(m, b, c, -0.68)
   const { box, length: w } = east
-  box(0.014, -0.593, -26.69, w - 0.23, 4.075, -0.334, metal)
+  // The north edge toes in by 0.14 m. Clear even the recessed blue glass
+  // at its far end; a square backing just 0.23 m in masks the ribbon.
+  box(0.014, -0.593, -26.69, w - 0.36, 4.075, -0.334, metal)
   for (const f of [rowFrame(m, c, d, -0.68), rowFrame(m, d, a, -0.68)]) {
     f.box(0, -0.59, -0.38, f.length, 4.143, 0, metal)
     f.box(0, 4.127, -0.409, f.length, 4.229, 0.047, joint)
   }
-  ribbon(east, 0, 18.115, 3)
-  ribbon(north, 12.98, north.length, 0)
+  ribbon(east, 0, 18.115, { start: 7, plain: 4, count: 9 })
+  ribbon(north, 12.98, north.length, { end: 25.23, count: 10 })
   entry(east)
   corner(east, 21.74, 26.42, w + 0.339, w + 0.471, false)
   corner(north, -0.334, -0.334, 1.65, 4.61, true)

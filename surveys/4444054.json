@@ -37,7 +37,7 @@
         960,
         720
       ],
-      "observed": "Looking southwest from the service road at 194th Street. Light horizontal panels, blue wraparound corner window high over the pavement, inset horizontal strip on the two glazed wings. Pair of doors under a projecting dark canopy, a taller dark rectangle behind, sloping rail, silver roof screen with five divisions facing 194th. Cars and shrubs hide most of the base."
+      "observed": "Looking southwest from the service road at 194th Street. Light horizontal panels, blue wraparound corner window high over the pavement, dark frames around the middle row on both glazed wings. Four plain blue bays on 194th precede nine framed panes (vertical divisions near u = 227, 237, 247, 258, 269, 281, 293, 306, 319, 332 px). About ten panes face the service road between u = 729 and 821; a branch crosses the last few. Pair of doors under a projecting dark canopy, a taller dark rectangle behind, two sloping rails with rounded ends, silver roof screen with five divisions facing 194th. Cars and shrubs hide most of the base."
     }
   ],
   "fit": {
@@ -48,6 +48,7 @@
     "groundSample": "Class 2, 0 < x < 30.056, -7 < d < 0; median grade along service road about 0.45 m lower.",
     "roof": "Flat 4.075 m deck. Raised corner rim around 4.44 m and 3.71 m canopy out to d = -2.46. Screen around x 18.8–26, d 6.2–11.55 at 6.57 m enclosing a lower unit near 6.06 m.",
     "controls": "Approximate [x,y,d,u,v] in metres and photo pixels from top left. Robust pinhole reprojection RMS 3.46 px for 19 fitted points, including the screen and both window bands. Largest mismatch about 7 px at top of projecting corner.",
+    "glazing": "The 6.04 m control below was an initial estimate. Matching all ten 194th Street divisions puts the framed strip at x about 7 to 18.1 m. On the service road fit ten equal bays between 13 and 25.2 m from the corner. Set the panes about 8 cm behind the dark surrounds.",
     "points": [
       [
         0,
@@ -185,5 +186,5 @@
     ],
     "check": "Packed mesh in-sample highest surface vs 2769 class 1 and 17 returns with 0.25 < x < 29.806, 0.25 < d < 26.514 and 2.8 < y < 7: median absolute residual 0.030 m, 2624 within 0.5 m."
   },
-  "caveats": "One oblique 2017 photograph. Panel spacing, glass depths, entrance, rail and equipment behind the screen are estimates. No openings asserted on unseen walls. Ground falls to the intersection; modeled on the flat city surface. Shrubs, flag and curbside items omitted."
+  "caveats": "One oblique 2017 photograph. The four plain bays are spread to the map edge; the overhang obscures their start. Panel spacing, glass depths, the service-road end panel, entrance, rail lengths and post spacing, and equipment behind the screen are estimates. No openings asserted on unseen walls. Ground falls to the intersection; modeled on the flat city surface. Shrubs, flag and curbside items omitted."
 }

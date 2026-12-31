@@ -1,5 +1,6 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { sashFrame } from '../../kit/sash.js'
 
 // La Casina. Local x runs down 160th Street; positive z is out over the walk.
 const salmon = 0xb96455, grey = 0x737982, tile = 0x19191f, steel = 0xbeb9b1
@@ -126,12 +127,55 @@ function street(f) {
   box(6.745, 0.19, -1.06, 8.515, 3.69, -0.91, tile)
   box(6.71, 0.17, -0.915, 8.55, 0.365, -0.62, shadow)
   box(6.73, 2.42, -0.95, 8.53, 3.18, -0.794, 0x232124)
+  // Light jamb returns lead to narrower glazed openings between broad stiles.
+  for (const x of [6.752, 8.508]) box(x - 0.017, 0.222, -0.91, x + 0.017, 2.47, -0.482, shadow)
   for (const x of [6.76, 7.63]) {
-    box(x, 0.364, -0.925, x + 0.87, 2.465, -0.868, 0x91583d)
-    panel(f, x + 0.133, 0.63, x + 0.737, 2.35, -0.857, 0x425354, 9.26)
-    for (let i = 0; i < 14; i++) panel(f, x + 0.134, 0.705 + i * 0.119, x + 0.736, 0.728 + i * 0.119, -0.838, dark)
+    const wood = 0x91583d, stile = 0.22
+    sashFrame(f, x, 0.365, x + 0.87, 2.425, { stiles: [stile, -0.915, -0.796, wood] })
+    const l = x + stile, r = x + 0.87 - stile
+    box(l, 0.365, -0.915, r, 0.69, -0.796, wood)
+    box(l, 2.35, -0.915, r, 2.425, -0.796, wood)
+    panel(f, l, 0.69, r, 2.35, -0.857, 0x425354, 9.26)
+    for (let i = 0; i < 14; i++) panel(f, l, 0.726 + i * 0.119, r, 0.749 + i * 0.119, -0.838, dark)
   }
-  for (const x of [7.56, 7.7]) box(x - 0.017, 1.16, -0.87, x + 0.017, 1.55, -0.757, edge)
+  // Leave clear space behind both pulls.
+  for (const x of [7.56, 7.7]) {
+    box(x - 0.018, 1.16, -0.71, x + 0.018, 1.57, -0.674, dark)
+    for (const y of [1.18, 1.55]) box(x - 0.018, y - 0.018, -0.8, x + 0.018, y + 0.018, -0.71, 0xbe9364)
+  }
+}
+
+// Two parallel rails a diameter apart. Use the same section through the
+// bends: the bright upper edge turns right around to the bottom rail.
+function loopRail({ face }, point, path, turnAtStart = true) {
+  const radius = 0.135, half = 0.022
+  function section(u, y, angle) {
+    return [[half, half], [half, -half], [-half, -half], [-half, half]].map(([h, z]) =>
+      point(u + (radius + h) * Math.sin(angle), y + (radius + h) * Math.cos(angle), z))
+  }
+  function join(a, b) {
+    for (let i = 0; i < 4; i++) {
+      const j = (i + 1) % 4
+      face([a[i], a[j], b[j], b[i]], rail, 0, [1.48, 1, 0.68, 0.86][i])
+    }
+  }
+  for (const a of [0, Math.PI]) {
+    let prev
+    for (const [u, y] of path) {
+      const next = section(u, y, a)
+      if (prev) join(prev, next)
+      prev = next
+    }
+  }
+  for (const side of turnAtStart ? [-1, 1] : [1]) {
+    const [u, y] = side < 0 ? path[0] : path.at(-1)
+    let prev = section(u, y, 0)
+    for (let i = 1; i <= 6; i++) {
+      const next = section(u, y, side * i * Math.PI / 6)
+      join(prev, next)
+      prev = next
+    }
+  }
 }
 
 function access(f) {
@@ -144,20 +188,21 @@ function access(f) {
     face([[9.99, -0.45, z], [13, -0.45, z], [13, ramp(13), z], [9.99, 0.211, z]], shadow)
   }
   face([[9.99, 0.211, 0.04], [13, ramp(13), 0.04], [13, ramp(13), 1.428], [9.99, 0.211, 1.428]], 0xa79883)
+  // The outer run turns back at the landing opening; the inner one only
+  // borders the slope. Both continue past their end posts into hairpins.
   for (const z of [0.21, 1.366]) {
-    for (const x of [10.14, 11.04, 12, 12.78]) box(x - 0.018, ramp(x) - 0.05, z - 0.018, x + 0.018, ramp(x) + 1, z + 0.018, rail)
-    for (const y of [0.715, 0.985]) {
-      const strip = (x) => [[x, ramp(x) + y, z - 0.024], [x, ramp(x) + y, z + 0.024], [x, ramp(x) + y + 0.041, z + 0.024], [x, ramp(x) + y + 0.041, z - 0.024]]
-      const a = strip(9.96), b = strip(13.02)
-      for (let i = 0; i < 4; i++) face([a[i], b[i], b[(i + 1) % 4], a[(i + 1) % 4]], rail)
+    const outside = z > 1
+    const mid = (x) => (outside ? 1.02 : 1.10) - Math.max(0, x - 9.99) * 0.095
+    const path = outside ? [7.31, 9.99, 12.65] : [9.78, 9.99, 12.65]
+    loopRail(f, (x, y, dz) => [x, y, z + dz], path.map((x) => [x, mid(x)]))
+    const landing = outside ? [7.53, 8.36, 9.2] : []
+    for (const x of [...landing, 9.99, 10.61, 11.22, 11.83, 12.44]) {
+      box(x - 0.02, ramp(Math.max(x, 9.99)) - 0.04, z - 0.02, x + 0.02, mid(x) + 0.135, z + 0.02, rail)
     }
   }
-  for (const x of [5.18, 7.47, 8.32, 9.17, 10.02]) box(x - 0.02, 0.18, 1.346, x + 0.02, 1.222, 1.386, rail)
-  for (const y of [0.928, 1.19]) {
-    box(7.19, y, 1.341, 10.1, y + 0.044, 1.391, rail)
-    box(4.54, y - 0.104, 1.341, 5.19, y - 0.06, 1.391, rail)
-  }
-  for (const [x, y] of [[4.54, 0.84], [7.19, 0.94], [13.02, 0.49]]) box(x - 0.019, y, 1.346, x + 0.019, y + 0.289, 1.387, rail)
+  // Short left handrail runs out from the wall, not along the curb.
+  loopRail(f, (z, y, dx) => [4.57 + dx, y, z], [[0.36, 1.06], [1.3, 1]], false)
+  for (const [z, h] of [[0.36, 1.21], [1.1, 1.15]]) box(4.55, 0.08, z - 0.02, 4.59, h, z + 0.02, rail)
 }
 
 export function draw(batch, { ring }) {

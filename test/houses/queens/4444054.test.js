@@ -36,6 +36,38 @@ test('Fresh Meadows roof screen rises above its inner unit and flat roof', () =>
   assert.equal(top(20, -2.6), undefined)
 })
 
+test('Fresh Meadows: nine inset sashes after the plain glass, ten along the return', () => {
+  near(hit(6.5, 2.55, -3).d, 0.176)
+  for (let i = 0; i < 9; i++) {
+    const x = 7 + i * 1.235
+    near(hit(x + 0.6, 2.55, -3).d, 0.133)
+    near(hit(x + 0.07, 2.55, -3).d, 0.052)
+    near(hit(x + 0.6, 2.27, -3).d, 0.052)
+    // The frame has a real return between the face and the glass.
+    near(hit(x + 0.6, 2.55, 0.09, -1, 0, 0).distance, 0.5)
+  }
+  for (let i = 0; i < 10; i++) {
+    const d = 12.98 + i * 1.225
+    const side = y => hit(32, y, d + 0.6, -1, 0, 0)
+    // The skew wall must not be buried in the rectangular backing.
+    for (const y of [1.6, 3.4]) {
+      assert.ok(side(y).kind >= 9.25)
+      near(side(y).distance - side(2.55).distance, 0.043)
+    }
+    assert.equal(side(2.55).kind, 9.25)
+    near(side(2.55).distance - side(2.27).distance, 0.081)
+  }
+  assert.equal(hit(32, 2.55, 26, -1, 0, 0).kind, 0)
+})
+
+test('Fresh Meadows: two rails turn back at the low end of the ramp', () => {
+  for (const z of [0.56, 1.92]) {
+    near(hit(30, 0.76, -z, -1, 0, 0).distance, 0.184)
+    near(top(29.576, -z), 1)
+  }
+  assert.equal(top(29.8, -1.2), undefined)
+})
+
 test('paired doors, strip glazing, projecting corner glass on both streets', () => {
   for (const x of [20, 21.25]) near(hit(x, 1.65, -3).d, 0.187)
   near(hit(8.44, 2.59, -3).d, 0.133)

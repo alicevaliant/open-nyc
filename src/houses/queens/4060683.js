@@ -1,6 +1,8 @@
 import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { rakeBands } from '../../kit/rake.js'
+import { sashFrame } from '../../kit/sash.js'
 import { lettering } from '../../lettering.js'
 import { frontPlan } from '../../kit/plan.js'
 
@@ -43,13 +45,23 @@ function stairs({ box, face }) {
 
 function entry(f) {
   const { box, face } = f
-  box(7.21, 1.168, -0.15, 13.71, 4.73, 0.16, stone)
-  for (let i = 0; i < 18; i++) {
-    const y = 1.19 + 0.15 * i
-    panel(f, 7.21, y, 13.71, y + 0.014, 0.17, 0x9d8877)
+  // The three coursed piers stand proud of the leaves. Above the door
+  // heads the upright boards stop short of the green mullions at both ends.
+  for (const [l, r] of [[7.33, 8.21], [10.21, 10.71], [12.71, 13.59]]) {
+    box(l, 1.168, -0.04, r, 3.84, 0.39, stone)
+    for (let i = 1; i < 18; i++) {
+      const y = 1.168 + 0.15 * i
+      panel(f, l, y, r, y + 0.016, 0.401, 0x9d8877)
+    }
+  }
+  box(7.69, 3.84, -0.04, 13.23, 4.68, 0.16, stone)
+  for (let i = 1; i < 32; i++) {
+    const x = 7.69 + 5.54 * i / 32
+    panel(f, x, 3.84, x + 0.011, 4.62, 0.172, 0xaf9b84)
   }
   for (const x of [8.21, 9.21, 10.71, 11.71]) {
-    box(x, 1.15, 0.16, x + 1, 3.84, 0.22, wine)
+    box(x, 1.15, 0.1, x + 1, 3.84, 0.22, wine)
+    sashFrame(f, x, 1.168, x + 1, 3.84, { stiles: [0.058, 0.22, 0.283, wine] })
     panel(f, x + 0.058, 1.61, x + 0.942, 3.76, 0.236, 0x262932, 9.25)
     for (let j = 1; j < 4; j++) {
       const l = x + 0.25 * j
@@ -67,9 +79,30 @@ function entry(f) {
   const rail = [[6.5, 4.73], [7.92, 4.56], [9.17, 4.87], [10.46, 4.63], [11.75, 4.87], [13, 4.56], [14.42, 4.73]]
   for (let i = 1; i < rail.length; i++) {
     const [l, y] = rail[i - 1], [r, h] = rail[i]
-    for (const t of [0, -0.21]) face([[l, y + t, 0.03], [r, h + t, 0.03], [r, h + t, 1.57], [l, y + t, 1.57]], roof)
-    face([[l, y, 1.57], [r, h, 1.57], [r, h - 0.21, 1.57], [l, y - 0.21, 1.57]], wine)
+    rakeBands(f, rail[i - 1], rail[i], [[-0.24, 0, 1.57, wine, roof]], { back: 0 })
+    rakeBands(f, rail[i - 1], rail[i], [[-0.3, -0.24, 1.57, 0x481e20]])
+    face([[l, y - 0.3, 0], [r, h - 0.3, 0], [r, h - 0.3, 1.57], [l, y - 0.3, 1.57]], stone, 0, 0.7)
   }
+  for (const [x, y] of [rail[0], rail.at(-1)]) {
+    face([[x, y, 0], [x, y, 1.57], [x, y - 0.3, 1.57], [x, y - 0.3, 0]], wine)
+  }
+}
+
+const soffit = w => 13.275 - w * 1.425
+
+// Each pale post continues past the glass to a short rafter. Its cheeks
+// follow the rake above but end on a horizontal cut across the outer tip.
+function rafter({ face }, x) {
+  const y = soffit(Math.abs(x - center))
+  const cheek = u => {
+    const top = soffit(Math.abs(u - center))
+    return [[u, y - 0.37, 0], [u, y - 0.235, 1.285], [u, top, 1.285], [u, top, 0]]
+  }
+  const l = cheek(x - 0.084), r = cheek(x + 0.084)
+  face(l, frame, 0, 0.8)
+  face(r, frame, 0, 0.75)
+  face([l[0], l[1], r[1], r[0]], frame, 0, 0.48)
+  face([l[1], l[2], r[2], r[1]], seam)
 }
 
 function glazing(f) {
@@ -80,17 +113,17 @@ function glazing(f) {
   // Minor glazing bars clipped to the inclined soffit, paired horizontal rails.
   for (let bay = -4; bay <= 4; bay++) {
     const x = center + 1.61 * bay, h = top(x)
-    box(x - 0.084, 1.15, -0.025, x + 0.084, h + 0.12, 0.132, frame)
-    for (const u of [x - 0.55, x + 0.55]) panel(f, u - 0.018, 1.15, u + 0.018, top(u), 0.027, seam)
-    if (!bay) continue
-    const sign = Math.sign(bay)
-    face([[x - 0.09, h, 0.081], [x + 0.09, h, 0.081], [x + 0.09, h + 0.46, 1.06], [x - 0.09, h + 0.46, 1.06]], frame)
-    face([[x - 0.09 * sign, h + 0.45, 1.06], [x + 0.09 * sign, h + 0.45, 1.06], [x + 0.09 * sign, h + 1.17, 1.06], [x - 0.09 * sign, h + 1.36, 1.06]], frame)
+    const postTop = bay ? soffit(Math.abs(x - center)) - 0.35 : h + 0.12
+    box(x - 0.084, 1.15, -0.025, x + 0.084, postTop, 0.132, frame)
+    if (bay) rafter(f, x)
+    for (const u of [x - 0.55, x + 0.55]) box(u - 0.023, 1.15, 0, u + 0.023, top(u), 0.032, seam)
   }
-  for (let i = 0; i < 10; i++) {
-    for (const step of [0, 0.29]) {
-      const y = 1.46 + 1.096 * i + step, w = (peak - y) / 1.421
-      panel(f, center - w, y, center + w, y + 0.029, 0.039, seam)
+  // Above the canopy the paired rails repeat on a metre pitch; below it
+  // the last pair tucks in closer to the one below, beside the door heads.
+  for (const low of [1.3, 2.33, 3.36, 4.08, 5.18, 6.18, 7.18, 8.18, 9.18, 10.18, 11.18]) {
+    for (const y of [low, low + 0.33]) {
+      const w = (peak - y) / 1.421
+      box(center - w, y - 0.025, 0, center + w, y + 0.025, 0.053, seam)
     }
   }
   box(7.12, 5.003, 0, 13.8, 5.136, 0.164, frame)
@@ -117,7 +150,8 @@ function relief({ face, box }) {
   }
 }
 
-function nave({ face, box }) {
+function nave(f) {
+  const { face, box } = f
   // Ridge shifts slightly right towards Clinton Avenue, as does the footprint.
   const m = center
   for (const sign of [-1, 1]) {
@@ -128,11 +162,13 @@ function nave({ face, box }) {
     face([at(0, 0), at(1, 0), p(1, 12.53, 1.32), at(0, 0.13)], frame)
     face([at(1, 0), at(8.6, 0), at(8.6, 1.32), p(1, 12.53, 1.32)], roof)
     face([at(8.6, 1.32), p(1, 12.53, 1.32), p(1, 11.84, 1.32), p(8.6, 1.02, 1.32)], wine)
-    // Split lining into strips so the sloped joint is visible beneath the eaves.
-    for (let j = 0; j < 9; j++) {
-      const w = 1 + 7.6 * j / 9, n = w + 7.6 / 9
-      const lining = (u, t) => p(u, 13.275 - u * 1.425, t)
-      face([lining(w, 0), lining(n, 0), lining(n, 1.32), lining(w, 1.32)], frame, 0, 0.75 + j % 2 * 0.05)
+    rakeBands(f, [m + sign, 12.53], at(8.6, 0), [[-0.09, 0, 1.34, seam]], { back: 1.32 })
+    face([at(1, 0), p(1, 12.53, 1.32), p(1, soffit(1), 1.32), p(1, soffit(1), 0)], dark)
+    // Joints run parallel to the rake, continuing behind the rafters.
+    const lining = (w, z) => p(w, soffit(w), z)
+    for (let j = 0; j < 6; j++) {
+      const a = j * 0.22, b = a + 0.22
+      face([lining(1, a), lining(8.6, a), lining(8.6, b), lining(1, b)], frame, 0, 0.66 + j % 2 * 0.06)
     }
     face([p(0, 11.88, 0), p(7.54, 1.166, 0), at(8.6, 0), at(0, 0)], frame)
     for (let i = 1; i < 8; i++) {

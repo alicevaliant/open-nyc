@@ -56,3 +56,25 @@ test('Onderdonk: three recessed sashes on the northeast end and a trimmed rear o
   assert.ok(index.length / 3 < 3000)
   assertTriangleAreas(points, index, 1e-9)
 })
+
+test('Onderdonk: laps turn out from the wall but stop at all three sash reveals', () => {
+  const end = (d, y) => hit(16, y, d, [-1, 0, 0])
+  for (const y of [4, 5.46, 6.92]) {
+    const lip = end(5.5, y + 0.026).x
+    assert.ok(lip - end(5.5, y).x > 0.025)
+    assert.ok(lip - end(5.5, y + 0.36).x > 0.025)
+  }
+  for (const [d, y] of [[3.85, 4.025], [6.53, 4.025], [6.72, 6.58]])
+    assert.equal(end(d, y).kind, 9.375)
+})
+
+test('Onderdonk: rear slope clears the wall; the corner pipe crosses open air below the eave', () => {
+  for (const x of [1, 6, 12]) {
+    // At two centimetres upslope from the wall, only the shingles should meet the ray.
+    const y = 3.46 + (1.55 - 0.87 - x * 0.025) * 3.33 / 3.35
+    close(front(x, y).d, 1.55)
+  }
+  close(hit(16, 2.42, 0.81, [-1, 0, 0]).x, 13.285)
+  close(hit(16, 1.1, 1.49, [-1, 0, 0]).x, 13.285)
+  assert.equal(hit(16, 2.2, 0.81, [-1, 0, 0]), undefined)
+})

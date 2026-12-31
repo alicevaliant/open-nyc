@@ -85,7 +85,7 @@
         960,
         720
       ],
-      "observed": "Triangular front of blue-gray glazing with pale green piers, divided into bays and small rectangles. Deep splayed soffits with projecting rafters and dark red edge. Cross, hanging metalwork and silver-colored figure beneath a segmented halo. Folded red canopy, inscription MANO NAMAI MALDOS NAMAI, two door pairs (one open leaf), pale steps and black rails. Tapered brick tower to left, split shaft, two angular caps with a narrow finial."
+      "observed": "Triangular front of blue-gray glazing with pale green piers, divided into bays and small rectangles. Deep splayed soffits with projecting rafters and dark red edge. Cross, hanging metalwork and silver-colored figure beneath a segmented halo. Folded red canopy, inscription MANO NAMAI MALDOS NAMAI, two door pairs (one open leaf), pale steps and black rails. Tapered brick tower to left, split shaft, two angular caps with a narrow finial. Four green rafter ends on each rake with sloped heads and level tips. Three horizontally jointed piers divide the entrance. The narrower, vertically jointed panel over the doors stops short of a dark pane at either end. Pale underside behind a darker lower edge on the folded canopy."
     }
   ],
   "fit": {
@@ -145,6 +145,7 @@
     ],
     "roof": "Use 4.42 m aisles and 1.435 gradient beneath a narrow crest, shifted from x 10.46 toward 10.87 with depth. At x 10.2–10.85, d 1–38 the 41 returns over 13 m have median height 13.63. Tower at x 1.21, d 5.39: 11 returns between 15 and 16 m (x −0.5 to 3, d 3–7), median 15.59, then only two higher points at 17.40 and 17.54 m. Cross modelled from photo to 19.09 m. Landing at 1.15 m from median of 43 returns between 1 and 1.35 m, x 1–19, d −1.5 to 0.",
     "camera": "Fit to preliminary [x,y,d,u,v] marks below. Centered focal length 1233.05 px. Origin 11.997,1.333,−30.034; yaw from d toward x −0.08732, elevation 0.17339, clockwise roll −0.01908 rad. Control errors up to 9.5 px. Projected packed wireframe on source; raised tips of flared eaves and cross, dropped sides of tower caps. Residual disagreement at bell cap edges and stair base. Nearer viewpoint in city to avoid parked vehicles.",
+    "perryDetail": "Paired glazing rails at image rows 417/403 and 377/363 across columns 465–497; opposite check 413/399 and 373/358 across 591–644. These project to about 5.18/5.52 and 6.18/6.53 m with the same camera. Repeat on a metre pitch above the canopy. Lower pairs at 529/516 and 486/473 across 665–704 suggest a slightly wider spacing. The dark panes beside the header show at x ≈ 402–415 and 643–657 above the door-head line near row 472.",
     "controls": [
       [
         1.2,
@@ -219,6 +220,7 @@
     ]
   },
   "caveats": [
+    "Rafter cheeks, post joints, jamb projection, canopy thickness and board spacing estimated from the single front view, not measured sections. The banner and people obscure some lower glazing.",
     "No interior, people or temporary decorations. Both door pairs shown closed. Figure, crosses, doorway details, rails, opening divisions and tower fins are geometric approximations.",
     "Plain secondary elevations. Measured Perry datum used throughout; rear slope down to Clinton not reproduced. Concrete approach inferred from the visible slab and joined to the existing sidewalk."
   ]
