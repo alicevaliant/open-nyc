@@ -172,7 +172,70 @@ aside button {
   background: var(--ink);
 }
 #lighting:has(#styles) {
-  width: 226px;
+  width: min(312px, calc(100vw - 32px));
+  max-height: calc(100dvh - 96px);
+  overflow-y: auto;
+}
+#grade-title, #grade-note {
+  margin: 10px 9px 6px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #49616d;
+}
+#grade-title {
+  font-weight: 600;
+}
+#grades {
+  display: flex;
+  border-radius: 24px;
+  padding: 4px;
+  gap: 2px;
+}
+#grades button {
+  flex: auto;
+  width: auto;
+  height: 36px;
+  border-radius: 20px;
+  padding: 0 5px;
+  font-size: 13px;
+  font-weight: 600;
+  justify-content: center;
+}
+#grades button[aria-pressed='true'] {
+  color: white;
+  background: var(--ink);
+}
+#lighting #grades {
+  background: #eff1f3;
+  box-shadow: none;
+  border: none;
+  margin: 8px 0 2px;
+}
+#tools #picture {
+  width: auto;
+  border-radius: 25px;
+  padding: 0 15px;
+  font-variant-numeric: tabular-nums;
+}
+#picture:disabled {
+  cursor: default;
+}
+@media (max-width: 1180px) {
+  body:not(.phone) #tools #picture {
+    position: fixed;
+    top: calc(var(--pad) + 58px);
+    right: var(--pad);
+  }
+}
+@media (max-height: 510px) {
+  #lighting > button[data-mode] {
+    display: inline-flex;
+    width: 48%;
+    padding: 10px 8px;
+  }
+  #grade-title {
+    display: none;
+  }
 }
 #lighting #styles {
   background: #eff1f3;

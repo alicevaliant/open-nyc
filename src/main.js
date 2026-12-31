@@ -4,6 +4,8 @@ import { phoneControls } from './phone.js'
 import { placeBrowser } from './ui/place-browser.js'
 import { flyby } from './flyby.js'
 import { motionKeys, motion } from './keyboard.js'
+import { remember, remembered } from './grades.js'
+import { filename, print } from './picture.js'
 import { frameLoop } from './budget.js'
 import { atlas } from './atlas.js'
 import { Vector3 } from 'three'
@@ -326,6 +328,41 @@ for (const item of document.querySelectorAll('[data-mode],[data-speed]')) {
   }
 }
 
+// High and Photoreal move like Standard. Stand still and the picture develops in place.
+const picture = $('#picture')
+let quality = 'standard',
+  settling
+function setGrade(name) {
+  if (name === quality) return
+  quality = name
+  for (const button of $('#grades').children)
+    button.setAttribute('aria-pressed', String(button.dataset.grade === name))
+  picture.hidden = true
+  view.setGrade(name)
+  remember(name, () => localStorage)
+}
+for (const button of $('#grades').children)
+  button.onclick = () => {
+    setGrade(button.dataset.grade)
+    closeMenus()
+  }
+function developing(done) {
+  picture.hidden = false
+  picture.disabled = done !== 1
+  if (done == null) {
+    $('#picture span').textContent = 'Still unavailable'
+    return
+  }
+  $('#picture span').textContent = done < 1 ? Math.floor(100 * done) + '%' : 'Save picture'
+}
+picture.onclick = () => {
+  const source = view.print()
+  const place = (walking && $('#street-name').textContent) || selected.name
+  if (source)
+    print(source, $('#credits').textContent.replace(/\s+/g, ' ').trim(), filename(place, mode, quality))
+}
+setGrade(remembered(() => localStorage))
+
 const canInspect = () => !dropTarget && !restoring && !selection.pending && !rail?.below
 const inspection = streetInspection(canInspect, view)
 let tap
@@ -594,8 +631,7 @@ const hand = pilot({
   canvas,
   walker,
   walking: () => walking && !travel && !dropTarget,
-  ready: () =>
-    streetsReady && !travel && !dropTarget && !restoring && !routeError && !selection.pending,
+  ready: () => streetsReady && !travel && !dropTarget && !restoring && !routeError && !selection.pending,
   wake: invalidate,
   async land() {
     if (!flight) toggleWalk()
@@ -797,7 +833,9 @@ function advance(dt) {
   const amount = step * (55 + p.y * 0.14)
   move(p, amount * forward, 0)
 }
-function frame(t) {
+function frame(t, spent) {
+  clearTimeout(settling)
+  picture.hidden = true
   requested = false
   const dt = Math.min(0.12, (t - last) / 1000)
   last = t
@@ -816,7 +854,7 @@ function frame(t) {
     zoom(wheelX, wheelY, wheel.step(elapsed))
   }
   const moving = !!gliding || keys.size > 0 || wheel.active
-  const status = view.draw(p, t, restoring || dropTarget || travel?.to, mode, moving)
+  const status = view.draw(p, t, restoring || dropTarget || travel?.to, mode, moving || !!travel, spent)
   if (gliding) showTarget(targetPoint)
   if (dropTarget) tryLanding(status.pending)
   // Missing optional photo textures don't keep scripts from walking the loaded map.
@@ -837,7 +875,9 @@ function frame(t) {
     walkNotice ||
     (dropTarget && 'Finding a sidewalk…') ||
     routeError ||
-    (status.studiesMissing && !failed && 'Some building studies are unavailable. Reload to try again.') ||
+    (status.studiesMissing &&
+      !failed &&
+      'Some building studies are unavailable. Reload to try again.') ||
     (status.outside
       ? 'Outside local map coverage'
       : status.photos.failed && !status.failed
@@ -853,11 +893,22 @@ function frame(t) {
     if (!walking) showLabels(view.camera, p, selected, inspection.open ? null : selection.target, locked)
   }
   if (travel || moving) invalidate()
-  // After rain the picture comes in two parts, reflections first.
-  if (!status.finish) return hand.drawn(status)
+  // Arm the idle timer only once the city is on screen (both passes after rain).
+  function drawn() {
+    hand.drawn(status)
+    if (status.develop && !moving && hand.api.ready() && !requested) {
+      settling = setTimeout(() => {
+        if (requested) return
+        const step = status.develop(developing)
+        if (step) schedule.whenIdle(step)
+        else developing(null)
+      }, 250)
+    }
+  }
+  if (!status.finish) return drawn()
   return () => {
     status.finish()
-    hand.drawn(status)
+    drawn()
   }
 }
 setInterval(() => {

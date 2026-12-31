@@ -71,8 +71,8 @@ export function adaptiveResolution(invalidate) {
   return { sample, resetCadence }
 }
 
-export function renderSize(width, height, dpr, scale) {
-  const ratio = pixelRatio(width, height, dpr) * scale
+export function renderSize(width, height, dpr, scale, budget) {
+  const ratio = pixelRatio(width, height, dpr, budget) * scale
   return {
     width: Math.max(1, Math.floor(width * ratio)),
     height: Math.max(1, Math.floor(height * ratio)),

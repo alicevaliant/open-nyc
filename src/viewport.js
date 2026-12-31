@@ -15,6 +15,9 @@ import { buildPark, parkTrails } from './park.js'
 import { streetFronts } from './fronts.js'
 import { streets } from './streets.js'
 import { adaptiveResolution, renderSize } from './resolution.js'
+import { grades } from './grades.js'
+import { pixelRatio } from './budget.js'
+import { sizer } from './pace.js'
 import { rad } from './geo.js'
 import { reflections, wetScale } from './reflections.js'
 import { halos } from './halos.js'
@@ -30,6 +33,8 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
   const camera = new THREE.PerspectiveCamera(44, 1, options.near ?? 2, 10000)
   const imagery = aerial(invalidate, localOnly)
   const { sky, material, uniforms, lights, sun } = paint(imagery)
+  uniforms.treeDetail = { value: 1 }
+  uniforms.treeView = { value: camera.position }
   const mirror = reflections(renderer, scene)
   const landmarks = mesh(harbor(new Batch()), material)
   landmarks.geometry.computeBoundingBox()
@@ -129,7 +134,42 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     else delete material.defines[name]
     material.needsUpdate = true
   }
-  function draw(p, now, target, mode, moving) {
+  let grade = grades.standard,
+    room,
+    loading,
+    loadFailed = false
+  const ease = sizer()
+  let refine,
+    tries = 0
+  function setGrade(name) {
+    if (grades[name] === grade) return
+    grade = grades[name]
+    resizePending = true
+    resolution.resetCadence()
+    if (grade.still && !loading) {
+      loading = import('./develop.js')
+        .then(({ darkroom }) => {
+          room = darkroom({ renderer, scene, mirror, uniforms, map, street, lights })
+        })
+        .catch((error) => {
+          loadFailed = true
+          console.warn('Still rendering unavailable', error)
+        })
+        .finally(() => {
+          if (grade.still) invalidate()
+        })
+    }
+    invalidate()
+  }
+  let previousGrade = grade
+  function draw(p, now, target, mode, moving, spent) {
+    // Wait for the last fence before recycling targets, even on a grade change.
+    if (previousGrade !== grade || !illustrated) room?.release()
+    else room?.cancel()
+    previousGrade = grade
+    uniforms.treeDetail.value = grade.leaves
+    uniforms.mirrorFrom.value.set(0, 0)
+    if (spent && size) ease.learn(spent, size.width * size.height)
     // After rain is night with wet pavement. Only at street level: from the air it is night.
     const rain = mode === 'rain'
     if (rain) mode = 'night'
@@ -159,11 +199,23 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
       rotation.y !== -p.yaw ||
       rotation.z !== roll
     // Puddles only matter with your feet near them.
-    const puddles = rain && illustrated && p.y < 40
-    const nextScale = resolution.sample(now, moving, poseChanged) * (puddles ? wetScale : 1)
+    const puddles = rain && illustrated && p.y < 40 && grade.reflections
+    const wet = puddles ? wetScale : 1
+    const full =
+      innerWidth *
+      innerHeight *
+      (wet * pixelRatio(innerWidth, innerHeight, devicePixelRatio, grade.pixels)) ** 2
+    const resting = !moving && !poseChanged
+    const steady = resolution.sample(now, moving, poseChanged)
+    const eased = resting ? ease.rest(full) : Math.min(steady, ease.scale(full, 40))
+    const nextScale = eased * wet
+    clearTimeout(refine)
+    if (!resting) tries = 0
+    // Keep the sharp final frame even when a drag ends without another input event.
+    if (!moving && eased < 1 && tries++ < 6) refine = setTimeout(invalidate, resting ? 30 : 140)
     // The frame loop has retired the previous submission before calling draw.
     if (resizePending || nextScale !== scale) {
-      size = renderSize(innerWidth, innerHeight, devicePixelRatio, nextScale)
+      size = renderSize(innerWidth, innerHeight, devicePixelRatio, nextScale, grade.pixels)
       resizePending = false
       scale = nextScale
     }
@@ -171,8 +223,8 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     sky.position.copy(position)
     rotation.set(-p.pitch, -p.yaw, roll, 'YXZ')
     if (trees) updateStand(trees, p)
-    if (!rain) mirror.dispose(uniforms)
-    variant('WET', rain)
+    if (!puddles) mirror.dispose(uniforms)
+    variant('WET', rain && grade.reflections)
     variant('LIT', mode !== 'day')
     const photos = localOnly || !illustrated ? {} : imagery.update(p, camera, moving, !!target)
     const status = map.updateView(
@@ -236,6 +288,24 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     }
     return {
       ...status,
+      develop:
+        grade.still && illustrated && !sectionCamera && (room || loadFailed)
+          ? (report) =>
+              room?.develop(
+                grade.still,
+                {
+                  camera,
+                  p,
+                  status,
+                  detail,
+                  mode,
+                  ground: park?.ground,
+                  puddles,
+                  hidden: [street.paving, roofDetails],
+                },
+                report,
+              )
+          : null,
       finish,
       photos,
       pending: status.pending || (!park && loadingPark && !parkFailed && !!target?.streetView?.garden),
@@ -288,6 +358,8 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
   }
   return {
     draw,
+    setGrade,
+    print: () => (room?.show() ? canvas : null),
     setIllustrated(enabled) {
       illustrated = enabled
       map.setIllustrated(enabled)

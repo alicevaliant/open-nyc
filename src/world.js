@@ -237,6 +237,22 @@ export function stream(scene, material, onChange, localOnly = false) {
       for (const group of tiles.values()) for (const o of group) liftBuildings(o.geometry, ground)
       if (entries) select(selection, entries)
     },
+    // Photographs also need nearby districts behind the eye for shadows and reflections.
+    surround(frustum, camera, shadows) {
+      for (const objects of tiles.values())
+        for (const o of objects) {
+          const proxy = o.userData.shell
+          if (!proxy) continue
+          proxy.mesh.visible = o.visible
+          if (o.visible) {
+            o.userData.cull(frustum, shadows)
+            proxy.update(camera.position)
+            // Keep the parent of a visible stand even if no ground survives.
+            if (!proxy.mesh.geometry.drawRange.count && !proxy.mesh.children.length)
+              proxy.mesh.visible = false
+          }
+        }
+    },
     updateView(p, vertical, aspect, target, camera, canopy = true, mirrored = null) {
       wanted = visible(p, vertical, aspect)
       if (target) {
@@ -259,19 +275,7 @@ export function stream(scene, material, onChange, localOnly = false) {
           for (const o of objects) if (o.visible) o.userData.blockers?.(shadows, camera.position)
         shadows.merge()
       }
-      for (const objects of tiles.values())
-        for (const o of objects) {
-          const proxy = o.userData.shell
-          if (!proxy) continue
-          proxy.mesh.visible = o.visible
-          if (o.visible) {
-            o.userData.cull(frustum, shadows)
-            proxy.update(camera.position)
-            // Keep the parent of a visible stand even if no ground survives.
-            if (!proxy.mesh.geometry.drawRange.count && !proxy.mesh.children.length)
-              proxy.mesh.visible = false
-          }
-        }
+      this.surround(frustum, camera, shadows)
       const streets =
         p.y < 125
           ? wanted

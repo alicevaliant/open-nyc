@@ -101,13 +101,12 @@ function skeleton() {
 
 export const branches = skeleton()
 
-// Only repack when crossing a grid line. Query cells reaching the outer
+// Only repack on a grid crossing or quality change. Query cells reaching the outer
 // fade first, then retain any tree visible from anywhere in this cell.
 export const stemLimit = 175
-const cell = 32,
-  reach = Math.ceil(stemLimit / cell)
+const cell = 32
 const key = (x, z) => x * 65536 + z
-export function nearbyTrunks(mesh, leaves) {
+export function nearbyTrunks(mesh, leaves, treeDetail) {
   const colors = leaves.instanceColor.clone()
   leaves.instanceMatrix.setUsage(THREE.DynamicDrawUsage)
   leaves.instanceColor.setUsage(THREE.DynamicDrawUsage)
@@ -123,12 +122,17 @@ export function nearbyTrunks(mesh, leaves) {
     cells.get(k).push(i)
   }
   target.setUsage(THREE.DynamicDrawUsage)
-  let previous
+  let previous, previousDetail
   mesh.userData.near = (eye) => {
     const x = Math.floor(eye.x / cell),
       z = Math.floor(eye.z / cell)
-    if (previous === key(x, z)) return
+    const detail = treeDetail.value
+    if (previous === key(x, z) && previousDetail === detail) return
     previous = key(x, z)
+    previousDetail = detail
+    const stem2 = stemLimit * stemLimit * detail,
+      crown2 = crownLimit * crownLimit * detail,
+      reach = Math.ceil(Math.sqrt(stem2) / cell)
     const cx = (x + 0.5) * cell,
       cz = (z + 0.5) * cell
     let count = 0,
@@ -141,8 +145,8 @@ export function nearbyTrunks(mesh, leaves) {
           const dx = Math.max(0, Math.abs(all.array[k * 16 + 12] - cx) - cell / 2)
           const dz = Math.max(0, Math.abs(all.array[k * 16 + 14] - cz) - cell / 2)
           const d2 = dx * dx + dz * dz
-          if (d2 <= stemLimit * stemLimit) target.copyAt(count++, all, k)
-          if (d2 <= crownLimit * crownLimit) {
+          if (d2 <= stem2) target.copyAt(count++, all, k)
+          if (d2 <= crown2) {
             leaves.instanceMatrix.copyAt(close, all, k)
             leaves.instanceColor.copyAt(close++, colors, k)
           }

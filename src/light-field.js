@@ -6,12 +6,14 @@ import union from './union-fixtures.json' with { type: 'json' }
 // One metre per texel. Leave room for a 32 m street-layout change before
 // the fade at 94 m reaches the edge; keep texel centres locked to the city.
 const size = 256
-const globes = union.lamps.map(([lon, lat]) => project(lon, lat))
+// Centres of the luminous rings and projecting lenses in park-fixtures.js.
+const globeHeight = 3.9
+const globes = union.lamps.map(([lon, lat, y]) => ({ ...project(lon, lat), y: y + globeHeight }))
 const lanterns = central.lamps.map(([lon, lat, angle, mast]) => {
   const { x, z } = project(lon, lat)
   // A mast projects its head over the path along local +v (park-fixtures).
   const arm = mast ? 1.45 : 0
-  return { x: x - arm * Math.sin(angle * rad), z: z + arm * Math.cos(angle * rad), mast }
+  return { x: x - arm * Math.sin(angle * rad), z: z + arm * Math.cos(angle * rad), mast, baseX: x, baseZ: z }
 })
 
 export function lightField() {
@@ -162,5 +164,18 @@ export function lightField() {
       for (const { x, z, mast } of lanterns) pool(x, z, mast ? 14 : 10, 154, 107, 52, ground(x, z))
     streetMap.value.needsUpdate = true
   }
-  return { uniforms: { streetMap, streetOrigin: { value: origin } }, update, addGarden }
+  // Positions of nearby light sources for stills, independent of the live spill texture.
+  function heads({ x, z }, reach, ground) {
+    const near = (o) => Math.hypot(o.x - x, o.z - z) < reach
+    const found = [...gardens.filter(near), ...globes.filter(near)]
+    if (ground) {
+      for (const o of lanterns) {
+        if (!near(o)) continue
+        const y = ground(o.baseX, o.baseZ) + (o.mast ? 6.36 : globeHeight)
+        found.push({ x: o.x, y, z: o.z })
+      }
+    }
+    return found
+  }
+  return { uniforms: { streetMap, streetOrigin: { value: origin } }, update, addGarden, heads }
 }

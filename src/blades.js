@@ -1,5 +1,6 @@
 import * as T from 'three'
 import { clamp } from './geo.js'
+import { plate } from './plate.js'
 import { signalName } from './wayfinding.js'
 
 const suffix = {
@@ -106,16 +107,28 @@ export function streetBlades(root, uniforms) {
       night: uniforms?.night ?? { value: 0 },
     },
     vertexShader: `varying vec2 st;
+    varying vec3 view;
     void main(){
       st=uv;
-      vec3 eye=mat3(viewMatrix)*(position-cameraPosition);
+      view=position-cameraPosition;
+      vec3 eye=mat3(viewMatrix)*view;
       gl_Position=projectionMatrix*vec4(eye,1.);
     }`,
     fragmentShader: `uniform sampler2D atlas;
     uniform float dusk,night;
     varying vec2 st;
+    varying vec3 view;
+    ${plate}
     void main(){
+      #ifdef DEPTH
+        gl_FragColor=vec4(1.);
+        return;
+      #endif
       vec3 col=texture2D(atlas,st).rgb;
+      #ifdef PLATE
+        plate(col,.5,normalize(cross(dFdx(view),dFdy(view))),3.,vec3(0.),view);
+        return;
+      #endif
       vec3 evening=col*vec3(1.,.90,.78);
       vec3 dark=col*vec3(.60,.72,.77)+vec3(.015,.025,.05);
       gl_FragColor=vec4(mix(mix(col,evening,dusk),dark,night),1.);

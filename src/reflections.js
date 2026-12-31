@@ -46,9 +46,9 @@ export function reflections(renderer, scene) {
     eye.projectionMatrixInverse.copy(eye.projectionMatrix).invert()
   }
   // Culling needs the plain mirrored view, so aim() comes first and draw() last.
-  function draw(uniforms, hidden, { width, height }) {
-    const w = Math.max(1, Math.round(width * share)),
-      h = Math.max(1, Math.round(height * share))
+  function draw(uniforms, hidden, { width, height }, scale = share) {
+    const w = Math.max(1, Math.round(width * scale)),
+      h = Math.max(1, Math.round(height * scale))
     if (!target) {
       target = new WebGLRenderTarget(w, h, { minFilter: LinearMipmapLinearFilter, magFilter: LinearFilter, generateMipmaps: true })
       // The painted signs encode for the screen. Without this flag three.js hands

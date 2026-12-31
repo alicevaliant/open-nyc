@@ -81,6 +81,7 @@
       <div id="destinations"></div>
     </section>
     <div id="tools">
+      <button class="panel" id="picture" hidden><i data-icon="camera"></i><span></span></button>
       <button
         class="panel"
         id="controls"
@@ -91,7 +92,7 @@
       >
         <i data-icon="sliders"></i><span class="phone-only">Tools</span>
       </button>
-      <button class="panel" id="light" data-menu="lighting" aria-label="Map style and time of day">
+      <button class="panel" id="light" data-menu="lighting" aria-label="Map style, time of day and quality">
         <i data-icon="day"></i><span>Day</span><i data-icon="down"></i>
       </button>
       <button
@@ -120,6 +121,16 @@
       <button data-mode="sunset"><i data-icon="sunset"></i>Sunset</button>
       <button data-mode="night"><i data-icon="night"></i>Night</button>
       <button data-mode="rain"><i data-icon="rain"></i>After rain</button>
+      <div id="grade-title">Quality</div>
+      <div id="grades" class="panel" role="group" aria-label="Quality">
+        <button data-grade="low" aria-pressed="false" title="Fewer pixels and leaves">Low</button>
+        <button data-grade="standard" aria-pressed="true">Standard</button>
+        <button data-grade="high" aria-pressed="false" title="Sharpens when you stand still">High</button>
+        <button data-grade="photoreal" aria-pressed="false" title="Lights the scene when you stand still">
+          Photoreal
+        </button>
+      </div>
+      <p id="grade-note">High and Photoreal refine the Illustrated view when you stop. Move to cancel.</p>
     </section>
     <div id="explore">
       <button class="panel" id="walk" title="Walk nearby (G)" aria-pressed="false">

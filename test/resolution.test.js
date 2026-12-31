@@ -120,3 +120,10 @@ test('drawing-buffer dimensions retain the DPR, pixel, and side caps', () => {
     }
   }
 })
+
+test('a grade can tighten the ordinary pixel budget before motion scaling, never raise it', () => {
+  const low = 360000
+  assert.deepEqual(renderSize(1200, 1200, 2, 1, low), { width: 600, height: 600 })
+  assert.deepEqual(renderSize(1200, 1200, 2, 0.75, low), { width: 450, height: 450 })
+  assert.deepEqual(renderSize(3840, 2160, 2, 1, 2 * pixelBudget), renderSize(3840, 2160, 2, 1))
+})

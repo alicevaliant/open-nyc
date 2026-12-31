@@ -22,8 +22,9 @@ if(mirrorSize.x>0. && d<190. && world.y> -1.08 && world.y< -.6 && info.z<7.2){
     float graze=(1.-down)*(1.-down)*(1.-down);
     float grain=noise(world.xz*vec2(19.,21.))*.6+noise(world.xz*53.)*.4-.5;
     float fine=1.-smoothstep(.02,.10,px);
-    vec2 at=gl_FragCoord.xy*mirrorSize;
-    // Two taps half a texel apart: the mirror is half size, and its edges would show steps.
+    // Tiled stills and live frames share a single full-view mirror.
+    vec2 at=(gl_FragCoord.xy+mirrorFrom)*mirrorSize;
+    // Two taps soften steps at reduced mirror resolution.
     vec2 sway=at+vec2(.0016,.0035)*(noise(world.xz*2.3)-.5)*fine;
     vec3 sharp=.5*(textureLod(mirrorMap,sway+vec2(.5,1.)*mirrorSize,0.).rgb+textureLod(mirrorMap,sway-vec2(.5,1.)*mirrorSize,0.).rgb);
     vec3 streak=vec3(0.);

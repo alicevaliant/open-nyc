@@ -1,4 +1,5 @@
 import { tide } from './tide.js'
+import { plate, relief } from './plate.js'
 import { shopDepth } from './shop-depth.js'
 import { farLights } from './far-lights.js'
 import { wetness } from './wet.js'
@@ -46,6 +47,8 @@ export function paint(imagery) {
     wet: { value: 0 },
     mirrorMap: { value: null },
     mirrorSize: { value: new THREE.Vector2() },
+    mirrorFrom: { value: new THREE.Vector2() },
+    toSun: { value: new THREE.Vector3(0, 1, 0) },
     time: { value: 0 },
     highlight: { value: 0 },
     cutaway: { value: 0 },
@@ -66,7 +69,18 @@ export function paint(imagery) {
       gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
       gl_Position.z=gl_Position.w;
     }`,
-    fragmentShader: air + skyColor + `void main(){gl_FragColor=vec4(skyColor(normalize(world)),1.);}`,
+    fragmentShader:
+      air +
+      plate +
+      skyColor +
+      `void main(){
+      #ifdef PLATE
+        plate(vec3(0.),0.,vec3(0.),0.,vec3(0.),vec3(0.));
+        platePlace=vec4(normalize(world),0.); // no distance: nothing there
+        return;
+      #endif
+      gl_FragColor=vec4(skyColor(normalize(world)),1.);
+    }`,
   })
   const sky = new THREE.Mesh(new THREE.SphereGeometry(8000, 32, 16), skyMaterial)
   // Same opaque pass, but reject fragments already covered by city depth.
@@ -102,7 +116,7 @@ export function paint(imagery) {
     uniform float time, highlight, story, cutaway;
     #ifdef WET
       uniform sampler2D mirrorMap;
-      uniform vec2 mirrorSize;
+      uniform vec2 mirrorSize,mirrorFrom;
     #endif
     varying float selected;
     uniform bool geometryView;
@@ -114,6 +128,7 @@ export function paint(imagery) {
     uniform vec2 streetOrigin;
     varying vec3 info,color,view;
     varying vec4 facade;
+    ${plate}
     ${grass}
     ${towerFinish}
     ${roofFinish}
@@ -121,6 +136,7 @@ export function paint(imagery) {
     ${shopDepth}
     ${farLights}
     ${tide}
+    ${relief}
     void main(){
       float d=length(view);
       // Derivatives must execute across the entire fragment quad, before
@@ -138,6 +154,10 @@ export function paint(imagery) {
       #ifdef PARK_RELIEF
         land=textureGrad(parkMap,info.xy,parkDx,parkDy);
         if(land.a<.14)discard;
+      #endif
+      #ifdef DEPTH
+        gl_FragColor=vec4(1.);
+        return;
       #endif
       // Inspect the same meshes, including walkable bridges and stairs.
       // Flat faces come from screen derivatives, not decorative wall normals.
@@ -158,6 +178,11 @@ export function paint(imagery) {
       vec3 col=color;
       float light=info.y;
       float ledge=0.;
+      #ifdef PLATE
+        vec3 turned=cross(dx,dy);turned/=max(length(turned),1.e-10);
+        vec3 own=vec3(0.);
+        float mirror=0.,kind=0.,sunny=1.,reach=max(length(dx),length(dy));
+      #endif
       vec4 photo=vec4(0.);
       ${pathFinish} else if(info.z< -6.5){
         // Local across/along coordinates for the timber deck.
@@ -177,6 +202,11 @@ export function paint(imagery) {
       if(info.z>9.125){
         bool lit=info.z<9.32;
         col=color*(lit?1.+night*.13:1.-night*.72);
+        #ifdef PLATE
+          mirror=1.;
+          col=color*.42;
+          if(lit)own=color*color*(night*.9+dusk*.3);
+        #else
         if(d<54.){
           vec3 normal=cross(dx,dy);
           normal/=max(.0000000001,length(normal));
@@ -186,6 +216,7 @@ export function paint(imagery) {
           float fresnel=.16+.52*pow(1.-min(1.,facing),3.);
           col=mix(col,reflected,fresnel*(1.-smoothstep(22.,54.,d)));
         }
+        #endif
       }else if(info.z>9.03){
         // Video walls (9.0625). Resolve the panel joints and the finer LED
         // lattice separately; at a distance only the emitted colour remains.
@@ -199,11 +230,35 @@ export function paint(imagery) {
         float rows=cos(info.y*15.708)*(1.-smoothstep(.075,.2,footprint.y));
         float gain=1.04+.10*night-.52*max(joints.x,joints.y)-.11*leds.x-.17*leds.y-.075*rows;
         col=color*gain;
+        #ifdef PLATE
+          own=col*col*mix(.8,1.5,night);
+          col=vec3(.12);
+          mirror=.4;
+        #endif
       }else if(abs(info.z-8.75)<.01){
         // Architectural uplights: neutral recess by day, coloured wash at night.
+        #ifdef PLATE
+          col=vec3(.74,.71,.65)*light;
+          own=color*color*(1.14*night+.82*dusk);
+        #else
         col=palette(vec3(.74,.71,.65)*light,color*.82,color*1.14);
-      }else if(info.z>8.5) col=color*(1.+.25*night);
+        #endif
+      }else if(info.z>8.5){
+        col=color*(1.+.25*night);
+        #ifdef PLATE
+          own=color*color*(night+.5*dusk);
+        #endif
+      }
+      #ifdef PLATE
+      else if(openWater){
+        col=vec3(.09,.20,.20);
+        mirror=1.;
+        kind=2.;
+        turned=ripples(world.xz,reach);
+      }
+      #else
       else if(openWater) col=water(view/max(d,.001),dx,dy);
+      #endif
       else {
         if(info.z>7.5 || park){
           float swath=noise(world.xz*(park?.071:.061))-.5;
@@ -211,7 +266,14 @@ export function paint(imagery) {
           float grain=.13*swath+.055*patchy+.0025;
           if(parkWater){
             light=1.;
+            #ifdef PLATE
+              col=land.rgb*vec3(.34,.42,.36);
+              mirror=1.;
+              kind=2.;
+              turned=ripples(world.xz*1.7,reach);
+            #else
             col=mix(land.rgb,water(view/max(d,.001),dx,dy),.35)+grain*.34;
+            #endif
           }else{
             vec2 span=abs(dx.xz)+abs(dy.xz);
             float px=max(span.x,span.y);
@@ -287,20 +349,36 @@ export function paint(imagery) {
           // Filter the same pane area at every scale. Lose verticals first at
           // oblique angles; retain floor bands until they too are unresolved.
           vec2 cell=fract(grid),delta=abs(cell-.5);
+          #ifdef PLATE
+            float cheek=0.;
+            if(role!=1. && !glass && grid.y>0. && !(role>=3. && grid.y<1.) && max(aa.x,aa.y)<.13){
+              cheek=recess(view/max(d,.001),dx,dy,parkDx,parkDy,vec2(role>0.?0.:spacing.x,floorHeight),extent,cell,turned,sunny);
+              delta=abs(cell-.5);
+            }
+          #endif
           vec2 mask=d<3000. ? paneCoverage(delta,extent,aa,d) : 2.*extent;
           // Exposed yard walls have windows down to the garden level.
           // The tile fitter still marks shared party walls blind (role 1).
           float panes=role==1. || grid.y<0. ? 0. : mask.x*mask.y;
           vec3 ray=view/max(d,.001);
+          #ifdef PLATE
+            // The still reflects the street itself, not a painted sky.
+            panes*=1.-cheek;
+            if(glass)col=mix(color,vec3(.25,.30,.33),.55)*(.55+.25*style);
+            vec3 windowColor=vec3(.20,.20,.205);
+            mirror=panes;
+            if(mirror>0.)turned=askew(turned,grid,1.-smoothstep(.05,.4,max(aa.x,aa.y)));
+          #else
           vec3 windowColor=vec3(.18,.21,.245)+.045*smoothstep(12.,180.,world.y);
           if(glass){
             windowColor=curtainSky(ray,cross(dx,dy),style);
             // Opaque spandrel glass is less reflective than the vision panels.
             col=mix(col,windowColor,.35)*(.73+.22*style);
-            lampTint=mix(lampTint,vec3(.72,.84,1.),style);
           }else{
             windowColor+=vec3(.05,.09,.135)*smoothstep(-.08,.55,ray.y);
           }
+          #endif
+          if(glass)lampTint=mix(lampTint,vec3(.72,.84,1.),style);
           float occupancy=.18+.2*style;
           glow=occupancy*panes;
           float lit=.5;
@@ -335,6 +413,9 @@ export function paint(imagery) {
             if(d<135.){
               float shade=step(.58,lit)*smoothstep(.72-.5*(lit-.58),.74-.5*(lit-.58),cell.y);
               windowColor+=vec3(.21,.19,.152)*shade*rooms*(1.-smoothstep(60.,135.,d));
+              #ifdef PLATE
+                windowColor=mix(windowColor,vec3(.70,.67,.60),.75*shade*rooms*(1.-smoothstep(60.,135.,d)));
+              #endif
             }
           }
           #ifdef LIT
@@ -373,6 +454,9 @@ export function paint(imagery) {
                 float sill=strip(cell.y-.5+extent.y+.014,.023,aa.y)*step(delta.x,extent.x+.045);
                 float head=strip(cell.y-.5-extent.y,.035,aa.y)*step(delta.x,extent.x+.025);
                 home*=1.-.82*closeup*max(jamb,sash);
+                #ifdef PLATE
+                  mirror*=1.-closeup*max(jamb,sash);
+                #endif
                 col+=closeup*((jamb*.14+sash*.18)*panes+.16*sill-.105*reveal-.12*head);
                 col*=1.-.28*smoothstep(.54,.83,cell.y)*panes*closeup;
               }
@@ -418,9 +502,14 @@ export function paint(imagery) {
                 seed,entry,max(length(dx),length(dy)));
               // Legible straight on. Along the street the far side takes over the
               // glass while the display stays where it is.
+              #ifdef PLATE
+              float fresnel=0.;
+              vec3 mirrored=vec3(0.);
+              #else
               float fresnel=.06+.78*pow(1.-facing,4.);
               // Head on the far side is too faint to make out. Don't work it out.
               vec3 mirrored=fresnel>.085?acrossStreet(ray,normal,facing,100.+info.x/(abs(rate)<.05?.35:rate)):palette(vec3(.52,.55,.56),vec3(.62,.47,.40),vec3(.20,.22,.27));
+              #endif
               pane=mix(inside*.42,mirrored,fresnel);
               if(entry)pane=mix(pane,vec3(.45,.43,.39),step(h,.23));
               float open=entry||lobby?1.:step(.26,seed);
@@ -454,6 +543,13 @@ export function paint(imagery) {
               ground*=1.-.29*smoothstep(.49,.89,grid.y);
               if(h>lintel)ground=mix(vec3(.09,.15,.17),color*.63,step(.972,grid.y));
             }
+            #ifdef PLATE
+              float shown=bay*stile*transom;
+              if(lobby)shown*=door;
+              else if(row)shown*=door*step(.86,h);
+              else shown*=1.-step(.44,delta.x)*(1.-step(abs(u),.38));
+              if(!(lobby && abs(u)>.38) && !(row && abs(u)>.32))mirror=mix(shown,mirror,retreat);
+            #endif
             col=mix(ground,col,retreat);
             // Beside a lobby or a rowhouse door the wall keeps its ordinary windows.
             if(!(lobby && abs(u)>.38) && !(row && abs(u)>.32)){indoors*=retreat;gleam*=retreat;afar*=retreat;}
@@ -461,6 +557,20 @@ export function paint(imagery) {
             else if(row && abs(u)<.32)glow=mix(bay*stile*transom*(.16+.24*lit),glow,retreat);
           }
         }
+        #ifdef PLATE
+          // Store emission separately. The still pass supplies the incident light.
+          own+=shopGlow*shopGlow*mix(.16,.62,max(night,.5*dusk));
+          vec3 homes=mix(glow*lampTint,home,indoors)+afar;
+          own+=homes*homes*(night*.55+dusk*.2);
+          #ifdef USE_INSTANCING
+            // Car glass, and lacquer on most of what stands in the street.
+            if(distance(color,vec3(.337,.455,.541))<.02){mirror=1.;col=vec3(.16,.17,.175);}
+            else{mirror=.7*step(.3,max(color.r,max(color.g,color.b)));kind=3.;}
+            own+=color*color*light*smoothstep(1.19,1.34,light)*mix(.7,1.,night);
+          #endif
+          col*=1.+worn(world,turned,reach)*(1.-mirror);
+          if(info.z<-1.5 && info.z>-3.5)col*=vec3(.87,.865,.855); // paving slabs, years on
+        #else
         // Broad, broken shadow of the Jamaica Line. No shadow-map pass.
         if(world.y<6. && abs(world.x-6446.)<365. && d<220.){
           vec2 el=mat2(.8,-.6,.6,.8)*(world.xz-vec2(6445.79,2376.28));
@@ -510,7 +620,21 @@ export function paint(imagery) {
           float pool=(1.-smoothstep(1.4,7.6,h))*(1.-smoothstep(64.,94.,d));
           col+=spill.rgb*(.16+.75*shaded)*pool*(night+.22*dusk);
         }
+        #endif
       }
+      #ifdef PLATE
+        #ifdef SOAKED
+        if(turned.y>.9 && world.y> -1.08 && world.y< -.6 && info.z<7.2 && mirror<.01){
+          float pool=puddle(world.xz,reach,info.z< -3.5,info.z< -3.5 && info.z> -4.5);
+          mirror=1.;
+          kind=4.;
+          col*=mix(.62,.40,pool);
+          sunny=mix(.13+.05*noise(world.xz*23.),.004,pool); // there is no sun: this is how rough it is
+        }
+        #endif
+        plate(col,mirror,turned,kind,own,view);
+        plateOwn.a=sunny;
+      #else
       // The spans and hulls cast into the same local sun map as the quays.
       if(openWater && sunStrength>0. && d<245. && cutaway<.5){
         col*=1.-.37*shade(world)*sunStrength*(1.-smoothstep(165.,245.,d));
@@ -519,6 +643,7 @@ export function paint(imagery) {
       if(cutaway>.5)col=vec3(.035,.083,.14)+vec3(.21,.32,.41)*dot(col,vec3(.25,.6,.15));
       ${wetness}
       gl_FragColor=vec4(col,1.);
+      #endif
     }`,
   })
   return { sky, material, uniforms, lights, sun }

@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import { air } from './paint.js'
 import { sunlight } from './sun.js'
+import { plate } from './plate.js'
 
 // Each bough has a solid, irregular center and leaf sprays pointing out in
 // space, not toward the eye. Rotations follow the same three forks as the
@@ -85,6 +86,19 @@ function foliage() {
   return geometry
 }
 const template = foliage()
+// Detail budgets the *area* that gets solid trees. Match the radius used by
+// nearbyTrunks, even while a shadow map views this stand from a distant light.
+export const treeDistance = `
+uniform float treeDetail;
+uniform vec3 treeView;
+float treeDistance(vec3 at){
+  #ifdef DEPTH
+    return distance(treeView,at)*inversesqrt(treeDetail);
+  #else
+    return distance(cameraPosition,at)*inversesqrt(treeDetail);
+  #endif
+}
+`
 export const crownLimit = 108
 export function crowns(count, uniforms) {
   const material = new THREE.ShaderMaterial({
@@ -92,7 +106,11 @@ export function crowns(count, uniforms) {
     side: THREE.DoubleSide,
     vertexShader:
       sunlight +
+      treeDistance +
       `
+ #ifdef PLATE
+ varying vec3 facing;
+ #endif
  varying vec3 world, tint, local;
  varying vec2 sheet;
  varying float light, sunlit;
@@ -105,22 +123,32 @@ export function crowns(count, uniforms) {
   p.xz+=vec2(.17,-.24)*(seed-.5)*max(0.,p.y-.04);
   // Compress the skirt above eye level for short street trees.
   p.y=max(p.y,mix(min(.63,2.48/h),1.04,clamp((p.y-.225)/.83,0.,1.)));
-  float size=1.-smoothstep(74.,${crownLimit}.,distance(cameraPosition,root));
+  float size=1.-smoothstep(74.,${crownLimit}.,treeDistance(root));
   p=mix(vec3(0.,.65,0.),p,size);
   local=mat3(instanceMatrix)*p;
   world=root+local;
   vec3 n=normalize(mat3(instanceMatrix)*normal);
-  vec3 sun=normalize(vec3(-sunRay.x,1.,-sunRay.y));
-  float occluded=sunStrength>0.?sunStrength*shade(world):0.;
-  sunlit=max(dot(n,sun),0.)*(1.-occluded);
-  light=.46+.42*p.y+.14*n.y+.38*sunlit-.23*occluded;
+  #ifdef PLATE
+    facing=n;
+    light=1.;
+    sunlit=0.;
+  #else
+    vec3 sun=normalize(vec3(-sunRay.x,1.,-sunRay.y));
+    float occluded=sunStrength>0.?sunStrength*shade(world):0.;
+    sunlit=max(dot(n,sun),0.)*(1.-occluded);
+    light=.46+.42*p.y+.14*n.y+.38*sunlit-.23*occluded;
+  #endif
   tint=instanceColor;
   sheet=uv;
   gl_Position=projectionMatrix*vec4(mat3(viewMatrix)*(world-cameraPosition),1.);
  }`,
     fragmentShader:
       air +
+      plate +
       `
+ #ifdef PLATE
+ varying vec3 facing;
+ #endif
  uniform sampler2D leaf;
  uniform float cutaway;
  varying vec3 tint, local;
@@ -129,14 +157,21 @@ export function crowns(count, uniforms) {
  void main(){
    vec4 sampleLeaf=texture2D(leaf,sheet);
    vec2 patchPos=local.xz+vec2(.61,-.83)*local.y;
+   float pixel=fwidth(patchPos.x)+fwidth(patchPos.y);
+   if(sheet.x>=0. && sampleLeaf.a<.42)discard;
+   #ifdef DEPTH
+     gl_FragColor=vec4(1.);
+     return;
+   #endif
    float grain=noise(patchPos*4.3)-.5;
    float veins=noise((local.xy+vec2(-.76,.85)*local.z)*17.)-.5;
-   float pixel=fwidth(patchPos.x)+fwidth(patchPos.y);
    float value=light+.28*grain+.38*veins*(1.-smoothstep(.03,.16,pixel));
-   if(sheet.x>=0.){
-     if(sampleLeaf.a<.42)discard;
-     value*=.73+.49*sampleLeaf.r/sampleLeaf.a;
-   }else value*=.84;
+   if(sheet.x>=0.)value*=.73+.49*sampleLeaf.r/sampleLeaf.a;
+   else value*=.84;
+   #ifdef PLATE
+     plate(tint*value,0.,normalize(facing),1.,vec3(0.),world-cameraPosition);
+     return;
+   #endif
    vec3 col=tint*value+vec3(.105,.074,.008)*sunlit*sunlit+vec3(.008,.012,.026);
    col=palette(col,col*vec3(1.14,.84,.6)+vec3(.05,.015,.06),col*vec3(.12,.19,.29)+vec3(.012,.018,.048));
    if(cutaway>.5)col=vec3(.03,.07,.12)+vec3(.12,.23,.3)*col.g;

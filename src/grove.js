@@ -1,5 +1,6 @@
 import * as THREE from 'three'
-import { crowns } from './crown.js'
+import { crowns, treeDistance } from './crown.js'
+import { plate } from './plate.js'
 import { air } from './paint.js'
 import { sunlight } from './sun.js'
 import { branches, nearbyTrunks, stemLimit } from './branches.js'
@@ -7,14 +8,16 @@ import { branches, nearbyTrunks, stemLimit } from './branches.js'
 function bark(uniforms) {
   return new THREE.ShaderMaterial({
     uniforms,
-    vertexShader: `
+    vertexShader:
+      treeDistance +
+      `
   attribute vec3 anchor;
   varying vec3 world, facing;
   varying vec2 grain;
   varying float tone;
   void main(){
     vec3 base=instanceMatrix[3].xyz;
-    float d=distance(cameraPosition,base);
+    float d=treeDistance(base);
     float h=instanceMatrix[1].y;
     // Fold the forks back into their crotches as they go subpixel, before
     // tapering the distant stem away inside the cell selection radius.
@@ -38,6 +41,7 @@ function bark(uniforms) {
   }`,
     fragmentShader:
       air +
+      plate +
       sunlight +
       `
   uniform float cutaway;
@@ -47,8 +51,10 @@ function bark(uniforms) {
   varying vec2 grain;
   varying float tone;
   void main(){
-    vec3 sun=normalize(vec3(-sunRay.x,1.,-sunRay.y));
-    float direct=max(dot(normalize(facing),sun),0.);
+    #ifdef DEPTH
+      gl_FragColor=vec4(1.);
+      return;
+    #endif
     float d=distance(cameraPosition,world);
     float relief=1.-smoothstep(.24,1.2,fwidth(grain.x));
     vec3 col=mix(vec3(.274,.234,.20),vec3(.46,.398,.315),tone);
@@ -64,6 +70,12 @@ function bark(uniforms) {
       float mottling=smoothstep(.48,.63,noise(grain*vec2(.24,.36)));
       col*=1.+relief*(1.-smoothstep(16.,42.,d))*(mark+.23*tone*mottling);
     }
+    #ifdef PLATE
+      plate(col,0.,normalize(facing),0.,vec3(0.),world-cameraPosition);
+      return;
+    #endif
+    vec3 sun=normalize(vec3(-sunRay.x,1.,-sunRay.y));
+    float direct=max(dot(normalize(facing),sun),0.);
     if(sunStrength>0. && d<155.)direct*=1.-sunStrength*shade(world)*(1.-smoothstep(90.,155.,d));
     col*=.73+.71*direct;
     col=palette(col,col*vec3(1.16,.86,.7)+vec3(.04,.02,.055),col*vec3(.18,.23,.36)+vec3(.012,.017,.04));
@@ -84,13 +96,21 @@ function bark(uniforms) {
 // reducing the instance count, without a new buffer or draw call.
 export function grove(trees, leaf, uniforms) {
   const { night, dusk, wet = { value: 0 }, cutaway = { value: 0 }, sunRay, sunMap, sunOrigin, sunStrength } = uniforms
+  const { treeDetail = { value: 1 }, treeView, streetMap, streetOrigin } = uniforms
   const group = new THREE.Group()
   leaf.premultiplyAlpha = true
   const leaves = new THREE.ShaderMaterial({
-    uniforms: { leaf: { value: leaf }, night, dusk, wet, cutaway, sunRay, sunMap, sunOrigin, sunStrength },
+    uniforms: {
+      leaf: { value: leaf }, night, dusk, wet, cutaway, sunRay, sunMap, sunOrigin, sunStrength,
+      treeDetail, treeView, streetMap, streetOrigin,
+    },
     vertexShader:
       sunlight +
+      treeDistance +
       `
+  #ifdef PLATE
+  varying vec3 view;
+  #endif
   varying vec3 tint,sun,up;
   varying vec2 disc,sprig,blade,seedOffset;
   varying float detail,shadeAmount;
@@ -98,9 +118,13 @@ export function grove(trees, leaf, uniforms) {
     vec3 center=instanceMatrix[3].xyz;
     vec2 span=vec2(instanceMatrix[0].x,instanceMatrix[1].y);
     // The solid tree fades into the shared far crown, clump by clump.
-    vec2 local=span*position.xy*smoothstep(55.,88.,distance(cameraPosition,center));
+    float range=treeDistance(center);
+    vec2 local=span*position.xy*smoothstep(55.,88.,range);
     vec3 eye=mat3(viewMatrix)*(center-cameraPosition);
     gl_Position=projectionMatrix*vec4(eye+vec3(local,0.),1.);
+    #ifdef PLATE
+      view=(center-cameraPosition)+vec3(local,0.)*mat3(viewMatrix);
+    #endif
     sun=mat3(viewMatrix)*normalize(vec3(-sunRay.x,1.,-sunRay.y));
     up=viewMatrix[1].xyz;
     tint=instanceColor;
@@ -112,17 +136,21 @@ export function grove(trees, leaf, uniforms) {
     disc=2.*position.xy;
     sprig=turn*disc;
     blade=turn*local*5.;
-    float d=length(eye);
-    detail=1.-smoothstep(135.,315.,d);
+    detail=1.-smoothstep(135.,315.,range);
     // Sample the shared street shadow at the four corners, not per leaf.
     seedOffset=fract(center.xz*.371)*29.;
+    float d=length(eye);
     shadeAmount=0.;
     if(sunStrength>0. && d<155.)
       shadeAmount=sunStrength*shade(center+vec3(local,0.)*mat3(viewMatrix))*(1.-smoothstep(95.,155.,d));
   }`,
     fragmentShader:
       air +
+      plate +
       `
+  #ifdef PLATE
+  varying vec3 view;
+  #endif
   uniform sampler2D leaf;
   uniform float cutaway;
   varying vec3 tint,sun,up;
@@ -148,10 +176,18 @@ export function grove(trees, leaf, uniforms) {
     vec2 slope=vec2(dFdx(tuft),dFdy(tuft))/max(fwidth(disc),vec2(.00001));
     float pixel=fwidth(blade.x);
     if(sampleLeaf.a<.42 || r2>1.)discard;
+    #ifdef DEPTH
+      gl_FragColor=vec4(1.);
+      return;
+    #endif
     vec3 n=normalize(vec3(disc-.115*slope,sqrt(max(.08,1.-r2))));
-    float direct=max(0.,dot(n,sun))*(1.-shadeAmount);
     float vein=sampleLeaf.r/sampleLeaf.a;
     if(pixel<.31)vein+=leaflets(blade)*(1.-smoothstep(.09,.31,pixel));
+    #ifdef PLATE
+      plate(tint*(.38+.72*vein+.25*tuft),0.,n*mat3(viewMatrix),1.,vec3(0.),view);
+      return;
+    #endif
+    float direct=max(0.,dot(n,sun))*(1.-shadeAmount);
     float rim=r2*max(0.,-sun.z)*(1.-shadeAmount);
     float light=.38+(.72+.22*dot(n,up)+.51*direct)*vein+.25*tuft-.12*shadeAmount;
     vec3 col=tint*light+vec3(.154,.118,.026)*(direct*direct+1.32*rim)*vein;
@@ -163,7 +199,7 @@ export function grove(trees, leaf, uniforms) {
   })
   const palette = [0x62853f, 0x527844, 0x779045, 0x5d803e, 0x758e4c, 0x4d703d, 0x84984c, 0x447447]
   const crown = new THREE.InstancedMesh(new THREE.PlaneGeometry(), leaves, trees.length * 4)
-  const trunks = new THREE.InstancedMesh(branches.clone(), bark(uniforms), trees.length)
+  const trunks = new THREE.InstancedMesh(branches.clone(), bark(leaves.uniforms), trees.length)
   const foliage = crowns(trees.length, leaves.uniforms)
   const matrix = new THREE.Matrix4(),
     scale = new THREE.Vector3(),
@@ -208,7 +244,18 @@ export function grove(trees, leaf, uniforms) {
     }
   }
   if (trees.length) {
-    nearbyTrunks(trunks, foliage)
+    // Park sectors and street tiles choose one, two or four complete layers.
+    // Thin only this draw, not their distance budget or the full stand bounds.
+    const layerSize = trees.length
+    let requested
+    crown.onBeforeRender = () => {
+      requested = crown.count
+      if (treeDetail.value < 1 && requested > layerSize) crown.count = requested / 2
+    }
+    crown.onAfterRender = () => {
+      crown.count = requested
+    }
+    nearbyTrunks(trunks, foliage, treeDetail)
     // Like the bark, a moving subset must keep the full stand bounds.
     foliage.computeBoundingSphere()
     trunks.add(foliage)
