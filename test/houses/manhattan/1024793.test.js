@@ -43,6 +43,39 @@ test('Broadway and West 49th: seven levels of pairs with deeper central three', 
   assert.equal(glassCorners.length, 4 * 2 * (9 + 7) * 7)
 })
 
+test('The Broadway lip stops at both round-headed openings', () => {
+  for (const x of [15.07, 22.95]) {
+    // The course once crossed both openings at y = 40.45–40.60.
+    for (const y of [39.69, 40.55, 40.97]) near(front(x, y).depth, 0.19)
+    for (const sign of [-1, 1]) {
+      near(front(x + sign * 0.67, 40.55).depth, -0.21)
+      // A diagonal across the mouth should meet a jamb behind the wall.
+      near(probe([x + sign * 0.3, 40.2, -0.25], [sign, 0, 1]).depth, 0.04)
+      near(front(x + sign * 0.33, 41.51).depth, 0.24)
+      near(front(x + sign * 0.5, 41.51).depth, 0)
+    }
+    near(front(x, 41.75).depth, 0)
+  }
+})
+
+test('Upper relief returns to the masonry on Broadway and West 49th', () => {
+  const up = (x, y, z) => probe([x, y, z], [0, 1, 0]).height
+  near(up(2.09, 13.99, 0.21), 15)
+  near(up(2.09, 17.2, -0.02), 17.47)
+  near(up(2.85, 38.25, -0.03), 38.5)
+  const side = inwardPoints(position, [spec.ring.at(-1), spec.ring[0]])
+  const sideProbe = meshProbe(side, index, detail, p => p.y)
+  // Halfway along each angled rib directly above a pair of windows.
+  for (const center of spec.fit.rows.slice(0, -1)) {
+    const y = center + 1.16
+    for (const sign of [-1, 1]) {
+      for (const x of [14.94, 18.94, 22.94]) near(up(x + sign * 0.67, y + 0.2, -0.07), y + 0.49)
+      for (const x of [12.68, 17.22, 21.87])
+        near(sideProbe([x + sign * 0.74, y + 0.2, -0.07], [0, 1, 0]), y + 0.49)
+    }
+  }
+})
+
 test('1619 Broadway: packed faces stay finite, clear of the shop plane and within budget', () => {
   assert.ok(position.every(Number.isFinite) && detail.every(Number.isFinite))
   assert.ok(index.length / 3 <= 12000)

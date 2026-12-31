@@ -1,11 +1,23 @@
 import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
 import { depthPlan } from '../../kit/plan.js'
+import { archHead } from '../../kit/arches.js'
+import { rectReveal } from '../../kit/sash.js'
 
 const stone = 0xdacfbf, trim = 0xece1cf, taupe = 0x98877b, bronze = 0xb59b75
 const shadow = 0x534f4d, iron = 0x494345, cool = 0x606771, reflected = 0x83909b
 
-function cap({ face, box, length }, { fit, ring }) {
+// Stop the lip and its projecting courses at the round-headed openings.
+const heads = [15.07, 22.95], headRadius = 0.59, spring = 41.12
+function splitCourse(box, l, y, z, r, h, d, color) {
+  for (const x of heads) {
+    box(l, y, z, x - headRadius, h, d, color)
+    l = x + headRadius
+  }
+  box(l, y, z, r, h, d, color)
+}
+
+function cap({ face, box }, { fit, ring }) {
   const plan = depthPlan(ring)
   const { wing, core, upper, crest, rear } = fit
   const at = (i, y) => [plan[i][0], y, -plan[i][1]]
@@ -32,7 +44,8 @@ function cap({ face, box, length }, { fit, ring }) {
   rise(22.99, 28.04, 28.85, 32.79, core, rear[2])
   rise(28.04, 30.22, 25.12, 32.79, wing, rear[2])
   for (const [l, r, h] of [[9.18, 12.56, upper], [12.56, 25.55, crest], [25.55, 28.1, upper]]) {
-    box(l, fit.lip, -0.48, r, h, 0, stone)
+    if (h === crest) splitCourse(box, l, fit.lip, -0.48, r, h, 0, stone)
+    else box(l, fit.lip, -0.48, r, h, 0, stone)
     box(l, h - 0.63, -0.52, r, h - 0.32, 0.08, 0xc0b09c)
     box(l, h - 0.18, -0.6, r, h + 0.04, 0.22, trim)
   }
@@ -75,13 +88,18 @@ function elevation({ face, box, length: w }, centers, { rows, wing, lip }) {
     const l = x - width, r = x + width, low = y - 1.14, high = y + 1.14
     const z = enriched ? -0.34 : -0.24
     for (const p of [l, r])
-      face([[p, low, 0], [p, high, 0], [p, high, z], [p, low, z]], taupe)
+      face([[p, low, 0], [p, high, 0], [p, high, z], [p, low, z]], taupe, 0, p === l ? 0.83 : 0.74)
     for (const t of [low, high])
       face([[l, t, 0], [r, t, 0], [r, t, z], [l, t, z]], t === low ? trim : shadow)
     panel(l, r, low, high, z, iron)
     panel(l + 0.05, r - 0.05, low + 0.06, high - 0.06, z + 0.015, enriched ? reflected : cool, 9.375)
     panel(l, r, y - 0.03, y + 0.036, z + 0.05, iron)
+    for (const t of [y - 0.03, y + 0.036])
+      face([[l, t, z], [r, t, z], [r, t, z + 0.05], [l, t, z + 0.05]], iron)
     panel(l - 0.045, r + 0.045, low - 0.09, low, 0.045, taupe)
+    rectReveal({ face }, l - 0.045, low - 0.09, r + 0.045, low, {
+      to: 0.045, color: taupe, light: [0.56, 0.83, 1.06, 0.74],
+    })
   }
   let last = 13.79
   for (const y of rows) {
@@ -99,56 +117,75 @@ function elevation({ face, box, length: w }, centers, { rows, wing, lip }) {
     last = high
   }
   panel(0, w, last, wing, 0, stone)
-  box(0, wing, -0.48, w, lip, 0, stone)
-  box(0, lip - 0.61, -0.5, w, lip - 0.32, 0.052, 0xbdb29f)
-  box(0, lip - 0.15, -0.59, w, lip, 0.21, trim)
+  const course = middle === 4 ? splitCourse.bind(null, box) : box
+  course(0, wing, -0.48, w, lip, 0, stone)
+  course(0, lip - 0.61, -0.5, w, lip - 0.32, 0.052, 0xbdb29f)
+  course(0, lip - 0.15, -0.59, w, lip, 0.21, trim)
   centers.forEach((x, i) => {
     if (Math.abs(i - middle) > 1) {
-      medallion(face, x, 39.01, 0.51, 0.064, taupe, buffFace)
+      medallion(face, x, 39.01, 0.51, 0, 0.064, taupe, buffFace)
       return
     }
     const half = width + offset + 0.11
     for (const center of rows.slice(0, -1)) {
       const y = center + 1.16
-      panel(x - half, x + half, y, y + 1.23, 0.031, 0xb5997f)
+      box(x - half, y, -0.01, x + half, y + 1.23, 0.031, 0xb5997f)
       box(x - half, y, -0.05, x + half, y + 0.15, 0.23, bronze)
       box(x - half, y + 1.13, -0.05, x + half, y + 1.24, 0.19, taupe)
       for (const sign of [-1, 1]) {
-        face([[x, y + 0.16, 0.15], [x + sign * half, y + 0.82, 0.082],
-          [x + sign * half, y + 1.08, 0.082], [x, y + 0.5, 0.15]], buffFace)
+        halfRelief(face, [[x, y + 0.16, 0.15], [x + sign * half, y + 0.82, 0.082],
+          [x + sign * half, y + 1.08, 0.082], [x, y + 0.5, 0.15]], buffFace, 0.031)
       }
-      panel(x - 0.13, x + 0.13, y + 0.33, y + 1.08, 0.18, taupe)
+      box(x - 0.13, y + 0.33, 0.02, x + 0.13, y + 1.08, 0.18, taupe)
     }
   })
 }
 
 const buffFace = 0xcebb98
-function medallion(face, x, y, r, z, rim, tint) {
+function medallion(face, x, y, r, back, z, rim, tint) {
   const p = (k, radius, depth) => [x + radius * Math.cos(k * Math.PI / 6),
     y + radius * Math.sin(k * Math.PI / 6), depth]
   for (let i = 0; i < 12; i++) {
+    face([p(i, r, back), p(i + 1, r, back), p(i + 1, r, z), p(i, r, z)], rim, 0, 0.74)
     face([p(i, r, z), p(i + 1, r, z), p(i + 1, r * 0.8, z + 0.1), p(i, r * 0.8, z + 0.1)], rim)
     face([p(i, r * 0.8, z + 0.1), p(i + 1, r * 0.8, z + 0.1), [x, y, z + 0.18]], tint)
   }
 }
 
-function crown({ box, face }) {
-  for (const x of [15.07, 22.95]) {
-    box(x - 0.59, 39.48, -0.05, x + 0.59, 41.12, 0.12, iron)
-    const arc = k => [x + 0.59 * Math.cos(k * Math.PI / 8), 41.12 + 0.59 * Math.sin(k * Math.PI / 8), 0.12]
-    for (let k = 0; k < 8; k++) face([[x, 41.12, 0.12], arc(k), arc(k + 1)], iron)
-    for (const y of [39.64, 40.08, 40.52, 40.96]) box(x - 0.54, y, 0.12, x + 0.54, y + 0.23, 0.17, reflected)
+// The two halves share their last edge down the centre. Return the other
+// edges to the backing, preserving the irregular rise of the relief.
+function halfRelief(face, points, color, back) {
+  face(points, color)
+  for (let i = 1; i < points.length; i++) {
+    const a = points[i - 1], b = points[i]
+    face([a, b, [b[0], b[1], back], [a[0], a[1], back]], color, 0, i === 1 ? 0.56 : 0.83)
+  }
+}
+
+function crown({ box, face }, { wing, crest }) {
+  // Borrow the depth of the ordinary reveals, not the deeper central pairs.
+  for (const x of heads) {
+    const l = x - headRadius, r = x + headRadius
+    box(l, wing, -0.48, r, 39.5, 0, stone)
+    box(l, 39.5, -0.48, r, spring, -0.24, iron)
+    archHead({ face }, { x, spring, radius: headRadius, segments: 8 }, ({ fan, band, spandrel }) => {
+      fan(-0.24, iron)
+      band(0, -0.24, 0, 0, taupe)
+      spandrel(42, stone)
+    })
+    box(l, 42, -0.48, r, crest, 0, stone)
+    for (const y of [39.64, 40.08, 40.52, 40.96]) box(x - 0.54, y, -0.24, x + 0.54, y + 0.23, -0.19, reflected)
     box(x - 0.72, 39.32, -0.02, x + 0.72, 39.5, 0.3, bronze)
   }
   // Abstract the tall relief rather than infer figures or inscriptions.
   box(17.71, 38.23, -0.03, 20.26, 43.25, 0.29, bronze)
   box(18.13, 39.57, 0.26, 19.84, 43.95, 0.38, shadow)
-  medallion(face, 18.98, 41.21, 0.68, 0.41, bronze, buffFace)
+  medallion(face, 18.98, 41.21, 0.68, 0.38, 0.41, bronze, buffFace)
   for (const sign of [-1, 1]) {
     const x = 18.98
-    face([[x, 38.4, 0.5], [x + sign * 1.34, 39.86, 0.42],
-      [x + sign * 1.16, 41.19, 0.43], [x, 40.48, 0.63]], buffFace)
-    face([[x, 44.97, 0.29], [x + sign * 1.37, 42.65, 0.4], [x, 43.18, 0.53]], bronze)
+    halfRelief(face, [[x, 38.4, 0.5], [x + sign * 1.34, 39.86, 0.42],
+      [x + sign * 1.16, 41.19, 0.43], [x, 40.48, 0.63]], buffFace, 0)
+    halfRelief(face, [[x, 44.97, 0.29], [x + sign * 1.37, 42.65, 0.4], [x, 43.18, 0.53]], bronze, 0)
   }
 }
 
@@ -161,5 +198,5 @@ export function draw(batch, spec) {
   elevation(side, fit.south, fit)
   side.box(10.54, fit.lip, -0.52, 23.53, 41.93, 0, stone)
   side.box(10.54, 41.91, -0.59, 23.53, 42.13, 0.21, trim)
-  crown(front)
+  crown(front, fit)
 }

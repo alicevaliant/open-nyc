@@ -31,7 +31,8 @@ test('138 West 48th: six upper lights, recessed doors, canopy waves and fluted c
     }
   }
   for (const x of [3.7, 7.96, 11.39, 14.77, 18.91]) near(front(x, 1.92).depth, 0.367)
-  near(front(5.68, 4.56).depth, -0.79)
+  // Start inside the fascia rather than within its thickness.
+  near(probe([5.68, 4.56, -3.9], [0, 0, 1]).depth, -0.79)
   near(probe([7.05, 5.12, -5], [0, 0, 1]).depth, -4.06)
   near(top(10.87, -2.72).h, 4.42)
   assert.equal(top(2.9, -2.72), undefined)
@@ -48,4 +49,20 @@ test('138 West 48th: changing width and stepped roofs above sidewalk datum', () 
     for (const dir of [-1, 1]) assert.ok(probe([11, 8, z], [dir, 0, 0]))
   }
   assert.ok(index.length / 3 <= 12000)
+})
+
+test('the wave crests and pendant edge return behind four lamp globes', () => {
+  const inside = (x, h) => probe([x, h, -3], [0, 0, -1])
+  for (const x of [5.16, 8.94, 12.72, 16.5]) {
+    assert.equal(probe([x, 3.7, -5], [0, 0, 1]).kind, 9)
+    const bottom = probe([x, 2, -4.14], [0, 1, 0])
+    near(bottom.h, 3.48)
+    assert.equal(bottom.kind, 9)
+  }
+  for (const x of [7.05, 10.83, 14.61]) {
+    near(inside(x, 5.12).depth, -3.96)
+    near(top(x, -4.01).h, 5.28)
+    near(inside(x + 0.105, 3.96).depth, -4.04)
+    assert.equal(inside(x, 3.96), undefined)
+  }
 })

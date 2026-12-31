@@ -1,6 +1,7 @@
 import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { rakeBands } from '../../kit/rake.js'
 import { frontPlan } from '../../kit/plan.js'
 
 const stone = 0xead7b4, pale = 0xffecc8, relief = 0xd1b891, shade = 0x9c8263
@@ -37,14 +38,20 @@ function mass(f, ring, fit) {
 }
 
 // Narrow alternating facets describe flutes; the same profile helper turns the lamp glass.
-function turned(f, x, z, bands, sides, tint, flutes = false) {
+function turned(f, x, z, bands, sides, tint, { flutes = false, kind = 0 } = {}) {
   function point(i, [y, r]) {
     const t = 2 * Math.PI * i / sides, radius = flutes && i % 2 ? r - 0.045 : r
     return [x + radius * Math.cos(t), y, z + radius * Math.sin(t)]
   }
+  if (kind === 9) {
+    const base = [x, bands[0][0], z]
+    for (let i = 0; i < sides; i++) {
+      f.face([base, point(i, bands[0]), point(i + 1, bands[0])], tint, kind)
+    }
+  }
   for (let j = 1; j < bands.length; j++) {
     for (let i = 0; i < sides; i++) {
-      f.face([point(i, bands[j - 1]), point(i + 1, bands[j - 1]), point(i + 1, bands[j]), point(i, bands[j])], tint, 0, flutes && i % 2 ? 0.78 : 1)
+      f.face([point(i, bands[j - 1]), point(i + 1, bands[j - 1]), point(i + 1, bands[j]), point(i, bands[j])], tint, kind, flutes && i % 2 ? 0.78 : 1)
     }
   }
 }
@@ -66,7 +73,7 @@ function column(f, x, flat) {
   if (flat) box(x - 0.39, 1.07, 0, x + 0.39, 8.01, 0.33, stone)
   else {
     turned(f, x, 0.41, [[1.07, 0.44], [1.14, 0.5], [1.23, 0.4]], 16, pale)
-    turned(f, x, 0.41, [[1.23, 0.405], [7.89, 0.355]], 48, pale, true)
+    turned(f, x, 0.41, [[1.23, 0.405], [7.89, 0.355]], 48, pale, { flutes: true })
   }
   const z = flat ? 0.39 : 0.86
   box(x - 0.41, 7.84, 0, x + 0.41, 7.96, z + 0.02, pale)
@@ -129,6 +136,16 @@ function apertures(f, centers, door) {
   panel(f, start, bottom, f.length, top, 0, stone)
 }
 
+// The three sides of the hanging fringe have a visible inside edge
+// when looking back out from the entrance. The head beds into the frame.
+function pendant({ face }, a, b, dx, dz) {
+  const front = [[a[0], 4.13, a[1]], [(a[0] + b[0]) / 2, 3.79, (a[1] + b[1]) / 2], [b[0], 4.13, b[1]]]
+  const back = front.map(([x, h, z]) => [x + dx, h, z + dz])
+  face(front, dark)
+  face(back, dark, 0, 0.8)
+  for (let i = 0; i < 2; i++) face([front[i], back[i], back[i + 1], front[i + 1]], bronze, 0, 0.72)
+}
+
 function canopy(f) {
   const { box, face } = f
   const start = 5.16, span = 3.78, end = start + span * 3
@@ -139,7 +156,7 @@ function canopy(f) {
     box(x - 0.06, 4.9, 0, x + 0.06, 4.96, 4.07, gold)
     for (let i = 0; i < 20; i++) {
       const z = i * 0.2
-      face([[x, 4.15, z], [x, 4.15, z + 0.2], [x, 3.79, z + 0.1]], dark)
+      pendant(f, [x, z], [x, z + 0.2], x === start ? 0.04 : -0.04, 0)
     }
   }
   for (let j = 0; j < 4; j++) {
@@ -147,15 +164,17 @@ function canopy(f) {
     box(x - 0.062, 3.93, 4, x + 0.062, 5.02, 4.22, gold)
     box(x - 0.08, 4.08, 0, x + 0.08, 4.16, 4.1, dark)
     face([[x - 0.03, 4.55, 4.06], [x + 0.03, 4.55, 4.06], [x + 0.03, 6.22, 0], [x - 0.03, 6.22, 0]], bronze)
-    turned(f, x, 4.14, [[3.48, 0.01], [3.54, 0.15], [3.7, 0.22], [3.87, 0.15], [3.93, 0.02]], 10, 0xffefcc)
+    turned(f, x, 4.14, [[3.48, 0.01], [3.54, 0.15], [3.7, 0.22], [3.87, 0.15], [3.93, 0.02]], 10, 0xffefcc, { kind: 9 })
     if (j === 3) break
     for (let i = 0; i < 18; i++) {
       const u = x + i * span / 18, v = u + span / 18
       const height = k => 4.91 + 0.31 * Math.sin(Math.PI * k / 18) ** 2
       const a = height(i), b = height(i + 1)
       face([[u, 4.39, 4.06], [v, 4.39, 4.06], [v, b, 4.06], [u, a, 4.06]], bronze)
-      face([[u, a, 4.08], [v, b, 4.08], [v, b + 0.06, 4.08], [u, a + 0.06, 4.08]], gold)
-      face([[u, 4.13, 4.08], [v, 4.13, 4.08], [(u + v) / 2, 3.79, 4.08]], dark)
+      face([[u, 4.39, 3.96], [u, a + 0.06, 3.96], [v, b + 0.06, 3.96], [v, 4.39, 3.96]], bronze, 0, 0.78)
+      rakeBands(f, [u, a], [v, b], [[0, 0.06, 4.08, gold]], { back: 3.96 })
+      face([[u, a, 4.06], [v, b, 4.06], [v, b, 4.08], [u, a, 4.08]], bronze)
+      pendant(f, [u, 4.08], [v, 4.08], 0, -0.04)
       panel(f, u + 0.063, a - 0.1, v - 0.063, a - 0.03, 4.071, gold)
     }
   }
@@ -197,6 +216,6 @@ export function draw(batch, { ring, fit }) {
     f.box(x - 0.95, 8.29, 0, x + 0.95, 8.41, 0.16, pale)
     for (let i = -4; i <= 4; i++) leaf(f, x + i * 0.13, 6.92 + 0.011 * i * i, 0.04, 0.13, 0.014 * i)
   }
-  canopy(f)
+  batch.overhang(() => canopy(f))
   parapet(f)
 }
