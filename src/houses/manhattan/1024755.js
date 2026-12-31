@@ -1,5 +1,6 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { rectReveal } from '../../kit/sash.js'
 
 // West 47th Street screen, seen obliquely from the west. No sign faces or lettering.
 const brick = 0xddd4bf, stone = 0xeae0ce, trim = 0xf3ebda, sill = 0xb6aa95, shadow = 0x73695e
@@ -31,8 +32,26 @@ function shell(f) {
   box(25.5, -0.32, -30.98, w - 0.21, 17.97, -27.14, brick)
 }
 
+// Only the west opening is recorded. Retain the outline, but cut through
+// the brickwork rather than putting the glazing out in front of the wall.
+const west = { left: 1.22, right: 1.99, bottom: 5.6, top: 6.82 }
+function westWall(f, r, h, z) {
+  const { left, right, bottom, top } = west
+  const back = -0.18
+  f.box(0, 5.3, -0.45, r, h, back, brick)
+  rectReveal(f, 0, 5.3, r, h, { from: back, to: z, color: brick })
+  panel(f, 0, 5.3, r, bottom, z, brick)
+  panel(f, 0, bottom, left, top, z, brick)
+  panel(f, right, bottom, r, top, z, brick)
+  panel(f, 0, top, r, h, z, brick)
+  rectReveal(f, left, bottom, right, top, { from: z, to: back, color: sill, light: [1.06, 0.74, 0.56, 0.83] })
+  panel(f, left, bottom, right, top, back + 0.01, shadow)
+  panel(f, 1.34, 5.66, 1.96, 6.7, back + 0.02, steel, 9.375)
+}
+
 function step(f, l, r, h, z) {
-  f.box(l, 5.3, -0.45, r, h - 0.09, z, brick)
+  if (l === 0) westWall(f, r, h - 0.09, z)
+  else f.box(l, 5.3, -0.45, r, h - 0.09, z, brick)
   f.box(l, h - 0.4, z - 0.08, r, h - 0.25, z + 0.13, sill)
   f.box(l, h - 0.25, -0.46, r, h, z + 0.21, trim)
 }
@@ -67,12 +86,14 @@ function wall(f) {
   crown(f, 7.82, w - 7.82, 17.74, 1.16, 0.42, 0.92)
   for (let i = 0; i < 52; i++) {
     const y = 5.7 + i * 0.167
-    for (const x of [0, w - 3.45]) panel(f, x, y, x + 3.45, y + 0.012, 0.027, 0xc5bdad)
+    const joint = (l, r) => panel(f, l, y, r, y + 0.012, 0.027, 0xc5bdad)
+    if (y >= west.bottom && y < west.top) {
+      joint(0, west.left)
+      joint(west.right, 3.45)
+    } else joint(0, 3.45)
+    joint(w - 3.45, w)
     for (const x of [3.45, w - 5.24]) panel(f, x, y, x + 1.79, y + 0.012, 0.189, 0xc5bdad)
   }
-  // Narrow opening above the west side entrance.
-  f.box(1.22, 5.6, 0.025, 1.99, 6.82, 0.058, shadow)
-  panel(f, 1.34, 5.66, 1.96, 6.7, 0.071, steel, 9.375)
   for (const i of [3.45, 5.24, w - 5.24, w - 3.45]) {
     const high = i === 3.45 || i === w - 3.45 ? 16.26 : 17.74
     f.box(i - 0.27, 5.37, -0.18, i + 0.27, high - 0.25, 0.43, brick)
@@ -85,21 +106,43 @@ function wall(f) {
 function screen(f) {
   const { box, face } = f, left = 8.5, right = 22, width = (right - left) / 11
   const y = 13.05, peak = (x) => y + 1.52 * (1 - ((x - 15.25) / 6.75) ** 2)
-  panel(f, left, 5.55, right, y, 0.254, dark)
+  const back = 0.254
+  panel(f, left, 5.55, right, y - 0.05, back, dark)
   for (let j = 0; j <= 6; j++) {
     const h = y - j * 1.25
     box(left, h - 0.055, 0.252, right, h + 0.055, 0.413, bronze)
     panel(f, left, h + 0.022, right, h + 0.061, 0.42, brass)
   }
+  // Return the arms and pockets to the backing. Keep the existing diamond
+  // outlines and repeat count; the relief between them is inferred.
   function boss(x, h) {
-    panel(f, x - 0.066, h - 0.55, x + 0.066, h + 0.55, 0.31, bronze)
-    panel(f, x - 0.58, h - 0.06, x + 0.58, h + 0.06, 0.311, bronze)
-    const corners = [[x - 0.216, h, 0.32], [x, h - 0.25, 0.32], [x + 0.216, h, 0.32], [x, h + 0.25, 0.32]]
-    for (let i = 0; i < 4; i++) face([corners[i], corners[(i + 1) % 4], [x, h, 0.45]], i < 2 ? sill : brass)
-    for (const side of [-1, 1]) {
-      const u = x + side * 0.31
-      for (const t of [h - 0.31, h + 0.31])
-        face([[u - 0.185, t, 0.31], [u, t - 0.19, 0.31], [u + 0.185, t, 0.31], [u, t + 0.19, 0.31]], steel)
+    const rim = 0.31
+    const side = ([a, b], [c, d], color, light) => face([
+      [a, b, rim], [c, d, rim], [c, d, back], [a, b, back],
+    ], color, 0, light)
+    panel(f, x - 0.066, h - 0.55, x + 0.066, h + 0.55, rim, bronze)
+    for (const s of [-1, 1]) {
+      const a = x + s * 0.066, b = x + s * width / 2
+      panel(f, Math.min(a, b), h - 0.06, Math.max(a, b), h + 0.06, rim, bronze)
+      for (const t of [-1, 1]) {
+        const edge = h + t * 0.06, end = h + t * 0.55
+        side([a, edge], [b, edge], bronze, t > 0 ? 1.06 : 0.56)
+        side([a, edge], [a, end], bronze, s > 0 ? 0.83 : 0.74)
+      }
+      side([x - 0.066, h + s * 0.55], [x + 0.066, h + s * 0.55], bronze, s > 0 ? 1.06 : 0.56)
+    }
+    function diamond(u, v, rx, ry, raised) {
+      const corners = [[u - rx, v], [u, v - ry], [u + rx, v], [u, v + ry]]
+      for (let i = 0; i < 4; i++) {
+        const a = corners[i], b = corners[(i + 1) % 4]
+        side(a, b, bronze, i < 2 ? 0.65 : 1)
+        const color = raised ? (i < 2 ? sill : brass) : (i < 2 ? steel : dark)
+        face([[...a, rim], [...b, rim], [u, v, raised ? 0.45 : back]], color)
+      }
+    }
+    diamond(x, h, 0.216, 0.25, true)
+    for (const u of [x - 0.31, x + 0.31]) {
+      for (const v of [h - 0.31, h + 0.31]) diamond(u, v, 0.185, 0.19, false)
     }
   }
   for (let j = 0; j <= 11; j++) {
@@ -107,7 +150,6 @@ function screen(f) {
     box(x - 0.065, 5.55, 0.24, x + 0.065, peak(x), 0.41, bronze)
     panel(f, x - 0.061, 5.55, x - 0.021, peak(x), 0.424, brass)
     if (j === 11) break
-    face([[x, y - 0.05, 0.25], [x + width, y - 0.05, 0.25], [x + width, peak(x + width), 0.25], [x, peak(x), 0.25]], dark)
     for (let i = 0; i < 6; i++) boss(x + width / 2, y - 0.625 - i * 1.25)
     if (j > 1 && j < 9) boss(x + width / 2, y + 0.55)
   }
@@ -120,10 +162,18 @@ function screen(f) {
     }
   }
   crown(f, 7.69, 22.81, 14.13, 1.61, 0.615, 0.43, true)
+  // Use the same chords from the grille backing to the inner lip. A
+  // constant-width stripe exposes the wall where the outer arch springs.
+  const section = (i) => {
+    const x = left + (right - left) * i / 24
+    const soffit = 14.13 + 1.61 * (1 - ((x - 15.25) / 7.56) ** 2) - 0.74
+    return [[x, y - 0.05, back], [x, peak(x), back], [x, peak(x), 0.5],
+      [x, peak(x) + 0.085, 0.5], [x, soffit, 0.5]]
+  }
+  const colors = [dark, shadow, shadow, stone]
   for (let i = 0; i < 24; i++) {
-    const edge = (j, t) => [left + (right - left) * j / 24, peak(left + (right - left) * j / 24) + t, 0.5]
-    face([edge(i, 0.085), edge(i + 1, 0.085), edge(i + 1, 0.47), edge(i, 0.47)], stone)
-    face([edge(i, 0), edge(i + 1, 0), edge(i + 1, 0.085), edge(i, 0.085)], shadow)
+    const a = section(i), b = section(i + 1)
+    colors.forEach((color, j) => face([a[j], b[j], b[j + 1], a[j + 1]], color))
   }
 }
 
@@ -178,5 +228,5 @@ export function draw(batch, spec) {
   wall(f)
   screen(f)
   base(f)
-  canopy(f)
+  batch.overhang(() => canopy(f))
 }

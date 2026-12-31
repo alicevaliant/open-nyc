@@ -51,3 +51,28 @@ test('West 47th: curved screen in relief and supported entrance canopy', () => {
   assert.equal(top(17.2, -3.7), undefined)
   assert.equal(hit(1, 2, -6).kind, 9.375)
 })
+
+test('West 47th: the west light cuts through the brick joints and has two lined jambs', () => {
+  const joint = 6.207
+  near(hit(1.1, joint, -2).d, -0.027)
+  const pane = hit(1.63, joint, -2)
+  near(pane.d, 0.16)
+  assert.equal(pane.kind, 9.375)
+  near(hit(1.63, joint, 0.09, -1, 0, 0).distance, 1.63 - 1.22)
+  near(hit(1.63, joint, 0.09, 1, 0, 0).distance, 1.99 - 1.63)
+})
+
+test('West 47th: eleven screen crosses stand above their pockets and return to the backing', () => {
+  const h = 9.925
+  for (let i = 0; i < 11; i++) {
+    const x = 8.5 + (i + 0.5) * 13.5 / 11
+    near(hit(x, h, -2).d, -0.45)
+    near(hit(x - 0.3, h, -2).d, -0.31)
+    near(hit(x - 0.31, h + 0.31, -2).d, -0.254)
+    // Across the void between a pocket and the top of the horizontal arm.
+    near(hit(x - 0.3, h + 0.11, -0.28, 0, -1, 0).y, h + 0.06)
+  }
+  // The arch must be lined both at its spring and up behind its lip.
+  near(hit(9, 13.82, -2).d, -0.5)
+  near(hit(10.1, 13.4, -0.32, 0, 1, 0).y, 13.684)
+})

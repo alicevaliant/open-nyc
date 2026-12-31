@@ -60,6 +60,37 @@ test('1024753: recessed door bank, canopy and projecting pier details', () => {
   assert.equal(top(10,3.7),undefined)
 })
 
+test('1024753: incised east pier, diagonal belt and metal canopy return', () => {
+  for (const y of [3.39,3.72,4.05]) {
+    near(hit(19.81,y,1).d,0)
+    near(hit(19.81,y+0.12,1).d,0.052)
+  }
+  // The same vertical section crosses a diagonal stone, then its recess.
+  near(hit(18.96,4.57,1).d,0.38)
+  near(hit(18.96,4.72,1).d,0.29)
+  near(hit(18,4,0.22,-1,0,0).distance,0.98)
+  near(hit(18,4,0.436,-1,0,0).distance,1.01)
+})
+
+test('1024753: curved flutes, pocketed soffit and two runs of tapered balusters', () => {
+  for (const x of [1.38,5.14,15.6,19.13]) {
+    for (const sign of [-1,1]) {
+      near(hit(x+sign*0.03,9,2).d,0.223)
+      near(hit(x+sign*0.06,9,2).d,0.27)
+    }
+  }
+  near(hit(19.01,14.69,0.53,0,1,0).y,14.76)
+  near(hit(19.24,14.69,0.53,0,1,0).y,14.91)
+  for (const l of [2,16.04]) {
+    for (let j=0; j<10; j++) {
+      const x=l+0.249*(j+0.5)
+      near(hit(x,15.5,1).d,0.197)
+      near(hit(x,16.02,1).d,0.154)
+      near(hit(x+0.11,15.5,1).d,0.02)
+    }
+  }
+})
+
 test('1024753: five divided lights and one dark field beneath the four fluted pilasters', () => {
   for (const x of [3.45,7.02,9.42,11.69,13.98]) {
     const pane=hit(x+0.11,5.35,2)

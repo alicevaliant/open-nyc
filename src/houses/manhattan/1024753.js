@@ -2,6 +2,7 @@ import { brickFace, rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
 import { rectReveal } from '../../kit/sash.js'
 import { roundel } from '../../kit/roundels.js'
+import { turned } from '../../kit/profiles.js'
 
 // 261 West 47th Street. Architectural fabric only; leave the projecting
 // advertising, lettering and changing displays out of the reconstruction.
@@ -14,12 +15,17 @@ function entrance(f) {
   const l = 5.5, r = 14.42, h = 3.28
   // Ashlar piers in front of a darker, inset bank of doors.
   for (const [a,b] of [[0,l],[r,w]]) {
-    box(a,-0.42,-0.98,b,0.87,0.05,joint)
-    box(a,0.87,-0.98,b,4.58,0,joint)
-    for (let j=0; j<9; j++) {
-      const y = 0.87+j*0.41
-      for (let x=a-(j%2)*0.53; x<b; x+=1.06)
-        panel(f,Math.max(a,x),y+0.012,Math.min(x+1.04,b),y+0.397,0.028,brick)
+    box(a,-0.42,-0.98,b,0.75,0.065,joint)
+    box(a,0.75,-0.98,b,4.58,0,shadow)
+    // Eleven courses read at the east corner. Return the stones to the
+    // joint bed so the cut edges show from along the sidewalk.
+    for (let j=0; j<11; j++) {
+      const y = 0.76+j*0.33
+      for (let end=b+(j%2)*0.36; end>a; end-=0.72) {
+        const left=Math.max(a,end-0.70), right=Math.min(b,end)
+        panel(f,left,y,right,y+0.31,0.052,brick)
+        rectReveal(f,left,y,right,y+0.31,{from:0.052,to:0,color:stone,light:[0.58,0.84,1,0.75]})
+      }
     }
   }
   box(l,h,-1,r,4.58,0,stone)
@@ -40,13 +46,21 @@ function entrance(f) {
   box(18.48,0,0,19.62,2.55,0.09,joint)
   panel(f,18.8,0.8,19.36,1.72,0.107,dark)
   box(18.37,1.76,0.03,19.76,2.7,0.25,dark)
+}
+
+function canopy({box}) {
   // The scan supports the projection and top surface of the canopy.
   box(5.83,3.58,-0.03,16.99,4.29,3.51,steel)
   box(5.78,3.55,-0.04,17.04,3.64,3.55,dark)
   box(5.78,4.27,-0.02,17.04,4.35,3.55,0xc6c5c0)
   for (let j=0; j<28; j++) {
     const x=5.85+0.397*j
-    panel(f,x,3.65,x+0.386,4.26,3.525,j%3===0 ? 0x989e9b : 0xb3b3ab)
+    box(x,3.64,3.5,x+0.386,4.27,3.525,j%3===0 ? 0x989e9b : 0xb3b3ab)
+  }
+  // The alternating metal strips run back along the exposed east end.
+  for (let j=0; j<9; j++) {
+    const z=0.06+0.383*j
+    box(16.98,3.64,z,17.02,4.27,z+0.37,j%2 ? 0x989e9b : 0xb3b3ab)
   }
 }
 
@@ -91,12 +105,23 @@ function pilaster(f,x) {
   const {box,face}=f
   box(x-0.49,4.77,0,x+0.49,12.68,0.19,stone)
   for (const y of [4.82,5.04,12.54]) box(x-0.568,y,0,x+0.568,y+0.09,0.27,light)
-  for (let j=-3; j<=3; j++) {
+  // Cut the channels between narrow fillets; the drum joints show most
+  // distinctly on the flat lands, not as dark bars across the full shaft.
+  const strip=(a,d,b,e,color,shade)=>face([[a,5.13,d],[b,5.13,e],
+    [b,12.54,e],[a,12.54,d]],color,0,shade)
+  strip(x-0.49,0.19,x-0.49,0.27,stone,0.78)
+  strip(x+0.49,0.19,x+0.49,0.27,stone,0.83)
+  for (let j=-4; j<=3; j++) {
     const p=x+j*0.132
-    panel(f,p-0.024,5.13,p+0.024,12.53,0.207,joint)
-    panel(f,p+0.024,5.13,p+0.055,12.53,0.211,light)
+    const a=j===-4 ? x-0.49 : p+0.044, b=j===3 ? x+0.49 : p+0.088
+    strip(a,0.27,b,0.27,light,1)
+    for (let y=5.55; y<12.5; y+=0.51) panel(f,a,y,b,y+0.017,0.273,joint)
+    if (j===-4) continue
+    strip(p-0.044,0.27,p-0.03,0.223,stone,0.72)
+    strip(p-0.03,0.223,p,0.207,stone,0.87)
+    strip(p,0.207,p+0.03,0.223,stone,0.94)
+    strip(p+0.03,0.223,p+0.044,0.27,stone,1)
   }
-  for (let y=5.55; y<12.5; y+=0.51) panel(f,x-0.48,y,x+0.48,y+0.017,0.22,joint)
   box(x-0.51,12.64,0,x+0.51,13.43,0.25,shadow)
   for (let j=-2; j<=2; j++) {
     const a=x+0.196*j,b=x+0.274*j
@@ -139,6 +164,24 @@ function wreath(f,x) {
   f.box(x-0.11,12.49,0.17,x+0.11,13.23,0.32,stone)
 }
 
+// Shallow diagonal cuts along the belt below the lights. Only the east
+// end is clear of the canopy and street furniture in the oblique view.
+function belt(f) {
+  const {box,face,length:w}=f
+  box(0,4.38,-0.08,w,4.49,0.18,joint)
+  box(0,4.49,-0.1,w,4.55,0.39,stone)
+  box(0,4.55,-0.08,w,4.74,0.29,shadow)
+  box(0,4.74,-0.1,w,4.79,0.44,light)
+  for (let j=0; j<68; j++) {
+    const a=j*w/68, b=(j+1)*w/68
+    const l=[a,4.55,0.38], r=[b-0.14,4.55,0.38]
+    const t=[b,4.74,0.38], s=[a+0.14,4.74,0.38]
+    face([l,r,t,s],stone)
+    face([r,[r[0],4.55,0.29],[b,4.74,0.29],t],joint)
+    face([l,[a,4.55,0.29],[s[0],4.74,0.29],s],light)
+  }
+}
+
 function relief(f) {
   const {box,length:w}=f
   for (const x of [1.38,5.14,15.6,19.13]) pilaster(f,x)
@@ -154,10 +197,16 @@ function relief(f) {
     } else wreath(f,(l+r)/2)
   }
   panel(f,last,7.16,w,11.91,0,brick)
-  for (const [y,t,z,c] of [[4.49,4.62,0.38,shadow],[4.62,4.79,0.44,stone],
-    [13.5,13.65,0.33,light],[13.65,14.48,0.14,stone],[14.47,14.63,0.47,light],
-    [14.63,14.91,0.65,shadow],[14.91,15.13,0.81,stone],[15.13,15.23,0.83,light],
-    [16.21,16.32,0.12,stone]]) box(0,y,-0.1,w,t,z,c)
+  belt(f)
+  for (const [y,t,z,c] of [[13.5,13.65,0.33,light],[13.65,14.48,0.14,stone],[14.47,14.63,0.47,light],
+    [14.63,14.91,0.29,shadow],[14.91,15.13,0.81,stone],[15.13,15.23,0.83,light],
+    [16.21,16.32,0.2,stone]]) box(0,y,-0.1,w,t,z,c)
+  // Repeated rectangular pockets seen from below the projecting lip.
+  box(0,14.79,0.69,w,14.92,0.79,light)
+  for (let i=0; i<=40; i++) {
+    const x=(w-0.08)*i/40
+    box(x,14.76,0.28,x+0.08,14.92,0.71,stone)
+  }
   for (let i=0; i<9; i++) {
     const x=1.25+2.2*i
     ring(f,x,14.045,0.16,0.19,0.29,joint)
@@ -171,11 +220,13 @@ function relief(f) {
     }
   }
   for (const l of [2,16.04]) {
-    panel(f,l,15.24,l+2.49,16.19,0.02,shadow)
-    for (let j=0; j<=10; j++) {
-      const x=l+0.247*j
-      box(x-0.051,15.21,0.03,x+0.051,16.26,0.12,stone)
-      box(x-0.081,15.58,0.03,x+0.081,15.84,0.16,light)
+    panel(f,l,15.23,l+2.49,16.21,0.02,shadow)
+    for (let j=0; j<10; j++) {
+      const x=l+0.249*(j+0.5)
+      turned(f,x,0.104,{color:light,segments:8,profile:[
+        [15.22,0.063],[15.36,0.05],[15.46,0.093],
+        [15.57,0.093],[16.02,0.05],[16.12,0.09],[16.22,0.09],
+      ]})
     }
   }
 }
@@ -235,6 +286,7 @@ export function draw(batch,spec) {
   const f=rowFrame(batch,spec.ring[0],spec.ring[1],-0.68)
   mass(f)
   entrance(f)
+  batch.overhang(() => canopy(f))
   upperLights(f)
   relief(f)
 }

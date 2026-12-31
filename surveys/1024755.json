@@ -122,5 +122,5 @@
     ],
     "check": "Packed roof vs classes 1 and 17 in-sample: 732 of 769 within 0.5 m in middle roof section x 3–27, d 6–19, median absolute residual 0.122 m. Across wider x 0.5–29.5 and d 0.5–30: 1745 of 2334 within 0.5 m, median 0.16 m. Edge and rear returns include isolated high outliers."
   },
-  "caveats": "Partial architectural reading of one 2007 photograph. Signage excluded; canopy simplified. Center and right entrance divisions, concealed screen repeats and reflected pier rhythm are estimates, not verified counts. Ornament, colors, relief and coping curvature approximate. Unseen walls and minor roof equipment not detailed. Laser data and dated photo are not assumed simultaneous."
+  "caveats": "Partial architectural reading of one 2007 photograph. Signage excluded; canopy simplified. Center and right entrance divisions, concealed screen repeats and reflected pier rhythm are estimates, not verified counts. Ornament, colors and coping curvature approximate. The west opening setback, screen pocket profiles and depth of the arch lining are inferred, not measured. Unseen walls and minor roof equipment not detailed. Laser data and dated photo are not assumed simultaneous."
 }
