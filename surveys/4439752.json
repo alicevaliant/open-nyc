@@ -69,7 +69,7 @@
         1066
       ],
       "sha256": "e5ec52d80b33613a99f89232005f0c9c8a8fa8f20256fe5f7d498b033c44bf1b",
-      "observed": "Red-brick front. Short flight with railings to paired warm doors inside a glazed round arch. Tall narrow arch above, pale plaque, small vent, then three arched louvres, middle taller. A fourth on the visible tower return. Deep dark cornice steps up into a central peak. Pilasters with blind tall panels, paneled stringcourse wrapping to lower shoulders. Twin slender corner turrets. Two more round heads at left, solid field at right. Set-back green-grey side with two stories of tall glazing and brick piers.",
+      "observed": "Red-brick front. Short flight with railings to paired warm doors inside a glazed round arch. Tall narrow arch above, pale plaque, small vent, then three arched louvres, middle taller. A fourth on the visible tower return. Deep dark cornice steps up into a central peak. Pilasters with blind tall panels, paneled stringcourse wrapping to lower shoulders. Twin slender corner turrets. On the near one, tall blind arches on two faces end just below the band that divides the shaft from the shorter upper recesses. Two more round heads at left, solid field at right. The lower left opening shows dark vertical panes, a low cross rail and a lighter, seemingly solid curved top. A second brick edge is visible inside the arch of the tall central light. Set-back green-grey side with two stories of tall glazing and brick piers.",
       "controls": "[x, height, d, u, v] in metres and image pixels. Fit comparison, not independent calibration.",
       "frontControls": [
         [
@@ -143,7 +143,7 @@
           597
         ]
       ],
-      "reading": "Pinhole fit with centred 1440 px lens at (−24.10, 1.43, −20.54). The location tag instead gives about (−36,−16) in plan. Corrected the rear block corner from d 4.2 to 5.48 and compared the ridge, eaves, turrets and landing; ten fitted marks within 6 px. At d 0.43 the doorway head near (658,847) gives 3.78 m and tall light head near (644,632) gives 8.82. Vent (636,481) gives 12.62. Corrected belfry recess depth and shifted the side louvre toward the street after projecting the arch outlines; left shoulder heads near (475,857) and (471,644) on d 2.57."
+      "reading": "Pinhole fit with centred 1440 px lens at (−24.10, 1.43, −20.54). The location tag instead gives about (−36,−16) in plan. Corrected the rear block corner from d 4.2 to 5.48 and compared the ridge, eaves, turrets and landing; ten fitted marks within 6 px. At d 0.43 the doorway head near (658,847) gives 3.78 m and tall light head near (644,632) gives 8.82. Vent (636,481) gives 12.62. Corrected belfry recess depth and shifted the side louvre toward the street after projecting the arch outlines; left shoulder heads near (475,857) and (471,644) on d 2.57. At d 2.81 the lower left spring and low rail project near (468,884) and (468,962), against the visible divisions around y 887 and 964. The long blind arch on the near turret return projects near (365,528), just under the band."
     }
   ],
   "fit": {
@@ -155,5 +155,5 @@
     "packed": "In-sample absolute errors vs highest packed triangle at class 1 returns. Tower x −0.15–5.46 d −0.15–3.54: n=60 median 0.054 m, 52 within 0.50 m, max 21.54 m (includes low returns). Overlapping front strip x −3.8–9.6 d 2.26–3.52: n=49 median 0.145 m, 35 within 0.50 m. Rear x −3.8–9.3 d 4–34.5: n=1073 median 0.040 m, 940 within 0.50 m. Tree-affected edge x −6 to −4 d 8–33: n=165 median 0.150 m, 92 within 0.50 m.",
     "levels": "Class 1 medians in x,d rectangles: 9.06 m at x −1–8 d 10–34 (547); 12.55 at x 1–4.5 d 4.1–8.3 (37); 11.28 at x 2.1–3.8 d 19.5–26.4 (30); 12.11 at x 3.6–8.7 d 29–34.2 (61)."
   },
-  "caveats": "Street elevation and part of south return, not a complete architectural record. Camera tag and file address are approximate leads. Plain hidden faces, no plaque text, interiors, landscaping or tenant signs. Depths of recesses, moulding and louvre profiles, stair and railing dimensions, turret returns, obscured rear bays and rooftop envelopes estimated. The rise toward the rear is flattened; photograph and scan need not be contemporaneous."
+  "caveats": "Street elevation and part of south return, not a complete architectural record. Camera tag and file address are approximate leads. Plain hidden faces, no plaque text, interiors, landscaping or tenant signs. The far turret repeats the clearer near shaft. The lower left glazing pattern is partly hidden by the brick reveal. Depths of recesses, moulding and louvre profiles, stair and railing dimensions, turret returns, obscured rear bays and rooftop envelopes estimated. The rise toward the rear is flattened; photograph and scan need not be contemporaneous."
 }

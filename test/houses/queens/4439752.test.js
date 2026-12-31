@@ -59,6 +59,27 @@ test('Three belfry lights, deeply cut upper and lower arches, solid right should
   assert.equal(top(2.7, -2.65), undefined)
 })
 
+test('The shoulder light splits below a solid head and the round brick reveals step back twice', () => {
+  assert.equal(front(-1.15, 1.92).kind, 9.375)
+  assert.equal(front(-1.06, 3.16).kind, 0)
+  close(front(-0.92, 2.1).d, 2.749) // vertical meeting rail
+  close(front(-1.15, 1.27).d, 2.742) // low cross rail
+  close(front(-0.38, 2.1).d, 2.665)
+  close(front(3.74, 1.65).d, 0.71) // entry step
+  close(front(3.24, 7.1).d, 0.645) // tower light step
+  close(front(1.5, 4.71).d, 0.533)
+  close(front(1.5, 4.97).d, 0.442)
+})
+
+test('The turret recesses close in an arch before the upper tier, including on the south return', () => {
+  for (const x of [-3.72, 9.42]) {
+    close(front(x, 10.39).d, 2.185)
+    close(front(x + 0.24, 10.39).d, 2.053) // projecting brick rim
+    close(front(x, 10.52).d, 2.08)
+  }
+  close(hit(-10, 10.39, 2.56, [1, 0, 0]).x, -4.185)
+})
+
 test('St Monica’s: mesh is finite, nondegenerate and within the individual study budget', () => {
   assert.ok(index.length / 3 < 12000)
   assert.ok(position.every(Number.isFinite) && detail.every(Number.isFinite))

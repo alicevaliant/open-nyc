@@ -141,7 +141,7 @@
         960,
         720
       ],
-      "observed": "Looking northwest through the cemetery. A pale gable with a narrow dark rake behind a pale flat-roofed end block; cap steps up at a dark vertical strip. Two small divided openings visible low down, the right head higher. A long light grey roof runs back to a smaller orange gable on the left, above a much lower grey pitch and ochre wall. Trees, stonework and the rise in the lawn interrupt this reading."
+      "observed": "Looking northwest through the cemetery. A pale gable with a narrow dark rake behind a pale flat-roofed end block; cap steps up at a dark vertical strip. Two small divided openings visible low down, the right head higher. Pale edge down the right of the taller light; dark heads. Both cap lines continue left across the end block, the upper one partly hidden by a tree. A long light grey roof runs back to a smaller orange gable with pale edges on the left. A much lower grey pitch has a dark edge and a narrow light strip above the ochre wall. Trees, stonework and the rise in the lawn interrupt this reading."
     }
   ],
   "fit": {
@@ -204,7 +204,7 @@
         42
       ]
     },
-    "photo": "Approximate pinhole from u 76.07, v 57.49, elevation 12.50; heading 57.775 degrees from decreasing u toward decreasing v; focal 771 px, horizon y 392.45. Fit to roof breaks and gable ends, not window heads. Left cross peak about (37,308), model (36,305); obscured main apex estimated (327,281), model (334,283); slope foot about (258,351), model (250,346). Reduced central coping by 0.13 m after projection against step at (359,334). Packed glass heads project x 330–342 at y 379 and x 372–383 at y 368 vs visible dark openings around (335,380), (376,367). Window centers 2.63 and 7.03 m along the first wall; bottom edges, divisions and depths approximate."
+    "photo": "Approximate pinhole from u 76.07, v 57.49, elevation 12.50; heading 57.775 degrees from decreasing u toward decreasing v; focal 771 px, horizon y 392.45. Fit to roof breaks and gable ends, not window heads. Left cross peak about (37,308), model (36,305); obscured main apex estimated (327,281), model (334,283); slope foot about (258,351), model (250,346). Reduced central coping by 0.13 m after projection against step at (359,334). Packed glass heads project x 327–339 at y 379 and x 370–380 at y 368 vs visible dark openings around (335,380), (376,367). Window centers 2.63 and 7.03 m along the first wall; bottom edges, divisions and 0.22 m recesses estimated. The high return projects from (285,336) to (356,332); its exposed end is near (359,334)."
   },
-  "caveats": "One 2020 view; scan date not established here. The steep southern wing falls largely outside the photograph: its profile is from laser returns, color inferred. No fenestration claimed on unobserved sides, no landscape, monument or entrance details. Flat grade, simplified roof valleys and ends; trees partly interrupt the street view. No other parts for this BIN in the tile match; all neighboring geometry retained."
+  "caveats": "One 2020 view; scan date not established here. The steep southern wing falls largely outside the photograph: its profile is from laser returns, color inferred. No fenestration claimed on unobserved sides, no landscape, monument or entrance details. Trim sections and projections inferred; the dark mark in the small gable is unresolved. Flat grade, simplified roof valleys and ends; trees partly interrupt the street view. No other parts for this BIN in the tile match; all neighboring geometry retained."
 }

@@ -277,7 +277,7 @@
         960,
         483
       ],
-      "observed": "Northwest across Union Turnpike: dark red-brown brick and low green roof with a small white open lantern. Two white-trimmed banks of five tall windows each, single/triple/single, three lights across and two sets of three high. Four box units visible. Both projecting ends have pilasters, curved pediment and pale round-headed blind niche. White entrance, triangular pediment, glazed double leaves and sidelights under a radial fanlight. Three low windows visible at right behind a vehicle; highway barrier blocks most of base."
+      "observed": "Northwest across Union Turnpike: dark red-brown brick and low green roof with a small white open lantern. The green roof meets the white cornice over two white-trimmed banks of five tall windows each, single/triple/single, three lights across and two sets of three high. Four box units visible. Both projecting ends have pilasters, curved pediment and pale round-headed blind niche. Both niche rims catch light against shaded interiors. The end pediments rise in shallow arcs from sloping shoulders. White entrance, triangular pediment, glazed double leaves and sidelights under a radial fanlight. Two pale bands wrap the fanlight above a projecting horizontal cap. Door glazing spans about u 491–531, v 272–322, three lights across each leaf. Three low windows visible at right behind a vehicle; highway barrier blocks most of base."
     }
   ],
   "fit": {
@@ -399,8 +399,8 @@
         ]
       ],
       "reading": "Recess windows about 2.6–5.5 m high on wall; fan crown about 5.1, door foot 1.8, gable 7.1, niches 2.8–4.54. Central high laser returns at x 16.38,16.91 d 4.81,4.86 h 9.76,9.79 agree with photo lantern eave. Tip ~10.14 m.",
-      "comparison": "Fitted anchor residuals up to 9.3 pixels. Projected packed edges back onto the photograph and shifted left and right niches separately (−0.26 m, +0.1 m), entrance axis +0.074 m. Window alignments still approximate: leftmost sash group starts about 10 pixels right of photo due to mapped setback."
+      "comparison": "Fitted anchor residuals up to 9.3 pixels. Projected packed edges back onto the photograph and shifted left and right niches separately (−0.26 m, +0.1 m), entrance axis +0.074 m. Window alignments still approximate: leftmost sash group starts about 10 pixels right of photo due to mapped setback. Projected tops of the recessed blind panels are near (138,257) and (865,253), against niche heads about (133,256) and (869,252). Fanlight glass crown projects near (508,241), door glass outer top corners near (490,274) and (529,273)."
     }
   },
-  "caveats": "Photo detail on central 33 m only. Lower walls below the obstruction, blind recess depths, box units, turret depth, unseen roof junctions, link and lantern cap profiles estimated. Side and rear elevations and flanking halls massing only. Three matching clipped fragments of this footprint in tile 4831/6159 are redundant, not further buildings. No assertion of current condition."
+  "caveats": "Photo detail on central 33 m only. Lower walls below the obstruction, niche and doorway setbacks, pediment returns, roof aprons over the window banks, box units, turret depth, unseen roof junctions, link and lantern cap profiles estimated. Side and rear elevations and flanking halls massing only. Three matching clipped fragments of this footprint in tile 4831/6159 are redundant, not further buildings. No assertion of current condition."
 }

@@ -11,35 +11,47 @@ function classrooms({ length, box, face }, wing) {
   const width = wing ? 1.91 : 2.12
   const panel = (l, y, r, h, z, color, kind) =>
     face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
-  const offset = wing ? 0 : 0.42
-  panel(0, -0.64, length, 5.04 - offset, 0, brick)
-  for (const sill of [5.04, 9.1, 13.16]) {
-    const y = sill - offset
-    const h = y + 2.76
+  // Shorter floor pitch on the projecting wing, read from the clear outer bays.
+  const sills = wing ? [5.65, 9.5, 13.35] : [4.62, 8.68, 12.74]
+  panel(0, -0.64, length, sills[0], 0, brick)
+  for (const [row, y] of sills.entries()) {
+    const h = y + (wing ? 2.65 : 2.76)
     let start = 0
     for (let i = 0; i < count; i++) {
       const cx = length * 0.02 + (i + 0.5) * pitch
       const l = cx - width / 2, r = cx + width / 2
       panel(start, y, l, h, 0, pale)
       start = r
-      // Return both jambs into the dark liner. Each sash has a single top
-      // light, three vertical lights and a deep painted lower panel.
+      // Return both jambs into the dark liner.
       for (const x of [l, r])
         face([[x, y, 0], [x, h, 0], [x, h, -0.31], [x, y, -0.31]], 0x967b6d)
       face([[l, h, 0], [r, h, 0], [r, h, -0.31], [l, h, -0.31]], shade)
       panel(l, y, r, h, -0.31, sash)
       box(l, y, -0.32, r, y + 0.11, 0.065, 0xb4a195)
-      panel(l + 0.08, h - 0.68, r - 0.08, h - 0.16, -0.265, 0xaab8b5, 9.375)
+      const bright = wing && row === 2
+      panel(l + 0.08, h - 0.68, r - 0.08, h - 0.16, -0.265,
+        bright ? 0xc9d8d6 : 0xaab8b5, 9.375)
+      // The fifth and eighth top openings read as a broad left light and a
+      // single narrow right light. Retain the regular division behind trees.
+      const paired = bright && (i === 4 || i === 7)
+      const lights = bright ? [0xb7c9c6, 0xd2d4bf, 0xbad2d4] : [0x739099, 0xa0afb1, 0x80959c]
+      const step = (width - 0.13) / 3
       for (let j = 0; j < 3; j++) {
-        const x = l + 0.065 + (width - 0.13) * j / 3
-        panel(x + 0.038, y + 0.68, x + (width - 0.13) / 3 - 0.038, h - 0.8,
-          -0.26, [0x739099, 0xa0afb1, 0x80959c][(i + j) % 3], 9.375)
+        if (paired && j === 1) continue
+        const x = l + 0.065 + step * j
+        panel(x + 0.038, y + 0.68, x + step * (paired && j === 0 ? 2 : 1) - 0.038, h - 0.8,
+          -0.26, lights[(i + j) % 3], 9.375)
       }
-      panel(l + 0.1, y + 0.18, r - 0.1, y + 0.51, -0.27, 0x647b83)
-      box(l, h - 0.14, -0.3, r, h, 0.025, shade)
+      panel(l + 0.1, y + 0.18, r - 0.1, y + 0.51, -0.27, wing ? 0x496e83 : 0x647b83)
+      box(l, h - (wing ? 0.22 : 0.14), -0.3, r, h, 0.025, shade)
+      if (wing && row === 0 && i >= 4) {
+        // Five box-like inserts cast dark undersides over the painted panels.
+        box(cx - 0.16, y + 0.85, -0.29, cx + 0.78, y + 1.47, 0.41, shade)
+        panel(cx - 0.09, y + 1.01, cx + 0.71, y + 1.41, 0.43, 0x938e90)
+      }
     }
     panel(start, y, length, h, 0, pale)
-    panel(0, h, length, sill === 13.16 ? cap : y + 4.06, 0, brick)
+    panel(0, h, length, sills[row + 1] ?? cap, 0, brick)
     box(0, h + 0.09, -0.045, length, h + 0.18, 0.045, pale)
   }
 }
@@ -76,10 +88,13 @@ export function draw(batch, { ring }) {
     side.face([[0, deck, -0.21], [w, deck, -0.21], [w, cap, -0.21], [0, cap, -0.21]], 0xac9281)
     side.box(-0.02, cap - 0.03, -0.23, w + 0.02, cap + 0.05, 0.045, 0xc6b8a9)
   }
-  // The plaque is legible only as a dark raised rectangle on the end wall.
+  // End relief: wider head, cut-in left edge and a projecting foot.
   const end = frame(6)
-  end.box(3.58, 8.2, -0.05, 6.55, 12.46, 0.19, 0x544e44)
-  end.box(3.71, 8.33, 0.16, 6.42, 12.3, 0.27, 0x647068)
+  end.box(3.94, 8.25, -0.05, 6.48, 12.31, 0.17, 0x544e44)
+  end.box(3.58, 11.38, -0.04, 6.52, 12.4, 0.36, 0x475149)
+  end.box(3.83, 8.13, -0.04, 6.56, 8.46, 0.38, 0x514a43)
+  end.box(4, 8.31, 0.14, 4.93, 11.43, 0.31, 0x55564e)
+  end.box(5.15, 8.29, 0.14, 6.43, 11.52, 0.26, 0x647068)
   for (const [l, z, r, d, h] of [[-4.4, -43.9, 12.35, -13.7, 22.3], [74.6, -45.8, 91.5, -15.3, 22.27]]) {
     f.box(l, deck - 0.2, z, r, h - 0.12, d, 0xb79986)
     f.box(l - 0.09, h - 0.12, z - 0.09, r + 0.09, h, d + 0.09, 0x938d82)

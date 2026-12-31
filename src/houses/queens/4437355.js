@@ -1,8 +1,11 @@
 import { rowFrame } from '../../row-frame.js'
+import { archHead } from '../../kit/arches.js'
+import { lancetHalf } from '../../kit/lancet.js'
+import { roundel } from '../../kit/roundels.js'
 import { panel } from '../../kit/panel.js'
 
 // Tifereth Israel. In this frame positive z is out toward 54th Avenue.
-const blue = 0xc1cdd1, seam = 0x83949e, cream = 0xffeed0, shade = 0xbfae95
+const blue = 0xc1cdd1, seam = 0xa5b3bc, cream = 0xffeed0, shade = 0xbfae95
 const gold = 0xc38d46, gilt = 0xe3b873, iron = 0x302d2c, pane = 0x41444a
 const stone = 0xd5c6b4, oak = 0x763f31, walnut = 0x4a2721, copper = 0x536863
 const mid = 3.447
@@ -13,13 +16,13 @@ function strip({ face }, [x, y], [a, b], w, z, color) {
   face([[x - u, y - v, z], [a - u, b - v, z], [a + u, b + v, z], [x + u, y + v, z]], color)
 }
 
-function arc(f, x, y, r, lift, z, trim, fill, width, kind = 0, point = false) {
+function arc(f, x, y, r, lift, z, trim, fill, width) {
   let prev
   for (let i = -10; i <= 10; i++) {
     const t = i * Math.PI / 20
-    const p = [x + r * Math.sin(t), y + lift * Math.cos(t) * (point ? 1 - Math.abs(Math.sin(t)) * 0.55 : 1)]
+    const p = [x + r * Math.sin(t), y + lift * Math.cos(t)]
     if (prev) {
-      f.face([[x, y, z], [...p, z], [...prev, z]], fill, kind)
+      f.face([[x, y, z], [...p, z], [...prev, z]], fill)
       strip(f, prev, p, width, z + 0.012, trim)
     }
     prev = p
@@ -41,9 +44,32 @@ function light(f, x, y, w, spring, lift, bar, pointed) {
   panel(f, l, y, r, spring, 0.042, pane, 9.375)
   f.box(l, bar, 0.035, r, bar + 0.054, 0.113, cream)
   if (!lift) return
-  arc(f, x, spring, w + 0.061, lift + 0.068, 0.055, shade, cream, 0.132, 0, pointed)
-  arc(f, x, spring, w + 0.041, lift + 0.041, 0.099, cream, cream, 0.087, 0, pointed)
-  arc(f, x, spring, w - 0.01, lift, 0.108, shade, pane, 0.019, 9.375, pointed)
+  // Keep the head glazing in the sash plane. Return both edges of the hood.
+  function head({ fan, band }) {
+    fan(0.042, pane, 9.375)
+    band(0, 0.042, 0, 0.13, shade)
+    band(0, 0.13, 0.105, 0.13, cream)
+    band(0.105, 0.13, 0.105, 0, shade)
+  }
+  if (!pointed) archHead(f, { x, spring, radius: w, rise: lift, segments: 16 }, head)
+  else for (const side of [-1, 1]) {
+    lancetHalf(f, { x, spring, side, radius: w, rise: lift, segments: 7 }, head)
+  }
+}
+
+function rose(f) {
+  roundel(f, { x: mid, y: 7.94, segments: 36 }, ({ disc, band }) => {
+    disc(0.55, 0.135, 0x425866, 9.375)
+    band(0.55, 0.135, 0.55, 0.183, shade)
+    band(0.55, 0.183, 0.62, 0.183, cream)
+    band(0.62, 0.183, 0.62, 0.026, shade)
+  })
+  // Two opposite points read much lighter than the mottled blue centre.
+  for (const s of [-1, 1]) {
+    const p = (x, y) => [mid + s * x, 7.94 + s * y, 0.147]
+    f.face([p(0.312, 0), p(0.468, 0.27), p(0.156, 0.27)], 0xd4dad7, 9.375)
+  }
+  star(f, mid, 7.94, 0.54, 0.162, cream)
 }
 
 function front(f) {
@@ -52,7 +78,14 @@ function front(f) {
     light(f, mid + side * 2.5, 5.81, 0.35, 7.68, 0.37, 6.88)
     light(f, mid + side * 2.17, 3.48, 0.331, 4.42, 0.41, 4.02, true)
   }
-  arc(f, mid, 7.62, 1.35, 1.01, 0.02, shade, cream, 0.07)
+  // The lancets, square light and rose share one broad cream surround.
+  panel(f, mid - 1.35, 5.74, mid + 1.35, 7.62, 0.026, cream)
+  archHead(f, { x: mid, spring: 7.62, radius: 1.35, rise: 1.01, segments: 24 }, ({ fan, band }) => {
+    fan(0.026, cream)
+    band(0, 0.026, 0, 0.107, shade)
+    band(0, 0.107, 0.05, 0.107, cream)
+    band(0.05, 0.107, 0.05, 0, shade)
+  })
   for (const s of [-1, 1]) {
     const x = mid + s * 0.98
     light(f, x, 5.81, 0.225, 7.79, 0.48, 6.88, true)
@@ -61,8 +94,8 @@ function front(f) {
   light(f, mid, 5.81, 0.51, 7.22, 0, 6.46)
   box(mid - 0.68, 7.19, 0.039, mid + 0.68, 7.32, 0.154, cream)
   box(2.04, 5.68, 0.025, 4.85, 5.74, 0.169, shade)
-  for (const s of [-1, 1]) arc(f, mid, 7.94, 0.568, s * 0.568, 0.135, cream, 0x2b3544, 0.076, 9.375)
-  star(f, mid, 7.94, 0.54, 0.162, cream)
+  panel(f, mid - 0.68, 7.32, mid + 0.68, 7.94, 0.072, cream)
+  rose(f)
 
   // Paired timber leaves under a single arched head, with raised stiles.
   box(2.45, 2.3, -0.08, 4.444, 4.06, 0.125, walnut)
@@ -87,6 +120,61 @@ function front(f) {
   for (const s of [-1, 1]) arc(f, 2.11, 4.04, 0.106, s * 0.106, 0.07, gold, iron, 0.012)
 }
 
+function fanHood(f, x) {
+  const { face, box } = f
+  const sill = 9.88
+  // Width from the centre at each turn of the ogee; the gold lip stands
+  // forward of the cream field. Carry the exposed profile over the top.
+  const hood = [[0.51, sill], [0.5, 10.05], [0.45, 10.18], [0.36, 10.3],
+    [0.18, 10.48], [0.07, 10.62], [0, 10.8]]
+  for (const side of [-1, 1]) {
+    const p = ([dx, y], z) => [x + side * dx, y, z]
+    const lip = ([dx, y], z = 0.216) => p([dx * 0.88, sill + (y - sill) * 0.84], z)
+    for (let i = 1; i < hood.length; i++) {
+      const a = hood[i - 1], b = hood[i]
+      face([[x, sill, 0.17], p(a, 0.17), p(b, 0.17)], cream)
+      face([[x, sill, -0.1], p(a, -0.1), p(b, -0.1)], shade)
+      face([p(a, -0.1), p(b, -0.1), p(b, 0.216), p(a, 0.216)], copper)
+      face([p(a, 0.216), p(b, 0.216), lip(b), lip(a)], gold)
+      face([lip(a), lip(b), lip(b, 0.17), lip(a, 0.17)], cream)
+    }
+
+    // Half of the small central swag, then the tapering out-turned drop.
+    for (const outline of [
+      [[0, 9.66, 0, 9.54], [0.09, 9.68, 0.1, 9.57], [0.18, 9.76, 0.21, 9.71]],
+      [[0.17, 9.79, 0.38, 9.79], [0.2, 9.63, 0.36, 9.64], [0.27, 9.48, 0.38, 9.51],
+        [0.4, 9.37, 0.45, 9.44], [0.54, 9.34, 0.54, 9.4], [0.59, 9.36, 0.57, 9.42]],
+    ]) {
+      let prev
+      for (const [u, y, v, h] of outline) {
+        const a = p([u, y], 0.19), b = p([v, h], 0.19)
+        const c = p([u, y], 0.077), d = p([v, h], 0.077)
+        if (prev) {
+          face([prev.a, prev.b, b, a], gold)
+          face([prev.a, prev.c, c, a], shade)
+          face([prev.b, prev.d, d, b], gilt)
+        }
+        prev = { a, b, c, d }
+      }
+      face([prev.a, prev.b, prev.d, prev.c], gold)
+    }
+  }
+  // Fold the shell about its hub rather than painting rays on the wall.
+  let prev
+  for (let i = 0; i <= 20; i++) {
+    const a = Math.PI * i / 20
+    const edge = [x + 0.407 * Math.cos(a), sill + 0.36 * Math.sin(a), i % 2 ? 0.237 : 0.175]
+    if (prev) face([[x, sill, 0.209], prev, edge], i % 2 ? gilt : gold)
+    prev = edge
+  }
+  archHead(f, { x, spring: sill, radius: 0.119, rise: 0.095, segments: 10 }, ({ fan, band }) => {
+    fan(0.236, gold)
+    band(0, 0.236, 0.028, 0.21, gilt)
+  })
+  box(x - 0.49, 9.78, 0.06, x + 0.49, sill, 0.254, cream)
+  box(x - 0.018, 10.71, 0.064, x + 0.018, 10.95, 0.136, copper)
+}
+
 function crown(f) {
   const { face, box } = f
   // Lower scalloped edge and matching gold moulding under the parapet.
@@ -96,10 +184,15 @@ function crown(f) {
       const a = Math.PI * i / 24, p = [x - r * Math.cos(a), 7.76 + rise * Math.sin(a)]
       if (prev) {
         face([[...prev, 0.077], [...p, 0.077], [p[0], 10.18, 0.077], [prev[0], 10.18, 0.077]], cream)
-        strip(f, prev, p, 0.053, 0.113, gold)
+        face([[...prev, 0], [...p, 0], [...p, 0.077], [...prev, 0.077]], shade)
       }
       prev = p
     }
+    archHead(f, { x, spring: 7.76, radius: r, rise, segments: 24 }, ({ band }) => {
+      band(0, 0.077, 0, 0.136, gold)
+      band(0, 0.136, 0.052, 0.136, gold)
+      band(0.052, 0.136, 0.073, 0.077, cream)
+    })
   }
   for (const x of [0.165, 1.767, 5.127, 6.729]) {
     box(x - 0.097, 7.67, 0.052, x + 0.097, 7.78, 0.15, gilt)
@@ -123,20 +216,15 @@ function crown(f) {
       const b = x + a
       box(b - 0.19, 10.04, -0.18, b + 0.19, 10.2, 0.212, cream)
       box(b - 0.222, 10.19, -0.22, b + 0.222, 10.247, 0.236, copper)
-      for (const d of [-0.094, 0.094]) {
+      // One bracket on the outer cap, two on the inner.
+      for (const d of a * s > 0 ? [0] : [-0.094, 0.094]) {
         box(b + d - 0.06, 9.49, 0.067, b + d + 0.06, 10.07, 0.193, shade)
+        box(b + d - 0.074, 9.53, 0.17, b + d + 0.074, 9.59, 0.227, cream)
+        box(b + d - 0.077, 9.91, 0.17, b + d + 0.077, 10.018, 0.227, cream)
         box(b + d - 0.046, 9.59, 0.184, b + d + 0.046, 9.91, 0.21, gold)
       }
     }
-    arc(f, x, 10.01, 0.53, 0.81, 0.126, gold, cream, 0.055, 0, true)
-    arc(f, x, 10.009, 0.414, 0.36, 0.151, gold, gilt, 0.034)
-    for (let i = 1; i < 10; i++) {
-      const a = Math.PI * i / 10
-      strip(f, [x, 10.01], [x + 0.414 * Math.cos(a), 10.01 + 0.36 * Math.sin(a)], 0.023, 0.17, gold)
-    }
-    box(x - 0.49, 9.93, 0.06, x + 0.49, 10.018, 0.23, cream)
-    for (const t of [-1, 1]) arc(f, x + t * 0.26, 9.91, 0.158, -0.337, 0.139, gold, gilt, 0.034, 0, true)
-    box(x - 0.02, 10.71, 0.044, x + 0.02, 10.95, 0.136, copper)
+    fanHood(f, x)
   }
   const point = i => [mid + 0.11 * i, 9.84 - 0.234 * (0.11 * i) ** 2]
   for (let i = -12; i < 12; i++) strip(f, point(i), point(i + 1), 0.053, 0.14, gold)
@@ -179,7 +267,7 @@ function steps(f) {
   panel(f, 2.215, -0.447, 4.679, base, z + 0.011, 0x873f30)
   for (let j = -3; j < 21; j++) {
     const y = j * 0.092, l = 0.04 + Math.max(0, (y - 0.2) * 1.21), r = 2 * mid - l
-    panel(f, l, y, r, y + 0.016, z + 0.035, shade)
+    panel(f, l, y, r, y + 0.016, z + 0.035, 0xb7866e)
     for (let x = l + 0.18; x < r - 0.05; x += 0.335) {
       panel(f, x, y + 0.013, x + 0.011, y + 0.091, z + 0.035, 0xb98063)
     }

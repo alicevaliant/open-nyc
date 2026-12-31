@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { packHouse, assertTriangleAreas, meshProbe } from '../../../support/house-mesh.js'
+import { packHouse, assertTriangleAreas, meshProbe, outwardPoints } from '../../../support/house-mesh.js'
 import { Vector3 } from 'three'
 import { TILE } from '../../../src/geo.js'
 import { draw } from '../../../src/houses/queens/4079979.js'
@@ -49,4 +49,37 @@ test('Ten tall sash in two recesses, radial glass and open lantern', () => {
   assert.ok(front(16.68,4.57).d < -0.42)
   close(top(16.55,4.72).h,10.14)
   assert.equal(front(16.55,9.19),undefined)
+})
+
+test('The roof runs out over both recessed sash banks to the white cornice', () => {
+  for (const i of [2, 6]) {
+    const local = outwardPoints(position, spec.ring.slice(i, i+2))
+    const probe = meshProbe(local, index, detail)
+    const height = z => probe([3, 9, z], [0, -1, 0]).y
+    assert.ok(height(0.15) > height(0.6) && height(0.6) > height(1.15))
+    close(height(1.29), 6.01)
+  }
+})
+
+test('Both blind arches and the paired glazed doors sit behind their masonry faces', () => {
+  // Distinct normals for the three projections. Probe around the photo axes,
+  // not through the adjacent piers or high sills.
+  function wall(i, axis) {
+    const local = outwardPoints(position, spec.ring.slice(i, i+2))
+    const probe = meshProbe(local, index, detail)
+    return (x, h) => probe([axis+x, h, 2], [0, 0, -1])
+  }
+  for (const sample of [wall(0, 3.135), wall(8, 3.178)]) {
+    const brick = sample(0.74, 3.45).z
+    assert.ok(sample(0, 3.45).z < brick - 0.15)
+    assert.ok(sample(0, 4.21).z < brick - 0.15)
+    assert.ok(sample(0.43, 3.45).z > brick)
+  }
+  const door = wall(4, 2.522)
+  for (const side of [-1, 1]) {
+    const leaf = door(side*0.4, 3)
+    assert.equal(leaf.kind, 9.375)
+    assert.ok(leaf.z < door(side*1.5, 3).z - 0.1)
+    assert.ok(door(side*0.4, 4.1).z > door(side*0.93, 3).z)
+  }
 })

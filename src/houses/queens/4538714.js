@@ -1,5 +1,6 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { rectReveal, sashFrame } from '../../kit/sash.js'
 import { lettering } from '../../lettering.js'
 
 const ash = 0xb49e92, joint = 0x766963, stone = 0xd5c4ae, band = 0x98887d
@@ -8,7 +9,7 @@ const pewter = 0x878385, metal = 0xb8ada0, iron = 0x343336, glass = 0x829bae
 // West-facing portico frame: right is toward Melbourne Avenue.
 function pier(f, l, r, n) {
   const { box } = f
-  box(l, -0.54, -1.25, r, 3.22, -0.02, joint)
+  box(l, -0.54, -1.25, r, 3.22, -0.02, 0x938178)
   for (let j = 0; j < 16; j++) {
     const y = j * 3.22 / 16
     for (let i = 0; i < n; i++) {
@@ -16,7 +17,11 @@ function pier(f, l, r, n) {
       panel(f, x + 0.007, y, x + (r - l) / n - 0.007, y + 0.19, 0, j < 4 ? pewter : ash)
     }
   }
-  box(l - 0.038, 0.69, -0.12, r + 0.038, 0.92, 0.065, stone)
+  // A short vertical lip below the pitched wash on the darker plinth.
+  const a = l - 0.038, b = r + 0.038
+  box(a, 0.69, -0.12, b, 0.76, 0.1, stone)
+  f.face([[a, 0.76, 0.1], [b, 0.76, 0.1], [b, 0.92, 0], [a, 0.92, 0]], stone, 0, 1.06)
+  for (const x of [a, b]) f.face([[x, 0.76, 0], [x, 0.76, 0.1], [x, 0.92, 0]], stone, 0, 0.82)
 }
 
 function gate({ face, box }) {
@@ -71,18 +76,41 @@ function portico(f) {
   gate(f)
 }
 
+// The row directly behind the beam has individual pale heads, not the
+// continuous band of glazing above it. Set the lights back in the masonry.
+function lowerBay(f, x) {
+  const l = x - 1.24, r = x, wall = -15.23, masonry = 0xb7abaa, lintel = 0xdbd9d1
+  for (const [a, b] of [[l - 0.38, l], [r, r + 0.38]]) {
+    panel(f, a, 4.48, b, 8.44, wall, masonry)
+  }
+  panel(f, l, 4.48, r, 5.22, wall, masonry)
+  panel(f, l, 7.27, r, 8.44, wall, masonry)
+  rectReveal(f, l, 5.22, r, 7.27, { from: wall, to: -15.42, color: band, light: [1, 0.82, 0.6, 0.75] })
+  panel(f, l, 5.22, r, 7.27, -15.42, iron)
+  panel(f, l + 0.07, 5.86, r - 0.07, 7.18, -15.39, 0x768592, 9.375)
+  sashFrame(f, l, 5.22, r, 7.27, {
+    stiles: [0.07, -15.35, metal], rails: [0.07, -15.35, metal], at: [5.79, 6.75, 7.18], inset: 0.07,
+  })
+  f.box(l - 0.31, 7.27, wall, r + 0.31, 7.43, -15.18, lintel)
+  for (const a of [l - 0.31, r]) panel(f, a, 6.97, a + 0.31, 7.27, -15.18, lintel)
+}
+
 function classrooms(f) {
-  // Two strips above the gate establish the spacing. Continue that module
-  // only across the central section of the west-facing classroom wall.
-  for (const y of [4.48, 8.44, 12.4, 16.36, 20.32]) {
-    f.box(-12.27, y - 0.12, -15.56, 14.35, y, -15.33, metal)
+  // Extend the observed 2.04 m pitch only across the central section.
+  f.box(-12.5, 4.36, -15.56, 14.35, 4.48, -15.18, metal)
+  for (let i = -5; i <= 7; i++) lowerBay(f, -0.68 + i * 2.04)
+  for (const y of [8.44, 12.4, 16.36, 20.32]) {
+    f.box(-12.5, y - 0.08, -15.56, 14.35, y, -15.17, metal)
+    f.box(-12.5, y + 1.97, -15.56, 14.35, y + 2.05, -15.23, metal)
     for (let i = -5; i <= 7; i++) {
       const x = -0.68 + i * 2.04
-      panel(f, x - 1.24, y, x + 0.67, y + 2.94, -15.414, metal)
-      panel(f, x - 1.19, y + 0.06, x + 0.61, y + 2.85, -15.388, iron)
-      panel(f, x - 1.18, y + 0.59, x, y + 2.82, -15.36, glass, 9.375)
-      f.box(x, y, -15.44, x + 0.085, y + 2.87, -15.3, metal)
-      for (const v of [0.56, 1.24]) panel(f, x - 1.19, y + v, x + 0.6, y + v + 0.043, -15.327, metal)
+      // Narrow dark panels have only the lower rail. The upper divider
+      // stops at the stile of the broad light.
+      panel(f, x - 1.28, y, x + 0.76, y + 1.97, -15.41, 0x454854)
+      panel(f, x - 1.19, y + 0.56, x, y + 1.97, -15.36, glass, 9.375)
+      for (const a of [x - 1.31, x]) f.box(a, y, -15.44, a + 0.12, y + 1.97, -15.26, metal)
+      panel(f, x - 1.19, y + 0.49, x + 0.73, y + 0.56, -15.3, metal)
+      panel(f, x - 1.19, y + 1.24, x, y + 1.3, -15.3, metal)
     }
   }
 }

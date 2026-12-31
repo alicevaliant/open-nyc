@@ -129,7 +129,7 @@
         960,
         720
       ],
-      "observed": "Six masonry blocks across the left pier, about five on the right, darker base and pale sloped cap, gold capitals between projecting horizontal bands. Five risers to the right of a low wall with pipe rails. Iron bars and two circular motifs at the rear. Upper strip of glazing behind, dark narrow panels beside the divided lights and a separate row of window heads below."
+      "observed": "Six masonry blocks across the left pier, about five on the right, darker base and pale sloped cap, gold capitals between projecting horizontal bands. Five risers to the right of a low wall with pipe rails. Iron bars and two circular motifs at the rear. Behind the beam, four complete pale window heads turn down at both ends, with partial heads beyond. The cropped far left shows dark glazing below a horizontal rail. In the higher strip a low rail crosses broad and narrow panels, but a second divider crosses only the broad lights."
     }
   ],
   "fit": {
@@ -137,7 +137,7 @@
     "source": "USGS NY_NewYorkCity EPT levels 0–8",
     "ground": "Median 26.95 m, 25 class 2 points x −5 to −1.4, d 33 to 42; Melbourne edge 26.33 m (143 points). Model uses one flat grade −0.68.",
     "roof": "Main long plane 22.46 + 0.227x + 0.0026d; median absolute residual 0.048 m over 1,634 returns in x 17.5–25, d 5–92. Upper plant 32.48 m (206 points, 0.045 m median absolute residual) over the 28.78 m deck. Opposing west wing slopes 15.48 − 0.188d and 0.21d − 3.9 (209 and 397 points in inset strips; median absolute errors 0.098 and 0.040 m). Portico roof around 4.68 m, low south wing 6.7 m behind a raised rim. In-sample comparisons only.",
-    "controls": "Pinhole fit of [s,y,t,u,v] control points in metres and preview pixels from top left. After correcting the upper window module from 2.44 to 2.04 m and reducing the front beam height: 5.47 px RMS across 20 controls. Largest residual about 13 px at the beam’s right end.",
+    "controls": "Pinhole fit of [s,y,t,u,v] control points in metres and preview pixels from top left. After correcting the upper window module from 2.44 to 2.04 m and reducing the front beam height: 5.47 px RMS across 20 controls. Largest residual about 13 px at the beam’s right end. A pinhole refit to the same controls projects the eight inner head corners of the four lower windows within 5 px of the photo (3.3 px RMS). These openings follow the 2.04 m pitch, with heads at y 7.27 m and opening width 1.24 m. At right the upper strip spans roughly 100 px vertically beside a 2.04 m bay of about the same pixel width; the fitted strip is 2.05 m tall.",
     "points": [
       [
         0,
@@ -283,6 +283,6 @@
   },
   "caveats": [
     "The geotag is not the reconstructed camera. The portico is fitted to one 2013 view; the width of the unseen return and the gate depth are estimates. No attempt at the figurative iron infill.",
-    "The upper window cadence is continued across the central section and repeated vertically by inference. Other elevations are plain. Wing edges, setbacks and roof equipment simplified from the scan. The sunken area north of the entry is not excavated."
+    "Lower sills and rails follow the sliver at the left edge. Recess depths and the profile of the pier caps are estimates. Both window rhythms continue across the central section, with the upper strip repeated vertically by inference. Other elevations are plain. Wing edges, setbacks and roof equipment simplified from the scan. The sunken area north of the entry is not excavated."
   ]
 }

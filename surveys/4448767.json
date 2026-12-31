@@ -149,7 +149,7 @@
         960,
         640
       ],
-      "observed": "Above the fenced rise: pink-beige masonry, three ranks of blue-grey windows on a recessed slab and projecting right wing. Large top lights, narrower vertical panes, deep dark lintels and painted lower panels. A narrow shadow separates the wing from the blind right pier with its dark rectangular relief. Trees obscure the middle and much of the left; ground level hidden."
+      "observed": "Above the fenced rise: pink-beige masonry, three ranks of blue-grey windows on a recessed slab and projecting right wing. Large top lights, narrower vertical panes, deep dark lintels and blue lower panels. On the wing the fifth and eighth upper windows from the left appear to have a broader left light. Five box shapes with dark undersides interrupt the right side of the lowest visible windows, from the fifth bay through the ninth. A narrow shadow separates the wing from the blind right pier. Its dark relief has a broad top, an inset left edge and a narrow ledge below. Trees obscure the middle and much of the left; ground level hidden."
     }
   ],
   "fit": {
@@ -205,10 +205,10 @@
     ],
     "slopes": "Class 1, elevations 46–50. Left x=-6.6..-0.3 z=-6..1: slope -0.42 along z (104 points, 0.07 m median absolute residual); rear x=87.1..93.4 z=-61..-54: +0.43 (87, 0.03 m).",
     "projection": "Pinhole estimate from camera geotag, 28 mm equivalent and right corner marks [800,312], [806,316], [875,309]. Refined eye (x,elevation,z) = (106.52,21.84,128.28); local yaw -29.18°, tilt up 12.19°, roll -0.17°, f=741.31 px. Right bay centres around x=651,667,684,701,718,736,753,771,790. Shortened run to 95.5% and added side margins; recessed run corrected from 22 to 21 after checking clear inner centres near x=410,422,434,446,458,470,483.",
-    "check": "Packed mean pane positions on top row x=650.4,666.7,683.2,700.1,717.3,734.8,752.7,771,789.6 px, each <1.3 px horizontally from wing marks. Lowered centre run by 0.42 m after projection. Trees prevent independent count there."
+    "check": "Packed upper transom centres x=650.1,666.3,682.8,699.7,716.8,734.3,752.2,770.4,789 px, within 2 px of wing marks. Rightmost window heads near y=324,348,374 suggest a 3.85 m pitch. The five insert fronts project to (722,387), (740,386), (758,385), (777,384), (796,383) px, just above the dark strips. Lowered centre run by 0.42 m after projection. Trees prevent independent count there."
   },
   "caveats": [
-    "Partial elevation, not an entrance study. The spacing continues through trees by inference. Window depths and colours estimated; plaque shown only in silhouette. No claim for the obscured base, other elevations or exact mechanical equipment.",
+    "Partial elevation, not an entrance study. The spacing continues through trees by inference. Window and insert depths, colours and light divisions estimated. Only the broad raised shapes of the relief are inferred, not its subject. No claim for the obscured base, other elevations or exact mechanical equipment.",
     "The site rises steeply in the photograph. Terrain stays flat in the viewer, using a single grade at the central facade; lower walls simplified. Raised roof footprints and sunken court edges approximate."
   ]
 }

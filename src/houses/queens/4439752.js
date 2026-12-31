@@ -1,5 +1,6 @@
 import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
+import { panel } from '../../kit/panel.js'
 
 const brick = 0x985e48, edge = 0xa66e54, deep = 0x703f32
 const metal = 0x454444, rail = 0x3b3737, frame = 0xadaea7, stone = 0x685851
@@ -26,27 +27,50 @@ function arc(x, y, h, r) {
 function opening(f, z, [x, y, top, r, type]) {
   const { face, box } = f
   const blind = type === 'blind', vent = type === 'vent', entry = type === 'entry'
+  const shoulderLight = type === 'shoulder'
+  const stepped = entry || shoulderLight || type === 'tower'
   const h = top - r
   const lip = blind ? 0.06 : entry ? 0.2 : 0.113
   const back = z - (blind ? 0.105 : entry ? 0.36 : 0.24)
   const cut = arc(x, y, h, r), outer = arc(x, y, h, r + lip)
-  const rim = arc(x, y, h, r - 0.045)
+  // The deep round openings have a second brick edge before the inset frame.
+  const inset = stepped ? 0.072 : 0
+  const inner = stepped ? arc(x, y, h, r - inset) : cut
+  const rim = arc(x, y, h, r - inset - 0.045)
+  const step = z - (entry ? 0.16 : 0.095)
   for (let j = 0; j < cut.length; j++) {
     const k = (j + 1) % cut.length, head = j > 0 && j < cut.length - 2
-    face([[...cut[j], back], [...cut[k], back], [...cut[k], z], [...cut[j], z]], deep, 0, 0.78)
-    if (!k) continue
+    if (!k) {
+      face([[...cut[j], back], [...cut[k], back], [...cut[k], z], [...cut[j], z]], deep, 0, 0.78)
+      continue
+    }
+    if (stepped) {
+      face([[...inner[j], back], [...inner[k], back], [...inner[k], step], [...inner[j], step]], deep, 0, 0.63)
+      face([[...inner[j], step], [...inner[k], step], [...cut[k], step], [...cut[j], step]], brick)
+    }
+    const start = stepped ? step : back
+    face([[...cut[j], start], [...cut[k], start], [...cut[k], z + 0.027], [...cut[j], z + 0.027]], deep, 0, 0.78)
+    if (stepped) face([[...outer[j], z], [...outer[k], z], [...outer[k], z + 0.027], [...outer[j], z + 0.027]], deep)
     face([[...cut[j], z + 0.027], [...cut[k], z + 0.027], [...outer[k], z + 0.027], [...outer[j], z + 0.027]],
       head && j % 2 ? 0x8b503e : edge)
-    if (!blind) face([[...cut[j], back + 0.038], [...cut[k], back + 0.038],
+    if (!blind) face([[...inner[j], back + 0.038], [...inner[k], back + 0.038],
       [...rim[k], back + 0.038], [...rim[j], back + 0.038]], frame)
   }
-  const pane = blind ? 0x804937 : vent ? dark : 0x40505c
+  const pane = blind ? 0x804937 : vent || shoulderLight ? dark : 0x40505c
   const kind = blind || vent ? 0 : 9.375
   face(rect(x - r, y, x + r, h).map(p => [...p, back]), pane, kind)
-  for (let j = 1; j <= 12; j++) face([[x, h, back], [...cut[j], back], [...cut[j + 1], back]], pane, kind)
+  for (let j = 1; j <= 12; j++) face([[x, h, back], [...cut[j], back], [...cut[j + 1], back]],
+    shoulderLight ? 0x616868 : pane, shoulderLight ? 0 : kind)
   if (blind) return cut
   box(x - r - 0.045, y - 0.059, back, x + r + 0.045, y + 0.017, z + 0.069, metal)
-  if (vent) {
+  if (shoulderLight) {
+    // Dark split light beneath an opaque head, not the tower's through mullion.
+    const half = r - inset
+    for (const dx of [-half + 0.05, 0, half - 0.05])
+      box(x + dx - 0.03, y, back, x + dx + 0.03, h, back + 0.061, metal)
+    for (const v of [y + 0.46, h - 0.07])
+      box(x - half, v, back, x + half, v + 0.07, back + 0.068, 0x727977)
+  } else if (vent) {
     for (let v = y + 0.08; v < top - 0.05; v += 0.107) {
       const w = Math.sqrt(r * r - Math.max(0, v - h) ** 2) - 0.018
       face([[x - w, v, back + 0.066], [x + w, v, back + 0.066],
@@ -77,21 +101,27 @@ function pierced(f, outline, z, openings) {
   }
 }
 
-function belt({ box }, l, r, z, y, n) {
+function belt(f, l, r, z, y, n) {
+  const { box } = f
+  panel(f, l, y + 0.08, r, y + 0.68, z + 0.017, 0x844d3b)
   box(l, y, z - 0.04, r, y + 0.085, z + 0.117, edge)
+  box(l, y + 0.58, z - 0.03, r, y + 0.681, z + 0.108, brick)
   box(l, y + 0.68, z - 0.04, r, y + 0.766, z + 0.131, stone)
   for (let j = 0; j <= n; j++) {
     const x = l + j * (r - l) / n
-    box(x - 0.043, y + 0.08, z - 0.01, x + 0.043, y + 0.69, z + 0.086, edge)
+    box(x - 0.056, y + 0.08, z - 0.01, x + 0.056, y + 0.585, z + 0.119, edge)
   }
 }
 
 // Recessed vertical panels extend through the brick piers into arched heads.
-function pier(f, x, z, width, top, split) {
+function pier(f, x, z, width, top, split, turret = false) {
   const { box } = f
   const l = x - width / 2, r = x + width / 2
-  box(l, 0.64, z - 0.26, r, split, z + 0.087, 0x8a503c)
-  for (const u of [l, r - 0.138]) box(u, 0.61, z - 0.26, u + 0.138, split, z + 0.18, edge)
+  box(l, 0.64, z - 0.26, r, split, z + (turret ? 0.043 : 0.087), 0x8a503c)
+  // The thin turrets have another blind arch below the cap; the tower panels are square here.
+  for (const u of [l, r - 0.138]) box(u, 0.61, z - 0.26, u + 0.138, turret ? 5.12 : split, z + 0.18, edge)
+  if (turret) pierced(f, rect(l, 5.12, r, split), z + 0.18,
+    [[x, 5.19, split - 0.27, width * 0.31, 'blind']])
   for (const y of [4.38, 5.06, split - 0.167]) box(l, y, z + 0.075, r, y + 0.117, z + 0.2, brick)
   box(l, split, z - 0.24, r, top, z + 0.043, deep)
   pierced(f, rect(l, split, r, top), z + 0.18, [[x, split + 0.13, top - 0.29, width * 0.292, 'blind']])
@@ -145,7 +175,7 @@ function belfry(f) {
   box(4.74, 0.61, -1.01, 5.01, 20.19, -0.43, brick)
   box(0.42, 0.61, -3.33, 0.8, 20.19, -3.02, brick)
   pierced(f, rect(0.42, 0.64, 5.01, 20.21), -0.55, [
-    [2.86, 1.06, 3.79, 0.91, 'entry'], [2.7, 5.14, 8.84, 0.58], [2.7, 10.89, 12.56, 0.27, 'vent'],
+    [2.86, 1.06, 3.79, 0.91, 'entry'], [2.7, 5.14, 8.84, 0.58, 'tower'], [2.7, 10.89, 12.56, 0.27, 'vent'],
     [1.72, 16.74, 18.77, 0.31, 'vent'], [2.7, 16.74, 19.49, 0.41, 'vent'], [3.68, 16.74, 18.77, 0.31, 'vent'],
   ])
   pierced(left, rect(-3.33, 0.64, -0.55, 20.21), 0, [[-1.38, 16.74, 19.08, 0.29, 'vent']])
@@ -186,7 +216,7 @@ function shoulder(f, west) {
   box(l, -1.35, -3.78, r, 0.7, -2.35, stone)
   box(l, 0.68, -3.78, r, 10.2, -2.9, brick)
   pierced(f, [[l, 0.68], [r, 0.68], ...(west ? [b, a] : [a, b])], -2.57,
-    west ? [[-0.92, 0.78, 3.53, 0.58], [-1.02, 5.16, 8.32, 0.44, 'vent']] : [])
+    west ? [[-0.92, 0.78, 3.53, 0.58, 'shoulder'], [-1.02, 5.16, 8.32, 0.44, 'vent']] : [])
   face([[...a, -3.78], [...b, -3.78], [end, 10.13, -3.78], [x, 10.13, -3.78]], brick)
   face([[...a, -2.35], [...b, -2.35], [...b, -3.78], [...a, -3.78]], stone)
   for (let j = 0; j < 4; j++) {
@@ -204,8 +234,8 @@ function shoulder(f, west) {
   belt(f, l + 0.31, r - 0.31, -2.57, 4.36, 7)
   box(x - 0.48, -1.35, -3.14, x + 0.48, 0.68, -1.97, stone)
   box(x - 0.41, 0.67, -3.02, x + 0.41, 13.91, -2.31, brick)
-  pier(f, x, -2.26, 0.92, 13.92, 10.71)
-  if (west) pier(side(f, x - 0.39), -2.56, 0, 0.89, 13.92, 10.71)
+  pier(f, x, -2.26, 0.92, 13.92, 10.71, true)
+  if (west) pier(side(f, x - 0.39), -2.56, 0, 0.89, 13.92, 10.71, true)
   for (const h of [10.66, 13.84]) box(x - 0.59, h, -3.11, x + 0.56, h + 0.16, -1.99, edge)
   box(x - 0.62, 14, -3.14, x + 0.59, 14.05, -1.97, metal)
 }

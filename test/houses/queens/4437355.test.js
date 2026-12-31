@@ -55,6 +55,29 @@ test('arched sash, rose light and lower lancets stand behind the cream sills', (
   assert.ok(hit(-2, 6.2, 3.1, [1, 0, 0]).kind > 9.125)
 })
 
+test('paired fan hoods rise above the cornice and hang curved drops below the sills', () => {
+  for (const x of [0.947, 5.947]) {
+    close(front(x, 10.35).d, -0.17)
+    close(front(x, 9.83).d, -0.254)
+    close(front(x, 9.6).d, -0.19)
+    for (const s of [-1, 1]) {
+      close(front(x + s * 0.28, 9.65).d, -0.19)
+      close(front(x + s * 0.45, 9.4).d, -0.19)
+      close(front(x + s * 0.28, 9.4).d, -0.077)
+    }
+  }
+})
+
+test('recesses continue above the spring and the central three lights share a surround', () => {
+  for (const x of [0.947, 2.467, 4.427, 5.947]) {
+    const head = front(x, 7.95)
+    assert.ok(head.kind > 9.125)
+    close(head.d, -0.042)
+  }
+  close(front(3.447, 8.526).d, -0.183)
+  close(front(3.447, 8.589).d, -0.026)
+})
+
 test('both stair runs reach the landing and stop before the sidewalk', () => {
   for (const s of [-1, 1]) {
     for (let i = 0; i < 11; i++) {

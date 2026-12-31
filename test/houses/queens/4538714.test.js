@@ -46,3 +46,27 @@ test('west portal returns, stair risers, recessed gate and classroom strip', () 
   near(west(5.5, 3.27).distance, 1.71)
   assert.equal(west(5, 9.96).kind, 9.375)
 })
+
+test('149th Street: pale returns flank inset windows below the continuous strip', () => {
+  const west = (s, y) => hit(-3, y, 42.3 - s, 1, 0, 0)
+  for (let i = 0; i < 5; i++) {
+    const center = -1.3 + 2.04 * i
+    const pane = west(center, 6.42)
+    assert.equal(pane.kind, 9.375)
+    near(pane.distance - west(center + 0.8, 6.42).distance, 0.16)
+    near(pane.distance - west(center, 7.34).distance, 0.21)
+    for (const side of [-0.8, 0.8]) near(west(center + side, 7.12).distance, 16.98)
+  }
+  // The divider in the broad light ends before the narrow dark panel.
+  near(west(-1.3, 9.71).distance, 17.1)
+  near(west(-0.4, 9.71).distance, 17.21)
+  near(west(-1.3, 10.8).distance, 17.3)
+})
+
+test('both entrance piers: pale caps slope back above the lip', () => {
+  for (const s of [1.1, 8.5]) {
+    const depth = y => hit(-3, y, 42.3 - s, 1, 0, 0).distance
+    near(depth(0.72), 1.7)
+    near(depth(0.9) - depth(0.82), 0.05)
+  }
+})

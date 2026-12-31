@@ -1,5 +1,7 @@
 import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
+import { archHead } from '../../kit/arches.js'
+import { rectReveal } from '../../kit/sash.js'
 import { panel } from '../../kit/panel.js'
 import { TILE } from '../../geo.js'
 
@@ -23,6 +25,13 @@ function school(batch, ring) {
       const base = p => [p[0], -0.96, -p[1]]
       const light = 0.82 + 0.14 * (b[0] - a[0]) / Math.hypot(b[0] - a[0], b[1] - a[1])
       if (ids[0] === 0 && i <= 8 && i % 2 === 0) {
+        // Over the recessed banks the green edge continues out to the
+        // white cornice. Keep the surveyed slope up to the wall.
+        if (i === 2 || i === 6) {
+          const eave = p => [p[0], 6.01, 1.23-p[1]]
+          face([top(a), top(b), eave(b), eave(a)], tile)
+          for (const p of [a,b]) face([top(p), eave(p), [p[0],6.01,-p[1]]], tile)
+        }
         // The photo study closes these five faces below the cornice.
         face([[a[0], 5.55, -a[1]], [b[0], 5.55, -b[1]], top(b), top(a)], brick)
       } else face([base(a), base(b), top(b), top(a)], brick, 0, light)
@@ -97,67 +106,103 @@ function bank(f, coolers) {
   for (const x of [2.48, 4.94]) panel(f, x-0.22, 1.9, x+0.22, 2.03, 0.023, dark)
 }
 
-function arch(f, x, y, r, rise, z, depth, color) {
-  const { face } = f
-  const point = (t, offset, d) => [x + (r+offset)*Math.cos(t), y + (rise+offset)*Math.sin(t), d]
-  for (let j = 0; j < 20; j++) {
-    const a = j * Math.PI / 20, b = (j+1) * Math.PI / 20
-    const p = point(a,0,z), q = point(b,0,z), u = point(a,0,depth), v = point(b,0,depth)
-    face([[x,y,z],p,q],color)
-    face([p,q,v,u],shadow)
-    face([u,v,point(b,0.1,depth),point(a,0.1,depth)],trim)
-  }
+// The blind openings cut into the brick. Keep the sill and key proud
+// of the rim, and carry the recess around the curved head.
+function niche(f, x) {
+  const { box, length: w } = f
+  const l = x - 0.39, r = x + 0.39
+  panel(f, 0, 1.68, w, 2.83, 0, brick)
+  panel(f, 0, 2.83, l, 5.55, 0, brick)
+  panel(f, r, 2.83, w, 5.55, 0, brick)
+  panel(f, l, 2.83, r, 4.08, -0.24, 0xd9d7cc)
+  for (const a of [l-0.08, r]) box(a,2.83,-0.24,a+0.08,4.08,0.09,trim)
+  archHead(f, { x, spring: 4.08, radius: 0.39, rise: 0.42, segments: 14 }, head => {
+    head.fan(-0.24, 0xd9d7cc)
+    head.band(0, -0.24, 0, 0.09, shadow)
+    head.band(0, 0.09, 0.08, 0.09, trim)
+    head.band(0.08, 0.09, 0.08, 0, shadow)
+    head.spandrel(5.55, brick)
+  })
+  box(x-0.54,2.76,-0.24,x+0.54,2.85,0.19,trim)
+  box(x-0.075,4.47,0,x+0.075,4.73,0.184,trim)
 }
 
-function pilaster({ box }, x, y, h, z) {
-  box(x-0.105,y,0,x+0.105,h,z,trim)
-  box(x-0.14,h-0.16,0,x+0.14,h,z+0.055,trim)
-  box(x-0.14,y,0,x+0.14,y+0.105,z+0.04,shadow)
+// Unlike the niches, the shallow end pediments have sloping shoulders
+// at the spring. Return their moulding into the green roof.
+function pediment({ face, box }, x) {
+  const at = (t, y, z) => [x + t*1.88, 6 + 0.55*(1-t*t) + y, z]
+  for (let i = -6; i < 6; i++) {
+    const a = i/6, b = (i+1)/6
+    const strip = (y, z, h, d, color) => face([at(a,y,z), at(b,y,z), at(b,h,d), at(a,h,d)], color)
+    face([[x,5.97,0.1], at(a,0,0.1), at(b,0,0.1)], 0xd1cfc2)
+    strip(0,0.1,0,0.32,shadow)
+    strip(0,0.32,0.11,0.32,trim)
+    strip(0.11,0.32,0.11,-2,tile)
+  }
+  for (const t of [-1,1]) {
+    face([at(t,0,0.32), at(t,0.11,0.32), at(t,0.11,-2), at(t,0,-2)], tile)
+  }
+  box(x-1.91,5.95,0,x+1.91,6.03,0.333,trim)
+}
+
+function pilaster({ box }, x, y, h, z, back = 0) {
+  box(x-0.105,y,back,x+0.105,h,z,trim)
+  box(x-0.14,h-0.16,back,x+0.14,h,z+0.055,trim)
+  box(x-0.14,y,back,x+0.14,y+0.105,z+0.04,shadow)
 }
 
 function end(f, right) {
   const { box, length: w } = f
   const x = w/2 + (right ? 0.1 : -0.26)
   panel(f, 0, -0.96, w, 1.68, 0, ash)
-  panel(f, 0, 1.68, w, 5.55, 0, brick)
+  niche(f, x)
   for (const s of [-1,1]) {
     for (const d of [1.32,1.57,2.18]) pilaster(f,x+s*d,1.68,5.55,0.15)
   }
-  box(x-0.44, 2.83, 0, x+0.44, 4.08, 0.034, trim)
-  arch(f,x,4.08,0.44,0.45,0.034,0.147,trim)
-  for (const l of [x-0.54,x+0.44]) box(l,2.82,0,l+0.1,4.08,0.145,trim)
-  box(x-0.57,2.76,0,x+0.57,2.85,0.19,trim)
-  box(x-0.075,4.47,0,x+0.075,4.73,0.184,trim)
   if (right) for (const a of [x-1.21,x,x+1.21]) {
     sash(f,a-0.36,a+0.36,0.8,1.49,0.023,2,3)
     box(a-0.42,1.49,0,a+0.42,1.57,0.14,trim)
   }
-  arch(f,x,6,1.86,0.56,0.107,0.31,shadow)
-  box(x-1.91,5.95,0,x+1.91,6.03,0.333,trim)
+  pediment(f, x)
 }
 
 function entrance(f) {
   const { face, box, length: w } = f
   const x = w/2 + 0.074
   panel(f, 0, -0.96, w, 1.8, 0, brick)
-  panel(f, 0, 1.8, w, 5.55, 0, trim)
+  panel(f, 0, 1.8, x-1.39, 4.02, 0, trim)
+  panel(f, x+1.39, 1.8, w, 4.02, 0, trim)
+  panel(f, 0, 4.02, w, 5.55, 0, trim)
   box(0, 1.68, 0, w, 1.8, 0.34, shadow)
+  // Paired glazed leaves and narrow sidelights set back under a common hood.
+  rectReveal(f, x-1.39, 1.8, x+1.39, 4.02, { to: -0.16, color: shadow })
+  panel(f, x-1.39, 1.8, x+1.39, 4.02, -0.16, 0xd8d6cc)
   for (const s of [-1,1]) {
     const l = x + s*0.4
-    sash(f,l-0.306,l+0.306,2.04,3.8,0.026,7,3)
+    sash(f,l-0.306,l+0.306,2.04,3.8,-0.14,7,3)
     const side = x + s*1.23
-    sash(f,side-0.107,side+0.107,1.91,3.85,0.026,9,1)
-    pilaster(f,x+s*0.932,1.8,4.12,0.174)
+    sash(f,side-0.107,side+0.107,1.91,3.85,-0.14,9,1)
+    pilaster(f,x+s*0.932,1.8,4.12,0.174,-0.16)
     for (const off of [1.74,2.09]) pilaster(f,x+s*off,1.8,5.57,0.305)
   }
-  box(x-1.47,4.01,0,x+1.47,4.11,0.218,trim)
-  arch(f,x,4.11,0.942,0.864,0.039,0.169,0x283039)
+  box(x-0.067,1.8,-0.16,x+0.067,3.88,-0.072,trim)
+  box(x-1.4,3.89,-0.16,x+1.4,4.01,0.14,trim)
+  box(x-1.47,4.01,-0.16,x+1.47,4.19,0.26,trim)
+  archHead(f, { x, spring: 4.19, radius: 0.8, rise: 0.78, segments: 20 }, head => {
+    head.fan(0.039, 0x283039)
+    head.band(0, 0.039, 0, 0.17, shadow)
+    head.band(0, 0.17, 0.09, 0.17, trim)
+    head.band(0.09, 0.17, 0.15, 0.09, shadow)
+    head.band(0.15, 0.09, 0.19, 0.22, trim)
+    head.band(0.19, 0.22, 0.26, 0.22, trim)
+    head.band(0.26, 0.22, 0.26, 0, shadow)
+  })
   for (let j = 1; j < 14; j++) {
-    const ray = t => [x+0.942*Math.cos(t),4.11+0.864*Math.sin(t),0.082]
+    const ray = t => [x+0.8*Math.cos(t),4.19+0.78*Math.sin(t),0.082]
     const t = j * Math.PI / 14
-    face([[x,4.11,0.082],ray(t-0.016),ray(t+0.016)],shadow)
+    face([[x,4.19,0.082],ray(t-0.016),ray(t+0.016)],shadow)
   }
-  box(x-0.09,5.02,0,x+0.09,5.45,0.2,trim)
+  box(x-0.09,5.02,0,x+0.09,5.45,0.275,trim)
   face([[0,5.98,0.1],[w,5.98,0.1],[x,7.087,0.1]],trim)
   for (const edge of [0,w]) {
     face([[edge,6,0.24],[x,7.12,0.24],[x,7.25,0.24],[edge,6.13,0.24]], trim)

@@ -1,3 +1,6 @@
+import { archHead } from '../../kit/arches.js'
+import { lancetHalf } from '../../kit/lancet.js'
+import { traceryBar } from '../../kit/rake.js'
 import { rowFrame } from '../../row-frame.js'
 
 const timber = 0x443635, sill = 0x958578, stucco = 0xead8bd, stone = 0x685f5b
@@ -15,7 +18,8 @@ function frame(batch, a, b) {
 
 function mass(f, { ridge, peak, pitch, drift }) {
   const { face, box } = f
-  const top = (poly, color = slate, light = 1) => face(poly, color, 5, light)
+  // Keep the steep slate surfaces in the same finish as the apron, not the generic roof membrane.
+  const top = (poly, color = slate, light = 1) => face(poly, color, color === slate ? 0 : 5, light)
   function wall([x, y, d], [X, Y, D]) {
     face([[x, -1.35, d], [X, -1.35, D], [X, Y, D], [x, y, d]], stone, 0, 0.87)
   }
@@ -69,8 +73,15 @@ function mass(f, { ridge, peak, pitch, drift }) {
   // Shallow hip over the bevelled entrance bay.
   const A = [-0.22, 2.77, -0.32], B = [10.54, 2.77, -0.32]
   const L = [1.45, 4.22, 2.96], R = [9.03, 4.22, 2.96]
-  top([A, [-1.82, 2.77, 0.88], [-1.97, 2.77, 3.36], L], slate, 1.13)
-  top([B, [12.2, 2.77, 1.26], [12.22, 2.77, 3.35], R], slate, 0.86)
+  for (const [a, b, c, peak] of [
+    [A, [-1.82, 2.77, 0.88], [-1.97, 2.77, 3.36], L],
+    [B, [12.2, 2.77, 1.26], [12.22, 2.77, 3.35], R],
+  ]) {
+    top([a, b, c, peak])
+    const lip = ([x, , d]) => [x, 2.63, d]
+    face([a, b, lip(b), lip(a)], timber)
+    face([b, c, lip(c), lip(b)], timber)
+  }
   box(-0.22, 2.63, -0.34, 10.54, 2.78, -0.13, timber)
   // Contiguous courses avoid parallel surfaces flickering in the street view.
   const course = (a, b, p) => a.map((v, i) => v + (b[i] - v) * p)
@@ -117,16 +128,24 @@ function light(f, x, y, h, w, d, large = false) {
   const { face, box, panel } = f, r = w / 2, spring = h - 1.35 * r
   panel(x - r, y, x + r, spring, d, glass, 9.375)
   for (const sign of [-1, 1]) {
-    const at = (i, out, depth) => [x + sign * (r + out) * (1 - (i / 8) ** 2),
-      spring + (1.35 * r + out) * i / 8, d - depth]
-    for (let i = 0; i < 8; i++) {
-      face([[x, spring, d], at(i, 0, 0), at(i + 1, 0, 0)], glass, 9.375)
-      face([at(i, 0, 0.018), at(i, 0.048, 0.018), at(i + 1, 0.048, 0.018), at(i + 1, 0, 0.018)], timber)
-    }
+    lancetHalf(f, { x, spring, side: sign, radius: r, rise: 1.35 * r, segments: 8 }, section => {
+      section.fan(d, glass, 9.375)
+      if (large) {
+        section.band(0, d, 0, d - 0.13, iron)
+        section.course(0, 0.075, d - 0.13, timber)
+        section.band(0.075, d - 0.13, 0.075, d + 0.21, timber)
+      } else section.course(0, 0.048, d - 0.018, timber)
+    })
     const p = x + (r + 0.033) * sign
-    box(p - 0.04, y, d - 0.055, p + 0.04, spring, d + 0.04, timber)
+    box(p - 0.04, y, d - (large ? 0.13 : 0.055), p + 0.04, spring, d + (large ? 0.21 : 0.04), timber)
   }
-  const dy = (spring - y) / (large ? 4 : 3)
+  if (large) {
+    // A full-width rail under the pointed head; the upright stops here.
+    for (const t of [5.73, 7.16]) box(x - r, t - 0.026, d - 0.048, x + r, t + 0.026, d, timber)
+    box(x - 0.029, y, d - 0.038, x + 0.029, 7.16, d, iron)
+    return
+  }
+  const dy = (spring - y) / 3
   for (let t = y + dy; t < spring + 0.01; t += dy) panel(x - r, t - 0.014, x + r, t + 0.014, d - 0.009, iron)
   box(x - 0.024, y, d - 0.032, x + 0.024, h - 0.026, d, iron)
 }
@@ -145,7 +164,7 @@ function gable(f, fit) {
   face([[1.43, 5.53, d], [x, 11.98, d], [9.05, 5.53, d]], stucco)
   panel(1.43, 4.18, 9.05, 4.65, d - 0.01, slate)
   for (const h of [4.69, 5.75, 8.44]) {
-    const r = h > 8 ? 2.15 : 3.8
+    const r = h > 8 ? 2.02 : 3.8
     box(x - r, h - 0.11, d - 0.17, x + r, h + 0.11, d, timber)
   }
   for (const s of [-1, 1]) {
@@ -153,25 +172,33 @@ function gable(f, fit) {
       const p = x + s * r
       box(p - 0.087, 4.65, d - 0.16, p + 0.087, 11.87 - 1.68 * r, d - 0.01, timber)
     }
-    for (const [y, r] of [[8.42, 1.37], [9.18, 1.12], [9.9, 0.76]]) {
-      const p = x + s * r
-      face([[x, y, d - 0.11], [p, y + r * 0.84, d - 0.11], [p, y + r * 0.84 + 0.19, d - 0.11], [x, y + 0.19, d - 0.11]], timber)
+    // The lowest brace lands on the tie above each light, not on the central post.
+    for (const [a, y, b, h] of [[0.62, 8.44, 1.52, 9.14], [0, 8.64, 1.26, 9.61], [0, 9.2, 1, 9.96]]) {
+      traceryBar(f, [x + s * a, y], [x + s * b, h], 0.19, 2.78, timber, { back: d, shade: iron })
     }
     const p = x + s * 3.98
     face([[x, 12.16, 2.39], [p, 5.51, 2.39], [p - s * 0.33, 5.51, 2.39], [x, 11.47, 2.39]], timber)
     face([[x, 11.47, 2.39], [p - s * 0.33, 5.51, 2.39], [p - s * 0.33, 5.51, d], [x, 11.47, d]], iron)
   }
+  // A bowed soffit below the little triangular opening, with two shadowed panels behind it.
+  archHead(f, { x, spring: 9.67, radius: 0.87, rise: 0.52, segments: 12 }, section => {
+    section.band(0, 2.45, 0, 2.87, iron)
+    section.band(0, 2.45, 0.17, 2.45, timber)
+  })
+  panel(4.57, 9.68, 5.89, 10.48, 2.84, iron)
+  box(4.48, 9.57, 2.73, 5.98, 9.72, d, timber)
+  box(4.56, 10.31, 2.42, 5.9, 10.49, d, timber)
   face([[4.46, 10.47, 2.86], [6, 10.47, 2.86], [x, 11.72, 2.86]], iron)
   for (const p of [4.98, 5.48]) box(p - 0.04, 10.47, 2.79, p + 0.04, 11.19, 2.88, timber)
   box(5.13, 8.37, 2.74, 5.33, 11.62, d, timber)
   box(5.16, 11.93, 2.69, 5.3, 12.94, 2.85, timber)
   box(4.95, 12.57, 2.66, 5.51, 12.7, 2.87, timber)
-  panel(3.8, 4.68, 6.68, 5.96, d - 0.181, timber)
+  box(3.76, 4.61, 2.5, 6.84, 4.77, d, timber)
   for (const p of fit.lights) light(f, p, 4.77, 8.24, 1.34, d - 0.21, true)
 }
 
 function tower(f, fit) {
-  const { box, face, panel } = f, x = 14.95, d = 15.46
+  const { box, face } = f, x = 14.95, d = 15.46
   box(12.31, -1.35, 11.26, 17.38, 7.03, 18.66, stone)
   box(17.38, -1.35, 12.54, 18.52, 6.35, 17.9, stone)
   for (const p of [12.28, 17.55]) {
@@ -189,7 +216,7 @@ function tower(f, fit) {
   box(14.33, 3.91, 11.05, 15.7, 4.03, 11.25, sill)
   box(12.49, 6.09, 10.59, 17.49, 6.26, 11.71, timber)
   for (let i = -3; i <= 3; i++) box(14.9 + 0.21 * i, 5.72, 10.66, 14.99 + 0.21 * i, 6.09, 11.27, timber)
-  face([[12.48, 6.26, 10.59], [17.49, 6.26, 10.59], [17.49, 7.21, 12.42], [12.48, 7.21, 12.42]], slate, 5)
+  face([[12.48, 6.26, 10.59], [17.49, 6.26, 10.59], [17.49, 7.21, 12.42], [12.48, 7.21, 12.42]], slate)
   // Keep all eight facets; successive short strips suggest folded metal courses.
   const at = (i, t) => {
     const angle = (2 * i + 1) * Math.PI / 8
@@ -203,17 +230,44 @@ function tower(f, fit) {
     }
   }
   box(14.91, fit.spire, 15.41, 14.99, 19.54, 15.51, timber)
-  // The projecting louver in the forward face of the spire.
-  panel(14.4, 7.16, 15.5, 8.72, 12.32, iron)
-  face([[14.4, 8.72, 12.32], [15.5, 8.72, 12.32], [x, 9.32, 12.32]], iron)
-  for (let j = 0; j < 6; j++) box(14.43, 7.26 + 0.277 * j, 12.27, 15.47, 7.33 + 0.277 * j, 12.41, stone)
+  dormer(f, x)
   for (const s of [-1, 1]) {
     const q = x + s * 2.53
     box(q - 0.12, 8.04, 15.09, q + 0.12, 8.89, 15.84, 0x456357)
     box(q - 0.41, 8.86, 14.88, q + 0.41, 9.34, 16.03, copper)
-    const r = x + s * 0.63
-    box(r - 0.09, 7.05, 12.28, r + 0.09, 8.72, 13.26, copper)
-    face([[r + s * 0.16, 8.72, 12.18], [x, 9.57, 12.18], [x, 9.57, 13.51], [r + s * 0.16, 8.72, 13.51]], copper)
+  }
+}
+
+function dormer(f, x) {
+  const { face, box } = f, spring = 9.32, peak = 10.25
+  const half = y => 0.45 + (spring - y) * 0.12
+  const side = (s, y, d) => [x + s * half(y), y, d]
+  const base = 7.68
+  face([side(-1, base, 12.4), side(1, base, 12.4), side(1, spring, 12.4), side(-1, spring, 12.4)], iron)
+  for (const s of [-1, 1]) {
+    const a = side(s, base, 12.25), b = side(s, spring, 12.25)
+    face([a, b, side(s, spring, 13.3), side(s, base, 13.3)], 0x486a61)
+    traceryBar(f, a, b, 0.115, 12.22, timber, { back: 12.43, shade: iron })
+    const eave = x + s * 0.57
+    face([[eave, spring, 12.12], [x, peak, 12.12], [x, peak, 13.51], [eave, spring, 13.51]], copper)
+    traceryBar(f, [eave, spring], [x, peak], 0.063, 12.1, 0x395049, { back: 12.2, shade: iron })
+  }
+  // The dark round head cuts into the triangular copper face.
+  const apex = [x, peak, 12.17]
+  for (const s of [-1, 1]) {
+    face([[x + s * 0.57, spring, 12.17], [x + s * 0.312, spring, 12.17], apex], copper)
+  }
+  const arc = i => [x + 0.312 * Math.cos(i * Math.PI / 10), spring + 0.29 * Math.sin(i * Math.PI / 10), 12.17]
+  for (let i = 0; i < 10; i++) face([arc(i), arc(i + 1), apex], copper)
+  archHead(f, { x, spring, radius: 0.312, rise: 0.29, segments: 10 }, section => {
+    section.fan(12.4, iron)
+    section.band(0, 12.4, 0, 12.17, iron)
+    section.band(0, 12.17, 0.054, 12.1, 0x456357)
+  })
+  box(x - 0.71, 7.62, 12.16, x + 0.71, 7.74, 12.61, timber)
+  for (let j = 1; j <= 5; j++) {
+    const y = base + (spring - base) * j / 5, r = half(y)
+    face([[x - r, y, 12.4], [x + r, y, 12.4], [x + r, y - 0.085, 12.23], [x - r, y - 0.085, 12.23]], slate)
   }
 }
 

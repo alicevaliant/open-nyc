@@ -50,6 +50,35 @@ test('Resurrection: paired gable lights and triple lower group, separated doors 
   }
 })
 
+test('Resurrection: timber reveals and rails stop below clear lancet heads', () => {
+  for (const x of spec.fit.lights) {
+    near(front(x - 0.69, 6.84).z, -2.58)
+    near(front(x, 6.84).z, -2.672)
+    near(front(x, 7.16).z, -2.662)
+    assert.equal(front(x, 7.5).kind, 9.375)
+    near(front(x, 7.5).z, -2.71)
+  }
+  // The split braces must not poke through the slate, even from above.
+  const { ridge, peak, drift, pitch } = spec.fit
+  for (const x of [3.49, 6.97]) {
+    const d = 2.84
+    near(top(x, d).y, peak - pitch * Math.abs(x - ridge - drift * d))
+  }
+  // Shadowed panels are behind the bowed soffit.
+  near(front(5.23, 10.25).z, -2.45)
+  for (const x of [4.96, 5.5]) near(front(x, 9.92).z, -2.84)
+})
+
+test('Resurrection: the spire vent flares at the base and its blades project ahead of the recess', () => {
+  near(front(15.52, 8.30).z, -12.22)
+  assert.ok(front(15.52, 9.18).z < -13)
+  near(front(14.95, 8.75).z, -12.4)
+  assert.ok(front(14.95, 8.95).z > -12.35)
+  near(front(14.95, 7.69).z, -12.16)
+  near(front(14.95, 9.48).z, -12.4)
+  near(front(14.95, 9.77).z, -12.17)
+})
+
 test('Resurrection: ridge drift, crossing, spire and separate lower rear levels', () => {
   near(top(5.131, 10).y, 12.014)
   near(top(4.853, 30).y, 12.014)

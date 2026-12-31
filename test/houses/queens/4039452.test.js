@@ -49,3 +49,30 @@ test('4039452: two gridded lights at the observed unequal head heights', () => {
     assert.equal(panes.filter(([x, y]) => Math.abs(x - center) < .58 && Math.abs(y - top) < .001).length, 2)
   }
 })
+
+test('4039452: two inset sashes behind the cemetery wall, with projecting sills and returned copings', () => {
+  // Sample along the wall normal; a continuous wall behind false panes
+  // would intercept the ray at zero instead of the recessed glazing.
+  const [[a, b], [c, d]] = spec.ring
+  const span = Math.hypot(c - a, d - b)
+  const local = new Float32Array(position.length)
+  for (let i = 0; i < position.length; i += 3) {
+    const x = position[i] - a * TILE / 4096, z = position[i + 2] - b * TILE / 4096
+    local[i] = ((c - a) * x + (d - b) * z) / span
+    local[i + 1] = ((c - a) * z - (d - b) * x) / span
+    local[i + 2] = position[i + 1] + .68
+  }
+  const depth = indexSurface(local, index)
+  for (const [center, sill] of [[2.63, .24], [7.03, .57]]) {
+    assert.ok(Math.abs(depth(center + .3, sill + .45) + .22) < .002)
+    assert.ok(Math.abs(depth(center, sill + .45) + .19) < .002)
+    assert.ok(Math.abs(depth(center + .8, sill + .45)) < .002)
+    assert.ok(depth(center, sill - .05) > .1)
+  }
+  const height = indexSurface(position, index)
+  for (const [v, h] of [[20.42, 3.43], [15.55, 5.25]]) {
+    const x = a * TILE / 4096 + (35 - 39.08 + v - 20.32) / Math.SQRT2
+    const z = b * TILE / 4096 + (v - 20.32 - 35 + 39.08) / Math.SQRT2
+    assert.ok(Math.abs(height(x, z) + .68 - h) < .002)
+  }
+})
