@@ -1,4 +1,7 @@
 import { rowFrame } from '../../row-frame.js'
+import { bars } from '../../kit/bars.js'
+import { sashFrame } from '../../kit/sash.js'
+import { trimBands } from '../../kit/trim.js'
 import { panel } from '../../kit/panel.js'
 import { wallPlan } from '../../facades.js'
 import { TILE } from '../../geo.js'
@@ -35,12 +38,22 @@ function shell(batch, ring, { box }) {
   ]) box(x, roof - 0.02, -back, right, h, -d, 0x97958e)
 }
 
-const buff = 0xb19771, ink = 0x2a282b, black = 0x1d1c21, edge = 0x4b494b
+const buff = 0xb19771, ink = 0x2a282b, black = 0x1d1c21
 const silver = 0xc7c5ba, ash = 0x96938b, frame = 0x9e9e95, glass = 0x4d6269
 const lights = [[18.7, 20.91], [14.88, 17.01], [10.8, 13.05], [7.11, 9.3]]
 const inset = [[19.09, 20.6], [15.41, 16.8], [11.47, 12.94], [7.21, 9.26]]
 
-function opening(f, l, y, r, h, columns, transom) {
+// From the crown down: base, top, first wing axis and vertical pitch.
+const spandrels = [
+  [20.94, 22.51, 21.4, 0.28], [17.04, 18.72, 17.54, 0.35],
+  [13, 14.88, 13.57, 0.39], [9.4, 10.84, 9.82, 0.27],
+]
+
+// The lower ribbon has four lights, but the outer two are narrower.
+const lowerWing = [0.19, 0.5, 0.81], lowerCenter = [0.22, 0.5, 0.78]
+const ribbon = [1 / 6, 2 / 6, 3 / 6, 4 / 6, 5 / 6], paired = [0.5]
+
+function opening(f, l, y, r, h, divisions, transom) {
   const { face, box } = f
   const depth = -0.145
   for (const x of [l, r]) {
@@ -49,29 +62,36 @@ function opening(f, l, y, r, h, columns, transom) {
   face([[l, h, 0], [r, h, 0], [r, h, depth], [l, h, depth]], ink)
   box(l, y - 0.042, depth, r, y + 0.04, 0.056, ash)
   panel(f, l, y, r, h, depth, glass, 9.375)
-  for (const x of [l, r - 0.05]) panel(f, x, y, x + 0.05, h, -0.105, frame)
-  panel(f, l, h - 0.065, r, h, -0.104, ink)
+  sashFrame(f, l, y, r, h, {
+    stiles: transom ? [0.05, -0.105, frame] : [0.065, depth, -0.065, silver],
+    rails: transom ? [0.065, -0.104, ink] : [0.065, depth, -0.072, ink],
+    at: [h - 0.065],
+  })
   if (transom) {
     panel(f, l, y + 0.03, r, y + 0.52, -0.123, 0x676e6d)
     box(l, y + 0.49, depth, r, y + 0.545, -0.083, ash)
   }
-  for (let j = 1; j < columns; j++) {
-    const x = l + j * (r - l) / columns, minor = transom && j % 2
-    const w = minor ? 0.019 : 0.036
-    box(x - w, minor ? y + 0.54 : y, depth, x + w, h, minor ? -0.089 : -0.043, frame)
+  for (const [j, fraction] of divisions.entries()) {
+    const x = l + fraction * (r - l), minor = transom && j % 2 === 0
+    const w = minor ? 0.019 : transom ? 0.036 : 0.045
+    box(x - w, minor ? y + 0.54 : y, depth, x + w, h, minor ? -0.089 : -0.043, transom ? frame : silver)
   }
 }
 
 // Cut each strip around the four openings. The paired center lights are
 // shorter than the six-pane outer ones and sit in a field of pale tiles.
-function strip(f, l, r, center = false) {
+function strip(f, l, r, centerBase) {
+  const center = centerBase !== undefined
   const rows = center ? inset : lights
   const mid = (l + r) / 2
   let top = center ? 21.22 : 22.9
   rows.forEach(([y, h], i) => {
     const pair = center && i !== 3
     const a = pair ? mid - 0.52 : l, b = pair ? mid + 0.52 : r
-    panel(f, l, h, r, top, 0, center ? silver : buff)
+    if (center && i === 3) {
+      panel(f, l, h, r, 10.74, 0, centerBase)
+      panel(f, l, 10.74, r, top, 0, silver)
+    } else panel(f, l, h, r, top, 0, center ? silver : buff)
     if (pair) {
       for (const [x, end] of [[l, a], [b, r]]) {
         panel(f, x, y, end, h, 0, silver)
@@ -82,9 +102,12 @@ function strip(f, l, r, center = false) {
           panel(f, seam, lo, seam + 0.014, hi, 0.01, ash)
         }
       }
-      panel(f, a, y - 0.33, b, y, 0.017, ash)
+      // Gray panels run all the way from each sill to the dark head beneath it.
+      panel(f, a, spandrels[i + 1][1], b, y, 0.017, ash)
+      panel(f, a, h, b, spandrels[i][0], 0.017, ash)
     }
-    opening(f, a, y, b, h, pair ? 2 : i === 3 ? 4 : 6, !center && i !== 3)
+    const divisions = center ? (pair ? paired : lowerCenter) : (i === 3 ? lowerWing : ribbon)
+    opening(f, a, y, b, h, divisions, !center && i !== 3)
     top = y
   })
   panel(f, l, 5.6, r, top, 0, ink)
@@ -92,7 +115,7 @@ function strip(f, l, r, center = false) {
 
 function tower(f, x, dark) {
   const { box } = f
-  strip(f, x - 1.48, x + 1.48, true)
+  strip(f, x - 1.48, x + 1.48, dark ? ink : silver)
   panel(f, x - 1.48, 21.22, x + 1.48, 22.9, 0, buff)
   for (const side of [-1, 1]) {
     for (const [y, h, width] of [[7.46, 10.22, 2.51], [10.22, 18.32, 2.39],
@@ -101,20 +124,19 @@ function tower(f, x, dark) {
       box(Math.min(inner, outer), y, -0.02, Math.max(inner, outer), h, 0.077, dark ? ink : ash)
     }
   }
-  for (const [y, h] of [[9.4, 10.84], [13, 14.88], [17.04, 18.72], [20.94, 22.51]]) {
-    box(x - 1.02, y, -0.022, x + 1.02, h, 0.19, silver)
-    box(x - 1.03, y + 0.34, 0.16, x + 1.03, h, 0.232, black)
-    for (let i = 1; i < 11; i++) {
-      const p = x - 1.02 + i * 0.186
-      panel(f, p - 0.019, y + 0.36, p + 0.019, h, 0.24, edge)
-    }
-    for (const side of [-1, 1]) {
-      const p = x + side * 0.95
-      for (let i = 0; i < 3; i++) {
-        const z = y + 0.39 + i * (h - y - 0.73) / 2
-        box(p - 0.27, z, -0.02, p + 0.27, z + 0.119, 0.32, ink)
-      }
-    }
+  for (const [y, h, first, pitch] of spandrels) {
+    // A wide head over a narrower dark tongue. The pale backing shows
+    // through twice on each side, between the three projecting wings.
+    const shoulder = first + 2 * pitch + 0.08
+    trimBands(f, x, x, [
+      [y, shoulder, 1.02, -0.022, 0.19, silver],
+      [y + 0.34, shoulder, 0.68, 0.16, 0.232, black],
+      [shoulder, h, 1.02, -0.022, 0.232, black],
+    ])
+    bars(f, { x: x - 0.95, count: 2, pitch: 1.9 }, [0, 1, 2].map(i => {
+      const level = first + i * pitch
+      return [0.27, level - 0.08, level + 0.08, -0.02, 0.32, ink]
+    }))
   }
 }
 

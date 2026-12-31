@@ -45,7 +45,7 @@
         1026
       ],
       "sha256": "82017e415b7b4d2a58501e82a33c6a0f53ceba6ba5fc154446d5d5fc562c2abe",
-      "observed": "Gray masonry on 36th Street meets a suspended three-storey glass return with six horizontal lights per tier, a taller blue-gray screen facing 35th Avenue, a thin red vertical banner, darker cut in the upper band, recessed two-level glazed base and silver double doors above a stepped landing. Foliage covers much of the far half."
+      "observed": "Gray masonry on 36th Street meets a suspended three-storey glass return with six horizontal lights per tier, a taller blue-gray screen facing 35th Avenue, a thin red vertical banner, darker cut in the upper band, recessed two-level glazed base and silver double doors above a stepped landing. Foliage covers much of the far half. Beside the banner the three main tiers each show six stacked lights and a pale diagonal rising right; the broad screen beyond has four lights per tier. The 36th Street return starts with a narrow bay against the masonry. Below, horizontal bars cross the door glazing and two sloping rails are visible left of the pole."
     }
   ],
   "fit": {
@@ -145,6 +145,7 @@
       ]
     ],
     "projection": "Planar screen fit [x,y,u,v] on the 960 × 1026 preview, pixel origin top left. Changed mullion pitch from 4 to 3.75 m and first axis from 0 to −1.3 after overlay. Comparisons are [x,y, observed u,v, projected u,v], not independent. The 7.6 m soffit and far edge of the cut are estimated.",
+    "corner": "On the fitted screen plane the three diagonals run roughly from x −0.9 to 0.8 m: lower to upper endpoints in pixels (376,641)–(396,548), (376,480)–(395,400), (374,333)–(393,252). The diagonals attach at the first and fifth horizontal joints. Their modeled ends project 6–14 pixels below these readings on the screen plane. Rectifying the return separately from (141,261), (342,219), (344,739), (129,753) to the modeled fascia edges gives mullions about 7.4, 4.75 and 2.05 m behind the corner, with horizontal divisions near 9, 14, 18.4 and 23.3 m above grade.",
     "control": [
       [
         -3.3,
@@ -208,6 +209,6 @@
   },
   "caveats": [
     "The angle and trees conceal much of the far entrance and street wall; the far screen repeats the near division. The west and rear walls remain plain.",
-    "Orthogonal shell within about a metre of the mapped edges. Screen relief, glazing, stairs and railings are approximate. Banner inscription omitted; rooftop mechanical shapes simplified."
+    "Orthogonal shell within about a metre of the mapped edges. The corner recess and fin depths are inferred from a single oblique view. The pole obscures part of the left entrance light; its function is uncertain. Screen relief, glazing, stairs and railings are approximate. Banner inscription omitted; rooftop mechanical shapes simplified."
   ]
 }

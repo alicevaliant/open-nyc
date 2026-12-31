@@ -61,7 +61,7 @@
         720
       ],
       "sha256": "08f2979cc8938a37dc5e67e93f9e265aaa98d9bb311ca70185cb58dc4498b9ef",
-      "observed": "Southwest oblique. Warm pink-tan shakes, dark trim, pale multi-light sashes. Five south ground windows, two left of the deep square-post portico, and three shed dormers. Dark shingled planes and a broad red stack. West gable: two low windows, three upper sashes, one small high light; dark plaque. Edge lamps, drainpipe and box beside door. Low extension barely seen at right.",
+      "observed": "Southwest oblique. Warm pink-tan shakes, dark trim, pale multi-light sashes. Five south ground windows, two left of the deep square-post portico, and three shed dormers. Dark shingled planes and a broad red stack. West gable: two low windows, three upper sashes, one small high light; dark plaque. Edge lamps, drainpipe and box beside door. Low extension barely seen at right. At the first south opening (roughly x 402–475, y 405–577) the pale meeting rail near y 490 projects over the lower sash. Three columns and two rows on each half; the same step shows clearly at the nearest upper west window. The dormer above (x 502–557, y 233–313) has a heavy pale centre stile between two four-light leaves, not four rows. A single crossbar also shows on the next two dormers.",
       "southPx": [
         [
           337,
@@ -98,13 +98,14 @@
           660
         ]
       ],
-      "reading": "Separate planar approximations: south x 0\u201315.63 m, band 3.54 m to assumed grade; west depth 0\u201310.6 m, shoulder heights 3.54 and 5.15 m to grade. Reprojected aperture outlines. Raised first south head from 2.44 to 2.60 m; shifted west far low sash forward by 0.37 m and lowered head by 0.29 m. South dormers centred at 2.68, 6.83 and 11.27 m from projected centres near u=530, 712 and 836; depth and roof junctions schematic. Projected west peak near (205,29), about 20 px below roof edge. Not a calibrated camera."
+      "reading": "Separate planar approximations: south x 0\u201315.63 m, band 3.54 m to assumed grade; west depth 0\u201310.6 m, shoulder heights 3.54 and 5.15 m to grade. Reprojected aperture outlines. Raised first south head from 2.44 to 2.60 m; shifted west far low sash forward by 0.37 m and lowered head by 0.29 m. South dormers centred at 2.68, 6.83 and 11.27 m from projected centres near u=530, 712 and 836; depth and roof junctions schematic. Projected west peak near (205,29), about 20 px below roof edge. A second check projects the first two south meeting rails to about (440,494) and (570,494), the nearest upper west rail to (193,294). The attic light projects several pixels low. Not a calibrated camera."
     }
   ],
   "fit": {
     "source": "USGS NY_NewYorkCity EPT, levels 0\u20138",
     "frame": "Metres from ring[0] toward ring[1], d inward; class 2 median ground 19.67 m (55 points, x 0\u201316, d -5\u20130). Use viewer path grade -0.90; foundation extends into lower lawn. Rotate main volume 0.028 rad toward the rear to follow ridge.",
     "main": "Class 1, x 0\u201316, d 0.2\u201310.45, 1\u201310 m above ground. Exclude d \u2264 3.35 within 1 m of x 2.8, 7.1 or 11.7. Fit minimum of two planes by soft-L1 at scale 0.04 m; five held-out groups by (floor(x)+3 floor(d)) mod 5: 191 predictions, median absolute error 0.073 m, 185 within 0.5 m, worst 3.34 m. Full refit 3.435 + 1.289d \u2212 0.039x and 9.402 \u2212 0.380d + 0.008x. Simplified ridge 8.02 m, stack top 9.64 m based on four returns at 9.62\u20139.66 m.",
+    "openings": "Cut the south and west shake courses and dormer walls at the existing window outlines. Tall sashes use separate glazing planes, with a deeper lower leaf behind the meeting rail. Repeat the clearest pane pattern at partially obscured windows; a single four-light sash under the west peak. Setbacks and joinery widths are illustrative.",
     "east": "In-sample class 1 heights 1\u201310 m. Lower gable x 16.55\u201322.25, d 2.3\u201310.75: min(1.79 + 0.713d,10.67 \u2212 0.636d), median error 0.077 m on 47. Shed x 23\u201326, d 2\u20138: 11.61 \u2212 0.364x, median error 0.022 m on 24. Two high returns around x 22 and d 5 interpreted as smaller stack."
   },
   "caveats": "Rear and east elevations not resolved; blank returns and simplified annexes. The photo does not measure the portal depth, foundations, dormer cheeks, panes or hidden steps; colors and shake texture approximate. No benches, temporary decorations or plaque text. Raised path and lower lawn remain at map grades. Trees partly obscure the far wing."

@@ -85,7 +85,7 @@
         1029
       ],
       "sha256": "f7072172c6eb880a0b0af9c626c3d8c5a7d6eec0e5be09a5a00339b61096fc99",
-      "observed": "Almost frontal view. Two pale gabled towers edged in alternating dark corner stones. Each has a tall paired rosette screen with seven paired rows and a single top light, a shorter screen and a gold-backed figure below. Cross above a red-edged central gable; dark horizontal band meets a round hood enclosing a taller center and two narrow side lights. Three unequal white arches, gold spandrels with three medallions, recessed wood doors and a wide stair divided by two railings.",
+      "observed": "Almost frontal view. Two pale gabled towers edged in alternating dark corner stones. Each has a tall paired rosette screen with seven paired rows and a single top light, a shorter screen and a gold-backed figure below. Cross above a red-edged central gable; dark horizontal band meets a round hood enclosing a taller center and two narrow side lights. Three unequal white arches, gold spandrels with three medallions, recessed wood doors and a wide stair divided by two railings. A foreshortened round-headed light is visible on each inward tower wall, bright on the left and shaded on the right. Both sills sit just above the sloping nave roof. Behind the center arch a pale-edged gold band spans a closed wooden leaf and dark opening. The closed leaf shows two lower panels under a wider field with a cross.",
       "controls": "[x,h,d,u,v] approximate wall/roof, step and post controls with preview pixels from top left.",
       "frontControls": [
         [
@@ -231,7 +231,7 @@
           247
         ]
       ],
-      "reading": "Pinhole fit with central principal point: eye (5.65,1.00,−20.29), focal 1340 px, yaw 0.00181 rad left of inward, up 0.25367, clockwise roll −0.02277. Median control error 3.7 px, worst 14.6 px at left base. Eye height reached lower bound, so use for proportions only. Projected packed drawing over the image: raised central arch rise 0.38 m after the first crown landed low. Final detail checks at tower lights, central crown, column spring and cross tip: median 3.5 px, worst 11.3 px. These marks informed the fit."
+      "reading": "Pinhole fit with central principal point: eye (5.65,1.00,−20.29), focal 1340 px, yaw 0.00181 rad left of inward, up 0.25367, clockwise roll −0.02277. Median control error 3.7 px, worst 14.6 px at left base. Eye height reached lower bound, so use for proportions only. Projected packed drawing over the image: raised central arch rise 0.38 m after the first crown landed low. Final detail checks at tower lights, central crown, column spring and cross tip: median 3.5 px, worst 11.3 px. These marks informed the fit. The inward surrounds run roughly from y=233 to 349 at x=310 and y=224 to 343 at x=628. At mid-depth on the tower returns the same projection puts their crowns and far sill corners within 7 px vertically of those marks. On the central leaf the two lower fields occupy roughly y=744–793 and the cross bar is near (450,695); the model projects the fields to y=743–794 and the bar to (446,695)."
     }
   ],
   "fit": {
@@ -300,5 +300,5 @@
     "caps": "Above 11 m at −1<d<3.5, −0.7<x<3.1: 35 returns, median 12.40 m, maximum 12.85. At 7.9<x<11.6: 36, median 12.47 m, maximum 13.12. Not measurements of narrow finials.",
     "meshCheck": "Vertical rays on packed drawing at all 955 class 1 or 17 points inside the map outline hit 949; median absolute error among hits 0.048 m; 877 within 0.5 m. All 409 strip samples within 0.5 m. Across both cap masks including points outside the ring, 53/71 within 0.5 m; 16 rays miss the drawing, consistent with uncertain overhangs and registration."
   },
-  "caveats": "One dated view. Ornament, figures, rosettes and door panels simplified, porch depth, steps and handrails estimated. No reproduction of text, flags, seasonal decoration, lamps or planting. Tower caps simplified to gables; narrow finials are not laser measurements. Side and rear walls plain. Roof widths and apse squared locally, not a survey of every wall face."
+  "caveats": "One dated view. Ornament, figures, rosettes and door panels simplified, porch depth, steps and handrails estimated. No reproduction of text, flags, seasonal decoration, lamps or planting. Tower caps simplified to gables; narrow finials are not laser measurements. Return lights inferred centered on the tower depth; the oblique view does not resolve their pattern, so five paired rows repeat the front motif. Other side and rear walls plain. Door relief and lintel depths estimated; side leaves follow the clearer center leaf. Roof widths and apse squared locally, not a survey of every wall face."
 }

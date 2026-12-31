@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { loadHouseTile, packHouse, assertTriangleAreas, depthHit } from '../../../support/house-mesh.js'
+import { loadHouseTile, packHouse, assertTriangleAreas, depthHit, inwardPoints } from '../../../support/house-mesh.js'
 import { Vector3 } from 'three'
 import { features } from '../../../src/tiles.js'
 import { TILE } from '../../../src/geo.js'
@@ -57,4 +57,46 @@ test('seven upper sashes and three arched fanlights face the avenue', () => {
   for (const x of [20.07, 23.12, 26.12]) {
     assert.equal(hit(x, 5.48, 6).kind, 9.375)
   }
+})
+
+function wallProbe(edge) {
+  const wall = inwardPoints(position, spec.ring.slice(edge, edge + 2))
+  return (x, y) => depthHit(wall, index, detail, [x, y, -1], [0, 0, 1])
+}
+
+test('nave has stepped five-light sashes behind a projecting frame and ringed fanlights', () => {
+  const nave = wallProbe(2)
+  for (const x of [1.42, 4.41, 7.36]) {
+    near(nave(x, 2.45).d, 0.14)
+    near(nave(x, 3.01).d, 0.008)
+    near(nave(x, 3.23).d, 0.09)
+    near(nave(x + 0.72, 3.23).d, -0.1)
+    // A ray halfway between two spokes meets both concentric bars, not the glass.
+    const arc = r => nave(x + r * Math.cos(Math.PI / 4), 5.04 + r * Math.sin(Math.PI / 4))
+    near(arc(0.155).d, 0.05)
+    near(arc(0.395).d, 0.05)
+    assert.equal(arc(0.28).kind, 9.375)
+    near(nave(x, 5.54).d, 0.058)
+  }
+  // Right-hand bay: both grids are unobstructed by the two cooling units.
+  for (const [bottom, pitch] of [[1.27, 0.338], [3.06, 0.34]]) {
+    for (let i = 0; i < 5; i++) {
+      assert.equal(nave(7.36 + (i - 2) * 0.266, bottom + 0.17).kind, 9.375)
+      assert.equal(nave(7.36, bottom + (i + 0.5) * pitch).kind, 9.375)
+      if (i === 0) continue
+      assert.equal(nave(7.36 + (i - 2.5) * 0.266, bottom + 0.17).kind, 0)
+      assert.equal(nave(7.36, bottom + i * pitch).kind, 0)
+    }
+  }
+})
+
+test('wing distinguishes the four-light upper return sash and wider central attic light', () => {
+  const end = wallProbe(1)
+  for (const x of [3.07, 3.33, 3.59, 3.85]) {
+    near(end(x, 5.9).d, 0.09)
+    near(end(x, 5.1).d, 0.14)
+  }
+  for (const x of [3.2, 3.46, 3.72]) assert.equal(end(x, 5.9).kind, 0)
+  for (const x of [8.18, 8.98]) near(hit(x, 8.3, -1).d, -0.1)
+  for (const x of [7.93, 8.3, 8.86, 9.21]) assert.equal(hit(x, 8.3, -1).kind, 9.25)
 })

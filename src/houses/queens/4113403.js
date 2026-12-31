@@ -1,45 +1,93 @@
+import earcut from 'earcut'
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { sashFrame } from '../../kit/sash.js'
+import { dividedLight } from '../../kit/windows.js'
 
 // Bowne House. The nearly level ridge and eave run slightly askew to the map edge.
 const shake = 0xc39e84, joint = 0x8d6b56, edge = 0x423633, dark = 0x2c292b
 const glass = 0x43545a, sash = 0xf8eed6, zinc = 0x514f4e, stone = 0x7a7166
 
 // Alternating edges of the wide shakes. The wall plane shows through at the laps.
-function laps(f, ceiling) {
+function laps(f, ceiling, openings) {
   const shades = [0xc8a78c, shake, 0xc5a28e, 0xcba992, 0xc8a48e]
   for (let i = 0; ; i++) {
     const y = 0.13 + i * 0.257, h = y + 0.238
     const [l, r] = ceiling(h)
     if (l >= r) break
+    const cuts = openings.filter(o => o.y < h && o.t > y)
+    const z = v => 0.025 - 0.016 * (v - y) / (h - y)
+    function board(a, b, s, t, color) {
+      if (b - a < 0.006 || t - s < 0.004) return
+      f.face([[a, s, z(s)], [b, s, z(s)], [b, t, z(t)], [a, t, z(t)]], color)
+    }
     for (let x = l, j = i * 11; x < r; j++) {
       const end = Math.min(r, x + 0.19 + ((j * 7) % 11) * 0.011)
-      if (end - x > 0.012) {
-        f.face([[x, y, 0.025], [end - 0.006, y, 0.025], [end - 0.006, h, 0.009], [x, h, 0.009]], shades[(i + j * 3) % shades.length])
+      const b = end - 0.006, color = shades[(i + j * 3) % shades.length]
+      // Even the narrowest pier is wider than a shake.
+      const cut = cuts.find(o => o.l < b && o.r > x)
+      if (!cut) board(x, b, y, h, color)
+      else {
+        board(x, cut.l, y, h, color)
+        board(cut.r, b, y, h, color)
+        const left = Math.max(x, cut.l), right = Math.min(b, cut.r)
+        board(left, right, y, cut.y, color)
+        board(left, right, cut.t, h, color)
       }
       x = end
     }
   }
 }
 
-function windowBay(f, x, y, t, width, pair = false) {
-  const l = x - width / 2, r = x + width / 2
-  f.box(l, y, -0.015, r, t, 0.067, dark)
-  panel(f, l + 0.072, y + 0.064, r - 0.072, t - 0.07, 0.078, sash)
-  const a = l + 0.11, b = r - 0.11, s = y + 0.13, h = t - 0.13
-  panel(f, a, s, b, h, 0.084, glass, 9.375)
-  const n = pair ? 4 : width < 0.7 ? 2 : 3, m = t - y < 1.1 ? 2 : 4
-  for (let i = 1; i < n; i++) {
-    const u = a + i * (b - a) / n, half = pair && i === 2 ? 0.028 : 0.01
-    panel(f, u - half, s, u + half, h, 0.094, sash)
+// The two elevations and the dormer fronts have real openings, including
+// through the dark backing visible at the joints between shakes.
+function elevation(f, outline, bays, ceiling) {
+  const points = [...outline], holes = []
+  const openings = bays.map(([x, y, t, width, pair]) => {
+    const l = x - width / 2, r = x + width / 2
+    holes.push(points.length)
+    points.push([l, y], [l, t], [r, t], [r, y])
+    windowBay(f, l, y, r, t, pair)
+    return { l, y, r, t }
+  })
+  const tris = earcut(points.flat(), holes)
+  for (let i = 0; i < tris.length; i += 3) {
+    f.face(tris.slice(i, i + 3).map(j => [...points[j], 0]), ceiling ? joint : shake)
   }
-  for (let i = 1; i < m; i++) {
-    const v = s + i * (h - s) / m, half = i === 2 ? 0.021 : 0.01
-    panel(f, a, v - half, b, v + half, 0.098, sash)
+  if (ceiling) laps(f, ceiling, openings)
+}
+
+function windowBay(f, l, y, r, t, pair) {
+  const a = l + 0.062, b = r - 0.062, s = y + 0.026, h = t - 0.069
+  sashFrame(f, l, y, r, t, { stiles: [0.062, -0.084, 0.056, dark] })
+  f.box(l - 0.043, y - 0.046, -0.085, r + 0.043, s, 0.132, edge)
+  f.box(l - 0.02, h, -0.085, r + 0.02, t + 0.021, 0.101, edge)
+
+  function light(left, bottom, right, top, z, columns, foot) {
+    panel(f, left, bottom, right, top, z - 0.009, sash)
+    dividedLight(f, left + 0.036, bottom + foot, right - 0.036, top - 0.034, z, glass, {
+      trim: sash, edges: false, bars: [
+        { columns, z: z + 0.01, half: 0.011 },
+        { rows: 2, z: z + 0.014, half: 0.011 },
+      ],
+    })
   }
-  f.box(l - 0.043, y - 0.046, 0.023, r + 0.043, y + 0.022, 0.132, edge)
-  f.box(l - 0.02, t - 0.035, 0.035, r + 0.02, t + 0.021, 0.101, edge)
+  if (pair) {
+    // Dormers: two four-light leaves, not the stacked sixes below.
+    const x = (a + b) / 2
+    light(a, s, x, h, -0.026, 2, 0.064)
+    light(x, s, b, h, -0.026, 2, 0.064)
+    f.box(x - 0.036, s, -0.034, x + 0.036, h, 0.012, sash)
+  } else if (r - l < 0.7) {
+    light(a, s, b, h, -0.047, 2, 0.047)
+  } else {
+    // Upper sash stands proud of the lower one at the meeting rail.
+    const mid = (s + h) / 2
+    light(a, s, b, mid, -0.065, 3, 0.092)
+    light(a, mid, b, h, -0.022, 3, 0.025)
+    f.box(a, mid - 0.024, -0.075, b, mid + 0.025, 0.006, sash)
+  }
 }
 
 function porch(f) {
@@ -76,8 +124,7 @@ function dormer(f, x) {
   for (const u of [a, b]) {
     f.face([[u, 3.66, 0], [u, head(0.17), 0], [u, head(3), -2.83], [u, 6.91, -2.83]], shake)
   }
-  panel(f, a, 3.67, b, head(0.17), 0, shake)
-  windowBay(f, x, 3.8, 5, 1.1, true)
+  elevation(f, [[a, 3.67], [b, 3.67], [b, head(0.17)], [a, head(0.17)]], [[x, 3.8, 5, 1.1, true]])
   f.box(a - 0.085, 5.02, 0, b + 0.085, 5.1, 0.135, dark)
   for (let i = 0; i < 18; i++) {
     const d = 0.035 + i * 0.165, t = d + 0.165
@@ -85,14 +132,15 @@ function dormer(f, x) {
   }
 }
 
-function pitched(f, x, end, profile, tint, west, east) {
+function pitched(f, x, end, profile, tint, west, east, fitted = false) {
   const { face } = f
   const wall = (u, v, y, h, side) => {
     face([[side, -1.12, -u], [side, -1.12, -v], [side, h, -v], [side, y, -u]], side === x ? west : east)
   }
   for (let i = 1; i < profile.length; i++) {
     const [u, y] = profile[i - 1], [v, h] = profile[i]
-    for (const side of [x, end]) wall(u, v, y, h, side)
+    if (!fitted) wall(u, v, y, h, x)
+    wall(u, v, y, h, end)
     const n = Math.ceil(Math.hypot(v - u, h - y) / 0.18)
     const at = (s, k, drop) => [s, y + (h - y) * k / n - drop, -u - (v - u) * k / n]
     for (let j = 0; j < n; j++) {
@@ -105,7 +153,7 @@ function pitched(f, x, end, profile, tint, west, east) {
     }
   }
   for (const [d, h] of [profile[0], profile.at(-1)]) {
-    panel(f, x, -1.12, end, h, -d, west)
+    if (!fitted || d !== profile[0][0]) panel(f, x, -1.12, end, h, -d, west)
     f.box(x - 0.095, h - 0.15, -d - 0.09, end + 0.095, h, -d + 0.09, dark)
   }
 }
@@ -131,12 +179,13 @@ export function draw(batch, spec) {
     return rowFrame(batch, [x, z], west ? [x + v, z - u] : [x + u, z + v], grade)
   }
   const roof = frame(0), front = frame(0.17)
-  pitched(roof, 0, 15.87, [[0.17, 3.66], [3.58, 8.02], [10.63, 5.34]], 0x5d5957, joint, shake)
+  const profile = [[0.17, 3.66], [3.58, 8.02], [10.63, 5.34]]
+  pitched(roof, 0, 15.87, profile, 0x5d5957, joint, shake, true)
   roof.box(-0.01, -1.13, -10.64, 15.88, 0.127, -0.156, stone)
-  laps(front, h => [0, h < 3.51 ? 15.87 : 0])
-  for (const [x, t] of [[1.33, 2.6], [3.46, 2.6], [8.35, 2.53], [11.28, 2.42], [14, 2.41]]) {
-    windowBay(front, x, 0.73, t, 0.98)
-  }
+  elevation(front, [[0, -1.12], [15.87, -1.12], [15.87, 3.66], [0, 3.66]], [
+    [1.33, 0.73, 2.6, 0.98], [3.46, 0.73, 2.6, 0.98], [8.35, 0.73, 2.53, 0.98],
+    [11.28, 0.73, 2.42, 0.98], [14, 0.73, 2.41, 0.98],
+  ], h => [0, h < 3.51 ? 15.87 : 0])
   porch(front)
   for (const x of [2.68, 6.83, 11.27]) dormer(front, x)
   for (const x of [0.15, 15.72]) {
@@ -150,10 +199,11 @@ export function draw(batch, spec) {
     face: (points, ...args) => side.face(points.map(([x, y, z]) => [x, y, -z]), ...args),
     box: (l, y, z, r, h, t, ...args) => side.box(l, y, -t, r, h, -z, ...args),
   }
-  laps(west, h => [Math.max(0.17, (h - 3.44) / 1.28), Math.min(10.63, (9.38 - h) / 0.38)])
-  for (const [d, t] of [[3.65, 2.54], [8.73, 2.16]]) windowBay(west, d, 0.64, t, 1.11)
-  for (const d of [3.5, 6.9, 9.25]) windowBay(west, d, 3.21, 5.06, 1.12)
-  windowBay(west, 3.56, 6.15, 6.98, 0.58)
+  elevation(west, [[0.17, -1.12], ...profile, [10.63, -1.12]], [
+    [3.65, 0.64, 2.54, 1.11], [8.73, 0.64, 2.16, 1.11],
+    [3.5, 3.21, 5.06, 1.12], [6.9, 3.21, 5.06, 1.12], [9.25, 3.21, 5.06, 1.12],
+    [3.56, 6.15, 6.98, 0.58],
+  ], h => [Math.max(0.17, (h - 3.44) / 1.28), Math.min(10.63, (9.38 - h) / 0.38)])
   west.box(1.22, 1.35, 0.016, 2.3, 2.15, 0.087, 0x393332)
   chimney(roof, 6.34, 4.14, 1.21, 7.13, 9.64)
   roof.box(5.63, 7.68, -4.73, 7.05, 8.05, -3.52, 0xa6a8a5)

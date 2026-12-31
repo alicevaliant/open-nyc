@@ -53,3 +53,27 @@ test('Jamaica Avenue: three vertical groups of four cut openings, narrower cente
   assert.equal(wallStyle(front(10.6, 2).kind).style, 'shop')
   assert.equal(wallStyle(probe([-3, 1.87, 15], [1, 0, 0]).kind).style, 'shop')
 })
+
+test('Jamaica Avenue: projecting triple ribs interrupt pale cheeks below the wide dark cap', () => {
+  for (const sign of [-1, 1]) {
+    const cheek = 7.65 + sign * 0.88
+    // The third panel from the roof: apron, three bars alternating with two gaps, then cap.
+    for (const y of [13.18, 13.74, 14.13]) close(front(cheek, y).z, -0.19)
+    for (const y of [13.53, 13.94, 14.32]) close(front(cheek, y).z, -0.32)
+    close(front(cheek, 14.65).z, -0.232)
+    close(front(7.65 + sign * 0.56, 13.74).z, -0.232)
+    close(front(7.65 + sign * 1.16, 13.94).z, -0.32)
+  }
+})
+
+test('Jamaica Avenue: the broad lower lights have narrow end panes and deep metal stiles', () => {
+  for (const [left, right, posts] of [
+    [0.09, 3.74, [0.78, 1.91, 3.05]],
+    [6.17, 9.13, [6.82, 7.65, 8.48]],
+    [11.68, 15.22, [12.35, 13.45, 14.55]],
+  ]) {
+    for (const x of posts) close(front(x, 8.23).z, 0.043)
+    for (const x of [left + 0.04, right - 0.04]) close(front(x, 8.23).z, 0.065)
+    for (const fraction of [0.25, 0.75]) assert.equal(front(left + fraction * (right - left), 8.23).kind, 9.375)
+  }
+})

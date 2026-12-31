@@ -53,7 +53,7 @@
         960,
         458
       ],
-      "observed": "Red brick. Seven high sashes including a narrow central one along 41st; a three-light attic. Three upper windows on the gabled return, lower corner canopy. Three tall round-headed windows with fans and keystones beside the nave, two cooling units below. Pale columns, red door behind trees. Pale tower, teal dome and thin finial."
+      "observed": "Red brick. Seven high sashes including a narrow central one along 41st; a three-light attic with a wider middle light. Three upper windows on the gabled return; the middle shows four panes across and two rows above the meeting rail. Lower corner canopy. Three tall round-headed nave windows with keystones. Concentric arcs cross the fan spokes. Five panes across each sash; five rows above the rail and five below on the right. Cooling units mask the bottoms of the other two. Pale columns, red door behind trees. Pale tower, teal dome and thin finial."
     }
   ],
   "fit": {
@@ -137,6 +137,7 @@
     ],
     "roof": "Ridge on nave at d 13.25, h 10.79. Wing has crossing slopes; use approximate ridge h 10.84 dropping at both ends, return 8.93. Crown returns above 12 m cluster around x 27.2, d 13.25, reaching 15.69. Dome to 15.77; finial unmeasured.",
     "camera": "Pinhole fit to provisional [x,y,d,u,v] marks below, origin 50.499,2.0,−27.222; focal 935.33 px centered, yaw from d toward x −0.64472, elevation 0.13069 and clockwise roll 0.02628 rad. Largest control miss about 10.5 px. Projected packed edges on photo: narrowed front gable and shifted peak left, moved fanlight centres right. Remaining disagreement at the return and bases.",
+    "windows": "In the 960 × 458 image the nave arches peak near (399,271), (448,269), (500,268); meeting rails cross near row 329. Projected trim peaks after shifting the three openings slightly left are (399,271), (448,269), (500,267). On the right the upper sash has four internal uprights near columns 493, 498, 502 and 507, and crossbars near rows 300, 307, 314 and 321. The attic lights span roughly columns 131–150, with broad dividers near 137 and 145.",
     "controls": [
       [
         0,
@@ -205,6 +206,6 @@
   },
   "caveats": [
     "Trees obscure most of the portico. Red door and white supports visible; column count, doorway detail, canopy and step depth inferred. Cars hide the lowest parts of the wing.",
-    "Crossing roofs simplified through valleys, especially the two mixed strips. Chimney and drum envelopes approximate, rear and east walls plain. Window divisions, cooling units and ornament schematic."
+    "Crossing roofs simplified through valleys, especially the two mixed strips. Chimney and drum envelopes approximate, rear and east walls plain. Sash setbacks, bar widths and fan geometry estimated. The west arch repeats the nave pattern behind foliage. The clearest upper return grid is repeated across that row; glare and vegetation obscure the others. Lower return lights are simplified. Cooling units and ornament schematic."
   ]
 }

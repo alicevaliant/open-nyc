@@ -1,3 +1,6 @@
+import { panel } from '../../kit/panel.js'
+import { sweptRail } from '../../kit/profiles.js'
+import { traceryBar } from '../../kit/rake.js'
 import { rowFrame } from '../../row-frame.js'
 
 // Frank Sinatra School of the Arts. x increases toward 35th Street;
@@ -39,24 +42,51 @@ function roofs({ box, face }) {
   ]) box(x, h, -d - depth, x + w, top, -d, steel)
 }
 
-function screen({ box, face }) {
+// Continuous horizontal joints, interrupted by the two inset bays.
+function screenRun(f, l, r, y, h, z, rows, tint) {
+  panel(f, l, y, r, h, z, tint, 9.375)
+  for (let k = 1; k < rows; k++) {
+    const t = y + k * (h - y) / rows
+    f.box(l, t - 0.03, z - 0.03, r, t + 0.03, z + 0.055, dark)
+  }
+}
+
+// The first bay reads quite differently from the flat screen. Its six
+// lights turn at a narrow upright, with a bright diagonal on the near side.
+function cornerBay(f, y, h) {
+  const pitch = (h - y) / 6
+  panel(f, -1.3, y, 1.1, h, 0.15, 0x55748a, 9.375)
+  screenRun(f, 1.1, 2.45, y, h, 0.42, 6, 0x4a617a)
+  f.box(1.04, y, 0.09, 1.16, h, 0.54, dark)
+  for (let k = 1; k < 6; k++) {
+    const t = y + k * pitch
+    f.box(-1.3, t - 0.04, 0.12, 1.1, t + 0.04, 0.53, steel)
+  }
+  traceryBar(f, [-0.95, y + pitch], [0.85, h - pitch], 0.09, 0.63, 0xe2e8ed,
+    { back: 0.49, shade: steel })
+}
+
+function screen(f) {
+  const { box, face } = f
   const bands = [7.6, 9.95, 14.84, 19.29, 23.8, 26.33]
   const pane = [0x658396, 0x81a3bf, 0x809cb5, 0x7695b2, 0x99b6c9]
+  const axis = i => -1.3 + i * 3.75
+  for (let i = 0; i < 14; i++) {
+    const x = axis(i)
+    box(x - 0.043, 7.6, -0.01, x + 0.043, 26.33, 0.56, steel)
+  }
   for (let j = 0; j < 5; j++) {
     const y = bands[j], h = bands[j + 1]
     box(-3.3, y - 0.11, -0.05, 52.9, y + 0.11, 0.69, dark)
-    const rows = j === 4 || !j ? 2 : 5
-    // The narrow opening in the upper screen is darker and stepped back.
-    for (let i = 0; i < 14; i++) {
-      const l = -1.3 + i * 3.75, r = l + 3.75
-      const inset = j === 3 && (i === 11 || i === 12)
-      const z = inset ? 0.12 : 0.51
-      face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], inset ? dark : pane[j], 9.375)
-      box(l - 0.043, y, -0.01, l + 0.043, h, 0.56, steel)
-      for (let k = 1; k < rows; k++) {
-        const t = y + k * (h - y) / rows
-        box(l, t - 0.026, z - 0.03, r, t + 0.026, z + 0.055, dark)
-      }
+    if (j === 0 || j === 4) {
+      screenRun(f, axis(0), axis(14), y, h, 0.51, 2, pane[j])
+      continue
+    }
+    cornerBay(f, y, h)
+    screenRun(f, axis(1), axis(j === 3 ? 11 : 14), y, h, 0.51, 4, pane[j])
+    if (j === 3) {
+      screenRun(f, axis(11), axis(13), y, h, 0.12, 5, dark)
+      screenRun(f, axis(13), axis(14), y, h, 0.51, 4, pane[j])
     }
   }
   box(-3.3, 26.23, 0.03, 51.2, 26.33, 0.61, dark)
@@ -72,22 +102,35 @@ function screen({ box, face }) {
   box(-3.15, 7.51, -8.66, 0, 7.84, 0.28, metal)
   box(-3.15, 7.84, -8.66, -2.96, 24.31, 0.05, metal)
   box(-3.15, 23.82, -8.66, 0, 24.31, 0.05, metal)
-  // Silver fins wrap the 36th Street return under a pale fascia.
-  for (let i = 1; i < 4; i++) {
-    const y = bands[i], h = bands[i + 1]
-    face([[-3.17, y, -8.63], [-3.17, y, 0], [-3.17, h, 0], [-3.17, h, -8.63]], 0xb4cfde, 9.25)
-    for (let k = 0; k <= 6; k++) {
-      const t = y + (h - y) * k / 6
-      if (k < 6 || i === 3) box(-3.36, t - 0.047, -8.64, -3.12, t + 0.047, 0, steel)
-    }
+  // The rails on the 36th Street return fall below the main screen
+  // bands. Pair the fins at each floor and leave both pale fascias clear.
+  const levels = [9, 13.85, 18.35, 23.25]
+  for (const z of [-8.59, -7.4, -4.75, -2.05, -0.05])
+    box(-3.29, 9, z - 0.045, -3.1, 23.25, z + 0.045, dark)
+  for (const y of levels) {
+    box(-3.32, y - 0.18, -8.64, -3.12, y + 0.18, 0, dark)
+    box(-3.36, y - 0.1, -8.64, -3.31, y + 0.1, 0, metal)
   }
-  for (let i = 0; i <= 4; i++) {
-    const z = -8.6 + i * 2.14
-    box(-3.29, 7.58, z, -3.1, 24.31, z + 0.08, dark)
+  for (let i = 0; i < 3; i++) {
+    const y = levels[i] + 0.18, h = levels[i + 1] - 0.18
+    face([[-3.17, y, -8.63], [-3.17, y, 0], [-3.17, h, 0], [-3.17, h, -8.63]], 0xb4cfde, 9.25)
+    for (let k = 1; k < 6; k++) {
+      const t = y + (h - y) * k / 6
+      box(-3.36, t - 0.047, -8.64, -3.12, t + 0.047, 0, steel)
+    }
   }
 }
 
-function lobby({ box }) {
+function stairRail(f, x, edge) {
+  const rail = sweptRail(f, x, {
+    path: [[edge - 0.3, 1.63], [edge, 1.63], [edge + 1.12, 1.07], [edge + 1.2, 1.07]],
+    section: [[-0.027, -0.03, steel], [0.027, -0.03, metal], [0.027, 0.03, metal], [-0.027, 0.03, metal]],
+  })
+  for (const z of [edge - 0.28, edge + 0.56, edge + 1.18])
+    f.box(x - 0.025, 0, z - 0.025, x + 0.025, rail(z), z + 0.025, metal)
+}
+
+function lobby({ box, face }) {
   const pane = 0x3c535d
   box(0, -0.5, -0.15, 42, 7.6, 0, pane, 9.25)
   box(0, -0.5, -8.62, 0.15, 7.6, 0, pane, 9.25)
@@ -98,24 +141,25 @@ function lobby({ box }) {
   for (let i = 0; i <= 28; i++) box(i * 1.5, 0, -0.08, i * 1.5 + 0.07, 7.6, 0.083, 0x2a3137)
   for (let i = 0; i <= 6; i++) box(-0.07, 0, -i * 1.43, 0.05, 7.6, 0.074 - i * 1.43, dark)
   for (const x of [2.5, 12.9, 24, 36]) box(x, 0, -0.2, x + 0.49, 7.6, 0.18, steel)
-  // Paired doors on the return, stepped landing turning the corner.
-  box(-0.11, 0, -5.1, 0.01, 3.12, -2.62, metal)
-  for (const z of [-5.02, -3.84]) {
-    box(-0.14, 0.79, z, -0.1, 3, z + 1.09, 0x253744, 9.25)
-    box(-0.19, 1.51, z + 0.47, -0.13, 1.86, z + 0.52, metal)
+  // Turn the frame onto 36th Street. A pole partly hides the left light;
+  // continue the horizontal bar without assuming a third door.
+  const side = {
+    face: (points, color) => face(points.map(([x, y, z]) => [-z, y, x]), color),
+    box: (l, b, z, r, h, front, color) => box(-front, b, l, -z, h, r, color),
   }
+  for (const z of [-6.2, -5.02, -3.84]) {
+    box(-0.1, 0.77, z, 0, 3, z + 1.09, 0x253744, 9.25)
+    side.box(z - 0.09, 0.77, 0, z, 3, 0.18, metal)
+    side.box(z, 1.54, 0.08, z + 1.09, 1.61, 0.2, metal)
+  }
+  side.box(-2.75, 0.77, 0, -2.62, 3, 0.18, metal)
+  side.box(-6.29, 3, 0, -2.62, 3.16, 0.18, steel)
   for (let i = 0; i < 5; i++) {
     const z = 2.47 - 0.31 * i
     box(-1.38 - z, -0.42, -8.65, 16, 0.154 * (i + 1), z, steel)
   }
-  for (const x of [1, 9, 15.6]) {
-    for (const z of [1.22, 2.32]) box(x, 0, z, x + 0.05, 2.22 - 0.5 * z, z + 0.05, metal)
-    box(x, 1.6, 0.17, x + 0.05, 1.66, 1.26, metal)
-    for (let i = 0; i < 9; i++) {
-      const z = 1.26 + 0.14 * i, y = 2.23 - 0.5 * z
-      box(x, y - 0.03, z, x + 0.05, y + 0.055, z + 0.15, metal)
-    }
-  }
+  for (const x of [1, 9, 15.6]) stairRail({ box, face }, x, 1.23)
+  for (const z of [-8.3, -5.5]) stairRail(side, z, 2.61)
 }
 
 export function draw(batch, spec) {

@@ -1,5 +1,8 @@
 import { archHead } from '../../kit/arches.js'
+import { corniceBands } from '../../kit/cornice.js'
+import { panel as pane } from '../../kit/panel.js'
 import { roundel } from '../../kit/roundels.js'
+import { rectReveal, sashFrame } from '../../kit/sash.js'
 import { rowFrame } from '../../row-frame.js'
 
 // 23rd Avenue. The scan resolves a taller gable between two lower pitches.
@@ -33,8 +36,7 @@ export function draw(batch, spec) {
   }
 
   const dark = 0x393839, glass = 0x262128, gold = 0xe8b667, marble = 0xf8f4eb
-  const panel = (l, y, r, h, z, color, kind = 0) =>
-    face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
+  const panel = pane.bind(null, f)
   function cross(x, y, z, size, color) {
     const w = size / 14
     box(x - w, y, z - w, x + w, y + size, z + w, color)
@@ -47,21 +49,48 @@ export function draw(batch, spec) {
     })
   }
   // Perforated screens: pale annuli and crossed bars over dark lights.
-  function screen(x, y, rows, z, single = false) {
+  function screen(frame, x, y, rows, z, single = false) {
     const w = single ? 0.155 : 0.322
     const spring = y + rows * 0.303
-    panel(x - w, y, x + w, spring, z, glass, 9.25)
-    arc(x, spring, w, z, glass, 0, 9.25)
+    pane(frame, x - w, y, x + w, spring, z, glass, 9.25)
+    archHead(frame, { x, spring, radius: w, segments: 16 }, ({ fan }) => fan(z, glass, 9.25))
     function rose(cx, cy) {
-      roundel(f, { x: cx, y: cy, segments: 8 }, ({ band }) =>
+      roundel(frame, { x: cx, y: cy, segments: 8 }, ({ band }) =>
         band(0.156, z + 0.016, 0.10, z + 0.016, marble))
-      panel(cx - 0.02, cy - 0.107, cx + 0.02, cy + 0.107, z + 0.021, marble)
-      panel(cx - 0.107, cy - 0.02, cx + 0.107, cy + 0.02, z + 0.024, marble)
+      pane(frame, cx - 0.02, cy - 0.107, cx + 0.02, cy + 0.107, z + 0.021, marble)
+      pane(frame, cx - 0.107, cy - 0.02, cx + 0.107, cy + 0.02, z + 0.024, marble)
     }
     for (let i = 0; i < rows; i++) {
       for (const offset of single ? [0] : [-0.155, 0.155]) rose(x + offset, y + 0.16 + i * 0.303)
     }
     if (!single) rose(x, spring + 0.11)
+    return { radius: w, spring }
+  }
+  // At the inner faces only the stretch above the nave roof is visible.
+  // Read the shorter light in a frame running back from the front corner.
+  function returnLight(cx) {
+    const side = cx < mid ? 1 : -1
+    const frame = {
+      face(points, color, kind) {
+        face(points.map(([d, y, out]) => [cx + side * (1.39 + out), y, -d]), color, kind, 0.85)
+      },
+    }
+    const x = 1.34, sill = 9.77
+    const { radius, spring } = screen(frame, x, sill, 5, 0.015)
+    archHead(frame, { x, spring, radius, segments: 16 }, ({ band }) => {
+      band(0, 0.015, 0, 0.05, dark)
+      band(0, 0.05, 0.11, 0.05, dark)
+      band(0.11, 0.05, 0.11, 0, dark)
+    })
+    for (const sign of [-1, 1]) {
+      const d = x + sign * radius, outer = d + sign * 0.11
+      pane(frame, d, sill, outer, spring, 0.05, dark)
+      frame.face([[d, sill, 0.015], [d, spring, 0.015], [d, spring, 0.05], [d, sill, 0.05]], dark)
+      frame.face([[outer, sill, 0], [outer, spring, 0], [outer, spring, 0.05], [outer, sill, 0.05]], dark)
+    }
+    const w = radius + 0.11
+    pane(frame, x - w, sill - 0.05, x + w, sill, 0.05, dark)
+    rectReveal(frame, x - w, sill - 0.05, x + w, sill, { to: 0.05, color: dark })
   }
   function inset(cx, y, top, icon) {
     const half = icon ? 0.42 : 0.36
@@ -74,7 +103,7 @@ export function draw(batch, spec) {
     }
     panel(cx - w, y - 0.05, cx + w, y, 0.05, dark)
     if (!icon) {
-      screen(cx, y, y > 8 ? 7 : 4, 0.015)
+      screen(f, cx, y, y > 8 ? 7 : 4, 0.015)
       return
     }
     panel(cx - half, y, cx + half, spring, 0.012, gold)
@@ -97,6 +126,7 @@ export function draw(batch, spec) {
     inset(cx, 1.85, 3.84, true)
     inset(cx, 5.05, 6.64, false)
     inset(cx, 9.22, 11.73, false)
+    returnLight(cx)
     // Both sloping eaves rise to the central cap; the front gable hides most of the finial.
     for (const z of [0, -2.68]) face([[cx - 1.39, 12, z], [cx + 1.39, 12, z], [cx, 12.56, z]], wall)
     for (const s of [-1, 1]) {
@@ -115,13 +145,29 @@ export function draw(batch, spec) {
     const x = mid + s * 1.11
     box(x - 0.09, 6.2, -1.24, x + 0.09, 8.06, -1.16, dark)
     panel(Math.min(x, mid + s * 2.85), 7.97, Math.max(x, mid + s * 2.85), 8.14, -1.18, dark)
-    screen(mid + s * 0.7, 6.98, 3, -1.19, true)
+    screen(f, mid + s * 0.7, 6.98, 3, -1.19, true)
     const end = mid + s * 3.26
     face([[mid, 10.7, -1.16], [end, 9.396, -1.16], [end, 9.32, -1.16], [mid, 10.624, -1.16]], roof)
   }
-  screen(mid, 6.88, 6, -1.19)
+  screen(f, mid, 6.88, 6, -1.19)
 
   const sill = 1.78, spring = 4.48
+  function leaf(x, w) {
+    // A single upper field crosses the stile between the two lower panels.
+    const wood = 0xbd743d, left = x - w, right = x + w
+    const relief = { from: -1.06, to: -1.1, color: 0x94512d, light: [1.16, 0.8, 0.64, 0.95] }
+    const inner = 0.7 * w, stile = 0.11 * w
+    box(left, sill, -1.16, right, 4.09, -1.1, 0xd39151)
+    rectReveal(f, left, sill, right, 4.09, relief)
+    sashFrame(f, left, sill, right, 4.09, { stiles: [w - inner, -1.06, wood] })
+    for (const [base, top] of [[sill, 2.05], [2.82, 3.06], [3.9, 4.09]])
+      panel(x - inner, base, x + inner, top, -1.06, wood)
+    panel(x - stile, 2.05, x + stile, 2.82, -1.06, wood)
+    rectReveal(f, x - inner, 2.05, x - stile, 2.82, relief)
+    rectReveal(f, x + stile, 2.05, x + inner, 2.82, relief)
+    rectReveal(f, x - inner, 3.06, x + inner, 3.9, relief)
+    cross(x, 3.32, -1.0675, 0.455, 0x784227)
+  }
   const jambs = [2.76, 4.21, 6.75, 8.2]
   box(2.61, -0.21, -1.28, 8.35, sill, 0.52, edge)
   for (const x of jambs) {
@@ -144,17 +190,13 @@ export function draw(batch, spec) {
     arc(cx, spring, radius, -1.16, 0xbc813e, 0, 0, extra)
     arc(cx, spring + 0.04, radius * 0.56, -1.13, gold)
     panel(cx - radius, sill, cx + radius, 4.11, -1.15, 0x241b19)
-    panel(cx - radius, 4.12, cx + radius, spring, -1.14, gold)
-    for (const offset of cx === mid ? [-0.5] : [-0.5, 0.5]) {
-      const x = cx + offset * radius
-      const w = radius * 0.48
-      box(x - w, sill, -1.15, x + w, 4.09, -1.06, 0xbd743d, -7)
-      for (const s of [-1, 1]) {
-        const u = x + s * 0.45 * w
-        panel(u - 0.33 * w, 1.96, u + 0.33 * w, 2.81, -1.05, 0xd39151)
-      }
-      cross(x, 3.23, -1, 0.48, 0x784227)
-    }
+    corniceBands(f, cx - radius, cx + radius, 4.11, [
+      [4.18, -1.2, -0.98, marble],
+      [4.41, -1.2, -1.035, cx === mid ? gold : 0xb67443],
+      [spring, -1.2, -0.98, edge],
+    ])
+    if (cx === mid) leaf(5, 0.47) // the right leaf stands open
+    else for (const s of [-1, 1]) leaf(cx + s * 0.5 * radius, radius * 0.48)
   }
   for (const x of [2.67, 7.13]) box(x, 5.93, -1.24, x + 1.16, 6.17, 0.304, marble)
   for (const s of [-1, 1]) {

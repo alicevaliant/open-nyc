@@ -66,6 +66,25 @@ test('Round portal has a cut arch and a clear raised landing', () => {
   for (let i = 0; i < 6; i++) close(top(8.66, -1.64 - 0.265 * i, 2).y, 1.02 - i * 0.17)
 })
 
+test('A projecting key with a real return caps the round entry above the nested door mouldings', () => {
+  close(front(8.66, 3.9).d, -0.82)
+  close(front(8.84, 3.9).d, -0.68)
+  close(hit(8.66, 4.1, -0.78, [0, -1, 0]).y, 3.95)
+  close(front(8.66, 3.34).d, -0.414)
+  close(front(8.66, 3.41).d, -0.365)
+})
+
+test('East stack: square transoms, solid segmental head and a proud canted sill', () => {
+  for (const x of [2.14, 2.72, 3.3]) {
+    close(front(x, 2.99).d, 0.521)
+    assert.equal(front(x, 3.13).kind, 9.375)
+  }
+  close(front(2.72, 3.7).d, 0.493)
+  close(front(3.54, 3.7).d, 0.55)
+  close(front(2.6, 4.42).d, -0.04)
+  close(front(2.47, 8.47).d, 0.94)
+})
+
 test('Bunche House: packed mesh stays finite and clear of Grosvenor Road', () => {
   assert.ok(index.length / 3 < 3900)
   for (const { x, y, z } of points) {

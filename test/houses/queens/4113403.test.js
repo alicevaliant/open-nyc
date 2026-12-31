@@ -60,3 +60,38 @@ test('Bowne: three raised shed sashes, five lower windows, west return and porch
   assert.ok(front(4.58, 1.8).d < -1)
   close(top(5.7, -1).y, 3.2)
 })
+
+test('Bowne: the upper six lights stand forward of the lower six inside the shake walls', () => {
+  const stepped = (lower, upper, inward) => {
+    assert.equal(lower.kind, 9.375)
+    assert.equal(upper.kind, 9.375)
+    assert.ok(inward(upper) > 0.01 && inward(lower) > inward(upper) + 0.03)
+  }
+  // Remove the 0.028 ridge skew before comparing to the siding planes.
+  for (const x of [1.33, 3.46, 8.35, 11.28, 14]) {
+    stepped(front(x, 1.35), front(x, 2.21), p => p.d - 0.028 * p.x - 0.17)
+  }
+  const west = (d, y) => hit(-2, y, d, [1, 0, 0])
+  for (const [d, low, high] of [[3.65, 1.36, 2.16], [8.73, 1.14, 1.9],
+    [3.5, 3.79, 4.71], [6.9, 3.79, 4.71], [9.25, 3.79, 4.71]]) {
+    stepped(west(d, low), west(d, high), p => p.x + 0.028 * p.d)
+  }
+  // The small attic light is one sash, not another stepped pair.
+  const left = west(3.46, 6.36), right = west(3.66, 6.74)
+  assert.equal(left.kind, 9.375)
+  assert.equal(right.kind, 9.375)
+  assert.ok(Math.abs(left.x - right.x) < 0.01)
+  assert.equal(west(3.56, 6.36).kind, 0)
+})
+
+test('Bowne: each dormer has a heavy centre stile and a single crossbar per leaf', () => {
+  for (const x of [2.68, 6.83, 11.27]) {
+    assert.equal(front(x, 4.16).kind, 0)
+    for (const sign of [-1, 1]) {
+      const u = x + sign * 0.15
+      for (const y of [4.165, 4.635]) assert.equal(front(u, y).kind, 9.375)
+      assert.equal(front(u, 4.394).kind, 0)
+      assert.equal(front(x + sign * 0.244, 4.165).kind, 0)
+    }
+  }
+})

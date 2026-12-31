@@ -53,7 +53,7 @@
         720
       ],
       "sha256": "7b8a2fda186ed7290f39531706e632a6f31b64aeb2e84829d391f454f5fc5cc6",
-      "observed": "Cream rough wall with scattered red-brown brick patches, a dark timbered gable with clipped peak, two upper lights and a pair of pale stacks or pots on one broad chimney to its right. Tall shallow-arched window, much smaller sash and recessed round door with a stone arch. Lantern and 115-24 under a short roof. At left a dormer and canted upper window, flat triplet and basement sash. Tree covers the left jamb; hedge obscures the stair foot; little of the right or low east wing shows.",
+      "observed": "Cream rough wall with scattered red-brown brick patches, a dark timbered gable with clipped peak, two upper lights and a pair of pale stacks or pots on one broad chimney to its right. Tall shallow-arched window, much smaller sash and recessed round door with a stone arch. Lantern and 115-24 under a short roof. At left a dormer and canted upper window, flat triplet and basement sash. A pale wedge at (539,374) projects above the mixed dark arch stones. Under the canted sill (y about 350), the triplet has a level transom rail near y 425 and square glass heads near y 404 beneath a dark curved brow rising to y 388. A dark horizontal lip caps the dormer near y 181. Tree covers the left jamb; hedge obscures the stair foot; little of the right or low east wing shows.",
       "controls": "[x, height, depth, pixel x, pixel y]; fitted anchors include an estimated foot. Projection is for comparison, not an independent camera calibration.",
       "frontControls": [
         [
@@ -134,7 +134,7 @@
           560
         ]
       ],
-      "reading": "Constrained pinhole fit with image centre (480,360), robust loss at 5 px, approximate camera (7.18,-1.87,-23.48), focal length 1198 px. Top clip corners project within 6 px; left main eave misses by about 11 px. Read tall window (382,256)\u2013(454,382), upper pair (432,122)\u2013(487,164), small sash (518,253)\u2013(550,304), portal (504,386)\u2013(571,504) on a plane 0.68 m forward. Projected back against the image: narrowed the small sash, split the tall window into a wider middle and narrow side lights and adjusted the lower-left sill up from the initial rectangle. Door and landing base estimated behind shrubs."
+      "reading": "Constrained pinhole fit with image centre (480,360), robust loss at 5 px, approximate camera (7.18,-1.87,-23.48), focal length 1198 px. Top clip corners project within 6 px; left main eave misses by about 11 px. Read tall window (382,256)\u2013(454,382), upper pair (432,122)\u2013(487,164), small sash (518,253)\u2013(550,304), portal (504,386)\u2013(571,504) on a plane 0.68 m forward. Projected back against the image: narrowed the small sash, split the tall window into a wider middle and narrow side lights and adjusted the lower-left sill up from the initial rectangle. Reprojecting the triplet centre at x 2.72 gives y 425 at 3.0 m and y 388 at 3.78 m. The portal crown and top of the pale key at 3.52 and 3.95 m project near y 386 and 364. Door and landing base estimated behind shrubs."
     }
   ],
   "fit": {
@@ -181,5 +181,5 @@
       "peak": 4.56
     }
   },
-  "caveats": "No rear or complete side view. Do not read the plain right wall as evidence of no openings. Squared plan and roof joins, clipped end, dormer depth, brickwork, pane counts, arch stones, rails, steps and entry projection approximate. Photo and laser are not contemporaneous; landscaping and property boundaries omitted."
+  "caveats": "No rear or complete side view. Do not read the plain right wall as evidence of no openings. Squared plan and roof joins, clipped end, dormer depth, brickwork, pane counts, arch joints and key relief, brow and sill sections, rails, steps and entry projection approximate. Photo and laser are not contemporaneous; landscaping and property boundaries omitted."
 }

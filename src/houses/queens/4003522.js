@@ -1,5 +1,6 @@
 import { lettering } from '../../lettering.js'
-import { rowFrame } from '../../row-frame.js'
+import { rectReveal, sashFrame } from '../../kit/sash.js'
+import { brickFace, rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
 
 // NYPL Library Services Center, Thomson Avenue. The two truck bays share
@@ -7,18 +8,29 @@ import { panel } from '../../kit/panel.js'
 const brick = 0x80513e, inset = 0x704536, coping = 0xe5e2cb, concrete = 0xd3d2bf
 const iron = 0x383f42, steel = 0x697377, dark = 0x252c2f, glass = 0x4f6a7a
 
-function ribbon(f, l, r, y, h, upper = false) {
-  const { box } = f
-  box(l, y - 0.094, -0.41, r, y, -0.037, concrete)
-  box(l, h, -0.39, r, h + 0.076, -0.136, iron)
-  const n = 7, w = (r - l) / n
+function ribbon(f, l, right, y, h, upper = false) {
+  const { box, face } = f
+  box(l, y - 0.094, -0.41, right, y, -0.037, concrete)
+  box(l, h, -0.39, right, h + 0.076, -0.136, iron)
+  // The pale ends below the lamps read much wider than the thin jambs
+  // above. Approximate those visible returns by a splay into the glazing.
+  const r = upper ? right : right - 1.16
+  if (!upper) {
+    face([[r, y, -0.351], [right, y, -0.162], [right, h, -0.162], [r, h, -0.351]], concrete, 0, 0.84)
+  }
+  sashFrame(f, l, y, r, h, {
+    stiles: [0.095, -0.36, -0.211, dark],
+    rails: [0.075, -0.36, -0.211, iron], at: [y, h - 0.075], inset: 0.095,
+  })
+  // Seven pitches above, six beneath the lamps and four behind the short wall.
+  const n = Math.round((r - l) / 1.23), w = (r - l) / n
   for (let i = 0; i < n; i++) {
     const x = l + w * i
-    panel(f, x, y, x + w, h, -0.351, glass, i % 3 === 0 ? 9.375 : 9.25)
-    if (i) box(x - 0.035, y, -0.363, x + 0.035, h, -0.23, iron)
+    panel(f, x, y, x + w, h, -0.351, upper ? glass : 0x41595e, i % 3 === 0 ? 9.375 : 9.25)
+    if (i) box(x - 0.043, y, -0.363, x + 0.043, h, -0.23, iron)
   }
-  for (const t of [y, h - 0.064]) panel(f, l, t, r, t + 0.064, -0.222, dark)
   if (upper) box(l, h - 0.454, -0.366, r, h - 0.399, -0.229, iron)
+  return r
 }
 
 function dock(f, l, r, open) {
@@ -34,13 +46,17 @@ function dock(f, l, r, open) {
     for (const t of [0.014, y]) {
       face([[l, t, -4.91], [r, t, -4.91], [r, t, -0.25], [l, t, -0.25]], dark)
     }
+    // Bright strips below transverse steelwork, set back under the raised door.
     for (const z of [-1.35, -3.07]) {
-      for (const x of [l + 1.1, r - 2.78]) box(x, y - 0.092, z, x + 1.74, y - 0.046, z + 0.14, 0xffffd7)
+      box(l, y - 0.24, z - 0.1, r, y, z + 0.22, iron)
+      for (const x of [l + 1.1, r - 2.78]) box(x, y - 0.33, z, x + 1.74, y - 0.24, z + 0.14, 0xffffd7)
     }
   }
   panel(f, l, y, r, top, -0.251, steel)
   for (let t = y + 0.13; t < top - 0.02; t += 0.139) panel(f, l, t, r, t + 0.019, -0.233, 0x596366)
-  box(l, y - 0.056, -0.306, r, y + 0.076, -0.152, 0xd2b14a)
+  if (!open) box(l, 1.9, -0.26, r, 2.36, -0.218, 0x939e9e)
+  for (const x of [l, r - 0.09]) box(x, 0, -0.33, x + 0.09, top, -0.128, dark)
+  box(l, y - 0.056, -0.306, r, y + 0.13, -0.152, 0xd2b14a)
 }
 
 // The steelwork at the low windows sits outboard of the glazing; the
@@ -68,12 +84,11 @@ function fences(f) {
 }
 
 function spandrel(f, l, r, y, h) {
-  f.box(l, y, -0.586, r, h, -0.162, brick)
-  for (let t = y + 0.086; t < h - 0.1; t += 0.087) {
-    panel(f, l, t, r, t + 0.019, -0.15, 0x875a49)
-  }
-  panel(f, l, y, l + 0.23, h, -0.142, inset)
-  panel(f, l, h - 0.139, r, h, -0.138, inset)
+  rectReveal(f, l, y, r, h, { from: -0.162, to: -0.586, color: brick, light: [0.56, 0.83, 1.06, 0.74] })
+  panel(f, l, y, r, h, -0.586, inset)
+  panel(f, l, y, r, h, -0.162, brick, brickFace)
+  panel(f, l, y, l + 0.23, h, -0.142, inset, brickFace)
+  panel(f, l, h - 0.139, r, h, -0.138, inset, brickFace)
 }
 
 function avenue(f, top) {
@@ -103,12 +118,14 @@ function avenue(f, top) {
     }
     const start = i === 2 ? l + 3.05 : l + 0.366
     box(l, 1.132, -0.586, start, 2.633, -0.162, brick)
-    ribbon(f, start, r, 1.22, 2.633)
-    for (let a = start + 0.14; a < r; a += 0.197) panel(f, a, 1.22, a + 0.029, 2.633, -0.079, iron)
+    const end = ribbon(f, start, r, 1.22, 2.633)
+    for (let a = start + 0.14; a + 0.029 < end; a += 0.197) panel(f, a, 1.22, a + 0.029, 2.633, -0.079, iron)
   }
   box(0, top - 0.39, -0.644, length, top, 0.039, coping)
   box(0, 5.472, -0.31, bay * 2 + 0.18, 6.123, 0.342, steel)
   box(0, 6.06, -0.314, bay * 2 + 0.19, 6.142, 0.369, iron)
+  // The pier guards continue up in grey above their yellow feet.
+  for (const x of [bay, 2 * bay]) box(x - 0.19, -0.3, 0.018, x + 0.19, 5.04, 0.156, steel)
   for (const x of [0.286, bay, 2 * bay]) box(x - 0.095, -1.3, 0.147, x + 0.095, 1.322, 0.336, 0xeebf48)
   lettering(f, 'NO PARKING', 1.5 * bay, 2.397, -0.211, 2.85, 0.346, 0xe1d7a3, 0.86, 0)
   lettering(f, 'ACTIVE DRIVEWAY', 1.5 * bay, 1.452, -0.211, 4.533, 0.346, 0xe1d7a3, 0.86, 0)

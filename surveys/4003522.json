@@ -45,7 +45,7 @@
         960,
         640
       ],
-      "observed": "Oblique view east along Thomson: six deep brick panels framed in pale concrete; continuous high slit sashes, a second ribbon to the right of twin loading portals. First entrance open behind truck, second gray roller marked NO PARKING / ACTIVE DRIVEWAY. Yellow guards, wall lamps, low ironwork, three floodlights above the coping. Low gabled neighbor and elevated tracks at right."
+      "observed": "Oblique view east along Thomson: six deep brick panels framed in pale concrete; continuous high slit sashes, a second ribbon to the right of twin loading portals. First entrance open behind truck, second gray roller marked NO PARKING / ACTIVE DRIVEWAY. Pale strips at the right ends of the lower ribbons. At mid-height in bay three the dark verticals fall near u = 420, 434, 448, 461, 473 and 484 px, with pale material from about 488. A light horizontal band crosses the closed shutter; grey pier plates rise above yellow guards. Bright strips under the open door. Wall lamps, low ironwork, three floodlights above the coping. Low gabled neighbor and elevated tracks at right."
     }
   ],
   "fit": {
@@ -145,7 +145,7 @@
       ]
     ],
     "meshCheck": "Vertical rays against packed mesh intersected at all 8,377 in-ring class 1 and 17 returns. Median absolute height error 0.06 m; 6,987 within 0.5 m; 90th percentile 1.53 m. Includes edges and secondary equipment; in-sample comparison, not a holdout.",
-    "camera": "Pinhole at (-7.322,1.558,-22.546) in x,y,d. 642.84 px focal, center (480,320); yaw 0.96479 from d toward x, up 0.23374, clockwise roll -0.05825 radians. Controls [x,y,d,u,v] at pier tops and bases: median 1.38 px, worst 5.50. Read and reprojected packed geometry. Scaling the upper ribbons down after replacing the map height with the lower scan rim reduced the first head miss from about 12 to 2 px vertically. Additional approximate checks on ribbon ends, valance, wall and roof lamps and low east roof box: all within 10 px. Not an independent photo.",
+    "camera": "Pinhole at (-7.322,1.558,-22.546) in x,y,d. 642.84 px focal, center (480,320); yaw 0.96479 from d toward x, up 0.23374, clockwise roll -0.05825 radians. Controls [x,y,d,u,v] at pier tops and bases: median 1.38 px, worst 5.50. Read and reprojected packed geometry. Scaling the upper ribbons down after replacing the map height with the lower scan rim reduced the first head miss from about 12 to 2 px vertically. Additional approximate checks on ribbon ends, valance, wall and roof lamps and low east roof box: all within 10 px. The packed middle returns in bays three to five begin near u = 488, 558, 610 at mid-height, against about 488, 557, 609 in the image. Bay three’s five mullions project about 5 px to the right of the marks. Not an independent photo.",
     "controls": [
       [
         0.27,
@@ -306,7 +306,7 @@
     ]
   },
   "caveats": [
-    "The 2022 truck blocks part of the openings. The garage interior is a shallow shadow volume. Gate heights, shutter slats, pane subdivisions and exposed ironwork are estimates. No truck or temporary flags modeled.",
+    "The 2022 truck blocks part of the openings. The garage interior is a shallow shadow volume; beam and light positions are schematic. The last vertical in bay three is read as the end stile of a six-light sash. Its pale end is modeled as a splay, not a measured section. Repetition at the lower windows behind the fence, gate heights, shutter slats and exposed ironwork are estimates. No truck or temporary flags modeled.",
     "Plain service elevations, simplified ramp and equipment envelopes rather than machinery. The elevated east core sits behind the parapet in this photo; the visible box is the nearer, lower part. Camera tag conflicts with the street scene."
   ]
 }

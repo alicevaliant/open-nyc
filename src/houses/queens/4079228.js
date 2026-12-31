@@ -1,6 +1,8 @@
 import earcut from 'earcut'
 import { lettering } from '../../lettering.js'
 import { rowFrame } from '../../row-frame.js'
+import { archHead } from '../../kit/arches.js'
+import { dividedLight } from '../../kit/windows.js'
 import { cantedOriel } from '../../kit/oriel.js'
 import { panel } from '../../kit/panel.js'
 
@@ -58,16 +60,32 @@ function lights(f, l, y, r, h, z, count, rows, tone = 0x52616e) {
   box(l - 0.075, y - 0.068, z, r + 0.075, y, z + 0.223, shade)
 }
 
+// A splayed brick or stone with four returns to the stucco plane.
+function block({ face }, corners, z, front, color) {
+  const rim = corners.map(p => [...p, front])
+  face(rim, color)
+  for (let i = 0; i < 4; i++) {
+    const j = (i + 1) % 4
+    face([rim[i], rim[j], [...corners[j], z], [...corners[i], z]], color, 0, 0.7)
+  }
+}
+
 // Twin inset bands frame the dark grille under a deep round reveal.
 function portal(f) {
   const { box, face } = f
   const x = 8.66, h = 2.87, z = 0.68
-  for (let i = 0; i < 16; i++) {
-    const a = i * Math.PI / 16 + 0.012, b = (i + 1) * Math.PI / 16 - 0.012
-    const point = (r, t) => [x + r * Math.cos(t), h + r * Math.sin(t), z + 0.06 + i % 3 * 0.016]
-    const r = 0.93 + (i % 4 === 0 ? 0.12 : 0)
-    face([point(0.65, a), point(0.65, b), point(r, b), point(r, a)], stone[i % 5])
+  // One broad pale stone at the crown, with shorter mixed masonry on either side.
+  const joints = [0, 20, 30, 38, 49, 59, 69, 75, 82].map(deg => deg * Math.PI / 180)
+  const colors = [stone[1], brick[1], stone[4], stone[0], brick[3], stone[2], brick[2], stone[0]]
+  for (const s of [-1, 1]) {
+    const point = (r, t) => [x + s * r * Math.cos(t), h + r * Math.sin(t)]
+    for (let i = 0; i < colors.length; i++) {
+      const a = joints[i] + 0.012, b = joints[i + 1] - 0.012
+      const r = i === 0 ? 1.05 : 0.89 + (i % 3) * 0.026
+      block(f, [point(0.66, a), point(0.66, b), point(r, b), point(r, a)], z, i === 0 ? 0.79 : 0.756, colors[i])
+    }
   }
+  block(f, [[x - 0.079, 3.52], [x + 0.079, 3.52], [x + 0.134, 3.95], [x - 0.134, 3.95]], z, 0.82, 0xc0bbb3)
   for (const s of [-1, 1]) {
     for (let i = 0; i < 6; i++) {
       const a = x + s * 0.65, b = a + s * (i % 2 ? 0.36 : 0.26)
@@ -77,10 +95,13 @@ function portal(f) {
   }
   // Door plane is set behind the inner springing; separate ring and grille.
   panel(f, x - 0.65, 1.19, x + 0.65, h, 0.365, 0x564540)
-  const head = arc(x, h, 0.65)
-  for (let i = 1; i < head.length; i++) face([[x, h, 0.365], [...head[i - 1], 0.365], [...head[i], 0.365]], 0x564540)
+  archHead(f, { x, spring: h, radius: 0.65, segments: 16 }, ({ fan }) => fan(0.365, 0x564540))
   for (const r of [0.45, 0.6]) {
-    strip(f, arc(x, h, r), arc(x, h, r + 0.045), 0.407, shade)
+    archHead(f, { x, spring: h, radius: r, segments: 16 }, ({ band }) => {
+      band(0, 0.365, 0, 0.414, shade)
+      band(0, 0.414, 0.045, 0.414, shade)
+      band(0.045, 0.414, 0.045, 0.365, oak)
+    })
     for (const s of [-1, 1]) {
       const a = x + s * (r + 0.023)
       box(a - 0.023, 1.19, 0.36, a + 0.023, h, 0.414, shade)
@@ -111,12 +132,39 @@ function portal(f) {
   }
 }
 
+// The three square-ended transoms sit under a curved timber head, not arched glass.
+function triplet(f) {
+  const { box } = f
+  for (const x of [1.85, 2.43, 3.01]) {
+    dividedLight(f, x, 1.76, x + 0.58, 3.48, -0.709, 0x52616e, {
+      trim: oak, edges: false, bars: [
+        { columns: 3, z: -0.676, half: 0.01 },
+        { rows: 7, z: -0.663, half: 0.01 },
+      ],
+    })
+  }
+  for (const x of [1.85, 2.43, 3.01, 3.59]) box(x - 0.046, 1.76, -0.71, x + 0.046, 3.48, -0.534, oak)
+  box(1.81, 2.94, -0.705, 3.63, 3.04, -0.521, oak)
+  box(1.775, 1.69, -0.71, 3.665, 1.76, -0.486, shade)
+  box(1.81, 3.44, -0.71, 3.63, 3.58, -0.493, oak)
+  archHead(f, { x: 2.72, spring: 3.58, radius: 0.91, rise: 0.16, segments: 12 }, ({ fan, band }) => {
+    fan(-0.493, oak)
+    band(0, -0.493, 0.039, -0.471, shade)
+    band(0.039, -0.471, 0.039, -0.55, oak)
+  })
+  for (const [dx, length] of [[-0.64, 0.15], [-0.37, 0.21], [-0.09, 0.09], [0.2, 0.14], [0.47, 0.09], [0.69, 0.18]]) {
+    const x = 2.72 + dx, y = 3.58 + 0.199 * Math.sqrt(1 - (dx / 0.949) ** 2)
+    const u = x + dx * length * 0.39
+    block(f, [[x - 0.06, y], [x + 0.06, y], [u + 0.067, y + length], [u - 0.067, y + length]], -0.55, -0.513, length > 0.2 ? stone[2] : brick[1])
+  }
+}
+
 function oriel(f) {
   const { face, box } = f
   // Canted upper window over the flat triplet. Left jamb partly hidden by tree.
   const corners = [[1.71, -0.55], [2.25, -0.04], [3.07, -0.04], [3.61, -0.55]]
-  cantedOriel(f, { corners }, ({ strip }) => {
-    strip(0, 4.48, 1, 6.03, 0, 0x637889, 9.375)
+  cantedOriel(f, { corners, sideLight: 0.78 }, ({ strip, point }) => {
+    strip(0, 4.48, 1, 5.98, 0, 0x637889, 9.375)
     for (let k = 0; k <= 3; k++) {
       const a = k / 3, w = k === 0 || k === 3 ? 0.054 : 0.013
       strip(a - w, 4.48, a + w, 6.03, 0.029, oak)
@@ -125,8 +173,11 @@ function oriel(f) {
       const h = 4.48 + k * 0.25, t = k === 5 ? 0.08 : 0.018
       strip(0, h, 1, h + t, 0.042, oak)
     }
-    for (const h of [4.35, 5.98]) strip(0, h, 1, h + 0.14, 0, shade)
+    strip(0, 5.98, 1, 6.12, 0, shade)
+    strip(0, 4.35, 1, 4.49, 0.08, shade)
+    for (const y of [4.35, 4.49]) face([point(0, y), point(1, y), point(1, y, 0.08), point(0, y, 0.08)], oak)
   })
+  for (const x of [1.71, 3.61]) face([[x, 4.35, -0.55], [x, 4.35, -0.47], [x, 4.49, -0.47], [x, 4.49, -0.55]], oak)
   for (const h of [4.35, 6.12]) face(corners.map(([x, z]) => [x, h, z]), oak)
   for (const x of [2.26, 3.04]) box(x - 0.083, 4.14, -0.55, x + 0.083, 4.35, -0.17, sill)
 }
@@ -250,7 +301,8 @@ function roof(f) {
   face([[-3.55, 3.36, -4.18], [-3.55, 4.56, -7.05], [-3.55, 3.36, -9.23]], stucco)
 
   // A narrow dormer on the east shoulder, separate from the canted bay.
-  box(2.01, 7.43, -1.82, 2.96, 8.53, -1.08, oak)
+  box(2.01, 7.14, -1.82, 2.96, 8.53, -1.08, slate)
+  box(1.91, 8.42, -1.82, 3.08, 8.55, -0.94, shade)
   lights(f, 2.22, 7.54, 2.75, 8.36, -1.056, 1, 4)
   face([[1.91, 8.55, -0.94], [3.08, 8.55, -0.94], [3.08, 8.86, -2.8], [1.91, 8.86, -2.8]], slate, 5)
 }
@@ -262,13 +314,9 @@ export function draw(batch, spec) {
   box(0, -0.68, -9.78, 14.66, 4.89, -0.86, stucco)
   box(0, 4.87, -5.33, 14.66, 6.13, -0.86, stucco)
   for (const x of [0, 14.58]) box(x, -0.7, -0.87, x + 0.08, 6.13, -0.55, stucco)
-  wall(f, rect(0, -0.7, 14.66, 6.14), [rect(1.85, 1.76, 3.59, 3.64), rect(1.94, 0.17, 3.39, 0.72)], -0.55, 0.16)
-  lights(f, 1.85, 1.76, 3.59, 3.64, -0.709, 3, 7)
+  wall(f, rect(0, -0.7, 14.66, 6.14), [rect(1.85, 1.76, 3.59, 3.48), rect(1.94, 0.17, 3.39, 0.72)], -0.55, 0.16)
+  triplet(f)
   lights(f, 1.94, 0.17, 3.39, 0.72, -0.709, 2, 2)
-  for (let i = 0; i < 9; i++) {
-    const x = 1.85 + i * 0.2
-    box(x, 3.65, -0.55, x + 0.14, 3.78 + i % 2 * 0.08, -0.51, brick[i % 5])
-  }
   for (const x of [1.84, 2.34, 2.84, 3.34]) box(x, 0.72, -0.55, x + 0.19, 1.02, -0.503, stone[0])
   brickwork(f, -0.523, [[0.07, 5.48, 3], [1.51, 3.75, 2], [3.67, 3.58, 2], [3.77, 4.2, 2], [3.71, 1.51, 3, 2]])
   oriel(f)

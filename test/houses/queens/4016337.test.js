@@ -60,3 +60,24 @@ test('23rd Avenue has three pierced arches and a full stair below the screened l
   for (let i = 1; i <= 10; i++) near(top(5.48, -0.39 - 0.275 * i), 1.78 * (11 - i) / 11 + 0.008)
   assert.equal(top(5.48, -3.5), undefined)
 })
+
+test('Shorter lights look across the central gable from both inside returns', () => {
+  for (const side of [-1, 1]) {
+    const wall = 5.48 + 2.81 * side
+    const across = (h, d) => hit(wall - 0.3 * side, h, d, side, 0, 0)
+    near(across(9.68, 1.1).distance, 0.3) // solid wall above the slope
+    near(across(10.24, 1.34).distance, 0.285) // glass between roses
+    near(across(10.24, 1.495).distance, 0.261) // pale cross bar
+    near(across(11.67, 1.34).distance, 0.25) // crown of the surround
+    near(across(11.82, 1.34).distance, 0.3)
+  }
+})
+
+test('The central leaf has two inset lower fields, a full upper field and stepped lintel', () => {
+  for (const x of [4.8, 5.2]) near(hit(x, 2.42, -4).d, 1.1)
+  near(hit(5, 2.42, -4).d, 1.06) // dividing stile
+  near(hit(5, 3.1, -4).d, 1.1) // no divider above the waist rail
+  near(hit(5, 3.54, -4).d, 1.035)
+  near(hit(5.95, 4.16, -4).d, 0.98)
+  near(hit(5.95, 4.31, -4).d, 1.035)
+})

@@ -55,6 +55,28 @@ test('loading dock, shutter, high ribbons, outward piers and low ironwork', () =
   near(hit(24.02, 0.48, -2).d, -1.04)
 })
 
+test('the four middle ribbons have pale splayed ends below square-ended upper lights', () => {
+  for (let i = 3; i <= 6; i++) {
+    const jamb = i * len * TILE / 4096 / 6 - 0.267
+    near(hit(jamb - 0.12, 5.5, -1).d, 0.182)
+    near(hit(jamb - 0.9, 5.5, -1).d, 0.309)
+    near(hit(jamb - 1.21, 5.5, -1).d, 0.211)
+    // Five projecting divisions split the middle band into six lights.
+    for (let j = 1; j < 6; j++) near(hit(jamb - 1.16 - j * 1.243, 5.5, -1).d, 0.23)
+    near(hit(jamb - 1.7, 5.5, -1).d, 0.351)
+    near(hit(jamb - 0.6, 9.9, -1).d, 0.351)
+    if (i < 6) near(hit(jamb - 0.9, 2, -0.4).d, 0.309)
+  }
+})
+
+test('raised shutter clears the lit crossbeams, the other shutter has a lighter belt', () => {
+  near(hit(2, 4.5, -1).d, 1.21)
+  near(hit(4, 4.5, -1).d, 4.9)
+  near(hit(4, 4.6, -1).d, 1.13)
+  near(hit(13, 2.1, -1).d, 0.218)
+  near(hit(9.15, 4.6, -1).d, -0.156)
+})
+
 test('depressed west roof and high east core in the correct half of the notched plan', () => {
   near(top(5.5, 0.16), 15.02)
   near(top(4, 10), 13.046)
