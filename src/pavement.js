@@ -73,11 +73,30 @@ export const pavement = `
             if(curb)slab.y=0.;
             vec2 dist=abs(fract(slab+.5)-.5)*1.65;
             if(curb)dist.y=1.;
-            vec2 groove=(1.-smoothstep(vec2(.004),vec2(.019)+aa,dist))*.022/(.022+aa);
-            vec2 bevel=(1.-smoothstep(vec2(.018),vec2(.048)+aa,dist))*.045/(.045+aa);
+            // Park masonry and plaza granite also use -2. Match the grade
+            // and packed tint of road-layout's concrete tops (0xc8c3b9).
+            bool concrete=!curb && abs(world.y+.68)<.001
+                       && all(lessThan(abs(col*255.-vec3(200.,195.,185.)),vec3(.5)));
+            vec2 width=concrete?abs(parkDx)+abs(parkDy):aa;
+            vec2 groove=1.-smoothstep(vec2(.004),vec2(.019)+width,dist);
+            vec2 bevel=1.-smoothstep(vec2(.018),vec2(.048)+width,dist);
             float stone=hash(floor(slab))-.5;
-            value+=.18*stone*(1.-smoothstep(.15,.6,pixel));
-            value+=.09*max(bevel.x,bevel.y)-.52*max(groove.x,groove.y);
+            float nearby=1.-smoothstep(.15,.6,pixel);
+            if(concrete){
+              // Lose the discontinuous panel tint at the joint. The rounded
+              // shoulders catch sky; the recess stays dark. Each profile's
+              // integrated width is the sum of its two smoothstep radii.
+              float panel=1.-max(bevel.x,bevel.y);
+              groove=groove*.023/(.023+width);
+              bevel=bevel*.066/(.066+width);
+              value=.11*wear+.10*grit+.14*stone*nearby*panel;
+              value+=.07*max(bevel.x,bevel.y)-.56*max(groove.x,groove.y);
+            }else{
+              groove=groove*.022/(.022+aa);
+              bevel=bevel*.045/(.045+aa);
+              value+=.18*stone*nearby;
+              value+=.09*max(bevel.x,bevel.y)-.52*max(groove.x,groove.y);
+            }
             if(curb){
               // A smoothstep ramp averages half height. Normalize its area
               // so a foreshortened highlight cannot wash over the whole cap.
