@@ -57,3 +57,45 @@ test('41st Street entrance: four recessed bays, deep canopy and two openwork rai
   assert.equal(top(10, -3.95), undefined)
   assert.equal(top(21, -1.4), undefined)
 })
+
+test('Night canopy: separate lamps along the edge, four returns and the pendants', () => {
+  for (let i = 0; i < 40; i++) {
+    const x = 5.3 + i * 0.373
+    const lamp = front(x, 3.085)
+    close(lamp.z, -3.78)
+    assert.equal(lamp.kind, 9)
+    if (i < 39) assert.notEqual(front(x + 0.18, 3.085)?.kind, 9)
+  }
+  for (const x of [5.26, 10.36, 14.94, 19.9]) {
+    for (let i = 0; i < 11; i++) {
+      const lamp = probe([x, 1.7, -0.21 - 0.33 * i], [0, 1, 0])
+      close(lamp.y, 2.98)
+      assert.equal(lamp.kind, 9)
+    }
+  }
+  for (const x of [6.87, 10.62, 14.65]) assert.equal(front(x, 2.89).kind, 9)
+  for (const x of [14.32, 18.02]) assert.equal(front(x, 7.93).kind, 9)
+  assert.equal(front(10, 3.72).kind, 0)
+})
+
+test('Upper landing clears the stair but retains its street edge and brick backdrop', () => {
+  const up = (x, y, out) => probe([x, y, -out], [0, 1, 0]).y
+  for (let i = 0; i < 20; i++) {
+    const x = 15.66 - (i + 0.5) * 0.244
+    const tread = 4.34 + (i + 1) * 0.2165
+    close(probe([x, tread + 0.1, -1.12], [0, -1, 0]).y, tread)
+    assert.ok(up(x, tread + 0.01, 1.12) - tread > 2)
+  }
+  close(up(11.6, 7.5, 0.2), 8.43)
+  close(up(11.6, 7.5, 1.57), 8.43)
+  assert.equal(probe([12.4, 6.7, -0.22], [0, 0, 1]).kind, 0.125)
+})
+
+test('Pierced gallery upright has a through bore and staggered crossed straps', () => {
+  const x = 9.0375
+  close(front(x + 0.095, 6.34).z, -1.761)
+  assert.ok(front(x + 0.047, 6.34).z > -1.6)
+  close(probe([x, 6.34, -1.748], [1, 0, 0]).x - x, 0.079)
+  close(front(x, 6.485).z, -1.736)
+  close(probe([x, 6.485, -1.6], [0, 0, -1]).z, -1.72)
+})

@@ -92,7 +92,7 @@
     "reprojection": "Forward project adjusted wall controls in the 500 × 667 preview. Left/right outer lights at height 42.37: (148,188), (353,185) vs readings (146,188), (353,185); lower central arch top (289,498) vs (284,500), high arch (238,77) vs (240,77). Approximate fit checks, not independent validation."
   },
   "caveats": [
-    "Source date from EXIF, October 2008 on Commons. Fitted only the 42nd Street front above the obscured ground. No lettering or tenant details. Recesses, relief, band depths and hidden areas inferred. The small reliefs are simplified to discs, and the upper glazing divisions are less clear. Plain sides and rear.",
+    "Source date from EXIF, October 2008 on Commons. Fitted only the 42nd Street front above the obscured ground. No lettering or tenant details. Recesses, relief, band depths and hidden areas inferred. Small circular ornaments flank the low frieze’s center. Their spacing and count are estimated, the reliefs simplified to discs and the upper glazing divisions less clear. A warm streak low in the left strip (203,405 px), paler glass toward the middle and a pale line across all three strips near y=248 px record one daylight view. They may be reflections and do not establish night lighting. Plain sides and rear.",
     "Retain 4 m projection, 60 m south wing, 82–92 m and 92–104 m upper parts. The 5 m hidden lot outline is not a roof. A short joint above the measured shoulders meets the raised map footprint at 82 m world elevation; upper storeys and crown not reconstructed."
   ]
 }

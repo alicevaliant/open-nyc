@@ -1,10 +1,13 @@
 import earcut from 'earcut'
-import { rowFrame } from '../../row-frame.js'
+import { brickFace, rowFrame } from '../../row-frame.js'
+import { roundel } from '../../kit/roundels.js'
+import { traceryBar } from '../../kit/rake.js'
 import { panel } from '../../kit/panel.js'
 import { frontPlan } from '../../kit/plan.js'
 
 const brick = 0x995444, stone = 0xd7ba89, dark = 0x523831, glass = 0x293544
 const iron = 0x494b4d, rail = 0x898e89, gold = 0xc39459, bulb = 0xffedba
+const lamp = 9
 
 // The high return cluster falls away radially. The support below is inferred.
 function cap({ face }, x, d, base, radius, apex, slope) {
@@ -68,7 +71,7 @@ function entrance(f) {
   }
   panel(f, edge, 0.08, length, 2.54, 0, stone)
   panel(f, 0, 2.54, length, 4.24, 0, stone)
-  panel(f, 0, 4.24, length, 14.16, 0, brick)
+  panel(f, 0, 4.24, length, 14.16, 0, brick, brickFace)
   box(0, 14.16, -0.31, length, 15.58, 0, brick)
   box(0, 15.58, -0.36, length, 15.72, 0.085, stone)
   box(4.97, 7.65, 0, 20, 8.17, 0.084, stone)
@@ -91,25 +94,53 @@ function entrance(f) {
   }
   for (const x of [6.87, 10.62, 14.65]) {
     box(x - 0.022, 2.81, 0, x + 0.022, 2.86, 0.43, iron)
-    box(x - 0.09, 2.78, 0.26, x + 0.09, 3.02, 0.44, bulb)
+    box(x - 0.09, 2.78, 0.26, x + 0.09, 3.02, 0.44, bulb, lamp)
     box(x - 0.135, 3.02, 0.21, x + 0.135, 3.08, 0.49, iron)
     box(x - 0.033, 3.08, 0.32, x + 0.033, 3.27, 0.38, iron)
     box(x - 0.063, 2.72, 0.29, x + 0.063, 2.78, 0.41, iron)
   }
 }
 
-// Flat iron rings and crossed straps abstract the openwork seen against the wall.
-function ringlet({ face }, x, y, r, z, color) {
-  const p = (i, t) => [x + t * Math.cos(i * Math.PI / 4), y + t * Math.sin(i * Math.PI / 4), z]
-  for (let i = 0; i < 8; i++) face([p(i, r), p(i + 1, r), p(i + 1, 0.65 * r), p(i, 0.65 * r)], color)
+// Return the pierced upright rings to the straps, leaving the centre open.
+function ringlet(f, x, y, r, z, color, back) {
+  roundel(f, { x, y, segments: 8 }, ({ band }) => {
+    const bore = 0.65 * r
+    band(r, z, bore, z, color)
+    if (back == null) return
+    band(bore, z, bore, back, iron)
+    band(bore, back, r, back, iron)
+    band(r, back, r, z, iron)
+  })
+}
+
+// The solid upper slab used to cut through the last treads. Infer a well
+// over the top twelve, keeping both the street edge and the pendants intact.
+function landing({ face }, l, r, left, right) {
+  const slab = [[l, 0], [r, 0], [r, 1.86], [l, 1.86]]
+  const well = [[left, 0.33], [left, 1.52], [right, 1.52], [right, 0.33]]
+  const plan = slab.concat(well), tris = earcut(plan.flat(), [4])
+  const at = ([x, z], y) => [x, y, z]
+  for (let i = 0; i < tris.length; i += 3) {
+    const tri = tris.slice(i, i + 3).map(j => plan[j])
+    face(tri.map(p => at(p, 8.67)), iron, 0, 1.06)
+    face(tri.reverse().map(p => at(p, 8.43)), iron, 0, 0.56)
+  }
+  for (const loop of [slab, well]) {
+    for (let i = 0; i < 4; i++) {
+      const a = loop[i], b = loop[(i + 1) % 4]
+      face([at(a, 8.43), at(b, 8.43), at(b, 8.67), at(a, 8.67)], iron)
+    }
+  }
 }
 
 function gallery(f) {
   const { box, face } = f
   const l = 5.42, r = 19.89
   const axes = Array.from({ length: 5 }, (_, i) => l + i * (r - l) / 4)
+  const sx = 15.66, xstep = 0.244, rise = (8.67 - 4.34) / 20
+  box(l - 0.12, 4.1, 0, r + 0.12, 4.34, 1.86, iron)
+  landing(f, l - 0.12, r + 0.12, sx - 20 * xstep, sx - 8 * xstep)
   for (const y of [4.34, 8.67]) {
-    box(l - 0.12, y - 0.24, 0, r + 0.12, y, 1.86, iron)
     box(l - 0.16, y - 0.07, 1.85, r + 0.16, y, 1.96, rail)
     for (const h of [y + 0.1, y + 0.91, y + 1.11]) box(l, h, 1.72, r, h + 0.052, 1.81, rail)
     for (let i = 0; i < 80; i++) {
@@ -123,11 +154,12 @@ function gallery(f) {
     for (const dx of [-0.118, 0.118]) box(x + dx - 0.03, 4.3, 1.62, x + dx + 0.03, 12.43, 1.75, iron)
     for (let i = 0; i < 9; i++) {
       const y = 5.76 + i * 0.29
-      ringlet(f, x, y, 0.121, 1.761, rail)
+      ringlet(f, x, y, 0.121, 1.761, rail, 1.736)
       if (i < 8) {
         for (const s of [-1, 1]) {
           const a = x - s * 0.11, b = x + s * 0.11
-          face([[a, y - 0.025, 1.757], [a, y + 0.025, 1.757], [b, y + 0.315, 1.757], [b, y + 0.265, 1.757]], iron)
+          const z = s < 0 ? 1.736 : 1.72
+          traceryBar(f, [a, y], [b, y + 0.29], 0.03, z, iron, { back: z - 0.016, shade: dark })
         }
       }
     }
@@ -142,12 +174,11 @@ function gallery(f) {
   }
   for (const x of [14.32, 18.02]) {
     box(x - 0.02, 8.08, 0.91, x + 0.02, 8.5, 0.95, iron)
-    box(x - 0.095, 7.81, 0.83, x + 0.095, 8.06, 1.03, bulb)
+    box(x - 0.095, 7.81, 0.83, x + 0.095, 8.06, 1.03, bulb, lamp)
     box(x - 0.14, 8.06, 0.79, x + 0.14, 8.12, 1.07, iron)
     box(x - 0.09, 7.77, 0.84, x + 0.09, 7.81, 1.02, iron)
   }
   // The stair rises leftwards from behind the railing.
-  const sx = 15.66, xstep = 0.244, rise = (8.67 - 4.34) / 20
   for (let i = 0; i < 20; i++) {
     const x = sx - i * xstep, y = 4.34 + i * rise
     box(x - xstep, y + rise - 0.064, 0.33, x, y + rise, 1.45, rail)
@@ -167,13 +198,13 @@ function canopy({ box }) {
   box(5.11, 4.14, 3.74, 20.04, 4.26, 3.86, rail)
   for (let i = 0; i < 40; i++) {
     const x = 5.3 + i * 0.373
-    box(x - 0.053, 3.03, 3.67, x + 0.053, 3.14, 3.78, bulb)
+    box(x - 0.053, 3.03, 3.67, x + 0.053, 3.14, 3.78, bulb, lamp)
   }
   for (const x of [5.26, 10.36, 14.94, 19.9]) {
     box(x - 0.085, 3.06, 0, x + 0.085, 3.15, 3.74, iron)
     for (let i = 0; i < 11; i++) {
       const z = 0.16 + i * 0.33
-      box(x - 0.052, 2.98, z, x + 0.052, 3.07, z + 0.107, bulb)
+      box(x - 0.052, 2.98, z, x + 0.052, 3.07, z + 0.107, bulb, lamp)
     }
   }
 }
@@ -182,6 +213,8 @@ export function draw(batch, { ring }) {
   const frame = rowFrame(batch, ring[0], ring[1], -0.68)
   envelope(frame, ring)
   entrance(frame)
-  gallery(frame)
-  canopy(frame)
+  batch.overhang(() => {
+    gallery(frame)
+    canopy(frame)
+  })
 }
