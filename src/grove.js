@@ -90,6 +90,28 @@ function bark(uniforms) {
   })
 }
 
+// Draw the needed prefix of the original layer order, without
+// repacking or uploading anything on a turn. Test the full rotated card,
+// not its tree or its top clump. Only use the side planes: this also works
+// with the oblique near plane in the wet mirror and with cropped views.
+const cardView = new THREE.Frustum(), clip = new THREE.Matrix4(), center = new THREE.Vector3()
+function trimCards(mesh, camera) {
+  clip.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)
+  const { planes } = cardView.setFromProjectionMatrix(clip)
+  const m = mesh.instanceMatrix.array
+  while (mesh.count) {
+    const k = 16 * (mesh.count - 1)
+    center.fromArray(m, k + 12)
+    // The far shader scales the plane by at most one. Leave five cm for
+    // float precision in the camera-relative vertex calculation.
+    const radius = 0.5 * Math.sqrt(m[k] ** 2 + m[k + 5] ** 2) + 0.05
+    if (planes[0].distanceToPoint(center) < -radius || planes[1].distanceToPoint(center) < -radius ||
+        planes[2].distanceToPoint(center) < -radius || planes[3].distanceToPoint(center) < -radius)
+      mesh.count--
+    else break
+  }
+}
+
 // A crown is several offset clumps in 3D. Face them toward the active
 // camera so top-down flights don't see edge-on cards. Pack the top and one
 // side layer first; the park can draw that complete lower-density canopy by
@@ -248,9 +270,10 @@ export function grove(trees, leaf, uniforms) {
     // Thin only this draw, not their distance budget or the full stand bounds.
     const layerSize = trees.length
     let requested
-    crown.onBeforeRender = () => {
+    crown.onBeforeRender = (_renderer, _scene, camera, _geometry, pass) => {
       requested = crown.count
       if (treeDetail.value < 1 && requested > layerSize) crown.count = requested / 2
+      if (pass === leaves) trimCards(crown, camera)
     }
     crown.onAfterRender = () => {
       crown.count = requested

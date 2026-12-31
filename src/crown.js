@@ -100,6 +100,8 @@ float treeDistance(vec3 at){
 }
 `
 export const crownLimit = 108
+// Leave half a metre of slack for shader distance rounding.
+export const crownRangeSquared = (detail) => (crownLimit * Math.sqrt(detail) + 0.5) ** 2
 export function crowns(count, uniforms) {
   const material = new THREE.ShaderMaterial({
     uniforms,
@@ -179,16 +181,15 @@ export function crowns(count, uniforms) {
  }`,
   })
   const mesh = new THREE.InstancedMesh(template.clone(), material, count)
-  // The cell pack covers every eye in the cell. Trim only its trailing fully
-  // collapsed crowns for this draw; never reorder or upload on a camera turn.
+  // Standalone draws without the scene's preparation hook can still trim
+  // trailing collapsed crowns here. The buffers are already on the GPU.
   let packed
   mesh.onBeforeRender = (_renderer, _scene, camera, _geometry, pass) => {
     packed = mesh.count
     if (pass !== material) return // Keep the full pack for plate and depth passes.
     const eye = camera.matrixWorld.elements // Also the reflected cameraPosition.
     const roots = mesh.instanceMatrix.array
-    // Leave half a metre of slack for shader distance rounding.
-    const limit2 = (crownLimit * Math.sqrt(uniforms.treeDetail.value) + 0.5) ** 2
+    const limit2 = crownRangeSquared(uniforms.treeDetail.value)
     while (mesh.count) {
       const i = mesh.count * 16 - 4
       const dx = roots[i] - eye[12],

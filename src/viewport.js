@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { prepareTrees } from './branches.js'
 import { Batch } from './tiles.js'
 import { crossings } from './bridges.js'
 import { districtScenes } from './district-scenes.js'
@@ -30,6 +31,7 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     powerPreference: 'low-power',
   })
   const scene = new THREE.Scene()
+  scene.onBeforeRender = prepareTrees
   const camera = new THREE.PerspectiveCamera(44, 1, options.near ?? 2, 10000)
   const imagery = aerial(invalidate, localOnly)
   const { sky, material, uniforms, lights, sun } = paint(imagery)

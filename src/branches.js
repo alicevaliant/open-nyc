@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { crownLimit } from './crown.js'
+import { crownLimit, crownRangeSquared } from './crown.js'
 
 // Cross sections run from buried roots to the leader, then out along each
 // limb. Coordinates and radii are fractions of tree height. Build one indexed
@@ -101,18 +101,77 @@ function skeleton() {
 
 export const branches = skeleton()
 
-// Only repack on a grid crossing or quality change. Query cells reaching the outer
-// fade first, then retain any tree visible from anywhere in this cell.
+// Scene hook: Three has updated the active camera (including wet mirrors and
+// still patches), but has not uploaded the instance buffers yet. Object-level
+// onBeforeRender is too late for anything except changing draw counts.
+const clip = new THREE.Matrix4(), view = new THREE.Frustum()
+export function prepareTrees(_renderer, scene, camera) {
+  view.setFromProjectionMatrix(clip.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse))
+  scene.traverseVisible((o) => o.userData.prepareTrees?.(camera, view))
+}
+
+// Keep candidate IDs independent of the last draw. A stand can face another
+// camera without another near() call, even when the last draw was empty.
+const box = new THREE.Box3()
+function layer(mesh, all, colors, treeDetail) {
+  const candidates = [], drawn = []
+  const material = mesh.material
+  const attributes = [mesh.instanceMatrix]
+  if (colors) attributes.push(mesh.instanceColor)
+  for (const attr of attributes) attr.setUsage(THREE.DynamicDrawUsage)
+  function pack(camera, frustum) {
+    // Lit photographs swap in PLATE and DEPTH materials. Their shadows use
+    // treeView rather than the rendering eye. Restore the entire cell pack.
+    if (mesh.material !== material) frustum = null
+    const eye = camera?.matrixWorld.elements
+    const limit2 = crownRangeSquared(treeDetail.value)
+    const m = all.array
+    let count = 0, changed = false
+    for (const k of candidates) {
+      if (frustum) {
+        const i = k * 16
+        const x = m[i + 12], y = m[i + 13], z = m[i + 14], h = m[i + 5]
+        // Only leaves collapse to a point. Even a fully tapered trunk can
+        // still draw where the bend starts above its roots.
+        if (colors && (x - eye[12]) ** 2 + (y - eye[13]) ** 2 + (z - eye[14]) ** 2 > limit2) continue
+        // After bending, the two templates reach < .55 horizontally and
+        // < 1.07 vertically. Allow for lifted forks, buried roots and rounding.
+        const width = Math.sqrt(Math.max(m[i] ** 2 + m[i + 2] ** 2, m[i + 8] ** 2 + m[i + 10] ** 2))
+        const r = 0.6 * width + 0.1
+        box.min.set(x - r, y - Math.max(1, 0.1 * h) - 0.1, z - r)
+        box.max.set(x + r, y + 1.1 * h + 2.4, z + r)
+        if (!frustum.intersectsBox(box)) continue
+      }
+      if (drawn[count] !== k) {
+        mesh.instanceMatrix.copyAt(count, all, k)
+        if (colors) mesh.instanceColor.copyAt(count, colors, k)
+        drawn[count] = k
+        changed = true
+      }
+      count++
+    }
+    // Never trust a discarded suffix: a shorter pending upload may replace
+    // a longer one before Three has seen either. Leave empty ranges alone.
+    drawn.length = mesh.count = count
+    if (changed)
+      for (const attr of attributes) {
+        attr.clearUpdateRanges()
+        attr.addUpdateRange(0, count * attr.itemSize)
+        attr.needsUpdate = true
+      }
+  }
+  return { candidates, pack }
+}
+
+// Query cells reaching the outer fade only on grid crossings or detail
+// changes. Retain every tree visible from anywhere in this cell.
 export const stemLimit = 175
 const cell = 32
 const key = (x, z) => x * 65536 + z
 export function nearbyTrunks(mesh, leaves, treeDetail) {
-  const colors = leaves.instanceColor.clone()
-  leaves.instanceMatrix.setUsage(THREE.DynamicDrawUsage)
-  leaves.instanceColor.setUsage(THREE.DynamicDrawUsage)
-  const target = mesh.instanceMatrix,
-    all = target.clone(),
-    cells = new Map()
+  const all = mesh.instanceMatrix.clone(), cells = new Map()
+  const wood = layer(mesh, all, null, treeDetail)
+  const foliage = layer(leaves, all, leaves.instanceColor.clone(), treeDetail)
   mesh.computeBoundingSphere() // Keep the full stand for park distance culling.
   for (let i = 0; i < all.count; i++) {
     const x = all.array[16 * i + 12],
@@ -121,15 +180,19 @@ export function nearbyTrunks(mesh, leaves, treeDetail) {
     if (!cells.has(k)) cells.set(k, [])
     cells.get(k).push(i)
   }
-  target.setUsage(THREE.DynamicDrawUsage)
   let previous, previousDetail
+  mesh.userData.prepareTrees = (camera, frustum) => {
+    if (previous === undefined) return
+    wood.pack(camera, frustum)
+    foliage.pack(camera, frustum)
+  }
   mesh.userData.near = (eye) => {
     const x = Math.floor(eye.x / cell),
       z = Math.floor(eye.z / cell)
     const detail = treeDetail.value
     if (previous === key(x, z) && previousDetail === detail) {
       // Stand distance checks re-enable the parent even on a cache hit.
-      mesh.visible = mesh.count > 0
+      mesh.visible = wood.candidates.length > 0
       return
     }
     previous = key(x, z)
@@ -139,8 +202,7 @@ export function nearbyTrunks(mesh, leaves, treeDetail) {
       reach = Math.ceil(Math.sqrt(stem2) / cell)
     const cx = (x + 0.5) * cell,
       cz = (z + 0.5) * cell
-    let count = 0,
-      close = 0
+    wood.candidates.length = foliage.candidates.length = 0
     for (let i = x - reach; i <= x + reach; i++)
       for (let j = z - reach; j <= z + reach; j++) {
         const indices = cells.get(key(i, j))
@@ -149,29 +211,15 @@ export function nearbyTrunks(mesh, leaves, treeDetail) {
           const dx = Math.max(0, Math.abs(all.array[k * 16 + 12] - cx) - cell / 2)
           const dz = Math.max(0, Math.abs(all.array[k * 16 + 14] - cz) - cell / 2)
           const d2 = dx * dx + dz * dz
-          if (d2 <= stem2) target.copyAt(count++, all, k)
-          if (d2 <= crown2) {
-            leaves.instanceMatrix.copyAt(close, all, k)
-            leaves.instanceColor.copyAt(close++, colors, k)
-          }
+          if (d2 <= stem2) wood.candidates.push(k)
+          if (d2 <= crown2) foliage.candidates.push(k)
         }
       }
-    mesh.count = count
-    leaves.count = close
-    // Three prepares buffers even for a zero-instance draw. The distant cards
-    // are siblings, and every close crown also has a selected trunk.
-    mesh.visible = count > 0
-    leaves.visible = close > 0
-    for (const [attr, n] of [
-      [target, count],
-      [leaves.instanceMatrix, close],
-      [leaves.instanceColor, close],
-    ]) {
-      if (n) {
-        attr.clearUpdateRanges()
-        attr.addUpdateRange(0, n * attr.itemSize)
-        attr.needsUpdate = true
-      }
-    }
+    wood.pack()
+    foliage.pack()
+    // Visibility belongs to the cell, not this camera. The next pass may
+    // need a different subset even without crossing a cell boundary.
+    mesh.visible = wood.candidates.length > 0
+    leaves.visible = foliage.candidates.length > 0
   }
 }
