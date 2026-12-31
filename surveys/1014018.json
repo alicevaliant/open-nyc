@@ -38,7 +38,7 @@
         667
       ],
       "sha256": "1baf5559f0b8017f1c4d74cd3fc23cce7de5efb978159d9b24fd5b7cf7efb0a4",
-      "observed": "Red brick between a shorter pale wall and a taller pale wall. Three bays on each of two upper floors, with shallow curved molding over two-part sashes and pale horizontal sills. A dark greenish cornice with eleven small brackets and scroll-like ends. Three fluted uprights under a row of bosses frame a broad five-pane garage door and narrow door numbered 243. One shallow arch spans the two transoms. Two parked vehicles and a bench obscure the bottom.",
+      "observed": "Red brick between a shorter pale wall and a taller pale wall. Three bays on each of two upper floors, with shallow curved molding over two-part sashes and pale horizontal sills. Each darker lower sash has a dark inner frame inside the pale jambs. The top row reflects pale blue above the meeting rails. A dark greenish cornice with eleven small brackets and scroll-like ends. Three fluted uprights under a row of bosses frame a broad five-pane garage door and narrow door numbered 243. The garage divisions continue below the glass across recessed panels. A single shallow arch spans both transoms, dropping close to the sill at either end. Two parked vehicles and a bench obscure the bottom.",
       "controls": [
         [
           0,
@@ -174,7 +174,7 @@
           493
         ]
       ],
-      "reading": "Controls and checks are [x,height,u,v] in metres and top-left pixels. Divide H[x,height,1] by its final coordinate. The corner controls estimate the wall behind the cornice and below the vehicles. Lowering the rectified height from 13.2 m to 12.84 m after the laser check and raising the estimated base by 6–7 px places the six window sill centers and crowns within 3.3 px, and three entrance points within 4.7 px. Wall-plane overlay, not independent validation of trim depth."
+      "reading": "Controls and checks are [x,height,u,v] in metres and top-left pixels. Divide H[x,height,1] by its final coordinate. The corner controls estimate the wall behind the cornice and below the vehicles. Lowering the rectified height from 13.2 m to 12.84 m after the laser check and raising the estimated base by 6–7 px places the six window sill centers and crowns within 3.3 px, and three entrance points within 4.7 px. The transom shoulders near (108,449) and (378,445) and crown near (242,424) suggest a rise of about 0.38 m. Wall-plane overlay, not independent validation of trim depth."
     }
   ],
   "fit": {
@@ -246,7 +246,7 @@
     "check": "Against all 414 returns in 0.3<x<6.41, 0<d<20.6 before trim: median absolute error 0.075 m, 315 within 0.5 m. Front mixed (117/170), middle 99/107, rear 99/137. These are in-sample checks; the scan includes points both above and below the fitted patches."
   },
   "caveats": [
-    "One 2021 view. Trim projection, small panels, colors and hidden low surfaces estimated. Bench, vehicles, signs and tiny fixtures omitted. Side and rear walls plain.",
+    "One 2021 view. Sash offsets, arch depth, trim projection, colors and the continuation of panels behind the bench are estimated. Bench, vehicles, signs and tiny fixtures omitted. Side and rear walls plain.",
     "The scan constrains broad roof heights better than the outlines and edges of the raised areas."
   ]
 }

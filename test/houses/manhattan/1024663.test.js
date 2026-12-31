@@ -33,6 +33,26 @@ test('42nd Street: three deep glazed strips between outer lights, divided arches
   }
 })
 
+test('42nd Street: relief in six lunettes, inset spandrels and short lights above them', () => {
+  for (const x of [7.72, 12.38, 17.04]) {
+    for (const a of [x - 0.92, x + 0.92]) {
+      near(front(a, 16.23).depth, -0.18)
+      near(front(a + 0.42, 16.23).depth, -0.04)
+    }
+    for (const dx of [-0.42, 0.42]) {
+      near(front(x + dx, 19.64).depth, 0.21)
+      near(front(x + dx, 20.2).depth, 0.35)
+      near(front(x + dx, 20.64).depth, 0.21)
+      const transom = front(x + dx, 20.96)
+      near(transom.depth, 0.41)
+      assert.equal(transom.kind, 9.375)
+      near(front(x + dx, 21.3).depth, 0.21)
+    }
+  }
+  for (const x of [10.05, 14.71]) near(front(x, 12.1).depth, -0.06)
+  for (const x of [5.39, 19.37]) near(front(x, 12.1).depth, 0)
+})
+
 test('42nd Street: shoulder at the measured plane, center stops at 82 m map seam', () => {
   for (const x of [2, 21.6]) {
     near(top(x, 4).height, 80.01)

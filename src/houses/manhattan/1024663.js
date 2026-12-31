@@ -1,8 +1,11 @@
 import earcut from 'earcut'
+import { archHead } from '../../kit/arches.js'
+import { roundel } from '../../kit/roundels.js'
 import { rowFrame } from '../../row-frame.js'
 
 const cream = 0xd6cdbd, edge = 0xeee4cd, shade = 0xa49485, stone = 0xb8ab99
-const iron = 0x3a3634, sill = 0x6b5d53, glass = 0x526576, blue = 0x4c687a
+const muntin = 0x3e505e
+const iron = 0x3a3634, sill = 0x6b5d53, glass = 0x48647b, blue = 0x457897
 
 // The through-lot address is on West 41st Street. Only the broad northern
 // shaft is in this ring. The 60 m wing and both crown parts stay in the map.
@@ -60,6 +63,7 @@ export function draw(batch, { ring, fit }) {
       const r = i === 0 ? 0.89 : i === 15 ? 1.23 : 0.77
       const h = i < 4 ? 1.16 : i > 15 ? 0.87 : 1.07
       recess(x, y - h, r, y + h, -0.23, glass)
+      for (const l of [x - r, x + r - 0.13]) panel(l, y - h, l + 0.13, y + h, -0.2, 0x39414a)
       panel(x - r, y - 0.06, x + r, y + 0.06, -0.18, iron)
       panel(x - r, y + h - 0.13, x + r, y + h, -0.18, iron)
       box(x - r - 0.06, y - h - 0.1, 0, x + r + 0.06, y - h, 0.11, edge)
@@ -82,18 +86,30 @@ export function draw(batch, { ring, fit }) {
   }
   for (const x of fit.axes) {
     // First three arches span two rows, with a narrower central light.
-    recess(x, 5.18, 2.06, 10, -0.43, 0x4f5759, true)
-    archivolt(x, 10, 2.06, 0.18, 0.12, shade)
-    archivolt(x, 10, 2.24, 0.08, 0.18, edge)
+    recess(x, 5.18, 2.06, 10, -0.43, 0x353f48, true)
+    archHead({ face }, { x, spring: 10, radius: 2.06, segments: 16 }, ({ band }) => {
+      band(0, 0, 0, 0.12, sill)
+      band(0, 0.12, 0.15, 0.17, edge)
+      band(0.15, 0.17, 0.26, 0.12, shade)
+      band(0.26, 0.12, 0.26, 0, shade)
+    })
     for (const dx of [-1.98, 1.98]) box(x + dx - 0.06, 5.18, -0.43, x + dx + 0.06, 10.05, -0.12, sill)
     for (const dx of [-0.71, 0.71]) box(x + dx - 0.065, 5.18, -0.43, x + dx + 0.065, 11.88, -0.16, sill)
     for (const y of [7.91, 9.28]) box(x - 2.06, y, -0.42, x + 2.06, y + 0.16, -0.11, stone)
     for (const s of [-1, 1]) {
       const a = x + s * 0.92
       recess(a, 13.76, 0.81, 15.81, -0.32, glass)
-      panel(a - 0.04, 13.76, a + 0.04, 15.81, -0.29, iron)
-      archivolt(a, 15.88, 0.71, 0.18, 0.13, shade)
-      archivolt(a, 15.88, 0.54, 0.17, 0.16, stone)
+      panel(a - 0.05, 13.76, a + 0.05, 15.81, -0.29, muntin)
+      // A circular boss in each of the six blind lunettes.
+      archHead({ face }, { x: a, spring: 15.88, radius: 0.77, segments: 10 }, ({ band, fan }) => {
+        fan(0.04, stone)
+        band(0, 0.04, 0.04, 0.16, sill)
+        band(0.04, 0.16, 0.12, 0, shade)
+      })
+      roundel({ face }, { x: a, y: 16.25, segments: 12 }, ({ band, disc }) => {
+        band(0.32, 0.04, 0.23, 0.18, shade)
+        disc(0.23, 0.18, stone)
+      })
       box(a - 0.87, 15.8, 0, a + 0.87, 15.9, 0.12, sill)
     }
     // Twelve window tiers share a single arched reveal. The spandrels,
@@ -102,13 +118,25 @@ export function draw(batch, { ring, fit }) {
     archivolt(x, 63.34, 1.87, 0.32, 0.11, edge)
     box(x - 0.11, 17.27, -0.41, x + 0.11, 65.2, -0.13, iron)
     for (const dx of [-1.8, 1.8]) box(x + dx - 0.065, 17.27, -0.41, x + dx + 0.065, 63.34, -0.15, iron)
-    for (const y of sideRows.slice(3, 15)) {
-      panel(x - 1.87, y - 1.79, x + 1.87, y - 1.08, -0.33, iron)
-      panel(x - 1.87, y + 1.04, x + 1.87, y + 1.32, -0.32, sill)
-      panel(x - 1.87, y + 1.32, x + 1.87, y + 1.95, -0.33, iron)
-      for (const dx of [-1.31, -0.67, 0.67, 1.31])
-        panel(x + dx - 0.027, y - 1.08, x + dx + 0.027, y + 1.04, -0.28, iron)
+    // From the bottom up: tall lights, dark spandrel, then a narrow
+    // glazed strip just below the next sill. Pitches shorten up the shaft.
+    const rail = (y) => {
+      const l = x - 1.74, r = x + 1.74, h = y + 0.19
+      face([[l, y, -0.41], [r, y, -0.41], [r, y, -0.21], [l, y, -0.21]], iron, 0, 0.63)
+      panel(l, y, r, h, -0.21, iron)
+      face([[l, h, -0.21], [r, h, -0.21], [r, h, -0.41], [l, h, -0.41]], sill)
     }
+    const sills = [17.28, 21.2, 25.2, 29.1, 33, 37, 40.9, 44.75, 48.4, 52.1, 55.85, 59.5, 63.15]
+    rail(sills[0])
+    for (let i = 1; i < sills.length; i++) {
+      const y = sills[i], head = sills[i - 1] + (y - sills[i - 1]) * 0.58
+      rail(head)
+      panel(x - 1.74, head + 0.19, x + 1.74, y - 0.65, -0.35, 0x283545)
+      rail(y - 0.65)
+      rail(y)
+    }
+    for (const dx of [-1.31, -0.67, 0.67, 1.31])
+      panel(x + dx - 0.047, 17.27, x + dx + 0.047, 63.34, -0.28, muntin)
     for (const y of [68.04, 73.72]) {
       const h = y === 68.04 ? 0.95 : 1.84
       recess(x, y - h, 1.56, y + h, -0.31, glass)
@@ -122,11 +150,14 @@ export function draw(batch, { ring, fit }) {
   for (const x of [5.39, 10.05, 14.71, 19.37]) {
     box(x - 0.24, 17.29, 0, x + 0.24, 63.25, 0.125, edge)
     box(x - 0.41, 62.87, 0, x + 0.41, 63.31, 0.22, stone)
-    for (const r of [0.39, 0.28]) {
-      const p = (i) => [...arc(x, 12.07, r, i), 0.21 - r * 0.2]
-      for (let i = 0; i < 32; i += 2)
-        face([[x, 12.07, 0.21 - r * 0.2], p(i), p(i + 2)], r > 0.3 ? shade : edge)
-    }
+  }
+  // Only the two inner spandrels have roundels below the belt.
+  for (const x of [10.05, 14.71]) {
+    roundel({ face }, { x, y: 12.07, segments: 16 }, ({ band, disc }) => {
+      band(0.39, 0, 0.29, 0.14, edge)
+      band(0.29, 0.14, 0.26, 0.06, sill)
+      disc(0.26, 0.06, shade)
+    })
   }
   box(5.05, 12.58, 0, 19.72, 13.44, 0.12, stone)
   for (const y of [13.41, 17.02]) box(4.94, y, 0, 19.82, y + 0.24, 0.43, sill)

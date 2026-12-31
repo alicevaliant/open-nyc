@@ -37,7 +37,7 @@
         500,
         667
       ],
-      "observed": "Looking up the pale masonry front: three large sub-divided arches, narrow ornament band and six small openings in pairs. Three dark vertical window strips, each split by a mullion, culminate in round heads. Isolated windows in both outer piers; pediments on the lowest visible pair. A belt and two grouped window tiers precede the shoulder cornice. Ground cut off and partly hidden."
+      "observed": "Looking up the pale masonry front: three large sub-divided arches, narrow ornament band and six small openings in pairs with round reliefs in the lunettes. Two roundels between the large arch heads. Three dark vertical window strips, each split by a mullion into two groups of three lights, culminate in round heads. A short blue strip sits above the dark spandrel and below the next tall lights, clearest on the lower tiers. Isolated windows with dark jambs in both outer piers; pediments on the lowest visible pair. A belt and two grouped window tiers precede the shoulder cornice. Ground cut off and partly hidden."
     }
   ],
   "fit": {
@@ -59,7 +59,7 @@
         794
       ]
     ],
-    "front": "Approximate frontal rectification to 24.71 × 80.8 m. Left and right outer window axes give a vertical vanishing point near (195, −289); foot extrapolated past crop. Paired side window checks (41,40; 188,185; 461,447 px from top) yield heights (76.0,76.3), (42.4,42.4), (14.8,14.9) m. Side rows and dark shaft lights regularized across width; belt under the little arches at 13.5 m.",
+    "front": "Approximate frontal rectification to 24.71 × 80.8 m. Left and right outer window axes give a vertical vanishing point near (195, −289); foot extrapolated past crop. Paired side window checks (41,40; 188,185; 461,447 px from top) yield heights (76.0,76.3), (42.4,42.4), (14.8,14.9) m. Side rows and dark shaft lights regularized across width; belt under the little arches at 13.5 m. Shaft sills follow the center strip (first three about y=416, 367, 323 px). The narrow glazed strip and rails repeat at an estimated fraction of each tier.",
     "axes": [
       7.72,
       12.38,
@@ -92,7 +92,7 @@
     "reprojection": "Forward project adjusted wall controls in the 500 × 667 preview. Left/right outer lights at height 42.37: (148,188), (353,185) vs readings (146,188), (353,185); lower central arch top (289,498) vs (284,500), high arch (238,77) vs (240,77). Approximate fit checks, not independent validation."
   },
   "caveats": [
-    "Source date from EXIF, October 2008 on Commons. Fitted only the 42nd Street front above the obscured ground. No lettering or tenant details. Recesses, relief, band depths and hidden areas inferred. Plain sides and rear.",
+    "Source date from EXIF, October 2008 on Commons. Fitted only the 42nd Street front above the obscured ground. No lettering or tenant details. Recesses, relief, band depths and hidden areas inferred. The small reliefs are simplified to discs, and the upper glazing divisions are less clear. Plain sides and rear.",
     "Retain 4 m projection, 60 m south wing, 82–92 m and 92–104 m upper parts. The 5 m hidden lot outline is not a roof. A short joint above the measured shoulders meets the raised map footprint at 82 m world elevation; upper storeys and crown not reconstructed."
   ]
 }

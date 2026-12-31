@@ -1,5 +1,7 @@
-import { rowFrame } from '../../row-frame.js'
+import { brickFace, rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { rectReveal } from '../../kit/sash.js'
+import { roundel } from '../../kit/roundels.js'
 
 // 261 West 47th Street. Architectural fabric only; leave the projecting
 // advertising, lettering and changing displays out of the reconstruction.
@@ -52,7 +54,8 @@ function upperLights(f) {
   const {box,face,length:w} = f
   const bottom=4.67, top=6.47, centers=[3.45,7.02,9.42,11.69,13.98,17.44]
   panel(f,0,4.58,w,bottom,0,brick)
-  panel(f,0,top,w,16.32,0,brick)
+  panel(f,0,top,w,7.16,0,brick)
+  panel(f,0,11.91,w,16.32,0,brick)
   let last=0
   for (const x of centers) {
     const l=x-0.46, r=x+0.46
@@ -103,26 +106,54 @@ function pilaster(f,x) {
   box(x-0.71,13.37,0,x+0.71,13.51,0.49,light)
 }
 
+// The sides of the blind panels break inward at each corner. Retain a
+// continuous brick bond across the recess, behind the little stepped keys.
+function blindPanel(f,l,r) {
+  const bottom=7.16, top=11.91
+  panel(f,l,bottom,r,top,-0.085,brick,brickFace,0.93)
+  rectReveal(f,l,bottom,r,top,{to:-0.085,color:joint,light:[1.1,0.95,0.7,0.84]})
+  f.box(l,7.07,0,r,bottom,0.08,stone)
+  f.box(l,top,0,r,12,0.08,stone)
+  for (const x of [l,r]) {
+    const edge=x===l ? x-0.085 : x
+    f.box(edge,7.07,0,edge+0.085,12,0.08,stone)
+    const a=x===l ? x : x-0.32
+    for (const y of [bottom,top-0.32]) {
+      f.box(a,y,-0.085,a+0.32,y+0.32,0.065,stone)
+      f.box(a-0.025,y+0.11,0.06,a+0.345,y+0.21,0.135,light)
+    }
+  }
+}
+
+// The two outer wreaths stand proud of rectangular tablets. Model their
+// rounded section, not the individual leaves or the occluded iconography.
+function wreath(f,x) {
+  f.box(x-0.97,12.34,0.08,x+0.97,13.17,0.14,joint)
+  f.box(x-0.91,12.4,0.135,x+0.91,13.11,0.18,brick)
+  roundel(f,{x,y:12.7,segments:24},({radial})=>{
+    radial(0.34,0.08,0.36,0.3,shadow)
+    radial(0.36,0.3,0.46,0.405,0xbbaea0)
+    radial(0.46,0.405,0.54,0.32,light)
+    radial(0.54,0.32,0.59,0.08,shadow)
+  })
+  f.box(x-0.11,12.49,0.17,x+0.11,13.23,0.32,stone)
+}
+
 function relief(f) {
   const {box,length:w}=f
   for (const x of [1.38,5.14,15.6,19.13]) pilaster(f,x)
+  let last=0
   for (const [l,r] of [[2.2,4.44],[5.98,14.87],[16.32,18.44]]) {
-    for (const y of [7.1,11.91]) box(l,y,0,r,y+0.06,0.067,stone)
-    for (const x of [l,r]) {
-      box(x-0.038,7.1,0,x+0.038,11.91,0.069,stone)
-      for (const y of [7.21,11.73]) box(x-0.11,y,0,x+0.11,y+0.12,0.094,joint)
-    }
+    panel(f,last,7.16,l,11.91,0,brick)
+    blindPanel(f,l,r)
+    last=r
     box(l,12.13,0,r,13.31,0.082,stone)
     if (r-l>3) {
       panel(f,l+0.17,12.48,r-0.17,13.15,0.093,joint)
       panel(f,l+0.22,12.53,r-0.22,13.1,0.107,stone)
-    } else {
-      const x=(l+r)/2
-      ring(f,x,12.74,0.105,0.29,0.58,shadow)
-      ring(f,x,12.77,0.118,0.36,0.54,light)
-      box(x-0.14,12.56,0.12,x+0.14,13.19,0.31,stone)
-    }
+    } else wreath(f,(l+r)/2)
   }
+  panel(f,last,7.16,w,11.91,0,brick)
   for (const [y,t,z,c] of [[4.49,4.62,0.38,shadow],[4.62,4.79,0.44,stone],
     [13.5,13.65,0.33,light],[13.65,14.48,0.14,stone],[14.47,14.63,0.47,light],
     [14.63,14.91,0.65,shadow],[14.91,15.13,0.81,stone],[15.13,15.23,0.83,light],
@@ -157,7 +188,9 @@ function mass(f) {
   const p=(a,y)=>[a[0],y,a[1]]
   const wall=(a,b,h,y=-0.42)=>face([p(a,y),p(b,y),p(b,h),p(a,h)],side)
   for (let i=1; i<8; i++) wall(edge[i],edge[(i+1)%8],7.35)
-  for (const poly of [[0,1,2,7],[7,2,3,6],[6,3,4,5]])
+  // Stop the internal low deck behind the three new blind recesses.
+  face([[0,7.35,-0.1],[w,7.35,-0.1],p(edge[2],7.35),p(edge[7],7.35)],roof,5)
+  for (const poly of [[7,2,3,6],[6,3,4,5]])
     face(poly.map(i=>p(edge[i],7.35)),roof,5)
   wall(edge[1],edge[2],16.32,7.35)
   wall(edge[2],edge[3],11.2,7.35)

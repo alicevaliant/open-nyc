@@ -19,6 +19,31 @@ test('1046823 exact production ring: packed triangle budget and valid geometry',
   assertTriangleAreas(points, index, 1e-9)
 })
 
+test('Park window: transom, three pairs of lights and six short divided heads', () => {
+  for (const center of [20.11,21.65,23.19]) {
+    near(front(center,11.7).z,-.91)
+    for (const side of [-1,1]) {
+      const x = center+side*.385
+      near(front(x,9.4).z,-.92)
+      near(front(x,14.46).z,-.94)
+      near(front(x,15).z,-.97)
+      near(front(x+.16,15).kind,9.375)
+    }
+    // A third pierced tier only over the middle pair.
+    near(front(center,17.25).z,center === 21.65 ? -.87 : -1.11)
+  }
+  for (const x of [20.88,22.42]) near(front(x,11.7).z,-.86)
+})
+
+test('Park gable: two recessed slots between the pale courses', () => {
+  for (const x of [20.8,22.5]) {
+    near(front(x,22).z,-.28)
+    near(front(x-.33,22).z,.09)
+    near(front(x+.33,22).z,.09)
+    near(front(x,23.18).z,.1)
+  }
+})
+
 test('Park Avenue gable and crossing: photograph in local metres', () => {
   for (const [x,h,d,u,v] of spec.sources[0].marksPx) {
     const [X,Y,W] = spec.fit.projection.map(([a,b,c,t]) => x*a+h*b+d*c+t)

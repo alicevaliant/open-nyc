@@ -81,7 +81,7 @@
         500,
         667
       ],
-      "observed": "Lower north face from Washington Square. A deep blue-green curved glazed canopy slopes down toward a thin metal fascia and glazed entrance. Open shadow bay and large stone panels to the right. Glass balustrade at terrace, then a projecting curved glass-front balcony between flanking paired windows. Higher up, six pairs per row with slim intermediate piers, ashlar spandrels and lighter blue edge ribbons. Foliage and frame crop the high levels.",
+      "observed": "Lower north face from Washington Square. A deep blue-green curved glazed canopy slopes down toward a thin metal fascia and glazed entrance. Two bright horizontal rims across the canopy lip, with paired bent pulls on the glazing below. At right a stone-framed shadow bay has two low dark rises and a reflective surface set back behind them. Glass balustrade at terrace, then a projecting curved glass-front balcony between flanking paired windows. Short ribs show beneath its left edge. Higher up, six pairs per row with slim intermediate piers, ashlar spandrels and lighter blue edge ribbons. Foliage and frame crop the high levels.",
       "controlsPx": [
         [
           81.062,
@@ -205,6 +205,6 @@
   },
   "caveats": [
     "Partial elevation. Cropped upper rows inferred at measured intervals; rear and flanks simplified. Roof setback outlines and terrace depths approximate.",
-    "Dark surfaces substitute for transparency. Lobby posts, canopy curve and side opening depth estimated; shaded strip under the balcony inferred through foliage. Signage omitted. Photo shows 2014 conditions, not a current survey."
+    "Dark surfaces substitute for transparency. The lip spacing, repetition of the pulls and balcony ribs, lobby posts, canopy curve, step dimensions and depth of the side glazing are estimates; shaded strip under the balcony inferred through foliage. Signage omitted. Photo shows 2014 conditions, not a current survey."
   ]
 }

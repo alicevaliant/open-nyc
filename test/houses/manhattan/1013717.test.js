@@ -46,6 +46,22 @@ test('241 West 14th: raised recessed door at left; paired lights below three ran
   close(top(1.49, -3.99).y, 2.11 / 11)
 })
 
+test('portal tablets, open hoops on the parlor rail and both out-turned stair feet', () => {
+  for (const x of [1.07, 1.58, 2.09]) close(front(x, 6).d, -0.234)
+  close(front(1.34, 6).d, -0.185)
+  const pitch = (span * TILE / 4096 - 2.66) / 37
+  for (let i = 0; i < 37; i++) {
+    const x = 2.66 + (i + 0.5) * pitch
+    const rail = (y) => hit([x, y, -1.4], [0, 0, 1])
+    assert.ok(rail(2.53).d > -1)
+    close(rail(2.53 + pitch * 0.42).d, -1.069)
+  }
+  for (const x of [0.31, 2.89]) {
+    close(top(x, -4.15).y, 2.11 / 11 + 1.004)
+    close(top(x, -3.98).y, 2.11 / 11)
+  }
+})
+
 test('ridge is forward of centre, with two distinct rear heights across the notch', () => {
   for (const [x, d, h] of [[4, 2, 18.172], [6, 12, 18.438], [2, 20, 19.35],
     [7, 18, 14.815], [6, 19.3, 16.45]]) {

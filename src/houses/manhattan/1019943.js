@@ -1,5 +1,8 @@
 import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
+import { archHead } from '../../kit/arches.js'
+import { panel } from '../../kit/panel.js'
+import { sashFrame } from '../../kit/sash.js'
 import { cappedSteps } from '../../kit/entrances.js'
 import { corniceBands } from '../../kit/cornice.js'
 import { trimBands } from '../../kit/trim.js'
@@ -66,18 +69,35 @@ function hood({ face, box }, x, h, radius, door) {
   }
 }
 
-function entrance({ box }, x, y, h) {
-  box(x - 0.59, y, -0.29, x + 0.59, 4.2, -0.20, recess)
-  box(x - 0.62, 4.18, -0.28, x + 0.62, 4.28, -0.11, trim)
-  box(x - 0.5, 4.3, -0.27, x + 0.5, h - 0.22, -0.245, 0x8d7456, 9.25)
+function entrance(f, x, y) {
+  const { box } = f
+  const spring = 4.47, radius = 0.46, beading = 0xc8b299
+  // The glazed head has its own lower curve, well below the masonry arch.
+  panel(f, x - radius, 4.22, x + radius, spring, -0.245, 0x947d60, 9.25)
+  archHead(f, { x, spring, radius, rise: 0.17, segments: 8 }, ({ fan, band }) => {
+    fan(-0.245, 0x947d60, 9.25)
+    band(0, -0.245, 0, -0.16, recess)
+    band(0, -0.16, 0.06, -0.16, highlight)
+    band(0.06, -0.16, 0.06, -0.29, trim)
+  })
+  sashFrame(f, x - 0.52, 4.22, x + 0.52, spring, { stiles: [0.06, -0.27, -0.16, highlight] })
+  trimBands(f, x - 0.56, x + 0.56, [
+    [4.04, 4.14, 0, -0.28, -0.105, trim],
+    [4.14, 4.22, 0.02, -0.28, -0.08, highlight],
+  ])
   for (const side of [-1, 1]) {
-    const c = x + side * 0.286
-    box(c - 0.267, y + 0.04, -0.22, c + 0.267, 4.15, -0.17, base)
-    box(c - 0.185, y + 0.20, -0.18, c + 0.185, 4.04, -0.14, trim)
-    box(c - 0.135, y + 0.26, -0.15, c + 0.135, 3.98, -0.118, 0x573c30, 9.375)
-    for (const h of [y + 0.38, 3.81]) box(c - 0.135, h, -0.12, c + 0.135, h + 0.025, -0.10, base)
-    const u = x + side * 0.07
-    box(u - 0.016, y + 0.66, -0.17, u + 0.016, y + 0.98, -0.052, brass)
+    const leaf = x + side * 0.26, c = x + side * 0.236
+    box(leaf - 0.25, y + 0.02, -0.26, leaf + 0.25, 4.05, -0.19, base)
+    // Dark raised surround, pale inner bead and inset glass on each leaf.
+    box(c - 0.174, 2.37, -0.2, c + 0.174, 3.95, -0.155, trim)
+    panel(f, c - 0.096, 2.48, c + 0.096, 3.84, -0.144, 0x513a33, 9.375)
+    sashFrame(f, c - 0.134, 2.44, c + 0.134, 3.88, {
+      stiles: [0.038, -0.16, -0.105, beading],
+      rails: [0.04, -0.16, -0.105, beading], at: [2.44, 3.84], inset: 0.038,
+    })
+    const u = x + side * 0.04
+    box(u - 0.019, y + 0.58, -0.2, u + 0.019, y + 0.96, -0.148, brass)
+    box(u - 0.016, y + 0.63, -0.15, u + 0.016, y + 0.91, -0.058, iron)
   }
 }
 
@@ -104,7 +124,7 @@ function front(f, openings) {
         box(j - 0.033, y, z, j + 0.033, h, 0.03, trim)
         if (!basement) box(j - 0.052, y, -0.01, j + 0.052, h - 0.02, 0.063, highlight)
       }
-      if (door) entrance(f, x, y, h)
+      if (door) entrance(f, x, y)
       else {
         const bar = y + (h - y) * 0.52
         box(l, bar, z, r, bar + 0.057, -0.079, iron)
@@ -162,11 +182,21 @@ function stoop(f) {
   const stop = cappedSteps(f, {
     start, height: landing, risers: 11, run: 0.273,
     bottom: -0.14, thickness: 0.043, nosing: 0.035,
-    body: [3.14, 4.79, recess], tread: [3.1, 4.83, base],
+    body: [3.14, 4.79, recess], tread: [3.1, 4.83, 0xa49282],
   })
   for (const x of [3.11, 4.75]) {
     for (const [z, h] of [[start, landing], [stop, 0]]) box(x, h - 0.2, z - 0.04, x + 0.078, h + 0.82, z + 0.04, iron)
     box(x, landing + 0.75, 0, x + 0.078, landing + 0.82, start, iron)
+    // Close the open runs with iron pickets. Estimate two per tread;
+    // bury the ends in the sloping bars rather than following the nosings.
+    function picket(z, y, base = y + 0.032) {
+      box(x + 0.024, base, z - 0.015, x + 0.054, y + 0.79, z + 0.015, iron)
+    }
+    for (let i = 1; i < 20; i++) {
+      const t = i / 20
+      picket(start + t * (stop - start), landing * (1 - t))
+    }
+    for (let i = 1; i < 5; i++) picket(i * start / 5, landing, landing - 0.01)
     for (const height of [0, 0.75]) {
       const edge = (z, y) => [[x, y, z], [x + 0.078, y, z], [x + 0.078, y + 0.07, z], [x, y + 0.07, z]]
       const near = edge(stop, height), far = edge(start, height + landing)

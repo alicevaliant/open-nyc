@@ -1,5 +1,7 @@
 import { rowFrame } from '../../row-frame.js'
 import { lettering } from '../../lettering.js'
+import { archHead } from '../../kit/arches.js'
+import { roundel } from '../../kit/roundels.js'
 import { panel } from '../../kit/panel.js'
 
 // Emunath Israel. The three lights sit between four thin, projecting piers.
@@ -35,29 +37,31 @@ function ring({ face }, x, y, r, t, z, color, start = 0, angle = 2 * Math.PI) {
 // return open to the inset glass instead of layering an arch over a wall.
 function opening(f, x, r, y, spring, rise, top, low = false) {
   const { face, box } = f, left = x - r, right = x + r
-  const point = (i, offset, depth) => {
-    const a = i * Math.PI / 24
-    return [x + (r + offset) * Math.cos(a), spring + (rise + offset) * Math.sin(a), depth]
-  }
-  const head = (i) => [point(i, 0, 0)[0], top, 0]
   const color = low ? 0x313845 : blue
-  for (let i = 0; i < 24; i++) {
-    const a = point(i, 0, 0), b = point(i + 1, 0, 0)
-    face([a, b, head(i + 1), head(i)], low ? base : cream)
-    face([a, b, point(i + 1, 0, -0.212), point(i, 0, -0.212)], reveal)
-    face([[x, spring, -0.212], point(i, 0, -0.212), point(i + 1, 0, -0.212)], color, 9.375)
-    if (low) continue
-    for (const [lo, hi, z, paint] of [[0, 0.14, 0.049, ashlar], [0.14, 0.195, 0.086, reveal], [0.195, 0.257, 0.122, cap]]) {
-      face([point(i, lo, z), point(i + 1, lo, z), point(i + 1, hi, z), point(i, hi, z)], paint)
-    }
-  }
+  archHead(f, { x, spring, radius: r, rise, segments: 24 }, ({ spandrel, band, fan }) => {
+    spandrel(top, low ? base : cream)
+    fan(-0.212, color, 9.375)
+    band(0, -0.212, 0, low ? 0 : 0.054, reveal)
+    if (low) return
+    // The shadow inside the pale rim continues to the stops at the spring.
+    band(0, 0.054, 0.125, 0.086, ashlar)
+    band(0.125, 0.086, 0.195, 0.086, reveal)
+    band(0.195, 0.086, 0.195, 0.14, 0x68574c)
+    band(0.195, 0.14, 0.28, 0.14, cap)
+    band(0.28, 0.14, 0.28, 0, ashlar)
+  })
   panel(f, left, y, right, spring, -0.212, low ? color : indigo, 9.375)
   for (const a of [left, right]) {
     face([[a, y, 0], [a, spring, 0], [a, spring, -0.212], [a, y, -0.212]], reveal)
     box(a - 0.02, y, -0.217, a + 0.02, spring, -0.151, metal)
     if (!low) {
-      const q = a + Math.sign(a - x) * 0.194
-      box(q - 0.054, spring - 0.09, 0, q + 0.054, spring + 0.044, 0.105, band)
+      const q = a + Math.sign(a - x) * 0.14
+      box(q - 0.14, spring - 0.069, 0, q + 0.14, spring + 0.029, 0.157, band)
+      const tip = [q, spring - 0.268, 0.054]
+      const edge = (s, z) => [q + s * 0.116, spring - 0.069, z]
+      face([edge(-1, 0.138), edge(1, 0.138), tip], ashlar)
+      for (const s of [-1, 1]) face([edge(s, 0), edge(s, 0.138), tip], reveal)
+      face([edge(-1, 0), edge(1, 0), tip], reveal)
     }
   }
   box(left - 0.037, y - 0.067, -0.217, right + 0.037, y + 0.023, 0.045, band)
@@ -78,6 +82,18 @@ function stained(f, x, main, left = false) {
     const h = spring + Math.sqrt(r * r - a * a)
     f.box(x + a - 0.027, y, -0.217, x + a + 0.027, h, -0.083, metal)
   }
+  // Narrow amber margins along the central light. The saturated blue pair
+  // sits between the two lighter registers, not on every other row.
+  if (main) {
+    for (const s of [-1, 1]) {
+      const a = x + s * 1.116
+      panel(f, a - 0.174, y, a + 0.174, 9.81, -0.194, 0x675750, 9.375)
+    }
+    for (const [bottom, top, tint] of [
+      [3.95, 4.48, 0x625c56], [5.21, 5.96, 0x666071], [5.96, 7.49, 0x514f72],
+      [7.49, 8.27, 0x62596c], [8.27, 9.04, 0x304c99], [9.04, 9.81, 0x615976],
+    ]) panel(f, x - 0.918, bottom, x + 0.918, top, -0.2, tint, 9.375)
+  }
   const rows = main ? [3.95, 4.48, 5.21, 5.96, 6.73, 7.49, 8.27, 9.04, 9.81, 10.58, 11.35] :
     [4.29, 5.09, 5.88, 6.66, 7.43, 8.22, 9.03]
   for (const [i, h] of rows.entries()) {
@@ -85,16 +101,22 @@ function stained(f, x, main, left = false) {
     f.box(x - a, h - 0.029, -0.209, x + a, h + 0.029, -0.067, metal)
     if (!i) continue
     const l = rows[i - 1]
-    if (h < spring && i % 2 === 0) panel(f, x - r + 0.04, l, x + r - 0.04, h, -0.2, blue, 9.375)
+    if (!main && h < spring && i % 2 === 0) panel(f, x - r + 0.04, l, x + r - 0.04, h, -0.2, blue, 9.375)
     for (const offset of borders) {
       if (!offset) continue
       const q = x + offset + Math.sign(offset) * (main ? 0.196 : 0.08)
-      panel(f, q - 0.032, l + 0.08, q + 0.032, h - 0.08, -0.181, 0x666178)
+      panel(f, q - 0.032, l + 0.08, q + 0.032, h - 0.08, -0.181, main && h <= 9.81 ? 0x95816c : 0x666178)
     }
   }
   ring(f, x, spring, r - 0.109, 0.043, -0.184, lead, 0, Math.PI)
   if (main) {
-    for (const h of [5.586, 7.881]) for (const a of [-0.45, 0.45]) medallion(f, x + a, h, 0.268, bronze)
+    for (const a of [-0.45, 0.45]) {
+      for (const h of [5.586, 7.881, 9.425]) {
+        roundel(f, { x: x + a, y: h, segments: 12 }, ({ disc }) => disc(0.268, -0.19, 0x756145, 9.375))
+        if (h === 9.425) ring(f, x + a, h, 0.268, 0.029, -0.172, bronze)
+        else medallion(f, x + a, h, 0.268, bronze)
+      }
+    }
     for (const h of [4.815, 6.353, 7.104, 8.651]) {
       for (let i = -6; i <= 6; i++) {
         const a = x + i * 0.129
@@ -104,7 +126,18 @@ function stained(f, x, main, left = false) {
     medallion(f, x, 10.881, 0.745, 0x706c67)
     ring(f, x, 10.881, 0.849, 0.034, -0.184, 0x606397)
   } else if (left) {
+    // A smaller plum-colored arch inside the blue head of the left light.
+    panel(f, x - 0.35, 9.03, x + 0.35, 9.55, -0.2, 0x513b50, 9.375)
+    archHead(f, { x, spring: 9.55, radius: 0.35, segments: 12 }, ({ fan, band }) => {
+      fan(-0.2, 0x513b50, 9.375)
+      band(0, -0.2, 0.047, -0.2, 0x746779)
+    })
+    for (const s of [-1, 1]) {
+      const u = x + s * 0.374
+      panel(f, u - 0.024, 9.03, u + 0.024, 9.55, -0.2, 0x746779)
+    }
     // Seven-branched lamp in the visible left light.
+    roundel(f, { x, y: 7.82, segments: 16 }, ({ disc }) => disc(0.383, -0.191, 0x35453f, 9.375))
     for (const rad of [0.12, 0.229, 0.338]) {
       ring(f, x, 7.978, rad, 0.026, -0.166, gilt, Math.PI, Math.PI)
       for (const s of [-1, 1]) panel(f, x + s * rad - 0.014, 7.971, x + s * rad + 0.014, 8.157, -0.166, gilt)
@@ -154,6 +187,31 @@ function lintel(f, x) {
   }
 }
 
+// Two outward-facing animals brace the tablets. Fan each convex part up to
+// a low ridge and return the perimeter to the plaque, leaving the gaps
+// under the forelegs and inside the hooked tails open to the darker stone.
+function supporter({ face }, x, side) {
+  const pt = (u, y, z) => [x + side * u, y, z]
+  function carve(outline, peak, depth) {
+    const tip = pt(...peak, depth + 0.039)
+    let a = outline.at(-1)
+    for (const b of outline) {
+      const p = pt(...a, depth), q = pt(...b, depth)
+      face([p, q, tip], cream)
+      face([p, q, pt(...b, 0.062), pt(...a, 0.062)], reveal)
+      a = b
+    }
+  }
+  // Haunch, chest and head.
+  carve([[0.54, 3.71], [0.71, 3.72], [1, 3.42], [0.97, 3.26], [0.83, 3.28], [0.55, 3.49]], [0.75, 3.53], 0.14)
+  carve([[0.46, 3.81], [0.55, 3.9], [0.7, 3.88], [0.79, 3.8], [0.71, 3.69], [0.53, 3.67]], [0.63, 3.79], 0.164)
+  carve([[0.36, 3.43], [0.62, 3.6], [0.68, 3.5], [0.39, 3.36]], [0.52, 3.48], 0.157)
+  carve([[0.83, 3.36], [1, 3.39], [0.96, 3.2], [0.83, 3.09], [0.73, 3.09]], [0.87, 3.23], 0.151)
+  carve([[0.95, 3.29], [0.92, 3.36], [1.05, 3.44], [1.1, 3.38]], [1, 3.37], 0.101)
+  carve([[1.04, 3.38], [0.96, 3.63], [1.03, 3.64], [1.1, 3.38]], [1.03, 3.51], 0.092)
+  carve([[0.96, 3.63], [1, 3.69], [1.18, 3.65], [1.17, 3.59]], [1.06, 3.64], 0.108)
+}
+
 function portal(f, x) {
   const { box, face } = f
   const wood = 0x4a271f, dark = 0x341e1a
@@ -179,19 +237,16 @@ function portal(f, x) {
     panel(f, u - 0.268, 1.267, u + 0.268, 2.156, 0.15, s === 1 ? 0xd7dee0 : 0x56404c)
   }
   box(x - 1.736, 2.501, -0.404, x + 1.736, 2.983, 0.136, 0x9c806a)
-  box(x - 1.63, 2.981, -0.12, x + 1.63, 3.964, 0.062, band)
+  box(x - 1.63, 2.981, -0.12, x + 1.63, 3.964, 0.062, 0x9b897a)
   for (const s of [-1, 1]) {
-    // Paired round-headed tablets with the flanking relief reduced to its silhouette.
+    supporter(f, x, s)
     const a = x + s * 0.196
     box(a - 0.186, 2.99, 0.054, a + 0.186, 3.723, 0.154, cream)
-    const arc = (t) => [a + 0.186 * Math.cos(t), 3.723 + 0.186 * Math.sin(t), 0.154]
-    for (let j = 0; j < 10; j++) face([[a, 3.723, 0.154], arc(j * Math.PI / 10), arc((j + 1) * Math.PI / 10)], cream)
+    archHead(f, { x: a, spring: 3.723, radius: 0.186, segments: 10 }, ({ fan, band }) => {
+      fan(0.154, cream)
+      band(0, 0.154, 0, 0.062, reveal)
+    })
     for (let i = 0; i < 5; i++) panel(f, a - 0.102, 3.166 + i * 0.109, a + 0.102, 3.193 + i * 0.109, 0.168, reveal)
-    const pt = (t, y) => [x + s * t, y, 0.129]
-    face([pt(0.48, 3.757), pt(0.77, 3.794), pt(1.085, 3.364), pt(0.824, 3.284)], ashlar)
-    for (const [l, y, r, h] of [[0.692, 3.827, 0.64, 3.66], [0.596, 3.596, 0.39, 3.497], [1.01, 3.377, 0.866, 3.123], [1.051, 3.386, 1.188, 3.604]]) {
-      stroke(f, x + s * l, y, x + s * r, h, 0.135, 0.081, cream)
-    }
   }
 }
 

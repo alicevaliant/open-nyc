@@ -6,7 +6,7 @@ import { TILE } from '../../../src/geo.js'
 import { indexSurface } from '../../../src/surfaces.js'
 import spec from '../../../surveys/1001675.json' with { type: 'json' }
 
-test('St Andrew: colonnade, belfry, five nave lights and rear pitched return', () => {
+function plazaMesh() {
   const m = new Batch()
   drawStudy(m, spec)
   const { position, index, detail } = m.pack()
@@ -18,6 +18,11 @@ test('St Andrew: colonnade, belfry, five nave lights and rear pitched return', (
     const x = position[i] - a[0] * unit, z = position[i + 2] - a[1] * unit
     local.set([u*x + v*z, position[i+1] + 0.68, u*z - v*x], i)
   }
+  return { local, index, detail, position, center: w * unit / 2 }
+}
+
+test('St Andrew: colonnade, belfry, five nave lights and rear pitched return', () => {
+  const { local, index, detail, position } = plazaMesh()
   const at = indexSurface(local, index)
   assert.ok(index.length / 3 <= 12000)
   assert.ok(position.every(Number.isFinite) && detail.every(Number.isFinite))
@@ -40,4 +45,28 @@ test('St Andrew: colonnade, belfry, five nave lights and rear pitched return', (
   const side = [...local].filter((x,i) => i%3 === 0 && x > 23 &&
     detail[i+2] > 9.125 && Math.abs(local[i+1] - 15.08) < 0.002)
   assert.equal(new Set(side.map(x => x.toFixed(4))).size, 5)
+})
+
+test('St Andrew: two recessed figures and the raised winged oval face the plaza', () => {
+  const { local, index, center } = plazaMesh()
+  // Cast toward the front elevation, not down onto the roof.
+  for (let i = 0; i < local.length; i += 3) {
+    const y = local[i+1]
+    local[i+1] = local[i+2]
+    local[i+2] = y
+  }
+  const depth = indexSurface(local, index)
+  for (const x of [2.64,20]) {
+    const back = depth(x,10.6)
+    assert.ok(back > -0.6 && back < -0.4)
+    assert.ok(depth(x,8.6) > back + 0.4)
+    assert.ok(depth(x+0.75,8.6) > 0.1)
+    assert.ok(depth(x+0.53,8.6) < -0.4)
+  }
+  const lip = depth(center+0.76,18.87)
+  assert.ok(lip > depth(center,18.87) + 0.12)
+  for (const s of [-1,1]) {
+    const wing = depth(center+s*2.45,18.8)
+    assert.ok(wing > depth(center+s*4.2,18.8) + 0.13 && wing < lip)
+  }
 })

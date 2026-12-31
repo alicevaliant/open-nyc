@@ -37,16 +37,16 @@
         374,
         505
       ],
-      "observed": "Night view. Pale vertical ribs separate dark thin openings. Near shoulder crest around (123,195) to (184,188); middle crest at (187,170) to (248,165), three apparent pairs of slots on the top block around x195\u2013226. Dark horizontal breaks cut across the flanks. Foreground towers and lights obscure the base."
+      "observed": "Night view. Pale vertical ribs separate dark thin openings. Near shoulder crest around (123,195) to (184,188); middle crest at (187,170) to (248,165), three apparent pairs of slots on the top block around x195\u2013226. Dark horizontal breaks cut across the flanks. Below the breaks on the street face, dark vertical runs continue between much lighter strips. On the pale east end, separate punctures recur near x66, 85, 112 and 123 (y240\u2013290), with a wide gap between the middle ranks. Foreground towers and lights obscure the base."
     }
   ],
   "fit": {
-    "scope": "Partial upper north elevation and laser massing only. Local x runs east to west; depth is inward from the street.",
+    "scope": "Partial north elevation, upper east return and laser massing. Local x runs east to west; depth is inward from the street.",
     "laser": "USGS returns, metres. In west-origin frontage coordinates, ground class 2, x1\u201365 depth \u22126 to \u22122 n220 median 15.01. Class 1 medians: x4\u201316 depth 0\u20131.7 n31 57.75; x24\u201341 depth 3\u20135 n67 71.93; x6\u201316 depth 6\u201313 n71 77.31; x25\u201341 depth 9\u201312 n72 89.145. Subtract ground for modeled heights. Crown shortens to depth 15 where strips revert to 62.4 above ground. Ignore map 88 m default and luminous rooftop structure.",
-    "projection": "Approximate oblique overlay in source pixels: X=140+3x\u22123.7d, Y=304\u22125.45(h\u221242.75)\u22120.34x\u22120.55d (east-origin x). Shoulder at h62.3,d4.8 projects (122,195) to (185,188); center h65.5,d6 (181,170) to (252,161). Replaced regular crown slots with three pairs; projected span about x184\u2013233 is still wider than the visible group. Relative alignment, not calibrated photogrammetry."
+    "projection": "Approximate oblique overlay in source pixels: X=140+3x\u22123.7d, Y=304\u22125.45(h\u221242.75)\u22120.34x\u22120.55d (east-origin x). Shoulder at h62.3,d4.8 projects (122,195) to (185,188); center h65.5,d6 (181,170) to (252,161). The three crown pairs project to centers x194/199, 207/212 and 220/225 against apparent dark tracks x195/200, 208/213 and 221/226. Four east return ranks project near x66, 84, 111 and 119; the last stays behind the modeled corner. Relative alignment, not calibrated photogrammetry."
   },
   "caveats": [
-    "A 1933 night crop is not current facade evidence. Bay counts, levels, sash bars, trim, color, obscured west repeats and lower ranks inferred. No ground-floor reconstruction, signs or rooftop apparatus. Rear court and side elevations simplified, shell squared to front.",
+    "A 1933 night crop is not current facade evidence. Bay counts, levels, sash bars, trim, color, obscured west repeats and lower ranks inferred. Broad ribs and inset spandrels interpret the vertical contrast; the image does not measure reveal depth or resolve lower sash divisions. The east return repeats the shoulder levels only above the first setback. No ground-floor reconstruction, signs or rooftop apparatus. Rear court and side elevations simplified, shell squared to front.",
     "Only 2586192550 changes. South extension 2652609070 remains generated; hidden 18605670 stays absent."
   ]
 }

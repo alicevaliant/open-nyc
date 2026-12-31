@@ -1,10 +1,11 @@
-import { rowFrame } from '../../row-frame.js'
+import { brickFace, rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { sashFrame } from '../../kit/sash.js'
 import { trimBands } from '../../kit/trim.js'
 import { bars } from '../../kit/bars.js'
 import { lettering } from '../../lettering.js'
 
-const brick = 0xa94d40, mortar = 0xb55f50, iron = 0x91a099, highlight = 0xcad3c3
+const brick = 0xa94d40, iron = 0x91a099, highlight = 0xcad3c3
 const shadow = 0x49504c, trim = 0x646e69, reveal = 0x673b34, black = 0x2d3335
 const bays = [1.22, 3.67, 6.16]
 
@@ -32,11 +33,7 @@ function shell({ length: w, face, box }) {
 
 // Stop the brickwork at the reveals, including the curved heads.
 function masonry(f, l, y, r, h) {
-  panel(f, l, y, r, h, 0, brick)
-  for (let n = 1; n < 148; n++) {
-    const t = n * 0.078
-    if (t > y && t + 0.008 < h) panel(f, l, t, r, t + 0.008, 0.004, mortar)
-  }
+  panel(f, l, y, r, h, 0, brick, brickFace)
 }
 
 function light(f, x, sill, crown, bar, top) {
@@ -45,9 +42,9 @@ function light(f, x, sill, crown, bar, top) {
   for (let i = -7; i < 7; i++) {
     const a = i * r / 6, b = (i + 1) * r / 6
     if (i >= -6 && i < 6) {
-      face([pt(a, 0, 0), pt(b, 0, 0), [x + b, top, 0], [x + a, top, 0]], brick)
-      face([pt(a, 0, 0), pt(b, 0, 0), pt(b, 0, -0.17), pt(a, 0, -0.17)], reveal)
-      face([[x + a, bar, -0.17], [x + b, bar, -0.17], pt(b, 0, -0.17), pt(a, 0, -0.17)], 0x79909b, 9.375)
+      face([pt(a, 0, 0), pt(b, 0, 0), [x + b, top, 0], [x + a, top, 0]], brick, brickFace)
+      face([pt(a, 0, 0), pt(b, 0, 0), pt(b, 0, -0.17), pt(a, 0, -0.17)], shadow, 0, 0.65)
+      face([[x + a, bar, -0.17], [x + b, bar, -0.17], pt(b, 0, -0.17), pt(a, 0, -0.17)], sill > 8 ? 0x97abbc : 0x788d94, 9.375)
     }
     // Stepped hood profile with a small square at each dentil.
     for (const [h, z, H, Z, col] of [[0, 0, 0.15, 0.17, shadow], [0.15, 0.17, 0.2, 0.21, highlight],
@@ -59,14 +56,21 @@ function light(f, x, sill, crown, bar, top) {
   }
   for (const s of [-1, 1]) {
     const edge = x + s * r
-    face([[edge, sill, 0], [edge, sill, -0.17], pt(s * r, 0, -0.17), pt(s * r, 0, 0)], reveal)
-    box(edge - 0.046, sill, -0.172, edge + 0.046, crown - 0.107, -0.053, trim)
+    face([[edge, sill, 0], [edge, sill, -0.17], pt(s * r, 0, -0.17), pt(s * r, 0, 0)], trim)
+    box(edge - 0.046, sill, -0.172, edge + 0.046, crown - 0.107, -0.053, iron)
     const u = s * r * 7 / 6
     face([pt(u, 0, 0), pt(u, 0.2, 0.21), pt(u, 0.47, 0.22), pt(u, 0.47, 0)], trim)
   }
-  panel(f, x - r, sill, x + r, bar, -0.17, 0x364953, 9.375)
-  box(x - 0.014, sill, -0.165, x + 0.014, crown, -0.117, trim)
-  box(x - r, bar - 0.031, -0.175, x + r, bar + 0.031, -0.067, black)
+  // The darker lower sash sits forward inside the pale outer lining.
+  const half = r - 0.046
+  sashFrame(f, x - half, sill, x + half, bar, {
+    stiles: [0.043, -0.119, -0.041, black],
+    rails: [0.046, -0.119, -0.041, black], at: [sill], inset: 0.043,
+  })
+  panel(f, x - half, sill, x + half, bar, -0.107, 0x35434a, 9.375)
+  box(x - 0.017, sill, -0.11, x + 0.017, bar, -0.073, black)
+  box(x - 0.017, bar, -0.175, x + 0.017, crown, -0.117, iron)
+  box(x - half, bar - 0.043, -0.175, x + half, bar + 0.03, -0.032, black)
   box(x - 0.645, sill - 0.112, -0.18, x + 0.645, sill, 0.165, highlight)
 }
 
@@ -75,21 +79,36 @@ function disc({ face }, x, y, r, z, color) {
   for (let i = 0; i < 12; i+=2) face([[x, y, z], p(i), p(i + 1), p(i + 2)], color)
 }
 
+// One shallow segment spans both bays, not two semicircular heads. Its
+// shoulders drop almost to the sill, with a deep return to the dark glass.
+function transom(f) {
+  const { face, box } = f
+  const arch = (x, z) => [x, 3.295 - 0.071 * (x - 3.6)**2, z]
+  panel(f, 1.28, 2.7, 5.92, 3.42, -0.24, black, 9.375)
+  for (let i = 0; i < 16; i++) {
+    const l = 1.28 + 0.29 * i, r = l + 0.29
+    face([arch(l, -0.055), arch(r, -0.055), [r, 3.42, -0.055], [l, 3.42, -0.055]], trim)
+    face([arch(l, -0.055), arch(r, -0.055), arch(r, -0.24), arch(l, -0.24)], shadow, 0, 0.65)
+  }
+  box(1.11, 2.7, -0.24, 1.28, 3.42, -0.055, trim)
+  box(5.92, 2.7, -0.24, 6.18, 3.42, -0.055, trim)
+  box(1.11, 2.64, -0.25, 6.18, 2.7, 0.05, iron)
+}
+
 function portal(f) {
   const { face, box } = f
   box(0.94, -0.18, -0.32, 6.32, 0.128, 0.101, 0x988875)
-  panel(f, 0.94, 0.12, 6.32, 3.48, -0.245, iron)
-  // Garage panels and the five panes in the top row.
+  panel(f, 0.94, 0.12, 6.32, 2.68, -0.245, iron)
+  // Six proud stiles divide the five panes and continue down the solid panels.
+  bars(f, { x: 1.25, count: 6, pitch: 0.57 }, [[0.024, 0.128, 2.31, -0.25, -0.124, 0xaebeb7]])
+  for (const y of [0.33, 0.94, 1.56, 2.14]) box(1.14, y, -0.25, 4.18, y + 0.06, -0.139, iron)
   for (let i = 0; i < 5; i++) {
     const l = 1.27 + i * 0.57
-    for (const h of [0.45, 1.03, 1.61]) {
-      const glazed = h === 1.61
-      panel(f, l, h, l + 0.532, h + 0.53, -0.224, glazed ? black : 0x9eadab, glazed ? 9.375 : 0)
-      box(l, h + 0.52, -0.238, l + 0.53, h + 0.55, -0.19, trim)
-    }
+    panel(f, l, 1.62, l + 0.53, 2.14, -0.224, black, 9.375)
+    for (const h of [0.39, 1]) panel(f, l, h, l + 0.53, h + 0.56, -0.188, 0x9eadab)
   }
-  // Narrow pedestrian door and right - hand call panel.
-  box(4.47, 0.13, -0.249, 5.32, 2.27, -0.195, trim)
+  // Narrow pedestrian door and right-hand call panel.
+  box(4.47, 0.13, -0.249, 5.32, 2.27, -0.195, iron)
   for (const h of [0.24, 0.89, 1.51]) panel(f, 4.61, h, 5.2, h + 0.59, -0.18, 0x273132, 9.375)
   box(5.231, 1.08, -0.206, 5.265, 1.48, -0.094, black)
   lettering(f, '243', 4.91, 2.126, -0.17, 0.295, 0.111, black, 1, 0)
@@ -97,12 +116,7 @@ function portal(f) {
     box(5.46, y, -0.263, 5.96, y + 0.294, -0.162, black)
     panel(f, 5.51, y + 0.095, 5.89, y + 0.13, -0.145, iron)
   }
-  // Segmental transom crossing the division between the two openings.
-  const arch = x => [x, 3.4 - 0.055 * (x - 3.6)**2, -0.202]
-  for (let i = 0; i<20; i++) {
-    const l = 1.28 + 0.232 * i, r = l + 0.232
-    face([[l, 2.68, -0.202], [r, 2.68, -0.202], arch(r), arch(l)], black, 9.375)
-  }
+  transom(f)
   for (let i = 0; i<8; i++) {
     const p = (x, j)=>[x, 2.49 + 0.182*Math.sin(j*Math.PI/8), 0.183*Math.cos(j*Math.PI/8)]
     face([p(0.99, i - 4), p(6.3, i - 4), p(6.3, i - 3), p(0.99, i - 3)], iron, 0, 0.66 + 0.068 * i)

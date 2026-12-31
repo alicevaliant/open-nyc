@@ -38,3 +38,13 @@ test('Aaron Davis Hall: projecting inscription, recessed curtain wall and raised
   near(roof(4.11,-6.08).h,0.217)
   near(roof(4.11,-2.01).h,2.604)
 })
+
+test('Lobby: three lights clear of the blade and a sloping fascia behind the stepped eaves', () => {
+  const street = (x,h) => cast([x,h,10],[0,0,-1])
+  for (const x of [-12.85,-12.22,-11.59]) assert.equal(street(x,8).kind,9.375)
+  for (const x of [-12.46,-11.83]) assert.equal(street(x,8).kind,0)
+  near(street(-9.2,11).z,-1.04)
+  near(street(-7,11.41).z,-1.15)
+  near(street(-5.9,11.77).z,-1.04)
+  for (const [x,h] of [[-4.9,12.45],[-3.15,13.18],[-1.8,13.78]]) near(street(x,h).z,-1.22)
+})

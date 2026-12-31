@@ -3,6 +3,9 @@ import { wallPlan } from '../../facades.js'
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
 import { trimBands } from '../../kit/trim.js'
+import { archHead } from '../../kit/arches.js'
+import { traceryBar } from '../../kit/rake.js'
+import { sashFrame } from '../../kit/sash.js'
 import { bars } from '../../kit/bars.js'
 
 const stone = 0x947972, trim = 0x775f58, base = 0x654d49, shadow = 0x392f32
@@ -27,41 +30,71 @@ function wall(f, holes) {
   }
 }
 
-function arch({ face, box }, x, spring, rx, ry, center) {
-  const arc = (i, add, z) => [x + (rx + add) * Math.cos(i * Math.PI / 20), spring + (ry + add) * Math.sin(i * Math.PI / 20), z]
-  for (let i = 0; i < 20; i++) {
-    const a = arc(i, 0, 0), b = arc(i + 1, 0, 0)
-    const edge = (r, z, s, d, color) => face([arc(i, r, z), arc(i + 1, r, z), arc(i + 1, s, d), arc(i, s, d)], color)
-    const top = spring + ry + 0.05
-    face([a, b, [b[0], top, 0], [a[0], top, 0]], stone)
-    edge(0, -0.23, 0, 0.04, shadow)
-    edge(0, 0.04, 0.12, 0.082, trim)
-    edge(0.12, 0.082, 0.16, -0.006, stone)
-    edge(-0.075, -0.13, 0, -0.13, paint)
-    edge(0, -0.13, 0, -0.23, paint)
-    face([[x, spring, -0.22], arc(i, 0, -0.22), arc(i + 1, 0, -0.22)], glass, 9.375)
-    if (i % 2) face([[x, spring, -0.16], arc(i, -0.04, -0.16), arc(i + 0.19, -0.04, -0.16)], paint)
-    if (center) edge(0.18, 0.01, 0.25, 0.061, base)
+const lead = 0x726c62, stained = 0x26262b, spring = 8.55
+
+function arch(f, x, center) {
+  const radius = 0.65, rise = 9.45 - spring
+  archHead(f, { x, spring, radius, rise, segments: 20 }, ({ band, fan, spandrel }) => {
+    spandrel(9.5, stone)
+    band(0, -0.13, 0, 0.04, shadow)
+    band(0, 0.04, 0.12, 0.082, trim)
+    band(0.12, 0.082, 0.16, -0.006, stone)
+    band(-0.075, -0.13, 0, -0.13, paint)
+    band(-0.075, -0.13, -0.075, -0.22, paint)
+    fan(-0.22, stained, 9.375)
+    for (const offset of [-0.44, -0.26]) band(offset, -0.19, offset + 0.025, -0.19, lead)
+    if (center) band(0.18, 0.01, 0.25, 0.061, base)
+  })
+  for (let i = 1; i < 10; i++) {
+    const a = Math.PI * i / 10
+    const onRay = scale => [x + scale * 0.59 * Math.cos(a), spring + scale * 0.84 * Math.sin(a)]
+    traceryBar(f, onRay(0.14), onRay(1), 0.023, -0.17, lead)
   }
-  if (center) box(x - 0.108, spring + ry - 0.04, -0.05, x + 0.108, spring + ry + 0.28, 0.12, trim)
+  if (center) f.box(x - 0.108, 9.41, -0.05, x + 0.108, 9.73, 0.12, trim)
 }
 
+// Long leads with small lozenges at the joints, not a field of diagonal bars.
 function light(f, x, y, radius, spring, split) {
-  const { box, face } = f, l = x - radius, r = x + radius
-  panel(f, l, y, r, spring, -0.22, glass, 9.375)
-  for (const p of split ? [l + 0.04, x, r - 0.04] : [l + 0.04, r - 0.04]) {
-    box(p - 0.04, y, -0.24, p + 0.04, spring, -0.127, paint)
+  const l = x - radius, r = x + radius
+  panel(f, l, y, r, spring, -0.22, stained, 9.375)
+  const stile = split ? 0.08 : 0.045
+  sashFrame(f, l, y, r, spring, {
+    stiles: [stile, -0.23, -0.085, paint],
+    rails: [0.075, -0.225, -0.07, paint],
+    at: split ? [y, 6.31, spring - 0.075] : [y, spring - 0.075],
+  })
+  if (split) {
+    f.box(x - 0.05, y, -0.23, x + 0.05, spring, -0.052, paint)
+    sashFrame(f, l, y, r, spring, {
+      rails: [0.055, -0.215, -0.115, 0xa29a8d], at: [4.07, 7.81], inset: stile,
+    })
   }
-  for (const t of [y, spring - 2.22, spring - 0.075]) box(l, t, -0.235, r, t + 0.075, -0.126, paint)
-  // Narrow amber perimeter panes and the diamond lattice between the meeting rails.
-  for (const p of [l + 0.1, r - 0.16]) panel(f, p, y + 0.13, p + 0.06, spring - 0.11, -0.205, 0x9e7444)
-  const n = split ? 6 : 2, m = Math.round((spring - y) / 0.42)
-  for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) {
-    const dx = 2 * radius / n, dy = (spring - y) / m, a = l + i * dx, b = y + j * dy
-    for (const u of [a, a + dx]) for (const v of [b, b + dy]) {
-      face([[u, b + dy / 2, -0.18], [u + 0.013, b + dy / 2, -0.18], [a + dx / 2 + 0.013, v, -0.18], [a + dx / 2, v, -0.18]], 0xbba88c)
+  for (const a of [l + stile, r - stile - 0.09]) panel(f, a, y, a + 0.09, spring, -0.205, 0x805b35)
+  const panes = split ? [[l + stile, x - 0.05], [x + 0.05, r - stile]] : [[l + stile, r - stile]]
+  for (const [a, b] of panes) {
+    const count = split ? 5 : 3
+    for (let i = 1; i < count; i++) {
+      const u = a + (b - a) * i / count
+      panel(f, u - 0.012, y, u + 0.012, spring, -0.188, lead)
+      for (let t = 7.71; t > y + 0.1; t -= 0.3) {
+        f.face([[u, t - 0.06, -0.18], [u + 0.033, t, -0.18], [u, t + 0.06, -0.18], [u - 0.033, t, -0.18]], lead)
+      }
     }
   }
+}
+
+function basement(f, p) {
+  const l = p - 0.68, r = p + 0.68
+  panel(f, l, 0.49, r, 1.75, -0.2, glass, 9.375)
+  panel(f, l, 1.02, r, 1.75, -0.191, 0x806940)
+  sashFrame(f, l, 0.49, r, 1.75, {
+    stiles: [0.095, -0.21, -0.115, paint],
+    rails: [0.072, -0.205, -0.11, paint], at: [0.49, 0.984, 1.678],
+  })
+  f.box(p - 0.074, 0.51, -0.22, p + 0.074, 1.72, -0.1, paint)
+  f.box(l - 0.23, 1.75, -0.01, r + 0.23, 1.98, 0.052, base)
+  bars(f, { x: p, pitch: 0.148, first: -4, count: 9 }, [[0.017, 0.49, 1.75, -0.027, 0.018, iron]])
+  for (const y of [0.48, 0.62, 1.56, 1.72]) f.box(l - 0.01, y, -0.038, r + 0.01, y + 0.04, 0.024, iron)
 }
 
 function portico(f, x) {
@@ -163,12 +196,12 @@ export function draw(m, { ring, fit }) {
   for (const p of fit.axes) {
     const y = p === x ? 3.96 : 3.16
     holes.push([p - 0.65, y, p + 0.65, 9.5])
-    arch(f, p, 8.63, 0.65, 0.82, p === x)
-    light(f, p, y, 0.65, 8.63, true)
+    arch(f, p, p === x)
+    light(f, p, y, 0.65, spring, true)
     for (const s of [-1, 1]) {
       const q = p + 0.81 * s
-      box(q - 0.16, y, -0.04, q + 0.16, 8.63, 0.055, trim)
-      box(q - 0.2, 8.59, -0.05, q + 0.2, 8.66, 0.094, base)
+      box(q - 0.16, y, -0.04, q + 0.16, spring, 0.055, trim)
+      box(q - 0.2, spring - 0.04, -0.05, q + 0.2, spring + 0.03, 0.094, base)
     }
   }
   for (const s of [-1, 1]) {
@@ -189,10 +222,7 @@ export function draw(m, { ring, fit }) {
     box(p - 1, 3.02, -0.14, p + 1, 3.16, 0.18, trim)
     for (const u of [-0.81, 0.81]) box(p + u - 0.105, 2.86, 0, p + u + 0.105, 3.02, 0.13, shadow)
     holes.push([p - 0.68, 0.49, p + 0.68, 1.75])
-    panel(f, p - 0.68, 0.49, p + 0.68, 1.75, -0.2, glass, 9.375)
-    bars(f, { x: p, pitch: 0.148, first: -4, count: 9 }, [[0.017, 0.49, 1.75, -0.09, 0.018, iron]])
-    for (const y of [0.48, 1.12, 1.72]) box(p - 0.69, y, -0.1, p + 0.69, y + 0.046, 0.02, iron)
-    box(p - 0.05, 0.51, -0.22, p + 0.05, 1.72, -0.1, paint)
+    basement(f, p)
   }
   box(11.87, 1.64, 0, 12.51, 2.03, 0.07, 0x89765d)
   wall(f, holes)

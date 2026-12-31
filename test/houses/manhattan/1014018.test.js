@@ -73,3 +73,33 @@ test('243 West 20th: six arched lights, five garage panes, divided entry and cor
   near(hit(4.77, 1.3, -1).d, 0.18)
   near(hit(3.34, 12.8, -1).d, -0.692)
 })
+
+test('243 West 20th: six lower sashes sit forward of the arched upper glass', () => {
+  for (const x of [1.22, 3.67, 6.16]) {
+    for (const bar of [5.63, 9.16]) {
+      const lower = hit(x + 0.2, bar - 0.3, -1), upper = hit(x + 0.2, bar + 0.3, -1)
+      near(lower.kind, 9.375)
+      near(upper.kind, 9.375)
+      near(upper.d - lower.d, 0.063)
+      assert.ok(hit(x + 0.2, bar, -1).d < lower.d)
+      assert.ok(hit(x + 0.5, bar - 0.3, -1).d < lower.d)
+    }
+  }
+})
+
+test('243 West 20th: low arch shoulders, high center and continuous garage stiles', () => {
+  for (const x of [1.35, 5.85]) {
+    near(hit(x, 2.84, -1).kind, 9.375)
+    near(hit(x, 3.04, -1).d, 0.055)
+  }
+  near(hit(3.6, 3.24, -1).d, 0.24)
+  near(hit(3.6, 3.35, -1).d, 0.055)
+  for (let i = 0; i < 6; i++) {
+    const x = 1.25 + i * 0.57
+    for (const y of [1.3, 1.9]) near(hit(x, y, -1).d, 0.124)
+    if (i < 5) {
+      near(hit(x + 0.28, 1.3, -1).d, 0.188)
+      near(hit(x + 0.28, 1.9, -1).d, 0.224)
+    }
+  }
+})

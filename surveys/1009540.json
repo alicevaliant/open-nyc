@@ -69,7 +69,7 @@
         1084
       ],
       "sha256": "c4c67d56516428e1f502e3adc246e1cacb25809c1ddbbb79122cb816a4f90883",
-      "observed": "Oblique from southeast: reddish brown masonry. Tower with four narrow pale-framed louvred lights per visible face; blind arches and battlements; square corner piers, steep dark caps with finials. Narrow slit above three pointed front lights and one side light. Coping and capped buttresses divide the south clerestory; trees hide the entrance and most aisle openings."
+      "observed": "Oblique from southeast: reddish brown masonry. Tower with four narrow pale-framed louvred lights per visible face under one shallow three-lobed hood, with a sloping dark sill. Eight blind arches on each face below battlements. Square corner piers with triangular stone shoulders rising into steep dark caps with finials. Narrow slit above three pointed front lights and one side light; deep shadowed stone returns around the glass. Coping and capped buttresses divide the south clerestory; trees hide the entrance and most aisle openings."
     }
   ],
   "fit": {
@@ -91,7 +91,7 @@
     ],
     "ground": "USGS NY_NewYorkCity EPT. Median of 39 class 2 returns 1–6 m in front of the 6.68 m tower: 9.29 m (5–95% 9.19–9.43 m). Viewer deck −0.68 m. Local x runs up Fifth from the south corner of the tower; d is depth west.",
     "roofCheck": "Soft-L1, 0.1 m scale. Held out squares with (floor(x)+floor(d)) mod 5 = 0. Nave h = roof[0] − roof[1] × |x − roof[2]| + roof[3] × d. For x −2.35 to 9.2, d 8 to 36.5, 551 training / 139 holdout, median absolute error 0.066 m, 137 within 0.5 m. Level fits [height m, train, holdout, median error m, within 0.5 m]: south aisle x −7.6 to −4.1 same depth [10.68,193,52,0.085,51]; north aisle x 10.7–14.3 [10.71,201,49,0.102,47]; tower x 0.7–5.9 d 0.9–6 [27.78,50,15,0.04,15]; wing x 15.6–18.3 d 13–35 [3.69,113,30,0.14,29]. Twelve higher returns at the four corners reach 30.55–33.69 m; finial tips at 34.18 m estimated with the photo. South coping depths informed by high returns on the two lines of buttresses.",
-    "photoCheck": "Least squares projective fit using estimated tower tip and shoulder centers, tower foot, six clerestory and two aisle caps. Projected arch peaks overlaid on the preview; after shifting the front trio 0.12 m left, the south apertures 0.27 m west and high side lights 0.33 m west, 8 fitted points give median / max errors of 2.32 / 4.33 px. Not independent tests. Projection rows multiply [x,d,h,1], divide by final row. Controls [x,d,h,u,v].",
+    "photoCheck": "Least squares projective fit using estimated tower tip and shoulder centers, tower foot, six clerestory and two aisle caps. Projected arch peaks overlaid on the preview; after shifting the front trio 0.12 m left, the south apertures 0.27 m west and high side lights 0.33 m west, 8 fitted points give median / max errors of 2.32 / 4.33 px. Not independent tests. Projection rows multiply [x,d,h,1], divide by final row. Controls [x,d,h,u,v]. The separate belfry hood follows the Fifth Avenue lobes and notches near (673,273), (693,280), (705,281), (716,287) and (736,293) px. The projected lip falls within 4 px of these approximate fitting points.",
     "projection": [
       [
         39.30733,
@@ -171,5 +171,5 @@
       ]
     ]
   },
-  "caveats": "Tree cover hides most of the lower façade: entry shadow, sills and the continuation of aisle lights between measured buttresses are inferred. Stained glass, louvre count, finials and stone joints simplified. No photo basis for detailing north or rear walls. Plan skew and small annex jogs approximated; roof test excludes parapets and edge clutter."
+  "caveats": "Tree cover hides most of the lower façade: entry shadow, sills and the continuation of aisle lights between measured buttresses are inferred. Tower window setbacks, jamb splays and pinnacle shoulders estimated by eye. Stained glass, louvre count, finials and stone joints simplified. No photo basis for detailing north or rear walls. Plan skew and small annex jogs approximated; roof test excludes parapets and edge clutter."
 }

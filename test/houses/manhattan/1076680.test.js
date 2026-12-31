@@ -60,6 +60,21 @@ test('1076680: podium, west setback, mechanical screen and cantilever', () => {
   assert.ok(south(24.5).kind > 9.125)
 })
 
+test('1076680: terrace clerestory and the opening below the sculpture shelf', () => {
+  const west = (x, y) => probe([x, y, 1], [0, 0, -1])
+  close(west(39, 4).z, 0.3) // pier at the left end of the glazing
+  const pane = west(40.5, 4)
+  assert.ok(pane.kind > 9.125)
+  close(pane.z, 0.11)
+  close(west(41.5, 4).z, 0.2)
+  close(west(40.61, 8).z, -11.54) // tower blade visible through the recess
+  close(west(40.61, 10.5).z, -3.88)
+  close(top(40.61, 6), 10.92)
+  close(top(50, 0), 6.87)
+  const side = (depth) => probe([72, 8.25, -depth], [-1, 0, 0])
+  close(side(13.65).x - side(13).x, 0.44) // outboard upright against the glass
+})
+
 test('1076680: fin tips, louver and reading bay corners in the October image', () => {
   const [cx, cd, ch, yaw, pitch, focal, roll] = spec.fit.camera
   const projected = points.map((pt) => {
@@ -71,7 +86,11 @@ test('1076680: fin tips, louver and reading bay corners in the October image', (
     return [400 + f * (u * Math.cos(roll) - v * Math.sin(roll)),
       300 + f * (u * Math.sin(roll) + v * Math.cos(roll))]
   })
-  for (const [x, depth, height, u, v] of spec.fit.controls) {
+  const terrace = [
+    [37.6, 3.88, 10.92, 72, 379], // shelf lip
+    [47.6, -0.27, 6.87, 90, 421], // parapet by the clerestory
+  ]
+  for (const [x, depth, height, u, v] of [...spec.fit.controls, ...terrace]) {
     const i = points.findIndex((pt) => Math.hypot(pt.x - x, pt.z + depth, pt.y - height) < 0.02)
     assert.ok(i >= 0, `missing control near ${u},${v}`)
     assert.ok(Math.hypot(projected[i][0] - u, projected[i][1] - v) < 6, `projection near ${u},${v}`)

@@ -75,6 +75,25 @@ test('1024753: five divided lights and one dark field beneath the four fluted pi
   near(hit(10,15.18,2).d,0.83)
 })
 
+test('1024753: three blind brick fields, keyed corners and paired wreaths', () => {
+  for (const [l,r] of [[2.2,4.44],[5.98,14.87],[16.32,18.44]]) {
+    const x=(l+r)/2
+    const field=hit(x,9,2)
+    near(field.d,-0.085)
+    near(field.kind,0.125)
+    near(hit(x-0.48,7.12,2).d,0.08)
+    for (const edge of [l+0.16,r-0.16]) {
+      near(hit(edge,7.32,2).d,0.135)
+      near(hit(edge,11.75,2).d,0.135)
+      near(hit(edge,11.42,2).d,-0.085)
+    }
+  }
+  for (const x of [3.32,17.38]) {
+    near(hit(x+0.23,12.7,2).d,0.18)
+    for (const d of [-0.46,0.46]) near(hit(x+d,12.7,2).d,0.405)
+  }
+})
+
 test('1024753: eastward-moving ridge, low east recess, higher rear and low tail', () => {
   near(top(9,-12),17.21,0.12)
   near(top(16,-12),17.13,0.12)

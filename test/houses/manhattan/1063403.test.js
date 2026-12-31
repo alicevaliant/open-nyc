@@ -51,3 +51,30 @@ test('710 West 168th Street: projecting canopy, three entrance stacks and stair-
     assert.ok(Math.hypot((a*x+b*y+c)/w-px, (d*x+e*y+f)/w-py) < 6)
   }
 })
+
+test('710 West 168th Street: recessed channels wrap to the return and stepped stone frames the portal', () => {
+  for (const x of [4.16, 6.6, 9.04]) {
+    // The 1.09 m channel includes the frame. Both folds and sashes sit inside it.
+    for (const y of [5.22, 7.23, 30.1]) {
+      near(front(x-0.57, y).depth, -0.23)
+      near(front(x+0.57, y).depth, -0.23)
+      assert.ok(front(x+0.51, y).depth > -0.14)
+    }
+    near(front(x, 6.77).depth, -0.13)
+    near(front(x, 6.886).depth, -0.05)
+  }
+  const side = (d) => hit([15, 5.22, d], [-1, 0, 0])
+  for (const d of [1.72, 4.09, 6.46]) {
+    near(side(d).x, 11.671)
+    near(side(d).kind, 9.375)
+    near(side(d+0.6).x, 11.83)
+  }
+  for (const sign of [-1, 1]) {
+    const portal = (dx, y = 2.1) => front(6.6+sign*dx, y).depth
+    near(portal(0.7), -0.15)
+    near(portal(0.84), -0.26)
+    near(portal(1.32), -0.43)
+    near(portal(1.32, 0.15), -0.5)
+    near(portal(2.44), -0.101)
+  }
+})

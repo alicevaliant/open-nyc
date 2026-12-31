@@ -1,11 +1,12 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
 import { archHead } from '../../kit/arches.js'
+import { traceryBar } from '../../kit/rake.js'
 import { TILE } from '../../geo.js'
 
 const stone = 0xd6c6ae, trim = 0xf2e3c8, shade = 0x98816a, dark = 0x403635, glass = 0x384852
 
-function opening(f, x, bottom, spring, radius, rise) {
+function opening(f, x, bottom, spring, radius, rise, type) {
   panel(f, x-radius, bottom, x+radius, spring, 0.05, glass, 9.375)
   archHead(f, { x, spring, radius, rise, segments: 20 }, ({ fan, band }) => {
     fan(0.05, glass, 9.375)
@@ -13,29 +14,90 @@ function opening(f, x, bottom, spring, radius, rise) {
     band(0.12, 0.18, 0.33, 0.27, trim)
     band(0.33, 0.27, 0.39, 0, shade)
   })
-  for (const i of [-1,0,1]) {
-    const c = x+i*radius/2
-    f.box(c-0.041,bottom,0.05,c+0.041,spring+rise*(i ? 0.85 : 1),0.16,shade)
+  if (type === 'gallery') {
+    // Two heavy uprights bound a triplet; the middle light arches again inside it.
+    const bronze = 0xb6a182
+    for (const sign of [-1, 1]) {
+      const c = x + sign*0.75
+      f.box(c-0.065,bottom,0.05,c+0.065,spring,0.19,bronze)
+      f.box(c-0.115,spring-0.19,0.08,c+0.115,spring+0.05,0.23,trim)
+      for (const offset of [0.25,1.15]) {
+        const a = x + sign*offset
+        panel(f,a-0.035,bottom,a+0.035,spring,0.11,bronze)
+      }
+    }
+    for (const r of [0.25,0.75]) {
+      archHead(f, { x, spring, radius: r, segments: 10 }, ({ band }) => {
+        band(-0.045,0.125,0.045,0.125,bronze)
+      })
+    }
+    // Two diagonals connect the inner arcs; four outer spokes end at a
+    // fine band just inside the reveal.
+    archHead(f, { x, spring, radius: 1.36, rise: 1.45, segments: 14 }, ({ band }) => {
+      band(-0.038,0.11,0.038,0.11,shade)
+    })
+    for (const sign of [-1,1]) {
+      const point = (dx,dy) => [x+sign*dx,spring+dy]
+      traceryBar(f,point(0.17,0.18),point(0.53,0.53),0.075,0.12,bronze)
+      traceryBar(f,point(0.65,0.37),point(1.18,0.72),0.07,0.105,shade)
+      traceryBar(f,point(0.24,0.71),point(0.42,1.38),0.07,0.105,shade)
+      const c = x+sign*1.15
+      panel(f,c-0.4,spring-0.05,c+0.4,spring+0.05,0.14,bronze)
+    }
+    for (const y of [6.78,7.57]) panel(f,x-radius,y-0.04,x+radius,y+0.04,0.14,bronze)
+  } else {
+    for (const i of [-1,0,1]) {
+      const c = x+i*radius/2
+      f.box(c-0.041,bottom,0.05,c+0.041,spring+rise*(i ? 0.85 : 1),0.16,shade)
+    }
+    for (const y of [bottom+2.1,spring-1.14,spring]) f.box(x-radius,y,0.05,x+radius,y+0.09,0.17,shade)
   }
-  for (const y of [bottom+2.1,spring-1.14,spring]) f.box(x-radius,y,0.05,x+radius,y+0.09,0.17,shade)
   for (const c of [x-radius-0.17,x+radius+0.17]) f.box(c-0.16,bottom,0,c+0.16,spring,0.25,trim)
   f.box(x-0.24,spring+rise-0.1,0,x+0.24,spring+rise+0.55,0.42,shade)
 }
 
-// Faceted projecting lights with bowed aprons and hanging supports.
+// Bow stations from centre to wall: half-width, projection and fall of head.
+// Three lights across the nose; the narrower side glass runs back to the jambs.
+const bowPlan = [[0,1.35,0],[0.26,1.33,0.03],[0.52,1.28,0.12],
+  [0.78,1.18,0.33],[1.23,0.76,0.47],[1.46,0.05,0.64]]
+
 function bow({ face, box }, x) {
-  const p = (i,y,d) => [x+1.46*Math.sin(i*0.31),y,0.22+d*Math.cos(i*0.31)]
-  for (let i=-5; i<5; i++) {
-    for (const [b,t,d,color] of [[3.85,4.53,1.19,stone],[4.53,4.7,1.28,trim],
-      [4.7,6.46,1.13,glass],[5.42,5.49,1.15,shade],[6.46,6.65,1.25,trim],[6.65,6.88,1.16,shade]]) {
-      face([p(i,b,d),p(i+1,b,d),p(i+1,t,d),p(i,t,d)],color,color===glass?9.375:0)
-    }
-    face([p(i,6.88,1.16),p(i+1,6.88,1.16),[x,6.88,0.2]],stone)
-    if (i%2) face([p(i,4.7,1.17),p(i+0.21,4.7,1.17),p(i+0.21,6.46,1.17),p(i,6.46,1.17)],trim)
+  function station(i) {
+    const [dx,z,fall] = bowPlan[Math.abs(i)]
+    return (y, lip, head = false) => [x + Math.sign(i)*dx*(1+lip/1.46),
+      head ? y-fall : y, z*(1+lip/1.35)]
   }
-  for (let i=-3;i<=3;i++) {
-    const c=x+i*0.235
-    box(c-0.09,2.83+Math.abs(i)*0.2,0.28,c+0.09,4.14,1.46-i*i*0.04,trim)
+  for (let i=-5; i<5; i++) {
+    const a = station(i), b = station(i+1)
+    function strip(lo, hi, color, light = 1) {
+      face([a(...lo),b(...lo),b(...hi),a(...hi)],color,color===glass?9.375:0,light)
+    }
+    face([a(3.84,0.08),b(3.84,0.08),[x,3.84,0.05]],stone,0,0.65)
+    strip([3.84,0.08],[4.42,0.02],stone)
+    strip([4.42,0.02],[4.54,0.14],stone,0.68)
+    strip([4.54,0.14],[4.69,0.14],trim)
+    strip([4.69,0.14],[4.69,0],stone)
+    strip([4.69,0],[6.32,0,true],glass)
+    for (const y of [5.17,5.65]) strip([y,0.04],[y+0.068,0.04],stone)
+    strip([6.32,0,true],[6.32,0.14,true],shade)
+    strip([6.32,0.14,true],[6.48,0.14,true],trim)
+    strip([6.48,0.14,true],[6.64,0.05,true],stone)
+    strip([6.64,0.05,true],[6.75,0.15,true],stone,0.74)
+    strip([6.75,0.15,true],[6.89,0.15,true],trim)
+    face([a(6.89,0.15,true),b(6.89,0.15,true),[x,6.89,0.05]],stone)
+  }
+  for (const sign of [-1,1]) {
+    const c = x+sign*0.26
+    box(c-0.043,4.69,1.29,c+0.043,6.3,1.41,trim)
+    const cheek = x+sign*0.78
+    box(cheek-0.1,4.48,1.02,cheek+0.1,6.51,1.32,stone)
+    box(cheek-0.15,6.34,1.04,cheek+0.15,6.69,1.46,trim)
+    box(cheek-0.14,4.43,1.04,cheek+0.14,4.75,1.41,trim)
+  }
+  // Taper the hanging ribs towards the centre below the belt course.
+  for (let i=-3; i<=3; i++) {
+    const c = x+i*0.2, z = 1.54-i*i*0.026
+    box(c-0.08,2.83+Math.abs(i)*0.22,0.31,c+0.08,4.03,z,trim)
   }
 }
 
@@ -62,7 +124,7 @@ export function draw(batch,spec) {
   for (const [y,t,z] of [[3.32,3.62,0.54],[3.62,3.87,0.77],[11.66,12,0.46],[12,12.41,0.57],[12.41,12.68,0.84],[15.47,15.8,0.51],[16,16.3,0.64]]) box(0,y,0,w,t,z,trim)
   for(let x=0.24;x<w;x+=0.53) box(x-0.1,12.13,0.53,x+0.1,12.43,0.76,shade)
   for(const x of [3.15,7.65,12.15]) {
-    opening(f,x,3.86,8.35,1.55,1.65)
+    opening(f,x,3.86,8.35,1.55,1.65,'gallery')
     bow(f,x)
     panel(f,x-1.17,0.42,x+1.17,3.28,0.054,dark)
     for(const i of [-1,1]) box(x+i*0.41,0.42,0.06,x+i*0.41+0.09,3.26,0.15,shade)
@@ -82,15 +144,18 @@ export function draw(batch,spec) {
     for(let y=0.2;y<11.64;y+=0.66) box(x-0.36,y,0.25,x+0.36,y+0.57,0.36,stone)
   }
   for(const [x,y,s] of [[15.84,10.2,0.7],[19.68,4.35,1.12],[3.15,6.76,0.38],[7.65,6.76,0.38],[12.15,6.76,0.38]]) {
-    const z=y===6.76 ? 1.36 : 0.52
+    const z=y===6.76 ? 1.53 : 0.52
     const point=(i,r,d)=>[x+r*s*Math.sin(i*Math.PI/10),y+1.21*r*s*Math.cos(i*Math.PI/10),z+d]
     for(let i=0;i<20;i++) {
+      if (y===6.76) {
+        face([point(i,1,-0.26),point(i+1,1,-0.26),point(i+1,1,0),point(i,1,0)],stone,0,0.8)
+      }
       face([point(i,1,0),point(i+1,1,0),point(i+1,0.74,0.15),point(i,0.74,0.15)],i%2?trim:stone)
       face([point(i,0.74,0.15),point(i+1,0.74,0.15),[x,y,z]],shade)
     }
     for(const sign of [-1,1]) box(x+sign*s-0.11,y-0.33*s,0,x+sign*s+0.11,y+0.39*s,z+0.11,trim)
   }
-  opening(f,19.68,0,8.13,2.13,0.72)
+  opening(f,19.68,0,8.13,2.13,0.72,'portal')
   box(17.45,2.86,0.05,21.91,3.12,1.25,dark)
   for(const x of [3.15,7.65,12.15,19.68]) for(const i of [-1,0,1]) {
     const c=x+i*1.12

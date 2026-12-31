@@ -1,5 +1,6 @@
 import earcut from 'earcut'
-import { rowFrame } from '../../row-frame.js'
+import { rectReveal, sashFrame } from '../../kit/sash.js'
+import { brickFace, rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
 import { frontPlan } from '../../kit/plan.js'
 import { trimBands } from '../../kit/trim.js'
@@ -23,6 +24,29 @@ const openings = [
   [4.43, 2.3, 1.14, 4.56, 3.35],
 ]
 
+const doorX = 7.12, spring = 3.8, radius = 0.934, stile = 0.062
+function arch(j, r, z) {
+  return [doorX+r*Math.cos(Math.PI*j/32), spring+r*Math.sin(Math.PI*j/32), z]
+}
+
+// The oblique view shows the brick returns at the left of each sash and
+// a deep soffit above the fanlight. Cut the wall to the same profiles.
+function frontage({ face }, corners) {
+  const holes = []
+  for (const [x, y, w, h] of openings) {
+    const l = x-w/2-stile, r = x+w/2+stile
+    holes.push(corners.length)
+    corners.push([l, y, 0], [r, y, 0], [r, h, 0], [l, h, 0])
+  }
+  holes.push(corners.length)
+  corners.push([doorX-radius, 1.16, 0], [doorX+radius, 1.16, 0])
+  for (let j = 0; j <= 32; j++) corners.push(arch(j, radius, 0))
+  const indices = earcut(corners.flat(), holes, 3)
+  for (let i = 0; i < indices.length; i += 3) {
+    face(indices.slice(i, i+3).map(k => corners[k]), brick, brickFace)
+  }
+}
+
 function shell(f, ring) {
   const { face, length: w } = f
   const points = frontPlan(ring)
@@ -34,7 +58,9 @@ function shell(f, ring) {
   const order = [0, 1, 8, 2, 3, 4, 5, 6, 7]
   for (const [k, i] of order.entries()) {
     const j = order[(k+1)%order.length]
-    face([base(i), base(j), top[j], top[i]], i === 0 ? brick : 0x766964)
+    const wall = [base(i), base(j), top[j], top[i]]
+    if (i === 0) frontage(f, wall)
+    else face(wall, 0x766964)
   }
   for (const path of [[0, 1, 8, 6, 7], [8, 2, 3, 4, 5, 6]]) {
     const indices = earcut(path.flatMap((i) => points[i]))
@@ -47,15 +73,16 @@ function shell(f, ring) {
 function opening(f, [x, y, w, h, mid], i) {
   const { box } = f, l = x-w/2, r = x+w/2
   const tint = [0xafa89f, 0xbbc2c1, 0xb0b6b7, 0x9a9d95, 0xaeb4af, 0x939e9c, 0x968f80, 0x8a8880, 0x726d62, 0xd6c399, 0xdac59b][i]
-  // Shadow around the opening and two unequal layers of sash.
-  panel(f, l-0.052, y-0.02, r+0.052, h+0.04, 0.027, shadow)
-  panel(f, l, y, r, mid, 0.051, tint, i >= 9 ? 0 : 9.25)
-  panel(f, l, mid, r, h, 0.065, tint, i >= 9 ? 0 : 9.25)
-  box(l, mid-0.028, 0.054, r, mid+0.027, 0.096, iron)
-  for (const a of [l-0.044, r]) {
-    box(a, y, 0.016, a+0.044, h, 0.112, 0x605045)
-    panel(f, a, y, a+0.016, h, 0.119, shade)
-  }
+  // Recessed sashes: the lower light sits behind the upper one. Keep the
+  // two cream blinds matte, with the same reveal as the glazed bays.
+  const front = -0.105
+  rectReveal(f, l-stile, y, r+stile, h, { to: front, color: stone, light: [1, 0.76, 0.45, 0.62] })
+  panel(f, l, y, r, mid, -0.192, tint, i >= 9 ? 0 : 9.25)
+  panel(f, l, mid, r, h, -0.156, tint, i >= 9 ? 0 : 9.25)
+  sashFrame(f, l-stile, y, r+stile, h, {
+    stiles: [stile, -0.202, front, 0x56493f],
+    rails: [0.068, -0.199, front, iron], at: [y, mid-0.034, h-0.068], inset: stile,
+  })
   trimBands(f, l, r, [
     [y-0.136, y, 0.121, 0, 0.184, stone],
     [y-0.044, y, 0.137, 0, 0.213, sandstone],
@@ -98,42 +125,42 @@ function column({ box, face }, x, z, r) {
 }
 
 function portal(f) {
-  const { box, face } = f, x = 7.12, y = 3.8
-  panel(f, x-1.03, 1.16, x+1.03, y, 0.064, 0x575349)
-  box(x-0.523, 1.17, 0.068, x+0.523, 3.56, 0.103, iron)
+  const { box, face } = f, x = doorX, y = spring, back = -0.38
+  rectReveal(f, x-radius, 1.16, x+radius, 3.68, { to: back, color: shade, light: [1, 0.68, 0.49, 0.61] })
+  panel(f, x-radius, 1.16, x+radius, y, back, 0x575349)
+  box(x-0.523, 1.17, back, x+0.523, 3.56, back+0.046, iron)
   for (const t of [1.4, 1.92, 2.52, 3.04]) {
     for (const a of [x-0.428, x+0.034]) {
-      box(a, t, 0.102, a+0.394, t+0.396, 0.12, 0x18191b)
-      panel(f, a+0.038, t+0.036, a+0.356, t+0.36, 0.127, 0x302f2e)
+      box(a, t, back+0.045, a+0.394, t+0.396, back+0.063, 0x18191b)
+      panel(f, a+0.038, t+0.036, a+0.356, t+0.36, back+0.07, 0x302f2e)
     }
   }
-  box(x-0.148, 2.35, 0.11, x+0.148, 2.407, 0.148, brass)
-  box(x-0.47, 2.18, 0.106, x-0.406, 2.246, 0.179, brass)
+  box(x-0.148, 2.35, back+0.053, x+0.148, 2.407, back+0.091, brass)
+  box(x-0.47, 2.18, back+0.049, x-0.406, 2.246, back+0.122, brass)
   for (const s of [-1, 1]) {
     const a = x+s*1.044
-    box(a-0.125, 1.16, 0.024, a+0.125, y, 0.268, ivory)
+    box(a-0.125, 1.16, -0.01, a+0.125, y, 0.268, ivory)
     box(a-0.158, 1.16, 0.016, a+0.158, 1.31, 0.335, shade)
     box(a-0.156, y-0.094, 0.014, a+0.156, y+0.043, 0.341, ivory)
-    column(f, x+s*0.61, 0.252, 0.076)
+    column(f, x+s*0.61, -0.104, 0.076)
     column(f, x+s*0.846, 0.336, 0.1)
   }
-  box(x-0.98, 3.64, 0.084, x+0.98, 3.73, 0.431, shade)
-  box(x-1, 3.73, 0.071, x+1, y, 0.46, ivory)
-  const p = (j, r, z) => [x+r*Math.cos(Math.PI*j/32), y+r*Math.sin(Math.PI*j/32), z]
+  box(x-0.98, 3.64, back, x+0.98, 3.73, 0.431, shade)
+  box(x-1, 3.73, back, x+1, y, 0.46, ivory)
   function band(i, r, a, z, c) {
-    face([p(i, r, z), p(i, a, z), p(i+1, a, z), p(i+1, r, z)], c)
+    face([arch(i, r, z), arch(i, a, z), arch(i+1, a, z), arch(i+1, r, z)], c)
   }
   for (let i = 0; i < 32; i++) {
-    face([p(i, 0.934, 0.065), p(i+1, 0.934, 0.065), [x, y, 0.065]], 0x44423e, 9.375)
-    band(i, 0.924, 1.16, 0.281, ivory)
+    face([arch(i, radius, back), arch(i+1, radius, back), [x, y, back]], 0x44423e, 9.375)
+    band(i, radius, 1.16, 0.281, ivory)
     band(i, 1.009, 1.082, 0.297, shade)
     band(i, 0.91, 0.961, 0.328, ivory)
-    for (const r of [0.924, 1.16]) {
-      face([p(i, r, 0), p(i, r, 0.282), p(i+1, r, 0.282), p(i+1, r, 0)], shade)
-    }
-    for (const r of [0.238, 0.566]) band(i, r, r+0.021, 0.122, brass)
+    face([arch(i, radius, back), arch(i, radius, 0.281), arch(i+1, radius, 0.281), arch(i+1, radius, back)], shade, 0, 0.63)
+    face([arch(i, 1.16, 0), arch(i, 1.16, 0.281), arch(i+1, 1.16, 0.281), arch(i+1, 1.16, 0)], shade)
+    for (const r of [0.238, 0.566]) band(i, r, r+0.021, back+0.032, brass)
     if (i && !(i%4)) {
-      face([p(i-0.51, 0.24, 0.129), p(i-0.148, 0.93, 0.129), p(i+0.148, 0.93, 0.129), p(i+0.51, 0.24, 0.129)], shade)
+      const z = back+0.04
+      face([arch(i-0.51, 0.24, z), arch(i-0.148, radius, z), arch(i+0.148, radius, z), arch(i+0.51, 0.24, z)], shade)
     }
   }
   box(x-0.132, 4.69, 0.233, x+0.132, 5.04, 0.43, ivory)
@@ -172,7 +199,6 @@ export function draw(batch, { ring }) {
   const { length: w, box } = f
   panel(f, 0, -1, w, 1.16, 0.012, 0x825044)
   box(0, 1.09, 0.01, w, 1.155, 0.116, sandstone)
-  for (let y = 1.24; y < 15.92; y += 0.086) panel(f, 0, y, w, y+0.009, 0.012, 0xc6816b)
   for (const [i, spec] of openings.entries()) opening(f, spec, i)
   cornice(f)
   portal(f)

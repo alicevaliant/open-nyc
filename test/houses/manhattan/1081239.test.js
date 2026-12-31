@@ -61,3 +61,29 @@ test('East 68th: portal and lancet crowns project onto their recorded arcs', () 
     assert.ok(Math.hypot(q.x/q.z-u, q.y/q.z-v) < 3)
   }
 })
+
+test('Four shared bars, a low division at the sides and a high division in the middle', () => {
+  for (const x of [3.54,5.48,7.43]) {
+    for (const h of [8.87,9.96,11.06,12.14]) {
+      for (const u of [x-0.28,x+0.28]) near(front(u,h).z, -0.14)
+      assert.ok(front(x+0.12,h+0.12).z < -0.17)
+    }
+  }
+  near(front(5.48,13.22).z, -0.14)
+  assert.ok(front(5.48,8.32).z < -0.17)
+  for (const x of [3.54,7.43]) {
+    near(front(x,8.32).z, -0.14)
+    assert.ok(front(x,13.22).z > -0.1)
+  }
+})
+
+test('Stone hoods project beyond their niches; the lantern and belfry crest stand proud', () => {
+  const x = 5.47
+  for (const u of [x-0.522,x+0.522]) {
+    near(front(u,6.56).z, 0.523)
+    assert.ok(front(u,5.5).z > 0.4)
+  }
+  near(front(x,7.88).z, 0.653)
+  near(front(x,4.09).z, 0.313)
+  near(front(14.615,17.095).z, -5.58)
+})

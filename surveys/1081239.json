@@ -139,7 +139,7 @@
         0.74
       ]
     ],
-    "photo": "Control rows [x,height,u,v]: four nominal wall corners at portal threshold and eave set the planar warp; stair height is estimated. Openings from left to right by register [centre, base, half-width, crown, rise] in metres. After overlay, shifted the side lights slightly and lowered the right crown 3 cm. The five back-projected crown positions are within 3 px of the recorded readings, not independent holdouts."
+    "photo": "Control rows [x,height,u,v]: four nominal wall corners at portal threshold and eave set the planar warp; stair height is estimated. Openings from left to right by register [centre, base, half-width, crown, rise] in metres. After overlay, shifted the side lights slightly and lowered the right crown 3 cm. The five back-projected crown positions are within 3 px of the recorded readings, not independent holdouts. On that same plane, horizontal bars read near heights 8.87, 9.96, 11.06 and 12.14 m (photo rows 493, 442, 391 and 342), with a lower bar near 8.32 m on the side lights (row 519) and an upper bar near 13.22 m on the middle light (row 294)."
   },
   "sources": [
     {
@@ -152,7 +152,7 @@
         960
       ],
       "sha256": "c6b0a63c6593db38a093baedec59afcc12bb6e7e9a915c7fdc0a3e83febe8485",
-      "observed": "Front elevation of Saint Catherine of Siena’s Church. Red brick with a pale coping, pierced cross at peak. Three pointed stained-glass lights, wider and taller in the middle. Pale relief panels and a canopied crucifix with smaller figures. Paired stone portals, carved tympana over studded wooden double doors with narrow inset lights and dark hinges. Broad steps with central and side railings. Partly hidden square tower at right with two dark pointed arches, pale belts and inset crest.",
+      "observed": "Front elevation of Saint Catherine of Siena’s Church. Red brick with a pale coping, pierced cross at peak. Three pointed stained-glass lights, wider and taller in the middle. Four dark horizontal bars align across all three lights. Only the side lights have a short lower tier; the broad middle light has an extra tier at the top. The outer relief panels are wider than the inner pair. A triangular canopy rises to a small projecting hood over the crucifix, with two smaller hooded figures at its sides and a dark lantern below. Paired stone portals, winged reliefs above pale tablets in the tympana over studded wooden double doors with narrow inset lights and dark hinges. Broad steps with central and side railings. Partly hidden square tower at right with two dark pointed arches, pale belts, an inset round crest and two smaller openings below.",
       "controls": [
         [
           0,
@@ -203,5 +203,5 @@
       ]
     }
   ],
-  "caveats": "Stair rise, relief profiles, door depth, glazing and colours approximate the single street photograph. Ornament and figures are silhouettes, not copies of tracery or sculpture. Tree and cars obscure the right return and part of the steps. No assignment of lower walls outside the matched footprint. Side walls, tower roof and rear transitions are schematic."
+  "caveats": "Stair rise, relief profiles, door depth, glazing and colours approximate the single street photograph. The lead pattern, crest and figures are schematic, not copies of tracery or sculpture. Projection of the canopy, the plinths and the lantern is inferred; the bar heights ignore the setback of the glass. Tree and cars obscure the right return and part of the steps. No assignment of lower walls outside the matched footprint. Side walls, tower roof and rear transitions are schematic."
 }

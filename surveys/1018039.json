@@ -53,7 +53,7 @@
         960,
         960
       ],
-      "observed": "Broad brown-brick elevation with two stepped shoulders descending to a flat dark cap. Seven tall pale strips, two narrow chevron grilles above light sills, a belt of twelve pale outlined squares with inset centres and soldier courses. Multiple glazed openings below, the largest shadowed by a deep metal canopy to the right of centre."
+      "observed": "Broad brown running-bond brick elevation with two stepped shoulders descending to a flat grey cap. Seven tall pale strips, the middle one wider, with pale streaks on the brick below. Two narrow openings with dark returns, chevrons above and below a horizontal division and light projecting sills. A belt of twelve pale outlined squares with inset centres and soldier courses. Multiple glazed openings below, the largest shadowed by a deep metal canopy to the right of centre."
     }
   ],
   "fit": {
@@ -95,8 +95,8 @@
         21.81
       ]
     ],
-    "projection": "Planar wall control from top corners (204,49), (844,157) and estimated feet (913,925), (151,951). Height 17.91 m over grade from edge returns near 26.8 m on both sides. Laser points at x=3.4 near 23.82 and x=5.5 near 22.50 support the drop to the lower cap. Rectified steps at x=0.95,1.57,2.24,2.88,3.65; mirror the right. Seven vertical strips span heights 8.6–13.65. Centre cap about 14.07 m.",
-    "verification": "On the rectified wall, reprojected packed rib ends within 2.4 px of 14 marked midpoints. The twelve square centres initially differed by up to 3.42 px. Fitting their baseline and spacing reduced this to 2.74 px (same controls, not a holdout). Does not test projection depths.",
+    "projection": "Planar wall control from top corners (204,49), (844,157) and estimated feet (913,925), (151,951). Height 17.91 m over grade from edge returns near 26.8 m on both sides. Laser points at x=3.4 near 23.82 and x=5.5 near 22.50 support the drop to the lower cap. Rectified steps at x=0.95,1.57,2.24,2.88,3.65; mirror the right. Seven vertical strips span heights 8.6–13.65. Rectified at 80 px/m, the middle strip spans about 32 px versus 24–26 px on the others. Centre cap about 14.07 m.",
+    "verification": "On the rectified wall, reprojected packed rib ends within 2.4 px of 14 marked midpoints. The twelve square centres initially differed by up to 3.42 px. Fitting their baseline and spacing reduced this to 2.74 px (same controls, not a holdout). Grille outlines at (309,414)–(336,481) and (756,450)–(782,511): all eight packed corners within 3 px in the same wall plane. Does not test projection depths.",
     "marks": {
       "squareCentres": [
         [
@@ -210,6 +210,7 @@
   },
   "caveats": [
     "2013 street photograph; no claim for current occupants or finishes. Branding, sign faces, awnings, sidewalk objects and hanging equipment excluded. Openings under the canopy and proportions in deep shadow are estimates.",
+    "The grille setback, bar profiles and chevron repeats are estimates. The lighter masonry below the strips follows the photograph, not a diagnosis of weathering.",
     "Datum from two high front edges; the ground corners are partly obstructed. Projecting canopy depth is from the scan, not the wall-plane fit. Roof highs are mixed; only the main runs are suggested. Side and rear openings unknown.",
     "The existing shop layer supplies the left foreground slot (x=0.25–6.19 m), separately from this study. That span has only a plain backing here. The canopy starts to its right."
   ]

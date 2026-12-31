@@ -45,7 +45,7 @@
         500,
         776
       ],
-      "observed": "Red brick between brown fronts. Broad raised steps at left with iron rails, paired square piers and a deep shadowed door marked 241; looped black railing below two tall transomed parlor openings. Three upper stacks with stepped buff surrounds, small feet below the sills and pale glazing bars. Shorter attic lights and a projecting pale cornice with square blocks. Partial dark bars below the right parlor light. Tree crosses the right bays."
+      "observed": "Red brick between brown fronts. Broad raised steps at left with iron rails, paired square piers and a deep shadowed door marked 241. Three narrow tablets across the frieze between the wider ends; the left stair rail curls out at a capped post. Below two tall transomed parlor openings the black railing has a row of small circles at mid-height (about 37 repeats across x 224–432 near y 619). Three upper stacks with stepped buff surrounds, small feet below the sills and pale glazing bars. Shorter attic lights and a projecting pale cornice with square blocks. Partial dark bars below the right parlor light. Tree crosses the right bays."
     }
   ],
   "front": {
@@ -198,5 +198,5 @@
     },
     "validation": "Heights above ground; classes 1 and 17. Continuous two-slope fit to d with soft L1 scale 0.07 m, 0.85 < x < width minus 0.45 and 0.7 < d < 14. Rotate held-out (2 floor(x) + floor(d)) modulo 5: 291 predictions, median absolute error 0.068 m, 284 within half a metre. Front cap near the median 18.25 m of 29 hits above 10 m with 0 < x < width, -0.6 < d < 0.3. Rear medians above 10 m in [xmin,xmax,dmin,dmax]: high [1.5,3.9,18.2,20.8] n=23, low [4.7,8.3,17,18.7] n=14, lip [4.7,8.3,19,20] n=17. Rear levels not cross-validated."
   },
-  "caveats": "Phases may differ between the photograph and laser survey. Estimated grade corners, stoop projection, iron tracery, moldings and sash depths. Partial basement light only. The rear break lines are approximate; mixed returns around 14–17 m back, isolated high points and rooftop objects are not resolved. No elevation claim for rear or shared side walls."
+  "caveats": "Phases may differ between the photograph and laser survey. Estimated grade corners, stoop projection, iron tracery, moldings and sash depths. The right stair return is screened and modeled after the left. Railing count and terminal profiles are approximate. Partial basement light only. The rear break lines are approximate; mixed returns around 14–17 m back, isolated high points and rooftop objects are not resolved. No elevation claim for rear or shared side walls."
 }

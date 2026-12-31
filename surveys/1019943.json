@@ -37,7 +37,7 @@
         750
       ],
       "sha256": "436da69acd65aa0bf453543a1afba75040abd02b2ac7a6daa90a972c00928f7c",
-      "observed": "Polish Institute of Arts and Sciences of America. EXIF capture date; title says 2023 and the upload is dated 1 January 2023. Dark taupe front, paired sash windows under shallow bowed hoods with small brackets; two central tablets, dentils and four larger brackets under the projecting cornice. Right stoop to high double doors with tall narrow lights and transom. Left sash above an iron basket; grilled basement opening and a small relief plaque."
+      "observed": "Polish Institute of Arts and Sciences of America. EXIF capture date; title says 2023 and the upload is dated 1 January 2023. Dark taupe front, paired sash windows under shallow bowed hoods with small brackets; two central tablets, dentils and four larger brackets under the projecting cornice. Right stoop to high double doors with tall narrow lights, pale frames and a shallow arched transom below the much higher hood. Uprights between the stair rails are clearest along the lower right edge; light tread edges stand out against the risers. Left sash above an iron basket; grilled basement opening and a small relief plaque."
     }
   ],
   "fit": {
@@ -367,7 +367,7 @@
         0.31
       ]
     ],
-    "photoCheck": "Estimated wall corners clockwise from top left; 4.896 × 12.98 m plane. Openings [center, width, bottom, spring] from top row down. Reprojecting the 28 controls (opening edges and upper sills) after moving the inferred lower right corner 14 pixels right, median offset 0.99 px, maximum 2.68 px. Same marks as fit, not independent validation or a depth measurement."
+    "photoCheck": "Estimated wall corners clockwise from top left; 4.896 × 12.98 m plane. Openings [center, width, bottom, spring] from top row down. Reprojecting the 28 controls (opening edges and upper sills) after moving the inferred lower right corner 14 pixels right, median offset 0.99 px, maximum 2.68 px. Same marks as fit, not independent validation or a depth measurement. The two door lights span roughly x 294–303 and 320–330, y 391–458 px. Transom ends near (289, 362) and (339, 362), crown about (315, 355), sill y 374 px. Approximate on the same wall plane; glass is recessed."
   },
-  "caveats": "Bottom corners partly hidden. Stair projection and riser count, grille, arch curvature, colors and ornamental profiles are estimates. Omitted the yard fence, lettering and finer carvings. No evidence for openings at the setback, sides or rear; these remain plain. Rear deck extent uncertain under mixed high and low returns."
+  "caveats": "Bottom corners partly hidden. Stair projection and riser count, picket spacing and continuation onto the landing, grille, arch curvature, colors and ornamental profiles are estimates. Omitted the yard fence, lettering and finer carvings. No evidence for openings at the setback, sides or rear; these remain plain. Rear deck extent uncertain under mixed high and low returns."
 }

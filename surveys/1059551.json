@@ -85,7 +85,7 @@
       ],
       "sha256": "70fb120587d8212063e56f73024d5d9ae4f7881c77391e99a45d07de22112320",
       "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
-      "observed": "View across West 125th Street toward the northwest. Three brick archways; red doors and glazed transoms flank the deeper central entry. Recessed arch with a figure above it. Square tower with arched louvers below dark square panels, pale pyramidal roof and cross. Morningside return shows a narrow round-headed light followed by six larger stained windows with horizontal bars, brick piers, stepped roof and a high louvered cap. A cross stands on the back gable above an oculus and three tall arches. Traffic light, people, vehicles and tree screen parts of the steps, base and far end.",
+      "observed": "View across West 125th Street toward the northwest. Three brick archways; red doors and glazed transoms flank the deeper central entry. Above the central doorway a pale standing figure on a low base occupies a dark blue-grey niche. Square tower with arched louvers below dark square panels with a diagonal cross and stepped brick surrounds, pale pyramidal roof and cross. Morningside return shows a narrow round-headed light followed by six larger stained windows with horizontal bars, brick piers, stepped roof and a high louvered cap. Counting from the narrow light, 3, 5 and 7 have dark lower openings crossed by projecting sashes. A circular grille sits under the dark step gable’s rake. A cross stands on the back gable above an oculus and three tall arches. Traffic light, people, vehicles and tree screen parts of the steps, base and far end.",
       "planes": "Fitted the two wings together, the projecting tower separately and the long return separately. Controls from lower left, lower right, upper right, upper left for front and tower. Local rectangles 12.97 × 8.23 and 4 × 17.57 m respectively. The return starts at the upper left, then clockwise: d=0–25.55 with eaves at 8.22 and 8.28 m. Grade and hidden corners estimated.",
       "frontControlsPx": [
         [
@@ -191,8 +191,8 @@
           565
         ]
       ],
-      "check": "Projected packed wall triangles onto each plane. Raised west door head from 6.31 to 6.47 m, reducing the vertical discrepancy from 5.1 px to 0.1 px. Two wing and three tower arch apexes within 5 px. Seven return arch heights and centers fitted through the marks; agreement within 1 px in that rectification is not an independent accuracy test."
+      "check": "Projected packed wall triangles onto each plane. Raised west door head from 6.31 to 6.47 m, reducing the vertical discrepancy from 5.1 px to 0.1 px. Two wing and three tower arch apexes within 5 px. Seven return arch heights and centers fitted through the marks; agreement within 1 px in that rectification is not an independent accuracy test. Lower sash edges read near (530,654), (674,658), (785,661); packed lip centres projected onto the return plane lie at (531,657), (675,657), (783,658). This checks the rhythm and approximate levels, not projection depth."
     }
   ],
-  "caveats": "2013 appearance. Door leaves, panes, figure niche (shown as dark glazing), brick detailing and trim simplified. Stair count, projection and return pier depths inferred; no modeled fence, sculpture, small roof vents or flues. Rear gable and upper lantern approximate; west wall, sheds and apse not seen in this view. Absolute grade variation suppressed."
+  "caveats": "2013 appearance. Door leaves, panes, brick detailing and trim simplified. The niche figure is a faceted mass only; fine detail is unresolved. Niche depth, tower panel relief, sash angles, grille dimensions, stair count, projection and return pier depths inferred. No modeled fence, small roof vents or flues. Rear gable and upper lantern approximate; west wall, sheds and apse not seen in this view. Absolute grade variation suppressed."
 }

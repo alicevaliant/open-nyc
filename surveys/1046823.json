@@ -61,7 +61,7 @@
         500,
         768
       ],
-      "observed": "Looking obliquely at the dark stone gable: pale copings, narrow gable slits, flanking carved piers, deep pointed arch with six long lights in three branching pairs, transoms and stone sill above a smaller recessed wood door and steps. Four pointed side bays with stepped buttresses lead to a transverse gable, with a low side entrance below. A slender openwork spire rises behind the slate roof. Left wall and base partly lost to cropping, tree and people. Red hanging banners obscure the right pier.",
+      "observed": "Looking obliquely at the dark stone gable: pale copings, narrow gable slits, flanking carved piers, deep pointed arch with six long lights in three branching pairs, transoms and stone sill above a smaller recessed wood door and steps. The lower glass band is dark below a strong crossbar near y=496; warmer reflections above it on the left four lights give way to short divided heads and pierced tracery, taller in the middle pair. Above the great arch, two dark slots with pale reveals flank a taller central niche. Four pointed side bays with stepped buttresses lead to a transverse gable, with a low side entrance below. A slender openwork spire rises behind the slate roof. Left wall and base partly lost to cropping, tree and people. Red hanging banners obscure the right pier.",
       "marksPx": [
         [
           21.65,
@@ -187,6 +187,6 @@
   },
   "caveats": [
     "Historic church view, not a survey of current development on this lot. South wing modeled from measured volumes; a divided window cropped at far left is assigned to the high setback by approximate projection. Its full width, other openings and later changes are not established.",
-    "Side glazing, tracery, stone courses, spire lattice, door recess and steps are simplified. Rear and far side inferred from laser profile and footprint; no banners or temporary fixtures. The street grade is flattened."
+    "The two gable slot depths and mullion profiles are inferred. Linked diamonds approximate the lobed tracery; glass tones suggest the contrast in this view, not a measured tint. Side glazing, stone courses, spire lattice, door recess and steps are simplified. Rear and far side inferred from laser profile and footprint; no banners or temporary fixtures. The street grade is flattened."
   ]
 }

@@ -53,7 +53,7 @@
         749
       ],
       "sha256": "013a78cec757dd65b53cd068e316fd18c6ca9e7e851fd246d3a625a6221a4a87",
-      "observed": "Red brick wall with three upper rows of three sashes, decreasing in height. Cream shades on the two lower windows. Dark meeting rails, projecting sills and paneled lintels with raised center blocks. At right: high white round-headed doorcase, flanking columns, fanlight, keystone, recessed dark door and raised iron-railed stoop. A dark bracketed cornice and two small roof pipes against the white sky.",
+      "observed": "Red brick wall with three upper rows of three sashes, decreasing in height. Cream shades on the two lower windows. Dark returns show at the left jambs and under the heads, especially above the center shade and the upper right sash. Dark meeting rails, projecting sills and paneled lintels with raised center blocks. At right: high white round-headed doorcase, flanking columns, a broad shaded soffit in front of the fanlight, keystone, recessed dark door and raised iron-railed stoop. A dark bracketed cornice and two small roof pipes against the white sky.",
       "anchors": [
         [
           0,
@@ -532,6 +532,6 @@
   },
   "caveats": [
     "A parked vehicle hides grade and the lower stair. Riser count, projection and rail spacing are estimates. The sign by the right jamb and wires are omitted. No current use inferred.",
-    "Small, oblique preview. Approximate trim depths, arch bars, column profiles, brick courses, pipe positions and cornice spacing. Rear and party walls remain plain. Isolated high returns near the roof edges were not interpreted as measured structures."
+    "Small, oblique preview. The sash and fanlight setbacks are estimates from the visible returns, not dimensions from the wall projection. Approximate trim depths, arch bars, column profiles, brick courses, pipe positions and cornice spacing. Rear and party walls remain plain. Isolated high returns near the roof edges were not interpreted as measured structures."
   ]
 }

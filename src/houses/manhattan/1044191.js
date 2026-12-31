@@ -1,5 +1,7 @@
 import { rowFrame } from '../../row-frame.js'
+import { bars } from '../../kit/bars.js'
 import { panel } from '../../kit/panel.js'
+import { rectReveal } from '../../kit/sash.js'
 
 const stone = 0xd4cbbd, shade = 0xa29a91, joint = 0x857b70
 const plinth = 0x684d48, bronze = 0x75483b, gold = 0xcaa45b, dark = 0x382b2b
@@ -12,13 +14,16 @@ function limestone(f, l, r, h) {
   f.box(l, h - 0.075, -0.03, r, h + 0.01, 0.044, shade)
   // Subtle changes between the slabs read better from across the
   // intersection than subpixel lines laid over the whole wall.
-  const n = Math.max(1, Math.round((r - l) / 1.3))
+  const n = Math.max(1, Math.round((r - l) / 1.15))
+  const course = (h - 0.9 - 0.93) / 11
   const colors = [stone, 0xd9d0c1, 0xd6cebe, 0xcfc6b8, 0xd2cbbf]
   for (let i = 0; i < n; i++) {
     const a = l + (r - l) * i / n, b = l + (r - l) * (i + 1) / n
+    panel(f, a, h - 0.9, b, h, 0, i % 2 ? 0xe7dfce : 0xe5dcca)
     for (let j = 0; j < 11; j++) {
-      const y = 0.93 + (h - 0.93) * j / 11
-      panel(f, a, y, b, y + (h - 0.93) / 11, 0, colors[(i * 3 + j * j + i * j) % 5])
+      const y = 0.93 + course * j
+      const light = j === 10 ? 0.91 : j === 9 ? 0.96 : 1
+      panel(f, a, y, b, y + course, 0, colors[(i * 3 + j * j + i * j) % 5], 0, light)
     }
   }
 }
@@ -75,11 +80,34 @@ function street(f, { parapet, portals, canopy }) {
   board(f, 1.21, 0.4)
 }
 
+// Two light arrises flank a dark groove. The continuous horizontal rails
+// close the ends of the section above and below each aperture.
+function screenRib(f, x, y, half, h) {
+  const edge = 0.36, crease = 0.255
+  const profile = [
+    [-half, -0.09], [-half, edge], [-0.05, edge], [0, crease],
+    [0.05, edge], [half, edge], [half, -0.09],
+  ]
+  for (let i = 0; i < profile.length - 1; i++) {
+    const [a, z] = profile[i], [b, d] = profile[i + 1]
+    f.face([[x + a, y, z], [x + b, y, d], [x + b, h, d], [x + a, h, z]],
+      0xada598, 0, [0.63, 1, 0.72, 0.62, 1, 0.57][i])
+  }
+}
+
 function avenue(f, { parapet, annex, screen, depth }) {
   const { length, box } = f
   const span = length - depth
-  limestone(f, span, length, parapet)
-  for (const x of [span + 2.58, length - 2.82]) box(x - 0.024, 0.93, 0, x + 0.024, parapet, 0.03, joint)
+  // Two deep joints separate the central field from its narrow returns.
+  let start = span
+  for (const x of [span + 2.58, length - 2.82]) {
+    limestone(f, start, x - 0.033, parapet)
+    start = x + 0.033
+    rectReveal(f, x - 0.033, 0.93, start, parapet, { to: -0.046, color: shade })
+    panel(f, x - 0.033, 0.93, start, parapet, -0.046, joint)
+    panel(f, x - 0.033, -0.5, start, 0.93, 0, plinth)
+  }
+  limestone(f, start, length, parapet)
   const lamp = span + 7.73
   box(lamp - 0.048, parapet - 0.06, -0.1, lamp + 0.048, parapet + 0.14, 0.48, joint)
   box(lamp - 0.31, parapet + 0.08, 0.4, lamp + 0.31, parapet + 0.18, 0.83, frame)
@@ -101,33 +129,36 @@ function avenue(f, { parapet, annex, screen, depth }) {
   const [x0, pitch, top, step] = screen
   box(0, 3.58, -0.8, span, 14.46, -0.09, 0x564f4b)
   // Alternate tall window ranks with lower, wider, half-pitch voids.
-  // Keep the screen clear of the backing to read at a grazing angle.
-  const rib = (l, y, r, h) => box(l, y, -0.055, r, h, 0.263, 0x999085)
+  const right = x0 + pitch * 12.5 + 0.135
+  const concrete = 0xada598
   for (let row = 0; row < 5; row++) {
     const y = top - step * row
     for (let i = 0; i < 13; i++) {
       const x = x0 + pitch * i
       panel(f, x - 0.41, y - 0.56, x + 0.41, y + 0.56, -0.073, glass, 9.375)
       box(x - 0.023, y - 0.56, -0.082, x + 0.023, y + 0.56, -0.061, frame)
-      rib(x + 0.412, y - 0.55, x + pitch - 0.412, y + 0.55)
+      screenRib(f, x + pitch / 2, y - 0.55, 0.135, y + 0.55)
     }
-    rib(0, y - 0.55, x0 - 0.412, y + 0.55)
+    box(0, y - 0.55, -0.09, x0 - pitch / 2 + 0.135, y + 0.55, 0.36, concrete)
   }
   for (let row = 0; row <= 5; row++) {
     const y = top + (0.5 - row) * step
     for (let i = 0; i < 13; i++) {
       const x = x0 + pitch * i
-      rib(x - 0.166, y - 0.221, x + 0.166, y + 0.221)
+      screenRib(f, x, y - 0.221, 0.166, y + 0.221)
       if (i < 12) panel(f, x + 0.166, y - 0.221, x + pitch - 0.166, y + 0.221, -0.075, 0x373338)
     }
     for (const a of [-1, 1]) {
       const l = y + a * 0.221, r = y + a * (step / 2 - 0.55)
-      rib(0, Math.min(l, r), x0 + pitch * 12 + pitch - 0.412, Math.max(l, r))
+      box(0, Math.min(l, r), -0.09, right, Math.max(l, r), 0.36, concrete)
     }
   }
-  const right = x0 + pitch * 12 + pitch - 0.412
-  box(0, 3.58, -0.11, right, top - 5 * step + 0.55, 0.29, shade)
-  box(0, top + step - 0.55, -0.11, right, 14.46, 0.29, shade)
+  // Broad heads stop below the clerestory; much narrower feet hang
+  // between the tall openings over the dark ground-floor band.
+  const crown = top + step - 0.55, foot = top - 5 * step + 0.55
+  box(0, crown, -0.1, right, 14.46, 0, shade)
+  bars(f, { x: x0, count: 13, pitch }, [[0.43, crown, 13.94, -0.025, 0.36, concrete]])
+  bars(f, { x: x0, first: 0.5, count: 13, pitch }, [[0.135, 3.68, foot, -0.09, 0.36, concrete]])
   box(right, 3.58, -0.12, span, 14.46, 0.021, shade)
   box(0, 14.46, -0.8, span, annex, -0.51, frame)
   panel(f, 0, 14.46, span, annex, -0.49, 0x88939b, 9.375)

@@ -71,6 +71,30 @@ test('Second Avenue: thirteen axes, five staggered ranks and continuous high gla
   assert.equal(fromAvenue(5.6, 15.1).kind, 9.375)
 })
 
+test('Second Avenue: split ribs terminate in broad heads and staggered narrow feet', () => {
+  const { ring, sources: [photo], fit } = spec
+  const facade = rotatedPoints(position, [ring[5], ring[0]])
+  const hit = meshProbe(facade, index, detail)
+  const depth = (u, y) => hit([u, y, 2], [0, 0, -1]).z
+  const [first, pitch, top] = fit.screen
+  for (let i = 0; i < 13; i++) {
+    const axis = first + i * pitch, rib = axis + pitch / 2
+    near(depth(axis, 13.78), 0.36)
+    near(depth(rib, 13.78), 0)
+    near(depth(rib, 3.8), 0.36)
+    near(depth(axis, 3.8), -0.09)
+    near(depth(rib - 0.08, top), 0.36)
+    near(depth(rib, top), 0.255)
+    near(depth(rib + 0.08, top), 0.36)
+  }
+  const start = 14.592, check = projection(photo.avenuePx, fit.depth, fit.parapet)
+  for (const [i, x] of [2.58, fit.depth - 2.82].entries()) {
+    check(x, fit.parapet, ...photo.seamsPx[i])
+    near(depth(start + x, 6), -0.046)
+    near(depth(start + x + 0.1, 6), 0)
+  }
+})
+
 test('lower west roof behind a continuous parapet and notched upper return', () => {
   near(top(6, 0.31).y, 12.37)
   near(top(25, 0.31).y, 12.37)

@@ -44,6 +44,29 @@ test('West 49th has paired door banks below the braced gallery and two right win
   }
 })
 
+test('Recessed sashes behind the arcade carry two box units, not four', () => {
+  // Start behind the ironwork. None of the ashlar courses may cross a reveal.
+  for (const x of [2.31, 4.95, 14.61, 17.12]) {
+    const pane = hit(x, 9.37, -1)
+    assert.equal(pane.kind, 9.375)
+    near(pane.d, 0.21)
+    near(hit(x, 9.17, -1).d, x === 2.31 || x === 14.61 ? -0.302 : 0.21)
+  }
+  for (const x of [22.97, 26.41]) {
+    near(hit(x, 10.73).d, 0.21)
+    near(hit(x, 10.31).d, -0.302)
+    const jamb = depthHit(points, index, detail, [x, 10.73, 0.1], [1, 0, 0])
+    near(jamb.distance, 0.42)
+  }
+})
+
+test('The first open rail oval has a clear centre and the left arch returns to the wall', () => {
+  near(hit(2.4, 5.39).d, 0)
+  near(hit(2.68, 5.39).d, -1.79)
+  const crown = depthHit(points, index, detail, [-1, 9.67, -0.89], [1, 0, 0])
+  near(crown.distance, 1.02)
+})
+
 test('The sloping hall roof runs into the taller street-right enclosure', () => {
   near(top(16, 15.307), 15.794)
   near(top(16, 9.82), 15.099, 0.01)

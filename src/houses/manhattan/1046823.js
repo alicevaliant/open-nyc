@@ -1,4 +1,6 @@
 import { rowFrame } from '../../row-frame.js'
+import { lancetHalf } from '../../kit/lancet.js'
+import { traceryBar } from '../../kit/rake.js'
 import { panel } from '../../kit/panel.js'
 
 const rubble = 0x77645d, trim = 0xc8b69f, dark = 0x41383a, sill = 0xa49081
@@ -29,13 +31,14 @@ function arch(f, x, y, spring, rise, width, back, depth, color, wall, lights) {
       f.face([curve(i,...a),curve(i+1,...a),curve(i+1,...b),curve(i,...b)], colors[k])
     }
   }
-  panel(f,x-half,y,x+half,spring,back,color,lights ? 9.375 : 0)
   for (const side of [-1,1]) {
     for (let k = 0; k < bands.length-1; k++) {
       const p = (j,Y) => [x+side*(half+bands[j][0]),Y,bands[j][1]]
       f.face([p(k,y),p(k+1,y),p(k+1,spring),p(k,spring)], colors[k])
     }
   }
+  if (lights === 6) return greatWindow(f, x, y, width, spring, back)
+  panel(f,x-half,y,x+half,spring,back,color,lights ? 9.375 : 0)
   if (!lights) {
     const face = back+.04
     panel(f,x-.035,y,x+.035,spring,face,iron)
@@ -60,6 +63,75 @@ function arch(f, x, y, spring, rise, width, back, depth, color, wall, lights) {
     }
   }
   for (const t of [y+2.12,spring-4.48,spring-3.2]) panel(f,x-half,t,x+half,t+.08,back+.18,iron)
+}
+
+// The Park window has a dark foot, a broad transom, then six lights.
+// The central pair carries an extra tier above the little pointed heads.
+function greatWindow(f, x, y, width, spring, back) {
+  const l = x-width/2, r = x+width/2, w = width/6
+  panel(f,l,y,r,9.4,back,0x2b283e,9.375)
+  panel(f,l,9.4,x+w,spring,back,0x8c695b,9.375)
+  panel(f,x+w,9.4,r,spring,back,0x675968,9.375)
+  f.box(l,9.3,back,r,9.49,back+.19,sill)
+  for (const h of [11,12.6]) panel(f,l,h,r,h+.075,back+.04,iron)
+  for (const side of [-1,1]) {
+    const u = x+side*w
+    f.box(u-.08,y,back,u+.08,18.2,back+.25,trim)
+  }
+  for (const j of [-1,0,1]) {
+    const center = x+2*j*w, head = j ? 15.48 : 15.8
+    f.box(center-.06,y,back,center+.06,head+.13,back+.2,sill)
+    for (const side of [-1,1]) {
+      const u = center+side*w/2
+      f.box(u-.045,14.4,back,u+.045,head+.29,back+.14,iron)
+      for (const h of [14.14,head]) {
+        for (const s of [-1,1]) {
+          lancetHalf(f,{x:u,spring:h,side:s,radius:w/2-.08,rise:.27,segments:3},section => {
+            section.band(0,back,0,back+.17,dark)
+            section.course(0,.095,back+.17,sill)
+            section.band(.095,back+.17,.095,back,dark)
+          })
+        }
+      }
+    }
+    // Reduce the lobed, pierced stems to linked diamonds in relief.
+    for (let k=0; k<(j ? 2 : 3); k++) {
+      const h = head+.09+.68*k
+      for (const side of [-1,1]) {
+        const shoulder = [center+side*.31,h+.34]
+        for (const t of [h,h+.68]) {
+          traceryBar(f,[center,t],shoulder,.125,back+.24,sill,{back,shade:dark})
+        }
+      }
+    }
+  }
+}
+
+function gable(f, x) {
+  // The left reveal is visible in both narrow slots, not a central mullion.
+  const foot = 20.58, lintel = 23.11
+  const edge = h => 5.8*(26.4-h)/(26.4-19.49)
+  f.face([[x-5.8,19.49,0],[x+5.8,19.49,0],[x+edge(foot),foot,0],[x-edge(foot),foot,0]],rubble)
+  f.face([[x-edge(lintel),lintel,0],[x+edge(lintel),lintel,0],[x,26.4,0]],rubble)
+  panel(f,x-.58,foot,x+.58,lintel,0,rubble)
+  for (const sign of [-1,1]) {
+    const u = x+sign*.85, p = x+sign*1.12
+    f.face([[p,foot,0],[x+sign*edge(foot),foot,0],[x+sign*edge(lintel),lintel,0],[p,lintel,0]],rubble)
+    panel(f,u-.27,foot,u+.27,lintel,-.28,0x262334)
+    for (const s of [-1,1]) {
+      const v = u+s*.27
+      f.face([[v,foot,-.28],[v,foot,.09],[v,lintel,.09],[v,lintel,-.28]],sill)
+      panel(f,v,foot,v+s*.13,lintel,.09,trim)
+    }
+    for (const [h,w] of [[21.04,.41],[22.4,.34]]) {
+      panel(f,p+sign*.13,h,p+sign*w,h+.27,.04,sill)
+    }
+    f.box(x+sign*.37-.085,20.25,.01,x+sign*.37+.085,25.5,.22,trim)
+  }
+  panel(f,x-.285,20.69,x+.285,23.15,.03,sill)
+  panel(f,x-.285,23.15,x+.285,25.42,.03,dark)
+  f.box(x-.52,23.16,.01,x+.52,23.38,.31,sill)
+  for (const [h,w] of [[20.43,4.85],[lintel,2.45]]) f.box(x-w,h,-.28,x+w,h+.15,.1,trim)
 }
 
 function front(f) {
@@ -92,13 +164,8 @@ function front(f) {
     f.box(v-.23,1,-.03,v+.23,6.98,.24,trim)
     for (const t of [1.16,3.49,6.1,6.78]) f.box(v-.32,t,.2,v+.32,t+.12,.33,sill)
     f.face([[edge,19.49,.035],[edge,19.14,.035],[x,26.05,.035],[x,26.4,.035]],trim)
-    panel(f,x+sign*1.01-.22,20.63,x+sign*1.01+.22,22.99,.04,dark)
-    f.box(x+sign*1.01-.06,20.55,.02,x+sign*1.01+.06,23.13,.14,sill)
-    f.box(x+sign*.37-.085,20.25,.01,x+sign*.37+.085,25.5,.22,trim)
   }
-  f.face([[x-5.8,19.49,0],[x+5.8,19.49,0],[x,26.4,0]],rubble)
-  panel(f,x-.27,20.69,x+.27,25.42,.03,sill)
-  for (const [y,w] of [[20.43,4.85],[23.11,2.45]]) f.box(x-w,y,-.02,x+w,y+.15,.1,trim)
+  gable(f,x)
   arch(f,x,1.08,3.57,2.22,3.48,-1.07,1.31,door,6.87,0)
   arch(f,x,7.28,15.79,2.6,4.62,-1.11,1.37,pane,19.49,6)
   f.box(x-2.44,6.87,-1.14,x+2.44,7.28,.2,sill)

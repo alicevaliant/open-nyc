@@ -78,3 +78,26 @@ test('Emunath Israel: brass foot plates, threshold and lower barred openings', (
   near(hit(7.355, 1.2, -1).d, 0.257)
   for (const x of [2.229, 13.243]) near(hit(x, 1.281, -1).d, 0.033)
 })
+
+test('Emunath Israel: undercut hood lips return to six tapered spring stops', () => {
+  for (const [x, r, spring] of [[2.1, 0.616, 9.624], [7.355, 1.32, 11.16], [13.175, 0.616, 9.624]]) {
+    near(hit(x, spring + r + 0.236, -1).d, -0.14)
+    for (const side of [-1, 1]) {
+      const stop = x + side * (r + 0.14)
+      near(hit(stop, spring - 0.035, -1).d, -0.157)
+      near(hit(stop, spring - 0.17, -1).d, -0.095)
+      near(hit(stop + side * 0.08, spring - 0.17, -1).d, 0)
+    }
+  }
+})
+
+test('Emunath Israel: raised supporters and hooked tails leave the plaque exposed in between', () => {
+  for (const side of [-1, 1]) {
+    const depth = (u, h) => hit(7.355 + side * u, h, -1).d
+    near(depth(0.63, 3.79), -0.203)
+    near(depth(0.75, 3.53), -0.179)
+    near(depth(0.52, 3.31), -0.062)
+    near(depth(1.06, 3.64), -0.147)
+    near(depth(0.94, 3.55), -0.062)
+  }
+})

@@ -1,5 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { meshProbe, outwardPoints, packHouse } from '../../../support/house-mesh.js'
 import { Batch } from '../../../src/tiles.js'
 import { TILE } from '../../../src/geo.js'
 import { draw } from '../../../src/houses/manhattan/1003301.js'
@@ -44,4 +45,24 @@ test('Market Street: arch, shaded lower lights, stoop and stepped roof', () => {
     const panes = glass.filter(([, h]) => h > a && h < b)
     assert.equal(panes.length, 3 * 8)
   }
+})
+
+test('Market Street: cut reveals behind the brick and doorcase', () => {
+  const { position, index, detail } = packHouse(draw, spec)
+  const probe = meshProbe(outwardPoints(position, spec.ring), index, detail)
+  const depth = (x, y) => probe([x, y, 1], [0, 0, -1]).z
+  const wall = depth(3.2, 3)
+  assert.ok(Math.abs(wall) < 0.001)
+  // Look through each opening on both sides of its recorded meeting rail.
+  for (const [x, mid] of spec.sources[0].checks.slice(-11)) {
+    const lower = depth(x, mid-0.3), upper = depth(x, mid+0.3), rail = depth(x, mid)
+    assert.ok(lower < upper && upper < rail && rail < wall, `sash at ${x}, ${mid}`)
+  }
+  assert.ok(depth(4.43, 4.7) > wall) // projecting lintel
+  assert.ok(depth(7.12, 2.6) < -0.25) // recessed door leaf
+  const fan = probe([7.17, 4.12, 1], [0, 0, -1])
+  assert.ok(fan.z < -0.25 && fan.kind > 9.125)
+  // From inside the arch, looking up must hit the curved soffit.
+  const soffit = probe([7.12, 4.1, -0.18], [0, 1, 0])
+  assert.ok(Math.abs(soffit.y - 4.734) < 0.01)
 })

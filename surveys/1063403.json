@@ -92,7 +92,7 @@
         659
       ],
       "sha256": "54cc49cadc0fec7b2954b3a14335e4719d7db39b512bd94f9484388e0fc5695d",
-      "observed": "Oblique view. A shorter mottled buff entrance wing has three vertical recesses of eight sash levels above a dark suspended canopy. Pale portal jambs and narrow sidelights; ribbed brown spandrels; several protruding air conditioners. Three stacks continue on the return, over a patterned band wrapping the corner. A taller receding elevation carries long pale verticals; paired lights on the far projecting wing. A low dark window band, tree canopy and signals occupy the lower right.",
+      "observed": "Oblique view. A shorter mottled buff entrance wing has three vertical recesses of eight sash levels above a dark suspended canopy. Broad stepped pale jambs on low plinths flank the dark doorway. Narrow sidelights, with a projecting unit at the head of the right light. Shadowed vertical edges continue past the window heads across the ribbed brown spandrels. Several air conditioners project above. Three stacks continue on the return, over a patterned band wrapping the corner. A taller receding elevation carries long pale verticals; paired lights on the far projecting wing. A low dark window band, tree canopy and signals occupy the lower right.",
       "reading": "Approximate planar projection of the entrance wall, estimated from parapet, base band, canopy and opening controls. [x in metres along frontage, height, observed pixel x, y]. Outer and central stack centers read at the first, fourth and eighth levels. Right-hand return and shaft are off this plane.",
       "marks": [
         [
@@ -154,7 +154,7 @@
   ],
   "identity": "The Commons description names the Neurological Institute at 710 West 168th Street and Fort Washington Avenue. NYC footprint BIN 1063403, BBL 1021390085 has the same address and institutional name. The camera tag gives a view from the northeast (in local metres, about 34 right and 20 out from the left corner of the Fort Washington end). The projecting short wing, suspended canopy returns and tall spine match that end of the single stepped map ring.",
   "fit": {
-    "front": "Fort Washington Avenue end, 13.31 m on plan. Laser returns above 20 m in first 7.8 m of depth span x 1.46–11.94, narrower than the base. Upper face fitted x 1.45–11.60. Three stack centers x 4.16, 6.60, 9.04; 3.52 m repeated spacing vertically. Depth positive into lot.",
+    "front": "Fort Washington Avenue end, 13.31 m on plan. Laser returns above 20 m in first 7.8 m of depth span x 1.46–11.94, narrower than the base. Upper face fitted x 1.45–11.60. Three stack centers x 4.16, 6.60, 9.04; 3.52 m repeated spacing vertically. At image y 515 the middle channel edges near x 133 and 147 map to about 1.0 m apart. At y 594 the door edges near x 127 and 152 map to about 1.6 m apart. Depth positive into lot.",
     "projection": [
       12.1674436,
       3.426739,
@@ -170,6 +170,6 @@
   },
   "caveats": [
     "The city record lists 1948; the Commons caption dates the initial building to 1928 and an addition to 1948. The photograph shows 2014, not necessarily the current entrance.",
-    "Partial entrance elevation, not a complete hospital reconstruction. Sash and panel patterns simplified, dark doorway partly obscured, return spacing and tall-wall repeats inferred from foreshortened strips. Trees, traffic hardware and signs not copied. Roof edges, irregular rear wings and small steps simplified; grade variation flattened."
+    "Partial entrance elevation, not a complete hospital reconstruction. Brick pier and stone step projections inferred; seven shallow folds suggest the finer spandrel ridges. Sash and panel patterns simplified, dark doorway partly obscured, return spacing and tall-wall repeats inferred from foreshortened strips. Trees, traffic hardware and signs not copied. Roof edges, irregular rear wings and small steps simplified; grade variation flattened."
   ]
 }

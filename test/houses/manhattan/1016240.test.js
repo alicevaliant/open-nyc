@@ -50,3 +50,20 @@ test('153 Fifth: tall recessed center lights, iron rails, balcony and modillion 
   close(front(7.6, 9.97).depth, -0.63)
   close(front(12, 22.69).depth, -1.08)
 })
+
+test('153 Fifth: projected center balustrade, paired inner brackets and iron beam profiles', () => {
+  for (const x of [8.3, 9.5, 10.7]) {
+    close(front(x, 11.02).depth, -0.58)
+    close(front(x - 0.35, 11.02).depth, -0.37)
+    close(front(x + 0.35, 11.02).depth, -0.37)
+  }
+  for (const x of [8.87, 10.13]) close(front(x, 10.25).depth, -0.56)
+  close(front(9.5, 10.55).depth, -0.69)
+  close(front(5.83, 10.55).depth, -0.4)
+  for (const x of [5.83, 9.5, 13.17]) {
+    close(front(x, 14.17).depth, -0.19)
+    close(front(x, 14.31).depth, -0.235)
+    close(front(x - 0.61, 14.86).depth, -0.285)
+    close(front(x + 0.61, 16.76).depth, -0.143)
+  }
+})

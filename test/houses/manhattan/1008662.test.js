@@ -56,6 +56,19 @@ test('61 Washington Square South: canopy rises behind fascia, bowed terrace and 
   assert.ok(front(14.5, 11.22).z > front(9, 11.22).z + 0.73)
 })
 
+test('61 Washington Square South: twin canopy lips, paired pulls and glazed side landing', () => {
+  near(front(12, 2.83).z, 0.09)
+  near(front(12, 3.06).z, -0.07)
+  near(front(12, 3.26).z, 0.12)
+  assert.equal(front(12, 5.7).kind, 9.375)
+  for (const x of [8.245 - 0.15, 8.245 + 0.15]) near(front(x, 1.24).z, -1.44)
+  near(front(22.9, 0.08).z, -0.1)
+  near(front(22.9, 0.28).z, -0.45)
+  near(front(22.9, 0.4).z, -3.05)
+  assert.equal(front(22.9, 2).kind, 9.375)
+  near(front(14.12, 10.31).z, -4.56)
+})
+
 test('61 Washington Square South: low podium, tower steps and rear descent', () => {
   near(top(3, 4).y, 6.34)
   near(top(14, 8).y, 36.72)

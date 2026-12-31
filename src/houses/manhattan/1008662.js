@@ -1,6 +1,9 @@
 import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { cappedSteps } from '../../kit/entrances.js'
+import { trimBands } from '../../kit/trim.js'
+import { sashFrame } from '../../kit/sash.js'
 
 const stone = 0xc4ae93, edge = 0xddc6a6, joint = 0x947f69, shade = 0x675c53
 const alloy = 0x999d9b, steel = 0x474c50, glass = 0x587493, ice = 0x95b5c7
@@ -78,6 +81,8 @@ function balcony(f) {
         color === ice ? 9.375 : 0)
     }
     const [x, , z] = point(i, y)
+    // The exposed underside has short ribs returning from the curved rim.
+    if (i) f.box(x - 0.064, y - 0.54, -7.6, x + 0.064, y - 0.24, z - 0.12, steel)
     f.box(x - 0.021, y - 0.21, z - 0.021, x + 0.021, y + 1.41, z + 0.021, alloy)
   }
 }
@@ -89,27 +94,61 @@ function entrance(f) {
     panel(f, l, 0, r, 3.21, -1.62, 0x233842, 9.375)
     f.box(l, 0, -1.65, l + 0.071, 3.21, -1.53, steel)
     f.box(l, 0.24, -1.64, r, 0.323, -1.55, alloy)
-    f.box(r - 0.17, 0.86, -1.62, r - 0.128, 1.43, -1.44, alloy)
+    const pull = i % 2 ? l + 0.15 : r - 0.15
+    f.box(pull - 0.025, 1.07, -1.62, pull + 0.025, 1.44, -1.44, alloy)
+    f.box(l + 0.12, 1.04, -1.53, r - 0.12, 1.1, -1.43, alloy)
   }
   for (const x of [7.12, 20.62]) {
     f.box(x - 0.08, 0, -1.65, x + 0.08, 3.1, -0.18, edge)
   }
-  f.box(6.9, 3.07, -1.65, 20.82, 3.28, 0.08, steel)
-  f.box(6.87, 3.22, -1.65, 20.86, 3.32, 0.12, edge)
+  // Two bright lips with a deep shadow between them over the paired doors.
+  trimBands(f, 6.9, 20.82, [
+    [2.81, 3.28, 0, -1.65, -0.07, steel],
+    [2.76, 2.9, 0.02, -1.68, 0.09, edge],
+    [3.2, 3.32, 0.04, -1.65, 0.12, edge],
+  ])
   const point = (x, i, dy) => {
     const a = Math.PI * i / 20
     return [x, 3.32 + 3.03 * Math.sin(a) + dy, -1.6 - 5.86 * (1 - Math.cos(a))]
   }
   for (let i = 0; i < 10; i++) {
-    function strip(l, r, offset, color) {
-      f.face([point(l, i, offset), point(r, i, offset), point(r, i + 1, offset), point(l, i + 1, offset)], color)
+    function strip(l, r, offset, color, kind = 0) {
+      f.face([point(l, i, offset), point(r, i, offset), point(r, i + 1, offset), point(l, i + 1, offset)], color, kind)
     }
-    strip(7.12, 20.62, 0, i % 2 ? 0x376369 : 0x417078)
+    strip(7.12, 20.62, 0, i % 2 ? 0x214141 : 0x29504f, 9.375)
     for (let j = 0; j <= 9; j++) {
       const x = 7.12 + 1.5 * j
       for (const offset of [-0.056, 0.04]) strip(x - 0.036, x + 0.036, offset, steel)
     }
   }
+}
+
+function sideEntry(f, y) {
+  const l = 21.58, r = 24.37, h = 4.82, z = -3.17
+  f.box(l, h, z, r, y - 0.02, 0, stone)
+  for (const x of [l, r]) f.face([[x, 0, -0.48], [x, 0, z], [x, h, z], [x, h, -0.48]], shade)
+
+  // A broad dressed surround stands just proud of the podium panels.
+  for (const x of [l - 0.94, r]) {
+    f.box(x, -0.18, -0.48, x + 0.94, h, 0.085, stone)
+    panel(f, x, 0, x + 0.94, 0.32, 0.096, shade)
+    for (let i = 1; i < 5; i++) {
+      const sill = 0.32 + 0.9 * i
+      panel(f, x, sill, x + 0.94, sill + 0.025, 0.096, joint)
+    }
+  }
+  f.box(l, h - 0.12, -0.48, r, h, 0.085, joint)
+
+  // Both dark risers sit inside the recess, clear of the pavement.
+  f.box(l, -0.18, z, r, 0.36, -0.45, steel)
+  cappedSteps(f, {
+    start: -0.45, height: 0.36, risers: 2, run: 0.35, bottom: -0.18, thickness: 0.05, nosing: 0.02,
+    body: [l, r, steel], tread: [l, r, 0x55595b],
+  })
+  panel(f, l, 0.36, r, h, z, 0x29383a, 9.375)
+  sashFrame(f, l, 0.36, r, h, {
+    stiles: [0.14, z, z + 0.22, steel], rails: [0.09, z, z + 0.12, alloy], at: [0.36, h - 0.09], inset: 0.14,
+  })
 }
 
 export function draw(batch, { ring, fit }) {
@@ -136,9 +175,7 @@ export function draw(batch, { ring, fit }) {
     for (let h = 1.12; h < y; h += 1.12) panel(f, l, h, r, h + 0.024, 0.022, joint)
     for (let x = l + 1.94; x < r; x += 1.94) panel(f, x, 0.32, x + 0.023, y, 0.023, joint)
   }
-  f.box(21.58, 4.82, -3.17, 24.37, y - 0.02, 0, stone)
-  for (const x of [21.58, 24.37]) f.face([[x, -0.5, 0], [x, -0.5, -3.17], [x, 4.82, -3.17], [x, 4.82, 0]], shade)
-  panel(f, 21.58, -0.5, 24.37, 4.82, -3.17, 0x30363a)
+  sideEntry(f, y)
   for (const [l, r] of [[0, 7.12], [20.62, w]]) {
     f.box(l, y - 0.36, -0.18, r, y, 0.13, joint)
     panel(f, l, y, r, y + 1.12, -0.14, ice, 9.375)

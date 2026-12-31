@@ -127,7 +127,7 @@
         960,
         730
       ],
-      "observed": "Four classroom ribbons split into four horizontal panes; isolated narrow bay by corner, blue-gray blind centers on Pearl, narrower full-height light beyond. Red brick under a silvery banded top, triangular braces around the roof and raised metal-clad block on Pearl. Ochre THE PECK SLIP SCHOOL canopy over dark doors; relief panel left of lobby. Cars and container conceal parts of base.",
+      "observed": "Four classroom ribbons split into four horizontal panes; isolated narrow bay by corner, blue-gray blind centers on Pearl, narrower full-height light beyond. On Peck Slip the lowest ribbon starts with two dark lights under pale heads, then a cluster of longer pale panels and a broad dark run. Pearl has two narrow lights at each end of the wide blind field, three pale breaks in the stair strip and three hooded lights below the windows. Red brick under a silvery banded top, triangular braces around the roof and raised metal-clad block on Pearl. Ochre THE PECK SLIP SCHOOL canopy over dark doors; relief panel left of lobby. Cars and container conceal parts of base.",
       "peckQuadPx": [
         [
           410,
@@ -284,6 +284,6 @@
   ],
   "caveats": [
     "Deck measured; tower and open bracing heights from photo only. The scan does not confirm these superstructures or the city record’s seven floors. Lower rear well limits uncertain.",
-    "Simplified relief, blind pattern, doors, mullion count and covered far-right base. Far and rear elevations plain; camera may see street trees or vehicles."
+    "On the rectified Peck Slip wall, the first ten divisions span about 12 m. The 47-light run extrapolates that spacing. Pale areas may include reflections; shade drops, mullion depth and partially hidden Pearl grilles are estimates. Simplified relief, doors and covered far-right base. Far and rear elevations plain; camera may see street trees or vehicles."
   ]
 }

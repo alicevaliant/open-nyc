@@ -28,6 +28,18 @@ test('Peck Slip: four ribbon tiers, recessed entry, braced frame, Pearl tower an
     }
     return false
   }
+  // At the first two lights the pale head stops at one quarter; the next
+  // pair is covered three quarters. A dark run follows the near cluster.
+  const pitch = (Math.hypot(b[0] - a[0], b[1] - a[1])*unit - 0.8 - 4.55) / 47
+  const seam = i => 4.55 + pitch*i
+  assert.ok(vertex(seam(0), 5.225, -0.184, 9.375))
+  assert.ok(vertex(seam(2), 4.055, -0.184, 9.375))
+  assert.ok(vertex(seam(15), 5.81, -0.21, 9.375))
+  assert.ok(!vertex(seam(15), 5.81, -0.184, 9.375))
+  for (const x of [seam(1) - 0.055, seam(1) + 0.055]) {
+    assert.ok(vertex(x, 3.47, -0.21, 0))
+    assert.ok(vertex(x, 3.47, -0.045, 0))
+  }
   close(at(14, -4), 17.47)
   close(at(46.5, -18), 7.83)
   close(at(3, -12), 24.66)

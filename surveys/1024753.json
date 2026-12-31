@@ -53,7 +53,7 @@
         500,
         750
       ],
-      "observed": "West 47th Street looking obliquely west. Pale brick and stone with incised base courses, inset bank of doors between paired dark display cases and a flat, deep silver canopy. Five divided vertical lights visible and a sixth field behind a street pole. Outer panels framed by four fluted pilasters with spreading capitals. Circular ornaments, frieze, heavy projecting cornice, paired short balustrades on the parapet. Narrow darker brick return on the east."
+      "observed": "West 47th Street looking obliquely west. Pale brick and stone with incised base courses, inset bank of doors between paired dark display cases and a flat, deep silver canopy. Five divided vertical lights visible and a sixth field behind a street pole. Outer panels framed by four fluted pilasters with spreading capitals. Fine coursing in tall blind panels with stepped corners, a broad central field between two narrow ones. Wreath-like rings on rectangular tablets above the narrow fields. Frieze, heavy projecting cornice, paired short balustrades on the parapet. Narrow darker brick return on the east."
     }
   ],
   "fit": {
@@ -192,7 +192,7 @@
         210
       ]
     ],
-    "projection": "West 47th Street plane 20.05 × 16.32 m. A first transform put the parapet too low at the partly occluded west edge. Corrected top left to (91,291); remaining corners clockwise (399,87), (442,670), (65,640). Upper fields at x=3.45,7.02,9.42,11.69,13.98,17.44 m. Checks [x,y,preview u,v] at the five visible heads and east pilaster foot: discrepancies under 1.9 and 3.6 px respectively; these are alignment checks on the same image.",
+    "projection": "West 47th Street plane 20.05 × 16.32 m. A first transform put the parapet too low at the partly occluded west edge. Corrected top left to (91,291); remaining corners clockwise (399,87), (442,670), (65,640). Upper fields at x=3.45,7.02,9.42,11.69,13.98,17.44 m. Checks [x,y,preview u,v] at the five visible heads and east pilaster foot: discrepancies under 1.9 and 3.6 px respectively; these are alignment checks on the same image. The same plane places the west and east wreath centers near (120,342) and (341,227), with the east field’s outer corners near (367,237) and (375,390).",
     "checks": [
       [
         3.45,
@@ -234,7 +234,7 @@
     "meshCheck": "All 3,229 class 1 or 17 returns within outline intersect the packed mesh vertically. Median absolute error 1.14 m, 1,282 within 0.5 m. Of 1,095 above 30 m, 1,024 lie in the first metre east of the west wall, consistent with overlap of the tall neighbor. On the two sampled auditorium strips the packed roof falls within 0.5 m at 175/175 and 211/220 points. These comparisons are not holdouts."
   },
   "caveats": [
-    "No lettering, branding, projecting sign or posters. The sign in the photograph obscures much of the central panel and part of the upper frieze. The repetition across these gaps, trim profiles and entrance depth are inferred. Pole obscures the easternmost field, treated as a closed inset.",
+    "No lettering, branding, projecting sign or posters. The sign in the photograph obscures much of the central panel and part of the upper frieze. The repetition across these gaps, shallow recess of the coursed fields, wreath sections, trim profiles and entrance depth are inferred. Pole obscures the easternmost field, treated as a closed inset.",
     "Rear and side openings not surveyed. Sparse high returns and the intersection with the adjacent tall wall limit the rear roof interpretation. A parked vehicle masks the foot of the central doors in the street view."
   ]
 }

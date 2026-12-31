@@ -1,12 +1,14 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { rectReveal, sashFrame } from '../../kit/sash.js'
+import { traceryBar } from '../../kit/rake.js'
+import { roundel } from '../../kit/roundels.js'
 
 const stone = 0xb7a99c, trim = 0xd5c7b3, shadow = 0x675d58, metal = 0xc0a47f
 const bronze = 0x59412d, brass = 0xbf9457, lamp = 0xffcf79, glass = 0x333338
 
 function strap(f, x, y, r, h, z, t, color) {
-  const k = t / (2 * Math.hypot(x - r, h - y)), a = (h - y) * k, b = (x - r) * k
-  f.face([[x + a, y + b, z], [r + a, h + b, z], [r - a, h - b, z], [x - a, y - b, z]], color)
+  traceryBar(f, [x, y], [r, h], t, z, color)
 }
 
 function trellis(f, x) {
@@ -34,12 +36,32 @@ function arch(f, l, r) {
       strap(f, a, 9.77, b, 10.03, 1.89, 0.025, metal)
       strap(f, a, 10.03, b, 9.77, 1.886, 0.025, metal)
     }
-    // Repeated open loops in the shallow balcony rail.
-    for (let j = 0; j < 20; j++) {
-      const loop = k => [a + (b - a) * (0.5 + 0.398 * Math.sin(k * Math.PI / 5)),
-        5.35 + 0.57 * Math.cos(k * Math.PI / 10)]
-      strap(f, ...loop(j), ...loop(j + 1), 1.792, 0.018, metal)
+  }
+}
+
+// The first clear span has a loop at either end and a central oval with radiating stays.
+function rail(f, l, r) {
+  const mid = (l + r) / 2
+  roundel(f, { x: mid, y: 5.39, segments: 20, scaleX: 0.52 }, ring => {
+    ring.band(0.521, 1.79, 0.57, 1.79, metal)
+  })
+  for (const sign of [-1, 1]) {
+    const edge = sign < 0 ? l : r
+    const loop = i => {
+      const angle = i * Math.PI / 10
+      return [edge - sign * 0.32 + 0.168 * Math.sin(2 * angle), 5.39 + 0.46 * Math.cos(angle)]
     }
+    for (let j = 0; j < 20; j++) traceryBar(f, loop(j), loop(j + 1), 0.031, 1.79, metal)
+    for (const [i, y] of [[0, 5.95], [10, 4.82]]) {
+      const [x, tip] = loop(i)
+      strap(f, x, tip, x, y, 1.79, 0.031, metal)
+    }
+    for (const offset of [0.07, 0.57]) {
+      const x = edge - sign * offset
+      strap(f, x, 4.82, x, 5.95, 1.8, 0.035, metal)
+    }
+    const corner = edge - sign * 0.57
+    for (const y of [5.15, 5.61]) strap(f, corner, 5.95, mid + sign * 0.26, y, 1.79, 0.033, metal)
   }
 }
 
@@ -52,7 +74,20 @@ function arcade(f) {
   f.box(0, 10.21, 0, 17.93, 10.3, 2.02, trim)
   const xs = [0.77, 4.03, 7.36, 10.72, 13.91, 17.11]
   for (const x of [0.17, ...xs, 17.74]) trellis(f, x)
-  for (let j = 1; j < xs.length; j++) arch(f, xs[j - 1] + 0.15, xs[j] - 0.15)
+  f.box(0, 4.79, 1.754, 17.93, 4.85, 1.83, metal)
+  for (let j = 1; j < xs.length; j++) {
+    const l = xs[j - 1] + 0.15, r = xs[j] - 0.15
+    arch(f, l, r)
+    rail(f, l, r)
+  }
+  // Turn the truss back to the wall between the paired end posts and the stonework.
+  for (const end of [0, 17.93]) {
+    const inward = end === 0 ? 1 : -1
+    const side = { face: (points, color) => f.face(points.map(([z, y, x]) => [end + inward * (1.93 - x), y, z]), color) }
+    arch(side, 0, 1.78)
+    const x = end === 0 ? 0 : end - 0.12
+    f.box(x, 9.76, 0, x + 0.12, 9.8, 1.77, metal)
+  }
 }
 
 function entrance(f, l, r, count) {
@@ -91,33 +126,68 @@ function canopy(f) {
   }
 }
 
-function opening(f, x, y, width, h, vent = false) {
-  const a = x - width / 2, b = x + width / 2
-  panel(f, a, y, b, h, 0.037, shadow)
-  panel(f, a + 0.069, y + 0.058, b - 0.069, h - 0.11, 0.053, glass, 9.375)
-  panel(f, a + 0.04, (y + h) / 2, b - 0.04, (y + h) / 2 + 0.057, 0.067, bronze)
-  f.box(a - 0.03, y - 0.072, 0, b + 0.03, y, 0.143, trim)
+function opening(f, a, y, b, h, vent = 0) {
+  rectReveal(f, a, y, b, h, { to: -0.21, color: shadow, light: [1, 0.91, 0.65, 0.8] })
+  panel(f, a, y, b, h, -0.21, glass, 9.375)
+  sashFrame(f, a, y, b, h, {
+    stiles: [0.056, -0.18, bronze], rails: [0.058, -0.18, bronze],
+    inset: 0.056, at: [y, (y + h) / 2, h - 0.058],
+  })
+  f.box(a - 0.03, y - 0.072, 0, b + 0.03, y, 0.106, trim)
   if (vent) {
-    f.box(a + 0.074, y, 0, b - 0.074, y + 0.4, 0.29, trim)
-    for (let i = 0; i < 6; i++) panel(f, a + 0.11, y + 0.043 + 0.054 * i, b - 0.11, y + 0.08 + 0.054 * i, 0.296, shadow)
+    const x = (a + b) / 2, left = x - vent / 2, right = x + vent / 2
+    f.box(left, y, -0.18, right, y + 0.4, 0.29, trim)
+    panel(f, left + 0.052, y + 0.048, right - 0.052, y + 0.35, 0.302, shadow)
+    for (const side of [left - 0.01, right + 0.01]) {
+      f.face([[side, y + 0.06, 0.04], [side, y + 0.06, 0.19],
+        [side, y + 0.34, 0.19], [side, y + 0.34, 0.04]], glass)
+    }
   }
+}
+
+function wall(f) {
+  const w = f.length, end = 17.93, sheltered = 0x8c7b6e
+  function stonework(l, y, r, h, color = stone) {
+    panel(f, l, y, r, h, 0, color)
+    for (let j = Math.max(1, Math.ceil(y / 0.39)); j <= 36 && j * 0.39 + 0.024 <= h; j++) {
+      panel(f, l, j * 0.39, r, j * 0.39 + 0.024, 0.012, color === stone ? 0xaa9c8f : 0x806f63)
+    }
+  }
+  // Cut each course and the wall itself at the jambs. Last field: visible box width.
+  function row(l, y, r, h, bays, color) {
+    for (const [x, width, vent] of bays) {
+      const a = x - width / 2, b = x + width / 2
+      stonework(l, y, a, h, color)
+      opening(f, a, y, b, h, vent)
+      l = b
+    }
+    stonework(l, y, r, h, color)
+  }
+  stonework(0, -0.72, w, 4.08)
+  stonework(0, 4.08, end, 4.64)
+  stonework(0, 4.64, end, 5.54, sheltered)
+  row(0, 5.54, end, 7.44, [[2.5, 0.87], [4.2, 0.87], [7.62, 3.16],
+    [11.89, 0.87], [14.6, 0.87], [16.74, 1.32]], sheltered)
+  stonework(0, 7.44, end, 8.94, sheltered)
+  row(0, 8.94, end, 9.99, [[2.31, 0.91, 0.47], [4.95, 0.91], [14.61, 0.91, 0.47], [17.12, 0.91]], sheltered)
+  stonework(0, 9.99, end, 10.1, sheltered)
+  stonework(0, 10.1, end, 14.61)
+
+  const wing = [[22.97, 0.84, 0.56], [26.41, 0.84, 0.56]]
+  row(end, 4.08, w, 5.7, wing)
+  stonework(end, 5.7, w, 7.07)
+  row(end, 7.07, w, 8.48, wing)
+  stonework(end, 8.48, w, 10.09)
+  row(end, 10.09, w, 11.54, wing)
+  stonework(end, 11.54, w, 14.61)
 }
 
 function street(f) {
   const w = f.length
-  panel(f, 0, -0.72, w, 14.61, 0, stone)
-  for (let j = 1; j <= 36; j++) panel(f, 0, j * 0.39, w, j * 0.39 + 0.024, 0.012, 0xaa9c8f)
+  wall(f)
   panel(f, 0, 0, w, 0.514, 0.026, shadow)
   for (const [y, h, z, color] of [[13.7, 13.84, 0.16, shadow], [13.84, 14.34, 0.12, stone],
     [14.34, 14.55, 0.36, shadow], [14.55, 14.7, 0.58, trim]]) f.box(0, y, -0.25, w, h, z, color)
-  for (const x of [22.97, 26.41]) {
-    opening(f, x, 4.08, 0.84, 5.7, true)
-    opening(f, x, 7.07, 0.84, 8.48, true)
-    opening(f, x, 10.09, 0.84, 11.54, true)
-  }
-  for (const x of [2.31, 4.95, 14.61, 17.12]) opening(f, x, 8.94, 0.91, 9.99, true)
-  for (const x of [2.5, 4.2, 11.89, 14.6, 16.92]) opening(f, x, 5.54, 0.87, 7.44)
-  opening(f, 7.47, 5.54, 2.89, 7.47)
   entrance(f, 2.06, 5.07, 4)
   entrance(f, 5.98, 10.67, 6)
   for (const x of [1.06, 5.52, 11.25, 13.34, 15.66, 18.51, 25.12]) {

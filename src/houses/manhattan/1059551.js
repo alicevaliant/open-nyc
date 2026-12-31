@@ -1,6 +1,8 @@
 import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
 import { TILE } from '../../geo.js'
+import { roundel } from '../../kit/roundels.js'
+import { rakeBands } from '../../kit/rake.js'
 
 // St. Joseph of the Holy Family, Harlem. Depth in the roof sections is inward.
 const masonry = 0xb8755d, stone = 0xe2c9b5, shade = 0x865143, slate = 0x736866
@@ -54,6 +56,24 @@ function shell(f, { ring, fit }) {
     const d = crossing + s * 4.25
     plane([left(crossing), right(crossing), right(d), left(d)], cross, s < 0 ? 1.05 : 0.84)
   }
+  // The dark step above the nave has its own circular grille under a projecting rake.
+  const rimFrame = { face: (ps, ...args) => f.face(ps.map(([x, y, z]) => [x, y, z - cut]), ...args) }
+  for (const p of [l, r]) {
+    rakeBands(rimFrame, [p[0], gable(p[0])], [axis, high],
+      [[-0.2, 0, 0.16, iron, slate]], { back: 0 })
+  }
+  const vent = high - 1.21
+  roundel(rimFrame, { x: axis, y: vent, segments: 20 }, ({ disc, band }) => {
+    disc(0.53, 0.02, 0x28252a)
+    band(0.53, 0.02, 0.53, 0.18, iron)
+    band(0.53, 0.18, 0.62, 0.18, slate)
+    band(0.62, 0.18, 0.62, 0, iron)
+  })
+  for (let i = -2; i <= 2; i++) {
+    const dy = i * 0.17, y = vent + dy, w = Math.sqrt(0.49 ** 2 - dy ** 2)
+    rimFrame.face([[axis - w, y, 0.11], [axis + w, y, 0.11],
+      [axis + w, y + 0.07, 0.04], [axis - w, y + 0.07, 0.04]], slate)
+  }
   const roof = (x, d) => high - Math.hypot(slope * (x - axis), 1.2412 * (d - fan))
   const back = along(H, I, 28.45), inner = left(28.45)
   const corner = [left(38.08)[0], 38.08]
@@ -100,18 +120,20 @@ function panel(f, outline, holes, color = masonry) {
 function arch(f, x, y, w, top, type = 'light') {
   const { box, face } = f
   const entry = type === 'door' || type === 'gate', bell = type === 'bell'
+  const niche = type === 'niche', open = type === 'open'
   const spring = top - w, back = entry ? -0.48 : -0.19
   function arc(r, i) {
     const a = Math.PI * i / 14
     return [x - r * Math.cos(a), spring + r * Math.sin(a)]
   }
   const cut = [[x - w, y], ...Array.from({ length: 15 }, (_, i) => arc(w, i)), [x + w, y]]
-  const fill = entry ? 0x4b2b22 : bell ? iron : blue
+  const fill = entry ? 0x4b2b22 : bell ? iron : niche ? 0x374451 : blue
+  const kind = bell || niche ? 0 : 9.375
   for (let i = 0; i < cut.length; i++) {
     const a = cut[i], b = cut[(i + 1) % cut.length]
-    face([[...a, 0], [...b, 0], [...b, back], [...a, back]], shade, 0, 0.78)
+    face([[...a, 0], [...b, 0], [...b, back], [...a, back]], bell ? stone : shade, 0, 0.78)
     if (i === 0 || i > 14) continue
-    face([[...a, back], [...b, back], [x, spring, back]], fill, bell ? 0 : 9.375)
+    face([[...a, back], [...b, back], [x, spring, back]], fill, kind)
     const before = arc(w + 0.14, i - 1), after = arc(w + 0.14, i)
     face([[...a, 0.07], [...b, 0.07], [...after, 0.07], [...before, 0.07]], trim)
     face([[...a, 0], [...b, 0], [...b, 0.07], [...a, 0.07]], shade)
@@ -119,9 +141,12 @@ function arch(f, x, y, w, top, type = 'light') {
   }
   const bar = (a, b, c, d, tint, z = back + 0.025, kind = 0) =>
     face([[a, b, z], [c, b, z], [c, d, z], [a, d, z]], tint, kind)
-  bar(x - w, y, x + w, spring, fill, back, bell || entry ? 0 : 9.375)
+  const sillLight = y + (spring - y) / (type === 'nave' || open ? 4 : 3)
+  if (!niche) bar(x - w, open ? sillLight : y, x + w, spring, fill, back, entry ? 0 : kind)
   box(x - w - 0.09, y - 0.105, -0.21, x + w + 0.09, y, 0.125, stone)
-  if (bell) {
+  if (niche) {
+    shrine(f, x, y, w, spring, back, fill)
+  } else if (bell) {
     for (let h = y + 0.04; h < top - 0.06; h += 0.16) {
       const r = Math.sqrt(w * w - Math.max(0, h - spring) ** 2)
       bar(x - r, h, x + r, h + 0.075, 0xbba997)
@@ -146,17 +171,53 @@ function arch(f, x, y, w, top, type = 'light') {
       box(x - w, spring - 0.085, back, x + w, spring, back + 0.11, iron)
     }
   } else {
-    const step = (spring - y) / 3
+    const step = (spring - sillLight) / 2
     for (let i = 1; i <= 3; i++) {
-      const h = y + i * step
+      const h = sillLight + (i - 1) * step
       bar(x - w, h - 0.065, x + w, h, iron)
     }
-    bar(x - 0.026, y, x + 0.026, top - 0.045, iron)
+    bar(x - 0.026, open ? sillLight : y, x + 0.026, top - 0.045, iron)
     const m = spring - step / 2, q = 0.48 * w
     face([[x, m + q, -0.13], [x + q, m, -0.13], [x, m - q, -0.13], [x - q, m, -0.13]], 0x493e48)
-    bar(x - w, y, x + w, y + step - 0.07, 0x596e69, back + 0.014, 9.375)
+    if (open) {
+      // A dark opening either side of a nearly horizontal projecting sash.
+      const h = (sillLight + y) / 2
+      bar(x - w, y, x + w, sillLight, 0x262124, back)
+      face([[x - w, h + 0.06, back], [x + w, h + 0.06, back],
+        [x + w, h, 0.27], [x - w, h, 0.27]], 0x77867d)
+      box(x - w, h - 0.055, 0.2, x + w, h + 0.02, 0.28, iron)
+    } else {
+      bar(x - w, y, x + w, sillLight - 0.07, 0x596e69, back + 0.014, 9.375)
+    }
   }
   return cut
+}
+
+// The blue-grey recess is blind, not a continuation of the nave glazing.
+function shrine({ face, box }, x, y, w, spring, back, fill) {
+  const bed = -0.61
+  const rim = [[x - w, y], [x + w, y], [x + w, spring], [x - w, spring]]
+  face(rim.map(p => [...p, bed]), fill)
+  for (const [i, a] of rim.entries()) {
+    const b = rim[(i + 1) % 4]
+    face([[...a, bed], [...b, bed], [...b, back], [...a, back]], fill, 0, i === 2 ? 0.64 : 0.88)
+  }
+  box(x - 0.49, y, bed, x + 0.49, y + 0.19, -0.03, stone)
+  // Resolve only the pale standing silhouette, with a flared lower edge.
+  const sections = [[0.19, 0.38], [0.94, 0.23], [1.47, 0.32], [1.60, 0.12],
+    [1.84, 0.16], [1.99, 0.07]]
+  const ring = (h, r) => [[-r, -0.43], [-0.52 * r, -0.13], [0.25 * r, -0.07],
+    [r, -0.24], [0.84 * r, -0.5]].map(([u, z]) => [x + u, y + h, z])
+  let base = ring(...sections[0])
+  for (const section of sections.slice(1)) {
+    const top = ring(...section)
+    for (let i = 0; i < base.length; i++) {
+      const j = (i + 1) % base.length
+      face([base[i], base[j], top[j], top[i]], 0xded7c7, 0, [0.75, 1, 0.9, 0.69, 0.6][i])
+    }
+    base = top
+  }
+  for (let i = 1; i < base.length - 1; i++) face([base[0], base[i], base[i + 1]], stone)
 }
 
 function roofCap(f, x, z, r, y, top) {
@@ -207,10 +268,18 @@ function entrance(f) {
     }
     const cuts = [arch(tf, 2, 11.27, 0.57, 14.23, 'bell')]
     if (i === 0) {
-      cuts.push(arch(tf, 2, 0.71, 1.01, 4.24, 'gate'), arch(tf, 2, 5.7, 0.85, 8.84))
+      cuts.push(arch(tf, 2, 0.71, 1.01, 4.24, 'gate'), arch(tf, 2, 5.7, 0.85, 8.84, 'niche'))
+    }
+    const hatch = [[1.41, 15.14], [2.59, 15.14], [2.59, 16.21], [1.41, 16.21]]
+    cuts.push(hatch)
+    for (const [j, a] of hatch.entries()) {
+      const b = hatch[(j + 1) % 4]
+      tf.face([[...a, 0], [...b, 0], [...b, -0.15], [...a, -0.15]], shade)
+      tf.face([[...a, -0.15], [...b, -0.15], [2, 15.68, -0.23]], 0x332f32, 0, j % 2 ? 0.85 : 1.1)
     }
     panel(tf, [[0, -1.2], [4, -1.2], [4, 17.56], [0, 17.56]], cuts)
-    tf.box(1.41, 15.14, 0.015, 2.59, 16.21, 0.044, iron)
+    tf.box(0.87, 16.36, -0.02, 3.13, 16.55, 0.115, masonry)
+    for (const m of [0.53, 3.47]) tf.box(m - 0.12, 10.84, -0.02, m + 0.12, 16.61, 0.062, masonry)
     for (const m of [0.2, 3.8]) tf.box(m - 0.19, -0.15, -0.02, m + 0.19, 17.23, 0.096, trim)
     for (const y of [9.41, 16.62]) tf.box(0.43, y, -0.025, 3.57, y + 0.13, 0.11, shade)
   }
@@ -235,9 +304,9 @@ function entrance(f) {
 // Morningside Avenue: one narrow light at the corner precedes six wider bays.
 function avenue(f) {
   const { face, box } = f
-  const cuts = [[0.84, 0.39, 5.74], [3.59, 0.79, 6.21], [7.29, 0.83, 6.18],
-    [11.39, 0.82, 6.23], [15.2, 0.81, 6.16], [19.41, 0.81, 6.17], [23.18, 0.76, 6.01]]
-    .map(([x, w, y]) => arch(f, x, 2.1 - 0.012 * x, w, y))
+  const cuts = [[0.84, 0.39, 5.74], [3.59, 0.79, 6.21], [7.29, 0.83, 6.18, 'open'],
+    [11.39, 0.82, 6.23], [15.2, 0.81, 6.16, 'open'], [19.41, 0.81, 6.17], [23.18, 0.76, 6.01, 'open']]
+    .map(([x, w, y, type = 'nave']) => arch(f, x, 2.1 - 0.012 * x, w, y, type))
   panel(f, [[0, -1.2], [25.55, -1.2], [25.55, 8.33], [0, 8.25]], cuts)
   for (const x of [1.73, 5.42, 9.35, 13.29, 17.34, 21.31]) {
     box(x - 0.18, 0.22, -0.04, x + 0.18, 7.08, 0.115, trim)

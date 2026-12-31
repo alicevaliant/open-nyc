@@ -100,7 +100,7 @@
         591
       ],
       "sha256": "b99bb55ed088a935e3203bab6ce0ebfbbd618eb4c056c3d928b9e395d7c77991",
-      "observed": "Brick box marked AARON DAVIS HALL cantilevers above a recessed band of nine tall panes with high transoms. A second fold turns toward street right over a braced recess. To the left, a tall masonry blade, several narrow returns in dark metal and glass, double doors and black pickets above the low end of a stepped brick retaining wall. Warm low-angle light reflected in the glass. Right-hand approach partly hidden behind trees, stonework, fencing and cars.",
+      "observed": "Brick box marked AARON DAVIS HALL cantilevers above a recessed band of nine tall panes with high transoms. A second fold turns toward street right over a braced recess. To the left, a tall masonry blade, several narrow returns in dark metal and glass, double doors and black pickets above the low end of a stepped brick retaining wall. Three tall lights between blade and first fold (jambs near x=84 and 170, mullions at 114 and 143). Warm reflections strongest across this bank and on the turn beside the doors. A dark diagonal rises behind the lobby eaves; three short rail sections step up toward the projecting box. Right-hand approach partly hidden behind trees, stonework, fencing and cars.",
       "projection": {
         "camera": [
           -3.625158702648267,
@@ -357,5 +357,5 @@
     ],
     "slope": "Left wing: class 1, −28<x<−5.6, 0<d<20 and d>0.94(−x−14). Cauchy scale 0.18 fit of h=a+bx+cd on 420 gives [12.053,0.31237,0.31941]; same split reserves 116, median error 0.308 m, 88 within 0.5. Approximate only. Refit on 536 for model."
   },
-  "caveats": "2009 facade and a later scan. The 5.5 m returns in front of the lobby may reflect later work; they do not clearly match the lower brick parapet in the photograph. Model the photographed court, not an inferred canopy. Wall thicknesses, the hidden approach and stairs, rail spacing, brace depth and inscription typeface interpreted. Level breaks and raked roof perimeter estimated. Plain unseen elevations; small roof plant and interiors omitted."
+  "caveats": "2009 facade and a later scan. The 5.5 m returns in front of the lobby may reflect later work; they do not clearly match the lower brick parapet in the photograph. Model the photographed court, not an inferred canopy. Wall thicknesses, the hidden approach and stairs, rail spacing, brace depth and inscription typeface interpreted. Level breaks and raked roof perimeter estimated. The diagonal fascia and short rails follow the photographed outline; their setback, supports and glass tones are estimates. Plain unseen elevations; small roof plant and interiors omitted."
 }

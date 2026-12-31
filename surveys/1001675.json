@@ -85,7 +85,7 @@
         960,
         716
       ],
-      "observed": "Commons date 04/06/2010, day/month order unclear. Three recessed doors with carved heads and tall rectangular windows above; two inner round columns, outer piers and pale stone pilasters. Brick ends with pale figure niches flank the portico. Latin frieze below deep pediment with dentils and winged cartouche. Stepped central tower, tall arched opening and corner pinnacles; top clipped. Right return has a smaller door under a plaque and round-headed window, then five tall round-headed lights with a parapet above and at least one oculus below. Vehicles and foliage obscure the base.",
+      "observed": "Commons date 04/06/2010, day/month order unclear. Three recessed doors with carved heads and tall rectangular windows above; two inner round columns, outer piers and pale stone pilasters. Each brick end has a slab above a round-headed niche. The figures stand on short plinths with space above their heads; a diagonal crosses the right figure. Narrow projecting ledges and oval bosses cap the three doorways. Latin frieze below deep pediment with dentils and winged cartouche. The oval has a pale lip around a darker inner edge, high shoulders and swept wings with low tails. Stepped central tower, tall arched opening and corner pinnacles; top clipped. Right return has a smaller door under a plaque and round-headed window, then five tall round-headed lights with a parapet above and at least one oculus below. Vehicles and foliage obscure the base.",
       "frontQuadPx": [
         [
           317,
@@ -178,10 +178,10 @@
     "source": "USGS NY_NewYorkCity EPT levels 0–8, metres. x along the plaza face, d inward. Class 2 median at x=0–22, d=−5 to −2: 8.93 m (40 returns).",
     "nave": "At x=1–21 and d=7–27, fit a two-pitch roof y=30.342−0.434|x−11.586| with robust loss on 1,000 points. Reserve 2 m cells where (floor(x/2)+3 floor(d/2)) mod 5 = 0: median absolute error 0.07 m, all 271 within 0.5 m. Front shoulder strips (1<x<7 or 16<x<21, 1<d<4) instead give 29.15−0.39|x−11.8|: 93 training, median absolute error 0.08 m and 24/27 within 0.5 m. Fit main slopes to map ring, standing front pediment separately. Left annex: median 18.2 m at x=−5.5 to −2.5, d=14.8–19.7, 37 samples.",
     "tower": "Within x=7–16, d=0–7: 67 returns at 40–41 m and 70 at 42–44 m elevation; six above 47, highest 48.97 at x=11.44 d=3.95, 40.04 m above street grade. Tiers and cross size inferred between levels.",
-    "photo": "Fit front plane at the 16.43 m entablature and an estimated base behind parked vehicles. Shift side column axes outward to a 4.20 m pitch: the four capital and two niche controls reproject within 3.6 px. Separate right wall fit at d=5.5–29.6, arch pitch 4.45 m and crowns at 15.08 m: within 3.2 px at five apex marks. These are fitted controls, not independent validation."
+    "photo": "Fit front plane at the 16.43 m entablature and an estimated base behind parked vehicles. Shift side column axes outward to a 4.20 m pitch: the four capital and two niche controls reproject within 3.6 px. Separate right wall fit at d=5.5–29.6, arch pitch 4.45 m and crowns at 15.08 m: within 3.2 px at five apex marks. The same front plane puts the cartouche center near (440,324) px, wing tips near (394,332) and (491,313), and lower tails near (406,345) and (482,334). These are fitted controls, not independent validation."
   },
   "caveats": [
-    "Template relief instead of portraits, detailed carving or secondary signage. Steps, depth of portico, occluded base and tower openings approximate. Cross top outside photo; height from laser peak.",
+    "Niche depth, figure poses and carving profiles are inferred. The wing divisions suggest the relief, not an exact feather count. No portraits, fine carving or secondary signage. Steps, depth of portico, occluded base and tower openings approximate. Cross top outside photo; height from laser peak.",
     "Rear and left wall unphotographed; anonymous materials and massing only. Exterior plaza flattened."
   ]
 }

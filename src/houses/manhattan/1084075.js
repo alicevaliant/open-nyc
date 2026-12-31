@@ -2,6 +2,8 @@ import earcut from 'earcut'
 import { TILE } from '../../geo.js'
 import { lettering } from '../../lettering.js'
 import { rowFrame } from '../../row-frame.js'
+import { bars } from '../../kit/bars.js'
+import { rakeBands } from '../../kit/rake.js'
 import { curtainGrid } from '../../kit/curtain.js'
 
 // Aaron Davis Hall. The inscription box looks out over Convent Avenue.
@@ -47,18 +49,38 @@ function back(f,r,fit) {
   f.box(14.22,17.6,-33.67,15.77,27.13,-28.4,clay)
 }
 
-function curtain(batch,a,b,n,base,top,rails,head,tone) {
+function curtain(batch,a,b,n,base,top,rails,head,glass,inset=0) {
   const f = rowFrame(batch,a,b,-0.68), w=f.length
   curtainGrid(f, {
-    bays: Array.from({ length: n + 1 }, (_, i) => w * i / n),
-    levels: [top], bottom: base, z: 0,
-    glass: i => i % 3 === 1 ? tone : 0x52616a,
+    bays: Array.from({ length: n + 1 }, (_, i) => inset + (w-inset) * i / n),
+    levels: [...rails,top], bottom: base, z: 0, glass,
     mullion: { half: 0.039, back: -0.035, front: 0.105, color: iron },
   })
-  for (const y of rails) f.box(0,y-0.046,0,w,y+0.046,0.135,steel)
-  f.box(0,top,-0.14,w,head,0.16,steel)
-  f.box(0,head-0.07,-0.22,w,head+0.03,0.24,iron)
-  f.box(0,base-0.14,-0.12,w,base,0.12,iron)
+  for (const y of rails) f.box(inset,y-0.046,0,w,y+0.046,0.135,steel)
+  f.box(inset,top,-0.14,w,head,0.16,steel)
+  f.box(inset,head-0.07,-0.22,w,head+0.03,0.24,iron)
+  f.box(inset,base-0.14,-0.12,w,base,0.12,iron)
+  return f
+}
+
+// The diagonal behind the folded eaves is continuous, the rails above it step.
+function lobbyFascia(f,level) {
+  const rise = x => 13.3 + 0.24*x
+  const left = -11.6
+  rakeBands(f,[left,rise(left)],[0,rise(0)],[
+    [-0.56,-0.42,-1.09,iron],[-0.42,-0.12,-1.15,steel],[-0.12,0,-1.04,iron],
+  ],{back:-1.42})
+  for (const [dy,z,back] of [[-0.56,-1.09,-1.42],[-0.12,-1.04,-1.15]]) {
+    const a = rise(left)+dy, b = rise(0)+dy
+    f.face([[left,a,z],[0,b,z],[0,b,back],[left,a,back]],iron)
+  }
+  for (const x of [left,-9.4,-7.6,-5,-3.4,-2.2,-0.16]) {
+    f.box(x-0.06,level,-1.39,x+0.06,rise(x)-0.43,-1.16,steel)
+  }
+  for (const [l,r,h,n] of [[-5,-3.52,12.43,8],[-3.4,-2.32,13.15,6],[-2.2,-0.94,13.75,7]]) {
+    bars(f,{x:l,count:n+1,divisions:n,span:r-l},(_,x) => [[0.023,rise(x)-0.05,h,-1.28,-1.23,iron]])
+    f.box(l-0.025,h,-1.29,r+0.025,h+0.06,-1.22,iron)
+  }
 }
 
 function foldedLobby(batch,f,ring,r,fit) {
@@ -68,9 +90,28 @@ function foldedLobby(batch,f,ring,r,fit) {
   const top=[r[14],r[15],r[16],r[17],r[18],r[19],[-0.12,5.7],[-12,5.7],r[13]]
   mass(f,top,9.52,level,steel,true)
   mass(f,top,-1.4,3.02,clay)
-  for (const [i,count,head] of [[14,3,level],[15,2,level],[16,2,level],[17,4,level],
-    [18,4,10.93]]) {
-    curtain(batch,ring[i],ring[i+1],count,3.03,head-0.49,[5.96,6.79,9.1],head,0x83705d)
+  lobbyFascia(f,level)
+  // Three complete lights beyond the masonry blade. Warm reflections follow
+  // the turned faces rather than alternating from one pane to the next.
+  const blade = Math.hypot(fin[0]-r[14][0],fin[1]-r[14][1])
+  for (const [i,count,head,tone] of [[14,3,level,0x977e60],[15,2,level,0x445059],
+    [16,2,level,0x827566],[17,4,level,0x6b6a62],[18,4,10.93,0x93795a]]) {
+    const rails = i===18 ? [5.96,6.79,9.46] : [5.96,6.79]
+    const glass = (bay,row) => {
+      if (!row) return 0x37434a
+      if (i===18 && bay>=2) return 0x55585a
+      return row===1 ? 0x71695c : tone
+    }
+    const inset = i===14 ? blade : 0
+    const g = curtain(batch,ring[i],ring[i+1],count,3.03,head-0.49,rails,head,glass,inset)
+    if (i===17) g.box(0,6.21,0,g.length,6.48,0.115,steel)
+    if (i===14 || i===15) {
+      const start = i===14 ? inset+0.92 : 0
+      const n = i===14 ? 10 : 11
+      bars(g,{x:start,count:n+1,divisions:n,span:g.length-start-0.05},
+        [[0.019,level,level+0.46,-0.02,0.02,steel]])
+      g.box(start,level+0.43,-0.04,g.length,level+0.49,0.04,steel)
+    }
   }
   f.box(-7.31,3.12,1.79,-4.7,5.58,2.39,steel)
   for (const x of [-7.15,-5.99]) {
@@ -100,9 +141,11 @@ function projection(batch,f,r,ring,fit) {
   mass(f,[left,right,r[3],r[4],r[5],[15.9,12.2],[-0.16,10.48]],5.72,6.62,steel,true)
   mass(f,[left,right,r[3],r[4],r[5],[15.9,12.2],[-0.16,10.48]],10.27,11.1,steel,true)
   mass(f,[right,r[3],r[4],r[5],[11.08,7.7]],11.09,11.47,steel)
-  curtain(batch,ring[19],ring[2],9,6.67,10.27,[6.73,9.71],11.1,0x716858)
+  const main = (_,row) => row===2 ? 0x716b5f : 0x555c5f
+  curtain(batch,ring[19],ring[2],9,6.67,10.27,[6.73,9.71],11.1,main)
   for (const [i,n] of [[2,2],[3,7],[4,3]]) {
-    curtain(batch,ring[i],ring[i+1],n,6.63,10.92,[6.75,9.79],11.47,0x907558)
+    const side = (_,row) => row===2 ? 0x927d63 : 0x6a6964
+    curtain(batch,ring[i],ring[i+1],n,6.63,10.92,[6.75,9.79],11.47,i===2 ? main : side)
   }
   // Undercroft with visible piers and a diagonal brace beneath the corner.
   mass(f,[[-0.1,3.34],[10.72,3.34],[15.97,9.15],[-0.24,10.4]],-1.4,5.72,dark)

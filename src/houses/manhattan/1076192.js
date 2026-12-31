@@ -3,17 +3,37 @@ import { panel } from '../../kit/panel.js'
 
 const wall = 0xb8aa90, pier = 0xd3c6ac, sill = 0x93836d, glass = 0x343f47
 
+// From the pavement the soffits between stacked openings are visible.
+// One continuous glass plane behind the spandrels; the piers close the sides.
+function shaft(f, x, bottom, top, levels, rise) {
+  const l = x - .53, r = x + .53
+  panel(f, l, bottom, r, top, .06, glass, 9.375)
+  let last = bottom
+  for (let j = 0; j <= levels; j++) {
+    const y = j === levels ? top : bottom + (j + .2) * rise
+    panel(f, l, last, r, y, .16, sill)
+    if (j) f.face([[l, last, .06], [r, last, .06], [r, last, .16], [l, last, .16]], sill, 0, .56)
+    if (j < levels) f.face([[l, y, .16], [r, y, .16], [r, y, .06], [l, y, .06]], wall)
+    last = y + 1.65
+  }
+}
+
 // One terrace face. Narrow vertical slots continue across the spandrel;
 // carry the pale piers slightly past the edge of each parapet.
 function terrace(f, l, r, bottom, top, depth, bays, levels, rear = 21) {
   const crown = depth === 8
   const z = -depth
-  const pitch = (r - l - .8) / bays
+  const pitch = crown ? 2.15 : (r - l - .8) / bays
+  const start = (l + r - bays * pitch) / 2
   const rise = (top - bottom) / levels
   f.box(l, bottom, -rear, r, top, z, wall)
   f.box(l, top - .34, z, r, top, z + .31, sill)
   for (let i = 0; i < bays; i++) {
-    const x = l + .4 + (i + .5) * pitch + (crown ? (i % 2 ? -.5 : .5) : 0)
+    const x = start + (i + .5) * pitch + (crown ? (i % 2 ? -.24 : .24) : 0)
+    if (depth === 0) {
+      shaft(f, x, bottom, top - .34, levels, rise)
+      continue
+    }
     panel(f, x - .62, bottom + .17, x + .62, top - .4, z + .03, sill)
     for (let j = 0; j < levels; j++) {
       const y = bottom + (j + .2) * rise
@@ -22,17 +42,31 @@ function terrace(f, l, r, bottom, top, depth, bays, levels, rear = 21) {
     }
   }
   for (let i = 0; i <= bays; i++) {
-    const x = l + .4 + i * pitch
+    const x = start + i * pitch
     const major = crown ? i % 2 === 0 : i === 0 || i === bays || i === 2 || i === bays - 2
-    const w = major ? .38 : .16
-    f.box(x - w, bottom, z, x + w, top + (major ? .33 : .11), z + .19, pier)
-    if (major) f.box(x - .09, bottom, z + .19, x + .09, top + .17, z + .27, wall)
+    const w = depth === 0 ? pitch / 2 - .53 : major ? .38 : .16
+    const face = z + (depth === 0 ? .24 : .19)
+    f.box(Math.max(l + .02, x - w), bottom, z, Math.min(r - .02, x + w), top + (major ? .33 : .11), face, pier)
+    if (major) f.box(x - .09, bottom, face, x + .09, top + .17, face + .08, wall)
+  }
+}
+
+// Four interrupted ranks on the east return, not the continuous street ribs.
+// Square the frame to the shell and stop at the lowest legible row.
+function eastReturn(batch, [a, b]) {
+  const end = rowFrame(batch, a, [a[0] - (b[1] - a[1]), a[1] + (b[0] - a[0])], -.68)
+  for (const [bottom, top, levels] of [[42.75, 45.9, 1], [45.9, 51.4, 2], [51.4, 62.3, 4]]) {
+    for (let j = 0; j < levels; j++) {
+      const y = bottom + (j + .2) * (top - bottom) / levels
+      for (const d of [20, 15, 7.7, 5.6]) panel(end, -d - .5, y, -d + .5, y + 1.65, .025, glass, 9.375)
+    }
   }
 }
 
 export function draw(batch, { ring }) {
   const f = rowFrame(batch, ring[0], ring[1], -.68)
   const w = f.length
+  eastReturn(batch, ring)
   // Low rear court within this part; the adjoining south wing stays mapped.
   const back = rowFrame(batch, ring[1], ring[2], -.68)
   f.box(0, -.5, -back.length, w, 7.4, 0, wall)

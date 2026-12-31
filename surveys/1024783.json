@@ -37,7 +37,7 @@
         960,
         720
       ],
-      "observed": "Oblique evening view. Pale coursed wall, dark layered cornice and a delicate metal arcade over the left two thirds. Five shallow trussed arches between lattice uprights; paired end posts, small fan finials and loopwork rail. Above the grouped bronze doors is a projecting canopy with bright edge lamps. Four door leaves left, six right; tall frames in the intervening and adjacent piers. Two narrow columns of three openings each with box units on the street-right wall. A large projecting sign masks part of the structure; signage and advertisements not modeled."
+      "observed": "Oblique evening view. Pale coursed wall, dark layered cornice and a delicate metal arcade over the left two thirds. Five shallow trussed arches between lattice uprights; paired end posts, small fan finials and loopwork rail. In the two clearest spans the rail has a figure eight at each end and an oval with diagonal stays in the middle. The truss returns to the wall at the ends. Two box units stand out in the shaded upper row behind it, in the first and third visible windows. The lower row has a broad opening under the second and third arches and a wider end opening at right. Above the grouped bronze doors is a projecting canopy with bright edge lamps. Four door leaves left, six right; tall frames in the intervening and adjacent piers. The street-right wall shows two narrow columns with box units, deep shadow at the heads and a light outer jamb. Three openings are visible at right and two at left, where the canopy hides the bottom of the column. A large projecting sign masks part of the structure; signage and advertisements not modeled."
     }
   ],
   "fit": {
@@ -46,7 +46,7 @@
     "grade": "89 class-2 points 1–6 m out from the 29.19 m long wall; median elevation 17.29 m.",
     "street": "33 class-1 returns 0–1 m out in the 13.8–16 m band have median 14.68 m. Separate projected roofs: 56 class-1 returns in x 0–20, d −2.3 to −0.3, height 9.8–10.96 give 10.30 m median; 56 in x 0–25, d −5.4 to −2.3, height 3.8–5.2 give 4.49 m median, upper decile boundary 4.83 m.",
     "roof": "Inset 1 m, class 1, d 4.7–25.8, x <18.8: robust soft-L1 fit on 355 returns, hold out 89 where (floor(x/2)+2 floor(d/2)) mod 5 = 0. Median absolute residual 0.053 m for continuous fit y=15.794−0.2604u−|d−15.307|(0.12659−0.01218u), u=max(0,11.39−x). Triangulated approximation extended to edges. To right (x>20, d 5–21), 156 inset returns give 19.525 m median. Two lower patches near the street: 25 points at x 9–15, d<4 median 15.10; 19 at x 20–24 median 15.51. Small elevated clusters blocked in. Taller returns near the rear lot line not assigned.",
-    "projection": "Wall homography for 29.19 × 14.70 m at the top of the projecting cornice and sidewalk. First 16.17 m trial overstated screen height; reset using measured outer edge. Depth column estimated separately on projecting balcony and canopy. Door groups and right window bays checked on rectification, not independent controls.",
+    "projection": "Wall homography for 29.19 × 14.70 m at the top of the projecting cornice and sidewalk. First 16.17 m trial overstated screen height; reset using measured outer edge. Depth column estimated separately on projecting balcony and canopy. Door groups and right window bays checked on rectification, not independent controls. The wide gallery head from about (351,384) to (440,398) spans roughly 3.1 m on that plane. The far head is visible from the post at (596,426) to (620,430), about 1.3 m.",
     "wallCornersPx": [
       [
         125,
@@ -135,5 +135,5 @@
     ],
     "check": "Packed panes reproject onto the two separate lower door banks and two right window columns. Repeated arches fitted to the truss top row; projecting awning depth adjusted separately for street clearance."
   },
-  "caveats": "West 49th Street architectural elevation, not an interior or tenant reconstruction. No lettering, advertising panels, blade or graphics. The centre of the braced screen and some openings are occluded; repetition, hardware, colours under evening lights, relief depths and rooftop outlines approximate. Rear and party walls plain. Canopy projection reduced to 2.38 m from a scan extent near 4.8 m to clear the generated streetlamp."
+  "caveats": "West 49th Street architectural elevation, not an interior or tenant reconstruction. No lettering, advertising panels, blade or graphics. The centre of the braced screen and some openings are occluded; the lower rail, concealed box units, 0.21 m recesses, sheltered wall tone, repetition, hardware, colours under evening lights, relief depths and rooftop outlines approximate. Rear and party walls plain. Canopy projection reduced to 2.38 m from a scan extent near 4.8 m to clear the generated streetlamp."
 }

@@ -1,4 +1,8 @@
 import earcut from 'earcut'
+import { bars } from '../../kit/bars.js'
+import { trimBands } from '../../kit/trim.js'
+import { panel } from '../../kit/panel.js'
+import { sashFrame } from '../../kit/sash.js'
 import { rowFrame } from '../../row-frame.js'
 
 // Fifth Avenue is at z = 0. The laser shows a lower area, not a ridge,
@@ -34,7 +38,76 @@ function shell({ face, box, length: w }) {
 const stone = 0xd9cdbd, ivory = 0xf4e9d6, ash = 0xc5b6a4, shadow = 0x887967
 const frame = 0x373432, bronze = 0x665142, glass = 0x35434d
 
-function front({ length: w, face, box }) {
+// The central three carved panels sit on a projecting slab. The two shorter
+// runs have just one broad panel each. Model the dark slots as blind recesses.
+function balustrade(f, bays) {
+  for (const x of bays) {
+    const center = x === bays[1]
+    const pitch = center ? 1.2 : .88
+    const front = center ? .58 : .22
+    const back = center ? .37 : .025
+    const b = center ? 10.9 : 10.8, t = center ? 11.37 : 11.28
+    const r = 1.5 * pitch
+    if (center) {
+      trimBands(f, x-2.13, x+2.13, [
+        [10.32,10.47,.1,.18,.61,ash],
+        [10.47,10.64,.2,.17,.69,ivory],
+        [10.64,b,0,0,front,stone],
+        [b,t,0,0,back-.02,ash],
+        [t,11.51,.065,0,.66,ivory],
+      ])
+      bars(f, { x:x-.63, count:2, pitch:1.26 }, [
+        [.105,9.99,10.36,.08,.42,ash],
+        [.132,10.19,10.38,.27,.56,stone],
+      ])
+    } else {
+      trimBands(f, x-r, x+r, [
+        [10.58,b,.02,0,.19,stone],
+        [t,11.38,.02,0,.28,stone],
+      ])
+    }
+    panel(f, x-r, b, x+r, t, back, center ? bronze : shadow)
+    bars(f, { x:x-r, count:4, pitch }, i => {
+      const edge = i === 0 || i === 3
+      const half = center ? (edge ? .165 : .11) : .075
+      return [[half,b,t,back-.01,front,stone]]
+    })
+    bars(f, { x:x-pitch, count:3, pitch }, i => {
+      const half = center ? .225 : i === 1 ? .19 : .105
+      return [
+        [half,b,t,back-.01,front,stone],
+        [half+.068,b+.16,t-.16,front-.01,front+.055,ivory],
+      ]
+    })
+  }
+}
+
+// Two tiers sharing one deep opening, with an iron beam below the rail.
+function ironLights(f, x) {
+  const l=x-1.21, r=x+1.21
+  for (const [b,t] of [[11.47,14.02],[14.34,17.58]]) {
+    sashFrame(f, l, b, r, t, {
+      stiles: [.082,-.217,-.095,frame],
+      rails: [.105,-.215,-.076,frame], at: [t-.12],
+    })
+  }
+  panel(f, l, 16.79, r, 17.5, -.194, 0x25282c)
+  trimBands(f, l, r, [
+    [13.92,14.08,0,-.208,.074,frame],
+    [14.08,14.27,.02,-.218,.19,frame],
+    [14.27,14.35,.05,-.203,.235,frame],
+    [16.7,16.81,0,-.21,.025,frame],
+  ])
+  bars(f, { x:x-.61, count:2, pitch:1.22 }, [
+    [.126,14.35,14.83,.065,.268,frame],
+    [.154,14.8,14.93,.046,.285,frame],
+    [.107,16.64,16.88,.023,.143,frame],
+    [.123,17.42,17.58,-.1,.135,frame],
+  ])
+}
+
+function front(f) {
+  const { length: w, face, box } = f
   const pane = (l,b,r,t,z,c,kind=0) => face([[l,b,z],[r,b,z],[r,t,z],[l,t,z]],c,kind)
   const block = (x,r,b,t,z,c) => box(x-r,b,-0.015,x+r,t,z,c)
   const band = (b,t,z,c) => box(-0.02,b,-0.01,w+0.02,t,z,c)
@@ -91,7 +164,7 @@ function front({ length: w, face, box }) {
     for (const [b,t,r,bar] of [[7.03,9.73,1.19,8.31],[11.47,17.58,1.21,12.36],[18.87,21.02,1.21,19.63]]) {
       opening(x,r,b,t,.22)
       cross(x,r,bar,.22)
-      if(b===11.47) for(const y of [15.49,16.86]) cross(x,r,y,.22)
+      if(b===11.47) cross(x,r,15.49,.22)
       for (const u of [x-.61,x+.61]) {
         box(u-.075,b,-.21,u+.075,t,.094,frame)
         if(b!==11.47) {
@@ -101,20 +174,15 @@ function front({ length: w, face, box }) {
       }
     }
     // Dark iron sill and thin rail at the mid-height of each paired recess.
-    box(x-1.23,14.03,-.218,x+1.23,14.34,.22,frame)
+    ironLights(f, x)
     for (const y of [14.46,14.91]) box(x-1.25,y,.123,x+1.25,y+.054,.26,frame)
     for (let i=-7;i<=7;i++) {
       const u=x+i*.163
       pane(u-.023,14.3,u+.023,14.93,.219,frame)
       if(i%2) face([[u-.108,14.68,.22],[u,14.86,.22],[u+.108,14.68,.22],[u,14.5,.22]],frame)
     }
-    pane(x-1.18,10.85,x+1.18,11.38,.032,shadow)
-    for(let i=-4;i<=4;i++) {
-      const u=x+i*.26
-      face([[u-.061,10.85,.194],[u+.061,10.85,.194],[u+.105,11.12,.194],[u-.105,11.12,.194]],ivory)
-      face([[u-.105,11.12,.194],[u+.105,11.12,.194],[u+.055,11.4,.194],[u-.055,11.4,.194]],stone)
-    }
   }
+  balustrade(f, bays)
   for (const x of [4.28,7.665,11.335,14.72]) {
     const r = x<5 || x>14 ? .24 : .45
     for(const [b,t] of [[11.45,17.58],[18.86,21.02]]) {
@@ -125,7 +193,7 @@ function front({ length: w, face, box }) {
     }
   }
   for(const line of [[5.83,5.92,.23,ash],[6.51,6.635,.31,ash],[6.635,6.75,.58,ivory],
-    [9.76,10.11,.123,ash],[10.11,10.38,.31,stone],[10.38,10.59,.54,ivory],[11.38,11.48,.32,stone],
+    [9.76,10.11,.123,ash],[10.11,10.38,.31,stone],[10.38,10.59,.4,ivory],[11.38,11.48,.32,stone],
     [17.57,17.78,.132,ivory],[18.24,18.41,.267,ash],[18.41,18.69,.377,stone],[18.69,18.85,.476,ivory],
     [21.02,21.23,.178,ash],[21.23,21.45,.33,stone],[21.45,21.75,.4,shadow],[21.75,22.31,.46,ash],
     [22.31,22.55,.94,stone],[22.55,22.73,1.08,ivory]]) band(...line)

@@ -46,6 +46,20 @@ test('East 23rd Street: crest profile, stone ribs and twelve square centres', ()
   near(hit(13.18, 8.66, 1).d, 0.14)
 })
 
+test('East 23rd Street: paired grilles set into the brick and a wider centre strip', () => {
+  for (const x of [2.84, 13.18]) {
+    near(hit(x, 9, 1).d, -0.18)
+    near(hit(x, 9.4, 1).d, -0.087)
+    near(hit(x + 0.042, 9.8, 1).d, -0.033)
+    for (const side of [-1, 1]) {
+      near(hit(x, 9, -0.14, side, 0, 0).distance, 0.281)
+      near(hit(x + side * 0.3, 9, 1).d, 0)
+    }
+  }
+  near(hit(8.21, 12, 1).d, 0.063)
+  near(hit(9.51, 12, 1).d, 0)
+})
+
 test('East 23rd Street: roof pitches down to rear, canopy stands over a recessed entrance', () => {
   near(top(6, -5), 11.391)
   near(top(6, -25), 10.155)

@@ -52,6 +52,28 @@ test('John Street: three recessed lights, barred basements and central porch', (
   near(front(6.2, 3.9).z, 0.78)
 })
 
+test('John Street: shallow upper lights, transverse rails and a pale sash behind each grille', () => {
+  const check = projection(spec.sources[0].controlsPx, 12.8173, 11.7)
+  for (const x of spec.fit.axes) {
+    near(front(x, 7.2).z, -0.052)
+    near(front(x + 0.23, 7.84).z, -0.115)
+    near(front(x + 0.23, 6.35).z, -0.07)
+    near(front(x + 0.23, 4.1).z, -0.115)
+    assert.ok(front(x + 0.23, 8.17).z < -0.16)
+  }
+  for (const x of [2.13, 10.87]) {
+    near(front(x + 0.22, 1.02).z, -0.11)
+    near(front(x + 0.22, 0.88).z, -0.2)
+    near(front(x + 0.22, 1.35).z, -0.191)
+  }
+  // The left meeting rail must remain visible between iron bars at a street angle.
+  near(probe([2.91, 1.02, 1], [-1, 0, -1]).z, -0.11)
+  check(10.87, 7.84, 297, 267)
+  check(10.87, 6.35, 297, 326)
+  check(10.87, 4.1, 294, 417)
+  check(10.87, 1.02, 292, 550)
+})
+
 test('John Street: roof slopes on both sides of the ridge, stepped rise behind the gable', () => {
   near(top(5.756, 5).y, 14.18 - 0.327 * 0.387)
   near(top(6.26, 10.5).y, 15.82)

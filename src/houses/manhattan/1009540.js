@@ -1,4 +1,6 @@
 import { rowFrame } from '../../row-frame.js'
+import { lancetHalf } from '../../kit/lancet.js'
+import { rakeBands } from '../../kit/rake.js'
 import { panel } from '../../kit/panel.js'
 
 const stone = 0xaa7768, pier = 0xb3806d, trim = 0x724d44, shade = 0x483839,
@@ -20,6 +22,7 @@ function church(f, fit) {
     face([l, r, q, p], slate, 5)
     const bottom = ([x, , z]) => [x, -0.65, z]
     for (const [u, v] of [[l, r], [p, q], [r, q], [l, p]]) {
+      if (u[0] === ridge && v[0] === ridge) continue // The nave is open under the ridge.
       face([bottom(u), bottom(v), v, u], stone, -1, light)
     }
   }
@@ -91,21 +94,94 @@ function lancet(f, x, base, top, r) {
   for (let y = base + 0.73; y < top - r * 1.45; y += 0.73) panel(f, x - r, y, x + r, y + 0.04, 0.08, trim)
 }
 
-function belfry(f) {
-  const { box } = f
-  // A deep dark surround holds four narrow, pale-edged louvres.
-  box(-2.12, 18.49, 0, 2.12, 23.36, 0.054, shade)
-  for (const x of [-1, 1]) arch(f, x, 23.35, 24.86, 1.05, shade, trim, 0.056, 0.15)
-  box(-2.25, 18.16, -0.05, 2.25, 18.37, 0.29, trim)
-  box(-2.23, 18.37, -0.05, 2.23, 18.57, 0.36, sill)
-  for (const x of [-1.44, -0.48, 0.48, 1.44]) {
-    arch(f, x, 18.57, 23.99, 0.417, 0x261e22, bead, 0.075, 0.063)
-    for (let i = 0; i < 28; i++) {
-      const y = 18.65 + i * 0.17
-      panel(f, x - 0.409, y, x + 0.409, y + 0.067, 0.11, 0x867063)
+// The tower lights sit behind deep splays. Build the wall up to the opening
+// rather than drawing the glass on top, so the arch occludes it at an angle.
+function towerLight(f, x, base, top, r, ceiling, glazed) {
+  const rise = 1.47 * r, spring = top - rise
+  const inset = glazed ? 0.42 : 0.3, splay = glazed ? 0.13 : 0.09
+  const fill = glazed ? glass : shade, kind = glazed ? 9.375 : 0
+  panel(f, x - r + splay, base, x + r - splay, spring, -inset, fill, kind)
+  for (const side of [-1, 1]) {
+    const jamb = x + side * r
+    const section = [[-splay, -inset], [0, -0.07], [0, 0.09], [0.1, 0.15], [0.14, 0]]
+    const colors = [side < 0 ? trim : 0x593b36, shade, trim, pier]
+    const edge = ([offset, z], y) => [jamb + side * offset, y, z]
+    for (let j = 0; j < colors.length; j++) {
+      const a = section[j], b = section[j + 1]
+      f.face([edge(a, base), edge(b, base), edge(b, spring), edge(a, spring)], colors[j])
+    }
+    lancetHalf(f, { x, spring, side, radius: r - splay, rise: rise - splay, segments: 5 }, arc => {
+      arc.fan(-inset, fill, kind)
+      arc.band(0, -inset, splay, -0.07, shade)
+      arc.band(splay, -0.07, splay, 0.09, 0x382b2c)
+      arc.band(splay, 0.09, splay + 0.1, 0.15, trim)
+      arc.band(splay + 0.1, 0.15, splay + 0.14, 0, pier)
+    })
+    lancetHalf(f, { x, spring, side, radius: r, rise, segments: 5 }, arc => arc.spandrel(ceiling, 0, stone))
+  }
+  if (glazed) {
+    for (let h = base + 0.74; h < spring; h += 0.74) {
+      panel(f, x - r + splay, h, x + r - splay, h + 0.05, 0.035 - inset, shade)
     }
   }
-  for (let i = -3; i <= 3; i++) arch(f, i * 0.59, 25.62, 26.47, 0.172, shade, trim, 0.036, 0.055)
+  f.box(x - r - 0.14, base - 0.14, -inset, x + r + 0.14, base, 0.22, sill)
+}
+
+function towerWall(f, left, right, lights, slit) {
+  panel(f, left, -0.65, right, 6.58, 0, stone, -1)
+  let start = left
+  for (const [x, r, top] of lights) {
+    panel(f, start, 6.58, x - r, 14.4, 0, stone, -1)
+    towerLight(f, x, 6.58, top, r, 14.4, true)
+    start = x + r
+  }
+  panel(f, start, 6.58, right, 14.4, 0, stone, -1)
+  panel(f, left, 14.4, right, 15.08, 0, stone, -1)
+  panel(f, left, 15.08, slit - 0.36, 17.7, 0, stone, -1)
+  panel(f, slit + 0.36, 15.08, right, 17.7, 0, stone, -1)
+  towerLight(f, slit, 15.08, 17.07, 0.36, 17.7, false)
+  panel(f, left, 17.7, right, 27.78, 0, stone, -1)
+  belfry(f)
+}
+
+function belfry(f) {
+  const { box } = f
+  // A single low, three-lobed hood spans all four louvres. Its two
+  // shallow cusps are over the inner lights, not at the centre mullion.
+  const hood = [[0, 24.51], [0.25, 24.48], [0.49, 24.39], [0.86, 24.51], [1.24, 24.52],
+    [1.58, 24.43], [1.86, 24.21], [2.05, 23.88], [2.12, 23.35]]
+  panel(f, -2.12, 18.57, 2.12, 23.35, 0.025, shade)
+  for (const side of [-1, 1]) {
+    let a
+    for (const [x, y] of hood) {
+      const b = (offset, z) => [side * x * (1 + offset / 2.12), y + (y - 23.35) * offset, z]
+      if (a) {
+        f.face([[0, 23.35, 0.025], a(0, 0.025), b(0, 0.025)], shade)
+        f.face([a(0, 0.025), b(0, 0.025), b(0, 0.24), a(0, 0.24)], 0x37292c)
+        f.face([a(0, 0.24), b(0, 0.24), b(0.1, 0.29), a(0.1, 0.29)], sill)
+        f.face([a(0.1, 0.29), b(0.1, 0.29), b(0.17, 0), a(0.17, 0)], trim)
+      }
+      a = b
+    }
+    const x = side * 2.12
+    f.face([[x, 18.57, 0.025], [x, 18.57, 0.18], [x, 23.35, 0.24], [x, 23.35, 0.025]], trim)
+    f.face([[x, 18.57, 0.18], [x, 23.35, 0.24], [side * 2.23, 23.35, 0], [side * 2.23, 18.57, 0]], stone)
+    box(x - 0.12, 23.22, 0, x + 0.12, 23.4, 0.32, sill)
+  }
+  box(-2.25, 18.14, -0.05, 2.25, 18.27, 0.4, trim)
+  f.face([[-2.25, 18.27, 0.4], [2.25, 18.27, 0.4], [2.25, 18.57, 0.14], [-2.25, 18.57, 0.14]], slate)
+  f.face([[-2.25, 18.57, 0], [2.25, 18.57, 0], [2.25, 18.57, 0.14], [-2.25, 18.57, 0.14]], sill)
+  for (const x of [-2.25, 2.25]) {
+    f.face([[x, 18.27, 0], [x, 18.27, 0.4], [x, 18.57, 0.14], [x, 18.57, 0]], sill)
+  }
+  for (const x of [-1.44, -0.48, 0.48, 1.44]) {
+    arch(f, x, 18.57, 23.84, 0.38, 0x261e22, 0xd4b690, 0.075, 0.1)
+    for (let i = 0; i < 28; i++) {
+      const y = 18.65 + i * 0.165
+      panel(f, x - 0.38, y, x + 0.38, y + 0.067, 0.11, 0x867063)
+    }
+  }
+  for (let i = 0; i < 8; i++) arch(f, (i - 3.5) * 0.59, 25.62, 26.47, 0.157, shade, trim, 0.036, 0.055)
   box(-2.6, 26.75, -0.025, 2.6, 26.9, 0.29, shade)
   box(-2.6, 26.9, -0.03, 2.6, 27.06, 0.35, sill)
   box(-2.58, 27.71, -0.05, 2.58, 27.84, 0.16, trim)
@@ -116,9 +192,29 @@ function belfry(f) {
   }
 }
 
+// A stone gable rises into each visible face of the slate pinnacle.
+function pinnacle(f, x, z) {
+  const tip = [x, 33.42, z]
+  const base = [[-1, 1], [1, 1], [1, -1], [-1, -1]].map(([a, b]) => [x + a * 0.72, 30.08, z + b * 0.72])
+  for (const i of [1, 2]) f.face([base[i], base[i + 1], tip], slate)
+  f.face(base, shade)
+  for (const wall of [elevation(f, x, z), elevation(f, x, z, true)]) {
+    const crest = [0, 31.51, 0.72], apex = [0, 33.42, 0]
+    wall.face([[-0.72, 30.08, 0.72], [0.72, 30.08, 0.72], crest], pier)
+    for (const side of [-1, 1]) {
+      wall.face([[side * 0.72, 30.08, 0.72], crest, apex], slate, 0, side < 0 ? 0.75 : 1.14)
+      rakeBands(wall, [side * 0.72, 30.08], [0, 31.51], [[-0.12, 0.08, 0.78, slate]], { back: 0.68 })
+    }
+  }
+}
+
 function tower(f) {
   const { box } = f
-  box(0.06, -0.65, -6.93, 6.62, 27.78, -0.09, stone, -1)
+  panel(f, 0.06, -0.65, 6.62, 27.78, -6.93, stone, -1)
+  panel(elevation(f, 6.62, 0, true), -6.93, -0.65, -0.09, 27.78, 0, stone, -1)
+  for (const y of [-0.65, 27.78]) {
+    f.face([[0.06, y, -0.09], [6.62, y, -0.09], [6.62, y, -6.93], [0.06, y, -6.93]], stone, -1)
+  }
   for (const x of [0.37, 6.3]) for (const d of [0.45, 6.68]) {
     box(x - 0.59, -0.67, -d - 0.59, x + 0.59, 30.08, -d + 0.59, pier, -1)
     for (let y = 0.5; y < 30; y += 1.1) {
@@ -126,19 +222,13 @@ function tower(f) {
       panel(elevation(f, x - 0.59, -d, true), -0.59, y, 0.59, y + 0.14, 0.01, 0x956354)
     }
     box(x - 0.63, 29.88, -d - 0.63, x + 0.63, 30.08, -d + 0.63, trim)
-    peak(f, x, -d, 0.72, 30.08, 33.42, slate)
+    pinnacle(f, x, -d)
     box(x - 0.082, 33.13, -d - 0.082, x + 0.082, 34.18, -d + 0.082, trim)
     box(x - 0.28, 33.65, -d - 0.064, x + 0.28, 33.79, -d + 0.064, bead)
   }
   const front = elevation(f, 3.34, -0.09), south = elevation(f, 0.06, -3.57, true)
-  for (const wall of [front, south]) {
-    belfry(wall)
-    const shift = wall === front ? 0 : -0.27
-    arch(wall, shift, 15.08, 17.07, 0.36, shade, trim, 0.035, 0.135)
-    wall.box(shift - 0.49, 14.96, 0, shift + 0.49, 15.09, 0.22, sill)
-    lancet(wall, wall === front ? -0.12 : shift, 6.58, 13.8, 0.87)
-  }
-  for (const x of [-1.59, 1.59]) lancet(front, x - 0.12, 6.58, 11.72, 0.47)
+  towerWall(front, -3.28, 3.28, [[-1.71, 0.47, 11.72], [-0.12, 0.87, 13.8], [1.47, 0.47, 11.72]], 0)
+  towerWall(south, -3.36, 3.48, [[-0.27, 0.87, 13.8]], -0.27)
   // The canopy hides the threshold. Represent the entry only as a shadow.
   arch(front, 0, 0, 5.74, 1.53, shade, trim, 0.046, 0.17)
   front.box(-2.44, 6.11, 0, 2.44, 6.37, 0.29, trim)

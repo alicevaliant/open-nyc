@@ -1,26 +1,47 @@
 import earcut from 'earcut'
 import { TILE } from '../../geo.js'
-import { rowFrame } from '../../row-frame.js'
+import { brickFace, rowFrame } from '../../row-frame.js'
 import { lettering } from '../../lettering.js'
 import { panel } from '../../kit/panel.js'
 
 const red = 0xaa5940, base = 0x988779, shadow = 0x363e49
 const zinc = 0xcbd2d4, seam = 0x56636c, aluminum = 0x8e9da6
 
-// A common metal rail cuts across four panes vertically. The broad side
-// lights on Pearl have a blind center flanked by two clear strips.
-function ribbon(f, x, r, y, h, n, blind = false) {
+// Light panels read in quarters down from the head, starting at the
+// Pearl corner. Beyond the clear near run, use one quiet glass tone.
+const shades = [
+  [1,1,3,3,4,4,1,4,4,4,1,0,1,0,0,0,0,0,0,3,3,3,3,3,3,2],
+  [1,1,4,4,4,3,4,4,2,2,2,2,2,2,1,2,1,1,1,2,2,2,2,2,3,3,3,3],
+  [2,2,1,1,1,1,1,1,3,3,3,3,1,3],
+]
+
+// The metal fins return to the glass but sit behind the continuous rails.
+function ribbon(f, x, r, y, h, n, { pearl, tier, drops } = {}) {
   const { face, box } = f, step = (r - x) / n
+  function reveal(a) {
+    face([[a,y,-0.21],[a,h,-0.21],[a,h,-0.045],[a,y,-0.045]], shadow)
+  }
   for (const a of [x, r]) face([[a,y,0],[a,h,0],[a,h,-0.21],[a,y,-0.21]], shadow)
   for (let i = 0; i < n; i++) {
     const a = x + i * step, b = a + step
-    const clear = !blind || i < 2 || i >= n - 2
-    const tint = [0x597387, 0x7fa3ae, 0x486076, 0x8eafbf, 0x64829b][i % 5]
-    panel(f, a, y, b, h, -0.21, clear ? tint : 0x73859b, clear ? 9.375 : 0)
-    if (clear) {
-      panel(f, a + 0.03, y, b - 0.03, y + (h-y)*0.22, -0.19, 0x45596e, 9.375)
-      panel(f, a, y, a + 0.067, h, -0.105, shadow)
+    if (pearl && i >= 2 && i < n - 2) {
+      // A blind blue-gray field between the paired lights at each end.
+      if (i === 2) panel(f, a, y, r - 2*step, h, -0.21, 0x73859b)
+      continue
     }
+    const drop = drops?.[i]
+    let tint = tier === 0 ? 0x53747b : 0x6f8ba0
+    if (drop !== undefined) tint = tier === 0 ? 0x263848 : 0x475965
+    else if (pearl || n === 1) tint = 0x364858
+    panel(f, a, y, b, h, -0.21, tint, 9.375)
+    if (drop) panel(f, a, h - (h-y)*drop/4, b, h, -0.184, 0xacc7bd, 9.375)
+  }
+  for (let i = 1; i < n; i++) {
+    if (pearl && i > 2 && i < n - 2) continue
+    const a = x + i * step
+    reveal(a - 0.055)
+    reveal(a + 0.055)
+    panel(f, a - 0.055, y, a + 0.055, h, -0.045, aluminum)
   }
   for (let i = 0; i <= 4; i++) {
     const mid = y + (h - y) * i / 4
@@ -32,26 +53,31 @@ function ribbon(f, x, r, y, h, n, blind = false) {
 function classroom(f, fit, pearl) {
   const w = f.length, left = pearl ? 2.52 : 0
   if (pearl) {
-    panel(f, 0, -1.4, 1.74, 15.89, 0, red)
-    panel(f, 1.74, -1.4, left, 2.7, 0, red)
-    ribbon(f, 1.74, left, 2.7, 15.89, 1)
-    for (let i = 1; i < 23; i++) {
-      const y = 2.7 + 13.19*i/23
-      f.box(1.74, y, -0.21, left, y + 0.054, 0.03, aluminum)
+    panel(f, 0, -1.4, 1.74, 15.89, 0, red, brickFace)
+    panel(f, 1.74, -1.4, left, 2.7, 0, red, brickFace)
+    // Three pale breaks in the narrow strip, not a floor-high glass column.
+    panel(f, 1.74, 2.7, left, 15.89, -0.21, 0x364858, 9.375)
+    for (const a of [1.74, left]) f.box(a - 0.04, 2.7, -0.22, a + 0.04, 15.89, 0.03, shadow)
+    const step = 13.19 / 23
+    for (let i = 0; i <= 23; i++) {
+      const y = 2.7 + step*i
+      if (i === 4 || i === 10 || i === 16) panel(f, 1.74, y, left, y + step, -0.17, aluminum)
+      f.box(1.74, y, -0.21, left, y + 0.054, 0.03, seam)
     }
   }
   let bottom = 2.37
-  for (const [y, h] of pearl ? fit.pearlBands : fit.bands) {
+  const bands = pearl ? fit.pearlBands : fit.bands
+  for (const [tier, [y, h]] of bands.entries()) {
     const top = y > 13
     const color = top ? zinc : red
     const l = pearl ? 3.93 : 1.32, r = pearl ? 5.52 : 2.67
     const start = pearl ? 6.86 : 4.55, end = pearl ? 15.74 : w - 0.8
-    panel(f, left, bottom, w, y, 0, red)
-    panel(f, left, y, l, h, 0, color)
-    panel(f, r, y, start, h, 0, color)
-    panel(f, end, y, w, h, 0, color)
-    ribbon(f, l, r, y, h, 2)
-    ribbon(f, start, end, y, h, pearl ? 10 : 52, pearl)
+    panel(f, left, bottom, w, y, 0, red, brickFace)
+    panel(f, left, y, l, h, 0, color, top ? 0 : brickFace)
+    panel(f, r, y, start, h, 0, color, top ? 0 : brickFace)
+    panel(f, end, y, w, h, 0, color, top ? 0 : brickFace)
+    ribbon(f, l, r, y, h, pearl ? 2 : 1, { tier, drops: pearl ? null : [1] })
+    ribbon(f, start, end, y, h, pearl ? 12 : 47, { pearl, tier, drops: pearl ? null : shades[tier] })
     if (top) {
       for (let i = 0; i <= 4; i++) {
         const a = y + (h - y) * i / 4
@@ -69,7 +95,7 @@ function classroom(f, fit, pearl) {
 
 function street(f) {
   const { box, length: w } = f
-  panel(f, 0, -1.4, 4.77, 2.37, 0, red)
+  panel(f, 0, -1.4, 4.77, 2.37, 0, red, brickFace)
   box(0, -0.8, -0.06, 4.77, 0.32, 0.041, base)
   box(4.77, -0.65, -0.12, 18.57, 2.37, 0.047, 0x68635f)
   for (let i = 0; i < 5; i++) {
@@ -78,7 +104,7 @@ function street(f) {
   }
   ribbon(f, 18.57, 28.24, -0.4, 2.37, 9)
   ribbon(f, 36.43, 42.32, -0.4, 2.37, 6)
-  panel(f, 42.32, -1.4, w, 2.37, 0, red)
+  panel(f, 42.32, -1.4, w, 2.37, 0, red, brickFace)
   box(0, 2.37, 0, w, 2.44, 0.067, 0x773e30)
   for (const x of [2.14, 9.1, 16.02, 22.94]) {
     box(x - 0.14, 2.82, -0.02, x + 0.14, 3.06, 0.22, zinc)
@@ -149,7 +175,17 @@ export function draw(batch, { ring, fit }) {
   classroom(f, fit, false)
   street(f)
   classroom(pearl, fit, true)
-  panel(pearl, 2.52, -1.4, pearl.length, 2.37, 0, red)
+  panel(pearl, 2.52, -1.4, pearl.length, 2.37, 0, red, brickFace)
   pearl.box(0, -1.4, -0.08, pearl.length, 0.32, 0.06, base)
-  for (const x of [1.6, 11.97]) pearl.box(x, 0.43, 0, x+1.41, 1.43, 0.05, shadow)
+  for (const [x, y] of [[1.8, 0.75], [13.16, 0.47]]) {
+    pearl.box(x, y, 0, x + 1.69, y + 0.77, 0.05, shadow)
+    for (let i = 1; i < 5; i++) {
+      const a = y + 0.15*i
+      pearl.box(x, a, 0.045, x + 1.69, a + 0.055, 0.12, 0x58463f)
+    }
+  }
+  for (const x of [4.54, 10.05, 15.03]) {
+    pearl.box(x - 0.14, 2.16, 0, x + 0.14, 2.38, 0.16, seam)
+    pearl.face([[x-0.14,2.38,0],[x+0.14,2.38,0],[x+0.2,2.15,0.39],[x-0.2,2.15,0.39]], zinc)
+  }
 }

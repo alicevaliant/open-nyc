@@ -1,6 +1,7 @@
 import earcut from 'earcut'
 import { TILE } from '../../geo.js'
-import { rowFrame } from '../../row-frame.js'
+import { rectReveal } from '../../kit/sash.js'
+import { brickFace, rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
 
 // Fort Washington end; depth runs into the block from the shorter canopy wall.
@@ -54,53 +55,72 @@ function light(f, x, y, w, h, z, ac = false) {
   }
 }
 
-function stack(f, x, w, units) {
-  const { box } = f
-  for (const side of [-1,1]) {
-    const u = x+side*(w/2+0.11)
-    box(u-0.068,4.57,0,u+0.068,32.03,0.14,brown)
-  }
-  for (let i = 0; i < 8; i++) {
-    const y = 4.7 + i*3.52
-    light(f,x,y,w,1.92,0.05,units.includes(i))
-    box(x-w/2-0.08,y-0.16,0,x+w/2+0.08,y-0.07,0.2,sill)
-    if (i === 7) continue
-    const l = x-w/2-0.05, r = x+w/2+0.05
-    panel(f,l,y+1.99,r,y+3.36,0.04,sill)
-    for (let j = 0; j < 7; j++) {
-      const h = y+2.02+j*0.194
-      panel(f,l,h,r,h+0.094,0.104,pale)
+// The channels run uninterrupted past the spandrels. Line the recess once,
+// not with separate projecting surrounds around each window.
+const pier = 0.23
+function channels(f, left, right, w, stacks) {
+  const edge = w/2+0.07
+  rectReveal(f,left,4.54,right,32.03,{ from: 0, to: pier, color: buff })
+  let last = left
+  for (const [x,units] of stacks) {
+    const l = x-edge, r = x+edge
+    panel(f,last,4.54,l,32.03,pier,buff,brickFace)
+    panel(f,l,4.54,r,4.63,pier,brown)
+    rectReveal(f,l,4.63,r,31.33,{ from: pier, to: 0.05, color: brown, light: [1,0.81,0.6,0.66] })
+    for (let i = 0; i < 8; i++) {
+      const y = 4.7 + i*3.52
+      light(f,x,y,w,1.92,0.05,units.includes(i))
+      if (i > 0) f.box(l,y-0.16,0.03,r,y-0.07,0.21,sill)
+      if (i < 7) flutes(f,l,r,y+1.99,y+3.36)
     }
+    panel(f,l,31.33,r,32.03,pier,pale,brickFace)
+    last = r
+  }
+  panel(f,last,4.54,right,32.03,pier,buff,brickFace)
+}
+
+// Compress the closely spaced ridges into seven shallow folds, lit more
+// softly than the sash rails. The two slopes meet inside the channel.
+function flutes(f, l, r, bottom, top) {
+  const pitch = (top-bottom)/7
+  const row = (y,z) => [[l,y,z],[r,y,z]]
+  for (let j = 0; j < 7; j++) {
+    const y = bottom+j*pitch
+    const [a,b] = row(y,0.05), [c,d] = row(y+pitch*0.4,0.13), [e,g] = row(y+pitch,0.05)
+    f.face([a,b,d,c],brown,0,0.78)
+    f.face([c,d,g,e],buff)
   }
 }
 
 function entry(f) {
   const { box } = f
   for (const x of [4.16,9.04]) {
-    light(f,x,0.78,0.99,2.64,0.08)
+    light(f,x,0.78,0.88,2.64,0.08,x === 9.04)
     box(x-0.59,0,0.04,x+0.59,0.81,0.24,sill)
   }
-  box(5.35,0,0,7.85,3.75,0.12,dark)
-  for (const x of [5.14,8.06]) {
-    box(x-0.31,-0.08,0,x+0.31,3.62,0.49,cap)
-    box(x-0.36,0,0.03,x+0.36,0.58,0.57,stone)
-    box(x-0.36,3.27,0.04,x+0.36,3.57,0.57,pale)
-  }
-  for (const x of [6.08,7.12]) {
-    panel(f,x-0.48,0.07,x+0.48,3.11,0.15,0x312b2c)
-    panel(f,x-0.39,0.58,x+0.39,2.87,0.16,0x25252b)
+  box(5.77,0,0,7.43,3.43,0.12,dark)
+  // Broad stepped jambs flank the door; the sidelights have narrower outer jambs.
+  for (const side of [-1,1]) {
+    const x = 6.6+side*1.32, end = 6.6+side*3.18
+    box(end-0.23,0,0,end+0.23,3.45,0.3,pale)
+    box(x-0.55,0,0,x+0.55,3.45,0.26,pale)
+    box(x-0.37,0,0.24,x+0.37,3.45,0.43,cap)
+    box(x-0.58,0,0.03,x+0.58,0.31,0.5,stone)
+    const leaf = 6.6+side*0.39
+    panel(f,leaf-0.37,0.07,leaf+0.37,3.11,0.15,0x312b2c)
+    panel(f,leaf-0.29,0.58,leaf+0.29,2.87,0.16,0x25252b)
   }
   // Suspended slab, not a sidewalk column arcade. Laser median 3.88 m.
   box(3,3.51,-0.02,10.3,3.88,4.86,metal)
   box(2.94,3.79,0,10.36,3.89,4.93,dark)
   box(3.02,3.45,0.02,10.28,3.51,4.85,stone)
   for (const x of [3.03,5.44,7.85,10.26]) {
-    box(x-0.11,5.83,0,x+0.11,6.14,0.22,metal)
+    box(x-0.11,5.83,0.21,x+0.11,6.14,0.36,metal)
     for (const d of [2.47,4.82]) {
-      const a = [x,5.95,0.16], b = [x,3.89,d]
+      const a = [x,5.95,0.34], b = [x,3.89,d]
       const shift = ([u,y,z],t) => [u+t,y,z]
       f.face([shift(a,-0.025),shift(a,0.025),shift(b,0.025),shift(b,-0.025)],metal)
-      f.face([a,[x,5.99,0.16],[x,3.93,d],b],dark)
+      f.face([a,[x,5.99,0.34],[x,3.93,d],b],dark)
     }
   }
 }
@@ -147,10 +167,9 @@ export function draw(m, spec) {
   const right = (x,d) => rowFrame(m,at(x,d),at(x,d+1),-0.68)
   const across = (x,d) => rowFrame(m,at(x,d),at(x+1,d),-0.68)
   blocks(m,front,spec.ring)
-  for (const [x,units] of [[4.16,[]],[6.6,[1]],[9.04,[1]]]) stack(front,x,1.12,units)
-  for (const [x,units] of [[1.72,[2,5,6]],[4.09,[0,3,4]],[6.46,[2,4]]])
-    stack(right(11.6,0),x,1.03,units)
-  for (const x of [1.6,11.39]) front.box(x-0.075,4.08,0,x+0.075,32.48,0.1,pale)
+  channels(front,1.45,11.6+pier,0.95,[[4.16,[]],[6.6,[1]],[9.04,[1]]])
+  channels(right(11.6,0),0,8.56,0.92,[[1.72,[2,5,6]],[4.09,[0,3,4]],[6.46,[2,4]]])
+  for (const x of [1.6,11.39]) front.box(x-0.075,4.08,0,x+0.075,32.48,0.29,pale)
   front.box(1.42,32.44,0,11.63,32.59,0.15,cap)
   front.box(1.43,33.36,0,11.62,33.49,0.14,pale)
   // The outer apron is visible below and in front of the upper setbacks.

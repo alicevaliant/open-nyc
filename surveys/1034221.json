@@ -37,17 +37,17 @@
         750,
         562
       ],
-      "observed": "Three tall round heads with gridded glazing and projecting bowed lower lights, hanging ribbed aprons, four large columns, smaller triplets above dentils, open trellis and wider right-side portal with low arch and canopy. Pale stone in sun and shade."
+      "observed": "Three tall round heads with gridded glazing and projecting bowed lower lights, hanging ribbed aprons, four large columns, smaller triplets above dentils, open trellis and wider right-side portal with low arch and canopy. Pale stone in sun and shade. Each bow has a shallow arched front between stout projecting cheeks. On the right bow the glass reaches about (339,388) above a sill near y 444; two uprights and rails near y 407 and 426 divide the face into nine lights. The tall windows above have a central triplet between heavier uprights and nested curved heads. Two short diagonal bars between the inner arcs and four longer ones above are clearest in the middle bay."
     }
   ],
   "fit": {
     "front": "22.90 m along the first edge. Grade -0.68 in the street model.",
-    "photo": "Approximate planar controls: at x 0.90 and 14.40 m, y 3.87 projects to (19,460), (422,469), y 12.68 to (39,194), (402,103). Lowered spring 9.22 to 8.35: inner crowns now project to (80,262), (190,243), (326,219) versus photo near (110,270), (220,248), (355,220), originally 26–33 pixels too high. Horizontal offset about 30 px retained: projecting mouldings, left edge and right limits uncertain. Equal spacing 4.5 m inferred.",
+    "photo": "Approximate planar controls: at x 0.90 and 14.40 m, y 3.87 projects to (19,460), (422,469), y 12.68 to (39,194), (402,103). Lowered spring 9.22 to 8.35: inner crowns now project to (80,262), (190,243), (326,219) versus photo near (110,270), (220,248), (355,220), originally 26–33 pixels too high. Horizontal offset about 30 px retained: projecting mouldings, left edge and right limits uncertain. Equal spacing 4.5 m inferred. The right bow’s rails divide its visible height roughly into thirds. Each bow repeats this division beneath a curved head about 1.6 m above the sill. Scaling the right centre glass between y 388 and 444 places the model rails near y 410 and 426. The secondary arches and side lights follow the middle bay; the flag obscures part of the right fanlight.",
     "laser": "USGS NY_NewYorkCity EPT, metres. Front class 2: 27 samples 2–4 m out median 20.33, 31 samples 0–2 m out median 20.39. Datum 20.34. Front 0–3.8 m in: 210 returns in 36–38 m median 36.62, 174 in 39.5–41.5 median 40.49, interpreted as terrace and open trellis. Main 5–11 m in: 315 in 45–47 median 46.46. Far right 14–19 m in: 101 in 49–51 median 49.87. Heights above grade 16.28, 20.15, 26.12, 29.53 m. Mixed returns behind main slab generalized."
   },
   "caveats": [
     "Lot address is 35 W 44 St; the photographed entrance and canopy read 37. The Commons caption and Q108732896 association, 95/94 percent plan overlap and camera opposite this frontage support a single site. No lettering or marks reproduced.",
-    "Only the street elevation is photo-fitted. One oblique 2007 image crops pavement, upper fabric and right edge. Sashes, supports, cartouches, trellis and the partially hidden door are simplified; depths and lower openings inferred. The Commons description notes a claimed facade trademark.",
+    "Only the street elevation is photo-fitted. One oblique 2007 image crops pavement, upper fabric and right edge. Sashes, supports, cartouches, trellis and the partially hidden door are simplified; bow curvature, moulding depths and lower openings inferred. The Commons description notes a claimed facade trademark.",
     "Roof steps approximate laser clusters, not a complete court or rear survey. No evidence for matching the 31 m extrusion at the front. Tile 4824/6157 contains the same clipped feature, not another wing; its exact buffer copy is suppressed in Illustrated only. No independent upper map part."
   ]
 }

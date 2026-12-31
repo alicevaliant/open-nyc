@@ -4,7 +4,9 @@ import { lettering } from '../../lettering.js'
 import { bars } from '../../kit/bars.js'
 import { corniceBands } from '../../kit/cornice.js'
 import { roundel } from '../../kit/roundels.js'
-import { rakeBands } from '../../kit/rake.js'
+import { rakeBands, traceryBar } from '../../kit/rake.js'
+import { archHead } from '../../kit/arches.js'
+import { turned } from '../../kit/profiles.js'
 
 const brick = 0x955848, pale = 0xe4d8c1, stone = 0xcdbca4, sand = 0xad9982
 const reveal = 0x887561, black = 0x302c2a, glass = 0x404243, roof = 0x838685
@@ -53,12 +55,103 @@ function column({ face, box }, x, z, y, h, r) {
   box(x-r*1.3,h-0.24*r,z-r*1.3,x+r*1.3,h,z+r*1.3,pale)
 }
 
+// The figure stands back inside the arch. Cut the end wall around the
+// opening rather than drawing a silhouette on the brick face.
+function niche(f, l, r, x, lean) {
+  const { box, face } = f
+  const radius = 0.68, spring = 10.41, back = -0.54
+  const a = x-radius, b = x+radius
+  box(l,-1.35,-1.68,r,14,back,brick)
+  for (const edge of [l,r]) {
+    face([[edge,-1.35,back],[edge,14,back],[edge,14,0],[edge,-1.35,0]],brick)
+  }
+  panel(f,l,-1.35,a,14,0,brick)
+  panel(f,b,-1.35,r,14,0,brick)
+  panel(f,a,-1.35,b,7.2,0,brick)
+  panel(f,a,7.2,b,spring,back+0.01,sand)
+  archHead(f, { x, spring, radius, segments: 14 }, ({ fan, band, spandrel }) => {
+    spandrel(14,brick)
+    fan(back+0.01,sand)
+    band(0,back,0,0.16,reveal)
+    band(0,0.16,0.17,0.16,pale)
+    band(0.17,0.16,0.17,0,stone)
+  })
+  for (const s of [-1,1]) {
+    const u = x + s*(radius+0.085)
+    box(u-0.085,7.2,back,u+0.085,spring,0.16,pale)
+    box(x+s*radius-0.09,11.8,0,x+s*radius+0.09,11.98,0.14,sand)
+  }
+  box(x-0.86,7.04,back,x+0.86,7.2,0.19,pale)
+  box(x-0.83,11.98,0,x+0.83,12.87,0.12,stone)
+  box(x-0.44,7.2,-0.47,x+0.44,7.56,0.09,stone)
+
+  // Broad folds and offset shoulders only; the faces are unresolved.
+  const robe = (y, dx, width, depth) => [
+    [x-width+dx*lean,y,-0.36], [x-width+dx*lean,y,-0.06],
+    [x+dx*lean,y,depth], [x+width+dx*lean,y,-0.06], [x+width+dx*lean,y,-0.36],
+  ]
+  const rows = [robe(7.56,0,0.32,0.08), robe(8.58,-0.08,0.24,0.06),
+    robe(9.38,0.05,0.34,0.11), robe(9.59,0.07,0.13,0)]
+  for (let j = 1; j < rows.length; j++) {
+    const low = rows[j-1], high = rows[j]
+    for (let i = 0; i < 4; i++) {
+      face([low[i],low[i+1],high[i+1],high[i]],pale,0,[0.71,0.86,1,0.76][i])
+    }
+  }
+  turned(f,x+0.07*lean,-0.14,{ segments: 8, color: pale,
+    profile: [[9.55,0.11],[9.73,0.2],[9.89,0.18],[10,0.06]] })
+  if (lean > 0) traceryBar(f,[x-0.39,9.39],[x+0.33,7.54],0.095,0.15,stone,{ back: -0.08, shade: reveal })
+}
+
+function boss(f,x,y,back,z,r,scaleX = 1) {
+  roundel(f,{ x, y, scaleX, segments: 12 },({ disc,band }) => {
+    disc(0.72*r,z,sand)
+    band(0.72*r,z,r,z+0.06,pale)
+    band(r,z+0.06,r,back,reveal)
+  })
+}
+
+function cartouche(f, c) {
+  // A pale raised lip around a recessed oval, standing clear of the wings.
+  roundel(f,{ x: c, y: 18.87, scaleX: 0.73, segments: 20 },({ disc,band }) => {
+    disc(0.86,0.47,stone)
+    band(0.86,0.47,0.95,0.62,reveal)
+    band(0.95,0.62,1.16,0.62,pale)
+    band(1.16,0.62,1.32,0.46,stone)
+    band(1.32,0.46,1.32,0.16,reveal)
+  })
+  // Sections of the paired wings, from the high shoulder to the swept
+  // outer tip and the low, flared tail. Return each edge to the pediment.
+  for (const s of [-1,1]) {
+    const sections = [
+      [0.8,18.48,19.31,0.36], [1.43,18.33,19.77,0.44],
+      [1.92,17.8,19.77,0.41], [2.48,17.91,19.49,0.34],
+      [3.16,17.74,19.26,0.31],
+    ]
+    const edge = ([u,low,high,z]) => [[c+s*u,low,0.16],[c+s*u,low,z],
+      [c+s*u,high,z],[c+s*u,high,0.16]]
+    for (let i = 1; i < sections.length; i++) {
+      const a = edge(sections[i-1]), b = edge(sections[i])
+      for (let j = 0; j < 3; j++) {
+        f.face([a[j],b[j],b[j+1],a[j+1]],[reveal,stone,pale][j])
+      }
+    }
+    f.face(edge(sections.at(-1)),sand)
+    for (let i = 0; i < 3; i++) {
+      traceryBar(f,[c+s*1.56,19.69-i*0.35],[c+s*(3.95-i*0.35),18.92-i*0.37],
+        0.19,0.49-i*0.025,pale,{ back: 0.16, shade: reveal })
+    }
+    boss(f,c+1.4*s,19.28,0.33,0.53,0.34)
+    boss(f,c,18.92+1.37*s,0.16,0.51,0.28,1.16)
+  }
+}
+
 function facade(f) {
   const { box, face, length: w } = f, c = w / 2
   // Full-height returns flank a portico, not doors painted on its leading edge.
-  box(0, -1.35, -1.68, 4.79, 14, 0, brick)
-  box(18.4, -1.35, -1.68, w, 14, 0, brick)
-  box(4.79, -1.35, -1.68, 18.4, 14, -1.53, stone)
+  niche(f,0,4.79,2.64,-1)
+  niche(f,18.4,w,20,1)
+  box(4.79, -1.35, -1.68, 18.4, 14, -1.53, sand)
   box(0, -1.35, -0.25, w, 1.43, 0.08, stone)
   for (let i = 0; i < 8; i++) {
     box(4.34, -0.65, i ? 0.29 + (i-1)*0.262 : -1.53, 18.82, 1.51 - 0.215*i, 0.29 + i*0.262, i % 2 ? sand : stone)
@@ -68,14 +161,6 @@ function facade(f) {
     for (const y of [1.5,13.56]) box(x-0.62, y, -0.23, x+0.62, y+0.31, 0.33, pale)
   }
   for (const x of [9.5,13.7]) column(f,x,-0.36,1.51,13.95,0.67)
-  for (const x of [2.64,20]) {
-    arch(f,x,7.2,10.41,0.68,0.17,0.18,pale,sand)
-    box(x-0.86,7.04,0,x+0.86,7.2,0.19,pale)
-    box(x-0.83,11.98,0,x+0.83,12.87,0.12,stone)
-    medallion(f,x,9.81,0.116,0.19,pale,stone)
-    face([[x-0.32,7.42,0.14],[x+0.35,7.42,0.14],[x+0.23,9.58,0.14],[x-0.21,9.58,0.14]],pale)
-    face([[x-0.44,9.44,0.165],[x-0.36,9.49,0.165],[x+0.42,7.45,0.165],[x+0.34,7.41,0.165]],reveal)
-  }
   for (const x of [7.4,11.6,15.8]) {
     panel(f,x-0.81,1.51,x+0.81,5.39,-1.49,wood)
     for (const a of [x-0.41,x+0.41]) {
@@ -83,11 +168,18 @@ function facade(f) {
     }
     for (const a of [x-0.95,x+0.95]) box(a-0.14,1.53,-1.53,a+0.14,5.82,-1.33,pale)
     box(x-1.1,5.39,-1.53,x+1.1,6.44,-1.32,stone)
-    box(x-1.23,6.35,-1.53,x+1.23,6.58,-1.15,pale)
-    medallion(f,x,6.18,-1.1,0.33,sand,stone,0.74)
+    box(x-1.16,5.55,-1.33,x+1.16,5.72,-1.24,pale)
+    box(x-1.23,6.22,-1.33,x+1.23,6.4,-1.18,reveal)
+    box(x-1.3,6.4,-1.53,x+1.3,6.63,-1.07,stone)
+    boss(f,x,6.18,-1.32,-1.02,0.44,0.76)
     box(x-0.71,7.62,-1.53,x+0.71,8.79,-1.445,stone)
     panel(f,x-0.7,9.57,x+0.7,12.93,-1.49,glass,9.375)
-    box(x-0.79,9.44,-1.53,x+0.79,9.57,-1.31,pale)
+    for (const s of [-1,1]) {
+      const u = x + s*0.77
+      box(u-0.07,9.57,-1.53,u+0.07,12.93,-1.31,stone)
+    }
+    box(x-0.84,12.93,-1.53,x+0.84,13.09,-1.31,stone)
+    box(x-0.84,9.44,-1.53,x+0.84,9.57,-1.26,pale)
   }
   box(0,13.95,-1.57,w,16.43,0.265,stone)
   for (const y of [13.95,14.32,15.88,16.23]) box(-0.11,y,-0.1,w+0.11,y+0.13,0.46,pale)
@@ -101,14 +193,8 @@ function facade(f) {
     ], { plumbFirst: true })
     face([[end,16.65,0.64],[c,22.57,0.64],[11.8,20.23,-1],[end,15.73,-1]],roof)
     face([[end,16.18,0.6],[c,22.1,0.6],[c,22.1,0.16],[end,16.18,0.16]],sand)
-    for (let i = 0; i < 4; i++) {
-      const y = 17.8 + i*0.28
-      face([[c+s*0.88,y,0.27],[c+s*1.25,y-0.31,0.27],
-        [c+s*(2.8+i*0.38),y+0.22,0.27],[c+s*1.2,y+0.18,0.27]],pale)
-    }
   }
-  medallion(f,c,18.48,0.36,1.18,reveal,pale,0.81)
-  medallion(f,c,18.48,0.39,0.91,stone,sand,0.8)
+  cartouche(f,c)
 }
 
 function side(f) {

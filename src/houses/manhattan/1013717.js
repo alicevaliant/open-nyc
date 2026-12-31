@@ -3,6 +3,9 @@ import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
 import { corniceBands } from '../../kit/cornice.js'
 import { rectReveal, sashFrame } from '../../kit/sash.js'
+import { cappedSteps } from '../../kit/entrances.js'
+import { sweptRail, turned } from '../../kit/profiles.js'
+import { roundel } from '../../kit/roundels.js'
 import { bars } from '../../kit/bars.js'
 import { wallPlan } from '../../facades.js'
 import { lettering } from '../../lettering.js'
@@ -109,19 +112,45 @@ function entrance(f, hole) {
       panel(f, s, h + 0.38, s + 0.022, h + 0.76, 0.298, stone)
     }
   }
+  // The three narrower tablets and the two over the piers share a shelf.
+  box(l, h + 0.226, 0.16, r, h + 0.272, 0.238, edge)
+  for (const a of [x - 0.51, x, x + 0.51]) {
+    box(a - 0.112, h + 0.272, 0.18, a + 0.112, h + 0.77, 0.234, stone)
+    box(a - 0.086, h + 0.155, 0.18, a + 0.086, h + 0.226, 0.227, shadow)
+    for (const s of [-0.045, 0.045])
+      panel(f, a + s - 0.012, h + 0.286, a + s + 0.012, h + 0.76, 0.239, shadow)
+  }
   box(l - 0.52, h + 0.77, 0, r + 0.52, h + 0.88, 0.377, shadow)
-  box(l - 0.64, h + 0.88, 0, r + 0.64, h + 1.02, 0.486, edge)
+  box(l - 0.64, h + 0.88, 0, r + 0.64, h + 0.95, 0.486, edge)
+  box(l - 0.60, h + 0.95, 0, r + 0.60, h + 1.02, 0.435, stone)
 }
 
 // Looped ironwork at the parlor windows and along the areaway.
-function fence({ box, face }, l, r, y, z, n) {
+function fence(f, l, r, y, z, n, rings = false) {
+  const { box, face } = f
   for (const h of [0, 0.79]) box(l, y + h, z - 0.04, r, y + h + 0.054, z + 0.04, iron)
   const dx = (r - l) / n
+  if (rings) {
+    // A shallow V catches the chamfered rings and keeps the uprights legible edge-on.
+    for (let i = 0; i <= n; i++) {
+      const x = l + i * dx
+      for (const s of [-1, 1]) {
+        const side = x + s * 0.021
+        face([[x, y + 0.11, z + 0.026], [side, y + 0.11, z - 0.018],
+          [side, y + 0.72, z - 0.018], [x, y + 0.72, z + 0.026]], iron)
+      }
+    }
+  }
   for (let i = 0; i < n; i++) {
     const x = l + (i + 0.5) * dx
+    if (rings) roundel(f, { x, y: y + 0.42, segments: 8 }, ({ band }) =>
+      band(dx * 0.34, z, dx * 0.5, z + 0.018, iron))
+    // Adjacent hoops share a picket; the wider areaway loops stay separate.
+    const bend = rings ? 0.5 : 0.41
+    const loop = [[0, 0.052], [bend, 0.12], [bend, 0.71], [0, 0.79]]
     for (const s of [-1, 1]) {
-      const loop = [[0, 0.052], [0.41, 0.12], [0.41, 0.71], [0, 0.79]]
       for (let j = 1; j < loop.length; j++) {
+        if (rings && j === 2) continue
         const at = (k, t) => [x + (loop[k][0] * dx + t) * s, y + loop[k][1], z]
         face([at(j-1, -0.019), at(j, -0.019), at(j, 0.019), at(j-1, 0.019)], iron)
       }
@@ -129,31 +158,53 @@ function fence({ box, face }, l, r, y, z, n) {
   }
 }
 
+// The stair rail levels and turns away from the stair around a low newel.
+function stairRail(f, x, side, landing, foot, step) {
+  const { box, face } = f, radius = 0.23, bend = foot - radius - 0.05
+  const section = [[-0.04, 0, iron], [0.04, 0, iron], [0.04, 0.076, 0x43404a], [-0.04, 0.076, iron]]
+  const height = sweptRail(f, x, {
+    section, path: [[0.2, landing + 0.78], [1.08, landing + 0.78], [bend, step + 0.78]],
+  })
+  for (let i = -2; i <= 8; i++) {
+    const z = 1.08 + i * 0.31, h = landing - step * Math.max(i, 0)
+    box(x - 0.027, h - 0.02, z - 0.024, x + 0.027, height(z) + 0.024, z + 0.024, iron)
+  }
+  const post = x + side * radius, end = bend + radius, top = height(bend)
+  let prev
+  for (let i = 0; i <= 4; i++) {
+    const angle = i * Math.PI / 8
+    const row = section.map(([s, t]) => {
+      const r = radius - side * s
+      return [post - side * r * Math.cos(angle), top + t, bend + r * Math.sin(angle)]
+    })
+    if (prev) for (let j = 0; j < 4; j++) {
+      const k = (j + 1) % 4
+      face([prev[j], row[j], row[k], prev[k]], section[j][2])
+    }
+    if (i < 4 && i % 2 === 0) {
+      const a = post - side * radius * Math.cos(angle), z = bend + radius * Math.sin(angle)
+      box(a - 0.028, step, z - 0.028, a + 0.028, top + 0.03, z + 0.028, iron)
+    }
+    prev = row
+  }
+  box(post - 0.064, step, end - 0.064, post + 0.064, top + 0.08, end + 0.064, iron)
+  turned(f, post, end, { segments: 8, color: 0x393844, profile: [
+    [top + 0.08, 0.054], [top + 0.14, 0.078], [top + 0.21, 0.029],
+  ] })
+  box(post - 0.03, top + 0.21, end - 0.03, post + 0.03, top + 0.224, end + 0.03, iron)
+}
+
 function stoop(f, y) {
-  const { box, face, length: w } = f
+  const { box, length: w } = f
   box(0.19, -0.5, 0, 3.02, y, 1.1, shadow)
   box(0.19, y - 0.13, 0, w, y, 1.12, stone)
-  const step = y / 11
-  for (let i = 1; i <= 10; i++) {
-    const h = y - i * step, z = 1.1 + i * 0.31
-    box(0.19, -0.5, z - 0.31, 3.02, h, z, 0x75524c)
-    box(0.18, h - 0.048, z - 0.31, 3.03, h, z + 0.036, 0xbfa593)
-  }
-  for (const x of [0.27, 2.93]) {
-    box(x - 0.035, y + 0.78, 0, x + 0.035, y + 0.85, 1.1, iron)
-    for (let i = -3; i <= 10; i++) {
-      const z = 1.08 + i * 0.31, h = y - step * Math.max(i, 0)
-      box(x - 0.027, h - 0.02, z - 0.024, x + 0.027, h + 0.82, z + 0.024, iron)
-    }
-    const rail = (z, h) => [[-0.042, 0], [0.042, 0], [0.042, 0.08], [-0.042, 0.08]]
-      .map(([s, t]) => [x + s, h + t + 0.775, z])
-    const a = rail(1.08, y), b = rail(4.18, step)
-    for (let i = 0; i < 4; i++) {
-      const j = (i + 1) % 4
-      face([a[i], b[i], b[j], a[j]], iron)
-    }
-  }
-  fence(f, 3, w, y, 1.06, 29)
+  const foot = cappedSteps(f, {
+    start: 1.1, height: y, risers: 11, run: 0.31, bottom: -0.5, thickness: 0.048, nosing: 0.036,
+    body: [0.19, 3.02, 0x684b43], tread: [0.18, 3.03, 0xbfa593],
+  })
+  stairRail(f, 0.54, -1, y, foot, y / 11)
+  stairRail(f, 2.66, 1, y, foot, y / 11)
+  fence(f, 2.66, w, y, 1.06, 37, true)
   box(3, -0.24, 4, w, 0.19, 4.22, shadow)
   fence(f, 3, w, 0.19, 4.12, 25)
 }
