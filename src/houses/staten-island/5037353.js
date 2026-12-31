@@ -1,22 +1,65 @@
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
+import { rakeBands } from '../../kit/rake.js'
+import { roundel } from '../../kit/roundels.js'
 import { panel } from '../../kit/panel.js'
 
 const grade = -1.78
 const rock = 0x64524b, mortar = 0x89776b, granite = 0xa4927f
 const recess = 0x322c2b, jamb = 0x776154, slate = 0x536171
 
-function courses(f, height) {
+// Irregular dark blocks rather than lines for the joints. On a gable, taper
+// the end stones of each bed into the rakes, including above the oculus.
+const stones = [0x4c4443, 0x574949, 0x494143, 0x5e504b, 0x514948, 0x524547, 0x564f4b]
+function courses(f, left, right = left, peak, base = 0) {
   const w = f.length
-  f.box(0, -0.42, -0.03, w, 0.51, 0.052, jamb)
-  f.box(0, 0.5, -0.01, w, 0.61, 0.091, mortar)
-  for (let i = 0; i < (height - 0.84) / 0.28; i++) {
-    const y = 0.61 + i * 0.28
-    panel(f, 0, y, w, y+0.021, 0.012, mortar)
-    for (let x = 0.2 + (i % 3)*0.32; x < w-0.03; x += 0.93) {
-      panel(f, x, y+0.021, x+0.023, y+0.28, 0.012, mortar)
-    }
+  if (!base) {
+    f.box(0, -0.42, -0.03, w, 0.51, 0.052, jamb)
+    f.box(0, 0.5, -0.01, w, 0.61, 0.091, mortar)
   }
+  const [cx, height] = peak ?? [0, Math.min(left, right)]
+  const start = y => y > left ? cx*(y-left)/(height-left) : 0
+  const end = y => y > right ? w-(w-cx)*(y-right)/(height-right) : w
+  const widths = [0.88, 1.08, 0.69, 0.88, 0.76, 0.97]
+  let y = 0.61
+  for (let i = 0; y < height-0.16; i++) {
+    const h = Math.min(height-0.06, y+[0.20, 0.24, 0.19, 0.22][i%4])
+    let x = start(y), top = start(h)
+    for (let j = 0; h > base && x < end(y); j++) {
+      const width = j ? widths[(j+i)%widths.length] : 0.36+(i*0.39)%0.72
+      const last = x+width > end(h)-0.32
+      const r = last ? end(y) : x+width, t = last ? end(h) : r
+      f.face([[x,y,0.021],[r,y,0.021],[t,h,0.021],[top,h,0.021]],stones[(3*j+i*i+i)%stones.length])
+      x = top = r+0.031
+    }
+    y = h+0.032
+  }
+}
+
+function fascia(f, a, b, gable = false) {
+  const drop = gable ? 0.16 : 0.29
+  rakeBands(f, a, b, [
+    [-drop,-0.07,0.19,0x3d3532],
+    [-0.07,0,0.19,slate],
+  ], { back: 0 })
+  const [x,y] = a, [r,h] = b
+  f.face([[x,y-drop,0],[r,h-drop,0],[r,h-drop,0.19],[x,y-drop,0.19]],recess)
+  for (const [u,v] of [a,b]) {
+    if (gable && u > 0 && u < f.length) continue
+    f.face([[u,v-drop,0],[u,v,0],[u,v,0.19],[u,v-drop,0.19]],recess)
+  }
+}
+
+function gableEnd(f, a, peak, b) {
+  const crown = [Math.hypot(peak[0]-a[0], peak[2]-a[2]),peak[1]]
+  courses(f,a[1],b[1],crown)
+  fascia(f,[0,a[1]],crown,true)
+  fascia(f,crown,[f.length,b[1]],true)
+}
+
+function eaves(f, a, b, base) {
+  courses(f,a[1],b[1],null,base)
+  fascia(f,[0,a[1]],[f.length,b[1]])
 }
 
 function arch(f, x, width, bottom, top, door = false) {
@@ -32,13 +75,14 @@ function arch(f, x, width, bottom, top, door = false) {
     const m = arc(i,radius+trim,depth), n = arc(a,radius+trim,depth)
     face([p,q,[x,spring,0.095]],color,door ? 0 : 9.375)
     face([p,q,v,u],recess)
-    face([arc(i,radius+0.042,depth),arc(a,radius+0.042,depth),n,m],i%3 === 0 ? granite : mortar)
+    const lip = j => arc(j,radius+trim*0.55,depth+0.09)
+    face([u,v,lip(a),lip(i)],jamb)
+    face([lip(i),lip(a),n,m],i%3 === 0 ? 0xb09d88 : granite)
     face([m,n,arc(a,radius+trim,0),arc(i,radius+trim,0)],jamb)
-    face([u,v,arc(a,radius+0.042,depth),arc(i,radius+0.042,depth)],granite,0,1.08)
   }
   for (const a of [l-trim,r]) {
     box(a,bottom,0,a+trim,spring,depth,jamb)
-    box(a-0.04,spring-0.1,0,a+trim+0.04,spring,depth+0.067,granite)
+    box(a-0.04,spring-0.1,0,a+trim+0.04,spring,depth+0.09,granite)
     for (let y = bottom+0.24; y < spring-0.12; y += 0.31) {
       panel(f,a,y,a+trim,y+0.032,depth+0.004,granite)
     }
@@ -57,19 +101,22 @@ function arch(f, x, width, bottom, top, door = false) {
   }
 }
 
-function eye({ face }, x, y, r) {
-  const p = (i,a,z) => [x+a*Math.sin(i*Math.PI/12),y+a*Math.cos(i*Math.PI/12),z]
-  for (let i = 0; i < 24; i++) {
-    const a = i+1
-    face([p(i,r,0.08),p(a,r,0.08),[x,y,0.08]],0x334652,9.375)
-    face([p(i,r,0.08),p(a,r,0.08),p(a,r,0.3),p(i,r,0.3)],recess)
-    face([p(i,r,0.3),p(a,r,0.3),p(a,r+0.21,0.3),p(i,r+0.21,0.3)],i%3 ? mortar : granite)
-    face([p(i,r+0.21,0.3),p(a,r+0.21,0.3),p(a,r+0.21,0),p(i,r+0.21,0)],jamb)
-  }
+function eye(f, x, y, r) {
+  // The return, especially the foot of the east circle, catches light
+  // inside a darker outer surround. Keep the measured disc at the back.
+  roundel(f,{ x, y, segments: 24, clockwise: true },({ fan, band }, i) => {
+    fan(r,0.08,0x293845,9.375)
+    band(r,0.08,r+0.045,0.21,0x7b8590,0,0.84-0.28*Math.cos((i+0.5)*Math.PI/12))
+    band(r+0.045,0.21,r+0.045,0.3,recess)
+    band(r+0.045,0.3,r+0.12,0.36,granite)
+    band(r+0.12,0.36,r+0.21,0.29,i%3 ? jamb : mortar)
+    band(r+0.21,0.29,r+0.21,0,jamb)
+  })
 }
 
 // Coordinates are x along the south wall and positive depth northward.
-function shell(f, ring, fit) {
+function shell(frame, ring, fit) {
+  const f = frame(0)
   const { face, length: w } = f, [a,b] = ring, u = TILE / 4096
   const co = (b[0]-a[0])*u/w, si = (b[1]-a[1])*u/w
   const plan = ring.map(([x,z]) => [u*((x-a[0])*co+(z-a[1])*si),u*((x-a[0])*si-(z-a[1])*co)])
@@ -99,6 +146,13 @@ function shell(f, ring, fit) {
   const peak = [15.18,6.13,2.84], back = [15.18,6.13,-0.07]
   run(p(1),p(2),peak,p(3),p(4),back,p(1))
   roof(p(1),p(2),peak,back); roof(peak,p(3),p(4),back)
+  eaves(f,n(0),n(1))
+  // The lower porch leaves two wedges of the nave visible beneath the eave.
+  eaves(frame(1,4),n(1),n(4),4)
+  eaves(frame(4),n(4),n(5))
+  gableEnd(frame(5),n(5),east,n(6))
+  gableEnd(frame(2),p(2),peak,p(3))
+  eaves(frame(3),p(3),p(4))
   f.box(14.88,5.81,2.1,15.54,7.68,2.81,rock)
   f.box(14.81,7.68,2.03,15.61,7.84,2.88,mortar)
   // The north wing has its own ridge parallel to, but lower than, the nave.
@@ -139,21 +193,19 @@ function tower({ face, box }, top) {
 }
 
 export function draw(batch,{ ring, fit }) {
-  const frame = i => rowFrame(batch,ring[i],ring[(i+1)%ring.length],grade)
+  const frame = (i,j = (i+1)%ring.length) => rowFrame(batch,ring[i],ring[j],grade)
   const s = frame(0), east = frame(5), porch = frame(2), returnWall = frame(3)
-  shell(s,ring,fit)
+  shell(frame,ring,fit)
   tower(s,fit.tower)
-  courses(s,5.46); courses(east,5.49); courses(porch,4.1); courses(returnWall,4.1)
   arch(s,3.2,1.45,0.17,3.17,true)
   eye(s,3.2,4.2,0.59)
   for (const x of [8.62,11.6]) arch(s,x,1.14,1.12,4.37)
-  courses(frame(4),5.35)
   arch(frame(4),3.09,1.14,1.12,4.37)
   arch(porch,2.29,1.96,0.16,3.57,true)
   arch(returnWall,1.47,0.98,1.02,3.16)
   for (const x of [4.06,6.02,7.78]) arch(east,x,0.98,1.41,x===6.02 ? 6.04 : 4.49)
   eye(east,6.02,7.56,1.015)
   const base = frame(20)
-  courses(base,9.16)
+  courses(base,9.16); courses(frame(21),9.16)
   arch(base,2.19,1.47,0.16,3.12,true)
 }

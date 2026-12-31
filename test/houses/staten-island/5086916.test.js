@@ -47,7 +47,24 @@ test('Kreischer: pitched and stepped roofs, open lookout, portico and south ligh
   assert.ok((front(apex.x + 0.46, 9.55)?.z ?? -99) < apex.z)
 })
 
-test('Kreischer: gable, spire and photographed window groups project onto the source', () => {
+test('Kreischer: three diamond panels per south porch bay and a clear stair between descending rails', () => {
+  const south = (d, y) => probe([14, y, -d], [-1, 0, 0]).x
+  const start = 1.243, end = 8.166, pitch = (end - start) / 9
+  for (let i = 0; i < 9; i++) {
+    const d = start + (i + 0.5) * pitch
+    near(south(d, 1.17), 6.213) // filled center, not crossed sticks
+    assert.ok(south(d - 0.245, 1.08) < 5) // see through the open corner
+    near(south(d, 1.65), 6.273) // raised cap
+  }
+  near(south(start + 3 * pitch, 0.35), 6.383)
+  near(south(start + 4 * pitch, 0.35), 6.108)
+  near(probe([1.4, 1.24, 0.62], [1, 0, 0]).x, 1.981)
+  near(top(2.04, -1.07).y, 1.14)
+  near(top(3.04, -1.07).y, 0.162)
+  near(top(4.08, -1.07).y, 1.14)
+})
+
+test('Kreischer: gable, rake brackets, spire and photographed window groups project onto the source', () => {
   const [angle, distance, f, eye, a, b, c] = spec.fit.projection
   const axis = new Vector3(a, b, c)
   const turn = axis.length()

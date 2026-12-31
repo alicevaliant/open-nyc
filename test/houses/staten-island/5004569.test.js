@@ -41,6 +41,18 @@ test('Calvary: guards over inset glass, arched entrance, tread sequence and belf
   for (let i = 0; i < 7; i++) near(top(14, -0.7 - i * 0.302).height, 1.211 - i * 1.21 / 7)
 })
 
+test('Calvary: recessed round heads, lower panel uprights and staggered lights behind the guards', () => {
+  for (const x of [3.78, 5.69, 7.6]) {
+    // A rising ray clears the lip and catches the return over the glass.
+    near(probe([x, 7.6455, -0.4], [0, 1, 1]).depth, 0.165)
+    near(front(x, 8.235).depth, 0.086)
+    for (const side of [-1, 1]) near(front(x + side * 0.41, 2.7).depth, 0.119)
+    near(front(x, 6.83).depth, 0.106)
+  }
+  for (const [x, y] of [[4.16, 5.85], [6.04, 5.77], [8.1, 5.29]]) near(front(x, y).depth, 0.183)
+  near(front(8.1, 5.85).depth, 0.231)
+})
+
 test('Calvary: bounded, nondegenerate packed mesh', () => {
   assert.ok(index.length / 3 < 12000)
   for (const { x, y, z } of points) {

@@ -117,7 +117,7 @@
         720
       ],
       "sha256": "c34f3a54577f5f23c95ddeb0ef4ef03a03f1d0d0750212723ce7a4bae29ca051",
-      "observed": "Cream and burgundy framed second floor above shaded veranda, diamond porch rails, stairs and slender two-tone posts. Left open turret with pale perforated balustrade and steep flaring cap. Two visible pointed dormers. South-facing gable has three close sash then two spaced ones below paired attic lights. Two tall light masonry stacks and a shorter one. Low green sided addition with short shingled hoods and right step. Tree hides the joint, fence and car obscure grade.",
+      "observed": "Cream and burgundy framed second floor above shaded veranda, stairs and slender two-tone posts. The two clearest porch bays each show three pale diamonds with dark red centers. Sloping rails flank the steps; pale piers interrupt the shadow under the deck. Left open turret with pale perforated balustrade and steep flaring cap. Two visible pointed dormers. South-facing gable has three close sash then two spaced ones below paired attic lights. Three dark brackets project beneath the pale-edged right rake against the green gable. Two tall light masonry stacks and a shorter one. Low green addition with horizontal courses, a red corner board, short shingled hoods and right step. Tree hides the joint, fence and car obscure grade.",
       "marksPx": [
         [
           318,
@@ -259,7 +259,7 @@
       -0.109414,
       -0.011966
     ],
-    "method": "Approximate pinhole fit to oblique preview: azimuth θ, distance L, focal pixels f, eye E and rotation vector radians. Rotate [x cos θ + d sin θ, E − y, L − x sin θ + d cos θ], divide first two coordinates by third, multiply by f and add [480,360]. Laser and photo controls constrain overall registration; not a surveyed camera. Marks in pixels: turret balcony, two stack caps, gable tip, hip corner, annex eave, porch west, south corner top and foot, porch end and two gable eave points. Controls [x,d,y,u,v] compare packed corners, dormer peaks and tower apex against marks on the same photograph, not independent validation.",
+    "method": "Approximate pinhole fit to oblique preview: azimuth θ, distance L, focal pixels f, eye E and rotation vector radians. Rotate [x cos θ + d sin θ, E − y, L − x sin θ + d cos θ], divide first two coordinates by third, multiply by f and add [480,360]. Laser and photo controls constrain overall registration; not a surveyed camera. Marks in pixels: turret balcony, two stack caps, gable tip, hip corner, annex eave, porch west, south corner top and foot, porch end and two gable eave points. Controls [x,d,y,u,v] compare packed corners, dormer peaks, tower apex and lower left corners of the three right rake blocks against marks on the same photograph, not independent validation.",
     "controls": [
       [
         -5.65,
@@ -323,8 +323,29 @@
         11.2,
         497,
         276
+      ],
+      [
+        7.28,
+        13.175,
+        10.548,
+        581,
+        286
+      ],
+      [
+        7.28,
+        14.445,
+        9.357,
+        599,
+        310
+      ],
+      [
+        7.28,
+        15.815,
+        8.072,
+        619,
+        335
       ]
     ]
   },
-  "caveats": "One oblique photograph; compacted west bays are estimates. Unseen north and east walls, inferred plan behind the veranda, roof intersections and hidden stairs simplified. Porch and tower filigree abbreviated; site fencing, vehicle and vegetation excluded. No present-day condition implied."
+  "caveats": "One oblique photograph; compacted west bays are estimates. Unseen north and east walls, inferred plan behind the veranda, roof intersections and hidden stairs simplified. Porch diamond pitch repeated from the clearest bays. Infill solidity, pier spacing, siding pitch and bracket depth inferred; dark backing stands in for the space under the deck. Porch and tower filigree abbreviated; site fencing, vehicle and vegetation excluded. No present-day condition implied."
 }

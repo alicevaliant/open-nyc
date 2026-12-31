@@ -1,5 +1,6 @@
 import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
+import { rakeBands } from '../../kit/rake.js'
 import { TILE } from '../../geo.js'
 
 const wood = 0x64383a, rail = 0xdac195, buff = 0xdbc299, sage = 0x87917b
@@ -33,6 +34,28 @@ function trim({ box, face }, l, r, z, posts) {
   }
 }
 
+// Height follows the handrail on both the level bays and the stair runs.
+function lattice({ face }, pt, count) {
+  for (const [y, color] of [[0.91, rail], [1.61, wood]]) {
+    const section = [[y, -0.06], [y, 0.06], [y + 0.09, 0.06], [y + 0.09, -0.06]]
+    for (let j = 0; j < 4; j++) {
+      const a = section[j], b = section[(j + 1) % 4]
+      face([pt(0, ...a), pt(1, ...a), pt(1, ...b), pt(0, ...b)], color, 0, j === 0 ? 0.65 : 1)
+    }
+  }
+  for (let j = 0; j < count; j++) {
+    const p = (t, y, out = 0) => pt((j + t) / count, y, out)
+    const lozenge = (r, h) => [p(0.5 - r, 1.3), p(0.5, 1.3 - h), p(0.5 + r, 1.3), p(0.5, 1.3 + h)]
+    const outer = lozenge(0.5, 0.32), inner = lozenge(0.39, 0.226)
+    face(inner, 0x844c48)
+    for (let i = 0; i < 4; i++) {
+      const k = (i + 1) % 4
+      face([outer[i], outer[k], inner[k], inner[i]], rail)
+    }
+    if (j) face([p(-0.04, 1, 0.02), p(0.04, 1, 0.02), p(0.04, 1.61, 0.02), p(-0.04, 1.61, 0.02)], rail)
+  }
+}
+
 // Preserve the irregular mapped perimeter at deck height. The low roof steps
 // follow the veranda, not the inner walls of the two-storey volume.
 function veranda(f, ring) {
@@ -42,25 +65,41 @@ function veranda(f, ring) {
   const deck = plan.map(([x, z]) => [x, 0.81, z])
   const indices = earcut(plan.flat())
   for (let i = 0; i < indices.length; i += 3) face(indices.slice(i, i + 3).map(j => deck[j]), 0x81605a)
+  const pier = ([x, , z]) => box(x - 0.17, -1.2, z - 0.17, x + 0.17, 0.6, z + 0.17, 0xb49f84)
   for (let i = 0; i < deck.length; i++) {
     const p = deck[i], q = deck[(i + 1) % deck.length]
-    face([p, q, [q[0], -1.2, q[2]], [p[0], -1.2, p[2]]], 0x796156, 0, 0.75)
-    if (i > 3 && i < 17) continue
-    const n = Math.ceil(Math.hypot(q[0] - p[0], q[2] - p[2]) / 2.56)
-    const pt = (t, h) => [p[0] + (q[0] - p[0]) * t, h, p[2] + (q[2] - p[2]) * t]
-    // Perimeter posts and crossed infill stop at the opening above the steps.
+    const dx = q[0] - p[0], dz = q[2] - p[2], length = Math.hypot(dx, dz)
+    const pt = (t, h, out = 0) => [p[0] + dx * t - dz * out / length, h, p[2] + dz * t + dx * out / length]
+    const band = (lo, hi, color, out = 0) =>
+      face([pt(0, lo, out), pt(1, lo, out), pt(1, hi, out), pt(0, hi, out)], color)
+    if (i > 3 && i < 17) {
+      face([p, q, [q[0], -1.2, q[2]], [p[0], -1.2, p[2]]], 0x796156, 0, 0.75)
+      continue
+    }
+    // Dark backing between the pale piers, behind the burgundy deck edge.
+    band(-1.2, 0.64, 0x403735, -0.105)
+    band(0.6, 0.81, wood)
+    face([pt(0, 0.6), pt(1, 0.6), pt(1, 0.6, -0.105), pt(0, 0.6, -0.105)], dark)
+    band(4.08, 4.35, dark)
+    band(4, 4.08, 0xb39b79)
+    const n = Math.ceil(length / 2.56)
     for (let j = 0; j < n; j++) {
       const [x, , z] = pt(j / n, 0)
       for (const [lo, hi, r, color] of [[0.8, 1.92, 0.079, buff], [1.92, 3.83, 0.048, wood], [3.83, 4.46, 0.072, buff]]) {
         box(x - r, lo, z - r, x + r, hi, z + r, color)
       }
       for (const y of [2, 3.54]) box(x - 0.072, y, z - 0.072, x + 0.072, y + 0.12, z + 0.072, rail)
-      if (i === 0 && j === 1) continue
-      for (const y of [0.91, 1.61]) face([pt(j / n, y), pt((j + 1) / n, y), pt((j + 1) / n, y + 0.092), pt(j / n, y + 0.092)], wood)
-      for (let m = 0; m < 3; m++) {
-        const l = (j + m / 3) / n, r = (j + (m + 1) / 3) / n
-        for (const [y, h] of [[0.963, 1.578], [1.578, 0.963]]) face([pt(l, y), pt(r, h), pt(r, h + 0.066), pt(l, y + 0.066)], rail)
+      pier(pt(j / n, 0))
+      if (i === 0 && j === 1) {
+        for (const t of [j / n, 1]) {
+          const [u, , start] = pt(t, 0)
+          const end = 1.07
+          box(u - 0.08, -1.2, end - 0.08, u + 0.08, 1.14, end + 0.08, buff)
+          lattice(f, (s, h, out) => [u + out, h - 0.648 * s, start + (end - start) * s], 2)
+        }
+        continue
       }
+      lattice(f, (s, h, out) => pt((j + s) / n, h, out), Math.round(length / n / 0.76))
     }
     const lip = (v, y) => [v[0], y, v[2]]
     const inner = i === 3 ? v => [4.02, 5.06, Math.min(-3.05, v[2])] : v => [Math.max(-8.62, Math.min(4.02, v[0])), 5.06, Math.min(-3.05, v[2])]
@@ -69,6 +108,7 @@ function veranda(f, ring) {
     if (Math.hypot(c[0] - d[0], c[2] - d[2]) < 0.001) face([lip(p, 4.49), lip(q, 4.49), c], 0x949da1, 5)
     else face([lip(p, 4.49), lip(q, 4.49), c, d], 0x949da1, 5)
   }
+  pier(deck[4])
   box(6.137, 0.79, -8.22, 6.268, 4.46, -8.1, wood)
   for (let i = 0; i < 5; i++) box(2.14, -1.2, -0.45, 3.97, 0.81 - i * 0.162, 0.054 + 0.27 * i, 0xbab3a3)
 }
@@ -129,11 +169,18 @@ function roof(f) {
   box(a[0], 7.59, c[2], b[0], 7.7, a[2], wood)
   // South gable crosses the long hip.
   const s = south(f), peak = [12.18, 12.08, 7.32]
-  s.face([[8, 7.7, 7], [12.18, 12.08, 7], [16.85, 7.7, 7]], sage)
+  s.face([[8, 7.7, 7], [12.18, 12.08, 7], [16.85, 7.7, 7]], 0x58675b)
   for (const x of [8, 16.85]) {
-    const t = [x, 7.7, peak[2]], u = [x, 7.56, peak[2]]
+    const t = [x, 7.7, peak[2]]
     s.face([t, peak, [12.18, 12.08, -0.53], [x, 7.7, -0.53]], shingle, 5, x === 8 ? 1 : 0.82)
-    s.face([t, u, [12.18, 11.91, peak[2]], peak], wood)
+    rakeBands(s, t, peak, [[-0.16, 0, peak[2], wood], [-0.26, -0.16, peak[2], 0xc3a47f]])
+    s.face([[x, 7.44, 7], [x, 7.44, peak[2]], [12.18, 11.82, peak[2]], [12.18, 11.82, 7]], 0x986b4d)
+  }
+  // Three projecting blocks are legible under the right-hand rake only.
+  for (const d of [13.28, 14.55, 15.92]) {
+    const y = 11.82 - (d - 12.18) * 4.38 / 4.67
+    s.box(d - 0.105, y - 0.24, 7, d + 0.105, y + 0.1, 7.28, wood)
+    s.box(d - 0.074, y - 0.43, 7, d + 0.074, y - 0.24, 7.14, dark)
   }
   for (const x of [11.54, 12.55]) {
     light(s, x, 7, 8.78, 10.03, 0.392, true)
@@ -166,10 +213,17 @@ function annex(f, s) {
     box(7, 4.081, -r, a, b, -l, wood)
     for (const d of [l, r]) face([[7, 4.92, -d], [a, b, -d], [7, b, -d]], wood)
   }
-  for (let i = 0; i < 18; i++) {
-    const h = 0.98 + i * 0.178
-    s.face([[12.24, h, 10.228], [18.13, h, 10.228], [18.13, h + 0.024, 10.228], [12.24, h + 0.024, 10.228]], 0x586350)
+  // Lap the boards on both visible fronts rather than striping a flat panel.
+  for (const [l, r, z] of [[8.85, 12.24, 9.16], [12.24, 18.13, 10.22]]) {
+    for (let i = 0; i < 18; i++) {
+      const y = 0.82 + i * 0.18
+      const course = (a, b, u, v, color) => s.face([[l, y + a, z + u], [r, y + a, z + u],
+        [r, y + b, z + v], [l, y + b, z + v]], color)
+      course(0, 0.09, 0.018, 0.046, 0x767f6d)
+      course(0.09, 0.18, 0.046, 0.018, sage)
+    }
   }
+  s.box(12.2, 0.8, 10.14, 12.37, 4.09, 10.29, wood)
   light(s, 15.69, 10.23, 1.4, 3.35, 0.486, true)
   light(s, 11.25, 9.16, 1.34, 3.39, 0.427)
   for (const [x, z] of [[9.79, 9.16], [17.39, 10.23]]) {

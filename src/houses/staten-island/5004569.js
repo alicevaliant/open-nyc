@@ -1,15 +1,14 @@
 import earcut from 'earcut'
 import { TILE } from '../../geo.js'
-import { rowFrame } from '../../row-frame.js'
+import { brickFace, rowFrame } from '../../row-frame.js'
+import { panel } from '../../kit/panel.js'
+import { roundel } from '../../kit/roundels.js'
 import { bars } from '../../kit/bars.js'
 import { trimBands } from '../../kit/trim.js'
 
-const brick = 0x9c5943, shade = 0x744235, stone = 0x986c56, slate = 0x57525a,
-  border = 0x493430, oak = 0x784736, cream = 0xe5d5af, iron = 0x312728, gold = 0xdab369
+const brick = 0x89594b, shade = 0x67443c, stone = 0x986c56, slate = 0x57525a,
+  border = 0x493430, oak = 0x784736, cream = 0xe5d5af, iron = 0x312728
 const rect = (l, y, r, h) => [[l, y], [r, y], [r, h], [l, h]]
-function panel(f, l, y, r, h, z, c) {
-  f.face(rect(l, y, r, h).map(p => [...p, z]), c)
-}
 function fill(points, holes, put) {
   const ids = earcut(points.flat(), holes)
   for (let i = 0; i < ids.length; i += 3) put(ids.slice(i, i + 3).map(j => points[j]))
@@ -19,9 +18,9 @@ function roofs(f, ring) {
   const { box, face, length: w } = f
   const [a, b] = ring[0], unit = TILE / 4096
   const p = ring.map(([x, z]) => [(x - a) * unit, (b - z) * unit])
-  function volume(plan, level, skip = 0, bottom = 1.75, color = shade) {
+  function volume(plan, level, skip = 0, bottom = 1.75, color = shade, light = 0.43) {
     const top = ([x, d]) => [x, level(x, d), -d]
-    fill(plan, [], tri => face(tri.map(top), slate, 5))
+    fill(plan, [], tri => face(tri.map(top), slate, 5, light))
     for (let i = skip; i < plan.length; i++) {
       const u = top(plan[i]), v = top(plan[(i + 1) % plan.length])
       face([u, v, [v[0], bottom, v[2]], [u[0], bottom, u[2]]], color)
@@ -29,13 +28,13 @@ function roofs(f, ring) {
   }
   // The low rear roof follows every jog of the city outline. Set the plinth
   // back at the tower door so its passage stays open below the roof datum.
-  volume([p[0], [11.96, 0], [11.96, 0.65], [w, 0.65], ...p.slice(2)], () => 1.75, 0, -0.65)
+  volume([p[0], [11.96, 0], [11.96, 0.65], [w, 0.65], ...p.slice(2)], () => 1.75, 0, -0.65, shade, 1)
   face([[w, -0.65, 0], [w, -0.65, -0.65], [w, 1.75, -0.65], [w, 1.75, 0]], shade)
   const back = x => p[11][1] - Math.max(0, x - p[11][0]) / 47
   for (const [l, r] of [[0, 5.69], [5.69, 11.96]]) {
     volume([[l, 0], [r, 0], [r, back(r)], [l, back(l)]], x => 12.75 - 1.22 * Math.abs(x - 5.69), 1)
     const point = (x, dy, z) => [x, 12.75 - 1.22 * Math.abs(x - 5.69) + dy, z]
-    face([point(l, 0, -0.04), point(r, 0, -0.04), point(r, 0, 0.24), point(l, 0, 0.24)], slate, 5)
+    face([point(l, 0, -0.04), point(r, 0, -0.04), point(r, 0, 0.24), point(l, 0, 0.24)], slate, 5, 0.43)
     face([point(l, 0, 0.24), point(r, 0, 0.24), point(r, -0.33, 0.24), point(l, -0.33, 0.24)], border)
     face([point(l, -0.33, 0.24), point(r, -0.33, 0.24), point(r, -0.33, 0), point(l, -0.33, 0)], stone)
   }
@@ -79,7 +78,7 @@ function pierced(f, outline, openings) {
     }
     fill(rim, [], tri => f.face(tri.map(p => [...p, -depth]), color))
   }
-  fill(outline, holes, tri => f.face(tri.map(p => [...p, 0]), brick))
+  fill(outline, holes, tri => f.face(tri.map(p => [...p, 0]), brick, brickFace))
 }
 
 const curve = (n, at) => Array.from({ length: n + 1 }, (_, i) => at(i / n))
@@ -92,8 +91,45 @@ function strip(f, path, z, thickness, color) {
   }
 }
 
+// The arched heads return all the way to the glass. The dark inner bead
+// stands proud of its face, but behind the bar guards.
+function lightHead(f, x) {
+  roundel(f, { x, y: 7.34, segments: 32 }, (section, i) => {
+    if (i >= 16) return
+    section.disc(0.89, -0.231, 0x667282)
+    section.band(0.89, -0.231, 0.85, -0.098, iron)
+    section.band(0.85, -0.098, 0.94, -0.073, border)
+    section.band(0.94, -0.073, 0.973, -0.29, shade)
+  })
+}
+
+// Broad colour masses, not a reconstruction of the painted subjects.
+// The pale ovals sit at different heights in each of the three fields.
+function paintedGlass(f) {
+  const indigo = 0x38496a, leaf = 0x527064, wine = 0x815363, pewter = 0x818694
+  const shard = (color, ...points) => f.face(points.map(p => [...p, -0.197]), color)
+  shard(wine, [3, 3.87], [3.3, 4.07], [3.73, 5.21], [3.1, 5.67])
+  shard(leaf, [3.4, 4.26], [4.54, 4.04], [4.48, 5.8], [3.94, 5.55])
+  shard(pewter, [3.39, 3.67], [4.47, 3.67], [4.23, 4.03], [3.71, 3.92])
+  shard(indigo, [3.07, 6.34], [4.48, 6.5], [4.48, 6.83], [3.07, 6.83])
+  shard(leaf, [4.95, 3.67], [5.68, 3.67], [5.87, 5.39], [5.34, 5.13])
+  shard(pewter, [5.81, 3.92], [6.15, 3.86], [6.28, 5.57], [5.94, 5.53])
+  shard(indigo, [6.22, 3.89], [6.46, 4.4], [6.46, 5.55], [6.33, 5.33])
+  shard(0xa3a3a5, [5.34, 6.32], [5.99, 6.32], [6.3, 6.59], [5.68, 6.53])
+  shard(indigo, [6.88, 4.03], [7.24, 3.89], [7.35, 5.45], [6.91, 5.31])
+  shard(wine, [7.41, 3.92], [7.67, 3.92], [7.57, 5.4], [7.38, 5.23])
+  shard(leaf, [7.98, 4.35], [8.39, 4.61], [8.37, 5.09], [7.84, 5.27])
+  shard(indigo, [6.91, 5.88], [8.37, 5.92], [8.37, 6.26], [6.91, 6.22])
+  for (const [x, y] of [[3.27, 5.75], [3.58, 5.19], [4.16, 5.85], [6.04, 5.77], [7.46, 5.48], [8.1, 5.29]]) {
+    roundel(f, { x, y, scaleX: 0.83, segments: 9 }, section => {
+      section.disc(0.128, -0.183, 0xa69470)
+      section.band(0.128, -0.183, 0.196, -0.183, 0xc9b896)
+    })
+  }
+}
+
 function lancets(f) {
-  const { face, box } = f
+  const { box } = f
   const arch = curve(32, t => {
     const a = Math.PI * Math.min(t, 1 - t)
     return [5.69 + (t < 0.5 ? 1 : -1) * 2.87 * Math.cos(a), 7.34 + 1.61 * Math.sin(a) + 0.93 * (1 - Math.cos(a))]
@@ -105,27 +141,24 @@ function lancets(f) {
   box(2.67, 2.19, -0.25, 8.71, 2.35, 0.12, shade)
   for (const x of [2.82, 4.74, 6.64, 8.56]) box(x - 0.084, 2.35, -0.29, x + 0.084, 7.34, -0.046, border)
   for (const center of [3.78, 5.69, 7.6]) {
-    const path = arc(center, 7.34, 0.9)
     const left = center - 0.89, right = center + 0.89
     panel(f, left, 2.35, right, 7.34, -0.231, 0x445064)
-    for (let i = 0; i < 16; i++) face([[center, 7.34, -0.231], [...path[i], -0.231], [...path[i + 1], -0.231]], 0x516075)
-    strip(f, path, -0.105, 0.067, border)
-    // Interpreted blue, amber and moss mosaic within the horizontal guards.
+    lightHead(f, center)
+    // Dark rail and two upright divisions in each short bottom panel.
+    for (const side of [-1, 1]) {
+      const x = center + side * 0.41
+      box(x - 0.025, 2.35, -0.232, x + 0.025, 3.56, -0.119, iron)
+      panel(f, x - 0.3, 2.49, x + 0.3, 3.44, -0.21, 0x536385)
+      panel(f, x - 0.3, 3.02, x + 0.3, 3.29, -0.19, 0x768085)
+    }
+    box(left, 6.79, -0.23, right, 6.88, -0.106, border)
     for (let row = 0; row < 8; row++) {
-      const y = 2.4 + row * 0.61
-      for (let j = 0; j < 5; j++) {
-        const x = left + 0.054 + j * 0.335
-        const c = [0x465775, 0x486262, 0x665561, 0x716e54, 0x3e4657][(row + j * 3) % 5]
-        panel(f, x, y, x + 0.29, y + 0.54, -0.214, c)
-      }
-      if (row === 1 || row === 5 || row === 6) {
-        for (const x of [center - 0.4, center + 0.4])
-          face([[x, y + 0.05, -0.19], [x + 0.14, y + 0.29, -0.19], [x, y + 0.49, -0.19], [x - 0.14, y + 0.29, -0.19]], gold)
-      }
-      box(left - 0.05, y + 0.55, -0.084, right + 0.05, y + 0.6, -0.04, 0xbfb9a9)
+      const y = 2.95 + row * 0.61
+      box(left - 0.05, y, -0.084, right + 0.05, y + 0.05, -0.04, 0xbfb9a9)
     }
     box(left, 3.53, -0.16, right, 3.65, -0.08, border)
   }
+  paintedGlass(f)
   for (const side of [-1, 1]) {
     const foot = 5.69 + side * 0.95
     strip(f, curve(9, t => [foot - side * (0.46 * t + 1.31 * t * t), 7.38 + 2.38 * t]), -0.17, 0.072, border)
@@ -213,8 +246,8 @@ function steeple(batch, ring, f) {
   const rim = i => [14.135 + 2.875 * corners[i][0], 15.94, -2.655 + 3.045 * corners[i][1]]
   for (let i = 0; i < 4; i++) {
     const j = (i + 1) % 4, top = k => [13.95 + corners[k][0] * 2.326, 16.415, -2.42 + corners[k][1] * 2.326]
-    f.face([rim(i), rim(j), top(j), top(i)], slate, 5)
-    f.face([top(i), top(j), [13.95, 21.79, -2.42]], slate, 5)
+    f.face([rim(i), rim(j), top(j), top(i)], slate, 5, 0.43)
+    f.face([top(i), top(j), [13.95, 21.79, -2.42]], slate, 5, 0.4)
   }
   f.box(13.85, 21.51, -2.52, 14.05, 21.89, -2.32, stone)
 }

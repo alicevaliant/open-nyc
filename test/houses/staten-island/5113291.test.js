@@ -64,6 +64,42 @@ test('Three glass banks and three independently paneled openings beneath the lin
   }
 })
 
+test('Seven strips above the first wing bay, alternating glazing and infill below three stone caps', () => {
+  // Start 1.5 m outside the angled wall, aiming along its inward normal.
+  const bay = (u, h) => hit(-3.87 - 0.903 * u - 0.428 * 1.5, h,
+    1.72 + 0.428 * u - 0.903 * 1.5, 0.428, 0, 0.903)
+  for (const u of [1.5, 6.58, 9.24, 12.5]) near(bay(u, 4.12).distance, 1.25, 0.02)
+  for (let j = 0; j < 7; j++) {
+    const u = 1.85 + (j + 0.5) * 4.11 / 7
+    near(bay(u, 3.3).distance, 1.454)
+    const lower = bay(u, 1.8)
+    near(lower.distance, j % 2 ? 1.454 : 1.482)
+    near(lower.kind, j % 2 ? 0 : 9.25)
+  }
+})
+
+test('Middle light: robe extends behind the lower mullion but the head is unobstructed', () => {
+  for (const y of [3.82, 5.7]) {
+    near(hit(3.63, y, -4).d, 0.19)
+    near(hit(3.5, y, -4).d, 0.222)
+  }
+  near(hit(3.63, 7.35, -4).d, 0.213)
+})
+
+test('Four leaf pulls and sloped mouldings around the ten fields on a centre leaf', () => {
+  for (const x of [0.82, 3.41, 3.57, 6.19]) near(hit(x, 1.15, -4).d, 0.157)
+  for (const x of [2.7235, 3.2065]) {
+    for (let i = 0; i < 5; i++) {
+      const y = 0.52 + 0.407 * i
+      const field = hit(x, y, -4)
+      near(field.d, 0.259)
+      assert.notEqual(field.kind, -7) // Deck shader would paint the entire field as a dark seam.
+      near(hit(x + 0.167, y, -4).d, 0.282)
+      near(hit(x + 0.201, y, -4).d, 0.305)
+    }
+  }
+})
+
 test('Behind the portal, two steep pitches give way to rising side planes and a falling hip', () => {
   near(top(3.46, 14), 12.84)
   for (const s of [-1, 1]) {

@@ -1,4 +1,6 @@
 import { rowFrame } from '../../row-frame.js'
+import { roundel } from '../../kit/roundels.js'
+import { turned } from '../../kit/profiles.js'
 import { lettering } from '../../lettering.js'
 
 // Our Lady of Pity, facing Richmond Avenue. Plan coordinates in metres,
@@ -58,25 +60,43 @@ export function draw(batch, spec) {
         face([p(l, y, z), p(r, y, z), p(r, h, z), p(l, h, z)], color, kind)
       }
       course(0, -0.2, 14.1, 3.92, 0, bronze)
-      for (const x of [0, 4.5, 9]) {
-        for (let j = 0; j < 6; j++) {
-          const u = x + 1.28 + j * 0.51
-          course(u, 0.15, u + 0.454, 2.45, 0.034, glass, 9.25)
-          course(u, 2.52, u + 0.454, 3.69, 0.034, 0x697173, 9.25)
+      // The near screen has seven high panes. Only alternate strips
+      // continue as dark glass below; the others read as pale infill.
+      for (const [l, r, n] of [[1.85, 5.96, 7], [9.55, 12.05, 5]]) {
+        const pitch = (r - l) / n
+        for (let j = 0; j < n; j++) {
+          const a = l + j * pitch + 0.04, b = a + pitch - 0.08
+          course(a, 2.87, b, 3.82, 0.046, 0x978d76)
+          if (j % 2) course(a, 0.12, b, 2.87, 0.046, 0x978d76)
+          else course(a, 0.12, b, 2.8, 0.018, 0x263237, 9.25)
         }
       }
-      for (const x of [0, 4.5, 9, 13.5]) {
-        const right = Math.min(14.1, x + 1.21)
-        course(x, -0.2, right, 4.39, 0.24, 0x93785c)
-        for (const u of [x, right]) face([p(u, -0.2, 0.24), p(u, 4.39, 0.24), p(u, 4.39, 0), p(u, -0.2, 0)], 0x947961)
-        face([p(x, 4.39, 0), p(x, 4.39, 0.24), p(right, 4.39, 0.24), p(right, 4.39, 0)], trim)
-        for (let i = 0; i < 13; i++) {
-          const y = 0.34 * i, cut = x + (right - x) * (i % 2 ? 0.32 : 0.6)
-          for (const [l, r] of [[x, cut], [cut, right]]) {
-            course(l + 0.012, y, r - 0.012, y + 0.31, 0.258, [0xb79672, 0xd0b28f, 0xe2c69c][(i + Math.floor(l * 7)) % 3])
+      // Uneven beds of buff stone. Vary both the bed line and the
+      // joints, including on the short return visible from the doors.
+      function rubble(width, height, at, shade) {
+        const stones = [0xc3a07b, 0xb2906d, 0xd5b991, 0xe4cda9, 0xc8af92]
+        const n = Math.round(width / 0.46)
+        const point = (i, j) => {
+          const u = i === 0 || i === n ? i : i + [0.23, -0.18, 0.07][(i + 2 * j) % 3]
+          const y = j === 0 || j === 11 ? j : j + [0.13, -0.22, 0.1, 0][(2 * i + j) % 4]
+          return at(u * width / n, y * height / 11)
+        }
+        for (let j = 0; j < 11; j++) {
+          for (let i = 0; i < n; i++) {
+            const corners = [point(i, j), point(i + 1, j), point(i + 1, j + 1), point(i, j + 1)]
+            const inset = corners.map((a, k) => a.map((v, t) => 0.97 * v + 0.03 * corners[(k + 2) % 4][t]))
+            face(inset, stones[(i * 3 + j * 2 + i * j) % stones.length], -1, shade)
           }
         }
       }
+      for (const [l, r] of [[0, 1.85], [5.96, 9.55], [12.05, 14.1]]) {
+        course(l, -0.2, r, 4.39, 0.24, 0x93785c)
+        for (const u of [l, r]) face([p(u, -0.2, 0.24), p(u, 4.39, 0.24), p(u, 4.39, 0), p(u, -0.2, 0)], 0x947961)
+        face([p(l, 4.39, 0), p(l, 4.39, 0.24), p(r, 4.39, 0.24), p(r, 4.39, 0)], trim)
+        course(l, 4.29, r, 4.39, 0.26, trim)
+        rubble(r - l, 4.25, (u, h) => p(l + u, h, 0.258), 1)
+      }
+      rubble(3.71, 3.72, (u, h) => [start[0] + 0.881 * u, h, start[2] - 0.474 * u + 0.025], 0.78)
     }
   }
   box(-3.16, -0.21, -38.5, 9.8, 3.8, -30.24, brick, -1)
@@ -147,34 +167,56 @@ export function draw(batch, spec) {
     for (let y = 3.14; y < top; y += 0.42) rect(l, y, r, y + 0.014, -0.25, 0x919089)
     for (const y of [4.54, 6.28]) box(l, y, -0.32, r, y + 0.065, -0.188, bronze)
   }
-  const opal = 0xbcd6d1
+  // On the centre light only, the two bottom tiers are split down
+  // the middle. The opal folds behind the post narrow to the sill.
+  box(3.595, 2.77, -0.315, 3.675, 6.28, -0.19, 0x745842)
+  const opal = 0xc7e0d9, shaded = 0x83acac
   for (const s of [-1, 1]) {
-    const p = (u, y) => [3.61 + u * s, y, -0.21]
-    face([p(0.04, 6.73), p(0.16, 6.55), p(0.81, 7.82), p(0.79, 7.97)], opal)
-    face([p(0, 4.33), p(0.21, 4.62), p(0.16, 6.89), p(0, 7.01)], opal)
+    const p = (u, y) => [3.61 + u * s, y, -0.222]
+    face([p(0, 3.02), p(0.12, 3.26), p(0.31, 6.27), p(0, 6.38)], s < 0 ? opal : shaded)
+    face([p(0.12, 3.26), p(0.18, 3.35), p(0.39, 6.11), p(0.31, 6.27)], s < 0 ? shaded : opal)
+    face([p(0, 6.38), p(0.31, 6.27), p(0.38, 6.99), p(0, 7.14)], opal)
+    face([p(0.31, 6.27), p(0.54, 6.9), p(0.72, 7.61), p(0.38, 6.99)], shaded)
+    face([p(0.38, 6.99), p(0.72, 7.61), p(0.66, 7.72), p(0.26, 7.04)], opal)
   }
-  rect(3.5, 7.03, 3.73, 7.37, -0.218, 0x6a898e)
+  roundel(frame, { x: 3.6, y: 7.35, segments: 10, scaleX: 0.78 }, ({ disc, band }, i) => {
+    disc(0.25, -0.213, 0x95b7bb)
+    if (i < 6 || i === 9) band(0.25, -0.213, 0.325, -0.213, 0x405f67)
+  })
+  face([[3.34, 6.58, -0.209], [3.94, 5.94, -0.209], [4.02, 6.02, -0.209], [3.41, 6.78, -0.209]], 0xd9ede4)
   box(-0.1, 2.46, -0.48, 6.8, 2.77, 0.025, trim)
   lettering(frame, 'OUR LADY OF PITY', 3.54, 2.51, 0.052, 1.94, 0.176, bronze, 1, 0)
   for (const x of [1.94, 2.48, 4.49, 5.1]) {
-    box(x - 0.058, 2.17, -0.16, x + 0.058, 2.47, -0.035, bronze)
-    rect(x - 0.037, 2.2, x + 0.037, 2.42, -0.015, 0xffd7a0, 9.25)
+    turned(frame, x, -0.102, {
+      profile: [[2.17, 0.045], [2.2, 0.072], [2.43, 0.072], [2.46, 0.045]],
+      color: 0xc2905c, segments: 8,
+    })
+    rect(x - 0.026, 2.2, x + 0.026, 2.42, -0.027, 0xffd7a0, 9.25)
+  }
+  function raisedField(u, y) {
+    const rim = (w, b, t, z) => [[u - w, b, z], [u + w, b, z], [u + w, t, z], [u - w, t, z]]
+    const outer = rim(0.19, y, y + 0.34, -0.305)
+    const field = rim(0.143, y + 0.044, y + 0.296, -0.259)
+    for (let k = 0; k < 4; k++) {
+      const j = (k + 1) % 4
+      face([outer[k], outer[j], field[j], field[k]], 0xd59548, 0, [0.65, 0.82, 1.12, 0.98][k])
+    }
+    face(field, 0xe4ad5e, -1)
   }
   for (const [l, r, pair] of [[0.74, 1.92, false], [2.44, 4.54, true], [5.15, 6.27, false]]) {
     box(l - 0.065, -0.13, -0.47, r + 0.065, 2.46, -0.33, bronze)
+    for (const u of [l - 0.067, r]) box(u, -0.1, -0.44, u + 0.067, 2.46, -0.234, 0x87603e)
     const width = (r - l) / (pair ? 2 : 1)
     for (const x of pair ? [l, l + width] : [l]) {
-      box(x + 0.01, 0.014, -0.34, x + width - 0.01, 2.4, -0.305, 0xc38442, -7)
-      rect(x + 0.02, 0.018, x + width - 0.02, 0.27, -0.29, 0xac884d)
+      box(x + 0.01, 0.014, -0.34, x + width - 0.01, 2.4, -0.305, 0xd69850, -1)
+      rect(x + 0.093, 0.018, x + width - 0.093, 0.27, -0.29, 0xc1a367)
       for (const side of [0.27, 0.73]) {
-        const u = x + side * width
-        for (let i = 0; i < 5; i++) {
-          const y = 0.35 + 0.407 * i
-          box(u - 0.19, y, -0.31, u + 0.19, y + 0.34, -0.28, 0xa66934)
-          rect(u - 0.156, y + 0.039, u + 0.156, y + 0.31, -0.259, 0xd59952)
-        }
+        for (let i = 0; i < 5; i++) raisedField(x + side * width, 0.35 + 0.407 * i)
       }
-      box(x + 0.056, 0.94, -0.31, x + 0.099, 1.29, -0.16, bronze)
+      // Centre leaves open together. The outer pulls face away from the pair.
+      const pull = (pair ? x === l : x > center) ? x + width - 0.08 : x + 0.08
+      for (const y of [0.97, 1.28]) box(pull - 0.021, y, -0.307, pull + 0.021, y + 0.042, -0.199, bronze)
+      box(pull - 0.023, 0.97, -0.201, pull + 0.023, 1.322, -0.157, bronze)
     }
   }
 }

@@ -152,7 +152,7 @@
       ]
     ],
     "towerReturns": "15 returns over 15 m at x −4.4 to 0 and d −1.6 to 3, median 17.46 m. Use this as belfry shoulder, not a measured spire tip.",
-    "rectification": "Fit east wall to width 12.23 m and 5.48 m eave. Revise obscured feet of walls to project the ridge near (665,295); narrow lights flank a taller one. South wall 22.65 × 5.54 m including run behind porch, porch 4.55 × 4.31 m. Adjust porch arch axis and east oculus after comparing projected mesh. Residuals in source control order, px, rounded: south 0.3/0.6/0.0/2.9, east 2.1/1.8/1.5/1.6/1.6, porch 0.5. Wall-plane fit only, ignoring depth of surrounds."
+    "rectification": "Fit east wall to width 12.23 m and 5.48 m eave. Revise obscured feet of walls to project the ridge near (665,295); narrow lights flank a taller one. South wall 22.65 × 5.54 m including run behind porch, porch 4.55 × 4.31 m. Adjust porch arch axis and east oculus after comparing projected mesh. Residuals in source control order, px, rounded: south 0.3/0.6/0.0/2.9, east 2.1/1.8/1.5/1.6/1.6, porch 0.5. Wall-plane fit only, ignoring depth of surrounds. On this projection the east circle’s outer foot and the center hood crest fall near (669,401) and (669,404). The small strip of wall between them is retained."
   },
   "identity": "The city footprint for BIN 5037353, BBL 5022940070 has year 1872 and no address field. The bundled map locates Saint Andrews Church at [−26733,34651] on the nave and the cemetery to its south. Commons names the Staten Island church and gives the same construction year and NRHP 82005078. The tall southwest tower, south porch and bare east gable together match this footprint; the separate north wing is behind the nave from this side.",
   "sources": [
@@ -166,7 +166,7 @@
         960,
         639
       ],
-      "observed": "Seen across graves: dark, regularly coursed stone; pale hood stones; tower to left almost hidden by leaves; side opening below a disk, two partly hidden arched lights, projecting gabled door bay with tall cap and small side light. Three unequal eastern lights with a round opening above. Brightened shadows for reading. A cropped upload is dated 2013; use the 1970 date supplied by the photographer.",
+      "observed": "Seen across graves: dark, regularly coursed stone; pale hood stones; tower to left almost hidden by leaves; side opening below a disk, two partly hidden arched lights, projecting gabled door bay with tall cap and small side light. Three unequal eastern lights with a round opening above. Brightened shadows for reading. Staggered dark blocks of varied length continue above the east eaves beside the circle. The south roof has a dark strip below its light edge, also visible along the porch return. A pale crescent inside the lower right of the east circle contrasts with the recessed arches and narrow pale hoods. A cropped upload is dated 2013; use the 1970 date supplied by the photographer.",
       "southQuadPx": [
         [
           282,
@@ -273,6 +273,6 @@
   ],
   "caveats": [
     "Commons camera coordinates suggest a northwest position, inconsistent with the visible tower, projecting porch and cemetery. Use southeast view from mapped geometry and height clusters, not the geotag. The 1970 image is not evidence of current condition.",
-    "Foliage hides the belfry: upper openings, facets and spire height are interpretive. Rear and west elevations simplified; no memorials modeled. Lower windows, jamb details, porch cap and roof joins approximate."
+    "Foliage hides the belfry: upper openings, facets and spire height are interpretive. Rear and west elevations simplified; no memorials modeled. Lower windows, jamb details, porch cap and roof joins approximate. The course pattern is coarser than the photographed stonework; individual joints, arch profiles, eave projection and the depth of the circular reveals are inferred."
   ]
 }

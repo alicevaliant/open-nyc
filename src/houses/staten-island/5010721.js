@@ -1,5 +1,7 @@
 import earcut from 'earcut'
-import { rowFrame } from '../../row-frame.js'
+import { panel } from '../../kit/panel.js'
+import { rakeBands, traceryBar } from '../../kit/rake.js'
+import { rowFrame, brickFace } from '../../row-frame.js'
 
 // Immanuel Union Church, Jewett Avenue. Frontage x increases to the south.
 const brick = 0x895346, clapboard = 0x885b4e, tile = 0xa14e39, dark = 0x3b302d
@@ -72,15 +74,19 @@ function roofs(f, fit) {
 }
 
 // Each cut has its own reveal and sill. Door points use two circular arcs,
-// windows use one shallow arch springing over the transom.
+// the broad south arch springs well above the window transom.
 function opening(f, x, foot, w, spring, top, z, type) {
   const { box, face } = f, door = type === 'entry', triple = type === 'triple'
   const depth = z - (door ? 0.39 : 0.19), rise = top - spring
+  const transom = triple ? 5.16 : spring
   const arch = (i, dw = 0) => {
     const t = (i - 8) / 8
     const a = Math.abs(t), radius = (w * w + rise * rise) / (2 * w)
-    const y = door ? Math.sqrt(Math.max(0, radius ** 2 - (radius - w * (1 - a)) ** 2)) : rise * Math.sqrt(1 - t * t)
-    return [x + t * (w + dw), spring + y * (1 + dw / w)]
+    let y = Math.sqrt(1 - t * t)
+    if (door) y = Math.sqrt(Math.max(0, radius ** 2 - (radius - w * (1 - a)) ** 2)) / rise
+    if (triple) y = 1 - t * t
+    if (type === 'porch') y = 0.52 * y + 0.48 * (1 - a)
+    return [x + t * (w + dw), spring + y * (rise + dw * (triple ? 1 : rise / w))]
   }
   const cut = [[x - w, foot], ...Array.from({ length: 17 }, (_, i) => arch(i)), [x + w, foot]]
   const tone = type === 'porch' ? stone : trim
@@ -98,7 +104,7 @@ function opening(f, x, foot, w, spring, top, z, type) {
     face([[l, b, d], [r, b, d], [r, t, d], [l, t, d]], color, 9.375)
   pane(x - w, foot, x + w, spring, depth, glass)
   box(x - w - 0.1, foot - 0.11, depth, x + w + 0.1, foot, z + 0.11, stone)
-  box(x - w, spring - 0.09, depth, x + w, spring, depth + 0.12, dark)
+  box(x - w, transom - 0.1, depth, x + w, transom, depth + 0.12, dark)
   for (const s of [-1, 1]) {
     const edge = x + s * (w + 0.06)
     box(edge - 0.07, foot, z - 0.03, edge + 0.07, spring, z + 0.07, tone)
@@ -109,18 +115,24 @@ function opening(f, x, foot, w, spring, top, z, type) {
       box(x + s * 0.13 - 0.024, foot + 0.58, depth + 0.08, x + s * 0.13 + 0.024, foot + 0.88, depth + 0.14, stone)
     } else if (triple) {
       const m = x + s * w / 3
-      box(m - 0.058, foot, depth, m + 0.058, top - 0.07, depth + 0.11, dark)
+      box(m - 0.084, foot, depth, m + 0.084, transom, depth + 0.15, dark)
+      box(m - 0.034, transom, depth, m + 0.034, top - 0.055, depth + 0.07, dark)
     }
   }
   if (triple) {
+    // Pale upper fields with dark clustered centers; quieter lower glass.
     for (const k of [-1, 0, 1]) {
-      const m = x + k * 2 * w / 3
-      for (let i = 0; i < 5; i++) {
-        const y = foot + 0.27 + 0.49 * i, d = depth + 0.012
-        face([[m - 0.23, y, d], [m, y + 0.21, d], [m + 0.23, y, d], [m, y - 0.21, d]],
-          i % 2 ? 0x75666a : 0x97a7a3, 9.375)
+      const m = x + k * 2 * w / 3, d = depth + 0.012
+      pane(m - 0.39, 3.81, m + 0.39, transom - 0.1, d, 0x97afb4)
+      pane(m - 0.21, foot + 0.09, m + 0.21, 3.81, d, 0x75868b)
+      box(m - 0.42, 3.77, depth, m + 0.42, 3.83, depth + 0.052, dark)
+      for (const [dx, dy] of [[-0.125, 0], [0.125, 0], [0, -0.125], [0, 0.125]]) {
+        const u = m + dx, h = 4.63 + dy
+        face([[u - 0.083, h, d + 0.012], [u, h + 0.096, d + 0.012],
+          [u + 0.083, h, d + 0.012], [u, h - 0.096, d + 0.012]], glass, 9.375)
       }
     }
+    box(x - w - 0.19, foot - 0.18, z - 0.02, x + w + 0.19, foot - 0.03, z + 0.16, trim)
   } else if (!door) box(x - w, foot + 0.57, depth, x + w, foot + 0.61, z, dark)
   return cut
 }
@@ -132,7 +144,7 @@ function wall({ face }, outline, z, holes, color) {
     pts.push(...hole)
   }
   const ids = earcut(pts.flat(), starts)
-  for (let i = 0; i < ids.length; i += 3) face(ids.slice(i, i + 3).map(j => [...pts[j], z]), color)
+  for (let i = 0; i < ids.length; i += 3) face(ids.slice(i, i + 3).map(j => [...pts[j], z]), color, color === brick ? brickFace : 0)
 }
 
 function timber(f, x, y, w, peak, z) {
@@ -162,6 +174,48 @@ function timber(f, x, y, w, peak, z) {
   box(x - 0.77 * w, y + 0.63, z - 0.1, x + 0.77 * w, y + 0.76, z + 0.19, dark)
 }
 
+// The upper lights sit between the posts, not across the whole dark web.
+// Set the center light over the lower window, just right of the roof ridge.
+function southAttic(f, y, z) {
+  const { face, box } = f, ridge = 26.01, peak = 11.38, center = 26.22
+  const sill = 7.84, depth = z - 0.14, holes = []
+  for (const [l, r, shoulder, point] of [[24.79, 25.62, 8.85, 9.07],
+    [25.68, 26.76, 9.34, 9.63], [26.82, 27.65, 8.85, 9.07]]) {
+    const m = (l + r) / 2
+    const cut = [[l, sill], [r, sill], [r, shoulder], [m, point], [l, shoulder]]
+    holes.push(cut)
+    for (let i = 0; i < cut.length; i++) {
+      const a = cut[i], b = cut[(i + 1) % cut.length]
+      face([[...a, depth], [...b, depth], [...b, z], [...a, z]], dark)
+    }
+    panel(f, l, sill, r, shoulder, depth, glass, 9.375)
+    face([[l, shoulder, depth], [m, point, depth], [r, shoulder, depth]], glass, 9.375)
+    if (l < center && r > center) box(l, 8.56, depth, r, 8.64, depth + 0.055, dark)
+    for (const edge of [l, r]) {
+      traceryBar(f, [edge, shoulder], [m, point], 0.1, z + 0.05, dark, { back: z, shade: trim })
+    }
+  }
+  wall(f, [[21.39, y], [ridge, peak], [30.63, y]], z, holes, light)
+  for (const side of [-1, 1]) {
+    const edge = ridge + side * 4.62
+    // The front and soffit project beyond the plaster and timber face.
+    rakeBands(f, [ridge, peak], [edge, y], [[-0.39, 0, z + 0.31, dark, tile]], { back: 1.37 })
+    face([[ridge, peak - 0.39, z], [edge, y - 0.39, z],
+      [edge, y - 0.39, z + 0.31], [ridge, peak - 0.39, z + 0.31]], dark, 0, 0.61)
+    for (const offset of [0.57, 1.46, 2.14]) {
+      const m = center + side * offset
+      const head = peak - Math.abs(m - ridge) * (peak - y) / 4.62
+      box(m - 0.066, y, z - 0.15, m + 0.066, head - 0.19, z + 0.09, dark)
+    }
+    // Run both braces into the rake, allowing for the off-center glazing.
+    const foot = side < 0 ? [22.8, 7.98] : [28.97, 8.32]
+    traceryBar(f, [center - side * 0.57, 9.99], foot, 0.12, z + 0.105, dark, { back: z, shade: trim })
+  }
+  box(22.54, 7.72, z - 0.15, 29.49, sill + 0.045, z + 0.14, dark)
+  box(21.39, y - 0.23, 1.39, 30.63, y + 0.16, z + 0.33, dark)
+  box(21.36, y - 0.22, z + 0.31, 30.66, y - 0.14, z + 0.38, trim)
+}
+
 function windows(f, fit) {
   const { face, box } = f
   const end = ([h, s, c], l, r) => [[l, -1.1], [r, -1.1], [r, h - s * (r - c)], [c, h], [l, h - s * (c - l)]]
@@ -173,10 +227,10 @@ function windows(f, fit) {
     face([[x, y, 0.25], [12.707, 10.86, 0.25], [12.707, 10.86, -0.02], [x, y, -0.02]], tile, 5)
   }
   box(0, 5.29, -0.24, 8.5, 5.48, 0.25, dark)
-  const x = 26.01, top = 6.97, z = 2.34
+  const top = 6.97, z = 2.34
   wall(f, end(fit.south, 20.34, 32.18), 1.4, [opening(f, 22, 2.24, 0.54, 3.22, 3.84, 1.4)], clapboard)
   wall(f, [[23.99, -0.6], [28.5, -0.6], [28.5, top], [23.99, top]], z,
-    [opening(f, 26.3, 2.38, 1.42, 5.16, 6.16, z, 'triple')], clapboard)
+    [opening(f, 26.3, 2.38, 1.42, 5.77, 6.16, z, 'triple')], clapboard)
   for (const u of [23.99, 28.5]) {
     face([[u, -0.6, 1.4], [u, -0.6, z], [u, top, z], [u, top, 1.4]], brick)
   }
@@ -186,26 +240,32 @@ function windows(f, fit) {
       face([[l, y, z + 0.01], [r, y, z + 0.01], [r, y + 0.024, z + 0.037], [l, y + 0.024, z + 0.037]], trim)
     }
   }
-  box(21.39, top - 0.09, 1.39, 30.63, top - 0.01, z, dark)
-  for (const [l, r] of [[22.53, 23.97], [28.52, 29.66]]) {
-    const v = 1.48
-    face([[l, 5.57, v], [r, 5.57, v], [r, 6.85, v], [l, 6.85, v]], light)
-    face([[l, 5.57, 1.5], [r, 6.72, 1.5], [r, 6.86, 1.5], [l, 5.71, 1.5]], dark)
-    box(l - 0.06, 5.52, 1.39, l + 0.06, 6.9, 1.53, dark)
-    box(r - 0.06, 5.52, 1.39, r + 0.06, 6.9, 1.53, dark)
+  // The braces fall inward. Two short roof aprons wrap the projecting bay.
+  for (const [outer, inner, end] of [[22.64, 23.98, 20.32], [29.74, 28.51, 32.24]]) {
+    const l = Math.min(outer, inner), r = Math.max(outer, inner)
+    box(l, 5.66, 1.39, r, 6.81, 2.04, light)
+    traceryBar(f, [outer, 6.74], [inner, 5.7], 0.14, 2.13, dark, { back: 2.03, shade: trim })
+    for (const m of [l, r]) box(m - 0.066, 5.61, 2.02, m + 0.066, 6.8, 2.15, dark)
+    box(l, 5.58, 1.38, r, 5.72, 2.16, dark)
+    face([[end, 5.49, 2.32], [inner, 5.49, 2.32], [inner, 5.72, 1.38], [end, 5.72, 1.38]], tile, 5)
+    box(Math.min(inner, end), 5.34, 1.38, Math.max(inner, end), 5.49, 2.32, dark)
   }
-  timber(f, x, top, 4.62, 11.38, z + 0.02)
-  for (const s of [-1, 1]) {
-    const u = x + s * 4.62
-    face([[u, top, z + 0.04], [x, 11.38, z + 0.04], [x, 11.38, 1.37], [u, top, 1.37]], tile, 5)
-  }
-  box(20.32, 5.34, 1.38, 23.99, 5.49, 1.63, dark)
-  box(28.51, 5.34, 1.38, 32.24, 5.49, 1.63, dark)
+  southAttic(f, top, z + 0.02)
   gable(f, false, 28.66, 32.17, -2.48, -1.37, [4.39, 0.66, 30.56], { open: true })
   wall(f, end([4.39, 0.66, 30.56], 28.66, 32.17), 2.48,
     [opening(f, 30.63, 0.63, 0.92, 2.55, 3.04, 2.48, 'porch')], brick)
+  for (const edge of [28.52, 32.31]) {
+    const eave = 4.39 - 0.66 * Math.abs(edge - 30.56)
+    rakeBands(f, [30.56, 4.39], [edge, eave], [[-0.17, 0, 2.69, dark, tile]], { back: 2.48 })
+    box(edge - 0.14, eave - 0.18, 1.39, edge + 0.14, eave, 2.71, dark)
+  }
+  box(30.43, 3.32, 2.46, 30.68, 3.75, 2.56, dark)
+  box(30.49, 3.38, 2.55, 30.62, 3.71, 2.67, light)
   for (const u of [29.48, 31.79]) {
     for (let y = 0.63; y < 2.5; y += 0.32) box(u - 0.16, y, 2.46, u + 0.16, y + 0.296, 2.64, stone)
+    box(u - 0.22, 2.51, 2.46, u + 0.22, 2.81, 2.62, stone)
+    const step = u + Math.sign(30.63 - u) * 0.32
+    box(step - 0.19, 2.74, 2.46, step + 0.19, 3.02, 2.59, stone)
   }
 }
 
