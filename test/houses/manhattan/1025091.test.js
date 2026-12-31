@@ -56,6 +56,37 @@ test('339 West 47th: framed discs, inner diamond chains and mirrored outer light
   for (const x of [3.07, 4.75]) near(front(x, 5.11).depth, 0.14)
 })
 
+test('339 West 47th: shallow board joints, pane lips and fittings below the plaque', () => {
+  near(front(2.764, 2.99).depth, 0.098)
+  for (const x of [2.743, 2.785]) near(front(x, 2.99).depth, 0.085)
+  for (const x of [3.42, 4.1]) near(front(x, 1.99).depth, 0.074)
+  for (const [x, y] of [[3.85, 1.88], [5.867, 1.83]]) near(front(x, y).depth, 0.058)
+  near(front(5.275, 1.95).depth, -0.087)
+  assert.equal(front(5.275, 1.8).kind, 0.125)
+})
+
+test('339 West 47th: hood, slanted lamp face, wall plate and side return at each light', () => {
+  for (const x of [1.84, 5.27]) {
+    near(front(x, 4.625).depth, -0.338)
+    near(front(x, 4.55).depth, -0.282)
+    near(front(x, 4.45).depth, -0.255)
+    near(front(x + 0.2, 4.51).depth, -0.073)
+    const side = probe([x + 0.3, 4.5, -0.2], [-1, 0, 0.5])
+    near(side.depth, -0.125)
+  }
+})
+
+test('339 West 47th: bands of leaded glass above and below the first right meeting rail', () => {
+  for (const x of [6.022, 6.335, 6.648]) {
+    near(front(x, 6.22).depth, 0.045)
+    for (const h of [6.09, 6.355]) near(front(x, h).depth, 0.18)
+    for (const h of [5.71, 6.69]) {
+      near(front(x, h).depth, 0.182)
+      near(front(x + 0.042, h).depth, 0.17)
+    }
+  }
+})
+
 test('339 West 47th Street: packed extent, pedestrian clearance and triangle budget', () => {
   assert.ok(index.length / 3 <= 12000)
   for (const { x, y, z } of points) {

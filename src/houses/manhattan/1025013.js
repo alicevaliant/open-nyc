@@ -1,6 +1,7 @@
 import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { rectReveal } from '../../kit/sash.js'
 
 // x runs along the recessed gable. In this frame, streetward z is −d.
 function nave({ face, length: width }) {
@@ -61,14 +62,37 @@ function rim({ face }, path, z, outer, depth, color) {
   }
 }
 
-function lancet(f, x, y, h, w, rise, z, color = glass) {
-  const p = arch(x, h, w, rise)
-  panel(f, x - w, y, x + w, h, z, color, 9.375)
+// The side lights and wing are openings in stone, not panes in front of it.
+// Keep the existing surrounds and set the glass just inside the wing's 18 cm skin.
+const inset = -0.16
+
+function piercedWall({ face }, outline, openings) {
+  const p = [...outline], holes = []
+  for (const opening of openings) {
+    holes.push(p.length)
+    p.push(...opening)
+  }
+  const indices = earcut(p.flat(), holes)
+  for (let i = 0; i < indices.length; i += 3)
+    face(indices.slice(i, i + 3).map(j => [...p[j], 0]), stone)
+}
+
+function lancet(f, x, y, h, w, rise, z, color = glass, openings) {
+  const p = arch(x, h, w, rise), outer = arch(x, h, w + 0.09, rise + 0.09)
+  const pane = openings ? inset : z
+  if (openings) {
+    openings.push([[x - w, y], ...p, [x + w, y]])
+    for (let i = 1; i < outer.length; i++) {
+      const a = outer[i - 1], b = outer[i]
+      f.face([[...a, 0], [...b, 0], [...b, z + 0.1], [...a, z + 0.1]], stone)
+    }
+  }
+  panel(f, x - w, y, x + w, h, pane, color, 9.375)
   for (let i = 1; i < p.length; i++)
-    f.face([[x, h, z], [...p[i - 1], z], [...p[i], z]], color, 9.375)
-  rim(f, p, z + 0.1, arch(x, h, w + 0.09, rise + 0.09), z, stone)
-  for (const t of [x - w - 0.09, x + w]) f.box(t, y, z - 0.04, t + 0.09, h, z + 0.1, stone)
-  f.box(x - w - 0.12, y - 0.09, z - 0.05, x + w + 0.12, y, z + 0.15, light)
+    f.face([[x, h, pane], [...p[i - 1], pane], [...p[i], pane]], color, 9.375)
+  rim(f, p, z + 0.1, outer, pane, stone)
+  for (const t of [x - w - 0.09, x + w]) f.box(t, y, pane - 0.04, t + 0.09, h, z + 0.1, stone)
+  f.box(x - w - 0.12, y - 0.09, pane - 0.05, x + w + 0.12, y, z + 0.15, light)
 }
 
 function cross({ box }, x, y, z, color) {
@@ -82,9 +106,7 @@ function gable(f) {
     [7.5, 16.35], [7.5, 16.66], [7.26, 16.58], [6, 18.47], [4.74, 16.58],
     [4.5, 16.66], [4.5, 16.35], [2.6, 14.3], [2.6, 12], [0, 11]]
   const opening = [[3.43, 1.35], ...arch(6, 10.56, 2.57, 1.76), [8.57, 1.35]]
-  const p = [...outline, ...opening], indices = earcut(p.flat(), [outline.length])
-  for (let i = 0; i < indices.length; i += 3)
-    face(indices.slice(i, i + 3).map(j => [...p[j], 0]), stone)
+  const openings = [opening]
   for (let i = 3; i < outline.length; i++) {
     const a = outline[i - 1], b = outline[i]
     face([[...a, 0], [...b, 0], [...b, -0.47], [...a, -0.47]], light)
@@ -125,10 +147,11 @@ function gable(f) {
     box(x + 0.8, 2.29, -0.13, x + 0.84, 2.7, -0.05, 0x957345)
   }
   for (const x of [1.31, 10.67]) {
-    lancet(f, x, 6.64, 9.85, 0.59, 0.4, 0.032)
-    for (let i = 1; i <= 4; i++) panel(f, x - 0.59, 6.64 + 0.69 * i, x + 0.59, 6.67 + 0.69 * i, 0.06, lead)
+    lancet(f, x, 6.64, 9.85, 0.59, 0.4, 0.032, glass, openings)
+    for (let i = 1; i <= 4; i++) panel(f, x - 0.59, 6.64 + 0.69 * i, x + 0.59, 6.67 + 0.69 * i, inset + 0.028, lead)
     box(x - 0.66, 5.82, 0, x + 0.66, 6.12, 0.23, light)
   }
+  piercedWall(f, outline, openings)
   for (const x of [2.91, 9.09]) {
     box(x - 0.54, -0.45, -0.05, x + 0.54, 10.77, 1.53, stone)
     box(x - 0.47, 10.77, -0.05, x + 0.47, 11.37, 1.39, light)
@@ -229,21 +252,28 @@ function tower(f) {
 
 function wing(f) {
   const { box, length: w } = f
-  box(3.94, -0.64, -0.18, w, 13.84, 0, stone)
+  const openings = []
+  panel(f, 3.94, -0.64, w, 13.84, -0.18, stone, 0, 0.82)
+  rectReveal(f, 3.94, -0.64, w, 13.84, { to: -0.18, color: stone, light: [0.56, 0.83, 1.06, 0.74] })
   for (const x of [5.74, 9.49]) {
-    lancet(f, x, 0, 2.16, 1.21, 0.82, 0.04, dark)
+    lancet(f, x, 0, 2.16, 1.21, 0.82, 0.04, dark, openings)
     rim(f, arch(x, 2.16, 1.34, 0.98), 0.15, arch(x, 2.16, 1.45, 1.11), 0, light)
-    box(x - 0.037, 0, 0.03, x + 0.037, 2.21, 0.112, lead)
+    box(x - 0.037, 0, inset - 0.01, x + 0.037, 2.21, 0.112, lead)
     for (const t of [x - 0.56, x + 0.56]) {
-      lancet(f, t, 3.58, 5.19, 0.4, 0.12, 0.04, dark)
-      lancet(f, t, 6.09, 8.35, 0.35, 0.28, 0.04, dark)
+      lancet(f, t, 3.58, 5.19, 0.4, 0.12, 0.04, dark, openings)
+      lancet(f, t, 6.09, 8.35, 0.35, 0.28, 0.04, dark, openings)
     }
-    for (const t of [x - 0.72, x, x + 0.72])
-      panel(f, t - 0.30, 10.21, t + 0.30, 12.1, 0.047, dark, 9.375)
+    for (const t of [x - 0.72, x, x + 0.72]) {
+      const l = t - 0.3, r = t + 0.3
+      openings.push([[l, 10.21], [r, 10.21], [r, 12.1], [l, 12.1]])
+      rectReveal(f, l, 10.21, r, 12.1, { to: inset, color: shade })
+      panel(f, l, 10.21, r, 12.1, inset, dark, 9.375)
+    }
     for (const h of [3.4, 5.94, 10.08, 12.19, 13.46]) box(x - 1.53, h, -0.02, x + 1.53, h + 0.12, 0.19, light)
     box(x - 0.18, 12.67, -0.01, x + 0.18, 13.76, 0.081, brick)
     box(x - 0.47, 13.03, 0, x + 0.47, 13.26, 0.09, brick)
   }
+  piercedWall(f, [[3.94, -0.64], [w, -0.64], [w, 13.84], [3.94, 13.84]], openings)
   for (const x of [7.62, 11.45]) box(x - 0.29, -0.37, -0.12, x + 0.29, 14.21, 0.39, light)
   box(4, 13.78, -0.29, w, 13.94, 0.13, light)
 }

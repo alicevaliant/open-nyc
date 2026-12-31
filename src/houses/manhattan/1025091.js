@@ -36,7 +36,7 @@ function shell({ face, box, length: w }, { step, frontSlope, rearSlope, raises }
 }
 
 const buff = 0xcebda0, cream = 0xefe9d8, edge = 0xb69f83, dark = 0x514138,
-  yellow = 0xf1c756, brass = 0xb08a3d, lead = 0xc6b393, purple = 0x453650
+  yellow = 0xf4d374, brass = 0xb08a3d, lead = 0xc6b393, purple = 0x453650
 
 function rect(x, y, r, h) {
   return [[x, y], [r, y], [r, h], [x, h]]
@@ -71,6 +71,11 @@ function windows(f) {
       for (const t of [x, r - 0.055]) box(t, y, -0.2, t + 0.055, h, -0.06, cream)
       const mid = (h + y) / 2
       box(x, mid, -0.19, r, mid + 0.085, -0.045, cream)
+      if (x > 5 && y < 6) {
+        sideLight(f, x + 0.055, y, r - 0.055, mid)
+        sideLight(f, x + 0.055, mid + 0.085, r - 0.055, h)
+        continue
+      }
       for (let i = 1; i < 6; i++) {
         const t = x + (r - x) * i / 6
         panel(f, t, y, t + 0.014, h, -0.165, lead)
@@ -90,6 +95,43 @@ function windows(f) {
     face(ix.slice(i, i + 3).map(j => [...wall[j], 0]), buff, brickFace)
 }
 
+// Two registers in the exposed right sash. Do not mirror through the tree
+// and the through-wall unit on the other side.
+function sideLight(f, l, y, r, h) {
+  const pitch = (r - l) / 9, mid = (y + h) / 2
+  const came = 0x887664
+  for (const b of [mid - 0.084, mid + 0.07]) panel(f, l, b, r, b + 0.014, -0.155, came)
+  for (let i = 0; i < 9; i++) {
+    const x = l + pitch * (i + 0.5)
+    roundel(f, { x, y: mid, segments: 10 }, ({ disc, band }) => {
+      disc(0.039, -0.182, 0x332643, 9.25)
+      band(0.039, -0.17, 0.051, -0.17, came)
+    })
+    if (i) panel(f, x - pitch / 2 - 0.007, y + 0.09, x - pitch / 2 + 0.007, h - 0.09, -0.163, came)
+    for (const b of [y + 0.09, h - 0.09]) {
+      roundel(f, { x, y: b, segments: 4, scaleX: 0.7 }, ({ disc, band }) => {
+        disc(0.057, -0.18, 0x55382f, 9.25)
+        band(0.057, -0.15, 0.075, -0.15, came)
+      })
+    }
+  }
+}
+
+// A shallow V at each joint, rather than an open slot through to the backing.
+function plank(f, l, y, r, h) {
+  panel(f, l + 0.007, y, r - 0.007, h, -0.085, yellow)
+  for (const [x, end, light] of [[l, l + 0.007, 0.61], [r, r - 0.007, 0.85]])
+    f.face([[x, y, -0.098], [end, y, -0.085], [end, h, -0.085], [x, h, -0.098]], brass, 0, light)
+}
+
+function lock(f, x, y) {
+  roundel(f, { x, y, segments: 12 }, ({ disc, band }) => {
+    band(0.041, -0.087, 0.041, -0.063, dark)
+    band(0.041, -0.063, 0.029, -0.058, brass)
+    disc(0.029, -0.058, dark)
+  })
+}
+
 function doors(f, x, r) {
   const { box } = f, pair = r - x > 2, n = pair ? 2 : 1
   const width = (r - x - 0.16) / n
@@ -106,15 +148,18 @@ function doors(f, x, r) {
     const first = i ? 1 : 4
     panel(f, a, 0.15, b, 3.41, -0.155, brass)
     for (let j = 0; j < count; j++) {
-      const l = a + pitch * j, end = l + pitch - 0.009
+      const l = a + pitch * j, end = l + pitch
       if (pair && (j === first || j === first + 1)) {
-        panel(f, l, 0.73, end, 2, -0.085, yellow)
-        panel(f, l, 2.74, end, 3.41, -0.085, yellow)
-      } else panel(f, l, 0.73, end, 3.41, -0.085, yellow)
+        plank(f, l, 0.73, end, 2)
+        plank(f, l, 2.74, end, 3.41)
+      } else plank(f, l, 0.73, end, 3.41)
     }
     if (pair) {
-      const l = a + pitch * first, end = l + 2 * pitch - 0.009
-      rectReveal(f, l, 2, end, 2.74, { from: -0.085, to: -0.13, color: brass, light: [1.25, 0.64, 0.48, 0.64] })
+      const l = a + pitch * first, end = l + 2 * pitch
+      rectReveal(f, l, 2, end, 2.74, { from: -0.098, to: -0.13, color: brass, light: [1.25, 0.64, 0.48, 0.64] })
+      // The cut board ends catch the light at the foot of each pane.
+      box(l, 1.977, -0.101, end, 2, -0.074, 0xffecad)
+      box(l, 2.74, -0.101, end, 2.757, -0.08, dark)
       panel(f, l, 2, end, 2.74, -0.13, 0x454146, 9.375)
     }
     trimBands(f, a, b, [
@@ -125,6 +170,7 @@ function doors(f, x, r) {
     // The flanking pulls are on the two inner stiles.
     const k = (pair ? !i : x < 2) ? b - 0.09 : a + 0.09
     if (pair) {
+      if (i) lock(f, k, 1.88)
       for (const y of [1.48, 1.77]) box(k - 0.019, y - 0.019, -0.09, k + 0.019, y + 0.019, 0.04, dark)
       const grip = [[-0.065, 1.45], [-0.065, 1.72], [-0.04, 1.76], [0, 1.77], [0.04, 1.76], [0.065, 1.72], [0.065, 1.45], [0, 1.48], [-0.065, 1.45]]
       const point = ([u, y]) => [k + u, y]
@@ -132,6 +178,7 @@ function doors(f, x, r) {
         traceryBar(f, point(grip[j - 1]), point(grip[j]), 0.022, 0.046, 0x664420, { back: 0.025, shade: dark })
       }
     } else {
+      if (x > 5) lock(f, k + 0.017, 1.83)
       for (const y of [1.31, 1.58]) box(k, y, -0.09, k + 0.034, y + 0.042, 0.014, dark)
       box(k, 1.31, 0, k + 0.034, 1.61, 0.034, dark)
     }
@@ -232,6 +279,31 @@ function rose(f) {
   box(2.45, 7.7, -0.18, 5.17, 7.85, 0.11, cream)
 }
 
+// On the ledge the glass tilts down under a dark overhanging hood.
+function floodlight(f, x) {
+  const { box, face } = f
+  roundel(f, { x: x + 0.09, y: 4.51, segments: 16 }, ({ disc, band }) => {
+    band(0.136, 0, 0.136, 0.06, dark)
+    band(0.136, 0.06, 0.11, 0.073, 0x8f7961)
+    disc(0.11, 0.073, dark)
+  })
+  box(x - 0.04, 4.3, 0.025, x + 0.04, 4.51, 0.2, dark)
+  const section = (u) => [[u, 4.39, 0.12], [u, 4.39, 0.25], [u, 4.61, 0.31], [u, 4.61, 0.12]]
+  const a = section(x - 0.15), b = section(x + 0.15)
+  face(a, dark, 0, 0.8)
+  face(b, dark)
+  const rim = [a[1], b[1], b[2], a[2]]
+  const glass = [[x - 0.132, 4.41, 0.244], [x + 0.132, 4.41, 0.244],
+    [x + 0.132, 4.59, 0.293], [x - 0.132, 4.59, 0.293]]
+  for (let i = 0; i < 4; i++) {
+    const j = (i + 1) % 4
+    if (i !== 1) face([a[i], b[i], b[j], a[j]], dark, 0, i === 0 ? 0.5 : 1)
+    face([rim[i], rim[j], glass[j], glass[i]], dark)
+  }
+  face(glass, 0xe2c983)
+  box(x - 0.164, 4.6, 0.112, x + 0.164, 4.633, 0.338, 0x443839)
+}
+
 export function draw(batch, { ring, fit }) {
   const f = rowFrame(batch, ring[0], ring[1], -0.68)
   shell(f, fit)
@@ -247,14 +319,12 @@ export function draw(batch, { ring, fit }) {
   for (const [y, z] of [[3.62, 0.19], [3.88, 0.17], [4.09, 0.22], [4.24, 0.31]])
     box(0, y, 0.11, w, y + 0.075, z, y === 4.09 ? edge : cream)
   lettering(f, '339', 3.76, 3.7, 0.15, 0.35, 0.154, dark, 1, 0)
-  for (const x of [1.84, 5.27]) {
-    box(x - 0.09, 4.3, 0, x + 0.09, 4.56, 0.21, dark)
-    box(x - 0.15, 4.41, 0.05, x + 0.15, 4.64, 0.32, dark)
-    panel(f, x - 0.13, 4.43, x + 0.13, 4.62, 0.33, 0xe2c983)
-  }
+  for (const x of [1.84, 5.27]) floodlight(f, x)
   box(5.1, 2.34, -0.012, 5.53, 2.79, 0.055, dark)
   for (let i = 0; i < 5; i++) panel(f, 5.15, 2.4 + i * 0.07, 5.46, 2.42 + i * 0.07, 0.064, brass)
-  box(5.18, 1.67, -0.02, 5.4, 2.1, 0.087, 0x76695b)
+  box(5.19, 1.89, -0.02, 5.36, 2.1, 0.087, 0x999084)
+  for (const [x, y] of [[5.22, 2.065], [5.31, 1.975]])
+    roundel(f, { x, y, segments: 8 }, ({ disc }) => disc(0.015, 0.091, dark))
   box(0, 12.31, -0.29, w, 12.92, 0.012, buff)
   box(0, 12.26, -0.12, w, 12.38, 0.107, cream)
   box(0, 12.9, -0.32, w, 12.98, 0.108, cream)
