@@ -85,7 +85,7 @@
         721
       ],
       "sha256": "31365505fa40ab36a1a96b93fac82f1999cc67075da9afb55375cef9ac1e694c",
-      "observed": "Looking southeast. Red brick with gray water table and low basement grilles. Paired round-headed lights and roundels within three brick arches; taller central stained glass, bricked niche above. Broad cream raking trim with dentils. A dark recessed entry under a light pediment left, the square tower with fanlight, paired belfry slots and dark flaring pyramidal spire right. Shorter roofs extend to both sides.",
+      "observed": "Looking southeast. Red brick with gray water table and low basement grilles. Paired round-headed lights and roundels within three broad red brick arches. Taller central stained glass crosses the eave line, with bars near rows 483, 531 and 559. Short lower bars cross the outermost lights near (307,555) and (483,553). A narrow round-headed recess with brick infill and a light sill sits above it. Broad cream raking trim with dentils. A dark recessed entry under a light pediment left, the square tower with fanlight, paired belfry slots and dark flaring pyramidal spire right. Shorter roofs extend to both sides.",
       "controls": "Front plane from northwest edge. [x, height, inward depth (assumed zero), preview u, v]. Least squares homography. Eave ends, gable, base and tower ledges. Same-image diagnostics, not independent validation.",
       "anchors": [
         [
@@ -183,7 +183,7 @@
         7.3,
         3.3
       ],
-      "windows": "Arch bounding pixels: 296,503–331,573; 366,439–422,569; 458,501–493,573. Estimated .6 m radii for the outer lights and .96 m at center."
+      "windows": "Arch bounding pixels: 296,503–331,573; 366,439–422,569; 458,501–493,573. Estimated .6 m radii for the outer lights and .96 m at center. Center head: glass crown near (394,439), brick crown at (394,427), roundel centered near (394,448). Blind recess: inside edges near columns 383 and 397, crown at row 349 and sill at 381."
     }
   ],
   "fit": {
@@ -240,6 +240,6 @@
   },
   "caveats": [
     "Only northwest face read. Other returns plain; apse, rear and wing roofs simplified. Camera is closer than the photograph.",
-    "Door, stairs, porch setback, trim and lantern proportions inferred. Glazing colors stand in for the stained pattern. Omit barriers, signs, wires, plantings and temporary materials."
+    "Door, stairs, porch setback, trim and lantern proportions inferred. The gable arch widths and rail heights follow the front projection; brick projection, glass setback and recess depth are estimates. Glazing colors stand in for the stained pattern. Omit barriers, signs, wires, plantings and temporary materials."
   ]
 }

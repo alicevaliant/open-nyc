@@ -58,3 +58,43 @@ test('64 Avenue X: three bands of lights and a deeply recessed, open-front entry
   close(top(51, -4.1).height, 5.2)
   close(top(51, -2).height, 4.6)
 })
+
+test('Avenue X: the lower windows beside the canopy sit forward of the gallery', () => {
+  for (const x of [47.2, 55.25]) {
+    assert.equal(front(x, 1.75).kind, 9.375)
+    close(front(x, 1.75).depth, -0.04)
+    close(front(x, 3.35).depth, 0)
+    close(front(x, 5.16).depth, -0.08)
+    close(front(x, 6.35).depth, 1.82)
+  }
+})
+
+test('Avenue X: two pale infills interrupt the divided lights behind the round uprights', () => {
+  for (const y of [5.11, 8.71]) {
+    for (const x of [49.25, 54.1]) {
+      // Start behind the columns and canopy. Neither the glass nor its rail crosses a panel.
+      for (const offset of [0.32, 0.75, 1.15]) {
+        const hit = probe([x, y + offset, 1], [0, 0, 1])
+        assert.equal(hit.kind, 0)
+        close(hit.depth, 1.82)
+      }
+    }
+    for (const x of [50.25, 51.2, 52.1, 53.04]) {
+      assert.equal(front(x, y + 0.32).kind, 9.375)
+      close(front(x, y + 0.75).depth, 1.79)
+    }
+    for (const x of [50.72, 51.65, 52.58]) close(front(x, y + 0.32).depth, 1.76)
+  }
+})
+
+test('Avenue X: flanking slots step back into the brick, ledges project out and caps wrap the posts', () => {
+  for (const x of [43.85, 59.11]) {
+    close(front(x, 8).depth, 0.15)
+    close(front(x - 0.45, 8).depth, 0)
+    close(front(x, 9).depth, -0.55)
+  }
+  for (const x of [49.11, 54.22]) {
+    close(front(x, 3.2).depth, -4.27)
+    close(front(x, 3.52).depth, -4.28)
+  }
+})

@@ -1,28 +1,54 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { sashFrame } from '../../kit/sash.js'
+import { trimBands } from '../../kit/trim.js'
 import { lettering } from '../../lettering.js'
 
 // Saratoga Library. The street edge turns twice on either side of the door.
 const brick = 0x834e3f, brown = 0x483332, frame = 0x584139, stone = 0xc7ad90
 const edge = 0xe0c9aa, base = 0x937b68, shadow = 0x382829, iron = 0x303131
 
-function sash(f, x, lit) {
-  const { face, box } = f, l = x - 0.953, r = x + 0.953
-  const glass = lit ? 0x928d81 : 0x626564
-  panel(f, l, 2.82, r, 5.68, -0.208, glass, lit ? 9.25 : 9.375)
-  for (const t of [l, r - 0.079, x - 0.059])
-    box(t, 2.82, -0.211, t + (t === x - 0.059 ? 0.118 : 0.079), 5.68, -0.096, frame)
-  for (const t of [2.82, 4.04, 5.03, 5.57])
-    box(l, t, -0.207, r, t + (t === 4.04 ? 0.049 : 0.104), -0.111, frame)
-  box(l - 0.073, 2.704, -0.22, r + 0.073, 2.854, 0.209, edge)
-  box(l - 0.04, 5.613, -0.22, r + 0.04, 5.693, 0.035, brown)
-  // A splayed three-part key drops from the tablet over each sash.
-  box(x - 0.866, 6.005, -0.012, x + 0.866, 6.339, 0.123, stone)
+function windowHead({ box, face }, x) {
+  // The tablet sits in front of the string course and reaches the dentil band.
+  box(x - 0.83, 6.11, -0.012, x + 0.83, 6.66, 0.18, stone)
   for (const i of [-1, 0, 1]) {
-    const pt = (u, y, w) => [x + (i + u) * w, y, i ? 0.14 : 0.165]
-    const y = i ? 5.701 : 5.654
-    face([pt(-0.476, y, 0.25), pt(0.476, y, 0.25), pt(0.476, 6.372, 0.324), pt(-0.476, 6.372, 0.324)], i ? stone : edge)
+    const z = i ? 0.123 : 0.165
+    const key = (offset, y, width) => [x + (i + offset) * width, y, z]
+    const l = key(-0.48, 5.68, 0.21), r = key(0.48, 5.68, 0.21)
+    const a = key(-0.48, 6.11, 0.26), b = key(0.48, 6.11, 0.26)
+    face([l, r, b, a], i ? stone : edge)
+    // Close both splays and the underside against the brick and lintel.
+    for (const [p, q, light] of [[a, l, 0.74], [l, r, 0.56], [r, b, 0.83]])
+      face([p, q, [q[0], q[1], 0], [p[0], p[1], 0]], stone, 0, light)
   }
+}
+
+function sash(f, x, lit) {
+  const l = x - 0.953, r = x + 0.953
+  const glass = lit ? 0x928d81 : 0x626564, kind = lit ? 9.25 : 9.375
+  // The transom is a single light. Its heavy rail caps the central mullion.
+  panel(f, l, 4.99, r, 5.62, -0.193, 0x51595d, kind)
+  panel(f, l, 3.94, r, 4.99, -0.151, glass, kind)
+  panel(f, l, 2.854, r, 3.94, -0.208, glass, kind)
+  sashFrame(f, l, 2.854, r, 5.63, {
+    stiles: [0.102, -0.215, -0.096, frame],
+    rails: [0.104, -0.214, -0.11, frame], at: [2.854, 5.526], inset: 0.102,
+  })
+  f.box(l, 4.9, -0.212, r, 5.08, -0.069, frame)
+  f.box(x - 0.087, 2.958, -0.215, x + 0.087, 4.9, -0.096, frame)
+  // Each lower sash sits behind its own meeting rail and narrow inner stiles.
+  for (const [left, right] of [[l + 0.102, x - 0.087], [x + 0.087, r - 0.102]]) {
+    sashFrame(f, left, 2.958, right, 3.9, {
+      stiles: [0.042, -0.212, -0.16, base],
+      rails: [0.079, -0.212, -0.084, frame], at: [3.9],
+    })
+  }
+  trimBands(f, l, r, [
+    [2.615, 2.704, 0.072, 0.079, 0.137, base],
+    [2.704, 2.854, 0.14, -0.22, 0.209, edge],
+    [5.613, 5.68, 0.04, -0.22, 0.035, brown],
+  ])
+  windowHead(f, x)
 }
 
 function portal(f) {

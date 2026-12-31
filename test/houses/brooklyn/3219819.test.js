@@ -6,7 +6,7 @@ import { draw } from '../../../src/houses/brooklyn/3219819.js'
 import { indexSurface } from '../../../src/surfaces.js'
 import spec from '../../../surveys/3219819.json' with { type: 'json' }
 
-test('Baxter House: unequal roofs and shed on East 48th Street', () => {
+function localMesh() {
   const mesh = new Batch()
   draw(mesh, spec)
   const { position, index, detail } = mesh.pack()
@@ -21,6 +21,11 @@ test('Baxter House: unequal roofs and shed on East 48th Street', () => {
     position.set([x, h, z], i)
     if (detail[i + 2] > 9.125) glass.push([x, h, z])
   }
+  return { position, index, glass }
+}
+
+test('Baxter House: unequal roofs and shed on East 48th Street', () => {
+  const { position, index, glass } = localMesh()
   const at = indexSurface(position, index)
   const close = (a, b) => assert.ok(Math.abs(a - b) < 0.05, `${a} vs ${b}`)
   close(at(4, -1), 5.33)
@@ -43,4 +48,29 @@ test('Baxter House: unequal roofs and shed on East 48th Street', () => {
   assert.equal(front.filter(([, h]) => h < 3.3).length, 8)
   assert.equal(glass.filter(([, , z]) => Math.abs(z+2.496) < 0.01).length, 8)
   assert.equal(glass.filter(([, h]) => h > 4.6).length, 8)
+})
+
+test('Baxter House: wing and eave lights have different meeting rails', () => {
+  const { position, index } = localMesh()
+  // Look along the street normal: the nearest surface is now the highest.
+  for (let i = 0; i < position.length; i += 3) {
+    const h = position[i + 1]
+    position[i + 1] = position[i + 2]
+    position[i + 2] = h
+  }
+  const depth = indexSurface(position, index)
+  const wingGlass = depth(-4.04, 2.36)
+  assert.ok(Math.abs(wingGlass + 2.496) < 0.003)
+  for (const x of [-4.345, -4.14, -3.935]) {
+    assert.ok(depth(x, 2.36) > wingGlass + 0.01, 'three inside bars across the wing sash')
+  }
+  assert.ok(depth(-4.04, 2.25) > wingGlass + 0.04, 'horizontal meeting rail')
+  assert.ok(depth(-4.58, 2.36) > wingGlass + 0.06, 'white casing returns to the glass')
+  const upperGlass = depth(2.77, 4.21)
+  assert.ok(Math.abs(upperGlass + 1.536) < 0.003)
+  assert.ok(depth(2.85, 4.21) > upperGlass + 0.04, 'vertical meeting stile')
+  for (const h of [4.12, 4.30]) assert.ok(depth(2.77, h) > upperGlass + 0.02, 'three tiers')
+  const doorGlass = depth(-6.16, 2.1)
+  assert.ok(Math.abs(doorGlass + 3.14) < 0.003)
+  assert.ok(depth(-6.57, 2.1) > doorGlass + 0.04, 'recessed wing door glazing')
 })

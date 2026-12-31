@@ -72,3 +72,23 @@ test('Tracery, clerestory slots and porch setback', () => {
   near(hit(-.72, 2.34, -1).d, 1.956)
   near(hit(-1.98, 2.34, -1).d, -.56)
 })
+
+test('Northwest gable: glass through the eave line, three uneven rails and a blind niche', () => {
+  // Both lights extend above the roof spring; the roundel also shows glazing, not brick.
+  for (const [x, y] of [[6.24, 5.75], [7.16, 6.28], [6.7, 6.7]]) {
+    const pane = hit(x, y, -1)
+    assert.equal(pane.kind, 9.375)
+    near(pane.d, -.032)
+  }
+  for (const y of [2.72, 3.74, 5.48]) near(hit(6.22, y, -1).d, -.082)
+  assert.equal(hit(6.22, 4.67, -1).kind, 9.375)
+  for (const x of [3.57, 9.72]) near(hit(x, 2.9, -1).d, -.082)
+  for (const x of [4.21, 9.19]) assert.equal(hit(x, 2.9, -1).kind, 9.375)
+  // All three head rings project ahead of the glazing and surrounding masonry.
+  for (const x of [3.89, 6.7, 9.46]) near(hit(x, x === 6.7 ? 7.24 : 4.95, -1).d, -.18)
+  const niche = hit(6.7, 10.17, -1)
+  assert.equal(niche.kind, 1)
+  near(niche.d, .055)
+  near(hit(6.7, 10.44, -1).d, -.18)
+  near(hit(6.7, 10.71, -1).d, -.075)
+})

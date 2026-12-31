@@ -1,53 +1,86 @@
 import { rowFrame } from '../../row-frame.js'
 import { lettering } from '../../lettering.js'
 import { panel } from '../../kit/panel.js'
+import { sweptRail } from '../../kit/profiles.js'
+import { rectReveal, sashFrame } from '../../kit/sash.js'
 
 const siding = 0xeae8d9, white = 0xfffae9, trim = 0xd5d3bd, blue = 0x6f979e,
   shadow = 0x434144, cedar = 0x96664a, brick = 0xa65c42
 
-// The shutters flank the long windows only. Short, slightly offset lights
-// almost touch the soffit. The right-hand entry has a single dark transom.
-function opening(f, l, y, r, h, type) {
-  const { box, face } = f
-  const sash = type === 'sash', door = type === 'door'
-  const inset = door ? -0.18 : -0.095
-  const corners = [[l, y], [r, y], [r, h], [l, h]]
-  for (let i = 0; i < 4; i++) {
-    const a = corners[i], b = corners[(i + 1) % 4]
-    face([[...a, inset], [...b, inset], [...b, 0.04], [...a, 0.04]], trim, 0, i === 0 ? 0.92 : 0.65)
-  }
-  for (const x of [l - 0.059, r]) box(x, y, -0.012, x + 0.059, h, 0.047, white)
-  box(l - 0.074, y - 0.045, -0.01, r + 0.074, y, 0.094, trim)
-  box(l - 0.061, h, -0.01, r + 0.061, h + 0.042, 0.058, white)
-  if (door) {
-    const t = h - 0.24
-    panel(f, l, y, r, t, inset, shadow)
-    panel(f, l, t, r, h, inset, 0x54545b, 9.375)
-    box(l, t - 0.054, inset, r, t, 0.034, white)
-    for (const x of [l, r - 0.046]) box(x, y, -0.1, x + 0.046, t - 0.054, -0.023, 0x999f9a)
-    for (const a of [y, y + 0.74, y + 0.89, t - 0.108]) box(l, a, -0.099, r, a + 0.054, -0.021, 0x96998d)
-    box(r - 0.108, y + 0.79, -0.069, r - 0.048, y + 0.88, 0.017, 0xbca168)
-    return
-  }
-  panel(f, l, y, r, h, inset, sash ? 0x798988 : 0x464644, sash ? 9.25 : 9.375)
-  const mid = (y + h) / 2
+// The two sash rails meet on different planes. Only the upper light
+// shows six panes; the curtains obscure the lower division, if any.
+function longSash(f, l, y, r, h, inset) {
+  const { box } = f
+  const mid = (y + h) / 2, upper = inset + 0.034
+  panel(f, l, y, r, mid, inset, 0x919693, 9.25)
+  sashFrame(f, l, y, r, mid, {
+    stiles: [0.026, inset, inset + 0.029, trim],
+    rails: [0.049, inset, inset + 0.029, trim], at: [y, mid - 0.049], inset: 0.026,
+  })
+  panel(f, l, mid, r, h, upper, 0x435451, 9.25)
+  sashFrame(f, l, mid, r, h, {
+    stiles: [0.026, upper, upper + 0.035, white],
+    rails: [0.052, upper, upper + 0.035, white], at: [mid, h - 0.052], inset: 0.026,
+  })
+  // Close the step between the meeting rails.
+  box(l, mid - 0.017, inset + 0.029, r, mid, upper + 0.035, trim)
   for (let i = 1; i <= 2; i++) {
     const x = l + (r - l) * i / 3
-    panel(f, x - 0.008, sash ? mid : y, x + 0.008, h, inset + 0.019, sash ? trim : shadow)
+    box(x - 0.01, mid + 0.052, upper, x + 0.01, h - 0.052, upper + 0.024, trim)
   }
-  if (!sash) return
-  panel(f, l, mid - 0.034, r, mid + 0.034, inset + 0.035, white)
-  panel(f, l, (mid + h) / 2 - 0.008, r, (mid + h) / 2 + 0.008, inset + 0.018, trim)
+  const cross = (mid + h) / 2
+  box(l + 0.026, cross - 0.009, upper, r - 0.026, cross + 0.009, upper + 0.02, trim)
   box(l - 0.105, h + 0.042, -0.01, r + 0.105, h + 0.114, 0.08, white)
   box(l - 0.138, h + 0.114, -0.014, r + 0.138, h + 0.143, 0.114, trim)
   box(l - 0.129, y - 0.098, -0.014, r + 0.129, y - 0.045, 0.105, white)
   for (const x of [l - 0.505, r + 0.088]) {
-    box(x, y - 0.069, 0, x + 0.417, h + 0.105, 0.058, blue)
-    for (const [a, b] of [[y + 0.04, mid - 0.16], [mid - 0.111, h - 0.27], [h - 0.218, h + 0.019]]) {
-      panel(f, x + 0.058, a, x + 0.359, b, 0.066, 0x587a83)
-      panel(f, x + 0.066, a, x + 0.351, b - 0.023, 0.074, 0x668c94)
-    }
-    box(x + 0.06, y - 0.192, 0.04, x + 0.078, y - 0.021, 0.092, shadow)
+    // Raised stiles and four rails leave two tall fields and a short top one.
+    const foot = y - 0.069, head = h + 0.105
+    box(x, foot, 0, x + 0.417, head, 0.074, 0x587b84)
+    sashFrame(f, x, foot, x + 0.417, head, {
+      stiles: [0.086, 0.074, 0.104, blue], rails: [0.09, 0.074, 0.104, blue],
+      at: [foot, mid - 0.19, h - 0.3, head - 0.09], inset: 0.086,
+    })
+    box(x + 0.06, y - 0.192, 0.04, x + 0.078, y - 0.021, 0.115, shadow)
+  }
+}
+
+function screenedDoor(f, l, y, r, h, inset) {
+  const { box } = f
+  const t = h - 0.24, screen = 0x758687
+  panel(f, l, t, r, h, inset, 0x54545b, 9.375)
+  box(l, t - 0.054, inset, r, t, 0.034, white)
+  // A lighter panel shows through the screen, behind the paired waist rails.
+  panel(f, l, y, r, t, inset, 0x555454)
+  sashFrame(f, l + 0.31, y + 1.04, r - 0.09, t - 0.28, {
+    stiles: [0.036, inset, inset + 0.024, 0x666463],
+    rails: [0.036, inset, inset + 0.024, 0x666463], at: [y + 1.04, t - 0.316], inset: 0.036,
+  })
+  sashFrame(f, l, y, r, t - 0.054, {
+    stiles: [0.064, -0.1, -0.023, screen],
+    rails: [0.054, -0.1, -0.023, screen], at: [y + 0.675, y + 0.83, t - 0.108], inset: 0.064,
+  })
+  const center = (l + r) / 2
+  box(l + 0.064, y, -0.1, r - 0.064, y + 0.115, -0.023, screen)
+  box(center - 0.014, y + 0.115, -0.08, center + 0.014, y + 0.675, -0.026, screen)
+  box(r - 0.113, y + 0.735, -0.069, r - 0.056, y + 0.825, 0.017, 0xbca168)
+}
+
+// The shutters flank the long windows only. Short, slightly offset lights
+// almost touch the soffit. The right-hand entry has a single dark transom.
+function opening(f, l, y, r, h, type) {
+  const { box } = f
+  const inset = type === 'door' ? -0.18 : -0.095
+  rectReveal(f, l, y, r, h, { from: inset, to: 0.04, color: trim, light: [0.92, 0.65, 0.65, 0.65] })
+  for (const x of [l - 0.059, r]) box(x, y, -0.012, x + 0.059, h, 0.047, white)
+  box(l - 0.074, y - 0.045, -0.01, r + 0.074, y, 0.094, trim)
+  box(l - 0.061, h, -0.01, r + 0.061, h + 0.042, 0.058, white)
+  if (type === 'door') return screenedDoor(f, l, y, r, h, inset)
+  if (type === 'sash') return longSash(f, l, y, r, h, inset)
+  panel(f, l, y, r, h, inset, 0x464644, 9.375)
+  for (let i = 1; i <= 2; i++) {
+    const x = l + (r - l) * i / 3
+    panel(f, x - 0.008, y, x + 0.008, h, inset + 0.019, shadow)
   }
 }
 
@@ -122,6 +155,31 @@ function gable({ face }, left, right, profile, low, color) {
   face([at(left, [a, low]), at(right, [a, low]), at(right, [b, low]), at(left, [b, low])], trim, 0, 0.78)
 }
 
+// Both leaders turn back under the soffit. The gutter follows the skew
+// of the main eave, not the plane of the front wall.
+function gutter(f) {
+  const edge = x => 2.03 - 0.04 * x
+  const lip = [[0, 4.4], [0.084, 4.4], [0.13, 4.465], [0.13, 4.505], [0, 4.505]]
+  const end = x => lip.map(([z, y]) => [x, y, edge(x) + z])
+  const left = end(-0.09), right = end(8.74)
+  for (let i = 1; i < lip.length; i++) {
+    f.face([left[i - 1], right[i - 1], right[i], left[i]], i <= 2 ? trim : white)
+  }
+  for (const [a, b, c, d, e] of [left, right]) {
+    f.face([a, b, c, e], trim)
+    f.face([c, d, e], trim)
+  }
+  for (const x of [0.074, 8.529]) {
+    const z = edge(x) + 0.043
+    f.box(x - 0.034, -0.28, 0.35, x + 0.034, 4.047, 0.436, trim)
+    sweptRail(f, x, {
+      path: [[0.393, 4.01], [z, 4.197]],
+      section: [[-0.032, -0.036, trim], [0.032, -0.036, trim], [0.032, 0.036, white], [-0.032, 0.036, trim]],
+    })
+    f.box(x - 0.034, 4.16, z - 0.034, x + 0.034, 4.4, z + 0.034, trim)
+  }
+}
+
 function trellis({ box, face }) {
   for (const x of [6.07, 6.31, 6.55, 6.79, 7.03, 7.27, 7.51]) {
     box(x, 3.3, 0.081, x + 0.029, 3.737, 0.119, white)
@@ -165,7 +223,7 @@ export function draw(batch, { ring }) {
   box(6.67, 0.019, 2.03, 8.15, 0.045, 2.68, 0xb4ac96)
   steps(front, 0.95)
   trellis(front)
-  for (const x of [0.04, 8.495]) front.box(x, -0.28, -0.015, x + 0.068, 4.3, 0.086, trim)
+  gutter(f)
   for (const x of [0, length]) {
     f.face([[x, -0.44, 0.35], [x, 4.30, 0.35], [x, 4.30, -10.04], [x, -0.44, -10.04]], siding, 0, 0.84)
   }

@@ -1,6 +1,7 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
-import { sashFrame } from '../../kit/sash.js'
+import { rectReveal, sashFrame } from '../../kit/sash.js'
+import { dividedLight } from '../../kit/windows.js'
 import { trimBands } from '../../kit/trim.js'
 import { lettering } from '../../lettering.js'
 
@@ -23,22 +24,27 @@ function section(f, l, r, marks) {
 
 function light(f, x, y, top, w, z, large = false) {
   const l = x - w / 2, r = x + w / 2, mid = (y + top) / 2
-  panel(f, l, y, r, top, z - 0.066, pane, 9.375)
-  sashFrame(f, l - 0.077, y, r + 0.077, top, { stiles: [0.077, z - 0.085, z + 0.04, white] })
+  const back = z - (large ? 0.105 : 0.085)
+  sashFrame(f, l - 0.077, y, r + 0.077, top, { stiles: [0.077, back, z + 0.04, white] })
   trimBands(f, l, r, [
     [y - 0.073, y, 0.13, z - 0.085, z + 0.098, sash],
-    [top, top + 0.075, 0.095, z - 0.085, z + 0.046, white],
+    [top, top + 0.075, 0.095, back, z + 0.046, white],
   ])
-  panel(f, l, mid - 0.025, r, mid + 0.026, z - 0.01, sash)
-  if (!large) return
-  for (let i = 1; i < 4; i++) {
-    const a = l + w * i / 4
-    panel(f, a - 0.011, y, a + 0.011, top, z - 0.035, cream)
+  if (!large) {
+    panel(f, l, y, r, top, z - 0.066, pane, 9.375)
+    panel(f, l, mid - 0.025, r, mid + 0.026, z - 0.01, sash)
+    return
   }
-  for (const i of [1, 2, 4, 5]) {
-    const h = y + (top - y) * i / 6
-    panel(f, l, h - 0.012, r, h + 0.012, z - 0.026, cream)
+  // Twelve lights in each sash. The upper one passes behind the meeting rail.
+  for (const [bottom, head, glass, color] of [
+    [y, mid, z - 0.066, pane], [mid, top, z - 0.1, 0x34404c],
+  ]) {
+    dividedLight(f, l, bottom, r, head, glass, color, {
+      trim: sash, edges: false,
+      bars: [{ columns: 4, z: glass + 0.025, half: 0.016 }, { rows: 3, z: glass + 0.033, half: 0.016 }],
+    })
   }
+  f.box(l, mid - 0.036, z - 0.103, r, mid + 0.036, z - 0.008, sash)
 }
 
 function dormer(f, x, peak, pair = false) {
@@ -91,12 +97,37 @@ function roof(f) {
   dormer(f, 16.82, 6.78)
 }
 
+// The sunlit end shutter shows inset fields rather than applied plaques.
+function shutter(f, l, r, bottom, top, z, rails) {
+  const stile = 0.085, rail = 0.12, face = z + 0.106, field = z + 0.064
+  const at = [bottom, ...rails, top - rail], frame = 0x214435
+  rectReveal(f, l, bottom, r, top, { from: z, to: face, color: green })
+  panel(f, l, bottom, r, top, field, green)
+  sashFrame(f, l, bottom, r, top, {
+    stiles: [stile, face, frame], rails: [rail, face, frame], inset: stile, at,
+  })
+  for (let i = 1; i < at.length; i++) {
+    const y = at[i - 1] + rail
+    rectReveal(f, l + stile, y, r - stile, at[i], {
+      from: face, to: field, color: frame, light: [1, 0.8, 0.52, 0.69],
+    })
+  }
+}
+
 function wing(f) {
   section(f, 0, 5.32, [[0.03, 3.35], [4.26, 6.02], [10.53, 2.7], [11.45, 2.66]])
   panel(f, 0, -1.4, 5.32, 3.35, -0.03, cream)
-  // Only the light next to the porch can be seen in this elevation.
-  panel(f, 4.71, 1.78, 5.21, 2.66, -0.013, pane, 9.375)
-  f.box(4.24, 1.71, -0.05, 4.64, 2.76, 0.03, green)
+  // The glimpse of glass at the left edge is behind the first post. The
+  // wing front projects left of that glass; fit the door on its return.
+  f.box(5.32, 0.74, -1.24, 5.39, 1.78, -0.2, white)
+  f.box(5.32, 2.63, -1.24, 5.39, 2.8, -0.2, white)
+  for (const z of [-1.24, -0.3]) f.box(5.32, 1.78, z, 5.39, 2.63, z + 0.1, white)
+  f.face([[5.34, 1.78, -0.3], [5.34, 1.78, -1.14], [5.34, 2.63, -1.14], [5.34, 2.63, -0.3]], pane, 9.375)
+  f.box(5.34, 1.78, -0.74, 5.37, 2.63, -0.7, shade)
+  f.box(5.39, 1.57, -0.47, 5.435, 1.68, -0.36, iron)
+  f.box(5.32, 0.72, -1.27, 5.45, 0.775, -0.17, shade)
+  // Paired dark panels between the return and the first shuttered sash.
+  for (const x of [5.33, 5.72]) shutter(f, x, x + 0.38, 0.76, 2.82, -1.57, [1.51])
   f.box(-2.8, -1.4, -9.86, 0.04, 2.59, -2.71, cream)
   f.face([[-2.88, 2.59, -2.62], [-2.88, 2.59, -9.9], [0, 3.51, -9.9], [0, 3.51, -2.62]], slate, 5)
   for (const d of [2.71, 9.86]) f.face([[-2.8, 2.59, -d], [0, 2.59, -d], [0, 3.51, -d]], cream)
@@ -121,12 +152,11 @@ function front(f) {
     boards(start, 0.72, l, 3.25)
     boards(l, 0.72, r, low)
     start = r
-    for (const a of [l - 0.12 - w, r + 0.12]) {
-      f.box(a, low - 0.055, z, a + w, 3.29, z + 0.094, green)
-      for (const y of [low, (low + 3.25) / 2]) {
-        f.box(a + 0.039, y, z + 0.08, a + w - 0.039, y + (3.25 - low) / 2 - 0.05, z + 0.102, 0x183930)
-      }
-      for (const y of [low, 3.2]) f.box(a - 0.026, y, z + 0.1, a + 0.055, y + 0.03, z + 0.13, iron)
+    for (const side of [-1, 1]) {
+      const a = side < 0 ? l - 0.12 - w : r + 0.12
+      shutter(f, a, a + w, low - 0.055, 3.29, z, entry ? [1.47, 2.54] : [2.19, 2.7])
+      const hinge = side < 0 ? a + w : a
+      for (const y of [low, 3.2]) f.box(hinge - 0.07, y, z + 0.025, hinge + 0.07, y + 0.035, z + 0.126, iron)
     }
     if (!entry) {
       light(f, x, low, 3.25, 2 * w, z, true)
@@ -150,6 +180,10 @@ function front(f) {
   for (const x of [7.05, 11.47, 12.29, 16.83]) {
     boards(start, 3.79, x - 0.328, 4.37)
     panel(f, x - 0.328, 3.79, x + 0.328, 4.37, z - 0.03, pane, 9.375)
+    sashFrame(f, x - 0.39, 3.79, x + 0.39, 4.37, {
+      stiles: [0.062, z - 0.04, z + 0.04, white],
+    })
+    f.box(x - 0.39, 4.37, z - 0.04, x + 0.39, 4.43, z + 0.04, white)
     f.box(x - 0.39, 3.72, z - 0.04, x + 0.39, 3.79, z + 0.065, sash)
     start = x + 0.328
   }

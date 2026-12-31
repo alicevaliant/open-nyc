@@ -50,6 +50,31 @@ test('66 North 6th: three gridded panels above the paired barred openings', () =
   }
 })
 
+test('66 North 6th: two recessed grids above the bow, divided by a deep central bar', () => {
+  for (const left of [2.99, 6.233]) {
+    for (let i = 0; i < 16; i++) {
+      const hit = probe(0, left + (i + 0.5) * 0.195, 5.06)
+      near(hit.depth, 0.18)
+      assert.equal(hit.kind, 9.375)
+      if (i) near(probe(0, left + i * 0.195, 5.06).depth, 0.192)
+    }
+  }
+  for (const x of [2.9, 6.17, 9.45]) near(probe(0, x, 5.06).depth, 0.035)
+  near(probe(0, 6.17, 5.4).depth, 0)
+  // Inside the lip, the low row continues behind the bow to the jambs.
+  near(probe(0, 6.33, 3.4, -1).depth, 0.18)
+  near(probe(0, 3.2, 3.4, -0.25).depth, -0.063)
+})
+
+test('66 North 6th: fine guard rails ahead of the lower sashes', () => {
+  for (const [x, y] of [[11.59, 3.733], [14.34, 3.701]]) {
+    for (const rise of [0.464, 1.391]) {
+      near(probe(0, x, y + rise).depth, 0.062)
+      near(probe(0, x, y + rise + 0.06).depth, 0.195)
+    }
+  }
+})
+
 test('66 North 6th: shutter and bow project by different amounts; no low overhang', () => {
   near(probe(0, 6.19, 3.83).depth, -2.679)
   assert.ok(probe(0, 3.47, 3.83).depth > -1.5)

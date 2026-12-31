@@ -35,8 +35,10 @@ function near(value, expected, tolerance = 0.004) {
   assert.ok(Math.abs(value - expected) < tolerance, `${value} vs ${expected}`)
 }
 
+const banks = [[0, [2.48, 6.41, 9.52]], [4, [2.61, 5.97, 9.18]], [5, [2.76, 6.76, 10.82]]]
+
 test('Saratoga: three paired lights on each wing and the Macon return', () => {
-  for (const [i, centers] of [[0, [2.48, 6.41, 9.52]], [4, [2.61, 5.97, 9.18]], [5, [2.76, 6.76, 10.82]]]) {
+  for (const [i, centers] of banks) {
     for (const x of centers) {
       for (const dx of [-0.37, 0.37]) {
         const hit = probe(i, x + dx, 3.09)
@@ -46,6 +48,33 @@ test('Saratoga: three paired lights on each wing and the Macon return', () => {
       near(probe(i, x, 3.09).depth, 0.096)
       near(probe(i, x + 1.19, 3.09).depth, 0)
       assert.ok(probe(i, x, 5.52).depth < -0.15)
+    }
+  }
+})
+
+test('Saratoga: a single transom spans both stepped sashes below each projecting tablet', () => {
+  for (const [i, centers] of banks) {
+    for (const x of centers) {
+      const transom = probe(i, x, 4.86)
+      assert.ok([9.25, 9.375].includes(transom.kind))
+      near(probe(i, x, 3.82).depth, 0.096)
+      // Between the lintel and course, the key widens over the brick.
+      near(probe(i, x + 0.34, 5.31).depth, 0)
+      assert.ok(probe(i, x + 0.34, 5.55).depth < -0.1)
+      for (const dx of [-0.37, 0.37]) {
+        const side = probe(i, x + dx, 4.86)
+        assert.equal(side.kind, transom.kind)
+        near(side.depth, transom.depth)
+        const upper = probe(i, x + dx, 3.82)
+        assert.equal(upper.kind, transom.kind)
+        assert.ok(upper.depth < probe(i, x + dx, 3.09).depth - 0.04)
+        for (const h of [3.5, 4.55]) {
+          const rail = probe(i, x + dx, h)
+          assert.equal(rail.kind, 0)
+          assert.ok(rail.depth < 0.1)
+        }
+        assert.ok(probe(i, x + dx, 6.01).depth < -0.12)
+      }
     }
   }
 })

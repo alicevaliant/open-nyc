@@ -1,5 +1,7 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { rectReveal, sashFrame } from '../../kit/sash.js'
+import { traceryBar } from '../../kit/rake.js'
 
 const brick = 0xa65849, terra = 0xc67660, bed = 0x793f37, stone = 0x80594e
 const trim = 0x64433c, sash = 0x432b25, slate = 0x636b74, metal = 0x353339
@@ -12,8 +14,8 @@ function light(f, x, w, y, h, z = 0, arch = false) {
   panel(f, l + 0.06, y + 0.08, r - 0.06, h - 0.08, z + 0.061, 0x6a7b80, 9.375)
   const mid = (h + y) / 2
   panel(f, l, mid - 0.034, r, mid + 0.034, z + 0.093, sash)
-  f.box(l - 0.18, y - 0.14, z - 0.03, r + 0.18, y, z + 0.218, trim)
   if (!arch) {
+    f.box(l - 0.18, y - 0.14, z - 0.03, r + 0.18, y, z + 0.218, trim)
     f.box(l - 0.15, h, z - 0.03, r + 0.15, h + 0.17, z + 0.187, stone)
     return
   }
@@ -23,6 +25,47 @@ function light(f, x, w, y, h, z = 0, arch = false) {
     f.face([p(a, 0, 0.172), p(b, 0, 0.172), p(b, 0.15, 0.172), p(a, 0.15, 0.172)], stone)
     f.face([p(a, 0, 0.049), p(b, 0, 0.049), p(b, 0, 0.172), p(a, 0, 0.172)], sash)
     f.face([[x, h, z + 0.05], p(a, 0, 0.05), p(b, 0, 0.05)], sash)
+  }
+}
+
+// A pair shares one sill and one relief field; the Lincoln bay hides the field.
+function upperLights(f, centers, w, y, h, z = 0, relief = true) {
+  for (const x of centers) light(f, x, w, y, h, z, true)
+  const l = centers[0] - w / 2, r = centers.at(-1) + w / 2
+  f.box(l - 0.18, y - 0.14, z - 0.03, r + 0.18, y, z + 0.218, trim)
+  if (!relief) return
+  for (const x of [l - 0.15, r]) f.box(x, 8.88, z, x + 0.15, y - 0.14, z + 0.17, stone)
+  const mid = (8.88 + y - 0.14) / 2
+  panel(f, l, 8.88, r, y - 0.14, z + 0.026, bed)
+  const n = Math.round((r - l) / 0.25), pitch = (r - l) / n
+  for (let i = 0; i < n; i++) {
+    const x = l + pitch * (i + 0.5)
+    for (const sign of [-1, 1]) {
+      traceryBar(f, [x, mid - 0.067], [x + sign * pitch / 2, mid + 0.067], 0.042, z + 0.069, terra,
+        { back: z + 0.026, shade: bed })
+    }
+  }
+}
+
+// Shift the right edge to match the visible sliver of glass under the shelf.
+// Estimate the hidden left jamb from the width of the sash above.
+function cornerBase(f) {
+  const l = 1.05, r = 2.08, bottom = 1.92, head = 4.69
+  panel(f, 0, 1.54, f.length, bottom, 0, brick, 0.25)
+  panel(f, 0, bottom, l, head, 0, brick, 0.25)
+  panel(f, r, bottom, f.length, head, 0, brick, 0.25)
+  panel(f, 0, head, f.length, 12.74, 0, brick, 0.25)
+  rectReveal(f, l, bottom, r, head, { from: -0.01, to: -0.1, color: trim, light: [1, 0.78, 0.55, 0.83] })
+  panel(f, l, bottom, r, head, -0.1, 0x586970, 9.375)
+  sashFrame(f, l, bottom, r, head, {
+    stiles: [0.065, -0.085, sash], rails: [0.07, -0.065, sash], at: [bottom, 3.29, head - 0.07],
+  })
+  for (const x of [l - 0.16, r]) f.box(x, bottom, -0.01, x + 0.16, head, 0.12, stone)
+  f.box(l - 0.19, bottom - 0.14, -0.01, r + 0.19, bottom, 0.18, trim)
+  f.box(0, head, -0.01, f.length, 5, 0.16, stone)
+  for (const x of [0.16, l - 0.08, r + 0.08, f.length - 0.16]) {
+    f.box(x - 0.08, 5, -0.01, x + 0.08, 5.44, 0.17, stone)
+    f.box(x - 0.12, 5.44, -0.01, x + 0.12, 5.58, 0.31, trim)
   }
 }
 
@@ -125,7 +168,8 @@ export function draw(batch, spec) {
   for (let i = 0; i < ring.length; i++) {
     const wall = edge(i)
     panel(wall, 0, -0.98, wall.length, 1.54, 0, stone)
-    panel(wall, 0, 1.54, wall.length, 12.74, 0, brick, 0.25)
+    if (i === 7) cornerBase(wall)
+    else panel(wall, 0, 1.54, wall.length, 12.74, 0, brick, 0.25)
   }
   roof(f, ring.map(([x, z]) => [((x - a[0]) * u + (z - a[1]) * v) * k,
     ((z - a[1]) * u - (x - a[0]) * v) * k]))
@@ -135,16 +179,16 @@ export function draw(batch, spec) {
   f.box(5.21, 1.47, -0.06, f.length, 12.68, 0.187, brick, 0.25)
   band(f, 5.21, f.length, 0.187)
   for (const [y, h] of [[1.92, 4.6], [5.88, 8.07]]) light(f, 2.68, 1.02, y, h)
-  light(f, 2.73, 0.99, 9.26, 11.05, 0, true)
+  upperLights(f, [2.73], 0.99, 9.26, 11.05)
   light(f, 6.86, 0.99, 5.97, 8.29, 0.19)
-  for (const x of [6.36, 7.49]) light(f, x, 0.79, 9.42, 11.17, 0.19, true)
+  upperLights(f, [6.36, 7.49], 0.79, 9.42, 11.17, 0.19)
   entrance(f)
   dormer(f, 2.72)
   gable(f, 7.23, 3.3)
 
   // A separate single light on the chamfer above the iron cresting.
   band(corner, 0, corner.length)
-  light(corner, 1.72, 0.99, 9.41, 11.18, 0, true)
+  upperLights(corner, [1.72], 0.99, 9.41, 11.18)
   light(corner, 1.72, 1.03, 6, 8.22)
   corner.box(0, 5.58, -0.04, corner.length, 5.84, 0.37, trim)
   corner.box(0, 5.89, 0.21, corner.length, 5.97, 0.29, metal)
@@ -155,8 +199,8 @@ export function draw(batch, spec) {
 
   // Lincoln Place: projecting two-storey bay, pair above it and taller chimney beyond.
   band(side, 0, side.length)
-  light(side, 2.2, 1.04, 9.34, 11.15, 0, true)
-  for (const x of [6.01, 7.19]) light(side, x, 0.86, 9.34, 11.15, 0, true)
+  upperLights(side, [2.2], 1.04, 9.34, 11.15, 0, false)
+  upperLights(side, [6.01, 7.19], 0.86, 9.34, 11.15, 0, false)
   side.box(4.87, -0.77, -0.01, 8.24, 1.58, 0.51, stone)
   side.box(4.87, 1.58, -0.01, 8.24, 9.19, 0.51, brick, 0.25)
   for (const y of [5.58, 8.82, 9.03]) side.box(4.74, y, -0.03, 8.36, y + 0.16, 0.68, trim)

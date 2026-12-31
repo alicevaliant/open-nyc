@@ -174,7 +174,7 @@
         720
       ],
       "sha256": "9e113959ab4d0e4bc3024bdb4f1890d19b468c8d2794e9029241ed62b68c03d3",
-      "observed": "Light siding. Two chimneys over a long flared eave, two upper lights, left entrance with number transom and lamp, and two dark shuttered sashes. A small high light and taller sash in the near gable. Two shuttered windows and bent downspout on the lower wing, glazed strap-hinged door farther left. Shrubs and a scalloped picket fence cross the base.",
+      "observed": "Light siding. Two chimneys over a long flared eave, two upper lights, left entrance with number transom and lamp, and two dark shuttered sashes. A small high light and taller sash in the near gable. Two shuttered windows and bent downspout on the lower wing, glazed strap-hinged door farther left. Shrubs and a scalloped picket fence cross the base. The left wing sash (x 270–322, y 466–554) shows four panes across and three tiers each side of a heavy rail at y 508. The adjacent rail is near y 514. The clearer upper light (x 664–694, y 385–415) has a strong center upright and two crossbars. The taller gable sash has four panes across the top. Three dark straps on the wing door end in points, one above and two below the glazing.",
       "anchors": [
         [
           0,
@@ -274,7 +274,7 @@
           1
         ]
       ],
-      "controls": "[x, height, z = −d, u, v] in metres and top-left pixels. Constrained perspective camera fit with estimated obscured corners, near and far chimney tops, and prior eye and focal estimates. Projection maps [x, height, z, 1] to homogeneous pixels. Checks of pane centers, heads, sills and stack tops against the packed mesh use the same photograph, not a holdout. Corrected the left shutter heads, wing door glazing and sash centers from the first overlay; moved south after the first street view to expose more of the gable.",
+      "controls": "[x, height, z = −d, u, v] in metres and top-left pixels. Constrained perspective camera fit with estimated obscured corners, near and far chimney tops, and prior eye and focal estimates. Projection maps [x, height, z, 1] to homogeneous pixels. Checks of pane centers, heads, sills and stack tops against the packed mesh use the same photograph, not a holdout. Corrected the left shutter heads, wing door glazing and sash centers from the first overlay; moved south after the first street view to expose more of the gable. With the same projection, the wing meeting rails land near (297, 510) and (416, 514); the left upper crossbars at y 397 and 406. Wing strap tips project near (159, 481), (151, 580) and (148, 604).",
       "checks": [
         [
           2.85,
@@ -402,7 +402,7 @@
     }
   ],
   "caveats": [
-    "Eaves and the map footprint do not define the front wall plane. Model setbacks (1.60 m main, 0.26 m wing behind their roof edges), rear wing, entry details, steps, planting, trim and pane divisions are estimates. The right chimney misses the photo by about 21 px; retained near the laser hit.",
+    "Eaves and the map footprint do not define the front wall plane. Model setbacks (1.60 m main, 0.26 m wing behind their roof edges), rear wing, entry details, steps, planting, trim and pane divisions are estimates. The modeled casings stand proud of the siding around the fitted glass planes. Return depths, shutter construction and repeated grids in reflected or obscured panes are inferred. The right chimney misses the photo by about 21 px; retained near the laser hit.",
     "Shrubs hide the main door, right shutter and stair, and a tree cuts across the left end. Omitted fence, furniture and vehicles. Unseen walls have no invented windows."
   ]
 }

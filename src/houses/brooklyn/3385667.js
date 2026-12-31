@@ -1,7 +1,10 @@
 import { lettering } from '../../lettering.js'
 import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
+import { bars } from '../../kit/bars.js'
 import { panel } from '../../kit/panel.js'
+import { rectReveal, sashFrame } from '../../kit/sash.js'
+import { dividedLight } from '../../kit/windows.js'
 
 // Local x increases west along Avenue X. Depth in plan is positive into the lot.
 const brick = 0xa95644, wing = 0xb46449, roof = 0x764138, cap = 0xaaa49c
@@ -74,27 +77,76 @@ export function draw(batch, { ring }) {
 }
 
 const frame = 0x416060, shade = 0x68352e, red = 0xb84839, pale = 0xd4d7cc
+const teal = 0x598986, tile = 0x81a49e
 
-function lights(f, l, r, y, count, d = 0) {
-  const p = (r - l) / count
-  panel(f, l - 0.05, y - 0.05, r + 0.05, y + 1.69, d + 0.024, frame)
-  for (let i = 0; i < count; i++) {
-    const x = l + p * i
-    panel(f, x + 0.035, y, x + p - 0.035, y + 1.64, d + 0.04, 0x213542, 9.375)
-    if (i % 2 === 0) panel(f, x, y, x + 0.04, y + 1.64, d + 0.061, 0x7e9490)
+// Raised frame with a return down to the glass. The sill runs below both jambs.
+function surround(f, l, r, y, d) {
+  const t = y + 1.5
+  rectReveal(f, l - 0.06, y - 0.06, r + 0.06, t + 0.06, { from: d, to: d + 0.1, color: frame })
+  rectReveal(f, l, y, r, t, { from: d + 0.1, to: d + 0.04, color: frame })
+  sashFrame(f, l - 0.06, y - 0.06, r + 0.06, t + 0.06, {
+    stiles: [0.06, d + 0.1, teal], rails: [0.06, d + 0.1, teal], at: [y - 0.06, t], inset: 0.06,
+  })
+  f.box(l - 0.07, y - 0.1, d, r + 0.07, y - 0.06, d + 0.14, 0x8d998e)
+}
+
+function lights(f, l, r, y, count) {
+  surround(f, l, r, y, 0)
+  dividedLight(f, l, y, r, y + 1.5, 0.04, 0x213542, {
+    trim: teal, edges: false,
+    bars: [{ columns: count, z: 0.09, half: 0.06 }, { rows: 2, z: 0.07, half: 0.022 }],
+  })
+}
+
+function gallery(f, y, d) {
+  // The rails stop at the broad, undivided fields behind the round columns.
+  const jamb = 57.55
+  surround(f, 44.83, jamb, y, d)
+  panel(f, 44.83, y, 45.85, y + 1.5, d + 0.04, 0x844740)
+  for (const [l, r] of [[48.7, 49.8], [53.5, 54.67]]) panel(f, l, y, r, y + 1.5, d + 0.04, 0xb49e9b)
+  for (const [l, r, n] of [[45.85, 48.7, 3], [49.8, 53.5, 4], [54.67, jamb, 3]]) {
+    panel(f, l, y, r, y + 1.5, d + 0.04, 0x213542, 9.375)
+    panel(f, l, y + 0.728, r, y + 0.772, d + 0.07, teal)
+    bars(f, { x: l, count: r === jamb ? n : n + 1, span: r - l, divisions: n }, [
+      [0.065, y, y + 1.5, d + 0.035, d + 0.1, teal],
+    ])
   }
-  panel(f, l, y + 0.71, r, y + 0.76, d + 0.078, frame)
-  f.box(l - 0.07, y - 0.09, d, r + 0.07, y - 0.03, d + 0.14, 0x8d998e)
+}
+
+function flank(f, l, r, x) {
+  const end = x + 0.74
+  panel(f, l, -1.32, x, 12.28, 0, brick)
+  panel(f, end, -1.32, r, 12.28, 0, brick)
+  panel(f, x, -1.32, end, 0, 0, brick)
+  panel(f, x, 10.62, end, 12.28, 0, brick)
+  rectReveal(f, x, 0, end, 10.62, { to: -0.15, color: wing, light: [1, 0.68, 0.55, 1] })
+  panel(f, x, 0, end, 10.62, -0.15, 0x803d36)
+  for (const y of [10.36, 10.47, 10.58]) f.box(x, y, -0.15, end, y + 0.04, -0.09, shade)
+  f.box(x + 0.18, 8.86, -0.15, x + 0.56, 9.04, 0.55, pale)
+  panel(f, x + 0.23, 11.05, x + 0.51, 11.42, 0.02, frame)
 }
 
 function front(f) {
   const { box, face } = f
   const l = 44.7, r = 58.35, h = 10.42, d = -1.86
-  panel(f, -5.75, -1.32, l, 12.28, 0, brick)
-  panel(f, r, -1.32, f.length, 12.28, 0, brick)
+  flank(f, -5.75, l, 43.48)
+  flank(f, r, f.length, 58.74)
+  // Only the right slot shows a small fitting above the ledge.
+  box(59, 9.7, -0.15, 59.22, 9.9, 0.04, cap)
+  box(59.04, 9.74, 0.04, 59.18, 9.86, 0.15, pale)
   panel(f, l, h, r, 12.28, 0, brick)
-  panel(f, l, -1.32, r, h, d, 0x883b32)
-  for (const x of [l, r]) face([[x, 0, 0], [x, 0, d], [x, h, d], [x, h, 0]], brick)
+  // The upper gallery spans the opening. Below the coping only the doorway
+  // stays back: the ground-floor lights sit just outside the canopy returns.
+  panel(f, l, 4.6, r, h, d, 0x883b32)
+  panel(f, 48.75, -1.32, 54.58, 3.57, d, 0x883b32)
+  for (const x of [l, r]) face([[x, 4.6, 0], [x, 4.6, d], [x, h, d], [x, h, 0]], brick)
+  for (const x of [48.75, 54.58]) face([[x, 0, 0], [x, 0, d], [x, 3.57, d], [x, 3.57, 0]], shade)
+  for (const [a, b] of [[l, 48.75], [54.58, r]]) {
+    panel(f, a, -1.32, b, 4.6, 0, brick)
+    face([[a, 4.6, 0], [b, 4.6, 0], [b, 4.6, d], [a, 4.6, d]], roof)
+    box(a, 4.6, -0.22, b, 5.08, 0.04, brick)
+    box(a, 5.08, -0.25, b, 5.23, 0.08, 0x854234)
+  }
   face([[l, h, 0], [r, h, 0], [r, h, d], [l, h, d]], shade)
   box(-5.75, 11.88, 0, f.length, 12.02, 0.1, shade)
   box(-5.75, 12.01, -0.15, f.length, 12.46, 0.2, 0x963d34)
@@ -103,23 +155,16 @@ function front(f) {
   for (const [a, b, n] of [[1, 9.3, 10], [10.4, 18.7, 10], [19.8, 28.1, 10],
     [29.2, 35.55, 8], [36.6, 43.14, 8], [60, 66.55, 8], [67.6, 74.15, 8],
     [75.2, 83.5, 10], [84.55, 92.85, 10], [93.9, 102.2, 10]]) {
-    for (const y of [1.11, 5.02, 8.63]) lights(f, a, b, y, n)
+    for (const y of [1.26, 5.11, 8.71]) lights(f, a, b, y, n)
     for (let j = 0; j < 5; j++) box(a, 10.36 + j * 0.13, 0, b, 10.43 + j * 0.13, 0.11, shade)
   }
-  for (const y of [5.02, 8.63]) lights(f, 44.83, 57.55, y, 14, d)
-  for (const x of [45.4, 54.8]) lights(f, x, x + 2.86, 1.11, 3, d)
+  for (const y of [5.11, 8.71]) gallery(f, y, d)
+  for (const x of [45.1, 54.8]) lights(f, x, x + 3.4, 1.26, 4)
   panel(f, 49.42, 0, 53.63, 3.05, d + 0.02, frame)
   for (const x of [49.48, 50.51, 51.54, 52.57]) {
     panel(f, x, 0.12, x + 0.98, 2.38, d + 0.04, 0x213135, 9.375)
     panel(f, x, 2.45, x + 0.98, 2.99, d + 0.04, 0x29343b, 9.375)
     box(x, 1, d + 0.02, x + 0.98, 1.07, d + 0.12, cap)
-  }
-  box(l, 4.47, d, r, 5.06, d + 0.23, wing)
-  for (const x of [43.48, 58.74]) {
-    panel(f, x, 0, x + 0.74, 10.55, 0.035, shade)
-    for (const u of [x - 0.11, x + 0.74]) box(u, 0, 0, u + 0.11, 10.7, 0.18, wing)
-    box(x + 0.04, 8.69, 0, x + 0.7, 8.87, 0.4, pale)
-    panel(f, x + 0.23, 10.87, x + 0.51, 11.32, 0.05, frame)
   }
   // Two exposed round uprights rather than a filled wall below the lintel.
   for (const x of [49.16, 54.03]) {
@@ -134,11 +179,15 @@ function front(f) {
   }
   lettering(f, 'P.S. 721 BROOKLYN', 51.55, 11.29, 0.09, 7.42, 0.44, 0xfff7e4, 1.2, 0)
   lettering(f, 'OCCUPATIONAL TRAINING CENTER', 51.55, 10.84, 0.09, 7.42, 0.29, 0xfff7e4, 1.16, 0)
-  for (const x of [48.79, 53.9]) box(x, -0.35, 3.64, x + 0.64, 3.6, 4.25, wing)
+  for (const x of [48.79, 53.9]) {
+    box(x, -0.35, 3.64, x + 0.64, 3.47, 4.25, wing)
+    box(x - 0.03, 3.47, 3.61, x + 0.67, 3.57, 4.28, tile)
+    box(x + 0.24, 3.14, 4.25, x + 0.4, 3.32, 4.27, frame)
+  }
   box(48.75, 3.57, d, 54.58, 4.6, 4.26, brick)
   box(48.75, 4.6, 3.95, 54.58, 5.2, 4.26, brick)
   for (const x of [48.75, 54.26]) box(x, 4.6, d, x + 0.32, 5.2, 3.95, brick)
-  for (const [y, t, tint] of [[3.98, 4.16, 0x81a49e], [4.65, 4.72, shade], [5.17, 5.23, 0x854234]]) {
+  for (const [y, t, tint] of [[4.06, 4.24, tile], [4.65, 4.72, shade], [5.08, 5.23, 0x854234]]) {
     box(48.72, y, 4.24, 54.61, t, 4.3, tint)
     for (const x of [48.72, 54.56]) box(x, y, 0, x + 0.05, t, 4.24, tint)
   }

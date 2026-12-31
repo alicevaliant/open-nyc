@@ -1,6 +1,8 @@
 import { wallPlan } from '../../facades.js'
-import { rowFrame } from '../../row-frame.js'
+import { brickFace, rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { sashFrame } from '../../kit/sash.js'
+import { dividedLight } from '../../kit/windows.js'
 import { lettering } from '../../lettering.js'
 
 const red = 0x9d5347, pale = 0xceaf86, cap = 0xd5c09f, navy = 0x273e5b,
@@ -13,18 +15,28 @@ function entrance(f, l, r, sill, lintel) {
   for (const x of [l, r]) {
     face([[x, sill, 0], [x, lintel, 0], [x, lintel, -0.38], [x, sill, -0.38]], red, 0, 0.57)
   }
+  // Carry the landing to the sill, and turn the pale courses into both jambs.
+  face([[l, sill, 0], [r, sill, 0], [r, sill, -0.38], [l, sill, -0.38]], cement)
+  for (const y of [1.575, 2.255, 2.935]) {
+    box(l - 0.02, y, -0.38, l + 0.014, y + 0.198, 0, pale)
+    box(r - 0.014, y, -0.38, r + 0.26, y + 0.198, 0.021, pale)
+  }
   box(l, lintel - 0.065, -0.4, r, lintel, 0.015, shadow)
   panel(f, l, sill, r, lintel, -0.38, shadow)
   panel(f, l + 0.085, lintel - 0.265, r - 0.085, lintel - 0.12, -0.35, cement)
-  const w = (r - l - 0.18) / 3
+  const w = 0.92
   for (let i = 0; i < 3; i++) {
-    const a = l + 0.09 + w * i
-    box(a, sill, -0.39, a + w - 0.012, lintel - 0.27, -0.335, navy)
-    panel(f, a + 0.093, sill + 0.23, a + w - 0.11, lintel - 0.36, -0.325, glass, 9.375)
-    panel(f, a + 0.061, sill + 0.83, a + w - 0.069, sill + 0.94, -0.311, navy)
-    const x = a + 0.056
-    for (const y of [sill + 0.79, sill + 1.024]) box(x, y, -0.35, x + 0.018, y + 0.018, -0.244, steel)
-    box(x, sill + 0.79, -0.252, x + 0.018, sill + 1.042, -0.234, steel)
+    const a = l + 0.07 + w * i, b = a + w - 0.014
+    const left = a + 0.14, right = b - 0.14
+    sashFrame(f, a, sill, b, lintel - 0.27, { stiles: [0.14, -0.38, -0.282, navy] })
+    box(left, sill, -0.38, right, sill + 0.22, -0.282, navy)
+    box(left, sill + 0.84, -0.38, right, sill + 0.955, -0.282, navy)
+    box(left, lintel - 0.45, -0.38, right, lintel - 0.27, -0.282, navy)
+    panel(f, left, sill + 0.22, right, sill + 0.84, -0.325, glass, 9.375)
+    panel(f, left, sill + 0.955, right, lintel - 0.45, -0.325, glass, 9.375)
+    const x = a + 0.112
+    for (const y of [sill + 0.79, sill + 1.024]) box(x, y, -0.29, x + 0.018, y + 0.018, -0.202, steel)
+    box(x, sill + 0.79, -0.21, x + 0.018, sill + 1.042, -0.192, steel)
   }
   for (const x of [l + 0.67, r - 0.72]) {
     box(x - 0.108, lintel + 0.35, -0.03, x + 0.108, lintel + 0.56, 0.13, shadow)
@@ -72,11 +84,16 @@ function approach(f) {
     box(x - 0.02, 1.06, -0.02, x + 0.33, 1.14, 3.91, cap)
   }
   const edge = { face: (p, ...args) => f.face(p.map(([d, y, x]) => [x, y, d]), ...args) }
-  for (const x of [9.02, 10.53, 11.983]) {
-    slope(edge, 1.53, 2.39, 3.75, 1.075, x - 0.021, 0.042, 0.048, navy)
-    for (const [d, y, h] of [[1.53, 1.46, 2.38], [2.63, 0.698, 1.72], [3.75, 0.155, 1.07]]) {
-      box(x - 0.021, y, d - 0.021, x + 0.021, h, d + 0.021, navy)
+  for (const x of [9.05, 10.53, 11.983]) {
+    const left = x === 9.05
+    const h = left ? 2.18 : 2.39, foot = left ? 0.935 : 1.075
+    slope(edge, 1.53, h, 3.75, foot, x - 0.021, 0.042, 0.048, navy)
+    for (const [d, y, top] of [[1.53, 1.46, h], [2.63, 0.698, (h + foot) / 2]]) {
+      box(x - 0.021, y, d - 0.021, x + 0.021, top - 0.01, d + 0.021, navy)
     }
+    // The left rail turns into the cheek wall rather than piercing the tread.
+    if (left) box(8.99, foot - 0.048, 3.73, x + 0.021, foot, 3.77, navy)
+    else box(x - 0.021, 0.155, 3.73, x + 0.021, foot - 0.01, 3.77, navy)
   }
 
   box(-3.19, -0.55, 0, -1.14, 0.665, 3.55, cement)
@@ -94,28 +111,33 @@ function approach(f) {
   }
   box(0, -0.52, 1.22, 8.68, 1.58, 2.25, red)
   box(8.68, -0.52, 1.71, 8.72, 1.74, 2.34, red)
-  for (const i of [0, 1]) {
-    const z = i ? 2.58 : 1.123, r = i ? 7.9 : 8.75
-    const top = (x) => i ? 1.49 - 0.071 * x : 1.694 + 0.078 * x
-    slope(f, 0.12, top(0.12), r, top(r), z, 0.043, 0.046, navy)
-    for (let k = 0; k <= 5; k++) {
-      const x = 0.12 + (r - 0.12) * k / 5
-      box(x, top(x) - 0.935, z, x + 0.032, top(x) - 0.018, z + 0.033, navy)
-    }
+  // On the low run the last visible bar is a wall return, not a post.
+  slope(f, 0.12, 1.35, 7.58, 0.83, 2.58, 0.043, 0.046, navy)
+  for (let i = 0; i < 6; i++) {
+    const x = 0.12 + i * 1.49
+    box(x, 1.31 - 0.07 * x, 2.50, x + 0.032, 1.34 - 0.07 * x, 2.59, navy)
+  }
+  // The rising rail levels off before meeting the flight; a second bar
+  // runs below that horizontal end, above the coping.
+  slope(f, 0.12, 1.56, 7.96, 2.18, 1.123, 0.043, 0.046, navy)
+  for (const x of [0.12, 1.78, 3.44, 5.1, 6.68, 7.96]) {
+    box(x, 0.66 + 0.082 * (x + 1.14), 1.123, x + 0.032, 1.53 + 0.079 * x, 1.156, navy)
+  }
+  for (const [x, y] of [[7.96, 2.18], [6.68, 1.9]]) {
+    box(x, y - 0.046, 1.123, 9.07, y, 1.166, navy)
+    box(9.03, y - 0.046, 1.156, 9.07, y, 1.54, navy)
   }
 }
 
 function portal(f) {
   const { box } = f
-  panel(f, 0, -1.33, 9, 5.32, 0, red)
-  panel(f, 12.05, -1.33, 12.31, 5.32, 0, red)
-  panel(f, 9, 3.65, 12.05, 5.32, 0, red)
+  panel(f, 0, -1.33, 9, 5.32, 0, red, brickFace)
+  panel(f, 12.05, -1.33, 12.31, 5.32, 0, red, brickFace)
+  panel(f, 9, 3.65, 12.05, 5.32, 0, red, brickFace)
   panel(f, 9, -1.33, 12.05, 1.475, 0, red)
   for (const y of [2.255, 2.935, 3.615, 4.295, 5.01]) {
     const r = y < 3.61 ? 9 : 12.31
     box(0, y, -0.074, r, y + 0.198, 0.021, pale)
-    if (y >= 5) break
-    for (let i = 0; i < 7; i++) panel(f, 0, y + 0.198 + i * 0.069, r, y + 0.216 + i * 0.069, 0.022, 0xc18f7a)
   }
   box(0, 4.77, -0.285, 12.31, 5.295, -0.008, red)
   box(-0.018, 5.19, -0.34, 12.31, 5.34, 0.038, cap)
@@ -146,18 +168,28 @@ function drum({ face, box }) {
     for (let n = 0; n < 16; n++) side(6.65 + n * 0.68, 6.79 + n * 0.68, 1.007, pale)
   }
   box(9.42, 4.8, -9.12, 12.54, 14.47, -4.37, red)
-  // The crop ends halfway up. Extend the first grid to the shoulder.
+  landingWindow({ face, box })
+}
+
+function landingWindow(f) {
+  const { box } = f
   box(9.48, 5.24, -4.43, 11.92, 14.21, -4.304, navy)
-  const f = { face }
-  panel(f, 9.545, 5.29, 11.855, 14.14, -4.262, 0x667381, 9.375)
-  for (let i = 1; i < 8; i++) {
-    const x = 9.545 + 2.31 * i / 8, w = i === 4 ? 0.038 : 0.011
-    panel(f, x - w, 5.29, x + w, 14.14, -4.21, navy)
+  // Two main lights. The small square panes only fill a narrow band;
+  // each pair of columns merges below it and opens out again above it.
+  for (const l of [9.545, 10.7]) {
+    const r = l + 1.155
+    const light = (bottom, top, columns, rows) => dividedLight(f, l, bottom, r, top, -4.262, 0x667381, {
+      trim: navy, edges: false,
+      bars: [{ columns, z: -4.23, half: 0.014 }, { rows, z: -4.224, half: 0.014 }],
+    })
+    light(5.29, 8.12, 2, 10)
+    light(8.12, 8.66, 4, 2)
+    panel(f, l, 8.66, r, 9.23, -4.262, 0x586778, 9.375)
+    // Keep a simple inferred grid above the crop.
+    light(9.23, 14.14, 4, 16)
   }
-  for (let i = 1; i < 29; i++) {
-    const y = 5.35 + 0.305 * i
-    panel(f, 9.54, y, 11.88, y + (i % 3 ? 0.022 : 0.053), -4.205, navy)
-  }
+  for (const x of [9.545, 10.7, 11.855]) box(x - 0.037, 5.28, -4.32, x + 0.037, 14.15, -4.192, navy)
+  for (const y of [8.12, 8.66, 9.23]) box(9.545, y - 0.027, -4.3, 11.855, y + 0.027, -4.205, navy)
 }
 
 function mass(f, batch) {

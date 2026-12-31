@@ -53,7 +53,7 @@
         720
       ],
       "sha256": "e37a798199f7151f64fa4a570775038ffda6c92f52bf7e5884fc2b6ff943a6f1",
-      "observed": "Broad, pale, horizontally coursed main front with two tall sashes, divided upper panes, pale hoods and blue-green paneled shutters. Short dark attic lights staggered above. Entry to right under a narrow dark transom, with a screen, brick cheeks, pale treads, climbing greenery on a light trellis, number and box. Small brown plaque at left. Deep white soffit, flared shingle courses and brick chimney with pale flashing near the left end of the ridge. A sliver of the smaller house at far left shows one window edge, part of a door and a strip of glazing above."
+      "observed": "Broad, pale, horizontally coursed main front with two tall sashes, pale hoods and four blue-green shutters. Each upper sash has three columns by two rows (crossbars near image y=428 and 425); patterned curtains fill the lower panes. The leftmost shutter shows a short field over two tall ones, about y=394–411, 421–468 and 479–522. Short dark attic lights staggered above. Entry to right under a narrow dark transom, with a screen (two rails near y=509 and 523, one upright below; a lighter panel shows behind it), brick cheeks, pale treads, climbing greenery on a light trellis, number and box. Small brown plaque at left. Pale gutter with a diagonal leader under each end of the deep white soffit, flared shingle courses and brick chimney with pale flashing near the left end of the ridge. A sliver of the smaller house at far left shows one window edge, part of a door and a strip of glazing above."
     }
   ],
   "fit": {
@@ -108,6 +108,7 @@
       ]
     ],
     "photo": "Approximate pinhole [eye x,y,d, focal pixels, yaw toward right, pitch up, clockwise image roll in radians] about (480,360). Controls [x,y,d,u,v], including inferred corners behind foliage. Median discrepancy 9.5 px, max 16.1 px; eave extremes less secure than openings. On overlay shifted sashes up ~4–5 cm and door 8 cm left. Five opening centers now within 1.6 px in the wall plane, not independent tests.",
+    "joinery": "Projecting the fitted bars gives upper crosses at y≈429 and 426 and screen rails at y≈509 and 524. The four shutters repeat the clearest field pattern. The upper glass sits about 3 cm ahead of the lower; this step, the relief of the shutter frames and the gutter section are estimates, not measurements.",
     "camera": [
       4.10286,
       1.45508,
@@ -219,5 +220,5 @@
       ]
     ]
   },
-  "caveats": "One dated view. The small house is mostly cropped; only its lower right fragments are represented with estimated widths. No other openings recovered on that wing or the main sides and rear. The sloped garden bank ties the raised foundation to the local base, not surveyed terrain. Eaves, under-roof closure, flashing, steps, hardware, planting masses and colors are approximated. The map has slightly skew sides and an offset rear join, simplified here. Grade at the street and actual ground slope not resolved. No interiors or inscription inferred."
+  "caveats": "One dated view. The small house is mostly cropped; only its lower right fragments are represented with estimated widths. No other openings recovered on that wing or the main sides and rear. The sloped garden bank ties the raised foundation to the local base, not surveyed terrain. Eaves, under-roof closure, flashing, steps, hardware, planting masses and colors are approximated. The map has slightly skew sides and an offset rear join, simplified here. Grade at the street and actual ground slope not resolved. The left leader disappears at the corner; its continuation and both pipe ends are approximate. The door behind the screen is represented flat, not an estimate of its swing. No interiors or inscription inferred."
 }

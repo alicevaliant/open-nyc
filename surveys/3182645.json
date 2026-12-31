@@ -76,7 +76,7 @@
         720
       ],
       "sha256": "44c4b1558ec5f5317955b555e6da28e65ee858efbefa3f05fdd66899b9c27ae2",
-      "observed": "Six round porch posts, central lantern, paneled door and shutters, four multi-pane sashes with dark green shutters, low paired upper lights, 1669 on the stair fascia and a dark lattice base. Pale clapboards. Three white gabled dormers (middle paired) rise above the flared grey roof; red stacks break the ends of the ridge."
+      "observed": "Six round porch posts, central lantern, paneled door and shutters, four twelve-over-twelve windows with dark green shutters, low lights above the outer sashes and a pair above the door, 1669 on the stair fascia and a dark lattice base. Pale clapboards. At far left, a sliver of divided glass over a white lower panel (about x 22–43, y 396–453 for the glass), then two dark panels down to the deck (x 46–100). The far-right shutter has recessed fields, clearest below the rail near y 422. Three white gabled dormers (middle paired) rise above the flared grey roof; red stacks break the ends of the ridge."
     }
   ],
   "identity": "OSM way 249742821, Q8039590; single shell with 94% overlap in each direction. The tile places Wyckoff-Bennett Homestead and house number 1669 inside this outline, east of East 22nd Street. The photograph caption instead says East 20th. The photographed stair reads 1669; the listed camera location projects 13.4 m west of this frontage. The two stacks and three high dormer clusters coincide with the roof scan. The model follows the mapped site rather than the caption.",
@@ -155,7 +155,7 @@
         230
       ]
     ],
-    "overlay": "Corrected the outer dormer peaks down by 6 cm. Packed crown vertices project to (168,142), (470,116), (783,136) versus about (173,142), (469,119), (780,135); branches cross the outside peaks."
+    "overlay": "Corrected the outer dormer peaks down by 6 cm. Packed crown vertices project to (168,142), (470,116), (783,136) versus about (173,142), (469,119), (780,135); branches cross the outside peaks. The wing front ends near u 13, left of the partial glazing. Fitting it to the porch return puts opposite glass corners at (22,395) and (44,453); the adjacent green panels project to u 51–100. The rightmost shutter rails project to v 390 and 422."
   },
-  "caveats": "West elevation in 2007. Other elevations and low wing inferred from footprint and scan, not separate photo readings. Porch depth, window divisions, door relief and stack sizes approximate. Scattered high rear returns not assigned. Planting and loose furniture omitted."
+  "caveats": "West elevation in 2007. Other elevations and low wing inferred from footprint and scan, not separate photo readings. Reading the partial glazing as a return door and repeating the three-field shutter pattern in shadow are inferences. The wing front is mostly out of view. Porch depth, sash offsets, door relief and stack sizes approximate. Scattered high rear returns not assigned. Planting and loose furniture omitted."
 }

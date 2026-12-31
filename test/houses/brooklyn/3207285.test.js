@@ -74,3 +74,38 @@ test('Van Nuyse: shutter relief, attic lights and screened entry', () => {
   near(hit(7.26, 2.99, -3).d, -0.17)
   assert.equal(hit(7.26, 2.99, -3).kind, 9.375)
 })
+
+test('Van Nuyse: six-light upper sashes stand forward of curtained lower panes', () => {
+  for (const [center, third] of [[1.826, 0.233], [4.1875, 0.225]]) {
+    for (const x of [center - third, center, center + third]) {
+      for (const y of [2.6, 2.91]) near(hit(x, y, -3).d, -0.289)
+      near(hit(x, 2.75, -3).d, -0.309)
+    }
+    for (const x of [center - third / 2, center + third / 2]) {
+      near(hit(x, 2.6, -3).d, -0.313)
+      near(hit(x, 2, -3).d, -0.255)
+    }
+  }
+})
+
+test('Van Nuyse: three inset fields per shutter and a divided lower screen', () => {
+  for (const x of [1.18, 2.47, 3.55, 4.82]) {
+    for (const y of [2, 2.58, 3]) near(hit(x, y, -3).d, -0.424)
+    for (const y of [2.26, 2.84]) near(hit(x, y, -3).d, -0.454)
+  }
+  near(hit(7.32, 1.4, -3).d, -0.324)
+  near(hit(7.25, 2.3, -3).d, -0.194) // rim of the panel behind the screen
+  for (const x of [7.14, 7.5]) {
+    for (const y of [1.4, 1.73]) near(hit(x, y, -3).d, -0.17)
+    for (const y of [1.65, 1.81]) near(hit(x, y, -3).d, -0.327)
+  }
+})
+
+test('Van Nuyse: gutter follows the skew eave, leaders turn in under it', () => {
+  for (const x of [0.074, 8.529]) {
+    near(hit(x, 4.49, -3).d, -(2.16 - 0.04 * x))
+    const diagonal = hit(x, 4.08, -3).d
+    assert.ok(diagonal < -1 && diagonal > -1.45)
+    near(hit(x, 3.9, -3).d, -0.436)
+  }
+})

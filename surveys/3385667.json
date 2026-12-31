@@ -85,7 +85,7 @@
         960,
         720
       ],
-      "observed": "The P.S. 721 Brooklyn inscription sits between circular plaques over a high square-headed recess. Two red cylindrical uprights, dark teal ribbons of divided lights on three levels, brick slots with small pale lights, stacked horizontal reveals above the top sash, a projecting flat portico with two square brick posts and a greenish course, and red roof screen with light verticals. The left tree and the frame cut off most classroom runs. A fence partially hides the doors."
+      "observed": "The P.S. 721 Brooklyn inscription sits between circular plaques over a high square-headed recess. Two red cylindrical uprights, dark teal ribbons of divided lights on three levels, brick slots with small pale lights, stacked horizontal reveals above the top sash, a projecting flat portico with two square brick posts and a greenish course, and red roof screen with light verticals. In the upper recess, four divided lights separate two wider, pale fields with no visible crossbar. Similar pale patches show just above the canopy. The flanking brick slots each have a pale projecting ledge, with a smaller fitting visible higher in the right slot. Each canopy post has a greenish cap and a small dark rectangle below it. The left tree and the frame cut off most classroom runs. A fence partially hides the doors."
     }
   ],
   "fit": {
@@ -160,11 +160,14 @@
           ]
         ]
       },
-      "check": "Approximate pinhole fit to portico, eave and downweighted high roof controls: x = 69.42, depth −21.16, eye 1.72 m, focal length 1017 px. Portico controls project within 6 px but upper roof points miss by as much as 33 px. In the projected packed glazing the upper recess sash began near pixel 442 instead of 417. Extending the run left to x = 44.83 m moved its edge to about 418. The right classroom sash starts at x = 60 m, 8.63–10.27 m above grade."
+      "check": "Approximate pinhole fit to portico, eave and downweighted high roof controls: x = 69.42, depth −21.16, eye 1.72 m, focal length 1017 px. Portico controls project within 6 px but upper roof points miss by as much as 33 px. In the projected packed glazing the upper recess sash began near pixel 442 instead of 417. Extending the run left to x = 44.83 m moved its edge to about 418. The right classroom sash starts at x = 60 m. Its outer frame spans about 8.65–10.27 m above grade.",
+      "gallery": "At the upper sill the pale fields span approximately u = 502–529 and 630–665 px. The three mullions between them meet the sill near u = 552, 577 and 602 px. Using the same eye and focal length, fitting rotation to the canopy, recess head and right sash puts the new mullions at about 551, 576 and 601 px. The outer lights are partly hidden; the lower row repeats this spacing.",
+      "ground": "The ground sash starts immediately to the right of the canopy, near (633,541); the course over it begins at the canopy return near (623,446). At x = 54.8 m the sash head projects near (634,540) on the front wall versus (676,543) on the gallery wall. The model brings both side bays forward below the course but leaves the doors set back."
     }
   },
   "caveats": [
     "The entrance is the photographic fit. Repetition beyond the crop, doors behind the fence, canopy thickness, plaque surfaces, colors and recess depth are estimates. Fence, seal details, poles and trees are not modeled from this photograph. Side and rear elevations are massing only.",
+    "The pale fields are modeled as plain infill, not an identification of their material. Slot depth, sash profiles and post caps are approximate. Four lights per ground bay are inferred from the visible right-hand pitch; the left bay and the extent of the recess under the canopy are uncertain.",
     "The 2008 photograph does not establish present condition. Laser heights govern the upper silhouette, not a forced match to the roof screen in the older image. Small central roof equipment, the well and end hips are simplified."
   ]
 }

@@ -16,13 +16,13 @@ select(feature, rings, 3019495)(mesh)
 const { position, index, detail } = mesh.pack()
 const points = inwardPoints(position, spec.ring)
 
-function probe(origin, direction) {
+function probe(origin, direction, frame = points) {
   const ray = new Ray(new Vector3(...origin), new Vector3(...direction))
   const p = new Vector3()
   let nearest = Infinity, hit
   for (let i = 0; i < index.length; i += 3) {
     const a = index[i], b = index[i + 1], c = index[i + 2]
-    if (!ray.intersectTriangle(points[a], points[b], points[c], false, p)) continue
+    if (!ray.intersectTriangle(frame[a], frame[b], frame[c], false, p)) continue
     const distance = ray.origin.distanceTo(p)
     if (distance >= nearest) continue
     hit = { y: p.y, depth: p.z, kind: detail[a * 3 + 2] }
@@ -50,6 +50,24 @@ test('Seventh Avenue: vestibule and stair below paired arched lights and gable',
   near(front(7.05, 13.5).depth, -0.148)
   near(top(7, -1.65).y, 1.46 * 8 / 9)
   near(top(7, -3.6).y, 1.46 / 9)
+})
+
+test('Recess under the cresting and a continuous field beneath the Seventh Avenue pair', () => {
+  const corner = inwardPoints(position, [spec.ring.at(-1), spec.ring[0]])
+  const cut = (x, y) => probe([x, y, -2], [0, 0, 1], corner)
+  for (const y of [2.4, 4.1]) {
+    const pane = cut(1.72, y)
+    assert.equal(pane.kind, 9.375)
+    near(pane.depth, 0.1)
+  }
+  near(cut(1.72, 3.32).depth, 0.065)
+  near(cut(2.16, 4.1).depth, -0.12)
+  near(cut(2.75, 4.1).depth, 0)
+  near(cut(2.16, 5.5).depth, -0.31)
+  for (const x of [6.36, 6.925, 7.49]) {
+    near(front(x, 9.35).depth, -0.408)
+    near(front(x, 8.94).depth, -0.216)
+  }
 })
 
 test('Shallow upper crossfall behind the steeper skirt', () => {

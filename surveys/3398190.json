@@ -45,7 +45,7 @@
         757
       ],
       "sha256": "d7bc9b26e941c15cc7b9e5193ed99ceeecfb66493059c0565d414ca655c2ab15",
-      "observed": "Looking at the entrance: red brick, broad pale courses and top rail; three blue framed glazed leaves in shadow, two square lamps, eight risers and blue rails. Two pale-capped walls at different heights beside the flight. A pale radial emblem, Good Shepherd Services letters, then school and counseling lines. Rounded brick wall and dark gridded window just visible above. Tree and pedestrian partly obscure the left and doorway."
+      "observed": "Looking at the entrance: red brick, broad pale courses and top rail; three blue framed glazed leaves in shadow, two square lamps, eight risers and blue rails. Two pale-capped walls at different heights beside the flight. A pale radial emblem, Good Shepherd Services letters, then school and counseling lines. The two clearer leaves have blue cross rails separating two panes each, above broad kick plates. Pale bands turn into the right jamb. The ramp rail levels near (570,406) with a second bar below; the lower rail returns to the wall near (511,549). Above the rounded brick wall, a central mullion divides the glass. A strip of eight small panes across and two high lies between four wider columns below and two broad lights at the crop. Tree and pedestrian partly obscure the left and doorway."
     }
   ],
   "fit": {
@@ -112,7 +112,7 @@
       0.09078,
       -0.020468
     ],
-    "photo": "Approximate pinhole [eye x,y,d, effective focal px, yaw toward right, pitch up, clockwise roll in radians] about (480,378.5). Controls [x,y,d,u,v] include stair nose, door corners, inscription midpoints and grid. Reprojection informed the opening head, shifted the ramp coping down 0.025 m and gridded transom up 0.06 m. Final median discrepancy 3.30 px, max 7.18 px, not held out.",
+    "photo": "Approximate pinhole [eye x,y,d, effective focal px, yaw toward right, pitch up, clockwise roll in radians] about (480,378.5). Controls [x,y,d,u,v] include stair nose, door corners, inscription midpoints and grid. Reprojection informed the opening head, shifted the ramp coping down 0.025 m and gridded transom up 0.06 m. Final median discrepancy 3.30 px, max 7.18 px, not held out. Further traces on the same projection: the small-pane strip spans approximately (693,36) to (839,22) at its head and (695,68) to (841,54) at its foot. At the middle leaf the upper glass runs from about (767,322) to (822,320) across the top and the solid rail crosses y=390 px.",
     "controls": [
       [
         9,
@@ -235,5 +235,5 @@
       ]
     ]
   },
-  "caveats": "One entrance view in 2011, not a current program listing. Unpictured block to the right and returns use generated masonry windows, not measured bays. Upper continuation of grid and banding inferred. Ramp, inscription, emblem, colors, jamb depths and rooftop volumes simplified. Left landing and upper setbacks inferred from the laser plan. No interior."
+  "caveats": "One entrance view in 2011, not a current program listing. Unpictured block to the right and returns use generated masonry windows, not measured bays. Upper continuation of grid and banding inferred. Left leaf divisions follow the other two; frame projections, returns into the jambs, rail sections and hidden supports are estimates. Ramp, inscription, emblem, colors, jamb depths and rooftop volumes simplified. Left landing and upper setbacks inferred from the laser plan. No interior."
 }

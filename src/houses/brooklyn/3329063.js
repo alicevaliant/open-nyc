@@ -1,3 +1,5 @@
+import { archHead } from '../../kit/arches.js'
+import { sashFrame } from '../../kit/sash.js'
 import { rowFrame } from '../../row-frame.js'
 
 const brick = 0x9f5948, red = 0x824232, cream = 0xf1dcae, stone = 0xae9d8d
@@ -5,13 +7,27 @@ const slate = 0x38353d, shadow = 0x503733, dark = 0x28272b, oak = 0x532e25
 
 // Northwest elevation. The photographed entry is to the left of the cross gable.
 export function draw(batch, spec) {
-  const { box, face } = rowFrame(batch, spec.ring[0], spec.ring[1], -2)
+  const f = rowFrame(batch, spec.ring[0], spec.ring[1], -2)
+  const { box, face } = f
   const panel = (l,y,r,h,z,c,k=0) => face([[l,y,z],[r,y,z],[r,h,z],[l,h,z]],c,k)
-  function roof(l,r,peak,y,h,z,d,trim) {
+  const center = { x: 6.7, sill: 2.36, spring: 6.09, radius: .96, top: 7.2 }
+  const niche = { x: 6.7, sill: 9.16, spring: 10.06, radius: .24, top: 10.4 }
+  function roof(l,r,peak,y,h,z,d,pierced=false) {
     for (const end of [l,r]) {
       face([[end,y,z],[peak,h,z],[peak,h,d],[end,y,d]],slate,5)
-      for (const t of [z,d]) face([[end,y,t],[peak,y,t],[peak,h,t]],brick,1)
-      if (!trim) continue
+      face([[end,y,d],[peak,y,d],[peak,h,d]],brick,1)
+      if (!pierced) face([[end,y,z],[peak,y,z],[peak,h,z]],brick,1)
+      else {
+        // Only the spandrels of the two heads fill the central strip at this level.
+        const edge = t => [end+(peak-end)*(t-y)/(h-y),t,z]
+        let base = y
+        for (const { x, radius, top } of [center, niche]) {
+          const jamb = x + Math.sign(end-peak)*radius
+          face([edge(base),[jamb,base,z],[jamb,top,z],edge(top)],brick,1)
+          base = top
+        }
+        face([edge(base),[peak,base,z],[peak,h,z]],brick,1)
+      }
       const steps = Math.round(Math.abs(peak-end)/.32)
       const at = (s,b) => [end+(peak-end)*s, y+(h-y)*s+b,z+.058]
       face([at(0,-.44),at(1,-.44),at(1,.04),at(0,.04)],cream)
@@ -35,6 +51,7 @@ export function draw(batch, spec) {
   box(.22,-.6,-16.7,1.35,5.08,-3.49,brick,1)
   box(1.26,-.6,-16.53,12.24,5.86,0,brick,1)
   roof(.65,12.71,6.69,5.31,11.57,.075,-16.95,true)
+  panel(niche.x-niche.radius,center.top,niche.x+niche.radius,niche.sill,.075,brick,1)
   // Transverse ridge. The steeper front and back planes meet the lower side caps.
   box(8,-.6,-16.38,18.87,6.95,-3.45,brick,1)
   for (const [z,y] of [[-3.36,6.92],[-13.45,6.92]]) {
@@ -75,7 +92,7 @@ export function draw(batch, spec) {
   box(13.875,17.19,-2.14,13.945,18.51,-2.08,dark)
   for(const y of [17.24,17.94]) pyramid(13.91,-2.11,.11,.19,y,y+.16,dark)
 
-  // Layer the brick heads, cream archivolts, paired lights and small circular tracery.
+  // Tower and wing lights.
   function arc(x,y,r,w,z,c,full=false) {
     const n = full ? 32 : 16
     const p = (i,R) => [x+R*Math.cos(i*Math.PI/16),y+R*Math.sin(i*Math.PI/16),z]
@@ -84,7 +101,8 @@ export function draw(batch, spec) {
       face(w===r ? pts : [p(i,r-w),p(i,r),p(i+1,r),p(i+1,r-w)],c)
     }
   }
-  function light(x,y,s,r,z,paired=false,glass=0x443b37) {
+  function light(x,y,s,r,z,paired=false) {
+    const glass = 0x443b37
     panel(x-r,y,x+r,s,z+.032,glass,9.375)
     arc(x,s,r,r,z+.037,glass)
     arc(x,s,r*1.32,r*.31,z+.05,red)
@@ -92,15 +110,53 @@ export function draw(batch, spec) {
     for(const t of [x-r,x+r]) box(t-.032,y,z+.01,t+.032,s,z+.085,cream)
     box(x-r-.09,y-.107,z-.02,x+r+.09,y,z+.16,stone)
     if (!paired) return
-    if(s-y>.2)box(x-.05,y,z+.05,x+.05,s,z+.116,cream)
     for(const sign of [-1,1]) arc(x+sign*r*.49,s,r*.48,.057,z+.088,cream)
     arc(x,s+r*.632,r*.308,.065,z+.101,cream,true)
   }
-  for (const x of [3.89,9.46]) light(x,2.24,4.17,.586,0,true)
-  light(6.7,2.36,6.09,.96,0,true,0x364055)
-  for (let i=0;i<3;i++) panel(5.75,2.65+i,7.65,2.69+i,.114,stone)
-  panel(6.38,9.14,7.02,9.99,.042,red)
-  arc(6.7,9.99,.32,.32,.044,red)
+  // A brick head over a narrower pair of jambs, with a dark return to the inset light.
+  // The small blind arch has a masonry back instead of cream tracery and glazing.
+  function gableArch({ x, sill, spring, radius, top }, width, glass) {
+    const l = x-radius, r = x+radius, back = glass ? .032 : -.055
+    const color = glass || 0x855143, kind = glass ? 9.375 : 1
+    const shape = { x, spring, radius, segments: 16 }
+    if (top) {
+      const wall = { face: (pts,c) => face(pts.map(([u,v]) => [u,v,.075]),c,1) }
+      archHead(wall,shape,({ spandrel }) => spandrel(top,brick))
+    }
+    panel(l,sill,r,spring,back,color,kind)
+    archHead(f,shape,({ fan, band }) => {
+      fan(back,color,kind)
+      band(0,back,0,.18,shadow)
+      band(0,.18,width,.18,red)
+      band(width,.18,width,0,brick)
+      if (glass) band(-.075,.09,0,.09,cream)
+    })
+    for (const side of [-1,1]) {
+      const edge = x+side*radius, outer = edge+side*.19
+      panel(edge,sill,outer,spring,.18,red)
+      face([[outer,sill,0],[outer,spring,0],[outer,spring,.18],[outer,sill,.18]],brick)
+      face([[edge,sill,back],[edge,spring,back],[edge,spring,.18],[edge,sill,.18]],shadow)
+      face([[outer,spring,0],[edge+side*width,spring,0],
+        [edge+side*width,spring,.18],[outer,spring,.18]],shadow)
+    }
+    box(l-.1,sill-.1,back-.02,r+.1,sill,.23,stone)
+    if (!glass) return
+    sashFrame(f,l,sill,r,spring,{ stiles: [.075,back,.09,cream] })
+    box(x-.052,sill,back,x+.052,spring,.116,cream)
+    for (const side of [-1,1]) arc(x+side*radius*.49,spring,radius*.48,.08,.104,cream)
+    arc(x,spring+radius*.64,radius*.35,.1,.12,cream,true)
+  }
+  for (const x of [3.89,9.46]) {
+    gableArch({ x, sill: 2.24, spring: 4.17, radius: .586 },.38,0x443b37)
+    // Only the outer half of each flanking pair shows the short lower rail.
+    const outer = x < center.x ? x-.52 : x+.05
+    panel(outer,2.87,outer+.47,2.93,.082,stone)
+  }
+  gableArch(center,.4,0x364055)
+  sashFrame(f,center.x-center.radius,center.sill,center.x+center.radius,center.spring,{
+    rails: [.07,.032,.082,stone], at: [2.68,3.7,5.44], inset: .075,
+  })
+  gableArch(niche,.25)
   for(const x of [13.12,14.68]) light(x,8.03,9.72,.29,-.11)
   light(13.92,5.7,5.88,.925,-.016,true)
   light(15.05,2.31,3.21,.205,-.016)
@@ -129,6 +185,6 @@ export function draw(batch, spec) {
     box(x-.22,0,.16,x+.22,.26,.6,stone)
   }
   box(-2.23,3.55,-3.55,1.38,3.76,.68,cream)
-  roof(-2.3,1.47,-.41,3.77,5.02,.72,-3.57,true)
+  roof(-2.3,1.47,-.41,3.77,5.02,.72,-3.57)
   face([[-2.29,3.78,.744],[1.46,3.78,.744],[-.41,5.02,.744]],cream)
 }

@@ -1,11 +1,15 @@
 import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { bars } from '../../kit/bars.js'
+import { rectReveal, sashFrame } from '../../kit/sash.js'
 
 // 66 North 6th Street, looking southwest. The 2013 view shows the
 // opening shuttered. No performance billing or business signs.
 const brick = 0xb4a887, sill = 0x90826a, stone = 0xc6b797, tile = 0x48423d
 const dark = 0x252421, metal = 0x56544e, trim = 0xa09d90, silver = 0xc6c4bc
+
+const transom = [2.81, 3.245, 9.536, 5.215]
 
 function rectangle(l, y, r, h) {
   return [[l, y], [r, y], [r, h], [l, h]]
@@ -15,10 +19,7 @@ function surround(f, openings) {
   const poly = rectangle(0, -0.84, f.length, 10.82)
   const holes = openings.map(([l, y, r, h]) => {
     const pts = rectangle(l, y, r, h)
-    for (let i = 0; i < 4; i++) {
-      const a = pts[i], b = pts[(i + 1) % 4]
-      f.face([[...a, 0], [...b, 0], [...b, -0.206], [...a, -0.206]], sill, 0, i ? 0.82 : 1)
-    }
+    rectReveal(f, l, y, r, h, { to: -0.206, color: sill, light: [1, 0.82, 0.82, 0.82] })
     return poly.push(...pts) - 4
   })
   const indices = earcut(poly.flat(), holes)
@@ -26,14 +27,13 @@ function surround(f, openings) {
     f.face(indices.slice(i, i + 3).map(j => [...poly[j], 0]), brick)
 }
 
-function blocks(f, l, y, r, h, cols, rows, z) {
+function blocks(f, l, y, r, h, cols, rows, z, tones) {
   panel(f, l, y, r, h, z - 0.012, 0xb0afa1)
   const w = (r - l) / cols, height = (h - y) / rows
-  const tones = [0x606e80, 0x657585, 0x647382, 0x586882, 0x667380]
   for (let i = 0; i < cols; i++) {
     for (let j = 0; j < rows; j++) {
       const x = l + i * w, b = y + j * height
-      panel(f, x + 0.014, b + 0.014, x + w - 0.014, b + height - 0.014, z,
+      panel(f, x + 0.016, b + 0.016, x + w - 0.016, b + height - 0.016, z,
         tones[(i * i + j * 3 + i) % tones.length], 9.375)
     }
   }
@@ -45,10 +45,13 @@ function barred(f, l, y, r, h) {
   for (const x of [l, r - 0.09]) box(x, y, -0.2, x + 0.09, h, -0.068, dark)
   for (const t of [y, (y + h) / 2 - 0.029, h - 0.068])
     box(l, t, -0.201, r, t + 0.068, -0.114, dark)
-  for (let i = 1; i < 9; i++) {
-    const x = l + i * (r - l) / 9
-    panel(f, x - 0.013, y, x + 0.013, h, -0.043, dark)
-  }
+  // The guard sits ahead of the two sashes. The finer crossbars are
+  // roughly halfway between each end of the guard and the meeting rail.
+  bars(f, { x: l, count: 8, first: 1, span: r - l, divisions: 9 }, [
+    [0.013, y + 0.04, h - 0.04, -0.071, -0.043, dark],
+  ])
+  for (const t of [0.04, (h - y) / 4, (h - y) * 3 / 4, h - y - 0.04])
+    box(l + 0.06, y + t - 0.012, -0.086, r - 0.06, y + t + 0.012, -0.062, dark)
   box(l - 0.037, y - 0.111, -0.08, r + 0.037, y, 0.054, sill)
 }
 
@@ -60,6 +63,19 @@ function shutter(f, l, r, h, z) {
     panel(f, l, y, r, y + 0.044, z + 0.018, metal)
   }
   for (const x of [l, r]) box(x - 0.048, -0.345, z - 0.05, x + 0.048, h, z + 0.055, dark)
+}
+
+function transomLights(f, l, y, r, h) {
+  // Sixteen blocks either side of the thick central mullion. The left
+  // bank reads distinctly darker along both exposed edges of the grid.
+  const mid = (l + r) / 2
+  sashFrame(f, l, y, r, h, {
+    stiles: [0.18, -0.2, -0.035, dark],
+    rails: [0.06, -0.2, -0.035, dark], at: [y, h - 0.06], inset: 0.18,
+  })
+  f.box(mid - 0.06, y + 0.06, -0.2, mid + 0.06, h - 0.06, -0.035, dark)
+  blocks(f, l + 0.18, y + 0.06, mid - 0.06, h - 0.06, 16, 10, -0.18, [0x303437, 0x282c2f, 0x373b40, 0x32383b, 0x2c3033])
+  blocks(f, mid + 0.06, y + 0.06, r - 0.18, h - 0.06, 16, 10, -0.18, [0x3e414b, 0x414754, 0x393c46, 0x464852, 0x383c43])
 }
 
 function lobby(f) {
@@ -80,8 +96,7 @@ function lobby(f) {
   shutter(f, 13.753, 14.912, 2.368, 0.157)
   shutter(f, 2.826, 9.512, 2.97, 0.089)
   box(2.772, 2.941, 0.062, 9.572, 3.245, 0.217, dark)
-  blocks(f, 2.835, 3.215, 9.532, 5.24, 33, 10, 0.037)
-  for (const x of [2.812, 6.158, 9.509]) box(x - 0.039, 3.244, 0.012, x + 0.039, 5.275, 0.09, dark)
+  transomLights(f, ...transom)
   box(2.758, 5.215, -0.01, 9.863, 5.336, 0.151, tile)
   box(9.956, 3.198, 0.049, 15.328, 3.228, 0.147, trim)
   // Framed notice case. Shapes only, not individual flyers.
@@ -98,6 +113,10 @@ function lobby(f) {
 
 // Elliptical bow in plan; the lights ride above the top rail.
 function marquee({ face, box }) {
+  // The lowest row of glass blocks is visible under the bow. Return the
+  // fascia at each end and leave the centre open below the canopy top.
+  for (const x of [3.119, 9.011]) box(x, 3.33, -0.19, x + 0.25, 4.171, 0.063, tile)
+  box(3.369, 4.12, -0.19, 9.011, 4.171, 0.063, metal)
   const n = 28
   const point = (i, y, out = 0) => {
     const a = (i / n - 0.5) * Math.PI
@@ -113,8 +132,9 @@ function marquee({ face, box }) {
     strip(3.613, 3.653, 0.019, silver)
     strip(3.944, 3.967, 0.019, silver)
     strip(3.323, 3.372, 0.015, metal)
-    face([point(i, 3.33), point(i + 1, 3.33), [6.19, 3.33, 0.064]], tile)
-    face([point(i, 4.171), point(i + 1, 4.171), [6.19, 4.171, 0.064]], metal)
+    strip(3.33, 4.171, -0.25, dark)
+    face([point(i, 3.33), point(i + 1, 3.33), point(i + 1, 3.33, -0.25), point(i, 3.33, -0.25)], tile)
+    face([point(i, 4.171), point(i + 1, 4.171), [6.19, 4.171, 0.063]], metal)
   }
   for (const i of [3, 10, 18, 25]) {
     const [x, , z] = point(i, 0)
@@ -153,9 +173,9 @@ export function draw(m, { ring }) {
   const { box, length: w } = front
   const lights = [[0.992, 6.637, 3.984, 8.978], [6.138, 6.604, 9.138, 8.924], [11.382, 6.576, 14.423, 8.899]]
   const windows = [[10.965, 3.733, 12.237, 5.585], [13.716, 3.701, 14.965, 5.558]]
-  surround(front, [...lights, ...windows])
+  surround(front, [...lights, ...windows, transom])
   for (const [l, y, r, h] of lights) {
-    blocks(front, l, y, r, h, 15, 12, -0.134)
+    blocks(front, l, y, r, h, 15, 12, -0.134, [0x48546e, 0x4e5b76, 0x4b596f, 0x414e70, 0x535b71])
     box(l - 0.167, h, -0.187, r + 0.166, h + 0.152, 0.065, sill)
     box(l - 0.037, y - 0.077, -0.178, r + 0.04, y, 0.068, stone)
   }

@@ -34,7 +34,7 @@ function probe(origin, direction) {
     if (!ray.intersectTriangle(points[a], points[b], points[c], false, p)) continue
     const distance = ray.origin.distanceTo(p)
     if (distance >= nearest) continue
-    hit = { y: p.y, depth: p.z, kind: detail[a * 3 + 2] }
+    hit = { x: p.x, y: p.y, depth: p.z, kind: detail[a * 3 + 2] }
     nearest = distance
   }
   return hit
@@ -63,6 +63,36 @@ test('four divided windows flank the entrance behind six veranda posts', () => {
   }
   near(front(11.58, 2.1).depth, 1.593)
   near(front(11.88, 0.28).depth, -0.944)
+})
+
+test('the glazed return and paired panels are behind the first post, not on the wing front', () => {
+  // Trace the left edge of the 2007 photograph through the approximate photo registration.
+  const pixel = (u, v) => probe([11.81, 2, -15.731], [(u - 465.74) / 1100, (438.3 - v) / 1100, 1])
+  for (const u of [27, 38]) {
+    const glass = pixel(u, 420)
+    assert.equal(glass.kind, 9.375)
+    near(glass.x, 5.34)
+  }
+  near(pixel(38, 470).x, 5.39)
+  for (const u of [63, 88]) near(pixel(u, 420).depth, 1.506)
+  near(front(4.96, 2.03).depth, 0.03)
+})
+
+test('twelve-over-twelve sashes step in above the meeting rail, with three inset fields on the end shutter', () => {
+  for (const x of [7.05, 9.07, 14.72, 16.83]) {
+    for (const offset of [-0.29, -0.097, 0.097, 0.29]) {
+      near(front(x + offset, 2.08).depth, 1.636)
+      near(front(x + offset, 2.47).depth, 1.578)
+      near(front(x + offset, 2.86).depth, 1.67)
+    }
+    for (const dx of [-0.193, 0, 0.193]) {
+      near(front(x + dx, 2.08).depth, 1.611)
+      near(front(x + dx, 2.86).depth, 1.645)
+    }
+    for (const y of [1.95, 2.21, 2.73, 2.99]) assert.notEqual(front(x + 0.09, y).kind, 9.375)
+  }
+  for (const y of [1.92, 2.47, 2.96]) near(front(17.53, y).depth, 1.506)
+  for (const y of [2.25, 2.76]) near(front(17.53, y).depth, 1.464)
 })
 
 test('single, paired and single dormers interrupt the roof below the ridge and two stacks', () => {

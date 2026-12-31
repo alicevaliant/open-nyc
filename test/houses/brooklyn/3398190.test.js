@@ -66,6 +66,31 @@ test('Conover: paired ramp walls, stair flight and three recessed blue leaves', 
   near(hit(8.8, 2.79, -0.2).d, 0)
 })
 
+test('Conover: inset lights above and below each door rail and a solid sill behind the wall', () => {
+  for (const x of [9.52, 10.48, 11.4]) {
+    near(hit(x, 2.05, -0.2).d, 0.325)
+    near(hit(x, 2.37, -0.2).d, 0.282)
+    near(hit(x - 0.38, 2.78, -0.2).d, 0.282)
+    near(hit(x, 1.65, 0.12, true).y, 1.475)
+  }
+})
+
+test('Conover: two broad lights over a band of eight, opening into four columns below', () => {
+  for (const x of [9.835, 10.41, 10.99, 11.565]) {
+    near(hit(x, 8.85, 4).d, 4.262)
+    near(hit(x, 8.22, 4).d, 4.23)
+    near(hit(x, 7.71, 4).d, 4.262)
+  }
+  for (const x of [10.12, 11.28]) near(hit(x, 7.71, 4).d, 4.23)
+  near(hit(10.7, 7.71, 4).d, 4.192)
+})
+
+test('Conover: paired landing bars and wall returns at the two lower ends', () => {
+  for (const y of [1.88, 2.16]) near(hit(8.3, y, -2).d, -1.166)
+  near(hit(7.58, 1.2, -2.55, true).y, 0.81)
+  near(hit(9.02, 0.91, -4).d, -3.77)
+})
+
 test('Conover: low vestibule, rounded raised rim and two setbacks before the high roof', () => {
   near(top(2, 8), 4.85)
   near(top(4.4, 6.84), 18.23)

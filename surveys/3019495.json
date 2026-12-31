@@ -53,7 +53,7 @@
         973
       ],
       "sha256": "9e898e0c7c10c6b4a1dacb86f34609b04fbcdf62619dd8189a09468fbc98c7ba",
-      "observed": "Brick and brown trim, a single upper light on the clipped corner over iron cresting, shallow segmental heads, a square relief frieze and a slate-colored skirt. On Seventh Avenue a dark raised portal sits under a single sash, a pair and a gable. The other stack has a small dormer. Lincoln Place has a projecting bay below paired lights, another gable, a small dormer and a tall brick chimney. Trees, signs and cars hide much of the lower storey."
+      "observed": "Brick and brown trim, a single upper light on the clipped corner over iron cresting, shallow segmental heads, a square relief frieze and a slate-colored skirt. On Seventh Avenue a dark raised portal sits under a single sash, a pair and a gable. The other stack has a small dormer. Lincoln Place has a projecting bay below paired lights, another gable, a small dormer and a tall brick chimney. Between the trees below the corner cresting, part of a light and its right jamb show under a broad lintel. Short stepped supports flank brick panels above that lintel. A reddish diagonal pattern runs under the upper corner and Seventh Avenue sills, unbroken under the pair. Trees, signs and cars hide much of the lower storey."
     }
   ],
   "fit": {
@@ -63,6 +63,7 @@
     "groundSample": "Median of 21 class-2 returns, -3 < x < 9.11 and -6 < d < 0 m; range 27.93 to 28.23. A lower median 27.55 m on Lincoln Place (56 returns, -9 < x < -3 and 0 < d < 16) is not a separate sidewalk level in the model.",
     "roof": "Ruled cap over steep skirt. Heights 15.22 m near Lincoln Place, 15.58 near center, rising to 16.45 m at the party wall. On 159 class-1 returns with -0.82 < x < 8.9 and 2 < d < 13.35, median absolute error against packed upper surfaces 0.089 m, 142 within 0.5 m. In-sample only, excludes the skirt and most dormers. High scattered returns omitted.",
     "projection": "Approximate pinhole on 960×973 crop. Cornice marks [65,340], [299,181], [500,178], [845,255] at about 12.74 m. Camera estimate x -15.77, y 2.63, d -21.66 m, focal length 1588 px. Cornice discrepancies roughly 1–9 px; estimated sidewalk line differs by up to 30 px. Compared opening outlines back on the photo, then moved the entrance pair left 0.32 m and reduced the projecting Lincoln bay to 0.51 m. Hand-fit, not a calibrated camera.",
+    "cornerOpening": "On the chamfer, the visible right edge of the lower light is near x 394 px and the lintel underside near y 625 px. Scaling the lintel from the two clearer lights and shelf above gives about 4.7 m. A local fit to the two higher windows and the shelf put the right edge of the glass about 10 px too far right at row 690. Moving the opening about 0.15 m left puts that edge near x 394 px. The concealed left jamb assumes the width of the sash above; the sill follows the lower Seventh Avenue window.",
     "controlsPx": {
       "single upper light on chamfer": [
         371,
@@ -102,6 +103,6 @@
   },
   "caveats": [
     "Rear and party wall unobserved; kept plain. The source predates the laser survey.",
-    "Sash depths, exact corner trim, slate folds, cresting, stair count and landing are estimates. Lower openings under foliage are simplified. No temporary signage or tree reconstruction."
+    "Sash depths, exact corner trim, slate folds, cresting, stair count and landing are estimates. The corner recess depth, sash division, hidden supports and diagonal relief repeat are inferred. Lower openings under foliage are simplified. No temporary signage or tree reconstruction."
   ]
 }
