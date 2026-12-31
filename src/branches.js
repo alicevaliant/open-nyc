@@ -118,7 +118,11 @@ function layer(mesh, all, colors, treeDetail) {
   const material = mesh.material
   const attributes = [mesh.instanceMatrix]
   if (colors) attributes.push(mesh.instanceColor)
-  for (const attr of attributes) attr.setUsage(THREE.DynamicDrawUsage)
+  for (const attr of attributes) {
+    attr.setUsage(THREE.DynamicDrawUsage)
+    // Three clears ranges after bufferSubData, not the initial bufferData.
+    attr.onUpload(() => attr.clearUpdateRanges())
+  }
   function pack(camera, frustum) {
     // Lit photographs swap in PLATE and DEPTH materials. Their shadows use
     // treeView rather than the rendering eye. Restore the entire cell pack.
@@ -126,7 +130,7 @@ function layer(mesh, all, colors, treeDetail) {
     const eye = camera?.matrixWorld.elements
     const limit2 = crownRangeSquared(treeDetail.value)
     const m = all.array
-    let count = 0, changed = false
+    let count = 0, first, end = 0
     for (const k of candidates) {
       if (frustum) {
         const i = k * 16
@@ -146,19 +150,24 @@ function layer(mesh, all, colors, treeDetail) {
         mesh.instanceMatrix.copyAt(count, all, k)
         if (colors) mesh.instanceColor.copyAt(count, colors, k)
         drawn[count] = k
-        changed = true
+        if (!end) first = count
+        end = count + 1
       }
       count++
     }
-    // Never trust a discarded suffix: a shorter pending upload may replace
-    // a longer one before Three has seen either. Leave empty ranges alone.
+    // Forget the suffix so clipped writes will be repeated on regrowth.
     drawn.length = mesh.count = count
-    if (changed)
-      for (const attr of attributes) {
-        attr.clearUpdateRanges()
-        attr.addUpdateRange(0, count * attr.itemSize)
-        attr.needsUpdate = true
-      }
+    if (!end) return
+    for (const attr of attributes) {
+      const size = attr.itemSize, pending = attr.updateRanges[0]
+      // A skipped pass can leave earlier changes waiting for this upload.
+      if (pending) {
+        const stop = Math.min(count * size, Math.max(end * size, pending.start + pending.count))
+        pending.start = Math.min(first * size, pending.start)
+        pending.count = stop - pending.start
+      } else attr.addUpdateRange(first * size, (end - first) * size)
+      attr.needsUpdate = true
+    }
   }
   return { candidates, pack }
 }

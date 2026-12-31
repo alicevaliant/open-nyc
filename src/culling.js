@@ -55,16 +55,37 @@ function bounds(geometry, ranges) {
   return { boxes, parts }
 }
 
+// Match Three's positive corner and arithmetic order, including on a plane.
+// Swapping the endpoints gives the negative corner for the batch test.
+function outside({ normal, constant }, min, max) {
+  const x = normal.x * (normal.x > 0 ? max.x : min.x)
+  const y = normal.y * (normal.y > 0 ? max.y : min.y)
+  const z = normal.z * (normal.z > 0 ? max.z : min.z)
+  return x + y + z + constant < 0
+}
+
+function intersects(planes, box) {
+  for (let i = 0; i < planes.length; i++) {
+    if (outside(planes[i], box.min, box.max)) return false
+  }
+  return true
+}
+
 export function districts(object, ranges, surfaceEnd = 0) {
   if (!ranges) return
   object.material = [object.material]
   const g = object.geometry
   let boxes, parts, version
+  const batch = new Box3()
+  const active = []
+  const firstBuilding = ranges.findIndex((start) => start >= surfaceEnd)
   function refresh() {
     if (version !== g.attributes.position.version) {
       const next = bounds(g, ranges)
       boxes = next.boxes
       parts = next.parts
+      batch.makeEmpty()
+      for (const box of boxes) batch.union(box)
       version = g.attributes.position.version
     }
   }
@@ -88,19 +109,35 @@ export function districts(object, ranges, surfaceEnd = 0) {
   }
   object.userData.blockers = (shadows, eye) => {
     refresh()
-    for (let i = 0; i < boxes.length; i++) {
-      if (ranges[i] >= surfaceEnd && boxes[i].distanceToPoint(eye) <= shadows.reach)
-        shadows.add(g, ranges[i], ranges[i + 1])
+    if (firstBuilding < 0 || firstBuilding >= boxes.length) return
+    if (batch.distanceToPoint(eye) > shadows.reach) return
+    for (let i = firstBuilding; i < boxes.length; i++) {
+      if (boxes[i].distanceToPoint(eye) <= shadows.reach) shadows.add(g, ranges[i], ranges[i + 1])
     }
   }
   // Drawing a subset leaves the collision and selection indices intact.
   object.userData.cull = (frustum, shadows) => {
     refresh()
     g.clearGroups()
+    // Skip planes containing the whole batch. Reflections and photographs
+    // use composite tests, and expanded study chunks still need all planes.
+    // Partial partitions leave their prefix and tail visible even on a miss.
+    const simple =
+      frustum.intersectsBox === Frustum.prototype.intersectsBox &&
+      ranges[0] === 0 &&
+      ranges.at(-1) === g.index.count
+    if (simple) {
+      active.length = 0
+      for (const plane of frustum.planes) {
+        if (outside(plane, batch.min, batch.max)) return
+        if (outside(plane, batch.max, batch.min)) active.push(plane)
+      }
+    }
     let start = 0
     for (let i = 0; i < boxes.length; i++) {
       const box = boxes[i]
-      if (!frustum.intersectsBox(box) || shadows?.hidden?.(box)) {
+      const visible = simple ? intersects(active, box) : frustum.intersectsBox(box)
+      if (!visible || shadows?.hidden?.(box)) {
         if (ranges[i] > start) g.addGroup(start, ranges[i] - start, 0)
         start = ranges[i + 1]
         continue
