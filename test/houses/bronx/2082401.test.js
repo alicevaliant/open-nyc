@@ -84,3 +84,38 @@ test('Two perpendicular ridges, short gable and distinct upper projections', () 
   near(above(1.34, 4.25).y, 6.96)
   assert.equal(above(12.2, 8.7), undefined)
 })
+
+test('West verge: both lobed piercings and shoulder eyes expose the siding through a raised board', () => {
+  for (const sign of [-1, 1]) {
+    const verge = (u, v) => front(5.78 + sign * u, 9.78 - v).z
+    assert.ok(verge(0.36, 1.25) < 0.02)
+    near(verge(0.36, 1.59), 0.31)
+    assert.ok(verge(1.68, 2.39) < 0.02)
+    near(verge(1.68, 2.55), 0.31)
+  }
+})
+
+test('Bay: stepped lights, divided return, paired supports and a peaked central head', () => {
+  const end = (d, h) => probe([20, h, -d], [-1, 0, 0])
+  const upper = end(2.81, 3.56)
+  near(upper.x, 15.59)
+  assert.equal(upper.kind, 9.375)
+  near(end(3.2, 3.56).x, 15.7)
+  near(front(14.89, 3.56).z, -1.99)
+  near(front(14.89, 3.68).z, -1.96)
+  for (const d of [3.4, 4.82]) {
+    near(end(d - 0.066, 3.56).x, 15.71)
+    near(end(d, 3.56).x, 15.47)
+    near(end(d + 0.066, 3.56).x, 15.71)
+  }
+  near(end(4.11, 4.12).x, 15.71)
+  near(end(4.11, 4.2).x, 15.76)
+})
+
+test('Porch return: a post at the house and open truss above the tie', () => {
+  const end = (d, h) => probe([14.2, h, -d], [-1, 0, 0])
+  near(end(1.45, 2.7).x, 13.965)
+  near(end(0.6, 4.02).x, 13.96)
+  near(end(0.75, 4.1).x, 13.97)
+  assert.ok(end(0.64, 4.1).x < 13)
+})

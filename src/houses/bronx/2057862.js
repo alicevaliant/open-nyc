@@ -1,5 +1,7 @@
 import { rowFrame } from '../../row-frame.js'
 import { TILE } from '../../geo.js'
+import { archHead } from '../../kit/arches.js'
+import { sashFrame } from '../../kit/sash.js'
 import { bars } from '../../kit/bars.js'
 import { trimBands } from '../../kit/trim.js'
 import { roundel } from '../../kit/roundels.js'
@@ -52,46 +54,87 @@ function nave({ face, box, length: w },ring) {
   }
 }
 
-function opening({ face, box },a,door) {
+// The stone returns continue around the points. Space the joints by angle,
+// not x: the first stone at each spring would otherwise swallow most of the arc.
+function surround({ face },a,r,y,h,peak,tint,door) {
+  const wide = door ? 0.29 : 0.21
+  const courses = door ? [y,0.53,0.81,1.04,1.26,1.59,1.78,2.03,h] : [y,2.03,2.32,h]
+  for (const s of [-1,1]) {
+    const edge = a+s*r, lip = edge+s*0.04, end = edge+s*wide
+    face([[edge,y,0.021],[lip,y,0.13],[lip,h,0.13],[edge,h,0.021]],joint,0,0.8)
+    for (let i=1;i<courses.length;i++) {
+      const b=courses[i-1], t=courses[i]-0.013
+      const bed = (lo,hi,color) => face([[lip,lo,0.13],[end,lo,0],[end,hi,0],[lip,hi,0.13]],color)
+      bed(b,t,mix[(i*3+s)%7])
+      bed(t,courses[i],joint)
+    }
+  }
+  const blocks = door ? 11 : 7
+  const curve = (i,t,z) => {
+    const angle = (1-Math.abs(i/blocks-1))*Math.acos(0.49)
+    const dx = Math.sign(i-blocks)*(Math.cos(angle)-0.49)/0.51
+    return [a+(r+t)*dx,h+(peak+t-h)*Math.sin(angle)/Math.sqrt(1-0.49**2),z]
+  }
+  function section(u,v,color) {
+    face([[a,h,0.021],curve(u,0,0.021),curve(v,0,0.021)],tint)
+    face([curve(u,0,0.021),curve(v,0,0.021),curve(v,0.04,0.13),curve(u,0.04,0.13)],joint,0,0.7)
+    face([curve(u,0.04,0.13),curve(v,0.04,0.13),curve(v,wide,0),curve(u,wide,0)],color)
+  }
+  for (let i=0;i<blocks*2;i+=2) {
+    const stone = i===blocks-1 ? pale : mix[(i+2)%7]
+    if (i) section(i-0.07,i+0.07,joint)
+    section(i ? i+0.07 : 0,i+1,stone)
+    section(i+1,i+2===blocks*2 ? i+2 : i+1.93,stone)
+  }
+}
+
+function gate(f,a,r,h,top) {
+  const { box } = f
+  box(a-0.71,0,0,a+0.71,0.16,0.71,joint)
+  box(a-0.69,0.16,0,a+0.69,0.32,0.46,ash)
+  for (const s of [-1,1]) {
+    // Unequal recessed panels, with the meeting rail behind the middle gate rail.
+    const e=a+s*0.31, l=e-0.238, right=e+0.238
+    box(e-0.294,0.32,0.021,e+0.294,h-0.05,0.059,0x493932)
+    sashFrame(f,e-0.294,0.32,e+0.294,h-0.05,{stiles:[0.056,0.059,0.081,wood]})
+    trimBands(f,l,right,[[0.32,0.43],[1.23,1.35],[1.97,h-0.05]].map(([b,t])=>[b,t,0,0.059,0.081,wood]))
+    const pin = a+s*0.72, hinge = a+s*0.59
+    for (const b of [0.55,1.82]) {
+      box(pin-0.027,b-0.05,0,pin+0.027,b+0.05,0.15,charcoal)
+      box(Math.min(hinge,pin),b-0.013,0.105,Math.max(hinge,pin),b+0.013,0.143,iron)
+    }
+  }
+  box(a+0.056,1.25,0.081,a+0.113,1.304,0.15,bronze)
+  // The grille restarts above the lintel. A small loop and two shallow
+  // arches show through behind its closer uprights, not a third rail.
+  box(a-r,2.31,0.021,a+r,h,0.08,joint)
+  trimBands(f,a-0.49,a+0.49,[[2.41,2.51,0,0.021,0.049,ash],[2.52,2.555,0,0.021,0.059,iron]])
+  roundel(f,{x:a,y:2.73,segments:16},({band}) => band(0.102,0.076,0.125,0.076,iron))
+  for (const s of [-1,1]) {
+    archHead(f,{x:a+s*0.29,spring:2.56,radius:0.205,rise:0.145,segments:8},
+      ({band}) => band(0,0.078,0.021,0.078,iron))
+    for (let i=0;i<6;i++) {
+      const d=0.022+i*0.104, c=a+s*d
+      box(c-0.016,h,0.068,c+0.016,top(d),0.109,iron)
+    }
+  }
+}
+
+function opening(f,a,door) {
   const y=door ? 0.32 : 1.72, r=door ? 0.635 : 0.31
   const h=door ? 2.36 : 2.61, peak=door ? 3.06 : 3.03
-  const top = q => Math.sqrt(Math.max(0,1-(0.49+0.51*Math.abs(q))**2))/Math.sqrt(1-0.49**2)
-  const curve = (q,t,z) => [a+(r+t)*q,h+(peak+t-h)*top(q),z]
+  // Run the uprights into the reveal, not just to the edge of the glass.
+  const top = d => h+(peak-h+0.03)*Math.sqrt((1-(0.49+0.51*Math.abs(d)/(r+0.03))**2)/(1-0.49**2))
   const tint = door ? charcoal : 0x2f3a3f
-  box(a-r,y,0,a+r,h,0.021,tint,door ? 0 : 9.375)
-  for (let i=0;i<18;i++) {
-    const u=i/9-1, v=(i+1)/9-1
-    face([[a,h,0.021],curve(u,0,0.021),curve(v,0,0.021)],tint)
-    face([curve(u,0,0.021),curve(v,0,0.021),curve(v,0.04,0.13),curve(u,0.04,0.13)],joint)
-    const t = (door ? 0.29 : 0.21)+(i===8 || i===9 ? 0.045 : 0)
-    face([curve(u,0.04,0.13),curve(v,0.04,0.13),curve(v,t,0.071),curve(u,t,0.071)],mix[(i+2)%7])
-  }
-  if (door) {
-    box(a-0.71,0,0,a+0.71,0.16,0.71,joint)
-    box(a-0.69,0.16,0,a+0.69,0.32,0.46,ash)
-    for (const s of [-1,1]) {
-      const e=a+s*0.31
-      box(e-0.294,y,0.021,e+0.294,h-0.069,0.046,wood)
-      for (const b of [0.45,1.45]) box(e-0.23,b,0.046,e+0.23,b+0.8,0.059,0x493932)
-      box(a+s*0.048-0.02,1.13,0.046,a+s*0.048+0.02,1.24,0.15,bronze)
-    }
-    box(a-r,2.28,0.021,a+r,h,0.08,ash)
-    for (const b of [2.43,2.5,2.57]) box(a-0.51,b,0.02,a+0.51,b+0.025,0.061,iron)
-  } else {
-    box(a-0.445,1.59,0,a+0.445,y,0.196,pale)
-  }
-  // Widely spaced door bars below the tighter grille over the lintel.
-  const bars = 8
-  for (let i=0;i<=bars;i++) {
-    const q = (2*i/bars-1)*0.955, c=a+r*q
-    box(c-0.013,y,0.084,c+0.013,h+(peak-h)*top(q),0.116,iron)
-    if (door && i<bars) {
-      const e = c+r*0.119
-      box(e-0.01,h,0.078,e+0.01,h+(peak-h)*top(q+0.119),0.107,iron)
-    }
-  }
-  const rails = door ? [0.43,0.9,1.35,1.79,2.25,2.36] : [1.89,2.6]
-  trimBands({ box },a-r,a+r,rails.map(b => [b,b+0.032,0,0.11,0.135,iron]))
+  f.box(a-r,y,0,a+r,h,0.021,tint,door ? 0 : 9.375)
+  surround(f,a,r,y,h,peak,tint,door)
+  if (door) gate(f,a,r,h,top)
+  else f.box(a-0.445,1.59,0,a+0.445,y,0.196,pale)
+  bars(f,{x:a,count:9,first:-4,pitch:r*0.239},(i,c)=>[
+    [door && i===4 ? 0.025 : 0.015,y,door ? h : top(c-a),0.084,0.116,iron],
+  ])
+  const rails = door ? [0.43,0.89,1.34,1.81,2.25,2.36] : [1.89,2.6]
+  trimBands(f,a-r,a+r,rails.map(b => [b,b+0.032,0,0.11,0.135,iron]))
 }
 
 function wheel(f) {
@@ -103,7 +146,9 @@ function wheel(f) {
     disc(0.28,0.025,charcoal)
     band(0.28,0.025,0.31,0.12,joint)
     band(0.31,0.12,0.51,0.06,mix[Math.floor(i/3)%7])
-    disc(0.053,0.123,iron)
+    band(0.215,0.114,0.234,0.12,iron)
+    disc(0.038,0.123,charcoal)
+    band(0.038,0.123,0.053,0.13,pale)
     if (i%4===0) f.face([point(i-1.7,0.04),point(i+1.7,0.04),point(i+0.32,0.298),point(i-0.32,0.298)],pale)
   })
   f.box(x-0.25,3.73,0,x+0.25,4.04,0.113,joint)
@@ -119,6 +164,8 @@ function bell({ face, box }) {
   for (const s of [-1,1]) {
     const a = x+s*0.365
     box(a-0.094,5.72,-0.35,a+0.094,6.73,0.05,mix[3])
+    const bearing = x+s*0.25
+    box(bearing-0.025,6.225,-0.21,bearing+0.025,6.32,-0.05,iron)
   }
   const arc = (i,t,z) => {
     const a=i*Math.PI/16
@@ -131,17 +178,18 @@ function bell({ face, box }) {
     panel(0,-0.35,0,0.05,joint)
     panel(1,-0.35,1,0.05,pale)
   }
-  box(x-0.28,6.27,-0.168,x+0.28,6.31,-0.119,charcoal)
-  box(x-0.033,6.28,-0.16,x+0.033,6.69,-0.1,iron)
+  // The axle crosses the uprights. There is sky between the cap and arch.
+  box(x-0.49,6.27,-0.15,x+0.49,6.3,-0.11,charcoal)
+  box(x-0.2,6.255,-0.22,x+0.2,6.3,-0.04,iron)
   // Bell lip and clapper are clear of both stone uprights.
-  const profile = [[5.92,0.019],[5.97,0.029],[5.99,0.185],[6.028,0.179],[6.08,0.126],[6.25,0.104],[6.28,0.15],[6.35,0.064],[6.37,0.022]]
+  const profile = [[5.92,0.019],[5.97,0.029],[5.99,0.185],[6.028,0.179],[6.08,0.126],[6.26,0.104],[6.3,0.155],[6.365,0.072],[6.385,0.022]]
   const q = (i,j) => {
     const [h,r]=profile[j], a=i*Math.PI/10
     return [x+r*Math.cos(a),h,-0.13+r*Math.sin(a)]
   }
   for (let i=0;i<20;i++) {
     for (let j=1;j<profile.length;j++) {
-      face([q(i,j-1),q(i+1,j-1),q(i+1,j),q(i,j)],j===2 ? charcoal : bronze,0,0.87+0.24*Math.cos(i*Math.PI/10))
+      face([q(i,j-1),q(i+1,j-1),q(i+1,j),q(i,j)],j===2 ? charcoal : iron,0,0.87+0.24*Math.cos(i*Math.PI/10))
     }
   }
   box(x-0.035,6.87,-0.133,x+0.035,7.96,-0.063,charcoal)

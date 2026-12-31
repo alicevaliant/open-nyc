@@ -61,7 +61,7 @@
         960,
         720
       ],
-      "observed": "Soundview Branch from the avenue. Two light aggregate wings, dark raised seams above; a 1971 inscription and plaque before the left turn. A grilled side window and small vent face two open iron gate sets, a narrow bed and a red paved court. Widely spaced SOUNDVIEW and a B on the right below the folded red-orange banner. Metal book return in front."
+      "observed": "Soundview Branch from the avenue. Two light aggregate wings, dark raised seams above; a 1971 inscription and plaque before the left turn. The left return shows diagonal mesh and a horizontal shadow edge both behind the left gate (around 193,405 px) and above the narrow bed (around 278,406 px). A small projecting vent lies between them; a second grille and shadow show through the right gate. The gate bars are closest together toward the red paved walk. Widely spaced SOUNDVIEW and a B on the right below the folded red-orange banner. Metal book return in front."
     }
   ],
   "fit": {
@@ -364,7 +364,7 @@
       ]
     ],
     "check": "Across the complete footprint, 1847 of 1971 class 1 returns within 0.5 m of the uppermost packed triangle. Median absolute error 0.028 m. This comparison includes the parapets and high clusters and is in-sample.",
-    "controls": "Points [x,y,d,u,v] in metres then pixels from top left. Multiply [x,y,d,1] by the projection matrix and divide by the last coordinate. Perspective fit to corners, court returns and fascia lines. Adjusted the rib spacing, vent, and flag projection after comparison. Mean error 2.97 px for 31 corresponding packed vertices, maximum 8.48 px at the last visible rib. Placement check, not independent validation."
+    "controls": "Points [x,y,d,u,v] in metres then pixels from top left. Multiply [x,y,d,1] by the projection matrix and divide by the last coordinate. Perspective fit to corners, court returns and fascia lines. Adjusted the rib spacing, vent, and flag projection after comparison. Mean error 2.97 px for 31 corresponding packed vertices, maximum 8.48 px at the last visible rib. Placement check, not independent validation. A 1.85 m repeat on the left return puts the nearer head at (171,381)–(216,383) px behind the dense bars and the farther vent face at (317,393)–(328,410) px. These match the visible fragments, not four independently measured edges."
   },
-  "caveats": "The photograph crops both outer ends. BRANCH after its first letter, the obscured door assembly and the continued rib rhythm are inferred. No unseen window pattern assigned. Flag shape, grilles, plant bed and book drop simplified; no copied logo. Three roof clusters are envelopes only; tall returns on the southeast party line excluded from the construction."
+  "caveats": "The photograph crops both outer ends. BRANCH after its first letter, the obscured door assembly and the continued rib rhythm are inferred. Equal widths and sill heights for the two screened openings, the second vent size and the pitch of the mesh are inferred. The gate groups show relative spacing, not an exact bar count or folding mechanism. Flag shape, plant bed and book drop simplified; no copied logo. Three roof clusters are envelopes only; tall returns on the southeast party line excluded from the construction."
 }

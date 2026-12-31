@@ -34,7 +34,7 @@ function probe(origin, dir) {
     const d = ray.origin.distanceToSquared(p)
     if (d < distance) {
       distance = d
-      hit = { y: p.y, z: p.z, kind: detail[3 * a + 2] }
+      hit = { x: p.x, y: p.y, z: p.z, kind: detail[3 * a + 2] }
     }
   }
   return hit
@@ -133,4 +133,29 @@ test('Rolled roof, screen and lower wing remain distinct from the suspended blue
   near(front(19, 8.5).z, 1)
   near(front(19, 8.08).z, 1.24)
   assert.ok(front(19, 8.5).kind > 9.125)
+})
+
+test('South glass wraps the setback with fins on the same courses as the front', () => {
+  const side = (d, y) => probe([4, y, -d], [1, 0, 0])
+  assert.ok(side(4, 11.7).kind > 9.125)
+  near(side(4, 11.7).x, 8.34)
+  near(side(3, 11.7).x, 8.26)
+  near(side(4, 11.06).x, 8.11)
+  near(front(19, 11.06).z, 1.34)
+  assert.ok(side(10, 11.7).kind < 9.125)
+})
+
+test('Shutter, door under the corner and divided slot are behind the stone reveals', () => {
+  near(probe([-1, 2.1, -1.85], [1, 0, 0]).x, 0)
+  near(front(6.5, 2.1).z, 0)
+  near(front(3, 2.1).z, -0.32)
+  for (let i = 0; i < 5; i++) assert.ok(front(1.1 + i * 1.03, 1.52).kind > 9.125)
+  near(front(9.2, 1.72).z, -0.19)
+  near(front(11.2, 1.72).z, 0)
+  assert.ok(front(12.3, 1.72).kind > 9.125)
+  near(above(4, 0.12).y, 6.21)
+  near(above(4, 1).y, 5.4)
+  near(front(5.1, 7.61).z, -1.82)
+  near(front(5.1, 7.37).z, -1.72)
+  near(front(7.5, 7.61).z, -1.56)
 })

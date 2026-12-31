@@ -56,6 +56,25 @@ test('Parkchester high hall: ribbon drops over the axis, with separate round lig
   assert.equal(roof(21, 10), undefined)
 })
 
+test('Parkchester: the dropped pair is bisected below the shoulder rails, even across the bend', () => {
+  for (const x of [21, 21.7, 22.2]) {
+    near(front(x, 6.77).kind, 0)
+    near(front(x, 7.15).kind, 9.375)
+    assert.ok(front(x, 7.15).d - front(x, 6.77).d > 0.09)
+  }
+  for (const x of [19.6, 30.4]) {
+    near(front(x, 6.77).kind, 9.375)
+    near(front(x, 7.15).kind, 0)
+  }
+  // The two inward offsets used to part at the second facet joint.
+  for (const x of [21.81, 21.82]) near(front(x, 6.2).kind, 9.375)
+})
+
+test('Parkchester: the lower course runs into the round light and a ledge separates fascia from blades', () => {
+  for (const x of [36.23, 38.17]) assert.ok(front(x, 6.5).d < front(x, 3).d - 0.03)
+  assert.ok(front(26, 7.83).d - front(26, 7.99).d > 0.05)
+})
+
 test('Parkchester: project controls on the four actual facets into the source preview', () => {
   const [cx, cd, ch, turn, pitch, roll, focal] = spec.fit.camera
   const [t, p, r] = [turn, pitch, roll].map(v => v * Math.PI / 180)

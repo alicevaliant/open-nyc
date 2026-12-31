@@ -33,6 +33,32 @@ test('Lisanti Chapel: the gated door stands between two barred lancets', () => {
   assert.equal(top(2.56,-0.8),undefined)
 })
 
+test('Lisanti Chapel: gate stiles stop at the lintel and the ringed fanlight has its own grille', () => {
+  const a = 2.36
+  near(front(a+0.22,1.26).z,0.081) // wood rail between recessed panels
+  near(front(a+0.22,1.58).z,0.059)
+  near(front(a+0.22,2.04).z,0.081)
+  for (const s of [-1,1]) {
+    near(front(a+s*0.72,1.82).z,0.15) // fixing outside the gate
+    near(front(a+s*0.07,2.73).z,0.021) // dark center behind the loop
+    near(front(a+s*0.07,2.82).z,0.076)
+    near(front(a+s*0.29,2.715).z,0.078)
+    for (let i=0;i<6;i++) near(front(a+s*(0.022+i*0.104),2.58).z,0.109)
+  }
+  for (const [center,half] of [[0.865,0.31],[a,0.635],[3.865,0.31]]) {
+    near(front(center-half-0.02,1.95).z,0.076) // midway through the return
+    near(front(center-half-0.04,1.95).z,0.13)
+  }
+})
+
+test('Lisanti Chapel: the wheel has an inner hoop and the bell hangs clear of the arch', () => {
+  near(front(2.575,4.71).z,0.117)
+  near(front(2.54,4.7).z,0.025)
+  near(front(2.15,6.284).z,-0.11) // exposed axle
+  near(front(2.61,6.24).z,-0.05) // bearing
+  assert.equal(front(2.36,6.45),undefined)
+})
+
 test('Lisanti Chapel: open bellcote rises above a tapered pitched roof', () => {
   near(top(2.36,0.106).y,7.96)
   near(front(2.36,6.028).z,0.049)

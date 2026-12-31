@@ -51,6 +51,31 @@ test('Jerome Park: ten wide lights, four narrow ones and four horizontal tiers',
   near(front(1.8, 2.14).z, 0)
 })
 
+test('Jerome Park: a pair of deep-set leaves below the taller divided lights', () => {
+  for (const x of [26.06, 27.10]) {
+    near(front(x + 0.52, 2.21).z, -1.32) // independent head below the transom
+    near(front(x + 0.52, 1.07).z, -1.316)
+    near(front(x + 0.52, 0.53).z, -1.488)
+    near(front(x + 0.07, 1.85).z, -1.327)
+    near(front(x + 0.126, 1.85).z, -1.42)
+    near(front(x + 0.17, 1.85).z, -1.488)
+  }
+  near(front(27.10, 1.5).z, -1.52) // joint between the leaves
+  near(front(27.10, 3.5).z, -1.37) // mullion only above
+  for (const x of [25.84, 28.33]) near(front(x, 1.07).z, -1.488) // no rail on sidelights
+})
+
+test('Jerome Park: recessed canopy beams, raised rim and an inset divided strip above', () => {
+  const under = (x, z) => probe([x, 5, z], [0, 1, 0]).y
+  near(under(27, 1.04), 5.294)
+  near(under(27, 1.72), 5.43)
+  near(under(27, 1.89), 5.456)
+  near(above(27, 1.81).y, 5.84)
+  near(above(24.61, 1.81).y, 5.773)
+  near(front(27.065, 6.21).z, -1.38)
+  for (const x of [26.5, 27.65]) near(front(x, 6.21).z, -1.485)
+})
+
 test('Eames Place: doors behind corner glass and two distinct overhangs', () => {
   for (const x of [26.51, 27.71]) {
     near(front(x, 1.8).z, -1.488)

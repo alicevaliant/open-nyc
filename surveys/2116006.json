@@ -45,7 +45,7 @@
         558
       ],
       "sha256": "05e6094b304c9c2e084543f05faf4e13528d29f88eddfa4fa4b89427445d6e82",
-      "observed": "Viewed from the south across East Kingsbridge Road. The blue curtain returns beyond a warm stone wing with a roll-up grille, narrow door and slot window. Alternate rails stand proud. A deep silver visor shades lower glazing on a raised plinth and a bank of doors toward the right. Dark recessed upper glazing under a scooped roof; red hanging standard and high silver screen.",
+      "observed": "Viewed from the south across East Kingsbridge Road. The blue curtain returns beyond a warm stone wing with a roll-up grille, narrow door and slot window. At the near corner the five strong rails cross v≈139, 186, 236, 286 and 338. They wrap over the setback, with return uprights near u≈313, 275, 238 and 205 at the top. The slot has a crossbar and a right jamb around (275,273)–(275,299). Five dark lights punctuate the shutter. The paired door leaves (u≈334–370) sit partly under the visor, with a small grille above and the first lower glass near u≈393. A deep silver visor shades lower glazing on a raised plinth and a bank of doors toward the right. Dark recessed upper glazing under a scooped roof; red hanging standard and high silver screen.",
       "frontControlsMetres": [
         [
           8.4,
@@ -149,9 +149,9 @@
       13.84
     ],
     "laser": "USGS NYC laser returns, metres relative to 36.30 m (middle of frontage). 681 class 2 points within 9 m ahead of x=0–60 have median 36.21, deciles 35.34/37.27. Profile [depth,height] follows the membrane from overhang to upturned rear lip. At x=10–46, d=0–17.7, 1,718 class 1 returns have 0.04 m median absolute model error, 95.6% within 0.5 m (in-sample, includes some raised plant). Left roof median 9.26 m (215), rear box 26.4 (96); at d=5–13 plant deck 23.41 (164), right screen 26.61 (41).",
-    "projection": "Estimated oblique control quadrilateral on the elevated glass alone. Tested 17 vs 18 equal subdivisions; the latter predicts head joints at u=388,420,449,475 against about 386,417,446,475. Adjusted alternate intermediate rails for the observed v=139,186,236,286,338 at left. Lower glass and door positions estimated separately."
+    "projection": "Estimated oblique control quadrilateral on the elevated glass alone. Tested 17 vs 18 equal subdivisions; the latter predicts head joints at u=388,420,449,475 against about 386,417,446,475. Adjusted alternate intermediate rails for the observed v=139,186,236,286,338 at left. A pinhole estimate from these four controls puts the side head joints at u≈313, 276, 241 and 207 for depths 1, 3, 5 and 7 m. Carry the glass to the clerestory break, and the stone under the first three narrow ground bays. The projected door jambs at u≈333 and 368 and first glass at u≈386 are approximate. The raised south lip follows 11 class 1 returns with median height 6.21 m at x=0.65–8, depth 0–0.5 m versus 5.44 m for 25 at depth 0.5–1.75 m."
   },
   "caveats": [
-    "Street rises about 2 m; levelled at mid-frontage for the city ground. Roof edge thickness, rear terrace outline and screen framing simplified. Trees, parked vehicles and sign obscure part of the doors; lettering, reflections and adjoining commercial fronts not copied."
+    "Street rises about 2 m; levelled at mid-frontage for the city ground. The front controls do not fix camera calibration or the depth of the side wall. Sill heights, opening recesses and fin projections are estimates; grille, shutter lights, roof edge thickness, rear terrace outline and screen framing simplified. Trees, parked vehicles and sign obscure part of the doors; lettering, reflections and adjoining commercial fronts not copied."
   ]
 }

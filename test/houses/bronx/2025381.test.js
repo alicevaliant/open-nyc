@@ -59,3 +59,29 @@ test('Morrison has paired inset leaves, a thin canopy, then a divided transom ov
   near(hit(18.51, 3.63).d, -0.833)
   near(hit(18.51, 1.92).d, -0.7)
 })
+
+test('the paired transoms in bays two, four and six have a second inset frame', () => {
+  for (const x of [10.29, 11.37, 15.4, 16.47, 20.59, 21.76]) {
+    const wall = -0.5 - 0.017 * x
+    near(hit(x, 2.58).d, wall + 0.035)
+    near(hit(x, 2.64).d, wall + 0.035)
+    near(hit(x, 2.83).d, wall + 0.108)
+    near(hit(x, 2.97).d, wall + 0.035)
+  }
+  for (const x of [13.1, 18.19, 23.48]) {
+    near(hit(x, 2.58).d, -0.5 - 0.017 * x + 0.108)
+    near(hit(x, 2.97).d, -0.5 - 0.017 * x + 0.108)
+  }
+})
+
+test('each leaf steps back from a crossbar to a framed light, with glass above the door head', () => {
+  for (const x of [7.74, 8.63]) {
+    const wall = -0.5 - 0.017 * x
+    near(hit(x, 1.03).d, wall + 0.176)
+    near(hit(x, 1.94).d, wall + 0.322)
+    near(hit(x, 2.04).d, wall + 0.28)
+    near(hit(x, 2.17).d, wall + 0.249)
+    near(hit(x, 2.31).d, wall + 0.387)
+    assert.equal(hit(x, 2.31).kind, 9.375)
+  }
+})

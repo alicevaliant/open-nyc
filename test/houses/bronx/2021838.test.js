@@ -40,7 +40,7 @@ function hit(origin, direction) {
     const distance = ray.origin.distanceTo(p)
     if (distance >= nearest) continue
     nearest = distance
-    result = { d: p.z, y: p.y, kind: detail[a * 3 + 2] }
+    result = { x: p.x, d: p.z, y: p.y, kind: detail[a * 3 + 2] }
   }
   return result
 }
@@ -79,6 +79,22 @@ test('the avenue cuts into a clear paved court with recessed glass behind both g
   assert.ok(glass.d > 4.45 && glass.d < 4.58 && glass.kind > 9.2)
   const side = hit([22.5, 2, 2.71], [-1, 0, 0])
   assert.ok(side.kind > 9.3)
+})
+
+test('Soundview court: two screened recesses and vents behind the open ironwork', () => {
+  const side = (d, y) => hit([22.5, y, d], [-1, 0, 0])
+  for (const d of [0.86, 2.71]) {
+    const glass = side(d, 2)
+    assert.ok(glass.kind > 9.3)
+    const screen = side(d, 2.04)
+    near(screen.x - glass.x, 0.083)
+    const vent = d + 0.914
+    near(side(vent, 2.4).x - side(vent, 2).x, 0.146)
+  }
+  // Two thin rods with a clear view between them to the back wall.
+  assert.ok(front(20.81, 2).d < 0.05)
+  assert.ok(front(20.87, 2).d > 4)
+  assert.ok(front(20.945, 2).d < 0.05)
 })
 
 test('right-hand book return, flag and raised metal ribs stand off the fitted stone face', () => {

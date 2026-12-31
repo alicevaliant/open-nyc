@@ -81,6 +81,21 @@ test('four high lights, tripartite entry and separate poster window', () => {
   near(front(15.91, 2.1).d, 0)
 })
 
+test('Woodlawn: three transom lights over a wide sheet and two stacked panes', () => {
+  near(front(17.28, 3.2).d, 0.076)
+  for (const y of [1.8, 2.03, 2.4]) assert.ok(front(17.28, y).d >= 0.159)
+  near(front(18, 2.4).d, 0.076)
+  near(front(18.32, 2.03).d, 0.044)
+})
+
+test('the inset door has its own head, stiles and projecting pull below the transom', () => {
+  near(front(9.35, 2.76).d, 0.094)
+  near(front(9.35, 2.67).d, 0.19)
+  near(front(9.35, 2.55).d, 0.063)
+  near(front(9.04, 2.2).d, 0.063)
+  near(front(9.72, 1.55).d, -0.004)
+})
+
 test('the stepped landing meets a descending ramp, with ironwork at both depths', () => {
   for (let i = 0; i < 3; i++) near(top(6.72 + i * 0.3, -0.7).y, (i + 1) * 0.1125)
   near(top(9, -1).y, 0.46)
@@ -88,4 +103,11 @@ test('the stepped landing meets a descending ramp, with ironwork at both depths'
   near(top(10.1, -1.651).y, 1.533)
   near(top(14.625, -1.438).y, 1.32)
   assert.equal(top(9, -2.8), undefined)
+})
+
+test('the open stair hairpin and ramp curl stand clear of their end posts', () => {
+  const railAt = (x, y) => front(x, y).d < -1.3
+  assert.ok(railAt(6.9, 1.29) && railAt(6.9, 1.06))
+  assert.ok(!railAt(6.9, 1.17) && !railAt(6.9, 0.76))
+  assert.ok(railAt(17.75, 1.1) && !railAt(17.67, 1.1))
 })

@@ -65,7 +65,7 @@
         960,
         720
       ],
-      "observed": "Through trees, behind the brick entry yard and low sweeping parapet, the taller hall has a pale square grid, two pink bands, cool glass in a narrow white frame, a longer two-pane drop near the gate axis, a rose-bordered round opening to the right and a dark strip of horizontal blades below a pale coping. Much of the west half is cropped. The foreground parapet hides the foot of the high wall and the bottom of the round light.",
+      "observed": "Through trees, behind the brick entry yard and low sweeping parapet, the taller hall has a pale square grid, two pink bands, cool glass in a narrow white frame, a longer two-pane drop near the gate axis, a rose-bordered round opening to the right and a dark strip of horizontal blades below a pale coping. In the dropped pair a white rail crosses the right pane at (303, 231), near halfway between head and sill. The long ribbon rail at (515, 230) sits higher on the wall. A bright upright at x 353 has narrow dark edges. Above it, eight dark blade lines end at a pale strip over the pink fascia. At x 677 the round light shows a bright line at y 252–253 and a dark line just below. Much of the west half is cropped. The foreground parapet hides the foot of the high wall and the bottom of the round light.",
       "marksPx": [
         [
           17.7,
@@ -86,6 +86,12 @@
           256
         ],
         [
+          22,
+          6.77,
+          303,
+          231
+        ],
+        [
           23.9,
           7.65,
           354,
@@ -102,6 +108,12 @@
           7.65,
           494,
           218
+        ],
+        [
+          30.4,
+          7.16,
+          515,
+          230
         ],
         [
           30.9,
@@ -194,6 +206,6 @@
   },
   "caveats": [
     "Only the high hall is modeled. The full envelope 2818486322 is suppressed by the map; its low front, gated court, brick entry and rear addition are absent. Do not read the blank lower closure as a street facade.",
-    "Ribbon extent and spacing at west end, obscured pane divisions, full shape of round light, depths, rear and parapet details inferred. No rooftop equipment or interior."
+    "Ribbon extent and spacing at west end, obscured pane divisions, full shape of round light, depths, rear and parapet details inferred. The lower crossbar repeats across the obscured left pane. The dark frame edges, stepped rail in the round light and ledge under the blades are modeled sections, not measurements. No rooftop equipment or interior."
   ]
 }

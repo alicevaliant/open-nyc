@@ -1,4 +1,6 @@
 import { rowFrame } from '../../row-frame.js'
+import { traceryBar } from '../../kit/rake.js'
+import { sashFrame } from '../../kit/sash.js'
 import { panel } from '../../kit/panel.js'
 import { lettering } from '../../lettering.js'
 
@@ -7,7 +9,8 @@ const metal = 0xafa99e, glass = 0x304046, joint = 0xbfaa8c
 
 // Horizontal landing outside the glass door. The ramp runs right, in front
 // of the name panel; three short risers approach from the opposite end.
-function access({ box, face }) {
+function access(f) {
+  const { box, face } = f
   const tile = 0x86564b, lip = 0x724a42
   // Bridge the narrow gap between the stoop and the mapped path. Keep the
   // apron below the path surface and skirt it down to the tile foundation.
@@ -23,11 +26,12 @@ function access({ box, face }) {
   face([[turn, rise, 0], [end, 0.024, 0], [end, 0.024, 1.48], [turn, rise, 1.48]], tile)
   face([[turn, -0.24, 1.48], [end, -0.24, 1.48], [end, 0.024, 1.48], [turn, rise, 1.48]], lip)
   // The two front fences sit at different depths. Join them across the jog.
-  function rail(x, y, z, X, Y, Z, n) {
+  function rail(x, y, z, X, Y, Z, n, spacing) {
     const point = (t, dy) => [x + t * (X - x), y + t * (Y - y) + dy, z + t * (Z - z)]
     for (let i = 0; i <= n; i++) {
-      const [a, b, d] = point(i / n, 0), r = i % 9 ? 0.013 : 0.026
-      box(a - r, b - 0.016, d - r, a + r, b + 1.057, d + r, iron)
+      const [a, b, d] = point(i / n, 0), post = i % spacing === 0, r = post ? 0.026 : 0.013
+      if (!post || z === Z) box(a - r, b + (post ? -0.016 : 0.08), d - r, a + r, b + 1.057, d + r, iron)
+      if (post && z === Z) box(a - r, b + 1.04, d - 0.072, a + r, b + 1.16, d + 0.006, iron)
       if (i === n) continue
       for (const sign of [-1, 1]) {
         const low = sign > 0 ? 0.91 : 1.028, high = 1.938 - low
@@ -35,7 +39,7 @@ function access({ box, face }) {
         face([point(p, low), point(q, high), point(q, high + 0.021), point(p, low + 0.021)], iron)
       }
     }
-    for (const t of [0.896, 1.043]) {
+    for (const t of [0.073, 0.896, 1.043]) {
       const a = point(0, t), b = point(1, t)
       const across = z === Z ? [0, 0, 0.034] : [0.034, 0, 0]
       const edge = ([u, v, w]) => [[u, v, w], [u, v + 0.04, w], [u + across[0], v + 0.04, w + across[2]], [u + across[0], v, w + across[2]]]
@@ -43,10 +47,25 @@ function access({ box, face }) {
       for (let j = 0; j < 4; j++) face([l[j], r[j], r[(j + 1) % 4], l[(j + 1) % 4]], iron)
     }
   }
-  rail(left, rise, 1.635, turn, rise, 1.635, 34)
-  rail(turn, rise, 1.635, turn, rise, 1.421, 4)
-  rail(turn, rise, 1.421, end, 0.024, 1.421, 53)
-  rail(left - 0.87, 0.108, 1.635, left, rise, 1.635, 7)
+  rail(left, rise, 1.635, turn, rise, 1.635, 33, 11)
+  rail(turn, rise, 1.635, turn, rise, 1.421, 4, 4)
+  rail(turn, rise, 1.421, end, 0.024, 1.421, 52, 13)
+
+  // A separate grip follows the inside of the fence. The stair end doubles
+  // back without pickets; the ramp end curls into the last upright.
+  function grip(z, path) {
+    for (let i = 1; i < path.length; i++) {
+      traceryBar(f, path[i - 1], path[i], 0.046, z, iron, { back: z - 0.046, shade: iron })
+    }
+  }
+  grip(1.60, [[left, 1.38], [6.74, 0.97], [6.67, 0.98], [6.64, 1.05], [6.66, 1.13],
+    [left, 1.61], [turn, 1.61]])
+  box(left - 0.023, 1.35, 1.562, left + 0.023, 1.42, 1.636, iron)
+  box(turn - 0.023, 1.587, 1.35, turn + 0.023, 1.633, 1.6, iron)
+  grip(1.386, [[turn, 1.61], [end - 0.14, 1.194], [end - 0.08, 1.27], [end, 1.29],
+    [end + 0.09, 1.26], [end + 0.15, 1.19], [end + 0.16, 1.1], [end + 0.13, 1.02],
+    [end + 0.07, 0.96], [end, 0.95]])
+  box(end - 0.023, 0.925, 1.344, end + 0.023, 0.975, 1.422, iron)
 }
 
 function flag({ box, face }) {
@@ -72,11 +91,17 @@ function entrance(f, l, r, bottom, head) {
     const x = l + j * bay
     box(x - 0.032, bottom, -0.204, x + 0.032, head, -0.088, metal)
   }
-  for (const y of [bottom, 1.9, 2.63, head]) box(l, y - 0.032, -0.2, r, y + 0.032, -0.094, metal)
+  for (const y of [bottom, 1.96, 2.76]) box(l, y - 0.032, -0.2, r, y + 0.032, -0.094, metal)
+  box(l, head - 0.145, -0.2, r, head, -0.094, metal)
   const a = l + bay, b = r - bay
-  box(a, bottom, -0.12, b, bottom + 0.178, -0.064, 0x77726a)
-  box(a, 2.51, -0.125, b, 2.6, -0.063, metal)
-  box(b - 0.108, 1.32, -0.119, b - 0.078, 1.633, 0.054, 0xddd8ca)
+  // The door leaf has its own narrower frame below the common transom.
+  sashFrame(f, a + 0.045, bottom, b - 0.045, 2.6, {
+    stiles: [0.07, -0.194, -0.063, metal],
+    rails: [0.09, -0.194, -0.063, metal], at: [2.51], inset: 0.07,
+  })
+  box(a, bottom, -0.19, b, bottom + 0.178, -0.06, 0x77726a)
+  for (const y of [1.448, 1.655]) box(b - 0.13, y, -0.09, b - 0.061, y + 0.03, -0.006, 0xddd8ca)
+  box(b - 0.13, 1.448, -0.026, b - 0.1, 1.685, 0.004, 0xddd8ca)
   for (const x of [l + 0.2, b + 0.27]) panel(f, x, 1.47, x + 0.242, 1.793, -0.161, 0xd7d1ba)
 }
 
@@ -91,12 +116,15 @@ function display(f, l, r, sill, head) {
       face([p(a, 0.46), p(a, 0.724), p(b, 0.724), p(b, 0.46)], 0x9e4340)
     }
   }
-  for (let j = 0; j <= 3; j++) {
-    const x = l + j * (r - l) / 3
-    box(x - 0.034, sill, -0.19, x + 0.034, head, -0.056, metal)
+  // Three lights at the head, but only the right mullion reaches the sill.
+  const transom = 2.759, divider = 18
+  sashFrame(f, l, sill, r, head, { stiles: [0.064, -0.19, -0.076, metal] })
+  for (const [x, y] of [[17.28, transom], [divider, sill]]) {
+    box(x - 0.031, y, -0.19, x + 0.031, head, -0.076, metal)
   }
-  for (const y of [sill, 2.759, head]) box(l, y - 0.04, -0.19, r, y + 0.04, -0.044, metal)
-  box(r - (r - l) / 3, 2.001, -0.19, r, 2.061, -0.044, metal)
+  box(l, head - 0.137, -0.19, r, head, -0.059, metal)
+  box(l, transom - 0.032, -0.19, r, transom + 0.032, -0.044, metal)
+  box(divider, 2.001, -0.19, r, 2.061, -0.044, metal)
   box(l - 0.05, sill - 0.045, -0.15, r + 0.01, sill + 0.02, 0.065, 0xbdb6a9)
 }
 

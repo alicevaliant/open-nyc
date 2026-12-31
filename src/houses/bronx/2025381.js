@@ -1,6 +1,7 @@
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { rectReveal, sashFrame } from '../../kit/sash.js'
 
 // Morrison Avenue. Align the curtain wall with the measured parapet;
 // its forward offset grows from half a metre to just under a metre.
@@ -23,25 +24,49 @@ function brick(f, l, r, height) {
   }
 }
 
-// The door plane sits behind the upper screen. The lights in
-// the leaves and their frame sit farther back still than the pull bars.
+// A dark glazing stop turns into the opening. Keep both lights in the
+// divided transoms set back from the main curtain-wall rails.
+function stop(f, l, y, r, h, from, to) {
+  const w = 0.017
+  const section = [w, from, seal]
+  sashFrame(f, l, y, r, h, { stiles: section, rails: section, at: [y, h - w], inset: w })
+  rectReveal(f, l + w, y + w, r - w, h - w, { from, to, color: dark })
+}
+
+function transomSash(f, l, r) {
+  const y = 2.558, h = 2.994, w = 0.047, bottom = 2.645
+  const section = [w, -0.035, metal]
+  sashFrame(f, l, y, r, h, { stiles: section, rails: section, at: [h - w], inset: w })
+  panel(f, l + w, y, r - w, bottom, -0.035, metal)
+  stop(f, l + w, bottom, r - w, h - w, -0.035, -0.108)
+}
+
+// The door heads sit below a dark narrow light, not a solid header.
 function vestibule(f, l, r) {
-  const { box } = f, center = (l + r) / 2 + 0.155
+  const { box } = f, center = (l + r) / 2 + 0.092
   box(l, -0.524, -0.494, r, 0.018, 0.064, 0xa39d93)
   box(l, 2.454, -0.493, r, 2.537, -0.035, dark)
-  box(l, 2.19, -0.419, r, 2.454, -0.372, metal)
+  panel(f, l, 2.117, r, 2.462, -0.387, 0x3f484c, 9.375)
+  box(center - 0.9, 2.117, -0.416, center + 0.9, 2.217, -0.265, metal)
+  box(center - 0.9, 2.151, -0.274, center + 0.9, 2.192, -0.249, light)
   for (const sign of [-1, 1]) {
-    const x = center + sign * 0.422, jamb = center + sign * 0.891, handle = center + sign * 0.093
-    box(x - 0.416, 0.021, -0.42, x + 0.416, 2.217, -0.334, light)
-    panel(f, x - 0.297, 0.287, x + 0.297, 2.014, -0.322, 0x343939, 9.375)
-    box(handle - 0.016, 0.853, -0.303, handle + 0.016, 1.281, -0.264, dark)
-    for (const y of [0.87, 1.25]) box(handle - 0.017, y, -0.35, handle + 0.017, y + 0.029, -0.263, dark)
-    box(jamb - 0.042, 0.019, -0.449, jamb + 0.042, 2.242, -0.301, metal)
-    const end = sign < 0 ? l : r
-    panel(f, Math.min(jamb, end), 0.017, Math.max(jamb, end), 2.209, -0.387, 0x3f484c, 9.375)
-    box(end - 0.029, 0.01, -0.428, end + 0.029, 2.521, -0.011, dark)
+    const x = center + sign * 0.448, jamb = center + sign * 0.938
+    sashFrame(f, x - 0.443, 0.018, x + 0.443, 2.117, { stiles: [0.118, -0.42, -0.28, light] })
+    box(x - 0.325, 0.018, -0.42, x + 0.325, 0.27, -0.28, light)
+    box(x - 0.325, 1.992, -0.42, x + 0.325, 2.117, -0.28, light)
+    stop(f, x - 0.325, 0.27, x + 0.325, 1.992, -0.296, -0.322)
+    panel(f, x - 0.325, 0.27, x + 0.325, 1.992, -0.322, 0x343939, 9.375)
+
+    // The short bar on the left is visible; mirror it behind the parked car.
+    const mount = center + sign * 0.076, end = center + sign * 0.62
+    box(mount - 0.043, 0.95, -0.299, mount + 0.043, 1.1, -0.211, dark)
+    box(Math.min(mount, end), 1.008, -0.22, Math.max(mount, end), 1.05, -0.176, metal)
+    box(jamb - 0.047, 0.018, -0.449, jamb + 0.047, 2.454, -0.261, metal)
+    const edge = sign < 0 ? l : r
+    panel(f, Math.min(jamb, edge), 0.018, Math.max(jamb, edge), 2.117, -0.387, 0x3f484c, 9.375)
+    box(edge - 0.029, 0.01, -0.428, edge + 0.029, 2.521, -0.011, dark)
   }
-  box(center - 0.008, 0.026, -0.444, center + 0.008, 2.199, -0.371, seal)
+  box(center - 0.008, 0.018, -0.444, center + 0.008, 2.117, -0.371, seal)
 }
 
 function canopy({ box, face }) {
@@ -95,29 +120,42 @@ function wall(f) {
   for (let i = 0; i <= 8; i++) {
     const x = joints[i], w = i === 0 || i === 8 ? 0.048 : 0.146
     const bottom = i < 2 ? -0.486 : 0.958
-    box(x - w, bottom, -0.204, x + w, 4.456, 0.045, metal)
-    box(x - w, bottom, 0.044, x - w + 0.024, 4.447, 0.059, light)
+    // Two narrow edge beads flank a broad post, with a shadow joint on each side.
+    if (i === 0 || i === 8) box(x - w, bottom, -0.204, x + w, 4.456, 0.045, metal)
+    else {
+      box(x - w, bottom, -0.204, x + w, 4.456, -0.018, seal)
+      box(x - 0.096, bottom, -0.026, x + 0.096, 4.456, 0.045, metal)
+      for (const u of [x - w, x + w]) box(u - 0.029, bottom, -0.034, u + 0.029, 4.447, 0.059, light)
+    }
     if (i === 8) break
     const l = x + w, r = joints[i + 1] - (i === 7 ? 0.048 : 0.146), mid = (l + r) / 2
     for (const u of [l, r]) box(u - 0.031, 0.976, -0.178, u + 0.031, 4.47, 0.005, dark)
-    box(mid - 0.038, 2.517, -0.144, mid + 0.038, 4.47, 0.018, metal)
+    box(mid - 0.056, 2.517, -0.144, mid + 0.056, 4.47, -0.035, seal)
+    box(mid - 0.038, 2.517, -0.056, mid + 0.038, 4.47, 0.018, metal)
+    // The added frames alternate, counting the entrance as the first bay.
+    if (i === 1 || i === 3 || i === 5) {
+      transomSash(f, l + 0.031, mid - 0.056)
+      transomSash(f, mid + 0.056, r - 0.031)
+    }
     for (const y of [2.501, 3.017, 4.431]) {
       box(l, y, -0.148, r, y + 0.057, 0.02, metal)
       panel(f, l, y - 0.023, r, y, -0.026, seal)
     }
     const lit = i >= 3
     panel(f, l, 3.052, r, 4.456, -0.101, i < 3 ? 0x85999a : 0x748687, 9.375)
-    panel(f, l, 2.531, r, 3.042, -0.108, lit ? 0x7e7159 : 0x424747, lit ? 9.25 : 9.375)
+    const transom = lit ? 0x7e7159 : i === 2 ? 0x77898f : 0x424747
+    panel(f, l, 2.531, r, 3.042, -0.108, transom, lit ? 9.25 : 9.375)
     if (i === 0) vestibule(f, l, r)
     else {
       panel(f, l, 0.958, r, 2.517, -0.115, lit ? 0x756353 : 0x454545, lit ? 9.25 : 9.375)
       if (lit && i < 7) {
         // Warm strips and irregular low displays are visible through the
         // clear part of the glazing, not on the shaded upper panels.
-        for (const h of [1.997, 2.115, 2.331]) {
-          panel(f, l + 0.038, h, r - 0.052, h + 0.038, -0.097, 0xd8bd94)
-          panel(f, l + 0.19, h, r - 0.176, h + 0.025, -0.085, 0xe2c38c, 9)
+        for (const y of [2.05, 2.13, 2.195, 2.265, 2.35]) {
+          panel(f, l + 0.038, y - 0.017, r - 0.052, y + 0.017, -0.097, 0xd8bd94)
+          panel(f, l + 0.19, y - 0.012, r - 0.176, y + 0.012, -0.085, 0xf2d6a4, 9)
         }
+        panel(f, l + 0.1, 2.666, r - 0.1, 2.71, -0.09, 0xc1a57e)
         display(f, l, r, i)
       }
     }

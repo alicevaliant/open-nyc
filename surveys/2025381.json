@@ -37,7 +37,7 @@
         960,
         540
       ],
-      "observed": "From across Morrison. High buff brick to the left of recessed paired entrance leaves, a slim red suspended canopy, and a pale cap over the window wall. Six full glazed bays and most of another. Vertical pairs above narrow divided transoms, large single lights on a brick base below. Reflections or shades above; warm strips and low displays visible on the right. Parked cars, poles and trees obscure the sill, threshold and some mullions. Right end out of frame."
+      "observed": "From across Morrison. High buff brick to the left of recessed paired entrance leaves, a slim red suspended canopy, and a pale cap over the window wall. Six full glazed bays and most of another. Vertical pairs above narrow divided transoms, large single lights on a brick base below. Fine edge strips flank the broad posts. Counting from the door, bay 2 has a second frame around each transom pane; the same lower rail is visible at the right of bay 4 and left of bay 6, unlike bays 3 and 5. A dark strip runs above the paired doors. A short horizontal bar crosses the left leaf near v 297. Reflections or shades above; warm strips and low displays visible on the right. Parked cars, poles and trees obscure the sill, threshold and some mullions. Right end out of frame."
     }
   ],
   "fit": {
@@ -98,9 +98,11 @@
         315
       ]
     ],
-    "projection": "Pinhole at [20.085,1.637,−16.558] in x,y,d; extrinsic y,x,z rotations 0.30451, 0.00708, −0.00750 radians. Focal 747.1 px, principal point 480,270. Eight bays continuing the rhythm reconcile the EXIF position and canopy better than nine; count past the right crop remains an inference. After moving the door pair right and correcting the first jamb, median error at the seven post/transom intersections is 1.07 px, maximum 1.59 px. These are fitting marks, not a holdout. Overlay also checked the paired door lights and canopy; recessed depth is approximate."
+    "projection": "Pinhole at [20.085,1.637,−16.558] in x,y,d; extrinsic y,x,z rotations 0.30451, 0.00708, −0.00750 radians. Focal 747.1 px, principal point 480,270. Eight bays continuing the rhythm reconcile the EXIF position and canopy better than nine; count past the right crop remains an inference. After moving the door pair right and correcting the first jamb, median error at the seven post/transom intersections is 1.07 px, maximum 1.59 px. These are fitting marks, not a holdout. Overlay also checked the paired door lights and canopy; recessed depth is approximate.",
+    "joinery": "Door glass starts at v ≈ 260, u ≈ 201–222 and 231–251. The projected stops follow those edges; the dark band above the door head is treated as glazing. In bay 2 the small panes span roughly u 275–307 and 316–349 at v 221–232. The lower rails are broader than the upper ones; the projected inner edges run near v 232 there and v 226 in bay 6. Warm bands align across the right bays around heights 2.05–2.35 and 2.69 m on the glazing plane, not measured interior elevations."
   },
   "caveats": [
-    "The eighth bay and last part of the seventh continue the fitted spacing beyond the image. Screen thickness, jamb depth, warm reflections, display silhouettes and hidden door bottoms are inferred. Roof clusters simplified to volumes. Rear grade is not reproduced on the flat city base; no rear openings, occupants, street banners or curb furniture are inferred."
+    "The eighth bay and last part of the seventh continue the fitted spacing beyond the image. Screen thickness, jamb depth, warm reflections, display silhouettes and hidden door bottoms are inferred. Roof clusters simplified to volumes. Rear grade is not reproduced on the flat city base; no rear openings, occupants, street banners or curb furniture are inferred.",
+    "The right crossbar is mirrored behind a car. Sash depths and the obscured halves of the pairs in bays 4 and 6 follow the clearer second bay. The image does not establish how the transoms open; no extra sash is assumed in the unseen eighth bay."
   ]
 }

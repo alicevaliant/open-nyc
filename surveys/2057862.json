@@ -37,7 +37,7 @@
         720
       ],
       "sha256": "d6622973d4fbcd6d8abbd4507e037a7b54cd8c90198320dfbed5186df1a7fa6f",
-      "observed": "Narrow mottled gray stone chapel, pointed door flanked by two narrow pointed windows. Barred grilles, brown paired leaves, voussoirs, projecting sills. Pale horizontal band, carved bracket, small wheel window with radial grille and two flanking tablets. Open single bellcote with bell and ornate dark metal cross. Photo cuts through the foot of the entry steps. A second, pale cross appears near the right rake but its support is unclear.",
+      "observed": "Narrow mottled gray stone chapel, pointed door flanked by two narrow pointed windows. Dark stone returns and wedge joints around each point. Barred windows with projecting sills. Paired brown leaves with a shorter upper panel behind a gate fixed at both jambs. Above its lintel the uprights restart in a closer pair of runs over a small central loop and two low arcs. Pale horizontal band, carved bracket, small wheel window with twelve spokes crossing a thin inner hoop and two flanking tablets. A horizontal shaft crosses the open bellcote below the domed cap of the bell. Sky separates cap and arch. Ornate dark metal cross above. Photo cuts through the foot of the entry steps. A second, pale cross appears near the right rake but its support is unclear.",
       "controlsPx": [
         [
           409,
@@ -61,7 +61,7 @@
   "fit": {
     "grade": "USGS NY_NewYorkCity EPT: 33 ground-class returns 1–6 m outward within projected frontage, median 38.71 m, p10–90 38.604–38.83. Flat viewer walk −0.68.",
     "roof": "63 returns within 0.25 < x < 4.5, depth 0.3–7 m. Robust soft-L1 fit relative to grade: 6.1585 − 0.8492 |x−2.5| + 0.069 (x−2.5) + 0.0098 depth. Excluding every fifth point, median absolute error 0.137 m on the 13 excluded, 12 within 0.5 m. Interpolate ridge from the near-centered belfry toward the laser axis; adapt to taper. Several high returns near depth 4.5 and a drop near depth 7.5 not resolved into separate features.",
-    "projection": "Estimated foot of facade to spring of gable, 4.725 × 4.11 m. Controls are x, height, image u,v at lancets, main arch, threshold, wheel center, bell, belfry and cross. Apex measured in image; laser includes a 7.14 m return at x=2.16 by the bellcote, not a direct measurement of the cross.",
+    "projection": "Estimated foot of facade to spring of gable, 4.725 × 4.11 m. Controls are x, height, image u,v at lancets, main arch, threshold, wheel center, bell, belfry and cross. Apex measured in image; laser includes a 7.14 m return at x=2.16 by the bellcote, not a direct measurement of the cross. The gate head near row 498 maps to 2.36 m, the loop near (618,465) to 2.73 m. The upper door panel spans roughly rows 533–589, the lower 600–671. Six uprights per half of the fanlight approximate the closer spacing.",
     "controls": [
       [
         0.865,
@@ -125,5 +125,5 @@
       ]
     ]
   },
-  "caveats": "2014 photograph; no assertion of present condition. Stone bonds, iron ornament, cross filigree and bell profile simplified; plaques left unread. Step run, wall thickness, hidden roof around the bell and rear inferred. The pale cross at image right is not assigned to this roof."
+  "caveats": "2014 photograph; no assertion of present condition. Stone bonds, iron ornament, cross filigree and bell profile simplified; plaques left unread. Jamb depths, individual stone divisions, panel recesses and axle bearings estimated. Step run, wall thickness, hidden roof around the bell and rear inferred. The pale cross at image right is not assigned to this roof."
 }

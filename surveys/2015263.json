@@ -37,11 +37,12 @@
         960,
         720
       ],
-      "observed": "Dark red brick with a narrow pale cap. Broad band of glass in four horizontal rows, ten wide bays then four narrower ones; pale projecting rails continue around a short return. Two lines of pale lettering above the right end. Paired glass doors below a divided high transom in a deep reveal, a projecting canopy and a taller white frame with a slatted soffit. A pole crosses the letters and cars hide part of the sill."
+      "observed": "Dark red brick with a narrow pale cap. Broad band of glass in four horizontal rows, ten wide bays then four narrower ones; pale projecting rails continue around a short return. Two lines of pale lettering above the right end. Paired glass doors below a divided high transom in a deep reveal, a projecting canopy and a taller white frame with a slatted soffit. The door panes are darker than the tall lights above, with a narrow meeting seam, separate metal heads, waist rails and deeper foot rails. A greenish strip is visible beneath the stepped canopy edge ahead of a pale crossbeam. Above it, a dark field with a central division peeks out below the slats. A pole crosses the letters and cars hide part of the sill."
     }
   ],
   "fit": {
     "front": "Start at the east end. Metres towards the doors; positive depth into the lot. Local y=0 is the flat illustrated sidewalk. Front coping 5.08 m, a visual estimate informed by high edge returns; 4.70 m above the higher entrance pavement in the photo. Keep the rails level and bring the threshold down to the model sidewalk.",
+    "doors": "Read locally, not on the coping plane. At x≈811 px, the right leaf spans y≈400–484; its glass begins at 406, the cross rail is near 445 and the foot rail begins near 476. Scale these proportions to the existing 2.31 m opening. At y≈423 the dark pane runs from x≈797 to 825, about three quarters of the leaf width. Repeat for the left leaf.",
     "frontControlsPx": [
       [
         50,
@@ -140,7 +141,7 @@
     ]
   },
   "caveats": [
-    "The entrance recess, canopy depth, door furniture and lettering are approximations. The door and masking pole are not on the rectification plane.",
+    "The entrance recess, canopy depth, door furniture and lettering are approximations. The door and masking pole are not on the rectification plane. The glazing stops, pull profiles, canopy beam spacing and concealed extent of the divided strip are inferred; its material is unclear.",
     "Return walls and rear openings are not documented by this view. Roof boundaries and parapets are estimates. The small western samples do not verify individual rooftop objects."
   ]
 }

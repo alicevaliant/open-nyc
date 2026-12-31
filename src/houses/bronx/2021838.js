@@ -1,4 +1,7 @@
 import { rowFrame } from '../../row-frame.js'
+import { bars } from '../../kit/bars.js'
+import { sashFrame } from '../../kit/sash.js'
+import { traceryBar } from '../../kit/rake.js'
 import { panel } from '../../kit/panel.js'
 import { lettering } from '../../lettering.js'
 
@@ -61,20 +64,39 @@ function wall(f, h, count = 0) {
   for (let x = 1.85; x < w; x += 1.85) panel(f, x, 0.12, x + 0.012, 3.14, 0.008, 0xbfb8ad)
 }
 
+function screenedLight(f, left) {
+  const width = 0.843, bottom = 1.07, top = 2.67, right = left + width
+  panel(f, left, bottom, right, top, -0.127, 0x8e9088, 9.365)
+  sashFrame(f, left, bottom, right, top, {
+    stiles: [0.033, -0.13, -0.032, rail],
+    rails: [0.033, -0.128, -0.029, metal], at: [bottom, 1.428, top - 0.033], inset: 0.033,
+  })
+  // Clip the two directions of mesh just inside the frame, ahead of the glass.
+  const height = top - bottom, inset = 0.03, pitch = 0.066
+  for (let t = 2 * pitch; t < height + width - pitch; t += pitch) {
+    const a = Math.max(inset, t - height + inset), b = Math.min(t - inset, width - inset)
+    for (const dir of [-1, 1]) {
+      const x = dir === 1 ? left : right
+      traceryBar(f, [x + dir * a, bottom + t - a], [x + dir * b, bottom + t - b], 0.007, -0.046 + dir * 0.002, 0x85847e)
+    }
+  }
+}
+
 function courtWindow(f) {
   const { box, length: w } = f
-  // Opening and grille are on the inside of the long wing, not on the street.
+  // The nearer light is seen through the closely spaced part of the gate.
   box(0, -1.4, -0.36, w, 1.07, 0, stone)
-  box(0, 1.07, -0.36, 2.296, 2.67, 0, stone)
+  box(0, 1.07, -0.36, 0.446, 2.67, 0, stone)
+  box(1.289, 1.07, -0.36, 2.296, 2.67, 0, stone)
   box(3.139, 1.07, -0.36, w, 2.67, 0, stone)
   box(0, 2.67, -0.36, w, 3.18, 0, stone)
-  panel(f, 2.296, 1.07, 3.139, 2.67, -0.127, 0x686c65, 9.365)
-  for (let i = 0; i < 14; i++) {
-    const x = 2.298 + i * 0.062
-    panel(f, x, 1.07, x + 0.013, 2.67, -0.046, rail)
+  for (const x of [0.446, 2.296]) {
+    screenedLight(f, x)
+    const vent = x + 1.196
+    box(vent, 2.25, -0.015, vent + 0.31, 2.576, 0.126, silver)
+    panel(f, vent + 0.031, 2.317, vent + 0.279, 2.548, 0.13, seam)
+    bars(f, { x: vent + 0.062, count: 4, pitch: 0.062 }, [[0.009, 2.317, 2.548, 0.121, 0.146, silver]])
   }
-  box(1.642, 2.25, -0.015, 1.952, 2.576, 0.126, silver)
-  for (let j = 0; j < 5; j++) box(1.674, 2.296 + 0.05 * j, 0.114, 1.922, 2.32 + 0.05 * j, 0.14, seam)
   box(0, 3.18, -0.29, w, 4.79, 0.014, metal)
   for (let j = 0; j < 9; j++) {
     const x = j === 0 ? 0 : j * w / 9 - 0.151
@@ -97,20 +119,17 @@ function doorway(f) {
   for (const x of [w / 2 - 0.11, w / 2 + 0.11]) box(x - 0.012, 1.214, -0.132, x + 0.012, 1.531, -0.022, silver)
 }
 
-function gates({ box, face, length: w }) {
-  // Two narrow grille sets frame the clear central walk. The left leaf is
-  // slightly wider; pairs of rails run behind the thin outer pickets.
-  for (const [l, r, n] of [[0.035, 1.564, 18], [3.406, w - 0.04, 14]]) {
-    for (let j = 0; j <= n; j++) {
-      const x = l + (r - l) * j / n
-      const q = j === 0 || j === n || j === 6 ? 0.03 : 0.013
-      box(x - q, 0.163, -0.072, x + q, 3.14, -0.018, rail)
+function gates(f) {
+  // Wider gaps at the two walls. Read the closer groups as one screen
+  // each; the photograph doesn't resolve the individual folding leaves.
+  const { box, length: w } = f
+  for (const [l, mid, r, n, m] of [[0.035, 0.575, 1.564, 4, 14], [3.406, 3.81, w - 0.04, 7, 8]]) {
+    for (const x of [l, mid, r]) box(x - 0.03, 0.152, -0.072, x + 0.03, 3.14, -0.018, rail)
+    for (const [a, b, gaps] of [[l, mid, n], [mid, r, m]]) {
+      bars(f, { x: a, span: b - a, divisions: gaps, first: 1, count: gaps - 1 },
+        [[0.011, 0.163, 3.14, -0.039, -0.017, rail]])
     }
-    for (const y of [0.343, 1.123, 1.428, 2.587]) box(l, y, -0.022, r, y + 0.044, 0.021, rail)
-    for (let j = 0; j < n; j++) {
-      const x = l + (r - l) * (j + 0.5) / n
-      face([[x - 0.039, 2.56, 0.026], [x, 2.479, 0.026], [x + 0.039, 2.56, 0.026], [x, 2.64, 0.026]], seam)
-    }
+    for (const y of [0.417, 1.123, 1.509, 2.62]) box(l, y, -0.026, r, y + 0.044, 0.021, rail)
   }
 }
 

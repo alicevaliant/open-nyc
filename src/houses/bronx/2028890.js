@@ -1,6 +1,9 @@
 import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { sashFrame } from '../../kit/sash.js'
+import { trimBands } from '../../kit/trim.js'
+import { corniceBands } from '../../kit/cornice.js'
 import { TILE } from '../../geo.js'
 
 const cream = 0xe1d7c9, mortar = 0xc8bcaf, rose = 0xb27366, red = 0x925447
@@ -21,17 +24,29 @@ function wall(f, l, r, bottom, top) {
   if (top >= 6.54) f.box(l, 6.36, -0.012, r, 6.54, 0.039, rose)
 }
 
-function ribbon(f, l, r, sill, axes, left, right) {
+function ribbon(f, l, r, sill, axes, left, right, bends) {
   const { box, face } = f
   wall(f, l, r, -1.36, sill)
   const head = 7.65
+  // The two narrow panes split at mid-height, not on the long shoulder rail.
+  const cross = sill < 6.54 ? (sill + head) / 2 : 7.16
+  // At the bends, carry the recessed edges to the angle bisectors. Simply
+  // offsetting each facet independently opens a slit through the glass.
+  const gl = left ? l : l - 0.19 * bends[0]
+  const gr = right ? r : r + 0.19 * bends[1]
   for (const x of [left && l, right && r]) {
     if (x !== false) face([[x, sill, 0], [x, sill, -0.19], [x, head, -0.19], [x, head, 0]], reveal)
   }
-  for (const y of [sill, head]) face([[l, y, 0], [r, y, 0], [r, y, -0.19], [l, y, -0.19]], reveal)
-  panel(f, l, sill, r, head, -0.19, glass, 9.375)
-  for (const y of [sill, 7.13, head - 0.055]) box(l, y, -0.194, r, y + 0.055, -0.105, frame)
-  for (const x of axes) box(Math.max(l, x - 0.033), sill, -0.18, Math.min(x + 0.033, r), head, -0.072, frame)
+  for (const y of [sill, head]) face([[l, y, 0], [r, y, 0], [gr, y, -0.19], [gl, y, -0.19]], reveal)
+  panel(f, gl, sill, gr, head, -0.19, glass, 9.375)
+  panel(f, gl, cross - 0.05, gr, cross + 0.05, -0.16, dark)
+  sashFrame(f, gl, sill, gr, head, {
+    rails: [0.06, -0.19, -0.077, frame], at: [sill, cross - 0.03, head - 0.06],
+  })
+  for (const x of axes) {
+    panel(f, Math.max(l, x - 0.056), sill, Math.min(r, x + 0.056), head, -0.14, dark)
+    box(Math.max(l, x - 0.04), sill, -0.18, Math.min(r, x + 0.04), head, -0.045, frame)
+  }
   box(l, sill - 0.049, -0.06, r, sill, 0.064, reveal)
 }
 
@@ -55,13 +70,24 @@ function roundel(f, x) {
     face([[x, y, -0.19], point(j, 0.77, -0.19), point(i, 0.77, -0.19)], glass, 9.375)
   }
   panel(f, x - width, y + width, x + width, 7.65, 0, cream)
-  for (const h of [6.37, 6.53]) box(x - 0.75, h, -0.19, x + 0.75, h + 0.047, -0.11, frame)
+  // The stepped lower rail has a dark lip below its bright cap.
+  trimBands(f, x - 0.75, x + 0.75, [
+    [6.29, 6.36, -0.038, -0.19, -0.105, dark],
+    [6.36, 6.43, -0.015, -0.19, -0.06, frame],
+    [6.51, 6.56, 0, -0.19, -0.11, frame],
+  ])
+  // Finish the pink belt against the sloping rim, not the square opening.
+  box(x - width, 6.36, -0.012, x - 0.88, 6.54, 0.039, rose)
+  box(x + 0.88, 6.36, -0.012, x + width, 6.54, 0.039, rose)
 }
 
 function crown(f) {
   const { length: r, box, face } = f
-  panel(f, 0, 7.65, r, 8.04, 0, rose)
-  box(0, 7.65, -0.04, r, 7.72, 0.052, red)
+  corniceBands(f, 0, r, 7.65, [
+    [7.71, -0.04, 0.052, red],
+    [7.95, -0.04, 0, rose],
+    [8.04, -0.04, 0.095, mortar],
+  ])
   panel(f, 0, 8.04, r, 9.5, 0, dark)
   panel(f, 0, 8.94, r, 9.5, -0.185, reveal)
   for (let j = 0; j < 8; j++) {
@@ -81,6 +107,8 @@ export function draw(batch, { ring, fit }) {
   for (let i = 0; i < indices.length; i += 3) {
     front.face(indices.slice(i, i + 3).map(k => [plan[k][0], roof, plan[k][1]]), 0x858077, 5)
   }
+  const angles = plan.slice(0, 4).map(([x, z], i) => Math.atan2(plan[i + 1][1] - z, plan[i + 1][0] - x))
+  const bends = angles.map((a, i) => i ? Math.tan((a - angles[i - 1]) / 2) : 0)
   for (const [i, p] of ring.entries()) {
     const f = rowFrame(batch, p, ring[(i + 1) % ring.length], -0.68)
     if (i >= 4) {
@@ -104,7 +132,7 @@ export function draw(batch, { ring, fit }) {
         const lo = Math.max(left, start), hi = Math.min(right, end)
         if (hi <= lo) continue
         const axes = fit.sash.filter(x => x >= lo && x <= hi).map(local)
-        ribbon(f, local(lo), local(hi), sill, axes, lo === left, hi === right)
+        ribbon(f, local(lo), local(hi), sill, axes, lo === left, hi === right, [bends[i], bends[i + 1]])
       }
     }
   }
