@@ -22,6 +22,7 @@ export function mesh(batch, material) {
   geometry.userData.buildings = batch.buildings
   if (batch.upperStart != null) geometry.userData.upperStart = batch.upperStart
   if (batch.studies) geometry.userData.studies = batch.studies
+  if (batch.overhangs) geometry.userData.overhangs = batch.overhangs
   geometry.setIndex(new THREE.BufferAttribute(batch.index, 1))
   return new THREE.Mesh(geometry, material)
 }

@@ -25,7 +25,7 @@ function indexCars(cars, furniture = []) {
     insert(buckets, car.x - carReach, car.x + carReach, car.z - carReach, car.z + carReach, car)
   return buckets
 }
-export function indexSurface(position, index, upperStart = Infinity) {
+export function indexSurface(position, index, upperStart = Infinity, overhangs) {
   const buckets = new Map()
   for (let k = 0; k < index.length; k += 3) {
     const a = index[k] * 3,
@@ -68,9 +68,10 @@ export function indexSurface(position, index, upperStart = Infinity) {
       const f = (dx * s - dz * r) / det,
         g = (dz * u - dx * v) / det
       if (f >= -1e-6 && g >= -1e-6 && f + g <= 1.000001) {
-        // Only the tagged overhead vertices at Park Avenue have a second
-        // floor. Keep flight and the solid ramp approach on the upper level.
+        // Keep flight and the solid ramp approach on the upper level at Park Avenue.
         if (index[k] >= upperStart && previous < 2) continue
+        // Walk beneath explicitly marked marquees from street level only.
+        if (overhangs && previous < 0 && overhangs.some(([lo, hi]) => index[k] >= lo && index[k] < hi)) continue
         highest = Math.max(highest, h + (hb - h) * f + (hc - h) * g)
       }
     }
@@ -90,7 +91,7 @@ export function citySurface(view) {
       record = {
         version: pos.version,
         indices,
-        query: indexSurface(pos.array, indices, geometry.userData?.upperStart),
+        query: indexSurface(pos.array, indices, geometry.userData?.upperStart, geometry.userData?.overhangs),
       }
       cache.set(geometry, record)
     }

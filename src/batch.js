@@ -31,6 +31,14 @@ export class Batch {
     for (const v of tint) this.colors.push(v)
     for (const v of index) this.indices.push(start + v)
   }
+  // Only for suspended work with clear pavement underneath. Vertex ranges
+  // survive worker partitioning, which moves the triangles but not vertices.
+  overhang(draw) {
+    const start = this.pos.length / 3
+    draw()
+    this.overhangs ??= []
+    this.overhangs.push([start, this.pos.length / 3])
+  }
   pack() {
     return {
       position: new Float32Array(this.pos),
@@ -38,6 +46,7 @@ export class Batch {
       tint: new Uint8Array(this.colors),
       index: new Uint32Array(this.indices),
       buildings: new Float32Array(this.buildings),
+      ...(this.overhangs && { overhangs: this.overhangs }),
       ...(this.studies && { studies: this.studies }),
       ...(this.walkIndex && { walkIndex: new Uint32Array(this.walkIndex) }),
       ...(this.trees && { trees: this.trees }),
