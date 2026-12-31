@@ -386,6 +386,7 @@
       <a href="https://openmaptiles.org/" target="_blank">© OpenMapTiles</a> Data from
       <a href="https://openstreetmap.org/copyright" target="_blank">© OpenStreetMap contributors</a>
     </div>
+    <div id="frame-readout" hidden></div>
     <div id="message" role="status">Loading New York…</div>
     <dialog class="panel" id="boroughs" aria-labelledby="areas-heading">
       <form method="dialog">
@@ -416,6 +417,11 @@
         <button aria-label="Close"><i data-icon="close"></i></button>
       </form>
       <h2>Getting around</h2>
+      <p>
+        <label><input id="show-frames" type="checkbox" /> Show frame stats (P)</label><br />
+        Last interactive sample: render size, frame rate during motion, triangles and draw calls.
+        Includes reflections, not stills. Times are between frames, not GPU timings.
+      </p>
       <div class="phone-only">
         <p>Drag to look around. Pinch to zoom. Use Explore to pick a view, or search for an address.</p>
         <p>

@@ -374,6 +374,7 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
       optics()
     },
     gl: renderer.getContext(),
+    renderInfo: renderer.info.render,
     camera,
     scene,
     cityMaterial: material,

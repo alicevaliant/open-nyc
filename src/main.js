@@ -6,6 +6,7 @@ import { flyby } from './flyby.js'
 import { motionKeys, motion } from './keyboard.js'
 import { remember, remembered } from './grades.js'
 import { filename, print } from './picture.js'
+import { frameReadout } from './frame-readout.js'
 import { frameLoop } from './budget.js'
 import { atlas } from './atlas.js'
 import { Vector3 } from 'three'
@@ -44,6 +45,7 @@ let requested = false,
   last = 0,
   retry = false
 const schedule = frameLoop(canvas, frame, () => view.gl)
+const readout = frameReadout($('#frame-readout'), $('#show-frames'), invalidate)
 function invalidate() {
   requested = true
   schedule()
@@ -783,6 +785,7 @@ addEventListener('keydown', (e) => {
   } else if (k === 't') {
     if (!e.repeat) $('#subway').click()
   } else if (k === 'b' && !e.repeat) openAtlas()
+  else if (k === 'p' && !e.repeat) readout.toggle()
   else if (k === 'r') $('#reset').click()
   else if (k === '+' || k === '=') rise(50)
   else if (k === '-') rise(-50)
@@ -840,6 +843,7 @@ function frame(t, spent) {
   }
   const moving = !!gliding || keys.size > 0 || wheel.active
   const status = view.draw(p, t, restoring || dropTarget || travel?.to, mode, moving || !!travel, spent)
+  const record = readout.begin(view.renderInfo, !!status.finish)
   if (gliding) showTarget(targetPoint)
   if (dropTarget) tryLanding(status.pending)
   // Missing optional photo textures don't keep scripts from walking the loaded map.
@@ -880,6 +884,7 @@ function frame(t, spent) {
   if (travel || moving) invalidate()
   // Arm the idle timer only once the city is on screen (both passes after rain).
   function drawn() {
+    record?.(performance.now(), view.renderInfo, canvas)
     hand.drawn(status)
     if (status.develop && !moving && hand.api.ready() && !requested) {
       settling = setTimeout(() => {
