@@ -26,9 +26,12 @@ function strip(f, a, b, z, d, color) {
 // x right along West 45th; z projects toward the street. Turn through the alley corner.
 const corner = (angle, offset = 0) => [tangent - (radius + offset) * Math.sin(angle),
   (radius + offset) * Math.cos(angle) - radius]
-function drum(f, y, h, offset, color, from = 0, to = Math.PI / 2) {
+function drum(f, y, h, offset, color) {
   for (let i = 0; i < 18; i++) {
-    const a = from + (to - from) * i / 18, b = from + (to - from) * (i + 1) / 18
+    // Five 5° facets span the diagonal entrance. The jambs overlap the
+    // resulting chord (−1.03 to +0.92 m at the face of the brick).
+    if (h <= 2.45 && i >= 6 && i < 11) continue
+    const a = i * Math.PI / 36, b = (i + 1) * Math.PI / 36
     const [x, z] = corner(a, offset), [u, v] = corner(b, offset)
     f.face([[x, y, z], [u, y, v], [u, h, v], [x, h, z]], color, 0, 1 - i * 0.009)
     if (offset > 0) {
@@ -73,7 +76,8 @@ function shell(f, ring, fit) {
   for (const x of fit.arches) outline.push([x - opening, -0.65], ...arc(x, spring, opening, 1.79), [x + opening, -0.65])
   outline.push([f.length, -0.65], [f.length, front], [tangent, front])
   fill(f, outline, 0, brick)
-  drum(f, -0.65, front, 0, brick)
+  drum(f, -0.65, 2.45, 0, brick)
+  drum(f, 2.45, front, 0, brick)
   drum(f, front, fit.cornice, -0.02, shade)
   for (const [y, h, out, color] of [[0, 1.25, 0.07, shade], [1.25, 1.43, 0.14, pale], [1.43, 2.05, 0.08, stone],
     [2.05, 2.19, 0.14, pale], [10.33, 10.86, 0.055, stone], [10.86, 11.07, 0.16, pale], [11.07, 11.2, 0.26, edge],
@@ -140,8 +144,12 @@ function portal(f, cx) {
     const x = cx + s * 0.68
     box(x - 0.665, 0.3, -0.64, x + 0.665, 3.1, -0.58, stone)
     for (const [lo, hi] of [[0.5, 1.29], [1.48, 2.44], [2.61, 2.96]]) {
-      panel(f, x - 0.54, lo, x + 0.54, hi, -0.55, shade)
-      panel(f, x - 0.48, lo + 0.05, x + 0.48, hi - 0.05, -0.52, pale)
+      const border = (r, inset) => [[x - r, lo + inset], [x + r, lo + inset],
+        [x + r, hi - inset], [x - r, hi - inset], [x - r, lo + inset]]
+      const rim = border(0.5, 0.04)
+      strip(f, border(0.55, 0), rim, -0.58, -0.5, shade)
+      strip(f, rim, border(0.45, 0.09), -0.5, -0.565, edge)
+      panel(f, x - 0.45, lo + 0.09, x + 0.45, hi - 0.09, -0.565, pale)
     }
     box(cx + s * 0.1 - 0.03, 1.29, -0.59, cx + s * 0.1 + 0.03, 1.83, -0.46, iron)
   }
@@ -172,7 +180,7 @@ function facade(f) {
     panel(f, x - 0.53, 1.52, x + 0.53, 3.74, 0.35, glass, 9.375)
     for (const s of [-1, 1]) {
       box(x + 0.88 * s - 0.12, 1.28, 0, x + 0.88 * s + 0.12, 4.02, 0.38, pale)
-      panel(f, x + 0.56 * s - 0.025, 1.43, x + 0.56 * s + 0.025, 3.83, 0.36, lamp, 9.25)
+      panel(f, x + 0.56 * s - 0.025, 1.43, x + 0.56 * s + 0.025, 3.83, 0.36, lamp, 9)
     }
     box(x - 1.12, 3.97, 0, x + 1.12, 4.11, 0.46, edge)
     fill(f, arc(x, 4.1, 1.05, 0.49), 0.24, shade)
@@ -195,14 +203,38 @@ function facade(f) {
 }
 
 function marquee({ box, face }, h) {
+  // Dark cap and pale fascia above a stepped, returning lower lip.
   box(9.25, h - 0.32, -0.1, 22.76, h, 3.82, iron)
-  box(9.21, h - 0.26, 0.08, 22.8, h - 0.04, 3.87, stone)
+  box(9.21, h - 0.24, 0.08, 22.8, h - 0.07, 3.87, stone)
+  box(9.19, h - 0.29, 0.05, 22.82, h - 0.23, 3.865, gold)
+  box(9.23, h - 0.37, 3.72, 22.78, h - 0.28, 3.84, iron)
+  // Warm lower edge seen obliquely on the short return as well as the front.
+  box(9.235, h - 0.39, 3.74, 22.775, h - 0.365, 3.835, lamp, 9)
+  for (const x of [9.23, 22.66]) {
+    box(x, h - 0.37, 0.06, x + 0.12, h - 0.285, 3.72, iron)
+    box(x + 0.005, h - 0.39, 0.08, x + 0.115, h - 0.365, 3.74, lamp, 9)
+  }
+  // Fold the warm soffit up between the existing rows of lamps. Keep the
+  // measured top unbroken and let the lenses show from the side as well.
   for (let i = 0; i < 9; i++) {
     const x = 9.66 + i * 1.58
-    box(x - 0.07, h - 0.4, 0, x + 0.07, h - 0.3, 3.8, gold)
+    if (i < 8) {
+      const fold = (a, b, lo, hi, light) => face([[a, lo, 0], [b, hi, 0],
+        [b, hi, 3.74], [a, lo, 3.74]], gold, 0, light)
+      fold(x + 0.06, x + 0.26, h - 0.39, h - 0.335, 0.93)
+      fold(x + 0.26, x + 1.32, h - 0.335, h - 0.335, 0.77)
+      fold(x + 1.32, x + 1.52, h - 0.335, h - 0.39, 0.86)
+    }
+    box(x - 0.09, h - 0.4, -0.02, x + 0.09, h - 0.3, 3.8, gold)
     for (let j = 0; j < 6; j++) {
-      const z = 0.25 + j * 0.61
-      face([[x - 0.064, h - 0.41, z], [x + 0.064, h - 0.41, z], [x + 0.064, h - 0.41, z + 0.18], [x - 0.064, h - 0.41, z + 0.18]], lamp, 9.25)
+      const z = 0.34 + j * 0.61
+      const rim = (w, y) => [[x - w, y, z - w], [x + w, y, z - w], [x + w, y, z + w], [x - w, y, z + w]]
+      const base = rim(0.083, h - 0.399), lens = rim(0.055, h - 0.468)
+      face(lens, lamp, 9)
+      for (let k = 0; k < 4; k++) {
+        const next = (k + 1) % 4
+        face([base[k], base[next], lens[next], lens[k]], lamp, 9)
+      }
     }
   }
   for (const x of [9.38, 13.7, 18.02, 22.6]) {
@@ -219,17 +251,32 @@ function entrance(batch, ring) {
   const angle = 0.73, [x, z] = corner(angle)
   const f = rowFrame(batch, point(x, z), point(x + Math.cos(angle), z + Math.sin(angle)), -0.68)
   const { box, face } = f
-  box(-1.1, 0, -0.21, 1.1, 4.21, 0.17, iron)
+  // The outer stone jambs cover the cut ends of the curved base. Set the
+  // leaves behind the chord instead of putting glass out in front of them.
+  box(-1.03, 0, -0.59, 1.03, 2.52, -0.54, iron)
+  box(-1.06, -0.43, -0.57, 1.06, 0.085, 0.22, shade)
+  box(-1.06, 2.39, -0.56, 1.06, 2.52, 0.15, iron)
+  box(-1.1, 2.5, -0.18, 1.1, 4.21, 0.17, iron)
   for (const s of [-1, 1]) {
-    const a = s * 0.51
-    box(a - 0.48, 0.09, 0.11, a + 0.48, 2.4, 0.25, shade)
-    panel(f, a - 0.42, 0.26, a + 0.42, 2.24, 0.27, glass, 9.375)
-    box(s * 0.15 - 0.034, 0.93, 0.22, s * 0.15 + 0.034, 1.56, 0.33, gold)
-    box(s * 1.23 - 0.13, 0, -0.27, s * 1.23 + 0.13, 4.58, 0.26, pale)
-    box(s * 1.6 - 0.09, 3.51, -0.36, s * 1.6 + 0.09, 4.02, 0.08, iron)
-    box(s * 1.6 - 0.12, 3.63, 0.07, s * 1.6 + 0.12, 3.93, 0.22, lamp, 9.25)
+    const a = s * 0.45
+    box(a - 0.435, 0.085, -0.55, a + 0.435, 2.39, -0.49, iron)
+    panel(f, a - 0.36, 0.26, a + 0.36, 2.24, -0.48, glass, 9.375)
+    box(s * 0.12 - 0.034, 0.93, -0.5, s * 0.12 + 0.034, 1.56, -0.38, gold)
+    box(s * 0.99 - 0.09, 0, -0.56, s * 0.99 + 0.09, 2.46, 0.14, shade)
+    box(s * 1.215 - 0.155, 0, -0.29, s * 1.215 + 0.155, 4.58, 0.26, pale)
+    box(s * 1.21 - 0.2, 4.01, -0.24, s * 1.21 + 0.2, 4.2, 0.35, edge)
+    // Narrow warm areas beside the entrance, distinct from the high lamps.
+    box(s * 1.21 - 0.105, 1.03, 0.24, s * 1.21 + 0.105, 2.44, 0.31, iron)
+    panel(f, s * 1.21 - 0.075, 1.08, s * 1.21 + 0.075, 2.39, 0.32, lamp, 9)
+    const light = s * 1.6
+    box(light - 0.09, 3.51, -0.36, light + 0.09, 4.02, 0.08, iron)
+    box(light - 0.12, 3.63, 0.07, light + 0.12, 3.93, 0.31, lamp, 9)
+    for (const y of [3.57, 3.92]) box(light - 0.15, y, 0.03, light + 0.15, y + 0.07, 0.35, iron)
+    for (const x of [light - 0.12, light + 0.12]) box(x - 0.017, 3.62, 0.29, x + 0.017, 3.94, 0.33, iron)
     const dx = s * 1.4
-    face([[dx, 4.95, 0.32], [dx, 5.16, 0.32], [s * 0.35, 5.72, 0.32], [s * 0.28, 5.51, 0.32]], pale)
+    const rake = [[dx, 4.95], [dx, 5.16], [s * 0.35, 5.72], [s * 0.28, 5.51], [dx, 4.95]]
+    strip(f, rake, rake, -0.26, 0.32, shade)
+    face(rake.slice(0, 4).map(p => [...p, 0.32]), pale)
     box(s * 0.86 - 0.13, 11.81, -0.18, s * 0.86 + 0.13, 14.94, 0.26, pale)
   }
   for (const [y, h, o] of [[4.17, 4.44, 0.39], [4.44, 4.88, 0.26], [4.88, 5.04, 0.39]]) box(-1.47, y, -0.38, 1.47, h, o, pale)
@@ -240,11 +287,17 @@ function entrance(batch, ring) {
   box(-0.04, 12.7, 0.26, 0.04, 13.97, 0.31, iron)
   box(-0.42, 13.3, 0.26, 0.42, 13.38, 0.31, iron)
   for (const h of [11.92, 14.81]) box(-1.12, h, -0.2, 1.12, h + 0.18, 0.38, pale)
+  // A fabric barrel with a closed front and side hems, open underneath.
   const awning = arc(0, 2.66, 1.19, 0.88)
-  strip(f, awning, awning, 0.06, 3.25, blue)
+  strip(f, awning, awning, 0.12, 3.25, blue)
+  strip(f, awning, arc(0, 2.66, 1.14, 0.83), 3.25, 3.27, 0x182843)
   fill(f, awning, 3.25, blue)
-  box(-1.2, 2.55, -0.17, 1.2, 2.68, 3.26, blue)
-  box(-1.21, 2.54, 0.06, 1.21, 2.58, 3.28, gold)
+  box(-1.2, 2.55, 3.18, 1.2, 2.68, 3.26, blue)
+  box(-1.21, 2.54, 3.16, 1.21, 2.58, 3.28, gold)
+  for (const x of [-1.16, 1.16]) {
+    box(x - 0.045, 2.55, 0.21, x + 0.045, 2.67, 3.21, blue)
+    box(x - 0.05, 2.54, 0.2, x + 0.05, 2.575, 3.16, gold)
+  }
 }
 
 export function draw(batch, {ring, fit}) {

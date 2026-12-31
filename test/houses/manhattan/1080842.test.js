@@ -38,3 +38,34 @@ test('street triplets, projecting keystones, arch soffits and corner entry sit i
   const diagonal = probe([33, 5.55, 2.66], [-Math.SQRT1_2, 0, -Math.SQRT1_2])
   assert.ok(diagonal.x > 29.6 && diagonal.x < 29.8)
 })
+
+test('rounded hood follows the diagonal, with a low skirt and clear approach below', () => {
+  const c = Math.SQRT1_2
+  // Diagonal section two metres beyond the 3.74 m corner radius.
+  const section = u => probe([26.6 + (5.74 + u) * c, 6, -3.74 + (5.74 - u) * c], [0, -1, 0])
+  near(section(0).y, 4.09)
+  for (const side of [-1, 1]) {
+    near(section(0.66 * side).y, 3.97)
+    near(section(1.17 * side).y, 3.62)
+    assert.equal(section(1.45 * side), undefined)
+  }
+  const approach = y => probe([33, y, 2.66], [-c, 0, -c])
+  near(approach(3).x, 26.6 + (3.74 + 3.12) * c)
+  near(approach(2.5).x, 26.6 + (3.74 + 0.32) * c)
+})
+
+test('separate warm lenses below both flat runs and recessed glazing between the alley jambs', () => {
+  const alley = meshProbe(rotatedPoints(position, spec.ring.slice(3)), index, detail)
+  for (const [cast, x, z, height] of [[probe, 8.43, 3.94, 3.4], [alley, 4.19, 2.38, 3.57]]) {
+    const lamp = cast([x, 1, z], [0, 1, 0])
+    assert.equal(lamp.kind, 9)
+    near(lamp.y, height)
+    const soffit = cast([x + 0.2, 1, z], [0, 1, 0])
+    assert.equal(soffit.kind, 0)
+    near(soffit.y, height + 0.09)
+  }
+  const bay = x => alley([x, 1.28, 2], [0, 0, -1])
+  near(bay(4.55).z, 0.56)
+  near(bay(5.07).z, 0.28)
+  assert.equal(bay(5.07).kind, 9.375)
+})

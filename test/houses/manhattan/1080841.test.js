@@ -31,16 +31,42 @@ test('three deep arches below the frieze; flanking cases and suspended canopy', 
   near(front(15.58, 13.4).depth, -0.44)
 })
 
+const u = Math.sin(0.73), v = Math.cos(0.73)
+const point = (x, h, out) => [2.55 + x * v - (4.5 + out) * u, h, 4.5 - x * u - (4.5 + out) * v]
+
 test('the alley corner turns into a second entrance below an oval light', () => {
-  const u = Math.sin(0.73), v = Math.cos(0.73)
   function corner(y) {
-    const hit = probe([2.55 - 9 * u, y, 4.5 - 9 * v], [u, 0, v])
+    const hit = probe(point(0, y, 4.5), [u, 0, v])
     return { ...hit, projection: (4.5 - hit.depth) / v - 4.5 }
   }
   near(corner(8).projection, -0.004)
   near(corner(3).projection, 3.25)
   near(corner(13.34).projection, 0.31)
   near(corner(16.6).projection, 0.816)
+})
+
+test('the corner leaves sit behind the lit jambs, beneath a hollow fabric barrel', () => {
+  for (const s of [-1, 1]) {
+    const leaf = probe(point(s * 0.45, 1.6, 4), [u, 0, v])
+    assert.equal(leaf.kind, 9.375)
+    near(leaf.depth, point(s * 0.45, 1.6, -0.48)[2])
+    for (const [x, h] of [[1.21, 1.6], [1.6, 3.8]])
+      assert.equal(probe(point(s * x, h, 4), [u, 0, v]).kind, 9)
+    near(probe(point(s * 1.16, 1.6, 2), [0, 1, 0]).height, 2.54)
+  }
+  near(probe(point(0, 1.6, 2), [0, 1, 0]).height, 3.54)
+})
+
+test('marquee lamps drop below the folded soffit, clear of pedestrians and inside the fascia', () => {
+  const up = (x, z) => probe([x, 1.6, -z], [0, 1, 0])
+  const lens = up(9.66, 1.56)
+  assert.equal(lens.kind, 9)
+  near(lens.height, 4.005 - 0.468)
+  assert.ok(up(9.82, 1.56).height > lens.height)
+  near(up(10.45, 1.56).height, 4.005 - 0.335)
+  near(up(10.45, 3.79).height, 4.005 - 0.39)
+  assert.equal(up(9.29, 2.5).kind, 9)
+  assert.equal(up(10.45, 3.96), undefined)
 })
 
 test('street canopy clears the sidewalk; triangles remain finite and nondegenerate', () => {

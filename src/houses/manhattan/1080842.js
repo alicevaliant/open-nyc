@@ -93,7 +93,13 @@ function mansard(f, l, r, dormers) {
 
 function entrance(f, x, width) {
   const l = x - width / 2, r = x + width / 2
-  panel(f, l, -0.24, r, 3.6, 0.24, iron)
+  panel(f, l, -0.24, r, 3.5, 0.25, iron)
+  // Keep the door backing just proud of the plinth, inside the deep jambs.
+  for (const u of [l, r]) {
+    f.box(u - 0.085, 0, 0.08, u + 0.085, 3.46, 0.55, iron)
+    panel(f, u - 0.03, 0.13, u + 0.03, 3.41, 0.56, bronze)
+  }
+  f.box(l - 0.12, 3.41, 0.12, r + 0.12, 3.51, 0.61, frame)
   for (const side of [-1, 1]) {
     const a = x + side * width / 4, half = width * 0.22
     panel(f, a - half, 0.15, a + half, 2.72, 0.26, 0x493c38)
@@ -101,7 +107,7 @@ function entrance(f, x, width) {
     const knob = x + side * 0.135
     f.box(knob - 0.032, 0.91, 0.27, knob + 0.032, 1.42, 0.38, bronze)
   }
-  for (const u of [l, x, r]) f.box(u - 0.048, 0, 0.21, u + 0.048, 3.48, 0.32, frame)
+  f.box(x - 0.048, 0, 0.21, x + 0.048, 3.48, 0.32, frame)
   f.box(l, 2.72, 0.21, r, 2.84, 0.35, bronze)
   panel(f, l, 2.85, r, 3.38, 0.265, glass, 9.375)
 }
@@ -121,10 +127,47 @@ function arch(f, x) {
   entrance(f, x, 3.08)
 }
 
-function awning(f, l, r, height, depth) {
-  f.box(l, height - 0.31, 0.16, r, height, depth, iron)
-  for (const y of [height - 0.29, height - 0.04]) f.box(l, y, depth, r, y + 0.062, depth + 0.09, bronze)
-  for (let x = l + 0.36; x < r; x += 1.45) f.box(x - 0.04, height - 0.38, 0.4, x + 0.04, height - 0.3, depth, frame)
+// The flat street roof is fixed by the scan. The alley has a much deeper
+// dark fascia; the bright points are underneath, not on the display faces.
+function awning(f, l, r, height, depth, drop, enamel) {
+  const soffit = height - drop
+  f.box(l, soffit, 0, r, height, depth, enamel)
+  f.box(l - 0.06, height - 0.11, 0.08, r + 0.06, height - 0.02, depth + 0.09, iron)
+  f.box(l - 0.04, soffit - 0.04, 0.12, r + 0.04, soffit + 0.05, depth + 0.06, bronze)
+
+  // Set individual warm lenses just below the lip, between the cross ribs.
+  const bays = Math.round((r - l) / 1.45), pitch = (r - l - 0.24) / bays
+  for (let i = 0; i <= bays; i++) {
+    const x = l + 0.12 + i * pitch
+    f.box(x - 0.04, soffit - 0.14, 0.26, x + 0.04, soffit - 0.03, depth - 0.08, frame)
+    if (i === bays) continue
+    for (const t of [0.25, 0.75]) {
+      const u = x + t * pitch
+      f.box(u - 0.086, soffit - 0.13, depth - 0.38, u + 0.086, soffit - 0.035, depth - 0.22, 0xffcf83, 9)
+    }
+  }
+}
+
+// In the diagonal view the blue hood has a round end and a long straight
+// skirt. Carry the vault back to the portal, independent of both flat runs.
+function hood(f) {
+  const spring = 3.23, hem = 2.69, reach = 3.12
+  const blue = 0x315c99, shade = 0x243760
+  const archPoint = (i, z) => {
+    const a = i * Math.PI / 16
+    return [2.2 + 1.32 * Math.cos(a), spring + 0.86 * Math.sin(a), z]
+  }
+  for (let i = 0; i < 16; i++) {
+    const a = archPoint(i, reach), b = archPoint(i + 1, reach)
+    f.face([archPoint(i, 0), a, b, archPoint(i + 1, 0)], blue, 0, 0.72 + 0.36 * Math.sin((i + 0.5) * Math.PI / 16))
+    f.face([[2.2, spring, reach], a, b], blue)
+  }
+  for (const x of [0.88, 3.52]) {
+    f.face([[x, hem, 0], [x, hem, reach], [x, spring, reach], [x, spring, 0]], shade)
+    f.box(x - 0.025, hem - 0.04, 0, x + 0.025, hem + 0.04, reach, iron)
+  }
+  panel(f, 0.88, hem, 3.52, spring, reach, shade)
+  f.box(0.84, hem - 0.05, reach - 0.06, 3.56, hem + 0.035, reach + 0.045, iron)
 }
 
 // Borders and pediments remain visible around the otherwise covered fields.
@@ -159,7 +202,7 @@ function portal(f) {
     f.face([oval(i, 1), oval(i + 1, 1), oval(i + 1, 0.7), oval(i, 0.7)], stone)
     f.face([oval(i, 0.7), oval(i + 1, 0.7), [2.2, 5.55, 0.62]], recess)
   }
-  awning(f, 0.13, 4.27, 3.63, 3.12)
+  hood(f)
   group(f, [1.47, 2.93], true)
 }
 
@@ -209,9 +252,9 @@ export function draw(batch, spec) {
   fields(street, 2.1, 24.75, 7.34, [7.91, 14.55, 21.07])
   panel(street, 2.05, 0.67, 24.8, 7.33, 0.055, umber)
   for (const x of [8.83, 13.4, 17.97]) arch(street, x)
-  awning(street, 4.45, 19.94, 4.06, 4.24)
+  awning(street, 4.45, 19.94, 4.06, 4.24, 0.53, 0x374767)
   fields(alley, 3.7, 29.25, 4.72, [7.74, 16.55, 25])
   for (const x of [6.1, 10.25, 14.4, 18.55, 22.7, 26.85]) entrance(alley, x, 3.1)
-  awning(alley, 3.72, 29.22, 4.57, 2.68)
+  awning(alley, 3.72, 29.22, 4.57, 2.68, 0.87, 0x242337)
   portal(corner)
 }
