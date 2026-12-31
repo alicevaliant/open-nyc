@@ -1,4 +1,6 @@
 import { rowFrame } from '../../row-frame.js'
+import { bars } from '../../kit/bars.js'
+import { rectReveal, sashFrame } from '../../kit/sash.js'
 import { panel } from '../../kit/panel.js'
 
 // 5910 Amboy Road. x increases westward; +z runs out to the walk.
@@ -26,56 +28,75 @@ function front(f, l, low, r, high, holes, light = 1) {
   for (const opening of holes) casing(f, ...opening)
 }
 
+// The recorded sash edges follow the dark opening. Leave room around
+// those edges for the pale stiles and rails inside the wall recess.
+const stile = 0.04
+function sash(l, y, r, h) {
+  return [l - stile, y - stile, r + stile, h + stile, 'sash']
+}
+
 function casing(f, l, y, r, h, type) {
-  const { box, face } = f
+  const { box } = f
   const z = type === 'door' ? -0.23 : -0.11
-  const edge = [[l, y], [r, y], [r, h], [l, h]]
-  for (let i = 0; i < 4; i++) {
-    const a = edge[i], b = edge[(i + 1) % 4]
-    face([[...a, z], [...b, z], [...b, 0.035], [...a, 0.035]], shade)
-  }
-  const width = type === 'attic' ? 0.042 : 0.09
+  rectReveal(f, l, y, r, h, { from: z, to: 0.035, color: shade })
+  const width = type === 'attic' ? 0.042 : type === 'sash' ? 0.07 : 0.09
   for (const x of [l - width, r]) box(x, y, -0.014, x + width, h, 0.052, trim)
   box(l - width, h, -0.014, r + width, h + width, 0.071, trim)
   box(l - width, y - width, -0.014, r + width, y, 0.091, trim)
-  if (type === 'door') {
-    const x = (l + r) / 2
-    panel(f, l, y, r, h, z, 0xe3ded0, 0, 0.78)
-    panel(f, x - 0.28, y + 0.21, x + 0.28, h - 0.57, z + 0.01, 0x343939, 9.375)
-    box(x - 0.29, h - 1.30, z, x + 0.29, h - 1.245, z + 0.025, trim)
-    for (const s of [-1, 1]) {
-      const a = x + s * 0.73
-      panel(f, a - 0.093, y + 0.82, a + 0.093, h - 0.48, z + 0.012, 0x4d5859, 9.375)
-      for (let i = 1; i <= 2; i++) {
-        const b = y + 0.82 + (i * (h - y - 1.3)) / 3
-        panel(f, a - 0.093, b, a + 0.093, b + 0.018, z + 0.033, lip)
-      }
-      for (const b of [a, x + 0.18 * s]) {
-        const w = b === a ? 0.098 : 0.164
-        panel(f, b - w, h - 0.26, b + w, h - 0.082, z + 0.018, dark, 9.375)
-      }
-      const post = x + s * 0.495
-      box(post - 0.067, y, z, post + 0.067, h, -0.039, board)
-      box(post - 0.093, h - 0.43, z, post + 0.093, h - 0.365, -0.019, trim)
-    }
-    box(l, h - 0.39, z, r, h - 0.335, -0.068, trim)
+  if (type === 'door') return entry(f, l, y, r, h, z)
+  if (type === 'obscured') return panel(f, l, y, r, h, z, dark)
+  if (type === 'attic') {
+    panel(f, l, y, r, h, z, 0x74858a, 9.25)
+    bars(f, { x: l, count: 2, pitch: (r - l) / 3, first: 1 }, [[0.023, y, h, z, -0.045, board]])
     return
   }
-  if (type === 'obscured') {
-    panel(f, l, y, r, h, z, dark)
-    return
+
+  const mid = (y + h) / 2, quarter = (h - y - 2 * stile) / 4
+  panel(f, l, y, r, h, z, 0x414948, 9.375)
+  sashFrame(f, l, y, r, h, {
+    stiles: [stile, z, -0.055, board], rails: [stile, z, -0.055, board], at: [y, h - stile], inset: stile,
+  })
+  bars(f, { x: l + stile, count: 2, pitch: (r - l - 2 * stile) / 3, first: 1 }, [
+    [0.017, y + stile, h - stile, z, -0.083, board],
+  ])
+  for (const b of [mid - quarter, mid + quarter]) {
+    box(l + stile, b - 0.015, z, r - stile, b + 0.015, -0.078, board)
   }
-  const attic = type === 'attic'
-  panel(f, l, y, r, h, z, attic ? 0x829498 : 0x586361, attic ? 9.25 : 9.375)
-  for (let i = 1; i < 3; i++) {
-    const x = l + (i * (r - l)) / 3
-    panel(f, x - 0.013, y, x + 0.013, h, z + 0.019, board)
+  box(l + stile, mid - 0.028, z, r - stile, mid + 0.028, -0.032, trim)
+}
+
+function entry(f, l, y, r, h, z) {
+  const { box } = f
+  const x = (l + r) / 2
+  panel(f, l, y, r, h, z, 0xe3ded0, 0, 0.78)
+  panel(f, x - 0.28, y + 0.21, x + 0.28, 3.76, z + 0.01, 0x343939, 9.375)
+  sashFrame(f, x - 0.39, y, x + 0.39, 3.92, {
+    stiles: [0.11, z, -0.14, board], rails: [0.055, z, -0.125, trim], at: [3.07], inset: 0.11,
+  })
+  box(x - 0.28, y, z, x + 0.28, y + 0.21, -0.14, board)
+  box(x - 0.28, 3.76, z, x + 0.28, 3.92, -0.14, board)
+
+  for (const s of [-1, 1]) {
+    const post = x + s * 0.495
+    box(post - 0.067, y, z, post + 0.067, h, -0.039, board)
+    box(post - 0.093, 3.97, z, post + 0.093, 4.035, -0.019, trim)
+    // The sidelights end well above the foot of the door.
+    const a = x + s * 0.75
+    panel(f, a - 0.095, 2.79, a + 0.095, 3.88, -0.18, 0x465151, 9.375)
+    sashFrame(f, a - 0.15, y, a + 0.15, 3.935, {
+      stiles: [0.055, z, -0.10, board], rails: [0.055, z, -0.10, board], at: [y, 2.735, 3.88], inset: 0.055,
+    })
+    for (const b of [3.15, 3.51]) box(a - 0.095, b, -0.18, a + 0.095, b + 0.024, -0.145, lip)
   }
-  if (attic) return
-  for (let i = 1; i < 4; i++) {
-    const b = y + (i * (h - y)) / 4, w = i === 2 ? 0.026 : 0.012
-    panel(f, l, b - w, r, b + w, z + 0.032, trim)
+  box(l, 4.01, z, r, 4.065, -0.068, trim)
+  // A single broad divided light flanked by two squares above the sidelights.
+  for (const [a, w] of [[x - 0.75, 0.095], [x, 0.36], [x + 0.75, 0.095]]) {
+    panel(f, a - w, 4.14, a + w, 4.3, -0.18, dark, 9.375)
+    sashFrame(f, a - w - 0.045, 4.095, a + w + 0.045, 4.345, {
+      stiles: [0.045, z, -0.12, board], rails: [0.045, z, -0.12, board], at: [4.095, 4.3], inset: 0.045,
+    })
   }
+  box(x - 0.017, 4.14, -0.18, x + 0.017, 4.3, -0.125, trim)
 }
 
 function section(f, l, r, eave, ridge, back) {
@@ -129,7 +150,10 @@ function porch({ box, face }) {
     pier(0.167, 4.12, 4.18, trim)
   }
   for (let i = 0; i < 3; i++) box(5.32, 1.18, 2.27, 7.31, 1.64 - i * 0.14, 2.59 + i * 0.3, shade)
-  box(4.89, 4.18, 0.03, 12.86, 4.43, 2.24, lip)
+  // Only the beam over the posts and its side returns hang below the
+  // soffit. Extending the beam to the wall would blank the transom.
+  box(4.89, 4.18, 1.91, 12.86, 4.43, 2.24, lip)
+  for (const x of [4.89, 12.56]) box(x, 4.18, 0, x + 0.30, 4.43, 1.91, lip)
   for (const [l, r, y, z] of [[4.92, 12.85, 4.19, 2.27], [5, 12.75, 5.82, 0.14]]) {
     box(l, y, z - 0.12, r, y + 0.03, z + 0.02, trim)
     for (let x = l + 0.06; x < r - 0.06; x += 0.089) {
@@ -195,11 +219,11 @@ export function draw(batch, spec) {
   const f = rowFrame(batch, spec.ring[0], spec.ring[5], -0.68)
   const { face, box } = f
   box(0, -0.53, -4.91, 17.74, 1.46, 0, shade)
-  front(f, 0, 1.46, 5, 5.34, [[0.86, 2.73, 1.56, 3.99], [2.82, 2.74, 3.71, 4, 'obscured']])
+  front(f, 0, 1.46, 5, 5.34, [sash(0.86, 2.73, 1.56, 3.99), [2.82, 2.74, 3.71, 4, 'obscured']])
   front(f, 5, 1.46, 12.75, 5.21, [
-    [5.21, 1.78, 7.07, 4.4, 'door'], [8.63, 2.72, 9.45, 4.06], [10.93, 2.73, 11.75, 4.07],
+    [5.21, 1.78, 7.07, 4.4, 'door'], sash(8.63, 2.72, 9.45, 4.06), sash(10.93, 2.73, 11.75, 4.07),
   ], 0.84)
-  front(f, 12.75, 1.46, 17.74, 4.78, [[14.06, 2.52, 14.64, 3.58]])
+  front(f, 12.75, 1.46, 17.74, 4.78, [sash(14.06, 2.52, 14.64, 3.58)])
   panel(f, 5, 5.21, 12.75, 5.41, 0, board)
   front(f, 5, 5.41, 12.75, 6.39, [6.6, 8.87, 11.19].map((x) => [x - 0.39, 5.43, x + 0.39, 5.75, 'attic']))
   for (const x of [0, 4.86, 12.75, 17.6]) box(x, 1.45, -0.02, x + 0.14, 4.4, 0.046, trim)

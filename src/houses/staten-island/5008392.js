@@ -1,58 +1,71 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { rectReveal, sashFrame } from '../../kit/sash.js'
+import { dividedLight } from '../../kit/windows.js'
 
 // Gardiner-Tyler House. The street elevation is the narrow end, not the portico.
 const white = 0xf0ede3, joint = 0xbfc6bd, band = 0x234737, dark = 0x162c24
 const cloth = 0x13604b, slate = 0x616a66, stone = 0xa99e88
 
 function awning({ face }, l, r, h, drop) {
-  const point = (x, t) => [x, h - drop * t, 0.102 + 0.77 * t * (0.63 + 0.37 * t)]
+  // Shorter, more bowed lower canopies; the side cloth returns to the jamb.
+  const reach = h > 4 ? 0.6 : 0.52, bow = h > 4 ? 0.16 : 0.45
+  const point = (x, t) => [x, h - drop * t, 0.125 + reach * t * (1 - bow + bow * t)]
   for (let i = 0; i < 5; i++) {
     const a = i / 5, b = (i + 1) / 5
     face([point(l, a), point(r, a), point(r, b), point(l, b)], cloth, 0, 1 + 0.04 * i)
     for (const x of [l, r]) {
-      const edge = [point(x, a), point(x, b), [x, h - drop * b, 0.102]]
-      if (i) edge.push([x, h - drop * a, 0.102])
-      face(edge, 0x134a39)
+      face([point(x, a), point(x, b), [x, h - drop * b, 0.06], [x, h - drop * a, 0.06]], 0x134a39)
     }
   }
-  const n = Math.round((r - l) / 0.16)
+  const n = Math.round((r - l) / 0.16), hem = h - drop - 0.073
   for (let i = 0; i < n; i++) {
     const x = l + i * (r - l) / n, w = (r - l) / n
-    face([point(x, 1), point(x + w, 1), [x + 0.8 * w, h - drop - 0.073, 0.872],
-      [x + 0.2 * w, h - drop - 0.073, 0.872]], 0x124736)
+    face([point(x, 1), point(x + w, 1), [x + 0.8 * w, hem, 0.125 + reach],
+      [x + 0.2 * w, hem, 0.125 + reach]], 0x124736)
   }
 }
 
-function light(f, l, y, r, h, shade) {
-  const { box, face } = f, depth = shade === -1 ? -0.29 : -0.098
-  const corners = [[l, y], [r, y], [r, h], [l, h]]
-  for (let i = 0; i < 4; i++) {
-    const a = corners[i], b = corners[(i + 1) % 4]
-    face([[...a, depth], [...b, depth], [...b, 0.06], [...a, 0.06]], dark)
+function windowHead(f, l, r, h, shade) {
+  const y = h + 0.06, peak = [(l + r) / 2, y + 0.055, 0.125]
+  f.box(l, h, -0.01, r, y, 0.125, dark)
+  f.face([[l, y, 0.125], [r, y, 0.125], peak], dark)
+  for (const x of [l, r]) {
+    f.face([[x, y, 0.125], peak, [peak[0], peak[1], 0], [x, y, 0]], band)
   }
+  if (shade) awning(f, l + 0.01, r - 0.01, y, shade)
+}
+
+function light(f, l, y, r, h, shade, rail = (y + h) / 2, plain = false) {
+  const { box } = f, depth = shade === -1 ? -0.29 : -0.04
+  rectReveal(f, l, y, r, h, { from: depth, to: 0.06, color: dark })
   for (const x of [l - 0.076, r]) box(x, y, -0.01, x + 0.076, h, 0.06, band)
   box(l - 0.09, y - 0.07, -0.01, r + 0.09, y, 0.095, dark)
-  box(l - 0.08, h, -0.01, r + 0.08, h + 0.08, 0.079, dark)
   if (shade === -1) {
+    box(l - 0.08, h, -0.01, r + 0.08, h + 0.08, 0.079, dark)
     panel(f, l, y, r, h, depth, 0x293330)
     panel(f, l + 0.11, y + 0.07, r - 0.11, h - 0.24, depth + 0.02, 0xadaf9f)
     return
   }
-  panel(f, l, y, r, h, depth, 0x566869, 9.375)
-  const mid = (y + h) / 2
-  box(l, mid - 0.023, depth, r, mid + 0.023, -0.035, joint)
-  for (const a of [1 / 3, 2 / 3]) {
-    const x = l + a * (r - l)
-    panel(f, x - 0.009, y, x + 0.009, h, -0.08, joint)
+  windowHead(f, l - 0.076, r + 0.076, h, shade)
+  const rim = 0.05, a = l + rim, b = r - rim
+  sashFrame(f, l, y, r, h, {
+    stiles: [rim, depth, white], rails: [rim, depth, white], inset: rim,
+    at: [y, rail - rim / 2, h - rim],
+  })
+  for (const [bottom, top] of [[y + rim, rail - rim / 2], [rail + rim / 2, h - rim]]) {
+    rectReveal(f, a, bottom, b, top, { from: -0.098, to: depth, color: joint })
+    dividedLight(f, a, bottom, b, top, -0.098, 0x485758, {
+      trim: joint, edges: false, bars: plain ? [] : [
+        { columns: 3, half: 0.009, z: -0.08 }, { rows: 2, half: 0.01, z: -0.078 },
+      ],
+    })
   }
-  for (const t of [(mid + h) / 2, (mid + y) / 2]) panel(f, l, t - 0.01, r, t + 0.01, -0.078, joint)
-  if (shade) awning(f, l - 0.081, r + 0.081, h + 0.09, shade)
 }
 
 // Openings specified at centers along the wall. Clip each board to the reveal.
 function wall(f, height, openings) {
-  const holes = openings.map(([x, w, y, h, shade]) => [x - w / 2, y, x + w / 2, h, shade])
+  const holes = openings.map(([x, w, y, h, ...trim]) => [x - w / 2, y, x + w / 2, h, ...trim])
   const rows = new Set([height, ...holes.flatMap(([, y, , h]) => [y, h])])
   for (let y = 0.59; y < height; y += 0.128) rows.add(y)
   const levels = [...rows].sort((a, b) => a - b)
@@ -171,20 +184,23 @@ export function draw(batch, { ring: [a, b] }) {
   const side = (x, z, X, Z) => rowFrame(batch, at(x, z), at(X, Z), -0.68)
   const street = side(0.08, -0.11, 10.25, -0.11)
   const lights = []
-  for (const [x, w] of [[1.26, 0.95], [4.83, 0.68], [8.64, 1.07]]) {
-    lights.push([x - 0.08, w, 5.07, 6.23, 0.72], [x - 0.08, w, x < 2 ? 1.25 : 1.78, 3.55, x < 2 ? 1.08 : 0.9])
+  // Lower meeting rails read well below halfway; the narrow center light lacks the outer grid.
+  for (const [x, w, drop] of [[1.26, 0.95, 1.16], [4.83, 0.68, 0.97], [8.64, 1.07, 1.32]]) {
+    const center = x === 4.83
+    lights.push([x - 0.08, w, 5.07, 6.23, 0.94],
+      [x - 0.08, w, center ? 1.78 : 1.25, 3.55, drop, center ? 2.33 : 2.08, center])
   }
   wall(street, 6.94, lights)
   cornice(street, 7.05)
   const end = side(0.08, -4.44, 0.08, -0.11)
-  wall(end, 6.94, [[0.95, 0.83, 5.07, 6.29, 0.72], [2.79, 0.83, 5.07, 6.29, 0.72]])
+  wall(end, 6.94, [[0.95, 0.83, 5.07, 6.29, 0.94], [2.79, 0.83, 5.07, 6.29, 0.94]])
   cornice(end, 7.05)
   box(0.024, 0.53, -0.22, 0.139, 6.8, -0.055, band)
   const west = side(-0.85, -17.93, -0.85, -4.44)
   const entries = []
   for (const z of [-5.16, -7.04, -9.63, -12.13, -14.72]) {
-    entries.push([17.93 + z, 0.87, 4.96, 6.28, z > -6 ? 0.7 : 0])
-    entries.push(z === -9.63 ? [8.3, 1.26, 1.03, 3.94, -1] : [17.93 + z, 0.87, 1.2, 3.53, z > -6 ? 0.99 : 0])
+    entries.push([17.93 + z, 0.87, 4.96, 6.28, z > -6 ? 0.94 : 0])
+    entries.push(z === -9.63 ? [8.3, 1.26, 1.03, 3.94, -1] : [17.93 + z, 0.87, 1.2, 3.53, z > -6 ? 1.26 : 0])
   }
   wall(west, 7.59, entries)
   wall(side(-0.85, -4.44, 0.08, -4.44), 7.59, [])

@@ -1,16 +1,60 @@
 import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { curtainGrid } from '../../kit/curtain.js'
+import { rakeBands } from '../../kit/rake.js'
+import { rectReveal, sashFrame } from '../../kit/sash.js'
 
 const brick = 0x92604e, shadow = 0x563b35, stone = 0xd5cebd
 const cap = 0x443f41, slate = 0x424753, metal = 0x27282d, glass = 0x425566
 
-// Thin light joints read across the brickwork on the doorway and two folds.
-function courses(f, l, r, y, h, z, slope = 0) {
-  for (let a = y + 0.084; a < h; a += 0.084) {
-    const cut = slope * (a - y)
-    panel(f, l + cut, a, r - cut, a + 0.009, z, 0x9d7160)
+// Clip courses with their wall patches so no joint spans an opening.
+function masonry(f, l, r, y, h, color = brick) {
+  panel(f, l, y, r, h, 0, color)
+  for (let a = 0.084; a + 0.009 < Math.min(3.5, h); a += 0.084) {
+    if (a >= y) panel(f, l, a, r, a + 0.009, 0.008, 0x9d7160)
   }
+}
+
+const reveal = { to: -0.18, color: shadow, light: [1, 0.87, 0.6, 0.77] }
+
+function narrowLights(f) {
+  masonry(f, 0, 9.03, -0.72, 0.83)
+  masonry(f, 0, 9.03, 2.54, 3.42)
+  let start = 0
+  for (const x of [2.33, 4.57, 6.78]) {
+    const l = x - 0.29, r = x + 0.29
+    masonry(f, start, l, 0.83, 2.54)
+    rectReveal(f, l, 0.83, r, 2.54, reveal)
+    panel(f, l, 0.83, r, 2.54, reveal.to, 0x25282d, 9.375)
+    sashFrame(f, l, 0.83, r, 2.54, {
+      stiles: [0.05, -0.14, metal], rails: [0.06, -0.14, metal], at: [2.48], inset: 0.05,
+    })
+    f.box(l - 0.03, 0.79, -0.19, r + 0.03, 0.9, 0.1, cap)
+    start = r
+  }
+  masonry(f, start, 9.03, 0.83, 2.54)
+}
+
+function foldedLights(f) {
+  const l = 5.5, r = 8.88
+  masonry(f, 0, l, -0.72, 4.03)
+  masonry(f, r, f.length, -0.72, 4.03)
+  masonry(f, l, r, -0.72, -0.34)
+  masonry(f, l, r, 0.85, 1.3)
+  masonry(f, l, r, 3.56, 4.03)
+  // The return has a broad middle light, not equal thirds. Below the
+  // brick spandrel only the left mullion is clear; assume alignment.
+  for (const [bottom, levels, color] of [[1.3, [2.08, 2.81, 3.56], glass], [-0.34, [0.85], 0x303238]]) {
+    rectReveal(f, l, bottom, r, levels.at(-1), reveal)
+    curtainGrid(f, {
+      bays: [l, 6.2, 7.99, r], bottom, levels, z: reveal.to, glass: () => color,
+      mullion: { half: 0.04, back: -0.01, front: 0.09, color: metal },
+      rail: y => f.box(l, y - 0.065, -0.19, r, y, -0.075, metal),
+    })
+  }
+  f.box(l - 0.07, 1.23, -0.19, r + 0.08, 1.36, 0.15, cap)
+  f.box(l, 0.84, -0.19, r, 0.94, 0.11, cap)
 }
 
 function plinth(batch, ring, f) {
@@ -30,36 +74,28 @@ function plinth(batch, ring, f) {
     const wall = rowFrame(batch, ring[i], ring[(i + 1) % ring.length], -0.68)
     const { box, length: w } = wall
     if (i === 0) {
-      for (const [l, r] of [[0, 9.03], [13.49, w]]) {
-        panel(f, l, -0.72, r, 3.42, 0, brick)
-        courses(f, l, r, 0, 3.4, 0.008)
-      }
-      panel(f, 0, 3.4, w, 4.04, 0, brick)
+      narrowLights(f)
+      masonry(f, 13.49, w, -0.72, 3.42)
+      panel(f, 0, 3.42, w, 4.04, 0, brick)
+    } else if (i === 1) {
+      masonry(wall, 0, w, -0.72, 4.03, 0x805143)
+    } else if (i === 2) {
+      foldedLights(wall)
     } else {
-      panel(wall, 0, -0.72, w, 4.03, 0, i === 1 ? 0x805143 : brick)
-      if (i < 3) courses(wall, 0, w, 0, 3.5, 0.01)
+      panel(wall, 0, -0.72, w, 4.03, 0, brick)
     }
     const h = i === 0 ? 3.91 : 4.06
     box(-0.026, h - 0.46, -0.04, w + 0.026, h, 0.074, stone)
     box(-0.02, h - 0.5, -0.02, w + 0.02, h - 0.46, 0.058, shadow)
-    if (i === 2) {
-      box(5.15, 1.08, 0, 8.77, 3.56, 0.047, shadow)
-      for (let j = 0; j < 3; j++) {
-        const x = 5.23 + j * 1.16
-        panel(wall, x, 1.19, x + 1.08, 3.5, 0.054, glass, 9.375)
-      }
-      for (const y of [1.15, 2.11, 2.78, 3.49]) box(5.16, y, 0.04, 8.75, y + 0.064, 0.098, metal)
-      box(5.08, 1.01, -0.03, 8.85, 1.14, 0.15, cap)
-      panel(wall, 5.25, -0.34, 8.68, 0.63, 0.045, 0x303238)
-      box(5.14, 0.62, 0, 8.77, 0.72, 0.11, cap)
-    }
   }
 }
 
 // Two gabled spans meet beneath the lantern. Each long plane rises
 // slightly at the crossing, independent of the steeper slope across it.
-function span({ face }, point, length, width, eave, peak, visible) {
-  for (const end of [0, length]) {
+function span(f, point, length, width, eave, peak, visible) {
+  const { face } = f
+  if (visible) glazedGable(f, width, eave, peak)
+  for (const end of visible ? [length] : [0, length]) {
     const p = (x, h) => point(x, h, end)
     face([p(-width, 4), p(width, 4), p(width, eave), p(-width, eave)], brick)
     face([p(-width, eave), p(width, eave), p(0, peak)], brick)
@@ -105,13 +141,35 @@ function lantern({ face }) {
   }
 }
 
+// The front glass follows the roof under a deep dark rake. Return both
+// jambs to the glazing; only the middle light has the upper cross bar.
+function glazedGable(f, width, eave, peak) {
+  const { face, box } = f
+  const center = 11.06, half = 2.32, slope = (peak - eave) / width
+  const roof = x => peak - Math.abs(x - center) * slope
+  const z = reveal.to
+  for (const sign of [-1, 1]) {
+    const end = center + sign * width, jamb = center + sign * half
+    const head = roof(jamb)
+    face([[end, 4, 0], [jamb, 4, 0], [jamb, head, 0], [end, eave, 0]], brick)
+    for (let y = 4.124; y + 0.009 < head; y += 0.084) {
+      const edge = end - sign * Math.max(0, y + 0.009 - eave) / slope
+      panel(f, edge, y, jamb, y + 0.009, 0.009, 0x9d7160)
+    }
+    face([[jamb, 4.04, 0], [jamb, head, 0], [jamb, head, z], [jamb, 4.04, z]], shadow)
+    rakeBands(f, [jamb, head], [center, peak], [[-0.71, 0, 0, slate]])
+    face([[jamb, head - 0.71, 0], [center, peak - 0.71, 0],
+      [center, peak - 0.71, z], [jamb, head - 0.71, z]], cap)
+    face([[jamb, 4.04, z], [center, 4.04, z], [center, peak - 0.71, z], [jamb, head - 0.71, z]], 0x607793, 9.375)
+  }
+  box(8.74, 3.91, -0.19, 13.38, 4.06, 0.035, metal)
+  for (const x of [8.78, 10.31, 11.83, 13.34]) box(x - 0.04, 4.05, -0.19, x + 0.04, roof(x) - 0.68, -0.078, metal)
+  box(8.74, 5.06, -0.19, 13.38, 5.18, -0.045, metal)
+  box(10.31, 6.87, -0.19, 11.83, 6.96, -0.058, metal)
+}
+
 function entry(f) {
   const { box, face } = f
-  for (const x of [2.33, 4.57, 6.78]) {
-    box(x - 0.29, 0.83, -0.01, x + 0.29, 2.54, 0.048, shadow)
-    panel(f, x - 0.23, 0.9, x + 0.23, 2.48, 0.058, 0x25282d, 9.375)
-    box(x - 0.32, 0.79, -0.01, x + 0.32, 0.9, 0.1, cap)
-  }
   const left = 9.03, right = 13.49
   for (const x of [left, right]) {
     face([[x, -0.38, 0], [x, 3.44, 0], [x, 3.44, -0.34], [x, -0.38, -0.34]], shadow)
@@ -119,36 +177,30 @@ function entry(f) {
   box(left, 3.36, -0.39, right, 3.45, 0.05, metal)
   box(left - 0.05, -0.61, -0.39, right + 0.05, 0.06, 0.22, 0x766a62)
   panel(f, left, 0.05, right, 3.4, -0.34, metal)
+  // Four leaves between narrow glazed side strips. The outer door seams
+  // continue up through the transom; the middle pair share one light.
+  const posts = [9.46, 10.38, 11.3, 12.22, 13.14]
+  for (const [l, r] of [[left, posts[0]], [posts[4], right]]) {
+    panel(f, l + 0.04, 0.12, r - 0.04, 2.33, -0.31, glass, 9.375)
+  }
   for (let j = 0; j < 4; j++) {
-    const x = left + 0.07 + j * 1.095
-    panel(f, x, 0.24, x + 1.014, 2.28, -0.31, 0x343d47, 9.375)
-    box(x, 0.85, -0.33, x + 1.014, 0.92, -0.27, metal)
-    const latch = x + (j % 2 ? 0.07 : 0.94)
-    box(latch - 0.022, 0.98, -0.32, latch + 0.022, 1.22, -0.2, stone)
+    const l = posts[j], r = posts[j + 1]
+    panel(f, l, 0.24, r, 2.33, -0.31, 0x343d47, 9.375)
+    sashFrame(f, l, 0.08, r, 2.33, {
+      stiles: [0.07, -0.33, -0.24, metal], rails: [0.055, -0.32, -0.255, metal], at: [0.85, 2.275], inset: 0.07,
+    })
+    const latch = j < 2 ? r - 0.05 : l + 0.05
+    box(latch - 0.027, 0.98, -0.25, latch + 0.027, 1.22, -0.17, stone)
   }
-  for (let i = 0; i < 3; i++) {
-    const x = left + 0.044 + 1.468 * i
-    panel(f, x, 2.38, x + 1.396, 3.31, -0.296, glass, 9.375)
-  }
+  curtainGrid(f, {
+    bays: [left, posts[1], posts[3], right], bottom: 2.38, levels: [3.31], z: -0.296, glass: () => glass,
+    mullion: { half: 0.034, back: -0.02, front: 0.065, color: metal },
+  })
   for (const x of [8.32, 13.73]) {
     box(x - 0.12, 0.83, 0, x + 0.12, 1.14, 0.086, metal)
     box(x - 0.072, 0.9, 0.08, x + 0.072, 1.06, 0.126, 0xffd79a, 9)
   }
   box(14.08, 0.77, 0, 14.75, 1.18, 0.04, 0x84796b)
-  // The middle pane alone has an extra horizontal division.
-  const top = x => 9.12 - Math.abs(x - 11.06) * 0.56
-  const pane = (l, r, base, lift, z, color, kind = 0) => {
-    face([[l, base, z], [r, base, z], [r, top(r) + lift, z], [l, top(l) + lift, z]], color, kind)
-  }
-  courses(f, 3.82, 18.3, 4.04, 5.46, 0.009)
-  courses(f, 3.82, 18.3, 5.46, 9.64, 0.009, 1.7)
-  for (const [l, r] of [[8.74, 11.06], [11.06, 13.38]]) {
-    pane(l, r, 3.91, 0.46, 0.029, metal)
-    pane(l, r, 3.98, 0, 0.054, 0x607793, 9.375)
-  }
-  for (const x of [8.74, 10.31, 11.83, 13.38]) box(x - 0.04, 3.91, 0.02, x + 0.04, top(x), 0.12, metal)
-  box(8.74, 5.06, 0.03, 13.38, 5.18, 0.13, metal)
-  box(10.31, 6.87, 0.04, 11.83, 6.96, 0.109, metal)
   box(11.005, 9.68, -0.17, 11.115, 11.14, 0.01, metal)
   box(10.64, 10.69, -0.16, 11.48, 10.8, -0.007, metal)
 }

@@ -233,7 +233,7 @@
     ],
     "meshCheck": "Packed vertical surface against all 520 class 1 or 17 returns within the mapped ring: 519 intercepted; counting the miss as an outlier, median absolute difference 0.045 m, 478 within 0.5 m. Main interior (-0.77<x<10.2, -17.9<z<-4.48): 242/246 within 0.5 m; portico (-4.2<x<-0.9, -15.82<z<-6.76): 51/52. Includes outliers and side returns, not a survey of the columns."
   },
-  "caveats": "One 2012 view, not a present-day survey. Window divisions, awning curves, chimney placement, porch height and ornament are interpretations. Near lower return obscured, rear and east walls left plain. Lawn flattened, gate, driveway, perimeter and outer planting omitted; foundation planting estimated. Rear stack inferred from two high returns; flue depths at front estimated from photograph, not isolated by laser.",
+  "caveats": "One 2012 view, not a present-day survey. Window divisions, awning curves, chimney placement, porch height and ornament are interpretations. The lower right sill is hidden. Its height and rail repeat the left light by inference; the right detail point locates the visible upper portion, not its full center. The narrow lower center sash is modeled without muntins. Divisions under the awnings and in porch shade are uncertain. Near lower return obscured, rear and east walls left plain. Lawn flattened, gate, driveway, perimeter and outer planting omitted; foundation planting estimated. Rear stack inferred from two high returns; flue depths at front estimated from photograph, not isolated by laser.",
   "sources": [
     {
       "url": "https://commons.wikimedia.org/wiki/File:Gardner_Tyler_House_27_Tyler_Street,_Staten_Island,_NY.jpg",
@@ -245,7 +245,7 @@
         686
       ],
       "sha256": "1b36a9ce3b274626d3bb0604171e0c910db770b470106e71b068bd5441765dab",
-      "observed": "Southwest view past the open white gate. Three green awnings per floor on the white clapboard street face; center pair narrower, left lower light much taller. Two small upper lights around the corner. Behind the step a five-bay west wall and a tall portico with four fluted shafts, dark capitals, crossed rail and pale lattice. Dark belt, dentils and two little metal-capped flues. Planting obscures the near lower return.",
+      "observed": "Southwest view past the open white gate. Three green awnings per floor on the white clapboard street face; center pair narrower, left lower light much taller than the center. Pale inner sashes inside dark trim. Left lower rail near y=380, one horizontal and traces of two vertical bars below it; shrub masks the left edge. Center rail near y=370, no clear grid below. Dark strip in line with the right jamb through gaps in the fence below y=400. Low peaks above the openings. Street scallops end near y=206, 227, 246 above and 364, 359, 378 below (left to right). Two small upper lights around the corner. Behind the step a five-bay west wall and a tall portico with four fluted shafts, dark capitals, crossed rail and pale lattice. Dark belt, dentils and two little metal-capped flues. Planting obscures the near lower return.",
       "controls": [
         [
           -0.46,

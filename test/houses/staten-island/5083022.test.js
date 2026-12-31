@@ -40,7 +40,10 @@ test('5083022 stays bounded with no triangles collapsed by float packing', () =>
 })
 
 function hit(x, y, z, vertical = false) {
-  const ray = new Ray(new Vector3(x, y, z), vertical ? new Vector3(0, -1, 0) : new Vector3(0, 0, -1))
+  return cast(new Ray(new Vector3(x, y, z), vertical ? new Vector3(0, -1, 0) : new Vector3(0, 0, -1)))
+}
+
+function cast(ray) {
   const p = new Vector3()
   let best
   for (let i = 0; i < index.length; i += 3) {
@@ -77,6 +80,38 @@ test('Amboy porch posts stand clear of the entry and divided sashes', () => {
   }
   for (const x of [6.6, 8.87, 11.19]) assert.equal(hit(x, 5.57, 3).kind, 9.25)
   near(top(6.14, 2.18), 4.525)
+})
+
+test('the photographed sightline under the porch clears all four transom lights', () => {
+  const eye = new Vector3(...spec.sources[0].camera.slice(0, 3))
+  const sight = (x, z) => cast(new Ray(eye, new Vector3(x, 4.22, z).sub(eye).normalize()))
+  for (const x of [5.39, 5.96, 6.32, 6.89]) {
+    const light = sight(x, -0.18)
+    near(light.z, -0.18)
+    assert.equal(light.kind, 9.375)
+  }
+  near(sight(6.14, -0.125).z, -0.125)
+  for (const x of [5.39, 6.89]) {
+    near(hit(x, 2.76, 1).z, -0.10)
+    near(hit(x, 2.89, 1).z, -0.18)
+    for (const y of [3.16, 3.52]) near(hit(x, y, 1).z, -0.145)
+  }
+})
+
+test('the clear sashes have projecting stiles, a deep meeting rail and finer muntins', () => {
+  for (const [x, y, width, height] of [
+    [1.21, 3.36, 0.7, 1.26], [9.04, 3.39, 0.82, 1.34], [11.34, 3.4, 0.82, 1.34], [14.35, 3.05, 0.58, 1.06],
+  ]) {
+    near(hit(x, y, 1).z, -0.032)
+    for (const s of [-1, 1]) {
+      near(hit(x + s * (width / 2 + 0.02), y, 1).z, -0.055)
+      near(hit(x + s * width / 6, y + 0.12, 1).z, -0.083)
+      near(hit(x, y + s * height / 4, 1).z, -0.078)
+    }
+  }
+  for (const x of [6.6, 8.87, 11.19]) {
+    for (const offset of [-0.13, 0.13]) near(hit(x + offset, 5.57, 1).z, -0.045)
+  }
 })
 
 test('the raised lawn ends before the pavement, with a lower stair cut at the right', () => {

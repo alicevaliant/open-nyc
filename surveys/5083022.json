@@ -53,7 +53,7 @@
       ],
       "url": "https://commons.wikimedia.org/wiki/File:HOUSE_AT_5910_AMBOY_ROAD,_RICHMOND_COUNTY,_NY.jpg",
       "sha256": "01d6ad1f5c0721caf5adddda4cc47ae345ae396e6b42c35726740c4f356aa90a",
-      "observed": "White horizontal boards, dark brown roof planes, three brick stacks. Left wing higher than right. Four pale square porch posts under a shallow roof with dentils; three short upper sashes under a second band. Sidelights and divided transom around a dark inner door at left, two divided sash windows to its right. One clear left-wing sash and a second dark opening behind a bush. Smaller right sash. Flowering shrubs, high lawn, low stone wall and a stair cut near the right end.",
+      "observed": "White horizontal boards, dark brown roof planes, three brick stacks. Left wing higher than right. Four pale square porch posts under a shallow roof with dentils; three short upper sashes under a second band. At left the dark door has a light horizontal rail near row 366. Three stacked panes in each sidelight span roughly rows 337–377. At rows 321–327 the transom shows two small outer squares and a broad divided center, all visible beneath the porch. Both windows to the right show six lights over six with heavier meeting rails. Each short upper sash has three lights. One clear left-wing sash and a second dark opening behind a bush. Smaller right sash. Flowering shrubs, high lawn, low stone wall and a stair cut near the right end.",
       "controls": "Rows are [x, height, z, u, v] in local metres and preview pixels from top left. Camera parameters [x, height, z, yaw, pitch, roll, focal px] use radians: yaw from −z toward +x, pitch positive up, roll clockwise in the image; principal point at image center.",
       "camera": [
         10.3888,
@@ -236,7 +236,7 @@
           316
         ]
       ],
-      "reading": "Soft-L1 pinhole fit (3 px) to approximate eaves, porch, ridge and stacks. Median silhouette miss 2.52 px, worst 7.08 px. Shifted the first two openings from x 1.6 and 3.7 to 1.21 and 3.265, and middle upper sash from 8.6 to 8.87 after projection. Final opening and post marks within 1 px by construction, not independent accuracy. Foreground grade and stair are less certain than the wall."
+      "reading": "Soft-L1 pinhole fit (3 px) to approximate eaves, porch, ridge and stacks. Median silhouette miss 2.52 px, worst 7.08 px. Shifted the first two openings from x 1.6 and 3.7 to 1.21 and 3.265, and middle upper sash from 8.6 to 8.87 after projection. Final opening and post marks within 1 px by construction, not independent accuracy. Transom centers project near columns 371, 392, 405 and 426 on row 324. The front beam and side returns are kept below a higher soffit so the four lights clear it from this camera. Foreground grade and stair are less certain than the wall."
     }
   ],
   "fit": {
@@ -331,5 +331,5 @@
     "reading": "Front and back of each pitch pair left to right, then porch. Right rear fails: high vegetation overlaps the roof; interpreted a falling slope. Rear shed also mixed. For 0.8<x<12.4, −9.2<z<−5.3 only 56/113 are below 6 m. The lower subset fits 5.097+0.059z with median error 0.065 m. Continued this across the hidden right rear. Stack tops based on silhouette with supporting high returns at (0.27,−1.94) and (12.70,−1.62), 8.16 and 9.08 m.",
     "meshCheck": "Packed vertical rays at all 408 class 1 returns over 0<x<17.74, −9.55<z<0: 408 hits, median absolute discrepancy 0.197 m, 237 within 0.5 m, p90 8.67 m including trees. Inset center (5.4<x<12.3, −4.74<z<0.5): 69/69 within 0.5 m, median 0.073 m. Porch mask: 16/16, median 0.043 m."
   },
-  "caveats": "One 2016 view. Side and back elevations unknown; lower shed extrapolated under canopy. Right stack, door and casing depths, hidden sash bottoms, post and stair profiles, shrub forms, individual masonry and lawn edges interpreted. No claim to actual species, landscaping today or exact extent of the retaining wall. Side and rear terrain remain flat."
+  "caveats": "One 2016 view. Side and back elevations unknown; lower shed extrapolated under canopy. Right stack, door and sash depths, porch underside, hidden sash bottoms, post and stair profiles, shrub forms, individual masonry and lawn edges interpreted. No claim to actual species, landscaping today or exact extent of the retaining wall. Side and rear terrain remain flat."
 }

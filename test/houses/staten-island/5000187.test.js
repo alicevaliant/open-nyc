@@ -57,3 +57,23 @@ test('Four peaked bays stand in front of the pitched nave; the spire clears both
   near(top(-1.55, 13), 37.82)
   assert.equal(hit(-2, 9, 10), undefined)
 })
+
+test('Nave lights sit behind returned jambs and pointed heads, with the cross rails below the mullion face', () => {
+  for (const x of [5.95, 9.52, 13.09, 16.66]) {
+    near(hit(x + 0.22, 5, -1).d, -0.11)
+    near(hit(x + 0.73, 5, -1).d, -0.21)
+    near(hit(x + 0.52, 7.1, -1).d, -0.21)
+    near(hit(x, 5, -1).d, -0.16)
+    for (const h of [4.06, 5.25, 6.47]) near(hit(x - 0.31, h, -1).d, -0.15)
+  }
+})
+
+test('One offset pipe per inter-gable gutter, not paired posts on the brick', () => {
+  for (const x of [7.735, 11.305, 14.875]) {
+    near(hit(x, 3, -1).d, -0.23)
+    for (const s of [-1, 1]) near(hit(x + s * 0.395, 3, -1).d, 0)
+    near(hit(x, 6.35, -1).d, -0.45)
+    near(hit(x, 6.6, -1).d, -0.5)
+    near(top(x, -0.24), 6.725)
+  }
+})

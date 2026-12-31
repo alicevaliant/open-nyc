@@ -37,7 +37,7 @@
         960,
         720
       ],
-      "observed": "Across Arthur Kill Road, a nearly square oxblood clapboard front. Three ivory-cased lights over a plank door and two more lights. Lower portions shuttered. Left gable with small high and low openings and a long rising diagonal. The front roof sweeps outward above a very shallow eave. Narrow brick stack on the right."
+      "observed": "Across Arthur Kill Road, a nearly square oxblood clapboard front. Three ivory-cased lights over a plank door and two more lights. The lower shutters have paired dark straps: left ends above the door, right ends on the other four. Two strong vertical seams divide the door. Left gable with small pale-edged high and low openings and a long rising diagonal. A thin broken line of light separates its dark edges. The front roof sweeps outward above a very shallow eave. Narrow brick stack on the right."
     }
   ],
   "fit": {
@@ -105,10 +105,11 @@
         533
       ]
     ],
+    "joinery": "On the front wall plane the two door seams fall near x=1.36 and 1.67 m. Lower strap ends read near pixels (400,395), (510,392), (639,387), (519,532) and (649,524). The two gable outlines near (291,480)–(300,543) and (259,235)–(266,294) span roughly five clapboard exposures apiece; fit to courses starting four and 26 laps above the first board.",
     "comparison": "The initial casing outlines were wide by as much as 3.32 px. After tightening, each upper left and lower right of the packed ivory outer bounds is within 0.66 px per axis on the assumed wall plane. This checks the fit to the marks, not an independent validation or trim depth."
   },
   "caveats": [
     "The sidewalk in the model stays level. Actual ground drops behind the house (about 2 m); the white basement exposure cannot be carried through without changing the terrain.",
-    "Gable opening depths, diagonal construction, boards, small hardware and shingle spacing estimated. Right and rear openings unknown. No wreath or other transient decorations."
+    "The gable is sharply foreshortened. Its panel infill and depths, the spacing and number of ties between the diagonal edges, board joints, small hardware and shingle spacing are estimates. Right and rear openings unknown. No wreath or other transient decorations."
   ]
 }

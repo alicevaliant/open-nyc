@@ -70,6 +70,32 @@ test('six separate piers, recessed sashes on both floors and a divided fanlight'
   near(front(7, .098).d, -1.64)
 })
 
+test('fanlight glass sits behind a returned segmental opening, two curved bars and five principal rays', () => {
+  const front = (x, y) => hit(x, y, -2, 0, 0, 1)
+  near(front(8.1, 9.1).d, -.07) // solid spandrel on the low shoulder
+  near(front(7.1, 9.3).d, .12)
+  near(hit(7.1, 9.3, .02, 0, 1, 0).y, 9.47, .01) // up inside the reveal
+  for (const y of [8.93, 9.2]) near(front(7.1, y).d, .09)
+  for (const x of [6.31, 6.73, 6.96, 7.19, 7.61]) near(front(x, 8.89).d, -.005)
+})
+
+test('narrow pier recesses and stepped lower entrance with three-light sidelights', () => {
+  for (const x of [.29, 2.89, 5.54, 8.4, 11.05, 13.65]) {
+    near(hit(x + .07, 2.3, -2, 0, 0, 1).d, -.054)
+    near(hit(x + .14, 2.3, -2, 0, 0, 1).d, -.085)
+  }
+  const entry = (x, y) => hit(x, y, 2, 0, 0, 1)
+  for (const y of [1.2, 1.88, 2.56]) {
+    near(entry(6.61, y).d, 2.805)
+    near(entry(7.03, y).d, 2.84)
+  }
+  for (const x of [6.2, 7.86]) {
+    for (const y of [1.8, 2.3, 2.75]) assert.equal(entry(x, y).kind, 9.375)
+    for (const y of [2.065, 2.525]) near(entry(x, y).d, 2.873)
+  }
+  near(entry(7.03, 3.23).d, 2.845)
+})
+
 test('gable rises between four brick stacks; west wing changes pitch and leaves a notch', () => {
   for (const [x, d, y] of [[6.96, 3, 11.31], [2, 4, 9.24], [11, 11, 9.63], [-2, 11.38, 4.9], [-2, 15, 2.95]]) {
     const p = top(x, d)

@@ -1,6 +1,12 @@
 import earcut from 'earcut'
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
+import { bars } from '../../kit/bars.js'
+import { corniceBands } from '../../kit/cornice.js'
+import { lancetHalf } from '../../kit/lancet.js'
+import { panel } from '../../kit/panel.js'
+import { sweptRail } from '../../kit/profiles.js'
+import { sashFrame } from '../../kit/sash.js'
 
 const brick = 0x814e41, plinth = 0x817f78, trim = 0xe6dece, cream = 0xf7f3e9
 const slate = 0x615e5e, lip = 0x928879, glass = 0x344f5d, shadow = 0x463f3d
@@ -24,30 +30,52 @@ function lancet(f, x) {
     face([[edge, 7.25, 0.25], [x, 8.73, 0.25], [x, 8.99, 0.25], [edge, 7.51, 0.25]], cream)
     face([[edge, 7.51, 0.25], [x, 8.99, 0.25], [x, 8.99, -2.48], [edge, 7.51, -2.48]], slate)
     face([[edge, 7.25, 0.25], [edge, 7.51, 0.25], [edge, 7.51, -0.87], [edge, 7.25, -0.87]], lip)
-    const post = x + s * 1.39
-    box(post - 0.044, 0.02, -0.05, post + 0.044, 6.44, 0.16, trim)
-    box(post - 0.17, 6.29, 0, post + 0.17, 6.57, 0.25, lip)
   }
-  const panel = (l, y, r, h, z, c, kind = 0) => face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], c, kind)
-  panel(x - 1.14, 6.01, x + 1.14, 7.42, 0.1, trim)
-  panel(x - 0.78, 2.81, x + 0.78, 6.47, 0.11, lip)
-  panel(x - 0.73, 2.85, x + 0.73, 6.47, 0.13, cream)
-  panel(x - 0.67, 2.87, x + 0.67, 6.47, 0.15, glass, 9.375)
-  for (const s of [-1, 1]) {
-    const point = (i, offset) => {
-      const t = i / 8
-      return [x + s * (0.67 + offset) * (1 - t * t), 6.47 + (1.17 + offset) * t, 0.15]
-    }
-    for (let i = 0; i < 8; i++) {
-      const p = point(i, 0), q = point(i + 1, 0)
-      face([[x, 6.47, 0.15], p, q], glass, 9.375)
-      face([p, q, point(i + 1, 0.07), point(i, 0.07)], cream)
-      face([point(i, 0.07), point(i + 1, 0.07), point(i + 1, 0.11), point(i, 0.11)], lip)
-    }
+  box(x - 1.14, 5.58, -0.01, x + 1.14, 7.42, 0.1, trim)
+  // Retain the fitted light. Return the white molding to the glazing
+  // instead of laying the glass over the front of the frame.
+  panel(f, x - 0.67, 2.87, x + 0.67, 6.47, 0.11, glass, 9.375)
+  for (const side of [-1, 1]) {
+    const jamb = x + side * 0.67
+    const edge = x + side * 0.78
+    face([[jamb, 2.87, 0.11], [jamb, 6.47, 0.11], [jamb, 6.47, 0.21], [jamb, 2.87, 0.21]], lip)
+    panel(f, jamb, 2.87, edge, 6.47, 0.21, cream)
+    face([[edge, 2.87, 0], [edge, 6.47, 0], [edge, 6.47, 0.21], [edge, 2.87, 0.21]], lip)
+    lancetHalf(f, { x, spring: 6.47, side, radius: 0.67, rise: 1.17, segments: 8 }, ({ fan, band }) => {
+      fan(0.11, glass, 9.375)
+      band(0, 0.11, 0, 0.21, lip)
+      band(0, 0.21, 0.11, 0.21, cream)
+      band(0.11, 0.21, 0.11, 0.09, lip)
+    })
   }
-  panel(x - 0.033, 2.86, x + 0.033, 7.63, 0.17, trim)
-  for (const h of [4.06, 5.25, 6.47]) panel(x - 0.68, h - 0.03, x + 0.68, h + 0.03, 0.18, trim)
-  box(x - 0.77, 2.76, 0, x + 0.77, 2.86, 0.22, trim)
+  box(x - 0.033, 2.87, 0.095, x + 0.033, 7.63, 0.16, trim)
+  sashFrame(f, x - 0.67, 2.87, x + 0.67, 6.47, {
+    rails: [0.06, 0.095, 0.15, trim], at: [4.03, 5.22, 6.44],
+  })
+  box(x - 0.8, 2.78, 0, x + 0.8, 2.87, 0.23, trim)
+}
+
+// A single pale pipe bends back under the gutter, clearing the water table.
+function downpipe(f, x) {
+  f.box(x - 0.05, 0.02, 0.13, x + 0.05, 6.06, 0.23, trim)
+  f.box(x - 0.05, 6.18, 0.35, x + 0.05, 6.48, 0.45, trim)
+  sweptRail(f, x, {
+    path: [[0.17, 6], [0.4, 6.24]],
+    section: [[-0.05, -0.06, lip], [0.05, -0.06, trim], [0.05, 0.06, cream], [-0.05, 0.06, trim]],
+  })
+}
+
+function naveEave(f, l, r) {
+  const x = (l + r) / 2
+  f.box(l, 5.58, -0.01, r, 6.48, 0.1, trim)
+  bars(f, { x: x - 0.34, count: 2, pitch: 0.68 }, [
+    [0.08, 6.06, 6.19, 0.09, 0.22, lip],
+    [0.1, 6.19, 6.32, 0.09, 0.31, trim],
+  ])
+  corniceBands(f, l, r, 6.32, [[6.48, 0, 0.35, trim], [6.57, 0, 0.47, lip], [6.63, 0, 0.5, cream]])
+  f.face([[l, 6.63, 0.48], [r, 6.63, 0.48], [r, 6.82, 0], [l, 6.82, 0]], slate)
+  for (const s of [l, r]) f.face([[s, 6.63, 0.48], [s, 6.82, 0], [s, 6.63, 0]], trim)
+  downpipe(f, x)
 }
 
 // Square lower stage, octagonal lantern and spire. The lower tower is a
@@ -115,7 +143,10 @@ export function draw(batch, { ring }) {
   box(0, 2.35, -0.05, length, 2.67, 0.12, trim)
   for (let y = 0.42; y < 2.35; y += 0.4) box(0, y, -0.01, length, y + 0.026, 0.02, lip)
   for (const x of [5.95, 9.52, 13.09, 16.66]) lancet(f, x)
-  for (const [l, r] of [[0, 4.81], [7.09, 8.38], [10.66, 11.95], [14.23, 15.52], [17.8, length]]) {
+  for (const [l, r] of [[7.09, 8.38], [10.66, 11.95], [14.23, 15.52]]) naveEave(f, l, r)
+  for (const [l, r, pipe] of [[0, 4.81, 4.56], [17.8, length, 18.05]]) {
+    box(l, 5.58, -0.01, r, 6.48, 0.1, trim)
+    box(pipe - 0.05, 0.02, 0.13, pipe + 0.05, 6.48, 0.23, trim)
     box(l, 6.48, -0.1, r, 6.68, 0.27, trim)
     box(l, 6.68, -0.1, r, 6.85, 0.39, lip)
     for (let x = l + 0.07; x < r - 0.12; x += 0.29) box(x, 6.35, -0.05, x + 0.12, 6.5, 0.16, cream)

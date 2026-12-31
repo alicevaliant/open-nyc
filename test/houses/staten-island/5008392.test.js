@@ -59,3 +59,23 @@ test('three shaded lights per floor, west entrance and an open portico behind th
   for (const z of [-7.08, -9.89, -12.7, -15.51]) assert.ok(west(z) < 1.87)
   near(west(-8.48), 5.15, 0.011)
 })
+
+test('street sashes step back from the casings; only the outer lower lights have muntins', () => {
+  near(hit(1.77, 1.53, 2).d, -0.05) // green casing
+  near(hit(1.71, 1.53, 2).d, -0.15) // pale stile
+  near(hit(1.26, 2.08, 2).d, -0.15) // meeting rail
+  near(hit(1.402, 1.53, 2).d, -0.19) // right muntin
+  assert.equal(hit(1.26, 1.53, 2).kind, 9.375)
+  near(hit(4.83, 2.33, 2).d, -0.15)
+  assert.equal(hit(4.83, 2.065, 2).kind, 9.375) // no horizontal bar across center pane
+  assert.equal(hit(8.64, 1.53, 2).kind, 9.375) // below the center sill
+})
+
+test('peaked heads and deeper drops on the two outer street awnings', () => {
+  near(hit(1.26, 6.32, 2).d, 0.015)
+  assert.ok(hit(1.72, 6.32, 2).d < -0.08)
+  for (const [x, hem] of [[1.26, 2.45], [4.83, 2.64], [8.64, 2.29]]) {
+    assert.ok(hit(x, hem + 0.04, 2).d > 0.48)
+    assert.equal(hit(x, hem - 0.12, 2).kind, 9.375)
+  }
+})

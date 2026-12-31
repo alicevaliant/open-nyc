@@ -85,16 +85,17 @@
         500,
         872
       ],
-      "observed": "Red brick over gray blockwork and a light water table. Three full pointed windows and part of the fourth interrupt a dentilled eave. Slim light frames divide reflective glass; four steep white-edged gables. Beyond the slate-colored roof, a brick tower, two diminishing white stages with round heads, white spire and cross."
+      "observed": "Red brick over gray blockwork and a light water table. Three full pointed windows and part of the fourth interrupt a dentilled eave. Three cross rails and a central mullion divide the first pointed light. A pale border returns into the glazing, most legibly at the third head. Four steep white-edged gables; in the three gaps, short dark slopes over projecting gutters with one bent pale pipe apiece, not one per jamb. Beyond the slate-colored roof, a brick tower, two diminishing white stages with round heads, white spire and cross."
     }
   ],
   "fit": {
     "front": "North nave wall. Local x increases west, z projects toward the camera. Metres above a flat viewer sidewalk.",
     "laser": "USGS NY_NewYorkCity, class 2 median 36.33 m (73 returns at x 0\u201319, z 1\u201310). North plane near 6.82 \u2212 0.985z, south near 23.31 + 0.982z. Against every fifth cloud return at x 1\u201318 and depths 3.5\u20138 / 9.2\u201316, median absolute deviations 0.17 / 0.18 m (53 / 106 samples, not independent holdouts). Tower ledge medians 54.14, 58.61, 62.30 m absolute; highest return 74.17 m.",
-    "opening": "Four high clusters within 2.5 m of the eave center at x 5.93, 9.54, 13.18, 16.90 m. Regularized with the photo to 5.95, 9.52, 13.09, 16.66. Front peaks (166,506), (260,489), (368,470), (493,450) px. Pinhole fit including tower and opening controls places sills at 2.87 and tips at 7.64 m; peak projections within 3 px. At height 4 m the first 1.34 m sash projects to x 147\u2013181 and third to 353\u2013400 (photo about 147\u2013182 and 351\u2013402)."
+    "opening": "Four high clusters within 2.5 m of the eave center at x 5.93, 9.54, 13.18, 16.90 m. Regularized with the photo to 5.95, 9.52, 13.09, 16.66. Front peaks (166,506), (260,489), (368,470), (493,450) px. Pinhole fit including tower and opening controls places sills at 2.87 and tips at 7.64 m; peak projections within 3 px. At height 4 m the first 1.34 m sash projects to x 147\u2013181 and third to 353\u2013400 (photo about 147\u2013182 and 351\u2013402).",
+    "eaves": "Pipe runs near x 209, 314 and 437 px fall between successive tips. Center the runs between the fitted bays. The brick stops just above the middle rail (near y 616 px at the first light, 601 at the third), giving the pale band a lower edge around 5.6 m."
   },
   "caveats": [
     "Only the photographed nave side and exposed steeple are detailed. The overlapping east base 187240560 stays generated through city height 15.7 m; the upper tower joins above it. No entrance inferred.",
-    "Cross roofs, rear and west extensions simplify the returns. The fourth window repeats the others. Tower backs, louvers, spire facets and trim depths are inferred; changing grade, reflections, vegetation, signs and fences are not reconstructed."
+    "Cross roofs, rear and west extensions simplify the returns. The fourth window and far end pipe repeat the visible detail. Gutter sections, brackets, offsets and pipe ends are approximations. The glazing is recessed behind the molding, not cut through the nave wall. Tower backs, louvers, spire facets and trim depths are inferred; changing grade, reflections, vegetation, signs and fences are not reconstructed."
   ]
 }
