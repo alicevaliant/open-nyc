@@ -1,11 +1,13 @@
 import { rowFrame } from '../../row-frame.js'
+import { roundel } from '../../kit/roundels.js'
+import { rakeBands } from '../../kit/rake.js'
 import { panel } from '../../kit/panel.js'
 import { bars } from '../../kit/bars.js'
 import { sashFrame } from '../../kit/sash.js'
 import { trimBands } from '../../kit/trim.js'
 
 const slate = 0x404246, lead = 0x3d4041, pale = 0xf1ebdd, cream = 0xd9d5c6
-const brick = 0x925c43, mortar = 0xb19c83, shadow = 0x483c31, glass = 0x31414c
+const brick = 0x9d7057, mortar = 0xb6a58e, shadow = 0x483c31, glass = 0x31414c
 const centre = 8.45
 
 function roof({ face, box }) {
@@ -16,7 +18,7 @@ function roof({ face, box }) {
   const at = ([x, d], h) => [x, h, -d]
   for (const i of [0, 1, 3, 4, 5]) {
     const j = (i + 1) % 6
-    face([at(eave[i], 8.65), at(eave[j], 8.65), at(lip[j], 11.01), at(lip[i], 11.01)], slate)
+    face([at(eave[i], 8.65), at(eave[j], 8.65), at(lip[j], 11.01), at(lip[i], 11.01)], 0x505459)
     face([at(lip[i], 11.01), at(lip[j], 11.01), at(lip[j], 11.16), at(lip[i], 11.16)], cream)
     const upper = [at(lip[i], 11.16), at(lip[j], 11.16), at(ridge[j], 11.48)]
     if (i !== 5) upper.push(at(ridge[i], 11.48))
@@ -28,7 +30,7 @@ function roof({ face, box }) {
       const z = 0.187 - 2.01 * t
       return [[-0.29 + 2.12 * t, 8.65 + 2.36 * t, z], [17.35 - 2.15 * t, 8.65 + 2.36 * t, z]]
     }
-    face([...stripe(n / 17), ...stripe(n / 17 + 0.006).reverse()], 0x525457)
+    face([...stripe(n / 17), ...stripe(n / 17 + 0.006).reverse()], 0x64676a)
   }
   // North end of the high wing.
   const gable = (x, h) => [x, h, -16.34]
@@ -88,8 +90,13 @@ function sash(f, x, b, w, h, z, shade, dormer = false) {
     const p = (i, rise) => [x + i * (0.085 + rise * 0.061), t + rise, 0.031]
     face([p(i - 0.44, 0), p(i + 0.44, 0), p(i + 0.44, 0.316), p(i - 0.44, 0.316)], brick)
   }
-  box(x - 0.104, t, -0.028, x + 0.104, t + 0.314, 0.119, 0x785643)
-  box(x - 0.078, t + 0.07, 0.12, x + 0.078, t + 0.251, 0.176, 0x9a7154)
+  // Rounded bosses stand proud of the brick heads, larger on the lower row.
+  const radius = b < 5 ? 0.178 : 0.146
+  roundel(f, { x, y: t + 0.156, segments: 8, scaleX: 0.81 }, ({ band, disc }, i) => {
+    band(radius, 0, radius, 0.092, 0x684a3c)
+    band(radius, 0.092, radius * 0.59, 0.183, 0x926d59, 0, i < 4 ? 1 : 0.7)
+    disc(radius * 0.59, 0.183, 0x875e49)
+  })
 }
 
 function cellar(f, x) {
@@ -109,35 +116,79 @@ function cellar(f, x) {
 function dormer(f, x, base) {
   const { box, face } = f, z = 0.223
   sash(f, x, base, 1.12, 1.431, z, glass, true)
-  box(x - 0.633, base + 1.431, -1.55, x + 0.633, 10.52, 0.28, cream)
-  face([[x - 0.69, 10.52, 0.292], [x + 0.69, 10.52, 0.292], [x, 10.95, 0.292]], pale)
+  // Apron down to the eave; the three fitted sill heights differ slightly.
+  box(x - 0.56, 8.639, 0.02, x + 0.56, base, z, lead)
+  trimBands(f, x - 0.56, x + 0.56, [
+    [base + 1.431, 10.358, 0.014, -1.55, 0.252, 0xbeb8ab],
+    [10.358, 10.46, 0.071, -1.55, 0.285, cream],
+    [10.46, 10.52, 0.168, -1.55, 0.344, pale],
+  ])
+  face([[x - 0.69, 10.52, 0.25], [x + 0.69, 10.52, 0.25], [x, 10.95, 0.25]], cream)
   for (const s of [-1, 1]) {
-    const e = x + s * 0.555, edge = x + s * 0.76
-    face([[e, base, z], [e, 10.52, z], [e, 10.52, -1.72], [e, base, -1.72]], cream, 0, 0.83)
-    face([[x, 11.04, 0.322], [edge, 10.57, 0.322], [edge, 10.57, -1.92], [x, 11.04, -1.92]], lead, 5)
-    face([[x, 11.04, 0.322], [edge, 10.57, 0.322], [edge, 10.472, 0.322], [x, 10.942, 0.322]], lead)
+    const e = x + s * 0.539, edge = x + s * 0.76
+    // Lapped boards visible on the left cheek of the eastern dormer.
+    for (let i = 0; i < 9; i++) {
+      const y = 8.64 + i * 0.192, foot = e + s * 0.021
+      face([[foot, y, z], [e, y + 0.192, z], [e, y + 0.192, -1.42], [foot, y, -1.42]], pale, 0, 0.83)
+      face([[foot, y, z], [e, y, z], [e, y, -1.42], [foot, y, -1.42]], cream, 0, 0.6)
+    }
+    rakeBands(f, [x, 11.04], [edge, 10.57], [
+      [-0.165, -0.064, 0.327, pale],
+      [-0.064, 0, 0.354, lead],
+    ], { back: 0.245 })
+    face([[x, 10.875, 0.327], [edge, 10.405, 0.327], [edge, 10.405, 0.25], [x, 10.875, 0.25]], cream, 0, 0.72)
+    face([[edge, 10.57, 0.354], [edge, 10.506, 0.354], [edge, 10.506, -1.92], [edge, 10.57, -1.92]], lead)
+    face([[x, 11.04, 0.245], [edge, 10.57, 0.245], [edge, 10.57, -1.92], [x, 11.04, -1.92]], lead, 5)
   }
+}
+
+function entry(f) {
+  const { box } = f, x = centre
+  panel(f, x - 0.94, 0.91, x + 0.94, 4.08, -0.148, shadow)
+  // The door is appreciably narrower than the five-light transom.
+  box(x - 0.53, 0.91, -0.15, x + 0.53, 3.21, -0.03, pale)
+  for (let i = 0; i < 6; i++) {
+    const y = 1.046 + i * 0.352
+    panel(f, x - 0.42, y, x + 0.42, y + 0.292, -0.015, 0xc2bdb1)
+    panel(f, x - 0.393, y + 0.027, x + 0.393, y + 0.265, -0.003, pale)
+  }
+  box(x + 0.45, 1.75, -0.032, x + 0.506, 1.986, 0.093, shadow)
+  box(x - 0.038, 2.64, -0.024, x + 0.038, 2.944, 0.088, lead)
+  sashFrame(f, x - 0.94, 0.98, x + 0.94, 3.21, { stiles: [0.41, -0.15, 0.112, cream] })
+  sashFrame(f, x - 0.94, 3.21, x + 0.94, 3.88, { stiles: [0.11, -0.15, 0.12, pale] })
+  trimBands(f, x - 0.83, x + 0.83, [
+    [3.21, 3.32, 0.025, -0.15, 0.135, pale],
+    [3.32, 3.56, 0, -0.15, 0.085, cream],
+    [3.56, 3.64, 0.05, -0.15, 0.167, pale],
+    [3.88, 4.04, 0.11, -0.15, 0.131, cream],
+    [4.04, 4.13, 0.19, -0.15, 0.2, pale],
+  ])
+  panel(f, x - 0.83, 3.64, x + 0.83, 3.88, -0.095, glass, 9.375)
+  bars(f, { x, count: 4, pitch: 0.332, first: -1.5 }, [[0.021, 3.64, 3.88, -0.1, -0.04, cream]])
+  for (const s of [-1, 1]) {
+    const jamb = x + s * 0.73, flank = x + s * 1.174
+    box(jamb - 0.122, 0.98, 0.1, jamb + 0.122, 3.18, 0.158, pale)
+    box(jamb - 0.172, 3.18, 0.09, jamb + 0.172, 3.335, 0.216, pale)
+    // Painted fields continue to either side of the casing, behind low ledges.
+    box(flank - 0.234, 0.98, -0.04, flank + 0.234, 4.26, 0.063, pale)
+    const stile = x + s * 1.354
+    box(stile - 0.054, 0.98, 0.055, stile + 0.054, 4.26, 0.146, cream)
+    const seat = x + s * 1.275
+    box(seat - 0.207, 1.324, 0.06, seat + 0.207, 1.394, 1.398, 0x747970)
+    box(seat - 0.06, 0.98, 1.16, seat + 0.06, 1.324, 1.28, 0x929689)
+  }
+  box(x - 0.94, 4.125, -0.044, x + 0.94, 4.26, 0.063, pale)
 }
 
 function portico(f) {
   const { face, box } = f, x = centre
-  panel(f, x - 0.94, 0.91, x + 0.94, 4.08, -0.148, shadow)
-  for (const e of [x - 0.94, x + 0.62]) box(e, 0.91, -0.15, e + 0.32, 3.84, 0.12, cream)
-  box(x - 0.62, 0.91, -0.15, x + 0.62, 3.41, -0.03, pale)
-  for (let i = 0; i < 6; i++) {
-    const y = 1.046 + i * 0.369
-    panel(f, x - 0.45, y, x + 0.45, y + 0.302, -0.015, cream)
-    panel(f, x - 0.429, y + 0.027, x + 0.429, y + 0.281, -0.003, pale)
-  }
-  box(x + 0.45, 1.75, -0.032, x + 0.506, 1.986, 0.093, shadow)
-  box(x - 0.038, 2.76, -0.024, x + 0.038, 3.064, 0.088, lead)
-  box(x - 0.923, 3.41, -0.153, x + 0.923, 3.692, 0.158, cream)
-  panel(f, x - 0.857, 3.692, x + 0.857, 3.979, -0.095, glass, 9.375)
-  bars(f, { x, count: 5, pitch: 0.339, first: -2 }, [[0.023, 3.68, 3.996, -0.1, -0.04, cream]])
-  box(x - 0.94, 3.979, -0.15, x + 0.94, 4.125, 0.162, pale)
+  entry(f)
   box(x - 1.494, -0.51, -0.185, x + 1.494, 0.915, 1.658, cream)
   box(x - 1.54, 0.914, 0, x + 1.54, 0.98, 1.672, 0x726457)
-  box(x - 1.563, 4.26, -0.087, x + 1.563, 4.425, 1.685, pale)
+  trimBands(f, x - 1.563, x + 1.563, [
+    [4.26, 4.36, 0, -0.087, 1.685, pale],
+    [4.36, 4.425, -0.035, -0.087, 1.636, 0x323536],
+  ])
   box(x - 1.613, 4.425, -0.117, x + 1.613, 4.505, 1.74, lead)
   face([[x - 1.61, 4.505, 1.74], [x + 1.61, 4.505, 1.74], [x + 1.61, 4.87, 0], [x - 1.61, 4.87, 0]], slate)
   for (let i = 0; i < 6; i++) {
@@ -166,13 +217,19 @@ function portico(f) {
 // Vary the lengths and tones of the fieldstone; the bond isn't a tracing.
 function stones(f, l, b, r, t) {
   panel(f, l, b, r, t, 0, mortar)
-  const palette = [0x977d62, 0x87735e, 0xa78e72, 0x88745f, 0x806f61, 0x947f6d]
+  const palette = [0x9e876c, 0x85796f, 0xab957b, 0x968571, 0x786d63, 0xa18a72]
   let n = Math.floor(l * 17 + b * 31 + 100)
   for (let y = b; y < t - 0.03; y += 0.161) {
     for (let a = l; a < r - 0.04;) {
       n = (n * 41 + 11) % 1399
       const end = Math.min(a + 0.231 + n % 11 * 0.049, r)
-      panel(f, a + 0.008, y + 0.009, end - 0.008, Math.min(y + 0.156, t), 0.012, palette[n % 6])
+      const h = Math.min(y + 0.156, t) - y
+      const splay = Math.min((end - a) / 4, (n % 5) * 0.005), tilt = (n % 7) * h * 0.018
+      const left = a + 0.008, right = end - 0.008
+      f.face([
+        [left, y + 0.009, 0.012], [right - splay, y + 0.009 + tilt, 0.012],
+        [right, y + h, 0.012], [left + splay, y + h - tilt, 0.012],
+      ], palette[n % 6])
       a = end
     }
   }

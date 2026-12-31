@@ -49,7 +49,7 @@
         960,
         1138
       ],
-      "observed": "View from the elevated train station across the corner: buff brick, twin square towers with paired open round arches, bracketed green caps and dark curved roofs with crosses. A balustrade spans the middle. Gridded roundel above a six-window arcade. Pale figure over the curved portico cap, four columns, three arched doorways. Three stacked windows on each flank; three visible pairs of round and tall arched lights along Holland. Street fittings obscure the entrance, with stair foot and farther nave outside the frame."
+      "observed": "View from the elevated train station across the corner: buff brick, twin square towers with paired open round arches, bracketed green caps and dark curved roofs with crosses. A balustrade spans the middle. Two vertical and two horizontal bars cross the roundel. Wedge-like projections interrupt its stone rim at roughly clock-hour intervals. Beneath it, six touching arched hoods with pale, solid lunettes over dark rectangular glazing. The side stacks repeat this recessed appearance. Pale figure over the curved portico cap, four tapering columns with widened feet and flared capitals, three arched doorways. Three stacked windows on each flank; three visible pairs of round and tall arched lights along Holland. Street fittings obscure the entrance, with stair foot and farther nave outside the frame."
     }
   ],
   "fit": {
@@ -159,9 +159,9 @@
         893
       ]
     ],
-    "projection": "Fitting controls x,y,d,u,v on cornice, tower edges and portico, pixels from upper left. Approximate pinhole x,y,d = 174.02,20.04,−112.78; extrinsic y,x,z rotations 53.952,−0.561,0.806 degrees, focal 6573 px, principal point 480,569. Approximate due to long lens, crop and offsets; fitted residuals 1.6–9.5 px, not validation. Projected opening overlay moved the outer window stacks left and raised lowest sills to about 4.05 m; compared circular opening, six arcade lights, towers and three side bays."
+    "projection": "Fitting controls x,y,d,u,v on cornice, tower edges and portico, pixels from upper left. Approximate pinhole x,y,d = 174.02,20.04,−112.78; extrinsic y,x,z rotations 53.952,−0.561,0.806 degrees, focal 6573 px, principal point 480,569. Approximate due to long lens, crop and offsets; fitted residuals 1.6–9.5 px, not validation. Projected opening overlay moved the outer window stacks left and raised lowest sills to about 4.05 m; compared circular opening, six arcade lights, towers and three side bays. Reprojected arcade lips center near u = 229, 258, 287, 317, 347, 377 px. Projected raised rim spans u = 263–335, v = 653–780, a few pixels left of the photographed rim around (304, 715)."
   },
   "caveats": [
-    "No unseen nave openings assumed. Back and far side are massing only; low oblique perimeter, apse corners and raised stack approximated from map and return clusters. Symmetric belfry openings behind are inferred from visible faces. Simplified dome curves, cross ends, brick relief, balusters, doors, figure, concealed steps and flat site grade."
+    "No unseen nave openings assumed. Back and far side are massing only; low oblique perimeter, apse corners and raised stack approximated from map and return clusters. Symmetric belfry openings behind are inferred from visible faces. Simplified dome curves, cross ends, brick relief, balusters, doors, figure, concealed steps and flat site grade. The twelve rim keys are regularized. Reveal depths, stepped stone profiles, column sections and repetitions of lower sash rails are inferred, not measured. Glazing bars are broadened for legibility at street scale."
   ]
 }

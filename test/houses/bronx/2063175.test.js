@@ -72,6 +72,27 @@ test('Wakefield: slightly wider and taller fanlit entrance between the six readi
   for (let i = 0; i < 11; i++) near(above(15.94, -1.19 - 0.292 * i).y, 1.815 - 0.165 * i)
 })
 
+test('Wakefield: paired door lights sit behind stops, panel mouldings and stepped jambs', () => {
+  const x = 15.87
+  for (const side of [-1, 1]) {
+    const leaf = x + side * 0.36, jamb = x + side * 0.954
+    const light = front(leaf, 4.01)
+    assert.equal(light.kind, 9.375)
+    near(light.z, -0.082)
+    near(front(leaf, 4.055).z, -0.046)
+    near(front(leaf, 4.12).z, -0.096)
+    near(front(leaf, 4.38).z, 0.05)
+    near(front(jamb, 2.56).z, 0.09)
+    near(front(jamb, 3.15).z, 0.024)
+    near(front(jamb, 4.44).z, 0.115)
+    near(front(x + side * 1.55, 4.7).z, 0.477)
+    // Step through three projecting layers a metre to either side of the apex.
+    for (const [y, z] of [[8.15, 0.263], [8.22, 0.34], [8.4, 0.406]]) {
+      near(front(x + side, y).z, z)
+    }
+  }
+})
+
 test('Wakefield: raised centre surface, unequal wings and clear rear court', () => {
   for (const [x, d] of [[8, 3], [4, 20], [30, 24]]) near(above(x, d).y, 7.36)
   near(above(15, 11).y, 9.15)

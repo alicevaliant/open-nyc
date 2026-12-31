@@ -69,7 +69,7 @@
         960,
         737
       ],
-      "observed": "Two red brick gables, each three main windows below one attic sash and over paired barred basement lights. Stone base with a light belt; white returned cornice, paired brackets, blind panels and brick arches. Between the wings are raised red doors, glazed sidelights, PUBLIC SCHOOL 15 over the transom, a little gabled window and a louvered belfry with a flared pointed roof and vane."
+      "observed": "Two red brick gables, each three main windows below one attic sash and over paired barred basement lights. Stone base with a light belt; white returned cornice, paired brackets, blind panels beside each attic sash and brick arches. White shoulders cut across the upper corners of the entry. The small central gable has a white bow on a horizontal tie above the sash. Between the wings are raised red doors, glazed sidelights, PUBLIC SCHOOL 15 over the transom, a little gabled window and a louvered belfry with a flared pointed roof and vane."
     }
   ],
   "fit": {
@@ -79,7 +79,7 @@
     "groundCount": 116,
     "groundSample": "Median of class 2 with 0 < x < 22.3 and −6 < d < 0 m. 10th and 90th percentiles 22.30 and 22.48 m.",
     "roof": "Robust two-slope fits to strips 1.1–3.8 and 10.4–13.4 m deep, within 4.15 m of x = 4.5 and 17.25. Each has 140 returns in the 5–13 m height band. Ridges 12.40 and 12.42 m, slopes 1.23; median errors on reserved fifths (31, 25 points) 0.20 and 0.15 m. Transverse roof near d = 7 m: ridge 11.38 m, median error 0.12 m for 16 of 80 points withheld. The tower has a cluster near 14.2 m and peaks at (10.98, 6.97) 18.49 m above yard. The vane extends above that return by an estimated 0.85 m.",
-    "entrance": "The tile notch reaches about 3.5 m. Laser returns near 1.31 m above grade extend forward to d = 0.2, with a fall of about 1 m by d = −1.45; porch head about 5.7 m. Use the photographed wider porch mouth rather than treating the notch as the door.",
+    "entrance": "The tile notch reaches about 3.5 m. Laser returns near 1.31 m above grade extend forward to d = 0.2, with a fall of about 1 m by d = −1.45; porch head about 5.7 m. Use the photographed wider porch mouth rather than treating the notch as the door. The bow spans roughly 36 pixels above the tie near image row 328; fit a metre-wide arch just behind the edge of the dormer roof.",
     "projection": "Approximate pinhole, center (480,368.5), focal 858.90 px, camera (x,y,d) = (10.489,0.184,−20.066), yaw toward +x 0.06593, roll −0.01813, upward pitch 0.32374 radians. Model controls below are x,y,d and measured image u,v. Adjusting window axes, dormer and rakes reduced median discrepancy from 5.19 to 4.67 px on 15 controls (max 9.76 at left attic). These are fit checks, not independent predictions.",
     "points": [
       [
@@ -189,5 +189,5 @@
       ]
     ]
   },
-  "caveats": "Only the Dyre Avenue elevation is photographed. End and rear openings are unknown and omitted. Trees, railings and a pole obscure portions of the base; handrail, window relief, masonry courses and vane shape are approximate. Wing widths and roof overhangs are regularized; the street slope beyond the front yard is not modeled."
+  "caveats": "Only the Dyre Avenue elevation is photographed. End and rear openings are unknown and omitted. Trees, railings and a pole obscure portions of the base; handrail, door panel divisions, window and blind panel depths, masonry courses and vane shape are approximate. The porch projection and louver spacing are inferred from the single view. Wing widths and roof overhangs are regularized; the street slope beyond the front yard is not modeled."
 }

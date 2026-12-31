@@ -45,6 +45,28 @@ test('Bainbridge has five smaller upper lights above the four flanking the porti
   assert.equal(top(7.1, -2.8), undefined)
 })
 
+test('Bainbridge shutter rails cross two recessed fields at different heights', () => {
+  // Outer upper pair, lower left and the pair directly over the porch.
+  for (const [x, rail] of [[4.22, 4.89], [5.32, 4.89], [1.48, 2.604], [6.69, 4.692], [7.8, 4.692]]) {
+    near(hit(x, rail).d, -0.131)
+    for (const offset of [-0.19, 0.19]) near(hit(x, rail + offset).d, -0.107)
+  }
+  for (const [x, mid, bar] of [[4.77, 4.758, 0.094], [2.18, 2.32, 0.125]]) {
+    near(hit(x, mid + 0.14).d, 0.076)
+    near(hit(x, mid - 0.14).d, 0.121)
+    for (const sign of [-1, 1]) {
+      near(hit(x + sign * bar, mid + 0.14).d, 0.039)
+      near(hit(x + sign * bar, mid - 0.14).d, 0.084)
+    }
+  }
+})
+
+test('the portico rake and base moulding project beyond the gable field', () => {
+  near(hit(7.1, 3.852).d, -1.903)
+  near(hit(7.1, 3.56).d, -1.767)
+  near(hit(7.1, 3.19).d, -1.875)
+})
+
 test('the measured ridge lies between two lower pitches and two higher end stacks', () => {
   near(top(7.1, 2), 7.288, 0.045)
   near(top(7.1, 5.336), 9.474, 0.012)

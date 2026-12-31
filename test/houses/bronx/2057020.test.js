@@ -44,6 +44,25 @@ test('twin belfries are open; the pitched nave steps down twice behind them', ()
   assert.equal(top(1, 42), undefined)
 })
 
+test('the keyed oculus and arcade have glazing behind the brick face', () => {
+  near(hit(10, 13.72).d, 0.17)
+  for (const sign of [-1, 1]) {
+    near(hit(10 + sign * 0.54, 13.72).d, 0.11)
+    near(hit(10, 13.72 + sign * 0.55).d, 0.095)
+  }
+  for (let i = 0; i < 12; i++) {
+    const rim = a => hit(10 + 1.7 * Math.cos(a), 13.72 + 1.7 * Math.sin(a)).d
+    near(rim(i * Math.PI / 6), -0.253)
+    near(rim((i + 0.5) * Math.PI / 6), -0.16)
+  }
+  for (let i = 0; i < 6; i++) {
+    const x = 6.05 + 1.58 * i
+    near(hit(x, 9.7).d, 0.16)
+    near(hit(x, 10.95).d, -0.016)
+    near(hit(x, 11.41).d, -0.2)
+  }
+})
+
 test('arched entrance, six lights, central roundel and projecting stair', () => {
   for (let i = 0; i < 6; i++) assert.equal(hit(6.05 + 1.58 * i, 9.7).kind, 9.375)
   assert.equal(hit(10, 13.62).kind, 9.375)

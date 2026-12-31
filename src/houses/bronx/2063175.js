@@ -1,5 +1,8 @@
 import earcut from 'earcut'
-import { rowFrame } from '../../row-frame.js'
+import { sashFrame } from '../../kit/sash.js'
+import { turned } from '../../kit/profiles.js'
+import { trimBands } from '../../kit/trim.js'
+import { brickFace, rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
 import { lettering } from '../../lettering.js'
 import { frontPlan } from '../../kit/plan.js'
@@ -31,16 +34,14 @@ function roof(f, ring) {
   }
 }
 
-const brick = 0x994e3d, joint = 0xc38d72, stone = 0xd3bea1, cap = 0xe2d4bc
-const green = 0x184137, iron = 0x373330, dark = 0x422f2c
+const brick = 0x994e3d, faceBrick = 0x90493e, joint = 0xd4ad93, stone = 0xd3bea1, cap = 0xe2d4bc
+const green = 0x184137, edgeGreen = 0x2b594b, deepGreen = 0x0e2b25
+const iron = 0x373330, dark = 0x422f2c
 const centre = 15.87
 const bays = [3.17, 7.04, 10.94, 20.91, 24.72, 28.6]
 
 function wall(f, l, b, r, t) {
-  panel(f, l, b, r, t, 0, brick)
-  for (let y = Math.ceil((b + 0.01) / 0.079) * 0.079; y < t - 0.01; y += 0.079) {
-    panel(f, l, y, r, y + 0.007, 0.009, 0xa96250)
-  }
+  panel(f, l, b, r, t, 0, faceBrick, brickFace)
 }
 
 // Complete the opening with an elliptical head. Each sector has a dark soffit,
@@ -58,7 +59,7 @@ function arch(f, x, base, spring, w, portal) {
   }
   for (let i = 0; i < n; i++) {
     const a = arc(i, 0, 0), b = arc(i + 1, 0, 0)
-    face([a, b, [b[0], 6.55, 0], [a[0], 6.55, 0]], brick)
+    face([a, b, [b[0], 6.55, 0], [a[0], 6.55, 0]], faceBrick, brickFace)
     face([a, b, arc(i + 1, 0, z), arc(i, 0, z)], dark)
     face([[x, spring, z], arc(i, 0, z), arc(i + 1, 0, z)], fill, portal ? 0 : 9.375)
     const ring = (l, r, inner, outer, depth, color) =>
@@ -68,8 +69,17 @@ function arch(f, x, base, spring, w, portal) {
     ring(i + 0.065, i + 0.935, 0, extent, 0.043, i === (n - 1) / 2 ? cap : i % 3 ? brick : 0x783725)
     if (portal) {
       face([[x, spring, -0.114], arc(i, -0.41, -0.114), arc(i + 1, -0.41, -0.114)], 0x626561, 9.375)
-      ring(i, i + 1, -0.427, -0.38, -0.07, iron)
-    } else ring(i, i + 1, -0.054, 0, -0.074, iron)
+      // Moulded green casing between the divided fanlight and brick head.
+      ring(i, i + 1, -0.427, -0.37, -0.066, edgeGreen)
+      ring(i, i + 1, -0.37, -0.075, -0.087, green)
+      for (const [offset, depth] of [[-0.37, -0.066], [-0.075, -0.04]]) {
+        face([arc(i, offset, depth), arc(i + 1, offset, depth),
+          arc(i + 1, offset, -0.087), arc(i, offset, -0.087)], deepGreen)
+      }
+      ring(i, i + 1, -0.075, 0, -0.04, deepGreen)
+      face([arc(i, -0.427, -0.066), arc(i + 1, -0.427, -0.066),
+        arc(i + 1, -0.427, -0.114), arc(i, -0.427, -0.114)], deepGreen)
+    } else ring(i, i + 1, -0.054, 0, -0.074, 0x897f6e)
   }
 }
 
@@ -87,14 +97,69 @@ function readingRoom(f, x) {
   box(x - w, 1.5, -0.15, x + w, 2.8, 0.052, stone)
   box(x - w - 0.04, 2.72, -0.19, x + w + 0.04, 2.85, 0.14, cap)
   arch(f, x, 2.85, 5.45, w, false)
-  for (const edge of [x - w, x + w - 0.053, x - 0.027]) {
-    box(edge, 2.85, -0.18, edge + 0.053, edge === x - 0.027 ? 6.23 : 5.46, -0.081, 0x756e60)
+  // The mesh screen reads as a dark field; resolve the larger metal T-bars.
+  sashFrame(f, x - w, 2.85, x + w, 5.46, {
+    stiles: [0.053, -0.18, -0.081, 0x897f6e], rails: [0.067, -0.18, -0.063, 0x897f6e],
+    at: [2.86, 4.13, 5.41],
+  })
+  box(x - 0.027, 2.85, -0.18, x + 0.027, 6.23, -0.081, 0x998f80)
+}
+
+function doorLeaf(f, side) {
+  const a = centre + side * 0.36, post = centre + side * 0.762
+  const jamb = centre + side * 0.954
+  f.box(a - 0.352, 1.98, -0.17, a + 0.352, 4.16, -0.096, green)
+  panel(f, a - 0.26, 3, a + 0.26, 4.04, -0.082, 0x4a524e, 9.375)
+  sashFrame(f, a - 0.294, 2.966, a + 0.294, 4.074, {
+    stiles: [0.034, -0.1, -0.046, edgeGreen], rails: [0.034, -0.1, -0.046, edgeGreen],
+    at: [2.966, 4.04], inset: 0.034,
+  })
+  panel(f, a - 0.272, 2.134, a + 0.272, 2.91, -0.077, deepGreen)
+  f.box(a - 0.233, 2.18, -0.08, a + 0.233, 2.865, -0.048, green)
+  const pull = centre + side * 0.082
+  f.box(pull - 0.023, 2.953, -0.09, pull + 0.023, 3.187, 0.024, 0xd9ac55)
+  f.box(post - 0.041, 1.98, -0.162, post + 0.041, 4.16, -0.01, cap)
+  // The green side posts step forward of the narrow pale door stops.
+  trimBands(f, jamb - 0.135, jamb + 0.135, [
+    [1.98, 2.53, 0.014, -0.18, 0.062, green],
+    [2.53, 2.59, 0.028, -0.18, 0.09, edgeGreen],
+    [2.59, 4.32, 0, -0.18, 0.024, green],
+    [4.32, 4.41, 0.02, -0.18, 0.064, deepGreen],
+    [4.41, 4.48, 0.056, -0.18, 0.115, edgeGreen],
+    [4.48, 4.84, 0.04, -0.18, 0.083, green],
+  ])
+}
+
+function lantern(f, x) {
+  const z = 0.295
+  f.box(x - 0.064, 4.145, 0, x + 0.064, 4.25, z, iron)
+  const metal = profile => turned(f, x, z, { profile, color: iron, segments: 8 })
+  metal([[4.07, 0.022], [4.17, 0.101], [4.25, 0.085], [4.34, 0.154]])
+  turned(f, x, z, { profile: [[4.34, 0.141], [4.66, 0.141]], color: 0x847661, segments: 8 })
+  for (const s of [-0.127, 0, 0.127]) {
+    const d = s ? z : z + 0.136
+    f.box(x + s - 0.018, 4.32, d - 0.024, x + s + 0.018, 4.68, d + 0.024, iron)
   }
-  for (const y of [2.86, 4.13, 5.41]) box(x - w, y, -0.18, x + w, y + 0.067, -0.063, 0x716b60)
-  // Fine grille behind the heavy meeting rails.
-  for (let i = -5; i <= 5; i++) {
-    const s = i * 0.13, t = 5.45 + 0.74 * Math.sqrt(1 - (s / 0.76) ** 2)
-    panel(f, x + s, 2.86, x + s + 0.014, t, -0.133, 0x666764)
+  metal([[4.66, 0.14], [4.68, 0.182], [4.73, 0.182], [4.89, 0.018]])
+}
+
+// Clip each inner rake to the top of the frieze. Both slopes share the ridge.
+function pediment(f) {
+  const slope = 1.618 / 3.018
+  const profile = [
+    [8.51, 0.152, 0x8b7862], [8.65, 0.263, stone], [8.73, 0.263, 0x69594b],
+    [8.73, 0.34, cap], [8.79, 0.34, 0x826e59], [8.89, 0.375, stone],
+    [8.89, 0.406, cap], [8.969, 0.406, stone], [8.969, -0.16],
+  ]
+  for (const side of [-1, 1]) {
+    const end = ([y, z]) => {
+      const run = Math.min(3.018, (y - 7.23) / slope)
+      return [centre + side * run, y - run * slope, z]
+    }
+    for (let i = 1; i < profile.length; i++) {
+      const a = profile[i - 1], b = profile[i]
+      f.face([[centre, a[0], a[1]], end(a), end(b), [centre, b[0], b[1]]], a[2])
+    }
   }
 }
 
@@ -103,41 +168,28 @@ function entrance(f) {
   wall(f, x - 1.12, -0.67, x + 1.12, 1.98)
   arch(f, x, 1.98, 4.87, 1.12, true)
   box(x - 0.026, 4.87, -0.117, x + 0.026, 5.805, -0.063, iron)
-  box(x - 1.12, 4.65, -0.18, x + 1.12, 4.88, 0.052, green)
+  trimBands(f, x - 0.82, x + 0.82, [
+    [4.16, 4.34, 0, -0.18, 0.004, green],
+    [4.34, 4.41, 0.01, -0.18, 0.05, edgeGreen],
+    [4.41, 4.5, 0, -0.18, 0.012, deepGreen],
+    [4.5, 4.56, 0, -0.18, 0.064, edgeGreen],
+    [4.56, 4.84, 0, -0.18, 0.052, deepGreen],
+  ])
   box(x - 1.18, 4.84, -0.18, x + 1.18, 4.907, 0.109, 0x11302c)
   lettering(f, '4100', x, 4.68, 0.069, 0.42, 0.126, cap, 0.84, 0)
   for (const side of [-1, 1]) {
-    const a = x + side * 0.36, post = x + side * 0.762, lamp = x + side * 1.45
-    box(a - 0.352, 1.98, -0.17, a + 0.352, 4.32, -0.096, green)
-    panel(f, a - 0.294, 2.965, a + 0.294, 4.218, -0.082, 0x46605a, 9.375)
-    for (let i = -3; i <= 3; i++) panel(f, a + i * 0.083, 2.966, a + i * 0.083 + 0.015, 4.217, -0.06, iron)
-    panel(f, a - 0.272, 2.134, a + 0.272, 2.856, -0.077, 0x12332b)
-    panel(f, a - 0.233, 2.18, a + 0.233, 2.811, -0.061, green)
-    const pull = x + side * 0.082
-    box(pull - 0.023, 2.953, -0.09, pull + 0.023, 3.187, 0.024, 0xd9ac55)
-    box(post - 0.041, 1.98, -0.162, post + 0.041, 4.3, -0.01, cap)
-    box(lamp - 0.064, 4.145, 0, lamp + 0.064, 4.25, 0.29, iron)
-    box(lamp - 0.109, 4.207, 0.196, lamp + 0.109, 4.61, 0.394, 0xb59f78)
-    for (const s of [-0.128, 0.103]) box(lamp + s, 4.19, 0.171, lamp + s + 0.025, 4.61, 0.408, iron)
-    box(lamp - 0.153, 4.61, 0.138, lamp + 0.153, 4.682, 0.456, iron)
-    face([[lamp - 0.15, 4.67, 0.45], [lamp + 0.15, 4.67, 0.45], [lamp, 4.85, 0.289]], iron)
+    doorLeaf(f, side)
+    lantern(f, x + side * 1.55)
+    const impost = x + side * 1.29
+    box(impost - 0.17, 4.66, -0.02, impost + 0.17, 4.88, 0.043, stone)
     const pier = x + side * 2.63
     box(pier - 0.24, 1.48, -0.09, pier + 0.24, 6.63, 0.085, stone)
   }
   // Lettered frieze and paired raking cornices.
   box(x - 2.93, 6.55, -0.1, x + 2.93, 7.21, 0.143, stone)
   lettering(f, 'THE NEW YORK PUBLIC LIBRARY', x, 6.79, 0.156, 5.12, 0.202, 0x8e7861, 0.8, 0)
-  face([[x - 2.95, 7.21, 0.152], [x + 2.95, 7.21, 0.152], [x, 8.855, 0.152]], brick)
-  for (const side of [-1, 1]) {
-    const edge = x + side * 3.018
-    for (const [offset, thickness, z, c] of [[-0.14, 0.14, 0.31, stone], [0, 0.079, 0.406, cap]]) {
-      const low = 7.272 + offset, high = 8.89 + offset
-      face([[x, high, z], [edge, low, z], [edge, low + thickness, z], [x, high + thickness, z]], c)
-      for (const y of [0, thickness]) {
-        face([[x, high + y, z], [edge, low + y, z], [edge, low + y, -0.16], [x, high + y, -0.16]], c, 0, y ? 1 : 0.63)
-      }
-    }
-  }
+  face([[x - 2.95, 7.21, 0.152], [x + 2.95, 7.21, 0.152], [x, 8.855, 0.152]], faceBrick, brickFace)
+  pediment(f)
   face([[x - 1.32, 8.22, -0.153], [x + 1.32, 8.22, -0.153], [x, 8.86, -0.153]], brick)
   box(x - 3.03, 7.156, -0.15, x + 3.03, 7.252, 0.336, cap)
   const round = (i, r, z) => [x + r * Math.sin(i * Math.PI / 16), 7.95 + r * Math.cos(i * Math.PI / 16), z]

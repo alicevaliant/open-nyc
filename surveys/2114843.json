@@ -77,7 +77,7 @@
         720
       ],
       "sha256": "66e499754bcf5941d25021ea58d79842cb809a6d4aedad2908b68c3ed4d6d575",
-      "observed": "Fieldstone front with red brick trim, four tall lower windows, five above, twelve lights to each sash, three gabled dormers with narrower grids, dark broken-slope roof under pale trim. Barred basement windows. Projecting white porch and steps at centre, two posts, divided transom, panelled door and side rails. Dark plaque on right, white cornice with repeated blocks.",
+      "observed": "Fieldstone front with red brick trim, four tall lower windows, five above, twelve lights to each sash, three gabled dormers with narrower grids, dark broken-slope roof under pale trim. Barred basement windows. The central white porch has steps, two posts and side rails. Five dark transom lights (about x 452–529, y 386–397) span more than the panelled door below (x 465–516). White fields flank the casing behind two low grey ledges. Pale trim frames inset triangular dormer faces; horizontal boards show on the left side of the right dormer. Dark plaque on right, white cornice with repeated blocks.",
       "frontControlsMetres": [
         [
           0,
@@ -245,7 +245,7 @@
     ],
     "validation": "Front, return, link, rear: [x0,x1,d0,d1], count, median absolute vertical error, number within 0.50 m against the packed model. Compare every return in each rectangle with highest triangle at its own position. Same scan used to choose profiles, not a held-out test.",
     "stacks": "Returns above 11.85 m between d 6 and 7.7: 3 at x 2.6–5 median 12.86 m and 5 at x 12.3–14.6 median 12.92. A further 5 at x 12.3–14.6 and d 15–16.6 have median 12.73.",
-    "porch": "11 returns between 4 and 5 m at x 7–10, d −2 to −0.1 give median 4.63 m above grade. Stair rises of 0.37 m at d −2.65, 0.60 m at −2.07 and 1.01 m at −1.78 suggest a near-metre landing. Tread count and rail spacing estimated."
+    "porch": "11 returns between 4 and 5 m at x 7–10, d −2 to −0.1 give median 4.63 m above grade. Stair rises of 0.37 m at d −2.65, 0.60 m at −2.07 and 1.01 m at −1.78 suggest a near-metre landing. Tread count and rail spacing estimated. Projecting the model onto the front plane puts the transom glazing at x 452–530, y 383–396. The door and transom widths are about 1.06 and 1.66 m; ledge depth and casing relief are inferred."
   },
-  "caveats": "One 2008 view, not evidence of present condition. Stone bond and lintel bosses are illustrative. Window screens and hardware simplified; grille behind stair partly hidden. Sides and rear kept plain. Rear roofs rely on laser profiles, with approximate valleys, no individual small projections, and only sparse support for chimney extents. Park vegetation and path belong to the existing city scene."
+  "caveats": "One 2008 view, not evidence of present condition. Stone bond, rounded lintel bosses and the repeating dormer board profile are illustrative. Window screens and hardware simplified; grille behind stair partly hidden. Sides and rear kept plain. Rear roofs rely on laser profiles, with approximate valleys, no individual small projections, and only sparse support for chimney extents. Park vegetation and path belong to the existing city scene."
 }

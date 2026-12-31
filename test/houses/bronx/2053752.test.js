@@ -95,3 +95,18 @@ test('Allerton roof retains the two recesses and the clear gap between raised po
   assert.equal(above(3, 13), undefined)
   assert.equal(above(18, 17), undefined)
 })
+
+test('Allerton: recessed door lights, central joint, right crossbar and three canopy grooves', () => {
+  for (const x of [15.85, 16.85]) {
+    near(front(x, 2.78).z, -0.075)
+    near(front(x, 3.09).z, -0.014)
+  }
+  near(front(16.345, 2.84).z, -0.2)
+  near(front(16.85, 2.13).z, -0.041)
+  near(front(15.85, 2.13).z, -0.075)
+  near(front(16.437, 2.22).z, 0.106)
+  for (let i = 0; i < 3; i++) {
+    near(front(16.5, 4.12 + 0.101 * i).z, 2.1)
+    near(front(16.5, 4.173 + 0.101 * i).z, 2.047)
+  }
+})

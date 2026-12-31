@@ -37,7 +37,7 @@
         960,
         720
       ],
-      "observed": "Eastward. Two rows in grey and warm brown rubble with pale joints. Five upper sashes, four larger lower ones flanking the white door. Black shutters and white muntins, side lights and fluted pilasters, a gabled hood on two square posts over stone steps; downpipe at left. A pitched roof with two light stacks. Trees hide the right corner and portions of the lower sashes. Iron fence in foreground."
+      "observed": "Eastward. Two rows in grey and warm brown rubble with pale joints. Five upper sashes, four larger lower ones flanking the white door. Six-over-six glazing where clear, pale above the meeting rails and dark below. The black shutters show broad panels, with the cross-rail higher on the outer leaves than on those over the porch. White muntins, side lights and fluted pilasters, a gabled hood on two square posts over stone steps. A broad white rake frames a darker triangle with a horizontal moulding at its foot; downpipe at left. A pitched roof with two light stacks. Trees hide the right corner and portions of the lower sashes. Iron fence in foreground."
     }
   ],
   "fit": {
@@ -119,9 +119,9 @@
         315
       ]
     ],
-    "projection": "Pinhole at [7.223,1.426,−15.908] in x,y,d; extrinsic y,x,z rotations 0.01423, 0.14514, 0.015 radians, focal 1117 px, principal point 480,360. After adjusting image roll, raising the sidelights and lowering the porch peak, median 1.75 px across these ten fitting controls. This is a registration, not a holdout: stacks, eaves and threshold remain roughly 6–14 px uncertain. The Commons location gives the side, not the solved camera distance."
+    "projection": "Pinhole at [7.223,1.426,−15.908] in x,y,d; extrinsic y,x,z rotations 0.01423, 0.14514, 0.015 radians, focal 1117 px, principal point 480,360. After adjusting image roll, raising the sidelights and lowering the porch peak, median 1.75 px across these ten fitting controls. This is a registration, not a holdout: stacks, eaves and threshold remain roughly 6–14 px uncertain. The Commons location gives the side, not the solved camera distance. The shutter cross-rails near (285,287), (539,296) and (93,446) project in the model to about (287,284), (535,293) and (93,445)."
   },
   "caveats": [
-    "Wall plane estimated from a single view. Depth and end chimney widths approximate. The rear and end walls have inferred material only; no unseen openings reconstructed. Iron fence, banners and vegetation not reconstructed."
+    "Wall plane estimated from a single view. Depth and end chimney widths approximate. The rear and end walls have inferred material only; no unseen openings reconstructed. Iron fence, banners and vegetation not reconstructed. Shutter and sash depths, the portico trim section and individual rubble shapes are inferred. Clear bays guide the obscured ones; the contrast between the upper and lower panes may be reflections or shades."
   ]
 }

@@ -1,10 +1,11 @@
 import earcut from 'earcut'
-import { rowFrame } from '../../row-frame.js'
+import { sashFrame } from '../../kit/sash.js'
+import { brickFace, rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
 import { lettering } from '../../lettering.js'
 import { frontPlan } from '../../kit/plan.js'
 
-const buff = 0xd6b082, mortar = 0xad875e, jamb = 0xf3ddba, precast = 0xbca381
+const buff = 0xd6b082, jamb = 0xf3ddba, precast = 0xbca381
 const aluminum = 0xbcbab0, light = 0xe5e1cf, dark = 0x413b36, shadow = 0x6a635b
 const cement = 0xa59682, step = 0xc5b9a3, gate = 15.35
 
@@ -41,7 +42,7 @@ function shell(f, ring) {
 }
 
 // Build only the solid intervals between bands. On the right the wall steps
-// back below its higher coping. The thin mortar courses stop at every return.
+// back below its higher coping. Keep the bond continuous across panels.
 function masonry(f, l, r, h, z, windows) {
   const levels = [...new Set([-0.64, h, ...windows.flatMap(([, y, , t]) => [y, t])])].sort((a, b) => a - b)
   for (let i = 1; i < levels.length; i++) {
@@ -50,15 +51,7 @@ function masonry(f, l, r, h, z, windows) {
     const edges = [l, r, ...gaps.flatMap(([a, , e]) => [a, e])].sort((a, b) => a - b)
     for (let j = 0; j < edges.length; j += 2) {
       const a = edges[j], e = edges[j + 1]
-      panel(f, a, b, e, t, z, buff)
-      for (let row = Math.ceil((b + 0.006) / 0.079); row * 0.079 < t - 0.006; row++) {
-        const y = row * 0.079
-        panel(f, a, y - 0.005, e, y + 0.005, z + 0.009, row % 4 ? 0xc9a475 : mortar)
-        for (let x = 0.23 * (row % 6); x < e; x += 1.38) {
-          if (x > a + 0.01 && x < e - 0.01 && y + 0.076 < t)
-            panel(f, x, y + 0.005, x + 0.009, y + 0.074, z + 0.009, 0xc8a575)
-        }
-      }
+      panel(f, a, b, e, t, z, buff, brickFace)
     }
   }
   for (const [a, y, e, top] of windows) {
@@ -109,20 +102,34 @@ function windowBand(f, [l, y, r, h, count, rows], z, tilted) {
 function entrance(f) {
   const { box } = f
   const [l, y, r, h] = portal, middle = (l + r) / 2
-  panel(f, l, y, r, h, -0.23, aluminum)
+  // One uninterrupted transom over two separately glazed leaves. The kick
+  // plates are deeper than the heads; leave a dark joint between the stiles.
+  box(l, 3.16, -0.23, r, 3.216, -0.064, aluminum)
+  box(l, h - 0.04, -0.23, r, h, -0.052, aluminum)
+  for (const x of [l, r - 0.044]) box(x, 3.216, -0.23, x + 0.044, h - 0.04, -0.052, aluminum)
+  panel(f, l + 0.044, 3.216, r - 0.044, h - 0.04, -0.204, 0x393835, 9.375)
+  panel(f, middle - 0.01, y, middle + 0.01, 3.16, -0.2, dark)
   for (const a of [l, middle]) {
     const b = a + (r - l) / 2
-    box(a + 0.015, y, -0.22, b - 0.015, 3.18, -0.09, light)
-    panel(f, a + 0.135, 1.365, b - 0.135, 3.017, -0.075, 0x3a403f, 9.375)
+    const left = a === l ? l : a + 0.01, right = a === l ? b - 0.01 : b
+    sashFrame(f, left, y, right, 3.16, { stiles: [0.146, -0.23, -0.014, light] })
+    const p = left + 0.146, q = right - 0.146
+    box(p, y, -0.23, q, 1.36, -0.014, aluminum)
+    box(p, 2.995, -0.23, q, 3.16, -0.014, light)
+    panel(f, p, 1.36, q, 2.995, -0.075, 0x252d2d, 9.375)
+    if (a === middle) box(p, 2.115, -0.09, q, 2.15, -0.041, shadow)
     const u = a === l ? middle - 0.092 : middle + 0.092
-    box(u - 0.022, 1.99, -0.1, u + 0.022, 2.42, 0.015, shadow)
+    for (const bottom of [1.85, 2.34]) box(u - 0.018, bottom, -0.014, u + 0.018, bottom + 0.04, 0.066, shadow)
+    box(u - 0.021, 1.85, 0.066, u + 0.021, 2.38, 0.106, aluminum)
   }
-  panel(f, l + 0.044, 3.216, r - 0.044, h - 0.04, -0.204, 0x494542, 9.375)
   lettering(f, '2740', middle, 3.45, -0.175, 0.41, 0.144, light, 1, 0)
   box(14.52, 2.22, 0, 14.92, 2.85, 0.36, shadow)
-  // Three lines on the aluminum edge of the projecting flat canopy.
-  box(13.89, 4.079, -0.12, 19.35, 4.47, 2.1, aluminum)
-  for (const b of [4.115, 4.227, 4.345]) panel(f, 13.89, b, 19.35, b + 0.018, 2.112, shadow)
+  // The three shadow lines divide the folded edge into four shallow lips.
+  box(13.89, 4.079, -0.12, 19.35, 4.47, 2.047, shadow)
+  for (let i = 0; i < 4; i++) {
+    const y = 4.079 + i * 0.101
+    box(13.89, y, 2.047, 19.35, y + 0.088, 2.1, aluminum)
+  }
   for (const a of [15.1, 17.26]) box(a, 4.046, 0.89, a + 0.352, 4.082, 1.08, 0xf9dea6, 9)
 }
 

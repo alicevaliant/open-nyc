@@ -69,7 +69,7 @@
         720
       ],
       "sha256": "096be4ce4d01ed847f05cf8106f61aa244d4b8a8718aa77ca6c7fb97f8363a11",
-      "observed": "Red brick above barred low lights, pale apron blocks under round-headed windows and a raised entrance at 4100. Paired green doors, divided fanlight, paired dark lanterns, central piers and inscribed frieze. Triangular pediment with brick field and pale circular book device. Multiple trees hide the windows. Iron balusters flank the stone steps behind parked cars.",
+      "observed": "Red brick above barred low lights, pale apron blocks under round-headed windows and a raised entrance at 4100. Paired green doors below a divided fanlight. Two screened door lights at about y 470–514 sit above solid panels. Narrow pale strips at the sides, broader green posts with raised bases and stepped heads, a layered crosspiece and two dark lanterns with pointed caps. Central piers and inscribed frieze. Triangular pediment with brick field and pale circular book device. The pale band on the pediment slopes has a bright bead above a shaded inner lip (apex y 269–287). The right reading-room window shows a fine diamond screen over a much heavier cross. Trees mask much of the glazing. Iron balusters flank the stone steps behind parked cars.",
       "frontControlsMetres": [
         [
           8,
@@ -138,7 +138,7 @@
           514
         ]
       ],
-      "reading": "Estimated plane [x,height] across the visible centre, anchored by parapet height, step and approximate grade. Photo bounds [left,top,right,bottom] at midpoints cover four arches and portal; left arch clipped, branches mask parts of three. Adjusted pier positions and common spring after overlay. Projected packed jamb, crown and sill extents on that plane: median absolute displacement 0.74 px, maximum 3.34 px over 20 marks. Fit to selected marks, not a check on depth or unseen corners."
+      "reading": "Estimated plane [x,height] across the visible centre, anchored by parapet height, step and approximate grade. Photo bounds [left,top,right,bottom] at midpoints cover four arches and portal; left arch clipped, branches mask parts of three. Adjusted pier positions and common spring after overlay. Projected packed jamb, crown and sill extents on that plane: median absolute displacement 0.74 px, maximum 3.34 px over 20 marks. Fit to selected marks, not a check on depth or unseen corners. On the same plane, the two model door lights project to x 378–403 and 411–436 at y 469–515, a few pixels left of the photograph. The pediment profile projects from y 269 to 287 at the ridge, about 4 px right of the photographed apex."
     }
   ],
   "fit": {
@@ -248,5 +248,5 @@
     "edges": "23 returns between 7.94 and 9.99 m at x 4–31, d −0.25 to 0.55 give 8.24 m median. At x 10–22, d 8.85–9.75, 20 over 9.4 m give 9.845 m. Model parapets higher than roof surfaces.",
     "steps": "At x 15.75, d −3.94 and −3.03, rises 0.31 and 0.82 m. At x 15.97, d −2.14, rise 1.31 m. At x 16.74, d −0.94, rise 2 m. Fit a short upper landing and steps, not a measured tread survey."
   },
-  "caveats": "The outermost arch on each side is inferred by continuing the photographed rhythm. Foliage and vehicles obscure sash divisions, lower grilles, lamps and steps. Stair depth and heights use sparse points. Frieze, roundel, masonry and metalwork simplified. No fence, plantings or posters. Side and rear walls continue the principal materials without guessed openings. Laser-supported upper volumes have approximate boundaries and unknown use."
+  "caveats": "The outermost arch on each side is inferred by continuing the photographed rhythm. Foliage and vehicles obscure sash divisions, lower grilles, lamps and steps. Stair depth and heights use sparse points. Frieze, roundel, masonry and metalwork simplified. Fine mesh is represented by the tone of the glass. Casing relief, lamp sections and cornice projections are estimates from one view. No fence, plantings or posters. Side and rear walls continue the principal materials without guessed openings. Laser-supported upper volumes have approximate boundaries and unknown use."
 }

@@ -80,3 +80,28 @@ test('Six recessed lights, two attic sashes, raised entrance and stepped approac
   for (let j = 0; j < 7; j++) near(top(10.16, 0.04 - 0.29 * j).y, (7 - j) * 1.31 / 8 + 0.002)
   assert.equal(top(11, -17.2), undefined)
 })
+
+test('Four shallow brick recesses flank the two glazed gable openings', () => {
+  for (const [x, d] of [[4.57, 0], [17.18, -0.17]]) {
+    for (const side of [-1, 1]) {
+      const recess = front(x + side * 1.35, 7.85)
+      near(recess.d, d + 0.091)
+      assert.equal(recess.kind, 0.125)
+      near(front(x + side * 0.62, 7.85).d, d)
+      near(front(x + side * 1.35, 9.06).d, d)
+    }
+  }
+})
+
+test('Open bow over a straight tie; porch shoulders stand off the glazed entry', () => {
+  near(front(10.88, 8.54).d, 1.605)
+  near(front(10.88, 8.76).d, 2.042)
+  near(front(10.88, 8.97).d, 1.603)
+  for (const side of [-1, 1]) {
+    const x = 10.9 + side * 1.5
+    near(front(x, 4.94).d, 1.29)
+    const pane = front(x, 4.34)
+    near(pane.d, 1.683)
+    assert.ok(pane.kind > 9.3)
+  }
+})

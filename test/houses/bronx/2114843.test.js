@@ -69,6 +69,30 @@ test('Van Cortlandt House: nine recessed double sashes under the three projectin
   near(above(8.45, -0.87).y, 4.6875)
 })
 
+test('Van Cortlandt House: five recessed transom lights above a narrower door and low side ledges', () => {
+  const x = 8.45
+  for (let i = -2; i <= 2; i++) {
+    const pane = front(x + i * 0.332, 3.75)
+    assert.equal(pane.kind, 9.375)
+    near(pane.z, -0.095)
+    if (i < 2) near(front(x + (i + 0.5) * 0.332, 3.75).z, -0.04)
+  }
+  for (const s of [-1, 1]) {
+    near(front(x + s * 0.5, 2.2).z, -0.03)
+    near(front(x + s * 0.67, 2.2).z, 0.158)
+    near(front(x + s * 1.18, 2.2).z, 0.063)
+    near(front(x + s * 1.18, 1.36).z, 1.398)
+  }
+})
+
+test('Van Cortlandt House: three dormer fields behind their projecting rakes and horizontal trim', () => {
+  for (const x of [3.58, 8.39, 13.342]) {
+    near(front(x, 10.67).z, 0.25)
+    near(front(x, 10.485).z, 0.344)
+    for (const s of [-1, 1]) near(front(x + s * 0.42, 10.67).z, 0.327)
+  }
+})
+
 test('Van Cortlandt House: folded hip, three high stacks, much lower link and rear ridge', () => {
   near(above(6.32, 4).y, 11.48)
   near(above(13.6, 10).y, 11.48)

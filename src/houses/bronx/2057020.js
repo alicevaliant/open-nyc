@@ -1,4 +1,8 @@
-import { rowFrame } from '../../row-frame.js'
+import { brickFace, rowFrame } from '../../row-frame.js'
+import { archHead } from '../../kit/arches.js'
+import { turned } from '../../kit/profiles.js'
+import { roundel } from '../../kit/roundels.js'
+import { rectReveal, sashFrame } from '../../kit/sash.js'
 import { panel } from '../../kit/panel.js'
 import { bars } from '../../kit/bars.js'
 import { trimBands } from '../../kit/trim.js'
@@ -6,6 +10,7 @@ import { trimBands } from '../../kit/trim.js'
 // East Gun Hill Road. Local x runs toward Holland Avenue; +z is out.
 const buff = 0xc2a171, ochre = 0xa98960, stone = 0xab937b, cream = 0xd2baa0
 const trim = 0x867360, iron = 0x393333, glass = 0x383638
+const lead = 0x7f746c
 const patina = 0x548478, slate = 0x3c4d4a
 
 // Ring of stone and the reveal underneath. The belfry arches have
@@ -23,18 +28,63 @@ function arc({ face }, x, y, w, h, back, out, trimWidth, color, fill, full = fal
   }
 }
 
-function windowBay(f, x, base, spring, w) {
+function windowBay(f, x, base, spring, w, depth = 0.024) {
   const { box } = f
-  panel(f, x - w, base, x + w, spring, 0.024, glass, 9.375)
-  for (const sign of [-1, 1]) {
-    const u = x + sign * (w + 0.06)
-    box(u - 0.077, base, 0, u + 0.077, spring, 0.119, stone)
-    box(u - 0.12, spring - 0.34, 0.09, u + 0.12, spring + 0.03, 0.21, trim)
+  const l = x - w, r = x + w
+  panel(f, l, base, r, spring, depth, glass, 9.375)
+  rectReveal(f, l, base, r, spring, { from: 0.13, to: depth, color: trim, light: [1, 0.7, 0.56, 0.82] })
+  sashFrame(f, l, base, r, spring, {
+    rails: [0.115, depth + 0.042, 0x615952], at: [base + 0.44, base + 1.11],
+  })
+  for (const u of [l - 0.078, r + 0.078]) {
+    box(u - 0.078, base, 0, u + 0.078, spring, 0.13, stone)
+    box(u - 0.11, spring - 0.19, 0.09, u + 0.11, spring + 0.025, 0.23, cream)
   }
-  for (const y of [base + 0.39 * (spring - base), base + 0.9 * (spring - base)])
-    panel(f, x - w, y, x + w, y + 0.055, 0.06, trim)
-  arc(f, x, spring, w, 0.84, 0.049, 0.2, 0.156, trim, stone)
-  box(x - w - 0.24, base - 0.138, -0.06, x + w + 0.24, base + 0.043, 0.205, stone)
+  // Pale blind lunette above the glazed rectangle, with a second lip
+  // rolling back to the wall. Paired lips meet over the arcade piers.
+  archHead(f, { x, spring, radius: w, rise: 0.77, segments: 10 }, ({ fan, band }) => {
+    fan(0.016, stone)
+    band(0, 0.016, 0, 0.2, trim)
+    band(0, 0.2, 0.143, 0.2, stone)
+    band(0.143, 0.2, 0.165, 0.12, trim)
+    band(0.165, 0.12, 0.235, 0, stone)
+  })
+  box(l - 0.23, base - 0.138, -0.06, r + 0.23, base + 0.043, 0.205, stone)
+}
+
+function oculus(f) {
+  const x = 10, y = 13.72, segments = 24
+  // Close the brick spandrels out to the enclosing four-metre square.
+  const point = (i, rim) => {
+    const a = i * Math.PI * 2 / segments, u = Math.cos(a), v = Math.sin(a)
+    const r = rim ? 1.64 : 2 / Math.max(Math.abs(u), Math.abs(v))
+    return [x + r * u, y + r * v, 0]
+  }
+  for (let i = 0; i < segments; i++)
+    f.face([point(i, true), point(i + 1, true), point(i + 1), point(i)], buff, brickFace)
+  roundel(f, { x, y, segments }, ({ disc, band }) => {
+    disc(1.64, -0.17, glass, 9.375)
+    band(1.64, -0.17, 1.64, 0.16, trim, 0, 0.65)
+    band(1.64, 0.16, 1.78, 0.16, stone)
+    band(1.78, 0.16, 1.85, 0, trim)
+  })
+  // Raised stones straddle the joints, including the two on the vertical axis.
+  for (let i = 0; i < 12; i++) {
+    const a = i * Math.PI / 6, u = Math.cos(a), v = Math.sin(a)
+    const key = (r, t, z) => [x + r * u - t * v, y + r * v + t * u, z]
+    const corners = [[1.61, -0.085], [1.92, -0.139], [1.92, 0.139], [1.61, 0.085]]
+    const top = corners.map(([r, t]) => key(r, t, 0.253))
+    const foot = corners.map(([r, t]) => key(r, t, 0))
+    f.face(top, cream)
+    for (let j = 0; j < 4; j++) {
+      const k = (j + 1) % 4
+      f.face([top[j], top[k], foot[k], foot[j]], trim)
+    }
+  }
+  for (const s of [-1, 1]) {
+    panel(f, x - 0.068 + s * 0.54, y - 1.59, x + 0.068 + s * 0.54, y + 1.59, -0.11, lead)
+    panel(f, x - 1.59, y - 0.068 + s * 0.55, x + 1.59, y + 0.068 + s * 0.55, -0.095, lead)
+  }
 }
 
 function bells(f) {
@@ -121,12 +171,11 @@ function portico(f) {
   for (let k = 0; k < 4; k++) {
     const x = 5.56 + 2.96 * k
     box(x - 0.42, 1.52, 0.27, x + 0.42, 1.87, 1.12, stone)
-    for (let j = 0; j < 12; j++) {
-      const at = (i, y, r) => [x + Math.cos(i * Math.PI / 6) * r, y, 0.7 + Math.sin(i * Math.PI / 6) * r]
-      face([at(j, 1.87, 0.34), at(j + 1, 1.87, 0.34), at(j + 1, 6.39, 0.275), at(j, 6.39, 0.275)],
-        stone, 0, 0.9 + 0.18 * Math.cos(j * Math.PI / 6))
-    }
-    box(x - 0.36, 6.39, 0.32, x + 0.36, 6.59, 1.08, trim)
+    turned(f, x, 0.7, {
+      profile: [[1.87, 0.405], [1.97, 0.405], [2.05, 0.34], [6.05, 0.275], [6.13, 0.34], [6.39, 0.405]],
+      color: cream, segments: 10,
+    })
+    box(x - 0.41, 6.39, 0.29, x + 0.41, 6.59, 1.11, trim)
     box(x - 0.424, 6.59, 0.27, x + 0.424, 6.73, 1.13, cream)
   }
   box(5.01, 6.73, -0.05, 14.99, 7.39, 1.16, stone)
@@ -147,17 +196,33 @@ function portico(f) {
 
 function front(f) {
   const { box } = f
-  box(0, -0.8, -5.17, 20.1, 17.29, 0, buff)
+  // Keep the full returns; cut the glazing into a separate outer leaf.
+  box(0, -0.8, -5.17, 20.1, 17.29, -0.32, buff)
+  for (const x of [0, 20.1])
+    f.face([[x, 1.8, -0.32], [x, 1.8, 0], [x, 16.5, 0], [x, 16.5, -0.32]], buff)
   box(-0.02, -0.81, -5.18, 20.12, 1.85, 0.04, stone)
-  for (const x of [2.5, 17.3]) {
-    for (const y of [4.05, 8.39, 12.3]) windowBay(f, x, y, y + 2.16, 0.62)
-    box(x - 0.69, -0.51, 0.028, x + 0.69, 2.58, 0.089, 0x562f25)
-  }
-  for (let i = 0; i < 6; i++) windowBay(f, 6.05 + i * 1.58, 8.43, 10.59, 0.555)
-  arc(f, 10, 13.65, 1.56, 1.64, 0.028, 0.213, 0.19, stone, glass, true)
-  for (const s of [-1, 1]) {
-    panel(f, 9.97 + s * 0.52, 12.15, 10.03 + s * 0.52, 15.15, 0.08, trim)
-    panel(f, 8.57, 13.62 + s * 0.55, 11.43, 13.68 + s * 0.55, 0.1, trim)
+  for (const x of [2.5, 17.3]) box(x - 0.69, -0.51, 0.028, x + 0.69, 2.58, 0.089, 0x562f25)
+  const wall = (l, b, r, h) => panel(f, l, b, r, h, 0, buff, brickFace)
+  for (const [bottom, base, top] of [[1.85, 4.05, 7.78], [7.78, 8.39, 11.72], [11.72, 12.3, 16.48]]) {
+    let left = 0
+    const light = (x, y, w) => {
+      wall(left, bottom, x - w, top)
+      wall(x - w, bottom, x + w, y)
+      wall(x - w, y + 2.16, x + w, top)
+      windowBay(f, x, y, y + 2.16, w, -0.16)
+      left = x + w
+    }
+    light(2.5, base, 0.62)
+    if (base === 8.39) {
+      for (let i = 0; i < 6; i++) light(6.05 + i * 1.58, 8.43, 0.555)
+    } else if (base === 12.3) {
+      wall(left, bottom, 8, top)
+      oculus(f)
+      wall(8, 15.72, 12, top)
+      left = 12
+    }
+    light(17.3, base, 0.62)
+    wall(left, bottom, 20.1, top)
   }
   for (const x of [0.36, 4.77, 15.15, 19.74]) {
     box(x - 0.34, 1.85, -0.05, x + 0.34, 16.47, 0.086, buff)

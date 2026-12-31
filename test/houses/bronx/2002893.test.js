@@ -40,7 +40,7 @@ function hit(origin, direction) {
     const distance = ray.origin.distanceTo(p)
     if (distance >= nearest) continue
     nearest = distance
-    result = { d: p.z, y: p.y, kind: detail[a * 3 + 2] }
+    result = { x: p.x, d: p.z, y: p.y, kind: detail[a * 3 + 2] }
   }
   return result
 }
@@ -80,4 +80,34 @@ test('Twin lantern portals flank five fanlights and the splayed stair', () => {
   for (let i = 0; i < 8; i++) near(top(29, -6.27 - i * 0.435).y, (8 - i) * 0.16)
   near(top(21.72, -8.91).y, 0.32)
   assert.equal(top(21.72, -6.34), undefined)
+})
+
+test('Freedman: paired folds under five concentric fanlights, not the flanking doors', () => {
+  const bay = w * TILE / 4096 / 13
+  for (let i = 3; i <= 9; i++) {
+    const x = (i + 0.5) * bay
+    if (i === 3 || i === 9) {
+      near(front(x + 0.65, 3.8).d, 0.092)
+      continue
+    }
+    for (const side of [-1, 1]) {
+      near(front(x + side * 0.60, 4.07).d, 0.105)
+      near(front(x + side * 0.60, 2.71).d, 0.135)
+      near(front(x + side * 0.3, 4.95).d, 0.052)
+    }
+  }
+})
+
+test('Freedman: two inset tiers and alternating caps returned over the middle windows', () => {
+  const bay = w * TILE / 4096 / 13
+  for (let i = 0; i < 13; i++) {
+    const x = (i + 0.5) * bay
+    for (const y of [9.6, 13.15]) {
+      near(front(x + 0.29, y).d, 0.181)
+      near(front(x + 1.2, y).d, 0)
+    }
+    near(hit([x, 9, 0.08], [1, 0, 0]).x, x + 0.709)
+    near(hit([x, 11, -0.32], [0, 1, 0]).y, 11.26)
+    near(front(x + 0.65, 11.17).d, i % 2 ? 0 : -0.46)
+  }
 })

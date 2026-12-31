@@ -1,6 +1,7 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
 import { trimBands } from '../../kit/trim.js'
+import { rectReveal, sashFrame } from '../../kit/sash.js'
 import { lettering } from '../../lettering.js'
 
 // Valentine–Varian House. The west wall faces Bainbridge Avenue. The
@@ -8,10 +9,31 @@ import { lettering } from '../../lettering.js'
 const mortar = 0xb8aea0, stones = [0x706b64, 0x8e8272, 0x787572, 0x867a6b, 0x665f59, 0x928b82, 0x81796f]
 const ivory = 0xf3ecd9, putty = 0xd7cebb, iron = 0x211f24, shadow = 0x474344
 
+// The Bainbridge wall has wandering beds, from thin slips to deep blocks.
+// Shared and slowly varying joint heights keep adjacent courses together.
+const rubble = [0x56545a, 0x807462, 0x706f70, 0x837569, 0x605953, 0x888481, 0x67676a]
+function fieldstone(f, a, b, y, h, i, step, n, z) {
+  const bed = (row, x) => row * step + 0.032 * Math.sin(2.21 * row + 1.93 * x)
+  const foot = x => Math.max(y, bed(i, x) + 0.013)
+  const head = x => Math.min(h, bed(i + 1, x) - 0.011)
+  if (Math.min(head(a) - foot(a), head(b) - foot(b)) < 0.047) return
+  const color = rubble[n % rubble.length]
+  const skew = (n % 6) * 0.005
+  const left = [a + skew, foot(a), z], right = [b - 0.027 + skew, foot(b), z]
+  const crown = [b - skew, head(b), z + 0.006]
+  if (n % 3 && b - a > 0.16) {
+    const shoulder = [a, head(a) - 0.034, z], corner = [a + 0.055, head(a), z + 0.008]
+    f.face([left, right, crown, shoulder], color)
+    f.face([shoulder, crown, corner], color)
+  } else {
+    f.face([left, right, crown, [a + 0.027 - skew, head(a), z + 0.006]], color)
+  }
+}
+
 // Vary the joints as well as the stone colour. Keep a continuous bed
 // behind the shallow relief and use clipping, not glass over masonry.
-function stone(f, l, y, r, h, step = 0.184) {
-  panel(f, l, y, r, h, -0.026, mortar)
+function stone(f, l, y, r, h, { step = 0.168, west = true } = {}) {
+  panel(f, l, y, r, h, -0.026, west ? 0xb4b1aa : mortar)
   for (let i = Math.floor(y / step); i * step < h; i++) {
     const low = Math.max(y, i * step + 0.013), high = Math.min(h, (i + 1) * step - 0.009)
     if (high - low < 0.04) continue
@@ -22,7 +44,8 @@ function stone(f, l, y, r, h, step = 0.184) {
       const a = Math.max(l, x), b = Math.min(end - 0.026, r)
       if (b - a > 0.077) {
         const tilt = ((n % 5) - 2) * 0.008, z = (n % 8) * 0.004
-        f.face([[a, low + Math.abs(tilt), z], [b - 0.015, low, z], [b, high - Math.abs(tilt), z + 0.006],
+        if (west) fieldstone(f, a, b, y, h, i, step, n, z)
+        else f.face([[a, low + Math.abs(tilt), z], [b - 0.015, low, z], [b, high - Math.abs(tilt), z + 0.006],
           [a + 0.021, high, z + 0.006]], stones[n % stones.length])
       }
       x = end
@@ -30,28 +53,43 @@ function stone(f, l, y, r, h, step = 0.184) {
   }
 }
 
-function sash(f, x, y, top, upper) {
-  const { box } = f, half = upper ? 0.366 : 0.46, mid = (y + top) / 2
-  const l = x - half, r = x + half, pane = half - 0.064
-  for (const sign of [-1, 1]) {
-    const u = x + sign * (half - 0.032)
-    box(u - 0.032, y, -0.154, u + 0.032, top, 0.052, ivory)
-    const v = x + sign * (half + 0.026), w = half * sign
-    const a = Math.min(v, v + w), b = Math.max(v, v + w)
-    box(a, y, 0.041, b, top, 0.107, iron)
-    for (const base of [y, mid]) {
-      for (let j = 1; j < 8; j++) {
-        const t = base + j * (mid - y) / 8
-        panel(f, a + 0.032, t, b - 0.032, t + 0.023, 0.116, 0x393539)
-      }
-      box(a, base, 0.108, b, base + 0.041, 0.129, 0x2c2929)
-    }
-    const bar = x + sign * pane / 3
-    panel(f, bar - 0.013, y, bar + 0.013, top, -0.078, ivory)
+// The dark leaves show two broad fields, not rows of slats. Their
+// cross-rails sit well above the sash meeting rail on the outer bays.
+function shutter(f, l, r, y, top, split) {
+  const frame = 0x292931, stile = 0.051, rail = 0.068
+  const middle = y + split * (top - y) - rail / 2
+  f.box(l, y, 0.041, r, top, 0.107, 0x16151b)
+  rectReveal(f, l, y, r, top, { from: 0.107, to: 0.131, color: iron })
+  sashFrame(f, l, y, r, top, {
+    stiles: [stile, 0.131, frame], rails: [rail, 0.131, frame], inset: stile,
+    at: [y, middle, top - rail],
+  })
+  for (const [a, b] of [[y + rail, middle], [middle + rail, top - rail]]) {
+    rectReveal(f, l + stile, a, r - stile, b, {
+      from: 0.131, to: 0.107, color: frame, light: [1.34, 0.83, 0.6, 1],
+    })
   }
-  panel(f, l, y, r, top, -0.121, 0x334353, upper ? 9.375 : 9.25)
-  for (const t of [(mid + y) / 2, (mid + top) / 2]) panel(f, l, t - 0.014, r, t + 0.014, -0.088, ivory)
-  box(l, mid - 0.03, -0.116, r, mid + 0.03, -0.041, ivory)
+}
+
+function sash(f, x, y, top, upper) {
+  const half = upper ? 0.366 : 0.46, mid = (y + top) / 2
+  const l = x - half, r = x + half, pane = half - 0.084
+  sashFrame(f, l, y, r, top, { stiles: [0.064, -0.154, 0.052, ivory] })
+  const split = !upper ? 0.70 : x === 7.24 ? 0.44 : 0.62
+  shutter(f, l - 0.026 - half, l - 0.026, y, top, split)
+  shutter(f, r + 0.026, r + 0.026 + half, y, top, split)
+
+  // Six over six. The pale upper sash runs just outside the dark lower one.
+  for (const [a, b, z, glass] of [[y, mid, -0.121, 0x292631], [mid, top, -0.076, 0x777f87]]) {
+    panel(f, l, a, r, b, z, glass, upper ? 9.375 : 9.25)
+    sashFrame(f, l + 0.064, a, r - 0.064, b, { stiles: [0.02, z + 0.045, ivory] })
+    for (const bar of [x - pane / 3, x + pane / 3]) {
+      panel(f, bar - 0.018, a, bar + 0.018, b, z + 0.037, ivory)
+    }
+    const t = (a + b) / 2
+    panel(f, l, t - 0.018, r, t + 0.018, z + 0.027, ivory)
+  }
+  f.box(l, mid - 0.03, -0.122, r, mid + 0.03, -0.01, ivory)
   trimBands(f, l, r, [
     [y - 0.081, y, 0.049, -0.161, 0.131, ivory],
     [top, top + 0.079, 0.039, -0.164, 0.076, putty],
@@ -79,17 +117,20 @@ function entry(f) {
   lettering(f, '3266', x, 2.93, 0.111, 0.424, 0.101, iron, 1, 0)
   box(x - 1.303, 3.109, -0.052, x + 1.303, 3.255, 1.84, putty)
   box(x - 0.119, 3.051, 0.721, x + 0.119, 3.11, 0.867, iron)
+  // Horizontal bead across the base of the recessed gable.
+  box(x - 1.33, 3.159, 1.763, x + 1.33, 3.222, 1.875, ivory)
   for (const s of [-1, 1]) {
     const u = x + s * 1.149
     box(u - 0.077, 0.631, 1.441, u + 0.077, 3.124, 1.607, ivory)
     box(u - 0.105, 2.942, 1.404, u + 0.105, 3.119, 1.641, putty)
     const end = x + s * 1.476
-    face([[x, 4.044, 1.767], [end, 3.235, 1.767], [x, 3.235, 1.767]], putty)
+    face([[x, 4.044, 1.767], [end, 3.235, 1.767], [x, 3.235, 1.767]], putty, 0, 0.81)
     const at = (v, dz, h) => [v ? end : x, (v ? 3.265 : 4.074) + h, dz]
     face([at(0, -0.05, 0), at(1, -0.05, 0), at(1, 1.911, 0), at(0, 1.911, 0)], shadow)
-    face([at(0, 1.903, -0.034), at(1, 1.903, -0.034), at(1, 1.903, -0.212), at(0, 1.903, -0.212)], ivory)
+    face([at(0, 1.903, -0.034), at(1, 1.903, -0.034), at(1, 1.903, -0.237), at(0, 1.903, -0.237)], ivory)
+    face([at(0, 1.903, -0.237), at(1, 1.903, -0.237), at(1, 1.767, -0.237), at(0, 1.767, -0.237)], putty, 0, 0.63)
     face([at(0, 1.911, 0), at(1, 1.911, 0), at(1, 1.911, -0.034), at(0, 1.911, -0.034)], iron)
-    face([at(1, -0.05, 0), at(1, 1.911, 0), at(1, 1.911, -0.095), at(1, -0.05, -0.095)], ivory)
+    face([at(1, -0.05, 0), at(1, 1.911, 0), at(1, 1.911, -0.237), at(1, -0.05, -0.237)], ivory)
     for (let i = 0; i < 4; i++) {
       const z = 1.621 + i * 0.299
       box(u - 0.016, 0.622 - 0.155 * i, z, u + 0.016, 1.503 - 0.155 * i, z + 0.033, iron)
@@ -164,13 +205,13 @@ export function draw(batch, { ring: [a, b, c, d] }) {
   const frame = (p, q) => rowFrame(batch, p, q, -0.68)
   const front = frame(a, b), back = frame(c, d)
   west(front)
-  stone(back, 0, -0.54, back.length, 6.21, 0.259)
+  stone(back, 0, -0.54, back.length, 6.21, { step: 0.259, west: false })
   back.box(-0.019, 5.899, -0.05, back.length + 0.019, 6.194, 0.181, putty)
   for (const [f, ridge, left, right, peak] of [
     [frame(b, c), 5.155, 6.03, 6.26, 9.432],
     [frame(d, a), 5.133, 6.217, 5.885, 9.477],
   ]) {
-    stone(f, 0, -0.55, f.length, 5.821, 0.235)
+    stone(f, 0, -0.55, f.length, 5.821, { step: 0.235, west: false })
     f.face([[0, 5.821, 0], [f.length, 5.821, 0], [f.length, right, 0], [0, left, 0]], stones[1])
     f.face([[0, left, 0], [f.length, right, 0], [ridge, peak, 0]], stones[1])
     for (const x of [0, f.length - 0.083]) f.box(x, -0.55, -0.077, x + 0.083, 5.815, -0.014, stones[1])

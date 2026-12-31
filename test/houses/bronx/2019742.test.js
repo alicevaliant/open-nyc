@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { packHouse } from '../../../support/house-mesh.js'
+import { assertTriangleAreas, packHouse } from '../../../support/house-mesh.js'
 import { Ray, Vector3 } from 'three'
 import { TILE } from '../../../src/geo.js'
 import { draw } from '../../../src/houses/bronx/2019742.js'
@@ -52,6 +52,36 @@ test('St. Barnabas: six pilasters, two narrow fanlights and a taller double door
   near(front(c, 9.46).z, 0.026)
   near(front(c + 1.167, 9.46).z, 0)
   near(front(c + 0.32, 18.31).z, 0.173)
+})
+
+test('Martha Avenue: nested fanlights with paired dividers, a hanging globe and open outer guards', () => {
+  for (const dx of [-2.97, 0, 2.97]) {
+    const spring = dx ? 3.24 : 3.53
+    const r = dx ? 0.49 : 0.72 // between the inner and outer arches
+    near(front(c + dx, spring + r).z, 0.04)
+    near(front(c + dx, spring + (dx ? 0.4 : 0.62)).z, 0.113)
+    for (const sign of [-1, 1]) {
+      near(front(c + dx + sign * r / 2, spring + r * Math.sqrt(3) / 2).z, 0.103)
+    }
+  }
+  const x = c - 1.71
+  assert.ok(front(x, 3.87).z > 0.77)
+  near(front(x, 4.2).z, 0.625)
+  near(front(x, 3.5).z, 0.21)
+  for (const dx of [-6.19, 6.19]) {
+    const sign = Math.sign(dx)
+    const side = z => probe([c + dx - sign * 0.3, 1.25, z], [sign, 0, 0])
+    assert.ok(side(1.411))
+    assert.equal(side(1.32), undefined)
+  }
+})
+
+test('St. Barnabas: eight straight spokes with clear glass between and no collapsed petal tips', () => {
+  for (let i = 0; i < 16; i++) {
+    const t = i * Math.PI / 8
+    near(front(c + 0.32 * Math.cos(t), 9.46 + 0.32 * Math.sin(t)).z, i % 2 ? 0.026 : 0.067)
+  }
+  assertTriangleAreas(points, index, 0)
 })
 
 test('Martha Avenue: seven rises, sloped nave, lower chancel and offset eastern wing', () => {

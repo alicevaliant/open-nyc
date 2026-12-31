@@ -69,11 +69,11 @@
         500,
         667
       ],
-      "observed": "Six buff pilasters with leaf-and-scroll capitals. Three arched wood-framed entries above a broad flight; taller double doors and fanlight at centre. An eight-lobed round light, projecting bracketed cornice, inset circular ornament in the triangular pediment and a cross. Tree crowns conceal most outer bays; a left sill is visible above the doors’ mid-height."
+      "observed": "Six buff pilasters with leaf-and-scroll capitals. Three arched wood-framed entries above pale nosings, darker risers and iron rails with close outer pickets. The left fanlight has two short pale bars outside a second arch and a small circle inside. A pale globe hangs from the next pilaster. A fine grid shows above the taller central double doors. Straight spokes separate the eight round-ended petals of the circular light. A projecting bracketed cornice runs beneath a triangular pediment with a circular inset and cross. Tree crowns conceal most outer bays; a left sill is visible above the doors’ mid-height."
     }
   ],
   "fit": {
-    "front": "Martha Avenue, north to south. Plane fit of central axis, pilaster feet and capitals; grade extrapolated beneath steps. After overlay, widened the central pair from ±1.55 to ±1.71 m and retained tighter flanks. Projected visible pier centres are within about 4 px of the listed marks; trim depth ignored.",
+    "front": "Martha Avenue, north to south. Plane fit of central axis, pilaster feet and capitals; grade extrapolated beneath steps. After overlay, widened the central pair from ±1.55 to ±1.71 m and retained tighter flanks. Projected visible pier centres are within about 4 px of the listed marks; trim depth ignored. Left and centre inner fanlight arches spring near (138,445) and (235,435) px. A wall-plane check against the feet, capitals and first four axis marks puts their model centres at (140,446) and (236,435) px. The globe centres near (178,424) px; the model projects about 4 px to the right before allowing for its bracket.",
     "pilasterFeetPx": [
       [
         80,
@@ -143,7 +143,7 @@
     "roof": "USGS NY_NewYorkCity EPT. Median of 118 class 2 returns 2–6 m outside front 45.33 m (p10–90 45.20–45.49); local heights on flat grade. Two interior plane slopes +0.483/−0.492. At depth 3–26 m and x 2–16 m, h = 16.65 − 0.487 |x − 8.95| has median absolute residual 0.055 m over 816 class 1 points, 812 within 0.25 m, in sample. Centre moved 0.73 m left onto the mapped nave axis. Front outer and ridge bands 14.27 and 17.19 m, highest central point 18.79 m. Nave ends near depth 27.4 m, with lower 6–13 m faceted transition to the back wing (median 12.11 m across 225 points at x −2 to 13, depth 38–44 m)."
   },
   "caveats": [
-    "The pier and arch relief, stylized capitals, partly hidden outer windows and handrail depth are approximations. Right outer opening mirrors the left.",
+    "The pier and arch relief, stylized capitals, partly hidden outer windows and handrail depth are approximations. Right outer opening and fanlight mirror the left. Branches hide the opposite lamp position, so only the visible globe is shown. Bracket projection, leadwork and picket spacing are estimates.",
     "The overlay constrains the western elevation only. Bare side and rear walls, simplified chancel facets and level annex; no current-condition claim."
   ]
 }

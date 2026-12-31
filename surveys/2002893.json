@@ -85,7 +85,7 @@
         960,
         612
       ],
-      "observed": "Cream facade with paired projecting portals and lanterns, five round-headed windows between. Radiating rustication, dark fanlights and gridded sashes. Alternating curved and triangular upper pediments; shorter top lights, incised name and deep cornice. Recessed north wing with simpler upper windows. A broad splayed flight interrupts the balustraded terrace; urns flank the opening."
+      "observed": "Cream facade with paired projecting portals and lanterns, five round-headed windows between. Radiating rustication, dark fanlights and gridded sashes. Between the portals, pale folds part toward the foot of the windows under heavy transoms. The clearest fanlights show a smaller concentric arc and a central upright. Alternating curved and triangular upper pediments with pale projecting rims and dark undersides. The upper sashes reflect more sky than the arches below. Shorter top lights, incised name and deep cornice. Recessed north wing with simpler upper windows. A broad splayed flight interrupts the balustraded terrace; urns flank the opening."
     }
   ],
   "fit": {
@@ -96,7 +96,7 @@
     "groundSample": "Median class 2 in x = 0–58, d = −9 to −6; 10th and 90th percentiles 30.23 and 30.36 m. West ground is about four metres lower.",
     "roof": "Between x = 7 and 51, d = 2.75–17.5: robust symmetric fit h = 19.733 − 0.250 |d − 10.17|. Of 1,513 returns 322 were reserved (every fifth index); median prediction error 0.035 m, 90% within 0.50 m. Hip ends and five raised patches near 21.4 m are simplified separately. The two lower wing interiors (x = −27 to −2 and 60–86, d = 4.5–15.8) have 604 and 597 returns, both medians 14.60 m, behind a parapet near 16.7 m. Short rear projections reach about 7.2 m.",
     "terrace": "Median 1.44 m on 423 low returns at x = 1–57, d = −5.5 to −2.1 and y < 3. The center stair falls to less than 0.3 m near d = −9.4. Its two urns were moved inward after checking the overlay and returns of 3.75 and 3.83 m near x = 22.7 and 35.1. The urns at the outer ends repeat those profiles.",
-    "projection": "Thirteen-bay fit with 11 central arch crowns visible. Approximate pinhole with center (480,306), focal length 1096.27 px, camera (x,y,d) = (0.538,1.144,−41.484), view turned toward +x by 0.64461 rad, roll −0.00059 and upward pitch 0.12557 rad. Model control x,y,d followed by marked photo pixel u,v. Median deviation 4.2 px, maximum 14.5 px at the right urn. These are registration residuals, not independent predictions.",
+    "projection": "Thirteen-bay fit with 11 central arch crowns visible. Approximate pinhole with center (480,306), focal length 1096.27 px, camera (x,y,d) = (0.538,1.144,−41.484), view turned toward +x by 0.64461 rad, roll −0.00059 and upward pitch 0.12557 rad. Model control x,y,d followed by marked photo pixel u,v. Median deviation 4.2 px, maximum 14.5 px at the right urn. These are registration residuals, not independent predictions. The curved hood crowns near (440,220) and (705,261) guided the middle window head height of about 10.2 m. The five center arches repeat the paired folds clearest near x = 258 and 352 px.",
     "points": [
       [
         11.258846153846154,
@@ -261,5 +261,5 @@
       ]
     ]
   },
-  "caveats": "Most of the south wing is cropped out; the two outer central bays at left and the seven-bay wing repeats are extrapolated from the opposite side. Trees hide parts of the inscription, hoods and stairs. Roof hip lengths, service blocks, urns, hardware and rail profiles are simplified. Plain rear walls and no attempt to model the lower western grade. The existing garden trees are independent of the study: trunks meet the terrace by the central wall and the north balustrade, and can obscure those bays."
+  "caveats": "Most of the south wing is cropped out; the two outer central bays at left and the seven-bay wing repeats are extrapolated from the opposite side. Trees hide parts of the inscription, hoods and stairs. Upper sash recesses, hood projections, fanlight bars and the taper of the curtains are estimates. Reflections and curtains describe the photographed view, not permanent finishes. Roof hip lengths, service blocks, urns, hardware and rail profiles are simplified. Plain rear walls and no attempt to model the lower western grade. The existing garden trees are independent of the study: trunks meet the terrace by the central wall and the north balustrade, and can obscure those bays."
 }
