@@ -69,16 +69,17 @@
         500,
         694
       ],
-      "observed": "Lower strip of image only: pale fascia above a long dark ribbon from about (164,599) to (318,598); slender white edge rising toward the right, low rail, blue-green square-grid enclosure at x313–353, top around y530. Traffic deck masks much of the lower wall. Short opening and shadow below the roadway."
+      "observed": "Lower strip of image only: pale fascia above a long dark ribbon from about (164,599) to (318,598); slender white edge rising toward the right, low rail, blue-green square-grid enclosure at x313–353, top around y530. Traffic deck masks much of the lower wall. Below the roadway the short opening spans about x186–215, y627–635. Narrow dark ends flank two lighter fields with a dark seam near x200; changes near x191 and x210, pale edging above and below. The broad shadow to the right is partly blocked by cars. A light vertical break at x226–227 crosses the upper dark ribbon under a bright lip near y598; the foreground pole is farther right at x239."
     }
   ],
   "fit": {
     "frame": "X from ring[0] along 44.919 m river wall, d inward. USGS NY_NewYorkCity EPT levels 0–8. Ground 1.92 m median of 101 class 2 points in x0–45, d−8 to −1.",
     "roof": "Class 1 median 12.13 m at x31–50, d12–44 (700; P10–90 12.02–12.23): 10.21 m above grade. Front strip d1–6 rises from 13.76 m at x0–5 (21) to 14.86 at x40–45 (12). Enclosure x48–53, d−2 to 8 has 14 class 1 returns above 24 m: median 24.93, or 23.01 above grade.",
-    "projection": "Horizontal angular fit to the main slab, north wing and enclosure edges; camera in local frame x166, d−162 vs Commons location x154, d−162. Fitted scale 925 px/radian near axis, offset 0.703 rad. Enclosure x48 d−1.9 to x52.7 d7.3 projects to 313–355 against 313–353. Approximate, not a calibrated photograph. Packed enclosure above 14.1 m spans x312–355. The independent ribbon check spans x162–307 against the observed x164–318: right endpoint uncertain at the projecting corner."
+    "projection": "Horizontal angular fit to the main slab, north wing and enclosure edges; camera in local frame x166, d−162 vs Commons location x154, d−162. Fitted scale 925 px/radian near axis, offset 0.703 rad. Enclosure x48 d−1.9 to x52.7 d7.3 projects to 313–355 against 313–353. Approximate, not a calibrated photograph. Packed enclosure above 14.1 m spans x312–355. The mapped wall projects to x162–307 against the visible ribbon at x164–318: right endpoint uncertain at the projecting corner.",
+    "riverWall": "In the same projection, the inset strip at x8.2–17.8 m, split at 9.9, 13 and 16.2 m, projects to image x186, 191, 201, 210 and 215. The estimated 1.53 m opening gives about six pixels of height. The end fields are nearly neutral in the photograph; the center pair is warmer. The upper ribbon's left return ends near image x164; its divider at 21.6 m projects near x226."
   },
   "caveats": [
     "Partial river-side podium only. Main slab and north wing rings retained; the two suppressed outlines stay hidden. No new towers.",
-    "2010 view, not evidence of current conditions. The viaduct hides most ground details; shadow and short strip simplified, no inferred entrances. Glazing grid, rail spacing, parapet thickness and rear deck transitions estimated. Plantings and dark screen farther right not assigned to this part."
+    "2010 view, not evidence of current conditions. The viaduct hides most ground details; shadow simplified, no inferred entrances. Four glazed lights, their tones, a shallow 0.16 m recess and the projecting trim interpret a few pixels. Five class 1 returns within the strip and 1 m of the wall span d−0.04 to 0.39 m, insufficient to measure recess depth. The upper break is treated as a divider, not evidence of an interior layout. Glazing grid, rail spacing, parapet thickness and rear deck transitions estimated. Plantings and dark screen farther right not assigned to this part."
   ]
 }

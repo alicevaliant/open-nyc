@@ -50,8 +50,32 @@ test('offset canopy, three recesses and separate banks of punched openings', () 
   near(front(1.1, 0.74).depth, 0.855)
   near(front(14.22, 0.74).depth, 0.415)
   for (let i = 0; i < 6; i++) {
-    const door = front(5.72 + i * 1.01, 1.5)
-    near(door.depth, 0.625)
-    assert.equal(door.kind, 9.375)
+    const glass = front(5.72 + i * 1.01, 1.5)
+    near(glass.depth, 0.625)
+    assert.equal(glass.kind, 9.375)
+  }
+})
+
+test('121 Christopher: recessed case, uninterrupted sidelight and five railed leaves below broad transoms', () => {
+  near(front(5.5, 1.92).depth, 0.58)
+  near(front(5.5, 1.2).depth, 0.625)
+  near(front(5.5, 0.24).depth, 0.67)
+  near(front(6.3, 1.07).depth, 0.625)
+  for (let i = 0; i < 5; i++) {
+    const x = 6.64 + i * 0.95
+    near(front(x + 0.4, 1.07).depth, 0.52)
+    near(front(x + 0.4, 1.5).depth, 0.625)
+    near(front(x + 0.1, 0.91).depth, 0.47)
+    near(front(x, 2.5).depth, i === 0 || i === 3 ? 0.52 : 0.625)
+  }
+})
+
+test('121 Christopher: two rounded bowl lamps below the cantilever', () => {
+  const upward = x => cast([x, 1.8, -1.875], [0, 1, 0])
+  for (const x of [4.87, 7.39]) {
+    near(upward(x).height, 2.65)
+    assert.equal(upward(x + 0.1).kind, 9)
+    near(upward(x + 0.16).height, 2.78)
+    near(upward(x + 0.21).height, 3.04)
   }
 })

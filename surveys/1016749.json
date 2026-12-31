@@ -36,7 +36,7 @@
         500,
         821
       ],
-      "observed": "From northwest, the narrow end has six major divisions beneath a tall opaque dark cap. Thin paired glass lights and horizontal strips cross both faces. On the long return eighteen divisions converge over a dark break and lower recessed glazing partly screened by a lower building."
+      "observed": "From northwest, the narrow end has six major divisions beneath a tall opaque dark cap. Thin paired glass lights and horizontal strips cross both faces. In the clearer lower rows above the break on the short end, two fine horizontal lines divide the glass into three strips. The thin mid-bay verticals fade into the opaque bands while the main fins continue. On the long return, paler in this view, eighteen divisions converge over a dark break and lower recessed glazing partly screened by a lower building."
     }
   ],
   "identity": "Manhattan BBL 1008550037. Address on the photograph is 41 Madison Avenue; lot address 1 Madison Sq Plaza. The documented northwest camera (40.743168, -73.987330) sees the short Madison end on the right and the long north return on the left, consistent with the separate lower 38 m wing along that return (feature 2634800372; unchanged).",
@@ -45,10 +45,10 @@
     "roof": 166.99,
     "crown": 171.84,
     "laser": "USGS metres; west exterior strip 0–8 m, 129 class 2 returns, median elevation 11.14. Working from southwest toward northwest along that end and inward: at 2–16 m along and 1–8 m in, 96 returns above 165 m give a median 182.98; 6–9 m along, 11–30 m in, 79 returns median 178.13; 1–5 m along, 35–44 m in, 23 returns median 185.75. Use as crown, lower roof and local high plant respectively, distinct from roughly 52 m elevation over the north wing.",
-    "photo": "Rectified west end with corners (193,15), (282,49), (393,608), (216,584); lower right extrapolated behind tree. Major dark lines at x 3/37/71/104/138/171/205 on a 210 px rectification. Return from (106,230) to (193,15) above (72,749) to (216,584), 19 vertical traces x16–444 on 450 px. Inset fins at corners rather than centering on edges. Cap ends near y58 in 800 px and banding recurs at about 24 px, giving approximately 31 registers to the break. Perspective overlay checked on both faces; selected 3.94 m repetition, 9.66 m cap, transition at 40.04 m."
+    "photo": "Rectified west end with corners (193,15), (282,49), (393,608), (216,584); lower right extrapolated behind tree. Major dark lines at x 3/37/71/104/138/171/205 on a 210 px rectification. Return from (106,230) to (193,15) above (72,749) to (216,584), 19 vertical traces x16–444 on 450 px. Inset fins at corners rather than centering on edges. Cap ends near y58 in 800 px and banding recurs at about 24 px, giving approximately 31 registers to the break. Perspective overlay checked on both faces; selected 3.94 m repetition, 9.66 m cap, transition at 40.04 m. At twice that rectified scale (420 × 1600), the first three west bays show heads near y1369, 1416 and 1462. Lighter strips peak near y1374/1384/1395 and 1421/1431/1442. Allow about two thirds of each repeat for glass with two equally spaced rails."
   },
   "caveats": [
     "Photo fit of upper west and north elevations only. Lower end is dark and cropped, street entrance not visible. Lower glazing, depth of belt, end of remote return and unpictured faces use inferred continuation. No retail markings or replacement of the separate lower wing.",
-    "The visual repeat is not an independent floor count. Laser heights constrain a simplified stepped roof, not individual mechanical units."
+    "Spandrel projection and fin sections are inferred. The three-strip rhythm is clearest on the west; its repetition around the tower is a simplification. The visual repeat is not an independent floor count. Laser heights constrain a simplified stepped roof, not individual mechanical units."
   ]
 }

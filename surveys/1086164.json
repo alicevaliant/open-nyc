@@ -61,7 +61,7 @@
         587
       ],
       "sha256": "a9d1055b3a9996e1a7a47f0721efd538c4349dcb3a4ea29eee64f8b5cf4f9cf8",
-      "observed": "Low oblique architectural image. Above a long light canopy the left aqua box has seven dark divided ribbons. Just to its right a blue fold rises into a narrow white prow with two full slit openings and part of a third per level. The oblique setback tower has pale vertical lights in a banded white skin below a taller gridded cap. A dark glass wedge narrows downward from under the left cornice to the podium. Right side blue-grey with vertical divisions. Foreground masonry building cuts off most of the right and traffic hides the base.",
+      "observed": "Low oblique architectural image. Above a long light canopy the left aqua box has seven dark divided ribbons. At y=478 the lower ribbon spans roughly x=185–204 with light divisions near 190 and 197; these repeat near 191 and 198 at y=354. Just to its right a blue fold rises into a narrow white prow with two full slit openings and part of a third per level. These lights darken at their feet, e.g. (236,455) and (243,313). A bright edge at x≈248 separates them from a partial dark strip. Three similar dark feet appear around x=260, 268, 276 near y=90–96. The oblique setback tower has pale vertical lights in a banded white skin below a taller gridded cap. A dark glass wedge narrows down to the podium. A pale cornice with a shaded underside projects over it at left and thins toward the bright tip. Right side blue-grey with vertical divisions. Foreground masonry building cuts off most of the right and traffic hides the base.",
       "dateNote": "Original upload, not capture date. Title spans 1995–1999; city record says 1998. XMP dates the Photoshop document to 2007-09-04 with edits 2008-01-16, not the exposure. Architectural street photograph, possibly retouched; photographer and capture date not specified separately.",
       "marksPx": [
         [
@@ -281,7 +281,8 @@
         4.1
       ]
     ],
+    "lights": "West mullion centers 0.445 and 0.725 of the first face project to x≈190.5 and 197.5. Two lights on the prow project near 236 and 243; interpreted the partial third as across the bright corner on the return. Upper and lower lights share a darker tint at the foot. The 0.12 m west and 0.17 m slit reveals along street-normal depth and the tapered cornice projection are illustrative, not measured.",
     "wedge": "Approximate intersections (214,300), (226,178), (268,25) give piecewise break near x=5.5, h=70.75. Pale shaft rhythm about 2 m between lights. Upper pitches extended through occlusions."
   },
-  "caveats": "Partial architectural study, not a reconstruction of occupancy. Left ribbons and narrow prow read most clearly. Upper lights, depths and occluded right-hand bays approximated; street glazing simplified. The independent 4.3 m frontage stays on its original right-hand edge. No new sign. No dated record of later changes. Roof housings generalized; no reading of the rear or interior."
+  "caveats": "Partial architectural study, not a reconstruction of occupancy. Left ribbons and narrow prow read most clearly. The projection locates their divisions better than their heights: it places the west lights high and some upper shaft lights low relative to the photo. Upper lights, depths and occluded right-hand bays approximated; street glazing simplified. The independent 4.3 m frontage stays on its original right-hand edge. No new sign. No dated record of later changes. Roof housings generalized; no reading of the rear or interior."
 }

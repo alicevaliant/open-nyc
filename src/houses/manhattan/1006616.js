@@ -1,6 +1,10 @@
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
 import { wallPlan } from '../../facades.js'
+import { curtainGrid } from '../../kit/curtain.js'
+import { rectReveal } from '../../kit/sash.js'
+import { panel } from '../../kit/panel.js'
+import { sweptRail } from '../../kit/profiles.js'
 import { lettering } from '../../lettering.js'
 
 const masonry = 0xb16b54, stone = 0xe1d9cd, iron = 0x27262b, shadow = 0x674034
@@ -64,31 +68,62 @@ function bow(f, fit, brick) {
   f.box(c - 0.205, 13.2, 1.76, c + 0.205, 14.03, 2.03, 0x59616b)
 }
 
-function lights({ box, face }, l, r, n) {
-  const pane = (y, h, color) => face([[l, y, 0.93], [r, y, 0.93], [r, h, 0.93], [l, h, 0.93]], color, 9.375)
-  pane(-0.35, 3.54, 0x273132)
-  pane(3.54, 7.68, 0x3c4b53)
-  for (let i = 0; i <= n; i++) {
-    const x = l + (r - l) * i / n
-    box(x - 0.035, 0, 0.88, x + 0.035, 7.68, 1.05, iron)
-  }
-  for (const y of [0, 1.1, 3.2, 4.92, 7.49]) box(l, y, 0.88, r, y + 0.085, 1.07, iron)
+function lights(f, l, r, n) {
+  const { box, face } = f
+  curtainGrid(f, {
+    bays: Array.from({ length: n + 1 }, (_, i) => l + (r - l) * i / n),
+    bottom: -0.35, levels: [3.54, 7.68], z: 0.93,
+    glass: (_, row) => row ? 0x3c4b53 : 0x273132,
+    mullion: { half: 0.035, back: -0.05, front: 0.12, color: iron },
+  })
+  for (const y of [0, 1.1, 3.2, 4.92]) box(l, y, 0.88, r, y + 0.085, 1.07, iron)
+  box(l, 7.38, 0.88, r, 7.68, 1.07, iron)
   for (let y = 0.19; y < 3.37; y += 0.083)
     face([[l, y, 1.11], [r, y, 1.11], [r, y + 0.026, 1.11], [l, y + 0.026, 1.11]], 0x454448)
   box(l, -0.38, 0.82, r, 0.025, 1.93, 0x777573)
+}
+
+const halfPier = 0.39
+
+function pier(f, x, brick) {
+  const { box, face } = f
+  const l = x - halfPier, r = x + halfPier, front = 2.025
+  box(l, -0.4, 0.76, r, 0.5, 2.01, iron)
+  panel(f, l, 0.5, r, 8.13, 0.76, shadow)
+  for (const u of [l, r])
+    face([[u, 0.5, 0.76], [u, 0.5, front], [u, 8.13, front], [u, 8.13, 0.76]], masonry, 0, 0.8)
+  // The narrow slot stops several courses short of the pale head.
+  const a = x - 0.056, b = x + 0.056, stop = 7.79
+  for (const [u, v, y] of [[l, a, 0.5], [a, b, stop], [b, r, 0.5]])
+    brick([[u, y, front], [v, y, front], [v, 8.13, front], [u, 8.13, front]])
+  const recess = 1.935 // Clear the curved band behind the channel head.
+  rectReveal(f, a, 0.5, b, stop, { from: front, to: recess, color: shadow })
+  panel(f, a, 0.5, b, stop, recess, 0x432a24)
+  box(x - 0.4, 8.13, 1.7, x + 0.4, 9.15, 2.045, stone)
+  box(x - 0.135, 8.31, 2.02, x + 0.135, 9.11, 2.25, 0x636875)
 }
 
 function canopy(f, l, r) {
   const { face, box, length: w } = f, c = w / 2
   box(w / 6, 3.32, 0.87, 5 * w / 6, 3.91, 2.13, iron)
   lettering(f, 'THE UKRAINIAN MUSEUM', c, 3.47, 2.16, 4.93, 0.282, 0xd3cebd, 0.64, 0)
-  // Shallow vault, glazed on top and carried on two dark folded supports.
+  // Close the shallow vault around its light-catching edge and dark soffit.
   const p = (i, h, z) => [c + (i - 16) * 0.338, 4.53 - 0.63 * ((i - 16) / 16) ** 2 + h, z]
   for (let i = 0; i < 32; i++) {
-    face([p(i, 0, 2.02), p(i + 1, 0, 2.02), p(i + 1, 0, 2.96), p(i, 0, 2.96)], 0x6b7579)
-    face([p(i, 0, 2.96), p(i + 1, 0, 2.96), p(i + 1, -0.13, 2.96), p(i, -0.13, 2.96)], iron)
+    for (const h of [0, -0.13])
+      face([p(i, h, 2.02), p(i + 1, h, 2.02), p(i + 1, h, 2.96), p(i, h, 2.96)], h ? 0x39383a : 0x6b7579)
+    for (const z of [2.02, 2.96])
+      face([p(i, 0, z), p(i + 1, 0, z), p(i + 1, -0.13, z), p(i, -0.13, z)], 0x53545b)
   }
-  for (const x of [l, r]) box(x - 0.095, 3.87, 1.95, x + 0.095, 4.22, 2.94, iron)
+  for (const i of [0, 32])
+    face([p(i, 0, 2.02), p(i, 0, 2.96), p(i, -0.13, 2.96), p(i, -0.13, 2.02)], iron)
+  for (const x of [l, r]) {
+    sweptRail(f, x, {
+      path: [[2.04, 3.88], [2.55, 4.03], [2.91, 4.08]],
+      section: [[-0.09, -0.08, iron], [0.09, -0.08, 0x464348], [0.09, 0.08, iron], [-0.09, 0.08, 0x464348]],
+    })
+    panel(f, x - 0.09, 4, x + 0.09, 4.16, 2.91, 0x89898e)
+  }
 }
 
 export function draw(batch, { ring, fit }) {
@@ -103,19 +138,11 @@ export function draw(batch, { ring, fit }) {
   shell(f, ring, fit)
   bow(f, fit, brick)
   const [l, r] = fit.axes
-  lights(f, w / 6, l, 3)
-  lights(f, l, r, 6)
-  lights(f, r, 5 * w / 6, 3)
-  for (const x of fit.axes) {
-    box(x - 0.39, -0.4, 0.76, x + 0.39, 0.5, 2.01, iron)
-    box(x - 0.39, 0.5, 0.76, x + 0.39, 8.13, 1.96, shadow)
-    for (const u of [x - 0.39, x + 0.054]) {
-      box(u, 0.5, 1.94, u + 0.336, 8.13, 2.0, masonry)
-      brick([[u, 0.5, 2.025], [u + 0.336, 0.5, 2.025], [u + 0.336, 8.13, 2.025], [u, 8.13, 2.025]])
-    }
-    box(x - 0.4, 8.13, 1.7, x + 0.4, 9.15, 2.045, stone)
-    box(x - 0.135, 8.31, 2.02, x + 0.135, 9.11, 2.25, 0x636875)
-  }
+  // Divide the clear openings, not the distance between pier axes.
+  lights(f, w / 6, l - halfPier, 3)
+  lights(f, l + halfPier, r - halfPier, 6)
+  lights(f, r + halfPier, 5 * w / 6, 3)
+  for (const x of fit.axes) pier(f, x, brick)
   for (const left of [true, false]) {
     const a = left ? 0 : 5 * w / 6, b = left ? w / 6 : w
     box(a, -0.5, -0.09, b, 10.7, 1.68, stone)

@@ -48,6 +48,28 @@ test('1035710: the T slot cuts into the mask, beneath four raking runs', () => {
   near(top(3, 17).y, 81.6)
 })
 
+test('1035710: matching heads over two recessed notches flanking the raised blade', () => {
+  near(front(3.96, 21.5).depth, 0.32)
+  for (const side of [-1, 1]) {
+    const x = 3.96 + side * 0.62
+    near(front(x, 18.3).depth, 1.08)
+    near(front(x, 19.2).depth, 1.72)
+    near(front(x, 20.5).depth, 0.78)
+    near(hit([x, 19, 0.9], [0, 1, 0]).y, 20.29)
+    near(front(3.96 + side, 19.2).depth, 1.08)
+    near(front(3.96 + side, 24.2).depth, -0.05)
+  }
+})
+
+test('1035710: three exposed lower lights on each side of the fork', () => {
+  // At height 16 the raking glass is 2.009 m in; the sheared ring
+  // displaces its centre roughly 7 cm to the left of the front centre.
+  for (const side of [-1, 1]) {
+    for (const x of [1.875, 2.625, 3.375]) assert.equal(front(3.89 + side * x, 16).kind, 9.375)
+    for (const x of [1.5, 2.25, 3]) near(front(3.89 + side * x, 16).depth, 1.924)
+  }
+})
+
 test('1035710: upward projection of mask, seams and crown on the 360 px source', () => {
   const c = Math.cos(0.91649549), s = Math.sin(0.91649549)
   for (const [x, y, d, px, py] of spec.sources[0].marks) {

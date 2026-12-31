@@ -1,8 +1,10 @@
 import { rowFrame } from '../../row-frame.js'
+import { rectReveal } from '../../kit/sash.js'
 
 // 11 East 52nd. Coordinates are frontage, height, depth in metres. Four
 // separate inclines reset at the projecting lips of the glass wings.
 const alloy = 0xece5d8, edge = 0xf2eee0, joint = 0x969895, dark = 0x213338
+const seam = 0xc5c2ba
 const glass = 9.375
 
 export function draw(batch, { ring, fit }) {
@@ -24,6 +26,11 @@ export function draw(batch, { ring, fit }) {
     face([[l, h, d], [r, h, d], [r, h, t], [l, h, t]], top, 0, 1.03)
     face([[l, y, d], [r, y, d], [r, y, t], [l, y, t]], color, 0, 0.48)
     screen(l, y, r, h, t, color)
+  }
+
+  function pair(inner, outer, bottom, top, front, end, color) {
+    block(m - outer, bottom, front, m - inner, top, end, color)
+    block(m + inner, bottom, front, m + outer, top, end, color)
   }
 
   const crown = h => 3.86 + (h - 44) * 0.137
@@ -53,6 +60,7 @@ export function draw(batch, { ring, fit }) {
         screen(l, a, r, b, depth, b < 26 ? 0x305960 : b < 44 ? 0x537e80 : 0x557c8f, glass)
         screen(l, b - 0.14, r, b, plane(-0.04), dark)
         screen(l, b - 0.1, r, b - 0.055, plane(-0.06), joint)
+        if (y < 0 && i > 1) continue // The lower fins span multiple rows.
         for (let j = 0; j <= bays; j++) {
           const x = l + (r - l) * j / bays, width = j === 0 || j === bays ? 0.105 : 0.059
           screen(Math.max(l, x - width), a, Math.min(r, x + width), b, plane(-0.085), alloy)
@@ -67,6 +75,18 @@ export function draw(batch, { ring, fit }) {
         }
       }
     }
+    if (y < 0) {
+      // Three exposed lights per side, between the fork and the wider edge
+      // rail. Carry their returns up the single incline above the canopy.
+      const rake = { face: (pts, ...args) => face(pts.map(([x, y, z]) => [x, y, depth(y) + z]), ...args) }
+      for (const sign of [-1, 1]) {
+        for (const [a, b] of [[1.45, 1.55], [2.2, 2.3], [2.95, 3.05], [3.75, m]]) {
+          const [l, r] = sign < 0 ? [m - b, m - a] : [m + a, m + b]
+          screen(l, levels[1], r, h, plane(-0.085), alloy)
+          rectReveal(rake, l, levels[1], r, h, { from: -0.085, to: 0, color: joint })
+        }
+      }
+    }
   }
   block(0, 27.85, 3.46, w, 28.8, back, dark)
   // The lower side panes continue below the crop. A shallow projecting
@@ -74,22 +94,31 @@ export function draw(batch, { ring, fit }) {
   block(0.3, 5.16, -1.44, w - 0.3, fit.canopy, 1.09, joint)
   block(0.31, 5.35, -1.48, w - 0.31, fit.canopy, -1.4, edge)
 
-  // Ribbed fork and deep shadow below the T screen.
-  for (const [l, r] of [[m - 1.47, m - 0.43], [m + 0.07, m + 1.47]]) {
-    block(l, 5.45, 1.08, r, 18.5, 2.5, alloy)
-    for (let y = 5.72; y < 18.47; y += 0.27) screen(l, y, r, y + 0.018, 1.065, joint)
-    block(l, 18.5, 1.08, r, 20.48, 2.65, dark)
-    block(l, 20.48, 1.03, r, 21.06, 2.83, edge)
+  // The lower split is off centre. The cheeks step back from the blade
+  // at the same height and carry two equal heads, each with an inner notch.
+  for (const [l, r] of [[m - 1.42, m - 0.48], [m + 0.08, m + 1.42]]) {
+    block(l, 5.45, 1.08, r, 18.59, 2.5, alloy)
+    for (let y = 5.72; y < 18.57; y += 0.27) screen(l, y, r, y + 0.018, 1.065, seam)
   }
-  block(m - 0.11, 5.45, 0.87, m + 0.11, 22.1, 1.34, edge)
+  block(m - 0.77, 18.59, 1.72, m + 0.77, 20.29, 2.83, dark)
+  pair(0.77, 1.42, 18.59, 20.29, 1.08, 2.65, alloy)
+  pair(0.45, 1.42, 20.29, 20.78, 0.78, 2.83, edge)
+  block(m - 0.12, 5.45, 0.32, m + 0.12, 22.1, 1.82, edge)
   block(m - 2.58, 22.06, 0.37, m + 2.58, 26.765, 3.54, dark)
   const pieces = [[-2.58, 22.06, 2.58, 23.16], [-2.58, 23.16, -0.115, 24.25], [0.115, 23.16, 2.58, 24.25],
     [-2.58, 24.25, -1.34, 24.83], [1.34, 24.25, 2.58, 24.83], [-2.58, 24.83, 2.58, fit.mask]]
   for (const [l, a, r, b] of pieces) {
     block(m + l, a, 0, m + r, b, 0.45, alloy)
-    for (let y = 22.22; y < b; y += 0.25) if (y >= a) screen(m + l, y, m + r, y + 0.024, -0.012, joint)
+    for (let y = 22.22; y < b; y += 0.25) if (y >= a) screen(m + l, y, m + r, y + 0.024, -0.012, seam)
   }
   for (const x of [m - 2.58, m + 2.46]) block(x, 22.06, 0.45, x + 0.12, fit.mask, 3.36, joint)
+
+  // Narrow frame follows the two shoulders as well as the stem of the T.
+  block(m - 1.42, 24.83, -0.05, m + 1.42, 24.91, 0, edge)
+  block(m - 0.195, 23.08, -0.05, m + 0.195, 23.16, 0, edge)
+  pair(1.34, 1.42, 24.17, 24.83, -0.05, 0, edge)
+  pair(0.195, 1.34, 24.17, 24.25, -0.05, 0, edge)
+  pair(0.115, 0.195, 23.16, 24.25, -0.05, 0, edge)
 
   // Slotted crown with two tapering shadows beside the central blade.
   const top = fit.crown

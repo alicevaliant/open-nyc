@@ -45,7 +45,7 @@
         773
       ],
       "sha256": "f1bc0e943d3433016802339d9fc1c64052a4ebc5388eb618cbc5e4d6139bb005",
-      "observed": "Off-white horizontally scored wall over a tawny band, sandy base and dark skirting. Two high sash windows only at left, paired louver panels nearer center; paired tall lights below at either end and four smaller, higher center lights, with a projecting unit at the rightmost. Deep shadow in three separate entry recesses. Framed cases and six glazed divisions under a wide box canopy with a dark upper strip, ochre lower face, pale ends and round lights beneath."
+      "observed": "Off-white horizontally scored wall over a tawny band, sandy base and dark skirting. Two high sash windows only at left, paired louver panels nearer center; paired tall lights below at either end and four smaller, higher center lights, with a projecting unit at the rightmost. Deep shadow in three separate entry recesses. Under the wide box canopy, a pale framed case sits to the left of a narrow dark pane without the waist rail seen across five wider panes. At the transom, the strongest internal uprights align with the start of that row and the break after its third pane. The canopy has a dark upper strip, ochre lower face, pale ends and two visible light bowls under dark rims."
     }
   ],
   "fit": {
@@ -145,10 +145,11 @@
       ]
     ],
     "canopy": "Top rim median 4.24 m from 9 high returns at x 4–11.6, 2.4–3.3 m out. Lower deck around 3.65 m. Face limits about x 4.14–11.48; projecting 3.07 m. Approximate foreshortening from the receding left fascia and laser depth rather than treating the picture location as a precise pose.",
+    "entrance": "The case spans approximately columns 376–428. Reading across the glass at row 598 gives edges near 435, 467, 517, 566, 611, 655 and 697. With the virtual eye below and the retained glazing setback, the fitted narrow sidelight and five leaves project near 434, 466, 516, 563, 608, 652 and 693. Set the waist rail near 1.07 m and the transom bar near 2.2 m. Fit the bowls near (448, 490) and (599, 494) at the previous soffit projection; their lower edges are estimated at 2.65 m above grade.",
     "projection": "Overlay of packed glass and trim on the wall homography, with projecting elements approximated from a virtual eye at (−2.4, 2.08) m, 14.5 m out. First pass put the last glazed section near column 665 rather than 694. Reduced the entry recess from 1.41 to 0.67 m and narrowed the glazing bank. Moved two visible soffit lights west about a metre. The cropped, oblique photo does not independently establish the camera pose or recess depths."
   },
   "caveats": [
     "The city record gives 1868 while the photograph description gives 1926 for construction. No attempt to resolve building history or infer present use. The model interprets architecture in the 2013 image only.",
-    "Canopy hides sill lines. Door counts and depths, lower canopy profile and colors estimated; no graphic content, signage, hanging pole or interiors. Side and rear openings not studied. Rear roof equipment and high scattered returns simplified."
+    "Canopy hides sill lines. The sidelight and five leaves are an interpretation of the visible rails; reflections obscure some transom joints. Case bottom partly hidden. Recess depths, hardware, lower canopy and lamp profiles and colors estimated; no graphic content, signage, hanging pole or interiors. Side and rear openings not studied. Rear roof equipment and high scattered returns simplified."
   ]
 }

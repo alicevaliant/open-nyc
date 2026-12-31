@@ -58,6 +58,34 @@ test('Aqua bands, white prow and tapering glass on the recessed shaft', () => {
   assert.ok(front(7.0, 82).z > front(7.0, 68).z)
 })
 
+test('Seven three-part west ribbons, paired prow slits and shaft lights have lined recesses', () => {
+  const recess = (x, sill, head, depth) => {
+    const wall = front(x, sill - 0.05)
+    const pane = front(x, sill + 1)
+    assert.equal(pane.kind, 9.375)
+    near(wall.z - pane.z, depth)
+    const inside = [x, sill + 1, (wall.z + pane.z) / 2]
+    near(probe(inside, [0, -1, 0]).y, sill)
+    near(probe(inside, [0, 1, 0]).y, head)
+  }
+  for (let i = 0; i < 7; i++) {
+    const y = 11.47 + i * 3.98
+    for (const x of [1.5, 2.8, 4.1]) recess(x, y, y + 2.05, 0.12)
+    for (const x of [2.14, 3.49]) assert.equal(front(x, y + 1).kind, 0)
+  }
+  for (const x of [10.5, 12.2, 14.1]) recess(x, 10.43, 13.11, 0.17)
+  assert.equal(front(13.35, 12).kind, 0) // bright corner before the return
+  recess(17.23, 64.74, 67.7, 0.17)
+})
+
+test('The cornice shades the sail and narrows before the white tip', () => {
+  const up = (x, d) => probe([x, 96, -d], [0, 1, 0])
+  near(up(1, 6.1).y, 97.2)
+  near(up(14, 7.25).y, 97.2)
+  assert.equal(up(14, 7), undefined)
+  assert.equal(up(17, 7.42), undefined)
+})
+
 test('Three steps in front of the 98 m setback and separate higher roof masses', () => {
   for (const [x, d, h] of [[1, 3, 37.6], [8, 5, 41.49], [14, 4, 44.43],
     [1, 12, 98], [7, 12, 101.11], [7, 17, 102.96], [7, 26, 101.09]]) near(top(x, d).y, h)

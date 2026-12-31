@@ -36,7 +36,7 @@
         500,
         667
       ],
-      "observed": "Light buff panel facade in a three-bay grid. Nine full levels of dark windows, generally three lights with wider middle and dark strip grilles below. At left a glazed street entry; two large translucent segmented doors with a round pier between. Above the last full row, a wide and narrow window step up to three smaller lights. Open horizontal beam over the cutaway right bay with vertical ribs. Blank pale side panels and a taller plane visible behind. Branches cross low windows; cars hide the threshold and door bases.",
+      "observed": "Light buff panel facade in a three-bay grid. Nine full levels of dark windows, generally three lights with a wider middle. In the right bay two dark uprights near the quarter points continue below a low rail. Short reflective panes flank the dark central grille. Above the last full row, a wide and narrow window step up to three smaller lights. The narrow window and the leftmost of the top three have dark bands at the foot. At left a glazed street entry; two large translucent segmented doors with a round pier between. Open horizontal beam over the cutaway right bay with vertical ribs. Blank pale side panels and a taller plane visible behind. Branches cross low windows; cars hide the threshold and door bases.",
       "sha256": "15616e138501f8ed1b085cf44169a00890f241578054aa8b6c4e48442e915411",
       "dateNote": "Commons credits the date to EXIF.",
       "controls": [
@@ -358,5 +358,5 @@
     ],
     "profile": "Direct medians without holdout: left parapet 36.03 m (34 at x 0–8, d −0.5 to 0.25); open right beam 33.19 m (20 at x 10–17.6, d −0.5 to 0.2). At x 1–5.4 and d 8.4–12.85, 53 of 81 within 0.5 m of 46.96 m, with a lower cluster near 10 m. Small shoulder near x 6–7.4 and d 8–10 estimated from elevated returns around 45.1 m."
   },
-  "caveats": "Street side only. Covered portions of doors, divisions, ventilation slats, parapet returns and panel joints inferred. Glimpses of the high wall behind the beam do not establish all setback windows. Rear plain, steps and rooftop enclosures simplified. Left rear terrace has especially mixed returns. No text, cars or vegetation from the photo modeled. Street view favors upper windows and the open beam; trees obscure the lower levels, and the right roof tip and pavement are cropped."
+  "caveats": "Street side only. The wide windows repeat the clearest right-bay division, with the rail about a quarter of the way up. Frame profiles, projections and the treatment of the two high dark bands are estimates. Covered portions of doors, ventilation slats, parapet returns and panel joints inferred. Glimpses of the high wall behind the beam do not establish all setback windows. Rear plain, steps and rooftop enclosures simplified. Left rear terrace has especially mixed returns. No text, cars or vegetation from the photo modeled. Street view favors upper windows and the open beam; trees obscure the lower levels, and the right roof tip and pavement are cropped."
 }

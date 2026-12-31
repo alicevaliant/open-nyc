@@ -1,3 +1,5 @@
+import { roundel } from '../../kit/roundels.js'
+import { sashFrame } from '../../kit/sash.js'
 import { rowFrame } from '../../row-frame.js'
 
 const plaster = 0xe2ded4, joint = 0xb8b2aa, cream = 0xe6d7b9, base = 0x897571
@@ -96,16 +98,33 @@ export function draw(batch, spec) {
   side(13.02, 14.96, 2.93, 0.46)
   cut(4.61, 11.44, 0, 3.09, 0.67, cream)
   panel(4.61, 11.44, 0, 3.09, -0.67, jamb)
-  panel(5.38, 11.44, 0, 3.08, -0.65, steel)
-  for (let i = 0; i < 6; i++) {
-    const x = 5.38 + 1.01 * i
-    panel(x + 0.055, x + 0.95, 0.13, 2.12, -0.625, 0x293337, 9.375)
-    panel(x + 0.055, x + 0.95, 2.23, 3, -0.625, 0x374245, 9.375)
-    box(x, 0, -0.65, x + 0.066, 3, -0.52, frame)
-    box(x + 0.065, 1.01, -0.64, x + 0.99, 1.06, -0.54, frame)
-    box(x + 0.09, 0.78, -0.61, x + 0.17, 1.11, -0.47, 0xb5a683)
+
+  // The narrow first pane has no waist rail. The pale case to its left sits
+  // inside the same recess, not flush on the outer wall like the other two.
+  panel(4.98, 5.94, 0.4, 1.91, -0.625, 0xa7aaa4, 9.375)
+  sashFrame(f, 4.94, 0.36, 5.98, 1.95, {
+    stiles: [0.05, -0.67, -0.58, frame],
+    rails: [0.05, -0.67, -0.58, frame], at: [0.36, 1.9], inset: 0.05,
+  })
+  const bronze = 0x9d8c71
+  panel(6, 11.44, 0, 3.08, -0.65, steel)
+  panel(6.04, 6.64, 0.13, 2.15, -0.625, 0x293337, 9.375)
+  for (let i = 0; i < 5; i++) {
+    const x = 6.64 + 0.95 * i
+    panel(x, x + 0.95, 0.13, 2.15, -0.625, 0x293337, 9.375)
+    sashFrame(f, x + 0.01, 0.13, x + 0.94, 2.15, {
+      stiles: [0.035, -0.65, -0.54, bronze],
+      rails: [0.045, -0.625, -0.52, bronze], at: [1.05], inset: 0.035,
+    })
+    box(x + 0.04, 0.8, -0.61, x + 0.15, 1.08, -0.47, 0xb5a683)
   }
-  for (const t of [0.03, 2.14, 2.98]) box(5.38, t, -0.65, 11.44, t + 0.08, -0.51, frame)
+  // Only the two stronger intermediate divisions continue through the head.
+  panel(6.04, 11.39, 2.24, 2.99, -0.625, 0x374245, 9.375)
+  for (const x of [6.64, 9.49]) box(x - 0.04, 2.24, -0.65, x + 0.04, 2.99, -0.52, bronze)
+  sashFrame(f, 6, 0.03, 11.44, 3.08, {
+    stiles: [0.05, -0.65, -0.51, bronze],
+    rails: [0.09, -0.65, -0.51, bronze], at: [0.04, 2.15, 2.99], inset: 0.05,
+  })
   for (const [l, r] of [[3.37, 4.53], [11.59, 12.69]]) {
     box(l, 0.6, 0, r, 2.27, 0.105, frame)
     panel(l + 0.046, r - 0.046, 0.66, 2.22, 0.12, 0x99a5a6, 9.375)
@@ -140,8 +159,17 @@ export function draw(batch, spec) {
       face([[edge, y, 0.08], [edge, y, 2.85], [edge, h, 2.85], [edge, h, 0.08]], y < 3.2 ? ivory : steel)
     }
   }
-  for (const x of [4.82, 7.33]) {
-    box(x - 0.19, 2.93, 1.7, x + 0.19, 3.05, 2.05, steel)
-    box(x - 0.11, 2.79, 1.76, x + 0.11, 2.94, 1.99, 0xe8c98c, 9.25)
+  // Turn the roundel downwards: a shallow opal bowl in a dark flared collar.
+  const soffit = { face: (points, ...args) => face(points.map(([x, z, y]) => [x, y, z]), ...args) }
+  for (const x of [4.87, 7.39]) {
+    roundel(soffit, { x, y: 1.875, segments: 10 }, ({ disc, band }) => {
+      disc(0.07, 2.65, 0xffe5b3, 9)
+      band(0.07, 2.65, 0.13, 2.7, 0xffe5b3, 9)
+      band(0.13, 2.7, 0.15, 2.78, 0xe8c98c, 9)
+      band(0.15, 2.78, 0.18, 2.78, steel)
+      band(0.18, 2.78, 0.18, 2.84, steel)
+      band(0.18, 2.84, 0.11, 2.88, steel)
+      band(0.11, 2.88, 0.11, 3.04, steel)
+    })
   }
 }

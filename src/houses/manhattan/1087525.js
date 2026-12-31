@@ -1,5 +1,6 @@
 import earcut from 'earcut'
 import { TILE } from '../../geo.js'
+import { sashFrame } from '../../kit/sash.js'
 import { rowFrame } from '../../row-frame.js'
 
 const sand = 0xcfbba4, sill = 0xb39d87, bronze = 0x504036, metal = 0x918271
@@ -62,7 +63,8 @@ function massing({ face, box, length: w }, ring) {
 
 const rect = (l, r, y, h) => [[l, y], [r, y], [r, h], [l, h]]
 
-function facade({ face, box, length: w }) {
+function facade(frame) {
+  const { face, box, length: w } = frame
   const outline = [[0, -0.7], [w, -0.7], [w, 29.64], [10, 29.64], [10, 32.6],
     [8, 32.6], [8, 35.45], [0, 35.45]]
   const offsets = []
@@ -78,24 +80,32 @@ function facade({ face, box, length: w }) {
     }
     plate(l, r, y, h, z, bronze)
   }
-  function window(l, r, h, panes = 3) {
-    const y = h - (panes === 1 ? 2.14 : 2.29), z = -0.21
+  function window(l, r, h, type = 'triplet') {
+    const wide = type === 'triplet'
+    const y = h - (wide ? 2.29 : 2.14), z = -0.21
     opening(l, r, y, h, z)
-    const low = panes === 1 ? y : y + 0.56
-    const split = panes === 3 ? [0, 0.24, 0.76, 1] : [0, 1]
-    for (let i = 1; i < split.length; i++) {
-      const a = l + (r - l) * split[i - 1] + 0.042, b = l + (r - l) * split[i] - 0.042
-      plate(a, b, low + 0.04, h - 0.07, z + 0.016, i === 2 ? 0x667984 : 0x516473, 9.375)
-      if (panes === 3) {
-        plate(a, b, y + 0.04, low - 0.04, z + 0.016, i === 2 ? bronze : 0x837564)
-        if (i === 2) {
-          for (let k = 1; k < 6; k++) {
-            const line = y + 0.083 * k
-            plate(a, b, line, line + 0.023, z + 0.04, 0x302c29)
-          }
-        }
+    const low = y + (wide ? 0.56 : type === 'banded' ? 0.44 : 0)
+    if (wide) {
+      // The two stiles run past the low rail, framing a grille between short lights.
+      const inset = (r - l) * 0.24
+      const left = l + inset, right = r - inset
+      sashFrame(frame, left - 0.05, y + 0.02, right + 0.05, h - 0.03, {
+        stiles: [0.1, -0.22, -0.11, bronze],
+      })
+      for (const [a, b] of [[l, left], [right, r]]) {
+        plate(a + 0.042, b - 0.042, y + 0.04, h - 0.07, z + 0.016, 0x516473, 9.375)
       }
+      const a = left + 0.042, b = right - 0.042
+      plate(a, b, low + 0.04, h - 0.07, z + 0.016, 0x667984, 9.375)
+      for (let k = 1; k < 6; k++) {
+        const line = y + 0.083 * k
+        plate(a, b, line, line + 0.023, z + 0.04, 0x302c29)
+      }
+    } else {
+      plate(l + 0.042, r - 0.042, low + 0.04, h - 0.07, z + 0.016, 0x516473, 9.375)
+      if (type === 'banded') box(l + 0.04, y + 0.04, z - 0.01, r - 0.04, low, -0.16, 0x392f2a)
     }
+    if (low > y) box(l + 0.02, low - 0.05, z - 0.02, r - 0.02, low + 0.05, -0.08, 0x70594a)
     box(l - 0.024, y - 0.045, -0.08, r + 0.024, y, 0.057, metal)
   }
   for (const h of rows) {
@@ -106,8 +116,10 @@ function facade({ face, box, length: w }) {
     for (const x of [0.49, 5.98, 11.79, 17.11]) plate(x, x + 0.032, h - 2.62, h + 0.15, 0.014, sill)
   }
   window(1.4, 5.18, 31.64)
-  window(7.24, 9.28, 31.64, 1)
-  for (const [l, r] of [[1.55, 3.4], [4.33, 6], [6.47, 7.3]]) window(l, r, 34.35, 1)
+  window(7.24, 9.28, 31.64, 'banded')
+  window(1.55, 3.4, 34.35, 'banded')
+  window(4.33, 6, 34.35, 'plain')
+  window(6.47, 7.3, 34.35, 'plain')
 
   // Recessed vestibule, glazed sectional doors and cylindrical pier.
   opening(0.92, 4.72, 0.03, 3.22, -0.48)

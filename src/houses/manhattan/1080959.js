@@ -1,8 +1,34 @@
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
+import { lancetHalf } from '../../kit/lancet.js'
 import { panel } from '../../kit/panel.js'
 
 const green = 0x62998c, seam = 0x94c2ae, oxide = 0x365851, slate = 0x383c49
+
+// Two blind panels per facet. Carry each jamb profile around the head:
+// dark return, pale ridge, then a bevel back into the green drum.
+function arcade(f, cornice, shade) {
+  panel(f, 0, 30.6, f.length, cornice, 0, green, 0, shade)
+  const spring = cornice - .86, radius = f.length * .132, back = 0x48646b
+  const profile = [
+    [0, .018, .03, .116, oxide],
+    [.03, .116, .095, .14, seam],
+    [.095, .14, .15, 0, green],
+  ]
+  for (const x of [f.length * .25, f.length * .75]) {
+    panel(f, x - radius, 30.84, x + radius, spring, .018, back)
+    for (const side of [-1, 1]) {
+      for (const [a, z, b, d, color] of profile) {
+        const l = x + side * (radius + a), r = x + side * (radius + b)
+        f.face([[l, 30.84, z], [l, spring, z], [r, spring, d], [r, 30.84, d]], color)
+      }
+      lancetHalf(f, { x, spring, side, radius, rise: .44, segments: 3, bow: .35 }, ({ fan, band }) => {
+        fan(.018, back)
+        for (const course of profile) band(...course)
+      })
+    }
+  }
+}
 
 // The existing square tower rises to world y=30. Only its octagonal
 // superstructure changes. The other spire is not this map feature.
@@ -15,21 +41,7 @@ export function draw(m, { ring, fit }) {
   for (let i = 0; i < 8; i++) {
     const j = (i + 1) % 8
     const shade = [1, .95, .84, .79, .82, .89, .91, 1.03][i]
-    const skirt = rowFrame(m, point(i, .77), point(j, .77), -.68)
-    const w = skirt.length
-    panel(skirt, 0, 30.6, w, cornice, 0, green, 0, shade)
-    // Small blind lancets on the patinated drum, not open belfry windows.
-    for (const x of [w * .25, w * .75]) {
-      const r = w * .19, spring = cornice - .82
-      panel(skirt, x-r, 30.84, x+r, spring, .026, oxide)
-      panel(skirt, x-r+.07, 30.84, x+r-.07, spring, .038, 0x486a6a)
-      skirt.face([[x-r,spring,.026],[x+r,spring,.026],[x,spring+.48,.026]], oxide)
-      for (const sign of [-1, 1]) {
-        const a = x + sign*r, b = a + sign*.056
-        panel(skirt, a, 30.84, b, spring, .063, seam)
-        skirt.face([[a,spring,.063],[b,spring,.063],[x,spring+.59,.063],[x,spring+.48,.063]], seam)
-      }
-    }
+    arcade(rowFrame(m, point(i, .77), point(j, .77), -.68), cornice, shade)
     const u = ring[i][0] - cx, v = ring[i][1] - cz
     const scale = TILE / 4096
     const at = (n, y, k) => [(ring[n][0]-cx)*k*scale, y, (ring[n][1]-cz)*k*scale]
@@ -48,13 +60,28 @@ export function draw(m, { ring, fit }) {
       const a = n/34, b = (n+1)/34
       lift(level(a),taper(a),level(b),taper(b), n%2 ? slate : 0x3d4250)
     }
-    const rib = (t, s) => {
-      const [x,y,z] = at(i,level(t),taper(t))
-      const d = (.097 - t*.054) / Math.hypot(u,v)
-      return [x + d*(s ? .1*u-s*v : 1.16*u), y, z + d*(s ? .1*v+s*u : 1.16*v)]
+    // Fold the rib down onto the two actual roof planes at each arris.
+    // A short second length shows between the bottom two cap collars.
+    function rib(y, k, width) {
+      const [x, , z] = at(i, y, k)
+      const foot = n => {
+        const [a, , b] = at(n, y, k)
+        const t = width / Math.hypot(a - x, b - z)
+        return [x + (a - x) * t, y, z + (b - z) * t]
+      }
+      const d = width / Math.hypot(u, v)
+      const crest = [x + d * u, y, z + d * v]
+      return [foot((i + 7) % 8), crest, foot(j)]
     }
-    for (const s of [-1,1])
-      face([rib(0,s),rib(0,0),rib(1,0),rib(1,s)],s===1 ? seam : green)
+    function fold(a, b) {
+      face(b, green)
+      face([a[0], a[1], b[1], b[0]], green)
+      face([a[1], a[2], b[2], b[1]], seam)
+    }
+    fold(rib(cornice, .76, .115), rib(shoulder, .163, .053))
+    const start = rib(shoulder + .23, .189, .053)
+    face(start, oxide)
+    fold(start, rib(43.17, .149, .046))
     // Flared collars and the narrow, edge-on finial.
     let y = shoulder, k = .163
     for (const [h, t, color] of [

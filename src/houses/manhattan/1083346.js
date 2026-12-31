@@ -1,21 +1,54 @@
 import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
+import { panel } from '../../kit/panel.js'
+import { rectReveal, sashFrame } from '../../kit/sash.js'
+import { trimBands } from '../../kit/trim.js'
+import { curtainGrid } from '../../kit/curtain.js'
 import { frontPlan } from '../../kit/plan.js'
 
 // Shell in the mapped part, including its re-entrant corners. Heights above sidewalk.
-function mass({ face, length }, ring, roof, wall, cap) {
+function mass(f, ring, roof, wall, cap) {
+  const { face } = f
   const plan = frontPlan(ring)
   const top = earcut(plan.flat())
   for (let i = 0; i < top.length; i += 3) {
     face(top.slice(i, i + 3).map(k => [plan[k][0], roof, plan[k][1]]), cap, 5)
   }
-  for (const [i, [x, z]] of plan.entries()) {
+  riverWall(f, roof)
+  for (let i = 1; i < plan.length; i++) {
+    const [x, z] = plan[i]
     const [r, s] = plan[(i + 1) % plan.length]
-    face([[x, -1.4, z], [r, -1.4, s], [r, roof, s], [x, roof, z]], wall, 0, i ? 0.9 : 1)
+    face([[x, -1.4, z], [r, -1.4, s], [r, roof, s], [x, roof, z]], wall, 0, 0.9)
   }
 }
 
 const stone = 0xc6bfb1, light = 0xede9e1, ledge = 0xaba797, frame = 0x516468
+
+// Below the viaduct the narrow dark ends flank a lighter divided pair.
+// Cut this strip out of the first wall; the broader shadow is not a known entrance.
+function riverWall(f, roof) {
+  const l = 8.2, r = 17.8, sill = 2.6, head = 4.13, z = -0.16
+  // Join corners so neither the shell nor the reveal gets a T-junction.
+  const wall = [[0, -1.4, 0], [f.length, -1.4, 0], [f.length, roof, 0], [0, roof, 0]]
+  const hole = [[l, sill, 0], [r, sill, 0], [r, head, 0], [l, head, 0]]
+  for (let i = 0; i < 4; i++) {
+    const j = (i + 1) % 4
+    f.face([wall[i], wall[j], hole[j], hole[i]], stone)
+  }
+  rectReveal(f, l, sill, r, head, { to: z, color: stone, light: [1, 0.7, 0.44, 0.78] })
+  trimBands(f, l, r, [
+    [sill - 0.12, sill, 0.09, 0, 0.1, light],
+    [head, head + 0.22, 0.15, 0, 0.15, light],
+  ])
+  const metal = 0x343332
+  curtainGrid(f, {
+    bays: [l + 0.06, 9.9, 13, 16.2, r - 0.06],
+    bottom: sill, levels: [head], z,
+    glass: i => i === 0 || i === 3 ? 0x414953 : 0x948c7d,
+    mullion: { half: 0.06, back: -0.02, front: 0.09, color: metal },
+  })
+  sashFrame(f, l, sill, r, head, { rails: [0.09, z, z + 0.11, metal], at: [sill, head - 0.09] })
+}
 
 // The short top projects past the apron above the dark ribbon. The long
 // diagonal is the rising edge of the overlook, not another storey.
@@ -68,13 +101,15 @@ export function draw(batch, { ring }) {
   const f = rowFrame(batch, ring[0], ring[1], -0.68)
   mass(f, ring, 10.21, stone, ledge)
   const { box, length: w } = f
-  box(0, 6.74, -0.1, w, 9.28, 0.04, 0x30333e)
+  // Pale left return and a single break visible between fascia and road deck.
+  panel(f, 0, 6.74, 21.5, 9.28, 0.04, 0x41404d)
+  box(21.5, 6.74, -0.1, w, 9.28, 0.04, 0x252638)
+  box(0, 6.8, -0.1, 0.48, 9.28, 0.23, light)
+  box(21.4, 6.74, -0.1, 21.74, 9.28, 0.17, ledge)
+  box(0, 9.15, -0.1, w, 9.34, 0.29, light)
   box(0, 9.24, -0.32, w, 11.02, 0.24, stone)
   box(0, 10.93, -0.44, w, 11.08, 0.32, light)
   box(0, 6.23, -0.22, w, 6.8, 0.23, ledge)
-  // Under the viaduct the photograph only resolves a short strip and shadow.
-  box(8, 2.6, -0.05, 18.5, 4.13, 0.04, frame)
-  for (const x of [8,11.5,15,18.5]) box(x - 0.1, 2.5, 0.03, x + 0.1, 4.25, 0.15, stone)
   box(22, 0, -0.03, 43.6, 5.91, 0.04, 0x393b41)
   box(21.75, 5.59, -0.04, 44, 6.29, 0.22, 0x908f8b)
   box(21.6, -0.2, -0.1, 22.15, 5.6, 0.22, stone)

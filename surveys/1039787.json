@@ -37,7 +37,7 @@
         657
       ],
       "sha256": "2175abd86901d7a05b6e511d83fb0fb2123907c01133995b2b5a938e8665e9f1",
-      "observed": "Northward view. On the west side, a deep porch with two narrow dark doorways and three rail lines, high pale spandrels, part of a divided upper ribbon, a low slatted rooftop element and a taller strip with horizontal window bars between rising blades. Dark slender ribs crown the common axis. The east side shows four principal ribbon rows. Branches mask most middle openings on the west. Capture April 2013, uploaded December 2013."
+      "observed": "Northward view. On the west side, a deep porch with two narrow dark doorways and three rail lines, high pale spandrels, part of a divided upper ribbon, a low slatted rooftop element and a taller strip between rising blades. In its top window a dark head and two bright rails over dark lines (near x 216, y 161 and 173) bound three lights. Dark slender ribs crown the common axis. The east side shows four principal ribbon rows. At the west top ribbon the two dark posts near x 126 and 159 leave a broad middle light; glazing ends against grey near x 171. Branches mask most middle openings on the west. Lifting the porch shadows reveals tall inner frames, a thin ring between the doors (about x 104–126, y 568–596) and a second sloping bar beneath the handrails. Capture April 2013, uploaded December 2013."
     }
   ],
   "fit": {
@@ -142,7 +142,7 @@
         17.09
       ]
     ],
-    "projection": "Approximate combined width 11.959 m and parapet 17.05 m, clockwise from upper left [108,194], [398,151], [418,648], [42,634]. West corners estimated, adjusted against central axis and scan. Controls [x,height,u,v] in metres and 500 × 657 photo pixels; depths flattened. Compare packed mesh, not independent validation.",
+    "projection": "Approximate combined width 11.959 m and parapet 17.05 m, clockwise from upper left [108,194], [398,151], [418,648], [42,634]. West corners estimated, adjusted against central axis and scan. Controls [x,height,u,v] in metres and 500 × 657 photo pixels; depths flattened. The 1.677 m mark lies along the head; use the posts either side for pane divisions. Compare packed mesh, not independent validation.",
     "controls": [
       [
         0.7,
@@ -203,11 +203,71 @@
         18.02,
         139,
         174
+      ],
+      [
+        1.08,
+        15.21,
+        127,
+        230
+      ],
+      [
+        2.55,
+        15.21,
+        160,
+        226
+      ],
+      [
+        3.01,
+        15.35,
+        171,
+        218
+      ],
+      [
+        1.6,
+        2.54,
+        99,
+        554
+      ],
+      [
+        1.92,
+        1.6,
+        104,
+        582
+      ],
+      [
+        2.76,
+        1.6,
+        126,
+        582
+      ],
+      [
+        2.34,
+        2.02,
+        117,
+        568
+      ],
+      [
+        2.34,
+        1.18,
+        113,
+        596
+      ],
+      [
+        4.24,
+        17.92,
+        209,
+        162
+      ],
+      [
+        5.04,
+        17.36,
+        222,
+        173
       ]
     ]
   },
   "caveats": [
     "Only the west ring of a continuous frontage is modeled. The east half and remaining screen stay with the generated 20 m neighbor at 319; expect a conspicuous discontinuity. The common lot does not imply one BIN.",
-    "Tree-obscured ribbon positions inferred by carrying courses from the east. Door details, rail heights, stair count, relief, colors, rib divisions, parapet and equipment depths estimated. No flags, signs, plant detail, interiors or rear openings. Current conditions not established."
+    "Tree-obscured ribbon positions inferred by carrying courses from the east and repeating the west top divisions and blind end. Door setbacks, gate bars, ring profile, rail heights, stair count, relief, colors, rib divisions, parapet and equipment depths estimated. No flags, signs, plant detail, interiors or rear openings. Current conditions not established."
   ]
 }

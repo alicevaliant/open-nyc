@@ -53,13 +53,14 @@
         778
       ],
       "sha256": "3a6b778580c6cc211171d6ee159260c3a3cb3ddfb83cb20c8288cecfc2a2b35a",
-      "observed": "A dark slab base with two unequal deep rectangular reveals. Narrow horizontal rails cross the divided, dark glazed leaves; the wider group has a warm reflection. A projecting band of alternating pale and nearly black stripes folds around the near corner. Approximately 26 pale lines, then part of a divided strip window. Trees mask much of the center and right. The picture does not include the roof."
+      "observed": "A dark slab base with two unequal deep rectangular reveals. Fine joints cross the stone near y=538,627,717 at the left. At x=273 the narrow door shows 13 light lines from y=565 to 690. At x=500 the broader group shows 13 from y=570 to 671, a solid dark foot below and a warm reflection. Dark uprights interrupt these lines around x=483,512,539; the far end falls into shadow. A projecting band of alternating pale and nearly black stripes folds around the near corner (bottom stripe turns at about x=153, y=451 and continues left to x=104). Approximately 26 pale lines, then part of a divided strip window. Trees mask much of the center and right. The picture does not include the roof."
     }
   ],
   "fit": {
     "scope": "Partial West 12th Street elevation: entrances and banded screen, with stepped laser massing.",
     "projection": "Approximate base edges x=99,778; left and right grade y=738,662. Local scale ratio 1.88:1 from comparing grade to the underside of the screen. For t=distance along wall/17.628, x=99+679*1.88*t/(1+.88*t). Inverting gives jambs 2.34,4.19,6.56,11.43 m. Screen underside about 4.2 m (scale estimated from width and perspective), portal heads 2.83 m by height ratio.",
     "check": "Jambs read at 251,350,457,626 px; reproject to 250.7,349.9,456.9,626.0. With a 284 px near-corner screen clearance, projected head endpoints y=550,552,554,557 vs about 548,551,556,560 observed. This is a consistency check, not calibrated survey precision.",
+    "detail": "The three joints correspond to about 3.0, 1.6 and 0.3 m above grade. Applying the wall projection to successive door uprights gives roughly 0.75–0.8 m spacing before allowing for recession. Fit an estimated 0.82 m module in both portals, with residual width in the dark jamb linings. Project the stripes 36 mm beyond their dark backing and fold them to the two short mapped returns; the nearer fold is visible, the opposite one assumed.",
     "laser": "USGS NY_NewYorkCity EPT. Median elevation 7.97 m on 83 class-2 samples 0.4–4 m in front, x 1–16 m. Class-1 median elevations below, same x span except x 7–11 m for rooftop core. Each row: inward limits in m, count, elevation in m. Main roof +32.26 m agrees with mapped 32; lower returns at the front and rear justify steps. Core localized from 49 m cluster.",
     "strips": [
       [
@@ -100,5 +101,5 @@
       ]
     ]
   },
-  "caveats": "Partial 2011 reading, not a current condition survey. Inferred reveal depths, leaf divisions, stripe count under foliage and repeated upper glazing. Signage omitted. Roof breaks and plant enclosure simplified across variable returns, particularly at the rear; flanks and rear are plain. No other map rings changed. The city record lists 1931, the Commons caption 1930; no construction year assumed."
+  "caveats": "Partial 2011 reading, not a current condition survey. Inferred reveal depths, joint continuation into the jambs, leaf divisions behind the reveals, stripe relief and count under foliage, and repeated upper glazing. Tones suggest the contrast between the doors, not a material or interior survey. Signage omitted. Roof breaks and plant enclosure simplified across variable returns, particularly at the rear; flanks and rear are plain. No other map rings changed. The city record lists 1931, the Commons caption 1930; no construction year assumed."
 }

@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { loadHouseFixture, meshProbe, outwardPoints, packMatchedRing } from '../../../support/house-mesh.js'
 import { Batch } from '../../../src/tiles.js'
 import { studiesFor } from '../../../src/study.js'
 import { TILE, ORIGIN, unlisted } from '../../../src/geo.js'
@@ -42,4 +43,29 @@ test('Ukrainian Museum: curved crown with central slot above recessed glass and 
   check(2, -7, 14.18)
   check(11, -20, 4.55)
   assert.ok(glass.length > 0 && glass.every(([, y, z]) => z < 1 && y < 7.7))
+})
+
+test('Ukrainian Museum: six clear lights, stopped pier channels and a closed canopy underside', () => {
+  const { feature, match } = loadHouseFixture(spec, studiesFor)
+  const { position, index, detail } = packMatchedRing(match, feature, spec.bin)
+  const points = outwardPoints(position, [spec.ring[0], spec.ring[4]])
+  const hit = meshProbe(points, index, detail)
+  const front = (x, y) => hit([x, y, 5], [0, 0, -1])
+  const [left, right] = spec.fit.axes
+  const start = left + 0.39, pitch = (right - 0.39 - start) / 6
+  for (let i = 0; i < 6; i++) {
+    const pane = front(start + (i + 0.5) * pitch, 6)
+    assert.ok(pane.kind > 9.125)
+    if (i) assert.ok(front(start + i * pitch, 6).z > pane.z + 0.08, `mullion ${i}`)
+  }
+  for (const x of spec.fit.axes) {
+    const cheek = front(x + 0.15, 6).z
+    const recess = front(x, 6).z
+    assert.ok(cheek - recess > 0.08)
+    for (const dx of [-0.045, 0.045]) assert.ok(Math.abs(front(x + dx, 7.74).z - recess) < 0.005)
+    assert.ok(Math.abs(cheek - front(x, 8).z) < 0.01)
+  }
+  const top = hit([9, 6, 2.62], [0, -1, 0])
+  const soffit = hit([9, 3, 2.62], [0, 1, 0])
+  assert.ok(top.y - soffit.y > 0.1 && top.y - soffit.y < 0.16)
 })

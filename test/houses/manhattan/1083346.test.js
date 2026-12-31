@@ -28,3 +28,26 @@ test('55 Water: only the terrace, inclined outlook and glazed top, not either to
   assert.equal(roof(-31, 35), undefined)
   assert.ok(points.every(p => p.y < 23.02))
 })
+
+test('55 Water: narrow end lights and divided center sit behind the river wall', () => {
+  for (const x of [8, 18]) near(front(x, 3.4).z, 0)
+  for (const x of [9, 11.5, 15, 17]) {
+    const pane = front(x, 3.4)
+    assert.equal(pane.kind, 9.375)
+    near(pane.z, -0.16)
+  }
+  for (const x of [9.9, 13, 16.2]) near(front(x, 3.4).z, -0.07)
+  const inside = [11, 3.4, -0.04]
+  near(cast(inside, [0, 1, 0]).h, 4.13)
+  near(cast(inside, [0, -1, 0]).h, 2.6)
+  near(front(11, 4.2).z, 0.15)
+  near(front(11, 2.54).z, 0.1)
+})
+
+test('55 Water: the upper ribbon has a pale return and a single divider below its lip', () => {
+  near(front(0.25, 8).z, 0.23)
+  near(front(21, 8).z, 0.04)
+  near(front(21.6, 8).z, 0.17)
+  near(front(22, 8).z, 0.04)
+  near(front(22, 9.2).z, 0.29)
+})

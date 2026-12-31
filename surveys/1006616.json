@@ -49,7 +49,7 @@
         960,
         1034
       ],
-      "observed": "Pale red brick bow rising to a light coping split by a narrow stone-edged notch. Two channelled brick piers with black feet and stone and metal heads interrupt a broad pale band over recessed dark glazing. Six tall central lights and three to the right with one low transom. Black lintel with pale letters and a shallow metal canopy arch above it. Fine grille in front of dark lower glazing. A pale stone border at the right steps up around a brick panel with a small dark recess. Both ends cropped; branches partly hide the right side.",
+      "observed": "Pale red brick bow rising to a light coping split by a narrow stone-edged notch. Two brick piers with black feet and stone and metal heads interrupt a broad pale band over recessed dark glazing. Each narrow channel stops several courses below the stone head. Six nearly equal central lights between the pier faces and three to the right share a low transom. Black lintel with pale letters and a shallow metal canopy arch above it. A dark underside and two bent arms with pale ends are visible at the piers. Fine grille in front of dark lower glazing. A pale stone border at the right steps up around a brick panel with a small dark recess. Both ends cropped; branches partly hide the right side.",
       "marksPx": {
         "notch": [
           [
@@ -160,11 +160,12 @@
     ],
     "rise": 2.13,
     "control": "Metres along and outward from the chord between ring vertices 0 and 4. Approximate center-plane projection from pier feet, band and crown. Scale near pavement about 69 px/m. Pier centers ±3.65 m from midline. Inverse projection puts the band underside near 7.67 m, notch sill near 13.16 and transom near 4.93. These are apparent edges at differing depths. A projected mesh check showed the initial notch too wide; the gap is narrowed to about 0.46 m and the crown of the canopy lifted slightly. The transom and sign appear near their marks; the recess and curvature make the outer jamb less certain.",
+    "openings": "At y=600 the central jambs read near x=235 and 618, with dark bars near 305, 371, 433, 493 and 554. Divide the 6.52 m clear opening into six, not the full 7.30 m between pier axes. On the left the head ends around y=459 and the slot starts near y=480, about a third of a metre lower. The pale arm ends are near (202,708) and (695,711).",
     "roof": "USGS NY_NewYorkCity EPT. Median grade 11.87 m from 84 class 2 points 0<x<22, 3<out<7. For class 1 points at 1<x<21 use inward depth d. Hold out floor(x/2)+2 floor(d/2) divisible by five. Main 0.5<d<17.75: 386 points, training median 12.62 m, 87 held, median absolute error 0.09, 72 within 0.5 m. Rear 19<d<26.5: 217 points, training median 4.54, 44 held, median error magnitude 0.065, all within 0.5 m. Model uses all-point medians. Rear of main level has a 13.81 m rim (24 points, 18<d<18.5). Raised groups near x 11.4–15.6 d 10.4–13.6 (23, median 15.28) and x 0.5–3.6 d 5.3–9.3 (20, median 14.18).",
     "front": "Front returns near 13.2 m at ends and 15 m at center. Outboard clusters near 8.7 and 10.7 m to each side; canopy near 3.9 m, rising to 4.4–4.5 m in the middle."
   },
   "caveats": [
-    "The bow is smoothed between the mapped facets. Side panel returns, the hidden left edge and glass subdivisions behind the grille are inferred. No interior or transient objects.",
+    "The bow is smoothed between the mapped facets. Side panel returns, the hidden left edge and glass subdivisions behind the grille are inferred. Channel depth, canopy thickness and arm profiles are estimates. No interior or transient objects.",
     "The roof break and equipment outlines are estimates. Rear and party walls are plain."
   ]
 }
