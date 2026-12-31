@@ -37,6 +37,21 @@ export function districts(object, ranges, surfaceEnd = 0) {
       version = g.attributes.position.version
     }
   }
+  // The flight ray can span several tiles. Intersect only districts in
+  // the live draw groups; never bring back a hidden or masked building.
+  object.userData.pickGroups = (ray) => {
+    refresh()
+    const hits = []
+    let j = 0
+    for (const { start, count, materialIndex } of g.groups) {
+      while (ranges[j] < start) j++
+      for (; j < boxes.length && ranges[j] < start + count; j++) {
+        if (ray.intersectsBox(boxes[j]))
+          hits.push({ start: ranges[j], count: ranges[j + 1] - ranges[j], materialIndex })
+      }
+    }
+    return hits
+  }
   object.userData.blockers = (shadows, eye) => {
     refresh()
     for (let i = 0; i < boxes.length; i++) {

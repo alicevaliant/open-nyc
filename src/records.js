@@ -73,6 +73,14 @@ function inside(row, x, y) {
   return odd
 }
 
+// Expand outlines only on explicit inspection, never per feature in a tile.
+function footprint(row) {
+  const ring = []
+  for (let i = FIRST; i < row.length; i += 2)
+    ring.push({ x: (row[i] * meters) / TILE, z: (row[i + 1] * meters) / TILE })
+  return { ...record(row), ring }
+}
+
 function record([bin, bbl, year, dm, floors, address, name]) {
   return {
     bin: validBin(bin) ? bin : undefined,
@@ -163,11 +171,11 @@ export async function buildingRecord(base, bin, hit) {
   if (!validBin(bin)) return null
   const { primary, shards } = records(base)
   const known = findBin(await primary, bin) || shards.cachedBin(bin)
-  if (known) return record(known)
+  if (known) return footprint(known)
   if (hit) {
     for (const shard of await Promise.all(shards.nearby(hit.x, hit.z, 15))) {
       const row = findBin(shard, bin)
-      if (row) return record(row)
+      if (row) return footprint(row)
     }
   }
   return null
@@ -177,10 +185,10 @@ export async function localRecord(base, lon, lat) {
   const p = project(lon, lat)
   const { primary, shards } = records(base)
   const [main, extra] = await Promise.all([primary, ...shards.nearby(p.x, p.z)])
-  return recordAt(main?.cells, p, extra?.cells)
+  return recordAt(main?.cells, p, extra?.cells, footprint)
 }
 
-export function recordAt(cells, p, extra) {
+export function recordAt(cells, p, extra, describe = record) {
   const x = (p.x * TILE) / meters,
     y = (p.z * TILE) / meters
   const id = key(Math.floor(x / CELL), Math.floor(y / CELL))
@@ -188,7 +196,7 @@ export function recordAt(cells, p, extra) {
     const rows = layer?.get(id)
     if (!rows) continue
     const matches = rows.filter((row) => inside(row, x, y))
-    if (matches.length) return matches.length === 1 ? record(matches[0]) : null
+    if (matches.length) return matches.length === 1 ? describe(matches[0]) : null
   }
   return null
 }
@@ -233,12 +241,5 @@ export async function blockRecords(base, x, z, radius = 128) {
         }
       }
   }
-  const out = []
-  for (const row of unique.values()) {
-    const ring = []
-    for (let i = FIRST; i < row.length; i += 2)
-      ring.push({ x: (row[i] * meters) / TILE, z: (row[i + 1] * meters) / TILE })
-    out.push({ ...record(row), ring })
-  }
-  return out
+  return Array.from(unique.values(), footprint)
 }

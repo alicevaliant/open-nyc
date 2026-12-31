@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import TileWorker from './worker.js?worker&inline'
-import { applySelection, surveyBatch } from './block.js'
+import { applySelection, markBuilding, surveyBatch } from './block.js'
 import { cameraFrustum, districts } from './culling.js'
 import { shell } from './shell.js'
 import { streetShadows } from './occlusion.js'
@@ -31,7 +31,8 @@ function display(object) {
 export function stream(scene, material, onChange, localOnly = false) {
   let ground = null
   let illustrated = true
-  let selection = null,
+  let inspection = null,
+    selection = null,
     entries = null,
     detail = null
   const worker = new TileWorker()
@@ -69,7 +70,7 @@ export function stream(scene, material, onChange, localOnly = false) {
       })
       for (const o of objects) {
         if (ground) liftBuildings(o.geometry, ground)
-        applySelection(o.geometry, selection, entries, illustrated)
+        updateBuilding(o.geometry)
       }
       const points = streetCanopy(key, batches[0].crowns)
       if (points?.length) {
@@ -139,29 +140,53 @@ export function stream(scene, material, onChange, localOnly = false) {
       tiles.delete(key)
     }
   }
+  function updateBuilding(geometry) {
+    applySelection(geometry, selection, entries, illustrated, inspection ?? selection)
+  }
   function select(place, models = null) {
     selection = place
     entries = models
-    for (const group of tiles.values())
-      for (const o of group) applySelection(o.geometry, selection, entries, illustrated)
+    for (const group of tiles.values()) for (const o of group) updateBuilding(o.geometry)
     if (detail) {
       scene.remove(detail)
       detail.geometry.dispose()
       detail = null
     }
     if (models) {
-      detail = mesh(surveyBatch(models, place, ground), material)
+      detail = mesh(surveyBatch(models, { walls: place.walls }, ground), material)
+      markBuilding(detail.geometry, inspection ?? selection)
       scene.add(detail)
     }
     onChange()
   }
   return {
     select,
+    inspect(hit) {
+      inspection = hit
+      for (const group of tiles.values())
+        for (const o of group) markBuilding(o.geometry, hit ?? selection)
+      if (detail) markBuilding(detail.geometry, hit ?? selection)
+      onChange()
+    },
+    studyFor(studyBin) {
+      // A private reply port keeps a note out of the tile admission queue.
+      // An unavailable worker must not block the municipal record.
+      return new Promise((resolve) => {
+        const { port1, port2 } = new MessageChannel()
+        const timer = setTimeout(() => finish(null), 2500)
+        function finish(notes) {
+          clearTimeout(timer)
+          port1.close()
+          resolve(notes)
+        }
+        port1.onmessage = ({ data }) => finish(data)
+        worker.postMessage({ studyBin }, [port2])
+      })
+    },
     setIllustrated(enabled) {
       illustrated = enabled
       for (const group of tiles.values())
-        for (const { geometry } of group)
-          if (geometry.userData.studies) applySelection(geometry, selection, entries, illustrated)
+        for (const { geometry } of group) if (geometry.userData.studies) updateBuilding(geometry)
     },
     stand(points) {
       const stand = grove(points, leaf, material.uniforms)
@@ -178,10 +203,10 @@ export function stream(scene, material, onChange, localOnly = false) {
         }
       return nearby
     },
-    nearbyBuildings() {
+    nearbyBuildings(reach = 130) {
       const objects = detail ? [detail] : []
       for (const t of wanted) {
-        if (t.distance <= TILE * 0.71 + 130 && tiles.has(t.key)) objects.push(...tiles.get(t.key))
+        if (t.distance <= TILE * 0.71 + reach && tiles.has(t.key)) objects.push(...tiles.get(t.key))
       }
       return objects
     },
@@ -208,7 +233,9 @@ export function stream(scene, material, onChange, localOnly = false) {
       const seen = frustumFor(camera),
         below = mirrored && mirrorFor(mirrored)
       // A puddle at your feet shows the tops of towers that are off the screen.
-      const frustum = below ? { intersectsBox: (b) => seen.intersectsBox(b) || below.intersectsBox(b) } : seen
+      const frustum = below
+        ? { intersectsBox: (b) => seen.intersectsBox(b) || below.intersectsBox(b) }
+        : seen
       const shadows = streetShadows(camera)
       if (shadows) {
         for (const objects of tiles.values())

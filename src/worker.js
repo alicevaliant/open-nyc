@@ -1,4 +1,4 @@
-import { studiesFor } from './study.js'
+import { studiesFor, studyNotes } from './study.js'
 import { tileTrees } from './canopy.js'
 import { TILE, ORIGIN } from './geo.js'
 import { parkDetail } from './park-detail.js'
@@ -16,7 +16,12 @@ const parking = inventory('parking'),
   south = inventory('southern-trees'),
   districts = inventory('district-trees')
 
-self.onmessage = async ({ data: { x, y, key, base, localOnly } }) => {
+self.onmessage = async ({ data: { x, y, key, base, localOnly, studyBin }, ports }) => {
+  if (studyBin) {
+    ports[0].postMessage(studyNotes(studyBin))
+    ports[0].close()
+    return
+  }
   try {
     const local = bundled(14, x, y)
     const [data, match, walls, uses, lots, trees, southern, additional, fixtures, cityTrees] =

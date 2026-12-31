@@ -1054,6 +1054,23 @@ dd {
   padding: 15px 17px;
   border-radius: 16px;
 }
+body:has(#building:not([hidden])) #info {
+  display: none;
+}
+.record:not(:empty) {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.record summary {
+  cursor: pointer;
+}
+.record :is(a, strong) {
+  display: block;
+  margin-top: 7px;
+}
 #building h2 {
   font-size: 17px;
   letter-spacing: -0.5px;

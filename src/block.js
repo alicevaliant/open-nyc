@@ -131,18 +131,12 @@ export async function survey(place, signal) {
 
 // Building index ranges are independent even if the source tile puts several
 // disjoint buildings in one feature. Undo changes before a subsequent selection.
-export function applySelection(geometry, place, entries, illustrated = true) {
+export function applySelection(geometry, place, entries, illustrated = true, marker = place) {
   const data = geometry.userData
-  const { detail } = geometry.attributes
   if (data.original) {
     geometry.index.array.set(data.original)
     geometry.index.needsUpdate = true
     if (!data.studies) delete data.original
-  }
-  if (data.marked) {
-    for (const id of data.marked) detail.array[id] -= 10
-    detail.needsUpdate = true
-    delete data.marked
   }
   const { buildings } = data
   const idx = geometry.index.array
@@ -156,29 +150,61 @@ export function applySelection(geometry, place, entries, illustrated = true) {
     }
     geometry.index.needsUpdate = true
   }
+  if (entries && place && buildings) {
+    const nearby = [...entries.values()]
+    for (let i = 0; i < buildings.length; i += 5) {
+      const x = buildings[i],
+        z = buildings[i + 1],
+        id = buildings[i + 4]
+      if (Math.abs(x - place.x) > 380 || Math.abs(z - place.z) > 380) continue
+      if (entries.has(id) || (!id && nearby.some((v) => contains(v.polys, x, z)))) {
+        // Keep the BufferAttribute alive when hiding a replaced base mesh.
+        data.original ??= idx.slice()
+        idx.fill(0, buildings[i + 2], buildings[i + 3])
+        geometry.index.needsUpdate = true
+      }
+    }
+  }
+  markBuilding(geometry, marker)
+}
+
+// Inspection can change without rebuilding the address survey or touching
+// its index masks. Restore exact packed material codes, including fractions.
+export function markBuilding(geometry, place) {
+  const data = geometry.userData
+  const { buildings } = data
+  const { detail } = geometry.attributes
+  if (data.marked) {
+    for (const [id, code] of data.marked) detail.array[id] = code
+    detail.needsUpdate = true
+    delete data.marked
+  }
   if (!place || !buildings?.length) return
-  const nearby = entries ? [...entries] : []
+  const source = geometry.index.array
   for (let i = 0; i < buildings.length; i += 5) {
     const x = buildings[i],
       z = buildings[i + 1],
-      first = buildings[i + 2],
-      end = buildings[i + 3],
       id = buildings[i + 4]
-    if (Math.abs(x - place.x) > 380 || Math.abs(z - place.z) > 380) continue
-    if (entries?.has(id) || (!id && nearby.some(([, v]) => contains(v.polys, x, z)))) {
-      // Keep the BufferAttribute alive. Three only releases the current
-      // index when disposing a geometry; replacing it churns GL buffers.
-      data.original ??= idx.slice()
-      idx.fill(0, first, end)
-    } else if ((id && id === place.bin) || (!id && contains(place.polys, x, z))) {
-      data.marked ??= new Set()
-      const source = data.original ?? idx
-      for (let k = first; k < end; k++) data.marked.add(source[k] * 3 + 2)
+    // A mesh-local marker (unmatched part or replacement filing) cannot
+    // light any other building, even one with the same number.
+    if (place.part) {
+      if (place.part.geometry !== geometry.id || place.part.slot !== i) continue
+    } else if (id ? id !== place.bin : !contains(place.polys, x, z)) continue
+    for (let k = buildings[i + 2]; k < buildings[i + 3]; k += 3) {
+      // Suppressed triangles have three zero indices. Vertex zero can
+      // still be a real corner of another face.
+      if (source[k] === source[k + 1]) continue
+      data.marked ??= new Map()
+      for (let j = k; j < k + 3; j++) {
+        const offset = source[j] * 3 + 2
+        const code = detail.array[offset]
+        // Negative kinds are ground finishes; +10 would change their meaning.
+        if (code >= 0 && code < 9.5) data.marked.set(offset, code)
+      }
     }
   }
-  if (data.original) geometry.index.needsUpdate = true
   if (data.marked) {
-    for (const id of data.marked) detail.array[id] += 10
+    for (const [id, code] of data.marked) detail.array[id] = code + 10
     detail.needsUpdate = true
   }
 }

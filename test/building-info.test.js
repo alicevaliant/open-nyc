@@ -4,11 +4,26 @@ import { buildingSelection, streetInspection } from '../src/ui/building-info.js'
 
 function panels(t) {
   const nodes = new Map()
+  const createElement = (tag) => ({
+    tag,
+    children: [],
+    append(node) {
+      this.children.push(node)
+    },
+    set textContent(text) {
+      this.children = []
+      this.text = text
+    },
+    get textContent() {
+      return this.text || ''
+    },
+  })
   const querySelector = (name) => {
-    if (!nodes.has(name)) nodes.set(name, { hidden: true, querySelector })
+    if (!nodes.has(name))
+      nodes.set(name, Object.assign(createElement('div'), { hidden: true, querySelector }))
     return nodes.get(name)
   }
-  globalThis.document = { baseURI: 'https://local.invalid/', querySelector }
+  globalThis.document = { baseURI: 'https://local.invalid/', querySelector, createElement }
   t.after(() => delete globalThis.document)
   t.mock.method(globalThis, 'fetch', async (url) => {
     const rows = url.pathname === '/records/uses.gz' ? [[42, 'house']] : []
@@ -67,4 +82,42 @@ test('a street lookup cannot replace a newer direct hit or reopen a dismissed ca
   assert.ok(!inspection.open)
   await inspection.show(hit)
   assert.equal($('h2').textContent, '1182–1188 Broadway')
+})
+
+test('the last inspected building owns both the visible highlight and the asynchronous notes', async (t) => {
+  const $ = panels(t)
+  const marks = [],
+    pending = Promise.withResolvers()
+  const inspection = streetInspection(() => true, {
+    inspect: (hit) => marks.push(hit?.bin),
+    studyFor: (bin) =>
+      bin === 1000001
+        ? pending.promise
+        : {
+            bin,
+            address: 'New address',
+            sources: [
+              {
+                url: 'https://example.org/source',
+                credit: 'Author',
+                date: '2000',
+                observed: '<b>Wall</b>',
+              },
+            ],
+            limits: ['Rear not visible'],
+          },
+  })
+  const first = inspection.show({ bin: 1000001, x: 1, z: 2 })
+  await inspection.show({ bin: 1000002, x: 3, z: 4 })
+  pending.resolve({ bin: 1000001 })
+  await first
+  assert.equal(inspection.target.bin, 1000002)
+  assert.equal($('h2').textContent, 'New address')
+  const children = $('.record').children[0].children
+  assert.equal(children.find((el) => el.tag === 'a').href, 'https://example.org/source')
+  assert.ok(children.some((el) => el.textContent === '<b>Wall</b>'))
+  assert.equal(children.at(-1).textContent, 'Rear not visible')
+  inspection.close()
+  assert.equal(inspection.target, null)
+  assert.deepEqual(marks, [1000001, 1000002, undefined])
 })

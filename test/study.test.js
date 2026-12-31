@@ -13,6 +13,14 @@ import { indexSurface } from '../src/surfaces.js'
 import spec from '../src/studies/1061938.json' with { type: 'json' }
 import source from '../surveys/1061938.json' with { type: 'json' }
 
+// Never ask the assertion formatter for a whole tile diff on failure.
+function sameBuffer(actual, expected) {
+  assert.equal(actual.constructor, expected.constructor)
+  assert.equal(actual.length, expected.length)
+  const i = actual.findIndex((value, k) => !Object.is(value, expected[k]))
+  if (i !== -1) assert.equal(actual[i], expected[i], `Mesh mismatch at offset ${i}`)
+}
+
 const read = (path) => gunzipSync(readFileSync(new URL(`../public/${path}.gz`, import.meta.url)))
 const layers = decode(read('harbor/14-4826-6153'))
 const fit = studiesFor('4826,6153')
@@ -86,7 +94,7 @@ test('Illustrated and Geometry share one selectable BIN; a city survey takes pre
   g.setAttribute('detail', new BufferAttribute(detail, 3))
   g.setIndex(new BufferAttribute(index, 1))
   const target = { x, z, bin, polys: [] }
-  const check = (from, to) => assert.deepEqual(index, base.slice().fill(0, from, to))
+  const check = (from, to) => sameBuffer(index, base.slice().fill(0, from, to))
   applySelection(g, null, null, true)
   check(first, split)
   applySelection(g, target, null, false)
@@ -96,9 +104,9 @@ test('Illustrated and Geometry share one selectable BIN; a city survey takes pre
   for (const mode of [true, false]) {
     applySelection(g, target, new Map([[bin, { polys: [] }]]), mode)
     check(first, end)
-    assert.deepEqual(detail, colors)
+    sameBuffer(detail, colors)
   }
   applySelection(g, null, null, true)
   check(first, split)
-  assert.deepEqual(g.userData.original, base)
+  sameBuffer(g.userData.original, base)
 })

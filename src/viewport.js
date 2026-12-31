@@ -193,7 +193,14 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     uniforms.time.value = now * 0.001
     districts.update(p, target, illustrated)
     if (illustrated)
-      lights.update(p, street.lamps, mode === 'night' || mode === 'sunset', park?.ground, detail.signs, fronts.windows)
+      lights.update(
+        p,
+        street.lamps,
+        mode === 'night' || mode === 'sunset',
+        park?.ground,
+        detail.signs,
+        fronts.windows,
+      )
     const nearSquare = p.y < 220 && Math.hypot(p.x - 1130, p.z + 2420) < 475
     if (nearSquare && !square) {
       square = mesh(unionPark(), material)
@@ -260,13 +267,18 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     }
     invalidate()
   }
+  let inspecting = false,
+    addressHighlight = false,
+    storyHeight = 0
   function highlight(enabled) {
-    uniforms.highlight.value = Number(enabled)
+    addressHighlight = enabled
+    uniforms.highlight.value = Number(inspecting || enabled)
     invalidate()
   }
   function select(place, models) {
     const story = place?.height / place?.floors
-    uniforms.story.value = story >= 2.4 && story <= 5.2 ? story : 0
+    storyHeight = story >= 2.4 && story <= 5.2 ? story : 0
+    uniforms.story.value = inspecting ? 0 : storyHeight
     highlight(!!place?.highlight)
     map.select(place, models)
   }
@@ -303,6 +315,13 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     pickStation: districts.pickStation,
     modeledStair: districts.modeledStair,
     tileAt: map.tileAt,
+    studyFor: map.studyFor,
+    inspect(hit) {
+      inspecting = !!hit
+      uniforms.story.value = inspecting ? 0 : storyHeight
+      highlight(addressHighlight)
+      districts.inspect(hit)
+    },
     nearbyBuildings: districts.nearbyBuildings,
     select,
     highlight,

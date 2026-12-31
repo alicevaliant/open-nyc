@@ -11,7 +11,7 @@ import {
   PerspectiveCamera,
   Vector3,
 } from 'three'
-import { applySelection } from '../src/block.js'
+import { applySelection, markBuilding } from '../src/block.js'
 import { cameraFrustum, districts } from '../src/culling.js'
 import { partition } from '../src/districts.js'
 import { TILE } from '../src/geo.js'
@@ -79,7 +79,12 @@ test('the closest visible surface wins, including BIN zero and unregistered grou
   const fixture = walls([-6, wallBin])
   delete fixture.geometry.userData.buildings
   rear.add(fixture)
-  assert.deepEqual(pickBuilding(camera, center, [rear, fixture, unmatched]), { bin: 0, x: 0, z: -15 })
+  assert.deepEqual(pickBuilding(camera, center, [rear, fixture, unmatched]), {
+    bin: 0,
+    x: 0,
+    z: -15,
+    part: { geometry: unmatched.geometry.id, slot: 0 },
+  })
   unmatched.visible = false
   assert.equal(pickBuilding(camera, center, [rear, fixture, unmatched])?.bin, farBin)
 
@@ -150,4 +155,44 @@ test('can tap a district-culled street view of a dense bundled tile', (t) => {
   t.diagnostic(
     `12 picks on a dense tile: ${(performance.now() - start).toFixed(1)} ms (includes cold bounds)`,
   )
+})
+
+test('flight sees distant walls through active districts only and keeps the render groups', () => {
+  const facade = walls([-320, wallBin], [-460, farBin])
+  districts(facade, [0, 6, 12])
+  const camera = eye()
+  const pick = () => pickBuilding(camera, center, [facade], Infinity)
+  facade.userData.cull({ intersectsBox: (box) => box.min.z < -400 })
+  const groups = facade.geometry.groups
+  assert.equal(pick()?.bin, farBin)
+  assert.equal(facade.geometry.groups, groups)
+  camera.far = 410
+  assert.equal(pick(), null)
+  facade.userData.cull({ intersectsBox: () => true })
+  assert.equal(pick()?.bin, wallBin)
+  facade.visible = false
+  assert.equal(pick(), null)
+})
+
+test('unmatched parts and new filings cannot mark another building with the same number', () => {
+  const a = walls([-10, 0], [-20, 0]),
+    b = walls([-30, 0])
+  const hit = pickBuilding(eye(), center, [a, b])
+  const detail = a.geometry.attributes.detail.array
+  detail[2] = 1.123456
+  const before = detail.slice()
+  markBuilding(a.geometry, hit)
+  markBuilding(b.geometry, hit)
+  assert.ok(detail[2] > 10)
+  assert.equal(detail[14], before[14])
+  assert.equal(b.geometry.userData.marked, undefined)
+  markBuilding(a.geometry, null)
+  assert.deepEqual(detail, before)
+  const old = walls([-10, wallBin]),
+    next = walls([-8, wallBin])
+  next.geometry.userData.record = { bin: wallBin }
+  const filing = pickBuilding(eye(), center, [old, next])
+  for (const obj of [old, next]) markBuilding(obj.geometry, filing)
+  assert.equal(old.geometry.userData.marked, undefined)
+  assert.ok(next.geometry.userData.marked.size)
 })

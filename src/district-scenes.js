@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { markBuilding } from './block.js'
 import { villageScenes } from './village.js'
 import { sylvan } from './sylvan.js'
 import { low } from './low.js'
@@ -237,8 +238,12 @@ export function districtScenes(scene, material, mesh, { lights, map, updateStand
     walkGrade,
     pickStation,
     modeledStair: village.modeledStair,
-    nearbyBuildings() {
-      const objects = map.nearbyBuildings()
+    inspect(hit) {
+      if (village.corner) markBuilding(village.corner.geometry, hit?.record ? hit : null)
+      map.inspect(hit)
+    },
+    nearbyBuildings(reach) {
+      const objects = map.nearbyBuildings(reach)
       if (village.corner?.parent.visible) objects.push(village.corner)
       return objects
     },

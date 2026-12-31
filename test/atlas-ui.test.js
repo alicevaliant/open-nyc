@@ -22,6 +22,16 @@ register(
 function element() {
   return {
     children: [],
+    querySelector() {
+      return null
+    },
+    set textContent(value) {
+      this.children = []
+      this.text = value
+    },
+    get textContent() {
+      return this.text
+    },
     style: { setProperty() {} },
     setAttribute() {},
     before() {},
@@ -104,8 +114,9 @@ test('local atlas distinguishes building inspection from point flight and ignore
   })
   const { atlas } = await import('../src/atlas.js')
   const actions = []
+  const notes = Promise.withResolvers()
   const open = atlas(
-    {},
+    { studyFor: () => notes.promise },
     (value) => actions.push(['building', value]),
     (value) => actions.push(['flight', value]),
   )
@@ -126,6 +137,21 @@ test('local atlas distinguishes building inspection from point flight and ignore
   assert.equal(actions[0][0], 'building')
   assert.equal(actions[0][1].bin, 1015862)
   assert.equal(actions[0][1].highlight, true)
+
+  // The wall hit can be in the street. The BIN, not its projected
+  // coordinates, determines which outline the atlas should select.
+  const offWall = { x: point.x + 75, z: point.z }
+  await open(offWall, { bin: 1015862, title: 'Selected tower', architecture: ['Art Deco'] })
+  const [, heading, summary, , details] = querySelector('#readout').children
+  const disclosure = details.children[0]
+  notes.resolve({ bin: 1015862, address: 'Old', sources: [], limits: [] })
+  await new Promise((resolve) => setImmediate(resolve))
+  assert.equal(details.children[0], disclosure)
+  assert.equal(heading.textContent, 'Selected tower')
+  assert.equal(summary.textContent, 'Art Deco')
+  assert.equal(fetch.mock.callCount(), 2)
+  button.onclick()
+  assert.equal(actions.pop()[1].bin, 1015862)
 
   const empty = { x: 20000, z: 20000 }
   await open(empty)

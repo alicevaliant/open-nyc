@@ -16,7 +16,7 @@ import { icon } from './icons.js'
 import { places, unlisted, move, interpolate, constrain, rad } from './geo.js'
 import { localRoute, frameAddress, orbit } from './address.js'
 import { buildingSelection, streetInspection } from './ui/building-info.js'
-import { pickBuilding } from './pick.js'
+import { pickBuilding, streetReach } from './pick.js'
 import { placeLabels } from './ui/labels.js'
 import { search } from './search.js'
 import shops from 'virtual:shops'
@@ -285,6 +285,7 @@ function instruments(show) {
 controls.onclick = () => instruments(!document.body.classList.contains('instruments'))
 function setStyle(style) {
   const illustrated = style === 'illustrated'
+  if (inspection.open && !inspection.target?.ring) inspection.close()
   for (const button of styles.children)
     button.setAttribute('aria-pressed', String(button.dataset.style === style))
   view.setIllustrated(illustrated)
@@ -325,7 +326,8 @@ for (const item of document.querySelectorAll('[data-mode],[data-speed]')) {
   }
 }
 
-const inspection = streetInspection(() => walking)
+const canInspect = () => !dropTarget && !restoring && !selection.pending && !rail?.below
+const inspection = streetInspection(canInspect, view)
 let tap
 // Only preview once the mouse settles. This uses the cheap indexed floors,
 // never a triangle cast against every building on pointermove.
@@ -362,14 +364,19 @@ function preview(e) {
   }, 55)
 }
 async function inspectBuilding(x, y, allowMove = false) {
+  if (!canInspect()) return
+  tour.stop()
+  travel = null
+  wheel.stop()
   cancelGlide()
-  inspection.close()
   const ndc = screenPoint(x, y)
-  const station = rail?.pick(ndc)
+  const station = walking && rail?.pick(ndc)
   if (station) return showSubway(station, true)
-  const hit = pickBuilding(view.camera, ndc, view.nearbyBuildings())
+  const reach = walking ? streetReach : Infinity
+  const hit = pickBuilding(view.camera, ndc, view.nearbyBuildings(reach), reach)
   if (!hit) {
-    if (!allowMove || keys.size) return
+    inspection.close()
+    if (!walking || !allowMove || keys.size) return
     const path = groundPath(ndc)
     if (!path) return
     targetPoint = path.at(-1)
@@ -394,12 +401,11 @@ canvas.onpointerdown = (e) => {
   wheel.stop()
   canvas.setPointerCapture(e.pointerId)
   pointers.set(e.pointerId, e)
-  if (inspection.open) inspection.close()
-  tap = walking && pointers.size === 1 && e.button === 0 ? e : null
+  tap = canInspect() && pointers.size === 1 && e.button === 0 ? e : null
   travel = null
 }
 canvas.onpointerup = (e) => {
-  if (walking && tap?.pointerId === e.pointerId && Math.hypot(tap.x - e.x, tap.y - e.y) < 6)
+  if (tap?.pointerId === e.pointerId && Math.hypot(tap.x - e.x, tap.y - e.y) < 6)
     inspectBuilding(e.x, e.y, true)
 }
 canvas.onpointercancel = canvas.onlostpointercapture = (e) => {
@@ -506,7 +512,9 @@ $('#open-atlas').onclick = () => {
   releaseControls()
   closeMenus()
   closeSubway()
-  showAtlas(walking ? p : aimPoint())
+  const record = inspection.target
+  if (record?.bin && record.ring) showAtlas(record.point, record)
+  else showAtlas(walking ? p : aimPoint())
 }
 function aimPoint() {
   const point = travel?.to || p
@@ -559,6 +567,7 @@ function toggleWalk() {
   canvas.focus()
   if (flight) return leaveWalk()
   if (selection.pending || routeError) return
+  inspection.close()
   walkNotice = null
   const target = aimPoint()
   const { x, z, streetView } = target.landing ?? target
@@ -672,7 +681,6 @@ function streetReadout() {
 function startMotion(k) {
   cancelGlide()
   tour.stop()
-  if (inspection.open) inspection.close()
   if (dropTarget || (walking && (k === 'q' || k === 'e'))) return
   wheel.stop()
   if (!walking) unlock()
@@ -745,7 +753,7 @@ addEventListener('keydown', (e) => {
   if (k === 'shift' || e.shiftKey) setBoost(true)
   if (motionKeys.includes(k)) {
     startMotion(k)
-  } else if (walking && k === 'i') {
+  } else if (k === 'i') {
     if (!e.repeat) inspectBuilding(innerWidth / 2, innerHeight / 2)
   } else if (k === 'g') {
     if (!e.repeat) toggleWalk()
@@ -838,7 +846,7 @@ function frame(t) {
   $('#north b').style.transform = `rotate(${-p.yaw}rad)`
   if (!tour.active) {
     if (document.body.classList.contains('instruments')) drawMap(selected?.id ? selected : null)
-    if (!walking) showLabels(view.camera, p, selected, selection.target, locked)
+    if (!walking) showLabels(view.camera, p, selected, inspection.open ? null : selection.target, locked)
   }
   if (travel || moving) invalidate()
   // After rain the picture comes in two parts, reflections first.

@@ -2,6 +2,8 @@ import './atlas.css'
 import { geographic, project, constrain, clamp } from './geo.js'
 import { blockRecords } from './records.js'
 import { streetName } from './address.js'
+import { describeBuilding, readStudy, snapshotSource } from './building.js'
+import { buildingDetails } from './ui/building-info.js'
 import { parkSurvey } from './park.js'
 import { parkIndex } from './relief.js'
 import fixtures from './park-fixtures.json' with { type: 'json' }
@@ -79,8 +81,9 @@ export function atlas(view, select, fly) {
   const heading = element('h3'),
     label = element('p', '', 'atlas-label'),
     summary = element('p', '', 'atlas-summary'),
-    metrics = element('dl')
-  readout.append(label, heading, summary, metrics)
+    metrics = element('dl'),
+    details = element('div', '', 'record')
+  readout.append(label, heading, summary, metrics, details)
   const legend = element('div', '', 'atlas-legend')
   const buildingKeys = keyGroup([
     ['Year known', marks.known, 'footprint'],
@@ -95,6 +98,7 @@ export function atlas(view, select, fly) {
   canopyControl.after(legend)
 
   function describe(kind, title, text, facts = []) {
+    details.textContent = ''
     label.textContent = kind
     heading.textContent = title
     summary.textContent = text
@@ -122,7 +126,7 @@ export function atlas(view, select, fly) {
     for (const { el } of steps) el.onclick = null
   })
 
-  async function render(x, z) {
+  async function render(x, z, selected) {
     const id = ++generation
     const left = x - size / 2,
       top = z - size / 2
@@ -239,7 +243,13 @@ export function atlas(view, select, fly) {
       let active,
         ambiguous = false
       for (const record of city) {
-        if (!contains(record.polygons, point.x, point.z)) continue
+        // Opening from a 3D pick: the wall can be outside the surveyed
+        // footprint. Preserve its identity rather than switching buildings.
+        const match =
+          initial && selected
+            ? record.row.bin === selected.bin
+            : contains(record.polygons, point.x, point.z)
+        if (!match) continue
         if (active) {
           active = null
           ambiguous = true
@@ -263,14 +273,28 @@ export function atlas(view, select, fly) {
       paint(p, active)
       if (active) {
         const row = active.row
-        const address = streetName(row.address) || row.name || 'Mapped building'
+        const fromPick = initial && selected
+        const info =
+          fromPick ||
+          describeBuilding({ ...row, address: streetName(row.address), source: snapshotSource })
+        const address = info.title
         const facts = [
           ['Built', row.year],
           ['Floors', row.floors],
-          ['Roof height', row.height && `${Math.round(row.height)} m`],
+          ['Roof height', row.height && `${row.height} m`],
           ['Building ID', row.bin],
         ].filter(([, value]) => value)
-        describe('Building record', address, facts.length ? '' : 'Exterior outline only.', facts)
+        const extra = [info.lot && `Lot: ${info.lot}`, ...info.architecture].filter(Boolean)
+        const text = extra.join(' · ') || (facts.length ? '' : 'Exterior outline only.')
+        describe('Building record', address, text, facts)
+        buildingDetails(details, info)
+        // A sheet already has its outlines. Keep stepping around it local:
+        // no new city-wide record downloads or second point lookup.
+        if (!fromPick)
+          readStudy(view.studyFor, row.bin).then((study) => {
+            if (!study || id !== generation || !dialog.open || cursor !== point) return
+            buildingDetails(details, { ...info, study })
+          })
         button.textContent = 'Inspect building in 3D'
         button.onclick = () => {
           dialog.close()
@@ -335,8 +359,8 @@ export function atlas(view, select, fly) {
     }
     inspect(cursor, true)
   }
-  return ({ x, z }) => {
+  return ({ x, z }, selected) => {
     if (!dialog.open) dialog.showModal()
-    return render(x, z)
+    return render(x, z, selected)
   }
 }

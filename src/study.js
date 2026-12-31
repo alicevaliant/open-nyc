@@ -73,6 +73,23 @@ for (const [bin, draw] of [
   drawing.set(bin, draw)
   register(spec)
 }
+
+// Only the worker needs the full survey archive. Return readings, not
+// control points, mesh recipes or the drawing functions themselves.
+export function studyNotes(bin) {
+  if (!drawing.has(bin)) return null
+  const s = survey(bin)
+  const sources = (s.sources ?? [s.photo]).map((p) => ({
+    url: p.url,
+    credit: p.credit ?? s.photoCredit,
+    date: p.date ?? s.date,
+    dateNote: p.dateNote,
+    license: p.license ?? s.license,
+    observed: [p.observed].flat().join(' '),
+  }))
+  return { bin, address: s.address, sources, limits: [s.caveats ?? s.inferred].flat() }
+}
+
 const special = new Map([fifth, hudson].map((site) => [site.tile, openingStudy(site)]))
 const pennTile = '4824,6157'
 special.set(pennTile, (...args) => gardenStudy(...args) ?? pennStudy(...args))
