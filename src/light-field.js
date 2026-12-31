@@ -16,6 +16,12 @@ const lanterns = central.lamps.map(([lon, lat, angle, mast]) => {
   return { x: x - arm * Math.sin(angle * rad), z: z + arm * Math.cos(angle * rad), mast, baseX: x, baseZ: z }
 })
 
+// Pool channels are nonnegative and at most 255. Doubling is exact, so
+// truncating to half-units keeps Math.round ties without rounding up near misses.
+function roundChannel(value) {
+  return (Math.trunc(2 * value) + 1) >> 1
+}
+
 export function lightField() {
   const origin = new THREE.Vector2()
   const streetMap = { value: null }
@@ -52,18 +58,30 @@ export function lightField() {
       right = Math.min(size - 1, Math.floor(u + radius))
     const top = Math.max(0, Math.ceil(v - radius)),
       bottom = Math.min(size - 1, Math.floor(v + radius))
+    const height = Math.round(grade * 5)
     for (let j = top; j <= bottom; j++) {
       for (let i = left; i <= right; i++) {
         const t = 1 - ((i - u) ** 2 + (j - v) ** 2) / (radius * radius)
         if (t <= 0) continue
         const k = (j * size + i) * 4
         const power = t * t * t
-        data[k] = Math.min(255, data[k] + Math.round(power * r))
-        data[k + 1] = Math.min(255, data[k + 1] + Math.round(power * g))
-        data[k + 2] = Math.min(255, data[k + 2] + Math.round(power * b))
-        data[k + 3] = Math.max(data[k + 3], Math.round(grade * 5))
+        data[k] = Math.min(255, data[k] + roundChannel(power * r))
+        data[k + 1] = Math.min(255, data[k + 1] + roundChannel(power * g))
+        data[k + 2] = Math.min(255, data[k + 2] + roundChannel(power * b))
+        data[k + 3] = Math.max(data[k + 3], height)
       }
     }
+  }
+
+  function behindSign(x, z, signs) {
+    for (const sign of signs) {
+      const reach = sign[3] / 2 + 1,
+        dx = sign[0] - x,
+        dz = sign[1] - z
+      if (Math.abs(dx) > reach || Math.abs(dz) > reach) continue
+      if (Math.hypot(dx, dz) < reach) return true
+    }
+    return false
   }
 
   // Light from an ordinary shop reaches a few metres over the pavement. A lobby lights its door.
@@ -75,7 +93,7 @@ export function lightField() {
       const u = ((i + 0.5) * length) / n,
         px = x + dx * u,
         pz = z + dz * u
-      if (signs?.some(([a, b, , width]) => Math.hypot(a - px, b - pz) < width / 2 + 1)) continue
+      if (signs && behindSign(px, pz, signs)) continue
       if (door) pool(px + 0.9 * dz, pz - 0.9 * dx, 4, 92, 65, 36)
       else pool(px + 1.3 * dz, pz - 1.3 * dx, 5.5, 74, 52, 29)
     }

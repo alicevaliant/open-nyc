@@ -45,15 +45,24 @@ export function streetShadows(camera) {
       if (lo < -Math.PI) arcs.push([lo + tau, hi + tau])
     }
   }
-  function project(idx, p, start, end) {
-    const local = emptyCones()
+  // Only wall recognition survives a change of viewpoint. Remember offsets
+  // into the live index, not positions, angles or visibility decisions.
+  function wallOffsets(idx, p, start, end) {
+    const offsets = []
     for (let j = start; j + 5 < end; j += 3) {
       if (!wallQuad(p, idx, j)) continue
+      offsets.push(j)
+      j += 3
+    }
+    return Uint32Array.from(offsets)
+  }
+  function project(idx, p, offsets) {
+    const local = emptyCones()
+    for (const j of offsets) {
       const a = idx[j] * 3,
         b = idx[j + 1] * 3,
         c = idx[j + 2] * 3
       wall(local, p[a], p[a + 2], p[b], p[b + 2], p[c + 1])
-      j += 3
     }
     merge(local)
     return local
@@ -71,11 +80,7 @@ export function streetShadows(camera) {
       cached.idx !== index.array ||
       cached.p !== position.array ||
       cached.indexVersion !== index.version ||
-      cached.positionVersion !== position.version ||
-      !Object.is(cached.x, eye.x) ||
-      cached.y !== eye.y ||
-      !Object.is(cached.z, eye.z) ||
-      cached.clearance !== clearance
+      cached.positionVersion !== position.version
     ) {
       cached = {
         index,
@@ -84,17 +89,31 @@ export function streetShadows(camera) {
         p: position.array,
         indexVersion: index.version,
         positionVersion: position.version,
-        x: eye.x,
-        y: eye.y,
-        z: eye.z,
-        clearance,
+        walls: new Map(),
         ranges: new Map(),
       }
       projections.set(geometry, cached)
     }
+    if (
+      !Object.is(cached.x, eye.x) ||
+      cached.y !== eye.y ||
+      !Object.is(cached.z, eye.z) ||
+      cached.clearance !== clearance
+    ) {
+      cached.x = eye.x
+      cached.y = eye.y
+      cached.z = eye.z
+      cached.clearance = clearance
+      cached.ranges.clear()
+    }
     let range = cached.ranges.get(start)
     if (!range || range.end !== end) {
-      range = { end, local: project(index.array, position.array, start, end) }
+      let walls = cached.walls.get(start)
+      if (!walls || walls.end !== end) {
+        walls = { end, offsets: wallOffsets(index.array, position.array, start, end) }
+        cached.walls.set(start, walls)
+      }
+      range = { end, local: project(index.array, position.array, walls.offsets) }
       cached.ranges.set(start, range)
     }
     // The final merge may extend an arc across several districts. Never

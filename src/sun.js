@@ -53,12 +53,23 @@ export function sunField() {
       q = cz - az,
       det = u * q - w * v
     if (Math.abs(det) < 1e-6) return
+    const de = q / det,
+      df = -v / det,
+      dh = j - h,
+      dk = k - h
     for (let z = t; z <= bottom; z++) {
       let e = ((l - ax) * q - (z - az) * w) / det,
         f = ((z - az) * u - (l - ax) * v) / det
-      for (let x = l; x <= r; x++, e += q / det, f -= v / det)
-        if (e >= -1e-6 && f >= -1e-6 && e + f <= 1.000001)
-          write(z * size + x, h + e * (j - h) + f * (k - h), 255)
+      // Skip only when an outside edge can never come back in. Keep the
+      // original per-texel additions up to that point for exact depth rounding.
+      if (e + f > 1.000001 && de >= 0 && df >= 0) continue
+      for (let x = l; x <= r; x++, e += de, f += df) {
+        if (e < -1e-6) {
+          if (de <= 0) break
+        } else if (f < -1e-6) {
+          if (df <= 0) break
+        } else if (e + f <= 1.000001) write(z * size + x, h + e * dh + f * dk, 255)
+      }
     }
   }
   function cast(object) {
