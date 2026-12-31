@@ -25,7 +25,8 @@ export function streets(scene, material, mesh) {
   scene.add(root)
   const blades = streetBlades(root, material?.uniforms)
   const poles = []
-  let namedTiles = empty
+  let namedTiles = empty,
+    full = false
   let anchor,
     sources = []
   function model(type) {
@@ -41,8 +42,10 @@ export function streets(scene, material, mesh) {
       const object = new THREE.InstancedMesh(geometry, material, maxProps)
       object.count = 0
       object.visible = false
-      object.instanceMatrix.setUsage(THREE.DynamicDrawUsage)
-      batch = { object, items: [], range: { start: 0, count: 0 } }
+      const matrices = object.instanceMatrix.setUsage(THREE.DynamicDrawUsage)
+      // Three clears ranges after bufferSubData, not the initial bufferData.
+      matrices.onUpload(() => matrices.clearUpdateRanges())
+      batch = { object, items: [], slots: [], range: { start: 0, count: 0 } }
       models.set(type, batch)
       batches.push(batch)
       root.add(object)
@@ -69,7 +72,12 @@ export function streets(scene, material, mesh) {
     state.cars = []
     state.cabs = []
     state.furniture = []
-    for (const batch of batches) batch.items.length = 0
+    for (const batch of batches) {
+      batch.items.length = 0
+      batch.slots.length = 0
+      // All live slots will be written anew for the replacement layout.
+      batch.object.instanceMatrix.clearUpdateRanges()
+    }
     poles.length = 0
     for (const item of items) {
       const { type, x, y, z, rotation } = item
@@ -80,7 +88,7 @@ export function streets(scene, material, mesh) {
       // little room for the GPU's float32 instance and world coordinates.
       const bounds = batch.object.geometry.boundingBox.clone().applyMatrix4(matrix)
       bounds.expandByScalar(0.05)
-      batch.items.push({ matrix, bounds, slot: -1 })
+      batch.items.push({ matrix, bounds })
       if (type === 'lamp') {
         // Centre of the diffuser in curbside.js is 1.8 m along local -Z.
         state.lamps.push({ x: x - 1.8 * matrix.elements[8], z: z - 1.8 * matrix.elements[10] })
@@ -126,40 +134,53 @@ export function streets(scene, material, mesh) {
       blades(poles, labels)
       namedTiles = labels
     }
+    // The walking collision pass may request the same unculled layout again.
+    if (!changed && !frustum && full) return
+    full = !frustum
     for (let i = 0; i < batches.length; i++) {
-      const { object, items, range } = batches[i]
+      const { object, items, slots, range } = batches[i]
       // A supplied frustum replaces Three's coarser aggregate sphere test.
       object.frustumCulled = !frustum
-      // Each item remembers its slot in the previous compacted prefix.
+      // Track what occupies each buffer slot, even beyond a temporary draw
+      // shrink. A returning item there needs neither a copy nor an upload.
       let count = 0,
-        dirty = false
+        first = items.length,
+        end = 0
       for (let j = 0; j < items.length; j++) {
         const item = items[j]
-        if (frustum && !frustum.intersectsBox(item.bounds)) {
-          item.slot = -1
-          continue
-        }
-        if (item.slot !== count) {
+        if (frustum && !frustum.intersectsBox(item.bounds)) continue
+        if (slots[count] !== item) {
           object.setMatrixAt(count, item.matrix)
-          item.slot = count
-          dirty = true
+          slots[count] = item
+          if (!end) first = count
+          end = count + 1
         }
         count++
       }
-      if (!dirty && count === object.count) continue
+      if (!end && count === object.count) continue
       object.count = count
       object.visible = count > 0
       object.boundingSphere = null
       const matrices = object.instanceMatrix
-      // Only the live prefix is drawn. A shrink with an unchanged prefix
-      // needs no new upload, but may shorten a range the renderer hasn't read.
-      const pending = matrices.updateRanges.length > 0
-      matrices.clearUpdateRanges()
-      if (count > 0 && (dirty || pending)) {
-        range.count = count * matrices.itemSize
-        matrices.updateRanges.push(range)
+      if (!count) {
+        slots.length = 0
+        matrices.clearUpdateRanges()
+        continue
       }
-      if (dirty) matrices.needsUpdate = true
+      if (end) matrices.needsUpdate = true
+      if (matrices.updateRanges.length) {
+        // A skipped draw can leave writes pending. Merge the spans, but
+        // forget clipped slots: the renderer hasn't received that tail.
+        const pendingEnd = (range.start + range.count) / matrices.itemSize
+        if (pendingEnd > count) slots.length = count
+        end = Math.min(count, Math.max(end, pendingEnd))
+        // If the entire pending span was clipped, keep one live matrix:
+        // an outstanding version with no range uploads the whole buffer.
+        first = Math.min(first, range.start / matrices.itemSize, count - 1)
+      } else if (end) matrices.updateRanges.push(range)
+      else continue
+      range.start = first * matrices.itemSize
+      range.count = (end - first) * matrices.itemSize
     }
   }
   return state

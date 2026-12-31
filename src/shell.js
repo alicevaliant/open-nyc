@@ -49,6 +49,10 @@ export function shell(source, surfaceEnd = 0) {
   // A turn often changes only the end of the draw. Reuse complete groups
   // at the front when the eye and both source buffers are unchanged.
   const previous = []
+  let aligned = []
+  // Keep small shells packed at zero. For large ones, pin the boundary
+  // between paving and buildings (or the midpoint for mostly paving).
+  const pivot = out.byteLength >= 16 * 1024 ? Math.min(surfaceEnd, Math.floor(input.count / 6) * 3) : 0
   function update(eye) {
     const groups = g.groups
     let common = 0
@@ -65,6 +69,19 @@ export function shell(source, surfaceEnd = 0) {
       if (common === groups.length && common === previous.length) return
       if (!origin.equals(eye)) common = 0
     }
+    // Grow visible paving backwards from the pivot, so an early gap doesn't
+    // shift every building. The start uses only space from omitted triangles.
+    let drawStart = pivot
+    for (let i = 0; i < groups.length; i++) {
+      const { start, count } = groups[i]
+      if (start >= pivot) break
+      drawStart -= Math.min(count, pivot - start)
+    }
+    if (drawStart !== geometry.drawRange.start) common = 0
+
+    const prior = version === input.version ? aligned : []
+    aligned = []
+    let found = 0
     previous.length = groups.length
     version = input.version
     if (revision !== positions.version) geometry.boundingSphere = null
@@ -72,18 +89,36 @@ export function shell(source, surfaceEnd = 0) {
     origin.copy(eye)
     const idx = input.array,
       p = positions.array
-    let cursor = common ? previous[common - 1].cursor : 0,
+    let cursor = common ? previous[common - 1].cursor : drawStart,
       model = 0,
       first = out.length,
-      last = 0
+      last = 0,
+      gap = (128 * 1024) / out.BYTES_PER_ELEMENT,
+      left,
+      right
     // Each visible run lands at a fixed offset in the compact buffer. Trim
     // unchanged ends before overwriting it, without keeping another index.
     function copy(start, end) {
       const offset = cursor - start
       cursor += end - start
+      // A turn may leave a long model in exactly the same buffer slots.
+      // Source and destination both advance monotonically, so no earlier
+      // write can have touched this overlap. Never reuse across index edits.
+      if (end - start >= 2048) {
+        aligned.push({ start, end, offset })
+        while (found < prior.length && prior[found].end <= start) found++
+        const old = prior[found]
+        if (old && old.offset === offset && old.start <= start) start = Math.min(end, old.end)
+      }
       while (start < end && idx[start] === out[start + offset]) start++
       if (start === end) return
       while (end > start + 1 && idx[end - 1] === out[end - 1 + offset]) end--
+      // At most one extra transfer, for the largest intact gap over 128 KiB.
+      if (last && start + offset - last > gap) {
+        left = last
+        right = start + offset
+        gap = right - left
+      }
       first = Math.min(first, start + offset)
       last = end + offset
       // Avoid allocating a subarray for every short gap between hidden walls.
@@ -139,17 +174,21 @@ export function shell(source, surfaceEnd = 0) {
       copy(run, end)
       previous[i] = { start, count, cursor }
     }
-    geometry.setDrawRange(0, cursor)
+    geometry.setDrawRange(drawStart, cursor - drawStart)
     if (first < last) {
       // A culled mesh can be updated again before Three consumes the last
       // change. Keep its entire pending span, even across a draw shrink.
-      const pending = index.updateRanges[0]
-      if (pending) {
-        first = Math.min(first, pending.start)
-        last = Math.max(last, pending.start + pending.count)
+      if (left && !index.updateRanges.length) {
+        index.addUpdateRange(first, left - first)
+        index.addUpdateRange(right, last - right)
+      } else {
+        for (const pending of index.updateRanges) {
+          first = Math.min(first, pending.start)
+          last = Math.max(last, pending.start + pending.count)
+        }
         index.clearUpdateRanges()
+        index.addUpdateRange(first, last - first)
       }
-      index.addUpdateRange(first, last - first)
       index.needsUpdate = true
     }
   }
