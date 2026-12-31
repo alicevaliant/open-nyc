@@ -242,18 +242,37 @@ export function mergeTrees(crowns, trees) {
   if (!trees?.length) return crowns
   const bins = new Set(),
     key = (x, z) => Math.floor(x / 6) * 65536 + Math.floor(z / 6)
+  // The 3×3 neighborhood is symmetric. When estimates are fewer, probe
+  // from them instead of inserting nine keys per trunk. Keep forward
+  // expansion for keys too large to reverse integer offsets exactly.
+  const probe =
+    crowns.length &&
+    trees.length > crowns.length / 4 &&
+    trees.every((t) => Math.abs(key(t[0], t[2])) < 2 ** 52)
+  function covered(center) {
+    if (!probe) return bins.has(center)
+    for (let i = -1; i <= 1; i++)
+      for (let j = -1; j <= 1; j++) if (bins.has(center + 65536 * i + j)) return true
+    return false
+  }
   const result = new Float32Array(crowns.length + 4 * trees.length)
   let k = 0
   for (const tree of trees) {
-    const [x, , z] = tree
-    for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) bins.add(key(x, z) + 65536 * i + j)
+    if (crowns.length) {
+      const center = key(tree[0], tree[2])
+      if (probe) bins.add(center)
+      else {
+        for (let i = -1; i <= 1; i++)
+          for (let j = -1; j <= 1; j++) bins.add(center + 65536 * i + j)
+      }
+    }
     result.set(tree, k)
     k += 4
   }
   for (let i = 0; i < crowns.length; i += 4) {
-    if (bins.has(key(crowns[i], crowns[i + 2]))) continue
+    if (covered(key(crowns[i], crowns[i + 2]))) continue
     result.set(crowns.subarray(i, i + 4), k)
     k += 4
   }
-  return result.slice(0, k)
+  return k === result.length ? result : result.slice(0, k)
 }

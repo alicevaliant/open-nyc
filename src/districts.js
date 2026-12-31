@@ -5,40 +5,62 @@ import { TILE } from './geo.js'
 // Draw intervals follow a 16x16 Morton grid so adjacent cells often coalesce.
 export function partition(batch, x0, z0) {
   const { index, buildings, position } = batch
+  // 65535 is reserved for primitive restart in WebGL 2.
+  const narrow = position.length / 3 <= 65535
   if (buildings.length >= 5 * 48 || index.length >= 3 * 256) {
     const cells = Array.from({ length: 256 }, () => [])
     function spread(d) {
       const k = Math.max(0, Math.min(15, Math.floor((16 * d) / TILE)))
       return (k & 1) | ((k & 2) << 1) | ((k & 4) << 2) | ((k & 8) << 3)
     }
-    const sorted = new index.constructor(index.length)
-    let cursor = 0,
-      last = 0
-    function copy(start, end) {
-      for (let k = start; k < end; k++) sorted[cursor++] = index[k]
-    }
-    // Keep the unregistered surface prefix separate so collision and wall
-    // picking can distinguish ground from buildings. Sort by the first vertex;
-    // the visibility test uses the bounds of all three, even across cells.
-    const surfaces = Array.from({ length: 256 }, () => [])
-    function ground(end) {
-      for (let j = last; j < end; j += 3) {
-        const v = index[j] * 3
-        surfaces[spread(position[v] - x0) | (spread(position[v + 2] - z0) << 1)].push(j)
-      }
-    }
+    const sorted = narrow ? new Uint16Array(index.length) : new index.constructor(index.length)
+    // The packed registry lists disjoint spans in input order. Its gaps
+    // (including either end) become a separate prefix for picking and collision.
+    let ground = index.length
     for (let i = 0; i < buildings.length; i += 5) {
-      ground(buildings[i + 2])
-      last = buildings[i + 3]
+      ground -= buildings[i + 3] - buildings[i + 2]
       const cell = spread(buildings[i] - x0) | (spread(buildings[i + 1] - z0) << 1)
       cells[cell].push(i)
     }
-    ground(index.length)
     const ranges = [0]
-    for (const cell of surfaces) {
-      if (!cell.length) continue
-      for (const offset of cell) copy(offset, offset + 3)
-      ranges.push(cursor)
+    let cursor = 0
+    if (ground) {
+      // One Morton key per ground triangle. Count by first vertex, then
+      // scatter in input order; visibility still bounds all three vertices.
+      const keys = new Uint8Array(ground / 3)
+      const offsets = new Uint32Array(256)
+      let n = 0
+      for (let i = 0; i <= buildings.length; i += 5) {
+        const start = i ? buildings[i - 2] : 0
+        const end = i < buildings.length ? buildings[i + 2] : index.length
+        for (let j = start; j < end; j += 3) {
+          const v = index[j] * 3
+          const cell = spread(position[v] - x0) | (spread(position[v + 2] - z0) << 1)
+          keys[n++] = cell
+          offsets[cell] += 3
+        }
+      }
+      // Convert index counts into write offsets, skipping empty cells.
+      for (let i = 0; i < offsets.length; i++) {
+        const length = offsets[i]
+        if (!length) continue
+        offsets[i] = cursor
+        cursor += length
+        ranges.push(cursor)
+      }
+      n = 0
+      for (let i = 0; i <= buildings.length; i += 5) {
+        const start = i ? buildings[i - 2] : 0
+        const end = i < buildings.length ? buildings[i + 2] : index.length
+        for (let j = start; j < end; j += 3) {
+          const cell = keys[n++]
+          const k = offsets[cell]
+          sorted[k] = index[j]
+          sorted[k + 1] = index[j + 1]
+          sorted[k + 2] = index[j + 2]
+          offsets[cell] = k + 3
+        }
+      }
     }
     batch.surfaceEnd = cursor
     // A single detailed building can outweigh the rest of its cell. Give it
@@ -49,11 +71,18 @@ export function partition(batch, x0, z0) {
     for (const cell of cells) {
       if (!cell.length) continue
       for (const i of cell) {
-        const dense = buildings[i + 3] - buildings[i + 2] >= 3 * 512
+        const first = buildings[i + 2]
+        const count = buildings[i + 3] - first
+        const dense = count >= 3 * 512
         if (dense) boundary()
-        const start = cursor
-        copy(buildings[i + 2], buildings[i + 3])
-        buildings[i + 2] = start
+        // Bulk-copy heavy spans without creating a view for every small lot.
+        if (dense && index.subarray) {
+          sorted.set(index.subarray(first, first + count), cursor)
+        } else {
+          for (let j = 0; j < count; j++) sorted[cursor + j] = index[first + j]
+        }
+        buildings[i + 2] = cursor
+        cursor += count
         buildings[i + 3] = cursor
         if (dense) boundary()
       }
@@ -61,7 +90,5 @@ export function partition(batch, x0, z0) {
     }
     batch.ranges = new Uint32Array(ranges)
     batch.index = sorted
-  }
-  // 65535 is reserved for primitive restart in WebGL 2.
-  if (position.length / 3 <= 65535) batch.index = new Uint16Array(batch.index)
+  } else if (narrow) batch.index = new Uint16Array(index)
 }
