@@ -65,11 +65,19 @@ const choices = categories
   .flatMap(({ name, rows }) => rows.map((row) => ({ ...row, category: name })))
   .sort((a, b) => a.name.localeCompare(b.name))
 
+function searchText(text) {
+  return normalizeText(text.replace(/[’']/g, ''))
+}
+
+// Expand the MTA abbreviation in the index so Av, Ave and Avenue all match.
+const labels = choices.map(({ name, borough, category }) =>
+  searchText(`${name} ${borough} ${category}`).replace(/\bav\b/g, 'avenue'),
+)
+
 export function exploreChoices(group, query) {
   if (!query.trim()) return choices.filter((row) => row.category === group.name)
-  const term = normalizeText(query)
-  if (!term) return []
-  return choices.filter(({ name, borough, category }) =>
-    normalizeText(`${name} ${borough} ${category}`).includes(term),
-  )
+  const text = searchText(query)
+  if (!text) return []
+  const terms = text.split(' ')
+  return choices.filter((_, i) => terms.every((term) => labels[i].includes(term)))
 }

@@ -5,7 +5,7 @@ import { geographic, project } from './geo.js'
 import { areas } from './neighborhoods.js'
 import { loadBytes } from './data.js'
 import { subwayData, subwayLayer, stationAt, searchPlaces, badge } from './plan-subway.js'
-import { streets } from './plan-streets.js'
+import { centerPick, streets } from './plan-streets.js'
 import { shape, district } from './plan-data.js'
 
 const city = [
@@ -148,7 +148,7 @@ export function openMap(dialog, start, localOnly, year, fly, openStation) {
     $('#plan-map').replaceChildren()
     for (const el of dialog.querySelectorAll('button,input,form')) {
       if (el.id === 'plan-close') continue
-      el.onclick = el.oninput = el.onchange = el.onsubmit = null
+      el.onclick = el.onfocus = el.oninput = el.onchange = el.onsubmit = null
     }
   }
   function warn(text) {
@@ -206,7 +206,7 @@ export function openMap(dialog, start, localOnly, year, fly, openStation) {
       zIndex: 3,
     })
     sheet.once('tileerror', () => warn(`Missing ${key} coverage. Streets may show through.`))
-    slider.value = (settings.opacity || 1) * 100
+    slider.value = settings.opacity * 100
     opacity()
     sheet.addTo(map)
   }
@@ -256,8 +256,9 @@ export function openMap(dialog, start, localOnly, year, fly, openStation) {
   }
   function selectStation(row) {
     if (focus && !row.routes.includes(focus)) focusRoute('')
-    station = row
+    // Stopping an in-progress pan can fire moveend at the previous center.
     map.setView(row.point, Math.max(map.getZoom(), 16), { animate: false })
+    station = row
     locate()
   }
   $('#plan-enter').onclick = () => {
@@ -331,7 +332,7 @@ export function openMap(dialog, start, localOnly, year, fly, openStation) {
       .then((entry) => {
         if (closed) return
         loaded.set(kind, entry)
-        toggle(kind)
+        if (kind === 'area' || settings.checked.has(kind)) toggle(kind)
       })
       .catch(() => {
         if (closed) return
@@ -341,7 +342,7 @@ export function openMap(dialog, start, localOnly, year, fly, openStation) {
       })
       .finally(() => {
         pending.delete(kind)
-        if (!closed && search.value) matches()
+        if (!closed && !pending.size && search.value) matches()
       })
   }
   function set(kind, on) {
@@ -368,7 +369,20 @@ export function openMap(dialog, start, localOnly, year, fly, openStation) {
   )
   search.value = ''
   results.replaceChildren()
+  // Neighborhoods label the base map. Other overlays only need decoding when
+  // checked or searched; a plain map open should not parse every park in NYC.
+  let searchStarted = false,
+    submitted = false
+  function prepareSearch() {
+    if (searchStarted) return // Retry a failed layer by toggling, not on every keystroke.
+    searchStarted = true
+    for (const kind of Object.keys(overlays)) load(kind)
+  }
   function matches() {
+    if (pending.size) {
+      results.textContent = search.value.trim() ? 'Searching…' : ''
+      return
+    }
     const rows = searchPlaces(
       [...loaded.values()].flatMap((d) => d.rows),
       search.value,
@@ -392,7 +406,7 @@ export function openMap(dialog, start, localOnly, year, fly, openStation) {
         b.onclick = () => {
           search.value = ''
           results.replaceChildren()
-          search.blur()
+          map.getContainer().focus({ preventScroll: true })
           $(`[value="${r.kind}"]`).checked = true
           set(r.kind, true)
           if (r.kind === 'subway') selectStation(r)
@@ -401,13 +415,22 @@ export function openMap(dialog, start, localOnly, year, fly, openStation) {
         return b
       }),
     )
-    if (search.value.trim() && (!rows.length || pending.size))
-      results.textContent = pending.size ? 'Searching…' : 'No matching place'
+    if (search.value.trim() && !rows.length) results.textContent = 'No matching place'
+    if (submitted && $('#plan-search').contains(document.activeElement))
+      results.querySelector('button')?.click()
+    submitted = false
   }
-  search.oninput = matches
+  search.onfocus = prepareSearch
+  search.oninput = () => {
+    submitted = false
+    if (search.value) prepareSearch()
+    matches()
+  }
   $('#plan-search').onsubmit = (e) => {
     e.preventDefault()
-    results.querySelector('button')?.click()
+    // Honor Enter during the first load, but only for this unedited search.
+    if (pending.size) submitted = true
+    else results.querySelector('button')?.click()
   }
   $('#plan-toggle').onclick = () => {
     const panel = $('#plan-options')
@@ -425,9 +448,10 @@ export function openMap(dialog, start, localOnly, year, fly, openStation) {
     const shown = settings.checked.has('subway') && loaded.get('subway')?.shown
     const row = shown && stationAt(shown, map, map.mouseEventToContainerPoint(e.originalEvent))
     if (row) selectStation(row)
-    else map.panTo(e.latlng)
+    else centerPick(map, e.latlng)
   })
-  for (const kind of Object.keys(overlays)) load(kind)
+  load('area')
+  for (const kind of settings.checked) load(kind)
   locate()
   return dispose
 }

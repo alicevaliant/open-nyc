@@ -22,22 +22,29 @@ export function landing(tiles, target, surface) {
   // surveyed stop only while the whole footprint still sits on that path.
   if (target.streetView?.entry) {
     const { yaw, pitch, deck, shop } = target.streetView
-    // Parked cars sometimes occupy the 5.6 m shop viewpoint. Try closer
-    // points on the same sightline before falling back to a nearby corner.
+    // The 5.6 m shop view can be in the road. Prefer pavement on the same
+    // sightline, keeping the first clear view if none of it is sidewalk.
+    let fallback
     for (const step of shop ? [0, 1, 1.7, 2.3] : [0]) {
       const x = step ? target.x + step * Math.sin(yaw) : target.x,
         z = step ? target.z - step * Math.cos(yaw) : target.z,
         h = surface(x, z)
+      let paved = sidewalk(h)
       if (
         h !== null &&
         (deck == null ? h >= -1.1 && h <= -0.6 : Math.abs(h - deck) < 0.05) &&
         footprint.every(([a, b]) => {
           const y = surface(x + a, z + b)
+          if (!sidewalk(y)) paved = false
           return y !== null && Math.abs(y - h) < 0.38
         })
-      )
-        return { x, z, y: h + eye, yaw, pitch }
+      ) {
+        const entry = { x, z, y: h + eye, yaw, pitch }
+        if (!shop || paved) return entry
+        fallback ??= entry
+      }
     }
+    if (fallback) return fallback
     if (target.streetView.garden) return null
   }
   if (target.streetView?.plaza) {
@@ -94,6 +101,10 @@ export function landing(tiles, target, surface) {
     // Give the camera space on all sides and avoid pointing it into a wall.
     if (!footprint.every(([a, b]) => clear(x + 2 * a, z + 2 * b))) continue
     if (!clear(x + 2 * dx, z + 2 * dz) || !clear(x + 7 * dx, z + 7 * dz)) continue
+    // A cart can fit between the sight probes, or a thin wall between the
+    // centre and the outer margin. Check the footprint stride actually uses.
+    if (!clear(x + 4.5 * dx, z + 4.5 * dz)) continue
+    if (!footprint.every(([a, b]) => clear(x + a, z + b))) continue
     return { x, y: h + eye, z, yaw: Math.atan2(dx, -dz), pitch: 0.025 }
   }
   return null
@@ -120,25 +131,30 @@ export function sightline(p, direction, surface) {
   let grade = p.y - eye
   for (let i = 1; i <= 128; i++) {
     const distance = i * 0.25
-    const x = p.x + distance * dx,
+    let x = p.x + distance * dx,
       z = p.z + distance * dz
-    const h = surface(x, z, grade)
+    let h = surface(x, z, grade)
+    const hit = h !== null && p.y + distance * slope <= h
+    if (hit) {
+      // On level ground aim exactly; on a riser use the tested step. A
+      // narrow gap or corner at the exact hit can lie between two probes.
+      const end = grade === h ? (h - p.y) / slope : distance
+      if (end < 0.75) return null
+      if (end !== distance) {
+        x = p.x + end * dx
+        z = p.z + end * dz
+        h = surface(x, z, grade)
+      }
+    }
     // Do not use the temporary street-to-base seam as a shortcut.
     if (!walkable(h, grade) || streetSeam(h, grade)) return null
     for (const [a, b] of footprint) {
       const edge = surface(x + a, z + b, h)
       if (edge === null || edge > h + 0.38) return null
     }
-    if (p.y + distance * slope <= h) {
-      // On level ground intersect exactly. At a riser use the tested step,
-      // not a point just in front of it at a different elevation.
-      const end = grade === h ? (h - p.y) / slope : distance
-      if (end < 0.75) return null
-      path.push({ x: p.x + end * dx, y: h + eye, z: p.z + end * dz })
-      return path
-    }
-    grade = h
     path.push({ x, y: h + eye, z })
+    if (hit) return path
+    grade = h
   }
   return null
 }

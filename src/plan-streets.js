@@ -171,6 +171,26 @@ function paint(L, canvas, tile, { x, y, z }, scale) {
     label(L, ctx, (tile.names ??= streetNames(tile.layers.transportation_name)), x, y, size, z)
 }
 
+// Leaflet constrains the entire viewport to maxBounds. From All NYC a pan
+// alone snaps back to the middle. Zoom only until the tap can stay centered.
+export function centerPick(map, point) {
+  const bounds = map.options.maxBounds
+  if (!bounds.contains(point)) return
+  const half = map.getSize().divideBy(2)
+  let zoom = map.getZoom()
+  while (zoom < map.getMaxZoom()) {
+    const p = map.project(point, zoom)
+    if (
+      bounds.contains(map.unproject(p.subtract(half), zoom)) &&
+      bounds.contains(map.unproject(p.add(half), zoom))
+    )
+      break
+    zoom++
+  }
+  // Fly here reads getCenter() immediately, even on a quick second tap.
+  map.setView(point, zoom, { animate: false })
+}
+
 export function streets(L, localOnly, onError, bounds) {
   const base = new URL('.', document.baseURI).href
   const layer = L.gridLayer({

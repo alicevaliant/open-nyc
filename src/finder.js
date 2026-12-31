@@ -27,30 +27,36 @@ function explore(dialog, choose, openPlan) {
   icon(catalog.querySelector('#lookup i'), 'search')
   let active = categories[0]
 
-  function populate() {
-    const text = query.value.trim()
-    for (const button of groups.children)
-      button.setAttribute('aria-pressed', String(!text && categories[button.dataset.group] === active))
-    const rows = exploreChoices(active, text)
-    choices.replaceChildren()
-    choices.scrollTop = 0
-    if (!rows.length) choices.textContent = 'No matches. Try another place or borough.'
-    for (const { name, borough, category, point } of rows) {
+  // Each catalog row owns one button, even when it appears in several searches.
+  const pins = new Map()
+  function result(row, searching) {
+    if (!pins.has(row)) {
       const button = document.createElement('button'),
         label = document.createElement('span'),
         where = document.createElement('small'),
         symbol = document.createElement('i')
-      label.textContent = name
-      where.textContent = text ? `${category} · ${borough}` : borough
+      label.textContent = row.name
       icon(symbol, 'pin')
       button.append(label, where, symbol)
       button.title = 'Show on map'
       button.onclick = () => {
         dialog.close()
-        openPlan(point)
+        openPlan(row.point)
       }
-      choices.append(button)
+      pins.set(row, { button, where })
     }
+    const { button, where } = pins.get(row)
+    where.textContent = searching ? `${row.category} · ${row.borough}` : row.borough
+    return button
+  }
+  function populate() {
+    const text = query.value.trim()
+    for (const button of groups.children)
+      button.setAttribute('aria-pressed', String(!text && categories[button.dataset.group] === active))
+    const rows = exploreChoices(active, text)
+    choices.replaceChildren(...rows.map((row) => result(row, text)))
+    if (!rows.length) choices.textContent = 'No matches. Try another place or borough.'
+    choices.scrollTop = 0
   }
   for (const [index, group] of categories.entries()) {
     const button = document.createElement('button')
@@ -71,8 +77,23 @@ function explore(dialog, choose, openPlan) {
     streets.append(button)
   }
   query.oninput = populate
-  query.onkeydown = (event) => {
-    if (event.key === 'Enter' && !event.isComposing) choices.firstElementChild?.click()
+  query.onkeydown = choices.onkeydown = (event) => {
+    if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return
+    const { key, target } = event
+    if (key === 'Enter' && target === query) {
+      event.preventDefault()
+      if (!event.repeat) choices.firstElementChild?.click()
+    } else if (key === 'ArrowDown' || key === 'ArrowUp') {
+      const down = key === 'ArrowDown'
+      let next
+      if (target === query) next = down ? choices.firstElementChild : choices.lastElementChild
+      else if (target.matches('button'))
+        next = (down ? target.nextElementSibling : target.previousElementSibling) ?? query
+      if (next) {
+        event.preventDefault()
+        next.focus()
+      }
+    }
   }
   populate()
   return catalog
@@ -126,14 +147,19 @@ export function finder(dialog, camera, visit, guide, localOnly, openPlan) {
   function showResults() {
     body.scrollTop = list.offsetTop - body.offsetTop - filter.parentElement.offsetHeight
   }
-  function render() {
-    for (const tab of tabs) tab.setAttribute('aria-pressed', String(tab.dataset.list === mode))
-    list.replaceChildren()
-    if (mode === 'stand') renderStands()
-    else renderStops()
-    // Keep the active filters visible above the first result, including
-    // when returning to the collection after visiting a viewpoint.
-    if (dialog.open) showResults()
+  let renderedMode, renderedBorough
+  function render(scrollToResults = true) {
+    // Only Nearby depends on the camera. Keep the other lists (and previews)
+    // intact when reopening the same collection.
+    if (mode === 'near' || mode !== renderedMode || filter.value !== renderedBorough) {
+      for (const tab of tabs) tab.setAttribute('aria-pressed', String(tab.dataset.list === mode))
+      list.replaceChildren()
+      if (mode === 'stand') renderStands()
+      else renderStops()
+      renderedMode = mode
+      renderedBorough = filter.value
+    }
+    if (scrollToResults) showResults()
     else body.scrollTop = 0
   }
   function renderStops() {
@@ -170,7 +196,7 @@ export function finder(dialog, camera, visit, guide, localOnly, openPlan) {
       mode = tab.dataset.list
       render()
     }
-  filter.onchange = render
+  filter.onchange = () => render()
   dialog.onclick = (e) => {
     const r = dialog.getBoundingClientRect()
     if (e.target === dialog && (e.x < r.left || e.x > r.right || e.y < r.top || e.y > r.bottom))
@@ -189,14 +215,10 @@ export function finder(dialog, camera, visit, guide, localOnly, openPlan) {
     body.hidden = !body.hidden
     catalog.hidden = !body.hidden
     more.textContent = body.hidden ? 'More views' : 'Categories'
-    if (!body.hidden) {
-      render()
-      if (mode !== 'stand') body.scrollTop = 0
-    }
+    if (!body.hidden) render(mode === 'stand')
   }
   return () => {
-    if (!body.hidden) render()
     dialog.showModal()
-    if (!body.hidden && mode === 'stand') showResults()
+    if (!body.hidden) render(mode === 'stand')
   }
 }
