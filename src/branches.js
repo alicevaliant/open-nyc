@@ -127,7 +127,11 @@ export function nearbyTrunks(mesh, leaves, treeDetail) {
     const x = Math.floor(eye.x / cell),
       z = Math.floor(eye.z / cell)
     const detail = treeDetail.value
-    if (previous === key(x, z) && previousDetail === detail) return
+    if (previous === key(x, z) && previousDetail === detail) {
+      // Stand distance checks re-enable the parent even on a cache hit.
+      mesh.visible = mesh.count > 0
+      return
+    }
     previous = key(x, z)
     previousDetail = detail
     const stem2 = stemLimit * stemLimit * detail,
@@ -154,13 +158,17 @@ export function nearbyTrunks(mesh, leaves, treeDetail) {
       }
     mesh.count = count
     leaves.count = close
+    // Three prepares buffers even for a zero-instance draw. The distant cards
+    // are siblings, and every close crown also has a selected trunk.
+    mesh.visible = count > 0
+    leaves.visible = close > 0
     for (const [attr, n] of [
       [target, count],
       [leaves.instanceMatrix, close],
       [leaves.instanceColor, close],
     ]) {
-      attr.clearUpdateRanges()
       if (n) {
+        attr.clearUpdateRanges()
         attr.addUpdateRange(0, n * attr.itemSize)
         attr.needsUpdate = true
       }

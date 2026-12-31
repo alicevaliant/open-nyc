@@ -178,5 +178,28 @@ export function crowns(count, uniforms) {
    gl_FragColor=vec4(col,1.);
  }`,
   })
-  return new THREE.InstancedMesh(template.clone(), material, count)
+  const mesh = new THREE.InstancedMesh(template.clone(), material, count)
+  // The cell pack covers every eye in the cell. Trim only its trailing fully
+  // collapsed crowns for this draw; never reorder or upload on a camera turn.
+  let packed
+  mesh.onBeforeRender = (_renderer, _scene, camera, _geometry, pass) => {
+    packed = mesh.count
+    if (pass !== material) return // Keep the full pack for plate and depth passes.
+    const eye = camera.matrixWorld.elements // Also the reflected cameraPosition.
+    const roots = mesh.instanceMatrix.array
+    // Leave half a metre of slack for shader distance rounding.
+    const limit2 = (crownLimit * Math.sqrt(uniforms.treeDetail.value) + 0.5) ** 2
+    while (mesh.count) {
+      const i = mesh.count * 16 - 4
+      const dx = roots[i] - eye[12],
+        dy = roots[i + 1] - eye[13],
+        dz = roots[i + 2] - eye[14]
+      if (dx * dx + dy * dy + dz * dz <= limit2) break
+      mesh.count--
+    }
+  }
+  mesh.onAfterRender = () => {
+    mesh.count = packed
+  }
+  return mesh
 }

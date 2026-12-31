@@ -12,6 +12,8 @@ import { bundled } from './data.js'
 import { liftBuildings } from './relief.js'
 import { visible, ORIGIN, TILE } from './geo.js'
 
+const missingRadius = 3300
+
 export function mesh(batch, material) {
   const geometry = new THREE.BufferGeometry()
   geometry.setAttribute('position', new THREE.BufferAttribute(batch.position, 3))
@@ -103,7 +105,8 @@ export function stream(scene, material, onChange, localOnly = false) {
       scene.add(...objects.map(display))
     }
   }
-  function update(p, canopy) {
+  function update(p, canopy, previous) {
+    let deferred = false
     if (ready.size) {
       for (const key of ready.keys())
         if (!wanted.some((t) => t.key === key)) {
@@ -138,6 +141,19 @@ export function stream(scene, material, onChange, localOnly = false) {
         tiles.delete(t.key)
         tiles.set(t.key, pair)
       } else if (worker && pending.size < 2 && !pending.has(t.key) && !failures.has(t.key)) {
+        // A tiny turn can swap just one distant tile in a full street view.
+        // Confirm it on the next draw before asking the worker to build it.
+        if (
+          previous &&
+          wanted.length === maxTiles &&
+          t.distance >= missingRadius &&
+          !previous.some((other) => other.key === t.key) &&
+          wanted.every((other) => other === t || tiles.has(other.key))
+        ) {
+          deferred = true
+          onChange()
+          continue
+        }
         pending.add(t.key)
         worker.postMessage({ ...t, base, localOnly })
       }
@@ -155,6 +171,7 @@ export function stream(scene, material, onChange, localOnly = false) {
         })
       tiles.delete(key)
     }
+    return pending.size > 0 || deferred
   }
   function updateBuilding(geometry) {
     applySelection(geometry, selection, entries, illustrated, inspection ?? selection)
@@ -254,6 +271,7 @@ export function stream(scene, material, onChange, localOnly = false) {
         }
     },
     updateView(p, vertical, aspect, target, camera, canopy = true, mirrored = null) {
+      const previous = !target && p.y < 125 && tiles.size === maxTiles ? wanted : null
       wanted = visible(p, vertical, aspect)
       if (target) {
         // Prioritize the landing site over scenery passed at high speed.
@@ -262,7 +280,7 @@ export function stream(scene, material, onChange, localOnly = false) {
       }
       if (localOnly) wanted = wanted.filter((t) => bundled(14, t.x, t.y))
       wanted = wanted.slice(0, maxTiles)
-      update(p, canopy)
+      const loading = update(p, canopy, previous)
       const seen = frustumFor(camera),
         below = mirrored && mirrorFor(mirrored)
       // A puddle at your feet shows the tops of towers that are off the screen.
@@ -285,7 +303,7 @@ export function stream(scene, material, onChange, localOnly = false) {
           : []
       return {
         frustum,
-        pending: pending.size > 0,
+        pending: loading,
         facades:
           canopy && p.y < 200
             ? wanted
@@ -295,7 +313,7 @@ export function stream(scene, material, onChange, localOnly = false) {
         streets: streets.map((t) => t.roads),
         streetNames: streets.map((t) => t.names),
         outside: localOnly && !wanted.some((t) => t.distance < 1550),
-        missing: wanted.filter((t) => t.distance < 3300 && !tiles.has(t.key)).length,
+        missing: wanted.filter((t) => t.distance < missingRadius && !tiles.has(t.key)).length,
         workerFailed: !worker,
         studiesMissing: illustrated && wanted.some((t) => tiles.get(t.key)?.[0].userData.studiesMissing),
         failed: !worker || wanted.some((t) => failures.has(t.key) && t.distance < 4500),
