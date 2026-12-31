@@ -159,3 +159,13 @@ test('the red steps and cool northern stack cast different pools onto Duffy Squa
   assert.ok(steps[0] > 4 * steps[2] && stack[2] > 2 * stack[0])
   assert.deepEqual(sample(field, 1511, -5015), [0, 0, 0, 0])
 })
+
+test('warm marquee pools turn into Shubert Alley without reaching the opposite wall', () => {
+  const field = lightField()
+  field.update({ x: 1420, y: 1, z: -4960 }, [], true)
+  for (const [x, z] of [[1362, -4903], [1394, -4901], [1422, -4911], [1424, -4961], [1354, -5000], [1509, -5020]]) {
+    const [r, g, b] = sample(field, x, z)
+    assert.ok(r > 60 && r > g && g > b, `marquee at ${x}, ${z}`)
+  }
+  assert.deepEqual(sample(field, 1430, -4907), [0, 0, 0, 0])
+})
