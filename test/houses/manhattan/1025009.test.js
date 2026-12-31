@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { loadHouseFixture, packMatchedRing, rotatedPoints, assertTriangleAreas, meshProbe } from '../../../support/house-mesh.js'
+import { TILE } from '../../../src/geo.js'
 import { studiesFor } from '../../../src/study.js'
 import spec from '../../../surveys/1025009.json' with { type: 'json' }
 
@@ -17,6 +18,12 @@ test('1025009 exact production ring: packed triangle budget and valid geometry',
   assert.ok(index.length > 0 && index.length <= 36000)
   assert.ok(position.every(Number.isFinite) && detail.every(Number.isFinite))
   assertTriangleAreas(points, index, 1e-9)
+  const seen = new Set()
+  for (let i = 0; i < index.length; i += 3) {
+    const face = Array.from(index.subarray(i, i + 3), k => points[k].toArray().join(',')).sort().join(';')
+    assert.ok(!seen.has(face), `duplicate triangle ${i / 3}`)
+    seen.add(face)
+  }
 })
 
 test('325 West 45th: six second-tier heads and three center pairs', () => {
@@ -38,4 +45,39 @@ test('325 West 45th: cut-back slots, canopy, roof deck and two higher levels', (
   near(top(35.96,-1).y, 3.13)
   assert.equal(top(16.5,5), undefined)
   assert.equal(top(36,6).y < 3.2, true)
+})
+
+test('325 West 45th: ten rows cut into each street wing and both narrow returns', () => {
+  for (const i of [0, 1, 4, 5, 8]) {
+    const edge = spec.ring.slice(i)
+    const [[x0,z0], [x1,z1]] = edge
+    const length = Math.hypot(x1-x0, z1-z0) * TILE / 4096
+    const side = i === 1 || i === 5
+    const axes = side ? [0.49 * length] : spec.fit.axes[i/4]
+    const hit = meshProbe(rotatedPoints(position, edge), index, detail)
+    for (const y of spec.fit.sills) {
+      for (const x of axes) {
+        const pane = hit([x, y + 0.36, 0.6], [0, 0, -1])
+        near(pane.kind, 9.375)
+        near(pane.z, -0.17)
+      }
+      const pier = hit([1, y + 0.36, 0.6], [0, 0, -1])
+      near(pier.kind, 0.125)
+      near(pier.z, 0)
+    }
+    if (side) {
+      // The plane of a painted-on light would intercept this before the jamb.
+      const left = axes[0] - 0.47
+      near(hit([left+0.4, 4.38, 0.32], [-1, 0, -1]).z, -0.08)
+      near(hit([left+0.025, 4.38, 0.32], [0, 0, -1]).z, -0.145)
+    }
+  }
+})
+
+test('325 West 45th: near-sill grille has bar sides, cross rails and open gaps', () => {
+  const x = spec.fit.axes[0][0], left = x - 0.59
+  near(probe([left+0.07, 1.38, -0.042], [1, 0, 0]).x, left + 1.18/7 - 0.014)
+  near(front(x, 1.17).z, -0.01)
+  near(front(x, 1.38).z, -0.17)
+  near(front(x, 2.005).z, -0.145)
 })

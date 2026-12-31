@@ -73,3 +73,41 @@ test('302 West 45th: taller second arches, recessed arcade and asymmetric groups
   assert.ok(front(18.94, 1.6).z > -0.15)
   assert.ok(front(20.4, 1.6).z < -1.5)
 })
+
+test('302 West 45th: lower triples cut through both the spandrel and the upper field', () => {
+  const [, , width, ...xs] = spec.fit.lights[4]
+  for (const x of xs) {
+    // Below the lobby slab, through its height and above the masonry seam.
+    for (const y of [8.77, 9.07, 9.52]) {
+      const glass = front(x + 0.13, y)
+      near(glass.z, -0.19)
+      near(glass.kind, 9.375)
+    }
+    for (const side of [-1, 1]) {
+      near(probe([x, 9.07, -0.09], [side, 0, 0]).x, x + side * width / 2)
+      near(front(x + side * (width / 2 + 0.05), 9.07).z, 0)
+    }
+  }
+  // The fourth sill is partly screened by the raised stone arch, not vice versa.
+  near(front(35.89, 8.55).z, 0.09)
+  near(front(36.30, 8.33).z, 0)
+  near(front(36.30, 8.43).z, 0.085)
+})
+
+test('302 West 45th: recessed door panes, twin head returns and curved gallery underside', () => {
+  for (const [x, z] of [[5.185, -0.83], [20.19, -1.72]]) {
+    const pane = front(x, 1.8)
+    near(pane.kind, 9.25)
+    near(pane.z, z - 0.03)
+    near(probe([x, 1.8, z - 0.015], [1, 0, 0]).x, x + 0.4)
+  }
+  near(probe([20.19, 1.8, -1.8], [1, 0, 0]).x, 20.69)
+  for (const x of [5.035, 6.375]) {
+    near(probe([x, 5.6, -1.86], [0, 1, 0]).y, 6.24)
+    near(probe([x, 5.6, -1.86], [1, 0, 0]).x, x + 0.5)
+  }
+  for (const z of [-0.82, -1.24]) {
+    near(probe([20.71, 2.6, z], [0, 1, 0]).y, 3.49)
+    near(probe([19.53, 2.6, z], [0, 1, 0]).y, 3.22)
+  }
+})

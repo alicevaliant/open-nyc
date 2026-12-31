@@ -294,7 +294,7 @@
   },
   "caveats": [
     "EXIF indicates 4 March 2006; 22 March is the original upload date. This is a period reading, not a current condition report.",
-    "Left sign, canopy and street objects mask details. Rear arcade openings, gallery, relief depths and far-end spacing are approximate. No text, signs or temporary fixtures.",
+    "Left sign, canopy and street objects mask details. Rear arcade openings, gallery, relief depths and far-end spacing are approximate. Door and soffit returns are inferred. The lowest six lights reuse the upper sash depth, with one sill partly behind the taller arch. No text, signs or temporary fixtures.",
     "Roof breaks between measured strips are interpolated. The rear notches and wings are simplified, and adjacent 20 m and 24 m overlapping map forms remain generated, including their height differences from the laser."
   ]
 }
