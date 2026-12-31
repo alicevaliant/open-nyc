@@ -41,15 +41,23 @@ export function partition(batch, x0, z0) {
       ranges.push(cursor)
     }
     batch.surfaceEnd = cursor
+    // A single detailed building can outweigh the rest of its cell. Give it
+    // its own visibility bounds, preserving triangle order and all BIN slots.
+    function boundary() {
+      if (ranges.at(-1) !== cursor) ranges.push(cursor)
+    }
     for (const cell of cells) {
       if (!cell.length) continue
       for (const i of cell) {
+        const dense = buildings[i + 3] - buildings[i + 2] >= 3 * 512
+        if (dense) boundary()
         const start = cursor
         copy(buildings[i + 2], buildings[i + 3])
         buildings[i + 2] = start
         buildings[i + 3] = cursor
+        if (dense) boundary()
       }
-      ranges.push(cursor)
+      boundary()
     }
     batch.ranges = new Uint32Array(ranges)
     batch.index = sorted

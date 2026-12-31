@@ -36,6 +36,13 @@ export function shell(source, surfaceEnd) {
   const mesh = new Mesh(geometry, source.material)
   // Keep Three’s sphere check as well: fully offscreen batches need no upload.
   const origin = new Vector3()
+  // A survey's second span is arbitrary architecture, not extruded tile
+  // walls. Partition moves the ranges but preserves the split in each BIN.
+  const { buildings, studies } = g.userData
+  const models = (studies ?? [])
+    .map(({ slot, count }) => [buildings[slot + 2] + count, buildings[slot + 3]])
+    .filter(([start, end]) => start < end)
+    .sort((a, b) => a[0] - b[0])
   let version,
     revision,
     previous = []
@@ -56,12 +63,28 @@ export function shell(source, surfaceEnd) {
     origin.copy(eye)
     const idx = input.array,
       p = positions.array
-    let cursor = 0
+    let cursor = 0,
+      model = 0
     for (const { start, count } of groups) {
       const end = start + count
       let j = start
-      for (; j < end && j < surfaceEnd; j++) out[cursor++] = idx[j]
+      if (j < surfaceEnd) {
+        const stop = Math.min(end, surfaceEnd)
+        out.set(idx.subarray(j, stop), cursor)
+        cursor += stop - j
+        j = stop
+      }
+      while (model < models.length && models[model][1] <= j) model++
+      let next = models[model]?.[0] ?? Infinity
       for (; j < end; j += 3) {
+        if (j === next) {
+          const stop = models[model++][1]
+          out.set(idx.subarray(j, stop), cursor)
+          cursor += stop - j
+          j = stop - 3
+          next = models[model]?.[0] ?? Infinity
+          continue
+        }
         if (j + 5 < end && wallQuad(p, idx, j)) {
           const a = idx[j] * 3,
             b = idx[j + 1] * 3

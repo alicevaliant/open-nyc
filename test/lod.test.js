@@ -79,6 +79,52 @@ test('a masked wall cannot occlude, and a resting camera sees the restored shell
   assert.equal(blocked(source)(-500), true)
 })
 
+test('split groups keep distant survey faces in index order and respect live masks', () => {
+  const back = [-10, 10, -500],
+    front = [10, -10, -500]
+  // Surface, empty buffer study, three base/model pairs, two ordinary walls.
+  const source = walls(back, front, front, back, front, back, front, back, back, front)
+  const g = source.geometry,
+    original = g.index.array.slice()
+  // Registry slots stay in source order when partition sorts the index.
+  g.userData.buildings = [
+    0, -500, 36, 48, 1000001,
+    0, -500, 6, 12, 1000002,
+    0, -500, 24, 36, 1000003,
+    0, -500, 12, 24, 1000004,
+    0, -500, 48, 60, 1000005,
+  ]
+  g.userData.studies = [0, 5, 10, 15].map((slot) => ({ slot, count: 6 }))
+  const proxy = shell(source, 6),
+    draw = proxy.mesh.geometry,
+    eye = new Vector3(0, 2, 0)
+  g.addGroup(0, 24, 0)
+  g.addGroup(36, 24, 0) // Middle study culled.
+  function check(...quads) {
+    const masked = g.index.array.slice()
+    proxy.update(eye)
+    assert.deepEqual(g.index.array, masked)
+    // Ignore the zeroed triangles, not vertex zero on the surface.
+    const visible = [],
+      idx = draw.index.array
+    assert.ok(draw.drawRange.count <= idx.length)
+    for (let i = 0; i < draw.drawRange.count; i += 3)
+      if (idx[i] || idx[i + 1] || idx[i + 2]) visible.push(idx[i], idx[i + 1], idx[i + 2])
+    assert.deepEqual(visible, quads.flatMap((q) => [...original.slice(q * 6, q * 6 + 6)]))
+  }
+  applySelection(g, null, null, true)
+  check(0, 3, 7, 9)
+  applySelection(g, null, null, false)
+  check(0, 1, 2, 6, 9)
+  applySelection(g, { x: 0, z: -500 }, new Map([[1000001, {}]]), true, null)
+  check(0, 3, 9)
+  applySelection(g, null)
+  check(0, 3, 7, 9)
+  g.clearGroups()
+  g.addGroup(0, 60, 0)
+  check(0, 3, 5, 7, 9)
+})
+
 test('distant shells retain front and elevated faces, then recover every face for a close pass', () => {
   const source = walls([-10, 10, -500], [10, -10, -480], [-10, 10, -500, 15, 50])
   const g = source.geometry,

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
 import { Box3, BufferAttribute, BufferGeometry, Mesh, Vector3 } from 'three'
-import { buildTile } from '../src/tiles.js'
+import { Batch, buildTile } from '../src/tiles.js'
 import { TILE } from '../src/geo.js'
 import { partition } from '../src/districts.js'
 import { districts } from '../src/culling.js'
@@ -18,14 +18,15 @@ test('spatial sorting preserves every original face and points each BIN at the s
     partition(batch, 0, -3 * TILE)
     const prefix = batch.surfaceEnd
     assert.ok(batch.ranges.includes(prefix))
-    assert.ok(batch.ranges.length <= 513)
     const ground = []
     const tri = (indices, k) => indices.slice(k, k + 3).join(',')
     assert.equal(batch.ranges.at(-1), index.length)
     assert.equal(batch.index.BYTES_PER_ELEMENT, position.length / 3 <= 65535 ? 2 : 4)
     let cursor = 0,
-      prev = 0
+      prev = 0,
+      dense = 0
     for (let i = 0; i < old.length; i += 5) {
+      if (old[i + 3] - old[i + 2] >= 3 * 512) dense++
       assert.equal(old[i + 4], buildings[i + 4])
       for (let j = prev; j < old[i + 2]; j += 3) ground.push(tri(index, j))
       assert.ok(buildings[i + 2] >= prefix)
@@ -34,11 +35,41 @@ test('spatial sorting preserves every original face and points each BIN at the s
         assert.equal(index[old[i + 2] + k], batch.index[buildings[i + 2] + k])
       prev = old[i + 3]
     }
+    // Two 16x16 grids plus up to two extra boundaries per dense footprint.
+    assert.ok(batch.ranges.length <= 513 + 2 * dense)
     for (let j = prev; j < index.length; j += 3) ground.push(tri(index, j))
     const sorted = []
     for (; cursor < prefix; cursor += 3) sorted.push(tri(batch.index, cursor))
-    assert.deepEqual(sorted.sort(), ground.sort())
+    assert.equal(sorted.length, ground.length)
+    sorted.sort()
+    ground.sort()
+    for (let i = 0; i < sorted.length; i++) assert.equal(sorted[i], ground[i])
   }
+})
+
+test('dense footprints get independent bounds, even beside another part of the same BIN', () => {
+  const m = new Batch()
+  // All anchors share a Morton cell. Repeat a single triangle per part.
+  for (const [i, count] of [1, 511, 512, 513, 1].entries()) {
+    const x = 10 * i,
+      first = m.indices.length
+    const tri = [m.vertex(x, 0, 0, 0), m.vertex(x, 1, 0, 0), m.vertex(x + 4, 1, 0, 0)]
+    for (let j = 0; j < count; j++) m.indices.push(...tri)
+    m.buildings.push(x, 0, first, m.indices.length, 1000001)
+  }
+  const batch = m.pack()
+  partition(batch, 0, 0)
+  assert.equal(batch.ranges.length, 5)
+  assert.deepEqual(Array.from(batch.ranges, (n) => n / 3), [0, 512, 1024, 1537, 1538])
+
+  const g = new BufferGeometry(),
+    obj = new Mesh(g)
+  g.setAttribute('position', new BufferAttribute(batch.position, 3))
+  g.setIndex(new BufferAttribute(batch.index, 1))
+  districts(obj, batch.ranges)
+  // See only the outer tip of the 512-triangle part, not its anchor.
+  obj.userData.cull(new Box3(new Vector3(23, 0, -1), new Vector3(25, 2, 1)))
+  assert.deepEqual(g.groups, [{ start: 512 * 3, count: 512 * 3, materialIndex: 0 }])
 })
 
 test('draw groups merge and recover after a height edit or survey replacement, never clipping crossing walls', () => {
