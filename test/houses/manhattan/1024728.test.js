@@ -39,10 +39,39 @@ test('226 West 46th: three open arches behind six piers and a scalloped lower ca
   for (const x of [7.82, 13.11, 18.31]) {
     near(face(x+0.35, 10.4).d, 2.52)
     assert.ok(face(x, 11.82).d < 0.1)
-    assert.ok(face(x+0.08, 9.42).d < 0.7)
+    const pendant = face(x+0.08, 9.42)
+    assert.ok(pendant.d < 0.7)
+    assert.equal(pendant.kind, 9)
   }
   near(roof(7.865, -2.98), 4.67)
   near(roof(10.56, -2.98), 4.24)
   assert.equal(roof(10.56, -3.24), undefined)
   assert.equal(face(7.01, 1.8).kind, 9.375)
+})
+
+test('226 West 46th: deep east doorways, solid spandrels and folded pilasters', () => {
+  for (const x of [2.1, 7.01]) {
+    near(face(x, 1.8).d, 0.76)
+    near(hit([x, 1.8, 0.42], [0, 1, 0]).h, 2.97)
+  }
+  // Cross the recess obliquely. A floating door surround misses the jamb.
+  near(hit([5.2, 1.8, 0], [-1, 0, 1]).d, 0.4)
+  near(face(4.55, 1.8).d, 0.202)
+  for (const x of [5.87, 9.8, 11.14, 15.11, 20.35]) near(face(x, 11.98).d, 0.35)
+  for (const x of spec.fit.piers) {
+    near(face(x, 7.45).d, -0.032)
+    near(face(x + 0.085, 7.45).d, -0.09)
+  }
+})
+
+test('226 West 46th: ribbed underside and street clearance at all three waves', () => {
+  const soffit = x => hit([x, 1, -2.7], [0, 1, 0]).h
+  for (const x of [7.865, 13.255, 18.645]) {
+    near(soffit(x), 4.05)
+    near(soffit(x + 0.11), 4.21)
+    near(face(x + 0.11, 4.42).d, -3.03)
+  }
+  for (const p of points) {
+    if (p.z < -0.2) assert.ok(p.y >= 3.719 && p.z > -3.17)
+  }
 })

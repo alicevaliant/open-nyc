@@ -1,5 +1,6 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { rectReveal } from '../../kit/sash.js'
 
 const limestone = 0xcebfaa, ivory = 0xe4d6bb, shade = 0xa59987, joint = 0x776a60
 const slate = 0x736e6c, sash = 0x786456, iron = 0x403b38, pane = 0x52616d, bronze = 0x9a7846
@@ -14,8 +15,13 @@ function mass({ face, box }) {
   box(34.13, 18.69, -28.1, 37.48, 21.8, -24.04, joint)
   box(37.55, -0.55, -30.9, 39.16, 8.79, -5.72, shade)
   box(0, -0.55, -5.76, 37.3, 16.86, 0, limestone)
-  box(0.01, 16.82, -5.7, 37.28, 17, -0.04, ivory)
-  for (const y of [15.98, 16.25]) box(-0.05, y, -5.67, 37.37, y + 0.123, 0.16, ivory)
+  // The bright lip, dark bed and lower fillet turn onto a blind east wall.
+  // Keep the upper corner at 17 m and the mouldings inside the side gap.
+  for (const [y, h, projection, color] of [
+    [15.98, 16.11, 0.14, ivory], [16.11, 16.29, 0.08, shade],
+    [16.29, 16.41, 0.2, ivory], [16.41, 16.7, 0.12, limestone],
+    [16.7, 16.82, 0.17, joint], [16.82, 17, 0.25, ivory],
+  ]) box(-0.05, y, -5.67, 37.3 + projection, h, projection, color)
   // Low shoulders under the hipped central roof.
   face([[0, 17, 0], [37.3, 17, 0], [37.3, 18.58, -5.7], [0, 18.58, -5.7]], slate)
   for (const x of [0, 37.3]) face([[x, 16.86, 0], [x, 17, 0], [x, 18.58, -5.7], [x, 16.86, -5.7]], shade)
@@ -123,6 +129,20 @@ function balcony({ box }) {
   }
 }
 
+// The final pier stands between the last door group and the gap to the
+// next frontage. Continue the bed joints around its exposed outside edge.
+function pier({ box }, x, end) {
+  const right = end ? 37.4 : x + 0.87
+  const back = end ? -0.46 : 0
+  box(x, -0.47, back, right, 4.28, 0.31, shade)
+  for (let i = 0; i < 8; i++) {
+    const y = i * 0.49
+    box(x - 0.025, y, back + 0.02, right + 0.025, y + 0.46, 0.392, ivory)
+  }
+  box(x - 0.044, 3.92, back, right + 0.044, 4.13, 0.42, limestone)
+  box(x - 0.11, 4.13, back - 0.03, right + 0.11, 4.34, 0.49, ivory)
+}
+
 function entry(f) {
   const { box } = f
   // The eastern sets of doors are the clearest. Carry their division into
@@ -130,23 +150,36 @@ function entry(f) {
   for (let i = 0; i < 9; i++) {
     const x = 2.05 + i * 4.05
     box(x - 1.54, 0, 0, x + 1.54, 3.56, 0.052, joint)
-    panel(f, x - 1.47, 2.78, x + 1.47, 3.47, 0.068, shade)
+    // Broad pale transoms sit behind a deep dark frame, not flush with the piers.
+    const l = x - 1.42, r = x + 1.42
+    panel(f, l, 2.84, r, 3.49, 0.068, 0xc4aa83, 9.25)
+    rectReveal(f, l, 2.84, r, 3.49, { from: 0.068, to: 0.21, color: sash, light: [1, 0.8, 0.54, 0.74] })
+    rectReveal(f, l - 0.1, 2.74, r + 0.1, 3.6, { from: 0.04, to: 0.21, color: iron })
+    panel(f, l - 0.1, 2.74, r + 0.1, 2.84, 0.21, iron)
+    for (const a of [l - 0.1, r]) panel(f, a, 2.84, a + 0.1, 3.49, 0.21, iron)
+    panel(f, l - 0.1, 3.49, r + 0.1, 3.6, 0.21, iron)
     for (const t of [-0.94, 0, 0.94]) {
       const l = x + t
       box(l - 0.46, 0, 0.04, l + 0.46, 2.74, 0.114, sash)
-      panel(f, l - 0.35, 0.32, l + 0.35, 2.57, 0.126, pane, 9.25)
+      panel(f, l - 0.35, 0.32, l + 0.35, 2.57, 0.126, 0x98704d, 9.25)
       box(l - 0.37, 0.98, 0.12, l + 0.37, 1.053, 0.175, bronze)
     }
-    if (i) {
-      const l = x - 2.46
-      box(l, -0.47, 0, l + 0.87, 4.48, 0.369, shade)
-      for (let j = 0; j < 9; j++) panel(f, l, j * 0.49, l + 0.87, j * 0.49 + 0.469, 0.392, ivory)
+    pier(f, x + 1.59, i === 8)
+    // Discrete points of light beneath the canopy; spacing is inferred.
+    for (const u of [x - 0.82, x + 0.82]) {
+      box(u - 0.14, 4.26, 2.59, u + 0.14, 4.33, 2.87, joint)
+      box(u - 0.088, 4.245, 2.642, u + 0.088, 4.28, 2.818, 0xffdfab, 9)
     }
   }
   box(1.06, 4.38, -0.03, 37.7, 4.89, 3.52, bronze)
   box(1, 4.32, -0.04, 37.74, 4.44, 3.58, limestone)
   box(1.02, 4.9, -0.01, 37.72, 5, 3.56, bronze)
   box(1.1, 4.86, 0.05, 37.69, 4.91, 3.55, shade)
+  // Narrow divisions run back along the gold end fascia above the last pier.
+  for (let i = 0; i < 17; i++) {
+    const z = 0.084 + i * 0.203
+    box(37.68, 4.48, z, 37.733, 4.867, z + 0.094, 0xd6ac5e)
+  }
   for (let i = 0; i < 180; i++) {
     const x = 1.15 + i * 0.203
     panel(f, x, 4.48, x + 0.094, 4.867, 3.548, 0xd6ac5e)

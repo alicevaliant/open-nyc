@@ -6,6 +6,12 @@ const brick = 0x947463, rear = 0x806455, roof = 0x696663, coping = 0x565451
 const wall = 0xd5c6ad, trim = 0xeee3cf, shade = 0xb7a58e, shadow = 0x877765
 const iron = 0x303135, panel = 0x47464a, glass = 0x3f5162, light = 0xffdb9a
 
+// Only the two eastern openings read as deep entrances. Keep the covered
+// bays farther west on the wall plane rather than inferring more doors.
+const entries = [[1.35,4.12,2],[4.8,9.75,6]]
+const doorHead = 2.97
+const piers = [[0,entries[0][0]],[entries[0][1],entries[1][0]],[entries[1][1],25.15]]
+
 function volumes({face,box,length:w}, fit) {
   const [a,b,c,e,crest] = fit.profile
   // A lower rear strip follows the skewed back lot line.
@@ -39,14 +45,46 @@ function volumes({face,box,length:w}, fit) {
   }
   // Back wall of the open loggia and the two tall flank panels.
   box(0,-0.46,-2.7,mid,13.62,-2.52,0xa5947e)
-  box(0,-0.46,-2.52,mid,4.48,-0.24,wall)
+  box(0,-0.46,-2.52,mid,4.48,-0.86,wall)
+  box(0,doorHead,-0.86,mid,4.48,-0.24,wall)
+  for (const [l,r] of piers) box(l,-0.46,-0.86,r,doorHead,-0.24,wall)
   box(0,4.48,-2.52,5.8,13.62,-0.35,wall)
   box(20.42,4.48,-2.52,mid,13.62,-0.35,wall)
   box(0,12.43,-2.52,mid,13.62,-0.35,wall)
   box(0,-0.46,-2.52,0.92,15.35,-0.05,brick)
+  // Carry the masonry from each curved spandrel to the next, behind
+  // the pilasters. Leaving this out exposes the gallery through slits.
+  let startX = 5.8
+  for (const x of fit.axes) {
+    box(startX,9.63,-1.03,x-1.88,12.43,-0.35,wall)
+    startX = x+1.88
+  }
+  box(startX,9.63,-1.03,20.42,12.43,-0.35,wall)
 }
 
-function base({box},rect) {
+function entry(f,rect,l,r,count) {
+  const {box} = f
+  for (const x of [l-0.12,r]) box(x,-0.12,-0.24,x+0.12,doorHead,-0.098,trim)
+  box(l-0.12,doorHead,-0.24,r+0.12,doorHead+0.16,-0.098,trim)
+  // The wall solids and trim already line the three exposed sides.
+  f.face([[l,0,-0.8],[r,0,-0.8],[r,0,-0.098],[l,0,-0.098]],shade)
+  rect(l,0,r,doorHead,-0.8,iron)
+  const pitch = (r-l)/count
+  for (let j=0;j<count;j++) {
+    const x=l+j*pitch
+    rect(x+0.047,0.21,x+pitch-0.047,2.27,-0.76,glass,9.375)
+    rect(x+0.047,2.37,x+pitch-0.047,doorHead-0.06,-0.76,panel)
+    if (j) box(x-0.04,0,-0.8,x+0.04,doorHead,-0.66,iron)
+    if (count===6) {
+      box(x+0.047,1.03,-0.77,x+pitch-0.047,1.1,-0.69,trim)
+      box(x+0.16,0.99,-0.76,x+0.21,1.43,-0.6,shade)
+    }
+  }
+  box(l,2.27,-0.8,r,2.37,-0.65,iron)
+}
+
+function base(f,rect) {
+  const {box}=f
   // Horizontal joints recede behind the pilasters and railing.
   for(let i=0;i<40;i++) {
     const y=5+i*0.184
@@ -56,24 +94,21 @@ function base({box},rect) {
   }
   for(let i=0;i<9;i++) {
     const y=0.53+0.42*i
-    rect(0.93,y,25.14,y+0.038,-0.202,shadow)
-    for(let x=1.3+(i%2)*0.56;x<25;x+=1.12) rect(x,y,x+0.034,y+0.42,-0.204,shadow)
+    for (const [l,r] of y < doorHead ? piers : [[0,25.15]]) {
+      rect(Math.max(l,0.93),y,r,y+0.038,-0.202,shadow)
+      for(let x=1.3+(i%2)*0.56;x<r;x+=1.12) {
+        if (x>=l) rect(x,y,Math.min(r,x+0.034),y+0.42,-0.204,shadow)
+      }
+    }
   }
-  box(0.93,0,-0.24,25.14,0.64,-0.15,shadow)
-  for(const [l,r,n] of [[1.35,4.12,2],[4.8,9.75,6],[11.9,15.02,1],[15.74,18.67,1],[23.4,24.75,1]]) {
+  for (const [l,r] of piers) box(Math.max(0.93,l+0.12),0,-0.24,Math.min(25.14,r-0.12),0.64,-0.15,shadow)
+  for (const args of entries) entry(f,rect,...args)
+  for(const [l,r] of [[11.9,15.02],[15.74,18.67],[23.4,24.75]]) {
     const head = l > 23 ? 2.69 : 2.97
     box(l-0.12,-0.12,-0.235,r+0.12,head+0.16,-0.098,trim)
     rect(l,0,r,head,-0.076,iron)
-    const pitch=(r-l)/n
-    for(let j=0;j<n;j++) {
-      const x=l+j*pitch
-      rect(x+0.047,0.21,x+pitch-0.047,2.27,-0.057,glass,9.375)
-      rect(x+0.047,2.37,x+pitch-0.047,head-0.06,-0.057,panel)
-      if(n===6) {
-        rect(x+0.02,1.03,x+pitch-0.02,1.1,-0.03,trim)
-        box(x+0.16,0.99,-0.058,x+0.21,1.43,0.047,shade)
-      }
-    }
+    rect(l+0.047,0.21,r-0.047,2.27,-0.057,glass,9.375)
+    rect(l+0.047,2.37,r-0.047,head-0.06,-0.057,panel)
   }
 }
 
@@ -106,7 +141,7 @@ function arcade({face,box},rect,x) {
   box(x-0.025,9.75,-0.74,x+0.025,11.55,-0.69,iron)
   for(let j=0;j<6;j++) {
     const p=(i,r,h)=>[x+r*Math.cos(i*Math.PI/3),h,-0.72+r*Math.sin(i*Math.PI/3)]
-    face([p(j,0.11,9.05),p(j+1,0.11,9.05),p(j+1,0.25,9.68),p(j,0.25,9.68)],light)
+    face([p(j,0.11,9.05),p(j+1,0.11,9.05),p(j+1,0.25,9.68),p(j,0.25,9.68)],light,9)
     face([p(j,0.26,9.68),p(j+1,0.26,9.68),[x,9.91,-0.72]],iron)
   }
   rect(x-0.14,9.01,x+0.14,9.08,-0.54,iron)
@@ -114,12 +149,25 @@ function arcade({face,box},rect,x) {
 
 function pilaster({face,box},rect,x) {
   box(x-0.57,4.49,-1.01,x+0.57,12.54,-0.12,shade)
-  box(x-0.47,4.84,-0.12,x+0.47,11.53,0.064,wall)
-  for(let j=-2;j<=2;j++) {
-    const u=x+j*0.17
-    rect(u-0.035,4.9,u+0.035,11.45,0.084,shade)
+  // Fold the shaft in section; the broad shoulders turn back into the
+  // pier and the grooves die into the projecting base and capital.
+  const point = ([u,z],y) => [x+u,y,z]
+  let prev = [-0.47,-0.12]
+  function fold(u,z,col) {
+    const next=[u,z]
+    face([point(prev,4.89),point(next,4.89),point(next,11.42),point(prev,11.42)],col)
+    prev=next
   }
-  for(let i=0;i<14;i++) rect(x-0.46,5.3+i*0.44,x+0.46,5.32+i*0.44,0.092,shade)
+  fold(-0.47,0.09,shade)
+  for (let i=-2;i<=2;i++) {
+    const u=i*0.17
+    fold(u-0.055,0.09,wall)
+    fold(u-0.026,0.032,shadow)
+    fold(u+0.026,0.032,shade)
+    fold(u+0.055,0.09,wall)
+  }
+  fold(0.47,0.09,wall)
+  fold(0.47,-0.12,shade)
   box(x-0.61,4.54,-0.35,x+0.61,4.89,0.18,trim)
   box(x-0.51,11.42,-0.35,x+0.51,11.56,0.18,trim)
   for(let i=-2;i<=2;i++) {
@@ -205,21 +253,32 @@ function gallery({box,face},rect) {
 function canopy({face,box}) {
   // Three shallow waves, with a ribbed soffit and no advertising panels.
   const z=3.12, pitch=5.39
+  // Underside, projecting bottom lip, inset fascia, coping. Return the
+  // profile at both exposed ends rather than stopping on a flat panel.
+  const profile=[[-0.24,0,iron],[z,0,shadow],[z,0.07,trim],[z-0.09,0.07,shade],
+    [z-0.09,0.4,iron],[z,0.4,iron],[z,0.46,coping],[-0.24,0.46,iron]]
   for(let i=0;i<3;i++) {
     const edge = (j,d,dy) => [5.17+pitch*(i+j/16),3.78+0.43*Math.sin(j*Math.PI/16)+dy,d]
     for(let j=0;j<16;j++) {
-      for(const [b,t,c] of [[0,0.07,iron],[0.07,0.4,wall],[0.4,0.46,shade]]) {
-        face([edge(j,z,b),edge(j+1,z,b),edge(j+1,z,t),edge(j,z,t)],c)
-      }
-      for(const h of [0,0.46]) face([edge(j,-0.24,h),edge(j+1,-0.24,h),edge(j+1,z,h),edge(j,z,h)],h ? coping : shadow)
-      if (!(j%2)) {
-        const [x,y]=edge(j,z,0)
-        box(x-0.039,y-0.06,-0.24,x+0.039,y+0.04,z,trim)
-        box(x-0.056,y+0.16,z,x+0.056,y+0.26,z+0.028,light)
+      for (let k=0;k<profile.length-1;k++) {
+        const [a,b,color]=profile[k], [c,d]=profile[k+1]
+        face([edge(j,a,b),edge(j+1,a,b),edge(j+1,c,d),edge(j,c,d)],color)
       }
     }
+    for(let j=0;j<=(i===2 ? 16 : 14);j+=2) {
+      const [x,y]=edge(j,z,0)
+      // Taper toward the troughs, keeping the low edge at 3.72 m.
+      const bottom=y-0.06-0.1*Math.sin(j*Math.PI/16)
+      box(x-0.066,bottom+0.03,-0.24,x+0.066,y+0.04,z-0.1,shade)
+      box(x-0.042,bottom,-0.24,x+0.042,bottom+0.03,z-0.1,trim)
+      box(x-0.056,y+0.16,z-0.09,x+0.056,y+0.26,z+0.028,light)
+    }
   }
-  for(const x of [5.17,21.34]) box(x-0.065,3.78,-0.23,x+0.065,4.24,z,shade)
+  for(const x of [5.17,21.34]) {
+    for (const [b,t,d,c] of [[0,0.07,z,shadow],[0.07,0.4,z-0.09,shade],[0.4,0.46,z,iron]]) {
+      face([[x,3.78+b,-0.24],[x,3.78+b,d],[x,3.78+t,d],[x,3.78+t,-0.24]],c)
+    }
+  }
 }
 
 export function draw(batch,spec) {

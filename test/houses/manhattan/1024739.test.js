@@ -26,6 +26,13 @@ const top = (x, d) => hit(x, 40, d, 0, -1, 0)?.y
 test('1024739: packed survey has finite, nondegenerate triangles', () => {
   assert.ok(index.length < 12000 * 3)
   assertTriangleAreas(points, index, 1e-9, 'triangle')
+  const vertices = points.map(p => p.toArray().join(','))
+  const triangles = new Set()
+  for (let i = 0; i < index.length; i += 3) {
+    const key = [vertices[index[i]], vertices[index[i + 1]], vertices[index[i + 2]]].sort().join(';')
+    assert.ok(!triangles.has(key), `duplicate triangle ${i / 3}`)
+    triangles.add(key)
+  }
 })
 
 test('higher rear loft, east roof, central hip, canopy over sidewalk', () => {
@@ -47,4 +54,30 @@ test('five divided fanlights over the iron balcony; lower glazing and canopy', (
   }
   assert.equal(hit(34.45, 1.5, -5).kind, 9.25)
   near(hit(34.45, 4.96, -5).d, -3.56)
+})
+
+test('east shoulder: stepped eave turns above a clear side passage', () => {
+  const east = (y, d) => 42 - hit(42, y, d, -1, 0, 0).distance
+  for (const d of [0.6, 3, 5.5]) {
+    near(east(2, d), 37.3)
+    near(east(16.35, d), 37.5)
+    near(east(16.55, d), 37.42)
+    near(east(16.93, d), 37.55)
+  }
+  near(east(1.8, 0.25), 37.425) // end pier
+  near(east(1.945, 0.25), 37.4) // bed joint
+  near(east(4.6, -0.12), 37.733) // divided canopy fascia
+  near(east(4.6, -0.21), 37.7)
+})
+
+test('the two eastern door heads sit in deep surrounds below the canopy lights', () => {
+  for (const x of [30.4, 34.45]) {
+    near(hit(x, 2.78, -5).d, -0.21)
+    near(hit(x, 3.1, -5).d, -0.068)
+    assert.equal(hit(x, 3.1, -5).kind, 9.25)
+    const lamp = hit(x + 0.82, 2, -2.73, 0, 1, 0)
+    near(lamp.y, 4.245)
+    assert.equal(lamp.kind, 9)
+    near(hit(x, 2, -2.73, 0, 1, 0).y, 4.32)
+  }
 })
