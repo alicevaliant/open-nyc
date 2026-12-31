@@ -70,3 +70,41 @@ test('310 Riverside: openings on three progressively recessed planes facing the 
     assert.equal(pane.kind,9.375)
   }
 })
+
+test('310 Riverside: the shaded pair under the grilles is separate from the four high return lights', () => {
+  // Look inward from the north, parallel to the Riverside wall.
+  const [a,b] = spec.ring
+  const east = new Vector3(b[0]-a[0],0,b[1]-a[1]).normalize()
+  const south = new Vector3(-east.z,0,east.x)
+  const face = (x,h) => {
+    const start = new Vector3(a[0]*TILE/4096,h,a[1]*TILE/4096)
+    start.addScaledVector(east,x).addScaledVector(south,-25)
+    return hitMesh(start,south)
+  }
+  for (const x of [9.92,11.48]) {
+    assert.equal(face(x,79.6).kind,9.375)
+    assert.equal(face(x,83.22).kind,0)
+    close(face(x,83.22).depth,25-19.4-0.143)
+    close(face(x,85.7).depth,25-19.4-0.024)
+  }
+  for (const x of [16.15,17.9]) {
+    for (const y of [82.4,86.75]) {
+      const glass = face(x,y+0.4)
+      assert.equal(glass.kind,9.375)
+      close(glass.depth,25-19.4-0.122)
+      close(face(x+0.46,y+0.4).depth,glass.depth-0.093)
+    }
+  }
+  close(face(10.7,80).depth,25-19.4-0.31)
+})
+
+test('310 Riverside: a three-light ribbon and stepped coping on the setback wing', () => {
+  const [a,b] = spec.ring
+  const east = new Vector3(b[0]-a[0],0,b[1]-a[1]).normalize()
+  const north = new Vector3(east.z,0,-east.x)
+  const face = (d,h) => hitMesh(new Vector3(a[0]*TILE/4096,h,a[1]*TILE/4096).addScaledVector(north,d),east)
+  for (const d of [5.8,6.5,7.2]) assert.equal(face(d,57.5).kind,9.375)
+  for (const d of [6.13,6.87]) close(face(d,57.5).depth,5.25-0.089)
+  close(face(6.5,60.39).depth,5.25-0.17)
+  close(face(6.5,60.9).depth,5.25-0.24)
+})

@@ -53,7 +53,7 @@
         678
       ],
       "sha256": "3cbe99d8da2483edca4eca6e6f85e2174516ec56b7f605664dc99020eef1aa65",
-      "observed": "Oblique view from the north. Pale masonry over a tall concrete arch with five curving ribs. North wall: six small dark lights and a long upper shadow below a half-timbered gable. Over the river, one broad horizontal window below three railed windows, the top pair unequal. Six perforations beneath the end coping. Branches and hillside hide the lower span.",
+      "observed": "Oblique view from the north. Pale masonry over a tall concrete arch with five curving ribs. North wall: six small dark lights and a long upper shadow below a half-timbered gable. Over the river, one broad horizontal window below three railed windows, the top pair unequal. Short crossbars divide only the narrow lights beside the broad middle pane. The three low metal guards have open frames; a separate balcony with a dark underside and a much taller, closely spaced railing projects past the right corner. Six perforations beneath the end coping. Branches and hillside hide the lower span.",
       "controlsPx": [
         [
           314,
@@ -92,7 +92,7 @@
           571
         ]
       ],
-      "reading": "Perspective fit with the four corners of the river end above the concrete band, inner parapet end, gable peak and two eaves and estimated pier foot. Each opening marked top left to bottom right, not axis-aligned bounds. Inverted on the two wall planes. Overlay checked against the nine controls (largest residual under 6 px); flattened the arch shoulder and adjusted the upper recess. This is a fit to chosen marks, not independent validation.",
+      "reading": "Perspective fit with the four corners of the river end above the concrete band, inner parapet end, gable peak and two eaves and estimated pier foot. Each opening marked top left to bottom right, not axis-aligned bounds. Inverted on the two wall planes. Overlay checked against the nine controls (largest residual under 6 px); flattened the arch shoulder and adjusted the upper recess. The outer balcony post appears at about (458,180) above a deck edge near (458,215). Projecting the fitted corner back through those nine controls gives (458,181) and (458,214); the low window guards are less certain. This is a fit to chosen marks, not independent validation.",
       "northPx": [
         [
           168,
@@ -234,5 +234,5 @@
       ]
     ]
   },
-  "caveats": "No terrain change: the street-side abutment is exposed in the flat city and the arch extends below the visible hillside. Pier depth, cross section, rib curvature, railings and covered windows are estimates. The rear bay follows the map; no unseen entry or rear openings are reconstructed. The projecting rear balcony is omitted."
+  "caveats": "No terrain change: the street-side abutment is exposed in the flat city and the arch extends below the visible hillside. Pier depth, cross section, rib curvature, railings and covered windows are estimates. The rear bay follows the map; no unseen entry or rear openings are reconstructed. Only the visible end of the side balcony is fitted. Its projection, hidden return and deck height are inferred from the photograph. Nearby laser returns at about 17.7 and 20.3 m above the pier datum do not establish a deck level."
 }

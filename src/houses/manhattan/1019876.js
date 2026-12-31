@@ -1,8 +1,11 @@
 import earcut from 'earcut'
-import { rowFrame } from '../../row-frame.js'
+import { brickFace, rowFrame } from '../../row-frame.js'
+import { turned } from '../../kit/profiles.js'
+import { roundel } from '../../kit/roundels.js'
 import { panel } from '../../kit/panel.js'
+import { rectReveal, sashFrame } from '../../kit/sash.js'
 
-const brick = 0xaf654b, light = 0xc47957, shadow = 0x773e33, brown = 0x834a3c,
+const brick = 0xa55f47, light = 0xc47957, shadow = 0x773e33, brown = 0x834a3c,
   cornice = 0xefe1c4, metal = 0x95a2a6, slate = 0x717677, frame = 0x393634,
   lead = 0x9b9e97, timber = 0x522b20, gold = 0xd8af68
 
@@ -19,7 +22,7 @@ function shell({ face, box, length: w }, { planes, vents }) {
   for (const i of [0,1]) {
     face([front[i], back[i], back[i+1], front[i+1]], slate, 5)
     face([base(back[i]), base(back[i+1]), back[i+1], back[i]], brown)
-    face([[front[i][0],10.7,0], [front[i+1][0],10.7,0], front[i+1], front[i]], brick)
+    face([[front[i][0],10.7,0], [front[i+1][0],10.7,0], front[i+1], front[i]], brown, brickFace)
   }
   for (const i of [0,2]) face([base(front[i]), base(back[i]), back[i], front[i]], brown)
   for (const [d,top] of vents) {
@@ -40,6 +43,43 @@ function shell({ face, box, length: w }, { planes, vents }) {
   box(.8,7,-27,6.8,7.45,-22.5,slate,5)
   box(6.8,7,-27,15.8,8.38,-22.5,slate,5)
   box(6.8,8.34,-24.95,11.55,10.2,-22.5,metal,5)
+}
+
+// Raised brick fronts share the same courses as the wall, not the jambs.
+function brickwork(f, l, y, r, h, z, color = brick) {
+  panel(f, l, y, r, h, z, color, brickFace)
+  rectReveal(f, l, y, r, h, { from: z, to: 0, color: brick, light: [.62, .86, 1, .78] })
+}
+
+function stainedLight(f, l, y, r, h) {
+  const m = (l + r) / 2
+  // The little squares at the foot change to diamonds above the first bar.
+  const tiles = [0x526d73, 0x4e7168, 0x7e705e, 0x908467, 0x617478]
+  const dx = (r - l) / 5, dy = (5.1 - y) / 5
+  panel(f, l, y, r, 5.1, -.2, lead)
+  for (let i = 0; i < 5; i++) {
+    for (let j = 0; j < 5; j++) {
+      const x = l + i * dx, b = y + j * dy
+      panel(f, x + .008, b + .008, x + dx - .008, b + dy - .008, -.18,
+        tiles[(i + 2 * Math.abs(j - 2)) % 5], 9.375)
+    }
+  }
+
+  // Keep the broad crossed bands; individual lead strands are too fine at this scale.
+  panel(f, l, 5.1, r, 8.34, -.2, 0x849a98, 9.375)
+  for (let i = 0; i < 6; i++) {
+    const cy = 5.37 + i * .54
+    f.face([[m - .24, cy, -.17], [m, cy - .21, -.17], [m + .24, cy, -.17],
+      [m, cy + .21, -.17]], i % 2 ? 0x475f61 : 0x3b4f53, 9.375)
+    for (const s of [-1, 1]) {
+      const x = s < 0 ? l : r
+      f.face([[x, cy - .27, -.17], [x - s * .21, cy - .27, -.17], [x, cy - .08, -.17]], 0x34474d, 9.375)
+      f.face([[x, cy + .27, -.17], [x - s * .21, cy + .27, -.17], [x, cy + .08, -.17]], 0x34474d, 9.375)
+    }
+  }
+  panel(f, l, 8.34, r, h, -.2, 0x263647, 9.375)
+  sashFrame(f, l, y, r, h, { stiles: [.033, -.2, -.125, frame],
+    rails: [.04, -.2, -.14, frame], at: [5.08, 5.88, 7.52, 8.32, 9.06] })
 }
 
 function openings(f, lights) {
@@ -65,31 +105,18 @@ function openings(f, lights) {
     box(l-.07,y-.045,-.06,r+.07,y,.1,cornice)
     for(const x of [l,(l+r)/2-.043,r-.086]) box(x,y,-.22,x+.086,h,-.02,cornice)
     box(l,h-.075,-.22,r,h,-.02,cornice)
-    for (const x of [l+.086,(l+r)/2+.043]){
-      const end=x+(r-l)/2-.129, m=(x+end)/2
-      panel(f,x,y+.05,end,h-.08,-.2,0x394959,9.375)
-      for (const top of [5.15,6.04,6.93,7.82,8.71,9.22]) box(x,top,-.2,end,top+.035,-.14,frame)
-      for(let i=0;i<9;i++){
-        const cy=5.2+i*.432
-        const diamond=(dx,dy,z)=>[[m-dx,cy,z],[m,cy-dy,z],[m+dx,cy,z],[m,cy+dy,z]]
-        face(diamond(.345,.214,-.18),lead)
-        face(diamond(.305,.186,-.17),[0x635150,0x58716e,0x516176][i%3],9.375)
-      }
-      for (const s of [-1,1]) for (let i=0;i<8;i++) {
-        const cy=5.416+i*.432
-        face([[m+s*.14,cy,-.16],[m+s*.34,cy-.2,-.16],[m+s*.34,cy+.2,-.16]],0x929897)
-      }
-    }
+    for (const x of [l+.086,(l+r)/2+.043])
+      stainedLight(f, x, y+.05, x+(r-l)/2-.129, h-.08)
   }
   const ix=earcut(wall.flat(),starts)
-  for(let i=0;i<ix.length;i+=3)face(ix.slice(i,i+3).map(j=>[...wall[j],0]),brick)
+  for(let i=0;i<ix.length;i+=3)face(ix.slice(i,i+3).map(j=>[...wall[j],0]),brick,brickFace)
 }
 
 function pediment(f) {
   const { face, box, length:w } = f
   const m=w/2
   for (const [l,r] of [[0,1.36],[4.29,5.78],[w-5.78,w-4.29],[w-1.36,w]]) {
-    box(l,-.38,-.02,r,10.08,.155,brick)
+    brickwork(f, l, -.38, r, 10.08, .155, 0xb36e4f)
     for(const [y,depth,col] of [[9.85,.21,shadow],[10,.29,brown],[10.13,.36,light]])
       box(l-.07,y,-.015,r+.07,y+.09,depth,col)
   }
@@ -116,7 +143,38 @@ function pediment(f) {
   }
   for(let y=.04;y<.95;y+=.09){
     const dx=Math.sqrt(.95**2-y*y)
-    box(m-dx,12.01+y,.035,m+dx,12.08+y,.11,metal)
+    box(m-dx,12.01+y,.035,m+dx,12.08+y,.11,0x91adbd)
+  }
+}
+
+function lantern(f, x) {
+  f.box(x - .045, 2.6, .87, x + .045, 2.73, 1.04, frame)
+  turned(f, x, 1.055, {
+    segments: 6, color: frame,
+    profile: [[2.4, .008], [2.49, .1], [2.52, .1], [2.52, .085], [2.76, .085],
+      [2.76, .11], [2.79, .11], [2.87, .024], [2.91, .01]],
+  })
+  // Leave narrow ribs between the lamp panes.
+  for (let i = 0; i < 6; i++) {
+    const pane = (a, y) => [x + .09 * Math.cos(a), y, 1.055 + .09 * Math.sin(a)]
+    const a = (i + .09) * Math.PI / 3, b = (i + .91) * Math.PI / 3
+    f.face([pane(a, 2.54), pane(b, 2.54), pane(b, 2.74), pane(a, 2.74)], cornice)
+  }
+}
+
+function doorLeaf(f, x) {
+  const recess = 0x371f1b, raised = 0x704133
+  f.box(x-.444,.18,.02,x+.444,3.06,.5,timber)
+  for (const [y, h] of [[.36, 1.14], [1.24, 1.63], [1.74, 2.82]])
+    f.box(x-.333,y,.49,x+.333,h,.526,recess)
+  f.box(x-.29,1.792,.51,x+.29,2.768,.563,raised)
+  roundel(f, { x, y: 1.435, segments: 12, scaleX: 1.94 }, ({ band, disc }) => {
+    band(.152, .526, .115, .57, timber)
+    disc(.115, .57, raised)
+  })
+  for (const c of [x - .2, x, x + .2]) {
+    f.box(c - .083, .416, .52, c + .083, 1.084, .56, raised)
+    f.face([[c, .78, .57], [c + .076, .91, .57], [c, 1.04, .57], [c - .076, .91, .57]], timber)
   }
 }
 
@@ -129,16 +187,9 @@ function entrance(f){
   box(m-1.78,-.4,.98,m+1.78,.09,1.32,cornice)
   for(const s of [-1,1]){
     const x=m+s*1.275
-    box(x-.375,.18,-.035,x+.375,3.05,.87,brick)
-    box(x-.064,2.41,.87,x+.064,2.95,.99,frame)
-    box(x-.065,2.54,.985,x+.065,2.78,1.09,cornice)
-    box(x-.092,2.78,.92,x+.092,2.85,1.13,frame)
-    const leaf=m+s*.45
-    box(leaf-.444,.18,.02,leaf+.444,3.06,.5,timber)
-    for(const [y,h] of [[.36,1.14],[1.24,1.63],[1.74,2.82]]){
-      box(leaf-.333,y,.49,leaf+.333,h,.526,0x371f1b)
-      box(leaf-.29,y+.052,.51,leaf+.29,h-.052,.563,0x704133)
-    }
+    brickwork(f, x-.375, .18, x+.375, 3.05, .87)
+    lantern(f, x)
+    doorLeaf(f, m + s * .45)
     const k=m+s*.091
     box(k-.025,1.14,.495,k+.025,1.42,.62,gold)
     for(let i=0;i<14;i++){
@@ -147,14 +198,15 @@ function entrance(f){
     }
     for(const y of [.22,1.31])box(Math.min(m+s*2,m+s*5.65),y,1.24,Math.max(m+s*2,m+s*5.65),y+.07,1.33,frame)
   }
-  box(m-1.65,3.05,-.02,m+1.65,3.9,.87,brick)
+  brickwork(f, m-1.65, 3.05, m+1.65, 3.9, .87)
   box(m-1.72,3.9,-.035,m+1.72,4,.98,0xbbab95)
   box(m-1.32,3.52,.86,m+1.32,3.85,.91,frame)
   for(const y of [3.53,3.81]) panel(f,m-1.31,y,m+1.31,y+.024,.927,gold)
+  face([[m-.91,3.055,.878], [m+.91,3.055,.878], [m+1.07,3.45,.878], [m-1.07,3.45,.878]], 0xb4846b)
   for(let j=-9;j<=9;j++){
     const x=m+j*.095
-    face([[x-.042,3.06,.886],[x+.042,3.06,.886],[m+(j+.44)*.112,3.44,.886],
-      [m+(j-.44)*.112,3.44,.886]],j%2?light:brown)
+    face([[x-.039,3.06,.89],[x+.039,3.06,.89],[m+(j+.41)*.112,3.44,.89],
+      [m+(j-.41)*.112,3.44,.89]],j%2?0x91533c:0xa7664a)
   }
   box(m-.1,3.04,.88,m+.1,3.49,.96,light)
 }

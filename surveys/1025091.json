@@ -37,7 +37,7 @@
       "credit": "Dmadeo",
       "date": "2007-05",
       "license": "CC BY-SA 3.0",
-      "observed": "No. 339 above recessed yellow double doors with two small panes and side doors, stone bands, floodlights and plaques. Buff brick; a white-framed bank of four over four dark and amber leaded lights with a circle in each upper panel. Below the large blue-violet round window are vertical lights. Smaller flanking windows have projecting sills. Tree, hanging banner and crop obscure parts of the upper wall."
+      "observed": "No. 339 above recessed yellow double doors with two small panes and side doors, stone bands, floodlights and plaques. Each central pane spans two boards. Paired arched pulls and broad kick plates sit below. Grey bases under the brick piers. Buff brick; a white-framed bank of four over four dark and amber leaded lights with a circle in each upper panel. A row of diamonds crosses each of the two inner lower lights; the outer two have dark, mirrored curves. Below the large blue-violet round window are vertical lights. Smaller flanking windows have projecting sills. Tree, hanging banner and crop obscure parts of the upper wall."
     }
   ],
   "fit": {
@@ -236,7 +236,7 @@
         194
       ]
     ],
-    "photoCheck": "Top left clockwise on a 7.694 × 12.98 m plane; corners extrapolated from converging edges. Thirty controls: six door head ends, four central bank corners, four roundel centers, four corners on each first flanking light, two high sill ends, four corners at second left and left edge ends at second right. After narrowing the bank and moving roundel centers 3 cm, planar offsets median 1.89 px, maximum 5.92 px. Fit to these points, not a depth check."
+    "photoCheck": "Top left clockwise on a 7.694 × 12.98 m plane; corners extrapolated from converging edges. Thirty controls: six door head ends, four central bank corners, four roundel centers, four corners on each first flanking light, two high sill ends, four corners at second left and left edge ends at second right. After narrowing the bank and moving roundel centers 3 cm, planar offsets median 1.89 px, maximum 5.92 px. Fit to these points, not a depth check. The two door panes run approximately from (172,512) to (191,556) and (212,512) to (233,558). Projecting their model corners on the same wall plane puts them 4–6 px to the left."
   },
-  "caveats": "May 2007 appearance. Crown, left door and feet partly outside frame or behind tree. Right upper apertures inferred from left; leading, rose pattern, hardware, brick tone and relief approximate. Banner, notices, tree, fencing and through-wall equipment not reconstructed. Rear and roof forms simplified; no claim about current uses or lettering."
+  "caveats": "May 2007 appearance. Crown, left door and feet partly outside frame or behind tree. Right upper apertures inferred from left; leading, rose pattern, hardware, brick tone and relief approximate. Door setbacks, side plank counts and the exact curves of the lower lights are inferred. Banner, notices, tree, fencing and through-wall equipment not reconstructed. Rear and roof forms simplified; no claim about current uses or lettering."
 }

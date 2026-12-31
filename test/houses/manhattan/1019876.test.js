@@ -35,3 +35,29 @@ test('Two pairs of tall stained lights flank a projecting paneled portal', () =>
   near(front(7.89, 8).depth, 0)
   near(front(7.89, 12.6).depth, -0.11)
 })
+
+test('Square, diamond and dark upper fields are separated by five projecting sash bars', () => {
+  for (const x of [2.525, 3.309, 12.48, 13.264]) {
+    for (const y of [5.10, 5.90, 7.54, 8.34, 9.08]) {
+      const rail = front(x, y)
+      assert.equal(rail.kind, 0)
+      near(rail.depth, .14)
+    }
+    near(front(x, 4.75).depth, .18)
+    near(front(x, 9.4).depth, .20)
+    for (const y of [5.45, 5.99, 6.53, 7.07, 7.61, 8.15]) {
+      const glass = front(x, y)
+      assert.ok(glass.kind > 9.125)
+      near(glass.depth, .17)
+    }
+  }
+})
+
+test('Each door leaf has a raised oval over three separate lower panels', () => {
+  for (const x of [7.445, 8.345]) {
+    near(front(x, 1.44).depth, -.57)
+    near(front(x + .30, 1.44).depth, -.526)
+    for (const dx of [-.2, 0, .2]) near(front(x + dx, .68).depth, -.56)
+    for (const dx of [-.1, .1]) near(front(x + dx, .68).depth, -.526)
+  }
+})

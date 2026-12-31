@@ -55,3 +55,44 @@ test('ridge steps down onto main roof before the rear rise', () => {
   near(roof(6),19.81)
   near(roof(12),23.85)
 })
+
+test('nine turned balusters stand clear on a bowed balcony over the arch', () => {
+  const front = (x,y) => 3 - distance(x,y,3,0,-1)
+  for (let i = 0; i < 9; i++) {
+    const x = .41 + .235*i
+    assert.ok(front(x,5.8) > front(x,6) + .04)
+    assert.ok(front(x+.08,5.8) > .55)
+    near(front(x+.08,6),0)
+    if (i < 8) near(front(x+.1175,5.8),0)
+  }
+  for (const y of [5.46,6.28]) {
+    assert.ok(front(1.35,y) > front(.25,y) + .15)
+    near(front(.25,y),front(2.45,y))
+  }
+  assert.ok(front(1.31,5.18) > .7)
+})
+
+test('four projecting blocks alternate with exposed stone on each of the bow piers', () => {
+  const front = (x,y) => 3 - distance(x,y,3,0,-1)
+  for (const x of [2.88,4.23,5.79,7.13]) {
+    for (let i = 0; i < 4; i++) {
+      const y = 6.68 + i*.55
+      const relief = front(x,y) - front(x,y+.26)
+      assert.ok(relief > .10 && relief < .15)
+    }
+  }
+})
+
+test('paired jamb blocks below, shallow projecting brows above', () => {
+  const front = (x,y) => 3 - distance(x,y,3,0,-1)
+  for (const x of [1.2,3.24,5.02]) {
+    near(front(x,10.97),.14)
+    near(front(x,11.3),0)
+    near(front(x,11.64),.14)
+  }
+  for (const x of [1.795,3.695,5.585]) {
+    near(front(x+.38,15.25),.08)
+    near(front(x+.38,15.35),.19)
+    near(front(x+.38,15.5),0)
+  }
+})

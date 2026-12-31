@@ -31,6 +31,31 @@ test('339 West 47th: paired inset doors, four roundels and a rose between the si
   near(front(2.29, 4.26).depth, -0.31)
 })
 
+test('339 West 47th: two-board vision lights behind the planks and paired open pulls', () => {
+  for (const x of [3.42, 4.1]) {
+    near(front(x, 2.46).depth, 0.13)
+    assert.equal(front(x, 2.46).kind, 9.375)
+    near(front(x + 0.2, 2.46).depth, 0.085)
+    near(front(x + 0.04, 0.54).depth, 0.062)
+  }
+  for (const x of [3.658, 3.85]) {
+    near(front(x, 1.6).depth, 0.085)
+    for (const offset of [-0.065, 0.065]) near(front(x + offset, 1.6).depth, -0.046)
+  }
+  assert.equal(front(2.22, 1.7).kind, 0.125)
+})
+
+test('339 West 47th: framed discs, inner diamond chains and mirrored outer lights', () => {
+  for (const x of [3.01, 3.61, 4.21, 4.81]) {
+    near(front(x, 6.34).depth, 0.135)
+    near(front(x - 0.215, 6.34).depth, 0.055)
+  }
+  for (const x of [3.61, 4.21]) {
+    for (const offset of [-0.12, -0.04, 0.04, 0.12]) near(front(x + offset, 5.15).depth, 0.15)
+  }
+  for (const x of [3.07, 4.75]) near(front(x, 5.11).depth, 0.14)
+})
+
 test('339 West 47th Street: packed extent, pedestrian clearance and triangle budget', () => {
   assert.ok(index.length / 3 <= 12000)
   for (const { x, y, z } of points) {

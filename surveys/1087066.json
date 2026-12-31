@@ -47,7 +47,7 @@
       25.05
     ],
     "canopyTop": 4.13,
-    "photoCheck": "Fit the 23.30 × 27.11 m wall clockwise to pixels (95,224), (374,-41), (405,775), (38,750). Extending the visible top edge rather than weighting canopy points kept the right edge aligned. Projected rail endpoints at 16.56, 12.39, 8.28 m: (136,362)/(269,278), (129,449)/(267,382), (121,541)/(265,495), within 4 pixels of readings (138,361)/(269,277), (130,450)/(267,380), (124,542)/(265,494). Channel pitch about 0.27 m from brightness peaks across the lower fields. Checked against the projected lobby mesh; vertical recess and canopy depths not inferred by that planar projection."
+    "photoCheck": "Fit the 23.30 × 27.11 m wall clockwise to pixels (95,224), (374,-41), (405,775), (38,750). Extending the visible top edge rather than weighting canopy points kept the right edge aligned. Projected rail endpoints at 16.56, 12.39, 8.28 m: (136,362)/(269,278), (129,449)/(267,382), (121,541)/(265,495), within 4 pixels of readings (138,361)/(269,277), (130,450)/(267,380), (124,542)/(265,494). Channel pitch about 0.27 m from brightness peaks across the lower fields. Checked against the projected lobby mesh; vertical recess and canopy depths not inferred by that planar projection. On the same plane, the right grille at x 17.32–18.96 m, y 10.98–11.75 m projects to (271,396)/(300,383) at the head and (271,417)/(300,405) at the sill. Seven shadow lines cross the rectified grille about 0.1 m apart. The two lighter patches on the lowest glass field span roughly x 9–11 m and 12.5–16.3 m, the right one slightly lower."
   },
   "identity": "Commons caption places the building at 450 West 37th Street between Ninth and Tenth; 450 is visible at the left pier. The tile resolves to that address and lot. A broad canopy on the street-facing side and the parapet above the five glass fields agree with the scan.",
   "sources": [
@@ -61,11 +61,11 @@
         784
       ],
       "sha256": "dc4b58f8d97fba1990bc9f23c7733107c356dc0819a6f9184fb239b696515e82",
-      "observed": "Pale concrete slabs frame a five-tier field of vertical translucent channels. High dark slots flank this screen; smaller projecting louver on the right. A thin, deep steel canopy shelters dark glazing and doors between low display recesses."
+      "observed": "Pale concrete slabs frame five tiers of vertical translucent channels. The head and left return show in front of the glass. Two lighter horizontal patches interrupt the dark lowest tier without breaking its ribs. Dark slots with thin metal edges flank the screen; a smaller projecting grille on the right shows six light strips between dark gaps. A thin, deep steel canopy shelters dark glazing and doors between low display recesses."
     }
   ],
   "caveats": [
-    "Extrapolated cropped top right corner; car and canopy hide parts of the doors. Glass rib spacing and recessed door divisions are approximations. No graphics or sign.",
+    "Extrapolated cropped top right corner; car and canopy hide parts of the doors. Glass rib spacing and recessed door divisions are approximations. The depth of the glass behind the concrete and the slope of the grille blades are estimated. The lighter patches are tone changes, not identified interior fittings. No graphics or sign.",
     "Setback faces not photographed; equipment shapes simplified. The low rear roof is not a good single-plane fit."
   ]
 }

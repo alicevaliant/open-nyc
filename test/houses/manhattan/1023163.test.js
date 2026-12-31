@@ -29,6 +29,24 @@ test('125 West 53rd: recessed Sixth Avenue base, glass grids alternating with st
   for (const y of [4.8, 19]) assert.ok(front(24.47, y).z > 0.6)
 })
 
+test('Sixth Avenue: stone slab joints shift half a module across the tall middle panel', () => {
+  // Four joints between five slabs, including two narrow ends, above and below.
+  for (const x of [27.43, 29.39, 31.36, 33.33]) {
+    for (const y of [7, 17]) {
+      near(front(x, y).z, 0)
+      near(front(x - 0.12, y).z, 0.025)
+      near(front(x + 0.12, y).z, 0.025)
+    }
+    near(front(x, 12).z, 0.025)
+  }
+  for (const x of [28.41, 30.38, 32.35]) near(front(x, 12).z, 0)
+  near(front(30, 18.2).z, 0.025)
+  near(front(30, 18.3).z, -0.08)
+  near(front(30, 18.6).z, 0.125)
+  near(front(24.47, 17.07).z, 0.09)
+  near(front(24.47, 17.2).z, 0.12)
+})
+
 test('podium remains beneath the separate tower and keeps the measured stepped roof groups', () => {
   near(top(56, 95).y, 20.15)
   near(top(42, 66).y, 20.7)

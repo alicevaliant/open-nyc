@@ -4,18 +4,34 @@ import { wallPlan } from '../../facades.js'
 import { rowFrame } from '../../row-frame.js'
 
 const grade = -0.68
-const frame = 0x908e89, pier = 0xc3cbc9, cap = 0xede8d7, shadow = 0x20232a
+const frame = 0xa2a19f, pier = 0xd3dcda, cap = 0xfff4d9, shadow = 0x191b21
 
 // Short ribbed cylinders to either end of each upright, proud of the cladding.
-function drum({ face }, x, y) {
+function drum({ face, box }, x, y) {
+  // Close the straight returns from the half-cylinder to the fascia.
+  box(x - 0.38, y, 0.125, x + 0.38, y + 1.386, 0.24, frame)
   const p = (i, h, r) => [x + r * Math.cos(i * Math.PI / 8), y + h, 0.24 + r * Math.sin(i * Math.PI / 8)]
   for (let i = 0; i < 8; i++) {
     for (let j = 0; j < 9; j++) {
       const lo = j * 0.154, hi = lo + 0.154
       face([p(i, lo, 0.38), p(i + 1, lo, 0.38), p(i + 1, hi, 0.38), p(i, hi, 0.38)],
-        j % 2 ? 0xf9f1db : 0x5e6062, 0, 0.96 + 0.14 * Math.cos(i * Math.PI / 8))
+        j % 2 ? 0xfffcf0 : 0x4d535b, 0, 0.96 + 0.14 * Math.cos(i * Math.PI / 8))
     }
     for (const h of [0, 1.386]) face([p(i, h, 0.38), p(i + 1, h, 0.38), p(0, h, 0)], frame)
+  }
+}
+
+// Broad slabs break joint by half a module at the tall central field.
+// A recessed bed shows through the narrow joints; the heads open deeper.
+function stoneField({ box }, l, r, y, top, tall, pitch) {
+  const middle = (l + r) / 2
+  const offsets = tall ? [-1, 0, 1] : [-1.5, -0.5, 0.5, 1.5]
+  const edges = [l, ...offsets.map(n => middle + n * pitch), r]
+  const tones = tall ? [0x6c6861, 0x64615c, 0x696561, 0x63615d]
+    : [0x686461, 0x706e69, 0x676562, 0x706d69, 0x686461]
+  box(l, y, -0.1, r, top, 0, 0x7b7772)
+  for (const [i, color] of tones.entries()) {
+    box(edges[i] + 0.038, y, 0, edges[i + 1] - 0.038, top, 0.025, color)
   }
 }
 
@@ -30,41 +46,44 @@ function avenue(f) {
     box(0, y, -0.1, w, t, 0.14, cap)
     box(0, t - 0.08, 0.13, w, t, 0.195, frame)
   }
+  box(0, head, 0.13, w, head + 0.15, 0.195, frame)
   for (let i = 0; i <= 5; i++) {
     const x = 0.85 + i * step
     const a = Math.max(0, x - 0.9), b = Math.min(w, x + 0.9)
     box(a, -1.32, -1.2, b, 4.1, -0.12, 0x544f4c)
-    box(a, sill, -0.12, b, head, 0.12, pier)
+    box(a, sill, -0.12, b, head, 0.09, 0xc1c7c5)
+    for (let j = 0; j < 8; j++) {
+      const y = sill + j * rise
+      box(a, y + 0.03, 0.09, b, y + rise - 0.03, 0.12, j % 2 ? pier : 0xcbd3d2)
+    }
     for (const j of [2, 4, 6]) {
       const y = sill + j * rise
-      box(a, y - 0.055, 0.1, b, y + 0.055, 0.16, frame)
+      box(a, y - 0.08, 0.085, b, y + 0.08, 0.17, frame)
     }
-    for (const l of [a, b - 0.12]) box(l, 4.25, 0.1, l + 0.12, 20.25, 0.22, frame)
+    for (const l of [a, b - 0.16]) box(l, 4.25, 0.08, l + 0.16, 20.25, 0.22, frame)
     for (const y of [4.32, 18.62]) drum(f, x, y)
     if (i === 5) break
     const r = x + step - 0.9
     if (i % 2) {
-      box(b, sill, -0.1, r, head, -0.03, 0x162942, 9.375)
+      box(b, sill, -0.1, r, head, -0.03, 0x0b1632, 9.375)
       for (let j = 1; j < 8; j++) {
         const y = sill + j * rise
-        box(b, y - 0.065, -0.04, r, y + 0.065, 0.085, frame)
+        box(b, y - 0.08, -0.04, r, y + 0.08, 0.085, frame)
       }
-      for (const u of [b + 1.18, r - 1.18]) box(u - 0.07, sill, -0.04, u + 0.07, head, 0.09, frame)
+      for (const u of [b + 1.18, r - 1.18]) box(u - 0.085, sill, -0.04, u + 0.085, head, 0.09, frame)
     } else {
       // The central stone field spans two smaller edge panels vertically.
       for (const [l, right, rows] of [[b, b + 1.24, [0, 2, 4, 6, 8]],
         [b + 1.24, r - 1.24, [0, 2, 6, 8]], [r - 1.24, r, [0, 2, 4, 6, 8]]]) {
         for (let j = 1; j < rows.length; j++) {
           const y = sill + rise * rows[j - 1], top = sill + rise * rows[j]
-          box(l, y, -0.11, right, top - 0.26, 0.025, 0x615f5a)
-          box(l, top - 0.1, -0.09, right, top, 0.125, frame)
-          if (right - l > 2) for (let n = 1; n < 4; n++) {
-            const u = l + n * (right - l) / 4
-            box(u - 0.012, y, 0.02, u + 0.012, top - 0.26, 0.048, 0x8d8a82)
-          }
+          const lip = top - 0.44
+          if (right - l > 2) stoneField(f, l, right, y, lip, rows[j] - rows[j - 1] === 4, step / 6)
+          else box(l, y, -0.11, right, lip, 0.025, 0x686662)
+          box(l, top - 0.14, -0.09, right, top, 0.125, frame)
         }
       }
-      for (const u of [b + 1.24, r - 1.24]) box(u - 0.065, sill, -0.1, u + 0.065, head, 0.14, frame)
+      for (const u of [b + 1.24, r - 1.24]) box(u - 0.08, sill, -0.1, u + 0.08, head, 0.14, frame)
     }
   }
 }

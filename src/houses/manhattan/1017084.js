@@ -1,3 +1,6 @@
+import { bars } from '../../kit/bars.js'
+import { turned } from '../../kit/profiles.js'
+import { rakeBands } from '../../kit/rake.js'
 import { TILE } from '../../geo.js'
 import { wallPlan } from '../../facades.js'
 import { rowFrame } from '../../row-frame.js'
@@ -29,13 +32,21 @@ function screen({ box }, w) {
   box(0, 9.91, -0.3, w, 10.12, 0.43, light)
 }
 
-function sash({ box }, x, y, t, tall) {
+function sash(f, x, y, t, tall) {
+  const { box } = f
   const l = x - 0.81, r = x + 0.81
   box(l, y, -0.23, r, t, -0.17, shadow)
-  box(l + 0.1, y + 0.1, -0.18, r - 0.1, t - 0.1, -0.13, 0x4b5960, 9.375)
-  const rail = y + (t - y) * 0.61
-  box(l, rail, -0.14, r, rail + 0.09, -0.04, bronze)
-  if (tall) box(x - 0.032, y, -0.14, x + 0.032, t, -0.04, bronze)
+  box(l + 0.1, y + 0.1, -0.18, r - 0.1, t - 0.1, -0.13, tall ? glass : 0x4b5960, 9.375)
+  if (tall) {
+    for (const y0 of [y + 0.5, y + 1.07]) box(l, y0, -0.14, r, y0 + 0.08, -0.05, 0x76675b)
+    // The narrow dark margins run up to a broken buff head above the white frame.
+    for (const u of [l - 0.25, r + 0.13]) box(u, y, -0.05, u + 0.12, 15.66, 0.035, shadow)
+    box(l - 0.16, t + 0.12, -0.22, r + 0.16, shoulder, 0.07, 0x806a54)
+    bars(f, { x: x - 0.63, count: 4, pitch: 0.42 }, [[0.12, t + 0.12, 15.64, 0.04, 0.18, 0xd1b58c]])
+  } else {
+    const rail = y + (t - y) * 0.61
+    box(l, rail, -0.14, r, rail + 0.09, -0.04, bronze)
+  }
   for (const u of [l - 0.15, r]) box(u, y, -0.22, u + 0.15, t, 0.15, light)
   box(l - 0.2, t, -0.22, r + 0.2, t + 0.12, 0.16, pale)
   box(l - 0.19, y - 0.09, -0.21, r + 0.19, y, 0.23, light)
@@ -48,7 +59,7 @@ function breast(f, l, r, centers) {
   for (const x of centers) {
     box(left, 10.11, -0.23, x - 0.94, shoulder, 0, stone)
     sash(f, x, 10.15, 12.04, false)
-    sash(f, x, 12.82, 15.53, true)
+    sash(f, x, 12.82, 15.31, true)
     left = x + 0.94
   }
   box(left, 10.11, -0.23, r, shoulder, 0, stone)
@@ -56,20 +67,48 @@ function breast(f, l, r, centers) {
   box(l, 12.67, 0.1, r, 12.78, 0.23, light)
 }
 
-function well({ box }, l, r) {
+// On the south wing two unequal windows face into the court. The nearer
+// opening shows a pale sill through the branches. Do not copy to blind sides.
+function courtReturn({ box }, x) {
+  let start = 0.36
+  for (const [a, b] of [[1.55, 2.77], [5.28, 6.03]]) {
+    box(x - 0.24, court - 0.04, -a, x, shoulder, -start, stone)
+    box(x - 0.24, court - 0.04, -b, x, 13.27, -a, stone)
+    box(x - 0.24, 15.13, -b, x, shoulder, -a, stone)
+    box(x - 0.24, 13.27, -b, x - 0.18, 15.13, -a, glass, 9.375)
+    box(x - 0.19, 13.18, -b - 0.07, x + 0.09, 13.29, -a + 0.07, pale)
+    start = b
+  }
+  box(x - 0.24, court - 0.04, -13.1, x, shoulder, -start, stone)
+}
+
+function well(f, l, r) {
+  const { box, face } = f
   // Both light wells show the lower deck in the scan. Only one railing is clear.
   box(l, 10.1, -13.1, r, court, -0.37, 0x887d77)
-  box(l, 10.1, -0.37, r, 11.15, 0, stone)
-  for (const x of [l, r - 0.9]) box(x, 11.1, -0.36, x + 0.9, 11.36, 0.06, pale)
-  const span = (r - l - 1.8) / 10
-  for (let i = 0; i < 11; i++) {
-    const x = l + 0.9 + i * span
-    box(x - 0.075, 10.12, -0.05, x + 0.075, 11.15, 0.13, pale)
+  const mid = (l + r) / 2
+  box(mid - 1.45, 10.1, -0.38, mid + 1.45, 11.01, -0.34, shadow)
+  box(mid - 1.45, 10.93, -0.17, mid + 1.45, 11.08, 0.18, pale)
+  for (let i = -3; i <= 3; i++) {
+    turned(f, mid + i * 0.36, 0, {
+      profile: [[10.11, 0.09], [10.54, 0.065], [10.76, 0.11], [10.94, 0.09]],
+      color: pale, segments: 6,
+    })
   }
-  box(l + 0.8, 11.1, -0.1, r - 0.8, 11.26, 0.17, pale)
-  for (let i = 0; i < 6; i++) {
-    const dx = i * 0.15, y = 11.36 + 1.3 * (1 - Math.sqrt(1 - (1 - i / 6) ** 2))
-    for (const x of [l + dx, r - dx - 0.15]) box(x, 11.2, -0.37, x + 0.15, y, 0.13, stone)
+  for (const sign of [-1, 1]) {
+    const x = mid + sign * 1.7
+    box(x - 0.26, 10.1, -0.37, x + 0.26, 11.13, 0.11, stone)
+    box(x - 0.31, 11.07, -0.37, x + 0.31, 11.26, 0.21, pale)
+    // Scoop the coping up into the string course, not a staircase of blocks.
+    const curve = [[0, 0], [0.54, 0.1], [1, 0.4], [1.32, 0.85], [1.5, 1.56]]
+      .map(([dx, dy]) => [x + sign * (0.25 + dx), 11.02 + dy])
+    if (sign < 0) curve.reverse()
+    for (let i = 1; i < curve.length; i++) {
+      const [a, y] = curve[i - 1], [b, t] = curve[i]
+      face([[a, 10.1, 0], [b, 10.1, 0], [b, t, 0], [a, y, 0]], stone)
+      rakeBands(f, [a, y], [b, t], [[0, 0.19, 0.17, pale, light]], { back: -0.37 })
+      face([[a, y, 0], [b, t, 0], [b, t, 0.17], [a, y, 0.17]], stone)
+    }
   }
 }
 
@@ -90,7 +129,8 @@ export function draw(m, { ring }) {
     [44.57, w, [48.25, 52.2, 56.1]]]
   for (const [l, r, centers] of wings) {
     breast(f, l, r, centers)
-    f.box(l, court - 0.04, -13.1, r, shoulder, -0.36, stone)
+    f.box(l, court - 0.04, -13.1, l === 0 ? r - 0.24 : r, shoulder, -0.36, stone)
+    if (l === 0) courtReturn(f, r)
   }
   well(f, 15.39, 22.29)
   well(f, 37.67, 44.57)

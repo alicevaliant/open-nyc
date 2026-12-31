@@ -1,10 +1,12 @@
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { rectReveal, sashFrame } from '../../kit/sash.js'
+import { trimBands } from '../../kit/trim.js'
 import { lettering } from '../../lettering.js'
 
 // 219 East 49th. Metres east along the street; positive z toward the curb.
-const cobalt = 0x29324b, mortar = 0x46506a, nickel = 0xc6c4b9
+const cobalt = 0x37425a, mortar = 0x505c71, nickel = 0xc6c4b9
 const ivory = 0xeee6d8, iron = 0x25222a, terra = 0x995045
 const left = 0.525, right = 5.105
 
@@ -47,17 +49,13 @@ function bond(f, l, b, r, t) {
   }
   for (let i = Math.ceil(b / 0.066); i * 0.066 < t; i++) {
     const y = i * 0.066
-    panel(f, l, y, r, y + 0.009, 0.006, 0x404764)
+    panel(f, l, y, r, y + 0.009, 0.006, 0x444e62)
   }
 }
 
 // Reveal returns meet the inner panel instead of painting glass over brick.
 function recess(f, l, b, r, h, z, color, outer = 0) {
-  const p = [[l,b], [r,b], [r,h], [l,h]]
-  p.forEach((a, i) => {
-    const q = p[(i + 1) % 4]
-    f.face([[...a,outer], [...q,outer], [...q,z], [...a,z]], color, 0, [0.89,0.7,0.61,0.78][i])
-  })
+  rectReveal(f, l, b, r, h, { from: outer, to: z, color, light: [0.89,0.7,0.61,0.78] })
 }
 
 function blocks(f, l, b, r, h, z, cols, rows, tint, joints) {
@@ -76,28 +74,68 @@ function ribbon(f, b, transom, h, high) {
   const { box } = f
   recess(f, left, b, right, h, -0.07, mortar)
   const l = high ? 1.49 : 1.44, r = 4.16
-  const tint = high ? 0xbcb4a0 : 0x918d84
-  for (const [a, c] of [[left,l], [r,right]]) blocks(f, a, b, c, h, -0.07, 8, 13, tint, 0xd8c7b5)
-  blocks(f, l, transom, r, h, -0.07, 22, 4, tint, 0xd8c7b5)
+  const tint = high ? 0xbcb4a0 : 0x968e80, joints = high ? 0xd8c7b5 : 0xbab09e
+  for (const [a, c] of [[left,l], [r,right]]) blocks(f, a, b, c, h, -0.07, 7, 11, tint, joints)
+  blocks(f, l, transom, r, h, -0.07, 20, 3, tint, joints)
   recess(f, l, b, r, transom, -0.17, terra, -0.07)
   for (let i = 0; i < 5; i++) {
     const x = l + i * (r - l) / 5, end = x + (r - l) / 5
-    panel(f, x, b, end, transom, -0.17, high ? 0xbeafa2 : 0x605e63, 9.375)
+    // Broad folds read through the glass at opposite ends of the two bands.
+    if (i === (high ? 0 : 4)) {
+      const width = (end - x) / 5
+      for (let j = 0; j < 5; j++) {
+        const a = x + j * width
+        panel(f, a, b, a + width, transom, -0.17, high ? 0xeee1c6 : 0x938c83, 9.375, j % 2 ? 0.8 : 1)
+      }
+    } else panel(f, x, b, end, transom, -0.17, high ? 0xd1c6b4 : 0x4d4c51, 9.375)
     box(x, b, -0.17, x + 0.036, transom, -0.05, terra)
     box(end - 0.014, b, -0.17, end, transom, -0.05, 0xc77f66)
   }
   for (const y of [b, transom - 0.045]) box(l, y, -0.17, r, y + 0.045, -0.05, terra)
+  sashFrame(f, l, b, r, h, {
+    stiles: [0.047, -0.07, -0.022, nickel],
+    rails: [0.048, -0.07, -0.022, nickel], at: [transom], inset: 0.047,
+  })
   box(left, b - 0.04, -0.09, right, b, 0.047, nickel)
   if (high) {
-    box(left - 0.043, h - 0.022, -0.08, right + 0.043, h + 0.079, 0.33, 0x404955)
+    trimBands(f, left, right, [
+      [h - 0.066, h - 0.012, 0, -0.07, 0.17, 0x242d36],
+      [h - 0.012, h + 0.056, 0.043, -0.08, 0.33, 0x404955],
+      [h + 0.056, h + 0.094, 0.043, -0.08, 0.348, 0x90999a],
+    ])
     box(left, b - 0.497, -0.016, right, b - 0.446, 0.104, 0x475058)
   }
 }
 
-function loggia(f, b, h) {
+// A broad red-brown frame below two courses of larger blocks is visible
+// through the branches at the lower balcony. The upper rail hides that zone.
+function balconyBack(f, b, h, glazed) {
+  const z = -1.27, block = (l, y, r, t, cols, rows) =>
+    blocks(f, l, y, r, t, z, cols, rows, 0x504b4a, 0x373337)
+  if (!glazed) return block(left, b, right, h, 15, 6)
+
+  const l = 1.44, r = 4.19, head = h - (h - b) / 3
+  block(left, b, l, h, 3, 6)
+  block(r, b, right, h, 3, 6)
+  block(l, head, r, h, 9, 2)
+  const frame = 0x936354, front = z + 0.095
+  panel(f, l, b, r, head, z, 0x171b26, 9.375)
+  sashFrame(f, l, b, r, head, {
+    stiles: [0.073, z, front, frame],
+    rails: [0.068, z, front, frame], at: [b, head - 0.068], inset: 0.073,
+  })
+  for (let i = 1; i < 4; i++) {
+    const x = l + i * (r - l) / 4
+    f.box(x - 0.036, b + 0.068, z, x + 0.036, head - 0.068, front, frame)
+  }
+}
+
+function loggia(f, b, h, glazed) {
   const { box } = f
-  recess(f, left, b, right, h, -1.27, ivory)
-  blocks(f, left, b, right, h, -1.27, 18, 8, 0x464148, 0x2d2931)
+  // The charcoal return is quite distinct from the pale inner soffit.
+  recess(f, left, b, right, h, -0.24, 0x324050)
+  recess(f, left, b, right, h, -1.27, ivory, -0.24)
+  balconyBack(f, b, h, glazed)
   box(2.69, h - 0.115, -0.94, 2.96, h, -0.55, iron)
   box(2.73, h - 0.126, -0.89, 2.92, h - 0.114, -0.6, nickel)
   box(left, h, -0.02, right, h + 0.05, 0.117, 0x5c6f78)
@@ -106,7 +144,7 @@ function loggia(f, b, h) {
     box(x - 0.098, b - 0.112, -0.04, x + 0.098, b, 0.059, nickel)
     box(x - 0.022, b, -0.061, x + 0.022, b + 0.3, -0.009, nickel)
   }
-  box(left, b + 0.271, -0.074, right, b + 0.315, 0.003, nickel)
+  box(left, b + 0.265, -0.074, right, b + 0.322, 0.003, 0xe0ded3)
 }
 
 function planter(f) {
@@ -143,7 +181,7 @@ function entry(f) {
     box(l, -1.4, -0.45, r, 0.16, -0.17, iron)
     box(l, 0.16, -0.45, r, 2.6, -0.17, ivory)
   }
-  blocks(f, 0.91, 0.12, 4.08, 2.6, -0.235, 27, 21, 0x464443, 0x8e8276)
+  blocks(f, 0.91, 0.12, 4.08, 2.6, -0.235, 27, 21, 0x464443, 0x6e675e)
   box(4.4, 2.085, -0.45, 5.04, 2.6, -0.17, ivory)
   box(4.4, 0, -0.49, 5.04, 2.085, -0.39, 0x99152a)
   box(4.4, -1.4, -0.49, 5.04, 0, -0.17, iron)
@@ -171,8 +209,8 @@ export function draw(batch, spec) {
   for (const [b, t] of [[2.655,4.02], [5.9,7.36], [8.9,10.27], [12.18,13.49], [14.99,spec.fit.parapet - 0.05]]) {
     bond(f, left, b, right, t)
   }
-  loggia(f, 4.02, 5.9)
+  loggia(f, 4.02, 5.9, true)
   ribbon(f, 7.36, 8.43, 8.9, false)
-  loggia(f, 10.27, 12.18)
+  loggia(f, 10.27, 12.18, false)
   ribbon(f, 13.49, 14.57, 14.99, true)
 }

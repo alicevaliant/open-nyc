@@ -61,7 +61,7 @@
         750
       ],
       "sha256": "ba9dc54f43f0e7d4517242aeebd2b37535695eda8e47db85d2781cb5d4e467ed",
-      "observed": "Upper tower only. Three successively narrower projections in warm buff masonry. Sunlit side: two central lights over four on the last two lower shoulders, a narrower two-by-two set below the crown, sienna surrounds and a horizontal division. Vertical ochre ribs connect rows. Pale caps, notched parapets and ribs projecting above them. Darker return with paired windows and a high dark grille; almost black stepped core. Tree canopy hides much of the lower left, and no street entrance or podium is shown."
+      "observed": "Upper tower only. Three successively narrower projections in warm buff masonry. Sunlit side: two central lights over four on the last two lower shoulders, a narrower two-by-two set below the crown, sienna surrounds and a horizontal division. Vertical ochre ribs connect rows. Pale caps, notched parapets and ribs projecting above them. Darker return with paired windows and a high dark grille; almost black stepped core. In the shade, the near pair of grilles sits one row above two sashes, with a projecting rib between them. Farther left are two rows of two narrow dark openings, around x=91 and 106 in the 500 px view. Three pale-edged lights show together under two horizontal courses at the extreme right (x=427–454, y=615–642). Tree canopy hides much of the lower left, and no street entrance or podium is shown."
     }
   ],
   "fit": {
@@ -393,6 +393,6 @@
   },
   "caveats": [
     "Upper-tower study based on a June 2008 photograph, not current conditions. The street entrance is unseen. Lower openings use the ordinary procedural material; the upper south and east faces are plain, with only part of the north return detailed.",
-    "Coping, relief depth, shaded return, setbacks and dark summit profile are estimates. Individual aerials and equipment not resolved. Ground plane flattens a sloping street."
+    "Coping, relief depth, shaded return, setbacks and dark summit profile are estimates. Individual aerials and equipment not resolved. Ground plane flattens a sloping street. The upper return pairs and right-hand glazing strip are projected estimates from a single oblique view. The model’s nearer shoulder masks part of the lower pair and the left end of the strip; the hidden extent of the glass and the spacing of its divisions are inferred."
   ]
 }

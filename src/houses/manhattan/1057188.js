@@ -1,8 +1,12 @@
 import earcut from 'earcut'
 import { TILE } from '../../geo.js'
 import { wallPlan } from '../../facades.js'
-import { rowFrame } from '../../row-frame.js'
+import { brickFace, rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { bars } from '../../kit/bars.js'
+import { rectReveal, sashFrame } from '../../kit/sash.js'
+import { trimBands } from '../../kit/trim.js'
+import { dividedLight } from '../../kit/windows.js'
 
 const grade = -0.68
 const clay = 0xb39365, light = 0xd1b68a, cap = 0xf4e3c3, roof = 0x887b6e
@@ -16,20 +20,26 @@ function cross(l, d, r, D, a, b, c, e, inner) {
     [R,B], [b,B], [b,D], [a,D], [a,B], [L,B], [L,e], [l,e], [l,c], [L,c]]
 }
 
-function stack(f, x, rows, bottom, top, vent = false) {
-  // Narrow ribs run past the sill and into the next spandrel.
-  panel(f,x-0.48,bottom,x+0.48,top,0.024,inset)
-  for (const u of [-0.39,-0.13,0.13,0.39]) {
-    f.box(x+u-0.075,bottom,0.018,x+u+0.075,top,0.068,rib)
-  }
+function stack(f, x, rows, bottom, top, half = 0.5, vent = false) {
+  // The fluted spandrel runs behind both the inset glass and its red surround.
+  const l = x-half, r = x+half
+  panel(f,l,bottom,r,top,0.024,inset)
+  bars(f,{ x:l, first:0.5, count:4, span:2*half },[[half*0.16,bottom,top,0.018,0.106,rib]])
   rows.forEach((y,i) => {
     const grille = vent && i === rows.length-1
-    f.box(x-0.47,y-0.91,0.045,x+0.47,y+0.91,0.098,frame)
-    panel(f,x-0.411,y-0.84,x+0.411,y+0.84,0.122,grille ? iron : 0x536179,grille ? 0 : 9.375)
-    f.box(x-0.445,y-0.915,0.09,x+0.445,y-0.848,0.185,sash)
+    const a = l+0.08, b = r-0.08
+    rectReveal(f,l,y-0.92,r,y+0.92,{ from:0.02, to:0.215, color:frame })
+    sashFrame(f,l,y-0.92,r,y+0.92,{
+      stiles:[0.08,0.215,frame], rails:[0.08,0.215,frame], at:[y-0.92,y+0.84], inset:0.08,
+    })
+    rectReveal(f,a,y-0.84,b,y+0.84,{ from:0.215, to:0.122, color:sash, light:[1,0.8,0.6,0.8] })
     if (grille) {
-      for (let k=-6;k<=6;k++) panel(f,x-0.405,y+k*0.12,x+0.405,y+k*0.12+0.04,0.139,0x605848)
-    } else panel(f,x-0.408,y-0.056,x+0.408,y+0.036,0.142,sash)
+      panel(f,a,y-0.84,b,y+0.84,0.122,iron)
+      for (let k=-5;k<=5;k++) panel(f,a,y+k*0.15,b,y+k*0.15+0.05,0.143,0x665f55)
+    } else {
+      panel(f,a,y-0.84,b,y+0.84,0.122,0x687a90,9.375)
+      panel(f,a,y-0.056,b,y+0.036,0.162,sash)
+    }
   })
 }
 
@@ -65,18 +75,44 @@ function riverside(wall, west) {
 }
 
 function northReturn(wall) {
+  // The deep fins belong to the two near pairs, not the plane behind them.
   for (const [d,axes,rows,lo,hi] of [
-    [20,[8.55,10.86],[63.32,66.6,69.9,73.25],61.15,76.25],
-    [21.6,[14.55,16.04,18.9],[66.6,69.9,73.25],64.1,76.25],
-    [19.4,[9.9,11.43],[78.1,81.55,85.25],77.1,87.5],
+    [20,[8.35,10.65],[63.32,66.6,69.9,73.25],61.15,77],
+    [19.4,[9.92,11.48],[79.2,82.9],77.1,87.5],
   ]) {
     const f = wall([0,d],[-1,d])
-    for (const x of axes) stack(f,-x,rows,lo,hi,d===19.4)
-    for (const x of [axes[0]-0.73,axes.at(-1)+0.73]) {
-      f.box(-x-0.08,lo,0,-x+0.08,hi,0.13,rib)
-      f.box(-x-0.1,hi,0,-x+0.1,hi+0.5,0.18,cap)
+    for (const x of axes) {
+      stack(f,-x,rows,lo,hi-0.2,0.59,d===19.4)
+      bars(f,{ x:-x-0.37, count:3, pitch:0.37 },[[0.075,hi-1.12,hi-0.12,0.1,0.15,iron]])
+    }
+    for (const x of [axes[0]-0.7,(axes[0]+axes[1])/2,axes[1]+0.7]) {
+      f.box(-x-0.1,lo,0,-x+0.1,hi-0.34,0.31,light)
+      f.box(-x-0.12,hi-0.34,0,-x+0.12,hi+0.08,0.36,cap)
     }
   }
+  const rear = wall([0,21.6],[-1,21.6])
+  for (const x of [15.8,17.3]) stack(rear,-x,[66.6,69.9,73.25],64.1,76.7,0.59)
+  stack(rear,-13.3,[66.6,69.9],64.1,72,0.55)
+  rear.box(-20,76.56,0,-12.2,77,0.12,cap)
+  const upper = wall([0,19.4],[-1,19.4])
+  for (const x of [16.15,17.9]) stack(upper,-x,[82.4,86.75],81.1,90.45)
+  crest(upper,-16.1,7.8,91)
+}
+
+// The short divided ribbon beyond the right edge of the lowest photographed arm.
+function shoulder(wall) {
+  const wing = wall([5.25,0],[5.25,-1])
+  dividedLight(wing,-7.6,56.89,-5.4,58.13,0.053,0x63778b,{
+    trim:light, bars:[{columns:3,z:0.089,half:0.045}],
+  })
+  trimBands(wing,-7.6,-5.4,[
+    [56.76,56.89,0.07,0,0.14,light], [58.13,58.71,0.05,0,0.1,light],
+  ])
+  trimBands(wing,-9,-5.2,[
+    [59.94,60.08,0,0,0.17,rib], [60.34,60.48,0,0,0.17,rib], [60.76,61,0,0,0.24,cap],
+  ])
+  const arm = wall([1.85,0],[1.85,-1])
+  for (const [l,r] of [[-19.65,-17.8],[-11,-9]]) arm.box(l,60.75,0,r,61,0.14,cap)
 }
 
 export function draw(batch, { ring, fit }) {
@@ -97,7 +133,7 @@ export function draw(batch, { ring, fit }) {
     poly.forEach((p,i) => {
       const q = poly[(i+1)%poly.length], f = wall(p,q)
       if (!generic) {
-        panel(f,0,lo,f.length,hi,0,color)
+        panel(f,0,lo,f.length,hi,0,color,color === iron ? 0 : brickFace)
         return
       }
       // Below the crop retain procedural masonry bays, not a claimed opening survey.
@@ -130,4 +166,5 @@ export function draw(batch, { ring, fit }) {
 
   riverside(wall,fit.west)
   northReturn(wall)
+  shoulder(wall)
 }

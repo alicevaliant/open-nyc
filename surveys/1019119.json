@@ -129,7 +129,7 @@
       ]
     ],
     "tower": "Outer strip x −6.6 to −5.5 at d 21–26: median 29.62 m (16). Thirteen central high returns above 37 m reach 49.45 m. Kept separate from the pitched nave fit.",
-    "photo": "Rough oblique projection from shell, gable and tower controls, not a camera calibration. Initial left door association with the aisle missed by 59 px; moved it onto low projection. Portal apex and gallery rail predict (380,437) and (379,407) vs readings (375,440) and (375,410); low door arch (206,598) vs (200,593).",
+    "photo": "Rough oblique projection from shell, gable and tower controls, not a camera calibration. Initial left door association with the aisle missed by 59 px; moved it onto low projection. Portal apex and gallery rail predict (380,437) and (379,407) vs readings (375,440) and (375,410); low door arch (206,598) vs (200,593). The low red door projects 23 px wide at y=626, close to about 22 px at y=629 in the image but displaced about 9 px right. The diamond centre projects to (378,349) vs (375,350).",
     "projection": "Divide [18.4167x−2.4876d+0.3448h+234.5174, 2.9554x+10.1606d−17.3655h+663.9798] by 1+0.0062x+0.0159d+0.0007h. Rounded coefficients, preview pixels from top left."
   },
   "identity": "Church of Our Saviour on the east side of Park at East 38th. The photographed corner, entrance facing Park, tower back and left and stepped nave agree with the matched NYC footprint and laser section. Only the 39 m ground part is replaced; 524889980 (embedded render_height 5 part raised to 38.3 m by the tile height rule) stays generated.",
@@ -144,11 +144,11 @@
         500,
         693
       ],
-      "observed": "Oblique from the northwest across Park. Pale concentric arch, red doors glimpsed below the trees, gallery with five light figures and paired shafts, two narrow projecting gables around a cross-topped pediment. Small arched entry at left. Behind it: red tiled hips, three narrow louvred belfry arches, red pyramid with green lantern and needle. Traffic and trees hide much of the portal and right aisle."
+      "observed": "Oblique from the northwest across Park. Pale concentric arch, red doors glimpsed below the trees, gallery with five light figures and paired shafts, two narrow projecting gables around a cross-topped pediment. Three round heads turn along the left gable. The gallery figures stand beneath dark round heads; a diamond surrounds the small cross higher up. At left, a rectangular red door sits below a stone lunette with narrow shafts and projecting blocks at the spring line. Behind it: red tiled hips, three narrow louvred belfry arches, red pyramid with green lantern and needle. Traffic and trees hide much of the portal and right aisle."
     }
   ],
   "caveats": [
-    "Partial Park Avenue study. Door count, infill behind foliage, side openings, depths and unphotographed returns inferred. Figures abstracted as reliefs. Rear roofs simplified.",
+    "Partial Park Avenue study. Door count, infill behind foliage, side openings, depths and unphotographed returns inferred. Figure silhouettes are simplified reliefs. The right gable repeats the visible left return. The number and radius of jamb shafts and the door widths are estimates; the lunette carving is omitted. Rear roofs simplified.",
     "City record year 1956 differs from 1959 in the Commons caption. Neither city nor map height is the nave ridge. No tower reconstruction: the retained part occupies the belfry site, obscuring the nave shoulder and missing the spire."
   ]
 }

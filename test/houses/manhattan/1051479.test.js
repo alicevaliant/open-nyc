@@ -27,6 +27,21 @@ test('East 98th: fitted portal and adjacent sash on the exact school ring', () =
   assert.equal(front(12.4, 2).kind, 9.375)
 })
 
+test('East 98th: landing, recessed leaves and arched transom behind the paneled jamb', () => {
+  near(front(16.68, 0.3).z, 0.92)
+  near(front(15.79, 2).z, -0.468)
+  near(front(15.5, 3.57).z, -0.51)
+  near(probe([15.45, 2, -0.16], [1, 0, 0]).x, 16.12)
+  near(probe([15.45, 1, -0.2], [0, -1, 0]).y, 0.41)
+})
+
+test('East 98th: near sash has two muntins, quarter rails and a proud meeting rail', () => {
+  near(front(12.4, 2).z, -0.13)
+  for (const x of [12.35 - 1.27 / 6, 12.35 + 1.27 / 6]) near(front(x, 2).z, -0.107)
+  for (const y of [1.718, 2.946]) near(front(12.4, y).z, -0.10)
+  near(front(12.4, 2.304).z, 0.05)
+})
+
 test('East 98th: stepped upper roofs, narrow high stack and low rear wing', () => {
   near(top(15, 1).y, 32.5)
   near(top(15, 7).y, 34.6)

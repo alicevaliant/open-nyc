@@ -20,6 +20,7 @@ test('314 East 53rd: shallow rear roof and two round dormers, not an extra flat 
   for (const d of [0.72, 4.25, 7.93]) near(top(2.67, d).height, 11.3 - 0.0325 * d)
   for (const x of [1.26, 3.77]) {
     near(top(x, -0.485).height, 11.06)
+    assert.equal(top(x, -0.485).kind, 5)
     near(front(x + 0.065, 10.64).depth, -0.413)
     assert.equal(front(x + 0.065, 10.64).kind, 9.375)
   }
@@ -39,6 +40,26 @@ test('two upper sashes shift toward the centre above the lower pair; doorway on 
   near(top(4.2, -0.63).height, 1.71)
   near(top(4.2, -1.35).height, 1.14)
   assert.equal(top(4.2, -2.68), undefined)
+})
+
+test('four-over-four wall sashes, divided lower dormer lights and a stepped white hood', () => {
+  for (const [x, b, t] of [[1.085, 6.43, 8], [3.535, 6.43, 8], [0.64, 2.86, 4.99], [2.78, 2.86, 4.99]]) {
+    const at = fraction => front(x, b + (t - b) * fraction)
+    for (const pane of [1, 3, 5, 7]) assert.equal(at(pane / 8).kind, 9.375)
+    for (const bar of [0.25, 0.75]) near(at(bar).depth, 0.136)
+    near(at(0.5).depth, 0.092)
+  }
+  for (const x of [1.26, 3.77]) {
+    near(front(x + 0.11, 9.897).depth, -0.466)
+    near(front(x + 0.11, 9.97).depth, -0.413)
+    near(front(x, 10.95).depth, -0.55)
+    near(front(x, 11.04).depth, -0.568)
+  }
+  near(front(4.54, 3.34).depth, 0.168)
+  near(front(4.54, 3.52).depth, 0.113)
+  near(front(4.9, 5.13).depth, -0.227)
+  near(front(4.9, 5.39).depth, -0.469)
+  near(front(4.2, 5.64).depth, -0.572)
 })
 
 test('finite nondegenerate packed mesh within the individual study budget', () => {

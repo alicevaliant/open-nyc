@@ -1,9 +1,12 @@
+import { panel as facePanel } from '../../kit/panel.js'
+import { roundel } from '../../kit/roundels.js'
+import { sashFrame } from '../../kit/sash.js'
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
 
 const grade = -0.68
-const stone = 0x76625b, slate = 0x544e4b, iron = 0x353337, timber = 0x724630
-const ashlar = 0xc8aa96, edge = 0xe2c8ac, shade = 0x917562, reveal = 0x514139
+const stone = 0x76625b, slate = 0x544e4b, iron = 0x353337, timber = 0x613823
+const ashlar = 0xd2bcaa, edge = 0xead6bd, shade = 0x977969, reveal = 0x514139
 
 // Two slopes fitted behind the separate 18 m block. The roof axis is
 // slightly off the normal to James Street, as are the two long walls.
@@ -47,27 +50,55 @@ function column({ box, face }, x) {
   box(x - 0.96, 11.19, -0.83, x + 0.96, 11.49, 1.05, edge)
 }
 
-function doorway({ box }, x, z) {
-  const panel = (l, y, r, h, d, color, kind) => box(x + l, y, z - 0.01, x + r, h, z + d, color, kind)
+function doorway(f, x, z) {
+  const panel = (l, y, r, h, d, color, kind) => f.box(x + l, y, z - 0.01, x + r, h, z + d, color, kind)
   panel(-1.23, 0.97, 1.23, 5.1, 0.035, reveal)
   for (const side of [-1, 1]) {
-    const c = 0.48 * side, jamb = 1.14 * side
-    panel(jamb - 0.16, 0.97, jamb + 0.16, 4.49, 0.19, ashlar)
-    panel(c - 0.46, 0.97, c + 0.46, 3.84, 0.082, timber)
+    const c = 0.38 * side, jamb = 1.015 * side
+    panel(jamb - 0.235, 0.97, jamb + 0.235, 4.11, 0.21, ashlar)
+    panel(jamb - 0.26, 4.11, jamb + 0.26, 4.2, 0.245, shade)
+    panel(jamb - 0.26, 4.2, jamb + 0.26, 4.39, 0.265, edge)
+    panel(c - 0.36, 0.97, c + 0.36, 3.74, 0.082, timber)
     for (const y of [1.14, 2.32, 3.28]) {
-      const h = y === 1.14 ? 0.96 : y === 2.32 ? 0.76 : 0.38
-      panel(c - 0.33, y, c + 0.33, y + h, 0.1, reveal)
-      panel(c - 0.27, y + 0.06, c + 0.27, y + h - 0.06, 0.12, 0x895438)
+      const h = y === 1.14 ? 0.96 : y === 2.32 ? 0.76 : 0.3
+      panel(c - 0.26, y, c + 0.26, y + h, 0.1, reveal)
+      panel(c - 0.21, y + 0.05, c + 0.21, y + h - 0.05, 0.12, 0x784129)
     }
-    panel(c - 0.44, 3.88, c + 0.44, 4.37, 0.076, 0x48525c, 9.375)
-    panel(c + 0.05, 4.4, c + 0.095, 4.58, 0.21, shade)
+    panel(c - 0.35, 3.8, c + 0.35, 4.31, 0.076, 0x414852, 9.375)
   }
-  panel(-1.28, 4.44, 1.28, 4.97, 0.184, ashlar)
-  panel(-1.44, 5, 1.44, 5.24, 0.37, edge)
+  panel(-0.78, 3.74, 0.78, 3.8, 0.135, shade)
+  panel(-0.045, 3.8, 0.045, 4.39, 0.135, ashlar)
+  panel(-1.28, 4.34, 1.28, 4.42, 0.295, shade)
+  panel(-1.26, 4.42, 1.26, 4.98, 0.184, ashlar)
+  panel(-1.33, 4.98, 1.33, 5.08, 0.295, shade)
+  panel(-1.44, 5.08, 1.44, 5.34, 0.37, edge)
   for (let i = -2; i <= 2; i++) {
-    const u = i * 0.49
-    panel(u - 0.095, 4.63, u + 0.095, 4.82, 0.22, shade)
+    roundel(f, { x: x + i * 0.52, y: 4.68, segments: 10 }, ({ band, disc }) => {
+      band(0.127, z + 0.184, 0.084, z + 0.263, shade)
+      disc(0.084, z + 0.263, edge)
+    })
   }
+}
+
+function upperLight(f, x) {
+  const { box } = f
+  box(x - 0.89, 7.11, -0.16, x + 0.89, 10.08, -0.1, reveal)
+  box(x - 0.76, 7.16, -0.1, x + 0.76, 9.99, -0.074, 0x828681, 9.375)
+  sashFrame(f, x - 0.77, 7.16, x + 0.77, 9.99, {
+    stiles: [0.09, -0.1, -0.005, edge],
+    rails: [0.06, -0.08, -0.02, edge], at: [7.8, 8.53, 9.26, 9.93], inset: 0.09,
+  })
+  box(x - 0.04, 7.16, -0.08, x + 0.04, 9.93, -0.01, edge)
+  // A thick stone lip around the light, above the framed tablet.
+  for (const l of [x - 0.99, x + 0.84]) box(l, 7.17, -0.15, l + 0.15, 10.08, 0.08, ashlar)
+  box(x - 1.04, 10, -0.16, x + 1.04, 10.08, 0.1, edge)
+  box(x - 1.05, 5.78, -0.16, x + 1.05, 7.11, -0.01, edge)
+  facePanel(f, x - 0.75, 6.02, x + 0.75, 6.82, 0.015, shade)
+  box(x - 0.69, 6.08, -0.01, x + 0.69, 6.74, 0.04, ashlar)
+  for (const l of [x - 0.94, x + 0.75]) box(l, 6.02, -0.01, l + 0.19, 6.82, 0.13, edge)
+  box(x - 0.96, 5.81, -0.01, x + 0.96, 6.02, 0.15, ashlar)
+  box(x - 0.94, 6.82, -0.01, x + 0.94, 7.01, 0.13, ashlar)
+  box(x - 1.08, 7.01, -0.14, x + 1.08, 7.17, 0.18, edge)
 }
 
 function pediment({ box, face, length: w }) {
@@ -126,14 +157,7 @@ export function draw(batch, spec) {
       box(u - 0.07, 10.96, -0.15, u + 1.47, 11.15, 0.4, shade)
       box(u - 0.12, 11.15, -0.15, u + 1.52, 11.48, 0.48, edge)
     }
-    box(x - 0.92, 7.11, -0.16, x + 0.92, 10.08, -0.1, reveal)
-    box(x - 0.78, 7.16, -0.1, x + 0.78, 9.99, -0.074, 0x797d77, 9.375)
-    box(x - 0.04, 7.16, -0.08, x + 0.04, 10, -0.03, edge)
-    for (const y of [7.8, 8.53, 9.26]) box(x - 0.79, y, -0.08, x + 0.79, y + 0.05, -0.028, edge)
-    box(x - 1.05, 5.78, -0.16, x + 1.05, 7.11, -0.01, edge)
-    box(x - 0.83, 5.93, -0.01, x + 0.83, 6.93, 0.02, shade)
-    box(x - 0.75, 6.02, 0.02, x + 0.75, 6.82, 0.04, ashlar)
-    box(x - 1.08, 7.01, -0.14, x + 1.08, 7.17, 0.15, edge)
+    upperLight(f, x)
   }
   pediment(f)
 }

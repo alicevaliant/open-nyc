@@ -1,5 +1,7 @@
 import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
+import { archHead } from '../../kit/arches.js'
+import { turned } from '../../kit/profiles.js'
 import { TILE } from '../../geo.js'
 
 // Looking across Park Avenue. Local x goes south; positive z faces the street.
@@ -52,6 +54,55 @@ function nave({ box, face }, { ridge, slope, axis }) {
   }
 }
 
+// Five pale figures read against dark niches. Keep the robe and head a
+// shallow relief; the photograph cannot resolve faces or attributes.
+function gallery(f, x) {
+  const { box } = f
+  for (let i = -2; i <= 2; i++) {
+    const m = x + i * 1.43
+    arch(f, m, 14.74, 16.49, .53, .06, 0x574e47, 0, [[.12, .21, ash], [0, .03, shade]])
+    box(m - .29, 14.74, .04, m + .29, 14.91, .24, limestone)
+    const robe = [[14.9, .23], [15.48, .2], [16.2, .28], [16.34, .09],
+      [16.44, .16], [16.58, .15], [16.67, .07]]
+    for (const side of [-1, 1]) {
+      for (let j = 1; j < robe.length; j++) {
+        const [a, w] = robe[j - 1], [b, v] = robe[j]
+        f.face([[m, a, .13], [m + side*w, a, .06], [m + side*v, b, .06], [m, b, .13]],
+          side < 0 ? light : limestone)
+      }
+      f.face([[m, 16.67, .13], [m + side*.07, 16.67, .06], [m, 16.7, .06]], limestone)
+    }
+    for (const t of [m - .6, m + .6]) {
+      turned(f, t, .19, { segments: 6, color: light, profile: [
+        [14.74, .1], [14.91, .085], [16.26, .085], [16.41, .113],
+      ] })
+      box(t - .11, 16.4, .05, t + .11, 16.55, .31, limestone)
+    }
+  }
+}
+
+// The low entrance has a rectangle of red below a stone lunette, not a
+// round-topped red door. The short impost returns over the paired jambs.
+function sideEntry(f) {
+  const { box } = f, x = -1.5
+  arch(f, x, 0, 2.54, .68, -.98, shade, 0, [
+    [.14, -.83, ash], [.13, -.75, limestone], [.09, -.89, shade],
+    [.14, -.72, ash], [.12, -.66, light], [0, -1.06, shade],
+  ])
+  box(x - .67, 0, -1.06, x + .67, 2.23, -.95, 0x681f21)
+  box(x - .04, 0, -.95, x + .04, 2.23, -.87, bronze)
+  box(x - .77, 2.23, -.99, x + .77, 2.38, -.79, limestone)
+  for (const s of [-1, 1]) {
+    for (const r of [.85, 1.16]) {
+      turned(f, x + s * r, -.74, { segments: 8, color: light,
+        profile: [[0, .105], [2.28, .105]] })
+    }
+    const t = x + s
+    box(t - .38, 2.26, -1.04, t + .38, 2.47, -.58, ash)
+    box(t - .44, 2.47, -1.04, t + .44, 2.59, -.53, light)
+  }
+}
+
 function entrance(f) {
   const { box, face } = f
   const x = 8.8
@@ -67,29 +118,42 @@ function entrance(f) {
       face([[l+s*.55,18.15,.24],[l,18.76,.24],[l,18.76,-4.4],[l+s*.55,18.15,-4.4]],slate,5)
     face([[l-.55,18.15,.24],[l+.55,18.15,.24],[l,18.76,.24]],light)
     box(l-.61,14.56,-4.47,l+.61,14.73,.31,light)
-    for (let j=0;j<3;j++) {
-      const z = -.64 - j * .83, sideX = l + side * .57
-      face([[sideX,15.51,z],[sideX,15.51,z-.47],[sideX,16.97,z-.47],[sideX,16.97,z]],shade)
+    // The short return of the left gable shows three round heads. The
+    // opposite return is screened by leaves; reflect the same profile.
+    const wall = { face: (points, color) =>
+      face(points.map(([u, h, d]) => [l + side * (.55 + d), h, -u]), color) }
+    for (let j = 0; j < 3; j++) {
+      const u = .875 + j * .83, spring = 16.74
+      wall.face([[u-.235,15.51,.03],[u+.235,15.51,.03],
+        [u+.235,spring,.03],[u-.235,spring,.03]], shade)
+      archHead(wall, { x: u, spring, radius: .235, segments: 6 }, ({ fan, band }) => {
+        fan(.03, shade)
+        band(0, .03, .1, .12, ash)
+        band(.1, .12, .1, 0, shade)
+      })
     }
   }
   cross(f,x,19.28,.02,1.52,ash)
-  cross(f,x,17.88,.09,.72,shade)
+  // Lozenge around the small cross, within the raking cornice.
+  face([[x-.46,18.24,.054],[x,18.73,.054],[x+.46,18.24,.054],[x,17.75,.054]], shade)
+  cross(f,x,17.93,.08,.62,limestone)
   for (const [y,c] of [[14.39,shade],[14.57,light],[17.22,shade],[17.39,light]])
     box(4.48,y,-.1,13.12,y+.17,.28,c)
   for (let i=-9;i<=9;i++) box(x+i*.42-.11,14.2,.02,x+i*.42+.11,14.4,.22,ash)
-  // The five pale niches between the paired shafts are simplified in relief.
-  for (let i=-2;i<=2;i++) {
-    const m=x+i*1.43
-    arch(f,m,14.78,16.49,.53,.08,shade,0,[[.11,.19,ash]])
-    arch(f,m,14.79,16.46,.27,.13,light)
-    for (const t of [m-.6,m+.6]) {
-      box(t-.07,14.74,.08,t+.07,16.59,.23,light)
-      box(t-.1,16.36,.13,t+.1,16.53,.27,ash)
-    }
-  }
+  gallery(f, x)
   // The tree canopy masks most of the entry. Keep the doors plain.
   arch(f,x,0,8.79,2.72,.054,0xb9a996,0,[[.19,.21,ash],[.16,.27,light],[.16,.13,shade],
-    [.2,.29,limestone],[.14,.36,light],[.18,.21,shade],[.18,.36,ash],[.18,.4,light]])
+    [.2,.29,limestone],[.14,.36,light],[.18,.21,shade],[.18,.36,ash],[.18,.4,light],[0,.02,ash]])
+  for (const s of [-1, 1]) {
+    // The nearest jamb reveals separate shafts below the archivolts.
+    for (const [r, z] of [[2.96,.21],[3.44,.29],[3.95,.36]]) {
+      turned(f, x + s*r, z, { segments: 8, color: limestone,
+        profile: [[.44,.145],[8.55,.145]] })
+    }
+    const t = x + s * 3.42
+    box(t-.74,0,.02,t+.74,.46,.48,ash)
+    box(t-.74,8.52,.02,t+.74,8.79,.49,light)
+  }
   for (const t of [x-.88,x+.88]) {
     box(t-.83,0,.06,t+.83,3.45,.13,0x681f21)
     box(t-.04,0,.12,t+.04,3.45,.19,bronze)
@@ -129,9 +193,7 @@ export function draw(batch, { ring, fit }) {
     box(x,13.12,-4.22,r,13.32,-3.94,light)
     for (let i=0;i<3;i++) arch(f,x+.75+i,13.48,14.48,.28,-4.05,ash,0,[[.09,-3.98,light]])
   }
-  arch(f,-1.5,0,2.54,.96,-.95,0x752728,0,[[.15,-.81,ash],[.16,-.69,light]])
-  box(-2.49,2.45,-.94,-.51,2.59,-.72,limestone)
-  box(-1.54,0,-.94,-1.46,2.46,-.82,bronze)
+  sideEntry(f)
   box(-4.67,4.56,-1.12,.02,4.78,-.86,ash)
   // The corner wing projects to the north at the back of the low portal.
   // Leave the entire belfry to the embedded OFM part: city height lifts it.

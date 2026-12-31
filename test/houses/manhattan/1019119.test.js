@@ -33,3 +33,24 @@ test('Park Avenue: gallery, portal folds and annex are distinct depth planes', (
   assert.ok(front(8.8, 12.85).z > 0.35)
   near(front(-1.2, 2).z, -0.95)
 })
+
+test('Park Avenue: narrow side door below a lintel and recessed stone lunette', () => {
+  near(front(-1.8, 2.35).z, -0.79)
+  near(front(-1.8, 2.8).z, -0.98)
+  for (const s of [-1, 1]) {
+    for (const r of [0.85, 1.16]) near(front(-1.5 + s*r, 1.5).z, -0.635)
+    near(front(-1.5 + s, 2.52).z, -0.53)
+    for (const [r, z] of [[2.96, 0.355], [3.44, 0.435], [3.95, 0.505]])
+      near(front(8.8 + s*r, 5).z, z)
+  }
+})
+
+test('Park Avenue: five reliefs narrow at the neck between projecting shafts', () => {
+  for (let i = -2; i <= 2; i++) {
+    const x = 8.8 + i * 1.43
+    near(front(x, 14.83).z, 0.24)
+    near(front(x + 0.12, 16.34).z, 0.06)
+    assert.ok(front(x + 0.12, 16.46).z > 0.07)
+    for (const side of [-1, 1]) assert.ok(front(x + side*0.6, 16.1).z > 0.25)
+  }
+})

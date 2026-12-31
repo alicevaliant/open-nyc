@@ -69,7 +69,7 @@
         720
       ],
       "sha256": "fe9b09ec0a26f8148e9ea6fadd4da7f4e261d88b4ad385302f5f7dcc06e92c3e",
-      "observed": "Oblique view of the lower entrance to the right of pale projecting stair nosings. Drooping wine-red barrel awning with a pale six-pointed star, white edging, exposed bowed ribs and thin supports. Dark round-headed opening, framed plaque, salmon render, red brickwork, black rail and sill below divided glass. Returned spear fence with open gap, brick pier and globe lights.",
+      "observed": "Oblique view of the lower entrance to the right of pale projecting stair nosings. Drooping wine-red barrel awning with a pale six-pointed star, white edging, exposed bowed ribs and thin supports. Dark round-headed opening, framed plaque, salmon render, red brickwork, black rail and sill below divided glass. Returned spear fence with open gap, brick pier and globe lights. Thin pale edging follows the long run of fabric before it bends down to the wall. Pale stone riser faces above a salmon stair cheek. Two tapered pale pots flank the lower opening; a third, ribbed pot sits on the pier cap. All three hold rounded greenery.",
       "controlsPx": {
         "awningFrontLeftRightCrown": [
           [
@@ -136,10 +136,10 @@
       0.74,
       0.56
     ],
-    "projection": "Oblique pinhole fit at local eye (17.41,1.60,5.38), f≈991 px with scan-constrained awning span, spring, rise and drop. Front spring points and apex project to approximately (218,197), (383,161), (295,27); rear edges are less certain."
+    "projection": "Oblique pinhole fit at local eye (17.41,1.60,5.38), f≈991 px with scan-constrained awning span, spring, rise and drop. Front spring points and apex project to approximately (218,197), (383,161), (295,27); rear edges are less certain. At the far hem, placing the bend 0.68 m out and 2.44 m high projects to (532,231), near (531,228). The two lower pot rims project at their centres to (416,483) and (663,548), read through the fence near (416,480) and (668,554)."
   },
   "caveats": [
     "A 2008 entrance study, not a full facade. Most of the upper wall, central door, rear and north side are outside the frame; these are massing or simple inferred closures.",
-    "Flat street grade kept. The sunken lower threshold is truncated and the rails, plaque, stair count, gate and globe positions are approximate. No text reproduced. Awning and gate may have changed since the photograph."
+    "Flat street grade kept. The sunken lower threshold is truncated and the rails, plaque, stair count, gate and globe positions are approximate. The arch depth and cloth section between the ribs are inferred. The pier was set farther back to better align its cap, but the projected centre still falls about 60 pixels left of the photographed one. The planting is a 2008 reading only; pot depths and the cropped shrub top are estimates. No text reproduced. Awning and gate may have changed since the photograph."
   ]
 }

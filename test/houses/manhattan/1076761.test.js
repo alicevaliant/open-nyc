@@ -77,3 +77,19 @@ test('River façade: four window groups, two roof terraces and a cross gable', (
   near(above(5.78,2).y,26.77)
   near(above(10.325,2).y,26.855)
 })
+
+test('River corner: tall open guard on a projecting platform, low window baskets and split side lights', () => {
+  near(above(18.5,6.2).y,19.37)
+  near(above(18.5,6.72).y,20.57)
+  assert.equal(above(18.5,6.85),undefined)
+  const side = (x,y) => probe([x,y,-8], [0,0,1])
+  near(side(18.815,20).z,-6.747)
+  assert.ok(side(18.91,20).z > -5.1) // through the pickets to the rear wall
+  const river = (d,y) => probe([25,y,-d], [-1,0,0]).kind
+  assert.equal(river(3.3,19.79),0) // low guard
+  assert.equal(river(3.3,20.295),9.375) // uninterrupted central light
+  for (const d of [2.22,4.23]) {
+    assert.equal(river(d,20.295),0)
+    assert.equal(river(d,20.49),9.375)
+  }
+})

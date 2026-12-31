@@ -62,6 +62,34 @@ test('James Street: center entry set back between fluted columns; tablets and up
   assert.ok(!front(10.5, 19.1))
 })
 
+test('James Street: paired transoms below five round projections on each door head', () => {
+  for (const [x, wall] of [[3.165, -0.15], [11.365, -0.75], [19.564, -0.15]]) {
+    const depth = (dx, y) => front(x + dx, y).z - wall
+    for (const side of [-1, 1]) {
+      near(depth(side * 0.6, 4), 0.076)
+      near(depth(side * 0.88, 4), 0.21)
+      near(depth(side * 0.88, 4.24), 0.265)
+    }
+    near(depth(0, 4), 0.135)
+    for (let i = -2; i <= 2; i++) {
+      const u = i * 0.52
+      near(depth(u, 4.68), 0.263)
+      assert.ok(depth(u + 0.1, 4.68) > 0.2)
+      near(depth(u + 0.1, 4.78), 0.184) // clear of the circular edge
+      near(depth(u + 0.2, 4.68), 0.184)
+    }
+  }
+})
+
+test('James Street: recessed tablets framed beneath the outer sashes', () => {
+  for (const x of [3.165, 19.564]) {
+    near(front(x + 0.84, 6.38).z, 0.13)
+    near(front(x + 0.72, 6.38).z, 0.015)
+    near(front(x + 0.71, 9.0).z, -0.005)
+    near(front(x + 0.90, 9.0).z, 0.08)
+  }
+})
+
 test('the two measured slopes meet behind the generated center block', () => {
   for (const d of [10, 17, 26]) {
     near(top(5, d), 13.806 + 0.3026 * 5 - 0.02113 * d, 0.02)

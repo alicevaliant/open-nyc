@@ -50,3 +50,30 @@ test('Broadway: upper lights, deeper central fins, street-level shop wall preser
   assert.equal(front(20, 2.5).kind, shop.code)
   close(front(20, 2.5).d, 0)
 })
+
+test('Broadway: silver sill steps out between two bands of independently shaded lights', () => {
+  const pitch = span * TILE / 4096 / 65
+  const bay = (i, y) => front((i + 0.5) * pitch, y)
+  // At image u≈408 the range v≈647–651 straddles the first sill.
+  close(bay(32, 59.85).d, 0)
+  close(bay(32, 60.0).d, -0.065)
+  close(bay(32, 60.25).d, -0.12)
+  assert.equal(bay(32, 60.4).kind, 9.375)
+  // Dark at u≈615–642 even near the head, then two teal lights in shadow.
+  for (const i of [48, 49, 50]) assert.equal(bay(i, 61.7).kind, 9.375)
+  for (const i of [55, 56]) {
+    close(bay(i, 61.05).d, 0.048)
+    assert.equal(bay(i, 60.5).kind, 9.375)
+  }
+  // Six near-full second-row lights bounded by much shorter green patches.
+  for (let i = 29; i <= 34; i++) close(bay(i, 57.1).d, 0.048)
+  for (const i of [28, 35]) assert.equal(bay(i, 57.1).kind, 9.375)
+})
+
+test('Broadway: inferred curtain retains both dark and green lights below the crop', () => {
+  const pitch = span * TILE / 4096 / 65
+  // Check the appearance, not a particular inferred state at a given bay.
+  const kinds = new Set()
+  for (let i = 0; i < 65; i++) kinds.add(front((i + 0.5) * pitch, 7.9).kind)
+  assert.ok(kinds.has(9.375) && kinds.has(0))
+})

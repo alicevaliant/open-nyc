@@ -65,7 +65,7 @@
         768
       ],
       "sha256": "7cefae4b6640db8a3f721247791fcd3272c9dc344c712abe48324e402d88b990",
-      "observed": "Four glazed levels in pale painted frames; 13 straight intervals on Fulton and eight on Front, divided by a continuous curved turn. Broad white aprons and thin lips, round posts against dark panes, low dark plinth, transoms and a broad suspended canopy with diagonal ties. Tree, light and furniture obscure some street-level openings.",
+      "observed": "Four glazed levels in pale painted frames; 13 straight intervals on Fulton and eight on Front, divided by a continuous curved turn. Broad white aprons and thin lips, round posts against dark panes, low dark plinth, transoms and a broad suspended canopy with diagonal ties. Tree, light and furniture obscure some street-level openings. On Front the first straight top bay has posts near x=504 and 556, with slimmer uprights near x=512 and 544 around y=155. The broad middle light repeats above the canopy. The curved glass lacks that pair. A second white lip runs below the crown.",
       "fultonPx": [
         [
           218,
@@ -123,11 +123,11 @@
         14.81
       ]
     ],
-    "reading": "Metres above pavement, glass sill to head. Separate perspective rectification to 23.55 and 14.03 m tangent runs and 16.35 m crown; corners estimated at the beginning of the curve, grade partly obscured. Checked projected piers and glass against both faces. Shifted the Front tangency right and lowered the three upper heads after the first projection put them in the aprons.",
+    "reading": "Metres above pavement, glass sill to head. Separate perspective rectification to 23.55 and 14.03 m tangent runs and 16.35 m crown; corners estimated at the beginning of the curve, grade partly obscured. Checked projected piers and glass against both faces. Shifted the Front tangency right and lowered the three upper heads after the first projection put them in the aprons. The Front reading places the lower crown lip near 15.8 m and the two intermediate post seats near 8.5 and 12.1 m. Inner stiles at roughly 20% and 80% of each straight bay leave narrow side lights. At y=155 the Front plane projects the first pair to x=515 and 546, a few pixels right of the uprights; this check ignores depth. The inset head rail occupies the top of each upper opening.",
     "laser": "USGS NY_NewYorkCity EPT, metres along/in from Fulton. Class 2 pavement median 1.69 (54, along 0–24.23, outward 1–6). Class 1 returns along 1–23 and inset 1–4: median 17.34 (41; p10–90 17.30–17.37), or 15.65 relative. Within 0.5 m outside the wall clusters near 6.3, 10, 13.6 and 18.0 support the canopy and horizontal breaks. Right wing median 17.34 (17), left rear 19.215 (22, mixed); two raised clusters approximated from medians 19.81 and 19.58 (6 and 9 samples)."
   },
   "caveats": [
-    "Street elevations only. No shop names or furnishings. Radius, canopy projection, post profiles and door limits estimated; tangent endpoints on the map bevel are approximate. Rear and equipment simplified; mixed left wing returns do not resolve its slope.",
+    "Street elevations only. No shop names or furnishings. Radius, canopy projection, post profiles and door limits estimated; tangent endpoints on the map bevel are approximate. Glass setback, stile sections and cooler curved reflection inferred. The oblique Fulton view partly hides the far stile; the paired spacing is carried over from Front. Rear and equipment simplified; mixed left wing returns do not resolve its slope.",
     "Four levels agree with the city record. The 19 m map extrusion is higher than the principal scanned roof; do not use it to stretch the tiers."
   ]
 }

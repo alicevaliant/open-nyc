@@ -42,6 +42,31 @@ test('318 West 100th: five deep bays above four lower windows and a paired-colum
   near(front(3.04, 14.3).depth, -0.146)
 })
 
+test('318 West 100th: flared stone heads over the recessed outer triplets', () => {
+  for (const y of [10.45, 13.88, 17.29, 20.73]) {
+    // The left corner flares beyond its jamb and the key widens above the lintel.
+    assert.equal(front(1.7, y + 0.1).kind, 0.125)
+    near(front(1.7, y + 0.35).depth, -0.085)
+    near(front(3.22, y + 0.1).depth, -0.085)
+    near(front(3.22, y + 0.55).depth, -0.146)
+    for (const x of [2.37, 3.71]) near(front(x, y - 0.6).depth, 0.06)
+    for (const x of [2.1, 3, 4]) near(front(x, y - 0.6).depth, 0.18)
+  }
+})
+
+test('318 West 100th: a wide panel below the left guard and seven paired steps across the frieze', () => {
+  for (const x of [2.26, 3.59]) near(front(x, 4.14).depth, -0.04)
+  for (const x of [1.99, 2.52, 3.36, 3.9]) near(front(x, 4.14).depth, -0.115)
+  near(front(2.9, 5.43).depth, -0.044)
+  near(front(2.9, 6.48).depth, 0.2)
+  for (let i = 0; i < 7; i++) {
+    const x = 8.17 + (i + 0.5) * 5.09 / 7
+    near(front(x, 4.16).depth, -1.6)
+    near(front(x + 0.19, 4.16).depth, -1.57)
+    near(front(x + 0.29, 4.16).depth, -1.5)
+  }
+})
+
 test('318 West 100th: front parapet, two roof caps, light courts and rear wing', () => {
   near(top(4, 0.2).height, 28.78)
   near(top(4, 3).height, 27.5)

@@ -37,7 +37,7 @@
         686
       ],
       "sha256": "c23eb562d9a32828292e0a78f07cf5733436f2136c33188995f51d02c59a1daa",
-      "observed": "Three projecting masonry fronts on Park Avenue, each three windows across, above continuous tall dark gridded glazing with pale piers. Wider bays near the right. Dark shadow under a thin light cap, small nearly square openings immediately above it, buff string course and a second taller row with light reveals. Two deep slots between the three wings. In the left slot a low balustrade curves up at the shoulders. Trees, poles, vehicles and the frame edge obscure much of the base and the left end.",
+      "observed": "Three projecting masonry fronts on Park Avenue, each three windows across, above continuous tall dark gridded glazing with pale piers. Wider bays near the right. Dark shadow under a thin light cap, small nearly square openings immediately above it, buff string course and a second taller row with light reveals. Two deep slots between the three wings. In the left slot the railing shows seven pale uprights near x=87–105 px, with a broad stone shoulder sweeping up at the right. Above it two dark openings of unequal apparent width punctuate the return near x=87 and 109 px. On the north wing the tall sashes show horizontal bars low down, dark margins outside the light surrounds and broken buff bands at their heads. Trees, poles, vehicles and the frame edge obscure much of the base and the left end.",
       "controlsPx": {
         "wingLowerBand": [
           [
@@ -160,7 +160,7 @@
   ],
   "fit": {
     "scope": "Park Avenue base only, part 2652748622. Keep the separately mapped 15–86 m stack 2872409332 and 93 m core 2872409342. The duplicate full base in 4825/6158 and identical north buffer clips to local y=4160 in 4824/6157 and 4825/6157 are redundant only in Illustrated. No extra geometry in those three copies. Side walls retain both mapped shop positions.",
-    "projection": "Approximate planar transform from metres along façade and above local grade. Wing edges at 15.39, 22.29, 37.67, 44.57 and 59.96 m, using 12.8 m lower band and a nominal 68 m upper cornice for perspective only. Upper cornice controls are less reliable (up to 18 px away). After adjusting center-wing openings left, projected 11 fitted pier heads at 8.8 m: 1.67 px RMS point error. Six fitted square opening centers at 11.1 m: 1.38 px RMS. These check layout, not independent validation or relief.",
+    "projection": "Approximate planar transform from metres along façade and above local grade. Wing edges at 15.39, 22.29, 37.67, 44.57 and 59.96 m, using 12.8 m lower band and a nominal 68 m upper cornice for perspective only. Upper cornice controls are less reliable (up to 18 px away). After adjusting center-wing openings left, projected 11 fitted pier heads at 8.8 m: 1.67 px RMS point error. Six fitted square opening centers at 11.1 m: 1.38 px RMS. At 10.76 m the seven south railing stems project to x=87.6–105.5 px at roughly 3 px intervals. These check layout, not independent validation or relief.",
     "homography": [
       [
         7.878763,
@@ -216,6 +216,6 @@
   },
   "caveats": [
     "Partial 2011 elevation, not the upper building. The generated wings are taller than much of the scan and their windows do not match the photograph. Tallest modeled sashes compressed to stop at the map split; the actual street rises to the north.",
-    "Lower panes, southernmost bays behind trees and second balustrade inferred by repetition. Depths and coping simplified; no brand lettering or changes to the shops on the cross streets."
+    "Lower panes, southernmost bays behind trees and second balustrade inferred by repetition. The seven stems are modeled as simple turned shapes; their profile, the hidden coping, return-window depths and block pattern over the tall sashes are estimates. The head relief shares the compressed sash height; no brand lettering or changes to the shops on the cross streets."
   ]
 }

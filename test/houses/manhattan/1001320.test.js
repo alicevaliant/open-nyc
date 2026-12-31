@@ -39,6 +39,30 @@ test('Fulton and Front: both glass runs, curved corner, canopy and split roof', 
   assert.equal(top(11, 12), undefined)
 })
 
+test('Fulton ribbons: paired recessed stiles stop at the round corner under the double crown', () => {
+  for (const y of [6.5, 10, 14]) {
+    for (let i = 0; i < 13; i++) {
+      const bay = t => front((i + t) * 23.55 / 13, y)
+      for (const t of [0.1, 0.5, 0.9]) {
+        near(bay(t).kind, 9.375)
+        near(bay(t).z, -0.07)
+      }
+      for (const t of [0.2, 0.8]) near(bay(t).z, -0.015)
+    }
+    for (let i = 0; i < 8; i++) {
+      const bay = t => probe([30, y, -1.55 - (i + t) * 14.03 / 8], [-1, 0, 0])
+      for (const t of [0.1, 0.5, 0.9]) near(bay(t).kind, 9.375)
+      for (const t of [0.2, 0.8]) {
+        near(bay(t).kind, 0)
+        assert.ok(bay(t).x > bay(0.5).x + 0.05)
+      }
+    }
+    for (const x of [24, 24.5, 24.9]) near(front(x, y).kind, 9.375)
+  }
+  for (const y of [15.8, 16.3]) near(front(19, y).z, 0.27)
+  near(front(19, 16).z, 0)
+})
+
 test('only the exact western tile clip is suppressed in Illustrated', () => {
   const clip = studiesFor('4823,6160')
   const west = loadHouseTile('4823-6160')

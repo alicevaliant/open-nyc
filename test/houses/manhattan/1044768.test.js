@@ -49,6 +49,25 @@ test('paired lights, oculus and three narrow belfry recesses', () => {
   for (const x of [4.17, 5.11, 5.98]) near(front(x, 17.95).depth, 0.53)
 })
 
+test('the hood springs from both caps and projects beyond the circular rim only above the eye', () => {
+  for (const side of [-1, 1]) {
+    near(front(4.97 + side * 1.17, 7.48).depth, -0.45)
+    near(front(4.97 + side * 0.82, 8.36).depth, -0.45)
+    near(front(4.97 + side * 0.82, 6.72).depth, 0)
+  }
+  near(front(4.97, 8.7).depth, -0.45)
+  near(front(4.97, 8.92).depth, 0)
+  near(probe([4.97, 7.54, -0.32], [0, 1, 0]).height, 8.57)
+  for (const x of [3.49, 6.51]) near(front(x, 7.09).depth, -0.36)
+})
+
+test('the canopy braces have an underside and end at projecting blocks', () => {
+  for (const x of [3.43, 6.51]) {
+    near(probe([x, 2, -0.645], [0, 1, 0]).height, 3.224)
+    near(front(x, 3.51).depth, -1.046)
+  }
+})
+
 test('canopy, paneled leaves, tablets and pavement clearance', () => {
   for (const x of [3.49, 6.51]) near(front(x, 6.32).depth, -0.324)
   near(front(4.52, 1.35).depth, 0.518)

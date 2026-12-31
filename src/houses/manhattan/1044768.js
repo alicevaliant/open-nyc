@@ -1,9 +1,14 @@
 import earcut from 'earcut'
 import { TILE } from '../../geo.js'
+import { archHead } from '../../kit/arches.js'
+import { sweptRail } from '../../kit/profiles.js'
+import { roundel } from '../../kit/roundels.js'
+import { trimBands } from '../../kit/trim.js'
 import { rowFrame } from '../../row-frame.js'
 
 const ochre = 0xcaab6c, shade = 0x98763f, band = 0xb49155
 const pale = 0xe7d7b6, slate = 0x383846, metal = 0x65606a, wood = 0x733b22
+const recess = 0x68512e, stone = 0xd4b77f
 const cx = 4.97, left = 3.12, right = 6.82
 
 function body({ face, box, length: w }, ring) {
@@ -103,6 +108,15 @@ function reveal({ face }, shape, z, outer, tint) {
   }
 }
 
+// A pale boss in a sloping rim, repeated on the side heads and pier tablets.
+function boss(f, x, y, back, radius) {
+  roundel(f, { x, y, segments: 12 }, ({ band, disc }) => {
+    band(radius, back, radius * 0.86, back + 0.05, 0xc8b28b)
+    band(radius * 0.86, back + 0.05, radius * 0.68, back + 0.02, shade)
+    disc(radius * 0.68, back + 0.02, pale)
+  })
+}
+
 function wall(f) {
   const { box, length: w } = f
   const holes = []
@@ -135,19 +149,28 @@ function wall(f) {
     const hood = circle(x, 8.12, 0.7).slice(0, 17)
     cut(f, hood, 0.088, pale)
     reveal(f, hood, 0, 0.088, band)
-    cut(f, circle(x, 8.43, 0.183, 16), 0.1, band, [circle(x, 8.43, 0.136, 16)])
+    boss(f, x, 8.52, 0.088, 0.18)
     for (const s of [-1, 1]) {
       for (const y of [8.23, 8.38]) cut(f, circle(x + s * 0.39, y, 0.068, 8), 0.1, 0xc8b28b)
     }
   }
   aperture(rect(cx, 1.78, 0.5, 3.32), -0.57, wood)
-  aperture(circle(cx, 7.54, 0.74), -0.29, 0x39373a)
+  aperture(circle(cx, 7.54, 0.74), -0.29, 0x303139)
   for (const [r, inner, z, color] of [[1.03, 0.88, 0.18, band], [0.88, 0.74, 0.09, shade]]) {
     const edge = circle(cx, 7.54, r), hollow = circle(cx, 7.54, inner)
     cut(f, edge, z, color, [hollow])
     reveal(f, edge, 0, z, shade)
     reveal(f, hollow, inner === 0.74 ? 0 : 0.09, z, shade)
   }
+  // Only the upper half projects forward to meet the pilaster caps.
+  // The soffit follows the upper 16 edges of the full outer ring.
+  archHead(f, { x: cx, spring: 7.54, radius: 1.03, segments: 16 }, ({ band }) => {
+    band(0, 0.18, 0, 0.4, recess)
+    band(0, 0.4, 0.055, 0.45, stone)
+    band(0.055, 0.45, 0.237, 0.45, ochre)
+    band(0.237, 0.45, 0.29, 0.38, stone)
+    band(0.29, 0.38, 0.29, 0, shade)
+  })
   aperture(rect(5.09, 0.44, 12.45, 14.33), -0.23, 0x354254, 9.25)
   for (const x of [4.17, 5.11, 5.98]) {
     aperture(rect(x, 0.62, 17.16, 18.88), -0.53, 0x232125)
@@ -163,16 +186,25 @@ function entrance(f) {
   // Long pilasters terminate at the springing of the oculus hood.
   for (const x of [3.49, 6.51]) {
     box(x - 0.43, -0.21, -0.045, x + 0.43, 2.01, 0.33, band)
-    box(x - 0.33, 2.01, -0.02, x + 0.33, 7.45, 0.26, ochre)
-    for (const y of [7.44, 7.61]) box(x - 0.39, y, -0.012, x + 0.39, y + 0.13, 0.33, band)
+    box(x - 0.33, 2.01, -0.02, x + 0.33, 7.31, 0.26, ochre)
+    trimBands(f, x, x, [
+      [2.01, 2.1, 0.39, -0.02, 0.31, ochre],
+      [7.31, 7.41, 0.39, -0.02, 0.34, shade],
+      [7.54, 7.78, 0.35, -0.02, 0.32, band],
+      [7.78, 7.86, 0.39, -0.02, 0.36, ochre],
+    ])
+    const l = x < cx ? x - 0.43 : cx + 1.03, r = x < cx ? cx - 1.03 : x + 0.43
+    box(l, 7.41, -0.02, r, 7.54, 0.45, ochre)
     box(x - 0.25, 0.72, 0.33, x + 0.25, 1.46, 0.376, pale)
     box(x - 0.109, 1.69, 0.33, x + 0.109, 1.83, 0.38, slate)
-    box(x - 0.078, 5.84, 0.26, x + 0.078, 7.26, 0.324, pale)
-    for (const [y, a] of [[5.96, 0.144], [6.97, 0.219], [7.19, 0.198]]) {
-      box(x - a, y, 0.26, x + a, y + 0.119, 0.329, pale)
-    }
-    box(x - 0.212, 7.74, -0.012, x + 0.212, 20.29, 0.043, 0xb59154)
-    box(x - 0.155, 18.87, 0.04, x + 0.155, 20.18, 0.056, pale)
+    trimBands(f, x, x, [
+      [5.84, 6.86, 0.106, 0.26, 0.324, pale],
+      [5.96, 6.08, 0.16, 0.26, 0.369, pale],
+      [6.86, 7.31, 0.217, 0.26, 0.34, pale],
+    ])
+    boss(f, x, 7.09, 0.34, 0.18)
+    box(x - 0.212, 7.86, -0.012, x + 0.212, 20.29, 0.14, 0xc4a466)
+    box(x - 0.155, 18.87, 0.14, x + 0.155, 20.18, 0.168, pale)
   }
   for (const x of [0.21, 1.65, 8.07, w - 0.39]) {
     box(x - 0.138, 1.15, -0.009, x + 0.138, 5.05, 0.119, ochre)
@@ -202,12 +234,18 @@ function entrance(f) {
   for (const y of [4.1, 4]) {
     face([[3.23, y, 0], [6.71, y, 0], [6.71, y - 0.35, 1.04], [3.23, y - 0.35, 1.04]], slate)
   }
+  for (const x of [3.23, 6.71]) {
+    face([[x, 4, 0], [x, 4.1, 0], [x, 3.75, 1.04], [x, 3.65, 1.04]], pale)
+  }
   box(3.22, 3.61, 1, 6.72, 3.75, 1.09, pale)
   for (const x of [3.43, 6.51]) {
     box(x - 0.07, 2.78, 0.24, x + 0.07, 3.87, 0.36, pale)
-    for (const q of [x - 0.064, x + 0.064]) {
-      face([[q, 2.91, 0.34], [q, 3.1, 0.34], [q, 3.68, 0.93], [q, 3.68, 1.07]], pale)
-    }
+    box(x - 0.1, 2.82, 0.26, x + 0.1, 2.94, 0.41, pale)
+    box(x - 0.081, 3.43, 0.89, x + 0.081, 3.66, 1.046, pale)
+    sweptRail(f, x, {
+      path: [[0.34, 3.035], [0.95, 3.573]],
+      section: [[-0.064, -0.08, stone], [0.064, -0.08, pale], [0.064, 0.08, pale], [-0.064, 0.08, pale]],
+    })
   }
 }
 

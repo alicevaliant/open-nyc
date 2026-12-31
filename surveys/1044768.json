@@ -37,7 +37,7 @@
         667
       ],
       "sha256": "6254b964e27b562aeee2abb468d252fc827473d754009ec9d9b5b695789fdd6f",
-      "observed": "Yellow ochre front between taller walls. Paneled double doors, shallow steps and sloping canopy on white brackets. Two wide dark windows on each side with light horizontal plaques. Above, pairs of narrow lights with pale semicircular relief and medallion. Cross-shaped details on the piers either side of a deep round oculus. Tall slit and three high recesses over diamond panels. Small pointed corners against a round dark cap with finial.",
+      "observed": "Yellow ochre front between taller walls. Paneled double doors, shallow steps and sloping canopy on white brackets. Two wide dark windows on each side with light horizontal plaques. Above, pairs of narrow lights with pale semicircular relief and medallion. A raised arch runs over the upper half of the deep round oculus and lands on both pier caps. The pale cross-shaped ornaments below the caps have round centers. Block ends and angled braces show under the canopy lip. Tall slit and three high recesses over diamond panels. Small pointed corners against a round dark cap with finial.",
       "dateNote": "Original description October 2008; EXIF 9 October 2008. Current version uploaded in 2010; its upload comment names Gryffindor, while Commons credits Americasroof for the original.",
       "projection": [
         53.0219018,
@@ -93,7 +93,7 @@
           206
         ]
       ],
-      "reading": "Least squares homography, metres to pixels, row-major with last coefficient 1. Estimated grade and outer eaves, tower shoulders and canopy edges anchored at 10.84, 20.3 and 4.1 m for scale. The left top corner is behind branches and misses the plane by about 20 px. After overlay shifted the slit, belfry bays and lower right pair. Reprojected endpoints for four lower heads, two paired upper spans and slit: median absolute axis offset 0.90 px, maximum 2.48 px. An alignment check on fitted openings only; uncertain depth and feet. Ocular center near (280,390) maps to x 4.88 and height 7.51."
+      "reading": "Least squares homography, metres to pixels, row-major with last coefficient 1. Estimated grade and outer eaves, tower shoulders and canopy edges anchored at 10.84, 20.3 and 4.1 m for scale. The left top corner is behind branches and misses the plane by about 20 px. After overlay shifted the slit, belfry bays and lower right pair. Reprojected endpoints for four lower heads, two paired upper spans and slit: median absolute axis offset 0.90 px, maximum 2.48 px. An alignment check on fitted openings only; uncertain depth and feet. Ocular center near (280,390) maps to x 4.88 and height 7.51. The hood edges near the crown appear around y 344 and 353 px. Projecting the outer and inner edges onto the wall plane gives y 349 and 358 px. The 9 px band is a guide to width, not to projection from the wall."
     }
   ],
   "fit": {
@@ -105,5 +105,5 @@
     "front": "Classes 1 and 17, not held out. Short slopes rise from 10.84 to 12.812 m over 2.5 m. At x 0.4–2.85 or 7.3–9.6 and d 0.3–2.5, 38 of 45 within 0.5 m, median absolute error 0.229 m. Seven high points just beyond the wall at x 2.8–7.7 and d −2.8 to 0 between 3.78 and 4.1 m suggest the canopy.",
     "tower": "Peak sampled height 24.31 m at x 4.82, d 1.87. Square corners near 20.3 m, outer lip around 21.65. Within radius 1.5 m of x 4.97 and d 2.27, the cone from radius 0.08 at 24.31 m to radius 1.89 at 21.85 m predicts 23 of 30 returns within 0.5 m, median absolute error 0.232 m. This tests the radial section, not the outer lip, triangular facets or finial."
   },
-  "caveats": "Object geotag disagrees with the footprint; identification relies on church name, lot and matching roof profile. Branches hide the left edge; parked vehicle, sign and crop mask the bottom. Repeated grille pattern, opening depths, cross and relief profiles, pier returns and steps inferred. Omitted plaque text. Top ornament to 25.76 m estimated from photo, not sampled separately. Side and rear elevations plain; low deck extended through mixed returns beyond d 21 m. The street view favors the tower over the bottom steps."
+  "caveats": "Object geotag disagrees with the footprint; identification relies on church name, lot and matching roof profile. Branches hide the left edge; parked vehicle, sign and crop mask the bottom. Repeated grille pattern, opening depths, cross and relief profiles, hood projection, pier returns, bracket sections and steps inferred. Omitted plaque text. Top ornament to 25.76 m estimated from photo, not sampled separately. Side and rear elevations plain; low deck extended through mixed returns beyond d 21 m. The street view favors the tower over the bottom steps."
 }

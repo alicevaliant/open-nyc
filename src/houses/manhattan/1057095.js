@@ -1,5 +1,7 @@
 import earcut from 'earcut'
-import { rowFrame } from '../../row-frame.js'
+import { brickFace, rowFrame } from '../../row-frame.js'
+import { sashFrame } from '../../kit/sash.js'
+import { bars } from '../../kit/bars.js'
 import { frontPlan } from '../../kit/plan.js'
 
 const brick = 0x978c80, stone = 0xdbcdb5, pale = 0xefe2ce, shadow = 0x887967
@@ -38,7 +40,33 @@ function shell({ face, box, length }, ring) {
 
 const rect = (l, r, b, t) => [[l, b], [r, b], [r, t], [l, t]]
 
-function front({ face, box, length }) {
+// The pale lintel flares beyond both jambs; its taller central key stands proud.
+function lintel({ face }, l, r, y) {
+  function wedge(a, b, flare, h, z, color, heel = 0) {
+    const front = [[a, y, z], [b, y, z], [b + flare, y + h, z], [a - flare, y + h, z]]
+    face(front, color)
+    for (let i = 0; i < 4; i++) {
+      const p = front[i], q = front[(i + 1) % 4]
+      const back = i === 0 ? heel : 0
+      face([p, q, [q[0], q[1], back], [p[0], p[1], back]], color, 0, [0.54, 0.82, 1, 0.74][i])
+    }
+  }
+  const c = (l + r) / 2
+  wedge(l, r, 0.21, 0.4, 0.085, stone)
+  wedge(c - 0.135, c + 0.135, 0.095, 0.69, 0.146, pale, 0.085)
+}
+
+function front(frame) {
+  const { face, box, length } = frame
+  const divisions = (l, r) => r - l > 2 ? [0, 0.22, 0.78, 1] : [0, 1]
+  // The broad middle field under the left grille follows the light above it.
+  function spandrel(l, r, b, t) {
+    box(l, b, -0.01, r, t, 0.04, shadow)
+    const edges = divisions(l, r).map(f => l + f * (r - l))
+    for (let i = 1; i < edges.length; i++) {
+      box(edges[i - 1] + 0.05, b + 0.075, 0.03, edges[i] - 0.05, t - 0.075, 0.115, stone)
+    }
+  }
   const plate = (l, r, b, t, z, color, kind) => face(rect(l, r, b, t).map((p) => [...p, z]), color, kind)
   const holes = []
   function opening(l, r, b, t, door = false) {
@@ -50,8 +78,9 @@ function front({ face, box, length }) {
       prev = next
     }
     plate(l, r, b, t, z, iron)
-    const splits = door ? [0, 0.5, 1] : r - l > 2 ? [0, 0.22, 0.78, 1] : [0, 1]
-    const mid = door ? 2.32 : (b + t) / 2
+    const guarded = b === 4.6 || b === 25.52
+    const splits = door ? [0, 0.5, 1] : divisions(l, r)
+    const mid = door ? 2.32 : guarded ? t - 0.59 : (b + t) / 2
     for (let i = 1; i < splits.length; i++) {
       const a = l + (r - l) * splits[i - 1] + 0.065, c = l + (r - l) * splits[i] - 0.065
       plate(a, c, b + 0.09, mid - 0.045, z + 0.02, door ? 0x35444b : 0x51616b, 9.375)
@@ -61,31 +90,34 @@ function front({ face, box, length }) {
       for (const x of [10.58, 10.84]) box(x, 0.91, -0.42, x + 0.04, 1.47, -0.29, pale)
       return
     }
+    // Substantial paired mullions stand between the centre light and sidelights.
+    if (splits.length === 4) {
+      const inset = splits[1] * (r - l) - 0.105
+      sashFrame(frame, l + inset, b, r - inset, t, { stiles: [0.21, -0.19, -0.06, 0x414044] })
+    }
     box(l - 0.055, b - 0.094, -0.03, r + 0.055, b, 0.14, stone)
-    if (b === 4.36 || b === 25.52) {
-      plate(l, r, b, b + 0.64, -0.035, iron)
-      for (let x = l + 0.06; x < r - 0.04; x += 0.13) plate(x, x + 0.03, b, b + 0.64, -0.02, bronze)
+    if (guarded) {
+      const head = b + (b === 4.6 ? 0.8 : 0.64)
+      plate(l, r, b, head, -0.035, iron)
+      for (let x = l + 0.06; x < r - 0.04; x += 0.13) plate(x, x + 0.03, b, head, -0.02, bronze)
+      box(l, head, -0.05, r, head + 0.064, 0.044, iron)
     }
   }
-  function band(b, t, color) {
+  function band(b, t, color, kind = 0) {
     const points = rect(0, length, b, t), offsets = []
     for (const p of holes) {
       offsets.push(points.length)
       points.push(...p)
     }
     const tris = earcut(points.flat(), offsets)
-    for (let i = 0; i < tris.length; i += 3) face(tris.slice(i, i + 3).map((j) => [...points[j], 0]), color)
+    for (let i = 0; i < tris.length; i += 3) face(tris.slice(i, i + 3).map((j) => [...points[j], 0]), color, kind)
     holes.length = 0
   }
   for (const [l, r] of [[1.73, 4.12], [6.48, 7.8], [13.76, 15], [17.12, 19.58]]) {
     opening(l, r, 1.03, 3.49)
-    opening(l, r, 4.36, 7.07)
-    box(l, 3.67, -0.01, r, 4.22, 0.04, shadow)
-    const n = r - l > 2 ? 3 : 1
-    for (let i = 0; i < n; i++) {
-      const w = (r - l) / n
-      box(l + w * i + 0.045, 3.72, 0.03, l + w * (i + 1) - 0.045, 4.16, 0.11, stone)
-    }
+    opening(l, r, 4.6, 7.07)
+    box(l, 3.55, -0.01, r, 3.8, 0.09, stone)
+    spandrel(l, r, 3.82, 4.47)
   }
   opening(9.49, 11.94, 0.045, 3.69, true)
   opening(10.08, 11.35, 4.86, 7.07)
@@ -94,9 +126,8 @@ function front({ face, box, length }) {
   for (const [l, r] of [[1.84, 4.24], [6.57, 7.87], [10.08, 11.35], [13.78, 15.03], [17.2, 19.55]]) {
     for (const y of [10.45, 13.88, 17.29, 20.73]) {
       opening(l, r, y - 2.13, y)
-      face([[l, y, 0.04], [r, y, 0.04], [r + 0.16, y + 0.4, 0.04], [l - 0.16, y + 0.4, 0.04]], stone)
-      const c = (l + r) / 2
-      box(c - 0.14, y, 0.04, c + 0.14, y + 0.56, 0.146, pale)
+      box(l, y - 0.17, -0.19, r, y, -0.035, iron)
+      lintel(frame, l, r, y)
     }
     opening(l, r, 21.92, 24.09)
     opening(l, r, 25.52, 27.56)
@@ -104,9 +135,10 @@ function front({ face, box, length }) {
       box(x, 21.67, 0, x + 0.21, 27.78, 0.105, stone)
       box(x - 0.08, 27.52, 0.1, x + 0.29, 27.83, 0.29, pale)
     }
-    for (const y of [24.09, 24.95, 27.8]) box(l - 0.21, y, 0, r + 0.21, y + 0.23, 0.22, stone)
+    spandrel(l, r, 24.32, 25.18)
+    for (const y of [24.09, 25.18, 27.8]) box(l - 0.21, y, 0, r + 0.21, y + 0.23, 0.22, stone)
   }
-  band(8.2, 27.84, brick)
+  band(8.2, 27.84, brick, brickFace)
   for (const [y, h, z, color] of [[7.17, 7.27, 0.14, shadow], [7.27, 7.42, 0.2, pale],
     [7.82, 8.06, 0.38, bronze], [8.06, 8.22, 0.51, stone], [21.35, 21.51, 0.24, shadow],
     [21.51, 21.8, 0.42, pale], [28.08, 28.27, 0.32, pale], [28.7, 28.8, 0.1, stone]]) {
@@ -114,7 +146,8 @@ function front({ face, box, length }) {
   }
 }
 
-function portico({ box, face }) {
+function portico(frame) {
+  const { box, face } = frame
   for (const x of [8.54, 9.13, 12.3, 12.89]) {
     const point = (i, y) => [x + 0.207 * Math.cos(i * Math.PI / 6), y, 1.19 + 0.207 * Math.sin(i * Math.PI / 6)]
     for (let i = 0; i < 12; i++) {
@@ -125,11 +158,12 @@ function portico({ box, face }) {
       box(x - w, y, 1.19 - w, x + w, h, 1.19 + w, pale)
     }
   }
-  box(8.17, 3.72, 0, 13.26, 4.47, 1.5, stone)
-  for (let i = 0; i < 12; i++) {
-    const x = 8.28 + 0.415 * i
-    box(x, 3.74, 1.5, x + 0.3, 4.43, 1.58, pale)
-  }
+  box(8.17, 3.83, 0, 13.26, 4.47, 1.5, stone)
+  box(8.12, 3.72, 0, 13.31, 3.83, 1.6, pale)
+  bars(frame, { x: 8.17, span: 5.09, first: 0.5, count: 7 }, [
+    [0.22, 3.86, 4.45, 1.5, 1.57, shadow],
+    [0.159, 3.94, 4.39, 1.57, 1.6, stone],
+  ])
   box(8, 4.47, 0, 13.43, 4.7, 1.69, shadow)
   box(7.92, 4.7, 0, 13.51, 4.82, 1.8, stone)
   for (let i = 0; i <= 16; i++) {

@@ -37,7 +37,7 @@
         500,
         667
       ],
-      "observed": "Pale masonry. Arch crown under deep balustraded balcony on the left; one high window with carved key above. Rounded projecting bay at right, banded piers framing tall dark windows. Three flat sash axes twice above, ornate heads below and pilasters between the higher openings. Dentils and three rounded roof hoods. Branches and a flag interrupt the reading. The file is a May 2021 crop of the March photograph."
+      "observed": "Pale masonry. Left of the bay, nine vase-shaped balusters follow a bowed rail. A scalloped support dips over the arch crown; one tall window with a deep keyed lintel sits above. Rounded projecting bay at right, tall dark windows with light meeting rails. Four projecting rough-faced blocks on the pier just left of center; the pattern repeats across the other piers, partly obscured. Three flat sash axes twice above, stepped jambs and straight lintels below, shallow curved brows between pilasters above. Dentils and three rounded roof hoods. Branches and a flag interrupt the reading. The file is a May 2021 crop of the March photograph."
     }
   ],
   "fit": {
@@ -147,8 +147,8 @@
           185
         ]
       ],
-      "overlay": "Raised the balcony control from 5.8 m after checking the lower course returns. Shifted middle and right sash axes east about 0.1 m on the lower of the two flat rows. In wall-plane projection final six head centers fall within 3 px of the marks. The arch apex projects to (90,643) against approximately (90,638). Bow center cap projects to (255,384) near (255,380); its side apertures are less certain due to relief, branches and flag."
+      "overlay": "Raised the balcony control from 5.8 m after checking the lower course returns. Shifted middle and right sash axes east about 0.1 m on the lower of the two flat rows. In wall-plane projection final six head centers fall within 3 px of the marks. The arch apex projects to (90,643) against approximately (90,638). Bow center cap projects to (255,384) near (255,380); its side apertures are less certain due to relief, branches and flag. The nine baluster axes at mid-height project to x 40–142 against about 43–138 in the crop, each within 4 px horizontally. The four blocks on the pier just left of center project to y 448, 474, 501 and 530 against about 448, 475, 501 and 530. These are wall-plane checks only, not estimates of depth."
     }
   },
-  "caveats": "Partial front study. The view ends near the arch crown; lower door and lower bay treatment inferred, not documented. Baluster, sash, carved work, projections and roof hoods simplified. Mixed rear returns beyond 14 m and high eastern edge not resolved separately. Rear and side openings unknown. No claim of present condition."
+  "caveats": "Partial front study. The view ends near the arch crown; lower door and lower bay treatment inferred, not documented. Balcony curvature, baluster profiles, bracket depth and block relief estimated. The flag and tree obscure parts of the outer piers; their spacing repeats the clearer inner pier. Sash, carving and roof hoods simplified. Mixed rear returns beyond 14 m and high eastern edge not resolved separately. Rear and side openings unknown. No claim of present condition."
 }

@@ -32,16 +32,38 @@ test('Clinton shoulders, two roof planes, low rear and stone stair remain distin
   assert.ok(front(11.9, 3.68).kind > 9.125)
 })
 
+function photoError(point, [u, y]) {
+  const v = point.clone().sub(new Vector3(17.413, 1.6, 5.377))
+  v.applyAxisAngle(new Vector3(0, 1, 0), -0.867)
+  v.applyAxisAngle(new Vector3(1, 0, 0), 0.00984)
+  v.applyAxisAngle(new Vector3(0, 0, 1), -0.03284)
+  return Math.hypot(480 - 991 * v.x / v.z - u, 360 + 991 * v.y / v.z - y)
+}
+
 test('inclined awning follows the entrance photograph, not a level slab', () => {
   near(top(13.17, -1.505).y, 2.84)
   const target = spec.sources[0].controlsPx.awningFrontLeftRightCrown
   for (const [i, x] of [12.393, 13.947, 13.17].entries()) {
     const point = points.find(p => Math.abs(p.x - x) < 0.001 && Math.abs(p.z - 3.01) < 0.001 && Math.abs(p.y - (i === 2 ? 3.12 : 2.38)) < 0.001)
-    const v = point.clone().sub(new Vector3(17.413, 1.6, 5.377))
-    v.applyAxisAngle(new Vector3(0, 1, 0), -0.867)
-    v.applyAxisAngle(new Vector3(1, 0, 0), 0.00984)
-    v.applyAxisAngle(new Vector3(0, 0, 1), -0.03284)
-    const [u, y] = target[i]
-    assert.ok(Math.hypot(480 - 991 * v.x / v.z - u, 360 + 991 * v.y / v.z - y) < 9)
+    assert.ok(photoError(point, target[i]) < 9)
   }
+})
+
+test('portal retreats behind the curved opening and leaves the approach clear between planted pots', () => {
+  near(front(13.17, 2.19, 0.28).z, 0)
+  near(front(13.17, 1.8).z, -0.29)
+  near(front(13.17, 0.31).z, -0.29)
+  near(front(13.47, 0.7).z, -0.25)
+  assert.ok(front(13.47, 0.7).kind > 9.125)
+  // Look back through the fence at each wide lip and its narrower foot.
+  for (const [x, y, rim] of [[11.78, 0.62, 1.407], [13.82, 0.49, 1.177], [14.7, 2.952, 1.104]]) {
+    near(front(x, y, 2).z, rim)
+    assert.ok(front(x, y - 0.37, 2).z < rim - 0.04)
+  }
+  near(top(14.7, -0.8).y, 3.435)
+})
+
+test('the long canopy hem breaks toward the wall at the photographed elbow', () => {
+  const elbow = points.find(p => Math.abs(p.x - 12.393) < 0.001 && Math.abs(p.z - 0.68) < 0.001 && p.y > 2.42)
+  assert.ok(elbow && photoError(elbow, [531, 228]) < 9)
 })

@@ -1,10 +1,11 @@
 import earcut from 'earcut'
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
+import { panel } from '../../kit/panel.js'
 import { wallPlan } from '../../facades.js'
 
 const grade = -0.68, roof = 64.1, base = 6.56
-const silver = 0xbac8ca, pale = 0xbad4df, navy = 0x303141
+const silver = 0xa3b1bd, pale = 0xbad4df, navy = 0x303141
 
 // Reproduce the map UVs, shop code and illumination below the Broadway
 // study and on its returns. The 1958 city record describes the whole block.
@@ -29,36 +30,47 @@ function podium(batch, ring) {
   }
 }
 
-// Approximate bright upper fractions of each photographed light in quarters.
-// Do not carry those particular open/closed states down the rest of the wall.
+// Approximate upper teal fractions in quarters. Stop at the shadowed
+// obstruction in the second row, rather than reading through it.
 const fractions = [
-  '303331113330042334231444211022211222342022322143',
-  '2222221222412224322244222244244444412230002121',
+  '303341114440042334231444211022201222442022322143000100133111',
+  '22222212224222242222442222442444444122200021200002110',
 ]
 
-function curtain({ face, box, length: w }) {
+// Infer the lower glazing in groups, not as a continuous strip. Reuse
+// short runs from the two readings but not whole rows or bay positions.
+const runs = fractions.flatMap(row => row.match(/.{5}/g))
+function coverage(i, j) {
+  if (j < fractions.length) return Number(fractions[j][i] ?? 2)
+  const group = Math.floor(i / 5)
+  const run = runs[(j * 3 + group * (j % 2 ? 7 : 9)) % runs.length]
+  return Number(run[i % 5])
+}
+
+function curtain(f) {
+  const { box, length: w } = f
   const pitch = w / 65, cap = roof - 0.42, step = (cap - base) / 16
-  function panel(l, y, r, h, z, color, kind = 0) {
-    face([[l,y,z], [r,y,z], [r,h,z], [l,h,z]], color, kind)
-  }
   box(0, cap, -0.22, w, roof, 0.13, silver)
   box(0, roof - 0.105, -0.31, w, roof, 0.24, 0x7a909b, 5)
   // The last fourteen repeats below the crop are inferred from the two
   // podium rows and the common module visible on the upper setbacks.
   for (let j = 0; j < 16; j++) {
-    const high = cap - j * step, y = high - step, head = y + 1.82
+    const high = cap - j * step, y = high - step, head = y + 1.9
     for (const [a, b, color] of [[0, 25, pale], [25, 40, navy], [40, 65, pale]]) {
       const l = a * pitch, r = b * pitch
-      panel(l, head, r, high, 0, color)
-      panel(l, y, r, head, -0.09, a === 25 ? 0x273744 : 0x375561, 9.375)
-      box(l, y, -0.1, r, y + 0.094, 0.092, silver)
-      box(l, head - 0.054, -0.1, r, head + 0.054, 0.078, 0x91aab3)
+      panel(f, l, head, r, high, 0, color)
     }
+    panel(f, 0, y, w, head, -0.09, 0x23394a, 9.375)
+    // The silver-blue band straddles the first sill around v=649,
+    // roughly twice the width of the narrower, darker head rail.
+    box(0, Math.max(base, y - 0.19), -0.1, w, y + 0.17, 0.065, 0x869eb1)
+    box(0, y + 0.095, 0.065, w, y + 0.17, 0.12, silver)
+    box(0, head - 0.08, -0.1, w, head + 0.08, 0.078, 0x687d8b)
     for (let i = 0; i < 65; i++) {
-      const fraction = fractions[j]?.[i] ?? 2
-      if (!Number(fraction)) continue
+      const fraction = coverage(i, j)
+      if (!fraction) continue
       const l = i * pitch, r = l + pitch
-      panel(l, head - 0.43 * fraction, r, head, -0.048, i >= 25 && i < 40 ? 0x438c81 : 0x539e91)
+      panel(f, l, head - 0.435 * fraction, r, head, -0.048, i >= 25 && i < 40 ? 0x57aea1 : 0x4ca293)
     }
   }
   for (let i = 0; i <= 65; i++) {

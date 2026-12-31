@@ -45,3 +45,33 @@ test('Park Avenue glass behind stone piers, two courses of individually framed l
     }
   }
 })
+
+test('4 Park Avenue: south railing pitch and scoop, pair of cut-in lights on the return', () => {
+  // Seven pale stems in the 500 px reading; their centers, not the shoulder posts.
+  const [[a, b, c], , [g, h, k]] = spec.fit.homography
+  for (let i = 0; i < 7; i++) {
+    const x = 17.76 + 0.36 * i
+    const stem = front(x, 10.76)
+    assert.ok(stem.z > 0.085 && stem.z < 0.11)
+    const px = (a * stem.x + b * stem.y + c) / (g * stem.x + h * stem.y + k)
+    assert.ok(Math.abs(px - (87 + 3 * i)) < 1)
+    near(front(x + 0.18, 10.76).z, -0.34)
+  }
+  near(front(17.58, 10.76).z, -0.34)
+  near(front(21.34, 11.24).z, 0.17)
+  near(front(21.34, 11.02).z, 0)
+  const side = d => probe([18, 14, -d], [-1, 0, 0])
+  for (const d of [2.1, 5.6]) {
+    near(side(d).x, 15.21)
+    near(side(d).kind, 9.375)
+  }
+  near(side(4).x, 15.39)
+})
+
+test('4 Park Avenue: upper podium heads project beyond the surrounds', () => {
+  for (const x of [7.48, 29.17, 52.2]) {
+    near(front(x, 15.56).z, 0.07)
+    near(front(x + 0.21, 15.56).z, 0.18)
+    near(front(x, 13.93).z, -0.05)
+  }
+})

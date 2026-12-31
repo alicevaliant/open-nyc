@@ -1,6 +1,11 @@
 import { lettering } from '../../lettering.js'
 import earcut from 'earcut'
-import { rowFrame } from '../../row-frame.js'
+import { brickFace, rowFrame } from '../../row-frame.js'
+import { panel } from '../../kit/panel.js'
+import { traceryBar } from '../../kit/rake.js'
+import { rectReveal, sashFrame } from '../../kit/sash.js'
+import { trimBands } from '../../kit/trim.js'
+import { roundel } from '../../kit/roundels.js'
 
 // Metres from West 47th. The party walls diverge from the frontage normal.
 function shell({ face, box, length: w }, { step, frontSlope, rearSlope, raises }) {
@@ -37,10 +42,6 @@ function rect(x, y, r, h) {
   return [[x, y], [r, y], [r, h], [x, h]]
 }
 
-function panel({ face }, x, y, r, h, z, color, kind = 0) {
-  face(rect(x, y, r, h).map(p => [...p, z]), color, kind)
-}
-
 // Flat brick with a shallow setback at every opening. The center light
 // has a circular head, with a round pane above the vertical divisions.
 function windows(f) {
@@ -61,6 +62,7 @@ function windows(f) {
     cut(rect(x, 0.12, r, 3.6), -0.24, dark)
     doors(f, x, r)
   }
+  for (const [x, r] of [[1.87, 2.52], [5, 5.68]]) box(x, -0.12, -0.01, r, 0.53, 0.038, 0xada496)
   for (const [x, r] of [[0.96, 1.95], [5.81, 6.86]]) {
     for (const [y, h] of [[5.24, 7.12], [7.86, 9.82], [10.27, 11.93]]) {
       cut(rect(x, y, r, h), -0.2, y < 6 ? 0x483741 : 0x526075, 9.375)
@@ -85,30 +87,55 @@ function windows(f) {
   rose(f)
   const ix = earcut(wall.flat(), holes)
   for (let i = 0; i < ix.length; i += 3)
-    face(ix.slice(i, i + 3).map(j => [...wall[j], 0]), buff)
+    face(ix.slice(i, i + 3).map(j => [...wall[j], 0]), buff, brickFace)
 }
 
 function doors(f, x, r) {
   const { box } = f, pair = r - x > 2, n = pair ? 2 : 1
-  const width = (r - x - 0.08) / n
+  const width = (r - x - 0.16) / n
+  const ochre = 0xd9ac47
+  sashFrame(f, x, 0.15, r, 3.6, {
+    stiles: [0.08, -0.19, -0.03, ochre], rails: [0.19, -0.19, -0.03, ochre], at: [3.41], inset: 0.08,
+  })
+  box(x, 3.54, -0.03, r, 3.6, 0.01, brass)
   for (let i = 0; i < n; i++) {
-    const a = x + 0.04 + width * i, b = a + width, c = (a + b) / 2
-    panel(f, a, 0.15, b - 0.018, 3.55, -0.199, brass)
-    for (let j = 0; j < 7; j++) {
-      const l = a + (width - 0.022) * j / 7
-      panel(f, l, 0.56, l + (width - 0.022) / 7 - 0.01, 3.54, -0.175, yellow)
+    const a = x + 0.08 + width * i, b = a + width - 0.012
+    // The two vision lights replace two full boards each. The door face
+    // stops at the opening; the dark glass sits behind the cut edges.
+    const count = pair ? 7 : 5, pitch = (b - a) / count
+    const first = i ? 1 : 4
+    panel(f, a, 0.15, b, 3.41, -0.155, brass)
+    for (let j = 0; j < count; j++) {
+      const l = a + pitch * j, end = l + pitch - 0.009
+      if (pair && (j === first || j === first + 1)) {
+        panel(f, l, 0.73, end, 2, -0.085, yellow)
+        panel(f, l, 2.74, end, 3.41, -0.085, yellow)
+      } else panel(f, l, 0.73, end, 3.41, -0.085, yellow)
     }
-    box(a, 0.18, -0.195, b - 0.023, 0.56, -0.14, 0xdfb753)
     if (pair) {
-      const t = c + (i ? -0.24 : 0.24)
-      panel(f, t - 0.17, 1.94, t + 0.17, 2.79, -0.151, brass)
-      panel(f, t - 0.145, 1.98, t + 0.145, 2.75, -0.13, 0x454146, 9.375)
+      const l = a + pitch * first, end = l + 2 * pitch - 0.009
+      rectReveal(f, l, 2, end, 2.74, { from: -0.085, to: -0.13, color: brass, light: [1.25, 0.64, 0.48, 0.64] })
+      panel(f, l, 2, end, 2.74, -0.13, 0x454146, 9.375)
     }
-    const k = pair && !i ? b - 0.13 : a + 0.12
-    for (const h of [1.31, 1.58]) box(k, h, -0.19, k + 0.034, h + 0.042, -0.046, dark)
-    box(k, 1.31, -0.063, k + 0.034, 1.61, -0.026, dark)
+    trimBands(f, a, b, [
+      [0.15, 0.2, 0, -0.15, -0.08, brass],
+      [0.2, 0.73, 0, -0.15, -0.062, 0xe6be67],
+      [0.73, 0.75, 0, -0.094, -0.058, 0xffdf8e],
+    ])
+    // The flanking pulls are on the two inner stiles.
+    const k = (pair ? !i : x < 2) ? b - 0.09 : a + 0.09
+    if (pair) {
+      for (const y of [1.48, 1.77]) box(k - 0.019, y - 0.019, -0.09, k + 0.019, y + 0.019, 0.04, dark)
+      const grip = [[-0.065, 1.45], [-0.065, 1.72], [-0.04, 1.76], [0, 1.77], [0.04, 1.76], [0.065, 1.72], [0.065, 1.45], [0, 1.48], [-0.065, 1.45]]
+      const point = ([u, y]) => [k + u, y]
+      for (let j = 1; j < grip.length; j++) {
+        traceryBar(f, point(grip[j - 1]), point(grip[j]), 0.022, 0.046, 0x664420, { back: 0.025, shade: dark })
+      }
+    } else {
+      for (const y of [1.31, 1.58]) box(k, y, -0.09, k + 0.034, y + 0.042, 0.014, dark)
+      box(k, 1.31, 0, k + 0.034, 1.61, 0.034, dark)
+    }
   }
-  box(x, 3.37, -0.2, r, 3.59, -0.086, 0xd9ac47)
   box(x, -0.12, -0.23, r, 0.15, 0.23, edge)
 }
 
@@ -125,15 +152,52 @@ function rim({ face }, x, y, r, width, depth, color, n = 24) {
 function roundels(f) {
   const { box } = f
   for (const x of [3.01, 3.61, 4.21, 4.81]) {
-    panel(f, x - 0.202, 5.81, x + 0.202, 6.97, -0.19, 0x896242, 9.25)
-    panel(f, x - 0.202, 4.47, x + 0.202, 5.58, -0.19, purple, 9.375)
-    for (const q of [-0.16, 0, 0.16]) {
-      const t = x + q
-      panel(f, t, 4.47, t + 0.012, 6.97, -0.17, lead)
-      rim(f, t, 5.16, 0.073, 0.018, -0.14, cream, 4)
+    const l = x - 0.20, r = x + 0.20
+    for (const [y, h] of [[4.50, 5.57], [5.83, 6.97]]) {
+      sashFrame(f, l - 0.04, y - 0.04, r + 0.04, h + 0.04, {
+        stiles: [0.04, -0.18, -0.055, cream], rails: [0.04, -0.18, -0.055, cream], at: [y - 0.04, h], inset: 0.04,
+      })
     }
-    for (const y of [4.6, 4.7, 5.38]) panel(f, x - 0.2, y, x + 0.2, y + 0.018, -0.16, lead)
-    for (const r of [0.131, 0.17]) rim(f, x, 6.34, r, 0.023, -0.12, cream)
+    panel(f, l, 5.83, r, 6.97, -0.19, 0x896242, 9.25)
+    for (const q of [-0.12, -0.04, 0.04, 0.12]) {
+      const t = x + q
+      for (const [bottom, top] of [[5.83, 6.97], [4.75, 5.57]])
+        panel(f, t - 0.008, bottom, t + 0.008, top, -0.17, lead)
+    }
+    for (const y of [4.75, 4.85, 5.46, 6.85]) panel(f, l, y, r, y + 0.018, -0.16, lead)
+    // Solid discs stop the vertical cames at the double rings.
+    roundel(f, { x, y: 6.34, segments: 20 }, ({ disc, band }) => {
+      disc(0.13, -0.135, 0xaa907c, 9.25)
+      band(0.13, -0.12, 0.15, -0.12, cream)
+      band(0.15, -0.12, 0.17, -0.12, purple)
+      band(0.17, -0.12, 0.19, -0.12, lead)
+    })
+    panel(f, l, 4.5, r, 4.73, -0.19, 0x554646)
+    panel(f, l, 4.75, r, 5.57, -0.19, 0x845738, 9.25)
+    if (x === 3.61 || x === 4.21) {
+      for (const q of [-0.12, -0.04, 0.04, 0.12]) {
+        roundel(f, { x: x + q, y: 5.15, segments: 4, scaleX: 0.7 }, ({ disc, band }) => {
+          disc(0.043, -0.15, purple)
+          band(0.043, -0.14, 0.065, -0.14, cream)
+        })
+      }
+    } else {
+      // The outer two lower lights have mirrored dark curves, not diamonds.
+      const side = x < 4 ? -1 : 1
+      const c = x - 0.06 * side
+      const point = (u, y) => [x + side * u, y]
+      const sweep = [point(0.2, 5.42), point(0.08, 5.35), point(0, 5.2), point(0.04, 5.03), point(0.09, 4.91), point(0.2, 4.86)]
+      for (let j = 1; j < sweep.length; j++) {
+        const a = sweep[j - 1], b = sweep[j]
+        f.face([[...a, -0.155], [...b, -0.155], [...point(0.2, 5.09), -0.155]], purple)
+        traceryBar(f, a, b, 0.018, -0.145, lead)
+      }
+      roundel(f, { x: c, y: 5.11, segments: 12 }, ({ disc, band }) => {
+        disc(0.096, -0.14, purple)
+        band(0.096, -0.135, 0.114, -0.135, lead)
+      })
+    }
+    trimBands(f, l, r, [[5.62, 5.7, 0.038, -0.16, 0.072, cream]])
   }
   for (const x of [2.71, 3.31, 3.91, 4.51, 5.11])
     box(x - 0.068, 4.39, -0.19, x + 0.068, 7.12, 0.048, cream)

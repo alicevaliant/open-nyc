@@ -1,5 +1,7 @@
 import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
+import { bars } from '../../kit/bars.js'
+import { rectReveal } from '../../kit/sash.js'
 import { panel } from '../../kit/panel.js'
 import { frontPlan } from '../../kit/plan.js'
 
@@ -47,8 +49,50 @@ function bridge(f) {
   }
 }
 
+// The return beyond the right-hand jamb has a much taller guard than
+// the three window baskets. Its far end disappears behind the wall.
+function sideBalcony(f) {
+  const { box } = f
+  const left = 17.65, right = 19.98, outer = -6.75, wall = -4.88
+  box(left,19.17,outer,right,19.37,wall,0xb7b9ae)
+  box(left,19.08,outer,right,19.17,outer+0.12,iron)
+  for (const x of [left,18.8,right-0.09]) box(x,19.08,outer+0.12,x+0.09,19.17,wall,iron)
+  const steel = 0x909896
+  for (const y of [19.46,20.51]) {
+    box(left,y,outer,right,y+0.06,outer+0.06,steel)
+    for (const x of [left,right-0.06]) box(x,y,outer+0.06,x+0.06,y+0.06,wall,steel)
+  }
+  bars(f,{ x:left+0.03, span:right-left-0.06, count:13, divisions:12 },i =>
+    i % 6 ? [[0.016,19.52,20.51,outer+0.014,outer+0.046,iron]]
+      : [[0.027,19.37,20.51,outer+0.003,outer+0.057,steel]])
+  for (const x of [left+0.03,right-0.03]) {
+    for (let i = 1; i < 10; i++) {
+      const z = outer+0.03+i*0.18
+      box(x-0.016,19.52,z-0.016,x+0.016,20.51,z+0.016,iron)
+    }
+  }
+}
+
+// Low, open metal baskets; the narrow side lights have a meeting rail,
+// but it doesn't cross the broad central pane.
+function basket(f,a,y,e,h,dividers) {
+  const { box } = f
+  const rail = y + (h-y)*(dividers.length === 1 ? 0.4 : 0.5)
+  box(a,rail-0.023,-0.13,dividers[0] ?? e,rail+0.023,-0.077,dark)
+  if (dividers.length === 2) box(dividers[1],rail-0.023,-0.13,e,rail+0.023,-0.077,dark)
+  const l = a-0.32, r = e-0.05, bays = dividers.length+1
+  const metal = 0x87918e
+  box(l,y-0.4,0,r,y-0.34,0.32,iron)
+  box(l,y+0.04,0.28,r,y+0.08,0.32,metal)
+  for (const x of [l,r-0.04]) box(x,y+0.04,0,x+0.04,y+0.08,0.28,metal)
+  bars(f,{ x:l+0.02, span:r-l-0.04, count:bays+1, divisions:bays },[
+    [0.019,y-0.34,y+0.04,0.28,0.32,metal],
+    [0.019,y-0.44,y-0.4,0,0.32,iron],
+  ])
+}
+
 function wall(f, l, r, top, openings, river = false) {
-  const { face, box } = f
+  const { box } = f
   const heights = [...new Set([16.47, top, ...openings.flatMap(([,b,,h]) => [b,h])])].sort((a,b) => a-b)
   for (let i = 1; i < heights.length; i++) {
     const y = heights[i-1], h = heights[i]
@@ -63,27 +107,15 @@ function wall(f, l, r, top, openings, river = false) {
     }
   }
   for (const [a,y,e,h] of openings) {
-    const corners = [[a,y],[e,y],[e,h],[a,h],[a,y]]
-    for (let j = 1; j <= 4; j++) {
-      const p = corners[j-1], q = corners[j]
-      face([[...p,0],[...q,0],[...q,-0.16],[...p,-0.16]], mortar, 0, 0.64)
-    }
+    rectReveal(f,a,y,e,h,{ to:-0.16, color:mortar, light:[0.85,0.61,0.44,0.67] })
     panel(f,a,y,e,h,-0.16,dark)
     panel(f,a+0.058,y+0.052,e-0.058,h-0.072,-0.132,river ? glass : 0x43576a,9.375)
-    const bars = river ? (e-a > 3 ? [0.12,0.25,0.71,0.85] : e-a > 2 ? [0.18,0.76] : e-a > 1 ? [0.32] : []) : [0.5]
-    for (const t of bars) {
-      const x = a + (e-a)*t
-      box(x-0.021,y,-0.15,x+0.021,h,-0.075,iron)
-    }
+    const splits = river ? (e-a > 3 ? [0.12,0.25,0.71,0.85] : e-a > 2 ? [0.18,0.76] : e-a > 1 ? [0.28] : []) : [0.5]
+    const dividers = splits.map(t => a + (e-a)*t)
+    for (const x of dividers) box(x-0.024,y,-0.15,x+0.024,h,-0.075,iron)
     if (!river) for (const t of [0.33,0.67]) panel(f,a,y+t*(h-y),e,y+t*(h-y)+0.025,-0.099,iron)
     box(a-0.049,y-0.069,-0.15,e+0.049,y,0.064,cap)
-    if (river && y > 19) {
-      box(a-0.09,y-0.12,0,e+0.09,y-0.072,0.34,iron)
-      box(a-0.09,y+0.37,0.31,e+0.09,y+0.405,0.34,iron)
-      for (let x = a-0.08; x < e+0.09; x += 0.128)
-        box(x,y-0.08,0.31,x+0.016,y+0.38,0.33,iron)
-      for (const x of [a-0.09,e+0.06]) box(x,y+0.37,0,x+0.03,y+0.405,0.34,iron)
-    }
+    if (river && y > 19) basket(f,a,y,e,h,dividers)
   }
 }
 
@@ -105,6 +137,8 @@ export function draw(batch, { ring }) {
   const end = rowFrame(batch, ring[1], ring[2], -0.68)
   const { face, box, length: w } = f
   bridge(f)
+  sideBalcony(f)
+  box(0,16.32,-0.04,w,16.47,0.052,0x9c9587)
   wall(f,0,3.35,23.6,[])
   wall(f,3.35,12.44,25.82,north.filter(([x]) => x < 12))
   wall(f,12.44,w,23.6,north.filter(([x]) => x > 12))
@@ -112,7 +146,7 @@ export function draw(batch, { ring }) {
   parapet(end,0,end.length,6)
   parapet(f,12.44,w,11)
   parapet(f,0,3.35,5)
-  for (const y of [16.48,23.37]) end.box(0,y,-0.06,end.length,y+0.074,0.06,cap)
+  for (const y of [16.48,18.69,21.3,23.37,23.74]) end.box(0,y,-0.06,end.length,y+0.084,0.08,cap)
   // Follow the short splayed returns of the mapped bay, not a rectangular infill.
   const plan = frontPlan(ring)
   const at = ([x,z],y) => [x,y,z]
