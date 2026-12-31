@@ -37,14 +37,14 @@
         667
       ],
       "sha256": "f36644b152c5f16a5858b0da4463e4f7ecab2f5d7ea5418e2858c9d827c66178",
-      "observed": "Oblique winter view. On both visible faces a pale clock with dark marks and hands sits above two slender lights under a single round head. Narrow columns with capitals, little peaked hoods over the corner panels, dentils below a projecting course, a band of blind arches, then a narrower stage with dark louvers. Below the front pair is a much wider concentric arch with pierced round details either side. Branches hide much of the lower church."
+      "observed": "Oblique winter view. On both visible faces a pale clock with dark marks and hands sits above two slender lights under a single round head. Narrow columns with capitals, little peaked hoods over the corner panels, dentils below a projecting course, a band of blind arches, then a narrower stage with dark louvers. Below the front pair is a much wider concentric arch with pierced round details either side. The two peaks at the near corner (about 214,245 and 239,245 px) cap inset rectangular fields. A small group of dark openings lies between and above each pair of lights. Several dark concentric steps show inside the pale outer arch. Branches hide much of the lower church."
     }
   ],
   "fit": {
     "scope": "9.319 m square, front and street-left elevations. The tower front is just ahead of the wider generated facade. No replacement of that facade or the nave.",
     "laser": "USGS point sample. Grade 7.23 m: median of 50 class-2 points from 1–4 m out and -8 to 18 m along the front. Of 754 points inside the square, 44 in the 38.3–39.8 m band above grade have median 39.23 m, radius 4.70 m; 71 at 42.4–43.4 m have median 42.62 m, radius 4.32 m. Used for projecting course and square shoulder respectively. A further 36 at 44.4–45.4 m have median 45.00 m. The 222 points above 48.68 m have median radius 2.86 m and reach 62.02 m, consistent with a narrower upper stage, not a square roof.",
     "seam": "Inferred supports extend from the measured shoulder to map y=48 under the existing octagon and corner pieces (3224339522 and 3224339480). Those generated parts to y=65 and 53 respectively do not follow the actual domed profile. Lower facade 3224339622, nave 3224339452 and remaining wings unchanged.",
-    "projection": "Approximate pinhole fit to both faces using 39.23 and 42.62 m course corners, with lower course allowed to vary. Front and left dials back-project to heights 33.66 and 34.23 m; use 34 m centered on each wall. Paired-light heads read near 30.8 m. Raised the lower arch crown by 0.19 m to bring it closer to the photograph. Pixel checks below show residuals up to about 13 px; these are not precise aperture measurements.",
+    "projection": "Approximate pinhole fit to both faces using 39.23 and 42.62 m course corners, with lower course allowed to vary. Front and left dials back-project to heights 33.66 and 34.23 m; use 34 m centered on each wall. Paired-light heads read near 30.8 m. Raised the lower arch crown by 0.19 m to bring it closer to the photograph. Pixel checks below show residuals up to about 13 px; these are not precise aperture measurements. A separate check using visible course corners and dials places the near hood tips near (215,243) and (246,244) px at 26.65 m, about 15 px lower than at 27.84 m.",
     "controlsPx": {
       "order": "read x,y; projected x,y",
       "frontDial": [
@@ -79,5 +79,5 @@
       ]
     }
   },
-  "caveats": "A partial elevation from 26 January 2011 (uploaded 27 January). The city record year 1900 differs from the Commons account of 1851–52 construction and 1913 alteration; no chronology inferred. Lower arch depth and termination, dial marks and hands, louver spacing and decorative sections simplified. The lower wall is plain below the visible arch study, not a reconstruction of the doors. Rear and opposite return unmeasured. The retained map parts are especially approximate at the crown and flanking elevations."
+  "caveats": "A partial elevation from 26 January 2011 (uploaded 27 January). The city record year 1900 differs from the Commons account of 1851–52 construction and 1913 alteration; no chronology inferred. Four steps approximate the inner mouldings in relief ahead of the map wall. Their depth, continuation down the jambs and termination are inferred. Hood returns, round shafts, small pierced patterns, dial marks and hands, louver spacing and decorative sections simplified. The lower wall is plain below the visible arch study, not a reconstruction of the doors. Rear and opposite return unmeasured. The retained map parts are especially approximate at the crown and flanking elevations."
 }

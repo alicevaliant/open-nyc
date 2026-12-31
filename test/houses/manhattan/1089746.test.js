@@ -49,3 +49,15 @@ test('161 Front: paired narrow and triple lights below the separate tower', () =
     assert.ok(Math.hypot(px - u, py - v) < 5)
   }
 })
+
+test('161 Front: perimeter stiles and a recessed joint only over the outer right division', () => {
+  for (let i = 0; i < 7; i++) {
+    const y = 24.6 - 2.61 * i
+    for (const x of [1.56, 3.74, 5.57, 9.07, 9.15]) near(front(x, y).z, -1.305)
+    for (const x of [1.64, 3.67, 5.64, 9.01]) near(front(x, y).z, -1.46)
+    // The broad divider lies at x ≈ 267 in the 90 px/m rectification.
+    for (const x of [261, 273]) near(front(x / 90, y).z, -1.29)
+    near(front(7.87, y + 0.95).z, -1.285)
+    for (const x of [6.68, 7.83, 7.91]) near(front(x, y + 0.95).z, -1.26)
+  }
+})

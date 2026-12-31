@@ -1,5 +1,9 @@
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
+import { cappedSteps } from '../../kit/entrances.js'
+import { sweptRail } from '../../kit/profiles.js'
+import { sashFrame } from '../../kit/sash.js'
+import { dividedLight } from '../../kit/windows.js'
 import { panel } from '../../kit/panel.js'
 import { wallPlan } from '../../facades.js'
 import { lettering } from '../../lettering.js'
@@ -27,7 +31,6 @@ function front(m, ring, f, holes) {
     for (let i = 0; i < ends.length; i += 2) masonry(ends[i], y, ends[i + 1], h)
     y = h
   }
-  box(0, 2.05, 0, w, 2.28, 0.192, stone)
   for (const x of [0.48, 4.35, 8.18, 12.05]) {
     box(x - 0.43, 2.28, 0, x + 0.43, 7.49, 0.115, 0x9e4736)
     masonry(x - 0.431, 2.28, x + 0.431, 7.49, 0.124, 1.04)
@@ -72,12 +75,31 @@ function light(f, hole, columns, rows, shade = false) {
   }
   box(l - 0.1, y - 0.135, 0, r + 0.1, y, 0.115, lintel)
   // A second, shallower set of bars stands in front of the glazing grid.
-  const color = rows === 8 ? cream : iron
+  const color = cream
   for (let i = 1; i <= 4; i++) {
     const x = l + i * (r - l) / 5
     box(x - 0.015, y, -0.04, x + 0.015, h, 0.022, color)
   }
   for (const t of [y + 0.31, h - 0.31]) box(l, t, -0.021, r, t + 0.024, 0.037, color)
+}
+
+function basement(f, hole) {
+  const [l, y, r, h] = hole, x = (l + r) / 2
+  reveal(f, hole, -0.23)
+  // Two small lights behind the fence, separated by a broad white stile.
+  for (const [a, b] of [[l, x - 0.08], [x + 0.08, r]]) {
+    dividedLight(f, a, y, b, h, -0.23, 0x35474d, {
+      trim: white, edges: false, bars: [
+        { columns: 3, z: -0.16, half: 0.015 },
+        { rows: 3, z: -0.138, half: 0.017 },
+      ],
+    })
+  }
+  sashFrame(f, ...hole, {
+    stiles: [0.081, -0.23, -0.049, white], rails: [0.075, -0.23, -0.043, white], at: [y, h - 0.075],
+  })
+  f.box(x - 0.08, y, -0.23, x + 0.08, h, -0.03, white)
+  f.box(l - 0.1, y - 0.135, 0, r + 0.1, y, 0.115, lintel)
 }
 
 function plaque(f, x, text) {
@@ -87,24 +109,57 @@ function plaque(f, x, text) {
   lettering(f, text, x, 6.096, 0.073, 0.965, 0.119, white, 1, 0)
 }
 
+// A raised lip turns back into each field. Mitre all four sides so the
+// broad head shadow and pale lower bevel meet the narrow side returns.
+function doorPanel(f, l, y, r, h) {
+  const rim = (d, z) => [[l + d, y + d, z], [r - d, y + d, z],
+    [r - d, h - d, z], [l + d, h - d, z]]
+  let a = rim(0, -0.094)
+  for (const [inset, z, light] of [
+    [0, -0.073, [0.58, 0.76, 1, 0.84]],
+    [0.018, -0.073, [1, 0.96, 0.93, 0.94]],
+    [0.048, -0.113, [1.04, 0.86, 0.59, 0.81]],
+  ]) {
+    const b = rim(inset, z)
+    for (let i = 0; i < 4; i++) {
+      const j = (i + 1) % 4
+      f.face([a[i], a[j], b[j], b[i]], white, 0, light[i])
+    }
+    a = b
+  }
+  f.face(a, 0xe5e4df)
+}
+
+function doorLeaf(f, l, y, r, h) {
+  const flat = (a, s, b, t) => panel(f, a, s, b, t, -0.094, white)
+  const mid = (l + r) / 2
+  let bottom = y
+  for (const [s, t] of [[2.51, 3.115], [3.33, 4.57], [4.83, 5.53]]) {
+    flat(l, bottom, r, s)
+    flat(l, s, l + 0.118, t)
+    doorPanel(f, l + 0.118, s, mid - 0.057, t)
+    flat(mid - 0.057, s, mid + 0.057, t)
+    doorPanel(f, mid + 0.057, s, r - 0.118, t)
+    flat(r - 0.118, s, r, t)
+    bottom = t
+  }
+  flat(l, bottom, r, h)
+}
+
 function entrance(f, hole, tablet) {
   const [l, y, r, h] = hole, { box, face } = f, x = (l + r) / 2
   reveal(f, hole, -0.16)
   panel(f, l, y, r, h, -0.16, grey)
   box(l - 0.17, h, 0, r + 0.17, h + 0.415, 0.147, lintel)
-  for (const a of [l, x]) {
-    box(a + 0.012, y, -0.16, a + 1.038, h, -0.12, white)
-    for (const b of [a + 0.109, a + 0.563]) {
-      for (const [s, t] of [[2.54, 3.17], [3.35, 4.57], [4.83, 5.51]]) {
-        panel(f, b, s, b + 0.338, t, -0.113, 0xe6e4df)
-        for (const c of [b, b + 0.31]) box(c, s, -0.117, c + 0.028, t, -0.083, cream)
-        box(b, t - 0.042, -0.116, b + 0.338, t, -0.073, grey)
-        box(b, s, -0.116, b + 0.338, s + 0.041, -0.062, white)
-      }
-    }
+  doorLeaf(f, l, y, x - 0.012, h)
+  doorLeaf(f, x + 0.012, y, r, h)
+  for (const a of [l, r - 0.036]) {
+    box(a, y, -0.135, a + 0.036, h, -0.065, cream)
+    for (const t of [2.53, 3.46, 4.37]) box(a, t, -0.065, a + 0.036, t + 0.14, -0.037, grey)
   }
-  panel(f, l, 4.72, r, 4.754, -0.09, grey)
-  for (const a of [x - 0.069, x + 0.025]) box(a, 4.63, -0.12, a + 0.044, 4.72, -0.045, iron)
+  box(l, 4.72, -0.094, r, 4.76, -0.04, white)
+  panel(f, l, 4.682, r, 4.72, -0.089, grey)
+  for (const a of [x - 0.061, x + 0.024]) box(a, 4.63, -0.094, a + 0.037, 4.72, -0.045, iron)
   // A circular relief, not a reproduction of the insignia.
   reveal(f, tablet, -0.078)
   panel(f, ...tablet, -0.078, 0x9d5742)
@@ -116,25 +171,32 @@ function entrance(f, hole, tablet) {
   }
 }
 
-function steps({ box, face }) {
-  for (let i = 0; i < 12; i++) {
-    const z = 0.55 + i * 0.3, y = 2.28 - i * 0.19
-    box(4.87, -0.34, i ? z - 0.3 : 0, 7.69, y, z, 0x51453d)
-    box(4.86, y - 0.041, z - 0.28, 7.7, y, z + 0.044, grey)
-    for (const x of [4.91, 7.65]) {
-      box(x - 0.019, y, z - 0.028, x + 0.019, y + 0.85, z + 0.011, iron)
-      box(x - 0.014, y, z - 0.174, x + 0.014, y + 0.924, z - 0.14, iron)
-    }
-  }
+function steps(f) {
+  const { box, face } = f
+  // Break the projecting belt at the landing. Each lighter nosing caps,
+  // rather than overlaps, the top of its dark riser.
+  box(0, 2.05, 0, 4.86, 2.28, 0.192, stone)
+  box(7.7, 2.05, 0, f.length, 2.28, 0.192, stone)
+  box(4.87, -0.34, 0, 7.69, 2.22, 0.55, 0x423c35)
+  box(4.86, 2.22, 0, 7.7, 2.28, 0.594, lintel)
+  const foot = cappedSteps(f, {
+    start: 0.55, height: 2.28, risers: 12, run: 0.3, bottom: -0.34, thickness: 0.06,
+    nosing: 0.044, body: [4.87, 7.69, 0x423c35], tread: [4.86, 7.7, 0x9f9983],
+  })
   for (const x of [4.91, 7.65]) {
-    box(x - 0.031, 3.1, 0, x + 0.031, 3.167, 0.56, iron)
-    box(x - 0.035, 0.19, 3.82, x + 0.035, 1.072, 3.89, iron)
-    const slope = (y, z) => [[-0.032, 0], [0.032, 0], [0.032, 0.068], [-0.032, 0.068]]
-      .map(([s, t]) => [x + s, y + t, z])
-    const a = slope(3.1, 0.55), b = slope(1.01, 3.85)
-    for (let i = 0; i < 4; i++) {
-      const j = (i + 1) % 4
-      face([a[i], b[i], b[j], a[j]], iron)
+    const underside = sweptRail(f, x, {
+      path: [[0, 3.1], [0.55, 3.1], [foot, 1.01]],
+      section: [[-0.032, 0, iron], [0.032, 0, iron], [0.032, 0.068, 0x433e3e], [-0.032, 0.068, iron]],
+    })
+    function upright(z, y, half) {
+      box(x - half, y, z - half, x + half, underside(z) + 0.025, z + half, iron)
+    }
+    for (const z of [0.06, 0.18, 0.3, 0.42]) upright(z, 2.28, 0.016)
+    upright(0.55, 2.28, 0.034)
+    for (let i = 1; i <= 11; i++) {
+      const z = 0.55 + i * 0.3, y = 2.28 - i * 0.19
+      upright(z - 0.15, y, 0.016)
+      upright(z, y, i === 11 ? 0.035 : 0.019)
     }
   }
   for (const h of [0.22, 1.08]) box(0.03, h, 3.48, 4.87, h + 0.04, 3.53, iron)
@@ -217,7 +279,7 @@ export function draw(m, { ring, fit, front: { openings } }) {
   light(f, right, 5, 8)
   light(f, upperLeft, 4, 3, true)
   light(f, upperRight, 4, 3)
-  light(f, low, 4, 4)
+  basement(f, low)
   f.box(1.51, 1.59, 0, 3.28, 1.813, 0.101, stone)
   plaque(f, 2.395, 'WEST 44TH ST')
   plaque(f, 10.135, 'U.P.CHURCH')

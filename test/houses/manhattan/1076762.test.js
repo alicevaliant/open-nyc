@@ -40,3 +40,25 @@ test('524 Fort Washington: two six-light banks, medallion, menorah and portals',
   near(front(4.64, 8.4).depth, -0.15)
   for (let i = -3; i <= 3; i++) near(front(4.66 + i * 0.23, 11.9).depth, -0.065)
 })
+
+test('524 Fort Washington: squared stone head and stepped metal rim at the smaller opening', () => {
+  near(front(2.8, 4.29).depth, -0.136)
+  near(front(2.8, 4.39).depth, 0)
+  near(front(7.3, 3.49).depth, -0.045)
+  near(front(7.3, 3.44).depth, 0.02)
+  near(front(7.3, 3.36).depth, 0.24)
+  for (const x of [6.65, 8.15]) {
+    near(front(x, 3.36).depth, -0.09)
+    near(front(x, 3.45).depth, 0)
+  }
+})
+
+test('524 Fort Washington: light strips continue behind mullions at three distinct levels', () => {
+  for (const [x, y] of [[3.67, 9.93], [3.67, 6.46], [6.1, 6.85]]) {
+    near(front(x, y).depth, 0.19)
+    near(front(x + 0.3, y).depth, 0.206)
+  }
+  near(front(2.4, 9.93).depth, 0.042)
+  near(front(2, 6.01).depth, 0.16)
+  near(front(2, 9.16).depth, 0.206)
+})

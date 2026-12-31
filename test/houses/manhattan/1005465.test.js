@@ -55,6 +55,29 @@ test('Broome Street: paired recessed lights, thresholds and central rose align t
   near(top(3.14, -0.82).y, 0.19)
 })
 
+test('Broome Street: relief, stepped shoulders and four recessed transoms', () => {
+  const check = projection(spec.sources[0].controlsPx, 6.304, 9.78)
+  check(3.13, 3.82, 246, 507)
+  check(3.64, 3.82, 283, 507)
+  check(3.904, 3.26, 300, 546)
+  near(front(3.13, 3.82).z, 0.063) // cleft between the tablets
+  for (const sign of [-1, 1]) {
+    const relief = (r, y) => front(3.13 + sign * r, y).z
+    near(relief(0.077, 4.01), 0.178)
+    near(relief(0.42, 3.82), 0.144)
+    near(relief(0.61, 3.82), 0.107)
+    near(relief(0.75, 3.82), 0.179)
+    near(relief(0.98, 2.5), 0.179)
+    assert.ok(relief(0.63, 3.47) > 0.09)
+  }
+  for (const x of [1.01, 5.27]) {
+    for (const y of [4.04, 7.31]) {
+      near(front(x, y + 0.04).z, -0.151)
+      near(front(x, y + 0.21).z, -0.33)
+    }
+  }
+})
+
 test('Broome Street: rear fall and three rooftop rises on the notched footprint', () => {
   near(top(3, 2).y, 9.47 - 0.03163 * 2)
   near(top(3, 18).y, 9.47 - 0.03163 * 18)

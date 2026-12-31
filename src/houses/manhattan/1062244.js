@@ -1,4 +1,9 @@
-import { rowFrame } from '../../row-frame.js'
+import { brickFace, rowFrame } from '../../row-frame.js'
+import { archHead } from '../../kit/arches.js'
+import { cappedSteps } from '../../kit/entrances.js'
+import { panel } from '../../kit/panel.js'
+import { traceryBar } from '../../kit/rake.js'
+import { sashFrame } from '../../kit/sash.js'
 
 const brick = 0xbea47b, stone = 0xece2cf, shade = 0x9a8b78, ashlar = 0x958875
 const gold = 0xcda548, iron = 0x292625, wood = 0x774220, copper = 0x80a5a9
@@ -9,7 +14,8 @@ function nave({ face, box, length }) {
   const plan = [[0, 0], [length, 0], [7.987, -19.648], [0.293, -19.648]]
   const roof = plan.map(([x, z]) => [x, 8.95 + 0.023 * z, z])
   face(roof, 0x716e69, 5)
-  face([[0, 8.8, 0], [length, 8.8, 0], roof[1], roof[0]], 0x776d5d)
+  // The two low returns need fascia; the center is behind the brick gable.
+  for (const [a, b] of [[0, 1.62], [6.08, length]]) panel({ face }, a, 8.8, b, 8.95, 0, 0x776d5d)
   for (let i = 1; i <= 3; i++) {
     const j = (i + 1) % 4
     face([[plan[i][0], -0.5, plan[i][1]], [plan[j][0], -0.5, plan[j][1]], roof[j], roof[i]], brick, 1, 0.84)
@@ -18,7 +24,7 @@ function nave({ face, box, length }) {
   const heights = [[0, 8.8], [1.62, 8.8], [1.62, 9.52], [cx, 10.4], [6.08, 9.52], [6.08, 8.8], [length, 8.8]]
   for (let i = 1; i < heights.length; i++) {
     const [a, h] = heights[i - 1], [b, k] = heights[i]
-    if (a !== b) face([[a, 8, 0], [b, 8, 0], [b, k, 0], [a, h, 0]], brick, 1)
+    if (a !== b) face([[a, 8, 0], [b, 8, 0], [b, k, 0], [a, h, 0]], brick, brickFace)
     face([[a, h, 0], [b, k, 0], [b, k, -0.66], [a, h, -0.66]], 0x7d7464, 5)
     if (a === b) continue
     for (const [offset, depth, thickness, tint] of [[-0.34, 0.1, 0.085, shade], [-0.255, 0.2, 0.19, stone], [-0.065, 0.24, 0.065, 0x625847]]) {
@@ -65,9 +71,56 @@ function cupola({ face, box }) {
   face([[3.78, 15.76, -2.48], [4.1, 15.61, -2.48], [4.1, 15.68, -2.48], [3.78, 15.83, -2.48]], gold)
 }
 
-function front({ box, face, length }) {
-  const panel = (a, y, b, h, z, tint, kind = 0) =>
-    face([[a, y, z], [b, y, z], [b, h, z], [a, h, z]], tint, kind)
+// Match the horizontal brick coordinate across the wall and all three spandrels.
+function spandrel({ face }, x, spring, radius, segments) {
+  const p = i => [x + radius * Math.cos(i * Math.PI / segments), spring + radius * Math.sin(i * Math.PI / segments), 0]
+  for (let i = 0; i < segments; i++) {
+    const a = p(i + 1), b = p(i)
+    face([a, b, [b[0], 8, 0], [a[0], 8, 0]], brick, brickFace)
+  }
+}
+
+// Six equal lights below each dark semicircle. Carry the glass setback
+// through the spring and step the pale hood out from the brickwork.
+function sideLight(f, left, x, right) {
+  const sill = 2.05, spring = 6.25, radius = 0.36
+  const a = x - radius, b = x + radius
+  panel(f, left, -0.45, right, 0.98, 0, ashlar)
+  panel(f, left, 0.98, right, sill, 0, brick, brickFace)
+  for (const [l, r] of [[left, a], [b, right]]) panel(f, l, sill, r, 8, 0, brick, brickFace)
+  for (const t of [a, b])
+    f.face([[t, sill, 0], [t, spring, 0], [t, spring, -0.16], [t, sill, -0.16]], shade)
+  panel(f, a, sill, b, spring, -0.16, 0x202b32, 9.375)
+  sashFrame(f, a, sill, b, spring, {
+    stiles: [0.046, -0.15, -0.06, 0xb7ac97],
+    rails: [0.07, -0.15, -0.045, stone], inset: 0.046,
+    at: Array.from({ length: 6 }, (_, i) => sill + (i + 1) * (spring - sill) / 6 - 0.035),
+  })
+  f.box(a - 0.025, 1.89, -0.16, b + 0.025, sill, 0.095, 0x99805f)
+  const segments = 16
+  spandrel(f, x, spring, radius, segments)
+  archHead(f, { x, spring, radius, segments }, head => {
+    head.fan(-0.16, 0x232425)
+    head.band(0, -0.16, 0, 0.05, shade)
+    head.band(0, 0.05, 0.055, 0.05, stone)
+    head.band(0.055, 0.05, 0.125, 0.14, shade)
+    head.band(0.125, 0.14, 0.24, 0.14, stone)
+    head.band(0.24, 0.14, 0.24, 0, shade)
+  })
+}
+
+// Taper back to the wall below the ends of the pointed hood.
+function bracket({ box, face }, x) {
+  box(x - 0.11, 4.43, 0, x + 0.11, 4.52, 0.67, stone)
+  box(x - 0.085, 4.33, 0, x + 0.085, 4.43, 0.6, 0xd5c6ad)
+  const a = x - 0.06, b = x + 0.06
+  for (const t of [a, b]) face([[t, 3.43, 0], [t, 3.43, 0.1], [t, 4.33, 0.54], [t, 4.33, 0]], shade)
+  face([[a, 3.43, 0.1], [b, 3.43, 0.1], [b, 4.33, 0.54], [a, 4.33, 0.54]], stone)
+  box(x - 0.07, 3.36, 0, x + 0.07, 3.43, 0.13, stone)
+}
+
+function front(f) {
+  const { box, face, length } = f
   // Circular mouldings; raise only the outer archivolt to a point at the crown.
   function arc(x, y, inner, outer, color, full = false) {
     function p([r, z, rise = 0], i) {
@@ -80,34 +133,15 @@ function front({ box, face, length }) {
       face(points, color)
     }
   }
-  // Open central recess. The pair of vertical lights sit in dark sash pockets.
-  for (const [a, b] of [[0, 2.39], [5.31, length]]) {
-    panel(a, -0.45, b, 0.98, 0, ashlar)
-    panel(a, 0.98, b, 8, 0, brick, 1)
-  }
-  panel(2.39, -0.45, 5.31, 8, -0.32, shade)
-  for (let i = 0; i < 24; i++) {
-    const p = j => [cx + 1.46 * Math.cos(j * Math.PI / 24), 4.52 + 1.46 * Math.sin(j * Math.PI / 24), 0]
-    const a = p(i + 1), b = p(i)
-    face([a, b, [b[0], 8, 0], [a[0], 8, 0]], brick, 1)
-  }
-  for (const x of [1.1, 6.59]) {
-    const a = x - 0.34, b = x + 0.34
-    panel(a - 0.04, 2.04, b + 0.04, 6.32, 0.018, iron)
-    panel(a, 2.08, b, 6.32, 0.026, 0x26343c, 9.375)
-    arc(x, 6.32, [0, 0.03], [0.34, 0.03], 0x242a2c)
-    for (const [l, r, z, tint] of [[0.34, 0.39, 0.06, stone], [0.39, 0.46, 0.095, shade], [0.46, 0.56, 0.14, stone]])
-      arc(x, 6.32, [l, z], [r, z], tint)
-    for (let k = 1; k <= 6; k++) {
-      const y = 2.05 + k * 0.71
-      box(a, y - 0.033, 0.031, b, y + 0.033, 0.077, stone)
-    }
-    box(a - 0.055, 1.9, 0, b + 0.055, 2.06, 0.13, ashlar)
-  }
+  sideLight(f, 0, 1.1, 2.39)
+  sideLight(f, 5.31, 6.59, length)
+  panel(f, 2.39, -0.45, 5.31, 8, -0.32, shade)
+  spandrel(f, cx, 4.52, 1.46, 24)
+  for (const x of [cx - 1.68, cx + 1.68]) bracket(f, x)
   for (const x of [2.61, 5.09]) {
     box(x - 0.26, 0.98, -0.31, x + 0.26, 4.55, 0.19, shade)
     box(x - 0.216, 0.98, 0.19, x + 0.216, 4.55, 0.21, 0xd5c6ad)
-    for (let y = 1.43; y < 4.5; y += 0.52) panel(x - 0.216, y, x + 0.216, y + 0.018, 0.22, shade)
+    for (let y = 1.43; y < 4.5; y += 0.52) panel(f, x - 0.216, y, x + 0.216, y + 0.018, 0.22, shade)
     box(x - 0.31, 4.41, 0.17, x + 0.31, 4.55, 0.37, stone)
   }
   for (const [inner, outer, tint] of [
@@ -116,15 +150,18 @@ function front({ box, face, length }) {
     [[1.36, 0.2], [1.57, 0.67], 0x58746b], [[1.57, 0.67], [1.79, 0.67, 0.59], stone],
     [[1.79, 0.67, 0.59], [1.79, 0, 0.59], shade],
   ]) arc(cx, 4.52, inner, outer, tint)
-  panel(2.86, 0.98, 4.84, 4.52, -0.24, wood)
+  panel(f, 2.86, 0.98, 4.84, 4.52, -0.24, wood)
+  const carving = 0x8c5225
   for (const x of [3.37, 4.33]) {
     box(x - 0.46, 1, -0.23, x + 0.46, 3.88, -0.18, 0xa96b32)
-    for (const [b, t] of [[1.19, 1.78], [1.88, 3.71]]) {
-      panel(x - 0.35, b, x + 0.35, t, -0.165, wood)
-      panel(x - 0.31, b + 0.04, x + 0.31, t - 0.04, -0.158, 0xba7b40)
+    for (const [b, t] of [[1.1, 1.36], [1.45, 3.71]]) {
+      panel(f, x - 0.35, b, x + 0.35, t, -0.165, wood)
+      panel(f, x - 0.31, b + 0.04, x + 0.31, t - 0.04, -0.158, 0xba7b40)
     }
-    box(x - 0.04, 2.3, -0.15, x + 0.04, 3.52, -0.105, wood)
-    box(x - 0.23, 3.2, -0.15, x + 0.23, 3.28, -0.1, wood)
+    box(x - 0.055, 1.76, -0.16, x + 0.055, 3.48, -0.115, carving)
+    for (const [y, half] of [[3.34, 0.14], [3.06, 0.23]])
+      box(x - half, y - 0.055, -0.16, x + half, y + 0.055, -0.095, carving)
+    traceryBar(f, [x - 0.16, 2.33], [x + 0.16, 2.14], 0.104, -0.095, carving, { back: -0.16, shade: 0x532f16 })
     const latch = x < cx ? 3.75 : 3.95
     box(latch - 0.036, 1.94, -0.18, latch + 0.036, 2.27, -0.04, iron)
   }
@@ -140,7 +177,12 @@ function front({ box, face, length }) {
   }
   box(cx - 0.025, 6.84, 0.64, cx + 0.025, 7.16, 0.7, gold)
   box(cx - 0.1, 7.02, 0.64, cx + 0.1, 7.065, 0.7, gold)
-  for (let i = 0; i < 6; i++) box(2.19, -0.28, -0.32, 5.51, 1 - i / 6, 1.14 + 0.31 * i, 0xa59a86)
+  box(2.19, -0.28, -0.32, 5.51, 0.94, 1.1, shade)
+  box(2.19, 0.94, -0.32, 5.51, 1, 1.14, 0xb8aa95)
+  cappedSteps(f, {
+    start: 1.1, height: 1, risers: 6, run: 0.31, bottom: -0.28, thickness: 0.06, nosing: 0.04,
+    body: [2.19, 5.51, shade], tread: [2.19, 5.51, 0xb8aa95],
+  })
   for (const x of [2.22, 5.48]) {
     for (let i = 0; i <= 10; i++) {
       const z = 0.42 + i * 0.223

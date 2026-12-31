@@ -47,6 +47,29 @@ test('446 West 36th: three recessed arch heads with higher central key and proje
   close(top(3.635, 0.1).y, 15.03)
 })
 
+test('only the centre arch has a rail above the spring; five bosses cross the beam', () => {
+  for (const x of [1.33, 6.18]) {
+    assert.equal(front(x, 9.41).kind, 9.375)
+    close(front(x, 9.41).d, 0.18)
+  }
+  for (const x of [3.13, 3.74, 4.35]) close(front(x, 9.41).d, 0.059)
+  for (const x of [0.62, 2.17, 3.72, 5.27, 6.82]) {
+    close(front(x, 7.13).d, -0.164)
+    close(front(x + 0.12, 7.13).d, -0.148)
+  }
+})
+
+test('painted plinth steps back under the sign and frames the right blind panel', () => {
+  close(front(1.53, 2.34).d, -0.023)
+  close(front(1.53, 2.47).d, 0.052)
+  close(front(0.21, 2.47).d, -0.104)
+  close(front(5.7, 2.74).d, -0.066)
+  close(front(5.7, 2.87).d, 0.148)
+  close(front(6.4, 2.87).d, 0.052)
+  close(front(3.5, 1.55).d, 0.146)
+  for (const x of [3.43, 3.575]) close(front(x, 1.04).d, -0.017)
+})
+
 test('the shallow central valley and two raised patches are distinct from the gable', () => {
   for (const [d, h] of [[2, 11.21], [14.686, 10.62], [27, 11.068]]) {
     const surface = top(5, d)

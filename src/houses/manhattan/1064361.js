@@ -1,9 +1,31 @@
 import earcut from 'earcut'
-import { rowFrame } from '../../row-frame.js'
+import { archHead } from '../../kit/arches.js'
+import { panel } from '../../kit/panel.js'
+import { sashFrame } from '../../kit/sash.js'
+import { trimBands } from '../../kit/trim.js'
+import { brickFace, rowFrame } from '../../row-frame.js'
 import { frontPlan } from '../../kit/plan.js'
 
 const stone = 0xd7cdbb, ash = 0xb6aa99, trim = 0xe7ddca, shade = 0x887e70
 const glass = 0x3f5059, grille = 0x504d4a, roof = 0x89857d
+
+// One shallow blind recess above the lights and on the upper deck.
+// The curved lining and the two straight reveals meet at the spring.
+function blindArch(f, x, bottom, spring, radius, wall) {
+  const field = 0xccbfad, inset = wall + 0.025, front = wall + 0.125
+  const width = 0.105
+  panel(f, x - radius, bottom, x + radius, spring, inset, field)
+  archHead(f, { x, spring, radius, segments: 8 }, ({ fan, band }) => {
+    fan(inset, field)
+    band(0, inset, 0, front, shade)
+    band(0, front, width, front, stone)
+    band(width, front, width, wall, ash)
+  })
+  for (const side of [-1, 1]) {
+    const a = x + side * radius, b = a + side * width
+    f.box(Math.min(a, b), bottom, wall, Math.max(a, b), spring, front, stone)
+  }
+}
 
 // West 185th Street: one pierced panel per bay. The reveal around each
 // dark almond is faceted, not a texture copied across the elevation.
@@ -40,18 +62,18 @@ function portal(f, x) {
     const h = c + Math.sign(x - c) * 0.31
     box(h - 0.023, 1.14, 0.21, h + 0.023, 1.58, 0.33, 0xb99461)
   }
-  box(x - 0.86, 3.75, 0.14, x + 0.86, 3.94, 0.35, trim)
-  box(x - 0.87, 4.92, 0.16, x + 0.87, 5.08, 0.37, stone)
-  for (let i = -4; i <= 4; i++) {
-    const c = x + 0.18 * i
-    face([[c, 5.13, 0.26], [c + 0.085, 5.24, 0.26], [c, 5.35, 0.26], [c - 0.085, 5.24, 0.26]], shade)
+  // The right-hand lintel casts a second shadow below the relief band.
+  trimBands(f, x - 0.81, x + 0.81, [
+    [3.75, 3.94, 0.05, 0.14, 0.39, ash],
+    [4.72, 4.94, 0.03, 0.16, 0.36, stone],
+    [4.94, 5.04, 0.06, 0.17, 0.41, ash],
+    [5.28, 5.36, 0.04, 0.17, 0.33, ash],
+  ])
+  for (let i = -3; i <= 3; i++) {
+    const c = x + 0.22 * i
+    face([[c, 5.04, 0.2], [c + 0.105, 5.16, 0.2], [c, 5.28, 0.2], [c - 0.105, 5.16, 0.2]], ash)
   }
-  // Shallow pointed field over the tracery.
-  for (const s of [-1, 1]) {
-    const c = x + s * 0.51
-    box(c - 0.047, 9.81, 0.16, c + 0.047, 11.37, 0.24, ash)
-    face([[c - s * 0.05, 11.35, 0.24], [c + s * 0.05, 11.35, 0.24], [x, 11.77, 0.24], [x, 11.66, 0.24]], ash)
-  }
+  blindArch(f, x, 9.81, 11.25, 0.43, 0.19)
 }
 
 function cap({ face }) {
@@ -81,9 +103,17 @@ export function draw(batch, { ring }) {
   box(3.8, 11.36, -23.88, 21.65, 15.7, -5.92, stone)
   box(3.8, 15.66, -6.16, 21.65, 16.97, -5.92, stone)
   box(21.43, 15.66, -23.88, 21.65, 16.97, -6.16, stone)
-  for (const x of [7.5, 10.1, 12.7, 15.3, 17.9, 20.9]) {
-    box(x - 0.13, 11.34, -5.96, x + 0.13, 17.14, -5.79, ash)
+  // Three high blind arches with paired ribs and a narrower corner field.
+  for (const x of [9.68, 12.05, 14.34]) {
+    for (const r of [x - 0.15, x + 0.15]) {
+      box(r - 0.064, 11.34, -5.96, r + 0.064, 17.14, -5.75, ash)
+    }
+    blindArch(f, x + 0.81, 11.37, 16.24, 0.37, -5.92)
   }
+  for (const x of [7.5, 16.53, 20.48, 21.55]) {
+    box(x - 0.095, 11.34, -5.96, x + 0.095, 17.14, -5.75, ash)
+  }
+  blindArch(f, 21.02, 11.37, 15.26, 0.31, -5.92)
   cap(f)
 
   // Proud stone skin clears the existing western tile buffer. The low
@@ -94,9 +124,7 @@ export function draw(batch, { ring }) {
   box(20.04, 11.35, -6.69, 20.28, 12, 0.14, stone)
   box(5.07, 11.93, -0.1, 20.31, 12.08, 0.255, ash)
   for (const [l, r] of [[5.15, 9.2], [16.91, 20.2]]) {
-    for (let y = 0.28; y < 11.22; y += 0.15) {
-      face([[l, y, 0.197], [r, y, 0.197], [r, y + 0.012, 0.197], [l, y + 0.012, 0.197]], 0xc9bfad)
-    }
+    panel(f, l, 0.28, r, 11.22, 0.202, stone, brickFace)
     for (let x = l + 0.22; x < r; x += 0.33) box(x - 0.048, 11.33, 0.18, x + 0.048, 11.83, 0.24, ash)
   }
   const ribs = [9.58, 11.91, 14.23, 16.56]
@@ -111,7 +139,9 @@ export function draw(batch, { ring }) {
   box(8.96, -0.34, 0.72, 16.76, 0.06, 1.02, stone)
 
   // Barred opening on the low wing and divided light on the setback.
-  box(22.6, 0, 0.15, 23.88, 6.19, 0.202, ash)
+  panel(f, 20.3, 0, 22.59, 6.14, 0.183, stone, brickFace)
+  panel(f, 23.89, 0, w, 6.14, 0.183, stone, brickFace)
+  box(22.6, 0, 0.15, 23.88, 6.19, 0.202, 0xc9bca9)
   box(22.72, 2.24, 0.19, 23.76, 4.18, 0.24, glass, 9.375)
   for (let i = 0; i < 8; i++) box(22.76 + 0.135 * i, 2.23, 0.23, 22.79 + 0.135 * i, 4.18, 0.31, grille)
   for (const y of [2.21, 2.98, 3.86, 4.17]) box(22.69, y, 0.22, 23.78, y + 0.047, 0.32, grille)
@@ -120,13 +150,21 @@ export function draw(batch, { ring }) {
   box(20.25, 6.5, -3.74, 20.34, 9.3, -2.47, glass, 9.375)
   box(20.32, 6.5, -3.13, 20.39, 9.3, -3.07, ash)
   box(20.32, 8.17, -3.74, 20.39, 8.24, -2.47, ash)
-  for (const [x, y, z] of [[23.24, 5.72, 0.215], [23.55, 11.4, -6.53]]) {
-    for (const t of [-1, 1]) {
-      const c = x + t * 0.41
-      box(c - 0.038, y - 1.55, z - 0.08, c + 0.038, y, z + 0.04, stone)
-      face([[c + 0.039, y, z], [c - 0.039, y, z], [x - 0.039, y + 0.29, z], [x + 0.039, y + 0.29, z]], shade)
-    }
-  }
+  // Extend the wing reveals to the blind fields, not through the glazing.
+  blindArch(f, 23.24, 4.21, 5.53, 0.31, 0.202)
+  blindArch(f, 23.55, 9.49, 11.29, 0.35, -6.62)
+  sashFrame(f, 22.59, 0, 23.89, 6.19, { stiles: [0.125, 0.15, 0.36, stone] })
+  sashFrame(f, 22.67, 6.4, 24.42, 11.95, { stiles: [0.127, -6.68, -6.42, stone] })
+  trimBands(f, 22.71, 23.77, [
+    [2.15, 2.23, 0.03, 0.19, 0.37, ash],
+    [4.18, 4.29, 0.02, 0.18, 0.38, stone],
+  ])
+  trimBands(f, 22.8, 24.29, [
+    [7.28, 7.42, 0.04, -6.68, -6.39, ash],
+    [9.42, 9.53, 0.05, -6.67, -6.41, trim],
+  ])
+  box(20.26, 6.14, 0.15, w, 6.28, 0.38, ash)
+  box(21.65, 11.88, -6.69, 26.05, 12.03, -6.39, ash)
   for (const x of [22.84, 23.18, 23.92, 24.25]) box(x - 0.035, 7.4, -6.63, x + 0.035, 9.46, -6.5, trim)
   for (const y of [7.41, 8.35, 9.37]) box(22.82, y, -6.63, 24.29, y + 0.059, -6.48, trim)
   for (let i = 0; i < 5; i++) {

@@ -25,7 +25,7 @@ test('80 Chambers: fit the larger Broadway polygon only; its clipped copy adds n
   assert.equal(parts({ ...spec.bufferCopy, bin: 0 })[0], undefined)
 })
 
-test('80 Chambers: low L-shaped terrace and two groups of four recessed lights per tier', () => {
+function broadwayMesh() {
   const m = new Batch()
   parts(spec)[1](m)
   const { position, detail, index } = m.pack()
@@ -39,7 +39,11 @@ test('80 Chambers: low L-shaped terrace and two groups of four recessed lights p
     position.set(p, i)
     if (detail[i + 2] === 9.375) panes.push(p)
   }
-  const at = indexSurface(position, index)
+  return { at: indexSurface(position, index), panes }
+}
+
+test('80 Chambers: low L-shaped terrace and two groups of four recessed lights per tier', () => {
+  const { at, panes } = broadwayMesh()
   assert.ok(Math.abs(at(5, -4) - 75.8) < 0.01)
   assert.ok(Math.abs(at(14, -12) - 75.8) < 0.01)
   assert.equal(at(5, -12, -2), -2)
@@ -49,5 +53,15 @@ test('80 Chambers: low L-shaped terrace and two groups of four recessed lights p
     const row = panes.filter(([, y]) => Math.abs(y - sill) < 0.001).map(([x]) => x).sort((a, b) => a - b)
     assert.equal(row.length, 16)
     assert.ok(Math.abs(row[8] - row[7] - 1.36) < 0.001)
+  }
+})
+
+test('80 Chambers: each opening has its own projecting sill, clear of the next', () => {
+  const { at } = broadwayMesh()
+  // Probe just beyond the coping. The highest hit is the top row of sills.
+  const xs = spec.fit.centres
+  for (const [i, x] of xs.entries()) {
+    for (const edge of [x - 0.6, x + 0.6]) assert.ok(Math.abs(at(edge, 0.15) - 72.71) < 0.001)
+    if (i > 0) assert.equal(at((xs[i - 1] + x) / 2, 0.15), -Infinity)
   }
 })

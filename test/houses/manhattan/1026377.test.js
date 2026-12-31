@@ -52,6 +52,31 @@ test('432 West 44th: double grid, pilaster caps and a recessed central tablet ab
   close(top(6.2, -3.74).y, 0.19)
 })
 
+test('each door row has four recessed fields with mitred lips and sloping head returns', () => {
+  for (const [y, head] of [[2.8, 3.115], [3.7, 4.57], [5.1, 5.53]]) {
+    for (const x of [5.53, 5.96, 6.53, 6.96]) {
+      close(front(x, y).d, 0.113)
+      close(front(x, head - 0.01).d, 0.073)
+      close(front(x, head - 0.033).d, 0.093)
+    }
+    for (const x of [5.75, 6.75]) close(front(x, y).d, 0.094)
+  }
+})
+
+test('paired basement glazing, landing rail returns and projecting tread caps', () => {
+  for (const x of [1.95, 2.56]) assert.equal(front(x, 1.35).kind, 9.375)
+  close(front(2.39, 1.35).d, 0.03)
+  for (const x of [4.91, 7.65]) {
+    const along = hit([x, 2.64, -0.23], [0, 0, 1])
+    close(along.d, -0.196)
+    close(top(x, -0.85).y, 2.978)
+  }
+  // Upper nose, riser beneath it and the tread below, clear of the rail.
+  close(front(6.2, 2.25).d, -0.594)
+  close(front(6.2, 2.13).d, -0.55)
+  close(front(6.2, 2.06).d, -0.894)
+})
+
 test('both slopes follow the measured drifting ridge behind a taller front pediment', () => {
   for (const [x, d, y] of [[1.31, 4.3, 9.509], [9.4, 7.6, 10.185], [5.8, 13, 11.357],
     [6, 15, 11.457], [4, 6, 10.578]]) {

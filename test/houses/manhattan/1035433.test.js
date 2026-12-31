@@ -41,3 +41,26 @@ test('5 East 48th Street: arch profiles, balcony and divided upper lights', () =
   for (const x of [3, 3.87, 4.76]) near(front(x + 0.115, 16.42).z, -0.218)
   near(roof(3.85, -3.1).h, 20.195)
 })
+
+test('5 East 48th Street: two arch steps continue down the jambs around one high light', () => {
+  for (const [x, h, z] of [[2.70, 10.14, -0.29], [2.86, 9.99, -0.62]]) {
+    near(front(x, 6.5).z, z)
+    near(front(4.46, h).z, z)
+  }
+  for (const h of [6.5, 7.31]) {
+    const light = front(4.46, h)
+    assert.equal(light.kind, 9.375)
+    near(light.z, -0.848)
+  }
+  near(front(4.60, 7.31).z, -0.756)
+  near(front(4.46, 7.60).z, -0.87)
+})
+
+test('5 East 48th Street: three balcony openings over four stepped supports', () => {
+  for (const x of [2.79, 3.90, 5.02, 6.14]) {
+    near(front(x, 11.4).z, 0.853)
+    near(front(x, 10.43).z, 0.64)
+    near(front(x, 10.57).z, 0.87)
+  }
+  for (const x of [3.35, 4.46, 5.58]) near(front(x, 11.4).z, 0)
+})

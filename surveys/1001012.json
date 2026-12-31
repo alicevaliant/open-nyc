@@ -45,7 +45,7 @@
         667
       ],
       "sha256": "e641206f5c9574404cc2776cb9be766e5078a027a86268e2f9603b1e354cabb6",
-      "observed": "Red brick with pale continuous bands. Pine side has a cross and small pediment over a framed inscription, a tall recessed arch with stone reveals and dark gridded glazing, and a projecting canopy on round columns below clustered figures. On William, a panelled door, small cross and wall sculpture by the corner; one tall arched window and smaller low light, glimpses of upper glazing over the parapet. Street signs, people, a pole and plantings obscure parts of the base."
+      "observed": "Red brick with pale continuous bands. Pine side has a cross and small pediment over a framed inscription, a tall recessed arch with a red outer rim, a broad stone band stepping down to a narrow roll, and dark gridded glazing with a fan at the head. A flared stone bracket flanked by hanging curves caps the arch. Above the canopy on round columns, a tall figure holds a smaller one; curved fans rise behind the two low figures at either side. On William, a panelled door, small cross and wall sculpture by the corner; one tall arched window and smaller low light, glimpses of upper glazing over the parapet. Street signs, people, a pole and plantings obscure parts of the base."
     }
   ],
   "fit": {
@@ -389,7 +389,7 @@
     "method": "Pine front first, 16.84 m. Control rows [x, y, u, v]: x in metres from the corner right on Pine, left on William; y above datum, u and v measured in the 500 × 667 preview. Pine homogeneous matrix fitted by soft L1 on approximate mass and belt anchors including one off-frame right base. Lowered lower band from 4.7 to 4.4 m and raised the upper cornice from 14.75 to 15.27. For William estimate orthogonal return from Pine directions assuming centered square-pixel pinhole (f ≈ 725 px; uncertain scale). Re-marked the side sill and arch after overlay. Fitted portal and canopy controls within 4.9 px, side within 1.6 px. This compares wall planes, not sculpture depths or an independent camera calibration."
   },
   "caveats": [
-    "Partial fit: principal entrance and the visible corner of William only. Wall beyond crop and rear wing largely plain. Clerestory rhythm, unseen slopes at the wing, sculpture and profiles generalized; not a lettering study.",
+    "Partial fit: principal entrance and the visible corner of William only. Wall beyond crop and rear wing largely plain. Clerestory rhythm, unseen slopes at the wing, sculpture and profiles generalized; not a lettering study. The lower pair read as kneeling with wings. Wing tips near (341, 420) and (377, 426) guide their outlines on the Pine plane; symmetry, folds, relief depths and bracket section inferred.",
     "2011 source and laser survey may differ. Building date ambiguous (caption 1946; city 1947); current condition not established. Sloping pavement not modeled."
   ]
 }

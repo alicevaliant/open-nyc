@@ -32,6 +32,20 @@ test('Park Avenue: five louver stacks, recessed left panes and glazed right stri
   near(front(2.5, 2.93).depth, -1.75)
 })
 
+test('58 Park: narrow side light, continuous cap and transom ends over the outer jamb', () => {
+  for (const y of [9.93, 14.475, 26.395]) {
+    near(front(5.9, y + 0.19).depth, 0.15)
+    assert.equal(front(5.9, y + 0.19).kind, 9.375)
+    assert.equal(front(6.16, y + 0.19).kind, 9.375)
+    near(front(6.32, y + 0.19).depth, -0.074)
+    near(front(6.32, y + 0.05).depth, -0.074)
+    near(front(7.35, y + 0.01).depth, 0.055)
+    near(front(7.35, y + 0.05).depth, -0.055)
+    near(front(7.77, y + 0.05).depth, -0.055)
+    near(front(7.77, y + 0.19).depth, 0)
+  }
+})
+
 test('58 Park: no low projection into the walk or collapsed packed faces', () => {
   assert.ok(index.length / 3 <= 12000)
   for (const { x, y, z } of points) {

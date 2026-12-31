@@ -61,7 +61,7 @@
         500,
         764
       ],
-      "observed": "Elevated view looking west and slightly downtown. Two light round columns between four brick pilasters; three recesses behind with pale doors below arched divided lights. Shield and two swags inside a triangular pediment, slate roof. Square brick tower with clock, urns, pale chamfered stages with louvers then glazed arches, bell-shaped cap with gold-colored orb and vane. Smaller door and oculus set back to the right. Foliage obscures most of the wing and lower corners.",
+      "observed": "Elevated view looking west and slightly downtown. Two light round columns between four brick pilasters; three recesses behind with pale doors below arched divided lights. A raised rim frames the shield; swags end in two long drops. A dark strip separates the pale rakes of the pediment below the slate roof. Square brick tower with clock, urns, pale chamfered stages with about fifteen light louver edges in the front arch and four panes across the upper light, bell-shaped cap with gold-colored orb and vane. Smaller door and oculus set back to the right. Foliage obscures most of the wing and lower corners.",
       "controls": [
         [
           0,
@@ -166,12 +166,12 @@
   ],
   "fit": {
     "frame": "Controls [uptown, depth, height, pixel x, pixel y] in metres from first front corner and pixels from upper left.",
-    "projection": "Robust perspective fit. Median residual 2.55 px across 14 targets; largest 26.54 px at uncertain rear eave. Packed overlay checked against tower levels, entry axes, shield and wing: shifted small door uptown 0.22 m and right bay 0.18 m toward center. Column bases near (113,711), (177,720); arch spring at 8.98 m.",
+    "projection": "Robust perspective fit. Median residual 2.55 px across 14 targets; largest 26.54 px at uncertain rear eave. Packed overlay checked against tower levels, entry axes, shield and wing: shifted small door uptown 0.22 m and right bay 0.18 m toward center. Column bases near (113,711), (177,720); arch spring at 8.98 m. A separate perspective check on the same controls puts the packed shield rim at x=126–153, y=452–499 (photo about 128–155, 453–501). The fifteen modeled blade edges project to y=256–312 on the centerline, against light bands about four pixels apart.",
     "roof": "USGS NY_NewYorkCity EPT, levels 0–8. Median 31.44 m from 64 class-2 returns in x=0–20 and 0–6 m in front. Outward eaves 13.40 and 13.23, ridge x=10.46 at 18.38 m. Two fitted cross slopes +0.476 and -0.476. Depth 11–39 m, x 0.8–9.9 and 11.5–20.5, heights 12–19 m. Withheld floor(depth) divisible by five: 144 and 132 points, median absolute errors 0.05 and 0.06 m, all within 0.5 m against simplified slope equations. Tower return clusters 23–24, 30–31 and 36–37 m; highest within tower 44.71. Side roof lower ridge near 10 m before flat 8.36 m interval at depth 28–34 and rear rise to about 11.14 m.",
     "controls": "Photo preview of TIFF. Two roof rear corners estimated owing to overlapping roof lines, ground contacts partly obscured."
   },
   "caveats": [
     "Single 2003 view, not current conditions. Grade rises roughly 0.8 m across the façade; the model uses one local sidewalk datum.",
-    "Roof holdout covers nave interior only. Wing and rear levels simplified, hidden walls plain. Recess, steps, relief, clock marks and repeated tower faces inferred."
+    "Roof holdout covers nave interior only. Wing and rear levels simplified, hidden walls plain. Recesses, steps, clock marks and repeated tower faces inferred. Shadows suggest depth but do not measure the portal surrounds, shield relief, rake overhang or blade angle."
   ]
 }

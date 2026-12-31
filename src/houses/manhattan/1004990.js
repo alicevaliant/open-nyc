@@ -1,5 +1,9 @@
 import { rowFrame } from '../../row-frame.js'
 import { archHead } from '../../kit/arches.js'
+import { turned } from '../../kit/profiles.js'
+import { rakeBands } from '../../kit/rake.js'
+import { roundel } from '../../kit/roundels.js'
+import { rectReveal } from '../../kit/sash.js'
 import { panel } from '../../kit/panel.js'
 import { corniceBands } from '../../kit/cornice.js'
 
@@ -30,18 +34,34 @@ function clock(f, x) {
   }
 }
 
+function piercedRoundel(f, x, y, r, segments, z, lip, color, cross) {
+  roundel(f, { x, y, segments }, ({ disc, band }) => {
+    disc(r, z, color)
+    band(r, z, r + 0.08, lip, trim)
+  })
+  if (cross) {
+    panel(f, x - cross, y - r, x + cross, y + r, lip - 0.03, trim)
+    panel(f, x - r, y - cross, x + r, y + cross, lip - 0.02, trim)
+  }
+}
+
 function pairedLight(f, x) {
   const sill = 23.9, spring = 29
   panel(f, x - 1.49, sill, x + 1.49, spring, 0.036, shade)
   archHead(f, { x, radius: 1.49, spring, segments: 18 }, ({ fan, band }) => {
-    fan(0.036, shade)
-    band(0, 0.036, 0.13, 0.26, dark)
+    fan(0.036, stone)
+    band(-0.19, 0.052, 0, 0.13, dark)
+    band(0, 0.13, 0.13, 0.26, shade)
     band(0.13, 0.26, 0.21, 0.31, trim)
     band(0.21, 0.31, 0.39, 0.14, stone)
     band(0.39, 0.14, 0.48, 0.21, trim)
     band(0.48, 0.21, 0.51, 0, shade)
   })
+  // Small dark piercings above the two heads. Simplify the central group
+  // to a single recessed roundel divided by a stone cross.
+  piercedRoundel(f, x, 29.77, 0.36, 12, 0.067, 0.17, iron, 0.052)
   for (const sign of [-1, 1]) {
+    piercedRoundel(f, x + sign * 0.79, 29.51, 0.145, 8, 0.067, 0.17, iron)
     const c = x + sign * 0.71
     panel(f, c - 0.59, sill, c + 0.59, 28.55, 0.065, glass, 9.375)
     archHead(f, { x: c, radius: 0.59, spring: 28.55, segments: 10 }, ({ fan, band }) => {
@@ -53,44 +73,66 @@ function pairedLight(f, x) {
   }
   for (const dx of [-1.66, -1.38, 0, 1.38, 1.66]) {
     const c = x + dx
-    f.box(c - 0.1, sill, 0, c + 0.1, 28.98, 0.27, trim)
-    f.box(c - 0.15, 28.45, 0, c + 0.15, 28.67, 0.34, shade)
-    f.box(c - 0.14, sill, 0, c + 0.14, sill + 0.17, 0.35, stone)
+    const r = dx === 0 ? 0.136 : 0.105
+    turned(f, c, 0.185, {
+      profile: [[sill, r + 0.04], [24.09, r], [28.19, r], [28.39, r + 0.04]],
+      color: trim, segments: 8,
+    })
+    f.box(c - 0.16, 28.39, 0, c + 0.16, 28.55, 0.37, shade)
+    if (dx) f.box(c - 0.12, 28.55, 0, c + 0.12, spring, 0.25, stone)
   }
   f.box(x - 1.99, 23.58, 0, x + 1.99, sill, 0.43, trim)
 }
 
 function portalHead(f, x) {
   // Only the upper arch is legible through the branches. End at a plain apron.
-  const spring = 16.5
-  panel(f, x - 2.28, 12, x + 2.28, spring, 0.068, iron)
-  archHead(f, { x, radius: 2.28, rise: 2.87, spring, segments: 24 }, ({ fan, band }) => {
-    fan(0.068, dark)
-    band(-0.7, 0.13, -0.52, 0.23, shade)
-    band(-0.46, 0.23, -0.29, 0.31, stone)
-    band(-0.25, 0.31, 0.03, 0.35, shade)
-    band(0.03, 0.35, 0.39, 0.36, dark)
-    band(0.39, 0.36, 0.55, 0.37, trim)
-    band(0.55, 0.37, 0.73, 0.28, stone)
-    band(0.73, 0.28, 0.84, 0.46, trim)
-    band(0.84, 0.46, 0.93, 0, shade)
+  const spring = 16.5, radius = 2.28
+  // The adjoining map wall is just behind this face. Step the archivolts
+  // out from the shadow plane and carry each fold down to the apron.
+  const folds = [
+    [-0.96, 0.068, -0.96, 0.18, dark], [-0.96, 0.18, -0.73, 0.21, shade],
+    [-0.73, 0.21, -0.7, 0.33, dark], [-0.7, 0.33, -0.47, 0.36, shade],
+    [-0.47, 0.36, -0.44, 0.48, dark], [-0.44, 0.48, -0.21, 0.51, shade],
+    [-0.21, 0.51, -0.18, 0.63, dark], [-0.18, 0.63, 0.04, 0.66, shade],
+    [0.04, 0.66, 0.16, 0.77, trim], [0.16, 0.77, 0.39, 0.56, stone],
+    [0.39, 0.56, 0.55, 0.68, trim], [0.55, 0.68, 0.73, 0.53, stone],
+    [0.73, 0.53, 0.84, 0.74, trim], [0.84, 0.74, 0.93, 0, shade],
+  ]
+  panel(f, x - radius, 12, x + radius, spring, 0.068, iron)
+  archHead(f, { x, radius, rise: 2.87, spring, segments: 24 }, ({ fan, band }) => {
+    fan(0.068, iron)
+    for (const fold of folds) band(...fold)
   })
-  for (const c of [x - 2.57, x + 2.57]) {
-    for (let i = 0; i < 20; i++) {
-      const p = (j, r, z) => [c + r * Math.cos(j * Math.PI / 10), 20.45 + r * Math.sin(j * Math.PI / 10), z]
-      f.face([p(i, 0.43, 0.1), p(i+1, 0.43, 0.1), [c, 20.45, 0.1]], dark)
-      f.face([p(i, 0.43, 0.1), p(i+1, 0.43, 0.1), p(i+1, 0.52, 0.24), p(i, 0.52, 0.24)], trim)
+  for (const sign of [-1, 1]) {
+    for (const [a, z, b, depth, color] of folds) {
+      const u = x + sign * (radius + a), v = x + sign * (radius + b)
+      f.face([[u, 12, z], [v, 12, depth], [v, spring, depth], [u, spring, z]], color)
     }
-    panel(f, c - 0.07, 20.02, c + 0.07, 20.88, 0.18, trim)
-    panel(f, c - 0.43, 20.38, c + 0.43, 20.52, 0.19, trim)
-    for (const dx of [0.98, 1.41]) {
-      const t = c - Math.sign(c - x) * dx
-      f.box(t - 0.085, 12, 0.02, t + 0.085, spring, 0.21, shade)
-    }
-    f.box(c - 0.29, 12, 0, c + 0.29, spring, 0.33, stone)
-    f.box(c - 0.39, spring - 0.24, 0, c + 0.39, spring, 0.43, trim)
+    const c = x + sign * 2.57
+    f.box(c - 0.45, spring - 0.24, 0, c + 0.45, spring, 0.85, trim)
+    piercedRoundel(f, c, 20.45, 0.43, 20, 0.1, 0.24, dark, 0.07)
   }
-  f.box(x - 3.2, 11.7, 0, x + 3.2, 12, 0.41, trim)
+  f.box(x - 3.22, 11.7, 0, x + 3.22, 12, 0.81, trim)
+}
+
+function peakedPanel(f, c) {
+  const l = c - 0.79, r = c + 0.79
+  const eave = 25.25, ridge = 26.37, face = 0.31, lip = 0.5
+  f.box(l, 22.9, 0, r, 38.9, 0.15, stone)
+  // Recess between raised stiles, with the coping returned to the pier.
+  panel(f, l, 22.9, r, 23.48, face, stone)
+  panel(f, l, 23.48, l + 0.24, eave, face, stone)
+  panel(f, r - 0.24, 23.48, r, eave, face, stone)
+  panel(f, l + 0.24, 24.86, r - 0.24, eave, face, stone)
+  rectReveal(f, l + 0.24, 23.48, r - 0.24, 24.86, { from: 0.15, to: face, color: shade })
+  f.face([[l, eave, face], [r, eave, face], [c, ridge, face]], stone)
+  for (const side of [l, r]) {
+    f.face([[side, 22.9, 0.15], [side, 22.9, face], [side, eave, face], [side, eave, 0.15]], shade)
+    rakeBands(f, [side, eave], [c, ridge], [[0, 0.28, lip, trim]], { back: 0.15 })
+    f.face([[side, eave, face], [side, eave, lip], [c, ridge, lip], [c, ridge, face]], shade)
+    f.face([[side, eave, 0.15], [side, eave, lip], [side, eave + 0.28, lip], [side, eave + 0.28, 0.15]], stone)
+  }
+  f.box(l, 23.14, face, r, 23.48, 0.49, trim)
 }
 
 function elevation(f, front) {
@@ -98,12 +140,7 @@ function elevation(f, front) {
   if (front) portalHead(f, x)
   pairedLight(f, x)
   clock(f, x)
-  for (const c of [0.79, f.length - 0.79]) {
-    f.box(c - 0.79, 25, 0, c + 0.79, 38.9, 0.15, stone)
-    for (const s of [-1, 1]) {
-      f.face([[c, 27.84, 0.28], [c + s, 26.7, 0.28], [c + s, 26.42, 0.28], [c, 27.56, 0.28]], trim)
-    }
-  }
+  for (const c of [0.79, f.length - 0.79]) peakedPanel(f, c)
   panel(f, 1.57, 38.07, 2*x - 1.57, 38.68, 0.07, dark)
   for (let i = -3; i <= 3; i++) {
     const c = x + i * 0.86

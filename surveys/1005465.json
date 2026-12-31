@@ -53,7 +53,7 @@
         819
       ],
       "sha256": "c1f18bfc9726a1dd136e829333b8d2a4d38c3868bc780ee95919f7f82865f4ec",
-      "observed": "Buff brick with twin pointed shoulders flanking a round parapet. Two iron stars on peaks, lozenges and keystones, paired tablet forms under central arch, soldier courses, recessed circular stained glass and four paired tall leaded windows with blue stars. Central double panel door above three steps beneath a scalloped relief and flanked by lamps. Low barred opening and dark plaque on left; narrower-service entrance bay at right.",
+      "observed": "Buff brick with twin pointed shoulders flanking a round parapet. Two iron stars on peaks, lozenges and keystones, paired tablet forms under central arch, soldier courses, recessed circular stained glass and four paired tall leaded windows with blue stars. Central double panel door above three steps flanked by lamps. Two stepped brick bands shoulder in around the circular relief above the doors. A pair of rounded tablets stands between fan folds at the foot of the ring. Dark transoms over all four window pairs; square brick grids beneath the upper sills and around the plaque. Low barred opening and dark plaque on left; narrower-service entrance bay at right.",
       "controlsPx": [
         [
           36,
@@ -131,11 +131,11 @@
     }
   ],
   "fit": {
-    "photo": "Planar homography from parapet shoulders to grade (corners TL, TR, BR, BL; left foot partly obscured), 6.304 × 9.78 m. Stone cap top near 10.71 m; laser samples over street edge reach 10.68 m near center and 9.74–9.79 m on either side.",
+    "photo": "Planar homography from parapet shoulders to grade (corners TL, TR, BR, BL; left foot partly obscured), 6.304 × 9.78 m. Stone cap top near 10.71 m; laser samples over street edge reach 10.68 m near center and 9.74–9.79 m on either side. The doorway relief centers near (246, 507) px, its outer edge near (283, 507) and the base of the arch at (300, 546) on the right. The brick bands follow a mirrored contour from this side.",
     "roof": "USGS lidar: median elevation 12.515 m over 18 class 2 returns 0.4–3.4 m ahead within span. Soft L1 plane h = 9.470 − 0.03163 depth − 0.02308 (x − 3), metres above that ground. Inset x 0.9–5.5, depth 0.5–19.4 m; 230 training points, every fifth input index reserved, 53 held out (median absolute deviation from plane 0.101 m, 45 within 0.5 m). Clusters above plane near depths 4.5, 10 and 16.5 m modeled as simple rises to 10.46, 10.1 and 9.9 m."
   },
   "caveats": [
     "2007 photograph, not a present condition survey. Iron tips clipped; relief, glazing and tablet lines simplified without speculative inscriptions.",
-    "Recess depths, steps and projections estimated. Blind party and rear walls, uncertain rooftop objects reduced to massing."
+    "Recess depths, steps and projections estimated. Fan folds and brick grids regularized; figures and lettering around the tablets omitted. Blind party and rear walls, uncertain rooftop objects reduced to massing."
   ]
 }

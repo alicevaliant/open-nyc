@@ -42,6 +42,30 @@ test('Second Avenue: stepped front and sloping hall edges survive packing', () =
   assert.equal(front(15.12, 8.6).kind, 9.375)
 })
 
+test('Arcades: shaded soffits and divided paired lights turn the corner', () => {
+  const side = meshProbe(rotatedPoints(position, spec.ring.slice(1)), index, detail)
+  const east12th = (x, y) => side([x, y, 3], [0, 0, -1])
+  for (const [hit, centers] of [[front, [2.118, 5.514, 8.91, 12.306, 15.702, 29.405]], [east12th, [2.02, 6.06]]]) {
+    for (const x of centers) {
+      const glass = hit(x, 6.4), soffit = hit(x, 6.64), rim = hit(x, 6.85)
+      assert.ok(soffit.z > glass.z + 0.1 && rim.z > soffit.z + 0.05)
+      for (const c of [x - 0.57, x + 0.57]) {
+        assert.equal(hit(c, 9).kind, 9.375)
+        assert.equal(hit(c, 9.2).kind, 0)
+        assert.equal(hit(c, 9.8).kind, 9.375)
+        assert.ok(hit(c + 0.45, 9).z > hit(c, 9).z + 0.08)
+      }
+    }
+  }
+})
+
+test('Second Avenue: the portal spring ledges project beyond the flared imposts', () => {
+  for (const x of [20.89, 24.23]) {
+    const shaft = front(x, 8.18), shoulder = front(x, 8.85), ledge = front(x, 9.36)
+    assert.ok(shoulder.z > shaft.z + 0.18 && ledge.z > shoulder.z + 0.04)
+  }
+})
+
 test('Second Avenue: only the duplicate in the 64-unit margin is suppressed', () => {
   const other = loadHouseTile('4824-6159')
   const f = [...features(other.building)].find(f => f.id === 33403970)

@@ -41,7 +41,7 @@
         667
       ],
       "sha256": "7fa4acd290199832354694afb71aaa7522f1f66f915a9698d7ebafc2a9b26fef",
-      "observed": "Southwest corner, looking up. Narrower west face on the left and longer south face on the right, dark narrow vertical piers, charcoal spandrels, cool gray glazing with small lower lights. Two tall black bands with uninterrupted verticals; eleven tiers above the upper band and about twenty-two between. The dark patch low on the south glass aligns with adjoining reflections, not a missing grid. Branches cross the right edge; street level outside frame.",
+      "observed": "Southwest corner, looking up. Narrower west face on the left and longer south face on the right, dark narrow vertical piers, charcoal spandrels, cool gray glazing with small lower lights. In the second west bay from the corner, dark rails near (185,403), (188,384) and (190,367) divide off roughly the bottom quarter of the glass. Both faces brighten toward the roof, with the west lighter. Two tall black bands with uninterrupted verticals; eleven tiers above the upper band and about twenty-two between. The dark patch low on the south glass aligns with adjoining reflections, not a missing grid. Branches cross the right edge; street level outside frame.",
       "controlsPx": {
         "westEdgeRoof": [
           151,
@@ -91,13 +91,13 @@
     }
   ],
   "fit": {
-    "scope": "Upper west and south curtains of the principal slab only. Left-to-right west frontage sets local x. Rectifying on a 34.64 m width and 68.55 m depth gives about 12 by 24 bays (~2.87 m) with 11 upper and 22 middle rows. Bands extend from 42.70 to 49.85 m and 131.30 to 138.10 m. Projected mullions cross each recessed dark strip.",
+    "scope": "Upper west and south curtains of the principal slab only. Left-to-right west frontage sets local x. Rectifying on a 34.64 m width and 68.55 m depth gives about 12 by 24 bays (~2.87 m) with 11 upper and 22 middle rows. Bands extend from 42.70 to 49.85 m and 131.30 to 138.10 m. Projected mullions cross each recessed dark strip. In the middle rows a 0.45 m lower light and 0.15 m rail put the divider near one quarter of the opening height. The three west rails project about 3 px below the photo readings.",
     "projection": "Fitted pinhole: eye x 87.74 m along west wall, 38.68 m out, 1.73 m high. About 10 m from geotag. Yaw −0.848 rad from inward toward right, elevation 0.889, image roll 0.020, f 679.3 px and center (250,333). Projected roof points (152,191), (231,102), (401,253). After adjusting upper belt to the rectified grid, near-corner edges (225,170), (224,185), (194,509), (189,564); west edges (131,268), (126,285), (37,619). Approximate to 6 px at these controls, not an independent holdout.",
     "grade": "USGS NY_NewYorkCity EPT. Class 2 over width 1–7 m west of frontage: 226 points, median 11.78 m, p10–90 11.70–11.89 m. Model uses flat sidewalk.",
     "roof": "Class 1, x 1–33.5 m, depths 1–20 m. Of 479 points, 211 above 100 m cluster at 178.04 m (median), p10–90 177.99–178.15. Others include low facade and street returns. Fit 178.05 m, median absolute error 0.04 m on those high points. North strip x 0.5–3, depths 31–66 m, all 34 above 100 m within half a metre. Near the taller core depths 20–28 m only 60% of 160 high points fit, with equipment not modeled. The plate ends near depth 68.5 m. East return depths 72–77 m at x 1–33.5: 224 returns, median 23.67 m and p10–90 23.58–23.86 m."
   },
   "caveats": [
-    "The upper walls are fitted to the April 2008 image; window tints, relief depths and details are illustrative. Street level is outside the view: repeat the grid below the visible rows above an unarticulated base. North curtain inferred from south; east wall plain.",
+    "The upper walls are fitted to the April 2008 image; the glazing gradient, stepped pane depths and rail profile are illustrative. The reflected building is not reproduced. Street level is outside the view: repeat the grid below the visible rows above an unarticulated base. North curtain inferred from south; east wall plain.",
     "Only 2797283022 replaced. Keep the two 20 m wings of 2797283040 and independent 187 m element 2797283032, which projects past the measured slab break and differs from core returns around 189 m. Hidden envelope 35724570 not modeled."
   ]
 }

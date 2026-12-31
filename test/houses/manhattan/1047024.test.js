@@ -36,6 +36,25 @@ test('Park Avenue: shaded three-bay porch behind the columns and separate small 
   near(front(10.74, 21.42).z, -3.235)
 })
 
+test('Park Avenue: shield rim projects over its field; jambs stand proud of doors and glazing', () => {
+  near(front(10.45, 15.4).z, -0.4)
+  near(front(11.28, 15.4).z, -0.26)
+  near(front(11.47, 2.2).z, -2.95)
+  near(front(11.41, 7.2).z, -3.23)
+  near(front(10.45, 9.94).z, -3.23)
+})
+
+test('Park Avenue: fifteen pitched blades under the arch and four recessed panes across the lantern', () => {
+  near(front(11.52, 26.2).z, -3.59) // stone beside the opening
+  for (let i = 0; i < 15; i++) {
+    const y = 25.65 + i * 0.255
+    near(front(10.45, y + 0.03).z, -3.635)
+    near(front(10.45, y + 0.15).z, -3.655)
+    near(front(10.45, y + 0.2).z, -3.89)
+  }
+  for (let i = -3; i <= 3; i++) near(front(10.45 + i * 0.16, 32.5).z, i % 2 ? -4.19 : -4.12)
+})
+
 test('Park Avenue: pitched nave, stepped side roof and tower lantern', () => {
   near(roof(10.46, 22).h, 18.38)
   near(roof(24.7, 18).h, 10.05)

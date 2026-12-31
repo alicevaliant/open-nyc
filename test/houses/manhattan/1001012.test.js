@@ -56,6 +56,27 @@ test('Pine: canopy, column shafts, actual door recess and leaded window', () => 
   assert.ok(front(8.44, 22.2).z > -0.4)
 })
 
+test('Pine: projecting brick rim, recessed stone field and rolled inner moulding', () => {
+  near(front(8, 12.75).z, -0.54)
+  near(front(8, 12.15).z, -0.46)
+  near(front(6.1, 12.55).z, 0.085)
+  near(front(6.1, 13.12).kind, 0.125)
+  assert.ok(front(8, 14.45).z > front(8, 13.72).z + 0.2)
+})
+
+test('Pine: the fans reach above both lower heads, behind the kneeling pair', () => {
+  for (const [x, u, v] of [[7.33, 341, 420], [9.19, 377, 426]]) {
+    const tip = points.find(p => Math.hypot(p.x - x, p.y - 6.78, p.z - 0.4) < 0.001)
+    assert.ok(tip)
+    // Compare the outline to the photograph on the Pine plane, not a depth calibration.
+    const [a, b, c] = spec.fit.pine.map(([i, j, k]) => i * tip.x + j * tip.y + k)
+    assert.ok(Math.hypot(a / c - u, b / c - v) < 4)
+    const side = Math.sign(x - 8.26)
+    const wing = front(x + side * 0.34, 6.32)
+    assert.ok(wing.z > 0.4 && wing.z < front(x - side * 0.2, 6.1).z)
+  }
+})
+
 test('William Street: aisle decks, both gable slopes and the taller rear block', () => {
   near(top(1, 11).y, 12.915)
   near(top(4, 10).y, 19.98)

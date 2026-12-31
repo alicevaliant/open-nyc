@@ -89,7 +89,7 @@
         500,
         738
       ],
-      "observed": "At the foot of the curved tower, a pale three-course horizontal fascia projects above the dark upper-level glazing. A slim top rail and repeated verticals are visible against the setback. Light mullions run past two thin horizontal bars and a green-gray opaque band to street-level glass below. The tree hides much of the left half; poles, vehicles and pedestrians interrupt the base."
+      "observed": "At the foot of the curved tower, a pale three-course horizontal fascia projects above the dark upper-level glazing. Two gray strips below its bright bottom edge meet the glass near row 599. A slim top rail and repeated verticals are visible against the setback. Light mullions run past two thin horizontal bars and a green-gray opaque band to street-level glass below. The upright near x = 302 has dark edges against both the glazing and opaque band. Between x = 290 and 313 a shadow near row 632 separates the green panels from a broader gray rail above the lower lights (rows 633–637). The tree hides much of the left half; poles, vehicles and pedestrians interrupt the base."
     }
   ],
   "fit": {
@@ -135,12 +135,12 @@
         633,
         637
       ],
-      "reading": "Estimated plane from fascia corners and sidewalk, extrapolating left edge through the tree. Rectified visible uprights x = 20.03, 22.07, 24.13, 26.06, 28.14, 30.10, 32.07 and 34.05 m. Use 2 m centers starting at 20.08 m on the readable run; project packed glazing back against the photo. Horizontal breaks near 8.4, 5.6, 5.1 and 3.3 m.",
+      "reading": "Estimated plane from fascia corners and sidewalk, extrapolating left edge through the tree. Rectified visible uprights x = 20.03, 22.07, 24.13, 26.06, 28.14, 30.10, 32.07 and 34.05 m. Use 2 m centers starting at 20.08 m on the readable run; project packed glazing back against the photo. Horizontal breaks near 8.4, 5.6, 5.1 and 3.3 m. The same plane puts the top of the broad lower rail at about 3.8 m and the underside of the fascia at about 8.15 m.",
       "check": "Reprojecting the eight packed glass boundaries at 7.14 m high through the estimated plane gives a largest horizontal residual of 0.45 px against those same controls. The lower transom moved up from about 5.0 to 5.09 m to meet the second horizontal break. This is a consistency check, not independent validation; the left corner is obscured."
     }
   },
   "caveats": [
     "A partial elevation, not a tower reconstruction. Features 3113847472, 3113847422, 3113847432 and 3113847442 retain the map meshes; 2478385842 is hidden by the map.",
-    "The photo resolves the upper parts of the right-hand bays best. The obscured left end and short returns continue the pattern by inference. Rail height, panel joints, glazing color, depths and lower divisions are approximate. Door positions, tenants, graphics, roof plantings and interior arrangements are not reconstructed. The image dates to 2010."
+    "The photo resolves the upper parts of the right-hand bays best. The obscured left end and short returns continue the pattern by inference. Rail height, panel joints, glazing color, depths and lower divisions are approximate. The stepped rail and darker shoulders behind the mullions interpret visible light and shade, not measured sections. The brighter right end of the spandrel could be reflected light; no separate material is assumed. Door positions, tenants, graphics, roof plantings and interior arrangements are not reconstructed. The image dates to 2010."
   ]
 }

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { loadHouseTile } from '../../../support/house-mesh.js'
 import { Vector3, Ray } from 'three'
 import { Batch, features } from '../../../src/tiles.js'
+import { brickFace } from '../../../src/row-frame.js'
 import { TILE } from '../../../src/geo.js'
 import { studiesFor } from '../../../src/study.js'
 import site from '../../../surveys/1062244.json' with { type: 'json' }
@@ -69,6 +70,32 @@ test('two high flanking lights, paired recessed doors, arch and roundel', () => 
   for (const x of [3.2, 4.48]) assert.ok(front(x, 2.8).z < -0.1)
   close(front(3.85, 6.55).z, 0.67)
   close(front(3.85, 8.3).z, 0.11)
+})
+
+test('six recessed panes and a semicircular fan under each projected hood', () => {
+  for (const x of [1.1, 6.59]) {
+    for (let i = 0; i < 6; i++) {
+      const glass = front(x, 2.4 + i * 0.7)
+      assert.ok(glass.kind > 9.125)
+      close(glass.z, -0.16)
+      close(front(x, 2.75 + i * 0.7).z, -0.045)
+    }
+    close(front(x, 6.45).z, -0.16)
+    for (const dx of [-0.5, 0, 0.5]) assert.equal(front(x + dx, 7.2).kind, brickFace)
+  }
+})
+
+test('both hood brackets narrow towards the wall and both door crosses have a descending foot bar', () => {
+  for (const x of [2.17, 5.53]) {
+    close(front(x, 4.47).z, 0.67)
+    assert.ok(front(x, 4.2).z > front(x, 3.5).z)
+    close(front(x, 3.25).z, 0)
+  }
+  for (const x of [3.37, 4.33]) {
+    close(front(x - 0.12, 2.31).z, -0.095)
+    close(front(x + 0.12, 2.16).z, -0.095)
+    close(front(x + 0.12, 2.31).z, -0.158)
+  }
 })
 
 test('cupola rises above the front shoulder, sloping roof behind', () => {

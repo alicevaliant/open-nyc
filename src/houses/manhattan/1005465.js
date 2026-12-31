@@ -1,9 +1,10 @@
 import earcut from 'earcut'
 import { TILE } from '../../geo.js'
 import { wallPlan } from '../../facades.js'
+import { roundel } from '../../kit/roundels.js'
 import { rowFrame } from '../../row-frame.js'
 
-const brick = 0xc29a7c, course = 0xb38c6f, shade = 0x704b39, stone = 0xddd0b7
+const brick = 0xd6b597, course = 0xbb9374, shade = 0x704b39, stone = 0xddd0b7
 const jamb = 0xc5a77f, iron = 0x292731, lead = 0x493c39, cream = 0xffedca
 const blue = 0x207b9c, frame = 0xa28468
 const grade = -0.68
@@ -57,6 +58,60 @@ function shell(m, f, ring) {
   strip(5.87, f.length, [])
 }
 
+// Two brick orders follow the shoulders of the carved head, not an ellipse.
+function portal(f, x) {
+  const { face, box } = f
+  const center = 3.82
+  const contour = [ // half-width, height, outward normal
+    [0.774, 3.26, 1, 0], [0.748, 3.44, 0.95, 0.3], [0.674, 3.62, 0.87, 0.49],
+    [0.558, 3.81, 0.93, 0.36], [0.515, 3.98, 0.93, 0.38], [0.441, 4.11, 0.8, 0.6],
+    [0.318, 4.227, 0.6, 0.8], [0.166, 4.307, 0.3, 0.95], [0, 4.334, 0, 1],
+  ]
+  const profile = [ // start of each return, depth, material
+    [0, 0.04, shade], [0.019, 0.107, course], [0.128, 0.107, shade],
+    [0.157, 0.179, brick], [0.272, 0.179, shade], [0.272, 0, null],
+  ]
+  for (const s of [-1, 1]) {
+    const at = ([w, h, u, v], [r, z]) => [x + s * (w + u * r), h + v * r, z]
+    const jambFoot = [0.774, -0.02, 1, 0]
+    face([at(jambFoot, [0, 0]), at(contour[0], [0, 0]), at(contour[0], profile[0]), at(jambFoot, profile[0])], shade)
+    for (let i = 0; i < contour.length; i++) {
+      const a = i ? contour[i - 1] : jambFoot, b = contour[i]
+      if (i) face([[x, 3.26, 0.04], at(a, profile[0]), at(b, profile[0])], stone)
+      for (let j = 1; j < profile.length; j++) {
+        const p = profile[j - 1], q = profile[j]
+        face([at(a, p), at(b, p), at(b, q), at(a, q)], p[2])
+      }
+    }
+    // Four fan folds rise from each end of the lintel towards the stone ring.
+    const foot = [x + s * 0.292, 3.299, 0.048]
+    const rim = [[0.713, 3.307], [0.694, 3.435], [0.651, 3.55], [0.587, 3.669], [0.526, 3.76]]
+    for (let i = 1; i < rim.length; i++) {
+      const [u, y] = rim[i - 1], [v, h] = rim[i]
+      const peak = [x + s * (u + v) / 2, (y + h) / 2, 0.113]
+      face([foot, [x + s * u, y, 0.048], peak], jamb)
+      face([foot, peak, [x + s * v, h, 0.048]], stone)
+      face([[x + s * u, y, 0.048], peak, [x + s * v, h, 0.048]], jamb)
+    }
+    const t = x + s * 0.077
+    box(t - 0.07, 3.555, 0.064, t + 0.07, 3.965, 0.178, stone)
+    // Each tablet has a rounded top.
+    roundel(f, { x: t, y: 3.965, segments: 12 }, ({ disc, band }, i) => {
+      if (i >= 6) return
+      disc(0.07, 0.178, stone)
+      band(0.07, 0.178, 0.07, 0.064, jamb)
+    })
+  }
+  roundel(f, { x, y: center, segments: 24 }, ({ disc, band }) => {
+    disc(0.354, 0.063, frame)
+    band(0.354, 0.063, 0.382, 0.144, shade)
+    band(0.382, 0.144, 0.486, 0.144, stone)
+    band(0.486, 0.144, 0.51, 0.066, jamb)
+    band(0.51, 0.066, 0.51, 0.04, shade)
+  })
+  box(x - 0.104, 4.375, -0.01, x + 0.104, 4.735, 0.236, stone)
+}
+
 export function draw(m, spec) {
   const f = rowFrame(m, spec.ring[0], spec.ring[1], grade)
   const { face, box } = f
@@ -80,6 +135,20 @@ export function draw(m, spec) {
       if (r) q.push(point(i, r, z))
       face(q, color)
     }
+  }
+
+  // Stacked courses, with the soldier lintel directly over the opening below.
+  function apron(x, base, rows) {
+    const l = x - 0.6, r = x + 0.6, y = base + 0.21, top = y + rows * 0.11
+    const mortar = 0xbc9d82
+    panel(l, base, r, y, 0.012, mortar)
+    for (let i = 0; i < 15; i++) panel(l + i * 0.08, base, l + i * 0.08 + 0.068, y, 0.031, 0xa37f68)
+    panel(l, y, r, top, 0.018, 0xa88669)
+    for (let i = 1; i < 11; i++) {
+      const u = l + i * 1.2 / 11
+      panel(u, y, u + 0.017, top, 0.025, mortar)
+    }
+    for (let i = 1; i < rows; i++) panel(l, y + i * 0.11, r, y + i * 0.11 + 0.016, 0.03, mortar)
   }
 
   // Coping follows the round middle and the two angular peaks; the parapet has a back and soffits.
@@ -124,6 +193,8 @@ export function draw(m, spec) {
     for (const [y, h, t] of [[2.54, 4.04, 4.52], [5.78, 7.31, 8]]) {
       panel(x - 0.61, y - 0.01, x + 0.61, t + 0.01, -0.33, 0x262328)
       box(x - 0.626, y - 0.132, -0.31, x + 0.626, y, 0.091, stone)
+      box(x - 0.56, h, -0.332, x + 0.56, h + 0.063, -0.151, lead)
+      box(x - 0.56, t - 0.149, -0.332, x + 0.56, t, -0.105, 0x513c32)
       box(x - 0.56, y, -0.291, x + 0.56, h, -0.149, jamb)
       for (const u of [x - 0.264, x + 0.264]) {
         panel(u - 0.194, y + 0.08, u + 0.194, h - 0.062, -0.142, 0x748085, 9.375)
@@ -134,7 +205,8 @@ export function draw(m, spec) {
       }
       box(x - 0.037, y, -0.15, x + 0.037, h, -0.087, stone)
     }
-    for (let i = 0; i < 11; i++) panel(x - 0.56 + i * 0.109, 4.56, x - 0.464 + i * 0.109, 5.63, 0.016, 0xbc9474)
+    apron(x, 4.52, 8)
+    if (x < 2) apron(x, 1.21, 9)
   }
 
   // Rose: square backing, deep reveal, segmented lights, four radial keys.
@@ -167,13 +239,8 @@ export function draw(m, spec) {
   box(3.006, 1.33, -0.16, 3.056, 1.72, -0.033, iron)
   box(3.25, 1.24, -0.14, 3.62, 1.313, -0.031, cream)
   box(2.36, 3.07, -0.03, 3.91, 3.26, 0.11, course)
-  arc(X, 3.265, 0, 0.04, 0.774, 0.04, stone, true, 1.39)
-  for (const r of [0.791, 0.91, 1.03]) arc(X, 3.265, r, 0.106, r + 0.062, 0.024, course, true, 1.31)
-  arc(X, 3.86, 0, 0.064, 0.449, 0.064, frame, false)
-  arc(X, 3.86, 0.374, 0.091, 0.445, 0.091, stone, false)
+  portal(f, X)
   for (const s of [-1, 1]) {
-    const x = X + s * 0.097
-    box(x - 0.086, 3.64, 0.052, x + 0.086, 4, 0.16, stone)
     const lamp = X + s * 1.216
     box(lamp - 0.041, 2.99, 0, lamp + 0.041, 3.71, 0.158, iron)
     box(lamp - 0.075, 3.42, 0.12, lamp + 0.075, 3.71, 0.28, frame)
@@ -185,7 +252,6 @@ export function draw(m, spec) {
       face([[r, 1.18, 0.12], [r, 1.25, 0.12], [r, 0.85, 0.98], [r, 0.78, 0.98]], iron)
     }
   }
-  box(3.027, 4.36, -0.02, 3.233, 4.73, 0.184, stone)
   for (let i = 0; i < 3; i++) box(2.296, -0.12, i ? 0.33 + (i - 1) * 0.312 : -0.25, 3.964, 0.57 - i * 0.19, 0.33 + i * 0.312, stone)
   panel(0.41, 0.11, 1.61, 1.21, -0.282, 0x323338)
   for (let i = 0; i < 10; i++) box(0.427 + i * 0.126, 0.12, -0.061, 0.459 + i * 0.126, 1.21, 0.022, frame)

@@ -37,7 +37,7 @@
         704
       ],
       "sha256": "69c730394a429c615c44751a6d507b530357ed67160ad4ce281f489bdb12c761",
-      "observed": "Park Avenue looking obliquely from the south. Blue-grey panel grid; five banks of divided windows at left with groups of projecting dark horizontal fins above; continuous brighter narrow glazed strip at right, pale transoms, one asymmetrical vertical division. White vertical inscription, mast, inset glazing and coloured cross emblems over a thin low hood. Commons describes 2006; EXIF says 2005-11-05, first uploaded 2006-04-25. The preview includes a 2016 contrast adjustment."
+      "observed": "Park Avenue looking obliquely from the south. Blue-grey panel grid; five banks of divided windows at left with groups of projecting dark horizontal fins above; continuous brighter narrow glazed strip at right, pale transoms, one asymmetrical vertical division. At image row 180 the darker glass gives way to cyan near column 205, just left of the narrow upright near 211. Pale crossbars reach across the dark right edge. White vertical inscription, mast, inset glazing and coloured cross emblems over a thin low hood. Commons describes 2006; EXIF says 2005-11-05, first uploaded 2006-04-25. The preview includes a 2016 contrast adjustment."
     }
   ],
   "fit": {
@@ -245,7 +245,7 @@
         9.93
       ]
     ],
-    "photoCheck": "Planar reprojection on the 7.917 × 26.87 m front from upper left clockwise, grade extrapolated under cars. Controls [u,v,x,height]: right edges of left stacks, left sill, sign blade ends and three right-glass riser positions. Corrected concealed bottom corners and changed transom spacing to be tighter toward the top. Median 0.73 px, maximum 2.99 px on 17 fit marks, not independent validation. Windows [lower,upper,rows,tint]; shades [lower,upper,estimated blade count]."
+    "photoCheck": "Planar reprojection on the 7.917 × 26.87 m front from upper left clockwise, grade extrapolated under cars. Controls [u,v,x,height]: right edges of left stacks, left sill, sign blade ends and three right-glass riser positions. Corrected concealed bottom corners and changed transom spacing to be tighter toward the top. Median 0.73 px, maximum 2.99 px on 17 fit marks, not independent validation. Windows [lower,upper,rows,tint]; shades [lower,upper,estimated blade count]. At rows 110, 180, 248, 293 and 368 the dark-to-bright transition reads near columns 206.5, 204.5, 202.5, 201 and 198.5, with the upright at 212.5, 210.5, 209, 207.5 and 205.5. Projecting x 6.07 and 6.32 m on the same plane comes within 1.2 px of these additional fit marks, ignoring relief. The 330 px image limits these readings to about a pixel."
   },
-  "caveats": "Single early view. The tree and vehicles obscure much of the entrance: door divisions, frame depths, hood extent, crossed colours and lower glazing partly inferred. Letterforms and fin counts approximate; fabric flags omitted. Laser and photo dates may differ. Small roof projections simplified; sparse southwest samples and mixed returns in the low yard; cone support, rear edge heights and obscured walls not observed."
+  "caveats": "Single early view. The tree and vehicles obscure much of the entrance: door divisions, frame depths, hood extent, crossed colours and lower glazing partly inferred. The dark strip is treated as shading, not a second mullion. Its cause, frame profiles, crossbar projections and divisions behind the tree are uncertain. Letterforms and fin counts approximate; fabric flags omitted. Laser and photo dates may differ. Small roof projections simplified; sparse southwest samples and mixed returns in the low yard; cone support, rear edge heights and obscured walls not observed."
 }

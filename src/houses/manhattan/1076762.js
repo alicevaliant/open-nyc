@@ -1,4 +1,5 @@
 import { panel } from '../../kit/panel.js'
+import { rectReveal } from '../../kit/sash.js'
 import { roofCap } from '../../kit/roofs.js'
 import { lettering } from '../../lettering.js'
 import { rowFrame } from '../../row-frame.js'
@@ -31,32 +32,34 @@ function shell(f, ring) {
 // Course edges remain continuous across the two banks of windows.
 function wall(f) {
   const { length: w } = f
-  const shades = [0xd7cfc4, 0xc4b7a6, 0xd2c7b7, 0xcac0b0, 0xbfb7ac]
-  const ys = [-0.63, 0.18, 1.04, 1.9, 2.72, 3.51, 4.38, 5.665,
-    6.45, 7.32, 8.07, 8.81, 9.65, 10.42, 11.37, 12.34]
-  function course(l, r, y, h, cuts, i) {
+  const shades = [0xd4cfc6, 0xc4bdb2, 0xd2caba, 0xcac3b6, 0xbeb9b1]
+  const ys = [-0.63, 0.73, 1.55, 2.36, 3.16, 4, 4.78, 5.665,
+    6.45, 7.32, 8, 8.81, 9.65, 10.42, 11.37, 12.34]
+  const piers = [0xcbcac6, 0xcac6c0, 0xc1c1bc, 0xd2cfca]
+  function course(l, r, y, h, cuts, i, palette = shades) {
     if (r <= l) return
-    panel(f, l, y, r, h, -0.026, joint)
+    panel(f, l, y, r, h, -0.026, 0xa89f94)
     const bounds = [l, ...cuts, r]
     for (let j = 0; j < bounds.length - 1; j++) {
-      const colour = shades[(i + 2 * j) % shades.length]
+      const colour = palette[(i + 2 * j) % palette.length]
       panel(f, bounds[j] + 0.006, y + 0.006, bounds[j + 1] - 0.006, h - 0.006, 0,
-        l === 0 && y < 0.18 ? joint : colour)
+        y < 0.73 ? joint : colour)
     }
   }
   for (let i = 1; i < ys.length; i++) {
     const y = ys[i - 1], h = ys[i]
-    if (h <= 4.38) {
-      course(0, 1, y, h, [], i)
-      course(4.88, 6.72, y, h, [], i + 2)
-      if (h <= 3.51) course(8.09, w, y, h, [], i + 3)
-      else course(6.72, w, y, h, [8.09], i + 3)
+    if (h <= 4) {
+      course(0, 1, y, h, [], i, piers)
+      course(4.88, 5.32, y, h, [], i + 2)
+      course(5.32, 6.72, y, h, [], i + 1, piers)
+      course(8.09, w, y, h, [], i + 3, piers)
+      if (h === 4) course(6.72, 8.09, 3.51, h, [], i + 1)
     } else {
       const left = y >= 8.81 && h <= 10.42 ? 1.254 : 1.19
-      course(0, left, y, h, [], i)
-      course(8.08, w, y, h, [], i + 2)
+      course(0, left, y, h, [], i, piers)
+      course(8.08, w, y, h, [], i + 2, piers)
       if ((y >= 5.665 && h <= 7.32) || (y >= 8.81 && h <= 10.42)) continue
-      course(1.19, 8.08, y, h, i % 2 ? [2.69, 4.03, 5.58, 6.85] : [2.24, 3.65, 5.07, 6.39, 7.5], i)
+      course(1.19, 8.08, y, h, [2.58, 3.94, 5.32, 6.7], i)
     }
   }
 }
@@ -73,11 +76,15 @@ function bank(f, y, h, upper) {
   for (let i = 0; i < 6; i++) {
     const a = lines[i], b = lines[i + 1]
     panel(f, a, y + 0.06, b, h - 0.12, -0.206, upper ? [brown, 0x6f665b, 0x635853][i % 3] : 0x4e4542, 9.375)
-    panel(f, a, y + 0.064, b, y + 0.34, -0.18, upper ? 0x87868b : 0x868484, 9.375)
-    panel(f, a, y + 0.34, b, y + 0.362, -0.16, shadow)
-    if (upper ? i < 2 : i === 1 || i === 3 || i === 4)
-      panel(f, a + 0.085, h - 0.57, b - 0.08, h - 0.517, -0.19, 0xdbbf88)
+    if (!upper) {
+      panel(f, a, y + 0.064, b, y + 0.34, -0.18, 0x868484, 9.375)
+      panel(f, a, y + 0.34, b, y + 0.37, -0.16, shadow)
+    }
   }
+  // In the photograph the warm strips cross the glazing behind the uprights.
+  const lights = upper ? [[1.33, 3.76, 9.93]] : [[2.4, 3.78, 6.46], [4.7, 6.22, 6.85]]
+  for (const [a, b, level] of lights)
+    panel(f, a, level - 0.04, b, level + 0.04, -0.19, 0xd1b787)
   for (const x of lines) {
     box(x - 0.057, y + 0.05, -0.25, x + 0.057, h - 0.15, -0.042, metal)
     panel(f, x - 0.05, y + 0.07, x - 0.025, h - 0.165, -0.04, 0xe6e3db)
@@ -86,15 +93,30 @@ function bank(f, y, h, upper) {
 
 function portals(f) {
   const { box } = f
-  panel(f, 1, -0.63, 4.88, 4.38, -0.34, 0x262726)
-  box(1, -0.63, -0.37, 1.32, 4.38, 0.136, stone)
-  box(4.54, -0.63, -0.37, 4.88, 4.38, 0.136, stone)
-  box(1.31, 4, -0.36, 4.55, 4.38, 0.14, stone)
-  box(0.97, 4.34, -0.1, 4.93, 4.41, 0.215, lintel)
+  // The stone surround sits proud of the courses. Its head darkens towards
+  // the top; the dark line just inside the jamb is distinct from the stone.
+  rectReveal(f, 1, -0.63, 4.88, 4.34, { from: -0.026, to: 0.136, color: stone, light: [0.6, 0.76, 1, 0.84] })
+  for (const [l, r] of [[1, 1.32], [4.54, 4.88]]) {
+    panel(f, l, -0.63, r, 0.73, 0.136, joint)
+    panel(f, l, 0.73, r, 4, 0.136, 0xccc9bf)
+  }
+  const patina = [0xb7b4aa, 0xafaca2, 0xa6a499, 0x9e9c90, 0x949487, 0x8c8c80, 0x87877b]
+  const step = 0.34 / patina.length
+  patina.forEach((tone, i) => panel(f, 1, 4 + i * step, 4.88, 4 + (i + 1) * step, 0.136, tone))
+  rectReveal(f, 1.32, -0.63, 4.54, 4, {
+    from: 0.136, to: -0.24, color: stone, light: [0.8, 0.7, 0.54, 0.91],
+  })
+  rectReveal(f, 1.32, -0.63, 4.54, 4, { from: -0.24, to: -0.34, color: 0x191918 })
+  panel(f, 1.32, -0.63, 4.54, 4, -0.34, 0x252c31)
   box(1.29, -0.11, -0.35, 4.57, 0.06, 0.15, joint)
-  panel(f, 6.72, -0.63, 8.09, 3.51, -0.24, shadow)
-  for (const x of [6.72, 8.03]) box(x, -0.42, -0.28, x + 0.06, 3.51, 0.06, 0x51473d)
-  box(6.65, 3.42, -0.28, 8.15, 3.51, 0.07, 0x56493f)
+
+  // The smaller opening has a narrow stepped rim and two short side tabs.
+  panel(f, 6.72, -0.63, 8.09, 3.51, -0.24, 0x191819)
+  rectReveal(f, 6.72, -0.63, 8.09, 3.51, { from: -0.12, to: -0.24, color: 0x554d45 })
+  for (const x of [6.72, 8.03]) box(x, -0.63, -0.12, x + 0.06, 3.47, 0.035, 0x79736d)
+  box(6.72, 3.47, -0.12, 8.09, 3.51, 0.045, 0x3e322c)
+  box(6.76, 3.405, -0.14, 8.05, 3.48, -0.02, 0x77695e)
+  for (const x of [6.6, 8.09]) box(x, 3.32, -0.025, x + 0.12, 3.39, 0.09, shadow)
   box(6.7, -0.15, -0.3, 8.1, 0.04, 0.08, joint)
   lettering(f, 'FORT TRYON JEWISH CENTER', 4.63, 4.96, 0.014, 6.83, 0.32, 0x766e60, 0.6, 0)
 }

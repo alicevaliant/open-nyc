@@ -37,7 +37,7 @@
         500,
         667
       ],
-      "observed": "Buff masonry, short gable between lower returns, circular inset, two six-division round-headed lights. Recessed paired wood doors with crosses and painted tympanum below a deep pale pointed hood with greenish soffit. Two dark sconces and iron stair rails. Upper square stage and light fluted drum, a pale blue bulb with small gold accents, dark patches and a three-bar cross."
+      "observed": "Buff brick, short gable between lower returns, circular inset. Each narrow side window has six rectangular lights divided by pale rails, a dark half-round top and a stepped pale arch. Paired recessed wood doors, each with a short upper crossbar, longer middle bar and sloping foot bar. Painted tympanum below a deep pale pointed hood with greenish soffit and two tapered brackets. Pale stair edges behind the ironwork. Two dark sconces and iron stair rails. Upper square stage and light fluted drum, a pale blue bulb with small gold accents, dark patches and a three-bar cross."
     }
   ],
   "fit": {
@@ -78,10 +78,10 @@
         0
       ]
     ],
-    "check": "Wall-plane overlay: roundel center (245,290) vs (246,290), gable peak (245,211) vs (246,211). Projected sill centers (110,555), (372,553) vs about (111,554), (373,558). Door-head ends (201,469), (291,471) vs (202,470), (294,470). The hood projects out: planar apex about 10 px left of the observed edge. Keep the wall and doors centered instead of shifting them to the hood.",
+    "check": "Wall-plane overlay: roundel center (245,290) vs (246,290), gable peak (245,211) vs (246,211). Projected sill centers (110,555), (372,553) vs about (111,554), (373,558). Side window spring centers (117,365), (364,378) vs about (120,365), (363,380); outer arch tops (118,340), (363,354) vs (120,337), (363,354). Tops of door crosses (224,489), (269,490) vs about (223,489), (268,490), ignoring setback. Door-head ends (201,469), (291,471) vs (202,470), (294,470). The hood projects out: planar apex about 10 px left of the observed edge. Keep the wall and doors centered instead of shifting them to the hood.",
     "roof": "USGS laser, metres, x from left, d behind wall. Median class 2 sidewalk grade 43.005 (54 returns, 0<x<7.69, −8<d<−3); deeper cut beside the stairs excluded. For 1<x<6.7 and 5<d<19, 226 class 1 points: median elevation 51.70 and median absolute residual 0.024 m to 51.95−0.023d, in sample. Front stage near 54 m; 13 points above 57 m in first 5 m of same strip, maximum 58.30. Model shoulder 11.12 m above grade, cap near 15.3 m, cross top estimated 16.45 m."
   },
   "caveats": [
-    "Single 2010 front view, not current condition. Side and rear openings unknown. Recess depth, stairs and cross estimated; lower grade flattened. No yard fence, exact weathering, icon images or lettering. Cupola profile inferred between sparse returns."
+    "Single 2010 front view, not current condition. Side and rear openings unknown. Window and door setbacks, bracket profile, partly hidden stair edges and cross dimensions estimated; lower grade flattened. No yard fence, exact weathering, icon images or lettering. Cupola profile inferred between sparse returns."
   ]
 }

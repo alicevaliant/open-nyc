@@ -1,3 +1,5 @@
+import { archHead } from '../../kit/arches.js'
+import { rakeBands } from '../../kit/rake.js'
 import { rowFrame } from '../../row-frame.js'
 
 // Brick Presbyterian Church, Park Avenue. +x is uptown; -z is into the lot.
@@ -48,14 +50,6 @@ function disk(f, x, y, z, r, color, n = 20) {
   for (let i = 0; i < n; i++) f.face([[x, y, z], pt(i), pt(i + 1)], color)
 }
 
-function arch(f, x, y, z, r, w, color, border) {
-  const pt = (i, a) => [x + a * Math.cos(i * pi / 12), y + a * Math.sin(i * pi / 12), z]
-  for (let i = 0; i < 12; i++) {
-    f.face([[x, y, z], pt(i, r), pt(i + 1, r)], color)
-    f.face([pt(i, r), pt(i, r + w), pt(i + 1, r + w), pt(i + 1, r)], border)
-  }
-}
-
 function turned(f, x, z, n, profile) {
   for (let j = 1; j < profile.length; j++) {
     const [y, r] = profile[j - 1], [t, s, color] = profile[j]
@@ -94,15 +88,27 @@ function porch(f) {
       panel(f, x + dx, 0.56, -3.19, 0.73, 3.32, stone)
       disk(f, x + dx * 0.35, 2, -3.15, 0.05, bronze, 8)
     }
-    band(f, x, 4, -3.06, 2.3, 0.26, 0.46, stone)
+    for (const s of [-1, 1]) {
+      band(f, x + s * 1.02, 0.54, -2.95, 0.32, 3.48, 0.54, stone)
+      band(f, x + s * 0.96, 6.22, -3.23, 0.2, 2.76, 0.27, trim)
+    }
+    band(f, x, 3.86, -2.89, 2.47, 0.2, 0.6, trim)
+    band(f, x, 4.06, -2.8, 2.65, 0.2, 0.69, stone)
     if (x === axis) {
-      face([[x - 1.26, 4.26, -3.13], [x + 1.26, 4.26, -3.13], [x, 5.56, -3.13]], trim)
-      for (const s of [-1, 1]) rod(f, [x, 5.52], [x + s * 1.32, 4.4], -3.02, 0.18, stone)
-      disk(f, x, 4.76, -3, 0.35, stone)
+      face([[x - 1.26, 4.26, -2.94], [x + 1.26, 4.26, -2.94], [x, 5.56, -2.94]], trim)
+      for (const s of [-1, 1]) {
+        rakeBands(f, [x, 5.52], [x + s * 1.32, 4.35], [[-0.12, 0.12, -2.77, stone]], { back: -3.48 })
+      }
+      disk(f, x, 4.76, -2.86, 0.35, stone)
     }
     band(f, x, 6.02, -3.08, 2.19, 0.2, 0.42, stone)
     panel(f, x, 6.22, -3.41, 1.72, 2.76, glass, 9.375)
-    arch(f, x, 8.98, -3.4, 0.86, 0.15, glass, trim)
+    archHead(f, { x, spring: 8.98, radius: 0.86, segments: 12 }, head => {
+      head.fan(-3.41, glass)
+      head.band(0, -3.41, 0, -3.23, 0x968571)
+      head.band(0, -3.23, 0.2, -3.23, trim)
+      head.band(0.2, -3.23, 0.2, -3.48, 0xab9179)
+    })
     for (let i = -2; i <= 2; i++) panel(f, x + i * 0.43, 6.22, -3.36, 0.046, 2.76 + Math.sqrt(4 - i * i) * 0.43, trim)
     for (let j = 1; j <= 5; j++) panel(f, x, 6.22 + j * 0.55, -3.33, 1.73, 0.043, trim)
   }
@@ -112,31 +118,97 @@ function porch(f) {
   for (const x of [0.94, 4, 8.13, 12.67, 16.86, 20.38]) disk(f, x, 11.92, -0.43, 0.26, 0xb59c7c, 12)
   box(-0.18, 12.49, -3.55, end + 0.16, 12.82, -0.21, shadow)
   box(-0.3, 12.82, -3.6, end + 0.26, 13.17, 0.18, stone)
-  face([[0, 13.16, -0.15], [end, 13.16, -0.15], [ridge, peak, -0.15]], brick)
-  for (const x of [0, end]) {
-    rod(f, [x, 13.08], [ridge, 18.28], 0.01, 0.54, trim)
-    rod(f, [x, 13.27], [ridge, 18.43], 0.13, 0.21, stone)
+  pediment(f)
+}
+
+function pediment(f) {
+  f.face([[0, 13.16, -0.55], [end, 13.16, -0.55], [ridge, peak, -0.55]], brick)
+  for (const [x, y] of [[0, eave], [end, 13.23]]) {
+    // Two pale edges separated by a deep shaded soffit under the outer lip.
+    rakeBands(f, [x, y], [ridge, peak], [
+      [-0.64, -0.5, -0.42, trim], [-0.5, -0.22, -0.48, shadow], [-0.22, 0.06, 0.2, stone],
+    ], { back: -0.55 })
+    f.face([[x, y - 0.22, -0.48], [ridge, peak - 0.22, -0.48],
+      [ridge, peak - 0.22, 0.2], [x, y - 0.22, 0.2]], 0x806d60)
   }
-  // Shield flanked by swags with pendant ends.
-  panel(f, axis, 14.35, 0, 1.98, 1.97, stone)
-  disk(f, axis, 14.64, 0.02, 0.86, stone)
-  disk(f, axis, 16.05, 0.03, 0.78, stone)
+
+  // Trace the scalloped silhouette symmetrically, then bevel back to the shield field.
+  const half = [[0, 16.84], [0.42, 16.68], [0.6, 16.45], [0.94, 16.56], [0.88, 16.12],
+    [0.94, 14.33], [0.67, 14.3], [0.39, 13.99], [0, 13.86]]
+  const outline = [...half, ...half.slice(1, -1).reverse().map(([x, y]) => [-x, y])]
+  for (let i = 0; i < outline.length; i++) {
+    const p = (j, k, z) => {
+      const [x, y] = outline[j % outline.length]
+      return [axis + x * k, 15.35 + (y - 15.35) * k, z]
+    }
+    const a = i + 1
+    f.face([p(i, 1, -0.55), p(a, 1, -0.55), p(a, 1, -0.26), p(i, 1, -0.26)], 0xab9179)
+    f.face([p(i, 1, -0.26), p(a, 1, -0.26), p(a, 0.8, -0.26), p(i, 0.8, -0.26)], stone)
+    f.face([p(i, 0.8, -0.26), p(a, 0.8, -0.26), p(a, 0.71, -0.4), p(i, 0.71, -0.4)], trim)
+    f.face([p(i, 0.71, -0.4), p(a, 0.71, -0.4), [axis, 15.35, -0.4]], stone)
+  }
   for (const s of [-1, 1]) {
-    disk(f, axis + s * 2.48, 15.64, 0.02, 0.26, stone, 12)
-    rod(f, [axis + s * 2.48, 15.53], [axis + s * 2.48, 14.03], 0, 0.27, stone)
-    for (let i = 0; i < 7; i++) {
-      const p = t => [axis + s * (0.66 + 1.8 * t), 15.68 - 0.49 * Math.sin(pi * t)]
-      rod(f, p(i / 7), p((i + 1) / 7), 0.07, 0.32, stone)
+    const x = axis + s * 2.3
+    band(f, x, 14.16, -0.32, 0.37, 1.37, 0.23, stone)
+    band(f, x, 13.91, -0.37, 0.25, 0.25, 0.18, trim)
+    disk(f, x, 15.62, -0.27, 0.23, stone, 10)
+    const pt = (i, h, z) => [axis + s * (0.88 + 1.42 * i / 6), 15.65 - 0.44 * Math.sin(pi * i / 6) + h, z]
+    for (let i = 0; i < 6; i++) {
+      f.face([pt(i, 0.16, -0.4), pt(i + 1, 0.16, -0.4), pt(i + 1, -0.18, -0.3), pt(i, -0.18, -0.3)], stone)
+      f.face([pt(i, -0.18, -0.3), pt(i + 1, -0.18, -0.3), pt(i + 1, -0.18, -0.55), pt(i, -0.18, -0.55)], trim)
     }
   }
 }
 
-function stage(f, bottom, top, r, cut, color) {
+// Replace the broad faces of the two lantern stages, leaving their chamfers intact.
+const lantern = [
+  { bottom: 25.22, top: 30.24, z: 2.68, cut: 1.1, sill: 25.6, spring: 28.8, radius: 0.83, shutter: true },
+  { bottom: 32.02, top: 35.74, z: 2.38, cut: 1.04, sill: 32.36, spring: 34.63, radius: 0.64 },
+]
+
+function towerOpening(g, { bottom, top, z, cut, sill, spring, radius: r, shutter }) {
+  // Work relative to the face so that the spandrel closes flush to the jambs.
+  const f = { face: (loop, ...style) => g.face(loop.map(([x, y, d]) => [x, y, z + d]), ...style) }
+  const edge = z - cut, back = -0.3
+  panel(f, 0, bottom, 0, 2 * r, sill - bottom, stone)
+  panel(f, 0, sill, back, 2 * r, spring - sill, recess)
+  f.face([[-r, sill, back], [r, sill, back], [r, sill, 0], [-r, sill, 0]], trim)
+  for (const s of [-1, 1]) {
+    const x = r * s
+    panel(f, (edge + r) * s / 2, bottom, 0, edge - r, top - bottom, stone)
+    f.face([[x, sill, back], [x, sill, 0], [x, spring, 0], [x, spring, back]], trim, 0, 0.7)
+    panel(f, s * (edge - 0.14), bottom, 0.04, 0.17, top - bottom, trim)
+  }
+  archHead(f, { x: 0, spring, radius: r, segments: 10 }, head => {
+    head.fan(back, recess)
+    head.band(0, back, 0, 0, 0x968571)
+    head.band(0, 0, 0.15, 0.06, trim)
+    head.spandrel(top, stone)
+  })
+  if (shutter) {
+    // Fifteen light edges in the photograph, the top few clipped by the arch.
+    const half = y => Math.sqrt(r * r - Math.max(0, y - spring) ** 2)
+    for (let i = 0; i < 15; i++) {
+      const y = sill + 0.05 + i * 0.255, h = y + 0.18
+      const a = half(y), b = half(h)
+      f.face([[-a, y, -0.04], [a, y, -0.04], [b, h, -0.07], [-b, h, -0.07]], 0xa29e78)
+    }
+  } else {
+    for (const x of [-r / 2, 0, r / 2]) {
+      panel(f, x, sill, -0.23, 0.066, spring - sill + Math.sqrt(r * r - x * x), stone)
+    }
+    for (let i = 1; i <= 6; i++) panel(f, 0, sill + (spring - sill) * i / 6, -0.2, 2 * r, 0.065, stone)
+  }
+}
+
+function stage(f, bottom, top, r, cut, color, open = false) {
   const a = r - cut
   const ring = [[a, r], [r, a], [r, -a], [a, -r], [-a, -r], [-r, -a], [-r, a], [-a, r]]
   for (let i = 0; i < 8; i++) {
     const pt = (j, h) => [ring[j%8][0], h, ring[j%8][1]]
-    f.face([pt(i, bottom), pt(i + 1, bottom), pt(i + 1, top), pt(i, top)], color, 0, i%2?1:0.81)
+    if (!open || i % 2 === 0) {
+      f.face([pt(i, bottom), pt(i + 1, bottom), pt(i + 1, top), pt(i, top)], color, 0, i % 2 ? 1 : 0.81)
+    }
     f.face([pt(i, top), pt(i + 1, top), [0, top, 0]], color)
   }
 }
@@ -155,9 +227,10 @@ function tower(f) {
     const g = {face: (loop, ...style) => f.face(loop.map(([x, y, z])=>[axis + x * c + z * s, y, -6.27 + z * c - x * s]), ...style)}
     if (side === 0) {
       for (const args of [[23.81, 25, 2.72, 1.15, trim], [25, 25.22, 2.88, 1.22, stone],
-        [25.22, 30.24, 2.68, 1.1, stone], [30.24, 30.54, 2.8, 1.2, trim], [30.54, 30.74, 3.03, 1.32, stone],
-        [30.74, 31.82, 2.38, 1.04, trim], [31.82, 32.02, 2.55, 1.09, stone], [32.02, 35.74, 2.38, 1.04, stone],
+        [30.24, 30.54, 2.8, 1.2, trim], [30.54, 30.74, 3.03, 1.32, stone],
+        [30.74, 31.82, 2.38, 1.04, trim], [31.82, 32.02, 2.55, 1.09, stone],
         [35.74, 36.07, 2.5, 1.12, trim], [36.07, 36.29, 2.61, 1.14, stone]]) stage(g, ...args)
+      for (const { bottom, top, z, cut } of lantern) stage(g, bottom, top, z, cut, stone, true)
     }
     // Clock hands and the two orders of round-headed openings.
     disk(g, 0, 21.14, 3.035, 1.04, stone, 36)
@@ -168,20 +241,7 @@ function tower(f) {
     }
     rod(g, [0, 21.14], [-0.29, 21.67], 3.061, 0.095, bronze)
     rod(g, [0, 21.14], [0.72, 20.75], 3.067, 0.075, bronze)
-    for (const [z, b, t, r] of [[2.68, 25.6, 28.8, 0.83], [2.38, 32.36, 34.63, 0.64]]) {
-      for (const sign of [-1, 1]) {
-        panel(g, sign * (r + 0.13), b, z + 0.025, 0.26, t - b, trim)
-        panel(g, sign * (r + 0.56), b - 0.39, z + 0.034, 0.125, t - b + 1.48, trim)
-      }
-      panel(g, 0, b, z + 0.04, r * 2, t - b, recess)
-      arch(g, 0, t, z + 0.04, r, 0.18, recess, trim)
-      const shutter = b < 30
-      for (let i = 1; i <= (shutter?13:6); i++) {
-        const y = b + i * (shutter?0.282:0.443)
-        panel(g, 0, y, z + 0.07, 2 * Math.sqrt(r * r - Math.max(y - t, 0)**2), shutter?0.15:0.059, shutter?0x928c64:stone)
-      }
-      if (!shutter) for (let i = -2; i <= 2; i++) panel(g, i * 0.225, b, z + 0.08, 0.052, t - b + Math.sqrt(r * r - (i * 0.225)**2), stone)
-    }
+    for (const opening of lantern) towerOpening(g, opening)
     for (let i = -5; i <= 5; i++) panel(g, i * 0.273, 30.22, 2.84, 0.122, 0.157, shadow)
   }
   // Bell-shaped roof and gilt globe at the finial.

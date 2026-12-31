@@ -37,7 +37,7 @@
         667
       ],
       "sha256": "afa71d253ebf6d1958b315c5be0c86a9e16a33324f93ddd14461b5687629eb80",
-      "observed": "The low front of the annotated 161 has two stacks separated by a continuous blue-grey pier. The narrow left opening has a broad and narrow pane; at right are three lights with a larger outer pane. Low crossbars, bright spandrels, thin dark joints. Seven complete rows and the head of another appear below the tower setback. The sidewalk and door are outside the frame.",
+      "observed": "The low front of the annotated 161 has two stacks separated by a continuous blue-grey pier. The narrow left opening has a broad and narrow pane; at right are three lights with a larger outer pane. Pale side stiles close each frame; the far right one is nearly as broad as an inner mullion. Its adjacent light reads darker than the left pair in the lower rows. Low crossbars and bright spandrels, with a dark joint continuing the second right mullion. Seven complete rows and the head of another appear below the tower setback. The sidewalk and door are outside the frame.",
       "controlsPx": [
         [
           146,
@@ -80,10 +80,10 @@
     "firstHead": 25.33,
     "pitch": 2.61,
     "laser": "USGS NY_NewYorkCity EPT. In metres across and behind the first ring edge: 37 class 2 returns across its width 1–6 m out give median 1.37 m (p10–90 1.29–1.53). Across 1–8.286 m and depth 2–4 m, all 34 returns are within 0.25 m of median 27.24 (MAD 0.025). Front lip returns around 27.9 near depth 1.3 m. High returns from 4–5 m back belong to the tower.",
-    "projection": "Controls: coping ends, outer heads of complete rows 1, 5 and 7 from top. A pinhole fit to the coping and 28 head corners with 1.6 m assumed camera height gives 2.61 m pitch and 25.33 m top head. Fitted effective focal length 584 px, not a calibrated camera. Width 9.286 m; façade set back about 1.3 m per laser edge."
+    "projection": "Controls: coping ends, outer heads of complete rows 1, 5 and 7 from top. A pinhole fit to the coping and 28 head corners with 1.6 m assumed camera height gives 2.61 m pitch and 25.33 m top head. Fitted effective focal length 584 px, not a calibrated camera. Width 9.286 m; façade set back about 1.3 m per laser edge. On this plane at 90 px/m the inner bars center near x = 267, 601 and 708 px, about 12–14 px wide. The outer right stile spans roughly x = 816–828 px."
   },
   "caveats": [
-    "Partial elevation only: the lowest row continues the observed pattern; dark base glazing and panel joints are inferred. Door position, branding and furnishings not modeled.",
+    "Partial elevation only: the lowest row continues the observed pattern; dark base glazing and panel joints are inferred. Frame projections and joint depth are estimates. Pane tones suggest the photographed contrast, not fixed glazing materials. Door position, branding and furnishings not modeled.",
     "Only the low mapped part is fitted. It stops at the separate generated tower 12245931062 at depth 6.09 m, deeper than the laser transition. The 99 m map tower is unchanged; 36933340 is hidden."
   ]
 }

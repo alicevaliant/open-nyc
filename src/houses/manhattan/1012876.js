@@ -1,9 +1,11 @@
 import { TILE } from '../../geo.js'
-import { rowFrame } from '../../row-frame.js'
+import { brickFace, rowFrame } from '../../row-frame.js'
 import { lettering } from '../../lettering.js'
-import { wallPlan } from '../../facades.js'
+import { panel } from '../../kit/panel.js'
+import { bars } from '../../kit/bars.js'
+import { trimBands } from '../../kit/trim.js'
 
-const brick = 0xa84e40, red = 0x873f36, shade = 0x512f2b, slate = 0x697b80
+const brick = 0xb25e54, red = 0x873f36, shade = 0x512f2b, slate = 0x72858c
 const iron = 0x23272a, ivory = 0xece8dc, lintel = 0xb7b5a7
 
 function roof({ face, box, length: w }, ring, { low, base, slopes, crossfall }) {
@@ -32,7 +34,8 @@ function roof({ face, box, length: w }, ring, { low, base, slopes, crossfall }) 
 }
 
 // Cut each bay through the street wall. The vault returns to the same depth as the jambs.
-function opening({ box, face }, x, r, sill, arch) {
+function opening(f, x, r, sill, piers) {
+  const { box, face } = f, arch = !!piers
   const l = x - r, right = x + r, h = arch ? 9.16 : 7.02, z = -0.18
   for (const a of [l, right]) {
     face([[a, sill, 0], [a, h, 0], [a, h, z], [a, sill, z]], shade)
@@ -51,25 +54,36 @@ function opening({ box, face }, x, r, sill, arch) {
   const p = (i, radius, depth) => [x + radius * Math.cos(i * Math.PI / 20), h + radius * Math.sin(i * Math.PI / 20), depth]
   for (let i = 0; i < 20; i++) {
     const a = p(i, r, 0), b = p(i + 1, r, 0)
-    face([a, b, [b[0], h + r + 0.1, 0], [a[0], h + r + 0.1, 0]], brick)
+    face([a, b, [b[0], h + r + 0.1, 0], [a[0], h + r + 0.1, 0]], brick, brickFace)
     face([a, b, p(i + 1, r, z), p(i, r, z)], shade)
     face([[x, h, z], p(i, r, z), p(i + 1, r, z)], 0x596673, 9.375)
+    // The dark lining continues the two stiles around the inside of the pale ring.
+    face([p(i, r, -0.07), p(i + 1, r, -0.07), p(i + 1, r - 0.04, -0.07), p(i, r - 0.04, -0.07)], iron)
+    face([p(i, r - 0.04, -0.07), p(i + 1, r - 0.04, -0.07), p(i + 1, r - 0.04, z), p(i, r - 0.04, z)], iron)
     const key = i === 9 || i === 10, t = r + (key ? 0.39 : 0.235), out = key ? 0.162 : 0.122
     face([p(i, r, out), p(i + 1, r, out), p(i + 1, t, out), p(i, t, out)], key ? slate : i % 2 ? ivory : 0xdbd7c8)
     for (const s of [r, t]) face([p(i, s, out), p(i + 1, s, out), p(i + 1, s, 0), p(i, s, 0)], lintel)
   }
-  box(l + 0.16, h + 0.221, z, right - 0.16, h + 0.276, -0.091, iron)
-  for (const a of [l - 0.21, right + 0.21]) {
-    box(a - 0.241, h - 0.066, 0, a + 0.241, h + 0.09, 0.19, slate)
-    box(a - 0.196, h - 0.32, 0, a + 0.196, h - 0.144, 0.066, shade)
-    for (let i = -1; i <= 1; i++) box(a + i * 0.116 - 0.033, h - 0.283, 0, a + i * 0.116 + 0.033, h - 0.123, 0.12, brick)
+  // Only the broad centre lunette is crossed by another horizontal rail.
+  if (r > 0.5) {
+    const half = Math.sqrt(r * r - 0.25 ** 2)
+    box(x - half, h + 0.221, z, x + half, h + 0.276, -0.059, iron)
+  }
+  for (const [a, b] of [[piers[0], l], [right, piers[1]]]) {
+    const span = b - a, count = Math.round(span / 0.12)
+    trimBands(f, a, b, [
+      [h - 0.32, h - 0.07, 0, 0, 0.066, shade],
+      [h - 0.32, h - 0.274, 0, 0.06, 0.116, red],
+      [h - 0.066, h + 0.09, 0.018, 0, 0.19, slate],
+    ])
+    bars(f, { x: a, count, span, first: 0.5 }, [[0.033, h - 0.245, h - 0.103, 0.06, 0.128, brick]])
   }
 }
 
 function gable({ box, face, length: w }) {
   function rake(l, a, r, b, y, offset, z, color) {
     const p = [[l, y ?? a + offset], [r, y ?? b + offset], [r, b], [l, a]]
-    face(p.map(([x, h]) => [x, h, z]), color)
+    face(p.map(([x, h]) => [x, h, z]), color, color === brick ? brickFace : 0)
     face(p.map(([x, h]) => [x, h, -0.39]), red)
     for (let i = 0; i < 4; i++) {
       const j = (i + 1) % 4
@@ -81,7 +95,7 @@ function gable({ box, face, length: w }) {
     for (let i = 0; i < 4; i++) rake(l, a - i * 0.16, r, b - i * 0.16, null, -0.097, 0.18 - i * 0.04, i ? red : slate)
   }
   const cx = 3.635
-  box(3.03, 11.05, -0.39, 4.24, 14.2, 0.01, brick)
+  box(3.03, 11.05, -0.39, 4.24, 14.2, 0.01, brick, brickFace)
   for (let i = 0; i < 3; i++) {
     const x = 3.29 + i * 0.1, h = 13.81 - i * 0.1
     box(x, 13.04 + i * 0.055, 0, x + 0.045, h, 0.069, shade)
@@ -103,15 +117,38 @@ function gable({ box, face, length: w }) {
 
 function entry(f) {
   const { box, face, length: w } = f
-  box(0, -0.52, -0.27, 2.19, 3.86, 0.023, ivory)
-  box(4.47, -0.52, -0.27, w, 3.86, 0.023, ivory)
-  box(2.19, -0.52, -0.27, 4.47, 3.86, -0.146, shade)
-  for (const x of [2.2, 3.335]) {
-    box(x, -0.51, -0.15, x + 1.119, 2.1, -0.088, 0xdeddd4)
-    box(x, 2.06, -0.093, x + 1.119, 2.12, -0.05, lintel)
+  // The white plinth comes forward below the two side fields. The corner
+  // masonry continues the outer piers in paint, with a break below the cap.
+  for (const [a, b] of [[0, 2.19], [4.47, w]]) {
+    box(a, -0.52, -0.27, b, 2.4, 0.023, ivory)
+    box(a, 2.4, -0.27, b, 3.86, -0.148, ivory)
+    face([[a, 3.86, -0.148], [b, 3.86, -0.148], [b, 3.86, 0], [a, 3.86, 0]], lintel)
   }
+  for (const a of [0, w - 0.505]) {
+    trimBands(f, a, a + 0.505, [
+      [2.4, 3.2, 0, -0.17, 0.104, ivory],
+      [3.2, 3.86, 0, -0.16, 0.075, ivory],
+      [3.65, 3.85, 0, 0.07, 0.118, ivory],
+    ])
+  }
+  for (const [l, r] of [[0.505, 1.91], [4.6, 5.26], [6.21, w - 0.505]]) {
+    box(l, 2.4, -0.16, r, 3.86, -0.052, 0xe1ddcf)
+  }
+  box(5.26, 2.4, -0.16, 6.21, 2.76, -0.052, 0xe1ddcf)
+  box(5.21, 2.7, -0.066, 6.26, 2.79, 0.066, ivory)
+  box(4.74, 3.09, -0.065, 4.99, 3.45, 0.074, ivory)
+  for (const [l, r] of [[1.91, 2.19], [4.47, 4.6]]) box(l, 2.4, -0.16, r, 3.86, 0.023, ivory)
+
+  box(2.19, -0.52, -0.27, 4.47, 3.86, -0.146, shade)
+  for (const [l, r] of [[2.2, 2.72], [2.745, 3.49], [3.515, 4.22], [4.245, 4.46]]) {
+    box(l, -0.51, -0.15, r, 2.1, -0.088, 0xdeddd4)
+  }
+  box(2.2, 2.06, -0.093, 4.46, 2.12, -0.05, lintel)
   box(2.96, 1.61, -0.09, 3.176, 1.82, -0.07, iron)
-  box(3.362, 0.93, -0.09, 3.406, 1.25, -0.034, slate)
+  for (const x of [3.43, 3.575]) {
+    for (const h of [0.91, 1.17]) box(x - 0.023, h, -0.092, x + 0.023, h + 0.045, -0.01, slate)
+    box(x - 0.022, 0.91, -0.02, x + 0.022, 1.215, 0.017, slate)
+  }
   box(2.19, 2.15, -0.15, 4.47, 3.52, -0.048, 0x155c95)
   // Only the principal fields of colour above the door.
   for (const [x, y, dx] of [[2.2, 3.16, 0.45], [4.46, 3.5, -0.54]]) {
@@ -132,20 +169,21 @@ function entry(f) {
 export function draw(m, { ring, fit }) {
   const [a, b] = ring, f = rowFrame(m, a, b, -0.68), { length: w, box } = f
   roof(f, ring, fit)
-  const unit = TILE / 4096, code = wallPlan(w, 11.05, 1, w, 3, 0, 'blank').code
   function masonry(l, y, r, h) {
-    const vertex = (x, t) => m.vertex((a[0] + (b[0] - a[0]) * x / w) * unit, t - 0.68,
-      (a[1] + (b[1] - a[1]) * x / w) * unit, brick, 3, code, x / 2.39)
-    m.quad(vertex(l, y), vertex(r, y), vertex(r, h), vertex(l, h))
+    panel(f, l, y, r, h, 0, brick, brickFace)
   }
   let start = 0
-  for (const [x, r, sill] of [[1.33, 0.451, 5.36], [3.74, 0.744, 5.018], [6.18, 0.44, 5.36]]) {
+  for (const [x, r, sill, piers] of [
+    [1.33, 0.451, 5.36, [0.505, 1.997]],
+    [3.74, 0.744, 5.018, [2.5, 4.854]],
+    [6.18, 0.44, 5.36, [5.357, w - 0.505]],
+  ]) {
     masonry(start, 3.86, x - r, 11.05)
     masonry(x - r, 3.86, x + r, sill)
     masonry(x - r, 7.02, x + r, 7.32)
     masonry(x - r, 9.26 + r, x + r, 11.05)
-    opening(f, x, r, sill, false)
-    opening(f, x, r, 7.32, true)
+    opening(f, x, r, sill)
+    opening(f, x, r, 7.32, piers)
     if (r < 0.5) {
       box(x - r, 4.81, -0.1, x + r, 5.383, 0.31, lintel)
       for (let i = 0; i < 8; i++) box(x - 0.398 + i * 0.1, 4.856, 0.306, x - 0.317 + i * 0.1, 5.34, 0.322, iron)
@@ -160,7 +198,7 @@ export function draw(m, { ring, fit }) {
   for (const x of [1.997, 4.854]) box(x, 7, 0, x + 0.503, 10.903, 0.12, slate)
   box(0.17, 6.96, -0.035, w - 0.17, 7.29, 0.148, 0x566268)
   for (const y of [6.963, 7.253]) box(0.16, y, 0.12, w - 0.16, y + 0.058, 0.271, slate)
-  for (let x = 0.4; x < w - 0.2; x += 0.756) box(x, 7.102, 0.146, x + 0.049, 7.151, 0.164, iron)
+  bars(f, { x: 0.62, count: 5, pitch: 1.55 }, [[0.029, 7.102, 7.16, 0.146, 0.164, iron]])
   entry(f)
   gable(f)
 }

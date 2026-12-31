@@ -44,8 +44,29 @@ test('Islamic Cultural Center: low side projection, stepped octagon and spherica
   assert.ok(top(14.435, 13.164).y > 28.7)
 })
 
-test('Islamic Cultural Center: check the southwest roof steps, piers and glass against the corrected photograph', () => {
+function project(x, d, y) {
   const [X, out, H, phi, fx, fy, cx, cy] = spec.fit.camera
+  const z = (X - x) * Math.sin(phi) + (d + out) * Math.cos(phi)
+  return [cx + fx * ((x - X) * Math.cos(phi) + (d + out) * Math.sin(phi)) / z, cy - fy * (y - H) / z]
+}
+
+test('Islamic Cultural Center: plaza rake follows the bright strip beside the near skylight', () => {
+  const strip = [[429,794], [444,776], [459,759], [473,742], [486,726]]
+  for (const [d, [u, v]] of strip.entries()) {
+    const hit = top(22.33, d)
+    const [a, b] = project(hit.x, -hit.z, hit.y)
+    assert.ok(Math.hypot(u - a, v - b) < 3, `rake at ${d} m`)
+  }
+})
+
+test('Islamic Cultural Center: splayed panel head and divided recess beneath the lowest coping', () => {
+  near(front(18, 10.67).z, 0.10)
+  near(front(14, 17.05).z, -4.434)
+  near(front(17.25, 17.05).z, -4.284)
+  near(front(14, 17.51).z, -4.244)
+})
+
+test('Islamic Cultural Center: check the southwest roof steps, piers and glass against the corrected photograph', () => {
   const { controlsPx, marksPx } = spec.sources[0]
   const step = [[5.75,4.48,17.9], [23.12,4.48,17.9], [20.075,4.48,18.87], [17.325,4.48,19.83],
     [11.545,4.48,19.83], [8.795,4.48,18.87], [23.12,7.524,18.87], [23.12,10.274,19.83], [23.12,16.054,19.83],
@@ -54,8 +75,7 @@ test('Islamic Cultural Center: check the southwest roof steps, piers and glass a
   const light = [[12.035,4.47,16.33], [16.835,4.47,16.33], [16.835,4.47,12.2], [12.035,4.47,12.2]]
   for (const [i,[x,d,y]] of [...step, ...bays, ...light].entries()) {
     const [u,v] = [...controlsPx, ...marksPx][i]
-    const z = (X - x) * Math.sin(phi) + (d + out) * Math.cos(phi)
-    const a = cx + fx * ((x - X) * Math.cos(phi) + (d + out) * Math.sin(phi)) / z
-    assert.ok(Math.hypot(u - a, v - cy + fy * (y - H) / z) < 6, `control ${i}`)
+    const [a, b] = project(x, d, y)
+    assert.ok(Math.hypot(u - a, v - b) < 6, `control ${i}`)
   }
 })

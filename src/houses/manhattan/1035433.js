@@ -1,5 +1,7 @@
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
+import { archHead } from '../../kit/arches.js'
+import { bars } from '../../kit/bars.js'
 import { panel } from '../../kit/panel.js'
 
 // Church of Sweden, East 48th Street. The two street corners rise above
@@ -57,7 +59,7 @@ function portal(f, center, width, middle) {
   const steps = middle ? 24 : 16
   // Pointed side heads have a cusp; the central reveal rolls over in one arc.
   function rim(i, shrink, z) {
-    const t = 2*i/steps - 1
+    const t = -Math.cos(i*Math.PI/steps)
     const y = middle ? Math.sqrt(1-t*t) : Math.sqrt(1-(0.52+Math.abs(t)*0.48)**2)/Math.sqrt(1-0.52**2)
     return [center+(width-shrink)*t, spring+(peak-spring-shrink)*y, z]
   }
@@ -66,11 +68,15 @@ function portal(f, center, width, middle) {
     face([a, b, [b[0],10.56,0], [a[0],10.56,0]], stone)
   }
   let prev = 0, out = 0
-  const layers = middle ? [[0.05,-0.14,trim],[0.12,-0.25,joint],[0.16,-0.4,trim],
-    [0.21,-0.51,shadow],[0.26,-0.68,stone],[0.31,-0.87,joint]] : [[0.08,-0.29,joint],[0.13,-0.71,stone]]
+  // Two recessed orders return down the jambs. A dark soffit behind each
+  // arris keeps the breaks legible looking up from the opposite pavement.
+  const layers = middle ? [
+    [0.03,-0.16,stone], [0.03,-0.29,shadow], [0.17,-0.29,trim],
+    [0.19,-0.49,joint], [0.19,-0.62,shadow], [0.33,-0.62,stone], [0.38,-0.87,ash],
+  ] : [[0.045,-0.32,joint],[0.115,-0.4,stone],[0.13,-0.71,ash]]
   for (const [shrink,z,tint] of layers) {
     for (let i=0; i<steps; i++) {
-      face([rim(i,prev,out), rim(i+1,prev,out), rim(i+1,shrink,z), rim(i,shrink,z)], tint, 0, 0.62+(i%2)*0.05)
+      face([rim(i,prev,out), rim(i+1,prev,out), rim(i+1,shrink,z), rim(i,shrink,z)], tint, 0, z === out ? 0.88 : 0.62)
     }
     for (const i of [0,steps]) {
       const a = rim(i,prev,out), b = rim(i,shrink,z)
@@ -80,12 +86,14 @@ function portal(f, center, width, middle) {
     out = z
   }
   const l = center-width+prev, r = center+width-prev
-  const tint = middle ? 0xae9e8c : 0x86786b
+  const tint = middle ? 0x95877a : 0x786d62
   for (let i=0; i<steps; i++) {
     face([rim(i,prev,out), rim(i+1,prev,out), [center,spring,out]], tint)
   }
-  panel(f,l,-1.36,r,spring,out,tint)
-  for (let y=0.31; y<spring; y+=0.412) panel(f,l,y,r,y+0.012,out+0.011,shadow)
+  // Modulate the courses rather than drawing subpixel mortar lines.
+  for (let y=-1.36, i=0; y<spring; y+=0.412, i++) {
+    panel(f,l,y,r,Math.min(y+0.412,spring),out,tint,0,i%2 ? 0.94 : 1)
+  }
   if (!middle) return
   // Narrow light above the shadowed lintel. Keep the masked door plain.
   const x = center
@@ -95,11 +103,21 @@ function portal(f, center, width, middle) {
     panel(f,a+0.06,0.15,a+0.83,3.69,-0.683,0x372f2a)
   }
   box(x-1.21,4.08,-0.86,x+1.21,4.22,-0.55,bronze)
-  box(x-1.15,4.22,-0.86,x+1.15,5.13,-0.61,iron)
-  box(x-1.27,5.13,-0.86,x+1.27,5.31,-0.49,bronze)
-  box(x-0.326,5.31,-0.876,x+0.326,7.43,-0.806,iron)
-  panel(f,x-0.25,5.38,x+0.25,7.35,-0.79,0x95a1a1,9.375)
-  box(x-0.03,5.34,-0.79,x+0.03,7.38,-0.75,bronze)
+  box(x-1.15,4.22,out,x+1.15,5.13,-0.665,iron)
+  for (const a of [x-1.15,x+1.02]) box(a,4.22,-0.665,a+0.13,5.01,-0.58,bronze)
+  box(x-1.2,5.01,-0.665,x+1.2,5.13,-0.55,iron)
+  box(x-1.27,5.13,out,x+1.27,5.31,-0.49,bronze)
+  // One slender bright strip beneath a curved dark hood, not twin bars.
+  const radius = 0.182, head = 7.17, glass = 0x858889
+  panel(f,x-radius,5.44,x+radius,head,-0.848,glass,9.375)
+  for (const a of [x-radius-0.12,x+radius]) box(a,5.44,out,a+0.12,head,-0.756,iron)
+  box(x-radius-0.12,5.34,out,x+radius+0.12,5.44,-0.742,iron)
+  archHead(f, { x, spring: head, radius, segments: 10 }, ({ fan, band }) => {
+    fan(-0.848,glass,9.375)
+    band(0,-0.848,0,-0.756,iron)
+    band(0,-0.756,0.12,-0.756,iron)
+    band(0.12,-0.756,0.12,out,iron)
+  })
 }
 
 function arcade(f) {
@@ -178,25 +196,25 @@ function upper(f, fit) {
 }
 
 function balcony(f) {
-  const { box, length:w, face } = f, x = w/2
-  const l = x-1.776, r = x+1.776
-  for (const a of [l+0.14,x-0.625,x+0.625,r-0.14]) {
-    for (const t of [a-0.08,a+0.08]) {
-      face([[t,10.072,0], [t,10.528,0.858], [t,10.528,0]], shadow)
-    }
-    face([[a-0.08,10.072,0], [a+0.08,10.072,0], [a+0.08,10.528,0.858], [a-0.08,10.528,0.858]], ash)
-    box(a-0.128,10.502,0,a+0.128,10.65,0.87,ash)
-  }
-  box(l-0.064,10.63,0,r+0.064,10.81,0.903,joint)
-  box(l,10.81,0.712,r,10.959,0.866,trim)
-  box(l,11.829,0.705,r,11.951,0.88,bronze)
-  for (let j=0; j<=6; j++) {
-    const a = l+ j*(r-l)/6, s = j%2 ? 0.062 : 0.091
-    box(a-s,10.956,0.698,a+s,11.829,0.853,stone)
-  }
+  const { box, length:w } = f
+  const l = w/2-1.676, r = w/2+1.676
+  // Three broad openings between stone cheeks. The inner pair of corbels
+  // starts higher to clear the arch, rather than hanging over the void.
+  bars(f, { x:l, span:r-l, divisions:3, count:4 }, i => [
+    [0.102, i === 0 || i === 3 ? 10.072 : 10.24, 10.36, -0.01, 0.38, shadow],
+    [0.137, 10.36, 10.50, -0.01, 0.64, ash],
+    [0.184, 10.50, 10.63, -0.01, 0.87, joint],
+  ])
+  box(l-0.164,10.63,0,r+0.164,10.81,0.903,joint)
+  box(l-0.108,10.81,0.691,r+0.108,10.959,0.866,trim)
+  box(l-0.118,11.829,0.683,r+0.118,11.951,0.88,bronze)
+  bars(f, { x:l, span:r-l, divisions:3, count:2, first:1 }, [
+    [0.098, 10.959, 11.829, 0.698, 0.853, stone],
+  ])
   for (const a of [l,r]) {
-    box(a-0.08,10.79,0,a+0.08,11.85,0.728,joint)
-    box(a-0.097,11.829,0,a+0.097,11.949,0.73,bronze)
+    box(a-0.10,10.81,0,a+0.10,11.829,0.691,joint)
+    box(a-0.10,10.959,0.691,a+0.10,11.829,0.853,stone)
+    box(a-0.118,11.829,0,a+0.118,11.951,0.683,bronze)
   }
 }
 

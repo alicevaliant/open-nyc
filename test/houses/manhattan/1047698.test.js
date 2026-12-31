@@ -56,3 +56,30 @@ test('Park Avenue: barred lower openings, sash, balcony, fanlights and open arch
   close(front(4.16, 18.4).z, -0.05)
   assert.ok(front(4.16, 17.8).z > 10)
 })
+
+test('Park Avenue: paired quarter lights sit behind curved returns cut into the gable', () => {
+  for (const [x, sign] of [[2.98, -1], [5.45, 1]]) {
+    // A ray between two spokes passes through the brick plane to the glass.
+    const glass = front(x + sign * 0.83, 14.25)
+    assert.equal(glass.kind, 9.375)
+    close(glass.z, 0.14)
+    // At a different angle the radial line crosses the raised rim then brick.
+    close(front(x + sign * 1.18, 14.28).z, -0.15)
+    close(front(x + sign * 1.31, 14.28).z, 0)
+    // A sideways ray behind the brick plane still hits the curved lining.
+    const side = probe([x + sign * 0.82, 14.28, 0.045], [sign, 0, 0])
+    close(Math.hypot(side.x - x, side.y - 13.78), 1.22)
+  }
+})
+
+test('Park Avenue: upper sashes have a recessed inner frame and three columns of four lights', () => {
+  for (const x of [2.28, 6.21]) {
+    close(front(x + 0.72, 10.35).z, -0.082)
+    close(front(x + 0.63, 10.35).z, 0.057)
+    for (const y of [10.35, 10.94, 11.53, 12.11]) {
+      for (const dx of [-0.41, 0, 0.41]) assert.equal(front(x + dx, y).kind, 9.375)
+      for (const dx of [-0.2, 0.2]) close(front(x + dx, y).z, 0.069)
+    }
+    for (const y of [10.65, 11.24, 11.82]) close(front(x, y).z, 0.055)
+  }
+})

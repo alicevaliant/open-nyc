@@ -50,6 +50,22 @@ test('Third Avenue curtain: 12 west and 24 south bays continue across both bands
   }
 })
 
+test('west lights have a stepped lower pane and a rail returned to both panes', () => {
+  // Second bay back from the southwest corner, seventh row above the lower belt.
+  const x = 10.5 * 34.6405 / 12
+  const sill = 49.85 + 6 * (131.3 - 49.85) / 22 + 0.89
+  const lower = front(x, sill + 0.2), upper = front(x, sill + 1.2)
+  near(lower.kind, 9.375)
+  near(lower.z, -0.21)
+  near(upper.kind, 9.375)
+  near(upper.z, -0.15)
+  const rail = front(x, sill + 0.53)
+  assert.equal(rail.kind, 0)
+  near(rail.z, -0.07)
+  near(probe([x, sill + 0.2, -0.18], [0, 1, 0]).y, sill + 0.45)
+  near(probe([x, sill + 1.2, -0.12], [0, -1, 0]).y, sill + 0.6)
+})
+
 test('high plate ends at the measured roof break; no extra penthouse', () => {
   near(top(8, 5).y, 178.05)
   near(top(1, 68).y, 178.05)

@@ -1,3 +1,4 @@
+import { panel } from '../../kit/panel.js'
 import { lettering } from '../../lettering.js'
 import { rowFrame } from '../../row-frame.js'
 
@@ -77,6 +78,25 @@ function entrance({ box, face }) {
   })
 }
 
+// The dark band at the left of the glass ends short of the continuous mullion.
+// Keep it on the pane: the photograph doesn't establish another vertical joint.
+function curtain(f, rows, lip) {
+  const { box } = f
+  const split = 6.32
+  for (let i = 0; i < rows.length - 1; i++) {
+    const y = rows[i], h = rows[i + 1]
+    const bright = i < 8 ? 0x477983 : i < 10 ? 0x76acb1 : 0xa2d6de
+    panel(f, 5.38, y, 6.07, h, -0.15, i < 8 ? 0x304857 : 0x386371, 9.375)
+    panel(f, 6.07, y, 7.72, h, -0.15, bright, 9.375)
+    // Project the pale rail over a dark seat, returning onto the outer jamb.
+    box(5.38, y, -0.17, 7.72, y + 0.095, -0.055, graphite)
+    box(5.47, y + 0.02, -0.065, 7.82, y + 0.08, 0.055, 0xd0d6d4)
+  }
+  box(5.38, 3, -0.3, 5.5, lip, 0.08, graphite)
+  box(split - 0.06, 3, -0.18, split + 0.06, lip, -0.035, graphite)
+  box(split - 0.035, 3, -0.05, split + 0.035, lip, 0.074, 0xd0d6d4)
+}
+
 function avenue(f, { windows, shades, lip }) {
   const { face, box, length: w } = f
   const plate = (a, b, y, h, z, tint) => face([[a, y, z], [b, y, z], [b, h, z], [a, h, z]], tint)
@@ -92,19 +112,18 @@ function avenue(f, { windows, shades, lip }) {
     plate(4.57, 4.59, y, h - 0.025, 0.02, 0x425262)
     plate(0, 0.65, h - 0.057, h, 0.014, graphite)
     plate(3.34, 5.38, h - 0.057, h, 0.014, graphite)
-    box(5.38, y, -0.36, 7.72, h, -0.15, i < 8 ? 0x42747d : 0x86c6ce)
-    box(5.37, y, -0.16, 7.73, y + 0.056, -0.025, aluminum)
   }
+  curtain(f, rows, lip)
   box(5.38, -0.65, -0.36, 7.72, 3, -0.15, 0x254652)
   box(7.72, -0.65, -0.36, w, lip, 0, graphite)
-  box(6.04, 0, -0.18, 6.11, lip, -0.018, aluminum)
+  box(6.04, 0, -0.18, 6.11, 3, -0.018, aluminum)
   box(5.38, 2.77, -0.19, 7.72, 2.83, -0.02, aluminum)
   box(0, 26.12, -0.46, w, lip - 0.05, -0.32, graphite)
   box(0, lip - 0.05, -0.46, w, lip, 0.025, aluminum)
   box(0.65, 3, -0.31, 3.34, 4.25, 0, slate)
   box(0.65, 26.47, -0.31, 3.34, lip, 0, slate)
   for (const [lo, hi, n, tint] of windows) {
-    plate(0.65, 3.34, lo, hi, -0.17, tint)
+    panel(f, 0.65, lo, 3.34, hi, -0.17, tint, 9.375)
     box(1.97, lo, -0.2, 2.02, hi, -0.065, graphite)
     for (let i = 0; i <= n; i++) {
       const y = lo + (hi - lo) * i / n

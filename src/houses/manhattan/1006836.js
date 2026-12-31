@@ -1,4 +1,5 @@
 import { rowFrame } from '../../row-frame.js'
+import { archHead } from '../../kit/arches.js'
 import { panel } from '../../kit/panel.js'
 
 // Work in frontage metres. Each return follows the mapped edge through the
@@ -63,11 +64,35 @@ function pier(f, x) {
   block(0, 0.81, 0.31, 0.31, trim)
   block(4.23, 4.96, 0.29, 0.29, trim)
   block(4.18, 4.26, 0.33, 0.34, pale)
-  block(4.94, 5.06, 0.35, 0.35, pale)
+  block(4.94, 5.12, 0.35, 0.35, pale)
   for (const u of [-0.14, 0.14]) {
     f.face([[x + u, 4.3, 0.3], [x + u + 0.12, 4.6, 0.3],
       [x + u, 4.9, 0.3], [x + u - 0.12, 4.6, 0.3]], shadow)
   }
+}
+
+// The upper lights share a slender pier. Carry the splayed jambs around
+// the heads; the dark rails cross the flat glazing below the spring.
+function pairedLights(f, x) {
+  for (const dx of [-0.57, 0.57]) {
+    const c = x + dx
+    panel(f, c - 0.44, 7.98, c + 0.44, 9.62, 0.055, dark)
+    panel(f, c - 0.36, 8.09, c + 0.36, 9.62, 0.068, glass, 9.375)
+    panel(f, c - 0.37, 9.15, c + 0.37, 9.24, 0.09, dark)
+    archHead(f, { x: c, spring: 9.62, radius: 0.36, rise: 0.46, segments: 8 }, head => {
+      head.fan(0.068, glass, 9.375)
+      head.band(0, 0.068, 0.06, 0.055, dark)
+      head.band(0.06, 0.055, 0.1, 0.205, shadow)
+      head.band(0.1, 0.205, 0.21, 0.035, trim)
+    })
+    for (const side of [-1, 1]) {
+      const edge = (w, z) => [[c + side * w, 7.98, z], [c + side * w, 9.62, z]]
+      f.face([...edge(0.42, 0.055), ...edge(0.46, 0.205).reverse()], shadow)
+      f.face([...edge(0.46, 0.205), ...edge(0.57, 0.035).reverse()], stone)
+    }
+    f.box(c - 0.49, 7.9, 0.03, c + 0.49, 7.98, 0.23, trim)
+  }
+  f.box(x - 0.145, 9.52, 0.03, x + 0.145, 9.64, 0.23, trim)
 }
 
 function arcade(f, start, end, count) {
@@ -81,19 +106,21 @@ function arcade(f, start, end, count) {
     panel(f, x - r + 0.1, 0.16, x + r - 0.1, 2.84, 0.065, glass, 9.375)
     panel(f, x - r + 0.1, 4.38, x + r - 0.1, 5.12, 0.065, glass, 9.375)
     for (const offset of [-0.55, 0.55]) f.box(x + offset - 0.045, 0, 0.06, x + offset + 0.045, 2.9, 0.11, metal)
-    arch(f, x, 5.12, r, 1.58, 0, 0.07, 0x6b7775)
-    arch(f, x, 5.12, r, 1.58, 0.12, 0.095, dark)
-    arch(f, x, 5.12, r + 0.22, 1.8, 0.25, 0.125, trim)
-    pier(f, x - step / 2)
-    // Paired round-headed upper lights with narrow central pier.
-    for (const dx of [-0.57, 0.57]) {
-      const c = x + dx
-      panel(f, c - 0.44, 7.98, c + 0.44, 9.62, 0.055, dark)
-      panel(f, c - 0.36, 8.09, c + 0.36, 9.59, 0.068, glass, 9.375)
-      arch(f, c, 9.62, 0.44, 0.54, 0, 0.06, glass, 10)
-      arch(f, c, 9.62, 0.58, 0.68, 0.14, 0.1, trim, 10)
-      f.box(c - 0.49, 7.9, 0.03, c + 0.49, 7.98, 0.14, trim)
+    // From the dark frame up through the shaded soffit to the ashlar rim.
+    archHead(f, { x, spring: 5.12, radius: r - 0.32, rise: 1.38, segments: 14 }, head => {
+      head.fan(0.065, 0x85928d)
+      head.band(0, 0.065, 0.09, 0.1, dark)
+      head.band(0.09, 0.1, 0.2, 0.3, shadow)
+      head.band(0.2, 0.3, 0.54, 0.26, pale)
+      head.band(0.54, 0.26, 0.54, 0.035, stone)
+    })
+    // Close the underside between the glass and the capital at each end.
+    for (const side of [-1, 1]) {
+      const end = (offset, z) => [x + side * (r - 0.32 + offset), 5.12, z]
+      f.face([end(0.09, 0.1), end(0.2, 0.3), end(0.2, 0.065), end(0, 0.065)], shadow)
     }
+    pier(f, x - step / 2)
+    pairedLights(f, x)
   }
   pier(f, end)
 }
@@ -135,7 +162,15 @@ function portal(f) {
     }
     const post = x + side * 1.67
     f.box(post - 0.12, 5.45, 0.13, post + 0.12, y, 0.21, shadow)
-    f.box(post - 0.24, 8.73, 0.15, post + 0.24, y, 0.25, trim)
+    // The impost flares from a narrow shaft to a square ledge at the spring.
+    const section = (h, w, z) => [[post - w, h, 0.13], [post - w, h, z],
+      [post + w, h, z], [post + w, h, 0.13]]
+    let base = section(8.29, 0.12, 0.21)
+    for (const cap of [section(8.58, 0.21, 0.39), section(8.91, 0.26, 0.45), section(9.29, 0.26, 0.45)]) {
+      for (let i = 0; i < 3; i++) f.face([base[i], base[i + 1], cap[i + 1], cap[i]], trim, 0, [0.8, 1, 0.74][i])
+      base = cap
+    }
+    f.box(post - 0.3, 9.29, 0.15, post + 0.3, y, 0.5, pale)
   }
   f.box(x - 0.06, 5.65, 0.13, x + 0.06, y, 0.195, dark)
   for (const b of [6.81, 7.86, 8.53, 9.34]) f.box(x - 1.58, b, 0.13, x + 1.58, b + 0.12, 0.2, dark)

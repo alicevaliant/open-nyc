@@ -32,6 +32,19 @@ test('985 Park Avenue: five held-out balcony plates and recessed glass', () => {
   near(top(4.4, -1).y, 3.38)
 })
 
+test('985 Park Avenue: mirrored outer stiles and centre stile stand proud of the lower rail', () => {
+  // The three dark uprights between the second and third clear balcony plates.
+  for (const [x, u, v] of [[1.77, 229, 311], [3.85, 255, 315], [5.93, 281, 318]]) {
+    const point = front(x, 19.5)
+    near(point.z, -0.012)
+    const [a, b, w] = spec.fit.projection.map(([i, j, k]) => i * point.x + j * point.y + k)
+    assert.ok(Math.hypot(a / w - u, b / w - v) < 2)
+  }
+  near(front(2.16, 19.5).z, -0.084) // thinner inner muntin
+  near(front(1.55, 19.02).z, -0.034) // bottom quarter rail
+  near(front(1.55, 19.5).z, -0.115)
+})
+
 test('985 Park Avenue: front parapet, terrace, upper shoulders and rear cap', () => {
   for (const [x, d, h] of [[2, 0.2, 46.5], [2, 1, 45.34], [3, 8, 48.26], [6, 8, 50.96], [4, 16, 52.09]])
     near(top(x, d).y, h)

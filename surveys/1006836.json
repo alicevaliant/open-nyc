@@ -61,7 +61,7 @@
         635
       ],
       "sha256": "f313d0c88762a4b67dd1fe2087f5aaf6cbb819af7ad5d974fd98e7f6c3becff4",
-      "observed": "Pale ashlar arcade with ornamented capitals and paired round-headed upper windows wraps two bays around the corner. Tall entrance with scalloped intrados, layered carved surround and dark divided arch glazing; projecting marquee above doors. Red brick return with two raised end bays, central latticed recess within nested arches over a row of doors, and narrow outer slits. Taller rear brick mass visible above the low left arcade."
+      "observed": "Pale ashlar arcade with ornamented capitals and paired round-headed upper windows wraps two bays around the corner. Broad pale rims frame shaded soffits above the lower glazing. On the pair nearest the corner on Second Avenue, a horizontal rail crosses each light below the spring and a small cap tops the narrow central pier. Tall entrance with flared supports under the scalloped intrados, layered carved surround and dark divided arch glazing; projecting marquee above doors. Red brick return with two raised end bays, central latticed recess within nested arches over a row of doors, and narrow outer slits. Taller rear brick mass visible above the low left arcade."
     }
   ],
   "fit": {
@@ -150,6 +150,24 @@
         6.7,
         531,
         330
+      ],
+      [
+        29.4045,
+        7.04,
+        533,
+        315
+      ],
+      [
+        28.465,
+        9.15,
+        511,
+        251
+      ],
+      [
+        30.345,
+        9.15,
+        559,
+        243
       ]
     ],
     "sideAnchors": [
@@ -195,7 +213,7 @@
         1.0
       ]
     ],
-    "projection": "[frontage metres, height above sidewalk, image u, v]. Corners estimated behind posts and traffic. Level arcades regularized; five southern and one northern bay, then two on East 12th. Projecting canopy fitted separately.",
+    "projection": "[frontage metres, height above sidewalk, image u, v]. Corners estimated behind posts and traffic. Level arcades regularized; five southern and one northern bay, then two on East 12th. The last three controls mark the outer crown and the outside rail ends of the pair above it on the northern bay. Projecting canopy fitted separately.",
     "roof": [
       11.32,
       15.9,
@@ -289,7 +307,7 @@
     ]
   },
   "caveats": [
-    "A single 2010 reading. Poles, vehicles and canopy hide door detail. Glazing, shallow relief, carving and service doors are simplified; no lettering, advertisements, tenants or display content modeled.",
+    "A single 2010 reading. Poles, vehicles and canopy hide door detail. Reveal depths and impost profiles are inferred. The northern pair’s rail height is repeated around the arcades, including obscured lights. Glazing, shallow relief, carving and service doors are simplified; no lettering, advertisements, tenants or display content modeled.",
     "The two elevations are fitted separately. Cropped roof, tanks, ventilation, partly hidden rear masses and slopes are not a complete rooftop inventory. Blind sides are inferred. Only the exact neighboring buffer copy 33403970 is suppressed in Illustrated."
   ]
 }

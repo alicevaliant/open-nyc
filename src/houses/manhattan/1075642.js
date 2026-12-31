@@ -1,3 +1,4 @@
+import { rakeBands } from '../../kit/rake.js'
 import { rowFrame } from '../../row-frame.js'
 
 const stone = 0xd6beb1, pale = 0xf2dece, dark = 0x473939, wall = 0xb19387
@@ -25,15 +26,19 @@ function plaza({ face, box }, axes) {
         }
         for (let i = 0; i < 3; i++) box(l, -0.09, 0.20, r, 0.15 * (3 - i), 0.55 + i * 0.27, stone)
       } else {
-        box(l + 0.085, y + 0.14, 0.02, r - 0.085, h - 0.17, 0.15, wall)
-        for (let k = 1; k <= 4; k++) panel(face, l + 0.09, y + k, r - 0.09, y + k + 0.021, 0.16, 0x92766d)
+        // The bottom and side joints are narrow; the head sits farther
+        // below the crosspiece, with a second, shaded stone return.
+        const a = l + 0.12, b = r - 0.12
+        box(a, y + 0.15, 0.02, b, h - 0.28, 0.15, y > 1 ? 0x9f837c : wall)
+        face([[a, h - 0.28, 0.15], [b, h - 0.28, 0.15], [b, h - 0.10, 0.05], [a, h - 0.10, 0.05]], 0x705956)
+        for (let k = 1; k <= 4; k++) panel(face, a, y + k, b, y + k + 0.021, 0.16, 0x92766d)
       }
     }
   }
   // Broad vertical fin to the right of the stone fields, below the raking cap.
   box(21.34, -0.09, -0.04, 22.79, 11.81, 0.10, stone)
   box(21.59, -0.09, 0.09, 22.24, 12.49, 0.34, pale)
-  panel(face, 21.71, 11.69, 22.11, 11.98, 0.35, bronze)
+  panel(face, 22.5, 0.16, 22.78, 10.12, 0.115, bronze)
   for (const [l, r] of [[0.04, 5.3], [22.77, 27.38]]) {
     box(l, -0.08, -0.02, r, 11.78, 0.075, wall)
     for (let i = 1; i <= 11; i++) panel(face, l, i, r, i + 0.02, 0.086, 0x936f65)
@@ -75,7 +80,22 @@ function lights({ face }, [cx, cd]) {
     panel(plane, -8.68, 16.41, 8.68, 16.67, 8.74, bronze)
     panel(plane, -8.68, 16.67, 8.68, 16.74, 8.79, pale)
     for (const [span, top] of [[8.67, 17.90], [5.64, 18.87], [2.89, 19.83]]) {
-      panel(plane, -span, top - 0.95, span, top - 0.65, 8.73, dark)
+      // A projecting lip and short stone separators break up each slot.
+      const y = top - 0.65
+      panel(plane, -span, top - 0.95, span, y, 8.73, dark)
+      panel(plane, -span, y, span, top, 8.92, stone)
+      for (const h of [y, top]) {
+        plane([[-span, h, 8.68], [span, h, 8.68], [span, h, 8.92], [-span, h, 8.92]], h === y ? bronze : pale)
+      }
+      for (const side of [-1, 1]) {
+        const x = side * span
+        plane([[x, y, 8.68], [x, top, 8.68], [x, top, 8.92], [x, y, 8.92]], wall)
+        for (const offset of [2.89, 5.64, 8.67]) {
+          if (offset > span) break
+          const end = side * offset
+          panel(plane, end - side * 0.21, top - 0.95, end, y, 8.88, stone)
+        }
+      }
     }
   }
 }
@@ -93,7 +113,12 @@ function crown({ face }, { dome, low, deck }) {
     const c = at(right, far, rise(right, far)), e = at(half, far, rise(half, far))
     const cut = Math.min(right, far), ridge = at(cut, cut, rise(cut, cut))
     skylight(face, a, b, ridge)
-    skylight(face, a, e, ridge)
+    const plazaCorner = u > 0 && v < 0
+    skylight(face, a, e, ridge, plazaCorner)
+    if (plazaCorner) plazaRake(face, a, e)
+    // One shared raised joint, not a second copy on each sheet of glass.
+    const lift = ([x, y, z]) => [x, y + 0.18, z]
+    face([a, ridge, lift(ridge), lift(a)], stone)
     face([right > far ? b : e, c, ridge], hip, 5, right > far ? 0.91 : 1)
     for (const [p, q] of [[a,b], [b,c], [c,e], [e,a]]) {
       face([p, q, [q[0], low, q[2]], [p[0], low, p[2]]], stone)
@@ -133,14 +158,33 @@ function crown({ face }, { dome, low, deck }) {
   }
 }
 
-function skylight(face, a, b, c) {
+// The rake projects past the plaza fin. In this frame x runs inward
+// and relief is measured across the blade, toward the corner glass.
+function plazaRake(face, a, e) {
+  const frame = { face: (points, color) => face(points.map(([d, y, x]) => [x, y, -d]), color) }
+  const foot = [-0.64, 12.49], peak = [-a[2], 17.45]
+  rakeBands(frame, foot, peak, [[-0.09, 0, 22.58, stone, pale]], { back: 22.08 })
+  rakeBands(frame, foot, peak, [[-1.36, 0, 22.08, wall], [-1.36, -0.36, 22.58, stone]])
+  rakeBands(frame, foot, peak, [[-0.36, -0.09, 22.46, bronze]], { back: 22.58 })
+  face([[22.08, 11.13, 0.64], [22.58, 11.13, 0.64], [22.58, 16.09, a[2]], [22.08, 16.09, a[2]]], wall)
+  panel(face, 22.08, 11.13, 22.58, 12.49, 0.64, stone)
+  panel(face, 22.13, 11.69, 22.53, 11.98, 0.65, bronze)
+  // The splayed cheek above the glass leaves a dark groove below the cap.
+  const low = [22.58, 12.13, 0.64], high = [22.58, 17.09, a[2]]
+  face([low, high, a, e], pale)
+  face([low, high, [22.46, 17.09, a[2]], [22.46, 12.13, 0.64]], wall)
+  face([low, e, [e[0], 11.31, e[2]], [22.58, 11.31, 0.64]], stone)
+  panel(face, 22.8, 11.62, 27.38, 11.78, 0.106, bronze)
+}
+
+function skylight(face, a, b, c, hasRake = false) {
   face([a, b, c], hip, 9.375)
   const at = (p, q, t, dy) => p.map((v, i) => v + (q[i] - v) * t + (i === 1 ? dy : 0))
   for (const [p, q, r] of [[a,b,c], [c,a,b]]) for (let i = 1; i < 6; i++) {
     const t = i / 6, u = t + 0.019
     face([at(p,q,t,0.056), at(p,r,t,0.056), at(p,r,u,0.056), at(p,q,u,0.056)], pale)
   }
-  face([a, c, at(a, c, 1, 0.18), at(a, c, 0, 0.18)], stone)
+  if (hasRake) return
   const edge = (t, dy) => at(at(a,b,t,dy), at(a,c,t,dy), 0.133, 0)
   face([a, b, at(a,b,1,0.67), at(a,b,0,0.67)], pale)
   face([at(a,b,0.01,0.67), at(a,b,1,0.67), edge(1,0.67), edge(0.01,0.67)], pale)

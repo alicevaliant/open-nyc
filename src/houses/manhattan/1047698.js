@@ -1,6 +1,8 @@
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { sashFrame } from '../../kit/sash.js'
+import { traceryBar } from '../../kit/rake.js'
 
 const brick = 0xac5a42, oxblood = 0x874432, rust = 0x99513d, clay = 0xb6684b
 const stone = 0xded5bf, cream = 0xfff5db, glass = 0x354557, iron = 0x322e2c
@@ -99,10 +101,26 @@ function sash(frame, x, base, top, tier) {
   for (const a of [l, r - 0.117]) box(a, base, depth, a + 0.117, top, 0.082, cream)
   panel(frame, l, base, r, top, depth, stone)
   panel(frame, l + 0.1, low, r - 0.1, high, depth + 0.012, door ? 0x263039 : glass, 9.375)
-  for (const a of [x - 0.22, x + 0.22]) box(a - 0.017, low, depth, a + 0.017, high, depth + 0.059, cream)
+  if (tier > 0) {
+    // Set the inner white frame back from the outer casing; the header
+    // and bottom rail overlap the glazing, not the street face of the sill.
+    sashFrame(frame, l + 0.105, low - 0.054, r - 0.105, high + 0.04, {
+      stiles: [0.071, depth + 0.008, -0.057, stone],
+      rails: [0.074, depth + 0.007, -0.041, cream],
+      at: [low - 0.054, high - 0.027], inset: 0.046,
+    })
+    box(l - 0.018, top - 0.04, 0.07, r + 0.018, top + 0.022, 0.138, cream)
+  }
+  // Three equal lights across the clear width. Keep the finer basement
+  // bars behind the grille and give the exposed meeting rails more weight.
+  const offset = tier ? 0.201 : 0.22, stile = tier ? 0.032 : 0.017
+  const rail = tier ? 0.031 : 0.018, meeting = tier ? 0.046 : 0.038
+  for (const a of [x - offset, x + offset]) {
+    box(a - stile, low, depth, a + stile, high, depth + (tier ? 0.091 : 0.059), tier ? stone : cream)
+  }
   for (let n = 1; n <= 3; n++) {
-    const a = low + (high - low) * n / 4, w = n === 2 ? 0.038 : 0.018
-    box(l + 0.1, a - w, depth, r - 0.1, a + w, depth + 0.065, cream)
+    const a = low + (high - low) * n / 4, w = n === 2 ? meeting : rail
+    box(l + 0.1, a - w, depth, r - 0.1, a + w, depth + (tier ? 0.105 : 0.065), cream)
   }
   if (tier === 0) {
     for (let n = -5; n <= 5; n++) box(x + n * 0.132 - 0.016, base, 0.09, x + n * 0.132 + 0.016, top, 0.14, iron)
@@ -110,39 +128,63 @@ function sash(frame, x, base, top, tier) {
   } else if (tier <= 2) {
     for (const a of [-1, 0, 1]) {
       const u = x + 0.58 * a, v = u + a * 0.17
-      face([[u - 0.11, top, 0.048], [u + 0.11, top, 0.048], [v + 0.14, top + 0.39, 0.048], [v - 0.14, top + 0.39, 0.048]], a && door ? rust : stone)
+      const color = a && door ? rust : stone
+      const outline = [[u - 0.11, top], [u + 0.11, top], [v + 0.14, top + 0.39], [v - 0.14, top + 0.39]]
+      const raised = outline.map(p => [...p, a ? 0.06 : 0.113])
+      face(raised, color)
+      for (let i = 1; i <= 3; i++) {
+        const j = (i + 1) % 4
+        face([raised[i], raised[j], [...outline[j], 0], [...outline[i], 0]], color, 0, i === 2 ? 1 : 0.73)
+      }
     }
   }
 }
 
-// Quarter lights with concentric tracery, mirrored across the gable.
-function fan({ face, box }, x, s) {
-  const p = (i, r, z) => [x + s * r * Math.cos(i * Math.PI / 32), 13.78 + r * Math.sin(i * Math.PI / 32), z]
-  for (let i = 0; i < 16; i++) {
-    face([p(i, 0, 0.024), p(i, 1.29, 0.024), p(i + 1, 1.29, 0.024)], glass, 9.375)
-    for (const [r, width, z, color] of [[0.49, 0.028, 0.06, cream], [1.12, 0.03, 0.06, cream],
-      [1.23, 0.12, 0.16, cream], [1.35, 0.065, 0.09, oxblood]]) {
-      face([p(i, r, z), p(i + 1, r, z), p(i + 1, r + width, z), p(i, r + width, z)], color)
-    }
-    if (i > 0 && i % 4 === 0) face([p(i - 0.32, 0.08, 0.09), p(i - 0.13, 1.24, 0.09),
-      p(i + 0.13, 1.24, 0.09), p(i + 0.32, 0.08, 0.09)], cream)
+// Carry the brick down from the rake to the outside of the curved reveal.
+// The straight legs of the fan meet a sill and an upright on the inner side.
+function fan(frame, x, s, shoulder, neck) {
+  const { face, box } = frame
+  const spring = 13.78, glassZ = -0.14, radius = 1.22
+  const p = (i, r, z) => [x + s * r * Math.cos(i * Math.PI / 32), spring + r * Math.sin(i * Math.PI / 32), z]
+  const rake = u => [u, 14.36 + 2.84 * (u - shoulder) / (neck - shoulder), 0]
+  const outer = x + s * radius
+  for (const [a, b] of [[shoulder, outer], [x, neck]]) {
+    face([[a, spring, 0], [b, spring, 0], rake(b), rake(a)], brick)
   }
-  box(x - 0.046, 13.72, 0, x + 0.046, 15.13, 0.165, cream)
-  box(Math.min(x, x + s * 1.37), 13.72, 0, Math.max(x, x + s * 1.37), 13.83, 0.175, cream)
+  for (let i = 0; i < 16; i++) {
+    const a = p(i, radius, 0), b = p(i + 1, radius, 0)
+    face([a, b, rake(b[0]), rake(a[0])], brick)
+    face([p(i, 0, glassZ), p(i, radius, glassZ), p(i + 1, radius, glassZ)], glass, 9.375)
+    const band = (r, z, end, depth, color) => {
+      face([p(i, r, z), p(i + 1, r, z), p(i + 1, end, depth), p(i, end, depth)], color)
+    }
+    band(radius, glassZ, radius, 0.15, 0xab9984)
+    band(radius, 0.15, 1.35, 0.15, cream)
+    band(1.35, 0.15, 1.35, 0, oxblood)
+    band(0.49, -0.089, 0.535, -0.089, cream)
+    band(1.1, -0.089, 1.145, -0.089, cream)
+    if (i > 0 && i % 4 === 0) {
+      traceryBar(frame, [x, spring], p(i, radius, 0), 0.046, -0.066, cream, { back: glassZ, shade: stone })
+    }
+  }
+  box(x - 0.052, spring, glassZ, x + 0.052, 15.13, 0.165, cream)
+  box(Math.min(x, x + s * 1.35), spring - 0.06, glassZ, Math.max(x, x + s * 1.35), spring + 0.05, 0.175, cream)
 }
 
 function gable(frame) {
   const { face, box, length } = frame
   const l = 3.17, r = 5.15
   for (const [u, v] of [[0.47, l], [length * 0.959, r]]) {
-    face([[u, 14.36, 0], [v, 14.36, 0], [v, 17.2, 0]], brick)
     face([[u, 14.31, 0.094], [v, 17.15, 0.094], [v, 17.29, 0.094], [u, 14.45, 0.094]], cream)
     face([[u, 14.45, 0.094], [v, 17.29, 0.094], [v, 17.29, -0.19], [u, 14.45, -0.19]], stone)
   }
-  panel(frame, l, 14.36, r, 17.19, 0, brick)
-  for (const [a, b] of [[0, 0.47], [length * 0.959, length]]) box(a, 14.28, -0.19, b, 14.45, 0.084, stone)
-  fan(frame, 2.98, -1)
-  fan(frame, 5.45, 1)
+  panel(frame, l, 13.78, r, 17.19, 0, brick)
+  for (const [a, b] of [[0, 0.47], [length * 0.959, length]]) {
+    panel(frame, a, 13.78, b, 14.36, 0, brick)
+    box(a, 14.28, -0.19, b, 14.45, 0.084, stone)
+  }
+  fan(frame, 2.98, -1, 0.47, l)
+  fan(frame, 5.45, 1, length * 0.959, r)
   const x = 4.16
   for (const [a, b] of [[l, x - 0.22], [x + 0.22, r]]) box(a, 17, -0.42, b, 19, 0.04, rust)
   box(l, 18.17, -0.42, r, 18.91, 0.05, rust)
@@ -172,6 +214,7 @@ function balcony({ box, face }) {
     if (Math.min(Math.abs(x - left), Math.abs(x - right)) > 0.35) box(x - 0.011, 5.33, 0.953, x + 0.011, 6.2, 0.98, iron)
   }
   for (const x of [left, right]) {
+    box(x - 0.017, 5.39, 0.955, x + 0.017, 6.21, 0.996, iron)
     const p = (i, radius) => [x + Math.sin(i * Math.PI / 12) * radius, 5.79 + Math.cos(i * Math.PI / 12) * radius, 0.993]
     for (let i = 0; i < 24; i++) {
       face([p(i, 0.347), p(i, 0.373), p(i + 1, 0.373), p(i + 1, 0.347)], iron)
@@ -193,7 +236,7 @@ export function draw(batch, spec) {
     for (const x of [left, right]) sash(frame, x, y, h, tier)
     last = h
   }
-  masonry(frame, 0, length, last, 14.36)
+  masonry(frame, 0, length, last, 13.78)
   box(0, 1.48, -0.02, length, 1.8, 0.1, stone)
   box(0.4, 9.31, 0, length - 0.38, 9.39, 0.041, oxblood)
   box(0.42, 2.28, 0, 1.05, 2.73, 0.057, bronze)

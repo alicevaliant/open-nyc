@@ -19,20 +19,33 @@ function generated(m, a, b, height, front) {
   m.quad(at(a, -2, left + bays), at(b, -2, left), at(b, top, left), at(a, top, left + bays))
 }
 
-function reveal(f, x, bottom, top, pane) {
+// Apparent light in the two sashes from the coping down, left to right.
+// + pale upper, ^ cooler upper, v pale lower, = both pale. Dots are uniform or obscured.
+const light = [
+  '....=+++', '^^^^^^^^', '^^^^^^^^', '++++^+++', '++++^^^^', '^^^^+^^^',
+  '^^^^^^^^', 'vvvv^^^^', '+^++^^++', '+..+++^^', '^^^^.+++', '^^^^^^^^',
+  '..^^^^..', '........', '^^^^^.^.', '.....v^v', '....++++', '......^.',
+]
+
+function reveal(f, x, bottom, top, tone) {
   const l = x - 0.52, r = x + 0.52
-  const surround = z => [[l, bottom, z], [r, bottom, z], [r, top, z], [l, top, z]]
-  const outer = surround(0), inner = surround(-0.17)
-  for (let i = 0; i < 4; i++) {
-    const j = (i + 1) % 4
-    f.face([outer[i], outer[j], inner[j], inner[i]], i === 2 ? shadow : arris, 0, i === 0 ? 1 : 0.79)
+  // The small bright ledges end at each opening. Extend the sill back
+  // to the sash; its top also lines the floor of the recess.
+  f.box(x - 0.62, bottom - 0.14, -0.17, x + 0.62, bottom, 0.16, arris)
+  const architrave = (a, b, z) => [[b, bottom, z], [b, top, z], [a, top, z], [a, bottom, z]]
+  const outer = architrave(x - 0.59, x + 0.59, 0), inner = architrave(l, r, -0.17)
+  for (let i = 0; i < 3; i++) {
+    f.face([outer[i], outer[i + 1], inner[i + 1], inner[i]], i === 1 ? shadow : arris, 0, i === 0 ? 1 : 0.82)
   }
   panel(f, l, bottom, r, top, -0.17, metal)
+  const pane = tone === 'v' || tone === '=' ? 0x617180 : 0x293946
   dividedLight(f, l + 0.05, bottom + 0.05, r - 0.05, top - 0.05, -0.155, pane, {
-    trim: metal, edges: false, bars: [{ rows: 2, z: -0.126, half: 0.04 }],
+    trim: 0x8f928e, edges: false, bars: [{ rows: 2, z: -0.126, half: 0.04 }],
   })
-  panel(f, l - 0.075, bottom, l, top, 0.016, arris)
-  panel(f, r, bottom, r + 0.075, top, 0.016, arris)
+  if (tone !== '.' && tone !== '=') {
+    const upper = tone === '+' ? 0xc8d2d5 : tone === '^' ? 0x97a8b6 : 0x68757f
+    panel(f, l + 0.05, (bottom + top) / 2, r - 0.05, top - 0.05, -0.14, upper)
+  }
 }
 
 function broadway(f, { first, rows, centres, step, cap, terrace }, base) {
@@ -43,15 +56,14 @@ function broadway(f, { first, rows, centres, step, cap, terrace }, base) {
     panel(f, 0, top, w, h, 0, stone)
     let left = 0
     for (const [j, x] of centres.entries()) {
-      panel(f, left, bottom, x - 0.52, top, 0, stone)
-      reveal(f, x, bottom, top, i < 6 && (j + i) % 3 ? 0x79919d : 0x465663)
-      left = x + 0.52
+      panel(f, left, bottom, x - 0.59, top, 0, stone)
+      reveal(f, x, bottom, top, light[i][j])
+      left = x + 0.59
     }
     panel(f, left, bottom, w, top, 0, stone)
-    // The sill shadows break at the wider central pier.
+    // A faint head course above each group of four.
     for (const j of [0, 4]) {
       const l = centres[j] - 0.67, r = centres[j + 3] + 0.67
-      f.box(l, bottom - 0.115, -0.01, r, bottom, 0.14, arris)
       panel(f, l, top, r, top + 0.07, 0.016, 0xaea396)
     }
     h = bottom

@@ -79,7 +79,7 @@
         777
       ],
       "sha256": "8e4be52134b495d6c26cd0f37183f5e828a7793977615aad2c749a7de69eba97",
-      "observed": "Pale narrow upper wall below a dark lip and light coping with trees behind its right half. Eighteen tiers at least partly visible. Each clear row has two runs of four tall openings, a wider central pier, horizontal meeting rails, light jambs and sill shadows broken at centre. Lower left openings disappear behind a portico and foliage. The wall behind the trees is set back and has a different rhythm."
+      "observed": "Pale narrow upper wall below a dark lip and light coping with trees behind its right half. Eighteen tiers at least partly visible. Each clear row has two runs of four tall openings, a wider central pier, horizontal meeting rails, light jambs and sill shadows broken at centre. At y ≈ 528 and 590 the bright sill edges stop at each jamb, with short dark marks below. The upper halves are often lighter, especially the left four near y = 315; this reverses on the left near y = 401. Lower left openings disappear behind a portico and foliage. The wall behind the trees is set back and has a different rhythm."
     }
   ],
   "fit": {
@@ -98,7 +98,7 @@
     "first": 73.66,
     "step": 3.222,
     "rows": 18,
-    "scope": "Broadway upper elevation only. Metres from street left; first is the upper opening centre above grade, step downward. The two pixel controls for the coping are (283,186) and (409,182). Opening size about 1.04 × 1.90 m.",
+    "scope": "Broadway upper elevation only. Metres from street left; first is the upper opening centre above grade, step downward. The two pixel controls for the coping are (283,186) and (409,182). Opening at the frame about 1.04 × 1.90 m. Fit a separate sill about 1.24 m wide under each light, leaving a gap of about 0.25 m within each group.",
     "laser": {
       "source": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NY_NewYorkCity/",
       "credit": "USGS 3DEP, NY_NewYorkCity EPT",
@@ -143,7 +143,7 @@
   },
   "caveats": [
     "Partial elevation, not the tower. The generated ground and lower bays, both returns and all other mapped parts are not photographic fits. The separate small 3112909460 polygon, 101–113 m rear massing and higher roof parts remain map geometry; their heights may not align with the measured terrace.",
-    "Hidden panes repeat the clear rhythm. Coping height, reveals, jamb widths and glazing colours estimated. No terrace planting, signage or entrances reconstructed.",
+    "Hidden panes repeat the clear rhythm. Coping height, splayed jambs and sill projection are estimates. Sash tones approximate one view, not a reading of glass type or blinds. No terrace planting, signage or entrances reconstructed.",
     "The photographer gives November 2007. 9 November is the original upload, not a verified capture day; Commons transfer 18 September 2010. Laser and map data are not assumed simultaneous."
   ]
 }

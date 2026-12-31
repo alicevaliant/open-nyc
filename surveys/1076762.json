@@ -93,7 +93,7 @@
         661
       ],
       "sha256": "11dd2eb7a745bba1157b847234c75c930e525b57257ffdad2629b054c72b6417",
-      "observed": "FORT TRYON JEWISH CENTER in thin capitals beneath two rows of six broad lights with silver-colored vertical bars. Buff stone joints continue between rows. An oval ornament lies between the windows, a seven-branched relief above them. A broad dark portal with a thick surround stands left of a narrower opening. A temporary work fence, notices, a pedestrian and a hydrant hide much of the ground floor."
+      "observed": "FORT TRYON JEWISH CENTER in thin capitals beneath two rows of six broad lights with silver-colored vertical bars. A dark horizontal line divides off a pale strip at the foot of the lower lights, unlike the upper row. One warm streak crosses the upper left glazing; two shorter ones cross the lower row at different heights. Buff stone joints continue between rows. An oval ornament lies between the windows, a seven-branched relief above them. The broad blue-black opening has a thick pale surround, darkening across its head, and a darker base at left. The narrow opening at right has a double head line and two small dark tabs just outside the jambs. A temporary work fence, notices, a pedestrian and a hydrant hide much of the ground floor."
     }
   ],
   "fit": {
@@ -193,7 +193,7 @@
         351
       ]
     ],
-    "reading": "Lower mullions x≈147,191,238,287,336 at row 306; upper 151,194,238,284,332 at row 181. Comparing projected packed triangles with the image led to raising the lower sill to 5.665 m, narrowing the upper band at left and raising the oval center to 8.45 m. After correction the eight band corners fit within 3.2 px and four portal head points within 1.5 px on the wall plane. These are fitting residuals, not an independent check."
+    "reading": "Lower mullions x≈147,191,238,287,336 at row 306; upper 151,194,238,284,332 at row 181. Comparing projected packed triangles with the image led to raising the lower sill to 5.665 m, narrowing the upper band at left and raising the oval center to 8.45 m. After correction the eight band corners fit within 3.2 px and four portal head points within 1.5 px on the wall plane. These are fitting residuals, not an independent check. The outer portal corners near (94,398) and (247,392) set the head at about 4.34 m. The dark base reaches y≈554 px at the left jamb. The two tabs near (324,436) and (395,435) lie about 3.35 m above grade. The warm strips at (151,306)–(201,302) and (240,282)–(303,277) fall at about 6.46 and 6.85 m; the upper one at (114,174)–(201,161) at about 9.93 m."
   },
-  "caveats": "This is the 2014 elevation during construction. The photograph does not show the door leaves or ground behind the fence; model dark openings without asserting their details. Stone pattern, relief depth, light strips and hidden returns are approximate. Elevated patch at rear left has few returns; no rear façade photo. Adjacent hall is a different BIN."
+  "caveats": "This is the 2014 elevation during construction. The photograph does not show the door leaves or ground behind the fence; model dark openings without asserting their details. Stone courses, tonal changes and relief depths are approximate. The hidden base repeats the visible left side. The light strips are a snapshot, not a measured lighting layout. The small tabs and rim may be temporary; omit the uncertain vertical lines behind the fence. Elevated patch at rear left has few returns; no rear façade photo. Adjacent hall is a different BIN."
 }

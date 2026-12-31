@@ -53,7 +53,7 @@
         1106
       ],
       "sha256": "0e0702dc2ff79fb186a7b478785b7e247ca906f334833890cac6a90ca3ca6fef",
-      "observed": "Looking northeast across East 96th Street. Pale pink stone piers frame two rows of recessed panels, with dark paired leaves above low steps in the middle. Near corner rises to gridded triangular glazing between pale raking fins. Three dark glazed bays across the set-back upper face with pale transoms and diamonds; glimpse of same on right. Three dark reveals under stepped stone coping. Ribbed pale metal dome with a small crescent. Trees and a fence mask much of the ground level. Separate minaret at right.",
+      "observed": "Looking northeast across East 96th Street. Pale pink stone piers frame two rows of recessed panels, with dark paired leaves above low steps in the middle. The upper right panel has a broader shadow at its head than at the sides. Near corner rises to gridded triangular glazing between pale raking fins. The bright left strip runs from about (413,808) to (482,721), 10–12 pixels across horizontally, with a dark groove on its inner face. Three dark glazed bays across the set-back upper face with pale transoms and diamonds; glimpse of same on right. Short pale uprights interrupt three dark reveals under stepped stone coping. Ribbed pale metal dome with a small crescent. Trees and a fence mask much of the ground level. Separate minaret at right.",
       "controlsPx": [
         [
           226,
@@ -199,7 +199,7 @@
       393.355,
       1071.131
     ],
-    "projection": "Perspective-corrected view with verticals parallel. Fit from the three pairs of step edges on each visible side (shared near corner), estimated base and eaves of near pier and approximate dome apex. Camera parameters [x,out,y,angle radians,fx,fy,cx,cy]. Read lower belt corners then upper centre glass on their own planes. Inferred left bay and central entrance under tree; side lights carried around the drum by symmetry."
+    "projection": "Perspective-corrected view with verticals parallel. Fit from the three pairs of step edges on each visible side (shared near corner), estimated base and eaves of near pier and approximate dome apex. Camera parameters [x,out,y,angle radians,fx,fy,cx,cy]. Read lower belt corners then upper centre glass on their own planes. Inferred left bay and central entrance under tree; side lights and divided coping carried around the drum by symmetry. Centre of the bright rake checked against the projected mesh at five depths from 0 to 4 m."
   },
-  "caveats": "Only the southwest elevation and part of the return photographed. Missing panels and subdivisions, door recess, ribs and crescent simplified. No attempt to restore the fence or trees. Non-photographed low walls plain. Corner glazing and step joins schematic; low side roof and decks simplified. View uses the level of the high plaza, not the drop in real terrain. The independent minaret remains a map extrusion."
+  "caveats": "Only the southwest elevation and part of the return photographed. Missing panels and subdivisions, door recess, ribs and crescent simplified. No attempt to restore the fence or trees. Non-photographed low walls plain. Rake projection, groove depth, panel returns and coping overhang inferred from one view. Corner glazing and step joins schematic; low side roof and decks simplified. View uses the level of the high plaza, not the drop in real terrain. The independent minaret remains a map extrusion."
 }

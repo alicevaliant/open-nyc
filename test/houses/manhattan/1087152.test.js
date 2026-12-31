@@ -50,3 +50,22 @@ test('445 Lafayette: observed eight mullions span glazed levels with a recessed 
     close(front(pane, 9).depth, -0.27)
   }
 })
+
+test('445 Lafayette: a stepped lower rail and dark shoulders frame the upper lights', () => {
+  for (const x of [22.08, 30.08, 34.08]) {
+    // An opaque panel and a glass light share the recessed mullion shoulder.
+    for (const y of [4.6, 6.3]) {
+      close(front(x - 0.1, y).depth, -0.126)
+      close(front(x + 0.1, y).depth, -0.126)
+    }
+    const mid = x - 1
+    close(front(mid, 3.42).depth, -0.14)
+    close(front(mid, 3.73).depth, -0.19)
+    close(front(mid, 3.86).depth, -0.112)
+    close(front(mid, 4.6).depth, -0.098)
+    close(front(mid, 6.3).depth, -0.035)
+    close(front(mid, 8.2).depth, -0.18)
+    close(front(mid, 8.32).depth, -0.26)
+    close(front(mid, 8.46).depth, -0.31)
+  }
+})

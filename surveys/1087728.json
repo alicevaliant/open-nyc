@@ -37,7 +37,7 @@
         500,
         667
       ],
-      "observed": "Tall narrow light stone frame with two outer piers; seven paired-storey groups of dark metal gridded glass in three vertical bays. Thicker spandrels between levels on either side, pale portals and projecting narrow balustrades down the middle. Warm entrance glazing beneath what appears to be a short rounded hood. Plain high parapet with slim cap. Scaffold, dark tree and cars obscure most of the lowest rail and lobby.",
+      "observed": "Tall narrow light stone frame with two outer piers; seven paired-storey groups of dark metal gridded glass in three vertical bays. Above the scaffold, the side windows show three columns of panes with the heavier upright toward the outer pier. The four-column centre bay divides in half. A strong rail crosses near the lower quarter. Dark side spandrels flank pale portal heads. Six narrow balustrades have pale uprights under dark rails. Warm entrance glazing beneath what appears to be a short rounded hood. Plain high parapet with slim cap. Scaffold, dark tree and cars obscure most of the lowest rail and lobby.",
       "marksPx": {
         "corners": [
           [
@@ -196,5 +196,5 @@
       ]
     }
   },
-  "caveats": "Park elevation only. Seven double-height frames, not a count of dwellings. Sash divisions regularized, bottom balcony inferred, lobby and hood simplified through heavy occlusion; no scaffold or seasonal dressing. Side and back walls plain. Registered on the tile ring; the city front sits about 0.4 m farther out. Rear cap and upper roof sample mixed returns, so their outlines and heights are approximations. Fixed viewer grade."
+  "caveats": "Park elevation only. Seven double-height frames, not a count of dwellings. Sash divisions regularized; frame depths, glass tones, moulding profiles and baluster spacing estimated. Bottom balcony inferred, lobby and hood simplified through heavy occlusion; no scaffold or seasonal dressing. Side and back walls plain. Registered on the tile ring; the city front sits about 0.4 m farther out. Rear cap and upper roof sample mixed returns, so their outlines and heights are approximations. Fixed viewer grade."
 }

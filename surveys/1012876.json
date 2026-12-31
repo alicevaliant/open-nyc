@@ -37,7 +37,7 @@
         500,
         875
       ],
-      "observed": "Three narrow–wide–narrow bays above a white base. White-rimmed round heads with slate keys, dark horizontal bars, four blue-gray piers, corbel bands and a pale tablet in red brick. A projecting metal beam separates the rectangular lower lights; air conditioners interrupt the outer sills. Dark-edged white name board, colored transom over paired pale leaves left of center and a little hooded case to the left. A steeply capped central block rises above the stepped rake."
+      "observed": "Three narrow–wide–narrow bays above a white base. White-rimmed round heads with slate keys, dark horizontal bars, four blue-gray piers, corbel bands and a pale tablet in red brick. Only the broad center arch has a rail crossing its curved head; the narrower side lunettes are clear. Five dark points span the projecting metal beam above the rectangular lower lights; air conditioners interrupt the outer sills. Dark-edged white name board, colored transom over paired pale leaves left of center and a little hooded case to the left. The white outer piers continue beside inset fields above a low ledge. A blank panel with a sill sits to the right of the door. A steeply capped central block rises above the stepped rake."
     }
   ],
   "fit": {
@@ -60,7 +60,7 @@
       ]
     ],
     "shoulder": 12.1,
-    "check": "Planar rectification with estimated pavement contacts. Hidden left foot revised upward by 7 px to level the beam. Its ends (104,433) and (400,376) then read 7.29 and 7.22 m. Crown (239,75) reads 15.04 m; near-front laser returns reach 14.91 m. Arch crowns (156,324), (242,285), (346,268) read 9.63, 9.94, 9.64 m.",
+    "check": "Planar rectification with estimated pavement contacts. Hidden left foot revised upward by 7 px to level the beam. Its ends (104,433) and (400,376) then read 7.29 and 7.22 m. Crown (239,75) reads 15.04 m; near-front laser returns reach 14.91 m. Arch crowns (156,324), (242,285), (346,268) read 9.63, 9.94, 9.64 m. Center head rail near (242,309) reads 9.40 m; ledge ends near (161,645) and (269,645) read 2.41 and 2.39 m. Beam points from (125,437) to (374,387) give about 1.54 m spacing.",
     "roof": "USGS NY_NewYorkCity EPT. Class 2 median 11.81 m from 22 returns across the width, 0.4–3 m forward. Class 1, 1 m off front and rear and 0.65 m inside skew sides: 449 returns. Soft-L1 two slopes joined at a transverse low point plus a shared crossfall. Holding every fifth return out in file order: 90 predictions, median absolute error 0.047 m, 70 within 0.5 m. Refit all for mesh. Two raised clusters near depths 9–12 and 19–22 m shown separately.",
     "low": 14.686,
     "base": 10.564,
@@ -71,7 +71,7 @@
     "crossfall": 0.01122
   },
   "caveats": [
-    "Vehicles and bags hide the door foot; the base and all relief depths are estimates. Colored glazing is schematic, the high tablet is not transcribed, and the 2011 sign does not establish current condition.",
+    "Vehicles and bags hide the door foot; the base and all relief depths are estimates. The door joints are visible, but which leaves move is unclear. The beam points are shown as bosses. Colored glazing is schematic, the high tablet is not transcribed, and the 2011 sign does not establish current condition.",
     "The scan shows additional scattered high returns; only two coherent upstands are suggested, without identifying their use. Rear and party walls are plain."
   ]
 }
