@@ -33,35 +33,53 @@ function screen(f, x, y, r, h, z, tint, kind = 0) {
   f.face([[x, y, z], [r, y, z], [r, h, z], [x, h, z]], tint, kind)
 }
 
-function windowBay(f, l, r, y, h, count = 3) {
+function windowBay(f, l, r, y, h, count = 3, frame = dark) {
   screen(f, l - 0.085, y - 0.06, r + 0.085, h + 0.06, 0.035, dark)
   screen(f, l, y, r, h, 0.064, pane, 9.25)
   for (let j = 1; j < count; j++) {
     const x = l + (r - l) * j / count
-    screen(f, x - 0.035, y, x + 0.035, h, 0.104, dark)
+    screen(f, x - 0.035, y, x + 0.035, h, 0.104, frame)
   }
   screen(f, l, h - 0.78, r, h - 0.704, 0.12, dark)
+  screen(f, l - 0.13, y - 0.13, r + 0.13, y - 0.021, 0.122, lintel)
+}
+
+// Broad transom lights span pairs of lower panes. The straight run ends
+// in a narrower opening just before the wall changes direction.
+function galleryWindow(f, l, r, y, pairs) {
+  const h = y + 2.34, rail = h - 0.91
+  screen(f, l - 0.1, y - 0.06, r + 0.1, h + 0.11, 0.035, dark)
+  screen(f, l, y, r, rail, 0.064, pane, 9.25)
+  screen(f, l, rail, r, h, 0.064, 0x718897, 9.25)
+  for (let j = 1; j < 2 * pairs; j++) {
+    const x = l + (r - l) * j / (2 * pairs)
+    screen(f, x - 0.05, y, x + 0.05, j % 2 ? rail : h, 0.104, dark)
+  }
+  screen(f, l, rail - 0.066, r, rail + 0.066, 0.13, dark)
   screen(f, l - 0.13, y - 0.13, r + 0.13, y - 0.021, 0.122, lintel)
 }
 
 function balcony(f, h, reach, bays) {
   const { box, length: w } = f
   box(-0.03, h - 0.23, -0.17, w + 0.03, h, reach, sand)
-  box(-0.03, h - 0.09, reach - 0.09, w + 0.03, h + 0.068, reach + 0.035, lintel)
-  for (const v of [0.43, 0.96]) box(0, h + v, reach - 0.165, w, h + v + 0.058, reach - 0.1, lintel)
+  box(-0.03, h - 0.09, reach - 0.18, w + 0.03, h + 0.43, reach + 0.035, lintel)
+  for (const v of [0.66, 1.02]) box(0, h + v, reach - 0.14, w, h + v + 0.078, reach - 0.06, 0xc4bba9)
   for (let j = 0; j <= bays; j++) {
     const x = w * j / bays
-    screen(f, x - 0.044, h, x + 0.044, h + 0.97, reach - 0.106, stone)
+    screen(f, x - 0.044, h + 0.42, x + 0.044, h + 1.05, reach - 0.095, stone)
   }
 }
 
-function galleries(f, rows, count, reach) {
+function galleries(f, rows, count, reach, narrow = -1) {
   const w = f.length / count
   for (let j = 0; j < rows; j++) {
     const h = 9.7 + j * 4.11
     balcony(f, h, reach, count * 3)
     for (let i = 0; i < count; i++) {
-      windowBay(f, (i + 0.14) * w, (i + 0.86) * w, h + 0.64, h + 2.98, 4)
+      if (i === narrow) {
+        const x = (i + (i === 0 ? 0.34 : 0.66)) * w
+        galleryWindow(f, x - 0.98, x + 0.98, h + 0.64, 1)
+      } else galleryWindow(f, (i + 0.14) * w, (i + 0.86) * w, h + 0.64, 3)
     }
   }
   // Two tiers of narrower windows show below the last slab on the east.
@@ -110,19 +128,45 @@ function ward(f, edge, west) {
   }
 }
 
+// A shared sill follows the bends, with one pale projecting stile at
+// each joint rather than a dark surround around every facet.
+function bowWindows(f, bow, y) {
+  const h = y + 2.36, rail = y + 1.14
+  for (let i = 1; i < bow.length; i++) {
+    const [l, d] = bow[i - 1], [r, e] = bow[i]
+    const strip = (bottom, top, back, front, color, kind = 0) => f.face([
+      [l, bottom, back - d], [r, bottom, back - e], [r, top, front - e], [l, top, front - d],
+    ], color, kind)
+    strip(y, rail, 0.04, 0.04, pane, 9.25)
+    strip(rail, h, 0.04, 0.04, 0x829097, 9.25)
+    strip(rail - 0.041, rail + 0.041, 0.075, 0.075, stone)
+    strip(y - 0.13, y, 0.21, 0.21, lintel)
+    strip(y, y, 0.21, 0.02, lintel)
+    strip(y - 0.13, y - 0.13, 0, 0.21, stone)
+  }
+  for (const [x, d] of [bow[0], bow.at(-1)]) {
+    f.face([[x, y - 0.13, -d], [x, y - 0.13, 0.21 - d], [x, y, 0.21 - d], [x, y, -d]], stone)
+  }
+  for (const [x, d] of bow) {
+    // No buried backs or bottoms. Extend both cheeks through the angled glass.
+    const l = x - 0.063, r = x + 0.063, z = 0.16 - d, back = -d - 0.05
+    screen(f, l, y, r, h, z, lintel)
+    for (const u of [l, r]) f.face([[u, y, back], [u, y, z], [u, h, z], [u, h, back]], stone)
+    f.face([[l, h, z], [r, h, z], [r, h, back], [l, h, back]], lintel)
+  }
+}
+
 function center(f, edge) {
   const bow = [[29.14, -2.4], [30.22, -2.99], [31.34, -3.51], [32.65, -3.8],
     [33.65, -3.9], [34.8, -3.8], [35.92, -3.56], [37.08, -3.12], [38.02, -2.4]]
   const plan = [[24.64, -2.4], ...bow, [42.2, -2.4], [42.2, 0.23], [24.64, 0.23]]
   slab(f, plan, 5.61, 40.54, sand)
-  slab(f, plan.map(([x, d]) => [x, d - 0.08]), 8.85, 9.68, lintel)
-  for (let j = 0; j < bow.length - 1; j++) {
-    const face = edge(bow[j], bow[j + 1])
-    for (let i = 0; i < 7; i++) windowBay(face, 0.024, face.length - 0.024, 10.28 + 4.11 * i, 12.99 + 4.11 * i, 1)
-  }
+  slab(f, [[24.56, -2.48], ...bow.map(([x, d]) => [x, d - 0.08]),
+    [42.28, -2.48], [42.28, 0.1], [24.56, 0.1]], 8.85, 10.17, 0xeee9e1)
+  for (let i = 0; i < 7; i++) bowWindows(f, bow, 10.28 + 4.11 * i)
   for (const x of [27.26, 39.6]) {
     const face = edge([x - 1, -2.4], [x + 1, -2.4])
-    for (let i = 0; i < 7; i++) windowBay(face, 0.27, 1.73, 10.28 + 4.11 * i, 12.99 + 4.11 * i)
+    for (let i = 0; i < 7; i++) windowBay(face, 0.27, 1.73, 10.28 + 4.11 * i, 12.64 + 4.11 * i, 3, lintel)
   }
 }
 
@@ -192,7 +236,8 @@ export function draw(batch, { ring }) {
   const f = rowFrame(batch, ring[0], ring[1], -0.68)
   massing(f)
   for (const west of [true, false]) ward(f, edge, west)
-  for (const [a, b] of [[0.43, 24.64], [42.2, 66.43]]) galleries(edge([a, 0.06], [b, 0.06]), 7, 4, 2.56)
+  galleries(edge([0.43, 0.06], [24.64, 0.06]), 7, 4, 2.56, 0)
+  galleries(edge([42.2, 0.06], [66.43, 0.06]), 7, 4, 2.56, 3)
   center(f, edge)
   pavilion(f, edge)
 }

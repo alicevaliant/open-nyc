@@ -14,7 +14,7 @@ const select = studiesFor(spec.tile.join(','))
 const rings = classifyRings(feature.loadGeometry()).find((part) => select(feature, part, spec.bin))
 const mesh = new Batch()
 select(feature, rings, 4458851)(mesh)
-const { position, index, detail } = mesh.pack()
+const { position, index, detail, tint } = mesh.pack()
 const points = []
 const [[x0, z0], [x1, z1]] = spec.ring
 const span = Math.hypot(x1 - x0, z1 - z0)
@@ -34,7 +34,7 @@ function probe(origin, direction) {
     if (!ray.intersectTriangle(points[a], points[b], points[c], false, p)) continue
     const distance = ray.origin.distanceTo(p)
     if (distance >= nearest) continue
-    hit = { y: p.y, depth: p.z, kind: detail[a * 3 + 2] }
+    hit = { y: p.y, depth: p.z, kind: detail[a * 3 + 2], red: tint[a * 3], green: tint[a * 3 + 1] }
     nearest = distance
   }
   return hit
@@ -64,6 +64,29 @@ test('Park wall has ten glazed bays and a deeper central recess', () => {
     }
     near(front(x - 2.44, 4.7).depth, 0)
   }
+})
+
+test('Park glazing has opposed sloping color boundaries and a dark middle light in the fourth north bay', () => {
+  // Toward the entry, the red reaches both below the low rail and above the pale backing.
+  const pale = front(13.8, 2.2)
+  assert.ok(pale.red < pale.green)
+  assert.equal(front(13.8, 4.6).kind, 9.25)
+  for (const y of [2.2, 4.6]) {
+    const field = front(24.9, y)
+    assert.ok(field.red > field.green)
+  }
+  assert.equal(front(58.16, 4).kind, 9.25)
+  for (const x of [56.77, 59.55]) assert.equal(front(x, 4).kind, 0)
+})
+
+test('Mullion edges project around a channel and the orange panel has an inset light', () => {
+  const divider = 30.46 - 2.09 / 3
+  for (const dx of [-0.07, 0.07]) near(front(divider + dx, 4).depth, 0.1)
+  near(front(divider, 4).depth, 0.17)
+  near(front(divider - 0.07, -0.55).depth, 0.1)
+  near(front(36.65, 5.58).depth, 1.59)
+  assert.equal(front(36.65, 5.58).kind, 9.25)
+  for (const x of [36.35, 36.95]) near(front(x, 5.58).depth, 1.49)
 })
 
 test('Set-back shoulder, curved roof, raised strips and scalloped wings', () => {

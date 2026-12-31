@@ -225,7 +225,7 @@
         960,
         641
       ],
-      "observed": "View from west-northwest. Glazed circular lobby on a light plinth; narrow dark vertical divisions below, pale ones above. A metallic screen sweeps up to the right, deep in the middle and narrowing at both ends. Two triple-ring caps rise behind it. Light wall and high horizontal glazing at left."
+      "observed": "View from west-northwest. Glazed circular lobby on a light plinth; narrow dark vertical divisions below, pale sides catching light at the turns, a lighter strip just under the roof. Across the lower glass two dark lines rise to the right. The higher one disappears behind the screen in the middle. A metallic screen sweeps up to the right, deep in the middle and narrowing at both ends. Two triple-ring caps rise behind it. Light wall and high horizontal glazing at left."
     }
   ],
   "fit": {
@@ -235,10 +235,10 @@
     "dome": "Class 1 within 12.4 m of (-10,12): soft-L1 radial quadratic, scale 0.06 m. Every fifth return withheld; 872 training, 219 held out, median absolute test error 0.030 m, 218 within 0.5 m. All-point refit 14.900 − 0.01624 r² about (-10.35,12.01), relative to plaza. 230 returns at radius 13.3–14.5 m have median elevation 18.69 m; parapet about 19.45 m.",
     "secondary": "Northern wing: median 17.06 m in -14<x<-1, -14<z<-7 (210). West disk: 436 returns at elevation 14.65–15.1 within 9 m of (-40,3), median 14.85. Robust circle on their hull: (-39.98,2.47), radius 7.90 m; extend to 8.15 m at trim. Twin high clusters near (-29,4) and (-29,14) have median elevations 22.165 and 22.15 m.",
     "ramp": "Angles clockwise from east. Outer returns 8.4–10.5 m from west centre, elevation 10–14.5, fit in 140° sectors about 230° and 50°. Slopes -0.0200 and -0.0204 m/degree, median residuals 0.033 and 0.022 m (66 and 85 points). Vary radius from about 8.2 to 11.4 m rather than a second concentric cylinder.",
-    "control": "Approximate pinhole fit to preview: eye (-71.33,-7.00), elevation 9.50 m, yaw 124.72° from north, 7.51° up, image roll -0.82°, f=512 px. Top rim tangencies observed (161,292),(445,302), projected (162,291),(448,301). Base glass extremes (75,414),(455,399) vs (74,410),(453,402). Crown centres (298,237),(416,253) vs (298,238),(416,252). Backproject lower screen edge (109,379),(180,387),(277,381),(393,354),(452,331) to the flaring radius; upper mullions roughly 17–18 px apart at centre, consistent with 64 divisions."
+    "control": "Approximate pinhole fit to preview: eye (-71.33,-7.00), elevation 9.50 m, yaw 124.72° from north, 7.51° up, image roll -0.82°, f=512 px. Top rim tangencies observed (161,292),(445,302), projected (162,291),(448,301). Base glass extremes (75,414),(455,399) vs (74,410),(453,402). Crown centres (298,237),(416,253) vs (298,238),(416,252). Backproject lower screen edge (109,379),(180,387),(277,381),(393,354),(452,331) to the flaring radius; upper mullions roughly 17–18 px apart at centre, consistent with 64 divisions. Near the plinth the central divisions at x≈208,235,262,290,316,340 are farther apart. Approximate the west run by 26 nearly equal lengths on the expanding arc: these six joints project to x≈209,236,263,290,316,341. Upper dark line near (80,394) and (440,349); lower line near (315,396) and (440,379)."
   },
   "caveats": [
-    "West elevation study. Perforation and transparency approximated by opaque metal, seams and glass. The second arc repeats the lower edge, not seen in full.",
+    "West elevation study. Perforation and transparency approximated by opaque metal, seams and glass. Fin depths, glass highlights and sloping rail profiles are inferred; it is unclear how far behind the glass the dark lines run. The second arc repeats the lower edge, not seen in full.",
     "Simplified connectors, service sides and roof trim. Plaza falls away to the east; no attempt to reproduce the change of grade, landscape or nearby towers."
   ]
 }

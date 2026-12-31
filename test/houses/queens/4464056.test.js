@@ -52,3 +52,21 @@ test('4464056: west screen crosses the glazing and leaves glass above and below'
   assert.equal(probe(5.8).kind, 9.375)
   assert.ok(probe(5.8).distance > probe(3.4).distance + 2)
 })
+
+test('4464056: the two dark rails fall left across the west glass and the upper line reappears', () => {
+  function check(degrees, y) {
+    const angle = degrees * Math.PI / 180
+    const dx = Math.cos(angle), dz = Math.sin(angle)
+    const ray = h => hit(-39.98 + 13 * dx, h, 2.47 + 13 * dz, -dx, 0, -dz)
+    const rail = ray(y)
+    assert.equal(rail.kind, 0)
+    for (const pane of [ray(y - 0.2), ray(y + 0.2)]) {
+      assert.equal(pane.kind, 9.375)
+      near(pane.distance - rail.distance, 0.03)
+    }
+  }
+  check(168, 3.21)
+  check(168, 1.79)
+  check(198.45, 1.31)
+  check(265.15, 1.67)
+})

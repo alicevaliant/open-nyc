@@ -1,5 +1,7 @@
 import { lettering } from '../../lettering.js'
 import earcut from 'earcut'
+import { panel } from '../../kit/panel.js'
+import { rectReveal } from '../../kit/sash.js'
 import { rowFrame } from '../../row-frame.js'
 
 const stone = 0xc7bdac, light = 0xddd7c9, base = 0xa49e92, metal = 0x41403b
@@ -94,36 +96,70 @@ function screen({ box, face }, x) {
   }
 }
 
-function glazed({ box, face }, x, i) {
+// Pale backing below the sloping red field. It drops through the lower rail
+// before the third bay; next to the entrance the backing changes to dark glass.
+function southLights(f, l, r, i) {
+  const pale = 0xb5cccc
+  if (i === -5) {
+    panel(f, l, 2.39, r, 3.21, -0.35, pale)
+    return
+  }
+  const rise = x => 3.68 + 0.15 * (x - 12)
+  const sill = x => i === -1 ? 3.24 : 3.02 - 0.12 * (x - 12)
+  const a = [l, sill(l), -0.35], b = [r, sill(r), -0.35]
+  f.face([a, b, [r, rise(r), -0.35], [l, rise(l), -0.35]], 0x873630)
+  if (i === -1) return
+  f.face([[l, -1.35, -0.35], [r, -1.35, -0.35], b, a], pale)
+  if (i === -4 || i === -3) panel(f, l, 1.74, r, 1.94, -0.32, 0x859a9a)
+}
+
+function northLights(f, l, r, i) {
+  const pale = 0x97a7a3
+  if (i === 1 || i === 3) panel(f, l, 7, r, 8.05, -0.34, pale)
+  if (i <= 2) {
+    panel(f, l, 3.2, r, 3.86, -0.34, pale)
+  } else if (i === 4) {
+    // One dark middle light between two pale ones, below the high rail.
+    const third = (r - l) / 3
+    panel(f, l, 2.39, l + third, 5.16, -0.34, pale)
+    panel(f, l + third, 2.39, r - third, 5.16, -0.34, glass, 9.25)
+    panel(f, r - third, 2.39, r, 5.16, -0.34, pale)
+  } else {
+    panel(f, l, i === 3 ? -1.35 : 2.39, r, 5.16, -0.34, pale)
+  }
+}
+
+function glazed(f, x, i) {
+  const { box } = f
   const l = x - 2.09, r = x + 2.09
-  const pane = i >= 3 ? 0x899493 : glass
-  box(l, -1.35, -0.49, r, 8.18, -0.38, pane, 9.25)
-  // The ascending red band is seen through the southern windows in 2008.
-  if (i < 0 && i > -5) {
-    const low = 2.9 + (x - 13.83) * 0.164
-    face([[l, 2.84, -0.366], [r, 2.84, -0.366], [r, low + 1.37, -0.366],
-      [l, low + 0.71, -0.366]], 0x884337)
-  }
-  if (i > 0) {
-    box(l, 7, -0.39, r, 8.05, -0.348, 0x879392)
-    for (const a of [l, r - 0.74]) box(a, 2.4, -0.39, a + 0.74, 4.61, -0.355, 0x788889)
-  }
-  if (i < 0) {
-    box(l, 2.42, -0.39, r, 2.86, -0.347, aluminum)
-    box(l, 2.86, -0.39, r, 3.21, -0.344, i === -5 ? aluminum : 0x798c8f)
-  }
-  for (let j = 0; j <= 3; j++) {
-    const u = l + j * (r - l) / 3
-    box(u - 0.069, -0.14, -0.39, u + 0.069, 8.18, -0.14, aluminum)
-    box(u - 0.015, 0, -0.15, u + 0.015, 8.18, -0.13, metal)
+  box(l, -1.35, -0.49, r, 8.18, -0.38, i >= 4 ? 0x899493 : glass, 9.25)
+  if (i < 0) southLights(f, l, r, i)
+  else northLights(f, l, r, i)
+
+  // Continue into the glazing skirt where the rendered lawn drops below study grade.
+  for (const u of [l, r]) box(u - 0.069, -1.35, -0.39, u + 0.069, 8.18, -0.14, aluminum)
+  // Paired bright edges with a darker channel at the two internal divisions.
+  for (const u of [l + (r - l) / 3, r - (r - l) / 3]) {
+    box(u - 0.11, -1.35, -0.39, u + 0.11, 8.18, -0.17, 0x657575)
+    for (const a of [u - 0.11, u + 0.03]) box(a, -1.35, -0.17, a + 0.08, 8.18, -0.1, aluminum)
   }
   for (const y of [0.08, 2.39, 5.12, 8.03]) box(l, y, -0.39, r, y + 0.074, -0.206, aluminum)
 }
 
-function entry({ box, face }) {
-  box(33.91, -1.35, -1.72, 38.09, 8.18, -1.61, metal)
-  box(33.91, 3.45, -1.64, 38.09, 6.86, -1.49, 0xdb712b)
-  box(34.79, 5.32, -1.5, 35.18, 5.98, -1.46, glass, 9.25)
+function entry(f) {
+  const { box, face } = f
+  box(33.91, -1.35, -1.72, 38.09, 8.18, -1.61, 0x292b2a)
+  // The small light in the orange panel reads left of center in the oblique
+  // photograph: most of the near side is masked by the entrance pier.
+  const l = 36.43, r = 36.87
+  const orange = 0xe47426
+  panel(f, 33.91, 3.45, l, 6.81, -1.49, orange)
+  panel(f, r, 3.45, 38.09, 6.81, -1.49, orange)
+  panel(f, l, 3.45, r, 5.25, -1.49, orange)
+  panel(f, l, 5.91, r, 6.81, -1.49, orange)
+  rectReveal(f, l, 5.25, r, 5.91, { from: -1.49, to: -1.59, color: 0x9d5121 })
+  panel(f, l, 5.25, r, 5.91, -1.59, aluminum, 9.25)
+  box(33.91, 6.8, -1.62, 38.09, 6.97, -1.4, aluminum)
   for (const x of [33.91, 36]) {
     box(x, -0.2, -1.62, x + 2.09, 2.9, -1.49, glass, 9.375)
     for (const u of [x, x + 2.02]) box(u, 0, -1.5, u + 0.07, 2.91, -1.39, aluminum)
@@ -132,11 +168,15 @@ function entry({ box, face }) {
   box(33.91, 2.91, -1.62, 38.09, 3.49, -1.44, aluminum)
   face([[33.91, 2.63, 0.62], [38.09, 2.63, 0.62],
     [38.09, 3.55, -1.47], [33.91, 3.55, -1.47]], 0x818785)
+  const rib = x => [[x, 2.58, 0.62], [x, 2.69, 0.62], [x, 3.61, -1.47], [x, 3.5, -1.47]]
   for (const u of [33.91, 35.98, 38]) {
-    face([[u, 2.65, 0.62], [u + 0.08, 2.65, 0.62],
-      [u + 0.08, 3.57, -1.47], [u, 3.57, -1.47]], light)
+    const a = rib(u), b = rib(u + 0.08)
+    face(a, aluminum)
+    face(b, aluminum)
+    face([a[1], b[1], b[2], a[2]], light)
+    face([a[0], b[0], b[3], a[3]], aluminum)
   }
-  box(33.91, 2.57, 0.54, 38.09, 2.66, 0.68, light)
+  box(33.91, 2.57, 0.54, 38.09, 2.7, 0.68, light)
 }
 
 function parkWall(f) {

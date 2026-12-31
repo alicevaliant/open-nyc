@@ -38,54 +38,76 @@ function drums(face) {
   }
 }
 
-function lobby({ face, box }) {
+function lobby({ face }) {
   const p = polar(-39.98, 2.47)
   turn(face, p, 64, [[8.04, 6.58], [8.15, 6.58, joint], [8.15, 6.9, concrete],
     [7.94, 6.9, edge], [7.94, 6.85, joint], [0, 6.85, roof]])
   for (let i = 0; i < 64; i++) {
     const a = i * 5.625, b = a + 5.625
-    face([p(a, 8, 0), p(b, 8, 0), p(b, 8, 6.6), p(a, 8, 6.6)], 0x536466, 9.375)
-    const [x, , z] = p(a, 8.02, 0)
-    box(x - 0.04, 0, z - 0.04, x + 0.04, 6.59, z + 0.04, 0x9b9b8d)
+    // Pale reflected band under the roof lip. Keep the joint in shadow
+    // and let the projecting sides of the fins catch the light at the turns.
+    face([p(a, 8, 0), p(b, 8, 0), p(b, 8, 6.15), p(a, 8, 6.15)], 0x54615b, 9.375)
+    face([p(a, 8, 6.15), p(b, 8, 6.15), p(b, 8, 6.6), p(a, 8, 6.6)], 0x768278, 9.375)
+    face([p(a, 8.01, 6.1), p(b, 8.01, 6.1), p(b, 8.01, 6.17), p(a, 8.01, 6.17)], 0xbec2ab)
+    fin(a, 8.11, 0, 6.58)
+  }
+  function fin(angle, r, base, h) {
+    const left = angle - 0.27, right = angle + 0.27
+    for (const t of [left, right]) {
+      face([p(t, r, base), p(t, r - 0.14, base), p(t, r - 0.14, h), p(t, r, h)], 0xc8c6ae)
+    }
+    face([p(left, r, base), p(right, r, base), p(right, r, h), p(left, r, h)], 0x66665d)
   }
   // Two separate descending arcs, not a horizontal band. Sampled lower
   // silhouette on the west arc; repeat it on the less visible return.
   const hem = [5.98, 5.24, 4.88, 4.5, 3.87, 3.15, 2.53, 1.95, 1.69, 1.84, 2.43, 2.9]
   for (const west of [true, false]) {
-    function point(i, layer, offset = 0) {
-      const t = i / 2, u = Math.min(10, Math.floor(t)), f = t - u
-      const r = 8.18 + 0.29 * t + offset, h = 6.15 - 0.29 * t
-      const low = hem[u] * (1 - f) + hem[u + 1] * f
-      return p((west ? 110 : -50) + 14.5 * t, r, layer(h, low))
-    }
-    const flat = y => () => y, top = h => h, bottom = (_, low) => low
-    for (let i = 0; i < 22; i++) {
-      function strip(y, h, color, offset, kind = 0) {
-        face([point(i, y, offset), point(i + 1, y, offset), point(i + 1, h, offset),
-          point(i, h, offset)], color, kind)
+    // Equal lengths along the flaring west run, not equal angles:
+    // the arc length per degree grows approximately with the radius.
+    const count = west ? 26 : 22
+    const stations = Array.from({ length: count + 1 }, (_, i) => {
+      const f = i / count
+      const t = west ? (Math.sqrt(8.18 ** 2 + f * (11.37 ** 2 - 8.18 ** 2)) - 8.18) / 0.29 : 11 * f
+      const u = Math.min(10, Math.floor(t))
+      return {
+        t, angle: (west ? 110 : -50) + 14.5 * t, r: 8.18 + 0.29 * t,
+        top: 6.15 - 0.29 * t, low: hem[u] + (hem[u + 1] - hem[u]) * (t - u),
       }
-      strip(flat(-0.3), flat(0.67), concrete, -0.04)
-      strip(flat(0.67), flat(0.74), joint, -0.035)
-      strip(flat(0.74), top, 0x253937, -0.07, 9.375)
-      const [x, h, z] = point(i, top, -0.09)
-      box(x - 0.047, 0.7, z - 0.047, x + 0.047, h, z + 0.047, 0x93968a)
-      // Fold the perforated metal over to the upper glazing. The opaque
-      // approximation keeps the edges bright and the supporting seams legible.
-      face([point(i, top), point(i + 1, top), point(i + 1, top, -0.28 - 0.145 * (i + 1)),
-        point(i, top, -0.28 - 0.145 * i)], 0xa49b8f)
-      strip(bottom, top, i % 2 ? 0x98816e : 0xa48a75, 0)
-      for (let j = 1; j <= 3; j++) {
-        const y = (h, low) => low + (h - low) * j / 4
-        strip(y, (h, low) => y(h, low) + 0.018, 0x89705c, 0.012)
+    })
+    for (let i = 0; i < count; i++) {
+      const a = stations[i], b = stations[i + 1]
+      const pair = (height, offset = 0) => [a, b].map(s =>
+        p(s.angle, s.r + offset, typeof height === 'number' ? height : height(s)))
+      function strip([l, r], [u, v], color, kind = 0, light = 1) {
+        face([l, r, v, u], color, kind, light)
       }
-      strip(h => h - 0.085, top, edge, 0.018)
-      strip(bottom, (_, low) => low + 0.05, 0xc9c2ae, 0.018)
-      face([point(i, bottom, 0.014), point(i + 0.042, bottom, 0.014),
-        point(i + 0.042, top, 0.014), point(i, top, 0.014)], 0x7c7366)
+      strip(pair(-0.3, -0.04), pair(0.67, -0.04), concrete)
+      strip(pair(0.67, -0.04), pair(0.74, -0.04), joint)
+      strip(pair(0.74, -0.04), pair(0.74, -0.15), 0xaca897)
+      strip(pair(0.74, -0.15), pair(s => s.top, -0.15), 0x293d38, 9.375)
+      fin(a.angle, a.r - 0.025, 0.74, a.top)
+      if (west) {
+        // Dark sloping lines read through the glass. The lower one meets
+        // the sill; the upper one disappears behind the screen and returns.
+        for (const y of [4.08, 2.66]) {
+          const rail = s => y - 0.23 * s.t
+          if (rail(a) > 0.74) strip(pair(rail, -0.12), pair(s => rail(s) + 0.105, -0.12), 0x18211f)
+        }
+      }
+      const top = pair(s => s.top), low = pair(s => s.low)
+      strip(top, [a, b].map(s => p(s.angle, 7.9, s.top)), 0xa49b8f)
+      strip(low, top, 0xad947d, 0, 0.87 + 0.13 * Math.cos((a.angle - 165) * rad))
+      // Raised joints and a turned lower edge, without a perforation texture.
+      const band = s => Math.min(0.09, (s.top - s.low) * 0.3)
+      strip(pair(s => s.top - band(s), 0.018), pair(s => s.top, 0.018), 0xccc5b3)
+      strip(pair(s => s.low, 0.018), pair(s => s.low + band(s), 0.018), 0xe1d8c5)
+      strip(pair(s => s.low, 0.018), pair(s => s.low, -0.15), 0x625449)
+      face([p(a.angle, a.r + 0.024, a.low), p(a.angle + 0.42, a.r + 0.024, a.low),
+        p(a.angle + 0.42, a.r + 0.024, a.top), p(a.angle, a.r + 0.024, a.top)], 0xc2ad94)
     }
-    for (const i of [0, 22]) {
-      const back = -0.28 - 0.145 * i
-      face([point(i, flat(-0.3)), point(i, top), point(i, top, back), point(i, flat(-0.3), back)], concrete)
+    for (const s of [stations[0], stations[count]]) {
+      face([p(s.angle, s.r, -0.3), p(s.angle, s.r, s.top),
+        p(s.angle, 7.9, s.top), p(s.angle, 7.9, -0.3)], concrete)
     }
   }
 }

@@ -50,6 +50,27 @@ test('4442434: seven projecting gallery floors above the base and a convex centr
   assert.ok(hit(39.9, 16, -7).d > -2.6)
 })
 
+test('4442434: three gallery transoms each span two lower lights above a solid curb', () => {
+  near(hit(51, 10, -4).d, -2.535)
+  for (const x of [49.85, 50.56, 51.29, 52.02, 52.74]) {
+    assert.equal(hit(x, 11.05, -2).kind, 0)
+    assert.equal(hit(x + 0.2, 11.05, -2).kind, 9.25)
+  }
+  for (const x of [49.85, 51.29, 52.74]) assert.equal(hit(x, 12.23, -2).kind, 9.25)
+  for (const x of [50.56, 52.02]) assert.equal(hit(x, 12.23, -2).kind, 0)
+  // The narrow end window leaves a wider pier toward the adjacent broad one.
+  near(hit(62, 12.23, -2).d, 0.06)
+  assert.equal(hit(64, 12.23, -2).kind, 9.25)
+})
+
+test('4442434: a continuous bowed sill projects beyond the stiles and split glass', () => {
+  near(hit(33.65, 14.3, -6).d, -4.11)
+  near(hit(33.65, 14.6, -6).d, -4.06)
+  near(hit(33, 14.6, -6).d, -3.875)
+  assert.equal(hit(33, 15.53, -6).kind, 0)
+  assert.equal(hit(33, 16.3, -6).kind, 9.25)
+})
+
 test('4442434: doors above landing and stairs descending toward Parsons', () => {
   near(hit(30.5, 2.75, -22).d, -16.319)
   near(top(31, -18), 1.39)

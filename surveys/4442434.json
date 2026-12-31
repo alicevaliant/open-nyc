@@ -141,7 +141,7 @@
         960,
         960
       ],
-      "observed": "Buff walls, bowed bank of central windows with narrow lights on each side, seven straight gallery edges and five on the angled return, rounded open terrace above the lower wing. Low pavilion with a bent paneled corner, glazed doors, square-grid side lights and a broad stair between blue-green lamp standards. Foliage masks much of the left side and right base."
+      "observed": "Buff walls, bowed bank of central windows with narrow lights on each side, seven straight gallery edges and five on the angled return, rounded open terrace above the lower wing. Pale uprights divide the bow (near x=250, 268 and 281 at y=463), with a mid-height rail and light sills above a white belt. On the angled gallery the broad windows show three upper lights over six lower ones, a solid pale curb and two rails. The straight gallery ends at a narrower opening by the bend. Low pavilion with a bent paneled corner, glazed doors, square-grid side lights and a broad stair between blue-green lamp standards. Foliage masks much of the left side and right base."
     }
   ],
   "fit": {
@@ -224,7 +224,7 @@
         17
       ]
     ],
-    "controls": "Approximate image landmarks [x,height,depth,u,v]. Robust pinhole fit (center 480,480, focal length 1138 px): 7.57 px RMS in sample after identifying the pale belt with the first gallery rather than the pavilion. Projected packed glazing follows the bow, entrance and rows on the return. Camera is a projection aid only: estimated eye below model grade; photograph may have been cropped. Aperture depths and spacing estimated.",
+    "controls": "Approximate image landmarks [x,height,depth,u,v]. Robust pinhole fit (center 480,480, focal length 1138 px): 7.57 px RMS in sample after identifying the pale belt with the first gallery rather than the pavilion. Projected packed glazing follows the bow, entrance and rows on the return. Camera is a projection aid only: estimated eye below model grade; photograph may have been cropped. Aperture depths and spacing estimated. The visible panes near x=258 span roughly 42 px vertically at y=428–470 and y=498–540; use a shorter sash on the bow and flanks. Stile and sill projections, curb height and narrow end divisions inferred.",
     "points": [
       [
         24.7,
@@ -326,5 +326,5 @@
       ]
     ]
   },
-  "caveats": "Partial court elevation as photographed in 2014; not a present-day condition survey. West gallery and terminal curve inferred by reflection from the east and the similar laser steps. Rear, tower and roof equipment massing only. Door leaves, railings, lower bays, lamps, stairs and parapet depths schematic. Site flattened; lettering, street objects and parked vehicles not copied."
+  "caveats": "Partial court elevation as photographed in 2014; not a present-day condition survey. West gallery and terminal curve inferred by reflection from the east and the similar laser steps. Repeat the clearer lower window patterns through obscured and upper rows; omit individual cooling units. Rear, tower and roof equipment massing only. Door leaves, railings, lower bays, lamps, stairs and parapet depths schematic. Site flattened; lettering, street objects and parked vehicles not copied."
 }

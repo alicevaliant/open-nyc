@@ -64,6 +64,31 @@ test('Broadway: two single rows, then four-light groups; lower wings project nea
   for (const y of [30.45, 27.02, 23.55, 20.11, 16.66]) near(hit(-66.4, y, 0).d, 8.28)
 })
 
+test('paired wing lights sit behind masonry; lower partial rows differ from the upper rows', () => {
+  for (const y of [9.77, 13.22, 16.67, 20.12]) {
+    for (const x of [-49, -47.33, -33.98, 6.35, 7.97]) {
+      const pane = hit(x, y, 0)
+      assert.equal(pane.kind, 9.375)
+      near(pane.d, 2.98)
+      near(hit(x - 0.65, y, 0).d, 2.77)
+      near(hit(x, y - 1.2, 0).d, 2.77)
+    }
+    near(hit(11.35, y, 0).d, y < 15 ? 2.98 : 2.77)
+    near(hit(-30.29, y, 0).d, y < 15 ? 2.77 : 2.98)
+  }
+})
+
+test('both projecting edges of the ribbon cross the brick between adjacent groups', () => {
+  for (const y of [30.65, 27.2]) {
+    near(hit(-13.6, y, 0).d, 12.1)
+    for (const x of [-16.96, -13.6, -10.24]) {
+      near(hit(x, y - 1.1, 0).d, 11.8)
+      near(hit(x, y + 1.1, 0).d, 11.8)
+    }
+  }
+  near(hit(-13.6, 33, 0).d, 12.1)
+})
+
 test('Broadway plant, podium, spine and both diagonal branches', () => {
   near(top(-41, -6), 4.57)
   near(top(-36, 1.2), 8.06)

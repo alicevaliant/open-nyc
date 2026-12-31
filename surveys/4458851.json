@@ -208,7 +208,7 @@
     "source": "USGS NY_NewYorkCity EPT depths 0–8.",
     "ground": 7.22,
     "groundSample": "Median of 321 class 2 points with 0 < x < 72.03, −6 < d < 0.",
-    "controls": "Points [x,y,u,v] are fitted wall-plane anchors, not four observed corners. In the 960 × 705 preview, top-left origin, eleven left/right jamb pairs u below. Perspective fit with vertical edges upright, centered portal, 10.65 m parapet from the front laser edge. Fitted centers x=36+5.54i (i=−5 to 5), openings 4.18 m wide, head y=8.18 m. Rectified the wall and compared the projected mesh; extended the ascending red band to the bay left of the portal and added the pale right spandrels.",
+    "controls": "Points [x,y,u,v] are fitted wall-plane anchors, not four observed corners. In the 960 × 705 preview, top-left origin, eleven left/right jamb pairs u below. Perspective fit with vertical edges upright, centered portal, 10.65 m parapet from the front laser edge. Fitted centers x=36+5.54i (i=−5 to 5), openings 4.18 m wide, head y=8.18 m. Rectified the wall and compared the projected mesh; extended the ascending red band to the bay left of the portal and added the pale right spandrels. With the recorded viewpoint and an assumed eye height of 1.55 m, the lower red edge projects from about (159,395) to (231,405), then (253,408) to (314,417) and (332,420) to (384,428). It restarts above the lower rail beside the portal. The small light in the orange panel projects to u=469–473, v=358–368; its position depends on the assumed recess.",
     "jambs": [
       [
         52,
@@ -331,8 +331,8 @@
         705
       ],
       "sha256": "48aaa12a197586bfbf452cf1f937cb9872ee4f738cc915c76e90de95011a48a3",
-      "observed": "Pale stone piers. Five tall, three-part glazed bays each side of a deeper central opening with an orange inset above a sloping canopy. A red band ascends behind the left group; paler right glazing. Dark museum lettering on a continuous lintel. Recessed upper band with vents and dark cornice. Perforated screen, projecting blocks with narrow slits and a scallop at far right. Crowd hides most of the lower wall."
+      "observed": "Pale stone piers. Five tall, three-part glazed bays each side of a deeper central opening with an orange inset above a sloping canopy. Behind the left glazing the top of a red field rises while its bottom falls across three bays of pale backing. The red ends higher in the fourth bay next to the entrance. Paired metal edges on the tall vertical dividers. A small light in the orange inset below a pale rail. On the paler right side the fourth bay from the entrance has a dark center pane below the high rail. Dark museum lettering on a continuous lintel. Recessed upper band with vents and dark cornice. Perforated screen, projecting blocks with narrow slits and a scallop at far right. Crowd hides most of the lower wall."
     }
   ],
-  "caveats": "Historical park elevation. The 2008 photograph and later laser data are not contemporaneous. Name on the lintel, colored glazing and entrance describe that view only, not current conditions. Door layouts, recess depths and joints inferred; people, flags, event furnishings and projecting kiosk omitted. Forward wing details limited to the visible right side. Rear and end walls are massing only; roof ends, lower perimeter decks and mechanical plant simplified."
+  "caveats": "Historical park elevation. The 2008 photograph and later laser data are not contemporaneous. Name on the lintel, colored glazing and entrance describe that view only, not current conditions. Door layouts, recess depths, joints, metal profiles, color boundaries across reflections and backing below the shrubs inferred; people, flags, event furnishings and projecting kiosk omitted. Forward wing details limited to the visible right side. Rear and end walls are massing only; roof ends, lower perimeter decks and mechanical plant simplified."
 }

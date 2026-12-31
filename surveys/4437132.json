@@ -321,7 +321,7 @@
         720
       ],
       "sha256": "ad6f55b8a3ce2bd0aa76ef1236529398fa2a32f07c49ca6f56169153e1581d87",
-      "observed": "Across the playground: broad salmon-coloured slab with two rows of individual windows above seven lighter ribbon rows. About 24 singles per row and 12 four-light groups below; slender horizontal white bars. Pale banded blocks stand in front, with narrow punched windows; five slots visible one above another on left stair. Three prominent boxes on roof, light ribbed metal flanking taller masonry. Trees screen much of right elevation and lower levels. Low ochre band above a darker plinth with a short run of pale-rimmed openings, and darker gridded glazing seen through the fence.",
+      "observed": "Across the playground: broad salmon-coloured slab with two rows of individual windows above seven lighter ribbon rows. About 24 singles per row and 12 four-light groups below; slender horizontal white bars. Pale banded blocks stand in front, with narrow punched windows; five slots visible one above another on left stair. On the nearer left block, four thin reddish courses flank the high sashes, then a broad plain gap. Fragments of paired lights show through leaves on both blocks and glazing continues below the two clearest rows. Long lips run above and below the slab’s four-light groups, crossing the intervening piers. Three prominent boxes on roof, light ribbed metal flanking taller masonry. Trees screen much of right elevation and lower levels. Low ochre band above a darker plinth with a short run of pale-rimmed openings, and darker gridded glazing seen through the fence.",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
     }
   ],
@@ -484,7 +484,7 @@
       ]
     ],
     "section": "125 returns at 41–42 m within x −54 to 27 and d 10–14 centre on d 12.12, h 41.40. A second parapet at d 3.09, h 22.65 (65 returns at 22.3–23.5 in x −57 to −26 and d 0–5). Deep spine branches toward two oblique wings, with the northeast and northwest roofs substantially below the spine.",
-    "projection": "960×720, pinhole fit with 1.62 m assumed eye and centred principal point. From x −38.39 d −69.90, yaw +7.89° from inward, pitch up 12.23°, roll −1.73°, f 695.74 px. EXIF point gives x −37 d −77; Commons rounded point x −45 d −77. Including roll corrected about 10 px of disagreement at left projecting wing. Fit controls x,d,h,u,v; largest component residual 1.6 px. Check against separate group centres: projected (284,270), (451,273), (557,301), (613,354), (619,437) vs observed (284,270), (451,273), (555,302), (611,355), (615,437).",
+    "projection": "960×720, pinhole fit with 1.62 m assumed eye and centred principal point. From x −38.39 d −69.90, yaw +7.89° from inward, pitch up 12.23°, roll −1.73°, f 695.74 px. EXIF point gives x −37 d −77; Commons rounded point x −45 d −77. Including roll corrected about 10 px of disagreement at left projecting wing. Fit controls x,d,h,u,v; largest component residual 1.6 px. Check against separate group centres: projected (284,270), (451,273), (557,301), (613,354), (619,437) vs observed (284,270), (451,273), (555,302), (611,355), (615,437). At d≈3, partial wing lights near (281,399), (428,403), (777,338), (798,396) and (828,425) fit x≈−49, −34, 6.35, 8 and 11.35 m. Four bands at u≈445, v≈329,334,339,345 suggest 0.56 m spacing.",
     "controls": [
       [
         -54.7,
@@ -564,5 +564,5 @@
     ],
     "apron": "Slot centres read near u=351,375,396,420,440,461 at v≈489 through cars and fence. At d=−10.72, projected x=−41.23,−39.28,−37.55,−35.56,−33.89,−32.13. Lower limits and relation of dark grid to actual opening uncertain."
   },
-  "caveats": "Partial Broadway elevation, not an entire hospital survey. Regular spacing and lower repeats behind foliage inferred; on the nearer blocks only visible window groups are studied. Signs and antennae omitted. Base simplified, no entry claim. Rear wings are approximate massing from laser bands: mechanical equipment, interior courts, low connecting levels and grade changes generalized."
+  "caveats": "Partial Broadway elevation, not an entire hospital survey. Regular spacing and lower repeats behind foliage inferred; on the nearer blocks partial groups are continued at the upper spacing where lower fragments align. Missing bays behind trees unresolved. Wing reveals and ribbon projections estimated. Signs and antennae omitted. Base simplified, no entry claim. Rear wings are approximate massing from laser bands: mechanical equipment, interior courts, low connecting levels and grade changes generalized."
 }

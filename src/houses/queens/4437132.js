@@ -1,6 +1,8 @@
 import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
 import { depthPlan } from '../../kit/plan.js'
+import { panel } from '../../kit/panel.js'
+import { rectReveal } from '../../kit/sash.js'
 
 const brick = 0xca9178, block = 0xb9b0a6, trim = 0xe2dcd0, course = 0x9f8a80
 const glass = 0x4b6471, metal = 0xa4afb1, roof = 0x878480, shadow = 0x574945
@@ -89,7 +91,11 @@ function broadway(f, fit, levels) {
     const w = single ? 1.36 : 5.26
     let last = -54.7
     box(last, y + 1, -12.32, 27, top, -12.1, brick)
-    if (!single) box(last, y + 1.03, -12.1, 27, y + 1.17, -11.94, course)
+    if (!single) {
+      // The projecting lips cross the brick piers between four-light groups.
+      box(-53.9, y + 1.04, -12.1, 26.2, y + 1.19, -11.8, course)
+      box(-53.9, y - 1.19, -12.1, 26.2, y - 1.04, -11.8, course)
+    }
     for (let k = 0; k < count; k++) {
       const x = fit.first + fit.pitch * (single ? k : 2 * k + 0.5)
       box(last, y - 1, -12.32, x - w / 2, y + 1, -12.1, brick)
@@ -102,12 +108,44 @@ function broadway(f, fit, levels) {
   box(-54.7, base, -12.32, 27, top, -12.1, brick)
 }
 
-function striped(f, l, r, front, back, y, h, parapet) {
-  const { box, face } = f
+// Four close stripes beside each sash, then a plain spandrel. Split the
+// masonry at the colour changes so no lines can show across the glass.
+function wardSkin(f, l, r, front, y, h, tiers) {
+  const z = 0.23 - front
+  rectReveal(f, l, y, r, h, { from: -front, to: z, color: block })
+  let bottom = y
+  for (const [i, xs] of tiers.entries()) {
+    const centre = 9.77 + i * 3.45
+    const b = centre - 0.91, t = centre + 0.91
+    panel(f, l, bottom, r, b, z, block)
+    function pier(left, right) {
+      for (let j = 0; j < 4; j++) {
+        const v = b + 0.56 * j
+        panel(f, left, v, right, v + 0.14, z, course)
+        if (j < 3) panel(f, left, v + 0.14, right, v + 0.56, z, block)
+      }
+    }
+    let edge = l
+    for (const x of xs) {
+      pier(edge, x - 0.455)
+      sash(f, x, centre, front, 0.91, 1.82, 1)
+      edge = x + 0.455
+    }
+    pier(edge, r)
+    bottom = t
+  }
+  panel(f, l, bottom, r, h, z, block)
+}
+
+function striped(f, l, r, front, back, y, h, parapet, tiers) {
+  const { box } = f
   box(l, y, -back, r, h, -front, block)
-  for (let v = y + 0.55; v < h; v += 0.86) {
-    const z = -front + 0.012
-    face([[l, v, z], [r, v, z], [r, v + 0.125, z], [l, v + 0.125, z]], course)
+  if (tiers) {
+    wardSkin(f, l, r, front, y, h, tiers)
+  } else {
+    for (let v = y + 0.55; v < h; v += 0.86) {
+      panel(f, l, v, r, v + 0.125, -front + 0.012, course)
+    }
   }
   box(l, h, -front - 0.46, r, parapet, -front, block)
   box(l - 0.08, parapet - 0.12, -front - 0.53, r + 0.08, parapet, -front + 0.12, trim)
@@ -147,10 +185,8 @@ export function draw(batch, { ring, fit }) {
   f.box(-58.5, base, -11.55, -27, low, -0.1, block)
   f.box(0.1, base, -11.95, 31.1, low, -0.1, block)
   sash(f, 1.2, 6.68, 0.1, 1.79, 1.72, 2)
-  striped(f, -56.25, -27.3, 3, 12, low, west, 22.65)
-  striped(f, 0.1, 29, 3, 12, low, east, 22.71)
-  for (const y of [20.12, 16.67]) {
-    for (const x of fit.west) sash(f, x, y, 3, 0.91, 1.82, 1)
-    sash(f, 7.97, y, 3, 0.91, 1.82, 1)
-  }
+  const westUpper = [-49, ...fit.west], westLower = westUpper.slice(0, 3)
+  const eastUpper = [6.35, 7.97], eastLower = [...eastUpper, 11.35]
+  striped(f, -56.25, -27.3, 3, 12, low, west, 22.65, [westLower, westLower, westUpper, westUpper])
+  striped(f, 0.1, 29, 3, 12, low, east, 22.71, [eastLower, eastLower, eastUpper, eastUpper])
 }
