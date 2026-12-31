@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { loadHouseTile, inwardPoints, assertTriangleAreas } from '../../../support/house-mesh.js'
+import { loadHouseTile, meshProbe, inwardPoints, assertTriangleAreas } from '../../../support/house-mesh.js'
 import { classifyRings } from '@mapbox/vector-tile'
 import { Ray, Vector3 } from 'three'
 import { Batch, features } from '../../../src/tiles.js'
@@ -54,6 +54,25 @@ test('Pierrepont tiers: deeply shaded portal, corner grille, and three lights be
   for (const d of [10.7, 16.7]) {
     assert.equal(probe([29, 5.2, d], [-1, 0, 0]).kind, 9.375)
   }
+})
+
+test('Pierrepont pilasters frame the tall lights; Clinton has a hood between two lights', () => {
+  for (const x of [10.52, 12.54, 22.41, 24.49]) {
+    near(front(x, 17.6).depth, -0.265)
+    near(front(x, 20.9).depth, -0.417)
+  }
+  near(front(25.1, 17.6).depth, -0.265)
+  for (const x of [14.6, 17.8, 21]) {
+    assert.equal(front(x, 19.22).kind, 9.375)
+    near(front(x, 19.72).depth, -0.234)
+  }
+  const side = meshProbe(inwardPoints(position, spec.ring.slice(1)), index, detail)
+  const clinton = (x, y) => side([x, y, -2], [0, 0, 1])
+  for (const y of [15.61, 19.35]) assert.equal(clinton(4.35, y).kind, 9.375)
+  near(clinton(3.75, 15.61).z, -0.269)
+  near(clinton(3.85, 16.83).z, -0.421)
+  near(clinton(3.85, 17.23).z, -0.238)
+  near(clinton(3.85, 17.43).z, -0.44)
 })
 
 test('Clinton hip has a long skewed ridge; the lower wing follows the footprint jogs', () => {

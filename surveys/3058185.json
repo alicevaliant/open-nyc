@@ -37,7 +37,7 @@
         960,
         779
       ],
-      "observed": "Red brick temple front with pale layered gable edge, deep brown entablature, four squared end and inner piers and two dark fluted columns in the central recess. Broad steps divided by three thin rails, cheek walls, clipped planting, shadowed paneled doors. Two tall many-pane lights with low triangular heads and bracketed lintels. South return: three clear axes with shorter openings above and below; cellar partly below the plaza, a lamp hides the far end.",
+      "observed": "Red brick temple front with pale layered gable edge, deep brown entablature, four squared end and inner piers and two dark fluted columns in the central recess. Broad steps divided by three thin rails, cheek walls, clipped planting, shadowed paneled doors. The short door at left has a head falling toward image right, opposite the tall doorway’s rising head. Two tall lights with low triangular heads and bracketed lintels. Five panes across and ten high, the heavy rails separating three rows above and below a middle group of four. South return: three clear axes with shorter openings above and below; cellar partly below the plaza, a lamp hides the far end.",
       "controls": "3D projective fit in [x, height, d, image u, image v]. Controls include estimated overhang and far corners. Pinhole fit to front alone drifted badly on return; use a joint projective approximation. Pixels from preview upper left.",
       "anchors": [
         [
@@ -231,7 +231,7 @@
           505
         ]
       ],
-      "comparison": "TL TR BL BR at each west light. South upper then lower, all corners first opening then only TL TR next two. Projecting opening edges onto wall planes, moving front centers 2.75/13.55 to 2.55/14 reduced median/max error 15.9/25.2 to 2.6/4.7 px. Changing south centers 6/12/18 to 5.87/10.85/16.12 reduced 8.8/20.7 to 4.1/8.7 px. Fitted controls; not independent accuracy."
+      "comparison": "TL TR BL BR at each west light. South upper then lower, all corners first opening then only TL TR next two. Projecting opening edges onto wall planes, moving front centers 2.75/13.55 to 2.55/14 reduced median/max error 15.9/25.2 to 2.6/4.7 px. Changing south centers 6/12/18 to 5.87/10.85/16.12 reduced 8.8/20.7 to 4.1/8.7 px. Fitted controls; not independent accuracy. The near light’s heavy rails cross about (616, 379) and (625, 473); the upper edges of the fitted rails project through (616, 378) and (625, 470). The head of the smaller opening projects from (268, 506) to (301, 511) on the inner north wall."
     }
   ],
   "fit": {
@@ -243,6 +243,6 @@
   },
   "caveats": [
     "Single historical oblique view. The far end behind the lamp, rear and north windows are not inferred. Side basement simplified against the level plaza.",
-    "Column profile, door and setback depths, courses, steps, rail posts and shrubs approximated. No 2009 banners, inscriptions or signage reproduced; no claim about present-day occupancy."
+    "The small door’s orientation is inferred from the lintel slope; a column hides its far jamb. Door panels, recess depths, molding profiles and muntin thicknesses are estimates. Column profile, courses, steps, rail posts and shrubs approximated. No 2009 banners, inscriptions or signage reproduced; no claim about present-day occupancy."
   ]
 }

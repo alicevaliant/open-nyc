@@ -1,18 +1,22 @@
 import { rowFrame } from '../../row-frame.js'
+import { archHead } from '../../kit/arches.js'
 import { panel } from '../../kit/panel.js'
+import { roundel } from '../../kit/roundels.js'
+import { sweptRail, turned } from '../../kit/profiles.js'
 import { TILE } from '../../geo.js'
 
 // Caroline Ladd Pratt House. Front faces Clinton Avenue, right is south.
 const buff = 0x8f7b6e, deep = 0x51443e, mortar = 0x9f8a7a, pale = 0xe9dcbf
 const stone = 0xd4c7ac, shade = 0x9e927b, iron = 0x302e30, bronze = 0x49645b
 const tile = 0x9f5447, pine = 0xbd8b51, eave = 11.92
-function wall(f, cuts, detailed) {
+function wall(f, cuts, detailed, archCut) {
   const { length: w, box, face } = f
-  const rows = [...new Set([-1.38, 0.51, eave, ...cuts.flatMap(([, y, , h]) => [y, h])])]
+  const openings = archCut ? [...cuts, archCut] : cuts
+  const rows = [...new Set([-1.38, 0.51, eave, ...openings.flatMap(([, y, , h]) => [y, h])])]
     .sort((a, b) => a - b)
   for (let i = 1; i < rows.length; i++) {
     const b = rows[i - 1], t = rows[i], edges = [0, w]
-    for (const [l, y, r, h] of cuts) if (b >= y && t <= h) edges.push(l, r)
+    for (const [l, y, r, h] of openings) if (b >= y && t <= h) edges.push(l, r)
     edges.sort((a, b) => a - b)
     for (let j = 0; j < edges.length; j += 2) {
       const l = edges[j], r = edges[j + 1]
@@ -46,28 +50,89 @@ function wall(f, cuts, detailed) {
   }
 }
 
-function arch(f, x, y, spring, rx, ry, color) {
-  const { face, box } = f
-  panel(f, x - rx, y, x + rx, spring, 0.034, color)
-  const pt = (i, r, z) => [x + (rx + r) * Math.cos(i * Math.PI / 20),
-    spring + (ry + r) * Math.sin(i * Math.PI / 20), z]
-  for (let i = 0; i < 20; i++) {
-    face([[x, spring, 0.034], pt(i, 0, 0.034), pt(i + 1, 0, 0.034)], color)
-    face([pt(i, 0, 0.03), pt(i, 0, 0.154), pt(i + 1, 0, 0.154), pt(i + 1, 0, 0.03)], shade)
-    face([pt(i, 0, 0.154), pt(i, 0.192, 0.154), pt(i + 1, 0.192, 0.154), pt(i + 1, 0, 0.154)], stone)
-    face([pt(i, 0.159, 0.177), pt(i, 0.203, 0.177), pt(i + 1, 0.203, 0.177), pt(i + 1, 0.159, 0.177)], pale)
+function arch(f, x, y, spring, radius, rise, back, color, top) {
+  const { box } = f
+  const l = x - radius, r = x + radius
+  // Only the garden arches are glazed openings. The Clinton boarding
+  // sits just proud of the wall, behind the stone archivolt.
+  const kind = top ? 9.25 : 0
+  panel(f, l, y, r, spring, back, color, kind)
+  archHead(f, { x, spring, radius, rise, segments: 16 }, ({ fan, band, spandrel }) => {
+    if (top) spandrel(top, buff)
+    fan(back, color, kind)
+    band(0, back, 0, 0.154, shade)
+    band(0, 0.154, 0.153, 0.154, stone)
+    band(0.153, 0.154, 0.196, 0.187, pale)
+    band(0.196, 0.187, 0.196, 0, shade)
+  })
+  if (top) {
+    box(l, y - 0.09, back, r, y, 0.165, stone)
   }
-  for (const a of [x - rx - 0.19, x + rx]) box(a, y - 0.09, -0.02, a + 0.19, spring, 0.176, stone)
-  box(x - 0.117, spring + ry - 0.044, 0.049, x + 0.117, spring + ry + 0.231, 0.234, pale)
+  for (const a of [l - 0.19, r]) box(a, y - 0.09, top ? back : -0.02, a + 0.19, spring, 0.176, stone)
+  box(x - 0.117, spring + rise - 0.044, 0.049, x + 0.117, spring + rise + 0.231, 0.234, pale)
 }
 
-function roundel({ face }, x, y, radius) {
-  const p = (i, r, z) => [x + radius * r * Math.cos(i * Math.PI / 12),
-    y + radius * r * Math.sin(i * Math.PI / 12), z]
-  for (let i = 0; i < 24; i++) {
-    face([[x, y, 0.066], p(i, 1, 0.066), p(i + 1, 1, 0.066)], 0x59655b)
-    for (const [r, z, s, h, color] of [[1, 0.066, 1.1, 0.164, shade], [1.1, 0.164, 1.2, 0.12, pale]])
-      face([p(i, r, z), p(i, s, h), p(i + 1, s, h), p(i + 1, r, z)], color)
+function oculus(f, x) {
+  const y = 3.69
+  roundel(f, { x, y, segments: 24 }, ({ disc, radial }) => {
+    disc(0.384, 0.066, 0x59655b)
+    radial(0.384, 0.066, 0.413, 0.16, shade)
+    radial(0.413, 0.16, 0.49, 0.139, pale)
+    radial(0.49, 0.139, 0.49, 0, shade)
+  })
+  for (const s of [-1, 1]) {
+    const a = x + s * 0.45, b = y + s * 0.45
+    f.box(a - 0.061, y - 0.086, 0.05, a + 0.061, y + 0.086, 0.218, stone)
+    f.box(x - 0.093, b - 0.058, 0.05, x + 0.093, b + 0.058, 0.211, stone)
+  }
+}
+
+function scroll(f, x, y) {
+  roundel(f, { x, y, segments: 8 }, ({ disc, radial }) => {
+    disc(0.039, 0.343, shade)
+    radial(0.039, 0.343, 0.083, 0.371, pale)
+    radial(0.083, 0.371, 0.083, 0.248, stone)
+  })
+}
+
+function crest(f) {
+  // The pale centre narrows towards the lintel; broad curled ears
+  // above it nearly touch the attic sill. Omit the unreadable carving.
+  const x = 5.18
+  roundel(f, { x, y: 8.456, scaleX: 0.75, segments: 16 }, ({ disc, radial }) => {
+    disc(0.22, 0.327, stone)
+    radial(0.22, 0.327, 0.285, 0.283, pale)
+    radial(0.285, 0.283, 0.33, 0.202, shade)
+    radial(0.33, 0.202, 0.33, 0, stone)
+  })
+  const edge = [[0.092, 8, 0.152], [0.264, 8.42, 0.175], [0.423, 8.64, 0.185], [0.317, 8.825, 0.312]]
+  for (const s of [-1, 1]) {
+    for (let i = 1; i < edge.length; i++) {
+      const [a, y, z] = edge[i - 1], [b, h, d] = edge[i]
+      const u = x + s * a, v = x + s * b
+      f.face([[x, y, z], [u, y, z], [v, h, d], [x, h, d]], stone)
+      f.face([[u, y, 0], [v, h, 0], [v, h, d], [u, y, z]], shade)
+    }
+    scroll(f, x + s * 0.277, 8.804)
+  }
+  const [r, y, z] = edge.at(-1)
+  f.face([[x - r, y, 0], [x + r, y, 0], [x + r, y, z], [x - r, y, z]], stone)
+  f.box(x - 0.113, 8.711, 0, x + 0.113, 8.954, 0.344, pale)
+}
+
+function apron(f, x) {
+  f.box(x - 0.71, 0.57, -0.014, x + 0.71, 1.07, 0.106, stone)
+  panel(f, x - 0.472, 0.68, x + 0.472, 0.976, 0.123, shade)
+  panel(f, x - 0.428, 0.708, x + 0.428, 0.944, 0.135, stone)
+  for (const s of [-1, 1]) {
+    const t = x + s * 0.606
+    f.box(t - 0.093, 0.594, 0.094, t + 0.093, 0.702, 0.233, pale)
+    // Rise out from the short foot into the underside of the sill.
+    sweptRail(f, t, {
+      path: [[0.1, 0.648], [0.178, 0.722], [0.272, 0.939]],
+      section: [[-0.08, 0, shade], [0.08, 0, stone], [0.08, 0.115, pale], [-0.08, 0.115, stone]],
+    })
+    panel(f, t - 0.08, 0.939, t + 0.08, 1.054, 0.272, pale)
   }
 }
 
@@ -86,37 +151,36 @@ function front(f) {
     [1.33, 9.15, 2.5, 10.72], [4.62, 9.15, 5.81, 10.72], [7.82, 9.15, 9.01, 10.72]], true)
   quoin(f, 0, 0.912)
   quoin(f, 9.23, f.length)
-  arch(f, 5.085, 0.655, 3.02, 0.905, 1.05, pine)
-  panel(f, 4.18, 3.095, 5.99, 3.127, 0.047, 0x906039)
-  for (let i = 1; i <= 8; i++) {
-    const x = 4.18 + i * 0.201
-    panel(f, x, 0.655, x + 0.014, 3.015, 0.05, 0xb67e43)
-  }
+  arch(f, 5.085, 0.655, 3.02, 0.905, 1.05, 0.034, 0xd1a666)
+  // Horizontal sheets below the lighter crown, not vertical planks.
+  panel(f, 4.18, 0.655, 5.99, 2.04, 0.047, 0xb68a58)
+  panel(f, 4.18, 2.04, 5.99, 3.02, 0.047, pine)
+  face([[4.18, 3.02, 0.047], [5.99, 3.02, 0.047], [5.972, 3.22, 0.047], [4.198, 3.22, 0.047]], pine)
   box(4.015, 0.515, -0.03, 6.142, 0.676, 0.243, pale)
   for (const x of [3.08, 7.14]) {
-    roundel(f, x, 3.69, 0.411)
+    oculus(f, x)
+    apron(f, x)
     for (const s of [-1, 1]) {
       const t = x + s * 0.638
       box(t - 0.088, 1.115, -0.018, t + 0.088, 2.9, 0.125, stone)
-      box(t - 0.094, 0.62, -0.035, t + 0.094, 1.063, 0.236, shade)
     }
     for (const y of [1.052, 2.84, 2.944]) box(x - 0.849, y, -0.044, x + 0.849, y + 0.095, 0.263, pale)
   }
+  for (const [l, r] of [[3.802, 4.008], [6.17, 6.423]])
+    box(l, 0.593, -0.019, r, 3.016, 0.107, stone)
   // Fluted Ionic shafts share the central lintel with square outer piers.
   for (const x of [4.329, 6.045]) {
     const point = (i, y, r) => [x + r * Math.cos(i * Math.PI / 10), y, 0.118 + r * Math.sin(i * Math.PI / 10)]
     for (let i = 0; i < 20; i++)
       face([point(i, 5.23, 0.159), point(i + 1, 5.23, 0.159), point(i + 1, 7.29, 0.136), point(i, 7.29, 0.136)], i % 2 ? pale : stone)
     for (const y of [5.18, 7.26]) box(x - 0.206, y, -0.022, x + 0.206, y + 0.106, 0.318, pale)
-    for (const t of [x - 0.154, x + 0.154]) box(t - 0.069, 7.217, 0.249, t + 0.069, 7.352, 0.367, stone)
+    for (const t of [x - 0.154, x + 0.154]) scroll(f, t, 7.286)
   }
   for (const l of [2.715, 7.226]) box(l, 5.16, -0.02, l + 0.35, 7.56, 0.152, stone)
   for (const [y, r, h, z, color] of [[7.38, 2.44, 7.6, 0.199, pale], [7.6, 2.49, 7.836, 0.17, stone],
     [7.836, 2.58, 7.948, 0.258, shade], [7.948, 2.699, 8.01, 0.337, pale]])
     box(5.14 - r, y, -0.021, 5.14 + r, h, z, color)
-  roundel(f, 5.14, 8.533, 0.259)
-  for (const s of [-1, 1]) face([[5.14, 8, 0.145], [5.14 + s * 0.398, 8.61, 0.145],
-    [5.14 + s * 0.359, 8.833, 0.145], [5.14 + s * 0.191, 8.278, 0.145]], pale)
+  crest(f)
 }
 
 function garden(f, i) {
@@ -124,13 +188,21 @@ function garden(f, i) {
   const x = [0, 3.45, 1.42, 1.1, 1.3][i]
   const cuts = x ? [[x - 0.598, 5.14, x + 0.598, 7.4], [x - 0.565, 9.15, x + 0.565, 10.72]] : []
   if (i === 1) cuts.push([x - 0.59, 1.16, x + 0.59, 2.93])
-  wall(f, cuts, i === 1 || i === 2)
+  const archCut = x && i > 1 ? [x - 0.782, 0.72, x + 0.782, 4.01] : null
+  wall(f, cuts, i === 1 || i === 2, archCut)
   if (!x) return
-  if (i === 1) quoin(f, 0, 0.67)
-  else {
-    arch(f, x, 0.72, 2.57, 0.782, 0.84, 0x656767)
-    panel(f, x - 0.78, 2.535, x + 0.78, 2.608, 0.066, iron)
-    panel(f, x - 0.037, 0.72, x + 0.037, 2.55, 0.068, iron)
+  if (i === 1) {
+    quoin(f, 0, 0.67)
+    // The rain leader jogs out to the green roof edge beside the bow.
+    const a = f.length - 0.33
+    turned(f, a, 0.217, { profile: [[0, 0.072], [10.95, 0.072]], color: bronze, segments: 8 })
+    f.box(a - 0.073, 10.91, 0.143, a + 0.41, 11.045, 0.31, bronze)
+    turned(f, a + 0.33, 0.29, { profile: [[10.96, 0.072], [11.69, 0.072]], color: bronze, segments: 8 })
+  } else {
+    const [l, y, r, top] = archCut
+    arch(f, x, y, 2.95, r - x, 0.73, -0.21, 0x8c9699, top)
+    f.box(l, 2.32, -0.209, r, 2.44, -0.115, iron)
+    f.box(x - 0.047, y, -0.208, x + 0.047, 2.32, -0.132, iron)
   }
   for (const [l, y, r, h] of cuts) {
     if (y > 8) continue

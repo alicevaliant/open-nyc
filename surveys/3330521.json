@@ -37,7 +37,7 @@
         960,
         720
       ],
-      "observed": "Straight-on elevation. Two tiers of three openings in pale gray scored stone, upper tier darker, with alternating corner blocks. Pair of tall round-headed windows either side of a wood door with two tall raised panels above two short ones and a split arch panel. Front columns, triangular pediment and dentil band. Above, two arched windows under straight hoods flank a square-headed center window crowned by a curved pediment and crest. Wide stair between bowed cheeks with decorated end posts, landing above the pavement, iron fence either side. Pole interrupts the left side of the steps.",
+      "observed": "Straight-on elevation. Two tiers of three openings in pale gray scored stone, upper tier darker, with alternating corner blocks. Pair of tall round-headed windows either side of a wood door with two tall raised panels above two short ones and a split arch panel. Front columns, triangular pediment and dentil band. Above, two arched windows under straight hoods flank a square-headed center window crowned by a curved pediment and crest. Wide stair between bowed cheeks with decorated end posts, landing above the pavement, iron fence either side. Pole interrupts the left side of the steps. All five windows read lighter above a dark meeting rail (near rows 205 and 405). Short panels between paired brackets hang below both upper outer sills. The lower arches have dotted surrounds and projecting keys. A stepped beam crosses the column capitals.",
       "marksPx": {
         "coping": [
           [
@@ -178,11 +178,11 @@
       4.27,
       6.78
     ],
-    "front": "Local x along the 8.54 m Third Street face, d positive inward. Approximate wall-plane projection u=533+48.60(x−4.27)/(1+0.00804h), v=(602−49.33h)/(1+0.00804h) from cornice and base widths and estimated grade behind stairs. This places the outer sills around 2.47 and 6.75 m and door threshold around 1.91 m; the parapet is tied to scan height. Forecourt depths are inferred, not projected on this plane. An initial mesh overlay placed the right sill about 3.5 pixels too far right and the lower arch heads roughly 2 pixels high. The right bay moved 0.04 m left; the lower outer arch heads dropped 0.035 m. The center door retains its own crown height.",
+    "front": "Local x along the 8.54 m Third Street face, d positive inward. Approximate wall-plane projection u=533+48.60(x−4.27)/(1+0.00804h), v=(602−49.33h)/(1+0.00804h) from cornice and base widths and estimated grade behind stairs. This places the outer sills around 2.47 and 6.75 m and door threshold around 1.91 m; the parapet is tied to scan height. Forecourt depths are inferred, not projected on this plane. An initial mesh overlay placed the right sill about 3.5 pixels too far right and the lower arch heads roughly 2 pixels high. The right bay moved 0.04 m left; the lower outer arch heads dropped 0.035 m. The center door retains its own crown height. The rail centers fit at 3.75 and 7.79 m. The upper sill aprons descend to about 6.35 m (row 275), and the two arched wood fields share a center stile above the rail at row 375.",
     "roof": "USGS NY_NewYorkCity EPT. Grade 4.71 m median of 14 class 2 points 0<x<8.5 and 3–8 m in front; points closer to the building rise above this. Fit h = intercept + slope × d to 81 class 1 returns 1.3<x<7.4 and 1<d<11.9 by soft L1 with scale 0.08 m. Reserve floor(x/2)+2 floor(d/2) divisible by five: training plane 11.121−0.04959d predicts 16 held-out heights with median absolute error 0.035 m, all within 0.5 m. Final plane refit to all. Seven edge points 2<x<6, 0<d<1 have median 11.42 m. Six rear edge points 1<x<7.8 and 12<d<13 have median 11.415 m."
   },
   "caveats": [
-    "The rear and long elevations are unobserved and have plain walls. The roof slope is measured; parapet widths, stair geometry and carving are estimates.",
+    "The rear and long elevations are unobserved and have plain walls. The roof slope is measured; parapet widths, stair geometry and carving are estimates. The sash tones approximate reflections in this view, not different types of glass. Bracket profiles and the depth of the timber panels are inferred.",
     "Several clusters beyond the wall at approximately 3 m and 8.7 m above street grade are not present in the photograph. They are excluded rather than assumed permanent. Forecourt fences, postings and street signs are omitted."
   ]
 }

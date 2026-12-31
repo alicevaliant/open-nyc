@@ -66,3 +66,24 @@ test('Plymouth: Orange Street lights, porch slope and open intervals between col
   near(top(8.61, -2.19), 0.11)
   assert.equal(top(8.61, -2.38), undefined)
 })
+
+test('Plymouth: three recessed brick fields, inset lights and two tiers of leaded glass', () => {
+  for (const x of [0.5, 5.5, 19.3, 24.6]) near(hit(x, 8, -3).d, -0.15)
+  for (const x of [3.03, 21.91]) {
+    near(hit(x, 11, -3).d, 0)
+    near(hit(x, 11.4, -3).d, -0.15)
+  }
+  near(hit(12.43, 13.7, -3).d, 0)
+  near(hit(12.43, 14.2, -3).d, -0.15)
+  for (const x of [3.03, 8.46, 12.43, 16.36, 21.91]) {
+    near(hit(x + 0.31, 7.04, -3).d, 0.21)
+  }
+  for (const y of [6.82, 7.44, 8.07, 9]) near(hit(21.91 + 0.31, y, -3).d, 0.162)
+  for (const y of [6.41, 7.34, 8.31, 9.21]) near(hit(12.43 + 0.31, y, -3).d, 0.162)
+  near(hit(21.91, 2.62, -3).d, 0.187)
+  for (const d of [3.02, 7.62]) {
+    const pane = depthHit(points, index, detail, [27, 7.04, d], [-1, 0, 0])
+    near(pane.kind, 9.375)
+    near(27 - pane.distance, 25.057 + 0.188 * d / 28.498 - 0.21)
+  }
+})

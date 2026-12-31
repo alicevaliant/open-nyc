@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { packHouse } from '../../../support/house-mesh.js'
+import { inwardPoints, meshProbe, packHouse } from '../../../support/house-mesh.js'
 import test from 'node:test'
 import { Ray, Vector3 } from 'three'
 import { TILE } from '../../../src/geo.js'
@@ -55,4 +55,35 @@ test('Door set back under paired slits; open louvres above a narrow intermediate
   close(front(x + 0.36, 23).d, 0.32)
   close(front(x + 0.36, 22.07).d, 0.09)
   close(front(x, 28.8).d, 0)
+})
+
+test('Eight louvre edges end below paired crowns; the entrance medallion stands off the tympanum', () => {
+  const x = span * TILE / 8192
+  for (const side of [-1, 1]) {
+    const cx = x + side * 0.402
+    let onBlade = false, count = 0
+    for (let i = 0; i <= 150; i++) {
+      const blade = front(cx, 21.9 + i * 0.03).d < 0.11
+      if (blade && !onBlade) count++
+      onBlade = blade
+    }
+    assert.equal(count, 8)
+    close(front(cx, 26.7).d, 0.32)
+    close(front(cx, 26.92).d, 0.074)
+  }
+  close(front(x, 2.61).d, 0.308)
+  close(front(x + 0.34, 2.7).d, 0.333)
+})
+
+test('First nave light cuts the nave wall with glass behind its upright and two arched ribs', () => {
+  const cast = meshProbe(inwardPoints(position, spec.ring.slice(3)), index, detail)
+  const depth = (x, h) => cast([x, h, -2], [0, 0, 1]).z
+  close(depth(0.8, 4.4), 0)
+  close(depth(2.51, 4.4), 0.16)
+  for (const x of [1.91, 3.11]) {
+    close(depth(x, 4.4), 0.36)
+    close(depth(x, 6.44), 0.16)
+    close(depth(x, 6.68), 0.36)
+  }
+  close(depth(2.51, 7.4), 0)
 })

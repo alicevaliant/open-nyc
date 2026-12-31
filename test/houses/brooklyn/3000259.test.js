@@ -29,3 +29,32 @@ test('Adams: three ribbon banks, post line and lobby behind the clear drive', ()
   near(probe([62.8, 1, 2.4], [0, 1, 0]).height, 4.3)
   assert.equal(front(69.5, 15.5).kind, 9.375)
 })
+
+test('Adams: recessed ribbon lights, half-shaded return pair and three single lights above', () => {
+  function elevation(edge) {
+    const wall = inwardPoints(position, spec.ring.slice(edge))
+    const hit = meshProbe(wall, index, detail)
+    return (x, y) => hit([x, y, -1], [0, 0, 1])
+  }
+  const west = elevation(4), south = elevation(5)
+  for (const start of [0.9, 9.85, 18.97]) {
+    for (let i = 0; i < 5; i++) {
+      const x = start + 1.28 * i
+      near(west(x + 0.64, 7.5).z, 0.045)
+      assert.equal(west(x + 0.64, 7.5).kind, 9.375)
+      assert.ok(west(x, 7.5).z < 0)
+    }
+  }
+  near(south(1.1, 6.8).z, 0)
+  near(south(2.85, 6.8).z, -0.1)
+  for (const x of [2, 3.5]) {
+    near(south(x, 6.8).z, 0.085)
+    assert.equal(south(x, 6.8).kind, 9.375)
+    assert.equal(south(x, 7.2).kind, 0)
+  }
+  for (const y of [12, 15.4, 18.8]) {
+    assert.equal(south(13.7, y).kind, 9.375)
+    assert.equal(south(12, y).kind, 0)
+    assert.equal(south(13.7, y - 1).kind, 0)
+  }
+})

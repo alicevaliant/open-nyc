@@ -61,7 +61,7 @@
         720
       ],
       "sha256": "30cc722c8c9963e8623c8b455e8ef0fada86ad5c7b41a0285a59d91844f524fa",
-      "observed": "Ochre brick; two round-headed tablets at the crest of a shouldered gable. Repeated radial brick arches around the tall central bay; dark fanlight with a menorah, paired rectangular stone panels and a corbelled ledge. Double doors with diamond lights and stars, transom, flanking lamps, raised stair and two projecting bare poles. Each wing has one tall narrow lower light and four upper arches below a long stone panel. A door, narrow light and portions of taller arches on the right return."
+      "observed": "Ochre brick; two round-headed tablets at the crest of a shouldered gable. Repeated radial brick arches around the tall central bay; dark fanlight with a lighter field behind the menorah, paired rectangular stone panels and a ledge on flaring ribs. Double doors set back between stone jambs, diamond lights with stars, a transom with two pairs of narrow panes over a brown rail, flanking lamps, raised stair and two projecting bare poles. Each wing has one tall narrow lower light with a cross rail and four upper arches below a long stone panel. On the lower right the shadowed arch reveals diamond glazing with a blue accent near the foot. A door, narrow light and portions of taller arches on the right return."
     }
   ],
   "fit": {
@@ -178,9 +178,27 @@
         3.24,
         425,
         527
+      ],
+      [
+        6.133,
+        2.62,
+        374,
+        558
+      ],
+      [
+        6.987,
+        2.62,
+        408,
+        555
+      ],
+      [
+        10.86,
+        2.91,
+        576,
+        536
       ]
     ],
-    "checks": "Adjusted upper arcade spacing; final projected marks within 5.1 px. Confirmed the production tileMatcher and studiesFor polygon, focused packed mesh test (7,009 triangles), and a clear unlisted drop in both Illustrated and Geometry from the same point opposite the entrance."
+    "checks": "Adjusted upper arcade spacing; final projected marks within 5.1 px. Door diamonds project to (372,558) and (407,557); the right sash rail projects to (578,536). Confirmed the production tileMatcher and studiesFor polygon, focused packed mesh test (7,257 triangles), and a clear unlisted drop in both Illustrated and Geometry from the same point opposite the entrance."
   },
-  "caveats": "Fence and parked car obscure the foot of the wall. Step run, projection of trim, brick pattern, colours and portions of the right return are estimates. No readings of rear or left openings. Fence, lettering and obscured side bays omitted. Roof materials inferred."
+  "caveats": "Fence and parked car obscure the foot of the wall. Step run, depth of openings and trim, rib profile, glass and brick patterns, colours and portions of the right return are estimates. The lower left sash repeats the clearer right-hand lattice. No readings of rear or left openings. Fence, lettering and obscured side bays omitted. Roof materials inferred."
 }

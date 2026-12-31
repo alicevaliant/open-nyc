@@ -53,7 +53,7 @@
         960,
         868
       ],
-      "observed": "White siding. Low hip and tall square chimney on the wing with diamond lattice, side sash and small lean-to. Tall five-by-twelve-pane light, a fan in the dentiled triangular pediment and repeated lights down the southwest return. Square louvered bell stage above the far end, narrow white spire and metal vane. Clipped shrubs obscure the base.",
+      "observed": "White siding. Low hip and tall square chimney on the wing, a four-by-four diamond lattice in stepped trim and a tall side sash. Under the lean-to eave a small dark window with a projecting sill sits left of a dark downpipe. The tall five-by-twelve-pane end window has two heavy rails, with the upper eight rows lighter than the bottom four. A fan in the dentiled triangular pediment and repeated lights down the southwest return. Square louvered bell stage above the far end, narrow white spire and metal vane. Clipped shrubs obscure the base.",
       "controls": "[x, h, z, u, v] in metres and top-left preview pixels. Joint projective least squares; estimated eave, tower and hidden corners. Check coordinates are approximate centers of diamond, fan base, rear sash head and sill, four side heads, chimney and spire tip. These fit diagnostics reuse the same image. Packed overlay and street view prompted correcting the stair and lean-to order and moving the chimney inward 0.255 m.",
       "anchors": [
         [
@@ -269,6 +269,7 @@
   },
   "caveats": [
     "The source looks at the service wing. No windows or doors inferred for the unseen principal end or northeast wall. Shadow and shrubs hide the far return.",
+    "The small window is placed on the near end of the lean-to. Its projected corners fall about 5 pixels left of the photograph. The depth of the casing, pipe offset and continuation of the pane pattern behind the shrubs are estimates.",
     "Roof thickness, tower stages, vane, trim depth, paving, stairs, planting and grille sizes approximate. Final view stands on the mapped service drive, not at the photo coordinates; the steeple base is partly behind the pediment."
   ]
 }

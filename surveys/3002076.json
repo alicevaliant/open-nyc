@@ -99,7 +99,8 @@
       "sha256": "e4f142450d1086d2ee57f4d994365cf920c6b5153c6783775f45602bb598dc4a",
       "observed": [
         "Pale rough masonry; flat octagonal cap with dark projecting lip. Two visible faces each have a tall, round-headed, black belfry opening with a slim divider, horizontal louvres and recessed mouldings. Narrow lights below; foliage masks much of the middle.",
-        "On the street face two lower slits over a layered semicircular entrance, dark double leaves and round ornaments; ironwork obscures the foot. A single neighbouring arched opening is partly visible at right."
+        "On the street face two lower slits over a layered semicircular entrance, dark double leaves and round ornaments; ironwork obscures the foot. A single neighbouring arched opening is partly visible at right.",
+        "Eight bright horizontal edges cross the front belfry below a pair of small curved heads. At the entrance a pale semicircular field with a central round device sits under the dark reveals. The visible part of the nave light shows an upright and a smaller curved rib below the large arch."
       ]
     }
   ],
@@ -113,10 +114,10 @@
       "Nave x 7…31: linear slopes +0.704 (d 3.5…12.9) and −0.705 (d 14.5…23). Median absolute residuals 0.10 and 0.07 m after excluding residuals >0.45 m; 732 and 680 retained.",
       "East roof x 40…51 d 3…23: median 19.38 m (687), rear x 43…49 d 26…29: 15.21 m (58). Separate high cluster at x 37…40 d 2…4: 30.17 m (22); adjacent x 36…41 d 1…6: 24.58 m (124)."
     ],
-    "projection": "Approximate plane corners in 330 × 643 preview: (188,19), (246,47), (294,574), (159,596) to 3.87 × 31.28 m. Rectified louvre sill endpoints (203,113),(230,123) yield 21.78 and 21.81 m; head (216,54) 28.53 m. Door outer arch (198,489),(226,459),(256,490) gives spring about 2.54 m and apex 3.48 m; lower left slit head (196,374) 6.40 m."
+    "projection": "Approximate plane corners in 330 × 643 preview: (188,19), (246,47), (294,574), (159,596) to 3.87 × 31.28 m. Rectified louvre sill endpoints (203,113),(230,123) yield 21.78 and 21.81 m; head (216,54) 28.53 m. Door outer arch (198,489),(226,459),(256,490) gives spring about 2.54 m and apex 3.48 m; lower left slit head (196,374) 6.40 m. On the same plane the eight strongest repeated slat edges span about 22.2–26.0 m; the divider forks near (216,71). The light field over the doors runs from (218,499) to (218,478), about 2.28–2.89 m."
   },
   "caveats": [
-    "Partial elevation, not a complete cathedral survey. Corner and obscured grade controls are approximate, especially above the trees; centres regularized to the tower axis. Side louvres repeated from front. Projecting and recessed depths and door motifs approximate.",
+    "Partial elevation, not a complete cathedral survey. Corner and obscured grade controls are approximate, especially above the trees; centres regularized to the tower axis. Side louvres repeated from front. Slat pitch regularized; the nave light’s hidden half mirrors its visible curved rib. Glass depth, crossbar spacing and the smaller profiles are inferred. Projecting and recessed depths and door motifs approximate.",
     "Other walls plain. Eastern high cluster represented only as stepped massing; roof breaks, tower back corners and gable ends inferred. No attempt to reconstruct trees, fencing or concealed ornaments. The photograph and later laser survey need not record the same condition."
   ]
 }

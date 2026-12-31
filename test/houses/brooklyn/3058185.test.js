@@ -28,7 +28,7 @@ function hit(origin, direction) {
     const distance = ray.origin.distanceTo(p)
     if (distance >= nearest) continue
     nearest = distance
-    result = { d: p.z, y: p.y, kind: detail[a * 3 + 2] }
+    result = { x: p.x, d: p.z, y: p.y, kind: detail[a * 3 + 2] }
   }
   return result
 }
@@ -78,6 +78,29 @@ test('deep west entrance between fluted shafts and two recessed tall windows', (
   near(top(8.41, -3.52).y, 2.4 / 14 + 0.01)
   near(top(8.41, -1).y, 9 * 2.4 / 14 + 0.01)
   near(top(8.07, -3.54).y, 1.075, 0.018)
+})
+
+test('both west lights have ten rows in three groups below recessed triangular heads', () => {
+  for (const x of [2.55, 14]) {
+    for (let i = 0; i < 10; i++) {
+      const y = 3.49 + 0.46 * i
+      assert.equal(front(x, y + 0.23).kind, 9.25)
+      if (i) near(front(x, y).d, i === 3 || i === 7 ? 0.074 : 0.116)
+    }
+    near(front(x, 8.88).d, -0.13)
+    near(front(x, 9.07).d, -0.31)
+    near(front(x + 0.6, 9.07).d, 0)
+  }
+})
+
+test('short door opens off the inner return; only the tall portal faces the steps', () => {
+  const cheek = (d, h) => hit([5.8, h, d], [-1, 0, 0]).x
+  near(cheek(0.55, 3.9), 4.67)
+  near(cheek(1.16, 3.9), 4.554)
+  near(cheek(1.16, 5.58), 5.026)
+  near(front(5.64, 4.1).d, 2.914)
+  near(front(8.58, 5.75).d, 3.03)
+  near(front(8.58, 7.63).d, 2.558)
 })
 
 test('south return has independently set back openings and solid brick piers', () => {

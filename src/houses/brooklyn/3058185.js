@@ -1,5 +1,8 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { rakeBands } from '../../kit/rake.js'
+import { rectReveal } from '../../kit/sash.js'
+import { trimBands } from '../../kit/trim.js'
 
 // Wunsch Building. The front frame looks east; the return looks north.
 const brick = 0xad654f, mortar = 0xba7b64, base = 0x8e6a61, coping = 0xa98774
@@ -20,44 +23,60 @@ function masonry(f, l, y, r, h, color = brick) {
 }
 
 function sash(f, x, y, h, w, front = false) {
-  const { box, face } = f, l = x - w / 2, r = x + w / 2
+  const { box } = f, l = x - w / 2, r = x + w / 2
   const z = front ? -0.16 : -0.224, bars = front ? 5 : 2
-  const points = [[l, y], [r, y], [r, h], [l, h]]
-  for (let i = 0; i < 4; i++) {
-    const p = points[i], q = points[(i + 1) % 4]
-    face([[...p, z], [...q, z], [...q, 0.029], [...p, 0.029]], front ? stone : brick, 0, 0.68)
-  }
-  panel(f, l, y, r, h, z, front ? 0xa7b4ba : 0x5a5c53, front ? 9.25 : 9.375)
+  rectReveal(f, l, y, r, h, { from: z, to: 0.029, color: front ? stone : brick, light: 0.68 })
+  panel(f, l, y, r, h, z, front ? 0x82959a : 0x5a5c53, front ? 9.25 : 9.375)
   for (let i = 1; i < bars; i++) {
-    const u = l + i * w / bars, width = front ? 0.014 : 0.033
-    panel(f, u - width, y, u + width, h, z + 0.018, wood)
+    const u = l + i * w / bars, width = front ? 0.022 : 0.033
+    if (front) box(u - width, y, z, u + width, h, z + 0.041, wood)
+    else panel(f, u - width, y, u + width, h, z + 0.018, wood)
   }
-  const rows = front ? 9 : 2
+  // The west lights read 3 + 4 + 3 rows, not three equal sashes.
+  const rows = front ? 10 : 2
   for (let i = 1; i < rows; i++) {
     const t = y + i * (h - y) / rows
-    if (front && i % 3) panel(f, l, t - 0.014, r, t + 0.014, z + 0.022, wood)
+    if (front && i !== 3 && i !== 7) box(l, t - 0.021, z, r, t + 0.021, z + 0.044, wood)
     else box(l, t - 0.037, z, r, t + 0.037, z + 0.086, wood)
   }
   const margin = front ? 0.35 : 0.083
   box(l - margin, y - 0.134, -0.017, r + margin, y, 0.164, stone)
-  box(l - margin, h, -0.024, r + margin, h + 0.141, 0.114, shadow)
-  if (!front) return
+  if (!front) {
+    box(l - margin, h, -0.024, r + margin, h + 0.141, 0.114, shadow)
+    return
+  }
+  trimBands(f, l, r, [
+    [h, h + 0.117, 0.13, -0.024, 0.121, stone],
+    [h + 0.117, h + 0.19, 0.234, -0.012, 0.151, coping],
+    [h + 0.19, h + 0.515, 0.51, -0.012, 0.136, stone],
+    [h + 0.515, h + 0.592, 0.589, -0.012, 0.239, shadow],
+    [h + 0.592, h + 0.68, 0.644, -0.012, 0.31, coping],
+  ])
   for (const s of [-1, 1]) {
-    const t = x + s * (w / 2 + 0.112), u = x + s * (w / 2 + 0.319)
-    box(t - 0.111, y, -0.012, t + 0.111, h + 0.156, 0.121, stone)
+    const t = x + s * (w / 2 + 0.112), u = x + s * (w / 2 + 0.35)
+    box(t - 0.112, y, -0.012, t + 0.112, h + 0.117, 0.121, stone)
     box(t - 0.064, y, 0.115, t + 0.064, h + 0.147, 0.142, coping)
     box(u - 0.058, y - 0.271, 0, u + 0.058, y - 0.125, 0.137, shadow)
-    for (let i = 0; i < 4; i++) {
-      const a = h - 0.328 + i * 0.133
-      box(u - 0.089, a, 0, u + 0.089, a + 0.132, 0.156 + i * 0.048, i % 2 ? stone : shadow)
-    }
-    const ridge = [x, h + 0.662, 0.286], edge = [x + s * 1.107, h + 0.389, 0.286]
-    face([edge, ridge, [x, h + 0.389, 0.286]], stone)
-    face([edge, ridge, [x, h + 0.73, 0.286], [edge[0], h + 0.457, 0.286]], coping)
-    face([ridge, edge, [edge[0], edge[1], -0.01], [x, ridge[1], -0.01]], shadow)
+    trimBands(f, u, u, [
+      [h - 0.18, h - 0.061, 0.085, -0.012, 0.176, stone],
+      [h - 0.061, h + 0.04, 0.106, -0.012, 0.209, shadow],
+      [h + 0.04, h + 0.292, 0.122, 0.024, 0.255, stone],
+      [h + 0.292, h + 0.36, 0.134, 0.024, 0.232, coping],
+    ])
   }
-  box(x - 0.95, h + 0.106, 0, x + 0.95, h + 0.314, 0.184, stone)
-  box(x - 1.107, h + 0.314, -0.016, x + 1.107, h + 0.389, 0.295, shadow)
+  pediment(f, x, h + 0.68, 1.214, 0.324, 0.31)
+}
+
+function pediment(f, x, y, span, rise, z, back = 0) {
+  // Leave a dark field behind the projecting rakes and close the soffits.
+  f.face([[x - span, y, z - 0.18], [x + span, y, z - 0.18], [x, y + rise, z - 0.18]], shadow)
+  for (const end of [x - span, x + span]) {
+    rakeBands(f, [end, y], [x, y + rise], [
+      [-0.106, -0.045, z - 0.052, stone], [-0.045, 0, z, coping],
+    ], { back })
+    f.face([[end, y - 0.106, z - 0.052], [x, y + rise - 0.106, z - 0.052],
+      [x, y + rise - 0.106, z - 0.18], [end, y - 0.106, z - 0.18]], shadow)
+  }
 }
 
 function facade(f) {
@@ -104,7 +123,7 @@ function south(f) {
 
 function column(f, x) {
   const { box, face } = f
-  const profile = [[2.4, 0.39], [2.55, 0.373], [8.989, 0.31], [9.079, 0.348],
+  const profile = [[2.04, 0.39], [2.55, 0.373], [8.989, 0.31], [9.079, 0.348],
     [9.147, 0.372], [9.21, 0.392], [9.309, 0.443]]
   for (let j = 1; j < profile.length; j++) {
     const [a, r] = profile[j - 1], [b, R] = profile[j]
@@ -117,36 +136,58 @@ function column(f, x) {
     for (let i = 0; i < n; i++) {
       face([point(i, a, r), point(i + 1, a, r), point(i + 1, b, R), point(i, b, R)],
         j === 2 ? 0x69524b : stone, 0, i % 2 ? 0.83 : 1.02)
+      if (j === 2 && i % 2 === 0) {
+        // Each recess ends against one unfluted facet.
+        face([point(i, a, r), point(i + 1, a, r), point(i + 2, a, r)], stone)
+        face([point(i, b, R), point(i + 1, b, R), point(i + 2, b, R)], shadow)
+      }
     }
   }
-  box(x - 0.5, 9.309, -0.767, x + 0.5, 9.515, 0.233, stone)
+  box(x - 0.5, 9.309, -0.767, x + 0.5, 9.55, 0.233, stone)
+}
+
+const shade = 0x764539
+function portal(f, from, to, wall, x, w, h, panels) {
+  const l = x - w / 2, r = x + w / 2, z = wall - 0.116
+  const main = panels === 4, jamb = main ? 0.283 : 0.102
+  panel(f, from, 2.397, l, 9.55, wall, shade)
+  panel(f, l, h, r, 9.55, wall, shade)
+  panel(f, r, 2.397, to, 9.55, wall, shade)
+  rectReveal(f, l, 2.4, r, h, { from: z, to: wall, color: shadow })
+  panel(f, l, 2.4, r, h, z, shadow)
+  for (const a of [l - jamb, r]) {
+    f.box(a, 2.4, wall - 0.018, a + jamb, h, wall + 0.131, stone)
+  }
+  for (let i = 0; i <= panels; i++) {
+    const a = l + i * (w - 0.085) / panels
+    f.box(a, 2.4, z, a + 0.085, h, z + 0.076, wood)
+  }
+  for (let j = 0; j <= 3; j++) {
+    const y = 2.4 + j * (h - 2.54) / 3
+    f.box(l, y, z, r, y + 0.14, z + 0.084, wood)
+  }
+  // Broad head and projecting shelf above a deeper panel field.
+  const top = h + (main ? 0.65 : 0.213)
+  trimBands(f, l, r, [
+    [h, top - 0.064, jamb, wall - 0.015, wall + 0.135, stone],
+    [top - 0.064, top, jamb + 0.094, wall - 0.015, wall + 0.212, shadow],
+    [top, top + 0.096, jamb + 0.139, wall - 0.015, wall + 0.356, stone],
+  ])
+  if (main) pediment(f, x, top + 0.096, w / 2 + jamb + 0.139, 0.504, wall + 0.356, wall)
 }
 
 function porch(f) {
   const { box, face } = f
-  for (const x of [4.67, 11.47]) {
-    face([[x, 2.397, 0], [x, 2.397, -2.91], [x, 9.55, -2.91], [x, 9.55, 0]], brick, 0, 0.66)
+  // At the short door the head descends to image right, unlike the main
+  // lintel. Turn its frame onto the north cheek (along the depth axis).
+  const cheek = {
+    box: (l, y, z, r, h, d, color) => box(4.67 + z, y, -r, 4.67 + d, h, -l, color),
+    face: (points, ...args) => face(points.map(([d, y, z]) => [4.67 + z, y, -d]), ...args),
   }
-  panel(f, 4.67, 2.397, 11.47, 9.55, -2.914, 0x764539)
+  portal(cheek, 0, 2.914, 0, 1.46, 1.3, 5.31, 2)
+  face([[11.47, 2.397, 0], [11.47, 2.397, -2.914], [11.47, 9.55, -2.914], [11.47, 9.55, 0]], shade)
   face([[4.67, 9.55, 0], [11.47, 9.55, 0], [11.47, 9.55, -2.914], [4.67, 9.55, -2.914]], shadow)
-  for (const [x, w, h] of [[5.64, 1.042, 5.33], [8.5, 2.373, 7.287]]) {
-    const l = x - w / 2, r = l + w
-    panel(f, l, 2.4, r, h, -2.87, wood)
-    for (const a of [l - 0.123, r]) box(a, 2.4, -2.92, a + 0.123, h, -2.702, stone)
-    box(l - 0.196, h, -2.92, r + 0.196, h + 0.183, -2.56, shadow)
-    const n = w < 2 ? 2 : 4
-    for (let i = 0; i < n; i++) {
-      const a = l + i * w / n
-      box(a, 2.41, -2.88, a + 0.071, h, -2.808, stone)
-      for (let j = 0; j < 3; j++) {
-        const y = 2.4 + (h - 2.4) * j / 3
-        panel(f, a + 0.146, y + 0.109, a + w / n - 0.081, y + (h - 2.4) / 3 - 0.095, -2.844, shadow)
-        box(a, y, -2.872, a + w / n, y + 0.073, -2.803, stone)
-      }
-    }
-    if (n === 4) face([[l - 0.127, h + 0.183, -2.706], [r + 0.127, h + 0.183, -2.706],
-      [x, h + 0.519, -2.706]], stone)
-  }
+  portal(f, 4.67, 11.47, -2.914, 8.24, 2.18, 6.94, 4)
   // The steps climb into the recess; landing is behind the front seam.
   box(4.645, -0.38, -2.95, 11.487, 2.4, -0.649, stone)
   for (const x of [6.73, 9.41]) column(f, x)

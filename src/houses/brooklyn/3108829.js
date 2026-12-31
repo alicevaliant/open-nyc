@@ -1,10 +1,11 @@
-import { rowFrame } from '../../row-frame.js'
+import { brickFace, rowFrame } from '../../row-frame.js'
+import { rectReveal } from '../../kit/sash.js'
 import { panel } from '../../kit/panel.js'
 
 // 203 East 37th Street. Keep the stair recess open all the way up:
 // the amber light and paired doors sit on a second plane behind the wings.
 const front = -0.15, recess = -2.62
-const buff = 0xd6bd95, ochre = 0xb59470, deep = 0x79553e, side = 0xa35c48
+const buff = 0xcebfaa, ochre = 0xb39a7e, deep = 0x79553e, side = 0xa35c48
 const ash = 0xb5a896, stone = 0xe2d9c8, pale = 0xf1eadc, slate = 0x756f68
 const bronze = 0x453229, walnut = 0x8d4c30, shadow = 0x5e3023, iron = 0x302d31
 const amber = 0xc08b42, glass = 0x383642
@@ -32,15 +33,10 @@ function shell(f) {
     box(Math.min(x, x + offset) + 0.003, y, -5.75, Math.max(x, x + offset) - 0.003, 12.02, front - 0.235, side)
     face([[wall, -1.32, front], [wall, -1.32, recess], [wall, 12, recess], [wall, 12, front]], buff, 0, 0.77)
     box(wall - 0.072, 6.32, recess, wall + 0.072, 6.43, front, stone)
-    panel(f, l, -1.32, r, y, front, buff)
-    box(l, 0.76, front, r, 0.9, front + 0.06, stone)
+    wing(f, l, r, y, x ? 7.7 : 1.355, x !== 0)
     box(l, 6.32, front, r, 6.43, front + 0.07, stone)
     box(l, 6.425, front, r, 6.46, front + 0.09, pale)
     box(l, 11.07, front, r, 11.115, front + 0.055, ochre)
-    for (let j = 0; j < 134; j++) {
-      const h = 0.11 + j * 0.086
-      panel(f, l, h, r, h + 0.009, front + 0.011, 0xc3aa86)
-    }
   }
   box(2.71, -1.32, -5.95, 6.34, 12.46, recess, buff)
   box(2.7, 11.87, recess, 6.35, 11.925, recess + 0.07, ochre)
@@ -60,7 +56,7 @@ function crown(f, l, r, z, base, rise, bottom, roundel) {
   for (let i = 0; i < 20; i++) {
     const a = pt(i, 0, 0), b = pt(i + 1, 0, 0)
     for (const depth of [0, 0.23]) {
-      face([pt(i, 0, depth), pt(i + 1, 0, depth), [b[0], bottom, z - depth], [a[0], bottom, z - depth]], buff)
+      face([pt(i, 0, depth), pt(i + 1, 0, depth), [b[0], bottom, z - depth], [a[0], bottom, z - depth]], buff, brickFace)
     }
     face([a, b, pt(i + 1, 0, 0.23), pt(i, 0, 0.23)], ash)
     for (const [lo, hi, tint, d] of [[0, 0.057, slate, -0.053], [0.057, 0.137, ash, -0.03], [0.255, 0.286, ochre, -0.018]]) {
@@ -76,12 +72,16 @@ function crown(f, l, r, z, base, rise, bottom, roundel) {
 
 // Each arch has a glazed or masonry tympanum and successive projected
 // rings. Expose the inner return as well as the thin voussoir joints.
-function arch(f, x, spring, z, r, fill, rings, n = 16) {
+function arch(f, x, spring, z, r, fill, rings, n = 16, back = 0.024) {
   const { face } = f
   const pt = (i, a, t) => [x + a * Math.cos(i * Math.PI / n), spring + a * Math.sin(i * Math.PI / n), z + t]
   for (let i = 0; i < n; i++) {
-    face([[x, spring, z + 0.024], pt(i, r, 0.024), pt(i + 1, r, 0.024)], fill)
-    let a = r, t = 0.024
+    face([[x, spring, z + back], pt(i, r, back), pt(i + 1, r, back)], fill)
+    if (back < 0) {
+      const p = pt(i, r, 0), q = pt(i + 1, r, 0), h = spring + r + 0.06
+      face([p, q, [q[0], h, z], [p[0], h, z]], buff, brickFace)
+    }
+    let a = r, t = back
     for (const [width, offset, tint, joint] of rings) {
       const b = a + width
       face([pt(i, a, t), pt(i + 1, a, t), pt(i + 1, a, offset), pt(i, a, offset)], tint, 0, 0.7)
@@ -103,10 +103,26 @@ function fan({ face }, x, y, z, r, color) {
 
 function entry(f, x, y, z) {
   const { box } = f
-  panel(f, x - 0.614, y, x + 0.614, y + 2.14, z + 0.027, bronze)
+  if (z === front) {
+    // The unobstructed right portal has one broad leaf with three panels
+    // across, unlike the paired leaves at the top of the stair.
+    const back = z - 0.18
+    rectReveal(f, x - 0.61, y, x + 0.61, y + 2.14, { from: z, to: back, color: ash, light: [1, 0.72, 0.54, 0.8] })
+    panel(f, x - 0.61, y, x + 0.61, y + 2.14, back, bronze)
+    box(x - 0.556, y + 0.024, back, x + 0.556, y + 2.098, back + 0.027, 0x77432d)
+    for (const c of [x - 0.32, x, x + 0.32]) {
+      for (const [a, b] of [[0.21, 0.96], [1.1, 1.955]]) {
+        panel(f, c - 0.126, y + a, c + 0.126, y + b, back + 0.036, shadow)
+        box(c - 0.097, y + a + 0.04, back + 0.036, c + 0.097, y + b - 0.04, back + 0.065, walnut)
+      }
+    }
+  } else {
+    panel(f, x - 0.614, y, x + 0.614, y + 2.14, z + 0.027, bronze)
+  }
   for (const s of [-1, 1]) {
     const m = x + s * 0.273, j = x + s * 0.699
     box(j - 0.09, y, z, j + 0.09, y + 2.17, z + 0.13, stone)
+    if (z === front) continue
     box(m - 0.267, y + 0.025, z + 0.032, m + 0.267, y + 2.087, z + 0.066, walnut)
     for (const [a, b] of [[0.14, 0.96], [1.095, 1.97]]) {
       panel(f, m - 0.212, y + a, m + 0.212, y + b, z + 0.074, shadow)
@@ -128,23 +144,55 @@ function entry(f, x, y, z) {
   }
 }
 
-function wing(f, x, right) {
-  const { box } = f
+function wing(f, l, edge, top, x, right) {
+  const { box, face } = f
+  const masonry = (a, y, b, h) => panel(f, a, y, b, h, front, buff, brickFace)
+  masonry(l, -1.32, edge, 0.08)
+  masonry(l, 0.08, x - 0.61, 2.22)
+  masonry(x + 0.61, 0.08, edge, 2.22)
+  box(l, 0.76, front, x - 0.79, 0.9, front + 0.06, stone)
+  box(x + 0.79, 0.76, front, edge, 0.9, front + 0.06, stone)
   entry(f, x, 0.08, front)
-  for (const [center, r, y, spring] of [[x - 0.615, 0.166, right ? 2.88 : 2.94, 4.43], [x + 0.615, 0.166, right ? 2.88 : 2.94, 4.43], [x, 0.463, 6.46, right ? 9.99 : 9.89]]) {
+
+  // Leave actual openings between piers. The spandrels follow the arch
+  // segments down to the spring, not a sheet of brick behind the glass.
+  let base = 2.22
+  function tier(centers, r, y, spring) {
+    const h = spring + r + 0.06
+    masonry(l, base, edge, y)
+    let a = l
+    for (const center of centers) {
+      masonry(a, y, center - r, h)
+      light(center, r, y, spring)
+      a = center + r
+    }
+    masonry(a, y, edge, h)
+    base = h
+  }
+  tier([x - 0.615, x + 0.615], 0.18, right ? 2.88 : 2.94, 4.51)
+  tier([x], 0.463, 6.46, right ? 9.99 : 9.89)
+  masonry(l, base, edge, top)
+
+  function light(center, r, y, spring) {
     const high = y > 5
-    const stop = right && high ? 7.38 : y
-    panel(f, center - r, y, center + r, spring, front + 0.027, glass, 9.375)
+    const stop = right && high ? 7.38 : y, back = front - 0.15
+    const l = center - r, u = center + r
+    face([[l, y, front], [u, y, front], [u, y, back], [l, y, back]], ash)
+    for (const a of [l, u]) {
+      face([[a, y, back], [a, spring, back], [a, spring, front + 0.07], [a, y, front + 0.07]], high ? deep : ochre, 0, a === l ? 0.8 : 0.62)
+    }
+    panel(f, l, stop, u, spring, back, 0x26252c, 9.375)
     if (stop > y) {
-      panel(f, center - r, y, center + r, stop, front + 0.046, 0xb18968)
+      panel(f, l, y, u, stop, back, 0xac876e)
       for (let j = 1; j < 7; j++) {
-        const u = center - r + j * r / 3.5
-        panel(f, u, y, u + 0.017, stop, front + 0.056, ochre)
+        const seam = l + j * r / 3.5
+        panel(f, seam, y, seam + 0.017, stop, back + 0.012, ochre)
       }
     }
-    const spread = high ? 0.245 : 0.306
-    arch(f, center, spring, front, r, high ? 0x82686b : glass,
-      [[0.061, 0.07, deep], [0.081, 0.1, ochre], [spread, 0.119, buff, true], [0.061, 0.155, stone]])
+    // The two low arch feet nearly meet above the intervening pier.
+    const spread = high ? 0.245 : 0.2
+    arch(f, center, spring, front, r, high ? 0x263341 : glass,
+      [[0.061, 0.07, deep], [0.081, 0.1, ochre], [spread, 0.119, buff, true], [0.061, 0.155, stone]], 16, back - front)
     for (const s of [-1, 1]) {
       const a = center + s * (r + 0.073), b = center + s * (r + 0.175 + spread)
       box(a - 0.071, y, front, a + 0.071, spring, front + 0.086, high ? ochre : buff)
@@ -152,8 +200,11 @@ function wing(f, x, right) {
     }
     box(center - r - 0.237, y - 0.092, front, center + r + 0.237, y, front + 0.176, stone)
     if (high) {
-      fan(f, center, spring, front + 0.061, r, ash)
-      for (const y0 of [7.39, 8.22, 8.85, spring - 0.05]) box(center - r, y0, front, center + r, y0 + 0.049, front + 0.055, bronze)
+      // A pale semicircle sits inside the dark border of the fanlight.
+      const pt = i => [center + 0.302 * Math.cos(i * Math.PI / 12), spring + 0.302 * Math.sin(i * Math.PI / 12), back + 0.015]
+      for (let i = 0; i < 12; i++) face([[center, spring, back + 0.015], pt(i), pt(i + 1)], right ? ash : 0x82686b)
+      fan(f, center, spring, back + 0.033, 0.302, right ? slate : ash)
+      for (const h of [7.39, 7.96, 8.8, 9.26, spring - 0.05]) box(l, h, back, u, h + 0.049, back + 0.047, bronze)
     }
   }
 }
@@ -218,8 +269,6 @@ export function draw(batch, { ring }) {
   crown(f, 0, 2.71, front, 12, 0.59, 11.66, 11.55)
   crown(f, 6.34, f.length, front, 12.06, 0.62, 11.745, 11.68)
   crown(f, 2.71, 6.34, recess, 12.63, 0.98, 12.46, 12.53)
-  wing(f, 1.355, false)
-  wing(f, 7.7, true)
   hall(f)
   stair(f)
 }

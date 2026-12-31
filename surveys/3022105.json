@@ -45,7 +45,7 @@
         500,
         625
       ],
-      "observed": "Pale blue with a ribbed red foot, tall glazed canted bays with ribbed metal hips, a columned porch and divided door. Three paired windows in stepped vermilion surrounds; pale dentils and brackets below a steep patterned mansard with two flower rosettes. Narrow side dormers below raised crests flank a wider arched group. Iron fence and bushes mask the foot of the house.",
+      "observed": "Pale blue with a ribbed red foot, tall glazed canted bays with ribbed metal hips, a columned porch and divided door. Three paired windows in stepped vermilion surrounds; pale dentils and brackets below a steep patterned mansard with two flower rosettes. Narrow side dormers below raised crests flank a wider arched group. Iron fence and bushes mask the foot of the house. The paired sashes show fine cross rails above and below the meeting rail. Behind the curved porch brackets a dark round head spans the door. The three-part dormer has plain narrow side lights; the outer dormers have stepped hoods. Both rosettes read yellow around red (centres near 164,179 and 307,148 px); raised corners show dark dentil bands and taller terminal points.",
       "plane": "Wall-plane projective fit: [x, height, u, v] anchors below. Heights of the lower cornice course and sill datum estimated; lower corners extrapolated. Opening marks in pixels TL TR BL BR for each window.",
       "anchors": [
         [
@@ -135,6 +135,6 @@
   },
   "caveats": [
     "One dated view. Wing, sides and central raised roof are plain laser-constrained masses, not observed elevations. The high roof is behind the mansard and its exact shape is uncertain.",
-    "Relief, threshold height, cresting, bay depths, planting and fence spacing are approximate. No tenant signs or treatment behind the bushes inferred."
+    "Relief, threshold height, cresting, bay depths, planting and fence spacing are approximate. The arch sections, fanlight depth and subdivision of the slate flowers are inferred. Pickets and pointed ends simplify the open cresting; individual scrolls are unresolved. No tenant signs or treatment behind the bushes inferred."
   ]
 }

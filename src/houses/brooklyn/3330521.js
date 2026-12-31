@@ -1,8 +1,11 @@
+import { archHead } from '../../kit/arches.js'
+import { traceryBar } from '../../kit/rake.js'
+import { trimBands } from '../../kit/trim.js'
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
 
 const stone = 0xd3cfc6, upper = 0xacaeaa, pale = 0xe4dfd4, shade = 0x827d77
-const shadow = 0x4e4b48, dark = 0x343337, glass = 0x455966, wood = 0xa66e49
+const shadow = 0x4e4b48, dark = 0x343337, glass = 0x374d5b, sky = 0x8498a6, wood = 0xa66e49
 
 function shell({ face, length: w }, ring, { plane, cap }) {
   const [a, b] = ring
@@ -27,6 +30,50 @@ function shell({ face, length: w }, ring, { plane, cap }) {
 function round({ face }, x, y, z, r, color, n = 12) {
   const p = i => [x + r * Math.cos(i * 2 * Math.PI / n), y + r * Math.sin(i * 2 * Math.PI / n), z]
   for (let i = 0; i < n; i++) face([[x, y, z], p(i), p(i + 1)], color)
+}
+
+// A short apron and paired end brackets drop from each outer upper sill.
+function apron(f, x) {
+  trimBands(f, x, x, [
+    [6.35, 6.64, 0.52, 0, 0.182, shade],
+    [6.4, 6.58, 0.45, 0.166, 0.214, stone],
+    [6.6, 6.68, 0.93, 0.14, 0.273, shadow],
+  ])
+  for (const u of [x - 0.72, x + 0.72]) {
+    trimBands(f, u, u, [
+      [6.35, 6.43, 0.165, 0, 0.195, shade],
+      [6.43, 6.55, 0.155, 0, 0.237, stone],
+      [6.55, 6.64, 0.182, 0, 0.295, upper],
+    ])
+  }
+}
+
+// A pair of timber fields beneath the door arch, not a glazed transom.
+function doorHead(f, x, spring, z) {
+  archHead(f, { x, spring, radius: 0.445, segments: 12 }, ({ fan, band }) => {
+    fan(z + 0.043, 0xb57b54)
+    band(0, z + 0.043, 0.052, z + 0.019, 0x78432a)
+    band(0.052, z + 0.019, 0.092, z + 0.067, 0x603922)
+    band(0.092, z + 0.067, 0.14, z + 0.014, wood)
+  })
+  f.box(x - 0.054, spring, z, x + 0.054, spring + 0.54, z + 0.088, wood)
+  f.box(x - 0.54, spring - 0.056, z, x + 0.54, spring + 0.033, z + 0.076, 0x70402b)
+}
+
+function keyBlock(f, x, top, high) {
+  const { face, box } = f
+  const bottom = top - 0.05, cap = top + 0.34
+  for (const s of [-1, 1]) {
+    const a = x + s * 0.096, b = x + s * 0.16
+    face([[a, bottom, 0.205], [b, cap, 0.205], [b, cap, 0], [a, bottom, 0]], shade)
+    if (!high) {
+      traceryBar(f, [x + s * 0.47, top + 0.12], [x + s * 0.7, top + 0.38], 0.032, 0.023, shade)
+    }
+  }
+  face([[x - 0.096, bottom, 0.205], [x + 0.096, bottom, 0.205],
+    [x + 0.16, cap, 0.205], [x - 0.16, cap, 0.205]], stone)
+  box(x - 0.102, bottom, 0, x + 0.102, bottom + 0.071, 0.225, pale)
+  box(x - 0.173, top + 0.3, 0, x + 0.173, top + 0.38, 0.235, pale)
 }
 
 // Fill the wall around a real recess. Only the outer sashes and door have round heads.
@@ -54,19 +101,30 @@ function opening(f, x, left, right, high, center) {
     box(u - 0.047, base, z, u + 0.047, spring, -0.082, dark)
     for (let y = base + 0.21; !high && y < spring; y += 0.29) round(f, s + 0.09, y, 0.098, 0.024, shade, 7)
   }
-  band(l, base, b, spring, z, door ? wood : glass, door ? 0 : 9.375)
+  // In both tiers the light reflection occupies the entire sash above the rail.
+  const mid = high ? 7.75 : 3.71
+  if (door) band(l, base, b, spring, z, wood)
+  else {
+    band(l, base, b, mid, z, glass, 9.375)
+    band(l, mid, b, spring, z, sky, 9.375)
+  }
   if (arch) {
     const point = (i, off, d) => [x + (r + off) * Math.cos(i * Math.PI / 16),
       spring + (r + off) * Math.sin(i * Math.PI / 16), d]
     for (let i = 0; i < 16; i++) {
       const a = point(i, 0, 0), b = point(i + 1, 0, 0)
-      face([a, b, [b[0], top, 0], [a[0], top, 0]], wall)
+      // Each span touching the crown closes with a single triangle.
+      const left = [a[0], top, 0], right = [b[0], top, 0]
+      face(i === 7 ? [a, b, left] : i === 8 ? [a, b, right] : [a, b, right, left], wall)
       face([a, b, point(i + 1, 0, z), point(i, 0, z)], shadow)
-      face([[x, spring, z], point(i, 0, z), point(i + 1, 0, z)], door ? wood : 0x667c8b, door ? 0 : 9.375)
+      face([[x, spring, z], point(i, 0, z), point(i + 1, 0, z)], door ? wood : sky, door ? 0 : 9.375)
       for (const [ri, ro, d, color] of [[-0.06, 0, -0.07, dark], [0, 0.18, 0.086, pale],
         [0.18, 0.218, 0.093, shade], [0.218, 0.265, 0.11, stone]])
         face([point(i, ri, d), point(i + 1, ri, d), point(i + 1, ro, d), point(i, ro, d)], color)
-      if (i % 2) {
+      // Return both edges to the reveal and wall rather than floating the ring.
+      face([point(i, 0, 0.086), point(i + 1, 0, 0.086), point(i + 1, 0, 0), point(i, 0, 0)], shade)
+      face([point(i, 0.265, 0.11), point(i + 1, 0.265, 0.11), point(i + 1, 0.265, 0), point(i, 0.265, 0)], upper)
+      if (!high && i % 2) {
         const [px, py] = point(i, 0.09, 0)
         round(f, px, py, 0.101, 0.023, shade, 7)
       }
@@ -75,12 +133,9 @@ function opening(f, x, left, right, high, center) {
     face([[l, top, z], [b, top, z], [b, top, 0], [l, top, 0]], shadow)
     box(l, top, -0.07, b, top + 0.16, 0.135, pale)
   }
-  face([[x - 0.096, top - 0.05, 0.176], [x + 0.096, top - 0.05, 0.176],
-    [x + 0.16, top + 0.36, 0.176], [x - 0.16, top + 0.36, 0.176]], pale)
-  box(x - 0.16, top + 0.31, -0.03, x + 0.16, top + 0.38, 0.19, stone)
+  keyBlock(f, x, top, high)
   if (door) {
-    box(l, spring - 0.052, z, b, spring + 0.032, z + 0.086, 0x74432b)
-    box(x - 0.039, spring, z, x + 0.039, top - 0.063, z + 0.076, 0x7b472e)
+    doorHead(f, x, spring, z)
     for (const u of [x - 0.29, x + 0.29]) {
       for (const [y, h] of [[2.19, 2.81], [3.01, 4.12]]) {
         box(u - 0.224, y, z, u + 0.224, h, z + 0.035, 0x714229)
@@ -89,16 +144,21 @@ function opening(f, x, left, right, high, center) {
     }
     box(x + 0.53, 2.62, z, x + 0.59, 3.07, z + 0.18, dark)
   } else {
-    const mid = high ? 7.76 : 3.82
     box(l, mid, z, b, mid + 0.084, -0.063, dark)
     box(l - 0.23, base - 0.09, -0.23, b + 0.23, base, 0.22, stone)
     if (high) {
+      if (!center) apron(f, x)
       for (const u of [l - 0.25, b + 0.25]) {
         box(u - 0.12, 6.75, -0.035, u + 0.12, 9.51, 0.159, stone)
         for (const y of [6.78, 7.77, 8.86, 9.24]) box(u - 0.15, y, 0.093, u + 0.15, y + 0.085, 0.223, pale)
       }
-      box(x - 0.91, 9.31, 0, x + 0.91, 9.63, 0.21, stone)
-      box(x - 1.04, 9.63, 0, x + 1.04, 9.78, 0.34, shadow)
+      trimBands(f, x, x, [
+        [9.14, 9.23, 0.93, 0, 0.19, shade],
+        [9.23, 9.33, 0.89, 0, 0.248, pale],
+        [9.33, 9.57, 0.91, 0, 0.21, stone],
+        [9.57, 9.68, 0.98, 0, 0.255, shadow],
+        [9.68, 9.78, 1.04, 0, 0.34, center ? stone : shade],
+      ])
       for (const u of [x - 0.77, x, x + 0.77]) round(f, u, 9.46, 0.225, 0.071, pale)
     } else {
       box(x - 0.83, 1.91, 0, x + 0.83, 2.31, 0.073, upper)
@@ -156,7 +216,7 @@ function steps(f, c) {
   box(c - 1.19, 0.65, -0.33, c + 1.19, 1.91, 0.91, shadow)
   for (let i = 0; i < 7; i++) {
     const t = i / 6, y = 1.73 - 0.18 * i, z = 0.91 + 0.32 * i, w = 1.08 + 0.68 * t * t
-    box(c - w, 0.46, z - 0.01, c + w, y, z + 0.32, shade)
+    box(c - w, 0.46, z - 0.01, c + w, y - 0.064, z + 0.32, shadow)
     box(c - w, y - 0.064, z - 0.01, c + w, y, z + 0.351, stone)
   }
   for (const s of [-1, 1]) {
@@ -215,11 +275,19 @@ export function draw(batch, { ring, fit }) {
     box(x, y, -0.065, x + 0.4, y + 0.313, 0.11, y < 6 ? stone : upper)
     box(x + 0.035, y + 0.042, 0.106, x + 0.365, y + 0.269, 0.15, y < 6 ? pale : stone)
   }
-  box(c - 1.39, 5.46, -0.02, c + 1.39, 5.91, 0.86, stone)
-  box(c - 1.41, 5.88, 0, c + 1.41, 6.12, 0.88, shade)
+  // Stepped beam across the capitals; its dark soffit returns to the arch.
+  trimBands(f, c, c, [
+    [5.42, 5.49, 1.28, -0.02, 0.83, shadow],
+    [5.49, 5.56, 1.33, -0.02, 0.89, pale],
+    [5.56, 5.84, 1.29, -0.02, 0.85, stone],
+    [5.84, 5.91, 1.35, 0, 0.906, pale],
+    [5.91, 6.12, 1.41, 0, 0.88, shadow],
+    [6.12, 6.2, 1.53, 0, 0.957, stone],
+  ])
+  for (const x of [c - 1.08, c + 1.08]) round(f, x, 5.69, 0.87, 0.071, upper)
   for (let x = 0.04; x < w - 0.1; x += 0.245) {
     const center = Math.abs(c - x) < 1.415
-    box(x, 5.84, center ? 0.85 : 0.2, x + 0.095, 6.076, center ? 0.982 : 0.34, pale)
+    box(x, center ? 5.945 : 5.84, center ? 0.85 : 0.2, x + 0.095, 6.076, center ? 0.982 : 0.34, pale)
   }
   pediment(f, c, false)
   pediment(f, c, true)

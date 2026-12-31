@@ -45,4 +45,30 @@ test('Coignet: the Third Street portico projects over seven widening steps in fr
   const lights = new Set(glass.map(([x, y]) => `${Math.round(x / 2.55 - 0.67)},${y > 6}`))
   assert.equal(lights.size, 5)
   assert.ok(!lights.has('1,false'))
+
+  // Sample outwards from the wall plane instead of down from the roof.
+  const front = position.slice()
+  for (let i = 0; i < front.length; i += 3) {
+    front[i + 1] = position[i + 2]
+    front[i + 2] = position[i + 1]
+  }
+  const depth = indexSurface(front, index)
+  for (const x of [1.72, 6.78]) {
+    for (const h of [3.75, 7.79]) {
+      assert.ok(depth(x, h) > depth(x, h - 0.12) + 0.1)
+      assert.ok(depth(x, h) > depth(x, h + 0.12) + 0.1)
+    }
+    const apron = depth(x, 6.47)
+    assert.ok(apron > 0.2)
+    for (const support of [x - 0.72, x + 0.72]) {
+      const bracket = depth(support, 6.47)
+      assert.ok(bracket > apron && depth(support, 6.57) > bracket + 0.04)
+    }
+  }
+  for (const x of [4.07, 4.47]) {
+    const field = depth(x, 4.55)
+    assert.ok(field > -0.28 && field < -0.26)
+    assert.ok(depth(4.27, 4.55) > field + 0.03)
+    assert.ok(depth(x, 4.81) > depth(x, 4.78) + 0.02)
+  }
 })

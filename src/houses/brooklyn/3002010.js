@@ -1,6 +1,8 @@
 import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { trimBands } from '../../kit/trim.js'
+import { rakeBands } from '../../kit/rake.js'
 import { TILE } from '../../geo.js'
 
 const stone = 0xcac1ae, light = 0xe3dccb, shadow = 0x998f7d, dark = 0x574f46
@@ -65,31 +67,81 @@ function column(f, x) {
     [20.08, 20.24, 0.492, shadow], [20.24, 20.8, 0.552, stone], [20.78, 20.99, 0.66, light]]) {
     box(x - r, y, 0, x + r, Y, 0.27 + r, tint)
   }
+  capital(f, x, 0.855)
+}
+
+function capital(f, x, z) {
   for (const off of [-0.38, 0, 0.38]) {
     const a = x + off
-    face([[a, 20.23, 0.855], [a + 0.17, 20.58, 0.913], [a, 20.79, 0.88], [a - 0.17, 20.58, 0.913]], light)
+    f.face([[a, 20.23, z], [a + 0.17, 20.58, z + 0.058], [a, 20.79, z + 0.025],
+      [a - 0.17, 20.58, z + 0.058]], light)
+  }
+}
+
+// The flat shafts at the ends of the order stand proud of the coursed wall,
+// but well behind the round columns. A second shaft turns the corner.
+function pilaster(f, x, corner = false) {
+  for (const [y, h, half, out, color] of [
+    [13.39, 13.82, 0.54, 0.29, stone], [13.82, 14.16, 0.5, 0.37, light],
+    [14.16, 20.22, 0.415, 0.265, light], [20.22, 20.78, 0.51, 0.305, shadow],
+    [20.78, 20.99, 0.595, 0.417, light],
+  ]) {
+    const back = corner ? x - half - f.length : 0
+    f.box(x - half, y, back, corner ? f.length + out : x + half, h, out, color)
+  }
+  capital(f, x, 0.308)
+}
+
+function balustrade(f, x, pairs) {
+  const half = (pairs + 0.5) * 0.275
+  panel(f, x - half, 13.44, x + half, 14.03, 0.127, dark)
+  for (let j = -pairs; j <= pairs; j++) {
+    const a = x + j * 0.275
+    f.face([[a - 0.115, 13.42, 0.173], [a + 0.115, 13.42, 0.173],
+      [a + 0.049, 13.99, 0.173], [a - 0.049, 13.99, 0.173]], light)
   }
 }
 
 function upper(f, start, n, step) {
   for (let i = 0; i < n; i++) {
     const x = start + step * i
-    panel(f, x - 1.06, 14.09, x + 1.06, 20.1, 0.078, metal)
+    panel(f, x - 1.06, 14.09, x + 1.06, 19.48, 0.078, metal)
     for (const a of [x - 0.493, x + 0.493]) {
-      for (const [y, h] of [[14.18, 15.42], [15.51, 17.2], [17.72, 18.66], [18.75, 20.02]]) {
+      for (const [y, h] of [[14.18, 14.8], [14.91, 16.48], [17.07, 18.01], [18.12, 19.39]]) {
         panel(f, a - 0.456, y, a + 0.456, h, 0.106, pane, 9.375)
       }
     }
-    for (const a of [x - 1.17, x + 1.05]) f.box(a, 14.04, 0.04, a + 0.12, 20.18, 0.196, shadow)
-    for (const y of [14.02, 17.27, 20.1]) panel(f, x - 1.08, y, x + 1.08, y + 0.124, 0.151, dark)
-    panel(f, x - 1, 13.44, x + 1, 14.03, 0.127, shadow)
-    for (let j = -3; j <= 3; j++) {
-      const a = x + j * 0.275
-      f.face([[a - 0.115, 13.42, 0.173], [a + 0.115, 13.42, 0.173],
-        [a + 0.049, 13.99, 0.173], [a - 0.049, 13.99, 0.173]], light)
-    }
+    for (const a of [x - 1.17, x + 1.05]) f.box(a, 14.04, 0.04, a + 0.12, 19.48, 0.242, shadow)
+    for (const y of [14.02, 16.91]) panel(f, x - 1.08, y, x + 1.08, y + 0.124, 0.151, dark)
+    f.box(x - 1.17, 19.48, 0, x + 1.17, 20.08, 0.234, stone)
+    balustrade(f, x, 3)
     if (i) column(f, x - step / 2)
   }
+}
+
+// Clinton: the triangular hood belongs to the lower light, not the pair.
+function hoodedBay(f, x) {
+  balustrade(f, x, 2)
+  for (const [y, h, rail] of [[14.12, 16.43, 15.01], [18.0, 19.86, 18.91]]) {
+    panel(f, x - 0.635, y, x + 0.635, h, 0.086, pane, 9.375)
+    panel(f, x - 0.035, y, x + 0.035, h, 0.132, metal)
+    panel(f, x - 0.64, rail, x + 0.64, rail + 0.091, 0.133, metal)
+  }
+  for (const a of [x - 0.91, x + 0.635]) f.box(a, 14.12, 0, a + 0.275, 16.48, 0.269, light)
+  for (const a of [x - 0.77, x + 0.635]) f.box(a, 18, 0, a + 0.135, 19.86, 0.24, stone)
+  trimBands(f, x, x, [
+    [16.43, 16.62, 0.975, 0, 0.36, light], [16.62, 16.77, 1.08, 0, 0.28, stone],
+    [16.77, 16.91, 1.38, 0, 0.421, light], [17.86, 18, 0.79, 0, 0.244, stone],
+    [19.86, 20.06, 0.77, 0, 0.24, stone],
+  ])
+  const l = x - 1.43, r = x + 1.43
+  f.face([[l, 16.91, 0.238], [r, 16.91, 0.238], [x, 17.77, 0.238]], shadow)
+  for (const end of [l, r]) {
+    f.face([[end, 16.91, 0.238], [x, 17.77, 0.238], [x, 17.77, 0.44], [end, 16.91, 0.44]], dark)
+    rakeBands(f, [end, 16.91], [x, 17.77], [[0, 0.185, 0.44, light]], { back: 0 })
+  }
+  f.face([[x - 0.18, 16.39, 0.37], [x + 0.18, 16.39, 0.37],
+    [x + 0.35, 17.43, 0.52], [x - 0.35, 17.43, 0.52]], stone)
 }
 
 function street(f, l, r, front) {
@@ -121,20 +173,21 @@ function street(f, l, r, front) {
   for (const x of front ? [12.45, 21.72] : [5.03, 53.08]) {
     grille(f, x, 2.19, 5.52)
     grille(f, x, 9.02, 10.51)
-    if (!front) {
-      for (const [y, h] of [[14.15, 16.67], [18.25, 20.37]]) {
-        panel(f, x - 0.635, y, x + 0.635, h, 0.086, pane, 9.375)
-        panel(f, x - 0.035, y, x + 0.035, h, 0.132, metal)
-        panel(f, x - 0.64, y + 1.17, x + 0.64, y + 1.25, 0.133, metal)
-      }
-      box(x - 0.8, 16.77, 0.013, x + 0.8, 17.23, 0.296, light)
-      f.face([[x - 1.13, 17.24, 0.33], [x + 1.13, 17.24, 0.33], [x, 18.03, 0.47]], shadow)
-    }
   }
   if (front) {
+    for (const x of [10.52, 12.54, 22.41]) pilaster(f, x)
+    pilaster(f, 24.49, true)
     upper(f, 14.32, 3, 3.23)
     arch(f, 17.26, 2.2, 7.15, 0, true)
   } else {
+    capital(f, 0.42, 0.308)
+    pilaster(f, r - 0.42)
+    for (const x of [1.64, 7.26]) {
+      pilaster(f, x)
+      pilaster(f, r - x)
+    }
+    hoodedBay(f, 4.55)
+    hoodedBay(f, r - 4.55)
     upper(f, 8.99, 13, 3.345)
     for (const [a, b] of cuts) arch(f, (a + b) / 2, 1.65, 7.86, 2.88)
   }

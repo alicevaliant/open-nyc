@@ -1,5 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { meshProbe, outwardPoints } from '../../../support/house-mesh.js'
 import { TILE } from '../../../src/geo.js'
 import { indexSurface } from '../../../src/surfaces.js'
 import { drawStudy } from '../../../src/study.js'
@@ -38,4 +39,28 @@ test('Magen David: shouldered gable, separate hall cone, low hip and paired four
   for (const x of [2.27, 10.86]) {
     assert.equal(arcades.filter(([u]) => Math.abs(x-u) < 1.3).length, 8)
   }
+})
+
+test('Magen David: recessed lower arches and four transom lights behind the stone portal', () => {
+  const batch = new Batch()
+  drawStudy(batch, spec)
+  const { position, index, detail } = batch.pack()
+  const probe = meshProbe(outwardPoints(position, spec.ring), index, detail)
+  const hit = (x, y) => probe([x, y, 1], [0, 0, -1])
+  for (const x of [2.27, 10.86]) {
+    const arch = hit(x, 3.67)
+    assert.ok(arch.kind > 9.125 && arch.z < -0.15)
+    assert.ok(hit(x, 3.88).z > 0)
+    assert.ok(hit(x, 1.92).z > 0.1)
+  }
+  for (const x of [6.133, 6.987]) {
+    assert.ok(hit(x, 1.68).z < -0.14, 'door leaf')
+    assert.ok(hit(x, 4.12).kind < 9, 'divider')
+    for (const u of [x - 0.17, x + 0.17]) {
+      const pane = hit(u + 0.07, 4.12)
+      assert.ok(pane.kind > 9.125 && pane.z < -0.12)
+    }
+  }
+  assert.ok(hit(5.47, 2).z > 0.3 && hit(7.65, 2).z > 0.3)
+  assert.ok(hit(6.56, 5.61).z > hit(6.56, 5.32).z + 0.1)
 })

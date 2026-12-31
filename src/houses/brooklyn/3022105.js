@@ -1,4 +1,5 @@
 import { rowFrame } from '../../row-frame.js'
+import { archHead } from '../../kit/arches.js'
 import { panel } from '../../kit/panel.js'
 import { rectReveal } from '../../kit/sash.js'
 import { trimBands } from '../../kit/trim.js'
@@ -11,25 +12,25 @@ const bays = [2.04, 4.97, 8.55]
 
 // Leave real holes in each wall strip. The side lights of the lower bays
 // use this same detail in their own oblique frames.
-function opening(f, x, span, y, h, z, pairs, bars, color = pale) {
+function opening(f, x, span, y, h, z, pairs, bars, columns = 3) {
   const { box } = f, l = x - span / 2, r = l + span
   rectReveal(f, l, y, r, h, { from: z, to: 0.04, color: trim, light: 0.68 })
   for (let j = 0; j < pairs; j++) {
     const a = l + j * span / pairs, b = a + span / pairs
     panel(f, a, y, b, h, z, pairs === 2 ? 0x9a7772 : 0x516970, pairs === 2 ? 9.25 : 9.375)
-    for (let i = 1; i < 3; i++) {
-      const t = a + i * (b - a) / 3
-      panel(f, t - 0.012, y, t + 0.012, h, z + 0.012, color)
+    for (let i = 1; i < columns; i++) {
+      const t = a + i * (b - a) / columns
+      panel(f, t - 0.016, y, t + 0.016, h, z + 0.012, pale)
     }
   }
   for (let i = 0; i <= pairs; i++) {
     const t = l + i * span / pairs
-    box(t - 0.028, y, z, t + 0.028, h, 0.043, color)
+    box(t - 0.028, y, z, t + 0.028, h, 0.043, pale)
   }
   for (let i = 0; i <= bars; i++) {
     const t = y + i * (h - y) / bars
-    if (i % (bars / 2)) panel(f, l, t - 0.016, r, t + 0.016, z + 0.019, color)
-    else box(l - 0.055, t - 0.029, z, r + 0.055, t + 0.029, 0.058, color)
+    if (i % (bars / 2)) panel(f, l, t - 0.016, r, t + 0.016, z + 0.019, pale)
+    else box(l - 0.055, t - 0.029, z, r + 0.055, t + 0.029, 0.058, pale)
   }
 }
 
@@ -61,7 +62,7 @@ function shell(f) {
   for (const x of bays) {
     panel(f, prev, 5.45, x - 0.72, 7.21, 0, blue)
     prev = x + 0.72
-    opening(f, x, 1.44, 5.45, 7.21, -0.13, 2, 2)
+    opening(f, x, 1.44, 5.45, 7.21, -0.13, 2, 4)
     box(x - 0.84, 5.28, -0.01, x + 0.84, 5.415, 0.146, red)
     for (const sign of [-1, 1]) {
       const p = x + sign * 0.785
@@ -124,7 +125,26 @@ function entry(f) {
     panel(f, x - 0.157, 1.42, x + 0.157, 3.08, -0.213, 0x41555f, 9.375)
     for (const y of [1.98, 2.54]) panel(f, x - 0.16, y, x + 0.16, y + 0.032, -0.2, pale)
   }
-  box(4.407, 3.26, -0.26, 5.533, 3.38, -0.141, pale)
+  // The dark fanlight is behind the outer pair of curved porch knees.
+  archHead(f, { x: 4.97, spring: 3.38, radius: 0.555, rise: 0.57, segments: 12 }, head => {
+    head.fan(-0.243, 0x26333b, 9.375)
+    head.band(0, -0.243, 0, 0, slate)
+    head.spandrel(4.22, trim)
+    head.band(0, 0, 0.105, 0.043, pale)
+  })
+  for (const [l, r] of [[4.29, 4.415], [5.525, 5.65]]) panel(f, l, 3.38, r, 4.22, 0, trim)
+  box(4.407, 3.26, -0.26, 5.533, 3.38, 0.027, pale)
+  box(4.14, 4.257, 1.27, 5.8, 4.39, 1.408, pale)
+  for (const sign of [-1, 1]) {
+    const corner = 4.97 + sign * 0.436
+    const arc = (i, z) => [corner + sign * 0.385 * Math.cos(i * Math.PI / 12),
+      3.888 + 0.369 * Math.sin(i * Math.PI / 12), z]
+    const tip = z => [corner + sign * 0.385, 4.257, z]
+    for (let i = 0; i < 6; i++) {
+      face([arc(i, 1.27), arc(i + 1, 1.27), arc(i + 1, 1.408), arc(i, 1.408)], slate)
+      for (const z of [1.27, 1.408]) face([tip(z), arc(i, z), arc(i + 1, z)], pale)
+    }
+  }
   box(3.925, 4.39, -0.02, 6.015, 4.59, 1.49, trim)
   box(3.863, 4.59, -0.02, 6.077, 4.84, 1.548, slate)
   box(3.777, 4.84, -0.028, 6.163, 4.96, 1.641, pale)
@@ -164,6 +184,22 @@ function entry(f) {
   }
 }
 
+// Read the light crest against the sky as a row of small pickets.
+// The photograph resolves the taller terminal points, not the iron scrolls.
+function crest(f, l, r, y, z, n, finials = false) {
+  const pitch = (r - l) / n
+  f.box(l, y + 0.106, z - 0.042, r, y + 0.147, z, slate)
+  for (let i = 0; i <= n; i++) {
+    const x = l + i * pitch
+    const end = finials && (i === 0 || i === n)
+    panel(f, x - 0.023, y, x + 0.023, y + (end ? 0.415 : 0.227), z + 0.01, trim)
+    if (end) {
+      f.face([[x, y + 0.255, z], [x + 0.105, y + 0.38, z], [x, y + 0.555, z],
+        [x - 0.105, y + 0.38, z]], pale)
+    }
+  }
+}
+
 function mansard(f, frame) {
   const { face, box } = f
   trimBands(f, -0.32, f.length, [
@@ -190,42 +226,71 @@ function mansard(f, frame) {
     for (let j = 0; j < 31; j++) {
       const x = 0.07 + j * 0.36 + (i % 2) * 0.18
       if (x < 0.11 * i || x > 11.15 - 0.1 * i) continue
-      const offset = Math.min(...[3.575, 7.895].map((c) => Math.abs(c - x)))
-      const color = offset < 0.22 && i === 6 ? 0xf7d257 : offset + Math.abs(6 - i) * 0.21 < 0.47 ? 0xd16e5b : 0xc0b8aa
-      const base = tile(x, y - 0.127, 0.019)
-      for (const s of [-1, 1]) face([base, tile(x + 0.18 * s, y, 0.019), tile(x, y + (color === 0xc0b8aa ? -0.083 : 0.121), 0.019)], color)
+      // One red tile at each centre; stagger the adjacent yellow pairs
+      // above and below, with two more petals on the same course.
+      const offset = Math.min(Math.abs(x - 3.49), Math.abs(x - 7.81))
+      if ((i === 7 && offset < 0.37) || (Math.abs(i - 7) === 1 && offset < 0.19)) {
+        const color = offset < 0.01 ? 0xd86c68 : 0xf3da77
+        for (const s of [-1, 1]) {
+          face([tile(x, y - 0.128, 0.019), tile(x + s * 0.171, y - 0.06, 0.019),
+            tile(x + s * 0.171, y + 0.06, 0.019), tile(x, y + 0.128, 0.019)], color)
+        }
+      } else {
+        const base = tile(x, y - 0.127, 0.019)
+        for (const s of [-1, 1]) face([base, tile(x + 0.18 * s, y, 0.019), tile(x, y - 0.083, 0.019)], 0xc0b8aa)
+      }
     }
   }
   box(0.721, 11.37, -1.11, 10.48, 11.613, -0.707, trim)
   box(0.699, 11.51, -1.11, 10.5, 11.566, -0.664, pale)
+  crest(f, 2.69, 8.7, 11.61, -0.78, 31)
   for (const x of [1.81, 5.44, 9.58]) {
     const middle = x === 5.44, w = middle ? 1.304 : 0.747, top = middle ? 10.84 : 11.313
     const g = frame([x - w, 0.363], [x + w, 0.363])
-    box(x - w, 8.767, -1.43, x + w, top, 0.207, trim)
+    box(x - w, 8.767, -1.43, x + w, top, 0.25, trim)
     const n = middle ? 3 : 1
     for (let i = 0; i < n; i++) {
       const center = w + (i - (n - 1) / 2) * 0.832
       const side = n === 3 && i !== 1
-      opening(g, center, side ? 0.45 : 0.916, 8.871, side ? 10.23 : middle ? 10.338 : 10.683, -0.109, 1, 2)
+      opening(g, center, side ? 0.45 : 0.916, 8.871, top - 0.717, -0.109, 1, side ? 2 : 4, side ? 1 : 3)
     }
-    const arch = (angle, shift, z) => [x + Math.cos(angle) * (0.582 + shift),
-      top - 0.592 + Math.sin(angle) * (0.41 + shift), z]
-    for (let j = 0; j < 12; j++) {
-      const a = j * Math.PI / 12, b = a + Math.PI / 12
-      face([arch(a, 0, 0.409), arch(b, 0, 0.409), arch(b, 0.109, 0.409), arch(a, 0.109, 0.409)], pale)
-      face([arch(a, 0, 0.409), arch(b, 0, 0.409), arch(b, 0, 0.207), arch(a, 0, 0.207)], dark)
-      if (middle) face([arch(a, 0, 0.223), arch(b, 0, 0.223), [x, top - 0.592, 0.223]], dark)
-    }
+    const spring = top - 0.592
+    archHead(f, { x, spring, radius: 0.582, rise: 0.41, segments: 12 }, head => {
+      head.band(0, 0.409, 0.109, 0.409, pale)
+      head.band(0.109, 0.409, 0.109, 0.25, slate)
+      head.band(0, 0.409, 0, 0.25, dark)
+      head.band(-0.055, 0.25, -0.055, 0.364, slate)
+      head.band(-0.055, 0.364, -0.125, 0.328, trim)
+      head.band(-0.125, 0.328, -0.125, 0.25, slate)
+      if (middle) head.fan(0.26, dark, 9.375)
+    })
     for (const t of [x - w, x + w - 0.142]) box(t, 8.75, 0.18, t + 0.142, top - 0.43, 0.372, pale)
-    box(x - w - 0.054, top - 0.679, 0.182, x + w + 0.054, top - 0.59, 0.413, slate)
-    if (middle) continue
+    trimBands(f, x - w, x + w, [
+      [spring - 0.114, spring - 0.032, 0.039, 0.182, 0.413, slate],
+      [spring - 0.032, spring, 0.072, 0.182, 0.465, pale],
+    ])
+    if (middle) {
+      for (const sign of [-1, 1]) {
+        const t = x + sign * 0.531
+        box(t - 0.055, 8.75, 0.183, t + 0.055, spring - 0.105, 0.426, pale)
+        const c = x + sign * 1.014
+        box(c - 0.328, spring, 0.194, c + 0.328, spring + 0.114, 0.383, trim)
+        box(c - 0.367, spring + 0.114, 0.194, c + 0.367, spring + 0.188, 0.463, pale)
+      }
+      continue
+    }
     box(x - 0.88, 10.89, -2.691, x + 0.88, 12.56, -0.42, trim)
     box(x - 0.931, 12.41, -2.72, x + 0.931, 12.65, -0.323, pale)
-    for (let i = 0; i <= 10; i++) {
-      const t = x - 0.873 + i * 0.1746
-      box(t - 0.022, 12.648, -0.423, t + 0.022, i % 10 ? 12.822 : 13.031, -0.368, slate)
+    trimBands(f, x - 0.88, x + 0.88, [
+      [12.125, 12.202, 0.024, -0.46, -0.31, pale],
+      [12.202, 12.41, 0.01, -0.46, -0.339, dark],
+      [12.41, 12.495, 0.106, -0.46, -0.221, trim],
+    ])
+    for (let i = 0; i < 14; i++) {
+      const t = x - 0.817 + i * 0.126
+      box(t - 0.032, 12.261, -0.375, t + 0.032, 12.41, -0.263, pale)
     }
-    box(x - 0.884, 12.729, -0.422, x + 0.884, 12.761, -0.358, slate)
+    crest(f, x - 0.873, x + 0.873, 12.65, -0.368, 10, true)
   }
   // The scan rises again behind the two crests; don't extend the rear
   // hip across the low deck or invent windows on the unseen raised body.

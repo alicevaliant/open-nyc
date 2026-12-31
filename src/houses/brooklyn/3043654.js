@@ -1,4 +1,6 @@
 import { rowFrame } from '../../row-frame.js'
+import { rectReveal, sashFrame } from '../../kit/sash.js'
+import { archHead } from '../../kit/arches.js'
 import { panel } from '../../kit/panel.js'
 import { roundel } from '../../kit/roundels.js'
 import { rakeBands } from '../../kit/rake.js'
@@ -36,11 +38,40 @@ function light(f, x, foot, crown, r, tint = glass, band = 0.34) {
   f.box(l-0.14,foot-0.12,-0.04,right+0.14,foot,0.21,pale)
 }
 
+// The front window bay hugs the first fold; a strip of plain wall adjoins the nave.
+function stairLight(f, x, foot, halfBay, upper) {
+  const r = upper ? 0.35 : 0.255, spring = upper ? 10.84 : foot + 1.46
+  const l = x - r, right = x + r, pane = upper ? 0x42515d : 0x292931
+  panel(f,l,foot,right,spring,0.025,pane)
+  rectReveal(f,l,foot,right,spring,{ from: 0.025, to: 0.135, color: brown, light: [1,0.68,0.55,0.8] })
+  archHead(f,{ x, spring, radius: r, segments: 12 },({ fan, band }) => {
+    fan(0.025,pane)
+    band(0,0.025,0,0.135,0x594639)
+    if (upper) band(halfBay-r-0.07,0.135,halfBay-r,0.20,pale)
+  })
+  arc(f,x,spring,r,upper ? halfBay-0.07 : halfBay,0.135,brown,upper ? 9 : 7,true)
+  const courses = upper ? 7 : 4
+  for (let i = 0; i < courses; i++) {
+    const pitch = (spring-foot)/courses, y = foot + i*pitch
+    panel(f,x-halfBay,y,l,y+pitch-0.026,0.135,brown)
+    panel(f,right,y,x+halfBay,y+pitch-0.026,0.135,brown)
+  }
+  if (upper) {
+    sashFrame(f,l,foot,right,spring,{
+      stiles: [0.055,0.058,iron], rails: [0.045,0.059,iron], at: [8.62,9.36,10.1], inset: 0.055,
+    })
+    for (const end of [x-halfBay,x+halfBay-0.15])
+      f.box(end,spring-0.08,0.02,end+0.15,spring+0.09,0.2,stone)
+  } else f.box(l-0.1,foot-0.09,-0.02,right+0.1,foot,0.19,pale)
+}
+
 function roseWindow(f) {
   for (const x of [1.49,7.71]) light(f,x,9.06,13.54,0.55,glass,0.49)
   const mid = 4.6
-  panel(f,3.14,9.06,6.06,14.27,0.065,glass,9.375)
-  arc(f,mid,14.27,0,1.46,0.065,glass)
+  // Dark spandrels separate the wheel from the three glazed heads below it.
+  const shadow = 0x242836, rim = 0x687281
+  panel(f,3.14,9.06,6.06,14.27,0.018,shadow)
+  arc(f,mid,14.27,0,1.46,0.018,shadow)
   arc(f,mid,14.27,1.46,2.08,0.14,brown,21,true)
   for (let i = 0; i < 15; i++) {
     const y = 9.06 + i*0.347, b = i%2 ? 0.47 : 0.57
@@ -48,17 +79,32 @@ function roseWindow(f) {
     panel(f,6.06,y,6.06+b,y+0.33,0.14,ashlar)
   }
   for (const x of [3.64,4.6,5.56]) {
-    arc(f,x,12.06,0.42,0.52,0.128,lead)
+    panel(f,x-0.424,9.06,x+0.424,12.06,0.065,glass,9.375)
+    archHead(f,{ x, spring: 12.06, radius: 0.424, segments: 12 },({ fan, band }) => {
+      fan(0.065,glass,9.375)
+      band(0,0.065,0,0.155,lead)
+      band(0,0.155,0.056,0.155,rim)
+    })
     for (let i = 1; i < 4; i++) panel(f,x-0.44,9.06+0.73*i,x+0.44,9.09+0.73*i,0.11,lead)
   }
-  for (const x of [3.16,4.12,5.08,6.04]) f.box(x-0.056,9,-0.04,x+0.056,12.12,0.155,lead)
-  for (const [r,R,segments] of [[1.35,1.48,38],[0.46,0.58,20]]) {
-    roundel(f,{x:mid,y:14.25,segments},({radial}) => radial(r,0.15,R,0.15,lead))
+  for (const x of [3.16,4.12,5.08,6.04]) f.box(x-0.056,9,-0.04,x+0.056,12.06,0.155,lead)
+  roundel(f,{x:mid,y:14.25,segments:38},({radial}) => {
+    radial(1.32,0.04,1.32,0.15,lead)
+    radial(1.32,0.15,1.48,0.15,rim)
+  })
+  function eye(x,y,r,segments) {
+    roundel(f,{x,y,segments},({disc, radial}) => {
+      disc(r,0.065,glass)
+      radial(r,0.065,r,0.175,lead)
+      radial(r,0.175,r+0.068,0.175,rim)
+    })
   }
+  eye(mid,14.25,0.47,20)
   for (let i = 0; i < 8; i++) {
     const a = (i+0.5)*Math.PI/4, x = mid+0.95*Math.cos(a), y = 14.25+0.95*Math.sin(a)
-    roundel(f,{x,y,segments:14},({radial}) => radial(0.302,0.16,0.403,0.16,lead))
+    eye(x,y,0.295,14)
   }
+  for (const x of [3.52,5.68]) eye(x,12.84,0.16,10)
   f.box(0.63,8.87,-0.08,8.71,9.06,0.26,pale)
 }
 
@@ -195,8 +241,15 @@ export function draw(batch, { ring }) {
     if (i === 1) panel(side,0.26,0.52,w-0.26,2.75,0.085,iron)
     for (let j = 1; j < 9; j++) panel(side,l,j*0.34,w,j*0.34+0.02,0.055,ashlar)
     if (i < 3) {
-      light(side,(l+w)/2,4,6.28,0.385,iron,0.3)
-      light(side,(l+w)/2,7.89,11.72,0.44,glass,0.31)
+      const halfBay = i === 0 ? 0.81 : w/2, x = w - halfBay
+      // The two visible lower sills climb to the right. The third is hidden.
+      if (i < 2) stairLight(side,x,i === 0 ? 4.31 : 5.13,0.615,false)
+      else light(side,x,4,6.28,0.385,iron,0.3)
+      trimBands(side,l,w,[
+        [7.83,8.04,0.035,-0.03,0.10,ashlar],
+        [8.04,8.23,0.06,-0.04,0.19,pale],
+      ])
+      stairLight(side,x,8.23,halfBay,true)
     }
   }
   for (const [x,y,z] of [[-2.78,32.86,-1.21],[11.58,16.26,-2.06]]) {

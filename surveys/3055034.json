@@ -81,7 +81,7 @@
         1024
       ],
       "sha256": "26f44d48b69e5def36534701739a9e17bebc8335d1dcc7122560ec5d6d6550ea",
-      "observed": "Grey-brown masonry, pale quoins, two roundels above square openings beside a boarded arch. A trio of sashes separated by two fluted shafts under a crest, then three wider-spaced attic windows; dentils, green edge and tiled hip, two stacks visible. One more bay in the return precedes a rounded, windowed bow. Hedge conceals ground and trees cross the bow."
+      "observed": "Grey-brown masonry, pale quoins, two roundels above square openings beside a boarded arch. A trio of sashes separated by two fluted shafts under a crest, then three wider-spaced attic windows; dentils, green edge and tiled hip, two stacks visible. The crest is a pale oval with curled shoulders, not another dark roundel. Horizontal joints cross the boarding. A pair of short brackets supports each flanking sill. One more bay in the return precedes a rounded, windowed bow. A green-grey pipe bends under the eaves where the return meets the bow. The nearest bow arch has a pale surround, a dark reveal and a horizontal rail below the spring. Hedge conceals ground and trees cross the bow."
     }
   ],
   "fit": {
@@ -202,7 +202,7 @@
         10
       ]
     ],
-    "projection": "Approximate vertical-corrected camera fit to the 960 × 1024 preview using eave, stack, central base and stringcourse controls. From (x,d,y)=(18.672,−32.570,1.705), rotate the horizontal ray by +0.30389 rad toward image right, pixel focal lengths 1883.36 and 1897.03, principal point (535.4,824.12). Geotag gives viewing side, not a surveyed camera position. Shifted the attic opening heads down 0.12 m and adjusted bow widths after comparing projected outlines.",
+    "projection": "Approximate vertical-corrected camera fit to the 960 × 1024 preview using eave, stack, central base and stringcourse controls. From (x,d,y)=(18.672,−32.570,1.705), rotate the horizontal ray by +0.30389 rad toward image right, pixel focal lengths 1883.36 and 1897.03, principal point (535.4,824.12). Geotag gives viewing side, not a surveyed camera position. Shifted the attic opening heads down 0.12 m and adjusted bow widths after comparing projected outlines. The crest centre projects to (361,456); the two horizontal board joints cross the centre near rows 742 and 806. On the nearest bow facet the arch spring projects near row 766, with its lower rail near row 793. Branches make the latter two readings approximate.",
     "controls": "[front x,y in metres; observed u,v in pixels; projection on wall plane]. Includes both roundel centres, triplet corner, arch crown and attic corners. The left building corner is behind a pole.",
     "points": [
       [
@@ -307,7 +307,7 @@
   },
   "caveats": [
     "Models the boarded central arch as seen in 2013, not a present-day claim. Ornament and projecting depths approximate.",
-    "Only the Clinton front and near return are constrained by the image. Faceted bow follows the map. North and rear are simplified; no extension of the entrance pergola outside the matched part.",
+    "Only the Clinton front and near return are constrained by the image. Faceted bow follows the map. Arch depth is inferred from the other windows; repeating the near arch on the next two facets is conjectural. The pipe disappears into branches below. North and rear are simplified; no extension of the entrance pergola outside the matched part.",
     "Hedge and iron railing read from the photograph. Their depth and the court material are estimated; the level garden blends down to the lower ground mesh within 10 m of the front."
   ]
 }

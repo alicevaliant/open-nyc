@@ -46,6 +46,36 @@ test('glazing sits behind the triple sash and grille, with an open balcony above
   near(hit(3.15, 5.21, -3).d, -0.049)
 })
 
+test('the apron flares over a stepped drip with two staggered rows of diamond joints', () => {
+  near(hit(2.18, 4.37, -1).d, -0.398)
+  for (let i = 0; i < 12; i++) {
+    const x = (i + 0.5) * 0.49
+    // Halfway across each repeat: seam above, tile below.
+    near(hit(x, 4.775, -1).d, -0.165)
+    near(hit(x, 4.585, -1).d, -0.282)
+  }
+  near(hit(0.98, 4.775, -1).d, -0.177)
+  near(hit(0.98, 4.585, -1).d, -0.27)
+})
+
+test('paired scrolls bridge the standards; four door curls converge to the right of centre', () => {
+  for (const x of [0.22, 2.06, 3.96, 5.79]) {
+    for (const y of [5.35, 5.84, 6.33]) near(hit(x, y, -1).d, -0.083)
+  }
+  near(hit(4.763, 2.93, -1).d, -0.009)
+  near(hit(4.963, 2.935, -1).d, -0.009)
+  near(hit(4.98, 2.546, -1).d, -0.017)
+})
+
+test('each lower window steps back from a plain sash to a divided upper light', () => {
+  for (const x of [1.083, 1.93, 2.777]) {
+    near(hit(x, 2.41, -1).d, 0.107)
+    near(hit(x, 3.13, -1).d, 0.127)
+    near(hit(x - 0.35, 2.41, -1).d, 0.009)
+    near(hit(x - 0.35, 3.13, -1).d, 0.047)
+  }
+})
+
 test('walk-up stops short of the sidewalk; brick posts carry separate finials', () => {
   near(top(4.4, -0.54), 1.47)
   near(top(4.4, -1.25), 0.924)

@@ -2,6 +2,11 @@ import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
 import { wallPlan } from '../../facades.js'
 import { lettering } from '../../lettering.js'
+import { panel } from '../../kit/panel.js'
+import { rectReveal, sashFrame } from '../../kit/sash.js'
+import { dividedLight } from '../../kit/windows.js'
+import { bars } from '../../kit/bars.js'
+import { trimBands } from '../../kit/trim.js'
 
 // Prospect Branch, Sixth Avenue. The first edge is the open portico.
 const grade = -0.68
@@ -11,27 +16,54 @@ const frame = 0x332d2e, iron = 0x363337, brick = 0x9c5244, roof = 0x7a7778
 function bay(f, x) {
   const { box, face } = f
   const l = x - 1.1, r = x + 1.1, y = 2.63, h = 6.18
-  // Deep head and reveals around a dark sash with narrow sidelights.
-  const ends = [[l,y], [r,y], [r,h], [l,h]]
-  for (let i = 0; i < 4; i++) {
-    const a = ends[i], b = ends[(i + 1) % 4]
-    face([[...a, 0], [...b, 0], [...b, -0.31], [...a, -0.31]], 0x672e26)
+  rectReveal(f, l, y, r, h, { to: -0.31, color: 0x672e26 })
+  // A dark, uninterrupted lower light under six small panes. The two
+  // vertical muntins line up with those in the three-light transom.
+  panel(f, x - 0.45, y, x + 0.45, 4, -0.22, 0x303843, 9.375)
+  const thirds = { columns: 3, z: -0.198, half: 0.019 }
+  dividedLight(f, x - 0.45, 4, x + 0.45, 5.24, -0.26, 0x655f5c, {
+    trim: frame, edges: false, bars: [thirds, { rows: 2, z: -0.21, half: 0.019 }],
+  })
+  dividedLight(f, x - 0.45, 5.24, x + 0.45, h, -0.26, 0x46505c, {
+    trim: frame, edges: false, bars: [thirds],
+  })
+  for (const side of [-1, 1]) {
+    const u = x + side * 0.775
+    dividedLight(f, u - 0.325, y, u + 0.325, h, -0.26, 0x39434c, {
+      trim: frame, edges: false, bars: [{ columns: 2, z: -0.21, half: 0.018 }],
+    })
+    for (const v of [4, 4.62]) panel(f, u - 0.2, v - 0.02, u + 0.2, v + 0.02, -0.2, frame)
   }
-  face([[l,y,-0.26], [r,y,-0.26], [r,h,-0.26], [l,h,-0.26]], 0x505969, 9.375)
-  for (const u of [l + 0.05, x - 0.63, x + 0.63, r - 0.05]) {
-    box(u - 0.056, y, -0.29, u + 0.056, h, -0.12, frame)
-  }
-  for (const v of [y, 4.07, 5.31, 6.05]) box(l, v, -0.29, r, v + 0.12, -0.11, frame)
-  for (const u of [-0.84, -0.2, 0.2, 0.84]) box(x + u - 0.018, y, -0.28, x + u + 0.018, h, -0.23, frame)
+  sashFrame(f, l, y, r, h, {
+    stiles: [0.105, -0.29, -0.12, frame],
+    rails: [0.12, -0.28, -0.1, frame], at: [y, 5.22, 6.06],
+  })
+  sashFrame(f, x - 0.65, y, x + 0.65, h, {
+    stiles: [0.22, -0.29, -0.115, frame],
+    rails: [0.075, -0.28, -0.14, frame], at: [3.96],
+  })
   box(l - 0.15, y - 0.16, -0.32, r + 0.15, y, 0.14, stone)
-  for (let i = -8; i <= 8; i++) {
-    const b = x + i * 0.136, t = x + i * 0.161
-    face([[b-0.064,h,0.018],[b+0.064,h,0.018],[t+0.075,h+0.51,0.018],[t-0.075,h+0.51,0.018]],0xb66755)
+
+  // Splayed stone shoulders flank the pendant, interrupting the brick fan.
+  for (const side of [-1, 1]) {
+    for (let i = 2; i <= 8; i++) {
+      const b = x + side * i * 0.136, t = x + side * i * 0.161
+      face([[b-0.064,h,0.018],[b+0.064,h,0.018],[t+0.075,h+0.51,0.018],[t-0.075,h+0.51,0.018]],0xac594b)
+    }
+    const foot = x + side * 0.27, head = x + side * 0.35
+    face([[x,h,0.08],[foot,h,0.08],[head,6.94,0.08],[x,6.94,0.08]], stone)
+    face([[foot,h,0],[foot,h,0.08],[head,6.94,0.08],[head,6.94,0]], joint)
+    face([[x,6.94,0],[head,6.94,0],[head,6.94,0.08],[x,6.94,0.08]], limestone)
+    face([[x,h,0],[foot,h,0],[foot,h,0.08],[x,h,0.08]], shade)
   }
   box(x - 0.16, 6.12, -0.07, x + 0.16, 7.26, 0.16, stone)
   box(x - 0.095, 6.27, 0.15, x + 0.095, 7.19, 0.23, joint)
   box(x - 0.063, 6.4, 0.21, x + 0.063, 7.08, 0.26, limestone)
   box(x - 0.15, 6.21, 0.14, x + 0.15, 6.31, 0.27, limestone)
+  // Pale tablet between the belt and the underside of the wing cornice.
+  box(x - 0.89, 7.26, -0.03, x + 0.89, 7.92, 0.105, 0xbdb6a9)
+  sashFrame(f, x - 0.89, 7.26, x + 0.89, 7.92, { stiles: [0.12, 0.08, 0.15, stone] })
+  box(x - 0.98, 7.89, 0.1, x + 0.98, 7.98, 0.23, stone)
 }
 
 function wall(m, a, b, height, windows, cornice) {
@@ -60,9 +92,13 @@ function wall(m, a, b, height, windows, cornice) {
   box(0, -0.52, -0.1, w, 1.32, 0.089, joint)
   box(0, 1.31, -0.1, w, 1.51, 0.18, stone)
   if (cornice) {
-    box(0, 7.23, 0, w, 7.48, 0.13, stone)
-    box(0, 8.18, 0, w, 8.35, 0.18, joint)
-    box(0, 8.32, 0, w, 8.49, 0.27, stone)
+    trimBands(f, 0, w, [
+      [7.05, 7.27, 0, 0, 0.13, stone],
+      [7.87, 8.06, 0, 0, 0.18, joint],
+      [8.04, 8.17, 0, 0, 0.22, stone],
+      [8.15, 8.36, 0, 0, 0.2, shade],
+      [8.34, 8.5, 0, 0, 0.27, stone],
+    ])
     box(0, 8.49, 0, w, 8.61, 0.35, shade)
     box(0, 8.6, -0.14, w, height + 0.01, 0.086, stone)
   }
@@ -83,11 +119,53 @@ function column(f, x) {
   }
 }
 
+// Simplify the carved bands to shallow folded ridges and a diagonal tie.
+// Keep the four fluted divisions on the same axes as the two column pairs.
+function entablature(f, axes) {
+  const { box, face, length: w } = f
+  trimBands(f, 0, w, [
+    [7.53, 7.88, 0.07, -1.53, 0.18, stone],
+    [7.85, 7.93, 0.09, -1.5, 0.27, limestone],
+    [7.9, 8.57, 0, -1.53, 0.096, joint],
+    [7.91, 8.05, 0, 0.07, 0.173, stone],
+    [8.45, 8.55, 0.03, 0.08, 0.19, stone],
+    [8.52, 8.72, 0.12, -1.46, 0.28, stone],
+  ])
+  for (const u of axes) {
+    box(u - 0.194, 7.89, 0, u + 0.194, 8.54, 0.22, stone)
+    for (const i of [-1, 0, 1]) {
+      panel(f, u + i * 0.1 - 0.023, 7.94, u + i * 0.1 + 0.023, 8.5, 0.227, 0xafa48f)
+    }
+    trimBands(f, u, u, [
+      [7.77, 7.86, 0.2, 0.16, 0.257, limestone],
+      [7.68, 7.78, 0.17, 0.16, 0.216, joint],
+    ])
+  }
+  for (let i = 1; i < axes.length; i++) {
+    const l = axes[i - 1] + 0.18, r = axes[i] - 0.18, mid = (l + r) / 2
+    for (const y of [8.07, 8.24]) {
+      face([[l,y,0.096],[r,y,0.096],[r,y+0.09,0.154],[l,y+0.09,0.154]], joint)
+      face([[l,y+0.09,0.154],[r,y+0.09,0.154],[r,y+0.17,0.096],[l,y+0.17,0.096]], stone)
+    }
+    const tie = (u, z) => [[mid + u - 0.11, 8.05, z], [mid + u + 0.11, 8.45, z]]
+    const [a, b] = tie(0, 0.18)
+    for (const side of [-1, 1]) {
+      const [c, d] = tie(side * 0.12, 0.096)
+      face([a, b, d, c], side === 1 ? stone : limestone)
+    }
+  }
+  bars(f, { x: 0, count: 8, span: w, divisions: 7 }, [
+    [0.18, 8.72, 8.82, 0, 0.41, stone],
+    [0.21, 8.8, 9.04, 0, 0.49, joint],
+  ])
+}
+
 function porch(f) {
   const { box, length: w } = f, x = w / 2
   box(0, -0.54, -1.6, w, 1.33, 0.38, stone)
   for (let i=0; i<8; i++) box(x-1.88, -0.23, 0.36, x+1.88, 1.33*(8-i)/8, 0.62+i*0.286, joint)
-  for (const axis of [0.45, 1.51, w-1.51, w-0.45]) column(f, axis)
+  const axes = [0.45, 1.51, w - 1.51, w - 0.45]
+  for (const axis of axes) column(f, axis)
   // Door plane behind the colonnade, with two stepped frames and high transom.
   box(-0.69,-0.5,-2.14,w+0.65,9.15,-1.42,stone)
   for (const [r,z,c] of [[1.64,-1.37,joint],[1.55,-1.3,limestone],[1.4,-1.24,joint],[1.31,-1.19,stone]]) {
@@ -107,21 +185,7 @@ function porch(f) {
   lettering(f, 'PROSPECT BRANCH', x, 5.425, -1.291, 1.92, 0.16, limestone, 0.66, 0)
   box(x-0.163,5.94,-1.42,x+0.163,7.29,-1.11,limestone)
   box(x-0.094,6.03,-1.13,x+0.094,7.23,-1.06,joint)
-  box(-0.07,7.53,-1.53,w+0.07,7.82,0.25,stone)
-  box(0,7.82,-1.53,w,8.65,0.096,joint)
-  for (let i=0;i<35;i++) {
-    const u = 0.08 + i * (w-0.16)/34
-    box(u-0.071,8.04+0.07*(i%2),0.084,u+0.071,8.29,0.132,stone)
-  }
-  for (const u of [0.21,1.67,w-1.67,w-0.21]) {
-    box(u-0.194,7.77,0,u+0.194,8.58,0.2,stone)
-    for (let i=-1;i<=1;i++) box(u+i*0.1-0.018,7.89,0.19,u+i*0.1+0.018,8.51,0.214,joint)
-  }
-  box(-0.12,8.52,-1.46,w+0.12,8.72,0.28,stone)
-  for (let i=0;i<13;i++) {
-    const u = w*i/12
-    box(u-0.133,8.72,0,u+0.133,9.04,0.426,stone)
-  }
+  entablature(f, axes)
   box(-0.23,8.98,-1.45,w+0.23,9.13,0.52,joint)
   box(-0.3,9.12,-1.45,w+0.3,9.28,0.61,limestone)
   box(0,9.28,-1.48,w,10.37,0.045,stone)

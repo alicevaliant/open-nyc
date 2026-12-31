@@ -45,13 +45,13 @@
         720
       ],
       "sha256": "b189ea543d6e52200069eba8cd090397d602e42eae4981f30aa18723f0b69a0e",
-      "observed": "Three lower sashes, twin transoms, circular plaque and white glazed door with curled grille. Red stoop, globe finials and paired rails. Diamond apron, double horizontal rail and four open iron supports under a ribbed red canopy; another triplet and a tall light behind. Gable tip visible."
+      "observed": "Three lower sashes, twin transoms, circular plaque and white glazed door with curled grille. Red stoop, globe finials and paired rails. Diamond apron, double horizontal rail and four open iron supports under a ribbed red canopy; another triplet and a tall light behind. Gable tip visible. The lower sashes show lighter, divided upper panes with broad white stops above plain lower glass. Door curls fan from a point near (411, 510) right of centre. The apron kicks out at the left from about (70, 307) to (37, 357), with two staggered lines of seam junctions. Three pairs of curls linked by diagonal strokes read most clearly on the right canopy support; the dark underside has parallel ribs."
     }
   ],
   "fit": {
     "frame": "From east corner of north front, x west, y above sidewalk and d inward in metres. Image coordinates in pixels from top left.",
     "laser": "USGS NY_NewYorkCity EPT. Class 2 sidewalk median 9.41 m (34 returns with -1<x<6.91 and -8<d<-4). In x 0.2–5.4 m, four depth bands from -0.35 through 2.12, 3.75, 4.5 to 19.7 m: median absolute residuals 0.025, 0.187, 0.036, 0.065 m on 29, 16, 7, 83 points against section heights 6.77 at zero, 7.094, 8.708, 8.158 and 7.722 m. Section excludes the cross gable, a likely contributor to high errors on the upslope.",
-    "projection": "Pinhole eye x,y,d, focal px and extrinsic y,x,z radians on centered camera axes, image y down. Controls x,y,d,u,v. Removed a misidentified right return behind the rail, repositioned apron and lowered head line; final median 3.5 px, max 7.2 px. In-sample checks only.",
+    "projection": "Pinhole eye x,y,d, focal px and extrinsic y,x,z radians on centered camera axes, image y down. Controls x,y,d,u,v. Removed a misidentified right return behind the rail, repositioned apron and lowered head line; final median 3.5 px, max 7.2 px. In-sample checks only. The apron facing falls 0.57 m and projects another 0.315 m from top to foot. Its projected left edge runs from (72, 312) to (44, 353); the door grille junction projects near (413, 504).",
     "camera": [
       10.636543,
       1.685535,
@@ -198,7 +198,7 @@
     ]
   },
   "caveats": [
-    "2007 appearance, not a present-day claim. Door grille, diamond seams, shade ribs, stair count and globe profiles simplified.",
+    "2007 appearance, not a present-day claim. Door grille, diamond seams, shade ribs, stair count and globe profiles simplified. The flare depth and roughly twelve diamond repeats are estimates; its right foot meets the adjacent eave. Curl paths, concealed lower loop and window setbacks are inferred, not measured sections.",
     "Heavy occlusion below upstairs lights; lower portions inferred. No reconstruction of hidden sides, gable opening, rear fenestration or below-grade areaway."
   ]
 }

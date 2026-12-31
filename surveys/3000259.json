@@ -101,7 +101,7 @@
         960,
         720
       ],
-      "observed": "From the southwest on Adams: a gray rose granite porte cochère with a higher central parapet. Three banks of vertical glass over the drive; solid spandrel panels below the glass. Two lights on the short south return, a short rail over its outer corner. Square supports inset under a dark soffit. Tall dark lobby glass with transoms and doors behind them. The lighter upper wall has pairs of lights with blue-gray spandrels. Cars and deep shadow obscure the lobby."
+      "observed": "From the southwest on Adams: a gray rose granite porte cochère with a higher central parapet. Three banks of vertical glass over the drive; solid spandrel panels below the glass. On the short south return a projecting divider separates two lights. A gray-green band, apparently lowered shades, stops at (549,317)–(644,330); the left pane below is darker. A short rail runs over the outer corner. Three single dark lights stack against the tower edge above the return, with blue-gray bases. Square supports inset under a dark soffit. Tall dark lobby glass with transoms and doors behind them. The lighter upper wall has pairs of lights with blue-gray spandrels. Cars and deep shadow obscure the lobby."
     }
   ],
   "fit": {
@@ -114,10 +114,10 @@
       26.85,
       32.46
     ],
-    "photoCheck": "Estimated pinhole projection; top-left pixels. Fit to eight West and South corners including west soffit (289,498)–(487,432), raised parapet (335,331)–(395,246) and return edge (644,200)–(911,260). Eye x 84.42, d −5.99, h 1.99, focal 680 px at centre, 65.76° from east toward north, up 15°, roll 0.21°. Corner residuals within 5 px per axis. GPS would place camera about 11 m farther south; used visual fit. Corrected glazing heads to 8.59 m and lowered soffit estimate from 4.55 to 4.3 m. Independent check: outer ribbon right sill x 70.2 d 0.1 h 5.6 projects (468,382), observed (467,384); paired return sill d 4.2 projects (650,386), observed (649,390). Nearest post position less certain: x 71.2 d 4.5 head projects (652,450) vs (681,451)."
+    "photoCheck": "Estimated pinhole projection; top-left pixels. Fit to eight West and South corners including west soffit (289,498)–(487,432), raised parapet (335,331)–(395,246) and return edge (644,200)–(911,260). Eye x 84.42, d −5.99, h 1.99, focal 680 px at centre, 65.76° from east toward north, up 15°, roll 0.21°. Corner residuals within 5 px per axis. GPS would place camera about 11 m farther south; used visual fit. Corrected glazing heads to 8.59 m and lowered soffit estimate from 4.55 to 4.3 m. Independent check: outer ribbon right sill x 70.2 d 0.1 h 5.6 projects (468,382), observed (467,384); paired return sill d 4.2 projects (650,386), observed (649,390). Nearest post position less certain: x 71.2 d 4.5 head projects (652,450) vs (681,451). The shade edge at h 7.02 projects to (547,316)–(644,330). The three upper return heads at the left jamb project to (873,184), (858,90), (844,4) versus about (868,188), (858,92), (849,1); the 3.41 m spacing is fitted to this view, not a floor survey."
   },
   "caveats": [
     "Selective Adams Street entrance and upper wall, not the tower. Feature 7002424392 retains its full generated 134 m mass and masks much of the southern footprint. The original 22 m base did not resolve the lower court or higher shoulders.",
-    "Lobby plane, columns, door pattern, bay repetition beyond view and parapet relief are inferred. Branding omitted. Rear, Jay elevation, roof equipment and party walls simplified; the scan and photograph are not contemporaneous."
+    "Ribbon setbacks, fin projection, shade material, lobby plane, columns, door pattern, bay repetition beyond view and parapet relief are inferred. Branding omitted. Rear, Jay elevation, roof equipment and party walls simplified; the scan and photograph are not contemporaneous."
   ]
 }

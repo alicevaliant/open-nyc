@@ -23,7 +23,7 @@
       "license": "CC BY-SA 3.0 Unported",
       "size": [500, 753],
       "sha256": "ba1d835a27abb054d570892b22c636003d5c8a8b05950b22ae2b0ee4ec1003e5",
-      "observed": "Light yellow brick front with two narrow wings. Each has a paneled wood door with sculpted circular headpiece, a low pair of round-headed windows and a tall single arched opening with fan detail; wood patch at right. Pale belts, curved parapets and round ornaments. Deep stair with central rail flanked by dark ironwork. Paired doors with radial transoms beneath small blind arches, a large amber and dark glazed arch, and a raised curved crown. Red brick right wall.",
+      "observed": "Light yellow brick front with two narrow wings. Each has a paneled wood door with sculpted circular headpiece, a low pair of round-headed windows and a tall single arched opening with fan detail; wood patch at right. The right door sits back within its pale surround and has three panels across in two rows. Dark returns frame the narrow lights. Each tall light has a smaller pale fan inside a dark half-ring, with horizontal bars below. Pale belts, curved parapets and round ornaments. Deep stair with central rail flanked by dark ironwork. Paired doors with radial transoms beneath small blind arches, a large amber and dark glazed arch, and a raised curved crown. Red brick right wall.",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
     }
   ],
@@ -61,7 +61,7 @@
       [4.525, 12.53, 2.558, 235, 201]
     ],
     "projection": "Controls [x,y,d,u,v], pixels from top left. Subtract camera position, invert y, apply extrinsic y,x,z rotations (last three parameters in radians); project from image center with fourth parameter as focal length in pixels. Rectified wings and central plane separately. Adjusted side opening heights and inset after projecting mesh. Median control error 4.46 px; maximum 10.26 px at left foot. Same photo, not independent validation.",
-    "plan": "The mapped rear corners are retained. The two wings are squared to the line from ring[0] to ring[5] with d=0.15 m, inner faces at x=2.71 and 6.34 m, recessed doors at d=2.62. A fit to the scan and perspective rather than the jagged vertices of the notch (inner edges shift by up to 0.48 m). Viewer grade −0.73 matches neighboring lots.",
+    "plan": "The mapped rear corners are retained. The two wings are squared to the line from ring[0] to ring[5] with d=0.15 m, inner faces at x=2.71 and 6.34 m, recessed doors at d=2.62. A fit to the scan and perspective rather than the jagged vertices of the notch (inner edges shift by up to 0.48 m). Viewer grade −0.73 matches neighboring lots. Recesses in the wing fronts are estimated at 0.15 m for glazing and 0.18 m to the back of the door openings.",
     "laser": "USGS NY_NewYorkCity EPT levels 0–8. Median class 2 grade 14.60 m on 39 samples with 0<x<9.063 and −7<d<−1. Class 1 and 17 section medians [x min, x max, d min, d max, count, height]: below. Holding out each residue of floor(d) modulo 5 in turn and predicting the median on the remainder of the rear section gives 0.055 m median absolute error and all 261 within 0.5 m. Raised perimeter strips near 13.16 m estimated from 28 and 23 high points on opposite sides. A central crest return reaches 13.66 m. Fit of 20 class 1 stair returns (3<x<6.3, −1.5<d<2.45, y<3.3) gives y=1.232+0.664d.",
     "sections": [
       [0.25, 2.3, 0.7, 5.2, 23, 11.66],
@@ -71,5 +71,5 @@
     ],
     "check": "Vertical rays against packed mesh: class 1 and 17 at 0.37<x<8.39, 0.3<d<23.9, y>10; 402/435 within 0.5 m, median error 0.060 m. Of these, 310/316 behind d=6.5, but only 72/95 before d=5.5. Some scan returns near the recess fall over the stair rather than roof here. Stair sample 20/20 within 0.5 m, median error 0.077 m. In-sample checks."
   },
-  "caveats": "The photo looks obliquely into the recess. Opening depths, parapet curves, small arches behind the right wing, trim, glazing, wood patch, riser count and ironwork are estimates. Street fence and notice board obscure the lower doors and stair and are omitted. No lettering, interiors or unseen opening patterns. The photo documents 2012, not present use."
+  "caveats": "The photo looks obliquely into the recess. Opening depths, parapet curves, small arches behind the right wing, trim, glazing, wood patch, riser count and ironwork are estimates. The left door repeats the right panel layout by inference. Street fence and notice board obscure the left door and stair and are omitted. No lettering, interiors or unseen opening patterns. The photo documents 2012, not present use."
 }

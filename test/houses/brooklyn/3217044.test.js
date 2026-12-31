@@ -40,3 +40,29 @@ test('Flatlands: diamond lattice under the hip, high fan and spire at opposite e
   assert.equal(lattice.length, 4)
   close(Math.max(...lattice.map(([, h]) => h)), 4.48)
 })
+
+test('Flatlands: the lean-to light faces the service yard and the diamond sits behind its casing', () => {
+  const mesh = new Batch()
+  draw(mesh, spec)
+  const { position, index, detail } = mesh.pack()
+  const [[a, b], [c, d]] = spec.ring
+  const len = Math.hypot(c - a, d - b), u = (c - a) / len, v = (d - b) / len
+  const small = []
+  for (let i = 0; i < position.length; i += 3) {
+    const dx = position[i] - a * TILE / 4096, dz = position[i + 2] - b * TILE / 4096
+    const x = dx * u + dz * v, z = dz * u - dx * v, h = position[i + 1] + 2
+    // Swap height and projection to sample toward the facade.
+    position.set([x, z, h], i)
+    if (detail[i + 2] > 9.125 && h < 2 && z > -2) {
+      const [p, q, w] = spec.sources[0].projection.map(([r, s, t, k]) => r*x + s*h + t*z + k)
+      small.push([p / w, q / w])
+    }
+  }
+  // Near end, not the side wall: glass left of the pipe in the 960 px source.
+  for (const x of [409, 428]) for (const y of [677, 710]) {
+    assert.ok(small.some(([p, q]) => Math.hypot(p - x, q - y) < 7), `lean-to corner ${x},${y}`)
+  }
+  const depth = indexSurface(position, index)
+  const pane = depth(5.26, 3.84), casing = depth(5.84, 3.84), edge = depth(5.97, 3.84)
+  assert.ok(pane > 0.02 && casing > pane + 0.06 && edge > casing + 0.02)
+})

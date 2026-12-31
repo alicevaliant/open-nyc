@@ -1,4 +1,6 @@
 import { rowFrame } from '../../row-frame.js'
+import { bars } from '../../kit/bars.js'
+import { trimBands } from '../../kit/trim.js'
 import { panel } from '../../kit/panel.js'
 
 // The camera looks past the chimney of the small northwest wing toward the steeple.
@@ -17,22 +19,26 @@ function siding(f, height) {
   for (const a of [0, w-0.28]) box(a, 0.44, -0.01, a+0.28, height, 0.059, lip)
 }
 
-function light(f, x, w, y, h, rows) {
+function light(f, x, w, y, h, rows, upper = 0x646261) {
   const { box } = f, a = x-w/2, b = x+w/2
-  panel(f, a, y, b, h, 0.037, 0x646261, 9.25)
+  // The exposed end sash reads much lighter above its first meeting rail.
+  const split = y + 4*(h-y)/rows
+  panel(f, a, y, b, split, 0.037, 0x57575a, 9.25)
+  panel(f, a, split, b, h, 0.037, upper, 9.25)
   for (let i = 1; i < rows; i++) {
     const t = y + i*(h-y)/rows
     if (i%4 === 0) box(a, t-0.038, 0.043, b, t+0.038, 0.125, paint)
-    else panel(f, a, t-0.013, b, t+0.013, 0.065, lip)
+    else panel(f, a, t-0.02, b, t+0.02, 0.072, lip)
   }
-  for (let i = 1; i < 5; i++) {
-    const t = a+w*i/5
-    panel(f, t-0.014, y, t+0.014, h, 0.062, lip)
-  }
+  // Keep the edges shallow so they do not close up the panes down the return.
+  bars(f, { x: a, count: 4, pitch: w/5, first: 1 }, [[0.017*w, y, h, 0.035, 0.059, lip]])
   for (const t of [a-0.095, b]) box(t, y-0.1, 0, t+0.095, h+0.155, 0.178, lip)
-  box(a-0.124, y-0.125, 0, b+0.124, y, 0.201, paint)
-  box(a-0.142, h, 0, b+0.142, h+0.21, 0.158, paint)
-  box(a-0.204, h+0.21, 0, b+0.204, h+0.287, 0.249, lip)
+  trimBands(f, a, b, [
+    [y-0.125, y, 0.124, 0, 0.201, paint],
+    [h, h+0.158, 0.126, 0, 0.163, paint],
+    [h+0.158, h+0.218, 0.159, 0, 0.209, shade],
+    [h+0.218, h+0.287, 0.204, 0, 0.249, lip],
+  ])
 }
 
 function diamond(f) {
@@ -40,13 +46,22 @@ function diamond(f) {
   function rect(l, y, r, h, z, c, k) {
     f.face([point(l, y, z), point(r, y, z), point(r, h, z), point(l, h, z)], c, k)
   }
-  for (const [w, z, c] of [[2.86, 0.052, shade], [2.71, 0.073, lip], [2.23, 0.092, shade]]) {
-    rect(-w, -w, w, w, z, c)
+  // Follow the mitres from the glass out to the back edge of the casing.
+  const corners = (w, z) => [point(-w, -w, z), point(w, -w, z), point(w, w, z), point(-w, w, z)]
+  let inner = corners(2, 0.038)
+  for (const [w, z, color] of [[2, 0.126, shade], [2.56, 0.126, lip], [2.56, 0.161, shade],
+    [2.82, 0.161, paint], [2.82, 0, shade]]) {
+    const outer = corners(w, z)
+    for (let i = 0; i < 4; i++) {
+      const j = (i+1)%4
+      f.face([inner[i], inner[j], outer[j], outer[i]], color)
+    }
+    inner = outer
   }
-  rect(-2, -2, 2, 2, 0.111, dark, 9.375)
+  rect(-2, -2, 2, 2, 0.038, dark, 9.375)
   for (let i = -1; i <= 1; i++) {
-    rect(i-0.065, -2, i+0.065, 2, 0.13, paint)
-    rect(-2, i-0.065, 2, i+0.065, 0.146, paint)
+    rect(i-0.078, -2, i+0.078, 2, 0.069, paint)
+    rect(-2, i-0.078, 2, i+0.078, 0.081, paint)
   }
 }
 
@@ -158,6 +173,27 @@ function tower(f) {
   face([[x-0.73, 26.408, z], [x-0.18, 26.318, z], [x-0.18, 26.204, z], [x-0.73, 26.13, z]], 0xb19657)
 }
 
+function leanTo(f) {
+  const { box, face } = f
+  box(0.245, -1.16, 0, 2.166, 2.18, 1.037, paint)
+  box(0.19, 2.024, 0, 2.218, 2.184, 1.099, shade)
+  box(0.151, 2.18, 0, 2.25, 2.317, 1.184, metal)
+  for (let y = 0.18; y < 2; y += 0.211) {
+    panel(f, 0.245, y, 2.166, y+0.02, 1.048, shade)
+    face([[0.235, y, 0], [0.235, y, 1.037], [0.235, y+0.02, 1.037], [0.235, y+0.02, 0]], shade)
+  }
+  // The small light is left of the pipe, on the near end, not facing the stairs.
+  face([[0.215, 0.945, 0.45], [0.215, 0.945, 0.94],
+    [0.215, 1.76, 0.94], [0.215, 1.76, 0.45]], dark, 9.375)
+  for (const z of [0.38, 0.94]) box(0.148, 0.94, z, 0.25, 1.76, z+0.07, lip)
+  box(0.124, 0.882, 0.34, 0.25, 0.945, 1.044, dark)
+  box(0.142, 1.76, 0.364, 0.25, 1.834, 1.026, lip)
+  box(0.116, 1.834, 0.348, 0.25, 1.876, 1.042, shade)
+  box(0.746, 0.035, 1.063, 0.856, 1.852, 1.173, dark)
+  box(0.689, 1.74, 1.031, 0.913, 1.796, 1.19, metal)
+  box(0.746, 1.838, 1.095, 0.856, 2.216, 1.226, dark)
+}
+
 function landing(f) {
   const { box, face } = f
   box(3.698, -1.16, -0.064, 5.122, 0.81, 1.562, stone)
@@ -176,10 +212,7 @@ function landing(f) {
   panel(f, 3.964, 0.87, 4.924, 3.083, 0.096, lip)
   box(3.793, 3.17, 0, 5.08, 3.274, 0.197, paint)
   light(f, 3.161, 0.758, 2.31, 4.36, 8)
-  box(0.245, -1.16, 0, 2.166, 2.18, 1.037, paint)
-  box(0.151, 2.18, 0, 2.25, 2.317, 1.184, metal)
-  panel(f, 0.896, 0.934, 1.655, 1.791, 1.051, dark, 9.375)
-  box(0.789, 0.862, 1.023, 1.738, 0.934, 1.156, metal)
+  leanTo(f)
 }
 
 function shrub(f, x, z, r, h) {
@@ -215,7 +248,7 @@ export function draw(batch, {ring}) {
       wall.box(x-0.49, 6.916, 0, x+0.49, 7.088, 0.261, lip)
     }
   }
-  light(gable, 12.31, 1.207, 1.79, 5.75, 12)
+  light(gable, 12.31, 1.207, 1.79, 5.75, 12, 0x898781)
   for (const d of [3.37, 7.28, 10.97, 14.482]) light(long, d, 1.183, 1.79, 5.75, 12)
   pediment(gable)
   diamond(f)

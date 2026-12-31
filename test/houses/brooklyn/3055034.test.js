@@ -33,6 +33,33 @@ test('Clinton Avenue sash recesses and the boarded arch between roundels', () =>
   near(hit(5.085, 4.175, -1).d, -0.234)
 })
 
+test('inclined sill supports, relieved roundels and a separate carved crest on Clinton', () => {
+  for (const x of [3.08, 7.14]) {
+    near(hit(x, 0.81, -1).d, -0.135)
+    for (const s of [-1, 1]) {
+      const support = x + s * 0.606
+      assert.ok(hit(support, 0.78, -1).d > hit(support, 0.95, -1).d)
+      near(hit(support, 0.95, -1).d, -0.272)
+      near(hit(x + s * 0.45, 3.69, -1).d, -0.218)
+    }
+  }
+  near(hit(5.18, 8.45, -1).d, -0.327)
+  near(hit(5.18, 8.9, -1).d, -0.344)
+})
+
+test('the near garden arch is recessed through the spring, with its rail below it', () => {
+  const bow = inwardPoints(position, spec.ring.slice(2))
+  const probe = (x, y) => depthHit(bow, index, detail, [x, y, -0.5], [0, 0, 1])
+  for (const y of [1.91, 2.67, 3.36]) {
+    const glass = probe(1.61, y)
+    near(glass.d, 0.21)
+    near(glass.kind, 9.25)
+  }
+  near(probe(1.61, 2.38).d, 0.115)
+  near(probe(1.61, 3.735).d, -0.154)
+  near(probe(2.106, 3.825).d, 0)
+})
+
 test('cross hip, three stacks, two low wings and the mapped southern bow', () => {
   near(top(5.11, 10), 15.15)
   near(top(5.1, 7.1), 17.66)

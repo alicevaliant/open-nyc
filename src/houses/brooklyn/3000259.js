@@ -2,20 +2,21 @@ import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
 
-const stone = 0xa79288, shade = 0x766460, pale = 0xc9c1b6, seal = 0x554d4e
+const stone = 0x9e908b, shade = 0x766460, pale = 0xc9c1b6, seal = 0x554d4e
 const sash = 0x373c42, silver = 0xaca697, glass = 0x829aaa, blue = 0x697884
 
 // Local survey coordinates [south, east]. The deep bite out of the south
 // edge is occupied by a different map feature, not a second roof here.
-function mass(f, path, y, h, color) {
+function mass(f, path, y, h, color, overDrive = false) {
   const at = (i, height) => [path[i][0], height, -path[i][1]]
   const ids = earcut(path.flat())
   for (let i = 0; i < ids.length; i += 3) {
     const tri = ids.slice(i, i + 3)
     f.face(tri.map((j) => at(j, h)), 0x85817d, 5)
-    if (y > 0) f.face(tri.map((j) => at(j, y)), seal)
+    if (overDrive) f.face(tri.map((j) => at(j, y)), seal)
   }
-  for (let i = 0; i < path.length; i++) {
+  // Only the cantilever exposes its underside. Its first two sides are ribbon walls.
+  for (let i = overDrive ? 2 : 0; i < path.length; i++) {
     const j = (i + 1) % path.length
     f.face([at(i, y), at(j, y), at(j, h), at(i, h)], color)
   }
@@ -39,15 +40,63 @@ function upper(f, top) {
     f.box(l, top + 0.64, z - 0.29, r, top + 2.04, z, pale)
 }
 
-function ribbon(f, x, r, n, z) {
-  panel(f, x, 5.6, r, 8.59, z, blue)
-  panel(f, x, 6.23, r, 8.59, z + 0.015, glass, 9.375)
-  for (let i = 0; i <= n; i++) {
-    const a = x + (r - x) * i / n
-    f.box(a - 0.035, 5.6, z - 0.04, a + 0.035, 8.62, z + 0.09, sash)
-    panel(f, a - 0.02, 5.6, a + 0.02, 8.62, z + 0.1, silver)
+// The two exposed walls of the room over the drive. Leave openings in
+// the stone and take the jambs back to the glass, including the spandrels.
+function ribbonWall(f, banks, lights, low) {
+  const sill = 5.6, head = 8.59, back = lights === 2 ? -0.085 : -0.045
+  const joint = 0x847975
+  function pier(l, r) {
+    panel(f, l, sill, r, head, 0, stone)
+    for (const y of [6.36, 7.11, 7.86]) panel(f, l, y, r, y + 0.027, 0.014, joint)
   }
-  panel(f, x, 8.54, r, 8.6, z + 0.045, seal)
+  panel(f, 0, 4.3, f.length, sill, 0, stone)
+  panel(f, 0, head, f.length, low, 0, stone)
+  for (const y of [4.78, sill, head, 9.34, 10.05])
+    panel(f, 0, y - 0.024, f.length, y, 0.014, joint)
+  for (let x = 1.46; x < f.length; x += 1.46) {
+    panel(f, x, 4.3, x + 0.024, sill, 0.018, joint)
+    panel(f, x, head, x + 0.024, 10.5, 0.018, joint)
+    if (!banks.some(([l, r]) => x + 0.024 > l && x < r))
+      panel(f, x, sill, x + 0.024, head, 0.018, joint)
+  }
+  f.box(0, 4.27, -0.09, f.length, 4.34, 0.01, sash)
+  let end = 0
+  for (const [l, r] of banks) {
+    pier(end, l)
+    end = r
+    for (const y of [sill, head])
+      f.face([[l, y, 0], [r, y, 0], [r, y, back], [l, y, back]], shade)
+    panel(f, l, sill, r, 6.23, back, blue)
+    if (lights === 2) {
+      // South pair: pale shades stop partway down, dark glazing below.
+      const mid = (l + r) / 2
+      panel(f, l, 6.23, mid, 7.02, back, 0x26373e, 9.375)
+      panel(f, mid, 6.23, r, 7.02, back, 0x48595e, 9.375)
+      panel(f, l, 7.02, r, head, back, 0x81918b)
+    } else panel(f, l, 6.23, r, head, back, glass, 9.375)
+    for (let i = 0; i <= lights; i++) {
+      const x = l + (r - l) * i / lights
+      const jamb = i === 0 || i === lights
+      const fin = lights === 2 ? 0.09 : 0.052
+      f.box(x - 0.04, sill, back, x + 0.04, head, jamb ? 0.015 : fin, sash)
+      if (!jamb) panel(f, x - 0.03, sill, x + 0.03, head, fin + 0.01, silver)
+    }
+    panel(f, l, head - 0.06, r, head, back + 0.018, sash)
+  }
+  pier(end, f.length)
+}
+
+// Single narrow lights at the junction with the tower, not the paired
+// lights of the west elevation. Only the first three are in the frame.
+function upperReturn(side) {
+  for (let j = 0; j < 3; j++) {
+    const y = 10.64 + 3.41 * j
+    const head = y + 2.32
+    for (const h of [y, head]) panel(side, 4.5, h, 13.22, h + 0.035, 0.024, 0xaca399)
+    panel(side, 13.22, y, 14.45, y + 0.57, 0.032, blue)
+    panel(side, 13.22, y + 0.57, 14.45, head, 0.052, 0x40585e, 9.375)
+    side.box(13.18, y, 0, 13.25, head, 0.09, sash)
+  }
 }
 
 function entrance(f, side) {
@@ -103,7 +152,7 @@ export function draw(batch, spec) {
   f.box(0, low, -0.25, 35.78, 10.5, 0, stone)
   f.box(8.8, 10.5, -0.25, 26.3, 11.6, 0, stone)
   upper(f, top)
-  mass(f, [[44.83, 0.34], [71.56, 0], [71.92, 14.48], [44.9, 14.36]], 4.3, low, stone)
+  mass(f, [[44.83, 0.34], [71.56, 0], [71.92, 14.48], [44.9, 14.36]], 4.3, low, stone, true)
   entrance(f, side)
   west.box(0, low, -0.28, west.length, 10.55, 0, stone)
   west.box(9.15, 10.55, -0.29, 18.77, 11.6, 0, stone)
@@ -111,14 +160,8 @@ export function draw(batch, spec) {
   side.box(0, 10.55, -0.26, 1.45, 11.1, 0, stone)
   side.box(1.45, 10.89, -0.11, 4.5, 10.95, -0.05, sash)
   for (let j = 0; j < 19; j++) side.box(1.48 + j * 0.16, 10.55, -0.1, 1.5 + j * 0.16, 10.92, -0.07, sash)
-  for (const plane of [west, side]) {
-    for (let y = 4.78; y < 10.5; y += 0.83)
-      panel(plane, 0, y, plane.length, y + 0.02, 0.016, shade)
-    for (let x = 1.46; x < plane.length; x += 1.46)
-      panel(plane, x, 4.3, x + 0.02, 10.5, 0.018, shade)
-    plane.box(0, 4.27, -0.09, plane.length, 4.34, 0.01, sash)
-  }
-  for (const x of [0.9, 9.85, 18.97]) ribbon(west, x, x + 6.4, 5, 0.031)
-  ribbon(side, 1.5, 4.2, 2, 0.034)
+  ribbonWall(west, [[0.9, 7.3], [9.85, 16.25], [18.97, 25.37]], 5, low)
+  ribbonWall(side, [[1.5, 4.2]], 2, low)
+  upperReturn(side)
   for (const x of [6.34, 6.98]) side.box(x, 7.76, 0, x + 0.22, 8.2, 0.26, silver)
 }

@@ -86,3 +86,28 @@ test('paired second floor, three-plane bays and a recessed entry behind the cano
   near(front(4.08, 3.15).d, -1.408)
   near(top(4.8, -1.3).y, 4.96)
 })
+
+test('rounded porch knees clear a recessed arched fanlight', () => {
+  const light = front(4.97, 3.79)
+  assert.equal(light.kind, 9.375)
+  near(light.d, 0.243)
+  for (const sign of [-1, 1]) {
+    near(front(4.97 + sign * 0.48, 3.79).d, -0.03)
+    near(front(4.97 + sign * 0.75, 4.19).d, -1.408)
+  }
+})
+
+test('divided pairs below the fan-headed dormer and two dentilled caps', () => {
+  for (const x of [2.04, 4.97, 8.55]) {
+    for (const offset of [-0.36, 0.36]) {
+      near(front(x + offset, 5.89).d, 0.111)
+      near(front(x + offset, 6.77).d, 0.111)
+    }
+  }
+  assert.equal(front(5.44, 10.37).kind, 9.375)
+  for (const x of [4.608, 6.272]) assert.equal(front(x + 0.075, 9.2).kind, 9.375)
+  for (const x of [1.81, 9.58]) {
+    near(front(x, 12.31).d, 0.339)
+    near(front(x + 0.065, 12.31).d, 0.263)
+  }
+})

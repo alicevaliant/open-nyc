@@ -54,3 +54,36 @@ test('Lafayette: belfry, turret, nave pitch, stairs and carved openings', () => 
   assert.equal(front(7.52,11.24).kind,9.375)
   assert.equal(front(4.62,10.26).kind,9.375)
 })
+
+test('Lafayette: the two visible stair sills rise around the first fold', () => {
+  // Probe each wall along its own normal. The front bay is off-centre.
+  const a = spec.ring[1], b = spec.ring[2]
+  const w = length * TILE / 4096, dx = b[0] - a[0], dz = b[1] - a[1]
+  const span = Math.hypot(dx,dz), c = (dx*u + dz*v)/span, t = (dz*u - dx*v)/span
+  function corner(y) {
+    const x = span * TILE / 8192
+    const p = hit([w + c*x - t,y,t*x + c], [t,0,-c])
+    return (p.out - t*x)/c
+  }
+  near(front(12,4.27).out,0.19)
+  near(front(12,4.6).out,0.025)
+  near(corner(4.6),0)
+  near(corner(5.09),0.19)
+  near(corner(5.4),0.025)
+  near(front(12,8.11).out,0.19)
+  near(corner(8.11),0.19)
+  near(front(12,9.65).out,0.025)
+  near(front(11.4,9.65).out,0.135)
+  near(corner(9.65),0.025)
+})
+
+test('Lafayette: eight recessed panes around the central eye, not one sheet of glass', () => {
+  near(front(4.6,14.25).out,0.065)
+  near(front(4.6,14.76).out,0.175)
+  for (let i = 0; i < 8; i++) {
+    const a = (i + 0.5)*Math.PI/4, x = 4.6 + 0.95*Math.cos(a), y = 14.25 + 0.95*Math.sin(a)
+    near(front(x,y).out,0.065)
+    near(front(x+0.33,y).out,0.175)
+  }
+  near(front(4.6,12.65).out,0.018)
+})

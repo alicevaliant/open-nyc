@@ -81,7 +81,7 @@
         667
       ],
       "sha256": "2adab930ebbd7cca03dfc50546c4b2972cb9014ba75e51aca7a85bbbca279ff9",
-      "observed": "Southeast view: warm light masonry with alternating brown corner blocks and arch stones; tall square bell stage under red pyramid at left, polygonal bay under dark patterned cap at right. Triple round-headed recessed portals with RUGGED CROSS / BAPTIST / CHURCH lettering, stone stair and iron rails. Above: paired flanking lights and a wheel with smaller circular lights over three lancets. Low cross finials, blue-grey service doors at right. Fence and boards obscure much of the base.",
+      "observed": "Southeast view: warm light masonry with alternating brown corner blocks and arch stones; tall square bell stage under red pyramid at left, polygonal bay under dark patterned cap at right. Triple round-headed recessed portals with RUGGED CROSS / BAPTIST / CHURCH lettering, stone stair and iron rails. Above: paired flanking lights and a wheel of eight circular lights around a larger pane, with dark gaps above three round heads. On the right turret, two short lower windows step up around the corner (sill centres near 374,446 and 413,421 px). The three upper windows share a stepped sill. Broad brown jambs run to the folds, with seven courses clearest on the middle facet and pale arcs over the fan stones. Low cross finials, blue-grey service doors at right. Fence and boards obscure much of the base.",
       "anchors": [
         [
           -2.77,
@@ -296,7 +296,7 @@
           395.0
         ]
       ],
-      "comparison": "[x, height, outward, u, v] in metres and preview pixels from upper left. Robust oblique camera using estimated roof, shoulder and base anchors, including obscured feet: centre (22.86,1.65,16.75), focal length 542.46 px, yaw −0.79162 relative to inward, elevation 0.3390 and clockwise roll 0.0027 radians. Seventeen separate controls on glass edges, wheel limits, pier axes and arch bands: median/max 2.60/6.57 px after moving the flank axes from 1.60/7.60 to 1.49/7.71 m and narrowing them. Largest residual at bottom of wheel. Not a lens calibration or holdout."
+      "comparison": "[x, height, outward, u, v] in metres and preview pixels from upper left. Robust oblique camera using estimated roof, shoulder and base anchors, including obscured feet: centre (22.86,1.65,16.75), focal length 542.46 px, yaw −0.79162 relative to inward, elevation 0.3390 and clockwise roll 0.0027 radians. Seventeen separate controls on glass edges, wheel limits, pier axes and arch bands: median/max 2.60/6.57 px after moving the flank axes from 1.60/7.60 to 1.49/7.71 m and narrowing them. Largest residual at bottom of wheel. Not a lens calibration or holdout. With the same camera, ten approximate turret sill centres and crowns (three upper lights and two lower) give about 4 px median and 6 px maximum error after fitting. The upper rearward edge is indistinct."
     }
   ],
   "fit": {
@@ -306,6 +306,6 @@
   },
   "caveats": [
     "Conflicting names; lettering reflects only the photograph. Forecourt fence and notices omitted. Stair run, ironwork, colour, carved details and reveals estimated.",
-    "Tower extrapolated around hidden faces, right cap simplified. Side and back openings unknown. No claim for interior or exact finial heights."
+    "Tower extrapolated around hidden faces, right cap simplified. The third lower turret light is extrapolated. Sill profiles, round-light bevels and glass depths are estimates. Side and back openings unknown. No claim for interior or exact finial heights."
   ]
 }

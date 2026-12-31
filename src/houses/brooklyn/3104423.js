@@ -7,7 +7,7 @@ import { trimBands } from '../../kit/trim.js'
 // 5224 Tilden Avenue. The enclosing wall stops at the balcony floor;
 // the upstairs doors and lights are a full two metres behind its edge.
 const brick = 0x904d41, chalk = 0xece9df, pearl = 0xd2d2d0, iron = 0xc4c7c4
-const red = 0x9f3c36, deep = 0x663631, metal = 0x999b9b
+const red = 0x9f3c36, deep = 0x663631, metal = 0x656469
 
 function bond(f, l, y, r, h, z) {
   panel(f, l, y, r, h, z, brick)
@@ -20,15 +20,35 @@ function bond(f, l, y, r, h, z) {
   }
 }
 
-function grilleCurl({ face }, x, y, z, radius, sign) {
-  const edge = ironScroll({ radius, segments: 16, sweep: 16 * Math.PI / 6, taper: 16 / 22 }, (cos, sin, r) => {
-    const point = t => [x + sign * cos * t, y + sin * t, z]
-    return [point(r), point(r + 0.014)]
-  })
+function ironStrip({ face }, edge) {
   for (let i = 1; i < edge.length; i++) {
-    const [inner, outer] = edge[i - 1], [nextInner, nextOuter] = edge[i]
-    face([inner, nextInner, nextOuter, outer], iron)
+    const [a, b] = edge[i - 1], [c, d] = edge[i]
+    face([a, c, d, b], iron)
   }
+}
+
+// The four branches fan out from a knot right of centre at the lower rail.
+function doorGrille(f) {
+  for (const [x, y, radius, sign] of [
+    [4.53, 3.30, 0.145, 1], [5.10, 3.31, 0.134, -1],
+    [4.51, 2.78, 0.117, 1], [5.12, 2.85, 0.103, -1],
+  ]) {
+    const curl = ironScroll({ radius, segments: 16, sweep: 8, taper: 0.74 }, (cos, sin, r) => {
+      const point = t => [x + sign * cos * t, y + sin * t, 0.009]
+      return [point(r), point(r + 0.018)]
+    })
+    const stem = [0, 0.25, 0.5, 0.75].map(t => [0, 0.018].map(w => [
+      x + sign * (radius + w) + (4.99 - x - sign * radius) * (1 - t) ** 2,
+      2.56 + t * (y - 2.56), 0.009,
+    ]))
+    ironStrip(f, [...stem, ...curl])
+  }
+  f.box(4.952, 2.512, -0.046, 5.028, 2.599, 0.017, iron)
+  // Only the broad loop below the knot is legible behind the stair rail.
+  ironStrip(f, ironScroll({ radius: 0.25, segments: 20, start: 0.88, sweep: 6, taper: 0.43 }, (cos, sin, r) => {
+    const point = t => [4.83 + cos * t, 2.352 + sin * t, 0.009]
+    return [point(r), point(r + 0.018)]
+  }))
 }
 
 function lights(f, l, y, r, h, z, n, upper = false) {
@@ -42,14 +62,30 @@ function lights(f, l, y, r, h, z, n, upper = false) {
     box(x - 0.052, y, z - 0.13, x + 0.052, h, z + 0.029, chalk)
     if (!i) continue
     const a = x - width + 0.052, b = x - 0.052, mid = (h + y) / 2
-    panel(f, a, y, b, h, z - 0.107, upper ? 0x353e4a : 0x364553, 9.375)
-    box(a, mid - 0.021, z - 0.108, b, mid + 0.021, z - 0.052, chalk)
+    if (upper) {
+      panel(f, a, y, b, h, z - 0.107, 0x353e4a, 9.375)
+    } else {
+      // White inner stops step back twice, with the undivided lower
+      // glass ahead of the six-light upper sash.
+      panel(f, a, y, b, mid, z - 0.107, 0x364553, 9.375)
+      panel(f, a, mid, b, h, z - 0.127, 0x52616d, 9.375)
+      sashFrame(f, a, y, b, mid, {
+        stiles: [0.043, z - 0.118, z - 0.009, chalk],
+        rails: [0.068, z - 0.116, z - 0.012, chalk], at: [y], inset: 0.043,
+      })
+      sashFrame(f, a, mid, b, h, {
+        stiles: [0.043, z - 0.13, z - 0.047, pearl],
+        rails: [0.078, z - 0.128, z - 0.048, pearl], at: [h - 0.078], inset: 0.043,
+      })
+    }
+    box(a, mid - 0.021, z - 0.13, b, mid + 0.021, z - (upper ? 0.052 : 0.031), chalk)
+    const bar = upper ? 0.009 : 0.013
     for (const k of [1, 2]) {
       const v = a + k * (b - a) / 3
-      panel(f, v - 0.009, mid, v + 0.009, h, z - 0.082, pearl)
+      panel(f, v - bar, mid, v + bar, h, z - 0.082, pearl)
     }
     const rail = (mid + h) / 2
-    panel(f, a, rail - 0.009, b, rail + 0.009, z - 0.079, pearl)
+    panel(f, a, rail - bar, b, rail + bar, z - 0.079, pearl)
   }
 }
 
@@ -79,11 +115,7 @@ function front(f) {
   sashFrame(f, 4.39, 2.1, 5.25, 3.5, {
     rails: [0.041, -0.134, -0.036, chalk], at: [2.1, 2.56, 3.02, 3.46],
   })
-  for (const sign of [-1, 1]) {
-    for (const y of [2.33, 2.89, 3.36]) grilleCurl(f, 4.82 + sign * 0.321, y, 0.009, 0.101, sign)
-    const edge = (y, t) => [4.82 + sign * t, y, 0.012]
-    face([edge(2.12, 0), edge(2.12, 0.017), edge(3.45, 0.253), edge(3.45, 0.232)], iron)
-  }
+  doorGrille(f)
   for (const x of [3.53, 5.71]) {
     box(x - 0.069, 3.35, 0, x + 0.069, 3.58, 0.075, 0x584b40)
     box(x - 0.042, 3.38, 0.06, x + 0.042, 3.55, 0.112, 0xddd2af)
@@ -96,26 +128,65 @@ function front(f) {
   box(3.255, 2.71, 0, 3.7, 2.84, 0.042, pearl)
 }
 
+// Two staggered rows of seam junctions on the flare. The end tiles
+// are cut at the returns; the bottom folds out over a stepped drip.
+function apron(f) {
+  const { face } = f
+  trimBands(f, 0, 5.88, [
+    [4.292, 4.35, 0, 0.12, 0.324, pearl],
+    [4.35, 4.395, 0, 0.046, 0.398, chalk],
+    [4.965, 5.06, 0, 0.04, 0.083, chalk],
+  ])
+  const point = (col, row, lift = 0) => [col * 0.245, 4.965 - row * 0.19, 0.06 + row * 0.105 + lift]
+  face([point(0, 0), point(24, 0), point(24, 3), point(0, 3)], 0xcecfcd)
+  for (const col of [0, 24]) {
+    face([point(col, 0), point(col, 3), [col * 0.245, 4.395, 0.06]], pearl)
+  }
+  for (let row = 0; row <= 3; row++) {
+    for (let col = 1 - row % 2; col <= 24; col += 2) {
+      const tile = []
+      if (col > 0) tile.push(point(col - 0.91, row, 0.012))
+      if (row > 0) tile.push(point(col, row - 0.91, 0.012))
+      if (col < 24) tile.push(point(col + 0.91, row, 0.012))
+      if (row < 3) tile.push(point(col, row + 0.91, 0.012))
+      if (tile.length === 2) tile.push(point(col, row, 0.012))
+      face(tile, chalk)
+    }
+  }
+}
+
+// Each standard carries three S's; the diagonal joins opposite ends
+// of the same curl, half-turned about the midpoint of the pair.
+function scrollPair(f, x, y) {
+  const ends = []
+  for (const s of [-1, 1]) {
+    const strip = ironScroll({ radius: 0.062, segments: 16, start: 0.62, sweep: -8, taper: 0.73 }, (cos, sin, r) => {
+      const p = t => [x + s * cos * t, y + s * (sin * t - 0.105), 0.083]
+      return [p(r - 0.007), p(r + 0.007)]
+    })
+    ends.push(...strip[0])
+    ironStrip(f, strip)
+  }
+  f.face(ends, iron)
+}
+
 function balcony(f) {
   const { box, face, length: w } = f
   box(0, 4.04, -2.16, w, 4.42, 0.055, chalk)
   box(-0.04, 4.29, -2.16, w, 4.39, 0.18, pearl)
-  box(-0.04, 4.41, -2.16, w, 4.49, 0.19, chalk)
+  box(-0.04, 4.39, -2.16, w, 4.49, 0.06, chalk)
   box(0, 4.49, -0.084, 5.88, 5.06, 0.06, pearl)
   for (const x of [0, 5.78]) {
     box(x, 4.49, -2.16, x + 0.1, 5.06, -0.084, pearl)
     for (const z of [-1.96, -1.03]) box(x, 5.05, z, x + 0.103, 5.56, z + 0.098, chalk)
     for (const y of [5.17, 5.39]) box(x, y, -2.16, x + 0.091, y + 0.09, -0.045, chalk)
   }
-  for (let i = 0; i < 9; i++) {
-    const x = 0.326 + i * 0.652
-    face([[x, 4.511, 0.067], [x + 0.319, 4.775, 0.067], [x, 5.044, 0.067], [x - 0.319, 4.775, 0.067]], chalk)
-  }
+  apron(f)
   for (const x of [0.28, 1.62, 2.98, 4.32, 5.75]) box(x, 5.05, -0.042, x + 0.092, 5.55, 0.062, chalk)
   for (const y of [5.17, 5.39]) box(0.14, y, -0.041, 5.84, y + 0.09, 0.049, chalk)
   for (const x of [0.22, 2.06, 3.96, 5.79]) {
     for (const a of [x - 0.074, x + 0.055]) box(a, 5.06, 0.06, a + 0.019, 6.65, 0.091, iron)
-    for (let i = 0; i < 7; i++) grilleCurl(f, x, 5.17 + i * 0.209, 0.083, 0.064, i % 2 ? -1 : 1)
+    for (const y of [5.35, 5.84, 6.33]) scrollPair(f, x, y)
   }
   // Left side screen, visible through the open iron standard.
   for (let i = 0; i < 19; i++) {
@@ -142,7 +213,10 @@ function balcony(f) {
   }
   for (const x of [0.01, 2.03, 3.92, 5.7]) panel(f, x, 6.575, x + 0.061, 6.74, 0.188, pearl)
   for (let x = 0.18; x < 5.87; x += 0.63) {
-    face([awning(x, -0.16, -0.12), awning(x + 0.035, -0.16, -0.12), awning(x + 0.035, 2.15, -0.12), awning(x, 2.15, -0.12)], 0x656362)
+    const rib = (offset, height) => [awning(x + offset, -0.18, height), awning(x + offset, 2.15, height)]
+    const [a, b] = rib(0, -0.11), [c, d] = rib(0.018, -0.154), [e, g] = rib(0.065, -0.11)
+    face([a, b, d, c], 0x414145)
+    face([c, d, g, e], 0x535258)
   }
 }
 
