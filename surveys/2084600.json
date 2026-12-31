@@ -85,7 +85,7 @@
         720
       ],
       "sha256": "d8d2db5f8396d7d6599c5c66f0f1fc5ee930967dbf744ae6c841ce0c91de2089",
-      "observed": "The west end is rough dark stone with brown bands. Pointed arch with three tall lights, curved tracery and small round figures. A separate tiny pointed opening peeks through the foliage above. Lower right pair of arched lights beneath a slate roof with three rose stripes, brown stack and stone verge. A small pale spire and cross stand behind. Tree masks the top; shrubs conceal the sill and ground. No entrance established.",
+      "observed": "The west end is rough dark stone with brown bands. The projecting pointed arch ends in two dark round stops. Three tall lights have cusped heads. Two small round figures flank a pointed central one, with a fork above it. A separate tiny pointed opening peeks through the foliage above. The pair under the lower right eave has square surrounds. In the clearer left opening, a narrow point rises between two low curved shoulders, with triangular panels above them. The slate roof has three rose stripes, a brown stack and a stone verge. A small pale spire and cross stand behind. Tree masks the top; shrubs conceal the sill and ground. No entrance established.",
       "projection": [
         [
           512.317687,
@@ -112,8 +112,9 @@
   "fit": {
     "source": "USGS NY_NewYorkCity EPT levels 0–8",
     "frame": "x along first 12.75 m edge, d inward, heights above median of 36 class 2 points at x 0–12.75 and d −6 to 0 (62.06 m, range 61.92–62.22). The ground falls farther out, median 61.53 at d −12 to −10. Display flattens grade.",
+    "tracery": "On the west wall projection, the three heads meet the upper tracery near (381,429), (422,422) and (461,415); the fork begins near (421,385). The left wing light has shoulders near (707,597) and (730,596) below a point at (716,577). The projected trim follows those seven marks within about three pixels. These marks guided the fit.",
     "roof": "Classes 1 and 17. Robust nonlinear least squares, soft L1 loss with 0.06 m scale. Fit a two-sided pitch. Withhold alternating 1 m strips along each ridge by floor coordinate modulo five, rotating through all strips. Nave x 1.5–9.4, d 1–11.7: 135 predictions, median absolute error 0.185 m, 124 within 0.5 m. Full fit 12.451 − 1.502 |x − 5.126|. Transept x −3 to 0 and 10–14, d 12–20: 73 predictions, median 0.226 m, 61 within 0.5 m. Full fit 12.551 − 1.581 |d − 16.155|. Checks exclude the crossing and front edge.",
     "ends": "Low right roof x 10–13, d 0–3.7: 6.87 − 1.51 |d − 1.76| fits 14/16 returns within 0.5 m without holdout. Tall west peak to 18.61 m at x 5.29, d 0.4; flanks near x 3.5 and 6.5 about 14 m. Crossing peak 16.53 m at x 5.3 and d 16.24; top cross estimated. Second smaller transverse gable near d 22.4 about 8.9 m. Rear returns mixed, including isolated heights over 23 m, not read as roof."
   },
-  "caveats": "Trees hide the belfry crest, glass sill and foot of the wall. The scan constrains that crest, not its ornament or openings. Surface stones, glazing pattern, extent of the lower wing, roof bands and stack depth approximate. Side and rear openings unseen and omitted. Transept ends, apse, spire and rear valley simplified. Number 5040 from map, not independently confirmed postal address."
+  "caveats": "Trees hide the belfry crest, glass sill and foot of the wall. The scan constrains that crest, not its ornament or openings. Moulding depths are inferred. The left wing opening supplies the profile of its partly obscured neighbour. Surface stones, glazing pattern, extent of the lower wing, roof bands and stack depth approximate. Side and rear openings unseen and omitted. Transept ends, apse, spire and rear valley simplified. Number 5040 from map, not independently confirmed postal address."
 }

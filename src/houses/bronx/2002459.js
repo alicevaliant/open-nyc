@@ -1,3 +1,5 @@
+import { traceryBar } from '../../kit/rake.js'
+import { turned } from '../../kit/profiles.js'
 import { rowFrame } from '../../row-frame.js'
 
 const brick = 0xa99d94, base = 0xbeb4a6, trim = 0xdad2c3, shadow = 0x625954
@@ -50,24 +52,32 @@ function wall(face, left, right, centres, side) {
   for (let i = 0; i < centres.length; i++) {
     const x = centres[i], entry = !side && i >= 2 && i <= 4
     const vent = side && (i === 1 || i === 2)
-    const z = entry ? 0.03 : 0.51
+    const z = entry ? 0.03 : 0.51, pane = entry ? 0x2e414e : glass
     const front = 0.73, spring = 10.21, sill = entry ? 1.14 : 1.91
+    // A third of a semicircle puts the vent edges on the quarter mullions.
+    const segments = vent ? 18 : 20
     const p = (j, r, d) => {
-      const a = Math.PI * j / 20
+      const a = Math.PI * j / segments
       return [x + r * Math.cos(a), spring + (r + 0.13) * Math.sin(a), d]
     }
-    for (let j = 0; j < 20; j++) {
+    for (let j = 0; j < segments; j++) {
       const l = p(j, 3.18, 0.53), r = p(j + 1, 3.18, 0.53)
       face([l, r, [r[0], 14.14, 0.53], [l[0], 14.14, 0.53]], brick)
       const a = p(j, 2.15, z), b = p(j + 1, 2.15, z)
-      face([a, b, [x, spring, z]], vent ? bronze : glass, vent ? 0 : 9.375)
+      if (vent) {
+        const blade = j >= segments / 3 && j < 2 * segments / 3
+        const strip = [a, b]
+        if (j < segments - 1) strip.push([b[0], spring, z])
+        if (j > 0) strip.push([a[0], spring, z])
+        face(strip, blade ? bronze : glass, blade ? 0 : 9.375)
+      } else face([a, b, [x, spring, z]], pane, 9.375)
       face([a, b, p(j + 1, 2.15, front), p(j, 2.15, front)], shadow)
       for (const [r, t, d, color] of [[2.15, 2.44, front, trim], [2.44, 3.18, 0.59, 0x91857b]]) {
         face([p(j, r, d), p(j + 1, r, d), p(j + 1, t, d), p(j, t, d)], color)
         face([p(j, t, d), p(j + 1, t, d), p(j + 1, t, 0), p(j, t, 0)], shadow)
       }
     }
-    panel(x - 2.15, sill, x + 2.15, spring, z, glass, 9.375)
+    panel(x - 2.15, sill, x + 2.15, spring, z, pane, 9.375)
     for (const sign of [-1, 1]) {
       const l = x + sign * 2.15, r = x + sign * 2.44
       face([[l, sill, z], [l, spring, z], [l, spring, front], [l, sill, front]], shadow)
@@ -78,15 +88,37 @@ function wall(face, left, right, centres, side) {
       panel(x - 2.44, 1.14, x + 2.44, sill, front, base)
       face([[x - 2.44, sill, front], [x + 2.44, sill, front], [x + 2.44, sill, 0], [x - 2.44, sill, 0]], trim)
     }
+    // Three lights to each tall panel. The heavy mullions stand proud of the fine grid.
+    const steel = entry ? 0xc5c3bc : 0xe7e4dc, step = (spring - 8.3) / 3
     for (let j = -3; j <= 3; j++) {
-      const dx = 2.15 * j / 4, t = vent ? spring : spring + 2.28 * Math.sqrt(1 - (j / 4) ** 2)
-      const w = j % 2 ? 0.028 : 0.045
-      panel(x + dx - w, entry ? 4.48 : sill, x + dx + w, t, z + 0.043, trim)
+      const u = x + 2.15 * j / 4, fine = j % 2 !== 0
+      const t = vent && Math.abs(j) === 1 ? spring : spring + 2.28 * Math.sqrt(1 - (j / 4) ** 2)
+      traceryBar({ face }, [u, entry ? 4.48 : sill], [u, t], fine ? 0.065 : 0.14,
+        z + (fine ? 0.046 : 0.12), steel, fine ? null : { back: z, shade: base })
     }
-    for (const y of [4.48, 6.39, 8.3, spring]) panel(x - 2.15, y - 0.06, x + 2.15, y + 0.06, z + 0.06, trim)
-    for (let y = vent ? 0.19 : 1.11; y < 2.24; y += vent ? 0.19 : 1.2) {
-      const w = 2.15 * Math.sqrt(1 - (y / 2.28) ** 2)
-      panel(x - w, spring + y, x + w, spring + y + 0.061, z + 0.061, trim)
+    for (const y of [4.48, 6.39, 8.3, spring]) {
+      traceryBar({ face }, [x - 2.15, y], [x + 2.15, y], 0.135, z + 0.135, steel, { back: z, shade: base })
+    }
+    for (let j = -8; j <= 2; j++) {
+      if (j % 3 === 0 || (vent && j > 0)) continue
+      const y = spring + j * step
+      const w = j < 0 ? 2.15 : 2.15 * Math.sqrt(1 - (j * step / 2.28) ** 2)
+      panel(x - w, y - 0.03, x + w, y + 0.03, z + 0.035, entry ? base : trim)
+    }
+    if (vent) {
+      // Only the third bay has a full-width perforated strip below the spring.
+      if (i === 2) {
+        panel(x - 2.15, spring - step, x + 2.15, spring, z + 0.015, bronze)
+        for (let j = 1; j <= 3; j++) {
+          const y = spring - j * step / 4
+          panel(x - 2.15, y - 0.035, x + 2.15, y + 0.035, z + 0.03, steel)
+        }
+      }
+      for (let y = 0.19; y < 2.24; y += 0.19) {
+        const w = Math.min(1.075, 2.15 * Math.sqrt(1 - (y / 2.28) ** 2))
+        face([[x - w, spring + y, z + 0.105], [x + w, spring + y, z + 0.105],
+          [x + w, spring + y + 0.08, z], [x - w, spring + y + 0.08, z]], steel)
+      }
     }
     if (entry) {
       for (let j = -2; j <= 2; j++) panel(x + j - 0.07, sill, x + j + 0.07, 4.41, z + 0.063, bronze)
@@ -95,20 +127,24 @@ function wall(face, left, right, centres, side) {
   }
 }
 
-function terrace({ box }) {
-  // Low balustrade flanks an open flight. Tread count and spindle profiles inferred.
+function terrace(f) {
+  const { box } = f
+  // Three open runs toward the pole, reflected across the stairs on the obscured wing.
   for (const [a, b] of [[0, 27.6], [54.25, 82.92]]) {
-    box(a, -1, -0.05, b, 1.14, 2.36, base)
-    box(a, 1.14, 1.78, b, 1.39, 2.36, brick)
+    box(a, -1, -0.05, b, 1.14, 2.25, base)
+    box(a, 0.57, 2.25, b, 1.14, 2.36, base)
+    box(a, 1.14, 1.78, b, 1.39, 2.4, brick)
     box(a, 2.09, 1.76, b, 2.24, 2.4, trim)
-    const span = (b - a) / 5
-    for (let i = 0; i < 5; i++) {
-      const x = a + i * span
-      box(x, 1.39, 1.79, x + 0.82, 2.09, 2.36, base)
-      for (let j = 1; j <= 10; j++) {
-        const u = x + 0.82 + j * (span - 0.82) / 11
-        box(u - 0.1, 1.39, 1.96, u + 0.1, 2.09, 2.24, base)
+    const along = x => a === 0 ? x : 55 + (26.86 - x)
+    let start = a === 0 ? a : b
+    for (const [l, r, count] of [[4.35, 8.85, 10], [10.8, 18.1, 16], [19.95, 26.08, 14]]) {
+      const end = along(l)
+      box(Math.min(start, end), 1.39, 1.79, Math.max(start, end), 2.09, 2.36, base)
+      for (let j = 0; j < count; j++) {
+        const u = along(l + (j + 0.5) * (r - l) / count)
+        turned(f, u, 2.1, { profile: [[1.39, 0.09], [1.68, 0.16], [2.09, 0.1]], color: base, segments: 4 })
       }
+      start = along(r)
     }
   }
   for (const x of [26.86, 55]) {

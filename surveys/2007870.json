@@ -61,7 +61,7 @@
         960,
         720
       ],
-      "observed": "Buff brick under a dark coping. Two tiers of dark glazing with four divisions across each of three broad front bays; two high rows of windows on the west return with a wide blank bay between one window group and the rear three. Taller entrance block, irregular red relief, bracket lights, red hanging flag and dark screened recess at right. The pole, foliage and parked cars hide parts of the lower windows and gate."
+      "observed": "Buff brick under a dark coping. Two tiers of dark glazing with four divisions across each of three broad front bays; two high rows of windows on the west return with a wide blank bay between one window group and the rear three. Taller entrance block, irregular red relief, bracket lights, red hanging flag and dark screened recess at right. In the first two front bays the vertical bars are visibly broader than the horizontal bars, with a shorter middle light upstairs. A dark course crosses each recessed field just below the pale band at the top. The relief has two high lobes, a bright bent ridge at left and a hooked fold at lower right, clear of the thin line above it. The pole, foliage and parked cars hide parts of the lower windows and gate."
     }
   ],
   "fit": {
@@ -175,6 +175,7 @@
       ]
     },
     "check": "Overlay: project each modeled head corner and the y coordinate of the eight marked sill corners. After bringing the right bay in to x=12.09, absolute coordinate errors on 32 marks have median 0.35 px, maximum 3.55. The last bay is part-hidden and its right edge estimated. Screen head endpoints (762,404) and (872,408) give 3.55 and 3.53 m; relief corners about (662,288) and (727,366).",
+    "details": "On the front plane, upper rails near (396,333) and (401,360) fall at 5.02 and 4.37 m; minima across the rectified middle bay give 4.98 and 4.41 m. Lower rails read at about 1.45 and 0.86 m in the left bay. The dark course is near 7.5 m. The plaque crest (696,281) projects to 7.32 m, below the line near (695,276); the left bend (693,335) and lower right ridge (709,348) give approximate wall-plane anchors (15.65,5.62) and (16.28,5.25) m. These projections neglect relief depth.",
     "westControlsPx": [
       [
         10,
@@ -279,7 +280,7 @@
     ]
   },
   "caveats": [
-    "The irregular relief is represented only as an abstract red mass. Flag folds, door setback, dark gate and street furniture are estimates. Cars obscure part of the entrance both in the photograph and from the model sidewalk.",
+    "Relief folds follow the visible contours, not facial detail; their depths are inferred. Mullion shoulders, course setbacks and the width and recess of the blind west panel are estimates. Flag folds, door setback, dark gate and street furniture are estimates. Cars obscure part of the entrance both in the photograph and from the model sidewalk.",
     "East and rear openings are unknown. Roof breaks, parapet widths and high cluster boundaries are approximate; small or scattered returns are omitted."
   ]
 }

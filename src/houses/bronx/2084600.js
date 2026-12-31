@@ -1,5 +1,7 @@
 import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
+import { lancetHalf } from '../../kit/lancet.js'
+import { roundel } from '../../kit/roundels.js'
 import { traceryBar } from '../../kit/rake.js'
 import { TILE } from '../../geo.js'
 
@@ -8,12 +10,6 @@ const glass = 0x303743, iron = 0x312d30, slate = 0x616b81, rose = 0xab6866, gree
 const axis = 5.126, ridge = 12.451, west = 9.846
 
 function ringPoint([x, y], z) { return [x, y, z] }
-function disk(x, y, r, n = 20) {
-  return Array.from({ length: n }, (_, i) => {
-    const a = 2 * Math.PI * i / n
-    return [x + r * Math.cos(a), y + r * Math.sin(a)]
-  })
-}
 function rect(x, r, b, h) {
   return [[x - r, b], [x + r, b], [x + r, h], [x - r, h]]
 }
@@ -146,6 +142,71 @@ function blocks({ face }, l, r, b, t, skip, offset = 0) {
   }
 }
 
+// Half profiles read on the rectified west wall, from the jamb toward the axis.
+function mirrored(x, half) {
+  return half.map(([u, y]) => [x - u, y])
+    .concat(half.slice(0, -1).reverse().map(([u, y]) => [x + u, y]))
+}
+
+function hood(f, x) {
+  for (const side of [-1, 1]) {
+    // Keep the inner sweep on the stations of the opening cut from the wall.
+    lancetHalf(f, { x, side, radius: 1.53, spring: 5.54, rise: 2.84, bow: 0.45, segments: 10 }, ({ band }) => {
+      band(0, 0, 0.04, 0.12, shade)
+      band(0.04, 0.12, 0.26, 0.12, trim)
+      band(0.26, 0.12, 0.26, 0, shade)
+    })
+    lancetHalf(f, { x, side, radius: 1.78, spring: 5.72, rise: 2.94, bow: 0.45, segments: 10 }, ({ band }) => {
+      band(0, 0, 0, 0.25, iron)
+      band(0, 0.25, 0.12, 0.25, shade)
+      band(0.12, 0.25, 0.12, 0, shade)
+    })
+    roundel(f, { x: x + side * 1.84, y: 5.72, segments: 10 }, ({ band, disc }) => {
+      band(0.115, 0, 0.115, 0.31, shade)
+      disc(0.115, 0.31, iron)
+    })
+  }
+}
+
+function crown(f, x) {
+  for (const s of [-1, 1]) {
+    // The shafts between the lights continue past the small round figures.
+    const rib = (path, width, out) => course(f, path.map(([u, y]) => [x + s * u, y]), width, -0.29, out, trim)
+    rib([[0.496, 5.74], [0.51, 6.12], [0.56, 6.41], [0.66, 6.75], [0.81, 7.03],
+      [0.89, 7.23], [0.92, 7.46], [0.91, 7.75]], 0.079, -0.05)
+    roundel(f, { x: x + s * 0.95, y: 6.76, segments: 16 }, ({ band }) => {
+      band(0.26, -0.28, 0.26, -0.077, shade)
+      band(0.26, -0.077, 0.33, -0.077, trim)
+      band(0.33, -0.077, 0.33, -0.28, shade)
+    })
+    // Three branches meet at the base of the upper fork.
+    rib([[0.39, 6.55], [0.37, 6.76], [0.28, 6.96], [0.15, 7.13], [0, 7.25]], 0.061, -0.066)
+    rib([[0, 7.25], [0.23, 7.2], [0.48, 7.17], [0.7, 7.19], [0.89, 7.25]], 0.068, -0.058)
+    rib([[0, 7.24], [0.016, 7.49], [0.11, 7.71], [0.24, 7.87], [0.54, 8.09]], 0.082, -0.046)
+  }
+  course(f, mirrored(x, [[0.72, 6.84], [0.57, 6.65], [0.39, 6.55], [0.2, 6.52], [0, 6.55]]),
+    0.08, -0.28, -0.04, trim)
+}
+
+function wingLight(f, x, opening) {
+  const light = mirrored(x, [[0.435, 2.45], [0.43, 2.56], [0.405, 2.64], [0.35, 2.71],
+    [0.28, 2.76], [0.19, 2.78], [0.17, 2.88], [0.13, 2.96], [0.07, 3.03], [0, 3.08]])
+  const spandrels = [-1, 1].map(s => [[0.44, 2.77], [0.32, 2.83], [0.27, 2.96], [0.17, 3.09], [0.44, 3.09]]
+    .map(([u, y]) => [x + s * u, y]))
+  // Square surround with inset corner panels, not a single pointed arch.
+  const pane = light.map(([u, y]) => [x + (u - x) * 0.92, 2.75 + (y - 2.75) * 0.91])
+  rim(f, opening, -0.038, 0, shade)
+  panel(f, opening, -0.038, shade, [light, ...spandrels])
+  rim(f, light, -0.12, -0.038, iron)
+  panel(f, light, -0.12, trim, [pane])
+  rim(f, pane, -0.2, -0.12, shade)
+  panel(f, pane, -0.2, glass, [], 9.375)
+  for (const corner of spandrels) {
+    rim(f, corner, -0.115, -0.038, shade)
+    panel(f, corner, -0.115, stone)
+  }
+}
+
 function glasswork(f, wall) {
   const { box, length } = f, x = 5.04
   const opening = [[x - 1.53, 2.95], ...arch(x, 1.53, 5.54, 8.38), [x + 1.53, 2.95]]
@@ -169,11 +230,13 @@ function glasswork(f, wall) {
   }
   box(0, 1.94, -0.01, length, 2.18, 0.056, trim)
   box(x - 1.78, 2.74, -0.1, x + 1.78, 2.98, 0.116, trim)
-  course(f, arch(x, 1.64, 5.54, 8.51), 0.26, -0.21, 0.12, trim)
-  course(f, arch(x, 1.84, 5.72, 8.72), 0.118, -0.01, 0.25, shade)
+  hood(f, x)
   for (const dx of [-0.986, 0, 0.986]) {
     const a = x + dx
-    course(f, arch(a, 0.495, 5.65, 6.57), 0.096, -0.29, -0.058, trim)
+    course(f, arch(a, 0.509, 5.76, 6.49), 0.075, -0.29, -0.058, trim)
+    const cusp = mirrored(a, [[0.498, 5.76], [0.432, 5.9], [0.36, 5.99], [0.29, 6.035],
+      [0.255, 6.02], [0.24, 6.13], [0.18, 6.27], [0.1, 6.38], [0, 6.46]])
+    course(f, cusp, 0.047, -0.27, -0.088, trim)
     for (const y of [3.9, 4.79, 5.64]) box(a - 0.48, y, -0.33, a + 0.48, y + 0.044, -0.21, iron)
     for (let j = -3; j <= 3; j++) {
       for (const s of [-1, 1]) {
@@ -182,35 +245,15 @@ function glasswork(f, wall) {
       }
     }
   }
-  for (const [a, y, r] of [[x, 6.94, 0.58], [x - 0.94, 6.71, 0.33], [x + 0.94, 6.71, 0.33]]) {
-    const circle = disk(a, y, r)
-    course(f, [...circle, circle[0]], 0.076, -0.24, -0.03, trim)
-    if (a === x) {
-      for (let i = 0; i < 3; i++) {
-        const t = Math.PI / 2 + 2 * Math.PI * i / 3
-        const lobe = disk(a + 0.258 * Math.cos(t), y + 0.258 * Math.sin(t), 0.264, 12)
-        course(f, [...lobe, lobe[0]], 0.042, -0.26, -0.1, trim)
-      }
-    }
-  }
-  for (const s of [-1, 1]) {
-    course(f, [[x, 7.51], [x + s * 0.1, 7.84], [x + s * 0.38, 8.12]], 0.082, -0.25, -0.046, trim)
-    course(f, [[x, 7.51], [x + s * 0.57, 7.57], [x + s * 1.04, 7.13]], 0.09, -0.26, -0.042, trim)
-  }
+  crown(f, x)
 
   const sideLights = [10.69, 12.03]
   const holes = sideLights.map(a => rect(a, 0.51, 2.42, 3.22))
   panel(f, [[west, -0.85], [length, -0.85], [length, 4.214], [west, 4.214]], 0, stone, holes)
   blocks(f, west, length, -0.4, 2.37, () => false)
   for (const [i, a] of sideLights.entries()) {
-    rim(f, holes[i], -0.2, 0, shade)
-    panel(f, holes[i], -0.2, glass, [], 9.375)
+    wingLight(f, a, holes[i])
     box(a - 0.57, 2.32, -0.18, a + 0.57, 2.42, 0.06, trim)
-    course(f, arch(a, 0.46, 2.44, 3.21), 0.062, -0.18, -0.046, trim)
-    for (const [dx, y] of [[-0.183, 2.63], [0, 2.91], [0.183, 2.63]]) {
-      const loop = disk(a + dx, y, 0.17, 10)
-      course(f, [...loop, loop[0]], 0.042, -0.18, -0.066, stone)
-    }
   }
   box(west, 3.24, -0.13, length, 3.35, 0.61, iron)
   box(10.09, 5.54, -1.98, 10.41, 8.37, -1.58, trim)

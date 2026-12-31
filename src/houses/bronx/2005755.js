@@ -1,5 +1,7 @@
 import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
+import { archHead } from '../../kit/arches.js'
+import { dividedLight } from '../../kit/windows.js'
 import { panel } from '../../kit/panel.js'
 import { TILE } from '../../geo.js'
 
@@ -47,26 +49,63 @@ function arc(face, x, y, steps, visit) {
   }
 }
 
-function light(f, x, upper, entry) {
+const radius = 0.63, sill = 7.7, spring = 9.58, glass = -0.24
+
+// One continuous section from the inset sash, round the hood and back to brick.
+function surround(band) {
+  band(0, glass, 0, 0.025, metal)
+  band(0, 0.025, 0.065, 0.055, dark)
+  band(0.065, 0.055, 0.265, 0.055, joint)
+  band(0.265, 0.055, 0.335, 0.14, terra)
+  band(0.335, 0.14, 0.43, 0, ridge)
+}
+
+function upperLight(f, x, rail) {
   const { box, face } = f
-  const z = upper ? 0.016 : -0.574, y = upper ? 9.58 : 3.84
-  const r = upper ? 0.63 : 0.86, sill = upper ? 7.69 : entry ? 0.45 : 1.15
+  const l = x - radius, r = x + radius
+  dividedLight(f, l, sill, r, rail, glass, pane, {
+    edges: false, trim: 0x736d63, bars: [{ columns: 4, z: glass + 0.025, half: 0.012 }],
+  })
+  panel(f, l, rail, r, spring, glass, pane, 9.375)
+  box(l, rail - 0.045, glass - 0.01, r, rail + 0.045, glass + 0.085, metal)
+  archHead(f, { x, spring, radius, segments: 16 }, ({ fan, band, spandrel }) => {
+    fan(glass, pane, 9.375)
+    surround(band)
+    spandrel(10.8, brick)
+  })
+  for (const side of [-1, 1]) {
+    const at = (offset, y, z) => [x + side * (radius + offset), y, z]
+    surround((a, z, b, d, color) => {
+      face([at(a, sill, z), at(b, sill, d), at(b, spring, d), at(a, spring, z)], color)
+    })
+    const foot = x + side * (radius + 0.165)
+    box(foot - 0.1, sill, 0.025, foot + 0.1, sill + 0.17, 0.095, cream)
+  }
+  const crown = spring + radius
+  const key = [[x - 0.075, crown + 0.02, 0.2], [x + 0.075, crown + 0.02, 0.2],
+    [x + 0.14, crown + 0.53, 0.18], [x - 0.14, crown + 0.53, 0.18]]
+  face(key, cream)
+  for (let i = 0; i < 4; i++) {
+    const a = key[i], b = key[(i + 1) % 4]
+    face([a, b, [b[0], b[1], 0], [a[0], a[1], 0]], stone)
+  }
+}
+
+function lowerLight(f, x, entry) {
+  const { box, face } = f
+  const z = -0.574, y = 3.84, r = 0.86, sill = entry ? 0.45 : 1.15
   panel(f, x - r, sill, x + r, y, z, entry ? 0x231e1e : pane, entry ? 0 : 9.375)
   arc(face, x, y, 16, (at, strip, i) => {
     face([[x, y, z], at(i, r, z), at(i + 1, r, z)], entry ? 0x463735 : pane, entry ? 0 : 9.375)
     strip(r - 0.04, r + 0.05, z + 0.02, z + 0.078, dark)
     strip(r + 0.05, r + 0.19, z + 0.078, z + 0.145, terra)
     strip(r + 0.19, r + 0.34, z + 0.145, z + 0.125, i % 2 ? ridge : brick)
-    strip(r + 0.34, r + 0.39, z + 0.125, z + 0.06, upper ? terra : joint)
+    strip(r + 0.34, r + 0.39, z + 0.125, z + 0.06, joint)
   })
   for (const s of [-1, 1]) {
     const a = x + s * (r + 0.072)
     box(a - 0.103, sill, z - 0.035, a + 0.103, y, z + 0.137, entry ? stone : terra)
     panel(f, a - 0.034, sill, a + 0.034, y, z + 0.148, ridge)
-  }
-  if (upper) {
-    const h = y + r
-    face([[x - 0.075, h + 0.12, 0.2], [x + 0.075, h + 0.12, 0.2], [x + 0.14, h + 0.49, 0.18], [x - 0.14, h + 0.49, 0.18]], cream)
   }
   if (entry) {
     for (const s of [-1, 1]) {
@@ -87,8 +126,8 @@ function light(f, x, upper, entry) {
     return
   }
   box(x - r - 0.23, sill - 0.11, z - 0.027, x + r + 0.23, sill, z + 0.26, cream)
-  if (!upper) panel(f, x - 0.019, sill, x + 0.019, y + r, z + 0.039, stone)
-  for (const h of upper ? [8.86] : [2.46, 3.78]) panel(f, x - r, h - 0.032, x + r, h + 0.032, z + 0.05, upper ? metal : stone)
+  panel(f, x - 0.019, sill, x + 0.019, y + r, z + 0.039, stone)
+  for (const h of [2.46, 3.78]) panel(f, x - r, h - 0.032, x + r, h + 0.032, z + 0.05, stone)
 }
 
 function pier(f, x) {
@@ -136,21 +175,27 @@ export function draw(batch, { ring }) {
     const a = x === 0 ? 0 : w - side + 0.23
     box(a, 4.38, -0.61, a + side - 0.23, 6.45, 0, brick)
   }
-  box(0, 6.45, -0.61, w, 12.65, 0, brick)
+  box(0, 6.45, -0.61, w, 7.62, 0, brick)
+  box(0, 10.8, -0.61, w, 12.65, 0, brick)
+  for (const x of [0, w]) {
+    face([[x, sill, 0], [x, sill, -0.61], [x, 10.8, -0.61], [x, 10.8, 0]], shade)
+  }
   box(0, -1, -0.63, w, 0.45, -0.485, stone)
   for (let i = 0; i < 7; i++) {
     const x = w / 2 + (i - 3) * pitch
     arcade(f, x)
-    light(f, x, false, i === 3)
-    light(f, x, true, false)
+    lowerLight(f, x, i === 3)
+    panel(f, i === 0 ? 0 : x - pitch + radius, sill, x - radius, 10.8, 0, brick)
+    upperLight(f, x, i === 0 ? 8.4 : 8.86)
+    if (i === 6) panel(f, x + radius, sill, w, 10.8, 0, brick)
     if (i < 6) pier(f, x + pitch / 2)
     if (!(i % 2)) box(x - 0.185, 7.31, -0.02, x + 0.185, 7.47, 0.28, stone)
   }
   box(-0.04, 7.49, -0.61, w + 0.04, 7.62, 0.19, dark)
   box(-0.09, 7.62, -0.62, w + 0.09, 7.7, 0.29, cream)
   box(-0.04, 11.84, -0.62, w + 0.04, 12.49, 0.18, terra)
-  for (const s of [-1, 1]) for (let i = 0; i < 15; i++) {
-    const x = w / 2 + s * (4.21 + i * 0.756)
+  for (const s of [-1, 1]) for (let i = 0; i < 18; i++) {
+    const x = w / 2 + s * (4.21 + i * 0.63)
     box(x - 0.068, 11.63, -0.02, x + 0.068, 12.5, 0.35, dark)
     for (const d of [-1, 1]) face([[x, 11.8, 0.36], [x + 0.08 * d, 11.98, 0.36], [x + 0.233 * d, 12.32, 0.47], [x + 0.07 * d, 12.24, 0.47]], ridge)
     box(x - 0.165, 12.36, 0.17, x + 0.165, 12.5, 0.51, terra)

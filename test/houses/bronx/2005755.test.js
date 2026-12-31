@@ -64,3 +64,35 @@ test('Hunts Point: double door, stepped threshold and four scan-supported levels
   near(above(24, -21).y, 11.28)
   assert.equal(above(19, -14), undefined)
 })
+
+test('Upper sash: seven lined reveals, three fine divisions and one lower meeting rail', () => {
+  for (let i = 0; i < 7; i++) {
+    const x = 3.243 + 4.02 * i
+    for (const y of [8.11, 9.96]) {
+      const pane = front(x + 0.14, y)
+      near(pane.z, -0.24)
+      assert.ok(pane.kind > 9.125)
+    }
+    near(probe([x, 9.2, -0.1], [0, 1, 0]).y, 10.21)
+    for (const s of [-1, 1]) {
+      // The oblique ray enters the opening and strikes the return before glass.
+      near(probe([x + s * 0.465, 9.2, 0.2], [s * 0.5, 0, -1]).z, -0.13)
+      assert.ok(front(x + s * 0.97, 9.2).z > 0.1)
+    }
+    for (const dx of [-0.315, 0, 0.315]) near(front(x + dx, 8.1).z, -0.215)
+    near(front(x + 0.14, 8.4).z, i === 0 ? -0.155 : -0.24)
+    near(front(x + 0.14, 8.86).z, i === 0 ? -0.24 : -0.155)
+  }
+})
+
+test('Hunts Point cornice: eighteen brackets on either side of an open centre', () => {
+  for (const end of [0, 30.606]) {
+    const sign = end ? -1 : 1
+    for (let i = 0; i < 18; i++) {
+      const x = end + sign * (0.38 + i * 0.63)
+      near(front(x, 11.91).z, 0.35)
+      near(front(x + sign * 0.31, 11.91).z, 0.18)
+    }
+  }
+  near(front(15.3, 11.91).z, 0.18)
+})

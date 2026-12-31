@@ -1,4 +1,7 @@
 import earcut from 'earcut'
+import { archHead } from '../../kit/arches.js'
+import { panel } from '../../kit/panel.js'
+import { roundel } from '../../kit/roundels.js'
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
 
@@ -38,12 +41,81 @@ function contour(x, bottom, top, r, arch) {
   return [[x-r,bottom], ...crown, [x+r,bottom]]
 }
 
+// Triangulate brick up to the actual opening edges, including on the oblique returns.
+function wall({ face }, loops, z, color) {
+  const points = loops.flat(), holes = []
+  let start = loops[0].length
+  for (const loop of loops.slice(1)) {
+    holes.push(start)
+    start += loop.length
+  }
+  const tri = earcut(points.flat(), holes)
+  for (let i = 0; i < tri.length; i += 3) face(tri.slice(i, i + 3).map(j => [...points[j], z]), color)
+}
+
+function oriel(f, x) {
+  const { face, box } = f
+  // A broad back, two sloping cheeks and a short flat face; step the bracket
+  // and cap around the same three sides. The rear edge dies into the wall.
+  function band(y, top, back, front, z, color) {
+    const path = [[x-back,0], [x-front,z], [x+front,z], [x+back,0]]
+    const row = h => path.map(([a,b]) => [a,h,b])
+    const low = row(y), high = row(top)
+    face(low, color, 0, 0.58)
+    face(high, color, 0, 1.06)
+    for (let i = 0; i < 3; i++) face([low[i], low[i+1], high[i+1], high[i]], color, 0, [0.78,1,0.86][i])
+  }
+  band(4.46,4.66,0.48,0.24,0.4,shade)
+  band(4.66,4.92,0.91,0.46,0.67,stone)
+  band(4.92,5.13,1.43,0.69,0.94,shade)
+  band(5.13,5.38,1.72,0.87,1.08,stone)
+  band(8.19,8.33,1.68,0.84,1.02,shade)
+  band(8.33,9.07,1.61,0.78,0.94,brick)
+  band(9.07,9.19,1.68,0.84,1.02,stone)
+  box(x-0.34,8.38,0.93,x+0.34,9.03,0.98,stone)
+
+  const arc = contour(x,6.22,7.97,0.44,true), edge = contour(x,6.19,8.06,0.535,true)
+  wall(f, [[[x-0.78,5.38],[x+0.78,5.38],[x+0.78,8.19],[x-0.78,8.19]], edge], 0.94, brick)
+  for (let i = 0; i < arc.length; i++) {
+    const j = (i+1) % arc.length
+    face([[...arc[i],0.76],[...arc[j],0.76],[...arc[j],0.98],[...arc[i],0.98]], shade, 0, 0.7)
+    face([[...arc[i],0.98],[...arc[j],0.98],[...edge[j],0.94],[...edge[i],0.94]],stone)
+    if (i > 0 && j) face([[...arc[0],0.76],[...arc[i],0.76],[...arc[j],0.76]],0x36434a,9.25)
+  }
+  panel(f,x-0.44,6.88,x+0.44,6.94,0.79,stone)
+  panel(f,x-0.023,6.22,x+0.023,7.97,0.791,shade)
+  box(x-0.43,5.66,0.93,x+0.43,6.08,0.98,stone)
+  box(x-0.51,6.08,0.88,x+0.51,6.22,1.04,stone)
+  box(x-0.1,8,0.93,x+0.1,8.28,1.02,stone)
+
+  // A dark circular opening sits on the visible cheek at about y=318 px.
+  const width = Math.hypot(0.83,0.94), segments = 12
+  for (const sign of [-1,1]) {
+    const cheek = {
+      face(points, color, kind, light = 1) {
+        face(points.map(([u,y,d]) => [
+          x + sign * 1.195 + (0.83*u + sign*0.94*d) / width,
+          y, 0.47 + (0.83*d - sign*0.94*u) / width,
+        ]), color, kind, light * 0.85)
+      },
+    }
+    const rim = Array.from({ length: segments }, (_, i) => {
+      const a = 2*Math.PI*i/segments
+      return [0.25*Math.cos(a), 7.43 + 0.25*Math.sin(a)]
+    })
+    const w = width / 2
+    wall(cheek, [[[-w,5.38],[w,5.38],[w,8.19],[-w,8.19]], rim], 0, brick)
+    roundel(cheek, { x: 0, y: 7.43, segments }, s => {
+      s.disc(0.25,-0.13,0x36434a,9.25)
+      s.band(0.25,-0.13,0.25,0.04,shade,0,0.7)
+      s.band(0.25,0.04,0.36,0,stone)
+    })
+  }
+}
+
 function front(f) {
   const { box, face, length: w } = f
   const holes = [[[0,-1],[w,-1],[w,15.35],[0,15.35]]]
-  function rect(l, y, r, h, d, c) {
-    face([[l,y,d],[r,y,d],[r,h,d],[l,h,d]], c)
-  }
   function opening(x, y, h, r, arch, role = 'light') {
     const loop = contour(x, y, h, r, arch), trim = contour(x, y, h + 0.09, r + 0.09, arch)
     const d = role === 'door' ? -0.48 : role === 'niche' ? -0.34 : -0.18
@@ -51,19 +123,33 @@ function front(f) {
     let prev = loop.at(-1)
     for (const [i, p] of loop.entries()) {
       face([[...prev,0],[...p,0],[...p,d],[...prev,d]], shade, 0, 0.68)
-      if (i) face([[...prev,0.044],[...p,0.044],[...trim[i],0.044],[...trim[i-1],0.044]], stone)
+      if (i && role !== 'blind') face([[...prev,0.044],[...p,0.044],[...trim[i],0.044],[...trim[i-1],0.044]], stone)
       prev = p
     }
-    const color = role === 'door' ? 0x204e89 : role === 'niche' ? 0x574637 : y > 10 ? 0x587281 : 0x394e5b
-    for (let j = 2; j < loop.length; j++) face([[...loop[0],d],[...loop[j-1],d],[...loop[j],d]], color, role === 'light' ? 9.375 : 0)
-    if (role !== 'light') return
-    const bar = arch ? h-r : (y+h)/2
-    rect(x-r, bar-0.035, x+r, bar+0.038, d+0.04, stone)
-    rect(x-0.023, y, x+0.023, h, d+0.033, shade)
-    rect(x-r, y+0.12, x+r, y+0.18, d+0.037, shade)
-    if (arch && y < 3) {
-      for (const a of [-0.33, 0.33]) rect(x+a-0.018, y, x+a+0.018, bar, d+0.031, shade)
-      rect(x-r, y+0.66, x+r, y+0.71, d+0.043, stone)
+    if (role !== 'light') {
+      const color = role === 'blind' ? red : role === 'door' ? 0x204e89 : 0x574637
+      for (let j = 2; j < loop.length; j++) face([[...loop[0],d],[...loop[j-1],d],[...loop[j],d]], color)
+      return
+    }
+    if (arch && y > 12) {
+      // The pale semicircle stops at a straight head above the upper sash.
+      const spring = h-r, meeting = (spring+y)/2
+      archHead(f, { x, spring, radius: r, segments: 10 }, s => {
+        s.fan(-0.09, stone)
+      })
+      panel(f,x-r,y,x+r,spring,d,0x587281,9.375)
+      box(x-r,spring-0.065,d,x+r,spring,-0.085,white)
+      panel(f,x-r,meeting-0.035,x+r,meeting+0.035,d+0.04,stone)
+    } else {
+      for (let j = 2; j < loop.length; j++) face([[...loop[0],d],[...loop[j-1],d],[...loop[j],d]], 0x394e5b, 9.375)
+      const bar = arch ? h-r : (y+h)/2
+      panel(f,x-r,bar-0.035,x+r,bar+0.038,d+0.04,stone)
+      panel(f,x-0.023,y,x+0.023,h,d+0.033,shade)
+      panel(f,x-r,y+0.12,x+r,y+0.18,d+0.037,shade)
+      if (arch) {
+        for (const a of [-0.33,0.33]) panel(f,x+a-0.018,y,x+a+0.018,h-0.13,d+0.031,shade)
+        panel(f,x-r,y+0.66,x+r,y+0.71,d+0.043,stone)
+      }
     }
     box(x-r-0.13, y-0.105, -0.044, x+r+0.13, y, 0.145, stone)
     if (y < 12) face([[x-0.09,h+0.08,0.06],[x+0.09,h+0.08,0.06],[x+0.15,h+0.39,0.06],[x-0.15,h+0.39,0.06]], stone)
@@ -79,30 +165,13 @@ function front(f) {
         box(x-0.56,1.84,0,x+0.56,2.21,0.05,stone)
       } else opening(x,2.74,3.86,0.205,false)
     }
-    // Corbelled bays sit between the two outer axes rather than covering a sash.
-    const x = axis + side * 13.22
-    box(x-1.05,5.35,-0.02,x+1.05,8.19,0.74,red)
-    for (const [y, h, width, depth, c] of [[4.46,4.66,0.33,0.31,shade],[4.66,4.92,0.65,0.52,stone],[4.92,5.13,0.99,0.86,shade],[5.13,5.38,1.24,0.98,stone],[8.19,8.33,1.09,0.8,stone],[8.33,9.19,1.16,0.84,shade]]) {
-      box(x-width,y,0,x+width,h,depth,c)
-    }
-    const arc = contour(x,6.22,7.97,0.44,true), edge = contour(x,6.19,8.06,0.535,true)
-    for (let i=1; i<arc.length; i++) {
-      face([[...arc[i-1],0.82],[...arc[i],0.82],[...edge[i],0.82],[...edge[i-1],0.82]],stone)
-      if (i>1) face([[...arc[0],0.76],[...arc[i-1],0.76],[...arc[i],0.76]],0x36434a,9.25)
-    }
-    rect(x-0.44,6.88,x+0.44,6.94,0.79,stone)
-    rect(x-0.023,6.22,x+0.023,7.97,0.791,shade)
-    rect(x-0.43,5.66,x+0.43,6.08,0.762,stone)
-    for (const i of [-1,0,1]) rect(x+i*0.67-0.25,8.44,x+i*0.67+0.25,9.07,0.852,stone)
+    oriel(f, axis + side * 13.22)
   }
-  // The blocked central arch peeks out above the open balustrade.
-  const blind = contour(axis,12.86,14.42,0.48,true)
-  for (let i=2;i<blind.length;i++) face([[...blind[0],0.025],[...blind[i-1],0.025],[...blind[i],0.025]],red)
+  // Recess the blind arch visible behind the middle stretch of balustrade.
+  opening(axis,12.86,14.42,0.48,true,'blind')
   opening(axis,1.6,4.57,0.86,false,'door')
   opening(axis,5.48,8.4,0.81,true,'niche')
-  const tri = earcut(holes.flat(2), holes.slice(1).map((_,i) => holes.slice(0,i+1).flat().length))
-  const pts = holes.flat()
-  for (let i = 0; i < tri.length; i += 3) face(tri.slice(i,i+3).map(j => [...pts[j],0]),brick)
+  wall(f, holes, 0, brick)
 }
 
 function portal({ face, box, length: w }) {
@@ -138,12 +207,25 @@ function portal({ face, box, length: w }) {
   box(axis-0.027,1.6,-0.47,axis+0.027,4.04,-0.4,shade)
   box(axis-0.68,9.55,0,axis+0.68,11.12,0.17,stone)
   box(axis-0.51,9.75,0.17,axis+0.51,10.94,0.22,white)
-  // A simplified light sculptural silhouette against the arched shadow.
+  box(axis-0.13,8.4,-0.03,axis+0.13,8.86,0.13,stone)
+  // Keep the simplified silhouette but return it into the shadow of the niche.
   box(axis-0.39,5.47,-0.3,axis+0.39,5.72,0.17,stone)
   const relief = [[-0.34,5.72],[0.3,5.72],[0.23,6.32],[0.5,6.5],[0.32,7.39],[0.13,7.56],[0.18,7.83],[0.09,7.97],[-0.14,7.96],[-0.21,7.73],[-0.14,7.52],[-0.35,7.31],[-0.53,6.71],[-0.33,6.59]]
+  const front = relief.map(([x,y]) => [axis+x,y,0.1])
+  const back = relief.map(([x,y]) => [axis+x*0.85,y,-0.19])
   const tri = earcut(relief.flat())
-  for (let i=0;i<tri.length;i+=3) face(tri.slice(i,i+3).map(j => [axis+relief[j][0],relief[j][1],0.1]), white)
-  face([[axis-0.31,5.72,0.12],[axis+0.05,5.72,0.12],[axis-0.14,7.47,0.12]],stone)
+  for (let i = 0; i < tri.length; i += 3) {
+    const indices = tri.slice(i,i+3)
+    face(indices.map(j => front[j]), white)
+    face(indices.map(j => back[j]), shade)
+  }
+  for (let i = 0; i < relief.length; i++) {
+    const j = (i+1) % relief.length
+    face([front[i],front[j],back[j],back[i]], stone, 0, 0.85)
+  }
+  const fold = [axis-0.14,7.47,0.1], hem = [axis-0.08,5.72,0.17]
+  face([front[0],hem,fold],stone)
+  face([hem,front[1],fold],white)
   box(l,11.89,0,r,12.51,0.33,stone)
   box(l-0.23,12.51,-0.03,r+0.23,12.73,0.66,shade)
   box(l-0.13,12.73,0,r+0.13,12.87,0.57,white)

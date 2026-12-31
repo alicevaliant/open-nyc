@@ -1,5 +1,8 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { archHead } from '../../kit/arches.js'
+import { rakeBands, traceryBar } from '../../kit/rake.js'
+import { rectReveal, sashFrame } from '../../kit/sash.js'
 import { TILE } from '../../geo.js'
 
 const wall = 0xcebfa7, light = 0xe7dbc6, trim = 0xb9a48a, shadow = 0x776957
@@ -29,19 +32,34 @@ function pilaster(f, x) {
 
 function gate(f, x) {
   const { box, face } = f
-  // The entry is photographed closed. Keep the shutter and corniced stone
-  // casing, not the temporary marks or placards on them.
+  // The entry is photographed closed. The surround is cooler than the pilasters.
+  const paint = 0x9ba9b8, edge = 0xb8c1c9
   panel(f,x-1.27,0,x+1.27,4,-0.24,base)
-  panel(f,x-0.9,0,x+0.9,2.82,-0.21,stone)
-  for (let i=0; i<25; i++) panel(f,x-0.9,i*0.11,x+0.9,i*0.11+0.038,-0.18,shadow)
-  for (const u of [x-1.24,x+0.91]) box(u,0,-0.25,u+0.33,3.81,0.13,stone)
-  box(x-1.28,3.41,-0.24,x+1.28,3.87,0.13,stone)
+  face([[x-1.27,4,-0.43],[x+1.27,4,-0.43],[x+1.27,4,-0.24],[x-1.27,4,-0.24]],metal)
+  panel(f,x-0.91,0,x+0.91,3.41,-0.21,0x9faeae)
+  for (let i=0; i<26; i++) panel(f,x-0.91,i*0.10,x+0.91,i*0.10+0.038,-0.18,0x49565b)
+  sashFrame(f,x-1.24,0,x+1.24,3.41,{
+    stiles: [0.33,-0.25,0.13,paint], rails: [0.44,-0.21,0.06,paint], at: [2.62], inset: 0.33,
+  })
+  sashFrame(f,x-1.10,0,x+1.10,3.11,{
+    stiles: [0.08,0.13,0.17,edge], rails: [0.08,-0.21,0.17,edge], at: [3.11],
+  })
+  box(x-1.24,3.41,-0.24,x+1.24,3.72,0.13,paint)
+  for (const dir of [-1,1]) {
+    const a = x+dir*0.97, b = x+dir*1.28
+    box(a-0.27,3.41,0.13,a+0.27,3.72,0.17,edge)
+    box(b-0.04,2.74,0,b+0.04,3.87,0.27,trim)
+  }
+  box(x-1.24,3.72,-0.24,x+1.24,3.87,0.17,shadow)
   box(x-1.49,3.87,-0.16,x+1.49,4.04,0.35,light)
   face([[x-1.51,4.04,0.14],[x+1.51,4.04,0.14],[x,4.68,0.14]],trim)
   for (const dir of [-1,1]) {
-    const t = x+dir*1.58
-    face([[x,4.65,0.39],[t,3.99,0.39],[t,4.1,0.39],[x,4.79,0.39]],light)
-    face([[x,4.79,0.39],[t,4.1,0.39],[t,4.1,-0.14],[x,4.79,-0.14]],shadow)
+    const t = x+dir*1.58, u = x+dir*1.23
+    rakeBands(f,[x,4.79],[t,4.10],[[-0.12,0,0.39,trim,shadow]],{back:-0.14})
+    face([[x,4.67,0.39],[t,3.98,0.39],[t,3.98,-0.14],[x,4.67,-0.14]],shadow)
+    face([[t,3.98,0.39],[t,4.1,0.39],[t,4.1,-0.14],[t,3.98,-0.14]],trim)
+    rakeBands(f,[x,4.67],[u,4.13],[[-0.09,0,0.31,light]])
+    face([[x,4.58,0.31],[u,4.04,0.31],[u,4.04,0.14],[x,4.58,0.14]],shadow)
   }
 }
 
@@ -53,27 +71,43 @@ function arch(f, x, entry) {
   for (const u of [l,right]) face([[u,b,0],[u,y,0],[u,y,d],[u,b,d]],shadow)
   face([[l,b,d],[right,b,d],[right,b,0],[l,b,0]],trim)
   if (!entry) panel(f,l,plinth,right,b,0,wall)
-  panel(f,l,b,right,y,d,glass,9.375)
-  const radial = (a, s, z) => [x+s*Math.cos(a),y+s*Math.sin(a),z]
-  for (let i=0; i<16; i++) {
-    const a = i*Math.PI/16, e = (i+1)*Math.PI/16
-    const p = radial(a,r,0), q = radial(e,r,0)
-    face([p,q,[q[0],frieze,0],[p[0],frieze,0]],wall)
-    face([p,q,radial(e,r,d),radial(a,r,d)],shadow)
-    face([radial(a,r,d),radial(e,r,d),[x,y,d]],glass,9.375)
-    for (const s of [0.29,0.7,1.06,1.21]) {
-      face([radial(a,s,d+0.04),radial(e,s,d+0.04),radial(e,s-0.046,d+0.04),radial(a,s-0.046,d+0.04)],metal)
-    }
-    if (i>0 && i%2 === 0) {
-      face([radial(a-0.09,0.24,d+0.06),radial(a+0.09,0.24,d+0.06),
-        radial(a+0.02,r,d+0.06),radial(a-0.02,r,d+0.06)],metal)
-    }
-  }
+  // Six tiers on the street windows. At the corner only two fine rails
+  // remain visible between the pediment and the deep spring bar.
+  const sill = entry ? 4 : b
+  panel(f,l,sill,right,y,d,glass,9.375)
   for (let j=-3; j<=3; j++) {
-    const a = x+j*0.31, w = j%3 === 0 ? 0.043 : 0.021
-    panel(f,a-w,b,a+w,y,d+0.07,metal)
+    const a = x+j*0.31
+    if (Math.abs(j) === 2) f.box(a-0.06,sill,d,a+0.06,y,d+0.15,metal)
+    else panel(f,a-0.02,sill,a+0.02,y,d+0.07,metal)
   }
-  for (const h of [3.78,5.62,y]) panel(f,l,h-0.076,right,h+0.045,d+0.09,metal)
+  for (const h of entry ? [4.86,5.55] : [2.55,3.27,3.99,4.71,5.43]) {
+    panel(f,l,h-0.025,right,h+0.025,d+0.09,metal)
+  }
+  f.box(l,y-0.31,d,right,y,d+0.13,metal)
+
+  // The heavy pair of posts carries a smaller arch. Its spokes stop at
+  // the frame, not on the same radii as the outer fan.
+  archHead(f,{x,spring:y,radius:r,segments:16},({spandrel,band,fan}) => {
+    spandrel(frieze,wall)
+    band(0,0,0,d,shadow)
+    fan(d,glass,9.375)
+    band(0,d+0.04,-0.08,d+0.04,metal)
+    band(0.97-r,d+0.04,0.93-r,d+0.04,metal)
+  })
+  archHead(f,{x,spring:y,radius:0.68,segments:12},({band}) => {
+    band(0,d,0,d+0.15,metal)
+    band(0,d+0.15,-0.12,d+0.15,metal)
+    band(-0.12,d+0.15,-0.12,d,metal)
+    band(-0.30,d+0.04,-0.34,d+0.04,metal)
+    band(-0.54,d+0.04,-0.58,d+0.04,metal)
+  })
+  for (const [count,inner,outer] of [[4,0.12,0.58],[7,0.66,r-0.04]]) {
+    for (let i=1; i<count; i++) {
+      const a = i*Math.PI/count
+      const point = s => [x+s*Math.cos(a),y+s*Math.sin(a)]
+      traceryBar(f,point(inner),point(outer),0.04,d+0.06,metal)
+    }
+  }
   face([[x-0.13,y+r,0.04],[x+0.13,y+r,0.04],[x+0.33,y+r+0.78,0.26],[x-0.33,y+r+0.78,0.26]],trim)
   boss(f,x,y+r+0.48,0.16,0.22)
   if (entry) gate(f,x)
@@ -92,11 +126,31 @@ function cornice(f) {
   }
 }
 
+// Two small recesses between paired pilasters at either end of East 147th.
+// The lower one at the far end reads dark; the other three have pale backs.
+function endBay(f, l, r, x, glazed) {
+  const a = x-0.63, b = x+0.63
+  panel(f,l,plinth,a,frieze,0,wall)
+  panel(f,b,plinth,r,frieze,0,wall)
+  panel(f,a,plinth,b,2.4,0,wall)
+  panel(f,a,5.1,b,6.6,0,wall)
+  panel(f,a,7.8,b,frieze,0,wall)
+  for (const [y,h,dark] of [[2.4,5.1,glazed],[6.6,7.8,false]]) {
+    const to = dark ? -0.32 : -0.24
+    rectReveal(f,a,y,b,h,{to,color:trim,light:[1,0.8,0.45,0.72]})
+    panel(f,a,y,b,h,to,dark ? glass : stone,dark ? 9.375 : 0)
+  }
+  f.box(a,5.55,0,b,6.18,0.104,light)
+  boss(f,x,5.87,0.27,0.11)
+}
+
 function elevation(f, { centers, columns, discs }, entry = false, east = false) {
   const { length:w, box } = f
   const pier = (l,r) => {
     panel(f,l,-0.54,r,plinth,0,base)
-    panel(f,l,plinth,r,frieze,0,wall)
+    if (east && l === 0) endBay(f,l,r,3.34,false)
+    else if (east && r === w) endBay(f,l,r,27.78,true)
+    else panel(f,l,plinth,r,frieze,0,wall)
     box(l,plinth-0.14,-0.01,r,plinth,0.06,base)
   }
   let edge = 0
@@ -111,14 +165,6 @@ function elevation(f, { centers, columns, discs }, entry = false, east = false) 
   for (const x of columns) pilaster(f,x)
   for (const x of discs) boss(f,x,7.79,0.29,0.02)
   if (east) {
-    for (const x of [3.34,27.78]) {
-      for (const [b,t] of [[2.47,5.13],[6.64,7.74]]) {
-        panel(f,x-0.57,b,x+0.57,t,0.021,x>20 && b<3 ? glass : trim)
-        panel(f,x-0.57,t-0.14,x+0.57,t,0.035,shadow)
-      }
-      box(x-0.61,5.55,0,x+0.61,6.18,0.104,light)
-      boss(f,x,5.87,0.27,0.11)
-    }
     for (const x of centers) panel(f,x-0.55,0.09,x+0.55,0.53,0.022,shadow)
   }
   cornice(f)

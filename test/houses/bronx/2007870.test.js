@@ -27,7 +27,7 @@ function probe(origin, dir) {
     const d = ray.origin.distanceToSquared(p)
     if (d >= best) continue
     best = d
-    hit = { y: p.y, z: p.z, kind: detail[3 * a + 2] }
+    hit = { x: p.x, y: p.y, z: p.z, kind: detail[3 * a + 2] }
   }
   return hit
 }
@@ -50,11 +50,33 @@ test('East 173rd Street: two tiers of three four-part openings', () => {
   }
 })
 
+test('Rails enclose a shorter middle light upstairs; mullions step down to recessed glass', () => {
+  const x = 4.53 + (8.16 - 4.53) / 2
+  for (const y of [0.86, 1.45, 4.4, 5]) near(front(x + 0.4, y).z, -0.093)
+  for (const y of [1.36, 4.29, 5.1]) near(front(x + 0.4, y).z, -0.17)
+  near(front(x, 4.6).z, -0.079)
+  near(front(x + 0.067, 4.6).z, -0.106)
+  near(front(x + 0.115, 4.6).z, -0.17)
+})
+
+test('Plaque has two raised lobes, a hollow and two ridges below', () => {
+  assert.ok(front(15.55, 6.96).z > 0.5)
+  assert.ok(front(16.38, 6.53).z > 0.44)
+  near(front(16.06, 7.15).z, 0.124)
+  const hollow = front(15.72, 6.11).z
+  assert.ok(hollow > 0.28 && hollow < 0.33)
+  assert.ok(front(15.6, 5.65).z > hollow + 0.22)
+  assert.ok(front(16.3, 5.24).z > hollow + 0.2)
+})
+
 test('Selwyn return: one glazed bay, a broad blank panel and three more bays', () => {
   const west = (d, h) => probe([-5, h, -d], [1, 0, 0])
   for (const y of [0.55, 4.07]) {
     for (const d of [1.73, 11.53, 15.72, 19.83]) assert.ok(west(d, y).kind > 9.1)
     assert.equal(west(7, y).kind, 0)
+    // Interpolate the slightly oblique pier line at the midpoint.
+    const line = (west(4.1, y).x + west(9, y).x) / 2
+    assert.ok(west(6.55, y).x - line > 0.04)
   }
 })
 

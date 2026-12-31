@@ -69,6 +69,22 @@ test('Tiffany Street: three paired doors under gables, four lancets and broad st
   assert.equal(above(11, -1.6), undefined)
 })
 
+test('Tiffany Street: folded arch orders, inset gable fields and six projecting jamb bases', () => {
+  for (const x of [8.12, 11.7, 15.28]) {
+    for (const side of [-1, 1]) {
+      const jamb = x + side * 1.15
+      near(front(jamb, 1.02).z, 0.4)
+      near(front(jamb, 2.4).z, 0.23)
+      near(front(x + side * 0.55, 6.4).z, 0.32) // rake
+    }
+    near(front(x, 4.01).z, 0.095) // ledge below the blind tympanum
+    near(front(x, 5.4).z, 0.15)
+    near(front(x, 5.64).z, 0.23)
+    near(front(x, 5.9).z, 0.31)
+    near(front(x, 6.4).z, -0.08) // recessed between the two rakes
+  }
+})
+
 test('Unequal tower crosses; shallow transverse roof pitch and both lowered rear corners', () => {
   near(above(3.1, 3.05).y, 14.91)
   near(above(20.4, 3.05).y, 14.01)

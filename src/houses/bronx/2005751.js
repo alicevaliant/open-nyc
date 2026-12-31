@@ -87,23 +87,36 @@ function tower(f, left) {
 
 // Half of a pointed arch in normalized coordinates, from spring to crown.
 const curve = [[1, 0], [0.98, 0.24], [0.89, 0.46], [0.75, 0.64], [0.56, 0.79], [0.32, 0.91], [0, 1]]
-function arch({ face, box }, x, foot, spring, w, rise, z, fill, kind) {
+// [half-width, rise, projection, finish of the strip arriving here]. The
+// tower windows have a narrow even border; the door mouldings widen overhead.
+const windowSection = [
+  [0, 0], [0.16, 0.16, shade], [0.36, 0.17, stone], [0.42, 0.1, shade],
+  [0.82, 0.23, coping], [1, 0.24, stone],
+].map(([u, z, color]) => [0.345 + u * 0.18, 0.66 + u * 0.18, z - 0.19, color])
+const portalSection = [
+  [0.803, 0.9, -0.02],
+  [0.845, 1.05, 0.075, shade], [0.89, 1.12, 0.075, coping], [0.91, 1.18, 0.03, dark],
+  [0.97, 1.31, 0.15, shade], [1.02, 1.39, 0.15, coping], [1.045, 1.45, 0.1, dark],
+  [1.12, 1.57, 0.23, shade], [1.17, 1.63, 0.23, coping], [1.21, 1.71, 0.18, shade],
+  [1.27, 1.78, 0.31, shade], [1.39, 1.93, 0.31, stone], [1.39, 1.93, -0.08, shade],
+]
+
+function arch({ face, box }, x, foot, spring, section, fill, kind) {
+  const [[w, , z]] = section
   box(x - w, foot, z - 0.08, x + w, spring, z, fill, kind)
-  const band = w < 0.5 ? 0.18 : 0.53
   for (const sign of [-1, 1]) {
-    const offset = (i, dr, dz) => {
-      const [u, v] = curve[i]
-      return [x + sign * u * (w + dr * band), spring + v * (rise + dr * band), z + dz]
+    const at = (i, j) => {
+      const [u, v] = curve[i], [width, rise, depth] = section[j]
+      return [x + sign * u * width, spring + v * rise, depth]
     }
     for (let i = 1; i < curve.length; i++) {
-      face([[x, spring, z], offset(i - 1, 0, 0), offset(i, 0, 0)], fill, kind)
+      face([[x, spring, z], at(i - 1, 0), at(i, 0)], fill, kind)
     }
-    for (const [a, b, from, to, color] of [[0, 0.16, 0, 0.16, shade], [0.16, 0.36, 0.16, 0.17, stone],
-      [0.36, 0.42, 0.17, 0.1, shade], [0.42, 0.82, 0.1, 0.23, coping], [0.82, 1, 0.23, 0.24, stone]]) {
-      const u = offset(0, a, from), v = offset(0, b, to)
+    for (let j = 1; j < section.length; j++) {
+      const u = at(0, j - 1), v = at(0, j), color = section[j][3]
       face([u, v, [v[0], foot, v[2]], [u[0], foot, u[2]]], color)
       for (let i = 1; i < curve.length; i++) {
-        face([offset(i - 1, a, from), offset(i - 1, b, to), offset(i, b, to), offset(i, a, from)], color)
+        face([at(i - 1, j - 1), at(i - 1, j), at(i, j), at(i, j - 1)], color)
       }
     }
   }
@@ -113,7 +126,7 @@ function lancets(f, x) {
   const { box } = f
   box(x - 1.03, 2.47, -0.29, x + 1.03, 4.99, -0.23, shade)
   for (const c of [x - 0.49, x + 0.49]) {
-    arch(f, c, 2.65, 5.03, 0.345, 0.66, -0.19, 0x435765, 9.375)
+    arch(f, c, 2.65, 5.03, windowSection, 0x435765, 9.375)
     for (const h of [3.55, 4.26, 5]) box(c - 0.35, h, -0.2, c + 0.35, h + 0.057, -0.148, iron)
   }
   box(x - 1.12, 2.59, -0.3, x + 1.12, 2.65, 0.12, stone)
@@ -124,6 +137,13 @@ function lancets(f, x) {
   box(x - 0.49, 6.13, -0.29, x + 0.49, 6.45, -0.2, coping)
 }
 
+// Section through the rake, dropping from the outer arris into the blind
+// triangular field. The pointed outer lip of the arch forms its curved foot.
+const gableSection = [
+  [0, 0.32, coping], [0.11, 0.32, stone], [0.21, 0.17, shade],
+  [0.46, 0.17, stone], [0.55, -0.08, shade],
+]
+
 function portal(f, x) {
   const { box, face } = f
   box(x - 1.4, 0.61, -0.29, x + 1.4, 4.98, -0.08, coping)
@@ -133,16 +153,26 @@ function portal(f, x) {
       const y = 4.8 + i * 0.39, w = 1.63 - i * 0.225
       box(x + (s < 0 ? -w : 0), y - 0.09, -0.29, x + (s < 0 ? 0 : w), y + 0.3, -0.106, coping)
     }
-    face([[x + s * 1.47, 4.95, 0.02], [x, 7.43, 0.02], [x, 7.19, 0.06], [x + s * 1.32, 4.95, 0.06]], shade)
-    face([[x + s * 1.43, 4.95, 0.11], [x, 7.43, 0.11], [x, 7.25, 0.16], [x + s * 1.32, 4.95, 0.16]], stone)
-    box(x + s * 1.34 - 0.09, 1.28, -0.1, x + s * 1.34 + 0.09, 4.95, 0.21, stone)
+    const rake = (drop, z) => [[x, 7.43 - drop, z], [x + s * 1.42, 4.95 - drop, z]]
+    let [a, b] = rake(0, -0.106)
+    for (const [drop, z, color] of gableSection) {
+      const [c, d] = rake(drop, z)
+      face([a, b, d, c], color)
+      a = c
+      b = d
+    }
+    box(x + s * 1.34 - 0.08, 1.28, -0.1, x + s * 1.34 + 0.08, 4.95, 0.26, stone)
+    const p = x + s * 1.15
+    box(p - 0.32, 0.71, -0.11, p + 0.32, 1.25, 0.4, base)
+    box(p - 0.33, 1.25, -0.11, p + 0.33, 1.31, 0.42, coping)
   }
   box(x - 0.25, 7.25, -0.29, x + 0.25, 8.17, -0.03, coping)
   cross(f, x, 8.17, -0.11, 0.84)
-  arch(f, x, 0.72, 4.08, 0.803, 1.21, -0.02, 0xc8b89d, 0)
+  arch(f, x, 1.28, 4.04, portalSection, stone, 0)
   box(x - 0.81, 0.7, -0.05, x + 0.81, 3.54, 0.012, dark)
   box(x - 0.87, 3.54, -0.04, x + 0.87, 3.78, 0.16, stone)
-  box(x - 0.79, 3.78, -0.04, x + 0.79, 3.86, 0.074, shade)
+  box(x - 0.79, 3.78, -0.04, x + 0.79, 3.98, 0.015, shade)
+  box(x - 0.72, 3.98, -0.04, x + 0.72, 4.045, 0.095, stone)
   for (const c of [x - 0.405, x + 0.405]) {
     box(c - 0.385, 0.73, 0.011, c + 0.385, 2.91, 0.045, panel)
     for (const [a, b] of [[0.88, 1.4], [1.53, 2.69]]) {

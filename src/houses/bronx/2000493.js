@@ -2,7 +2,7 @@ import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
 import { roofCap } from '../../kit/roofs.js'
 import { archHead } from '../../kit/arches.js'
-import { cappedSteps } from '../../kit/entrances.js'
+import { sweptRail, turned } from '../../kit/profiles.js'
 import { bars } from '../../kit/bars.js'
 import { trimBands } from '../../kit/trim.js'
 import { roundel } from '../../kit/roundels.js'
@@ -60,12 +60,12 @@ function flower(f, x, y, z, r, n) {
 // Profile depth follows the wall: side doors, roundels and belfries stand
 // proud of the recessed three-portal centre.
 function opening(f, x, base, y, r, z, type) {
-  const door = type === 'entry' || type === 'side', vent = type === 'vent'
+  const door = type === 'entry' || type === 'side'
   const l = x-r, h = x+r, thick = door ? .26 : .14
-  panel(f,l,base,h,y,z+.024,door ? blue : vent ? dark : glass,door || vent ? 0 : 9.375)
+  panel(f,l,base,h,y,z+.024,door ? blue : glass,door ? 0 : 9.375)
   archHead(f,{x,spring:y,radius:r,segments:16},({fan,band:rim}) => {
     fan(z+.024,type === 'entry' ? 0x254e51 : door ? dark : glass)
-    rim(0,z+.024,.04,z+.07,vent ? band : buff)
+    rim(0,z+.024,.04,z+.07,buff)
     rim(.04,z+.07,.04,z+.105,shade)
     rim(.04,z+.105,thick,z+.105,band)
     rim(thick,z+.105,thick+.035,z+.14,orange)
@@ -74,7 +74,7 @@ function opening(f, x, base, y, r, z, type) {
   for (const s of [-1,1]) {
     const p = x+s*(r+thick/2)
     f.box(p-thick/2,base,z-.01,p+thick/2,y,z+.105,brick)
-    panel(f,x+s*r-.025,base,x+s*r+.025,y,z+.112,vent ? band : buff)
+    panel(f,x+s*r-.025,base,x+s*r+.025,y,z+.112,buff)
     f.box(p-thick/2-.05,y-.08,z,p+thick/2+.05,y,z+.134,band)
   }
   if (door) {
@@ -89,8 +89,6 @@ function opening(f, x, base, y, r, z, type) {
     }
     flower(f,x,y+.43*r,z+.06,.43*r,4)
     for (const s of [-1,1]) disc(f,x+s*.62*r,y+.28*r,z+.06,.195*r,buff)
-  } else if (vent) {
-    for (let i=0;i<8;i++) f.box(l,base+.235*i,z+.025,h,base+.235*i+.103,z+.144,0x6a969b)
   } else {
     flower(f,x,y+.27*r,z+.044,.57*r,4)
     panel(f,x-.031,base,x+.031,y,z+.064,buff)
@@ -99,36 +97,117 @@ function opening(f, x, base, y, r, z, type) {
   }
 }
 
-function tower(f,x) {
+// The left tower shows the paired vents again on its inner face. Reflect
+// this arrangement across the gable for the obscured right return.
+function belfry(f,x,z,half) {
+  // The brick around the upper roundel sits back between two narrow piers.
+  for (const s of [-1,1]) {
+    const p = x+s*(half-.15)
+    f.box(p-.15,12.9,z,p+.15,17.3,z+.085,brick)
+    f.box(p-.18,12.81,z,p+.18,12.9,z+.115,band)
+  }
+  f.box(x-half,17.3,z,x+half,17.67,z+.085,brick)
+  f.box(x-half+.3,17.19,z,x+half-.3,17.3,z+.06,shade)
+  bars(f,{x,count:5,pitch:(half-.19)/2,first:-2},[[.072,17.53,17.97,z+.08,z+.26,copper]])
+
+  const l = x-.55, h = x+.55, base = 10.63, spring = 12.59, enamel = 0x89b8c1
+  panel(f,l,base,h,spring,z+.012,dark)
+  archHead(f,{x,spring,radius:.55,rise:.79,segments:12},({fan,band:rim}) => {
+    fan(z+.012,enamel)
+    rim(0,z+.012,0,z+.13,shade)
+    rim(0,z+.13,.22,z+.13,band)
+    rim(.22,z+.13,.25,z,shade)
+  })
+  for (const p of [l,h]) {
+    const q = p < x ? p-.22 : p+.22
+    f.face([[p,base,z],[p,spring,z],[p,spring,z+.13],[p,base,z+.13]],shade)
+    panel(f,Math.min(p,q),base,Math.max(p,q),spring,z+.13,brick)
+    f.face([[q,base,z],[q,spring,z],[q,spring,z+.13],[q,base,z+.13]],band)
+  }
+  for (let i=0;i<7;i++) {
+    const y = base+.28*i
+    f.face([[l,y,z+.095],[h,y,z+.095],[h,y+.21,z+.018],[l,y+.21,z+.018]],enamel)
+  }
+  roundel(f,{x,y:15.44,segments:20},({disc,band:rim}) => {
+    disc(.46,z+.012,dark)
+    rim(.46,z+.012,.46,z+.09,buff)
+    rim(.46,z+.09,.87,z+.09,band)
+    rim(.87,z+.09,.9,z,shade)
+  })
+  for (const dy of [-.24,-.08,.08,.24]) {
+    const w = Math.sqrt(.46**2-dy**2)
+    panel(f,x-w,15.41+dy,x+w,15.47+dy,z+.055,0xadc3b4)
+  }
+}
+
+function tower(f,x,inward) {
   const l = x-1.31, r = x+1.31
   f.box(l,-1.4,-2.8,r,18,.44,brick)
   f.box(l,-.53,.43,r,.94,.485,blue)
   opening(f,x,0,2.2,.684,.5,'side')
   opening(f,x,6.68,8.83,.52,.44,'window')
-  opening(f,x,10.64,12.49,.55,.44,'vent')
-  for (const [y,rad] of [[4.76,.67],[15.09,.72]]) {
-    disc(f,x,y,.47,rad+.18,shade,24)
-    disc(f,x,y,.49,rad+.123,band,24)
-    disc(f,x,y,.502,rad-.18,dark,24)
+  belfry(f,x,.44,1.31)
+  const edge = x + 1.31*inward
+  const side = {
+    face: (points,...args) => f.face(points.map(([u,y,d]) =>
+      [edge+inward*d,y,-1.18-inward*u]),...args),
+    box: (a,b,back,c,d,front,color) => inward > 0
+      ? f.box(edge+back,b,-1.18-c,edge+front,d,-1.18-a,color)
+      : f.box(edge-front,b,-1.18+a,edge-back,d,-1.18+c,color),
   }
+  belfry(side,0,0,1.62)
+  disc(f,x,4.76,.47,.85,shade,24)
+  disc(f,x,4.76,.49,.793,band,24)
+  disc(f,x,4.76,.502,.49,dark,24)
   flower(f,x,4.76,.515,.435,4)
-  for(let i=-2;i<=2;i++) {
-    const w = .48-.034*i*i
-    panel(f,x-w,15.06+.157*i,x+w,15.115+.157*i,.53,copper)
-  }
   trimBands(f,l,r,[[6.54,buff],[10.51,band],[17.67,shade],[17.92,copper]].map(([y,c]) =>
     [y,y+.123,.064,-2.85,.634,c]))
-  bars(f,{x,count:7,pitch:.376,first:-3},[[.05,17.62,17.94,.48,.682,copper]])
   const p = [[l,18,-2.8],[l,18,.44],[r,18,.44],[r,18,-2.8]]
   for (let i=0;i<4;i++) f.face([p[i],p[(i+1)%4],[x,19.57,-1.18]],copper,5)
   cross(f,x,19.54,-1.18)
 }
 
+// Split each exposed tread and riser across the three dark runs. The
+// solid cheek walls close the ends; the landing supplies the top riser.
+function stair(f,x) {
+  f.box(x-4.42,-.5,-.1,x+4.42,1.08,.95,orange)
+  const edges = [-4.1,-3.45,-2.77,-.34,.34,2.77,3.45,4.1]
+  for (let i=1;i<=5;i++) {
+    const z = .95 + i*.277, y = 1.08 - .18*i
+    for (let j=1;j<edges.length;j++) {
+      const a = x+edges[j-1], b = x+edges[j], stripe = j%2 === 0
+      panel(f,a,i===5 ? -.5 : y-.18,b,y-.035,z,stripe ? dark : orange)
+      const cap = stripe ? 0x414345 : 0xc37a56
+      panel(f,a,y-.035,b,y,z,cap)
+      f.face([[a,y,z],[b,y,z],[b,y,z-.277],[a,y,z-.277]],cap)
+    }
+  }
+  for (const s of [-1,1]) {
+    const p = x+s*4.32
+    f.box(p-.22,-.45,.48,p+.22,1.15,2.39,blue)
+    f.box(p-.25,1.15,.47,p+.25,1.59,2.4,buff)
+    const pier = x+s*1.555
+    f.box(pier-.49,1.08,0,pier+.49,1.89,.42,blue)
+    turned(f,pier,.68,{segments:8,color:buff,profile:[
+      [1.08,.21],[1.16,.18],[1.22,.085],[1.29,.085],
+      [1.36,.16],[1.58,.21],[1.64,.235],[1.64,.155],[1.45,.13],
+    ]})
+    for (const dx of [.9,3.8]) {
+      const rail = x+s*dx
+      sweptRail(f,rail,{
+        path:[[.53,1.89],[.84,1.89],[2.22,.99]],
+        section:[[-.021,0,iron],[.021,0,iron],[.021,-.045,iron],[-.021,-.045,iron]],
+      })
+      for (const [z,y] of [[.84,1.08],[2.22,.18]]) f.box(rail-.023,y,z-.023,rail+.023,y+.81,z+.023,iron)
+    }
+  }
+}
+
 export function draw(batch,spec) {
   const f = rowFrame(batch,...spec.ring.slice(0,2),-.68), x = f.length/2
   nave(f,spec.ring)
-  tower(f,1.31)
-  tower(f,f.length-1.31)
+  tower(f,1.31,1)
+  tower(f,f.length-1.31,-1)
   // Raised gable screen, separate from the lower laser ridge behind it.
   for (const s of [-1,1]) {
     const l = x+s*4.85
@@ -148,17 +227,5 @@ export function draw(batch,spec) {
   ])
   for (let i=-2;i<=2;i++) opening(f,x+i*1.55,6.67,8.84,.488,.023,'window')
   for (let i=-1;i<=1;i++) opening(f,x+i*3.11,1.08,3.51,.945,.02,'entry')
-  f.box(x-4.42,-.5,-.1,x+4.42,1.08,.95,blue)
-  cappedSteps(f,{start:.95,height:1.08,risers:6,run:.277,bottom:-.5,thickness:.039,nosing:.012,
-    body:[x-4.42,x+4.42,orange],tread:[x-4.43,x+4.43,0xc37a56]})
-  for (const s of [-1,1]) {
-    const p = x+s*4.39
-    f.box(p-.16,-.45,.48,p+.16,1.49,2.39,blue)
-    f.box(p-.19,1.49,.47,p+.19,1.59,2.4,buff)
-  }
-  for(const i of [-1,0,1]) {
-    const p = x+i*3.11
-    for(const [z,y] of [[.84,1.08],[2.22,.18]]) f.box(p-.023,y,z-.023,p+.023,y+.81,z+.023,iron)
-    f.face([[p,1.89,.84],[p,.99,2.22],[p,.931,2.22],[p,1.831,.84]],iron)
-  }
+  stair(f,x)
 }

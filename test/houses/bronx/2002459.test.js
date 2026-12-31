@@ -50,6 +50,35 @@ test('The ring includes a low terrace; the central roof steps up twice behind th
   assert.equal(top(35, -5), undefined)
 })
 
+test('Raised primary frames divide the front glazing; fine rails split the lights into thirds', () => {
+  for (const [i, x] of spec.fit.front.entries()) {
+    const d = i >= 2 && i <= 4 ? 3.77 : 3.29
+    near(hit(x + 0.2, 9.2, 0).d, d)
+    near(hit(x + 1.075, 9.2, 0).d, d - 0.12)
+    near(hit(x + 0.5375, 9.2, 0).d, d - 0.046)
+    near(hit(x + 0.2, 10.21, 0).d, d - 0.135)
+    for (const y of [8.94, 9.57, 10.85, 11.48]) near(hit(x + 0.2, y, 0).d, d - 0.035)
+  }
+})
+
+test('Louvres leave glazed shoulders; only the third north bay has a perforated lower strip', () => {
+  for (const i of [1, 2]) {
+    const side = (u, y) => hit(1, y, 3.25 - spec.fit.north[i] - u, 1, 0, 0)
+    assert.equal(side(1.32, 11.05).kind, 9.375)
+    near(side(0.2, 10.42).distance, 4.061)
+    near(side(0.2, 10.46).distance, 4.114)
+    assert.equal(side(1.32, 9.97).kind, i === 2 ? 0 : 9.375)
+  }
+})
+
+test('Two broad stone piers divide three open baluster runs before the north flagstaff', () => {
+  const front = (x, y) => hit(x, y, -4).d
+  for (const x of [9.7, 19]) near(front(x, 1.68), -2.36)
+  for (const x of [5.25, 11.26, 20.39]) assert.ok(front(x, 1.68) > 0)
+  near(front(4.575, 1.68), -2.26)
+  near(front(4.575, 2.05), -2.206)
+})
+
 test('Seven tall lights, three deeper entries, five north bays, two louvred heads', () => {
   for (const [i,x] of spec.fit.front.entries()) {
     const a = hit(x + 0.2, 11.05, 0)

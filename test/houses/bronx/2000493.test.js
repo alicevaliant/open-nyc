@@ -37,6 +37,33 @@ test('East 145th: one nave ridge, twin caps, three raised entrances and seven ga
   for (const x of [4.188, 7.298, 10.408]) {
     near(at(x+0.42, 0.87), 1.08)
     near(at(x+0.42, 2.25), 0.18)
+    // The handrails flank the centre run, leaving all three ascents clear.
+    for (let i = 0; i < 5; i++) near(at(x, 1.08 + .277*i), .9 - .18*i)
+  }
+  for (const sign of [-1,1]) {
+    for (const dx of [.9,3.8]) near(at(7.298+sign*dx, 1.53), 1.44)
+    near(at(7.298+sign*1.555+.18, .68), 1.64)
+  }
+  // Probe from the gable toward each tower. The round vent sits behind its
+  // rim and each blade slopes back to leave a gap before the next one.
+  for (const [edge, inward] of [[2.62,1], [11.976,-1]]) {
+    const side = local.slice(), faces = []
+    for (let i = 0; i < local.length; i += 3) {
+      side.set([local[i+2], (local[i]-edge)*inward, local[i+1]], i)
+    }
+    for (let i = 0; i < index.length; i += 3) {
+      const tri = index.subarray(i, i+3)
+      if (tri.every(v => side[3*v+1] < .4)) faces.push(...tri)
+    }
+    const depth = indexSurface(side, faces)
+    near(depth(-1.18, 15.44), .012)
+    near(depth(-1.18, 15.68), .055)
+    near(depth(-1.18, 16.1), .09)
+    for (let i = 0; i < 7; i++) {
+      const y = 10.63+i*.28
+      near(depth(-1.18, y+.06), .073)
+      near(depth(-1.18, y+.24), .012)
+    }
   }
   for (const x of [0.79, 3.71, 5.26, 6.81, 8.36, 9.91, 12.766]) {
     assert.ok(lights.some(a => Math.abs(x-a) < 0.003))

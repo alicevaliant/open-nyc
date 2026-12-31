@@ -34,6 +34,28 @@ test('Christ Church: street belfry, longitudinal slate ridge, crossing spire and
   assert.equal(top(-1, 7), undefined)
 })
 
+test('west window: recessed cusps below an open fork, projecting stops on the hood', () => {
+  for (const x of [4.054, 5.04, 6.026]) {
+    near(front(x + 0.26, 6.02).depth, 0.088)
+    assert.equal(front(x + 0.38, 6.12).kind, 9.375)
+  }
+  near(front(5.04, 7.4).depth, 0.046)
+  assert.equal(front(5.04, 7.9).kind, 9.375)
+  for (const x of [3.2, 6.88]) near(front(x, 5.72).depth, -0.31)
+})
+
+test('wing lights: a narrow stepped head above wide glass shoulders and inset spandrels', () => {
+  for (const x of [10.69, 12.03]) {
+    near(front(x, 3.06).depth, 0.12)
+    near(front(x, 3.03).depth, 0.2)
+    for (const side of [-1, 1]) {
+      assert.equal(front(x + side * 0.35, 2.6).kind, 9.375)
+      near(front(x + side * 0.23, 2.84).depth, 0.038)
+      near(front(x + side * 0.38, 2.96).depth, 0.115)
+    }
+  }
+})
+
 test('three-light pointed glass recessed behind tracery; separate lower pair at right', () => {
   for (const x of [4.05, 5.04, 6.03]) {
     near(front(x, 6.1).depth, 0.35)

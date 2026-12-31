@@ -27,7 +27,7 @@ function probe(origin, dir) {
     const d = ray.origin.distanceToSquared(p)
     if (d < distance) {
       distance = d
-      hit = { y: p.y, z: p.z, kind: detail[3 * a + 2] }
+      hit = { x: p.x, y: p.y, z: p.z, kind: detail[3 * a + 2] }
     }
   }
   return hit
@@ -73,6 +73,40 @@ test('E 164th: reveals, projecting side bays and raised blue entry', () => {
   near(front(16.13,3.2).z, -0.48)
   near(above(16.4,-1).y, 1.6)
   near(above(16.4,-3.55).y, 0.16)
+})
+
+test('E 164th: oblique round lights sit behind both oriel cheeks', () => {
+  for (const x of [3.18, 29.62]) {
+    near(front(x+0.26,7.76).z, 0.76) // inside the round head
+    near(front(x+0.56,7.76).z, 0.94) // brick at the same height
+    for (const side of [-1,1]) {
+      const normal = new Vector3(side*0.94,0,0.83).normalize()
+      const center = new Vector3(x+side*1.195,7.43,0.47)
+      const eye = center.addScaledVector(normal, 2)
+      const cheek = dy => probe([eye.x,eye.y+dy,eye.z], [-normal.x,0,-normal.z])
+      near(cheek(-0.5).z, 0.47)
+      assert.ok(cheek(0.3).z > 0.47) // raised annulus
+      near(cheek(0).z, 0.47 - normal.z * 0.13)
+      assert.equal(cheek(0).kind, 9.25)
+    }
+  }
+})
+
+test('All Hallows: pale heads above glass, blind arch behind balustrade', () => {
+  for (const x of [1.76, 11.08, 21.72, 31.04]) {
+    assert.equal(front(x+0.12,13.65).kind, 9.375)
+    assert.equal(front(x+0.12,14.12).kind, 0)
+    near(front(x+0.12,14.12).z, -0.09)
+  }
+  near(front(16.4,14.12).z, -0.18)
+  assert.equal(front(16.4,14.12).kind, 0)
+  near(front(16.9,14.12).z, 0)
+})
+
+test('All Hallows: the figure has depth within the arched niche', () => {
+  const shoulder = probe([17,7,-0.06], [-1,0,0])
+  assert.ok(shoulder.x > 16.7 && shoulder.x < 16.85)
+  near(front(16.4,8.12).z, -0.34) // shadow above the figure
 })
 
 test('All Hallows: the front and rear blocks sit above three lower roofs', () => {

@@ -77,11 +77,11 @@
         960,
         600
       ],
-      "observed": "Seven arches with six pale round columns, red capitals and inset round-headed openings. The central bay has short steps, a double door and a hanging fixture. Six circular ornaments below the sill band. Seven narrower upper windows with light keystones. Cornice brackets stop over the middle. Flag, people, bicycles and bus sign interrupt the reading."
+      "observed": "Seven arches with six pale round columns, red capitals and inset round-headed openings. The central bay has short steps, a double door and a hanging fixture. Six circular ornaments below the sill band. Seven narrower upper windows with light keystones, red outer hoods and a paler band turning down the jambs. Dark returns show most clearly at right. The first dark sash rail is lower than the other six. Three fine vertical lines appear below the rail in the nearer lights. The brackets stop above the middle bays. Eighteen are visible in the left run; the end of the right run is less distinct. Flag, people, bicycles and bus sign interrupt the reading."
     }
   ],
   "fit": {
-    "front": "30.606 m. Wall corners clockwise from estimated upper left; the left foot falls below the frame. A planar rectification gave upper centers near 3.13, 7.24, 11.29, 15.29, 19.36, 23.36 and 27.38 m. Regularized to 4.02 m spacing about the door. Ground lights set 0.57 m back, inferred from their displacement under the arcade.",
+    "front": "30.606 m. Wall corners clockwise from estimated upper left; the left foot falls below the frame. A planar rectification gave upper centers near 3.13, 7.24, 11.29, 15.29, 19.36, 23.36 and 27.38 m. Regularized to 4.02 m spacing about the door. Ground lights set 0.57 m back, inferred from their displacement under the arcade. In the same wall rectification, the upper rail at (238, 224) falls near 8.4 m, versus about 8.8–8.9 m for the others. The left cornice brackets are about 0.63 m apart. The right run repeats that count and pitch across the gap.",
     "frontControlsPx": [
       [
         96,
@@ -130,7 +130,7 @@
         274
       ]
     ],
-    "check": "Reprojected the packed vertices using the wall plane and approximate camera offset. Raised the main arcade spring line to 4.38 m. The modeled upper heads at 10.21 m project within 6 px of the seven approximate crown marks; this is a placement check on the fit, not independent validation.",
+    "check": "Reprojected the packed vertices using the wall plane and approximate camera offset. Raised the main arcade spring line to 4.38 m. The wall-plane crowns of the modeled upper openings at 10.21 m project within 6 px of the seven approximate crown marks; this is a placement check on the fit, not independent validation.",
     "roof": "USGS NY_NewYorkCity EPT. Class 2 ground 1–6 m ahead of the frontage: median elevation 8.62 m (210). Sample boxes below: x bounds along front, depth bounds inward, sample count, median elevation minus grade, test count, median absolute error in m, count within 0.5 m. Test every fifth point from index zero in scan order against remaining median, separately per box. The edge box includes some lower returns. Model uses 11.60 m main, 15.14 m raised center, 11.28 m right rear, 9.74 m left rear and 12.76 m street coping.",
     "boxes": [
       [
@@ -202,7 +202,7 @@
     ]
   },
   "caveats": [
-    "The 2013 view constrains only Southern Boulevard. The brickwork, reveals, lamp, stair and capitals are simplified; the projecting flag, street furniture and lettering are not reconstructed. Passing cars mask part of the base in the model.",
+    "The 2013 view constrains only Southern Boulevard. The upper glazing setback of 0.24 m and the moulding profiles are estimates. The fine divisions are repeated from the near windows, not separately resolved at the far end. The brickwork, reveals, lamp, stair and capitals are simplified; the projecting flag, street furniture and lettering are not reconstructed. Passing cars mask part of the base in the model.",
     "The scan resolves several roof levels but not all edge positions. The central rise is approximated with a stepped plan. Secondary clusters and small equipment are omitted. The sidewalk rises about 0.3 m along the building; the model uses a single grade.",
     "Feature 37436230 on tile 4829/6153 is a buffered copy of exactly the same ring and map heights. Only that duplicate is suppressed in Illustrated; Geometry retains both copies."
   ]

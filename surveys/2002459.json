@@ -53,7 +53,7 @@
         498
       ],
       "sha256": "adf301a5ae4c034688114fe3ae3a60dc008a724fd89fe15736b945ff0be371b7",
-      "observed": "Southeast view. Seven round-headed bays on Grand Concourse; three middle openings darker, deeply recessed above broad stairs. White divided lights and pale intrados inside broad buff-grey archivolts; narrow light frieze. Five arches visible on East 150th including partial leftmost; second and third from corner have louvred tops. Paired pole bases, pale balusters, blue construction shed obscuring doors."
+      "observed": "Southeast view. Seven round-headed bays on Grand Concourse; three middle openings darker, deeply recessed above broad stairs. White divided lights and pale intrados inside broad buff-grey archivolts; narrow light frieze. Five arches visible on East 150th including partial leftmost; second and third from corner have louvred tops. Paired pole bases, pale balusters, blue construction shed obscuring doors. Nearest Concourse light: eight columns with heavier alternate uprights and two fine crossbars between transoms. At x 436, fine rails read near y 229, 240, 267 and 279. The two north vents have narrow side lights; only the third bay shows a perforated band below the arch. Three open runs of shaped balusters toward the nearer pole, separated by broad solid blocks over a stepped plinth."
     }
   ],
   "fit": {
@@ -151,7 +151,7 @@
       -35.84,
       -45.4
     ],
-    "overlay": "West façade control quadrilateral, TL clockwise, at 14.90 and 1.14 m: (309,130) (954,280) (954,416) (309,441); foot estimated through scaffolding. Adjusted the spring from 9.60 to 10.21 m. Outer glass x radius 2.15, rise 2.28 m; projected crowns (436,208) (569,233) (679,253) (758,268) (822,279) (880,290) (925,298) against reads (435,207) (566,230) (680,249) (758,265) (824,278) (885,291) (925,303). Nearest horizontal bars y 292 and 331 against 293 and 331. North centres are negative distances from corner; separate perspective check to the cropped fifth opening at (6,302)."
+    "overlay": "West façade control quadrilateral, TL clockwise, at 14.90 and 1.14 m: (309,130) (954,280) (954,416) (309,441); foot estimated through scaffolding. Adjusted the spring from 9.60 to 10.21 m. Outer glass x radius 2.15, rise 2.28 m; projected crowns (436,208) (569,233) (679,253) (758,268) (822,279) (880,290) (925,298) against reads (435,207) (566,230) (680,249) (758,265) (824,278) (885,291) (925,303). Nearest horizontal bars y 292 and 331 against 293 and 331. North centres are negative distances from corner; separate perspective check to the cropped fifth opening at (6,302). Dividing the 1.91 m transom pitch in thirds and carrying it into the arch places fine rails at y 228, 241, 267 and 279 in the first bay. A separate perspective fit along the terrace, using image x 251, 700 and 920 for the corner and poles, puts the two solid blocks (pixels 446–481 and 593–618) at roughly x 9–11 and 18–20 m."
   },
-  "caveats": "Historical elevations only. Construction shed, lettering and flags omitted; door divisions, rail details and recess depths inferred. South and east plain. Side street slope and ramp flattened; rooftop equipment simplified. Not a record of later renovations."
+  "caveats": "Historical elevations only. Construction shed, lettering and flags omitted; door divisions, lower light repeats, bar depths, louvre pitch and recess shadows inferred. Baluster profiles and counts approximate; the corner is obscured in part and the far wing mirrors the nearer one. South and east plain. Side street slope and ramp flattened; rooftop equipment simplified. Not a record of later renovations."
 }
