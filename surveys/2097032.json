@@ -109,7 +109,7 @@
         960,
         890
       ],
-      "observed": "Pale masonry, rusticated piers, one immense gridded round-headed light with four interior vertical divisions, circular opening and cross above; paired columns below. Low connecting aisle with grouped arches, clerestory beyond. Tall square tower with an oculus, three small arches on each visible upper face, a columned drum, green dome and miniature lantern. Tree and street equipment obscure the aisle and base; the frame cuts through the doors."
+      "observed": "Pale masonry, rusticated piers, one immense gridded round-headed light with four interior vertical divisions and eight cross rails, circular opening and cross above. Two central panes read mauve. Blocks alternate in length on the piers below the impost. Paired columns flank a dark fanlight set in a light field below a projecting lintel. Low connecting aisle with grouped arches, clerestory beyond. Tall square tower with an oculus, three small arches on each visible upper face, a columned drum, green dome and miniature lantern. Tree and street equipment obscure the aisle and base; the frame cuts through the doors."
     }
   ],
   "fit": {
@@ -168,11 +168,11 @@
         ]
       ]
     },
-    "projection": "Inverse planar fit gives sill endpoints x=3.81,8.99 at 7.08,7.29 m; springs 3.70,8.84 at 14.14,14.33 m; column heads near 4.9 m. Regularize window to x=3.73–8.95, spring 14.2. Withheld oculus near [350,166] for gable centre and 19.9 m. Oblique pinhole comparison to the tower and gable corners supports the side view but leaves errors up to about 35 px; tower tiers are approximate.",
+    "projection": "Inverse planar fit gives sill endpoints x=3.81,8.99 at 7.08,7.29 m; springs 3.70,8.84 at 14.14,14.33 m; column heads near 4.9 m. Regularize window to x=3.73–8.95, spring 14.2. Rails cross the left edge of the central light near [274,586], [279,537], [284,489], [288,443], [293,400], [296,362], [299,341], [303,296], giving a short interval straddling the spring. The dark fanlight crown near [289,756] projects to about 3.5 m. Withheld oculus near [350,166] for gable centre and 19.9 m. Oblique pinhole comparison to the tower and gable corners supports the side view but leaves errors up to about 35 px; tower tiers are approximate.",
     "laser": "USGS NY_NewYorkCity EPT; median 9.42 m of 39 class 2 returns 1–6 m out from the gable. Class 1 transept roof 21.05 − 0.63 |x−6.55| for x=1–11, d=0.5–6 or 20–27: median absolute residual 0.051 m on 157 returns. Nave 21.03 − 0.66 |d−13.08| for x=14–31, d=9–19: 0.114 m on 269. Aisle x=13–26, d=1–8: median 10.08 m on 149. In-sample checks, not held out. High tower returns cluster around 25, 31 and 34 m and peak at 38.79 near x=29.8 d=4.6. Crossing reaches 27.55 m."
   },
   "caveats": [
     "Caption and camera coordinates suggest a different viewpoint. Use the photographed proportions on the laser-matched East 138th side, not the Alexander Avenue end.",
-    "Unseen elevations and smaller tower are massing only. Roof junctions, dome profile, pane colours, lower entrance and obscured openings are simplified or inferred; no inscriptions. Grade flattened."
+    "Unseen elevations and smaller tower are massing only. Roof junctions, dome profile, pane colours, bar widths, joint spacing, reveal depths, lower entrance and obscured openings are simplified or inferred; no inscriptions. Grade flattened."
   ]
 }

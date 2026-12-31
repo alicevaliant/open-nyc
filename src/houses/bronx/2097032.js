@@ -1,6 +1,7 @@
 import earcut from 'earcut'
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
+import { archHead } from '../../kit/arches.js'
 import { panel } from '../../kit/panel.js'
 import { rakeBands } from '../../kit/rake.js'
 import { roundel } from '../../kit/roundels.js'
@@ -36,15 +37,13 @@ function oculus(f, x, y, z, r, width, color) {
 }
 
 function arch(f, x, y, z, spring, r) {
-  const w = r > 2 ? 0.32 : 0.13
+  const w = 0.13
   panel(f, x - r, y, x + r, spring, z, glass, 9.25)
   round(f, x, spring, z, r, w, glass)
   for (const l of [x - r - w, x + r]) f.box(l, y, z - 0.13, l + w, spring, z + 0.075, stone)
   f.box(x - r - w, y - 0.14, z - 0.14, x + r + w, y, z + 0.18, trim)
-  if (r < 2) {
-    panel(f, x - 0.028, y, x + 0.028, spring, z + 0.03, bronze)
-    panel(f, x - r, spring - 0.07, x + r, spring, z + 0.04, bronze)
-  }
+  panel(f, x - 0.028, y, x + 0.028, spring, z + 0.03, bronze)
+  panel(f, x - r, spring - 0.07, x + r, spring, z + 0.04, bronze)
 }
 
 function courses(f, l, r, y, h, z) {
@@ -57,6 +56,61 @@ function courses(f, l, r, y, h, z) {
 function cross({ box }, x, y, z, h) {
   box(x - h * 0.08, y, z - 0.1, x + h * 0.08, y + h, z + 0.1, trim)
   box(x - h * 0.32, y + h * 0.55, z - 0.11, x + h * 0.32, y + h * 0.71, z + 0.11, trim)
+}
+
+function transeptLight(f) {
+  const { box } = f
+  const x = 6.34, spring = 14.2, radius = 2.61
+  const lead = 0x4a5354
+  const uprights = [3.73, 4.21, 5.52, 7.16, 8.47, 8.95]
+  const rails = [7.8, 9.1, 10.4, 11.62, 12.8, 13.86, 14.44, 15.7]
+  // Two central mauve panes and a narrow transom just above the impost.
+  const rows = [7.16, ...rails.filter(y => y < spring), spring]
+  for (let i = 1; i < uprights.length; i++) {
+    for (let j = 1; j < rows.length; j++) {
+      const tint = i === 3 && (j === 5 || j === 6) ? 0x655968 : j <= 3 ? 0x738582 : 0x62727c
+      panel(f, uprights[i - 1], rows[j - 1], uprights[i], rows[j], 0.06, tint, 9.25)
+    }
+  }
+  archHead(f, { x, spring, radius, segments: 20 }, ({ fan, band }) => {
+    fan(0.06, 0x62727c, 9.25)
+    band(0, 0.06, 0, 0.31, shadow)
+    band(0, 0.31, 0.32, 0.31, stone)
+    band(0.32, 0.31, 0.32, 0, shadow)
+  })
+  for (const l of [3.41, 8.95]) box(l, 7.16, 0, l + 0.32, spring, 0.31, stone)
+  box(3.32, 6.96, -0.05, 9.36, 7.16, 0.45, trim)
+  for (const l of uprights.slice(1, -1)) {
+    const top = spring + Math.sqrt(radius ** 2 - (l - x) ** 2)
+    box(l - 0.063, 7.16, 0.04, l + 0.063, top, 0.13, lead)
+  }
+  for (const y of rails) {
+    const r = Math.sqrt(radius ** 2 - Math.max(0, y - spring) ** 2)
+    box(x - r, y - 0.06, 0.03, x + r, y + 0.06, 0.12, lead)
+  }
+}
+
+function portal(f) {
+  const { box } = f
+  // The light spandrels sit forward of the shaded fanlight, behind the shafts.
+  const surround = { face: (pts, ...args) => f.face(pts.map(([x, y, z]) => [x, y, z + 0.27]), ...args) }
+  archHead(surround, { x: 6.47, spring: 1.84, radius: 1.56, rise: 1.66, segments: 16 }, ({ fan, band, spandrel }) => {
+    fan(-0.22, 0x243137, 9.25)
+    band(0, -0.22, 0, 0, shadow)
+    spandrel(4.83, trim)
+  })
+  for (const l of [4.41, 8.03]) box(l, 0, 0, l + 0.5, 4.83, 0.27, trim)
+  box(4.91, 0, -0.04, 8.03, 1.84, 0.08, 0x50352b)
+  box(6.42, 0, 0.04, 6.52, 1.84, 0.12, bronze)
+  for (const x of [4.91, 6.47]) panel(f, x + 0.14, 1.17, x + 1.42, 1.71, 0.105, 0x293438, 9.25)
+  box(4.02, 4.83, -0.06, 8.96, 4.99, 0.69, shadow)
+  box(3.1, 4.99, 0, 9.84, 6.37, 0.53, stone)
+  box(3.03, 4.99, -0.08, 9.91, 5.24, 0.77, trim)
+  for (const x of [4.53, 8.58]) {
+    box(x - 0.32, -0.25, 0, x + 0.32, 0.51, 0.67, stone)
+    lathe(f, x, 0.43, 12, [[0.51, 0.29], [4.45, 0.24], [4.51, 0.3], [4.72, 0.33]], trim)
+    box(x - 0.43, 4.72, 0, x + 0.43, 4.83, 0.81, trim)
+  }
 }
 
 function transept(f) {
@@ -73,48 +127,29 @@ function transept(f) {
   }
   cross(f, 6.5, 21.78, 0, 1.44)
   oculus(f, 6.48, 19.9, 0.05, 0.42, 0.17, glass)
-  for (const [l, r] of [[0, 3.39], [9.29, w]]) {
-    box(l, 6.65, -0.24, r, 17.32, 0.08, ashlar)
-    for (const p of [l, r - 0.67]) {
-      box(p, 6.65, 0.02, p + 0.67, 17.3, 0.16, stone)
-      courses(f, p, p + 0.67, 7, 17, 0.18)
+  for (const [l, r] of [[0, 3.41], [9.27, w]]) {
+    box(l, 6.65, -0.24, r, 17.32, 0.15, ashlar)
+    // Projecting quoins alternate in length below the impost, not above it.
+    for (let i = 0; i < 26; i++) {
+      const y = 6.8 + i * 0.4
+      const width = i < 17 && i % 2 ? 0.72 : 0.98
+      box(l, y, 0.15, l + width, y + 0.33, 0.37, stone)
+      box(r - width, y, 0.15, r, y + 0.33, 0.37, stone)
     }
-    box(l, 13.47, 0.06, r, 13.62, 0.24, trim)
-    box(l - 0.07, 17.19, 0, r + 0.07, 17.42, 0.3, stone)
+    box(l - 0.04, 13.62, 0.06, r + 0.04, 13.82, 0.46, trim)
+    box(l - 0.07, 17.19, 0, r + 0.07, 17.42, 0.54, stone)
   }
-  arch(f, 6.34, 7.16, 0.07, 14.2, 2.61)
-  // Preserve the darker centre above the pale lower panes, not their painted detail.
-  const bars = [3.73, 4.21, 5.52, 7.16, 8.47, 8.95]
-  for (let i = 1; i < bars.length; i++) {
-    for (let j = 0; j < 5; j++) {
-      const y = 7.16 + j * 1.36
-      const tint = i === 3 && j === 2 ? 0x59494b : j < 2 ? 0x6d7e7b : 0x51626d
-      panel(f, bars[i - 1], y, bars[i], y + 1.36, 0.092, tint, 9.25)
-    }
-  }
-  for (const dx of [-2.13, -0.82, 0.82, 2.13]) {
-    const x = 6.34 + dx
-    box(x - 0.048, 7.16, 0.05, x + 0.048, 14.2 + Math.sqrt(2.61 ** 2 - dx ** 2), 0.13, bronze)
-  }
-  for (let i = 1; i <= 6; i++) {
-    const y = 7.16 + i * 1.36
-    const r = Math.sqrt(2.61 ** 2 - Math.max(0, y - 14.2) ** 2)
-    box(6.34 - r, y, 0.06, 6.34 + r, y + 0.092, 0.12, bronze)
-  }
-  box(0, 6.37, -0.05, w, 6.57, 0.19, shadow)
-  box(-0.12, 6.57, -0.15, w + 0.12, 6.78, 0.33, trim)
+  transeptLight(f)
+  box(0, 6.37, -0.05, w, 6.57, 0.56, shadow)
+  box(-0.12, 6.57, -0.15, w + 0.12, 6.78, 0.68, trim)
   for (const [l, r] of [[0, 4.04], [8.95, w]]) {
     box(l, -0.6, -0.16, r, 6.37, 0.12, ashlar)
-    courses(f, l, r, 0.17, 6.37, 0.14)
+    for (let i = 0; i < 11; i++) {
+      const y = i * 0.57
+      box(l, y, 0.12, r, y + 0.48, 0.34, ashlar)
+    }
   }
-  box(4.02, 4.95, 0, 8.96, 6.4, 0.19, stone)
-  arch(f, 6.47, 0.12, 0.045, 2.37, 1.56)
-  for (const x of [5.03, 6.47]) box(x, 0, 0, x + 1.41, 2.4, 0.1, 0x50352b)
-  for (const x of [4.53, 8.58]) {
-    box(x - 0.32, -0.25, 0, x + 0.32, 0.51, 0.67, stone)
-    lathe(f, x, 0.33, 12, [[0.51, 0.29], [4.59, 0.24], [4.79, 0.35]], trim)
-    box(x - 0.43, 4.79, 0, x + 0.43, 4.99, 0.79, trim)
-  }
+  portal(f)
 }
 
 function lathe(f, x, z, n, profile, color) {

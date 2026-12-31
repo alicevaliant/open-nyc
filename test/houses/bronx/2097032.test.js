@@ -46,6 +46,25 @@ test('East 138th Street: transept grid and paired narrow aisle arches', () => {
   for (const x of [27.83, 29.6, 31.37]) assert.ok(front(x + 0.17, 21.83).kind > 9.1)
 })
 
+test('Transept: eight rails across recessed glass, alternating quoins and a second arch behind the columns', () => {
+  const rails = [7.8, 9.1, 10.4, 11.62, 12.8, 13.86, 14.44, 15.7]
+  let bottom = 7.16
+  for (const y of rails) {
+    assert.ok(front(6.34, (bottom + y) / 2).kind > 9.1)
+    near(front(6.34, y).z, 0.12)
+    bottom = y
+  }
+  assert.ok(front(6.34, 16.3).kind > 9.1)
+  near(front(6.34, 17).z - front(6.34, 16.3).z, 0.25)
+  for (const x of [2.56, 10.12]) {
+    near(front(x, 8.55).z, 0.37)
+    near(front(x, 8.95).z, 0.15)
+  }
+  assert.ok(front(6.47, 3.3).kind > 9.1)
+  near(front(6.47, 3.7).z - front(6.47, 3.3).z, 0.22)
+  assert.ok(front(6.47, 4.91).z > front(6.47, 3.7).z)
+})
+
 test('Crossing, lower aisle and domed corner are distinct from the map slab', () => {
   near(above(6.55, -3).y, 21.05)
   near(above(19, -13.08).y, 21.03)

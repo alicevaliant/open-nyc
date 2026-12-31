@@ -1,4 +1,7 @@
 import earcut from 'earcut'
+import { bars } from '../../kit/bars.js'
+import { cappedSteps } from '../../kit/entrances.js'
+import { sweptRail } from '../../kit/profiles.js'
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
 
@@ -117,16 +120,53 @@ function entrance(f,x,left,right) {
   }
 }
 
-function steps(f,l,r) {
-  const {box,face}=f
+function steps(f,l,r,rails) {
+  const {box}=f
   box(l,-.94,-2.47,r,base,3.47,0xad9b89)
-  for (let i=0;i<5;i++) box(l,-.9,3.47+.295*i,r,base*(5-i)/6,3.765+.295*i,lintel)
-  for (const x of [l+.15,r-.15]) {
-    for (let j=0;j<3;j++) box(x-.032,base*(1-j/2),3.34+.73*j,x+.032,1.75-.35*j,3.4+.73*j,lead)
-    for (const s of [-.034,.034]) {
-      face([[x+s,1.73,3.33],[x+s,1.8,3.33],[x+s,1.04,4.98],[x+s,.97,4.98]],stone)
-    }
+  cappedSteps(f,{
+    start:3.47, height:base, risers:6, run:.295, bottom:-.9, thickness:.046, nosing:.025,
+    body:[l,r,0x948275], tread:[l,r,0xc3b29c],
+  })
+  for (const x of rails) {
+    const height=sweptRail(f,x,{
+      path:[[3.33,1.77],[4.9,1.01]],
+      section:[[-.034,-.035,lead],[.034,-.035,stone],[.034,.035,stone],[-.034,.035,stone]],
+    })
+    for (const z of [3.37,4.1,4.86]) box(x-.032,.06,z-.032,x+.032,height(z),z+.032,lead)
   }
+}
+
+// The dark screens stand just ahead of the bottom tread. Leave the two
+// approaches open; only the broad panel in front of the bed has a mid-post.
+function screen(f,l,r,h,n,split=false) {
+  const iron=0x423a34
+  bars(f,{x:l,count:n+1,span:r-l,divisions:n},i=>{
+    const post=i===0 || i===n || (split && i===n/2)
+    return post ? [[.054,-.05,h+.03,4.98,5.08,iron]] : [[.022,.07,h,5,5.044,iron]]
+  })
+  for (const y of [.14,1.06,h-.16]) f.box(l,y,4.974,r,y+.052,5.014,iron)
+}
+
+function forecourt(f) {
+  const {box}=f, l=9.79, r=13.28
+  steps(f,3.01,l,[3.16,7.42,9.54])
+  steps(f,r,19.86,[13.43,15.75,19.71])
+  // Separate the raised planting bed from the two lower landings. The
+  // front lip follows the ~1.12 m band of returns under the center screen.
+  box(l,-.9,-.36,r,1.02,4.86,0x806452)
+  box(l,1.02,1.74,r,1.12,4.92,0xb8a585)
+  box(l+.1,1.12,2.38,r-.1,1.18,4.74,0x5a4b37)
+  for (const x of [10.36,12.66]) {
+    profile(f,x,3.24,[[1.14,.27,.35],[1.53,.49,.66],[1.99,.37,.48],[2.11,.012,.016]],0x48512c,6)
+  }
+  box(l+.16,1.18,4.06,r-.16,1.36,4.59,0x566235)
+  screen(f,4.46,5.63,2,8)
+  screen(f,l,r,2.15,24,true)
+  screen(f,17.4,18.68,2.28,8)
+  // More open ironwork continues east. Stop at the edge of the flight.
+  bars(f,{x:18.68,first:1,count:6,span:1.18,divisions:7},[[.018,.07,2.28,5,5.044,0x53483e]])
+  box(19.81,-.05,4.98,19.91,2.31,5.08,0x423a34)
+  for (const y of [.14,1.06,2.12]) box(18.68,y,4.974,19.86,y+.052,5.014,0x53483e)
 }
 
 function wing(f,p,i,j,left,right) {
@@ -162,7 +202,7 @@ function profile({face},x,z,sections,color,n=10) {
 
 function statue(f,x) {
   const {box}=f
-  profile(f,x,2.08,[[1.32,.07,.09],[3.86,.22,.19],[4.19,.47,.36],[4.31,.48,.37]],lintel,8)
+  profile(f,x,2.08,[[1.12,.07,.09],[3.86,.22,.19],[4.19,.47,.36],[4.31,.48,.37]],lintel,8)
   box(x-.33,4.29,1.78,x+.33,4.42,2.41,stone)
   profile(f,x,2.12,[[4.42,.23,.16],[4.76,.26,.2],[6.16,.32,.24],[6.57,.35,.24],[6.77,.15,.14]],stone)
   profile(f,x,2.11,[[6.55,.18,.18],[6.95,.17,.16],[7.16,.12,.13],[7.2,.03,.04]],stone)
@@ -210,6 +250,5 @@ export function draw(batch,{ring,fit}) {
   entrance(f,6.01,2.93,8.97)
   entrance(f,16.45,13.86,19.86)
   campanile(f,11.41)
-  steps(f,3.01,9.23)
-  steps(f,13.62,19.86)
+  forecourt(f)
 }

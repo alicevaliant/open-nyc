@@ -54,3 +54,20 @@ test('St Theresa: two recessed double doors, raised walks and exposed corner rib
   }
   for (const x of [-.68,23.64]) assert.equal(front(x+.14,7.15).kind,9.375)
 })
+
+test('St Theresa: three iron screens leave both stair approaches open around the raised bed', () => {
+  for (const [l,r,h] of [[4.46,5.63,2],[9.79,13.28,2.15],[17.4,18.68,2.28]]) {
+    for (const x of [l,r]) near(roof(x,-5.03).h,h+.03)
+    near(front(l+.064,1.07).z,5.014)
+  }
+  near(front(19.1,2.14).z,5.014)
+  near(roof(11.535,-5.03).h,2.18)
+  near(roof(11.535,-4.84).h,1.12)
+  near(front(10.44,.64).z,4.86)
+  assert.ok(front(10.44,1.6).z<4)
+  for (const x of [7.42,15.75]) near(roof(x,-3.4).h,1.771)
+  for (const x of [6.01,16.45]) {
+    assert.equal(roof(x,-5.03),undefined)
+    near(front(x+.22,1.62).z,-2.32)
+  }
+})

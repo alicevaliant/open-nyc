@@ -205,16 +205,16 @@
         637
       ],
       "sha256": "2c54b1c6c5f78c3a91a87d73449df8566d71b89804c4143cb5dea98529865443",
-      "observed": "Twin cone tips (759,80) and (850,121); upper drum crowns about (764,154) and (857,187). Flared lower copper skirts over thicker corbelled collars. Staggered slit lights and a group of three on the nearer shaft. Front wing with pale sill ledges, lower square heads and narrow round heads above, spaced corbels and notched parapet. Broad ribbed pale curved roof carries a long dark band of small lights."
+      "observed": "Twin cone tips (759,80) and (850,121); upper drum crowns about (764,154) and (857,187). Flared lower copper skirts over thicker corbelled collars. On the nearer shaft three narrow lights centered near (802,398), (811,398), (819,398) sit below a slit near (768,356). On the farther shaft three slits step up from right to left above a wider round-headed opening near (888,455). Front wing with pale sill ledges, lower square heads and narrow round heads above, spaced corbels and notched parapet. Broad ribbed pale curved roof carries a long dark band of small lights."
     }
   ],
   "fit": {
     "grade": "Class 2 within 10 m either side of x=5 and first 36 m outward: 430 points, median elevation 40.56 m, 10–90% 40.39–41.18. Use 40.6 as datum; flatten to viewer deck −0.68.",
     "laser": "USGS returns, depth positive into building. Inner wing decks about 54.4 m, raised gate block 58.5 m. Peaks 83.49 and 83.58. Median elevations within 0.5 m of depth 16, 20, 26, 28, 44, 60, 80, 92, 100, 104 m and |x|<68: 61.52, 65.58, 68.37, 71.66, 75.72, 79.63, 74.57, 71.51, 65.23, 60.46 m. Profile joins curved haunches, clerestory steps and straight pitched upper planes.",
-    "projection": "Approximate perspective from the cone tips, crown levels, bases and clerestory, near x −123, depth −72, height 3.45 m (1581 px focal estimate; local azimuth 50.4°, tilt 8°, roll −1.8°). Tips project near (754,81), (850,120). The first estimate for upper paired openings at x −23 and −20 put their heads at x 587 and 609 vs 590 and 614; moved right ~0.6 m. Lower window heads y≈491, sills y≈543 at 7 and 3 m; upper heads y≈434, sills y≈466 at 11.5 and 9 m. Tower collar joint at 27 m projects near y 249 on nearer face."
+    "projection": "Approximate perspective from the cone tips, crown levels, bases and clerestory, near x −123, depth −72, height 3.45 m (1581 px focal estimate; local azimuth 50.4°, tilt 8°, roll −1.8°). Tips project near (754,81), (850,120). The first estimate for upper paired openings at x −23 and −20 put their heads at x 587 and 609 vs 590 and 614; moved right ~0.6 m. Lower window heads y≈491, sills y≈543 at 7 and 3 m; upper heads y≈434, sills y≈466 at 11.5 and 9 m. Tower collar joint at 27 m projects near y 249 on nearer face. Lowering the near triplet to a 13.4 m sill puts the centers near x 799, 807, 815 at y 398 rather than y 379. The far round head reaches about (885,442)."
   },
   "caveats": [
-    "Partial photo fit. The gate between towers, base behind trees, far wing, ends and rear are largely hidden. Opening rhythm extended from visible bays; tower slit layout, corbel counts, merlons, minor turrets and roof seams simplified. No claim for the entrance design or unseen windows.",
+    "Partial photo fit. The gate between towers, base behind trees, far wing, ends and rear are largely hidden. Opening rhythm extended from visible bays. The depths behind the brick face (20 cm at slits, 26 cm at round heads, 32 cm at lower sashes) and base tone are estimates; tower slit layout, corbel counts, merlons, minor turrets and roof seams simplified. No claim for the entrance design or unseen windows.",
     "The Commons file page dates the photograph 2005; 2008 is the upload log date. Photo and lidar represent different observations, not present condition. The curb falls eastward; no grade slope is applied in the viewer."
   ]
 }
