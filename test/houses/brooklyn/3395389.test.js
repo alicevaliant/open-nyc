@@ -59,3 +59,39 @@ test('Grand Army Plaza: low glass podium, tower, raised service block and back s
   near(top(19,64).y,42.085)
   assert.equal(top(33,37), undefined)
 })
+
+test('Grand Army Plaza: two projecting west guards near the corner and four near the far end', () => {
+  // Shoot east at the oblique wall; positive offsets project towards the plaza.
+  const west = (d, y) => 0.08424*d - probe([-3, y, -d], [1, 0, 0]).x
+  const { baseLevels } = spec.fit
+  for (const [d, floors] of [[6.25, [3, 4]], [52.4, [1, 2, 3, 4]]]) {
+    for (const i of floors) {
+      const y = baseLevels[i]
+      near(west(d, y+0.62), 0.712)
+      near(west(d, y+1.64), -1.45)
+    }
+  }
+  for (const [d, i] of [[6.25, 2], [22.3, 5], [52.4, 5]]) {
+    near(west(d, baseLevels[i]+0.62), 0)
+    near(west(d, baseLevels[i]+1.64), -1.45)
+  }
+  near(west(6.25, 19.85), 0)
+  near(west(16, 13.9), 0)
+})
+
+test('Grand Army Plaza: narrow split lights and pale strips across the glass guards', () => {
+  const { controlsPx, upperPx } = spec.sources[0]
+  const lower = projection(controlsPx, spec.fit.frontWidth, spec.fit.controlHeight)
+  const upper = projection(upperPx, 19.3, 45.045-21.195)
+  lower(1.9, 19.47, 189, 423)
+  lower(5.58, 13.49, 242, 524)
+  upper(18.23-4.54, 34.16-21.195, 327, 280)
+  near(front(1.9, 19.47).z, 0.068)
+  near(front(5.58, 13.49).z, 0.068)
+  near(front(18.23, 34.16).z, -7.532)
+  near(front(4.77, 13.49).z, 0)
+  for (const y of spec.fit.baseLevels.slice(1,6)) {
+    near(front(16.2, y+0.21).z, 1.34)
+    assert.equal(front(16.2, y+0.58).kind, 9.375)
+  }
+})

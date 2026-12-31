@@ -81,3 +81,27 @@ test('Saint Felix: two distinct canopy depths and the projecting school blade', 
   near(hit(23.16, 2.16, -2).d, -1.46)
   near(hit(22.43, 1.41, -2).d, -0.045)
 })
+
+test('Saint Felix: three sill guards and the shallow top lights over the theatre', () => {
+  near(hit(5.43, 3.15, -0.5).d, -0.118)
+  for (const x of [11.56, 15.73]) near(hit(x, 2.83, -0.5).d, -0.118)
+  near(hit(5.43, 2.54, -0.5).d, -0.118)
+  near(hit(19.58, 4.32, -0.5).d, 0.101)
+  near(hit(19.58, 3.85, -0.5).d, 0.134)
+  for (const x of [21.59, 23.51]) near(hit(x, 4.5, -0.5).d, 0.101)
+  for (const x of [19.58, 21.59, 23.51]) {
+    assert.equal(hit(x, 4.7, -0.5).kind, 9.375)
+    assert.equal(hit(x, 4.9, -0.5).kind, 0)
+  }
+})
+
+test('Saint Felix: paired loops by each newel and a clear theatre approach', () => {
+  for (const x of [19.58, 20.09, 22.945, 23.395]) {
+    near(hit(x, 0.68, -2).d, -1.674)
+    near(hit(x - 0.11, 0.4, -2).d, -1.664)
+    assert.ok(hit(x, 0.59, -2).d > -1.5)
+  }
+  for (const x of [19.18, 22.58]) near(hit(x, 1.21, -2).d, -1.728)
+  near(hit(20.41, 1.21, -2).d, -1.46)
+  for (const x of [20.6, 21.5, 22.4]) assert.ok(hit(x, 1.03, -2).d > -0.1)
+})

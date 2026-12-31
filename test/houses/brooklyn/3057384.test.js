@@ -39,6 +39,28 @@ test('Franklin Avenue: three short triplets, two tall ones and a recessed double
   assert.equal(top(11, -5.3), undefined)
 })
 
+test('Bedford: each tall triplet has a stepped sill over three sunken panels and low openings', () => {
+  for (const x of [5, 17.56]) {
+    for (const c of [x - 1, x, x + 1]) {
+      near(hit(c, 0.24, -1).d, 0.17)
+      near(hit(c + 0.43, 0.24, -1).d, -0.031)
+      near(hit(c, 1.72, -1).d, 0.03)
+      near(hit(c + 0.43, 1.72, -1).d, -0.085)
+      near(hit(c, 2.52, -1).d, -0.18)
+      near(hit(c, 2.68, -1).d, -0.23)
+    }
+  }
+})
+
+test('Bedford: the panel under each upper triplet sits behind both its end blocks and cap', () => {
+  for (const x of [5, 11.35, 17.56]) {
+    near(hit(x, 6.86, -1).d, -0.068)
+    near(hit(x - 1.5, 6.86, -1).d, -0.13)
+    near(hit(x + 1.5, 6.86, -1).d, -0.13)
+    near(hit(x, 7.36, -1).d, -0.2)
+  }
+})
+
 test('Bedford main hip breaks to a low ridge, notch and two rear levels', () => {
   assert.ok(index.length <= 36000 && position.every(Number.isFinite))
   near(top(8, 2.125), 12.75)

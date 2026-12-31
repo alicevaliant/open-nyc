@@ -1,6 +1,8 @@
 import earcut from 'earcut'
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
+import { archHead } from '../../kit/arches.js'
+import { traceryBar } from '../../kit/rake.js'
 import { panel } from '../../kit/panel.js'
 import { sashFrame } from '../../kit/sash.js'
 import { trimBands } from '../../kit/trim.js'
@@ -46,57 +48,107 @@ function shell({ box, face }, ring) {
   for (const x of [4.56, 10.29]) box(x, 60.42, -7.69, x + 0.61, 62.425, -2.14, 0xbbab97)
 }
 
-// Seven screens with a shared head but three different sill lines. Raised
-// bands over a shadow recess stand in for the open stonework.
+// Seven screens with a shared head but three different sill lines. The
+// shadow plane closes the slots; the thicker ribs return into that plane.
 function screen(f, x, i) {
-  const { face } = f
   const tall = i === 0 || i === 4
   const bottom = tall ? 2.74 : i >= 5 ? 6 : 7.53
   const top = 9.78, flip = i === 1 || i === 4 || i === 6 ? -1 : 1
-  const width = 0.4, l = x - width, r = x + width
-  panel(f, l, bottom, r, top, 0.088, black)
-  sashFrame(f, l - 0.08, bottom, r + 0.08, top, { stiles: [0.08, 0.056, 0.191, stone] })
+  panel(f, x - 0.36, bottom, x + 0.36, top, 0.088, black)
+  sashFrame(f, x - 0.48, bottom, x + 0.48, top, { stiles: [0.12, 0.056, 0.191, stone] })
   trimBands(f, x, x, [
     [top, top + 0.23, 0.49, 0.077, 0.229, stone],
     [top + 0.216, top + 0.44, 0.27, 0.076, 0.216, joint],
   ])
-  const strip = (a, b, c, d, w, z = 0.184, tint = pale) => {
-    const k = 0.5 * w / Math.hypot(c - a, d - b)
-    const dx = k * (d - b), dy = k * (a - c)
-    const pt = (s, y) => [x + flip * s, y, z]
-    face([pt(a - dx, b - dy), pt(c - dx, d - dy), pt(c + dx, d + dy), pt(a + dx, b + dy)], tint)
+  const reveal = { back: 0.088, shade: joint }
+  function rib(a, b, c, d, w, z = 0.148) {
+    traceryBar(f, [x + flip * a, b], [x + flip * c, d], w, z,
+      z > 0.18 ? pale : stone, w >= 0.08 ? reveal : undefined)
   }
-  const fan = (cx, cy, radius, start, end, rays) => {
-    const pt = (a) => [cx + radius * Math.cos(a), cy + radius * Math.sin(a)]
-    for (let j = 0; j < 12; j++) {
-      const a = pt(start + j * (end - start) / 12), b = pt(start + (j + 1) * (end - start) / 12)
-      strip(...a, ...b, 0.065, 0.214)
-      if (rays && j % 2 === 0) strip(cx, cy, ...a, 0.046, 0.196, stone)
+  function hook(cx, y, radius) {
+    archHead(f, { x: x + flip * cx, spring: y, radius, segments: 6 }, arc => {
+      arc.band(0, 0.125, 0, 0.204, joint)
+      arc.band(0, 0.204, 0.09, 0.204, pale)
+    })
+  }
+  // Each pleat rises to a ridge. Alternate long points and short valleys
+  // for the star foot, but keep a circular edge on the fans.
+  function pleats(cx, y, radius, start, end, count, star = false) {
+    const center = [x + flip * cx, y, 0.265]
+    function rim(k, r, z) {
+      const angle = start + (end - start) * k / count
+      return [center[0] + flip * r * Math.cos(angle), y + r * Math.sin(angle), z]
+    }
+    const valley = star ? radius * 0.57 : radius
+    const back = p => [p[0], p[1], 0.14]
+    for (let j = 0; j < count; j++) {
+      const a = rim(j, valley, 0.209), b = rim(j + 1, valley, 0.209)
+      const peak = rim(j + 0.5, radius, 0.256)
+      f.face([center, a, peak], pale)
+      f.face([center, peak, b], joint)
+      // Return the outer facets and the two cut ends into the ribs.
+      for (const [u, v] of [[a, peak], [peak, b]]) f.face([u, v, back(v), back(u)], joint)
+      if (!star && j === 0) f.face([center, a, back(a), back(center)], stone)
+      if (!star && j === count - 1) f.face([b, center, back(center), back(b)], stone)
     }
   }
-  for (const a of [-0.29, -0.08, 0.09, 0.31]) strip(a, bottom, a, top - 0.24, 0.055, 0.14, stone)
-  for (let h = bottom + 0.17; h < top; h += 0.43) strip(-0.4, h, 0.4, h, 0.043, 0.164, stone)
-  if (i !== 2) {
-    strip(-0.35, 8.41, 0.3, 9.56, 0.13)
-    strip(-0.36, 8.67, 0.19, 9.65, 0.05)
-    strip(-0.36, 9.57, 0.24, 9.19, 0.12, 0.2)
-    fan(0.08, 9.55, 0.16, 0.2, 3.4, false)
-    fan(-0.14, 7.49, 0.235, 0, Math.PI, false)
-    fan(0.04, 7.47, 0.343, i > 0 && i < 4 ? 0.26 : -1.63, 1.55, true)
-  } else {
-    fan(0, 9.36, 0.35, 0.18, 2.96, true)
-    strip(-0.32, 8.27, 0.16, 8.88, 0.08)
-    fan(0.09, 7.93, 0.22, 0, Math.PI, false)
+  // The short central fan and hooked stem repeat lower on the tall pair.
+  function plume(y) {
+    for (const a of [-0.21, -0.03, 0.19]) rib(a, y - 1.68, a, y + 0.28, 0.085)
+    rib(-0.36, y - 0.08, 0.36, y - 0.08, 0.096, 0.17)
+    rib(0.1, y - 0.07, 0.34, y - 0.44, 0.121, 0.18)
+    rib(-0.35, y - 0.77, -0.025, y - 0.53, 0.102, 0.18)
+    for (let j = 1; j <= 5; j++) rib(0, y - j * 0.14, 0.21, y - j * 0.14, 0.054, 0.17)
+    rib(-0.36, y - 1.21, 0.36, y - 1.21, 0.08, 0.17)
+    rib(0.08, y - 1.68, 0.08, y - 1.19, 0.109, 0.193)
+    rib(0.28, y - 1.25, 0.28, y - 1.17, 0.09, 0.19)
+    hook(0.18, y - 1.19, 0.054)
+    rib(0.17, y - 1.65, 0.36, y - 1.32, 0.072, 0.18)
+    pleats(-0.02, y, 0.42, 0.56, 2.56, 7)
   }
+  if (i === 2) return plume(9.22)
+
+  // Six diagonal crests, mirrored about the paired openings. Leave a
+  // triangular void below the diagonal rather than continuing a grid.
+  for (const a of [-0.24, 0.015, 0.2]) rib(a, 8.2, a, 9.41, 0.088)
+  for (let j = 0; j < 5; j++) rib(0.16, 8.35 + j * 0.18, 0.36, 8.35 + j * 0.18, 0.062, 0.17)
+  rib(-0.36, 8.22, 0.36, 8.22, 0.083, 0.17)
+  rib(-0.36, 8.08, 0.18, 8.08, 0.06, 0.17)
+  rib(-0.36, 7.97, -0.1, 7.97, 0.059, 0.17)
+  rib(-0.09, 7.8, -0.09, 8.21, 0.07)
+  rib(0.03, 7.64, 0.03, 8.2, 0.095)
+  rib(0.21, 7.8, 0.21, 8.2, 0.07)
+  rib(-0.31, 9.5, 0.11, 9.17, 0.166, 0.186)
+  rib(-0.31, 9.28, -0.08, 9.1, 0.142, 0.177)
+  rib(-0.3, 8.22, 0.31, 9.42, 0.17, 0.227)
+  rib(-0.33, 8.56, 0.06, 9.29, 0.075, 0.193)
+  rib(0.01, 9.78, 0.01, 9.28, 0.25, 0.16)
+  hook(0.085, 9.53, 0.07)
+  hook(-0.19, 7.64, 0.13)
+  rib(-0.36, 7.61, 0.046, 7.61, 0.085, 0.17)
+  const short = bottom > 7
+  pleats(0.04, 7.6, 0.336, short ? 0 : -2.46, 1.57, short ? 4 : 9)
+  if (short) return
+
+  for (const a of [-0.3, -0.132, 0.244]) rib(a, 6, a, 7.35, 0.084)
+  rib(-0.36, 7.02, 0.09, 7.02, 0.069, 0.16)
+  rib(0.14, 6.8, 0.36, 7.12, 0.095, 0.18)
+  rib(0.045, 6, 0.045, 7.6, 0.13, 0.198)
+  hook(-0.26, 6.75, 0.059)
+  rib(-0.36, 6.71, 0.36, 6.71, 0.09, 0.17)
+  for (let j = 1; j <= 4; j++) rib(-0.26, 6.72 - j * 0.15, -0.16, 6.72 - j * 0.15, 0.07, 0.17)
   if (!tall) return
-  for (const a of [-0.27, 0.13]) strip(a, bottom, a, 7.38, 0.076, 0.201)
-  fan(0, 5.83, 0.353, 0.26, 2.86, true)
-  fan(0.11, 4.52, 0.205, 0, Math.PI, false)
-  strip(-0.31, 3.25, 0.34, 4.65, 0.082)
-  for (let j = 0; j < 8; j++) {
-    const a = Math.PI * j / 4
-    strip(0, 3.08, 0.32 * Math.cos(a), 3.08 + 0.32 * Math.sin(a), 0.066, 0.219)
-  }
+  plume(5.7)
+  rib(0.075, bottom, 0.075, 4.21, 0.113, 0.18)
+  rib(-0.19, 3.42, -0.19, 4.02, 0.077)
+  hook(-0.18, 3.92, 0.128)
+  rib(-0.36, 3.89, 0.05, 3.89, 0.088, 0.17)
+  rib(-0.3, 3.22, 0.057, 3.67, 0.083, 0.18)
+  for (const y of [3.48, 3.79]) rib(0.106, y, 0.36, y + 0.36, 0.081, 0.17)
+  rib(-0.36, 3.76, 0.036, 3.76, 0.065, 0.17)
+  rib(-0.36, 2.97, 0.115, 3.11, 0.131, 0.186)
+  rib(0.28, bottom, 0.17, 3.18, 0.085, 0.16)
+  pleats(0.044, 3.19, 0.347, -Math.PI / 8, Math.PI * 15 / 8, 8, true)
 }
 
 function openings(f, l, r, h, z) {

@@ -37,7 +37,7 @@
         737
       ],
       "sha256": "14ed00dd70aa18385392dd00bab3312efb3b1302be22a5c51dfe6cce97becfd8",
-      "observed": "Pale ashlar entrance inscribed BROOKLYN LAW SCHOOL, two round seals, paired lanterns and plaques. Three shallow steps, rails and panelled reliefs on splayed reveals and soffit. Three bronze-colored glazed leaves with divided transoms and upper grilles. Dark gridded openings to either side. Above the flagpole bracket: red brick piers, dark decorative spandrels, three complete divided windows and parts of two others."
+      "observed": "Pale ashlar entrance inscribed BROOKLYN LAW SCHOOL, two round seals, paired lanterns and plaques. Three shallow steps and rails. Four relief fields on each splayed jamb; three broad fields across the soffit. Three bronze-colored glazed leaves with divided transoms and upper grilles. Dark gridded openings to either side. Round green flagpole socket and two small bosses near the brick transition. Red brick piers, dark spandrels with a partial radial pattern, three complete divided windows and parts of two others. Narrow side lights flank a wider center; three horizontal bars make two tall rows between short top and bottom lights."
     }
   ],
   "fit": {
@@ -50,7 +50,7 @@
     "ground": "USGS NY_NewYorkCity EPT. Median elevation of 100 class 2 returns 1–6 m out along Pearl: 15.805 m (5th–95th percentiles 15.69–15.90). Deck −0.68 m. Coordinates in metres right from north corner (x), east into lot (d) and above walk (h). Step returns between x 14.70 and 17.47 rise to 0.43 m at d 0.61.",
     "roofCheck": "Soft-L1 level fits (0.1 m scale), holding out squares where (floor(x)+floor(d)) mod 5 = 0. [height m, train, test, median absolute error m, within 0.5 m]. Front x 1–28 d 1–8 [28.96,474,117,0.048,112]; raised rear x 1.5–28 d 16.5–27.4 excluding two higher clusters x 7–10 and 20–24 at d 19–24 [37.37,520,114,0.027,111]. Low back d 29–31: x 1–13 [6.25,41,9,0.020,9], x 19–28 [7.56,36,11,0.076,10]. Edge returns near d 0 show parapet 29.7 rising in steps to 31.18. Intermediate setbacks and equipment approximate only: mixed heights around 32–35 m, central cluster up to 43.65 and two raised areas around 39.4. Level tests fail on the intermediate and central clusters.",
     "photoCheck": "Top-left pixels. Estimated pinhole fit to 18 points: outer opening, bronze frame, visible sills, central light head and transom. Scale from step height 0.435 m and height cluster near first sills (about 7 m); fitted focal length 626.44 px, wall distance 8.145 m, eye 1.763 m, pitch up 0.21569 rad, yaw 0.00378 rad, principal point [249.39,427.80]. Reprojected rounded model coordinates: median 1.70, max 3.29 px on the same points. Moved seal centers from ±2.72 to ±2.80 m after overlay; left seal error reduced from 6.50 to 1.40 px.",
-    "portal": "Coordinates [x relative to entrance center, h, d]. Mouth ±2.22, h 0–5.48, d 0; frame ±1.61, h 0.435–4.79, d 0.92; transom h 2.70. First upper windows ±0.49 either side of each bay center, h 7.28–9.54, d 0.16.",
+    "portal": "Coordinates [x relative to entrance center, h, d]. Mouth ±2.22, h 0–5.48, d 0; frame ±1.61, h 0.435–4.79, d 0.92; transom h 2.70. First upper windows ±0.49 either side of each bay center, h 7.28–9.54, d 0.16. Inner stiles at ±0.26. On the first complete light from the left, crossbars near pixel rows 165, 120, 77 project to about 164, 119, 74. At the outer left jamb, relief heads near rows 572, 491, 411, 334 project to 572, 491, 412, 335.",
     "pixels": [
       [
         88,
@@ -126,5 +126,5 @@
       ]
     ]
   },
-  "caveats": "Entrance study, not a complete elevation reading. The close crop stops at the first spandrels. Subsequent rows, outer bays, lower grilles beyond the edges, exact entry center and recess depth are inferred. Metalwork, seals and relief panels simplified; no sculptural subjects inferred. Blind returns; mixed rooftop objects shown as rough envelopes."
+  "caveats": "Entrance study, not a complete elevation reading. The close crop stops at the first spandrels. Subsequent rows, outer bays, lower grilles beyond the edges, exact entry center and recess depth are inferred. The upper sash pattern is repeated beyond the crop. Spandrel fans continue above the photograph; their full outline, bar thicknesses and shallow panel recesses are estimates. Metalwork and seals simplified; no sculptural subjects inferred. Blind returns; mixed rooftop objects shown as rough envelopes."
 }

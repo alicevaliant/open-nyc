@@ -10,14 +10,17 @@ function seams(f, l, r, h, z, w) {
   for (let y = 1; y < h; y++) panel(f, l, y - 0.02, r, y + 0.02, z + 0.004, 0xa3abb0)
 }
 
-function lights(f, l, r, b, t, z, nx, ny, frame = trim) {
+const sky = [0x57758b, blue, 0x587183, 0x678498]
+const shaded = [0x2c3e4b, 0x394e5a, 0x324053, 0x404854]
+
+function lights(f, l, r, b, t, z, nx, ny, frame = trim, glass = sky) {
   const w = (r - l) / nx, h = (t - b) / ny
   f.box(l, b, z - 0.04, r, t, z, dark)
   for (let i = 0; i < nx; i++) {
     for (let j = 0; j < ny; j++) {
       const x = l + i*w, y = b + j*h
       panel(f, x+0.03, y+0.03, x+w-0.03, y+h-0.03, z+0.015,
-        [0x57758b, blue, 0x587183, 0x678498][(i+3*j)%4], 9.375)
+        glass[(i+3*j)%4], 9.375)
     }
   }
   for (let i = 0; i <= nx; i++) {
@@ -49,18 +52,34 @@ function entrance(f) {
   lights(f,21.82,23.91,0.12,25.96,0.44,1,31,dark)
   stonework(f,5.75,-0.5,7.8,26.58)
   stonework(f,20.4,-0.5,21.72,26.58)
-  stonework(f,7.8,18.9,20.4,26.58)
+  // The high glass sits behind the jambs, not out on the stone face.
+  stonework(f,7.8,18.9,20.4,21.3)
+  stonework(f,7.8,23.15,20.4,26.58)
+  let pier = 7.8
   for (let i=0; i<5; i++) {
-    const l = 8.7 + 2.45*i
-    lights(f,l,l+1.34,19.96,21.93,1.36,1,1,shadow)
-    f.box(l-0.09,19.8,1.28,l+1.43,19.96,1.53,trim)
+    const l = 8.6 + 2.55*i
+    stonework(f,pier,21.3,l,23.15)
+    lights(f,l,l+1.6,21.3,23.15,1.015,1,1,trim)
+    f.box(l,21.21,1,l+1.6,21.33,1.33,trim)
+    pier = l+1.6
   }
-  lights(f,16.2,17.62,15.9,17.98,0.35,1,1,shadow)
-  lights(f,13.77,19.3,0.06,2.7,0.38,6,1)
-  lights(f,13.77,19.3,2.74,3.61,0.38,6,1)
+  // Three pale inserts punctuate the narrow joint with the silver wing.
+  panel(f,5.42,0,5.75,24.54,0.30,dark)
+  for (const [b,t] of [[3.82,5.7],[9.5,10.9],[14.42,16]]) {
+    f.box(5.43,b,0.29,5.74,t,0.35,metal)
+  }
+  lights(f,16.2,17.62,15.9,17.98,0.35,1,1,shadow,shaded)
+  lights(f,13.77,19.3,0.06,2.7,0.38,6,1,shadow,shaded)
+  lights(f,13.77,19.3,2.74,3.61,0.38,6,1,shadow,shaded)
   for (const u of [16.39,16.68]) f.box(u,0.83,0.47,u+0.045,1.45,0.61,metal)
-  lights(f,13.77,19.3,5,8.9,0.38,6,2)
+  lights(f,13.77,19.3,5,7.9,0.38,6,1,shadow,shaded)
+  lights(f,13.77,19.3,7.96,8.9,0.38,6,1,shadow,shaded)
   f.box(13.77,3.61,0.3,19.3,5,5,metal)
+  // Panel joints turn the corner below the side rail.
+  for (let i=1; i<5; i++) {
+    const z=0.3+i*0.94
+    f.box(13.75,3.61,z-0.018,13.78,5,z+0.018,shadow)
+  }
   for (let i=0; i<6; i++) {
     const x = 14.69 + i*0.92
     f.box(x,3.61,5,x+0.02,5,5.012,shadow)
@@ -77,16 +96,22 @@ function entrance(f) {
   f.box(13.77,6.06,4.93,19.3,6.13,5.01,shadow)
   // The suspended two-by-four light is capped and floored in folded metal.
   f.box(11,9,0.29,17.8,15.4,1.94,metal)
-  lights(f,11.09,17.71,10.13,14.27,2,2,4)
+  for (const [b,t] of [[9,10.1],[14.3,15.4]]) f.box(11,b,1.94,17.8,t,2.05,metal)
+  lights(f,11.09,17.71,10.13,14.27,2,2,4,trim,shaded)
   for (const u of [11.04,17.74]) f.box(u,9,1.94,u+0.035,15.4,2.09,trim)
   // Projecting mosaic slab: indicate changes in tone, not the image itself.
-  f.box(9.18,0,0.29,13.65,10.55,1.02,trim)
+  f.box(9.8,0,0.29,12.65,10.78,1.02,shadow)
+  // The silver return has three horizontal breaks, unlike the mosaic face.
+  for (const [b,t] of [[0,2.8],[2.85,5.7],[5.75,8.75],[8.8,10.78]]) {
+    f.box(9.74,b,0.52,9.84,t,1.06,metal)
+  }
   for (let j=0; j<22; j++) {
-    for (let i=0; i<10; i++) {
-      const x=9.21+0.44*i, y=j*0.477
+    for (let i=0; i<7; i++) {
+      const x=9.84+0.4*i, y=j*0.49
       const k=(i*i+7*j+3*j*j+2*i*j)%7
-      panel(f,x,y,x+0.433,y+0.472,1.044,
-        [0xbb9b96,0xaf8980,0x8f8d91,0x979aa6,0xa39898,0x8c8990,0xc2b7ad][k])
+      if (y>=9 && x>=11) continue // behind the oriel
+      panel(f,x,y,x+0.393,y+0.485,1.044,
+        [0xa58980,0x997a72,0x79757a,0x858392,0x928582,0x726e70,0xa48e84][k])
     }
   }
 }

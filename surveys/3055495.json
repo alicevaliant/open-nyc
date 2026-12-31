@@ -69,7 +69,7 @@
         636
       ],
       "sha256": "bd0007c46d08a1490b89aa9abe4f1558eabf6df81c1a6b80f0707a844a296bb1",
-      "observed": "Pale running brick, broad pebble-textured fascia with a thin dark rim. Narrow divided lights flank a recessed court. Black-framed twin doors with sidelights, transom and bright pulls to the right of a blue plaque. Wall lamps over entry and name bay. Teal Brooklyn Public Library letters on brick, then another setback to the right."
+      "observed": "Pale running brick, broad pebble-textured fascia with a thin dark rim. Narrow divided lights flank a recessed court. Black-framed twin doors with sidelights, transom and bright pulls to the right of a blue plaque. Wall lamps over entry and name bay. Teal Brooklyn Public Library letters on brick, then another setback to the right. Tall dark pickets with two rails near the top flank the court. About 19 uprights span the left screen. On the right the bars crowd together toward the doorway. A heavy dark door head and staggered bright horizontal strips show through the transom."
     }
   ],
   "fit": {
@@ -107,7 +107,7 @@
         4
       ]
     ],
-    "projection": "Preview from upper left. Camera x,y,d, focal pixels, extrinsic y,x,z rotations in radians with image y down. Controls x,y,d,u,v. Initial map fit put the right return 11.6 px too far right; bringing the reveal to x 17.31 instead of 17.54 and sizing details from the preview gave 1.36 px median and 4.8 px maximum over 25 fit points. Not a holdout.",
+    "projection": "Preview from upper left. Camera x,y,d, focal pixels, extrinsic y,x,z rotations in radians with image y down. Controls x,y,d,u,v. Initial map fit put the right return 11.6 px too far right; bringing the reveal to x 17.31 instead of 17.54 and sizing details from the preview gave 1.36 px median and 4.8 px maximum over 25 fit points. Not a holdout. The fitted screen tops project from (103,339) to (240,343) on the left and (376,354) to (418,345) on the right; the right run is foreshortened.",
     "camera": [
       13.98442,
       1.37498,
@@ -297,6 +297,6 @@
   },
   "caveats": [
     "Tree, shrubs, fence and snow obscure parts of sill and base. The south end is cropped; no openings inferred beyond the visible ones. Side and rear walls plain.",
-    "Simplified name lettering and roof equipment. Approximate returns, apron and door threshold. Free-standing fence, planting, flag and temporary notices omitted."
+    "Simplified name lettering and roof equipment. Approximate returns, apron and door threshold. Screen depth, spacing on the right and feet behind snow and shrubs inferred. The low fence around the tree, planting, flag and temporary notices omitted."
   ]
 }

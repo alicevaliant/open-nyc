@@ -1,11 +1,14 @@
-import { rowFrame } from '../../row-frame.js'
+import { brickFace, rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
 import { bars } from '../../kit/bars.js'
 import { trimBands } from '../../kit/trim.js'
+import { archHead } from '../../kit/arches.js'
+import { rectReveal } from '../../kit/sash.js'
+import { traceryBar } from '../../kit/rake.js'
 import { roundel } from '../../kit/roundels.js'
 
 // 767 Putnam Avenue. In the frontage frame +z runs out toward the avenue.
-const brick = 0x9a554b, dark = 0x64352c, buff = 0xc39470, pale = 0xd5c9b7
+const wall = 0x965d55, brick = 0x9a554b, dark = 0x64352c, buff = 0xc39470, pale = 0xd5c9b7
 const stone = 0xada699, trim = 0xe3ddcf, gray = 0x868076, slate = 0x605d5b
 const iron = 0x514d4a, gate = 0xa5a7a1, wood = 0x4f352e, glass = 0x394956
 
@@ -84,27 +87,45 @@ function pediment(f) {
 }
 
 function light(f, x) {
-  const { face, box } = f, y = 11.69, r = 0.75
-  const p = (i,z) => [x+r*Math.cos(i*Math.PI/16),y+r*Math.sin(i*Math.PI/16),z]
-  panel(f,x-r,7.19,x+r,y,-0.14,glass,9.375)
-  for (let i=0; i<16; i++) {
-    face([[x,y,-0.14],p(i,-0.14),p(i+1,-0.14)],glass,9.375)
-    face([p(i,-0.14),p(i+1,-0.14),p(i+1,0.18),p(i,0.18)],dark)
-    const a=p(i,0), b=p(i+1,0)
-    face([a,b,[b[0],13.5,0],[a[0],13.5,0]],brick)
+  const { box } = f, y = 11.69, r = 0.75
+  // Four lights across, with the two heavy rails separating pairs of rows.
+  const blue = 0x222e4a, smoke = 0x383644, ink = 0x21212e
+  const levels = [7.19,8.08,8.97,9.8,10.62,y]
+  const colors = [[ink,ink,ink,blue],[blue,smoke,blue,smoke],[smoke,blue,smoke,blue],
+    [blue,smoke,blue,smoke],[smoke,blue,smoke,blue]]
+  for (const [i,row] of colors.entries()) {
+    for (const [j,color] of row.entries()) {
+      const l = x-r+j*r/2
+      panel(f,l,levels[i],l+r/2,levels[i+1],-0.14,color,9.375)
+    }
   }
-  arc(f,x,y,r,0.98,0.18,pale)
-  arc(f,x,y,0.98,1.07,0.135,buff)
-  arc(f,x,y,0.64,0.73,-0.09,wood)
+  archHead(f,{ x, spring:y, radius:r, segments:16 },({ fan, band, spandrel }) => {
+    fan(-0.14,blue,9.375)
+    spandrel(13.5,wall)
+    band(0,-0.14,0,0.18,dark)
+    band(0,0.18,0.23,0.18,pale)
+    band(0.23,0.18,0.23,0.135,stone)
+    band(0.23,0.135,0.32,0.135,buff)
+    band(0.32,0.135,0.32,0,gray)
+    band(-0.09,-0.09,0,-0.09,wood)
+  })
   for (const l of [x-r-0.22,x+r]) {
     box(l,7.1,-0.14,l+0.22,y,0.18,pale)
     panel(f,l+0.06,7.14,l+0.16,y,0.19,buff)
     box(l-0.06,y-0.24,0,l+0.28,y,0.26,stone)
     box(l-0.07,y-0.05,0.26,l+0.29,y+0.025,0.31,trim)
   }
-  for (const off of [-0.36,0,0.36]) {
-    panel(f,x+off-0.027,7.19,x+off+0.027,y+Math.sqrt(r*r-off*off),-0.06,wood)
+  // The two inner stiles turn into a small arch inside the head.
+  const spring = 11.46
+  archHead(f,{ x, spring, radius:0.35, segments:10 },({ band }) => {
+    band(0,-0.06,0.05,-0.06,wood)
+  })
+  for (const sign of [-1,1]) {
+    const u = x+sign*0.375
+    panel(f,u-0.025,7.19,u+0.025,spring,-0.06,wood)
+    traceryBar(f,[x+sign*0.27,spring+0.27],[x+sign*0.58,spring+0.58],0.046,-0.065,wood)
   }
+  box(x-0.03,7.19,-0.13,x+0.03,y+0.68,-0.035,0x886451)
   for (const s of [8.08,8.97,9.8,10.62,11.43]) {
     const beam=s===8.97 || s===10.62
     box(x-r,s-0.026,-0.135,x+r,s+(beam ? 0.095 : 0.025),beam ? 0.045 : -0.05,beam ? iron : wood)
@@ -116,6 +137,16 @@ function diamond({ face }, x, y, z, r, color) {
   face([[x-r,y,z],[x,y+r,z],[x+r,y,z],[x,y-r,z]],color)
 }
 
+// Diagonal pale brickwork in square fields, repeated in the frieze.
+function diagonal(f, x, y, z) {
+  const r = 0.22
+  panel(f,x-r,y-r,x+r,y+r,z,0x845346)
+  for (const i of [-1,0,1]) {
+    const a = r+Math.min(i,0)*r, b = r-Math.max(i,0)*r
+    traceryBar(f,[x-a,y-b],[x+b,y+a],0.068,z+0.012,pale)
+  }
+}
+
 function pier(f, x) {
   const { box } = f
   trimBands(f,x,x,[
@@ -123,23 +154,28 @@ function pier(f, x) {
     [2.24,2.38,1.34,-0.02,0.61,gray],
     [2.85,3.03,1.11,-0.02,0.47,pale],
   ])
-  box(x-0.81,3,0,x+0.81,15.33,0.29,buff)
-  panel(f,x-0.4,3.13,x+0.4,15.17,0.3,brick)
+  // Break the striped shaft at the slit, leaving the masonry either side unbroken.
+  const foot = 7.9, head = 9.11
+  box(x-0.81,3,0,x+0.81,15.33,0.055,buff)
   for (const i of [-1,1]) {
     const l=x+0.65*i
+    box(l-0.24,3,0.05,l+0.24,15.34,0.29,buff)
     box(l-0.14,3,0.27,l+0.14,15.34,0.42,stone)
     box(l-0.05,3.1,0.42,l+0.05,14.1,0.47,pale)
+    const jamb=x+0.305*i
+    panel(f,jamb-0.105,3,jamb+0.105,15.33,0.29,brick,brickFace)
   }
-  for (const y of [3.24,4.29,5.67,6.89,7.71,9.43,10.77,12.27,13.71,14.79]) {
-    panel(f,x-0.13,y,x+0.13,Math.min(15.13,y+1.06),0.315,buff)
-    diamond(f,x,y,0.34,0.28,pale)
-    diamond(f,x,y,0.35,0.17,dark)
+  panel(f,x-0.2,3,x+0.2,foot,0.29,brick,brickFace)
+  panel(f,x-0.2,head,x+0.2,15.33,0.29,brick,brickFace)
+  rectReveal(f,x-0.2,foot,x+0.2,head,{ from:0.29, to:0.065, color:dark, light:[1,0.75,0.5,0.65] })
+  panel(f,x-0.2,foot,x+0.2,head,0.065,iron)
+  panel(f,x-0.13,foot+0.08,x+0.13,head-0.08,0.075,glass,9.375)
+  for (const [bottom,top] of [[3.45,foot],[head,13.78],[14.45,15.02]]) {
+    bars(f,{ x, first:-1, count:3, pitch:0.144 },[[0.061,bottom,top,0.28,0.33,pale]])
   }
+  for (const y of [4.71,6.24,7.58,9.36,10.8,12.26,14.76]) diagonal(f,x,y,0.34)
   box(x-0.94,14.07,0.18,x+0.94,14.24,0.56,stone)
   box(x-0.88,15.29,0.16,x+0.88,15.45,0.49,stone)
-  panel(f,x-0.22,7.89,x+0.22,9.23,0.39,dark)
-  panel(f,x-0.14,7.98,x+0.14,9.13,0.405,glass,9.375)
-  box(x-0.26,9.22,0.27,x+0.26,9.33,0.53,pale)
   panel(f,x-0.65,0,x+0.65,1.73,0.16,wood)
   panel(f,x-0.55,0,x+0.55,1.61,0.17,iron)
   bars(f,{ x, first:-8, count:17, pitch:0.164 },[[0.018,-0.17,1.68,3.53,3.57,gate]])
@@ -181,12 +217,24 @@ function portal(f, x) {
     [5.85,6.03,2.88,0,0.67,gray],
     [6.03,6.15,2.98,0,0.8,trim],
   ])
-  arc(f,x,6.17,0,1.35,0.46,stone)
-  arc(f,x,6.17,1.29,1.43,0.67,trim)
-  arc(f,x,6.17,1.1,1.2,0.68,gray)
-  const medallion = { x, y:6.59, segments:32 }
-  roundel(f,medallion,({ disc }) => disc(0.46,0.57,pale))
-  roundel(f,medallion,({ radial }) => radial(0.34,0.61,0.46,0.61,gray))
+  // Two projecting rolls on the hood, with a recessed pale centre below them.
+  archHead(f,{ x, spring:6.15, radius:0.96, segments:16 },({ fan, band }) => {
+    fan(0.46,stone)
+    band(0,0.46,0.04,0.66,slate)
+    band(0.04,0.66,0.13,0.72,stone)
+    band(0.13,0.72,0.21,0.66,gray)
+    band(0.21,0.66,0.28,0.74,stone)
+    band(0.28,0.74,0.36,0.74,pale)
+    band(0.36,0.74,0.42,0.68,gray)
+    band(0.42,0.68,0.47,0.68,trim)
+    band(0.47,0.68,0.47,0.28,gray)
+  })
+  roundel(f,{ x, y:6.62, segments:24 },({ disc, radial }) => {
+    disc(0.33,0.57,trim)
+    radial(0.33,0.57,0.36,0.65,gray)
+    radial(0.36,0.65,0.43,0.65,stone)
+    radial(0.43,0.65,0.46,0.46,slate)
+  })
   for (const dx of [-1.25,1.25]) {
     const rosette = { x:x+dx, y:6.32, segments:32 }
     roundel(f,rosette,({ disc }) => disc(0.23,0.71,pale))
@@ -235,31 +283,19 @@ export function draw(batch, spec) {
   nave(f,spec.fit)
   pediment(f)
   panel(f,0,-0.6,w,2.4,0,gray)
-  panel(f,0,2.4,w,7.19,0,brick)
-  panel(f,0,13.5,w,13.7,0,brick)
+  panel(f,0,2.4,w,7.19,0,wall,brickFace)
+  panel(f,0,13.5,w,13.7,0,wall,brickFace)
   let l=0
   for (const x of spec.fit.arches) {
-    panel(f,l,7.19,x-0.75,13.5,0,brick)
+    panel(f,l,7.19,x-0.75,13.5,0,wall,brickFace)
     light(f,x)
     l=x+0.75
   }
-  panel(f,l,7.19,w,13.5,0,brick)
-  // Mortar lines on the broad exposed fields; keep the joints out of the reveals.
-  for (let i = 0; i < 107; i++) {
-    const y = 2.44 + 0.105 * i
-    const gap = y < 5.8 ? 3.5 : y < 6.2 ? 3.02 : y < 13.5 ? 3.27 : 0.01
-    panel(f,0,y,cx-gap,y+0.017,0.008,0xac7668)
-    panel(f,cx+gap,y,w,y+0.017,0.008,0xac7668)
-  }
+  panel(f,l,7.19,w,13.5,0,wall,brickFace)
   for (const x of [1.69,w-1.69]) pier(f,x)
   for (const y of [14.01,15.22]) box(2.52,y,0.18,w-2.52,y+0.16,0.37,stone)
   panel(f,2.54,14.43,w-2.54,14.92,0.24,pale)
-  for (let i=-2; i<=2; i++) {
-    const x=cx+i*1.58
-    diamond(f,x,14.67,0.25,0.33,buff)
-    diamond(f,x,14.67,0.26,0.23,dark)
-    diamond(f,x,14.67,0.27,0.13,pale)
-  }
+  for (let i=-2; i<=2; i++) diagonal(f,cx+i*1.53,14.69,0.25)
   for (let i=-19; i<=19; i++) {
     const x=cx+i*0.151
     panel(f,x-0.018,6.16,x+0.018,7.04,0.09,buff)

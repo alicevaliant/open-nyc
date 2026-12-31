@@ -1,8 +1,11 @@
 import { rowFrame } from '../../row-frame.js'
 import { lettering } from '../../lettering.js'
 import { panel } from '../../kit/panel.js'
+import { turned } from '../../kit/profiles.js'
+import { roundel } from '../../kit/roundels.js'
+import { sashFrame } from '../../kit/sash.js'
 
-const stucco = 0xd6c5ad, ledge = 0xe7d9c7, terra = 0xb38a72, bronze = 0x473730,
+const stucco = 0xdccfbe, ledge = 0xf0e5d4, terra = 0xb38a72, bronze = 0x473730,
   iron = 0x25282b, cream = 0xf4eede, slate = 0x354456
 
 // Segmental heads. The underside of the arch runs back to the glazing
@@ -31,14 +34,22 @@ function light(f, left, right, y, crown, w, tall) {
   }
   face([[left, y, back], [right, y, back], [right, y, 0], [left, y, 0]], ledge)
   panel(f, left, y, right, h - 0.066, back, tall ? 0x4a5359 : 0x505c68, 9.375)
-  for (const x of [left, right - 0.052]) {
-    panel(f, x, y, x + 0.052, h - 0.03, back + 0.033, iron)
-  }
-  const mid = (h + y) / 2
-  for (const a of [y, mid, h - 0.107]) panel(f, left, a, right, a + 0.056, back + 0.035, iron)
+  // The high transom drops on the third opening from the theatre end,
+  // where another crossbar can be seen just clear of the canopy.
+  const short = tall && y > 3
+  const third = short && left < 20
+  const mid = short ? (third ? 4.29 : 4.47) : (h + y) / 2
+  const head = h - (short ? 0.16 : 0.107)
+  sashFrame(f, left, y, right, h - 0.03, {
+    stiles: [0.062, back + 0.033, iron], rails: [0.056, back + 0.035, iron], at: [y, head],
+  })
+  if (short) panel(f, left, head + 0.056, right, h - 0.06, back + 0.023, iron)
+  box(left, mid, back, right, mid + 0.058, back + 0.052, iron)
+  if (third) panel(f, left, 3.83, right, 3.864, back + 0.019, iron)
   for (let i = 1; i <= 2; i++) {
     const x = left + w * i / 3
     panel(f, x - 0.014, y, x + 0.014, h - 0.088, back + 0.016, iron)
+    if (short) continue
     for (const b of [mid, y]) {
       const rail = b + (mid - y) * i / 3
       panel(f, left, rail, right, rail + 0.026, back + 0.019, iron)
@@ -133,22 +144,58 @@ function globe({ box, face }, x, y, z) {
   }
 }
 
-function rail(f, l, r, z) {
-  const { box, face } = f
+// Narrow upright loops with a smaller ring tied between the two sides.
+function loop(f, x, z) {
+  for (const sign of [-1, 1]) {
+    const side = x + sign * 0.11
+    panel(f, side - 0.015, 0.25, side + 0.015, 0.928, z, iron)
+    const end = (i, r) => {
+      const a = i * Math.PI / 4
+      return [x + r * Math.cos(a), (sign < 0 ? 0.25 : 0.928) + sign * r * Math.sin(a), z]
+    }
+    for (let i = 0; i < 4; i++) {
+      f.face([end(i, 0.125), end(i + 1, 0.125), end(i + 1, 0.095), end(i, 0.095)], iron)
+    }
+  }
+  roundel(f, { x, y: 0.59, segments: 8 }, ({ band }) => band(0.102, z + 0.01, 0.075, z + 0.01, iron))
+}
+
+function rail(f, l, r, z, newel) {
+  const { box } = f
   box(l, -0.25, z - 0.115, r, 0.095, z + 0.115, 0x98918b)
   for (const y of [0.13, 1.014]) box(l, y, z - 0.019, r, y + 0.034, z + 0.019, iron)
-  for (const x of [l + 0.041, r - 0.041]) {
-    box(x - 0.039, 0.095, z - 0.039, x + 0.039, 1.164, z + 0.039, iron)
-    box(x - 0.054, 1.112, z - 0.054, x + 0.054, 1.153, z + 0.054, iron)
+  function plainEnd(x) {
+    box(x - 0.039, 0.095, z - 0.039, x + 0.039, 1.048, z + 0.039, iron)
   }
-  const n = Math.round((r - l) / 0.23)
-  for (let j = 1; j < n; j++) {
-    const x = l + (r - l) * j / n
-    panel(f, x - 0.011, 0.16, x + 0.011, 1.02, z, iron)
-    const circle = (i, radius) => [x + radius * Math.cos(i * Math.PI / 4), 0.56 + radius * Math.sin(i * Math.PI / 4), z + 0.01]
-    for (let i = 0; i < 8; i++) {
-      face([circle(i, 0.054), circle(i + 1, 0.054), circle(i + 1, 0.036), circle(i, 0.036)], iron)
-    }
+  function run(start, end, count) {
+    const pitch = (end - start) / count
+    for (let i = 0; i < count; i++) loop(f, start + (i + 0.5) * pitch, z)
+  }
+  plainEnd(r - 0.041)
+  const stop = newel ? newel - 0.1 : r
+  if (stop > l + 0.2) {
+    plainEnd(l + 0.041)
+    run(l + 0.1, stop - 0.1, Math.round((stop - l) / 0.5))
+  }
+  if (newel) {
+    // Both short panels read left to right as a tall post, two loops, then a plain end.
+    turned(f, newel, z, { segments: 8, color: iron, profile: [
+      [0.095, 0.085], [0.28, 0.085], [0.326, 0.046], [0.38, 0.064], [1.045, 0.037],
+      [1.095, 0.082], [1.145, 0.042], [1.21, 0.064], [1.27, 0.031], [1.36, 0.009],
+    ] })
+    run(newel + 0.14, r - 0.1, 2)
+  }
+}
+
+// Short guards at the feet of the tall openings, separate from the pavement ironwork.
+function guard(f, x, bottom) {
+  const l = x - 0.65, r = x + 0.65
+  const top = bottom + 0.61
+  for (const y of [bottom, top - 0.095, top]) f.box(l, y, 0.076, r, y + 0.034, 0.118, iron)
+  for (const edge of [l, r - 0.035]) f.box(edge, bottom, -0.01, edge + 0.035, top, 0.122, iron)
+  for (let i = 1; i < 9; i++) {
+    const u = l + i * (r - l) / 9
+    panel(f, u - 0.013, bottom + 0.02, u + 0.013, top, 0.098, iron)
   }
 }
 
@@ -178,7 +225,13 @@ function school(f) {
   }
   for (const x of [7.91, 10.825]) globe(f, x, 1.682, 0.479)
   for (const x of [19.625, 23.893]) globe(f, x, 2.518, 1.455)
-  for (const [l, r] of [[0.12, 2.4], [4.26, 8.28], [10.48, 19.8], [23.41, 24.36]]) rail(f, l, r, 1.664)
+  guard(f, 5.43, 2.53)
+  guard(f, 11.56, 2.21)
+  guard(f, 15.73, 2.21)
+  rail(f, 0.12, 2.4, 1.664)
+  rail(f, 4.26, 8.28, 1.664)
+  rail(f, 10.48, 20.45, 1.664, 19.18)
+  rail(f, 22.48, 23.72, 1.664, 22.58)
 }
 
 function roof({ length, face, box }) {

@@ -7,7 +7,7 @@ import { TILE } from '../../geo.js'
 // Washington Avenue: the projecting sign wall is on the right, not in the
 // plane of either the entrance or the larger left wing. +z faces the street.
 const ink = 0x28272a, bronze = 0x494344, sand = 0xd1c4b2, joint = 0xcabcaa
-const buff = 0xe5d7c3, concrete = 0xbfb3a4, metal = 0x676563
+const buff = 0xe5d7c3, concrete = 0xb2a99d, metal = 0x676563
 
 function courses(f, l, r, z, top = 2.91) {
   panel(f, l, -1.4, r, top, z, joint)
@@ -63,10 +63,30 @@ function lamp({ box }, x, h, z) {
   box(x - 0.124, h + 0.048, z + 0.128, x + 0.124, h + 0.084, z + 0.2, bronze)
 }
 
+// Tall ironwork flanks the doors, not the entire approach. Keep only
+// vertical faces: the screens must not become ledges in the walk mesh.
+function screen({ face }, x, z, endX, endZ, bays) {
+  const dx = (endX - x) / bays, dz = (endZ - z) / bays
+  function strip(l, back, r, front, bottom, top, tint) {
+    face([[l,bottom,back], [r,bottom,front], [r,top,front], [l,top,back]], tint)
+  }
+  for (let i = 0; i <= bays; i++) {
+    const u = x + i * dx, v = z + i * dz
+    const w = i === 0 || i === bays ? 0.031 : dx ? 0.019 : 0.013
+    strip(u-w, v+w, u+w, v+w, -0.1, 2.13, ink)
+    strip(u+w, v+w, u+w, v-w, -0.1, 2.13, bronze)
+    strip(u+w, v-w, u-w, v-w, -0.1, 2.13, ink)
+    strip(u-w, v-w, u-w, v+w, -0.1, 2.13, bronze)
+  }
+  for (const h of [1.8, 1.94]) strip(x, z, endX, endZ, h, h + 0.036, ink)
+}
+
 function court(f) {
   const { box } = f
   box(12.42, -1.4, -3, 17.34, 0.17, 0.18, 0xb0a69b)
   box(12.42, -1.4, 0.18, 17.34, 0.087, 2.98, 0xc5bab0)
+  screen(f, 12.05, 0.31, 14.125, 0.31, 18)
+  screen(f, 17.15, -2.73, 17.15, 0.85, 14)
   courses(f, 12.48, 14.27, -2.74)
   panel(f, 14.27, 0.17, 17.31, 2.91, -2.9, 0x242427, 9.375)
   for (const x of [14.27, 14.82, 15.76, 16.7, 17.19]) {
@@ -74,7 +94,7 @@ function court(f) {
   }
   box(14.22, 0.17, -2.91, 14.29, 2.91, -2.74, bronze)
   box(17.22, 0.17, -2.91, 17.32, 2.91, -2.74, bronze)
-  for (const y of [0.17, 2.44, 2.82]) box(14.27, y, -2.91, 17.2, y + 0.085, -2.77, ink)
+  for (const y of [0.17, 2.82]) box(14.27, y, -2.91, 17.2, y + 0.085, -2.77, ink)
   for (const x of [14.82, 15.76]) {
     box(x, 0.17, -2.89, x + 0.94, 0.424, -2.8, bronze)
     box(x, 0.37, -2.8, x + 0.94, 0.401, -2.78, metal)
@@ -85,8 +105,12 @@ function court(f) {
     box(x - 0.042, 0.89, -2.79, x + 0.042, 1.29, -2.73, 0xadaba0)
     box(x - 0.018, 0.94, -2.73, x + 0.018, 1.23, -2.67, 0xdad5cb)
   }
-  for (const [x, w] of [[14.36, 0.36], [15.56, 0.61], [16.23, 0.38], [16.79, 0.29]]) {
-    panel(f, x, 2.691, x + w, 2.724, -2.885, 0xf7edcd, 9)
+  // A heavier header over the two leaves stops at the sidelights.
+  box(14.79, 2.15, -2.89, 16.73, 2.36, -2.75, ink)
+  for (const [x, y, w] of [[14.34, 2.71, 0.4], [14.34, 2.56, 0.26],
+    [15.55, 2.56, 0.69], [15.55, 2.42, 0.69], [16.13, 2.71, 0.69],
+    [16.38, 2.56, 0.44], [16.38, 2.42, 0.44]]) {
+    panel(f, x, y, x + w, y + 0.038, -2.885, 0xf7edcd, 9)
   }
   // Blue plaque on the left return and the shaded court lamp.
   box(13.67, 1.18, -2.73, 14.13, 1.82, -2.679, 0x314a79)

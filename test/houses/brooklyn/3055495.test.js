@@ -37,4 +37,20 @@ test('Clinton Hill Library: recessed entry flanked by two narrow lights under a 
     assert.ok(glass.some(([, , d]) => Math.abs(d - depth) < 0.01))
   }
   assert.ok(glass.every(([, h]) => h <= 2.92))
+
+  // Count the front screen by pairs of post edges. The other screen
+  // recedes along the right wall, leaving the paired doors unobstructed.
+  const front = [], right = []
+  for (let i = 0; i < local.length; i += 3) {
+    const x = local[i], y = local[i + 1], d = local[i + 2]
+    if (Math.abs(y - 2.13) > 0.0005) continue
+    if (x < 14.2 && Math.abs(d + 0.31) < 0.04) front.push(x)
+    else if (Math.abs(x - 17.15) < 0.04) right.push(d)
+    assert.ok(x < 14.2 || x > 17.1)
+  }
+  front.sort((a, b) => a - b)
+  assert.equal(front.filter((x, i) => !i || x - front[i - 1] > 0.01).length, 2 * 19)
+  assert.ok(Math.min(...right) < -0.8 && Math.max(...right) > 2.7)
+  check(13.1, -0.31, 0.087)
+  check(17.15, -0.85, 0.087)
 })

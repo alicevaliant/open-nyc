@@ -1,5 +1,6 @@
 import earcut from 'earcut'
-import { rowFrame } from '../../row-frame.js'
+import { rectReveal, sashFrame } from '../../kit/sash.js'
+import { brickFace, rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
 import { dividedLight } from '../../kit/windows.js'
 import { trimBands } from '../../kit/trim.js'
@@ -7,7 +8,7 @@ import { lettering } from '../../lettering.js'
 
 // DeKalb Library. Local z projects into the garden; d in the survey points inward.
 const brick = 0x704042, shadow = 0x573336, stone = 0xc5bbae, cap = 0xd9d2c3
-const joint = 0xa19484, iron = 0x292732, pane = 0x89999e
+const joint = 0xa19484, iron = 0x292732, pane = 0x53687b
 
 function crown(f, l, r, z, center) {
   const { box } = f
@@ -40,41 +41,91 @@ function crown(f, l, r, z, center) {
   box(l, 10.05, z - 0.39, r, 10.25, z + 0.045, stone)
 }
 
-function bay(f, l, r, z, cx, entry = false) {
+function brickWall(f, l, y, r, h, z) {
+  panel(f, l, y, r, h, z, brick, brickFace)
+  panel(f, l, y, r, h, z - 0.43, shadow)
+}
+
+function readingWindow(f, cx, z) {
+  // Three lights between the two heavy mullions, with darker narrow sidelights.
+  const l = cx - 1.1, r = cx + 1.1, a = cx - 0.61, b = cx + 0.61
+  dividedLight(f, a, 3.12, b, 6.8, z - 0.183, pane, {
+    trim: iron, edges: false, bars: [{ columns: 3, half: 0.021, z: z - 0.157 }],
+  })
+  for (const [x, X] of [[l, a], [b, r]]) panel(f, x, 3.12, X, 6.8, z - 0.183, 0x394754, 9.375)
+  for (const y of [3.86, 4.43, 5.08]) panel(f, l, y, r, y + 0.04, z - 0.142, iron)
+  sashFrame(f, l, 3.12, r, 6.8, {
+    stiles: [0.086, z - 0.19, z - 0.086, iron],
+    rails: [0.084, z - 0.19, z - 0.076, iron], at: [3.12, 6.716],
+  })
+  for (const x of [a, b]) {
+    f.box(x - 0.091, 3.12, z - 0.19, x + 0.091, 6.8, z - 0.065, iron)
+    f.box(x - 0.052, 3.12, z - 0.07, x + 0.052, 6.8, z - 0.035, 0x413f45)
+  }
+  trimBands(f, l, r, [
+    [5.75, 5.89, 0, z - 0.18, z - 0.051, iron],
+    [5.87, 5.91, 0, z - 0.06, z - 0.021, 0x454652],
+  ])
+}
+
+function bay(f, l, r, z, cx, { entry, onReturn } = {}) {
   const { face, box } = f
   const w = entry ? 1.95 : 1.1, a = cx - w, b = cx + w, low = entry ? 1.82 : 3.12
-  for (const [x, X] of [[l, a], [b, r]]) {
-    box(x, -1.32, z - 0.43, X, 8.88, z, brick)
-    for (let y = 0.82; y < 8.32; y += 0.082) panel(f, x, y, X, y + 0.014, z + 0.014, 0x865250)
+  if (onReturn) {
+    // Narrow shadowed recess below the roundel, just around the corner.
+    brickWall(f, l, -1.32, 1.74, 8.88, z)
+    brickWall(f, 1.74, -1.32, 2.77, 3.04, z)
+    brickWall(f, 1.74, 5.67, 2.77, 8.88, z)
+    brickWall(f, 2.77, -1.32, a, 8.88, z)
+    rectReveal(f, 1.74, 3.12, 2.77, 5.67, { from: z, to: z - 0.4, color: shadow })
+    panel(f, 1.74, 3.12, 2.77, 5.67, z - 0.4, iron)
+    box(1.74, 3.01, z - 0.41, 2.77, 3.12, z + 0.085, stone)
+  } else brickWall(f, l, -1.32, a, 8.88, z)
+  brickWall(f, b, -1.32, r, 8.88, z)
+  brickWall(f, a, -1.32, b, low - 0.03, z)
+  brickWall(f, a, 6.8, b, 8.89, z)
+  rectReveal(f, a, low, b, 6.8, { from: z, to: z - 0.183, color: shadow })
+  if (entry) {
+    for (const x of [l, r]) face([[x, -1.32, 0], [x, -1.32, z], [x, 8.88, z], [x, 8.88, 0]], shadow)
   }
-  box(a, -1.32, z - 0.43, b, low, z, brick)
-  box(a, 6.8, z - 0.43, b, 8.89, z, brick)
   box(l, -1.32, z - 0.48, r, 0.68, z + 0.07, joint)
-  for (const side of [-1, 1]) for (let i = 0; i < 13; i++) {
-    const x = cx + side * (w + 0.32), d = i % 2 ? 0.32 : 0.395
-    box(x - d, 1.63 + i * 0.4, z - 0.15, x + d, 2.014 + i * 0.4, z + 0.12, stone)
+  // The outer edges step; the reveal stays straight all the way up the jamb.
+  for (let i = 0; i < 13; i++) {
+    const y = 1.63 + i * 0.4, width = i % 2 ? 0.61 : 0.75, out = z + (i % 2 ? 0.085 : 0.14)
+    box(a - width, y, z - 0.16, a + 0.018, y + 0.39, out, stone)
+    box(b - 0.018, y, z - 0.16, b + width, y + 0.39, out, stone)
   }
+  box(a - 0.72, 6.785, z - 0.16, b + 0.72, 7.65, z + 0.08, stone)
   for (let i = -4; i <= 4; i++) {
     const x = cx + (i - 0.48) * w / 4.5, X = x + 0.96 * w / 4.5
-    const bottom = i ? 6.8 : 6.72, out = z + (i ? 0.13 : 0.19)
-    face([[x, bottom, out], [X, bottom, out], [X + (X - cx) * 0.32, 7.66, out], [x + (x - cx) * 0.32, 7.66, out]], cap)
+    const bottom = i ? 6.8 : 6.72, out = z + (i ? 0.125 : 0.2)
+    const edge = [[x, bottom], [X, bottom], [X + (X - cx) * 0.32, 7.65], [x + (x - cx) * 0.32, 7.65]]
+    const front = edge.map(p => [...p, out])
+    face(front, cap)
+    for (let j = 0; j < 4; j++) {
+      const k = (j + 1) % 4
+      face([front[j], front[k], [...edge[k], z + 0.08], [...edge[j], z + 0.08]], joint)
+    }
   }
-  for (const x of [a - 0.72, b]) box(x, 6.8, z - 0.13, x + 0.72, 7.66, z + 0.105, stone)
+  trimBands(f, a, b, [
+    [7.95, 8.3, 0.72, z, z + 0.055, stone],
+    [8.02, 8.23, 0.54, z, z + 0.075, joint],
+  ])
   box(a - 0.12, low - 0.14, z - 0.22, b + 0.12, low, z + 0.14, cap)
-  dividedLight(f, a, low, b, 6.8, z - 0.183, pane, {
-    trim: iron, width: 2 * w,
-    bars: [{ columns: 6, z: z - 0.14, half: i => Math.abs(i - 3) > 1 ? 0.054 : 0.017 }],
-  })
-  for (const y of [low, 3.76, 4.38, 5.01, 5.88, 6.72]) {
-    panel(f, a, y, b, y + (y > 5.8 ? 0.087 : 0.029), z - 0.113, iron)
-  }
   if (entry) {
+    dividedLight(f, a, low, b, 6.8, z - 0.183, pane, {
+      trim: iron, width: 2 * w,
+      bars: [{ columns: 6, z: z - 0.14, half: i => Math.abs(i - 3) > 1 ? 0.054 : 0.017 }],
+    })
+    for (const y of [low, 3.76, 4.38, 5.01, 5.88, 6.72]) {
+      panel(f, a, y, b, y + (y > 5.8 ? 0.087 : 0.029), z - 0.113, iron)
+    }
     box(cx - 1.14, low, z - 0.21, cx + 1.14, 4.45, z - 0.067, iron)
     for (const x of [cx - 0.54, cx + 0.54]) {
       panel(f, x - 0.46, 2.22, x + 0.46, 4.24, z - 0.055, 0x4a5557, 9.25)
       box(x - 0.03, 2.63, z - 0.08, x + 0.03, 3.21, z + 0.025, 0xb3956d)
     }
-  }
+  } else readingWindow(f, cx, z)
   crown(f, l, r, z, cx)
 }
 
@@ -103,7 +154,7 @@ export function draw(batch, spec) {
   const f = rowFrame(batch, a, b, -0.68), { box, length: w, face } = f
   const side = rowFrame(batch, b, back[0], -0.68)
   bay(f, 0, 7.24, 0, 3.9)
-  bay(f, 7.24, 19.28, 0.44, 13.26, true)
+  bay(f, 7.24, 19.28, 0.44, 13.26, { entry: true })
   bay(f, 19.28, w, 0, 22.62)
   for (const x of [8.76, 17.76]) {
     roundel(f, x, 0.44)
@@ -114,10 +165,8 @@ export function draw(batch, spec) {
   box(25.02, 3.78, 0, 25.55, 6.69, 0.16, iron)
   lettering({ face: (points, ...rest) => face(points.map(([x, y, z]) => [25.37 - y, 5.57 + x, z]), ...rest) },
     'DEKALB', 0, 0, 0.177, 1.46, 0.177, cap, 0.88, 0)
-  bay(side, 0, side.length, 0, 6.39)
+  bay(side, 0, side.length, 0, 6.39, { onReturn: true })
   roundel(side, 2.28, 0.01)
-  panel(side, 1.74, 3.12, 2.77, 5.67, 0.023, iron)
-  side.box(1.74, 3.01, 0, 2.77, 3.12, 0.085, stone)
 
   // Only the very end of the mapped tail has low returns. Keep it below the faceted rear bay.
   const dx = b[0] - a[0], dz = b[1] - a[1], scale = w / (dx * dx + dz * dz)

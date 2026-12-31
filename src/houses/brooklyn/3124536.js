@@ -1,9 +1,10 @@
 import earcut from 'earcut'
-import { rowFrame } from '../../row-frame.js'
+import { rectReveal, sashFrame } from '../../kit/sash.js'
+import { brickFace, rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
 
 const brick = 0xa15b47, stone = 0xe5d3b8, dark = 0x383638, slate = 0x655f61
-const bonds = [0xa1503c, 0x974c38, 0xad5740, 0x944735, 0x9f503a, 0x8b4535]
+const bays = [8.75,11.8,15.05,18.4,21.57,24.68]
 
 // The north edge of the sorting floor steps down again at the service wing.
 function mass(f, plan, height) {
@@ -20,7 +21,8 @@ function mass(f, plan, height) {
 function roof(f) {
   const { box, face } = f
   const a = 6.75, b = f.length, depth = 10.52
-  box(a,-1.47,-depth,b,8.04,0,brick)
+  box(a,-1.47,-depth,b,8.04,-0.72,brick)
+  rectReveal(f,a,-1.47,b,8.04,{to:-0.72,color:brick,light:[0.56,0.83,1.06,0.74]})
   for (const x of [a,b]) face([[x,8,-depth],[x,11.56,-5.26],[x,8,0]], brick)
   for (const d of [0,depth]) {
     const e = d ? -depth-0.15 : 0.15
@@ -37,42 +39,84 @@ function roof(f) {
   box(3.05,5.16,-6.98,5.46,7.85,-3.36,brick)
 }
 
-function window(f,x,upper) {
-  const r = upper ? 0.7 : 0.75, b = upper ? 5.61 : 1.22, t = upper ? 7.32 : 3.86
-  const l = x-r, h = x+r, mid = (t+b)/2
-  panel(f,l-0.055,b-0.025,h+0.055,t+0.065,0.048,0x392d2a)
-  panel(f,l+0.04,b+0.04,h-0.04,t-0.04,0.064,upper ? 0x7a8b91 : 0x55585b,9.25)
-  for (const u of [l,h]) f.box(u-0.04,b,0.04,u+0.04,t,0.126,dark)
-  for (let i = 1; i < 5; i++) {
-    const u = l+i*2*r/5
-    panel(f,u-0.016,b,u+0.016,t,0.088,dark)
+// The fourth bay opens to grade; the other five have brick under their sills.
+// Keep a common x coordinate across the piers for continuous brick courses.
+function westWall(f) {
+  const wall = (l,b,r,t) => panel(f,l,b,r,t,0,brick,brickFace)
+  wall(6.75,3.96,f.length,5.61)
+  wall(6.75,7.32,f.length,8.04)
+  for (const upper of [true,false]) {
+    const b = upper ? 5.61 : -1.47, t = upper ? 7.32 : 3.96
+    let left = 6.75
+    for (const x of bays) {
+      const door = !upper && x===18.4
+      const center = door ? 18.55 : x, radius = door ? 1.1 : upper ? 0.7 : 0.75
+      const l = center-radius, r = center+radius
+      wall(left,b,l,t)
+      if (!door) {
+        if (!upper) {
+          wall(l,b,r,1.22)
+          wall(l,3.86,r,t)
+        }
+        window(f,l,r,x,upper)
+      }
+      left = r
+    }
+    wall(left,b,f.length,t)
+  }
+}
+
+function window(f,l,r,x,upper) {
+  const b = upper ? 5.61 : 1.22, t = upper ? 7.32 : 3.86, mid = (b+t)/2
+  const striped = !upper && (x===8.75 || x===15.05)
+  const lowerGlass = striped ? 0x969186 : x===21.57 ? 0x4b4949 : 0xccc4ad
+  const glass = upper ? (x<18 ? 0xb6c2ca : 0x97a9b6) : lowerGlass
+  rectReveal(f,l,b,r,t,{to:-0.19,color:0xa27e69,light:[1.1,0.74,0.45,0.86]})
+  panel(f,l+0.04,b+0.04,r-0.04,t-0.04,-0.19,glass,9.25)
+  sashFrame(f,l,b,r,t,{
+    stiles:[0.04,-0.19,-0.09,dark], rails:[0.084,-0.19,-0.09,dark],
+    at:[b,mid-0.042,t-0.084], inset:0.04,
+  })
+  // Dense vertical stripes at the first and third openings, but only a
+  // narrow dark break in the pale fields at the second and sixth.
+  if (!upper) {
+    if (striped) {
+      for (let i=1; i<15; i++) {
+        const u = l+i*(r-l)/15
+        panel(f,u-0.023,b+0.06,u+0.023,t-0.06,-0.175,0x655f57)
+      }
+    } else if (x===21.57) {
+      panel(f,l+0.04,b+0.06,x-0.34,t-0.06,-0.175,0xcfc7ac)
+      panel(f,x+0.34,b+0.06,r-0.04,t-0.06,-0.175,0xcfc7ac)
+    } else {
+      panel(f,x-0.05,b+0.06,x+0.05,t-0.06,-0.175,0x716c62)
+    }
+    f.box(l-0.095,b-0.12,-0.04,r+0.095,b,0.19,stone)
+  }
+  for (let i=1; i<5; i++) {
+    const u = l+i*(r-l)/5
+    panel(f,u-0.03,b,u+0.03,t,-0.155,0x6b6964)
   }
   const rows = upper ? 4 : 6
-  for (let i = 0; i <= rows; i++) {
-    const y = b+i*(t-b)/rows, w = i===rows/2 ? 0.041 : 0.018
-    panel(f,l,y-w,h,y+w,0.103,dark)
+  for (let i=1; i<rows; i++) {
+    if (i===rows/2) continue
+    const y = b+i*(t-b)/rows
+    panel(f,l,y-0.028,r,y+0.028,-0.14,0x6b6964)
   }
-  f.box(l-0.16,t+0.045,0,h+0.16,t+0.36,0.115,stone)
-  if (!upper) {
-    f.box(l-0.095,b-0.12,-0.04,h+0.095,b,0.19,stone)
-    for (let i = 1; i < 14; i++) {
-      const u = l+i*2*r/14
-      panel(f,u-0.013,b,u+0.013,t,0.151,0x242328)
-    }
-    for (const y of [mid-0.44,mid+0.44]) f.box(l,y,0.115,h,y+0.045,0.18,dark)
-  }
+  f.box(l-0.16,t,0,r+0.16,t+0.315,0.115,stone)
 }
 
 function portal(f) {
   const {box,face} = f, x = 18.55
-  panel(f,x-1.27,-0.34,x+1.27,4.1,0.047,0x2b2320)
-  panel(f,x-0.85,0,x+0.85,2.89,0.066,0x604c40)
-  for (let y=0.15; y<2.91; y+=0.102) panel(f,x-0.85,y,x+0.85,y+0.025,0.091,0x41332e)
+  rectReveal(f,x-1.1,0,x+1.1,3.96,{to:-0.68,color:0xc9b598,light:[1,0.69,0.36,0.6]})
+  panel(f,x-1.1,-1.47,x+1.1,3.96,-0.68,0x2b2320)
+  panel(f,x-0.85,0,x+0.85,2.89,-0.64,0x604c40)
+  for (let y=0.15; y<2.89; y+=0.102) panel(f,x-0.85,y,x+0.85,y+0.034,-0.62,0x4e3c34)
   for (const k of [-1,1]) {
     const u = x+k*1.35
     box(u-0.246,-1.4,-0.01,u+0.246,3.91,0.48,stone)
     for (const y of [0.04,3.79,3.91]) box(u-0.3,y,0,u+0.3,y+0.081,0.56,stone)
-    box(x+k*0.93-0.054,0,0.05,x+k*0.93+0.054,3.83,0.14,0x756351)
+    box(x+k*0.93-0.054,0,-0.68,x+k*0.93+0.054,2.94,-0.52,0x756351)
   }
   box(x-1.57,3.96,0,x+1.57,4.69,0.46,stone)
   for (const y of [4.14,4.63]) box(x-1.68,y,0,x+1.68,y+0.095,0.56,0xd4c09f)
@@ -92,21 +136,9 @@ export function draw(batch, {ring}) {
   mass(f, [[0,0],[6.75,0],[6.75,10.52],[26.73,10.52],[26.271,32.063],[-4.84,31.51],[-4.84,10.5],[-0.395,10.559]],5.19)
   mass(f,[[-4.84,10.5],[-4.84,31.51],[-9.441,31.425],[-9.548,10.429]],3.81)
   roof(f)
-  // Coarse two-course modules preserve the bond and pale mortar at street scale.
-  panel(f,6.75,0,length,7.85,0.011,0xc38e77)
-  for (let j=0; j<46; j++) {
-    const y = j*0.17
-    for (let i=0; i<53; i++) {
-      const x = 6.75+i*0.395-(j%2)*0.197
-      if (x<length-0.017) panel(f,Math.max(6.75,x),y,Math.min(length,x+0.376),y+0.151,0.025,bonds[(i*17+j*j+3*i*j)%bonds.length])
-    }
-  }
+  westWall(f)
   for (const [y,t] of [[5.39,5.61],[7.67,7.89]]) box(6.72,y,-0.04,length+0.03,t,0.156,stone)
   for (const x of [7.18,26.49]) box(x-0.046,-0.69,0.032,x+0.046,7.92,0.23,dark)
-  for (const x of [8.75,11.8,15.05,18.4,21.57,24.68]) {
-    window(f,x,true)
-    if (x!==18.4) window(f,x,false)
-  }
   for (const x of [10.26,13.39,22.92]) {
     box(x-0.048,4.68,0,x+0.048,5.26,0.32,dark)
     box(x-0.108,4.73,0.26,x+0.108,5.08,0.43,0x96856d)

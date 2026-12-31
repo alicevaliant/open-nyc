@@ -81,14 +81,14 @@
         745
       ],
       "sha256": "4e3ee05738365f54e737dac68043c6dda911fb1fa18199901d825c4b7c7d61a1",
-      "observed": "Mottled rose and brown ashlar. Left square tower: south pointed porch and narrow opening beneath a tall arched louvre; similar louvre toward Classon. Dark pitched skirt and very thin blue-green spire. Round or faceted stair turret with small cusped openings and two belts. Recess between tower and lower gable with a tall three-light window, sloping buttresses. Pointed side windows, low pitched aisle and iron fence. Branches, vehicles, and deep shadow obscure the base."
+      "observed": "Mottled rose and brown ashlar continues around the small turret. The south porch has a dark arch soffit and stepped impost, with lighter masonry and a narrow dark opening visible beyond. Left square tower: south pointed porch and narrow opening beneath a tall arched louvre; similar louvre toward Classon. Dark pitched skirt and very thin blue-green spire. Two narrow dark openings near the foot of the spire, the Classon one under a peaked hood. Round or faceted stair turret with small cusped openings and two belts. Recess between tower and lower gable with a tall three-light window, two pale mullions and a projecting sill. Sloping buttresses. Pointed side windows, low pitched aisle and iron fence. Branches, vehicles, and deep shadow obscure the base."
     }
   ],
   "fit": {
     "frame": "Metres from [8006,5198], x along the frontage parallel to [-10,-63], d west into the nave, y above entrance grade.",
     "laser": "USGS NY_NewYorkCity EPT. 88 class 2 points at x −7 to 11, d −4 to 0: median elevation 16.16 m. Median Classon approach 0.25 m lower at d −10 to −8. Robust linear profiles give slopes +1.14 and −1.16 on the nave and +0.66 and −0.67 on aisles. Nave ridge about 14.6 m, lower east ridge 12.7 m. Belfry eaves near 18.7 m; 11 high returns above 20.38 m give a cone centered (−5.53,3.41), loss-softened taper 0.086 m per metre, extrapolated apex 36.98 m; highest actual sample 32.23 m.",
     "photo": "Approximate perspective fit to eaves, tower edges, turret and gable, not a camera survey. Projecting a 37 m apex gives (236,37), near the visible tip through branches. South louvre head (205,315) and base (204,383) invert to about 17.0 and 13.5 m. Small opening beneath at (204,424)–(204,479): about 11.5–8.9 m. East gable window sill (394,618)–(433,616) near 3.1 m; (411,500) near 9 m. Centered the window beneath ridge rather than trusting oblique horizontal bounds.",
-    "projection": "Perspective check, pixels from upper left. Projected east louvre head (281,308) vs (280,308) read; south opening head (208,421) vs (204,424); east lancet head (411,498) vs (411,500). Portal axis shifted 0.31 m toward Classon after projecting ~6 px left of photo. At this obliquity and through branches some lower corners and eaves miss by 10–25 px.",
+    "projection": "Perspective check, pixels from upper left. Projected east louvre head (281,308) vs (280,308) read; south opening head (208,421) vs (204,424); east lancet head (411,498) vs (411,500). Portal axis shifted 0.31 m toward Classon after projecting ~6 px left of photo. At this obliquity and through branches some lower corners and eaves miss by 10–25 px. A separate pinhole check fitted to 13 tower, turret and gable points puts the spire hood at (262,228) vs roughly (262,224) read. The light behind the south arch lands near (201,625) vs (207,626), but the projecting arch point lands at (198,594) vs roughly (224,598); the depth and angle of the porch remain uncertain.",
     "check": "Packed top surface vs all scan returns in each rectangle. [part, x limits, d limits, count, median absolute error m, within 0.50 m]. In-sample. Re-triangulating the north hip along the scanned crease reduced its median from 0.49 to 0.07 m. The upper spire is tested separately by the taper fit; vertical returns are not roof samples.",
     "sections": [
       [
@@ -149,5 +149,5 @@
       ]
     ]
   },
-  "caveats": "Height of spire tip extrapolated. Tower door, return rhythm, stone joints, turret facets, colours and trim depths are interpretations; no individual rear or north elevation reading. A flat viewer grade replaces sloping ground. No present-day condition claim."
+  "caveats": "Height of spire tip extrapolated. The inner wall behind the south arch approximates the visible stone, not an interior survey. Repeating the hood on four faces, the three small pointed window heads, tower door, return rhythm, stone joints, turret facets, colours and trim depths are interpretations; no individual rear or north elevation reading. A flat viewer grade replaces sloping ground. No present-day condition claim."
 }

@@ -42,6 +42,35 @@ test('measured nave and low east ridge, offset tower and turret', () => {
   near(hit(-5.53,10,-1).d,0.767)
 })
 
+test('three east lights separated by stone rising to three pointed heads', () => {
+  const third = 1.54/3
+  for (const i of [-2,0,2]) {
+    const x = 3.54+i*third
+    assert.equal(hit(x,5,-1).kind,9.375)
+    assert.equal(hit(x,7.73,-1).kind,9.375)
+    near(hit(x,7.91,-1).d,-0.25)
+  }
+  for (const i of [-1,1]) near(hit(3.54+i*third,5,-1).d,-0.25)
+})
+
+test('tower porch: recessed door, impost, pointed throat and south light', () => {
+  near(hit(-5.03,1.6,-1).d,0.722)
+  near(hit(-6.84,2.4,-1).d,0.06)
+  near(hit(-5.53,3.56,-1).d,0.77)
+  near(hit(-6.13,3.56,-1).d,0.18)
+  const south = (d,y) => depthHit(points,index,detail,[-10,y,d],[1,0,0])
+  assert.equal(south(3.39,2.6).kind,9.375)
+  near(south(3.39,2.6).distance,1.91)
+  near(south(4.30,2.4).distance,1.20)
+})
+
+test('hooded copper vent steps forward of the east spire facet', () => {
+  near(hit(-5.53,21,-1).d,3.407-1.53)
+  near(hit(-5.23,21,-1).d,3.407-1.58)
+  near(hit(-5.53,22.56,-1).d,3.407-1.58)
+  assert.ok(hit(-5.53,23,-1).d > 2)
+})
+
 test('bounded, finite mesh with no collapsed triangles', () => {
   assert.ok(index.length <= 12000 * 3)
   assert.ok(position.every(Number.isFinite) && detail.every(Number.isFinite))

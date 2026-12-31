@@ -1,8 +1,11 @@
 import earcut from 'earcut'
 import { TILE } from '../../geo.js'
-import { rowFrame } from '../../row-frame.js'
+import { brickFace, rowFrame } from '../../row-frame.js'
+import { panel } from '../../kit/panel.js'
+import { roundel } from '../../kit/roundels.js'
+import { rectReveal } from '../../kit/sash.js'
 
-const slate = 0x4b5268, edge = 0x313441, masonry = 0xaea59a, light = 0xe1dacf
+const slate = 0x545f76, edge = 0x313441, masonry = 0xaea59a, light = 0xe1dacf
 const ochre = 0xc1996d, gray = 0x89858b, steel = 0x252a36, pale = 0xc0bbb8
 
 // Street and auditorium axes differ by about 16 degrees. Keep both: the
@@ -82,7 +85,7 @@ export function draw(batch, { ring, fit }) {
   shell(f,ring,fit)
   const { box, face } = f
   const { span: [l,r], axes, piers, rows } = fit
-  const plane = (x,y,u,v,z,c,kind=0) => face([[x,y,z],[u,y,z],[u,v,z],[x,v,z]],c,kind)
+  const plane = (x,y,u,v,z,c,kind=0) => panel(f,x,y,u,v,z,c,kind)
   function diamond(x,y,rx,ry,z,c) {
     face([[x-rx,y,z],[x,y+ry,z],[x+rx,y,z],[x,y-ry,z]],c)
   }
@@ -95,34 +98,31 @@ export function draw(batch, { ring, fit }) {
       const end = i === 0 || i === 7
       if (upper && end) continue
       const a = x-half, e = x+half, grid = !upper && !end
-      plane(prev,b,a,t,0,slate)
+      plane(prev,b,a,t,0,slate,brickFace)
       for (const dx of [a,e]) face([[dx,b,0],[dx,t,0],[dx,t,reveal],[dx,b,reveal]],edge)
       face([[a,t,0],[e,t,0],[e,t,reveal],[a,t,reveal]],edge)
       face([[a,b,0],[e,b,0],[e,b,reveal],[a,b,reveal]],gray)
       box(a-0.07,b-0.068,reveal,e+0.07,b,0.096,edge)
       box(a-0.04,t,-0.05,e+0.04,t+0.056,0.05,steel)
-      plane(a,b,e,t,reveal,grid ? 0x717c79 : 0x415866,9.375)
-      const n = grid ? 9 : 2, bar = grid ? 0.019 : 0.046
+      // Keep the block joints visible without a second, subpixel glint
+      // on every block. The outer two openings retain their dark sashes.
+      plane(a,b,e,t,reveal,grid ? 0x505a59 : 0x415866,9.375)
+      const n = grid ? 9 : 2, bar = grid ? 0.025 : 0.046
+      const joint = grid ? 0x8a8d86 : steel
       for (let j=0; j<=n; j++) {
         const u = a + (e-a)*j/n, v = b + (t-b)*j/n
-        plane(u-bar,b,u+bar,t,-0.17,grid ? pale : steel)
-        plane(a,v-bar,e,v+bar,-0.15,grid ? pale : steel)
-      }
-      if (grid) {
-        for (let j=0; j<9; j++) for (let k=0; k<9; k++) {
-          const u = a + (e-a)*j/9, v = b + (t-b)*k/9
-          plane(u+0.033,v+0.031,u+0.061,v+0.169,-0.186,0x96a19a)
-        }
+        plane(u-bar,b,u+bar,t,-0.17,joint)
+        plane(a,v-bar,e,v+bar,-0.15,joint)
       }
       prev=e
     }
-    plane(prev,b,r,t,0,slate)
+    plane(prev,b,r,t,0,slate,brickFace)
   }
-  plane(l,5.19,r,rows[0]-0.945,0,slate)
+  plane(l,5.19,r,rows[0]-0.945,0,slate,brickFace)
   course(rows[0],false)
-  plane(l,rows[0]+0.945,r,rows[1]-0.945,0,slate)
+  plane(l,rows[0]+0.945,r,rows[1]-0.945,0,slate,brickFace)
   course(rows[1],true)
-  plane(l,rows[1]+0.945,r,fit.shoulder,0,slate)
+  plane(l,rows[1]+0.945,r,fit.shoulder,0,slate,brickFace)
   box(l,fit.shoulder,-0.37,r,15.44,0,slate)
   box(8.04,15.44,-0.38,26.14,16.65,0.017,slate)
   box(14.17,16.65,-0.38,20.31,17.23,0.04,slate)
@@ -149,7 +149,17 @@ export function draw(batch, { ring, fit }) {
     box(x,y,-0.045,a,b,0.142,pale)
     box(x,b-0.075,-0.046,a,b,0.188,light)
   }
-  for (const x of [6.11,11.06,17.22,23.45,28.13]) {
+  // Blue brick stands proud of the five flat diamond fields. Return the
+  // frame into the reveal rather than outlining each panel with stripes.
+  for (const [i,x] of [6.11,11.06,17.22,23.45,28.13].entries()) {
+    const left = piers[i]+0.54, right = piers[i+1]-0.54
+    const a = left+0.19, e = right-0.19
+    box(left,13.56,0,right,13.83,0.121,slate)
+    plane(left,14.07,right,14.25,0.086,slate,brickFace)
+    plane(left,14.96,right,15.12,0.086,slate,brickFace)
+    plane(left,14.25,a,14.96,0.086,slate,brickFace)
+    plane(e,14.25,right,14.96,0.086,slate,brickFace)
+    rectReveal(f,a,14.25,e,14.96,{ from: 0.086, to: 0, color: slate, light: [1.17,0.94,0.81,1] })
     diamond(x,14.59,0.31,0.29,0.061,light)
     diamond(x,14.59,0.18,0.17,0.071,pale)
   }
@@ -160,25 +170,67 @@ export function draw(batch, { ring, fit }) {
     box(x-0.31*s,b+0.15*s,-0.18,x+0.31*s,b+0.34*s,0.23,pale)
     for (const dx of [-0.47,0,0.47]) {
       const r = (dx ? 0.153 : 0.31)*s, h = b+(dx ? 0.15 : 0.34)*s
-      const pt = (i,z) => [x+dx*s+r*Math.cos(i*Math.PI/10),h+r*Math.sin(i*Math.PI/10),z]
-      for (let i=0; i<10; i++) {
+      const pt = (i,z) => [x+dx*s+r*Math.cos(i*Math.PI/7),h+r*Math.sin(i*Math.PI/7),z]
+      for (let i=0; i<7; i++) {
         face([[x+dx*s,h,0.24],pt(i,0.24),pt(i+1,0.24)],light)
         face([[x+dx*s,h,-0.16],pt(i,-0.16),pt(i+1,-0.16)],pale)
         face([pt(i,0.24),pt(i+1,0.24),pt(i+1,-0.16),pt(i,-0.16)],pale)
       }
     }
   }
+  // The two changes of level have curved shoulders against the inner
+  // piers. A smaller pair spreads the foot of the central crest.
+  function shoulder(x,y,side,s,eye=true) {
+    const profile = [[0,0.43],[0.12,0.51],[0.29,0.46],[0.44,0.21],[0.87,0.17],[1,0]]
+    const pt = (u,v,z) => [x+side*u*s,y+v*s,z]
+    face([pt(0,0,-0.19),pt(0,0.43,-0.19),pt(0,0.43,0.197),pt(0,0,0.197)],pale)
+    for (let i=1; i<profile.length; i++) {
+      const [a,h] = profile[i-1], [b,t] = profile[i]
+      const p = z => pt(a,h,z), q = z => pt(b,t,z)
+      face([p(-0.19),q(-0.19),q(0.197),p(0.197)],light)
+      for (const z of [-0.19,0.197]) {
+        const section = [pt(a,0,z),p(z),q(z)]
+        if (t) section.push(pt(b,0,z))
+        face(section,pale)
+      }
+    }
+    if (!eye) return
+    roundel(f,{ x: x+side*0.17*s, y: y+0.28*s, segments: 9 }, ring => {
+      ring.band(0.145*s,0.197,0.105*s,0.24,light)
+      ring.disc(0.105*s,0.24,masonry)
+    })
+  }
+  shoulder(7.53,15.4,-1,1)
+  shoulder(13.64,16.69,-1,0.91)
+  shoulder(20.84,16.69,1,0.91)
+  shoulder(26.67,15.4,1,1)
+  for (const side of [-1,1]) shoulder(17.24+side*0.65,17.26,side,0.58,false)
+
+  // Split faces with irregular joints, including the short shafts *above*
+  // the ochre blocks. Only the scale of the stones is legible in the photo.
+  function roughStone(x,b,t) {
+    const n = Math.round((t-b)/0.28), h = (t-b)/n
+    for (let j=0; j<n; j++) {
+      const y = b+j*h
+      const seam = [x-0.54,x-0.19+0.055*((3*j)%5-2),x+0.18+0.046*((2*j)%5-2),x+0.54]
+      for (let k=0; k<3; k++) {
+        const a = seam[k]+0.012, e = seam[k+1]-0.012
+        const split = ((j+3*k)%4)*0.07
+        const low = [a,y+0.22*h,0.257], high = [e,y+(0.12+split)*h,0.281]
+        const peak = [a+(e-a)*(0.62-split),y+0.035*h,0.29]
+        face([low,peak,high],0x969291)
+        face([low,high,[e,y+(0.91-split)*h,0.256],[a,y+0.96*h,0.305]],
+          (2*j+k)%5 ? 0xb6b2ad : 0xaba6a2)
+      }
+    }
+  }
   for (const [i,x] of piers.entries()) {
     const cap = [15.44,16.65,17.23,17.23,16.65,15.44][i]
     box(x-0.556,5.19,-0.055,x+0.556,cap,0.238,gray)
-    // Alternating shallow facets suggest the rough stone on the wider piers.
-    for (let j=0; j<33; j++) {
-      const y = 5.23+j*0.258
-      for (let k=0; k<3; k++) {
-        const a = x-0.532+k*0.355, shift = ((k+j)%3)*0.046
-        face([[a,y+0.046,0.242],[a+0.32,y,0.244],[a+0.344,y+0.185,0.243],
-          [a+shift,y+0.241,0.269]], (j+2*k)%4 ? masonry : 0x97918c)
-      }
+    roughStone(x,5.23,13.84)
+    if (cap > 16) {
+      roughStone(x,15.31,cap-0.14)
+      box(x-0.58,cap-0.14,-0.18,x+0.58,cap,0.31,pale)
     }
     box(x-0.474,14,0.2,x+0.474,15.27,0.279,ochre)
     for (const y of [13.86,15.11]) box(x-0.598,y,-0.04,x+0.598,y+0.177,0.313,light)

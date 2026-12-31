@@ -43,3 +43,29 @@ test('1726 Sheepshead Bay Road: eight lower lights, six upper and stepped crown'
   near(front(12,4.97).z,0.334)
   near(front(11.27,2.05).z,-0.56)
 })
+
+test('1726 Sheepshead Bay Road: inset frieze, rough upper shafts and spreading crest feet', () => {
+  for (const x of [6.11,11.06,17.22,23.45,28.13]) {
+    near(front(x+0.46,14.6).z,0)
+    near(front(x+0.46,14.18).z,0.086)
+    near(front(x+0.46,15.05).z,0.086)
+  }
+  for (const x of [8.06,14.17,20.31,26.14]) {
+    const stone = front(x-0.4,15.49).z
+    assert.ok(stone > 0.24 && stone < 0.31)
+  }
+  // Eight internal joints each way in a glass-block bay, as opposed to
+  // the single central division of a conventional sash at the left.
+  for (let j=1; j<9; j++) {
+    near(front(15.68-0.93+1.86*j/9,6.66).z,-0.17)
+    near(front(15.68,6.66-0.945+1.89*j/9).z,-0.15)
+  }
+  near(front(15.68,6.66).z,-0.21)
+  near(front(6.11,6.66).z,-0.15)
+  // A short rise between each level run and the much taller cap beside it.
+  for (const [x,base] of [[7.05,15.4],[13.19,16.69],[16.27,17.26],
+    [18.21,17.26],[21.29,16.69],[27.15,15.4]]) {
+    const shoulder = roof(x,-0.04).h
+    assert.ok(shoulder > base+0.06 && shoulder < base+0.3)
+  }
+})

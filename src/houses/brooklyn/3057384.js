@@ -1,10 +1,22 @@
 import earcut from 'earcut'
-import { rowFrame } from '../../row-frame.js'
+import { trimBands } from '../../kit/trim.js'
+import { brickFace, rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
 import { lettering } from '../../lettering.js'
 
 const brick = 0x9a5140, stone = 0xe1d8c9, ash = 0xc9bfad, edge = 0xf1e8db
 const shadow = 0x897968, iron = 0x292527, brass = 0xcfaa62, slate = 0x545a60
+
+// The tall stone cheeks have much closer beds than the larger panels
+// below. Stop at the edge of the moulded door frame.
+function cheek(f, l, r, b, t, count) {
+  f.box(l, b, -0.31, r, t, 0.035, ash)
+  const pitch = (t - b) / count
+  for (let i = 0; i < count; i++) {
+    const y = b + i * pitch
+    f.box(l, y + 0.012, 0.029, r, y + pitch - 0.012, 0.076, i % 3 === 1 ? 0xdad0c1 : stone)
+  }
+}
 
 // Three separate openings within a common stone casing. The lower lights
 // have three tall shaded panes over a much shorter dark pane.
@@ -24,8 +36,11 @@ function triplet(f, x, upper) {
     box(c - 0.14, b, -0.256, c + 0.14, t, 0.06, ash)
     box(c - 0.099, b, 0.025, c + 0.099, t, 0.11, stone)
   }
-  for (const l of [x - 2, x + 1.36]) box(l, b, -0.26, l + 0.64, t, 0.049, stone)
-  box(x - 1.6, b - 0.14, -0.274, x + 1.6, b, 0.146, edge)
+  for (const l of [x - 2, x + 1.36]) {
+    if (upper) box(l, b, -0.26, l + 0.64, t, 0.049, stone)
+    else cheek(f, l, l + 0.64, b, t, 10)
+  }
+  box(x - 1.6, b - 0.14, -0.274, x + 1.6, b, upper ? 0.146 : 0.23, edge)
   box(x - 2, t, -0.28, x + 2, t + 0.37, 0.09, stone)
   for (let i = -3; i <= 3; i++) {
     const l = x + i * 0.4, r = x + i * 0.47
@@ -49,7 +64,7 @@ function portal(f, x) {
   box(x - 1, 3.99, -0.25, x + 1, 4.24, -0.12, 0x554941)
   for (const c of [x - 0.635, x, x + 0.635]) panel(f, c - 0.27, 4.36, c + 0.27, 5.29, -0.23, 0x191d20, 9.375)
   lettering(f, '496', x, 4.66, -0.131, 0.55, 0.247, brass, 0.83, 0)
-  for (const l of [x - 2, x + 1]) box(l, 1, -0.31, l + 1, 5.42, 0.04, stone)
+  for (const l of [x - 2, x + 1]) cheek(f, l, l + 1, 1, 5.42, 14)
   box(x - 2, 5.42, -0.31, x + 2, 7.43, 0.04, stone)
   for (const s of [-1, 1]) {
     const a = x + 1.114 * s
@@ -60,7 +75,22 @@ function portal(f, x) {
   box(x - 1.31, 5.42, -0.26, x + 1.31, 5.76, 0.161, ash)
   box(x - 1.45, 5.71, 0.08, x + 1.45, 5.85, 0.26, edge)
   box(x - 0.19, 5.86, 0.037, x + 0.19, 6.47, 0.181, ash)
-  box(x - 1.47, 6.46, 0.03, x + 1.47, 6.57, 0.17, edge)
+}
+
+// Under the upper sill belt a broad recessed field sits between narrow
+// channelled end blocks. The one over the entrance reads warmer.
+function spandrel(f, x, entry) {
+  const { box } = f
+  trimBands(f, x - 1.47, x + 1.47, [
+    [6.44, 6.57, 0, 0.03, 0.17, edge],
+    [6.57, 7.27, 0, 0.03, 0.068, entry ? 0xcbb19d : ash],
+    [7.27, 7.43, 0.08, 0.03, 0.2, stone],
+    [7.43, 7.51, 0.45, 0.12, 0.24, edge],
+  ])
+  for (const l of [x - 1.94, x + 1.47]) {
+    box(l, 6.45, 0.03, l + 0.47, 7.43, 0.13, stone)
+    for (const a of [0.08, 0.2, 0.32]) panel(f, l + a, 6.57, l + a + 0.07, 7.29, 0.14, ash)
+  }
 }
 
 function approach({ box, face }, x) {
@@ -110,36 +140,58 @@ function crown(f, w) {
   box(0, 7.43, -0.34, w, 7.77, 0.14, edge)
 }
 
+// The pale sill carries across three sunk panels, each over a dark
+// basement light. Cut the openings out of the plinth, not into the walk.
+function apron(f, x) {
+  const { box } = f
+  for (const l of [x - 2, x + 1.5]) box(l, 1, -0.32, l + 0.5, 2.76, 0.085, stone)
+  trimBands(f, x - 1.5, x + 1.5, [
+    [1, 1.16, 0, -0.32, 0.085, ash],
+    [2.24, 2.43, 0, -0.32, 0.085, ash],
+    [2.43, 2.62, 0, -0.32, 0.18, stone],
+  ])
+  let left = x - 2
+  for (const c of [x - 1, x, x + 1]) {
+    const l = c - 0.38, r = c + 0.38
+    box(left, 0.08, -0.34, l, 0.46, 0.031, ash)
+    panel(f, l, 0.08, r, 0.46, -0.17, iron)
+    left = r
+    for (const a of [c - 0.5, r]) box(a, 1.16, -0.32, a + 0.12, 2.24, 0.085, stone)
+    panel(f, l, 1.16, r, 2.24, -0.03, stone, 0, 0.92)
+  }
+  box(left, 0.08, -0.34, x + 2, 0.46, 0.031, ash)
+}
+
 function front(f) {
   const { length: w, box } = f
   const centers = [5, 11.35, 17.56]
   let left = 0
-  box(0, -0.42, -0.34, w, 1, 0.031, ash)
+  // Carry the same brick coordinates across all four fields, including
+  // the broad pier on the right of the photograph.
+  function pier(l, r) {
+    box(l, 1, -0.33, r, 9.67, -0.015, brick)
+    panel(f, l, 1, r, 9.67, 0, brick, brickFace)
+    box(l, 0.08, -0.34, r, 0.46, 0.031, ash)
+  }
+  box(0, -0.42, -0.34, w, 0.08, 0.031, ash)
+  box(0, 0.46, -0.34, w, 1, 0.031, ash)
   for (const x of centers) {
-    box(left, 1, -0.33, x - 2, 9.67, 0, brick)
-    // Scattered pale headers visible in the dark red brick fields.
-    for (let j = 0; j < 86; j++) {
-      const u = left + 0.11 + (j * 17 % 31) / 31 * (x - 2.35 - left), y = 1.11 + j * 0.098
-      panel(f, u, y, u + 0.12, y + 0.056, 0.012, j % 3 ? 0xb06a4e : 0xd39974)
-    }
+    pier(left, x - 2)
     if (x === centers[1]) {
+      box(x - 2, 0.08, -0.34, x + 2, 0.46, 0.031, ash)
       portal(f, x)
       approach(f, x)
     } else {
       triplet(f, x, false)
-      box(x - 2, 1, -0.32, x + 2, 2.76, 0.04, stone)
+      apron(f, x)
       box(x - 2, 6.12, -0.31, x + 2, 7.43, 0.043, stone)
-      for (const c of [x - 1, x, x + 1]) {
-        panel(f, c - 0.41, 1.31, c + 0.41, 2.28, 0.06, ash)
-        panel(f, c - 0.36, 1.37, c + 0.36, 2.22, 0.076, stone)
-        panel(f, c - 0.38, 0.08, c + 0.38, 0.46, 0.047, iron)
-      }
     }
+    spandrel(f, x, x === centers[1])
     box(x - 2, 7.77, -0.33, x + 2, 7.97, 0.045, stone)
     triplet(f, x, true)
     left = x + 2
   }
-  box(left, 1, -0.33, w, 9.67, 0, brick)
+  pier(left, w)
   crown(f, w)
 }
 

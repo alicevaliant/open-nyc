@@ -61,7 +61,7 @@
         889
       ],
       "sha256": "4a737f315e574d6d473cd4abed86581a2d0d2e33c84ec3af1f99c7847ef9208f",
-      "observed": "Pale projecting frame against blue-green glazing; six full window bands over the ground level. White corner post, planted parapet, five dark glass balconies stacked right of centre. Taller block set back, six stacked glass balcony fronts at upper left, screened roof edge and narrower projecting bay to west. Long oblique return with inset and projecting glass panels. People, traffic, trees and poles obscure lower panes and entrances.",
+      "observed": "Pale projecting frame against blue-green glazing; six full window bands over the ground level. White corner post, planted parapet, five dark glass balconies stacked right of centre. Taller block set back, six stacked glass balcony fronts at upper left, screened roof edge and narrower projecting bay to west. The five-panel fronts have a pale band low on the glass. Short dark crossbars divide narrow lights near the corner and to the right of the tower balconies. On the brighter west return, the near pair of projecting glass guards sits above a darker recess. Another stack is compressed against the far edge. People, traffic, trees and poles obscure lower panes and entrances.",
       "controlsPx": [
         [
           161,
@@ -163,7 +163,7 @@
   "fit": {
     "frontWidth": 30.327,
     "controlHeight": 21.195,
-    "frontPlane": "Approximate southwest corner and east edge extrapolated from floor lines and mapped width; western post and header grid checked separately. Upper band controls refer to a 19.3 m face over 21.195–45.045 m; lower line hidden by the terrace. Balcony edges not treated as flush measurements.",
+    "frontPlane": "Approximate southwest corner and east edge extrapolated from floor lines and mapped width; western post and header grid checked separately. Upper band controls refer to a 19.3 m face over 21.195–45.045 m; lower line hidden by the terrace. Narrow crossbars checked near (189,423), (242,524) and (327,280). Balcony edges not treated as flush measurements.",
     "baseLevels": [
       3.3,
       6.13,
@@ -185,5 +185,5 @@
     ],
     "laser": "USGS NY_NewYorkCity EPT. Grade 42.925 m median of 206 class 2 returns 1–6 m in front of first edge (western 5 m median 42.56 m, eastern x 25–30 median 43.27 m). Metres x east along edge, d inward. Levels from all-point medians; train on floor(d) mod 5 != 2, score reserved bands. Podium x 2–27 d 1–5.8 n=278 height 21.195, median absolute error 0.07, 57/61 within 0.5 m. Tower front x 7–24 d 9–16 n=276 height 45.045, median 0.05, 39/42 within 0.5 m. Northern drop x 11–23 d 60–65 n=181 height 42.085, median 0.09, 27/29 within 0.5 m. Core x 17–24 d 30–39 n=67 median 52.395 m, mixed (6/14 within 0.5 m); not a single validated level."
   },
-  "caveats": "The south wall continues beyond the right edge. Inferred controls for the obscured base and right end; lobby doors and oblique western bays are schematic. Balcony depth, glass tones and hidden side and roof junctions approximate. Higher central scan returns are mixed; only an envelope is shown. Grade flattened despite a rise eastward. No tenant, interior or current occupancy inferred."
+  "caveats": "The south wall continues beyond the right edge. Inferred controls for the obscured base and right end; lobby doors and oblique western bays are schematic. West recesses inferred from the oblique view and scattered scan returns near rail heights, notably at d 4–9 m and 49–53 m. Projection, recess depth, the far stack’s top termination, glass tones and hidden side and roof junctions approximate. Higher central scan returns are mixed; only an envelope is shown. Grade flattened despite a rise eastward. No tenant, interior or current occupancy inferred."
 }

@@ -36,6 +36,28 @@ test('Three steps rise to three recessed doors, with divided transoms and stone 
   }
 })
 
+test('Four recessed relief fields on each return and three between the soffit ribs', () => {
+  const middle = 15.52
+  const cross = meshProbe(points, index, detail)
+  for (const side of [-1, 1]) {
+    // Cast sideways at the midpoint of the splay, avoiding the handrail.
+    const jamb = h => cross([middle, h, 0.46], [side, 0, 0]).x
+    for (const h of [0.9, 2.1, 3.3, 4.4]) near(jamb(h), middle + side * 1.965)
+    for (const h of [1.74, 2.78, 3.86]) near(jamb(h), middle + side * 1.915)
+  }
+  const soffit = x => probe([middle + x, 3, 0.46], [0, 1, 0]).height
+  for (const x of [-1.26, 0, 1.26]) near(soffit(x), 5.205)
+  for (const x of [-0.64, 0.64]) near(soffit(x), 5.135)
+})
+
+test('Steel casements: narrow side lights, projecting stiles and three cross rails', () => {
+  for (const x of [13.67, 17.37]) {
+    for (const offset of [-0.36, 0, 0.36]) assert.equal(front(x + offset, 8).kind, 9.375)
+    for (const offset of [-0.26, 0.26]) near(front(x + offset, 8).depth, 0.065)
+    for (const h of [7.58, 8.34, 9.13]) near(front(x, h).depth, 0.101)
+  }
+})
+
 test('packed study is finite and fits the illustrated budget without collapsed triangles', () => {
   assert.ok(position.every(Number.isFinite) && detail.every(Number.isFinite))
   assert.ok(index.length <= 12000 * 3)

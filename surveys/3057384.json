@@ -73,12 +73,12 @@
         636
       ],
       "sha256": "80a91996add9603a871433235ac531f114c8f4928ba1d3927733d892d2981f38",
-      "observed": "Three pale stone surrounds interrupt warm red brick fields. Tall triplets at the outer bays and short triplets across the upper floor, dark pair of doors with grille and transom, brass hardware, lights on each side of stairs, horizontal bands and a deep bracketed cornice below a brick parapet."
+      "observed": "Three pale stone surrounds interrupt warm red brick fields. Tall triplets at the outer bays and short triplets across the upper floor, dark pair of doors with grille and transom, brass hardware, lights on each side of stairs, horizontal bands and a deep bracketed cornice below a brick parapet. Closely spaced stone joints flank the door and the tall right triplet. A stepped sill caps three panel fields above three dark low openings. Narrow grooved blocks frame broader panels below the upper sill belt."
     }
   ],
   "fit": {
     "frame": "Franklin elevation, x from left (south) to right and d inward, in metres. Heights from median USGS NY_NewYorkCity EPT class 2 ground, 19.54 m (164 returns at x 0–22.47, d −8 to −3).",
-    "photo": "Approximate planar controls at parapet left, right and estimated feet clockwise: [139,188], [770,57], [783,515], [134,493], width 22.47 m, height 11.72 m. Right triplet opening [541,307] to [635,409] gives x 16.2–18.9 and y 2.74–5.76; upper right sash foot [624,219] gives 8.0. Reprojection of lower right opening spans [541,307] to [639,408]. Door head [369,332] to [423,328], x 10.39–12.36. Scan suggests 1.03 m landing; grade hidden by snow.",
+    "photo": "Approximate planar controls at parapet left, right and estimated feet clockwise: [139,188], [770,57], [783,515], [134,493], width 22.47 m, height 11.72 m. Right triplet opening [541,307] to [635,409] gives x 16.2–18.9 and y 2.74–5.76; upper right sash foot [624,219] gives 8.0. Reprojection of lower right opening spans [541,307] to [639,408]. Door head [369,332] to [423,328], x 10.39–12.36. Scan suggests 1.03 m landing; grade hidden by snow. On the right bay the panel heads near [541,429] and sill step at [538,420] give about 2.2 and 2.5 m. The dark openings below have heads near y 495 px. Above the door the warmer panel ends near [430,293], about 6.5 m off grade.",
     "laser": "Surface comparisons on all returns in the stated sections, not holdouts. Rows give part, x, d, model height or formula, count, median absolute residual in metres, count within 25 cm. North hip approximate at mid-depth; taper follows outline.",
     "sections": [
       [
@@ -233,5 +233,5 @@
       ]
     ]
   },
-  "caveats": "Tree hides much of the left bay; repeated from right. Side bands and piers inferred from narrow return. No perimeter fence or sign. Unseen walls plain, roof breaks and stairs approximate; irregular returns over rear wing simplified."
+  "caveats": "Tree hides much of the left bay; repeated from right. Stone projections, joint spacing, grooves and recess depths are approximate. Branches cross the upper panels; fence and snow obscure the bases of the low openings. Side bands and piers inferred from narrow return. No perimeter fence or sign. Unseen walls plain, roof breaks and stairs approximate; irregular returns over rear wing simplified."
 }

@@ -1,4 +1,7 @@
 import earcut from 'earcut'
+import { lancetHalf } from '../../kit/lancet.js'
+import { panel } from '../../kit/panel.js'
+import { rakeBands } from '../../kit/rake.js'
 import { rowFrame } from '../../row-frame.js'
 import { TILE } from '../../geo.js'
 
@@ -74,6 +77,44 @@ function tower(f) {
     box(x-0.32,14.57,z-0.32,x+0.32,15.58,z+0.32,trim)
 }
 
+// The shallow arch reads in depth from the north. Carry both orders of
+// moulding down the jambs, well in front of the shadowed transom and doors.
+function portal(f) {
+  const { box, face } = f
+  const x = 7.81, spring = 3.04, radius = 1.3, rise = 0.46
+  const profile = [
+    // offset from opening, projection, colour to next arris
+    [0, 0.32, 0x605347], [0, 0.59, trim], [0.08, 0.65, 0xbfb29f],
+    [0.14, 0.65, 0x64594f], [0.14, 0.86, trim], [0.22, 0.93, 0xc2b7a6],
+    [0.28, 0.93, 0x716555], [0.28, 1.06, 0xb3a795], [0.4, 1.12],
+  ]
+  for (const side of [-1, 1]) {
+    const arch = { x, spring, radius, rise, side, segments: 6 }
+    lancetHalf(f, arch, section => {
+      section.fan(0.32, dark)
+      for (let i = 1; i < profile.length; i++) {
+        const [d, z, color] = profile[i - 1]
+        section.band(d, z, profile[i][0], profile[i][1], color)
+      }
+    })
+    lancetHalf(f, { ...arch, radius: radius + 0.4, rise: rise + 0.4 }, section => {
+      section.spandrel(4.26, 1.12, trim)
+    })
+    const jamb = ([d, z], y) => [x + side * (radius + d), y, z]
+    for (let i = 1; i < profile.length; i++) {
+      const a = profile[i - 1], b = profile[i]
+      face([jamb(a, 0.82), jamb(b, 0.82), jamb(b, spring), jamb(a, spring)], a[2])
+    }
+  }
+  box(5.84,0.82,0,6.11,4.26,1.12,trim)
+  box(9.51,0.82,0,9.75,4.26,1.12,trim)
+  panel(f,6.51,0.82,9.11,spring,0.32,dark)
+  for (const x of [6.51,7.83]) {
+    box(x,0.82,0.33,x+1.28,3.01,0.37,0x503a31)
+    for (let i = 1; i < 7; i++) box(x+i*0.18,0.84,0.37,x+i*0.18+0.028,2.99,0.39,dark)
+  }
+}
+
 function entrance(f) {
   const { box, face } = f
   pointed(face,7.88,5.18,8.53,10.75,1.77,0.065,true)
@@ -89,12 +130,7 @@ function entrance(f) {
     courses(face,x,x+0.76,1.42,0,5.71)
     box(x-0.04,5.69,-0.02,x+0.8,5.85,1.48,trim)
   }
-  box(5.84,0.82,0,9.75,4.48,0.83,trim)
-  pointed(face,7.81,0.82,3.04,3.68,1.4,0.87,false)
-  for (const x of [6.51,7.83]) {
-    box(x,0.82,0.88,x+1.28,3.01,0.91,0x503a31)
-    for (let i = 1; i < 7; i++) box(x+i*0.18,0.84,0.91,x+i*0.18+0.028,2.99,0.93,dark)
-  }
+  portal(f)
   box(5.8,4.26,0,9.76,4.53,1.19,stone)
   face([[5.77,4.53,1.28],[9.78,4.53,1.28],[9.78,5.16,0],[5.77,5.16,0]],slate)
   box(5.74,4.45,1.16,9.85,4.58,1.32,trim)
@@ -106,16 +142,49 @@ function entrance(f) {
   }
 }
 
-function porch({ face, box }) {
+// Leave the space behind the street grille open to the recessed doors.
+function porch(f) {
+  const { face, box } = f
+  const timber = 0x483f38
   box(14.7,-0.04,-3.86,17.02,0.8,-0.54,stone)
-  for (const z of [-3.66,-0.84]) {
+  box(15.1,0.8,-0.95,16.83,0.94,-0.71,timber)
+  // Four bars below the cusp and one above it; no sheet of glass assumed.
+  for (const y of [1.29,1.69,2.09,2.49,3.24])
+    box(15.2,y-0.026,-0.9,16.73,y+0.026,-0.84,timber)
+  box(15.94,0.94,-0.95,15.99,3.04,-0.9,timber)
+  box(15.92,2.97,-0.94,16.01,3.59,-0.74,timber)
+  // On the open end of the porch the braces span west to east.
+  const end = { face: (points, color) => face(points.map(([d,y,x]) => [x,y,-d]), color) }
+  box(16.72,3.5,-3.8,16.94,3.69,-0.7,dark)
+  for (const side of [-1, 1]) {
+    const screen = { x: 15.965, side, radius: 0.72, spring: 2.63, rise: 0.39, segments: 5 }
+    lancetHalf(f, screen, section => {
+      section.band(0,-0.84,0,-0.74,dark)
+      section.course(0,0.09,-0.74,timber)
+      section.band(0.09,-0.74,0.09,-0.84,dark)
+      section.course(0,0.09,-0.84,dark)
+    })
+    const knee = { x: 2.25, side, radius: 1.29, spring: 2.38, rise: 1.16, segments: 6 }
+    lancetHalf(end, knee, section => {
+      section.band(0,16.74,0,16.92,dark)
+      section.course(0,0.19,16.92,timber)
+      section.band(0.19,16.92,0.19,16.74,dark)
+      section.course(0,0.19,16.74,dark)
+    })
+    const z = -2.25 + side * 1.41
     for (const x of [15.1,16.83]) box(x-0.12,0.8,z-0.12,x+0.12,3.68,z+0.12,dark)
     box(14.85,3.58,z-0.15,17.14,3.8,z+0.15,dark)
-    const out = z < -2 ? -4.12 : -0.38
-    face([[14.81,3.67,out],[17.25,3.67,out],[17.25,5.17,-2.25],[14.81,5.17,-2.25]],slate)
-    for (let i = 0; i < 6; i++) {
-      const v = out+(-2.25-out)*i/6
-      box(14.8,3.66+i/4,v-0.024,17.26,3.72+i/4,v+0.024,0x798587)
+    const out = -2.25 + side * 1.87
+    rakeBands(end, [-out,3.67], [2.25,5.17], [[-0.19,0,17.22,dark]])
+    // Seven overlapping courses; preserve the ridge and eave lines.
+    const row = (i, lip) => {
+      const d = out + (-2.25 - out) * i / 7, h = 3.67 + 1.5 * i / 7 - lip
+      return [[14.81,h,d], [17.25,h,d]]
+    }
+    for (let i = 0; i < 7; i++) {
+      const [a,b] = row(i,0), [c,d] = row(i,0.045)
+      face([a,b,d,c],slate)
+      face([a,b,...row(i+1,i === 6 ? 0 : 0.045).reverse()], i % 2 ? 0x677176 : 0x717b82)
     }
   }
   box(14.91,0.8,-3.55,15.06,3.57,-0.96,dark)

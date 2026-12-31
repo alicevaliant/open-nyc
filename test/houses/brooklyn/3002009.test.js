@@ -59,6 +59,23 @@ test('Montague: seven stepped screens above the glazed bay and the deep right po
   near(front(12.81, 5.7).depth, -0.19)
 })
 
+test('Montague: six mirrored diagonal crests, upright fans and two faceted star feet', () => {
+  for (const [x, side] of [[1.39, 1], [3.44, -1], [7.61, 1], [9.71, -1], [11.79, 1], [13.84, -1]]) {
+    near(front(x - side * 0.09, 8.64).depth, -0.227)
+    near(front(x + side * 0.09, 8.64).depth, -0.088)
+    assert.ok(front(x + side * 0.20, 7.72).depth < -0.22)
+  }
+  // The upright fan above the central opening repeats below the two long scrolls.
+  for (const [x, y] of [[5.49, 9.42], [1.37, 5.9], [9.73, 5.9]]) {
+    assert.ok(front(x, y).depth < -0.25)
+  }
+  for (const x of [1.434, 9.666]) {
+    const ridge = front(x + 0.15, 3.19).depth
+    const valley = front(x + 0.14, 3.248).depth
+    assert.ok(ridge < -0.25 && valley - ridge > 0.03)
+  }
+})
+
 test('Montague: notched footprint, three rear steps and upper setbacks', () => {
   assert.equal(top(0.8, 12.3), undefined)
   near(top(7, 24).y, 24.645)

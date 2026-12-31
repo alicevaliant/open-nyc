@@ -37,7 +37,7 @@
         750
       ],
       "sha256": "cc4737717c85fb296e3bf80cb9a1f90f0825f964d903195c1f3f9ea0bc13e846",
-      "observed": "Red brick with light mortar. Three very tall round heads with dark divided lights, framed between matching narrow slit piers banded in buff and red with diagonal ornament. Five diagonal panels in the top frieze. High stone triangle containing a recessed arch and small light, stepped brick outline. Pale circular medallion and cross above three grilled entrances, wider double doors at center. Red stair with two pale intermediate rails and solid edge cheeks. Basement openings and gray fences on both sides.",
+      "observed": "Red brick with light mortar. Three tall round heads with dark blue and smoky panes, four across. Two heavy horizontal rails per opening; a smaller curve and diagonal bars are clearest in the left head. Each striped pier has three square diagonal fields below a deep-looking slit and three above, then a separate field at the cap. Five more cross the frieze. High stone triangle containing a recessed arch and small light, stepped brick outline. Pale circular medallion inside a stepped semicircular hood, with a cross above three grilled entrances, wider double doors at center. Red stair with two pale intermediate rails and solid edge cheeks. Basement openings and gray fences on both sides.",
       "frontControlsPx": [
         [
           56,
@@ -90,7 +90,7 @@
           585
         ]
       ],
-      "reading": "Homography from estimated 18.08 m shoulder line and partly obscured wall foot to full width. Mapped peak at (246.2,98.5) vs (246,97) read. Adjusted outer arch axes apart after overlay, and nudged left door right; arch tops within 1 px on this plane. Not a depth calibration."
+      "reading": "Homography from estimated 18.08 m shoulder line and partly obscured wall foot to full width. Mapped peak at (246.2,98.5) vs (246,97) read. Adjusted outer arch axes apart after overlay, and nudged left door right; arch tops within 1 px on this plane. On the same plane, the left slit runs from about 7.9 to 9.1 m. The square fields on that shaft center near rows 491, 447, 410, 362, 325 and 290, with another at 231 on the cap. Not a depth calibration."
     }
   ],
   "fit": {
@@ -113,5 +113,5 @@
       9.54
     ]
   },
-  "caveats": "2013 reading, not current condition. Signage and temporary objects omitted. Guessed thickness, decorative motifs, pane colors, stair and railing sections, rear steps in roof and exact eaves. Two 19.7 m returns near the left eave at depth 3.5 m suggest a stack, dimensions uncertain. No hidden side or rear fenestration inferred. Steps stop short of mapped path axis at 4.34 m."
+  "caveats": "2013 reading, not current condition. Signage and temporary objects omitted. Slit depths, hood profile, diagonal stripe count, head bars repeated from the left and pane colors are approximate. Guessed thickness, stair and railing sections, rear steps in roof and exact eaves. Two 19.7 m returns near the left eave at depth 3.5 m suggest a stack, dimensions uncertain. No hidden side or rear fenestration inferred. Steps stop short of mapped path axis at 4.34 m."
 }

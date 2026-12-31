@@ -40,6 +40,34 @@ test('Sixth Street jambs, paired sash and shallow steps', () => {
   }
 })
 
+test('deep brick beds stop at the splayed heads and window reveals', () => {
+  for (let i = 0; i < 8; i++) {
+    const y = 1.975 + i * 0.445
+    near(hit(0.8, y, -2).d, 0)
+    near(hit(0.8, y + 0.15, -2).d, -0.055)
+  }
+  for (let i = 3; i <= 6; i++) {
+    const x = 2.95 * i + 0.15
+    near(hit(x + 0.8, 3.91, -2).d, -0.055)
+    near(hit(x + 0.8, 4.33, -2).d, -0.075)
+    near(hit(x, 4.2, -2).d, -0.075)
+    near(hit(x + 1, 4.2, -2).d, 0)
+  }
+  for (let i = 1; i <= 9; i++) {
+    const x = 2.95 * i - 0.4
+    near(hit(x, 7.72, -2).d, 0.224)
+    near(hit(x, 7.99, -2).d, -0.055)
+  }
+})
+
+test('stone lips flare out over both portal cornices', () => {
+  for (const x of [2.87, 26.55]) {
+    near(hit(x, 4.8, -2).d, -0.306)
+    near(hit(x, 4.965, -2).d, -0.393)
+    near(hit(x, 5.1, -2).d, -0.5)
+  }
+})
+
 test('inclined school roof, taller street edge, two housings and rear offsets', () => {
   near(top(14.6, 0.2), 21.43)
   near(top(15, 2), 19.324)

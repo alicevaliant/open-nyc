@@ -69,7 +69,7 @@
         774
       ],
       "sha256": "c4ae5761089bf20a90bd1fa941aefeb59f52e975be66c22428acc2fd634444f3",
-      "observed": "White shingled gable with two short rectangular lights above a lower lean-to. One dark-shuttered sash low on the lean-to, two higher and farther right. Larger broken-pitch gable behind with a small subdivided light and single visible dark shutter. Two brick chimney tops. A roofed porch with four visible posts and end steps sits beneath a cross gable."
+      "observed": "White shingled gable with two short rectangular lights above a lower lean-to. The small lights have wide pale surrounds and thin projecting heads. About ten rows of shingles climb to the ridge. On the return the horizontal boards continue across the foundation step, with closer spacing low down. One dark-shuttered sash low on the lean-to, two higher and farther right. Larger broken-pitch gable behind with a small subdivided light and single visible dark shutter. Two capped brick chimneys, the nearer one with a gray band where it meets the roof. A roofed porch with four visible posts and end steps sits beneath a cross gable."
     }
   ],
   "fit": {
@@ -197,8 +197,8 @@
         0.05
       ]
     ],
-    "stacks": "East gable return x 5.20, d 4.80, y 9.23. Two near x 11.38, d 6.57, y 11.29 and x 11.14, d 5.98, y 11.31 match the taller stack. Widths inferred. Two small rear roof breaks inferred from pairs of high clusters near x 13 and 17, d 11–12, y 7–7.5.",
-    "projection": "Preview from upper left. Camera x,y,d,focal pixels, extrinsic y,x,z rotations in radians with image y down. Controls x,y,d,u,v. First fit mistook wall junction for first porch post. Re-read the four posts, shed corner and twenty-eight total controls: 1.47 px median, 7.05 px maximum. Photo fit only, not validation.",
+    "stacks": "East gable return x 5.20, d 4.80, y 9.23. Two near x 11.38, d 6.57, y 11.29 and x 11.14, d 5.98, y 11.31 match the taller stack. Widths inferred; the taller shaft is simplified to 0.65 m along the veranda so it stays behind the gambrel end wall, without moving its center or changing its height. Two small rear roof breaks inferred from pairs of high clusters near x 13 and 17, d 11–12, y 7–7.5.",
+    "projection": "Preview from upper left. Camera x,y,d,focal pixels, extrinsic y,x,z rotations in radians with image y down. Controls x,y,d,u,v. First fit mistook wall junction for first porch post. Re-read the four posts, shed corner and twenty-eight total controls: 1.47 px median, 7.05 px maximum. Photo fit only, not validation. Near gable joints around image x 355, y 381, 365, 349 and 333 give about 0.35 m exposure. At x 475 the return joints near y 482, 507, 532 and 557 give about 0.38 m, tightening to about 0.30 m below y 579. Courses approximate across the oblique wall. Lap depth, window stops, drip caps and flashing thickness inferred.",
     "camera": [
       -11.53083,
       1.98639,

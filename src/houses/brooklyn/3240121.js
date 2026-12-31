@@ -1,4 +1,6 @@
 import { rowFrame } from '../../row-frame.js'
+import { sashFrame } from '../../kit/sash.js'
+import { trimBands } from '../../kit/trim.js'
 import { panel } from '../../kit/panel.js'
 import { TILE } from '../../geo.js'
 
@@ -8,7 +10,7 @@ const east = [[0.68, 4.39], [5.13, 7.96], [9.45, 4.37]]
 const center = [[0, 5.45], [4.07, 9.25], [6, 9.97], [8.25, 9.02], [13.35, 5.09]]
 const west = [[0.85, 4.55], [5.15, 7.88], [9.5, 4.51]]
 const paint = 0xf6f2e9, wall = 0xe8e6db, seam = 0xc8c6bd, shade = 0xc2beb4
-const roof = 0x675e5a, edge = 0x524b48, stone = 0x75645a, green = 0x263632
+const roof = 0x675e5a, edge = 0x5f5652, stone = 0x75645a, green = 0x263632
 
 function boards(f, l, r, low, high) {
   panel(f, l, low, r, high, 0, wall)
@@ -16,6 +18,33 @@ function boards(f, l, r, low, high) {
     panel(f, l, y, r, y + 0.017, 0.009, shade)
   }
   for (const x of [l, r - 0.097]) f.box(x, low, -0.02, x + 0.097, high, 0.036, paint)
+}
+
+// Each board falls outward to a projecting butt. The upper band sits
+// under the next board; keep the entire lap behind the sash glass.
+function clapboards(f, left, r, levels) {
+  for (let i = 1; i < levels.length; i++) {
+    const y = levels[i - 1], h = levels[i], band = h - 0.06
+    const edge = (level, z) => [[left(level), level, z], [r, level, z]]
+    const [a, b] = edge(y, 0.028), [c, d] = edge(band, 0.006)
+    const [e, g] = edge(h, 0)
+    f.face([a, b, d, c], wall)
+    f.face([c, d, g, e], seam)
+    f.face([[left(y), y, 0], [r, y, 0], b, a], shade)
+  }
+}
+
+function leanToWalls(end, front, near, far) {
+  clapboards(end, () => -far, -near, [0.12, 0.42, 0.72, 1.02, 1.33, 1.64, 1.95, 2.26, 2.5])
+  for (const x of [-far, -near - 0.1]) end.box(x, 0.12, -0.02, x + 0.1, 2.47, 0.043, paint)
+
+  // Below the low sash the courses tighten. Above the plinth step
+  // they run unbroken to the veranda, clipped only by the shed rake.
+  clapboards(front, () => 0, 4.4, [0.12, 0.42])
+  clapboards(front, y => Math.max(0, (y - 2.54) / 0.4), 11,
+    [0.42, 0.73, 1.06, 1.41, 1.8, 2.18, 2.54, 2.92, 3.3, 3.68, 4.06, 4.3])
+  front.box(-0.02, 0.12, -0.03, 0.1, 2.5, 0.045, paint)
+  front.box(10.9, 0.52, -0.03, 11, 4.24, 0.045, paint)
 }
 
 // Solid casings, inset muntins and projecting shutters. The two small
@@ -27,7 +56,17 @@ function sash(f, l, r, low, high, shutters = 'both', panes = 3) {
   box(l - 0.037, high - 0.074, -0.012, r + 0.037, high, 0.131, paint)
   panel(f, l + 0.069, low + 0.073, r - 0.069, high - 0.074, 0.039,
     panes ? 0x394144 : 0x6c5c67, 9.375)
-  if (panes) {
+  if (!panes) {
+    // The short lights have deep inner stops and a separate drip cap.
+    sashFrame(f, l + 0.069, low + 0.073, r - 0.069, high - 0.074, {
+      stiles: [0.038, 0.035, 0.066, shade], rails: [0.038, 0.035, 0.066, shade],
+      at: [low + 0.073, high - 0.112], inset: 0.038,
+    })
+    trimBands(f, l, r, [
+      [high, high + 0.032, 0.046, 0, 0.143, shade],
+      [high + 0.032, high + 0.064, 0.065, 0, 0.17, paint],
+    ])
+  } else {
     for (let i = 1; i < panes; i++) {
       const x = l + 0.069 + (w - 0.138) * i / panes
       panel(f, x - 0.011, low + 0.073, x + 0.011, high - 0.074, 0.059, paint)
@@ -56,7 +95,7 @@ function pitch({ face }, l, r, [d, y], [e, h]) {
   }
   strip(0, 1, 0, roof)
   const n = Math.ceil(Math.hypot(e - d, h - y) / 0.164)
-  for (let i = 0; i < n; i++) strip(i / n, (i + 0.16) / n, 0.009, edge)
+  for (let i = 0; i < n; i++) strip(i / n, (i + 0.28) / n, 0.009, edge)
   for (const x of [l, r]) {
     face([[x, y, -d], [x, h, -e], [x, h - 0.121, -e], [x, y - 0.121, -d]], paint)
   }
@@ -64,17 +103,21 @@ function pitch({ face }, l, r, [d, y], [e, h]) {
 }
 
 function endWall(f, profile, low) {
+  // Ten broad rows rise from the lean-to roof to the near ridge.
+  const start = profile === east ? 4.4 : 0.33, pitch = profile === east ? 0.346 : 0.283
   // Clip horizontal shingle courses against the changing rake of the roof.
   for (let i = 1; i < profile.length; i++) {
     const [d, y] = profile[i - 1], [e, h] = profile[i]
-    f.face([[-e, low, 0], [-d, low, 0], [-d, y - 0.048, 0], [-e, h - 0.048, 0]], wall)
-    for (let level = 0.33; level < Math.max(y, h) - 0.1; level += 0.283) {
+    const foot = profile === east && i === 1 ? 0.84 : d
+    const rake = y + (h - y) * (foot - d) / (e - d)
+    f.face([[-e, low, 0], [-foot, low, 0], [-foot, rake - 0.048, 0], [-e, h - 0.048, 0]], wall)
+    for (let level = start; level < Math.max(y, h) - 0.1; level += pitch) {
       if (level <= low) continue
       const cut = d + (e - d) * Math.min(1, Math.max(0, (level + 0.085 - y) / (h - y)))
       const l = h > y ? -e : -cut, r = h > y ? -cut : -d
-      panel(f, l, level, r, level + 0.014, 0.009, seam)
+      panel(f, l, level, r, level + 0.045, 0.009, 0xd3d1c8)
       for (let x = l + 0.13; x < r - 0.04; x += 0.207) {
-        if (level > 4.3) panel(f, x, level - 0.27, x + 0.009, level, 0.009, 0xd9d7d0)
+        if (level > 4.5) panel(f, x, level - pitch + 0.045, x + 0.015, level, 0.009, 0xdfddd5)
       }
     }
   }
@@ -83,7 +126,7 @@ function endWall(f, profile, low) {
 function section(f, side, front, l, r, profile, setback, low) {
   const [d, y] = profile[0], [e, h] = profile.at(-1)
   f.box(l, -1.42, -e, r, low, -d, stone)
-  boards(front(setback), l, r, low, y - 0.05)
+  if (profile !== east) boards(front(setback), l, r, low, y - 0.05)
   panel(f, l, low, r, h - 0.05, -e, wall)
   // Use the taller center walls at the two shared gables.
   if (profile !== west) endWall(side(l), profile, low)
@@ -103,10 +146,10 @@ function chimney(f, x, d, w, deep, top) {
   panel(f, a + 0.045, top - 0.091, b - 0.045, top - 0.079, r + 0.05, seam)
   for (let j = 2; j < 22; j++) {
     const y = top - j * 0.085
-    panel(f, a, y, b, y + 0.01, r + 0.009, 0xd1bcae)
-    f.face([[a-0.009,y,l], [a-0.009,y,r], [a-0.009,y+0.01,r], [a-0.009,y+0.01,l]], 0xd1bcae)
+    panel(f, a, y, b, y + 0.01, r + 0.009, 0xa97967)
+    f.face([[a-0.009,y,l], [a-0.009,y,r], [a-0.009,y+0.01,r], [a-0.009,y+0.01,l]], 0xa97967)
     for (let t = l + (j % 2) * 0.12; t < r - 0.01; t += 0.24) {
-      f.face([[a-0.009,y,t], [a-0.009,y,t+0.009], [a-0.009,y+0.075,t+0.009], [a-0.009,y+0.075,t]], 0xc9ad98)
+      f.face([[a-0.009,y,t], [a-0.009,y,t+0.009], [a-0.009,y+0.075,t+0.009], [a-0.009,y+0.075,t]], 0xa2725f)
     }
   }
 }
@@ -117,14 +160,9 @@ function shed(f, side, front) {
   const { face, box } = f
   const near = 0.84, far = 9.45
   box(0, -1.4, -far, 4.4, 0.12, -near, stone)
-  boards(side(0), -far, -near, 0.12, 2.64)
-  boards(front(near), 0, 4.4, 0.12, 2.64)
+  leanToWalls(side(0), front(near), near, far)
   panel(f, 0, 0.12, 4.4, 2.64, -far, wall)
-  for (const z of [-near, -far]) {
-    face([[0,2.64,z], [4.4,2.64,z], [4.4,4.4,z]], wall)
-    face([[-0.07,2.61,z+0.015], [4.4,4.4,z+0.015], [4.4,4.26,z+0.015], [-0.07,2.47,z+0.015]], paint)
-    for (let y = 2.73; y < 4.18; y += 0.29) panel(f, (y - 2.48)/0.4, y, 4.4, y + 0.017, z + 0.008, shade)
-  }
+  face([[0,2.64,-far], [4.4,2.64,-far], [4.4,4.4,-far]], wall)
   pitch(side(0), -far - 0.035, -near + 0.094, [-0.07, 2.61], [4.4, 4.4])
   box(-0.094, 2.44, -far, 0.03, 2.61, -near + 0.094, paint)
   sash(front(near), 2.85, 3.67, 0.91, 2.26)
@@ -190,5 +228,8 @@ export function draw(batch, { ring }) {
   for (const x of [13.36, 16.73]) dormer(f, x, 11.94, 9.88, 7.39, 0.94)
   veranda(f, front)
   chimney(f, 5.05, 5.15, 0.71, 0.68, 9.23)
-  chimney(f, 11.35, 6.18, 0.78, 1.26, 11.3)
+  // Gray flashing at the near ridge. Keep the taller shaft inside the
+  // gambrel wall at x = 11 rather than exposing brick below the rake.
+  f.box(4.66, 7.56, -5.52, 5.44, 8.1, -4.78, 0x898c91)
+  chimney(f, 11.35, 6.18, 0.65, 1.26, 11.3)
 }

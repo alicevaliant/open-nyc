@@ -37,7 +37,7 @@
         640
       ],
       "sha256": "eeebdd584c664278ae1a7294dcf9f106e629318130dc109c699ebcbf5d075515",
-      "observed": "Oblique view from the theatre end. Warm pale front with a darker base. Tall dark multi-pane windows have shallow curved heads and pale sills. At right, a projecting peach entry with a broad segmental arch, THEATER letters, white stepped cap, globe sconces and a dark pair of doors deep in shadow. Projecting black blade with four lines of pale text. A smaller canopy and round lamps to the left, dark low openings, poster cases and iron rails with circles. Trees, lamp post, railings and crop hide parts of the front, including almost all of its upper left."
+      "observed": "Oblique view from the theatre end. Warm pale front with a darker base. Tall dark multi-pane windows have shallow curved heads and pale sills. At right, a projecting peach entry with a broad segmental arch, THEATER letters, white stepped cap, globe sconces and a dark pair of doors deep in shadow. Projecting black blade with four lines of pale text. A smaller canopy and round lamps to the left, dark low openings, poster cases and iron rails with circles. At the theatre, each flanking rail has two tall rounded loops with open central rings, a heavier post at left and a plain end at right. Short guards cross the feet of tall windows near image x=237, 319 and 394. The two clearest windows above the theatre have a dark header and a high crossbar. A little farther left two crossbars show above the canopy. Trees, lamp post, railings and crop hide parts of the front, including almost all of its upper left."
     }
   ],
   "fit": {
@@ -52,7 +52,7 @@
       0.101505,
       -0.00549
     ],
-    "photo": "Approximate pinhole [eye x,y,d, effective focal pixels, yaw toward right, pitch up, clockwise image roll in radians] about (480,320), not an EXIF calibration. Controls [x,y,d,u,v]. Oblique view fit uses ends, entry height and common line through window crowns. Overlay corrected third-from-right upper crown down 0.11 m and enlarged blade downward by 0.17 m. Median reprojection discrepancy for these 20 detail marks 1.14 px, maximum 4.61 px. Fit checks, not independent validation.",
+    "photo": "Approximate pinhole [eye x,y,d, effective focal pixels, yaw toward right, pitch up, clockwise image roll in radians] about (480,320), not an EXIF calibration. Controls [x,y,d,u,v]. Oblique view fit uses ends, entry height and common line through window crowns. Overlay corrected third-from-right upper crown down 0.11 m and enlarged blade downward by 0.17 m. Median reprojection discrepancy for these 20 detail marks 1.14 px, maximum 4.61 px. Fit checks, not independent validation. At d=−1.664 the two heavy posts project near image x=399 and 503. The four ring centres project near (409,466), (423,467), (517,472), (534,473), compared with roughly (411,465), (426,465), (518,473), (535,473) in the image.",
     "controls": [
       [
         5.43,
@@ -196,5 +196,5 @@
       ]
     ]
   },
-  "caveats": "Only one dated view. Two leftmost bays, the bay behind the lamp, obscured upper openings and the highest window row are inferred repeats from the spacing and remaining height under the laser cornice, not observed counts. Entry dimensions, glazing subdivisions, colors, lettering, rail pattern, door details, jambs and case sizes approximate. Poster contents and separate gate omitted. Side and rear walls plain. High roof features simplified from sparse returns; their function is unknown."
+  "caveats": "Only one dated view. Two leftmost bays, the bay behind the lamp, obscured upper openings and the highest window row are inferred repeats from the spacing and remaining height under the laser cornice, not observed counts. Entry dimensions, glazing subdivisions, colors, lettering, rail pattern, door details, jambs and case sizes approximate. The two short rail panels guide the repeated loop pattern farther left. The post profiles, sill guard bars and the higher foot of the southernmost visible guard are estimates. Poster contents and separate gate omitted. Side and rear walls plain. High roof features simplified from sparse returns; their function is unknown."
 }

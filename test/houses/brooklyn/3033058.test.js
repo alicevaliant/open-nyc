@@ -57,6 +57,25 @@ test('Eastern Parkway: oriel of eight lights over the tall entrance and balcony'
   near(north(2.24,8.23).x,-0.108)
 })
 
+test('Parkway punches sit inside the masonry; the slot and slab retain separate silver returns', () => {
+  for (let i=0; i<5; i++) {
+    const d=9.4+i*2.55
+    const glass=north(d,22.2)
+    assert.equal(glass.kind,9.375)
+    near(glass.x,-1.03)
+    for (const side of [-1,1]) assert.ok(north(d+side,22.2).x < glass.x-0.24)
+    near(north(d,21.28).x,-1.33)
+  }
+  // The rail crowns the tall light, rather than bisecting the glazing.
+  near(north(16.1,7.9).x,-0.453)
+  for (const h of [6.95,8.4]) assert.equal(north(16.1,h).kind,9.375)
+  for (const h of [4.7,10.2,15.2]) near(north(5.59,h).x,-0.35)
+  for (const h of [2,7,12,17]) near(north(5.59,h).x,-0.30)
+  const edge = h => probe([-0.8,h,-8.3],[0,0,-1]).z
+  for (const h of [1.5,4.25,7.2,9.6]) near(edge(h),-9.74)
+  for (const h of [2.825,5.725,8.775]) near(edge(h),-9.8)
+})
+
 test('Kingston lights and low, main, south and high roof terraces', () => {
   for (const x of [5.2,8.5]) assert.equal(front(x,7.8).kind,9.375)
   near(front(3.46,3.45).z,0.23)

@@ -25,7 +25,7 @@ function probe(origin, direction) {
     if (!ray.intersectTriangle(points[a], points[b], points[c], false, p)) continue
     const distance = ray.origin.distanceTo(p)
     if (distance >= nearest) continue
-    hit = { y: p.y, depth: p.z, kind: detail[a * 3 + 2] }
+    hit = { x: p.x, y: p.y, depth: p.z, kind: detail[a * 3 + 2] }
     nearest = distance
   }
   return hit
@@ -53,6 +53,26 @@ test('DeKalb: two deeply set grid windows, projecting entrance, circular relief 
   near(front(17.76, 6.88).depth, -0.65)
   near(top(13.5, -2.1).y, 1.82)
   near(top(13.5, -5.25).y, 0.84)
+})
+
+test('Bushwick windows: three central lights, two sidelights and a heavy transom', () => {
+  for (const x of [3.9, 22.62]) {
+    for (const dx of [-0.86, -0.41, 0, 0.41, 0.86]) {
+      assert.equal(front(x + dx, 5.53).kind, 9.375)
+      assert.equal(front(x + dx, 6.36).kind, 9.375)
+    }
+    for (const side of [-1, 1]) {
+      near(front(x + side * 0.61, 5.53).depth, 0.035)
+      near(front(x + side * 0.203, 5.53).depth, 0.157)
+    }
+    near(front(x, 5.82).depth, 0.051)
+  }
+})
+
+test('DeKalb return: the slot under the roundel is cut behind the brick and stone sill', () => {
+  const cut = y => probe([30, y, 2.28], [-1, 0, 0]).x
+  near(cut(5.9) - cut(4), 0.4)
+  near(cut(3.06) - cut(4), 0.485)
 })
 
 test('hip drops in four directions; stack, faceted bay and low tail remain separate', () => {

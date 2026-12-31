@@ -85,7 +85,7 @@
         720
       ],
       "sha256": "9da0a4318cc4b2aea51576619672d8f98e0d1fff96434baaf9173f8a124ef46f",
-      "observed": "Goldman Education Center, nearly straight on. Mottled warm ashlar, dark layered gable trim, narrow arched lights with tall divided sashes, broad arched light with a central casement under multiple stone rolls. Bowed hood and lanterns, fanlight above dark double doors, short stairs, black fence. Leaves in front of left window. The open strip with glass and rails is on the right.",
+      "observed": "Goldman Education Center, nearly straight on. Mottled warm ashlar, dark layered gable trim, narrow arched lights with tall divided sashes, broad arched light with a central casement under multiple stone rolls. Bowed hood and lanterns, fanlight above dark double doors, short stairs, black fence. The right sash has two small round tops and four heavy rails: two rows below the first rail, then three groups of three. The central mullion stops at the casement; two diagonal bars flank the clear center of the arched light. Three short brackets below its sill. The hood lifts in the middle and flattens over the supports. Four panels per door leaf, shorter below; one light horizontal handle at right and a pale rectangle low at left. Leaves in front of left window. The open strip with glass and rails is on the right.",
       "controlsPx": [
         [
           11,
@@ -249,11 +249,11 @@
       ]
     ],
     "roof": "USGS NY_NewYorkCity EPT, metres from the left of the Goldman front: x toward Tompkins Place, d into lot. Grade 11.44 m (19 ground class 2 returns at x 0–11.7, d −6 to −1, P10–90 11.338–11.542). Soft-L1, 0.1 m scale; hold out squares where floor(x/2) + 3 floor(d/2) divisible by five, report refit on all. Goldman deck x 0.8–9, d 9–21: 388 returns, 79 withheld, median absolute error 0.037 m, all within 0.5 m. Sanctuary slopes h=a+bx+cd, d 7–26; x 16.5–24: 434, 80 withheld, 0.047 m, 100%; x 27–34: 415, 79 withheld, 0.041 m, 97.5%. Tower x 31.5–35, d 0.7–4.5: 33, 7 withheld, 0.022 m, 100%.",
-    "details": "At d 1.3–3.95 the Goldman peak strip x 5.5–6 has median 12.99 m on three returns. A robust line on x 2.8–5.8, d 1.1–3.8 rises 0.536 m/m on 28 points. Other side drops 0.584 m/m on 31 points at x 6.45–8.95. Low returns either side near 8.9 m. The crest sets vertical scale for the photographed cornice; the opening layout follows a planar rectification. Mixed higher groups around (2,6), (9,6), (9,23) and (17,3) represented by simpler boxes."
+    "details": "At d 1.3–3.95 the Goldman peak strip x 5.5–6 has median 12.99 m on three returns. A robust line on x 2.8–5.8, d 1.1–3.8 rises 0.536 m/m on 28 points. Other side drops 0.584 m/m on 31 points at x 6.45–8.95. Low returns either side near 8.9 m. The crest sets vertical scale for the photographed cornice; the opening layout follows a planar rectification. Mixed higher groups around (2,6), (9,6), (9,23) and (17,3) represented by simpler boxes. The right sash rails at about y=523, 434, 342 and 256 px constrain the spacing. The central stone lip crests near (322,130); the door hood rises from (397,438) to (322,423). On the clear right pier a pair of greyer stones at x=450–493, y=423–441 sets the course scale."
   },
   "caveats": [
     "This is a photographic reconstruction of the Goldman Center front only. The attached sanctuary, towers, courtyard and rear are massing from footprint and laser sections, without inferred windows or doors.",
-    "Depths, steps, joints and profile of the rolls are estimates. Lettering, carvings and side access ramp omitted. Flat grade; westward drop of about 0.27 m not modeled.",
+    "Depths, steps and the sections of the stone rolls are estimates. Course sizes and color contrasts follow the clear pier, not a stone-by-stone reading. The left sash repeats details partly hidden by leaves. Door hardware is approximate. Lettering, carvings and side access ramp omitted. Flat grade; westward drop of about 0.27 m not modeled.",
     "Sparse roof edges and mixed high groups constrain approximate volumes, not equipment type or exact parapet shapes."
   ]
 }

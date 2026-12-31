@@ -53,7 +53,7 @@
         980
       ],
       "sha256": "e4a1b1942473cf6cee62d1369b7234331598b69a492a0269672340ecbb08a472",
-      "observed": "Dark masonry portal, visible row of high punches, tall narrow strip of blue glass toward the east. Suspended two-column four-row glazed box between metal end bands. Recessed glazed doors under a deep canopy with a thin railing. Tall mosaic slab on the right. Silver cladding turns onto Kingston, with a small divided upper light in the return, larger lights on the avenue, a dark fascia and a low band of display glazing."
+      "observed": "Dark masonry portal with deep jambs and pale sills at the high openings. Only the one nearest the narrow blue glass strip is fully visible. Three short light strips interrupt the dark joint at the other side of the portal. Suspended two-column four-row glazed box between metal end bands. Recessed glazed doors under a deep canopy with a thin railing and panel joints on its side. A short row of transoms over taller lights behind the rail. The mosaic slab on the right has a silver return with three horizontal breaks. Silver cladding turns onto Kingston, with a small divided upper light in the return, larger lights on the avenue, a dark fascia and a low band of display glazing."
     }
   ],
   "fit": {
@@ -64,8 +64,20 @@
       "south": 29.34
     },
     "laser": "USGS NY_NewYorkCity EPT. Local x south from the northwest corner along Kingston, d east in metres. Ground: median 29.94 m on 30 class-2 returns at x 0–19, d −6 to −1. Medians above that: x 1–13 d 15–18, 26.22 (85); x 15–21 d 20–23, 30.13 (48); x 22–25 d 15–21, 29.34 (47). At x 1–18 d 1–5 the west wing has overlapping 18–19 m and 24–25 m clusters (161 and 192 returns, medians 18.50 and 24.54). Use the upper surface, not the mean; cause unknown.",
-    "projection": "Approximate pinhole check against 960 × 980 preview, using 5.42 m return and EXIF focal-length prior. Local eye (x,d,h) = (−15.96,−23.79,1.91), 28.23° south of local east, pitch up 7.90°, roll −0.37°, f ≈1446 px. Controls below are observed then fitted pixels; not independent. The oriel and canopy depths use the same view, not a second camera.",
+    "projection": "Approximate pinhole check against 960 × 980 preview, using 5.42 m return and EXIF focal-length prior. Local eye (x,d,h) = (−15.96,−23.79,1.91), 28.23° south of local east, pitch up 7.90°, roll −0.37°, f ≈1446 px. Controls below are observed then fitted pixels; not independent. The oriel and canopy depths use the same view, not a second camera. The high opening beside the glass strip sets the row height; the silver edge is checked at the top of the mosaic slab.",
     "photoChecks": {
+      "highOpeningUpperLeft": [
+        [238, 53],
+        [239, 51]
+      ],
+      "highOpeningLowerRight": [
+        [253, 86],
+        [254, 86]
+      ],
+      "mosaicReturnTop": [
+        [376, 345],
+        [374, 346]
+      ],
       "returnUpperLeft": [
         [
           532,
@@ -149,7 +161,7 @@
     }
   },
   "caveats": [
-    "The photograph crops the roof, upper floors and most of Kingston Avenue. The upper rhythm and metal courses are continued estimates. Unseen side walls, roof plant and step boundaries are simplified.",
+    "The photograph crops the roof, upper floors and most of Kingston Avenue. The five-opening rhythm, jamb depth and metal courses are estimates. The view does not establish what the three pale strips are or how the slab meets the oriel behind its front face. Unseen side walls, roof plant and step boundaries are simplified.",
     "No tenant mark, mosaic image, temporary displays or freestanding plaza sculpture. Relief, colours and panel joints are inferred; this is a 2008 reading, not a present-day inventory."
   ]
 }

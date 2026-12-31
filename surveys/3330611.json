@@ -53,7 +53,7 @@
         667
       ],
       "sha256": "fcb77c05348bbfa1d5563b4a72b6495feec2a67bf30d4bc13dc80c00654a8919",
-      "observed": "Strongly receding Sixth Street wall: two pale projecting surrounds with dentils, near red doors under a lettered panel, pale banded base, deep brick joints and four low sill cuts (two heads hidden by the banner). Nine larger dark-framed openings above, several box air conditioners, stone belt, further glazing, black railings, trees."
+      "observed": "Strongly receding Sixth Street wall: two pale projecting surrounds with dentils, near red doors under a lettered panel, pale banded base, deep brick joints and four low sill cuts (two heads hidden by the banner). Nine larger dark-framed openings above, several box air conditioners, stone belt, further glazing, black railings, trees. Eight dark beds cross the near brick pier at u=87 (v≈350, 303, 258, 213, 169, 127, 85, 42). Splayed brick heads interrupt the beds above the low lights. The near portal cap flares over the dentils. A strip of brick separates the third larger opening’s head (about 296,132) from the pale belt."
     }
   ],
   "fit": {
@@ -110,7 +110,7 @@
         31
       ]
     ],
-    "projection": "500 × 667 preview, from upper left. Approximate plane from street-edge vanishing point (438,384), 540 px focal length, wall limits (47,358) and (381,378), assumed 1.6 m eye. Rectification gives about 2.95 m pitch. Moved first portal center from 3.00 to 2.87 m and shifted the lower openings 0.15 m right after overlay. Opening controls below are estimated, not independent holdouts.",
+    "projection": "500 × 667 preview, from upper left. Approximate plane from street-edge vanishing point (438,384), 540 px focal length, wall limits (47,358) and (381,378), assumed 1.6 m eye. Rectification gives about 2.95 m pitch. Moved first portal center from 3.00 to 2.87 m and shifted the lower openings 0.15 m right after overlay. Opening controls below are estimated, not independent holdouts. With a vertical scale of about 112 px/m at the east edge, the first eight recessed beds at 0.445 m pitch project within 5 px of the near-pier marks. Lowered the nine first-row heads from 8.20 to 7.87 m (third head projects at v≈131 instead of 118).",
     "controls": "[local x,y ; observed u,v ; projected u,v] near doorway head and first two low window heads.",
     "points": [
       [
@@ -173,6 +173,6 @@
   },
   "caveats": [
     "The view constrains principally the first two levels. Upper rhythms extrapolate the glimpse above the belt, the four city-record floors and the measured roof; returns and rear are plain.",
-    "Grade drops westwards; steps, shallow trim depths and fencing are approximate on flat paving. Far entrance leaf and banner-obscured windows inferred; temporary banner and objects omitted."
+    "Grade drops westwards; steps, shallow trim depths and fencing are approximate on flat paving. Far entrance leaf and banner-obscured windows inferred; temporary banner and objects omitted. Brick relief, sash widths and the repeated portal flare are inferred from the oblique view."
   ]
 }

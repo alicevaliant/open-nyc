@@ -53,7 +53,7 @@
         635
       ],
       "sha256": "8d2ce088ced7ecedb45dea26b61adf30cbdfd00d1f557b2f52b7950b9c5f47ef",
-      "observed": "Seven ornamented vertical screens below a row of dark sashes. Tall first and fifth, shorter trio above a broad glazed opening and two medium screens above the nested black-and-pale doorway marked 185. Mirrored diagonals, radial fans, upright strips and stepped piers. The photo ends just above the first row of sashes; cars, pedestrians and a lamp obscure parts of the base."
+      "observed": "Seven ornamented vertical screens below a row of dark sashes. Tall first and fifth, shorter trio above a broad glazed opening and two medium screens above the nested black-and-pale doorway marked 185. Six diagonal crests form three mirrored pairs around a different third screen with an upright fan. The two long screens each end in a star; below the upper scroll of the first is another upright fan. Short runs of horizontal bars interrupt the uprights between the stepped piers. The photo ends just above the first row of sashes; cars, pedestrians and a lamp obscure parts of the base."
     }
   ],
   "fit": {
@@ -234,7 +234,7 @@
       ]
     ],
     "controls": "Approximate planar controls [x,y,u,v] in metres and pixels, extrapolating both grade corners. Sill band scaled to 9.8 m by width and apparent courses. Upper pilaster axes and corner grades are estimates, not surveyed heights.",
-    "alignment": "Grille heads at approximately (151,118), (282,121), (400,128), (521,136), (634,141), (743,146), (846,150). Reprojected packed geometry on the frontal plane: shifted the first grille axis from x=1.32 to 1.39 m to center the lower shaft. Lintel endpoints at about (286,264) and (509,271) for the glazed bay and (714,369), (892,374) for the portal. No depth correction in this comparison."
+    "alignment": "Grille heads at approximately (151,118), (282,121), (400,128), (521,136), (634,141), (743,146), (846,150). Reprojected packed geometry on the frontal plane: shifted the first grille axis from x=1.32 to 1.39 m to center the lower shaft. Lintel endpoints at about (286,264) and (509,271) for the glazed bay and (714,369), (892,374) for the portal. On the first screen the fan, lower plume and star are near (155,234), (148,339) and (146,481); the corresponding mesh centers project to (155,234), (147,339) and (145,482). The quarter fans on the shorter screens meet their sills within a few pixels. No depth correction in this comparison."
   },
-  "caveats": "Partial entrance study. Only the base through the first row of sashes is photo-fitted. Ornament, relief, portal depths and obscured fittings are approximations. Tenant fascia, logos and lettering omitted. Repetition above the first visible sash row is inferred. The scan informs the stepped silhouette, not the unpictured rear or upper façade detail."
+  "caveats": "Partial entrance study. Only the base through the first row of sashes is photo-fitted. The screens use a dark backing behind raised ribs. Fold depths and ray counts are interpretive; the fifth screen borrows the first screen’s pattern behind the lamp. Portal depths and obscured fittings are approximations. Tenant fascia, logos and lettering omitted. Repetition above the first visible sash row is inferred. The scan informs the stepped silhouette, not the unpictured rear or upper façade detail."
 }

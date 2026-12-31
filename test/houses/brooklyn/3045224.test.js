@@ -50,10 +50,40 @@ test('Putnam: recessed triple round heads, grille bars, medallion, stair and sid
     close(front(x + 0.64, 12.31).d, -0.18)
   }
   close(front(7.33, 6.6).d, -0.57)
+  close(front(7.72, 6.62).d, -0.65)
+  close(front(8.58, 6.4).d, -0.74)
   close(front(7.38, 2.8).d, -0.2)
   for (let i = 0; i < 10; i++) close(top(7.33, -2 - 0.224 * i).h, 1.758 - i * 0.1745)
   assert.equal(top(7.33, -4.33), undefined)
   assert.ok(index.length / 3 < 12000)
   assert.ok(position.every(Number.isFinite) && detail.every(Number.isFinite))
   assertTriangleAreas(points, index, 1e-8)
+})
+
+test('Putnam: paired slit reveals interrupt the six diagonal fields on each shaft', () => {
+  const width = span * TILE / 4096
+  for (const x of [1.69, width - 1.69]) {
+    const slit = front(x, 8.5)
+    assert.equal(slit.kind, 9.375)
+    close(slit.d, -0.075)
+    for (const side of [-1, 1]) {
+      close(probe([x, 8.5, -0.18], [side, 0, 0]).x, x + side * 0.2)
+      close(front(x + side * 0.31, 8.5).d, -0.29)
+    }
+    for (const h of [4.71, 6.24, 7.58, 9.36, 10.8, 12.26]) {
+      close(front(x + 0.08, h + 0.08).d, -0.352)
+      close(front(x + 0.08, h - 0.04).d, -0.34)
+    }
+  }
+})
+
+test('Putnam: four panes across and a smaller arch with two spokes inside each fanlight', () => {
+  for (const x of [5.12, 7.33, 9.54]) {
+    for (const u of [-0.56, -0.19, 0.19, 0.56]) assert.equal(front(x + u, 10.1).kind, 9.375)
+    for (const side of [-1, 1]) {
+      close(front(x + side * 0.375, 10.1).d, 0.06)
+      close(front(x + side * 0.15, 11.8).d, 0.06)
+      close(front(x + side * 0.43, 11.89).d, 0.065)
+    }
+  }
 })

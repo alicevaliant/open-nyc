@@ -1,6 +1,8 @@
 import { lettering } from '../../lettering.js'
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { roundel } from '../../kit/roundels.js'
+import { sashFrame } from '../../kit/sash.js'
 
 const brick = 0x9e6250, clay = 0x865346, stone = 0xd5ccbb, joint = 0xb4ab9d,
   dark = 0x3a3737, bronze = 0xc69955, gold = 0xe7c074, glass = 0x64788c,
@@ -55,16 +57,25 @@ function upper(f, fit) {
     for (let j = 0; j < 6; j++) {
       const y = 7.28 + j * 3.58
       panel(f, l, y, r, y + 2.26, -0.16, glass, 9.375)
-      for (const u of [l, x - 0.023, r - 0.05]) panel(f, u, y, u + 0.05, y + 2.26, -0.11, dark)
-      for (const v of [0, 0.29, 1.89, 2.2]) panel(f, l, y + v, r, y + v + 0.06, -0.09, iron)
+      // Narrow side lights flank the wide central casement. Only the
+      // five visible bays get projecting stiles; elsewhere the bars are flat.
+      sashFrame(f, l, y, r, y + 2.26, {
+        stiles: [0.045, -0.126, iron],
+        rails: [0.06, -0.101, iron],
+        at: [y, y + 0.27, y + 1.03, y + 1.82, y + 2.2],
+      })
+      sashFrame(f, x - 0.29, y + 0.02, x + 0.29, y + 2.24, {
+        stiles: j === 0 && Math.abs(i) <= 2 ? [0.06, -0.16, -0.065, iron] : [0.06, -0.085, iron],
+      })
       panel(f, l, y + 2.26, r, y + 3.58, -0.116, iron)
       panel(f, l + 0.06, y + 2.34, r - 0.06, y + 3.49, -0.1, 0x60524a)
       if (!j) {
         box(l - 0.02, y - 0.13, -0.23, r + 0.02, y, 0.045, joint)
-        for (const u of [x - 0.27, x, x + 0.27]) {
-          f.face([[u - 0.12, 10.2, -0.08], [u, 10.68, -0.08], [u + 0.12, 10.2, -0.08],
-            [u, 9.76, -0.08]], iron)
-        }
+        // Only the lower fan is visible; continue the curve above the crop.
+        roundel(f, { x, y: 10.2, segments: 12 }, ({ disc, band }, sector) => {
+          disc(0.34, -0.044, iron, 0, sector % 2 ? 1.12 : 0.88)
+          band(0.34, -0.044, 0.43, -0.1, dark)
+        })
       }
     }
   }
@@ -110,6 +121,18 @@ function medallion(f, x, y) {
   f.face([[x - 0.16, y + 0.14, 0.045], [x + 0.16, y + 0.14, 0.045], [x, y - 0.19, 0.045]], joint)
 }
 
+// The surrounds follow the splay. Recess the field behind each border
+// without drawing through the pocket or guessing the sculpted figures.
+function coffer({ face }, edge, opening, [dx, dy], light) {
+  const back = opening.map(([x, y, z]) => [x + dx, y + dy, z])
+  for (let i = 0; i < 4; i++) {
+    const j = (i + 1) % 4
+    face([edge[i], edge[j], opening[j], opening[i]], stone, 0, light)
+    face([opening[i], opening[j], back[j], back[i]], joint, 0, light * 0.65)
+  }
+  face(back, joint, 0, light)
+}
+
 function entrance(f, x) {
   const { face, box } = f
   // Splayed masonry and three risers entirely inside the mapped plane.
@@ -120,15 +143,22 @@ function entrance(f, x) {
   const lintel = (s, v) => [x + s * (2.22 - v * 0.61), 5.48 - v * 0.69, -v * 0.92]
   for (let i = 0; i < 3; i++) {
     const a = (2 * i - 3) / 3, b = a + 2 / 3
-    face([lintel(a, 0), lintel(b, 0), lintel(b, 1), lintel(a, 1)], i === 1 ? gray : joint, 0, 0.76)
+    coffer(f, [lintel(a, 0), lintel(b, 0), lintel(b, 1), lintel(a, 1)],
+      [lintel(a + 0.03, 0.16), lintel(b - 0.03, 0.16), lintel(b - 0.03, 0.85), lintel(a + 0.03, 0.85)],
+      [0, 0.07], 0.72)
   }
   for (const s of [-1, 1]) {
     const jamb = (y, v, n = 0) => [x + s * (2.22 - v * 0.61 - n), y, -v * 0.92]
-    face([jamb(0, 0), jamb(0, 1), lintel(s, 1), lintel(s, 0)], stone, 0, 0.84)
-    for (let i = 0; i < 5; i++) {
-      const y = 0.48 + i * 0.86
-      face([jamb(y, 0.1, 0.024), jamb(y, 0.9, 0.024), jamb(y + 0.77, 0.9, 0.024),
-        jamb(y + 0.77, 0.1, 0.024)], joint, 0, 0.85)
+    // Four relief fields per side. The last head drops toward the doors.
+    let low = 0
+    for (const [bottom, top] of [[0.72, 1.67], [1.8, 2.72], [2.85, 3.8], [3.93, 4.91]]) {
+      const last = top > 4
+      const high = last ? lintel(s, 0) : jamb(top + 0.065, 0)
+      const inner = last ? lintel(s, 1) : jamb(top + 0.065, 1)
+      coffer(f, [jamb(low, 0), jamb(low, 1), inner, high],
+        [jamb(bottom, 0.15), jamb(bottom, 0.84), jamb(last ? 4.8 : top, 0.84), jamb(top, 0.15)],
+        [s * 0.05, 0], 0.88)
+      low = top + 0.065
     }
     const rail = (v, t) => jamb(1.11 + v * 0.25 + t, v, 0.135)
     face([rail(0.08, 0), rail(0.91, 0), rail(0.91, 0.052), rail(0.08, 0.052)], bronze)
@@ -146,7 +176,19 @@ function entrance(f, x) {
     for (const t of [-0.084, 0.084]) box(u + t - 0.014, 3.03, 0.09, u + t + 0.014, 3.96, 0.192, bronze)
   }
   lettering(f, 'BROOKLYN LAW SCHOOL', x, 5.97, 0.017, 4.16, 0.2, 0x665b53, 0.64, 0)
-  box(x - 0.13, 6.57, 0, x + 0.13, 6.89, 0.22, 0x577166)
+  // Green metal socket and two small bosses at the brick transition.
+  const patina = 0x577166
+  roundel(f, { x, y: 6.66, segments: 12 }, ({ disc, band }) => {
+    band(0.2, 0, 0.17, 0.13, iron)
+    band(0.17, 0.13, 0.11, 0.21, patina)
+    disc(0.11, 0.21, dark)
+  })
+  for (const side of [-1, 1]) {
+    roundel(f, { x: x + side * 0.925, y: 7.68, segments: 8 }, ({ disc, band }) => {
+      band(0.092, 0, 0.06, 0.085, patina)
+      disc(0.06, 0.085, dark)
+    })
+  }
   box(x - 0.035, 6.71, 0.17, x + 0.035, 10.58, 0.24, gray)
   box(x - 1.72, 5.29, -0.16, x + 1.72, 5.39, -0.04, bronze)
   box(x - 1.62, 0.43, -1.03, x + 1.62, 4.8, -0.92, bronze)
