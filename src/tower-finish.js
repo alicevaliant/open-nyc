@@ -1,12 +1,23 @@
 // Shared illustrated wall pass. Reflection is an analytic sky/canyon gradient,
 // not a second view of the city. The final lighting pass supplies dusk and night.
 export const towerFinish = `
+// Only ordinary fitted glass above the storefront. Leave recorded finishes
+// (packed into the high bits of the light channel) and plain panels alone.
+float curtainDay(){
+  float role=floor(facade.x+.5);
+  if(info.y>=2. || role<2. || role==4. || role==5.)return 0.;
+  return (1.-night)*smoothstep(facade.y,2.*facade.y,world.y+.68);
+}
+
 vec3 curtainSky(vec3 ray, vec3 face, float style){
   vec3 n=face/max(length(face),1.e-10);
   vec3 r=reflect(ray,n);
   float graze=1.-min(1.,abs(dot(n,ray)));
   float openSky=smoothstep(-.21,.23,r.y-.19+.39*smoothstep(4.,126.,world.y));
-  vec3 sky=mix(vec3(.79,.85,.91),vec3(.27,.55,.82),smoothstep(.0,.76,r.y));
+  // Let the reflection keep deepening above 50 degrees, up to the zenith.
+  float h=clamp(r.y,0.,1.);
+  float blue=mix(smoothstep(.0,.76,r.y),h*(1.6-.6*h),curtainDay());
+  vec3 sky=mix(vec3(.79,.85,.91),vec3(.27,.55,.82),blue);
   vec3 tint=mix(vec3(.58,.84,.95),vec3(.99,.94,.83),style);
   vec3 glass=mix(vec3(.19,.31,.39),sky*tint,.14+.72*openSky);
   glass=mix(glass,sky,.60*graze*graze*graze);
@@ -48,7 +59,12 @@ void towerCourses(inout vec3 wall, inout vec2 extent, out bool rusticated,
   extent*=1.-strength*crown*(glass?.10:.19);
   // Shadow underneath the main cornice; the coping catches light above it.
   wall*=1.+.23*strip(below-.045,.045,aa)-.31*strip(below-attic-.12,.095,aa);
-  if(!glass){
+  if(glass){
+    #ifndef PLATE
+    // Shade the opaque backing, not the reflected sky or the mullion caps.
+    wall*=1.-(.19+.13*style)*curtainDay();
+    #endif
+  }else{
     float belt=y-(2.+step(.35,style)+step(.84,style));
     vec3 trim=stoneTrim ? vec3(.91,.865,.77) : wall;
     if(stoneTrim){

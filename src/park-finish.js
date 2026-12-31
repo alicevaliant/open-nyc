@@ -44,7 +44,11 @@ export const parkFinish = `
                 wear+=.65*age*(1.-smoothstep(.09,.16,px));
                 if(px<.018){
                   float pebble=noise(world.xz*96.)-.5;
-                  grit+=(.4*pebble+.24*smoothstep(.21,.36,pebble))*(1.-smoothstep(.004,.018,px));
+                  // A pale fleck can be narrower than the stone. Widen its
+                  // threshold towards the bright side to avoid a milky verge.
+                  float spread=max(0.,px-.003);
+                  float fleck=smoothstep(.21-17.*spread,.36+22.*spread,pebble);
+                  grit+=(.4*pebble+.24*fleck)*(1.-smoothstep(.004,.018,px));
                 }
               }
               vec3 asphalt=vec3(.465,.457,.437)*(1.+grain+.23*wear+grit-.52*seal);
