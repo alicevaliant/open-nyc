@@ -169,3 +169,17 @@ test('warm marquee pools turn into Shubert Alley without reaching the opposite w
   }
   assert.deepEqual(sample(field, 1430, -4907), [0, 0, 0, 0])
 })
+
+test('the Booth spill reaches both end rows, and the north marquees stop at the street', () => {
+  const field = lightField()
+  for (const [x, z] of [
+    [1420.31, -4963.09], [1431.27, -4956.9], [1328, -4638], [1521, -5180],
+    [1540, -5186], [1543, -5259], [1589, -5250], [1598, -5249],
+  ]) {
+    field.update({ x, z, y: 1 }, [], true)
+    const [r, g, b] = sample(field, x, z)
+    assert.ok(r > 40 && r > g && g > b, `warm soffit at ${x}, ${z}: ${r}`)
+  }
+  field.update({ x: 1530, y: 1, z: -5184 }, [], true)
+  assert.deepEqual(sample(field, 1530, -5184), [0, 0, 0, 0])
+})

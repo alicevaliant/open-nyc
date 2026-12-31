@@ -154,8 +154,8 @@ export function lightField() {
       pool(1611, -5046, 27, 61, 133, 162)
       pool(1614, -4998, 34, 150, 68, 82)
     }
-    if (p.x > 1200 && p.x < 1670 && p.z > -5170 && p.z < -4760) {
-      // West 44th–46th: the undersides of the marquees light the pavement,
+    if (p.x > 1170 && p.x < 1740 && p.z > -5400 && p.z < -4490) {
+      // West 41st–49th: the undersides of the marquees light the pavement,
       // not just their own bulbs. Sample along the modeled lamp runs, with
       // a short throw so the opposite side of Shubert Alley stays in shade.
       function marquee(x, z, endX, endZ, count, radius = 5) {
@@ -164,12 +164,18 @@ export function lightField() {
           pool(x + (endX - x) * t, z + (endZ - z) * t, radius, 120, 80, 42)
         }
       }
+      marquee(1322, -4641, 1335, -4634, 4) // Nederlander
       marquee(1359, -4905, 1365.5, -4901.2, 2) // Hayes
       marquee(1387, -4905, 1400.5, -4897.7, 4) // Shubert, 44th Street
       marquee(1416, -4900, 1428, -4922, 7) // Shubert, alley return
-      marquee(1418, -4964.4, 1429.5, -4957.9, 3) // Booth
+      marquee(1419.9, -4963.3, 1431.7, -4956.7, 3) // Booth
       marquee(1349.5, -5002.5, 1358.4, -4997.5, 3) // Golden
       marquee(1494.5, -5028.6, 1524.4, -5011.6, 9, 4) // Lunt-Fontanne
+      marquee(1515.3, -5183.8, 1527.4, -5177.2, 4) // Longacre
+      marquee(1533.5, -5190, 1546.3, -5182.6, 4) // Walter Kerr
+      marquee(1536.3, -5262.7, 1550.6, -5254.6, 4) // Eugene O’Neill
+      marquee(1580.1, -5254.8, 1596.4, -5245.6, 5) // Ambassador
+      marquee(1596.4, -5245.6, 1599.1, -5250.2, 2, 4)
     }
     // Book carts under the two runs of red canvas at Broadway and E 12th.
     pool(1089, -2156, 8, 159, 74, 39)
