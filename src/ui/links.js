@@ -13,27 +13,13 @@ export function linkedPlace(hash, localOnly) {
   if (!localOnly && hash.startsWith('#park=')) return property(hash.slice(6))
   // A shop link carries just the fitted wall frame, never contributor text.
   const match =
-    /^#walk=shop:(-?\d{1,5}(?:\.\d{1,2})?),(-?\d{1,5}(?:\.\d{1,2})?),(-?\d(?:\.\d{1,4})?)$/.exec(
-      hash,
-    )
+    /^#walk=shop:(-?\d{1,5}(?:\.\d{1,2})?),(-?\d{1,5}(?:\.\d{1,2})?),(-?\d(?:\.\d{1,4})?)$/.exec(hash)
   if (match) {
     const [x, z, angle] = match.slice(1).map(Number)
-    const yaw = angle + Math.PI,
-      dx = Math.sin(yaw),
-      dz = -Math.cos(yaw)
-    const entry = constrain({ x: x - 5.6 * dx, z: z - 5.6 * dz, y: 1, yaw, pitch: -0.12 })
-    return {
-      walk: 'shop',
-      x: entry.x,
-      z: entry.z,
-      streetView: { yaw, pitch: -0.12, entry: true, shop: true },
-      view: { ...entry, y: 18, pitch: 1.1 },
-    }
+    return shopView(x, z, angle)
   }
   return [...places, ...unlisted].find(
-    (l) =>
-      (l.walk && hash === `#walk=${l.walk}`) ||
-      (l.slug && hash === `#place=${l.slug}`),
+    (l) => (l.walk && hash === `#walk=${l.walk}`) || (l.slug && hash === `#place=${l.slug}`),
   )
 }
 
@@ -55,4 +41,31 @@ export function subwayLink(hash) {
   if (cutaway) return { id: cutaway[1], platform: false }
   const platform = /^#platform=([A-Z0-9]+)$/.exec(hash)
   if (platform) return { id: platform[1], platform: true }
+}
+
+function shopView(x, z, angle) {
+  const yaw = angle + Math.PI,
+    dx = Math.sin(yaw),
+    dz = -Math.cos(yaw)
+  const entry = constrain({ x: x - 5.6 * dx, z: z - 5.6 * dz, y: 1, yaw, pitch: -0.12 })
+  return {
+    walk: 'shop',
+    x: entry.x,
+    z: entry.z,
+    streetView: { yaw, pitch: -0.12, entry: true, shop: true },
+    view: { ...entry, y: 18, pitch: 1.1 },
+  }
+}
+
+// A named business isn't a landmark. Reuse the shop landing when we know
+// the wall, otherwise aim at the mapped point from the nearest safe curb.
+export function namedStop({ name, x, z, facing }) {
+  if (Number.isFinite(facing)) return { ...shopView(x, z, facing), name, lookAt: { x, z } }
+  return {
+    name,
+    x,
+    z,
+    lookAt: { x, z },
+    view: constrain({ x, z: z + 65, y: 108, yaw: 0, pitch: Math.atan2(108, 65) }),
+  }
 }

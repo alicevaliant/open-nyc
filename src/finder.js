@@ -3,11 +3,82 @@ import { storefronts } from './storefronts.js'
 import { tours } from './flyby.js'
 import { stands } from './stand.js'
 import { icon } from './icons.js'
+import { categories, exploreChoices, streetViews } from './ui/explore.js'
 
 const byName = (a, b) => a.name.localeCompare(b.name)
 const sorted = places.slice().sort(byName)
 
-export function finder(dialog, camera, visit, guide, localOnly) {
+function explore(dialog, choose, openPlan) {
+  const catalog = document.createElement('div')
+  catalog.id = 'catalog'
+  catalog.innerHTML = `
+    <div id="categories" role="group" aria-label="Map destinations"></div>
+    <label id="lookup">
+      <i></i><input type="search" id="place-query" placeholder="Search all four categories"
+        aria-label="Search all four categories" aria-controls="choices" autocomplete="off">
+    </label>
+    <div id="choices" role="group" aria-label="Show on map"></div>
+    <div id="streets"><strong>Street views</strong><div></div></div>`
+  dialog.append(catalog)
+  const groups = catalog.querySelector('#categories'),
+    query = catalog.querySelector('#place-query'),
+    choices = catalog.querySelector('#choices'),
+    streets = catalog.querySelector('#streets div')
+  icon(catalog.querySelector('#lookup i'), 'search')
+  let active = categories[0]
+
+  function populate() {
+    const text = query.value.trim()
+    for (const button of groups.children)
+      button.setAttribute('aria-pressed', String(!text && categories[button.dataset.group] === active))
+    const rows = exploreChoices(active, text)
+    choices.replaceChildren()
+    choices.scrollTop = 0
+    if (!rows.length) choices.textContent = 'No matches. Try another place or borough.'
+    for (const { name, borough, category, point } of rows) {
+      const button = document.createElement('button'),
+        label = document.createElement('span'),
+        where = document.createElement('small'),
+        symbol = document.createElement('i')
+      label.textContent = name
+      where.textContent = text ? `${category} · ${borough}` : borough
+      icon(symbol, 'pin')
+      button.append(label, where, symbol)
+      button.title = 'Show on map'
+      button.onclick = () => {
+        dialog.close()
+        openPlan(point)
+      }
+      choices.append(button)
+    }
+  }
+  for (const [index, group] of categories.entries()) {
+    const button = document.createElement('button')
+    button.dataset.group = index
+    button.innerHTML = `<svg viewBox="0 0 48 40" aria-hidden="true"><path d="${group.path}"/></svg>`
+    button.append(group.name)
+    button.onclick = () => {
+      active = group
+      query.value = ''
+      populate()
+    }
+    groups.append(button)
+  }
+  for (const place of streetViews) {
+    const button = document.createElement('button')
+    button.textContent = place.name.split(' · ')[0]
+    button.onclick = () => choose(place)
+    streets.append(button)
+  }
+  query.oninput = populate
+  query.onkeydown = (event) => {
+    if (event.key === 'Enter' && !event.isComposing) choices.firstElementChild?.click()
+  }
+  populate()
+  return catalog
+}
+
+export function finder(dialog, camera, visit, guide, localOnly, openPlan) {
   const body = dialog.querySelector('.finder-body'),
     list = dialog.querySelector('#finder-list'),
     filter = dialog.querySelector('select')
@@ -105,9 +176,27 @@ export function finder(dialog, camera, visit, guide, localOnly) {
     if (e.target === dialog && (e.x < r.left || e.x > r.right || e.y < r.top || e.y > r.bottom))
       dialog.close()
   }
+  const catalog = explore(dialog, choose, openPlan)
+  const more = document.createElement('button')
+  more.id = 'finder-more'
+  more.type = 'button'
+  more.textContent = 'More views'
+  const title = dialog.querySelector('h2')
+  title.textContent = 'Explore'
+  title.after(more)
+  body.hidden = true
+  more.onclick = () => {
+    body.hidden = !body.hidden
+    catalog.hidden = !body.hidden
+    more.textContent = body.hidden ? 'More views' : 'Categories'
+    if (!body.hidden) {
+      render()
+      if (mode !== 'stand') body.scrollTop = 0
+    }
+  }
   return () => {
-    render()
+    if (!body.hidden) render()
     dialog.showModal()
-    if (mode === 'stand') showResults()
+    if (!body.hidden && mode === 'stand') showResults()
   }
 }

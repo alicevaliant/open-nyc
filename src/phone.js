@@ -1,23 +1,22 @@
 import './phone.css'
 
 // Keep a single set of controls, handlers and state across rotation and resizing.
-export function phoneControls({ instruments, closeSearch, start, stop }) {
+export function phoneControls({ closeSearch, start, stop }) {
   const byId = (id) => document.getElementById(id)
   const compact = matchMedia('(max-width: 745px), (pointer: coarse) and (max-height: 540px)')
-  const controls = byId('controls')
-  const desktopTargets = controls.getAttribute('aria-controls')
   const groups = {
-    dock: ['browse', 'walk', 'open-plan', 'controls'],
-    shortcuts: ['subway', 'open-atlas', 'labels', 'help'],
+    dock: ['browse', 'walk'],
+    shortcuts: ['subway', 'labels', 'help'],
     'phone-tools': ['map'],
     'flight-pad': ['altitude'],
     readouts: ['north', 'deck', 'speeds'],
   }
+  let held
   const homes = new Map()
   function layout() {
     const phone = compact.matches
     document.body.classList.toggle('phone', phone)
-    controls.setAttribute('aria-controls', phone ? 'phone-tools' : desktopTargets)
+    release()
     if (phone) {
       for (const [group, ids] of Object.entries(groups)) {
         for (const id of ids) {
@@ -32,7 +31,6 @@ export function phoneControls({ instruments, closeSearch, start, stop }) {
       for (const [button, slot] of homes) slot.replaceWith(button)
       homes.clear()
     }
-    if (document.body.classList.contains('instruments')) instruments(false)
   }
   compact.addEventListener('change', layout)
   if (compact.matches) layout()
@@ -50,7 +48,6 @@ export function phoneControls({ instruments, closeSearch, start, stop }) {
   window.visualViewport?.addEventListener('resize', keyboardHeight)
   keyboardHeight()
 
-  let held
   function release() {
     if (held) stop(held.id)
     held = null
@@ -63,9 +60,12 @@ export function phoneControls({ instruments, closeSearch, start, stop }) {
       held = { id, pointer: event.pointerId }
       start(id)
     }
-    button.onlostpointercapture = button.onpointercancel = button.onpointerup = (event) => {
-      if (held?.pointer === event.pointerId) release()
-    }
+    button.onlostpointercapture =
+      button.onpointercancel =
+      button.onpointerup =
+        (event) => {
+          if (held?.pointer === event.pointerId) release()
+        }
     // Keyboard and assistive technology activation take one step.
     button.onclick = (event) => {
       if (!event.detail && !held) {
@@ -75,18 +75,5 @@ export function phoneControls({ instruments, closeSearch, start, stop }) {
     }
     button.oncontextmenu = (event) => event.preventDefault()
   }
-  function dismiss() {
-    if (compact.matches && document.body.classList.contains('instruments')) instruments(false)
-  }
-  document.addEventListener('pointerdown', (event) => {
-    if (!compact.matches || event.target.closest('#phone-tools, #controls')) return
-    if (event.target === byId('city') && document.body.classList.contains('instruments')) {
-      if (held) return // Steer while flying.
-      event.stopPropagation() // Dismissing the panel shouldn't also start a glide.
-    }
-    dismiss()
-  }, true)
-  for (const id of ['subway', 'open-atlas', 'help', 'open-city', 'overview', 'labels', 'reset'])
-    byId(id).addEventListener('click', dismiss)
   return release
 }

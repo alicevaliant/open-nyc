@@ -23,8 +23,9 @@ import { placeLabels } from './ui/labels.js'
 import { search } from './search.js'
 import shops from 'virtual:shops'
 import './park-guide.css'
-import { linkedPlace, placeLink, mapLink, subwayLink } from './ui/links.js'
+import { linkedPlace, placeLink, mapLink, namedStop, subwayLink } from './ui/links.js'
 import { minimap } from './map.js'
+import './linework.css'
 
 const $ = (selector) => document.querySelector(selector)
 const canvas = $('#city'),
@@ -65,22 +66,11 @@ let walking = false,
   flight = null,
   walkNotice,
   noticeTimer
-const drawMap = minimap(
-  p,
-  (x, z) => {
-    leaveWalk()
-    unlock()
-    jump({ ...p, x, z })
-  },
-  invalidate,
-  localOnly,
-)
-const hint = $('#hint').innerHTML
+const drawMap = minimap(p, () => openPlan(), view.tileAt)
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
 const wheel = wheelZoom()
 let wheelX, wheelY, wheelTime
 function unlock() {
-  if (locked) $('#hint').innerHTML = hint
   locked = false
   $('#up').ariaLabel = 'Ascend'
   $('#down').ariaLabel = 'Descend'
@@ -103,7 +93,6 @@ function recenter() {
   $('#up').ariaLabel = $('#up').title = 'Zoom in'
   $('#down').ariaLabel = $('#down').title = 'Zoom out'
   locked = true
-  $('#hint').textContent = 'Drag to orbit  ·  Scroll or pinch to zoom  ·  W/S fly  ·  A/D turn'
   jump(frameAddress(focus))
 }
 function turn(yaw, pitch, zoom = 1) {
@@ -243,15 +232,27 @@ function destination(place) {
   }
 }
 const tour = flyby($('#tour'), p, invalidate, destination)
-placeBrowser(p, localOnly, destination, () => {
-  releaseControls()
-  closeMenus()
-})
+placeBrowser(
+  p,
+  localOnly,
+  destination,
+  () => {
+    releaseControls()
+    closeMenus()
+  },
+  (point) => openPlan('streets', point),
+)
 const closeSearch = search({
   input: $('#query'),
   popup: $('#places'),
   list: $('#destinations'),
   shops,
+  eye: () => p,
+  locate(row) {
+    if (row.type === 'station') return showSubway(row.id)
+    visit(namedStop(row))
+    toggleWalk()
+  },
   play() {
     location.assign('./roof.html')
   },
@@ -276,15 +277,6 @@ function closeMenus() {
   }
 }
 const styles = $('#styles')
-const controls = $('#controls')
-function instruments(show) {
-  if (!show) releaseFlight()
-  closeMenus()
-  document.body.classList.toggle('instruments', show)
-  controls.setAttribute('aria-expanded', String(show))
-  invalidate()
-}
-controls.onclick = () => instruments(!document.body.classList.contains('instruments'))
 function setStyle(style) {
   const illustrated = style === 'illustrated'
   if (inspection.open && !inspection.target?.ring) inspection.close()
@@ -523,13 +515,12 @@ function cleanMap() {
 plan.onclose = () => {
   if (!plan.open) cleanMap()
 }
-$('#open-plan').onclick = () => openPlan()
 $('#plan-close').onclick = () => plan.close()
-async function openPlan(year) {
+async function openPlan(year, point) {
   if (plan.open) return
   cleanMap()
   const session = mapSession
-  const start = walking ? { ...p } : aimPoint()
+  const start = point ?? (walking ? { ...p } : aimPoint())
   releaseControls()
   cancelGlide()
   closeMenus()
@@ -545,7 +536,7 @@ async function openPlan(year) {
   }
 }
 const showAtlas = atlas(view, select, flyAbove)
-$('#open-atlas').onclick = () => {
+function openAtlas() {
   releaseControls()
   closeMenus()
   closeSubway()
@@ -575,10 +566,13 @@ function aimPoint() {
 function walkUI() {
   document.body.classList.toggle('walking', walking)
   $('#walk').setAttribute('aria-pressed', String(walking))
-  $('#walk span').textContent = walking ? 'Fly up' : dropTarget ? 'Cancel' : 'Walk'
-  $('#walk').title = walking ? 'Return to flight (G)' : 'Walk nearby (G)'
+  $('#walk span').textContent = walking ? 'Ascend' : dropTarget ? 'Cancel' : 'Descend'
+  $('#walk').title = walking
+    ? 'Ascend to flight (Space)'
+    : dropTarget
+      ? 'Cancel landing (Space)'
+      : 'Descend to the street (Space)'
   $('#street-name').hidden = !walking
-  $('#lens').hidden = !walking
   $('#height').hidden = walking
   releaseControls()
   invalidate()
@@ -591,7 +585,6 @@ function leaveWalk() {
   if (!flight) return
   Object.assign(p, flight.camera)
   locked = flight.locked
-  $('#hint').innerHTML = flight.hint
   flight = dropTarget = null
   walking = false
   view.setWalking(false)
@@ -609,9 +602,9 @@ function toggleWalk() {
   const target = aimPoint()
   const { x, z, streetView } = target.landing ?? target
   const camera = { ...(target.returnView ?? travel?.to ?? p) }
-  flight = { camera, locked, hint: $('#hint').innerHTML }
+  flight = { camera, locked }
   travel = null
-  dropTarget = { x, z, y: 1, yaw: camera.yaw, pitch: 0.025, streetView }
+  dropTarget = { x, z, y: 1, yaw: camera.yaw, pitch: 0.025, streetView, lookAt: target.lookAt }
   walkUI()
 }
 function onFoot() {
@@ -620,8 +613,6 @@ function onFoot() {
   loadSubway().catch((error) => console.warn('Subway stairs unavailable', error))
   locked = false
   dropTarget = null
-  $('#hint').textContent =
-    'Drag to look  ·  Scroll or pinch to zoom  ·  Tap ground to move  ·  Tap buildings to inspect'
   walkUI()
 }
 let restoring = null,
@@ -683,6 +674,11 @@ function tryLanding(pending) {
       const { yaw, pitch } = dropTarget.streetView
       Object.assign(p, { yaw, pitch })
     }
+    const at = dropTarget.lookAt
+    if (at) {
+      p.yaw = Math.atan2(at.x - p.x, p.z - at.z)
+      p.pitch = -0.1
+    }
     onFoot()
   } else if (!pending) {
     leaveWalk()
@@ -694,15 +690,6 @@ function tryLanding(pending) {
   }
 }
 $('#walk').onclick = toggleWalk
-function lensStep(scale) {
-  cancelGlide()
-  wheel.stop()
-  magnify(view.camera, scale)
-  invalidate()
-}
-$('#lens-in').onclick = () => lensStep(1 / 1.5)
-$('#lens-out').onclick = () => lensStep(1.5)
-$('#lens-reset').onclick = () => lensStep(view.camera.zoom)
 function streetReadout() {
   const landing = selected.landing ?? selected
   $('#street-name').textContent =
@@ -712,7 +699,6 @@ function streetReadout() {
         ? 'Washington Square Park'
         : walker.label() ||
           (Math.hypot(p.x - 1164, p.z + 2472) < 45 ? 'Union Square Park' : 'Street level')
-  $('#lens-reset').textContent = `${+view.camera.zoom.toFixed(1)}×`
 }
 function startMotion(k) {
   cancelGlide()
@@ -747,7 +733,6 @@ addEventListener('keydown', (e) => {
   if (rail?.below && [' ', 'b', 'e', 'q'].includes(k)) return
   if (k === 'escape') {
     if (document.querySelector('.menu:not([hidden])')) return closeMenus()
-    if (document.body.classList.contains('instruments')) return instruments(false)
     if (tour.active) {
       closeMenus()
       return tour.stop()
@@ -767,7 +752,7 @@ addEventListener('keydown', (e) => {
   if (
     e.defaultPrevented ||
     e.target.matches('input[type=search],select') ||
-    (k === ' ' && e.target.matches('input'))
+    (k === ' ' && e.target.closest('button, a, input, summary, [role=button], [contenteditable]'))
   )
     return
   if (rail?.below && ['+', '=', '-'].includes(k)) {
@@ -791,13 +776,13 @@ addEventListener('keydown', (e) => {
     startMotion(k)
   } else if (k === 'i') {
     if (!e.repeat) inspectBuilding(innerWidth / 2, innerHeight / 2)
-  } else if (k === 'g') {
+  } else if (k === 'g' || k === ' ') {
     if (!e.repeat) toggleWalk()
   } else if (k === 'v') {
     if (!e.repeat) setStyle(styles.querySelector('[aria-pressed=false]').dataset.style)
   } else if (k === 't') {
     if (!e.repeat) $('#subway').click()
-  } else if (k === 'b') $('#open-atlas').click()
+  } else if (k === 'b' && !e.repeat) openAtlas()
   else if (k === 'r') $('#reset').click()
   else if (k === '+' || k === '=') rise(50)
   else if (k === '-') rise(-50)
@@ -889,7 +874,7 @@ function frame(t, spent) {
   else $('#height span').textContent = Math.round(p.y) + ' m'
   $('#north b').style.transform = `rotate(${-p.yaw}rad)`
   if (!tour.active) {
-    if (document.body.classList.contains('instruments')) drawMap(selected?.id ? selected : null)
+    if (!rail?.below) drawMap()
     if (!walking) showLabels(view.camera, p, selected, inspection.open ? null : selection.target, locked)
   }
   if (travel || moving) invalidate()
@@ -987,7 +972,6 @@ async function showSubway(id, platform = false, ride) {
 $('#rail-close').onclick = closeSubway
 $('#subway').onclick = () => ($('#rail-panel').hidden ? showSubway() : closeSubway())
 const releaseFlight = phoneControls({
-  instruments,
   closeSearch,
   start: startMotion,
   stop: (key) => keys.delete(key),

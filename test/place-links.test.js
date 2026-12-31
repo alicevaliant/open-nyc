@@ -3,7 +3,7 @@ import test from 'node:test'
 import { fitted } from '../src/storefronts.js'
 import { areas } from '../src/neighborhoods.js'
 import { properties } from '../src/park-directory.js'
-import { linkedPlace, placeLink } from '../src/ui/links.js'
+import { linkedPlace, namedStop, placeLink } from '../src/ui/links.js'
 
 test('a fitted storefront resolves to its authored view before the generic shop parser', () => {
   for (const shop of fitted) {
@@ -23,5 +23,23 @@ test('directory links round-trip in city mode but do not open from a local-only 
     const hash = placeLink(place)
     assert.equal(linkedPlace(hash, false), place)
     assert.equal(linkedPlace(hash, true), undefined)
+  }
+})
+
+test('a finder hit with a mapped wall shares the direct shop landing, without adding a landmark', () => {
+  const q = namedStop({ x: 1, z: -2, facing: 0, name: 'A shop' })
+  const direct = linkedPlace('#walk=shop:1,-2,0', false)
+  assert.deepEqual(q.streetView, direct.streetView)
+  assert.deepEqual(q.view, direct.view)
+  assert.deepEqual(q.lookAt, { x: 1, z: -2 })
+  assert.equal(q.name, 'A shop')
+})
+
+test('a corner or an unmapped door is a target, not an assumed sidewalk entry', () => {
+  for (const facing of [undefined, null]) {
+    const stop = namedStop({ name: 'Corner', x: 300, z: -500, facing })
+    assert.equal(stop.streetView, undefined)
+    assert.deepEqual(stop.lookAt, { x: 300, z: -500 })
+    assert.ok(Math.abs(stop.view.z - stop.view.y / Math.tan(stop.view.pitch) - stop.z) < 1e-8)
   }
 })

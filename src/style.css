@@ -133,10 +133,6 @@ header {
   letter-spacing: -0.95px;
   font-size: 21px;
 }
-#home img {
-  width: 28px;
-  height: 28px;
-}
 #tools {
   right: var(--pad);
   gap: 10px;
@@ -258,44 +254,6 @@ aside button {
   transform: rotate(48deg);
   box-shadow: 0 1px white;
 }
-#map {
-  bottom: var(--bottom);
-  left: var(--pad);
-  width: 184px;
-  height: 144px;
-  overflow: hidden;
-  border: 4px solid white;
-  border-radius: 19px;
-}
-#overview {
-  width: 100%;
-  height: 100%;
-  display: block;
-  cursor: crosshair;
-}
-#map.large {
-  width: min(480px, 100vw - 2 * var(--pad));
-  height: min(470px, 100dvh - 160px);
-  z-index: 4;
-}
-#expand {
-  position: absolute;
-  right: 7px;
-  top: 7px;
-  background: white;
-  border-radius: 7px;
-  width: 26px;
-  height: 26px;
-  box-shadow: 0 1px 5px #0002;
-}
-#expand i,
-#expand svg {
-  width: 16px;
-  height: 16px;
-}
-.large #expand svg {
-  transform: rotate(90deg);
-}
 aside {
   right: var(--pad);
   bottom: var(--bottom);
@@ -380,15 +338,6 @@ footer {
 }
 #reset {
   width: 43px;
-}
-#hint {
-  font-weight: 530;
-  color: white;
-  text-shadow:
-    0 1px 4px #0e344acc,
-    0 1px 10px #153040b3;
-  font-size: 12px;
-  margin-top: 11px;
 }
 em {
   margin: 0 6px;
@@ -574,18 +523,11 @@ dd {
   :root {
     --pad: 16px;
   }
-  #map {
-    width: 142px;
-    height: 120px;
-  }
   #credits {
     font-size: 9px;
   }
   #deck {
     gap: 2px;
-  }
-  #hint {
-    font-size: 11px;
   }
   #home {
     font-size: 19px;
@@ -597,16 +539,6 @@ dd {
     --pad: 12px;
     --bottom: calc(95px + env(safe-area-inset-bottom));
   }
-  #map {
-    width: 117px;
-    height: 97px;
-    border-width: 3px;
-    border-radius: 14px;
-  }
-  #map.large {
-    height: min(470px, 100dvh - var(--bottom) - 82px);
-  }
-  #hint,
   #light span,
   #light i:last-child {
     display: none;
@@ -650,10 +582,6 @@ dd {
     gap: 6px;
     letter-spacing: -0.7px;
   }
-  #home img {
-    width: 21px;
-    height: 22px;
-  }
   #lighting {
     right: var(--pad);
     top: 60px;
@@ -696,16 +624,8 @@ dd {
   }
 }
 @media (max-height: 480px) {
-  #map {
-    width: 106px;
-    height: 86px;
-    bottom: 23px;
-  }
   aside {
     bottom: 23px;
-  }
-  #hint {
-    display: none;
   }
   footer {
     bottom: 23px;
@@ -851,9 +771,6 @@ dd {
 @media (max-width: 900px) {
   #searchbox {
     width: min(294px, 100vw - 492px);
-  }
-  #hint {
-    margin-bottom: 10px;
   }
   #info {
     max-width: 255px;
@@ -1074,20 +991,6 @@ dd {
 .walking :is(#info, #altitude, #markers, #pin, #speed, #speed + .divider) {
   display: none;
 }
-#lens {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-}
-#lens button {
-  width: 42px;
-}
-#lens #lens-reset {
-  width: 56px;
-  font-variant-numeric: tabular-nums;
-  background: #1728390d;
-  font-weight: 650;
-}
 #landing-ring {
   position: fixed;
   pointer-events: none;
@@ -1192,20 +1095,6 @@ body:has(#building:not([hidden])) #info {
   text-align: center;
 }
 
-#open-city {
-  position: absolute;
-  left: 6px;
-  top: 7px;
-  height: 26px;
-  background: white;
-  padding: 0 8px;
-  border-radius: 7px;
-  font-size: 12px;
-  box-shadow: 0 1px 5px #0002;
-}
-#open-city:hover {
-  color: #bf4516;
-}
 #boroughs {
   width: min(830px, 96vw);
   padding: 20px;

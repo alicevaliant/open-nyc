@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { search } from '../src/search.js'
 
-function widget(t, localOnly = false, shops = []) {
+function widget(t, localOnly = false, shops = [], lookup) {
   let active
   class Element {
     constructor(tag, parent) {
@@ -71,7 +71,12 @@ function widget(t, localOnly = false, shops = []) {
   t.mock.method(globalThis, 'fetch', async () => {
     throw Error('Unexpected network request')
   })
-  globalThis.document = { createElement: (tag) => new Element(tag) }
+  globalThis.document = {
+    createElement: (tag) => new Element(tag),
+    get activeElement() {
+      return active
+    },
+  }
   t.after(() => delete globalThis.document)
   const input = new Element('input'),
     popup = new Element('section'),
@@ -87,6 +92,9 @@ function widget(t, localOnly = false, shops = []) {
     localOnly,
     onOpen() {},
     shops,
+    lookup,
+    eye: () => ({ x: 12, z: 34, y: 56 }),
+    locate: lookup && ((item) => visits.push(item)),
     play: () => visits.push('play'),
     walkShop: (hash) => visits.push(hash),
     visit: (item) => visits.push(item.name),
@@ -359,4 +367,134 @@ test('Broadway bookstore aliases and its landmark open the same local walk', (t)
     s.input.key('Enter')
     assert.equal(s.visits.at(-1), 'Strand Book Store')
   }
+})
+
+const settle = () => new Promise(setImmediate)
+const station = {
+  name: 'Halsey St', type: 'station', id: 'L19', routes: 'L', where: 'Bushwick',
+  far: 500, rank: 1.4, x: 380, z: 320,
+}
+
+test('local lookup is lazy, survives rapid Enter, and ignores superseded replies', async (t) => {
+  const pending = []
+  const s = widget(t, false, [], (q, eye, signal) =>
+    new Promise((resolve) => pending.push({ q, eye, signal, resolve })),
+  )
+  s.type('')
+  s.type('H')
+  assert.equal(pending.length, 0)
+  s.type('Halsey L')
+  const first = pending[0]
+  assert.equal(first.q, 'Halsey L')
+  assert.deepEqual(first.eye, { x: 12, z: 34 })
+  s.input.key('Enter')
+  pending.at(-1).resolve([station])
+  await settle()
+  assert.equal(s.visits[0], station)
+  assert.ok(first.signal.aborted)
+  s.type('MSG')
+  first.resolve([station])
+  await settle()
+  assert.equal(s.titles()[0], 'Madison Square Garden · Eighth Avenue')
+  assert.ok(!s.titles().includes(station.name))
+  s.input.key('Enter')
+  assert.equal(s.visits[1], s.titles()[0])
+  pending.at(-1).resolve([station])
+  await settle()
+  assert.equal(s.popup.hidden, true)
+  assert.equal(fetch.mock.callCount(), 0)
+})
+
+test('local mode resolves known house numbers and never geocodes a miss or index failure', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] })
+  const address = { ...station, type: 'address', name: '350 5th Avenue', rank: 0.7 }
+  const s = widget(t, true, [], async (q) => {
+    if (q.startsWith('350')) return [address, { ...address, type: 'shop', name: 'Coffee' }]
+    if (q.startsWith('999')) throw Error('Missing index')
+    return []
+  })
+  for (const query of ['350 5th Ave', '999 Other Place', '123 Other Place']) {
+    s.type(query)
+    s.input.key('Enter')
+    await settle()
+    t.mock.timers.tick(10000)
+  }
+  assert.deepEqual(s.visits, [address])
+  assert.equal(fetch.mock.callCount(), 0)
+})
+
+test('indexed branches keep distinct locations, reviewed doors win ties and focused rows stay put', async (t) => {
+  const hash = '#walk=shop:380,320,0'
+  const shop = { ...station, type: 'shop', name: 'Blue Café', street: 'Bergen Street', number: '15' }
+  const other = { ...shop, x: 2400, street: 'Broadway', number: '89' }
+  const s = widget(t, false, [{ ...shop, hash }], async () => [shop, other, other])
+  s.type('Blue Café')
+  await settle()
+  assert.deepEqual(s.titles(), [shop.name, other.name])
+  const first = s.list.firstElementChild
+  assert.equal(first.children[1].textContent, 'Walk · Bergen Street')
+  assert.match(first.nextElementSibling.children[1].textContent, /89 Broadway/)
+  first.onclick()
+  assert.deepEqual(s.visits, [hash])
+  s.type('Blue')
+  s.input.key('ArrowDown')
+  const focused = s.active()
+  await settle()
+  assert.ok(s.active() === focused && s.list.firstElementChild === focused)
+  focused.key('Escape')
+  assert.equal(s.popup.hidden, true)
+})
+
+test('a missing local index still allows GeoSearch submission', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] })
+  const s = widget(t, false, [], async () => { throw Error('Worker unavailable') })
+  s.type('462 1st Street, Brooklyn')
+  s.input.key('Enter')
+  await settle()
+  t.mock.timers.tick(1)
+  await settle()
+  assert.equal(fetch.mock.callCount(), 1)
+  assert.equal(new URL(fetch.mock.calls[0].arguments[0]).pathname, '/v2/search')
+})
+
+test('a local street number yields to the matching city building record online', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] })
+  const { project } = await import('../src/geo.js')
+  const coordinates = [-73.98566, 40.74844]
+  const address = { ...station, type: 'address', name: '350 5th Avenue', ...project(...coordinates) }
+  const s = widget(t, false, [], async () => [address])
+  fetch.mock.mockImplementation(async () => ({
+    ok: true,
+    json: () => ({
+      features: [{ geometry: { coordinates }, properties: { name: '350 5 AVENUE', borough: 'Manhattan' } }],
+    }),
+  }))
+  s.type('350 5th Ave., Manhattan')
+  await settle()
+  assert.match(s.list.firstElementChild.children[1].textContent, /Address/)
+  t.mock.timers.tick(350)
+  await settle()
+  assert.deepEqual(s.titles(), [address.name])
+  s.list.firstElementChild.onclick()
+  assert.deepEqual(s.addresses, [address.name])
+  assert.equal(s.visits.length, 0)
+})
+
+test('corners use their local coordinates and the index cannot reintroduce unlisted storefronts', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] })
+  const { fitted, storefronts } = await import('../src/storefronts.js')
+  const { stop } = fitted.find((s) => !storefronts.includes(s))
+  const corner = { ...station, type: 'corner', name: 'Avenue B & East 6th Street' }
+  const s = widget(t, false, [], async (q) => q === stop.name
+    ? [{ ...station, type: 'shop', name: stop.name, x: stop.x + 10, z: stop.z }]
+    : [corner])
+  s.type(stop.name)
+  await settle()
+  assert.deepEqual(s.titles(), [])
+  t.mock.timers.tick(1000)
+  s.type('Avenue B & 6th St')
+  await settle()
+  s.list.firstElementChild.onclick()
+  assert.equal(s.visits[0], corner)
+  assert.equal(fetch.mock.callCount(), 0)
 })

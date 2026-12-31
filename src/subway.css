@@ -366,7 +366,7 @@
     max-height: 104px;
   }
 }
-.on-platform :is(#message, #deck, #map, #hint, aside, #rail-tags, #walk, #open-atlas, #labels) {
+.on-platform :is(#message, #deck, #map, aside, #rail-tags, #walk, #labels) {
   display: none;
 }
 .on-platform:not(.open-air) #light {
@@ -406,7 +406,7 @@ body:not(.on-platform) #platform-more {
   min-height: 42px;
   padding-inline: 7px;
 }
-body.riding :is(header, #dock, #phone-tools, #controls, #instruments, #explore),
+body.riding :is(header, #dock, #phone-tools, #instruments, #explore),
 body:not(.on-platform) #ride-options,
 body:not(.riding) #ride-controls,
 .riding :is(#rail-detail, #rail-status) {

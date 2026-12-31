@@ -71,7 +71,7 @@
   bottom: var(--above);
   height: 44px;
 }
-.phone :is(#explore, #instruments, #hint, #light span, #light i:last-child),
+.phone :is(#explore, #instruments, #light span, #light i:last-child),
 .phone header:has(#searchbox:focus-within) #home,
 .phone header:has(#searchbox:focus-within) .divider,
 .phone:has(#searchbox:focus-within) :is(#tools, #dock, #street-name),
@@ -190,17 +190,6 @@
   background: #d4e6eb;
   color: var(--ink);
 }
-.phone.instruments #phone-tools {
-  display: grid;
-  bottom: var(--above);
-  padding: 10px;
-  gap: 8px;
-  grid-template-columns: 1fr 1fr;
-  grid-template-areas: 'actions actions' 'map flight' 'readout readout';
-  max-height: calc(100dvh - var(--above) - var(--top) - 55px);
-  overflow: auto;
-  overscroll-behavior: contain;
-}
 .phone #shortcuts {
   grid-area: actions;
   display: flex;
@@ -212,27 +201,6 @@
 }
 .phone #labels[aria-pressed='false']:before {
   margin-bottom: 17px;
-}
-.phone #phone-tools #map {
-  grid-area: map;
-  position: relative;
-  inset: auto;
-  width: 100%;
-  height: 102px;
-  border: 0;
-  border-radius: 14px;
-}
-.phone #phone-tools #map.large {
-  position: fixed;
-  margin-inline: auto;
-  inset: auto var(--right) var(--above) var(--left);
-  width: var(--panel-width);
-  height: min(460px, 100dvh - var(--above) - var(--top) - 56px);
-}
-.phone :is(#expand, #open-city) {
-  min-width: 44px;
-  height: 44px;
-  border-radius: 12px;
 }
 .phone #flight-pad {
   grid-area: flight;
@@ -322,14 +290,6 @@
 .phone.walking #phone-tools {
   grid-template-areas: 'actions actions' 'map map' 'readout readout';
 }
-.phone #lens {
-  gap: 4px;
-  margin-inline: auto;
-}
-.phone #lens-reset {
-  color: #125c4f;
-}
-
 .phone :is(#rail-panel, #info, #building) {
   left: var(--left);
   right: auto;
@@ -392,18 +352,13 @@
     max-width: min(38vw, 340px);
   }
   .phone #dock,
-  .phone #phone-tools,
-  .phone #phone-tools #map.large {
+  .phone #phone-tools {
     margin-inline: auto 0;
   }
   .phone #dock button,
   .phone #shortcuts button {
     height: 46px;
     gap: 2px;
-  }
-  .phone.instruments #phone-tools {
-    padding: 6px;
-    gap: 4px;
   }
   .phone :is(#info, #rail-panel, #building) {
     max-width: min(320px, max(240px, 100vw - var(--left) - var(--right) - var(--panel-width) - 8px));
@@ -414,13 +369,5 @@
   }
   .phone #finder-list {
     scroll-margin-top: 0;
-  }
-}
-@media (max-height: 374px) and (orientation: landscape) {
-  .phone.instruments :is(#tools, #street-name, header) {
-    display: none;
-  }
-  .phone.instruments #phone-tools {
-    max-height: calc(100dvh - var(--above) - var(--top));
   }
 }

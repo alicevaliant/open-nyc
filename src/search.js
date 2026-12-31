@@ -3,7 +3,7 @@ import { properties } from './park-directory.js'
 import { geosearch } from './address.js'
 import { fitted as modeled } from './storefronts.js'
 import { tours } from './flyby.js'
-import { places, featured } from './geo.js'
+import { places, featured, unlisted } from './geo.js'
 
 const aliases = {
   'Madison Square Garden · Eighth Avenue': ['MSG', 'Madison Square Garden'],
@@ -181,6 +181,46 @@ function landmarks(key, localOnly) {
   return nearby.sort((a, b) => a.rank - b.rank)
 }
 
+async function lookupNames(text, eye, signal) {
+  const { lookup } = await import('./names/client.js')
+  return lookup(text, eye, signal)
+}
+
+function detail(r) {
+  const label = {
+    station: `Subway · ${r.routes}`,
+    shop: [r.number, r.street].filter(Boolean).join(' ') || r.kind,
+    corner: 'Intersection',
+    street: 'Street',
+    address: 'Address',
+  }[r.type]
+  const distance = r.far < 1000 ? `${Math.round(r.far)} m` : `${(r.far / 1000).toFixed(1)} km`
+  return [label, r.where, distance].filter(Boolean).join(' · ')
+}
+
+function nearby(a, b, radius) {
+  return Math.abs(a.x - b.x) < radius && Math.hypot(a.x - b.x, a.z - b.z) < radius
+}
+
+// Names can also occur in the authored catalogue or at a reviewed shop door.
+// Match by location as well: identically named branches are separate destinations.
+function duplicates(r, shown) {
+  const name = normalize(r.name)
+  if (r.type === 'shop') {
+    if (modeled.some((s) => nearby(r, s, 5))) return true
+    if (unlisted.some((p) => nearby(r, p, 45) && normalize(p.name.split(' · ')[0]) === name))
+      return true
+  }
+  return shown.some(({ item }) => {
+    if (!nearby(item, r, 45)) return false
+    if (item.type === 'station' && r.type === 'station') return item.id === r.id
+    return (
+      (item.key ?? normalize(item.name)) === name ||
+      aliases[item.name]?.some((a) => normalize(a) === name)
+    )
+  })
+}
+
 export function search({
   input,
   popup,
@@ -191,12 +231,18 @@ export function search({
   select,
   shops = [],
   walkShop,
+  eye,
+  locate,
+  lookup = lookupNames,
   play,
 }) {
   const replaced = new Set(modeled.map((s) => s.hash).filter(Boolean))
   const storefronts = shops
     .filter((shop) => !replaced.has(shop.hash))
-    .map((shop) => ({ ...shop, key: normalize(shop.name) }))
+    .map((shop) => {
+      const [x, z] = shop.hash.slice('#walk=shop:'.length).split(',').map(Number)
+      return { ...shop, x, z, key: normalize(shop.name) }
+    })
   let timer, controller
   const status = document.createElement('p')
   status.setAttribute('role', 'status')
@@ -222,14 +268,15 @@ export function search({
     input.value = ''
     action()
   }
-  function row(title, subtitle, action) {
+  function row(title, subtitle, action, before = status) {
     const button = document.createElement('button')
     const small = document.createElement('small')
     button.type = 'button'
     small.textContent = subtitle
     button.append(title, small)
     button.onclick = () => choose(action)
-    list.insertBefore(button, status)
+    list.insertBefore(button, before)
+    return button
   }
   function note(text = '') {
     status.hidden = !text
@@ -240,7 +287,7 @@ export function search({
     list.scrollTop = 0
     note()
   }
-  function show(complete = false, composing = false) {
+  async function show(complete = false, composing = false) {
     cancel()
     if (popup.hidden) onOpen()
     popup.hidden = false
@@ -266,46 +313,79 @@ export function search({
       key.length >= 3 && /[a-z]/.test(key) && !localOnly
         ? storefronts.filter((s) => s.key.includes(key))
         : []
-    if (matches.length || doors.length) {
-      if (complete && !matches.length && doors.length === 1) {
-        choose(() => walkShop(doors[0].hash))
-        return
-      }
-      const first = matches[0]
-      if (
-        complete &&
-        key &&
-        first &&
-        !doors.length &&
-        (matches.length === 1 || (first.rank === 0 && matches[1].rank > 0))
-      ) {
-        choose(() => visit(first.item))
-        return
-      }
-      for (const { item } of key ? matches.slice(0, 48) : matches) {
-        const area =
-          item.park && item.slug !== 'central-park'
-            ? 'Central Park'
-            : (modeled.find((s) => s.stop === item)?.street ?? item.borough)
-        row(
-          item.name,
-          item.id
-            ? `${area} · ${item.type} · ${item.id}`
-            : `${item.tour ? 'Flyby' : item.walk ? 'Walk' : 'Fly'} · ${area}`,
-          () => visit(item),
-        )
-      }
-      for (const s of doors) row(s.name, `Walk · ${s.street}`, () => walkShop(s.hash))
-      if (complete) list.firstElementChild.focus()
+    const entries = matches.slice(0, 48).map(({ item, rank }) => {
+      const area =
+        item.park && item.slug !== 'central-park'
+          ? 'Central Park'
+          : (modeled.find((s) => s.stop === item)?.street ?? item.borough)
+      const subtitle = item.id
+        ? `${area} · ${item.type} · ${item.id}`
+        : `${item.tour ? 'Flyby' : item.walk ? 'Walk' : 'Fly'} · ${area}`
+      return { item, rank, subtitle, action: () => visit(item) }
+    })
+    for (const item of doors)
+      entries.push({
+        item,
+        rank: item.key === key ? 0 : 3,
+        subtitle: `Walk · ${item.street}`,
+        action: () => walkShop(item.hash),
+      })
+    entries.sort((a, b) => a.rank - b.rank)
+    for (const e of entries) e.button = row(e.item.name, e.subtitle, e.action)
+
+    // A unique exact native hit doesn't wait for the city index to arrive.
+    if (complete && entries[0]?.rank === 0 && entries[1]?.rank !== 0) {
+      choose(entries[0].action)
       return
     }
+    controller = new AbortController()
+    const { signal } = controller
+    const native = entries.length > 0
+    if (locate && !composing && key.length >= 2) {
+      if (!entries.length) note('Searching the map…')
+      const { x, z } = eye()
+      let results
+      try {
+        results = await lookup(q, { x, z }, signal)
+      } catch {
+        // A missing chunk or worker must not disable the built-in catalogue or GeoSearch.
+        results = []
+      }
+      if (signal.aborted) return
+      note()
+      const browsing = list.contains(document.activeElement)
+      const transit = /^(subway|train|station)s?$/.test(key)
+      for (const item of results) {
+        if (duplicates(item, entries)) continue
+        // A transit query asks for stations before businesses with the same name.
+        const exact = transit
+          ? item.type === 'station'
+          : normalize(item.name) === key || item.type === 'address'
+        const rank = exact ? 0.25 : Math.max(0.75, item.rank)
+        const action = () => locate(item)
+        // Insert without rebuilding the list, or moving a focused result under the keyboard.
+        const i = browsing ? -1 : entries.findIndex((e) => e.rank > rank)
+        const button = row(item.name, detail(item), action, entries[i]?.button)
+        entries.splice(i < 0 ? entries.length : i, 0, { item, rank, action, button })
+      }
+      if (browsing) return
+      if (results.length && !entries.length) return note('No matches. Try a name or street.')
+    }
+    function submit() {
+      if (complete && !list.contains(document.activeElement)) {
+        const [first, second] = entries
+        if (!second || (first.rank <= 0.25 && second.rank > first.rank)) choose(first.action)
+        else first.button.focus()
+      }
+    }
+    // A shop can supply the street number, but only GeoSearch supplies the building records.
+    const addresses = entries.filter((e) => e.item.type === 'address')
+    if (entries.length && (native || localOnly || !addresses.length)) return submit()
     if (localOnly || q.length < 3 || !/[\p{L}\p{N}]/u.test(q) || composing) {
-      note(localOnly ? 'No matching landmarks. Try a name or borough.' : 'Enter an NYC street address.')
+      note(localOnly ? 'No local matches. Try a name or street.' : 'Enter an NYC street address.')
       return
     }
     note('Searching NYC GeoSearch…')
-    controller = new AbortController()
-    const { signal } = controller
     timer = setTimeout(
       async () => {
         try {
@@ -315,22 +395,36 @@ export function search({
             AbortSignal.any([signal, AbortSignal.timeout(8500)]),
           )
           if (signal.aborted) return
+          if (list.contains(document.activeElement)) return note()
+          if (!results.length && entries.length) {
+            note()
+            return submit()
+          }
           if (complete && results.length === 1) {
             choose(() => select(results[0]))
             return
           }
+          for (const { item, button } of addresses)
+            if (results.some((r) => nearby(item, r, 120) && normalize(r.address) === normalize(item.name)))
+              button.remove()
+          const before = list.firstElementChild
           for (const r of results)
-            row(r.address, [r.borough, r.postalcode].filter(Boolean).join(' · '), () => select(r))
+            row(r.address, [r.borough, r.postalcode].filter(Boolean).join(' · '), () => select(r), before)
           note(results.length ? '' : 'No matches. Try a house number, street and borough.')
         } catch {
-          if (!signal.aborted) note('NYC GeoSearch is unavailable. Try again.')
+          if (signal.aborted) return
+          if (!entries.length) note('NYC GeoSearch is unavailable. Try again.')
+          else {
+            note()
+            submit()
+          }
         }
       },
       complete ? 0 : 350,
     )
   }
   if (localOnly) {
-    input.placeholder = 'Local map · find a landmark'
+    input.placeholder = 'Local map · find a place'
     input.setAttribute('aria-label', input.placeholder)
   }
   function open() {

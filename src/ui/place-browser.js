@@ -5,7 +5,7 @@ import { places } from '../geo.js'
 
 const $ = (selector) => document.querySelector(selector)
 
-export function placeBrowser(camera, localOnly, destination, beforeOpen) {
+export function placeBrowser(camera, localOnly, destination, beforeOpen, openPlan) {
   const guideButton = $('#park-switch')
   const gardenGuide = $('#park-guide')
   function switchGuide(on) {
@@ -26,14 +26,12 @@ export function placeBrowser(camera, localOnly, destination, beforeOpen) {
   }
   guideButton.onclick = () => switchGuide(gardenGuide.hidden)
   const openCity = directory($('#boroughs'), destination)
-  $('#open-city').hidden = localOnly
   function openAreas(park) {
     beforeOpen()
     switchGuide(park)
     openCity()
   }
-  $('#open-city').onclick = () => openAreas(false)
-  const openFinder = finder($('#finder'), camera, destination, openAreas, localOnly)
+  const openFinder = finder($('#finder'), camera, destination, openAreas, localOnly, openPlan)
   $('#browse').onclick = () => {
     beforeOpen()
     openFinder()

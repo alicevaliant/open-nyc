@@ -3,16 +3,26 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Open NYC — Fly New York City</title>
+    <title>OpenNYC — Fly New York City</title>
     <link rel="icon" href="/skyline.svg" />
   </head>
-  <body>
+  <body class="line">
     <canvas id="city" aria-label="3D view of New York City" tabindex="0"></canvas>
     <div id="landing-ring" aria-hidden="true" hidden></div>
     <div id="markers" hidden><button id="park-label" class="marker" hidden disabled></button></div>
     <header class="panel">
-      <button id="home" aria-label="Open NYC · Return to New York Harbor" title="Return to New York Harbor">
-        <img src="/skyline.svg" alt="" />Open NYC
+      <button
+        id="home"
+        aria-label="OpenNYC · Return to New York Harbor"
+        title="Return to New York Harbor"
+      >
+        <span class="line-brand"
+          ><svg viewBox="0 0 34 36" aria-hidden="true">
+            <path
+              d="M1 34V23H5V17H9V11H13V6H16V1H18V6H21V11H25V17H29V23H33V34M6 34V23M10 34V17M14 34V11M17 34V6M20 34V11M24 34V17M28 34V23"
+            /></svg
+          ><span>OpenNYC</span></span
+        >
       </button>
       <span class="divider"></span>
       <button id="browse" aria-haspopup="dialog" aria-controls="finder">
@@ -23,7 +33,7 @@
         ><input
           id="query"
           type="search"
-          aria-label="Search NYC addresses, neighborhoods, landmarks and parks"
+          aria-label="Search NYC addresses, shops, intersections, stations and places"
           aria-controls="destinations"
           enterkeyhint="search"
           placeholder="Search NYC"
@@ -52,9 +62,9 @@
         <div class="finder-filter">
           <div role="group" aria-label="Places">
             <button data-list="picks" aria-pressed="true">Picks</button
-            ><button data-list="stand">Stand</button
-            ><button data-list="near">Nearby</button><button data-list="walk">Walk</button
-            ><button data-list="fly">Fly</button><button data-list="shops">Shops</button>
+            ><button data-list="stand">Stand</button><button data-list="near">Nearby</button
+            ><button data-list="walk">Walk</button><button data-list="fly">Fly</button
+            ><button data-list="shops">Shops</button>
           </div>
           <select aria-label="Filter destinations by borough">
             <option value="">All boroughs</option>
@@ -84,15 +94,10 @@
       <button class="panel" id="picture" hidden><i data-icon="camera"></i><span></span></button>
       <button
         class="panel"
-        id="controls"
-        aria-label="View controls"
-        title="View controls"
-        aria-expanded="false"
-        aria-controls="explore map instruments deck labels help"
+        id="light"
+        data-menu="lighting"
+        aria-label="Map style, time of day and quality"
       >
-        <i data-icon="sliders"></i><span class="phone-only">Tools</span>
-      </button>
-      <button class="panel" id="light" data-menu="lighting" aria-label="Map style, time of day and quality">
         <i data-icon="day"></i><span>Day</span><i data-icon="down"></i>
       </button>
       <button
@@ -125,31 +130,27 @@
       <div id="grades" class="panel" role="group" aria-label="Quality">
         <button data-grade="low" aria-pressed="false" title="Fewer pixels and leaves">Low</button>
         <button data-grade="standard" aria-pressed="true">Standard</button>
-        <button data-grade="high" aria-pressed="false" title="Sharpens when you stand still">High</button>
-        <button data-grade="photoreal" aria-pressed="false" title="Lights the scene when you stand still">
+        <button data-grade="high" aria-pressed="false" title="Sharpens when you stand still">
+          High
+        </button>
+        <button
+          data-grade="photoreal"
+          aria-pressed="false"
+          title="Lights the scene when you stand still"
+        >
           Photoreal
         </button>
       </div>
-      <p id="grade-note">High and Photoreal refine the Illustrated view when you stop. Move to cancel.</p>
+      <p id="grade-note">
+        High and Photoreal refine the Illustrated view when you stop. Move to cancel.
+      </p>
     </section>
     <div id="explore">
-      <button class="panel" id="walk" title="Walk nearby (G)" aria-pressed="false">
-        <i data-icon="walk"></i><span>Walk</span>
+      <button class="panel" id="walk" title="Descend to the street (Space)" aria-pressed="false">
+        <i data-icon="ahead"></i><span>Descend</span><kbd>Space</kbd>
       </button>
       <button class="panel" id="subway" title="Subway cutaway (T)" aria-pressed="false">
         <i data-icon="train"></i>Subway
-      </button>
-      <button
-        class="panel"
-        id="open-plan"
-        aria-haspopup="dialog"
-        aria-controls="plan"
-        title="Top-down map & layers (M)"
-      >
-        <i data-icon="layers"></i>Map
-      </button>
-      <button class="panel" id="open-atlas" title="Inspect a 256 m block (B)">
-        <i data-icon="atlas"></i>Block atlas
       </button>
     </div>
     <nav id="dock" class="panel phone-only" aria-label="Explore and move"></nav>
@@ -227,12 +228,16 @@
       <div id="rail-status" role="status">Loading subway…</div>
       <div id="ride-controls">
         <strong id="ride-title"></strong>
-        <div><input type="range" min="0" step="0.1" value="0" id="ride-time" aria-label="Trip time" />
-          <span id="ride-clock"></span></div>
+        <div>
+          <input type="range" min="0" step="0.1" value="0" id="ride-time" aria-label="Trip time" />
+          <span id="ride-clock"></span>
+        </div>
         <div>
           <button id="ride-play">Play</button>
           <select id="ride-speed" aria-label="Playback speed">
-            <option value="1">1×</option><option value="4">4×</option><option value="10">10×</option>
+            <option value="1">1×</option>
+            <option value="4">4×</option>
+            <option value="10">10×</option>
           </select>
           <button id="ride-volume">Mute</button><button id="ride-exit">Return</button>
         </div>
@@ -319,13 +324,15 @@
       </div>
     </dialog>
     <div class="panel" id="map">
-      <canvas id="overview" aria-label="Map, north up. Choose a point to move there."></canvas>
-      <button id="open-city" aria-label="Browse neighborhoods" title="Browse neighborhoods">
-        Areas
-      </button>
-      <button id="expand" aria-label="Expand map" title="Toggle map size">
-        <i data-icon="expand"></i>
-      </button>
+      <canvas
+        id="overview"
+        tabindex="0"
+        role="button"
+        aria-haspopup="dialog"
+        aria-controls="plan"
+        aria-label="Open 2D map"
+        title="Open 2D map (M)"
+      ></canvas>
     </div>
     <aside id="instruments">
       <button class="panel" id="north" aria-label="Face north" title="Face north">
@@ -353,11 +360,6 @@
         <input type="range" min="0" step="0.1" aria-label="View along the route" />
       </section>
       <div id="deck" class="panel">
-        <div id="lens" hidden>
-          <button id="lens-out" aria-label="Zoom out" title="Zoom out"><i data-icon="minus"></i></button>
-          <button id="lens-reset" aria-label="Reset zoom" title="Reset zoom">1×</button>
-          <button id="lens-in" aria-label="Zoom in" title="Zoom in"><i data-icon="plus"></i></button>
-        </div>
         <button id="speed" data-menu="speeds" title="Flight speed (hold Shift to boost)">
           <i data-icon="gauge"></i><span>2×</span><i data-icon="down"></i>
         </button>
@@ -368,12 +370,11 @@
           <i data-icon="reset"></i>
         </button>
       </div>
-      <div id="hint">
-        Drag to look <em>·</em> Scroll to zoom <em>·</em> W/S fly <em>·</em> A/D turn <em>·</em> Shift to
-        boost
-      </div>
     </footer>
-    <div id="credits">
+    <button id="sources" data-menu="credits" aria-controls="credits" aria-expanded="false">
+      Map credits
+    </button>
+    <div id="credits" class="menu" hidden>
       <a
         id="oti"
         href="https://nyc.maps.arcgis.com/home/item.html?id=423f15185bd04f8dad8d99fba736772f"
@@ -383,7 +384,7 @@
 
       <a href="https://openfreemap.org/" target="_blank">OpenFreeMap</a>
       <a href="https://openmaptiles.org/" target="_blank">© OpenMapTiles</a> Data from
-      <a href="https://openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>
+      <a href="https://openstreetmap.org/copyright" target="_blank">© OpenStreetMap contributors</a>
     </div>
     <div id="message" role="status">Loading New York…</div>
     <dialog class="panel" id="boroughs" aria-labelledby="areas-heading">
@@ -418,12 +419,12 @@
       <div class="phone-only">
         <p>Drag to look around. Pinch to zoom. Use Explore to pick a view, or search for an address.</p>
         <p>
-          Tap Walk to land. Tap clear ground to move or a building to inspect it. Pinch to look closer
-          without moving. Tap Fly up to return.
+          Tap Descend to land. Tap clear ground to move or a building to inspect it. Pinch to look closer
+          without moving. Tap Ascend to return.
         </p>
         <p>
-          Open Tools to reset the view or face north. In flight, hold Forward or Back to move and drag
-          with another finger to steer. Use + and − to change altitude or to zoom while orbiting an address.
+          Tap the circular dial to open the map. In flight, hold Forward or Back to move and drag with
+          another finger to steer. Use + and − to change altitude or to zoom while orbiting an address.
         </p>
       </div>
       <p class="keyboard-help">
@@ -433,10 +434,10 @@
       <dl>
         <dt>Explore / Search</dt>
         <dd>X / slash</dd>
-        <dt>Walk / back to flight</dt>
-        <dd>G</dd>
+        <dt>Descend to street / ascend</dt>
+        <dd>Space or G</dd>
         <dt>Top-down map &amp; layers</dt>
-        <dd>M</dd>
+        <dd>Map dial or M</dd>
         <dt>Subway cutaway</dt>
         <dd>T</dd>
         <dt>Glide to a nearby spot</dt>
@@ -453,7 +454,7 @@
         <dd>V · Sun or moon menu</dd>
         <dt>Turn left / right</dt>
         <dd>A D</dd>
-        <dt>Ascend / descend</dt>
+        <dt>Adjust flight altitude</dt>
         <dd>E Q · + −</dd>
         <dt>Triple flight speed</dt>
         <dd>Hold Shift</dd>
@@ -469,8 +470,8 @@
         Colors, windows, entrances and ornament are illustrations.
       </p>
       <p>
-        Address searches go to NYC GeoSearch. Coordinate links use only the bundled map and records, with
-        no online lookups or aerial textures.
+        Shops, corners and stations are indexed locally. Address searches use NYC GeoSearch. Coordinate
+        links use only the bundled map and records, with no online lookups or aerial textures.
       </p>
       <p>
         Subway mapping: thanks to the people who show how the system fits together —
@@ -483,7 +484,10 @@
         <a href="https://underneath-nyc.pages.dev/making" target="_blank" rel="noopener noreferrer"
           >Alla Liu’s Underneath</a
         >, and
-        <a href="https://www.vanshnookenraggen.com/_index/docs/NYC_full_trackmap.pdf" target="_blank" rel="noopener noreferrer"
+        <a
+          href="https://www.vanshnookenraggen.com/_index/docs/NYC_full_trackmap.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
           >Andrew Lynch’s track map (PDF)</a
         >.
       </p>

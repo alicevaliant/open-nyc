@@ -38,29 +38,32 @@
   color: #596771;
 }
 #finder {
-  color: var(--ink);
+  color: var(--type);
   padding: 0;
   border: 0;
-  width: min(616px, 95vw);
-  max-height: 91dvh;
-  border-radius: 23px;
-  background: #fbfaf7;
+  width: min(620px, 95vw);
+  max-height: 94dvh;
+  border-radius: 0;
+  border-top: 1px solid var(--lav);
+  background: var(--paper);
 }
 #finder::backdrop {
-  background: #12273d66;
-  backdrop-filter: blur(4px);
+  background: #05020a78;
 }
 #finder form {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 20px 12px;
+  padding: 14px 18px 10px 22px;
 }
 #finder h2 {
-  font-size: 23px;
-  letter-spacing: -0.9px;
+  font-size: 25px;
+  letter-spacing: -1.1px;
 }
-#finder form button,
+#finder form button {
+  width: 36px;
+  height: 36px;
+}
 #tour [data-exit] {
   width: 34px;
   height: 34px;
@@ -279,14 +282,6 @@
   background: var(--ink);
   color: white;
 }
-#hint {
-  padding: 5px 12px;
-  background: #132535ba;
-  border-radius: 25px;
-  margin: 7px auto 0;
-  font-size: 11px;
-  width: max-content;
-}
 #deck {
   width: max-content;
   margin: auto;
@@ -337,7 +332,7 @@
   cursor: pointer;
   height: 24px;
 }
-.touring :is(#markers, #map, #explore, aside, #deck, #hint) {
+.touring :is(#markers, #map, #explore, aside, #deck) {
   display: none;
 }
 .touring footer {
@@ -355,9 +350,6 @@
   }
   #searchbox {
     width: min(245px, 100vw - 470px);
-  }
-  #hint {
-    display: none;
   }
 }
 @media (max-width: 745px) {
@@ -483,23 +475,189 @@
   }
 }
 
-/* The view stays clear until the viewer asks for the instruments. */
-#controls[aria-expanded='true'] {
-  background: var(--ink);
-  color: white;
+#finder[open],
+#catalog {
+  display: flex;
+  flex-direction: column;
 }
-body:not(.instruments) :is(#map, #explore, #hint, #labels, #help, #instruments, #deck) {
-  display: none;
+#catalog {
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
 }
-@media (max-width: 745px) {
-  .instruments #tools {
-    flex-wrap: wrap;
-    width: 84px;
+#catalog > * {
+  flex: none;
+}
+#finder #finder-more {
+  width: auto;
+  padding: 0 12px;
+  margin: 0 6px 0 auto;
+  font-size: 13px;
+  color: var(--lav);
+}
+#finder #finder-more:hover,
+#finder #streets button:hover {
+  text-decoration: underline;
+}
+#lookup,
+#streets,
+#streets div {
+  display: flex;
+  align-items: center;
+}
+#categories {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-block: 1px solid var(--hair);
+  gap: 1px;
+  background: var(--hair);
+}
+#categories button {
+  background: var(--paper);
+  flex-direction: column;
+  gap: 8px;
+  min-height: 92px;
+  white-space: normal;
+  padding: 8px 3px;
+  line-height: 1.15;
+  font-size: 13px;
+  font-weight: 590;
+}
+#categories svg {
+  width: 42px;
+  height: 36px;
+  color: var(--lav);
+  stroke-width: 1.55;
+}
+#finder #categories button[aria-pressed='true'] {
+  color: var(--paper);
+  background: var(--fill);
+}
+#finder #categories button[aria-pressed='true'] svg {
+  color: inherit;
+}
+#lookup {
+  margin: 0 22px;
+  gap: 10px;
+  border-bottom: 1px solid var(--hair);
+  color: var(--lav);
+}
+#place-query {
+  min-width: 0;
+  flex: 1;
+  height: 48px;
+  outline: none;
+  color: var(--type);
+}
+#place-query::placeholder {
+  color: var(--type);
+  opacity: 0.65;
+}
+#lookup:focus-within {
+  border-color: var(--lav);
+}
+#catalog #choices {
+  overflow-y: auto;
+  flex: 1 1 auto;
+  min-height: 104px;
+  max-height: 308px;
+  overscroll-behavior: contain;
+  padding: 4px 16px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--lav) var(--paper);
+}
+#choices button {
+  display: grid;
+  grid-template-columns: 1fr auto 20px;
+  gap: 14px;
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 6px;
+  white-space: normal;
+  text-align: left;
+  font-weight: 520;
+}
+#finder #choices button:hover,
+#finder #choices button:focus-visible,
+#finder #categories button[aria-pressed='false']:hover {
+  background: var(--hair);
+}
+#finder #choices small {
+  color: var(--type);
+  font-weight: 400;
+  font-size: 12px;
+  opacity: 0.76;
+}
+#choices i,
+#finder #streets button {
+  color: var(--lav);
+}
+#choices svg {
+  width: 16px;
+}
+#streets {
+  border-top: 1px solid var(--hair);
+  padding: 13px 22px;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+}
+#streets div {
+  gap: 16px;
+}
+#streets button {
+  min-height: 34px;
+  white-space: normal;
+}
+@media (max-width: 555px) {
+  #categories {
+    grid-template-columns: 1fr 1fr;
   }
-  .instruments #lighting {
-    top: calc(var(--pad) + 96px);
+  #categories button {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 9px;
+    text-align: left;
+    padding: 5px 10px;
+    min-height: 58px;
+    font-size: 12px;
   }
-  body:not(.instruments) #searchbox {
-    width: min(245px, 100vw - 260px);
+  #categories svg {
+    width: 30px;
+  }
+  #choices button {
+    gap: 8px;
+    font-size: 13px;
+  }
+  #finder #choices small {
+    max-width: 90px;
+    font-size: 11px;
+    text-align: right;
+  }
+  #catalog #choices {
+    padding-inline: 9px;
+  }
+  #lookup {
+    margin: 0 15px;
+  }
+  #place-query {
+    font-size: 16px;
+  }
+  #streets {
+    align-items: start;
+    flex-direction: column;
+    gap: 3px;
+    padding: 10px 15px;
+  }
+  #streets div {
+    width: 100%;
+    justify-content: space-between;
+    gap: 9px;
+  }
+  #streets button {
+    min-height: 44px;
+    font-size: 11px;
+    text-align: left;
   }
 }

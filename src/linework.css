@@ -1,0 +1,624 @@
+body.line {
+  --paper: #000;
+  --type: #edecf2;
+  --lav: #c79fef;
+  --fill: var(--lav);
+  --diam: 208px;
+  --rh: 50px;
+  --gap: 6px;
+  --top: var(--pad);
+  --hair: color-mix(in srgb, var(--type) 26%, var(--paper));
+  --disk: min(var(--diam), 29vh);
+}
+.line #deck .divider {
+  display: none;
+}
+.line :is(header, #explore, #map, #deck, #speeds, #north, #altitude, #dock, #phone-tools, #info),
+.line #street-name,
+.line #finder,
+.line #guide,
+.line #credits,
+.line #sources,
+.line #building,
+.line #message,
+.line #styles,
+.line #lighting,
+.line #places {
+  color: var(--type);
+  background: var(--paper);
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  text-shadow: none;
+}
+.line :is(header, #lighting, #explore, #places, #speeds, #guide, #info, #building, #altitude) button,
+.line #north,
+.line #finder button,
+.line #dock button,
+.line #phone-tools button,
+.line #tools button,
+.line #deck button {
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--type);
+  background: var(--paper);
+}
+.line :is(header, #tools, #explore, #phone-tools, #deck) svg {
+  stroke-width: 1.6;
+}
+.line :is(header, #tools, #explore, #deck, #finder, #guide) :is(button, a):hover {
+  color: var(--lav);
+}
+.line :focus-visible {
+  outline: 1px solid var(--lav);
+  outline-offset: -2px;
+}
+.line #home {
+  padding: 0 15px;
+}
+.line .line-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 19px;
+  letter-spacing: -0.9px;
+}
+.line-brand svg {
+  color: var(--lav);
+  width: 29px;
+  height: 31px;
+}
+.line header {
+  height: var(--rh);
+  border-bottom: 1px solid var(--lav);
+}
+.line .divider {
+  background: var(--hair);
+}
+.line #browse {
+  margin: 0;
+  color: var(--lav);
+  padding-inline: 15px;
+}
+.line #searchbox {
+  border-left: 1px solid var(--hair);
+  width: clamp(144px, 21vw, 280px);
+  height: 27px;
+}
+.line header:has(#query:focus) {
+  background: var(--paper);
+}
+.line #searchbox:focus-within {
+  color: var(--type);
+  border-color: var(--lav);
+}
+.line #searchbox:focus-within #cancel-search {
+  color: var(--lav);
+}
+.line #query::placeholder {
+  color: var(--type);
+  opacity: 0.82;
+}
+.line #searchbox i {
+  color: var(--lav);
+}
+.line #tools {
+  height: var(--rh);
+  gap: 1px;
+  background: var(--hair);
+  border-bottom: 1px solid var(--lav);
+}
+.line #tools button {
+  border: none;
+  height: 100%;
+}
+.line #tools #light {
+  border-radius: 0;
+}
+.line #light i:first-child {
+  color: var(--lav);
+}
+.line #tools #labels[aria-pressed='true'] {
+  color: var(--paper);
+}
+.line #message.warning {
+  top: calc(var(--top) + var(--rh) + 10px);
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 85vw;
+}
+.line.walking #message.warning {
+  top: calc(var(--top) + var(--rh) + 58px);
+}
+.line #street-name {
+  top: calc(var(--pad) + var(--rh) + 12px);
+  font-weight: 540;
+  letter-spacing: 0;
+  padding: 8px 15px;
+  border-left: 2px solid var(--lav);
+}
+.line #explore {
+  bottom: calc(var(--bottom) + var(--disk) + 10px);
+  gap: 1px;
+  background: var(--hair);
+  border-top: 1px solid var(--lav);
+}
+.line #explore button {
+  height: max(38px, var(--rh) - 7px);
+  padding: 0 13px;
+  gap: calc(var(--gap) + 2px);
+  font-size: 13px;
+}
+.line #explore svg,
+.line #explore i {
+  width: 17px;
+  height: 17px;
+}
+.line #explore i {
+  color: var(--lav);
+}
+.line #map {
+  left: var(--pad);
+  bottom: var(--bottom);
+  height: var(--disk);
+  width: var(--disk);
+  overflow: visible;
+  background: transparent;
+  pointer-events: none;
+}
+.line #map > * {
+  pointer-events: auto;
+}
+.line #overview {
+  display: block;
+  width: var(--disk);
+  height: var(--disk);
+  cursor: zoom-in;
+  border-radius: 50%;
+}
+.line #deck {
+  padding: 0;
+}
+.line:not(.phone):not(.touring) footer {
+  left: auto;
+  right: calc(var(--pad) + 52px);
+  bottom: var(--bottom);
+  transform: none;
+}
+.line #deck #reset,
+.line #north {
+  height: 50px;
+  width: 50px;
+  background: var(--paper);
+}
+.line #north b {
+  background: linear-gradient(var(--lav) 50%, var(--type) 50%);
+}
+.line #sources {
+  display: block;
+  position: fixed;
+  bottom: calc(4px + env(safe-area-inset-bottom));
+  right: var(--pad);
+  font-size: 11px;
+  padding: 4px 8px;
+  z-index: 5;
+}
+.line #credits {
+  position: fixed;
+  right: var(--pad);
+  bottom: calc(28px + env(safe-area-inset-bottom));
+  font-size: 12px;
+  padding: 14px;
+  max-width: calc(100vw - 32px);
+  z-index: 6;
+  white-space: normal;
+  line-height: 1.7;
+}
+.line #credits a {
+  color: var(--lav);
+}
+.line #lighting,
+.line #places,
+.line #building,
+.line #guide,
+.line #finder {
+  border-top: 1px solid var(--lav);
+  z-index: 12;
+}
+.line #lighting {
+  top: calc(var(--pad) + var(--rh) + 3px);
+  right: var(--pad);
+}
+.line #styles {
+  padding: 0;
+}
+.line #lighting #styles {
+  background: var(--hair);
+  border-radius: 0;
+  gap: 1px;
+}
+.line #lighting button,
+.line #places button {
+  border-radius: 0;
+}
+.line #finder::backdrop,
+.line #guide::backdrop {
+  background: #0006;
+  backdrop-filter: none;
+}
+.line :is(#finder, #places, #building, #guide) :is(span, small, p, dd, .summary, .architecture) {
+  color: var(--type);
+}
+.line #finder :is(.finder-filter, select),
+.line #finder .finder-filter div {
+  background: var(--paper);
+  color: var(--type);
+  border-radius: 0;
+  border-color: var(--hair);
+}
+.line #finder :is(.finder-guides button, small, i),
+.line #guide a {
+  color: var(--lav);
+}
+.line #finder .postcards button {
+  background-image: linear-gradient(transparent, #0009), var(--image);
+  background-size: cover;
+  color: #fff;
+}
+.line :is(#explore, #dock, #tools, #shortcuts, #lighting, #finder) button[aria-pressed='true'],
+.line #lighting #styles button[aria-pressed='true'],
+.line #explore button[aria-pressed='true'] i,
+.line #finder button[aria-pressed='true'] {
+  background: var(--fill);
+  color: var(--paper);
+}
+.line #finder-list button:hover,
+.line #lighting button:hover,
+.line #places button:hover {
+  background: var(--hair);
+  color: var(--lav);
+}
+.line.phone {
+  --disk: min(calc(var(--diam) * 0.76), 24vh, 41vw);
+  --bottom: calc(29px + env(safe-area-inset-bottom));
+  --above: calc(var(--bottom) + 112px);
+  --rh: 46px;
+  --top: calc(10px + env(safe-area-inset-top));
+}
+.line.phone header {
+  display: flex;
+  right: calc(var(--right) + 50px);
+  max-width: none;
+}
+.line.phone #home {
+  padding: 0;
+}
+.line.phone .line-brand {
+  font-size: 0;
+  gap: 0;
+}
+.line.phone #searchbox {
+  width: auto;
+  flex: 1;
+}
+.line.phone #tools {
+  display: flex;
+  width: 46px;
+}
+.line.phone #tools #light {
+  height: 100%;
+  width: 100%;
+}
+.line.phone #street-name {
+  top: calc(var(--top) + 53px);
+}
+.line.phone #lighting {
+  top: calc(var(--top) + 49px);
+  right: var(--right);
+}
+.line.phone #dock,
+.line.phone #phone-tools {
+  width: auto;
+  left: var(--left);
+  right: var(--right);
+  max-width: none;
+  height: 50px;
+  padding: 0;
+  gap: 1px;
+  display: flex;
+  overflow: visible;
+  margin: 0;
+  grid-template-columns: none;
+  max-height: none;
+  background: var(--hair);
+  border-radius: 0;
+}
+.line.phone #dock {
+  bottom: var(--bottom);
+}
+.line.phone #phone-tools {
+  bottom: calc(var(--bottom) + 51px);
+  border-top: 1px solid var(--lav);
+}
+.line.phone #shortcuts {
+  flex: 1;
+  display: flex;
+  gap: 1px;
+}
+.line.phone #dock button,
+.line.phone #shortcuts button {
+  height: 100%;
+  padding: 0;
+  gap: 3px;
+}
+.line.phone #dock #browse {
+  color: var(--lav);
+  background: var(--paper);
+}
+.line.phone #phone-tools #map {
+  position: absolute;
+  inset: auto auto 59px 0;
+  width: var(--disk);
+  height: var(--disk);
+  background: none;
+  overflow: visible;
+  pointer-events: none;
+}
+.line.phone #readouts {
+  position: absolute;
+  right: 0;
+  bottom: 59px;
+  gap: 1px;
+}
+.line.phone #deck #reset,
+.line.phone #north {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  min-height: 42px;
+}
+.line.phone #deck {
+  background: none;
+}
+.line.phone #sources {
+  right: var(--right);
+}
+.line.phone #credits {
+  right: var(--right);
+  transform: none;
+}
+.line.phone #places,
+.line.phone #building,
+.line.phone #lighting {
+  z-index: 15;
+}
+.line.phone :is(#rail-panel, #info, #building) {
+  z-index: 8;
+}
+.line.phone:has(:is(#rail-panel, #info, #building):not([hidden])) #flight-pad {
+  display: none;
+}
+.line.phone:has(#lighting:not([hidden])) #phone-tools {
+  visibility: hidden;
+}
+.line.phone #info .info-actions {
+  color: var(--type);
+}
+@media (max-height: 450px) {
+  .line.phone {
+    --disk: 88px;
+  }
+  .line.phone #phone-tools,
+  .line.phone #dock {
+    height: 42px;
+  }
+  .line.phone #phone-tools {
+    bottom: calc(var(--bottom) + 43px);
+  }
+  .line.phone #phone-tools #map,
+  .line.phone #readouts {
+    bottom: 48px;
+  }
+}
+
+.line #map,
+.line #explore,
+.line #browse,
+.line #explore button {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.line #explore {
+  padding: 0;
+  border-top: 1px solid var(--lav);
+}
+.line #browse,
+.line #explore button:not([aria-pressed='true']) {
+  background: var(--paper);
+}
+.line #browse:hover,
+.line #explore button:not([aria-pressed='true']):hover {
+  background: var(--hair);
+}
+.line #finder-list i,
+.line #finder .stand-intro {
+  background: transparent;
+  color: var(--lav);
+}
+.line #finder-list img {
+  border-radius: 0;
+}
+.line:not(.phone) #tools {
+  width: auto;
+  flex-wrap: nowrap;
+}
+.line #tools #labels:before {
+  left: unset;
+}
+.line #lighting {
+  z-index: 20;
+}
+.line #guide dt,
+.line #guide dd,
+.line #guide strong {
+  color: var(--type);
+}
+.line .menu button:hover {
+  color: var(--lav);
+}
+.line #places {
+  z-index: 22;
+}
+.line #street-name {
+  z-index: 0;
+}
+.line #building:not([hidden]) {
+  z-index: 10;
+}
+.line #building .architecture {
+  color: var(--type);
+}
+@media (min-width: 925px) {
+  .line:not(.phone) #tools :is(#labels, #help) {
+    width: auto;
+    padding: 0 13px;
+    position: relative;
+  }
+  .line:not(.phone) #tools .phone-only {
+    display: inline;
+    font-size: 13px;
+  }
+  .line #tools #labels:before {
+    left: 11px;
+  }
+}
+@media (max-width: 365px) {
+  .line.phone {
+    --disk: min(34vw, 20vh, var(--diam));
+  }
+}
+.line #walk i {
+  color: inherit;
+}
+.line:not(.walking) #walk i {
+  transform: rotate(180deg);
+}
+.line #walk kbd {
+  display: block;
+  font:
+    11px Plex,
+    monospace;
+  padding: 2px 5px;
+  border: 1px solid currentColor;
+}
+.line.phone #walk kbd {
+  display: none;
+}
+.line.phone #shortcuts button {
+  font-size: 12px;
+}
+.line #walk {
+  min-width: 148px;
+}
+.line.phone #walk {
+  min-width: 0;
+}
+.line:not(.walking) #walk {
+  color: var(--lav);
+}
+
+.line #lighting #grades {
+  background: var(--hair);
+  padding: 0;
+  gap: 1px;
+  border-radius: 0;
+}
+.line #lighting #grades button[aria-pressed='true'],
+.line #speeds button[aria-pressed='true'] {
+  color: var(--paper);
+  background: var(--lav);
+}
+.line #tools #picture {
+  height: var(--rh);
+  border-radius: 0;
+  color: var(--lav);
+}
+.line
+  :is(#grade-title, #grade-note, #destinations, #info, #building, #guide, #finder)
+  :is(small, p, .summary, .architecture, .record, #area, #source),
+.line #grade-title,
+.line #grade-note,
+.line .architecture::first-line {
+  color: var(--type);
+}
+.line #guide dt,
+.line .record a {
+  color: var(--lav);
+}
+.line #altitude:before {
+  background: var(--hair);
+}
+.line #labels[aria-pressed='false']:before {
+  box-shadow: 0 1px var(--paper);
+}
+.line #street-name {
+  max-width: min(60vw, 640px);
+}
+.line.phone #street-name {
+  max-width: var(--panel-width);
+}
+.line.phone #tools #picture {
+  max-width: 46vw;
+  height: 42px;
+  left: auto;
+  right: var(--right);
+  transform: none;
+  bottom: calc(var(--above) + 50px);
+}
+.line.phone:not(.walking) #dock #walk {
+  color: var(--lav);
+}
+.line.phone #flight-pad {
+  position: absolute;
+  right: 0;
+  bottom: 108px;
+  grid-template-columns: 82px 44px;
+  gap: 1px;
+}
+.line.phone #flight-pad #altitude {
+  gap: 1px;
+}
+.line.phone #height {
+  display: none;
+}
+.line.phone #readouts {
+  background: var(--paper);
+}
+.line.phone #speed {
+  min-width: 62px;
+  padding: 0 4px;
+}
+.line.phone #speed i {
+  display: none;
+}
+.line.phone #deck #reset {
+  width: 44px;
+}
+.line.phone:not(.walking) #tools #picture {
+  top: calc(var(--top) + 51px);
+  bottom: auto;
+}
+.line.phone:has(#searchbox:focus-within) :is(#tools, #dock, #phone-tools),
+.line.phone.touring :is(#phone-tools, #dock) {
+  display: none;
+}
+@media (max-height: 450px) {
+  .line.phone #flight-pad {
+    bottom: 94px;
+  }
+  .line.phone #tools #picture {
+    top: calc(var(--top) + 51px);
+    bottom: auto;
+  }
+}
