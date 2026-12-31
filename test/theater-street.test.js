@@ -4,9 +4,13 @@ import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
 import { buildLayers, decode } from '../src/tiles.js'
 import { streetNames } from '../src/wayfinding.js'
-import { unlisted } from '../src/geo.js'
+import { TILE, unlisted } from '../src/geo.js'
 import { layout } from '../src/road-layout.js'
-import { indexSurface } from '../src/surfaces.js'
+import { partition } from '../src/districts.js'
+import { studiesFor } from '../src/study.js'
+import { footprintIndex, tileMatcher } from '../src/records.js'
+import { sightline } from '../src/walk.js'
+import { citySurface, indexSurface } from '../src/surfaces.js'
 
 const layers = decode(gunzipSync(readFileSync('public/harbor/14-4824-6157.gz')))
 const { names, segments } = streetNames(layers, 4824, 6157)
@@ -66,6 +70,8 @@ test('only the local pedestrian segment gets infill, never a road or a pickable 
   assert.ok(near.index.length > 6 && near.index.length < 100)
   assert.ok(near.position.every(Number.isFinite))
   const at = sample(near)
+  for (const [d, r] of [[10.32, -5.1], [10.6, -5.03], [11.92, -4.41]])
+    assert.ok(Math.abs(at(...point(d, r)) + 0.7) < 0.001, `diagonal threshold at ${d}`)
   // Reach the west wall in the fitted model but not the tower projection.
   assert.ok(Math.abs(at(...point(44, -4.8)) + 0.7) < 0.001)
   assert.equal(at(...point(55.7, 3.25)), -Infinity)
@@ -87,9 +93,74 @@ test('the alley view starts on the 44th Street sidewalk and generated lamps miss
     [1350.32, -5001.86],
     [1456.34, -5034.69],
     [1503.18, -5026.5],
+    [1596.33, -5247.5],
   ]) {
     const lamps = layout(roads, { x, z, y: 1 }).items.filter((p) => p.type === 'lamp')
     assert.ok(lamps.some((p) => Math.hypot(p.x - x, p.z - z) < 40))
     assert.ok(lamps.every((p) => Math.hypot(p.x - x, p.z - z) > 0.2))
   }
+})
+
+test('a walk stays below the theater canopies, not through walls, posts or traffic', () => {
+  const read = (path) => JSON.parse(gunzipSync(readFileSync(`public/records/${path}.gz`)))
+  const { cells } = footprintIndex([...read('nyc'), ...read('districts')])
+  const batches = buildLayers(layers, 4824, 6157, tileMatcher(cells, 4824, 6157), null, new Map(read('uses')), {
+    study: studiesFor('4824,6157'),
+  })
+  const roads = [batches[0].roads]
+  function object({ position, index, overhangs }) {
+    return { geometry: {
+      attributes: { position: { array: position, version: 0 } },
+      index: { array: index }, userData: { overhangs },
+    } }
+  }
+  const tile = batches.map((b) => {
+    partition(b, 0, -3 * TILE)
+    for (const [a, end] of b.overhangs ?? []) {
+      for (let j = a; j < end; j++) assert.ok(b.position[3 * j + 1] >= 1.7)
+    }
+    return object(b)
+  })
+  const street = { cars: [] }
+  const surface = citySurface({
+    tileAt: () => tile, street, ground: () => -2,
+    landmarks: object({ position: [], index: [] }),
+  })
+  function at(x, z) {
+    street.paving = { ...object(layout(roads, { x, z, y: 1 }).paving), parent: { visible: true } }
+  }
+  for (const [x, z] of [
+    [1328.82, -4636.81], // 1024651
+    [1521.29, -5180.45], // 1024762
+    [1539.86, -5185.91], // 1024772
+    [1587.54, -5252.08], // 1024792
+    [1542.77, -5258.83], // 1024783
+    [1766.91, -5044.5], // 1022679
+    [1260.44, -5051.46], // 1024993
+    [1439.39, -5151.7], // 1024753
+    [1489.76, -5123.68], // 1024755
+    [1426.84, -4959.81], // 1080841
+    [1393.04, -4903.33], // 1080842
+    [1421.61, -4911.545], // alley
+    [1204.757, -5100.138], // 1025009
+  ]) {
+    at(x, z)
+    assert.ok(surface(x, z) > 1.7, `roof at ${x}`)
+    for (const previous of [-Infinity, -0.68]) {
+      assert.ok(Math.abs(surface(x, z, previous) + 0.68) < 0.03, `sidewalk at ${x}`)
+    }
+  }
+  at(1329, -4635)
+  for (const [x, z] of [[1332.774, -4632.377], [1329.358, -4634.216], [1325.766, -4636.151], [1322.411, -4637.957]]) {
+    assert.ok(Math.abs(surface(x, z, -0.68) + 0.725) < 0.001)
+  }
+  assert.ok(surface(1582.97, -5256.19, -0.68) > 2) // Ambassador doors
+  assert.ok(surface(1204.69, -5102.04, -0.68) > 1) // shade post
+  const p = { x: 1766.91, z: -5044.5, y: 1 }
+  at(p.x, p.z)
+  const along = { x: 2.63, z: 1.44, y: -1.68 }
+  assert.ok(sightline(p, along, surface))
+  assert.equal(sightline(p, { x: -2.4, z: 4.39, y: -1.68 }, surface), null)
+  street.cars = [{ x: p.x + 2.5, z: p.z + 1.4, dx: 1, dz: 0, top: 0.8 }]
+  assert.equal(sightline(p, along, surface), null)
 })

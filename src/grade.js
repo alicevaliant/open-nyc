@@ -22,7 +22,7 @@ export function approaches(lots) {
   })
   const pending = []
   const fit = {}
-  function add(layer, x, z, X, Z, len, w) {
+  function add(layer, x, z, X, Z, len, w, entrance = false) {
     const half = fit.slope * len * 0.5
     const back = sidewalkWidth(w / 2)
     if (fit.depth + Math.abs(half) < back - 0.15) return
@@ -30,12 +30,12 @@ export function approaches(lots) {
     const depth = (d) => Math.max(0, Math.min(13, d - back + 0.65))
     const a = depth(fit.depth - half),
       b = depth(fit.depth + half)
-    pending.push({ nearby: fit.nearby, layer, offset: layer.detail.length + 2, x, z, X, Z, a, b, len })
+    pending.push({ entrance, nearby: fit.nearby, layer, offset: layer.detail.length + 2, x, z, X, Z, a, b, len })
   }
   function finish(m) {
-    for (const { nearby, layer, offset, x, z, X, Z, a, b, len } of pending) {
+    for (const { entrance, nearby, layer, offset, x, z, X, Z, a, b, len } of pending) {
       // Only now do we know whether a second polygon made this a party wall.
-      if (layer.detail[offset] % 1 < 3 / 16) continue
+      if (!entrance && layer.detail[offset] % 1 < 3 / 16) continue
       const dx = (Z - z) / len,
         dz = (x - X) / len
       const path = [

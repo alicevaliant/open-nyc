@@ -131,7 +131,13 @@ export function tilePolygons(x0, z0, plants, { aprons, uses, study }) {
           if (base < 0 && (kind === 1 || kind === 2)) {
             const width =
               ring === rings[0] && len >= 4 ? roadWidth((x + X) / 2, (z + Z) / 2, dx / len, dz / len) : 0
-            if (width) aprons.add(m, x, z, X, Z, len, width)
+            if (width) {
+              // The photographed doors at 208 W 41st open onto the sidewalk
+              // even though the generic use class assigns a blank base.
+              const entrance = bin === 1024651 && feature.id === 2646519750 &&
+                a.x === 2892 && a.y === 2025 && b.x === 2957 && b.y === 2060
+              aprons.add(m, x, z, X, Z, len, width, entrance)
+            }
             const plan = wallPlan(
               len,
               y,

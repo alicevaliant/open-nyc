@@ -251,13 +251,14 @@ export function layout(tiles, p, municipal) {
       const [px, pz] = point(s, t)
       const dist = Math.hypot(px - p.x, pz - p.z)
       if (dist > propRange) return
-      // Four generated poles would pierce the Schoenfeld, Golden,
-      // Rodgers and Lunt-Fontanne canopies. Leave mapped fixtures alone.
-      if (type === 'lamp' && pz < -4970 && pz > -5035 && (
+      // Generated poles would pierce the Schoenfeld, Golden,
+      // Rodgers, Lunt-Fontanne and Ambassador canopies. Leave mapped fixtures alone.
+      if (type === 'lamp' && pz < -4970 && pz > -5248 && (
         (Math.abs(px - 1406.31) < 0.2 && Math.abs(pz + 4970.86) < 0.2) ||
         (Math.abs(px - 1350.32) < 0.2 && Math.abs(pz + 5001.86) < 0.2) ||
         (Math.abs(px - 1456.34) < 0.2 && Math.abs(pz + 5034.69) < 0.2) ||
-        (Math.abs(px - 1503.18) < 0.2 && Math.abs(pz + 5026.5) < 0.2)
+        (Math.abs(px - 1503.18) < 0.2 && Math.abs(pz + 5026.5) < 0.2) ||
+        (Math.abs(px - 1596.33) < 0.2 && Math.abs(pz + 5247.5) < 0.2)
       )) return
       props.push({ type, x: px, z: pz, y, rotation, dist })
     }

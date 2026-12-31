@@ -252,9 +252,9 @@ export function draw(batch, spec) {
   fields(street, 2.1, 24.75, 7.34, [7.91, 14.55, 21.07])
   panel(street, 2.05, 0.67, 24.8, 7.33, 0.055, umber)
   for (const x of [8.83, 13.4, 17.97]) arch(street, x)
-  awning(street, 4.45, 19.94, 4.06, 4.24, 0.53, 0x374767)
+  batch.overhang(() => awning(street, 4.45, 19.94, 4.06, 4.24, 0.53, 0x374767))
   fields(alley, 3.7, 29.25, 4.72, [7.74, 16.55, 25])
   for (const x of [6.1, 10.25, 14.4, 18.55, 22.7, 26.85]) entrance(alley, x, 3.1)
-  awning(alley, 3.72, 29.22, 4.57, 2.68, 0.87, 0x242337)
+  batch.overhang(() => awning(alley, 3.72, 29.22, 4.57, 2.68, 0.87, 0x242337))
   portal(corner)
 }

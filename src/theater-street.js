@@ -8,9 +8,10 @@ import { footing } from './grade.js'
 // edge of 2586461472 at the projecting wedge of 2586461540.
 const walk = [
   [3111.59, -10818.47],
-  [3113, -10821],
-  [3118, -10820],
-  [3120, -10822],
+  // Tuck the paving below the diagonal of the fitted Shubert doorway.
+  [3109.6, -10823],
+  [3116, -10823],
+  [3122.2, -10826],
   [3153, -10882],
   // Booth's fitted wall steps back from its map line. Underlap the
   // return by 30 cm so both the extrusion and the study meet the walk.

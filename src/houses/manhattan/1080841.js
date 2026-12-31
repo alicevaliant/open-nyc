@@ -305,6 +305,6 @@ export function draw(batch, {ring, fit}) {
   shell(f, ring, fit)
   for (const x of fit.arches) portal(f, x)
   facade(f)
-  marquee(f, fit.canopy)
+  batch.overhang(() => marquee(f, fit.canopy))
   entrance(batch, ring)
 }
