@@ -27,7 +27,7 @@ for (let i = 0; i < position.length; i += 3) {
     (dz * x - dx * z) / span))
 }
 
-const hit = meshProbe(points, index, detail, (p, kind) => ({ d: p.z, y: p.y, kind }))
+const hit = meshProbe(points, index, detail, (p, kind) => ({ x: p.x, d: p.z, y: p.y, kind }))
 const front = (x, h) => hit([x, h, -5], [0, 0, 1])
 const top = (x, d) => hit([x, 80, d], [0, -1, 0])
 const close = (a, b) => assert.ok(Math.abs(a - b) < 0.002, `${a} != ${b}`)
@@ -51,6 +51,29 @@ test('West 44th: two round windows flank five high lights above a three-arch gal
   close(front(11, 3.49).d, 0)
   close(front(31, 3.49).d, -4.132)
   close(front(19, 2.69).d, -0.074)
+})
+
+test('West 44th: the gallery has lined arch ribs, open side grilles and a stepped shelf', () => {
+  // Trace within the projecting arch trim, rather than hitting its front face.
+  for (const x of [15.067, 19, 22.933]) {
+    close(hit([x+0.01,12.61,-2.38], [0,1,0]).y, 12.646)
+    close(hit([x+0.01,12.78,-2.38], [0,-1,0]).y, 12.747)
+  }
+  const side = d => hit([12,7.5,-d], [1,0,0])
+  close(side(0.1).x, 12.957)
+  assert.equal(side(0.22), undefined)
+  close(side(0.31).x, 13.074)
+  for (const [y,d] of [[5.23,2.11], [5.6,2.35], [6.18,2.44], [6.3,2.365]])
+    close(front(18.9,y).d, -d)
+  for (const x of [7.1, 29.86]) close(hit([x+0.01,21.6,-0.11], [0,1,0]).y, 21.771)
+})
+
+test('West 44th: projected details stay between the party lines and leave the walk clear', () => {
+  const width = span * TILE / 4096
+  for (const p of points) {
+    if (p.z < -0.001) assert.ok(p.x >= -0.001 && p.x <= width+0.001)
+    assert.ok(p.z >= (p.y < 3.425 ? -0.238 : -4.133))
+  }
 })
 
 test('West 44th: lowered roof well and stepped apron survive behind the high front edge', () => {

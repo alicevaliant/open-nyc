@@ -1,4 +1,5 @@
 import { rowFrame } from '../../row-frame.js'
+import { sweptRail, turned } from '../../kit/profiles.js'
 import { panel } from '../../kit/panel.js'
 import { wallPlan } from '../../facades.js'
 import { TILE } from '../../geo.js'
@@ -26,11 +27,12 @@ function facade(m, f, [a, b], holes, top, base, brick, stone) {
   }
 }
 
-function reveal(f, [l,b,r,t], z, color) {
+function reveal(f, [l,b,r,t], z, color, jamb=0, head=jamb) {
   const loop = [[l,b],[r,b],[r,t],[l,t]]
   loop.forEach((p,i) => {
     const q = loop[(i+1)%4]
-    f.face([[...p,0],[...q,0],[...q,z],[...p,z]], color, 0, [1.05,0.73,0.46,0.85][i])
+    const start=[0,jamb,head,jamb][i]
+    f.face([[...p,start],[...q,start],[...q,z],[...p,z]], color, 0, [1.05,0.73,0.46,0.85][i])
   })
 }
 
@@ -39,7 +41,7 @@ const dark=0x322e2b, iron=0x272628, glass=0x435666, sand=0xa08d74
 
 function opening(f,hole) {
   const [l,b,r,t,upper]=hole, x=(l+r)/2, y=(b+t)/2, {box,face}=f
-  reveal(f,hole,-0.202,brown)
+  reveal(f,hole,-0.202,brown,-0.19)
   panel(f,l,b,r,t,-0.202,glass,9.375)
   for(const u of [l-0.103,r]) box(u,b-0.087,-0.19,u+0.103,t+0.1,0.072,chalk)
   for(const h of [b-0.105,t]) box(l-0.116,h,-0.19,r+0.116,h+0.102,0.097,stone)
@@ -56,21 +58,35 @@ function opening(f,hole) {
       }
     }
   }
-  const head=t+0.108
-  face([[l-0.108,head,0.1],[r+0.108,head,0.1],[r+0.321,head+0.252,0.11],
-    [l-0.321,head+0.252,0.11]],upper?brown:chalk)
-  face([[x-0.108,head,0.137],[x+0.108,head,0.137],[x+0.147,head+0.358,0.155],
-    [x-0.147,head+0.358,0.155]],stone)
+  // The lower tier has a pale splayed lintel. Return it to the wall rather
+  // than hanging a flat trapezoid above the sash.
+  function wedge(a,b,h,head,front,color) {
+    const rim=z=>[[x-a,head,z],[x+a,head,z],[x+b,head+h,z],[x-b,head+h,z]]
+    const p=rim(front),q=rim(0)
+    face(p,color)
+    for(let i=0;i<4;i++) {
+      const j=(i+1)%4
+      face([p[i],p[j],q[j],q[i]],color,0,[0.56,0.83,1.06,0.74][i])
+    }
+  }
+  wedge((r-l)/2+0.108,(r-l)/2+0.321,0.252,t+0.108,0.142,upper?brown:chalk)
+  wedge(0.108,0.147,0.358,t+0.098,0.195,stone)
 }
 
 function bow({face,box},x) {
   const p=(i,h,z=0)=>[x+0.75*Math.sin(i*Math.PI/16),h,0.07+z+0.51*Math.cos(i*Math.PI/16)]
   for(let i=-8;i<8;i++) {
-    face([[x,6.6,0.026],p(i,6.6),p(i+1,6.6)],iron)
+    for(const h of [6.46,6.6]) face([[x,h,0],p(i,h),p(i+1,h)],iron)
     for(const [h,t] of [[6.46,6.6],[6.69,6.72],[7.134,7.18]])
       face([p(i,h),p(i+1,h),p(i+1,t),p(i,t)],iron)
+  }
+  for(let i=-8;i<=8;i++) {
     const [a,,d]=p(i,0)
     box(a-0.017,6.6,d-0.019,a+0.017,7.146,d+0.019,iron)
+    if(Math.abs(i)===8) {
+      for(const h of [6.46,6.6]) face([[x,h,0],[a,h,0],p(i,h)],iron)
+      face([[a,6.46,0],p(i,6.46),p(i,6.6),[a,6.6,0]],iron)
+    }
   }
 }
 
@@ -119,42 +135,67 @@ function entrances(f,holes) {
   const {box,face}=f
   for(const hole of holes) {
     const [l,b,r,t,count]=hole
-    reveal(f,hole,-0.28,brown)
+    if(count) reveal(f,hole,-0.28,brown,-0.25,-0.26)
+    else reveal(f,hole,-0.28,brown)
     panel(f,l,b,r,t,-0.28,dark)
     if(!count) {
       for(let i=0;i<3;i++) box(l+i*0.14,b,-0.26,l+0.024+i*0.14,t,-0.06,iron)
       box(l-0.07,b-0.09,0,r+0.07,b,0.115,stone)
       continue
     }
-    const color=l<5?0xbaa27e:0x684738
+    const color=l<5?0xbaa27e:0xb34e2e
+    for(const x of [l-0.086,r]) box(x,b,-0.25,x+0.086,t,0.045,0x553831)
+    box(l-0.115,t,-0.26,r+0.115,t+0.112,0.085,dark)
     for(let i=0;i<count;i++) {
       const a=l+i*(r-l)/count,c=a+(r-l)/count
       panel(f,a+0.019,b,c-0.019,t-0.04,-0.246,color)
-      panel(f,a+0.105,0.49,c-0.105,t-0.26,-0.223,0x332e2b)
-      for(const h of [1.15,1.87]) box(a+0.065,h,-0.214,c-0.065,h+0.052,-0.152,color)
+      const sill=l<5?0.49:1.15
+      panel(f,a+0.105,sill,c-0.105,t-0.26,-0.223,0x352e2c,9.375)
+      for(const x of [a+0.045,c-0.105]) box(x,sill,-0.24,x+0.06,t-0.26,-0.167,color)
+      for(const h of [sill-0.065,1.87,t-0.26]) box(a+0.045,h,-0.242,c-0.045,h+0.065,-0.152,color)
     }
   }
-  // Curved hood between the two pairs of portico columns.
+  // Curved hood between the two pairs of portico columns. The narrow
+  // fabric edge turns back along both sides; the underside stays in shade.
   const point=(i,z)=>[3.115-1.53*Math.cos(i*Math.PI/20),2.62+0.88*Math.sin(i*Math.PI/20),z]
   for(let i=0;i<20;i++) {
-    face([point(i,0),point(i+1,0),point(i+1,4.4),point(i,4.4)],0xc16331,0,0.76+0.23*Math.sin(i*Math.PI/20))
-    face([[3.115,2.43,4.4],point(i,4.4),point(i+1,4.4)],0xc46635)
+    face([point(i,0),point(i+1,0),point(i+1,4.4),point(i,4.4)],0xe47431,0,0.76+0.23*Math.sin(i*Math.PI/20))
+    face([[3.115,2.43,4.4],point(i,4.4),point(i+1,4.4)],0xdc6026)
   }
-  box(1.585,2.43,0,4.645,2.62,4.39,0x9c4828)
-  // Suspended canopy, unlettered fascia, narrow perimeter bands and return struts.
-  box(8.53,3.54,0,16.74,3.69,4.36,iron)
-  box(8.61,3.69,0,16.66,4.25,4.29,0x884e3f)
+  box(1.585,2.43,4.33,4.645,2.62,4.389,0xbf4c21)
+  for(const a of [1.585,4.58]) box(a,2.43,0,a+0.065,2.62,4.33,0xbf4c21)
+  face([[1.65,2.58,0],[4.58,2.58,0],[4.58,2.58,4.33],[1.65,2.58,4.33]],0x873b23)
+}
+
+// Bright points in the daytime photograph. Only the lens is luminous;
+// the dark surround and positions behind the front row are estimates.
+function downlight(f,x,z) {
+  turned(f,x,z,{segments:10,color:0x88796a,profile:[[3.55,0.16],[3.49,0.14],[3.48,0.107]]})
+  const rim=i=>[x+0.107*Math.cos(i*Math.PI/5),3.48,z+0.107*Math.sin(i*Math.PI/5)]
+  for(let i=0;i<10;i++) f.face([rim(i),rim(i+1),[x,3.443,z]],0xffe8bc,9)
+}
+
+function canopy(f) {
+  const {box}=f
+  // Recess the unlettered fascia inside two dark lips. Narrow flanges
+  // below the slab leave the central soffit a step higher than its rim.
+  box(8.53,3.54,0,16.74,3.63,4.36,iron)
+  box(8.56,3.63,0,16.71,3.69,4.32,0x675048)
+  box(8.61,3.69,0,16.66,4.25,4.29,0xc16146)
   box(8.54,4.25,0,16.73,4.34,4.36,iron)
+  box(8.56,3.45,4.17,16.71,3.54,4.33,dark)
+  for(const x of [8.56,16.55]) box(x,3.45,0,x+0.16,3.54,4.17,dark)
   for(const x of [8.89,11.39,14.06,16.29]) {
+    box(x-0.092,6.14,0,x+0.092,6.31,0.09,iron)
     for(const z of [0.32,3.47]) {
-      face([[x-0.032,6.23,0],[x+0.032,6.23,0],[x+0.032,4.33,z],[x-0.032,4.33,z]],iron)
-      face([[x,6.23,0],[x,6.17,0],[x,4.27,z],[x,4.33,z]],iron)
+      sweptRail(f,x,{
+        path:[[0,6.23],[z,4.30]],
+        section:[[-0.032,-0.038,iron],[0.032,-0.038,0x897c72],[0.032,0.038,0xc0ada0],[-0.032,0.038,0x675f59]],
+      })
     }
   }
-  for(let i=0;i<6;i++) for(const z of [1,2.8]) {
-    const x=9.22+i*1.36
-    box(x-0.114,3.505,z,x+0.114,3.54,z+0.225,0xffe5ba)
-  }
+  for(const z of [0.95,3.51]) for(let i=0;i<4;i++) downlight(f,9.13+2.2*i,z)
+  for(let i=0;i<3;i++) downlight(f,10.23+2.2*i,2.09)
 }
 
 function shell(f,ring,front,fit) {
@@ -209,6 +250,7 @@ export function draw(m,{ring,front,fit}) {
   for(const x of front.centers.slice(2)) bow(f,x)
   porch(f)
   entrances(f,entries)
+  canopy(f)
   const {box,length:w}=f
   for(const [b,t,z,c] of [[4.19,4.31,0.069,brown],[4.31,4.62,0.102,stone],
     [6.29,6.48,0.16,iron],[12.69,12.77,0.126,stone],[12.87,13.09,0.185,sand],

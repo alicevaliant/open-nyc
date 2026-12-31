@@ -25,9 +25,13 @@ for(let i=0;i<position.length;i+=3) {
 test('1024708: finite nondegenerate packed geometry inside the per-building budget',()=>{
   assert.ok(position.every(Number.isFinite) && detail.every(Number.isFinite))
   assert.ok(index.length<=36000,`${index.length/3} triangles`)
+  const triangles=new Set()
   for(let i=0;i<index.length;i+=3) {
     const tri=new Triangle(...[0,1,2].map(j=>vertices[index[i+j]]))
     assert.ok(tri.getArea()>1e-8,`triangle ${i/3}`)
+    const key=[tri.a,tri.b,tri.c].map(p=>p.toArray().join(',')).sort().join(';')
+    assert.ok(!triangles.has(key),`duplicate triangle ${i/3}`)
+    triangles.add(key)
   }
 })
 
@@ -50,6 +54,31 @@ test('240 West 44th Street: two tiers of six recessed lights, a column pair and 
   close(roof(13,-3.6).h,4.34)
   close(roof(3.63,-1.26).h,7.07)
   assert.equal(roof(13,-5.15),undefined)
+})
+
+const underside=(x,z)=>hit([x,1.6,-z],[0,1,0])
+
+test('240 West 44th Street: soffit lights stagger between the dark edge returns',()=>{
+  for(const z of [0.95,3.51]) {
+    for(const x of [9.65,11.85,14.05,16.25]) assert.equal(underside(x,z).kind,9)
+    close(underside(10.75,z).h,3.54)
+  }
+  for(const x of [10.75,12.95,15.15]) assert.equal(underside(x,2.09).kind,9)
+  close(underside(9.65,2.09).h,3.54)
+  close(underside(9.15,2.09).h,3.45)
+  close(underside(14,4.25).h,3.45)
+  close(underside(3.6,3).h,2.58)
+  close(underside(3.6,4.36).h,2.43)
+})
+
+test('240 West 44th Street: framed door recess and relief at the first bowed balcony',()=>{
+  assert.equal(front(9.8,1.65).kind,9.375)
+  close(front(9.8,1.65).d,0.223)
+  close(front(9.8,0.68).d,0.246)
+  close(front(9.32,1.65).d,-0.045)
+  close(underside(7.69,0.4).h,6.46)
+  close(front(7.69,9.14).d,-0.195)
+  close(front(8.14,9.14).d,-0.142)
 })
 
 test('240 West 44th Street: roof breaks from brick front to taller side strip and raised rear mass',()=>{

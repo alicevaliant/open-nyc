@@ -60,3 +60,30 @@ test('Staggered gallery projections and hipped roof below the eastern setback', 
   assert.ok(position.every(Number.isFinite) && detail.every(Number.isFinite))
   assert.ok(index.length / 3 < 12000)
 })
+
+test('Eastern masonry pockets have recessed glass and two orders of projecting stone', () => {
+  for (let i = 0; i < 5; i++) {
+    const x = 31.4 + i * 2.55
+    for (const y of [9, 12, 14.84]) {
+      near(front(x, y).z, -0.22)
+      near(front(x + 0.49, y).z, -0.16)
+      near(front(x + 0.58, y).z, 0)
+      // Looking across the opening from the east catches the west reveal.
+      near(probe([x + 0.57, y, 1], [-1, 0, -1]).z, -0.11)
+    }
+    near(front(x, 18.94).z, -0.15)
+    for (const z of [0.05, 0.1]) near(probe([x, 19.9, z], [0, 1, 0]).y, 20.12)
+    for (const side of [-1, 1]) {
+      near(front(x + side * 0.63, 19.48).z, 0.16)
+      near(front(x + side * 0.96, 19.48).z, 0.24)
+    }
+  }
+})
+
+test('Front trim, including the last cornice tooth, stays between the party lines', () => {
+  const width = span * TILE / 4096
+  for (const p of points) {
+    if (p.z < -0.001) continue // The rear lot corners are offset from the frontage.
+    assert.ok(p.x >= -0.001 && p.x <= width + 0.001, `trim x=${p.x}, height ${p.y}`)
+  }
+})

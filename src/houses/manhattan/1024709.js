@@ -1,5 +1,6 @@
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
+import { roundel } from '../../kit/roundels.js'
 import { panel } from '../../kit/panel.js'
 
 const stucco = 0xceb9a7, trim = 0xe3d0b7, base = 0xae9480, shadow = 0x806958
@@ -44,7 +45,12 @@ function massing(f, { ring, fit }) {
 
 function attic(f,lights) {
   const { face, box, length:w } = f
-  panel(f,0,6,w,24,0,stucco)
+  // The gallery is open metalwork. Shade the wall within its footprint,
+  // not the openings themselves; the rear elevation is not resolved.
+  panel(f,0,6,13.1,24,0,stucco)
+  panel(f,24.9,6,w,24,0,stucco)
+  panel(f,13.1,13.97,24.9,24,0,stucco)
+  panel(f,13.1,6,24.9,13.97,0,stucco,0,0.53)
   for (const s of [-1,1]) {
     const x = s<0 ? 0 : w
     for (let i=0;i<16;i++) {
@@ -65,13 +71,15 @@ function attic(f,lights) {
     }
   }
   for (const x of [7.1,29.86]) {
-    const p = (i,r,z) => [x+r*Math.cos(i*Math.PI/16),20.94+r*Math.sin(i*Math.PI/16),z]
-    for (let i=0;i<32;i++) {
-      face([p(i,0,0.046),p(i,0.832,0.046),p(i+1,0.832,0.046)],0x354750,9.375)
-      for (const [r,R,z,c] of [[0.83,0.913,0.141,shadow],[0.913,1.073,0.199,base],[1.073,1.127,0.241,trim]])
-        face([p(i,r,z),p(i,R,z),p(i+1,R,z),p(i+1,r,z)],c)
-      face([p(i,1.127,0),p(i+1,1.127,0),p(i+1,1.127,0.241),p(i,1.127,0.241)],base)
-    }
+    roundel(f,{x,y:20.94,segments:32},({disc,radial}) => {
+      disc(0.832,0.046,0x354750,9.375)
+      radial(0.832,0.046,0.832,0.141,shadow)
+      radial(0.832,0.141,0.913,0.141,shadow)
+      radial(0.913,0.141,0.913,0.199,base)
+      radial(0.913,0.199,1.073,0.199,base)
+      radial(1.073,0.199,1.127,0.241,trim)
+      radial(1.127,0.241,1.127,0,base)
+    })
     box(x-0.043,20.09,0.045,x+0.043,21.79,0.103,bronze)
     box(x-0.84,20.9,0.046,x+0.84,20.98,0.11,bronze)
   }
@@ -87,19 +95,37 @@ function attic(f,lights) {
   }
 }
 
-function lattice({face},l,r,b,t,z,n) {
+// Extrude the free-standing metal strips, including the edges seen from below.
+function strip({face},outline,depth,color) {
+  const back=outline.map(([x,y,z]) => [x,y,z-depth])
+  face(outline,color)
+  face(back,color,0,0.66)
+  for (let i=0;i<4;i++) {
+    const j=(i+1)%4
+    face([outline[i],outline[j],back[j],back[i]],color,0,0.71)
+  }
+}
+
+function lattice(f,l,r,b,t,front,n) {
   const step = (r-l)/n
   for (let j=0; j<n; j++) for (const s of [-1,1]) {
     const a=l+(j+0.5)*step, x=a-s*step*0.48, X=a+s*step*0.48
-    face([[x-0.028,b,z],[x+0.028,b,z],[X+0.028,t,z],[X-0.028,t,z]], bronze)
+    const z=s<0 ? front-0.036 : front
+    strip(f,[[x-0.028,b,z],[x+0.028,b,z],[X+0.028,t,z],[X-0.028,t,z]],0.036,bronze)
   }
 }
 
 function balcony(f) {
   const {face,box} = f
-  box(13.09,5.114,0,24.91,6.14,2.35,trim)
-  box(13.03,6.06,0,24.97,6.22,2.44,base)
-  box(13.08,13.027,0,24.92,13.84,2.35,grille)
+  // Shelf and coping carry the grille around both corners. Section depths
+  // between the scanned wall and the projection are estimates.
+  box(13.09,5.114,0,24.91,5.28,2.11,shadow)
+  box(13.11,5.28,0,24.89,5.389,2.274,base)
+  box(13.09,5.389,0,24.91,6.052,2.35,trim)
+  box(13.03,6.052,0,24.97,6.22,2.44,base)
+  box(13.06,6.22,0,24.94,6.356,2.365,grille)
+  box(13.08,13.027,0,24.92,13.84,2.205,grille)
+  box(13.04,13.776,0,24.96,13.84,2.406,verdigris)
   box(13.02,13.84,-0.025,24.98,13.97,2.434,bronze,5)
   for (let j=0;j<4;j++) {
     const x=13.1+j*11.8/3
@@ -107,6 +133,8 @@ function balcony(f) {
     for(const dx of [-0.136,0,0.136])
       box(x+dx-0.024,6.37,2.374,x+dx+0.024,12.76,2.441,bronze)
     for (const y of [6.22,12.77]) box(x-0.288,y,1.93,x+0.288,y+0.251,2.527,verdigris)
+    box(x-0.296,10.924,1.975,x+0.296,11.126,2.471,verdigris)
+    box(x-0.318,11.082,2.012,x+0.318,11.168,2.518,bronze)
     for (const [y,r,h] of [[13.97,0.134,0.136],[14.106,0.056,0.399],[14.505,0.088,0.095],[14.6,0.033,0.165]])
       box(x-r,y,2.204-r,x+r,y+h,2.204+r,grille)
   }
@@ -114,40 +142,57 @@ function balcony(f) {
     const x=13.1+(j+0.5)*11.8/3
     const p = (i,r,z) => [x+r*Math.cos(i*Math.PI/24),11.059+r*Math.sin(i*Math.PI/24),z]
     for (let i=0;i<24;i++) {
-      const a=p(i,1.769,2.329),b=p(i+1,1.769,2.329)
-      face([b,a,[a[0],13.025,a[2]],[b[0],13.025,b[2]]],grille)
-      for (const [r,R,z,c] of [[1.538,1.588,2.353,grille],[1.588,1.689,2.408,edge],[1.689,1.776,2.367,bronze]])
-        face([p(i,r,z),p(i,R,z),p(i+1,R,z),p(i+1,r,z)],c)
-      face([p(i,1.538,2.034),p(i+1,1.538,2.034),p(i+1,1.538,2.353),p(i,1.538,2.353)],grille)
+      const a=p(i,1.776,2.329),b=p(i+1,1.776,2.329)
+      face([b,a,[a[0],13.027,a[2]],[b[0],13.027,b[2]]],grille)
+      // Each change of projection returns to the adjacent ring. The narrow
+      // inner and outer lips are visible from the pavement below the arches.
+      const band = (r,z,R,Z,c) => face([p(i,r,z),p(i,R,Z),p(i+1,R,Z),p(i+1,r,z)],c)
+      band(1.538,2.034,1.538,2.353,grille)
+      band(1.538,2.353,1.588,2.353,grille)
+      band(1.588,2.353,1.588,2.408,verdigris)
+      band(1.588,2.408,1.689,2.408,edge)
+      band(1.689,2.408,1.689,2.367,bronze)
+      band(1.689,2.367,1.776,2.367,bronze)
+      band(1.776,2.367,1.776,2.329,grille)
     }
-    for (let i=1;i<12;i++) face([p(i*2-0.32,0.357,2.244),p(i*2-0.1,1.55,2.244),
-      p(i*2+0.1,1.55,2.244),p(i*2+0.32,0.357,2.244)], bronze)
-    for (let i=0;i<12;i++) face([p(i*2,0.29,2.25),p(i*2,0.38,2.25),
-      p(i*2+2,0.38,2.25),p(i*2+2,0.29,2.25)],edge)
+    for (let i=1;i<12;i++) strip(f,[p(i*2-0.32,0.357,2.244),p(i*2-0.1,1.55,2.244),
+      p(i*2+0.1,1.55,2.244),p(i*2+0.32,0.357,2.244)],0.077,bronze)
+    for (let i=0;i<12;i++) {
+      const a=i*2,b=a+2
+      face([p(a,0.29,2.25),p(a,0.38,2.25),p(b,0.38,2.25),p(b,0.29,2.25)],edge)
+      for (const r of [0.29,0.38]) face([p(a,r,2.14),p(b,r,2.14),p(b,r,2.25),p(a,r,2.25)],grille)
+    }
     box(x-1.79,11.001,2.09,x+1.79,11.108,2.358,bronze)
     for (const s of [-1,1]) {
       const a=x+s*1.651
-      box(a-0.11,6.185,2.045,a+0.11,11.07,2.382,bronze)
+      box(a-0.11,6.185,2.045,a+0.11,11.07,2.382,verdigris)
+      box(a-0.051,6.431,2.353,a+0.051,11.059,2.408,edge)
       box(x+s*1.02-0.206,5.473,2.346,x+s*1.02+0.206,5.96,2.402,base)
     }
-    for (const y of [6.365,9.12,9.56,10.082,10.534,13.029,13.728])
+    for (const y of [6.365,9.12,9.56,10.082,10.534,13.018,13.728]) {
       box(x-1.83,y,2.089,x+1.83,y+0.073,2.391,grille)
+      box(x-1.812,y+0.049,2.362,x+1.812,y+0.099,2.43,verdigris)
+    }
     for (let k=-7;k<=7;k++) {
       const a=x+k*0.203
-      box(a-0.022,6.37,2.21,a+0.022,10.99,2.27,grille)
+      box(a-0.022,6.37,2.21,a+0.022,11.013,2.27,grille)
     }
-    lattice(f,x-1.556,x+1.556,9.18,9.548,2.351,9)
+    lattice(f,x-1.556,x+1.556,9.18,9.574,2.351,9)
     lattice(f,x-1.556,x+1.556,9.62,10.083,2.351,9)
-    lattice(f,x-1.762,x+1.762,13.197,13.685,2.368,10)
+    lattice(f,x-1.762,x+1.762,13.089,13.753,2.368,10)
   }
   // Side grilles are visible in the oblique street photograph.
   for (const x of [13.1,24.9]) {
-    for (let k=0;k<10;k++) {
+    box(x-0.143,6.342,0,x+0.143,13.04,0.194,verdigris)
+    box(x-0.117,6.343,1.868,x+0.117,13.041,2.046,verdigris)
+    for (let k=1;k<9;k++) {
       const z=0.059+k*0.219
       box(x-0.026,6.22,z,x+0.026,13.031,z+0.046,grille)
     }
-    for (const y of [6.36,9.135,9.596,10.091,10.58,11.003,12.73])
-      box(x-0.108,y,0,x+0.108,y+0.091,2.061,bronze)
+    for (const y of [6.36,9.135,9.596,10.091,10.58,11.003,12.73]) {
+      box(x-0.108,y,0,x+0.108,y+0.091,2.061,verdigris)
+      box(x-0.128,y+0.064,0,x+0.128,y+0.11,2.081,bronze)
+    }
   }
 }
 
@@ -170,7 +215,7 @@ function baseWall(f) {
   box(11.62,3.426,-0.013,w,4.072,4.065,grille)
   for (const y of [3.432,3.967]) box(11.58,y,-0.024,w,y+0.108,4.132,bronze)
   for (let i=0; i<31; i++) {
-    const x=11.76+i*0.834
+    const x=11.76+i*(w-11.76-0.622-0.18)/30
     panel(f,x,3.622,x+0.622,3.888,4.089,0x81705a)
   }
   for (let i=0; i<38; i++) {
