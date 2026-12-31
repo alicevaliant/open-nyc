@@ -79,9 +79,14 @@ export const pavement = `
             value+=.18*stone*(1.-smoothstep(.15,.6,pixel));
             value+=.09*max(bevel.x,bevel.y)-.52*max(groove.x,groove.y);
             if(curb){
-              // The granite lip catches light above a splash-stained toe.
-              float lip=1.-smoothstep(.012,.05+aa.y,abs(info.y));
-              value+=.12*lip-.43*(1.-smoothstep(-.86,-.68,world.y))+.19*grit;
+              // A smoothstep ramp averages half height. Normalize its area
+              // so a foreshortened highlight cannot wash over the whole cap.
+              float lip=(1.-smoothstep(.02,.08+aa.y,abs(info.y)))*.10/(.10+aa.y);
+              // The vertical face has info.y=0 all the way down. Lose skylight
+              // toward its stained toe, and leave headroom on the paler cap.
+              float dry=smoothstep(-.86,-.68,world.y);
+              lip*=min(1.,2.8*(1.-col.r))*(.45+.55*dry);
+              value+=.12*lip-.43*(1.-dry)+.19*grit;
               ledge=lip*fade;
             }
           }
