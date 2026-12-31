@@ -208,8 +208,13 @@ function duplicates(r, shown) {
   const name = normalize(r.name)
   if (r.type === 'shop') {
     if (modeled.some((s) => nearby(r, s, 5))) return true
-    if (unlisted.some((p) => nearby(r, p, 45) && normalize(p.name.split(' · ')[0]) === name))
-      return true
+    // The listings can call the same door both Pizza and Pizzeria.
+    const alias = name.replace(/\bpizza$/, 'pizzeria')
+    for (const p of unlisted) {
+      if (!nearby(r, p, 45)) continue
+      const door = normalize(p.name.split(' · ')[0])
+      if (door === name || door === alias) return true
+    }
   }
   return shown.some(({ item }) => {
     if (!nearby(item, r, 45)) return false
@@ -243,7 +248,7 @@ export function search({
       const [x, z] = shop.hash.slice('#walk=shop:'.length).split(',').map(Number)
       return { ...shop, x, z, key: normalize(shop.name) }
     })
-  let timer, controller
+  let timer, controller, pendingEnter
   const status = document.createElement('p')
   status.setAttribute('role', 'status')
   status.hidden = true
@@ -251,7 +256,11 @@ export function search({
   list.setAttribute('aria-label', 'Search results')
   list.append(status)
 
+  function canSubmit() {
+    return pendingEnter && document.activeElement === input
+  }
   function cancel() {
+    pendingEnter = false
     clearTimeout(timer)
     timer = undefined
     controller?.abort()
@@ -338,6 +347,7 @@ export function search({
       choose(entries[0].action)
       return
     }
+    pendingEnter = complete
     controller = new AbortController()
     const { signal } = controller
     const native = entries.length > 0
@@ -372,7 +382,7 @@ export function search({
       if (results.length && !entries.length) return note('No matches. Try a name or street.')
     }
     function submit() {
-      if (complete && !list.contains(document.activeElement)) {
+      if (canSubmit()) {
         const [first, second] = entries
         if (!second || (first.rank <= 0.25 && second.rank > first.rank)) choose(first.action)
         else first.button.focus()
@@ -389,24 +399,23 @@ export function search({
     timer = setTimeout(
       async () => {
         try {
-          const results = await geosearch(
-            q,
-            complete,
-            AbortSignal.any([signal, AbortSignal.timeout(8500)]),
-          )
-          if (signal.aborted) return
+          const request = AbortSignal.any([signal, AbortSignal.timeout(8500)])
+          const results = await geosearch(q, complete, request)
+          request.throwIfAborted()
           if (list.contains(document.activeElement)) return note()
           if (!results.length && entries.length) {
             note()
             return submit()
           }
-          if (complete && results.length === 1) {
+          // Even a single city hit is ambiguous if a different local address remains.
+          const resolved = addresses.filter(({ item }) =>
+            results.some((r) => nearby(item, r, 120) && normalize(r.address) === normalize(item.name)),
+          )
+          if (canSubmit() && results.length === 1 && resolved.length === addresses.length) {
             choose(() => select(results[0]))
             return
           }
-          for (const { item, button } of addresses)
-            if (results.some((r) => nearby(item, r, 120) && normalize(r.address) === normalize(item.name)))
-              button.remove()
+          for (const { button } of resolved) button.remove()
           const before = list.firstElementChild
           for (const r of results)
             row(r.address, [r.borough, r.postalcode].filter(Boolean).join(' · '), () => select(r), before)
@@ -431,6 +440,8 @@ export function search({
     if (popup.hidden) show()
   }
   function exit(e) {
+    // Browsing cancels Enter's automatic choice, even if focus returns before the reply.
+    pendingEnter = false
     // Some browsers don't move focus to a button on click; leave null targets to pointer dismissal.
     if (e.relatedTarget && e.relatedTarget !== input && !list.contains(e.relatedTarget)) close()
   }
@@ -461,6 +472,7 @@ export function search({
   list.onkeydown = (e) => {
     if (!e.target.matches('button')) return
     e.stopPropagation()
+    if (e.key === 'Enter' && e.repeat) return e.preventDefault()
     if (e.key === 'Escape') {
       escape(e)
     } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {

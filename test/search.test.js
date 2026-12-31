@@ -498,3 +498,92 @@ test('corners use their local coordinates and the index cannot reintroduce unlis
   assert.equal(s.visits[0], corner)
   assert.equal(fetch.mock.callCount(), 0)
 })
+
+test('leaving the field disarms a delayed Enter without dismissing a pending click', async (t) => {
+  const s = widget(t, true, [], async () => [station])
+  s.type('Halsey L')
+  s.input.key('Enter')
+  s.input.blur()
+  await settle()
+  assert.equal(s.visits.length, 0)
+  assert.equal(s.popup.hidden, false)
+  s.list.firstElementChild.onclick()
+  assert.equal(s.visits[0], station)
+})
+
+test('a held Enter cannot confirm the first of several suggestions', (t) => {
+  const s = widget(t, true)
+  s.type('Queens')
+  s.input.key('Enter')
+  const first = s.active()
+  assert.ok(first === s.list.firstElementChild)
+  const event = first.key('Enter')
+  assert.ok(!event.defaultPrevented)
+  event.repeat = true
+  s.list.onkeydown(event)
+  assert.ok(event.defaultPrevented)
+})
+
+async function submitBuilding(t, localOffset = 0) {
+  t.mock.timers.enable({ apis: ['setTimeout'] })
+  const { project } = await import('../src/geo.js')
+  const coordinates = [-73.98566, 40.74844]
+  const { x, z } = project(...coordinates)
+  const address = { ...station, type: 'address', name: '350 5th Avenue', x: x + localOffset, z }
+  const s = widget(t, false, [], async () => [address])
+  fetch.mock.mockImplementation(async () => ({
+    ok: true,
+    json: () => ({
+      features: [{ geometry: { coordinates }, properties: { name: '350 5 AVENUE', borough: 'Manhattan' } }],
+    }),
+  }))
+  s.type('350 5th Ave')
+  s.input.key('Enter')
+  await settle()
+  return s
+}
+
+test('browsing and returning to the field cancels a delayed Enter, not the building lookup', async (t) => {
+  const s = await submitBuilding(t)
+  t.mock.timers.tick(1)
+  s.input.key('ArrowDown')
+  assert.ok(s.active() === s.list.firstElementChild)
+  s.active().key('ArrowUp')
+  await settle()
+  assert.ok(s.active() === s.input)
+  assert.equal(s.addresses.length, 0)
+  assert.equal(s.titles().length, 1)
+  s.list.firstElementChild.onclick()
+  assert.deepEqual(s.addresses, ['350 5th Avenue'])
+  assert.equal(fetch.mock.callCount(), 1)
+})
+
+test('Enter chooses the city record when it resolves the local address', async (t) => {
+  const s = await submitBuilding(t)
+  t.mock.timers.tick(1)
+  await settle()
+  assert.deepEqual(s.addresses, ['350 5th Avenue'])
+  assert.equal(s.visits.length, 0)
+})
+
+test('Enter leaves a conflicting local address and city building for the visitor to choose', async (t) => {
+  const s = await submitBuilding(t, 2000)
+  t.mock.timers.tick(1)
+  await settle()
+  assert.equal(s.addresses.length + s.visits.length, 0)
+  assert.deepEqual(s.titles(), ['350 5th Avenue', '350 5th Avenue'])
+  s.list.firstElementChild.onclick()
+  assert.deepEqual(s.addresses, ['350 5th Avenue'])
+})
+
+test('a city reply past the deadline falls back to the local address', async (t) => {
+  const timeout = new AbortController()
+  t.mock.method(AbortSignal, 'timeout', () => timeout.signal)
+  const s = await submitBuilding(t)
+  t.mock.timers.tick(1)
+  timeout.abort()
+  await settle()
+  assert.equal(s.addresses.length, 0)
+  assert.equal(s.visits.length, 1)
+  assert.equal(fetch.mock.callCount(), 1)
+})

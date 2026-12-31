@@ -14,7 +14,7 @@ export const plain = (text) =>
     .replace(/[’'`]/g, '')
     .replace(/\b(?:[a-z]\.){2,}/g, (s) => s.replaceAll('.', ''))
     .replace(/&|\+/g, ' and ')
-    .match(/[a-z0-9]+(?:-\d+)?/g)
+    .match(/[a-z0-9]+(?:-\d+(?:[a-z]\b)?)?/g)
     ?.map((w) => (Object.hasOwn(same, w) ? same[w] : w.replace(/^(\d+)(?:st|nd|rd|th)$/, '$1')))
     .filter((w) => w !== 'and')
     .join(' ') ?? ''
