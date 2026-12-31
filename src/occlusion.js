@@ -7,15 +7,23 @@ import { wallQuad } from './shell.js'
 const reach = 165
 const tau = 2 * Math.PI
 
+// Each live geometry remembers only the last projection of its districts.
+// A turn changes the frustum, but not a wall's angle around the eye.
+const projections = new WeakMap()
+
+function emptyCones() {
+  return [0.055, 0.22, 0.65].map((slope) => ({ slope, arcs: [] }))
+}
+
 export function streetShadows(camera) {
   const eye = camera.position
   if (eye.y > 80 || eye.y < 0) return null
   const tan = Math.tan((camera.fov * Math.PI) / 360)
   // A blocker must survive the near plane even at a corner of the screen.
   const clearance = camera.near * Math.hypot(1, tan, tan * camera.aspect) + 0.2
-  const cones = [0.055, 0.22, 0.65].map((slope) => ({ slope, arcs: [] }))
+  const cones = emptyCones()
 
-  function wall(x, z, X, Z, top) {
+  function wall(local, x, z, X, Z, top) {
     x -= eye.x
     X -= eye.x
     z -= eye.z
@@ -31,26 +39,72 @@ export function streetShadows(camera) {
     let lo = Math.min(a, b),
       hi = Math.max(a, b)
     if (hi - lo > Math.PI) [lo, hi] = [hi - tau, lo]
-    for (const { slope, arcs } of cones) {
+    for (const { slope, arcs } of local) {
       if (top - eye.y < far * slope + 0.1) break
       arcs.push([lo, hi])
       if (lo < -Math.PI) arcs.push([lo + tau, hi + tau])
     }
   }
-  function add(geometry, start, end) {
-    const idx = geometry.index.array,
-      p = geometry.attributes.position.array
+  function project(idx, p, start, end) {
+    const local = emptyCones()
     for (let j = start; j + 5 < end; j += 3) {
       if (!wallQuad(p, idx, j)) continue
       const a = idx[j] * 3,
         b = idx[j + 1] * 3,
         c = idx[j + 2] * 3
-      wall(p[a], p[a + 2], p[b], p[b + 2], p[c + 1])
+      wall(local, p[a], p[a + 2], p[b], p[b + 2], p[c + 1])
       j += 3
     }
+    merge(local)
+    return local
   }
-  function merge() {
-    for (const { arcs } of cones) {
+  function add(geometry, start, end) {
+    const { index } = geometry,
+      { position } = geometry.attributes
+    let cached = projections.get(geometry)
+    // Selection masks edit the live index; ground lifts edit positions.
+    // Replacement buffers can start at the same version as their predecessors.
+    if (
+      !cached ||
+      cached.index !== index ||
+      cached.position !== position ||
+      cached.idx !== index.array ||
+      cached.p !== position.array ||
+      cached.indexVersion !== index.version ||
+      cached.positionVersion !== position.version ||
+      !Object.is(cached.x, eye.x) ||
+      cached.y !== eye.y ||
+      !Object.is(cached.z, eye.z) ||
+      cached.clearance !== clearance
+    ) {
+      cached = {
+        index,
+        position,
+        idx: index.array,
+        p: position.array,
+        indexVersion: index.version,
+        positionVersion: position.version,
+        x: eye.x,
+        y: eye.y,
+        z: eye.z,
+        clearance,
+        ranges: new Map(),
+      }
+      projections.set(geometry, cached)
+    }
+    let range = cached.ranges.get(start)
+    if (!range || range.end !== end) {
+      range = { end, local: project(index.array, position.array, start, end) }
+      cached.ranges.set(start, range)
+    }
+    // The final merge may extend an arc across several districts. Never
+    // let that extension survive when the neighbouring district disappears.
+    for (let i = 0; i < cones.length; i++) {
+      for (const arc of range.local[i].arcs) cones[i].arcs.push([arc[0], arc[1]])
+    }
+  }
+  function merge(groups = cones) {
+    for (const { arcs } of groups) {
       arcs.sort((a, b) => a[0] - b[0])
       let n = 0
       for (const arc of arcs) {

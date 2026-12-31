@@ -45,7 +45,21 @@ export function shell(source, surfaceEnd = 0) {
     .map(({ slot, count }) => [buildings[slot + 2] + count, buildings[slot + 3], slot])
     .filter(([start, end]) => start < end)
     .sort((a, b) => a[0] - b[0])
-  let version, revision
+  // Cache only the shape test, not which side faces the eye. Two bits per
+  // triangle after the paving: unknown, not a wall, or a complete wall.
+  let version, revision, walls
+  function isWall(p, idx, j) {
+    const triangle = (j - surfaceEnd) / 3
+    if (!Number.isInteger(triangle)) return wallQuad(p, idx, j)
+    walls ??= new Uint32Array(Math.ceil((input.count - surfaceEnd) / 48))
+    const word = triangle >>> 4,
+      shift = (triangle & 15) * 2
+    const kind = (walls[word] >>> shift) & 3
+    if (kind) return kind === 2
+    const wall = wallQuad(p, idx, j)
+    walls[word] |= (wall ? 2 : 1) << shift
+    return wall
+  }
   // A turn often changes only the end of the draw. Reuse complete groups
   // at the front when the eye and both source buffers are unchanged.
   const previous = []
@@ -83,6 +97,7 @@ export function shell(source, surfaceEnd = 0) {
     aligned = []
     let found = 0
     previous.length = groups.length
+    if (walls && (version !== input.version || revision !== positions.version)) walls.fill(0)
     version = input.version
     if (revision !== positions.version) geometry.boundingSphere = null
     revision = positions.version
@@ -148,7 +163,7 @@ export function shell(source, surfaceEnd = 0) {
           next = models[model]?.[0] ?? Infinity
           continue
         }
-        if (j + 5 < end && wallQuad(p, idx, j)) {
+        if (j + 5 < end && isWall(p, idx, j)) {
           const a = idx[j] * 3,
             b = idx[j + 1] * 3
           const x = eye.x - p[a],
@@ -169,6 +184,9 @@ export function shell(source, surfaceEnd = 0) {
             j += 3
             continue
           }
+          // The second triangle starts at the roof, not another wall.
+          // Still visit a model boundary here to apply its mask.
+          if (j + 3 !== next) j += 3
         }
       }
       copy(run, end)
