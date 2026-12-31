@@ -45,7 +45,7 @@
         720
       ],
       "sha256": "8af347e7af24e4a1d88a89f13f755b03bdd7b354258eb2f31d3ec14480c70683",
-      "observed": "Dark horizontal shingle courses above fieldstone. Five upper groups, outer singles with outward shutters and central pairs. Only fragments of the second group show through the tree. A squat screened or dark double lower sash and a taller shuttered sash to its right; small plaque. Deep dark fascia, shallow rim and steep hipped roof. A lower cap at right. No confirmed door on this side.",
+      "observed": "Dark horizontal joints between shingle courses above irregular fieldstone. The middle courses look silvery grey, warmer brown under the eave. At the right corner the courses turn above the low roof, and a light downpipe bends out to the eave. Five upper groups, outer singles with outward shutters and central pairs. Only fragments of the second group show through the tree. A squat screened or dark double lower sash and a taller sash to its right with two framed panels on each open shutter; small plaque. Deep dark fascia, shallow rim and steep hipped roof. A lower cap at right. No confirmed door on this side.",
       "frontControlsPx": [
         [
           11,
@@ -64,7 +64,7 @@
           569
         ]
       ],
-      "reading": "Rectified shingle field clockwise from upper left to x=0\u201319.09, height 6.64\u20130.72 m. Adjusted hidden lower-left y from 561 to 569 and lap count from 18 to 17 against centre and right seams. Upper centres at pixels (76,337), (~170,321), (317,295), (503,263), (711,225); lower (438,420),(670,442). Projected modeled rectangles back onto the preview. Upper centre pair falls at about x pixels 292\u2013341, lower tall frame about 633\u2013706; lowered that head slightly from the initial projected top at pixel 369. Widths and base heights less certain at left."
+      "reading": "Rectified shingle field clockwise from upper left to x=0\u201319.09, height 6.64\u20130.72 m. Adjusted hidden lower-left y from 561 to 569 and lap count from 18 to 17 against centre and right seams. Upper centres at pixels (76,337), (~170,321), (317,295), (503,263), (711,225); lower (438,420),(670,442). Projected modeled rectangles back onto the preview. Upper centre pair falls at about x pixels 292\u2013341, lower tall frame about 633\u2013706; lowered that head slightly from the initial projected top at pixel 369. Widths and base heights less certain at left. On a 1527 by 474 px rectification, the seams near the pipe run from row 16 through 46, 77, 107, 136, 165, 193, 222, 251, 279, 307, 337, 367 and 397 to about 425 and 455. The first and last courses are shorter. The pipe bends near (884,176) in the original view."
     }
   ],
   "fit": {
@@ -104,5 +104,5 @@
     },
     "secondary": "In-sample checks, returns between 2.7 and 6.6 m. West cap (x 19.2\u201321.64, d 0.89\u20139.36) from 3.92 to 5.15, median error 0.056 m on 57 points. Rear shed (x 0.54\u201319.04, d 14.25\u201316.61) drops about 0.65 m beyond the mapped wall; median error 0.041 m on 111 points."
   },
-  "caveats": "No measured street number. The photograph does not establish the entrance, hidden lower left, rear or full side elevations. Pairing and shutters in the tree, panes, plaque, weathering, return courses and reveal depths are inferred. No wall, signs or landscaping outside the footprint; the rear overhang is a measured roof surface only. Grade flattened; squared corners and apron extent approximate."
+  "caveats": "No measured street number. The photograph does not establish the entrance, hidden lower left, rear or full side elevations. Pairing and shutters in the tree, panes, plaque, stone shapes, pipe section and straps, continuation of courses beyond the corner and relief depths are inferred. The colour shift may partly reflect lighting. No wall, signs or landscaping outside the footprint; the rear overhang is a measured roof surface only. Grade flattened; squared corners and apron extent approximate."
 }

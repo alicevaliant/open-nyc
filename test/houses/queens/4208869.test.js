@@ -62,3 +62,26 @@ test('eight regular axes, three raised windows, recessed top pairs and glazed en
   for (const x of [16.52, 17.58, 18.9, 19.96]) near(hit(x, 32.19, -2).d, 2.465)
   assert.ok(hit(10.17, 1.5, -1).kind > 9.125)
 })
+
+test('hooded course: six individual lights and three behind one segmental head', () => {
+  for (const x of [2.08, 4.29, 7.58, 9.45, 10.64, 11.83, 13.7, 16.99, 19.2]) {
+    const pane = hit(x, 6.8, -1)
+    assert.ok(pane.kind > 9.125)
+    near(pane.d, 0.219)
+  }
+  near(hit(9.93, 7, -1).d, -0.13) // stone between the center lights
+  near(hit(7.58, 8.5, -1).d, -0.09)
+  near(hit(7.58, 9.04, -1).d, -0.22) // key projects past the hood
+  near(hit(9.6, 8.5, -1).d, -0.09) // same broad fan as the central light
+})
+
+test('sashes have lined recesses; short panels shift between axes on four courses', () => {
+  const axes = [2.08, 4.29, 7.58, 9.62, 11.66, 13.7, 16.99, 19.2]
+  for (const x of axes) {
+    near(hit(x, 10, -1).d, 0.189)
+    for (const side of [-1, 1]) near(hit(x, 10, 0.1, side, 0, 0).distance, 0.655)
+  }
+  for (const [y, mask] of [[12.3, '10011010'], [15.55, '00010111'], [18.8, '01010101'], [22, '11101011']]) {
+    axes.forEach((x, i) => near(hit(x, y, -1).d, mask[i] === '1' ? 0.085 : 0))
+  }
+})

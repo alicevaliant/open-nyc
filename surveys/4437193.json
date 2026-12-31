@@ -53,7 +53,7 @@
         960,
         523
       ],
-      "observed": "From southwest across Northern Boulevard. Red brick and dark bands around the corner, double and two single upper openings facing the boulevard above a lower pair and four ascending small lights. Four high openings around the return, one paired. Raised metal-clad blade, bracketed flag, sloping ramp, screened entrance and planted window strip below a projecting rust-coloured panelled volume. Street tree, signals and cars obscure portions of the lower wall."
+      "observed": "From southwest across Northern Boulevard. Red brick and dark bands around the corner, double and two single upper openings facing the boulevard above a lower pair and four ascending small lights. Four high openings around the return, one paired. Below, four short slots in one band, a fifth one band lower and a taller light near the corner. A tall dark rectangle reaches the pavement on the west face of the blade. Raised metal-clad blade, bracketed flag, sloping ramp, screened entrance and planted window strip below a projecting rust-coloured panelled volume. Horizontal seams turn the near corner of this volume; its visible end narrows toward the bottom. Dark transoms above larger panes at the east end. Street tree, signals and cars obscure portions of the lower wall."
     }
   ],
   "fit": {
@@ -63,7 +63,7 @@
     "groundCount": 185,
     "groundSample": "Median ground class 2 in 0 < x < 36.10, -6 < d < 0. The median along the 100th Street side is 23.84 m (68 points); that rise is flattened.",
     "roof": "West deck 9.175 m and blade 12.21 m; central roof y = 9.637 + 0.08449x. East deck about 9.2 m. Rear split at x≈28.5 into 5.36 and 7.51 m decks. Screen roof about 9.09 m, extending nearly 2 m toward the sidewalk.",
-    "controls": "[x,y,d,u,v], pixels from top left. Pinhole camera adjusted against these approximate corners and returns: 6.55 px mean Euclidean residual in fit, including occluded feet. Projecting packed glazing back onto the photo showed a shift on the short return; moved those lights rearward and revised the long glazed strip to six inferred divisions.",
+    "controls": "[x,y,d,u,v], pixels from top left. Pinhole camera adjusted against these approximate corners and returns: 6.55 px mean Euclidean residual in fit, including occluded feet. Projecting packed glazing back onto the photo showed a shift on the short return; moved those lights rearward and revised the long glazed strip to six inferred divisions. The low return slot near pixel (124,464) projects at (124,461). The screen end at the wall now projects near (484,248) above and (494,375) below, against (485,247) and (496,369).",
     "points": [
       [
         0,
@@ -152,5 +152,5 @@
     ],
     "check": "For the rising roof, iteratively trimmed line fit in x=11–31.8, d=0.8–13.5; excluded 0 mod 5 of floor(2x)+3 floor(2d). Of 153 class 1/17 check points above 4 m in that rectangle, 89.5% within 0.5 m, median absolute error 0.054 m. Across the packed mesh, 2060/2295 class 1/17 points above 4 m with model top above 3 m within 0.5 m; median error 0.05 m, in sample."
   },
-  "caveats": "One oblique view. Entrance grille, door divisions, planting, ramp rise, sheet joints, west-end openings and relief approximate. Sidewalk grade flattened, distant parapet simplified. No inferred rear windows, lettering or separate small rooftop details beyond the two west rises. Traffic obscures parts of the ramp in the street view."
+  "caveats": "One oblique view. Entrance grille, door divisions, planting, ramp rise, sheet joints, transom setback, west-end openings and relief approximate. The dark rectangle on the blade is treated as a recess, not a confirmed door; the projection runs about 15 pixels left there near grade. Sidewalk grade flattened, distant parapet simplified. No inferred rear windows, lettering or separate small rooftop details beyond the two west rises. Traffic obscures parts of the ramp in the street view."
 }

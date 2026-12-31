@@ -40,6 +40,28 @@ test('Crescent Street: arches are open to set-back glazing, below the triplet wi
   near(top(10.1, -1.48), 0.149)
 })
 
+test('pale frames follow the four arches ahead of the dark glass borders', () => {
+  for (const x of [2.41, 6.29, 14.05, 17.93]) {
+    near(hit(x + 0.62, 3.02, -2).d, -0.185)
+    near(hit(x, 4.05, -2).d, -0.185)
+    near(hit(x - 0.51, 3.02, -2).d, -0.042)
+    near(hit(x, 3.94, -2).d, -0.042)
+    near(hit(x + 0.35, 3.02, -2).d, -0.017)
+    near(hit(x + 0.23, 1.74, -2).d, -0.067)
+  }
+})
+
+test('raised inner and outer portal mouldings below downturned stone ends', () => {
+  const x = 10.17
+  for (const side of [-1, 1]) {
+    near(hit(x + side * 1.0, 2.30, -2).d, -0.569)
+    near(hit(x + side * 1.18, 2.30, -2).d, -0.609)
+    near(hit(x + side * 0.8, 4.21, -2).d, -0.609)
+    near(hit(x + side * 1.39, 4.74, -2).d, -0.51)
+    near(hit(x + side * 1.39, 4.99, -2).d, -0.273)
+  }
+})
+
 test('high parapet, opposing roof falls, rooftop rise and lower rear roof', () => {
   near(top(10.2, 0.18), 11.38)
   near(top(10.2, 2), 8.788)

@@ -100,11 +100,12 @@ function entrance(f, x, cover, wide) {
   const { box } = f
   roundHead(f, x, 1.02, 4.86, 1.04, 0.03, shade)
   arch(f, x, 4.86, 1.04, 1.14, -0.01, cover, rim)
+  box(x - 0.7, 1.05, 0.04, x + 0.7, 3.68, 0.105, wood)
+  panel(f, x - 0.018, 1.08, x + 0.018, 3.68, 0.124, 0x39201c)
   for (const s of [-1, 1]) {
     const jamb = x + s * 1.09
     box(jamb - 0.05, 1.05, -0.01, jamb + 0.05, 4.86, cover * 0.48, rim)
     const leaf = x + s * 0.35
-    box(leaf - 0.35, 1.05, 0.04, leaf + 0.35, 3.68, 0.105, wood)
     for (const y of [1.23, 2.55]) {
       panel(f, leaf - 0.26, y, leaf + 0.26, y + 0.96, 0.124, 0x39201c)
       panel(f, leaf - 0.22, y + 0.04, leaf + 0.22, y + 0.92, 0.135, wood)
@@ -127,7 +128,60 @@ function entrance(f, x, cover, wide) {
   }
 }
 
-function endWall(f, x) {
+// The south wall is relieved in three registers. The two outer heads
+// below are cut in half by the broad rim; the upper scallops hang from it.
+function arcade(f, x) {
+  const recessed = 0xbdb9af
+  const inverted = { face: (points, ...args) => f.face(points.map(([u, y, z]) => [u, -y, z]), ...args) }
+  function blindHead(frame, center, spring, radius) {
+    archHead(frame, { x: center, spring, radius, segments: 12 }, ({ band, fan }) => {
+      fan(0.03, recessed)
+      band(0, 0.03, 0, 0.12, shade)
+      band(0, 0.12, 0.09, 0.12, rim)
+      band(0.09, 0.12, 0.09, 0, wall)
+    })
+  }
+  for (const s of [-1, 1]) {
+    const edge = x + s * 4.72
+    const outside = x + s * 3.62
+    panel(f, Math.min(edge, outside), 0.22, Math.max(edge, outside), 4.95, 0.03, recessed)
+    for (let i = 0; i < 8; i++) {
+      const p = (j, r, z) => [edge - s * r * Math.cos(j * Math.PI / 16), 4.95 + r * Math.sin(j * Math.PI / 16), z]
+      f.face([[edge, 4.95, 0.03], p(i, 1.1, 0.03), p(i + 1, 1.1, 0.03)], recessed)
+      f.face([p(i, 1.1, 0.03), p(i + 1, 1.1, 0.03), p(i + 1, 1.1, 0.12), p(i, 1.1, 0.12)], shade)
+      f.face([p(i, 1.1, 0.12), p(i + 1, 1.1, 0.12), p(i + 1, 1.2, 0.12), p(i, 1.2, 0.12)], rim)
+      f.face([p(i, 1.2, 0.12), p(i + 1, 1.2, 0.12), p(i + 1, 1.2, 0), p(i, 1.2, 0)], wall)
+    }
+    f.box(Math.min(outside, outside - s * 0.1), 0, 0, Math.max(outside, outside - s * 0.1), 4.95, 0.12, rim)
+  }
+  // The blind panels flanking the glass have the same round-ended form.
+  for (const [offset, low, high] of [[-3.26, 7.22, 10.13], [3.68, 7.04, 9.77]]) {
+    const center = x + offset
+    panel(f, center - 0.98, low, center + 0.98, high, 0.03, recessed)
+    blindHead(f, center, high, 0.98)
+    blindHead(inverted, center, -low, 0.98)
+    for (const side of [-1, 1]) {
+      const t = center + side * 1.025
+      f.box(t - 0.045, low, 0, t + 0.045, high, 0.12, rim)
+    }
+  }
+  for (const [offset, spring] of [[-2.07, 12.23], [0.19, 12.09], [2.45, 11.93]]) {
+    const center = x + offset
+    blindHead(inverted, center, -spring, 1)
+    // Follow the vault into the projecting arch, rather than squaring off.
+    const top = (u) => 9.16 + Math.sqrt(4.79 ** 2 - u ** 2)
+    for (let i = 0; i < 4; i++) {
+      const l = offset - 1 + 0.5 * i, r = l + 0.5
+      f.face([[x + l, spring, 0.03], [x + r, spring, 0.03], [x + r, top(r), 0.03], [x + l, top(l), 0.03]], recessed)
+    }
+    for (const side of [-1, 1]) {
+      const t = offset + side * 1.045
+      f.box(x + t - 0.045, spring, 0, x + t + 0.045, top(t), 0.12, rim)
+    }
+  }
+}
+
+function endWall(f, x, southEnd = false) {
   arch(f, x, 9.16, 4.72, 5.26, -0.04, 0.22, rim, 32)
   for (const s of [-1, 1]) {
     const pier = x + s * 4.99
@@ -142,6 +196,7 @@ function endWall(f, x) {
   }
   light(f, x - 0.92, 7.05, 10.14, 0.91)
   light(f, x + 1.4, 7.03, 10.07, 0.88)
+  if (southEnd) return arcade(f, x)
   for (const offset of [-2.05, 0.23, 2.51]) {
     const top = 9.16 + Math.sqrt(4.8 ** 2 - offset ** 2)
     f.box(x + offset - 0.12, 11.15, 0, x + offset + 0.12, top, 0.12, rim)
@@ -153,6 +208,34 @@ function south(f, x) {
   return {
     face: (points, ...args) => f.face(points.map(([d, y, z]) => [x + z, y, -d]), ...args),
     box: (l, y, z, r, h, front, ...args) => f.box(x + z, y, -r, x + front, h, -l, ...args),
+  }
+}
+
+// South side: folded silver sheets between the low drip and the nave spring.
+// The scan constrains the two edges, not the slope or the sheet joints.
+const ribs = Array.from({ length: 8 }, (_, i) => 3.45 + i * 0.82)
+function cladding(f) {
+  const seams = [3.18, ...ribs, 9.978]
+  const panelPoint = (d, t, fold = 0) => [13.26 - 1.28 * t + fold, 3.12 + 6.003 * t, -d]
+  for (let i = 1; i < seams.length; i++) {
+    const a = seams[i - 1], b = seams[i]
+    // Half-sheet stagger. The lower edge of each sheet laps over the next.
+    let low = 0
+    for (let j = 1; low < 1; j++) {
+      const high = Math.min(1, (j - (i % 2) / 2) / 5)
+      const lap = low === 0 ? 0 : 0.038
+      f.face([panelPoint(a, low, lap), panelPoint(b, low, lap), panelPoint(b, high), panelPoint(a, high)],
+        0xbabcb9, 0, 0.94 + 0.05 * (i % 2) + 0.04 * (j % 2))
+      if (lap) f.face([panelPoint(a, low), panelPoint(b, low), panelPoint(b, low, lap), panelPoint(a, low, lap)], shade)
+      low = high
+    }
+    if (i === seams.length - 1) break
+    // A raised fold meets the rib turning over the barrel.
+    for (const sign of [-1, 1]) {
+      const d = b + sign * 0.066
+      f.face([panelPoint(d, 0), panelPoint(b, 0, 0.072), panelPoint(b, 1, 0.072), panelPoint(d, 1)],
+        sign < 0 ? 0xd5d6d1 : 0xa9aca9)
+    }
   }
 }
 
@@ -172,17 +255,17 @@ export function draw(batch, spec) {
     const x = side < 0 ? 1.346 : 11.98
     box(Math.min(x, edge), -0.8, -9.98, Math.max(x, edge), 2.96, -3.18, wall)
     box(Math.min(x, edge) - 0.08, 2.93, -9.98, Math.max(x, edge) + 0.08, 3.12, -3.18, metal)
-    box(x - 0.014, 3.09, -9.98, x + 0.014, 9.123, -3.18, roof)
-    for (let i = 0; i < 8; i++) {
-      const d = 3.45 + i * 0.82
-      const point = (j, offset) => [6.663 + side * 5.338 * Math.cos(j * Math.PI / 24), 9.123 + 5.338 * Math.sin(j * Math.PI / 24), offset - d]
-      for (let j = 0; j < 12; j++) f.face([point(j, 0), point(j + 1, 0), point(j + 1, 0.042), point(j, 0.042)], rim)
+    if (side < 0) box(x - 0.014, 3.09, -9.98, x + 0.014, 9.123, -3.18, roof)
+    for (const d of ribs) {
+      const point = (j, offset) => [6.663 + side * 5.338 * Math.cos(j * Math.PI / 32), 9.123 + 5.338 * Math.sin(j * Math.PI / 32), offset - d]
+      for (let j = 0; j < 16; j++) f.face([point(j, -0.05), point(j + 1, -0.05), point(j + 1, 0.05), point(j, 0.05)], 0xd9d7cd)
     }
   }
   turned(f, 7.04, -25.48, [[2.82, -0.8], [2.82, 7.04, wall], [1.7, 8.12, roof, 5], [0.65, 8.79, roof, 5], [0.05, 8.9, roof, 5]], 16)
+  cladding(f)
   crown(f)
   const transept = south(f, 13.76)
-  endWall(transept, 15.24)
+  endWall(transept, 15.24, true)
   entrance(transept, 15.46, 1.08, false)
   entrance(south(f, 13.31), 1.63, 0.45, false)
   // Continue the south treatment on the similar west vault; this end is behind the tree.

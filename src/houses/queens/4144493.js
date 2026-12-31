@@ -2,6 +2,11 @@ import earcut from 'earcut'
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { archHead } from '../../kit/arches.js'
+import { bars } from '../../kit/bars.js'
+import { traceryBar } from '../../kit/rake.js'
+import { sashFrame } from '../../kit/sash.js'
+import { trimBands } from '../../kit/trim.js'
 
 const brick = 0xd5ad98, buff = 0xeac9ad, shade = 0x9d735e, dark = 0x463a36
 const sash = 0xddc692, glass = 0x435261, iron = 0x373131
@@ -26,36 +31,80 @@ function window(f, x, sill) {
   panel(f, x - 0.035, sill, x + 0.035, sill + 0.495, 0.105, sash)
 }
 
-// Fanlight over the divided lower lights. A much flatter segment spans the entry.
-function arch(f, x, door = false) {
-  const { face, box } = f
-  const r = door ? 1.68 : 1.57, spring = door ? 4.64 : 5.98, base = door ? 0.78 : 1.88
-  const rise = door ? 0.53 : r, z = door ? 0.87 : 0.075
-  const arc = (i, margin, d) => [x + (r + margin) * Math.cos(i * Math.PI / 20),
-    spring + (rise + margin) * Math.sin(i * Math.PI / 20), z + d]
-  const edge = (offset) => [x + offset, spring, z + 0.057]
-  panel(f, x - r, base, x + r, spring, z, 0x273039, 9.375)
-  for (let i = 0; i < 20; i++) {
-    face([[x, spring, z], arc(i, 0, 0), arc(i + 1, 0, 0)], 0x273039, 9.375)
-    face([arc(i, 0, 0), arc(i + 1, 0, 0), arc(i + 1, 0, 0.21), arc(i, 0, 0.21)], dark)
-    face([arc(i, 0, 0.21), arc(i + 1, 0, 0.21), arc(i + 1, 0.19, 0.21), arc(i, 0.19, 0.21)], buff)
-    if (!door) {
-      face([arc(i, -0.72, 0.043), arc(i + 1, -0.72, 0.043), arc(i + 1, -0.78, 0.043), arc(i, -0.78, 0.043)], sash)
-      if (i % 4 === 2) face([edge(-0.03), edge(0.03), arc(i + 0.12, 0, 0.057), arc(i - 0.12, 0, 0.057)], sash)
-    }
-  }
+// The round heads inside the metalwork stop well below the shallow brick arches.
+function arch(f, x, { base, spring, radius, rise, glassZ, rimZ, back }) {
+  panel(f, x - radius, base, x + radius, spring, glassZ, 0x273039, 9.375)
+  archHead(f, { x, spring, radius, rise, segments: 14 }, section => {
+    section.fan(glassZ, 0x273039, 9.375)
+    section.band(0, glassZ, 0, rimZ, dark)
+    section.band(0, rimZ, 0.18, rimZ, buff)
+    section.band(0.18, rimZ, 0.18, back, brick)
+  })
   for (const side of [-1, 1]) {
-    const u = x + side * (r + 0.1)
-    box(u - 0.1, base, z - 0.074, u + 0.1, spring, z + 0.21, buff)
-    box(u + side * 0.32 - 0.055, base, z - 0.074, u + side * 0.32 + 0.055, spring + rise + 0.48, z + 0.096, shade)
+    const u = x + side * (radius + 0.09)
+    f.box(u - 0.09, base, back, u + 0.09, spring, rimZ, buff)
   }
-  box(x - r - 0.48, spring + rise + 0.46, z - 0.074, x + r + 0.48, spring + rise + 0.56, z + 0.112, shade)
-  box(x - r - 0.24, base - 0.12, z - 0.05, x + r + 0.24, base, z + 0.29, buff)
-  for (const y of door ? [3.22, 3.58, spring] : [2.98, 4.16, 5.29, spring])
-    box(x - r, y - 0.04, z, x + r, y + 0.04, z + 0.1, sash)
-  for (const dx of door ? [-1.1, 0, 1.1] : [-0.77, 0, 0.77])
-    box(x + dx - 0.036, base, z, x + dx + 0.036, spring, z + 0.08, sash)
-  if (door) for (const dx of [-0.14, 0.14]) box(x + dx - 0.027, 1.71, z, x + dx + 0.027, 2.16, z + 0.19, buff)
+}
+
+function fanlight(f, x, y, z, inner, outer, run, top) {
+  archHead(f, { x, spring: y, radius: inner, segments: 10 }, section => {
+    section.band(0, z, 0.07, z, sash)
+    section.band(outer - inner, z, outer - inner + 0.06, z, sash)
+  })
+  for (const s of [-1, 1]) {
+    traceryBar(f, [x + s * inner * 0.5, y + inner * 0.86], [x + s * run, top], 0.074, z + 0.01, sash)
+  }
+}
+
+function hallWindow(f, x) {
+  arch(f, x, { base: 1.88, spring: 6.96, radius: 1.57, rise: 0.59, glassZ: 0.045, rimZ: 0.32, back: -0.01 })
+  const { box } = f
+  for (const s of [-1, 1]) {
+    const u = x + s * 1.86
+    box(u - 0.06, 1.88, -0.01, u + 0.06, 7.98, 0.16, shade)
+  }
+  box(x - 1.92, 7.98, -0.01, x + 1.92, 8.09, 0.16, shade)
+  box(x - 1.94, 1.74, -0.02, x + 1.94, 1.88, 0.39, buff)
+
+  // Three full rails. The higher short lights flank rather than bisect the fan.
+  sashFrame(f, x - 1.57, 1.88, x + 1.57, 5.92, { rails: [0.09, 0.045, 0.16, sash], at: [2.92, 4.13, 5.38] })
+  for (const r of [0.43, 0.69]) {
+    sashFrame(f, x - r - 0.07, 1.88, x + r + 0.07, 5.92, { stiles: [0.07, 0.045, 0.125, 0xa48e68] })
+  }
+  for (const dx of [-1.57, 0.74]) panel(f, x + dx, 5.89, x + dx + 0.83, 5.96, 0.13, sash)
+  fanlight(f, x, 5.92, 0.127, 0.43, 0.69, 0.78, 7.49)
+}
+
+function entrance(f) {
+  const x = 9.29, left = x - 1.7, right = x + 1.7
+  // Stop the brickwork behind the doors, returning the projecting sides to the glass.
+  f.box(6.65, 0.69, -0.04, 12.44, 7.72, 0.34, brick)
+  f.box(6.65, 0.7, 0.33, left - 0.18, 5.56, 0.85, brick)
+  f.box(right + 0.18, 0.7, 0.33, 12.44, 5.56, 0.85, brick)
+  f.box(6.65, 5.56, 0.33, 12.44, 7.72, 0.85, brick)
+  const head = { spring: 4.51, radius: 1.7, rise: 0.64 }
+  const pierFace = { face: (points, color) => f.face(points.map(([u, y]) => [u, y, 0.85]), color) }
+  archHead(pierFace, { x, ...head, segments: 14 }, section => section.spandrel(5.56, brick))
+  arch(f, x, { ...head, base: 0.78, glassZ: 0.38, rimZ: 0.96, back: 0.34 })
+  sashFrame(f, left - 0.45, 0.78, right + 0.45, 5.56, { stiles: [0.27, 0.8, 1.04, buff] })
+  trimBands(f, left, right, [
+    [5.56, 5.86, 0.45, 0.8, 1.04, buff],
+    [5.86, 5.99, 0.54, 0.8, 1.12, brick],
+  ])
+  trimBands(f, 6.65, 12.44, [
+    [7.02, 7.11, 0, 0.81, 0.94, buff],
+    [7.18, 7.61, 0, 0.81, 0.9, shade],
+    [7.62, 7.82, 0.1, 0.81, 1.04, buff],
+  ])
+  bars(f, { x: 6.65, span: 5.79, count: 12, first: 0.5 }, [[0.19, 7.2, 7.59, 0.88, 0.98, brick]])
+
+  // Paired tall doors, sidelights and the little fan over the transom.
+  sashFrame(f, left, 0.78, right, 3.12, { stiles: [0.075, 0.38, 0.51, sash],
+    rails: [0.095, 0.38, 0.52, sash], at: [3.06, 3.45, 4.46] })
+  sashFrame(f, x - 0.98, 0.78, x + 0.98, 3.46, { stiles: [0.13, 0.38, 0.55, sash] })
+  f.box(x - 0.04, 0.78, 0.38, x + 0.04, 3.06, 0.49, sash)
+  fanlight(f, x, 3.53, 0.47, 0.36, 0.81, 0.92, 4.47)
+  for (const dx of [-0.14, 0.14]) f.box(x + dx - 0.027, 1.71, 0.38, x + dx + 0.027, 2.16, 0.61, buff)
 }
 
 export function draw(batch, { ring, fit }) {
@@ -117,9 +166,7 @@ export function draw(batch, { ring, fit }) {
   }
   for (const [d, y] of [[0, 5.33], [4.8, 8.12], [4.8, 11.5], [4.8, 14.91], [8.2, 18.28], [11.55, 21.57]])
     band(frame(r(d), r(d > 11 ? 26.05 : 22.35)), y)
-  court.box(6.65, 0.69, -0.04, 12.44, 7.72, 0.85, brick)
-  court.box(6.55, 7.65, 0, 12.54, 7.82, 1.04, buff)
-  arch(court, 9.55, true)
+  entrance(court)
   const far = frame([23, 25.35], [23, 43.55])
   for (const y of [12.99, 16.43]) for (let j = 0; j < 5; j++) window(far, 2 + j * 3.35, y)
   for (const y of [11.5, 14.91, 18.28]) band(far, y)
@@ -128,13 +175,13 @@ export function draw(batch, { ring, fit }) {
     const edge = frame(plan[i], plan[i + 1])
     coping(edge, hall)
     if (i === 9) {
-      for (const d of fit.arches) arch(edge, d - plan[9][1])
+      for (const d of fit.arches) hallWindow(edge, d - plan[9][1])
       for (const x of [0.32, 7.78, 15.21, 22.64, edge.length - 0.32]) {
         edge.box(x - 0.25, 0, 0, x + 0.25, 10.16, 0.32, brick)
         edge.box(x - 0.33, 10.08, -0.1, x + 0.33, 10.24, 0.4, buff)
       }
     } else if (edge.length > 5) {
-      arch(edge, edge.length / 2)
+      hallWindow(edge, edge.length / 2)
       for (const x of [0.24, edge.length - 0.24]) {
         edge.box(x - 0.18, 0.7, -0.02, x + 0.18, 10.14, 0.28, brick)
         edge.box(x - 0.24, 10.08, -0.11, x + 0.24, 10.22, 0.35, buff)
@@ -155,7 +202,12 @@ export function draw(batch, { ring, fit }) {
   for (let j = 1; j <= 5; j++) {
     stair.box(mid - 2.26, -1.32, (j - 1) * 0.31, mid + 2.26, fit.terrace * (1 - j / 6), j * 0.31, buff)
   }
-  for (const [edge, left, right] of [[frame(plan[1], p), 0, 16.6], [frame(q, [41, 20.25]), 0, 13.9],
+  const fence = frame(q, [41, 20.25])
+  bars(fence, { x: 3.85, count: 2, pitch: 6.7 }, [
+    [0.34, -0.08, 1.94, -0.44, 0.23, brick],
+    [0.39, 1.94, 2.04, -0.49, 0.28, buff],
+  ])
+  for (const [edge, left, right] of [[frame(plan[1], p), 0, 16.6], [fence, 0, 13.9],
     [stair, 0, mid - 2.26], [stair, mid + 2.26, stair.length]]) {
     edge.box(left, -0.08, -0.24, right, 1.11, 0.012, brick)
     edge.box(left, 1.11, -0.29, right, 1.18, 0.067, buff)

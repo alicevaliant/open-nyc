@@ -56,9 +56,37 @@ test('147th Street: packed fanlight crowns and stepped window heads agree with t
     const center = row.reduce((p, q) => p.add(q), new Vector3()).divideScalar(row.length)
     check(center, u, v)
   }
+  const crown = points.find(p => p.x > 18 && Math.abs(p.z + 9.28) < 0.03 && Math.abs(p.y - 5.15) < 0.002)
+  check(crown, 215, 516)
   const west = (y, d) => probe([44, y, -d], [-1, 0, 0])
   for (const d of [24.02, 31.45, 38.88]) {
     assert.ok(west(3.72, d + 0.35).kind > 9.125)
     assert.equal(west(7.82, d).kind, 0)
   }
+})
+
+test('hall: high shoulders, three continuous rails and nested arcs over the central light', () => {
+  const pane = (y, d) => probe([45, y, -d], [-1, 0, 0]).kind > 9.125
+  for (const d of spec.fit.arches) {
+    assert.ok(pane(7.15, d - 1.27))
+    for (const y of [2.97, 4.18, 5.42]) {
+      assert.ok(!pane(y, d - 1.27) && !pane(y, d))
+      assert.ok(pane(y + 0.18, d - 1.27) && pane(y + 0.18, d))
+    }
+    assert.ok(!pane(5.92, d - 1.27) && pane(5.92, d))
+    assert.ok(!pane(6.38, d) && pane(6.52, d) && !pane(6.64, d))
+  }
+})
+
+test('court: deep entry behind the projecting jambs and two capped fence piers', () => {
+  const court = d => probe([25, 2.4, -d], [-1, 0, 0])
+  const door = court(9.7)
+  assert.ok(door.kind > 9.125)
+  for (const d of [7.25, 11.3]) {
+    const jamb = court(d)
+    assert.equal(jamb.kind, 0)
+    assert.ok(jamb.x - door.x > 0.58)
+  }
+  near(top(40.7, 10.2).y, 2.04)
+  near(top(40.9, 16.9).y, 2.04)
 })

@@ -1,10 +1,10 @@
-import { rowFrame } from '../../row-frame.js'
+import { brickFace, rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
 
 // Langston Hughes Community Library. Local x runs east along Northern
 // Boulevard. The measured roof climbs across the site, not front to back.
-const brick = 0x975842, bed = 0xaa6950, shade = 0x522f28, joint = 0x594439
-const iron = 0x302e2b, stone = 0x928d7d, copper = 0x985430, roof = 0x817d74
+const brick = 0x874f41, shade = 0x522f28, joint = 0x594439
+const iron = 0x302e2b, stone = 0x928d7d, copper = 0x8a5037, roof = 0x817d74
 
 function window(f, l, y, r, h, count = 1) {
   const { box } = f
@@ -25,7 +25,7 @@ function window(f, l, y, r, h, count = 1) {
 
 // Carry the four dark horizontal reveals around the corner, interrupted
 // by both the low pair and the climbing run of little punched lights.
-function masonry(f, w, windows) {
+function masonry(f, w, windows, color = brick) {
   const cuts = [...new Set([0.84, 1.64, 2.43, 3.2, 3.98, 10.59,
     ...windows.flatMap(([, y, , h]) => [y, h])])].sort((a, b) => a - b)
   const sorted = windows.slice().sort(([a], [b]) => a - b)
@@ -35,10 +35,7 @@ function masonry(f, w, windows) {
     let l = 0
     function span(r) {
       if (r - l < 0.01) return
-      panel(f, l, y, r, h, 0, brick)
-      for (let j = Math.ceil((y + 0.01) / 0.078); j * 0.078 < h - 0.01; j++) {
-        panel(f, l, j * 0.078, r, j * 0.078 + 0.01, 0.009, bed)
-      }
+      panel(f, l, y, r, h, 0, color, brickFace)
       if ([0.84, 1.64, 2.43, 3.2, 3.98].includes(y)) f.box(l, y - 0.02, -0.05, r, y + 0.049, 0.026, joint)
     }
     for (const [a, b, c, d] of sorted) {
@@ -52,39 +49,59 @@ function masonry(f, w, windows) {
 }
 
 function blade({ box, face }) {
-  // The small copper-clad return and higher roof at the end of 100th Street.
-  box(-1.64, -0.65, -14.36, 5.38, 12.14, -11.25, joint)
+  // The dark full-height slot in the west cladding runs down to the walk.
+  // Keep the panel joints aligned across the two jambs.
+  const l = 11.52, r = 12.7, head = 2.96
+  box(-1.43, -0.65, -14.36, 5.38, 12.14, -11.25, joint)
   box(-1.67, 12.14, -14.4, 5.43, 12.21, -11.19, roof, 5)
-  for (let i = 0; i <= 9; i++) {
-    const y = i * 1.25 - 0.36, h = y + 1.23
-    face([[-1.66, y, -11.21], [0.26, y, -11.21], [0.26, h, -11.21], [-1.66, h, -11.21]], copper)
-    face([[-1.66, y, -14.36], [-1.66, h, -14.36], [-1.66, h, -11.21], [-1.66, y, -11.21]], 0xaf6846)
+  function skin(a, b, y, h, color, x = -1.66) {
+    face([[x, y, -a], [x, y, -b], [x, h, -b], [x, h, -a]], color)
+  }
+  skin(l, r, -0.65, head, iron, -1.45)
+  for (const d of [l, r, 14.36]) {
+    const h = d === 14.36 ? 12.14 : head
+    face([[-1.66, -0.65, -d], [-1.43, -0.65, -d], [-1.43, h, -d], [-1.66, h, -d]], joint)
+  }
+  face([[-1.66, head, -l], [-1.43, head, -l], [-1.43, head, -r], [-1.66, head, -r]], shade)
+  for (let i = 0; i < 10; i++) {
+    const h = (i + 1) * 1.25 - 0.36, y = i ? h - 1.25 : -0.65
+    const color = i % 2 ? 0x9f654a : 0xa3694c
+    face([[-1.66, y, -11.21], [0.26, y, -11.21], [0.26, h, -11.21], [-1.66, h, -11.21]],
+      i % 2 ? copper : 0x91583c)
+    if (y >= head) skin(11.21, 14.36, y, h, color)
+    else {
+      skin(11.21, l, y, h, color)
+      skin(r, 14.36, y, h, color)
+      if (h > head) skin(l, r, head, h, color)
+    }
   }
 }
 
 function canopy(f) {
   const { box, face } = f
-  // Tilted left edge of the projecting screen. Continuous soffit above
-  // the entry; folded perimeter and a separate grid of panel joints.
-  const corner = (t, y, z) => [9.96 + 0.138 * (y - 4.19) + t * (22.76 - 0.138 * (y - 4.19)), y, z]
-  const outline = (y, z) => [corner(0, y, z), corner(1, y, z)]
-  const ring = (z) => [...outline(4.19, z), ...outline(9.09, z).reverse()]
-  const a = ring(-0.04), b = ring(1.94)
-  face(b, 0x995634)
-  for (let i = 0; i < 4; i++) {
-    const j = (i + 1) % 4
-    face([a[i], b[i], b[j], a[j]], i === 2 ? roof : copper, i === 2 ? 5 : 0, i ? 0.88 : 0.6)
-  }
-  const rows = [4.19, 5.18, 6.42, 7.72, 8.81, 9.09]
+  // The fold leans back at the outer edge but meets the brick almost
+  // vertically. Carry the horizontal sheet joints around this tapered end.
+  const fold = y => 9.96 + 0.138 * (y - 4.19)
+  const west = (y, z) => 10.72 + (fold(y) - 10.72) * (z + 0.04) / 2
+  const ring = z => [[west(4.19, z), 4.19, z], [32.72, 4.19, z],
+    [32.72, 9.09, z], [west(9.09, z), 9.09, z]]
+  const a = ring(-0.04), b = ring(1.96)
+  face(ring(1.88), 0x633d31)
+  face([a[0], b[0], b[1], a[1]], shade)
+  face([a[1], b[1], b[2], a[2]], copper)
+  face([a[2], b[2], b[3], a[3]], roof, 5)
+  const rows = [4.19, 5.1, 6.3, 7.54, 8.73, 9.09]
+  // Narrow first panel at the fold and broad, less certain sheets beyond.
+  const joints = [11.18, 13.65, 17.9, 22.55, 27.55, 32.72]
+  const end = t => [[10.72, t, -0.04], [fold(t), t, 1.96]]
   for (let i = 1; i < rows.length; i++) {
-    const y = rows[i - 1] + 0.014, h = rows[i] - 0.012
-    for (let j = 0; j < 6; j++) {
-      const l = j / 6 + 0.0006, r = (j + 1) / 6 - 0.0006
-      face([corner(l, y, 1.96), corner(r, y, 1.96), corner(r, h, 1.96), corner(l, h, 1.96)],
-        [0xa05c39, copper, 0x9d5936][(i + j) % 3])
-    }
-    if (i > 1) {
-      face([corner(0, y, 1.982), corner(1, y, 1.982), corner(1, y + 0.031, 1.982), corner(0, y + 0.031, 1.982)], 0x733f29)
+    const y = rows[i - 1], h = rows[i], bottom = i === 1 ? y : y + 0.028
+    if (i > 1) face([...end(y), ...end(bottom).reverse()], 0x603728)
+    face([...end(bottom), ...end(h).reverse()], i % 2 ? 0x764432 : 0x804a35)
+    for (const [j, r] of joints.entries()) {
+      const left = t => j ? joints[j - 1] + 0.022 : fold(t)
+      face([[left(bottom), bottom, 1.96], [r, bottom, 1.96], [r, h, 1.96], [left(h), h, 1.96]],
+        [0x91583c, copper, 0x91543a][(i + j) % 3])
     }
   }
   box(11.34, 4.104, 0, 32.44, 4.195, 1.52, iron)
@@ -125,10 +142,12 @@ function entrance(f) {
   box(17.35, -0.61, -0.18, 32.69, 0.82, 0.07, joint)
   for (let i = 0; i < 6; i++) {
     const l = 17.35 + 2.556 * i
-    panel(f, l, 0.82, l + 2.556, 3.77, -0.11, 0x567477, i % 3 === 0 ? 9.25 : 9.375)
-    box(l, 0.82, -0.135, l + 0.115, 3.8, 0.077, iron)
+    panel(f, l, 0.82, l + 2.556, 3.05, -0.11, 0x567477, i % 3 === 0 ? 9.25 : 9.375)
+    panel(f, l, 3.05, l + 2.556, 3.77, -0.2, 0x2f3d3e, 9.375)
+    box(l, 0.82, -0.22, l + 0.115, 3.8, 0.077, iron)
   }
-  box(17.34, 3.005, -0.134, 32.7, 3.11, 0.081, iron)
+  box(32.58, 0.82, -0.22, 32.69, 3.8, 0.077, iron)
+  box(17.34, 3.005, -0.22, 32.7, 3.11, 0.081, iron)
   box(11.48, 3.73, -0.59, 32.7, 4.16, 0.165, 0x748683)
   box(17.39, -0.62, 0.26, 32.56, 0.81, 1.58, 0x554535)
   for (let i = 0; i < 25; i++) {
@@ -167,7 +186,7 @@ function roofs(f) {
   for (const [l, r, h] of [[0, 6.1, () => 10.65], [6.1, 33.39, cap], [33.39, w, () => 10.65]]) {
     const edge = (y, z) => [[l, h(l) + y, z], [r, h(r) + y, z]]
     face([[l, 8.93, -0.25], [r, 8.93, -0.25], ...edge(0, -0.25).reverse()], shade)
-    face([[l, 10.59, 0], [r, 10.59, 0], ...edge(-0.03, 0).reverse()], brick)
+    face([[l, 10.59, 0], [r, 10.59, 0], ...edge(-0.03, 0).reverse()], brick, brickFace)
     face([...edge(-0.08, 0.028), ...edge(0, 0.028).reverse()], stone)
     face([...edge(0, 0.028), ...edge(0, -0.25).reverse()], stone)
   }
@@ -204,10 +223,12 @@ export function draw(m, { ring }) {
     [0.06, 6.32, 0.84, 7.58], [1.47, 6.32, 3.96, 7.58, 2],
     [s - 6.43, 6.32, s - 5.21, 7.58], [s - 2.99, 6.32, s - 1.75, 7.58],
     [s - 2.99, 1.64, s - 1.75, 3.2], [s - 5.42, 3.2, s - 4.76, 3.98],
+    [s - 8.4, 1.64, s - 7.74, 2.43],
     [s - 7.01, 3.2, s - 6.35, 3.98], [s - 10.22, 3.2, s - 9.56, 3.98], [0.06, 3.2, 0.51, 3.98],
-  ])
+  ], 0xa36a4c)
   side.box(0, 10.59, -0.24, s, 10.65, 0.022, stone)
-  box(11.48, 4.14, -0.22, 32.68, 10.59, 0, brick)
+  box(11.48, 4.14, -0.22, 32.68, 10.59, -0.06, brick)
+  panel(front, 11.48, 4.14, 32.68, 10.59, 0, brick, brickFace)
   box(32.68, -0.65, -0.206, w, 10.59, 0.002, brick)
   for (const y of [0.84, 1.64, 2.43, 3.2, 3.98]) box(32.68, y, 0, w, y + 0.061, 0.037, joint)
   box(36.0, -0.65, -14.23, w, 10.65, 0, brick)

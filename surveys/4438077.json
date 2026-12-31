@@ -96,7 +96,7 @@
       "withinHalfMeter": 69
     },
     "dome": "152 returns at x=0–14, d=9–20, heights 20.04–25.04. Rotational fit around (6.875,15.183): h=25.183−2.307r+.633r²−.091r³, median absolute error .10 m in sample. Four high returns 28.37–28.83 m constrain the cross but not its terminal. Apse inset x=5–9, d=25.6–27.5: 24 returns, median 8.54 m.",
-    "entrance": "At d=−3.5 to −.1, x=4.3–9: five class-1 returns in .8–1.5 m band, median 1.09. Curved cover near x=6.8, d=−1.92, height 5.95. Small lateral roofs near x=1,12.5 and d=1.8 top 12 m."
+    "entrance": "At d=−3.5 to −.1, x=4.3–9: five class-1 returns in .8–1.5 m band, median 1.09. Curved cover near x=6.8, d=−1.92, height 5.95. Small lateral roofs near x=1,12.5 and d=1.8 top 12 m. Beside the south drip at d=3.18–9.98 and x=12.9–13.6, five class-1 returns in the 2.8–3.1 m band have median x=13.15, height 2.98. These support the flared base but do not trace the metal skin."
   },
   "sources": [
     {
@@ -109,8 +109,8 @@
       "credit": "Jim.henderson",
       "date": "2008-06-08",
       "license": "Public domain",
-      "observed": "Blue onion and three-bar cross over a pale cylindrical drum with shuttered vents. Silver segmented nave and round cross vault. The end facing camera has two dark lights with rounded tops and bottoms, three narrow divisions and staggered bars. A shallow arch projects above brown double doors flanked by two dark lanterns. A second brown door on the left and a stair beyond. Tree hides the west wall.",
-      "reading": "Read the broad visible wall as the south transept, not the street end: the camera coordinates place it at x≈48, d≈−6; its west return runs to the side door and the much-obscured west porch. A whole-image pinhole trial missed the drum base by over 50 px. Refit the transept alone in d and height with approximate anchors [d,h,u,v], including the hidden right foot. Moved the first light center from 14.10 to 14.32 m and second from 16.38 to 16.64 after overlay. Projected tops (626,418), (691,421), feet (629,546), (693,545) versus image about (626,417),(690,420),(629,545),(692,546). Door head (643,610)–(681,609).",
+      "observed": "Blue onion and three-bar cross over a pale cylindrical drum with shuttered vents. Silver segmented nave and round cross vault. Between the side door and the crossing, bright standing seams descend to a dark drip. Horizontal joints on adjacent strips alternate by about half a sheet. The end facing camera has two dark lights with rounded tops and bottoms, three narrow divisions and staggered bars. Rounded blind panels flank the lights. Three scallops hang from the vault rim above them; below, the leftmost blind arch disappears into the pier. A shallow arch projects above brown double doors flanked by two dark lanterns. A second brown door on the left and a stair beyond. Tree hides the west wall.",
+      "reading": "Read the broad visible wall as the south transept, not the street end: the camera coordinates place it at x≈48, d≈−6; its west return runs to the side door and the much-obscured west porch. A whole-image pinhole trial missed the drum base by over 50 px. Refit the transept alone in d and height with approximate anchors [d,h,u,v], including the hidden right foot. Moved the first light center from 14.10 to 14.32 m and second from 16.38 to 16.64 after overlay. Projected tops (626,418), (691,421), feet (629,546), (693,545) versus image about (626,417),(690,420),(629,545),(692,546). Door head (643,610)–(681,609). Projecting the scallop bottoms onto the same plane gives (594,413), (657,417), (720,421) against approximately (596,413), (657,418), (726,423) in the image.",
       "controls": [
         [
           10,
@@ -151,5 +151,5 @@
       ]
     }
   ],
-  "caveats": "Partial south elevation. The original upload note says southwest, the current description northeast; camera coordinates and the side door favor the latter. West glazing and relief repeat the measured south treatment by analogy. Tree cover, image crop and lack of low scan returns leave the west towers, stair and portal depths approximate. Lower bulb and drum proportions are visual estimates. Unseen returns, apse and cross detail simplified; no claim of current condition."
+  "caveats": "Partial south elevation. The original upload note says southwest, the current description northeast; camera coordinates and the side door favor the latter. West glazing and lower arches follow the south treatment by analogy. Relief depth, tree-obscured outer panels and the pitch and taper of the metal sheets are estimates. Tree cover, image crop and lack of low scan returns leave the west towers, stair and portal depths approximate. Lower bulb and drum proportions are visual estimates. Unseen returns, apse and cross detail simplified; no claim of current condition."
 }

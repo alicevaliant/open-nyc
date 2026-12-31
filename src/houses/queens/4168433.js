@@ -1,17 +1,20 @@
-import { rowFrame } from '../../row-frame.js'
+import { brickFace, rowFrame } from '../../row-frame.js'
+import { sashFrame } from '../../kit/sash.js'
+import { trimBands } from '../../kit/trim.js'
 import { panel } from '../../kit/panel.js'
 import { TILE } from '../../geo.js'
 
 // Cornelius Van Wyck House. From West Drive the frontispiece at left
 // and the entry at right are on different axes of the crossed roof.
 const paint = 0xefeadd, seam = 0xbcb7ad, trim = 0xf9faf3, shade = 0xd4d8d5
-const slate = 0x48403f, edge = 0x3f3738, brick = 0x834c3d, red = 0xa04236
-const glass = 0x506778, ink = 0x383338, stone = 0xaaa399
+const slate = 0x474447, edge = 0x3d3a3d, brick = 0x724940, red = 0xad433b
+const glass = 0x384955, ink = 0x383338, stone = 0xaaa399
 
 function course(f, l, r, y) {
-  panel(f, l, y, r, y + 0.014, 0.018, seam)
+  const joint = 0xcac3b9
+  panel(f, l, y, r, y + 0.024, 0.018, joint)
   for (let x = l + 0.151; x < r - 0.016; x += 0.154) {
-    f.face([[x - 0.019, y + 0.013, 0.02], [x + 0.019, y + 0.013, 0.02], [x, y + 0.034, 0.02]], seam)
+    f.face([[x - 0.022, y + 0.023, 0.02], [x + 0.022, y + 0.023, 0.02], [x, y + 0.046, 0.02]], joint)
   }
 }
 
@@ -26,34 +29,58 @@ function opening(f, l, r, y, h, type) {
   const { box } = f
   const door = type === 'door', attic = type === 'attic', side = type === 'side'
   for (const x of [l - 0.061, r]) box(x, y, -0.139, x + 0.061, h, 0.051, trim)
-  box(l - 0.095, y - 0.061, -0.141, r + 0.095, y, 0.093, door ? stone : shade)
-  box(l - 0.089, h, -0.141, r + 0.089, h + 0.071, 0.077, shade)
-  box(l - 0.11, h + 0.063, -0.003, r + 0.11, h + 0.092, 0.103, trim)
+  trimBands(f, l, r, [
+    [y - 0.061, y, 0.095, -0.141, 0.093, door ? stone : shade],
+    [h, h + 0.071, 0.089, -0.141, 0.077, shade],
+    [h + 0.063, h + 0.092, 0.11, -0.003, 0.103, trim],
+  ])
   if (door) {
-    panel(f, l, y, r, h, -0.112, trim)
-    panel(f, l + 0.117, y + 0.541, r - 0.117, h - 0.122, -0.103, shade)
-    for (const t of [y + 0.138, y + 0.35, y + 0.801, y + 1.183, y + 1.598]) {
-      box(l + 0.122, t, -0.106, r - 0.122, t + 0.038, -0.068, paint)
-    }
-    box(l + 0.036, 1.304, -0.12, l + 0.097, 1.372, -0.011, 0x967741)
+    // Pale glazing above the deep bottom rail; retain a narrow kick panel below it.
+    panel(f, l, y, r, h, -0.112, shade)
+    panel(f, l + 0.117, y + 0.541, r - 0.117, h - 0.122, -0.103, 0xa6afb2, 9.375)
+    sashFrame(f, l, y, r, h, {
+      stiles: [0.117, -0.114, -0.049, trim],
+      rails: [0.122, -0.114, -0.049, trim], inset: 0.117, at: [y, y + 0.419, h - 0.122],
+    })
+    trimBands(f, l, r, [
+      [y + 0.235, y + 0.268, -0.117, -0.114, -0.074, paint],
+      [y + 0.801, y + 0.839, -0.117, -0.106, -0.068, shade],
+    ])
+    box(l + 0.036, 1.304, -0.062, l + 0.097, 1.372, -0.011, 0x967741)
     return
   }
-  const panes = attic ? 2 : 3, rows = side ? 2 : 4
+  const panes = attic ? 2 : 3, mid = (y + h) / 2
   panel(f, l, y, r, h, -0.126, glass, attic || side ? 9.375 : 9.25)
   if (type === 'shutters') {
-    for (let t = y + 0.06; t < h - 0.02; t += 0.052) panel(f, l, t, r, t + 0.015, -0.115, 0xaca899)
+    for (let t = y + 0.06; t < h - 0.02; t += 0.052) panel(f, l, t, r, t + 0.021, -0.115, 0x968f82)
     for (const x of [l - 0.502, r + 0.091]) {
+      const hinge = x < l ? x + 0.412 : x
       box(x, y - 0.033, -0.01, x + 0.412, h + 0.047, 0.076, red)
-      for (const t of [y + 0.095, h - 0.183]) box(x, t, 0.072, x + 0.412, t + 0.113, 0.095, 0x95362d)
+      for (const t of [y + 0.077, h - 0.21]) {
+        box(x, t, 0.072, x + 0.412, t + 0.129, 0.113, 0x993c34)
+        box(hinge - 0.033, t + 0.038, 0.032, hinge + 0.033, t + 0.087, 0.124, 0x55413d)
+      }
     }
   }
-  for (let i = 1; i < panes; i++) {
-    const x = l + (r - l) * i / panes
-    panel(f, x - 0.012, y, x + 0.012, h, -0.071, trim)
+  // The meeting rail steps out with the lower sash. The short return light
+  // is one frame with six panes, not two superposed sashes.
+  const sash = (bottom, top, front) => {
+    const width = 0.038
+    sashFrame(f, l, bottom, r, top, {
+      stiles: [width, -0.128, front, shade],
+      rails: [width, -0.128, front, shade], at: [bottom, top - width], inset: width,
+    })
+    for (let i = 1; i < panes; i++) {
+      const x = l + (r - l) * i / panes
+      panel(f, x - 0.014, bottom + width, x + 0.014, top - width, front - 0.026, trim)
+    }
+    const t = (bottom + top) / 2
+    box(l + width, t - 0.014, -0.109, r - width, t + 0.014, front - 0.017, trim)
   }
-  for (let i = 1; i < rows; i++) {
-    const t = y + (h - y) * i / rows, thickness = i === 2 ? 0.03 : 0.013
-    box(l, t - thickness, -0.095, r, t + thickness, -0.045, trim)
+  if (side) sash(y, h, -0.032)
+  else {
+    sash(y, mid, -0.012)
+    sash(mid, h, -0.053)
   }
 }
 
@@ -75,10 +102,12 @@ function boardedWall(f, l, r, h, windows) {
 function pitch({ face }, a, b, c, d, light = 1) {
   const n = Math.max(1, Math.round(Math.hypot(c[1] - b[1], c[2] - b[2], c[0] - b[0]) / 0.134))
   const mix = (p, q, t) => p.map((v, i) => v + (q[i] - v) * t)
+  // At street distance the separate dark shingle lips alias into arcs.
+  // Carry the tonal changes across whole courses instead.
+  const tones = [0x434043, slate, 0x454244, 0x494647, slate, 0x444142, 0x464344]
   for (let i = 0; i < n; i++) {
-    const run = (u, v, color) => face([mix(a, d, u), mix(b, c, u), mix(b, c, v), mix(a, d, v)], color, 0, light)
-    run(i / n, (i + 0.09) / n, edge)
-    run((i + 0.09) / n, (i + 1) / n, i % 4 ? slate : 0x4d4543)
+    const u = i / n, v = (i + 1) / n
+    face([mix(a, d, u), mix(b, c, u), mix(b, c, v), mix(a, d, v)], tones[i % tones.length], 0, light)
   }
 }
 
@@ -160,18 +189,27 @@ function crossRoof(f) {
   }
 }
 
-function chimney({ box }, x, d, w, depth, top) {
+function chimney({ box, face }, wall, x, d, w, depth, top) {
   const l = x - w / 2, r = x + w / 2, a = -d - depth / 2, b = -d + depth / 2
-  box(l - 0.023, top - 2.86, a - 0.025, r + 0.023, top - 1.89, b + 0.025, 0x605957)
-  box(l, top - 2.12, a, r, top - 0.18, b, brick)
-  for (let y = top - 2.07; y < top - 0.22; y += 0.091) {
-    box(l - 0.008, y, a - 0.008, r + 0.008, y + 0.012, b + 0.008, 0xa57260)
-  }
+  // Return the bond around the corner, with separate coordinates on each face.
+  const sides = [wall(l, -b, r, -b), wall(r, -b, r, -a), wall(r, -a, l, -a), wall(l, -a, l, -b)]
+  for (const side of sides) panel(side, 0, top - 2.12, side.length, top - 0.18, 0, brick, brickFace)
+  box(l - 0.023, top - 2.86, a - 0.025, r + 0.023, top - 1.89, b + 0.025, 0x5f6069)
+  box(l - 0.015, top - 0.327, a - 0.015, r + 0.015, top - 0.214, b + 0.015, 0x69413b)
   box(l - 0.035, top - 0.206, a - 0.032, r + 0.035, top - 0.148, b + 0.032, stone)
-  for (const u of [l + 0.09, r - 0.128]) {
-    for (const v of [a + 0.076, b - 0.118]) box(u, top - 0.17, v, u + 0.038, top, v + 0.042, ink)
+  // Screen set back from the cap, under the turned-down lid.
+  box(l + 0.082, top - 0.148, a + 0.073, r - 0.082, top, b - 0.073, 0x5c5e61)
+  for (const u of [l + 0.064, r - 0.105]) {
+    for (const v of [a + 0.054, b - 0.095]) box(u, top - 0.15, v, u + 0.041, top, v + 0.041, shade)
   }
-  box(l + 0.017, top - 0.01, a + 0.01, r - 0.017, top + 0.044, b - 0.01, 0x5a5652)
+  const rim = (inset, t) => [[l + inset, t, a + inset], [r - inset, t, a + inset],
+    [r - inset, t, b - inset], [l + inset, t, b - inset]]
+  const outer = rim(0.01, top - 0.021), inner = rim(0.082, top + 0.044)
+  face(inner, 0x68686b)
+  for (let i = 0; i < 4; i++) {
+    const j = (i + 1) % 4
+    face([outer[i], outer[j], inner[j], inner[i]], 0x52535a)
+  }
 }
 
 // Keep the walk between the planted groups open. Taper the soil below
@@ -212,10 +250,18 @@ function garden({ face }) {
 
 function porch(f, entry) {
   const { box } = f
-  box(7.28, -1.15, -1.43, 10.32, 0.321, 0.147, 0x949593)
-  box(7.27, 0.321, -1.43, 10.36, 0.374, 0.178, 0x75777a)
+  // Notch the landing at the corner drain instead of burying its foot.
+  box(7.28, -1.15, -1.43, 7.45, 0.321, 0.003, 0x949593)
+  box(7.45, -1.15, -1.43, 10.32, 0.321, 0.147, 0x949593)
+  box(7.27, 0.321, -1.43, 7.44, 0.374, 0.013, 0x75777a)
+  box(7.44, 0.321, -1.43, 10.36, 0.374, 0.178, 0x75777a)
   box(8.797, 0.373, -1.374, 9.823, 0.399, -0.864, 0x967451)
-  for (const x of [7.347, 10.213]) box(x, 0.372, 0.003, x + 0.138, 2.521, 0.14, trim)
+  box(10.213, 0.372, 0.003, 10.351, 2.521, 0.14, trim)
+  // Left of the porch the white strip continues past the landing to a dark
+  // foot. Bring the downpipe around the rake and strap it to the corner.
+  box(7.298, 0.094, 0.035, 7.397, 3.369, 0.143, trim)
+  box(7.284, -0.03, 0.029, 7.411, 0.109, 0.158, edge)
+  for (const y of [0.608, 2.918, 3.313]) box(7.285, y, 0.029, 7.41, y + 0.052, 0.153, seam)
   box(7.25, 2.474, -1.439, 10.46, 2.549, 0.257, shade)
   box(7.25, 2.523, 0.163, 10.46, 2.596, 0.269, trim)
   box(7.24, 2.586, 0.181, 10.47, 2.628, 0.286, stone)
@@ -261,8 +307,8 @@ export function draw(batch, { ring }) {
   f.box(13.481, 2.806, -11.944, 17.311, 3.019, -8.022, slate)
   gable(f)
   crossRoof(f)
-  chimney(f, 2.935, 0.795, 1.091, 0.572, 8.85)
-  chimney(f, 5.936, 9.034, 0.778, 1.468, 10.18)
+  chimney(f, wall, 2.935, 0.795, 1.091, 0.572, 8.85)
+  chimney(f, wall, 5.936, 9.034, 0.778, 1.468, 10.18)
   porch(f, entry)
   garden(f)
 }

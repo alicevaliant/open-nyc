@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { loadHouseTile, packHouse, assertTriangleAreas, depthHit } from '../../../support/house-mesh.js'
+import { loadHouseTile, packHouse, assertTriangleAreas, depthHit, inwardPoints } from '../../../support/house-mesh.js'
 import { Vector3 } from 'three'
 import { features } from '../../../src/tiles.js'
 import { TILE } from '../../../src/geo.js'
@@ -61,6 +61,32 @@ test('narrow lights, turned-down ribbon and recessed entrance behind the Bell pi
   near(entry.distance, 8.02, 0.02)
   assert.ok(entry.kind > 9.125)
   near(hit(35, 2.7, 0.43, -1, 0, 0).distance, 4.62, 0.02)
+})
+
+test('23rd Avenue: four high lights with projecting mullions and continuous sill before the drop', () => {
+  for (let i = 0; i < 4; i++) {
+    const x = 22.74 + 1.455 * i
+    near(hit(x, 3.76, -0.3).d, -0.025)
+    near(hit(x + 0.71, 3.76, -0.3).d, 0.153)
+    near(hit(x + 0.71, 3.35, -0.3).d, -0.091)
+  }
+  near(hit(29.15, 3.35, -0.3).d, 0.153)
+})
+
+test('Bell return: divided light and projecting shelf beside the high inset strip', () => {
+  const side = inwardPoints(position, [spec.ring[5], spec.ring[6]])
+  const bell = (x, y) => depthHit(side, index, detail, [x, y, -0.5], [0, 0, 1])
+  for (const y of [2.25, 3.54]) {
+    const pane = bell(12.72, y)
+    near(pane.d, 0.25)
+    assert.ok(pane.kind > 9.125)
+  }
+  near(bell(12.72, 2.67).d, 0.076)
+  near(bell(12.72, 1.89).d, -0.244)
+  near(bell(12.72, 1.55).d, 0.25)
+  near(bell(15.4, 2.96).d, 0, 0.012)
+  near(bell(15.4, 3.54).d, 0.25)
+  near(bell(15.4, 4).d, -0.092)
 })
 
 test('stair treads climb to the canopy with the approach left clear', () => {

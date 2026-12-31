@@ -1,5 +1,7 @@
 import earcut from 'earcut'
-import { rowFrame } from '../../row-frame.js'
+import { rectReveal } from '../../kit/sash.js'
+import { archHead } from '../../kit/arches.js'
+import { brickFace, rowFrame } from '../../row-frame.js'
 import { frontPlan } from '../../kit/plan.js'
 
 const brick = 0x87594a, edge = 0xcaba9f, stone = 0xb0a18e, shade = 0x776b5d
@@ -8,20 +10,20 @@ const dark = 0x292728, trim = 0xdfcfb4, roof = 0x736e68
 // The tall body stops well short of both ends of the map outline.
 function terraces({ face, box }, ring) {
   const outline = frontPlan(ring)
-  function tier(plan, low, high) {
+  function tier(plan, low, high, openFront = false) {
     const cap = plan.map(([x, z]) => [x, high, z])
     const indices = earcut(plan.flat())
     for (let i = 0; i < indices.length; i += 3) face(indices.slice(i, i + 3).map((k) => cap[k]), roof)
-    for (let i = 0; i < plan.length; i++) {
+    for (let i = openFront ? 1 : 0; i < plan.length; i++) {
       const [x, z] = plan[i], [X, Z] = plan[(i + 1) % plan.length]
       face([[x, low, z], [X, low, Z], [X, high, Z], [x, high, z]], brick, 0, z === 0 && Z === 0 ? 1 : 0.78)
     }
   }
   tier(outline, -1.35, 6.05)
   const lower = [outline[0], outline[1], [20.94, -15.2], [18.95, -15.2], [18.7, -30.2], [1.6, -30.2], ...outline.slice(4)]
-  tier(lower, 6.05, 15.23)
+  tier(lower, 6.05, 15.23, true)
   const mid = [...lower.slice(0, 4), [18.74, -28.5], [3.52, -28.5], ...outline.slice(5)]
-  tier(mid, 15.23, 25.02)
+  tier(mid, 15.23, 25.02, true)
   const upper = [[-0.08, -2.5], [21.22, -2.5], ...mid.slice(2, 4), [18.78, -25.65], [3.51, -25.65], ...outline.slice(6)]
   tier(upper, 25.02, 35.98)
   box(5.56, 25.02, -2.53, 15.74, 31.51, 0, brick)
@@ -46,27 +48,23 @@ export function draw(batch, spec) {
     box(l, y - 0.24, z - 0.06, r, y - 0.13, z + 0.27, shade)
     box(l - 0.045, y - 0.13, z - 0.08, r + 0.045, y, z + 0.39, trim)
   }
-  function sash(x, y, w, h, z = 0) {
+  function sash(x, y, w, h, z = 0, recess = 0) {
     const a = x - w / 2, b = x + w / 2
-    panel(a, y, b, y + h, z + 0.019, dark)
+    const back = recess ? z - recess : z + 0.019
+    panel(a, y, b, y + h, back, dark)
     for (const j of [0, 1]) {
-      const pane = (Math.round(3 * x + y) + j) % 3 ? 0x587076 : 0x6c7e83
-      panel(a + 0.095, y + j * h / 2 + 0.066, b - 0.095, y + (j + 1) * h / 2 - 0.047, z + 0.035, pane, 9.25)
+      const pane = y < 12 ? 0x42464a : (Math.round(3 * x + y) + j) % 3 ? 0x687578 : 0x819092
+      panel(a + 0.095, y + j * h / 2 + 0.066, b - 0.095, y + (j + 1) * h / 2 - 0.047, back + 0.016, pane, 9.25)
     }
-    for (const t of [a, b]) box(t - 0.044, y, z, t + 0.044, y + h, z + 0.108, shade)
-    box(a - 0.1, y - 0.077, z, b + 0.1, y + 0.016, z + 0.18, trim)
+    if (!recess) for (const t of [a, b]) box(t - 0.044, y, z, t + 0.044, y + h, z + 0.108, shade)
+    box(a - 0.1, y - 0.077, z - recess, b + 0.1, y + 0.016, z + 0.18, trim)
   }
-  function arch(x, y, a, b, band, z, inner) {
+  function entryArch(x, y, a, b, band, z) {
     for (let i = 0; i < 20; i++) {
       const point = (k, t) => [x + (a + t) * Math.cos(k * Math.PI / 20), y + (b + t) * Math.sin(k * Math.PI / 20), z]
       const p = point(i, 0), q = point(i + 1, 0)
-      face([[x, y, z], p, q], inner)
+      face([[x, y, z], p, q], dark)
       face([p, point(i, band), point(i + 1, band), q], i % 2 ? edge : trim)
-      if (inner === stone) {
-        const lip = (k, t) => point(k, t).map((value, j) => j === 2 ? value + 0.02 : value)
-        face([lip(i, -0.11), lip(i, -0.07), lip(i + 1, -0.07), lip(i + 1, -0.11)], shade)
-        if (i % 4 === 1) face([lip(i, -0.19), lip(i, -0.12), lip(i + 1, -0.12), lip(i + 1, -0.19)], edge)
-      }
     }
     box(x - 0.093, y + b - 0.05, z - 0.04, x + 0.093, y + b + band + 0.09, z + 0.06, trim)
   }
@@ -83,7 +81,7 @@ export function draw(batch, spec) {
     panel(l + 0.09, 3.53, r - 0.09, 4.92, 0.076, 0x675d53)
   }
   panel(center - 1.47, 0, center + 1.47, 3.43, 0.065, dark)
-  arch(center, 3.43, 1.47, 1.32, 0.19, 0.087, dark)
+  entryArch(center, 3.43, 1.47, 1.32, 0.19, 0.087)
   for (const side of [-1, 1]) {
     const x = center + side * 1.59
     box(x - 0.13, 0, 0, x + 0.13, 3.41, 0.22, edge)
@@ -95,21 +93,58 @@ export function draw(batch, spec) {
     box(center + side * 0.17 - 0.02, 0.87, 0.1, center + side * 0.17 + 0.02, 1.31, 0.16, edge)
   }
   belt(0, width, 6.07)
+  // The two middle tiers share a wall: leave real openings between brick piers.
   const axes = [2.08, 4.29, 7.58, 9.62, 11.66, 13.7, 16.99, 19.2]
-  for (const x of axes) {
-    if (Math.abs(x - center) > 1.2) {
-      sash(x, 6.21, 1.28, 2.01)
-      arch(x, 8.22, 0.59, 0.62, 0.16, 0.134, stone)
+  const masonry = (l, y, r, h) => panel(l, y, r, h, 0, 0x775346, brickFace)
+  let bottom = 6.05
+  function course(y, height, lights, depth, lining) {
+    masonry(0, bottom, width, y)
+    let left = 0
+    for (const [x, span] of lights) {
+      const a = x - span / 2, b = x + span / 2
+      masonry(left, y, a, y + height)
+      rectReveal(f, a, y, b, y + height, { to: -depth, color: lining, light: [1, 0.78, 0.5, 0.65] })
+      if (height < 1) panel(a, y, b, y + height, -depth, 0x302d2b)
+      else sash(x, y, span, height, 0, depth)
+      left = b
     }
-    for (const y of [9.45, 12.69, 15.93, 19.17, 22.41]) sash(x, y, 1.25, 1.94)
-    box(x - 0.095, 24.35, 0, x + 0.095, 24.89, 0.09, edge)
+    masonry(left, y, width, y + height)
+    bottom = y + height
   }
-  for (const dx of [-1.19, 0, 1.19]) sash(center + dx, 6.21, dx ? 0.83 : 1.27, 2.01)
-  arch(center, 8.22, 1.57, 0.73, 0.16, 0.14, stone)
-  for (const [i, levels] of [[0, [12.2, 21.89]], [1, [21.89]], [2, [21.89]], [3, [12.2, 15.45, 18.7]],
-    [4, [12.2, 21.89]], [5, [15.45, 18.7]], [6, [12.2, 15.45, 18.7, 21.89]], [7, [15.45, 18.7]]]) {
-    for (const y of levels) panel(axes[i] - 0.43, y, axes[i] + 0.43, y + 0.31, 0.035, 0x433934)
+
+  // Six round hoods and a single broad head over the central three lights.
+  const singles = [axes[0], axes[1], axes[2], axes[5], axes[6], axes[7]]
+  const triplet = [[center - 1.19, 0.83], [center, 1.27], [center + 1.19, 0.83]]
+  const lights = [...singles.map(x => [x, 1.28]), ...triplet].sort(([a], [b]) => a - b)
+  course(6.21, 2.01, lights, 0.235, shade)
+  for (const x of [...singles, center]) {
+    const radius = x === center ? 1.46 : 0.48, rise = x === center ? 0.62 : 0.53
+    archHead(f, { x, spring: 8.22, radius, rise, segments: x === center ? 20 : 12 }, ({ fan, band }) => {
+      fan(0.09, stone)
+      band(0, 0.09, 0.06, 0.155, edge)
+      band(0.06, 0.155, 0.12, 0.11, shade)
+      band(0.12, 0.11, 0.18, 0.19, edge)
+      band(0.18, 0.19, 0.27, 0.19, trim)
+      band(0.27, 0.19, 0.27, 0, stone)
+    })
+    box(x - 0.09, 8.22 + rise + 0.1, 0, x + 0.09, 8.22 + rise + 0.36, 0.22, edge)
+    box(x - radius - 0.27, 8.16, -0.13, x + radius + 0.27, 8.24, 0.195, edge)
+    for (const sign of [-1, 1]) {
+      const t = x + sign * (radius + 0.205)
+      box(t - 0.06, 6.07, -0.18, t + 0.06, 8.18, 0.12, stone)
+    }
   }
+  for (const offset of [-0.705, 0.705]) box(center + offset - 0.075, 6.07, -0.18, center + offset + 0.075, 8.18, 0.13, edge)
+
+  // Short dark panels below the sills vary by storey, not by a repeated bay.
+  const panels = [[], [0, 3, 4, 6], [3, 5, 6, 7], [1, 3, 5, 7], [0, 1, 2, 4, 6, 7]]
+  const regular = axes.map(x => [x, 1.31])
+  for (const [i, y] of [9.45, 12.69, 15.93, 19.17, 22.41].entries()) {
+    if (i) course(y - 0.49, 0.31, panels[i].map(j => [axes[j], 0.86]), 0.085, shade)
+    course(y, 1.94, regular, 0.205, 0x523a33)
+  }
+  masonry(0, bottom, width, 25.02)
+  for (const x of axes) box(x - 0.095, 24.35, 0, x + 0.095, 24.89, 0.09, edge)
   for (const [l, r, sign] of [[0, 0.44, 1], [5.62, 6.08, 1], [15.19, 15.65, -1], [20.84, width, -1]]) {
     box(l, 6, 0, r, 25.08, 0.083, edge)
     for (let y = 6.11; y < 24.86; y += 0.82) box(l - (sign < 0 ? 0.22 : 0), y, 0, r + (sign > 0 ? 0.22 : 0), y + 0.41, 0.103, edge)

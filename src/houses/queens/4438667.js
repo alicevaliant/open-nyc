@@ -1,16 +1,27 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { sashFrame } from '../../kit/sash.js'
 
 // King Manor, Jamaica. South wall in x; negative z follows the long rear wing.
 const board = 0xe1d4bc, seam = 0xc7bba7, trim = 0xf5eddc, shade = 0xbcae9b
 const glass = 0x3c4147, shutter = 0x262328, ink = 0x1f1e22, roof = 0x463f40
 const bays = [2.6, 5.71, 9.89, 14, 17.79]
 
-function siding(f, l, y, r, h) {
-  panel(f, l, y, r, h, 0, board)
-  for (let i = Math.ceil(y / 0.304); (i + 0.08) * 0.304 < h; i++) {
-    const s = i * 0.304
-    panel(f, l, s, r, s + 0.019, 0.009, seam)
+// Clip the laps at each opening, keeping the same course line through all bays.
+function siding(f, l, y, r, h, porch = false) {
+  const pitch = 0.304
+  for (let i = Math.floor(y / pitch); i * pitch < h; i++) {
+    const bottom = i * pitch, top = (i + 1) * pitch
+    const a = Math.max(y, bottom), b = Math.min(h, top)
+    const edge = (x, v) => [x, v, 0.015 * (top - v) / pitch]
+    // Less light reaches the wall under the deep porch, especially at the head.
+    const light = porch ? 0.88 - 0.09 * a : 1
+    const line = Math.min(b, Math.max(a, top - 0.046))
+    if (a < line) f.face([edge(l, a), edge(r, a), edge(r, line), edge(l, line)], board, 0, light)
+    if (line < b) f.face([edge(l, line), edge(r, line), edge(r, b), edge(l, b)], 0xd4c8b2, 0, light)
+    if (a === bottom) {
+      f.face([[l, a, 0], [r, a, 0], edge(r, a), edge(l, a)], seam, 0, light)
+    }
   }
 }
 
@@ -30,10 +41,11 @@ function windowBay(f, x, y, h) {
       }
     }
   }
-  for (const dx of [-0.166, 0.166]) panel(f, x + dx - 0.02, y, x + dx + 0.02, h, -0.082, trim)
+  // The narrower muntins sit behind the more prominent meeting rail.
+  for (const dx of [-0.166, 0.166]) box(x + dx - 0.03, y, -0.117, x + dx + 0.03, h, -0.082, shade)
   for (let i = 1; i < 4; i++) {
-    const v = y + (h - y) * i / 4, bar = i === 2 ? 0.03 : 0.02
-    panel(f, l, v - bar, r, v + bar, -0.065, trim)
+    const v = y + (h - y) * i / 4, bar = i === 2 ? 0.04 : 0.03
+    box(l, v - bar, -0.117, r, v + bar, -0.065, i === 2 ? board : shade)
   }
   box(l - 0.081, y - 0.062, -0.129, r + 0.081, y + 0.046, 0.139, trim)
   box(l - 0.081, h - 0.039, -0.129, r + 0.081, h + 0.049, 0.106, trim)
@@ -42,16 +54,23 @@ function windowBay(f, x, y, h) {
 function crown(f) {
   // A low segmental pediment springs from the span of the open shutters.
   f.box(8.51, 6.77, 0, 11.27, 6.88, 0.176, trim)
-  const point = (i, y, z) => {
+  // Two bright lips with a shadowed bed between them. Keep the profile
+  // inside the ledge at the springing.
+  const profile = [
+    [6.80, 7.29, 0.084, board], [6.82, 7.35, 0.135, shade], [6.84, 7.41, 0.135, trim],
+    [6.86, 7.47, 0.17, 0x9e907e], [6.88, 7.54, 0.17, trim], [6.88, 7.54, 0, board],
+  ]
+  const point = (i, [y, peak, z]) => {
     const u = i / 10 - 1
-    return [9.89 + 1.141 * u, y + 0.58 * (1 - u * u), z]
+    return [9.89 + 1.141 * u, y + (peak - y) * (1 - u * u), z]
   }
   for (let i = 0; i < 20; i++) {
-    const a = point(i, 6.84, 0.106), b = point(i + 1, 6.84, 0.106)
-    f.face([a, b, [9.89, 6.84, 0.106]], trim)
-    f.face([a, b, point(i + 1, 6.89, 0.169), point(i, 6.89, 0.169)], shade)
-    f.face([point(i, 6.89, 0.169), point(i + 1, 6.89, 0.169), point(i + 1, 6.96, 0.169), point(i, 6.96, 0.169)], trim)
-    f.face([point(i, 6.96, 0.169), point(i + 1, 6.96, 0.169), point(i + 1, 6.96, 0), point(i, 6.96, 0)], board)
+    f.face([point(i, profile[0]), point(i + 1, profile[0]), [9.89, 6.80, 0.084]], board)
+    for (let j = 1; j < profile.length; j++) {
+      const a = profile[j - 1], b = profile[j]
+      const strip = [point(i, a), point(i + 1, a), point(i + 1, b), point(i, b)]
+      f.face(strip, b[3])
+    }
   }
   f.box(9.35, 4.57, 0.02, 10.43, 4.85, 0.055, shade)
   panel(f, 9.41, 4.63, 10.37, 4.79, 0.065, trim)
@@ -59,38 +78,57 @@ function crown(f) {
 
 function door(f) {
   const { box } = f
-  box(8.77, 0.4, -0.17, 11.01, 3.53, 0.02, trim)
-  panel(f, 9.31, 0.54, 10.47, 3.1, 0.036, ink)
+  // The transom sits above the door alone, not across both sidelights.
+  const frame = 0xc5b79f, recess = -0.18
+  sashFrame(f, 8.77, 0.4, 11.01, 3.02, { stiles: [0.125, recess, 0.063, frame] })
+  sashFrame(f, 9.135, 0.4, 10.645, 3.02, { stiles: [0.175, recess, 0.063, frame] })
+  box(8.77, 3.02, recess, 11.01, 3.12, 0.073, frame)
+  box(8.77, 3.39, recess, 11.01, 3.51, 0.094, shade)
+  sashFrame(f, 8.77, 3.12, 11.01, 3.39, { stiles: [0.59, recess, 0.063, shade] })
+  panel(f, 9.31, 0.54, 10.47, 3.02, recess, ink)
   for (const x of [9.41, 9.93]) {
     for (const y of [0.71, 1.5, 2.29]) {
-      box(x, y, 0.027, x + 0.44, y + 0.64, 0.066, 0x363036)
-      panel(f, x + 0.05, y + 0.054, x + 0.39, y + 0.586, 0.078, shutter)
+      box(x, y, recess, x + 0.44, y + 0.64, -0.15, 0x363036)
+      panel(f, x + 0.05, y + 0.054, x + 0.39, y + 0.586, -0.138, shutter)
     }
   }
-  box(10.32, 1.59, 0.066, 10.39, 1.67, 0.123, 0xb99363)
-  panel(f, 9.31, 3.19, 10.47, 3.46, 0.036, glass, 9.375)
-  for (let i = 1; i < 5; i++) {
-    const x = 9.31 + 1.16 * i / 5
-    panel(f, x - 0.012, 3.18, x + 0.012, 3.47, 0.059, trim)
+  box(10.32, 1.59, -0.138, 10.39, 1.67, -0.08, 0xb99363)
+  panel(f, 9.36, 3.12, 10.42, 3.39, recess, glass, 9.375)
+  for (let i = 1; i < 4; i++) {
+    const x = 9.36 + 1.06 * i / 4
+    panel(f, x - 0.012, 3.12, x + 0.012, 3.39, -0.16, shade)
   }
-  for (const x of [8.915, 10.625]) {
-    panel(f, x, 1.43, x + 0.24, 3.02, 0.04, glass, 9.375)
+  for (const x of [8.895, 10.645]) {
+    box(x, 0.4, recess, x + 0.24, 1.43, 0.042, frame)
+    panel(f, x, 1.43, x + 0.24, 3.02, recess, glass, 9.375)
     for (let i = 1; i < 5; i++) {
       const y = 1.43 + i * 1.59 / 5
-      panel(f, x, y - 0.016, x + 0.24, y + 0.016, 0.063, trim)
+      panel(f, x, y - 0.016, x + 0.24, y + 0.016, -0.16, shade)
     }
   }
 }
 
 function elevation(f) {
-  // Leave actual holes behind both sash rows, but not behind the portico.
   const w = 21.61
-  for (const [y, h] of [[0.16, 1.39], [3.25, 4.89], [6.74, 7.9]]) siding(f, 0, y, w, h)
+  // Reserve the entire centre opening between the two inner ground-floor sashes.
+  const left = bays[1] + 0.54, right = bays[3] - 0.54
+  for (const [l, r] of [[0, left], [right, w]]) {
+    siding(f, l, 0.16, r, 1.39)
+    siding(f, l, 3.25, r, 3.51)
+  }
+  siding(f, left, 0.16, 8.77, 3.51, true)
+  siding(f, 11.01, 0.16, right, 3.51, true)
+  siding(f, 8.77, 0.16, 11.01, 0.4, true)
+  siding(f, 0, 3.51, w, 4.89)
+  siding(f, 0, 6.74, w, 7.9)
   for (const [y, h] of [[1.39, 3.25], [4.89, 6.74]]) {
     let last = 0
     for (const x of bays) {
-      if (x === bays[2] && y < 2) continue
-      siding(f, last, y, x - 0.54, h)
+      if (x === bays[2] && y < 2) {
+        last = right
+        continue
+      }
+      if (last < x - 0.54) siding(f, last, y, x - 0.54, h)
       windowBay(f, x, y, h)
       last = x + 0.54
     }
@@ -122,7 +160,7 @@ function portico(f) {
     box(6.23, -0.21, -0.025, 13.55, y, z, 0x75685e)
     box(6.224, y - 0.03, z - 0.09, 13.556, y + 0.006, z + 0.02, 0x908279)
   }
-  box(9.19, 0.395, 0, 10.58, 0.535, 0.46, 0x998572)
+  box(9.19, 0.395, -0.18, 10.58, 0.54, 0.46, 0x998572)
   for (const x of [6.52, 8.52, 11.42, 13.31]) column(f, x)
   box(6.23, 3.51, -0.03, 13.55, 4.12, 2.592, board)
   box(6.18, 3.54, -0.03, 13.6, 3.63, 2.635, trim)
@@ -164,7 +202,7 @@ function gambrel(f) {
     const point = (u, s) => [u, y + (t - y) * s, -d - (e - d) * s]
     for (let j = 0; j < n; j++) {
       const a = j / n, b = (j + 0.82) / n, c = (j + 1) / n
-      const tint = i === 2 || i === 3 ? 0x453f3e : [0x514947, 0x554c49, 0x504847, 0x544b48][j % 4]
+      const tint = i === 2 || i === 3 ? 0x453f3e : [0x484142, 0x4a4342, 0x494241, 0x4c4544][j % 4]
       face([point(-0.16, a), point(21.73, a), point(21.73, b), point(-0.16, b)], tint)
       face([point(-0.16, b), point(21.73, b), point(21.73, c), point(-0.16, c)], roof)
     }

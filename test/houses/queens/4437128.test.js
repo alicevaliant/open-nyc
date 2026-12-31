@@ -56,6 +56,33 @@ test('Four pediments, paired lamp piers and the recessed school doorway', () => 
   near(top(28, -1.35), 6.37)
 })
 
+test('Triple stone heads support each upper spandrel over a recessed sash', () => {
+  for (const x of [20.13, 35.94]) {
+    for (const dx of [-1.507, 0, 1.507]) {
+      const u = x + dx + 0.13
+      for (const head of [8.68, 12.51]) {
+        near(hit(u, head - 0.905, -2).d, 0.029) // meeting rail
+        assert.equal(hit(u, head - 0.2, -2).kind, 9.375)
+        near(hit(u, head + 0.17, -2).d, -0.067)
+        near(hit(u, head + 0.46, -2).d, 0.018)
+      }
+    }
+  }
+})
+
+test('Paired hall sash and keyed inner lintel behind the elliptical canopy', () => {
+  const x = 27.98
+  near(hit(x, 11.64, -2).d, -0.07)
+  for (const dx of [-0.25, 0.25]) near(hit(x + dx, 11.64, -2).d, 0.09)
+  near(hit(x, 3.7, -2).d, 0.097)
+  for (const dx of [-1, 1]) {
+    near(hit(x + dx, 3.7, -2).d, 0.331)
+    near(hit(x + dx, 3.98, -2).d, 0.184)
+  }
+  near(hit(x, 2, -1, 0, 1, 0).y, 4.684)
+  near(hit(x + 2.5, 2, -1, 0, 1, 0).y, 4.45, 0.01)
+})
+
 test('Distinct front, spine and rear decks; northwest and southeast pyramids', () => {
   near(top(6, 4.1), 17.63)
   near(top(20, 13.8), 21.66)

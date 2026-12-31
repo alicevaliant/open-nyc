@@ -1,5 +1,7 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { bars } from '../../kit/bars.js'
+import { trimBands } from '../../kit/trim.js'
 import { lettering } from '../../lettering.js'
 
 // Bay Terrace Library. x increases toward Bell Boulevard; z is out toward
@@ -34,6 +36,25 @@ function light(f, a, b, y) {
   box(a, header - 0.042, -0.161, b, header, 0.018, shade)
 }
 
+// Four high panes share a sill and three mullions. The last stile
+// continues down the face of the brickwork beside the full-height light.
+function ribbon(f) {
+  const sill = 3.386
+  panel(f, 22.74, sill, 28.56, header, -0.153, 0x414445, 9.32)
+  panel(f, 28.56, 1.62, 29.88, header, -0.153, 0x494744, 9.32)
+  bars(f, { x: 22.74, pitch: 1.455, count: 4 }, [
+    [0.048, sill, header, -0.16, 0.004, sash],
+    [0.033, sill, header - 0.065, 0, 0.025, 0x716659],
+  ])
+  for (const x of [28.56, 29.88]) f.box(x - 0.054, 1.62, -0.165, x + 0.054, header, 0.026, sash)
+  trimBands(f, 22.74, 28.53, [
+    [sill - 0.075, sill, 0.015, -0.166, 0.091, cap],
+    [sill, sill + 0.035, 0, -0.159, -0.035, sash],
+  ])
+  f.box(28.56, 1.558, -0.167, 29.88, 1.64, 0.056, cap)
+  f.box(22.74, header - 0.067, -0.161, 29.88, header, 0.023, sash)
+}
+
 function south(f) {
   const { length: w, box } = f
   brick(f, 0, header, w, 5.2)
@@ -49,9 +70,8 @@ function south(f) {
   stair(f)
   brick(f, 18.52, -1.38, 22.74, header)
   brick(f, 22.74, -1.38, 28.56, 3.386)
-  for (const a of [22.74, 24.195, 25.65, 27.105]) light(f, a, a + 1.455, 3.386)
   brick(f, 28.56, -1.38, 29.88, 1.62)
-  light(f, 28.56, 29.88, 1.62)
+  ribbon(f)
   brick(f, 29.88, -1.38, w, header)
   box(0, 5.2, -0.245, w, coping, 0.044, cap)
   plaque(f, 22.53, 29.78)
@@ -91,7 +111,7 @@ function bell(f) {
   plaque(f, 5.15, 16.875)
   box(1.23, 4.312, 0, 1.483, 4.546, 0.089, stone)
   box(1.294, 4.328, 0.054, 1.572, 4.467, 0.275, 0xede8dc)
-  box(0.79, 3.934, -3.396, 10.265, header, 0.021, 0x918370)
+  box(0.79, 3.934, -3.396, 10.265, header, 0.021, 0xb2a994)
   for (const x of [0.675, 10.215]) box(x, landing, -3.473, x + 0.145, 3.945, 0.008, 0x836849)
   box(0.809, landing, -3.489, 10.22, 3.948, -3.354, shade)
   panel(f, 5.68, landing, 9.34, 3.845, -3.33, 0x293337, 9.24)
@@ -99,11 +119,36 @@ function bell(f) {
   for (const y of [1.075, 3.255, 3.859]) box(5.65, y - 0.035, -3.37, 9.37, y + 0.035, -3.206, sash)
   for (const x of [7.395, 7.625]) box(x - 0.015, 1.945, -3.25, x + 0.015, 2.302, -3.175, stone)
   brick(f, 10.245, -1.38, 11.96, header)
-  brick(f, 11.96, -1.38, 13.488, 1.662)
-  light(f, 11.96, 13.488, 1.662)
-  box(11.936, 2.768, -0.155, 13.506, 2.872, 0.053, cap)
-  box(11.934, 1.62, -0.31, 13.506, 1.72, 0.155, stone)
-  brick(f, 13.488, -1.38, w, header)
+  bellReturn(f)
+  brick(f, 17.12, -1.38, w, header)
+}
+
+function bellReturn(f) {
+  // The pale soffit continues past the pier. A dark strip turns above
+  // the brick return; the photograph doesn't resolve panes in this run.
+  f.box(10.265, 3.934, -0.35, 17.12, header, 0.092, 0xb7ad99)
+  brick(f, 13.488, -1.38, 17.12, 3.22)
+  // Follow only the exposed L-shaped reveal; the soffit closes the top.
+  const edge = (x, y, u, v, light) => {
+    f.face([[x, y, 0], [u, v, 0], [u, v, -0.25], [x, y, -0.25]], grout, 0, light)
+  }
+  edge(11.96, 3.934, 11.96, 1.44, 0.8)
+  edge(11.96, 1.44, 13.488, 1.44, 0.84)
+  edge(13.488, 1.44, 13.488, 3.22, 0.72)
+  edge(13.488, 3.22, 17.12, 3.22, 0.84)
+  edge(17.12, 3.22, 17.12, 3.934, 0.72)
+  panel(f, 13.488, 3.22, 17.12, 3.934, -0.25, 0x413d38)
+
+  // A deep foot below the projecting shelf, distinct from the glazed pair.
+  brick(f, 11.96, -1.38, 13.488, 1.44)
+  panel(f, 11.96, 1.44, 13.488, 1.93, -0.25, shade)
+  panel(f, 11.96, 1.93, 13.488, 2.59, -0.25, glass, 9.32)
+  panel(f, 11.96, 2.59, 13.488, 3.934, -0.25, 0x323536, 9.32)
+  for (const x of [11.99, 13.458]) f.box(x - 0.035, 1.93, -0.258, x + 0.035, 3.934, -0.11, sash)
+  trimBands(f, 11.96, 13.488, [
+    [1.84, 1.94, 0.075, -0.26, 0.244, stone],
+    [2.57, 2.734, 0, -0.26, -0.076, cap],
+  ])
 }
 
 function forecourt({ box, face }) {
@@ -153,13 +198,31 @@ function garden(f) {
   const y = (x) => 0.12 + (x - 19.45) * 0.085
   face([[19.45, y(19.45), 0], [29.88, y(29.88), 0], [29.88, y(29.88), 2.18], [19.45, y(19.45), 2.18]], 0x766b41)
   face([[19.45, y(19.45), 2.18], [29.88, y(29.88), 2.18], [29.88, -0.56, 3.11], [19.45, -0.56, 3.11]], 0x787746)
-  face([[19.45, y(19.45), 2.18], [29.88, y(29.88), 2.18], [29.88, y(29.88) - 0.154, 2.289], [19.45, y(19.45) - 0.065, 2.289]], stone)
+  // A pale curb runs beneath the hedge and turns up the bank by the stairs.
+  const curb = (x, z, h) => [x, y(x) + h, z]
+  face([curb(22, 2.11, 0.096), curb(29.88, 2.11, 0.096), curb(29.88, 2.29, 0.096), curb(22, 2.29, 0.096)], stone)
+  face([curb(22, 2.29, 0.096), curb(29.88, 2.29, 0.096), curb(29.88, 2.29, -0.21), curb(22, 2.29, -0.21)], stone)
+  face([curb(22, 2.11, 0.096), curb(29.88, 2.11, 0.096), curb(29.88, 2.11, 0), curb(22, 2.11, 0)], cap)
+  face([curb(29.88, 2.11, 0.096), curb(29.88, 2.29, 0.096), curb(29.88, 2.29, -0.21), curb(29.88, 2.11, -0.21)], cap)
+  for (const x of [21.84, 22]) {
+    face([[x, 0.96, 0], [x, 0.22, 3.11], [x, -0.56, 3.11], [x, 0.22, 0]], cap)
+  }
+  face([[21.84, 0.96, 0], [22, 0.96, 0], [22, 0.22, 3.11], [21.84, 0.22, 3.11]], stone)
+  panel(f, 21.84, -0.56, 22, 0.22, 3.11, stone)
   for (const x of [19.45, 29.88]) face([[x, y(x), 2.18], [x, -0.56, 3.11], [x, -0.56, 2.18]], grout)
-  // Narrow radiating leaves at the corner of the hedge.
-  for (let i = 0; i < 22; i++) {
-    const a = i * 2.4, x = 29.19, z = 1.64, r = 0.401 + (i % 4) * 0.102
-    const tip = [x + r * Math.cos(a), 1.73 + (i % 5) * 0.148, z + r * Math.sin(a)]
-    face([[x - 0.071, 0.871, z], [x + 0.071, 0.871, z], tip], i % 2 ? 0x58643d : 0x7e8847)
+  // The leaf clusters rise above a tawny base and fan out across the
+  // end of the hedge, rather than radiating from one point at ground level.
+  for (const [x, z, h] of [[29.18, 1.64, 1.53], [29.45, 0.76, 1.68]]) {
+    for (let i = 0; i < 18; i++) {
+      const a = i * 2.4, u = Math.cos(a), v = Math.sin(a)
+      const point = (r, height, w) => [x + r * u - w * v, height, z + r * v + w * u]
+      const root = point(0.065, h, 0), spread = 0.27 + (i % 4) * 0.106
+      face([point(0.245, 0.93, -0.096), point(0.245, 0.93, 0.096), root], i % 2 ? 0x836d45 : 0x68593c)
+      const left = point(spread / 2, h + 0.39, -0.074), right = point(spread / 2, h + 0.39, 0.074)
+      const tint = [0x596837, 0x81934d, 0x536844][i % 3]
+      face([root, left, right], tint, 0, 0.8)
+      face([right, left, point(spread, h + 1.14 - spread, 0)], tint)
+    }
   }
   for (const x of [19.45, 29.88]) face([[x, y(x), 0], [x, y(x), 2.18], [x, -0.56, 2.18], [x, -0.56, 0]], grout)
   for (let i = 0; i < 7; i++) {

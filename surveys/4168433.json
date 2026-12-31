@@ -61,7 +61,7 @@
         960,
         640
       ],
-      "observed": "A swept gable to the left of a small white porch with a low, flared roof. Two brick stacks with gray vent caps. Cream, notched siding. Small high sash, red shutters, unshuttered sidelights and recessed glazed door. Black lamp and dark plaque. Shrubs mask the left base, right sash and house end."
+      "observed": "A swept gable to the left of a small white porch with a low, flared roof. Two brick stacks with gray vent caps. Cream, notched siding. Small high sash, red shutters, unshuttered sidelights and recessed glazed door. Horizontal blinds show through the divided lights on the right. The rightmost window has three panes across, two rows above and two below the meeting rail; its left shutter has two crosspieces. A narrow white run under the left gutter continues past the porch to a dark foot, unlike the square post at right. Black lamp and dark plaque. Shrubs mask the left base, right sash and house end."
     }
   ],
   "fit": {
@@ -157,7 +157,7 @@
       ]
     ],
     "secondary": "Front stack x 2–4, d 0–2: 7 high returns above 7.2 m, max 8.84. Second x 4–7, d 7–10: 11 above 8.71, max 10.27. Two vent caps drawn at 8.894 and 10.224 m. Profile breaks and roof intersections interpreted from strips and image. The low north return is an envelope near 3 m, not a validated plane; 51 samples in x 13.67–16.73, d 8.59–11.65 mix apparent canopy with roof (P10/P90 2.8/14.84).",
-    "meshCheck": "Vertical rays against the packed model intersected at all 700 in-ring class 1 and 17 samples. Median absolute error 0.171 m, 511 within 0.5 m; 90th percentile 3.786 m. This whole-house in-sample result is weaker than the main pitches, particularly near vegetation and boundaries.",
+    "meshCheck": "Vertical rays against the packed model intersected at all 700 in-ring class 1 and 17 samples. Median absolute error 0.170 m, 511 within 0.5 m; 90th percentile 3.786 m. This whole-house in-sample result is weaker than the main pitches, particularly near vegetation and boundaries. The revised mesh projects the first shuttered meeting rail right of the porch at (631,386) against about (630,386); the dark foot by the left corner projects at (329,509) against about (334,509).",
     "camera": "Approximate pinhole at x,y,d = 13.821,2.254,-6.860, focal 623.17 px centered on (480,320). Yaw -0.52697 rad from d toward x, up 0.05239, clockwise roll -0.02607. Controls [x,y,d,u,v] on silhouette, stacks and porch. Median 6.39 px, worst 10.99 after refining the porch and rake offsets. The fitted eye height is uncertain. Compared a projection of the packed mesh with the photo; moved the attic sash left and lantern right to reduce both horizontal center misses from 8 to under 3 px. Nine additional approximate centers within 6 px, not independent checks.",
     "controls": [
       [
@@ -306,6 +306,6 @@
   },
   "caveats": [
     "One winter view. The gable light, window sills, entrance and garden are fitted by eye and projection, not an interior or landscape survey. No plaque wording inferred.",
-    "The low return and rear roof are less certain under trees. Hidden wall treatments, rear openings, shutter and shingle subdivisions, garden taper and porch depth are interpretations. The file geotag is not a usable camera solution."
+    "The low return and rear roof are less certain under trees. Hidden wall treatments, rear openings, shutter and shingle subdivisions, garden taper and porch depth are interpretations. The corner strip reads as a downpipe. Its clips, sash offsets, door panel depths, brick bond and vent profiles are inferred; the second stack is partly hidden. The file geotag is not a usable camera solution."
   ]
 }

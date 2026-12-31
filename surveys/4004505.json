@@ -45,7 +45,7 @@
         768
       ],
       "sha256": "14faed3ebb133a9d1fabe433e98b95d66d03127c7150d41aefe78b1950a72a8e",
-      "observed": "Five tall upper sashes in red brick, light heads and sills, unit in the rightmost window. Raised ends to the pale parapet. One deeply inset red apparatus door with two pairs of narrow dark lights; paired red lamps, granite bases, tablet and a stepped stone frame reading ENGINE 261 / HOOK & LADDER 116. One opening and a projecting box visible in the left return."
+      "observed": "Five tall upper sashes in red brick, light heads and sills, unit in the rightmost window. Dark meeting rails divide the sashes near mid-height. The center lower pane is pale blue against darker neighbors; the last upper pane looks warmer. Raised ends to the pale parapet. One deeply inset red apparatus door with two pairs of narrow dark lights in thin red rims. The red darkens below the head and a dark strip runs along the foot. Paired red lamps with metal ends, stepped recesses in the pier caps, granite bases, tablet and a stepped stone frame reading ENGINE 261 / HOOK & LADDER 116. One opening and a projecting box visible in the left return."
     }
   ],
   "fit": {
@@ -99,7 +99,7 @@
         8.825
       ]
     ],
-    "photoPlane": "Approximate 10.556 × 10 m wall from upper left clockwise: (198,35), (741,206), (804,692), (134,780); left base extrapolated, top corners partly obscured. Corrected top-right estimate from y=222 to align the five window heads at 7.67–7.69 m. Sill line 5.47–5.59, door head 3.64–3.68. Door and windows set behind masonry, depths inferred."
+    "photoPlane": "Approximate 10.556 × 10 m wall from upper left clockwise: (198,35), (741,206), (804,692), (134,780); left base extrapolated, top corners partly obscured. Corrected top-right estimate from y=222 to align the five window heads at 7.67–7.69 m. Sill line 5.47–5.59, door head 3.64–3.68. Door and windows set behind masonry, depths inferred. The four door lights center near (399,624), (465,621), (580,614), (631,611) px. Approximate perspective projection with the image center as principal point places the lights within 3 px of those marks and the five meeting rails near y=285,301,315,328,339 px."
   },
-  "caveats": "2019 exterior only; no assertion about current company occupancy. Obscured end caps, narrow left return, rooftop boxes and recess depths approximate. Other walls otherwise plain; no temporary banners, overhead wiring, gate or alley furniture."
+  "caveats": "2019 exterior only; no assertion about current company occupancy. Obscured end caps, narrow left return, rooftop boxes and recess depths approximate. The relative sash and door-light setbacks are inferred; pane tones and the shade at the door head reflect this view only. Other walls otherwise plain; no temporary banners, overhead wiring, gate or alley furniture."
 }

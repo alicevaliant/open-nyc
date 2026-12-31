@@ -55,8 +55,9 @@ test('Clintonville: nave and cross vault, apse and lower onion profile', () => {
   assert.equal(top(6, -5.7), undefined)
 })
 
+const south = (d, y) => hit(20, y, d, [-1, 0, 0])
+
 test('The two round-ended south lights and separate doors project off the transept and west corner', () => {
-  const south = (d, y) => hit(20, y, d, [-1, 0, 0])
   for (const d of [14.13, 16.45]) {
     const center = south(d, 8)
     assert.equal(center.kind, 9.375)
@@ -68,4 +69,27 @@ test('The two round-ended south lights and separate doors project off the transe
   close(south(15.15, 2.75).x, 13.895)
   close(south(1.32, 2.75).x, 13.445)
   close(front(6.5, 2.75).d, -0.135)
+})
+
+test('Three hanging scallops above the lights, blind panels beside them', () => {
+  for (const [d, y] of [[13.17, 11.19], [15.43, 11.04], [17.69, 10.89]]) {
+    close(south(d, y + 0.2).x, 13.79) // inset field
+    close(south(d, y).x, 13.88) // curved lip
+    close(south(d, y - 0.2).x, 13.76) // plain spandrel
+  }
+  for (const [center, rim] of [[11.98, 12.99], [18.92, 17.89]]) {
+    close(south(center, 8).x, 13.79)
+    close(south(rim, 8).x, 13.88)
+  }
+})
+
+test('Silver sheets flare towards the drip, with raised seams and staggered laps', () => {
+  close(south(3.86, 3.15).x, 13.25, 0.02)
+  close(south(3.86, 8.9).x, 12.04, 0.02)
+  for (const d of [3.45, 4.27, 5.09, 9.19]) {
+    assert.ok(south(d, 6.15).x > south(d + 0.2, 6.15).x + 0.03)
+  }
+  // Same two heights straddle a lap only in the first sheet.
+  assert.ok(south(3.86, 4.38).x > south(3.86, 4.25).x)
+  assert.ok(south(4.68, 4.38).x < south(4.68, 4.25).x)
 })

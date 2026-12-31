@@ -1,10 +1,13 @@
-import { rowFrame } from '../../row-frame.js'
+import { brickFace, rowFrame } from '../../row-frame.js'
+import { archHead } from '../../kit/arches.js'
+import { roundel } from '../../kit/roundels.js'
+import { rectReveal } from '../../kit/sash.js'
 import { panel } from '../../kit/panel.js'
 import { lettering } from '../../lettering.js'
 
-const brick = 0x914537, darkBrick = 0x713c32, mortar = 0xb47a65
+const brick = 0x854337, darkBrick = 0x713c32, mortar = 0xb47a65
 const stone = 0xd9cbb5, trim = 0xebe1cb, grey = 0xab9c91, base = 0x91847e
-const iron = 0x302f2d, glass = 0x746e58, wood = 0x874522, blue = 0x244752
+const iron = 0x302f2d, glass = 0x92815d, wood = 0x9e572e, blue = 0x203e49
 
 function roof({ box, face, length: w }) {
   function slope(l, r, a, b, y, h, floor, color) {
@@ -41,14 +44,14 @@ function head({ face }, x, y, radius, inner, z, door) {
   for (let i = 0; i < n; i++) {
     const a = arc(i, radius, z), b = arc(i + 1, radius, z)
     const p = arc(i, outer, z), q = arc(i + 1, outer, z)
-    face([[p[0], p[1], 0.273], [q[0], q[1], 0.273], [q[0], 5.37, 0.273], [p[0], 5.37, 0.273]], brick)
+    face([[p[0], p[1], 0.273], [q[0], q[1], 0.273], [q[0], 5.37, 0.273], [p[0], 5.37, 0.273]], brick, brickFace)
     if (door) face([p, q, [q[0], q[1], 0.273], [p[0], p[1], 0.273]], grey)
-    face([a, b, q, p], door ? stone : mortar)
+    face([a, b, q, p], door ? grey : mortar)
     if (!door) face([arc(i + 0.06, radius, z + 0.011), arc(i + 0.94, radius, z + 0.011),
       arc(i + 0.94, outer, z + 0.011), arc(i + 0.06, outer, z + 0.011)], darkBrick)
     face([a, b, arc(i + 1, radius, inner), arc(i, radius, inner)], door ? grey : darkBrick)
-    face([arc(i, radius, inner), arc(i + 1, radius, inner), [x, y, inner]], door ? wood : glass)
-    const r = radius - 0.071
+    face([arc(i, radius, inner), arc(i + 1, radius, inner), [x, y, inner]], door ? wood : glass, door ? 0 : 9.25)
+    const r = door ? radius - 0.071 : 0.445
     face([arc(i, radius, inner + 0.025), arc(i + 1, radius, inner + 0.025),
       arc(i + 1, r, inner + 0.025), arc(i, r, inner + 0.025)], door ? iron : blue)
   }
@@ -66,29 +69,41 @@ function star(f, x, y, z, r) {
   for (let i = 0; i < 6; i++) f.face([point(i, 0.85 * r), point(i + 2, 0.85 * r), point(i + 2, 0.6 * r), point(i, 0.6 * r)], blue)
 }
 
+// Keep the running bond in the same wall coordinates through the arch spandrels.
+function brickPanel(f, l, r, top) {
+  panel(f, l, 1.163, r, top, 0.273, brick, brickFace)
+  rectReveal(f, l, 1.163, r, top, { from: 0.273, to: -0.78, color: darkBrick })
+}
+
 function lower(f, x, door) {
   const { box } = f, r = door ? 0.97 : 0.657, s = door ? 3.34 : 3.43
   const z = door ? 0.521 : 0.273, inner = door ? -0.65 : 0.017
   const outer = r + (door ? 0.235 : 0.22)
   for (const sign of [-1, 1]) {
     const a = sign === 1 ? x + outer : x - 1.94, b = sign === 1 ? x + 1.94 : x - outer
-    box(a, 1.163, -0.782, b, 5.37, 0.273, brick)
+    brickPanel(f, a, b, 5.37)
     const l = sign === 1 ? x + r : x - outer, h = l + outer - r
-    box(l, door ? 0.586 : 1.163, -0.78, h, s, z, door ? stone : brick)
-    for (let i = 0; i < 47; i++) {
-      const t = 1.219 + i * 0.089
-      const gap = t > s ? Math.sqrt(Math.max(0, outer * outer - (t - s) ** 2)) : door ? outer : r
-      panel(f, sign > 0 ? x + gap : a, t, sign > 0 ? b : x - gap, t + 0.009, 0.286, mortar)
-    }
+    if (door) box(l, 0.586, -0.78, h, s, z, grey)
+    else brickPanel(f, l, h, s)
   }
   head(f, x, s, r, inner, z, door)
   if (door) return
+  // Pale frame inside the brick reveal, then a blue border around the amber field.
+  archHead(f, { x, spring: s, radius: r, segments: 24 }, ({ band }) => {
+    band(0, 0.185, -0.068, 0.185, stone)
+    band(-0.068, 0.185, -0.068, inner, grey)
+  })
   panel(f, x - r, 1.16, x + r, s, inner, glass, 9.25)
-  for (let i = -3; i <= 3; i++) {
-    const t = x + i * 0.195
-    panel(f, t - 0.009, 1.17, t + 0.009, s + Math.sqrt(r * r - (t - x) ** 2) - 0.06, 0.034, blue)
+  for (const a of [x - r, x + r - 0.068]) box(a, 1.17, inner, a + 0.068, s, 0.185, stone)
+  for (const a of [x - r, x + 0.445]) panel(f, a, 1.17, a + r - 0.445, s, inner + 0.025, blue)
+  for (const i of [-1.5, -0.5, 0.5, 1.5]) {
+    const t = i * 0.178
+    panel(f, x + t - 0.009, 1.17, x + t + 0.009, s + Math.sqrt(0.445 ** 2 - t ** 2), 0.034, blue)
   }
-  for (const y of [1.45, 1.9, 2.32, 2.76, 3.2, 3.45]) panel(f, x - r, y, x + r, y + 0.018, 0.046, blue)
+  for (const y of [1.45, 1.9, 2.24, 2.85, 3.17, 3.45]) panel(f, x - 0.445, y, x + 0.445, y + 0.018, 0.046, blue)
+  roundel(f, { x, y: 1.74, scaleX: 1.75, segments: 16 }, ({ band }) => {
+    band(0.175, 0.067, 0.099, 0.067, blue)
+  })
   star(f, x, 3.02, 0.065, 0.222)
   box(x - r, 2.464, 0.012, x + r, 2.537, 0.115, grey)
   for (let i = -4; i <= 4; i++) {
@@ -96,6 +111,50 @@ function lower(f, x, door) {
     box(t - 0.017, 1.17, 0.253, t + 0.017, 1.98, 0.301, iron)
   }
   for (const y of [1.226, 1.84]) box(x - r, y, 0.241, x + r, y + 0.041, 0.325, iron)
+}
+
+function portal(f, x) {
+  // Two beads project from the darker face of the arch and run down both jambs.
+  archHead(f, { x, spring: 3.34, radius: 0.97, segments: 24 }, ({ band }) => {
+    band(0, 0.521, 0, 0.569, grey)
+    band(0, 0.569, 0.046, 0.569, trim)
+    band(0.046, 0.569, 0.046, 0.521, stone)
+    band(0.177, 0.521, 0.177, 0.609, base)
+    band(0.177, 0.609, 0.235, 0.609, trim)
+    band(0.235, 0.609, 0.235, 0.521, stone)
+  })
+  for (const sign of [-1, 1]) {
+    const at = (u) => x + sign * u
+    for (const [a, b, z] of [[0.97, 1.016, 0.569], [1.147, 1.205, 0.609]]) {
+      f.box(Math.min(at(a), at(b)), 0.586, 0.521, Math.max(at(a), at(b)), 3.34, z, trim)
+    }
+    // Stone ribbons turn down towards their ends, either side of the shield.
+    const ribbon = [[0.19, 4.84, 5.11], [0.55, 4.81, 5.08], [1.1, 4.83, 5.07],
+      [1.31, 4.78, 5.03], [1.43, 4.57, 4.86]]
+    for (let i = 1; i < ribbon.length; i++) {
+      const [l, a, b] = ribbon[i - 1], [r, c, d] = ribbon[i]
+      const p = [at(l), a, 0.51], q = [at(r), c, 0.51]
+      f.face([p, q, [at(r), d, 0.51], [at(l), b, 0.51]], stone)
+      if (i === ribbon.length - 1) f.face([q, [at(r), d, 0.51], [at(r), d, 0.273], [at(r), c, 0.273]], grey)
+      f.face([p, q, [at(r), c, 0.273], [at(l), a, 0.273]], base)
+      f.face([[at(l), b, 0.51], [at(r), d, 0.51], [at(r), d, 0.273], [at(l), b, 0.273]], trim)
+    }
+    disc(f, at(0.24), 5.212, 0.666, 0.098, grey)
+  }
+  const outline = [[4.46, 0.04], [4.59, 0.28], [4.79, 0.235], [5.22, 0.341], [5.38, 0.16]]
+  for (let i = 1; i < outline.length; i++) {
+    const [y, a] = outline[i - 1], [h, b] = outline[i]
+    f.face([[x - a, y, 0.638], [x + a, y, 0.638], [x + b, h, 0.638], [x - b, h, 0.638]], stone)
+    for (const s of [-1, 1]) f.face([[x + s * a, y, 0.273], [x + s * b, h, 0.273],
+      [x + s * b, h, 0.638], [x + s * a, y, 0.638]], grey)
+  }
+  for (const [y, a] of [outline[0], outline.at(-1)]) {
+    f.face([[x - a, y, 0.273], [x + a, y, 0.273], [x + a, y, 0.638], [x - a, y, 0.638]], grey)
+  }
+  roundel(f, { x, y: 4.939, scaleX: 0.64, segments: 16 }, ({ band, disc }) => {
+    band(0.304, 0.65, 0.247, 0.702, base)
+    disc(0.247, 0.702, stone)
+  })
 }
 
 function entry(f, x) {
@@ -111,8 +170,8 @@ function entry(f, x) {
     const c = x + sign * 0.48, l = x + sign * 1.377, a = x + sign * 0.946
     for (let i = 0; i < 4; i++) {
       const y = 0.782 + i * 0.573
-      box(c - 0.316, y, -0.669, c + 0.316, y + 0.461, -0.573, darkBrick)
-      panel(f, c - 0.229, y + 0.054, c + 0.229, y + 0.407, -0.551, i < 2 ? wood : 0x504134)
+      box(c - 0.316, y, -0.669, c + 0.316, y + 0.461, -0.573, 0xb17848)
+      panel(f, c - 0.229, y + 0.054, c + 0.229, y + 0.407, -0.551, i < 2 ? 0x674632 : 0x40392f)
     }
     box(c - 0.36 * sign - 0.027, 1.61, -0.663, c - 0.36 * sign + 0.027, 1.97, -0.466, iron)
     box(l - 0.324, -0.54, 0.36, l + 0.324, 0.705, 1.829, base)
@@ -128,13 +187,8 @@ function entry(f, x) {
     box(l - 0.141, 2.804, 0.262, l + 0.141, 3.312, 0.68, iron)
     for (const dx of [-0.049, 0.049]) panel(f, l + dx - 0.028, 2.892, l + dx + 0.028, 3.215, 0.7, stone)
     box(l - 0.041, 3.29, 0.478, l + 0.041, 3.406, 0.575, iron)
-    const end = x + sign * 1.329
-    box(Math.min(x, end), 4.829, 0.27, Math.max(x, end), 5.064, 0.605, stone)
-    disc(f, end, 4.827, 0.621, 0.141, grey)
   }
-  box(x - 0.27, 4.461, 0.273, x + 0.27, 5.337, 0.638, stone)
-  disc(f, x, 4.936, 0.669, 0.253, grey)
-  disc(f, x, 4.936, 0.691, 0.172, stone)
+  portal(f, x)
 }
 
 function upper(f, x, bay) {
@@ -148,11 +202,13 @@ function upper(f, x, bay) {
   const seams = [-1.456, -0.616, 0.616, 1.456]
   for (let i = 0; i < 3; i++) {
     const a = x + seams[i], b = x + seams[i + 1]
-    panel(f, a, 5.79, b, 8.029, 0.075, 0x677278, 9.375)
+    panel(f, a, 5.79, b, 6.616, 0.075, bay === 4 && i === 0 ? 0x476878 : 0x40414a, 9.375)
+    panel(f, a, 6.616, b, 8.029, 0.075, 0x657783, 9.375)
     panel(f, a, 7.421, b, 8.029, 0.094, 0xb1a788)
     if ((bay === 2 && i < 2) || (bay === 4 && i > 0) || (bay === 1 && i === 2)) {
       panel(f, a, 5.798, b, i === 1 ? 6.895 : 6.611, 0.096, 0xa69e84)
     }
+    if (bay === 3 && i === 0) panel(f, a, 6.26, b, 7.13, 0.096, 0x898975)
     for (const y of [5.825, 6.616, 7.431, 7.985]) box(a, y - 0.035, 0.051, b, y + 0.035, 0.164, trim)
   }
   for (const dx of seams) box(x + dx - 0.099, 5.787, -0.26, x + dx + 0.099, 8.052, 0.234, trim)

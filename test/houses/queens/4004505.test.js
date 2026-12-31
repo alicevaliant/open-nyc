@@ -54,6 +54,32 @@ test('29th Street: five high sash openings, one inset door with four separate li
   near(hit(2.4, 2.5, -1).d, -0.368)
 })
 
+test('29th Street: door lights behind raised lips and red header stepped under lintel', () => {
+  for (const x of [3.2, 4.21, 6.22, 7.22]) {
+    near(hit(x, 1.55, -1).d, 0.46)
+    near(hit(x + 0.26, 1.55, -1).d, 0.357)
+    near(hit(x + 0.31, 1.55, -1).d, 0.395)
+  }
+  near(hit(5.28, 3.3, -1).d, 0.395)
+  near(hit(5.28, 3.47, -1).d, 0.28)
+  near(hit(5.28, 3.57, -1).d, -0.12)
+  for (const x of [2.39, 8.17]) {
+    near(hit(x + 0.12, 4.2, -1).d, -0.171)
+    near(hit(x + 0.12, 4.3, -1).d, -0.223)
+  }
+})
+
+test('29th Street: five lower sashes set behind their meeting rails and upper glazing', () => {
+  for (let i = 0; i < 5; i++) {
+    const x = 2.44 + 1.405 * i
+    const lower = hit(x, 6.16, -1)
+    assert.ok(lower.kind > 9.125)
+    near(lower.d, 0.268)
+    near(hit(x, 6.56, -1).d, 0.154)
+    near(hit(x, 6.78, -1).d, 0.215)
+  }
+})
+
 test('stepped stone crown, twin falls, high return group and right-hand setback', () => {
   near(top(0.6, 0.18), 9.97)
   near(top(4.3, 0.18), 9.47)

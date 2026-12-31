@@ -69,7 +69,7 @@
         625
       ],
       "sha256": "4db4054116cb99f9181a57a39500ecb8dad517bf009f62d46b11abf1ae8734be",
-      "observed": "South front: cream horizontal courses, nine dark shutter pairs flanking light divided sashes, curved hood on the centre upper window. Wider spacing either side of the central bay and more blank wall to the east. Shallow hipped portico with dentils and four round posts, dark door, transom, sidelines of glass, broad steps. Dark broken-slope roof; two broad brick chimney stacks. Iron fence and shrubs obscure the foot of the wall.",
+      "observed": "South front: cream horizontal courses, nine dark shutter pairs flanking light divided sashes, two nested arcs on the hood of the centre upper window. Wider spacing either side of the central bay and more blank wall to the east. Shallow hipped portico with dentils and four round posts, dark door, transom with three faint vertical divisions, sidelights with horizontal bars, broad steps. Dark broken-slope roof; two broad brick chimney stacks. Iron fence and shrubs obscure the foot of the wall.",
       "frontPx": [
         [
           73,
@@ -88,7 +88,7 @@
           539
         ]
       ],
-      "reading": "Rectified to x 0\u201321.61 m and y 7.8\u20130 m, with extrapolated ground behind fence. Upper centres at u 173,294,456,615,760 px; sash limits about v 286\u2013354 and 415\u2013485. Reprojected openings and columns. Camera tag confirms south orientation but using its approximate 40.5 m distance put the left chimney near u 264 rather than 226. Adjusted lateral and distance parameters to 6.09 and 52.3 m against roof edges and stacks, retaining assumed eye 1.7 m. Revised porch columns to x 6.52,8.52,11.42,13.31 (project to u 326,408,527,603 vs about 330,406,524,600). Stack tops still project roughly 14 px low; retain measured heights rather than lifting to match the perspective guess."
+      "reading": "Rectified to x 0\u201321.61 m and y 7.8\u20130 m, with extrapolated ground behind fence. Upper centres at u 173,294,456,615,760 px; sash limits about v 286\u2013354 and 415\u2013485. Reprojected openings and columns. Camera tag confirms south orientation but using its approximate 40.5 m distance put the left chimney near u 264 rather than 226. Adjusted lateral and distance parameters to 6.09 and 52.3 m against roof edges and stacks, retaining assumed eye 1.7 m. Revised porch columns to x 6.52,8.52,11.42,13.31 (project to u 326,408,527,603 vs about 330,406,524,600). Stack tops still project roughly 14 px low; retain measured heights rather than lifting to match the perspective guess. On the same wall plane, the door projects to u 434–480, v 424–517. The four transom lights project from u 436 to 477 at v 410–420, with divisions near 446, 457, 467 against faint lines at 445, 455, 466. The hood mouldings crest at v 256–266."
     }
   ],
   "fit": {
@@ -97,5 +97,5 @@
     "main": "Class 1, x 0.15\u201321.25 and d 0\u201311.9. Fit minimum of four linear heights by soft-L1 with scale 0.04 m. Five groups by (floor(x)+3 floor(d)) mod 5: 327 held-out errors, median absolute 0.073 m, 319 within 0.5 m, worst 3.105 m. Refit with all returns: 8.235+0.9642d, 10.322+0.4066d, 15.140\u22120.4164d, 19.427\u22120.9555d. Ridge (d 5.855, h 12.702); knees at d 3.743 and 7.952. Five high returns near stacks at 14.22\u201314.62 m; portico samples about 4.14\u20134.41 m at d -1.3 to -2.9.",
     "wing": "Class 1, same robust method using x instead of d, in-sample only. Near gable x 13.1\u201319.8 at d 13\u201324.3: ridge x 16.35 and h 6.97, median absolute error 0.071 m on 98 returns. Far gable x 17.5\u201321.7 at d 25\u201333: x 19.17 and h 4.83, median error 0.068 m on 52. Two 7.79\u20137.84 m returns near x 19.7, d 32.7 interpreted as rear stack. Shoulder sheds approximate the intervening low surfaces."
   },
-  "caveats": "Frontal reading only. No inferred openings in plain side and rear walls. Stair count behind fence, shutter relief, trim, portico depth, stack widths and rear roof joins approximate. Omits fence, planted edges, signs and lighting outside the building. Simplified the mapped front projection to portico, not full height. Lawn is flat and the neighbouring path retains its existing raised grade."
+  "caveats": "Frontal reading only. No inferred openings in plain side and rear walls. Stair count behind fence, shutter relief, trim, portico depth, stack widths and rear roof joins approximate. The board laps, entry recess and shaded tones under the porch are inferred; lower sidelight divisions and door panelling are unclear. Omits fence, planted edges, signs and lighting outside the building. Simplified the mapped front projection to portico, not full height. Lawn is flat and the neighbouring path retains its existing raised grade."
 }

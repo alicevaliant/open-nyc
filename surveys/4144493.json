@@ -69,7 +69,7 @@
         720
       ],
       "sha256": "362695be259904df4a239c5f2fafc040313cc5be7326516c9f9e6d36f04ac52a",
-      "observed": "EXIF capture date; Commons upload 2008-04-17. Pale pink brick, inset horizontal bands and narrow coping. Five openings across the short upper end. Four axes across the court, losing the first axis at the highest step, and an arched double door in a projecting surround. Three very tall round heads visible at right, the middle one behind a tree; metal fanlights and several horizontal and vertical bars. Steps, square piers and railings around a raised forecourt.",
+      "observed": "EXIF capture date; Commons upload 2008-04-17. Pale pink brick, inset horizontal bands and narrow coping. Five openings across the short upper end. Four axes across the court, losing the first axis at the highest step, and an arched double door in a projecting surround. Three tall windows at right, the middle one behind a tree. The outer heads are shallow curves; nested round metal arches sit below them. The nearest window has three strong rails around y=556, 529 and 502 px. A smaller fan and narrow sidelights frame the paired doors, below a panelled brick band. Steps, square piers and railings around a raised forecourt.",
       "marksPx": [
         [
           54,
@@ -226,10 +226,10 @@
       0.003,
       981.533
     ],
-    "projection": "Estimated photographic camera [x, depth, height, azimuth from depth toward negative x, tilt up, roll (radians), focal px], principal point (480,360). Robust fit to roof and corner marks. The first four marks from left are the corners of the stepped parapets, next the top two right returns, then opening crowns and heads. Reprojected outlines suggested bringing the third hall opening forward about 3 m and raising the two upper classroom rows."
+    "projection": "Estimated photographic camera [x, depth, height, azimuth from depth toward negative x, tilt up, roll (radians), focal px], principal point (480,360). Robust fit to roof and corner marks. The first four marks from left are the corners of the stepped parapets, next the top two right returns, then opening crowns and heads. Reprojected outlines suggested bringing the third hall opening forward about 3 m and raising the two upper classroom rows. Rectifying the nearest hall window places its shoulders near 7 m and the inner fan above the third rail. The entry crown projects near (215,516); the two fence caps near (492,576) and (628,577)."
   },
   "caveats": [
-    "Capture date from camera clock only. Tree cover limits the hall tracery and middle opening. The far end is cropped; no further tall opening asserted.",
+    "Capture date from camera clock only. Tree cover limits the hall tracery and middle opening. The spacing of the inner bars and the repeated hall glazing pattern are inferred from the two clearer bays. The far end is cropped; no further tall opening asserted.",
     "Side returns, entry and parapet depths, hall windows toward the courtyard, stair width and ground treatment are approximate. The exposed back, plant and unseen elevations are simplified."
   ]
 }

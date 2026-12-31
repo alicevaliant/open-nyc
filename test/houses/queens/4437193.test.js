@@ -55,6 +55,28 @@ test('two punched elevations and the tapering copper screen have distinct depths
   close(top(12.33, -0.64, 2).y, 0.69)
 })
 
+test('100th Street: a low light between bands, recessed blade slot and narrowing screen return', () => {
+  const west = (y, d) => hit(-3, y, d, [1, 0, 0])
+  const light = west(2.04, 8.07)
+  assert.ok(light.kind > 9.125)
+  for (const depth of [7.48, 8.65]) assert.ok(west(2.04, depth).x < light.x - 0.12)
+  close(west(1.5, 12).x, -1.45)
+  for (const [y, d] of [[1.5, 11.38], [1.5, 12.91], [3.25, 12]]) close(west(y, d).x, -1.66)
+  // Near the soffit the fold projects farther west than the wall joint.
+  const run = y => west(y, -0.1).x - west(y, -1.85).x
+  assert.ok(run(4.4) > 0.6)
+  assert.ok(run(8.9) < 0.15)
+})
+
+test('the shaded transoms sit behind the lower ribbon of glass', () => {
+  for (const x of [18.6, 21.2, 23.8, 26.3, 28.8, 31.4]) {
+    const upper = front(x, 3.46), lower = front(x, 2.61)
+    assert.ok(upper.kind > 9.125 && lower.kind > 9.125)
+    assert.ok(upper.d > lower.d + 0.08)
+    assert.ok(front(x, 3.06).d < lower.d)
+  }
+})
+
 test('mesh is finite, nondegenerate and stays close to the facade at street level', () => {
   assert.ok(index.length / 3 < 6000)
   for (const { x, y, z } of points) {

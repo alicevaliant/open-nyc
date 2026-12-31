@@ -1,47 +1,87 @@
 import { rowFrame } from '../../row-frame.js'
+import { panel } from '../../kit/panel.js'
+import { rectReveal, sashFrame } from '../../kit/sash.js'
 import { lettering } from '../../lettering.js'
 
 // Ladder 116, 29th Street. Wall at z=0, negative z into the apparatus bay.
 const brick = 0x904736, stone = 0xdecbb6, granite = 0x968479, bronze = 0x403534
-const steel = 0x646569, black = 0x24252a, red = 0xbc2827
+const steel = 0x646569, black = 0x24252a, red = 0xe7312a
 
-function sash({ box }, x, i) {
+function sash(f, x, i) {
+  const { box } = f
   const l = x - 0.43, r = x + 0.43
   box(l - 0.03, 5.33, -0.37, r + 0.035, 5.52, 0.085, stone)
   box(l, 7.68, -0.37, r, 7.96, 0.014, stone)
-  for (const e of [l, r - 0.055]) box(e, 5.52, -0.31, e + 0.055, 7.68, -0.03, 0xb39f82)
-  box(l + 0.055, 5.52, -0.29, r - 0.055, 7.68, -0.241, black)
-  for (const [b, t, color] of [[5.59, 6.43, i === 2 ? 0x849ca5 : 0x53585d], [6.5, 7.55, 0x748c99]]) {
-    box(l + 0.092, b, -0.24, r - 0.092, t, -0.215, color, i % 2 ? 9.375 : 9.25)
+  sashFrame(f, l, 5.52, r, 7.68, { stiles: [0.055, -0.34, -0.02, 0xddc7a9] })
+  box(l + 0.055, 5.52, -0.35, r - 0.055, 7.68, -0.31, black)
+  // Recess the lower leaves behind the dark meeting rails. The central
+  // light reads much paler and the last upper light warmer than the rest.
+  const low = i === 2 ? 0x91a9b2 : 0x404349
+  const high = i === 4 ? 0x938d7b : 0x7896a6
+  for (const [b, t, z, color, rail] of [[5.52, 6.53, -0.268, low, 5.52], [6.6, 7.68, -0.215, high, 7.613]]) {
+    const stile = [0.046, -0.31, z + 0.034, bronze]
+    sashFrame(f, l + 0.055, b, r - 0.055, t, {
+      stiles: stile, rails: [0.067, -0.31, z + 0.034, bronze], at: [rail], inset: 0.046,
+    })
+    panel(f, l + 0.101, b, r - 0.101, t, z, color, i % 2 ? 9.375 : 9.25)
   }
-  box(l + 0.05, 6.43, -0.24, r - 0.05, 6.5, -0.154, bronze)
+  box(l + 0.055, 6.53, -0.31, r - 0.055, 6.6, -0.154, black)
   if (i === 4) {
-    box(x - 0.34, 5.6, -0.21, x + 0.27, 5.96, 0.22, 0xe3dfd0)
+    box(x - 0.34, 5.6, -0.27, x + 0.27, 5.96, 0.22, 0xe3dfd0)
     for (let i = 0; i < 7; i++) box(x - 0.295, 5.64 + i * 0.04, 0.22, x + 0.225, 5.668 + i * 0.04, 0.236, steel)
   }
 }
 
+function apparatusDoor(f) {
+  const { box } = f
+  const l = 2.74, r = 7.82, skin = -0.395
+  box(l, -0.09, -0.45, r, 0.026, 0.19, granite)
+  box(l, 0.026, -0.54, r, 0.083, skin + 0.018, black)
+  box(l, 0.083, -0.56, r, 2.84, -0.54, bronze)
+  panel(f, l, 0.083, r, 1.41, skin, red)
+  panel(f, l, 1.65, r, 2.84, skin, red)
+  // Across the lintel reveal the door falls into shade. Keep the pocket
+  // behind the stone and step out to the red underside of the header.
+  box(l, 2.84, -0.54, r, 3.43, skin, 0xa52a29)
+  box(l, 3.43, -0.54, r, 3.66, -0.28, 0x752024)
+  box(l, 3.53, -0.28, r, 3.66, 0.12, 0x992126)
+  for (const edge of [l, r - 0.09]) {
+    box(edge, 0.08, skin, edge + 0.09, 3.53, -0.25, 0x922427)
+  }
+  // Leave four apertures in the steel sheet. Each dark light sits behind
+  // its own narrow, raised lip, not out in front of the door.
+  let start = l
+  for (const x of [3.2, 4.21, 6.22, 7.22]) {
+    const a = x - 0.245, b = x + 0.245
+    panel(f, start, 1.41, a, 1.65, skin, red)
+    panel(f, a, 1.41, b, 1.65, -0.46, 0x171720, 9.25)
+    rectReveal(f, a, 1.41, b, 1.65, { from: skin, to: -0.46, color: 0x702022 })
+    const rim = [0.035, skin, -0.357, 0xff6c54]
+    sashFrame(f, a - 0.035, 1.41, b + 0.035, 1.65, { stiles: rim, rails: rim, at: [1.375, 1.65] })
+    start = b
+  }
+  panel(f, start, 1.41, r, 1.65, skin, red)
+}
+
 function entrance(f) {
   const { box } = f
-  box(2.74, -0.17, -0.56, 7.82, 3.66, -0.395, red)
-  box(2.74, -0.09, -0.45, 7.82, 0.026, 0.19, granite)
-  box(2.74, 3.38, -0.391, 7.82, 3.66, -0.381, 0x882621)
-  for (const x of [3.2, 4.18, 6.13, 7.11]) {
-    box(x - 0.274, 1.38, -0.397, x + 0.274, 1.675, -0.353, 0xdc5140)
-    box(x - 0.245, 1.409, -0.35, x + 0.245, 1.646, -0.329, 0x251f26, 9.25)
-  }
+  apparatusDoor(f)
   for (const [x, num, side] of [[2.39, '37-22', -1], [8.17, '37-20', 1]]) {
     const jamb = x - 0.35 * side
     box(jamb - 0.025, 0.05, -0.41, jamb + 0.025, 3.67, 0.155, 0xb53331)
     box(jamb - 0.042, 0.03, -0.397, jamb + 0.042, 0.41, 0.175, 0xefbd52)
     box(x - 0.376, -1, -0.41, x + 0.376, 1.07, 0.185, granite)
     box(x - 0.35, 1.07, -0.41, x + 0.35, 3.52, 0.161, stone)
-    box(x - 0.357, 3.52, -0.41, x + 0.357, 4.49, 0.188, stone)
-    box(x - 0.291, 4.49, -0.32, x + 0.291, 4.55, 0.186, stone)
-    box(x - 0.157, 3.73, 0.189, x + 0.157, 4.31, 0.203, 0xb69e89)
-    box(x - 0.149, 3.727, 0.204, x + 0.149, 4.284, 0.212, stone)
+    // A shallow panel cut into each cap has a narrower step at its head.
+    box(x - 0.357, 3.52, -0.41, x + 0.357, 4.49, 0.171, 0xd2bea9)
+    box(x - 0.357, 3.52, 0.171, x + 0.357, 3.73, 0.223, stone)
+    box(x - 0.357, 4.33, 0.171, x + 0.357, 4.49, 0.223, stone)
+    sashFrame(f, x - 0.357, 3.73, x + 0.357, 4.26, { stiles: [0.207, 0.171, 0.223, stone] })
+    sashFrame(f, x - 0.357, 4.26, x + 0.357, 4.33, { stiles: [0.26, 0.171, 0.223, stone] })
+    box(x - 0.291, 4.49, -0.32, x + 0.291, 4.55, 0.219, stone)
     box(x - 0.117, 2.26, 0.16, x + 0.117, 2.8, 0.33, bronze)
-    box(x - 0.092, 2.29, 0.328, x + 0.092, 2.771, 0.368, 0xe35d5c)
+    box(x - 0.092, 2.29, 0.328, x + 0.092, 2.771, 0.368, 0xea5958)
+    for (const y of [2.25, 2.77]) box(x - 0.121, y, 0.205, x + 0.121, y + 0.04, 0.39, 0xb6a693)
     lettering(f, num, x, 2.04, 0.187, 0.54, 0.108, bronze, 1, 0)
     const lamp = x + side * 0.505
     box(lamp - 0.103, 3.48, -0.02, lamp + 0.103, 3.62, 0.26, steel)

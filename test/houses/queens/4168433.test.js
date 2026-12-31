@@ -63,3 +63,34 @@ test('sash depths follow the setback, with clear space behind the porch beam', (
   near(hit(10.52, 0.61, -0.9).d, 1.36)
   near(top(9.59, -2.55), -0.018)
 })
+
+test('both shuttered sashes by the porch step forward below the meeting rail', () => {
+  for (const [l, r] of [[10.944, 11.688], [12.926, 13.637]]) {
+    const x = (l + r) / 2
+    // Start behind the shrubs. Mid-rail, two vertical bars and one crossbar per sash.
+    near(hit(x, 1.77, 1).d, 1.483)
+    near(hit(x, 1.73, 1).d, 1.442)
+    for (const [y, front] of [[2.1, 1.483], [1.404, 1.442]]) {
+      near(hit(x, y, 1).d, front + 0.017)
+      for (const i of [1, 2]) near(hit(l + (r - l) * i / 3, y + 0.09, 1).d, front + 0.026)
+      assert.ok(hit(x, y + 0.09, 1).d > front + 0.03)
+    }
+  }
+})
+
+test('porch downpipe continues below the landing and the door glass sits behind its stiles', () => {
+  near(hit(7.341, 2.94, -0.5).d, -0.153)
+  for (const y of [0.8, 0.35, 0.17]) near(hit(7.341, y, -0.5).d, -0.143)
+  near(hit(7.341, 0.07, -0.5).d, -0.158)
+  near(hit(8.911, 1.42, 0.2).d, 1.479)
+  const pane = hit(9.344, 1.42, 0.2)
+  assert.equal(pane.kind, 9.375)
+  near(pane.d, 1.533)
+})
+
+test('the near brick stack returns to a screened vent under a wider cap', () => {
+  assert.equal(hit(2.935, 8, 0).kind, 0.125)
+  assert.equal(hit(4, 8, 0.8, -1, 0, 0).kind, 0.125)
+  near(hit(2.935, 8.77, 0).d, 0.582)
+  near(hit(2.935, 8.84, 0).d, 0.531)
+})

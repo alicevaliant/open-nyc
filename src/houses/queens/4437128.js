@@ -1,24 +1,28 @@
-import { rowFrame } from '../../row-frame.js'
+import { brickFace, rowFrame } from '../../row-frame.js'
+import { archHead } from '../../kit/arches.js'
+import { dividedLight } from '../../kit/windows.js'
+import { trimBands } from '../../kit/trim.js'
 import { panel } from '../../kit/panel.js'
 import { lettering } from '../../lettering.js'
 
 // 82nd Street elevation. The upper row of three windows is repeated twice
 // below. The tall central glazing wraps a smaller stone-framed opening.
-const brick = 0x995338, stone = 0xd1c6b1, lintel = 0xe1d6bf, shade = 0x887c6c
-const dark = 0x292a30, sash = 0xc3c5bc, pane = 0x557284, gold = 0xeac47c
+const brick = 0x8c5143, stone = 0xcbc7be, lintel = 0xdad6c9, shade = 0x887c6c
+const dark = 0x292a30, sash = 0xd3d7d3, pane = 0x425e72, gold = 0xeac47c
 
-function glazing(f, l, y, r, t, cols, rows, z = -0.136) {
-  panel(f, l, y, r, t, z, pane, 9.375)
-  for (let i = 0; i <= cols; i++) {
-    const x = l + (r - l) * i / cols
-    const w = i % 2 ? 0.015 : 0.028
-    panel(f, x - w, y, x + w, t, z + 0.023, sash)
-  }
-  for (let i = 0; i <= rows; i++) {
-    const h = y + (t - y) * i / rows
-    const w = i % 2 ? 0.015 : 0.033
-    panel(f, l, h - w, r, h + w, z + 0.031, sash)
-  }
+// Thin muntins within each light, but a projecting meeting rail. Pale upper
+// lights follow the photographed shades, not a survey of the classrooms.
+function glazing(f, l, y, r, t, cols, rows, upper = pane, z = -0.136, edges = true) {
+  const mid = (y + t) / 2
+  dividedLight(f, l, y, r, t, z, pane, {
+    trim: sash, edges,
+    bars: [
+      { columns: cols, z: z + 0.026, half: (i) => i === 0 || i === cols ? 0.048 : 0.022 },
+      { rows, z: z + 0.034, half: (i) => i % 2 ? 0.022 : 0.039 },
+    ],
+  })
+  if (upper !== pane) panel(f, l, mid, r, t, z + 0.012, upper, 9.375)
+  if (rows === 4) f.box(l, mid - 0.042, z, r, mid + 0.042, z + 0.107, sash)
 }
 
 function pediment({ face }, x, y, width, rise, z) {
@@ -33,7 +37,7 @@ function pediment({ face }, x, y, width, rise, z) {
   }
 }
 
-// A shallow segmental head, with a real underside at the entrance.
+// Shallow heads under the pediments and over the lower windows.
 function arch({ face }, x, spring, r, rise, t, z, depth) {
   const point = (i, d) => {
     const u = i / 8 - 1
@@ -49,24 +53,24 @@ function arch({ face }, x, spring, r, rise, t, z, depth) {
 function classroom(f, x) {
   const { box } = f
   for (const u of [-3, 2.26]) box(x + u, 5.3, -0.32, x + u + 0.74, 16.84, 0.101, stone)
+  for (const u of [-2.26, 2.15]) box(x + u, 5.3, -0.31, x + u + 0.11, 16.84, 0.064, stone)
   for (const u of [-0.754, 0.754]) box(x + u - 0.108, 5.3, -0.31, x + u + 0.108, 16.84, 0.08, stone)
   for (const u of [-3, 2.26]) {
     for (const y of [6.78, 8.68, 10.6, 12.51, 14.38, 16.26]) {
       panel(f, x + u, y, x + u + 0.74, y + 0.023, 0.112, shade)
     }
   }
-  for (const [y, bottom] of [[6.87, 5.31], [10.7, 8.68], [14.47, 12.51]]) {
+  // The brick spandrels stop above the heads of the two lower sash rows.
+  for (const [y, bottom, upper] of [[6.87, 5.31, pane], [10.7, 9.03, 0x8a9ca0], [14.47, 12.86, 0x6d8796]]) {
     for (const offset of [-1.507, 0, 1.507]) {
-      const u = x + offset, m = (y + bottom) / 2
-      box(u - 0.66, bottom, -0.31, u + 0.66, y - 0.09, -0.018, brick)
-      for (let v = bottom + 0.068; v < y - 0.11; v += 0.081) {
-        panel(f, u - 0.645, v, u + 0.645, v + 0.012, -0.009, 0xaf7054)
-      }
+      const u = x + offset, m = (y - 0.09 + bottom) / 2
+      panel(f, u - 0.66, bottom, u + 0.66, y - 0.09, -0.018, brick, brickFace)
       for (const dx of [-0.216, 0.216]) for (const dy of [-0.224, 0.224]) {
         panel(f, u + dx - 0.107, m + dy - 0.116, u + dx + 0.107, m + dy + 0.116, 0.008, lintel)
       }
-      glazing(f, u - 0.646, y, u + 0.646, y + 1.81, 4, 4)
-      box(u - 0.66, y - 0.09, -0.282, u + 0.66, y, 0.075, stone)
+      glazing(f, u - 0.646, y, u + 0.646, y + 1.81, 4, 4, upper)
+      box(u - 0.66, y - 0.09, -0.282, u + 0.66, y, 0.132, lintel)
+      if (y < 14) box(u - 0.66, y + 1.81, -0.29, u + 0.66, y + 2.16, 0.067, stone)
     }
   }
   box(x - 3, 16.28, -0.32, x + 3, 16.84, 0.116, stone)
@@ -79,6 +83,11 @@ function classroom(f, x) {
   pediment(f, x, 19.08, 4.36, 1.37, 0.192)
 }
 
+function pairedSash(f, x, y, half, t, z, upper) {
+  glazing(f, x - half, y, x + half, t, 4, 4, upper, z)
+  f.box(x - 0.079, y, z, x + 0.079, t, z + 0.16, sash)
+}
+
 function hall(f, x) {
   const { box } = f
   for (const sign of [-1, 1]) {
@@ -87,17 +96,26 @@ function hall(f, x) {
     glazing(f, u - sign * 0.644 - 0.486, 10, u - sign * 0.644 + 0.486, 16.28, 3, 12)
   }
   for (const u of [-2.12, 0, 2.12]) {
-    glazing(f, x + u - 0.865, 6.61, x + u + 0.865, 8.46, 4, 4)
+    pairedSash(f, x + u, 6.61, 0.865, 8.46, -0.136, 0x92a2a2)
     arch(f, x + u, 8.84, 0.885, 0.206, 9.35, 0.15, 0.061)
   }
   for (const u of [-1.06, 1.06]) box(x + u - 0.19, 6.21, -0.31, x + u + 0.19, 9.37, 0.11, stone)
   box(x - 3.15, 8.46, -0.31, x + 3.15, 10, 0.075, stone)
   box(x - 3.19, 9.91, -0.28, x + 3.19, 10.012, 0.164, lintel)
   for (const y of [8.46, 9.376, 9.86]) panel(f, x - 3.15, y, x + 3.15, y + 0.031, 0.092, shade)
-  for (let i = -2; i < 2; i++) glazing(f, x + i * 1.065, 14.02, x + (i + 1) * 1.065, 16.28, 3, 4)
+  // The two middle lights above the pediment are wider than their neighbors.
+  for (const [l, r, cols] of [[-2.15, -1.22, 2], [-1.22, 0, 4], [0, 1.22, 4], [1.22, 2.15, 2]]) {
+    glazing(f, x + l, 14.02, x + r, 16.28, cols, 4, 0x96a39e, -0.136, false)
+  }
+  // The five shared stiles close these four lights. Run each rail just once.
+  for (const y of [14.02, 16.28]) panel(f, x - 2.15, y - 0.039, x + 2.15, y + 0.039, -0.102, sash)
+  for (const dx of [-2.1, -1.22, 0, 1.22, 2.1]) {
+    box(x + dx - 0.061, 14.02, -0.17, x + dx + 0.061, 16.28, 0.013, sash)
+  }
   box(x - 2.15, 10, -0.3, x + 2.15, 10.82, 0.157, stone)
   for (const d of [-2.15, 1.17]) box(x + d, 10.82, -0.3, x + d + 0.98, 13.1, 0.157, stone)
-  glazing(f, x - 1.17, 10.82, x + 1.17, 13.1, 4, 4, -0.09)
+  pairedSash(f, x, 10.82, 1.17, 13.1, -0.09, 0x93a3a5)
+  box(x - 1.24, 13.04, -0.13, x + 1.24, 13.17, 0.216, stone)
   box(x - 1.28, 10.75, -0.17, x + 1.28, 10.85, 0.234, lintel)
   box(x - 2.15, 13.1, -0.3, x + 2.15, 14.02, 0.163, stone)
   pediment(f, x, 14.02, 2.2, 1.17, 0.16)
@@ -122,14 +140,38 @@ function entry(f, x) {
     for (const dx of [-0.184, 0.155]) box(u + dx, 7, 1.39, u + dx + 0.032, 7.45, 1.425, dark)
     box(u - 0.062, 7.53, 1.16, u + 0.062, 7.678, 1.253, dark)
   }
-  arch(f, x, 4.01, 3.31, 0.674, 4.87, 1.528, 2.373)
+  // The wide opening springs almost vertically. Set the arch frame on the
+  // canopy face, with a pale arris turning into the dark recessed soffit.
+  const canopy = {
+    face: (points, color) => f.face(points.map(([u, y, z]) => [u, y, z + 1.528]), color),
+  }
+  archHead(canopy, { x, spring: 4.01, radius: 3.31, rise: 0.674, segments: 20 }, ({ spandrel, band }) => {
+    spandrel(4.87, stone)
+    band(0, 0, 0, -0.19, shade)
+    band(0, -0.19, 0, -2.373, 0x454348)
+  })
+  box(x - 3.31, 4.845, 1.51, x + 3.31, 4.926, 1.586, lintel)
   box(x - 3.37, 4.87, -0.87, x + 3.37, 6.24, 1.527, stone)
   box(x - 3.37, 6.24, -0.31, x + 3.37, 6.37, 1.57, shade)
   box(x - 2.66, 5.12, 1.528, x + 2.66, 6.016, 1.573, 0xa68155)
   panel(f, x - 2.61, 5.16, x + 2.61, 5.974, 1.59, dark)
   lettering(f, 'P S  2 1 2', x, 5.404, 1.625, 2.43, 0.341, gold, 1, 0)
-  box(x - 2.57, 3.1, -0.86, x + 2.57, 3.94, -0.341, stone)
-  box(x - 2.66, 3.91, -0.86, x + 2.66, 4.039, -0.184, lintel)
+  // Behind the canopy the door has its own much smaller stepped stone hood.
+  trimBands(f, x - 2.57, x + 2.57, [
+    [3.1, 3.51, 0, -0.86, -0.341, stone],
+    [3.51, 3.59, -0.16, -0.86, -0.253, lintel],
+    [3.59, 3.91, -0.09, -0.86, -0.331, stone],
+    [3.91, 4.039, 0.09, -0.86, -0.184, lintel],
+  ])
+  const key = (z) => [
+    [x - 0.119, 3.5, z], [x + 0.119, 3.5, z], [x + 0.203, 4.04, z], [x - 0.203, 4.04, z],
+  ]
+  const front = key(-0.097), back = key(-0.41)
+  f.face(front, stone)
+  for (let i = 0; i < 4; i++) {
+    const j = (i + 1) % 4
+    f.face([front[i], front[j], back[j], back[i]], stone, 0, [0.56, 0.83, 1, 0.74][i])
+  }
   for (const dx of [-2.32, 0, 2.32]) box(x + dx - 0.175, -1, -0.864, x + dx + 0.175, 3.12, -0.412, stone)
   for (const dx of [-1.656, -0.657, 0.657, 1.656]) {
     box(x + dx - 0.482, 0.05, -0.84, x + dx + 0.482, 3.08, -0.611, 0x1b486c)

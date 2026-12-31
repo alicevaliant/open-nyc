@@ -59,6 +59,27 @@ test('Northern Boulevard: the upper singles flank three pairs; lower sashes are 
   assert.ok(front(9.2, 2).d < 1.02, 'blind lower wall')
 })
 
+test('Northern Boulevard: short end courses and lapped boards turning the west corner', () => {
+  // Dark seams near the pipe, measured down the 474 px rectified wall.
+  for (const row of [16, 46, 77, 107, 136, 165, 193, 222, 251, 279, 307, 337, 367, 397, 425, 455]) {
+    const y = 6.64 - row * 5.92 / 474
+    assert.ok(front(18.2, y).d - front(18.2, y + 0.06).d > 0.019, `lap at row ${row}`)
+  }
+  const west = y => hit(22, y, 1.75, [-1, 0, 0]).x
+  assert.ok(west(5.36) - west(5.3) > 0.03)
+})
+
+test('Meeting house: lower shutter frames and offset under the eave', () => {
+  for (const [stile, inset] of [[15.08, 15.23], [16.76, 16.9]]) {
+    const panel = front(inset, 2.45).d
+    assert.ok(panel - front(stile, 2.45).d > 0.03)
+    assert.ok(panel - front(inset, 2.82).d > 0.03)
+  }
+  close(front(18.955, 3.2).d, 0.844)
+  assert.ok(Math.abs(front(18.955, 6.4).d - 0.6) < 0.02)
+  close(front(18.955, 6.9).d, 0.494)
+})
+
 test('Meeting house: packed mesh stays finite and clear of the boulevard', () => {
   assert.ok(index.length / 3 < 8900)
   for (const { x, y, z } of points) {

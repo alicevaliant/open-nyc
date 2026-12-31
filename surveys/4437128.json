@@ -45,7 +45,7 @@
         720
       ],
       "sha256": "1f4e6e5cfcfcd9f293b1e610f0e78e61dae2efe3e6eed9d1baf2886935be55cd",
-      "observed": "Publication date only; capture date not supplied. Paired blue double doors, broad curved entrance with PS 212 in gold on a dark tablet, lanterns on square piers. Above: tall gridded glazing around a smaller central sash with triangular hood. Flanking triple sashes, four pale square insets per brick spandrel and light stone piers. Two pediments at left; top of right group clipped. Low arches with dark grilles; vehicles obscure the base."
+      "observed": "Publication date only; capture date not supplied. Paired blue double doors, broad curved entrance with PS 212 in gold on a dark tablet, lanterns on square piers. Inside the arch a narrow projecting cap and tapered center block crown the door surround. Above: tall gridded glazing around a paired sash with a broad center post and triangular hood. Several upper lights are paler than the panes below. Flanking triple sashes with strong meeting rails, four pale square insets per brick spandrel and light stone piers. A pale band separates each of the lower two sash rows from the brick panel above. Two pediments at left; top of right group clipped. Low arches with dark grilles; vehicles obscure the base."
     }
   ],
   "fit": {
@@ -87,7 +87,7 @@
       ]
     ],
     "caps": "Fit h=peak−slope×max(|x−cx|,|d−cd|) to high returns at the two corners, soft L1 at 0.1 m. Northwest: 51 returns around (−2.26,1.10) within 2.49 m on each axis above 21.65; peak 27.46 at (−2.42,1.29), slope 1.892. Southeast: 33 around (47.34,17.60) within 2.09 m above 24.45; peak 29.00 at (47.77,17.63), slope 1.807. Median in-sample errors 0.10 and 0.14 m; neither apex is directly measured. Southern housing 24.64 m median on 29 at x=45–48,d=11–15.5.",
-    "photoPlane": "Approximate homography from x,h to preview pixels, fitted to repeating pier corners, cornices, roof and pediment controls. First two visible peaks near (54,94) and (254,51). Overlay of projected apertures gives three sash rows from 6.87, 10.70 and 14.47 m and hall opening about x=26.8–29.15, h=10.82–13.1. Projected north group adjusted about 0.2 m south. Foreground canopy uses scan, not the wall plane: returns at x=23–33, d=−1.6 to −0.5 and h=6.2–6.8.",
+    "photoPlane": "Approximate homography from x,h to preview pixels, fitted to repeating pier corners, cornices, roof and pediment controls. First two visible peaks near (54,94) and (254,51). Overlay of projected apertures gives three sash rows from 6.87, 10.70 and 14.47 m and hall opening about x=26.8–29.15, h=10.82–13.1. Projected north group adjusted about 0.2 m south. On the rectified inner flanks the heads at 8.68 and 12.51 m have about 0.35 m of stone above. The hall center post projects near (460,242) at the meeting rail. Foreground canopy uses scan, not the wall plane: returns at x=23–33, d=−1.6 to −0.5 and h=6.2–6.8.",
     "homography": [
       [
         23.9336,
@@ -112,5 +112,5 @@
       44.56
     ]
   },
-  "caveats": "The photo shows the entrance and immediate flanks, not the full school. The outer groups repeat the observed pattern at laser peaks. North and south towers, roof equipment and rear wing are scan envelopes with inferred finishes. Unseen walls plain. Door base, shadows, grille details and depths approximate; no temporary graphics or current-condition claim."
+  "caveats": "The photo shows the entrance and immediate flanks, not the full school. The outer groups repeat the observed pattern at laser peaks. North and south towers, roof equipment and rear wing are scan envelopes with inferred finishes. Unseen walls plain. The elliptical soffit, molding depths and pale shade tones are interpretations. The wall projection misses some right-hand sash edges by several pixels. Door base, shadows and grille details approximate; no temporary graphics or current-condition claim."
 }

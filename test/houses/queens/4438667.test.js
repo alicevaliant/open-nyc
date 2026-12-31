@@ -64,3 +64,35 @@ test('King Manor: recessed six-over-six bays and the four-column entry', () => {
   close(top(10, -2.2).y, 4.261)
   for (const [d, y] of [[-3.15, 0.133], [-2.88, 0.266], [-2.55, 0.399]]) close(hit(10, 1, d, [0, -1, 0]).y, y)
 })
+
+test('King Manor: recessed entrance with four transom lights and a pair of sidelights', () => {
+  const entry = (x, y) => hit(x, y, -1, [0, 0, 1])
+  close(entry(9.89, 2.75).d, 0.18)
+  for (const x of [9.01, 10.76]) {
+    assert.equal(entry(x, 2.6).kind, 9.375)
+    close(entry(x, 2.6).d, 0.18)
+    assert.ok(entry(x, 1.2).d < 0)
+  }
+  for (const x of [9.22, 10.56]) assert.ok(entry(x, 2.6).d < 0)
+  assert.ok(entry(9.89, 3.07).d < 0)
+  for (const x of [9.49, 9.76, 10.02, 10.29]) {
+    assert.equal(entry(x, 3.25).kind, 9.375)
+    close(entry(x, 3.25).d, 0.18)
+  }
+  for (const x of [9.625, 9.89, 10.155]) assert.equal(entry(x, 3.25).kind, 0)
+})
+
+test('King Manor: siding laps project at the foot of each course, including under the porch', () => {
+  for (const x of [0.8, 7.5, 12.3, 20.5]) {
+    const depth = y => hit(x, y, -1, [0, 0, 1]).d
+    assert.ok(depth(2.45) + 0.009 < depth(2.71))
+    assert.ok(depth(2.75) + 0.009 < depth(2.71))
+  }
+})
+
+test('King Manor: the central hood steps forward twice above the upper sash', () => {
+  const relief = y => -front(9.89, y).d
+  assert.ok(relief(7.38) > relief(7.2) + 0.04)
+  assert.ok(relief(7.5) > relief(7.38) + 0.03)
+  assert.ok(relief(7.58) < 0.02)
+})
