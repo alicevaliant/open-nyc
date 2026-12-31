@@ -109,7 +109,7 @@
         889
       ],
       "sha256": "2da9b6761431805d8ef732128563983a958db754e2a303a178ff757dc3a145b6",
-      "observed": "Rough pale stone gable with dark green fascia and a short stack to the left. Two narrow pointed doorways flank a much taller three-column dark pointed light, plaque below its sill. Brick arch bands, painted panels in the left door, railing and broad stone steps. Green square louvered stage over a flared base, faceted lantern with side vents, scaly gray spire and light cross. Shade and foliage obscure the right entrance and corner.",
+      "observed": "Rough pale stone gable with dark green fascia and a short stack to the left. Two narrow pointed doorways flank a much taller three-column dark pointed light, plaque below its sill. Four light horizontal rails cross the tall window at about y 495, 530, 566 and 603, with thinner dark lines between and below them. The plaque sits on a smooth pale block. Brick arch bands, green lining and narrow pointed panels visible on the sunlit part of the left door, railing and broad stone steps. Green square louvered stage over a flared base, faceted lantern with side vents, scaly gray spire and light cross. Shade and foliage obscure the right entrance and corner.",
       "dateBasis": "EXIF and GPS; Commons file page gives 2012-09-10."
     }
   ],
@@ -140,7 +140,7 @@
       ]
     ],
     "tower": "Within x 3–9, d 0–4: 35 returns at 12.4–13.5 m, median 12.98; 37 at 15–17 m, median 15.61. One return at (5.88,2.04), 20.88 m high. This does not measure the top. The photographed cross height suggests about 22.25 m.",
-    "projection": "Approximate square-on projection, eye (x,d,h) = (6.2,−20,1.1), 17.47° up, focal length 741 pixels on the 500 × 889 preview. Scaled to landing y 680 and ridge y 375. Observed then projected points below. This check tests opening positions near the middle of the frame. The photo’s left edge does not constrain the wall corner; it projects ≈31 pixels into the frame. Lateral spire position is less reliable.",
+    "projection": "Approximate square-on projection, eye (x,d,h) = (6.2,−20,1.1), 17.47° up, focal length 741 pixels on the 500 × 889 preview. Scaled to landing y 680 and ridge y 375. Observed then projected points below. This check tests opening positions near the middle of the frame. The photo’s left edge does not constrain the wall corner; it projects ≈31 pixels into the frame. Lateral spire position is less reliable. The middle pointed panel on the sunlit leaf spans roughly y 619–642. The four light rails fit at approximately 5.95, 4.97, 3.98 and 3.00 m above local grade.",
     "checks": {
       "leftDoorPeak": [
         [
@@ -216,6 +216,6 @@
   },
   "caveats": [
     "Commons dates the file 10 September 2012. Embedded camera time and GPS date both indicate 9 September 2012.",
-    "The photograph does not establish the rear elevations or the full stair run. The side and rear wings are roof studies only, with simplified joins. Grade flattened to the entrance vicinity; rail and tread count, ornament, stone pattern and colors interpreted."
+    "The photograph does not establish the rear elevations or the full stair run. The side and rear wings are roof studies only, with simplified joins. The door panel profile is repeated across the shaded leaves. Relief of the casing and the separation between the two sets of window bars are inferred, not measured. Grade flattened to the entrance vicinity; rail and tread count, ornament, stone pattern and colors interpreted."
   ]
 }

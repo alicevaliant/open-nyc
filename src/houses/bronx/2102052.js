@@ -1,6 +1,7 @@
 import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { rectReveal } from '../../kit/sash.js'
 import { TILE } from '../../geo.js'
 
 const stone = 0x998774, buff = 0xb29e89, cap = 0xe2d1af, bronze = 0x393536
@@ -41,7 +42,7 @@ function curtain(f, l, r, cols, center = false) {
   const width = (r - l) / cols
   for (const [bottom, top, rails] of [[0, 13.54, [3.18, 4.01, 4.97, 6.43, 7.83, 9.05, 10.27, 11.46, 12.6]],
     [15.23, 17.76, [16.89]]]) {
-    panel(f, l, bottom, r, top, 0.035, glass, 9.375)
+    panel(f, l, bottom, r, top, 0.035, bottom > 0 && !center ? 0x889293 : glass, 9.375)
     if (!bottom) panel(f, l, 9.05, r, 10.27, 0.059, screen)
     else panel(f, l, 16.89, r, top, 0.059, 0x8d9486)
     for (let i = 0; i <= cols; i++) {
@@ -66,6 +67,49 @@ function stacked(f, l, r) {
     const x = (l + r) / 2
     panel(f, x - 0.062, y, x + 0.062, y + 3.43, 0.124, bronze)
     panel(f, l, y + 2.5, r, y + 2.6, 0.146, bronze)
+  }
+}
+
+// The lantern fronts have continuous glass, but the long wings have pairs
+// punched into the stone below a shared high window band.
+function wing(f, first, count) {
+  const pitch = 7.1, end = first + count * pitch, face = 0.33
+  const reveal = { from: 0.035, to: face, color: stone, light: [1.1, 0.72, 0.5, 0.8] }
+  const wall = (l, y, r, h) => panel(f, l, y, r, h, face, stone, 0, 0.94)
+  // Broad terminal parapets and the narrow posts between them follow
+  // the high returns along each edge, not the shorter corner bay rhythm.
+  for (const [l, r] of [[0, first + 0.38], [end - 0.38, f.length]]) {
+    f.box(l, -0.5, -0.1, r, 20.4, face, stone)
+    f.box(l, 19.18, -0.14, r, 19.39, 0.39, cap)
+  }
+  for (let j = 1; j < count; j++) {
+    const x = first + j * pitch
+    f.box(x - 0.38, -0.5, -0.14, x + 0.38, 20.4, face, stone)
+  }
+  for (let j = 0; j < count; j++) {
+    const x = first + (j + 0.5) * pitch
+    const l = x - pitch / 2 + 0.38, r = x + pitch / 2 - 0.38
+    let bottom = -0.5
+    for (const y of [0.81, 5.28, 9.75]) {
+      const h = y + 2.7
+      wall(l, bottom, r, y)
+      wall(l, y, x - 2.4, h)
+      wall(x + 2.4, y, r, h)
+      rectReveal(f, x - 2.4, y, x + 2.4, h, reveal)
+      panel(f, x - 2.4, y, x + 2.4, h, 0.035, glass, 9.375)
+      f.box(x - 0.21, y, 0.03, x + 0.21, h, 0.29, buff)
+      f.box(x - 2.55, h, 0.27, x + 2.55, h + 0.23, 0.43, cap)
+      f.box(x - 2.4, y - 0.13, 0.29, x + 2.4, y, 0.39, buff)
+      bottom = h
+    }
+    wall(l, bottom, r, 14.11)
+    f.box(l, 13.91, 0.28, r, 14.11, 0.41, cap)
+    panel(f, l, 14.11, r, 17.48, 0.035, 0x57636a, 9.375)
+    f.box(x - 0.17, 14.11, 0.02, x + 0.17, 17.48, 0.24, bronze)
+    panel(f, l, 16.71, r, 16.82, 0.12, bronze)
+    f.box(l, 17.48, -0.17, r, 19.02, 0.31, bronze)
+    f.box(x - 0.077, 19.02, 0, x + 0.077, 20.21, 0.15, bronze)
+    f.box(l, 20.21, 0, r, 20.32, 0.15, bronze)
   }
 }
 
@@ -140,16 +184,9 @@ export function draw(batch, spec) {
     const g = at(i), w = g.length
     pier(g, 0, (w - 6.12) / 2, 20.24, 0.33)
     pier(g, (w + 6.12) / 2, w, 20.24, 0.33)
-    curtain(g, (w - 6.12) / 2, (w + 6.12) / 2, 6)
+    curtain(g, (w - 6.12) / 2, (w + 6.12) / 2, 7)
   }
-  // Visible portions of the long returns beyond the projecting bays.
-  for (const i of [5, 33]) {
-    const g = at(i), n = i === 5 ? 5 : 3
-    for (let j = 0; j < n; j++) {
-      const x = i === 5 ? j * 5.28 : g.length - (j + 1) * 5.28
-      stacked(g, x + 0.39, x + 4.89)
-      g.box(x + 0.31, 13.48, 0, x + 4.97, 13.75, 0.23, cap)
-      g.box(x, 14.11, -0.55, x + 0.42, 19.67, 0.22, buff)
-    }
-  }
+  wing(at(5), 3.65, 4)
+  const left = at(33)
+  wing(left, left.length - 17.32, 2)
 }

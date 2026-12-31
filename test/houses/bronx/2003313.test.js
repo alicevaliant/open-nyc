@@ -57,6 +57,22 @@ test('Ogden Avenue: six upper windows, iron balcony and stepped crown', () => {
   assert.ok(hit(30, 10.51, -2).kind > 9.125)
 })
 
+test('Ogden Avenue: corbels stop at the piers; both outer base heads are recessed and clipped', () => {
+  for (const x of [1.86, 13.05]) {
+    for (const i of [-2, -1, 0, 1, 2]) near(hit(x + i * 0.144, 5.52, -2).d, 0.017)
+    near(hit(x + 0.07, 5.52, -2).d, 0.12)
+    near(hit(x + 0.418, 5.85, -2).d, -0.04)
+    near(hit(x, 6.32, -2).d, -0.194)
+  }
+  near(hit(4.99, 5.52, -2).d, -0.04)
+  near(hit(7.1, 6.32, -2).d, -0.194)
+  for (const x of [3.51, 11.69]) {
+    const pier = hit(x, 6.32, -2)
+    near(pier.d, -0.04)
+    assert.equal(pier.kind, 0.125)
+  }
+})
+
 test('Ogden Avenue: retain ground wall role and original bay order', () => {
   const base = hit(8.8, 1.66, -1)
   near(base.d, 0)

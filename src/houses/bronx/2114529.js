@@ -1,6 +1,10 @@
 import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
 import { lettering } from '../../lettering.js'
+import { panel } from '../../kit/panel.js'
+import { sashFrame } from '../../kit/sash.js'
+import { trimBands } from '../../kit/trim.js'
+import { dividedLight } from '../../kit/windows.js'
 
 const brick = 0xb5614d, red = 0x944436, shadow = 0x633431, cap = 0xedd9b5,
   stone = 0xc0af94, iron = 0x353336, roof = 0x7e7266, dark = 0x2e2f37
@@ -29,10 +33,6 @@ function shell({ face, box, length }, { ring }) {
   mass(p.slice(21,25), 7.13)
   // Two long roof ridges separated by a lower central trough.
   for (const x of [-1.5, 12.8]) box(x, 7.36, -46.05, x + 9.9, 9.31, -16.94, roof, 5)
-}
-
-function panel(face, l, y, r, h, d, color) {
-  face([[l,y,d], [r,y,d], [r,h,d], [l,h,d]], color)
 }
 
 function scallops({ face, box }, x, y, d, count) {
@@ -74,7 +74,7 @@ function pavilion(frame, l, r, x) {
       scallops(frame, x, y, 0.1, 2)
       for (const a of [x-0.83, x+0.6]) box(a, y, 0, a+0.23, y+1.02, 0.22, brick)
     } else {
-      for (let i = -4; i <= 4; i++) panel(face, x+i*0.125-0.017, y, x+i*0.125+0.017, h, -0.12, iron)
+      for (let i = -4; i <= 4; i++) panel(frame, x+i*0.125-0.017, y, x+i*0.125+0.017, h, -0.12, iron)
       box(x-0.71, y-0.12, -0.1, x+0.71, y, 0.11, stone)
     }
   }
@@ -89,27 +89,75 @@ function pavilion(frame, l, r, x) {
   box(l+0.09, 10.82, -0.1, r-0.09, 10.86, -0.06, iron)
 }
 
-function lantern({ face, box }, x, outer) {
+function lantern(frame, x, outer) {
+  const { face, box } = frame
   const l = x - 1.52, r = x + 1.52
-  box(l, 9.31, -4.35, r, 14.24, -1.14, red)
-  box(l - 0.06, 14, -4.42, r + 0.06, 14.15, -1.09, iron)
-  box(l - 0.08, 14.22, -4.45, r + 0.08, 14.32, -1.06, stone)
-  box(x - 0.37, 9.31, -1.2, x + 0.37, 14.44, -0.98, brick)
+  box(l, 9.31, -4.35, r, 13.66, -1.14, red)
+  // Two dark projecting ledges, interrupted by the central capped rib.
+  trimBands(frame, l, r, [
+    [13.66, 13.76, 0.02, -4.37, -1.12, stone],
+    [13.76, 13.96, 0.09, -4.43, -1.06, iron],
+    [13.96, 14.04, 0.04, -4.39, -1.1, stone],
+    [14.04, 14.24, 0.13, -4.47, -1.02, iron],
+    [14.24, 14.32, 0.14, -4.48, -1.01, stone],
+  ])
+  box(x - 0.37, 9.31, -1.2, x + 0.37, 14.41, -0.98, brick)
   for (const p of [x - 0.38, x + 0.34]) box(p, 9.32, -1.15, p + 0.04, 14.46, -0.94, shadow)
   box(x - 0.4, 14.41, -1.18, x + 0.4, 14.49, -0.96, cap)
-  box(x - 1.18, 14.32, -4.16, x + 1.18, 15.47, -1.31, 0x547885, 9.375)
-  for (const p of [x - 1.22, x + 1.1]) box(p, 14.32, -4.2, p + 0.12, 15.51, -1.26, cap)
+
+  // The right lantern shows the grid turning the corner towards the court.
+  function glass(f, left, right, z, columns) {
+    dividedLight(f, left, 14.32, right, 15.47, z, 0x405865, {
+      edges: false, trim: stone, bars: [
+        { columns, z: z + 0.02, half: 0.017 },
+        { rows: 6, z: z + 0.035, half: 0.016 },
+      ],
+    })
+  }
+  glass(frame, x - 1.1, x + 1.1, -1.31, 10)
+  for (const sign of [-1, 1]) {
+    const side = { face: (points, ...style) => face(points.map(([d,y,z]) => [x + sign*z,y,-d]), ...style) }
+    glass(side, 1.38, 4.08, 1.18, 12)
+    const post = sign < 0 ? x - 1.22 : x + 1.1
+    for (const z of [-4.2, -1.38]) box(post, 14.32, z, post + 0.12, 15.47, z + 0.12, cap)
+  }
+  panel(frame, x - 1.1, 14.32, x + 1.1, 15.47, -4.16, 0x405865, 9.375)
   box(x - 1.27, 15.47, -4.24, x + 1.27, 15.51, -1.22, cap, 5)
-  for (let i = 1; i < 10; i++) {
-    const p = x - 1.1 + i * 0.22
-    panel(face, p - 0.015, 14.32, p + 0.015, 15.47, -1.29, stone)
-  }
-  for (let i = 1; i <= 4; i++) {
-    const y = 14.32 + i * 0.23
-    panel(face, x - 1.12, y, x + 1.12, y + 0.025, -1.275, stone)
-  }
   const pier = outer ? l : r - 0.91
   box(pier, 2.62, -4.28, pier + 0.91, 9.34, -1.16, red)
+}
+
+function gallery(frame) {
+  const { box } = frame
+  panel(frame, 6.5, 2.62, 13.27, 8.92, -8.63, dark)
+  scallops(frame, 9.96, 5.99, -8.4, 10)
+  for (const p of [6.48,10.94,12.98]) box(p, 2.62, -8.65, p + 0.32, 8.92, -8.19, brick)
+  trimBands(frame, 6.5, 13.27, [
+    [8.65, 9.05, 0, -8.76, -8.12, 0x746961],
+    [9.05, 9.3, 0, -8.76, -8.02, stone],
+    [5.68, 5.99, 0, -8.63, -8.28, red],
+    [5.58, 5.68, 0, -8.63, -8.22, stone],
+  ])
+
+  // Two short highlights on the dark pair at the back of the court.
+  sashFrame(frame, 7.68, 2.62, 10.44, 5.58, {
+    stiles: [0.1, -8.63, -8.37, iron], rails: [0.1, -8.63, -8.37, iron],
+    at: [2.62, 5.48], inset: 0.1,
+  })
+  for (const x of [8.42, 9.7]) {
+    panel(frame, x - 0.625, 2.72, x + 0.625, 5.48, -8.56, 0x37404a)
+    box(x - 0.21, 3.82, -8.56, x + 0.21, 3.92, -8.49, 0xd7b685)
+  }
+
+  // The gate stops either side of the doors, rather than crossing them.
+  for (const [l, r] of [[6.49, 8.02], [10.1, 13.29]]) {
+    sashFrame(frame, l, 2.62, r, 5.46, {
+      stiles: [0.067, -4.6, -4.47, iron], rails: [0.054, -4.59, -4.52, iron],
+      at: [2.69, 3.81, 5.32], inset: 0.067,
+    })
+    for (let a = l + 0.159; a < r - 0.09; a += 0.159)
+      panel(frame, a, 2.62, a + 0.035, 5.46, -4.51, 0x454447)
+  }
 }
 
 function arcade(frame) {
@@ -125,20 +173,22 @@ function arcade(frame) {
     face([arch(x,-4.35), arch(u,-4.35), [u,11.32,-4.35], [x,11.32,-4.35]], red)
     if (i % 2) face([arch(x,-1.3), arch(u,-1.3), [u,spring(u)+0.89,-1.3], [x,spring(x)+0.89,-1.3]], 0xc27559)
   }
+  // Three square accents on the underside read as diamonds in the west view.
+  for (const x of [9.31, 10.15, 10.99]) {
+    const inset = (u, z) => [u, spring(u) - 0.026, z]
+    face([inset(x - 0.26, -2.8), inset(x, -3.06), inset(x + 0.26, -2.8), inset(x, -2.54)], dark)
+  }
   const curved = { face: (points, color) => face(points.map(([x,y,z]) => [x,spring(x)+y,z]), color) }
   lettering(curved, 'CROTONA PLAY CENTER', 10.15, 0.32, -1.25, 5.33, 0.341, 0x272324)
   box(7.34, 11.3, -4.35, 12.95, 11.48, -1.26, stone, 5)
   for (const y of [11.76,12.08]) box(7.31, y, -1.65, 13, y+0.036, -1.61, iron)
   for (let a = 7.48; a < 13; a += 0.94) box(a, 11.48, -1.66, a+0.036, 12.12, -1.61, iron)
   box(6.49, -0.7, -8.82, 13.29, 2.62, 0.21, stone)
-  panel(face, 6.5, 2.62, 13.27, 8.92, -8.63, dark)
-  scallops(frame, 9.96, 5.99, -8.4, 10)
-  for (const p of [6.48,10.94,12.98]) box(p, 2.62, -8.65, p + 0.32, 8.92, -8.19, brick)
-  for (const y of [2.69,4.91,5.32]) box(6.49, y, -4.59, 13.29, y+0.064, -4.54, iron)
-  for (let a = 6.57; a < 13.29; a += 0.159) panel(face, a, 2.62, a+0.031, 5.46, -4.51, iron)
+  gallery(frame)
 }
 
-function medallion({ face }) {
+function medallion(frame) {
+  const { face } = frame
   const x = 14.45, y = 5.65
   const p = (i, r) => [x + r * Math.cos(i * Math.PI / 16), y + r * Math.sin(i * Math.PI / 16)]
   for (let i = 0; i < 32; i++) {
@@ -151,17 +201,25 @@ function medallion({ face }) {
     const v = j => [x + sign * side[j][0], y + side[j][1], 0.13]
     face([[x,y,0.13], v(i-1), v(i)], 0x314b39)
   }
-  panel(face, x-0.024, y-0.42, x+0.024, y-0.17, 0.14, 0x314b39)
+  panel(frame, x-0.024, y-0.42, x+0.024, y-0.17, 0.14, 0x314b39)
 }
 
-function stairs({ box, face }) {
+function stairs(frame) {
+  const { box, face } = frame
   for (const l of [4.98,13.28]) {
-    box(l, -0.7, -0.03, l+1.52, 3.08, 4, red)
-    box(l-0.05, 3.08, 0, l+1.57, 3.23, 4.05, cap)
+    trimBands(frame, l, l + 1.52, [
+      [-0.7, 0.58, 0, -0.03, 4.02, 0x9d9080],
+      [0.58, 3.01, 0, -0.03, 4, red],
+      [3.01, 3.09, 0.055, 0, 4.06, stone],
+      [3.09, 3.23, 0.03, 0, 4.03, cap],
+    ])
   }
   for (const [l,r] of [[0,4.98],[14.8,20.09]]) {
-    box(l, -0.7, 0, r, 1.97, 3.36, red)
-    box(l, 1.97, 0, r, 2.09, 3.4, stone)
+    trimBands(frame, l, r, [
+      [-0.7, 0.45, 0, 0, 3.4, 0x9d9080],
+      [0.45, 1.94, 0, 0, 3.36, red],
+      [1.94, 2.09, 0, 0, 3.41, cap],
+    ])
   }
   for (let i = 0; i < 11; i++) {
     const z = 0.21 + 0.27 * i, y = 2.62 - i * 1.86 / 11

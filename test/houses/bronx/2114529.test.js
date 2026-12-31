@@ -56,6 +56,31 @@ test('paired glass block lanterns, scalloped openings, arch and recessed gallery
   near(top(10.15, 6.5).height, 2.62)
 })
 
+test('Crotona: two projecting ledges and six glass-block courses around each corner', () => {
+  for (const x of [5.84, 14.46]) {
+    near(front(x + 0.77, 13.85).depth, 1.06)
+    near(front(x + 0.77, 14).depth, 1.1)
+    near(front(x + 0.77, 14.13).depth, 1.02)
+    for (let i = 0; i < 6; i++) {
+      const y = 14.32 + (i + 0.5) * 1.15 / 6
+      assert.equal(front(x + 0.77, y).kind, 9.375)
+      assert.equal(probe([x - 2, y, 2.6], [1, 0, 0]).kind, 9.375)
+      if (i) near(front(x + 0.77, y - 1.15 / 12).depth, 1.275)
+    }
+  }
+})
+
+test('Crotona: the gate leaves a gap aligned with the recessed pair below the screen', () => {
+  for (const x of [7.98, 10.14]) near(front(x, 3.87).depth, 4.47)
+  for (const x of [8.42, 9.7]) {
+    near(front(x, 3.87).depth, 8.49)
+    near(front(x, 4.21).depth, 8.56)
+  }
+  near(front(9.06, 3.87).depth, 8.63)
+  near(front(9.06, 5.62).depth, 8.22)
+  near(front(9.06, 9.17).depth, 8.02)
+})
+
 test('raised terrace with intermediate landing and two stair flights', () => {
   near(top(10.48, -0.1).height, 2.62)
   for (let i = 0; i < 11; i++) near(top(10.48, -0.32 - 0.27 * i).height, 2.62 - i * 1.86 / 11)

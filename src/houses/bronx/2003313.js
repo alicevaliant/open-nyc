@@ -1,13 +1,14 @@
 import earcut from 'earcut'
 import { TILE } from '../../geo.js'
 import { wallPlan } from '../../facades.js'
-import { rowFrame } from '../../row-frame.js'
+import { bars } from '../../kit/bars.js'
+import { brickFace, rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
 
 // Ogden Avenue at West 168th Street. Only the two middle wings and their
 // north-facing outer returns are photo studies. Keep the courts in the plan.
 const grade = -0.73, roof = 22.2
-const brick = 0xd9c09f, light = 0xf5dfb7, buff = 0xbc9972, dark = 0x664a3f
+const brick = 0xdfceb5, light = 0xf1dfc3, buff = 0xb69a7c, dark = 0x664a3f
 const iron = 0x302d2a, band = 0x946947
 
 // Straight fluting in the four middle shafts, nested keys in the outside ones.
@@ -46,15 +47,45 @@ function rail(f, x, y) {
   for (let i = -4; i <= 4; i++) panel(f, x + i * 0.14 - 0.021, y, x + i * 0.14 + 0.021, y + 0.5, 0.322, iron)
 }
 
+// Only the broad front faces get masonry courses, not the reveals or caps.
+function pier({ face }, l, y, back, r, h, front) {
+  const rim = [[l, y], [r, y], [r, h], [l, h]]
+  const a = rim.map(p => [...p, front]), b = rim.map(p => [...p, back])
+  face(a, brick, brickFace)
+  face(b, brick, 0, 0.82)
+  for (let i = 0; i < 4; i++) {
+    const j = (i + 1) % 4
+    face([a[i], a[j], b[j], b[i]], brick, 0, [0.56, 0.83, 1.06, 0.74][i])
+  }
+}
+
+// The grilles sit inside a straight-sided opening with clipped upper corners.
+function clippedHead(f, x) {
+  const spring = 5.66, top = 5.98
+  panel(f, x - 0.46, 5.347, x + 0.46, top, -0.12, dark)
+  for (const dir of [-1, 1]) {
+    const a = x + dir * 0.46, b = x + dir * 0.28
+    f.face([[a, spring, 0.04], [a, top, 0.04], [b, top, 0.04]], brick, brickFace)
+    f.face([[a, spring, 0.04], [b, top, 0.04], [b, top, -0.12], [a, spring, -0.12]], buff, 0, 0.68)
+  }
+  bars(f, { x, count: 5, first: -2, pitch: 0.144 }, i =>
+    [[0.026, 5.347, i === 0 || i === 4 ? 5.93 : top, -0.105, -0.017, buff]])
+  panel(f, x - 0.46, 5.65, x + 0.46, 5.697, -0.012, band)
+  pier(f, x - 0.46, top, -0.18, x + 0.46, 6.422, 0.04)
+}
+
+// Three separate shelves on each front, stopping short of the broad piers.
+function shelf(f, l, r, line, count) {
+  f.box(l, line - 0.05, -0.1, r, line + 0.09, 0.194, light)
+  bars(f, { x: l + 0.06, count, span: r - l - 0.12, divisions: count - 1 },
+    [[0.056, line - 0.311, line - 0.05, 0.018, 0.163, buff]])
+}
+
 function shaft(f, x, first, outer, near) {
   // At the nearer wing an extra low row sits *below* the corbelled band.
   if (near) {
     sash(f, x, 3.41, false)
-    if (outer) {
-      f.face([[x - 0.46, 5.36, 0.052], [x + 0.46, 5.36, 0.052],
-        [x + 0.314, 5.91, 0.052], [x - 0.314, 5.91, 0.052]], dark)
-      for (let k = -2; k <= 2; k++) panel(f, x + 0.131 * k, 5.36, x + 0.131 * k + 0.042, 5.91, 0.074, buff)
-    }
+    if (outer) clippedHead(f, x)
   }
   for (let i = first; i < 6; i++) {
     const y = 3.41 + i * 3.09
@@ -64,12 +95,12 @@ function shaft(f, x, first, outer, near) {
   const y = 3.41 + first * 3.09
   if (outer) rail(f, x, y)
   f.box(x - 0.465, 3, -0.18, x + 0.465, 3.332, 0.056, brick)
-  if (near) f.box(x - 0.467, 5.35, -0.18, x + 0.467, 6.422, 0.041, brick)
+  if (near && !outer) pier(f, x - 0.46, 5.347, -0.18, x + 0.46, 6.422, 0.04)
 }
 
 function crest(f, x, y) {
   const { box } = f
-  box(x - 0.326, y, 0.025, x + 0.326, 23.42, 0.297, brick)
+  pier(f, x - 0.326, y, 0.025, x + 0.326, 23.42, 0.297)
   box(x - 0.343, 23.42, -0.2, x + 0.343, 23.58, 0.306, dark)
   for (const i of [-1, 0, 1]) {
     const p = x + i * 0.203, low = 21.26 + 0.44 * Math.abs(i)
@@ -87,20 +118,20 @@ function elevation(f, near, side) {
   box(0, 3, -0.32, w, 22.94, -0.193, brick)
   let edge = 0
   for (const [i, x] of axes.entries()) {
-    box(edge, 3, -0.216, x - 0.46, 22.94, 0.04, brick)
+    pier(f, edge, 3, -0.216, x - 0.46, 22.94, 0.04)
     shaft(f, x, first, !i || i === axes.length - 1, near)
     edge = x + 0.46
   }
-  box(edge, 3, -0.216, w, 22.94, 0.04, brick)
+  pier(f, edge, 3, -0.216, w, 22.94, 0.04)
   box(0, 22.86, -0.28, w, 23.03, 0.067, buff)
-  box(0, line - 0.05, -0.1, w, line + 0.09, 0.194, light)
-  for (let i = 1; i < w / 0.42; i++) {
-    const x = i * 0.42
-    if (x + 0.056 < w) box(x - 0.056, line - 0.311, 0.018, x + 0.056, line - 0.05, 0.163, buff)
-  }
   if (side) {
-    for (const x of [w - 3.1, w - 0.8, w - 0.45]) box(x - 0.064, 3.03, 0.03, x + 0.064, 23.29, 0.139, light)
+    shelf(f, axes[0] - 0.69, axes[0] + 0.69, line, 4)
+    // A tight pair beside the light and three longer folds towards the court.
+    bars(f, { x: w - 2.82, count: 2, pitch: 0.225 }, [[0.064, 3.03, 23.29, 0.03, 0.16, light]])
+    bars(f, { x: 0.5, count: 3, pitch: 0.33 }, [[0.096, 3.03, 23.28, 0.03, 0.208, brick]])
   } else {
+    for (const x of [axes[0], axes[5]]) shelf(f, x - 0.69, x + 0.69, line, 4)
+    shelf(f, axes[1] - 1, axes[4] + 1.47, line, 20)
     for (const x of [0.69, axes[1] - 0.91, (axes[1] + axes[2]) / 2, (axes[2] + axes[3]) / 2,
       (axes[3] + axes[4]) / 2, axes[4] + 0.91, w - 0.432]) crest(f, x, line + 0.08)
     for (const x of [2.65, 2.89, w - 2.51, w - 2.27]) {

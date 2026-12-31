@@ -388,7 +388,7 @@
         549
       ]
     ],
-    "projection": "Approximate wall plane 20.09 by 10 m between the caps and an extrapolated lower datum behind the stairs. Pixel coordinates in the corrected preview. Controls [x,height,u,v]: four at spring or sill, plus roundel and two stair edges. Adjusted right stair edge from 13.42 to 13.28 m, reducing a 6.8 px miss to 1.9 px; other residuals 0.4–3.3 px. These are fit checks, not independent predictions. Portal is behind this plane; tower tops and opening beneath are separate estimates based on image proportions and laser patches.",
+    "projection": "Approximate wall plane 20.09 by 10 m between the caps and an extrapolated lower datum behind the stairs. Pixel coordinates in the corrected preview. Controls [x,height,u,v]: four at spring or sill, plus roundel and two stair edges. Adjusted right stair edge from 13.42 to 13.28 m, reducing a 6.8 px miss to 1.9 px; other residuals 0.4–3.3 px. These are fit checks, not independent predictions. Portal is behind this plane; tower tops and opening beneath are separate estimates based on image proportions and laser patches. Within the right lantern front (about x 614–693, y 26–73 px), five horizontal joints near y 34, 42, 50, 59 and 66 fit six courses. Repeat the front grid pitch along the returns; the side count is inferred.",
     "stair": "Use a 0.76 m landing before 1.86 m further rise. Four and eleven tread approximation; straight retaining walls and simplified radii. Profiles through the raised forecourt set depth and height, not the exact tread count."
   },
   "identity": "City record 2114529 on the Crotona Park lot names the Crotona Park Community Center, 1936. The source names the park and borough; the inscription identifies the Play Center, and the sign on the right stair pier reads 1700 Fulton Avenue. The paired towers over a recessed court match the west end of this single multipart-feature shell across from East 173rd Street on Crotona Park West: two laser peaks 15.5 m high separated by a lower bridge, and grade climbing 2.62 m into the court.",
@@ -403,12 +403,12 @@
         960,
         720
       ],
-      "observed": "Brick flanks, each with two segment-headed dark openings, bars below and a scalloped parapet above. Three stair rails in each run, curved lower ends and a landing. Leaf roundel on the right. Lettering follows a shallow arch between two brick posts crowned by glazed grids. A gap below the arch reveals a recessed gate and a second scalloped screen. Lower left partly obscured by vegetation; street furniture also overlaps both ends."
+      "observed": "Brick flanks, each with two segment-headed dark openings, bars below and a scalloped parapet above. Three stair rails in each run, curved lower ends and a landing. Leaf roundel on the right. Lettering follows a shallow arch with three dark diamonds underneath. Each tower has two dark ledges under a ten-by-six glazed grid; the right grid turns toward the court. Through the arch, gate bars flank a clear gap (about x 378–451 px). Two short bright strokes sit on a dark opening behind them, below another scalloped screen and a pale roof edge. The stair piers have stepped caps and the low walls have grey bases. Lower left partly obscured by vegetation; street furniture also overlaps both ends."
     }
   ],
   "caveats": [
     "Independent model, not a texture. Inscription typography, glass blocks, roundel, brick pattern and ironwork simplified. No reproduction of posted notices.",
     "Rear and side elevations not visible: plain massing only. Roof boundaries approximate, including paired higher bands over the long hall. Isolated higher patch near left return unresolved.",
-    "Surrounding paths and street remain flat. Model depicts the west gate, not an accessible interior."
+    "Surrounding paths and street remain flat. The pair of doors, gate depth and ledge projections are inferred. Model depicts the west gate, not an accessible interior."
   ]
 }

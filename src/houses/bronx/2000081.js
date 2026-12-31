@@ -3,10 +3,11 @@ import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
 import { bars } from '../../kit/bars.js'
 import { trimBands } from '../../kit/trim.js'
+import { lancetHalf } from '../../kit/lancet.js'
 
 const stone = 0xc5b8a8, mortar = 0xdacfc1, ash = 0xb8ada3, brick = 0x9e7461
 const green = 0x36756f, mint = 0x568a7f, deep = 0x1e4444, black = 0x272932
-const slate = 0x595963, silver = 0x98989a, iron = 0x355253
+const slate = 0x595963, silver = 0x7c7c81, iron = 0x355253
 
 function fill(f, shape, holes, color) {
   const outline = shape.slice()
@@ -36,11 +37,32 @@ function arch(x, base, radius, spring, peak, door) {
 const arches = [arch(2.02,1.03,0.79,3.64,4.63,true),arch(5.8,1.95,1.2,5.48,7,false),
   arch(9.53,1.03,0.79,3.64,4.63,true)]
 
+// Narrow pointed mouldings, clearest on the sunlit leaf behind the rail.
+function doorPanel(f, x, bottom, z) {
+  const spring = bottom+0.36, radius = 0.13, width = 0.055
+  for (const side of [-1,1]) {
+    const jamb = x+side*radius, edge = jamb+side*width
+    f.face([[jamb,bottom,z],[jamb,spring,z],[edge,spring,z+0.04],[edge,bottom,z+0.04]],side<0?mint:deep)
+    f.face([[edge,bottom,z+0.04],[edge,spring,z+0.04],[edge,spring,z],[edge,bottom,z]],green)
+    lancetHalf(f,{x,spring,side,radius,rise:0.16,segments:3},head => {
+      head.band(0,z,width,z+0.04,deep)
+      head.band(width,z+0.04,width,z,green)
+    })
+  }
+  f.box(x-radius-width,bottom-width,z,x+radius+width,bottom,z+0.04,mint)
+}
+
 function opening(f, {x,base,radius:r,spring,peak,door,curve,path,half}) {
   const z = door ? -0.39 : -0.205
   for (let i=0; i<path.length; i++) {
     const a=path[i], b=path[(i+1)%path.length]
-    f.face([[...a,0],[...b,0],[...b,z],[...a,z]],brick,0,0.73)
+    f.face([[...a,0],[...b,0],[...b,z],[...a,z]],door?green:brick,0,0.73)
+    // Return the painted casing down both jambs, not across the threshold.
+    if (door && i+1<path.length) {
+      const inset = ([u,h],d) => [u+(x-u)*0.12,h-Math.max(0,h-spring)*0.1,d]
+      f.face([[...a,-0.04],[...b,-0.04],inset(b,-0.1),inset(a,-0.1)],green)
+      f.face([inset(a,-0.1),inset(b,-0.1),inset(b,z),inset(a,z)],deep)
+    }
   }
   const outer = curve.map(([u,h]) => [x+(u-x)*(r+0.216)/r,h+(h-spring)*0.21/(peak-spring)])
   const mix = (a,b) => a.map((v,i) => 0.92*v+0.08*b[i])
@@ -65,42 +87,56 @@ function opening(f, {x,base,radius:r,spring,peak,door,curve,path,half}) {
   panel(f,x-r,base,x+r,spring,z,door?deep:0x444b5c,door?0:9.375)
   if (door) {
     for (const dx of [-0.35,0.35]) {
-      f.box(x+dx-0.329,base,z,x+dx+0.329,3.36,z+0.035,green)
-      for (const h of [1.21,1.92,2.62]) {
-        f.box(x+dx-0.238,h,z+0.035,x+dx+0.238,h+0.52,z+0.077,mint)
-        panel(f,x+dx-0.195,h+0.042,x+dx+0.195,h+0.48,z+0.083,green)
-      }
-      f.box(x+dx*0.24,2.04,z+0.035,x+dx*0.24+0.044,2.33,z+0.15,0xc99c57)
+      f.box(x+dx-0.329,base,z,x+dx+0.329,3.36,z+0.083,green)
+      for (const h of [1.3,2.03,2.75]) doorPanel(f,x+dx,h,z+0.083)
+      f.box(x+dx*0.24,2.04,z+0.083,x+dx*0.24+0.044,2.33,z+0.15,0xc99c57)
     }
     f.box(x-r,3.36,z,x+r,3.48,z+0.12,green)
     return
   }
   for (const dx of [-0.444,0.444]) {
-    f.box(x+dx-0.029,base,z,x+dx+0.029,6.8,z+0.058,black)
-    panel(f,x+dx-0.02,base,x+dx,6.77,z+0.065,silver)
+    f.box(x+dx-0.04,base,z,x+dx+0.04,6.79,z+0.06,0x32343d)
   }
-  for (const h of [2.58,3,3.35,4,4.83,5.48,5.95,6.5]) {
+  // Four broad pale rails. The thinner dark members cross in front of them.
+  for (const h of [3,3.98,4.97,5.95]) {
     const w=half(h+0.043)
-    f.box(x-w,h-0.04,z,x+w,h+0.04,z+0.081,black)
-    panel(f,x-w,h-0.034,x+w,h-0.016,z+0.09,silver)
+    f.box(x-w,h-0.042,z,x+w,h+0.042,z+0.084,silver)
+  }
+  for (const h of [2.63,3.37,4.15,4.75,5.5]) {
+    f.box(x-r,h-0.035,z+0.057,x+r,h+0.035,z+0.134,0x34363f)
   }
   f.box(x-1.34,base-0.18,z,x+1.34,base,0.165,ash)
-  f.box(x-0.39,1.24,0.02,x+0.39,1.66,0.091,0x54504a)
+  f.box(x-0.86,1.05,0,x+0.86,base-0.18,0.06,0xd8cfc4)
+  f.box(x-0.39,1.24,0.06,x+0.39,1.66,0.091,0x54504a)
 }
 
 function masonry(f, top) {
   fill(f, [[0,-0.36],[f.length,-0.36],...top.toReversed()], arches.map(a=>a.path), mortar)
-  // Stop each course short of the sloping arch or roof edge above it.
-  for (let i=0; i<51; i++) {
-    const y=i*0.185, h=y+0.164
+  // Rough stones, not continuous bands: vary the middle joint in pairs of
+  // courses. Keep single courses where a door or window curves inwards.
+  const tones = [0xc1b4aa,0xd4c7bb,stone,0xcdc0b3,0xbeb4ad,0xc9bdb5,0xd6c9c2]
+  let n=0
+  function block(l,b,r,t) {
+    const color=tones[(n*13+Math.floor(n/5)*3)%tones.length]
+    const z=0.014+0.004*(n%3)
+    const tilt=(n%5-2)*0.009
+    f.face([[l,b,z],[r,b,z],[r,t+tilt,z],[l,t,z]],color)
+    n++
+  }
+  for (let i=0; i<51;) {
+    const pair = i<18 || (i>=25 && i<28) || (i>=39 && i<48)
+    const y=i*0.185, h=y+(pair?0.349:0.164)
     let left=Math.max(0,(h-7.45)/0.3479)
     const right=Math.min(f.length,(11.46-h)/0.3456)
     function blocks(end) {
       let k=0
       while (left<end-0.035) {
         const r=Math.min(end,left+0.27+((i*7+k*17)%11)*0.04)
-        panel(f,left,y,r-0.015,h,0.014+0.004*((i+k)%3),
-          [0xb6aaa0,0xd4c7bb,stone,0xcdc0b3,ash,0xc9bdb5][(i*19+k*7+k*k)%6])
+        if (pair && (i+3*k)%5) {
+          const mid=y+0.16+((3*i+2*k)%7-3)*0.017
+          block(left,y,r-0.015,mid)
+          block(left,mid+0.025,r-0.015,h)
+        } else block(left,y,r-0.015,h)
         left=r
         k++
       }
@@ -112,6 +148,7 @@ function masonry(f, top) {
       left=Math.max(left,a.x+w)
     }
     blocks(right)
+    i+=pair?2:1
   }
   for (const a of arches) opening(f,a)
 }

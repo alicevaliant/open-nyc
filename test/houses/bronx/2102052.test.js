@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { loadHouseTile, packHouse, assertTriangleAreas } from '../../../support/house-mesh.js'
+import { loadHouseTile, packHouse, assertTriangleAreas, meshProbe, outwardPoints } from '../../../support/house-mesh.js'
 import { Ray, Vector3 } from 'three'
 import { classifyRings } from '@mapbox/vector-tile'
 import { TILE } from '../../../src/geo.js'
@@ -77,4 +77,40 @@ test('Open crown over three roof levels and the lower curved wing', () => {
   assert.equal(front(5.8, 34).kind, 0)
   assert.equal(front(3.25, 34), undefined)
   assert.ok(front(3.25, 37.32))
+})
+
+test('Seven lights in each bright flanking clerestory', () => {
+  for (const edge of [3, 35]) {
+    const [a, b] = spec.ring.slice(edge, edge + 2)
+    const width = Math.hypot(b[0] - a[0], b[1] - a[1]) * TILE / 4096
+    const cast = meshProbe(outwardPoints(position, [a, b]), index, detail)
+    const clerestory = (i) => cast([width / 2 + (i - 3.5) * 6.12 / 7, 16, 2], [0, 0, -1])
+    for (let i = 0; i < 7; i++) {
+      assert.equal(clerestory(i + 0.5).kind, 9.375)
+      if (i) near(clerestory(i).z, 0.134)
+    }
+  }
+})
+
+test('Paired lower openings behind pale dividers, wider top lights and gaps between roof posts', () => {
+  for (const [edge, posts] of [[5, [10.9, 17.7, 25.1]], [33, [10.4]]]) {
+    const [a, b] = spec.ring.slice(edge, edge + 2)
+    const width = Math.hypot(b[0] - a[0], b[1] - a[1]) * TILE / 4096
+    const cast = meshProbe(outwardPoints(position, [a, b]), index, detail)
+    // Read along each return from the projecting corner bay outward.
+    const at = (s, y) => cast([edge === 5 ? s : width - s, y, 2], [0, 0, -1])
+    for (const post of posts) near(at(post, 20).z, 0.33)
+    const center = edge === 5 ? 14.3 : 6.67
+    for (const y of [2, 6, 11]) {
+      for (const side of [-1, 1]) {
+        const pane = at(center + side * 1.2, y)
+        assert.equal(pane.kind, 9.375)
+        assert.ok(pane.z < at(center, y).z - 0.23)
+      }
+      near(at(center + 2.8, y).z, 0.33)
+    }
+    assert.equal(at(center + 2.8, 16).kind, 9.375)
+    near(at(center + 1, 20.26).z, 0.15)
+    assert.ok((at(center + 1, 19.6)?.z ?? -Infinity) < -1)
+  }
 })

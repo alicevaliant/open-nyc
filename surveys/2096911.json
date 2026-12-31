@@ -121,7 +121,7 @@
         960,
         720
       ],
-      "observed": "A low warm brick frontage curves toward the corner. Two shaded banks of doors on short stair flights flank two pale decorative screens and a small cross. Wide horizontal canopy, then dark blue glass with close vertical divisions and rising curved sill under a sweeping pale roof lip. The higher glazed band, light-colored end pier, rail and large white cross are visible behind it."
+      "observed": "A low warm brick frontage curves toward the corner. Two shaded banks of doors on short stair flights flank two pale decorative screens and a small cross. Wide horizontal canopy, then dark blue glass with close vertical divisions and rising curved sill under a sweeping pale roof lip. The right door pair has two narrow dark vertical lights close to the meeting stile. The clearer screen has a wide middle field with one horizontal divider and narrow flanks with two each, over a gray sill. The vertical bars of the large window look pale near the sill and darker under the roof, with a band of shade below the white lip. The higher glazed band, light-colored end pier, rail and large white cross are visible behind it."
     }
   ],
   "fit": {
@@ -150,7 +150,7 @@
         "withinHalfMetre": 22
       }
     ],
-    "photograph": "Pinhole fit anchored by geotag, canopy and two roof arcs. Approximate camera x 31.88, depth −35.69, eye 1.73, focal length 865 px. Compared projected curves, bars, portal edges and cross against the preview. Moved the right entrance jamb at street left from x 20.25 to 20.50 and the left screen center from 13.28 to 13.58. Assumed equal spacing of 24 main panes including behind foliage. Cross tip extrapolated to 25.04 m at d 24; depth uncertain. Highest scan point on the rear roof about 17.5 m.",
+    "photograph": "Pinhole fit anchored by geotag, canopy and two roof arcs. Approximate camera x 31.88, depth −35.69, eye 1.73, focal length 865 px. Compared projected curves, bars, portal edges and cross against the preview. Moved the right entrance jamb at street left from x 20.25 to 20.50 and the left screen center from 13.28 to 13.58. Assumed equal spacing of 24 main panes including behind foliage. Cross tip extrapolated to 25.04 m at d 24; depth uncertain. Highest scan point on the rear roof about 17.5 m. Right door lights centered near x 557 and 571 px, about 4 px wide from y 436 to 475. Fitted as 0.15 m slots with the door pair offset 0.32 m toward the screens. Reprojecting against the portal, screen and cross anchors gives centers near x 558 and 573 px and a span of y 435–473. The central divider of the right screen spans about x 427–452 px at y 461; projected x 425–447 near y 460.",
     "pixelsObservedAndProjected": {
       "rightDoorUpperLeft": [
         [
@@ -215,6 +215,6 @@
     }
   },
   "caveats": [
-    "Foliage obscures the left end. The darker door details, lattice pattern and left stair are approximate. Scan coverage is uneven, particularly the left flank. Side and rear openings and gates are not reconstructed; the large cross is scaled from the image, not a scan return."
+    "Foliage obscures the left end. The left doors repeat the clearer pair. Grille cells, frame depths, stair nosings and the transition from pale to dark on the window bars are approximate; the contrast may reflect shading rather than a change of material. Scan coverage is uneven, particularly the left flank. Side and rear openings and gates are not reconstructed; the large cross is scaled from the image, not a scan return."
   ]
 }

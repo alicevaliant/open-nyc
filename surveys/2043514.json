@@ -109,7 +109,7 @@
         667
       ],
       "sha256": "6725871c3e68b9bc1224ff025f9800d41c6086fe0aaefcc24fa373914c576fb0",
-      "observed": "2010 view from the west end of the Morris Park frontage. Buff brick, pointed light stone window heads, pale buttress caps, a red door on the near flank. A lower polygonal bay has dark red roof tiles and a pale cornice. The cross-gable has a tall narrow light in the end wall and one on the street face. The tower has set-back buttresses, pierced pale vertical ornament, an arched entrance with a lantern, paired dark louvres with tracery under a stone arch, a crenellated parapet, red pyramidal roof and finial. Shrubs and an acute viewing angle obscure the feet and central doors; a tree masks the east end."
+      "observed": "2010 view from the west end of the Morris Park frontage. Buff brick, pointed light stone window heads, pale buttress caps, a red door on the near flank. A lower polygonal bay has dark red roof tiles and a pale cornice. The bay light has a small round opening above two cusps. The cross-gable has a tall narrow light in the end wall and one on the street face. Two pale horizontal bars cross the end light below branching tracery. The tower has set-back buttresses, pierced pale vertical ornament, an arched entrance with a lantern, paired dark louvres with tracery under a stone arch, a crenellated parapet, red pyramidal roof and finial. The underside of the west belfry arch is visible above the inset louvres. Pale stone slopes back over the brick buttresses. Shrubs and an acute viewing angle obscure the feet and central doors; a tree masks the east end."
     }
   ],
   "fit": {
@@ -345,10 +345,10 @@
         ]
       }
     },
-    "overlay": "The first projected outer bay had two lights flanking the photographed one. Recut the corner to carry a single light below a 4.69 m eave; shifted the west gable opening 11 cm back. The modelled street lancet now projects near (248,288) above (257,391), against (249,288)/(254,388) read. The upper west louvre crest projects near (222,160), versus (226,157). The acute angle leaves the red door depth and polygon sill less certain."
+    "overlay": "The first projected outer bay had two lights flanking the photographed one. Recut the corner to carry a single light below a 4.69 m eave; shifted the west gable opening 11 cm back. The modelled street lancet now projects near (248,288) above (257,391), against (249,288)/(254,388) read. The upper west louvre crest projects near (222,160), versus (226,157). The acute angle leaves the red door depth and polygon sill less certain. Using the west sill, arch crown and gable peak as approximate vertical references (rows 382, 258 and 177), a one-dimensional perspective fit puts the two bars at rows 361 and 328. The five-pixel strip centred on column 135 peaks at rows 357 and 326. This ignores the setback of the window and the lateral offset of the peak."
   },
   "caveats": [
-    "2010 source; not a survey of current condition. Tracery, niche, central entrance, railings, coping and finial simplified; no inscription or figure inferred.",
+    "2010 source; not a survey of current condition. Recess depths, blade spacing and coping slopes estimated; unseen belfry sides repeat the west opening. Tracery, niche, central entrance, railings, coping and finial simplified; no inscription or figure inferred.",
     "East wing partly mirrored from the west. Long walls and unseen rear deliberately plain; limited evidence for the connector height and no detail assigned to the adjacent building."
   ]
 }

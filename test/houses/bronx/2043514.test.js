@@ -57,3 +57,33 @@ test('2043514: side lancets, deeper entrance and stair clear the walk', () => {
   for (let i = 0; i < 7; i++) near(top(9.5, 1.2 + i * 0.295), (7 - i) * 1.15 / 7)
   assert.equal(top(9.5, 3.2), undefined)
 })
+
+test('2043514: two rails divide three recessed fields on the west gable', () => {
+  const west = y => hit(0, y, -2.72, 1, 0, 0)
+  for (const y of [7.1, 8, 9]) {
+    near(west(y).distance, 3.22)
+    assert.ok(west(y).kind > 9.125)
+  }
+  for (const y of [7.455, 8.505]) near(west(y).distance, 3.19)
+  near(hit(0, 8, -2.16, 1, 0, 0).distance, 3.05)
+})
+
+test('2043514: the oblique bay has one inset light with a crossbar', () => {
+  const span = Math.hypot(0.94, 1.8), dx = 1.8 / span, dz = -0.94 / span
+  const bay = y => hit(-0.77 - dx, y, -1.27 - dz, dx, 0, dz)
+  for (const y of [2.1, 3]) {
+    near(bay(y).distance, 1.17)
+    assert.ok(bay(y).kind > 9.125)
+  }
+  near(bay(2.525).distance, 1.144)
+})
+
+test('2043514: the belfry mullion stands ahead of both banks but behind the arch', () => {
+  near(hit(11.49, 16.16, 4).d, 0.09)
+  for (const side of [-1, 1]) {
+    const x = 11.49 + side * 0.5
+    near(hit(x, 16.16, 4).d, -0.16)
+    near(hit(x, 16.094, 4).d, -0.11)
+    near(hit(11.49 + side * 1.2, 16.16, 4).d, 0.304)
+  }
+})

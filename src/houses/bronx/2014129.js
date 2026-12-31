@@ -1,5 +1,9 @@
 import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
+import { lancetHalf } from '../../kit/lancet.js'
+import { rakeBands } from '../../kit/rake.js'
+import { roundel } from '../../kit/roundels.js'
+import { sashFrame } from '../../kit/sash.js'
 import { panel } from '../../kit/panel.js'
 import { TILE } from '../../geo.js'
 
@@ -29,7 +33,7 @@ function pitch(f, a, b, c, d, base, peak, nave = false) {
       for (let h = y + 0.2; h < top; h += 0.29) {
         const t = u + (v - u) * (h - y) / (top - y)
         const line = (x, z, off) => section(x, z, t, h + off)
-        f.face([line(a, b, 0.022), line(d, c, 0.022), line(d, c, 0.06), line(a, b, 0.06)], 0x505866)
+        f.face([line(a, b, 0.022), line(d, c, 0.022), line(d, c, 0.06), line(a, b, 0.06)], 0x606977)
       }
     }
   }
@@ -95,14 +99,17 @@ function rose(f, x, y) {
       return [cx + radius * Math.cos(t), cy + radius * Math.sin(t), z]
     }
     for (let i = 0; i < n; i++) {
-      if (inner === 0) f.face([[cx, cy, z], at(i, outer), at(i + 1, outer)], color, 9.375)
-      else f.face([at(i, inner), at(i, outer), at(i + 1, outer), at(i + 1, inner)], color)
+      f.face([at(i, inner), at(i, outer), at(i + 1, outer), at(i + 1, inner)], color)
     }
   }
-  band(x, y, 0, 1.49, 0.05, 0x494754)
-  band(x, y, 1.43, 1.69, 0.145, trim)
-  band(x, y, 1.31, 1.45, 0.11, iron)
-  band(x, y, 1.32, 1.37, 0.167, timber)
+  roundel(f, { x, y, segments: 48 }, ({ disc, radial }) => {
+    disc(1.34, 0.05, 0x53505d, 9.375)
+    radial(1.31, 0.12, 1.35, 0.12, timber)
+    radial(1.34, 0.05, 1.4, 0.19, 0x483b36)
+    radial(1.4, 0.19, 1.48, 0.23, 0x72513f)
+    radial(1.48, 0.23, 1.67, 0.19, trim)
+    radial(1.67, 0.19, 1.69, 0.02, mortar)
+  })
   band(x, y, 0.435, 0.495, 0.15, timber, 0.052, 6, circle / 12)
   for (let j = 0; j < 6; j++) {
     const t = circle * j / 6, a = t + circle / 12
@@ -113,52 +120,83 @@ function rose(f, x, y) {
   }
 }
 
-function pointed(f, x, width, sill, spring, peak, door = false, paired = false) {
-  const r = width / 2, l = x - r, right = x + r
-  const fill = door ? paint : paired ? 0x29474e : 0x554d4b
-  panel(f, l, sill, right, spring, 0.052, fill, door ? 0 : 9.375)
-  for (const sign of [-1, 1]) {
-    const at = (i, extra, z) => {
-      const t = i / 8
-      return [x + sign * (r + extra) * (1 - t * t), spring + t * (peak - spring + extra), z]
+// The aisle pair shares a stone head, pierced by a smaller light above the two cusps.
+function aisleLights(f, x, r, sill, spring) {
+  const glass = 0x29474e
+  for (const cx of [x - r / 2, x + r / 2]) {
+    const radius = r / 2 - 0.045
+    panel(f, cx - radius, sill, cx + radius, spring, 0.072, glass, 9.375)
+    for (const side of [-1, 1]) {
+      lancetHalf(f, { x: cx, spring, side, radius, rise: 0.46, segments: 6 }, ({ fan, band }) => {
+        fan(0.072, glass, 9.375)
+        band(0, 0.072, 0.035, 0.138, 0x654e40)
+      })
     }
-    for (let i = 0; i < 8; i++) {
-      f.face([[x, spring, 0.052], at(i, 0, 0.052), at(i + 1, 0, 0.052)], fill, door ? 0 : 9.375)
-      for (const [a, b, z, color] of [[0, 0.19, 0.105, trim], [-0.038, 0.025, 0.132, iron],
-        [0.15, 0.19, 0.141, mortar]])
-        f.face([at(i, a, z), at(i, b, z), at(i + 1, b, z), at(i + 1, a, z)], color)
-    }
-    const cx = x + sign * (r + 0.08)
-    f.box(cx - 0.1, sill, -0.02, cx + 0.1, spring, 0.114, trim)
-    if (door) {
-      for (let i = 1; i < 6; i++) {
-        const seam = x + sign * r * i / 6
-        panel(f, seam - 0.009, sill, seam + 0.009, spring, 0.072, 0x9a3530)
+  }
+  f.box(x - 0.045, sill, 0.055, x + 0.045, spring, 0.138, trim)
+  roundel(f, { x, y: spring + 0.7, segments: 20 }, ({ disc, radial }) => {
+    disc(0.18, 0.072, glass, 9.375)
+    radial(0.18, 0.072, 0.225, 0.14, 0x745846)
+    radial(0.225, 0.14, 0.25, 0.06, mortar)
+  })
+  panel(f, x - r, sill + 0.3, x + r, sill + 0.365, 0.11, iron)
+}
+
+function doorLeaves(f, x, r, sill, spring, peak, porch) {
+  const red = 0x973531
+  for (const side of [-1, 1]) {
+    const cx = x + side * r / 2
+    if (porch) {
+      // Boards continue across the transom, clipped to the pointed arch.
+      for (let i = 1; i < 7; i++) {
+        const seam = x + side * r * i / 7
+        const top = spring + (peak - spring) * Math.sqrt(1 - i / 7)
+        panel(f, seam - 0.012, sill, seam + 0.012, top, 0.078, 0xac483e)
       }
-      for (const y of [sill + 0.24, spring - 0.27])
-        panel(f, Math.min(x + sign * 0.09, x + sign * r), y, Math.max(x + sign * 0.09, x + sign * r), y + 0.05, 0.095, iron)
+      for (const y of [sill + 0.24, spring - 0.31])
+        panel(f, cx - 0.27, y, cx + 0.27, y + 0.054, 0.095, iron)
+    } else {
+      // Two panels per leaf on the stone gable, not the porch's strap hinges.
+      const l = cx - r / 2 + 0.02, right = cx + r / 2 - 0.02
+      panel(f, l, sill, right, spring, 0.07, 0xb2453b)
+      sashFrame(f, l, sill, right, spring, {
+        stiles: [0.087, 0.06, 0.125, paint], rails: [0.14, 0.06, 0.125, paint],
+        at: [sill, 1.17, spring - 0.14], inset: 0.087,
+      })
     }
   }
-  if (paired || door) panel(f, x - 0.043, sill, x + 0.043, spring, 0.086, door ? 0x8f332a : trim)
-  if (paired) {
-    for (const cx of [x - r / 2, x + r / 2]) {
-      for (const sign of [-1, 1]) {
-        const edge = cx + sign * r * 0.5
-        f.face([[edge, spring, 0.11], [edge, spring + 0.1, 0.11],
-          [cx, spring + 0.51, 0.11], [cx, spring + 0.41, 0.11]], trim)
-      }
-    }
-    for (const y of [sill + 0.24, sill + 1.56]) panel(f, l, y, right, y + 0.036, 0.112, iron)
+  panel(f, x - 0.02, sill, x + 0.02, spring, 0.093, red)
+  if (porch) f.box(x - r, spring - 0.044, 0.055, x + r, spring + 0.044, 0.15, red)
+}
+
+function pointed(f, x, width, sill, spring, peak, type = 'single') {
+  const porch = type === 'porch', door = porch || type === 'door', paired = type === 'pair'
+  const r = width / 2, fill = door ? paint : paired ? trim : 0x554d4b
+  const kind = door || paired ? 0 : 9.375
+  const rim = porch ? 0x9a3632 : trim, shade = porch ? 0x762a29 : 0x583e34
+  const widthRim = porch ? 0.105 : 0.19
+  panel(f, x - r, sill, x + r, spring, 0.052, fill, kind)
+  for (const side of [-1, 1]) {
+    lancetHalf(f, { x, spring, side, radius: r, rise: peak - spring, segments: 8 }, ({ fan, band }) => {
+      fan(0.052, fill, kind)
+      band(0, 0.052, 0, 0.164, shade)
+      band(0, 0.164, 0.049, 0.2, rim)
+      band(0.049, 0.2, widthRim, 0.18, rim)
+      band(widthRim, 0.18, widthRim, 0, porch ? rim : mortar)
+    })
+    const jamb = x + side * r, edge = jamb + side * widthRim
+    f.box(Math.min(jamb, edge), sill, 0, Math.max(jamb, edge), spring, 0.18, rim)
   }
-  if (!door) {
-    f.box(l - 0.25, sill - 0.13, -0.005, right + 0.25, sill, 0.2, stone)
-    const cross = sill + (spring - sill) * 0.41
-    panel(f, l, cross - 0.03, right, cross + 0.03, 0.097, iron)
-  }
+  if (door) return doorLeaves(f, x, r, sill, spring, peak, porch)
+  f.box(x - r - 0.25, sill - 0.13, -0.005, x + r + 0.25, sill, 0.2, stone)
+  if (paired) return aisleLights(f, x, r, sill, spring)
+  const cross = sill + (spring - sill) * 0.41
+  f.box(x - r, cross - 0.04, 0.055, x + r, cross + 0.04, 0.132, iron)
+  panel(f, x - r, cross, x + r, cross + 0.036, 0.134, timber)
 }
 
 function south(f, g, porch, fit) {
-  for (const x of [2.53, 7.01]) pointed(f, x, 1.23, 1.41, 3.65, 4.86, false, true)
+  for (const x of [2.53, 7.01]) pointed(f, x, 1.23, 1.41, 3.65, 4.86, 'pair')
   f.box(-0.06, fit.aisle - 0.18, -0.04, f.length + 0.06, fit.aisle, 0.23, iron)
   const middle = porch.length / 2
   porch.face([[0, 3.18, 0.028], [porch.length, 3.18, 0.028], [middle, 4.97, 0.028]], timber)
@@ -166,14 +204,22 @@ function south(f, g, porch, fit) {
   pitch(f, [-2.42, -2.36], [-0.98, -2.36], [-0.98, -4.53], [-2.42, -4.53], 6.82, 8.62)
   panel(f, -2.42, 6.82, -0.98, 7.42, -2.35, trim)
   f.face([[-2.12, 7.16, -2.33], [-1.28, 7.16, -2.33], [-1.7, 8.22, -2.33]], iron)
-  for (let x = 0.07; x < porch.length; x += 0.19)
-    panel(porch, x, 0, x + 0.023, 3.18, 0.042, 0x9a8c80)
-  pointed(porch, porch.length / 2, 1.98, 0, 2.37, 3.72, true)
+  for (let x = 0.07; x < porch.length; x += 0.19) {
+    const top = 4.97 - 1.79 * Math.abs(x - middle) / middle
+    panel(porch, x, 0, x + 0.023, top - 0.12, 0.042, 0x9a8c80)
+  }
+  for (const x of [0, porch.length]) {
+    rakeBands(porch, [x, 3.18], [middle, 4.97], [
+      [-0.26, -0.19, 0.19, 0x564640], [-0.19, 0.01, 0.21, 0xa19081],
+      [0.01, 0.09, 0.24, iron, slate],
+    ], { back: 0 })
+  }
+  pointed(porch, middle, 1.98, 0, 2.37, 3.72, 'porch')
   porch.box(0.15, -1.32, -0.05, porch.length - 0.15, 0.03, 0.49, mortar)
   for (const x of [1.98, 6.75]) pointed(g, x, 0.76, 1.38, 3.3, 4.41)
   rose(g, 4.28, 6.94)
   g.box(3.98, 11.8, -0.1, 4.3, 12.22, 0.064, mortar)
-  pointed(g, 4.38, 1.11, 0.26, 2.59, 2.97, true)
+  pointed(g, 4.38, 1.11, 0.26, 2.59, 2.97, 'door')
   g.box(2.38, -1.32, -0.08, 6.3, 0.25, 0.97, stone)
   g.box(2.22, -1.32, 0.95, 6.47, 0.12, 1.31, mortar)
   for (let i = 0; i <= 20; i++) {
@@ -181,11 +227,6 @@ function south(f, g, porch, fit) {
     g.box(x - 0.014, 0.24, 0.87, x + 0.014, 1.15, 0.9, iron)
   }
   g.box(2.36, 1.13, 0.85, 6.26, 1.19, 0.93, iron)
-  for (const [face, low, peak] of [[g, fit.aisle, fit.rosePeak], [porch, 3.18, 4.97]]) {
-    for (const x of [0, face.length]) {
-      const p = face.length / 2
-      face.face([[x, low - 0.11, 0.16], [x, low + 0.09, 0.16], [p, peak + 0.09, 0.16],
-        [p, peak - 0.11, 0.16]], iron)
-    }
-  }
+  for (const x of [0, g.length])
+    rakeBands(g, [x, fit.aisle], [g.length / 2, fit.rosePeak], [[-0.11, 0.09, 0.16, iron]], { back: 0 })
 }

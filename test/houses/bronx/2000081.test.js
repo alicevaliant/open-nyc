@@ -60,6 +60,37 @@ test('Saint Ann’s: central three-light lancet and pointed doorways behind the 
   assert.equal(above(6,3.52),undefined)
 })
 
+test('Saint Ann’s: raised pointed leaf moulding within the painted casing', () => {
+  // Centre of the panel and the stile beyond its vertical bead.
+  const x = 1.67
+  near(front(x,2.24).z,-0.307)
+  assert.ok(front(x+0.16,2.24).z>-0.29)
+  // At the head the moulding has turned inward to meet over the panel.
+  near(front(x+0.16,2.59).z,-0.307)
+  assert.ok(front(x,2.59).z>-0.29)
+  near(front(x,2.66).z,-0.307)
+  for (const centre of [2.02,9.53]) {
+    near(front(centre,4.58).z,-0.07)
+    near(front(centre-0.735,2.44).z,-0.075)
+  }
+})
+
+test('Saint Ann’s: four broad rails behind the thinner crossbars at the photographed rows', () => {
+  // Reproject each packed front hit using the square-on fit, not the city camera.
+  const pitch = 17.47*Math.PI/180, c = Math.cos(pitch), s = Math.sin(pitch)
+  function check(y, depth, row) {
+    const p = front(5.8,y)
+    near(p.z,depth)
+    const h = p.y-1.1, d = 20-p.z
+    const pixel = 444.5-741*(h*c-d*s)/(h*s+d*c)
+    assert.ok(Math.abs(pixel-row)<1, `${pixel} vs row ${row}`)
+  }
+  for (const [y,row] of [[5.95,495],[4.97,530],[3.98,566],[3,603]]) check(y,-0.121,row)
+  for (const [y,row] of [[5.5,511],[4.75,538],[4.15,560],[3.37,589],[2.63,617]]) check(y,-0.071,row)
+  near(front(5.8,6.5).z,-0.205)
+  near(front(5.18,1.56).z,0.06)
+})
+
 test('Two roof slopes on the nave, transverse ridge, and the centered bell tower', () => {
   for (const [x,d,y] of [[2,8,8.1916],[10,8,8.1565],[42,25,9.2663],[42,29,9.3578]]) {
     const p=above(x,-d)

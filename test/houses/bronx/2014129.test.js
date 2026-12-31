@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { packHouse } from '../../../support/house-mesh.js'
+import { meshProbe, outwardPoints, packHouse } from '../../../support/house-mesh.js'
 import { studiesFor } from '../../../src/study.js'
 import { Ray, Vector3 } from 'three'
 import { TILE } from '../../../src/geo.js'
@@ -40,6 +40,29 @@ test('St. James: separate projecting doors and the rose between gable lancets', 
   assert.equal(front(13.1, 6.94).kind, 9.375)
   assert.ok(front(13.28, 1.76).warm && front(13.28, 1.76).z > 2.7)
   assert.ok(front(-1.49, 1.76).warm && front(-1.49, 1.76).z > 3.18)
+})
+
+test('St. James: paired aisle cusps below a small glazed eye in a raised stone arch', () => {
+  for (const x of [2.53, 7.01]) {
+    for (const side of [-1, 1]) assert.equal(front(x + side * 0.305, 3.86).kind, 9.375)
+    assert.equal(front(x, 3.86).kind, 0)
+    const eye = front(x, 4.35), rim = front(x + 0.21, 4.35)
+    assert.equal(eye.kind, 9.375)
+    assert.ok(rim.kind === 0 && rim.z > eye.z + 0.03)
+    assert.equal(front(x, 4.62).kind, 0)
+    assert.ok(front(x, 4.92).z > eye.z + 0.1)
+  }
+})
+
+test('St. James: gable door rails stand above paired panels and the rose has a deep rim', () => {
+  const hit = meshProbe(outwardPoints(position, spec.ring.slice(2)), index, detail)
+  // Start between the iron balustrade and the door.
+  const depth = (x, y) => hit([x, y, 0.6], [0, 0, -1]).z
+  for (const x of [4.1, 4.66]) {
+    const rail = depth(x, 1.24)
+    assert.ok(rail > depth(x, 0.7) + 0.045 && rail > depth(x, 1.85) + 0.045)
+  }
+  assert.ok(depth(4.28, 8.42) > depth(4.28, 6.94) + 0.15)
 })
 
 test('St. James: broken aisle pitch under the nave and a lower transverse ridge', () => {

@@ -66,3 +66,28 @@ test('twin recesses between brick piers, upper glass with pale divisions', () =>
   assert.equal(front(17.71,7.55).kind, 0)
   assert.ok(points.every(p => p.z > -8.2))
 })
+
+test('Holy Cross: the bent frontage has no doubled end faces at its chord joints', () => {
+  const faces = new Set()
+  for (let i = 0; i < index.length; i += 3) {
+    const key = Array.from(index.subarray(i,i+3), j => points[j].toArray().join(',')).sort().join(';')
+    assert.ok(!faces.has(key), `duplicate triangle ${i / 3}`)
+    faces.add(key)
+  }
+})
+
+test('Soundview: narrow recessed sight lights, stepped screens and two-tone mullions', () => {
+  // The slots are about four pixels across in the 960-pixel photograph.
+  for (const x of [22.96,23.52]) {
+    const pane = front(x,2.32)
+    assert.equal(pane.kind, 9.375)
+    near(pane.depth - front(x,1.46).depth, 0.05)
+    for (const edge of [x-0.1,x+0.1]) assert.equal(front(edge,2.32).kind, 0)
+  }
+  for (const x of [13.72,18.85]) {
+    near(front(x,1.41).depth - front(x,2.27).depth, 0.33)
+  }
+  near(front(17.71,7.55).depth - front(17.71,6.32).depth, 0.07)
+  assert.equal(front(18.2,9.58).kind, 0)
+  assert.equal(front(18.2,9.32).kind, 9.375)
+})

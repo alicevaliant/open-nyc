@@ -1,3 +1,6 @@
+import { lancetHalf } from '../../kit/lancet.js'
+import { roundel } from '../../kit/roundels.js'
+import { traceryBar } from '../../kit/rake.js'
 import { rowFrame } from '../../row-frame.js'
 
 // Our Lady of Solace: the principal door faces Morris Park Avenue,
@@ -8,8 +11,8 @@ const tile = 0x803e35, ridge = 0x928c83, dark = 0x292c30, gold = 0xb19a69
 // Offset work on both the tower faces and the oblique sides of the low corner bay.
 function elevation({ face }, x, z, dx, dz) {
   const p = (a, h, d) => [x + dx * a - dz * d, h, z + dz * a + dx * d]
-  function strip(l, r, y, h, d, color, kind = 0) {
-    face([p(l, y, d), p(r, y, d), p(r, h, d), p(l, h, d)], color, kind)
+  function strip(l, r, y, h, d, color, kind = 0, light = 1) {
+    face([p(l, y, d), p(r, y, d), p(r, h, d), p(l, h, d)], color, kind, light)
   }
   function pier(center, width, y, h, d, color) {
     const a = center - width / 2, b = center + width / 2
@@ -27,21 +30,90 @@ function elevation({ face }, x, z, dx, dz) {
       face([at(j, 0), at(j + 1, 0), at(j + 1, border), at(j, border)], color)
     }
   }
-  function lancet(a, y, h, w, louvre = false) {
+  function lancet(a, y, h, w) {
     const spring = h - w * 0.86
-    strip(a - w, a + w, y, spring, 0.025, louvre ? dark : 0x465363, louvre ? 0 : 9.375)
+    strip(a - w, a + w, y, spring, 0.025, 0x465363, 9.375)
     head(a, spring, w, h - spring, 0.12, 0.066, cap, dark)
     pier(a, 2 * w + 0.36, y - 0.145, y, 0.19, cap)
     for (const s of [-1, 1]) {
       pier(a + s * (w + 0.05), 0.1, y, spring, 0.11, cap)
       head(a + s * w * 0.5, spring - 0.14, w * 0.45, w * 0.46, 0.046, 0.133, gold)
     }
-    for (let j = y + (louvre ? 0.19 : 0.86); j < spring - 0.11; j += louvre ? 0.19 : 0.86)
-      strip(a - w, a + w, j, j + (louvre ? 0.066 : 0.038), 0.05, louvre ? 0x76786b : gold)
-    pier(a, 0.077, louvre ? y : spring - 0.45, spring + 0.16, 0.12, louvre ? cap : gold)
+    for (let j = y + 0.86; j < spring - 0.11; j += 0.86)
+      strip(a - w, a + w, j, j + 0.038, 0.05, gold)
+    pier(a, 0.077, spring - 0.45, spring + 0.16, 0.12, gold)
     head(a, spring + 0.16, w * 0.18, w * 0.36, 0.045, 0.135, gold)
   }
-  return { strip, pier, head, lancet }
+  // Work in each wall's own coordinates, including the angled bay.
+  const plane = { face: (points, ...style) => face(points.map(q => p(...q)), ...style) }
+  function recessedLight(left, right, base, top, color, center, y, h, w, type, light = 1) {
+    const arch = { face: (q, ink, kind) => plane.face(q, ink, kind, ink === color ? light : 1) }
+    const belfry = type === 'belfry'
+    const spring = h - 0.86 * w, back = belfry ? -0.42 : -0.17
+    const l = center - w, r = center + w, trim = belfry ? 0.18 : 0.11
+    strip(left, l, base, top, 0, color, 0, light)
+    strip(r, right, base, top, 0, color, 0, light)
+    strip(l, r, base, y, 0, color, 0, light)
+    strip(l, r, y, spring, back, belfry ? dark : 0x38445a, belfry ? 0 : 9.375)
+    face([p(l, y, 0), p(r, y, 0), p(r, y, back), p(l, y, back)], ridge)
+    pier(center, 2 * w + 0.36, y - 0.145, y, 0.19, cap)
+    for (const side of [-1, 1]) {
+      const a = center + side * w
+      face([p(a, y, back), p(a, y, 0), p(a, spring, 0), p(a, spring, back)], 0xb2a898)
+      pier(a + side * trim / 2, trim, belfry ? y : spring - 0.2, spring, 0.044, cap)
+      lancetHalf(arch, { x: center, spring, side, radius: w, rise: h - spring, segments: 6 }, arc => {
+        arc.spandrel(top, 0, color)
+        arc.course(0, trim, 0.044, cap)
+        arc.band(trim, 0.044, trim, 0, ridge)
+        arc.band(0, 0.044, 0, back, 0x938b80)
+        arc.fan(back, dark)
+      })
+    }
+    if (belfry) {
+      // The stone mullion divides two banks of blades well inside the arch.
+      for (let j = 0; j < 12; j++) {
+        const t = y + 0.12 + 0.19 * j
+        strip(l, r, t - 0.064, t, back + 0.1, 0x77796e)
+        face([p(l, t, back + 0.1), p(r, t, back + 0.1), p(r, t + 0.068, back), p(l, t + 0.068, back)], 0x898878)
+      }
+      traceryBar(plane, [0, y], [0, spring - 0.08], 0.15, -0.17, cap, { back, shade: ridge })
+      for (const side of [-1, 1]) {
+        const joint = [side * 0.43, spring + 0.3]
+        traceryBar(plane, [0, spring - 0.12], joint, 0.108, -0.18, cap)
+        traceryBar(plane, joint, [side * w, spring - 0.21], 0.105, -0.2, cap)
+        traceryBar(plane, joint, [side * 0.18, spring + 0.84], 0.112, -0.19, cap)
+      }
+    } else if (type === 'gable') {
+      for (const t of [7.43, 8.48]) strip(l, r, t, t + 0.05, back + 0.03, cap)
+      for (const s of [-1, 1]) {
+        head(center + s * 0.205, spring - 0.24, 0.163, 0.202, 0.045, back + 0.09, cap)
+        traceryBar(plane, [center, spring - 0.55], [center + s * w, spring - 0.99], 0.062, back + 0.074, cap)
+      }
+      strip(center - 0.034, center + 0.034, spring - 0.56, spring - 0.085, back + 0.083, cap)
+    } else {
+      strip(l, r, 2.5, 2.55, back + 0.026, cap)
+      for (const s of [-1, 1]) {
+        strip(center + s * (w - 0.055), center + s * w, y, spring, back + 0.07, gold)
+        head(center + s * 0.297, spring - 0.076, 0.117, 0.115, 0.043, back + 0.083, gold)
+      }
+      roundel(plane, { x: center, y: spring + 0.08, segments: 12 }, arc => {
+        arc.band(0.151, back + 0.077, 0.195, back + 0.077, gold)
+        arc.disc(0.151, back + 0.027, 0x344258)
+      })
+    }
+  }
+  // Pale sloping weatherings above the stepped brick piers.
+  function coping(a, w, y, h, d, inset = 0) {
+    const l = a - w / 2, r = a + w / 2
+    strip(l, r, y, y + 0.072, d, cap)
+    face([p(l, y + 0.072, d), p(r, y + 0.072, d), p(r, h, inset), p(l, h, inset)], cap)
+    if (inset) face([p(l, h, inset), p(r, h, inset), p(r, h, 0), p(l, h, 0)], cap)
+    for (const t of [l, r]) {
+      face([p(t, y, d), p(t, y + 0.072, d), p(t, h, inset), p(t, y, inset)], cap, 0, 0.88)
+      if (inset) face([p(t, y, inset), p(t, h, inset), p(t, h, 0), p(t, y, 0)], cap, 0, 0.88)
+    }
+  }
+  return { strip, pier, head, lancet, recessedLight, coping }
 }
 
 function roofs({ box, face }) {
@@ -67,7 +139,15 @@ function roofs({ box, face }) {
 
   // Two flanks of the cross-gable are split at the belfry.
   for (const [a, b] of [[3.05, 8.6], [14.24, 19.31]]) {
-    box(a, -0.46, -4.96, b, 11.22, -0.08, brick)
+    if (a === 3.05) {
+      const west = elevation({ face }, a, 0, 0, 1)
+      west.recessedLight(-4.96, -0.08, -0.46, 11.22, brick, -2.76, 6.78, 10.86, 0.43, 'gable', 0.74)
+      for (const z of [-4.96, -0.08])
+        face([[a, -0.46, z], [b, -0.46, z], [b, 11.22, z], [a, 11.22, z]], brick, 0, z < -1 ? 0.82 : 1)
+      for (const y of [-0.46, 11.22])
+        face([[a, y, -4.96], [b, y, -4.96], [b, y, -0.08], [a, y, -0.08]], brick)
+      face([[b, -0.46, -4.96], [b, 11.22, -4.96], [b, 11.22, -0.08], [b, -0.46, -0.08]], brick)
+    } else box(a, -0.46, -4.96, b, 11.22, -0.08, brick)
     for (const z of [-4.96, -0.08]) {
       face([[a, 11.22, z], [a, 13.98, -2.48], [b, 13.98, -2.48], [b, 11.22, z]], tile)
       box(a, 11.09, z - 0.1, b, 11.25, z + 0.1, dark)
@@ -91,13 +171,14 @@ function cornerBay(f) {
     const w = Math.hypot(c - a, d - b)
     const wall = elevation(f, a, b, (c - a) / w, (d - b) / w)
     for (const [y, h, color] of [[-0.45, 0.69, shade], [0.69, 0.83, cap], [0.83, 4.55, buff], [4.55, 4.69, cap]])
-      wall.strip(0, w, y, h, 0, color)
+      if (j === 3 && y === 0.83) wall.recessedLight(0, w, y, h, color, w / 2, 1.67, 4.04, 0.46, 'bay')
+      else wall.strip(0, w, y, h, 0, color)
     if (j < 6) {
       wall.pier(w / 2, w, 4.54, 4.67, 0.144, cap)
-      wall.pier(0.12, 0.32, 0.68, 4.34, 0.16, brick)
-      wall.pier(0.12, 0.37, 4.34, 4.5, 0.2, cap)
+      wall.pier(w / 2, w, 4.47, 4.54, 0.123, shade)
+      wall.pier(0.12, 0.32, 0.68, 4.17, 0.21, brick)
+      wall.coping(0.12, 0.39, 4.17, 4.47, 0.25)
     }
-    if (j === 3) wall.lancet(w / 2, 1.67, 4.04, 0.46)
     face([[a, 4.69, b], [c, 4.69, d], [1.08, 6.69, -2.45]], tile)
     const dx = (c - a) * 0.036 / w, dz = (d - b) * 0.036 / w
     face([[a - dx, 4.72, b - dz], [a + dx, 4.72, b + dz], [1.08 + dx, 6.73, -2.45 + dz], [1.08 - dx, 6.73, -2.45 - dz]], cap)
@@ -107,14 +188,15 @@ function cornerBay(f) {
 function tower(f) {
   const { box, face } = f
   const cx = 11.49, cz = -2.54, r = 2.8
-  box(cx - r, -0.47, cz - r, cx + r, 21.04, cz + r, brick)
+  for (const h of [-0.47, 21.04])
+    face([[cx - r, h, cz - r], [cx + r, h, cz - r], [cx + r, h, cz + r], [cx - r, h, cz + r]], brick)
   for (const [dx, dz] of [[1, 0], [0, 1], [-1, 0], [0, -1]]) {
     const wall = elevation(f, cx - dz * r, cz + dx * r, dx, dz)
-    wall.lancet(0, 15.94, 19.49, 1.13, true)
+    wall.recessedLight(-r, r, -0.47, 21.04, brick, 0, 15.94, 19.49, 1.13, 'belfry', dx ? 1 : 0.82)
     for (const s of [-1, 1]) {
-      for (const [a, w, y, h, d] of [[2.28, 1.02, -0.41, 7.25, 0.72], [2.36, 0.8, 7.25, 15.84, 0.45], [2.39, 0.68, 15.84, 19.78, 0.24]]) {
-        wall.pier(s * a, w, y, h - 0.18, d, buff)
-        wall.pier(s * a, w + 0.056, h - 0.18, h, d + 0.056, cap)
+      for (const [a, w, y, h, d, inset] of [[2.28, 1.02, -0.41, 7.25, 0.72, 0.45], [2.36, 0.8, 7.25, 15.84, 0.45, 0.24], [2.39, 0.68, 15.84, 19.78, 0.24, 0]]) {
+        wall.pier(s * a, w, y, h - 0.34, d, buff)
+        wall.coping(s * a, w + 0.056, h - 0.34, h, d + 0.056, inset)
       }
     }
     wall.pier(0, 5.7, 15.74, 15.88, 0.105, cap)
@@ -142,16 +224,14 @@ function tower(f) {
 
 function entries(f) {
   const { box, face } = f
-  const west = elevation(f, 3.05, 0, 0, 1)
-  west.lancet(-2.76, 6.78, 10.86, 0.43)
   for (const [l, r, x, d] of [[3.05, 8.6, 5.22, 5.35], [14.24, 19.31, 17.07, 17.15]]) {
     const flank = elevation(f, 0, -0.08, 1, 0)
     for (let j = 0; j < 53; j++) flank.strip(l, r, 0.62 + j * 0.198, 0.634 + j * 0.198, 0.013, 0xa78970)
     flank.lancet(x, 6.32, 9.92, 0.44)
     const corner = l < 8 ? l + 0.22 : r - 0.22
-    for (const [y, h, projection] of [[0, 6.82, 0.43], [6.82, 9.75, 0.31], [9.75, 11.54, 0.2]]) {
-      flank.pier(corner, 0.58, y, h - 0.17, projection, buff)
-      flank.pier(corner, 0.67, h - 0.17, h, projection + 0.045, cap)
+    for (const [y, h, projection, inset] of [[0, 6.82, 0.43, 0.31], [6.82, 9.75, 0.31, 0.2], [9.75, 11.54, 0.2, 0]]) {
+      flank.pier(corner, 0.58, y, h - 0.23, projection, buff)
+      flank.coping(corner, 0.67, h - 0.23, h, projection + 0.045, inset)
     }
     flank.strip(d - 0.96, d + 0.96, 1.14, 3.32, 0.041, dark)
     flank.head(d, 3.32, 0.96, 0.33, 0.15, 0.086, cap, dark)
