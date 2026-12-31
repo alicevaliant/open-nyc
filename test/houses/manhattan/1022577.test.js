@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { packHouse, inwardPoints } from '../../../support/house-mesh.js'
+import { packHouse, inwardPoints, assertTriangleAreas } from '../../../support/house-mesh.js'
 import { Ray, Vector3 } from 'three'
 import { draw } from '../../../src/houses/manhattan/1022577.js'
 import spec from '../../../surveys/1022577.json' with { type: 'json' }
@@ -30,6 +30,7 @@ const near = (a, b) => assert.ok(Math.abs(a - b) < 0.002, `${a} should be near $
 
 test('West 42nd: the narrow shaft, pitched crown and lower rear plates', () => {
   assert.ok(index.length <= 36000 && position.every(Number.isFinite))
+  assertTriangleAreas(points,index,1e-6,'West 42nd')
   for (const [x,d,y] of [[1.26,6.1,90.5], [3.2,14,113.7], [6.03,13,126.24],
     [9.03,17.25,127.24], [7,36,42.61], [23,40,44.4], [23,50,44.5], [14,52,48.03], [22,60,39.9]])
     near(top(x,d).height,y)
@@ -52,4 +53,31 @@ test('West 42nd: generated shop remains below seven shafts; deep, barred side op
   assert.equal(side(16,34).kind,0)
   near(side(16,34).x,1)
   near(side(16,27.85).x,0.16)
+})
+
+test('West 42nd: the recessed east strip continues into an arch behind the setback wall', () => {
+  const east = (d,y) => probe([-3,y,d],[1,0,0]).x
+  near(east(16,98),3.1)
+  near(east(16,110),3.1)
+  near(east(17.95,110),2.1)
+  near(east(16,112),2.1)
+  for (const y of [94.7,103.4]) {
+    near(east(16,y+0.2),1.89)
+    near(probe([2.5,y-1,16],[0,1,0]).height,y)
+  }
+  // Within the recess, rays meet a jamb and the curved soffit, not the roof.
+  near(probe([2.5,98,16],[0,0,1]).depth,18.38)
+  near(probe([2.5,108,16.115],[0,1,0]).height,111.26)
+})
+
+test('West 42nd: spandrel relief and sill returns across the seven dark strips', () => {
+  for (const x of [1.36,3.02,5.48,7.44,9.4,11.78,13.44]) {
+    for (const dx of [-0.37,0,0.37]) {
+      near(front(x+dx+0.04,21.8).depth,-0.19)
+      near(front(x+dx+0.084,21.8).depth,-0.151)
+      near(probe([x+dx,21.2,-0.151],[0,1,0]).height,21.455)
+    }
+    near(front(x+0.18,21.8).depth,-0.112)
+    near(probe([x,23.3,-0.118],[0,-1,0]).height,22.92)
+  }
 })

@@ -1,5 +1,8 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { roundel } from '../../kit/roundels.js'
+import { rectReveal } from '../../kit/sash.js'
+import { rakeBands } from '../../kit/rake.js'
 
 // 209 West 42nd Street. Photo plane at z=0; opening glass backs onto
 // the return walls at −0.18. All heights relative to the sidewalk.
@@ -7,31 +10,43 @@ const brick = 0xd7bfa1, brown = 0x805545, edge = 0x664232, pale = 0xf1dfbc
 const iron = 0x273539, white = 0xffedcc, glass = 0x617077, oak = 0xb47b3e
 const middle = 10.638
 
-function ring({ face }, x, y, z, radius, thickness, color) {
-  const p = (i, r) => [x + r * Math.cos(i * Math.PI / 12), y + r * Math.sin(i * Math.PI / 12), z]
-  for (let i = 0; i < 24; i++) {
-    face([p(i, radius), p(i + 1, radius), p(i + 1, radius - thickness), p(i, radius - thickness)], color)
-  }
+function ring(f, x, y, z, radius, thickness, color, back) {
+  roundel(f, { x, y, segments: 24 }, ({ band }) => {
+    const inner = radius - thickness
+    band(radius, back, radius, z, color, 0, 0.74)
+    band(radius, z, inner, z, color)
+    band(inner, z, inner, back, color, 0, 0.66)
+  })
 }
 
-function roundel(f, x, y) {
-  const { face } = f
+function oculus(f, x, y) {
   for (const side of [-1, 1]) {
-    face([[x - 0.26, y + side * 0.37, 0.17], [x, y + side * 0.68, 0.17],
-      [x + 0.26, y + side * 0.37, 0.17]], edge)
+    const a = [x - 0.26, y + side * 0.37], b = [x, y + side * 0.68], c = [x + 0.26, y + side * 0.37]
+    f.face([[...a, 0.12], [...b, 0.12], [...c, 0.12]], edge)
+    for (const p of [a, c]) f.face([[...p, 0], [...b, 0], [...b, 0.12], [...p, 0.12]], brown)
   }
-  panel(f, x - 0.31, y - 0.31, x + 0.31, y + 0.31, 0.07, 0xd5b584, 9.375)
-  ring(f, x, y, 0.14, 0.47, 0.17, edge)
-  ring(f, x, y, 0.17, 0.415, 0.056, brown)
-  ring(f, x, y, 0.105, 0.321, 0.057, pale)
+  // The outer rim covers the corners of the square cut in the wall.
+  // Turn the inner edge back to the same glass plane as the high arches.
+  roundel(f, { x, y, segments: 24 }, ({ band, disc }) => {
+    band(0.47, 0, 0.47, 0.14, edge, 0, 0.74)
+    band(0.47, 0.14, 0.415, 0.14, edge)
+    band(0.415, 0.14, 0.415, 0.17, brown)
+    band(0.415, 0.17, 0.359, 0.17, brown)
+    band(0.359, 0.17, 0.321, 0.105, edge)
+    band(0.321, 0.105, 0.264, 0.105, pale)
+    band(0.264, 0.105, 0.264, -0.18, brown, 0, 0.62)
+    disc(0.264, -0.18, 0xd5b584, 9.375)
+  })
 }
 
-function pediment({ face }, x, y, radius, rise, depth) {
-  const a = [x - radius, y, depth], b = [x, y + rise, depth], c = [x + radius, y, depth]
-  face([a, b, c], brown)
-  const cap = ([x, y]) => [x, y + 0.09, depth + 0.02]
-  face([a, b, cap(b), cap(a)], edge)
-  face([b, c, cap(c), cap(b)], edge)
+function pediment(f, x, y, radius, rise, depth) {
+  const a = [x - radius, y], b = [x, y + rise], c = [x + radius, y]
+  f.face([[...a, depth], [...b, depth], [...c, depth]], brown)
+  f.face([[...a, 0], [...c, 0], [...c, depth], [...a, depth]], edge, 0, 0.56)
+  for (const p of [a, c]) {
+    rakeBands(f, p, b, [[0, 0.09, depth, edge, brown]], { back: 0 })
+    f.face([[...p, 0], [...p, depth], [p[0], y + 0.09, depth], [p[0], y + 0.09, 0]], edge)
+  }
 }
 
 function lights(f, x, center) {
@@ -69,9 +84,9 @@ function upper(f) {
       for (const l of [x - 1.38, x + 0.55]) panel(f, l, 14.91, l + 0.83, 17.6, 0.02, brown)
       panel(f, x - 0.55, 14.8, x + 0.55, 14.84, 0, brown)
       panel(f, x - 0.55, 17, x + 0.55, 17.6, 0.02, brown)
-      ring(f, x, 16.13, 0.17, 1.27, 0.13, edge)
-      ring(f, x, 16.13, 0.21, 1.21, 0.06, 0xac8260)
-      for (const y of [14.91, 17.31]) ring(f, x, y, 0.24, 0.22, 0.12, brown)
+      ring(f, x, 16.13, 0.17, 1.27, 0.13, edge, 0.02)
+      ring(f, x, 16.13, 0.21, 1.21, 0.06, 0xac8260, 0.17)
+      for (const y of [14.91, 17.31]) ring(f, x, y, 0.24, 0.22, 0.12, brown, 0.02)
     }
     last = x + 0.55
   }
@@ -97,25 +112,57 @@ function upper(f) {
   box(-0.08, 19.11, -0.12, length + 0.08, 19.32, 1.37, 0x825f4e)
 }
 
-function windowFrame(f, x, y, top, w, gable) {
-  const { box } = f, l = x - w / 2, r = x + w / 2
-  panel(f, l, y, r, top, 0.028, glass, 9.375)
+function windowFrame(f, x, y, top, radius, gable) {
+  const { box } = f, l = x - radius - 0.08, r = x + radius + 0.08
+  rectReveal(f, l + 0.08, y, r - 0.08, top, {
+    to: -0.18, color: brown, light: [1.06, 0.74, 0.56, 0.83],
+  })
+  panel(f, l + 0.08, y, r - 0.08, top, -0.18, glass, 9.375)
   for (const a of [l, r]) {
-    box(a - 0.08, y, 0.01, a + 0.08, top, 0.22, brown)
-    panel(f, a - 0.037, y, a + 0.037, top, 0.24, edge)
+    box(a - 0.08, y, 0, a + 0.08, top, 0.22, brown)
+    box(a - 0.037, y, 0.22, a + 0.037, top, 0.24, edge)
   }
-  for (const h of [y - 0.15, top]) box(l - 0.19, h, -0.02, r + 0.19, h + 0.16, 0.34, edge)
-  panel(f, l, (y + top) / 2, r, (y + top) / 2 + 0.058, 0.18, pale)
+  const rail = (y + top) / 2
+  box(l + 0.08, rail, -0.18, r - 0.08, rail + 0.058, -0.09, pale)
   if (gable) pediment(f, x, top + 0.17, 0.8, 0.45, 0.22)
   else box(x - 0.13, top + 0.1, 0, x + 0.13, top + 0.36, 0.26, brown)
 }
 
 function portal(f) {
   const { box } = f
-  panel(f, 0, 5.65, f.length, 13.86, 0, brick)
-  for (const x of [1.5, 5.55, 15.68, 19.84]) roundel(f, x, 9.97)
-  for (const x of [1.5, 5.55, 10.15, 11.13, 15.68, 19.84]) windowFrame(f, x, 11.65, 12.86, 0.68, false)
-  for (const x of [1.5, 19.84]) windowFrame(f, x, 6.61, 8.28, 1.08, true)
+  const lower = [1.5, 19.84]
+  const eyes = [1.5, 5.55, 15.68, 19.84]
+  const sash = [1.5, 5.55, 10.15, 11.13, 15.68, 19.84]
+  function wall(y, top, centers = [], radius) {
+    let left = 0
+    for (const x of centers) {
+      panel(f, left, y, x - radius, top, 0, brick)
+      left = x + radius
+    }
+    panel(f, left, y, f.length, top, 0, brick)
+  }
+  function windows(y, top, centers, radius, gable) {
+    wall(y, top, centers, radius)
+    // One continuous sill and head where the close middle pair overlap.
+    const half = radius + 0.27
+    let left
+    for (const [i, x] of centers.entries()) {
+      windowFrame(f, x, y, top, radius, gable)
+      const next = centers[i + 1]
+      left ??= x - half
+      if (next != null && next - x < 2 * half) continue
+      for (const h of [y - 0.15, top]) box(left, h, -0.02, x + half, h + 0.16, 0.34, edge)
+      left = undefined
+    }
+  }
+  wall(5.65, 6.61)
+  windows(6.61, 8.28, lower, 0.46, true)
+  wall(8.28, 9.67)
+  wall(9.67, 10.27, eyes, 0.30)
+  wall(10.27, 11.65)
+  windows(11.65, 12.86, sash, 0.26, false)
+  wall(12.86, 13.86)
+  for (const x of eyes) oculus(f, x, 9.97)
   panel(f, 8.67, 3.38, 12.61, 7.82, 0.04, oak)
   for (const x of [9.63, 11.65]) {
     panel(f, x - 0.035, 3.39, x + 0.035, 6.65, 0.135, edge)
@@ -136,10 +183,10 @@ function portal(f) {
   for (const h of [7.78, 8.13, 8.42]) box(8.29, h, 0, 12.99, h + 0.21, 0.41, edge)
   pediment(f, middle, 8.65, 2.37, 1.34, 0.18)
   box(9.86, 8.59, 0.13, 11.41, 9.62, 0.32, edge)
-  ring(f, middle, 9.09, 0.36, 0.43, 0.13, brown)
+  ring(f, middle, 9.09, 0.36, 0.43, 0.13, brown, 0.32)
   for (const s of [-1, 1]) {
-    ring(f, middle + s * 0.91, 8.81, 0.33, 0.27, 0.1, edge)
-    ring(f, middle + s * 1.8, 8.92, 0.26, 0.24, 0.12, edge)
+    ring(f, middle + s * 0.91, 8.81, 0.33, 0.27, 0.1, edge, 0.18)
+    ring(f, middle + s * 1.8, 8.92, 0.26, 0.24, 0.12, edge, 0)
   }
 }
 
@@ -202,7 +249,9 @@ function base(f) {
   const { length, box } = f
   panel(f, 0, -0.57, length, 5.65, 0, brown)
   for (let i = 0; i < 12; i++) panel(f, 0, 0.36 + i * 0.44, length, 0.39 + i * 0.44, 0.012, edge)
-  box(0, 5.46, -0.04, length, 5.66, 0.22, edge)
+  // The belt dies into the outer jambs rather than crossing the four glazed leaves.
+  box(0, 5.46, -0.04, 8.62, 5.66, 0.22, edge)
+  box(12.66, 5.46, -0.04, length, 5.66, 0.22, edge)
   for (let j = 0; j < 11; j++) {
     for (let i = 0; i < 18; i++) {
       const x = 0.34 + i * 1.15 + (j % 2) * 0.575
@@ -219,8 +268,9 @@ function base(f) {
     panel(f, x - 0.85, 0, x + 0.85, 2.67, 2.88, 0x3c322c, 9.375)
     for (const t of [-0.88, 0, 0.88]) box(x + t - 0.035, 0, 2.87, x + t + 0.035, 2.67, 2.98, oak)
     for (let i = -5; i <= 5; i++) {
+      if (i === 0) continue // The center stile fills this position.
       const u = x + i * 0.146
-      panel(f, u - 0.018, 0, u + 0.018, 2.66, 2.95, iron)
+      box(u - 0.018, 0, 2.9, u + 0.018, 2.66, 2.95, iron)
     }
     for (const y of [0.15, 1.18, 2.48]) box(x - 0.86, y, 2.89, x + 0.86, y + 0.06, 3, oak)
   }

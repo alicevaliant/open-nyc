@@ -2,6 +2,8 @@ import earcut from 'earcut'
 import { wallPlan } from '../../facades.js'
 import { rowFrame } from '../../row-frame.js'
 import { TILE } from '../../geo.js'
+import { rectReveal } from '../../kit/sash.js'
+import { archHead } from '../../kit/arches.js'
 
 const stone = 0xc5af91, ribs = 0xe5d3b4, buff = 0xaa9071, shadow = 0x725c4b
 const metal = 0x483d38, glass = 0x384048, roof = 0x766f68, copper = 0x73968c
@@ -38,8 +40,8 @@ export function draw(batch, spec) {
     for (let i = 0; i < idx.length; i += 3)
       face(idx.slice(i,i+3).map(j => point(list[j],h)),roof,5)
   }
-  function band(p,q,b,t,c) {
-    face([point(p,b), point(q,b), point(q,t), point(p,t)],c)
+  function band(p,q,b,t,c,light=1) {
+    face([point(p,b), point(q,b), point(q,t), point(p,t)],c,0,light)
   }
   // Preserve the widening footprint at the back, not a through-block tower.
   const east = z => [plan[9][0] * z / plan[9][1], z]
@@ -65,7 +67,11 @@ export function draw(batch, spec) {
   plate([plan[0],plan[1],plan[2],joint],shoulder)
   // Two separate setbacks: first the upper part of the shaft, then the
   // narrower roof block and its measured east/west pitches.
-  box(2.1,shoulder-0.08,-27.75,w-2.1,deck,-1.25,stone)
+  // Leave the east face open for the recessed arch on the flank.
+  const terrace = [[2.1,-1.25],[w-2.1,-1.25],[w-2.1,-27.75],[2.1,-27.75]]
+  for (let i = 0; i < 3; i++)
+    band(terrace[i],terrace[i+1],shoulder,deck,stone,[1,0.83,0.82][i])
+  face(terrace.map(p => point(p,deck)),stone,0,1.06)
   const eave = peak - 4, l = ridgeX-4, r = ridgeX+4
   box(l,deck-0.1,-25.6,r,eave,-4.5,buff)
   const nw = [r,eave,-4.5], ne = [l,eave,-4.5], se = [l,eave,-25.6], sw = [r,eave,-25.6]
@@ -76,14 +82,24 @@ export function draw(batch, spec) {
   flank(frame,start,shoulder,deck)
 }
 
-function front({ face, box, length: w }, base, shoulder, deck) {
+function front(frame, base, shoulder, deck) {
+  const { face, box, length: w } = frame
   const pane = (l,b,r,t,z,c,k=0) => face([[l,b,z],[r,b,z],[r,t,z],[l,t,z]],c,k)
-  const bay = (x,b,h,z,r) => {
-    const l = x-r, t = x+r
-    pane(l,b,t,b+h,z,glass,9.375)
-    pane(l,b+h*0.52,t,b+h*0.52+0.084,z+0.025,metal)
+  const bay = (x,b,h,z,r,back) => {
+    const l = x-r, t = x+r, rail = b+h*0.52
+    // Join the stiles and sill to the backing, with a return to the glass.
+    rectReveal(frame,l-0.055,b-0.11,t+0.055,b+h,{
+      from: back, to: z+0.04, color: metal, light: [0.56,0.83,1,0.74],
+    })
+    const a = l+0.055, c = t-0.055
+    for (const j of [a,c]) face([[j,b,z],[j,b+h,z],[j,b+h,z+0.04],[j,b,z+0.04]],metal)
+    face([[a,b,z],[c,b,z],[c,b,z+0.04],[a,b,z+0.04]],ribs)
+    pane(a,b,c,b+h,z,glass,9.375)
+    pane(a,rail,c,rail+0.084,z+0.025,metal)
+    for (const y of [rail,rail+0.084])
+      face([[a,y,z],[c,y,z],[c,y,z+0.025],[a,y,z+0.025]],metal)
     for (const j of [l,t]) pane(j-0.055,b,j+0.055,b+h,z+0.04,metal)
-    pane(l,b-0.11,t,b,z+0.04,ribs)
+    pane(l-0.055,b-0.11,t+0.055,b,z+0.04,ribs)
   }
   const bays = [1.36,3.02,5.48,7.44,9.4,11.78,13.44]
   // Rectification gives a roughly 4.35 m repeat between the small relief
@@ -94,14 +110,26 @@ function front({ face, box, length: w }, base, shoulder, deck) {
     pane(x-r-0.1,base,x+r+0.1,78.9,0.05,shadow)
     for (let j = 0; j < 14; j++) {
       const y = base + row*j
-      bay(x,y+0.26,2.74,0.096,r)
+      bay(x,y+0.26,2.74,0.096,r,0.05)
+      // Join each narrow light face to its wider shadow at the panel.
+      // The lower returns are visible from the sidewalk.
+      rectReveal(frame,x-r,y+3.09,x+r,y+3.96,{
+        from: 0.05, to: 0.112, color: shadow,
+      })
       pane(x-r,y+3.09,x+r,y+3.96,0.112,buff)
       for (const dx of [-0.37,0,0.37]) {
-        pane(x+dx-0.116,y+3.14,x+dx+0.116,y+3.86,0.15,shadow)
-        pane(x+dx-0.052,y+3.17,x+dx+0.052,y+3.77,0.19,stone)
+        const strip = (r,b,t,z) => [
+          [x+dx-r,y+b,z],[x+dx+r,y+b,z],[x+dx+r,y+t,z],[x+dx-r,y+t,z],
+        ]
+        const foot = strip(0.116,3.14,3.86,0.112), top = strip(0.052,3.17,3.77,0.19)
+        for (let k = 0; k < 4; k++) {
+          const next = (k+1)%4
+          face([foot[k],foot[next],top[next],top[k]],shadow)
+        }
+        face(top,ribs)
       }
     }
-    bay(x,80.64,5.86,0.096,r)
+    bay(x,80.64,5.86,0.096,r,0)
     box(x-r,87.03,0.03,x+r,88.6,0.24,stone)
     for (const dx of [-0.36,0,0.36]) pane(x+dx-0.1,87.36,x+dx+0.1,88.27,0.28,shadow)
   }
@@ -126,7 +154,7 @@ function front({ face, box, length: w }, base, shoulder, deck) {
   for (let i = 0; i < 5; i++) {
     const x = w/2 + (i-2)*1.94
     pane(x-0.76,shoulder,x+0.76,110.62,-1.19,shadow)
-    for (let j = 0; j < 5; j++) bay(x,91.1+j*4.08,3.02,-1.15,0.64)
+    for (let j = 0; j < 5; j++) bay(x,91.1+j*4.08,3.02,-1.15,0.64,-1.19)
     for (const dx of [-0.32,0.32]) pane(x+dx-0.2,111.35,x+dx+0.2,112.28,-1.17,metal)
   }
   for (let i = 0; i < 6; i++) {
@@ -144,12 +172,13 @@ function flank({ face, box }, base, shoulder, deck) {
   const l = 13.85, r = 18.38, m = (l+r)/2
   for (const [s,e] of [[0,l],[r,28.97]]) sheet(s,base,e,shoulder,0,stone)
   for (const d of [l,r])
-    face([[0,base,-d],[1,base,-d],[1,shoulder,-d],[0,shoulder,-d]],shadow)
-  sheet(l,base,r,shoulder,1,metal)
+    face([[0,base,-d],[1,base,-d],[1,78.11,-d],[0,78.11,-d]],shadow)
+  sheet(l,base,r,78.11,1,metal)
+  for (const y of [base,78.11]) face([[0,y,-l],[0,y,-r],[1,y,-r],[1,y,-l]],shadow)
   for (let j = 0; j < 6; j++) {
     const y = 27.64 + 8.72*j
-    box(0.16,y,-r,1,y+0.47,-l,shadow)
-    sheet(l,y+0.45,r,y+0.62,0.12,0x627071)
+    box(0.16,y,-r-0.04,1.02,y+0.47,-l+0.04,shadow)
+    box(0.12,y+0.45,-r-0.02,0.98,y+0.62,-l+0.02,0x627071)
   }
   for (const d of [2.66,4.87,5.64,7.17,11.74,12.9,l,r,19.24,20.04,24.8,26.31,28.49]) {
     box(-0.23,base,-d-0.115,0.14,shoulder,-d+0.115,buff)
@@ -168,13 +197,24 @@ function flank({ face, box }, base, shoulder, deck) {
     box(-0.38,y-0.56,-29,0.06,y,0,shadow)
     box(-0.55,y,-29,0.12,y+0.34,0,ribs)
   }
-  sheet(l,shoulder,r,107.76,2.01,metal)
-  for (let i = 0; i < 16; i++) {
-    const arc = j => [2.01,107.76+3.5*Math.sin(j*Math.PI/16),-m-(r-l)*Math.cos(j*Math.PI/16)/2]
-    face([[2.01,107.76,-m],arc(i),arc(i+1)],metal)
+  // Continue the lower strip's inferred metre of depth above the setback.
+  // In this frame the arch runs along building depth; +z projects east.
+  const inset = 2.1, spring = 107.76
+  const east = {
+    face: (points,c) => face(points.map(([d,y,z]) => [inset-z,y,-d]),c,0,c === stone ? 0.74 : 1),
   }
+  for (const [s,e] of [[1.25,l],[r,27.75]])
+    east.face([[s,shoulder,0],[e,shoulder,0],[e,deck,0],[s,deck,0]],stone)
+  sheet(l,shoulder,r,spring,inset+1,metal)
+  for (const d of [l,r])
+    east.face([[d,shoulder,0],[d,spring,0],[d,spring,-1],[d,shoulder,-1]],shadow)
+  archHead(east,{ x: m, spring, radius: (r-l)/2, rise: 3.5, segments: 16 }, arc => {
+    arc.fan(-1,metal)
+    arc.band(0,-1,0,0,shadow)
+    arc.spandrel(deck,stone)
+  })
   for (const d of [2.26,4.25,6.4,8.55,10.7,12.85,l,r,19.38,21.53,23.68,25.83,27.38])
     box(1.84,shoulder,-d-0.1,2.12,deck,-d+0.1,ribs)
-  for (const y of [94.7,103.4]) sheet(l,y,r,y+0.46,1.89,shadow)
+  for (const y of [94.7,103.4]) box(1.89,y,-r-0.04,inset+1.02,y+0.46,-l+0.04,shadow)
   box(1.72,deck-0.32,-27.75,2.14,deck,-1.25,ribs)
 }
