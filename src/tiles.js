@@ -13,6 +13,7 @@ import { TILE, ORIGIN } from './geo.js'
 import { wallFinish } from './exteriors.js'
 import { frontage } from './facades.js'
 import { addRoad } from './road-network.js'
+import { shubertAlley } from './theater-street.js'
 import { greenery, surface } from './greens.js'
 
 export { Batch }
@@ -194,6 +195,8 @@ export function buildLayers(
     const garden = atGrade && tx === 4824 && ty === 6157 && type === 'service' && f.id === 56714400 && f.extent === 4096
     const s = TILE / f.extent
     for (const line of f.loadGeometry()) {
+      if (tx === 4824 && ty === 6157 && atGrade && f.id === 56711822 && f.extent === 4096 && path === paving)
+        shubertAlley(near, line, paving)
       const west33 = garden && isGardenBlock(line)
       const street = road || west33
       const w = west33 ? 7 : width

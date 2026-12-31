@@ -97,6 +97,7 @@ export const unlisted = [
   sidewalk('henrietta', 'Henrietta Hudson', -229.899, -1900.354, 55.51346, -3.15, -0.68),
   sidewalk('gingers', "Ginger's Bar", 1648.937, 4737.065, 148.9056, -4.47, -0.68, 'Brooklyn'),
   sidewalk('stonewall', 'Stonewall Inn', 152.9, -2195.5, -16, -8, -0.68),
+  sidewalk('shubert-alley', 'Shubert Alley · West 44th Street', 1416, -4890.15, 345, -17, -0.68),
   sidewalk('sheridan', 'Christopher Street · Seventh Avenue', 74.3, -2179.5, -129, 8, -0.68),
   sidewalk('christopher-park', 'Christopher Park', 131.4, -2182.1, -60, 6, -0.665),
   sidewalk('ace-14', '14 Street · Eighth Avenue', 121.414, -2855.732, 143, 11, -0.68),
