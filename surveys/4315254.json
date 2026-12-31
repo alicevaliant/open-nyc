@@ -77,7 +77,7 @@
         960,
         720
       ],
-      "observed": "North face looking south from Jamaica Avenue. Red brick, two unequal crenellated towers, corner pinnacles with dark caps. Tall left tower with paired-light arched window, roundel, three louvered bell openings. Two arched doors under stepped archivolts, three graduated upper windows, corbel arches under the gable. Right tower partly obscured; ground and stair feet out of frame.",
+      "observed": "North face looking south from Jamaica Avenue. Red brick, two unequal crenellated towers, corner pinnacles with dark caps. Tall left tower with paired-light arched window, roundel, three bell openings with about twelve light-edged louvres each. The shorter tower shows an arched light with a horizontal bar on its nave-facing return. Two arched doors under stepped archivolts, three graduated upper windows, corbel arches under the gable. A tapered relief with a curved cap separates the doors. Four sloping rail heads are visible along the lower edge. Right tower partly obscured; ground and stair feet out of frame.",
       "controls": [
         [
           0.59,
@@ -191,7 +191,7 @@
     "scan": "USGS NY_NewYorkCity. Local x across Jamaica Avenue face, d back from first ring edge. Ground median 15.485 m (44 class 2, x 0–7.464, d -8 to -1).",
     "nave": "Robust fit h=15.287-0.641|x-11.442+0.00738(d-10)|-0.00283(d-10) on x 3.5–19.5, d 9–31. 733 training points; held out floor(x)+floor(d) divisible by five, 190 samples: median absolute error 0.087 m, 179 within 0.50 m. Rear hip follows center strip x 9–13 from 14.56 at d 31–32 down to 11.77 at d 39–40.",
     "towers": "Front x -0.4 to 8, d 0–8: 101 returns over 20 m, median 23.92, highest 27.38. Right x 16–24, d 1–9: 62 returns over 16 m, median 17.53, highest 20.12. Pinnacle tips extrapolated to 27.82 and 20.78 m.",
-    "projection": "Local [x,height,z=-d,px,py] controls in source. Approximate pinhole registration (f 746 px about preview center; effective pose x -0.15, y 0.25, z 22.62, yaw 0.333, upward angle 0.483, roll -0.057 radians). 2.02 px RMS per coordinate after correcting west pinnacles; not a camera survey. Estimated position differs from approximate Commons geotag."
+    "projection": "Local [x,height,z=-d,px,py] controls in source. Approximate pinhole registration (f 746 px about preview center; effective pose x -0.15, y 0.25, z 22.62, yaw 0.333, upward angle 0.483, roll -0.057 radians). 2.02 px RMS per coordinate after correcting west pinnacles; not a camera survey. Estimated position differs from approximate Commons geotag. The relief spans roughly x 531–566 px near y 610, tapering to y 641. Rail heads near x 505, 561, 644 and 704 px at y 690–700 set approximate spacing at the upper stair."
   },
-  "caveats": "Tower offsets and stairs follow the returns inside the broader map apron. Stair count, unseen sides, back pinnacles, leaf panels and trim depths inferred. Flat deck omits rear grade drop. No present-day condition assumed."
+  "caveats": "Tower offsets and stairs follow the returns inside the broader map apron. Stair count, lower rails, unseen sides, back pinnacles, leaf panels, louvre angles, trim and relief depths inferred. The return light borrows the adjacent front light’s dimensions; the nave obscures its lower edge and the modeled crown falls about 7 px left of the photograph. Flat deck omits rear grade drop. No present-day condition assumed."
 }

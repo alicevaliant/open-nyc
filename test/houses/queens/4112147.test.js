@@ -56,3 +56,28 @@ test('Northern Boulevard: three upper lights, open porch and six double-height a
     for (const y of [2.31, 7.37]) assert.equal(ray([-3, y, d + 0.25], [1, 0, 0]).kind, 9.375)
   }
 })
+
+test('The cornices rise and fall across both gables, with a separate pitched moulding over the entrance window', () => {
+  for (const [x, y] of [[6.1, 15.7], [7.35, 16.36], [9.4, 16.24], [10.8, 15.48]])
+    close(front(x, y).z, -0.59)
+  for (const [d, y] of [[15.8, 15.69], [11.56, 16.17]])
+    close(ray([-3, y, d], [1, 0, 0]).x, -0.39)
+  for (const [x, y] of [[5.56, 12.85], [7.98, 14.14], [10.44, 12.85]])
+    close(front(x, y).z, -0.37)
+})
+
+test('Recessed twin heads and a round light behind the central hood; smaller round lights on the west', () => {
+  for (const [x, y] of [[7.36, 9.92], [8.6, 9.92], [7.98, 10.84]]) {
+    const hit = front(x, y)
+    assert.equal(hit.kind, 9.375)
+    close(hit.z, -0.25)
+  }
+  close(front(8.35, 10.84).z, -0.37) // rim
+  close(front(8.4, 11.84).z, -0.57) // hood
+  for (const d of [2.48, 6.77, 11.32, 15.39, 20.16, 24.32]) {
+    for (const y of [4.21, 10.84]) {
+      assert.equal(ray([-3, y, d + 0.02], [1, 0, 0]).kind, 9.375)
+      assert.equal(ray([-3, y, d + 0.16], [1, 0, 0]).kind, 0)
+    }
+  }
+})

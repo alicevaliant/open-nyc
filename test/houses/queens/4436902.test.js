@@ -36,6 +36,37 @@ test('Trinity: five recessed lancets, dressed mullions, lantern and centre handr
   near(top(6.1, -1.42).h, 0.25)
 })
 
+test('Trinity: six cusped rose petals and two open-centred flanking lights', () => {
+  const x = 5.456
+  for (let i = 0; i < 6; i++) {
+    const a = Math.PI * (0.5 + i / 3), u = Math.cos(a), v = Math.sin(a)
+    const petal = (r, w) => front(x + r * u - w * v, 11.46 + r * v + w * u)
+    near(petal(0.515, 0).depth, 0.221)
+    for (const side of [-0.1, 0.1]) {
+      // Stone bites in from both sides between the two glazed lobes.
+      assert.equal(petal(0.385, side).kind, 9.375)
+      near(petal(0.515, side).depth, -0.016)
+      assert.equal(petal(0.595, side).kind, 9.375)
+    }
+  }
+  for (const cx of [x - 0.95, x + 0.95]) {
+    near(front(cx, 10.752).depth, 0.221)
+    near(front(cx + 0.22, 10.752).depth, 0.221)
+    near(front(cx + 0.22, 10.872).depth, -0.029)
+  }
+})
+
+test('Trinity: recessed doors behind the trumeau and stepped archivolts', () => {
+  const x = 5.456
+  near(front(x, 1.8).depth, -0.037)
+  for (const s of [-1, 1]) {
+    near(front(x + s * 0.4, 1.8).depth, 0.145)
+    near(front(x + s * 1.17, 1.8).depth, -0.233)
+    near(front(x + s * 1.5, 1.8).depth, -0.413)
+    near(front(x + s * 0.1, 4.64).depth, 0.18)
+  }
+})
+
 test('Trinity: twin crosses, pitched nave continuing through the transept, unequal annexes', () => {
   for (const x of [2.29, 8.62]) near(top(x, -0.34).h, 18.45)
   near(top(5.456, 0.09).h, 16.93)

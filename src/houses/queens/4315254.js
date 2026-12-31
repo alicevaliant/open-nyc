@@ -4,6 +4,9 @@ import { TILE } from '../../geo.js'
 import { roundel } from '../../kit/roundels.js'
 import { trimBands } from '../../kit/trim.js'
 import { corniceBands } from '../../kit/cornice.js'
+import { archHead } from '../../kit/arches.js'
+import { sweptRail } from '../../kit/profiles.js'
+import { panel } from '../../kit/panel.js'
 import { bars } from '../../kit/bars.js'
 
 // First Reformed Church of Jamaica. The tower fronts and stair run are
@@ -97,7 +100,12 @@ function arch(f, z, [x, y, w, h, type]) {
     }
   }
   if (belfry) {
-    for (let t = y + 0.18; t < spring; t += 0.31) box(l, t, back, r, t + 0.08, z - 0.08, iron)
+    // Light lips and dark, sloping undersides across the three bell openings.
+    for (let i = 0; i < 12; i++) {
+      const t = y + 0.12 + i * 0.32
+      panel(f, l, t, r, t + 0.095, z - 0.04, pale)
+      face([[l, t, z - 0.04], [r, t, z - 0.04], [r, t + 0.12, back], [l, t + 0.12, back]], dark)
+    }
   } else if (entry) {
     box(l, spring - 0.09, back, r, spring, z - 0.08, iron)
     for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) {
@@ -107,13 +115,13 @@ function arch(f, z, [x, y, w, h, type]) {
   } else {
     const t = (spring + y) / 2
     box(l, t - 0.034, back, r, t + 0.034, z - 0.14, iron)
-    if (pane === amber) {
+    if (pane === amber && type !== 'return') {
       // Leaded lozenges, clipped to the rectangular lights.
       const pitch = 0.31
-      for (const sign of [-1, 1]) for (let a = l - (spring - y); a < r; a += pitch) {
+      for (const sign of [-1, 1]) for (let a = l - (spring - y) + pitch; a < r; a += pitch) {
         const b = Math.max(0, l - a), e = Math.min(spring - y, r - a)
         const p = (t, offset) => [x + sign * (a + t - x + offset), y + t, back + 0.04]
-        face([p(b, 0), p(b, 0.016), p(e, 0.016), p(e, 0)], iron)
+        face([p(b, -0.016), p(b, 0.016), p(e, 0.016), p(e, -0.016)], 0x745751)
       }
     }
     if (type === 'pair') {
@@ -147,6 +155,21 @@ function oculus(f, x, y, z) {
   })
 }
 
+// A transomed light looks across the nave from the shorter tower.
+// Turn the same jamb and arch detail onto the return (+u is +z).
+function towerReturn(f, x, rear, front, top, [, y, w, h]) {
+  const u = (front + rear) / 2
+  const side = {
+    face: (points, ...args) => f.face(points.map(([a, b, c]) => [-c, b, a]), ...args),
+    box: (a, b, c, r, s, t, ...args) => f.box(-t, b, a, -c, s, r, ...args),
+  }
+  panel(side, rear, -0.56, front, y, -x, course)
+  panel(side, rear, h, front, top, -x, course)
+  panel(side, rear, y, u - w, h, -x, course)
+  panel(side, u + w, y, front, h, -x, course)
+  arch(side, -x, [u, y, w, h, 'return'])
+}
+
 function tower(m, spec, f, tall) {
   const { face, box } = f
   const [x, w, z, h, cap] = tall ? [3.13, 2.85, -2.34, 23.92, 27.76] : [19.22, 2.14, -3.84, 17.53, 20.72]
@@ -157,7 +180,9 @@ function tower(m, spec, f, tall) {
   wall(m, spec, l, r, h, z, holes)
   for (const p of holes) arch(f, z, p)
   const edge = (a, b) => [[a, -0.56, b], [a, h, b]]
-  for (const [a, b] of [[edge(l, z), edge(l, rear)], [edge(l, rear), edge(r, rear)], [edge(r, rear), edge(r, z)]])
+  if (tall) face([...edge(l, z), [l, h, rear], [l, -0.56, rear]], course)
+  else towerReturn(f, l, rear, z, h, holes[2])
+  for (const [a, b] of [[edge(l, rear), edge(r, rear)], [edge(r, rear), edge(r, z)]])
     face([...a, b[1], b[0]], course)
   face([[l, h, z], [r, h, z], [r, h, rear], [l, h, rear]], slate, 5)
   const levels = tall ? [5.8, 13.9, 17.84, 23.42] : [5.8, 11.91, 16.83]
@@ -201,6 +226,39 @@ function tower(m, spec, f, tall) {
   }
 }
 
+// Tapered relief between the doors. Preserve the profile under its curved
+// hood, not the indistinct detail on its face.
+function cartouche(f, z) {
+  const x = 11.38, stone = 0x876e52
+  const shape = [[-0.58, 4.74], [0.58, 4.74], [0.17, 3.93], [-0.17, 3.93]]
+  const front = shape.map(([u, y]) => [x + u, y, z + 0.16])
+  f.face(front, stone)
+  for (let i = 1; i < 4; i++) {
+    const a = front[i], b = front[(i + 1) % 4]
+    f.face([a, b, [b[0], b[1], z], [a[0], a[1], z]], iron)
+  }
+  f.box(x - 0.1, 3.74, z, x + 0.1, 4, z + 0.2, stone)
+  archHead(f, { x, spring: 4.74, radius: 0.58, rise: 0.23, segments: 8 }, ({ fan, band }) => {
+    fan(z + 0.16, stone)
+    band(0, z + 0.16, 0, z + 0.28, iron)
+    band(0, z + 0.28, 0.14, z + 0.28, 0x574940)
+    band(0.14, z + 0.28, 0.14, z, iron)
+  })
+}
+
+// Four sloping rails break the broad stair into three runs. Only the
+// heads and first lengths are in frame; continue over the fitted treads.
+function stairRail(f, x) {
+  const paint = 0x693a32
+  const section = [[-0.032, 0, paint], [0.032, 0, iron], [0.032, 0.06, paint], [-0.032, 0.06, iron]]
+  const path = [[-1.16, 1.71], [0.72, 0.8]]
+  const height = sweptRail(f, x, { path, section })
+  sweptRail(f, x, { path: path.map(([d, y]) => [d, y - 0.21]), section })
+  for (const [d, base] of [[-1.16, 1.02], [-0.26, 0.58], [0.72, 0.115]]) {
+    f.box(x - 0.036, base, d - 0.04, x + 0.036, height(d) + 0.09, d + 0.04, paint)
+  }
+}
+
 export function draw(batch, spec) {
   const f = rowFrame(batch, spec.ring[0], spec.ring[1], -0.68)
   const { face, box } = f
@@ -212,14 +270,16 @@ export function draw(batch, spec) {
     [7.64, 6.62, 0.52, 9.55, 'clear'], [11.42, 6.56, 0.83, 11.64, 'clear'], [15.07, 6.62, 0.52, 9.55, 'clear']]
   wall(batch, spec, 5.95, 17.1, 11.76, z, holes)
   for (const p of holes) arch(f, z, p)
+  cartouche(f, z)
   corniceBands(f, 5.98, 17.08, 5.52, [[5.72, z - 0.07, z + 0.22, dark], [5.82, z - 0.07, z + 0.3, pale]])
   for (const sign of [-1, 1]) {
     const x = 11.48 + sign * 5.59
     for (const [y, rise, color, d] of [[15.1, 0.24, dark, 0.16], [15.34, 0.33, pale, 0.27]]) {
       const front = [[11.48, y, z + d], [x, y - 3.58, z + d], [x, y - 3.58 + rise, z + d], [11.48, y + rise, z + d]]
       face(front, color)
-      for (let i = 0; i < 4; i++) {
-        const a = front[i], b = front[(i + 1) % 4]
+      // Both slopes meet at the ridge; leave off the internal ends.
+      for (let i = 0; i < 3; i++) {
+        const a = front[i], b = front[i + 1]
         face([a, b, [b[0], b[1], z - 0.13], [a[0], a[1], z - 0.13]], course)
       }
     }
@@ -231,4 +291,5 @@ export function draw(batch, spec) {
   // The scanner picks up a raised forecourt within the north footprint.
   box(5.9, -0.55, z, 17.3, 1.02, -1.07, course)
   for (let i = 0; i < 6; i++) box(6.04, -0.55, -1.08 + i * 0.32, 17.11, 0.89 - i * 0.155, -0.76 + i * 0.32, 0xad9282)
+  for (const x of [8.24, 10.17, 13.08, 15.31]) stairRail(f, x)
 }

@@ -105,7 +105,7 @@
         960,
         331
       ],
-      "observed": "Long west curtain wall rising toward the right. Narrow blue, green and yellow stripes among cream panels; dark glass turns up at the high end. Strong horizontal rails and slim vertical divisions. Low glazed projection, pale deck edge and short railing return. Ribbed, pale blue projection with small steps left of center. Two white masts and cable fans. Lawn obscures the foot of the wall."
+      "observed": "Long west curtain wall rising toward the right. Narrow blue, green and yellow stripes among cream panels; dark glass turns up at the high end. Strong horizontal rails and slim vertical divisions. Low glazed projection, pale deck edge and short railing return. Beneath the deck, slim uprights cross a dark horizontal band and lighter panes. Twenty-one intervals widen toward the right between u 391 and 655. Ribbed, pale blue projection with small steps left of center. Two white masts and cable fans. Lawn obscures the foot of the wall."
     }
   ],
   "fit": {
@@ -147,7 +147,7 @@
       448.99,
       262.02
     ],
-    "reading": "Approximate horizontal pinhole fit [local x, depth, eye above ground, angle rad, focal length px, principal u, v]. Controls include roof outline and mast tips at (297,76) and (360,94). Intersecting the upper glass edge with depth 5 m gives heights 10.46–10.80 m across u 279–730. Accent strips traced in that plane; end fold, pod and low gallery project off it. Perspective residuals up to about 33 pixels on gallery corners; no calibrated depth claim. Fifteen vertical divisions read at mullionU pixels, intersected at 5.26 m into the plan. Four horizontal rails in the broad band above the enlarged lower lights.",
+    "reading": "Approximate horizontal pinhole fit [local x, depth, eye above ground, angle rad, focal length px, principal u, v]. Controls include roof outline and mast tips at (297,76) and (360,94). Intersecting the upper glass edge with depth 5 m gives heights 10.46–10.80 m across u 279–730. Accent strips traced in that plane; end fold, pod and low gallery project off it. Perspective residuals up to about 33 pixels on gallery corners; no calibrated depth claim. Fifteen vertical divisions read at mullionU pixels, intersected at 5.26 m into the plan. Four horizontal rails in the broad band above the enlarged lower lights. At u 506 the pale deck edge occupies v 238–241 and the dark strip ends near v 249. The fitted transom sits about 1 m below the rim. Aligning only the ends of the visible run of gallery uprights gives a spacing check across the bend, not absolute positions. Extending this spacing to the ends gives an estimated 21 bays on the angled face and 18 on the straight one.",
     "mullions": [
       -30.37,
       -25.84,
@@ -183,5 +183,5 @@
       729
     ]
   },
-  "caveats": "Cable attachment points, joint spacing, cladding colors and projection depths estimated. The lawn slopes; one grade used for the building. Service roofs simplified; opposite elevation, entrances and interior not read from this view."
+  "caveats": "Cable attachment points, joint spacing, cladding colors and projection depths estimated. The deck may cast some of the dark band; its glazing treatment and the railing return are inferred. The lawn slopes; one grade used for the building. Service roofs simplified; opposite elevation, entrances and interior not read from this view."
 }

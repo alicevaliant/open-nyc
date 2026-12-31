@@ -101,7 +101,7 @@
         960,
         720
       ],
-      "observed": "Close view of the lower portico. Four pale cylindrical shafts with moulded feet on two-tone square plinths, three dark pairs of doors, glazed overlights, toothed ledges and pale four-by-three sash above. Pale keystones and shallow blank panels. Arched lights just visible in the red brick to either side. One low step."
+      "observed": "Close view of the lower portico. Four pale cylindrical shafts with moulded feet on two-tone square plinths, three dark pairs of doors, glazed overlights, toothed ledges and pale four-by-three sash above. Each upper sash sits back under a flared, ribbed key with lower shoulders. Shallow blank panels above (centre panel from about y=26 to 84 px). Arched lights partly visible in the red brick on both sides. In the left crop four rows rise to a heavier rail at y=270 px, then three more to the spring at y=181. Pale bars fork into crossing curves under a stepped rim. The key is centred near x=21 px. One low step."
     }
   ],
   "fit": {
@@ -110,7 +110,7 @@
     "roof": "At x -7..53, depth 1..40: 5,875 points. Training median 30.90 m; holding out every fifth return from index 0, median absolute error 0.11 m and 991/1,175 within 0.5 m. Adopt 13.17 m above grade. Street parapet strip x 3..15, depth -0.4..0.6, above 31.4: median 31.85 m, n=29.",
     "raised": "Local medians above grade: x -1..4.8, depth 14..26: 16.61 m (199); x 44..50, depth 8..12: 17.13 m (60). Smaller mixed clusters reduced to boxes; boundaries estimated.",
     "pediment": "Soft L1 fit, scale 0.08 m, to 86 returns above 30.1 m at x 16..28.5 and depth -3..-0.25: height = 15.095 - 0.404 |x - 22.536|. In-sample median absolute residual 0.047 m.",
-    "control": "Preview pixels from top left. At door and window axes x=19.21,22.54,25.87 m: door bottoms, door heads, upper sills, upper heads. Last row: tops of four square plinths at offsets -5,-1.73,1.73,5 m about 22.54. Fit small-angle perspective with common focal scale, camera position and three angles. Adjusted inner columns outward 6 cm and door heads down 5 cm after projection. Maximum residual under 4 px on these fitting marks, not independent accuracy. Compared projected packed vertices with the close-up.",
+    "control": "Preview pixels from top left. At door and window axes x=19.21,22.54,25.87 m: door bottoms, door heads, upper sills, upper heads. Last row: tops of four square plinths at offsets -5,-1.73,1.73,5 m about 22.54. Fit small-angle perspective with common focal scale, camera position and three angles. Adjusted inner columns outward 6 cm and door heads down 5 cm after projection. Maximum residual under 4 px on these fitting marks, not independent accuracy. Compared projected packed vertices with the close-up. Refitting to those marks with the new reveals places the left arch spring at y=181 px and the glass crown at y=123 px; the key top projects near (22,76). Use x=15.69 m for this arch and mirror about the portico axis for the cropped right side.",
     "marks": [
       [
         [
@@ -188,5 +188,5 @@
       ]
     ]
   },
-  "caveats": "Partial entrance only. Upper shafts and capitals, blank upper stonework and arch completions are inferred; wings, rear and end walls left without opening detail. Trim and rooftop footprints approximate. No lettering, mailboxes or interior. Photo dates the visible entrance, not the laser scan."
+  "caveats": "Partial entrance only. The visible bar spacing suggests five panes across the arch; the full count, equal-radius bows, right-hand repeat and depths of the reveals and keys are estimates. Upper shafts and capitals, blank upper stonework and arch completions are inferred; wings, rear and end walls left without opening detail. Trim and rooftop footprints approximate. No lettering, mailboxes or interior. Photo dates the visible entrance, not the laser scan."
 }

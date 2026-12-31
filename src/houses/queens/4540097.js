@@ -2,10 +2,11 @@ import { rowFrame } from '../../row-frame.js'
 
 const cream = 0xe0d6bf, trim = 0xf5efdd, joint = 0x9e9e91, steel = 0x727d80
 const pane = 0x25394a, mullion = 0x939898, rail = 0xd6d8cc, graphite = 0x354047
+const seam = 0xc2baa8
 const blue = 0x5192a8, teal = 0x1d6666, yellow = 0xadab3a
 
 // Thin square sections, shared by the two inclined masts and the cable fans.
-function strut({ face }, a, b, radius, color) {
+function strut({ face }, a, b, radius, color, capped = true) {
   const ring = ([x, y, z]) => [[x - radius, y, z - radius], [x + radius, y, z - radius],
     [x + radius, y, z + radius], [x - radius, y, z + radius]]
   const p = ring(a), q = ring(b)
@@ -13,7 +14,8 @@ function strut({ face }, a, b, radius, color) {
     const j = (i + 1) % 4
     face([p[i], p[j], q[j], q[i]], color, 0, [0.73, 0.91, 1, 0.8][i])
   }
-  face(q, color)
+  // All eleven cables end inside the same mast collar.
+  if (capped) face(q, color)
 }
 
 function suspension(f, height) {
@@ -21,7 +23,7 @@ function suspension(f, height) {
     const peak = [-42.63, 39.54, z]
     strut(f, [-36.65, 15, z], peak, 0.49, trim)
     for (const x of [-101, -77, -68, -60, -53, -25, -17, -9, -1, 10, 20]) {
-      strut(f, [x, height(x) - 0.05, z], [-42.48, 38.64, z], 0.052, graphite)
+      strut(f, [x, height(x) - 0.05, z], [-42.48, 38.64, z], 0.052, graphite, false)
       f.box(x - 0.3, height(x) - 0.1, z - 0.3, x + 0.3, height(x) + 0.2, z + 0.3, steel)
     }
     f.box(-43.54, 38.14, z - 0.68, -41.4, 38.86, z + 0.68, steel)
@@ -80,9 +82,9 @@ function cladding(f, height, mullions) {
     for (let y = 0.43; y < Math.max(a, b); y += 0.38) {
       const t = a === b ? 0 : Math.min(1, Math.max(0, (y - a) / (b - a)))
       const l = a >= y ? x : x + 6 * t, r = b >= y ? x + 6 : x + 6 * t
-      if (r - l > 0.01) strip(l, y, r, y + 0.024, -5.38, joint)
+      if (r - l > 0.01) strip(l, y, r, y + 0.037, -5.38, seam)
     }
-    strip(x, 0, x + 0.031, a, -5.375, joint)
+    strip(x, 0, x + 0.031, a, -5.375, seam)
   }
   for (const [l, y, r, c] of [
     [-102, 7.5, -88, teal], [-99, 6.3, -85, blue], [-98, 4.2, -89, yellow], [-95, 2.92, -73, blue],
@@ -97,16 +99,16 @@ function cladding(f, height, mullions) {
     [29.19, 13.65, 36.09, teal], [29.82, 13.25, 33.3, blue], [31.64, 11.87, 33.49, teal], [34.53, 14.58, 36.72, yellow],
     [30.1, 2.1, 36.2, graphite], [32, 3.17, 36.5, joint], [37.2, 2.49, 40.8, graphite],
   ]) strip(l, y, r, y + 0.285, -5.34, c)
-  strip(-35, 4.06, 39.5, 10.62, -5.29, pane, 9.375)
+  strip(-35, 4.06, 39.48, 10.62, -5.29, pane, 9.375)
   for (const [a, b] of [[37, 40], [40, 41.34]]) {
-    face([[a, 10.61, -5.29], [b, 10.61, -5.29], [b, height(b) - 0.59, -5.29], [a, height(a) - 0.59, -5.29]], pane, 9.375)
+    face([[a, 10.62, -5.29], [b, 10.62, -5.29], [b, height(b) - 0.59, -5.29], [a, height(a) - 0.59, -5.29]], pane, 9.375)
   }
   face([[39.48, 4.06, -5.29], [39.92, 4.06, -5.29], [41.34, 10.62, -5.29], [39.48, 10.62, -5.29]], pane, 9.375)
   for (const x of mullions) strip(x - 0.052, 4.06, x + 0.052, 10.64, -5.26, mullion)
   // Four shallow courses over a taller lower light.
   for (let i = 0; i <= 8; i++) {
     const y = 6.63 + i * 0.96, r = Math.min(41.28, 39.94 + 0.21 * (y - 4.18))
-    strip(y > 10.62 ? 37 : -35, y, r, y + 0.082, -5.24, rail)
+    f.box(y > 10.62 ? 37 : -35, y, -5.29, r, y + 0.11, -5.09, rail)
   }
   f.box(-35, 3.81, -5.45, 40.08, 4.14, -5.03, trim)
   strut(f, [40, 4.08, -5.09], [41.45, 12.44, -5.09], 0.21, trim)
@@ -114,18 +116,32 @@ function cladding(f, height, mullions) {
 
 function gallery(f) {
   const { face, box } = f
-  // Bent plan: glass below a terrace, then a pale shield over the last bays.
-  for (const [x, z, u, v, bays] of [[-34.15, 9.54, 0, 0, 15], [0, 0, 30.2, 0, 13]]) {
-    const p = (i, y, s = 0) => [x + i * (u - x) / bays, y, z + i * (v - z) / bays + s]
-    face([p(0, -1), p(bays, -1), p(bays, 4.27), p(0, 4.27)], pane, 9.375)
-    face([p(0, 4.27, 0.25), p(bays, 4.27, 0.25), p(bays, 4.58, 0.25), p(0, 4.58, 0.25)], trim)
-    face([p(0, 4.58, 0.25), p(bays, 4.58, 0.25), [u, 4.58, -5.36], [x, 4.58, -5.36]], steel, 5)
-    face([p(0, 5.68), p(bays, 5.68), p(bays, 5.76), p(0, 5.76)], trim)
+  // Fit the spacing on each side of the plan bend separately. The deep
+  // dark band immediately under the fascia continues behind the uprights.
+  for (const [x, z, u, bays] of [[-34.15, 9.54, 0, 21], [0, 0, 30.2, 18]]) {
+    const p = (i, y, s = 0) => [x + i * (u - x) / bays, y, z * (1 - i / bays) + s]
+    function band(y, h, offset, color, kind = 0) {
+      face([p(0, y, offset), p(bays, y, offset), p(bays, h, offset), p(0, h, offset)], color, kind)
+    }
+    band(-1, 3.23, 0, 0x465056, 9.375)
+    band(3.23, 4.22, 0, 0x222d33, 9.375)
+    band(3.17, 3.29, 0.05, graphite)
+    face([p(0, 4.22), p(bays, 4.22), p(bays, 4.22, 0.37), p(0, 4.22, 0.37)], graphite)
+    band(4.22, 4.58, 0.37, trim)
+    face([p(0, 4.58, 0.37), p(bays, 4.58, 0.37), [u, 4.58, -5.36], [x, 4.58, -5.36]], steel, 5)
+    band(4.61, 4.70, 0, steel)
+    band(5.68, 5.76, 0, rail)
     for (let i = x === 0 ? 1 : 0; i <= bays; i++) {
       const [a, , b] = p(i, 0)
-      box(a - 0.075, -1, b - 0.12, a + 0.075, 4.35, b + 0.12, rail)
-      box(a - 0.044, 4.5, b - 0.044, a + 0.044, 5.72, b + 0.044, rail)
+      box(a - 0.046, -1, b - 0.07, a + 0.046, 4.22, b + 0.12, 0xbabab1)
+      if (a < 16.35) box(a - 0.036, 4.58, b - 0.036, a + 0.036, 5.72, b + 0.036, mullion)
     }
+  }
+  // Close the projecting end back to the ribbed block.
+  box(-34.21, 5.68, 1.53, -34.09, 5.76, 9.54, rail)
+  for (let i = 1; i <= 4; i++) {
+    const z = 9.54 - 1.6 * i
+    box(-34.19, 4.58, z - 0.04, -34.11, 5.72, z + 0.04, mullion)
   }
   box(30.13, -1, -5.4, 30.26, 4.58, 0, joint)
   box(-34.25, -1, -5.4, -34.09, 4.58, 9.6, steel)

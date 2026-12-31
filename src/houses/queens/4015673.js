@@ -1,3 +1,5 @@
+import { trimBands } from '../../kit/trim.js'
+import { panel } from '../../kit/panel.js'
 import { rowFrame } from '../../row-frame.js'
 
 const wall = 0x514a47, base = 0x413c3a, stone = 0x675d55, shadow = 0x292728
@@ -75,14 +77,35 @@ function tower(f) {
   lantern(f)
 }
 
-function opening({ box, face }, x, z, y, h, r, type) {
+// The tower and the narrow return have pendant ends; the broad wing has plain caps.
+function hood(f, l, b, h, z) {
+  trimBands(f, l, b, [
+    [h, h + 0.19, 0.18, z, z + 0.16, sash],
+    [h + 0.19, h + 0.25, 0.23, z, z + 0.29, stone],
+    [h + 0.25, h + 0.36, 0.28, z, z + 0.33, cream],
+    [h + 0.36, h + 0.41, 0.34, z, z + 0.4, sash],
+  ])
+  for (const x of [l - 0.15, b + 0.15]) {
+    trimBands(f, x, x, [
+      [h - 0.3, h - 0.21, 0.065, z, z + 0.15, sash],
+      [h - 0.21, h - 0.08, 0.085, z, z + 0.19, cream],
+      [h - 0.08, h + 0.2, 0.1, z, z + 0.24, cream],
+    ])
+  }
+}
+
+function opening(f, x, z, y, h, r, type) {
+  const { box, face } = f
   const arch = type === 'arch', door = type === 'door'
   const l = x - r, b = x + r, t = h - (arch ? r : 0)
   function pane(a, low, right, high, d, color, kind = 0) {
-    face([[a, low, z+d], [right, low, z+d], [right, high, z+d], [a, high, z+d]], color, kind)
+    panel(f, a, low, right, high, z + d, color, kind)
   }
   pane(l - 0.12, y - 0.12, b + 0.12, t, 0.015, shadow)
-  pane(l, y, b, t, 0.041, door ? sash : glass, door ? 9.25 : 9.375)
+  // A short dark opening below the lower rail over the door, not a third light.
+  const bottom = type === 'raised' ? y + 0.37 : y
+  pane(l, bottom, b, t, 0.041, door ? sash : glass, door ? 9.25 : 9.375)
+  if (bottom > y) box(l, bottom, z, b, bottom + 0.07, z + 0.095, sash)
   for (const j of [l - 0.075, b]) box(j, y, z, j + 0.075, t, z + 0.11, sash)
   box(l - 0.13, y - 0.09, z, b + 0.13, y, z + 0.17, cream)
   if (door) {
@@ -97,12 +120,13 @@ function opening({ box, face }, x, z, y, h, r, type) {
       face([p(i,r,0.11), p(i+1,r,0.11), p(i+1,r+0.078,0.11), p(i,r+0.078,0.11)], sash)
       face([p(i,r,0.11), p(i+1,r,0.11), p(i+1,r,0.041), p(i,r,0.041)], stone)
     }
+  } else if (type === 'hood') {
+    hood(f, l, b, h, z)
   } else {
     box(l - 0.12, h, z, b + 0.12, h + 0.14, z + 0.15, sash)
-    if (type === 'hood') {
+    if (type !== 'square') {
       box(l - 0.18, h + 0.14, z, b + 0.18, h + 0.24, z + 0.22, cream)
       box(l - 0.25, h + 0.24, z, b + 0.25, h + 0.31, z + 0.29, cream)
-      for (const s of [l - 0.13, b]) box(s, h - 0.09, z, s + 0.13, h+0.16, z + 0.19, cream)
     }
   }
 }
@@ -124,14 +148,19 @@ export function draw(batch, spec) {
   for (const x of [1.8, 2.75, 3.7, 4.65]) opening(f, x, -0.28, 12.64, 13.99, 0.248, 'arch')
   opening(f, 3.11, -0.28, 10.06, 11.17, 0.505, 'square')
   opening(f, 3.05, -0.28, 6.38, 8.0, 0.48, 'hood')
-  for (const x of [6.55, 10.85]) opening(f, x, -2.43, 5.26, 6.86, 0.445, 'hood')
+  opening(f, 6.55, -2.43, 5.26, 6.86, 0.445, 'raised')
+  opening(f, 10.85, -2.43, 5.26, 6.86, 0.445, 'plain')
   opening(f, 6.55, -2.43, 0.12, 2.9, 0.5, 'door')
-  opening(f, 10.85, -2.43, 1.34, 3.42, 0.455, 'hood')
+  opening(f, 10.85, -2.43, 1.34, 3.42, 0.455, 'plain')
   opening(f, 10.85, -2.36, 0.15, 0.5, 0.48, 'square')
   f.box(5.8, -0.3, -2.51, 7.28, 0.12, -2.07, stone)
   f.box(12.13, 0.08, -2.47, 12.22, 8.05, -2.31, sash)
-  const side = { face: (points, ...rest) => f.face(points.map(([x,y,z]) => [12.3+z,y,-x]), ...rest),
-    box: (l,y,z,r,h,d,...rest) => f.box(12.3+z,y,-r,12.3+d,h,-l,...rest) }
-  opening(side, 6.95, 0, 5.13, 6.79, 0.52, 'hood')
-  opening(side, 6.95, 0, 1.3, 3.4, 0.52, 'hood')
+  const side = { face: (points, ...rest) => f.face(points.map(([x,y,z]) => [z,y,-x]), ...rest),
+    box: (l,y,z,r,h,d,...rest) => f.box(z,y,-r,d,h,-l,...rest) }
+  opening(side, 2.68, 5.69, 9.92, 11.03, 0.505, 'square')
+  opening(side, 6.95, 12.3, 5.13, 6.79, 0.52, 'hood')
+  // Only the upper return shows both short feet beneath the sill.
+  side.box(6.17, 5, 12.3, 7.73, 5.09, 12.61, cream)
+  for (const x of [6.33, 7.57]) side.box(x - 0.08, 4.87, 12.3, x + 0.08, 5, 12.54, sash)
+  opening(side, 6.95, 12.3, 1.3, 3.4, 0.52, 'hood')
 }

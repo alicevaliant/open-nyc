@@ -1,4 +1,10 @@
 import earcut from 'earcut'
+import { archHead } from '../../kit/arches.js'
+import { panel } from '../../kit/panel.js'
+import { traceryBar } from '../../kit/rake.js'
+import { rectReveal, sashFrame } from '../../kit/sash.js'
+import { trimBands } from '../../kit/trim.js'
+import { dividedLight } from '../../kit/windows.js'
 import { rowFrame } from '../../row-frame.js'
 import { frontPlan } from '../../kit/plan.js'
 
@@ -45,9 +51,8 @@ function portico({ box, face }) {
     box(a - 0.08, 0.21, 0, a + 1.12, 0.7, 0.51, shade)
     box(a - 0.12, 0.7, 0, a + 1.16, 0.83, 0.55, edge)
   }
-  for (let i = 0; i <= 4; i++) {
-    const y = 5.8 + i * 0.54
-    box(l + 0.63, y, 0.076, r - 0.63, y + 0.014, 0.094, shade)
+  for (const [bottom, top] of [[5.19, 6.03], [6.84, 12.14]]) {
+    box(axis - 4.995, bottom, 0.08, axis + 4.995, top, 0.25, stone)
   }
   for (const offset of [-5, -1.73, 1.73, 5]) {
     const x = axis + offset
@@ -78,67 +83,104 @@ function portico({ box, face }) {
   face([[l,12.55,0], [r,12.55,0], [axis,15.1,0]], stone)
 }
 
-function entrance({ box, face }, x) {
-  const panel = (a, y, b, h, z, color, kind = 0) =>
-    face([[x+a,y,z], [x+b,y,z], [x+b,h,z], [x+a,h,z]], color, kind)
-  box(x - 0.98, 0.21, 0.08, x + 0.98, 3.2, 0.17, edge)
-  panel(-0.81, 0.21, 0.81, 2.98, 0.185, bronze)
-  panel(-0.76, 2.39, 0.76, 2.93, 0.2, lite, 9.375)
-  for (const s of [-1, 1]) {
-    const a = s * 0.395
-    panel(a - 0.34, 0.48, a + 0.34, 2.28, 0.203, lite, 9.375)
-    panel(a - 0.34, 1.21, a + 0.34, 1.28, 0.218, bronze)
-    box(x + s * 0.059 - 0.014, 1.09, 0.205, x + s * 0.059 + 0.014, 1.52, 0.261, 0xd2b989)
-    const j = x + s * 0.906
-    box(j - 0.027, 0.21, 0.164, j + 0.027, 3.12, 0.211, shade)
-  }
-  box(x - 1.01, 3.09, 0.16, x + 1.01, 3.17, 0.25, stone)
-  panel(-0.94, 3.18, 0.94, 3.5, 0.15, shade)
-  box(x - 0.35, 3.23, 0.145, x + 0.35, 3.43, 0.191, stone)
-  for (let j = -11; j <= 11; j++) {
-    const a = j * 0.084
-    panel(a - 0.027, 3.415, a + 0.027, 3.49, 0.196, edge)
-  }
-  box(x - 1.04, 3.49, 0.1, x + 1.04, 3.6, 0.31, stone)
-  box(x - 0.99, 3.6, 0.08, x + 0.99, 5.19, 0.135, shade)
-  panel(-0.94, 3.63, 0.94, 5.15, 0.147, muntin)
-  panel(-0.83, 3.74, 0.83, 5.04, 0.157, lite, 9.375)
-  for (const a of [-0.415, 0, 0.415]) panel(a - 0.019, 3.74, a + 0.019, 5.04, 0.18, edge)
-  for (const y of [4.17, 4.6]) panel(-0.83, y - 0.017, 0.83, y + 0.017, 0.18, edge)
-  for (const a of [-0.18, 0.18]) {
-    face([[x+a-0.09,5.17,0.17], [x+a+0.09,5.17,0.17],
-      [x+1.32*a+0.1,5.77,0.17], [x+1.32*a-0.1,5.77,0.17]], shade)
-  }
-  box(x - 0.17, 5.18, 0.16, x + 0.17, 5.82, 0.265, edge)
-  box(x - 0.95, 5.98, 0.06, x + 0.95, 6.82, 0.1, shade)
-  box(x - 0.922, 6, 0.1, x + 0.922, 6.79, 0.124, stone)
-}
-
-function arch({ box, face }, x) {
-  const spring = 4.55, radius = 0.83
-  box(x - 0.94, 1.57, 0, x + 0.94, spring, 0.087, muntin)
-  face([[x-radius,1.69,0.102], [x+radius,1.69,0.102],
-    [x+radius,spring,0.102], [x-radius,spring,0.102]], lite, 9.375)
-  for (let i = -2; i <= 2; i++) {
-    const a = x + i * radius / 3
-    box(a - 0.017, 1.69, 0.095, a + 0.017, spring, 0.124, edge)
-  }
-  for (let i = 1; i <= 7; i++) {
-    const h = 1.69 + i * (spring - 1.69) / 7
-    box(x - radius, h - 0.022, 0.09, x + radius, h + 0.022, 0.133, edge)
-  }
-  const p = (i, r, z) => [x + r * Math.cos(i * Math.PI / 18), spring + r * Math.sin(i * Math.PI / 18), z]
-  for (let i = 0; i < 18; i++) {
-    face([p(i,0,0.102), p(i,radius,0.102), p(i+1,radius,0.102)], lite, 9.375)
-    for (const [a,b,z,c] of [[radius,0.94,0.115,muntin], [0.94,1.17,0.051,0x844434]])
-      face([p(i,a,z), p(i,b,z), p(i+1,b,z), p(i+1,a,z)], c)
-    if (i > 0 && i % 3 === 0) {
-      const a = p(i,radius,0.139), b = p(18-i,radius,0.139)
-      face([a,[x,spring,0.139],[x+0.03,spring,0.139],[a[0]+0.03,a[1],0.139]], edge)
-      if (i < 9) face([a,b,[b[0],b[1]+0.025,0.139],[a[0],a[1]+0.025,0.139]], edge)
+// Each key flares out over a lower pair of shoulders. The middle rib is
+// visible in the three straight heads but not resolved on the arch.
+function keystone({ face }, x, bottom, height, back, rib) {
+  function wedge(half, top, start, z, color, rear = back) {
+    const corners = [[x - half, bottom], [x + half, bottom],
+      [x + half * 1.26, top], [x - half * 1.26, top]]
+    face(corners.map(p => [...p, z]), color)
+    for (let i = 0; i < 4; i++) {
+      const a = corners[i], b = corners[(i + 1) % 4]
+      const depth = i === 0 ? start : rear
+      face([[...a, depth], [...b, depth], [...b, z], [...a, z]], color, 0, [0.5, 0.78, 1, 0.65][i])
     }
   }
-  face([[x-0.18,5.49,0.15], [x+0.18,5.49,0.15], [x+0.24,6,0.15], [x-0.24,6,0.15]], stone)
+  wedge(0.255, bottom + height * 0.8, back, back + 0.075, shade)
+  wedge(0.194, bottom + height, back + 0.075, back + 0.155, stone)
+  if (rib) wedge(0.032, bottom + height, back + 0.155, back + 0.19, edge, back + 0.155)
+}
+
+function entrance(f, x) {
+  const { box } = f
+  // The stone field returns to the glazing, rather than carrying a raised
+  // glass panel. Keep all three shallow recesses in front of the map shell.
+  const reveal = { from: 0.12, to: 0.25, color: shade, light: [1, 0.8, 0.54, 0.7] }
+  sashFrame(f, x - 1.665, 0.21, x + 1.665, 5.19, { stiles: [0.675, 0.25, stone] })
+  sashFrame(f, x - 0.99, 0.21, x + 0.99, 2.98, { stiles: [0.18, 0.09, 0.295, edge] })
+  box(x - 0.99, 2.98, 0.09, x + 0.99, 3.1, 0.295, edge)
+  panel(f, x - 0.81, 0.21, x + 0.81, 2.98, 0.12, bronze)
+  panel(f, x - 0.76, 2.36, x + 0.76, 2.93, 0.14, lite, 9.375)
+  for (const s of [-1, 1]) {
+    const a = x + s * 0.395
+    panel(f, a - 0.34, 0.48, a + 0.34, 2.26, 0.14, lite, 9.375)
+    panel(f, a - 0.34, 1.21, a + 0.34, 1.28, 0.16, bronze)
+    box(x + s * 0.059 - 0.014, 1.09, 0.115, x + s * 0.059 + 0.014, 1.52, 0.21, 0xd2b989)
+    const j = x + s * 0.906
+    box(j - 0.027, 0.21, 0.28, j + 0.027, 3.1, 0.32, stone)
+  }
+  box(x - 1.01, 3.1, 0.16, x + 1.01, 3.17, 0.34, stone)
+  panel(f, x - 0.99, 3.17, x + 0.99, 3.49, 0.25, shade)
+  box(x - 0.35, 3.21, 0.24, x + 0.35, 3.41, 0.29, stone)
+  for (let j = -11; j <= 11; j++) {
+    const a = x + j * 0.084
+    panel(f, a - 0.027, 3.415, a + 0.027, 3.49, 0.31, edge)
+  }
+  trimBands(f, x - 0.99, x + 0.99, [
+    [3.49, 3.54, 0.01, 0.09, 0.35, shade], [3.54, 3.6, 0.05, 0.09, 0.41, edge],
+  ])
+  rectReveal(f, x - 0.99, 3.6, x + 0.99, 5.19, reveal)
+  panel(f, x - 0.99, 3.6, x + 0.99, 5.19, 0.12, muntin)
+  dividedLight(f, x - 0.83, 3.74, x + 0.83, 5.04, 0.14, lite, {
+    trim: edge, edges: false, bars: [
+      { columns: 4, z: 0.17, half: 0.019 }, { rows: 3, z: 0.18, half: 0.017 },
+    ],
+  })
+  keystone(f, x, 5.19, 0.63, 0.25, true)
+  sashFrame(f, x - 1.665, 6.03, x + 1.665, 6.84, { stiles: [0.705, 0.25, stone] })
+  rectReveal(f, x - 0.96, 6.03, x + 0.96, 6.84, { ...reveal, from: 0.16 })
+  panel(f, x - 0.96, 6.03, x + 0.96, 6.84, 0.16, stone)
+}
+
+function arch(f, x) {
+  const spring = 4.54, radius = 0.83, split = 3.26
+  f.box(x - 0.94, 1.57, 0, x + 0.94, spring, 0.087, muntin)
+  panel(f, x - radius, 1.63, x + radius, spring, 0.102, lite, 9.375)
+  trimBands(f, x - radius, x + radius, [
+    [1.51, 1.63, 0.15, 0.06, 0.2, stone], [split - 0.04, split + 0.04, 0, 0.09, 0.16, muntin],
+  ])
+  for (const [base, top, rows] of [[1.63, split, 4], [split, spring, 3]]) {
+    for (let i = 1; i <= rows; i++) {
+      if (i === rows && top === split) continue
+      const y = base + i * (top - base) / rows
+      panel(f, x - radius, y - 0.018, x + radius, y + 0.018, 0.14, edge)
+    }
+  }
+  archHead(f, { x, spring, radius, segments: 18 }, ({ fan, band }) => {
+    fan(0.102, lite, 9.375)
+    band(0, 0.102, 0, 0.15, shade)
+    band(0, 0.15, 0.045, 0.15, edge)
+    band(0.045, 0.15, 0.11, 0.075, muntin)
+    band(0.11, 0.075, 0.34, 0.051, 0x844434)
+  })
+  // The visible bars fork into crossing bows, not spokes. For each fork
+  // intersect an equal-radius circle with the head at half the centre offset.
+  for (const i of [-3, -1, 1, 3]) {
+    const dx = i * radius / 5
+    panel(f, x + dx - 0.018, 1.63, x + dx + 0.018, spring, 0.126, edge)
+    for (const sign of [-1, 1]) {
+      const center = dx + sign * radius
+      const sweep = Math.acos(sign * center / (2 * radius))
+      let a = [x + dx, spring]
+      for (let k = 1; k <= 6; k++) {
+        const angle = sweep * k / 6
+        const b = [x + center - sign * radius * Math.cos(angle), spring + radius * Math.sin(angle)]
+        traceryBar(f, a, b, 0.033, 0.126, edge)
+        a = b
+      }
+    }
+  }
+  keystone(f, x, 5.47, 0.55, 0.052, false)
 }
 
 export function draw(batch, { ring }) {
@@ -146,5 +188,5 @@ export function draw(batch, { ring }) {
   shell(batch, ring, f)
   portico(f)
   for (const a of [-3.33, 0, 3.33]) entrance(f, axis + a)
-  for (const a of [-6.65, 6.65]) arch(f, axis + a)
+  for (const a of [-6.85, 6.85]) arch(f, axis + a)
 }

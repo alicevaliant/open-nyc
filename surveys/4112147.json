@@ -77,7 +77,7 @@
         718
       ],
       "sha256": "82090cac8043bb7e7e2fba5349ddac2ccb77ed3c4e49d69484fa4769947e8eee",
-      "observed": "Salmon masonry over a stone base, deep brown ledges, corbels and cross rails. Four capped piers across the entrance front, three paired arched upper lights, larger middle opening, open three-arch porch with balustrade and broad stair. West: two rows of six, divided into three pairs by taller piers. Round light above the middle pair. Narrow pinnacles rise above the parapets.",
+      "observed": "Salmon masonry over a stone base, deep brown ledges, corbels and cross rails. Four capped piers across the entrance front, three paired arched upper lights, larger middle opening, open three-arch porch with balustrade and broad stair. West: two rows of six, divided into three pairs by taller piers. Round light above the middle pair. Narrow pinnacles rise above the parapets. On both gables the cornice and brackets climb to a short square crest. A second, narrower pitched moulding spans the window over the porch. Within its deep hood are two arched lights and a small circle above them. The nearest smaller windows also show a circle above paired heads and short stops below the arch ends.",
       "frontControlsPx": [
         [
           419,
@@ -126,7 +126,7 @@
           556
         ]
       ],
-      "reading": "Approximate projective fit across the two walls using corners, course and pinnacle marks. The first two upper heads on the west project to about (378,374), (323,400) against (377,373), (321,402); rear two project about 14 px high, keeping level heads rather than forcing a slope. Corrected the middle west pair off a regular grid to 11.32 and 15.39 m back. Central front head projects to (609,365), compared with (608,364); left head to (472,367) against (475,361). Cross rails and stair handrails added on comparison."
+      "reading": "Approximate projective fit across the two walls using corners, course and pinnacle marks. The first two upper heads on the west project to about (378,374), (323,400) against (377,373), (321,402); rear two project about 14 px high, keeping level heads rather than forcing a slope. Corrected the middle west pair off a regular grid to 11.32 and 15.39 m back. The central hood projects to about (612,364) against (608,364), with spring ends near (572,422) and (653,436) against (571,424) and (651,436). The centre of the circular pane projects near (607,396) against (606,397). Fit the pitched moulding to (555,329), (608,308), (658,354). Left head near (473,365) against (475,361). Cross rails and stair handrails added on comparison."
     }
   ],
   "fit": {
@@ -138,6 +138,6 @@
   },
   "caveats": [
     "The 2009 photograph and laser survey are not simultaneous. Pinnacles and openings are estimated from the image, not surveyed individually. No flag, lamps, lettering, banners or small rear chimneys.",
-    "Square the slight map taper for the hall and wings; simplify the stepped rear roofs, hidden east and rear walls and the obscured area behind the arcade. Stair depth, joinery, traceries and rail spacing are inferred."
+    "Square the slight map taper for the hall and wings; simplify the stepped rear roofs, hidden east and rear walls and the obscured area behind the arcade. Stair depth, joinery, traceries and rail spacing are inferred. Both cornices follow the fitted roof slopes; crest sizes, bracket spacing and moulding depths are estimates. Repeat the near windows’ small circles and stops where the distant west bays are indistinct."
   ]
 }

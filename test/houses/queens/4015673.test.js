@@ -38,6 +38,27 @@ test('Steinway: four narrow round-headed sashes, two lower tower windows and the
   near(hit(10.85, 5.5, -1).d, 2.389)
 })
 
+test('Steinway: return light and sill feet face across the side walls', () => {
+  const side = (y, d) => hit(16, y, d, -1, 0, 0)
+  assert.equal(side(10.3, 2.68).kind, 9.375)
+  near(side(10.3, 2.68).distance, 16 - 5.731)
+  near(side(10.3, 3.45).distance, 16 - 5.69)
+  for (const d of [6.33, 7.57]) near(side(4.93, d).distance, 16 - 12.54)
+  near(side(4.93, 6.95).distance, 16 - 12.3)
+})
+
+test('Steinway: pendant tower hood, plain wing cap and short dark gap above the door', () => {
+  for (const x of [2.42, 3.68]) {
+    near(hit(x, 7.76, -1).d, 0.13)
+    near(hit(x, 7.96, -1).d, 0.04)
+  }
+  near(hit(3.05, 8.38, -1).d, -0.12)
+  near(hit(10.85, 7.13, -1).d, 2.14)
+  near(hit(6.55, 5.5, -1).d, 2.415)
+  near(hit(6.55, 5.66, -1).d, 2.335)
+  assert.equal(hit(6.55, 5.81, -1).kind, 9.375)
+})
+
 test('Steinway: cap, tower deck, unequal wings and crossed ridges', () => {
   near(top(3, 3), 18.79)
   near(top(1, 0.5), 15.31)

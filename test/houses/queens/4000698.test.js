@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { packHouse } from '../../../support/house-mesh.js'
+import { meshProbe, packHouse } from '../../../support/house-mesh.js'
 import { Ray, Vector3, Triangle } from 'three'
 import { TILE } from '../../../src/geo.js'
 import { draw } from '../../../src/houses/queens/4000698.js'
@@ -45,4 +45,23 @@ test('Court Square: low wings, high court, copper roof and archivolt', () => {
   near(front(29.76,11),0.48)
   near(front(29.76+3.63,7),1.39)
   near(front(29.76,2),3.9)
+})
+
+test('Courthouse: paired doors below one three-light transom and a divided fanlight', () => {
+  const probe = meshProbe(points,index,detail)
+  const hit = (dx,y) => probe([29.76+dx,y,3],[0,0,-1])
+  const glazed = (dx,y) => hit(dx,y).kind > 9.125
+  // Two leaves divided at the axis; the centre transom light crosses it.
+  assert.equal(glazed(0,4.8),false)
+  assert.ok(glazed(0,5.86))
+  for (const s of [-1,1]) {
+    assert.ok(glazed(s*0.31,4.8))
+    assert.equal(glazed(s*0.31,5.86),false)
+    assert.ok(glazed(s*0.62,5.86))
+    assert.ok(hit(s*1.15,4.8).z > hit(s*0.62,4.8).z+0.2)
+    // The sloping pediment stands proud of the recessed spandrel.
+    assert.ok(hit(s*0.9,7.3).z > hit(s*0.9,7.75).z+0.2)
+    assert.ok(hit(s*1.23,8.8).z > hit(s*0.82,8.8).z+0.1)
+    assert.ok(glazed(s*1.02,8.8))
+  }
 })

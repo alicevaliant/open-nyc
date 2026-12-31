@@ -1,3 +1,4 @@
+import { sashFrame } from '../../kit/sash.js'
 import { rowFrame } from '../../row-frame.js'
 
 // Voelker Orth Museum. Local x follows 38th Avenue; positive z faces the street.
@@ -15,22 +16,32 @@ function band({ face }, a, b, h, color) {
   face([a, b, up(b), up(a)], color)
 }
 
+// Row of exposed shingle edges, turning the hip rather than stopping at it.
+function hipLaps(f, a, b, peak, rows, color) {
+  for (let j = 1; j < rows; j++) {
+    const at = p => p.map((v, k) => v + (peak[k] - v) * j / rows)
+    band(f, at(a), at(b), 0.033, color)
+  }
+}
+
 function crossWing(f) {
   const { face, box } = f
-  // Hip running out over the side terrace. The visible courses end at the hip.
+  // Hip running out over the side terrace.
   const a = [3.64, 5.75, -3.22], b = [12.04, 5.75, -3.22]
   const c = [12.04, 5.75, -8.116], e = [3.64, 5.75, -8.116]
   const r = [3.64, 8.682, -5.668], t = [10.12, 8.682, -5.668]
   box(3.64, -0.6, -7.83, 11.66, 5.75, -3.365, clapboard)
-  face([a, b, t, r], slate, 5)
-  face([b, c, t], wood, 5)
+  // The sunlit cross slope is lighter than the shaded roofs over the windows.
+  face([a, b, t, r], slate, 5, 0.64)
+  face([b, c, t], wood, 5, 0.5)
   face([c, e, r, t], slate, 5)
   face([a, b, c, e], shadow)
   band(f, a, b, -0.112, wood)
   for (let i = 1; i < 16; i++) {
-    const s = i / 16, y = 5.75 + s * 2.932, z = -3.2 - s * 2.448
-    band(f, [8.33, y, z], [12.04 - s * 1.92, y, z], 0.034, 0x534740)
+    const s = i / 16, y = 5.75 + s * 2.932, z = -3.22 - s * 2.448
+    band(f, [8.33, y, z], [12.04 - s * 1.92, y, z], 0.033, 0x74655b)
   }
+  hipLaps(f, b, c, t, 16, 0x64584e)
   // Rear ridge running perpendicular to the cross wing; hipped at its far end.
   box(5.53, -0.6, -13.34, 9.97, 6.02, -6.13, clapboard)
   const g = [7.736, 8.693, -5.7], h = [7.736, 8.693, -10.84]
@@ -78,8 +89,8 @@ function shell(f) {
   const l = [7.65, 3.967, 0.195], r = [11.21, 3.967, 0.195]
   const a = [8.29, 5.024, -3.418], b = [10.154, 5.024, -3.418]
   const c = [11.21, 4.285, -3.418]
-  face([l, r, b, a], slate, 5)
-  face([r, b, c], wood, 5)
+  face([l, r, b, a], slate, 5, 0.47)
+  face([r, b, c], wood, 5, 0.42)
   face([r, c, [11.21, 3.967, -3.418]], shadow)
   for (let i = 1; i < 12; i++) {
     const t = i / 12, y = 3.967 + 1.057 * t, z = 0.243 - 3.613 * t
@@ -150,12 +161,35 @@ function leaf(f, x, w, y, h, z, tilt = 0) {
   function panel(a, b, c, d, off, color) {
     f.face([edge(a, b, off), edge(c, b, off), edge(c, d, off), edge(a, d, off)], color)
   }
+  // Give the outer edge and the nearly edge-on leaves at the central joint a return.
   panel(0, y, 1, h, 0, ivory)
+  panel(0, y, 1, h, -0.04, shutter)
+  for (const t of [0, 1]) {
+    f.face([edge(t, y, 0), edge(t, h, 0), edge(t, h, -0.04), edge(t, y, -0.04)], molding)
+  }
+  for (const t of [y, h]) {
+    f.face([edge(0, t, 0), edge(1, t, 0), edge(1, t, -0.04), edge(0, t, -0.04)], shutter)
+  }
   for (const t of [y + 0.07, (y + h) / 2 + 0.036]) {
     const step = ((h - y) / 2 - 0.109) / 10
     panel(0.094, t, 0.906, t + 10 * step, 0.012, shutter)
-    for (let j = 0; j < 10; j++) panel(0.1, t + j * step, 0.9, t + j * step + 0.012, 0.024, shadow)
+    for (let j = 0; j < 10; j++) panel(0.1, t + j * step, 0.9, t + j * step + 0.019, 0.024, 0xafa598)
   }
+}
+
+// A high transom, not a second pair of equal-height sashes. The pale field
+// drawn back on the right is a change in glass tint, not an opaque curtain.
+function gableLight(f) {
+  sashFrame(f, 1.887, 5.136, 3.469, 6.862, {
+    stiles: [0.056, 0.034, 0.143, sash], rails: [0.089, 0.034, 0.161, sash], at: [6.303], inset: 0.056,
+  })
+  rect(f, 1.943, 6.392, 3.413, 6.862, 0.058, 0x99a3ad, 9.375)
+  for (const [base, h, left, right] of [[5.136, 5.56, 2.94, 3], [5.56, 6.303, 3, 2.615]]) {
+    const a = [left, base, 0.058], b = [right, h, 0.058]
+    f.face([[1.943, base, 0.058], a, b, [1.943, h, 0.058]], 0x465263, 9.375)
+    f.face([a, [3.413, base, 0.058], [3.413, h, 0.058], b], 0xaab4bf, 9.375)
+  }
+  f.box(1.943, 5.954, 0.052, 3.413, 5.985, 0.107, wood)
 }
 
 function upstairs(f) {
@@ -163,11 +197,15 @@ function upstairs(f) {
   for (const [x, w, y, h] of [[2.678, 0.791, 5.136, 6.862], [6.394, 0.752, 5.152, 6.739]]) {
     box(x - w - 0.082, y - 0.086, 0.024, x + w + 0.082, y, 0.192, molding)
     box(x - w - 0.094, h, 0.014, x + w + 0.094, h + 0.077, 0.182, molding)
-    for (const a of [x - w, x]) {
-      rect(f, a, y, a + w, h, 0.058, 0x6a7478, 9.375)
-      for (const u of [a, a + w - 0.048]) box(u, y, 0.041, u + 0.048, h, 0.143, sash)
-      box(a, y + 0.736, 0.055, a + w, y + 0.798, 0.159, sash)
-    }
+  }
+  gableLight(f)
+  for (const a of [5.642, 6.394]) {
+    const w = 0.752, y = 5.152, h = 6.739
+    rect(f, a, y, a + w, y + 0.736, 0.058, 0x657284, 9.375)
+    rect(f, a, y + 0.798, a + w, h, 0.058, 0xabb4ba, 9.375)
+    sashFrame(f, a, y, a + w, h, {
+      stiles: [0.048, 0.041, 0.143, sash], rails: [0.062, 0.055, 0.159, sash], at: [y + 0.736],
+    })
   }
   leaf(f, 1.733, 0.737, 5.13, 6.868, 0.183)
   leaf(f, 3.103, 0.68, 5.137, 6.842, 0.174, 0.224)
@@ -177,7 +215,7 @@ function upstairs(f) {
   }
   // Short projecting roof over the left sash.
   box(1.625, 6.91, 0, 3.66, 7.065, 0.414, molding)
-  face([[1.607, 7.065, 0.47], [3.672, 7.065, 0.47], [3.672, 7.446, 0], [1.607, 7.446, 0]], slate, 5)
+  face([[1.607, 7.065, 0.47], [3.672, 7.065, 0.47], [3.672, 7.446, 0], [1.607, 7.446, 0]], slate, 5, 0.4)
   for (const z of [0.17, 0.32, 0.465]) {
     const y = 7.446 - z * 0.811
     band(f, [1.607, y, z + 0.022], [3.672, y, z + 0.022], 0.024, iron)
@@ -211,11 +249,25 @@ function bay(f) {
       }
     }
     const a = rim[i], b = rim[i + 1]
-    face([[2.443, 4.785, 0], a, b], slate, 5)
-    band(f, a, b, -0.08, ivory)
+    const peak = [2.443, 4.785, 0]
+    face([peak, a, b], slate, 5, i === 1 ? 0.5 : 0.42)
+    hipLaps(f, a, b, peak, 6, iron)
+    band(f, a, b, -0.08, 0xb8916b)
+    panel(0, 3.917, 1, 3.973, 0.088, clapboard)
     face([a, b, point(1, 4.032, 0), point(0, 4.032, 0)], shadow)
   }
-  for (const [x, z] of path) leaf(f, x - 0.121, 0.26, 1.895, 3.821, z + 0.118)
+  sashFrame(f, 2.133, 1.912, 2.822, 3.797, { stiles: [0.073, 0.84, 0.91, shadow] })
+  // The central opening is pinched by two leaves. Each corner folds back
+  // onto the splayed light, with a separate outer leaf at the wall.
+  for (const sign of [-1, 1]) {
+    const [x, z] = path[sign < 0 ? 1 : 2]
+    f.box(x - 0.058, 1.895, z, x + 0.058, 3.821, z + 0.157, molding)
+    leaf(f, x - sign * 0.01, -sign * 0.276, 1.895, 3.821, z + 0.189, -0.066)
+    leaf(f, x + sign * 0.01, sign * 0.224, 1.895, 3.821, z + 0.189, -0.214)
+    const [wall] = path[sign < 0 ? 0 : 3]
+    f.box(wall - 0.049, 1.895, 0, wall + 0.049, 3.821, 0.147, shadow)
+    leaf(f, wall, sign * 0.267, 1.895, 3.821, 0.178, -0.08)
+  }
 }
 
 function entrance(f) {

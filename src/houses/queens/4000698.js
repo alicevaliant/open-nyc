@@ -1,4 +1,7 @@
 import earcut from 'earcut'
+import { archHead } from '../../kit/arches.js'
+import { turned } from '../../kit/profiles.js'
+import { rakeBands } from '../../kit/rake.js'
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
 
@@ -7,7 +10,8 @@ const shadow = 0x443d37, glass = 0x435456, copper = 0x75a69a
 
 // The two low wings, the court and the annex share one deeply notched outline.
 export function draw(batch, { ring }) {
-  const { face, box } = rowFrame(batch, ring[0], ring[1], -0.68)
+  const f = rowFrame(batch, ring[0], ring[1], -0.68)
+  const { face, box } = f
   const u = -87 / Math.hypot(87,45), v = 45 / Math.hypot(87,45)
   const floor = ring.map(([x,z]) => {
     const dx = (x-ring[0][0])*TILE/4096, dz = (z-ring[0][1])*TILE/4096
@@ -86,33 +90,65 @@ export function draw(batch, { ring }) {
     for (const dx of [3.63,6.39]) {
       const x = mid+s*dx
       box(x-0.75,2.89,0.06,x+0.75,3.86,1.58,ashlar)
-      for (let i=0;i<16;i++) {
-        const p = (n,y) => [x+0.52*Math.sin(n*Math.PI/8),y,0.87+0.52*Math.cos(n*Math.PI/8)]
-        face([p(i,3.86),p(i+1,3.86),p(i+1,10.65),p(i,10.65)],edge,0,0.84+0.14*Math.cos(i*Math.PI/8))
-      }
-      box(x-0.7,10.65,0.14,x+0.7,11.22,1.6,sill)
+      turned(f,x,0.87,{
+        profile: [[3.86,0.68],[4.04,0.68],[4.14,0.52],[10.43,0.52],[10.86,0.69]],
+        color: edge, segments: 16,
+      })
+      box(x-0.7,10.86,0.14,x+0.7,11.22,1.6,sill)
     }
     box(mid+s*5-2.3,11.22,0,mid+s*5+2.3,12.58,1.65,edge)
   }
   pane(mid,3.29,3.3,19.82,0.04,ashlar)
   for (const dx of [-2.22,0,2.22]) window(mid+dx,12.69,0.7,15.23,0.11)
   window(mid,17.28,0.71,19.48,0.11)
-  pane(mid,3.32,2.23,8.08,0.16,shadow)
-  for (let i=0;i<24;i++) {
-    const p = (k,r,z) => [mid+r*Math.cos(k*Math.PI/24),8.08+r*Math.sin(k*Math.PI/24),z]
-    face([[mid,8.08,0.16],p(i,2.24,0.16),p(i+1,2.24,0.16)],glass,9.5)
-    for (const [a,b,z] of [[2.24,2.43,0.39],[2.43,2.82,0.31],[2.82,3.02,0.48]]) {
-      face([p(i,a,z),p(i,b,z),p(i+1,b,z),p(i+1,a,z)],a===2.43?sill:edge)
+  // Two broad uprights interrupt the finer divisions of the fanlight.
+  const spring = 8.08, radius = 2.24
+  archHead(f, { x:mid, spring, radius, segments:24 }, ({ fan, band }) => {
+    fan(0.11,glass,9.5)
+    band(0,0.11,0,0.39,sill)
+    band(0,0.39,0.19,0.39,edge)
+    band(0.19,0.39,0.24,0.31,ashlar)
+    band(0.24,0.31,0.58,0.31,sill)
+    band(0.58,0.31,0.63,0.48,ashlar)
+    band(0.63,0.48,0.78,0.48,edge)
+    band(0.78,0.48,0.78,0.04,sill)
+  })
+  for (let i=-4;i<=4;i++) {
+    const dx = i*0.41, pier = Math.abs(i) === 3
+    const half = pier ? 0.145 : 0.043
+    const top = (x,z) => [mid+x,spring+Math.sqrt(radius**2-x**2),z]
+    const z = pier ? 0.32 : 0.18
+    const l = dx-half, r = dx+half
+    face([[mid+l,spring,z],[mid+r,spring,z],top(r,z),top(l,z)],pier ? sill : 0x887f72)
+    if (pier) for (const x of [l,r]) {
+      face([[mid+x,spring,0.11],[mid+x,spring,z],top(x,z),top(x,0.11)],0x877a68)
     }
   }
-  for (let i=-4;i<=4;i++) {
-    const dx = i*0.45
-    pane(mid+dx,7.75,0.037,8.08+Math.sqrt(5-dx*dx),0.22,ashlar)
-  }
+
+  // The two leaves have a single three-light transom, not a pair of tall sashes.
+  const frame = 0x9a8f7f
+  pane(mid,3.3,radius,spring,0.08,shadow)
+  pane(mid,3.34,0.92,6.1,0.14,0x253234,9.5)
+  box(mid-0.92,3.3,0.08,mid+0.92,3.34,0.39,sill)
+  box(mid-0.09,3.34,0.14,mid+0.09,5.28,0.31,frame)
+  box(mid-0.92,5.28,0.14,mid+0.92,5.59,0.35,frame)
+  box(mid-1.39,6.1,0.08,mid+1.39,6.31,0.44,ashlar)
+  box(mid-1.49,6.31,0.08,mid+1.49,6.72,0.38,frame)
+  box(mid-1.57,6.72,0.08,mid+1.57,6.88,0.58,edge)
+  box(mid-radius,6.88,0.08,mid+radius,7.94,0.19,frame)
+  box(mid-radius,7.94,0.08,mid+radius,spring,0.34,ashlar)
   for (const s of [-1,1]) {
-    box(mid+s*2.6-0.34,3.23,0,mid+s*2.6+0.34,8.14,0.48,edge)
-    window(mid+s*0.68,3.33,0.59,6.51,0.22)
+    const jamb = mid+s*2.6, post = mid+s*1.15
+    box(jamb-0.36,3.23,0,jamb+0.36,7.76,0.48,ashlar)
+    box(jamb-0.4,7.76,0,jamb+0.4,8.14,0.58,edge)
+    box(post-0.23,3.3,0.08,post+0.23,6.1,0.39,ashlar)
+    box(mid+s*0.31-0.07,5.59,0.14,mid+s*0.31+0.07,6.1,0.32,frame)
+    pane(mid+s*1.82,3.38,0.29,6.07,0.12,0x313936,9.5)
+    box(mid+s*1.81-0.43,6.1,0.08,mid+s*1.81+0.43,6.88,0.23,sill)
+    const foot = [mid+s*1.48,6.88], head = [mid+s*0.24,7.55]
+    rakeBands(f,foot,head,[[0,0.25,0.46,ashlar]],{back:0.19})
+    face([[...foot,0.19],[...head,0.19],[...head,0.46],[...foot,0.46]],sill)
   }
-  box(mid-1.84,6.52,0,mid+1.84,6.88,0.43,ashlar)
+  box(mid-0.24,6.88,0.19,mid+0.24,7.83,0.51,sill)
   for (let i=0;i<18;i++) box(mid-5.69,-0.4,0.22,mid+5.69,3.3-i*0.18,1.87+i*0.29,ashlar)
 }

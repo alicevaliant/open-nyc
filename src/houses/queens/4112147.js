@@ -1,3 +1,8 @@
+import { archHead } from '../../kit/arches.js'
+import { bars } from '../../kit/bars.js'
+import { rakeBands } from '../../kit/rake.js'
+import { roundel } from '../../kit/roundels.js'
+import { dividedLight } from '../../kit/windows.js'
 import { rowFrame } from '../../row-frame.js'
 
 const brick = 0xc59178, detail = 0xab745f, base = 0x826455, stone = 0x916956
@@ -19,35 +24,36 @@ function sheet(f, l, y, r, h, z, color, kind) {
   f.face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], color, kind)
 }
 
-function arc(f, x, spring, radius, width, z, color, glass = false, n = 12) {
-  function p(i, r, d = z) {
-    const a = i * Math.PI / n
-    return [x + r * Math.cos(a), spring + r * Math.sin(a), d]
-  }
-  for (let i = 0; i < n; i++) {
-    f.face([p(i, radius), p(i, radius + width), p(i + 1, radius + width), p(i + 1, radius)], color)
-    if (glass) f.face([p(i, radius, z - 0.035), p(i + 1, radius, z - 0.035), p(i, 0, z - 0.035)], pane, 9.375)
-  }
+function arc(f, x, spring, radius, width, z, color, segments = 12) {
+  archHead(f, { x, spring, radius, segments }, ({ band }) => band(0, z, width, z, color))
 }
 
-function light(f, x, bottom, head, r, z = 0) {
+function light(f, x, bottom, head, r, keystone = false) {
   const y = head - r
-  sheet(f, x - r, bottom, x + r, y, z + 0.04, pane, 9.375)
-  arc(f, x, y, r, 0.12, z + 0.09, wood, true)
-  arc(f, x, y, r + 0.12, 0.1, z + 0.16, stone)
+  sheet(f, x - r, bottom, x + r, y, 0.04, pane, 9.375)
+  archHead(f, { x, spring: y, radius: r, segments: 10 }, ({ fan, band }) => {
+    fan(0.04, pane, 9.375)
+    band(0, 0.04, 0, 0.13, edge)
+    band(0, 0.13, 0.12, 0.13, wood)
+    band(0.12, 0.13, 0.22, 0.2, stone)
+    band(0.22, 0.2, 0.22, 0, wood)
+  })
+  roundel(f, { x, y: y + 0.56, segments: 8 }, ({ band }) => band(0.13, 0.105, 0.2, 0.04, wood))
   for (const side of [-1, 1]) {
     const u = x + side * (r + 0.065)
-    f.box(u - 0.06, bottom, z - 0.015, u + 0.06, y + 0.02, z + 0.12, wood)
-    arc(f, x + side * r / 2, y, r / 2 - 0.05, 0.055, z + 0.12, edge, false, 7)
-    sheet(f, x + side * r / 2 - 0.014, bottom, x + side * r / 2 + 0.014, y, z + 0.059, wood)
+    f.box(u - 0.06, bottom, -0.015, u + 0.06, y + 0.02, 0.12, wood)
+    const stop = x + side * (r + 0.14)
+    f.box(stop - 0.08, y - 0.17, 0, stop + 0.08, y, 0.2, wood)
+    arc(f, x + side * r / 2, y, r / 2 - 0.05, 0.05, 0.12, edge, 7)
+    sheet(f, x + side * r / 2 - 0.014, bottom, x + side * r / 2 + 0.014, y, 0.059, wood)
   }
-  f.box(x - 0.055, bottom, z, x + 0.055, y + 0.05, z + 0.11, edge)
+  f.box(x - 0.055, bottom, 0, x + 0.055, y + 0.05, 0.11, edge)
   for (let i = 1; i <= 4; i++) {
     const h = bottom + (y - bottom) * i / 4
-    sheet(f, x - r, h - 0.025, x + r, h + 0.025, z + 0.077, edge)
+    sheet(f, x - r, h - 0.025, x + r, h + 0.025, 0.077, edge)
   }
-  f.box(x - r - 0.2, bottom - 0.14, z - 0.02, x + r + 0.2, bottom, z + 0.21, stone)
-  f.box(x - 0.1, head + 0.03, z + 0.08, x + 0.1, head + 0.31, z + 0.215, wood)
+  f.box(x - r - 0.2, bottom - 0.14, -0.02, x + r + 0.2, bottom, 0.21, stone)
+  if (keystone) f.box(x - 0.1, head + 0.03, 0.08, x + 0.1, head + 0.31, 0.215, wood)
 }
 
 function tower(f, x, z, tip) {
@@ -93,6 +99,71 @@ function rail(f, l, r, count) {
     for (const [a, b] of [[x, end], [end, x]])
       f.face([[a, 13.1, 0.11], [a, 13.21, 0.11], [b, 13.86, 0.11], [b, 13.75, 0.11]], edge)
   }
+}
+
+// The dark cornice and the line of brackets climb both gables, unlike the
+// level eaves below the cross rails. Follow the two measured roof pitches.
+function gable(f, left, peak, right, z, count) {
+  for (const [a, b] of [[left, peak], [peak, right]]) {
+    const [x, y] = a, [r, h] = b
+    const courses = [
+      [-0.67, -0.55, z + 0.32, edge],
+      [-0.55, -0.39, z + 0.39, wood],
+      [-0.39, 0, z + 0.1, stone],
+      [0, 0.12, z + 0.25, wood],
+    ]
+    rakeBands(f, a, b, courses, { back: z - 0.02 })
+    let back = z
+    for (const [low, , front] of courses) {
+      if (front > back) f.face([[x, y + low, back], [r, h + low, back], [r, h + low, front], [x, y + low, front]], edge)
+      back = front
+    }
+    bars(f, { x: x + 0.28, span: r - x - 0.56, count, first: 0.5 }, (_, u) => {
+      const top = y + (h - y) * (u - x) / (r - x) - 0.62
+      return [[0.078, top - 0.51, top, z - 0.01, z + 0.24, wood]]
+    })
+  }
+  const [x, y] = peak
+  f.box(x - 0.44, y - 0.12, z - 0.37, x + 0.44, y + 0.81, z + 0.14, wood)
+}
+
+// Northern Boulevard: a round light in the spandrel of the paired heads,
+// set well behind the projecting outer hood. Heights relative to grade.
+function hallWindow(f) {
+  const x = 7.98, spring = 9.54
+  for (const [a, b] of [[[5.5, 12.9], [x, 14.23]], [[x, 14.23], [10.5, 12.9]]])
+    rakeBands(f, a, b, [[-0.18, 0, 0.37, wood]], { back: 0.2 })
+  sheet(f, x - 1.56, 6.94, x + 1.56, spring, 0.22, edge)
+  archHead(f, { x, spring, radius: 1.56, rise: 2.06, segments: 16 }, ({ fan, band }) => {
+    fan(0.22, edge)
+    band(0, 0.22, 0, 0.47, edge)
+    band(0, 0.47, 0.17, 0.47, wood)
+    band(0.17, 0.47, 0.24, 0.57, edge)
+    band(0.24, 0.57, 0.38, 0.57, stone)
+    band(0.38, 0.57, 0.38, 0.2, wood)
+  })
+  f.box(x - 0.18, 11.67, 0.28, x + 0.18, 12.22, 0.62, wood)
+  for (const side of [-1, 1]) {
+    const jamb = x + side * 1.44, stop = x + side * 1.76
+    f.box(jamb - 0.15, 6.94, 0.21, jamb + 0.15, spring, 0.44, wood)
+    f.box(stop - 0.18, spring - 0.24, 0.2, stop + 0.18, spring, 0.55, wood)
+    const center = x + side * 0.62
+    dividedLight(f, center - 0.52, 6.94, center + 0.52, spring, 0.25, pane, {
+      trim: edge, edges: false, bars: [{ columns: 2, z: 0.27, half: 0.02 }, { rows: 3, z: 0.29, half: 0.033 }],
+    })
+    archHead(f, { x: center, spring, radius: 0.52, rise: 0.76, segments: 8 }, ({ fan, band }) => {
+      fan(0.25, pane, 9.375)
+      band(0, 0.25, 0, 0.37, edge)
+      band(0, 0.37, 0.1, 0.37, wood)
+    })
+  }
+  f.box(x - 0.1, 6.94, 0.22, x + 0.1, spring, 0.37, wood)
+  roundel(f, { x, y: 10.85, segments: 12 }, ({ disc, band }) => {
+    disc(0.31, 0.25, pane, 9.375)
+    band(0.31, 0.25, 0.31, 0.37, edge)
+    band(0.31, 0.37, 0.42, 0.37, wood)
+  })
+  f.box(x - 1.72, 6.8, 0.2, x + 1.72, 6.94, 0.46, stone)
 }
 
 function arcade(f, x, r, z) {
@@ -164,7 +235,7 @@ export function draw(batch, spec) {
   }
   for (const x of [2.18, 13.89]) {
     light(f, x, 1.74, 4.43, 0.78)
-    light(f, x, 6.66, 11.09, 0.8)
+    light(f, x, 6.66, 11.09, 0.8, true)
     f.box(x - 1.23, 11.65, 0, x + 1.23, 11.8, 0.13, stone)
   }
   for (const d of [2.48, 6.77, 11.32, 15.39, 20.16, 24.32]) {
@@ -172,17 +243,18 @@ export function draw(batch, spec) {
     light(side, -d, 6.64, 11.08, 0.8)
   }
   for (const [l, r] of [[-26.9, -18.14], [-8.2, 0]]) eaves(side, l, r, 13.05)
-  side.box(-18.14, 15.1, -0.2, -8.2, 15.94, 0.025, brick)
-  eaves(side, -18.14, -8.2, 15.95)
+  gable(side, [-18.14, 15.12], [-13.13, 17.35], [-8.2, 15.12], 0, 12)
   for (const [l, r] of [[0, 4.03], [11.92, w]]) eaves(f, l, r, 13.06)
   rail(f, 0.36, 3.69, 4)
   rail(f, 12.26, w - 0.36, 4)
   rail(side, -26.54, -18.5, 9)
   rail(side, -7.84, -0.36, 9)
-  box(4.03, 5.6, -0.02, 11.92, 16.6, 0.2, brick)
-  light(f, 7.98, 6.94, 12.02, 1.45, 0.2)
-  eaves(f, 4.03, 11.92, 16.68)
-  box(4.02, 13.97, 0.2, 11.92, 14.13, 0.37, wood)
+  // Return the shallow projecting brick face to the slopes of the main roof.
+  const left = [4.03, 15.07], peak = [8.28, 17.32], right = [11.92, 15.35]
+  box(4.03, 5.6, -0.02, 11.92, 15.07, 0.2, brick)
+  face([[...left, 0.2], [11.92, 15.07, 0.2], [...right, 0.2], [...peak, 0.2]], brick)
+  gable(f, left, peak, right, 0.2, 9)
+  hallWindow(f)
   for (const [x, z, tip] of [[0, 0, 17.68], [4.03, 0.27, 19.06], [11.92, 0.27, 19.06], [w, 0, 17.68], [0, -8.2, 18.85], [0, -18.14, 18.85], [0, -26.9, 17.68]]) tower(f, x, z, tip)
   for (let i = 0; i < 20; i++) {
     const p = (j, r, z) => [-13.22 + r * Math.cos(j * Math.PI / 10), 13.55 + r * Math.sin(j * Math.PI / 10), z]

@@ -18,6 +18,11 @@ for (let i = 0; i < position.length; i += 3) {
 
 const probe = meshProbe(points, index, detail)
 const front = (x, y, z = 3) => probe([x, y, z], [0, 0, -1])
+function project(x, y, d) {
+  const [a, b, h, t, focal, u, v] = spec.fit.camera
+  const w = (d - b) * Math.cos(t) - (x - a) * Math.sin(t)
+  return [u + focal * ((x - a) * Math.cos(t) + (d - b) * Math.sin(t)) / w, v - focal * (y - h) / w]
+}
 const top = (x, d) => probe([x, 54, -d], [0, -1, 0])
 const near = (a, b) => assert.ok(Math.abs(a - b) < 0.002, `${a} vs ${b}`)
 
@@ -36,11 +41,6 @@ test('Aquatic Center: roof follows all 25 laser sections with two separately sup
 })
 
 test('Aquatic Center: project measured edges, mast peaks and curtain wall break into west photograph', () => {
-  const [a, b, h, t, focal, u, v] = spec.fit.camera
-  const project = (x, y, d) => {
-    const w = (d - b) * Math.cos(t) - (x - a) * Math.sin(t)
-    return [u + focal * ((x - a) * Math.cos(t) + (d - b) * Math.sin(t)) / w, v - focal * (y - h) / w]
-  }
   for (const [x, d, s, q] of [[-104, 4, 111, 231], [-42.63, 14.5, 297, 76], [-42.63, 33, 360, 94], [42.8, 3.15, 797, 117]]) {
     const [i, j] = project(x, top(x, d).y, d)
     assert.ok(Math.hypot(i - s, j - q) < 10, `${i},${j}`)
@@ -59,4 +59,36 @@ test('Aquatic Center: project measured edges, mast peaks and curtain wall break 
   }
   near(front(-41.25, 8).kind, 9.375)
   near(front(38.1, 12.88).kind, 9.375)
+})
+
+test('Aquatic Center: gallery uprights follow the visible spacing across the plan bend', () => {
+  // The roof-based pinhole fit displaces the gallery. Compare the intervals
+  // within the visible run, not absolute x against the full building view.
+  const observed = [391, 402, 413, 423, 434, 444, 455, 466, 477, 489, 501,
+    513, 526, 539, 552, 566, 580, 594, 609, 624, 639, 655]
+  const projected = observed.map((_, i) => {
+    const bay = i - 4
+    const x = bay < 0 ? bay * 34.15 / 21 : bay * 30.2 / 18
+    const z = bay < 0 ? -bay * 9.54 / 21 : 0
+    const post = front(x, 2, 12)
+    near(post.z, z + 0.12)
+    near(front(x + 0.75, 2, 12).kind, 9.375)
+    return project(post.x, post.y, -post.z)[0]
+  })
+  const scale = (observed.at(-1) - observed[0]) / (projected.at(-1) - projected[0])
+  for (const [i, u] of projected.entries()) {
+    const aligned = observed[0] + scale * (u - projected[0])
+    assert.ok(Math.abs(observed[i] - aligned) < 3, `gallery post ${i}: ${aligned}`)
+  }
+})
+
+test('Aquatic Center: transom, soffit and pale deck edge stand out from the lower glass', () => {
+  near(front(6, 3.23).z, 0.05)
+  near(front(6, 3.5).kind, 9.375)
+  near(probe([6, 3.8, 0.25], [0, 1, 0]).y, 4.22)
+  near(front(6, 4.38).z, 0.37)
+  for (const y of [6.68, 7.64, 8.6, 9.56]) {
+    near(front(6, y).z, -5.09)
+    near(front(6, y + 0.4).kind, 9.375)
+  }
 })

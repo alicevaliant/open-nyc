@@ -54,6 +54,26 @@ test('diamond bay projects past the shuttered sash and the glazed porch', () => 
   close(front(6.192, 2.117).d, -0.229)
 })
 
+test('the gable has one uninterrupted light with a high rail and a thinner lower bar', () => {
+  for (const y of [5.74, 6.02, 6.55]) {
+    assert.ok(front(2.678, y).kind > 9.125)
+  }
+  close(front(2.678, 6.32).d, -0.161)
+  close(front(2.678, 5.97).d, -0.107)
+})
+
+test('two shutters fold around each bay corner, leaving the middle diamonds inset', () => {
+  for (const [side, corner, inner] of [[1.7, 1.9, 2.08], [3.26, 3.1, 2.88]]) {
+    const fold = front(corner, 3.19)
+    assert.ok(fold.d < -0.98)
+    assert.ok(front(side, 3.19).d > fold.d + 0.1)
+    assert.ok(front(side, 3.19).d < -0.82)
+    assert.ok(front(inner, 3.19).d < -0.94)
+  }
+  assert.ok(front(2.48, 3.19).kind > 9.125)
+  close(front(2.48, 3.19).d, -0.856)
+})
+
 test('platform, stone treads and lamps leave the pedestrian strip clear', () => {
   close(top(6.178, -0.681).y, 1.437)
   for (let i = 0; i < 7; i++) close(top(6.178, -1.22 - i * 0.283).y, 1.437 * (7 - i) / 8)

@@ -101,9 +101,9 @@
         960,
         640
       ],
-      "observed": "A round arch rises above the central doors and between two pairs of tall columns. Red panels alternate with pale stone on the upper storeys. A ribbed green roof with rounded shoulders and a flat vent rises above the parapet. Low brick wings flank the central block."
+      "observed": "A round arch rises above the central doors and between two pairs of tall columns. Two broad uprights and finer bars divide the fanlight. The columns widen at the capitals and have stacked bases. Below it, two sloping mouldings rise toward a central block. Three small lights sit over the paired dark door leaves, with narrow dark openings flanking the door surround. Red panels alternate with pale stone on the upper storeys. A ribbed green roof with rounded shoulders and a flat vent rises above the parapet. Low brick wings flank the central block."
     }
   ],
-  "fit": "Court Square front; axis at u=476 in the 960 px image and 29.76 m on the northwest edge. Cornice y=169 and approximate base y=480 give 14.3 px/m; portal springs near 360, crown near 318. Column axes 384,423,531,570. USGS returns over 4.67 m ground: wings 5.1–5.4 m, main roof 21.65 m, rear block 25.77 m, drum 26.9 m near depth 5 m rising to 29.8 at 8 m and crest 32 m at 10 m. Roof profile simplified to ten curved sections.",
-  "caveats": "Trees hide outer bays and parts of the low wings. Outer rhythm inferred. Stair and column depths estimated; fountain, flags and fine relief omitted. Rear roofs generalized and hidden elevations plain."
+  "fit": "Court Square front; axis at u=476 in the 960 px image and 29.76 m on the northwest edge. Cornice y=169 and approximate base y=480 give 14.3 px/m; portal springs near 360, crown near 318. Column axes 384,423,531,570. Fanlight uprights near x=459 and 494; sloping hood at y=362–376. Door glazing spans about x=463–490, with three lights across y=392 and two at y=407. USGS returns over 4.67 m ground: wings 5.1–5.4 m, main roof 21.65 m, rear block 25.77 m, drum 26.9 m near depth 5 m rising to 29.8 at 8 m and crest 32 m at 10 m. Roof profile simplified to ten curved sections.",
+  "caveats": "Trees hide outer bays and parts of the low wings. Outer rhythm inferred. The fountain obscures the door bottoms. Door and sidelight glazing, column profiles and trim projections are inferred. Stair and column depths estimated; fountain, flags and fine relief omitted. Rear roofs generalized and hidden elevations plain."
 }
