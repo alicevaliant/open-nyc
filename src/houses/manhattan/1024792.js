@@ -1,5 +1,5 @@
 import earcut from 'earcut'
-import { rowFrame } from '../../row-frame.js'
+import { brickFace, rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
 
 const brick = 0xa77f65, light = 0xbf987b, sill = 0x836352, shade = 0x70564d
@@ -44,20 +44,30 @@ function opening(f, x, l, r, y, h, low, high) {
 }
 
 function header({ face }, l, r, h) {
-  function point(i, dy) {
+  function point(i, dy, z = 0.036) {
     const t = i / 16
-    return [l + (r - l) * t, h + (r - l) * 0.67 * t * (1 - t) + dy, 0.036]
+    return [l + (r - l) * t, h + (r - l) * 0.67 * t * (1 - t) + dy, z]
   }
-  for (let i = 0; i < 16; i++) {
-    face([point(i, 0), point(i + 1, 0), point(i + 1, 0.14), point(i, 0.14)], i % 2 ? light : 0xb28b70)
-    face([point(i, 0.17), point(i + 1, 0.17), point(i + 1, 0.22), point(i, 0.22)], sill)
+  // Turn the two raised bands back into the masonry along both curves and at the feet.
+  for (const [lo, hi] of [[0, 0.14], [0.17, 0.22]]) {
+    for (let i = 0; i < 16; i++) {
+      const j = i + 1, color = lo ? sill : i % 2 ? light : 0xb28b70
+      face([point(i, lo), point(j, lo), point(j, hi), point(i, hi)], color)
+      face([point(i, lo, 0), point(j, lo, 0), point(j, lo), point(i, lo)], shade)
+      face([point(i, hi), point(j, hi), point(j, hi, 0), point(i, hi, 0)], color)
+    }
+    for (const i of [0, 16]) face([point(i, lo), point(i, hi), point(i, hi, 0), point(i, lo, 0)], sill)
   }
 }
 
 function eaves(f, l, r, y) {
   const { box, face } = f
   box(l, y - 0.16, -0.14, r, y + 0.18, 0.19, sill)
-  face([[l, y - 0.11, 0.18], [r, y - 0.11, 0.18], [r, y + 0.24, 0.72], [l, y + 0.24, 0.72]], copper)
+  face([[l, y - 0.11, 0.19], [r, y - 0.11, 0.19], [r, y + 0.24, 0.72], [l, y + 0.24, 0.72]], copper)
+  panel(f, l, y + 0.18, r, y + 0.24, 0.19, copper)
+  // Close the exposed ends of each sloping eave at the step in the roof.
+  for (const x of [l, r])
+    face([[x, y - 0.11, 0.19], [x, y + 0.24, 0.72], [x, y + 0.24, 0.19]], copper, 0, 0.82)
   for (let a = l + 0.07; a < r - 0.07; a += 0.26)
     face([[a, y - 0.12, 0.19], [a + 0.042, y - 0.12, 0.19], [a + 0.042, y + 0.23, 0.73], [a, y + 0.23, 0.73]], iron)
   box(l, y + 0.24, -0.18, r, y + 0.43, 0.76, copper)
@@ -84,8 +94,11 @@ function street(f, openings) {
     }
     eaves(f, l, r, h)
   }
+  // The lower row reads 2–1–2–1–2; no head pattern is recorded for the higher trio.
+  const west = openings[0][2]
   for (const [l, r] of [[1.96, 4.23], [6.26, 8.38], [10.44, 12.8]]) header(f, l, r, 17.52)
-  panel(f, 0, 3.28, tangent, 15.6, 0, brick)
+  for (const x of [west[2], west[5]]) header(f, x - 0.58, x + 0.58, 17.52)
+  panel(f, 0, 3.28, tangent, 15.6, 0, brick, brickFace)
   for (const [y, h, z, color] of [[14.12, 14.24, 0.31, light], [14.24, 14.38, 0.12, sill],
     [15.44, 15.61, 0.2, shade], [15.61, 15.69, 0.25, light], [15.69, 15.76, 0.13, sill]])
     box(0, y, -0.08, tangent, h, z, color)
@@ -98,7 +111,7 @@ function street(f, openings) {
       const x = l + 0.69 + j * 0.667
       for (let k = 0; k < 11; k++) {
         const y = 5.82 + k * 0.72
-        face([[x - 0.307, y, 0.016], [x, y - 0.33, 0.016], [x + 0.307, y, 0.016], [x, y + 0.33, 0.016]], 0x9e775f)
+        face([[x - 0.307, y, 0.016], [x, y - 0.33, 0.016], [x + 0.307, y, 0.016], [x, y + 0.33, 0.016]], 0x9e775f, brickFace)
       }
     }
   }
@@ -128,9 +141,34 @@ function arc(i, z = 0) {
   return [tangent + (radius + z) * Math.sin(a), radius - (radius + z) * Math.cos(a)]
 }
 
+// Independent projecting boxes leave open wedges between adjacent chords.
+// Share radial joints, including the exposed underside and both end returns.
+function cornerBands(f, edges) {
+  const bands = [[14.14, 14.28, 0.18, light], [15.55, 15.76, 0.13, sill],
+    [15.76, 15.84, 0.19, light], [16.84, 16.95, 0.09, sill], [18.17, 18.27, 0.12, light],
+    [20.46, 20.62, 0.11, sill], [21.23, 21.36, 0.08, light], [22, 22.15, 0.12, sill]]
+  for (const [i, [y, h, z, color]] of bands.entries()) {
+    const below = bands[i - 1], capped = bands[i + 1]?.[0] !== h
+    const joints = edges.map(t => {
+      const [x, d] = arc(t, z), [a, b] = arc(t)
+      // Where courses touch only the projecting lip has an exposed underside.
+      const [u, v] = below?.[1] === y ? arc(t, below[2]) : [a, b]
+      return [[a, y, -b], [x, y, -d], [x, h, -d], [a, h, -b], [u, y, -v]]
+    })
+    for (let j = 1; j < joints.length; j++) {
+      const a = joints[j - 1], b = joints[j]
+      f.face([a[4], b[4], b[1], a[1]], color, 0, 0.52)
+      f.face([a[1], b[1], b[2], a[2]], color)
+      if (capped) f.face([a[2], b[2], b[3], a[3]], color, 0, 0.83)
+    }
+    for (const end of [joints[0], joints.at(-1)]) f.face(end.slice(0, 4), color, 0, 0.83)
+  }
+}
+
 function corner(f) {
   const edges = [0, 1.28, 2.72, 3.28, 4.72, 5.28, 6.72, 8]
   const path = edges.map(i => arc(i))
+  cornerBands(f, edges)
   volume(f, [...path, [23.2, 6.4], [tangent, 6.4]], -0.51, 22.15, sill, 7)
   // Alternate full chords for piers and for windows, centred on the three visible axes.
   for (let i = 1; i < edges.length; i++) {
@@ -163,10 +201,6 @@ function corner(f) {
       }
       section.face([[0, 3.31, 0], [0, 3.31, -0.34], [w, 3.31, -0.34], [w, 3.31, 0]], sill)
     }
-    for (const [h, dy, p, color] of [[14.14, 0.14, 0.18, light], [15.55, 0.21, 0.13, sill],
-      [15.76, 0.08, 0.19, light], [16.84, 0.11, 0.09, sill], [18.17, 0.1, 0.12, light],
-      [20.46, 0.16, 0.11, sill], [21.23, 0.13, 0.08, light], [22, 0.15, 0.12, sill]])
-      section.box(0, h, -0.08, w, h + dy, p, color)
     section.box(0, 22.15, -0.2, 0.047, 23.2, -0.15, iron)
     section.box(0, 23.15, -0.2, w, 23.2, -0.15, iron)
   }
@@ -176,7 +210,7 @@ function corner(f) {
   }
 }
 
-function marquee(f) {
+function doors(f) {
   const { box } = f
   panel(f, 0, -0.51, tangent, 3.28, 0, sill)
   for (const l of [4.08, 8.5, 12.92]) {
@@ -188,6 +222,9 @@ function marquee(f) {
       box(a, 0.94, 0.1, a + 0.86, 1.02, 0.16, brass)
     }
   }
+}
+
+function marquee({ box }) {
   box(4.01, 3.47, -0.14, 22.96, 4.41, 4.61, iron)
   box(19.62, 3.47, -3.28, 23, 4.41, -0.14, iron)
   box(4.03, 4.32, 4.54, 23, 4.96, 4.66, 0x4b4740)
@@ -196,10 +233,10 @@ function marquee(f) {
   box(22.89, 3.42, -2.9, 23.06, 3.57, 4.68, brass)
   box(22.92, 4.31, -2.9, 23.04, 5.02, 4.58, 0x4b4740)
   for (let z = -2.77; z < 4.6; z += 0.48)
-    box(23.02, 3.45, z, 23.1, 3.55, z + 0.1, 0xffdfaa, 9.25)
+    box(23.02, 3.45, z, 23.1, 3.55, z + 0.1, 0xffdfaa, 9)
   for (let x = 4.19; x < 22.95; x += 0.48) {
-    box(x, 3.45, 4.69, x + 0.097, 3.55, 4.75, 0xffdfaa, 9.25)
-    for (const z of [1.03, 2.62, 4.02]) box(x, 3.41, z, x + 0.13, 3.48, z + 0.13, 0xffe3a8, 9.25)
+    box(x, 3.45, 4.69, x + 0.097, 3.55, 4.75, 0xffdfaa, 9)
+    for (const z of [1.03, 2.62, 4.02]) box(x, 3.41, z, x + 0.13, 3.48, z + 0.13, 0xffe3a8, 9)
   }
 }
 
@@ -208,5 +245,6 @@ export function draw(batch, { ring: [a, b], fit }) {
   mass(f)
   street(f, fit.openings)
   corner(f)
-  marquee(f)
+  doors(f)
+  batch.overhang(() => marquee(f))
 }

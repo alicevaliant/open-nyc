@@ -46,3 +46,38 @@ test('219 West 49th Street: upper steps, low centre, diagonal rise and corner', 
   assert.ok(curve.z < -1 && curve.z > -1.2)
   near(front(12, 4.05, 7).z, 4.61)
 })
+
+test('219 West 49th Street: five raised segmental heads and two closed eaves', () => {
+  // A ray up through the relief must meet the arch itself, not the eaves above it.
+  for (const [x, y] of [[3.095, 17.9], [5.16, 17.714], [7.32, 17.875], [9.45, 17.714], [11.62, 17.915]]) {
+    near(probe([x, 17.45, 0.017], [0, 1, 0]).y, y)
+    near(front(x, y + 0.05).z, 0.036)
+    near(front(x, y + 0.155).z, 0)
+  }
+  near(probe([14, 18.96, 0.25], [-1, 0, 0]).x, 13.55)
+  near(probe([13, 20.8, 0.25], [1, 0, 0]).x, 13.55)
+  near(probe([21, 20.8, 0.25], [-1, 0, 0]).x, 19.6)
+})
+
+test('219 West 49th Street: the projecting courses bridge every joint in the rounded end', () => {
+  for (const joint of [1.28, 2.72, 3.28, 4.72, 5.28, 6.72]) {
+    const angle = joint * Math.PI / 16, x = Math.sin(angle), z = Math.cos(angle)
+    for (const [y, radius] of [[14.2, 3.78], [15.65, 3.73], [15.8, 3.79], [16.91, 3.69],
+      [18.21, 3.72], [20.5, 3.71], [21.3, 3.68], [22.09, 3.72]]) {
+      const hit = probe([19.6 + 6 * x, y, -3.6 + 6 * z], [-x, 0, -z])
+      near(Math.hypot(hit.x - 19.6, hit.z + 3.6), radius)
+    }
+  }
+})
+
+test('219 West 49th Street: lamps on the edge, return and soffit, not on the doors or masonry', () => {
+  assert.equal(front(4.23, 3.5, 6).kind, 9)
+  assert.equal(probe([23.6, 3.5, -2.72], [-1, 0, 0]).kind, 9)
+  for (const z of [1.1, 2.68, 4.08]) {
+    const light = probe([10.03, 1.6, z], [0, 1, 0])
+    near(light.y, 3.41)
+    assert.equal(light.kind, 9)
+  }
+  assert.equal(front(4.37, 1.8).kind, 9.25)
+  for (const y of [5.42, 5.82]) assert.equal(front(1.04, y).kind, 0.125)
+})

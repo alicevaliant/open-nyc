@@ -67,6 +67,46 @@ test('The first open rail oval has a clear centre and the left arch returns to t
   near(crown.distance, 1.02)
 })
 
+test('Both bronze banks are cut into the stone and bounded by jambs, not painted onto a solid base', () => {
+  for (const [l, r] of [[2.06, 5.07], [5.98, 10.67]]) {
+    near(hit(l - 0.045, 1.62).d, 0)
+    near(hit(l + 0.16, 0.34).d, 0.196)
+    near(hit(l + 0.16, 1.97).d, 0.17)
+    near(hit(l + 0.16, 1.03).d, 0.106)
+    near(hit(r - 0.15, 2.35).d, 0.19)
+    for (const [x, sign] of [[l, -1], [r, 1]]) {
+      const jamb = depthHit(points, index, detail, [x - sign * 0.1, 1.47, 0.08], [sign, 0, 0])
+      near(jamb.distance, 0.1)
+    }
+  }
+})
+
+test('Lights follow the two canopy edges and turn under the soffit, clear of the streetlamp', () => {
+  for (const y of [3.36, 4.75]) {
+    const edge = hit(1.14, y)
+    assert.equal(edge.kind, 9)
+    near(edge.d, -2.375)
+    assert.equal(hit(1.21, y).kind, 0)
+    const side = depthHit(points, index, detail, [0, y, -0.1], [1, 0, 0])
+    near(side.distance, 1.055)
+    assert.equal(side.kind, 9)
+  }
+  for (const d of [-0.32, -1.94]) {
+    const under = depthHit(points, index, detail, [1.28, 1.65, d], [0, 1, 0])
+    near(under.y, 3.043)
+    assert.equal(under.kind, 9)
+  }
+  near(hit(1.28, 4.09).d, -2.28)
+  assert.equal(top(2.69, -2.4), undefined)
+})
+
+test('Both crowns have an underside behind the leading edge of the arch', () => {
+  for (const [x, d] of [[2.4, -1.84], [0.09, -0.89]]) {
+    const crown = depthHit(points, index, detail, [x, 8.7, d], [0, 1, 0])
+    near(crown.y, 9.633)
+  }
+})
+
 test('The sloping hall roof runs into the taller street-right enclosure', () => {
   near(top(16, 15.307), 15.794)
   near(top(16, 9.82), 15.099, 0.01)

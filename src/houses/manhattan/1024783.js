@@ -26,7 +26,7 @@ function trellis(f, x) {
 function arch(f, l, r) {
   const p = i => [l + (r - l) * i / 20, 9.67 - 0.916 * (i / 10 - 1) ** 2]
   for (let i = 0; i < 20; i++) {
-    strap(f, ...p(i), ...p(i + 1), 1.91, 0.074, trim)
+    traceryBar(f, p(i), p(i + 1), 0.074, 1.91, trim, { back: 1.78, shade: shadow })
     if (i < 5 || i >= 15) strap(f, ...p(i < 5 ? i + 1 : i), i < 5 ? l : r, 9.76, 1.884, 0.026, metal)
   }
   for (let i = 0; i < 8; i++) {
@@ -91,38 +91,51 @@ function arcade(f) {
 }
 
 function entrance(f, l, r, count) {
-  f.box(l - 0.12, 0, 0, r + 0.12, 2.63, 0.122, shadow)
-  panel(f, l, 0, r, 2.54, 0.13, bronze)
+  // The dark door banks sit back between the piers. Keep each transom over its leaf.
+  rectReveal(f, l, 0.015, r, 2.54, { to: -0.23, color: shadow, light: [1, 0.86, 0.57, 0.72] })
+  panel(f, l, 0.015, r, 2.54, -0.23, bronze)
   for (let j = 0; j < count; j++) {
     const a = l + j * (r - l) / count, b = a + (r - l) / count, x = (a + b) / 2
-    panel(f, a + 0.048, 0.073, b - 0.048, 2.21, 0.149, 0x89552f)
-    panel(f, a + 0.1, 1.18, b - 0.1, 2.11, 0.17, glass, 9.375)
-    panel(f, a + 0.025, 2.276, b - 0.025, 2.482, 0.169, 0xdea45e, 9.25)
-    for (let n = 0; n < 6; n++) panel(f, a + 0.09, 0.21 + n * 0.137, b - 0.09, 0.28 + n * 0.137, 0.175, bronze)
-    f.box(a + 0.06, 1.01, 0.15, b - 0.06, 1.06, 0.22, brass)
-    f.face([[x, 1.29, 0.19], [x + 0.142, 1.65, 0.19], [x, 2.03, 0.19], [x - 0.142, 1.65, 0.19]], brass)
+    panel(f, a + 0.048, 0.073, b - 0.048, 2.21, -0.196, 0x89552f)
+    panel(f, a + 0.1, 1.18, b - 0.1, 2.11, -0.17, glass, 9.375)
+    panel(f, a + 0.025, 2.276, b - 0.025, 2.482, -0.19, 0xdea45e, 9.25)
+    sashFrame(f, a + 0.01, 0.015, b - 0.01, 2.54, {
+      stiles: [0.043, -0.23, -0.124, bronze], rails: [0.058, -0.23, -0.13, bronze],
+      inset: 0.043, at: [0.015, 1.122, 2.11, 2.482],
+    })
+    for (let n = 0; n < 6; n++) panel(f, a + 0.09, 0.21 + n * 0.137, b - 0.09, 0.28 + n * 0.137, -0.17, bronze)
+    f.box(a + 0.06, 1.01, -0.196, b - 0.06, 1.06, -0.106, brass)
+    f.face([[x, 1.29, -0.15], [x + 0.142, 1.65, -0.15], [x, 2.03, -0.15], [x - 0.142, 1.65, -0.15]], brass)
   }
 }
 
 function canopy(f) {
   // Limit projection to 2.38 m to clear the generated lamp pole at x 2.69, z 2.59.
-  // Retain the bronze framing and perimeter lamps, not the advertising faces or projecting blade.
-  f.box(1.12, 3.22, 0, 17.58, 4.42, 2.264, bronze)
-  for (const y of [3.08, 3.29, 4.68]) {
+  // One continuous fascia: the light rows turn the corner on the near end.
+  f.box(1.12, 3.08, 0, 17.58, 4.74, 2.26, bronze)
+  panel(f, 1.19, 3.51, 17.51, 4.62, 2.28, 0xd8c9ae)
+  for (const y of [3.29, 4.68]) {
     f.box(1.07, y, 0, 17.63, y + 0.15, 2.36, brass)
     for (let i = 0; i < 115; i++) {
       const x = 1.1 + i * 0.144
-      panel(f, x, y + 0.023, x + 0.08, y + 0.112, 2.375, lamp, 9.25)
+      panel(f, x, y + 0.023, x + 0.08, y + 0.112, 2.375, lamp, 9)
+    }
+    for (const x of [1.055, 17.645]) {
+      for (let j = 0; j < 16; j++) {
+        const z = 0.06 + j * 0.144
+        f.face([[x, y + 0.023, z], [x, y + 0.023, z + 0.08],
+          [x, y + 0.112, z + 0.08], [x, y + 0.112, z]], lamp, 9)
+      }
     }
   }
-  for (let j = 0; j < 8; j++) {
-    const x = 1.12 + j * 2.0575
-    f.box(x, 3.44, 2.17, x + 2.0575, 4.68, 2.31, 0x96784d)
-    panel(f, x + 0.044, 3.51, x + 2.01, 4.62, 2.33, 0xcab58d)
-  }
-  for (let j = 0; j < 4; j++) {
-    const z = 0.28 + j * 0.54
-    f.box(1.17, 3.043, z, 17.53, 3.09, z + 0.08, lamp, 9.25)
+  // The lower lights run under the canopy, not across the bronze face.
+  for (const z of [0.28, 1.9]) {
+    f.box(1.17, 3.055, z - 0.03, 17.53, 3.09, z + 0.11, brass)
+    for (let i = 0; i < 113; i++) {
+      const x = 1.24 + i * 0.144
+      f.face([[x, 3.043, z], [x + 0.08, 3.043, z],
+        [x + 0.08, 3.043, z + 0.08], [x, 3.043, z + 0.08]], lamp, 9)
+    }
   }
 }
 
@@ -163,7 +176,17 @@ function wall(f) {
     }
     stonework(l, y, r, h, color)
   }
-  stonework(0, -0.72, w, 4.08)
+  stonework(0, -0.72, w, 0.015)
+  let left = 0
+  for (const [l, r, count] of [[2.06, 5.07, 4], [5.98, 10.67, 6]]) {
+    stonework(left, 0.015, l, 2.54)
+    panel(f, left, 0, l, 0.514, 0.026, shadow)
+    entrance(f, l, r, count)
+    left = r
+  }
+  stonework(left, 0.015, w, 2.54)
+  panel(f, left, 0, w, 0.514, 0.026, shadow)
+  stonework(0, 2.54, w, 4.08)
   stonework(0, 4.08, end, 4.64)
   stonework(0, 4.64, end, 5.54, sheltered)
   row(0, 5.54, end, 7.44, [[2.5, 0.87], [4.2, 0.87], [7.62, 3.16],
@@ -185,11 +208,8 @@ function wall(f) {
 function street(f) {
   const w = f.length
   wall(f)
-  panel(f, 0, 0, w, 0.514, 0.026, shadow)
-  for (const [y, h, z, color] of [[13.7, 13.84, 0.16, shadow], [13.84, 14.34, 0.12, stone],
+  for (const [y, h, z, color] of [[13.7, 13.84, 0.16, shadow], [13.84, 14.34, 0.12, 0x837772],
     [14.34, 14.55, 0.36, shadow], [14.55, 14.7, 0.58, trim]]) f.box(0, y, -0.25, w, h, z, color)
-  entrance(f, 2.06, 5.07, 4)
-  entrance(f, 5.98, 10.67, 6)
   for (const x of [1.06, 5.52, 11.25, 13.34, 15.66, 18.51, 25.12]) {
     const w = x === 5.52 || x === 11.25 ? 0.48 : 0.94
     f.box(x - w / 2, 0.68, 0, x + w / 2, 2.36, 0.11, bronze)
@@ -201,8 +221,6 @@ function street(f) {
   }
   panel(f, 18.21, 3.04, w, 3.79, 0.08, shadow)
   f.box(18.21, 3.77, 0, w, 3.91, 0.32, metal)
-  arcade(f)
-  canopy(f)
 }
 
 function roofs(f) {
@@ -251,4 +269,8 @@ export function draw(m, { ring: [a, b] }) {
   const f = rowFrame(m, a, b, -0.68)
   roofs(f)
   street(f)
+  m.overhang(() => {
+    arcade(f)
+    canopy(f)
+  })
 }
