@@ -10,7 +10,7 @@ register(
     `data:text/javascript,${encodeURIComponent(`
   export function load(url, context, next) {
     if (url.endsWith('/src/atlas.css')) return { format: 'module', source: '', shortCircuit: true }
-    if (url.endsWith('/src/worker.js?worker&inline')) {
+    if (url.endsWith('/src/worker.js?worker')) {
       return { format: 'module', source: 'export default class TileWorker {}', shortCircuit: true }
     }
     return next(url, context)

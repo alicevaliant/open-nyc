@@ -39,7 +39,7 @@ let travel = null,
   mode = 'day'
 let requested = false,
   last = 0,
-  failed = false
+  retry = false
 const schedule = frameLoop(canvas, frame, () => view.gl)
 function invalidate() {
   requested = true
@@ -821,19 +821,23 @@ function frame(t) {
   if (dropTarget) tryLanding(status.pending)
   // Missing optional photo textures don't keep scripts from walking the loaded map.
   streetsReady = !status.pending && !status.missing && !status.failed && !status.outside
-  failed = status.failed || status.photos.failed
+  const failed = status.failed || status.photos.failed
+  retry = failed && !status.workerFailed
   message.hidden =
     !walkNotice &&
     !dropTarget &&
     !routeError &&
     !status.outside &&
     !failed &&
+    !status.studiesMissing &&
     (!status.missing || !!travel || moving)
-  message.classList.toggle('warning', !!failed)
+  message.classList.toggle('warning', !!(failed || status.studiesMissing))
   message.textContent =
+    (status.workerFailed && 'Map engine unavailable. Reload to try again.') ||
     walkNotice ||
     (dropTarget && 'Finding a sidewalk…') ||
     routeError ||
+    (status.studiesMissing && !failed && 'Some building studies are unavailable. Reload to try again.') ||
     (status.outside
       ? 'Outside local map coverage'
       : status.photos.failed && !status.failed
@@ -857,7 +861,7 @@ function frame(t) {
   }
 }
 setInterval(() => {
-  if (failed) invalidate()
+  if (retry) invalidate()
 }, 5000)
 function goToStation(to) {
   clearSelection()

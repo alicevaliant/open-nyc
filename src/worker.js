@@ -1,4 +1,4 @@
-import { studiesFor, studyNotes } from './study.js'
+import { prepareStudies, studiesFor, studyNotes } from './study.js'
 import { tileTrees } from './canopy.js'
 import { TILE, ORIGIN } from './geo.js'
 import { parkDetail } from './park-detail.js'
@@ -18,13 +18,19 @@ const parking = inventory('parking'),
 
 self.onmessage = async ({ data: { x, y, key, base, localOnly, studyBin }, ports }) => {
   if (studyBin) {
-    ports[0].postMessage(studyNotes(studyBin))
-    ports[0].close()
+    try {
+      await prepareStudies(studyBin)
+      ports[0].postMessage(studyNotes(studyBin))
+    } catch {
+      ports[0].postMessage(null)
+    } finally {
+      ports[0].close()
+    }
     return
   }
   try {
     const local = bundled(14, x, y)
-    const [data, match, walls, uses, lots, trees, southern, additional, fixtures, cityTrees] =
+    const [data, match, walls, uses, lots, trees, southern, additional, fixtures, cityTrees, complete] =
       await Promise.all([
         loadTile(base, 14, x, y, localOnly),
         loadRecords(base, x, y),
@@ -36,6 +42,7 @@ self.onmessage = async ({ data: { x, y, key, base, localOnly, studyBin }, ports 
         local && x >= 4825 && x <= 4829 && y >= 6152 && y <= 6162 ? districts(base, key) : null,
         amenities(base, key),
         local ? tileTrees(base, key) : null,
+        prepareStudies(key),
       ])
     const layers = decode(data)
     const batches = buildLayers(layers, x, y, match, walls, uses, {
@@ -51,7 +58,7 @@ self.onmessage = async ({ data: { x, y, key, base, localOnly, studyBin }, ports 
     if (key === '4823,6160') batches[0].crowns = outsidePlaza(batches[0].crowns)
     const names = streetNames(layers, x, y)
     for (const batch of batches) partition(batch, (x - ORIGIN[0]) * TILE, (y - ORIGIN[1]) * TILE)
-    self.postMessage({ key, batches, names }, [
+    self.postMessage({ key, batches, names, studiesMissing: !complete }, [
       names.segments.buffer,
       ...batches.flatMap((b) =>
         Object.values(b)

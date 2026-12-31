@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import TileWorker from './worker.js?worker&inline'
+import TileWorker from './worker.js?worker'
 import { applySelection, markBuilding, surveyBatch } from './block.js'
 import { cameraFrustum, districts } from './culling.js'
 import { shell } from './shell.js'
@@ -35,7 +35,6 @@ export function stream(scene, material, onChange, localOnly = false) {
     selection = null,
     entries = null,
     detail = null
-  const worker = new TileWorker()
   const leaf = new THREE.TextureLoader().load('./foliage.png', () => onChange())
   const frustumFor = cameraFrustum(),
     mirrorFor = cameraFrustum()
@@ -47,11 +46,27 @@ export function stream(scene, material, onChange, localOnly = false) {
   // Completed tiles still occupy one of the two request slots. Admit at
   // most one per fenced draw; discard stale results before allocating meshes.
   const ready = new Map()
-  worker.onmessage = ({ data }) => {
-    ready.set(data.key, data)
+  let worker
+  function workerError(error) {
+    // A missing worker script can't reply to either outstanding request.
+    worker?.terminate()
+    worker = null
+    ready.clear()
+    pending.clear()
+    console.warn('Map worker unavailable. Reload to try again.', error)
     onChange()
   }
-  function install({ key, batches, names, error }) {
+  try {
+    worker = new TileWorker()
+    worker.onerror = worker.onmessageerror = workerError
+    worker.onmessage = ({ data }) => {
+      ready.set(data.key, data)
+      onChange()
+    }
+  } catch (error) {
+    workerError(error)
+  }
+  function install({ key, batches, names, error, studiesMissing }) {
     ready.delete(key)
     pending.delete(key)
     if (error) {
@@ -83,6 +98,7 @@ export function stream(scene, material, onChange, localOnly = false) {
       objects[0].userData.roads = batches[0].roads
       bindBays(batches[0].roads, batches[0].bays)
       objects[0].userData.names = names
+      objects[0].userData.studiesMissing = studiesMissing
       tiles.set(key, objects)
       scene.add(...objects.map(display))
     }
@@ -121,7 +137,7 @@ export function stream(scene, material, onChange, localOnly = false) {
         pair[2].visible = t.distance < 3050
         tiles.delete(t.key)
         tiles.set(t.key, pair)
-      } else if (pending.size < 2 && !pending.has(t.key) && !failures.has(t.key)) {
+      } else if (worker && pending.size < 2 && !pending.has(t.key) && !failures.has(t.key)) {
         pending.add(t.key)
         worker.postMessage({ ...t, base, localOnly })
       }
@@ -171,6 +187,7 @@ export function stream(scene, material, onChange, localOnly = false) {
     studyFor(studyBin) {
       // A private reply port keeps a note out of the tile admission queue.
       // An unavailable worker must not block the municipal record.
+      if (!worker) return Promise.resolve(null)
       return new Promise((resolve) => {
         const { port1, port2 } = new MessageChannel()
         const timer = setTimeout(() => finish(null), 2500)
@@ -275,7 +292,9 @@ export function stream(scene, material, onChange, localOnly = false) {
         streetNames: streets.map((t) => t.names),
         outside: localOnly && !wanted.some((t) => t.distance < 1550),
         missing: wanted.filter((t) => t.distance < 3300 && !tiles.has(t.key)).length,
-        failed: wanted.some((t) => failures.has(t.key) && t.distance < 4500),
+        workerFailed: !worker,
+        studiesMissing: illustrated && wanted.some((t) => tiles.get(t.key)?.[0].userData.studiesMissing),
+        failed: !worker || wanted.some((t) => failures.has(t.key) && t.distance < 4500),
       }
     },
   }

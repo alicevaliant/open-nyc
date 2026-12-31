@@ -1,15 +1,8 @@
 import { readFileSync, readdirSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
-import { housePath } from '../src/house-path.js'
+import { early, housePath } from '../src/house-path.js'
 import { unlisted } from '../src/geo.js'
 
-// The earliest individual studies predate the borough directories. Some share a test.
-const early = {
-  1011370: ['abingdon'], 3002219: ['joralemon', 'individual'], 3002222: ['carriage'],
-  5079725: ['woodrow'], 4538072: ['latimer'], 2018218: ['keeper'], 1008785: ['tredwell'],
-  3347228: ['lefferts'], 5087656: ['conference'], 5157462: ['lighthouse'],
-  2066596: ['edenwald', 'branch-libraries'], 4463561: ['lic-library', 'branch-libraries'],
-}
 const root = new URL('../', import.meta.url)
 const read = path => readFileSync(new URL(path, root), 'utf8')
 

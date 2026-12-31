@@ -1,12 +1,11 @@
-import { houseBin } from './house-path.js'
+import pages from 'virtual:house-pages'
 
-// Eager like the other studies: tile assembly and picking are synchronous.
-// Vite resolves these at build time, also in the inline tile worker.
-const models = import.meta.glob('./houses/*/[0-9][0-9][0-9][0-9][0-9][0-9][0-9].js', { eager: true, import: 'draw' })
-const surveys = import.meta.glob(['../surveys/[0-9][0-9][0-9][0-9][0-9][0-9][0-9].json', '!../surveys/1061938.json'], {
-  eager: true,
-  import: 'default',
-})
-
-export const survey = bin => surveys[`../surveys/${bin}.json`]
-export const houses = Object.entries(models).map(([path, draw]) => [houseBin(path), draw])
+// A note lookup by BIN can arrive before that tile, or during its import.
+// Both requests share one module and register it just once.
+export const houses = []
+const loaders = new Map()
+for (const [key, bins, load] of pages) {
+  loaders.set(key, load)
+  for (const bin of bins) loaders.set(bin, load)
+}
+export const pageFor = (key) => loaders.get(key)

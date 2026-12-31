@@ -1,3 +1,11 @@
+// The earliest individual studies predate the borough directories. Some share a test.
+export const early = {
+  1011370: ['abingdon'], 3002219: ['joralemon', 'individual'], 3002222: ['carriage'],
+  5079725: ['woodrow'], 4538072: ['latimer'], 2018218: ['keeper'], 1008785: ['tredwell'],
+  3347228: ['lefferts'], 5087656: ['conference'], 5157462: ['lighthouse'],
+  2066596: ['edenwald', 'branch-libraries'], 4463561: ['lic-library', 'branch-libraries'],
+}
+
 // The first digit of an NYC building identification number is its borough.
 const boroughs = [null, 'Manhattan', 'Bronx', 'Brooklyn', 'Queens', 'Staten Island']
 

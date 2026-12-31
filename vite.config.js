@@ -1,3 +1,4 @@
+import { housePages } from './scripts/house-pages.js'
 import { cityPlugin } from './scripts/city.js'
 import { relay } from './scripts/relay.js'
 
@@ -6,7 +7,29 @@ function subway(server) {
 }
 
 export default {
-  plugins: [cityPlugin(), { name: 'subway', configureServer: subway, configurePreviewServer: subway }],
+  worker: {
+    format: 'es',
+    plugins: () => [housePages()],
+    rollupOptions: {
+      output: {
+        // Pages must not import their worker entry: changing one study would
+        // invalidate every page. Share the drawing primitives as a unit.
+        manualChunks(id) {
+          if (
+            /\/src\/(kit\/|row-frame\.js$|geo\.js$|lettering\.js$|facades\.js$)/.test(id) ||
+            id.includes('/node_modules/earcut/') ||
+            id.endsWith('/surveys/5079725.json')
+          )
+            return 'drawing'
+        },
+      },
+    },
+  },
+  plugins: [
+    cityPlugin(),
+    housePages(),
+    { name: 'subway', configureServer: subway, configurePreviewServer: subway },
+  ],
   base: './',
   server: { host: '127.0.0.1', port: 5180, strictPort: true },
   build: {

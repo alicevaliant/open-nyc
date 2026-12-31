@@ -7,26 +7,14 @@ import { rowHouse } from './row-house.js'
 import terrace from './studies/sylvan-roofs.json' with { type: 'json' }
 import { lettering } from './lettering.js'
 import library from './studies/1061938.json' with { type: 'json' }
-import { houses, survey } from '#houses'
-import { draw as joralemon } from './joralemon.js'
-import { draw as carriage } from './carriage.js'
-import { draw as abingdon } from './abingdon.js'
-import { draw as latimer } from './latimer.js'
-import { draw as edenwald } from './edenwald.js'
-import { draw as lighthouse } from './lighthouse.js'
-import { draw as licLibrary } from './lic-library.js'
-import { draw as conference } from './conference.js'
-import { draw as lefferts } from './lefferts.js'
-import { draw as tredwell } from './tredwell.js'
-import { draw as keeper } from './keeper.js'
-import { draw as woodrow } from './woodrow.js'
+import { houses, pageFor } from '#houses'
+import woodrowSpec from '../surveys/5079725.json' with { type: 'json' }
 
 // An OFM feature may contain many buildings. Never transfer a survey to
 // another part, a buffered copy, or a different revision of the frontage.
 
 // The western tile clips the same church to a triangular sliver. Keep
 // its original indices for Geometry but draw the survey only in 4815.
-const woodrowSpec = survey(5079725)
 const woodrowClip = {
   bin: woodrowSpec.bin,
   feature: woodrowSpec.feature,
@@ -51,34 +39,55 @@ function register(spec) {
 }
 for (const spec of [library, woodrowClip, bronxLibraryClip, ...terrace]) register(spec)
 
-// The earliest models predate the borough directories. Keep their named modules.
-for (const [bin, draw] of [
-  ...houses,
-  [4538072, latimer],
-  [2066596, edenwald],
-  [5157462, lighthouse],
-  [4463561, licLibrary],
-  [5087656, conference],
-  [3347228, lefferts],
-  [1008785, tredwell],
-  [2018218, keeper],
-  [5079725, woodrow],
-  [3002219, joralemon],
-  [3002222, carriage],
-  [1011370, abingdon],
-]) {
-  if (drawing.has(bin)) throw Error(`Duplicate study ${bin}`)
-  const spec = survey(bin)
-  if (spec?.bin !== bin || typeof draw !== 'function') throw Error(`Mismatched study ${bin}`)
-  drawing.set(bin, draw)
-  register(spec)
+function registerHouses(entries) {
+  // Don't admit a partial page if one of its entries is malformed.
+  const bins = new Set()
+  for (const [bin, spec, draw] of entries) {
+    if (drawing.has(bin) || bins.has(bin)) throw Error(`Duplicate study ${bin}`)
+    if (spec?.bin !== bin || !Array.isArray(spec.tile) || typeof draw !== 'function')
+      throw Error(`Mismatched study ${bin}`)
+    bins.add(bin)
+  }
+  for (const [bin, spec, draw] of entries) {
+    drawing.set(bin, { spec, draw })
+    register(spec)
+  }
+}
+registerHouses(houses)
+
+// Only preparation is asynchronous. Once admitted, the matching, fitting and
+// drawing functions below use the very same registry as the offline tools.
+const pages = new Map()
+export function prepareStudies(key) {
+  const load = pageFor(key)
+  if (!load) return true
+  // Cache failures too: retrying a stale module URL won't repair an old build.
+  if (!pages.has(load)) pages.set(load, loadPage(load, key))
+  return pages.get(load)
+}
+
+async function loadPage(load, key) {
+  let timer
+  try {
+    const deadline = new Promise((_, reject) => {
+      timer = setTimeout(() => reject(Error('Study page timed out')), 8000)
+    })
+    const page = await Promise.race([load(), deadline])
+    registerHouses(page.default)
+    return true
+  } catch (error) {
+    console.warn(`Studies unavailable for ${key}. Reload to try again.`, error)
+    return false
+  } finally {
+    clearTimeout(timer)
+  }
 }
 
 // Only the worker needs the full survey archive. Return readings, not
 // control points, mesh recipes or the drawing functions themselves.
 export function studyNotes(bin) {
   if (!drawing.has(bin)) return null
-  const s = survey(bin)
+  const { spec: s } = drawing.get(bin)
   const sources = (s.sources ?? [s.photo]).map((p) => ({
     url: p.url,
     credit: p.credit ?? s.photoCredit,
@@ -220,7 +229,7 @@ function primaryStudiesFor(key) {
 }
 
 export function drawStudy(m, spec) {
-  const draw = drawing.get(spec.bin)
+  const draw = drawing.get(spec.bin)?.draw
   if (draw) return draw(m, spec)
   if (spec.fit?.rearHeight != null) return rowHouse(m, spec)
   // The library photo constrains just the street plane. Carry the laser profile
