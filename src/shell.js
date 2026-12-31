@@ -40,7 +40,7 @@ export function shell(source, surfaceEnd) {
   // walls. Partition moves the ranges but preserves the split in each BIN.
   const { buildings, studies } = g.userData
   const models = (studies ?? [])
-    .map(({ slot, count }) => [buildings[slot + 2] + count, buildings[slot + 3]])
+    .map(({ slot, count }) => [buildings[slot + 2] + count, buildings[slot + 3], slot])
     .filter(([start, end]) => start < end)
     .sort((a, b) => a[0] - b[0])
   let version,
@@ -78,9 +78,11 @@ export function shell(source, surfaceEnd) {
       let next = models[model]?.[0] ?? Infinity
       for (; j < end; j += 3) {
         if (j === next) {
-          const stop = models[model++][1]
-          out.set(idx.subarray(j, stop), cursor)
-          cursor += stop - j
+          const [, stop, slot] = models[model++]
+          if (!g.userData.maskedModels?.has(slot)) {
+            out.set(idx.subarray(j, stop), cursor)
+            cursor += stop - j
+          }
           j = stop - 3
           next = models[model]?.[0] ?? Infinity
           continue

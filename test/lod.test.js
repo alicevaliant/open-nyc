@@ -100,29 +100,29 @@ test('split groups keep distant survey faces in index order and respect live mas
     eye = new Vector3(0, 2, 0)
   g.addGroup(0, 24, 0)
   g.addGroup(36, 24, 0) // Middle study culled.
-  function check(...quads) {
+  function check(count, ...quads) {
     const masked = g.index.array.slice()
     proxy.update(eye)
     assert.deepEqual(g.index.array, masked)
     // Ignore the zeroed triangles, not vertex zero on the surface.
     const visible = [],
       idx = draw.index.array
-    assert.ok(draw.drawRange.count <= idx.length)
+    assert.equal(draw.drawRange.count, count)
     for (let i = 0; i < draw.drawRange.count; i += 3)
       if (idx[i] || idx[i + 1] || idx[i + 2]) visible.push(idx[i], idx[i + 1], idx[i + 2])
     assert.deepEqual(visible, quads.flatMap((q) => [...original.slice(q * 6, q * 6 + 6)]))
   }
   applySelection(g, null, null, true)
-  check(0, 3, 7, 9)
+  check(42, 0, 3, 7, 9)
   applySelection(g, null, null, false)
-  check(0, 1, 2, 6, 9)
+  check(30, 0, 1, 2, 6, 9)
   applySelection(g, { x: 0, z: -500 }, new Map([[1000001, {}]]), true, null)
-  check(0, 3, 9)
+  check(36, 0, 3, 9)
   applySelection(g, null)
-  check(0, 3, 7, 9)
+  check(42, 0, 3, 7, 9)
   g.clearGroups()
   g.addGroup(0, 60, 0)
-  check(0, 3, 5, 7, 9)
+  check(54, 0, 3, 5, 7, 9)
 })
 
 test('distant shells retain front and elevated faces, then recover every face for a close pass', () => {

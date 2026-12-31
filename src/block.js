@@ -142,11 +142,17 @@ export function applySelection(geometry, place, entries, illustrated = true, mar
   const idx = geometry.index.array
   if (data.studies) {
     data.original ??= idx.slice()
+    // The shell can skip whole model spans instead of uploading degenerate
+    // triangles. Keep the CPU masks for picking, collision and shadows.
+    data.maskedModels = new Set()
     for (const { slot, count } of data.studies) {
       const first = buildings[slot + 2],
         split = first + count
       if (illustrated) idx.fill(0, first, split)
-      else idx.fill(0, split, buildings[slot + 3])
+      else {
+        data.maskedModels.add(slot)
+        idx.fill(0, split, buildings[slot + 3])
+      }
     }
     geometry.index.needsUpdate = true
   }
@@ -160,6 +166,7 @@ export function applySelection(geometry, place, entries, illustrated = true, mar
       if (entries.has(id) || (!id && nearby.some((v) => contains(v.polys, x, z)))) {
         // Keep the BufferAttribute alive when hiding a replaced base mesh.
         data.original ??= idx.slice()
+        data.maskedModels?.add(i)
         idx.fill(0, buildings[i + 2], buildings[i + 3])
         geometry.index.needsUpdate = true
       }
