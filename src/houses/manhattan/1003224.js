@@ -1,3 +1,4 @@
+import { turned } from '../../kit/profiles.js'
 import { rowFrame } from '../../row-frame.js'
 
 const ivory = 0xe5dcc9, ledge = 0xf1e8d5, biscuit = 0xb8afa2, brick = 0xb58c7b
@@ -6,26 +7,32 @@ const panes = [0x627982, 0x75858a, 0x4b626d, 0x576974, 0x69828f]
 
 // A curtain wall turning the Jefferson corner: projected fins over three
 // levels below the terrace; a separate, deeper glass box above the opening.
-function curtain(face, side, wall, a, b, count, levels, high) {
+function curtain(face, side, wall, a, b, count, levels, zone) {
   const pt = (x, y, d) => side ? [wall - d, y, x] : [x, y, wall + d]
   function pane(l, y, r, h, d, tint, kind = 0) {
     face([pt(l, y, d), pt(r, y, d), pt(r, h, d), pt(l, h, d)], tint, kind)
   }
   const base = levels[0], top = levels.at(-1)
   const step = (b - a) / count
-  for (let i = 0; i < count; i++) {
-    const l = a + i * step, r = l + step
+  // Half-width end lights on the projecting box and at the corner below.
+  const split = zone === 'cap' || zone === 'base'
+  const bays = split ? count + 1 : count
+  const seam = i => a + (split ? i - 0.5 : i) * step
+  for (let i = 0; i < bays; i++) {
+    const l = i ? seam(i) : a, r = i === bays - 1 ? b : seam(i + 1)
     for (let j = 1; j < levels.length; j++) {
-      const color = high && j !== 2 ? 0x52656f : panes[(i * 3 + j) % 5]
-      pane(l, levels[j - 1], r, levels[j], 0.026, color, 9.375)
+      const color = zone === 'cap' ? (j === 2 ? 0x94adb5 : 0x586e7a) : panes[(i * 3 + j) % 5]
+      const head = levels[j] - (zone === 'base' ? 0.86 : 0)
+      pane(l, levels[j - 1], r, head, 0.026, color, 9.375)
     }
     pane(l, base, l + 0.065, top, 0.094, metal)
     face([pt(l, base, 0.026), pt(l, base, 0.094), pt(l, top, 0.094), pt(l, top, 0.026)], recess)
     face([pt(l + 0.065, base, 0.026), pt(l + 0.065, base, 0.094), pt(l + 0.065, top, 0.094), pt(l + 0.065, top, 0.026)], recess)
   }
   for (const y of levels) {
+    if (zone === 'base' && y > base) pane(a, y - 0.86, b, y, 0.026, 0x344149)
     pane(a, y - 0.085, b, y + 0.085, 0.102, metal)
-    pane(a, y - 0.06, b, y + 0.02, 0.11, recess)
+    if (!split) pane(a, y - 0.06, b, y + 0.02, 0.11, recess)
     face([pt(a, y - 0.085, 0), pt(a, y - 0.085, 0.102), pt(b, y - 0.085, 0.102), pt(b, y - 0.085, 0)], recess)
   }
 }
@@ -40,26 +47,25 @@ function podium({ face, box }) {
   box(62.4, -0.42, -32.5, 81.1, 11, -4.65, biscuit)
   for (const side of [false, true]) {
     curtain(face, side, side ? -21.1 : -0.65, side ? -19.65 : -21.1, side ? -0.65 : 62.4,
-      side ? 15 : 65, [1.16, 4.25, 7.64, 10.46], false)
+      side ? 15 : 65, [1.16, 4.25, 7.64, 10.46], 'base')
   }
   box(-21.1, 10.55, -1, 62.4, 10.98, -0.53, metal)
-  box(-21.1, 11, -52.95, 0, 13.4, -4.9, stone)
-  // The open slot has round supports and a low glazed rail.
-  for (const x of [-20.95, -13.9, -6.8, -0.3]) {
-    const at = (a, y) => [x + 0.37 * Math.cos(a), y, -1.02 + 0.37 * Math.sin(a)]
-    for (let i = 0; i < 12; i++) {
-      const a = i * Math.PI / 6, b = (i + 1) * Math.PI / 6
-      face([at(a, 11), at(a, 13.4), at(b, 13.4), at(b, 11)], biscuit, 0, 0.72 + 0.2 * Math.sin(a))
-    }
-  }
-  box(-21.02, 11, -4.9, -20.92, 11.54, -0.85, 0x819699, 9.375)
-  box(-21.09, 11.54, -4.9, -20.89, 11.61, -0.85, metal)
+  // The second round pier on Jefferson is well beyond the Madison setback.
+  // Return the open slot and its rail past it; the inner wall is inferred.
+  box(-21.1, 11, -52.95, 0, 13.4, -13.4, stone)
+  box(-18.7, 11, -13.4, 0, 13.4, -4.9, stone)
+  curtain(face, true, -18.7, -13.4, -4.9, 7, [11, 13.4])
+  const pier = { profile: [[11, 0.37], [13.4, 0.37]], color: ivory, segments: 12 }
+  for (const x of [-20.56, -13.9, -6.8, -0.55]) turned({ face }, x, -1.32, pier)
+  turned({ face }, -20.56, -6.6, pier)
+  box(-21.08, 11, -13.4, -20.99, 11.54, -0.85, 0x819699, 9.375)
+  box(-21.1, 11.54, -13.4, -20.96, 11.61, -0.9, metal)
   box(-21.1, 11, -0.85, 0, 11.54, -0.75, 0x819699, 9.375)
   box(-21.1, 11.54, -0.9, 0, 11.61, -0.67, metal)
   box(-21.1, 13.4, -52.95, 0, 18.14, 0.98, stone)
   const levels = [13.43, 14.15, 17.42, 18.12]
-  curtain(face, false, 0.98, -21.1, 0, 16, levels, true)
-  curtain(face, true, -21.1, -19.65, 0.98, 16, levels, true)
+  curtain(face, false, 0.98, -21.1, 0, 16, levels, 'cap')
+  curtain(face, true, -21.1, -19.65, 0.98, 16, levels, 'cap')
   box(-14, 18.14, -44, -3.1, 21.8, -7.8, metal)
   box(-11, 21.8, -41, -4.4, 24.14, -28, stone)
   box(-11, 21.8, -25, -4.4, 24.13, -10, stone)
@@ -90,7 +96,7 @@ function tower({ box, face }) {
     }
     for (let z = l + 1.5; z < r; z += 1.5) strip(z, base, z + 0.023, top, 0.018, 0xc7bfac)
   }
-  curtain(face, false, -15.2, -2.45, 12.9, 12, [18.18, 21.6, 25.1, 28.6, 32.1, 35.6, 39.1, 42.6, 46.5], false)
+  curtain(face, false, -15.2, -2.45, 12.9, 12, [18.18, 21.6, 25.1, 28.6, 32.1, 35.6, 39.1, 42.6, 46.5])
   for (let j = 0; j < 11; j++) {
     const y = 47.1 + 0.5 * j
     rect(-2.1, y, 12.6, y + 0.28, -15.14, stone)
@@ -104,7 +110,7 @@ function tower({ box, face }) {
     rect(l, 11.05, r, 46.35, -4.6, brick)
     for (const x of [l - 0.21, r]) box(x, 11, -4.65, x + 0.21, 46.42, -4.04, ivory)
     if (i === 3 || i === 4) {
-      curtain(face, false, -4.6, l, r, 3, [14.7, 18.25, 21.8, 25.35, 28.9, 32.45, 36, 39.55], false)
+      curtain(face, false, -4.6, l, r, 3, [14.7, 18.25, 21.8, 25.35, 28.9, 32.45, 36, 39.55])
       box(l, 14.43, -4.6, r, 14.7, -4.18, biscuit)
     }
     for (let j = 0; j < 9; j++) {

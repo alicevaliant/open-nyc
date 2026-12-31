@@ -45,7 +45,7 @@
         500,
         667
       ],
-      "observed": "Pale masonry. Low left parapet above blind arches, a pair of narrow lights at least in part and a clipped wheel. Tall middle gable with three dark slots and a centered niche high above a circular six-point rose under pointed mouldings, German inscription over a gabled, recessed red portal. At right a second pointed portal, diamond glazing in a round-headed light, corbelled belt, paired louvres, corner shafts and a green spire with cross. Date per Commons description and upload; original upload comment mentions January 22."
+      "observed": "Pale masonry. Low left parapet above blind arches, a pair of narrow lights at least in part and a clipped wheel with pale radial stone cuts. Tall middle gable with three dark slots and a centered niche high above a circular six-point rose under pointed mouldings, German inscription over a gabled, recessed red portal. Stepped stone reveals at both doors. Four vertical red bars divide the central transom above two paneled leaves. At right a second pointed portal with a red star around a pale cross, diamond glazing in a round-headed light, corbelled belt, paired louvres, corner shafts and a green spire with cross. Date per Commons description and upload; original upload comment mentions January 22."
     }
   ],
   "fit": {
@@ -198,7 +198,7 @@
         541
       ]
     ],
-    "photoCheck": "Rows give x, height, u, v (metres then pixels). Fit one effective front homography to ten controls including corners of the porch and belfry; ignore offsets from the wall. Inspect projected packed outlines. Lowering the right light by 0.46 m and recentering the rose brought 12 detail points to 6.83 px median, 9.84 px maximum (in-sample, not a holdout). Spire tip stands behind the front and is not projected by this plane."
+    "photoCheck": "Rows give x, height, u, v (metres then pixels). Fit one effective front homography to ten controls including corners of the porch and belfry; ignore offsets from the wall. Inspect projected packed outlines. Lowering the right light by 0.46 m and recentering the rose brought 12 detail points to 6.83 px median, 9.84 px maximum (in-sample, not a holdout). Spire tip stands behind the front and is not projected by this plane. The right portal retains the outer point at 3.72 m. Its inset cross center projects near (349, 597) against about (360, 604) in the photo; the common plane ignores the return."
   },
-  "caveats": "One upward view. Left end and feet cut off; width, trim and number of openings at left, door bottoms, threshold, tracery and projections approximate. Spire profile estimated from high returns and silhouette; cross height inferred. Unseen flanks and rear kept plain. No claim of current condition."
+  "caveats": "One upward view. Left end and feet cut off; width, trim and number of openings at left, door bottoms, threshold, tracery and projections approximate. The tree hides the foot of the star; its lower points, panel divisions below the crop and radial spacing on the west wheel are inferred. Spire profile estimated from high returns and silhouette; cross height inferred. Unseen flanks and rear kept plain. No claim of current condition."
 }

@@ -37,7 +37,7 @@
         500,
         667
       ],
-      "observed": "Former firehouse on East 25th. Dark green paneled ironwork and bosses frame a broad carriage leaf and two narrow glazed doors with a band of colored transom lights. Three tall square heads under a textured red spandrel; three round heads with concentric brick rings above. Cream bands. A narrow ladder climbs at left, and a stair runs from the full lower platform to a two-bay platform above. Bracketed cornice, pointed end caps and a green rooftop box at left."
+      "observed": "Former firehouse on East 25th. Dark green paneled ironwork and bosses frame a broad carriage leaf and two narrow glazed doors with a band of colored transom lights. Five broad lights above the carriage door read dark red, green, amber, blue and dark red, divided horizontally. A row of eleven small round marks below. Paired tall panels and a ringed boss clearest at the right jamb; two low horizontal panels on the side door. Three tall square heads under a textured red spandrel; three round heads with concentric brick rings above. Center bars run into the arches, with lighter panes above the heavy meeting rails. Cream bands. A narrow ladder climbs at left, and a stair runs from the full lower platform to a two-bay platform above. Brick shows through the upper landing above the flight. Bracketed cornice, pointed end caps and a green rooftop box at left."
     }
   ],
   "fit": {
@@ -90,7 +90,7 @@
         626
       ]
     ],
-    "photoCheck": "Front plane 7.298 × 14.82 m. Cornice and feet clockwise from upper left are estimated (trim projects). Reprojected 21 controls: six square-head corners at 8.14 m, left spring, apex and right spring of each arch at 11.86/12.45 m, and six door edges at 3.31 m. Median point offset 0.45 px, maximum 3.81 px. This checks the planar fit to the same marks, not depth or independent accuracy.",
+    "photoCheck": "Front plane 7.298 × 14.82 m. Cornice and feet clockwise from upper left are estimated (trim projects). Reprojected 21 controls: six square-head corners at 8.14 m, left spring, apex and right spring of each arch at 11.86/12.45 m, and six door edges at 3.31 m. Median point offset 0.45 px, maximum 3.81 px. The five broad carriage transom centers read about (190,461), (209,460), (229,459), (248,459) and (268,458) px, within 2.2 px of the projected pane centers. This checks the planar fit to the same marks, not depth or independent accuracy.",
     "controlsPx": [
       [
         143,
@@ -178,5 +178,5 @@
       ]
     ]
   },
-  "caveats": "One oblique view. Ornament, ironwork, sash profiles and reveal depths are estimates. No inference of upper occupancy or of ownership of the pale wall and railing seen beyond the roof. Unseen elevations are plain."
+  "caveats": "One oblique view. Ornament, ironwork, sash profiles and reveal depths are estimates. The stair opening and underside framing are inferred from visible gaps and the flight. The left boss is partly hidden by the ladder; the panel pair follows the clearer right pier. Pane colors approximate reflections, not a fixed tint. No inference of upper occupancy or of ownership of the pale wall and railing seen beyond the roof. Unseen elevations are plain."
 }

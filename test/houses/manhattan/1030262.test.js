@@ -53,3 +53,22 @@ test('140 West 79th: masonry returns, multi-light sash, iron rail and barrel can
   near(top(11.96, -3), 3.7)
   near(top(12.5, -4.83) ?? -1, -1)
 })
+
+test('140 West 79th: broad lower sash between recessed sides and three deep basement lights', () => {
+  const front = (x, y) => hit(x, y, -6)
+  for (const x of [15.26, 16.78]) near(front(x, 2.62).d, -0.122)
+  for (const x of [15.662, 16.02, 16.378]) near(front(x, 2.62).d, -0.091)
+  for (const x of [15.5, 15.84, 16.2, 16.54]) assert.equal(front(x, 2.62).kind, 9.375)
+  for (const x of [15.15, 16.02, 16.89]) near(front(x + 0.055, 0.4).d, -0.04)
+  near(front(16.89, 0.4).d, -0.179)
+  near(front(16.46, 0.4).d, -0.205)
+  near(front(10.66, 2.18).d, -0.625)
+})
+
+test('140 West 79th: open iron grating and four bracket feet at the right balcony', () => {
+  for (const x of [14.725, 15.665, 16.605, 17.545]) near(hit(x, 4.94, -6).d, -0.213)
+  near(hit(15.2, 4.94, -6).d, -0.17)
+  const above = d => hit(15.2, 5, d, 0, 1, 0)?.y
+  near(above(-0.36), 5.326)
+  assert.equal(above(-0.4), undefined)
+})

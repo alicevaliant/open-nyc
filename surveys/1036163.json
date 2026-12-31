@@ -61,7 +61,7 @@
         613
       ],
       "sha256": "319fcaccc00787389b5ff33fc49188e2887e75612ce7bd2a3c5875bebf24f684",
-      "observed": "Oblique East 43rd Street view from the west. SAINT AGNES beneath three framed blank panels, small figure in the middle, four pilaster lines, roundel and cross in a broad gable and another cross above it. Three dark double gates with grilles and bright paired pulls; central triangular hood under an arch, segmented hoods broken by small square lights to either side. Darker dado below warm pale masonry. Red return and one upper side light at left. Partially visible stepped side screens; narrow dark slots across the top of the right one.",
+      "observed": "Oblique East 43rd Street view from the west. SAINT AGNES beneath three framed blank panels, small figure in the middle, four pilaster lines, roundel and cross in a broad gable and another cross above it. Three dark double gates with grilles and bright paired pulls; central triangular hood under an arch, segmented hoods broken by small square lights to either side. A second, shorter order flanks the gates: six slim shafts with rounded bases above the darker dado and small square caps below a continuous band. The broad pilaster bases step out below them. Red return and one upper side light at left. Partially visible stepped side screens; narrow dark slots across the top of the right one.",
       "controlsPx": [
         [
           113,
@@ -138,9 +138,9 @@
     }
   ],
   "fit": {
-    "photo": "Fit row-major homography from street-right x and height in metres. Controls: gable left/apex/right, then doors from left to right clockwise from top left. Adjusted gate spacing to 4.29 m, side heads to 3.08 m and middle to 3.94 m after rectification. Projected packed controls in the wall plane: median 1.90 px, max 3.71 px over 15 fit points; not independent or a check of recess depths.",
+    "photo": "Fit row-major homography from street-right x and height in metres. Controls: gable left/apex/right, then doors from left to right clockwise from top left. Adjusted gate spacing to 4.29 m, side heads to 3.08 m and middle to 3.94 m after rectification. Projected packed controls in the wall plane: median 1.90 px, max 3.71 px over 15 fit points; not independent or a check of recess depths. The short columns run from about 2.0 to 5.3 m on the rectified wall. On that plane the model’s four broken hood tips land near (173,439), (199,440), (375,449), (390,450), against the side light edges near (170,439), (196,441), (377,449), (391,450). The central hood peak projects to (295,404).",
     "lidar": "USGS NY_NewYorkCity EPT. Origin at left corner facing church, depth inward. Class 2 points 1–6 m out along frontage: 225, median 11.92 m (quartiles 11.805–12.025). Model grade −0.68. Omit noise class 7. For 1–29 m depth, regress heights above grade on x in bands 8–14 and 15–21 m. Respectively 520 and 509 returns, h = 12.235 + 0.5184x and 27.164 − 0.5171x. Five rotating depth bands held out: median absolute errors 0.037 and 0.028 m, all within 0.5 m. Rounded shared ridge 19.71 m; isolated near-front high returns 21.55–21.71 m support a projecting cross.",
     "wings": "Median returns inset at left/right towers (x 0.5–5.5/23–28 m, depth 0.5–5 m) 16.175/16.13 m from 72/71 points. Left aisle 13.40 m (227 points, x 1.4–7, depth 16–29); right 10.38 m (333 points, x 22–27, depth 7–29). Approximate upper patch behind left tower; no holdout on wings."
   },
-  "caveats": "Lateral screens partly cropped: their panel and slot spacing is inferred by symmetry. Simplified figure, masonry joints, crosses, trim depth and door grilles. Aisle details and service equipment not resolved; rear treated as massing."
+  "caveats": "Lateral screens partly cropped: their panel and slot spacing is inferred by symmetry. The short shafts are modeled as engaged, with paired spacing and approximate taper; their section and the depths of the overdoor lights are uncertain. Simplified figure, masonry joints, crosses, trim depth and door grilles. Aisle details and service equipment not resolved; rear treated as massing."
 }

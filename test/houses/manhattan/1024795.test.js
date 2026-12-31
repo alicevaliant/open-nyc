@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { loadHouseTile } from '../../../support/house-mesh.js'
+import { loadHouseTile, meshProbe, outwardPoints } from '../../../support/house-mesh.js'
 import { TILE } from '../../../src/geo.js'
 import { Batch, features } from '../../../src/tiles.js'
 import { studiesFor } from '../../../src/study.js'
@@ -38,6 +38,20 @@ test('750 Seventh: paired lights below the three north-facing rakes; fin remains
   }
   for (const [x, y] of [[177, 286], [193, 315], [230, 345], [326, 246]]) {
     assert.ok(panes.some(([u, v]) => Math.hypot(x - u, y - v) < 5), `${x}, ${y}`)
+  }
+  // At photo x ≈ 163, the left crown rake has two transverse seams
+  // (y ≈ 274 and 262) and three glazed courses, all on the same slope.
+  const probe = meshProbe(outwardPoints(position, spec.ring), index, detail)
+  for (const [y, kind] of [[136.5, 9.375], [136.94, 0], [138.2, 9.375], [139.22, 0], [139.75, 9.375]]) {
+    const hit = probe([8.2, y, 1], [0, 0, -1])
+    assert.equal(hit.kind, kind)
+    assert.ok(Math.abs(hit.z + 2 + (y - 136.2) / 4) < 0.002)
+  }
+  // Probe from the east, away from the dark cheek at the front edge.
+  for (const [y, x] of [[68, 0], [90, 2.65], [121, 4.9]]) {
+    const hit = probe([-1, y, -5], [1, 0, 0])
+    assert.equal(hit.kind, 9.375)
+    assert.ok(Math.abs(hit.x - x) < 0.01)
   }
   const height = indexSurface(local, index)
   for (const [x, h] of [[1, 76.2], [3, 108.2], [7, 148.2]]) {

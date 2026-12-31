@@ -68,12 +68,12 @@
         667
       ],
       "sha256": "a69225c0432f7050b30b0dde914a8775c75f9b75d25f978eae9e5ea59dad7fc0",
-      "observed": "Upward Broadway view. Two pale, three-bay shafts with a divided middle window in each flank a very deep slot. Broad smooth outer jambs, projecting sills, upper crosspiece and short order beneath a projecting roof lip. A lower arcade and poles appear below the common course; bases are outside the photo."
+      "observed": "Upward Broadway view. Two pale, three-bay shafts with a divided middle window in each flank a very deep slot. Broad smooth outer jambs, projecting sills, upper crosspiece and short order beneath a projecting roof lip. Just below the two shafts, nine short windows run across the court in three groups of three. Each middle window has a vertical division. Pale strips separate the groups; a projecting ledge and broad frieze sit above three tall arches. Poles and scaffolding obscure part of the arcade; bases are outside the photo."
     }
   ],
   "identity": "The city footprint for 47 Trinity Place (BBL 1000210004) extends through the block to Broadway. Commons identifies 65 Broadway. The Broadway face lies between the two taller adjoining walls south of the churchyard visible at right. The deep slot, three windows per pier, low continuous base and high link match the two front prongs and separate map parts. The estimated production match is on the H ring, not the full-block hidden polygon.",
   "fit": {
-    "scope": "Partial elevation above the 17 m podium datum only. Two Broadway wing faces of the 77 m H-shaped ring. Recessed steel-framed openings, split centre sash, sills, transoms, shaft jambs, deeper upper order and cornice.",
+    "scope": "Two Broadway wing faces of the 77 m H-shaped ring above the 17 m podium datum, plus the continuous mezzanine and frieze immediately below. Recessed steel-framed openings, split centre sash, sills, transoms, shaft jambs, deeper upper order and cornice.",
     "roof": "USGS NY_NewYorkCity EPT, world frame along the first Broadway edge. Class 2 median 10.27 m (85 points, x 0–25 m, depth −6 to −1 m). South roof, x 4–8 m and d 3–11 m: median 96.21 m (13 class 1), or 85.94 m above grade. Northern sample x 18.5–23, d 3–11 is mixed (17 class 1, median 100.29 m; central 50% 99.47–103.23 m). Not the court roof: in x 11.5–15.75, d 3.5–11 there are three low class 1 returns near 26 m among higher ones. No fit to a universal plane.",
     "projection": {
       "south": [
@@ -131,12 +131,12 @@
         ]
       ],
       "units": "px clockwise from estimated roof left to podium left; rectified to 9.94 m, 8.17 m and combined 25 m wide by 60 m high on map datum.",
-      "samples": "South first openings at [195,464], [216,467], [234,475] imply x 2.23,5.44,8.38; regularized to 2.08,5.11,7.96 m. North at [296,499],[312,507],[328,513] imply 1.76,3.86,6.13; set to 1.84,4.04,6.27. Both rectified brightness profiles show sixteen dark shaft rows below a taller attic (not fifteen); evenly distributed between the two retained map joints at y 17 and 68 m."
+      "samples": "South first openings at [195,464], [216,467], [234,475] imply x 2.23,5.44,8.38; regularized to 2.08,5.11,7.96 m. North at [296,499],[312,507],[328,513] imply 1.76,3.86,6.13; set to 1.84,4.04,6.27. Both rectified brightness profiles show sixteen dark shaft rows below a taller attic (not fifteen); evenly distributed between the two retained map joints at y 17 and 68 m. Below the podium line, middle openings at approximately [216,512], [273,533], [320,549] give x 4.4, 11.9, 19.6 m by extending the combined projection. Fitted at 4.4, 12.0, 19.6 m, with 2.2 m spacing within each group."
     }
   },
   "caveats": [
     "Commons gives 2010; camera metadata gives May 2. The city address is on the opposite street. The photograph does not resolve lower doors, rear, roof plant or most inner court details.",
-    "Only the upper Broadway faces are studied. Street level, court and other walls remain schematic. Generated 17 m infills, 68–77 m high links and three 77–85 m roof parts remain separate, with no duplicate shell for the hidden 89 m envelope.",
+    "The mezzanine is a projecting face across the two wings and the separate infill. Its level and relief are estimated: the extended projection places the nine centres at 14.6–15.5 m above grade, fitted to one row at about 15.1 m. The arcade below the frieze, street level, court and other walls remain schematic. Generated 17 m infills, 68–77 m high links and three 77–85 m roof parts remain separate, with no duplicate shell for the hidden 89 m envelope.",
     "The laser roof sample exceeds the mapped main slab by about 8 m. The model retains absolute y=77 m (77.68 m above sidewalk) for compatibility with the separate roof parts and bridges. Window spacing compressed to these joins; reveal depths and moldings estimated."
   ]
 }

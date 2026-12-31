@@ -44,7 +44,7 @@ const front = (x, y) => hit(x, y, 4, 0, 0, -1)
 const roof = (x, d) => hit(x, 120, -d, 0, -1, 0).y
 const near = (v, t) => assert.ok(Math.abs(v - t) < .01, `${v} vs ${t}`)
 
-test('65 Broadway: open court in the H shell, untouched bridge, podium and mechanical roofs', () => {
+test('65 Broadway: open court in the H shell, separate bridge, infill and mechanical roofs', () => {
   assert.ok(index.length > 0 && index.length <= 36000 && position.every(Number.isFinite))
   for (const x of [4, 20]) near(roof(x, 6), 77.68)
   assert.equal(hit(13, 120, -1, 0, -1, 0), undefined)
@@ -68,4 +68,26 @@ test('65 Broadway: recessed glass in both stacks and deeper attic lights', () =>
   near(front(1.8, 72).z, -.548)
   near(front(.28, 29).z, .29)
   near(front(4, 77.4).z, .72)
+})
+
+test('65 Broadway: three triplets across the mezzanine, with a split middle light in each', () => {
+  // The common course spans the two wings at a slight angle to the first.
+  const end = spec.ring[5]
+  const turn = Math.atan2(end[1] - a[1], end[0] - a[0]) - theta
+  const u = Math.cos(turn), v = Math.sin(turn)
+  function across(x, y) {
+    const p = hit(x * u - 4 * v, y, x * v + 4 * u, v, 0, -u)
+    return { kind: p.kind, depth: (p.z - x * v) / u }
+  }
+  for (const centre of [4.4, 12, 19.6]) {
+    for (const dx of [-2.2, -.35, .35, 2.2]) {
+      const pane = across(centre + dx, 15.2)
+      assert.equal(pane.kind, 9.375)
+      near(pane.depth, .062)
+    }
+    near(across(centre, 15.2).depth, .17)
+    near(across(centre + 1.2, 15.2).depth, .32)
+    near(across(centre, 14.1).depth, .79)
+  }
+  near(front(13, 10).z, -17.62) // Arcade below still belongs to the map infill.
 })

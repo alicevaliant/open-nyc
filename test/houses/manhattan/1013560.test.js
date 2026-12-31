@@ -8,7 +8,7 @@ const { position, index, detail } = packHouse(draw, spec)
 // Recover the study frame from packed city vertices. Positive z is into the lot.
 const points = inwardPoints(position, spec.ring)
 
-const probe = meshProbe(points, index, detail, (p, kind) => ({ depth: p.z, height: p.y, kind }))
+const probe = meshProbe(points, index, detail, (p, kind) => ({ x: p.x, depth: p.z, height: p.y, kind }))
 const front = (x, h) => probe([x, h, -1], [0, 0, 1])
 const top = (x, d) => probe([x, 120, d], [0, -1, 0])
 const near = (a, b) => assert.ok(Math.abs(a - b) < 0.002, `${a} should be near ${b}`)
@@ -24,6 +24,22 @@ test('311 West 34th: inset portals, blind piers and five paired round-head group
   }
   near(top(16, -5.4).height, 4.28)
   assert.equal(top(5, -5.4), undefined)
+})
+
+test('311 West 34th: two dark end panels, blind stone pendants and stepped gallery heads', () => {
+  for (const x of [7.86, 24.82]) near(front(x, 8.02).depth, -0.18)
+  for (const x of [12.15, 16.15, 20.15]) near(front(x, 8.02).depth, 0)
+  for (const x of [8.15, 12.15, 16.15, 20.15, 24.15]) {
+    near(front(x - 2, 8.02).depth, -0.27)
+    near(front(x, 27.53).depth, -0.12) // filled tympanum above the twin lights
+    near(front(x, 28.28).depth, -0.39)
+    near(front(x, 28.54).depth, 0)
+    for (const side of [-1, 1]) {
+      const hit = probe([x, 22.8, -0.3], [side, 0, 0])
+      near(hit.x, x + side * 1.2) // parapet must return, not float in front of the gallery
+      for (const off of [0.32, 0.96]) near(front(x + side * off, 22.8).depth, -0.72)
+    }
+  }
 })
 
 test('311 West 34th: gabled hall, open west notch, flat rear and low shoulders', () => {

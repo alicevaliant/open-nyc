@@ -48,6 +48,32 @@ test('recessed divided lights, paired shutters, gate piers and central door', ()
   near(front(4, 11.18).depth, -0.43)
 })
 
+test('two six-row tiers with different meeting rails and recessed shutter panels', () => {
+  // The unobstructed left bay has two heavier rails below and only one above.
+  const x = 1.93
+  for (const y of [4.13, 4.61, 5.07, 5.56, 6.02, 8.54, 8.86, 9.24, 9.58, 9.89]) {
+    near(front(x, y).depth, 0.117)
+    assert.equal(front(x, y - 0.1).kind, 9.375)
+  }
+  for (const y of [4.61, 5.56, 9.24]) near(front(x, y + 0.025).depth, 0.117)
+  for (const y of [4.13, 5.07, 6.02, 8.54, 8.86, 9.58, 9.89]) {
+    assert.equal(front(x, y + 0.025).kind, 9.375)
+  }
+  near(front(2.85, 4.79).depth, -0.115)
+  near(front(2.85, 4.92).depth, -0.074)
+})
+
+test('raised gate wings, open swept hood and divided dormer crowns', () => {
+  for (const x of [4.56, 7.4]) assert.ok(front(x - 0.26, 3).depth < -1)
+  near(front(5.98, 2.86).depth, 0)
+  near(top(5.98, -0.58).height, 3.26)
+  near(top(6.84, -0.58).height, 2.732)
+  for (const x of [1.99, 5.76, 9.52]) {
+    near(front(x, 13.37).depth, 0.25)
+    assert.equal(front(x + 0.09, 13.37).kind, 9.375)
+  }
+})
+
 test('the court stays inside the curb, no collapsed packed faces', () => {
   assert.ok(index.length / 3 < 5000)
   for (const { x, y, z } of points) {

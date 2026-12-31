@@ -53,7 +53,7 @@
         667
       ],
       "sha256": "d4548ab6ca8626224ab9ed957969d5ff73bbee6888634f38508a7b076c1fcf60",
-      "observed": "Park view looking west. Turquoise curtain wall divided into eight wide bays by pale ribs. Close-set ribbons high up with a darker run of three, wider-spaced ribbons below a warm-toned row which skips the far left bay. Narrow mullions clearest at that row. Trees mask most of the base. Adjacent construction, shadow and reflected buildings are not modeled.",
+      "observed": "Park view looking west. Turquoise curtain wall divided into eight wide bays by pale ribs. The close-set upper ribbons include a dark run of three and, two lighter rows below, a dark pair. Only the far left bay shows a dark opening in the pale band immediately above the warm row. That bay also skips the warm tint. Below it, four short ribbons give way to a taller one. A broad pale division repeats near two fifths of the way across the left bay on several rows. Narrow mullions are clearest along the warm row. Trees mask most of the base. Adjacent construction, shadow and reflected buildings are not modeled.",
       "controlsPx": [
         [
           132,
@@ -131,7 +131,7 @@
     ],
     "section": "USGS NY_NewYorkCity EPT, metres from south end along east face, depth inland. Class 2 median 18.89 m (365 hits at x 0–60, depth −7 to −1). Flat model deck −0.68. Roofs use class 1 returns above 100 m relative; low and ground returns mixed behind this glazed face.",
     "laser": "Front strip x 2–59, depth 1–9: 298 tall of 389. Fit median 184.59 m on 240 points; reserved 2 m cells where (floor(x/2)+3 floor(depth/2)) mod 5 = 0 gave 0.04 m median absolute error and 57/58 within 0.5 m. South x 1–7, depth 11–32: 79 tall, median 184.60 m. North x 54–59, depth 11–31: 63 tall of 191, median 184.57 m. Center x 11–50, depth 12–41: upper deciles 190.28–198.17 m (10th–90th of 1,284 tall returns), consistent with retaining separate higher part.",
-    "reading": "Heights in metres are ribbon centers after planar rectification, not floor counts. Five sublights per bay estimated from the warm strip. Projections and trim widths are illustrative."
+    "reading": "Heights in metres are ribbon centers after planar rectification, not floor counts. Five sublights per bay estimated from the warm strip. The left opening above the strip falls near 107 m. The pale divisions are treated as wider mullions at about 71, 82, 88, 93, 173 and 177 m; glare or shades may contribute. Recesses, projections and trim widths are illustrative."
   },
   "caveats": [
     "Only the eastern curtain is photo-fitted. Ribbons through the trees below about 33 m, glazing at grade and continuation onto both flanks are inferred. No entrance or shop fit. The warm tint may be temporary. The 2008 view does not establish present finishes.",

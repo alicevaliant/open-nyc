@@ -36,7 +36,7 @@
         672
       ],
       "sha256": "0dc6bfdf7f96f67022fad04abc1338dd066211d24ce8734912e7642f3603ad35",
-      "observed": "Ten glazed intervals along Fifth Avenue and twelve on the longer West 43rd return. Narrow silver verticals through three dark spandrels, strongly lit double-height band above the first transom, horizontal ceiling grids and partly drawn vertical drapes, narrow raised roof lip, dark pier at the far end of the return. Pale setback behind the front and taller flat-sided rear volume."
+      "observed": "Ten glazed intervals along Fifth Avenue and twelve on the longer West 43rd return. Narrow silver verticals through three dark spandrels, strongly lit double-height band above the first transom, horizontal ceiling grids and partly drawn vertical drapes. In the row just over the first black band, the last two Fifth Avenue bays have fabric gathered on opposite sides: left then right. A pale upright breaks the luminous field below them. The lower edge of the light rises across the darker rear bays in the straightened 43rd Street view. Narrow raised roof lip, dark pier at the far end of the return. Pale setback behind the front and taller flat-sided rear volume."
     }
   ],
   "fit": {
@@ -144,12 +144,12 @@
         44
       ]
     ],
-    "panels": "Straighten each grid independently, then share 3.2 m cross rail and dark bands at 10–11.04, 13.71–14.74, and 17.44–18.79 m. Front axes span x=0.165–29.816 in 10 intervals; return 0.165–35.82 in 12. Recess the first two lower bays on the return behind the existing 4 m frontage.",
-    "comparison": "Reprojected packed mullion stems and sill trims through both fits. First return estimate at [903,584] pulled the lower rail down about 0.7 m relative to the corner; the revised [914,594] with rear upper edge [883,303] levels the black bands and seats the last stem against the dark pier. Front rail check at ninth interior stem [480,519] against observed [482,516]; return [788,532] at sixth against [786,532]."
+    "panels": "Straighten each grid independently, then share 3.2 m cross rail and dark bands at 10–11.04, 13.71–14.74, and 17.44–18.79 m. Front axes span x=0.165–29.816 in 10 intervals; return 0.165–35.82 in 12. Recess the first two lower bays on the return behind the existing 4 m frontage. Approximate the curtain coverage separately for each upper row and the rising ceiling edge as a shallow band on the glass, from about 6.5 m to 9.2 m along the return.",
+    "comparison": "Reprojected packed mullion stems and sill trims through both fits. First return estimate at [903,584] pulled the lower rail down about 0.7 m relative to the corner; the revised [914,594] with rear upper edge [883,303] levels the black bands and seats the last stem against the dark pier. Front rail check at ninth interior stem [480,519] against observed [482,516]; return [788,532] at sixth against [786,532]. In the last Fifth Avenue light just above the lowest black band, the packed curtain edge at x=28.89 m, height 11.4 m projects to [526,262], near the visible edge at [528,262]."
   },
   "identity": "City record BIN 1034200, 2 W 43 ST, 1954, five floors. Mapped 29.98 m Fifth Avenue face and 37.89 m West 43rd Street return on the southwest corner. The photograph names Fifth at West 43rd and dates the building to 1954. The longer flank ends at a dark pier while a low, free-standing glass corner faces the taller neighboring walls. The city record and the existing frontage use the cross-street address.",
   "caveats": [
-    "The 2013 photograph constrains the two street elevations, not the rear or interiors. Window tones and ceiling lines use shallow opaque relief, not a through-view; no reproduction of displays, brands or signs. The separate street frontage is unchanged.",
+    "The 2013 photograph constrains the two street elevations, not the rear or interiors. Window tones and ceiling lines use shallow opaque relief, not a through-view. Curtain folds, recess depths and the apparent ceiling slope interpret this one view, not measured interiors. Trees obscure several Fifth Avenue bays and reflections obscure some drapes. No reproduction of displays, brands or signs. The separate street frontage is unchanged.",
     "Mechanical roof steps are envelope estimates, especially the mixed rear strip and small high cluster by the shared wall. No roof garden or small equipment inventory. No attempt to model the neighbors."
   ]
 }

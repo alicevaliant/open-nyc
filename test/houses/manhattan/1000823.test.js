@@ -57,3 +57,31 @@ test('41 Broad: recessed windows and fluted order follow the bent frontage', () 
   }
   assert.ok(front(16, 8).z > 2.5)
 })
+
+test('41 Broad: raised window screens line up with the three visible centres', () => {
+  const { axes, rows, projection } = spec.fit
+  const centres = [[300, 419], [343, 395], [398, 368]]
+  for (const [i, x] of axes.entries()) {
+    const wall = front(x, 14).z
+    const boss = front(x, rows[0][0] + 0.41)
+    near(boss.z - wall, 0.15)
+    near(front(x, rows[0][0] + 0.78).z - wall, 0.13)
+    if (i < 4) continue
+    const [px, py] = centres[i - 4]
+    const [u, v, w] = projection.map(([l, r, t]) => l * boss.x + r * boss.y + t)
+    assert.ok(Math.hypot(u / w - px, v / w - py) < 5)
+  }
+})
+
+test('41 Broad: end piers project; the small south entry steps back behind its transom bar', () => {
+  for (const x of [1, 32]) {
+    const wall = front(x, 14).z
+    near(front(x, 21).z - wall, 0.68)
+    assert.ok(front(x, 27.9).z > front(x, 21).z)
+  }
+  const x = spec.fit.axes[6] + 0.4
+  const bar = front(x, 2.96)
+  near(bar.z - front(x, 3.5).z, 0.12)
+  near(bar.z - front(x, 2).z, 0.22)
+  near(front(x, 2).kind, 9.375)
+})

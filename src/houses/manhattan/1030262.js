@@ -1,5 +1,7 @@
 import earcut from 'earcut'
-import { rowFrame } from '../../row-frame.js'
+import { dividedLight } from '../../kit/windows.js'
+import { rectReveal } from '../../kit/sash.js'
+import { brickFace, rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
 import { depthPlan } from '../../kit/plan.js'
 
@@ -38,7 +40,29 @@ function mass(f, ring) {
   box(10.34, 45.96, -20.54, 13.15, 51.86, -17.64, roof)
 }
 
+// The lower centre light is much wider than its two narrow side sashes.
+function lowerSash(f, l, r, y, h, z) {
+  panel(f, l, y, r, h, z, dark)
+  const a = l + 0.49, b = r - 0.49, bottom = y + 0.065, top = h - 0.065
+  const split = y + 0.59, head = h - 0.55
+  for (const [u, v] of [[l + 0.06, a - 0.05], [b + 0.05, r - 0.06]]) {
+    dividedLight(f, u, bottom, v, top, z + 0.02, pane, {
+      trim: iron, edges: false, bars: [{ rows: 6, z: z + 0.045, half: i => i === 3 ? 0.04 : 0.014 }],
+    })
+  }
+  for (const x of [a, b]) f.box(x - 0.046, y, z, x + 0.046, h, z + 0.094, iron)
+  dividedLight(f, a + 0.044, split, b - 0.044, head, z + 0.036, pane, {
+    trim: iron, edges: false, bars: [{ columns: 4, z: z + 0.063, half: 0.015 }, { rows: 3, z: z + 0.057, half: 0.015 }],
+  })
+  for (const [lo, hi] of [[bottom, split], [head, top]]) {
+    panel(f, a, lo, b, hi, z + 0.02, pane, 9.375)
+    for (const x of [a + 0.38, b - 0.38]) panel(f, x - 0.015, lo, x + 0.015, hi, z + 0.048, iron)
+  }
+  for (const v of [split, head]) f.box(a, v - 0.034, z, b, v + 0.034, z + 0.09, iron)
+}
+
 function sash(f, l, r, y, h, z, divided) {
+  if (divided && r - l > 2) return lowerSash(f, l, r, y, h, z)
   const middle = (l + r) / 2, mid = (y + h) / 2
   panel(f, l, y, r, h, z, dark)
   const bars = r - l > 1.6 ? 3 : 1
@@ -59,17 +83,39 @@ function sash(f, l, r, y, h, z, divided) {
 
 function balcony(f, l, r, y, z) {
   const { box, face } = f
-  box(l, y - 0.08, 0.11, r, y, z, iron)
+  if (r - l > 2) {
+    // Open grating seen from below. Four bent knees carry five long runners.
+    for (let i = 0; i < 5; i++) {
+      const t = 0.267 + (z - 0.267) * i / 4
+      box(l, y - 0.054, t - 0.041, r, y, t, iron)
+    }
+    for (let i = 0; i < 4; i++) {
+      const x = l + (r - l) * i / 3
+      box(x - 0.028, y - 0.114, 0.17, x + 0.028, y - 0.054, z, iron)
+      box(x - 0.034, y - 0.49, 0.164, x + 0.034, y - 0.114, 0.213, iron)
+      const knee = [[0.19, 0.49], [0.28, 0.295], [0.45, 0.18], [z - 0.02, 0.114]]
+      for (let j = 1; j < knee.length; j++) {
+        const [a, b] = knee[j - 1], [c, d] = knee[j]
+        for (const t of [x - 0.026, x + 0.026]) {
+          face([[t, y - b, a], [t, y - d, c], [t, y - d + 0.047, c], [t, y - b + 0.047, a]], iron)
+        }
+        face([[x - 0.026, y - b, a], [x + 0.026, y - b, a], [x + 0.026, y - d, c], [x - 0.026, y - d, c]], iron)
+      }
+    }
+  } else box(l, y - 0.08, 0.33, r, y, z, iron)
   box(l, y + 0.83, z - 0.037, r, y + 0.889, z + 0.026, iron)
   const count = Math.round((r - l) / 0.144)
-  for (let i = 0; i <= count; i++) {
+  for (let i = 1; i < count; i++) {
     const x = l + (r - l) * i / count
     panel(f, x - 0.015, y, x + 0.015, y + 0.845, z, iron)
   }
   for (const x of [l, r]) {
     box(x - 0.022, y, z - 0.023, x + 0.022, y + 0.878, z + 0.022, iron)
     box(x - 0.02, y + 0.83, 0.11, x + 0.02, y + 0.883, z, iron)
-    face([[x, y - 0.52, 0.16], [x, y - 0.42, 0.16], [x, y, z], [x, y - 0.08, z]], iron)
+    if (r - l > 2) {
+      box(x - 0.021, y, 0.17, x + 0.021, y + 0.036, z, iron)
+      for (const t of [0.32, 0.46, 0.6]) face([[x, y, t], [x, y + 0.83, t], [x, y + 0.83, t + 0.03], [x, y, t + 0.03]], iron)
+    }
   }
 }
 
@@ -81,15 +127,18 @@ function windows(f) {
   let prev = 1.12
   for (let floor = 0; floor < 12; floor++) {
     const bottom = 1.87 + floor * 3.51, top = bottom + (floor === 1 ? 2.3 : floor < 3 ? 2.13 : 1.97)
-    box(0, prev, 0, length, bottom, 0.17, brick)
+    panel(f, 0, prev, length, bottom, 0.17, brick, brickFace)
     let left = 0
     for (const [x, width] of spans) {
       const outer = x < 5 || x > 19, central = x === center
       const offset = x === 16.02 && floor === 1 ? 0.115 : 0
       const l = x + offset - width / 2, r = x + offset + width / 2
-      box(left, bottom, 0, l, top, 0.17, brick)
+      panel(f, left, bottom, l, top, 0.17, brick, brickFace)
       left = r
       if (central && !floor) continue
+      // Head and jambs return to the sash. The projecting sill closes the fourth side.
+      for (const u of [l, r]) f.face([[u, bottom, 0.028], [u, bottom, 0.17], [u, top, 0.17], [u, top, 0.028]], brick, 0, 0.76)
+      f.face([[l, top, 0.028], [r, top, 0.028], [r, top, 0.17], [l, top, 0.17]], brick, 0, 0.56)
       sash(f, l, r, bottom, top, 0.028, !floor)
       box(l - 0.076, bottom - 0.105, 0.025, r + 0.076, bottom, 0.218, floor ? ash : brick)
       if ((floor === 1 || floor === 2) && !outer) {
@@ -106,23 +155,35 @@ function windows(f) {
         box(l - 1.57, top, 0.16, r + 1.57, top + 1.14, 0.323, stone)
       }
     }
-    box(left, bottom, 0, length, top, 0.17, brick)
+    panel(f, left, bottom, length, top, 0.17, brick, brickFace)
     prev = top
   }
-  box(0, prev, 0, length, 43.04, 0.17, brick)
+  panel(f, 0, prev, length, 43.04, 0.17, brick, brickFace)
+  for (const x of [0, length]) f.face([[x, 1.12, 0], [x, 1.12, 0.17], [x, 43.04, 0.17], [x, 43.04, 0]], brick, 0, 0.83)
 }
 
 function entry(f) {
   const { box, face, length } = f
-  for (const [a, b] of [[0, center - 1.39], [center + 1.39, length]]) {
-    box(a, -0.45, -0.01, b, 0.87, 0.205, granite)
+  for (const [a, b, axis] of [[0, center - 1.39, 7.82], [center + 1.39, length, 16.02]]) {
+    panel(f, a, -0.45, b, 0.14, 0.205, granite)
+    panel(f, a, 0.79, b, 0.87, 0.205, granite)
     box(a, 0.87, -0.01, b, 1.12, 0.305, stone)
-  }
-  for (const x of [7.82, 16.02]) {
+    let pier = a
     for (const d of [-0.87, 0, 0.87]) {
-      panel(f, x + d - 0.33, 0.14, x + d + 0.33, 0.79, 0.214, dark)
-      for (let i = -2; i <= 2; i++) panel(f, x + d + i * 0.113, 0.14, x + d + i * 0.113 + 0.024, 0.79, 0.23, iron)
+      const x = axis + d, l = x - 0.33, r = x + 0.33
+      panel(f, pier, 0.14, l, 0.79, 0.205, granite)
+      pier = r
+      rectReveal(f, l, 0.14, r, 0.79, { from: 0.205, to: 0.026, color: granite, light: [0.97, 0.71, 0.55, 0.67] })
+      panel(f, l, 0.14, r, 0.79, 0.026, dark)
+      panel(f, l + 0.046, 0.2, r - 0.046, 0.74, 0.04, pane)
+      if (axis > center && d > 0) {
+        for (let i = -2; i <= 2; i++) panel(f, x + i * 0.113 - 0.014, 0.14, x + i * 0.113 + 0.014, 0.79, 0.179, iron)
+        for (const y of [0.23, 0.6]) panel(f, l, y, r, y + 0.027, 0.17, iron)
+      }
     }
+    panel(f, pier, 0.14, b, 0.79, 0.205, granite)
+    const end = axis < center ? a : b
+    face([[end, -0.45, 0], [end, 0.87, 0], [end, 0.87, 0.205], [end, -0.45, 0.205]], granite)
   }
   const x = center, spring = 2.84
   box(x - 2.16, 0.98, 0.18, x + 2.16, 5.29, 0.329, stone)
@@ -146,7 +207,6 @@ function entry(f) {
   }
   box(x - 0.16, 4.32, 0.326, x + 0.16, 4.78, 0.488, cap)
   box(x - 1.42, 4.85, 0.323, x + 1.42, 5.11, 0.563, cap)
-  box(10.045, 1.85, 0.28, 10.29, 2.34, 0.45, 0xffcd78, 9.25)
   const hood = (i, z) => [x + 1.29 * Math.cos(i * Math.PI / 18), 3.03 + 0.67 * Math.sin(i * Math.PI / 18), z]
   for (let i = 0; i < 18; i++) {
     face([hood(i, 0.354), hood(i + 1, 0.354), hood(i + 1, 4.82), hood(i, 4.82)], teal)
@@ -166,8 +226,10 @@ function fittings(f) {
   }
   for (const x of [14.35, 14.52]) box(x, 1.8, 0.172, x + 0.137, 2.11, 0.2, dark)
   box(14.34, 1.42, 0.172, 14.69, 1.63, 0.2, dark)
-  for (const x of [10.02, 10.29]) box(x, 1.84, 0.43, x + 0.024, 2.35, 0.465, iron)
-  for (const y of [1.83, 2.34]) box(10, y, 0.16, 10.34, y + 0.04, 0.461, iron)
+  // The lantern hangs inside the left jamb, just below the canopy.
+  box(10.62, 1.99, 0.42, 10.82, 2.39, 0.625, 0xffcd78)
+  for (const x of [10.61, 10.71, 10.81]) box(x, 1.99, 0.61, x + 0.02, 2.39, 0.64, iron)
+  for (const y of [1.96, 2.39]) box(10.58, y, 0.35, 10.85, y + 0.034, 0.65, iron)
 }
 
 function parapet({ box, length }) {

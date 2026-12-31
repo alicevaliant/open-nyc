@@ -54,17 +54,41 @@ test('Fifth Avenue: ten recessed bays, three distinct upper bands and a double-h
   near(front(25, 9.83).z, -0.029)
 })
 
-test('West 43rd: no intrusion into the original shop slot at the base of the return', () => {
+function west43(x, y) {
   const width = length * TILE / 4096
   const out = new Vector3(0.999956, 0, 0.007572)
+  const p = new Vector3(width + out.z * x, y, -out.x * x).addScaledVector(out, 1)
+  const hit = cast(p.toArray(), out.clone().negate().toArray())
+  assert.ok(hit)
+  return { depth: (hit.x - p.x + out.x) / out.x, kind: hit.kind }
+}
+
+test('West 43rd: no intrusion into the original shop slot at the base of the return', () => {
   for (const x of [1.34, 2, 3.14, 4, 5.33]) {
     for (const h of [0.33, 1.6, 3.2, 4.06, 6]) {
-      const p = new Vector3(width + out.z * x, h, -out.x * x).addScaledVector(out, 1)
-      const hit = cast(p.toArray(), out.clone().negate().toArray())
-      assert.ok(hit)
-      const depth = (hit.x - p.x + out.x) / out.x
+      const { depth } = west43(x, h)
       if (h < 4.2) assert.ok(depth < -0.026, `slot obstructed at ${x}, ${h}`)
       if (x === 3.14 && h === 6) assert.ok(depth > 0.13)
     }
   }
+})
+
+test('Fifth: the last two lower curtains gather on opposite sides, behind the rails', () => {
+  for (const [open, covered] of [[25.9, 24.6], [28.2, 29.3]]) {
+    near(front(open, 11.4).z, -0.34)
+    near(front(open, 12.1).kind, 9.25)
+    for (const y of [11.4, 12.1]) {
+      const drape = front(covered, y)
+      assert.ok(drape.z > -0.241 && drape.z < -0.139)
+      near(drape.kind, 9.375)
+    }
+    near(front(covered, 11.8).z, -0.044)
+  }
+  near(front(29.3, 15.3).z, -0.34)
+})
+
+test('West 43rd: the luminous ceiling narrows above the darker glass', () => {
+  near(west43(13.54, 7.3).kind, 9.25)
+  near(west43(25.42, 7.3).kind, 9.375)
+  near(west43(25.42, 8.8).kind, 9.25)
 })

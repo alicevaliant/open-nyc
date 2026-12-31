@@ -38,6 +38,33 @@ test('carriage leaf, colored transoms, two escape landings and round-headed uppe
   }
 })
 
+test('paired iron panels, ringed boss and divided colored lights on East 25th', () => {
+  near(front(6.75, 1.6).depth, -0.085)
+  near(front(6.89, 1.6).depth, -0.075)
+  near(front(7.03, 1.6).depth, -0.085)
+  assert.ok(front(6.62, 1.6).depth < -0.1)
+  near(front(6.9, 4.49).depth, -0.24)
+  near(front(7.09, 4.49).depth, -0.1)
+  assert.ok(front(7.15, 4.49).depth < -0.14)
+  for (let i = 0; i < 11; i++) {
+    near(front(2.67 + i * 0.233, 3.39).depth, 0.08)
+    near(front(2.77 + i * 0.233, 3.39).depth, 0.11)
+  }
+  for (const x of [2.8, 3.32, 3.84, 4.35, 4.85]) {
+    for (const h of [3.67, 3.91]) assert.equal(front(x, h).kind, 9.25)
+    near(front(x, 3.78).depth, 0.231)
+  }
+})
+
+test('stairwell interrupts the upper deck, and the mullion reaches into each curved light', () => {
+  near(top(1.64, -0.57).height, 9.48)
+  near(top(3.26, -0.57).height, 8.18)
+  for (const x of [1.93, 3.855, 5.73]) {
+    near(front(x, 12.1).depth, 0.125)
+    near(front(x + 0.12, 12.1).depth, 0.19)
+  }
+})
+
 test('low trim stays close to the wall; the packed model has no collapsed faces', () => {
   for (const { x, y, z } of points) {
     assert.ok(y >= -0.651 && y <= 17.711 && z >= -1.021 && z <= 28.968)

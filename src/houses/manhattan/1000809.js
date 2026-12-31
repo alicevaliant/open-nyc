@@ -3,6 +3,7 @@ import { TILE } from '../../geo.js'
 import { wallPlan } from '../../facades.js'
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { corniceBands } from '../../kit/cornice.js'
 
 const limestone = 0xe1d8c8, ashlar = 0xccc1b1, trim = 0xf6eddb, reveal = 0x897c71
 const steel = 0x3c4044, grade = -0.68
@@ -10,12 +11,12 @@ const steel = 0x3c4044, grade = -0.68
 const crown = 77 - grade, podium = 17 - grade, bridge = 68 - grade
 
 // The centre opening on each pier is divided. Keep the recess visible from below.
-function sash(f, l, r, y, h, split, attic) {
-  const depth = attic ? -.57 : -.28
+function sash(f, l, r, y, h, split, attic, z = 0) {
+  const depth = z - (attic ? .57 : .28)
   const corners = [[l, y], [r, y], [r, h], [l, h]]
   for (let i = 0; i < corners.length; i++) {
     const a = corners[i], b = corners[(i + 1) % corners.length]
-    f.face([[...a, 0], [...b, 0], [...b, depth], [...a, depth]], [trim, reveal, steel, ashlar][i])
+    f.face([[...a, z], [...b, z], [...b, depth], [...a, depth]], [trim, reveal, steel, ashlar][i])
   }
   panel(f, l, y, r, h, depth, steel)
   panel(f, l + .083, y + .08, r - .083, h - .08, depth + .022, 0x29323c, 9.375)
@@ -25,8 +26,8 @@ function sash(f, l, r, y, h, split, attic) {
     f.box(mid - .052, y, depth, mid + .052, h, depth + .13, reveal)
   }
   if (attic) panel(f, l, y + 2.92, r, y + 3.12, depth + .074, limestone)
-  f.box(l - .04, y - .115, -.03, r + .04, y, .104, trim)
-  panel(f, l - .04, y - .18, r + .04, y - .115, .015, reveal)
+  f.box(l - .04, y - .115, z - .03, r + .04, y, z + .104, trim)
+  panel(f, l - .04, y - .18, r + .04, y - .115, z + .015, reveal)
 }
 
 function wing(f, north) {
@@ -73,6 +74,38 @@ function wing(f, north) {
   }
 }
 
+// One short register crosses the mouth of the court. On the chord between
+// the outer corners the map walls sit 0–29 cm behind, including the separate
+// infill. Keep the glass forward of them and return the bands into the wall.
+function mezzanine(f) {
+  const w = f.length, z = .32
+  const sill = 14.38, head = 15.88
+  corniceBands(f, 0, w, 11.95, [
+    [12.26, -.32, .63, trim], [12.48, -.32, .47, limestone],
+    [13.5, -.32, .34, ashlar], [13.69, -.32, .45, limestone],
+    [13.93, -.32, .58, trim], [14.16, -.32, .79, limestone],
+    [sill, -.32, z, limestone],
+  ])
+  let last = 0
+  for (const centre of [4.4, 12, 19.6]) {
+    for (const dx of [-2.2, 0, 2.2]) {
+      const half = dx === 0 ? .8 : .58
+      const l = centre + dx - half, r = centre + dx + half
+      panel(f, last, sill, l, head, z, limestone)
+      sash(f, l, r, sill, head, dx === 0, false, z)
+      last = r
+    }
+  }
+  panel(f, last, sill, w, head, z, limestone)
+  for (const x of [0, w])
+    f.face([[x, sill, 0], [x, sill, z], [x, head, z], [x, head, 0]], ashlar)
+  for (const x of [.6, 8.2, 15.8, 23.4])
+    f.box(x - .36, 14.16, .31, x + .36, 17.1, .52, trim)
+  corniceBands(f, 0, w, head, [
+    [17.1, -.32, z, limestone], [17.39, -.32, .49, ashlar], [podium, -.32, .68, trim],
+  ])
+}
+
 // Unread faces and street base use the shared procedural masonry, not survey bays.
 function wall(batch, a, b, top, front) {
   const length = Math.hypot(b[0] - a[0], b[1] - a[1]) * TILE / 4096
@@ -83,6 +116,7 @@ function wall(batch, a, b, top, front) {
 }
 
 export function draw(batch, { ring }) {
+  mezzanine(rowFrame(batch, ring[0], ring[5], grade))
   const indices = earcut(ring.flat())
   const vertices = ring.map(([x, z]) => batch.vertex(x * TILE / 4096, 77, z * TILE / 4096, 0xf0e5d8, 1, 5))
   for (const i of indices) batch.indices.push(vertices[i])

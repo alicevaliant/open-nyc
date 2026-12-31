@@ -1,4 +1,6 @@
 import earcut from 'earcut'
+import { archHead } from '../../kit/arches.js'
+import { trimBands } from '../../kit/trim.js'
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
@@ -102,17 +104,28 @@ function entry(f) {
     }
     box(x - 0.02, 6.65, 0.05, x + 0.02, 8.37, 0.105, trim)
     const r = middle ? 1.04 : 0.78
-    panel(f, x - r, 0.65, x + r, 3.86, 0.064, 0x665545)
+    panel(f, x - r, 0.65, x + r, 3.86, 0.064, middle ? 0x8f7961 : 0x665545)
     for (const side of [-1, 1]) {
       const p = x + side * 0.86, u = x + side * (r + 0.15)
       box(p - 0.12, 6.64, 0, p + 0.12, 8.37, 0.137, trim)
       box(u - 0.16, 0.65, 0, u + 0.16, 3.88, 0.19, stone)
-      for (const dy of [0.91, 2.15, 3.36]) {
-        const k = x + side * r / 2, h = dy === 3.36 ? 0.35 : 1.07
-        box(k - 0.36 * r, dy, 0.06, k + 0.36 * r, dy + h, 0.1, 0x917963)
+      if (middle) {
+        // Two columns of panels on each leaf; short rows frame the tall ones.
+        for (const dx of [0.25, 0.7]) {
+          const k = x + side * dx
+          for (const [y, h] of [[1, 0.27], [1.38, 0.68], [2.17, 0.27], [2.55, 0.68], [3.34, 0.27]]) {
+            box(k - 0.16, y, 0.05, k + 0.16, y + h, 0.1, 0xb29b7c)
+          }
+        }
+      } else {
+        for (const dy of [0.91, 2.15, 3.36]) {
+          const k = x + side * r / 2, h = dy === 3.36 ? 0.35 : 1.07
+          box(k - 0.36 * r, dy, 0.06, k + 0.36 * r, dy + h, 0.1, 0x917963)
+        }
       }
     }
     if (middle) {
+      box(x - 0.04, 0.75, 0.04, x + 0.04, 3.86, 0.13, shadow)
       arc(f, x, 3.86, 0.05, 0, r, 0x554937, Math.PI)
       arc(f, x, 3.86, 0.08, r, r + 0.31, stone, Math.PI)
       for (const dx of [-0.7, 0, 0.7]) bar(f, x, 3.86, x + dx, 4.88 - Math.abs(dx) * 0.39, 0.1, 0.03, trim)
@@ -158,21 +171,68 @@ function porch(f) {
     taper(f, x, -0.19, 4.88, 0.18, 5.04, 0.26, stone)
     box(x - 0.28, 5.04, -0.47, x + 0.28, 5.18, 0.09, trim)
   }
-  // Coloured lights: retain the two different fields, not the pictorial designs.
-  for (const x of [5.695, w - 5.86]) {
-    const c = x < 8 ? 0x46a570 : 0xecbe4f
-    panel(f, x - 0.7, 1.02, x + 0.7, 4.1, -0.17, metal)
-    arc(f, x, 4.1, -0.17, 0, 0.72, metal, Math.PI)
-    arc(f, x, 4.1, -0.1, 0.68, 0.86, trim, Math.PI)
-    arc(f, x, 4.1, -0.09, 0, 0.51, 0x478888, Math.PI)
-    for (const side of [-1, 1]) {
-      const u = x + side * 0.56
-      panel(f, u - 0.06, 1.1, u + 0.06, 4.11, -0.1, 0x4e7eae)
+  // The fascia breaks forward with the four paired shafts. The two
+  // broader breaks carry keyed arches around the inset coloured lights.
+  for (const [x, radius] of [[0.595, 0.61], [5.695, 1.14], [w - 5.86, 1.14], [w - 0.595, 0.61]]) {
+    trimBands(f, x - radius, x + radius, [
+      [5.13, 5.82, 0, -0.03, 0.26, stone],
+      [5.16, 5.29, 0.045, 0.11, 0.36, trim],
+      [5.43, 5.5, 0.03, 0.19, 0.32, trim],
+      [5.8, 6.02, 0.15, 0.15, 0.45, trim],
+      [6.02, 6.14, 0.21, 0.16, 0.5, stone],
+    ])
+  }
+  colouredLight(f, 5.695, true)
+  colouredLight(f, w - 5.86, false)
+
+  // Two square ceiling lights flank a lower, narrow pendant.
+  for (const [x, r, y, h] of [[3.05, 0.2, 4.73, 5.1], [9.1, 0.12, 3.58, 4.21], [w - 3.05, 0.2, 4.73, 5.1]]) {
+    const hanging = h < 5
+    if (hanging) box(x - 0.03, h, -1.86, x + 0.03, 5.16, -1.8, metal)
+    box(x - r, y, -1.83 - r, x + r, h, -1.83 + r, hanging ? 0xf8bd6f : 0xf5e5bd)
+    for (const t of [y, h]) box(x - r - 0.04, t - 0.05, -1.87 - r, x + r + 0.04, t + 0.06, -1.79 + r, metal)
+  }
+}
+
+function colouredLight(f, x, left) {
+  const { box, face } = f, spring = 4.16
+  const field = left ? 0x77bdb4 : 0xe09475, border = 0x426d99
+  panel(f, x - 0.55, 1.01, x + 0.55, spring, -0.19, border)
+  panel(f, x - 0.46, 1.08, x + 0.46, spring, -0.17, field)
+  archHead(f, { x, spring, radius: 0.46, segments: 12 }, ({ fan, band }) => {
+    fan(-0.17, field)
+    band(0, -0.17, 0.09, -0.19, border)
+    band(0.09, -0.19, 0.09, -0.04, metal)
+    band(0.09, -0.04, 0.18, -0.04, trim)
+    band(0.18, -0.04, 0.22, 0.035, stone)
+    band(0.22, 0.035, 0.29, 0.035, trim)
+    band(0.29, 0.035, 0.29, -0.26, stone)
+  })
+  box(x - 0.1, 4.72, -0.15, x + 0.1, 5.15, 0.1, stone)
+  for (const side of [-1, 1]) {
+    const u = x + side * 0.66
+    box(u - 0.11, 1, -0.26, u + 0.11, spring, -0.04, trim)
+    box(u - 0.16, spring - 0.11, -0.29, u + 0.16, spring, 0.055, stone)
+  }
+
+  // Abstract the foliage to panes along a stem. Two green heads at
+  // different levels on the left; one yellow head on the right.
+  bar(f, x, 1.12, x, 3.98, -0.14, 0.035, metal)
+  for (let i = 0; i < 6; i++) {
+    const dx = i % 2 ? 0.43 : -0.43, y = 1.12 + i * 0.43
+    face([[x, y, -0.13], [x + dx, y + 0.44, -0.13], [x + dx, y + 0.89, -0.13],
+      [x, y + 0.57, -0.13]], i % 3 === 1 ? 0xffbe71 : 0x398966)
+    bar(f, x, y, x + dx, y + 0.44, -0.115, 0.028, metal)
+  }
+  for (const y of left ? [3.99, 2.95] : [3.99]) {
+    const u = x + (left ? -0.11 : 0), color = left ? 0x96d653 : 0xf2ce4c
+    arc(f, u, y, -0.1, 0, 0.35, metal, tau, 12)
+    for (let i = 0; i < 6; i++) {
+      const a = i * tau / 6
+      const point = (t, r) => [u + r * Math.cos(t), y + r * Math.sin(t), -0.08]
+      face([point(a, 0.04), point(a - 0.51, 0.23), point(a, 0.33), point(a + 0.51, 0.23)], color)
     }
-    for (let i = 0; i < 4; i++) {
-      const y = 1.1 + i * 0.76
-      f.face([[x, y, -0.08], [x - 0.49, y + 0.35, -0.08], [x, y + 0.74, -0.08], [x + 0.49, y + 0.35, -0.08]], i % 2 ? c : 0xc76d45)
-    }
+    arc(f, u, y, -0.06, 0, 0.12, 0xffeaad, tau, 8)
   }
 }
 

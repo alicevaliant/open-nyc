@@ -56,3 +56,20 @@ test('Trinity School: arch crown, shaft pair, transom and four attic lights', ()
   near(front(3.48, 7.5).z, 0.27)
   for (const x of [2.47, 3.14, 3.82, 4.49]) near(front(x, 14.82).z, 0.08)
 })
+
+test('Trinity School: deep stone divisions frame a single light between pairs, then paired attic lights', () => {
+  for (const y of [6.31, 10.53]) {
+    for (const x of [3.064, 3.896]) near(front(x, y).z, 0.36)
+    for (const x of [2.232, 4.728]) near(front(x, y).z, 0.252)
+    for (const x of [1.82, 2.65, 3.48, 4.31, 5.14]) assert.equal(front(x, y).kind, 9.375)
+  }
+  near(front(3.48, 14.82).z, 0.36)
+  for (const x of [2.805, 4.155]) near(front(x, 14.82).z, 0.252)
+})
+
+test('Trinity School: dormer ball widens above its neck and narrows at the crown', () => {
+  const width = Math.hypot(r[0] - l[0], r[1] - l[1]) * TILE / 4096 - 6.96
+  const x = -0.25 * width
+  const neck = front(x, 17.58).z, ball = front(x, 17.69).z, cap = front(x, 17.82).z
+  assert.ok(ball > neck + 0.05 && ball > cap + 0.05)
+})

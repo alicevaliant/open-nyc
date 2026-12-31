@@ -57,6 +57,24 @@ test('Stuyvesant: three upper bays, two shuttered windows and offset fanlight', 
   assert.ok(top(7.4, -1.84).y < 0.2)
 })
 
+test('Stuyvesant: low west light behind the fence and two recessed round heads', () => {
+  const check = projection(spec.sources[0].controlsPx, 9.063, 12.02)
+  // The outer corner lies on the wall; probe from inside the fence for the glazing.
+  const corner = points.find(p => Math.abs(p.y - 0.73) < 0.001 && Math.abs(p.x - 1.19) < 0.001 && Math.abs(p.z) < 0.001)
+  assert.ok(corner)
+  check(corner.x, corner.y, 62, 666)
+  near(front(1.33, 0.48, 1).z, -0.26)
+  near(front(1.45, 0.48, 1).z, -0.215)
+  near(front(1.33, 0.8, 1).z, 0)
+  near(front(4.44, 0.48, 1).z, 0)
+  for (const x of [2.96, 6.08]) {
+    near(front(x, 14.7).z, -0.515)
+    near(front(x + 0.54, 14.7).z, -0.37)
+    near(front(x + 0.137, 14.5).z, -0.475)
+    near(front(x, 13.89).z, -0.465)
+  }
+})
+
 test('Stuyvesant: gable, two dormers, rear rise and lower wing', () => {
   near(top(4.5, 1).y, 12.981)
   for (const x of [2.96, 6.08]) near(top(x, 1).y, 15.146)

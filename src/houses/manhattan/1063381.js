@@ -1,6 +1,8 @@
 import { TILE } from '../../geo.js'
 import { wallPlan } from '../../facades.js'
 import { rowFrame } from '../../row-frame.js'
+import { panel } from '../../kit/panel.js'
+import { rectReveal, sashFrame } from '../../kit/sash.js'
 
 const red = 0xaa5645, dark = 0x70382f, roof = 0x827b72, shadow = 0x443636
 const stone = 0xd3c6ae, light = 0xefe2cb, joint = 0x8e8071, metal = 0x413b37
@@ -54,10 +56,11 @@ function wall(batch, a, b) {
   const frame = rowFrame(batch, a, b, -0.68), w = frame.length
   // Use the entrance width throughout: short turret facets would otherwise get side windows.
   const kind = wallPlan(12.31, 17.7, 1, 12.31, 5, 0, 'blank').code
-  function brick(points) {
+  const unit = TILE / 4096, u = (b[0] - a[0]) * unit / w, v = (b[1] - a[1]) * unit / w
+  function brick(points, depth = 0, color = red) {
     const ids = points.map(([x, y]) => {
-      const at = (i) => (a[i] + (b[i] - a[i]) * x / w) * TILE / 4096
-      return batch.vertex(at(0), y - 0.68, at(1), red, 3, kind, x / 2.39)
+      const X = a[0] * unit + u * x - v * depth, Z = a[1] * unit + v * x + u * depth
+      return batch.vertex(X, y - 0.68, Z, color, 3, kind, x / 2.39)
     })
     batch.quad(...ids)
   }
@@ -75,7 +78,12 @@ function entrance({ face, box, brick, length: w }, { spring: h, opening: r }) {
     function band(lo, hi, z, t, color, gap = 0) {
       face([arc(a + gap, lo, z), arc(b - gap, lo, z), arc(b - gap, hi, t), arc(a + gap, hi, t)], color)
     }
-    band(r, r, -2.17, 0.2, joint)
+    // Stepped inner barrel recedes to the dark fanlight.
+    band(r, r, -0.84, 0.2, joint)
+    band(r, 2.18, -0.84, -0.84, 0xa19485)
+    band(2.18, 2.18, -1.6, -0.84, 0x726358)
+    band(2.18, 2.04, -1.6, -1.6, joint)
+    band(2.04, 2.04, -2.02, -1.6, 0x574942)
     band(r, 2.65, 0.2, 0.41, stone)
     band(2.65, 4.31, 0.41, 0.41, joint)
     band(2.69, 4.27, 0.53, 0.53, i % 3 === 1 ? stone : light, 0.009)
@@ -96,6 +104,8 @@ function entrance({ face, box, brick, length: w }, { spring: h, opening: r }) {
       box(point(s === 1 ? a : b), y, z, point(s === 1 ? b : a), Y, Z, color)
     brick([[point(r), -1], [point(c), -1], [point(c), 16.9], [point(r), 16.9]])
     slab(r, r + 0.31, -0.6, h, -2.17, 0.2, stone)
+    slab(2.18, r, 0.66, h, -2.17, -0.84, 0x998978)
+    slab(2.04, 2.18, 0.66, h, -2.17, -1.6, joint)
     slab(2.65, outer, -0.64, h, -0.03, 0.4, joint)
     for (let j = 0; j < 9; j++) {
       const y = h - (j + 1) * 0.57
@@ -107,11 +117,19 @@ function entrance({ face, box, brick, length: w }, { spring: h, opening: r }) {
     slab(4.7, c, -0.33, 1.81, -0.04, 0.1, stone)
   }
   box(c - r, -0.7, -2.36, c + r, h + r, -2.17, shadow)
-  box(c - r, 3.55, -2.17, c + r, 4.22, -1.93, joint)
-  box(c - r, 5.71, -2.17, c + r, h, -1.89, metal)
+  // Shallow segment above the doors and a dropped central block below the crosspiece.
+  const low = (i, z) => [c + 2.04 * i / 5, 3.81 - 0.36 * (i / 5) ** 2, z]
+  for (let j = -5; j < 5; j++) {
+    const a = low(j, -1.87), b = low(j + 1, -1.87)
+    face([a, b, [b[0], 4.8, -1.87], [a[0], 4.8, -1.87]], joint)
+    face([a, b, low(j + 1, -2.17), low(j, -2.17)], shadow)
+  }
+  box(c - 0.26, 3.96, -1.87, c + 0.26, 4.8, -1.69, 0xa59987)
+  box(c - 2.04, 4.8, -2.17, c + 2.04, 5.56, -1.51, 0x766f63)
+  box(c - 2.04, 5.56, -2.17, c + 2.04, h, -1.89, metal)
+  box(c - 2, 0.6, -2.17, c + 2, 3.38, -2.02, 0xb7b3a9)
   for (let j = 0; j < 4; j++) {
     const x = c - 2 + j
-    box(x, 0.6, -2.17, x + 1, 3.38, -2.02, joint)
     box(x + 0.056, 0.78, -2.02, x + 0.945, 3.27, -1.98, 0x34414b, 9.5)
     const handle = x + (j % 2 ? 0.16 : 0.84)
     box(handle, 1.45, -1.98, handle + 0.044, 2.05, -1.88, stone)
@@ -146,20 +164,36 @@ function windows({ box, length: w }) {
   }
 }
 
-function turret({ box, length: w }, flat) {
-  for (const x of flat ? [w * 0.26, w * 0.48, w * 0.7] : [w * 0.5]) {
-    box(x - 0.19, 5.85, 0, x + 0.19, 14.15, 0.036, dark)
-    box(x - 0.19, 5.85, 0.035, x + 0.19, 6.38, 0.09, stone)
-    if (flat) {
-      box(x - 0.19, 2.91, 0, x + 0.19, 3.36, 0.1, stone)
-      box(x - 0.18, 3.36, 0, x + 0.18, 5.03, 0.05, 0x302b2c, 9.5)
+// The tall slots share a brick recess, but only the broad front has glazing.
+function turret(f, flat) {
+  const { brick, length: w } = f
+  const pier = (l, r, y, h) => brick([[l, y], [r, y], [r, h], [l, h]])
+  const back = -0.115, pane = -0.235
+  let edge = 0
+  for (const x of flat ? [w * 0.28, w * 0.48, w * 0.68] : [w * 0.5]) {
+    const l = x - 0.17, r = x + 0.17
+    pier(edge, l, -1, 16.9)
+    edge = r
+    pier(l, r, 14.15, 16.9)
+    rectReveal(f, l, 6.2, r, 14.15, { to: back, color: dark, light: [1, 0.78, 0.52, 0.64] })
+    panel(f, l, 5.81, r, 6.2, 0, stone)
+    pier(l, r, flat ? 5.03 : -1, 5.81)
+    const inset = (y, h) => brick([[l, y], [r, y], [r, h], [l, h]], back, 0x914839)
+    if (!flat) {
+      inset(6.2, 14.15)
+      continue
     }
-    for (const [y, h] of [[7.72, 8.94], [11.05, 14.15]]) {
-      box(x - 0.17, y, 0.036, x + 0.17, h, 0.051, 0x3e3940, 9.5)
-      box(x - 0.17, (y + h) / 2, 0.05, x + 0.17, (y + h) / 2 + 0.05, 0.09, metal)
+    inset(6.2, 7.7)
+    inset(8.94, 11.05)
+    pier(l, r, -1, 2.91)
+    panel(f, l, 2.91, r, 3.4, 0, stone)
+    for (const [y, h, from] of [[3.4, 5.03, 0], [7.7, 8.94, back], [11.05, 14.15, back]]) {
+      rectReveal(f, l, y, r, h, { from, to: pane, color: shadow })
+      panel(f, l, y, r, h, pane, 0x32303a, 9.5)
     }
-    for (const t of [x - 0.23, x + 0.19]) box(t, 5.85, 0, t + 0.04, 14.15, 0.08, red)
+    sashFrame(f, l, 11.05, r, 14.15, { rails: [0.075, pane, -0.17, 0x211f22], at: [12.04, 13.02] })
   }
+  pier(edge, w, -1, 16.9)
 }
 
 function parapet({ box, length: w }) {
@@ -186,11 +220,12 @@ export function draw(batch, { ring, fit }) {
       entrance(f, fit)
       windows(f)
     } else {
-      const height = turretZone ? 16.9 : 15.46
-      f.brick([[0, -1], [f.length, -1], [f.length, height], [0, height]])
-      f.box(0, -0.5, 0, f.length, 1.81, 0.1, stone)
       if (turretZone) turret(f, i === 2 || i === 6)
-      else f.box(0, 15.44, -0.31, f.length, 15.69, 0.14, stone)
+      else {
+        f.brick([[0, -1], [f.length, -1], [f.length, 15.46], [0, 15.46]])
+        f.box(0, 15.44, -0.31, f.length, 15.69, 0.14, stone)
+      }
+      f.box(0, -0.5, 0, f.length, 1.81, 0.1, stone)
     }
     if (turretZone) parapet(f)
   }

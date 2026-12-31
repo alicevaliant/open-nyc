@@ -1,4 +1,7 @@
 import { rowFrame } from '../../row-frame.js'
+import { archHead } from '../../kit/arches.js'
+import { turned } from '../../kit/profiles.js'
+import { rakeBands } from '../../kit/rake.js'
 import { panel } from '../../kit/panel.js'
 import { TILE } from '../../geo.js'
 import { lettering } from '../../lettering.js'
@@ -62,13 +65,75 @@ function curve({ face }, x, y, rad, rise, width, z, color, lo = 0, hi = Math.PI)
   }
 }
 
-function gate(frame, x, central) {
+// The shorter order belongs to the three gates, not to the four tall pilasters.
+function column(frame, x) {
+  const { box } = frame
+  box(x - 0.26, 0, 0, x + 0.26, 1.93, 0.31, granite)
+  box(x - 0.24, 1.93, 0, x + 0.24, 2.03, 0.37, light)
+  turned(frame, x, 0.14, {
+    segments: 8, color: light,
+    profile: [[2.03, 0.2], [2.09, 0.22], [2.16, 0.18], [5.12, 0.16], [5.19, 0.22], [5.24, 0.22]],
+  })
+  box(x - 0.25, 5.24, 0, x + 0.25, 5.34, 0.39, light)
+}
+
+// The side lights cut through the curved hoods. Stop both arcs at the jambs.
+function brokenHood(frame, x) {
   const { box, face } = frame
+  const r = 0.43
+  box(x - 1.36, 3.33, 0, x + 1.36, 3.55, 0.29, light)
+  for (const s of [-1, 1]) {
+    const at = (i, dy, z) => {
+      const t = i / 8
+      return [x + s * (r + 0.93 * t), 4.06 - 0.19 * t - 0.32 * t * t + dy, z]
+    }
+    for (let i = 0; i < 8; i++) {
+      face([at(i, 0, 0), at(i + 1, 0, 0), at(i + 1, 0, 0.25), at(i, 0, 0.25)], shade)
+      face([at(i, 0, 0.25), at(i + 1, 0, 0.25), at(i + 1, 0.13, 0.25), at(i, 0.13, 0.25)], light)
+      face([at(i, 0.13, 0.25), at(i + 1, 0.13, 0.25), at(i + 1, 0.13, 0), at(i, 0.13, 0)], limestone)
+    }
+    for (const [i, z] of [[0, 0.14], [8, 0]]) {
+      face([at(i, 0, z), at(i, 0, 0.25), at(i, 0.13, 0.25), at(i, 0.13, z)], joint)
+    }
+    const a = x + s * (r + 0.09)
+    box(a - 0.09, 3.97, 0, a + 0.09, 4.84, 0.14, limestone)
+  }
+  panel(frame, x - r, 3.97, x + r, 4.84, 0.035, 0x293031, 9.375)
+  box(x - r, 3.84, 0, x + r, 3.97, 0.28, limestone)
+  box(x - 0.65, 4.84, 0, x + 0.65, 5.03, 0.19, limestone)
+}
+
+function highHood(frame, x) {
+  const { box, face } = frame
+  archHead(frame, { x, spring: 5.82, radius: 1.34, rise: 1.11, segments: 20 }, ({ fan, band }) => {
+    fan(0.025, joint)
+    band(0, 0.025, 0, 0.2, shade)
+    band(0, 0.2, 0.39, 0.2, light)
+    band(0.39, 0.2, 0.47, 0.29, limestone)
+    band(0.47, 0.29, 0.47, 0, shade)
+  })
+  panel(frame, x - 1.34, 4.27, x + 1.34, 5.82, 0.025, joint)
+  box(x - 1.34, 4.27, 0, x + 1.34, 4.56, 0.32, limestone)
+  face([[x - 1.34, 4.56, 0.08], [x + 1.34, 4.56, 0.08], [x, 5.4, 0.08]], shade)
+  for (const s of [-1, 1]) {
+    const a = x + s * 1.54
+    box(a - 0.2, 5.33, 0, a + 0.2, 5.72, 0.24, limestone)
+    box(a - 0.25, 5.72, 0, a + 0.25, 5.82, 0.34, light)
+    const edge = x + s * 1.34
+    rakeBands(frame, [edge, 4.56], [x, 5.4], [[0, 0.16, 0.29, light]], { back: 0 })
+    face([[edge, 4.56, 0], [edge, 4.56, 0.29], [edge, 4.72, 0.29], [edge, 4.72, 0]], joint)
+    face([[edge, 4.56, 0.08], [x, 5.4, 0.08], [x, 5.4, 0.29], [edge, 4.56, 0.29]], shade)
+  }
+}
+
+function gate(frame, x, central) {
+  const { box } = frame
   const r = central ? 0.96 : 0.98, h = central ? 3.94 : 3.08
   const l = x - r, u = x + r
   panel(frame, l, 0.18, u, h, -0.23, oak)
   box(l - 0.12, 0, -0.25, u + 0.12, 0.18, 0.27, granite)
-  box(l, h, -0.24, u, h + 0.17, 0.14, light)
+  box(l, h, -0.24, u, h + 0.16, 0.14, light)
+  box(l - 0.16, h + 0.16, 0, u + 0.16, central ? 4.27 : 3.33, 0.18, limestone)
   for (const a of [l - 0.16, u]) box(a, 0.1, -0.24, a + 0.16, h + 0.16, 0.13, limestone)
   for (const dir of [-1, 1]) {
     const center = x + dir * r / 2
@@ -87,20 +152,9 @@ function gate(frame, x, central) {
     box(a - 0.053, 1.31, -0.21, a + 0.053, 1.4, -0.08, light)
   }
   box(x - 0.02, 0.18, -0.23, x + 0.02, h, -0.205, dark)
-  box(l - 0.27, h + 0.21, 0, u + 0.27, h + 0.33, 0.27, light)
-  if (central) {
-    curve(frame, x, 5.72, 1.48, 1.36, 0.25, 0.2, light)
-    curve(frame, x, 5.72, 1.73, 1.61, 0.08, 0.26, limestone)
-    face([[x - 1.24, 4.32, 0.07], [x + 1.24, 4.32, 0.07], [x, 5.28, 0.07]], shade)
-    for (const s of [-1, 1]) {
-      const a = x + s * 1.28
-      face([[a, 4.32, 0.24], [x, 5.27, 0.24], [x, 5.5, 0.24], [a, 4.51, 0.24]], light)
-    }
-  } else {
-    for (const a of [0.03, 1.94]) curve(frame, x, 3.41, 1.18, 0.53, 0.11, 0.22, light, a, a + 1.17)
-    box(x - 0.55, 3.89, 0, x + 0.55, 4.98, 0.09, shade)
-    panel(frame, x - 0.42, 3.98, x + 0.42, 4.83, 0.1, 0x293031, 9.375)
-  }
+  for (const s of [-1, 1]) column(frame, x + s * (central ? 1.51 : 1.6))
+  if (central) highHood(frame, x)
+  else brokenHood(frame, x)
 }
 
 function facade(frame) {
@@ -146,16 +200,12 @@ function facade(frame) {
   }
   for (const x of [7.8, 12.25, 16.63, 21.08]) {
     for (const [width, y, top, depth, color] of [
-      [1.07, 0, 0.31, 0.54, granite], [0.89, 0.31, 1.77, 0.43, granite], [0.99, 1.77, 1.96, 0.5, light],
+      [1.07, 0, 0.31, 0.54, granite], [0.89, 0.31, 1.55, 0.43, granite],
+      [1, 1.55, 1.68, 0.51, granite], [0.91, 1.68, 1.85, 0.44, limestone], [0.99, 1.85, 1.96, 0.5, light],
       [0.68, 1.96, 7.37, 0.39, limestone], [0.83, 5.32, 5.43, 0.44, light], [1, 7.29, 7.53, 0.54, light],
       [0.78, 9.03, 10, 0.34, limestone], [1, 9.96, 10.15, 0.49, light], [0.54, 10.15, 13.97, 0.25, limestone],
       [0.72, 13.86, 14.04, 0.37, light],
     ]) box(x - width / 2, y, 0, x + width / 2, top, depth, color)
-    for (const dx of [-0.48, 0.48]) {
-      const a = x + dx
-      box(a - 0.088, 1.95, 0, a + 0.088, 5.32, 0.21, light)
-      box(a - 0.13, 5.23, 0, a + 0.13, 5.36, 0.27, shade)
-    }
   }
   for (const [y, top, depth, color] of [[7.53, 8.54, 0.36, limestone], [8.54, 8.67, 0.48, shade],
     [8.67, 8.99, 0.56, light], [9.93, 10.07, 0.22, light]]) box(6, y, 0, 22.83, top, depth, color)

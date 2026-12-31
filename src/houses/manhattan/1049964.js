@@ -1,4 +1,6 @@
 import earcut from 'earcut'
+import { traceryBar } from '../../kit/rake.js'
+import { roundel } from '../../kit/roundels.js'
 import { lettering } from '../../lettering.js'
 import { rowFrame } from '../../row-frame.js'
 
@@ -82,10 +84,16 @@ function bar({ face }, [x, y], [u, v], w, z, color) {
 function rose(f, holes, x, y, r, large) {
   const ring = (radius, n = 36) => circle(x, y, radius, n)
   opening(f, holes, ring(r), 0.23, glass, 9.375)
-  strip(f, ring(r), ring(r + 0.12), 0.018, pale, true)
+  roundel(f, { x, y, segments: 36, clockwise: true }, ({ band }, i) => {
+    // Smooth surround high on the nave, radially cut stone on the west wheel.
+    const rim = large ? r + 0.18 : r + 0.11
+    band(r, 0, r, 0.07, bone)
+    band(r, 0.07, rim, 0.07, large || i % 2 ? pale : bone)
+    band(rim, 0.07, rim, 0, bone)
+  })
   strip(f, ring(r - 0.08), ring(r), -0.154, shade, true)
   if (!large) {
-    for (const p of ring(r, 12)) bar(f, [x, y], p, 0.032, -0.18, iron)
+    for (const p of ring(r, 12)) bar(f, [x, y], p, 0.05, -0.18, 0x968470)
     return
   }
   for (let i = 0; i < 6; i++) {
@@ -111,24 +119,57 @@ function lancet(x, b, spring, width, rise) {
   return arc
 }
 
-function portal(f, holes, x, shoulder, r, rise, red) {
+// Sweep the moulding around the same pointed opening as the cut in the wall.
+// Each course ends at [outward offset, projection, material].
+function moulding({ face }, curve, [offset, z], courses) {
+  let edge = curve(offset)
+  for (const [width, depth, color] of courses) {
+    const next = curve(width)
+    for (let i = 1; i < edge.length; i++) {
+      face([[...edge[i - 1], z], [...edge[i], z], [...next[i], depth], [...next[i - 1], depth]], color)
+    }
+    edge = next
+    z = depth
+  }
+  return edge
+}
+
+function fanlight(f, x, y) {
+  // A red six-point frame and small pale cross, unlike the vertical lights
+  // above the main doors. The tree hides the bottom of the second triangle.
+  const pts = circle(x, y, 0.53, 6)
+  for (let i = 0; i < pts.length; i++) {
+    traceryBar(f, pts[i], pts[(i + 2) % 6], 0.107, 0.06 + i * 0.004, oak, { back: 0, shade: 0x602626 })
+  }
+  f.box(x - 0.027, y - 0.2, 0, x + 0.027, y + 0.17, 0.04, bone)
+  f.box(x - 0.123, y - 0.005, 0, x + 0.123, y + 0.048, 0.05, bone)
+}
+
+function portal(f, holes, x, shoulder, r, rise, main) {
   const curve = (a) => lancet(x, 0.09, shoulder, r + a, rise + a)
-  opening(f, holes, curve(0), 0.38, red ? oak : shade, 0)
+  sheet(f, curve(0), [], -0.38, main ? oak : shade)
+  holes.push(moulding(f, curve, [0, -0.38], [
+    [0, -0.25, shade], [0.068, -0.23, bone], [0.068, -0.15, 0xab9c8b],
+    [0.14, -0.125, stone], [0.14, -0.046, 0xc3b6a5], [0.225, 0, pale],
+  ]))
   const inset = forward(f, -0.36)
   const t = shoulder - 0.05
-  sheet(inset, lancet(x, t, shoulder, r - 0.05, rise - 0.1), [], 0, iron, 9.375)
-  for (let i = -2; i <= 2; i++) {
-    const a = x + i * r * 0.33
-    inset.box(a - 0.03, t, 0, a + 0.03, t + (rise - 0.09) * (1 - Math.abs(i) * 0.19), 0.055, oak)
-  }
+  const glassRadius = r - 0.05, glassRise = rise - 0.1
+  sheet(inset, lancet(x, t, shoulder, glassRadius, glassRise), [], 0, iron, 9.375)
+  if (main) {
+    for (const i of [-3, -1, 1, 3]) {
+      const dx = i * glassRadius / 5
+      const u = 1 - Math.sqrt(1 - Math.abs(dx) / glassRadius)
+      const top = shoulder + glassRise * (1 - u ** 1.3)
+      inset.box(x + dx - 0.04, t, 0, x + dx + 0.04, top, 0.068, oak)
+    }
+  } else fanlight(inset, x, shoulder + 0.57)
   inset.box(x - r, t - 0.08, 0, x + r, t + 0.04, 0.074, oak)
   for (const a of [x - r, x]) {
     inset.box(a + 0.016, 0.1, -0.01, a + r - 0.016, t - 0.1, 0.034, oak)
+    if (main) inset.box(a + 0.1, 1.48, 0.03, a + r - 0.1, 1.61, 0.082, 0x712928)
     for (const y of [0.26, t - 0.34]) inset.box(a + 0.1, y, 0.03, a + r - 0.1, y + 0.06, 0.072, 0xb34b3d)
     for (const u of [a + 0.1, a + r - 0.16]) inset.box(u, 0.32, 0.03, u + 0.06, t - 0.34, 0.07, 0x692727)
-  }
-  for (let i = 0; i < 3; i++) {
-    strip(f, curve(i * 0.075), curve((i + 1) * 0.075), 0.018 + i * 0.03, i === 1 ? bone : pale)
   }
   f.box(x - r - 0.23, -0.15, -0.4, x + r + 0.23, 0.09, 0.17, bone)
 }
@@ -154,7 +195,8 @@ function shaft({ face }, x, z, radius, bottom, top) {
 function belfry(f, { spire }) {
   const loop = [], { length: w, box, face } = f, front = forward(f, 0.88)
   const l = 8.42, x = (l + w) / 2
-  portal(front, loop, x, 2.22, 0.97, 1.5, false)
+  // Keep the outer stone point at 3.72 m above grade.
+  portal(front, loop, x, 2.08, 0.97, 1.415, false)
   const crown = circle(x, 7.57, 0.59, 24)
   const light = [[x - 0.59, 4.94], ...crown.slice(18), ...crown.slice(0, 7), [x + 0.59, 4.94]]
   opening(front, loop, light, 0.22, glass, 9.375)
@@ -224,8 +266,11 @@ function west(f) {
 function sanctuary(f, outline) {
   const { box } = f, holes = []
   rose(f, holes, 5.91, 9.82, 1.43, true)
-  const a = lancet(5.91, 7.86, 8.11, 2.43, 4.58)
-  strip(f, a, lancet(5.91, 7.86, 8.11, 2.59, 4.84), 0.085, bone)
+  const hood = (a) => lancet(5.91, 7.96, 8.11, 2.25 + a, 4.5 + a)
+  moulding(f, hood, [0, 0], [
+    [0.075, 0.075, bone], [0.145, 0.075, stone], [0.18, 0.19, 0xb9aa96],
+    [0.34, 0.19, pale], [0.34, 0, bone],
+  ])
   for (const x of [5.18, 5.91, 6.64]) opening(f, holes, rect(x - 0.23, 15.54, x + 0.23, 16.19), 0.16, iron, 0)
   opening(f, holes, rect(7.87, 0.69, 8.29, 2.21), 0.18, iron, 9.375)
   sheet(f, outline, holes, 0, stone)

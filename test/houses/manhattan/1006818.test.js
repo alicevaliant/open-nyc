@@ -39,3 +39,20 @@ test('church preserves the open portico, nave ridge, stepped tower and lower rea
   assert.ok(Math.abs(top(15, 20).y - 13.5) < 0.1)
   near(top(14, 38).y, 13.1)
 })
+
+test('paired porch lights sit behind returned arches and four projecting fascia breaks', () => {
+  // Top moulding over the paired shafts steps back across each open bay.
+  for (const x of [0.6, 5.7, 11.84, 17.1]) near(front(x, 6.08).z, 0.5)
+  for (const x of [3, 8.85, 14.7]) near(front(x, 6.08).z, 0.28)
+  for (const x of [5.695, 11.843]) {
+    near(front(x, 4.55).z, -0.17) // inset glass above the flower
+    near(front(x, 4.98).z, 0.1) // projecting key
+    for (const side of [-1, 1]) {
+      near(front(x + side * 0.51, 3.6).z, -0.19)
+      near(front(x + side * 0.59, 3.6).z, -0.04)
+    }
+  }
+  // Only the left-hand light has a second bloom.
+  near(front(5.59, 2.95).z, -0.06)
+  assert.ok(front(11.84, 2.95).z < -0.1)
+})

@@ -101,7 +101,7 @@
         559,
         653
       ],
-      "observed": "Three glass levels on a dark base with projecting vertical divisions. Open terrace and pale round supports under another glass storey with narrow upper and lower bands. Beyond it a pale slab with a glass slit, glazed return and grille. On Madison: salmon panels, wide cream piers, trios of short lights, a pair of tall gridded recesses, high lights at top."
+      "observed": "Three glass levels on a dark base with projecting vertical divisions and dark bands roughly a quarter-storey deep below the floor edges. The low rail turns onto Jefferson, with a second pale round pier to the left of the corner. Open terrace and pale round supports under another glass storey with narrow upper and lower bands. The central glass strip here is paler than the glazing below the terrace. Beyond it a pale slab with a glass slit, glazed return and grille. On Madison: salmon panels, wide cream piers, trios of short lights, a pair of tall gridded recesses, high lights at top."
     }
   ],
   "fit": {
@@ -219,10 +219,10 @@
         0.04
       ]
     ],
-    "image": "Full preview. Near cap corners clockwise [208,214],[378,336],[380,405],[206,313]. Ten recessed bays after rectifying [366,129],[518,323],[532,492],[386,443] to 880×430. A perspective check of tower, cap and lower corner returned the pale tower peak within 5 px, cap base about 6–8 px high. Lowered the soffit from 13.6 to 13.4 m; kept the measured 18.14 m top. The main wall plane implies ~3.5 m spacing of the short lights."
+    "image": "Full preview. Near cap corners clockwise [208,214],[378,336],[380,405],[206,313]. Rectifying this cap face to 844×190 gives 16 interior mullions from x ≈ 24 to 816, with about half a bay at either end. The corner and next Jefferson pier centre near [177,341] and [100,359]; a perspective fit to the cap and tower edges puts their axes at [177,341] and [98,358] at 12.3 m. Ten recessed bays after rectifying [366,129],[518,323],[532,492],[386,443] to 880×430. A perspective check of tower, cap and lower corner returned the pale tower peak within 5 px, cap base about 6–8 px high. Lowered the soffit from 13.6 to 13.4 m; kept the measured 18.14 m top. The main wall plane implies ~3.5 m spacing of the short lights."
   },
   "caveats": [
     "Partial Jefferson and Madison elevations. The dated picture shows fencing at the far end; obscured glazing repeats the nearer divisions. No entrance claims.",
-    "Approximate orthogonal massing: corrected the map’s uniform 54 m with inset laser sections. Minor parapets and roof plant simplified, rear and east elevations unobserved. No ground slope in viewer; the lower plinth and terrace depths are estimates."
+    "Approximate orthogonal massing: corrected the map’s uniform 54 m with inset laser sections. Minor parapets and roof plant simplified, rear and east elevations unobserved. No ground slope in viewer; the lower plinth and terrace depths are estimates. The Jefferson terrace return, its back glazing and the continuation of the dark bands behind trees are inferred from the visible corner."
   ]
 }

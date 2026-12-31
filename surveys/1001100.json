@@ -61,17 +61,17 @@
         500,
         621
       ],
-      "observed": "Central pale facade only. Dark slit lights flank a tall entry between wider multi-pane windows. A relief belt below three pedimented groups; four broad piers hold long vertical dark window fields. Short bracketed row above the large capitals, then three upper triplets. The adjoining rusticated facades are excluded."
+      "observed": "Central pale facade only. Dark slit lights flank a tall entry between wider multi-pane windows. Above the relief belt, three groups of three lights. At left and right the small triangular hood spans only the middle light and its supports. A raised ornament interrupts the center hood; below it a projecting ledge casts three dark shadows. Four broad piers hold long dark window fields with heavier rails partway up. The left field shows a wide central sash between narrower panes and a rounded light at the head. Short bracketed row above the large capitals, then three upper triplets. The adjoining rusticated facades are excluded."
     }
   ],
   "fit": {
-    "front": "At x=219 and 352 in the print, grade near y=550 and 490. Tall dark fields read at x=239–269, 286–307 and 322–340. Using far/near vertical scale 0.67, project station s in metres to 219+133s/(s+0.67(22.98−s)). The fitted opening edges project to 240–268, 287–307 and 322–340. Enlargement resolved the separate narrow sidelights and short upper row; both were added after the first pass.",
+    "front": "At x=219 and 352 in the print, grade near y=550 and 490. Tall dark fields read at x=239–269, 286–307 and 322–340. Using far/near vertical scale 0.67, project station s in metres to 219+133s/(s+0.67(22.98−s)). The fitted opening edges project to 240–268, 287–307 and 322–340. Enlargement resolved the separate narrow sidelights and short upper row; both were added after the first pass. With that projection the three hood peaks fall at (255,399), (297,396) and (331,393), compared with about (256,395) and (332,392) for the outer peaks in the print. The left hood spans roughly x=245–265 within a group about x=239–270.",
     "vertical": "Anchor the 32.57 m ledge at y=197 on the near edge. Linear height projection there places the 36.55 m course at y=154 (print about 150), the relief belt top at 447 (about 444); far edge projections 225 and 421. This is a rough two-edge reading, not a calibrated camera.",
     "laser": "USGS lidar; local x along Broadway from left, d inward, metres. Class 2 x 0–23, d −6 to −1: median 10.01 m (101). Facade bands x 0–23 at d −1 to 0, elevations 42–44: median 42.58 (17); d −1 to 0.4 at 46–48: 46.555 (14). Elevation medians for roof patches [x;d;elevation]: [2–22;0–1;55–68] 62.74 (63), [2–22;13–19;60–68] 64.91 (304), [8–14;6–10;60–80] 69.89 (67), [25–30;18–26;38–58] 43.295 (132), [25–30;31–38;47–72] 62.49 (100). Subtract grade and place at city sidewalk −0.68."
   },
   "caveats": [
     "The photograph dates to 1906. The taller laser envelope is not the pictured silhouette. This combines an archival reading of the Broadway order with later measured massing, not a claim about present glazing or survival of the decorations.",
     "The model stops detailing above the attic triplets. The upper extension, returns and rear have no fitted openings. Slabs, split lines and rectangular roof plant approximate uneven surfaces; the transition above the historical cornice is unresolved.",
-    "The print is monochrome. Colors, relief, muntins, hidden foot of the door, frieze spacing and stylized roundels are interpretations. The curb view concentrates on the base and tall bays, cropping the top and part of the threshold."
+    "The print is monochrome. Colors, relief, muntins, hidden foot of the door, frieze spacing and stylized roundels are interpretations. The central hood repeats the outer form without the carving. The ledge section and supports are inferred from shadow, and the left sash pattern and rounded head are repeated across the less legible bays. The curb view concentrates on the base and tall bays, cropping the top and part of the threshold."
   ]
 }

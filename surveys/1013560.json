@@ -53,11 +53,11 @@
         960,
         720
       ],
-      "observed": "Left return and main south elevation: pale coursed base, service door at left, five arched portals behind a dark deep marquee; rust-brown upper wall with five narrow round heads, two tiers of plain windows, five small balconies with paired round heads under pale arch bands, small square vents, attic and a right oval relief. Bright washout hides the upper left."
+      "observed": "Left return and main south elevation: pale coursed base, service door at left, five arched portals behind a dark deep marquee; rust-brown upper wall with five narrow round heads, two tiers of plain windows, five small balconies with paired round heads under pale arch bands, small square vents, attic and a right oval relief. The pale gallery hoods step back to a solid field over each pair. Four panels show on the clearer balcony fronts; pale drops hang between bays. Above the portals are five vertical reliefs and dark rectangles at the ends, not five open windows. Bright washout hides the upper left."
     }
   ],
   "fit": {
-    "front": "Approximate 31.61 × 37.04 m rectification; extrapolate left roof corner and feet behind cars. Base of lower upper-storey arches at 12.25–12.52 m, paired arch crowns at 28.43–28.79 m and attic string near 30.74 m. Regularize rhythm to 4 m.",
+    "front": "Approximate 31.61 × 37.04 m rectification; extrapolate left roof corner and feet behind cars. Base of lower upper-storey arches at 12.25–12.52 m, paired arch crowns at 28.43–28.79 m and attic string near 30.74 m. Regularize rhythm to 4 m. The gallery heads spring near 26.9 m; the dark rectangles near (342,473) and (620,511) px map to about 7.9 and 25 m across the base; modeled centers project within 3 px on that plane.",
     "planePx": [
       [
         174,
@@ -88,7 +88,7 @@
     "rear": 38.43
   },
   "caveats": [
-    "Date is camera metadata; original upload 24 January 2008. Car, tree, shadows and highlight loss: infer missing details by repetition, not an inscription or a current tenant reading. Marquee and entrance subdivisions simplified.",
+    "Date is camera metadata; original upload 24 January 2008. Car, tree, shadows and highlight loss: infer missing details by repetition, not an inscription or a current tenant reading. Marquee and entrance subdivisions simplified. Dark rectangles treated as shallow panels, function unclear. Balcony returns, relief profiles and depths inferred; repeat the clearer gallery bays across the washed-out area.",
     "Map frontage narrower than the city outline. Keep the map seams and the separate 20 m and 83 m parts. Parapets, trim, roof transitions and low rear edges approximate; side walls and rear openings not surveyed."
   ]
 }

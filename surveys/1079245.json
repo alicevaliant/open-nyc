@@ -45,7 +45,7 @@
         1102
       ],
       "sha256": "8b183c35a39a73624d5ac39215edd31243329483e0659dfde90214bcd3f87c8a",
-      "observed": "View from the southeast at Mosco Street. Three pointed arches above the canopies, tall tracery with roundels over paired lights. Brown corner strips, contrasting window surrounds, rusticated gray field and deep corbelled cornices. Raking molding returns into central belfry with green metal roof. Shorter dark-red hood at left, longer canopy and street furniture crossing right entry. Three very tall south windows in view. Commons description dated April 3; camera EXIF April 2, uploaded April 4.",
+      "observed": "View from the southeast at Mosco Street. Three pointed arches above the canopies. At left, paired round-headed lights meet beneath a large circle near (520,647) and a smaller loop near (518,620). A wider curve sweeps behind the large circle. Brown corner strips, contrasting window surrounds, rusticated gray field and deep corbelled cornices. Raking molding returns into central belfry with green metal roof. Shorter dark-red hood at left, longer canopy and street furniture crossing right entry. Three very tall south windows in view. In the nearest, two strong shafts divide the glass into three lights. The center rises higher, with circles over the shorter outer lights. Another triplet starts under the broad transom near rows 871–904. Commons description dated April 3; camera EXIF April 2, uploaded April 4.",
       "controlsPx": [
         [
           395,
@@ -124,7 +124,7 @@
       9.6,
       14.85
     ],
-    "projection": "Photo controls clockwise from the left eave to inferred grade, using an 18.5 × 12.1 m wall from the laser eaves rather than stretching to the full 19.55 m map width. Check tuples [x, height, u, v] on the two exposed wings. Mosco heads near [276,611], [149,664], [48,711]; approximate perspective fit with equal intervals and common spring height."
+    "projection": "Photo controls clockwise from the left eave to inferred grade, using an 18.5 × 12.1 m wall from the laser eaves rather than stretching to the full 19.55 m map width. Check tuples [x, height, u, v] on the two exposed wings. Mosco heads near [276,611], [149,664], [48,711]; approximate perspective fit with equal intervals and common spring height. Rectifying the left Mott opening puts the circles near heights 10.1 and 10.8 m. Using the same vertical vanishing point and Mosco head and sill near rows 611 and 1060 gives transom edges near 5.5 and 4.8 m."
   },
-  "caveats": "Nave only. Feature 2478429440 remains generated, including its vertical shaft in the central bay, not a fitted entry or steeple. Rear and north elevation unobserved. South depths estimated; no repeat beyond the crop. Uncertain foot of wall, trim profiles, radii, color, glass and obscured doors. Hoods reduced to short projections over the two flanking openings. Date differs by one day between Commons and EXIF."
+  "caveats": "Nave only. Feature 2478429440 remains generated, including its vertical shaft in the central bay, not a fitted entry or steeple. Rear and north elevation unobserved. South depths estimated; repeat the clearest tracery on each wall only within the visible bays. Rounded heads, ring profiles and bar spacing simplified; glass pattern unresolved. Uncertain foot of wall, trim profiles, radii, color, glass and obscured doors. Hoods reduced to short projections over the two flanking openings. Date differs by one day between Commons and EXIF."
 }

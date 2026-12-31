@@ -61,7 +61,7 @@
         835
       ],
       "sha256": "6fef95c83efad60df8eda8171fc72777fd41342f27737096fa0cd9433fc73c80",
-      "observed": "Upper shaft only. Three successive rows of raking blue shoulders, each in three sections stepping up toward the right. Dark uprights isolate repeated pairs of blue lights, with narrow low rails, occasional single and triple end groups and seven window rows between successive rakes. A horizontal grille projects above the low end of the crown. The fin is visible beyond; no entrance, street or complete side is shown.",
+      "observed": "Upper shaft only. Three successive rows of raking blue shoulders, each in three sections stepping up toward the right. Dark uprights isolate repeated pairs of blue lights, with narrow low rails, occasional single and triple end groups and seven window rows between successive rakes. Two transverse seams cross the finer ribs on the rakes. On the upper left rake at x = 163 they fall near y = 274 and 262 between folds at 278 and 257. The left return is much paler than the blue front, with faint horizontal divisions and stronger lines at the setbacks. A horizontal grille projects above the low end of the crown. The fin is visible beyond; no entrance, street or complete side is shown.",
       "dateNote": "Camera metadata 7 October 2008; description October 2008, transferred to Commons October 2009.",
       "shouldersPx": [
         [
@@ -127,5 +127,5 @@
       ]
     }
   ],
-  "caveats": "Partial upper north elevation, not current conditions. The photograph cuts off within the lowest modeled tier. Pattern continued a short way down; lowest floors and other walls use generic glass. Unmeasured side setbacks, screen depth, lower rake depths and colors are approximate. Mechanical surfaces simplified. The map fin is displaced toward the middle relative to the scan and photograph: ten returns over 175 m have median x 31.68 m, d 27.78 m, height 187.58 m, while its map ring spans x 17.2–26.1 m. No change to that part or attempt to duplicate it."
+  "caveats": "Partial upper north elevation, not current conditions. The photograph cuts off within the lowest modeled tier. Pattern continued a short way down; lowest floors, rear and west return use generic glass. Unmeasured side setbacks, screen depth, lower rake depths and colors are approximate. Seam spacing repeats the upper left reading; widths and tint are approximate. The lighter east return suggests reflected sky, not a measured change of material. Floor lines there follow the front pitch and continue behind the foreground obstruction. Mechanical surfaces simplified. The map fin is displaced toward the middle relative to the scan and photograph: ten returns over 175 m have median x 31.68 m, d 27.78 m, height 187.58 m, while its map ring spans x 17.2–26.1 m. No change to that part or attempt to duplicate it."
 }

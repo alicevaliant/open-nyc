@@ -47,3 +47,24 @@ test('Madison: glass over an open terrace, set-back tower and two distinct roof 
   near(hit(16.31, 23, 4).kind, 9.375)
   near(hit(19, 23, 4).d, -4.65)
 })
+
+test('Jefferson: the glazed rail and open terrace turn past a second round pier', () => {
+  const west = (y, z) => hit(-25, y, z, 1, 0, 0)
+  near(west(11.35, -9.2).kind, 9.375)
+  near(west(12.2, -9.2).distance, 6.274)
+  near(west(12.2, -6.6).distance, 4.07)
+  assert.ok(west(12.2, -6.3).distance > 4.18)
+  assert.equal(west(12.2, -4), undefined)
+})
+
+test('Madison: sixteen interior fins with half lights at the cap ends; dark heads below', () => {
+  const pitch = 21.1 / 16
+  for (let i = 0; i < 16; i++) {
+    near(hit(-21.1 + (i + 0.5) * pitch + 0.03, 16, 4).d, 1.074)
+    near(hit(-21.1 + (i + 0.25) * pitch, 16, 4).kind, 9.375)
+  }
+  for (const y of [4.25, 7.64, 10.46]) {
+    near(hit(-19.9, y - 0.4, 4).kind, 0)
+    near(hit(-19.9, y - 1, 4).kind, 9.375)
+  }
+})

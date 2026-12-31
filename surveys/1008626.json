@@ -37,7 +37,7 @@
         667
       ],
       "sha256": "be397b6bc34cffcb04f7fe82ae0eb5f5cf948570ae8bb533505895c12c95af1a",
-      "observed": "Red-pink panelled stone, projecting full-height ribs, deeply shaded square-ended top slots across nine bays on the south face. Blind vertical strips and five emphatic central recesses over a continuous beam. Five narrower dark ground recesses and a much wider split service opening to the right. Three solid bays turn the corner before a stack of windows. Cars, tree and frame mask thresholds and the top corner.",
+      "observed": "Red-pink panelled stone, projecting full-height ribs, deeply shaded square-ended top slots across nine bays on the south face. Blind vertical strips and five emphatic central recesses over a continuous beam. Five narrower dark ground recesses and a much wider split service opening to the right. Pale triangular feet above the beam line up with narrower dark cuts among the head slots. Each of the five deep strips has a pair of shadows at its head. Three blind strips turn the corner before a stack of windows; at street level, dark low openings are visible below the second and third strips. Cars, tree and frame mask thresholds and the top corner.",
       "controlsPx": [
         [
           37,
@@ -62,11 +62,11 @@
     "spanM": 57.38,
     "height": 43.68,
     "bays": 9,
-    "grid": "920 × 720 rectified south plane; centres start near 70 px and repeat at ~96.5 px. Upper dark openings approximately 50 px wide, y=32–65. Beam y=594–625, service opening x≈710–862. Proportions transferred onto model height.",
+    "grid": "920 × 720 rectified south plane; centres start near 70 px and repeat at ~96.5 px. Upper dark openings approximately 50 px wide, y=32–65. Beam y=594–625, service opening x≈710–862. At the beam the pale foot above the split opening spans roughly x=770–790; the narrow dark cut below the beam at its right jamb spans x=870–895. Proportions transferred onto model height.",
     "laser": "USGS NY_NewYorkCity EPT. Local x eastwards on West 3rd from southwest corner, z outward. Approximate class 2 grade 9.36 m (280 returns x=1–55 m, z=1–7). South exposed roof just inside perimeter, x=2–55 m, z=−2 to −1: median elevation 54.37 m (134 class 1). Odd one-metre checkerboard cells fitted 54.38 m; 65 held-out points median absolute error 0.06 m, all within 0.5 m. North strip 54.31 m. Raised central roofs separate, medians 57.15 and 60.31 m. Exposed roof about 45.0 m above grade; illustrated roof held down to 43.68 m to meet the generated rooftop parts at world y=43."
   },
   "caveats": [
-    "Partial study of West 3rd Street and southeast return. Camera perspective, partly cropped corner and base extrapolated. Stone joints, relief depths, door panels and colors estimated. East rhythm continued beyond photograph; north and west windows schematic.",
+    "Partial study of West 3rd Street and southeast return. Camera perspective, partly cropped corner and base extrapolated. Coved stone profiles, their reflection around the corner and the height of the low east openings are estimates from shadows and splays. Stone joints, relief depths, door panels and colors estimated. East rhythm continued beyond photograph; north and west windows schematic.",
     "Map stacks starting at 43 m retained unchanged (features 3222218340, 3222218310, 3222218292 and 3222218402). Map deck about 1.3 m below laser estimate relative to grade."
   ]
 }

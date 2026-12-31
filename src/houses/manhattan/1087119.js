@@ -1,44 +1,81 @@
 import earcut from 'earcut'
+import { panel } from '../../kit/panel.js'
+import { rectReveal } from '../../kit/sash.js'
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
 
 const grade = -0.68
 const spandrel = 0x93c9c8, rail = 0xc2dfd8, joint = 0x38646e
 
-// The photographed wall changes its rhythm at the warm strip. The lower
-// ribbons are taller and further apart; the screen tightens toward the crown.
+// A deeper dark pair repeats the run of three just below the crown. Below
+// the warm strip, a taller ribbon interrupts the four short ones above it.
+function halfHeight(center, high, dark, front) {
+  if (dark) return front ? 1.43 : 1.53
+  if (high) return 1.04
+  if (center < 10) return 2.36
+  if (!front) return 1.44
+  if (center === 76.9) return 1.78
+  if (center === 71.1 || (center >= 82 && center <= 98)) return 1.19
+  if (center >= 38 && center <= 66) return 1.6
+  return 1.44
+}
+
+// First wide bay alone: the pale division falls on the second mullion.
+const splitRows = new Set([71.1, 82.3, 87.6, 93, 173.1, 176.6])
+
 function curtain(frame, fit, bays, front) {
-  const { face, box, length } = frame
+  const { box, length } = frame
   const pitch = length / bays
-  const panel = (x, y, r, t, z, color, kind = 0) =>
-    face([[x, y, z], [r, y, z], [r, t, z], [x, t, z]], color, kind)
   const rows = [...fit.lower, fit.strip, ...fit.upper]
   let last = -1.32
   for (const center of rows) {
     const warm = center === fit.strip
     const high = center > fit.strip
-    const dark = center >= 162 && center < 170
-    const half = high ? (dark ? 1.53 : 1.04) : center < 10 ? 2.36 : 1.44
+    const dark = (center >= 162 && center < 170) || (front && center >= 147 && center <= 151)
+    const half = halfHeight(center, high, dark, front)
     const y = center - half, t = center + half
-    panel(0, last, length, y, 0, spandrel)
-    for (let i = 0; i < bays; i++) {
-      const bronze = front && warm && i > 0
-      const glass = bronze ? 0xaf9171 : dark ? 0x214353 : high ? 0x346676 : 0x2b5465
-      panel(i * pitch, y, (i + 1) * pitch, t, 0, glass, 9.375)
+    const depth = front && !high && center >= 38 ? -0.12 : 0
+    const glass = dark ? 0x214353 : high ? 0x346676 : depth ? 0x305d6d : 0x2b5465
+
+    if (front && last < 107 && y > 107) {
+      // The left-hand stack continues through the otherwise solid band.
+      panel(frame, pitch, last, length, y, 0, spandrel)
+      panel(frame, 0, last, pitch, 105.6, 0, spandrel)
+      panel(frame, 0, 105.6, pitch, 108.4, 0, glass, 9.375)
+      panel(frame, 0, 108.4, pitch, y, 0, spandrel)
+    } else {
+      panel(frame, 0, last, length, y, 0, spandrel)
     }
-    panel(0, y, length, y + 0.1, 0.045, joint)
+    if (depth) {
+      rectReveal(frame, 0, y, length, t, { to: depth, color: joint, light: [1.1, 0.95, 0.95, 0.95] })
+    }
+    if (front && warm) {
+      panel(frame, 0, y, pitch, t, depth, glass, 9.375)
+      panel(frame, pitch, y, length, t, depth, 0xaf9171, 9.375)
+    } else {
+      panel(frame, 0, y, length, t, depth, glass, 9.375)
+    }
+    if (front && splitRows.has(center)) {
+      const x = 2 * pitch / 5
+      box(x - 0.28, y + 0.01, -0.02, x + 0.28, t - 0.01, 0.14, rail)
+    }
+    if (depth) {
+      box(0, y - 0.27, -0.04, length, y + 0.02, 0.11, 0xa9d1ce)
+    } else {
+      panel(frame, 0, y, length, y + 0.1, 0.045, joint)
+    }
     box(0, t - 0.07, -0.03, length, t + 0.07, warm ? 0.17 : 0.105, rail)
-    if (!high && !warm) panel(0, t + 0.55, length, t + 0.62, 0.028, 0x729fa3)
+    if (!depth && !high && !warm) panel(frame, 0, t + 0.55, length, t + 0.62, 0.028, 0x729fa3)
     last = t
   }
-  panel(0, last, length, fit.roof, 0, spandrel)
+  panel(frame, 0, last, length, fit.roof, 0, spandrel)
   box(0, fit.roof - 0.22, -0.06, length, fit.roof, 0.16, rail)
 
   // Five sublights per wide bay. Project the pale ribs beyond the sill bars.
   for (let i = 0; i <= bays * 5; i++) {
     const major = i % 5 === 0, x = i * pitch / 5
     const radius = major ? 0.145 : 0.039
-    box(Math.max(0, x - radius), -0.29, -0.035, Math.min(length, x + radius), fit.roof - 0.25,
+    box(Math.max(0, x - radius), -0.29, front ? -0.13 : -0.035, Math.min(length, x + radius), fit.roof - 0.25,
       major ? 0.24 : 0.064, major ? rail : 0x77a3a8)
   }
 }

@@ -1,6 +1,7 @@
 import { TILE } from '../../geo.js'
 import { wallPlan } from '../../facades.js'
 import { rowFrame } from '../../row-frame.js'
+import { archHead } from '../../kit/arches.js'
 import { panel } from '../../kit/panel.js'
 import { corniceBands } from '../../kit/cornice.js'
 import { rectReveal, sashFrame } from '../../kit/sash.js'
@@ -25,12 +26,27 @@ function frontWall(m, a, b, h, holes) {
     edges.sort((u, v) => u - v)
     for (let j = 0; j < edges.length; j += 2) {
       const l = edges[j], r = edges[j + 1]
-      m.quad(brick(l, y), brick(r, y), brick(r, top), brick(l, top))
+      if (top <= 1.1) panel(f, l, y, r, top, 0, 0xbd9078)
+      else m.quad(brick(l, y), brick(r, y), brick(r, top), brick(l, top))
     }
   }
   for (const [l, y, r, t] of holes)
     rectReveal(f, l, y, r, t, { to: -0.35, color: shade, light: [1, 0.81, 0.52, 0.73] })
   return f
+}
+
+// Only the top of the west basement opening is visible behind the iron fence.
+function basement(f, [l, y, r, h]) {
+  panel(f, l, y, r, h, -0.26, 0x303641, 9.375)
+  sashFrame(f, l, y, r, h, {
+    stiles: [0.069, -0.28, -0.108, 0x897d70],
+    rails: [0.063, -0.28, -0.108, 0x897d70], at: [h - 0.063], inset: 0.069,
+  })
+  for (const t of [0.25, 0.5, 0.75]) {
+    const x = l + (r - l) * t
+    f.box(x - 0.016, y, -0.267, x + 0.016, h - 0.06, -0.215, 0xa7a392)
+  }
+  f.box(l + 0.064, 0.28, -0.268, r - 0.064, 0.315, -0.2, 0xa7a392)
 }
 
 function sash(f, [l, y, r, h], rows) {
@@ -137,27 +153,46 @@ function stoop({ box, face }) {
   }
 }
 
-function dormer(f, x) {
-  const { box, face } = f, z = -0.42
-  // The cheeks run back until the slates overtake the barrel.
-  box(x - 0.72, 12.63, -4.24, x + 0.72, 14.61, z - 0.16, 0x92969c)
-  box(x - 0.71, 12.61, z - 0.18, x + 0.71, 14.62, z, cream)
-  const arch = (i, depth, radius) => [x + radius * Math.cos(i * Math.PI / 16), 14.61 + radius * 0.69 * Math.sin(i * Math.PI / 16), depth]
-  for (let i = 0; i < 16; i++) {
-    face([arch(i, z + 0.077, 0.777), arch(i + 1, z + 0.077, 0.777),
-      arch(i + 1, -4.99, 0.777), arch(i, -4.99, 0.777)], 0x666975)
-    for (const [depth, r, color, kind] of [[z + 0.077, 0.777, cream, 0], [z + 0.083, 0.411, 0x475b68, 9.375]]) {
-      face([[x, 14.61, depth], arch(i, depth, r), arch(i + 1, depth, r)], color, kind)
+function dormer(f, x, [eave, slope]) {
+  const { box, face } = f, spring = 14.61, glass = -0.515, front = -0.37
+  const l = x - 0.411, r = x + 0.411
+  // The upper light follows the round head. Return the lining to the
+  // recessed glass; carry the projecting lip back into the roof plane.
+  archHead(f, { x, spring, radius: 0.411, rise: 0.17, segments: 16 }, ({ fan, band }) => {
+    fan(glass, 0x475b68, 9.375)
+    band(0, glass, 0, front, 0x919aa2)
+    band(0, front, 0.05, front + 0.026, cream)
+    band(0.05, front + 0.026, 0.071, front, 0xa3aab1)
+    band(0.071, front, 0.32, front, cream)
+    band(0.32, front, 0.366, front + 0.027, 0xb7b9bc)
+    band(0.366, front + 0.027, 0.366, -5.04, 0x666975)
+  })
+  box(x - 0.754, 12.61, -0.66, x + 0.754, 12.94, front, cream)
+  box(l - 0.069, 12.86, -0.55, r + 0.069, 12.94, front + 0.054, 0xc1c6ca)
+  for (const side of [-1, 1]) {
+    const p = x + side * 0.5825
+    box(p - 0.1715, 12.94, -0.64, p + 0.1715, spring, front, cream)
+    box(p - 0.1945, 14.55, -0.66, p + 0.1945, spring, front + 0.047, 0xc9c9ca)
+    const soffit = width => [x + side * width, spring]
+    face([[...soffit(0.724), -0.66], [...soffit(0.777), -0.66],
+      [...soffit(0.777), -4.1], [...soffit(0.724), -4.1]], 0x747e8a)
+    const u = x + side * 0.137
+    box(u - 0.013, 12.94, glass - 0.005, u + 0.013, 14.77, glass + 0.04, cream)
+    // Slight laps read as parallel courses on the exposed triangular cheek.
+    const edge = (y, width) => {
+      const t = x + side * width
+      return [[t, y, -0.64], [t, y, -(y - eave) / slope - 0.08]]
+    }
+    for (let i = 0; i < 7; i++) {
+      const low = spring - (i + 1) * 0.26
+      const [a, b] = edge(low, 0.752), [c, d] = edge(low + 0.26, 0.724)
+      face([a, b, d, c], 0xbac3cf)
+      const [e, g] = edge(low, 0.724)
+      face([a, b, g, e], 0x747e8a)
     }
   }
-  for (const side of [-1, 1]) {
-    const p = x + side * 0.551
-    box(p - 0.133, 12.74, z - 0.004, p + 0.133, 14.62, z + 0.111, cream)
-    box(p - 0.156, 14.55, z - 0.004, p + 0.156, 14.64, z + 0.153, 0xc9c9ca)
-    box(x + side * 0.137 - 0.013, 12.94, z + 0.068, x + side * 0.137 + 0.013, 14.88, z + 0.109, cream)
-  }
-  panel(f, x - 0.411, 12.94, x + 0.411, 14.61, z + 0.083, 0x475b68, 9.375)
-  for (const t of [13.42, 13.87, 14.3]) box(x - 0.42, t, z + 0.074, x + 0.42, t + (t === 13.87 ? 0.05 : 0.023), z + 0.115, cream)
+  panel(f, l, 12.94, r, spring, glass, 0x475b68, 9.375)
+  for (const t of [13.42, 13.87, 14.3]) box(l, t, glass - 0.006, r, t + (t === 13.87 ? 0.05 : 0.023), glass + 0.05, cream)
 }
 
 function shell(f, fit) {
@@ -180,7 +215,7 @@ function shell(f, fit) {
   face(wing, 0x817e80, 5)
   for (let i = 1; i <= 3; i++) wall(wing[i], wing[(i + 1) % 4])
   box(1.98, 12.31, -15.41, 5.89, 14.56, -11.28, 0x736c6a, 5)
-  for (const x of [2.96, 6.08]) dormer(f, x)
+  for (const x of [2.96, 6.08]) dormer(f, x, fit.planes)
   corniceBands(f, 0, length, 12.02, [
     [12.08, -0.23, 0.16, 0x908a82],
     [12.34, -0.23, 0.104, cream],
@@ -192,7 +227,9 @@ function shell(f, fit) {
 export function draw(m, { ring: [a, b], fit }) {
   const [parlor, entry, middle, upper] = fit.levels.map(([y, h, width, ...axes]) =>
     axes.map(x => [x - width / 2, y, x + width / 2, h]))
-  const f = frontWall(m, a, b, fit.planes[0], [...parlor, ...entry, ...middle, ...upper])
+  const low = [1.19, -0.18, 2.23, 0.73]
+  const f = frontWall(m, a, b, fit.planes[0], [low, ...parlor, ...entry, ...middle, ...upper])
+  basement(f, low)
   for (const hole of [...parlor, ...middle, ...upper]) sash(f, hole, hole[1] > 9 ? 2 : 3)
   for (const hole of parlor) shutters(f, hole)
   door(f, entry[0])

@@ -37,7 +37,7 @@
         500,
         667
       ],
-      "observed": "Brick end elevation under a partly visible metal curve. Five vertical stacks: tall upper strips with many horizontal divisions, three rows of shorter lights with paired rails, and a deep bank of tall dark lower lights under projecting metal brows. Narrow vertical grille and stepped pier at right. Dark ground openings, offset glazed doors with bright transoms, low grey base and small wall lamps. Foliage, pedestrians and cars obscure the bottom; the roof is cropped.",
+      "observed": "Brick end elevation under a partly visible metal curve. Five vertical stacks: tall upper strips with many horizontal divisions, three rows of shorter lights with paired rails, and a deep bank of tall dark lower lights under projecting metal brows. Broad brick shoulders and a thin sill flank the smaller windows. A close pair of rails breaks the regular spacing in each tall strip. Three upper strips have a dark slot below a bright projecting edge: high on the first two from left, low on the fifth. Narrow vertical grille and stepped pier at right. Dark ground openings, offset glazed doors with bright transoms, low grey base and small wall lamps. Foliage, pedestrians and cars obscure the bottom; the roof is cropped.",
       "wallQuadPx": [
         [
           90,
@@ -128,10 +128,10 @@
     "frame": "x south along Sullivan from the first map vertex, d inward toward Thompson, metres. USGS NY_NewYorkCity EPT levels 0–8. Class 2 on the south flank x=33–39, d=0–52: median 8.15 m elevation (293). Sullivan end 8.45 m (141 at x=0–32, d=−5 to −1). Use 8.15 m throughout.",
     "vault": "Robust cylinder fit at x=3.4–25.2, d=0.75–36: elevation 52.898−13.679+sqrt(13.679²−(x−14.236−0.007d)²). Soft L1 scale 0.06 m, 1609 training returns. Reserve 2 m cells with (floor(x/2)+3 floor(d/2)) mod 5 = 0: 426 points, median absolute residual 0.057 m, 414 within 0.5 m. Use 32 chords from d=0.85 to 37.25.",
     "tiers": "Medians in strips (x−0.007d, d), absolute metres: main parapet (26.8–27.3,1–37) 43.56 n=54; terrace (29–32,1–36) 26.16 n=231; rear top (5–24,39–43) 47.27 n=203; low wing (5–28,47–52) 22.04 n=284. Wall returns around x=2.8, ground near x=1; leave northern gap.",
-    "photo": "Sullivan brick panel x=2.8–27.5, height 35.41 m to coping. Estimate cropped corners, refine wall homography with shared pitch across upper and lower rows. Shift first axis to 6.33 m and pitch to 3.57 m. Top and bottom controls of the tallest two rows reproject within 3.3 pixels (fitted, not holdouts). Other rows and ground widths from inverse projection; depth estimated."
+    "photo": "Sullivan brick panel x=2.8–27.5, height 35.41 m to coping. Estimate cropped corners, refine wall homography with shared pitch across upper and lower rows. Shift first axis to 6.33 m and pitch to 3.57 m. Top and bottom controls of the tallest two rows reproject within 3.3 pixels (fitted, not holdouts). Other rows and ground widths from inverse projection; depth estimated. On the rectified panel the smaller openings span about 2.4 m with 1.6 m of sash. Fit the three projecting edges near (119,104), (160,87) and (300,80) px to heights of about 31.2, 31.2 and 27.2 m."
   },
   "caveats": [
     "Only the Sullivan elevation is photo-fitted. Other walls and terraces are simplified massing; omit signs, banner, planting and street furniture.",
-    "Projected corners outside the photograph are inferred. Approximate sill depths, door leaves and obscured base. Minor roof details and central seam not resolved; ground slope flattened."
+    "Projected corners outside the photograph are inferred. Approximate brick rebates, sill and brow depths, door leaves and obscured base. Interpret the three upper slots as tilted vents; their angles and opening depths are not measured. Minor roof details and central seam not resolved; ground slope flattened."
   ]
 }

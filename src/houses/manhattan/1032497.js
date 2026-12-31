@@ -1,4 +1,8 @@
 import earcut from 'earcut'
+import { panel } from '../../kit/panel.js'
+import { turned } from '../../kit/profiles.js'
+import { rakeBands } from '../../kit/rake.js'
+import { rectReveal, sashFrame } from '../../kit/sash.js'
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
 
@@ -101,22 +105,26 @@ function reveal({ face }, shape, z, back, c = shadow) {
 
 function lights(f, x, w, y, h, n, z) {
   const l = x - w / 2, r = x + w / 2, b = z - 0.28
-  const shape = rect(l, y, r, h)
-  f.face(shape.map(p => [...p, b]), glass, 9.375)
-  reveal(f, shape, z, b, ash)
+  panel(f, l, y, r, h, b, glass, 9.375)
+  rectReveal(f, l, y, r, h, { from: b, to: z, color: stone, light: [1, 0.8, 0.45, 0.66] })
+  sashFrame(f, l, y, r, h, {
+    stiles: [0.065, b + 0.014, shadow], rails: [0.084, b + 0.018, shadow], at: [y, h - 0.084],
+  })
+  // The two full-depth piers separate the pairs from the single centre
+  // light. One such pier divides the four attic lights into two pairs.
   for (let j = 1; j < n; j++) {
-    const p = l + w * j / n, d = Math.abs(j / n - 0.5) < 0.14 ? 0.082 : 0.054
-    f.box(p - d, y, b, p + d, h, z - 0.064, trim)
+    const pier = n === 5 ? j === 2 || j === 3 : n === 4 && j === 2
+    const p = l + w * j / n, d = pier ? 0.125 : 0.069
+    f.box(p - d, y, b, p + d, h, pier ? z : z - 0.108, trim)
   }
   if (h < 14) {
     const t = h - 0.845
     f.box(l, t, b, r, t + 0.11, z - 0.09, trim)
-    f.box(l, y + 0.68, b, r, y + 0.71, b + 0.064, copper)
-  } else {
-    f.box(l, y + 0.71, b, r, y + 0.75, b + 0.07, copper)
   }
+  const rail = y + (h < 14 ? 0.68 : 0.71)
+  f.box(l, rail, b, r, rail + 0.058, b + 0.064, shadow)
   f.box(l - 0.06, y - 0.077, b, r + 0.06, y, z + 0.085, shadow)
-  return shape
+  return rect(l, y, r, h)
 }
 
 function arch(f, x, z, entry = false) {
@@ -131,11 +139,13 @@ function arch(f, x, z, entry = false) {
   reveal(f, hole, z, b, ash)
   cut(f, hole, [], b, entry ? 0x262628 : glass)
   for (let i = 0; i < 16; i++) {
-    for (const [inner, outer, depth] of [[0, 0.11, 0.05], [0.11, 0.23, 0.137]]) {
+    for (const [inner, outer, back, depth, color] of [[0, 0.11, 0, 0.05, stone], [0.11, 0.23, 0.05, 0.137, trim]]) {
       const p = curve(i, inner), q = curve(i + 1, inner)
-      f.face([p, q, curve(i + 1, outer), curve(i, outer)].map(t => [...t, z + depth]), i % 2 ? stone : trim)
-      f.face([[...p, z], [...q, z], [...q, z + depth], [...p, z + depth]], shadow)
+      f.face([p, q, curve(i + 1, outer), curve(i, outer)].map(t => [...t, z + depth]), color)
+      f.face([[...p, z + back], [...q, z + back], [...q, z + depth], [...p, z + depth]], shadow)
     }
+    const p = curve(i, 0.23), q = curve(i + 1, 0.23)
+    f.face([[...p, z], [...q, z], [...q, z + 0.137], [...p, z + 0.137]], ash)
   }
   for (const d of [-1, 1]) {
     const c = x + d * (r + 0.108)
@@ -147,6 +157,14 @@ function arch(f, x, z, entry = false) {
   return hole
 }
 
+function ballFinial(f, x, z, top) {
+  const profile = [[-0.05, 0.15], [0.17, 0.15], [0.22, 0.066], [0.28, 0.066],
+    [0.36, 0.137], [0.45, 0.114], [0.49, 0.064]]
+  turned(f, x, z, { profile: profile.map(([y, r]) => [top + y, r]), color: stone, segments: 8 })
+  const rim = a => [x + 0.064 * Math.cos(a), top + 0.49, z + 0.064 * Math.sin(a)]
+  for (let i = 0; i < 8; i++) f.face([rim(i * Math.PI / 4), rim((i + 1) * Math.PI / 4), [x, top + 0.51, z]], stone)
+}
+
 function gable(f, x, r, z, base, top, major, holes) {
   const outline = [[x - r, base], [x + r, base], [x + r, top - r], [x, top], [x - r, top - r]]
   cut(f, outline, holes, z, stone)
@@ -154,10 +172,17 @@ function gable(f, x, r, z, base, top, major, holes) {
     const e = x + r * sign
     f.face([[e, base, z], [e, top - r, z], [e, top - r, -1.77], [e, base, major ? 0 : -1.77]], ash)
     f.face([[e, top - r, z], [x, top, z], [x, top, -3], [e, top - r, -1.77]], slate, 5)
-    f.face([[e, top - r, z + 0.07], [x, top, z + 0.07], [x, top + 0.12, z + 0.07], [e, top - r + 0.12, z + 0.07]], trim)
+    const knee = top - r
+    rakeBands(f, [e, knee], [x, top], [[-0.08, 0, z + 0.055, shadow]], { back: z + 0.12 })
+    rakeBands(f, [e, knee], [x, top], [[0, 0.12, z + 0.12, trim]], { back: z - 0.3 })
+    f.face([[e, knee, z - 0.3], [x, top, z - 0.3], [x, top + 0.12, z - 0.3], [e, knee + 0.12, z - 0.3]], ash)
+    f.face([[e, knee - 0.08, z], [x, top - 0.08, z], [x, top - 0.08, z + 0.055], [e, knee - 0.08, z + 0.055]], shadow)
+    f.box(e - 0.12, knee - 0.48, z - 0.21, e + 0.12, knee, z + 0.105, stone)
+    f.box(e - 0.17, knee, z - 0.25, e + 0.17, knee + 0.135, z + 0.155, trim)
   }
-  f.box(x - 0.11, top, z - 0.27, x + 0.11, top + 0.34, z, stone)
-  if (major) {
+  if (!major) ballFinial(f, x, z - 0.125, top)
+  else {
+    f.box(x - 0.17, top, z - 0.31, x + 0.17, top + 0.34, z + 0.07, stone)
     f.box(x - 0.065, top + 0.34, z - 0.2, x + 0.065, top + 1.05, z - 0.07, shadow)
     f.box(x - 0.265, top + 0.70, z - 0.2, x + 0.265, top + 0.81, z - 0.07, shadow)
   }

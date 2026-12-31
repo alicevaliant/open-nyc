@@ -67,6 +67,29 @@ test('1037988: continuous projecting fins, recessed glass and three raised deck 
   }
 })
 
+test('1037988: two tall avenue rows have paired inset rails; the third returns to plain glass', () => {
+  const avenue = (h) => hit([40, 1.3 + 9.5 * 53.57 / 34, h], [-1, 0, 0])
+  for (const center of [39.2, 35.46]) {
+    const glass = avenue(center)
+    assert.equal(glass.kind, 9.375)
+    for (const sign of [-1, 1]) {
+      assert.equal(avenue(center + sign * 1.22).kind, 9.375)
+      const rail = avenue(center + sign * 0.94)
+      assert.equal(rail.kind, 0)
+      assert.ok(Math.abs(rail.point.x - glass.point.x - 0.065) < 0.003)
+    }
+  }
+  assert.equal(avenue(31.72 + 0.94).kind, 9.375)
+  assert.equal(avenue(31.72 + 1.22).kind, 0)
+})
+
+test('1037988: the south jamb turns the corner and both lips stand proud of the spandrel', () => {
+  const front = (x, h) => hit([x, -2, h], [0, 1, 0]).point.y
+  assert.ok(Math.abs(front(33.1, 20.5) - front(32.9, 20.5)) < 0.003)
+  const recess = front(16.5, 22.4)
+  for (const h of [21.8, 22.9]) assert.ok(recess - front(16.5, h) > 0.05)
+})
+
 function project(point) {
   const [x, d, h, az, tilt, roll, f] = spec.sources[0].camera
   const delta = point.clone().sub(new Vector3(x, d, h))

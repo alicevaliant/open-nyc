@@ -2,6 +2,10 @@ import { rowFrame } from '../../row-frame.js'
 import { roofCap } from '../../kit/roofs.js'
 import { corniceBands } from '../../kit/cornice.js'
 import { dividedLight } from '../../kit/windows.js'
+import { rakeBands } from '../../kit/rake.js'
+import { trimBands } from '../../kit/trim.js'
+import { panel } from '../../kit/panel.js'
+import { archHead } from '../../kit/arches.js'
 
 const stone = 0xccc1aa, light = 0xeadfc8, shade = 0xa29280
 const metal = 0x494340, pane = 0x35434d
@@ -19,9 +23,63 @@ function roundel({ face }, x, y, z, r) {
   }
 }
 
+// The small pediments crown the middle lights, not the whole triplets.
+function triplet(f, l, r) {
+  const { face, box } = f
+  const c = (l + r) / 2
+  dividedLight(f, l, 9.5, r, 12.36, .032, pane, { trim: metal, bars: [{ rows: 2, z: .06, half: .06 }] })
+  for (const x of [l, r]) box(x - .13, 9.5, .01, x + .13, 12.36, .35, stone)
+  for (const x of [c - .78, c + .78]) {
+    box(x - .15, 9.5, .01, x + .15, 12.36, .62, light)
+    trimBands(f, x, x, [[9.5, 9.76, .23, .04, .69, stone], [12.05, 12.28, .22, .04, .71, stone]])
+  }
+  box(l, 12.27, .02, r, 12.64, .43, stone)
+  box(c - 1.18, 12.32, .03, c + 1.18, 12.64, .78, light)
+  face([[c - 1.4, 12.64, .45], [c + 1.4, 12.64, .45], [c, 13.32, .45]], shade)
+  for (const side of [-1, 1]) {
+    const end = c + side * 1.4
+    rakeBands(f, [end, 12.64], [c, 13.32], [[0, .29, .84, light]], { back: .02 })
+    face([[end, 12.64, .02], [c, 13.32, .02], [c, 13.32, .84], [end, 12.64, .84]], stone, 0, .6)
+    face([[end, 12.64, .02], [end, 12.93, .02], [end, 12.93, .84], [end, 12.64, .84]], stone)
+  }
+}
+
+function balcony(f, c) {
+  for (const x of [c - 2.06, c, c + 2.06]) {
+    corniceBands(f, x - .2, x + .2, 8.26, [[8.62, .04, .8, shade], [8.97, .04, 1.15, stone]])
+  }
+  corniceBands(f, c - 2.73, c + 2.73, 8.97, [[9.27, .03, 1.32, light], [9.5, .03, 1.17, shade]])
+  corniceBands(f, c - 2.64, c + 2.64, 9.5, [[10.04, .84, 1.18, stone], [10.21, .79, 1.27, light]])
+  for (const x of [c - 2.64, c + 2.36]) {
+    corniceBands(f, x, x + .28, 9.5, [[10.04, .03, .84, stone], [10.21, .03, .79, light]])
+  }
+}
+
+// A broad middle sash and two narrow sidelights carry through the dark fields.
+function tallBay(f, l, r) {
+  const { box } = f
+  const c = (l + r) / 2
+  const frame = 0x393434
+  dividedLight(f, l, 13.13, r, 29.92, .032, 0x29343e, { trim: metal, bars: [{ rows: 9, z: .064, half: .06 }] })
+  panel(f, l, 29.92, r, 31.9, .032, frame)
+  for (const x of [l, r]) box(x - .11, 13.13, .01, x + .11, 31.91, .24, frame)
+  for (const x of [c - .86, c + .86]) box(x - .11, 13.13, .02, x + .11, 29.96, .31, frame)
+  for (const y of [16.85, 20.58, 28.05]) {
+    box(l, y - .4, .07, r, y + .4, .16, frame)
+    box(l, y - .4, .16, r, y - .27, .22, metal)
+  }
+  trimBands(f, l, r, [[23.77, 24.84, .02, .03, .37, frame], [24.84, 25.06, .13, .09, .55, metal],
+    [29.83, 30.09, .1, .08, .42, metal]])
+  archHead(f, { x: c, spring: 30.09, radius: .8, segments: 8 }, ({ fan, band }) => {
+    fan(.06, pane, 9.375)
+    band(0, .06, 0, .27, frame)
+    band(0, .27, .19, .35, metal)
+  })
+}
+
 // Broadway, historic elevation through the triplets of attic openings.
 function order(f) {
-  const { box, face, length: w } = f
+  const { box, length: w } = f
   function lightwell(l, r, y, h, columns, rows, offset = 0) {
     dividedLight(f, l, y, r, h, offset + .032, pane, { trim: metal, bars: [
       { columns, z: offset + .055, half: i => i % 2 ? .036 : .082 },
@@ -54,18 +112,12 @@ function order(f) {
   }
   for (const [l, r] of [[2.56, 6.5], [9.4, 12.94], [16.11, 19.9]]) {
     const c = (l + r) / 2
-    lightwell(l, r, c > 8 && c < 14 ? .12 : 1.06, 6.65, 4, 2)
+    const center = c > 8 && c < 14
+    lightwell(l, r, center ? .12 : 1.06, 6.65, 4, 2)
     box(l, 3.89, .075, r, 4.31, .19, metal)
-    lightwell(l, r, 9.55, 12.36, 3, 1)
-    for (const x of [l + (r - l) / 3, r - (r - l) / 3]) box(x - .13, 9.51, .08, x + .13, 12.27, .38, light)
-    lightwell(l, r, 13.13, 31.8, 6, 10)
-    for (const y of [16.85, 20.58, 24.32, 28.05]) {
-      box(l, y - .4, .07, r, y + .4, .16, metal)
-      box(l, y - .4, .16, r, y - .27, .22, shade)
-    }
-    box(l - .27, 12.27, .02, r + .27, 12.64, .56, light)
-    face([[l, 12.64, .5], [r, 12.64, .5], [c, 13.62, .5]], light)
-    face([[l + .61, 12.76, .51], [r - .61, 12.76, .51], [c, 13.31, .51]], shade)
+    triplet(f, l, r)
+    if (center) balcony(f, c)
+    tallBay(f, l, r)
     for (const x of [l - .13, c, r + .13]) {
       lightwell(x - .68, x + .68, 37.05, 41.75, 2, 2)
     }

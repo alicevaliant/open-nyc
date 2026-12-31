@@ -1,3 +1,4 @@
+import { archHead } from '../../kit/arches.js'
 import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
 
@@ -78,7 +79,23 @@ export function draw(batch, spec) {
     for (let i = 0; i < 12; i++)
       face([pt(i, r), pt(i, r + width), pt(i + 1, r + width), pt(i + 1, r)], color)
   }
-  function opening(x, y, h, radius, rounded, depth = 0.23, color = glass) {
+  // A single stone field spans two lights; follow their heads back to the spring line.
+  function galleryHead(x) {
+    const spring = 26.85, outline = []
+    for (let i = 0; i <= 12; i++) outline.push(arc(x, spring, 1.02, i))
+    for (const a of [x - 0.47, x + 0.47])
+      for (let i = 12; i >= 0; i--) outline.push(arc(a, spring, 0.47, i))
+    const indices = earcut(outline.flat())
+    for (let i = 0; i < indices.length; i += 3)
+      face(indices.slice(i, i + 3).map(n => [...outline[n], 0.12]), limestone, 0, 0.87)
+    archHead(f, { x, spring, radius: 1.02, segments: 12 }, ({ band }) => {
+      band(0, 0.12, 0.14, 0.26, light)
+      band(0.14, 0.26, 0.35, 0.39, shadow)
+      band(0.35, 0.39, 0.51, 0.39, light)
+      band(0.51, 0.39, 0.51, 0, limestone)
+    })
+  }
+  function opening(x, y, h, radius, rounded, depth = 0.23, color = glass, lip = 0) {
     const l = x - radius, r = x + radius
     const loop = [[l, y], [r, y], [r, h]]
     if (rounded) for (let i = 1; i < 12; i++) loop.push(arc(x, h, radius, i))
@@ -86,18 +103,23 @@ export function draw(batch, spec) {
     holes[+(y >= 12)].push(loop)
     for (let i = 0; i < loop.length; i++) {
       const p = loop[i], q = loop[(i + 1) % loop.length]
-      face([[...p, 0], [...q, 0], [...q, -depth], [...p, -depth]], shadow)
+      face([[...p, lip], [...q, lip], [...q, -depth], [...p, -depth]], shadow)
       face([[...p, -depth], [...q, -depth], [x, (y + h) / 2, -depth]], color, 9.375)
     }
     panel(l, h - 0.075, r, h, 0.012 - depth, bronze)
     panel(l, (h + y) / 2, r, (h + y) / 2 + 0.085, 0.012 - depth, bronze)
   }
+  // The photograph shows dark rectangles at the ends, not a row of glazed holes.
+  for (const x of [7.86, 24.82]) box(x - 0.31, 7.43, 0, x + 0.31, 8.73, 0.18, bronze)
   for (const x of spec.fit.axes) {
     opening(x, 0.015, 4.63, 1.12, true, 0.55, 0x5b4740)
     band(x, 4.63, 1.12, 0.31, 0.06, light)
     box(x - 0.18, 5.69, 0, x + 0.18, 6.32, 0.19, limestone)
     for (const s of [-1, 0, 1]) panel(x + s * 0.99 - 0.052, 0.02, x + s * 0.99 + 0.052, 4.56, -0.47, bronze)
-    opening(x, 8.05, 9.01, 0.34, false)
+    const p = x - 2
+    box(p - 0.41, 7.57, 0, p + 0.41, 9.12, 0.19, shadow)
+    box(p - 0.29, 7.72, 0.18, p + 0.29, 9.08, 0.27, limestone)
+    box(p - 0.46, 8.99, 0, p + 0.46, 9.19, 0.31, light)
     opening(x, 12.4, 14.44, 0.53, true)
     band(x, 14.44, 0.53, 0.21, 0.075, light)
     for (const s of [-1, 1]) {
@@ -111,26 +133,33 @@ export function draw(batch, spec) {
     }
     for (const s of [-1, 1]) {
       const a = x + s * 0.47
-      opening(a, 23.43, 26.85, 0.39, true)
-      band(a, 26.85, 0.39, 0.11, 0.075, light)
-      box(x + s * 1.04 - 0.14, 23.36, 0, x + s * 1.04 + 0.14, 26.93, 0.22, limestone)
+      opening(a, 23.43, 26.85, 0.39, true, 0.23, glass, 0.12)
+      band(a, 26.85, 0.39, 0.08, 0.12, light)
+      const jamb = x + s * 1.02
+      box(jamb - 0.16, 23.36, 0, jamb + 0.16, 26.85, 0.22, limestone)
+      const cap = x + s * 1.2
+      box(cap - 0.34, 26.6, 0, cap + 0.34, 26.85, 0.4, light)
     }
-    band(x, 26.85, 1.04, 0.39, 0.13, limestone)
-    band(x, 26.85, 1.43, 0.09, 0.19, light)
+    galleryHead(x)
     box(x - 0.068, 23.4, 0, x + 0.068, 26.85, 0.16, light)
     box(x - 1.45, 22.22, 0, x + 1.45, 22.43, 0.72, shadow)
-    box(x - 1.38, 22.43, 0.5, x + 1.38, 23.28, 0.68, limestone)
+    for (const s of [-1, 1]) {
+      const end = x + s * 1.29
+      box(end - 0.09, 22.43, 0, end + 0.09, 23.28, 0.5, limestone)
+    }
+    box(x - 1.38, 22.43, 0.5, x + 1.38, 23.28, 0.7, light)
     box(x - 1.48, 23.28, 0, x + 1.48, 23.43, 0.77, light)
-    for (const off of [-0.88, 0, 0.88]) {
-      panel(x + off - 0.34, 22.51, x + off + 0.34, 23.2, 0.69, shadow)
-      panel(x + off - 0.26, 22.59, x + off + 0.26, 23.12, 0.7, light)
+    for (const off of [-0.96, -0.32, 0.32, 0.96]) {
+      panel(x + off - 0.25, 22.54, x + off + 0.25, 23.17, 0.71, shadow)
+      panel(x + off - 0.17, 22.62, x + off + 0.17, 23.09, 0.72, limestone)
     }
     opening(x, 33.64, 34.74, 0.5, false)
   }
   for (let i = 0; i < 9; i++) opening(8.15 + i * 2, 31.05, 31.92, 0.29, false)
   for (let i = 0; i < 4; i++) {
     const x = 10.15 + i * 4
-    face([[x - 0.47, 30.17, 0.07], [x + 0.47, 30.17, 0.07], [x + 0.21, 28.87, 0.07], [x - 0.21, 28.87, 0.07]], limestone)
+    box(x - 0.23, 28.73, 0, x + 0.23, 30.36, 0.2, limestone)
+    box(x - 0.46, 29.62, 0, x + 0.46, 30.12, 0.33, light)
   }
   opening(3.08, 0.02, 3.57, 0.93, true, 0.32, 0x493d38)
   for (const [i, bottom, top, color] of [[0, -0.65, 12.23, limestone], [1, 12.23, 37.68, brick]]) {
@@ -146,12 +175,10 @@ export function draw(batch, spec) {
   // Rustication, cordons and projecting dentilled cornice.
   for (let i = 1; i <= 18; i++) {
     const y = i * 0.544
-    if (y > 6.3 && (y < 8 || y > 9.05)) {
-      panel(0, y, w, y + 0.039, 0.014, shadow)
-      continue
-    }
-    for (const [l, r] of [[0.03, 1.97], [4.21, 6.84], [9.48, 10.82], [13.48, 14.82], [17.48, 18.82], [21.48, 22.82], [25.49, w - 0.03]])
-      panel(l, y, r, y + 0.039, 0.014, shadow)
+    const spans = y < 6.3
+      ? [[0.03, 1.97], [4.21, 6.84], [9.48, 10.82], [13.48, 14.82], [17.48, 18.82], [21.48, 22.82], [25.49, w - 0.03]]
+      : [[0, w]]
+    for (const [l, r] of spans) panel(l, y, r, y + 0.055, 0.014, shadow)
   }
   for (const [y, h, z, c] of [[9.97, 0.37, 0.37, shadow], [10.34, 0.52, 0.56, light], [12.13, 0.22, 0.31, light],
     [30.36, 0.34, 0.18, light], [32.06, 0.21, 0.16, limestone], [35.8, 0.18, 0.43, light], [36.55, 0.51, 1.03, limestone]])

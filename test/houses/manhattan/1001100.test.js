@@ -42,3 +42,16 @@ test('176 Broadway retains the notch and low return behind the three tall lights
   near(hit(8, 15).d, -.36)
   near(hit(9, 32.5).d, -.81)
 })
+
+test('176 Broadway centers the hoods on deep triplets and projects a ledge over the entrance alone', () => {
+  for (const c of [4.53, 11.17, 18.005]) {
+    for (const dx of [-1.29, 0, 1.29]) near(hit(c + dx, 11.45).kind, 9.375)
+    for (const dx of [-.78, .78]) near(hit(c + dx, 11.45).d, -.62)
+    near(hit(c, 13.43).d, -.84)
+    near(hit(c + 1.52, 13.43).kind, 9.375)
+    near(hit(c, 30.6).kind, 9.375)
+    near(hit(c, 31.24).d, -.032)
+    near(hit(c, 9.16).d, c === 11.17 ? -1.32 : -.62)
+  }
+  for (const x of [9.11, 11.17, 13.23]) near(hit(x, 8.71).d, -1.15)
+})

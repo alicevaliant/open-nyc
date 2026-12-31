@@ -45,6 +45,33 @@ test('Sixth Avenue: ribs, fine divisions and seven warm bays above the taller ri
   }
 })
 
+test('Park face: only the first stack crosses the band above the warm row', () => {
+  const bay = span * unit / 8
+  for (let i = 0; i < 8; i++) {
+    assert.equal(front((i + 0.5) * bay, 107).kind, i === 0 ? 9.375 : 0)
+  }
+  const split = 0.4 * bay + 0.18
+  for (const center of [71.1, 82.3, 87.6, 93, 173.1, 176.6]) {
+    assert.ok(front(split, center).z > 0.12)
+    assert.equal(front(split + bay, center).kind, 9.375)
+  }
+  assert.equal(front(split, 76.9).kind, 9.375)
+})
+
+test('Recessed ribbons: a tall light below four shorter ones, and a second dark pair aloft', () => {
+  const x = span * unit * 2.5 / 8
+  for (const center of [82.3, 87.6, 93, 98]) {
+    assert.ok(front(x, center).z < -0.1)
+    assert.ok(front(x, center - 1.3).z > 0.1)
+    assert.equal(front(x, center + 1.45).kind, 0)
+  }
+  assert.equal(front(x, 76.9 + 1.45).kind, 9.375)
+  for (const center of [147, 150.8, 162.2, 165.8, 169.6]) {
+    assert.equal(front(x, center + 1.24).kind, 9.375)
+  }
+  assert.equal(front(x, 154.4 + 1.24).kind, 0)
+})
+
 test('The roof spans the east strip and shoulders but not the separate center or low corners', () => {
   for (const [x, depth] of [[30, 6], [4, 23], [57, 23]]) {
     assert.ok(Math.abs(roof(x, depth).y - 184.59) < 0.002)

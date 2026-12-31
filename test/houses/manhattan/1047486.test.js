@@ -41,6 +41,35 @@ test('All Souls: recessed door, pilaster, fanlights and round window', () => {
   }
 })
 
+test('All Souls: low lights recessed behind stone jambs and overhanging heads', () => {
+  for (const t of [-1, 1]) {
+    const x = 9.32 + t * 7.42
+    near(front(x, 2.05).depth, 0.2)
+    assert.equal(front(x, 2.05).kind, 9.375)
+    near(front(x + 0.49, 2.05).depth, -0.09)
+    near(front(x, 3.25).depth, -0.2)
+  }
+})
+
+test('All Souls: projecting jambs and paired open scrolls inside the shadow arch', () => {
+  for (const t of [-1, 1]) {
+    near(front(9.32 + t * 1.83, 3).depth, 0.19)
+    near(front(9.32 + t * 0.9, 8.64).depth, 0.2)
+    near(front(9.32 + t * 0.94, 7.1).depth, 0.32)
+    near(front(9.32 + t * 1.27, 7.1).depth, 0.9)
+  }
+  near(front(9.32, 9.1).depth, 0.193)
+})
+
+test('All Souls: paired tower piers stand proud of the window field and carry a pale course', () => {
+  for (const t of [-1, 1]) {
+    near(front(9.33 + t * 2.7, 23).depth, 0.35)
+    near(front(9.33 + t * 3.1, 23).depth, 0.16)
+    near(front(9.33 + t * 3.1, 26.12).depth, 0.11)
+    near(front(9.33 + t * 3.1, 26.5).depth, 0.22)
+  }
+})
+
 test('BIN 1047486: finite, non-degenerate packed mesh within the study budget', () => {
   assert.ok(index.length <= 12000 * 3)
   assertTriangleAreas(points, index, 1e-9, 'triangle')

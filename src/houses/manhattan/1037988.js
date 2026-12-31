@@ -1,5 +1,7 @@
 import earcut from 'earcut'
 import { TILE } from '../../geo.js'
+import { panel } from '../../kit/panel.js'
+import { trimBands } from '../../kit/trim.js'
 import { rowFrame } from '../../row-frame.js'
 
 const grade = -0.68
@@ -7,44 +9,65 @@ const mullion = 0x292528, edge = 0x665850, bronze = 0x393437, band = 0x373639
 
 // Approximate clusters of lighter panes in the two rectified elevations. These
 // are differences in tint, not lights or a reconstruction of the interiors.
-const south = [[], [1, 2, 10, 11, 13, 14, 15, 17, 18], [1, 2, 3, 10, 11, 17, 18],
-  [5], [13, 14, 15, 16, 17, 18, 19, 20], [0, 1, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20]]
+const south = [[], [1, 10, 11, 13, 14, 15, 17, 18], [1, 2, 3, 10, 11, 17, 18],
+  [5], [0, 1, 13, 14, 15, 17, 18, 19, 20], [10, 11, 13, 14, 15, 17, 18, 19, 20]]
 const east = [[], [], [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 18, 19, 20, 21],
   [16, 17, 18, 20, 21, 22, 23, 24, 25, 26], [1, 4, 5, 6, 11, 12, 14, 15],
   [5, 6, 14, 15, 25, 26], [4, 5, 14, 15, 16, 18, 19], [21, 22, 25, 26, 27]]
 
-function curtain({ length: w, face, box }, { deck, pitch, topRow }, count, lights) {
-  const pane = (l, y, r, h, z, tint, kind = 0) =>
-    face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], tint, kind)
+function curtain(wall, { deck, pitch, topRow }, count, lights) {
+  const { length: w, box } = wall
+  const avenue = lights === east
   // The photograph cuts the lower bays off. Continue the narrow modules
   // in smoky glazing without assigning an entrance or any shop details.
   const sill = topRow - 9 * pitch - 1.11
   box(0, -0.65, -0.25, w, 0.32, 0.03, bronze)
-  pane(0, 0.32, w, sill, -0.14, 0x303437, 9.375)
+  panel(wall, 0, 0.32, w, sill, -0.14, 0x303437, 9.375)
   box(0, sill - 0.43, -0.15, w, sill, 0.025, band)
+  let cap = deck
   for (let i = 0; i < 10; i++) {
     const center = topRow - pitch * i
-    const y = center - 1.11, h = center + 1.11
+    // The pale upper two avenue rows have taller visible lights and narrow rails.
+    const upper = avenue && i < 2
+    const half = upper ? 1.34 : 1.11
+    const y = center - half, h = center + half
     for (let j = 0; j < count; j++) {
       const l = w * j / count, r = w * (j + 1) / count
       const clear = lights[i]?.includes(j)
-      const tint = clear ? 0xa0987e : i < 2 && lights === east ? 0x727981 : 0x46505a
-      pane(l, y, r, h, -0.11, tint, 9.375)
-      pane(l, h - 0.26, r, h, -0.085, clear ? 0x827962 : 0x32363c)
+      const shadow = i < 3 ? 0x46494c : 0x32363d
+      // The bright area stops halfway up several panes. Keep the
+      // break in the glass tint, not a new transom or a light source.
+      const partial = clear && (avenue
+        ? i === 2 && j <= 7
+        : (i === 2 && (j === 10 || j === 11)) || (i === 5 && j >= 17))
+      let tint = shadow
+      if (upper) tint = j >= 6 && j < (i === 0 ? 18 : 22) ? 0x838a94 : 0x60656d
+      if (clear) tint = partial || i === 1 ? 0x94785a : 0xaba381
+      panel(wall, l, y, r, partial ? center : h, -0.11, tint, 9.375)
+      if (partial) panel(wall, l, center, r, h, -0.11, shadow, 9.375)
     }
-    const cap = i === 0 ? deck : y + pitch
-    box(0, h, -0.16, w, cap, -0.03, band)
-    box(0, h - 0.035, -0.13, w, h + 0.09, 0.022, mullion)
-    box(0, y - 0.08, -0.14, w, y + 0.025, 0.015, edge)
-    pane(0, h + 0.58, w, h + 0.64, -0.015, mullion)
+    // The spandrel steps back between the head rail and the sill above it.
+    trimBands(wall, 0, w, [
+      [h, cap, 0, -0.16, -0.03, band],
+      [h - 0.035, h + 0.23, 0, -0.13, 0.055, mullion],
+      [cap - 0.32, cap - 0.04, 0, -0.09, 0.025, 0x484041],
+      [y - 0.08, y + 0.025, 0, -0.14, 0.015, edge],
+    ])
+    if (upper) trimBands(wall, 0, w, [
+      [h - 0.48, h - 0.32, 0, -0.12, -0.045, 0x565962],
+      [y + 0.32, y + 0.48, 0, -0.12, -0.045, 0x565962],
+    ])
+    cap = y
   }
   // Deep continuous fins in front of the floor-line infill panels.
   for (let j = 0; j <= count; j++) {
     const x = w * j / count
     const half = j === 0 || j === count ? 0.26 : 0.076
-    const l = Math.max(0, x - half), r = Math.min(w, x + half)
-    box(l, 0.29, -0.19, r, deck, 0.136, mullion)
-    pane(l, 0.35, l + 0.028, deck, 0.14, edge)
+    // Fold the south jamb around the outside of the avenue jamb, rather
+    // than leaving the two projecting fins meeting only at their backs.
+    const turn = !avenue && j === count
+    const l = Math.max(0, x - half), r = turn ? w + 0.16 : Math.min(w, x + half)
+    box(l, 0.29, -0.19, r, deck, 0.136, turn ? bronze : mullion)
   }
   box(0, deck - 0.07, -0.31, w, deck + 0.46, 0.09, bronze)
   box(0, deck + 0.46, -0.34, w, deck + 0.54, 0.13, edge)

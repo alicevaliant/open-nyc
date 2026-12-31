@@ -49,3 +49,25 @@ test('Saint Agnes: three recessed gates with paired glazed leaves beneath differ
   close(front(12.24, 3.76).z, -0.39)
   close(front(14.43, 17.28).z, -0.14)
 })
+
+test('Saint Agnes: each gate has a short round order; the side lights interrupt the hoods', () => {
+  for (const x of [8.55, 11.75, 12.93, 15.95, 17.13, 20.33]) {
+    close(front(x, 1.46).z, -0.31) // plinth
+    close(front(x, 3.64).z, -0.31)
+    for (const dx of [-0.12, 0.12]) {
+      const flank = front(x + dx, 3.64).z
+      assert.ok(flank > -0.27 && flank < -0.24)
+    }
+    close(front(x, 5.29).z, -0.39) // capital
+  }
+  for (const x of [10.15, 18.73]) {
+    close(front(x, 4.09).z, -0.035)
+    assert.equal(front(x, 4.09).kind, 9.375)
+    for (const sign of [-1, 1]) {
+      close(front(x + sign * 0.53, 4.09).z, -0.25)
+      close(front(x + sign * 0.53, 4.39).z, -0.14)
+    }
+  }
+  close(front(14.44, 5.48).z, -0.29)
+  close(front(14.44, 6.3).z, -0.025)
+})

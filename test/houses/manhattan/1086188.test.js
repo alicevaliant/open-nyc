@@ -38,4 +38,23 @@ test('237 Thompson: vault across Sullivan, low eastern wing and south terrace', 
     for (let i = 0; i < 5; i++) close((row[2*i][0] + row[2*i+1][0])/2,6.33+3.57*i)
   }
   close(at(15, -0.6), 0.105)
+
+  // Sample outwards from the Sullivan wall instead of down onto the roof.
+  for (let i = 0; i < local.length; i += 3) {
+    const h = local[i+1]
+    local[i+1] = -local[i+2]
+    local[i+2] = h
+  }
+  const front = indexSurface(local, index)
+  for (const x of [6.33,9.9,13.47,17.04,20.61]) {
+    close(front(x+1.35,15.5),0.29)
+    close(front(x+1,15.5),0.165)
+    close(front(x,15.5),0.075)
+    close(front(x,11.39),0.76)
+  }
+  for (const [x,y] of [[6.33,31.18],[9.9,31.18],[20.61,27.21]]) {
+    assert.ok(front(x,y+0.04) > 0.44)
+    assert.ok(front(x,y+0.46) < 0.2)
+  }
+  for (const x of [13.47,17.04,20.61]) assert.ok(front(x,31.22) < 0.15)
 })

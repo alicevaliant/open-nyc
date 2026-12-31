@@ -2,8 +2,8 @@ import { rowFrame } from '../../row-frame.js'
 import { TILE } from '../../geo.js'
 import { wallPlan } from '../../facades.js'
 
-const grade = -0.68, dark = 0x20344f, rail = 0x182c40, zinc = 0xb7c9d4
-const glass = [0x426997, 0x4976a7, 0x47719d, 0x406494]
+const grade = -0.68, dark = 0x233d5d, rail = 0x1a3351, zinc = 0xa9bfd2
+const glass = [0x345989, 0x386091, 0x385d8b, 0x325688]
 
 // Pane modules by tier from below. The three fields have staggered heads;
 // the pale parts are mostly pairs, but the outside groups have different ends.
@@ -41,11 +41,20 @@ function field(f, pattern, left, right, bottom, top, z, pitch, first) {
   // the shaded elevation, and finer vertical divisions cross the rake.
   box(left, top - 0.15, z - 0.06, right, top, z + 0.18, zinc)
   const ribs = pattern.length * 2
-  for (let i = 0; i < ribs; i++) {
-    const x = left + i * step / 2, u = x + step / 2
-    face([[x + 0.088, top, z], [u, top, z], [u, top + pitch, z - 1], [x + 0.088, top + pitch, z - 1]], 0x547898, 9.375)
-    face([[x, top, z], [x + 0.088, top, z],
-      [x + 0.088, top + pitch, z - 1], [x, top + pitch, z - 1]], dark)
+  // Two transverse seams on the slope. At photo x=163 the rake runs
+  // from y=278 to 257, with dark lines near 274 and 262.
+  function slope(l, r, lo, hi, color, kind = 0) {
+    const point = (x, t) => [x, top + pitch * t, z - t]
+    face([point(l, lo), point(r, lo), point(r, hi), point(l, hi)], color, kind)
+  }
+  slope(left, right, 0.17, 0.2, rail)
+  slope(left, right, 0.74, 0.77, rail)
+  for (const [lo, hi, tint] of [[0, 0.17, 0x436993], [0.2, 0.74, 0x385d87], [0.77, 1, 0x315077]]) {
+    for (let i = 0; i < ribs; i++) {
+      const x = left + i * step / 2
+      slope(x, x + 0.088, lo, hi, 0x2c4768)
+      slope(x + 0.088, x + step / 2, lo, hi, tint, 9.375)
+    }
   }
   face([[right, bottom, z], [right, top, z], [right, top + pitch, z - 1], [right, bottom, z - 1]], dark)
   // Interior tracks meet one storey apart; only the diagonal cheek is exposed.
@@ -81,7 +90,15 @@ export function draw(batch, { ring, fit }) {
       const top = first + (8 * i + j) * pitch
       field(f, lights[i][j], ends[j], ends[j + 1], low, top, -i, pitch, j === 0)
     }
-    side(left, z, left + offset, back, low, high)
+    // Low-contrast horizontal courses on the bright east return. Only the
+    // upper lip reads as a strong line; individual panes are washed out.
+    const east = (a, b, color) => face([[left, a, z], [left + offset, a, back],
+      [left + offset, b, back], [left, b, z]], color, 9.375)
+    for (let y = low; y < high - 0.1; y += pitch) {
+      const end = Math.min(y + pitch, high)
+      east(y, end - 0.6, 0x7897b1)
+      east(end - 0.6, end, end === high ? 0x405c76 : 0x6887a3)
+    }
     side(w, z, w + offset, back, low, high)
     side(left + offset, back, w + offset, back, low, high)
     const end = tiers[i + 1]?.[0] ?? w

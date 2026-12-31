@@ -57,7 +57,7 @@
         500,
         622
       ],
-      "observed": "Light stone street wall with tall dark ground openings flanking a columned pediment. Seven-bay reading from the tall and shorter rows over this, hanging garlands on a broad belt, six fluted giant columns with curled heads between bays, windows on three levels behind them, another small row in the attic and deep projecting cornice. Rightmost small entrance. Flag and pole obscure the lower left. Upper setback and foot of wall cropped.",
+      "observed": "Light stone street wall with tall dark ground openings flanking a columned pediment. Seven-bay reading from the tall and shorter rows over this, hanging garlands on a broad belt, six fluted giant columns with curled heads between bays, windows on three levels behind them, another small row in the attic and deep projecting cornice. The small entrance at far right has a warm-toned surround and transom. The tall windows above have dark patterned screens across roughly the lower quarter to third, with bright centres near (300,419), (343,395) and (398,368) px in the three clearest bays. A plain stone pier with stepped ends closes the colonnade at right. Several mouldings return around the projecting pediment base. Flag and pole obscure the lower left. Upper setback and foot of wall cropped.",
       "marksPx": [
         [
           2,
@@ -170,6 +170,7 @@
   },
   "caveats": [
     "The 2009 oblique image is not a present-day inventory. Grade, opening depths, lower doors and shallow relief are approximate; masked bays repeat the visible spacing. Side and rear openings are not studied.",
+    "Screen diagonals and bosses simplify the pattern; the three right-hand examples guide the other bays. The opposite end pier, pier depths, pediment mouldings and metal colours are inferred. A pole partly hides the right entrance and the door bottoms are cropped.",
     "The inclined roof sample is local. Its continuation across the front, two step positions and a flat support at world height 46 m are simplifications; the north and south roof ends differ. The generated 46–53 m setback (3782915332) stays in place.",
     "The model uses the −0.90 m pedestrian path for grade; bases extend down to underlying terrain. Photo fit is tighter at the two lower window bands (15 marks, median 2.0 px, maximum 5.92 px) than in the foreshortened colonnade; deepened reveals there are interpretive."
   ]

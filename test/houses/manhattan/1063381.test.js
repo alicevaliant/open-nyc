@@ -42,3 +42,35 @@ test('216 Fort Washington Avenue: the high hipped hall sits behind the stone arc
   assert.ok(glass.some(([x, y, z]) => x > 26 && x < 30 && y < 3.5 && z < -0.95))
   assert.ok(glass.some(([x, y]) => x > 18 && x < 21 && y > 14))
 })
+
+// Turn the wall toward +Y so the surface probe sees the foremost face, not
+// hidden panes behind an uncut wall. x follows the selected ring segment.
+function elevation(edge) {
+  const mesh = new Batch()
+  drawStudy(mesh, spec)
+  const { position, index } = mesh.pack()
+  const [x, z] = spec.ring[edge], [X, Z] = spec.ring[edge + 1]
+  const span = Math.hypot(X - x, Z - z), u = (X - x) / span, v = (Z - z) / span
+  for (let i = 0; i < position.length; i += 3) {
+    const dx = position[i] - x * TILE / 4096, dz = position[i + 2] - z * TILE / 4096
+    position.set([dx * u + dz * v, dz * u - dx * v, position[i + 1] + 0.68], i)
+  }
+  return indexSurface(position, index)
+}
+
+test('the left tower has three deep window stacks with brick between lights and two high rails', () => {
+  const depth = elevation(2)
+  for (const x of [1.04, 1.79, 2.54]) {
+    for (const y of [4, 8, 11.7, 12.5, 13.8]) assert.ok(Math.abs(depth(x, y) + 0.235) < 0.01)
+    for (const y of [6.8, 10]) assert.ok(Math.abs(depth(x, y) + 0.115) < 0.01)
+    for (const y of [12.08, 13.05]) assert.ok(Math.abs(depth(x, y) + 0.17) < 0.01)
+    assert.ok(Math.abs(depth(x + 0.29, 10)) < 0.01)
+  }
+})
+
+test('a shallow arch clears the doors below the deeper barrel', () => {
+  const depth = elevation(4)
+  assert.ok(Math.abs(depth(6.15, 3.6) + 2.17) < 0.01)
+  for (const x of [4.3, 8]) assert.ok(Math.abs(depth(x, 3.6) + 1.87) < 0.01)
+  assert.ok(depth(6.15, 4) > depth(5.4, 4))
+})

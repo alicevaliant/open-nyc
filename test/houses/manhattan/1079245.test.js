@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { loadHouseFixture, packMatchedRing, rotatedPoints, assertTriangleAreas, meshProbe } from '../../../support/house-mesh.js'
 import { Matrix3, Vector3 } from 'three'
 import { features } from '../../../src/tiles.js'
+import { TILE } from '../../../src/geo.js'
 import { studiesFor } from '../../../src/study.js'
 import spec from '../../../surveys/1079245.json' with { type: 'json' }
 
@@ -47,6 +48,33 @@ test('Mott flanks have recessed lancets, separate hoods and a clear central map 
   }
   const tower = [...features(tile.building)].find(f => f.id === 2478429440)
   assert.equal(match(tower, tower.loadGeometry(), 1079245), undefined)
+})
+
+test('Mott pairs under stacked circles, Mosco triplets above and below a broad transom', () => {
+  for (const x of spec.fit.axes) {
+    near(front(x, 7.81).z, -0.077)
+    for (const side of [-1, 1]) {
+      near(front(x + side * 0.475, 7.81).z, -0.23)
+      near(front(x + side * 0.475, 9.81).z, -0.099)
+    }
+    for (const [y, radius] of [[10.16, 0.43], [10.86, 0.24]]) {
+      near(front(x, y).z, -0.23)
+      assert.ok(front(x + radius, y).z > -0.12)
+    }
+  }
+  const [a, b] = [spec.ring[5], spec.ring[0]]
+  const span = Math.hypot(b[0] - a[0], b[1] - a[1]) * TILE / 4096
+  const side = meshProbe(rotatedPoints(position, [a, b]), index, detail)
+  const mosco = (d, y) => side([span - d, y, 2], [0, 0, -1]).z
+  for (const d of spec.fit.sideDepths) {
+    for (const y of [3.45, 7.81]) {
+      for (const offset of [-0.69, 0, 0.69]) near(mosco(d + offset, y), -0.23)
+      for (const offset of [-0.35, 0.35]) near(mosco(d + offset, y), -0.077)
+    }
+    near(mosco(d, 4.81), -0.05)
+    near(mosco(d, 5.15), -0.136)
+    near(mosco(d, 5.44), -0.05)
+  }
 })
 
 test('Mosco lights extend below the Mott sills; nave peak is not the steeple', () => {

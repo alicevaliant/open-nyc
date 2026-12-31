@@ -34,6 +34,24 @@ test('the rose, projecting door leaf and eastern light lie on different planes',
   assert.equal(top(6, -1.5), undefined)
 })
 
+test('main door has five glazed lights; east fanlight has a cross inside a raised star', () => {
+  const lights = [-4, -2, 0, 2, 4]
+  for (const i of lights) assert.equal(front(5.82 + 0.19 * i, 4.04).kind, 9.375)
+  for (const i of [-3, -1, 1, 3]) near(front(5.82 + 0.19 * i, 4.04).depth, -0.548)
+  near(front(9.88, 2.65).depth, -0.57) // cross
+  near(front(9.88, 2.915).depth, -0.6) // upper horizontal of star
+  assert.equal(front(9.88, 3.03).kind, 9.375)
+})
+
+test('reveal steps back to the door while the rose hood projects past the rim', () => {
+  const jamb = [4.62, 4.70, 4.78].map(x => front(x, 2).depth)
+  assert.ok(jamb[0] + 0.08 < jamb[1] && jamb[1] + 0.08 < jamb[2])
+  near(front(5.3, 1.55).depth, -0.562)
+  near(front(5.91, 11.37).depth, -0.07)
+  near(front(5.91, 12.88).depth, -0.19)
+  near(front(0.94, 5.79).depth, -0.61)
+})
+
 test('finite nondegenerate packed mesh within the individual study budget', () => {
   assert.ok(index.length <= 12000 * 3)
   assert.ok(position.every(Number.isFinite) && detail.every(Number.isFinite))
