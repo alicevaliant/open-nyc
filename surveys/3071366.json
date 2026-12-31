@@ -37,7 +37,7 @@
         720
       ],
       "sha256": "f7f8bb82fc4da3fb3758a7de3f12c96d7299cab3913096b8f4c4ed9dc16f4cb8",
-      "observed": "Dark brick street elevation. Central metal shutter under pale gridded glazing, flanked by two tall light banks over paired dark panels. Box on each inner pier, pale belt with central key, projecting dentils. Stone tablet, paired circular reliefs and shallow peak on parapet. Long brick west flank with three small high pale rectangles and paired lower openings behind a fence."
+      "observed": "Dark brick street elevation. Fine horizontal ribs below a projecting metal shutter head. The two central pale grids each have three stronger verticals with finer seams between. Tall flanking lights have a stronger crossbar about a third of the way down, above paired dark panels. Box on each inner pier, pale belt with central key, projecting dentils. Stone tablet, paired circular reliefs and shallow peak on parapet. Long brick west flank with three small high pale rectangles and two dark openings behind a fence. Their pale heads start near (685,426) and (728,436) px; a light upright divides each opening."
     }
   ],
   "fit": {
@@ -47,6 +47,7 @@
     "groundSample": "Median class 2, 63 returns within 0 < x < 13.195, -5 < d < 0.",
     "roof": "11.97 m deck, median of 342 non-ground returns inset at least 0.75 m, excluding squares where (floor(x) + 3 floor(d)) mod 5 = 0. Median absolute error 0.07 m on 87 withheld returns; 83 within 0.5 m of deck. Higher clusters around x=2.9,9.6 at d=8.5,13.5 rise to 13.4–13.75. Top returns above 12.6 within 0.4 m of west wall median 12.99 (19); within 0.35 m of front wall at x=3–10.1 median 13.5 (10).",
     "controls": "Approximate [x,y,d,u,v] in metres and source pixels from top left. Project (x,y,d) minus (24.355,1.834,-19.094), negate vertical, rotate Rz(-7.211) Ry(34.123) Rx(-13.188) degrees, divide by depth and scale by 815 px about (480,360). Fitted to shell corners, front peak and partly hidden grade. The right box initially projected 7 px left; shifted both boxes right and narrowed the left bank and shutter after checking the projection. Final box and roundel centres within about 4 pixels. Depth, openings and divisions are visual estimates, not independent measurements.",
+    "openings": "On the rectified front the three strong seams above the shutter fall near x = 5.3, 6.5 and 7.6 m in both bands. Fine spacing about 0.29 m suggests four groups of four. Four seams show on the right bank; only three are clear on the left. Shutter folds follow the broader horizontal highlights about 0.12 m apart, not a count of slats. The yard heads project to about (687,423) and (727,435) px at their near ends. The long horizontal crossing both openings reads as fence, not sash.",
     "points": [
       [
         0,
@@ -120,5 +121,5 @@
       ]
     ]
   },
-  "caveats": "Cars hide the base; a tree and fencing obscure the west flank. Rear and east openings unknown. Pane material, shutter sill, detected roof boxes, trim depth and colours inferred. No attempt to reproduce graffiti, notices, fencing or equipment in the yard."
+  "caveats": "Cars hide the base; a tree and fencing obscure the west flank. Rear and east openings unknown. Pane material, edge divisions, shutter pitch and sill, yard recesses, detected roof boxes, trim depth and colours inferred. No attempt to reproduce graffiti, notices, fencing or equipment in the yard."
 }

@@ -1,5 +1,6 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { sashFrame } from '../../kit/sash.js'
 
 // Bushwick–Boerum. x runs west along the three lights; z projects north.
 const brick = 0x733f3d, joint = 0x8b5951, plinth = 0x6b6765, iron = 0x4a5053
@@ -12,17 +13,21 @@ function pier(f, l, low, r, high) {
   }
 }
 
-// The pale block-like lights above the dark mesh have a close regular grid.
+// The transoms read as four groups of four. The long side lights
+// instead have a heavier crossbar six rows up, level with the spandrel.
 function light(f, l, y, r, h, columns, rows) {
   const { box } = f
-  panel(f, l, y, r, h, -0.236, 0x697980, 9.25)
+  panel(f, l, y, r, h, -0.219, 0x9db4bf, 9.25)
   const w = (r - l) / columns, a = (h - y) / rows
-  for (let i = 0; i < columns; i++) {
-    for (let j = 0; j < rows; j++) {
-      const x = l + i * w, bottom = y + j * a
-      panel(f, x + 0.015, bottom + 0.015, x + w - 0.015, bottom + a - 0.015, -0.219,
-        [0x95abb6, 0x99afbb, 0x94a5b3][(i + j * 2) % 3], 9.25)
-    }
+  for (let i = 1; i < columns; i++) {
+    const x = l + i * w
+    if (columns === 16 && i % 4 === 0) box(x - 0.027, y, -0.23, x + 0.027, h, -0.16, 0x92a5ac)
+    else panel(f, x - 0.012, y, x + 0.012, h, -0.204, 0x899fac, 9.25)
+  }
+  for (let j = 1; j < rows; j++) {
+    const t = y + j * a
+    if (j === 6) box(l, t - 0.032, -0.23, r, t + 0.032, -0.16, 0x92a5ac)
+    else panel(f, l, t - 0.013, r, t + 0.013, -0.192, 0x899fac, 9.25)
   }
   for (const x of [l, r]) box(x - 0.024, y, -0.25, x + 0.024, h, -0.172, iron)
   for (const t of [y, h]) box(l, t - 0.028, -0.24, r, t + 0.028, -0.161, iron)
@@ -36,13 +41,19 @@ function vent(f, l, y, r, h, z) {
 }
 
 function shutter(f) {
-  const { box } = f
-  panel(f, 4.236, 1.49, 8.769, 6.16, -0.32, 0x63717a)
-  for (let i = 0; i < 51; i++) {
-    const y = 1.51 + i * 0.085
-    panel(f, 4.39, y, 8.62, y + 0.078, -0.297, i % 3 ? 0x74808b : 0x7d8790)
+  const { box, face } = f
+  // Group fine slats at the pitch of the broad reflection bands. Finer
+  // folds alias into dark waves across the whole curtain at street scale.
+  const fold = (a, z, b, d, color) => face([[4.39, a, z], [8.62, a, z], [8.62, b, d], [4.39, b, d]], color)
+  const pitch = 0.125
+  for (let i = 0; i < 35; i++) {
+    const y = 1.51 + i * pitch
+    fold(y, -0.31, y + 0.023, -0.297, 0x707c87)
+    panel(f, 4.39, y + 0.023, 8.62, y + 0.097, -0.297, 0x74808b)
+    fold(y + 0.097, -0.297, y + pitch, -0.31, 0x7a8692)
   }
   box(4.246, 5.82, -0.331, 8.768, 6.096, -0.052, iron)
+  box(4.39, 5.807, -0.091, 8.62, 5.887, -0.032, 0x606e79)
   box(6.386, 5.76, -0.1, 6.614, 5.88, -0.013, jointStone)
   for (const a of [4.236, 8.609]) box(a, 1.42, -0.343, a + 0.16, 6.11, -0.123, iron)
   box(4.137, 1.386, -0.344, 8.863, 1.525, 0.127, plinth)
@@ -57,20 +68,20 @@ function frontage(f) {
   for (const [l, r] of [[2.72, 4.236], [8.769, 10.108], [11.803, 12.59]]) {
     box(l, 1.397, -0.023, r, 2.542, 0.044, plinth)
   }
-  for (const [l, r] of [[1.259, 2.72], [10.108, 11.803]]) {
+  for (const [l, r, columns] of [[1.259, 2.72, 4], [10.108, 11.803, 5]]) {
     box(l, 1.396, -0.365, r, 1.793, 0.079, plinth)
     vent(f, l, 1.79, r, 3.273, -0.138)
     box(l, 3.251, -0.275, r, 3.524, 0.074, stone)
     box(l, 3.479, -0.244, r, 3.559, 0.113, jointStone)
-    light(f, l, 3.559, r, 8.19, 4, 9)
+    light(f, l, 3.559, r, 8.19, columns, 9)
   }
   shutter(f)
   pier(f, 4.236, 6.095, 8.769, 6.578)
-  light(f, 4.236, 6.578, 8.769, 8.19, 12, 3)
+  light(f, 4.236, 6.578, 8.769, 8.19, 16, 3)
   box(0.35, 8.474, -0.32, 12.55, 8.968, 0.089, stone)
   box(0.32, 8.81, 0.068, 12.59, 9.017, 0.146, trim)
-  for (const [l, r, n] of [[1.259, 2.72, 4], [4.236, 8.769, 12], [10.108, 11.803, 4]]) {
-    light(f, l, 8.99, r, 10.58, n, 3)
+  for (const [l, r, columns, n] of [[1.259, 2.72, 4, 4], [4.236, 8.769, 16, 12], [10.108, 11.803, 5, 4]]) {
+    light(f, l, 8.99, r, 10.58, columns, 3)
     box(l - 0.099, 8.172, -0.31, r + 0.099, 8.502, 0.132, trim)
     for (let i = 1; i < n; i++) {
       const x = l + (r - l) * i / n
@@ -142,11 +153,24 @@ function west(f) {
     panel(f, x - 0.082, 11.94, x + 0.082, 12.155, 0.048, dark)
   }
   for (const x of [4.965, 10.04, 14.837]) box(x - 0.402, 10.929, 0, x + 0.402, 11.118, 0.038, stone)
+  // The yard fence crosses both openings in the photo. Cut through the
+  // brick to the dark paired panels, keeping only their vertical dividers.
+  pier(f, 0, 1.398, f.length, 3.575)
+  pier(f, 0, 5.28, f.length, 12.944)
+  let start = 0
   for (const x of [12.302, 17.544]) {
-    box(x - 0.83, 3.461, 0, x + 0.83, 3.583, 0.149, stone)
-    box(x - 0.83, 5.28, 0, x + 0.83, 5.432, 0.112, stone)
-    vent(f, x - 0.743, 3.575, x + 0.743, 5.291, 0.028)
+    const l = x - 0.93, r = x + 0.93
+    pier(f, start, 3.575, l, 5.28)
+    box(l - 0.09, 3.461, -0.255, r + 0.09, 3.593, 0.149, stone)
+    box(l - 0.09, 5.236, -0.255, r + 0.09, 5.432, 0.112, stone)
+    panel(f, l, 3.575, r, 5.28, -0.208, dark)
+    sashFrame(f, l, 3.59, r, 5.25, {
+      stiles: [0.055, -0.218, -0.136, iron], rails: [0.062, -0.218, -0.127, iron], at: [3.59, 5.188],
+    })
+    box(x - 0.044, 3.59, -0.213, x + 0.044, 5.25, -0.104, jointStone)
+    start = r
   }
+  pier(f, start, 3.575, f.length, 5.28)
 }
 
 export function draw(batch, { ring }) {
@@ -157,9 +181,9 @@ export function draw(batch, { ring }) {
     const side = rowFrame(batch, ring[i], ring[(i + 1) % ring.length], -0.68)
     const { box, length: w } = side
     box(0, -1.41, -0.271, w, 1.406, 0.038, plinth)
-    pier(side, 0, 1.398, w, 12.944)
     box(0, 12.918, -0.387, w, 13.04, 0.053, stone)
     if (i === 1) west(side)
+    else pier(side, 0, 1.398, w, 12.944)
   }
   f.face([[0, 11.97, 0], [f.length, 11.97, 0], [12.59, 11.97, -20.538], [-0.652, 11.97, -20.088]], 0x726d66, 5)
   // Four local rises in two depth bands; shape inferred from sparse returns.

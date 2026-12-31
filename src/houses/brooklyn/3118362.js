@@ -1,3 +1,5 @@
+import { panel } from '../../kit/panel.js'
+import { trimBands } from '../../kit/trim.js'
 import { rowFrame } from '../../row-frame.js'
 import { lettering } from '../../lettering.js'
 
@@ -5,31 +7,70 @@ import { lettering } from '../../lettering.js'
 const brick = 0x8d4936, mortar = 0xa36851, metal = 0x412f2d, cap = 0x362d2c
 const glass = 0x24302f, enamel = 0xf2e7d4, shadow = 0x472c24, steel = 0x383738
 
+// The seams run down and in, from the outer lip to the dark soffit.
+function slopingHead(f) {
+  const { face } = f
+  const breaks = [1, 1.5, 2.05, 2.63, 3.2, 3.76, 4.35]
+  const edge = (x, inset) => [[x, 2.25, -0.356 - inset], [x, 2.75, -0.116 - inset]]
+  const [a, b] = edge(1, 0.025), [c, d] = edge(4.35, 0.025)
+  face([a, c, d, b], metal)
+  for (let i = 1; i < breaks.length; i++) {
+    const left = breaks[i - 1] + 0.009, right = breaks[i] - 0.009
+    const [l, h] = edge(left, 0), [r, t] = edge(right, 0)
+    face([l, r, t, h], 0x784330, 0, 0.88)
+    face([h, l, ...edge(left, 0.025)], shadow)
+    face([t, r, ...edge(right, 0.025)], shadow)
+  }
+  trimBands(f, 1, 4.35, [
+    [2.75, 2.78, 0, -0.67, -0.022, metal],
+    [2.2, 2.25, 0, -0.67, -0.344, cap],
+  ])
+}
+
+function brickJambs({ box, face }) {
+  for (const side of [1, -1]) {
+    const x = side === 1 ? 1 : 4.35
+    const plane = x + 0.005 * side
+    for (let j = 0; j < 35; j++) {
+      const y = 4.37 * j / 55
+      for (let d = -0.11 * (j % 2); d < 0.54; d += 0.22) {
+        const a = -Math.max(0, d), b = -Math.min(0.54, d + 0.207)
+        face([[plane, y, a], [plane, y, b], [plane, y + 0.069, b], [plane, y + 0.069, a]], brick, 0, 0.78)
+      }
+    }
+    const left = side === 1 ? x : x - 0.04
+    box(left, 0, -0.62, left + 0.04, 2.2, -0.525, cap)
+  }
+}
+
+function door(f, left, right, a, b) {
+  // Both infill panels sit behind the stiles, the enamel deeper than the glass.
+  for (const [l, r] of [[left, a], [b, right]]) f.box(l, 0.024, -0.62, r, 2.18, -0.536, enamel)
+  trimBands(f, a, b, [
+    [0.024, 0.217, 0, -0.62, -0.536, enamel],
+    [1.066, 1.19, 0, -0.62, -0.536, enamel],
+    [2.02, 2.18, 0, -0.62, -0.536, enamel],
+  ])
+  panel(f, a, 0.217, b, 1.066, -0.582, enamel, 0, 0.95)
+  panel(f, a, 1.19, b, 2.02, -0.561, glass, 9.375)
+}
+
 function vestibule(f) {
   const { box, face } = f
   box(1, -0.3, -0.7, 4.35, 0.015, 0.095, 0xb6a192)
-  box(1, 2.2, -0.68, 4.35, 2.78, -0.245, metal)
-  for (let i = 0; i < 6; i++) {
-    const x = 1 + i * 3.35 / 6
-    box(x + 0.006, 2.23, -0.26, x + 0.551, 2.77, -0.226, 0x784330)
-  }
+  brickJambs(f)
+  slopingHead(f)
   box(1, 0, -0.65, 4.35, 2.21, -0.614, steel)
-  for (const [a, b] of [[1.065, 1.73], [3.695, 4.285]]) {
-    box(a, 0.148, -0.622, b, 2.14, -0.594, glass, 9.25)
-    for (const x of [a, b]) box(x - 0.031, 0, -0.621, x + 0.031, 2.17, -0.548, enamel)
-    for (const y of [0.03, 2.13]) box(a, y, -0.621, b, y + 0.064, -0.55, enamel)
+  for (const [left, a, b, right] of [[1.11, 1.17, 1.705, 1.765], [3.62, 3.74, 4.18, 4.24]]) {
+    panel(f, a, 0.172, b, 2.13, -0.594, glass, 9.25)
+    for (const [l, r] of [[left, a], [b, right]]) box(l, 0.015, -0.62, r, 2.194, -0.548, enamel)
+    trimBands(f, a, b, [
+      [0.015, 0.172, 0, -0.62, -0.55, enamel],
+      [2.13, 2.194, 0, -0.62, -0.55, enamel],
+    ])
   }
-  for (const x of [1.765, 2.698]) {
-    box(x, 0.024, -0.623, x + 0.922, 2.18, -0.582, enamel)
-    box(x + 0.193, 1.184, -0.583, x + 0.804, 2.033, -0.561, glass, 9.375)
-    for (const y of [0.216, 1.08, 1.177, 2.028]) {
-      box(x + 0.182, y, -0.592, x + 0.814, y + 0.013, -0.542, 0xbba994)
-    }
-    for (const a of [x + 0.182, x + 0.801]) {
-      box(a, 0.216, -0.586, a + 0.013, 1.088, -0.542, 0xc4b59f)
-      box(a, 1.18, -0.586, a + 0.013, 2.03, -0.542, 0xc4b59f)
-    }
-  }
+  door(f, 1.765, 2.687, 2.028, 2.588)
+  door(f, 2.698, 3.62, 2.88, 3.48)
   for (const a of [2.592, 2.758]) {
     for (const y of [0.816, 1.11]) box(a, y, -0.6, a + 0.035, y + 0.035, -0.438, steel)
     box(a, 0.816, -0.462, a + 0.035, 1.145, -0.427, steel)

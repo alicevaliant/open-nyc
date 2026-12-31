@@ -45,7 +45,7 @@
         720
       ],
       "sha256": "a6ff564532b6cbf94aa05a249e39582886bdff27ce4091fa44f4297509d23f20",
-      "observed": "Close oblique entrance view. Red-brown running bond, dark coping, three dark lamps, applied Brooklyn Public Library lettering, deep opening with brown panelled head, cream double doors with inset lower panels and two pulls flanked by glass. Blue triangles turn across the doors and rise up the wall at right. Pale dated block low beside the right jamb."
+      "observed": "Close oblique entrance view. Red-brown running bond, dark coping, three dark lamps, applied Brooklyn Public Library lettering, deep opening with brown panelled head, cream double doors with inset lower panels and two pulls flanked by glass. Blue triangles turn across the doors and rise up the wall at right. Pale dated block low beside the right jamb. Five seams across the brown head lean right as they descend, from about (162,343) to (180,400) at the first and (363,319) to (381,386) at the last. Running bond turns into the left jamb. Light rails separate the door panes from the lower panels and close the feet of the sidelights."
     }
   ],
   "fit": {
@@ -54,7 +54,7 @@
     "ground": 10.85,
     "groundSample": "Median of 40 class 2 returns at 0 < x < 7.917, -5 < d < 0.",
     "roof": "Median 3.96 m on 1,071 non-ground returns inset at least 0.75 m, excluding squares where (floor(x) + 3 floor(d)) mod 5 = 0. On 246 returns from those reserved squares the median absolute deviation from the model deck is 0.05 m; 234 within 0.5 m. Ten front returns above 4.2 m within 0.4 m of d=0 span 4.28–4.42 m; front cap set at 4.39 m.",
-    "controls": "[x,y,d,u,v] in metres and source pixels, top left origin. Approximate pinhole fit: eye (7.282,1.492,-4.60), focal length 760 px, center (480,360). Scale constrained by a roughly 2.15 m door; fitted 4.37 m brick top agrees with high front returns. Inferred 0.60 m recess. Projected corner, jambs, glazing and blue band checked against the image; pane widths and lower triangle corrected. Right sidelight cut off by jamb.",
+    "controls": "[x,y,d,u,v] in metres and source pixels, top left origin. Approximate pinhole fit: eye (7.282,1.492,-4.60), focal length 760 px, center (480,360). Scale constrained by a roughly 2.15 m door; fitted 4.37 m brick top agrees with high front returns. Inferred 0.60 m recess. Projected corner, jambs, glazing and blue band checked against the image; pane widths and lower triangle corrected. Right sidelight cut off by jamb. Fitting the five seam pairs to the same view suggests six panels raking back from about d=0.12 at y=2.75 to d=0.36 at y=2.25. The door panes span roughly y=1.19–2.02 and the lower panels y=0.22–1.07.",
     "points": [
       [
         0,
@@ -128,5 +128,5 @@
       ]
     ]
   },
-  "caveats": "One entrance view. Wall and right light partly cropped. Other walls and parapet continued in matching material without conjectural windows. Depths, safety markings, colours and letterforms approximate. Notices, loose grilles and unidentified high roof returns near x=-15, d=6 omitted."
+  "caveats": "One entrance view. Wall and right light partly cropped. Other walls and parapet continued in matching material without conjectural windows. Head slope, inset depths, safety markings, colours and letterforms approximate. The right return repeats the visible left brickwork; shadow crosses the last two head seams. Notices, loose grilles and unidentified high roof returns near x=-15, d=6 omitted."
 }

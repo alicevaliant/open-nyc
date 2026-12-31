@@ -65,3 +65,26 @@ test('Moore: low grilles, divided upper light, gate and stepped roofs', () => {
   near(top(5, 25).y, 8.89)
   assert.equal(top(19, 20), undefined)
 })
+
+test('Moore: the narrower gate sits behind stepped plinths and a full-width arched light', () => {
+  for (const x of [11.14, 12.24]) {
+    near(front(x, 1.34).depth, -0.18)
+    near(front(x, 1.75).depth, -0.072)
+    assert.equal(front(x, 2.98).kind, 9.25)
+  }
+  near(front(12.72, 1.90).depth, -0.094)
+  near(front(11.69, 1.083).depth, 0.106)
+  near(front(11.69, 2.12).depth, 0.106)
+  near(front(11.69, 2.04).depth, 0.228)
+  for (const x of [11.40, 11.98]) near(front(x, 3.61).depth, 0.106)
+  near(front(12.265, 2.89).depth, 0.106)
+})
+
+test('Moore: shared west guard opening and full-width transom above the paired sashes', () => {
+  near(front(4.64, 0.38).depth, 0.075)
+  for (const x of [4.39, 5.48]) assert.equal(front(x, 0.38).kind, 9.25)
+  near(front(5.80, 0.38).depth, 0)
+  near(front(7.71, 2.85).depth, 0.08)
+  for (const y of [3.09, 3.84]) near(front(8.03, y).depth, 0.061)
+  assert.equal(front(8.29, 4.12).kind, 9.25)
+})

@@ -61,7 +61,7 @@
         640
       ],
       "sha256": "da3a2ff87f8992580fa7829c5d7b22d7386edd784149a38eaf4c50761d81b015",
-      "observed": "Looking south: two storeys of red brick, a shallow forward centre bay and a deep classical porch. Three white-trimmed pairs of upper sash windows with straight lintels; broader projecting pairs below at left and right, green caps, bracketed top cornice. Pale posts, dentilled triangular pediment, church name and pendant above the shadowed entry. Right shrub, iron fence and notices conceal the base."
+      "observed": "Looking south: two storeys of red brick, a shallow forward centre bay and a deep classical porch. Three white-trimmed pairs of upper sash windows with straight lintels; broader projecting pairs below at left and right, green caps, bracketed top cornice. The middle upper pair has narrow pilasters continuing over a taller lintel. Two pale front shafts with collar rings and flared caps stand ahead of shaded uprights. Dentils run horizontally above the church name and along both slopes inside the green-edged pediment. Pendant above the shadowed entry. Right shrub, iron fence and notices conceal the base."
     }
   ],
   "fit": {
@@ -149,8 +149,8 @@
         314
       ]
     ],
-    "reading": "Upper openings read [300,206]–[371,292], [492,182]–[574,275], [736,182]–[824,280]. Left lower [274,368]–[364,511]. After overlay moved left lower pair inward toward x=2.44 and lowered upper heads to 7.37 m. Porch peak [505,274] separately checked.",
-    "overlay": "Predicted upper pair bounds in pixels, left, centre, right: [294,207]–[367,297], [488,185]–[572,277], [734,183]–[825,280]. Peak [504,279]. This checks plane placement, not projecting trim or concealed openings."
+    "reading": "Upper openings read [300,206]–[371,292], [492,182]–[574,275], [736,182]–[824,280]. Left lower [274,368]–[364,511]. After overlay moved left lower pair inward toward x=2.44 and lowered upper heads to 7.37 m. Porch peak [505,274] separately checked. Across the upper meeting rails, the centre posts span about x=331–343 at y=248, 525–541 at y=230 and 771–787 at y=230. These give 0.27–0.32 m on the wall planes; fit a 0.30 m division with 0.67 m of clear glass on either side. Pilaster shoulders near [480,176] and [585,172], lintel top near [530,149]. Front shafts near x=417 and 607 at y=365 are about 16 pixels wide, roughly 0.31 m at the neck.",
+    "overlay": "Predicted upper pair bounds in pixels, left, centre, right: [294,207]–[367,297], [488,185]–[572,277], [734,183]–[825,280]. Peak [504,279]. Projected post edges across the rails are x=324–337, 522–537 and 772–787. Retain the bay axes despite the left pair reading about 6–7 pixels too far left. The middle lintel at 8.05 m projects to y=153–148. This checks plane placement, not projecting trim or concealed openings."
   },
-  "caveats": "Single south-facing 2011 view. Rear and side finishes, stack dimensions, hidden lower sash and door panels, step count and colour are inferred. Fence, vegetation, notices and adjacent low wall omitted; portico script simplified."
+  "caveats": "Single south-facing 2011 view. Rear and side finishes, stack dimensions, hidden lower sash and door panels, step count and colour are inferred. Fence, vegetation, notices and adjacent low wall omitted; portico script simplified. Rounded shaft sections and taper, square rear supports, trim depths and dentil counts are interpretations, not measured profiles."
 }

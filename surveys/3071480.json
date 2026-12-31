@@ -45,13 +45,13 @@
         720
       ],
       "sha256": "a2847f2f0f7a37ce8f04c2797f1a3356074cc8f4482e38528931370c71a7f1cb",
-      "observed": "North-facing view of the Moore Street entrance. Wine-colored base below cream render. Low barred windows on a different spacing from paired sash with a horizontal light over them. A high central opening has brick returns, a silver-toned gate with paired curves, horizontal rails, glazed upper light and projecting hood. Lower edges of another sash row visible through branches."
+      "observed": "North-facing view of the Moore Street entrance. Wine-colored base below cream render. Low barred openings on a different spacing from paired sashes with a shared transom. The opening cut by the left edge has two guard centers and no intervening pier. A narrow silver-toned gate between brick returns has a shallow arched head, two pairs of outward-turning bars and diagonal work between the horizontal waist rails. The taller glazed light above has two complete arches, partial arches at the edges and a short barred strip under the projecting hood. The cream strip on the right reaches down to the wine-colored plinth. Lower edges of another sash row visible through branches."
     }
   ],
   "fit": {
     "frame": "Metres: x east along Moore from ring[0], d inward, y above grade, width 23.382. Model deck −0.68. USGS NY_NewYorkCity EPT levels 0–8: 103 class 2 returns within the width and 0–6 m in front give median elevation 6.12 m.",
     "roof": "Front x 0.8–22.5, d 1–16 m: 612 training returns median 12.63 m above grade; 146 withheld where (floor(x)+3 floor(d)) mod 5 = 0, median absolute error 0.06 m and 134 within 0.5 m. Rear x 9–22, d 23–29 m: 148 training median 7.66 m; 40 withheld median absolute error 0.05 m, all within 0.5 m. Other bands west to east near d=25 m about 5.1 and 8.89 m. High front returns (d 0–0.7, x 2.5–23, y>13) median 13.76 m (45); west rise (d 0–4, x 0–2.5, y>14.8) median 15.73 m (24). Roof is not a uniform 16 m extrusion.",
-    "controls": "Approximate projective fit of grade, color break, sash head and low window tops using geotag as soft prior, presumed 2.25 m gate height and centered opening. Multiply [x,y,1] by the matrix and divide by third coordinate for pixels. Inverted visible paired window spans at sill: x 5.26–6.48, 7.70–8.88, 14.93–16.28, 17.35–18.61. Door x 10.84–12.54. Four paired sill spans project within 3.2 px of marked edges at u 119/234, 337/427, 781/842, 887/936; these are fitting controls, not independent validation. Fitted color break y 2.37, first head 4.36 and upper sill about 6.47 m.",
+    "controls": "Approximate projective fit of grade, color break, sash head and low window tops using geotag as soft prior, presumed 2.25 m gate height and centered opening. Multiply [x,y,1] by the matrix and divide by third coordinate for pixels. Inverted visible paired window spans at sill: x 5.26–6.48, 7.70–8.88, 14.93–16.28, 17.35–18.61. Door x 10.84–12.54. Four paired sill spans project within 3.2 px of marked edges at u 119/234, 337/427, 781/842, 887/936; these are fitting controls, not independent validation. Fitted color break y 2.37, first head 4.36 and upper sill about 6.47 m. At v=480, low opening edges u=147, 207–297, 370–446, 515, 780–826, 858–901 and 925 anchor the guards. At u=174 and 385 the two sash rails fall near v=294/232 and 305/247 (about 3.09/3.84 m). Gate edges u≈590–645 at v=400 suggest a clear width near 1 m inside the wider opening. The gate crown, crosspiece and two arch peaks above it are near (610,378), (610,368), (589,288) and (624,290).",
     "matrix": [
       [
         733.737,
@@ -70,5 +70,5 @@
       ]
     ]
   },
-  "caveats": "Partial photo fit. The tree masks the left gatepost, crop excludes both ends, upper stories and roof. Outermost windows, repeated upper lights, court edges and roof volumes are inferred. Sides and rear simplified. No painted text, signage or street objects copied. Scan and 2023 photo need not depict the same state."
+  "caveats": "Partial photo fit. The tree masks the left gatepost; the crop excludes both ends, upper stories and roof. The left cream strip mirrors the right. Plinth projection, recess and bar depths, fine grille pattern and cropped guard widths are estimates, not recovered from the wall plane. Outermost windows, repeated upper lights, court edges and roof volumes are inferred. Sides and rear simplified. No painted text, signage or street objects copied. Scan and 2023 photo need not depict the same state."
 }

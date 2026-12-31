@@ -81,3 +81,25 @@ test('St Johns Place: five narrow windows and a stepped portal with a deep wheel
   near(wheel.d, 0.72)
   assert.equal(wheel.kind, 9.375)
 })
+
+test('Kol Israel: three transoms stop the mullions below leaded star lights', () => {
+  for (const x of [2.7, 3.53, 4.36]) {
+    near(front(x, 8.75).d, -0.33)
+    near(front(x + 0.11, 8.91).d, -0.355)
+    assert.equal(front(x, 9.1).kind, 9.375)
+    near(front(x, 9.32).d, -0.29)
+    assert.equal(front(x, 9.32).kind, 9.375)
+    assert.equal(front(x, 9.256).kind, 0)
+    near(front(x + 0.15, 9.32).d, -0.305)
+  }
+})
+
+test('Kol Israel: three carved orders, smooth inner surround and relief over the crown', () => {
+  for (const side of [-1, 1]) {
+    for (const [radius, lift] of [[1.705, 0.014], [1.525, 0.032], [1.345, 0.032], [1.165, 0]]) {
+      const x = 3.515 + side * radius
+      near(front(x, 2.317).d - front(x, 2.399).d, lift)
+    }
+  }
+  near(front(3.515, 6.21).d - front(3.44, 6.21).d, 0.029)
+})

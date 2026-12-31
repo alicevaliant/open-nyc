@@ -1,9 +1,73 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { traceryBar } from '../../kit/rake.js'
+import { roundel } from '../../kit/roundels.js'
+import { sashFrame } from '../../kit/sash.js'
+import { trimBands } from '../../kit/trim.js'
 import { lettering } from '../../lettering.js'
 
 const wall = 0xa45240, red = 0x853c30, trim = 0xe6d6bf, base = 0xbbab97,
   shade = 0x87776a, iron = 0x28232a, glass = 0x46424a, tile = 0x675854, deck = 0x89837d
+
+// The lower edge of the fanlight climbs in two stages around the medallion.
+function pediment(f, x, r, sill) {
+  const crest = [[-r, sill], [-0.22, 5.07], [-0.22, 5.16], [0, 5.28],
+    [0.22, 5.16], [0.22, 5.07], [r, sill]]
+  for (let i = 1; i < crest.length; i++) {
+    const [a, y] = crest[i - 1], [b, h] = crest[i]
+    const p = [x + a, y, 0.11], q = [x + b, h, 0.11]
+    f.face([[x, sill, 0.11], q, p], trim)
+    f.face([p, q, [x + b, h, -0.14], [x + a, y, -0.14]], base)
+  }
+  roundel(f, { x, y: 5.01, segments: 16 }, ({ disc, band }) => {
+    disc(0.136, 0.13, glass)
+    band(0.136, 0.13, 0.15, 0.155, base)
+    band(0.15, 0.155, 0.175, 0.11, trim)
+  })
+  // Small loops between the vertical bars, interrupted by the central rise.
+  for (const s of [-1, 1]) {
+    traceryBar(f, [x, 5.28], [x + s * r, 5.04], 0.032, 0.052, iron, { back: 0.018, shade: iron })
+    for (let i = 2; i < 9; i++) {
+      const t = (i + 0.5) / 10
+      roundel(f, { x: x + s * r * t, y: 5.35 - 0.24 * t, segments: 8 }, ({ band }) => {
+        band(0.051, 0.046, 0.074, 0.046, iron)
+      })
+    }
+  }
+}
+
+// The outer moulding rolls inward at the foot of each jamb. The smaller
+// consoles under the lintel scroll in the other plane, toward the street.
+function jamb(f, x, s, spring) {
+  const t = x + s * 1.56, j = x + s * 1.01
+  f.box(t - 0.26, 1.88, -0.08, t + 0.26, spring, 0.16, trim)
+  f.box(t - 0.07, 2.6, 0.145, t + 0.07, spring, 0.24, base)
+  f.box(t - 0.34, spring - 0.15, -0.03, t + 0.34, spring, 0.34, trim)
+  const curve = (angle, r, z) => [x + s * (1.22 + r * Math.cos(angle)), 2.6 - r * Math.sin(angle), z]
+  for (let i = 0; i < 6; i++) {
+    const a = i * Math.PI / 12, b = (i + 1) * Math.PI / 12
+    f.face([curve(a, 0.27, 0.24), curve(b, 0.27, 0.24), curve(b, 0.41, 0.24), curve(a, 0.41, 0.24)], base)
+    for (const r of [0.27, 0.41]) {
+      f.face([curve(a, r, 0.24), curve(b, r, 0.24), curve(b, r, 0.06), curve(a, r, 0.06)], shade)
+    }
+  }
+  f.face([[x + s * 1.22, 2.19, 0.24], [x + s * 1.22, 2.33, 0.24],
+    [x + s * 1.22, 2.33, 0.06], [x + s * 1.22, 2.19, 0.06]], shade)
+  trimBands(f, j, j, [
+    [3.52, 4.16, 0.107, 0.07, 0.19, base],
+    [3.63, 3.71, 0.144, 0.08, 0.225, trim],
+    [3.92, 4, 0.157, 0.08, 0.256, trim],
+    [4.16, 4.21, 0.142, 0.08, 0.295, trim],
+  ])
+  const roll = [[3.99, 0.21], [4.03, 0.29], [4.11, 0.33], [4.15, 0.31], [4.17, 0.28]]
+  for (let i = 1; i < roll.length; i++) {
+    const [y, z] = roll[i - 1], [h, d] = roll[i]
+    f.face([[j - 0.12, y, z], [j + 0.12, y, z], [j + 0.12, h, d], [j - 0.12, h, d]], trim, 0, 0.65 + i * 0.11)
+    for (const edge of [j - 0.12, j + 0.12]) {
+      f.face([[edge, y, z], [edge, h, d], [edge, h, 0.12], [edge, y, 0.12]], base)
+    }
+  }
+}
 
 // Each bay occupies one cut in the street wall. Keep the sash behind
 // the masonry plane, with the black grille proud of the opening.
@@ -58,7 +122,8 @@ function bay(f, center, entry) {
     const bar = x + p * r
     box(bar - 0.014, sill, -0.009, bar + 0.014, head(p), 0.04, iron)
   }
-  for (const y of [sill + 0.18, spring - 0.2]) box(a, y, 0.018, b, y + 0.032, 0.052, iron)
+  box(a, spring - 0.2, 0.018, b, spring - 0.168, 0.052, iron)
+  if (!entry) box(a, sill + 0.18, 0.018, b, sill + 0.212, 0.052, iron)
   for (const t of [a, b]) box(t - 0.1, spring - 0.06, 0, t + 0.1, spring + 0.56, 0.21, trim)
   const key = [[x - 0.2, crown - 0.04, 0.29], [x + 0.2, crown - 0.04, 0.29],
     [x + 0.36, crown + 0.77, 0.29], [x - 0.36, crown + 0.77, 0.29]]
@@ -69,24 +134,27 @@ function bay(f, center, entry) {
   })
   for (const t of [-0.12, 0, 0.12]) box(x + t, crown, 0.28, x + t + 0.04, crown + 0.7, 0.34, trim)
   if (!entry) return
+  pediment(f, x, r, sill)
   for (const s of [-1, 1]) {
-    const t = x + s * 1.56
-    box(t - 0.26, 1.88, -0.08, t + 0.26, spring, 0.16, trim)
-    box(t - 0.07, 2.1, 0.145, t + 0.07, spring, 0.24, base)
-    box(t - 0.34, spring - 0.15, -0.03, t + 0.34, spring, 0.34, trim)
+    jamb(f, x, s, spring)
     const j = x + s * 0.92
     box(j - 0.14, 1.85, -0.24, j + 0.14, 4.2, 0.12, trim)
-    box(j - 0.21, 3.96, 0.11, j + 0.21, 4.21, 0.21, base)
+    box(x + s * 1.18 - 0.14, 1.88, -0.35, x + s * 1.18 + 0.14, 4.12, 0.08, trim)
     box(j - 0.26, 6.93, -0.02, j + 0.26, 7.91, 0.21, trim)
     for (const dx of [-0.15, 0, 0.15]) box(j + dx, 7.1, 0.2, j + dx + 0.05, 7.86, 0.29, base)
-    const door = x + s * 0.386
-    box(door - 0.39, 1.86, -0.26, door + 0.39, 4.12, -0.19, iron)
-    panel(f, door - 0.29, 2.33, door + 0.29, 3.96, -0.18, glass, 9.375)
-    box(x + s * 0.1 - 0.02, 2.61, -0.17, x + s * 0.1 + 0.02, 3.04, -0.12, trim)
+    const door = x + s * 0.39
+    sashFrame(f, door - 0.39, 1.9, door + 0.39, 4.12, {
+      stiles: [0.1, -0.24, -0.15, iron], rails: [0.16, -0.24, -0.15, iron], at: [1.9, 3.96], inset: 0.1,
+    })
+    panel(f, door - 0.29, 2.06, door + 0.29, 2.74, -0.21, 0x39333a)
+    panel(f, door - 0.29, 2.85, door + 0.29, 3.96, -0.18, glass, 9.375)
+    box(door - 0.29, 2.74, -0.24, door + 0.29, 2.85, -0.15, iron)
+    box(x + s * 0.07 - 0.02, 2.61, -0.16, x + s * 0.07 + 0.02, 3.04, -0.09, trim)
   }
   box(a, 1.88, -0.42, b, 4.66, -0.34, base)
   box(a, 4.12, -0.28, b, 4.66, 0.11, trim)
   box(x - 1.13, 4.1, 0.1, x + 1.13, 4.2, 0.17, base)
+  box(x - 1.23, 4.2, 0.1, x + 1.23, 4.24, 0.205, trim)
   lettering(f, 'PACIFIC BRANCH', x, 4.32, 0.119, 1.94, 0.15, shade, 1, 0)
   lettering(f, '25', x, 4.105, 0.179, 0.174, 0.09, iron, 1, 0)
 }

@@ -34,7 +34,7 @@ function probe(origin, direction) {
     if (!ray.intersectTriangle(points[a], points[b], points[c], false, p)) continue
     const distance = ray.origin.distanceTo(p)
     if (distance >= nearest) continue
-    hit = { y: p.y, depth: p.z, kind: detail[a * 3 + 2] }
+    hit = { x: p.x, y: p.y, depth: p.z, kind: detail[a * 3 + 2] }
     nearest = distance
   }
   return hit
@@ -70,4 +70,31 @@ test('1305 has a recessed pair of half lights, glass sides, separate pulls and a
   for (const x of [2.61, 2.77]) near(front(x, 1).depth, 0.427)
   near(front(2.47, 2.52).depth, 0.226)
   near(front(5.93, 1.55).depth, -0.026)
+})
+
+test('Six Cortelyou head panels rake into the recess and return into five dark joints', () => {
+  for (const x of [1.25, 1.8, 2.34, 2.9, 3.5, 4.08]) {
+    near(front(x, 2.7).depth, 0.14)
+    near(front(x, 2.3).depth, 0.332)
+  }
+  for (const x of [1.5, 2.05, 2.63, 3.2, 3.76]) near(front(x, 2.5).depth, 0.261)
+})
+
+test('Running bond wraps into the jambs with staggered joints', () => {
+  for (const side of [-1, 1]) {
+    const wall = side === -1 ? 1 : 4.35
+    const at = (y) => probe([2, y, 0.214], [side, 0, 0]).x
+    near(at(0.83), wall)
+    near(at(0.91), wall - side * 0.005)
+  }
+})
+
+test('Cortelyou leaves have recessed lower panels and lights behind solid rails and outer stiles', () => {
+  for (const x of [2.2, 3.1]) {
+    near(front(x, 0.1).depth, 0.536)
+    near(front(x, 1.12).depth, 0.536)
+    near(front(x, 2.1).depth, 0.536)
+  }
+  for (const x of [1.98, 3.5]) near(front(x, 1.5).depth, 0.536)
+  for (const x of [1.4, 4.1]) near(front(x, 0.14).depth, 0.55)
 })

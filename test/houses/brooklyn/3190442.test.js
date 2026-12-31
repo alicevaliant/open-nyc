@@ -58,6 +58,32 @@ test('Hubbard: two wall planes, five sashes, paired dormer and short foundation 
   close(front(6.89, 0.438).d, -1.113)
 })
 
+test('Hubbard: recessed door, single porch crossbar, sill and diagonal skirt', () => {
+  close(front(1.12, 1.42).d, -1.218)
+  close(front(1.24, 1.42).d, -1.197)
+  close(front(1.53, 1.42).d, -1.128)
+  const side = (z, h) => probe([3.1, h, -z], [-1, 0, 0])
+  for (const z of [0.34, 0.81]) {
+    for (const h of [1.94, 2.53]) assert.equal(side(z, h).kind, 9.375)
+    close(side(z, 2.15).x, 2.444)
+    close(side(z, 1.32).x, 2.483)
+  }
+  close(side(0.58, 1.94).x, 2.434)
+  // Follow one rising slat, then sample a crossing rank and the recess.
+  close(side(0.429, 0.204).x, 2.435)
+  close(side(0.473, 0.248).x, 2.435)
+  close(side(0.473, 0.204).x, 2.415)
+  close(side(0.407, 0.226).x, 2.405)
+})
+
+test('Hubbard: boarded hip return and dormer soffit above the wing', () => {
+  const side = h => probe([5.15, h, 0.6], [-1, 0, 0]).x
+  assert.ok(side(5.81) - side(5.90) > 0.018)
+  close(side(6.4), 4.839)
+  close(probe([6.41, 5.9, -0.25], [0, 1, 0]).h, 6.137)
+  close(probe([8, 5.96, 0.6], [-1, 0, 0]).x, 7.537)
+})
+
 test('Hubbard: projecting glazed vestibule, three risers and sloping cellar hatch clear of the street', () => {
   close(front(1.53, 1.42).d, -1.128)
   close(probe([3.1, 1.71, -0.34], [-1, 0, 0]).x, 2.398)

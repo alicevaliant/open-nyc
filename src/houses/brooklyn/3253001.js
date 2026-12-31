@@ -1,3 +1,6 @@
+import { lancetHalf } from '../../kit/lancet.js'
+import { panel } from '../../kit/panel.js'
+import { rectReveal, sashFrame } from '../../kit/sash.js'
 import { rowFrame } from '../../row-frame.js'
 
 // New Lots Community Church. The photographed long side faces the cemetery.
@@ -5,10 +8,27 @@ const boards = 0xebece9, trim = 0xfffdf4, edge = 0xccd1d2, seam = 0xbcbfc3
 const roof = 0x424755, sash = 0xe7e3d8, pane = 0x576369, dark = 0x323741
 const towerX = 6.55, towerZ = -1.9
 
-function siding({ face, box, length }, shade) {
-  const strip = (a, b, z, color) => face([[0, a, z], [length, a, z], [length, b, z], [0, b, z]], color, 0, shade)
+const sideLights = [2.94, 6.9, 10.91, 14.96]
+const sideSill = 2.015, sideTop = 6.52, sideRadius = 0.658
+
+function siding(f, shade, pierced) {
+  const { box, length } = f
+  function strip(y, h, z, color) {
+    let left = 0
+    if (pierced && y >= sideSill && h <= sideTop) {
+      for (const x of sideLights) {
+        panel(f, left, y, x-sideRadius, h, z, color, 0, shade)
+        left = x+sideRadius
+      }
+    }
+    panel(f, left, y, length, h, z, color, 0, shade)
+  }
   strip(-1.24, 0.31, 0, 0x8e8981)
-  strip(0.31, 8.04, 0, boards)
+  if (pierced) {
+    strip(0.31, sideSill, 0, boards)
+    strip(sideSill, sideTop, 0, boards)
+    strip(sideTop, 8.04, 0, boards)
+  } else strip(0.31, 8.04, 0, boards)
   for (let y = 0.31; y < 8; y += 0.294) strip(y, y + 0.019, 0.013, seam)
   for (const x of [0, length - 0.13]) box(x, 0.31, 0, x + 0.13, 7.9, 0.044, trim)
   box(-0.04, 7.77, 0, length + 0.04, 7.93, 0.103, edge)
@@ -45,25 +65,51 @@ function nave(f) {
   box(5.98, 12.88, -18.1, 6.73, 12.99, -17.38, boards)
 }
 
+// The small pane below the short white rail kicks out on the left light only.
+function vent(f, x, sill, r, glass) {
+  const left = x-r+0.012, right = x-0.033, foot = sill+0.04, head = 2.82
+  panel(f, left, sill, right, head, glass+0.01, dark)
+  f.box(left, head, glass, right, head+0.04, 0.014, sash)
+  const leaf = { face(points, ...args) {
+    f.face(points.map(([u, y, z]) => [u, y, z + 0.29*(head-y)/(head-foot)]), ...args)
+  } }
+  rectReveal(leaf, left, foot, right, head, { from: -0.04, to: 0.01, color: edge })
+  sashFrame(leaf, left, foot, right, head, {
+    stiles: [0.04, 0.01, edge], rails: [0.052, 0.01, sash], at: [foot, head-0.052], inset: 0.04,
+  })
+  rectReveal(leaf, left+0.04, foot+0.052, right-0.04, head-0.052, { from: 0.01, to: -0.02, color: seam })
+  panel(leaf, left+0.04, foot+0.052, right-0.04, head-0.052, -0.02, dark, 9.375)
+}
+
 // Two curved arcs with a small Y-tracery below their meeting point.
-function lancet({ face, box }, x, sill, top, r, entry = false) {
-  const spring = top - r * 1.34
-  const panel = (l, y, b, h, z, tint, kind = 0) => face([[l, y, z], [b, y, z], [b, h, z], [l, h, z]], tint, kind)
-  panel(x-r, sill, x+r, spring, 0.04, entry ? edge : pane, entry ? 0 : 9.375)
-  box(x-r-0.132, sill-0.082, 0, x+r+0.132, sill, 0.168, sash)
+function lancet(f, x, sill, top, r, { entry, recessed } = {}) {
+  const { face, box } = f
+  const spring = top - r * 1.34, glass = recessed ? -0.065 : 0.04
+  const projection = recessed ? 0.065 : 0.11
+  const head = { face: (p, c, k) => face(p, c, k, c === boards ? 0.87 : 1) }
+  panel(f, x-r, sill, x+r, spring, glass, entry ? edge : pane, entry ? 0 : 9.375)
+  box(x-r-0.132, sill-0.082, Math.min(glass, 0), x+r+0.132, sill, 0.168, sash)
   for (const s of [-1, 1]) {
-    const post = x + (r+0.043)*s
-    box(post-0.045, sill, 0, post+0.045, spring, 0.11, trim)
-    const arc = (i, extra, z) => {
-      const t = i/9
-      return [x+s*(r+extra)*(1-t*t), spring+(top-spring+extra)*t*(1.35-0.35*t), z]
+    const jamb = x+s*r, outer = x+s*(r+0.091)
+    if (recessed) {
+      const post = (u, z) => [[u, sill, z], [u, spring, z]]
+      face([...post(jamb, glass), ...post(jamb, projection).reverse()], seam, 0, 0.64)
+      face([...post(jamb, projection), ...post(outer, projection).reverse()], trim)
+      face([...post(outer, projection), ...post(outer, 0).reverse()], edge)
+    } else {
+      const post = x + (r+0.043)*s
+      box(post-0.045, sill, 0, post+0.045, spring, projection, trim)
     }
-    for (let i = 0; i < 9; i++) {
-      face([[x, spring, 0.04], arc(i, 0, 0.04), arc(i+1, 0, 0.04)], pane, 9.375)
-      face([arc(i, 0, 0.11), arc(i+1, 0, 0.11), arc(i+1, 0.091, 0.11), arc(i, 0.091, 0.11)], trim)
-      face([arc(i, 0, 0.04), arc(i+1, 0, 0.04), arc(i+1, 0, 0.11), arc(i, 0, 0.11)], edge)
-    }
-    const trace = (i, offset) => [x + s*r*0.56*(i/6)**2+offset, spring+(top-spring)*i/9, 0.085]
+    lancetHalf(head, { x, spring, side: s, radius: r, rise: top-spring, segments: 9, bow: 0.35 }, section => {
+      section.fan(glass, pane, 9.375)
+      section.band(0, projection, 0.091, projection, trim)
+      section.band(0, glass, 0, projection, recessed ? seam : edge)
+      if (recessed) {
+        section.spandrel(top, 0, boards, true)
+        section.band(0.091, 0, 0.091, projection, edge)
+      }
+    })
+    const trace = (i, offset) => [x + s*r*0.56*(i/6)**2+offset, spring+(top-spring)*i/8, glass+0.045]
     for (let i = 0; i < 6; i++) face([trace(i, -0.024), trace(i, 0.024), trace(i+1, 0.024), trace(i+1, -0.024)], trim)
   }
   if (entry) {
@@ -73,10 +119,15 @@ function lancet({ face, box }, x, sill, top, r, entry = false) {
     }
     box(x-r, spring-0.07, 0.04, x+r, spring, 0.115, trim)
   } else {
-    box(x-0.024, sill, 0.04, x+0.024, spring+0.03, 0.087, sash)
+    box(x-0.024, sill, glass, x+0.024, spring+0.03, glass+0.047, sash)
+    if (recessed) {
+      box(x-r, 4.34, glass, x+r, 4.39, glass+0.069, roof)
+      vent(f, x, sill, r, glass)
+      return
+    }
     for (const t of [0.19, 0.63]) {
       const y = sill + t*(spring-sill)
-      panel(x-r, y, x+r, y+0.035, 0.06, 0x959894)
+      panel(f, x-r, y, x+r, y+0.035, 0.06, 0x959894)
     }
   }
 }
@@ -102,20 +153,35 @@ function bell({ box, face }) {
       face([end(-1, prev), end(1, prev), end(1, next), end(-1, next)], next[2], 0, light)
       prev = next
     }
-    rect(-0.51, 13.85, 0.51, 14.61, 1.565, edge)
-    rect(-0.47, 13.89, 0.47, 14.56, 1.576, boards)
-    rect(-0.65, 14.67, 0.65, 14.78, 1.58, trim)
+    rect(-0.51, 13.85, 0.51, 14.79, 1.565, edge)
+    rect(-0.47, 13.89, 0.47, 14.74, 1.576, boards)
+    rect(-0.65, 14.86, 0.65, 14.97, 1.58, trim)
     rect(-0.65, 19.17, 0.65, 19.24, 1.58, edge)
-    const radius = y => 0.454 * (1 - Math.max(0, (y-16.75)/0.81)**2)
-    for (let j=0; j<23; j++) {
-      const y = 14.85+j*0.123, h = Math.min(17.56, y+0.123)
-      const a = radius(y), b = j === 22 ? 0 : radius(h)
-      if (b) face([point(-a, y, 1.56), point(a, y, 1.56), point(b, h, 1.56), point(-b, h, 1.56)], dark)
-      else face([point(-a, y, 1.56), point(a, y, 1.56), point(0, h, 1.56)], dark)
-      if (b) rect(-b, h-0.045, b, h, 1.59, edge)
+    // One dark opening behind the blades. Keep the long straight jambs
+    // continuous; only the narrowing head needs stations at each blade.
+    const baseY = 15.04, pitch = (17.62-baseY)/22
+    const radius = y => 0.389 * (1 - Math.max(0, (y-16.85)/0.77)**2)
+    for (let j=0; j<22; j++) {
+      const y = baseY+j*pitch, h = y+pitch
+      const a = radius(y), b = j === 21 ? 0 : radius(h)
+      const lip = y+0.042, w = a+(b-a)*0.042/pitch
+      const p = point(-w, lip, 1.68), q = point(w, lip, 1.68)
+      face([point(-a, y, 1.68), point(a, y, 1.68), q, p], seam, 0, light*0.88)
+      const back = [p, q, point(b, h, 1.56)]
+      if (b) back.push(point(-b, h, 1.56))
+      face(back, edge, 0, light*0.74)
+      if (j < 14) continue
+      const start = j === 14 ? baseY : y
+      const opening = [point(-a, start, 1.56), point(a, start, 1.56), point(b, h, 1.56)]
+      if (b) opening.push(point(-b, h, 1.56))
+      face(opening, 0x505660)
       for (const s of [-1, 1]) {
-        const step = 0.084
-        face([point(s*a, y, 1.587), point(s*b, h, 1.587), point(s*(b+step), h, 1.587), point(s*(a+0.084), y, 1.587)], trim, 0, light)
+        const rail = (offset, z) => [point(s*(a+offset), start, z),
+          b ? point(s*(b+offset), h, z) : point(0, h+offset, z)]
+        const strip = (lower, upper, color) => face([...lower, upper[1], upper[0]], color, 0, light)
+        strip(rail(0, 1.56), rail(0, 1.7), edge)
+        strip(rail(0, 1.7), rail(0.12, 1.7), trim)
+        strip(rail(0.12, 1.7), rail(0.12, 1.55), edge)
       }
     }
   }
@@ -126,12 +192,12 @@ function bell({ box, face }) {
 export function draw(batch, { ring }) {
   const walls = ring.map((a, i) => rowFrame(batch, a, ring[(i+1)%4], -0.73))
   const [front, , , side] = walls
-  for (const [i, f] of walls.entries()) siding(f, [1, 0.87, 0.82, 0.87][i])
+  for (const [i, f] of walls.entries()) siding(f, [1, 0.87, 0.82, 0.87][i], f === side)
   nave(front)
-  for (const x of [2.94, 6.9, 10.91, 14.96]) lancet(side, x, 2.015, 6.52, 0.658)
+  for (const x of sideLights) lancet(side, x, sideSill, sideTop, sideRadius, { recessed: true })
   for (const x of [2.4, 6.55, 10.4]) {
     lancet(front, x, 4.29, 6.61, 0.57)
-    lancet(front, x, 0.32, 3.78, 0.8, x===6.55)
+    lancet(front, x, 0.32, 3.78, 0.8, { entry: x===6.55 })
   }
   const { box } = front
   for (const x of [5.37, 7.73]) {

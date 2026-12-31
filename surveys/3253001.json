@@ -19,7 +19,7 @@
       "license": "Public domain (PD-self)",
       "size": [960, 943],
       "sha256": "ba6cabf90cdf3db55b37690a5489029b0b002fce2ee91b3a60fcc6f96fb7d923",
-      "observed": "White horizontal siding; four tall paired lights with pointed heads and sills on the cemetery side. A shallow cornice, two roof pitches and chimney at far end. Three smaller upper lancets, arched openings below and lanterns on the foreshortened front. Square stage carrying an octagonal, paneled belfry with pointed louvers and a curved dark cap with finial."
+      "observed": "White horizontal siding; four tall paired lights with pointed heads and sills on the cemetery side. In each pair a dark midrail crosses both lights. A lower white bar crosses just the left light, with a dark pane projecting at the foot below it. A shallow cornice, two roof pitches and chimney at far end. Three smaller upper lancets, arched openings below and lanterns on the foreshortened front. Square stage carrying an octagonal, paneled belfry with pointed louvers and a curved dark cap with finial. About 22 horizontal blades show in each of the two clearest belfry openings."
     }
   ],
   "fit": {
@@ -45,8 +45,9 @@
       [-0.159, 6.61, 3.255, 666, 521],
       [-0.217, 2.015, 3.255, 665, 656]
     ],
+    "openings": "On the cemetery elevation, left to right, the midrails cross near rows 594, 592, 589, 586 and the short left bars near 636, 636, 635, 634. Projecting the fitted heights 4.365 and 2.795 m puts them within two pixels. On the belfry, the light ridges at column 764 repeat about every three pixels between rows 255 and 314. The two clearest pointed openings span roughly rows 250–315. Raised the sill and narrowed the blades after the first projection; the projected openings still sit a few pixels apart from the photographed centers.",
     "projection": "Controls are [x,y,d,u,v], pixels from upper left. Subtract camera x,y,d, invert y, apply extrinsic y,x,z rotations (last three camera parameters in radians), then project with fourth parameter as focal length and center on image. Rectified the cemetery side and widened the sampled sill set to all four lights; adjusted head and sill heights. In-sample control errors median 1.45 px, maximum 5.05 px. Front arrangement less reliable: extreme foreshortening and shadows.",
     "check": "Vertical rays to the highest packed surface vs USGS returns with 0.28<x<13.12, 0.3<d<17.9, y>7.5. Median absolute error 0.067 m; 468/480 within 0.5 m. Behind d=5, 343/345. Only 38/47 within 0.5 m under the tower (4.15<x<8.91, d<4.3); some lower ledge returns differ by several metres. In-sample, not the separate plane holdout."
   },
-  "caveats": "One oblique view. The foot of the wall is behind a fence. Three lower bays are treated as a central door and two lights; entry type, threshold, steps, trim, lantern detail, chimney depth, repeated hidden louver faces and finial shape are estimates. Unseen long side and rear left plain. No cemetery, lettering or interior reconstruction."
+  "caveats": "One oblique view. The foot of the wall is behind a fence. The left foot panes are drawn tipped outward; their tilt, the casing and glass depths and the louver sections are estimates, not measured hardware. Three lower bays are treated as a central door and two lights; entry type, threshold, steps, trim, lantern detail, chimney depth, repeated hidden louver faces and finial shape are estimates. Unseen long side and rear left plain. No cemetery, lettering or interior reconstruction."
 }

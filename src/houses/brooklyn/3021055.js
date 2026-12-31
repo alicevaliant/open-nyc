@@ -1,4 +1,7 @@
 import { rowFrame } from '../../row-frame.js'
+import { bars } from '../../kit/bars.js'
+import { turned } from '../../kit/profiles.js'
+import { sashFrame } from '../../kit/sash.js'
 import { panel } from '../../kit/panel.js'
 
 // 336 Third Street: x runs NE along the long wall. Leave the lower wing and
@@ -32,11 +35,76 @@ function wall(f, l, b, r, t) {
 }
 
 function arch(f, x, y) {
-  // Shallow segment of radial brick above a horizontal lintel.
-  const point = (angle, r) => [x + r * Math.sin(angle), y - 2 + r * Math.cos(angle), 0.059]
-  for (let i = -7; i <= 7; i++) {
-    const a = (i - 0.425) * 0.038, b = (i + 0.425) * 0.038
-    f.face([point(a, 2.16), point(b, 2.16), point(b, 2.37), point(a, 2.37)], i % 3 ? 0x78473b : red)
+  // A shallow circular segment, not a half-ellipse. The light bed turns
+  // under the brick and closes against the straight timber head.
+  const point = (a, r, z) => [x + r * Math.sin(a), y - 2 + r * Math.cos(a), z]
+  const rate = 0.0335
+  const span = 9.5 * rate
+  const section = a => {
+    const lip = point(a, 2.15, 0.05)
+    return [[lip[0], y + 0.025, 0.05], lip, point(a, 2.15, 0.082), point(a, 2.38, 0.082), point(a, 2.38, 0)]
+  }
+  let left = section(-span)
+  for (let i = 1; i <= 8; i++) {
+    const right = section(span * (i / 4 - 1))
+    for (const [j, color] of [ivory, timber, mortar, ash].entries()) {
+      f.face([left[j], right[j], right[j + 1], left[j + 1]], color)
+    }
+    left = right
+  }
+  // Alternating single and paired brick faces, clearest over the entry.
+  for (let i = -9; i <= 9; i++) {
+    const a = (i - 0.34) * rate, b = (i + 0.34) * rate
+    const brick = (lo, hi) => f.face([
+      point(a, lo, 0.09), point(b, lo, 0.09), point(b, hi, 0.09), point(a, hi, 0.09),
+    ], i % 3 ? 0x623d34 : 0x78473b)
+    if (i % 2) brick(2.16, 2.37)
+    else {
+      brick(2.16, 2.25)
+      brick(2.28, 2.37)
+    }
+  }
+}
+
+// The middle bay has two rows of lights above the upper meeting rail,
+// three above the lower one. Step the two frames past each other.
+function sash(f, x, b, t, upper) {
+  const meet = upper ? 4.27 : 1.19
+  const z = upper ? -0.162 : -0.202
+  const l = x - 0.55, r = x + 0.55
+  for (const [bottom, top, glass, rows] of [
+    [b, meet, z, 2],
+    [meet, t, z + 0.04, upper ? 2 : 3],
+  ]) {
+    panel(f, l, bottom, r, top, glass, 0x49535a, 9.375)
+    sashFrame(f, l, bottom, r, top, { stiles: [0.04, glass - 0.005, glass + 0.052, ivory] })
+    const y = bottom === meet ? meet + 0.03 : b + 0.09
+    const h = top === meet ? meet - 0.03 : t - 0.1
+    bars(f, { x: l + 0.04, span: 1.02, count: 3, divisions: 4, first: 1 }, [
+      [0.018, y, h, glass - 0.002, glass + 0.026, ivory],
+    ])
+    for (let j = 1; j < rows; j++) {
+      const m = y + (h - y) * j / rows
+      f.box(l + 0.035, m - 0.018, glass - 0.004, r - 0.035, m + 0.018, glass + 0.032, ivory)
+    }
+  }
+  f.box(l, b, z - 0.003, r, b + 0.09, z + 0.06, ivory)
+  f.box(l, t - 0.1, z + 0.034, r, t, z + 0.10, ivory)
+  f.box(l, meet - 0.03, z - 0.006, r, meet + 0.03, z + 0.11, ivory)
+}
+
+function shutters(f, x, b, t, upper) {
+  const frame = upper ? ash : ivory
+  const rail = b + (upper ? 0.34 : 0.49)
+  for (const side of [-1, 1]) {
+    const a = x + side * 0.91
+    f.box(a - 0.28, b, 0.023, a + 0.28, t, 0.112, upper ? 0x948b7e : 0xcbbba5)
+    sashFrame(f, a - 0.28, b, a + 0.28, t, {
+      stiles: [0.13, 0.104, 0.151, frame],
+      rails: [0.105, 0.103, 0.15, frame], at: [b, rail - 0.052, t - 0.105], inset: 0.13,
+    })
+    const plate = a + side * 0.207
+    f.box(plate - 0.053, rail - 0.046, 0.143, plate + 0.053, rail + 0.046, 0.172, 0x3c3634)
   }
 }
 
@@ -51,30 +119,18 @@ function opening(f, x, b, t, upper, door) {
   if (!upper) arch(f, x, t)
   if (door) {
     panel(f, l, b, r, t, -0.2, 0x2b2524)
-    f.box(x + 0.04, b, -0.16, r - 0.035, t, -0.09, 0x834637)
-    for (let i = 0; i < 3; i++) f.box(x + 0.1, 0.18 + i * 0.7, -0.1, r - 0.1, 0.73 + i * 0.7, -0.07, red)
+    // Pale return at the left of the shadow slot and narrow leading edge on the red leaf.
+    f.box(l + 0.035, b, -0.205, l + 0.22, t, -0.143, ivory)
+    f.box(x + 0.04, b, -0.16, r - 0.035, t, -0.09, 0x71392e)
+    f.box(x + 0.04, b, -0.096, x + 0.095, t, -0.05, 0xd4b584)
+    for (const [bottom, top] of [[0.14, 1.51], [1.57, 1.7], [1.76, 1.89], [1.95, 2.19]]) {
+      f.box(x + 0.145, bottom, -0.1, r - 0.095, top, -0.07, red)
+    }
     f.box(l - 0.13, -1.14, -0.24, r + 0.13, 0.045, 0.34, ash)
     return
   }
-  panel(f, l, b, r, t, -0.162, 0x49535a, 9.375)
-  for (let i = 1; i < 4; i++) {
-    const m = l + (r - l) * i / 4
-    f.box(m - 0.016, b, -0.17, m + 0.016, t, -0.124, ivory)
-  }
-  const rows = upper ? 4 : 5
-  for (let j = 1; j < rows; j++) {
-    const y = b + (t - b) * j / rows
-    f.box(l, y - 0.017, -0.16, r, y + 0.017, j === 2 ? -0.072 : -0.115, ivory)
-  }
-  for (const s of [-1, 1]) {
-    const a = x + s * 0.91
-    f.box(a - 0.257, b, 0.026, a + 0.257, t, 0.103, trim)
-    for (let j = -1; j <= 1; j++) {
-      const p = a + 0.167 * j
-      f.box(p - 0.078, b + 0.06, 0.1, p + 0.078, t - 0.06, 0.112, upper ? 0x948b7e : 0xcbbba5)
-    }
-    for (const y of [b + 0.16, t - 0.16]) f.box(a - 0.218, y, 0.105, a + 0.218, y + 0.047, 0.126, upper ? timber : ivory)
-  }
+  sash(f, x, b, t, upper)
+  shutters(f, x, b, t, upper)
 }
 
 function shell(f) {
@@ -108,6 +164,8 @@ function shell(f) {
 export function draw(batch, { ring }) {
   const f = rowFrame(batch, ring[0], ring[1], -0.9)
   shell(f)
+  // Red leader under the left eave; its foot disappears behind vegetation.
+  turned(f, 0.09, 0.137, { profile: [[-1.14, 0.061], [5.42, 0.061]], color: edge, segments: 8 })
   for (const upper of [false, true]) {
     const start = upper ? 3 : -0.03, end = upper ? 5.51 : 3
     const t = upper ? 4.94 : 2.26

@@ -53,7 +53,7 @@
         720
       ],
       "sha256": "4155ccfd7164d553cdbe1d08158247ffccf6223631d35b8abdc3f7b1feb54115",
-      "observed": "McDonald Avenue side. Tall narrow-board white block at left, two stacked sashes and small projecting glazed entrance with divided door, address on riser and lattice beneath. Lower wing to right with broader siding, three lights (far one partly obscured), red brick base, short basement light, two vents and paired sloped reddish cellar doors. Dark pitched roofs, twin-light dormer under a shallow peak and banded brick chimney with a caged cap. Mature foliage hides ends of both eaves.",
+      "observed": "McDonald Avenue side. Tall narrow-board white block at left, two stacked sashes and small projecting glazed entrance with a divided door between broad white uprights, address on riser and lattice beneath. On the visible porch return the glass splits into two columns, with a broad crossbar near y=441 px and a sill near y=495; the skirt below has crossing diagonals, not rectangular checks. Lower wing to right with broader siding, three lights (far one partly obscured), red brick base, short basement light, two vents and paired sloped reddish cellar doors. Dark pitched roofs, twin-light dormer under a shallow peak with a thin dark edge over a white projecting fascia. Fine horizontal boards and eave turn onto the narrow wall visible between roofs. Banded brick chimney with a caged cap. Mature foliage hides ends of both eaves.",
       "frontControlsPx": [
         [
           [
@@ -215,5 +215,5 @@
       ]
     ]
   },
-  "caveats": "Dated view, not a present-day condition claim. Estimated outer limits under trees. The two wall controls do not establish depth. Roof intersections, exact fascia and cornice lines, rear slope limits, chimney treatment, siding spacing, joinery, porch depth, front lawn extent and bulkhead projection interpreted. No unobserved window pattern on sides or rear. Camera geotag offset; no city address in local record."
+  "caveats": "Dated view, not a present-day condition claim. Estimated outer limits under trees. The two wall controls do not establish depth. Roof intersections, exact fascia and cornice lines, rear slope limits, chimney treatment, siding spacing, joinery, porch depth and trim, front lawn extent and bulkhead projection interpreted. Skirting pitch estimated. Foliage obscures the top of the porch glazing; the hidden porch side repeats the visible one. Extent of the upper eave return and shape of the dormer soffit inferred. No unobserved window pattern on sides or rear. Camera geotag offset; no city address in local record."
 }

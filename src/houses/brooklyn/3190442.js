@@ -1,6 +1,8 @@
 import { lettering } from '../../lettering.js'
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { sashFrame } from '../../kit/sash.js'
+import { rakeBands, traceryBar } from '../../kit/rake.js'
 
 // Hubbard House, McDonald Avenue. Local x points north, +z toward the yard.
 const ivory = 0xeeeade, white = 0xfff9ee, shade = 0xb9b5a8, seam = 0x928a7b
@@ -23,6 +25,21 @@ function offset(f, distance) {
     }
   }
   return { face, box }
+}
+
+// The porch sides and the short wall above the low roof face across the
+// frontage. Measure along them from the house, positive toward the street.
+function sideFrame(f, x, sign) {
+  return {
+    face(points, ...args) {
+      const side = points.map(([u, y, z]) => [x + sign * z, y, u])
+      f.face(sign > 0 ? side.reverse() : side, ...args)
+    },
+    box(l, b, z, r, h, p, color) {
+      const a = x + sign * z, c = x + sign * p
+      f.box(Math.min(a, c), b, l, Math.max(a, c), h, r, color)
+    },
+  }
 }
 
 function roofs({ face }, { high, low }) {
@@ -108,7 +125,7 @@ function siding(f, l, r, base, top, count, windows, foundation = false) {
   }
 }
 
-function cladding(f, { windows }) {
+function cladding(f, { windows, low }) {
   const g = offset(f, outset), { box } = f
   siding(f, 0, wing, -0.56, 0.54, 14, [], true)
   siding(f, 0, wing, 0.54, 6.48, 52, windows[0])
@@ -116,8 +133,14 @@ function cladding(f, { windows }) {
   siding(g, wing, end, 0.54, 3.97, 18, windows[1].slice(0, 3))
   for (const l of [0, wing - 0.091]) box(l, 0.49, -0.02, l + 0.091, 6.34, 0.047, white)
   for (const l of [wing, end - 0.074]) g.box(l, 0.5, -0.02, l + 0.074, 3.96, 0.055, white)
-  for (const [b, t, z, color] of [[6.21, 6.33, 0.115, shade], [6.33, 6.46, 0.313, ivory], [6.46, 6.51, 0.328, seam]])
-    box(-0.051, b, -0.021, wing + 0.073, t, z, color)
+  // The triangular patch between roofs shows the fine boards turning
+  // the corner. Continue the courses down behind the sloping shingles.
+  const side = sideFrame(f, wing, 1)
+  siding(side, -low.depth, 0, 6.48 - 15 * (6.48 - 0.54) / 52, 6.48, 15, [])
+  for (const [b, t, z, color] of [[6.21, 6.33, 0.115, shade], [6.33, 6.46, 0.313, ivory], [6.46, 6.51, 0.328, seam]]) {
+    box(-0.051, b, -0.021, wing + z, t, z, color)
+    side.box(-1.43, b, -0.01, -0.021, t, z, color) // stop at the stack
+  }
   for (const [b, t, z, color] of [[3.87, 3.98, 0.106, shade], [3.98, 4.09, 0.215, ivory], [4.09, 4.17, 0.307, white]])
     g.box(wing - 0.12, b, -0.015, end + 0.095, t, z, color)
   for (const x of [6.89, 7.11]) {
@@ -138,7 +161,11 @@ function dormer(f) {
     const edge = a < x ? a - 0.077 : a + 0.077
     face([[a, 4.73, 0], [a, 6.026, 0], [a, 6.026, -2.34]], shade)
     face([[x, 6.245, 0.13], [edge, 6.01, 0.13], [edge, 6.01, -2.34], [x, 6.245, -2.34]], shingle, 5)
-    face([[x, 6.245, 0.13], [edge, 6.01, 0.13], [edge, 5.902, 0.13], [x, 6.137, 0.13]], white)
+    rakeBands(g, [x, 6.245], [edge, 6.01], [[-0.028, 0, 0.13, charcoal], [-0.108, -0.028, 0.13, white]])
+    // Under the front rake, then back along its projecting eave.
+    face([[x, 6.137, 0.13], [edge, 5.902, 0.13], [edge, 5.902, 0], [x, 6.137, 0]], shade)
+    face([[edge, 5.902, 0], [edge, 5.902, -2.34], [a, 5.918, -2.34], [a, 5.918, 0]], shade)
+    face([[edge, 6.01, 0.13], [edge, 5.902, 0.13], [edge, 5.902, -2.34], [edge, 6.01, -2.34]], ivory)
     box(a - 0.051, 4.74, -0.02, a + 0.051, 5.95, 0.072, white)
   }
   face([[l - 0.077, 6.01, -2.34], [x, 6.245, -2.34], [r + 0.077, 6.01, -2.34]], shade)
@@ -172,35 +199,50 @@ function bulkhead(f) {
   f.box(l - 0.04, -0.23, 2.064, r + 0.04, 0.095, 2.174, charcoal)
 }
 
+function porchSide(f) {
+  // Recess the dark field behind two crossing ranks of slats. Trim each
+  // centreline to the opening; the four edges cover the square-cut ends.
+  panel(f, 0.115, 0.06, 1.05, 0.48, 0.007, charcoal)
+  sashFrame(f, 0.115, 0.06, 1.05, 0.48, {
+    stiles: [0.048, -0.01, 0.053, ivory],
+    rails: [0.05, -0.01, 0.056, ivory], at: [0.06, 0.43], inset: 0.048,
+  })
+  for (const rising of [true, false]) {
+    const point = (i, j) => [0.143 + i * 0.088, 0.094 + (rising ? j : 4 - j) * 0.088]
+    for (let i = -3; i < 10; i++) {
+      const start = Math.max(0, -i), stop = Math.min(4, 10 - i)
+      traceryBar(f, point(i + start, start), point(i + stop, stop), 0.024,
+        rising ? 0.037 : 0.017, rising ? ivory : shade, rising ? { back: 0.017, shade } : undefined)
+    }
+  }
+  f.box(0.11, 0.477, -0.01, 1.053, 0.56, 0.064, white)
+  siding(f, 0.116, 1.05, 0.55, 1.34, 7, [])
+  // The deep lower light has no second horizontal divider.
+  panel(f, 0.113, 1.34, 1.05, 3.12, 0, glass, 9.375)
+  sashFrame(f, 0.113, 1.34, 1.05, 3.12, {
+    stiles: [0.05, -0.012, 0.054, white],
+    rails: [0.058, -0.012, 0.057, white], at: [1.34, 3.062], inset: 0.05,
+  })
+  f.box(0.557, 1.39, -0.01, 0.599, 3.07, 0.036, ivory)
+  f.box(0.16, 2.13, -0.01, 1.006, 2.183, 0.046, ivory)
+  f.box(0.103, 1.294, -0.01, 1.058, 1.347, 0.085, white)
+}
+
 function porch(f) {
   const { box, face } = f, l = 0.971, r = 2.398, mid = (l + r) / 2
-  // The glazed faces and lattice return to the recessed, finer clapboards.
   box(l, -0.23, 0.006, r, 0.549, 1.132, shade)
   for (const x of [l, r]) {
-    const s = x === l ? -1 : 1
     box(x - 0.066, 0.5, -0.01, x + 0.066, 3.16, 0.127, white)
     box(x - 0.092, 0.5, 1.039, x + 0.092, 3.16, 1.243, white)
-    box(x - 0.043, 0.549, 0.116, x + 0.043, 1.37, 1.122, ivory)
-    for (let i = 0; i < 7; i++) {
-      const y = 0.6 + 0.117 * i
-      box(x - 0.052, y, 0.118, x + 0.052, y + 0.018, 1.114, shade)
-    }
-    const panel = (a, y, b, h, off, color, kind = 0) => {
-      const u = x + off * s
-      face([[u, y, a], [u, y, b], [u, h, b], [u, h, a]], color, kind)
-    }
-    panel(0.113, 1.37, 1.119, 3.157, 0, glass, 9.375)
-    panel(0.113, 1.34, 1.119, 1.433, 0.057, white)
-    panel(0.543, 1.37, 0.603, 3.148, 0.04, ivory)
-    for (const y of [1.92, 2.51, 3.101]) panel(0.116, y, 1.116, y + 0.046, 0.035, ivory)
-    panel(0.12, 0.078, 1.04, 0.452, 0.011, charcoal)
-    for (let i = 0; i < 9; i++) {
-      const z = 0.117 + i * 0.112
-      panel(z, 0.078, z + 0.031, 0.452, 0.02, shade)
-    }
-    for (const y of [0.125, 0.219, 0.313, 0.404]) panel(0.12, y, 1.05, y + 0.027, 0.03, shade)
+    porchSide(sideFrame(f, x, x === l ? -1 : 1))
   }
-  panel(f, l + 0.06, 0.55, r - 0.06, 3.16, 1.103, ivory)
+  // Seat the leaf between the broad cheeks, clear of the projecting posts.
+  panel(f, mid - 0.53, 0.55, mid + 0.53, 3.13, 1.103, seam)
+  box(l + 0.09, 0.549, 1.09, mid - 0.52, 3.12, 1.218, ivory)
+  box(mid + 0.52, 0.549, 1.09, r - 0.09, 3.12, 1.218, ivory)
+  box(mid - 0.52, 3.1, 1.09, mid + 0.52, 3.13, 1.218, ivory)
+  box(mid - 0.493, 0.568, 1.11, mid + 0.493, 0.834, 1.184, ivory)
+  box(mid - 0.493, 2.954, 1.11, mid + 0.493, 3.076, 1.184, ivory)
   panel(f, mid - 0.413, 0.836, mid + 0.413, 2.961, 1.128, 0x46524c, 9.375)
   for (const a of [mid - 0.493, mid + 0.413]) box(a, 0.568, 1.107, a + 0.08, 3.076, 1.197, white)
   box(mid - 0.019, 0.83, 1.115, mid + 0.019, 2.97, 1.19, ivory)

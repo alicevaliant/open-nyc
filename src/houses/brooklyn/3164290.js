@@ -1,11 +1,15 @@
 import { rowFrame } from '../../row-frame.js'
+import { traceryBar } from '../../kit/rake.js'
+import { sashFrame } from '../../kit/sash.js'
+import { trimBands } from '../../kit/trim.js'
 
 // Saitta House. Local z points over the lawn toward 84th Street.
 const plaster = 0xe8d6ad, honey = 0xd5bd90, frame = 0x594334, dark = 0x392f2b
 const edge = 0x937458, cream = 0xffefcf, slate = 0x544c46, brick = 0x7b4936
 
 export function draw(batch, spec) {
-  const { face, box } = rowFrame(batch, spec.ring[0], spec.ring[1], -0.68)
+  const f = rowFrame(batch, spec.ring[0], spec.ring[1], -0.68)
+  const { face, box } = f
   const panel = (l, b, r, h, z, color, kind) =>
     face([[l, b, z], [r, b, z], [r, h, z], [l, h, z]], color, kind)
   function strip(x, y, u, v, z, t, color) {
@@ -18,29 +22,44 @@ export function draw(batch, spec) {
       box(x, y, z, x + step * 0.52, y + 0.065, z + 0.08, edge)
     }
   }
+  // Three long diamonds across each sash, with half diamonds against the jambs.
+  function leaded(l, b, r, h, z) {
+    const pitch = (r - l) / 3, middle = (b + h) / 2
+    for (let i = 0; i < 3; i++) {
+      const x = l + (i + 0.5) * pitch
+      for (const y of [b, h]) {
+        traceryBar(f, [x, y], [x - pitch / 2, middle], 0.016, z, frame)
+        traceryBar(f, [x, y], [x + pitch / 2, middle], 0.016, z, frame)
+      }
+    }
+  }
   function bank(center, pitch, bottom, top, z, attic = false) {
     const l = center - 1.5 * pitch, r = center + 1.5 * pitch
-    const h = top - (attic ? 0 : 0.42), mid = (bottom + h) / 2
+    const h = top - (attic ? 0 : 0.64), mid = (bottom + h) / 2
     box(l - 0.08, bottom - 0.09, z - 0.28, r + 0.08, top + 0.08, z - 0.03, dark)
     for (let j = -1; j <= 1; j++) {
       const x = center + pitch * j, a = x - pitch * 0.38, b = x + pitch * 0.38
       panel(a, bottom, b, mid, z, 0x718286, 9.375)
       panel(a, mid, b, h, z + 0.014, 0x95a7a4, 9.375)
       box(a, mid - 0.025, z - 0.02, b, mid + 0.025, z + 0.05, frame)
+      const trim = attic ? cream : frame
+      sashFrame(f, a, bottom, b, h, {
+        stiles: [0.035, z - 0.03, z + 0.065, trim],
+        rails: [0.04, z - 0.03, z + 0.045, trim], at: [bottom, h - 0.04], inset: 0.035,
+      })
       if (attic) continue
-      panel(a, h + 0.08, b, top, z, 0xa59b78, 9.375)
-      box(a, h, z - 0.02, b, h + 0.08, z + 0.06, edge)
-      for (let i = 0; i < 3; i++) {
-        const left = a + i * (b - a) / 3, right = left + (b - a) / 3
-        for (const y of [bottom, mid]) {
-          strip(left, y, right, y + mid - bottom, z + 0.026, 0.02, frame)
-          strip(right, y, left, y + mid - bottom, z + 0.026, 0.02, frame)
-        }
-      }
+      leaded(a + 0.035, bottom + 0.04, b - 0.035, mid - 0.025, z + 0.012)
+      leaded(a + 0.035, mid + 0.025, b - 0.035, h - 0.04, z + 0.026)
+      panel(a, h + 0.1, b, top, z, 0xa59b78, 9.375)
+      trimBands(f, a, b, [
+        [h, h + 0.065, 0, z - 0.03, z + 0.08, dark],
+        [h + 0.065, h + 0.1, 0.015, z - 0.03, z + 0.13, plaster],
+        [top - 0.06, top, 0, z - 0.03, z + 0.045, dark],
+      ])
     }
     for (let j = 0; j <= 3; j++) {
       const x = l + j * pitch
-      box(x - pitch * 0.12, bottom - 0.05, z - 0.05, x + pitch * 0.12, top + 0.06, z + 0.09, frame)
+      box(x - pitch * 0.12, bottom - 0.05, z - 0.05, x + pitch * 0.12, top + 0.06, z + 0.09, attic ? honey : edge)
     }
     box(l - 0.1, bottom - 0.095, z - 0.04, r + 0.1, bottom, z + 0.14, edge)
     box(l - 0.12, top, z - 0.05, r + 0.12, top + 0.21, z + 0.14, frame)
@@ -110,13 +129,15 @@ export function draw(batch, spec) {
   bank(x, 0.91, 8.89, 9.95, 0.27, true)
   for (const j of [-1, 0, 1]) {
     const a = x + j * 0.91
-    panel(a - 0.46, 7.91, a + 0.45, 8.77, 0.14, honey)
+    panel(a - 0.455, 7.99, a + 0.455, 8.8, 0.14, plaster)
+    const side = { back: 0.14, shade: frame }
     for (const i of [-1, 1]) {
-      strip(a, 8.34, a + i * 0.42, 8.69, 0.18, 0.095, edge)
-      strip(a, 8.34, a + i * 0.42, 7.99, 0.18, 0.095, edge)
+      const end = a + i * 0.41
+      traceryBar(f, [a, 8.79], [end, 8.46], 0.11, 0.24, edge, side)
+      traceryBar(f, [a, 8.01], [end, 8.42], 0.11, 0.24, edge, side)
     }
-    box(a - 0.45, 8.29, 0.14, a + 0.46, 8.42, 0.22, frame)
   }
+  box(x - 1.45, 8.395, 0.13, x + 1.45, 8.49, 0.26, honey)
   box(0.28, 7.38, -0.04, 9.7, 7.99, 0.28, frame)
   for (const h of [7.46, 7.87]) {
     box(0.3, h, 0.23, 9.68, h + 0.07, 0.38, dark)
@@ -127,9 +148,16 @@ export function draw(batch, spec) {
 
   // Recessed dark entrance behind the lower, shallow porch gable.
   box(4.29, 1.12, -0.05, 5.91, 3.48, 0.067, dark)
+  sashFrame(f, 4.24, 1.13, 5.96, 3.47, {
+    stiles: [0.115, 0, 0.17, frame], rails: [0.12, 0, 0.19, dark], at: [3.35],
+  })
   for (const a of [4.79, 5.41]) {
     panel(a - 0.175, 1.54, a + 0.175, 3.18, 0.09, 0x776d56, 9.375)
-    box(a - 0.22, 1.25, 0.068, a + 0.22, 1.47, 0.1, frame)
+    sashFrame(f, a - 0.22, 1.49, a + 0.22, 3.23, {
+      stiles: [0.045, 0.06, 0.145, dark],
+      rails: [0.05, 0.06, 0.145, dark], at: [1.49, 3.18], inset: 0.045,
+    })
+    box(a - 0.22, 1.25, 0.06, a + 0.22, 1.47, 0.1, frame)
   }
   const e = 5.09, z = 2.91, base = 3.78, pitch = (5.42 - base) / 2.14
   box(-0.06, -0.48, 0, 10.05, 1.08, 2.79, brick)
@@ -161,9 +189,21 @@ export function draw(batch, spec) {
     const joint = e + dir * 0.64
     roof([[joint, 4.93, 0], [b, base, z], [end, base, z], [end, 4.93, 0]])
     roof([back, apex, [b, base, z], [joint, 4.93, 0]])
+    // Return the low edge of the verge to the recessed timbered field.
+    face([[e, 5, z + 0.04], [b, base - 0.42, z + 0.04],
+      [b, base - 0.42, 2.53], [e, 5, 2.53]], dark, 0, 0.65)
     face([[end, 4.93, 0], [end, base, z], [end, 3.54, z], [end, 3.54, 0]], frame)
   }
   face([[e - 2.14, base, 2.53], [e + 2.14, base, 2.53], [e, 5.42, 2.53]], honey)
   box(-0.09, 3.49, 0, 10.08, base, z, dark)
-  verge(e, 5.42, e - 2.14, e + 2.14, z + 0.04, base, 0.37, pitch, pitch, 0.42)
+  // The sill of the timbered field sits well above the eaves, not on them.
+  const beam = 4.16, half = (5.42 - beam) / pitch
+  face([[e - 2.14, base, 2.69], [e + 2.14, base, 2.69],
+    [e + half, beam, 2.69], [e - half, beam, 2.69]], frame)
+  trimBands(f, e, e, [
+    [3.49, 3.57, 1.76, 2.87, 2.94, frame],
+    [3.615, 3.685, 1.76, 2.86, 2.99, edge],
+    [beam - 0.055, beam, half, 2.51, 2.73, dark],
+  ])
+  verge(e, 5.42, e - 2.14, e + 2.14, z + 0.04, beam, 0.39, pitch, pitch, 0.42)
 }

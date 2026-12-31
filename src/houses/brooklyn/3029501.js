@@ -2,6 +2,7 @@ import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
 import { rectReveal, sashFrame } from '../../kit/sash.js'
 import { roundel } from '../../kit/roundels.js'
+import { traceryBar } from '../../kit/rake.js'
 import { lettering } from '../../lettering.js'
 
 const stone = 0xc7b59b, cream = 0xf2dbaf, sand = 0xcbac85, bronze = 0x554837
@@ -38,6 +39,18 @@ function roof({ face, length: w }) {
   }
 }
 
+function headLight(f, x, y, z) {
+  roundel(f, { x, y, segments: 12 }, ({ disc, band }) => {
+    disc(0.14, z + 0.01, 0xc1d2d4, 9.375)
+    band(0.14, z + 0.01, 0.16, z + 0.04, iron)
+    band(0.16, z + 0.04, 0.16, z, iron)
+  })
+  const tip = i => [x + 0.128 * Math.sin(i * Math.PI / 3), y + 0.128 * Math.cos(i * Math.PI / 3)]
+  for (let i = 0; i < 6; i++) {
+    traceryBar(f, tip(i), tip(i + 2), 0.021, z + 0.02 + (i % 2) * 0.004, iron, { back: z + 0.01, shade: iron })
+  }
+}
+
 function punched(f, x, y, width, top, door) {
   const { box } = f, l = x - width / 2, r = x + width / 2, z = door ? 0.13 : 0.28
   rectReveal(f, l, y, r, top, { from: front, to: z, color: bronze, light: 0.82 })
@@ -47,10 +60,15 @@ function punched(f, x, y, width, top, door) {
     for (let t = l + 0.14; t < r; t += 0.14) box(t, 0.31, z, t + 0.024, 2, z + 0.06, bronze)
     return
   }
-  box(x - 0.017, y, z, x + 0.017, top, z + 0.05, iron)
-  const rows = y > 7 ? 5 : 4
-  const at = Array.from({ length: rows - 1 }, (_, i) => y + (top - y) * (i + 1) / rows - 0.02)
-  sashFrame(f, l, y, r, top, { rails: [0.04, z, z + 0.043, iron], at })
+  // The upper slits have a single tall head light over a two-by-four grid.
+  const rail = y > 7 ? 8.88 : top
+  if (rail < top) {
+    box(l, rail, z, r, rail + 0.065, z + 0.075, iron)
+    headLight(f, x, 9.32, z)
+  }
+  box(x - 0.017, y, z, x + 0.017, rail, z + 0.05, iron)
+  const at = rail < top ? [7.99, 8.29, 8.58] : [1, 2, 3].map(i => y + (top - y) * i / 4 - 0.02)
+  sashFrame(f, l, y, r, rail, { rails: [0.04, z, z + 0.043, iron], at })
   box(l - 0.04, y - 0.06, z, r + 0.04, y, front + 0.026, sand)
 }
 
@@ -111,13 +129,26 @@ function rose({ face }, y, z) {
   }
 }
 
+// Fold one diagonal ridge into the strip, keeping its four boundary edges.
+function twist(face, a, b, c, d, lift) {
+  const crest = (p, along, across) => p.map((v, i) =>
+    v * 0.55 + along[i] * 0.33 + across[i] * 0.12 + (i === 2 ? lift : 0))
+  const p = crest(a, b, d), q = crest(c, d, b)
+  face([b, q, p, a], cream, 0, 0.86)
+  face([b, c, q], cream, 0, 0.76)
+  face([d, p, q, c], cream)
+  face([d, a, p], cream, 0, 1.04)
+}
+
 function portal(f) {
   const { face, box } = f, back = -0.82
   const polar = (i, r, z) => [center + r * Math.cos(i * Math.PI / 32), spring + (r + 0.335) * Math.sin(i * Math.PI / 32), z]
   const section = [[1.835, front], [1.835, 0.57], [1.79, 0.62]]
   for (let j = 0; j < 4; j++) {
     const r = 1.79 - j * 0.18, z = 0.47 - j * 0.3
-    section.push([r, z], [r - 0.04, z + 0.04], [r - 0.13, z + 0.03], [r - 0.18, z - 0.05])
+    // Three carved shafts with capitals; the innermost surround is smooth.
+    const lift = [0.014, 0.032, 0.032, 0][j]
+    section.push([r, z], [r - 0.04, z + 0.04], [r - 0.13, z + 0.03, lift], [r - 0.18, z - 0.05])
   }
   section.push([1.07, back])
   for (let i = 0; i < 32; i++) {
@@ -126,18 +157,24 @@ function portal(f) {
     face([polar(i, 1.07, back), polar(i + 1, 1.07, back), [center, spring, back]], cream)
   }
   for (let j = 1; j < section.length; j++) {
-    const [r, z] = section[j - 1], [s, d] = section[j]
+    const [r, z] = section[j - 1], [s, d, lift] = section[j]
     const shade = j % 4 === 3 ? 0.64 : j % 4 === 2 ? 0.86 : 1
     for (let i = 0; i < 32; i++) {
-      face([polar(i, r, z), polar(i + 1, r, z), polar(i + 1, s, d), polar(i, s, d)], cream, 0, shade)
+      const points = [polar(i, r, z), polar(i + 1, r, z), polar(i + 1, s, d), polar(i, s, d)]
+      if (lift) twist(face, ...points, lift)
+      else face(points, j <= 2 ? 0x536565 : cream, 0, shade)
     }
     for (const sign of [-1, 1]) {
       const x = center + sign * r, t = center + sign * s
-      face([[x, 0.18, z], [x, spring, z], [t, spring, d], [t, 0.18, d]], cream, 0, shade)
-      if (j % 4 !== 1 || j < 5) continue
+      if (!lift) {
+        face([[x, 0.18, z], [x, spring, z], [t, spring, d], [t, 0.18, d]], cream, 0, shade)
+        continue
+      }
       box(x - 0.14, 4.29, z - 0.14, x + 0.14, 4.54, z + 0.05, sand)
-      for (let i = 0.24; i < 4.24; i += 0.165) {
-        face([[x, i, z + 0.012], [t, i + 0.077, d + 0.012], [t, i + 0.13, d + 0.012], [x, i + 0.053, z + 0.012]], sand)
+      const height = i => 0.18 + (4.29 - 0.18) * i / 25
+      for (let i = 0; i < 25; i++) {
+        const a = height(i), b = height(i + 1)
+        twist(face, [x, a, z], [x, b, z], [t, b, d], [t, a, d], lift)
       }
     }
   }

@@ -59,3 +59,32 @@ test('Saitta House: triple attic sash, right leaded bank, paired entrance lights
     assert.ok(triangle.getArea() > 1e-8, `triangle ${i / 3}`)
   }
 })
+
+test('Saitta House: a ledge separates the short transoms from three diamonds across each sash', () => {
+  for (const x of [6.465, 7.26, 8.055]) {
+    assert.equal(front(x, 6.7).kind, 9.375)
+    close(front(x, 6.38).d, -0.4)
+    close(front(x, 6.33).d, -0.35)
+    for (const center of [x - 0.178, x, x + 0.178]) {
+      assert.equal(front(center, 5.39).kind, 9.375)
+      for (const offset of [-0.045, 0.045]) close(front(center + offset, 5.255).d, -0.282)
+    }
+  }
+})
+
+test('Saitta House: framed attic diamonds, recessed porch field and paired door surrounds', () => {
+  for (const x of [4.181, 5.091, 6.001]) {
+    close(front(x + 0.33, 9.1).d, -0.335)
+    close(front(x, 8.62).d, -0.14)
+    for (const offset of [-0.205, 0.205]) {
+      close(front(x + offset, 8.625).d, -0.24)
+      close(front(x + offset, 8.215).d, -0.24)
+    }
+  }
+  close(front(5.31, 4.3).d, -2.53)
+  close(front(5.31, 4.03).d, -2.69)
+  close(front(5.31, 3.65).d, -2.99)
+  for (const x of [4.79, 5.41]) {
+    for (const offset of [-0.2, 0.2]) close(front(x + offset, 2.3).d, -0.145)
+  }
+})

@@ -1,6 +1,9 @@
 import { lettering } from '../../lettering.js'
 import { rowFrame } from '../../row-frame.js'
 import { bars } from '../../kit/bars.js'
+import { turned } from '../../kit/profiles.js'
+import { rakeBands } from '../../kit/rake.js'
+import { sashFrame } from '../../kit/sash.js'
 import { trimBands } from '../../kit/trim.js'
 
 // The front chord follows Milton rather than the little notch at the canopy.
@@ -60,7 +63,7 @@ function wallBay(f, l, r, z, x, center) {
     }
     for (const a of [left, x - 0.04, right - 0.08]) box(a, base, z - 0.17, a + 0.08, 4.01, z - 0.04, iron)
   } else {
-    pair(f, x, base, 4.05, z + 0.25, 1.12)
+    pair(f, x, base, 4.05, z + 0.25, 1.12, 0.13, 0.13)
     box(x - 1.45, 0.83, z, x + 1.45, base, z + 0.53, trim)
     for (const a of [x - 1.42, x + 1.12]) box(a, 1, z - 0.07, a + 0.3, 4.18, z + 0.42, shade)
     trimBands(f, x, x, [
@@ -72,11 +75,23 @@ function wallBay(f, l, r, z, x, center) {
       [0.06, 4.29, 4.44, z + 0.45, z + 0.56, light],
     ])
   }
-  pair(f, x, 5.44, 7.37, z - 0.11, 0.87)
+  // Upper pairs have narrow outer stiles but a broad centre post with
+  // a projecting face. The lower pair reads as a single narrow division.
+  pair(f, x, 5.44, 7.37, z - 0.11, 0.87, 0.05, 0.3)
+  box(x - 0.095, 5.44, z - 0.02, x + 0.095, 7.37, z + 0.06, trim)
   for (const a of [left, x + 0.87]) box(a, 5.35, z - 0.18, a + 0.25, 7.46, z + 0.074, center ? light : shade)
   box(left - 0.04, 5.27, z - 0.14, right + 0.04, 5.44, z + 0.19, trim)
-  box(left - 0.04, 7.37, z - 0.11, right + 0.04, 7.72, z + 0.13, trim)
-  box(left - 0.1, 7.72, z - 0.12, right + 0.1, 7.83, z + 0.21, light)
+  // Above the porch the jambs carry on up the face of the taller lintel.
+  const head = center ? 7.94 : 7.72
+  box(left - 0.04, 7.37, z - 0.11, right + 0.04, head, z + 0.13, trim)
+  box(left - 0.1, head, z - 0.12, right + 0.1, head + 0.11, z + 0.21, light)
+  if (center) {
+    bars(f, { x, pitch: 1.99, count: 2, first: -0.5 }, [
+      [0.092, 5.44, head, z + 0.06, z + 0.17, trim],
+      [0.138, 7.43, 7.52, z + 0.1, z + 0.23, light],
+      [0.12, 7.85, head, z + 0.1, z + 0.2, light],
+    ])
+  }
   for (const a of [x - 0.92, x, x + 0.92]) box(a - 0.08, 5.12, z, a + 0.08, 5.27, z + 0.149, shade)
 
   trimBands(f, l, r, [
@@ -91,10 +106,13 @@ function wallBay(f, l, r, z, x, center) {
   ])
 }
 
-function pair({ box }, x, y, h, z, r) {
-  box(x - r, y, z - 0.31, x + r, h, z, glass, 9.375)
-  for (const a of [x - r, x - 0.065, x + r - 0.13]) box(a, y, z, a + 0.13, h, z + 0.11, trim)
-  for (const t of [y, (y + h) / 2, h - 0.06]) box(x - r, t, z, x + r, t + 0.06, z + 0.065, shade)
+function pair(f, x, y, h, z, r, stile, post) {
+  f.box(x - r, y, z - 0.31, x + r, h, z, glass, 9.375)
+  f.box(x - post / 2, y, z, x + post / 2, h, z + 0.11, trim)
+  sashFrame(f, x - r, y, x + r, h, {
+    stiles: [stile, z, z + 0.11, trim],
+    rails: [0.06, z, z + 0.065, shade], at: [y, (y + h) / 2, h - 0.06],
+  })
 }
 
 function porch(f) {
@@ -107,28 +125,47 @@ function porch(f) {
     box(4.9, h - 0.05, d - 0.31, 9.56, h, d + 0.035, trim)
   }
   for (const a of [5.36, 9.1]) {
-    for (const d of [0.84, 2]) {
-      for (const [y, h, r] of [[0.8, 0.96, 0.266], [0.96, 3.77, 0.174], [3.77, 3.9, 0.21], [3.9, 4.04, 0.3]]) {
-        box(a - r, y, d - r, a + r, h, d + r, trim)
-      }
-      for (const offset of [-0.12, 0.12]) box(a + offset - 0.023, 0.96, d + 0.16, a + offset + 0.023, 3.77, d + 0.19, light)
+    // Square supports in shadow behind two freestanding shafts that narrow
+    // below a collar and flare out to meet the square cap.
+    for (const [y, h, r] of [[0.8, 0.96, 0.266], [0.96, 3.77, 0.174], [3.77, 3.9, 0.21], [3.9, 4.04, 0.3]]) {
+      box(a - r, y, 0.84 - r, a + r, h, 0.84 + r, shade)
     }
+    box(a - 0.266, 0.8, 1.734, a + 0.266, 0.96, 2.266, trim)
+    turned(f, a, 2, {
+      segments: 12, color: light,
+      profile: [[0.96, 0.22], [1.03, 0.22], [1.06, 0.182], [3.72, 0.154],
+        [3.74, 0.18], [3.79, 0.18], [3.79, 0.16], [3.85, 0.16], [3.96, 0.25]],
+    })
+    box(a - 0.3, 3.96, 1.7, a + 0.3, 4.04, 2.3, trim)
   }
-  box(5, 4.04, 0.3, 9.46, 4.38, 2.31, trim)
-  box(4.85, 4.38, 0.28, 9.61, 4.51, 2.44, light)
+  trimBands(f, x, x, [
+    [4.04, 4.1, 2.27, 0.3, 2.36, light],
+    [4.1, 4.35, 2.23, 0.3, 2.31, trim],
+    [4.35, 4.51, 2.44, 0.28, 2.47, light],
+  ])
+  bars(f, { x, pitch: 0.27, first: -8, count: 17 }, [
+    [0.054, 4.29, 4.35, 2.3, 2.42, light],
+  ])
   lettering(f, 'Greenpoint Reformed Church', x, 4.13, 2.32, 2.55, 0.146, oak, 0.84, 0)
   box(x - 0.026, 3.65, 1.33, x + 0.026, 4.04, 1.38, iron)
   box(x - 0.087, 3.43, 1.26, x + 0.087, 3.75, 1.44, 0xeebb65)
-  face([[4.79, 4.51, 2.31], [x, 5.12, 2.31], [9.67, 4.51, 2.31]], shade)
+  // Set the field behind the copper-edged rakes, closing the underside
+  // over the dentils rather than leaving the roof edge as a floating strip.
+  face([[4.79, 4.51, 2.26], [x, 5.12, 2.26], [9.67, 4.51, 2.26]], 0xa69e92)
   for (const sign of [-1, 1]) {
     const a = x + sign * 2.44
     face([[a, 4.51, 0.4], [x, 5.12, 0.4], [x, 5.12, 2.52], [a, 4.51, 2.52]], copper, 5)
-    face([[a, 4.51, 2.52], [x, 5.12, 2.52], [x, 5, 2.52], [a, 4.39, 2.52]], light)
-    for (let i = 1; i < 7; i++) {
-      const b = x + sign * i * 0.32, h = 5.03 - 0.08 * i
-      box(b - 0.05, h - 0.105, 2.29, b + 0.05, h, 2.42, trim)
-    }
+    rakeBands(f, [a, 4.51], [x, 5.12], [
+      [-0.05, 0, 2.52, copper],
+      [-0.16, -0.05, 2.52, light],
+    ])
+    face([[a, 4.35, 2.52], [x, 4.96, 2.52], [x, 4.96, 2.26], [a, 4.35, 2.26]], shade, 0, 0.67)
+    face([[a, 4.35, 2.47], [a, 4.51, 2.47], [a, 4.51, 2.52], [a, 4.35, 2.52]], trim)
   }
+  bars(f, { x, count: 12, pitch: 0.27, first: -5.5 }, (_, b) => {
+    const h = 4.96 - 0.25 * Math.abs(b - x)
+    return [[0.05, h - 0.075, h + 0.015, 2.25, 2.41, trim]]
+  })
 }
 
 export function draw(batch, { ring }) {

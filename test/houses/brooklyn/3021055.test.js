@@ -74,3 +74,42 @@ test('southeast face: five recessed sashes, left door, contrasting shutter depth
   near(front(1.76, 1.4).d, 0.2)
   near(front(2.26, 1.2).d, 0.07)
 })
+
+test('divided glass steps behind the meeting rails, two rows above upstairs and three downstairs', () => {
+  for (const x of [2.02, 5.4, 8.88]) {
+    const u = x + 0.13
+    near(front(u, 4.57).d, 0.09) // upper muntin
+    near(front(u, 4.45).d, 0.122)
+    near(front(u, 4.27).d, 0.052)
+    near(front(u, 4.15).d, 0.162)
+    if (x === 2.02) continue
+    for (const y of [1.53, 1.85]) near(front(u, y).d, 0.13)
+    for (const y of [1.37, 1.69, 2]) assert.equal(front(u, y).kind, 9.375)
+    near(front(u, 1.19).d, 0.092)
+    near(front(u, 1.04).d, 0.202)
+    for (const dx of [-0.255, 0, 0.255]) near(front(x + dx, 1.69).d, 0.136)
+  }
+})
+
+test('shutter panels sit behind stiles and cross rails; the entry has a deep slot beside the leaf', () => {
+  for (const side of [-1, 1]) {
+    const center = 5.4 + side * 0.91
+    near(front(center, 1.4).d, -0.112)
+    near(front(center, 1.05).d, -0.15)
+    near(front(center + side * 0.2, 1.4).d, -0.151)
+    near(front(center + side * 0.2, 1.05).d, -0.172)
+  }
+  near(front(1.56, 1.6).d, 0.143)
+  near(front(1.91, 1.6).d, 0.2)
+  near(front(2.08, 1.6).d, 0.05)
+  near(front(2.3, 1.73).d, 0.09)
+  near(front(2.3, 1.8).d, 0.07)
+})
+
+test('brick pairs alternate with full faces around the door fan, over a continuous infill', () => {
+  near(front(2.02, 2.35).d, -0.05)
+  near(front(2.02, 2.47).d, -0.09)
+  near(front(2.02, 2.525).d, -0.082)
+  near(front(2.02, 2.59).d, -0.09)
+  for (const x of [1.945, 2.095]) near(front(x, 2.525).d, -0.09)
+})

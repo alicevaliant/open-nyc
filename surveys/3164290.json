@@ -69,7 +69,7 @@
         667
       ],
       "sha256": "fbe7b7362ed1aabff975c1903bfdccaaf055a31c2421269d37e81a76a3cd5fed",
-      "observed": "EXIF capture; Commons labels 2007-06-14 as original upload. Near-frontal view from lawn side. Pale ochre infill, dark brown framing; steep main gable with several verge stripes and little blocks. Three short paired-sash lights over a band of three framed diamonds, studwork above and to either side. Twin rows of dentils on the belt below the gable. Shingle courses and projecting window banks below: right triplet with short transoms over diamond-leaded glazing; left partly hidden. Shallower timbered entrance gable over two broad light-colored supports with brick feet; dark paired door lights behind and solid parapet at right. Vegetation obscures both edges, much of the lower level and the stair.",
+      "observed": "EXIF capture; Commons labels 2007-06-14 as original upload. Near-frontal view from lawn side. Pale ochre infill, dark brown framing; steep main gable with several verge stripes and little blocks. Three short paired-sash lights with pale stiles over three framed diamonds. The diagonals rise to the sill and turn back below a horizontal bar. Studwork above and to either side. Twin rows of dentils on the belt below the gable. Shingle courses and projecting window banks below: right triplet with short transoms over diamond-leaded glazing; left partly hidden. On the middle light at right, a pale lip near y=242 and a dark line below it cap two rows of tall diamonds, roughly three across, divided near y=270. Shallower entrance gable with timbered infill ending near y=308 above a deep beam with a ledge near y=329. Two broad light-colored supports with brick feet; paired door lights in dark surrounds behind and solid parapet at right. Vegetation obscures both edges, much of the lower level and the stair.",
       "controlsPx": {
         "upperPeak": [
           203,
@@ -154,7 +154,7 @@
           ]
         ]
       },
-      "reading": "Packed mesh reprojected using a local pinhole approximation at (x 7.21, y 1.75, d −9.15), focal length 430 px; anchored at two gable peaks, left verge, belt, porch beam and threshold. Adjusted right bank outward and down. Eight opening centers (attic, right bank, paired door lights) within 0.78–2.29 px of marks in this fit. This is a placement check, not independent calibration."
+      "reading": "Packed mesh reprojected using a local pinhole approximation at (x 7.21, y 1.75, d −9.15), focal length 430 px; anchored at two gable peaks, left verge, belt, porch beam and threshold. Adjusted right bank outward and down. Eight opening centers (attic, right bank, paired door lights) within 0.78–2.29 px of marks in this fit. This is a placement check, not independent calibration. A second overlay with orientation fitted to the two peaks, porch beam and eight opening centers puts the middle ledge of the right bank near y=241 and its sash rail near y=271."
     }
   ],
   "fit": {
@@ -174,5 +174,5 @@
     ],
     "validation": "Maximum of two pitched roofs [ridge position on x or d, height, rising and falling slopes]. Class 1 in union of 0.25 < x < 9.5, 0.2 < d < 16.8 and −2 < x < 11.8, 4.3 < d < 14.5. Soft L1 scale 0.055 m, hold out floor(d) mod 5 in turn then refit all. Median absolute error 0.184 m; 263/318 within 0.50 m. High scatter under trees especially at left. Distinct lower returns in front: x 5.29 d −2.69 at 5.19 m and x 5.20 d −0.59 at 5.18 m, flanking shed from about 3.7 to 4.85 m."
   },
-  "caveats": "Photo records 2006 only. Foliage hides stair, porch ends, left glazing and first-floor returns; left bank mirrored, outer porch and steps inferred. Color, lead pattern, relief depths and roof joint positions estimated. No side or rear window pattern inferred. Cross-roof fit does not validate porch or eaves."
+  "caveats": "Photo records 2006 only. Foliage hides stair, porch ends, left glazing and first-floor returns; left bank mirrored, outer porch and steps inferred. Color, lead spacing, frame and beam depths and roof joint positions estimated. Transom ornament and details in the door glass unresolved. No side or rear window pattern inferred. Cross-roof fit does not validate porch or eaves."
 }

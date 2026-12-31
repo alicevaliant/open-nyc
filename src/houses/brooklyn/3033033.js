@@ -1,5 +1,8 @@
 import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
+import { cantedOriel } from '../../kit/oriel.js'
+import { rakeBands, traceryBar } from '../../kit/rake.js'
+import { rectReveal } from '../../kit/sash.js'
 import { panel } from '../../kit/panel.js'
 import { wallPlan } from '../../facades.js'
 
@@ -84,6 +87,63 @@ function gable(f, l, r, x, y, h, z, small = false) {
   crest(f, x, h, z, small ? 0.72 : 1)
 }
 
+// Clip both families of diagonal leads to a single light. Coordinates here
+// are fractions of one canted face horizontally and metres vertically.
+function lattice(f, l, y, r, h, columns) {
+  const dx = (r - l) / columns, dy = 0.42
+  for (let i = 1 - Math.ceil((h - y) / dy); i < columns; i++) {
+    const a = Math.max(0, i), b = Math.min(columns, i + (h - y) / dy)
+    for (const sign of [-1, 1]) {
+      const start = sign === 1 ? l : r
+      traceryBar(f, [start + sign * a * dx, y + (a - i) * dy],
+        [start + sign * b * dx, y + (b - i) * dy], 0.024, -0.065, 0x505c68)
+    }
+  }
+}
+
+function oriel(f, x) {
+  const corners = [[-1.18, -0.28], [-0.75, 0.73], [0.75, 0.73], [1.18, -0.28]]
+  cantedOriel(f, { x, corners, flare: 0.48, sideLight: 0.82 }, ({ point, strip }, i) => {
+    // Sweep the three facets around the same arrises, tapering about the
+    // back of the recess. Each row ends a course at [height, scale, color].
+    const edge = (u, h, s) => {
+      const [a, , z] = point(u, h)
+      return [x + s * (a - x), h, -0.28 + s * (z + 0.28)]
+    }
+    function wrap(y, scale, courses) {
+      for (const [h, s, color] of courses) {
+        f.face([edge(0, y, scale), edge(1, y, scale), edge(1, h, s), edge(0, h, s)],
+          color, 0, s > scale ? 0.62 : i === 1 ? 1 : 0.83)
+        y = h
+        scale = s
+      }
+    }
+    wrap(3.72, 0.08, [
+      [3.83, 0.3, buff], [3.91, 0.3, stone], [4.16, 0.62, stone], [4.23, 0.7, buff],
+      [4.3, 0.7, stone], [4.57, 0.87, stone], [4.64, 1, buff], [4.75, 1, stone],
+      [4.79, 0.98, buff], [4.86, 0.98, stone], [4.9, 1.06, buff], [5, 1.06, stone], [5.04, 1, iron],
+    ])
+    const facet = { face: (loop, ...args) => f.face(loop.map(v => point(...v)), ...args) }
+    function light(l, y, r, h, columns) {
+      rectReveal(facet, l, y, r, h, { to: -0.085, color: iron, light: [1.3, 0.8, 0.52, 0.7] })
+      strip(l, y, r, h, -0.085, 0x8696a1, 9.375)
+      lattice(facet, l, y, r, h, columns)
+    }
+    const jamb = i === 1 ? 0.065 : 0.1
+    for (const u of [0, 1 - jamb]) strip(u, 5.04, u + jamb, 7.08, 0, iron)
+    strip(jamb, 6.26, 1 - jamb, 6.35, 0, iron)
+    light(jamb, 6.35, 1 - jamb, 7.08, i === 1 ? 6 : 4)
+    if (i === 1) {
+      strip(0.47, 5.04, 0.53, 6.26, 0, iron)
+      light(jamb, 5.04, 0.47, 6.26, 3)
+      light(0.53, 5.04, 1 - jamb, 6.26, 3)
+    } else light(jamb, 5.04, 1 - jamb, 6.26, 4)
+    wrap(7.08, 1, [[7.16, 1, iron], [7.23, 1.04, slate], [7.32, 1.04, iron],
+      [7.36, 1.02, slate], [7.54, 1.02, iron], [7.6, 1.07, iron], [7.63, 1.07, slate]])
+    f.face([edge(0, 7.63, 1.07), edge(1, 7.63, 1.07), [x, 8.54, -0.28]], slate)
+  })
+}
+
 function entrance(f) {
   const { box, face } = f, x = 12.62
   for (let i = 0; i < 5; i++) box(11.36, -0.25, -0.28, 13.88, 0.16 * (5 - i), 1.11 + i * 0.31, buff)
@@ -95,25 +155,21 @@ function entrance(f) {
     panel(f, u + 0.04, y + 0.05, u + 0.37, h - 0.05, -0.083, 0x925037)
   }
   box(x + 0.38, 1.76, -0.093, x + 0.44, 2.05, -0.024, 0xd6aa60)
-  for (const u of [x - 0.78, x + 0.63]) box(u, 0.76, -0.2, u + 0.15, 3.23, 0.025, buff)
-  face([[x - 0.82, 3.18, 0], [x + 0.82, 3.18, 0], [x, 3.62, 0]], buff)
-  for (let i = 0; i < 5; i++) {
-    const w = 0.27 + 0.19 * i
-    box(x - w, 3.75 + 0.17 * i, -0.23, x + w, 3.92 + 0.17 * i, 0.09 + i * 0.15, i % 2 ? buff : stone)
+  for (const s of [-1, 1]) {
+    const u = x + s * 0.73
+    box(u - 0.09, 0.76, -0.2, u + 0.09, 3.16, -0.035, buff)
+    box(u - 0.05, 0.8, -0.04, u + 0.05, 3.17, 0.03, stone)
+    box(u - 0.11, 2.99, -0.05, u + 0.11, 3.15, 0.065, stone)
   }
-  // Faceted oriel with a separate sloping hood.
-  const rim = [[x - 1.18, -0.26], [x - 0.81, 0.73], [x + 0.81, 0.73], [x + 1.18, -0.26]]
-  for (let i = 1; i < rim.length; i++) {
-    const [a, b] = rim[i - 1], [c, d] = rim[i]
-    const p = (t, y) => [a + t * (c - a), y, b + t * (d - b)]
-    const strip = (l, y, r, h, color, kind = 0) => face([p(l, y), p(r, y), p(r, h), p(l, h)], color, kind)
-    for (const [y, h] of [[4.59, 4.81], [6.64, 6.76], [7.43, 7.73]]) strip(0, y, 1, h, iron)
-    for (const [y, h] of [[4.81, 6.64], [6.76, 7.43]]) {
-      for (const t of [0, 0.47, 0.94]) strip(t, y, t + 0.06, h, iron)
-      for (const t of [0.06, 0.53]) strip(t, y, t + 0.41, h, 0x8696a1, 9.375)
-    }
-    face([p(0, 7.73), p(1, 7.73), [x, 8.54, -0.25]], slate)
+  box(x - 0.69, 3.05, -0.18, x + 0.69, 3.14, -0.04, buff)
+  face([[x - 0.84, 3.14, -0.08], [x + 0.84, 3.14, -0.08], [x, 3.4, -0.08]], buff, 0, 0.64)
+  for (const end of [x - 0.84, x + 0.84]) {
+    rakeBands(f, [end, 3.14], [x, 3.4], [[-0.035, 0.065, 0.08, stone]], { back: -0.18 })
+    face([[end, 3.105, 0.08], [x, 3.365, 0.08], [x, 3.365, -0.08], [end, 3.105, -0.08]], buff, 0, 0.5)
   }
+  box(x - 0.1, 3.01, -0.18, x + 0.1, 3.36, 0.008, stone)
+  box(x - 1.06, 3.63, -0.2, x + 1.06, 3.73, -0.072, stone)
+  oriel(f, x)
   lights(f, 12.35, 8.61, 10.18, 1.78, 2, -0.28)
 }
 

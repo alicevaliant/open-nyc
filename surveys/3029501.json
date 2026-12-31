@@ -37,7 +37,7 @@
         500,
         834
       ],
-      "observed": "Narrow ashlar wall, metal coping, three high slit windows below a gold strip. Flanking gridded windows and low dark openings; lantern at left. Multiple diminishing pale twisted orders frame a deep arch. Round light with twelve colored sectors, star and two lines of lettering above paired doors. Fence and bags obscure thresholds.",
+      "observed": "Narrow ashlar wall, metal coping, three high slit windows below a gold strip. In each slit a dark circular star light sits above a heavy rail and two columns of four panes. On the rectified wall the circles span about two thirds of a slit; the heavy rail lies roughly 40% down from the head. Flanking gridded windows and low dark openings; lantern at left. A dark outer edge follows the arch above three pale carved shafts with capitals, clearest on the left. Coarse twists continue over the crown on the two inner shafts; a smoother border separates them from the round light. Round light with twelve colored sectors, star and two lines of lettering above paired doors. Fence and bags obscure thresholds.",
       "anchors": [
         [
           0,
@@ -169,7 +169,7 @@
     "front": "4.66<x<7.1 rising cover at 1<d<4.6 n=22 h=11.138+0.0227x+0.510d; 0.088 m, 4/4 within 0.5 m. Cap 4.65<d<7.1 n=14 near 13.60 m (plane 13.481−0.006x+0.0267d; 0.041 m, 4/4). Seven high points above 5 m, 0<x<7 and −0.8<d<−0.4, median 12.50 m; coping modeled at 12.48."
   },
   "caveats": [
-    "Wall base inferred through fence. Recess depth, jamb ornament, side doors, ironwork and stone joints approximate; gold inscription strip without text.",
+    "Wall base inferred through fence. The three small stars follow the large star’s form; exact leading and glass colors are uncertain. Recess depth, pitch and relief of the cable carving (especially the finer outer order), side doors, ironwork and stone joints approximate; gold inscription strip without text.",
     "Side and rear surfaces plain; raised roof boundaries inferred between returns; right cover simplified to a ramp and level cap."
   ]
 }

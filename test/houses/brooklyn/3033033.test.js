@@ -33,6 +33,27 @@ test('770 Eastern Parkway: two wings, recessed entrance and oriel, paired upper 
   assert.equal(top(12.45, -2.5), undefined)
 })
 
+test('770: oriel has paired lower lights, one upper light and a stepped projecting support', () => {
+  const x = 12.62
+  for (const sign of [-1, 1]) {
+    const lower = front(x + sign * 0.34, 5.51)
+    assert.equal(lower.kind, 9.375)
+    near(lower.z, 0.645)
+    const cheek = front(x + sign * 0.9, 5.51)
+    assert.equal(cheek.kind, 9.375)
+    assert.ok(cheek.z > 0 && cheek.z < lower.z)
+  }
+  near(front(x, 5.51).z, 0.73) // mullion
+  near(front(x, 6.3).z, 0.73) // transom
+  assert.equal(front(x, 6.57).kind, 9.375)
+  near(front(x, 6.57).z, 0.645)
+  near(front(x, 6.78).z, 0.665) // dark leading ahead of the glass
+  near(front(x, 3.41).z, 0.08) // stone hood above the door
+  near(front(x, 3.87).z, 0.023)
+  near(front(x, 4.26).z, 0.427)
+  near(front(x, 4.97).z, 0.791)
+})
+
 test('770: ridge, high return and distinct east and rear roofs', () => {
   for (const [x, d, y] of [[8, 1.6, 13.08], [11.5, 5, 14.85], [12, 8, 13.94], [17, 9, 11.1],
     [14, 20, 7.53], [5, 21, 4.5], [3, 4, 8.08], [22, 6.7, 4.17]]) near(top(x, d).y, y)

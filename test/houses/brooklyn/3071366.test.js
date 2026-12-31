@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { loadHouseTile, inwardPoints, assertTriangleAreas } from '../../../support/house-mesh.js'
+import { loadHouseTile, inwardPoints, meshProbe, assertTriangleAreas } from '../../../support/house-mesh.js'
 import { classifyRings } from '@mapbox/vector-tile'
 import { Ray, Vector3 } from 'three'
 import { Batch, features } from '../../../src/tiles.js'
@@ -52,6 +52,39 @@ test('Boerum front: two tall banks flank a grille, a transom and a rolling door'
   near(front(6.49, 8.62).depth, -0.187)
   near(front(6.49, 11.783).depth, -0.622)
   for (const x of [2.012, 10.943]) assert.ok(front(x, 12.9).depth < -0.19)
+})
+
+test('three proud dividers split both transoms into four groups of four lights', () => {
+  for (const y of [7.33, 9.75]) {
+    const pitch = (8.769 - 4.236) / 16
+    for (let i = 1; i < 16; i++) {
+      const x = 4.236 + i * pitch
+      near(front(x, y).depth, i % 4 === 0 ? 0.16 : 0.204)
+      near(front(x + pitch / 2, y).depth, 0.219)
+    }
+  }
+  for (const x of [1.84, 11.09]) near(front(x, 6.65).depth, 0.16)
+})
+
+test('the steel curtain folds behind the track between neighboring slats', () => {
+  near(front(6.12, 4.04).depth, 0.297)
+  near(front(6.12, 4.135).depth, 0.31)
+  near(front(6.12, 4.18).depth, 0.297)
+  near(front(4.3, 4.135).depth, 0.123)
+})
+
+test('both yard openings sit behind brick jambs and have a single upright between the panels', () => {
+  const west = meshProbe(inwardPoints(position, spec.ring.slice(1)), index, detail)
+  const recess = (x, y) => west([x, y, -1], [0, 0, 1]).z
+  for (const x of [12.302, 17.544]) {
+    for (const dir of [-1, 1]) {
+      near(recess(x + dir * 0.48, 4.42), 0.208)
+      near(recess(x + dir, 4.42), 0)
+    }
+    near(recess(x, 4.42), 0.104)
+    near(recess(x, 5.33), -0.112)
+    near(recess(x, 3.51), -0.149)
+  }
 })
 
 test('single low deck with four separate rises behind the peaked parapet', () => {

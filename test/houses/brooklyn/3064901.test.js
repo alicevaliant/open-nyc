@@ -75,3 +75,39 @@ test('projected central bay and paired lights flank a stepped, pedimented entran
   near(top(7.23, -3.48).y, 0.16)
   assert.equal(top(7.23, -3.8), undefined)
 })
+
+test('Milton porch has turned front shafts and two dentil rows around the recessed field', () => {
+  for (const x of [5.36, 9.1]) {
+    // At mid-height the surface falls away to either side, not a square post.
+    const axis = front(x, 2.39).depth
+    near(axis, -2.168)
+    for (const dx of [-0.12, 0.12]) assert.ok(front(x + dx, 2.39).depth > axis + 0.04)
+    assert.ok(front(x, 1.1).depth < axis && axis < front(x, 3.7).depth)
+    near(front(x, 3.76).depth, -2.18)
+    near(front(x, 4).depth, -2.3)
+  }
+  near(front(7.23, 4.32).depth, -2.42) // horizontal tooth
+  near(front(7.365, 4.32).depth, -2.31) // gap
+  near(front(7.23, 4.7).depth, -2.26) // field
+  near(front(7.365, 4.89).depth, -2.41) // sloping tooth
+  near(front(7.23, 5.02).depth, -2.52) // rake
+})
+
+test('broad upper mullions leave two clear lights; only the middle lintel carries pilasters', () => {
+  for (const x of [2.44, 7.31, 11.8]) {
+    for (const sign of [-1, 1]) {
+      assert.equal(front(x + sign * 0.12, 6).kind, 0)
+      for (const dx of [0.18, 0.78]) assert.equal(front(x + sign * dx, 6).kind, 9.375)
+    }
+    if (x !== 7.31) {
+      assert.equal(front(x + 0.12, 2).kind, 9.375)
+      near(front(x, 7.97).depth, 0)
+    }
+  }
+  for (const x of [6.315, 8.305]) {
+    near(front(x, 7.47).depth, -0.72)
+    near(front(x, 7.7).depth, -0.66)
+  }
+  near(front(7.31, 7.7).depth, -0.62)
+  near(front(7.31, 7.97).depth, -0.7)
+})

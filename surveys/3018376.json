@@ -209,7 +209,8 @@
         ]
       ],
       "check": "First trace placed the left bays too far left. Shifted axis from 4.4 to 5 m and lowered the upper sill there relative to the middle. Reprojected opening traces on preview; control coordinate RMS 3.56 px in sample, largest vertical difference about 8 px by the obscured threshold. The fit uses an eye-height constraint and is not a camera survey.",
-      "openingReading": "Left sill/spring/crown 3.37/5.55/5.91 m, upper light 7.43–9.23. Door 1.9–4.13, transom to 6.25, upper light 8.1–9.42."
+      "openingReading": "Left sill/spring/crown 3.37/5.55/5.91 m, upper light 7.43–9.23. Door 1.9–4.13, transom to 6.25, upper light 8.1–9.42.",
+      "portalReading": "The pale stone at the foot of the fanlight rises from about [445,369] at left to a stepped peak around the dark disc at [511,330]. The trial camera places that disc near 5 m above grade and the two scrolls at [465,398] and [572,368] near 4.1 m. The left door light ends near [510,478], about 2.8 m above grade."
     }
   },
   "identity": "Pacific Library. The city ring on BBL 3009280006 matches the flat avenue front and curved rear. The map labels both Brooklyn Public Library and number 25 at [4730,7493] inside that shell. Commons names the Pacific Branch; its reported camera location projects to about 20.9 m along the frontage and 5.5 m out. The photo shows 25 over the door and the start of PACIFIC BRA….",
@@ -224,11 +225,11 @@
         720
       ],
       "sha256": "d477ad4072ba20fa4f382ae134ce9b17d0649021eb5eb50fe3f3059f5280bfad",
-      "observed": "Looking diagonally across the 4th Avenue entrance. Red brick, raised pale base, projecting brick strips with stone pendants, band at the square upper lights. Left lower light behind iron under a shallow brick arch, emphatic flared key. Broad carved door surround, iron fanlight, dark double doors, steps with slim rails and a pair of white globe lights on dark stems. Tree obscures the right wing. Roof is cropped."
+      "observed": "Looking diagonally across the 4th Avenue entrance. Red brick, raised pale base, projecting brick strips with stone pendants, band at the square upper lights. Left lower light behind iron under a shallow brick arch, emphatic flared key. Broad carved door surround, iron fanlight, dark double doors, steps with slim rails and a pair of white globe lights on dark stems. The stone below the fanlight peaks around a dark medallion. A row of small iron loops rises above it on the left. Two scroll brackets frame the door head, and the outer mouldings turn inward near the landing. Each door has a light over a dark panel. Tree obscures the right wing. Roof is cropped."
     }
   ],
   "caveats": [
-    "Right wing mirrored from the left. Cropped end of branch inscription inferred from caption. Arch relief, ironwork, lamps and steps simplified, projections and riser count estimated. No surrounding fence.",
+    "Right wing mirrored from the left. Cropped end of branch inscription inferred from caption. Arch relief, ironwork, lamps and steps simplified, projections and riser count estimated. The nearer globe obscures part of the peak and grille. Their symmetry, loop count, panel depths and the scroll profiles are inferred. No surrounding fence.",
     "Unseen side and rounded rear elevations retained as plain surfaces. Roof colours, junctions and form of the high narrow strip are inferred; laser and photo are not contemporaneous."
   ]
 }

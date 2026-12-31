@@ -1,5 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { meshProbe, outwardPoints, packHouse } from '../../../support/house-mesh.js'
 import { Batch } from '../../../src/tiles.js'
 import { TILE } from '../../../src/geo.js'
 import { indexSurface } from '../../../src/surfaces.js'
@@ -39,5 +40,28 @@ test('Pacific Library: front hip, transverse high point and falling cap over the
   check(12, -4.64, 0.16)
   for (const [x, h] of [[5, 5.91], [12.65, 6.25], [20.3, 9.23]]) {
     assert.ok(glass.some(([u, y, z]) => Math.abs(u - x) < 1.1 && Math.abs(y - h) < 0.02 && z < -0.1))
+  }
+})
+
+test('Pacific Library: the stone peak cuts into the fanlight above the scrolled jambs', () => {
+  const { position, index, detail } = packHouse(draw, spec)
+  const probe = meshProbe(outwardPoints(position, spec.ring), index, detail)
+  const front = (offset, height) => probe([12.65 + offset, height, 1], [0, 0, -1])
+  assert.ok(front(0.05, 5.01).z > 0.12) // raised medallion
+  for (const s of [-1, 1]) {
+    // Sample between grille bars: same height, stone in the middle, glass near the ends.
+    assert.ok(front(s * 0.49, 4.91).z > 0.1)
+    assert.ok(front(s * 1.06, 4.91).kind > 9.125)
+    assert.ok(front(s * 0.49, 5.44).kind > 9.125)
+    // The lintel must leave the bottom of the inscription visible from the curb.
+    const eye = [15.85, 1.68, 7.25], aim = [12.65 + s * 0.96, 4.325, 0.119]
+    assert.ok(probe(eye, aim.map((v, i) => v - eye[i])).z < 0.13)
+    assert.ok(front(s * 1.01, 4.11).z > 0.31)
+    assert.ok(front(s * 1.46, 2.36).z > 0.22)
+    assert.ok(front(s * 1.46, 2.57).z < 0.18)
+    const panel = front(s * 0.39, 2.6)
+    assert.equal(panel.kind, 0)
+    assert.ok(panel.z < front(s * 0.39, 2.8).z - 0.04)
+    assert.ok(front(s * 0.39, 3.05).kind > 9.125)
   }
 })
