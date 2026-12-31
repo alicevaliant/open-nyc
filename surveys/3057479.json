@@ -100,7 +100,7 @@
         720
       ],
       "sha256": "4b740f73af17303f3c30b6632b0b9bd75579cdb175d89b42eee9f6ad51c1ecff",
-      "observed": "The corner is at right, with just the start of another glazed opening around it. Along the long face: one metal-framed glazed door with sidelight, another full-height glass bay, then four smaller sill windows. Red running bond; radiating brick lintels with pale keys below blind brick arches at the entrance. A square louvre and two capped fittings share the middle pier. Four partial upper sashes to the left; only a small portion of the next sill above the glass. The roof is out of frame.",
+      "observed": "The corner is at right, with just the start of another glazed opening around it. Along the long face: one metal-framed glazed door with sidelight, another full-height glass bay, then four smaller sill windows. Red running bond. The brick lintels fan outward from narrower feet on either side of pale keys. A dark line traces the underside of the blind entrance arches. A square louvre and two capped fittings share the middle pier. Four partial upper sashes to the left, with shadowed brick returns and pale frames. The visible upper panes read much lighter than the lower ones, with a single meeting rail. Only a small portion of the next sill above the glass is visible. The roof is out of frame.",
       "controls": [
         [
           0.968,
@@ -154,7 +154,7 @@
     }
   ],
   "caveats": [
-    "Partial 2008 entrance study, not confirmation of present condition. Door and glass recesses, brick scale and pipe projections are estimates. No lettering, temporary displays or bike. The Commons page also states a public domain release under Licensing.",
+    "Partial 2008 entrance study, not confirmation of present condition. The metal frame relief, sash and glass depths, brick spacing, arch relief and pipe projections are estimates. The pane contrast suggests reflections, not necessarily different glass. No lettering, temporary displays or bike. The Commons page also states a public domain release under Licensing.",
     "Only the first six east openings are fitted. The remaining four, sash repetition and spacing above floor two, and most of the Hanson return are inferred. West and south are plain. The single mapped part has no separate upper ring. The roof blocks simplify mixed high returns; isolated peaks and an uneven cluster at 7–11 m south are omitted."
   ]
 }

@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { loadHouseFeature, depthHit } from '../../../support/house-mesh.js'
+import { loadHouseFeature, depthHit, outwardPoints } from '../../../support/house-mesh.js'
 import { Vector3 } from 'three'
 import { Batch } from '../../../src/tiles.js'
 import { TILE } from '../../../src/geo.js'
@@ -52,4 +52,35 @@ test('Shore Road: deep curtain wall behind the brick plane; projecting metal mar
   near(light.d, 1.03, 0.04)
   assert.ok(pier.d - light.d > 1 && canopy.d > pier.d)
   near(hit(37, 8, 6).kind, 9.375)
+})
+
+function wallDepth(edge) {
+  const local = outwardPoints(position, spec.ring.slice(edge))
+  return (x, y) => depthHit(local, index, detail, [x, y, 1], [0, 0, -1]).d
+}
+
+test('Shore Road: four recessed apron panels, continuous mullions and a rolled marquee end', () => {
+  const front = wallDepth(2)
+  for (let i = 0; i < 4; i++) {
+    const x = 2.83 + i * 1.55
+    near(front(x + 0.77, 5.9), -1.06)
+  }
+  for (const x of [4.38, 5.93, 7.48]) {
+    near(front(x, 5.9), -0.955)
+    near(front(x, 7.9), -0.955)
+  }
+  near(front(6, 2.85), 0.27)
+  near(front(6, 3.05), 0.315)
+  near(front(8.93, 2.85), 0.164, 0.01)
+})
+
+test('Shore Road: pierced return and two pale rims around the cross channel', () => {
+  const side = wallDepth(3), wing = wallDepth(4)
+  for (const x of [0.63, 0.85, 1.07]) {
+    near(side(x, 4.04), -0.16)
+    near(side(x, 3.91), 0)
+  }
+  near(side(0.74, 4.04), 0.03)
+  near(wing(3.91, 7.3), 0.21)
+  for (const x of [3.83, 4.0]) near(wing(x, 7.3), 0.29)
 })

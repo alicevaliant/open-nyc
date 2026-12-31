@@ -2,6 +2,8 @@ import earcut from 'earcut'
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { rectReveal, sashFrame } from '../../kit/sash.js'
+import { dividedLight } from '../../kit/windows.js'
 import { lettering } from '../../lettering.js'
 
 const sand = 0xcab79b, rock = 0xb6a58e, pale = 0xe6d5b5, shade = 0x89725b
@@ -32,7 +34,7 @@ function column(f, x) {
   const z = -0.69
   f.box(x-0.56,2.27,z-0.56,x+0.56,2.54,z+0.56,rock)
   turned(f,x,z,[[2.54,0.56],[2.62,0.56,pale],[2.68,0.45,shade],[2.76,0.5,pale],
-    [2.83,0.47,rock],[9.37,0.4,sand],[9.43,0.46,pale],[9.54,0.46,rock]],14)
+    [2.83,0.47,rock],[5.05,0.446,0xd7c2a3],[9.37,0.4,sand],[9.43,0.46,pale],[9.54,0.46,rock]],14)
   f.box(x-0.61,9.54,z-0.55,x+0.61,9.72,z+0.55,pale)
   for (const dx of [-0.49,0.49]) {
     medallion(f,x+dx,9.46,z+0.56,0.186,rock)
@@ -82,23 +84,46 @@ function parapet(f, l, r, z, groups) {
   }
 }
 
-function light(f, x, y, h, width, split = false) {
+// The two large rails on the tall wing sash leave a shallow transom over
+// two double-row sashes. The upper sash has one broad meeting rail instead.
+function light(f, x, y, h, width, split) {
   const l = x-width/2, r = x+width/2
-  panel(f,l-0.1,y-0.08,r+0.1,h+0.08,0.05,frame)
-  panel(f,l,y,r,h,0.075,0x536367,9.375)
-  for (let i = 1; i < 4; i++) {
-    const u = l+i*width/4
-    panel(f,u-0.019,y,u+0.019,h,0.1,frame)
+  rectReveal(f,l,y,r,h,{ from: -0.025, to: -0.18, color: rock, light: [1,0.72,0.5,0.65] })
+  const tall = h-y > 2, top = tall ? h-0.49 : h
+  const trim = 0x716e60
+  const upright = { columns: split ? 4 : 3, z: -0.164, half: 0.031 }
+  dividedLight(f,l,y,r,top,-0.18,tall ? 0x41535b : 0x536367,{
+    trim, edges: false,
+    bars: [upright, { rows: 4, z: -0.15, half: i => i === 2 ? 0.05 : 0.027 }],
+  })
+  if (tall) {
+    dividedLight(f,l,top,r,h,-0.18,0x39484e,{ trim, edges: false, bars: [upright] })
+    panel(f,l,top-0.06,r,top+0.06,-0.135,frame)
   }
-  const rows = Math.round((h-y)/0.42)
-  for (let i = 1; i < rows; i++) {
-    const a = y+i*(h-y)/rows
-    panel(f,l,a-0.021,r,a+0.021,0.108,frame)
+  sashFrame(f,l,y,r,h,{ stiles: [0.062,-0.12,frame], rails: [0.062,-0.12,frame],
+    at: [y,h-0.062], inset: 0.062 })
+  if (split) f.box(x-0.082,y,-0.19,x+0.082,h,0.1,pale)
+  sashFrame(f,l-0.14,y,r+0.14,h,{ stiles: [0.14,-0.025,0.082,0xd8c7a9] })
+  f.box(l-0.19,y-0.14,-0.025,r+0.19,y,0.18,pale)
+  f.box(l-0.15,h,-0.025,r+0.15,h+0.15,0.13,rock)
+}
+
+// Cut each tier separately: the back wall has narrower openings above
+// the entrance. Keep a continuous masonry face between adjacent reveals.
+function windowWall(f, bays, color = sand) {
+  for (const [tier,bottom,top] of [[1,-0.48,7],[2,7,11.18]]) {
+    let start = 0
+    for (const bay of bays) {
+      const x = bay[0], [y,h,width,split] = bay[tier]
+      const l = x-width/2, r = x+width/2
+      panel(f,start,bottom,l,top,0,color)
+      panel(f,l,bottom,r,y,0,color)
+      panel(f,l,h,r,top,0,color)
+      light(f,x,y,h,width,split)
+      start = r
+    }
+    panel(f,start,bottom,f.length,top,0,color)
   }
-  panel(f,l,h-0.66,r,h-0.58,0.119,iron)
-  if (split) f.box(x-0.082,y,-0.03,x+0.082,h,0.14,pale)
-  f.box(l-0.19,y-0.14,-0.05,r+0.19,y,0.18,pale)
-  f.box(l-0.15,h+0.06,-0.05,r+0.15,h+0.19,0.13,rock)
 }
 
 function quoin(f, x, w) {
@@ -112,8 +137,7 @@ function quoin(f, x, w) {
 
 function wing(f, right) {
   const w = f.length, x = right ? 1.58 : w-1.58
-  light(f,x,3.49,6.2,1.21)
-  light(f,x,7.78,9.32,1.21)
+  windowWall(f,[[x,[3.49,6.2,1.21],[7.78,9.32,1.21]]])
   f.box(x-1.04,7.47,-0.08,x+1.1,7.71,0.151,pale)
   quoin(f,right ? w-1.76 : 0,1.76)
   cornice(f,0,w)
@@ -122,10 +146,8 @@ function wing(f, right) {
 
 function avenue(f) {
   const w = f.length
-  for (const [i,x] of [3.85,7,10.1].entries()) {
-    light(f,x,3.46,6.12,1.84,i === 1)
-    light(f,x,7.53,9.05,1.84,i === 1)
-  }
+  windowWall(f,[3.85,7,10.1].map((x,i) =>
+    [x,[3.46,6.12,1.84,i === 1],[7.53,9.05,1.84,i === 1]]))
   for (const x of [2.35,5.51,8.61,11.66]) {
     f.box(x-0.2,2.42,-0.07,x+0.2,9.5,0.14,pale)
     f.box(x-0.27,2.42,-0.08,x+0.27,2.79,0.22,rock)
@@ -186,10 +208,8 @@ function roofs(f) {
 
 function entrance(back, port) {
   const { box, face } = port
-  for (const x of [3.89,7.13,10.37]) {
-    light(back,x,7.77,9.28,1.36)
-    light(back,x,x === 7.13 ? 2.33 : 3.1,6.25,1.65,true)
-  }
+  windowWall(back,[3.89,7.13,10.37].map(x =>
+    [x,[x === 7.13 ? 2.33 : 3.1,6.25,1.65,true],[7.77,9.28,1.36]]),0xa6937f)
   back.box(5.92,6.27,-0.04,8.34,6.52,0.27,pale)
   for (const x of [5.5,8.77]) {
     back.box(x-0.077,5.24,0.02,x+0.077,5.41,0.62,iron)
@@ -240,7 +260,7 @@ export function draw(batch, { ring }) {
   }
   for (let i = 3; i < ring.length; i++) {
     const f = wall(i,i === 20 ? 3 : i+1), w = f.length
-    panel(f,0,-0.48,w,11.18,0,sand)
+    if (![3,4,7,19,20].includes(i)) panel(f,0,-0.48,w,11.18,0,sand)
     if (i !== 20) {
       f.box(0,-0.48,-0.05,w,2.14,0.072,rock)
       f.box(0,2.14,-0.05,w,2.38,0.17,pale)
@@ -255,8 +275,7 @@ export function draw(batch, { ring }) {
   wing(wall(19,20),false)
   avenue(wall(4,5))
   const far = wall(7,8)
-  light(far,1.18,3.47,6.12,1.09)
-  light(far,1.18,7.68,9.23,1.09)
+  windowWall(far,[[1.18,[3.47,6.12,1.09],[7.68,9.23,1.09]]])
   quoin(far,1.97,0.91)
   parapet(far,0,far.length,-0.66,1)
   entrance(wall(20,3),port)

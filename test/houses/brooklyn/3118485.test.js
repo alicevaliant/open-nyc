@@ -35,4 +35,23 @@ test('Holy Innocents: crossed ridges, lower aisles and belfry above the west por
   check(3, 44, 4.92)
   check(11, -1.82, 7.127)
   check(2.67, -1.48, 0.18)
+
+  // Look into the west opening. Two raised pairs of ribs flank a wide
+  // centre pane, with narrower panes to either side and a foil above.
+  for (let i = 0; i < local.length; i += 3) {
+    const h = local[i + 1]
+    local[i + 1] = -local[i + 2]
+    local[i + 2] = h
+  }
+  const front = indexSurface(local, index)
+  const depth = (x, y, z) => assert.ok(Math.abs(front(x, y) - z) < 0.015, `${x},${y}: ${front(x, y)} vs ${z}`)
+  depth(11, 8.4, 0.38)
+  depth(11, 12.53, 0.52)
+  for (const s of [-1, 1]) {
+    depth(11 + s * 0.64, 8.4, 0.38)
+    depth(11 + s * 0.82, 8.4, 0.57)
+    depth(11 + s * 1.1, 8.4, 0.57)
+    depth(11 + s * 1.68, 8.4, 0.38)
+    depth(11 + s * 2.5, 8.4, 0.86)
+  }
 })

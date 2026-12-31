@@ -105,7 +105,7 @@
         716
       ],
       "sha256": "9a6f2d79d11346dc4be3b1724584cddce2912e21d921c1b09d8c006f8dbaca81",
-      "observed": "Oblique 42nd Street entrance and Fourth Avenue return. Six pale Ionic shafts with tighter pairs at the outer ends. The stone fascia reads MVNICIPAL COVRT with discs either side. Dentils, green cornice edge and three groups of balusters. Lanterns beside a shadowed entrance, broad stair with dark rails partly hidden by snow, a tree, fencing and vehicles. Rusticated corners, two sizes of multipane window, three principal window axes and small basement lights along the return. Set-back attic and a second wing visible beyond.",
+      "observed": "Oblique 42nd Street entrance and Fourth Avenue return. Six pale Ionic shafts with tighter pairs at the outer ends. A lighter lower drum is clearest on the right pair. The stone fascia reads MVNICIPAL COVRT with discs either side. Dentils, green cornice edge and three groups of balusters. Lanterns beside a shadowed entrance, broad stair with dark rails partly hidden by snow, a tree, fencing and vehicles. Rusticated corners, two sizes of multipane window, three principal window axes and small basement lights along the return. The tall window just right of the porch has a shadowed left jamb, three lights across and broad rails near (570,455) and (569,411), the latter under a shallow transom. The short window above has a meeting rail near (568,308). A pale centre mullion divides the middle bay on both storeys of the return. Set-back attic and a second wing visible beyond.",
       "porticoPlane": [
         [
           0.7,
@@ -242,7 +242,7 @@
           494
         ]
       ],
-      "comparison": "Two separate planar homographies; anchors [metres across, height, pixel u, v]. Portico plane uses the full ring[0] to ring[2] chord, with the upper rail and plinth marks treated as co-planar. Six capital and six base axes at estimated heights 9.46 and 2.40 m. Moving from equal intervals to x=1.27,2.49,5.19,8.60,11.27,12.56 reduces median/max miss from 17.06/34.18 to 2.52/4.03 px. Right wing zero at ring[3] plus 13.86 m; two windows TL,TR,BL,BR from upper down, at x=15.44 with width 1.21 m: median 1.58, max 4.06 px. Estimated projection parameters; no correction for relief."
+      "comparison": "Two separate planar homographies; anchors [metres across, height, pixel u, v]. Portico plane uses the full ring[0] to ring[2] chord, with the upper rail and plinth marks treated as co-planar. Six capital and six base axes at estimated heights 9.46 and 2.40 m. Moving from equal intervals to x=1.27,2.49,5.19,8.60,11.27,12.56 reduces median/max miss from 17.06/34.18 to 2.52/4.03 px. Right wing zero at ring[3] plus 13.86 m; two windows TL,TR,BL,BR from upper down, at x=15.44 with width 1.21 m: median 1.58, max 4.06 px. The three wing rail marks invert to 4.56, 5.71 and 8.49 m on this plane; model centres 4.60, 5.71 and 8.55 m. Estimated projection parameters; no correction for relief."
     }
   ],
   "fit": {
@@ -251,7 +251,7 @@
     "check": "Packed roof versus classes 1 and 17: median absolute residual, number within 0.50 m, no holdout. Front (−3.2<X<16.8, 4.6<D<16.8) 0.096 m and 1361/1433 after extending hip and adding raised curb, up from 1204. Rear (−3.4<X<16.6, 42.8<D<53.3) 0.061 and 1193/1272. Centre (−1.5<X<14.2, 18.5<D<40.4) 0.044 and 1635/1679. Portico (2<X<11.8, 1.6<D<2.45) 0.055 and 72/72."
   },
   "caveats": [
-    "Street grade flattened. Column profile, stair and door details, basement exposure and return spacing estimated. Snow, fencing and vehicles obscure the foot of the stair.",
+    "Street grade flattened. Column profile, stair and door details, basement exposure and return spacing estimated. Snow, fencing and vehicles obscure the foot of the stair. The 18 cm window recess and lower shaft colour break are estimates. Sash divisions away from the right wing repeat the visible pattern or adapt it to the wider pairs; the photo does not resolve every pane.",
     "Concentrates on 42nd Street; no extrapolated second colonnade or complete secondary elevations. Attic openings and roof intersections simplified; elevated roof shapes do not identify equipment."
   ]
 }

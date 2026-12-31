@@ -86,7 +86,7 @@
         552
       ],
       "sha256": "366456d7fa02537a00015d009df16dd6971932395b90f72bc4aa1abcb1d563d8",
-      "observed": "Oblique view with the Hanson portico at left. Four pale fluted shafts with leafy capitals under a dentilled triangular pediment. Three rectangular upper openings and dark doors with individual pediments below; tall arched light on each flanking brick wing. The corner returns to a row of five round-headed windows divided by four pale pilasters and horizontal bands. Another pediment over the narrower rear window group. Cars and an iron fence mask bases; a tree and a signal hide parts of both elevations.",
+      "observed": "Oblique view with the Hanson portico at left. Four pale fluted shafts with leafy capitals under a dentilled triangular pediment. Blocks climb both slopes above a finer band. Three rectangular upper openings and dark doors with individual pediments below; the clearest upper opening has a deep pale head and narrower sill. Each flanking brick wing has a tall arched light. On the nearer one a continuous cream arch frames a red margin around the narrower glazing, also visible on the return. Both show five horizontal divisions, the middle one heavier. The corner returns to a row of five round-headed windows divided by four pale pilasters and horizontal bands. Another pediment over the narrower rear window group. Cars and an iron fence mask bases; a tree and a signal hide parts of both elevations.",
       "corners": [
         [
           80,
@@ -147,7 +147,7 @@
   ],
   "fit": {
     "frame": "Metres right along the forward portico, depth into the lot. Reference height above the Hanson sidewalk.",
-    "projection": "Four estimated corners per wall from the 10.93 m eave to grade, clockwise from upper left. Controls [x, height, u, v]. Refined the obscured portico bases and the receding plane’s eave using the capital and sill alignments. Maximum in-sample distances 2.5 px for six portico marks and 3.8 px for fourteen west wall marks. The projected pediment apex lies to the right of the visible tip by about 14 px, possibly from overhang and obliquity; ridge position follows the scan.",
+    "projection": "Four estimated corners per wall from the 10.93 m eave to grade, clockwise from upper left. Controls [x, height, u, v]. Refined the obscured portico bases and the receding plane’s eave using the capital and sill alignments. Maximum in-sample distances 2.5 px for six portico marks and 3.8 px for fourteen west wall marks. The projected pediment apex lies to the right of the visible tip by about 14 px, possibly from overhang and obliquity; ridge position follows the scan. Across the near Hanson wing at image row 280, the pale surround spans roughly x 374–430, the inner red and glass area 384–422, and glass 391–416. Fit the relative widths, not the oblique offsets. Horizontal divisions near rows 237, 257, 282, 311 and 340 between the glass crown and sill at 207 and 362.",
     "west": {
       "frame": "Along the 21.059 m west nave wall from its north end, ring vertices 5 to 6.",
       "corners": [
@@ -257,5 +257,5 @@
     },
     "roof": "USGS NY_NewYorkCity EPT: median ground 21.34 m, 91 class-2 returns 1–5 m before the portico across the lot; 121 points x 19–23 and d 5–38 along South Portland median 0.50 m lower. Class-1 in-sample checks against idealized sections: nave 14.1 − 0.292 |x−6.3|, x −4.2 to 16.2, d 8–28, 543 points, median absolute error 0.043 m, 99.8% within 0.5 m. Portico 14.3 − 0.54 |x−6.3|, x 0.5–12, d 0.2–5.8, 91 points, median 0.064 m, all within 0.5 m. West cross gable 14.25 − 0.46 |d−35.7|, x 14.5–17.5, d 29–42, 48 points, median 0.132 m, 93.8% within 0.5 m. Rear plateau median 14.30 m across 39 points at x 0–13 and d 36–39. Facets approximate these sections to meet the mapped offsets at the eaves."
   },
-  "caveats": "The single oblique image does not establish the east and rear openings, stair count, current condition, exact ornament or recess depths. The westernmost rear lights are foreshortened; spacing inferred. Flat viewer grade, simplified roof transitions and small raised objects. Fence excluded."
+  "caveats": "The single oblique image does not establish the east and rear openings, stair count, current condition, exact ornament or recess depths. The westernmost rear lights are foreshortened; spacing inferred. Flat viewer grade, simplified roof transitions and small raised objects. Wing profiles repeated from the near window. Upper casings and pediment block spacing estimated; smaller dentils on the slopes omitted. Fence excluded."
 }

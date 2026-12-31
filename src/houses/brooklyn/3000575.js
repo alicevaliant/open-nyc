@@ -1,5 +1,6 @@
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
+import { archHead } from '../../kit/arches.js'
 import { panel } from '../../kit/panel.js'
 import { trimBands } from '../../kit/trim.js'
 import { lettering } from '../../lettering.js'
@@ -25,21 +26,87 @@ function arch(f, x, b, r, spring, color, kind = 0, trim = 0.12) {
 }
 
 function lights(f, x, y, r, spring, count, color = window) {
-  arch(f, x, y, r, spring, color, glass, r > 2 ? 0.34 : 0.12)
+  if (r > 2) {
+    panel(f, x - r, y, x + r, spring, 0.035, color, glass)
+    archHead(f, { x, spring, radius: r, segments: 20 }, ({ fan, band }) => {
+      fan(0.035, color, glass)
+      band(0, 0.035, 0, 0.24, dark)
+      band(0, 0.24, 0.37, 0.24, brick)
+      band(0.37, 0.24, 0.37, 0.36, dark)
+      band(0.37, 0.36, 0.51, 0.36, buff)
+      band(0.51, 0.36, 0.51, 0, dark)
+    })
+    for (const a of [x - r - 0.37, x + r]) f.box(a, y, -0.01, a + 0.37, spring, 0.24, brick)
+  } else arch(f, x, y, r, spring, color, glass)
   for (let i = 1; i < count; i++) {
-    const u = r * (2 * i / count - 1)
-    panel(f, x + u - 0.035, y, x + u + 0.035, spring + Math.sqrt(r * r - u * u), 0.064, iron)
+    const u = r * (2 * i / count - 1), half = r > 2 ? 0.045 : 0.035
+    panel(f, x + u - half, y, x + u + half, spring + Math.sqrt(r * r - u * u), 0.064, iron)
   }
-  for (const h of r > 2 ? [8.39, 10.97] : [(y + spring) / 2]) {
+  for (const h of r > 2 ? [8.82, 11.28] : [(y + spring) / 2]) {
     const a = Math.sqrt(r * r - Math.max(h - spring, 0) ** 2)
-    panel(f, x - a, h, x + a, h + 0.055, 0.075, iron)
+    panel(f, x - a, h, x + a, h + (r > 2 ? 0.088 : 0.055), 0.075, iron)
   }
   f.box(x - r - 0.16, y - 0.14, -0.03, x + r + 0.16, y, 0.21, dark)
 }
 
+// The nave doors sit behind barrel reveals. Stop the front gable wall at
+// the tablet and rebuild the bottom strip around these two openings.
+const portalTop = 5.2
+function portals(f) {
+  const radius = 1.23, spring = 3.36, back = -1.04
+  const first = 12.58, second = 16.35
+  for (const [l, r] of [[0, first - radius], [first + radius, second - radius], [second + radius, f.length]]) {
+    panel(f, l, -0.55, r, portalTop, 0, brick)
+    trimBands(f, Math.max(5.16, l), Math.min(23.24, r), [
+      [-0.55, 0.86, 0, -0.06, 0.08, ashlar],
+      [3.25, 3.42, 0, -0.06, 0.28, dark],
+    ])
+  }
+  for (const x of [first, second]) {
+    const l = x - radius, r = x + radius
+    archHead(f, { x, spring, radius, segments: 16 }, ({ spandrel, band, fan }) => {
+      spandrel(portalTop, brick)
+      band(0, back, 0, 0.16, dark)
+      band(0, 0.16, 0.25, 0.16, buff)
+      band(0.25, 0.16, 0.25, 0.24, dark)
+      band(0.25, 0.24, 0.36, 0.24, brick)
+      band(0.36, 0.24, 0.36, 0, dark)
+      fan(back, shade)
+    })
+    panel(f, l, 0.14, r, spring, back, dark)
+    f.box(l, -0.4, back, r, 0.15, 0.44, ashlar)
+    for (const sign of [-1, 1]) {
+      const a = x + sign * radius, pier = a + sign * 0.18
+      f.face([[a, 0.15, back], [a, 0.15, 0.16], [a, spring, 0.16], [a, spring, back]], brick, 0, 0.72)
+      f.box(a - 0.045, 3.25, back, a + 0.045, 3.38, 0.16, dark)
+      trimBands(f, pier, pier, [
+        [0, 1.66, 0.18, -0.02, 0.2, ashlar],
+        [1.66, 3.25, 0.18, -0.02, 0.16, brick],
+        [3.24, 3.43, 0.23, -0.16, 0.34, dark],
+        [2.34, 2.7, 0.07, 0.14, 0.43, iron],
+        [2.66, 2.9, 0.13, 0.28, 0.55, pale],
+      ])
+      const leaf = x + sign * 0.47
+      panel(f, leaf - 0.45, 0.15, leaf + 0.45, 2.36, back + 0.05, wood)
+      for (const y of [0.39, 1.4]) panel(f, leaf - 0.31, y, leaf + 0.31, y + 0.73, back + 0.07, shade)
+    }
+    // The inner light has a round head of its own, below the outer arch.
+    archHead(f, { x, spring: 3.06, radius: 0.9, segments: 10 }, ({ fan, band }) => {
+      fan(back + 0.06, iron)
+      band(0, back + 0.06, 0.12, back + 0.06, wood)
+    })
+    for (const u of [-0.66, -0.22, 0.22, 0.66]) {
+      const spring = Math.abs(u) > 0.5 ? 3.29 : 3.56
+      panel(f, x + u - 0.17, 2.56, x + u + 0.17, spring, back + 0.09, pale)
+      archHead(f, { x: x + u, spring, radius: 0.17, segments: 4 }, ({ fan }) => fan(back + 0.09, pale))
+    }
+    panel(f, x - 1.04, 2.36, x + 1.04, 2.56, back + 0.1, wood)
+  }
+}
+
 function entrance(f, x, r, step) {
   const b = step * 0.145
-  arch(f, x, b, r, step === 1 ? 3.22 : 3.33, shade, 0, 0.33)
+  arch(f, x, b, r, 3.33, shade, 0, 0.33)
   for (const sign of [-1, 1]) {
     const u = x + sign * r * 0.4
     f.box(u - 0.39 * r, b, 0.04, u + 0.39 * r, b + 2.38, 0.086, wood)
@@ -83,11 +150,8 @@ function pier(f, x, w, top) {
 }
 
 function nave(f) {
-  trimBands(f, 5.16, 23.24, [
-    [-0.55, 0.86, 0, -0.06, 0.08, ashlar],
-    [3.28, 3.42, 0, -0.06, 0.08, dark],
-    [6.12, 6.28, 0, -0.06, 0.08, dark],
-  ])
+  portals(f)
+  f.box(5.16, 6.12, -0.06, 23.24, 6.28, 0.08, dark)
   for (const x of [7.02, 21.24]) {
     lights(f, x, 6.34, 0.78, 7.46, 2)
     panel(f, x - 0.64, 3.5, x + 0.64, 5.39, 0.099, window, glass)
@@ -97,9 +161,8 @@ function nave(f) {
     panel(f, x - 0.51, 0, x + 0.51, 0.54, 0.12, shade)
     arcade(f, x - 1.48, x + 1.48, 9.92, 4)
   }
-  for (const x of [9.94, 18.3]) pier(f, x, 2.36, 9.58)
+  for (const x of [9.78, 19.07]) pier(f, x, 2.36, 9.58)
   lights(f, 14.12, 6.36, 3.01, 9.59, 5, 0xbfc5c3)
-  for (const x of [12.14, 16.1]) entrance(f, x, 1.39, 1)
   f.box(11.65, 5.23, 0, 16.59, 5.91, 0.112, ashlar)
   lettering(f, 'BAPTIST TEMPLE', 14.12, 5.38, 0.133, 4.46, 0.39, shade, 0.86, 0)
   for (const sign of [-1, 1]) {
@@ -131,9 +194,8 @@ function roof(f, P) {
       const [a, b] = stations[i - 1], [c, d] = stations[i]
       const low = height(cuts[i - 1]), high = height(cuts[i])
       f.face([point(a, low), point(c, high), point(d, high), point(b, low)], slate, 5)
-      for (const [l, r] of [[a, c], [b, d]]) {
-        if (gable) continue
-        const foot = -0.55
+      if (gable) continue
+      for (const [l, r, foot] of [[a, c, portalTop], [b, d, -0.55]]) {
         f.face([point(l, foot), point(r, foot), point(r, high), point(l, low)], brick)
       }
     }
@@ -167,7 +229,38 @@ function hip(f, depth, y, peak) {
   for (let i = 0; i < 4; i++) f.face([corners[i], corners[(i + 1) % 4], [w / 2, peak, -depth / 2]], slate, 5)
 }
 
+// The two bands on the near tower are blind arches carried on corbels,
+// not the pale infill windows of the nave. Their pitches differ by tier.
+function corbels(f, count, pitch, spring, top) {
+  const center = f.length / 2, start = center - count * pitch / 2
+  const radius = pitch * 0.26, half = pitch * 0.24
+  const rim = {
+    face(points, color) {
+      f.face(points.map(([u, y, z]) => [u, y, z + 0.19]), color)
+    },
+  }
+  for (let i = 0; i < count; i++) {
+    const x = start + (i + 0.5) * pitch
+    archHead(rim, { x, spring, radius, segments: 6 }, ({ band, spandrel }) => {
+      band(0, -0.19, 0, 0, dark)
+      spandrel(top, brick)
+    })
+  }
+  for (let i = 0; i <= count; i++) {
+    const x = start + i * pitch
+    f.box(x - half, spring, -0.02, x + half, top, 0.19, brick)
+    const point = (side, y, z) => [x + side * half, y, z]
+    for (const side of [-1, 1]) {
+      f.face([point(side, spring - 0.38, 0), point(side, spring, 0), point(side, spring, 0.19)], dark)
+    }
+    f.face([point(-1, spring - 0.38, 0), point(1, spring - 0.38, 0),
+      point(1, spring, 0.19), point(-1, spring, 0.19)], brick, 0, 0.68)
+  }
+  f.box(start - half, top, -0.02, 2 * center - start + half, top + 0.14, 0.27, dark)
+}
+
 function towerFace(f, tall, door) {
+  const near = !tall && door
   const w = f.length, x = w / 2
   trimBands(f, 0, w, [
     [-0.54, 0.72, 0.08, -0.12, 0.137, ashlar],
@@ -180,9 +273,13 @@ function towerFace(f, tall, door) {
   else for (const a of [-1.17, 0, 1.17]) lights(f, x + a, 3.49, 0.39, 4.99, 1)
   for (const a of [-1.31, 0, 1.31]) {
     lights(f, x + a, 7.26, 0.36, 9.65, 1)
-    lights(f, x + a, 12.01, 0.39, 14.01, 1, 0x50727c)
+    lights(f, x + a, near ? 12.36 : 12.01, 0.39, 14.01, 1, near ? 0x49838c : 0x50727c)
   }
-  arcade(f, 0.68, w - 0.68, 6.49, 7)
+  if (near) {
+    corbels(f, 8, 0.48, 6.16, 6.71)
+    corbels(f, 3, 1.2, 10.8, 11.33)
+    f.box(0.56, 12.13, -0.02, w - 0.56, 12.31, 0.23, dark)
+  } else arcade(f, 0.68, w - 0.68, 6.49, 7)
   f.box(-0.13, 15.61, -0.14, w + 0.13, 15.87, 0.15, dark)
   if (tall) belfry(f)
 }

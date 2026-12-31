@@ -1,6 +1,8 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
-import { bars } from '../../kit/bars.js'
+import { traceryBar } from '../../kit/rake.js'
+import { turned } from '../../kit/profiles.js'
+import { archHead } from '../../kit/arches.js'
 import { trimBands } from '../../kit/trim.js'
 import { roundel } from '../../kit/roundels.js'
 
@@ -84,39 +86,96 @@ function crest(f,c) {
   f.box(c-0.56,14.07,0,c+0.56,14.15,0.26,shadow)
 }
 
+// The two flights descend along the wall. Only the upper rails clear the
+// construction screen; continue their pitch down the laser-supported steps.
+function stoop(f) {
+  const { box, face } = f
+  const left = 4.16, right = 10.36, landing = 2.66, run = 0.273, rise = landing/16
+  panel(f,left,-0.48,right,landing-rise,3.21,cap)
+  box(left,landing-rise,0,right,landing,3.21,limestone)
+
+  // Simplify the spacing and use a crossed section so the pickets
+  // still read from the corner.
+  function picket(x, bottom, top) {
+    panel(f,x-0.033,bottom,x+0.033,top,3.135,iron)
+    face([[x,bottom,3.08],[x,bottom,3.135],[x,top,3.135],[x,top,3.08]],iron,0,0.78)
+  }
+  function post(x, bottom, top) {
+    box(x-0.067,bottom,3.04,x+0.067,top,3.175,0x874931)
+    box(x-0.09,top,3.02,x+0.09,top+0.065,3.195,0x683b29)
+  }
+  const rail = landing+1.04
+  box(left,rail-0.04,3.08,right,rail+0.04,3.15,iron)
+  for (let i=0; i<=3; i++) {
+    const span = (right-left)/3, x = left+i*span
+    post(x,landing,rail+0.07)
+    if (i<3) for (let j=1; j<11; j++) picket(x+j*span/11,landing,rail)
+  }
+  for (const [edge,sign] of [[left,-1],[right,1]]) {
+    const x = i => edge+sign*i*run
+    const end = 14.7
+    traceryBar(f,[edge,rail],[x(end),rail-rise*end],0.08,3.15,iron,{back:3.08,shade:iron})
+    post(x(end),rise,rail-rise*end+0.07)
+    for (let i=1; i<=15; i++) {
+      const a = x(i-1), b = x(i), y = landing-i*rise
+      panel(f,a,-0.48,b,y,3.21,cap)
+      face([[a,y,0],[b,y,0],[b,y,3.21],[a,y,3.21]],limestone)
+      const h = i===15 ? -0.48 : y-rise
+      face([[b,h,0],[b,h,3.21],[b,y,3.21],[b,y,0]],cap,0,0.8)
+    }
+    for (let j=1; j<22; j++) {
+      const t = end*j/22
+      picket(x(t),landing-rise*Math.ceil(t),rail-rise*t)
+    }
+  }
+}
+
+// The blue portal and the small arcade both have pale round shafts
+// with dark returns behind them and spreading caps under the lintels.
+function shaft(f,x,bottom,top,r) {
+  f.box(x-0.82*r,bottom,0,x+0.82*r,top,0.18,shadow)
+  f.box(x-1.24*r,bottom,0,x+1.24*r,bottom+0.15,0.22+r,cap)
+  turned(f,x,0.2,{
+    segments: 8, color: limestone,
+    profile: [[bottom+0.15,1.2*r],[bottom+0.24,r],[top-0.29,r],[top-0.12,1.34*r]],
+  })
+  f.box(x-1.42*r,top-0.12,0,x+1.42*r,top,0.21+1.34*r,cap)
+}
+
 function entrance(f,c) {
   const { box }=f
   for (const dx of [-1.64,-0.82,0,0.82,1.64]) {
-    lancet(f,c+dx,6.06,8.43,0.32)
-    for (const h of [6.7,7.37]) panel(f,c+dx-0.32,h,c+dx+0.32,h+0.043,0.085,dark)
+    const x = c+dx
+    panel(f,x-0.32,6.02,x+0.32,8.11,0.05,pane,9.375)
+    archHead(f,{x,spring:8.11,radius:0.32,segments:10},({fan,band}) => {
+      fan(0.05,pane,9.375)
+      band(0,0.05,0,0.19,shadow)
+      band(0,0.19,0.09,0.31,limestone)
+      band(0.09,0.31,0.09,0,cap)
+    })
+    for (const h of [6.7,7.37]) panel(f,x-0.32,h,x+0.32,h+0.043,0.085,dark)
   }
-  bars(f, { x: c, count: 6, pitch: 0.82, first: -2.5 }, [
-    [0.085,6,8.07,0,0.2,limestone],
-    ...[6.03,7.9].map(h => [0.127,h,h+0.16,0,0.235,cap]),
-  ])
+  for (let i=0; i<6; i++) shaft(f,c+(i-2.5)*0.82,6.02,8.11,0.106)
   trimBands(f,c,c,[
     [4.88,5.98,2.43,0,0.26,cap],
-    ...[4.92,5.23,5.91].map(h => [h,h+0.112,2.56,0,0.34,limestone]),
+    [4.88,5.04,2.56,0,0.395,limestone],
+    [5.23,5.34,2.56,0,0.35,limestone],
+    [5.8,5.91,2.45,0,0.31,shadow],
+    [5.91,6.02,2.56,0,0.42,limestone],
   ])
   for (const dx of [-1.66,0,1.66]) {
     const x=c+dx
     box(x-0.83,2.6,0,x+0.83,4.89,0.095,dark)
-    for (const u of [-0.38,0.38]) panel(f,x+u-0.36,2.69,x+u+0.36,4.75,0.124,0x375575,9.25)
+    for (const u of [-0.38,0.38]) panel(f,x+u-0.36,2.69,x+u+0.36,4.75,0.124,dx ? 0x31475c : 0x336690,9.25)
   }
-  for (const dx of [-2.49,-0.94,0.94,2.49]) {
+  for (const dx of [-0.94,0.94]) shaft(f,c+dx,2.66,4.88,0.142)
+  for (const dx of [-2.49,2.49]) {
     const x=c+dx
     box(x-0.129,2.64,0,x+0.129,4.9,0.27,limestone)
     box(x-0.196,4.62,0,x+0.196,4.91,0.326,cap)
   }
   for (const x of [1,4,10.75,13.69]) box(x-0.105,4.38,0,x+0.105,4.85,0.2,0xe9e5d9)
-  box(4.16,-0.55,0,10.36,2.66,3.21,cap)
-  for(let i=0;i<15;i++) {
-    const x=10.36+i*0.273
-    box(x,-0.48,0,x+0.273,2.66*(15-i)/16,3.21,cap)
-  }
-  bars(f, { x: 4.2, count: 43, pitch: 0.146 }, [[0.021,2.63,3.67,3.1,3.14,iron]])
-  box(4.1,3.65,3.09,10.39,3.72,3.16,iron)
-  for(const x of [4.22,7.31,10.32]) box(x-0.065,2.64,3.05,x+0.065,3.8,3.18,0x814528)
+  stoop(f)
 }
 
 function street(f) {

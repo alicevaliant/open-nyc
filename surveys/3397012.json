@@ -37,7 +37,7 @@
         889
       ],
       "sha256": "dbbda11799ee5bc20ff7edfa7f340801e7a529995bd3990f3dd96f00f5e217eb",
-      "observed": "Oblique upward view. A dark lower field under two broad transomed rows. Thin rails and stepped end terraces are in front of many tighter ranks of reflective panes. Alternating red and ochre full-height infills shift by about one bay between rows; dark subpanels line up between them. A narrow blue strip crosses the center; the left return looks nearly blank. The crown rises near the center. Ground and door are out of view.",
+      "observed": "Oblique upward view. A dark lower field under two broad transomed rows. Five paired openings precede a wider group. The left corner light extends through the sill band. In groups two to five the lower row has three body lights, split alternately on left and right; most above have four. Thin rails and stepped end terraces are in front of many tighter ranks of reflective panes. Red uprights shift about one bay between rows over red and ochre bands. Dark subpanels stay in pairs. Two narrow pale glass strips interrupt the bands at center and farther right; the left return looks nearly blank. The crown rises near the center. Ground and door are out of view.",
       "controlsPx": [
         [
           190,
@@ -72,10 +72,10 @@
     "tower": 148.2,
     "pitch": 2.813,
     "laser": "USGS NY_NewYorkCity EPT. Coordinates across and inward from Lawrence edge, metres. Ground class 2, full span 1–6 m out: 186 returns, median 12.90, p10–90 12.73–13.06. Front terrace x10–35 depth 0–4: 205/298 above elevation 30; median of these 33.27, 195 within 0.5. Rear x3–42 depth 23–27: 395 returns median 25.08. North shoulder x3–17 depth 9–19: 92 returns median 161.175, 80 within 0.5. South x39–43 same depth: 38 median 161.02. Central plant mixed: 19–38 by 11–17 has 61 of 159 rounding to 151 m above grade; 26–33 by 13–22 has 58 of 117 rounding to 159–161 m. The west tower plane from 955 returns at heights 40–147 m across x0–45 and depth 3–6 fits depth 4.884 − 0.0193x. A pitch sweep 2.78–2.83 m on 1009 west-wall samples (x2–44, depth 3.9–5.1, elevation 40–159) peaks in phase concentration at 2.813 m.",
-    "projection": "Crown corners, left tower course and left ends of lower courses, in preview pixels. Pinhole rectification using a 46.5 m west span, assuming 1.6 m eye, yields effective focal length about 669 px. The apparent 4.9 m bay and 5 m rise of the nearer tiers reduce to about 4 m at the closer front plane. The high wall shows roughly 4 m groups with staggered solid strips and a blue vertical split around 20 m. Repeated upper cassettes are a reading of the pattern, not a count of every pane."
+    "projection": "Crown corners, left tower course and left ends of lower courses, in preview pixels. Pinhole rectification using a 46.5 m west span, assuming 1.6 m eye, yields effective focal length about 669 px. The apparent 4.9 m bay and 5 m rise of the nearer tiers reduce to about 4 m at the closer front plane. The high wall shows roughly 4 m groups with staggered solid strips and through-glass strips around 20 and 34 m. In the lower tower ranks, dark pairs bracket the red uprights near 2 and 10 m even where the uprights skip a row. Repeated upper cassettes are a reading of the pattern, not a count of every pane."
   },
   "caveats": [
-    "Partial west elevation only. Transomed rows below the visible pair and subdued street glazing extrapolated. No door placement, shops or signs inferred. The near end is foreshortened; tower plate regularized against the mapped 47.08 m frontage.",
+    "Partial west elevation only. Transomed rows below the visible pair and subdued street glazing extrapolated. No door placement, shops or signs inferred. The right end of the podium is cropped; bay widths beyond the wider group, frame relief and rail profiles are inferred. The near end is foreshortened; tower plate regularized against the mapped 47.08 m frontage.",
     "Roof enclosures and the two end steps are simplified from mixed scans. Rear and return materials illustrative; the single full-height map envelope does not distinguish the much lower rear roof."
   ]
 }

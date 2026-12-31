@@ -29,6 +29,23 @@ test('Jay Street: three doors, central arch, belfry and lower unequal wings', ()
   near(top(19, 43).y, 4.7)
 })
 
+test('paired Jay Street shafts stand clear of the stepped arch and carry a common hood', () => {
+  for (const axis of [5.45, 9.81]) {
+    near(front(axis, 5.52).z, 0.62)
+    near(front(axis, 7).z, 0)
+    for (const shaft of [axis - 0.36, axis + 0.36]) {
+      near(front(shaft, 7).z, 0.52)
+      near(front(shaft, 11).z, 0.63)
+    }
+    near(front(axis, 12.2).z, 1.05)
+  }
+  near(front(6.3, 8.98).z, 0.46)
+  near(front(7.63, 10.32).z, 0.52)
+  near(front(7.63, 8.73).z, 0.11)
+  near(front(7.63, 8.88).kind, 9.375)
+  for (const x of [2.74, 12.49]) near(front(x, 10.25).z, 0.56)
+})
+
 test('the northern buffer has only the matching Jay Street copy suppressed', () => {
   const bytes = readFileSync(new URL('../../../public/harbor/14-4824-6160.gz', import.meta.url))
   const clip = studiesFor('4824,6160')

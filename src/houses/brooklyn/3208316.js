@@ -1,5 +1,10 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { archHead } from '../../kit/arches.js'
+import { roundel } from '../../kit/roundels.js'
+import { bars } from '../../kit/bars.js'
+import { rectReveal, sashFrame } from '../../kit/sash.js'
+import { trimBands } from '../../kit/trim.js'
 import { lettering } from '../../lettering.js'
 
 const stone = 0xe6d4b5, trim = 0xffedcd, buff = 0xd7ba89, shade = 0xb09a7c
@@ -35,9 +40,6 @@ function bay(f, l, r, z, x, w, entry) {
   const { face, box } = f
   const b = entry ? 3.44 : 9.63, top = entry ? 8.28 : 16.91
   const spring = (entry ? 7.29 : 16.21) - w, back = z - (entry ? 0.56 : 0.18)
-  if (!entry) {
-    for (const a of [l,r]) face([[a,b,-0.29],[a,b,z],[a,top,z],[a,top,-0.29]], buff, 0, 0.81)
-  }
   const c = entry ? stone : buff, fill = entry ? wood : 0x526776
   for (const [a, t] of [[l, x - w], [x + w, r]]) panel(f, a, b, t, top, z, c)
   for (const a of [x - w, x + w]) {
@@ -60,22 +62,33 @@ function bay(f, l, r, z, x, w, entry) {
     for (const a of [x-0.9,x+0.09]) for (const h of [3.64,4.88]) panel(f,a,h,a+0.81,h+1,back+0.03,0x925331)
     return
   }
-  const e = back + 0.037
+  const e = back + 0.037, broad = w > 1.2
+  const rails = broad ? [b, 10.75, 13.39, spring] : [b, 10.4, 11.19, 13.88, 14.68]
   for (const a of [x-w+0.14,x+w-0.14,x-0.56*w,x+0.56*w]) panel(f,a-0.043,b,a+0.043,spring,e,stone)
-  for (let i=0;i<=4;i++) {
-    const y = b+i*(spring-b)/4
+  for (const [i, y] of rails.entries()) {
     panel(f,x-w,y-0.047,x+w,y+0.047,e+0.012,stone)
-    if (i===4) continue
+    if (!i) continue
     for (const a of [x-w*0.77,x+w*0.77]) {
-      const h = y+(spring-b)/8
-      face([[a-0.12,h,e+0.018],[a,h+0.44,e+0.018],[a+0.12,h,e+0.018],[a,h-0.44,e+0.018]], 0xb2aca0)
+      const h = (y + rails[i-1]) / 2, dy = (y - rails[i-1]) * 0.4
+      face([[a-0.12,h,e+0.018],[a,h+dy,e+0.018],[a+0.12,h,e+0.018],[a,h-dy,e+0.018]], 0xb2aca0)
     }
   }
-  for (const [y,radius] of [[spring+0.31,0.37],[12.68,0.34]]) {
-    for (let i=0;i<12;i++) {
-      const at = j => [x+radius*Math.sin(j*Math.PI/6),y+radius*Math.cos(j*Math.PI/6),e+0.025]
-      face([[x,y,e+0.025],at(i),at(i+1)], i%2 ? 0x874d39 : 0xb69862)
-    }
+  // The tall centre panel has one dark medallion. Only the narrower arches
+  // have a second one above it; the broad lights have a blue half-round.
+  function medallion(y, r, rim, color) {
+    roundel(f, { x, y, segments: 12 }, section => {
+      section.disc(r, e + 0.024, color)
+      section.band(r, e + 0.024, rim, e + 0.068, 0xc5b696)
+    })
+  }
+  medallion(broad ? 12.4 : 12.94, 0.34, 0.42, 0x704f48)
+  if (broad) {
+    archHead(f, { x, spring, radius: 0.73, segments: 10 }, section => {
+      section.fan(e + 0.024, 0x455e76, 9.375)
+      section.band(0, e + 0.024, 0.12, e + 0.068, 0xc5b696)
+    })
+  } else {
+    medallion(15.22, 0.39, 0.54, 0x494354)
   }
   box(x-w-0.12,b-0.12,z-0.2,x+w+0.12,b,z+0.13,trim)
 }
@@ -99,7 +112,7 @@ function portico(f) {
     }
   }
   for (const a of [12.81,23.82]) {
-    f.face([[a,3.44,0.4],[a,3.44,1.64],[a,8.28,1.64],[a,8.28,0.4]],stone)
+    f.face([[a,3.44,0.52],[a,3.44,1.64],[a,8.28,1.64],[a,8.28,0.52]],stone)
   }
   for (let i=0;i<4;i++) {
     const x = 12.81+i*3.67
@@ -112,20 +125,52 @@ function portico(f) {
   lettering(f,'EAST MIDWOOD JEWISH CENTER',18.31,17.36,1.81,10.53,0.38,shade,0.83,0)
 }
 
+// Lower storey: two single lights on each wing and a triplet under each dome.
+function lowerWindow(f, l, r, z, x, tower) {
+  const w = tower ? 1.54 : 0.62
+  const a = x - w, b = x + w, back = z - 0.24
+  for (const [left, right] of [[l, a], [b, r]]) {
+    panel(f, left, 2.91, right, 8.23, z, stone)
+    // Quiet bed joints in the pale ashlar, not across the window or its apron.
+    for (let i = 1; i <= 10; i++) {
+      const y = 3.03 + i * 0.44
+      panel(f, left, y, right, y + 0.055, z + 0.012, 0xcbbaa1)
+    }
+  }
+  panel(f, a, 2.91, b, 4.53, z, stone)
+  panel(f, a, 7.22, b, 8.23, z, stone)
+  rectReveal(f, a, 4.53, b, 7.22, { from: z, to: back, color: shade, light: [1, 0.86, 0.61, 0.78] })
+  panel(f, a, 4.53, b, 6.47, back, tower ? 0x968777 : 0xb9a989, 9.375)
+  panel(f, a, 6.47, b, 7.22, back, 0x736e65, 9.375)
+  sashFrame(f, a, 4.53, b, 7.22, {
+    stiles: [0.08, back + 0.04, gray], rails: [0.1, back + 0.06, gray], at: [4.53, 6.42, 7.12],
+  })
+  if (tower) bars(f, { x: x - 0.52, count: 2, pitch: 1.04 }, [[0.066, 4.53, 7.22, back, z - 0.09, stone]])
+
+  // Brackets drop from the hood outside the jambs. A framed apron sits below the sill.
+  for (const side of [-1, 1]) {
+    const edge = x + side * (w + 0.1), corbel = edge + side * 0.16
+    f.box(edge - 0.1, 4.53, z - 0.02, edge + 0.1, 7.22, z + 0.13, trim)
+    f.box(corbel - 0.085, 6.79, z, corbel + 0.085, 7.43, z + 0.18, stone)
+  }
+  trimBands(f, a, b, [
+    [4.33, 4.53, 0.29, z - 0.09, z + 0.26, trim],
+    [7.22, 7.43, 0.2, z - 0.06, z + 0.13, trim],
+    [7.43, 7.58, 0.42, z - 0.03, z + 0.35, trim],
+  ])
+  sashFrame(f, a, 3.32, b, 4.33, {
+    stiles: [0.14, z + 0.063, trim], rails: [0.14, z + 0.063, trim], at: [3.32, 4.19], inset: 0.14,
+  })
+}
+
 function wing(f,l,r,z,x,tower) {
   const {box} = f
-  const w = tower ? 1.54 : 0.69
   bay(f,l,r,z,x,tower ? 1.49 : 0.99,false)
   box(l,-0.4,-0.31,r,2.91,z,gray)
-  box(l,2.91,-0.31,r,8.23,z,stone)
+  lowerWindow(f, l, r, z, x, tower)
   box(l,8.23,-0.31,r,9.63,z,buff)
   box(l,16.91,-0.31,r,tower ? 21.42 : 19.82,z,buff)
   for (const [h,y,p,c] of [[2.87,3.03,0.07,shade],[8.16,8.36,0.17,trim],[16.89,17.08,0.09,trim],[17.08,18.09,0.06,stone],[18.1,18.22,0.16,shade],[18.22,18.52,0.3,trim],[18.52,18.63,0.37,stone]]) box(l,h,z-0.03,r,y,z+p,c)
-  panel(f,x-w,4.36,x+w,7.34,z+0.021,0x70716b,9.375)
-  panel(f,x-w,6.66,x+w,6.75,z+0.042,stone)
-  if (tower) for (const a of [x-0.52,x+0.52]) panel(f,a-0.055,4.36,a+0.055,7.34,z+0.044,stone)
-  for(const a of [x-w-0.12,x+w]) box(a,4.35,z,a+0.12,7.45,z+0.16,trim)
-  for(const h of [4.23,7.45]) box(x-w-0.39,h,z,x+w+0.39,h+0.15,z+0.26,trim)
   panel(f,x-0.66,0.83,x+0.66,2.49,z+0.022,lead,9.375)
   if (!tower) return
   box(l,18.64,z-0.05,r,21.48,z+0.04,stone)
@@ -208,6 +253,14 @@ export function draw(batch,spec) {
   wing(f,23.82,28.82,0.52,26.23,true)
   wing(f,28.82,33,0.35,31.08,false)
   wing(f,33,37,0.35,34.46,false)
+  // Return only the exposed offsets, not both full sides of adjoining bays.
+  for (const [x, back, front] of [[0,-0.29,0.14], [8,0.14,0.52], [12.81,0.52,0.69],
+                                  [23.82,0.52,0.69], [28.82,0.35,0.52], [37,-0.29,0.35]]) {
+    f.face([[x,9.63,back],[x,9.63,front],[x,16.91,front],[x,16.91,back]], buff, 0, 0.81)
+    if (front === 0.69) continue // portico returns alongside its own entry bays
+    const lower = x === 37 ? 0.2 : back
+    f.face([[x,2.91,lower],[x,2.91,front],[x,8.23,front],[x,8.23,lower]], stone, 0, 0.81)
+  }
   portico(f)
   terrace(f)
 }

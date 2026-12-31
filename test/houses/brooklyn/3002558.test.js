@@ -75,3 +75,17 @@ test('the colonnade is low between two pitched roofs and a taller hipped center'
   assert.ok(roof(33,30)>65 && roof(33,30)<68)
   assert.equal(hit(23,100,46,0,-1,0),undefined)
 })
+
+test('Joralemon base: twelve courses frame stacked triples and a solid spandrel', () => {
+  for (let i=0;i<12;i++) close(hit(17,1.98+i*0.76,-1).d,-0.26)
+  for (let i=1;i<12;i++) close(hit(17,1.6+i*0.76,-1).d,-0.19)
+  for (const y of [3.32,4.7,8.82,9.94]) close(hit(14.49,y,-1).d,-0.09)
+  close(hit(14.49,6.8,-1).d,-0.18)
+  for (const y of [2.6,8.3]) {
+    for (const offset of [-0.9,0,0.9]) assert.equal(hit(14.49+offset,y,-1).kind,9.375)
+    for (const offset of [-0.45,0.45]) close(hit(14.49+offset,y,-1).d,-0.11)
+    // Beyond the second shaft the back wall has a narrower triple, not a pair.
+    for (const offset of [-0.27,0.27]) close(hit(26.77+offset,y,2.5).d,3.47)
+    assert.equal(hit(26.77,y,2.5).kind,9.375)
+  }
+})

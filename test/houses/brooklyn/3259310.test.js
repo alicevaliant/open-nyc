@@ -52,6 +52,22 @@ test('Eastern Parkway: three deep doorways, projecting stone balconies and talle
   }
 })
 
+test('Eastern Parkway: three crests over transoms; crown pairs have four unequal tiers',()=>{
+  for(const x of [6.28,10.48,14.67]) {
+    const center=x+0.077
+    close(front(center,6.5).d,0.071)
+    close(front(center,6.69).d,0.055)
+    close(front(center,6.89).d,0.21)
+    close(front(center,8.17).d,-0.38)
+    for(const sign of [-1,1]) {
+      close(front(center+sign*0.55,8.18).d,0)
+      close(front(center+sign*0.8,8.18).d,-0.21)
+      for(const y of [29.14,30.41,31.24]) close(front(x+sign*0.5,y).d,0.104)
+      for(const y of [28.6,29.8,30.8,31.7]) close(front(x+sign*0.5,y).d,0.21)
+    }
+  }
+})
+
 test('Eastern Parkway: main roof, set-back upper block, stack, rear lip and east wing',()=>{
   for(const [x,d,h] of [[6,3,35.285],[12,22,41.535],[19,6,38.245],[3,32,43.445],
     [10,36.8,23.385],[25,34,19.575]]) close(roof(x,d).h,h)

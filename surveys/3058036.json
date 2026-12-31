@@ -85,7 +85,7 @@
         720
       ],
       "sha256": "ccbeb9e676a7644768eb2685382a254df1f05ccd7d3b22ebb836495995240d22",
-      "observed": "Red-brown brick and pale base courses. Three tall dark framed openings with separate upper lights share a stone sill at right. Three square insets below and dropped keys above. Air conditioner in right window. Banded, dentiled cornice; raised two-line name tablet and carved crest over tall red glazed entrance. White globe lamps, iron gates and descending rail. A tree obscures most of the left wing. Part of a sash visible on right return.",
+      "observed": "Red-brown brick and pale base courses. Three tall dark framed openings with separate upper lights share a stone sill at right. Each has a broad bar below the top light, stepped inner frames and a thinner meeting rail. Three square insets below and dropped keys above. The rightmost meeting rail sits lower, just over a projecting air conditioner with a pale grille and two supports. Banded, dentiled cornice; raised two-line name tablet and a pointed shield and round ornament spanning the moulded lintel and dentils over a red glazed entrance. White globe lamps, iron gates and descending rail. A tree obscures most of the left wing. Part of a sash visible on right return.",
       "anchors": [
         [
           0,
@@ -162,7 +162,7 @@
           473
         ]
       ],
-      "comparison": "Right wing plane x from ring[2], height, u,v. Base course at estimated 1.33 m. Marks TL TR BL BR of each frame. Shifting centers 2.19/3.90/5.61 to 2.01/3.71/5.42 m, width 1.29 and height 2.10–4.93 m, reduced median/max miss on 12 controls from 10.88/14.82 to 1.33/4.35 px.",
+      "comparison": "Right wing plane x from ring[2], height, u,v. Base course at estimated 1.33 m. Marks TL TR BL BR of each frame. Shifting centers 2.19/3.90/5.61 to 2.01/3.71/5.42 m, width 1.29 and height 2.10–4.93 m, reduced median/max miss on 12 controls from 10.88/14.82 to 1.33/4.35 px. At those centers, meeting bars at heights 3.13/3.13/3.00 m and transom rails at 4.165 m project within 5 px vertically of approximate image marks (493,416), (575,411), (682,407) and (493,362), (575,340), (682,325) on the same plane.",
       "portico": {
         "anchors": [
           [
@@ -239,6 +239,6 @@
   },
   "caveats": [
     "Mirror inferred for tree-obscured left group. Side light approximate; no claims for other side or rear openings.",
-    "Portal depth, relief, lamp placement and ramp estimated. The absolute datum is sensitive to steps, landscaping and sloping ground; simplified roof valleys and rear setbacks."
+    "Frame setbacks, grille width and support geometry estimated from an oblique view. Portal depth, relief, lamp placement and ramp estimated; the carving is simplified to its larger shapes. The absolute datum is sensitive to steps, landscaping and sloping ground; simplified roof valleys and rear setbacks."
   ]
 }

@@ -145,7 +145,7 @@
       ]
     ],
     "domes": "Robust sphere fits above 22 m at the front: center (x,d,h), radius, return count and median absolute radial residual. North (10.47,1.87,22.30), 2.00 m, 40, 0.059 m; south (26.19,1.71,22.24), 2.08 m, 46, 0.070 m.",
-    "photo": "Pinhole estimate from landmarks [x,h,d,u,v] on full 960×720 view about (480,360); camera [x,h,d,focal px,yaw toward right,pitch up,clockwise roll] angles in radians. Median and maximum in-sample control error 6.1 and 13.0 px. Packed projection put the north tower and last nave light too far right. Moved the first 0.19 m left and tightened the three central window spacings by 0.16 m.",
+    "photo": "Pinhole estimate from landmarks [x,h,d,u,v] on full 960×720 view about (480,360); camera [x,h,d,focal px,yaw toward right,pitch up,clockwise roll] angles in radians. Median and maximum in-sample control error 6.1 and 13.0 px. Packed projection put the north tower and last nave light too far right. Moved the first 0.19 m left and tightened the three central window spacings by 0.16 m. Lower north windows read at roughly (124,391–467), (221,400–472) and (341,407–478) px. Shared sill, transom and head heights fitted to these three; widths distinguish single from three-light openings.",
     "camera": [
       -1.98019,
       1.68488,
@@ -254,8 +254,8 @@
         720
       ],
       "sha256": "6a87c80c61df91d8752afb0fbcdb038f57b7ba557176345b485e78220011223f",
-      "observed": "Oblique from the northwest. Buff masonry, pale frieze and four tall stone columns over three timber doors with fanlights. Seven full and one partial arched stained-glass openings visible, broad under each of two pale green domes. Four narrow lights on each tower. Raised landing with stone balustrades, transverse stair, lower central doorway with a two-line inscription. A tree hides much of the south end."
+      "observed": "Oblique from the northwest. Buff masonry, pale frieze and four tall stone columns over three timber doors with fanlights. Seven full and one partial arched stained-glass openings visible, broad under each of two pale green domes. Four narrow lights on each tower. The two north windows below the stained glass have short transoms, deep lintel shadows, dropped brackets and framed aprons, followed by a wider three-light window under the dome. Narrow stained-glass arches have a dark upper roundel where the broader ones have a blue half-round. A second dark motif sits lower in the tall central panes. Raised landing with stone balustrades, transverse stair, lower central doorway with a two-line inscription. A tree hides much of the south end."
     }
   ],
-  "caveats": "Only the Ocean Avenue elevation photographed. Southern bays, stair and balusters partly repeated by symmetry under tree cover. Stained-glass panels, lamps, carved capitals, inscription and doorway details simplified. Side and rear elevations are plain; mixed raised roof sections represented by approximate envelopes. Laser positions in the vertical are relative to local grade, not present-day measurements."
+  "caveats": "Only the Ocean Avenue elevation photographed. Southern bays, stair and balusters partly repeated by symmetry under tree cover. Window recess depths, stone projections, bed joints and curtain tones estimated. Stained-glass panels, lamps, carved capitals, inscription and doorway details simplified. Side and rear elevations are plain; mixed raised roof sections represented by approximate envelopes. Laser positions in the vertical are relative to local grade, not present-day measurements."
 }

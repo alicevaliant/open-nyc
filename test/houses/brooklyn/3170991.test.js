@@ -72,3 +72,22 @@ test('arched fields have two, five and two glazed lights and distinct north and 
   assert.equal(side.kind, 9.25)
   near(top(28, -1.1).y, 3.52)
 })
+
+test('the northeast lancet sits behind red cheeks and a projecting corbel belt', () => {
+  assert.equal(front(1.53, 5.42).kind, 9.375)
+  near(front(1.53, 5.42).depth, -0.054)
+  for (const x of [1.06, 2]) near(front(x, 5.42).depth, -0.25)
+  near(front(1.53, 5.84).depth, -0.104)
+  near(front(0.26, 12.3).depth, -0.172)
+  near(front(0.51, 12.3).depth, -0.075)
+})
+
+test('the octagonal crown has paired recesses with arched heads on the north facet', () => {
+  const pier = front(1.19, 22.3).depth
+  for (const x of [0.895, 1.485]) {
+    near(front(x, 22.3).depth - pier, 0.102)
+    near(front(x, 22.72).depth - pier, 0.102)
+    near(front(x + 0.17, 22.72).depth, pier)
+    near(front(x, 22.87).depth, pier)
+  }
+})

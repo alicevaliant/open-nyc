@@ -37,7 +37,7 @@
         800
       ],
       "sha256": "ef5bc2e0fcdcf9f0f292fca23ba174d0725fd609462d799a517c7e0de68d2a5d",
-      "observed": "Northeast corner view. Three pale pointed fields above a bracketed brick base on Avenue I; two, five and two pale-headed windows below them. Central round window with three arched lights below, stepped inlaid border. Taller end with paired windows, small roundel and canopy. Single large field with a star in a round light and smaller paired opening on Coney Island Avenue. Contrasting dark polygonal shaft and green dome at opposite ends of this return."
+      "observed": "Northeast corner view. Three pale pointed fields above a bracketed brick base on Avenue I; two, five and two pale-headed windows below them. Central round window with three arched lights below, stepped inlaid border. Taller end with paired windows, small roundel and canopy. Single large field with a star in a round light and smaller paired opening on Coney Island Avenue. Contrasting dark polygonal shaft and green dome at opposite ends of this return. Red jambs and a crossbar in the near corner light. Lighter brick around the upper lancet on the return, small blocks in a dark horizontal band and a red panel above. Dark ribs divide the pale panels low on the shaft; paired arches sit under its crown."
     }
   ],
   "fit": {
@@ -111,7 +111,7 @@
         668
       ]
     ],
-    "overlay": "After correcting the step heights against the laser, outer apices project to (461,342), (592,333), (707,405) vs (462,344), (593,333), (708,407) read on the preview. Central wheel projects to (601,408) vs (599,407). The lower lights are less certain, particularly through branches."
+    "overlay": "After correcting the step heights against the laser, outer apices project to (461,342), (592,333), (707,405) vs (462,344), (593,333), (708,407) read on the preview. Central wheel projects to (601,408) vs (599,407). The lower lights are less certain, particularly through branches. A joint projection from the two wall control sets puts one pair of crown arch tips at (283,85) and (300,84), against approximately (287,85) and (300,82) in the photo."
   },
-  "caveats": "Oblique 2013 view. Tree, sign, lamp and canopy obscure sections, particularly the entrance. Glazing, grills, relief, turret profiles and canopy dimensions simplified. Rear and party wall not surveyed; flat deck omits scattered high returns."
+  "caveats": "Oblique 2013 view. Tree, sign, lamp and canopy obscure sections, particularly the entrance. Glazing, grills, relief, turret profiles and canopy dimensions simplified. Corner brickwork is repeated around the return; bracket spacing, shaft rotation, recess depth and repetition on unseen facets are inferred. Rear and party wall not surveyed; flat deck omits scattered high returns."
 }

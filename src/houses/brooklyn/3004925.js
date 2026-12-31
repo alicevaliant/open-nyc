@@ -1,15 +1,16 @@
-import { rowFrame } from '../../row-frame.js'
+import { rectReveal, sashFrame } from '../../kit/sash.js'
+import { dividedLight } from '../../kit/windows.js'
+import { ironScroll } from '../../kit/scrolls.js'
+import { traceryBar } from '../../kit/rake.js'
+import { panel as plane } from '../../kit/panel.js'
+import { brickFace, rowFrame } from '../../row-frame.js'
 import { corniceBands } from '../../kit/cornice.js'
 import { trimBands } from '../../kit/trim.js'
 
 // John Rankin House. Local z is positive toward Clinton Street.
-const brick = 0xae523f, mortar = 0xb86651, shadow = 0x713d32, cream = 0xe8e5da
+const brick = 0xae523f, shadow = 0x713d32, cream = 0xe8e5da
 const stone = 0x99958b, edge = 0xc5c1b5, slate = 0x666568, iron = 0x322f30
 const wood = 0x53331f, panel = 0x382119, brass = 0xb79560
-
-function plane({ face }, l, bottom, r, top, z, color, kind = 0) {
-  face([[l, bottom, z], [r, bottom, z], [r, top, z], [l, top, z]], color, kind)
-}
 
 function shell({ face, box, length: w }, { eave, slopes }) {
   const [left, right, front, back] = slopes
@@ -33,15 +34,6 @@ function shell({ face, box, length: w }, { eave, slopes }) {
   }
 }
 
-function reveal(f, l, bottom, r, top, z, inset) {
-  const loop = [[l, bottom], [l, top], [r, top], [r, bottom]]
-  let a = loop[3]
-  for (const b of loop) {
-    f.face([[...a, z], [...b, z], [...b, inset], [...a, inset]], shadow, 0, 0.74)
-    a = b
-  }
-}
-
 function shutters(f, x, y, h) {
   for (const l of [x - 1.59, x + 0.81]) {
     const r = l + 0.77
@@ -60,16 +52,23 @@ function shutters(f, x, y, h) {
 function sash(f, x, b, h, z, tier) {
   const l = x - 0.805, r = x + 0.805, s = z - 0.203, { box } = f
   const rows = tier === 2 ? 2 : 3
-  reveal(f, l, b, r, h, z, s)
+  rectReveal(f, l, b, r, h, { from: z, to: s, color: shadow, light: 0.74 })
+  sashFrame(f, l, b, r, h, { stiles: [0.079, s, z - 0.028, edge] })
   for (let i = 0; i < rows; i++) {
     const y = b + (h - b) * i / rows, t = b + (h - b) * (i + 1) / rows
-    plane(f, l, y, r, t, s + i * 0.02, i ? 0x617283 : 0x475561, 9.375)
-    plane(f, l, (y + t) / 2 - 0.012, r, (y + t) / 2 + 0.012, s + 0.048, edge)
-    box(l, y, s - 0.01, r, y + 0.058, s + 0.097, cream)
+    const depth = s + i * 0.029
+    dividedLight(f, l + 0.139, y + 0.069, r - 0.139, t, depth, i ? 0x617283 : 0x475561, {
+      trim: cream, edges: false, bars: [
+        { columns: 3, z: depth + 0.032, half: 0.018 },
+        { rows: 2, z: depth + 0.039, half: 0.018 },
+      ],
+    })
+    sashFrame(f, l + 0.079, y, r - 0.079, t, {
+      stiles: [0.06, depth - 0.01, depth + 0.059, cream],
+      rails: [0.069, depth - 0.034, depth + 0.078, cream], at: [y], inset: 0.06,
+    })
   }
-  for (const a of [l, r - 0.077]) box(a, b, s, a + 0.077, h, z - 0.045, cream)
-  for (const a of [x - 0.25, x + 0.25]) plane(f, a - 0.014, b, a + 0.014, h, s + 0.062, cream)
-  box(l, h - 0.065, s, r, h, z - 0.058, cream)
+  box(l + 0.139, h - 0.065, s, r - 0.139, h, z - 0.058, cream)
   trimBands(f, l, r, [
     [b - 0.16, b, 0.09, z - 0.015, z + 0.122, edge],
     [h, h + 0.21, 0.085, z - 0.015, z + 0.123, stone],
@@ -83,13 +82,7 @@ function front(f, { axes, tiers, eave }) {
   const { length: w, box, face } = f
   for (const [l, r, z, i] of [[0, 1.42, 0.22], [1.42, 5.64, 0, 0], [5.64, 10.76, 0.19, 1],
     [10.76, 14.95, 0, 2], [14.95, w, 0.22]]) {
-    const solid = (a, b, c, t) => {
-      plane(f, a, b, c, t, z, brick)
-      for (let j = Math.ceil(Math.max(b, 0) / 0.087); j * 0.087 + 0.012 < Math.min(t, 13.37); j++) {
-        const y = j * 0.087
-        plane(f, a, y, c, y + 0.012, z + 0.019, mortar)
-      }
-    }
+    const solid = (a, b, c, t) => plane(f, a, b, c, t, z, brick, brickFace)
     if (z) for (const a of [l, r]) face([[a, -0.61, 0], [a, -0.61, z], [a, eave, z], [a, eave, 0]], shadow)
     let low = -0.61
     if (i != null) for (const [j, pair] of tiers.entries()) {
@@ -123,7 +116,7 @@ function front(f, { axes, tiers, eave }) {
 
 function portal(f, x) {
   const { box, face } = f
-  reveal(f, x - 1.1, 1.76, x + 1.1, 5.17, 0.36, -0.97)
+  rectReveal(f, x - 1.1, 1.76, x + 1.1, 5.17, { from: 0.36, to: -0.97, color: shadow, light: 0.74 })
   plane(f, x - 1.1, 1.76, x + 1.1, 5.17, -0.97, panel)
   for (const sign of [-1, 1]) {
     const a = x + sign * 1.32, u = x + sign * 0.466
@@ -139,12 +132,19 @@ function portal(f, x) {
     box(knob - 0.03, 2.68, -0.896, knob + 0.03, 2.84, -0.769, brass)
     const ring = (i, r) => [u + r * Math.cos(i * Math.PI / 6), 3.45 + r * Math.sin(i * Math.PI / 6), -0.78]
     for (let i = 0; i < 12; i++) face([ring(i, 0.083), ring(i + 1, 0.083), ring(i + 1, 0.119), ring(i, 0.119)], brass)
-    const s = x + sign * 1.087
-    for (const b of [1.94, 2.81, 3.68]) {
-      face([[s, b, -0.89], [s, b, 0.17], [s, b + 0.8, 0.17], [s, b + 0.8, -0.89]], wood)
-      const t = s - 0.01 * sign
-      face([[t, b + 0.07, -0.82], [t, b + 0.07, 0.1], [t, b + 0.73, 0.1], [t, b + 0.73, -0.82]], panel)
+    // The right return shows a tall upper field and a short lower one.
+    // Mirror the framing on the shadowed side, set back from the stone.
+    const jamb = (inset, b, t, back, front, color) => {
+      const a = x + sign * (1.1 - inset), c = x + sign * 1.105
+      box(Math.min(a, c), b, back, Math.max(a, c), t, front, color)
     }
+    jamb(0.029, 1.76, 4.04, -0.94, 0.146, panel)
+    for (const [b, t] of [[1.895, 2.59], [2.74, 3.93]]) {
+      jamb(0.052, b, t, -0.764, 0.015, wood)
+    }
+    for (const [back, front] of [[-0.94, -0.81], [0.059, 0.146]]) jamb(0.108, 1.76, 4.04, back, front, wood)
+    for (const [b, t] of [[1.76, 1.853], [2.63, 2.7], [3.97, 4.04]]) jamb(0.108, b, t, -0.81, 0.059, wood)
+    jamb(0.156, 4.04, 4.125, -0.94, 0.163, edge)
   }
   const arc = (i, r) => [x + r * Math.cos(i * Math.PI / 16), 4.06 + r * Math.sin(i * Math.PI / 16), -0.894]
   for (let i = 0; i < 16; i++) {
@@ -159,6 +159,45 @@ function portal(f, x) {
   for (const [y, top, w, z, c] of [[5.17, 5.39, 1.57, 0.41, stone], [5.39, 5.47, 1.61, 0.49, edge],
     [5.47, 5.8, 1.54, 0.43, stone], [5.8, 5.91, 1.71, 0.67, edge], [5.91, 5.98, 1.66, 0.6, slate],
     [5.98, 6.07, 1.62, 0.54, stone]]) box(x - w, y, 0.14, x + w, top, z, c)
+}
+
+// The posts beside the flight have a battered shaft and a second, shorter
+// recess under a leaf-shaped crest. Both panels return to a stone back.
+function gatepost(f, x) {
+  const { face, box } = f
+  function inset(b, h, base, top, foot, head, lower, upper, front) {
+    const loop = (bottom, height, a, c, z) => [
+      [x - a, bottom, z], [x + a, bottom, z], [x + c, height, z], [x - c, height, z],
+    ]
+    const rim = loop(b, h, base, top, front), back = loop(b, h, base, top, 2.2)
+    const lip = loop(foot, head, lower, upper, front), field = loop(foot, head, lower, upper, front - 0.064)
+    face(back, slate)
+    face(field, stone, 0, 0.82)
+    for (let i = 0; i < 4; i++) {
+      const j = (i + 1) % 4
+      face([rim[i], rim[j], back[j], back[i]], stone, 0, [0.6, 0.83, 1, 0.74][i])
+      face([rim[i], rim[j], lip[j], lip[i]], edge)
+      face([lip[i], lip[j], field[j], field[i]], slate)
+    }
+  }
+  box(x - 0.235, -0.12, 2.19, x + 0.235, 0.14, 2.599, stone)
+  inset(0.14, 1.15, 0.214, 0.156, 0.19, 1.08, 0.134, 0.074, 2.571)
+  inset(1.15, 1.357, 0.215, 0.215, 1.21, 1.291, 0.149, 0.149, 2.599)
+
+  box(x - 0.157, 1.357, 2.24, x + 0.157, 1.725, 2.535, slate)
+  for (const z of [2.24, 2.535]) face([[x - 0.157, 1.725, z], [x + 0.157, 1.725, z], [x, 1.818, z]], slate)
+  box(x - 0.017, 1.357, 2.515, x + 0.017, 1.762, 2.581, edge)
+  for (const s of [-1, 1]) {
+    const a = x + s * 0.157
+    face([[a, 1.725, 2.24], [a, 1.725, 2.535], [x, 1.818, 2.535], [x, 1.818, 2.24]], stone)
+    const curl = ironScroll({ radius: 0.077, segments: 10, start: 0, sweep: -Math.PI * 1.6, taper: 0.72 },
+      (u, v, r) => [x + s * (0.076 + u * r), 1.49 + v * r])
+    const border = [[x, 1.787], [x + s * 0.103, 1.66], ...curl]
+    for (let i = 1; i < border.length; i++) {
+      traceryBar(f, border[i - 1], border[i], 0.032, 2.566, edge, { back: 2.53, shade: stone })
+    }
+    traceryBar(f, [x, 1.528], [x + s * 0.103, 1.66], 0.029, 2.556, stone, { back: 2.53, shade: slate })
+  }
 }
 
 function court(f, x) {
@@ -181,13 +220,7 @@ function court(f, x) {
     box(l, -0.15, 2.3, r, 0.16, 2.52, slate)
     for (const b of [0.23, 0.98]) box(l, b, 2.388, r, b + 0.043, 2.43, iron)
     for (let a = l; a < r; a += 0.147) box(a, 0.16, 2.399, a + 0.021, 1.048, 2.425, iron)
-    box(p - 0.164, -0.12, 2.22, p + 0.164, 1.22, 2.58, stone)
-    box(p - 0.19, 1.22, 2.2, p + 0.19, 1.3, 2.6, edge)
-    plane(f, p - 0.094, 0.19, p + 0.094, 1.14, 2.586, slate)
-    for (const s of [-1, 1]) {
-      face([[p - 0.163, 1.3, 2.4 + s * 0.163], [p + 0.163, 1.3, 2.4 + s * 0.163], [p, 1.68, 2.4]], stone)
-      face([[p + s * 0.163, 1.3, 2.237], [p + s * 0.163, 1.3, 2.563], [p, 1.68, 2.4]], slate)
-    }
+    gatepost(f, p)
     // Rounded hedge crowns behind the rail, tall only against the stairs.
     for (let j = 0; j < 8; j++) {
       const cx = p + side * (0.44 + j * 0.743), h = (j < 3 ? 2.42 : 1.66) - 0.05 * (j % 3)

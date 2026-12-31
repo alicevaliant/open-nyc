@@ -1,5 +1,7 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { roundel } from '../../kit/roundels.js'
+import { rectReveal, sashFrame } from '../../kit/sash.js'
 import { TILE } from '../../geo.js'
 import { lettering } from '../../lettering.js'
 
@@ -67,25 +69,52 @@ function cornice(f, dentils = true, intervals = [[0, f.length]]) {
   box(0, 6.4, -0.06, w, 6.72, 0.065, sand)
 }
 
+// The outer frame has two reveals. The lower aperture itself holds a
+// staggered pair of sashes; the upper light sits behind the broad transom.
 function sash(f, x, ac) {
   const { box, face } = f, l = x - 0.645, r = x + 0.645
-  panel(f, l, 2.1, r, 4.93, -0.21, 0xb7b4a2, 9.375)
-  for (const a of [l, r - 0.091]) box(a, 2.1, -0.22, a + 0.091, 4.93, 0.025, dark)
-  for (const y of [2.1, 3.05, 4.06, 4.79]) {
-    box(l, y, -0.21, r, y + (y === 4.79 ? 0.14 : 0.105), -0.04, dark)
-    box(l, y, -0.06, r, y + 0.031, 0.032, shade)
+  const bronze = 0x635344, stile = 0.102
+  sashFrame(f, l, 2.1, r, 4.93, {
+    stiles: [stile, 0, bronze], rails: [0.13, 0, bronze], inset: stile, at: [2.1, 4.8],
+  })
+  box(l - 0.01, 4.08, -0.045, r + 0.01, 4.25, 0.055, bronze)
+  for (const [y, h] of [[2.23, 4.08], [4.25, 4.8]]) {
+    rectReveal(f, l + stile, y, r - stile, h, { to: -0.105, color: dark, light: [1, 0.82, 0.62, 0.72] })
   }
+  const split = ac ? 3 : 3.13
+  for (const [y, h, z, glass] of [
+    [2.23, split, -0.16, 0xb6b19c],
+    [split, 4.08, -0.23, ac ? 0xafafa3 : 0xd1c2a8],
+    [4.25, 4.8, -0.21, 0xd3ceba],
+  ]) {
+    const a = l + stile, b = r - stile, rail = 0.065
+    sashFrame(f, a, y, b, h, {
+      stiles: [rail, -0.105, dark], rails: [rail, -0.105, dark], inset: rail, at: [y, h - rail],
+    })
+    rectReveal(f, a + rail, y + rail, b - rail, h - rail, { from: -0.105, to: z, color: bronze, light: [1, 0.8, 0.62, 0.74] })
+    panel(f, a + rail, y + rail, b - rail, h - rail, z, glass, 9.375)
+  }
+  box(l + stile, split - 0.04, -0.11, r - stile, split + 0.04, -0.05, bronze)
   for (let i = 0; i < 13; i++) {
     const a = x - 0.635 + i * 0.1
     panel(f, a, 4.95, a + 0.082, 5.25, 0.022, i % 3 ? 0x714538 : 0x91523e)
   }
-  box(l - 0.08, 5.39, -0.02, r + 0.08, 5.87, 0.12, sand)
-  face([[x - 0.11, 4.89, 0.14], [x + 0.11, 4.89, 0.14], [x + 0.16, 5.41, 0.14], [x - 0.16, 5.41, 0.14]], pale)
+  box(x - 0.6, 5.39, -0.02, x + 0.6, 5.87, 0.12, sand)
+  const key = [[x - 0.105, 4.96], [x + 0.105, 4.96], [x + 0.14, 5.39], [x - 0.14, 5.39]]
+  face(key.map(p => [...p, 0.16]), pale)
+  for (const [i, light] of [0.56, 0.78, 1, 0.72].entries()) {
+    const a = key[i], b = key[(i + 1) % 4]
+    face([[...a, 0.16], [...b, 0.16], [...b, 0], [...a, 0]], sand, 0, light)
+  }
   box(x - 0.145, 1.5, -0.025, x + 0.145, 1.79, 0.042, pale)
   if (ac) {
-    box(l + 0.12, 2.32, -0.21, r - 0.08, 2.97, 0.42, dark)
-    box(l + 0.14, 2.37, 0.41, r - 0.1, 2.94, 0.46, 0xaea59c)
-    for (let i = 0; i < 7; i++) panel(f, l + 0.18, 2.4 + i * 0.073, r - 0.14, 2.434 + i * 0.073, 0.47, dark)
+    box(x - 0.38, 2.32, -0.16, x + 0.38, 2.91, 0.42, dark)
+    box(x - 0.37, 2.35, 0.41, x + 0.37, 2.91, 0.46, 0xd3ccc2)
+    for (let i = 0; i < 7; i++) panel(f, x - 0.32, 2.4 + i * 0.073, x + 0.32, 2.434 + i * 0.073, 0.47, 0x776f69)
+    for (const a of [x - 0.28, x + 0.28]) {
+      box(a - 0.02, 2.29, 0, a + 0.02, 2.33, 0.37, iron)
+      box(a - 0.02, 2.1, 0.05, a + 0.02, 2.29, 0.10, iron)
+    }
   }
 }
 
@@ -104,8 +133,28 @@ function wing(f, centers, ac = false) {
   box(centers[0] - 0.89, 1.91, -0.04, a + 0.24, 2.1, 0.13, pale)
 }
 
+// A pointed shield overlaps the lintel and reaches up into the dentils.
+// Taper the rim back to the wall and recess the central field.
+function crest(f, c) {
+  const rim = [[0, 5.25], [0.29, 5.43], [0.39, 5.68], [0.43, 6.01], [0, 5.91]]
+  for (const s of [-1, 1]) {
+    const trace = (scale, z) => rim.map(([x, y]) => [c + s * x * scale, 5.66 + (y - 5.66) * scale, z])
+    const back = trace(1.2, 0.09), edge = trace(1, 0.35), field = trace(0.76, 0.3)
+    for (let i = 0; i < rim.length - 1; i++) {
+      f.face([back[i], back[i + 1], edge[i + 1], edge[i]], sand, 0, s === 1 ? 0.64 : 0.8)
+      f.face([edge[i], edge[i + 1], field[i + 1], field[i]], pale)
+      f.face([field[i], field[i + 1], [c, 5.66, 0.28]], sand, 0, 0.88)
+    }
+  }
+  roundel(f, { x: c, y: 6.04, segments: 12 }, ({ band, disc }) => {
+    band(0.17, 0.08, 0.14, 0.38, sand, 0, 0.75)
+    band(0.14, 0.38, 0.068, 0.34, pale)
+    disc(0.068, 0.34, sand, 0, 0.65)
+  })
+}
+
 function entrance(f) {
-  const { box, face, length: w } = f, c = w / 2
+  const { box, length: w } = f, c = w / 2
   // Cornice and base return across the entrance except at the threshold.
   cornice(f, true, [[0, c - 1.17], [c + 1.17, w]])
   masonry(f, 0, 1.33, c - 1.17, 5.86)
@@ -114,11 +163,17 @@ function entrance(f) {
   box(c - 1.17, 0.86, -0.4, c + 1.17, 5.08, -0.32, red)
   for (const x of [c - 0.55, c + 0.55]) {
     panel(f, x - 0.4, 1.54, x + 0.4, 3.54, -0.3, 0x45545b, 9.375)
+    sashFrame(f, x - 0.43, 1.5, x + 0.43, 3.58, {
+      stiles: [0.04, -0.32, -0.24, red], rails: [0.05, -0.32, -0.24, red], inset: 0.04, at: [1.5, 3.53],
+    })
     box(x - 0.41, 1.01, -0.31, x + 0.41, 1.39, -0.27, 0x783220)
     box(x - 0.48, 3.61, -0.32, x + 0.48, 3.82, -0.26, 0x783220)
   }
   box(c - 0.052, 0.86, -0.3, c + 0.052, 3.87, -0.2, red)
-  panel(f, c - 1.03, 4.08, c + 1.03, 4.96, -0.28, 0x988775, 9.375)
+  panel(f, c - 1.03, 4.08, c + 1.03, 4.96, -0.28, 0xb8b19d, 9.375)
+  sashFrame(f, c - 1.17, 4.04, c + 1.17, 5.08, {
+    stiles: [0.14, -0.32, -0.14, red], rails: [0.12, -0.32, -0.14, red], inset: 0.14, at: [4.96],
+  })
   box(c - 1.17, 3.86, -0.31, c + 1.17, 4.04, -0.09, red)
   for (const sign of [-1, 1]) {
     const x = c + sign * 1.31
@@ -127,16 +182,12 @@ function entrance(f) {
     box(x - 0.1, 3.9, 0.1, x + 0.1, 4.1, 0.33, iron)
     panel(f, x - 0.084, 3.93, x + 0.084, 4.07, 0.345, pale)
   }
-  box(c - 1.44, 5.08, -0.38, c + 1.44, 5.35, 0.17, pale)
+  // A projecting moulding wraps the lintel above the recessed transom.
+  box(c - 1.45, 5.08, -0.38, c + 1.45, 5.5, 0.13, sand)
+  box(c - 1.36, 5.13, 0.12, c + 1.36, 5.24, 0.18, pale)
+  box(c - 1.47, 5.43, 0.11, c + 1.47, 5.51, 0.19, pale)
   box(c - 1.06, 5.34, -0.04, c + 1.06, 5.87, 0.1, sand)
-  // Shield and two curls in shallow relief below the central tablet.
-  for (const s of [-1, 1]) {
-    face([[c, 5.16, 0.34], [c + s * 0.32, 5.46, 0.29], [c + s * 0.38, 5.92, 0.28], [c, 5.84, 0.37]], s === 1 ? sand : pale)
-    for (let i = 0; i < 12; i++) {
-      const p = (i, r) => [c + s * (0.37 + r * Math.cos(i * Math.PI / 6)), 5.81 + r * Math.sin(i * Math.PI / 6), 0.31]
-      face([p(i, 0.08), p(i, 0.15), p(i + 1, 0.15), p(i + 1, 0.08)], pale)
-    }
-  }
+  crest(f, c)
   box(0.42, 6.49, -0.39, w - 0.42, 7.56, 0.065, sand)
   box(1.19, 6.56, -0.42, w - 1.19, 7.92, 0.18, pale)
   box(1.12, 7.89, -0.45, w - 1.12, 7.96, 0.24, sand)

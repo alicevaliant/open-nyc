@@ -57,7 +57,7 @@
         500,
         684
       ],
-      "observed": "Buff five-bay front. Three dark paneled entrances below heavy stone balconies; narrow pale doors and crested hoods above. Dark side apertures, long banks of divided sash, alternating corner blocks, two small octagonal lights outside three tall top windows, projecting cornice with dentils and a stack at right. The sun glints off the upper center; a hanging blue banner crosses a spandrel."
+      "observed": "Buff five-bay front, the brick slightly darker and yellower than the corner stones. Three dark paneled entrances below heavy stone balconies; shallow draped shapes on the balcony fronts. Each narrow pale door pair above has a high transom rail and a stone hood with a central boss and two dipping shoulders. Dark side apertures, long banks of divided sash, alternating corner blocks, two small octagonal lights outside three tall top windows, plain rectangular fields below those five openings, projecting cornice with dentils and a stack at right. The tall pairs on the left and right show one central upright and three cross rails. The sun glints off the upper center; a hanging blue banner crosses a spandrel."
     }
   ],
   "front": {
@@ -116,7 +116,7 @@
         32.25
       ]
     ],
-    "reading": "Wall controls clockwise from top left; the lower corners are extrapolated past vehicles. Projected on 20.90 × 36.2 m. Rows are sill/head for the middle three stacks; outside lights have shorter heads at the crown and taller heads at the balcony course.",
+    "reading": "Wall controls clockwise from top left; the lower corners are extrapolated past vehicles. Projected on 20.90 × 36.2 m. Rows are sill/head for the middle three stacks; outside lights have shorter heads at the crown and taller heads at the balcony course. Center transom rail near y=529 px, crest peak near (263,494). Cross rails near y=120,132,150 on the left tall pair and 122,134,153 on the right.",
     "cornerChecksPx": [
       [
         117,
@@ -242,5 +242,5 @@
     "cap": 36.2,
     "validation": "Interior medians [xmin,xmax,dmin,dmax]. Five held-out folds by (floor(x)+2 floor(d)) modulo 5, refitting a median to the rest: [1,15,1,17] 528 points, median absolute error 0.04 m, 520 within 0.5 m; [4.5,17,19,34] 464 points, 0.05 m, 401 within 0.5 m. Right top [17,20.6,4.6,7.4] 24 points at 38.245 m; rear left [2.5,3.5,31,34] seven at 43.445 m. Rear lip [1,20,36.4,37.6] 58 at 23.385 m; wing [22,26,33,35.3] 16 at 19.575 m. Cap approximates high edge returns."
   },
-  "caveats": "2012 street reading, not a current use claim. Laser and photograph need not be contemporary. The cartouche relief, corner blocks, muntins, balcony and door depths are approximations; temporary signs, flags and air conditioners omitted. Vehicles hide thresholds; glare masks the central sash. Rear roof breaks and small raised masses are simplified; no side or rear elevation reading."
+  "caveats": "2012 street reading, not a current use claim. Laser and photograph need not be contemporary. The cartouche relief, corner blocks, muntins, balcony and door depths are approximations; temporary signs, flags and air conditioners omitted. Vehicles hide thresholds; glare masks the central sash, so its divisions follow the flanking pairs. The pale glazing grid, balcony swags and crest profiles simplify small, partly obscured details. Brick color is relative to stone in this light, not a calibrated sample. Rear roof breaks and small raised masses are simplified; no side or rear elevation reading."
 }

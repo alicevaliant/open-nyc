@@ -1,6 +1,8 @@
 import { cornice } from '../../kit/cornice.js'
 import { rowFrame } from '../../row-frame.js'
 import { archHead } from '../../kit/arches.js'
+import { rectReveal } from '../../kit/sash.js'
+import { rakeBands } from '../../kit/rake.js'
 import { panel } from '../../kit/panel.js'
 
 const brick = 0x93493e, red = 0x713930, joint = 0x552f2c, brown = 0x49302a
@@ -35,6 +37,22 @@ function pediment({ face }, w, x, bottom, top, z, thickness) {
     face([front[0], front[1], back[1], back[0]], shade)
     face([front[2], front[3], back[3], back[2]], slate)
     face(strip(-thickness * 0.38, 0.41, 0.06), ivory)
+  }
+}
+
+// A second run of blocks climbs each Hanson rake under the projecting cap.
+function rakeBlocks(f, peak) {
+  for (const end of [0, f.length]) {
+    const slope = (14.3 - eave) / (peak - end)
+    const start = end + 0.75 / slope
+    rakeBands(f, [start, eave + 0.75], [peak, 14.3], [
+      [-0.64, -0.4, 0.08, shade], [-0.75, -0.64, 0.17, cream],
+    ], { back: 0 })
+    for (let i = 0; i < 11; i++) {
+      const x = start + (peak - start) * (i + 0.5) / 11
+      const y = eave + slope * (x - end)
+      f.box(x - 0.1, y - 0.63, 0.06, x + 0.1, y - 0.34, 0.32, cream)
+    }
   }
 }
 
@@ -82,6 +100,37 @@ function light(f, x, width, y, top) {
   }
 }
 
+// The three visible wing windows have a brick rebate inside a broad plain
+// surround. Keep the horizontal divisions, not the nave's central mullion.
+function wing(f) {
+  const { length: w, box, face } = f
+  const x = w / 2, y = 3.34, spring = 7.77, depth = -0.24
+  const radius = 0.6, l = x - radius, r = x + radius
+  panel(f, 0, -1.2, w, 1.45, 0, sand)
+  panel(f, 0, 1.45, w, y, 0, brick)
+  panel(f, 0, y, l, 9.5, 0, brick)
+  panel(f, r, y, w, 9.5, 0, brick)
+  box(0, 1.35, -0.105, w, 1.53, 0.171, cream)
+  box(0, y - 0.18, depth, w, y, 0.21, cream)
+  archHead(f, { x, spring, radius, segments: 14 }, ({ spandrel, band, fan }) => {
+    spandrel(9.5, brick)
+    fan(depth, glass, 9.375)
+    band(0, depth, 0, 0, joint)
+    band(0.28, 0, 0.28, 0.11, sand)
+    band(0.28, 0.11, 0.68, 0.11, cream)
+    band(0.68, 0.11, 0.68, 0, shade)
+  })
+  for (const a of [l, r]) {
+    face([[a, y, 0], [a, spring, 0], [a, spring, depth], [a, y, depth]], joint)
+    const edge = a === l ? a - 0.68 : a + 0.28
+    box(edge, y, -0.05, edge + 0.4, spring, 0.11, cream)
+  }
+  panel(f, l, y, r, spring, depth, glass, 9.375)
+  for (const h of [4.05, 4.98, 6.75, 7.4]) panel(f, l, h - 0.03, r, h + 0.03, depth + 0.03, sand)
+  box(l, 5.86, depth, r, 5.99, depth + 0.07, cream)
+  cornice(f, dentilled)
+}
+
 function elevation(f, axes, pilasters, y, h, width) {
   const { length: w, box } = f
   panel(f, 0, -1.2, w, 1.45, 0, sand)
@@ -91,15 +140,12 @@ function elevation(f, axes, pilasters, y, h, width) {
   for (const x of axes) {
     const left = x - width / 2
     panel(f, start, y, left, 9.5, 0, brick)
-    if (pilasters.length) {
-      box(start, 3.27, -0.049, left, 3.41, 0.139, sand)
-      box(start, 7.84, -0.049, left, 8, 0.145, cream)
-    }
+    box(start, 3.27, -0.049, left, 3.41, 0.139, sand)
+    box(start, 7.84, -0.049, left, 8, 0.145, cream)
     light(f, x, width, y, h)
     start = x + width / 2
   }
   panel(f, start, y, w, 9.5, 0, brick)
-  if (!pilasters.length) box(0, y - 0.159, -0.062, w, y - 0.03, 0.191, cream)
   for (const x of pilasters) pilaster(f, x)
   cornice(f, dentilled)
 }
@@ -125,30 +171,47 @@ function portico(f) {
   // Portico depth from the two projecting wings. The steps are estimated
   // behind a fence, kept within the forecourt short of the mapped footpath.
   for (let i = 0; i < 8; i++) box(0.22, -1.07, 0.38 + i * 0.239, w - 0.22, 1.37 - i * 0.17, 0.619 + i * 0.239, sand)
-  panel(f, -0.19, 1.54, 12.64, 9.51, -1.82, red)
-  for (const x of [2.85, 6.33, 9.83]) {
+  const axes = [2.85, 6.33, 9.83]
+  panel(f, -0.19, 1.54, 12.64, 7.02, -1.82, red)
+  panel(f, -0.19, 8.13, 12.64, 9.51, -1.82, red)
+  let start = -0.19
+  for (const x of axes) {
+    const l = x - 0.67, r = x + 0.67
+    panel(f, start, 7.02, l, 8.13, -1.82, red)
+    rectReveal(f, l, 7.02, r, 8.13, { from: -1.82, to: -2, color: shade })
+    panel(f, l, 7.02, r, 8.13, -2, glass, 9.375)
+    for (const edge of [l - 0.22, r]) box(edge, 7.02, -1.82, edge + 0.22, 8.13, -1.66, cream)
+    box(l - 0.27, 6.84, -1.82, r + 0.27, 7.02, -1.59, ivory)
+    box(l - 0.22, 8.13, -1.82, r + 0.22, 8.45, -1.64, cream)
+    start = r
+  }
+  panel(f, start, 7.02, 12.64, 8.13, -1.82, red)
+  for (const x of axes) {
     const main = x === 6.33, width = main ? 1.23 : 0.96, h = main ? 5.13 : 4.39
     panel(f, x - width, 1.54, x + width, h, -1.767, brown)
-    panel(f, x - 0.824, 6.95, x + 0.824, 8.33, -1.766, glass, 9.375)
+    const span = width + 0.28
+    face([[x - span, h, -1.59], [x + span, h, -1.59], [x, h + 0.47, -1.59]], shade)
     for (const sign of [-1, 1]) {
-      const p = x + sign * (width + 0.094), q = x + sign * 0.842
+      const p = x + sign * (width + 0.094)
       box(p - 0.1, 1.53, -1.85, p + 0.1, h, -1.56, cream)
-      box(q - 0.081, 6.89, -1.82, q + 0.081, 8.43, -1.653, cream)
       for (let i = 0; i < 3; i++) {
         const a = x + sign * width / 2, y = 1.71 + i * 0.834
         panel(f, a - width * 0.35, y, a + width * 0.35, y + 0.621, -1.742, bronze)
       }
-      const end = x + (width + 0.28) * sign
-      face([[x, h + 0.47, -1.453], [end, h, -1.453], [end, h + 0.164, -1.453], [x, h + 0.634, -1.453]], cream)
+      const end = x + span * sign
+      rakeBands(f, [end, h], [x, h + 0.47], [[0, 0.164, -1.453, cream]], { back: -1.82 })
+      face([[x, h + 0.47, -1.453], [end, h, -1.453], [end, h, -1.59], [x, h + 0.47, -1.59]], shade)
+      face([[end, h, -1.82], [end, h, -1.453], [end, h + 0.164, -1.453], [end, h + 0.164, -1.82]], sand)
     }
-    box(x - width - 0.28, h - 0.116, -1.82, x + width + 0.28, h + 0.031, -1.475, ivory)
-    for (const y of [6.835, 8.33]) box(x - 0.944, y, -1.821, x + 0.944, y + 0.121, -1.64, cream)
+    box(x - span, h - 0.116, -1.82, x + span, h + 0.031, -1.475, ivory)
+    box(x - width, h - 0.32, -1.82, x + width, h - 0.116, -1.56, sand)
   }
   for (const x of [1.06, 4.64, 8.14, 11.56]) column(f, x)
   for (const x of [0.456, 12.17]) pilaster(f, x, -1.8)
   box(0, 9.43, -1.87, w, 9.77, -0.012, sand)
   cornice(f, dentilled)
   pediment(f, w, 6.3, eave, 14.3, 0, 0.403)
+  rakeBlocks(f, 6.3)
 }
 
 // Intersections of the measured ridges. The transept flares out either side
@@ -194,7 +257,7 @@ export function draw(batch, { ring }) {
   const wall = i => rowFrame(batch, ring[i], ring[(i + 1) % ring.length], -0.68)
   portico(wall(0))
   roof(wall(0))
-  for (const i of [2, 3, 14]) elevation(wall(i), [wall(i).length / 2], [], 3.34, 9.05, 1.78)
+  for (const i of [2, 3, 14]) wing(wall(i))
   elevation(wall(5), [2, 6.49, 10.41, 14.79, 19.22], [4.23, 8.44, 12.61, 17.05], 2.24, 8.98, 1.76)
   elevation(wall(7), [1.49, 4.28, 7.12, 9.97, 12.74], [2.9, 5.72, 8.51, 11.35], 2.33, 9.1, 1.47)
   pediment(wall(7), wall(7).length, 7.25, eave, 14.25, 0, 0.34)

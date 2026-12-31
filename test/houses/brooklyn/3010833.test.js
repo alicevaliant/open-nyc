@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { loadHouseTile, assertTriangleAreas, meshProbe } from '../../../support/house-mesh.js'
+import { loadHouseTile, assertTriangleAreas, meshProbe, outwardPoints } from '../../../support/house-mesh.js'
 import { Vector3 } from 'three'
 import { Batch, features } from '../../../src/tiles.js'
 import { TILE } from '../../../src/geo.js'
@@ -56,4 +56,35 @@ test('42nd Street: rising roofs, set-back doors, returned cornice and open porti
   near(front(6.85,10.71).out,0.056,0.04)
   assert.equal(front(6.41,4.15).kind,9.375)
   assert.equal(front(15.2,4.15).kind,9.375)
+})
+
+function wallHit(i) {
+  const points = outwardPoints(position,[spec.ring[i],spec.ring[i+1]])
+  const probe = meshProbe(points,index,detail)
+  return (x,y) => probe([x,y,1],[0,0,-1])
+}
+
+test('42nd Street wing: three lights across, meeting rails and a shallow lower transom', () => {
+  const wing = wallHit(3)
+  for (const y of [4.15,5.94,8.32]) {
+    for (const x of [1.18,1.58,1.98]) {
+      assert.equal(wing(x,y).kind,9.375)
+      near(wing(x,y).z,-0.18)
+    }
+    for (const x of [1.38,1.78]) assert.equal(wing(x,y).kind,0)
+  }
+  for (const y of [4.6,5.71,8.55]) assert.equal(wing(1.58,y).kind,0)
+  near(wing(0.9,4.15).z,0.082)
+  near(wing(0.7,4.15).z,0)
+})
+
+test('Fourth Avenue: the middle pair retains its projecting divider in both tiers', () => {
+  const avenue = wallHit(4)
+  for (const y of [4.15,8.1]) {
+    near(avenue(7,y).z,0.1)
+    for (const x of [3.85,6.74,7.26,10.1]) {
+      assert.equal(avenue(x,y).kind,9.375)
+      near(avenue(x,y).z,-0.18)
+    }
+  }
 })

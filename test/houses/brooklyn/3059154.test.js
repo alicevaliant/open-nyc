@@ -64,3 +64,26 @@ test('Four-light courses, deep pointed surround, doors and stair on Lafayette', 
   near(top(13.54, -3.99), 0.15)
   assert.equal(top(13.54, -4.2), undefined)
 })
+
+test('Lafayette portal: straight hood above the arch, with recessed spandrels and shafts', () => {
+  for (const side of [-1, 1]) {
+    const x = 13.54 + side
+    near(hit(x, 10.54, -3).d, -1.28)
+    near(hit(x, 9.88, -3).d, -1.05)
+    near(hit(13.54 + side * 2.98, 3.1, -3).d, -1.053)
+    near(hit(13.54 + side * 2.98, 4.48, -3).d, -1.15, 0.015)
+  }
+})
+
+test('Lafayette low windows: four recessed heads flanking two stone tablets', () => {
+  for (const x of [5.12, 22]) {
+    for (const a of [x - 1.85, x + 1.85]) {
+      near(hit(a, 4.75, -3).d, -0.055)
+      near(hit(a + 0.53, 4.72, -3).d, -0.18)
+      near(hit(a + 0.08, 3.98, -3).kind, 9.375)
+      near(hit(a + 0.08, 3.62, -3).d, -0.12)
+    }
+    near(hit(x, 3.7, -3).d, -0.094)
+    near(hit(x, 3.18, -3).d, -0.19)
+  }
+})

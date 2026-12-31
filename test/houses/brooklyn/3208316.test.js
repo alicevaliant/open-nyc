@@ -54,6 +54,39 @@ test('3208316: exact shell selected, no degenerate triangles after packing', () 
   assertTriangleAreas(points, index, 1e-9, 'triangle')
 })
 
+test('East Midwood: recessed transoms, single side lights and triplets under each dome', () => {
+  for (const [x, z, w] of [[2.38, 0.14, 0.62], [5.72, 0.14, 0.62], [10.12, 0.52, 1.54],
+                           [26.23, 0.52, 1.54], [31.08, 0.35, 0.62], [34.46, 0.35, 0.62]]) {
+    for (const y of [5.56, 6.86]) {
+      const p = hit(x, y, -8)
+      near(p.d, 0.24 - z)
+      assert.equal(p.kind, 9.375)
+    }
+    near(hit(x, 6.47, -8).d, 0.18 - z) // transom rail
+    near(hit(x, 7.51, -8).d, -0.35 - z) // hood
+    for (const dir of [-1, 1]) {
+      near(hit(x + dir * (w + 0.1), 5.56, -8).d, -0.13 - z)
+      if (w > 1) {
+        near(hit(x + dir * 0.52, 5.56, -8).d, 0.09 - z)
+        near(hit(x + dir * 1.04, 5.56, -8).d, 0.24 - z)
+      }
+    }
+  }
+})
+
+test('East Midwood: upper roundels give way to glazed half-rounds below the domes', () => {
+  for (const x of [2.38, 5.72, 14.645, 18.155, 21.665, 31.08, 34.46]) {
+    assert.equal(hit(x, 12.94, -8).kind, 0)
+    const centre = hit(x, 15.22, -8)
+    assert.equal(centre.kind, 0)
+    assert.ok(hit(x + 0.49, 15.22, -8).d < centre.d - 0.02)
+  }
+  for (const x of [10.12, 26.23]) {
+    assert.equal(hit(x, 12.4, -8).kind, 0)
+    assert.equal(hit(x, 15.22, -8).kind, 9.375)
+  }
+})
+
 test('East Midwood: unequal paired domes, shallow cap and low southern return', () => {
   near(top(10.47, 1.87), 24.30)
   near(top(26.19, 1.71), 24.32)

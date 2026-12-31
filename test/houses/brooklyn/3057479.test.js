@@ -52,3 +52,25 @@ test('east wall projects onto the two openings and second blind arch in the 2008
     assert.ok(Math.hypot(480 + 974.278 * ray.x / ray.z - u, 360 - 974.278 * ray.y / ray.z - v) < 7)
   }
 })
+
+test('80 Hanson Place: recessed upper lights, brick jambs and stepped entrance frame', () => {
+  // The four partial upper sashes in the 2008 view, from right to left.
+  for (const d of [7.474, 10.237, 12.945, 15.545]) {
+    const x = width - d
+    for (const y of [4.7, 5.6]) {
+      const p = front(x, y)
+      assert.ok(p.kind > 9.125)
+      near(p.z, -0.088)
+    }
+    near(front(x, 5.16).z, -0.045)
+    near(front(x - 0.52, 4.7).z, -0.055)
+    near(front(x - 0.7, 4.7).z, 0)
+    near(probe([x, 4.7, -0.03], [-1, 0, 0]).x, x - 0.557)
+  }
+  // The keystone stands proud; the fan spreads towards the head.
+  near(front(width - 4.827, 3.12).z, 0.05)
+  near(front(width - 5.68, 2.77).z, 0.01)
+  near(front(width - 5.68, 2.95).z, 0.024)
+  near(front(width - 2.74, 1.6).z, -0.13)
+  near(probe([width - 2.5, 1.6, -0.16], [-1, 0, 0]).x, width - 2.703)
+})

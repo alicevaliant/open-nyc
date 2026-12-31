@@ -52,3 +52,28 @@ test('Baptist Temple: broad arched light, flanking bays and two tiers of narrow 
   assert.equal(hit(12.1, 2.1, -2).kind, 0)
   assert.equal(hit(14.2, 13.31, -2).kind, 0)
 })
+
+test('Nave portals: the doors and fanlights sit behind the pier and both brick arches', () => {
+  const hit = render()
+  const pier = hit(13.7, 2.8, -2).depth
+  for (const t of [11.8, 15.6]) {
+    for (const y of [1.6, 2.8, 4.38]) {
+      const depth = hit(t, y, -2).depth - pier
+      assert.ok(depth > 0.85 && depth < 1.15, `reveal at ${t},${y}`)
+    }
+    assert.ok(hit(t, 4.81, -2).depth < pier - 0.1, `projecting head at ${t}`)
+  }
+})
+
+test('Near tower: eight small blind arches below the three broad ones', () => {
+  const hit = render()
+  for (const [y, first, pitch, count] of [[6.19, 23.82, 0.48, 8], [10.91, 24.3, 1.2, 3]]) {
+    for (let i = 0; i < count; i++) {
+      const t = first + pitch * i
+      const recess = hit(t, y, -2).depth
+      for (const side of [-1, 1]) {
+        assert.ok(recess - hit(t + side * pitch / 2, y, -2).depth > 0.14, `corbel at ${t},${y}`)
+      }
+    }
+  }
+})

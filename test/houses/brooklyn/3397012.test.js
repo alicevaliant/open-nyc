@@ -47,3 +47,24 @@ test('Staggered cassettes above the setback line up with the left end of the pho
     assert.ok(Math.hypot(px - u, py - v) < 6)
   }
 })
+
+test('Lawrence podium: through corner light and three- versus four-light sashes', () => {
+  near(front(0.36, 16.61).kind, 9.375)
+  near(front(2.22, 16.61).kind, 0)
+  near(front(0.56, 19.64).z, -0.042)
+  // The right half of group two has an undivided light only on the lower tier.
+  near(front(6.09, 14).kind, 9.375)
+  near(front(6.09, 18).z, -0.042)
+  near(front(6.09, 19.65).kind, 9.375)
+  // The sixth group expands across the former pier before the regular bays resume.
+  near(front(23.05, 18.3).kind, 9.375)
+  near(front(21.86, 16.68).kind, 9.375)
+})
+
+test('Tower: fixed pairs of dark feet and two through-glass strips across both phases', () => {
+  for (const row of [3, 4]) {
+    const y = spec.fit.podium + row * spec.fit.pitch + 0.58
+    for (const x of [0.75, 3.03, 8.42, 10.84]) near(front(x, y).z, -4.884 + 0.0193 * x + 0.104)
+    for (const x of [20.35, 34.32]) near(front(x, y).kind, 9.375)
+  }
+})

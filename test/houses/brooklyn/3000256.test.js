@@ -35,6 +35,26 @@ test('Brooklyn Borough Hall: six free-standing shafts, deep windows and plaza st
   }
 })
 
+test('plaza entrance: four recessed lights per outer door, uninterrupted wider middle field', () => {
+  for (const x of [5.63, 12.24]) {
+    for (const dx of [-0.71, -0.24, 0.24, 0.71]) {
+      const light = front(x + dx, 5.5)
+      near(light.depth, 5.8)
+      assert.equal(light.kind, 9.375)
+      near(front(x + dx, 3.9).depth, 5.72)
+      near(front(x + dx, 6.4).depth, 5.72)
+    }
+    near(front(x, 5.5).depth, 5.7)
+    near(front(x + 0.97, 5.5).depth, 5.6)
+  }
+  for (const dx of [-1, 0, 1]) near(probe([8.9 + dx, 5.5, 3], [0, 0, 1]).depth, 5.79)
+  for (const x of spec.fit.columns) {
+    near(front(x, 4.46).depth, 1.45)
+    near(front(x, 4.62).depth, 1.455)
+    assert.ok(front(x, 4.75).depth > 1.49)
+  }
+})
+
 test('Pitched wings, belfry stages and crown remain distinct', () => {
   near(top(-12, 5.6).height, 17.62)
   near(top(24.9, 32).height, 19.54)

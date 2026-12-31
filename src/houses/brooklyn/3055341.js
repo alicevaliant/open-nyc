@@ -1,4 +1,5 @@
 import { rowFrame } from '../../row-frame.js'
+import { archHead } from '../../kit/arches.js'
 import { panel } from '../../kit/panel.js'
 import { roundel } from '../../kit/roundels.js'
 import { trimBands } from '../../kit/trim.js'
@@ -20,8 +21,8 @@ function band(f, x, y, r, width, z, color, from = 0, to = Math.PI, depth = 0.04)
   }
 }
 
-function light(f, x, y, h, r, { rise = r, blind = false, low = false, tall = false } = {}) {
-  const bottom = blind ? brick : glass, z = 0.035
+function light(f, x, y, h, r, { rise = r, blind = false, low = false, tall = false, rails, shaded = false } = {}) {
+  const bottom = blind ? brick : shaded ? 0x504735 : glass, z = 0.035
   panel(f,x-r,y,x+r,h,z,bottom,blind ? 0 : 9.375)
   for (const a of [x-r,x+r]) f.face([[a,y,z],[a,h,z],[a,h,0.21],[a,y,0.21]], cut)
   const p = (i, t) => [x + r * Math.cos(i * Math.PI / 12),h + rise * Math.sin(i * Math.PI / 12),t]
@@ -32,18 +33,95 @@ function light(f, x, y, h, r, { rise = r, blind = false, low = false, tall = fal
   if (blind) return
   for (const a of [x-r,x+r]) f.box(a-0.03,y,0,a+0.03,h,0.23,lip)
   f.box(x-r-0.13,y-0.13,-0.02,x+r+0.13,y,0.255,red)
-  for (const t of tall ? [y+0.88,y+2.12,h-0.72] : low ? [y+0.53,y+1.05] : [y+0.57]) {
+  for (const offset of rails ?? (tall ? [0.88,2.12,h-y-0.72] : low ? [0.53,1.05] : [0.57])) {
+    const t = y + offset
     f.box(x-r,t,0.045,x+r,t+0.062,0.115,lip)
     panel(f,x-r,t-0.045,x+r,t,0.065,iron)
   }
 }
 
-function eyebrow(f, x, y, r, left = 0, right = 0) {
-  band(f,x,y,r,0.2,0.215,lip,right,Math.PI-left,0.195)
-  band(f,x,y,r+0.2,0.13,0.24,red,right,Math.PI-left,0.22)
-  for (const s of [-1,1]) if (!(s === 1 ? right : left)) {
+function eyebrow(f, x, y, r) {
+  band(f,x,y,r,0.2,0.215,lip,0,Math.PI,0.195)
+  band(f,x,y,r+0.2,0.13,0.24,red,0,Math.PI,0.22)
+  for (const s of [-1,1]) {
     const a = x + s * (r+0.16)
     f.box(a-0.17,y-0.095,0,a+0.17,y,0.255,red)
+  }
+}
+
+// Trim both edges of the red hood at their circle intersections. A single
+// radial cut leaves holes at the cusps, especially by the raised middle light.
+function triplet(f, c, upper) {
+  const [pitch,spring,rise,radius,center] = upper
+    ? [1.254,11.46,0,0.535,0.535]
+    : [1.073,7.36,0.48,0.29,0.41]
+  const distance = Math.hypot(pitch,rise), slope = Math.atan2(rise,pitch)
+  function join(r, other) {
+    return Math.acos((distance*distance+r*r-other*other)/(2*distance*r))
+  }
+  for (const i of [-1,0,1]) {
+    const x = c+i*pitch, h = i ? spring : spring+rise, r = i ? radius : center
+    const rails = upper ? [0.53] : i ? [] : [0.27,1.38]
+    light(f,x,upper ? 9.71 : 6.11,h,r,{blind:upper && !i, rails, shaded:!upper})
+    const edge = offset => {
+      const a = radius+offset, b = center+offset
+      const angleAtJoin = i ? join(a,b)+slope : join(b,a)-slope
+      const from = i === 1 ? 0 : angleAtJoin, to = i === -1 ? Math.PI : Math.PI-angleAtJoin
+      return (j,z) => {
+        const angle = from+(to-from)*j/12
+        return [x+(r+offset)*Math.cos(angle),h+(r+offset)*Math.sin(angle),z]
+      }
+    }
+    const inside = edge(0.29), outside = edge(0.42)
+    const section = j => {
+      const t = j*Math.PI/12
+      return [[x+r*Math.cos(t),h+r*Math.sin(t),0.21],inside(j,0.21),
+        inside(j,0.265),outside(j,0.265),outside(j,0)]
+    }
+    let a = section(0)
+    for (let j = 1; j <= 12; j++) {
+      const b = section(j)
+      for (const [k,color,shade] of [[0,lip,1],[1,red,0.65],[2,red,1],[3,red,0.8]]) {
+        f.face([a[k],b[k],b[k+1],a[k+1]],color,0,shade)
+      }
+      a = b
+    }
+    if (i) {
+      const end = x+i*(r+0.21)
+      f.box(end-0.21,h-0.112,0,end+0.21,h,0.276,red)
+    }
+  }
+}
+
+// The blind arches under the rakes descend in pairs of mirrored runs.
+// Each pier drops to the spring of the next arch down, not the one above.
+function gableTable(f, c, side, start, crown, count) {
+  const pitch = 0.54, drop = 0.397, radius = 0.156, front = 0.173
+  for (let i = 0; i < count; i++) {
+    const x = c + side * (start + i * pitch), spring = crown - i * drop - radius
+    const top = d => [x + side*d, spring + 0.78 - drop*d/pitch, front]
+    const rim = (a, z) => [x - side*radius*Math.cos(a), spring + radius*Math.sin(a), z]
+    for (let j = 0; j < 6; j++) {
+      const a = j*Math.PI/6, b = (j+1)*Math.PI/6
+      const p = rim(a,front), q = rim(b,front)
+      f.face([p,q,top(-radius*Math.cos(b)),top(-radius*Math.cos(a))],plaster)
+      f.face([p,q,rim(b,0),rim(a,0)],cut,0,0.65)
+    }
+    const pier = (a,b,y,first = false) => {
+      const l = x+side*a, r = x+side*b
+      f.face([[l,y,front],[r,y,front],top(b),top(a)],plaster)
+      const leftTop = first && start > pitch/2 ? top(a)[1] : spring
+      const rightTop = !first && i+1 === count ? top(b)[1] : y+0.065
+      for (const [d,h] of [[l,leftTop],[r,rightTop]]) {
+        f.face([[d,y,front],[d,h,front],[d,h,0],[d,y,0]],cut)
+      }
+      const lo = Math.min(l,r), hi = Math.max(l,r)
+      f.box(lo-0.018,y-0.078,0,hi+0.018,y,0.202,lip)
+      panel(f,lo,y-0.15,hi,y-0.078,0.16,cut)
+    }
+    // Only one side owns the shared drop at the center of the gable.
+    if (!i && (start > pitch/2 || side > 0)) pier(radius-pitch,-radius,spring-0.065,true)
+    pier(radius,pitch-radius,spring-(i+1 === count ? 0.065 : drop+0.065))
   }
 }
 
@@ -89,15 +167,27 @@ function facade(f) {
     light(f,a,2.29,4.12,0.565,{rise:0.12,low:true})
     for (const [y,h] of [[6.11,7.76],[9.71,11.56]]) {
       light(f,a,y,h,0.541)
-      eyebrow(f,a,h,0.65)
+      // Dark inner arris and a broader pale step beneath the red outer hood.
+      archHead(f,{x:a,spring:h,radius:0.541,segments:12},({band}) => {
+        band(0,0.21,0.11,0.14,cut)
+        band(0.11,0.14,0.11,0.215,cut)
+        band(0.11,0.215,0.31,0.215,lip)
+        band(0.31,0.215,0.31,0.26,red)
+        band(0.31,0.26,0.44,0.26,red)
+        band(0.44,0.26,0.44,0,red)
+      })
+      for (const sign of [-1,1]) {
+        const end = a+sign*0.81
+        box(end-0.17,h-0.11,0,end+0.17,h,0.27,red)
+      }
     }
     medallion(f,a,5.21)
     for (const [d,r,h] of [[2.56,0.2,15.31],[6.62,0.382,13.02]]) {
       const b = c+s*d
       box(b-r,-0.2,-0.02,b+r,h,0.116,plaster)
     }
-    for (let j = 0; j < 6; j++) arcade(f,c+s*(3.15+0.536*j),15.08-0.406*j)
-    for (let j = 1; j <= 3; j++) arcade(f,c+s*0.558*j,17.22-0.42*j)
+    gableTable(f,c,s,3.17,15.2,6)
+    gableTable(f,c,s,0.27,17.32,4)
     const rim = (d,h,z) => [c+s*d,h,z]
     for (const [y,z,t,color] of [[13.02,0.19,0.145,red],[13.165,0.29,0.174,iron],[13.339,0.35,0.09,red]]) {
       const a = rim(6.85,y,z), b = rim(1.51,y+4.05,z)
@@ -107,15 +197,8 @@ function facade(f) {
       box(Math.min(a[0],end),y,-0.51,Math.max(a[0],end),y+t,z,color)
     }
   }
-  arcade(f,c,17.22)
-  // A blind central arch separates the two glazed ones in the top triplet.
-  for (const i of [-1,0,1]) {
-    const a = c + i*1.254
-    light(f,a,9.71,11.46,0.535,{blind:i===0})
-    eyebrow(f,a,11.46,0.611,i===-1?0:0.735,i===1?0:0.735)
-    light(f,c+i*1.073,6.11,i ? 7.36 : 7.84,i ? 0.29 : 0.41)
-    eyebrow(f,c+i*1.073,i ? 7.36 : 7.84,i ? 0.39 : 0.482,i===-1?0:i===0?0.29:1.12,i===1?0:i===0?0.29:1.12)
-  }
+  triplet(f,c,true)
+  triplet(f,c,false)
   trimBands(f,c,c,[
     [9.58,9.711,1.92,0,0.249,red],
     [5.53,6.015,2.24,0,0.185,lip],
@@ -127,7 +210,9 @@ function facade(f) {
   box(c-0.52,13.93,0,c+0.52,15,0.1,cut)
   panel(f,c-0.436,14.038,c+0.436,14.93,0.125,iron)
   for (let i = 0; i < 8; i++) box(c-0.436,14.04+i*0.116,0.105,c+0.436,14.076+i*0.116,0.164,lip)
-  box(c-1.58,17.14,-1,c+1.58,19.46,0.316,plaster)
+  // The projecting face of the crest stops short of the paired crowns.
+  box(c-1.58,17.14,-1,c+1.58,19.46,-0.02,plaster)
+  box(c-1.58,17.52,-0.02,c+1.58,19.46,0.316,plaster)
   trimBands(f,c,c,[
     [18.3,18.3+0.135,1.69,-1.15,0.42,lip],
     [18.49,18.49+0.065,1.69,-1.15,0.42,red],

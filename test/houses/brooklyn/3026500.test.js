@@ -79,6 +79,30 @@ test('crest, ring, five-light arcade and landing on Eighth Avenue', () => {
   assert.ok(top(13,-2.5) < 1.1)
 })
 
+test('both stairs rise to the landing with sloping rails above the treads', () => {
+  // At the 2013 screen most of each flight is hidden. Check the scan's
+  // descending profile without requiring an exact count of unseen risers.
+  for (const [x, height] of [[2.52,1.44],[4.28,2.51],[10.72,2.25],[13.25,0.94]]) {
+    const tread = top(x,-2.5)
+    assert.ok(Math.abs(tread-height)<0.2)
+    const guard = top(x,-3.11)-tread
+    assert.ok(guard>0.95 && guard<1.3)
+  }
+  assert.ok(top(0.8,-2.5)<top(2.5,-2.5))
+  assert.ok(top(11.5,-2.5)>top(13.5,-2.5))
+})
+
+test('six round shafts frame five lights and two more divide the blue portal', () => {
+  const mid = span*TILE/8192
+  for (const [y, offsets] of [[7,[-2.05,-1.23,-0.41,0.41,1.23,2.05]],[4,[-0.94,0.94]]]) {
+    for (const offset of offsets) {
+      const x = mid+offset, center = front(x,y).depth
+      assert.ok(center < -0.29)
+      for (const dx of [-0.08,0.08]) assert.ok(front(x+dx,y).depth > center+0.025)
+    }
+  }
+})
+
 test('14th Street: all four high center lights above spandrels', () => {
   for (const d of [4.62, 8.85, 13.08, 17.31]) {
     const side = (y) => hit([-3, y, d], [1, 0, 0]).material

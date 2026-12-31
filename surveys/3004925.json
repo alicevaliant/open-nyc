@@ -37,7 +37,7 @@
         853
       ],
       "sha256": "1fcbbccf323c37afaf1f127e108090ec54628e3c0600c35358c9b2ef1078e216",
-      "observed": "Clinton elevation: red brick with a projecting center field and end piers under a pale dentilled crown. Three by three bays; short attic sashes, tall intermediate lights and just two pairs of pale louvered shutters downstairs. Broad gray stepped heads. Shadowed, paneled entrance and round-headed inner light inside square stone portal; dark double doors with paired round fittings and kick plates. Central steps, iron rails and low fence with dressed posts, clipped greenery. Right side open to sky; no side window reading.",
+      "observed": "Clinton elevation: red brick with a projecting center field and end piers under a pale dentilled crown. Three by three bays; short attic sashes, tall intermediate lights and just two pairs of pale louvered shutters downstairs. Two strong intermediate rails split each tall middle opening into three stacks of lights, each three panes across. Broad gray stepped heads. Shadowed, paneled entrance and round-headed inner light inside square stone portal; dark double doors with paired round fittings and kick plates. The sunlit right return shows a shorter lower and taller upper wood panel below a pale ledge. Central steps, iron rails and low fence with clipped greenery. The two posts flanking the steps taper around deep trapezoidal recesses; each has a short horizontal slot and a pointed crest with paired curls. Right side open to sky; no side window reading.",
       "frontControlsPx": [
         [
           114,
@@ -112,7 +112,7 @@
           702
         ]
       ],
-      "reading": "Estimated wall top and obscured foot corners rectified to 16.319 × 14.60 m. Opening boxes [left,top,right,bottom] from top row down, portal last. Outer brick edges, not projecting cornice tips, constrain width. After revising the concealed right foot and sharing each tier across the bays, planar reprojection of nine modeled centers differs by 0.85–5.29 px. Internal fit only, not a test of depth."
+      "reading": "Estimated wall top and obscured foot corners rectified to 16.319 × 14.60 m. Opening boxes [left,top,right,bottom] from top row down, portal last. Outer brick edges, not projecting cornice tips, constrain width. After revising the concealed right foot and sharing each tier across the bays, planar reprojection of nine modeled centers differs by 0.85–5.29 px. The two post tips near (414,725) and (651,716) stand about 115 px above their feet, roughly half the spacing between posts. Internal fit only, not a test of depth."
     }
   ],
   "fit": {
@@ -147,5 +147,5 @@
       ]
     ]
   },
-  "caveats": "Single 2013 view; no current-condition claim. Ignore seasonal decorations, flag and signage. Lower wall partly concealed. Shutter blades, sash bars, metalwork, greenery, stone profiles, tread count and projection, exact inner door arch, colors, roof break lines and stack outlines inferred. No conjectural openings on the unseen sides or back. Isolated high returns at left not resolved. Stoop and fence stop short of mapped footway, 2.9–3.2 m out."
+  "caveats": "Single 2013 view; no current-condition claim. Ignore seasonal decorations, flag and signage. Lower wall partly concealed. Shutter blades, sash offsets, brick bond, mirrored left return, metalwork, greenery, post recess depths and crest details, stone profiles, tread count and projection, exact inner door arch, colors, roof break lines and stack outlines inferred. No conjectural openings on the unseen sides or back. Isolated high returns at left not resolved. Stoop and fence stop short of mapped footway, 2.9–3.2 m out."
 }

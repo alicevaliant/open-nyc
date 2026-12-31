@@ -78,3 +78,22 @@ test('library: deep glazed entry and three right-wing sashes on the second plane
   }
   near(front(12, 2.5).d, 1.051)
 })
+
+test('library: paired sash planes and a lower meeting rail above the narrower AC', () => {
+  // The right wing recedes slightly behind the entrance plane.
+  const depth = (x, y) => front(x, y).d - (1.344 + 0.03279 * (x - 6.593))
+  for (const x of [8.6, 10.3, 12]) {
+    near(depth(x, 4.16), -0.055)
+    near(depth(x, 3.6), 0.23)
+    near(depth(x, x === 12 ? 3 : 3.13), 0.05)
+  }
+  near(depth(10.3, 2.5), 0.16)
+  near(depth(12.45, 2.5), 0.16)
+  near(depth(12, 3.15), 0.23)
+})
+
+test('library: shield projects over the lintel with a raised rim and recessed field', () => {
+  near(front(3.2, 5.66).d, -0.28, 0.005)
+  near(front(3.58, 5.66).d, -0.35, 0.012)
+  near(front(3.2, 6.04).d, -0.34)
+})

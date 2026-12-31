@@ -35,4 +35,23 @@ test('Lafayette Avenue: pitched nave and short crest above a blind middle arch',
     assert.ok(high.some(([x, h]) => Math.abs(x - axis) < 0.02 && h > 11.95))
   }
   assert.ok(high.every(([x]) => Math.abs(x - 7.33) > 0.6))
+
+  // Probe the packed front elevation along z, not the plan view. Both
+  // scalloped hoods are continuous over their joints; only the taller lower
+  // light is divided. Two separate blind arches meet under the crest.
+  const front = position.slice()
+  for (let i = 0; i < front.length; i += 3) {
+    front[i+1] = position[i+2]
+    front[i+2] = position[i+1]
+  }
+  const depth = indexSurface(front, index)
+  for (const s of [-1,1]) {
+    close(depth(7.33+s*0.627,12.04), 0.265)
+    close(depth(7.33+s*0.74,7.89), 0.265)
+    close(depth(7.33+s*1.073,6.68), 0.035)
+    close(depth(7.33+s*0.27,17.24), 0)
+  }
+  close(depth(7.33,6.41), 0.115)
+  close(depth(7.33,7.52), 0.115)
+  close(depth(7.33,17.15), 0.173)
 })

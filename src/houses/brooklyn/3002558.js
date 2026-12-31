@@ -1,4 +1,7 @@
 import { rowFrame } from '../../row-frame.js'
+import { corniceBands } from '../../kit/cornice.js'
+import { rectReveal } from '../../kit/sash.js'
+import { dividedLight } from '../../kit/windows.js'
 import { TILE } from '../../geo.js'
 
 const pale = 0xe2dbcb, wall = 0xd1c8ba, band = 0xb3a79b, ledge = 0x8d8075
@@ -10,19 +13,14 @@ function elevation({ face, box, length }) {
   function panel(l,b,r,t,z,color,kind = 0) {
     face([[l,b,z],[r,b,z],[r,t,z],[l,t,z]],color,kind)
   }
-  function light(x,b,w,h,n = 1,z = 0) {
+  function light(x,b,w,h) {
     const l = x-w/2, r = x+w/2, t = b+h
-    panel(l-0.09,b-0.08,r+0.09,t+0.13,z+0.026,ledge)
-    panel(l,b,r,t,z+0.046,iron)
-    panel(l+0.085,b+0.09,r-0.085,t-0.09,z+0.066,glass,9.375)
+    panel(l-0.09,b-0.08,r+0.09,t+0.13,0.026,ledge)
+    panel(l,b,r,t,0.046,iron)
+    panel(l+0.085,b+0.09,r-0.085,t-0.09,0.066,glass,9.375)
     const split = b+h*0.62
-    panel(l,split-0.046,r,split+0.046,z+0.089,iron)
-    if (n > 1) panel(l,t-0.71,r,t-0.61,z+0.09,iron)
-    for (let i=1; i<n; i++) {
-      const a = l+i*w/n
-      panel(a-0.062,b,a+0.062,t,z+0.1,iron)
-    }
-    panel(l-0.16,b-0.16,r+0.16,b-0.06,z+0.135,band)
+    panel(l,split-0.046,r,split+0.046,0.089,iron)
+    panel(l-0.16,b-0.16,r+0.16,b-0.06,0.135,band)
   }
   function cornice(l,r,h) {
     box(l,h-2.16,-0.14,r,h-1.91,0.21,band)
@@ -41,20 +39,50 @@ function elevation({ face, box, length }) {
   return { face, box, length, panel, light, cornice }
 }
 
+// In both tiers a fine lower rail sits below a much heavier transom.
+function triple(f,x,w,b,t,rail,transom,z,color) {
+  const l = x-w/2, r = x+w/2
+  f.panel(l,b,r,t,z+0.046,iron)
+  dividedLight(f,l+0.09,b+0.1,r-0.09,t-0.1,z+0.066,color,{
+    trim: iron, edges: false, bars: [{ columns: 3, half: w*0.033, z: z+0.11 }],
+  })
+  f.panel(l,rail-0.035,r,rail+0.035,z+0.09,iron)
+  f.panel(l,transom-0.1,r,transom+0.1,z+0.09,iron)
+}
+
+function streetBase(f,l,r,pairs) {
+  const { box, panel } = f
+  const stone = 0xb8ada1
+  corniceBands(f,l,r,-0.18,[[1.43,0,0.24,base],[1.6,0,0.31,band]])
+  // The twelve rusticated courses stop at the jambs, not across the spandrels.
+  function pier(a,b) {
+    box(a,1.6,0,b,10.72,0.19,ledge)
+    for (let i=0;i<12;i++) {
+      const y = 1.6+i*0.76
+      rectReveal(f,a,y+0.03,b,y+0.73,{ from: 0.19, to: 0.26, color: stone, light: [0.62,0.85,1,0.78] })
+      panel(a,y+0.03,b,y+0.73,0.26,stone)
+    }
+  }
+  let start = l
+  for (const x of pairs) {
+    const a = x-1.44, b = x+1.44
+    pier(start,a)
+    start = b
+    triple(f,x,2.88,1.9,6.16,3.32,4.7,0,0x717981)
+    triple(f,x,2.88,7.76,10.72,8.82,9.94,0,glass)
+    box(a,1.6,0,b,1.9,0.16,band)
+    box(a,6.16,0,b,7.76,0.16,ledge)
+    panel(a+0.16,6.39,b-0.16,7.25,0.18,band)
+    box(a,7.48,0.14,b,7.69,0.23,stone)
+  }
+  pier(start,r)
+  corniceBands(f,l,r,10.72,[[10.94,0,0.34,band],[11.1,0,0.4,pale],
+    [12.21,0,0.15,wall],[12.49,0,0.38,band]])
+}
+
 function wing(f,l,r,pairs,fit,street) {
   const { box, panel, light, cornice } = f
-  if (street) {
-    box(l,-0.18,0,r,1.39,0.12,base)
-    for (let b=1.5;b<12.35;b+=0.69) panel(l,b,r,b+0.048,0.019,ledge)
-    for (const x of pairs) {
-      light(x,1.85,2.76,4.14,3)
-      light(x,7.28,2.76,3.06,3)
-      box(x-1.62,6.93,0,x+1.62,7.19,0.21,band)
-      box(x-1.62,10.45,0,x+1.62,10.63,0.2,pale)
-    }
-    box(l,10.9,0,r,11.08,0.19,pale)
-    box(l,12.21,0,r,12.49,0.38,band)
-  }
+  if (street) streetBase(f,l,r,pairs)
   for (const x of pairs) {
     panel(x-2,12.62,x+2,44.55,0.011,0xc7beb2)
     for (const b of fit.wingSills) {
@@ -88,13 +116,14 @@ function tower(f,fit) {
 }
 
 function colonnade(f,fit) {
-  const { face, box, panel, light } = f
+  const { face, box, panel } = f
   // The back wall at d=3.58 is separate from the shafts, not a flat applique.
   panel(east,-0.1,west,10.76,-recess+0.012,0x8e8072)
   for (let h=1.24; h<10.65; h+=0.74) panel(east,h,west,h+0.037,-recess+0.021,0x60574d)
   for (const u of [22.62,26.77,55.82,59.97]) {
-    light(u,1.67,1.78,3.95,2,-recess)
-    light(u,7.14,1.78,2.58,2,-recess)
+    triple(f,u,1.78,1.67,5.62,2.98,4.3,-recess,0x696762)
+    triple(f,u,1.78,7.14,9.72,8.03,8.97,-recess,glass)
+    box(u-0.91,5.62,-recess,u+0.91,7.14,-recess+0.12,0x9a8979)
   }
   for (const x of [35.07,39.22,43.37,47.52]) {
     panel(x-1.85,0,x+1.85,10.18,-recess+0.052,iron)

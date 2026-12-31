@@ -73,7 +73,7 @@
         640
       ],
       "sha256": "53e433998b4497ba58b446a44a336a584cd7740cd26cf91f139b2b49a4a99a63",
-      "observed": "Plaza façade: five bays either side of five behind portico, attic lights, hooded upper sash, lower grilles, returning iron rails and broad stair. Six fluted shafts with paired volutes, plain tympanum, dentilled cornice. Rising above: square stage, open arched bell stage, dial, green dome and small gold figure. Fountain, flag and trees obscure parts. Tall building behind is separate."
+      "observed": "Plaza façade: five bays either side of five behind portico, attic lights, hooded upper sash, lower grilles, returning iron rails and broad stair. The left door shows four tall lights between short panels; the wider centre reads blue-grey without clear divisions. A pair of thin dark bands crosses each shaft just above the base. Six fluted shafts with paired volutes, plain tympanum, dentilled cornice. Rising above: square stage, open arched bell stage, dial, green dome and small gold figure. Fountain, flag and trees obscure parts. Tall building behind is separate."
     }
   ],
   "fit": {
@@ -96,6 +96,7 @@
       28.2,
       31.4
     ],
+    "entrances": [1.9, 2.24, 1.9],
     "columns": [
       0.67,
       3.99,
@@ -107,6 +108,7 @@
   },
   "caveats": [
     "Partial plaza elevation. Side and rear openings not surveyed; simplified roof intersections. Hidden right bay, lower openings behind fountain, stair width, capital detail, belfry, dome and gilt silhouette estimated. No flag or plaza furnishings added.",
+    "Door widths estimated against the bay spacing. The right door repeats the partly visible pattern of the left; centre material unknown. Recess depth, stone tone under the portico and collar profile inferred.",
     "Photograph EXIF date 31 July 2009 (clock reads 00:07 despite daylight; local time uncertain), uploaded 16 November 2009. Commons description reports 1849 completion; city record lists 1920. No construction chronology or present condition inferred."
   ]
 }

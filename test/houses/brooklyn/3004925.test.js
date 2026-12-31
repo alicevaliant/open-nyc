@@ -61,6 +61,36 @@ test('rank of three short lights, tall middle sashes, lower shutters flanking de
   close(front(8, 14.5).d, -0.65)
 })
 
+test('recessed, tapered gateposts carry short slotted caps and taller leaf crests', () => {
+  for (const x of [6.41, 10.03]) {
+    close(front(x, 0.4).d, -2.507)
+    close(front(x + 0.105, 0.34).d, -2.507)
+    close(front(x + 0.105, 1).d, -2.571)
+    close(front(x, 1.25).d, -2.535)
+    close(front(x + 0.177, 1.25).d, -2.599)
+    close(front(x, 1.56).d, -2.581)
+    close(top(x, -2.35).h, 1.818)
+  }
+})
+
+test('three stepped sashes and two unequal wood panels in each entrance return', () => {
+  for (const x of [3.55, 8.22, 12.83]) {
+    const lower = front(x, 6.99).d
+    for (let i = 0; i < 3; i++) {
+      const y = 6.99 + i * 2.65 / 3
+      close(front(x, y).d, lower - i * 0.029)
+      close(front(x + 0.7, y).d, lower - i * 0.029 - 0.059)
+    }
+  }
+  for (const side of [-1, 1]) {
+    const jamb = h => side * (probe([8.22, h, 0.37], [side, 0, 0]).x - 8.22)
+    close(jamb(2.2), 1.048)
+    close(jamb(2.66), 0.992)
+    close(jamb(3.8), 1.048)
+    close(jamb(4.09), 0.944)
+  }
+})
+
 test('flight rises between the ironwork; no triangles across mapped footway', () => {
   for (let i = 0; i < 10; i++) close(probe([8.22, 2, -2.34 + 0.217 * i], [0, -1, 0]).h, (i + 1) * 0.176)
   assert.ok(index.length / 3 < 9000)

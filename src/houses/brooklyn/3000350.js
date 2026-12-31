@@ -1,5 +1,7 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { bars } from '../../kit/bars.js'
+import { roundel } from '../../kit/roundels.js'
 import { TILE } from '../../geo.js'
 
 // The hipped west wing extends past a much lower court. Depth is positive inward.
@@ -66,10 +68,10 @@ function shaft(f, x, y, h) {
     f.face([[x + u - 0.13, h + 0.18, 0.72], [x + u, h - 0.21, 0.56], [x + u + 0.13, h + 0.18, 0.72]], ash)
 }
 
-function wreath(f, x, y, r, z, eye = false) {
+function wreath(f, x, y, r, z) {
   const p = (i, radius, d) => [x + r * radius * Math.cos(i * Math.PI / 10), y + r * radius * Math.sin(i * Math.PI / 10), d]
   for (let i = 0; i < 20; i++) {
-    f.face([p(i, 0.65, z), p(i + 1, 0.65, z), [x, y, z]], eye ? recess : ash)
+    f.face([p(i, 0.65, z), p(i + 1, 0.65, z), [x, y, z]], ash)
     f.face([p(i, 0.65, z), p(i, 0.76, z + 0.21), p(i + 1, 0.76, z + 0.21), p(i + 1, 0.65, z)], shade)
     f.face([p(i, 0.76, z + 0.21), p(i, 1, z + 0.17), p(i + 1, 1, z + 0.17), p(i + 1, 0.76, z + 0.21)], light)
     f.face([p(i, 0.95, z + 0.18), p(i + 0.5, i % 2 ? 1.42 : 1.21, z), p(i + 1, 0.95, z + 0.18)], i % 2 ? trim : light)
@@ -99,6 +101,39 @@ function hood(f, x) {
   for (const u of [-0.8, 0.8]) f.face([[x + u, 3.09, 0], [x + u, 3.09, 0.8], p(u, 0), [x + u, 4.25, 0]], 0xae432b)
 }
 
+// The adjacent sash reveals finish at z = 0.20. Join them with brick piers
+// that flare out into stone where they meet the common sill and lintel.
+function middle(f, x, y) {
+  const h = y + 2.37
+  for (const u of [x - 2.21, x, x + 2.21]) sash(f, u, y, h, 1.19)
+  f.box(x - 3.16, y - 0.14, 0, x + 3.16, y, 0.26, trim)
+  const keyed = y < 14, head = keyed ? h + 0.59 : 16.75
+  const lower = (u) => [u, h, 0.2], upper = (u) => [u, head, 0.18]
+  let left = lower(x - 2.955), top = upper(x - 3.15)
+  for (const u of [x - 1.105, x + 1.105]) {
+    panel(f, u - 0.36, y + 0.25, u + 0.36, h - 0.21, 0.2, 0xc09069)
+    for (const [base, inner, d] of [[y, y + 0.25, 0.25], [h, h - 0.21, 0.2]]) {
+      const a = [u - 0.445, base, d], b = [u + 0.445, base, d]
+      const l = [u - 0.36, inner, 0.2], r = [u + 0.36, inner, 0.2]
+      f.face([a, b, r, l], trim)
+      f.face([l, [a[0], base, 0.1], a], ash)
+      f.face([r, b, [b[0], base, 0.1]], shade)
+    }
+    if (keyed) {
+      f.face([left, lower(u - 0.36), upper(u - 0.16), top], ash)
+      left = lower(u + 0.36)
+      top = upper(u + 0.16)
+      f.face([lower(u - 0.36), left, top, upper(u - 0.16)], trim)
+    }
+  }
+  f.face([left, lower(x + 2.955), upper(x + 3.15), top], ash)
+  if (keyed) f.face([upper(x - 3.15), upper(x + 3.15), [x + 3.15, head, 0], [x - 3.15, head, 0]], wall)
+  for (const s of [-1, 1]) {
+    const a = lower(x + 2.955 * s), b = upper(x + 3.15 * s)
+    f.face([a, b, [b[0], head, 0], [a[0], h, 0]], shade)
+  }
+}
+
 function elevation(f, centers, bottom, south) {
   const { box } = f
   for (const x of bottom) {
@@ -106,9 +141,8 @@ function elevation(f, centers, bottom, south) {
       sash(f, u, 2.07, 4.92, 1.16)
       if (south ? x < 20 : x > 19) hood(f, u)
       f.face([[u - 0.62, 4.91, 0.16], [u + 0.62, 4.91, 0.16], [u + 0.93, 5.84, 0.18], [u - 0.93, 5.84, 0.18]], ash)
-      for (const y of [6.32, 10.12, 14.09]) sash(f, u, y, y + 2.37, 1.19)
     }
-    for (const y of [6.32, 10.12, 14.09]) box(x - 3.16, y - 0.14, 0, x + 3.16, y, 0.26, trim)
+    for (const y of [6.32, 10.12, 14.09]) middle(f, x, y)
   }
   for (const x of centers) {
     for (const u of [x - 2.16, x, x + 2.16]) {
@@ -152,6 +186,32 @@ function bend(f) {
   return { face, box, length: 6.5 }
 }
 
+// Unlike the small medallions on the straight walls the corner eye has
+// a real aperture. The lower leaves spread past the moulded rim.
+function eye(f) {
+  const x = 3.25, y = 27.17
+  roundel(f, { x, y, segments: 20 }, ({ disc, radial }) => {
+    disc(0.56, 0.08, glass, 9.375, 0.74)
+    radial(0.56, 0.08, 0.63, 0.15, recess)
+    radial(0.63, 0.15, 0.65, 0.49, shade)
+    radial(0.65, 0.49, 0.76, 0.55, light)
+    radial(0.76, 0.55, 0.85, 0.34, ash)
+    radial(0.85, 0.34, 1.03, 0.43, trim)
+    radial(1.03, 0.43, 1.13, 0, ash)
+  })
+  for (const s of [-1, 1]) {
+    const p = (u, v, d) => [x + s * u, y + v, d]
+    for (const [u, v] of [[1.53, -1.19], [1.46, -0.58], [1.39, 0.11], [1.45, 0.81]]) {
+      const a = p(u - 0.61, v - 0.34, 0), b = p(u - 0.35, v, 0.44)
+      f.face([a, p(u, v, 0.07), b], trim)
+      f.face([b, p(u, v, 0.07), p(u - 0.43, v + 0.32, 0)], light)
+    }
+    f.face([p(0, 1.44, 0.54), p(1.38, 0.79, 0.18), p(0, 0.87, 0.49)], trim)
+    f.face([p(0, -1.4, 0.48), p(1.32, -0.99, 0.2), p(0, -0.89, 0.51)], light)
+  }
+  f.box(x - 0.23, y + 0.97, 0, x + 0.23, y + 1.49, 0.59, ash)
+}
+
 function doorway(f) {
   for (let i = 0; i < 10; i++) {
     const a = 0.65 * i, b = a + 0.65
@@ -165,7 +225,14 @@ function doorway(f) {
     }
   }
   for (const x of [1.84, 4.66]) shaft(f, x, 18.4, 24.43)
-  wreath(f, 3.25, 27.64, 1.4, 0.33, true)
+  eye(f)
+  // Paired consoles between the corner lights and at their shoulders.
+  for (const x of [1.96, 4.71, 6.23]) {
+    bars(f, { x, count: 2, first: -0.5, pitch: 0.29 }, [
+      [0.1, 15.67, 16.49, 0, 0.22, trim],
+      [0.12, 16.39, 16.95, 0.08, 0.39, light],
+    ])
+  }
   for (const x of [2.69, 3.81]) sash(f, x, 1.05, 4.42, 0.93, 0.18)
   for (let i = 0; i < 6; i++) {
     const y = 1.05 - 0.175 * i, d = 0.44 + 0.29 * i

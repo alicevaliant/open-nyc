@@ -1,4 +1,7 @@
-import { rowFrame } from '../../row-frame.js'
+import { brickFace, rowFrame } from '../../row-frame.js'
+import { archHead } from '../../kit/arches.js'
+import { bars } from '../../kit/bars.js'
+import { trimBands } from '../../kit/trim.js'
 import { panel } from '../../kit/panel.js'
 
 const brick = 0x825245, russet = 0x894536, dark = 0x512f2c, ash = 0x78554a
@@ -6,8 +9,8 @@ const stone = 0xe6cb9f, gold = 0xd8af74, frame = 0x392f2b, glass = 0x38434a
 const tau = 2 * Math.PI
 
 // Pointed heads are two intersecting arcs, unlike the window rims within them.
-function arch(f, x, base, spring, r, rise, z, color, pointed = false, rim = 0.12) {
-  const n = pointed ? 20 : 10, depth = z + rim * 0.66
+function arch(f, x, base, spring, r, rise, z, color, pointed = false, rim = 0.12, cheek = dark, depth = z + rim * 0.66) {
+  const n = pointed ? 20 : 10
   const angle = pointed ? Math.PI / 3 : Math.PI / 2
   const at = (j, extra, d) => {
     const a = angle * (1 - Math.abs(2 * j / n - 1))
@@ -17,13 +20,13 @@ function arch(f, x, base, spring, r, rise, z, color, pointed = false, rim = 0.12
   const kind = color === glass ? 9.375 : 0
   if (spring > base) {
     panel(f, x - r, base, x + r, spring, z, color, kind)
-    for (const a of [x - r - rim, x + r]) f.box(a, base, z - 0.02, a + rim, spring, depth, dark)
+    for (const a of [x - r - rim, x + r]) f.box(a, base, z - 0.02, a + rim, spring, depth, cheek)
   }
   for (let i = 0; i < n; i++) {
     const a = at(i, 0, z), b = at(i + 1, 0, z)
     f.face([[x, spring, z], a, b], color, kind)
     const c = at(i, 0, depth), d = at(i + 1, 0, depth)
-    f.face([a, b, d, c], dark)
+    f.face([a, b, d, c], cheek)
     f.face([c, d, at(i + 1, rim, depth), at(i, rim, depth)], i % 2 ? russet : dark)
     f.face([at(i, rim, depth), at(i + 1, rim, depth), at(i + 1, rim, z - 0.06), at(i, rim, z - 0.06)], dark)
   }
@@ -89,10 +92,27 @@ function podium(f, end, bays) {
   }
 }
 
-function corner(f, x) {
-  arch(f, x, 4.62, 6.3, 0.41, 0.53, 0.084, glass, true, 0.16)
-  arch(f, x, 9.13, 10.62, 0.34, 0.49, 0.078, glass, true)
-  for (const y of [8.8, 12.07, 12.34]) f.box(x - 1.52, y, -0.05, x + 1.52, y + 0.13, 0.128, dark)
+function corner(f, x, r = x + 1.52) {
+  const l = x - 1.52
+  const fired = 0x974d3c
+  // The lower recess has broad red cheeks; the upper one sits in a lighter panel.
+  panel(f, l, 4.62, r, 17.39, 0.014, 0x916150, brickFace)
+  panel(f, x - 1.06, 8.89, Math.min(r, x + 1.06), 11.94, 0.036, 0xa47a60, brickFace)
+  arch(f, x, 4.68, 6.28, 0.4, 0.55, 0.054, glass, true, 0.225, fired, 0.25)
+  arch(f, x, 8.94, 10.65, 0.34, 0.55, 0.064, glass, true, 0.118, ash, 0.174)
+  panel(f, x - 0.4, 5.8, x + 0.4, 5.88, 0.104, frame)
+  f.box(x - 0.63, 4.62, 0, x + 0.63, 4.68, 0.27, ash)
+  trimBands(f, l, r, [
+    [8.78, 8.94, 0, -0.05, 0.148, dark],
+    [11.93, 12.09, 0, -0.05, 0.148, dark],
+    [12.09, 12.4, 0, -0.05, 0.075, frame],
+    [12.4, 12.52, 0, -0.05, 0.209, dark],
+    [17.24, 17.37, 0, 0, 0.13, dark],
+    [17.37, 17.45, 0, 0, 0.19, 0x51635a],
+  ])
+  bars(f, { x: l, count: 6, span: r - l, first: 0.5 }, [[0.146, 12.09, 12.4, 0.066, 0.172, 0xac8266]])
+  f.box(x - 1.1, 12.52, 0, Math.min(r, x + 1.1), 14.32, 0.055, fired)
+  panel(f, x - 0.98, 12.66, Math.min(r, x + 0.98), 14.18, 0.075, 0x865042, brickFace)
 }
 
 function avenue(f) {
@@ -140,7 +160,7 @@ function avenue(f) {
 
 function coney(f) {
   podium(f, f.length, [4.54, 6.1, 7.68, 9.26])
-  corner(f, 1.55)
+  corner(f, 1.55, 2.36)
   corner(f, 13.55)
   f.box(2.36, 4.53, -0.24, 11.99, 17.88, 0.036, ash)
   for (const x of [2.77, 11.42]) border(f, x, x, 4.62, 17.39)
@@ -157,9 +177,42 @@ function coney(f) {
   wheel(f, 7.72, 8.055, 0.43, 0xb1b3aa)
 }
 
-function turret(f, x, d, sides, profile) {
+// Facet centres face the street axes. The pale band breaks at the ribs;
+// above it the dark core shows through two short arched recesses per flat.
+function shaftDetails(f, center, d) {
+  const half = Math.PI / 8, bottom = 21.97, top = 22.92, trim = 0x604642
+  for (let i = 0; i < 8; i++) {
+    const a = i * tau / 8, c = Math.cos(a), s = Math.sin(a)
+    function facet(radius) {
+      const plane = radius * Math.cos(half)
+      return {
+        face(points, color) {
+          f.face(points.map(([u, y, z]) => [center + c * (plane + z) - s * u, y, -d + s * (plane + z) + c * u]), color)
+        },
+      }
+    }
+    const band = facet(1.33)
+    panel(band, -0.441, 17.87, 0.441, 18.49, 0.018, 0xc4aa82)
+    const crown = facet(1.54), edge = 1.54 * Math.sin(half)
+    const spring = 22.59, r = 0.188, back = -0.112
+    for (const x of [-edge / 2, edge / 2]) {
+      archHead(crown, { x, spring, radius: r, rise: 0.228, segments: 4 }, (head) => {
+        head.band(0, back, 0, 0, frame)
+        head.spandrel(top, trim)
+      })
+      for (const u of [x - r, x + r]) {
+        crown.face([[u, bottom, back], [u, bottom, 0], [u, spring, 0], [u, spring, back]], frame)
+      }
+    }
+    for (const [l, h] of [[-edge, -edge / 2 - r], [r - edge / 2, edge / 2 - r], [edge / 2 + r, edge]]) {
+      panel(crown, l, bottom, h, top, 0, trim)
+    }
+  }
+}
+
+function turret(f, x, d, sides, profile, offset = 0) {
   for (let j = 0; j < sides; j++) {
-    const point = (i, [y, r]) => [x + r * Math.cos(i * tau / sides), y, -d + r * Math.sin(i * tau / sides)]
+    const point = (i, [y, r]) => [x + r * Math.cos((i + offset) * tau / sides), y, -d + r * Math.sin((i + offset) * tau / sides)]
     for (let k = 1; k < profile.length; k++) {
       const a = profile[k - 1], b = profile[k]
       f.face([point(j, a), point(j + 1, a), point(j + 1, b), point(j, b)], b[2], 0, 0.87 + Math.sin(tau * j / sides) * 0.13)
@@ -177,11 +230,13 @@ export function draw(batch, { ring }) {
   avenue(f)
   coney(walls[3])
   turret(f, 1.19, 1.29, 8, [
-    [16.9, 1.49], [17.72, 1.44, dark], [17.81, 1.33, ash], [18.55, 1.33, 0xc4aa82],
-    [18.69, 1.36, frame], [21.95, 1.29, 0x473635], [22.28, 1.51, dark], [22.41, 1.55, frame],
-    [23.15, 1.53, dark], [23.32, 1.64, frame], [23.58, 1.65, dark], [23.74, 1.49, frame],
+    [16.9, 1.49], [17.72, 1.44, dark], [17.81, 1.33, ash], [18.55, 1.33, frame],
+    [18.69, 1.36, frame], [21.63, 1.29, 0x473635], [21.86, 1.51, dark], [21.97, 1.55, frame],
+    [21.98, 1.43, frame], [22.91, 1.43, 0x241e20], [22.92, 1.54, frame],
+    [23.32, 1.64, frame], [23.58, 1.65, dark], [23.74, 1.49, frame],
     [24.26, 1.29, 0x473635], [24.84, 0.42, 0x372e2e],
-  ])
+  ], 0.5)
+  shaftDetails(f, 1.19, 1.29)
   const green = 0x60998f
   turret(f, 1.35, 13.33, 16, [
     [16.9, 1.46], [19.68, 1.46, ash], [19.85, 1.68, dark], [20.03, 1.71, 0x3e716a],

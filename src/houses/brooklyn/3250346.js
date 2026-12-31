@@ -1,6 +1,7 @@
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { archHead } from '../../kit/arches.js'
 import { bars } from '../../kit/bars.js'
 import { trimBands } from '../../kit/trim.js'
 import { rakeBands } from '../../kit/rake.js'
@@ -133,6 +134,52 @@ function portal(f, x, middle) {
   }
 }
 
+// Jay Street: two shafts over each broad plinth, with a deeper cornice
+// spanning both pairs. The arch steps back behind their leading edges.
+function centerBay(f) {
+  const x = 7.63, spring = 9.02, radius = 1.19
+  const left = x - radius, right = x + radius
+  panel(f, left, 5.39, right, spring, 0.085, glass, 9.375)
+  for (const h of [5.85, 6.81, 7.77, 8.73, spring]) panel(f, left, h - 0.035, right, h + 0.035, 0.11, iron)
+  archHead(f, { x, spring, radius, segments: 16 }, a => {
+    a.fan(0.085, glass, 9.375)
+    a.band(0, 0.085, 0, 0.36, shade)
+    a.band(0, 0.36, 0.08, 0.36, shade)
+    a.band(0.08, 0.36, 0.28, 0.36, wall)
+    a.band(0.28, 0.36, 0.34, 0.4, sill)
+    a.band(0.34, 0.4, 0.34, 0, shade)
+  })
+  trimBands(f, x, x, [
+    [10.2, 10.54, 0.17, 0.28, 0.52, sill],
+    [10.49, 10.61, 0.23, 0.32, 0.57, stone],
+  ])
+  for (const sign of [-1, 1]) {
+    const jamb = x + sign * (radius + 0.14)
+    trimBands(f, jamb, jamb, [
+      [5.39, 8.92, 0.14, 0, 0.36, wall],
+      [8.78, 8.94, 0.16, 0.28, 0.41, sill],
+      [8.93, spring, 0.19, 0, 0.46, stone],
+    ])
+    const axis = x + sign * 2.18
+    trimBands(f, axis, axis, [
+      [5.24, 5.42, 0.79, 0, 0.69, stone],
+      [5.41, 5.62, 0.73, 0, 0.62, sill],
+    ])
+    bars(f, { x: axis, count: 2, first: -0.5, pitch: 0.72 }, [
+      [0.31, 5.6, 5.73, 0, 0.57, stone],
+      [0.27, 5.7, 10.86, 0, 0.52, wall],
+      [0.29, 10.78, 10.99, 0, 0.56, stone],
+      [0.34, 10.97, 11.13, 0, 0.63, sill],
+    ])
+  }
+  trimBands(f, x, x, [
+    [11.06, 11.3, 2.96, 0.24, 0.68, stone],
+    [11.28, 11.85, 2.91, 0, 0.61, shade],
+    [11.82, 12.15, 3.02, 0.31, 0.76, metal],
+    [12.12, 12.27, 3.08, 0.48, 0.91, stone],
+  ])
+}
+
 function front(f) {
   const { box, length: w } = f
   for (let i = 1; i < 9; i++) panel(f, 0, i * 0.46, w, i * 0.46 + 0.038, 0.027, shade)
@@ -149,14 +196,21 @@ function front(f) {
   for (const x of [2.8, 7.85, 12.6]) portal(f, x, x === 7.85)
   for (const x of [2.74, 12.49]) {
     panel(f, x - 0.9, 5.39, x + 0.9, 9.43, 0.08, glass, 9.375)
-    for (let i = 1; i < 5; i++) panel(f, x - 0.9, 5.36 + i * 0.81, x + 0.9, 5.43 + i * 0.81, 0.105, iron)
+    for (let i = 0; i < 5; i++) panel(f, x - 0.9, 5.8 + i * 0.81, x + 0.9, 5.87 + i * 0.81, 0.105, iron)
     for (const a of [x - 1.14, x + 0.9]) box(a, 5.39, 0, a + 0.24, 9.91, 0.24, stone)
     box(x - 1.14, 9.43, 0, x + 1.14, 10.09, 0.25, stone)
     box(x - 0.21, 9.48, 0.22, x + 0.21, 10.09, 0.34, sill)
-    box(x - 1.33, 10.08, 0, x + 1.33, 10.28, 0.45, sill)
+    bars(f, { x, count: 2, first: -0.5, pitch: 1.91 }, [
+      [0.11, 5.04, 5.25, 0, 0.22, sill],
+      [0.16, 5.15, 5.24, 0, 0.29, stone],
+      [0.18, 9.73, 10.08, 0.19, 0.38, stone],
+    ])
+    trimBands(f, x, x, [
+      [10.05, 10.22, 1.2, 0, 0.43, sill],
+      [10.2, 10.32, 1.36, 0, 0.56, stone],
+    ])
   }
-  opening(f, 7.63, 5.39, 9.02, 1.19, 0.085, shade, 0.24)
-  for (const x of [5.3, 9.92]) pier(f, x, 5.26, 11.09, 0.43, 0.34, wall)
+  centerBay(f)
   for (const x of [0.46, w - 0.46]) {
     for (const y of [3.79, 10.64]) {
       box(x - 0.23, y - 0.38, 0, x + 0.23, y + 0.4, 0.18, sill)
@@ -166,10 +220,10 @@ function front(f) {
       }
     }
   }
-  pediment(f, 7.75, 12.18, 3.09, 1.18, 0.74)
+  pediment(f, 7.75, 12.26, 3.09, 1.18, 0.95)
   bars(f, { x: 7.75, first: -9, count: 19, pitch: 0.29 }, i => {
-    const y = 13.14 - 0.108 * Math.abs(i - 9)
-    return [[0.065, y, y + 0.12, 0.68, 0.79, stone]]
+    const y = 13.22 - 0.108 * Math.abs(i - 9)
+    return [[0.065, y, y + 0.12, 0.91, 1.03, stone]]
   })
 }
 

@@ -1,5 +1,9 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { lancetHalf } from '../../kit/lancet.js'
+import { rakeBands } from '../../kit/rake.js'
+import { turned } from '../../kit/profiles.js'
+import { archHead } from '../../kit/arches.js'
 
 // Queen of All Saints. The rectified view resolves the Lafayette wall, not
 // the rear or the full returns. Heights here are above a level sidewalk.
@@ -59,15 +63,73 @@ function lights(f, x, y, h, spacing, z) {
   box(x - w, h, z, x + w, h + 0.135, z + 0.24, wall)
 }
 
+// Above the spring, the five arch orders sit inside a separate straight rake.
+// Fill only the spandrels: the crest overlaps the window sill behind it.
+function portal(f) {
+  const { face } = f
+  const spring = 4.65, crest = 12.12, shoulder = 6.7, half = 3.415
+  const rise = 10.505 - spring, segments = 10
+  for (const side of [-1, 1]) {
+    const at = r => axis + side * r
+    const edge = at(half)
+    lancetHalf(f, { x: axis, spring, side, radius: half, rise, segments }, ({ band }) => {
+      for (let i = 0; i < 5; i++) {
+        const r = -0.33 * i, front = 1.22 - 0.167 * i
+        band(r, front - 0.17, r, front - 0.05, shade)
+        band(r, front - 0.05, r - 0.07, front, wall)
+        band(r - 0.07, front, r - 0.2, front, cut)
+        band(r - 0.2, front, r - 0.2, front - 0.337, shade)
+        if (i < 4) band(r - 0.2, front - 0.337, r - 0.33, front - 0.337, base)
+      }
+    })
+    const inset = 4 * 0.33 + 0.2
+    lancetHalf(f, { x: axis, spring, side, radius: half - inset, rise: rise - inset, segments },
+      ({ fan }) => fan(0.342, glass, 9.375))
+    const point = i => {
+      const t = i / segments, u = 1 - t * t
+      return [[at(half * u), spring + rise * t, 1.05],
+        [at(half * u), crest + (shoulder - crest) * u, 1.05]]
+    }
+    for (let i = 0; i < segments; i++) {
+      const [a, b] = point(i), [c, d] = point(i + 1)
+      face([a, c, d, b], wall)
+    }
+    face([[edge, spring, 0], [edge, shoulder, 0], [edge, shoulder, 1.05], [edge, spring, 1.05]], shade)
+    rakeBands(f, [edge, shoulder], [axis, crest], [
+      [-0.56, -0.36, 1.12, shade], [-0.36, -0.18, 1.18, wall], [-0.18, 0.08, 1.28, cut],
+    ], { back: 0 })
+    // Splayed plinth, backing and spring course in section, inner to outer jamb.
+    const row = (y, z) => [[at(1.88), y, z], [edge, y, z + 0.78]]
+    let prev = row(1.5, 0.52)
+    for (const [y, z, color] of [[2.36, 0.52, wall], [2.48, 0.59, cut], [2.48, 0.34, base],
+      [4.4, 0.34, wall], [4.4, 0.59, shade], [4.55, 0.59, cut], [spring, 0.52, wall]]) {
+      const next = row(y, z)
+      face([prev[0], prev[1], next[1], next[0]], color)
+      if (y !== prev[0][1]) {
+        for (const i of [0, 1]) {
+          const [u, h] = prev[i]
+          face([prev[i], next[i], [u, y, 0.22], [u, h, 0.22]], shade)
+        }
+      }
+      prev = next
+    }
+    face([prev[0], prev[1], [edge, spring, 0.22], [at(1.88), spring, 0.22]], shade)
+    for (let i = 0; i < 5; i++) {
+      turned(f, at(3.31 - i * 0.33), 1.128 - i * 0.167, {
+        segments: 8, color: cut,
+        profile: [[2.48, 0.13], [2.67, 0.092], [4.18, 0.092], [4.4, 0.145]],
+      })
+    }
+  }
+  pin(f, axis, crest - 0.25, 1.01, 1.18)
+}
+
 function entrance(f) {
   const { box, face } = f, x = axis
   for (let i = 0; i < 10; i++) {
     box(x - 3.4, -0.2, 0.06, x + 3.4, 1.5 - i * 0.15, 1.5 + i * 0.285, base)
   }
-  for (let i = 0; i < 5; i++) {
-    const z = 1.01 - 0.167 * i
-    lancet(f, x, 1.5, 4.65, 10.4 - i * 0.39, 3.31 - i * 0.33, z, i === 4 ? glass : shade, cut, 0.21, i === 4 ? z : 0.17 + 0.01 * i)
-  }
+  portal(f)
   for (const sign of [-1, 1]) {
     const u = x + sign * 0.95
     box(u - 0.95, 1.5, 0.35, u + 0.95, 4.54, 0.41, dark)
@@ -110,6 +172,37 @@ function pin({ face, box }, x, y, z, h) {
   for (let i = 0; i < 4; i++) face([p[i], p[(i + 1) % 4], [x, y + h, z + 0.05]], cut)
 }
 
+// The four low lights have shallow round heads, not the pointed heads above.
+function lowerLights(f, x) {
+  const { box } = f
+  for (const a of [x - 1.85, x + 1.85]) {
+    panel(f, a - 0.54, 2.83, a + 0.54, 4.51, 0.055, dark)
+    archHead(f, { x: a, spring: 4.51, radius: 0.54, rise: 0.35, segments: 10 }, ({ fan, band }) => {
+      fan(0.055, dark)
+      band(0, 0.055, 0, 0.18, shade)
+      band(0, 0.18, 0.12, 0.18, cut)
+      band(0.12, 0.18, 0.12, 0, wall)
+    })
+    for (const l of [a - 0.66, a + 0.54]) box(l, 2.79, 0, l + 0.12, 4.51, 0.18, cut)
+    box(a - 0.68, 2.68, 0, a + 0.68, 2.83, 0.23, cut)
+    panel(f, a - 0.4, 2.96, a + 0.4, 4.27, 0.076, glass, 9.375)
+    for (let i = -2; i <= 2; i++) {
+      const u = a + i * 0.173
+      panel(f, u - 0.023, 2.9, u + 0.023, 4.35, 0.1, dark)
+    }
+    panel(f, a - 0.44, 3.56, a + 0.44, 3.68, 0.12, dark)
+    panel(f, a - 0.54, 0.37, a + 0.54, 1.23, 0.052, dark)
+  }
+  panel(f, x - 0.46, 3.2, x + 0.46, 4.44, 0.094, cut)
+  archHead(f, { x, spring: 4.44, radius: 0.46, rise: 0.35, segments: 8 }, ({ fan, band }) => {
+    fan(0.094, cut)
+    band(0, 0.094, 0.06, 0.12, wall)
+    band(0.06, 0.12, 0.06, 0, shade)
+  })
+  for (const l of [x - 0.52, x + 0.46]) box(l, 3.2, 0, l + 0.06, 4.44, 0.12, wall)
+  box(x - 0.55, 3.12, 0, x + 0.55, 3.22, 0.19, base)
+}
+
 function front(f) {
   const { box, length: w } = f
   for (let y = 0.45; y < 19; y += 0.5) panel(f, 0, y, w, y + 0.015, 0.009, 0xaba293)
@@ -123,15 +216,7 @@ function front(f) {
       lights(f, x, y, h, 1.17, 0.053)
     }
     if (x === axis) continue
-    for (const a of [x - 1.85, x + 1.85]) {
-      lancet(f, a, 2.83, 4.69, 5.04, 0.54, 0.075, dark, cut, 0.13)
-      panel(f, a - 0.39, 2.94, a + 0.39, 4.45, 0.094, glass, 9.375)
-      panel(f, a - 0.54, 0.37, a + 0.54, 1.23, 0.052, dark)
-      for (let i = -2; i <= 2; i++) {
-        const u = a + i * 0.173
-        panel(f, u - 0.023, 2.9, u + 0.023, 4.53, 0.11, dark)
-      }
-    }
+    lowerLights(f, x)
     gable(f, x, 20.07, 21.27, 24.37, 1.36, 0.15)
     lancet(f, x, 20.21, 21.22, 22.59, 0.87, 0.17, shade, cut, 0.11)
     lancet(f, x, 20.25, 21.13, 22.25, 0.66, 0.19, wall, cut, 0.08)

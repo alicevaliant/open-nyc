@@ -1,17 +1,13 @@
-import { rowFrame } from '../../row-frame.js'
+import { brickFace, rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
-import { wallPlan } from '../../facades.js'
+import { traceryBar } from '../../kit/rake.js'
+import { sashFrame } from '../../kit/sash.js'
+import { dividedLight } from '../../kit/windows.js'
 import { TILE } from '../../geo.js'
 
 // Slice the brick field at each change of jamb so the glass can sit behind it.
-function facade(m, f, [a, b], holes, top, base, brick, stone) {
-  const w = f.length, unit = TILE / 4096
-  const bond = wallPlan(w, top, 1, w, 0, 1920, 'blank').code
-  const vertex = (x, y, low) => m.vertex(
-    (a[0] + (b[0] - a[0]) * x / w) * unit, y - 0.68,
-    (a[1] + (b[1] - a[1]) * x / w) * unit,
-    low ? stone : brick, low ? 1 : 3, low ? 0 : bond, x / 2.39,
-  )
+function facade(f, holes, top, base) {
+  const w = f.length
   let y = -0.6
   const levels = new Set([base, top, ...holes.flatMap(([,s,,t]) => [s,t])])
   for (const h of [...levels].sort((p,q) => p-q)) {
@@ -20,7 +16,7 @@ function facade(m, f, [a, b], holes, top, base, brick, stone) {
     xs.sort((p,q) => p-q)
     for (let i=0; i<xs.length; i+=2) {
       const l=xs[i], r=xs[i+1]
-      m.quad(vertex(l,y,low),vertex(r,y,low),vertex(r,h,low),vertex(l,h,low))
+      panel(f,l,y,r,h,0,low ? ashlar : 0xbfae8b,low ? 0 : brickFace)
     }
     y = h
   }
@@ -41,14 +37,32 @@ function sash(f, hole) {
   const [l,b,r,t,row,side] = hole, x=(l+r)/2, y=(b+t)/2
   const casement = !row && !side, frame = casement ? 0xf1ecdd : metal
   reveal(f,hole,-0.21,shade)
-  panel(f,l,b,r,t,-0.21,row>=4 ? 0x526575 : 0x354654,9.375)
-  for(const u of [l,r-0.064]) f.box(u,b,-0.21,u+0.064,t,-0.072,frame)
-  for(const h of [b,t-0.075,y-0.045]) f.box(l,h,-0.205,r,h+0.075,-0.104,frame)
-  if(!side || row<=1) f.box(x-0.045,b,-0.204,x+0.045,t,-0.071,frame)
-  if(row<=1 || row===6 && !side) {
-    for(const u of [x-(r-l)/4,x+(r-l)/4]) panel(f,u-0.016,b,u+0.016,t,-0.143,frame)
-    for(const v of [(b+y)/2,(t+y)/2]) panel(f,l,v-0.024,r,v+0.024,-0.147,frame)
+  if(casement) {
+    // The pale doors meet below a separate, shallow transom.
+    const rail=6.69
+    dividedLight(f,l,b,r,rail,-0.21,0x354654,{
+      trim:frame, edges:false,
+      bars:[{columns:4,z:-0.14,half:0.022},{rows:4,z:-0.154,half:0.023}],
+    })
+    dividedLight(f,l,rail,r,t,-0.21,0x354654,{
+      trim:frame, edges:false, bars:[{columns:5,z:-0.14,half:0.022}],
+    })
+    f.box(x-0.056,b,-0.204,x+0.056,rail,-0.071,frame)
+    f.box(l,rail-0.064,-0.205,r,rail+0.064,-0.055,frame)
+  } else {
+    panel(f,l,b,r,t,-0.21,row>=4 ? 0x526575 : 0x354654,9.375)
+    if(!side || row<=1) f.box(x-0.045,b,-0.204,x+0.045,t,-0.071,frame)
+    // The two flanking tall pairs show unequal tiers, not quartered panes.
+    const rails = row===6 && !side ? [29.14,30.41,31.24] : [y]
+    for(const h of rails) f.box(l,h-0.045,-0.205,r,h+0.03,-0.104,frame)
+    if(row<=1) {
+      for(const u of [x-(r-l)/4,x+(r-l)/4]) panel(f,u-0.016,b,u+0.016,t,-0.143,frame)
+      for(const v of [(b+y)/2,(t+y)/2]) panel(f,l,v-0.024,r,v+0.024,-0.147,frame)
+    }
   }
+  sashFrame(f,l,b,r,t,{
+    stiles:[0.064,-0.21,-0.072,frame], rails:[0.075,-0.205,-0.104,frame], at:[b,t-0.075],
+  })
   f.box(l-0.085,b-0.09,-0.025,r+0.085,b,0.117,ashlar)
   if(casement || row===6) {
     const n=Math.round((t-b)/0.33)
@@ -62,6 +76,29 @@ function sash(f, hole) {
         [x+q*(r-l+0.71),t+0.43,0.125],[x+p*(r-l+0.71),t+0.43,0.125]],i?ashlar:lip)
     }
     if(side || casement) f.box(l-0.55,t+0.43,0,r+0.55,t+0.57,0.31,lip)
+    if(casement) crest(f,x)
+  }
+}
+
+// From the center boss out to the turned-up shoulders above each balcony.
+function crest(f,x) {
+  f.box(x-1.04,7.75,0,x+1.04,7.9,0.23,shade)
+  f.box(x-1.1,7.86,0,x+1.1,7.95,0.35,lip)
+  const ridge=[[0,8.49],[0.14,8.37],[0.34,8.36],[0.49,8.14],
+    [0.61,8.11],[0.77,8.24],[0.89,8.21],[1,8.02]]
+  for(const sign of [-1,1]) for(let i=1;i<ridge.length;i++) {
+    const [a,h]=ridge[i-1], [b,k]=ridge[i]
+    const l=x+sign*a, r=x+sign*b
+    f.face([[l,7.95,0.21],[r,7.95,0.21],[r,k,0.21],[l,h,0.21]],ashlar)
+    f.face([[l,h,0.21],[r,k,0.21],[r,k,0],[l,h,0]],lip)
+  }
+  for(const u of [x-1,x+1])
+    f.face([[u,7.95,0],[u,8.02,0],[u,8.02,0.21],[u,7.95,0.21]],ashlar)
+  // Faceted stone boss; the small carving inside it is unresolved.
+  const point=(i,r,z)=>[x+r*Math.cos(i*Math.PI/4),8.17+r*Math.sin(i*Math.PI/4),z]
+  for(let i=0;i<8;i++) {
+    f.face([point(i,0.24,0.21),point(i+1,0.24,0.21),point(i+1,0.18,0.34),point(i,0.18,0.34)],shade)
+    f.face([[x,8.17,0.38],point(i,0.18,0.34),point(i+1,0.18,0.34)],lip)
   }
 }
 
@@ -100,15 +137,13 @@ function doorway(f,hole) {
   }
   for(const [y,h,z,c] of [[4,4.13,0.79,shade],[4.13,4.3,0.94,lip],[4.3,5.24,0.79,ashlar],[5.24,5.39,0.88,lip]])
     f.box(x-1.49,y,0,x+1.49,h,z,c)
-  for(let i=-3;i<=3;i++) {
-    const a=x+i*0.37
-    f.face([[a-0.17,4.76,0.804],[a,4.46,0.804],[a+0.17,4.76,0.804],[a,5.06,0.804]],shade)
-    f.face([[a-0.12,4.76,0.818],[a,4.55,0.818],[a+0.12,4.76,0.818],[a,4.97,0.818]],lip)
-  }
-  octagon(f,x,8.02,0.25)
+  // A framed field with shallow paired swags, not a pierced balustrade.
+  panel(f,x-1.35,4.36,x+1.35,5.18,0.798,0xbcab90)
+  panel(f,x-1.27,4.43,x+1.27,5.11,0.806,ashlar)
+  const swag=[[0.08,5.07],[0.34,4.86],[0.66,4.78],[0.98,4.86],[1.21,5.07]]
   for(const sign of [-1,1]) {
-    const u=x+0.63*sign
-    f.face([[u-0.36,7.75,0.16],[u+0.36,7.75,0.16],[u,8.24,0.16]],ashlar)
+    const path=swag.map(([u,y])=>[x+sign*u,y])
+    for(let i=1;i<path.length;i++) traceryBar(f,path[i-1],path[i],0.085,0.85,lip,{back:0.805,shade:0xb4a389})
   }
 }
 
@@ -141,7 +176,13 @@ function stonework(f,doors) {
     box(x-0.26*w/n,y,0,x+0.26*w/n,h,z,ashlar)
   }
   for(const x of [2.66,18.35]) octagon(f,x,32.38,0.59)
-  for(const x of [6.28,10.48,14.67]) for(const y of [27.03,33.45]) {
+  for(const x of [2.66,6.28,10.48,14.67,18.35]) {
+    const half=x<3 || x>18 ? 0.75 : 1.05
+    panel(f,x-half,27.03,x+half,27.69,0.11,shade)
+    panel(f,x-half+0.06,27.09,x+half-0.06,27.63,0.13,ashlar)
+  }
+  const y=33.45
+  for(const x of [6.28,10.48,14.67]) {
     panel(f,x-0.75,y,x+0.75,y+0.51,0.14,shade)
     for(let i=-2;i<=2;i++) {
       const a=x+i*0.29
@@ -194,7 +235,7 @@ export function draw(m,{ring,fit,front}) {
     }
   }
   shell(f,ring,fit)
-  facade(m,f,ring,[...doors,...windows],fit.cap,5.4,brick,ashlar)
+  facade(f,[...doors,...windows],fit.cap,5.4)
   for(const hole of doors) doorway(f,hole)
   for(const hole of windows) sash(f,hole)
   stonework(f,doors)

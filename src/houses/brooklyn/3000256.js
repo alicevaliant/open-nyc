@@ -1,4 +1,5 @@
 import { rowFrame } from '../../row-frame.js'
+import { rectReveal, sashFrame } from '../../kit/sash.js'
 import { panel } from '../../kit/panel.js'
 
 const stone = 0xd3cec2, light = 0xece6d8, shade = 0xb0aca3, shadow = 0x938e83
@@ -13,7 +14,11 @@ function mass({ box, face }, { eave, ridge }) {
   for (const [y, h, out, color] of [[0, 0.88, 0.06, shade], [3.04, 3.24, 0.15, light],
     [7.23, 7.38, 0.1, shadow], [7.38, 7.67, 0.23, light], [15.26, 15.48, 0.16, light],
     [16.63, 16.78, 0.23, shadow], [16.78, 17.15, 0.38, light], [17.27, 17.42, 0.54, light]]) {
-    box(left - out, y, -33.25, right + out, h, -5.6 + out, color)
+    if (y === 3.04) {
+      // End the plinth at the landing instead of crossing the door thresholds.
+      box(left - out, y, -33.25, 0, h, -5.6 + out, color)
+      box(18, y, -33.25, right + out, h, -5.6 + out, color)
+    } else box(left - out, y, -33.25, right + out, h, -5.6 + out, color)
   }
   box(left, 17.42, -33.2, right, eave, -5.59, lead, 5)
   for (const d of [5.6, 33.2]) {
@@ -31,24 +36,64 @@ function mass({ box, face }, { eave, ridge }) {
   }
 }
 
-function elevation(f, { bays }) {
+// The two outer doors each have four long lights between short panels.
+// The middle bay reads as a wider, unbroken blue-grey plane in this view.
+function entrance(f, x, half, middle) {
+  const l = x - half, r = x + half
+  panel(f, l, 3, r, 7, -5.84, iron)
+  if (middle) {
+    panel(f, l + 0.06, 3.06, r - 0.06, 6.94, -5.79, 0x596773)
+    return
+  }
+  const paint = 0x837f75
+  for (let j = 0; j < 4; j++) {
+    const a = l + j * half / 2, b = a + half / 2
+    for (const [y, h, color, kind] of [[3.48, 3.8, 0x625f57, 0], [3.98, 6.27, glass, 9.375],
+      [6.45, 6.74, 0x625f57, 0]]) {
+      rectReveal(f, a + 0.1, y, b - 0.1, h, { from: -5.72, to: -5.8, color: paint, light: [1, 0.8, 0.6, 0.7] })
+      panel(f, a + 0.1, y, b - 0.1, h, -5.8, color, kind)
+    }
+    sashFrame(f, a, 3.3, b, 6.92, {
+      stiles: [0.1, -5.72, paint], rails: [0.18, -5.72, paint], at: [3.3, 3.8, 6.27, 6.74], inset: 0.1,
+    })
+  }
+  panel(f, x - 0.025, 3.3, x + 0.025, 6.92, -5.7, iron)
+}
+
+function elevation(f, { bays, entrances, columns }) {
   const { box } = f
   let start = -15.4
   for (const [i, x] of bays.entries()) {
     const a = x - 0.69, b = x + 0.69
-    box(start, -0.5, -5.86, a, 17.42, -5.6, stone, -1)
-    start = b
-    box(a, -0.5, -5.86, b, 0.96, -5.6, shade)
+    const door = i >= 6 && i <= 8
+    const half = door ? entrances[i - 6] / 2 : 0.69
+    const wall = i >= 5 && i <= 9 ? shade : stone
+    // Align the change in stone tone with the outer columns rather than a window jamb.
+    if (i === 5 || i === 10) {
+      const split = i === 5 ? columns[0] : columns[5]
+      box(start, -0.5, -5.86, split, 17.42, -5.6, i === 5 ? stone : shade, -1)
+      start = split
+    }
+    box(start, -0.5, -5.86, x - half, 17.42, -5.6, wall, -1)
+    start = x + half
+    if (door) {
+      box(x - half, 7, -5.86, a, 17.42, -5.6, wall, -1)
+      box(b, 7, -5.86, x + half, 17.42, -5.6, wall, -1)
+    }
+    if (!door) box(a, -0.5, -5.86, b, 0.96, -5.6, shade)
     // Two divided sash tiers, attic lights and lower plinth grilles.
-    for (const [bottom, top, next, rows] of [[0.96, 2, 4, 1], [4, 7, 8.91, 6],
+    for (const [y, top, next, rows] of [[0.96, 2, 4, 1], [4, 7, 8.91, 6],
       [8.91, 12.19, 13.7, 6], [13.7, 14.78, 17.42, 2]]) {
-      const door = bottom === 4 && i >= 6 && i <= 8
-      const y = door ? 3.04 : bottom
-      box(a, top, -5.86, b, next === 4 && i >= 6 && i <= 8 ? 3.04 : next, -5.6, stone, -1)
-      if (bottom < 3 && i >= 4 && i <= 10) continue
+      if (y < 3 && door) continue
+      box(a, top, -5.86, b, next, -5.6, wall, -1)
+      if (y < 3 && i >= 4 && i <= 10) continue
+      if (y === 4 && door) {
+        entrance(f, x, half, i === 7)
+        continue
+      }
       panel(f, a, y, b, top, -5.83, iron)
-      panel(f, a + 0.058, y + 0.06, b - 0.058, top - 0.065, -5.81, bottom < 3 ? iron : glass, 9.375)
-      const bars = bottom < 3 ? 8 : door ? 5 : 4
+      panel(f, a + 0.058, y + 0.06, b - 0.058, top - 0.065, -5.81, y < 3 ? iron : glass, 9.375)
+      const bars = y < 3 ? 8 : 4
       for (let j = 1; j < bars; j++) {
         const u = a + (j * 1.38) / bars
         panel(f, u - 0.018, y, u + 0.018, top, -5.775, sash)
@@ -57,14 +102,10 @@ function elevation(f, { bays }) {
         const v = y + ((top - y) * j) / rows
         panel(f, a, v - 0.02, b, v + (j === 3 ? 0.052 : 0.02), -5.76, sash)
       }
-      if (door) {
-        panel(f, a, 3.04, b, 3.76, -5.74, iron)
-        panel(f, a, 6.04, b, 6.15, -5.74, sash)
-        panel(f, x - 0.042, 3.76, x + 0.042, 6.04, -5.73, iron)
-      } else if (bottom >= 4 && rows === 6) {
+      if (y >= 4 && rows === 6) {
         box(a - 0.13, y - 0.12, -5.77, b + 0.13, y, -5.44, light)
       }
-      if (bottom === 8.91) {
+      if (y === 8.91) {
         for (const l of [a - 0.115, b]) box(l, y, -5.68, l + 0.115, top + 0.19, -5.52, light)
         box(a - 0.17, top, -5.69, b + 0.17, top + 0.36, -5.49, shade)
         box(a - 0.3, top + 0.36, -5.75, b + 0.3, top + 0.53, -5.32, light)
@@ -116,6 +157,9 @@ function portico(f, { columns }) {
     turned(f, x, -2.09, [[3.26, 0.75], [3.39, 0.77, light], [3.52, 0.62, shade],
       [3.64, 0.69, light], [3.73, 0.6, light]], 16)
     turned(f, x, -2.09, [[3.72, 0.6], [14.43, 0.535, light]], 40, 0.048)
+    // Two narrow collars cross the fluting a little above the plinth.
+    turned(f, x, -2.09, [[4.39, 0.53], [4.42, 0.64, shade], [4.5, 0.64, shadow],
+      [4.58, 0.63, light], [4.66, 0.64, shadow], [4.69, 0.53, shade]], 12)
     turned(f, x, -2.09, [[14.42, 0.54], [14.58, 0.67, light], [14.69, 0.63, shade],
       [15.12, 0.77, light]], 16)
     box(x - 0.81, 15.07, -2.88, x + 0.81, 15.43, -1.3, light)

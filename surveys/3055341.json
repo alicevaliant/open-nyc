@@ -37,8 +37,8 @@
         960,
         877
       ],
-      "observed": "White gable with dark stepped trim, small blind arcades, capped rectangular crest, round surround and square grille. Outer arched windows over quatrefoil panels and low lights. Top central triplet blind in the middle, taller middle head in triplet below. Projecting red canopy. Six pairs of openings along the west wall; first upper light shorter.",
-      "controls": "[x, h, u, v] metres and top-left preview pixels. Fit at z=0; corner and eave marks approximate, projections ignore relief. Packed projection showed low hoods on outer axes, raised 0.10 m. Check points: hood crowns, louver, left quatrefoil and central sill; in-sample, not independent.",
+      "observed": "White gable with dark stepped trim, six small blind arches on each outer rake and eight in the center (paired crowns near 537,166 and 556,170), capped rectangular crest, round surround and square grille. Outer arched windows over quatrefoil panels and low lights. Top central triplet blind in the middle, taller middle head in triplet below. Each triplet shares a continuous red hood. Two pale rails cross the lower middle light; no matching bars visible across its dark, narrow neighbors. Projecting red canopy. Six pairs of openings along the west wall; first upper light shorter.",
+      "controls": "[x, h, u, v] metres and top-left preview pixels. Fit at z=0; corner and eave marks approximate, projections ignore relief. Mirrored half-runs approximate the blind arcade spacing; arch returns and shadow depths are inferred. Packed projection showed low hoods on outer axes, raised 0.10 m. Check points: hood crowns, louver, left quatrefoil and central sill; in-sample, not independent.",
       "anchors": [
         [
           0,

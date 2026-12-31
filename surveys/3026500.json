@@ -37,7 +37,7 @@
         774
       ],
       "sha256": "6447cf36dc3b1bc512b818f5aa661b6ef2b1e77e5beccedf912c85ee7405d787",
-      "observed": "Oblique corner. Buff walls, pale looped head mouldings with pendants, five arched lights over a three-part blue entrance, large dark round light under a second crest. One slit each side. Four stacked triplets on 14th Street, taller middle heads and pale spandrels. A blue construction screen hides the base and most steps.",
+      "observed": "Oblique corner. Buff walls, pale looped head mouldings with pendants, five arched lights over a three-part blue entrance, large dark round light under a second crest. Six round shafts with flared caps frame the five lights. Two thicker shafts divide the entrance, whose centre is brighter blue. Four reddish post stations along the landing, with a sloping rail visible at each end. One slit each side. Four stacked triplets on 14th Street, taller middle heads and pale spandrels. A blue construction screen hides the base and most steps.",
       "planes": "Anchors [x,height,u,v] from the top-left image origin; estimates at hidden feet and far corners. Side x starts at avenue corner and increases away from it.",
       "front": [
         [
@@ -95,12 +95,12 @@
   ],
   "fit": {
     "grade": "Avenue reference 46.76 m: median of 28 USGS NY_NewYorkCity class 2 returns in x 1–14, depth −6 to −2 m. Model uses flat grade −0.68.",
-    "roof": "Class 1, x 1–13, depth 3–21: 234 returns, median 59.66 m. Fit 59.67 excluding 2 m cells with (floor(x/2)+3 floor(depth/2)) mod 5 = 0; 53 withheld, median absolute error 0.05 m, 46 within 0.5 m. Rear 22.8–24.5: 27 returns, median 57.47. Deck heights 12.91 and 10.71 m. Wall-edge points near 60.7 and center crest near 62.75. Landing returns cluster 2.6–2.8 m above grade and fall toward street right.",
+    "roof": "Class 1, x 1–13, depth 3–21: 234 returns, median 59.66 m. Fit 59.67 excluding 2 m cells with (floor(x/2)+3 floor(depth/2)) mod 5 = 0; 53 withheld, median absolute error 0.05 m, 46 within 0.5 m. Rear 22.8–24.5: 27 returns, median 57.47. Deck heights 12.91 and 10.71 m. Wall-edge points near 60.7 and center crest near 62.75. Landing returns cluster 2.6–2.8 m above grade and fall toward street right. They also fall to the left: x 3.67, 2.52 and 0.58 m give heights 1.88, 1.44 and 0.42 m.",
     "openings": "Avenue round light x 7.34, h 10.69; five small heads h 8.43; side triplets 4.62, 8.85, 13.08, 17.31 m back, middle head h 10.89 (rear 10.65).",
-    "check": "Initial projection of control marks on the plane model put the five-light arcade about 17 px low before raising the heads. Packed trim checked after adjustment to h 8.43: end crowns within 5 px at (604,322) and (707,338); wheel center within 4 px at (656,241). Reduced crest and far side head by 0.13 and 0.24 m respectively; residuals about 6 px. Not a camera calibration."
+    "check": "Initial projection of control marks on the plane model put the five-light arcade about 17 px low before raising the heads. Packed trim checked after adjustment to h 8.43: end crowns within 5 px at (604,322) and (707,338); wheel center within 4 px at (656,241). Reduced crest and far side head by 0.13 and 0.24 m respectively; residuals about 6 px. Six packed shaft centres at h 6.26 project to image columns 591, 619, 645, 672, 697, 722 on the wall plane. Not a camera calibration."
   },
   "caveats": [
     "Commons gives 1925, city record 1927. The source shows construction, not current conditions.",
-    "Rear and opposite elevation plain. Roof equipment and temporary hoarding omitted. Trim, tracery, stairs and railing simplified; hidden lower wall and exact depths not recoverable."
+    "Rear and opposite elevation plain. Roof equipment and temporary hoarding omitted. Trim, tracery and railing simplified. Left steps inferred by repeating the right flight: both descents are supported, but the screen hides the tread count, lower wall and rail ends. Left tread estimates differ from five class 1 returns by up to 0.54 m. Exact depths unknown."
   ]
 }
