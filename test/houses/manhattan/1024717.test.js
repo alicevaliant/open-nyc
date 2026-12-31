@@ -26,6 +26,12 @@ const top = (x, d) => hit(x, 70, d, 0, -1, 0)?.y
 test('1024717: packed survey has finite, nondegenerate triangles', () => {
   assert.ok(index.length < 12000 * 3)
   assertTriangleAreas(points, index, 1e-9, 'triangle')
+  const faces = new Set()
+  for (let i = 0; i < index.length; i += 3) {
+    const key = [index[i], index[i + 1], index[i + 2]].map(j => points[j].toArray().join(',')).sort().join('|')
+    assert.ok(!faces.has(key), `duplicate triangle ${i / 3}`)
+    faces.add(key)
+  }
 })
 
 test('252 West 45th: sloping field and distinct higher rear volumes', () => {
@@ -56,4 +62,37 @@ test('252 West 45th: gold doors, bronze canopy and three glazed lights beneath b
   for (const x of [2.93, 16.52]) near(front(x + 0.55, 12.31).d, -0.132)
   for (let i = 0; i < 6; i++) near(front(5.949 + 1.54 * i, 16.88).d, -0.16)
   near(front(6.75, 16.88).d, 0.571)
+})
+
+test('252 West 45th: stepped arch returns and recessed, barred lights', () => {
+  for (const x of [7.32, 9.79, 12.26]) {
+    // Slice down through the outside of the moulding, then up through the soffit.
+    near(hit(x + 0.04, 11.5, -0.16, 0, -1, 0).y, 11.178)
+    near(hit(x + 0.04, 10.63, -0.16, 0, 1, 0).y, 10.823)
+    near(hit(x + 0.09, 5.92, -1).d, -0.055)
+    near(hit(x + 0.22, 5.92, -1).d, -0.099)
+    near(hit(x + 0.51, 5.92, -1).d, -0.336)
+    near(hit(x + 0.09, 5.92, -0.24, 0, 1, 0).y, 6.47)
+    for (const side of [-1, 1]) near(hit(x, 5.92, -0.24, side, 0, 0).distance, 0.418)
+  }
+})
+
+test('252 West 45th: beveled courses, paired door rails and two rows of sheltered lamps', () => {
+  for (const x of [0.29, 18.65]) {
+    near(hit(x, 0.67, -1).d, -0.172)
+    near(hit(x, 0.522, -1).d, -0.144)
+    near(hit(x, 0.86, -1).d, -0.116)
+  }
+  for (let i = 0; i < 4; i++) for (const side of [-1, 1]) {
+    const x = 8.325 + 1.65 * i + 0.404 * side
+    near(hit(x, 2.09, -1).d, -0.113)
+    near(hit(x, 1.98, -1).d, -0.058)
+  }
+  for (const d of [-1.02, -2.91]) {
+    const up = x => hit(x, 2, d, 0, 1, 0)
+    assert.equal(up(4.92).kind, 9)
+    near(up(4.92).y, 3.37)
+    near(up(5.04).y, 3.382)
+    near(up(5.22).y, 3.395)
+  }
 })

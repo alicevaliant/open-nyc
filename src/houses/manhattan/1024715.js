@@ -1,5 +1,8 @@
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
+import { rectReveal, sashFrame } from '../../kit/sash.js'
+import { sweptRail } from '../../kit/profiles.js'
+import { ironScroll } from '../../kit/scrolls.js'
 import { panel } from '../../kit/panel.js'
 
 const cream = 0xe3d3b8, stucco = 0xd3bfa1, terra = 0xbfaa90, base = 0x785446
@@ -38,31 +41,51 @@ function shell(f, ring) {
   box(19.51, 20.73, -19.85, 24.8, 23, -11.38, 0x857e74)
 }
 
+// A face frame with a return both to the wall and down into the pocket.
+function surround(f, l, y, r, h, width, back, lip, recess, color) {
+  if (back !== lip) rectReveal(f, l, y, r, h, { from: back, to: lip, color, light: [0.57, 0.85, 1, 0.73] })
+  sashFrame(f, l, y, r, h, {
+    stiles: [width, lip, color], rails: [width, lip, color], at: [y, h - width], inset: width,
+  })
+  rectReveal(f, l + width, y + width, r - width, h - width, {
+    from: lip, to: recess, color, light: [0.87, 0.55, 0.42, 0.69],
+  })
+}
+
 function doorBank(f) {
   const { box } = f
   box(0, -0.44, 0.006, 15.36, 0.72, 0.067, base)
+  for (const [l, r] of [[0.015, 2.91], [8.47, 12.04], [13.98, 15.345]]) {
+    box(l, 0.66, 0.0, r, 0.755, 0.128, base)
+    box(l, 0.755, 0, r, 0.796, 0.105, terra)
+  }
   const jambs = [3, 4.9, 6.63, 8.38]
   for (let i = 0; i < 3; i++) {
     const l = jambs[i], r = jambs[i + 1], w = (r - l - 0.16) / 2
     panel(f, l, -0.23, r, 3.13, 0.087, dark)
     for (const x of [l + 0.08, l + 0.08 + w]) {
-      panel(f, x, -0.22, x + w, 2.31, 0.102, brass)
-      panel(f, x + 0.065, 0.14, x + w - 0.065, 2.22, 0.119, glass, 9.375)
+      // Narrow meeting seam between the two bronze leaves; the pulls stand off the glass.
+      surround(f, x + 0.006, 0.075, x + w - 0.006, 2.285, 0.065, 0.088, 0.168, 0.119, brass)
+      panel(f, x + 0.071, 0.14, x + w - 0.071, 2.22, 0.119, glass, 9.375)
+      box(x + 0.006, -0.22, 0.089, x + w - 0.006, 0.075, 0.152, brass)
       const a = x < l + 0.09 ? x + w - 0.14 : x + 0.11
-      box(a, 0.78, 0.112, a + 0.036, 1.24, 0.19, gold)
+      for (const y of [0.8, 1.18]) box(a + 0.006, y, 0.113, a + 0.03, y + 0.04, 0.2, brass)
+      box(a, 0.78, 0.19, a + 0.036, 1.24, 0.226, gold)
     }
-    panel(f, l + 0.07, 2.35, r - 0.07, 3.03, 0.11, 0x545657, 9.375)
-    box(l, 2.27, 0.08, r, 2.35, 0.185, brass)
+    surround(f, l + 0.09, 2.35, r - 0.09, 3.1, 0.055, 0.087, 0.17, 0.11, brass)
+    panel(f, l + 0.145, 2.405, r - 0.145, 3.045, 0.11, 0x545657, 9.375)
   }
+  box(jambs[0], 2.27, 0.08, jambs.at(-1), 2.35, 0.185, brass)
   for (const x of jambs) {
     box(x - 0.094, -0.4, 0.04, x + 0.094, 3.21, 0.23, terra)
     box(x - 0.123, 3.06, 0.04, x + 0.123, 3.23, 0.27, cream)
   }
   for (const x of [0.68, 2.01, 9.44, 11.06, 14.81]) {
     // Bare architectural frames. The contents are outside the study.
-    box(x - 0.51, 0.89, 0.01, x + 0.51, 2.78, 0.19, cream)
-    panel(f, x - 0.42, 1, x + 0.42, 2.66, 0.208, brass)
-    panel(f, x - 0.37, 1.06, x + 0.37, 2.61, 0.227, 0x786658)
+    surround(f, x - 0.51, 0.89, x + 0.51, 2.78, 0.09, 0, 0.205, 0.143, cream)
+    surround(f, x - 0.42, 0.98, x + 0.42, 2.69, 0.05, 0.143, 0.143, 0.042, brass)
+    panel(f, x - 0.37, 1.03, x + 0.37, 2.64, 0.042, 0x584a40)
+    box(x - 0.55, 0.815, 0, x + 0.55, 0.89, 0.228, terra)
   }
   box(12.04, -0.36, 0.02, 13.98, 2.98, 0.114, base)
   for (const x of [12.08, 13.02]) {
@@ -73,16 +96,20 @@ function doorBank(f) {
   box(0, 3.15, 0.01, 15.34, 3.28, 0.22, cream)
 }
 
-function marquee({ face, box }) {
+function marquee(f) {
+  const { box } = f
   const l = 1.55, r = 13.89
   box(l, 3.25, -0.04, r, 3.89, 3.78, dark)
   box(l - 0.035, 3.21, 0.01, r + 0.035, 3.29, 3.82, gold)
   box(l - 0.035, 3.84, 0.01, r + 0.035, 3.91, 3.82, gold)
   box(l + 0.06, 3.185, 0.1, r - 0.06, 3.22, 3.71, cream)
   for (const x of [1.81, 5.56, 9.18, 13.38]) {
-    const edge = (u, y, z) => [x + u, y, z]
-    face([edge(-0.026, 3.89, 3.5), edge(0.026, 3.89, 3.5), edge(0.026, 6.32, 0.15), edge(-0.026, 6.32, 0.15)], iron)
-    face([edge(0, 3.89, 3.54), edge(0, 3.89, 3.46), edge(0, 6.32, 0.11), edge(0, 6.32, 0.19)], iron)
+    box(x - 0.09, 6.18, 0, x + 0.09, 6.36, 0.22, iron)
+    box(x - 0.085, 3.89, 3.38, x + 0.085, 3.97, 3.62, iron)
+    sweptRail(f, x, {
+      path: [[0.15, 6.32], [3.5, 3.89]],
+      section: [[-0.026, -0.032, dark], [0.026, -0.032, iron], [0.026, 0.032, rail], [-0.026, 0.032, iron]],
+    })
   }
 }
 
@@ -100,6 +127,24 @@ function badge(f, x, y, z) {
   for (const side of [-1, 1]) {
     roundel(f, x+side*0.32, y+0.16, z+0.011, 0.12, 0.115, relief)
     roundel(f, x+side*0.25, y-0.15, z+0.014, 0.09, 0.08, relief)
+  }
+}
+
+function canopyRelief(f, x) {
+  // Paired curls on the upper fascia. The exact scroll path isn't resolved.
+  roundel(f, x, 8.96, 1.77, 0.15, 0.17, terra)
+  for (const side of [-1, 1]) {
+    const curl = ironScroll({ radius: 0.12, segments: 12, start: Math.PI, sweep: 2.4 * Math.PI, taper: 0.75 },
+      (a, b, r) => [r, r - 0.025].map(t => [x + side * (0.43 + 2.6 * t * a), 8.944 + b * t, 1.755]))
+    const edge = (a, b) => f.face([a, b, [b[0], b[1], 1.689], [a[0], a[1], 1.689]], relief, 0, 0.71)
+    edge(...curl[0])
+    for (let i = 1; i < curl.length; i++) {
+      const [a, b] = curl[i - 1], [c, d] = curl[i]
+      f.face([a, b, d, c], cream)
+      edge(a, c)
+      edge(d, b)
+    }
+    edge(...curl.at(-1))
   }
 }
 
@@ -126,8 +171,12 @@ function gallery(f) {
   }
   box(1.92, 8.79, -0.03, 13.03, 9.08, 1.69, rail)
   for (const y of [8.8,9.055]) box(1.88,y,0,13.07,y+0.053,1.74,relief)
-  for (const x of [3.1,12.08]) box(x-0.09,8.71,0.73,x+0.09,8.81,0.91,0xffcd84,9.25)
-  for (const x of [3.76,7.39,10.92]) roundel(f,x,8.96,1.77,0.15,0.17,terra)
+  // Two warm points in the soffit, not reflective storefront glass.
+  for (const x of [3.1, 12.08]) {
+    box(x - 0.15, 8.735, 0.67, x + 0.15, 8.8, 0.97, brass)
+    box(x - 0.1, 8.675, 0.72, x + 0.1, 8.745, 0.92, 0xffcd84, 9)
+  }
+  for (const x of [3.76, 7.39, 10.92]) canopyRelief(f, x)
 }
 
 function facade(f) {
@@ -155,8 +204,11 @@ function facade(f) {
   badge(f,7.36,9.97,0.25)
   for (const s of [-1,1]) for (let i = 0; i < 6; i++)
     roundel(f,7.36+s*(0.46+i*0.11),10-0.16*Math.sin(i*Math.PI/5),0.255,0.095,0.09,relief)
-  box(-0.19,11.36,-0.29,15.72,11.62,0.63,base)
-  box(-0.25,11.62,-0.46,15.78,11.89,0.82,cream)
+  // The pale outer lip overhangs a deep, dark soffit above the dentils.
+  box(-0.19, 11.36, -0.29, 15.72, 11.59, 0.52, base)
+  box(-0.23, 11.59, -0.4, 15.76, 11.68, 0.77, iron)
+  box(-0.25, 11.68, -0.46, 15.78, 11.79, 0.82, cream)
+  box(-0.21, 11.79, -0.4, 15.74, 11.89, 0.68, stucco)
   for (let i = 0; i < 83; i++) box(i*0.188,11.2,0.05,i*0.188+0.1,11.37,0.42,cream)
   // Rise and fall of the parapet read above the gallery. Close the back to the low roof.
   const crown = (i) => 12.92+0.81*Math.max(0,1-((i-8)/4.5)**2)

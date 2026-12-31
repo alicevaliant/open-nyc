@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { loadHouseTile, assertTriangleAreas } from '../../../support/house-mesh.js'
+import { loadHouseTile, assertTriangleAreas, meshProbe } from '../../../support/house-mesh.js'
 import { Ray, Vector3 } from 'three'
 import { classifyRings } from '@mapbox/vector-tile'
 import { Batch, features } from '../../../src/tiles.js'
@@ -52,6 +52,12 @@ test('1024737: single part with finite relief within the packed mesh budget', ()
   assert.ok(position.every(Number.isFinite))
   assert.ok(index.length > 0 && index.length <= 12000 * 3)
   assertTriangleAreas(points, index, 1e-9, 'triangle')
+  const faces = new Set()
+  for (let i = 0; i < index.length; i += 3) {
+    const keys = [index[i], index[i + 1], index[i + 2]].map(j => points[j].toArray().join(','))
+    faces.add(keys.sort().join('/'))
+  }
+  assert.equal(faces.size, index.length / 3)
 })
 
 
@@ -77,4 +83,27 @@ test('46th Street: arches, pediment and alternating sash and masonry reach the p
     assert.ok(hit(x, 17.3, -3).kind > 9.125)
     close(hit(x + 1, 17.3, -3).out, 0)
   }
+})
+
+
+test('West 46th: continuous shared piers, recessed arcade and punched upper wall', () => {
+  const probe = meshProbe(points, index, detail)
+  for (const x of [2.72, 21.81, 44.17]) {
+    for (const y of [2.4, 4.35]) {
+      const pane = hit(x, y, -2)
+      assert.ok(pane.kind > 9.125)
+      close(pane.out, -0.52)
+    }
+    close(hit(x, 17.3, -2).out, -0.22)
+    // From inside the arcade, the jamb and the soffit close against the wall.
+    close(probe([x, 2.4, 0.3], [1, 0, 0.08]).x, x + 1.5)
+    close(probe([x, 2.4, 0.3], [0, 1, 0]).y, 5.38)
+  }
+  for (const x of [19.915, 38.755, 42.35]) {
+    close(hit(x, 2, -2).out, 0.27)
+    close(hit(x, 3.8, -2).out, 0.35)
+    close(hit(x, 7.72, -2).out, 0.28)
+  }
+  close(probe([21.81, 17.3, 0.1], [1, 0, 0]).x, 22.46)
+  close(probe([2.72, 17.3, 0.1], [-1, 0, 0]).x, 1.94)
 })

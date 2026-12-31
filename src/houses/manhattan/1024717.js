@@ -1,6 +1,7 @@
 import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { rectReveal, sashFrame } from '../../kit/sash.js'
 import { depthPlan } from '../../kit/plan.js'
 
 const brick = 0xbc926b, sand = 0xcba373, brown = 0x805d45, roof = 0x746c64
@@ -35,7 +36,7 @@ function mass(f, ring) {
   box(3.88, 15.4, -33.44, 17.47, 16.31, -29.57, roof)
 }
 
-function arc({ face }, x, y, r, s, z, color, count = 20, full = false, back = null, rise = 1) {
+function arc({ face }, x, y, r, s, z, color, count = 20, full = false, back = null, rise = 1, outerBack = null) {
   const point = (i, radius, d) => {
     const angle = Math.PI * i / count
     return [x + radius * Math.cos(angle), y + rise * radius * Math.sin(angle), d]
@@ -45,6 +46,7 @@ function arc({ face }, x, y, r, s, z, color, count = 20, full = false, back = nu
     if (r) part.push(point(i, r, z))
     face(part, color, 0, 0.94 + 0.05 * Math.cos(Math.PI * i / count))
     if (back !== null) face([point(i, r, z), point(i + 1, r, z), point(i + 1, r, back), point(i, r, back)], shade)
+    if (outerBack !== null) face([point(i, s, z), point(i + 1, s, z), point(i + 1, s, outerBack), point(i, s, outerBack)], brown)
   }
 }
 
@@ -56,10 +58,11 @@ function arcade(f) {
     panel(f, x - 0.96, 4.84, x + 0.96, y, 0.025, brown)
     panel(f, x - 0.9, 4.91, x + 0.9, y, 0.037, brick)
     arc(f, x, y, 0, 0.95, 0.037, brick, 24, false, null, 1.25)
-    for (const [r, s, z, color] of [[0.95, 1.02, 0.2, light], [1.02, 1.12, 0.24, ash],
-      [1.12, 1.22, 0.28, stone], [1.22, 1.234, 0.295, shade]]) {
-      arc(f, x, y, r, s, z, color, 24, false, r === 0.95 ? 0.025 : null, 1.25)
-    }
+    // Return each step to the previous bead and the outer rim to the wall.
+    arc(f, x, y, 0.95, 1.02, 0.2, light, 24, false, 0.037, 1.25)
+    arc(f, x, y, 1.02, 1.12, 0.24, ash, 24, false, 0.2, 1.25)
+    arc(f, x, y, 1.12, 1.22, 0.28, stone, 24, false, 0.24, 1.25)
+    arc(f, x, y, 1.22, 1.234, 0.295, shade, 24, false, 0.28, 1.25, 0)
     for (let i = 0; i < 21; i++) {
       const v = (t, a, z) => [x + a * Math.cos(t), y + (a > 1 ? 1.25 : 1.09) * a * Math.sin(t), z]
       const t = (i + 0.5) * Math.PI / 21
@@ -70,17 +73,23 @@ function arcade(f) {
     for (const s of [-1, 1]) {
       const p = x + 0.51 * s
       box(p - 0.035, 6.65, 0.038, p + 0.035, y, 0.095, stone)
-      box(p - 0.057, 5.01, 0.02, p + 0.057, 6.63, 0.19, ash)
+      box(p - 0.057, 5.01, 0.02, p + 0.057, 6.63, 0.336, ash)
+      const lining = x + 0.437 * s
+      box(lining - 0.019, 5.06, 0.048, lining + 0.019, 6.48, 0.312, shade)
     }
-    box(x - 0.6, 6.56, 0.04, x + 0.6, 6.85, 0.17, stone)
-    box(x - 0.63, 6.89, 0.041, x + 0.63, 6.99, 0.22, ash)
-    panel(f, x - 0.429, 5.01, x + 0.429, 6.54, 0.055, glass, 9.25)
-    for (const dx of [-0.22, 0, 0.22]) panel(f, x + dx - 0.015, 5, x + dx + 0.015, 6.54, 0.074, bronze)
+    box(x - 0.6, 6.56, 0.04, x + 0.6, 6.85, 0.346, stone)
+    box(x - 0.63, 6.89, 0.041, x + 0.63, 6.99, 0.391, ash)
+    // The small lights are deep within the stone frames, not on the blind panels.
+    panel(f, x - 0.453, 5.04, x + 0.453, 6.56, 0.055, 0xa99a87, 9.25)
+    box(x - 0.455, 6.47, 0.05, x + 0.455, 6.561, 0.315, shade)
+    for (const dx of [-0.22, 0, 0.22]) box(x + dx - 0.015, 5.04, 0.052, x + dx + 0.015, 6.56, 0.099, bronze)
     for (let i = 1; i < 6; i++) {
       const y = 5 + 0.253 * i
-      panel(f, x - 0.46, y, x + 0.46, y + 0.027, 0.076, bronze)
+      box(x - 0.453, y, 0.058, x + 0.453, y + 0.027, 0.108, bronze)
     }
   }
+  // Only the two shared piers are pale. The outside springers sit over dark jambs.
+  for (const x of [6.29, 13.29]) box(x - 0.08, 5.02, 0.014, x + 0.08, y - 0.16, 0.2, brown)
   for (const x of [6.085, 8.555, 11.025, 13.495]) {
     if (x > 7 && x < 12) {
       box(x - 0.24, 5.02, 0.03, x + 0.24, y - 0.32, 0.32, stone)
@@ -88,6 +97,7 @@ function arcade(f) {
     }
     box(x - 0.23, y - 0.59, 0, x + 0.23, y - 0.16, 0.295, stone)
     box(x - 0.325, y - 0.18, 0, x + 0.325, y - 0.117, 0.358, light)
+    box(x - 0.297, y - 0.117, 0, x + 0.297, y, 0.305, ash)
     for (const s of [-0.16, 0.16]) arc(f, x + s, y - 0.24, 0.034, 0.084, 0.366, ash, 9, true)
   }
   // Two low-relief medallions; the small round-headed light is visible only at right.
@@ -162,6 +172,19 @@ function gallery(f) {
   box(4.26, 18.37, -1.88, 15.14, 18.57, -0.61, roof)
 }
 
+// Sloping beds and short end returns leave the recessed joints visible from below.
+function ashlar(f, l, r, y) {
+  const h = y + 0.337
+  const bed = [[l, y, 0.116], [r, y, 0.116], [r, h, 0.116], [l, h, 0.116]]
+  const raised = [[l + 0.018, y + 0.024, 0.172], [r - 0.018, y + 0.024, 0.172],
+    [r - 0.018, h - 0.024, 0.172], [l + 0.018, h - 0.024, 0.172]]
+  f.face(raised, stone)
+  for (let i = 0; i < 4; i++) {
+    const j = (i + 1) % 4
+    f.face([bed[i], bed[j], raised[j], raised[i]], stone, 0, [0.64, 0.83, 1.08, 0.74][i])
+  }
+}
+
 function entrance(f) {
   const { box, length } = f
   // Pale rusticated base. Preserve the three-dimensional frame but omit all bills and signs.
@@ -171,7 +194,7 @@ function entrance(f) {
     for (let i = 0; i < 9; i++) {
       const y = 0.51 + i * 0.369
       for (let a = l - (i % 2) * 0.331; a < r - 0.021; a += 0.717) {
-        panel(f, Math.max(l, a), y, Math.min(a + 0.689, r), y + 0.337, 0.144, stone)
+        ashlar(f, Math.max(l, a), Math.min(a + 0.689, r), y)
       }
     }
   }
@@ -189,13 +212,18 @@ function entrance(f) {
   }
   box(7.49, 2.98, 0, 14.1, 3.83, 0.149, stone)
   box(7.49, 0, 0, 14.1, 2.98, 0.032, bronze)
+  box(7.5, 2.115, 0.023, 14.1, 2.23, 0.135, gold)
   for (let i = 0; i < 4; i++) {
     const x = 7.5 + (i + 0.5) * 1.65
     panel(f, x - 0.759, 2.23, x + 0.759, 2.91, 0.045, 0xd2b076, 9.25)
-    box(x - 0.825, 2.115, 0.023, x + 0.825, 2.23, 0.135, gold)
+    rectReveal(f, x - 0.759, 2.232, x + 0.759, 2.908, { from: 0.045, to: 0.132, color: gold })
+    box(x - 0.761, 2.91, 0.03, x + 0.761, 2.978, 0.147, gold)
     for (const side of [-1, 1]) {
       const a = x + side * 0.404
       panel(f, a - 0.341, 0.145, a + 0.341, 2.108, 0.058, glass, 9.375)
+      sashFrame(f, a - 0.38, 0.14, a + 0.38, 2.117, {
+        stiles: [0.041, 0.031, 0.105, gold], rails: [0.063, 0.033, 0.113, gold], at: [0.14, 2.054],
+      })
       box(a - 0.4, 0.024, 0.032, a + 0.4, 0.142, 0.129, gold)
       const u = x + side * 0.128
       box(u - 0.018, 0.921, 0.053, u + 0.018, 1.264, 0.161, gold)
@@ -208,10 +236,16 @@ function entrance(f) {
   }
   box(4.45, 3.44, 0.129, 15.07, 4.06, 3.55, bronze)
   for (const y of [3.42, 3.985]) box(4.42, y, 0.124, 15.1, y + 0.067, 3.59, gold)
+  // The two rows of lights sit in the dark underside, behind the projecting rim.
   box(4.54, 3.404, 0.27, 14.99, 3.435, 3.478, shade)
-  for (const z of [1.02, 2.91]) for (let i = 0; i < 11; i++) {
-    const x = 4.92 + i * 0.961
-    box(x - 0.083, 3.37, z - 0.084, x + 0.083, 3.435, z + 0.084, 0xffdfa2, 9)
+  for (const z of [1.02, 2.91]) {
+    box(4.61, 3.395, z - 0.18, 14.91, 3.41, z + 0.18, bronze)
+    for (const edge of [z - 0.182, z + 0.182]) box(4.6, 3.383, edge - 0.019, 14.92, 3.41, edge + 0.019, gold)
+    for (let i = 0; i < 11; i++) {
+      const x = 4.92 + i * 0.961
+      box(x - 0.138, 3.382, z - 0.138, x + 0.138, 3.4, z + 0.138, gold)
+      box(x - 0.095, 3.37, z - 0.095, x + 0.095, 3.388, z + 0.095, 0xffdfa2, 9)
+    }
   }
 }
 
@@ -220,8 +254,12 @@ function mottling(f) {
   const colors = [0x9f7656, 0xc49a70, 0xd6b690, 0xa97d55]
   for (let i = 0; i < 113; i++) {
     const y = 5.15 + i * 0.09
+    const headers = new Set()
     for (let j = 0; j < 6; j++) {
-      const x = 0.05 + ((i * 29 + j * 37 + i * j * 3) % 85) * 0.22 + (i % 2) * 0.11
+      const column = (i * 29 + j * 37 + i * j * 3) % 85
+      if (headers.has(column)) continue
+      headers.add(column)
+      const x = 0.05 + column * 0.22 + (i % 2) * 0.11
       if (x > 5.83 && x < 13.8 && y < 11.22) continue
       panel(f, x, y, x + 0.205, y + 0.074, 0.009, colors[(i * i + j + i) % 4])
     }

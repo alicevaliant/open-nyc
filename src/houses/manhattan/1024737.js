@@ -1,8 +1,13 @@
+import { archHead } from '../../kit/arches.js'
+import { rakeBands } from '../../kit/rake.js'
+import { roundel } from '../../kit/roundels.js'
+import { rectReveal } from '../../kit/sash.js'
 import { rowFrame } from '../../row-frame.js'
 
 const masonry = 0xd1bfab, limestone = 0xeadcc5, shadow = 0x958374, bronze = 0x594943
 const roof = 0x726c66, slate = 0x76aaa1, glass = 0x425361, iron = 0x363338
 const centers = [2.72, 6.5, 10.38, 14.2, 18.02, 21.81, 25.61, 29.41, 33.2, 36.98, 40.53, 44.17]
+const bayWidth = outer => outer ? 1.56 : 1.3
 
 // The roof is two cross-bars with unequal light wells between them. In the
 // sections below d increases into the lot and y is height over the sidewalk.
@@ -15,6 +20,7 @@ function shell({ face, length: w }) {
   function section(l, r, knots, base) {
     for (let i = 1; i < knots.length; i++) {
       const [d, y] = knots[i - 1], [e, h] = knots[i]
+      if (d === 0 && e === 0) continue // streetWall supplies the perforated elevation
       const a = point(l, d, y), b = point(r, d, y), c = point(r, e, h), f = point(l, e, h)
       face([a, b, c, f], d === e ? masonry : y === h ? roof : slate, 0, d === e ? 0.96 : 1)
       if (d === e) continue
@@ -42,39 +48,83 @@ function panel({ face }, x, y, w, h, z, color, kind = 0) {
 }
 
 function windowBay(f, x, y, z, outer = false) {
-  const width = outer ? 1.56 : 1.3
-  panel(f, x, y - 0.95, width + 0.24, 1.94, z + 0.025, limestone)
-  panel(f, x, y - 0.88, width, 1.76, z + 0.045, iron)
-  panel(f, x, y - 0.8, width - 0.14, 1.56, z + 0.065, glass, 9.375)
-  panel(f, x, y - 0.035, width, 0.065, z + 0.085, bronze)
+  const width = bayWidth(outer)
+  const back = z === 0 ? -0.24 : z + 0.045
+  if (z === 0) {
+    rectReveal(f, x - width / 2, y - 0.84, x + width / 2, y + 0.88, {
+      to: back, color: shadow, light: [1, 0.8, 0.55, 0.93],
+    })
+  } else {
+    panel(f, x, y - 0.95, width + 0.24, 1.94, z + 0.025, limestone)
+  }
+  panel(f, x, y - 0.88, width, 1.76, back, iron)
+  panel(f, x, y - 0.8, width - 0.14, 1.56, back + 0.02, glass, 9.375)
+  panel(f, x, y - 0.035, width, 0.065, back + 0.04, bronze)
   panel(f, x, y - 1.31, width - 0.4, 0.35, z + 0.015, shadow)
   f.box(x - width / 2 - 0.08, y - 0.95, z, x + width / 2 + 0.08, y - 0.84, z + 0.18, limestone)
 }
 
 function arch(f, x) {
-  const y = 3.88
-  panel(f, x, 0, 3, y, 0.034, iron)
+  const y = 3.88, back = -0.54
+  panel(f, x, 0, 3, y, back, iron)
   for (const dx of [-0.95, 0, 0.95]) {
-    panel(f, x + dx, 0.28, 0.84, 3.46, 0.056, glass, 9.375)
-    panel(f, x + dx, 2.76, 0.89, 0.12, 0.076, bronze)
+    panel(f, x + dx, 0.28, 0.84, 3.46, back + 0.02, glass, 9.375)
+    panel(f, x + dx, 2.76, 0.89, 0.12, back + 0.045, bronze)
   }
+  f.face([[x - 1.5, 0, 0], [x + 1.5, 0, 0], [x + 1.5, 0, back], [x - 1.5, 0, back]], shadow)
   for (const s of [-1, 1]) {
-    const a = x + s * 1.64
-    f.box(a - 0.15, -0.05, 0, a + 0.15, y, 0.27, limestone)
-    f.box(a - 0.21, 0, 0.05, a + 0.21, 0.42, 0.34, shadow)
-    f.box(a - 0.21, y - 0.16, 0.05, a + 0.21, y, 0.35, limestone)
+    const edge = x + s * 1.5
+    f.face([[edge, 0, 0], [edge, 0, back], [edge, y, back], [edge, y, 0]], shadow, 0, 0.81)
   }
-  const p = (i, r, z) => [x + Math.cos(i * Math.PI / 16) * r, y + Math.sin(i * Math.PI / 16) * r, z]
-  for (let i = 0; i < 16; i++) {
-    f.face([[x, y, 0.055], p(i, 1.5, 0.055), p(i + 1, 1.5, 0.055)], glass, 9.375)
-    f.face([p(i, 1.49, 0.04), p(i + 1, 1.49, 0.04), p(i + 1, 1.49, 0.27), p(i, 1.49, 0.27)], shadow)
-    f.face([p(i, 1.49, 0.27), p(i, 1.83, 0.27), p(i + 1, 1.83, 0.27), p(i + 1, 1.49, 0.27)], limestone)
-    f.face([p(i, 1.83, 0.27), p(i + 1, 1.83, 0.27), p(i + 1, 1.83, 0), p(i, 1.83, 0)], masonry)
-    if (i % 2) f.face([p(i, 0, 0.09), p(i, 1.5, 0.09), p(i + 0.2, 1.5, 0.09)], iron)
-  }
-  f.box(x - 1.52, y - 0.1, 0.06, x + 1.52, y, 0.18, bronze)
+  archHead(f, { x, spring: y, radius: 1.5, segments: 16 }, section => {
+    section.fan(back + 0.02, glass, 9.375)
+    section.band(0, back, 0, 0.27, shadow)
+    section.band(0, 0.27, 0.27, 0.27, limestone)
+    section.band(0.27, 0.27, 0.27, 0, masonry)
+    section.spandrel(5.91, masonry)
+  })
+  const spoke = i => [x + Math.cos(i * Math.PI / 16) * 1.5, y + Math.sin(i * Math.PI / 16) * 1.5, back + 0.06]
+  for (let i = 1; i < 16; i += 2) f.face([[x, y, back + 0.06], spoke(i), spoke(i + 0.2)], iron)
+  f.box(x - 1.52, y - 0.1, back - 0.01, x + 1.52, y, back + 0.15, bronze)
   f.box(x - 0.21, 5.23, 0.12, x + 0.21, 5.83, 0.38, masonry)
   f.box(x - 0.28, 5.62, 0.2, x + 0.28, 5.77, 0.43, limestone)
+}
+
+// Build the street wall between openings, rather than laying glass over a solid
+// face. The next roof terrace and its receding windows retain their own shell.
+function streetWall(f) {
+  const wall = (l, y, r, h) => panel(f, (l + r) / 2, y, r - l, h - y, 0, masonry)
+  wall(0, -0.65, f.length, 0)
+  // Neighbouring arches share a single pier. The last two spacings are
+  // narrower, so independent bases and imposts would overlap here.
+  function pier(l, r) {
+    f.box(l, -0.05, -0.01, r, 3.88, 0.27, limestone)
+    f.box(l - 0.055, 0, 0.05, r + 0.055, 0.42, 0.34, shadow)
+    f.box(l - 0.055, 3.72, 0.05, r + 0.055, 3.88, 0.35, limestone)
+  }
+  let left = 0
+  for (const x of centers) {
+    wall(left, 0, x - 1.5, 5.91)
+    pier(left === 0 ? x - 1.77 : left, x - 1.5)
+    arch(f, x)
+    left = x + 1.5
+  }
+  pier(left, left + 0.27)
+  wall(left, 0, f.length, 5.91)
+  let bottom = 5.91
+  for (const y of [7.72, 10.84, 13.93, 17, 20.04, 23.12, 26.15, 29.18, 32.28, 35.16]) {
+    wall(0, bottom, f.length, y - 0.84)
+    left = 0
+    for (const [i, x] of centers.entries()) {
+      const outer = i < 2 || i > 9, half = bayWidth(outer) / 2
+      wall(left, y - 0.84, x - half, y + 0.88)
+      windowBay(f, x, y, 0, outer)
+      left = x + half
+    }
+    wall(left, y - 0.84, f.length, y + 0.88)
+    bottom = y + 0.88
+  }
+  wall(0, bottom, f.length, 36.5)
 }
 
 function rail(f, l, r, y, z) {
@@ -95,29 +145,29 @@ function front(f) {
   box(0, 9.39, -0.01, w, 9.63, 0.53, shadow)
   box(0, 9.61, 0, w, 9.7, 0.59, limestone)
   for (let i = 0; i < centers.length; i++) {
-    const x = centers[i], outer = i < 2 || i > 9
-    arch(f, x)
-    for (const y of [7.72, 10.84, 13.93, 17, 20.04, 23.12, 26.15, 29.18, 32.28, 35.16]) {
-      windowBay(f, x, y, 0, outer)
-    }
+    const x = centers[i]
     // Shallow broken pediment above the first full row.
     box(x - 0.97, 11.89, 0, x + 0.97, 12.05, 0.31, limestone)
     face([[x - 1, 12.04, 0.29], [x, 12.45, 0.29], [x + 1, 12.04, 0.29]], shadow)
     for (const s of [-1, 1]) {
-      face([[x, 12.45, 0.3], [x + s, 12.04, 0.3], [x + s, 12.15, 0.3], [x, 12.56, 0.3]], limestone)
+      rakeBands(f, [x, 12.45], [x + s, 12.04], [[0, 0.11, 0.36, limestone]], { back: 0 })
+      face([[x, 12.45, 0.29], [x + s, 12.04, 0.29], [x + s, 12.04, 0.36], [x, 12.45, 0.36]], shadow)
+      face([[x + s, 12.04, 0], [x + s, 12.04, 0.36], [x + s, 12.15, 0.36], [x + s, 12.15, 0]], masonry)
     }
     if (i === 11) continue
     const mid = (x + centers[i + 1]) / 2
     for (const y of [7.72, 35.1]) {
       const z = 0.17
       panel(f, mid, y - 0.94, 1.67, 1.88, z, limestone)
+      rectReveal(f, mid - 0.835, y - 0.94, mid + 0.835, y + 0.94, { to: z, color: shadow })
       if (y > 30 && !(i % 2)) {
         face([[mid, y - 0.4, 0.2], [mid + 0.6, y, 0.2], [mid, y + 0.4, 0.2], [mid - 0.6, y, 0.2]], shadow)
       } else {
-        for (let j = 0; j < 12; j++) {
-          const p = a => [mid + 0.57 * Math.cos(a), y + (y > 30 ? 0.57 : 0.79) * Math.sin(a), 0.19]
-          face([[mid, y, 0.19], p(j * Math.PI / 6), p((j + 1) * Math.PI / 6)], masonry)
-        }
+        const radius = y > 30 ? 0.57 : 0.79
+        roundel(f, { x: mid, y, segments: 12, scaleX: 0.57 / radius }, section => {
+          section.band(radius, z, radius - 0.1, 0.28, shadow)
+          section.disc(radius - 0.1, 0.28, masonry)
+        })
       }
     }
   }
@@ -168,6 +218,7 @@ function upper(f) {
 export function draw(batch, spec) {
   const f = rowFrame(batch, spec.ring[0], spec.ring[1], -0.68)
   shell(f)
+  streetWall(f)
   front(f)
   upper(f)
 }

@@ -45,6 +45,32 @@ test('three pairs of bronze-framed doors, projecting metal deck, separate low ca
   assert.equal(top(5.2, -4), undefined)
 })
 
+test('pale surrounds step inward to bronze and the panel backs, even at an angle', () => {
+  for (const x of [2.01, 9.44, 11.06]) {
+    near(hit(x, 1.84, -2).d, -0.042)
+    near(hit(x + 0.39, 1.84, -2).d, -0.143)
+    near(hit(x + 0.46, 1.84, -2).d, -0.205)
+    // Looking right across the pocket hits the inside of the jamb before the back.
+    const reveal = depthHit(points, index, detail, [x + 0.26, 1.84, -0.21], [1, 0, 1])
+    near(reveal.d, -0.1)
+  }
+  near(hit(3.2, 2.65, -2).d, -0.11)
+  near(hit(3.11, 2.65, -2).d, -0.17)
+  near(hit(3.95, 1.7, -2).d, -0.087)
+  near(hit(3.92, 1.7, -2).d, -0.168)
+})
+
+test('two gallery lamps sit under the high soffit; the low canopy clears pedestrians', () => {
+  for (const x of [3.1, 12.08]) {
+    const lamp = depthHit(points, index, detail, [x, 7.5, -0.82], [0, 1, 0])
+    near(lamp.y, 8.675)
+    assert.equal(lamp.kind, 9)
+  }
+  near(depthHit(points, index, detail, [7, 7.5, -0.82], [0, 1, 0]).y, 8.79)
+  near(depthHit(points, index, detail, [7, 1.6, -2], [0, 1, 0]).y, 3.185)
+  assert.ok(points.every(p => p.y >= 3.18 || p.z > -0.28))
+})
+
 test('laser section from low hall to stepped western roof and high monitor', () => {
   near(top(1, 14), 12.39)
   near(top(8, 14), 13.9)
