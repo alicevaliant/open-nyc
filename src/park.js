@@ -3,7 +3,7 @@ import { Batch } from './tiles.js'
 import { mesh } from './world.js'
 import { loadBytes } from './data.js'
 import { readPark } from './relief.js'
-import { terrainDistanceSquared, terrainEye, terrainRange, terrainSectors } from './terrain.js'
+import { parkDraw, terrainDistanceSquared, terrainEye, terrainRange, terrainSectors } from './terrain.js'
 import { trailTexture } from './park-finish.js'
 import { parkLandmarks } from './park-landmarks.js'
 import { indexSurface } from './surfaces.js'
@@ -108,7 +108,8 @@ export async function buildPark(material, limit) {
     const surface = mesh(sector, relief)
     if (indices.has(sector.index)) surface.geometry.setIndex(indices.get(sector.index))
     else indices.set(sector.index, surface.geometry.index)
-    terrain.push({ surface, sector })
+    // Six chunks per 432-triangle fine row keep each box local.
+    terrain.push({ surface, sector, draw: parkDraw(surface, 72) })
     group.add(surface)
     const peaks = trees.filter((t) => t.v >= sector.vStart && t.v < sector.vEnd)
     if (peaks.length) {
@@ -118,6 +119,8 @@ export async function buildPark(material, limit) {
     }
   }
   const buildings = mesh(details.pack(), material)
+  const drawFurniture = parkDraw(furniture)
+  for (const object of [buildings, ...art]) parkDraw(object)
   group.add(buildings, furniture, canopy, ...art)
   function update(p, illustrated = true) {
     const distance = Math.hypot(p.x - 3231, p.z + 7628)
@@ -128,10 +131,10 @@ export async function buildPark(material, limit) {
       object.visible = Math.hypot(center.x - p.x, center.z - p.z) < radius + 825
     }
     const eye = terrainEye(p)
-    for (const { surface, sector } of terrain) {
+    for (const { surface, sector, draw } of terrain) {
       const range = terrainRange(sector, eye)
       surface.visible = !!range
-      if (range) surface.geometry.setDrawRange(range.start, range.count)
+      if (range) draw(range)
     }
     if (canopy.visible)
       for (const { stand, sector, count } of groves) {
@@ -151,7 +154,7 @@ export async function buildPark(material, limit) {
       }
     const range = illustrated && distance < 3000 && p.y < 260 && furnitureRange(eye.v)
     furniture.visible = !!range
-    if (range) furniture.geometry.setDrawRange(range.start, range.count)
+    if (range) drawFurniture(range)
   }
   const shadows = {
     userData: { crowns: Float32Array.from(trees.flatMap((t) => [t.x, t.y, t.z, t.height])) },

@@ -1,3 +1,4 @@
+import { Box3, Frustum, Matrix4, Vector3 } from 'three'
 import { parkPoint } from './relief.js'
 
 // The 4 m survey is divided into the same 512 m strips at every detail level.
@@ -127,4 +128,59 @@ export function terrainRange(sector, eye) {
   const d2 = terrainDistanceSquared(sector, eye)
   if (d2 > maxRelief * maxRelief) return null
   return sector.ranges[d2 < close * close ? 0 : d2 < middle * middle ? 1 : 2]
+}
+
+// Static park meshes use world-space positions and a single draw. Trim only
+// runs at its ends: the shared topology, selection and shadow data stay intact.
+export function parkDraw(mesh, triangles = 256) {
+  const { geometry, material } = mesh
+  const { index, attributes } = geometry
+  const stride = triangles * 3
+  const positions = attributes.position.array
+  const bounds = new Float32Array(Math.ceil(index.count / stride) * 6)
+  const box = new Box3(),
+    point = new Vector3()
+  for (let i = 0; i < index.count; i += stride) {
+    const offset = (i / stride) * 6
+    const end = Math.min(index.count, i + stride)
+    box.makeEmpty()
+    for (let j = i; j < end; j++) box.expandByPoint(point.fromArray(positions, index.array[j] * 3))
+    // Allow for the shader's float32 camera-relative subtraction.
+    box.expandByScalar(0.05)
+    box.min.toArray(bounds, offset)
+    box.max.toArray(bounds, offset + 3)
+  }
+
+  const view = new Frustum(),
+    clip = new Matrix4()
+  function visible(chunk) {
+    box.min.fromArray(bounds, chunk * 6)
+    box.max.fromArray(bounds, chunk * 6 + 3)
+    return view.intersectsBox(box)
+  }
+  let range = { ...geometry.drawRange }
+  function restore() {
+    geometry.setDrawRange(range.start, range.count)
+  }
+  mesh.onBeforeRender = (_renderer, _scene, camera, _geometry, pass) => {
+    // PLATE and DEPTH use substitute materials and their own cameras. For
+    // regular draws (including cropped stills and the oblique wet mirror),
+    // use only the four side planes of the actual render camera.
+    if (pass !== material) return restore()
+    view.setFromProjectionMatrix(clip.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse))
+    view.planes[4].constant = view.planes[5].constant = Infinity
+    const end = Math.min(index.count, range.start + range.count)
+    let first = Math.floor(range.start / stride),
+      last = Math.ceil(end / stride)
+    while (first < last && !visible(first)) first++
+    while (last > first && !visible(last - 1)) last--
+    const start = Math.min(end, Math.max(range.start, first * stride))
+    geometry.setDrawRange(start, Math.min(end, last * stride) - start)
+  }
+  mesh.onAfterRender = restore
+  // A skipped or interrupted pass must never become the next camera's budget.
+  return (next) => {
+    range = next
+    restore()
+  }
 }
