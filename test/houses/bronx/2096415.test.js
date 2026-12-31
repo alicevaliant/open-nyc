@@ -71,3 +71,27 @@ test('Four drive windows sit behind the buttresses, over the stepped base', () =
   assert.ok(side(9, 10.9).x > 15)
   assert.ok(side(12, 3).x - side(3, 3).x > 1.2)
 })
+
+test('Gable: seven pairs of level cusps and sloping tracery at the shoulders', () => {
+  for (let j = -3; j <= 3; j++) {
+    const x = 7.78 + j * 7.1 / 7
+    for (const apex of [13.9, 15.35]) {
+      close(front(x + 0.04, apex - 0.08).d, 0.118)
+      close(front(x + 0.04, apex - 0.3).d, 0.26)
+    }
+  }
+  for (const x of [5.51, 10.05]) close(front(x, 16.6).d, 0.119)
+})
+
+test('Corner shafts: three sloping stones below the paired upper setback', () => {
+  for (const x of [1.85, 13.7]) {
+    close(front(x, 8.8).d, -1.48)
+    for (const [h, lip] of [[9.1, 1.555], [9.38, 1.402], [9.66, 1.248], [12.04, 1.095], [12.32, 0.88]]) {
+      close(front(x, h + 0.04).d, -lip)
+      assert.ok(front(x, h + 0.22).d > -lip + 0.14)
+    }
+    close(front(x, 10.1).d, -1.02)
+    close(front(x, 12.8).d, -0.59)
+  }
+  for (const x of [0.53, 2.55, 12.7]) close(front(x, 8.8).d, 0)
+})

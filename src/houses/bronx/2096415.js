@@ -1,6 +1,7 @@
 import { rowFrame } from '../../row-frame.js'
 import { lettering } from '../../lettering.js'
 import { panel } from '../../kit/panel.js'
+import { traceryBar } from '../../kit/rake.js'
 
 const stone = 0xaea89e, ashlar = [0xa69f97, 0xb7b3aa, 0xada9a3, 0xb0aaa0, 0xa8a39a]
 const coping = 0xd4cec1, slate = 0x5c6267, shade = 0x736d67, bronze = 0x392e27
@@ -82,6 +83,12 @@ function lancet(f, x, b, y, r, rise, z, head, door = false) {
     face([[...a, z], [...u, z], [u[0], head, z], [a[0], head, z]], stone)
     face([[...a, z], [...u, z], [...u, recess], [...a, recess]], shade, 0, 0.74)
     face([[...a, recess], [...u, recess], [x, y, recess]], door ? lead : pane, door ? 0 : 9.375)
+    if (!door && r > 3) {
+      // Shadowed inner order just behind the broad stone hood.
+      const l = p(i, -0.14), r = p(i + 1, -0.14)
+      face([[...a, -0.05], [...u, -0.05], [...r, -0.05], [...l, -0.05]], stone)
+      face([[...l, -0.05], [...r, -0.05], [...r, recess], [...l, recess]], shade, 0, 0.62)
+    }
     for (let n = 0; n < (door ? 4 : 1); n++) {
       const t = n * 0.098, d = z + 0.072 + n * 0.048
       const l = p(i, t), r = p(i + 1, t)
@@ -99,21 +106,37 @@ function tracery(f, x, width, bottom, spring, rise, lights) {
   }
   for (let j = 0; j <= lights; j++) {
     const a = x - width / 2 + j * step
-    const u = j === 0 || j === lights ? 0.08 : 0.057
+    const u = j === 0 || j === lights ? 0.08 : lights === 7 ? 0.074 : 0.057
     box(a - u, bottom, -0.28, a + u, limit(a), -0.095, coping)
     if (j === lights) continue
     const mid = a + step / 2, head = limit(mid)
     panel(f, mid - 0.012, bottom, mid + 0.012, head - 0.18, -0.215, lead)
-    const rows = lights === 7 ? [spring - 1.54, head - 0.76] : [spring - 0.65]
+    // The two rows in the gable are level, not concentric with the outer head.
+    const rows = lights === 7 ? [13.9, 15.35] : [spring - 0.65]
     for (const y of rows) {
       for (const s of [-1, 1]) {
-        const point = (d, t) => [mid + s * d * step, y - t * step, -0.118]
-        face([point(0, 0), point(0.32, 0.22), point(0.27, 0.28), point(0, 0.105)], coping)
-        face([point(0.32, 0.22), point(0.5, 0.59), point(0.4, 0.6), point(0.27, 0.28)], coping)
+        const point = (d, t, z = -0.118) => [mid + s * d * step, y - t * step, z]
+        const tip = point(0, 0.105), knee = point(0.27, 0.28), foot = point(0.4, 0.6)
+        face([point(0, 0), point(0.32, 0.22), knee, tip], coping)
+        face([point(0.32, 0.22), point(0.5, 0.59), foot, knee], coping)
+        if (lights === 7) {
+          const back = point(0.27, 0.28, -0.26)
+          face([tip, knee, back, point(0, 0.105, -0.26)], shade, 0, 0.7)
+          face([knee, foot, point(0.4, 0.6, -0.26), back], shade, 0, 0.7)
+        }
       }
     }
   }
-  for (let y = bottom + 0.7; y < spring; y += 1.56) panel(f, x - width / 2, y, x + width / 2, y + 0.035, -0.18, lead)
+  if (lights === 7) {
+    // Above the second tier the outer pairs turn back into the arch.
+    for (const s of [-1, 1]) {
+      traceryBar(f, [x + s * 1.5 * step, 15.78], [x + s * 2.6 * step, 17.01],
+        0.13, -0.119, coping, { back: -0.26, shade })
+    }
+    for (const y of [9.8, 11.46, 13.08]) panel(f, x - width / 2, y, x + width / 2, y + 0.07, -0.18, lead)
+  } else {
+    for (let y = bottom + 0.7; y < spring; y += 1.56) panel(f, x - width / 2, y, x + width / 2, y + 0.035, -0.18, lead)
+  }
 }
 
 function doors(f, x) {
@@ -132,18 +155,36 @@ function doors(f, x) {
   box(x - 0.93, 4.77, -0.59, x + 0.93, 4.86, -0.49, gold)
 }
 
+// One shaft at either end of the gable. Each sloping weathering runs from
+// a projecting lip back to the next step; close its two visible returns.
 function buttress(f, x, width, side) {
-  const { face, box } = f
-  let bottom = side ? 8.15 : -0.55
-  const stages = side ? [[9.35, 0.86], [12.4, 0.63], [15.25, 0.38]] :
-    [[9.52, 1.04], [12.52, 0.78], [16.34, 0.5], [17.96, 0.25]]
-  for (const [h, d] of stages) {
-    const l = x - width, r = x + width
-    box(l, bottom, -0.035, r, h, d, stone)
-    blocks(f, l, bottom, r, h, d + 0.013)
-    box(l - 0.045, h - 0.075, -0.05, r + 0.045, h, d + 0.065, shade)
-    face([[l - 0.045, h, d + 0.065], [r + 0.045, h, d + 0.065], [r + 0.045, h + 0.22, 0], [l - 0.045, h + 0.22, 0]], coping)
-    bottom = h
+  const { face } = f, l = x - width, r = x + width
+  let bottom = side ? 8.26 : -0.55
+  const stages = side ? [[9.1, 0.86, 3], [12.04, 0.53, 2], [15.25, 0.28, 1]] :
+    [[9.1, 1.48, 3], [12.04, 1.02, 2], [15.66, 0.59, 1], [17.96, 0.3, 1]]
+  function returns(y, z, h, d) {
+    for (const a of [l, r]) {
+      face([[a, y, z], [a, h, d], [a, h, -0.035], [a, y, -0.035]], stone, 0, a === l ? 0.74 : 0.83)
+    }
+  }
+  if (side && x < 6.6) {
+    const d = stages[0][1]
+    face([[l, bottom, 0.45], [r, bottom, 0.45], [r, bottom, d], [l, bottom, d]], shade)
+  }
+  for (const [i, [h, d, count]] of stages.entries()) {
+    blocks(f, l, bottom, r, h, d)
+    returns(bottom, d, h, d)
+    const retreat = (d - (stages[i + 1]?.[1] ?? 0)) / count
+    const rise = count === 1 ? 0.22 : 0.28
+    for (let j = 0; j < count; j++) {
+      const y = h + j * rise, z = d - j * retreat, lip = z + 0.075, back = z - retreat
+      face([[l, y, z], [r, y, z], [r, y, lip], [l, y, lip]], shade)
+      panel(f, l, y, r, y + 0.085, lip, shade)
+      returns(y, lip, y + 0.085, lip)
+      face([[l, y + 0.085, lip], [r, y + 0.085, lip], [r, y + rise, back], [l, y + rise, back]], coping)
+      returns(y + 0.085, lip, y + rise, back)
+    }
+    bottom = h + count * rise
   }
 }
 
@@ -167,11 +208,10 @@ function front(f, { portals, window }) {
   box(3.82, 7.78, -0.03, 11.62, 8.96, 0.115, 0xc5c0b9)
   lettering(f, 'SACRED HEART CHURCH', 7.73, 8.15, 0.14, 5.26, 0.32, 0x292729, 0.97, 0)
   box(3.72, 8.96, -0.07, 11.72, 9.1, 0.23, coping)
-  for (const a of [0.53, length - 0.52]) buttress(f, a, 0.51, false)
-  for (const a of [2.44, 12.7]) {
-    buttress(f, a, 0.39, false)
-    box(a - 0.16, 6.62, 1.04, a + 0.16, 7.3, 1.31, bronze)
-    panel(f, a - 0.12, 6.7, a + 0.12, 7.19, 1.33, 0xba9556)
+  for (const a of [1.85, 13.7]) {
+    buttress(f, a, 0.56, false)
+    box(a - 0.16, 6.62, 1.48, a + 0.16, 7.3, 1.75, bronze)
+    panel(f, a - 0.12, 6.7, a + 0.12, 7.19, 1.77, 0xba9556)
   }
   // Ashlar courses taper up to the parapet cross.
   for (let i = 0; i < 8; i++) {

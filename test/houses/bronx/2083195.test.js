@@ -42,3 +42,36 @@ test('Kingsbridge: left spire and low right octagon, crossing and rear roofs, de
   assert.equal(glass.filter(([u,h]) => u < 2 && Math.abs(h-4.04)<0.01).length, 8)
   assert.ok(glass.some(([u,h,d]) => u > 13 && h > 12 && d < 0))
 })
+
+test('Kingsbridge: recessed arch with three central lights and slit windows on adjacent tower faces', () => {
+  const batch = new Batch()
+  drawStudy(batch, spec)
+  const { position, index } = batch.pack()
+  const [a,b] = spec.ring
+  const dx = b[0]-a[0], dz = b[1]-a[1], length = Math.hypot(dx,dz)
+  // Turn the surface probe toward the front or a single octagon face.
+  function elevation(angle, x0 = 0, z0 = 0) {
+    const plane = position.slice()
+    const s = Math.sin(angle), c = Math.cos(angle)
+    for (let i=0;i<position.length;i+=3) {
+      const X = position[i] - a[0]*TILE/4096, Z = position[i+2] - a[1]*TILE/4096
+      const x = (dx*X + dz*Z)/length - x0, z = (dx*Z - dz*X)/length - z0
+      plane.set([c*x-s*z,s*x+c*z,position[i+1]+0.68],i)
+    }
+    return indexSurface(plane,index)
+  }
+  const front = elevation(0)
+  const close = (actual,want) => assert.ok(Math.abs(actual-want)<0.012,`${actual} vs ${want}`)
+  for (const y of [11.73,13.71]) {
+    for (const x of [8.94,9.86,10.78]) close(front(x,y),0.086)
+    for (const x of [9.35,10.37]) close(front(x,y),0.195)
+  }
+  for (const y of [6.97,8.89,10.81,12.73]) close(front(9.86,y),0.22)
+  close(front(9.86,14.44),0.98)
+  const diagonal = elevation(-Math.PI/4,0.87,-2), side = elevation(-Math.PI/2,0.87,-2)
+  for (const [probe,u] of [[diagonal,0.2],[side,0.12]]) {
+    close(probe(u-0.46,4)-probe(u,4),0.16)
+  }
+  close(side(0.12,9.6),side(0.12,4))
+  close(diagonal(0.2,9.6),diagonal(0.2,4)+0.16)
+})

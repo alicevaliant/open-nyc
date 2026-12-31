@@ -36,6 +36,33 @@ test('Dodge House: divided openings and dormer align with the stepped north view
   near(front(18, 3.08).z, -3.26)
 })
 
+test('Dodge House: nine pointed voids per clear rail and a moulded arch between paneled piers', () => {
+  for (const [l, r] of [[7.43, 9.95], [9.95, 12.61]]) {
+    const pitch = (r - l) / 9
+    for (let i = 0; i < 9; i++) {
+      const x = l + i * pitch
+      assert.ok(front(x + pitch / 2, 2).z < -2.5)
+      if (i) {
+        near(front(x, 1.6).z, 0.044)
+        near(front(x + 0.07, 2).z, 0.04)
+      }
+    }
+  }
+  near(front(12.79, 3.7).z, 0.365)
+  near(front(12.98, 3.7).z, 0.403)
+  near(front(14.455, 4.03).z, 0.398)
+})
+
+test('Dodge House: broad centre pane below the projecting cap and separate cusps in the gable pair', () => {
+  near(front(9.2, 7).z, -2.825)
+  near(front(9.75, 7.18).kind, 9.375)
+  near(front(9.75, 8.1).z, -2.68)
+  for (const x of [18.265, 19.215]) {
+    near(front(x, 7.77).kind, 9.375)
+    near(front(x + 0.335, 7.77).z, -3.025)
+  }
+})
+
 test('Dodge House: pitched ridge, central cap, stack, low veranda and stair', () => {
   near(top(3.7, 2).y, 13.48)
   near(top(8, 8).y, 13.48)

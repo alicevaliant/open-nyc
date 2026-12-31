@@ -2,10 +2,23 @@ import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
 import { bars } from '../../kit/bars.js'
+import { lancetHalf } from '../../kit/lancet.js'
 import { trimBands } from '../../kit/trim.js'
 
 const stone = 0x858483, trim = 0xb7b4aa, shade = 0x585656
 const slate = 0x545761, tin = 0x798593, ivory = 0xe1ded3, dark = 0x3a3332
+
+// The two pairs above the veranda have a cusp over each light under a common hood.
+function pairedHeads(f, l, w, y, z) {
+  for (const x of [l + w / 4, l + 3 * w / 4]) {
+    for (const side of [-1, 1]) {
+      lancetHalf(f, { x, side, radius: w / 4 - 0.045, spring: y - 0.26, rise: 0.26, segments: 4 }, section => {
+        section.band(0, z - 0.26, 0, z - 0.025, shade)
+        section.spandrel(y, z - 0.025, trim, true)
+      })
+    }
+  }
+}
 
 // Each opening has its own reveal. The upper lights come to shallow points.
 function elevation(f, outline, d, lights) {
@@ -20,9 +33,25 @@ function elevation(f, outline, d, lights) {
       a = p
     }
     panel(f, l, b, r, y, q, door ? dark : 0x41515e, door ? 0 : 9.375)
+    const paired = count === 2 && b > 5
+    if (paired) pairedHeads(f, l, w, y, z)
     if (rise) for (const u of [l, r]) {
-      face([[u, y, q], [x, t, q], [x, y, q]], 0x405161, 9.375)
+      if (paired) face([[u, y, z - 0.025], [x, t, z - 0.025], [x, y, z - 0.025]], trim)
+      else face([[u, y, q], [x, t, q], [x, y, q]], 0x405161, 9.375)
+      face([[u, y, z], [x, t, z], [x, t, z + 0.06], [u, y, z + 0.06]], trim)
       face([[u, y, z + 0.06], [x, t, z + 0.06], [x, t + 0.16, z + 0.06], [u, y + 0.16, z + 0.06]], trim)
+    }
+    // The pale bay has a broader undivided centre pane and a deep painted head.
+    if (count === 3 && b > 5) {
+      for (const u of [l, x - w / 4, x + w / 4, r]) box(u - 0.068, b, q - 0.03, u + 0.068, t, z + 0.175, ivory)
+      trimBands(f, l, r, [
+        [b - 0.14, b, 0.11, q, z + 0.24, shade],
+        [b, b + 0.08, 0.09, q, z + 0.21, ivory],
+        [t - 0.08, t, 0.08, q, z + 0.2, ivory],
+        [t, t + 0.24, 0.09, z - 0.06, z + 0.215, trim],
+        [t + 0.24, t + 0.35, 0.16, z - 0.06, z + 0.32, ivory],
+      ])
+      continue
     }
     // Fit each mullion top to the opening's head, including the rake.
     bars(f, { x: l, count: count + 1, span: w, divisions: count }, (_, u) => [
@@ -141,6 +170,19 @@ function dormer({ face, box }) {
   box(12.01, 12.34, -4.57, 12.09, 12.99, -4.5, shade)
 }
 
+// Open quarter-round knees between the post and the underside of the beam.
+function bracket({ face }, x, side) {
+  const section = i => {
+    const a = i * Math.PI / 8
+    return (r, z) => [x + side * (0.65 - r * Math.cos(a)), 3.54 + r * Math.sin(a), z]
+  }
+  for (let i = 0; i < 4; i++) {
+    const a = section(i), b = section(i + 1)
+    for (const z of [-0.067, 0.067]) face([a(0.67, z), b(0.67, z), b(0.58, z), a(0.58, z)], ivory)
+    for (const r of [0.58, 0.67]) face([a(r, 0.067), b(r, 0.067), b(r, -0.067), a(r, -0.067)], trim)
+  }
+}
+
 function veranda(f) {
   const { face, box } = f
   const rim = [[7.3, 0], [25.37, 0], [25.44, -1.43], [26.31, -1.67], [28.88, -4.26],
@@ -163,36 +205,55 @@ function veranda(f) {
   for (const [x, z] of rim.slice(1)) box(x - 0.105, 1, z - 0.105, x + 0.105, 4.25, z + 0.105, ivory)
   for (let i = 1; i < 32; i++) {
     const l = 7.3 + 18.07 * i / 32, r = 7.3 + 14.7 * i / 32
-    face([[l, 4.66, 0], [l + 0.04, 4.66, 0], [r + 0.04, 5.97, -3], [r, 5.97, -3]], trim)
+    // Fold each seam into the apron instead of a bright line floating above it.
+    for (const dx of [-0.05, 0.05]) {
+      face([[l + dx, 4.64, 0], [l, 4.68, 0], [r, 5.99, -3], [r + dx, 5.95, -3]], 0x98a5b0)
+    }
   }
   const posts = [7.43, 9.95, 12.61, 16.36, 19.29, 22.26, 25.37]
   for (let j = 0; j < posts.length - 1; j++) {
     if (j === 2) continue
     const l = posts[j], r = posts[j + 1]
-    for (const u of [l, r]) {
-      const s = u === l ? 1 : -1
-      face([[u, 3.45, 0.062], [u + 0.63 * s, 4.14, 0.062], [u + 0.52 * s, 4.14, 0.062], [u, 3.64, 0.062]], ivory)
-    }
+    bracket(f, l, 1)
+    bracket(f, r, -1)
     for (const y of [1.08, 2.06, 4.11]) box(l, y, -0.12, r, y + 0.126, 0.124, ivory)
-    for (let i = 1; i < 10; i++) {
-      const x = l + (r - l) * i / 10
-      box(x - 0.044, 1.19, -0.036, x + 0.044, 2.06, 0.044, ivory)
-      face([[x - 0.161, 2.06, 0.062], [x, 1.88, 0.062], [x + 0.161, 2.06, 0.062]], ivory)
+    const openings = j < 2 ? 9 : 10
+    const pitch = (r - l) / openings
+    bars(f, { x: l, first: 1, count: openings - 1, pitch }, [[0.044, 1.19, 2.06, -0.036, 0.044, ivory]])
+    for (let i = 0; i < openings; i++) {
+      const x = l + i * pitch
+      for (const u of [x, x + pitch]) {
+        face([[u, 2.06, 0.04], [u, 1.86, 0.04], [x + pitch / 2, 2.06, 0.04]], ivory)
+      }
     }
   }
   for (const x of posts.slice(0, -1)) box(x - 0.076, 1, -0.11, x + 0.076, 4.24, 0.112, ivory)
   for (const x of [12.79, 16.12]) {
     box(x - 0.265, -0.48, -0.45, x + 0.265, 4.61, 0.334, stone)
-    box(x - 0.34, 3.31, -0.45, x + 0.34, 3.54, 0.391, trim)
+    // Shallow pale panels and a projecting neck on each side of the arch.
+    trimBands(f, x, x, [
+      [2.91, 3.09, 0.34, -0.45, 0.421, shade],
+      [3.09, 3.21, 0.315, -0.43, 0.414, trim],
+      [3.21, 4.15, 0.26, 0.32, 0.365, trim],
+      [4.15, 4.28, 0.34, -0.45, 0.44, trim],
+    ])
+    for (const dx of [-0.19, 0.19]) box(x + dx - 0.045, 3.21, 0.35, x + dx + 0.045, 4.15, 0.403, ivory)
     box(x - 0.34, -0.45, -0.45, x + 0.34, 1.5, 0.433, shade)
   }
+  const arch = j => [13.04 + 2.83 * j / 12, 3.34 + 0.49 * Math.sin(Math.PI * j / 12), 0.327]
+  const edge = ([x, y], h, z) => [x, y + h, z]
   for (let i = 0; i < 12; i++) {
-    const arch = j => [13.04 + 2.83 * j / 12, 3.34 + 0.49 * Math.sin(Math.PI * j / 12), 0.327]
     const a = arch(i), b = arch(i + 1)
     face([a, b, [b[0], 4.54, b[2]], [a[0], 4.54, a[2]]], stone)
     face([a, b, [b[0], b[1], -0.45], [a[0], a[1], -0.45]], shade)
+    for (const h of [0.14, 0.31]) face([edge(a, h, 0.327), edge(b, h, 0.327), edge(b, h, 0.398), edge(a, h, 0.398)], shade)
+    face([edge(a, 0.14, 0.398), edge(b, 0.14, 0.398), edge(b, 0.31, 0.398), edge(a, 0.31, 0.398)], trim)
   }
-  box(12.36, 4.48, -0.41, 16.53, 4.76, 0.47, trim)
+  trimBands(f, 12.45, 16.44, [
+    [4.28, 4.41, 0, 0.32, 0.41, trim],
+    [4.41, 4.63, 0.03, -0.41, 0.445, shade],
+    [4.63, 4.76, 0.09, -0.41, 0.47, ivory],
+  ])
   for (let i = 0; i < 6; i++) box(13.05, -0.58, i * 0.296, 15.86, 1 - i / 6, (i + 1) * 0.296, trim)
   for (const x of [13.16, 15.76]) {
     box(x - 0.028, 0.14, 1.51, x + 0.028, 1.12, 1.566, dark)

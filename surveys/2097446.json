@@ -93,11 +93,11 @@
         720
       ],
       "sha256": "0128ff4a27d136c663f50e5caef7a662558e2cc533eb7033ab037209ed73fc63",
-      "observed": "Warm beige brick, broad blank west return, then four unequal strips of glazing with staggered dark mullions. Pale solid panels above and below. Low blue openings, a blue canopy shading the last door, a tall projecting box with another small blue door, a staggered screen of vertical slots at the corner and a second smaller screen beyond. A flared, dark, closely divided drum has a bright rim, a low cap and a cross with slender rays. Tree and fencing obscure much of the lower left."
+      "observed": "Warm beige brick, broad blank west return, then four unequal strips of glazing with staggered dark mullions. In the clearest strip, three outer transoms flank four in the center. The upper panes look lighter than the lower ones. Pale solid panels above and below. Low blue openings, a blue canopy shading broad blue fields either side of a narrower one, a tall projecting box with a small high dark square and a low blue door set to the right, seven staggered columns of vertical slots stopping above grade at the corner and a second smaller screen beyond. A flared, dark, closely divided drum has a bright rim, a low cap and a cross with slender rays. Tree and fencing obscure much of the lower left."
     }
   ],
   "fit": {
-    "projection": "Plane of the west wall; first corner partly obscured. Corrected the right control to include the perforated screen instead of stopping at its left edge. Projected 16 glass corners fall within 3 px of the readings on this plane. This tests the fit to those marks, not an independent photo. Lowered the four projecting panel caps after overlay: their pale portions end near 11.32 m, not above the parapet.",
+    "projection": "Plane of the west wall; first corner partly obscured. Corrected the right control to include the perforated screen instead of stopping at its left edge. Projected 16 glass corners fall within 3 px of the readings on this plane. This tests the fit to those marks, not an independent photo. Lowered the four projecting panel caps after overlay: their pale portions end near 11.32 m, not above the parapet. At the right strip, the four center transoms project to rows 368, 400, 433 and 466 on this plane, compared with about 369, 401, 432 and 464 in the image. Read the projecting box separately: the dark square at x 634–644, y 395–406 is near mid-width and the blue opening at x 645–666 starts near y 529. The near screen runs from about row 294 to 540 at its right edge.",
     "controlsXYuv": [
       [
         0,
@@ -269,7 +269,7 @@
     "lantern": "318 returns above 17 and below 21 m in the crossing region give height 19.80 − 0.03216r², r in metres about (11.90,29.09) in the southwest frame, robust fit with 0.05 m median absolute residual. Model center about (−6.73,11.04) in the west wall frame. Extend the shallow profile to the 18.46 m rim. Only one 27.34 m return near the axis: the photo supports the cross but its exact height and orientation are uncertain."
   },
   "caveats": [
-    "The projecting stair, rail, door depth, blue glass, drum divisions, cross and staggered slots are simplified. The fence, street tree, neighboring structures and changes since 2012 are not reconstructed. The low blue strip at the left of the image appears in front of the projecting wing; laser returns near 5.2 m there lie outside the matched ring, so no extra annex is drawn.",
+    "Door and square recess depths, the slot spacing and sill behind the fence are estimates. The blue panels do not establish the door operation. The glass tones suggest reflections, not a measured tint. The projecting stair, rail, drum divisions and cross are simplified. The fence, street tree, neighboring structures and changes since 2012 are not reconstructed. The low blue strip at the left of the image appears in front of the projecting wing; laser returns near 5.2 m there lie outside the matched ring, so no extra annex is drawn.",
     "This view does not establish the main entrance or details of the other elevations. Rear and east wall treatment, small roof objects, terrace boundaries and the western grade transitions remain approximate."
   ]
 }

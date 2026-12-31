@@ -1,5 +1,6 @@
 import earcut from 'earcut'
-import { rowFrame } from '../../row-frame.js'
+import { rectReveal } from '../../kit/sash.js'
+import { brickFace, rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
 import { depthPlan } from '../../kit/plan.js'
 
@@ -68,15 +69,14 @@ function lantern({ box, face }) {
 }
 
 // Vertical screens with alternating short and tall ends against a dark recess.
-function screen({ box, face }, l, r, z) {
-  panel({ face }, l, 0.04, r, 10.34, z, shadow)
-  const step = (r - l) / 6
-  for (let i = 0; i <= 6; i++) {
+function screen({ box, face }, l, r, z, columns, sill) {
+  panel({ face }, l, sill, r, 10.34, z, shadow)
+  const step = (r - l) / columns
+  for (let i = 0; i <= columns; i++) {
     const x = l + step * i
-    box(x - 0.064, 0, z, x + 0.064, 10.34, z + 0.105, trim)
-    if (i === 6) break
-    for (let j = 0; j < 24; j++) {
-      const y = (j + (i % 2) / 2) * 0.43
+    box(x - 0.055, sill, z, x + 0.055, 10.34, z + 0.105, trim)
+    if (i === columns) break
+    for (let y = sill + (i % 2) * 0.215; y < 10.27; y += 0.43) {
       panel({ face }, x + 0.055, y, x + step - 0.055, y + 0.105, z + 0.098, trim)
     }
   }
@@ -93,21 +93,32 @@ function stack(f, l, r, head, door) {
   panel(f, l, 11.48, r, 11.75, 0, brick)
   box(l, door ? 2.08 : 1.53, -0.19, r, 3.62, 0.027, 0xc6c0b6)
   const width = (r - l) / 3
-  // Alternate the middle transoms by half a pane.
+  // Four panes each side, with half-height panes at the ends of the center light.
+  const frame = 0x353639, h = (head - 3.62) / 4
+  const glass = [0x424d53, 0x4c595e, 0x647179, 0x80888a, 0x858b8c]
   for (let i = 0; i < 3; i++) {
-    const x = l + i * width, h = (head - 3.62) / 4
-    panel(f, x, 3.62, x + width, head, -0.18, [0x475155, 0x405059, 0x596267][i], 9.375)
-    for (let j = 0; j < 4; j++) {
-      const y = 3.62 + h * (j + (i % 2) / 2)
-      box(x, y, -0.179, x + width, y + 0.055, -0.102, metal)
+    const x = l + i * width, middle = i === 1
+    let bottom = 3.62
+    for (let j = 0; j < (middle ? 5 : 4); j++) {
+      const top = Math.min(head, 3.62 + h * (j + (middle ? 0.5 : 1)))
+      panel(f, x, bottom, x + width, top, -0.18, glass[j], 9.375)
+      if (j) box(x, bottom - 0.034, -0.18, x + width, bottom + 0.034, -0.067, frame)
+      bottom = top
     }
-    box(x - 0.027, 3.62, -0.17, x + 0.027, head, -0.09, metal)
-    panel(f, x, 0, x + width, door ? 2.08 : 1.53, -0.14, 0x32546d, 9.375)
-    box(x - 0.064, 0, -0.137, x + 0.064, door ? 2.08 : 1.53, -0.075, blue)
+    if (!door) {
+      panel(f, x, 0, x + width, 1.53, -0.14, 0x32546d, 9.375)
+      box(x - 0.064, 0, -0.137, x + 0.064, 1.53, -0.075, blue)
+    }
   }
-  box(r - 0.027, 3.62, -0.17, r + 0.027, head, -0.09, metal)
-  box(l, head - 0.076, -0.17, r, head, 0.033, metal)
+  for (const x of [l, l + width, r - width, r]) box(x - 0.035, 3.62, -0.18, x + 0.035, head, -0.04, frame)
+  box(l, head - 0.09, -0.17, r, head, 0.033, frame)
   if (door) {
+    // Two broad blue fields and a narrower center between deep dark strips.
+    panel(f, l, 0, r, 2.08, -0.18, 0x24343e)
+    const center = (l + r) / 2
+    for (const [a, b] of [[l + 0.06, center - 0.36], [center - 0.16, center + 0.16], [center + 0.36, r - 0.06]]) {
+      box(a, 0, -0.18, b, 1.94, -0.085, 0x216a90)
+    }
     box(l - 1.28, 2.04, -0.03, r + 0.61, 2.28, 1.48, blue)
     box(l - 1.31, 2.27, -0.04, r + 0.64, 2.34, 1.5, nickel)
   } else {
@@ -117,12 +128,34 @@ function stack(f, l, r, head, door) {
   }
 }
 
+// The small high opening and blue panel sit on the same projecting face,
+// not on the glazing plane. Leave the returns and roof at the laser fit.
+function stair(f) {
+  const { box } = f
+  box(15.68, -0.65, -0.01, 18.07, 8.16, 2.94, brick)
+  rectReveal(f, 15.68, -0.65, 18.07, 8.16, { from: 2.94, to: 3.15, color: brick, light: [0.56, 0.83, 1, 0.74] })
+  const wall = (l, y, r, h) => panel(f, l, y, r, h, 3.15, 0xc1af9a, brickFace)
+  function inset(l, y, r, h, color) {
+    wall(15.68, y, l, h)
+    wall(r, y, 18.07, h)
+    rectReveal(f, l, y, r, h, { from: 3.15, to: 2.98, color: ledge, light: [1, 0.84, 0.57, 0.74] })
+    panel(f, l, y, r, h, 2.98, color)
+  }
+  wall(15.68, -0.65, 18.07, 0)
+  inset(17.08, 0, 17.85, 1.84, blue)
+  box(17.43, 0, 2.98, 17.5, 1.84, 3.04, 0x225774)
+  wall(15.68, 1.84, 18.07, 6.48)
+  inset(16.75, 6.48, 17.12, 6.93, shadow)
+  wall(15.68, 6.93, 18.07, 8.16)
+  box(15.65, 8.16, 0, 18.1, 8.25, 3.19, ledge)
+}
+
 function west(f) {
   const { box, length: w } = f
   panel(f, 0, -0.68, w, 0, 0, ledge)
   let edge = 0
   for (const [l, r, head] of [[0.12, 2.02, 8.58], [3.34, 5.53, 8.56], [8.12, 10.28, 8.65], [12.94, 15.09, 8.75]]) {
-    panel(f, edge, 0, l, 11.75, 0, brick)
+    panel(f, edge, 0, l, 11.75, 0, brick, brickFace)
     if (l > 1) {
       box(edge, 0, -0.02, l, 1.72, 0.078, mortar)
       for (let row = 0; row < 7; row++) {
@@ -136,16 +169,12 @@ function west(f) {
     stack(f, l, r, head, l > 12)
     edge = r
   }
-  panel(f, edge, 0, w, 11.75, 0, brick)
+  panel(f, edge, 0, w, 11.75, 0, brick, brickFace)
   box(0, 11.43, -0.28, w, 11.75, 0.048, ledge)
   box(0, 11.36, 0.004, w, 11.43, 0.068, shadow)
-  box(15.68, -0.65, -0.01, 18.07, 8.16, 3.15, brick)
-  box(15.65, 8.16, 0, 18.1, 8.25, 3.19, mortar)
-  panel(f, 16.69, 6.68, 17.04, 7.07, 3.167, shadow)
-  panel(f, 17.06, 0, 17.79, 1.98, 3.17, blue)
-  box(17.35, 0, 3.166, 17.42, 1.98, 3.201, metal)
-  screen(f, 21.24, w - 0.08, 0.017)
-  screen(f, 19.63, 20.96, -17.77)
+  stair(f)
+  screen(f, 21.24, w - 0.08, 0.017, 7, 1.7)
+  screen(f, 19.63, 20.96, -17.77, 6, 0)
 }
 
 export function draw(batch, { ring }) {

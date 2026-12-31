@@ -47,3 +47,29 @@ test('Byron Avenue: four staggered lights, colored door and canopy, pier and end
   near(front(21.24, 8.2).depth, -0.122)
   near(front(21.36, 8.2).depth, -0.115)
 })
+
+test('west stair recesses, solid entrance fields and staggered center transoms', () => {
+  near(front(16.9, 6.7).depth, -2.98)
+  near(front(16.9, 6.4).depth, -3.15)
+  near(front(17.25, 1.3).depth, -2.98)
+  near(front(17.46, 1.3).depth, -3.04)
+  for (const x of [13.3, 14, 14.7]) {
+    const leaf = front(x, 1)
+    near(leaf.depth, 0.085)
+    assert.equal(leaf.kind, 0)
+  }
+  near(front(13.75, 1).depth, 0.18)
+  for (const y of [4.26, 5.54, 6.83, 8.11]) {
+    near(front(14, y).depth, 0.067)
+    assert.equal(front(13.3, y).kind, 9.375)
+  }
+})
+
+test('near screen: seven slot columns above a solid brick foot', () => {
+  for (let i = 0; i < 7; i++) {
+    const x = 21.34 + 0.197 * i
+    near(front(x, 1.1).depth, 0)
+    near(front(x, 8.2).depth, i % 2 ? -0.017 : -0.115)
+    near(front(x, 8.42).depth, i % 2 ? -0.115 : -0.017)
+  }
+})

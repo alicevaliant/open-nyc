@@ -55,3 +55,19 @@ test('St Raymond: rose behind its archivolt, paired tower lights and three doorw
   near(roof(11,-2.01).h,1.35)
   assert.equal(roof(11,-5),undefined)
 })
+
+test('St Raymond: the upper tower hoods turn down to the sill beneath eight blind arches', () => {
+  for (const [x, spring, left] of [[3.46, 14.45, 1.34], [18.94, 14.71, 16.73]]) {
+    // Recess between two raised stone orders, at the crown and on both jambs.
+    for (const [radius, depth] of [[1.18, 0.11], [1.4, -0.04], [1.58, 0.15]]) {
+      near(front(x, spring + radius).z, depth)
+      for (const side of [-1, 1]) near(front(x + side * radius, 10.4).z, depth)
+    }
+    near(front(x + 1.58, 8.24).z, 0.24)
+    const pitch = 4.15 / 8
+    for (let i = 0; i < 8; i++) {
+      near(front(left + (i + 0.5) * pitch, 17).z, 0)
+      near(front(left + (i + 0.03) * pitch, 17).z, 0.13)
+    }
+  }
+})

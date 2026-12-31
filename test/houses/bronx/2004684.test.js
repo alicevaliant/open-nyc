@@ -75,3 +75,32 @@ test('Saint Anselm Church: three open arches, three upper lights, one stair and 
   for (let j = 0; j < 4; j++) near(top(5.8, -1.04 + j * 0.271), 0.16 * (j + 1))
   assert.equal(top(5.8, -1.21), undefined)
 })
+
+test('Saint Anselm Church: open porch piers, projecting arch lip and spandrel medallions', () => {
+  for (const x of [0.82, 10.89]) {
+    assert.ok(hit(x, 3.51, -3).d > 3)
+    near(hit(x - 0.44, 3.51, -3).d, 0)
+    near(hit(x + 0.44, 3.51, -3).d, 0)
+    near(hit(x, 4.27, -3).d, -0.083)
+  }
+  for (const x of [2.91, 5.805, 8.7]) near(hit(x, 5.79, -3).d, -0.1)
+  for (const x of [4.36, 7.25]) near(hit(x, 5.93, -3).d, -0.05)
+})
+
+test('Saint Anselm Church: linked hoods climb to the taller middle light', () => {
+  for (const x of [5.02, 6.58]) near(hit(x, 10.71, -3).d, 3.32)
+  for (const x of [5.24, 6.36]) near(hit(x, 10.95, -3).d, 3.31)
+  near(hit(5.8, 11.68, -3).d, 3.31)
+})
+
+test('Saint Anselm Church: recessed aisle glass and fan inside the hood, twin tablets below', () => {
+  const pane = hit(13.93, 4.3, -3), fan = hit(13.83, 5, -3)
+  for (const light of [pane, fan]) {
+    near(light.kind, 9.375)
+    near(light.d, 3.827)
+  }
+  near(hit(13.17, 4.3, -3).kind, 0)
+  near(pane.d - hit(13.01, 4.3, -3).d, 0.21)
+  for (const x of [13.28, 14.12]) near(hit(x, 2.72, -3).d, 3.47)
+  near(hit(13.7, 2.72, -3).d, 3.617)
+})

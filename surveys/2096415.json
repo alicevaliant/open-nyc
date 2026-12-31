@@ -118,7 +118,7 @@
     "landing": 3.1,
     "run": 4.33,
     "laser": "USGS NY_NewYorkCity EPT; metres above 28.09 m, median of 67 class-2 points x 0–14.6, 6–12 m out. Outer pavement median 27.90 m, 12–17 m out; 19 class-2 points at x 2–12, 0–1.5 m out have median 3.10 m relative height (landing). Class 1 in x 1.5–13.6, depth 1.5–50 m: h = peak − slope × abs(x − ridge − drift × depth), soft L1 loss with 0.11 m scale. Before final refit on 924 points, withheld floor(x)+2 floor(depth) divisible by five: 183 samples, median absolute error 0.095 m; 181 within 0.50 m. Flanks in x −2.5…−0.5 and 16…18 m both show transverse crests at depths near 24 and 34 m. Soft L1 sections in depths 18.5–28.5 and 29.5–39.5 gave respective peak heights 16.39/16.49 and 16.39/16.58 m. Isolated high returns near the second right crest were not resolved. Low rear wings simplified to medians 9.33 m on left (59 returns), 8.20 m on right (35 returns).",
-    "frontCheck": "Rectified on five corner and ridge controls using a planar least-squares homography. Shifted the window right and adjusted door axes to the outside stone orders. Comparison marks in pixels: sill ends (173,307) and (252,283), shoulders (174,196) and (248,151), point (213,144), outer door points (191,337) and (234,324), cross tip (214,63). Final planar projections fall within 5 pixels of these readings. This is a fit check, not a separate accuracy test. Relief and depth are not measured by that transformation."
+    "frontCheck": "Rectified on five corner and ridge controls using a planar least-squares homography. Shifted the window right and adjusted door axes to the outside stone orders. Comparison marks in pixels: sill ends (173,307) and (252,283), shoulders (174,196) and (248,151), point (213,144), outer door points (191,337) and (234,324), cross tip (214,63). Final planar projections fall within 5 pixels of these readings. This is a fit check, not a separate accuracy test. Relief and depth are not measured by that transformation. On the same plane, the first, middle and last tips of the two tracery rows at 13.9 and 15.35 m project within 4 pixels of (181,224), (212,210), (243,194) and (182,202), (213,186), (243,170)."
   },
   "address": "Shakespeare Avenue at Woodycrest Avenue, Bronx",
   "identity": "Sacred Heart Church. City footprint 2096415 on BBL 2025170001, no street number in the bundled record. Exact single shell facing the fork of Shakespeare and Woodycrest Avenues. The Commons location projects to x 31.4 m, 25.4 m in front in this frame: a southwest view seeing both the inscribed gable and the drive side. Other buildings on the church lot have separate map parts and BINs.",
@@ -133,7 +133,7 @@
         500,
         667
       ],
-      "observed": "Gray stone rising above a broad stair with handrails and solid cheeks. Twin recessed pointed doors with nested mouldings and gold crosses, SACRED HEART CHURCH on the stone band, grouped vertical lights with pointed tracery under a single broad arch. Stepped and capped buttresses, cross on the gable. Four tall arched bays visible or partly visible down the drive over a set-forward base with narrow openings. Trees screen the left; a pole, fence and cars interrupt the right.",
+      "observed": "Gray stone rising above a broad stair with handrails and solid cheeks. Twin recessed pointed doors with nested mouldings and gold crosses, SACRED HEART CHURCH on the stone band, seven lights with two level rows of small pointed heads under a broad arch. Diagonal bars meet the arch over the outer lights. The right corner shows a single forward shaft and a second on the return. Three short sloped caps above the lamp and two higher up cast dark lines. Cross on the gable. Four tall arched bays visible or partly visible down the drive over a set-forward base with narrow openings. Trees screen the left; a pole, fence and cars interrupt the right.",
       "controlsMetresToPixels": [
         [
           0,
@@ -170,6 +170,7 @@
   ],
   "caveats": [
     "Single view, 2010. Stone courses and fine tracery interpreted, outer stair and drive wall depths approximate. High ground behind the church is not reconstructed; grade flattened to the street. Rear and mostly hidden left wing modeled as roof volumes without inferred openings.",
+    "The front shafts are fitted to scattered projecting returns near x 1.3–2.4 and 13.4–14.2 m; surrounding wall returns stand slightly ahead of the model plane. Their profiles, the matching caps on the tree-screened left and the repetition along the drive are inferred.",
     "Local ring rounded and straightened slightly. A shallow side shoulder follows the photographed projection and laser step outside the mapped upper wall. No reconstruction of gates, cars, temporary banners or foreground signs."
   ]
 }

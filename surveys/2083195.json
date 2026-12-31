@@ -105,7 +105,7 @@
         660
       ],
       "sha256": "4423e2e614b2d104b6254a7e2a1668091e12f5ab1a43f3f5e2b0e45a69819b93",
-      "observed": "Pale banded brick, a tall octagonal tower to the left with white louvred stage, dark needle with light chevrons and cross; a much lower right corner. Narrow piers across a broad arched grid of dark glass. Three warm wooden doors in shallow arches under a projecting stone band, lanterns, board and railings on broad stairs. Four tall lights visible down the left side between pale ribs."
+      "observed": "Pale banded brick, a tall octagonal tower to the left with white louvred stage, dark needle with light chevrons and cross; a much lower right corner. Narrow piers across a broad arched grid of dark glass. Three warm wooden doors in shallow arches under a projecting stone band, lanterns, board and railings on broad stairs. Four tall lights visible down the left side between pale ribs. Above the doors, two continuous uprights divide the central glass into three lights. Heavier crossbars alternate with pairs of finer bars. The arch has a stepped underside and the outer piers have small hooded drops. Two low slits on adjoining faces of the left tower, with a taller slit one tier up on the return."
     }
   ],
   "fit": {
@@ -118,7 +118,7 @@
       "Low wings x −1–3.5, d 40–43.5 or x 15–20, d 41.3–43.5: 57,12,.057,12. 6.37 + .02x simplified to two levels. Left connecting deck: median 4.735 (10 returns x −2–0, d 21–23). A separate high cluster over the rear right wing, 12 returns above 16 m at x 15–18 d 36–41, median 18.32.",
       "Near x .87 d 2, median of returns in 15.9–16.5 and 19–21 height bands: 16.16 (26), 20.055 (22). Highest return 31.13 at x .64 d 1.90 anchors cross. Front crest 18.86 at x 9.93 d −.44. Right platform median 13.0 (9 returns x 17.5–18.5 d .2–3.8). Porch roof 6.11 (11 returns between h 5.86 and 7, x 4.5–15 d −1.65 to −1.05). No validation split for small clusters."
     ],
-    "photo": "Oblique pinhole fit with roll and a loose camera-location prior from the Commons geotag. Approximate camera x,h,d −12.04,.57,−27.42; yaw right .571 rad, elevation .342 rad, image roll −.026 rad; focal 682 px about (250,330). Rows x,h,d,u,v. After comparing the projection, moved side lights to the visible bays and adjusted door depth. Opening and trim marks within 9.3 px, not an independent accuracy test.",
+    "photo": "Oblique pinhole fit with roll and a loose camera-location prior from the Commons geotag. Approximate camera x,h,d −12.04,.57,−27.42; yaw right .571 rad, elevation .342 rad, image roll −.026 rad; focal 682 px about (250,330). Rows x,h,d,u,v. After comparing the projection, moved side lights to the visible bays and adjusted door depth. Opening and trim marks within 9.3 px, not an independent accuracy test. On the 500 × 660 image, the two central uprights cross the upper heavy bar near (311,331) and (326,334). The packed mesh projects these joints to (311,330) and (326,333). Major bars project near rows 332, 366, 401 and 438 at centre. Low tower openings near (132,491) and (103,494) project to (132,490) and (104,493).",
     "controls": [
       [
         0.87,
@@ -298,7 +298,7 @@
         427
       ]
     ],
-    "checks": "Verified production tileMatcher and studiesFor dispatch, corrected right roof intersection in packed mesh test (5,364 triangles), and checked matching Illustrated and Geometry street drops with the whole spire visible; parked cars obscure part of stairs."
+    "checks": "Verified production tileMatcher and studiesFor dispatch, corrected right roof intersection in packed mesh test (5,920 triangles after the screen and tower refinements), and checked matching Illustrated and Geometry street drops with the whole spire visible; parked cars obscure part of stairs."
   },
-  "caveats": "Oblique image; simplified stair on flattened grade, piers, niche sculpture, chevrons and tower stages. Tree and car mask parts of lower entrance. Secondary roof shapes estimated from the scan; no rear or right window survey. File title differs from city record."
+  "caveats": "Oblique image; simplified stair on flattened grade, piers, niche sculpture, chevrons and tower stages. The single glazing plane, bar and arch profiles, depths of the slits and return-side spacing are inferred. The lower glass is partly hidden by branches. Tree and car mask parts of lower entrance. Secondary roof shapes estimated from the scan; no rear or right window survey. File title differs from city record."
 }

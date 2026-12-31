@@ -8,7 +8,7 @@ import { studiesFor } from '../../../src/study.js'
 import { draw } from '../../../src/houses/bronx/2009573.js'
 import spec from '../../../surveys/2009573.json' with { type: 'json' }
 
-const { position, index, detail } = packHouse(draw, spec)
+const { position, index, detail, tint } = packHouse(draw, spec)
 const [[x0, z0], [x1, z1]] = spec.ring
 const span = Math.hypot(x1 - x0, z1 - z0), u = (x1 - x0) / span, v = (z1 - z0) / span
 const points = []
@@ -26,7 +26,7 @@ function probe(origin, dir) {
     const d = ray.origin.distanceToSquared(p)
     if (d < distance) {
       distance = d
-      hit = { y: p.y, z: p.z, kind: detail[3 * a + 2] }
+      hit = { y: p.y, z: p.z, kind: detail[3 * a + 2], green: tint[3 * a + 1] }
     }
   }
   return hit
@@ -71,6 +71,34 @@ test('Washington Avenue: five inset arches and a deeper fourth-bay gate', () => 
   near(front(13.84, 1.41).z, -0.436)
   near(front(13.84, 3.25).z, -0.14)
   for (const x of [12, 15.68]) assert.equal(front(x, 3.64).kind, 9)
+})
+
+test('Tremont: curved sash returns and three stepped keystones under each sill course', () => {
+  for (const x of [2.35, 7.05, 10.43, 13.84, 17.39, 20.86]) {
+    const z = x === 2.35 ? -0.145 : 0
+    if (x !== 13.84) {
+      near(front(x, 4.72).z, z - 0.14)
+      near(front(x, 4.66).z, z - 0.25)
+      assert.ok(front(x, 3.45).green > front(x, 3.05).green)
+    }
+    near(front(x, 5.13).z, z + 0.195)
+    for (const dx of [-0.175, 0.175]) near(front(x + dx, 5.13).z, z + 0.155)
+    near(front(x, 10.82).z, z + 0.18)
+  }
+  // Centre of the pier between the second and third lights, then the tooth gap.
+  near(front(8.74, 10.82).z, 0.21)
+  near(front(8.80, 10.82).z, 0.12)
+  near(front(8.74, 5.8).z, 0.072)
+  assert.equal(front(8.74, 6.1).kind, 0.125)
+})
+
+test('Tremont: the upper light above the entrance has the highest glazing break', () => {
+  for (const [x, y] of [[2.35, 6.76], [7.05, 6.58], [10.43, 6.8], [13.84, 8.68]]) {
+    const low = front(x, y - 0.1), high = front(x, y + 0.1)
+    near(high.z, low.z)
+    assert.ok(high.green > low.green)
+  }
+  for (const x of [17.39, 20.86]) assert.equal(front(x, 6.7).green, front(x, 8.78).green)
 })
 
 test('Tremont roof: depressed north recess, raised rear across the jog and projecting lip', () => {

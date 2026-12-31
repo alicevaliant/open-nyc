@@ -2,6 +2,7 @@ import { rowFrame } from '../../row-frame.js'
 import { archHead } from '../../kit/arches.js'
 import { trimBands } from '../../kit/trim.js'
 import { panel } from '../../kit/panel.js'
+import { rectReveal } from '../../kit/sash.js'
 import { TILE } from '../../geo.js'
 
 // Kingsbridge Avenue. +z points out from the front doors, x toward the right tower.
@@ -84,21 +85,48 @@ function nave(f, batch, ring) {
   for (const y of [1.3,2.41,11.55,12.77]) wall.box(-2.46,y,-0.18,16.9,y+0.15,0.21,light)
 }
 
+// Two lower slits on adjacent faces of the left octagon, with another
+// tall narrow opening on the return. Split the wall for actual reveals.
+function towerLights(f, i, top) {
+  const edge = 2.265*Math.sin(Math.PI/8), depth = 2.265*Math.cos(Math.PI/8)
+  const shade = 0.91+0.09*Math.cos(i*Math.PI/4)
+  const wall = (l,b,r,t) => panel(f,l,b,r,t,depth,brick,-1,shade)
+  const openings = [[3.47,4.58]]
+  if (i===6) openings.push([8.74,10.54])
+  const u = i===6 ? 0.12 : 0.2, l = u-0.31, r = u+0.31
+  let y = -1.39
+  for (const [b,t] of openings) {
+    wall(-edge,y,edge,b)
+    wall(-edge,b,l,t)
+    wall(r,b,edge,t)
+    panel(f,l,b,r,t,depth-0.16,pane)
+    rectReveal(f,l,b,r,t,{from:depth-0.16,to:depth,color:light,light:[1,0.82,0.46,0.69]})
+    for (const [lo,hi] of [[b-0.11,b],[t,t+0.14]]) {
+      panel(f,l-0.08,lo,r+0.08,hi,2.19,trim)
+      rectReveal(f,l-0.08,lo,r+0.08,hi,{from:depth,to:2.19,color:light,light:[0.58,0.86,1,0.76]})
+    }
+    y = t
+  }
+  wall(-edge,y,edge,top)
+}
+
 function tower(f, x, left) {
   const { face, box } = f
   const ray = (i,r,h) => [x+r*Math.sin((i-0.5)*Math.PI/4),h,-2+r*Math.cos((i-0.5)*Math.PI/4)]
-  function tier(a,r,b,R,color,kind=0) {
-    for (let i=0;i<8;i++) {
+  function tier(a,r,b,R,color,kind=0,faces=8) {
+    for (let i=0;i<faces;i++) {
       const points = [ray(i,r,a),ray(i+1,r,a),ray(i+1,R,b)]
       if (R) points.push(ray(i,R,b))
       face(points,color,kind,0.91+0.09*Math.cos(i*Math.PI/4))
     }
   }
   const top = left ? 16.12 : 13.05
-  tier(-1.39,2.265,top,2.265,brick,-1)
+  tier(-1.39,2.265,top,2.265,brick,-1,left ? 6 : 8)
   tier(top,2.265,top,0,ash,5)
-  for (const h of [1.12,2.52,5.51,9.74,12.11,top-0.24]) tier(h,2.29,h+0.16,2.29,light)
-  for (const h of [3.4,10.8,12.42]) tier(h,2.28,h+0.46,2.28,0xcfc2ae,-1)
+  const courses = left ? [1.12,2.24,5.29,13.71,top-0.24] : [1.12,2.52,5.51,9.74,12.11,top-0.24]
+  const stripes = left ? [3.01,4.58,8.28,10.54,11.68,12.65] : [3.4,10.8,12.42]
+  for (const h of courses) tier(h,2.29,h+0.16,2.29,light)
+  for (const h of stripes) tier(h,2.28,h+0.46,2.28,0xcfc2ae,-1)
   if (!left) return
   tier(16.1,2.27,16.38,1.91,trim)
   tier(16.38,1.91,19.74,1.91,0xd6dce2)
@@ -107,7 +135,7 @@ function tower(f, x, left) {
   for (let i=0;i<8;i++) {
     const angle = i*Math.PI/4
     const p = ([u,h,d]) => [x+Math.sin(angle)*d+Math.cos(angle)*u,h,-2+Math.cos(angle)*d-Math.sin(angle)*u]
-    const facet = {face: (points,color) => face(points.map(p),color)}
+    const facet = {face: (points,...args) => face(points.map(p),...args)}
     panel(facet,-0.47,17.12,0.47,18.67,1.79,iron)
     headFill(facet,0,18.67,0.47,0.48,1.79,iron)
     head(facet,0,18.67,0.47,0.48,1.82,0.083,trim)
@@ -120,11 +148,7 @@ function tower(f, x, left) {
     for (const u of [-0.36,0,0.36]) panel(facet,u-0.1,19.47,u+0.1,19.63,1.81,slate)
     const [u,,z] = ray(i,1.9,16.4)
     box(u-0.07,16.4,z-0.07,u+0.07,20.16,z+0.07,trim)
-    if (i===0 || i===7) {
-      panel(facet,-0.28,3.65,0.28,4.87,2.12,pane)
-      panel(facet,-0.33,3.56,0.33,3.65,2.16,trim)
-      panel(facet,-0.33,4.87,0.33,4.98,2.16,light)
-    }
+    if (i>=6) towerLights(facet,i,top)
   }
   // Chevron bars wrap the eight facets. Break the repeat at each dark collar.
   const radius = h => 0.99-0.095*(h-20)
@@ -144,6 +168,66 @@ function tower(f, x, left) {
   tier(29.46,0.21,29.67,0.08,iron)
   box(x-0.052,29.64,-2.052,x+0.052,31.13,-1.948,iron)
   box(x-0.47,30.64,-2.057,x+0.47,30.75,-1.943,iron)
+}
+
+// The glass stays behind both lips of the arch. The brick spandrels meet
+// the outer edge of the hood, not the spring line across the opening.
+function greatWindow(f, c) {
+  const { box, face } = f
+  const spring = 12.84, radius = 3.48, rise = 1.42, glass = 0.086
+  const arch = { x:c, spring, radius, rise, segments:20 }
+  panel(f,c-radius,5.1,c+radius,spring,glass,pane,9.375)
+  archHead(f,arch,({ fan, band }) => {
+    fan(glass,pane,9.375)
+    band(0,glass,0,0.35,ash)
+    band(0,0.35,0.08,0.38,light)
+    band(0.08,0.38,0.08,0.86,side)
+    band(0.08,0.86,0.14,0.9,light)
+    band(0.14,0.9,0.14,0.98,ash)
+    band(0.14,0.98,0.22,0.98,trim)
+    band(0.22,0.98,0.22,0.56,light)
+  })
+  const wall = { face: (points,color) => face(points.map(([x,y])=>[x,y,0.56]),color,-1) }
+  archHead(wall,{...arch,radius:radius+0.22,rise:rise+0.22},({ spandrel }) => {
+    spandrel(14.7,brick)
+  })
+
+  // Two continuous bars divide the centre into thirds. Heavier transoms
+  // separate groups of three panes; the last light runs into the curve.
+  for (const dx of [-2.58,-0.51,0.51,2.58]) {
+    const top = spring + rise*Math.sqrt(1-(dx/radius)**2)
+    box(c+dx-0.045,6.06,0.06,c+dx+0.045,top,0.195,ash)
+  }
+  for (let i=0;i<=10;i++) {
+    const major = i%3===0, y = 6.97+i*0.64
+    const r = y < spring ? radius : radius*Math.sqrt(1-((y-spring)/rise)**2)
+    const half = major ? 0.055 : 0.033
+    box(c-r,y-half,0.06,c+r,y+half,major ? 0.22 : 0.16,major ? ash : slate)
+  }
+}
+
+function screenPier(f, x, inner) {
+  const { box, face } = f
+  const h = inner ? 17.93 : 16.34
+  box(x-0.305,5.5,0.02,x+0.305,10.62,1.01,brick,-1)
+  box(x-0.36,10.6,0.01,x+0.36,10.82,1.08,trim)
+  // Both the front and the deep stone cheeks narrow above the ledge.
+  const lo = (s,z) => [x+s*0.25,10.82,z]
+  const hi = (s,z) => [x+s*0.086,h,z]
+  face([lo(-1,1.1),lo(1,1.1),hi(1,1.02),hi(-1,1.02)],trim)
+  for (const s of [-1,1]) {
+    face([lo(s,0.02),lo(s,1.1),hi(s,1.02),hi(s,0.02)],light,0,s<0 ? 0.73 : 0.85)
+  }
+  box(x-0.19,h-0.07,0.53,x+0.19,h+0.08,1.06,trim)
+  if (!inner) {
+    // Hooded drops at the two outside stops; the small recesses read dark.
+    trimBands(f,x,x,[
+      [10.12,10.26,0.23,0.93,1.27,ash],
+      [10.26,10.65,0.2,0.91,1.23,light],
+      [10.65,10.75,0.25,0.92,1.31,trim],
+    ])
+    for (const u of [-0.1,0.1]) panel(f,x+u-0.048,10.33,x+u+0.048,10.57,1.25,slate)
+  }
 }
 
 function screen(f) {
@@ -171,7 +255,8 @@ function screen(f) {
     }
     const end=c+s*3.75
     for (const z of [-0.14,0.56]) {
-      face([[c,12.8,z],[end,12.8,z],[end,16,z],[c,18.42,z]],brick,-1)
+      const bottom = z < 0 ? 12.8 : 14.7
+      face([[c,bottom,z],[end,bottom,z],[end,16,z],[c,18.42,z]],brick,-1)
     }
     face([[c,18.42,-0.14],[end,16,-0.14],[end,16,0.6],[c,18.42,0.6]],light)
     face([[c,18.42,0.6],[end,16,0.6],[end,15.86,0.6],[c,18.28,0.6]],trim)
@@ -180,24 +265,8 @@ function screen(f) {
       box(x,y,0.28,x+5.42,y+0.15,0.61,light)
     }
   }
-  panel(f,c-3.48,5.1,c+3.48,12.84,0.086,pane,9.375)
-  headFill(f,c,12.84,3.48,1.42,0.585,pane)
-  head(f,c,12.84,3.48,1.42,0.98,0.22,trim,0.9)
-  for (let i=-5;i<=5;i++) {
-    const x=c+i*0.635, h=12.84+1.4*Math.sqrt(1-((x-c)/3.48)**2)
-    panel(f,x-0.031,6.1,x+0.031,12.84,0.132,slate)
-    panel(f,x-0.031,12.84,x+0.031,h,0.612,slate)
-  }
-  for (let i=0;i<7;i++) panel(f,c-3.47,6.82+i*0.97,c+3.47,6.90+i*0.97,0.14,slate)
-  panel(f,6.82,13.44,12.9,13.52,0.63,slate)
-  for (const dx of [-3.53,-1.77,1.77,3.53]) {
-    const x=c+dx, inner = Math.abs(dx)<2, h=inner ? 17.93 : 16.34
-    box(x-0.305,5.5,0.02,x+0.305,10.62,1.01,brick,-1)
-    box(x-0.36,10.6,0.01,x+0.36,10.82,1.08,trim)
-    box(x-0.13,10.81,0.01,x+0.13,h,0.916,light)
-    face([[x-0.25,10.81,1.04],[x+0.25,10.81,1.04],[x+0.064,h,1.04],[x-0.064,h,1.04]],trim)
-    box(x-0.19,h-0.07,0.53,x+0.19,h+0.08,1.01,trim)
-  }
+  greatWindow(f,c)
+  for (const dx of [-3.53,-1.77,1.77,3.53]) screenPier(f,c+dx,Math.abs(dx)<2)
   // A narrow canopied recess interrupts the centre fin above the arch.
   box(c-0.44,14.79,0.54,c+0.44,18.55,0.89,light)
   panel(f,c-0.34,15.09,c+0.34,17.65,0.907,ash)

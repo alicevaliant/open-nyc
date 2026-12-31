@@ -101,7 +101,7 @@
         996
       ],
       "sha256": "37bdabe39eceb8fff874853a93fbf910e5d21c55ec3c2cc1c336c42ab9d6f96e",
-      "observed": "Steep dark rough-stone gable edged with lighter stone, ringed cross and slot between pale bands. Narrow pointed pinnacles to either side. Five tall lights under one pointed hood with looping tracery, horizontal bars and pale mullions. Short projecting porch with pointed stone arch, red double door and dark hardware. A crenellated tower with a dark pointed opening is partly visible to the right. Tree branches cross the window and a car hides the doorstep."
+      "observed": "Steep dark rough-stone gable edged with lighter stone, ringed cross and slot between pale bands. Narrow pointed pinnacles to either side. Five tall lights under one pointed hood. Four pale shafts cross a horizontal bar near mid-height; the inner pair are broader. A four-lobed opening crowns the looping tracery. Short projecting porch with a stepped stone arch. A dark return separates the recessed red double door from the outer moulding; dark hardware crosses both leaves. A crenellated tower with a dark pointed opening is partly visible to the right. Tree branches cross the window and a car hides the doorstep."
     }
   ],
   "fit": {
@@ -275,11 +275,11 @@
           360
         ]
       ],
-      "check": "The first trace mistook the partly hidden porch peak for the lower line near the window sill. Used the visible arch hood instead; adjusted pinnacle positions and traced the 4.78 m great window from 6.53 m to a 14.69 m apex, spring at 10.42 m. In-sample control coordinate RMS 4.57 px with camera height at its lower bound. Closest packed crest, window and far tower vertices project to [423,154], [429,330] and [773,354]. Porch foot placement much less certain."
+      "check": "The first trace mistook the partly hidden porch peak for the lower line near the window sill. Used the visible arch hood instead; adjusted pinnacle positions and traced the 4.78 m great window from 6.53 m to a 14.69 m apex, spring at 10.42 m. In-sample control coordinate RMS 4.57 px with camera height at its lower bound. Closest packed crest, window and far tower vertices project to [423,154], [429,330] and [773,354]. On the refined mesh the upper and lower tips of the quatrefoil project near [430,357] and [430,387], against about [433,351] and [434,384] in the image. The door point and outer hood project near [406,730] and [393,701], against about [408,729] and [395,697]. Porch foot placement much less certain."
     }
   },
   "caveats": [
     "Tower-to-chancel junction mixes high and low returns. The back roofs, side extensions and pinnacles are simplified; side and rear window patterns not visible and not repeated. No reconstruction of interior or sloping grounds.",
-    "Tracery, rough courses, crenellations, recesses and porch risers are estimates. Trees and parked vehicles obscure the threshold and portions of the stonework."
+    "The intermediate loops and light heads are inferred from the clearer left side and mirrored. Moulding sections, door setback, rough courses, crenellations and porch risers are estimates. Trees and parked vehicles obscure the threshold and portions of the stonework."
   ]
 }

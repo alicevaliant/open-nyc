@@ -1,5 +1,6 @@
 import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
+import { panel } from '../../kit/panel.js'
 import { TILE } from '../../geo.js'
 
 const stone = 0xc6ab8f, trim = 0xe1c6a6, pale = 0xf5e6cf, ash = 0xa28a76
@@ -71,8 +72,33 @@ function rose(f) {
   return cut
 }
 
+// The upper opening sits in a much wider stepped hood. Carry the same
+// section down both jambs to the sill, not across the paired lights.
+function towerReveal(f, x, bottom, spring) {
+  const path = r => [[x-r,bottom], ...arc(x,spring,r), [x+r,bottom]]
+  const cut = path(0.99)
+  fill(f,cut,-0.26,trim)
+  let last = cut, depth = -0.26
+  for (const [radius,z,color] of [
+    [0.99,-0.06,shadow], [1.12,-0.02,trim], [1.12,0.11,ash],
+    [1.26,0.11,stone], [1.32,-0.04,shadow], [1.46,-0.04,ash],
+    [1.5,0.15,shadow], [1.66,0.15,trim], [1.72,0,ash],
+  ]) {
+    const next = path(radius)
+    ribbon(f,last,next,depth,z,color)
+    last = next
+    depth = z
+  }
+  for (const side of [-1,1]) {
+    const m = x+side*1.56
+    f.box(m-0.21,spring-0.14,-0.06,m+0.21,spring+0.04,0.23,trim)
+  }
+  f.box(x-1.8,bottom-0.13,-0.28,x+1.8,bottom+0.04,0.24,trim)
+  return last
+}
+
 function lights(f, x, bottom, spring, split) {
-  const cut = arch(f, x, bottom, spring, 0.99, -0.26, trim)
+  const cut = split ? towerReveal(f,x,bottom,spring) : arch(f,x,bottom,spring,0.99,-0.26,trim)
   disk(f, x, spring+0.5, 0.28, -0.22, glass)
   const pane = (m, y, h, round) => {
     const top = round ? arc(m, h, 0.317, 6) : [[m-0.317,h], [m+0.317,h]]
@@ -86,8 +112,8 @@ function lights(f, x, bottom, spring, split) {
     pane(m, split ? split+0.92 : bottom+0.12, spring-0.13, true)
     if (split) pane(m, bottom+0.12, split, false)
   }
-  if (split) f.box(x-0.94, split+0.09, -0.26, x+0.94, split+0.81, -0.12, ash)
-  f.box(x-1.05, bottom-0.12, -0.26, x+1.05, bottom+0.04, 0.12, pale)
+  if (split) f.box(x-0.88, split+0.09, -0.26, x+0.88, split+0.81, -0.12, ash)
+  else f.box(x-1.05, bottom-0.12, -0.26, x+1.05, bottom+0.04, 0.12, pale)
   return cut
 }
 
@@ -233,13 +259,25 @@ function trimBay(f, a, b) {
     const x = a+(b-a)*(i+0.5)/13
     f.box(x-0.12,17.37,-0.06,x+0.12,17.88,0.21,ash)
   }
-  for (const x of [a+0.51,b-0.51]) {
-    f.box(x-0.45,-1.31,-0.04,x+0.45,17.52,0.15,stone)
+  for (const x of [a+0.7,b-0.7]) {
+    f.box(x-0.64,-1.31,-0.04,x+0.64,17.81,0.15,stone)
     for (let j = 0; j < 23; j++) {
       const y = 1.22+0.696*j
-      f.face([[x-0.45,y,0.16],[x+0.45,y,0.16],[x+0.45,y+0.04,0.16],[x-0.45,y+0.04,0.16]],ash)
+      panel(f,x-0.64,y,x+0.64,y+0.04,0.16,ash)
     }
   }
+}
+
+// The small arches under the brackets are clearest on the west tower.
+function blindArcade(f, a, b) {
+  const pitch = (b-a)/8, line = [[a,16.9]]
+  for (let i = 0; i < 8; i++) {
+    const x = a+(i+0.5)*pitch
+    line.push(...arc(x,16.9,0.43*pitch,4))
+  }
+  line.push([b,16.9])
+  fill(f,[...line,[b,17.81],[a,17.81]],0.13,stone)
+  ribbon(f,line,line,0,0.13,shadow)
 }
 
 function frieze(f) {
@@ -256,7 +294,9 @@ function facade(f) {
   for (const x of [3.46,18.94]) {
     cuts.push(lights(f,x,1.58,x < mid ? 4.95 : 5.11),lights(f,x,8.27,x < mid ? 14.45 : 14.71,11.6))
     tower(f,x,x < mid)
-    trimBay(f,x < mid ? 0 : w-6.83,x < mid ? 6.83 : w)
+    const a = x < mid ? 0 : w-6.83
+    trimBay(f,a,a+6.83)
+    blindArcade(f,a+1.34,a+6.83-1.34)
   }
   for (const x of [8.22,mid,14]) cuts.push(portal(f,x))
   fill(f, [[0,-1.4],[w,-1.4],[w,18.38],[15.54,18.38],[mid,21.5],[6.68,18.38],[0,18.38]],0,stone,cuts)

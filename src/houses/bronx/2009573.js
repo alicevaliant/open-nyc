@@ -1,5 +1,7 @@
 import earcut from 'earcut'
-import { rowFrame } from '../../row-frame.js'
+import { bars } from '../../kit/bars.js'
+import { archHead } from '../../kit/arches.js'
+import { brickFace, rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
 import { lettering } from '../../lettering.js'
 import { depthPlan } from '../../kit/plan.js'
@@ -22,7 +24,7 @@ function crown(x, r) {
   })
 }
 
-// Cut the brick and its courses to the same reveal contours. The first bay is
+// Cut the brick to the same reveal contours. The first bay is
 // set back slightly from the long wall, as is its stepped cornice.
 function wall(f, l, r, centers, z) {
   const loops = [[[l, -0.64], [r, -0.64], [r, 12.35], [l, 12.35]]]
@@ -47,22 +49,7 @@ function wall(f, l, r, centers, z) {
   for (const loop of loops.slice(0, -1)) starts.push(offset += loop.length)
   const tri = earcut(pts.flat(), starts)
   for (let i = 0; i < tri.length; i += 3) {
-    f.face(tri.slice(i, i + 3).map((j) => [...pts[j], z]), brick)
-  }
-  for (let i = 14; i < 146; i++) {
-    const y = i * 0.0845, cuts = []
-    for (const loop of loops) {
-      let [u, h] = loop.at(-1)
-      for (const [v, t] of loop) {
-        if ((h > y) !== (t > y)) cuts.push(u + (v - u) * (y - h) / (t - h))
-        u = v
-        h = t
-      }
-    }
-    cuts.sort((a, b) => a - b)
-    for (let j = 1; j < cuts.length; j += 2) {
-      panel(f, cuts[j - 1], y, cuts[j], y + 0.009, z + 0.008, i % 3 ? mortar : 0xc58368)
-    }
+    f.face(tri.slice(i, i + 3).map((j) => [...pts[j], z]), brick, brickFace)
   }
   const gap = centers.includes(bays[3]) ? [[l, 12.98], [14.7, r]] : [[l, r]]
   for (const [a, b] of gap) f.box(a, -0.63, z - 0.045, b, 1.14, z + 0.075, shade)
@@ -72,25 +59,42 @@ function wall(f, l, r, centers, z) {
     [10.9, 11.03, 0.24, shade], [11.03, 11.17, 0.39, 0x796857], [11.17, 11.29, 0.51, shade],
     [11.29, 11.4, 0.57, stone], [11.4, 11.62, 0.13, shade], [12.35, 12.42, 0.08, stone],
   ]) f.box(l, y, z - (y === 12.35 ? 0.36 : 0.04), r, h, z + depth, c)
-  for (let u = l + 0.04; u < r - 0.1; u += 0.152) {
-    f.box(u, 10.757, z + 0.1, u + 0.093, 10.905, z + 0.2, stone)
+  // Dentils stop over each opening. Plain stone spans the lintels;
+  // the short left return and the wider pier beyond it have separate runs.
+  let start = l
+  for (const end of [...centers.map(x => x - 1.13), r]) {
+    const span = end - start
+    // The low stone blocks below these piers extend to the window jambs.
+    f.box(start === l ? l : start - 0.105, 5.63, z - 0.02,
+      end === r ? r : end + 0.105, 5.94, z + 0.072, stone)
+    bars(f, { x: start, count: Math.round(span / 0.124), span, first: 0.5 },
+      [[0.038, 10.735, 10.9, z + 0.1, z + 0.21, stone]])
+    start = end + 2.26
+    if (end < r) f.box(end, 10.735, z + 0.1, start, 10.9, z + 0.18, stone)
   }
 }
 
 function upperLight(f, x, z) {
   const { box } = f, l = x - 0.8, r = x + 0.8
-  const glass = x === bays[3] ? 0x735746 : x === bays[4] ? 0x849697 : 0x93a19c
-  panel(f, l, 5.63, r, 9.71, z - 0.21, glass, x === bays[3] ? 9.25 : 9.375)
+  // The light fields end just above the guards at left, much higher
+  // over the entrance. Keep both tones in the same recessed glass plane.
+  const edge = [6.76, 6.58, 6.8, 8.68, 5.63, 5.63][bays.indexOf(x)]
+  if (edge > 5.63) {
+    const warm = x === bays[3]
+    panel(f, l, 5.63, r, edge, z - 0.21, warm ? 0x735746 : 0x485551, warm ? 9.25 : 9.375)
+  }
+  panel(f, l, edge, r, 9.71, z - 0.21, x === bays[4] ? 0xaeb7b3 : 0xbebfb0, 9.375)
   for (const a of [l - 0.225, r]) {
     box(a, 5.57, z - 0.09, a + 0.225, 9.72, z + 0.09, stone)
     for (let b = 6.12; b < 9.68; b += 0.515) panel(f, a, b, a + 0.225, b + 0.012, z + 0.1, shade)
   }
   for (const a of [l, r - 0.059]) box(a, 5.63, z - 0.22, a + 0.059, 9.71, z - 0.12, iron)
-  for (const a of [x - 0.25, x + 0.25]) panel(f, a - 0.015, 5.63, a + 0.015, 9.71, z - 0.17, iron)
-  for (let i = 0; i <= 7; i++) {
-    const h = 5.64 + i * 0.57
-    box(l, h, z - 0.195, r, h + (i === 4 ? 0.077 : 0.032), z - 0.135, iron)
+  for (const a of [x - 0.25, x + 0.25]) panel(f, a - 0.03, 5.63, a + 0.03, 9.71, z - 0.17, bronze)
+  for (const h of [5.64, 6.04, 6.56, 7.12, 7.73, 8.32, 8.91]) {
+    const rail = h === 7.73
+    box(l, h, z - 0.195, r, h + (rail ? 0.077 : 0.057), z - 0.135, rail ? iron : bronze)
   }
+  box(l, 9.53, z - 0.21, r, 9.71, z - 0.12, iron)
   // Splayed stone lintel and recessed vertical joints.
   for (let i = -3; i < 3; i++) {
     const a = x + i * 0.34, b = x + i * 0.32
@@ -113,7 +117,14 @@ function upperLight(f, x, z) {
 function archway(f, x, z, door, base) {
   const { face, box } = f, back = z - (door ? 0.54 : 0.25), l = x - 0.86, r = x + 0.86
   const inner = crown(x, 0.86), ring = crown(x, 1.032), outer = crown(x, 1.27)
-  const fill = door ? 0x232a24 : 0x718681
+  const fill = door ? 0x232a24 : 0x949d89
+  if (!door) {
+    // Carry the green stiles around the head, with a return to the glass.
+    archHead(f, { x, spring: 3.89, radius: 0.86, segments: 20 }, ({ band }) => {
+      band(0, back + 0.11, -0.07, back + 0.11, iron)
+      band(-0.07, back + 0.11, -0.07, back, bronze)
+    })
+  }
   for (let i = 1; i < inner.length; i++) {
     const a = inner[i - 1], b = inner[i], c = ring[i], e = ring[i - 1]
     face([[x, 3.89, back], [...a, back], [...b, back]], fill, door ? 0 : 9.375)
@@ -124,14 +135,25 @@ function archway(f, x, z, door, base) {
   }
   for (let i = -1; i <= 1; i++) {
     const a = x + i * 0.151, b = x + i * 0.199
-    face([[a - 0.067, 4.93, z + 0.11], [a + 0.067, 4.93, z + 0.11],
-      [b + 0.092, 5.35, z + 0.18], [b - 0.092, 5.35, z + 0.18]], i ? stone : trim)
+    const d = z + (i ? 0.14 : 0.18)
+    const key = [[a - 0.062, 4.91, d], [a + 0.062, 4.91, d],
+      [b + 0.084, 5.35, d + 0.03], [b - 0.084, 5.35, d + 0.03]]
+    face(key, i ? stone : trim)
+    // Soffit and flanks run back to the wall; the belt caps the keys.
+    for (const j of [3, 0, 1]) {
+      const p = key[j], q = key[(j + 1) % 4]
+      face([p, q, [q[0], q[1], z], [p[0], p[1], z]], shade, 0, j === 0 ? 0.57 : 0.78)
+    }
   }
   for (const a of [l - 0.172, r]) box(a, base, z - 0.03, a + 0.172, 3.89, z + 0.075, stone)
-  panel(f, l, base, r, 3.89, back, fill, door ? 0 : 9.375)
-  if (door) return entrance(f, x, back)
+  if (door) {
+    panel(f, l, base, r, 3.89, back, fill)
+    return entrance(f, x, back)
+  }
+  panel(f, l, base, r, 3.24, back, 0x45544b, 9.375)
+  panel(f, l, 3.24, r, 3.89, back, fill, 9.375)
   for (const a of [l, r - 0.07]) box(a, base, back - 0.02, a + 0.07, 3.89, back + 0.11, iron)
-  for (const u of [-0.275, 0.275]) panel(f, x + u - 0.02, base, x + u + 0.02, 4.694, back + 0.04, bronze)
+  for (const u of [-0.275, 0.275]) panel(f, x + u - 0.028, base, x + u + 0.028, 4.694, back + 0.04, bronze)
   for (const y of [base, 2.53, 3.2, 3.84]) box(l, y, back, r, y + (y === 3.2 ? 0.084 : 0.048), back + 0.09, iron)
   box(l - 0.19, 1.12, z - 0.03, r + 0.19, 1.67, z + 0.096, stone)
   box(l - 0.23, 1.67, z - 0.03, r + 0.23, 1.81, z + 0.18, trim)

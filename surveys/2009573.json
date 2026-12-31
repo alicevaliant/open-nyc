@@ -45,7 +45,7 @@
         720
       ],
       "sha256": "fc03d059e3afc607fa05d0b31a22c117c7249d7fdf193023741cf62cc19afe10",
-      "observed": "Six round heads in red brick below six tall divided lights with low iron guards; a longer gap after the first bay and a break in the projecting cornice. The fourth arch holds a green door behind lattice and a lettered bar, between two lanterns. NEW YORK PUBLIC LIBRARY above the middle three upper lights. Stone panels interrupt brick at the crest, two projecting lights above. Red hanging banner, three partly visible grilles at pavement level. Tree and vehicles obscure sills and grade.",
+      "observed": "Six round heads in red brick below six tall divided lights with low iron guards; a longer gap after the first bay and a break in the projecting cornice. Short groups of dentils over the piers alternate with plain bands above the windows. Pale stone blocks span the feet of the upper brick piers. Each arch has a flared three-part stone key. Green frames curve around five glazed heads, with much darker panes below the main crossbar. The pale upper fields end near image rows 326, 334, 330 and 266 from the left; no comparable dark band is clear in the last two bays. The fourth arch holds a green door behind lattice and a lettered bar, between two lanterns. NEW YORK PUBLIC LIBRARY above the middle three upper lights. Stone panels interrupt brick at the crest, two projecting lights above. Red hanging banner, three partly visible grilles at pavement level. Tree and vehicles obscure sills and grade.",
       "frontControlsPx": [
         [
           61,
@@ -138,7 +138,7 @@
           377
         ]
       ],
-      "reading": "Clockwise controls from top left, 12.42 m to estimated grade. Opening edges left, top, right, bottom at side midpoints (lower then upper). Corrected first arch jamb after enlargement. Projected model bounds at x 2.35,7.05,10.43,13.84,17.39,20.86 with 1.72 m arches (1.81–4.75; gate from 0.04) and 1.60 m rectangles (5.63–9.71) through the same plane: median absolute edge displacement 0.94 px, maximum 3.84 across 47 coordinates. Tree-obscured edges approximate; depth and control points not validated by this test."
+      "reading": "Clockwise controls from top left, 12.42 m to estimated grade. Opening edges left, top, right, bottom at side midpoints (lower then upper). Corrected first arch jamb after enlargement. Projected model bounds at x 2.35,7.05,10.43,13.84,17.39,20.86 with 1.72 m arches (1.81–4.75; gate from 0.04) and 1.60 m rectangles (5.63–9.71) through the same plane: median absolute edge displacement 0.94 px, maximum 3.84 across 47 coordinates. Tree-obscured edges approximate; depth and control points not validated by this test. Glazing breaks at 6.76, 6.58, 6.80 and 8.68 m project at the first four upper bay centers to rows 326, 336, 330 and 266 on the same plane. The lower break at 3.24 m projects to rows 466–460, near the heavy rail."
     }
   ],
   "fit": {
@@ -255,5 +255,5 @@
     ],
     "projections": "Median rises 13.505/13.26/13.5 m in [8,10,8,11], [11.5,13.2,8,10], [15,17,7.6,10.7] (22/10/19 returns); mixed with roof, represent as small boxes. Five above elevation 30.5 at [21,22.2,19.5,20.85] give 17.21 m. Boundaries estimated from 1 m return bins."
   },
-  "caveats": "One street photograph, not present condition. Foot of wall and door threshold estimated behind cars; left bay setback, lights, lettering, folding banner, lattice, sash, grille and stonework depths and colors interpreted. No side or rear window pattern inferred. Laser levels do not constrain exact edge shapes, roof use or small object outlines. Street slope flattened."
+  "caveats": "One street photograph, not present condition. Foot of wall and door threshold estimated behind cars; left bay setback, lights, lettering, folding banner, lattice, sash, grille and stonework depths and colors interpreted. Dentil spacing and bar widths are approximate. Glazing tones record the 2017 view, not a claim about shade construction or interior lighting. No side or rear window pattern inferred. Laser levels do not constrain exact edge shapes, roof use or small object outlines. Street slope flattened."
 }

@@ -1,4 +1,5 @@
 import { rowFrame } from '../../row-frame.js'
+import { lancetHalf } from '../../kit/lancet.js'
 import { panel } from '../../kit/panel.js'
 import { trimBands } from '../../kit/trim.js'
 import { roundel } from '../../kit/roundels.js'
@@ -61,6 +62,71 @@ function coursing(f, eave, peak, opening, width) {
   }
 }
 
+// Four lobes sharing cusps, rather than four separate rings. Sweep the
+// cut edge back to the glazing; leave the center open to the same pane.
+function quatrefoil({ face }, x, y) {
+  const station = (a, t) => {
+    const lobe = a + (t - 0.5) * Math.PI
+    const dx = 0.21 * (Math.cos(a) + Math.cos(lobe))
+    const dy = 0.21 * (Math.sin(a) + Math.sin(lobe))
+    const k = 0.63 / Math.hypot(dx, dy)
+    return [[x + dx, y + dy, -0.275], [x + dx, y + dy, -0.045],
+      [x + dx * k, y + dy * k, -0.045], [x + dx * k, y + dy * k, -0.275]]
+  }
+  for (let j = 0; j < 4; j++) {
+    const a = j * Math.PI / 2
+    let p = station(a, 0)
+    for (let i = 1; i <= 8; i++) {
+      const q = station(a, i / 8)
+      face([p[0], q[0], q[1], p[1]], dark)
+      face([p[1], q[1], q[2], p[2]], pale)
+      face([p[2], q[2], q[3], p[3]], dark)
+      p = q
+    }
+  }
+}
+
+function tracery(f, x, r) {
+  const pitch = 2 * r / 5, spring = 10.42
+  function head(center, radius, rise, segments, half, front) {
+    for (const side of [-1, 1]) {
+      lancetHalf(f, { x: center, spring, side, radius, rise, segments }, ({ band }) => {
+        band(-half, -0.28, -half, front, dark)
+        band(-half, front, half, front, pale)
+        band(half, front, half, -0.28, stone)
+      })
+    }
+  }
+  for (let i = -2; i <= 2; i++) {
+    const center = x + pitch * i, rise = i === 0 ? 1.37 : 0.89
+    panel(f, center - 0.017, 6.53, center + 0.017, spring, -0.22, iron)
+    if (i < 2) {
+      // The two central shafts show particularly broad, pale arrises.
+      const m = center + pitch / 2, half = Math.abs(m - x) < pitch ? 0.1 : 0.078
+      panel(f, m - half * 0.6, 6.53, m + half * 0.6, spring, 0.018, pale)
+      for (const s of [-1, 1]) {
+        const a = m + s * half, b = m + s * half * 0.6
+        f.face([[a, 6.53, -0.28], [a, spring, -0.28], [b, spring, 0.018], [b, 6.53, 0.018]], stone)
+      }
+    }
+    head(center, pitch / 2, rise, 5, 0.065, 0.018)
+  }
+  // Pair the outer lights under taller arches. The branches in the
+  // photograph obscure the joins; mirror the more legible left half.
+  for (const s of [-1, 1]) {
+    const m = x + s * 1.5 * pitch
+    head(m, pitch, 1.82, 7, 0.064, -0.034)
+    for (const [cx, y, radius] of [[m, 11.52, 0.41], [x + s * 0.76, 12.48, 0.7]]) {
+      roundel(f, { x: cx, y, segments: 16 }, ({ band }) => {
+        band(radius, -0.28, radius, -0.092, dark)
+        band(radius, -0.092, radius - 0.115, -0.092, pale)
+        band(radius - 0.115, -0.092, radius - 0.115, -0.28, stone)
+      })
+    }
+  }
+  quatrefoil(f, x, 13.54)
+}
+
 function greatWindow(f) {
   coursing(f, 10.84, 19.66, 14.9, 2.53)
   const { box, face, length: w } = f
@@ -82,24 +148,7 @@ function greatWindow(f) {
   }
   box(x - 2.66, 6.33, -0.31, x + 2.66, 6.54, 0.23, pale)
   trimBands(f, x - r, x + r, [7.3, 8.39, 9.41, 10.42].map(y => [y, y + 0.041, 0, -0.27, -0.19, iron]))
-  for (let i = 0; i < 5; i++) {
-    const dx = x + r * (i - 2) * 0.4, y = 10.46 + (2 - Math.abs(i - 2)) * 0.23
-    for (const s of [-1, 1]) {
-      const t = dx + s * r / 5
-      if (s === 1 && i < 4) box(t - 0.053, 6.53, -0.26, t + 0.053, y, -0.048, stone)
-      face([[t, y - 0.26, -0.12], [dx, y + 0.57, -0.12], [dx, y + 0.39, -0.12],
-        [t, y - 0.44, -0.12]], stone)
-    }
-    panel(f, dx - 0.017, 6.53, dx + 0.017, y, -0.22, iron)
-  }
-  // Upper quatrefoil and paired smaller loops in the shadow of the hood.
-  ring(f, x, 13.52, -0.09, 0.61, 0.087, stone)
-  for (const s of [-1, 1]) {
-    ring(f, x + s * 0.25, 13.52, -0.075, 0.234, 0.052, stone)
-    ring(f, x, 13.52 + s * 0.25, -0.08, 0.234, 0.052, stone)
-    ring(f, x + s * 0.82, 12.22, -0.13, 0.52, 0.096, stone)
-    ring(f, x + s * 1.34, 11.42, -0.114, 0.265, 0.059, stone)
-  }
+  tracery(f, x, r)
   box(x - 2.15, 16.75, -0.04, x + 2.15, 16.96, 0.05, stone)
   box(x - 1.4, 17.83, -0.04, x + 1.4, 17.99, 0.05, stone)
   panel(f, x - 0.1, 16.96, x + 0.1, 17.83, 0.01, iron)
@@ -184,27 +233,55 @@ function tower(batch, f, p, ring) {
   f.box(5.8, 23.49, -39.04, 7.38, 25.23, -37.92, slate)
 }
 
+// Follow the stone splays continuously through both jambs and arch.
+// Offsets are from the rough opening; the door sits at the inner step.
+function portal(f, x, r, back) {
+  const spring = 2.72
+  const profile = [
+    [-0.27, back], [-0.27, -0.41, dark], [-0.16, -0.26, stone],
+    [-0.105, -0.26, pale], [-0.105, -0.115, dark], [0.06, 0.105, stone],
+    [0.16, 0.105, pale], [0.16, 0.26, dark], [0.26, 0.26, pale], [0.26, 0, stone],
+  ]
+  panel(f, x - r, 0.47, x + r, spring, back, red)
+  panel(f, x - r, 4.17, x + r, 4.92, 0, rubble)
+  f.face([[x - r, 0.47, back], [x + r, 0.47, back], [x + r, 0.47, -0.23], [x - r, 0.47, -0.23]], stone)
+  for (const side of [-1, 1]) {
+    for (let i = 1; i < profile.length; i++) {
+      const [a, z] = profile[i - 1], [b, d, color] = profile[i]
+      const l = x + side * (r + a), h = x + side * (r + b)
+      f.face([[l, 0.47, z], [l, spring, z], [h, spring, d], [h, 0.47, d]], color)
+    }
+    lancetHalf(f, { x, spring, side, radius: r, rise: 1.43, bow: 0.39, segments: 10 }, ({ band, fan, spandrel }) => {
+      fan(back, red)
+      for (let i = 1; i < profile.length; i++) {
+        const [a, z] = profile[i - 1], [b, d, color] = profile[i]
+        band(a, z, b, d, color)
+      }
+      spandrel(4.17, 0, rubble)
+    })
+  }
+}
+
 function porch(f) {
   coursing(f, 4.92, 6.39, 4.5, 1.18)
   const { box, face, length: w } = f
-  const x = w / 2, r = 0.86
+  const x = w / 2, r = 1.06, back = -0.59
   panel(f, 0, -0.55, w, 0.47, 0, dark)
   panel(f, 0, 0.47, x - r, 4.92, 0, rubble)
   panel(f, x + r, 0.47, w, 4.92, 0, rubble)
-  panel(f, x - r, 3.96, x + r, 4.92, 0, rubble)
+  portal(f, x, r, back)
   face([[0, 4.92, 0], [w, 4.92, 0], [x, 6.39, 0]], rubble)
-  pointed(f, x, 0.47, 2.72, 3.94, r, 0.42, 0.22, red)
-  box(x - 0.018, 0.45, -0.23, x + 0.018, 3.92, -0.19, dark)
+  box(x - 0.018, 0.47, back - 0.01, x + 0.018, 3.88, back + 0.03, dark)
   for (const s of [-1, 1]) {
     for (let i = 1; i < 6; i++) {
       const t = x + s * i * 0.136
-      panel(f, t - 0.01, 0.48, t + 0.01, 3.84 - 0.12 * i, -0.2, 0x6d202c)
+      panel(f, t - 0.01, 0.48, t + 0.01, 3.84 - 0.12 * i, back + 0.02, 0x6d202c)
     }
     for (const y of [1.19, 2.11]) {
       const t = x + s * 0.54
-      box(t - 0.28, y, -0.2, t + 0.28, y + 0.052, -0.14, iron)
+      box(t - 0.28, y, back + 0.02, t + 0.28, y + 0.052, back + 0.08, iron)
     }
-    ring(f, x + s * 0.13, 1.58, -0.122, 0.074, 0.023, iron)
+    ring(f, x + s * 0.13, 1.58, back + 0.098, 0.074, 0.023, iron)
     const j = x + s * 1.94
     box(j - 0.24, -0.6, -0.77, j + 0.24, 3.73, 0.37, rubble)
     trimBands(f, j, j, [[1, 0.57], [2.38, 0.46], [3.66, 0.4]].map(([y, z]) =>
