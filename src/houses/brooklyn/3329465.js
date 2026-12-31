@@ -1,4 +1,5 @@
-import { rowFrame } from '../../row-frame.js'
+import { roundel } from '../../kit/roundels.js'
+import { rowFrame, brickFace } from '../../row-frame.js'
 import { trimBands } from '../../kit/trim.js'
 import { corniceBands } from '../../kit/cornice.js'
 
@@ -55,7 +56,7 @@ function dome({ face }, { center, radius, spring }) {
 }
 
 function panel({ face }, x, y, r, h, z, color) {
-  face([[x, y, z], [r, y, z], [r, h, z], [x, h, z]], color)
+  face([[x, y, z], [r, y, z], [r, h, z], [x, h, z]], color, color === brick ? brickFace : 0)
 }
 
 function disc({ face }, x, y, r, z, color, n = 12, kind = 0) {
@@ -63,8 +64,8 @@ function disc({ face }, x, y, r, z, color, n = 12, kind = 0) {
   for (let i = 1; i < n - 1; i++) face([p(0), p(i), p(i + 1)], color, kind)
 }
 
-function arc({ face }, x, y, inner, outer, z, color, n = 16, depth = 0.05) {
-  const p = (i, r, t) => [x + r * Math.cos(i * Math.PI / n), y + r * Math.sin(i * Math.PI / n), t]
+function arc({ face }, x, y, inner, outer, z, color, n = 16, depth = 0.05, lift = 0) {
+  const p = (i, r, t) => [x + r * Math.cos(i * Math.PI / n), y + (r + lift) * Math.sin(i * Math.PI / n), t]
   for (let i = 0; i < n; i++) {
     const a = p(i, inner, z), b = p(i + 1, inner, z), c = p(i + 1, outer, z), d = p(i, outer, z)
     face([a, b, c, d], color, 0, i % 2 ? 1 : 0.96)
@@ -74,12 +75,12 @@ function arc({ face }, x, y, inner, outer, z, color, n = 16, depth = 0.05) {
 }
 
 // Masonry is cut away to the spring line; the dark soffit returns to the inset screen.
-function arch(f, x, r, bottom, spring, z, color, fill) {
+function arch(f, x, r, bottom, spring, z, color, fill, lift = 0) {
   const { face, box } = f
-  const p = (i) => [x + r * Math.cos(i * Math.PI / 12), spring + r * Math.sin(i * Math.PI / 12)]
+  const p = (i) => [x + r * Math.cos(i * Math.PI / 12), spring + (r + lift) * Math.sin(i * Math.PI / 12)]
   for (let i = 0; i < 12; i++) {
     const a = p(i), b = p(i + 1)
-    face([[...a, 0], [...b, 0], [b[0], spring + 1.65, 0], [a[0], spring + 1.65, 0]], brick)
+    face([[...a, 0], [...b, 0], [b[0], spring + lift + 1.65, 0], [a[0], spring + lift + 1.65, 0]], brick, brickFace)
     face([[...a, 0], [...b, 0], [...b, z], [...a, z]], shadow, 0, 0.67)
     face([[...a, z], [...b, z], [x, spring, z]], fill)
   }
@@ -88,14 +89,25 @@ function arch(f, x, r, bottom, spring, z, color, fill) {
     face([[l, bottom, 0], [l, spring, 0], [l, spring, z], [l, bottom, z]], shadow, 0, 0.75)
     box(l + Math.min(s * 0.15, 0), bottom, -0.01, l + Math.max(s * 0.15, 0), spring, 0.085, color)
   }
-  arc(f, x, spring, r, r + 0.16, 0.095, color, 12, 0.11)
+  arc(f, x, spring, r, r + 0.16, 0.095, color, 12, 0.11, lift)
 }
 
-function screen(f, x) {
-  const r = 0.59
-  arch(f, x, r, 4.44, 6.98, -0.21, trim, white)
-  panel(f, x - r, 4.44, x + r, 6.98, -0.21, white)
-  arc(f, x, 6.98, 0.75, 0.82, 0.145, edge, 12, 0.15)
+function screen(f, x, left, right) {
+  const r = 0.59, spring = 6.74, lift = 0.24
+  arch(f, x, r, 4.44, spring, -0.21, trim, white, lift)
+  panel(f, x - r, 4.44, x + r, spring, -0.21, white)
+  arc(f, x, spring, 0.75, 0.82, 0.145, edge, 12, 0.15, lift)
+  // The broad outer stones meet above the two narrow piers. Stop each
+  // cheek at the shared joint, keeping the full rise over each opening.
+  const p = (i, radius, z) => [
+    Math.max(left, Math.min(right, x + radius * Math.cos(i * Math.PI / 12))),
+    spring + (radius + lift) * Math.sin(i * Math.PI / 12), z,
+  ]
+  for (let i = 0; i < 12; i++) {
+    const a = p(i, 1.03, 0.11), b = p(i + 1, 1.03, 0.11)
+    f.face([p(i, 0.82, 0.11), p(i + 1, 0.82, 0.11), b, a], trim, 0, i % 2 ? 1 : 1.07)
+    if (a[0] !== b[0]) f.face([a, b, p(i + 1, 1.03, 0), p(i, 1.03, 0)], shadow)
+  }
   trimBands(f, x, x, [
     [4.31, 4.44, 0.81, 0, 0.17, trim],
     [4.39, 4.45, 0.84, 0.15, 0.21, edge],
@@ -166,16 +178,25 @@ function crown(f) {
     for (const s of [-1, 1]) face([[x, y - 0.08, 0.24], [x + s * 0.4, y - 0.05, 0.24], [x, y + 0.42, 0.24]], trim)
   }
   const x = 7.5, y = 9.54
-  disc(f, x, y, 1.02, 0.03, shadow, 32)
-  disc(f, x, y, 0.96, 0.05, edge, 32)
-  disc(f, x, y, 0.81, 0.07, trim, 32)
-  for (let i = 0; i < 10; i++) {
-    const a = x + 0.55 * Math.sin(i * Math.PI / 5), b = y + 0.55 * Math.cos(i * Math.PI / 5)
-    disc(f, a, b, 0.17, 0.09, shadow)
-    disc(f, a, b - 0.04, 0.135, 0.11, trim)
+  // A solid medallion, not a glazed rose. Return its rim to the brick
+  // backing, which steps away above the nave.
+  roundel(f, { x, y, segments: 28 }, ({ band, disc }) => {
+    band(1.02, -0.42, 1.02, 0.12, shadow)
+    band(1.02, 0.12, 0.94, 0.16, edge)
+    band(0.94, 0.16, 0.89, 0.09, shadow)
+    band(0.89, 0.09, 0.69, 0.135, edge)
+    band(0.69, 0.135, 0.65, 0.04, shadow)
+    disc(0.65, 0.04, trim)
+    band(0.33, 0.04, 0.33, 0.18, shadow)
+    disc(0.33, 0.18, 0xf1d5b7)
+  })
+  for (let i = 0; i < 7; i++) {
+    const t = i * Math.PI * 2 / 7
+    roundel(f, { x: x + 0.46 * Math.sin(t), y: y + 0.46 * Math.cos(t), segments: 10 }, ({ band }) => {
+      band(0.13, 0.04, 0.17, 0.12, shadow)
+      band(0.17, 0.12, 0.2, 0.04, edge)
+    })
   }
-  disc(f, x, y, 0.34, 0.13, shadow, 24)
-  disc(f, x, y, 0.31, 0.15, 0xf1d5b7, 24)
   box(7.38, 11.3, -0.21, 7.62, 11.94, 0.22, edge)
   box(7.43, 11.94, -0.12, 7.57, 13.44, 0.11, edge)
   box(7.01, 12.94, -0.12, 7.99, 13.08, 0.11, edge)
@@ -199,18 +220,18 @@ function front(f, { axes }) {
   panel(f, start, -0.6, 14.17, 4.44, 0, brick)
   box(start, -0.6, -0.05, 14.17, 0.95, 0.08, white)
   start = 0
-  for (const x of axes) {
+  for (const [i, x] of axes.entries()) {
     panel(f, start, 4.44, x - 0.59, 8.63, 0, brick)
     trimBands(f, start, x - 0.59, [
       [6.43, 6.68, 0, 0, 0.045, trim],
       [6.67, 6.74, 0, 0, 0.12, edge],
     ])
-    screen(f, x)
+    screen(f, x, (x + (axes[i - 1] ?? 0)) / 2, (x + (axes[i + 1] ?? 16)) / 2)
     start = x + 0.59
   }
   panel(f, start, 4.44, 14.17, 8.63, 0, brick)
-  face([[0, 8.63, 0], [14.17, 8.63, 0], [14.17, 9.26, 0], [0, 9.15, 0]], brick)
-  face([[0, 9.15, 0], [14.17, 9.26, 0], [7.48, 10.21, 0]], brick)
+  face([[0, 8.63, 0], [14.17, 8.63, 0], [14.17, 9.26, 0], [0, 9.15, 0]], brick, brickFace)
+  face([[0, 9.15, 0], [14.17, 9.26, 0], [7.48, 10.21, 0]], brick, brickFace)
   for (const x of [0.24, 3.82, 11.21, 14.29]) {
     box(x - 0.17, 1.03, -0.05, x + 0.17, 7.48, 0.18, brick)
     trimBands(f, x, x, [

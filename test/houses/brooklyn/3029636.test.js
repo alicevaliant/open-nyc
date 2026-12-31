@@ -79,6 +79,30 @@ test('Copley Plaza: thirteen axes, true sash reveals and projecting end balconie
   near(front(5.548, 37.18).z, 0.123)
 })
 
+test('Copley Plaza: fourth-storey surrounds and distinct belt and roof rhythms', () => {
+  const [a, b] = spec.ring
+  const w = Math.hypot(b[0] - a[0], b[1] - a[1]) * TILE / 4096
+  for (const [count, y, block, field] of [[43, 10.3, 0.265, 0.07], [49, 40.78, 0.47, 0.21]]) {
+    for (let i = 0; i < count; i++) {
+      near(front((i + 0.5) * w / count, y).z, block)
+      if (i > 0) near(front(i * w / count, y).z, field)
+    }
+  }
+  near(front(4.05, 11.8).z, 0)
+  near(front(spec.fit.axes[1] - 0.64, 11.8).z, 0.095)
+  near(front(spec.fit.axes[1] - 0.64, 12.85).z, 0.095)
+  near(front(spec.fit.axes[1], 11.8).z, -0.165)
+})
+
+test('Eastern Parkway: end pediment and curved hood return back to the recessed field', () => {
+  for (const [i, rise] of [[0, 0.155], [8, 0.31 * 0.74]]) {
+    const x = spec.fit.axes[i]
+    near(front(x + 0.74, 5.6).z, 0.17)
+    near(probe([x + 0.495, 6, 0.37], [0, 1, 0]).y, 6.63 + rise)
+  }
+  near(front(spec.fit.axes[1] + 0.74, 5.6).z, 0)
+})
+
 test('Copley Plaza: packed sash centers project within four pixels of held-out readings', () => {
   const { H, axes, rows, holdoutPx } = spec.fit
   const glazing = points.filter((p, i) => detail[3 * i + 2] === 9.375)

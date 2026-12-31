@@ -45,7 +45,7 @@
         776
       ],
       "sha256": "a54efe09cdfdd9498eab75645bbf58761cbf254c6e5d756b013c08322c4bdd6b",
-      "observed": "Brown Romanesque masonry. Two doors under work staging: a smaller pale one on left and a deep, broad round arch to right. Tall tower on left, paired openings, projecting openwork balcony below an oculus inside many receding arch rings, then shadowed gallery supported by three brackets. Hall side has two broad grouped openings per tier and a five-light top row above a patterned parapet. Three tall round shafts end in pierced turrets with pointed caps. Steep red roof slopes with a green edge and two pale roof lights on the right mass.",
+      "observed": "Brown Romanesque masonry. Two doors under work staging: a smaller pale one on left and a deep, broad round arch to right. The right opening has two reddish leaves with dark upper panes, a light surround and low masonry to either side. Tall tower on left, paired openings, projecting openwork balcony below an oculus inside many receding arch rings, then shadowed gallery supported by three brackets. Hall side has two broad grouped openings per tier and a five-light top row above a patterned parapet. Three groups of shafts run up to the dark frieze below the parapet, with a wider central roll and narrow flanks. Dark rails cross the hall windows above mid-height. The lower heads show pale splayed blocks either side of a darker key. Three tall round shafts end in pierced turrets with pointed caps. Steep red roof slopes with a green edge and two pale roof lights on the right mass.",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
     }
   ],
@@ -67,7 +67,7 @@
         1
       ]
     ],
-    "method": "Rectify street plane using approximate lower corners (78,699), (426,699), left tower eave (102,55) at 31.7 m and right eave (412,219) at 23.35 m. Matrix maps [x along wall, height, 1] to homogeneous pixels. Window pairs in tower and hall read separately (sill, lintel in metres), with a further tier mostly behind work deck. Three major shafts, nested arch, oculus and balcony set from rectified photograph. Projection only valid on street plane, not across roof pitches.",
+    "method": "Rectify street plane using approximate lower corners (78,699), (426,699), left tower eave (102,55) at 31.7 m and right eave (412,219) at 23.35 m. Matrix maps [x along wall, height, 1] to homogeneous pixels. Window pairs in tower and hall read separately (sill, lintel in metres), with a further tier mostly behind work deck. Three major shafts, nested arch, oculus and balcony set from rectified photograph. The three capital centers at the bottom of the frieze read near (231,334), (302,334), (373,334); the model projects them to (233,333), (303,334), (373,336). The outer top corners of the inner door pair read near (278,648) and (332,648), within a pixel of the wall-plane fit. These are fit anchors, not independent checks. Projection only valid on street plane, not across roof pitches.",
     "tower": [
       [
         6.56,
@@ -272,5 +272,5 @@
     ],
     "overlay": "Checked packed panes against rectified preview. Approximate center of oculus, crown of arch above, bottom edge of balcony, portal crown, sill and head of five-light row, gallery lower and upper edges measured at [[158, 191], [158, 124], [158, 240], [304, 579], [302, 305], [302, 277], [158, 101], [158, 73]]. Corresponding model-axis discrepancies in wall projection 0.3, 1.9, 1.2, 5.3, 1.5, 0.4, 3.4 and 4.0 px. Not held out; protruding and recessed surfaces have parallax."
   },
-  "caveats": "Scaffolding hides most of the first tier above the entrance. Openings there continued from visible heads, sill heights estimated. No temporary structures, lettering or mechanical units. Recesses, carvings, railings and roof lights simplified. Ridge offsets follow sparse roof data rather than apparent centers in photograph. Rear wall openings not observed; shoulders and setbacks approximate."
+  "caveats": "Scaffolding hides most of the first tier above the entrance. Openings there continued from visible heads, sill heights estimated. No temporary structures, lettering or mechanical units. Recesses, carvings, railings and roof lights simplified. Lintel divisions and relief estimated. Shaft sections, jamb depths and the low sides of the portal are inferred through shadows and staging. Ridge offsets follow sparse roof data rather than apparent centers in photograph. Rear wall openings not observed; shoulders and setbacks approximate."
 }

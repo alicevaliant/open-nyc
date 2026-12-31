@@ -3,6 +3,7 @@ import { rowFrame } from '../../row-frame.js'
 import { bars } from '../../kit/bars.js'
 import { lancetHalf } from '../../kit/lancet.js'
 import { panel } from '../../kit/panel.js'
+import { rakeBands } from '../../kit/rake.js'
 import { roundel } from '../../kit/roundels.js'
 import { trimBands } from '../../kit/trim.js'
 
@@ -39,6 +40,20 @@ function cross(f, x) {
   }
 }
 
+// On each street face a narrow gable rises from the dark collar where the
+// shaft steps back. Return the coping into the lighter, narrower octagon.
+function shoulder(f, x) {
+  const foot = 25.25, tip = 26.22
+  f.face([[x - 0.38, foot, 0.95], [x + 0.38, foot, 0.95], [x, tip, 0.95]], stone)
+  for (const s of [-1, 1]) {
+    const edge = x + s * 0.38
+    f.face([[edge, foot, 0.95], [edge, foot, 0.7], [x, tip, 0.7], [x, tip, 0.95]], cap)
+    const end = x + s * 0.45
+    rakeBands(f, [end, foot - 0.18], [x, tip], [[0, 0.17, 1.05, dark, slate]], { back: 0.7 })
+    f.face([[end, foot - 0.18, 1.05], [end, foot - 0.18, 0.7], [x, tip, 0.7], [x, tip, 1.05]], dark)
+  }
+}
+
 function belfry(f, visible) {
   const { face, box, length: width } = f, x = width / 2
   const w = 1.79, h = 2.81, spring = 30.12, base = 24.89, z = -0.54
@@ -55,7 +70,11 @@ function belfry(f, visible) {
     if (y < base) panel(f, 0, y, width, y + 0.018, 0.019, cap)
     else for (const u of [0, x + w]) panel(f, u, y, u + x - w, y + 0.018, 0.019, cap)
   }
-  if (visible) cross(f, x)
+  if (visible) {
+    cross(f, x)
+    shoulder(f, 0)
+    shoulder(f, width)
+  }
   panel(f, x - w, base, x + w, spring, z, 0x132321)
   face([[x - w, base, z], [x + w, base, z], [x + w, base, 0], [x - w, base, 0]], cap)
   for (const s of [-1, 1]) {
@@ -75,7 +94,7 @@ function belfry(f, visible) {
       course(0.23, 0.38, 0.14, stone)
     })
     const m = x + s * w / 3
-    box(m - 0.084, base, z, m + 0.084, spring, -0.132, light)
+    box(m - 0.084, base, z, m + 0.084, spring, -0.07, light)
     for (const t of [-1, 1]) {
       const u = m + 0.545 * t
       face([[m - 0.084, spring, -0.13], [m + 0.084, spring, -0.13], [u + 0.036, spring + 1.03, -0.13], [u - 0.036, spring + 1.03, -0.13]], light)
@@ -83,10 +102,14 @@ function belfry(f, visible) {
     const loop = (j, r) => [x + s * (0.55 + r * Math.sin(j * Math.PI / 8)), spring + 1.12 + r * 1.52 * Math.cos(j * Math.PI / 8), -0.21]
     for (let i = 0; i < 16; i++) face([loop(i, 0.41), loop(i, 0.535), loop(i + 1, 0.535), loop(i + 1, 0.41)], light)
   }
-  for (let i = 0; i < 11; i++) {
-    const y = base + i * 0.475
-    face([[x - w, y, -0.09], [x + w, y, -0.09], [x + w, y + 0.42, -0.45], [x - w, y + 0.42, -0.45]], louvre)
-    panel(f, x - w, y, x + w, y + 0.037, -0.08, 0x8b9890)
+  // The bright blade edges stop at both stone mullions, not across them.
+  const third = w / 3
+  for (const [a, b] of [[-w, -third - 0.084], [-third + 0.084, third - 0.084], [third + 0.084, w]]) {
+    for (let i = 0; i < 11; i++) {
+      const y = base + i * 0.475
+      face([[x + a, y, -0.09], [x + b, y, -0.09], [x + b, y + 0.42, -0.45], [x + a, y + 0.42, -0.45]], louvre)
+      panel(f, x + a, y, x + b, y + 0.066, -0.08, 0x92a095)
+    }
   }
 }
 
@@ -105,7 +128,7 @@ function tower(f, frames, fit, local) {
     const b = corners[(i + 1) % 4]
     belfry(frames(a, b), i < 2)
     face([[a[0], fit.perimeter, -a[1]], [b[0], fit.perimeter, -b[1]], [39.35, fit.hip, -10.84]], slate)
-    octagon(f, ...a, [[-1.4, 1.01], [20.55, 1.01, cap], [20.76, 1.16, dark], [20.96, 1.05, light], [21.19, 1.11, cap], [21.34, 1.01, dark], [25.64, 1.01, stone], [25.92, 0.88, cap], [30.08, 0.88, light], [30.17, 1.01, dark], [30.42, 0.95, stone], [30.51, 1, dark], [30.67, 0.88, cap], [34.12, 0.88, light], [34.45, 1.08, dark], [34.65, 1.08, cap]])
+    octagon(f, ...a, [[-1.4, 1.01], [20.55, 1.01, cap], [20.76, 1.16, dark], [20.96, 1.05, light], [21.19, 1.11, cap], [21.34, 1.01, dark], [25.04, 1.01, stone], [25.11, 1.11, dark], [25.29, 1.11, dark], [25.42, 0.88, slate], [30.08, 0.88, light], [30.17, 1.01, dark], [30.42, 0.95, stone], [30.51, 1, dark], [30.67, 0.88, cap], [34.12, 0.88, light], [34.45, 1.08, dark], [34.65, 1.08, cap]])
   }
 }
 

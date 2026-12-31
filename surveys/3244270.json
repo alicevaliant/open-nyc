@@ -45,7 +45,7 @@
         958
       ],
       "sha256": "953b26e708e397364accfe898a26bef66f42ec19f5ab292173daf6f4c5a3388e",
-      "observed": "Golden block facing, five perforated squares over raised lettering, three dark double doors with radial fanlights and splayed keys. Deep loggia with four freestanding columns, engaged ends, dark high openings and pale balusters. Projecting cornice with green edge and brackets. Broad flight of steps, central rails, pale grille across foot, two globe clusters and a separate lower doorway at right. Buff upper room with dark window and narrow banded stack at right.",
+      "observed": "Golden block facing, five perforated squares over raised lettering, three dark double doors with radial fanlights and splayed keys. Eight light rays in each large fan, four to a side. Smaller half-round lights in the paired leaves are clearest on the left and center doors. Deep loggia with four freestanding columns, engaged ends, dark high openings and pale balusters. A lower row of five dark heads shows above the rail, wider in the second and fourth bays. Projecting cornice with green edge and brackets. Broad flight of steps, two-level central rails returning at the top landing, pale grille across foot, two globe clusters and a separate lower doorway at right. Buff upper room with dark window and narrow banded stack at right.",
       "frontControlsPx": [
         [
           88,
@@ -100,7 +100,7 @@
           389
         ]
       ],
-      "reading": "Rectified to 21.954 × 16.57 m, using approximate cornice corners and partly hidden wall feet. On the wall plane the three modeled arches reproject within 0.6 px at their crowns, the five screens within 2.1 px of the read centers. After overlay, retained the unequal screen intervals and moved the third freestanding column slightly right. Not independent measurements of depth."
+      "reading": "Rectified to 21.954 × 16.57 m, using approximate cornice corners and partly hidden wall feet. On the wall plane the three modeled arches reproject within 0.6 px at their crowns, the five screens within 2.1 px of the read centers. After overlay, retained the unequal screen intervals and moved the third freestanding column slightly right. A luminance sweep around each fan (near 328,536; 445,533; 569,530 px) gives eight peaks. Lowering the spring to 6.63 m while retaining the crown puts the modeled ray centers within about 5 px of these directions on the wall plane. Not independent measurements of depth."
     }
   ],
   "fit": {
@@ -365,5 +365,5 @@
     ],
     "patchFrame": "Intersections of fitted roof planes clipped to map plan; [x, height, −depth] in metres."
   },
-  "caveats": "Source date as listed, also upload date; bare branches and possible snow make the exact capture day uncertain. Rear strip and tower outline approximate. No unseen elevations detailed. Stone colors, molding profiles, loggia recess and hidden doors, exact grille patterns, tread and globe counts, railing sections and stair cheeks estimated. Notices and trees not reconstructed."
+  "caveats": "Source date as listed, also upload date; bare branches and possible snow make the exact capture day uncertain. Rear strip and tower outline approximate. No unseen elevations detailed. Stone colors, molding profiles, loggia recess and hidden doors, lower gallery opening heights and depths, door muntins and key profiles, exact grille patterns, tread and globe counts, railing sections and stair cheeks estimated. Notices and trees not reconstructed."
 }

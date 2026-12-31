@@ -1,59 +1,105 @@
+import { panel } from '../../kit/panel.js'
+import { rectReveal } from '../../kit/sash.js'
 import { rowFrame } from '../../row-frame.js'
 
 const grade = -0.68, scarlet = 0xc52e40, seam = 0x771b2e, aluminum = 0xa4adbc
 const frame = 0x242833, bright = 0xdce2e5, shadow = 0x394356
 
-function panel({face}, x, y, r, h, z, color, kind) {
-  face([[x,y,z],[r,y,z],[r,h,z],[x,h,z]],color,kind)
-}
-
-// Paired panes: an opaque sill beneath the smaller opening light, wide
-// reflection beside it. Depth increases toward the street in both frames.
-function pair(f, x, y, w, z, darkRight, pale) {
+function silverPair(f, x, y, w, z, darkRight) {
   const l = x-w/2, r = x+w/2
   const a = darkRight ? r : l, b = darkRight ? l : r
-  const tint = pale ? 0x506683 : 0x4a5965
-  panel(f,l-0.055,y-0.055,r+0.055,y+2.53,z, pale ? aluminum : frame)
-  panel(f,a,y,x,y+2.49,z+0.025,tint,9.375)
-  panel(f,x,y,b,y+2.49,z+0.025,pale ? 0x8294a5 : 0x76a5aa,9.375)
-  panel(f,a,y,x,y+0.39,z+0.05,pale ? shadow : frame)
-  panel(f,x-0.038,y,x+0.038,y+2.5,z+0.06,pale ? aluminum : frame)
+  panel(f,l-0.055,y-0.055,r+0.055,y+2.53,z,aluminum)
+  panel(f,a,y,x,y+2.49,z+0.025,0x506683,9.375)
+  panel(f,x,y,b,y+2.49,z+0.025,0x8294a5,9.375)
+  panel(f,a,y,x,y+0.39,z+0.05,shadow)
+  panel(f,x-0.038,y,x+0.038,y+2.5,z+0.06,aluminum)
   f.face([[l,y+2.53,z],[r,y+2.53,z],[r,y+2.53,z+0.19],[l,y+2.53,z+0.19]],shadow)
+}
+
+// Dean and Flatbush have a narrow opening light with an opaque foot.
+// Keep the mullion on the surveyed axis, not at the centre of the glass.
+function redBand(f, level, start, end, left, right, depth, axes, hands, fields) {
+  const bottom = level(start), top = level(end)
+  function pier(l, r) {
+    const strip = fields.find(([a,b]) => a >= l && b <= r)
+    if (!strip) return panel(f,l,bottom,r,top,depth,scarlet)
+    const [a,b] = strip
+    if (l < a) panel(f,l,bottom,a,top,depth,scarlet)
+    // Stop short of the joints so successive returns don't share a face.
+    panel(f,a,bottom,b,bottom+0.08,depth,scarlet)
+    panel(f,a,top-0.08,b,top,depth,scarlet)
+    panel(f,a,bottom+0.08,b,top-0.08,0.045,aluminum)
+    rectReveal(f,a,bottom+0.08,b,top-0.08,{from:depth,to:0.045,color:shadow})
+    if (b < r) panel(f,b,bottom,r,top,depth,scarlet)
+  }
+  let last = left
+  axes.forEach((x,j) => {
+    const darkRight = hands[j] === 'R'
+    const l = x - (darkRight ? 1.5 : 1.23), r = x + (darkRight ? 1.23 : 1.5)
+    pier(last,l)
+    let sill = bottom
+    for (let n = start; n < end; n++) {
+      const y = level(n)+0.39, head = y+2.49
+      panel(f,l,sill,r,y,depth,scarlet)
+      rectReveal(f,l,y,r,head,{from:depth,to:0.12,color:frame,light:[1.35,1,0.7,0.85]})
+      panel(f,l,y,x,head,0.12,darkRight ? 0x76a5aa : 0x4a5965,9.375)
+      panel(f,x,y,r,head,0.12,darkRight ? 0x4a5965 : 0x76a5aa,9.375)
+      panel(f,darkRight ? x : l,y,darkRight ? r : x,y+0.49,0.14,frame)
+      panel(f,x-0.045,y,x+0.045,head,0.155,frame)
+      sill = head
+    }
+    panel(f,l,sill,r,top,depth,scarlet)
+    last = r
+  })
+  pier(last,right)
 }
 
 function red(f, level, fit, skew) {
   const w = skew ? f.length : fit.redWidth
-  const silver = [ [[3.06,4.87],[13.76,14.4]], [[3.06,4.87],[13.76,14.4]],
-    [[3.1,6.04],[13.37,14.4]], [[0,1.02],[8.56,10.91]], [[3.14,5.02],[8.69,9.9]] ]
-  panel(f,0,level(0),w,level(18),0,scarlet)
-  for (let i = 0; i < 5; i++) {
-    const start = fit.bands[i], end = fit.bands[i+1]
-    const fields = skew ? [[6.7,8.65],[15.9,17.92],[22.18,23.77]] : silver[i]
-    for (const [l,r] of fields) {
-      panel(f,l,level(start),r,level(end),0.045,aluminum)
-      panel(f,l,level(start),l+0.055,level(end),0.07,shadow)
-    }
-    for (let n = start; n < end; n++) {
-      const y = level(n)
-      const axes = skew ? [2.18,6.35,10.69,14.95,19.98,25.18] : fit.redBays[i]
-      panel(f,0,y,w,y+0.044,0.08,seam)
-      axes.forEach((x,j) => pair(f,x,y+0.39,skew ? 2.91 : 2.84,0.095,(i+j)%2 === 0,false))
-    }
-    // Projecting lips on the angular return, stepped at changes of field.
-    if (skew) {
-      const x = i < 2 ? 17.31 : 19.3
-      f.box(x,level(start),0.01,x+0.29,level(end),0.36,seam)
-      for (let n = start; n < end; n++) f.box(0,level(n),0.04,x,level(n)+0.18,0.33,scarlet)
-    }
+  const z = 0.23, bottom = level(0), top = level(18)
+  const turn = (x,y,h,a,b) => f.face([[x,y,a],[x,y,b],[x,h,b],[x,h,a]],seam)
+  const lip = (l,r,y,a,b) => f.face([[l,y,a],[r,y,a],[r,y,b],[l,y,b]],seam)
+  turn(0,bottom,top,0,z)
+  turn(w,bottom,top,0,z)
+  lip(0,w,bottom,0,z)
+  if (skew) {
+    // On Flatbush the edge steps twice above the sixth register, then
+    // falls back at the tenth. Repeat the cropped bays toward the rear.
+    const edge = 19.9, inner = 18.9, outer = 23.7, deep = 0.52, middle = 0.37
+    const far = [5.05,9.26,13.72], near = [21.85,25.21]
+    redBand(f,level,0,6,0,inner,deep,[...far,17.5],'RLRR',[[15.1,15.9]])
+    redBand(f,level,0,6,inner,w,z,near,'LL',[[19,20.5],[26.8,27.3]])
+    redBand(f,level,6,18,0,edge,deep,[...far,18.25],'RLRR',[[6.6,7.8],[15.1,16.65]])
+    redBand(f,level,6,10,edge,outer,middle,[near[0]],'L',[])
+    redBand(f,level,6,10,outer,w,z,[25.65],'L',[[23.78,24.32]])
+    redBand(f,level,10,18,edge,w,z,near,'LL',[])
+    turn(0,bottom,top,z,deep)
+    turn(inner,bottom,level(6),z,deep)
+    turn(edge,level(6),level(10),middle,deep)
+    turn(outer,level(6),level(10),z,middle)
+    turn(edge,level(10),top,z,deep)
+    lip(0,inner,bottom,z,deep)
+    lip(inner,edge,level(6),z,deep)
+    lip(edge,outer,level(6),z,middle)
+    lip(edge,outer,level(10),z,middle)
+    lip(0,edge,top,z,deep)
+  } else {
+    // The first bay immediately above the ground glazing reverses hand.
+    const { bands, redBays } = fit
+    redBand(f,level,bands[0],1,0,w,z,redBays[0],'LRR',[[3.45,4.85],[13.45,14.15]])
+    redBand(f,level,1,bands[2],0,w,z,redBays[1],'RRR',[[3.2,4.85],[13.45,14.15]])
+    redBand(f,level,bands[2],bands[3],0,w,z,redBays[2],'RLR',[[3.2,6.12],[13.3,14.1]])
+    redBand(f,level,bands[3],bands[4],0,w,z,redBays[3],'LRL',[[0.1,1.08],[8.53,10.8]])
+    redBand(f,level,bands[4],bands[5],0,w,z,redBays[4],'RRR',[[3.22,4.92],[8.6,9.8],[13.31,14.02]])
   }
-  f.box(0,level(18),-0.13,w,level(18)+0.17,0.19,aluminum)
+  f.box(0,top,-0.13,w,top+0.17,z,aluminum)
 }
 
 function silver(f, level, l, r, z, bottom, start, end, axes) {
   panel(f,l,bottom,r,level(end),z,aluminum)
   for (let i = 0; i < axes.length; i++) {
     const x = axes[i], line = i ? (axes[i-1]+x)/2 : l
-    for (let n = start; n < end; n++) pair(f,x,level(n)+0.41,2.66,z+0.055,n%6 < 3,true)
+    for (let n = start; n < end; n++) silverPair(f,x,level(n)+0.41,2.66,z+0.055,n%6 < 3)
     const deep = start === 18 && [2,4,6,7].includes(i)
     f.box(line,bottom,z+0.01,line+(deep ? 0.25 : 0.12),level(end),z+(deep ? 0.49 : 0.21),deep ? shadow : bright)
   }

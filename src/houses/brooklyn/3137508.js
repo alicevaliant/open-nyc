@@ -1,7 +1,7 @@
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
 import { corniceBands } from '../../kit/cornice.js'
-import { traceryBar } from '../../kit/rake.js'
+import { rakeBands, traceryBar } from '../../kit/rake.js'
 import { trimBands } from '../../kit/trim.js'
 
 const sand = 0xd9bb8d, cream = 0xf2d7a9, gold = 0xc69559, joint = 0x8e694a
@@ -44,16 +44,21 @@ function roof(f) {
 // The masonry courses stop at the arch, then continue above the spring.
 function ashlar(f) {
   const palette = [sand, 0xc6a47b, 0xe5c697, 0xd3ae80, 0xedc894, 0xcbac84]
-  const row = (l, r, b, t, i) => {
+  const row = (l, r, b, t, i, z = 0.021) => {
     let j = i
     for (let x = l; x < r - 0.06; j++) {
       const w = Math.min(r - x, 0.64 + (j * 13 + i * 17) % 11 * 0.066)
-      panel(f, x + 0.013, b, x + w - 0.013, t - 0.024, 0.021, palette[((i * 23 + j * 37 + i*j) % 89) % 6])
+      panel(f, x + 0.013, b, x + w - 0.013, t - 0.024, z, palette[((i * 23 + j * 37 + i*j) % 89) % 6])
       x += w
     }
   }
   for (let i = 0; i < 43; i++) {
     const y = 2 + i * 0.32, t = y + 0.32
+    // Outer returns show through the foliage beyond the tall pilasters.
+    if (y < 15) {
+      row(0, 2.6, y, Math.min(t, 15), i + 1, 0.075)
+      row(22.24, f.length, y, Math.min(t, 15), i + 3, 0.075)
+    }
     if (y >= 14.57) row(2.74, 22.1, y, t, i)
     else {
       const w = y <= spring ? 5.08 : 5.08 * Math.sqrt(1 - ((y - spring) / 5.57) ** 2)
@@ -99,28 +104,46 @@ function fan(f) {
     }
     traceryBar(f, point(i, 2.54), point(i + 0.5, 2.73), 0.043, -0.45, cream)
     traceryBar(f, point(i + 0.5, 2.73), point(i + 1, 2.54), 0.043, -0.45, cream)
-    traceryBar(f, point(i, 2.31), point(i + 1, 2.31), 0.028, -0.63, sand)
   }
   for (const s of [-1, 1]) {
     for (let j = 1; j <= 16; j++) {
       const [r, z] = profile[j - 1], [t, d, color] = profile[j]
       f.face([[cx + r*s, 2, z], [cx + t*s, 2, d], [cx + t*s, 9, d], [cx + r*s, 9, z]], color)
     }
-    traceryBar(f, [cx + s * 1.01, 9.63], [cx + s * 1.43, 9.19], 0.036, -0.62, cream)
-    traceryBar(f, [cx + s * 1.19, 10.98], [cx + s * 1.46, 11.12], 0.036, -0.62, cream)
-  }
-  // Star inside two concentric circles and radial lead cames.
-  const polar = (i, r) => [cx + Math.sin(i * Math.PI / 18) * r, 10.46 + Math.cos(i * Math.PI / 18) * r]
-  for (let i = 0; i < 36; i++) {
-    for (const r of [0.69, 1.12, 1.36]) {
-      const p = polar(i, r), q = polar(i + 1, r)
-      if (r < 1.36 || p[1] < 11.1 || q[1] < 11.1) traceryBar(f, p, q, 0.035, -0.604, cream)
+    traceryBar(f, [cx + s * 0.79, 9.67], [cx + s * 1.22, 9.24], 0.044, -0.62, cream)
+    traceryBar(f, [cx + s * 1, 9.46], [cx + s * 2.06, 9.46], 0.044, -0.62, cream)
+    traceryBar(f, [cx + s * 2.06, 9.46], [cx + s * 2.43, 9.29], 0.044, -0.62, cream)
+    // The side panes curve from the low crossbar to the upper oblique came.
+    const edge = t => [cx + s * (2.06 - t * (0.28 + 0.52 * t)), 9.46 + 1.52 * t]
+    const inner = t => {
+      const a = (3 * t - 2) * Math.PI / 8
+      return [cx + s * 1.36 * Math.cos(a), 10.46 + 1.36 * Math.sin(a)]
     }
-    if (i % 3 === 0) traceryBar(f, polar(i, 0.69), polar(i, 1.12), 0.026, -0.616, sand)
+    for (const curve of [inner, edge]) {
+      for (let i = 0; i < 8; i++) traceryBar(f, curve(i / 8), curve((i + 1) / 8), 0.04, -0.63, sand)
+    }
+    traceryBar(f, [cx + s * 1.04, 10.89], [cx + s * 1.46, 11.06], 0.04, -0.62, cream)
+    traceryBar(f, [cx + s * 1.11, 10.29], [cx + s * 1.35, 10.27], 0.04, -0.62, cream)
+  }
+  // Eight radial cames straddle the vertical and horizontal axes.
+  const polar = (i, r) => [cx + Math.sin(i * Math.PI / 18) * r, 10.46 + Math.cos(i * Math.PI / 18) * r]
+  for (let i = 0; i < 8; i++) {
+    const a = (i + 0.5) * 4.5
+    traceryBar(f, polar(a, 0.69), polar(a, 1.12), 0.04, -0.616, sand)
+  }
+  for (let i = 0; i < 36; i++) {
+    for (const r of [0.69, 1.12]) traceryBar(f, polar(i, r), polar(i + 1, r), 0.035, -0.604, cream)
     if (i % 6 === 0) traceryBar(f, polar(i, 0.61), polar(i + 12, 0.61), 0.071, -0.59, 0xffeaa3)
   }
-  traceryBar(f, [cx - 2.3, 9.09], [cx + 2.3, 9.09], 0.042, -0.62, cream)
+  // The arch border continues across the foot, in front of the glass.
+  panel(f, cx - 2.75, 9, cx + 2.75, 9.23, -0.5, 0x3b2a1d)
+  for (let i = 0; i < 24; i++) {
+    const x = cx - 2.64 + i * 0.22
+    traceryBar(f, [x, 9.03], [x + 0.11, 9.19], 0.046, -0.44, cream)
+    traceryBar(f, [x + 0.11, 9.19], [x + 0.22, 9.03], 0.046, -0.44, cream)
+  }
   trimBands(f, cx, cx, [
+    [9.19, 9.26, 2.48, -0.7, -0.4, cream],
     [8.56, 9, 3.09, -0.88, -0.27, sand],
     [8.86, 9.01, 2.81, -0.58, -0.19, cream],
   ])
@@ -134,6 +157,8 @@ function arcade(f) {
     [5.78, 6.03, 0, -1.29, -0.71, cream],
   ])
   for (const c of [cx - 1.96, cx, cx + 1.96]) {
+    panel(f, c - 0.84, 7.56, c + 0.84, 8.43, -0.92, 0xb59972)
+    box(c - 0.84, 8.36, -0.95, c + 0.84, 8.56, -0.64, sand)
     for (const s of [-1, 1]) {
       const x = c + s * 0.418
       panel(f, x - 0.345, 6.03, x + 0.345, 7.56, -0.88, 0x957b57)
@@ -146,13 +171,25 @@ function arcade(f) {
       for (let i = 1; i <= 7; i++) panel(f, x - 0.345, 6.03 + 0.2*i, x + 0.345, 6.055 + 0.2*i, -0.85, joint)
     }
     box(c - 0.065, 6.03, -0.96, c + 0.065, 7.6, -0.69, cream)
-    face([[c, 7.8, -0.69], [c + 0.17, 8.39, -0.69], [c - 0.17, 8.39, -0.69]], cream)
+    // A short faceted drop hangs between the paired arch heads.
+    const tip = [c, 7.82, -0.74], arris = [c, 8.36, -0.58]
+    for (const s of [-1, 1]) {
+      const shoulder = [c + s * 0.15, 8.14, -0.76]
+      face([tip, shoulder, arris], cream, 0, s < 0 ? 1 : 0.85)
+      face([shoulder, [c + s * 0.11, 8.36, -0.87], arris], sand)
+    }
   }
   for (const c of [cx - 2.94, cx - 0.98, cx + 0.98, cx + 2.94]) {
     box(c - 0.14, 2.38, -1.36, c + 0.14, 8.56, -0.74, sand)
     box(c - 0.08, 2.46, -0.87, c + 0.08, 8.56, -0.66, cream)
   }
-  face([[cx - 1.25, 5.37, -0.665], [cx + 1.25, 5.37, -0.665], [cx, 5.98, -0.665]], gold)
+  // The middle door has a pitched hood that rises into the arcade sill.
+  face([[cx - 1.25, 5.37, -0.635], [cx + 1.25, 5.37, -0.635], [cx, 5.98, -0.635]], sand)
+  for (const s of [-1, 1]) {
+    rakeBands(f, [cx + s * 1.25, 5.37], [cx, 5.98], [
+      [-0.07, 0.025, -0.54, gold], [0.025, 0.105, -0.49, cream],
+    ], { back: -0.74 })
+  }
 }
 
 function doors(f, x, y, z) {
@@ -213,7 +250,8 @@ function elevation(f) {
   for (const s of [-1, 1]) {
     const a = cx + s * 9.62, c = cx + s * 7.43
     const l = s < 0 ? 0 : a, r = s < 0 ? a : f.length
-    box(l, 2, -0.05, r, 15.12, 0.05, sand)
+    box(l, 2, -0.05, r, 15.12, 0.05, joint)
+    box(l, 14.96, -0.08, r, 15.12, 0.14, cream)
     box(l, 11.97, -0.08, r, 12.2, 0.16, cream)
     box(a - 0.24, 0, -0.36, a + 0.24, 15.81, 0.29, sand)
     box(a - 0.105, 1.82, 0.27, a + 0.105, 15.65, 0.34, cream)
@@ -224,9 +262,17 @@ function elevation(f) {
     doors(f, c, 1.61, 0.09)
     for (const j of [-1, 1]) {
       const p = c + j * 0.93
-      box(p - 0.085, 1.61, 0, p + 0.085, 4.43, 0.25, sand)
+      box(p - 0.085, 1.61, 0, p + 0.085, 4.49, 0.25, sand)
     }
-    box(c - 1.03, 4.21, 0.05, c + 1.03, 4.48, 0.27, cream)
+    // The shoulder course stops against the wood, below the divided transom.
+    for (const [left, right] of [[c - 2.18, c - 0.84], [c + 0.84, c + 2.18]])
+      box(left, 3.16, 0, right, 3.47, 0.31, cream)
+    panel(f, c - 0.84, 4.21, c + 0.84, 4.49, 0.12, glass)
+    for (let i = -3; i <= 3; i++) {
+      const x = c + 0.21 * i
+      panel(f, x - 0.022, 4.21, x + 0.022, 4.49, 0.152, wood)
+    }
+    box(c - 1.03, 4.49, 0, c + 1.03, 4.64, 0.27, cream)
     box(cx + 4.1*s - 0.94, -0.41, -1.4, cx + 4.1*s + 0.94, 2, 0.25, sand)
     box(cx + 3.17*s - 0.2, 2, -1.43, cx + 3.17*s + 0.2, 8.98, -0.41, sand)
   }

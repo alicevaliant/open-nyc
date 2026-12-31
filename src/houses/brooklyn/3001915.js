@@ -1,4 +1,7 @@
 import earcut from 'earcut'
+import { archHead } from '../../kit/arches.js'
+import { sashFrame } from '../../kit/sash.js'
+import { trimBands } from '../../kit/trim.js'
 import { rowFrame } from '../../row-frame.js'
 
 // 129 Pierrepont. Local x toward Clinton, d inland; rowFrame uses z = −d.
@@ -66,11 +69,11 @@ function elevation(frame, axes, front) {
     face([[l,b,z],[r,b,z],[r,t,z],[l,t,z]], c, kind)
   }
   // Rings in the wall plane with a shaded reveal along the inner curve.
-  function arc(x,y,r,z,width,c,angle=Math.PI/2) {
+  function arc(x,y,r,z,width,c,angle=Math.PI/2,back=z-0.16) {
     const pt = (i,a,d) => [x + a*Math.sin(i*angle/8), y + a*Math.cos(i*angle/8), d]
     for (let i=-8;i<8;i++) {
       face([pt(i,r,z),pt(i+1,r,z),pt(i+1,r+width,z),pt(i,r+width,z)], c)
-      face([pt(i,r,z),pt(i+1,r,z),pt(i+1,r,z-0.16),pt(i,r,z-0.16)], shade)
+      face([pt(i,r,z),pt(i+1,r,z),pt(i+1,r,back),pt(i,r,back)], shade)
     }
   }
   function arch(x, entry, z) {
@@ -80,13 +83,22 @@ function elevation(frame, axes, front) {
     const point = i => [x + r*Math.cos(i*Math.PI/16), y + r*Math.sin(i*Math.PI/16), z]
     for (let i=0;i<16;i++) face([[x,y,z], point(i), point(i+1)],glass,9.375)
     panel(x-0.047,sill,x+0.047,head,z+0.035,bronze)
-    for (const h of [y,y-0.94]) panel(x-r,h-0.06,x+r,h+0.065,z+0.05,metal)
-    arc(x,y,r,z+0.19,0.18,cream)
+    for (const h of [y,y-0.94]) panel(x-r,h-0.06,x+r,h+0.065,z+0.08,metal)
+    if (!entry) {
+      // The round-headed windows have a second, inset arch above the transom.
+      archHead(frame,{x,spring:y,radius:r-0.29,segments:12},({band}) => {
+        band(0,z+0.064,0.09,z+0.064,bronze)
+        band(0.19,z+0.05,0.29,z+0.05,metal)
+      })
+      sashFrame(frame,x-r,sill,x+r,y,{stiles:[0.1,z+0.05,metal]})
+    }
+    const depth = entry ? 0.19 : 0.37
+    arc(x,y,r,z+depth,0.18,cream,Math.PI/2,z+0.03)
     arc(x,y,r+0.2,z+0.13,0.12,shade)
     for (const side of [-1,1]) {
       const u = x+side*(r+0.095)
-      box(u-0.095,sill,z,u+0.095,y,z+0.19,cream)
-      box(u-0.16,y-0.14,z,u+0.16,y+0.03,z+0.23,stone)
+      box(u-0.095,sill,z,u+0.095,y,z+depth,cream)
+      box(u-0.16,y-0.14,z,u+0.16,y+0.03,z+depth+0.04,stone)
       panel(x+side*r*0.58-0.026,sill,x+side*r*0.58+0.026,y,z+0.042,metal)
     }
     if (entry) {
@@ -99,31 +111,35 @@ function elevation(frame, axes, front) {
         const l=x+i*r/2
         panel(l+0.08,0.77,l+r/2-0.08,2.61,z+0.086,glass,9.375)
       }
-    } else box(x-r-0.24,sill-0.14,z,x+r+0.24,sill,z+0.23,stone)
+    } else box(x-r-0.24,sill-0.14,z,x+r+0.24,sill,z+depth+0.06,stone)
   }
-  function towerLight(x,b,t,bowed,z) {
+  function towerLight(x,b,t,bowed,upper=false) {
     const r = 1.02, mid = (b+t)/2
-    panel(x-r-0.18,b-0.08,x+r+0.18,t+0.12,z,metal)
-    panel(x-r,b,x+r,t,z+0.02,glass,9.375)
-    panel(x-0.038,b,x+0.038,t,z+0.05,metal)
-    panel(x-r,mid-0.51,x+r,mid+0.5,z+0.06,bronze)
-    panel(x-r,b+0.63,x+r,b+0.7,z+0.05,metal)
+    panel(x-r-0.18,b-0.08,x+r+0.18,t+0.12,0.08,metal)
+    panel(x-r,b,x+r,t,0.10,glass,9.375)
+    panel(x-0.05,b,x+0.05,t,0.13,metal)
+    panel(x-r,mid-0.51,x+r,mid+0.5,0.14,bronze)
+    panel(x-r+0.1,mid-0.38,x+r-0.1,mid+0.37,0.16,0x5b5350)
+    sashFrame(frame,x-r,b,x+r,t,{rails:[0.09,0.15,metal], at:[b+0.69,t-0.69]})
+    // Deep, pale jambs with a second, narrower order carrying the hood.
     for (const s of [-1,1]) {
-      const u = x+s*(r+0.18)
-      box(u-0.12,b-0.12,z,u+0.12,t+0.42,z+0.22,stone)
-      panel(u-0.033,b,u+0.033,t,z+0.23,shade)
-      box(u-0.2,t-0.08,z,u+0.2,t+0.51,z+0.35,cream)
+      const u = x+s*1.43
+      box(u-0.30,b-0.12,0.03,u+0.30,t+0.42,0.46,stone)
+      panel(u-0.12,b,u+0.12,t,0.48,cream)
+      box(u-0.37,t-0.13,0.03,u+0.37,t+0.5,0.61,cream)
     }
-    box(x-1.53,t+0.16,z,x+1.53,t+0.38,z+0.35,shade)
-    box(x-1.79,t+0.38,z,x+1.79,t+0.58,z+0.51,cream)
-    if (bowed) {
-      const y = t-1.64, angle = 0.70
-      const p = a => [x + 2.53*Math.sin(a), y + 2.53*Math.cos(a), z + 0.31]
-      for (let j=-6;j<6;j++) face([[x,t+0.36,z+0.31],p(j*angle/6),p((j+1)*angle/6)],shade)
-      arc(x,y,2.65,z+0.51,0.16,cream,angle)
-      arc(x,y,2.53,z+0.44,0.11,shade,angle)
+    if (upper) {
+      trimBands(frame,x,x,[[t+0.12,t+0.4,1.28,0.03,0.35,shade],[t+0.4,t+0.65,1.35,0.03,0.53,cream]])
+    } else if (bowed) {
+      trimBands(frame,x,x,[[t+0.16,t+0.57,1.8,0.03,0.62,shade],[t+0.57,t+0.83,2.26,0.03,0.86,cream]])
+      const y = t-1.27, angle = 0.79
+      const p = a => [x + 2.97*Math.sin(a), y + 2.97*Math.cos(a), 0.43]
+      for (let j=-6;j<6;j++) face([[x,t+0.82,0.43],p(j*angle/6),p((j+1)*angle/6)],shade)
+      arc(x,y,3.09,0.92,0.17,cream,angle,0.41)
+      arc(x,y,2.97,0.69,0.12,stone,angle,0.41)
     } else {
-      box(x-1.7,t+0.58,z,x+1.7,t+0.79,z+0.44,stone)
+      trimBands(frame,x,x,[[t+0.16,t+0.8,1.8,0.03,0.5,stone],
+        [t+0.8,t+1.19,1.98,0.03,0.72,shade],[t+1.19,t+1.46,2.27,0.03,1.04,cream]])
     }
   }
   function balcony(x,r,y,z) {
@@ -153,7 +169,11 @@ function elevation(frame, axes, front) {
   for (let i=0;i<13;i++) {
     const y=3.12+0.49*i
     panel(0,y,w,y+0.06,0.068,shade)
-    if (front) panel(8.05,y,16.22,y+0.06,0.7,shade)
+    if (front) {
+      panel(8.05,y,16.22,y+0.06,0.7,shade)
+      // One corner stone turns onto Clinton; alternate the long face.
+      if (i<12) box(w-(i%2 ? 0.54 : 1.03),y+0.06,i%2 ? -1.03 : -0.54,w+0.18,y+0.49,0.18,stone)
+    }
   }
   for (const [x,r] of front ? [[4.05,3.05],[20.4,3.17]] : [[3.24,2.49],[9.8,2.05],[18.66,2.72],[27,4.3]]) {
     panel(x-r,0.12,x+r,2.78,0.12,glass,9.375)
@@ -163,7 +183,7 @@ function elevation(frame, axes, front) {
     }
   }
   for (const [y,h,d,c] of [[9.13,0.21,0.29,shade],[9.34,0.33,0.41,stone],[9.67,0.11,0.55,cream],
-    [25.6,0.22,0.31,shade],[25.82,0.47,0.45,stone],[26.29,0.16,0.58,cream],
+    [25.6,0.22,0.54,shade],[25.82,0.47,0.66,stone],[26.29,0.16,0.82,cream],
     [35.92,0.18,0.26,cream],[37.43,0.24,0.54,shade],[37.67,0.33,0.88,stone],
     [38,0.25,1.14,shade],[38.25,0.25,1.28,cream]]) {
     box(-d,y,0,w+d,y+h,d,c)
@@ -172,13 +192,17 @@ function elevation(frame, axes, front) {
   for (let i=0;i<axes.length;i++) {
     const x=axes[i], center=i===(axes.length-1)/2, outer=!i||i===axes.length-1
     arch(front && center ? 11.95 : x,front && center,front && center ? 0.74 : 0.082)
-    towerLight(x,10.7,15.39,front||outer,0.08)
-    towerLight(x,17.72,22.12,false,0.08)
-    towerLight(x,24.29,28.52,false,0.08)
+    towerLight(x,10.7,15.65,front||outer)
+    towerLight(x,17.72,22.37,false)
+    towerLight(x,24.29,28.78,false,true)
     panel(x-1.01,30.07,x+1.01,31.64,0.12,shade)
     panel(x-0.84,30.22,x+0.84,31.5,0.135,stone)
-    box(x-1.74,31.66,0,x+1.74,31.99,0.46,cream)
-    box(x-1.91,31.99,0,x+1.91,32.21,0.63,stone)
+    for (const s of [-1,1]) {
+      const u=x+s*1.43
+      box(u-0.3,29.16,0.03,u+0.3,32.48,0.46,stone)
+    }
+    trimBands(frame,x,x,[[31.66,32.48,1.8,0.03,0.51,stone],
+      [32.48,32.81,1.96,0.03,0.71,shade],[32.81,33.13,2.22,0.03,0.99,cream]])
     if (center||outer) balcony(x,center ? 2.9 : 2.02,9.96,front && center ? 0.66 : 0.03)
     if (front && center) balcony(x,1.67,26.36,0.03)
   }

@@ -1,8 +1,11 @@
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
+import { panel } from '../../kit/panel.js'
+import { rectReveal, sashFrame } from '../../kit/sash.js'
+import { turned } from '../../kit/profiles.js'
 
 const stone = 0xe0d6c4, pale = 0xf0e8d8, ash = 0xc1b29e, joint = 0x807365
-const bronze = 0x433d3a, iron = 0x282732, blue = 0x24558c, pane = 0x677485
+const bronze = 0x433d3a, iron = 0x282732, blue = 0x24558c, pane = 0xb3c1ca
 
 // Local x runs west; z points out to Eastern Parkway. Split the long block
 // at its two roof steps. Keep the small jog on the east wing's rear wall.
@@ -57,20 +60,19 @@ function shell({ face, box }, ring) {
   }
 }
 
-function panel({ face }, x, y, r, h, z, color) {
-  face([[x, y, z], [r, y, z], [r, h, z], [x, h, z]], color)
-}
-
 // Openings are real recesses between solid piers. Upper windows share one
 // deep reveal, with dark spandrels between the three tiers of sashes.
 function bay(f, x, span, door) {
   const { box } = f
   const recess = (rad, y, h, base, top, depth, color) => {
     const l = x - rad, r = x + rad
-    box(x - span, base, -depth - 0.1, l, top, 0, color)
-    box(r, base, -depth - 0.1, x + span, top, 0, color)
-    box(l, base, -depth - 0.1, r, y, 0, color)
-    box(l, h, -depth - 0.1, r, top, 0, color)
+    // Adjacent bays share their sides; only line the four exposed returns.
+    panel(f, x - span, base, l, top, 0, color)
+    panel(f, r, base, x + span, top, 0, color)
+    panel(f, l, base, r, y, 0, color)
+    panel(f, l, h, r, top, 0, color)
+    rectReveal(f, l, y, r, h, { to: -depth, color, light: [1.06, 0.74, 0.56, 0.83] })
+    panel(f, x - span, base, x + span, top, -depth - 0.1, color, 0, 0.82)
     panel(f, l, y, r, h, -depth, iron)
   }
   recess(door ? 1.08 : 1.35, door ? 1.14 : 1.75, door ? 5.65 : 5.6, -0.55, 7.3, 0.27, stone)
@@ -90,18 +92,24 @@ function bay(f, x, span, door) {
     panel(f, x + stop, y, x + span, y + 0.029, 0.012, joint)
   }
   recess(1.32, 7.57, 18.55, 7.3, 20.9, 0.55, ash)
+  // The meeting rail stops at the two heavy stiles; side lights run full height.
+  box(x - 1.32, 10.08, -0.54, x + 1.32, 11.48, -0.18, iron)
   for (const [y, h] of [[7.57, 10.08], [11.6, 14.08], [16, 18.55]]) {
-    for (const [l, r] of [[-1.28, -0.88], [-0.8, 0.8], [0.88, 1.28]]) {
-      panel(f, x + l, y + 0.06, x + r, h - 0.06, -0.49, pane)
-    }
-    panel(f, x - 1.27, h - 0.76, x + 1.27, h - 0.68, -0.47, bronze)
+    const rail = y + 0.55 * (h - y)
+    for (const l of [x - 1.27, x + 0.86]) panel(f, l, y + 0.06, l + 0.41, h - 0.06, -0.49, pane)
+    panel(f, x - 0.75, y + 0.06, x + 0.75, rail, -0.49, 0x95a6b6)
+    panel(f, x - 0.75, rail + 0.09, x + 0.75, h - 0.06, -0.49, pane)
+    sashFrame(f, x - 0.86, y, x + 0.86, h, {
+      stiles: [0.11, -0.54, -0.32, bronze], rails: [0.09, -0.41, bronze], at: [rail], inset: 0.11,
+    })
     box(x - 1.35, y - 0.12, -0.53, x + 1.35, y, -0.28, ash)
   }
   for (const y of [14.18, 15.77, 15.93]) box(x - 1.38, y, -0.54, x + 1.38, y + 0.09, -0.21, pale)
   panel(f, x - 1.29, 14.27, x + 1.29, 15.77, -0.39, stone)
 }
 
-function order({ box, face }, x) {
+function order(f, x) {
+  const { box, face } = f
   const ledge = (y, h, r, color) => box(x - r, y, -0.06, x + r, h, 0.38 + r, color)
   ledge(7.1, 7.43, 0.96, joint)
   ledge(7.43, 7.59, 0.91, pale)
@@ -113,12 +121,19 @@ function order({ box, face }, x) {
       p(i + 1, flute(i + 1) - 0.09, 17.86), p(i, flute(i) - 0.09, 17.86)], i % 2 ? ash : pale)
   }
   box(x - 0.69, 7.74, -0.015, x + 0.69, 17.86, 0.11, ash)
-  ledge(17.86, 18.02, 0.79, pale)
-  ledge(18.02, 19.27, 0.71, joint)
+  // Flared bell above the narrow collar. Each folded leaf has two distinct
+  // wings sharing a raised rib, not a second face over the same centre.
+  turned(f, x, 0.1, {
+    profile: [[17.8, 0.74], [17.93, 0.84], [18.04, 0.73], [19.27, 0.96]], color: joint, segments: 16,
+  })
   for (let i = 2; i < 32; i += 4) {
-    const tip = p(i, 1.22, i % 8 === 2 ? 19.15 : 18.85)
-    for (const side of [-1, 1]) face([p(i, 0.74, 18.01), p(i + side * 2, 1, 18.63), tip,
-      p(i, 1.19, 18.68)], side === 1 ? stone : ash)
+    const high = i % 8 === 2, shoulder = high ? 18.95 : 18.58
+    const root = p(i, 0.73, 18.03), rib = p(i, high ? 1.29 : 1.14, shoulder)
+    for (const side of [-1, 1]) {
+      const edge = i + side * 1.9
+      face([root, p(edge, 0.98, shoulder - 0.23), p(edge, high ? 1.17 : 1.04, shoulder + 0.2), rib],
+        side === 1 ? pale : ash)
+    }
   }
   ledge(19.27, 19.54, 1.02, stone)
 }

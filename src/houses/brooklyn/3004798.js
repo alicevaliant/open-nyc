@@ -1,4 +1,6 @@
 import { rowFrame } from '../../row-frame.js'
+import { twoCenteredLancet } from '../../kit/two-centered-lancet.js'
+import { turned } from '../../kit/profiles.js'
 import { panel } from '../../kit/panel.js'
 import { rakeBands } from '../../kit/rake.js'
 import { roundel } from '../../kit/roundels.js'
@@ -83,13 +85,33 @@ function lancet(f, x, w, sill, tip, z, width, color, glass = true) {
   if (glass) f.box(x - r - width, sill - 0.12, z - 0.037, x + r + width, sill, z + 0.2, dark)
 }
 
-function pair(f, x, w, sill, tip) {
+function pair(f, x, w, sill, tip, aisle = false) {
   const r = w / 2
   lancet(f, x, w, sill, tip, 0.079, 0.2, lead, false)
   for (const sign of [-1, 1]) {
     const mid = x + sign * r / 2
     lancet(f, mid, r * 0.84, sill, tip - r * 0.9, 0.131, r * 0.073, 0x596d73)
     panel(f, mid - r * 0.41, (sill + tip) / 2 - 0.74, mid + r * 0.41, (sill + tip) / 2 - 0.67, 0.179, lead)
+  }
+  if (aisle) {
+    // The spring-line string climbs over each light. A small round light
+    // fills the space above the two pointed heads inside that dark hood.
+    const spring = tip - 1.43 * r
+    const { points } = twoCenteredLancet({ halfSpan: r + 0.02, rise: tip - spring + 0.03, segments: 6 })
+    for (const sign of [-1, 1]) {
+      const p = ([dx, dy], k, z) => [x + sign * dx * k, spring + dy * k, z]
+      for (let i = 1; i < points.length; i++) {
+        const a = points[i - 1], b = points[i]
+        f.face([p(a, 1, 0.22), p(b, 1, 0.22), p(b, 1, 0.35), p(a, 1, 0.35)], lead)
+        f.face([p(a, 1, 0.35), p(b, 1, 0.35), p(b, 1.08, 0.35), p(a, 1.08, 0.35)], dark)
+      }
+    }
+    roundel(f, { x, y: tip - 0.678, segments: 12 }, ({ disc, band }) => {
+      disc(0.26, 0.153, 0x73878c, 9.375)
+      band(0.26, 0.153, 0.26, 0.238, dark)
+      band(0.26, 0.238, 0.35, 0.238, cut)
+    })
+    return
   }
   const a = tip - 0.66 * r
   f.face([[x, a + r * 0.32, 0.14], [x + r * 0.23, a, 0.14],
@@ -155,6 +177,41 @@ function porch(f) {
   entry(f, 14.58, 1.77, 4.53, 2.24)
 }
 
+// The Carroll portal has two pointed orders over a lower, cusped opening.
+// Keep the returns continuous through the cusps rather than overlaying a door.
+function carrollPortal(f) {
+  const x = 3.61, spring = 3.36
+  const cusp = [[1.04, 0], [1.01, 0.24], [0.94, 0.46], [0.79, 0.66], [0.56, 0.79],
+    [0.51, 1.06], [0.4, 1.31], [0.24, 1.51], [0, 1.68]]
+  const arc = (halfSpan, rise) => twoCenteredLancet({ halfSpan, rise, segments: 8 }).points
+  const inner = arc(1.13, 1.79), joint = arc(1.43, 2.08), outer = arc(1.79, 2.45)
+  panel(f, x - 1.04, 0.39, x + 1.04, spring, 0.071, lead)
+  for (const sign of [-1, 1]) {
+    const p = ([r, y], z) => [x + sign * r, spring + y, z]
+    for (let i = 0; i < cusp.length - 1; i++) {
+      const band = (a, z, b, d, color) => f.face([p(a[i], z), p(a[i + 1], z), p(b[i + 1], d), p(b[i], d)], color)
+      f.face([[x, spring, 0.071], p(cusp[i], 0.071), p(cusp[i + 1], 0.071)], 0x312c29)
+      band(cusp, 0.071, cusp, 0.32, dark)
+      band(cusp, 0.32, inner, 0.32, sand)
+      band(inner, 0.32, inner, 0.407, dark)
+      band(inner, 0.407, joint, 0.407, cut)
+      band(joint, 0.407, joint, 0.52, dark)
+      band(joint, 0.52, outer, 0.52, i % 2 ? cut : 0xb49b81)
+      band(outer, 0.52, outer, 0, dark)
+    }
+    const leaf = x + sign * 0.51, jamb = x + sign * 1.41
+    panel(f, leaf - 0.48, 0.4, leaf + 0.48, spring - 0.1, 0.102, 0x54362c)
+    f.box(jamb - 0.37, 0.39, 0, jamb + 0.37, spring, 0.32, dark)
+    turned(f, jamb, 0.4, { segments: 8, color: field,
+      profile: [[0.64, 0.2], [0.76, 0.155], [2.91, 0.155], [3.08, 0.24]] })
+    trimBands(f, jamb, jamb, [
+      [0.39, 0.64, 0.37, 0.31, 0.65, field], [3.08, 3.28, 0.4, 0.27, 0.69, cut],
+      [3.28, spring, 0.44, 0.16, 0.73, dark],
+    ])
+  }
+  for (let i = 0; i < 3; i++) f.box(x - 1.84, -0.24, -0.1, x + 1.84, 0.39 - i * 0.13, 0.8 + i * 0.29, dark)
+}
+
 function tower(f, side) {
   for (const [wall, l, r, slits] of [[f, 16.95, f.length, [18.87, 21.32]], [side, 0, side.length, [2.29, 5.08]]]) {
     trimBands(wall, l, r, [
@@ -166,8 +223,7 @@ function tower(f, side) {
   }
   for (const x of [3.56, 6.18]) side.box(x - 0.23, 7.02, -0.02, x + 0.23, 11.07, 0.26, field)
   lancet(f, 19.77, 0.97, 3.03, 5.03, 0.09, 0.28, slate)
-  entry(side, 4.07, 2.46, 5.48, 0.18)
-  for (let i = 0; i < 3; i++) side.box(2.35, -0.24, -0.1, 5.79, 0.39 - i * 0.13, 0.8 + i * 0.29, dark)
+  carrollPortal(side)
 }
 
 // Sparse independent patches pick out the mixed masonry visible between openings.
@@ -207,10 +263,10 @@ export function draw(batch, spec) {
   gable(south, 19.42, 5.35, 13.84, 20.15)
   rose(south, 18.91, 15.43)
   for (const x of [15.98, 20.86]) pair(south, x, 2.65, 6.03, 13.37)
-  for (const x of [6.18, 11.07]) pair(south, x, 2.34, 3.13, 7.53)
+  for (const x of [1.46, 6.18, 11.07]) pair(south, x, 2.34, 3.13, 7.53, true)
   south.box(0, 8.39, -0.03, 14.07, 8.55, 0.26, dark)
-  for (const [l, r] of [[0, 4.82], [7.54, 9.71], [12.43, 14.23], [17.51, 19.33], [22.39, 29.3]]) {
-    south.box(l, 5.81, -0.02, r, 5.97, 0.149, dark)
+  for (const [l, r] of [[2.74, 4.9], [7.46, 9.79], [12.35, 14.23], [17.51, 19.33], [22.39, 29.3]]) {
+    south.box(l, 5.81, -0.02, r, 5.97, r < 15 ? 0.35 : 0.149, dark)
   }
   for (const x of [14.13, 24.74]) {
     south.box(x - 0.22, 0, -0.17, x + 0.22, 13.85, 0.27, cut)

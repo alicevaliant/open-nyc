@@ -6,7 +6,7 @@ import { TILE } from '../../../src/geo.js'
 import { indexSurface } from '../../../src/surfaces.js'
 import spec from '../../../surveys/3332518.json' with { type: 'json' }
 
-test('Fulton and Hoyt: curved window stacks, deck, raised groups and balcony', () => {
+function localMesh() {
   const mesh = new Batch()
   drawStudy(mesh, spec)
   const { position, index, detail } = mesh.pack()
@@ -19,6 +19,11 @@ test('Fulton and Hoyt: curved window stacks, deck, raised groups and balcony', (
     const x = position[i] - x0 * TILE / 4096, z = position[i + 2] - z0 * TILE / 4096
     position.set([u * x + v * z, position[i + 1] + 0.68, u * z - v * x], i)
   }
+  return { position, index, detail }
+}
+
+test('Fulton and Hoyt: curved window stacks, deck, raised groups and balcony', () => {
+  const { position, index, detail } = localMesh()
   for (const sill of [14.18, 17.9, 21.56, 25.32]) {
     const sectors = new Set()
     for (let i = 0; i < position.length; i += 3) {
@@ -42,4 +47,25 @@ test('Fulton and Hoyt: curved window stacks, deck, raised groups and balcony', (
   check(29.01, -10.2, 36.6)
   check(21.52, 0.73, 10.34)
   assert.equal(at(43, 18.5, -2), -2)
+})
+
+test('each corner sash sits behind stone and the ribbed belts project past the upper lights', () => {
+  const { position, index } = localMesh()
+  const face = new Float32Array(position.length)
+  for (const angle of [15, 45, 75]) {
+    const t = angle * Math.PI / 180, u = Math.cos(t), v = Math.sin(t)
+    // Rotate each corner wall to look straight down its normal.
+    for (let i = 0; i < position.length; i += 3) {
+      const x = position[i] - 27.3, z = position[i + 2] + 6.4
+      face.set([u * x - v * z, v * x + u * z, position[i + 1]], i)
+    }
+    const depth = indexSurface(face, index)
+    const stone = depth(0.4, 13.4), sash = depth(0.4, 11.6)
+    assert.ok(stone - sash > 0.15 && stone - sash < 0.23)
+    assert.ok(depth(0.14, 11.6) > sash + 0.02) // centre stile
+    assert.ok(Math.abs(depth(0.14, 12.6) - sash) < 0.01) // unsplit transom
+    for (const y of [16.7, 20.49, 24.17]) {
+      assert.ok(depth(0.4, y) - depth(0.4, y - 1) > 0.13)
+    }
+  }
 })

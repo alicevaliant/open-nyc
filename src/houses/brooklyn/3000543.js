@@ -1,4 +1,5 @@
 import { rowFrame } from '../../row-frame.js'
+import { lancetHalf } from '../../kit/lancet.js'
 import { roundel } from '../../kit/roundels.js'
 import { rakeBands } from '../../kit/rake.js'
 
@@ -139,9 +140,101 @@ function ornaments({face,box}) {
       const q=i/8-1
       return [x+w*q,lip,z+0.19+0.83*Math.sqrt(1-q*q)]
     }
-    for (let i=0; i<16; i++) face([[x,h,z+0.04],rim(i),rim(i+1)],canopy,0,0.89+0.17*Math.sin(i/3))
+    const shoulder = i => {
+      const [u,,t]=rim(i)
+      return [x+0.71*(u-x),(lip+h)/2,z+0.14+0.58*(t-z-0.19)]
+    }
+    for (let i=0; i<16; i++) {
+      const light=0.89+0.17*Math.sin(i/3)
+      face([[x,h,z+0.04],shoulder(i),shoulder(i+1)],canopy,0,light)
+      face([shoulder(i),rim(i),rim(i+1),shoulder(i+1)],canopy,0,light*0.94)
+    }
   }
   return { rose, arch, lancet, door, ring, disk }
+}
+
+// The square base gives way to two splayed corners, then opens out
+// again under the cap. The diagonal faces carry their own narrow ashlar.
+function tower(f,o,x,inward) {
+  const { box,face } = f
+  const low=5.68, high=11.53, foot=6.66, head=10.72
+  box(x-1.16,-1.36,-2.71,x+1.16,low,-0.08,joint)
+  box(x-1.16,high,-2.71,x+1.16,12.88,-0.08,joint)
+  box(x-1.16,low,-2.71,x+1.16,high,-0.57,granite)
+  box(x-0.67,low,-0.57,x+0.67,high,-0.08,joint)
+  for (const [b,h,w] of [[0.24,low,1.15],[low,high,0.66],[high,12.77,1.15]]) {
+    masonry(f,x-w,x+w,b,h,-0.056)
+  }
+  for (const side of [-1,1]) {
+    const edge=x+side*1.16, seam=x+side*0.67
+    const bevel=(u,y,z=-0.08) => [seam+side*u,y,z-u]
+    for (const [y,h] of [[low,foot],[high,head]]) {
+      const tip=[edge,y,-0.08], a=bevel(0,h), b=bevel(0.49,h)
+      face([tip,a,b],buff,0,y===low ? 1.08 : 0.74)
+      face([tip,a,bevel(0,y)],buff)
+      face([tip,b,bevel(0.49,y)],buff,0,0.83)
+    }
+    face([bevel(0,foot),bevel(0,head),bevel(0.49,head),bevel(0.49,foot)],buff,0,0.87)
+    for (let i=0;i<12;i++) {
+      const y=foot+i*0.335, a=i%2 ? 0.16 : 0.09, b=0.49-a
+      const tile=u=>bevel(u,y,-0.06), top=u=>bevel(u,y+0.31,-0.06)
+      face([tile(a),tile(b),top(b),top(a)],i%3 ? granite : block,0,0.87)
+    }
+    for (const [b,h,u] of [[0,low,edge],[low,high,seam],[high,12.78,edge]]) {
+      box(u-side*0.11-0.11,b,-0.13,u-side*0.11+0.11,h,0.012,buff)
+      for (let y=b+0.23;y<h-0.22;y+=0.68) {
+        const v=u-side*0.26
+        box(v-0.08,y,-0.069,v+0.08,Math.min(y+0.33,h),0.023,buff)
+      }
+    }
+    for (const z of [-0.68,-2.21]) box(edge-0.025,low,z-0.11,edge+0.025,12.86,z+0.11,buff)
+  }
+  for (const h of [1.09,4.84,12.91]) box(x-1.22,h-0.14,-2.72,x+1.22,h+0.07,0.18,buff)
+  o.arch(x,5.04,6.36,0.203,0.159,0.014,glass,9.375)
+  o.arch(x+0.13,9.62,10.98,0.203,0.159,0.014,glass,9.375)
+
+  // Turn the State Street arch onto the cheek facing the nave.
+  const cheek=x+inward*1.16
+  const turn=([u,y,z]) => [cheek+inward*z,y,-1.46-inward*u]
+  ornaments({
+    face: (pts,...style) => face(pts.map(turn),...style),
+    box: (l,b,z,r,h,t,...style) => box(...turn([l,b,z]),...turn([r,h,t]),...style),
+  }).arch(0,7.01,8.47,0.2,0.13,0.035,glass,9.375)
+
+  o.disk(x,3.22,0.36,0.035,tracery)
+  o.disk(x,3.22,0.15,0.047,glass,9.375)
+  for (let i=0;i<8;i++) {
+    const a=i*Math.PI/4
+    o.disk(x+0.146*Math.cos(a),3.22+0.146*Math.sin(a),0.09,0.053,glass,9.375,8)
+  }
+  o.ring(x,3.22,0.34,0.39,0.041,0.18,reveal)
+  o.ring(x,3.22,0.39,0.52,0.18,0.18,buff)
+}
+
+// Two lights share a pale, pierced head either side of the entrance.
+function porchLight(f,o,x) {
+  const spring=3.04, cusp=3.36, back=0.101, front=0.168
+  o.arch(x,1.36,4,0.48,0.148,back,glass,9.375)
+  f.box(x-0.045,1.36,back,x+0.045,spring,front,tracery)
+  for (const side of [-1,1]) {
+    for (const u of [x-0.24,x+0.24]) {
+      lancetHalf(f,{x:u,spring,side,radius:0.195,rise:cusp-spring,segments:4},({band,spandrel}) => {
+        band(0,back,0,front,reveal)
+        spandrel(cusp,front,tracery,true)
+      })
+    }
+    lancetHalf(f,{x,spring:cusp,side,radius:0.435,rise:0.56,segments:5},({fan,band}) => {
+      fan(front,tracery)
+      band(0,back,0,front,reveal)
+    })
+  }
+  f.face([[x-0.045,spring,front],[x+0.045,spring,front],[x+0.045,cusp,front],[x-0.045,cusp,front]],tracery)
+  // The middle foil is distinctly taller than wide.
+  const edge=i => {
+    const a=i*Math.PI/12, r=1+0.17*Math.cos(4*a)
+    return [x+0.105*r*Math.cos(a),3.62+0.16*r*Math.sin(a),0.185]
+  }
+  for (let i=0;i<24;i++) f.face([[x,3.62,0.185],edge(i),edge(i+1)],glass,9.375)
 }
 
 function porch(f,o,height) {
@@ -150,26 +243,10 @@ function porch(f,o,height) {
   masonry(f,2.16,10.23,0,height,0.015)
   box(2.12,height-0.45,-0.3,10.32,height+0.07,0.18,buff)
   box(2.12,0.85,-0.25,10.32,1.03,0.08,buff)
-  for (const x of [3.41,9.18]) o.lancet(x,1.36,4.00,0.48,0.101)
+  for (const x of [3.41,9.18]) porchLight(f,o,x)
   o.door(6.33,1.41,4.46,0.218)
-  for (const x of [1.21,11.43]) {
-    box(x-1.16,-1.36,-2.71,x+1.16,12.96,-0.08,joint)
-    masonry(f,x-1.15,x+1.15,0.24,12.77,-0.056)
-    for (const side of [-1,1]) {
-      const a=x+side*1.06
-      box(a-0.1,0,-0.22,a+0.1,12.91,0.09,buff)
-      for (let y=0.23;y<12.68;y+=0.68) box(a-0.185,y,-0.07,a+0.185,y+0.33,0.094,buff)
-    }
-    for (const z of [-0.57,-1.52,-2.37]) {
-      box(x-1.184,5.24,z-0.07,x+1.184,12.98,z+0.07,buff)
-    }
-    for (const h of [1.09,4.84,9.36,12.91]) box(x-1.22,h-0.14,-2.72,x+1.22,h+0.07,0.18,buff)
-    o.arch(x,5.04,6.36,0.203,0.159,0.014,glass,9.375)
-    o.arch(x+0.13,9.62,10.98,0.203,0.159,0.014,glass,9.375)
-    o.disk(x,3.22,0.36,0.035,glass,9.375)
-    o.ring(x,3.22,0.34,0.39,0.041,0.18,reveal)
-    o.ring(x,3.22,0.39,0.52,0.18,0.18,buff)
-  }
+  tower(f,o,1.21,1)
+  tower(f,o,11.43,-1)
 }
 
 export function draw(batch,spec) {

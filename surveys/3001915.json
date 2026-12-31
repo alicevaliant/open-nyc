@@ -51,7 +51,7 @@
         500,
         667
       ],
-      "observed": "Pale corner building with jointed stone base, three arched openings along Pierrepont including taller dark central entry, five on Clinton. Narrow intermediate lights on Pierrepont, broad rusticated entrance surround, balustrades on brackets, tall openings with dark divided panes and spandrels, curved hoods at lower tier, repeated straight caps, strong horizontal bands, patterned frieze under a deep cornice.",
+      "observed": "Pale corner building with jointed stone base, three arched openings along Pierrepont including taller dark central entry, five on Clinton. Narrow intermediate lights on Pierrepont, broad rusticated entrance surround, balustrades on brackets, tall openings with dark divided panes and spandrels, curved hoods at lower tier, repeated straight caps, strong horizontal bands, patterned frieze under a deep cornice. Alternating corner stones turn below the first belt. A second arch sits inside the near window head. Three broad segmental hoods on Pierrepont; on Clinton the end bays have curved hoods, the intervening three straight caps. Wide pale jambs frame the stacked lights, with crossrails above and below dark spandrels.",
       "pierrepontPx": [
         [
           0,
@@ -104,7 +104,7 @@
           607
         ]
       ],
-      "reading": "Rectify each plane on [along, height, u, v] controls, using wall heads rather than eave tips. Joint corner projection on those endpoints and two belts: lower the entry head from 8.14 to 7.64 m; shift the right window toward Clinton and lower upper lights by 0.35–0.41 m. Modeled arch heads then land about 0.5–3 pixels from these approximate marks; placement check, not independent accuracy. Corner and course controls themselves differ by up to about 13 px.",
+      "reading": "Rectify each plane on [along, height, u, v] controls, using wall heads rather than eave tips. Joint corner projection on those endpoints and two belts: lower the entry head from 8.14 to 7.64 m; shift the right window toward Clinton and lower upper lights by 0.35–0.41 m. Modeled arch heads then land about 0.5–3 pixels from these approximate marks; placement check, not independent accuracy. Corner and course controls themselves differ by up to about 13 px. On the rectified Pierrepont plane the right bowed hood spans roughly 4.5 m, about twice the glass width. Its crown at 17.64 m projects to (244,287) versus about (238,284) on the projecting trim; straight caps terminate near 24 and 33 m.",
       "archMarks": [
         [
           68,
@@ -237,5 +237,5 @@
       27.33
     ]
   },
-  "caveats": "Two street faces only; the west notch and rear have no window survey. Infer ornament, sash, recess and balcony depths, and simplify the lowest glazing behind traffic, bicycles and shadow. No inscriptions or temporary decoration. Upper corner clipped; locator controls approximate. Wall planes follow map, not the apparent offsets of the stone rim. Laser roof projections are simplified masses."
+  "caveats": "Two street faces only; the west notch and rear have no window survey. Infer hood projections, corner block lengths, ornament, sash, recess and balcony depths, and simplify the lowest glazing behind traffic, bicycles and shadow. No inscriptions or temporary decoration. Upper corner clipped; locator controls approximate. Wall planes follow map, not the apparent offsets of the stone rim. Laser roof projections are simplified masses."
 }

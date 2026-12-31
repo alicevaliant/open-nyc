@@ -46,3 +46,27 @@ test('129 Pierrepont: projected entry, three high lights and five Clinton arches
     assert.equal(across(7.61).kind, 0)
   }
 })
+
+test('129 Pierrepont: three bowed hoods facing south, only the end pair on Clinton', () => {
+  for (const x of spec.fit.pierrepont) {
+    near(face(x,17.54).d, -0.92)
+    near(face(x+1.22,18.8).d, -0.46)
+    near(face(x+2.12,23.71).d, -1.04)
+    near(face(x+2.12,32.95).d, -0.99)
+    assert.equal(face(x+0.35,21.72).kind, 0) // rail above the spandrel
+    assert.equal(face(x+0.35,21.35).kind, 9.375)
+  }
+  const across = meshProbe(points,index,detail,p => p.x)
+  for (const d of spec.fit.clinton) {
+    const out = across([33,17.54,d],[-1,0,0])
+    near(out, 24.632 + (d===3.22 || d===27.33 ? 0.92 : 0.035))
+  }
+})
+
+test('129 Pierrepont: arch within the sash, returning stone and alternating corner bond', () => {
+  near(face(20.68,7.18).d, -0.146)
+  assert.equal(face(20.68,7.01).kind, 9.375)
+  near(face(21.62,5.8).d, -0.452)
+  near(face(23.85,3.4).d, -0.18)
+  near(face(23.85,3.9).d, -0.035)
+})

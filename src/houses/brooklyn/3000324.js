@@ -1,6 +1,8 @@
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { archHead } from '../../kit/arches.js'
+import { rectReveal } from '../../kit/sash.js'
 
 const brick = 0xb57554, terra = 0x9e5543, stone = 0xd9b381, ochre = 0xbe875c
 const shadow = 0x502d25, oak = 0x61372b, slate = 0x763c36, copper = 0x41685b
@@ -113,20 +115,28 @@ function entrance(f) {
     f.face([pt(2.8, -0.027, -0.104), pt(3.34, -0.027, 0.15),
       pt(3.34, 0.027, 0.15), pt(2.8, 0.027, -0.104)], i % 2 ? stone : terra)
   }
-  arc(f, x, spring, 3.83, 3.99, 0.268, 0.33, stone)
+  // Return the projecting rim into the spandrels instead of exposing the back wall.
+  archHead(f, { x, spring, radius: 3.99, segments: 24 }, ({ band, spandrel }) => {
+    band(-0.16, 0.268, 0, 0.33, stone)
+    band(0, 0.33, 0, 0, ochre)
+    spandrel(5.17, terra)
+  })
   for (const side of [-1, 1]) {
     const u = x + side * 3.13
     box(u - 0.88, -0.5, -0.84, u + 0.88, spring, 0.34, stone)
     box(u - 0.96, 0.81, 0.22, u + 0.96, spring, 0.39, ochre)
-    const v = x + side * 0.48
-    box(v - 0.47, 0.08, -0.8, v + 0.47, 2.31, -0.6, oak)
-    panel(f, v - 0.36, 1.4, v + 0.36, 2.18, -0.57, glass, 9.375)
-    box(v - 0.28 * side - 0.026, 0.96, -0.61, v - 0.28 * side + 0.026, 1.33, -0.5, 0xc09857)
-    const jamb = x + side * 1.15
-    box(jamb - 0.13, 0, -0.78, jamb + 0.13, 2.79, -0.51, stone)
-    box(jamb - 0.2, 2.63, -0.76, jamb + 0.2, 2.83, -0.45, ochre)
+    const v = x + side * 0.56
+    box(v - 0.55, 0.08, -0.8, v + 0.55, 2.24, -0.6, 0x914731)
+    panel(f, v - 0.42, 1.28, v + 0.42, 2.09, -0.57, glass, 9.375)
+    box(v - 0.36 * side - 0.026, 0.96, -0.61, v - 0.36 * side + 0.026, 1.33, -0.5, 0xc09857)
+    const jamb = x + side * 1.29
+    box(jamb - 0.17, 0, -0.78, jamb + 0.17, 2.84, -0.51, stone)
+    const foot = x + side * 1.83
+    box(foot - 0.43, 0.1, -0.8, foot + 0.43, 0.94, -0.42, ochre)
+    box(foot - 0.47, 0.94, -0.81, foot + 0.47, spring, -0.35, stone)
   }
-  box(x - 1.28, 2.32, -0.8, x + 1.28, 2.53, -0.48, ochre)
+  box(x - 1.46, 2.24, -0.8, x + 1.46, 2.84, -0.53, ochre)
+  box(x - 1.51, 2.24, -0.54, x + 1.51, 2.39, -0.41, stone)
   box(x - 2.39, -0.32, -0.85, x + 2.39, 0.11, 0.15, stone)
   for (const [a, b] of [[0, 4.93], [13.05, w]]) {
     box(a, -0.52, -0.87, b, 5.74, -0.14, brick)
@@ -144,33 +154,55 @@ function entrance(f) {
   box(1.38, 3.45, -0.21, 4.14, 3.65, 0.29, ochre)
 }
 
-function shaft(f, x, y, h, r) {
-  drum(f, x, 0.04, y, h - 0.25, r, r, ochre, 9)
+function shaft(f, x, y, h, r, color = ochre) {
+  drum(f, x, 0.04, y, h - 0.25, r, r, color, 9)
   drum(f, x, 0.04, h - 0.25, h - 0.1, r, r + 0.089, stone, 9)
   drum(f, x, 0.04, h - 0.1, h, r + 0.089, r + 0.089, ochre, 9)
   for (let v = y + 0.62; v < h - 0.24; v += 0.75) drum(f, x, 0.04, v, v + 0.041, r + 0.015, r + 0.015, brick, 9)
+}
+
+// On the hall the central roll stands proud of two narrower flanks.
+function hallPier(f, x) {
+  for (const u of [x - 0.25, x + 0.25]) {
+    drum(f, u, 0.02, 6.39, 16.91, 0.127, 0.127, 0xa66d4b, 8)
+    drum(f, u, 0.02, 16.91, 17.07, 0.127, 0.17, stone, 8)
+  }
+  shaft(f, x, 6.39, 16.83, 0.19, 0xcf9e70)
+  drum(f, x, 0.04, 16.83, 17.07, 0.279, 0.33, ochre, 9)
+  f.box(x - 0.43, 17.07, -0.21, x + 0.43, 17.18, 0.43, stone)
 }
 
 function lights(f, x, r, y, h, n, high = false) {
   const { box } = f
   const frame = n === 5 ? ochre : oak
   box(x - r, y, -0.86, x + r, h, -0.39, frame)
+  rectReveal(f, x - r + 0.026, y + 0.025, x + r - 0.026, h - 0.025, {
+    from: -0.39, to: 0.012, color: ochre, light: [1, 0.74, 0.52, 0.65],
+  })
   for (let i = 0; i < n; i++) {
     const a = x - r + i * 2 * r / n, b = a + 2 * r / n
     panel(f, a + 0.064, y + 0.076, b - 0.064, h - 0.09, -0.381, glass, 9.375)
-    const mid = high ? h - 0.76 : (y + h) / 2
-    box(a, mid - 0.047, -0.395, b, mid + 0.047, -0.292, frame)
-    if (high) panel(f, a, mid + 0.06, b, mid + 0.12, -0.3, stone)
     if (i) box(a - 0.071, y, -0.399, a + 0.071, h, -0.26, frame)
   }
+  const mid = high ? h - 0.76 : n === 2 ? h - 0.65 : (y + h) / 2
+  box(x - r, mid - 0.047, -0.395, x + r, mid + (high ? 0.12 : 0.047), high ? -0.2 : -0.292, frame)
   box(x - r, y - 0.11, -0.8, x + r, y, 0.09, ochre)
 }
 
-function lintel(f, x, y, r) {
-  for (let i = 0; i < 9; i++) {
-    const a = (i - 4.5) / 4.5, b = (i - 3.61) / 4.5, h = y + (i === 4 ? 1.05 : 0.83)
-    f.face([[x + a * r, y, 0.046], [x + b * r, y, 0.046], [x + b * (r + 0.3), h, 0.1],
-      [x + a * (r + 0.3), h, 0.1]], i === 4 ? stone : ochre)
+function lintel(f, x, y, r, spread) {
+  // Splayed masonry heads with a darker projecting key. The wall shows through the joints.
+  const back = ([u, v]) => [u, v, -0.02]
+  for (let i = -4; i <= 4; i++) {
+    const a = (i - 0.45) / 4.5, b = (i + 0.45) / 4.5
+    const h = y + (i ? 0.83 : 1.05), z = i ? 0.08 : 0.15
+    const color = i ? 0xc6986e : 0x955d43
+    const l = [x + a * r, y, z], right = [x + b * r, y, z]
+    const p = [x + a * (r + spread), h, z], q = [x + b * (r + spread), h, z]
+    f.face([l, right, q, p], color)
+    f.face([l, right, back(right), back(l)], color, 0, 0.56)
+    f.face([l, p, back(p), back(l)], color, 0, 0.72)
+    f.face([right, q, back(q), back(right)], color, 0, 0.8)
+    f.face([p, q, back(q), back(p)], color, 0, 1.04)
   }
 }
 
@@ -187,7 +219,7 @@ function middle(f, { tower, hall }) {
   tower.forEach(([y, h], i) => {
     for (const x of [2.015, 3.465]) {
       lights(f, x, 0.62, y, h, 1, i === 1)
-      lintel(f, x, h, 0.545)
+      lintel(f, x, h, 0.545, 0.17)
     }
     shaft(f, 2.74, y - 0.1, h, 0.166)
   })
@@ -201,10 +233,10 @@ function middle(f, { tower, hall }) {
   for (const [y, h] of hall.slice(0, 3)) {
     for (const x of [7.62, 10.55]) {
       lights(f, x, 1.19, y, h, 2, h === hall[1][1])
-      lintel(f, x, h, 1.19)
+      if (h < hall[2][1]) lintel(f, x, h, 1.19, 0.24)
     }
   }
-  for (const x of [5.9, 6.24, 8.89, 9.26, 11.99, 12.32]) shaft(f, x, 6.39, 17.15, 0.182)
+  for (const x of [6.07, 9.075, 12.155]) hallPier(f, x)
   box(5.4, 17.18, -0.47, 12.82, 17.89, 0.47, terra)
   box(5.4, 17.89, -0.53, 12.82, 18.46, 0.44, shadow)
   box(5.4, 18.46, -0.54, 12.82, 18.6, 0.5, stone)

@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { loadHouseTile, inwardPoints, assertTriangleAreas } from '../../../support/house-mesh.js'
+import { loadHouseTile, inwardPoints, assertTriangleAreas, meshProbe } from '../../../support/house-mesh.js'
 import { classifyRings } from '@mapbox/vector-tile'
 import { Ray, Vector3 } from 'three'
 import { Batch, features } from '../../../src/tiles.js'
@@ -48,6 +48,26 @@ test('Clinton rose and three arches; pointed side lights face Carroll Street', (
   for (const x of [8.55, 11.52, 14.58]) assert.ok(front(x, 2.34).depth < -2.2)
   for (const d of [12.86, 17.73, 22.63, 27.5]) {
     assert.equal(probe([27, d > 21 ? 7.32 : 4.06, d], [-1, 0, 0]).kind, 9.375)
+  }
+})
+
+test('Carroll portal steps back through two orders and a cusp beside three paired lights', () => {
+  const wall = i => {
+    const hit = meshProbe(inwardPoints(position, spec.ring.slice(i)), index, detail)
+    return (x, y) => hit([x, y, -3], [0, 0, 1])
+  }
+  const block = wall(1), aisle = wall(3)
+  near(block(3.54, 5.55).z, -0.52)
+  near(block(3.54, 5.22).z, -0.407)
+  near(block(4.21, 4.22).z, -0.32)
+  near(block(4.21, 3.92).z, -0.071)
+  for (const x of [2.2, 5.02]) {
+    near(block(x, 3.18).z, -0.69)
+    near(block(x, 2.1).z, -0.555)
+  }
+  for (const x of [1.46, 6.18, 11.07]) {
+    for (const dx of [-0.58, 0.58]) assert.equal(aisle(x + dx, 4.2).kind, 9.375)
+    near(aisle(x, 6.85).z, -0.153)
   }
 })
 

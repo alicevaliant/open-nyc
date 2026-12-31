@@ -61,7 +61,7 @@
         775
       ],
       "sha256": "1ef52e5f6154cf3df0f3f3768a3593abf3becb06fcd7030155b6c70f24d1caf1",
-      "observed": "Three blue pairs of doors with tall divided transoms, grilled heads, carved pale surrounds and central cross in oval scrollwork. Dark blue rounded middle canopy. Broad steps between high capped cheeks, slim iron rails and lamps. Jointed light base; four dark lower lights west of the doors. Giant fluted order, leafy capitals, closely stacked pale sashes with dark intervening panels, deep cornice. Lower western wing mostly behind a tree."
+      "observed": "Three blue pairs of doors with tall divided transoms, grilled heads, carved pale surrounds and central cross in oval scrollwork. Dark blue rounded middle canopy. Broad steps between high capped cheeks, slim iron rails and lamps. Jointed light base; four dark lower lights west of the doors. Giant fluted order, narrow collars and flaring capitals with staggered light and dark lobes. Closely stacked pale sashes with dark intervening panels. Two upright bars flank a broad middle light; the crossbar stops short of both side lights. In the first tier above the entries, it crosses roughly (130,108), (337,199) and (452,249) px. Deep cornice. Lower western wing mostly behind a tree."
     }
   ],
   "fit": {
@@ -100,7 +100,7 @@
         449
       ]
     ],
-    "photoCheck": "Oblique crop. For bay index i from −1 to 5 and y above grade, approximate wall plane pixels [(242.94 i + 357.645), (529 + 118 i − 42.5 (y − 1.14))] / (1 + 0.21478 i). Fit to three door and four lower window head centres. First four right openings continue the door pitch; anchor scale using the stair walls and 20–82.6 m limits of the tall roof. Door width about 2.16 m versus 2.7 m lower lights. Lowered the door transoms and shortened the upper sashes after overlay. Upper plane less certain: shafts occlude the jambs, and an offset of about a quarter bay appears in the projection."
+    "photoCheck": "Oblique crop. For bay index i from −1 to 5 and y above grade, approximate wall plane pixels [(242.94 i + 357.645), (529 + 118 i − 42.5 (y − 1.14))] / (1 + 0.21478 i). Fit to three door and four lower window head centres. First four right openings continue the door pitch; anchor scale using the stair walls and 20–82.6 m limits of the tall roof. Door width about 2.16 m versus 2.7 m lower lights. Lowered the door transoms and shortened the upper sashes after overlay. Upper plane less certain: shafts occlude the jambs, and an offset of about a quarter bay appears in the projection. The first upper meeting rail at about 9 m predicts bay-centre rows 98, 195 and 258 px on this plane. The observed crossings are not exact bay centres. Repeat the broad centre and two narrow lights up the elevation; the relative pane tones, frame projections and folded capital relief are inferred."
   },
   "caveats": "Partial elevation. The east half is cropped and repeated by symmetry. Secondary wings and back use measured masses, not surveyed openings. Approximate upper spacing, depth, relief, rails, lamps and stair risers. No inscriptions, fence or temporary equipment. Simplified roof breaks and raised structures; no identification of their uses. The map’s 31 m extrusion is close to a single high point, not the main roof. Scan and photograph need not be contemporary."
 }

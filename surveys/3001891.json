@@ -45,7 +45,7 @@
         682
       ],
       "sha256": "ce2adbd06dbfae6bff774bab457103dd47de0d6f14733622765f2d499d3e0c32",
-      "observed": "Red brick front, three pointed portals in dressed surrounds and two projecting lanterns below one continuous pale string. Tall center light with narrow sidelights. Left tower: paired base lights, taller opening, two high slits, paired belfry louvers on two faces, peaked parapets and pale corner caps. Narrower right tower: stacked lancets, another door and an iron-railed stair on the return, steep pale spire.",
+      "observed": "Red brick front, three pointed portals in dressed surrounds and two projecting lanterns below one continuous pale string. A second pointed edge is visible inside the middle arch. Both lanterns have dark uprights and light peaked caps. Tall center light with narrow sidelights. Two pale vertical bars stop at a crossbar; curved tracery and a small circular outline above. Left tower: paired base lights, taller opening, two high slits, paired belfry louvers on two faces, peaked parapets and pale corner caps. Narrower right tower: stacked lancets, a door framed in red rather than pale stone and an iron-railed stair on the return, steep pale spire.",
       "headControlsPx": [
         [
           140,
@@ -118,5 +118,5 @@
     ],
     "validation": "Class 1, 2.1 < x < 20, 5.6 ≤ d < 24.7. Robust continuous two-slope profile (soft L1 scale 0.05 m); hold out each of five depth bands then refit all. Median absolute error 0.057 m, 667/690 within 0.50 m. Left belfry 0.8–4.3 by d 0.9–4.2: 18 points, median 20.74 m below parapet. Right tower 17.5–20.5 by d 0.1–3.05: 31 points median 16.135 m, maximum 21.525 m. At x 11.2–11.95 and d −0.25–0.56, four high points exceed 16.6 m; gable modeled below isolated highs."
   },
-  "caveats": "Single oblique winter photograph; branches, signs, parked cars and neighboring fabric obscure grade and stair edges. Projection, colors, belfry depth, spire faces, tracery, door panels, railings and steps interpreted. No claim for hidden openings, vents, inscriptions, decorations or current condition. Minor roof protrusions omitted."
+  "caveats": "Single oblique winter photograph; branches, signs, parked cars and neighboring fabric obscure grade and stair edges. Projection, colors, belfry depth, spire faces, tracery, door panels, railings and steps interpreted. Branches cross the round light; the paired curves beneath it are partly inferred. Portal profiles and lantern depths are estimates. No claim for hidden openings, vents, inscriptions, decorations or current condition. Minor roof protrusions omitted."
 }

@@ -8,7 +8,7 @@ import { trimBands } from '../../kit/trim.js'
 const brick = 0xc79868, gold = 0xd8ae7b, shade = 0x916244, ashlar = 0xaba193
 const white = 0xe9e0d2, ivory = 0xd1c6b6, oak = 0x4f3024, dark = 0x31252a
 const red = 0x843f39, wine = 0x582e30, copper = 0xa4584a, slate = 0x65605f
-const glass = [0x63636c, 0x635756, 0x526273, 0x817369]
+const smoky = 0x635756
 
 function panel({ face }, x, y, w, h, z, color, kind = 0) {
   face([[x, y, z], [x+w, y, z], [x+w, y+h, z], [x, y+h, z]], color, kind)
@@ -26,7 +26,7 @@ function head(f, x, spring, r, top, color) {
   archHead(f, { x, spring, radius: r, segments: 20 }, ({ spandrel, band, fan }) => {
     spandrel(top, color)
     band(0, 0, 0, -0.27, ashlar)
-    fan(-0.22, glass[1], 9.375)
+    fan(-0.22, smoky, 9.375)
   })
   for (const [offset, width, z, c] of [[0,0.075,-0.114,oak],[0.078,0.078,0.046,white]])
     arc(f,x,spring,z,r+offset,width,c,20)
@@ -43,40 +43,88 @@ function rose(f,x,y,r) {
   }
 }
 
-function light(f, x, y, r, spring, columns, arched, top) {
-  const { box } = f, w=2*r/columns, l=x-r
-  for (let i = 0; i < columns; i++) {
-    const u=l+i*w
-    panel(f,u,y,w,spring-y,-0.22,glass[(i+Math.floor(x))%4],9.375)
-    // Banded stained lights, including the small round heads in the central arch.
-    if (arched && columns === 4) {
-      arc(f,u+w/2,spring-0.13,-0.185,w*0.43,w,0x747b84)
-      arc(f,u+w/2,spring-0.13,-0.14,w*0.51,0.062,oak)
-    }
-    for (let j=1;j<4;j++) panel(f,u+w*j/4-0.009,y,0.018,spring-y,-0.207,dark)
-    for (let j=0;j<8;j++) {
-      const v=y+(spring-y)*(j+0.5)/8
-      if (j === 2 || j === 5) panel(f,u,v,w,0.042,-0.166,oak)
-      for (const s of [0.08,0.92]) panel(f,u+w*s-0.035,v,0.07,0.116,-0.194,[ashlar,0x7f5654,0x636581][(i+j)%3])
+// A raised oak frame, with a return to the recessed glazing.
+function timber(f, x, y, radius, rise, z, width, pane) {
+  archHead(f,{x,spring:y,radius,rise,segments:10},({fan,band}) => {
+    if (pane) fan(-0.192,pane,9.375)
+    band(0,z,-width,z,oak)
+    band(-width,z,-width,-0.204,dark)
+  })
+}
+
+// The two tiers follow the curve through to the sill, not just the arch head.
+function surround(f,x,spring,r,y) {
+  archHead(f,{x,spring,radius:r,segments:24},({band}) => {
+    band(0,0,0,0.125,ashlar)
+    band(0,0.125,0.145,0.125,white)
+    band(0.145,0.125,0.216,0.042,ivory)
+    band(0.216,0.042,0.287,0.167,ashlar)
+    band(0.287,0.167,0.388,0.167,white)
+    band(0.388,0.167,0.388,0,ivory)
+  })
+  for (const sign of [-1,1]) {
+    const jamb=x+sign*r
+    f.box(jamb-0.01,y,-0.24,jamb+0.01,spring,0.118,ashlar)
+    for (const [a,b,z,c] of [[0,0.145,0.125,white],[0.145,0.287,0.068,ivory],[0.287,0.388,0.167,white]]) {
+      const left=jamb+sign*(sign>0 ? a : b)
+      f.box(left,y,-0.012,left+b-a,spring,z,c)
     }
   }
+}
+
+// Bottom to top. The two blue patches sit to the left of the rose axis.
+function paneColors(upper,broad,x,i) {
+  if (!upper) {
+    if (broad) return [0x554b48,0x735843,0x4d4849]
+    return x<9 ? [0x627185,0x979697] : [0x526065,0x758782,0x526968]
+  }
+  if (broad) return [i<2 ? 0x624d42 : 0x71635c, [0x4d6786,0x446da1,0x786455,0x594a45][i]]
+  return x<3 && i===1 ? [0x839ab1,0x9caeb8] : [0x635656,0x796a65]
+}
+
+// Read the large colour fields and meeting rails rather than individual leads.
+function glazing(f,x,y,r,spring,columns) {
+  const w=2*r/columns, l=x-r, broad=columns===4, upper=y>6
+  const rails=upper ? [broad ? 8.28 : 8.21] : [3.77,4.56].filter(v=>v<spring)
+  const transom=upper ? (broad ? 9.6 : 9.25) : spring
+  const cuts=[y,...rails,transom]
+  for (let i=0;i<columns;i++) {
+    const u=l+i*w
+    const colors=paneColors(upper,broad,x,i)
+    for (let j=0;j<colors.length;j++)
+      panel(f,u,cuts[j],w,cuts[j+1]-cuts[j],-0.22,colors[j],9.375)
+    if (upper) {
+      panel(f,u,transom,w,spring-transom,-0.22,smoky,9.375)
+      timber(f,u+w/2,transom,w/2,broad ? 0.34 : 0.29,-0.128,0.079,broad ? 0x9ca4b1 : 0x796969)
+    }
+  }
+  for (const v of rails) f.box(l,v-0.045,-0.238,x+r,v+0.045,-0.135,oak)
+  f.box(l,transom-0.073,-0.224,x+r,transom+0.032,-0.102,oak)
+  if (upper && broad) {
+    for (const sign of [-1,1]) {
+      const axis=x+sign*w
+      timber(f,axis,transom,w,0.965,-0.116,0.091)
+      rose(f,axis,10.2,0.297)
+    }
+  }
+}
+
+function light(f, x, y, r, spring, columns, arched, top) {
+  const { box } = f, w=2*r/columns, l=x-r
+  glazing(f,x,y,r,spring,columns)
   for (let i=0;i<=columns;i++) {
     const u=l+w*i, extra=arched && columns===2 && i===1 ? r : 0
     box(u-0.051,y,-0.243,u+0.051,spring+extra,-0.084,oak)
   }
   box(l,y-0.112,-0.243,x+r,y,0.119,ivory)
-  box(l,spring-0.094,-0.224,x+r,spring,-0.102,oak)
   if (!arched) return
   head(f,x,spring,r,top,columns===4 ? ivory : white)
   if (columns===4) {
     rose(f,x,spring+1.101,0.474)
-    for (const dir of [-1,1]) rose(f,x+dir*0.804,spring+0.555,0.318)
-    arc(f,x,spring,0.116,r+0.18,0.081,ashlar,24)
-    arc(f,x,spring,0.16,r+0.283,0.112,white,24)
+    surround(f,x,spring,r,y)
     f.face([[x-0.12,11.44,0.177],[x+0.12,11.44,0.177],[x+0.224,12.33,0.248],[x-0.224,12.33,0.248]],ivory)
     box(x-0.25,12.26,0.18,x+0.25,12.35,0.29,white)
   } else {
-    for (const dir of [-1,1]) arc(f,x+dir*r*0.5,spring,-0.178,r*0.36,r,glass[0])
     if (spring < 5) return
     // The festoons just under the red frieze.
     for (const sign of [-1,1]) for (let i=0;i<8;i++) {
@@ -97,7 +145,7 @@ function door(f,x) {
       panel(f,u-0.261,y+0.051,0.522,0.46,-0.117,0x884732)
     }
     box(x+sign*0.122-0.022,2.19,-0.175,x+sign*0.122+0.022,2.42,-0.071,0xcc9a58)
-    panel(f,u-0.405,x<9 ? 3.565 : 3.708,0.81,0.427,-0.201,glass[1],9.375)
+    panel(f,u-0.405,x<9 ? 3.565 : 3.708,0.81,0.427,-0.201,smoky,9.375)
     const p=x+sign*1.119
     box(p-0.193,1.2,-0.371,p+0.193,4.86,0.142,white)
     box(p-0.225,1.18,-0.262,p+0.225,1.51,0.202,ivory)

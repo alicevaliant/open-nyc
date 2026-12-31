@@ -53,12 +53,12 @@
         720
       ],
       "sha256": "0a90a7aee7cae291719e1b64e5e05fd6ddaf977a89910af12a407e4fef901e31",
-      "observed": "Warm, irregularly coursed stone. Low segmental crown above deep concentric archivolts, a zigzag inner border, dark fanlight with radial tracery and a six-pointed star in a circle. Paired narrow arches, three sets of paneled doors, a left flanking door and a lower side entrance, broad stairs divided by slender rails."
+      "observed": "Warm, irregularly coursed stone. Low segmental crown above deep concentric archivolts, a zigzag inner border, dark fanlight with radial tracery and a six-pointed star in a circle. Paired narrow arches, three sets of paneled doors, a left flanking door and a lower side entrance, broad stairs divided by slender rails. The zigzag continues across the fanlight sill; eight spokes join the two rings around the star. A stone drop hangs between the left arch heads and a pitched molding rises over the middle door. The left flanking door has a dark divided strip above the wood and interrupts a pale course. Stone courses are visible beyond the upper right pilaster."
     }
   ],
   "fit": {
     "frame": "15th Avenue, x from left to right, d inward in metres. Heights above 16.59 m median of 179 class 2 USGS NY_NewYorkCity EPT returns in x 0–24.81, d −8 to −3.",
-    "photo": "Planar approximation [127,114], [920,95], [956,701], [85,692] at 24.81 m width, 19.2 m crown, clockwise from upper left. Extrapolated corners because of trees, vehicles and setbacks. Estimated fanlight x 9.95–14.89, sill 9.0, top 11.67. Predicted sill midpoint near [513,405], top [513,323]; read [513,406] and [512,323]. Left main door rectangle [415,529]–[469,612]; projected x 9.59–11.23 and y 2.48–5.08 give [414,529]–[470,613] before depth. Paired arch row feet near y 6.03.",
+    "photo": "Planar approximation [127,114], [920,95], [956,701], [85,692] at 24.81 m width, 19.2 m crown, clockwise from upper left. Extrapolated corners because of trees, vehicles and setbacks. Estimated fanlight x 9.95–14.89, sill 9.0, top 11.67. Predicted sill midpoint near [513,405], top [513,323]; read [513,406] and [512,323]. Left main door rectangle [415,529]–[469,612]; projected x 9.59–11.23 and y 2.48–5.08 give [414,529]–[470,613] before depth. Paired arch row feet near y 6.03. At the fan sill (image y 400), peaks from x 434 to 545 average 7.4 px apart; 0.22 m pitch projects to about 7.3 px. Left drop tip [445,442], middle hood peak near [512,498] and left shoulder course end [231,580] compare to projected [446,442], [512,497] and [231,580] on the wall plane.",
     "laser": "Robust sphere fit trimmed to radius 10.75 m for checking. Model center (x,d,y) 12.58,17.48,12.61 and radius 12.47; intersecting barrel radius 7.32, center height 11.48 at x 12.46 or d 17.48. Rows are part, bounds, model, all returns, median absolute vertical residual in m and number within 25 cm, not holdouts. Stair line measures lower flight only.",
     "sections": [
       [
@@ -119,5 +119,5 @@
       ]
     ]
   },
-  "caveats": "Foliage and vehicles obscure most side bays and some door details; right flanking door, arcade rhythm and lamps inferred from left. Setbacks, stair count and ashlar pattern approximate. Dome and barrels constrained by scan, not visible in this street view. Unseen sides and rear simplified; sparse isolated rear high points not modeled."
+  "caveats": "Foliage and vehicles obscure most side bays and some door details; right flanking door, arcade rhythm and lamps inferred from left. Setbacks, stair count and ashlar pattern approximate. The transom divisions, molding depths and continuation of the sill zigzag behind leaves are estimates. Outer stone courses repeated on the obscured left wing. Dome and barrels constrained by scan, not visible in this street view. Unseen sides and rear simplified; sparse isolated rear high points not modeled."
 }

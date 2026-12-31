@@ -177,7 +177,7 @@
         1081
       ],
       "sha256": "d78df1c375cf1eaa28a213d9ea8ce70857a8cc60fc26eb9659a934b63f4fc2e0",
-      "observed": "Gray, visibly coursed rough stone with cream trim. Crimson hoods on pointed doorways. Two high square corner shafts with small arched slots, quoin bands and low oculi. Four lancets behind a porch with a pair flanking the large door. The great circular light has interlocking triangles, eight lobed groups and a rectangular grid. Smaller grouped lights over side doors.",
+      "observed": "Gray, visibly coursed rough stone with cream trim. Crimson hoods on pointed doorways. The two square tower bases have low oculi with scalloped centers. Pale sloping stops lead into chamfered shafts with alternating quoins, then back out under the caps. Two pointed slots on each front and another on the inward face of the right tower. Four lancets behind a porch. Each window beside the large door has two pointed lights under a tall four-lobed opening, clearer at left. The canopy edges bow outward. The great circular light has interlocking triangles, eight lobed groups and a rectangular grid. Smaller grouped lights over side doors.",
       "wallControls": [
         [
           2.32,
@@ -334,11 +334,11 @@
           828
         ]
       ],
-      "reading": "Fit separate least-squares projective maps for the setback gable and front porch; controls [x,height,u,v], metres to preview pixels. Apex and tower controls use the cloud; occluded ground and the rose center are estimates. Compared projected packed glass triangles on both planes. Lowered the vestibule lancet heads from 4.13 to 4.00 m, revised tower slits and widened the rose from radius 2.09 to 2.115 m. At eight checks per plane, distances to nearest projected glass vertex (px) were 4.5,3.7,6.6,9.7,1.6,1.6,1.3,1.4 on the main wall and 7.9,4.6,3.9,1.4,0.5,2.4,2.9,8.7 on the porch. Marks include circular centers and arcs between vertices. Not independent validation; porch controls miss by up to 15 px."
+      "reading": "Fit separate least-squares projective maps for the setback gable and front porch; controls [x,height,u,v], metres to preview pixels. Apex and tower controls use the cloud; occluded ground and the rose center are estimates. Compared projected packed glass triangles on both planes. Lowered the vestibule lancet heads from 4.13 to 4.00 m, revised tower slits and widened the rose from radius 2.09 to 2.115 m. At eight checks per plane, distances to nearest projected glass vertex (px) were 4.5,3.7,6.6,9.7,1.6,1.6,1.3,1.4 on the main wall and 7.9,4.6,3.9,1.4,0.5,2.4,2.9,8.7 on the porch. Marks include circular centers and arcs between vertices. Left tower lower stops run from (151,673) and (311,680) toward (179,617) and (278,620). Projected front vertices miss these four marks by 1–8 px; upper shoulders at (193,391) and (278,397) by 10–12 px. The two inner cusps left of the door project to (368,819) and (398,819), near (366,818) and (397,819). Not independent validation; porch controls miss by up to 15 px."
     }
   ],
   "caveats": [
     "Trees cut into the gable, especially on the right. Parked cars, planting and the dark fence hide thresholds and door leaves. The right side entrance is inferred from a partly visible hood and left-side treatment. Fence and signs omitted.",
-    "No photographic control of rear or long side elevations. Roof and porch breaks, ashlar, trim depth, colors and tracery details approximated; neither the aperture fits nor EXIF coordinates are survey-grade."
+    "Chamfer depth, the left tower return light mirrored from the right, scallop counts and canopy curvature are inferred. No photographic control of rear or long side elevations. Roof and porch breaks, ashlar, trim depth, colors and tracery details approximated; neither the aperture fits nor EXIF coordinates are survey-grade."
   ]
 }

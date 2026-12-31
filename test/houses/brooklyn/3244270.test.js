@@ -59,6 +59,39 @@ test('Brighton Beach: fanlights recessed below five screens and a deep colonnade
   for (const x of [6.84, 9.5, 12.31, 14.92]) assert.ok(front(x, 13.75).d < -0.2)
 })
 
+test('Eight flaring rays above each pair of inset door lights', () => {
+  for (const x of [7.81, 10.78, 13.73]) {
+    // Sample a half ellipse inside the large fan, interleaving ray and background.
+    for (let i = 1; i < 16; i++) {
+      const t = Math.PI * i / 16
+      close(front(x + 0.62 * Math.cos(t), 6.63 + 0.71 * Math.sin(t)).d, i % 2 ? 0.184 : 0.24)
+    }
+    for (const dx of [-0.456, 0.456]) {
+      const glass = front(x + dx + 0.2, 5.87)
+      assert.equal(glass.kind, 9.375)
+      close(glass.d, 0.25)
+      close(front(x + dx + 0.2, 5.68).d, 0.2)
+    }
+    close(front(x, 5.45).d, 0.149)
+  }
+})
+
+test('Five gallery recesses, wider in the second and fourth bays', () => {
+  for (const [i, x] of [5.55, 8.17, 10.905, 13.615, 16.165].entries()) {
+    close(front(x, 12.94).d, 2.04)
+    close(front(x + 0.58, 12.94).d, i % 2 ? 2.04 : 1.84)
+    close(front(x, 13.3).d, 1.84)
+    close(front(x, 13.8).d, 1.67)
+  }
+})
+
+test('Handrails return across the top and half landing', () => {
+  for (const x of [8.92, 12.64]) {
+    close(probe([x, 5, -0.5], [0, -1, 0]).h, 4.851)
+    close(probe([x, 3, -4.9], [0, -1, 0]).h, 2.901)
+  }
+})
+
 test('Two flights above three apron steps; the path beyond stays open', () => {
   for (const [z, h] of [[1.19, 3.82], [4.91, 1.87], [5.1, 1.87], [7.63, 0.57], [8.21, 0.426]]) {
     close(top(10.7, -z).h, h)

@@ -93,7 +93,7 @@
         730
       ],
       "sha256": "9f2d9dc0b7059990395ee43d0c3cb8a57e2b9cef97c892f9252d02ec8d768f46",
-      "observed": "Clinton (left): steep gable topped by a cross, circular tracery, a tall pointed light on the right and a triple porch with raised central arch. A leafless tree covers much of the left portion. Carroll (right): a rectangular low tower with slit lights and a pointed entrance, two paired aisle windows, a high transept with two taller pairs and another rose. Stone alternates grey and tan, with paler arch stones and slate-toned roof planes. Cars screen the lower walls.",
+      "observed": "Clinton (left): steep gable topped by a cross, circular tracery, a tall pointed light on the right and a triple porch with raised central arch. A leafless tree covers much of the left portion. Carroll (right): a rectangular low tower with slit lights and a pointed entrance, two full paired aisle windows and part of another arch behind the tower, a high transept with two taller pairs and another rose. The tower entrance has two stone arch bands over a lower cusped opening, broad capitals and shadowed shafts. A dark moulding rises from the horizontal course over each full aisle pair, with a small rounded opening above the two lights. Stone alternates grey and tan, with paler arch stones and slate-toned roof planes. Cars screen the lower walls.",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     }
   ],
@@ -156,7 +156,7 @@
         37
       ]
     ],
-    "projection": "960 × 730 preview. Approximate camera x=40.55, y=0.95, d=-22.11 m and focal length 1182 px. Corner and gable controls within 17 px, not a survey camera. Compared opening outlines: first porch estimate put the lateral arches too far apart. Increased projection from 1.33 to about 2.24 m following roof returns at d=-2.25, tightened lateral spacing and rechecked. Moved first aisle light 0.66 m toward the corner and the transept pair 0.84 and 0.99 m toward it. Packed glass overlay agrees best on the Carroll rose and paired windows. West rose center about 10 px left, high clerestory detail and tree-covered left lancets uncertain.",
+    "projection": "960 × 730 preview. Approximate camera x=40.55, y=0.95, d=-22.11 m and focal length 1182 px. Corner and gable controls within 17 px, not a survey camera. Compared opening outlines: first porch estimate put the lateral arches too far apart. Increased projection from 1.33 to about 2.24 m following roof returns at d=-2.25, tightened lateral spacing and rechecked. Moved first aisle light 0.66 m toward the corner and the transept pair 0.84 and 0.99 m toward it. Packed glass overlay agrees best on the Carroll rose and paired windows. West rose center about 10 px left, high clerestory detail and tree-covered left lancets uncertain. On Carroll the outer portal point near (564,450) and inner cusp near (565,481) project to about (576,448) and (571,478) after fitting the stepped arch. The partial aisle arch meets the string near (649,482); the corresponding right spring projects near (652,472).",
     "controlsPx": {
       "gable tips": [
         [
@@ -206,6 +206,6 @@
   },
   "caveats": [
     "The unseen north wall and rear annex have massing only. Ridge intersections, polygonal hips and link geometries simplified.",
-    "Tracery, masonry patches and stairs are approximations. West pair partly inferred by symmetry behind branches; doorway recess depths and exact central hood shape unresolved. The photograph does not establish present condition."
+    "Tracery, masonry patches and stairs are approximations. West pair partly inferred by symmetry behind branches; doorway recess depths and exact central hood shape unresolved. Only the right edge of the aisle arch nearest the tower is clear; its width and paired lights repeat the two complete bays. The side portal profile, shaft sections and doors below the capitals are inferred in shadow. The photograph does not establish present condition."
   ]
 }

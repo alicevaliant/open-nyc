@@ -41,3 +41,26 @@ test('125 Henry: three recessed doors and flights below three distinct lancets',
     assert.equal(face(x + 0.012, head + 0.21).kind, 0)
   }
 })
+
+test('125 Henry: paired heads above the transom and a raised ring between them', () => {
+  for (const x of [11.06, 12.5]) {
+    near(face(x, 10.5).d, 0.081) // vertical bar
+    near(face(x, 10.68).d, 0.069) // transom
+    near(face(x, 10.9).d, 0.205) // glass above, not a continuing bar
+    near(face(x, 11.63).d, 0.113) // crown of each small arch
+  }
+  near(face(11.78, 11.4).d, 0.065)
+  near(face(11.78, 11.95).d, 0.205)
+})
+
+test('125 Henry: the middle portal has an inner order and two flanking lantern roofs', () => {
+  for (const side of [-1, 1]) {
+    near(face(11.76 + side * 0.89, 3).d, 0.115)
+    near(face(11.76 + side * 0.8, 3).d, 0.147)
+  }
+  near(face(11.76, 5.73).d, 0.115)
+  for (const x of [10.1, 13.38]) {
+    near(face(x, 5.25).d, -0.705)
+    near(face(x, 5.76).d, -0.64)
+  }
+})

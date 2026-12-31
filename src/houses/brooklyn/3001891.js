@@ -16,25 +16,68 @@ function turn({ face, box }, x) {
   }
 }
 
+// The inner order of the middle portal steps back inside the cut. Use the
+// same section at the jamb and around the arch so the two meet at spring.
+function innerOrder(band, z) {
+  band(0, 0, 0, -0.115, shadow)
+  band(0, -0.115, -0.11, -0.115, stone)
+  band(-0.11, -0.115, -0.18, -0.19, cap)
+  band(-0.18, -0.19, -0.18, z, shadow)
+}
+
+function centerLight(f, x, b, z, r) {
+  // The two long pale bars stop at a transom, short of the round light.
+  const spring = 10.72
+  for (const h of [8.04, 9.04, 10.04]) panel(f,x-r,h,x+r,h+0.045,z+0.055,stone)
+  for (const dx of [-0.72,0.72]) f.box(x+dx-0.048,b,z,x+dx+0.048,spring,z+0.124,cap)
+  f.box(x-r,spring-0.08,z,x+r,spring,z+0.136,cap)
+  for (const dx of [-0.71,0.71]) for (const side of [-1,1]) {
+    lancetHalf(f, { x:x+dx, spring, side, radius:0.635, rise:0.88, segments:5, bow:0.4 }, ({ band }) => {
+      band(0,z,0,z+0.092,iron)
+      band(0,z+0.092,0.075,z+0.092,stone)
+      band(0.075,z+0.092,0.075,z,iron)
+    })
+  }
+  roundel(f, { x, y:11.95, segments:16 }, ({ band }) => {
+    band(0.51,z,0.51,z+0.14,iron)
+    band(0.51,z+0.14,0.6,z+0.14,stone)
+    band(0.6,z+0.14,0.6,z,iron)
+  })
+}
+
 function lancet(f, x, b, t, w, style) {
   const { face, box } = f, r = w / 2
-  const door = style === 'door', vent = style === 'vent', rose = style === 'tracery'
+  const center = style === 'center', alley = style === 'alley'
+  const door = center || alley || style === 'door', vent = style === 'vent', rose = style === 'tracery'
   const z = door ? -0.47 : -0.205, shoulder = t - r * (rose ? 1.27 : 1.43)
   const fill = vent ? dark : door ? 0x293039 : 0x526568, kind = vent ? 0 : 9.375
   panel(f, x-r, b, x+r, shoulder, z, fill, kind)
   face([[x-r,b,0], [x+r,b,0], [x+r,b,z], [x-r,b,z]], stone)
   for (const sign of [-1,1]) {
     const a = x + sign*r
-    face([[a,b,0], [a,b,z], [a,shoulder,z], [a,shoulder,0]], sign < 0 ? light : shadow)
-    const molding = door ? 0.29 : 0.153
+    function jamb(offset, back, next, depth, color) {
+      const l = a + sign*offset, r = a + sign*next
+      face([[l,b,back],[r,b,depth],[r,shoulder,depth],[l,shoulder,back]],color)
+    }
+    if (center) innerOrder(jamb,z)
+    else jamb(0,0,0,z,sign < 0 ? light : shadow)
+    const molding = center ? 0.355 : door ? 0.29 : 0.153
     lancetHalf(f, { x, spring: shoulder, side: sign, radius: r, rise: t-shoulder, segments: 8, bow: 0.35 },
       ({ band, spandrel, fan }, i) => {
-        band(0,0,0,z,shadow)
+        if (center) innerOrder(band,z)
+        else band(0,0,0,z,shadow)
         spandrel(t,0,brick,true)
         fan(z,fill,kind,true)
-        band(0,0.073,molding,0.073,door ? (i%2 ? cap : stone) : (i%2 ? light : red))
-        band(0,0,0,0.073,shadow)
-        band(molding,0.073,molding,0,red)
+        if (door && !alley) {
+          band(0,0,0,0.112,shadow)
+          band(0,0.112,molding-0.075,0.112,i%2 ? 0xa79885 : stone)
+          band(molding-0.075,0.112,molding,0.052,cap)
+          band(molding,0.052,molding,0,shadow)
+        } else {
+          band(0,0.073,molding,0.073,alley ? light : i%2 ? light : red)
+          band(0,0,0,0.073,shadow)
+          band(molding,0.073,molding,0,red)
+        }
       })
     if (!door) {
       const edge = a + sign*0.065
@@ -44,7 +87,10 @@ function lancet(f, x, b, t, w, style) {
     if (door) {
       const edge = a+sign*0.14
       box(edge-0.14,b-0.05,-0.02,edge+0.14,shoulder,0.094,light)
-      box(edge-0.185,shoulder-0.16,-0.04,edge+0.185,shoulder,0.18,stone)
+      if (!alley) {
+        box(edge-0.185,shoulder-0.16,-0.04,edge+0.185,shoulder,0.18,stone)
+        box(edge-0.075,b,0.094,edge+0.075,shoulder-0.16,0.153,brick)
+      }
       const leaf = x + sign*r/2
       panel(f,leaf-r/2,b,leaf+r/2,shoulder,z+0.02,oak)
       for (const y of [b+0.14, b+1.07]) {
@@ -66,12 +112,10 @@ function lancet(f, x, b, t, w, style) {
     for (let y = b+0.055; y < shoulder; y += 0.208) {
       face([[x-r,y,-0.04], [x+r,y,-0.04], [x+r,y+0.136,z], [x-r,y+0.136,z]], slate)
     }
+  } else if (rose) {
+    centerLight(f,x,b,z,r)
   } else {
     for (let y = b+0.96; y < shoulder; y += 0.96) panel(f,x-r,y,x+r,y+0.045,z+0.055,iron)
-    if (rose) {
-      for (const dx of [-0.69,0.69]) box(x+dx-0.047,b,z,x+dx+0.047,shoulder+0.77,z+0.124,cap)
-      roundel(f, { x, y: shoulder+0.63, segments: 16 }, ({ band }) => band(0.53,z+0.084,0.61,z+0.084,stone))
-    }
   }
 }
 
@@ -169,7 +213,7 @@ function steps({box,face},l,r,z,run,h,n) {
 function spireTower(f) {
   const {box,length:w}=f, side=turn(f,w)
   panel(f,17.4,12.99,w,15.15,0,brick)
-  field(side,0,3.08,-0.5,6.79,[[1.55,1.51,5.59,1.74,'door']])
+  field(side,0,3.08,-0.5,6.79,[[1.55,1.51,5.59,1.74,'alley']])
   field(side,0,3.08,6.79,15.15,[[1.55,7.4,11.43,0.9]])
   side.box(0,6.56,0,3.08,6.79,0.2,cap)
   panel(f,17.4,11.91,w,15.15,-3.08,red)
@@ -188,7 +232,7 @@ export function draw(m,spec) {
   const {box,length:w}=f
   nave(f,spec.fit)
   field(f,0,w,-0.5,6.79,[[1.62,2.61,5.2,0.7],[3.05,2.61,5.2,0.7],
-    ...spec.fit.entries.map((x,i)=>[x,1.04,i===1 ? 5.8 : 5.65,i===1 ? 1.88 : 1.69,'door']),
+    ...spec.fit.entries.map((x,i)=>[x,1.04,i===1 ? 5.8 : 5.65,i===1 ? 1.88 : 1.69,i===1 ? 'center' : 'door']),
     [19.18,3,5.58,0.79]])
   field(f,0,w,6.79,12.99,[[2.48,7,11.44,1.33],[8.36,6.87,11.47,0.86],
     [11.78,6.87,12.84,2.94,'tracery'],[15.25,6.87,11.47,0.86],[19.18,7.53,11.38,0.95]])
@@ -203,9 +247,17 @@ export function draw(m,spec) {
   trimBands(f, 0, w, [[6.53,6.67,0.06,-0.015,0.222,shadow], [6.67,6.79,0.08,-0.015,0.263,cap]])
   for (const x of [10.1,13.38]) {
     box(x-0.055,5,0,x+0.055,5.15,0.63,iron)
-    box(x-0.156,5.1,0.37,x+0.156,5.62,0.68,0xf7eac2)
-    box(x-0.18,5.62,0.35,x+0.18,5.72,0.7,iron)
-    box(x-0.05,5.72,0.45,x+0.05,5.88,0.57,copper)
+    box(x-0.22,5.08,0.31,x+0.22,5.16,0.75,iron)
+    box(x-0.175,5.16,0.355,x+0.175,5.63,0.705,0xf7eac2)
+    const corners = [[-1,-1],[1,-1],[1,1],[-1,1]]
+    const rim = ([a,b]) => [x+0.23*a,5.63,0.53+0.23*b]
+    for (const [i,[dx,dz]] of corners.entries()) {
+      const u=x+dx*0.175, v=0.53+dz*0.175
+      box(u-0.024,5.16,v-0.024,u+0.024,5.63,v+0.024,iron)
+      f.face([rim(corners[i]),rim(corners[(i+1)%4]),[x,5.88,0.53]],copper)
+    }
+    box(x-0.22,5.59,0.31,x+0.22,5.63,0.75,iron)
+    box(x-0.03,5.84,0.5,x+0.03,5.98,0.56,iron)
   }
   for (const [l,r] of [[0.2,6.97],[16.51,w-0.09]]) {
     for (let x=l;x<r;x+=0.225) box(x,-0.18,1.68,x+0.034,1.12,1.718,iron)

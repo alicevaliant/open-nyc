@@ -40,3 +40,34 @@ test('Dean: broad red modules and offset silver ribbons beneath the tower', () =
   near(front(10.1,40).z,0.045)
   assert.ok(front(4,92).z < -1.6)
 })
+
+test('Dean: short lights change hands across eighteen three-bay registers', () => {
+  for (let n = 0; n < 18; n++) {
+    const y = 5.42 + n*3.356
+    const axes = n < 6 ? [1.88,7.03,11.72] : n < 10 ? [1.87,7.6,11.69]
+      : n < 14 ? [2.51,7.08,12.13] : [1.91,7.09,11.87]
+    const hands = n === 0 ? 'LRR' : n < 6 || n >= 14 ? 'RRR' : n < 10 ? 'RLR' : 'LRL'
+    for (const [j,x] of axes.entries()) {
+      const dx = hands[j] === 'R' ? 0.6 : -0.6
+      near(front(x+dx,y+0.6).z,0.14) // opaque foot
+      near(front(x-dx,y+0.6).kind,9.375)
+      near(front(x+dx,y+2).z,0.12)
+      near(front(x,y+3).z,0.23)
+    }
+  }
+})
+
+test('Flatbush: stepped panel ends return to a common glass line', () => {
+  const [a,,,d] = spec.ring
+  const side = meshProbe(rotatedPoints(position,[d,a]),index,detail)
+  const depth = (x,n,dy = 3) => side([x,5.42+n*3.356+dy,2],[0,0,-1]).z
+  near(depth(17.5,5),0.52)
+  near(depth(21.85,5),0.23)
+  near(depth(19.1,6),0.52)
+  near(depth(21.85,6),0.37)
+  near(depth(25.21,6),0.23)
+  near(depth(21.85,10),0.23)
+  for (const x of [17.6,21.2,26.2]) near(depth(x,8,1.5),0.12)
+  const head = side([17.6,5.42+8*3.356+2,0.4],[0,1,0])
+  near(head.y,5.42+8*3.356+2.88)
+})

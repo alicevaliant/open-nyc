@@ -84,6 +84,7 @@
       "observed": [
         "EXIF and description both September 19; original upload comment says July 18. Read the full September-labelled view, plus enlarged crops of the tower and side pinnacles.",
         "Square brownstone belfry, low cap and polygonal corner shafts. Crowning dark ledge and stringcourses; pointed openings facing both streets with three vertical divisions, dark green louvres, tracery and nested stone edges. Flared crosses on corbels below the louvres.",
+        "Two small, dark-edged gables face the streets on the nearest shaft, with their peaks just above the change from darker to lighter stone. One more is visible at either far corner. On Clinton, pale blade edges break at both mullions, leaving three narrow stacks of green louvres.",
         "Seven slender, finial-topped pinnacles between heavier shafts on the Montague clerestory. Two tall western turrets and lower matching pair. Lower buttresses and pierced parapet; trees and scaffolding cut off most window and entrance detail."
       ]
     }
@@ -177,10 +178,10 @@
       31.24
     ],
     "section": "Aisle strips rise slightly to the clerestory walls. Upper slopes meet near d=10.98. A shallow cap over the tower, not a spire. Thin tips estimated from imagery above partial high returns at 21.8–22 m, west pair 22.8–23.21 and eastern south shaft 23.32.",
-    "projection": "Perspective comparison using three tower corners and belt points, western pairs, eastern shaft and seven smaller finials. Adding the belt to constrain pitch and moving small tips to 22.28 m gave 3.6 px median coordinate residual over 18 controls. Projected small tips [311,651], [336,632], [362,612], [391,590], [423,565], [459,536], [499,505] vs [315,656], [338,635], [365,616], [393,593], [425,569], [462,539], [502,510]. Far belfry rim off by up to 12 px. Fitted camera differs by several metres from Commons geotag; not a survey of the stonework."
+    "projection": "Perspective comparison using three tower corners and belt points, western pairs, eastern shaft and seven smaller finials. Adding the belt to constrain pitch and moving small tips to 22.28 m gave 3.6 px median coordinate residual over 18 controls. Projected small tips [311,651], [336,632], [362,612], [391,590], [423,565], [459,536], [499,505] vs [315,656], [338,635], [365,616], [393,593], [425,569], [462,539], [502,510]. Far belfry rim off by up to 12 px. Fitted camera differs by several metres from Commons geotag; not a survey of the stonework. A separate perspective check using tower caps, cross centres, the belt and pinnacles placed the four street-facing gable tips at [577,388], [693,292], [735,285], [914,342] against roughly [589,386], [690,297], [739,292], [901,350] in the photo. Lowering the initial shoulder estimate by half a metre reduced the vertical discrepancy. This check depends on assumed eye level and approximate shaft centres."
   },
   "caveats": [
-    "North roof measured; turret pattern and some upper details repeated by symmetry. Finial heights, stone relief and louvre depths estimated.",
+    "North roof measured; turret pattern and some upper details repeated by symmetry. Finial heights, stone relief and louvre depths estimated. The gable returns and the spacing of the eleven blade edges per stack are approximate; the photograph foreshortens the openings.",
     "Plain lower walls where foliage, scaffolding and staging mask the openings. No conjectural portals, lettering, glass scenes or temporary works. West and north elevations incomplete."
   ]
 }

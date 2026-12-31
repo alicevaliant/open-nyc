@@ -1,4 +1,7 @@
 import { rowFrame } from '../../row-frame.js'
+import { rectReveal } from '../../kit/sash.js'
+import { archHead } from '../../kit/arches.js'
+import { traceryBar } from '../../kit/rake.js'
 import { panel } from '../../kit/panel.js'
 import { lettering } from '../../lettering.js'
 
@@ -63,7 +66,7 @@ function loggia(f) {
   const l=4.26, r=17.41
   panel(f,0,11.8,l,15.22,0,ashlar)
   panel(f,r,11.8,w,15.22,0,ashlar)
-  panel(f,l,11.8,r,15.22,-1.84,0x856347)
+  panel(f,l,13.13,r,15.22,-1.84,0x694d3e)
   for (const x of [l,r]) face([[x,11.8,0],[x,15.22,0],[x,15.22,-1.84],[x,11.8,-1.84]],joint)
   face([[l,15.22,0],[r,15.22,0],[r,15.22,-1.84],[l,15.22,-1.84]],bronze)
   face([[l,11.8,0],[r,11.8,0],[r,11.8,-1.84],[l,11.8,-1.84]],limestone)
@@ -78,11 +81,17 @@ function loggia(f) {
     box(x-0.297,15.15,-0.2,x+0.297,15.27,0.31,sand)
     if (i===5) break
     const next=axes[i+1], mid=(x+next)/2
-    panel(f,mid-0.44,13.61,mid+0.44,15.03,-1.79,reveal)
-    panel(f,mid-0.35,13.71,mid+0.35,14.96,-1.77,pane,9.375)
+    panel(f,mid-0.44,13.83,mid+0.44,15.18,-1.79,reveal)
+    panel(f,mid-0.35,13.91,mid+0.35,15.1,-1.77,pane,9.375,0.72)
     panel(f,mid-0.36,14.46,mid+0.36,14.54,-1.74,bronze)
+    box(mid-0.47,13.76,-1.86,mid+0.47,13.85,-1.67,0x916f55)
+    // Two broad heads alternate with three narrow ones just above the rail.
     const radius = i===1 || i===3 ? 0.72 : 0.43
-    panel(f,mid-radius,11.81,mid+radius,12.53,-1.8,reveal)
+    const a=mid-radius, b=mid+radius
+    panel(f,x,11.8,a,13.13,-1.84,0x856347)
+    panel(f,b,11.8,next,13.13,-1.84,0x856347)
+    rectReveal(f,a,11.8,b,13.13,{ from:-1.84, to:-2.04, color:reveal })
+    panel(f,a,11.8,b,13.13,-2.04,0x2c2221)
     box(x+0.19,12.25,-0.08,next-0.19,12.335,0.145,bronze)
     for (const post of [x+0.45,next-0.45]) box(post-0.115,11.79,-0.09,post+0.115,12.29,0.115,limestone)
     for (let j=0; j<5; j++) {
@@ -103,9 +112,43 @@ function loggia(f) {
   box(-0.2,16.43,-0.07,w+0.2,16.53,0.74,green)
 }
 
+// Each leaf has its own little half-round light below the large fan.
+function leaf(f, x) {
+  const spring=5.79, radius=0.315, rise=0.275, stile=0.441
+  const wood=0x513d3c
+  panel(f,x-stile,3.8,x+stile,spring,-0.2,wood)
+  panel(f,x-stile,spring,x-radius,6.42,-0.2,wood)
+  panel(f,x+radius,spring,x+stile,6.42,-0.2,wood)
+  // Keep the spandrels on the door plane, not the plane of the stone wall.
+  const plane = { face: (points,...style) => f.face(points.map(([u,h,z]) => [u,h,z-0.2]),...style) }
+  archHead(plane,{ x, spring, radius, rise, segments:8 }, head => {
+    head.spandrel(6.42,wood)
+    head.band(0,0,0,-0.05,reveal)
+    head.fan(-0.05,0x211f27,9.375)
+  })
+  f.box(x-radius,spring-0.045,-0.25,x+radius,spring,-0.176,bronze)
+  for (const t of [Math.PI/4,Math.PI/2,3*Math.PI/4]) {
+    traceryBar(f,[x,spring],[x+radius*Math.cos(t),spring+rise*Math.sin(t)],0.036,-0.217,bronze)
+  }
+}
+
+function keystone({face,box}, x) {
+  // Splayed ridges cast alternating light and dark facets, broadening toward the cap.
+  const rib = (i,top) => {
+    const lip = i%2 ? 0.092 : 0
+    return top ? [x+i*0.052,8.44,0.16+lip] : [x+i*0.03,7.72,0.048+lip]
+  }
+  for (let i=-5; i<5; i++) {
+    face([rib(i,false),rib(i+1,false),rib(i+1,true),rib(i,true)],limestone,0,i%2 ? 0.62 : 1.02)
+  }
+  for (const i of [-5,5]) face([rib(i,false),rib(i,true),[x+i*0.052,8.44,0],[x+i*0.03,7.72,0]],joint)
+  box(x-0.28,8.42,0,x+0.28,8.5,0.29,buff)
+  box(x-0.17,7.68,-0.025,x+0.17,7.75,0.154,sand)
+}
+
 function fan(f, x) {
-  const { face, box } = f, y=6.77, r=0.95
-  const p=(i,a,z) => [x+a*Math.cos(i*Math.PI/24),y+a*Math.sin(i*Math.PI/24),z]
+  const { face, box } = f, y=6.63, r=0.95, rise=7.72-y
+  const p=(i,a,z) => [x+a*Math.cos(i*Math.PI/24),y+a*rise/r*Math.sin(i*Math.PI/24),z]
   for (let i=0; i<24; i++) {
     face([[x,y,-0.24],p(i,r,-0.24),p(i+1,r,-0.24)],door)
     face([p(i,r,-0.24),p(i+1,r,-0.24),p(i+1,r,0),p(i,r,0)],reveal)
@@ -113,27 +156,24 @@ function fan(f, x) {
     face([a,b,[b[0],8.61,0],[a[0],8.61,0]],ashlar)
     face([p(i,r,0.029),p(i,1.04,0.029),p(i+1,1.04,0.029),p(i+1,r,0.029)],buff)
   }
-  for (let i=0; i<9; i++) {
-    const a=i*24/9+0.6, b=a+1.47
-    face([p(a,0.4,-0.21),p(a,0.837,-0.21),p(b,0.837,-0.21),p(b,0.4,-0.21)],0x96725c)
+  // Four flaring rays on each side of the crown, with a dark gap on axis.
+  for (let i=0; i<8; i++) {
+    const a=3*i+0.82, b=3*i+2.18
+    const ray = z => [p(a,0.366,z),p(a,0.82,z),p(b,0.82,z),p(b,0.366,z)]
+    const back=ray(-0.24), front=ray(-0.184)
+    face(front,0x957763)
+    for (let j=0; j<4; j++) {
+      const k=(j+1)%4
+      face([back[j],back[k],front[k],front[j]],bronze)
+    }
   }
   for (const a of [-0.93,0.93]) box(x+a-0.032,3.8,-0.26,x+a+0.032,y,0,bronze)
   panel(f,x-r,3.8,x+r,y,-0.26,reveal)
-  for (const dx of [-0.456,0.456]) {
-    const a=x+dx
-    box(a-0.441,3.8,-0.24,a+0.441,6.42,-0.2,door)
-    for (let i=0; i<6; i++) {
-      const pt=t => [a+0.323*Math.cos(t*Math.PI/6),5.83+0.275*Math.sin(t*Math.PI/6),-0.17]
-      face([[a,5.83,-0.17],pt(i+0.08),pt(i+0.92)],pane,9.375)
-    }
-  }
-  box(x-r,6.39,-0.26,x+r,6.76,-0.12,bronze)
-  box(x-r,6.57,-0.17,x+r,6.65,-0.085,reveal)
-  for (let i=-2; i<=2; i++) {
-    face([[x+i*0.061-0.031,7.72,0.06],[x+i*0.061+0.031,7.72,0.06],
-      [x+i*0.104+0.052,8.46,0.24],[x+i*0.104-0.052,8.46,0.24]],i%2 ? limestone : buff)
-  }
-  box(x-0.26,8.4,0,x+0.26,8.48,0.27,sand)
+  for (const dx of [-0.456,0.456]) leaf(f,x+dx)
+  box(x-0.041,3.8,-0.251,x+0.041,6.41,-0.149,0x775244)
+  box(x-r,6.31,-0.26,x+r,y,-0.12,bronze)
+  box(x-r,6.48,-0.17,x+r,6.55,-0.085,reveal)
+  keystone(f,x)
 }
 
 function screen(f, x) {
@@ -248,6 +288,14 @@ function stair(f) {
       for (let i=0; i<=steps; i+=4) {
         const p=z+i*0.313, h=y-i*0.1625
         box(x-0.024,h-0.155,p-0.023,x+0.024,h+1.02,p+0.023,pale)
+      }
+    }
+  }
+  // Both levels turn horizontally at the top landing and bridge the half landing.
+  for (const x of [8.92,12.64]) {
+    for (const rise of [0.54,1]) {
+      for (const [z,end,y] of [[0,1.06,3.82],[4.816,4.98,1.87]]) {
+        box(x-0.031,y+rise,z,x+0.031,y+rise+0.031,end,pale)
       }
     }
   }

@@ -48,6 +48,22 @@ test('Decatur: four narrow arched lights flanking the broad rose window', () => 
   assert.ok(probe(0, 9.19, 11.97).depth < -0.16)
 })
 
+test('Decatur: four fanlights under paired arches, stepped jambs and aligned rails', () => {
+  for (const x of [8.338, 10.042]) {
+    near(probe(0, x, 10.52).depth, 0.116) // common timber arch above each blue roundel
+    near(probe(0, x, 10.2).depth, 0.182)
+    for (const u of [x - 0.426, x + 0.426]) {
+      near(probe(0, u, 9.9).depth, 0.128)
+      near(probe(0, u, 9.74).depth, 0.192)
+      near(probe(0, u, 8.28).depth, 0.135)
+    }
+  }
+  for (const side of [-1, 1]) {
+    near(probe(0, 9.19 + side * 1.8, 8).depth, -0.125)
+    near(probe(0, 9.19 + side * 2.04, 8).depth, -0.167)
+  }
+})
+
 test('Decatur: two raised portals, recessed transoms and three lower lights', () => {
   for (const x of [1.96, 16.42]) {
     near(probe(0, x, 2, -0.4, true).h, 1.239)

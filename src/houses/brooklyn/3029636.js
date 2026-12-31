@@ -49,7 +49,10 @@ function light(f, l, r, y, h, i, j) {
   panel(f, l, m - 0.03, r, m + 0.03, -0.125, sash)
   f.box(l - 0.09, y - 0.09, -0.17, r + 0.09, y, 0.123, pale)
   panel(f, l - 0.06, h, r + 0.06, h + 0.085, 0.016, stone)
-  if (j < 4 || j > 9) {
+  if (j === 3) {
+    // Pale upright strips stand proud of the darker fields between the window groups.
+    sashFrame(f, l - 0.155, 10.8, r + 0.155, 12.92, { stiles: [0.155, 0, 0.095, pale] })
+  } else if (j < 3 || j > 9) {
     sashFrame(f, l - 0.083, y, r + 0.083, h, { stiles: [0.083, 0.041, pale] })
   }
   // The pale boxes are sporadic, not continuous strips across the windows.
@@ -90,13 +93,13 @@ function facade(f, fit) {
   let base = -1.4
   rows.forEach((cy, j) => {
     const y = cy - heights[j] / 2, h = cy + heights[j] / 2
-    const finish = j < 3 ? buff : j === 3 ? pale : brick
+    const finish = j < 3 ? buff : j === 3 ? stone : brick
     let left = 0
     if (j === 0) {
       panel(f, 0, base, w, 0, 0, finish)
       panel(f, 0, 0, 13.27, y, 0, finish)
       panel(f, 17.47, 0, w, y, 0, finish)
-    } else panel(f, 0, base, w, y, 0, finish)
+    } else panel(f, 0, base, w, y, 0, j === 3 ? buff : finish)
     for (let i = 0; i < axes.length; i++) {
       if (j === 0 && (i === 5 || i === 7)) continue
       const entry = j === 0 && i === 6
@@ -115,25 +118,34 @@ function facade(f, fit) {
 
 function balcony(f, x, half) {
   const { box } = f
-  box(x - half, 3.28, -0.025, x + half, 3.41, 0.32, shadow)
+  box(x - half, 3.22, -0.025, x + half, 3.41, 0.34, stone)
+  panel(f, x - half, 3.41, x + half, 3.96, 0.085, shadow)
   box(x - half - 0.05, 3.96, -0.03, x + half + 0.05, 4.06, 0.39, pale)
   bars(f, { x, count: 7, span: half - 0.095, divisions: 3, first: -3 }, [
-    [0.052, 3.41, 3.96, 0.148, 0.279, stone],
+    [0.066, 3.41, 3.96, 0.148, 0.306, buff],
   ])
 }
 
-function hood({ face, box }, x, curved) {
+function hood(f, x, curved) {
+  const { face, box } = f
   const n = curved ? 10 : 2
   function point(t, rise, z) {
     const u = 2 * t / n - 1
     return [x + u * 0.99, 6.63 + rise + 0.31 * (1 - u * u), z]
   }
-  box(x - 1, 6.4, -0.01, x + 1, 6.63, 0.29, stone)
+  sashFrame(f, x - 0.84, 4.06, x + 0.84, 6.52, { stiles: [0.175, 0, 0.17, stone] })
+  box(x - 1, 6.52, -0.01, x + 1, 6.63, 0.32, pale)
   for (let j = 0; j < n; j++) {
     const a = point(j, 0, 0.17), b = point(j + 1, 0, 0.17)
     face([[a[0], 6.57, 0.17], [b[0], 6.57, 0.17], b, a], shadow)
-    face([point(j, 0, 0.35), point(j + 1, 0, 0.35), point(j + 1, 0.09, 0.35), point(j, 0.09, 0.35)], pale)
-    face([point(j, 0.09, 0.35), point(j + 1, 0.09, 0.35), point(j + 1, 0.09, 0), point(j, 0.09, 0)], stone)
+    const c = point(j, 0, 0.43), d = point(j + 1, 0, 0.43)
+    const e = point(j + 1, 0.125, 0.43), g = point(j, 0.125, 0.43)
+    face([a, b, d, c], shadow, 0, 0.7)
+    face([c, d, e, g], pale)
+    face([g, e, point(j + 1, 0.125, 0), point(j, 0.125, 0)], stone)
+  }
+  for (const t of [0, n]) {
+    face([point(t, 0, 0), point(t, 0, 0.43), point(t, 0.125, 0.43), point(t, 0.125, 0)], stone)
   }
 }
 
@@ -148,18 +160,22 @@ function courses(f, { axes, cornice }) {
     for (const k of [-0.65, 0.53]) box(x + k, 35.95, 0, x + k + 0.12, 36.87, 0.12, pale)
   }
   trimBands(f, 0, w, [
-    [10.1, 10.65, 0, 0, 0.07, stone], [10.65, 10.8, 0, 0, 0.22, pale],
+    [9.98, 10.1, 0, 0, 0.15, pale], [10.1, 10.58, 0, 0, 0.07, stone],
+    [10.58, 10.8, 0, 0, 0.38, pale], [12.92, 13.05, 0, 0, 0.12, shadow],
     [13.05, 13.22, 0, 0, 0.23, cream], [33.56, 33.77, 0, 0, 0.23, pale],
     [39.73, 39.93, 0, 0, 0.15, stone], [39.93, 40.54, 0, 0, 0.17, buff],
     [40.54, 40.98, 0, 0, 0.21, shadow], [40.98, cornice, 0, 0, 0.54, pale],
   ])
-  for (const [l, r] of [[0, 13.27], [17.47, w]]) box(l, 0.33, 0, r, 0.48, 0.07, stone)
-  box(11.01, 26.5, 0, 19.74, 26.83, 0.105, stone)
-  for (let i = 0; i < 54; i++) {
-    const x = (i + 0.5) * w / 54
-    box(x - 0.13, 40.56, 0.21, x + 0.13, 40.98, 0.47, pale)
-    panel(f, x - 0.112, 10.16, x + 0.112, 10.57, 0.086, pale)
+  for (const [l, r] of [[0, 13.27], [17.47, w]]) {
+    trimBands(f, l, r, [
+      [0.33, 0.48, 0, 0, 0.07, stone], [3.36, 3.49, 0, 0, 0.08, stone],
+      [3.94, 4.06, 0, 0, 0.08, stone],
+    ])
   }
+  box(11.01, 26.5, 0, 19.74, 26.83, 0.105, stone)
+  // The larger motifs below the fourth row repeat more slowly than the roof brackets.
+  bars(f, { x: 0, count: 43, span: w, first: 0.5 }, [[0.17, 10.12, 10.58, 0.07, 0.265, pale]])
+  bars(f, { x: 0, count: 49, span: w, first: 0.5 }, [[0.13, 40.56, 40.98, 0.21, 0.47, pale]])
 }
 
 export function draw(batch, { ring, fit }) {

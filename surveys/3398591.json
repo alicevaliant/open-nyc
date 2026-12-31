@@ -82,7 +82,7 @@
     ],
     "scan": "USGS NY_NewYorkCity EPT; metres along Dean from the Flatbush corner, depth inward. Grade from 173 class 2 returns one to six metres out, 1 m clear of ends: p10/median/p90 15.73/15.88/16.23 m. At x 1–55 and depth 1–18 m, 3256 returns: median 13.93, p95 17.50, max 62.97 m above grade. Incompatible with the completed tower; likely construction period. No measured finished roof here.",
     "heightMethod": "Use municipal 106.1 m as proxy rather than the 114 m extrusion. Fit 30 visible intervals above 5.42 m at 3.356 m pitch, not an independent count of the recorded 32 floors. Inferred shoulders 65.83 and 79.25 m. The east setback and terrace depths are estimates, not survey altitudes.",
-    "projection": "Approximate perspective fit to red stack verticals, register boundaries and crown ends with 106.1 m top constraint, then plane rectification. Controls clockwise from upper left, including extrapolated off-image points. Widths 14.4 red, 27.35 angled, 42.11 top, about 27 m east. Moved east block edge toward center (29.3 to 28.6 m), lower lip down from 18.84 to 18 m to approach the visible corner near (447,621). Red plane x=0 at 38.98, 52.40 m projects to (113,409), (118,301) vs (111,411), (117,305); inner bay centers (130,522), (195,521), (241,520) near level 27.2 m."
+    "projection": "Approximate perspective fit to red stack verticals, register boundaries and crown ends with 106.1 m top constraint, then plane rectification. Controls clockwise from upper left, including extrapolated off-image points. Widths 14.4 red, 27.35 angled, 42.11 top, about 27 m east. Moved east block edge toward center (29.3 to 28.6 m), lower lip down from 18.84 to 18 m to approach the visible corner near (447,621). Red plane x=0 at 38.98, 52.40 m projects to (113,409), (118,301) vs (111,411), (117,305); inner bay centers (130,522), (195,521), (241,520) near level 27.2 m. On the rectified Flatbush return, the shadow edge steps from about 18.9 to 19.9 m at the sixth joint. A second edge near 23.7 m spans the next four registers. Use these for cladding breaks, not footprint changes."
   },
   "identity": "461 Dean Street, Brooklyn. Commons names this address; the municipal record for BIN 3398591, BBL 3011180002 and the matched sole ground part agree. The straight Dean face turns into a long angled Flatbush return at its left, matching the photo’s red panel wrap. Municipal polygon extends farther east than the map. The Commons geotag projects about 73 m west and 66 m inward in this frame, not a usable street camera; placement by wall geometry.",
   "sources": [
@@ -96,7 +96,7 @@
         889
       ],
       "sha256": "0632e133cf76e9e9e8381282e50e1622a363b096527beb5bcb8fc1152dfd94b8",
-      "observed": "Three paired lights across a red face, wrapping to a wider angled red return. Eighteen registers above dark ground glazing, silver strips shifting sides, dark recessed field of four paired bays, and high white cantilever at right. Above, twelve visible intervals of a gray glazed tower with strong vertical ribs. Right edge cropped and ground behind scaffolding partly hidden.",
+      "observed": "Three paired lights across a red face, wrapping to a wider angled red return. Eighteen registers above dark ground glazing, silver strips shifting sides, dark recessed field of four paired bays, and high white cantilever at right. Above, twelve visible intervals of a gray glazed tower with strong vertical ribs. On Dean, dark feet sit under one light of each pair. Reading left to right from the bottom: left/right/right in the lowest row, then five rows of right feet, four right/left/right, four left/right/left and four all right. On Flatbush, deep head shadows and vertical red edges step near (48,567) and (83,553). Right edge cropped and ground behind scaffolding partly hidden.",
       "controlsPx": {
         "red": [
           [
@@ -175,6 +175,6 @@
   ],
   "caveats": [
     "Municipal year field 2013 is not a completion date; 2017 photo shows enclosed tower and some scaffolding. Finished roof inferred entirely from city height and image, not a laser fit.",
-    "Preserve map footprint. Unobserved rear, clipped ends, glass tints and module subdivision, entry under shadows, recessed depth and return patterns are illustrative. Roof plant not attempted. Grade flattened."
+    "Preserve map footprint. Unobserved rear, clipped ends, glass tints and module subdivision, entry under shadows, recessed depth and cropped return patterns are illustrative. The darkest feet, especially in the bottom row, may include reflections. Sash widths, red panel projections and silver channel depths are estimates from a single oblique image. Roof plant not attempted. Grade flattened."
   ]
 }

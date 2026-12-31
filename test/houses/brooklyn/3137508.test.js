@@ -41,6 +41,41 @@ test('15th Avenue: deeply stepped fanlight above paired arches and panelled door
   assert.equal(top(c, -4), undefined)
 })
 
+test('the stepped center hood and three stone drops stand proud of their backing', () => {
+  for (const x of [12.42 - 1.96, 12.42, 12.42 + 1.96]) {
+    near(hit(x + 0.39, 8.12, -5).d, 0.92)
+    near(hit(x + 0.02, 8.12, -5).d, 0.667)
+    near(hit(x + 0.15, 8.45, -5).d, 0.64)
+  }
+  for (const x of [12.42 - 0.48, 12.42 + 0.48]) {
+    near(hit(x, 5.65, -5).d, 0.635)
+    near(hit(x, 5.75, -5).d, 0.54)
+    near(hit(x, 5.8, -5).d, 0.49)
+  }
+})
+
+test('eight offset radial cames and a chevron sill frame the fanlight', () => {
+  const spoke = a => hit(12.42 + 0.94 * Math.sin(a), 10.46 + 0.94 * Math.cos(a), -5)
+  for (let i = 0; i < 8; i++) {
+    near(spoke((i + 0.5) * Math.PI / 4).d, 0.616)
+    assert.equal(spoke(i * Math.PI / 4).kind, 9.375)
+  }
+  for (let i = 0; i < 24; i++) {
+    const left = 9.78 + i * 0.22
+    near(hit(left + 0.055, 9.11, -5).d, 0.44)
+    near(hit(left + 0.11, 9.11, -5).d, 0.5)
+  }
+})
+
+test('projecting courses stop short of each divided flanking transom', () => {
+  for (const x of [4.99, 19.85]) {
+    near(hit(x - 1.27, 3.31, -5).d, -0.31)
+    near(hit(x + 1.27, 3.31, -5).d, -0.31)
+    near(hit(x, 4.32, -5).d, -0.152)
+    near(hit(x + 0.103, 4.32, -5).d, -0.12)
+  }
+})
+
 test('an intersecting cross vault and sphere rise above the corner flats', () => {
   assert.ok(position.every(Number.isFinite) && index.length <= 36000)
   near(top(12.58, 17.48), 25.08)

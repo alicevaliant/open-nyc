@@ -41,6 +41,24 @@ test('260 Eastern Parkway: paired leaves, hood, recesses, column flutes and stai
   for (let i = 1; i <= 8; i++) near(top(51.25, -4.23 - 0.36 * i).height, 1.14 - i * 0.127)
 })
 
+test('260 Eastern Parkway: three-light sashes, projecting dark panel and flared capitals', () => {
+  for (const x of [46.2, 51.25, 56.3]) {
+    for (const h of [9, 13.01, 17.45]) {
+      near(front(x, h).depth, 0.41)
+      near(front(x, h + 0.22).depth, 0.49)
+      for (const side of [-1, 1]) {
+        near(front(x + side * 0.8, h).depth, 0.32)
+        near(front(x + side * 1.08, h).depth, 0.49)
+      }
+    }
+    near(front(x, 10.8).depth, 0.18)
+  }
+  const shaft = 51.25 + 5.05 / 2
+  // The collar curves back at the sides; the upper leaf stands proud of it.
+  assert.ok(front(shaft + 0.55, 17.92).depth > front(shaft, 17.92).depth + 0.17)
+  assert.ok(front(shaft + 0.55, 18.91).depth < -1.05)
+})
+
 test('260 Eastern Parkway: packed extent and triangle budget', () => {
   assert.ok(index.length / 3 < 12000)
   for (const { x, y, z } of points) {

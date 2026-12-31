@@ -1,5 +1,6 @@
 import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
+import { rectReveal } from '../../kit/sash.js'
 import { panel } from '../../kit/panel.js'
 
 const stone = 0xcabca9, highlight = 0xdfd5c4, shade = 0x988b7f, joint = 0xb5a895
@@ -7,16 +8,24 @@ const iron = 0x24272a, glass = 0x58636b, patina = 0x527362, oxidized = 0x354b40
 
 function spandrel(f, l, r, y, top) {
   const w = (r - l) / 4
+  // Four dark fields over a projecting green belt; the rib feet widen
+  // into the belt, rather than continuing down through the lower frieze.
   panel(f, l, y, r, top, 0.088, oxidized)
-  for (const h of [y + 0.08, y + 0.35, y + 0.53, top - 0.13]) {
-    panel(f, l, h, r, h + 0.054, 0.102, patina)
-  }
+  const belt = y + 0.51
+  rectReveal(f, l, belt - 0.12, r, belt, {
+    from: 0.088, to: 0.21, color: patina, light: [0.63, 0.82, 1.1, 0.82],
+  })
+  panel(f, l, belt - 0.12, r, belt, 0.21, patina)
+  panel(f, l, top - 0.1, r, top, 0.133, patina)
   for (let i = 0; i <= 4; i++) {
     const x = l + i * w
-    panel(f, x - 0.026, y + 0.2, x + 0.026, top - 0.12, 0.116, patina)
-    panel(f, x - 0.057, y + 0.42, x + 0.057, y + 0.56, 0.13, 0x779183)
+    panel(f, x - 0.035, belt, x + 0.035, top - 0.1, 0.126, patina)
+    f.face([[x - 0.082, belt, 0.198], [x + 0.082, belt, 0.198],
+      [x + 0.035, belt + 0.19, 0.133], [x - 0.035, belt + 0.19, 0.133]], 0x779183)
+    if (i < 4) panel(f, x + 0.056, y + 0.1, x + w - 0.056, belt - 0.18, 0.101, 0x293c35)
   }
-  f.box(l - 0.02, y, 0.03, r + 0.02, y + 0.098, 0.15, oxidized)
+  panel(f, l, y, r, y + 0.084, 0.145, patina)
+  f.face([[l, y, 0.045], [r, y, 0.045], [r, y, 0.145], [l, y, 0.145]], oxidized, 0, 0.62)
 }
 
 function rail(f, l, r, base, h, z, n) {
@@ -29,29 +38,36 @@ function rail(f, l, r, base, h, z, n) {
 
 function bay(f, x, radius) {
   const l = x - radius, r = x + radius
-  // Narrower lower and attic lights, independent of the four-window stack.
-  for (const [y, h, inset, split] of [[10.43, 12.82, 0.22, 12.37], [28.91, 30.08, 0.265, 29.49]]) {
-    const a = l + inset, b = r - inset
-    panel(f, a - 0.082, y - 0.05, b + 0.082, h + 0.097, 0.019, iron)
-    panel(f, a, y, b, h, 0.044, glass, 9.375)
-    panel(f, a, split, b, split + 0.066, 0.055, iron)
-    const panes = y > 20 ? 3 : 2
-    for (let j = 1; j < panes; j++) {
-      const m = a + (b - a) * j / panes
-      panel(f, m - 0.031, y, m + 0.031, split, 0.065, iron)
-    }
+  // Paired lower sash with a single, much paler transom. Its opening
+  // is cut through the wall band, unlike the shallow attic lights.
+  const a = l + 0.12, b = r - 0.12
+  rectReveal(f, a, 10.38, b, 12.92, {
+    from: 0, to: -0.21, color: shade, light: [1.04, 0.84, 0.54, 0.75],
+  })
+  panel(f, a, 10.38, b, 12.92, -0.21, iron)
+  panel(f, a + 0.08, 10.46, b - 0.08, 12.29, -0.185, 0x313b46, 9.375)
+  panel(f, x - 0.044, 10.46, x + 0.044, 12.29, -0.145, iron)
+  panel(f, a + 0.08, 12.4, b - 0.08, 12.82, -0.185, 0x847c70)
+
+  const left = l + 0.265, right = r - 0.265
+  panel(f, left - 0.082, 28.86, right + 0.082, 30.18, 0.019, iron)
+  panel(f, left, 28.91, right, 30.08, 0.044, glass, 9.375)
+  panel(f, left, 29.49, right, 29.56, 0.055, iron)
+  for (let j = 1; j < 3; j++) {
+    const m = left + (right - left) * j / 3
+    panel(f, m - 0.031, 28.91, m + 0.031, 29.49, 0.065, iron)
   }
   // A dark back plane, with the stone edges brought forward on both sides.
   panel(f, l - 0.11, 13.98, r + 0.11, 27.26, 0.016, iron)
   for (const u of [l - 0.21, r + 0.085]) f.box(u, 13.96, -0.04, u + 0.125, 27.4, 0.224, stone)
   f.box(l - 0.25, 13.86, -0.02, r + 0.25, 14.06, 0.3, joint)
   f.box(l - 0.25, 14.04, 0, r + 0.25, 14.12, 0.33, patina)
-  for (const [y, h, next] of [[14.18, 16.19, 17.9], [17.9, 19.98, 21.56], [21.56, 23.66, 25.32], [25.32, 27.15, 0]]) {
+  for (const [y, h, next] of [[14.18, 16.19, 17.9], [17.9, 19.98, 21.56], [21.56, 23.66, 25.32], [25.32, 27.21, 0]]) {
     panel(f, l, y, r, h, 0.045, glass, 9.375)
     panel(f, l, (y + h) / 2 - 0.04, r, (y + h) / 2 + 0.04, 0.072, iron)
     for (let j = 1; j <= 3; j++) {
       const u = l + (r - l) * j / 4
-      panel(f, u - 0.026, y, u + 0.026, h, 0.078, iron)
+      panel(f, u - 0.033, y, u + 0.033, h, 0.078, iron)
     }
     if (next) spandrel(f, l, r, h + 0.073, next - 0.084)
   }
@@ -91,10 +107,22 @@ function balcony(f, l, r) {
   }
 }
 
-function wall(f, curved) {
+function wall(f, curved, centers, radius) {
   const { box, length: w } = f
   // The photograph cuts off in the sign band. No tenant names or door claims.
-  panel(f, 0, -0.68, w, 32.45, 0, stone)
+  panel(f, 0, -0.68, w, 10.38, 0, stone)
+  panel(f, 0, 12.92, w, 32.45, 0, stone)
+  let start = 0
+  function jamb(end) {
+    panel(f, start, 10.38, end, 12.92, 0, stone)
+    for (const h of [11.13, 12.15]) panel(f, start, h, end, h + 0.024, 0.011, joint)
+  }
+  for (const x of centers) {
+    jamb(x - radius + 0.12)
+    bay(f, x, radius)
+    start = x + radius - 0.12
+  }
+  jamb(w)
   panel(f, 0, -0.4, w, 5.46, 0.014, 0x464949)
   panel(f, 0, 5.46, w, 9.85, 0.014, shade)
   if (!curved) for (const [y, top, d, color] of [
@@ -102,7 +130,7 @@ function wall(f, curved) {
     [28.22, 28.45, 0.24, joint], [28.45, 28.6, 0.35, highlight],
     [31.97, 33.26, 0.075, stone], [33.22, 33.39, 0.17, highlight],
   ]) box(-0.022, y, -0.36, w + 0.022, top, d, color)
-  for (const h of [11.13, 12.15, 13.17, 13.83, 27.64, 31.35]) panel(f, 0, h, w, h + 0.024, 0.011, joint)
+  for (const h of [13.17, 13.83, 27.64, 31.35]) panel(f, 0, h, w, h + 0.024, 0.011, joint)
 }
 
 // Continuous projecting stone courses turn the corner outside the three
@@ -158,20 +186,28 @@ export function draw(batch, { ring }) {
   const grid = ([x, z]) => [ring[0][0] + dx * x - dz * z, ring[0][1] + dz * x + dx * z]
   roof(f, plan)
   roundCorner(f)
+  // Two short piers straddle the chord seams. Their heads interrupt
+  // the attic rail but stop below the coping, unlike the main pylons.
+  for (const i of [1, 2]) {
+    const [x, z] = corner(i), t = i * Math.PI / 6
+    const side = rowFrame(batch, grid([x, z]), grid([x + Math.cos(t), z - Math.sin(t)]), -0.68)
+    side.box(-0.31, 13.92, -0.16, 0.57, 29.75, 0.23, joint)
+    side.box(-0.26, 14.02, 0.22, 0.52, 29.59, 0.284, stone)
+    side.box(-0.33, 29.59, -0.05, 0.59, 29.78, 0.32, joint)
+    side.face([[-0.09, 26.72, 0.304], [0.35, 26.72, 0.304], [0.13, 26.12, 0.304]], joint)
+  }
   for (let i = 0; i < 5; i++) {
     const side = rowFrame(batch, grid(plan[i]), grid(plan[i + 1]), -0.68)
-    wall(side, i > 0 && i < 4)
     if (i === 0) {
-      for (const center of [4.33, 13.14, 21.95]) {
-        for (const shift of [-2.54, 0, 2.54]) bay(side, center + shift, 0.846)
-      }
+      const centers = [4.33, 13.14, 21.95].flatMap(x => [x - 2.54, x, x + 2.54])
+      wall(side, false, centers, 0.846)
       for (const x of [0.57, 8.76, 17.53, 26.44]) pier(side, x, 1.02)
       balcony(side, 19.13, 25.33)
     } else if (i === 4) {
-      for (const x of [2.74, 5.4, 8.06, 11.62, 14.28]) bay(side, x, 0.82)
+      wall(side, false, [2.74, 5.4, 8.06, 11.62, 14.28], 0.82)
       for (const x of [0.76, 9.85, 16.09]) pier(side, x, 1.11)
     } else {
-      bay(side, side.length / 2 + 0.144, 0.915)
+      wall(side, true, [side.length / 2 + 0.144], 0.915)
     }
   }
 }

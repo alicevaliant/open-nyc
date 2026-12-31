@@ -37,3 +37,19 @@ test('Clinton Street: hip higher than corner shafts; cross, belt, tilting blades
   assert.equal(roof(40, 1), undefined)
   assert.equal(roof(40, 20), undefined)
 })
+
+test('Belfry: peaked copings project beyond the shaft and two mullions interrupt the louvre edges', () => {
+  for (const x of [35.17, 43.12]) {
+    near(front(x, 25.8).z, -5.79)
+    near(front(x, 26.29).z, -5.69)
+    near(front(x + 0.26, 26.29).z, -5.927)
+  }
+  const axis = 39.145, third = 1.79 / 3
+  for (const u of [-2, 0, 2]) {
+    near(front(axis + u * third, 25.39).z, -6.82)
+    near(front(axis + u * third, 25.56).z, -6.997)
+  }
+  for (const u of [-1, 1]) {
+    for (const y of [25.39, 25.56]) near(front(axis + u * third, y).z, -6.81)
+  }
+})

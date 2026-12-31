@@ -52,3 +52,19 @@ test('Three central screens and two outer ones have circular lights above the po
   close(front(7.5, 2.96).d, -4.52)
   assert.equal(top(7.5, -4.6), undefined)
 })
+
+test('Five broad stone hoods rise from the belt, with seven cups around a solid boss', () => {
+  for (const x of [2.21, 5.82, 7.5, 9.31, 12.9]) {
+    close(front(x, 7.77).d, -0.145)
+    close(front(x, 7.95).d, -0.11)
+    assert.equal(front(x, 8.06).kind, 0.125) // brick beyond the outer stone
+  }
+  close(front(7.5, 9.54).d, -0.18)
+  for (let i = 0; i < 7; i++) {
+    const t = i * 2 * Math.PI / 7
+    const x = 7.5 + 0.46 * Math.sin(t), h = 9.54 + 0.46 * Math.cos(t)
+    close(front(x, h).d, -0.04)
+    close(front(x + 0.166 * Math.sin(t), h + 0.166 * Math.cos(t)).d, -0.12)
+  }
+  close(front(7.5, 10.48).d, -0.16)
+})
