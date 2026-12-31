@@ -42,7 +42,7 @@
         500,
         750
       ],
-      "observed": "The upper tower from Washington Square: four window rows on the tall buff setback, each with two close central lights and outer singles. Narrower corner openings wrap onto the chamfers. Twin slots, long ribs and projecting blades break the parapet. Above a nearly blind step, a green pointed hip stands in front of a taller masonry cap. Two rows of the wider tier below are partly obscured by branches; the ground floor is out of frame."
+      "observed": "The upper tower from Washington Square: four full window rows on the tall buff setback, each with two close central lights and outer singles. Darker spandrels separate the lights between continuous pale jambs. Short strips of glazing show just above the nearer parapet, clearest around (267,542). Narrower corner openings and paired slots wrap onto the chamfers. At far right, two lights around (357,474) and (357,515) sit below paired slots and a wider blue panel. Long ribs and projecting blades break the parapet. Above a nearly blind step, a green pointed hip stands in front of a taller masonry cap. Two rows of the wider tier below are partly obscured by branches; the ground floor is out of frame."
     }
   ],
   "fit": {
@@ -135,10 +135,10 @@
         106.565
       ]
     ],
-    "photo": "Fit an upright perspective projection to ten approximate silhouette controls at the cap, blind tower and main setback. Front parapet from (98,351) to (308,332); shoulder corners (99,562) and (307,544); highest block (212,99) to (257,92). Calibration residual 1.85 px RMS, not independent accuracy. Fitted centres x 8.51,12.01,13.64,17.16 from image columns 135,189,214,269. Projected rows and hip onto the preview; corrected the lower row centres to meet columns 132,188,212,264,301,352. The upper glass pattern repeats at 3.065 m."
+    "photo": "Fit an upright perspective projection to ten approximate silhouette controls at the cap, blind tower and main setback. Front parapet from (98,351) to (308,332); shoulder corners (99,562) and (307,544); highest block (212,99) to (257,92). Calibration residual 1.85 px RMS, not independent accuracy. Fitted centres x 8.51,12.01,13.64,17.16 from image columns 135,189,214,269. Projected rows and hip onto the preview; corrected the lower row centres to meet columns 132,188,212,264,301,352. The upper glass pattern repeats at 3.065 m. A separate projection check suggests the two rightmost lights belong on the rear wing near x 20 (wall z −23.19). The blue panel fits the step behind them less closely: its right edge projects several pixels left of the division near column 363. The narrow return beyond it is not fitted."
   },
   "caveats": [
-    "The image is from 2019. Material hues, glazed corner widths, depths of setbacks and fine relief are approximate. Foliage obscures sections of two lower rows.",
+    "The image is from 2019. Material hues, glazed corner widths, depths of setbacks and fine relief are approximate. Jamb depth is inferred; the photograph does not resolve consistent sash divisions. The short window heads above the parapet repeat into obscured bays; their lower edges and the full width of the rear blue panel are unknown. Foliage obscures sections of two lower rows.",
     "No photographed street entrance or shops. The lower body uses the ordinary wall plan. Other elevations and lower setbacks represent massing, not measured openings."
   ]
 }

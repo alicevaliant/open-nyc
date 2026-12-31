@@ -72,3 +72,27 @@ test('1080669: double center lights, solid piers and sills on the receding upper
     near(hit(21.3,y,0).d,-2.45)
   }
 })
+
+test('1080669: south sash steps at its rail and the projecting sill has a soffit', () => {
+  const x = 26.83, y = 44.85
+  for (const [height, depth] of [[y+0.26,-2.615],[y-0.26,-2.59]]) {
+    const pane = hit(x,height,0)
+    near(pane.kind,9.375)
+    near(pane.d,depth)
+  }
+  near(hit(x,y,0).d,-2.57)
+  near(hit(x,y-0.3,-2.58,0,1,0).y,y-0.04)
+  near(hit(x,y-1,-2.41,0,1,0).y,y-0.82)
+})
+
+test('1080669: projecting cases change sides across the two central pairs', () => {
+  // Below each marked unit the shell projects beyond the sill. Its mate stays clear.
+  for (const [y,unit,clear] of [[52.65,19.8,18.9],[50.05,18.9,19.8],
+                              [44.85,22.82,23.72],[42.25,23.72,22.82]]) {
+    near(hit(unit,y-0.5,0).d,-2.12)
+    near(hit(unit,y-1,-2.25,0,1,0).y,y-0.74)
+    near(hit(clear,y-0.5,0).kind,9.375)
+  }
+  near(hit(29.08,44.35,0).d,-2.12)
+  near(hit(29.08,41.75,0).kind,9.375)
+})

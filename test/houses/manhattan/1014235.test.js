@@ -45,3 +45,33 @@ test('221 West 26th: piers, ribbed fields, lights, recessed doors, rolling grill
   near(front(30, 4.03).z, 1.09)
   near(front(40.04, 4.9).z, 0.615)
 })
+
+test('221 West 26th: two inset grilles flank the portal; the taller grille has a plain dark head', () => {
+  for (const [x, top, pitch, count] of [[38.1, 1.94, 0.11, 14], [46, 3.08, 0.1, 4], [51.5, 3.08, 0.1, 4]]) {
+    for (let i = 0; i < count; i++) {
+      const h = top - i * pitch
+      near(front(x, h - 0.01).z, -0.04) // turned lip
+      near(front(x, h + 0.0225).z, -0.115) // midway up the blade
+      near(front(x, h + 0.06).z, -0.19) // gap to the backing
+    }
+  }
+  near(front(38.1, 2.2).z, -0.19)
+  for (const x of [46, 51.5]) {
+    near(front(x, 2.65).z, 0)
+    near(front(x, 3.35).z, 0)
+  }
+  near(front(46.96, 2.97).z, 0)
+})
+
+test('221 West 26th: shutter folds lie between guides; lamps reach out from stepped arms', () => {
+  for (const x of [29.3, 35.14]) near(front(x, 1.012).z, -0.065)
+  for (const h of [1.012, 1.095, 1.178]) {
+    near(front(31, h).z, -0.145)
+    near(front(31, h + 0.044).z, -0.19)
+  }
+  for (const x of [38.1, 40.04, 41.98]) {
+    near(front(x, 4.52).z, 0.32)
+    near(front(x, 4.71).z, 0.5)
+    near(front(x, 4.83).z, 0.615)
+  }
+})

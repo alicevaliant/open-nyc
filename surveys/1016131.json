@@ -81,7 +81,7 @@
         500,
         659
       ],
-      "observed": "Six triplets across the bright south face; a longer run receding in shadow on the right with a projected rhythm of about eight groups. Square piers, a tall glazed second storey, a separate band of panels at the third, a long shaft of pale gridded masonry, a ledge below two russet-toned top tiers and a deep dark cornice with small repeated blocks. The north end is seen very obliquely."
+      "observed": "Six triplets across the bright south face; a longer run receding in shadow on the right with a projected rhythm of about eight groups. Square piers, a tall glazed second storey, a separate band of panels at the third, a long shaft of pale gridded masonry, a ledge below two russet-toned top tiers and a deep dark cornice with small repeated blocks. The north end is seen very obliquely. On the south face at y ≈ 450, the rightmost group has dark left edges near x = 326, 342 and 358, with lighter uprights between the openings. The sashes have a dark crossbar near mid-height. The uprights look dark on the second storey. Four short blocks show under the third-floor ledge above this group. Separate dark window heads repeat on the receding east wall."
     }
   ],
   "fit": {
@@ -275,7 +275,8 @@
           1
         ]
       ],
-      "check": "The end lies in the last ~8 horizontal pixels at each level. Rectification shows a run of triplets with the last group near 386, 405 and 424 decimetres at mid-height. Widened the last opening group to 1.62–6.77 m in the local 7.30 m bay and rechecked projected heads and bands. Some estimated control points differ by up to 8 px, especially grade. The projection supports the rhythm, not exact pane widths."
+      "check": "The end lies in the last ~8 horizontal pixels at each level. Rectification shows a run of triplets with the last group near 386, 405 and 424 decimetres at mid-height. Widened the last opening group to 1.62–6.77 m in the local 7.30 m bay and rechecked projected heads and bands. Some estimated control points differ by up to 8 px, especially grade. The projection supports the rhythm, not exact pane widths.",
+      "sashFit": "South face spacing about 16 px, of which roughly 3 px read as upright. Use that proportion across the existing 5.15 m span: three openings with two 0.35 m dividers. At the 45.54 m head the centres project near (430,295), (432,299), (434,302), along the dark diagonal on the east wall. Only about two pixel columns separate centres here."
     },
     "laser": {
       "source": "USGS NY_NewYorkCity EPT",
@@ -292,6 +293,6 @@
   "caveats": [
     "The 71 m L-shaped part (2478623040) still supplies the south face and most of the Park Avenue wall. Its generated materials and courses differ at the seam. The 79 and 82 m cores (2650401320 and 2647553310) also remain generated. The hidden envelope 2487736372 is not drawn.",
     "The measured shoulder replaces the 76 m map height here; neither the city record height of 75.6 m nor the 68–70 m roof of the adjoining street part is used as its deck.",
-    "This is a projection of the repeated upper-floor pattern into one narrow end bay, not a full reconstruction. Low contrast and foreshortening prevent an independent count of every opening there. The lower screen, returns, side walls, trim depths, colour and fine detail are interpretive. No shop identity or entrance layout inferred."
+    "This is a projection of the repeated upper-floor pattern into one narrow end bay, not a full reconstruction. Low contrast and foreshortening prevent an independent count of every opening there. The divider proportions, darker second-storey uprights and four ledge blocks are transferred from the south face, not resolved on the end bay. The 0.26 m upper window recess is inferred. The lower screen, returns, side walls, trim depths, colour and fine detail are interpretive. No shop identity or entrance layout inferred."
   ]
 }

@@ -1,4 +1,6 @@
 import { TILE } from '../../geo.js'
+import { bars } from '../../kit/bars.js'
+import { sashFrame } from '../../kit/sash.js'
 import { rowFrame } from '../../row-frame.js'
 
 // West 26th, west to east. The photo only shows part of the western field.
@@ -7,7 +9,37 @@ const buff = 0xc8b69f, pale = 0xe4ded3, ash = 0x92877a, shadow = 0x5c514a
 const steel = 0x455153, black = 0x282933, metal = 0x979994, rim = 0xdedcd0
 const cyan = 0x6495b2, glass = 0x35444e
 
-function street({ face, box, length: w }, parapet) {
+// A folded curtain between side guides. Draw only the exposed skin.
+function shutter(f, l, y, r, h, depth) {
+  const folds = 45, pitch = (h - y) / folds
+  sashFrame(f, l, y, r, h, { stiles: [0.085, depth, -0.065, steel] })
+  function strip(a, z, b, d, tint) {
+    f.face([[l, a, z], [r, a, z], [r, b, d], [l, b, d]], tint)
+  }
+  // A fold spans about one pixel from across the street: keep the tonal range narrow.
+  for (let i = 0; i < folds; i++) {
+    const s = y + i * pitch, lip = depth + 0.045
+    strip(s, depth, s + 0.014, lip, 0xa5a7a4)
+    strip(s + 0.014, lip, s + 0.032, lip, 0xb0b2ae)
+    strip(s + 0.032, lip, s + 0.048, depth, 0xb6b8b3)
+    strip(s + 0.048, depth, s + pitch, depth, 0xadafab)
+  }
+}
+
+// Folded blades between jamb channels. The tall grille has a dark unbladed head.
+function grille(f, l, y, r, h, depth, tall) {
+  const jamb = 0.04
+  sashFrame(f, l, y, r, h, { stiles: [jamb, depth, -0.025, steel] })
+  const a = l + jamb, b = r - jamb
+  for (let i = 0; i < (tall ? 14 : 4); i++) {
+    const s = tall ? h - 0.41 - i * 0.11 : h - 0.08 - i * 0.1
+    f.face([[a, s, -0.04], [b, s, -0.04], [b, s + 0.045, depth], [a, s + 0.045, depth]], metal)
+    f.face([[a, s - 0.018, -0.04], [b, s - 0.018, -0.04], [b, s, -0.04], [a, s, -0.04]], rim)
+  }
+}
+
+function street(f, parapet) {
+  const { face, box, length: w } = f
   function panel(l, y, r, h, z, tint, kind = 0) {
     face([[l, y, z], [r, y, z], [r, h, z], [l, h, z]], tint, kind)
   }
@@ -36,19 +68,23 @@ function street({ face, box, length: w }, parapet) {
     [21.33, 1.09, 22.24, 3.42, 'light'], [23.32, 1.09, 24.26, 3.42, 'light'],
     [29.26, 0, 35.18, 3.72, 'roll'], [35.22, 0, 36.03, 3.49, 'door'],
     [37.48, 0.38, 38.79, 2.35, 'vent'], [39.55, 0, 42.05, 2.73, 'door'],
-    [43.04, 0.63, 43.92, 1.49, 'panel'], [47.11, 0, 50.51, 2.96, 'door'],
+    [43.04, 0.63, 43.92, 1.49, 'panel'], [45.7, 2.72, 46.84, 3.16, 'slot'],
+    [47.11, 0, 50.51, 2.96, 'door'], [50.93, 2.72, 51.95, 3.16, 'slot'],
     [55.02, 0, 58.52, 3.56, 'door'], [59.24, 0, 60.58, 2.29, 'door'],
   ]
-  function pier(l, r) {
-    panel(l, -1.4, r, belt, 0, buff)
-    panel(l, 0, r, 0.26, 0.015, ash)
-    for (let i = 1; i < 7; i++) panel(l, i * 0.6, r, i * 0.6 + 0.018, 0.015, ash)
+  function pier(l, r, bottom = -1.4, top = belt) {
+    panel(l, bottom, r, top, 0, buff)
+    if (bottom <= 0 && top >= 0.26) panel(l, 0, r, 0.26, 0.015, ash)
+    for (let i = 1; i < 7; i++) {
+      const s = i * 0.6
+      if (s >= bottom && s + 0.018 <= top) panel(l, s, r, s + 0.018, 0.015, ash)
+    }
   }
   let edge = 0
   for (const [l, y, r, h, type] of openings) {
     pier(edge, l)
-    panel(l, -1.4, r, y, 0, buff)
-    panel(l, h, r, belt, 0, buff)
+    pier(l, r, -1.4, y)
+    pier(l, r, h, belt)
     edge = r
     const depth = type === 'door' ? -0.43 : -0.19
     const corners = [[l, y], [r, y], [r, h], [l, h]]
@@ -56,11 +92,10 @@ function street({ face, box, length: w }, parapet) {
       const a = corners[i], b = corners[(i + 1) % 4]
       face([[...a, 0], [...b, 0], [...b, depth], [...a, depth]], i ? shadow : ash, 0, [1, 0.73, 0.58, 0.85][i])
     }
-    if (type === 'roll' || type === 'vent') {
-      panel(l, y, r, h, depth, type === 'roll' ? metal : black)
-      for (let s = y + 0.065; s < h - 0.05; s += type === 'roll' ? 0.113 : 0.19) {
-        box(l, s, depth, r, s + 0.045, depth + 0.045, type === 'roll' ? 0xb9b7ac : metal)
-      }
+    if (type === 'roll') shutter(f, l, y, r, h, depth)
+    else if (type === 'vent' || type === 'slot') {
+      panel(l, y, r, h, depth, black)
+      grille(f, l, y, r, h, depth, type === 'vent')
     } else if (type === 'panel') panel(l, y, r, h, depth, steel)
     else {
       panel(l, y, r, h, depth, glass, 9.375)
@@ -76,21 +111,19 @@ function street({ face, box, length: w }, parapet) {
     }
   }
   pier(edge, w)
-  for (const x of [46.14, 50.91]) {
-    panel(x, 2.93, x + 1.07, 3.57, 0.063, black)
-    for (let k = 0; k < 4; k++) box(x, 2.97 + k * 0.151, 0.065, x + 1.07, 3.015 + k * 0.151, 0.142, metal)
-  }
   box(28.14, 3.84, -0.07, w, 4.04, 1.01, ash)
   box(28.12, 3.97, -0.04, w, 4.11, 1.09, rim)
   box(32.13, 3.68, -0.11, w, 3.88, 1.64, steel)
   box(32.09, 3.67, 1.59, w, 3.92, 1.72, cyan)
   box(w - 0.08, 3.67, 0, w + 0.02, 3.92, 1.58, cyan)
   for (const center of [10.22, 24.12, 40.04]) {
-    for (const x of [center - 1.94, center, center + 1.94]) {
-      box(x - 0.052, 4.47, 0.32, x + 0.052, 4.83, 0.44, black)
-      box(x - 0.17, 4.78, 0.34, x + 0.17, 5.03, 0.61, black)
-      panel(x - 0.109, 4.8, x + 0.109, 4.97, 0.615, 0xc5b699)
-    }
+    // Stepped arms stand clear of the ribbed fields.
+    bars(f, { x: center, first: -1, pitch: 1.94, count: 3 }, [
+      [0.056, 4.47, 4.59, 0.23, 0.32, black],
+      [0.04, 4.56, 4.63, 0.26, 0.49, black],
+      [0.046, 4.6, 4.82, 0.42, 0.5, black],
+      [0.17, 4.76, 4.99, 0.4, 0.615, black],
+    ])
   }
 }
 

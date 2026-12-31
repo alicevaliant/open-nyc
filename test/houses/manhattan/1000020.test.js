@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { packHouse } from '../../../support/house-mesh.js'
+import { meshProbe, outwardPoints, packHouse } from '../../../support/house-mesh.js'
 import { TILE } from '../../../src/geo.js'
 import { indexSurface } from '../../../src/surfaces.js'
 import { draw } from '../../../src/houses/manhattan/1000020.js'
@@ -34,6 +34,30 @@ test('17 State: thirty slit lights above the retained lower wall', () => {
     if (wall[i+2] < 0 && Math.abs(wall[i+1]) < .001) lobby.push(detail[i+2])
   }
   assert.ok(lobby.some(code => Math.abs(code - 2.48341) < .00001))
+})
+
+test('17 State: a narrow fourth light next to the curved glass on each return', () => {
+  for (const edge of [0, 7]) {
+    const pair = spec.ring.slice(edge, edge + 2)
+    const [[x,z], [u,v]] = pair
+    const width = Math.hypot(u - x, v - z) * TILE / 4096
+    const probe = meshProbe(outwardPoints(position, pair), index, detail)
+    // Measure both strips from the outside edge toward the curved wall.
+    function at(fraction, y = 153.88) {
+      const x = (edge === 0 ? fraction : 1 - fraction) * width
+      return probe([x, y, 1], [0, 0, -1])
+    }
+    for (const p of [0.09, 0.94]) close(at(p).z, 0.14)
+    for (const p of [0.22, 0.47, 0.68, 0.86]) {
+      assert.equal(at(p).kind, 9.375)
+      close(at(p).z, 0.02)
+    }
+    for (const p of [0.35, 0.575, 0.8]) {
+      close(at(p).z, 0.09)
+      close(at(p, 152.1).z, -0.03)
+      close(at(p + 0.03, 152.1).z, 0)
+    }
+  }
 })
 
 test('17 State: pale rim, lower deck and seat only below the map crown', () => {

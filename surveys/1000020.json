@@ -61,7 +61,7 @@
         631
       ],
       "sha256": "c306115bced53d28d7911f6b1cbf2aab288e4aecf689231f8a139e836964563d",
-      "observed": "The curved field has close, nearly continuous vertical divisions and subtler horizontal joints. A bright reflection at left of center, much darker blue to the right. Short flat returns carry alternating pale bands and dark slit windows below the light metal rim. The crown rises beyond it. Trees and a monument hide the base."
+      "observed": "The curved field has close, nearly continuous vertical divisions and subtler horizontal joints. A bright reflection at left of center, much darker blue to the right. Short flat returns carry alternating pale bands and dark slit windows below the light metal rim. On the left strip, the third slit from the top has three glints near x=186, 190 and 194 px along the sloping band around y=153. Fainter divisions recur below, with dark lines in the pale panels on the same axes. The last interval toward the blue field looks shorter. The crown rises beyond it. Trees and a monument hide the base."
     }
   ],
   "fit": {
@@ -101,6 +101,7 @@
       467.5
     ],
     "pitch": "Reference band centers on the left constrain a 3.64 m repeat below a 153.88 m top center; dark openings occupy about 5 of the first 11 pixels per row. Two further rows reach the foliage. Main glass divisions at roughly 5 px near center suggest around 30 panels across the six facets.",
+    "endPanels": "Across the left strip the third slit and the bands around y=245 px suggest pale borders about 2 pixels wide on an 18–19 pixel face. From the outside edge toward the curve, fit the opening between 12% and 91.5% of the width, with divisions near 35%, 58% and 80%. This gives three full lights and roughly half a light beside the curve. Mirror that layout at the other end. Fold depths, projecting jambs and mullion profiles are inferred, not resolved by the photograph.",
     "check": "Revising the crest reference from a single facet corner to midway along the crest chord changed the pitch estimate from 3.76 to 3.64 m. The two lower predicted centers at y=482.3 and 496.9 px, not used in the fit, land inside separate dark bands at y=479–485 and 493–499 (x=173–179) beside foliage. The narrow right strip is repeated from the left, not independently surveyed.",
     "roofJoint": "A 1.3 m wide parapet surrounds the lower roof. The central seat at viewer height 157 m closes against the unchanged setback; 5 m inset approximates the shoulder, not a measured break."
   },

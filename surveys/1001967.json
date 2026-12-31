@@ -59,7 +59,7 @@
         500,
         750
       ],
-      "observed": "The number 185 is on the glazing beside two pairs of silver-framed doors. A comb-like canopy projects above them. A pale fascia divides the lobby from a broad screen, with seven fields between thin vertical bars, narrow outer fields and closely spaced horizontal blades. Narrow bluer recessed left strip with a column, pale projecting right pier and roof screen above. Tree, car, people and crop obscure threshold and right side.",
+      "observed": "The number 185 is on the glazing beside two pairs of silver-framed doors. A comb-like canopy projects above them. A pale fascia divides the lobby from a broad screen, with seven fields between thin vertical bars, narrow outer fields and closely spaced horizontal blades. Narrow bluer recessed left strip with a column, pale projecting right pier and roof screen above. The blue strip has three tall sections with pairs of high transoms and a short light above. The dark rails continue across the pale return. Paired short pulls flank the two door seams; a low horizontal bar is clear on three leaves. Tree, car, people and crop obscure threshold and right side.",
       "controls": [
         [
           3.25,
@@ -232,6 +232,7 @@
     "grade": "43 class 2 returns, x within frontage and −5 < d < −1. Median 3.42 m; P10–90 3.33–3.51. Level model sidewalk. Leonard side rises over a metre in the scan.",
     "roof": "West Broadway corner roof 21.12, deeper slab 26.26, high wings 33.02, east projection and rear edge simplified at the intermediate slab height. A well-supported high box at 36.63. Low court and mixed returns at front mechanical enclosure generalized. Front-edge samples within one metre reach 22.3 on the screen and 27.9 on the pale pier.",
     "rectification": "Planar fit from [x, height, u, v] controls in preview pixels, using inferred fascia elevation and scan edge heights. Packed glazing overlay used to lower the top of the left strip and shift its transoms. Three screen joints, two course and two door-head fitting checks within 4 px. At the offset pier cap the planar prediction misses by 7 px. This does not verify projection depths.",
+    "corner": "The six transoms on the blue glass cross the photo near rows 497, 466, 372, 347, 270 and 248 from the top. A planar overlay of the pane edges placed the two intermediate mullions near x = 2.16 and 3.01 m. The low door bars near row 729 project to about 0.76 m above datum. These are fitting anchors, not independent checks.",
     "comparison": "[x, height, u, v] from top left. Fitting checks, not holdouts.",
     "alignment": [
       [
@@ -286,6 +287,7 @@
   },
   "caveats": [
     "The file summary says October 16; EXIF says October 15, 2013. Not necessarily the present entrance.",
-    "Partial West Broadway elevation only. Lettering omitted. Pier width, hidden right-hand bays, fin and canopy depths, lower glazing and cutoff sill inferred. Unseen wings use massing, not photographed elevations. Roof details and court boundaries approximate."
+    "Partial West Broadway elevation only. Lettering omitted. Pier width, hidden right-hand bays, fin and canopy depths, lower glazing and cutoff sill inferred. Unseen wings use massing, not photographed elevations. Roof details and court boundaries approximate.",
+    "The corner return depth and the recess of the door glass within its frame are inferred. The leftmost door bar repeats the other leaves where a person blocks the view."
   ]
 }

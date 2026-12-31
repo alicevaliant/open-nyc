@@ -1,8 +1,87 @@
 import { TILE } from '../../geo.js'
+import { archHead } from '../../kit/arches.js'
+import { panel as wallPanel } from '../../kit/panel.js'
+import { traceryBar } from '../../kit/rake.js'
+import { roundel } from '../../kit/roundels.js'
 import { rowFrame } from '../../row-frame.js'
 
 const stone = 0xcebfa6, edge = 0xe2d5be, inset = 0x988976, dark = 0x453831
 const brick = 0x8e4638, pane = 0x272437, tile = 0x9e4734
+const screenDepth = 0.61
+
+// The flanks and first aisle window have the same round head and projecting hood.
+function light(f, x, sill, spring, r) {
+  wallPanel(f, x - r, sill, x + r, spring, 0.025, pane)
+  archHead(f, { x, spring, radius: r, segments: 10 }, ({ fan, band }) => {
+    fan(0.025, pane)
+    band(0, 0.025, 0, 0.17, inset)
+    band(0, 0.17, 0.2, 0.17, stone)
+    band(0.2, 0.17, 0.27, 0.24, edge)
+    band(0.27, 0.24, 0.27, 0, inset)
+  })
+  for (const l of [x - r - 0.2, x + r]) {
+    f.box(l, sill, 0, l + 0.2, spring, 0.17, stone)
+    f.box(l - 0.045, spring - 0.11, 0, l + 0.245, spring, 0.25, edge)
+  }
+  f.box(x - r - 0.25, sill - 0.12, 0, x + r + 0.25, sill, 0.22, edge)
+}
+
+// The photo only covers the first few metres around the corner.
+function aisle(f) {
+  const w = f.length, corner = w + screenDepth
+  const l = w - 1.62, r = w - 0.1
+  f.box(w - 3.15, 0, 0, corner, 1, 0.26, stone)
+  f.box(l - 0.37, 1, 0, l, 3.55, 0.21, stone)
+  f.box(r, 1, 0, corner, 3.55, 0.21, stone)
+  f.box(l - 0.37, 3.55, 0, corner, 4.36, 0.25, stone)
+  f.box(l - 0.37, 3.68, 0.24, corner, 4.16, 0.27, inset)
+  for (let i = 0; i < 3; i++) {
+    f.box(l - 0.36 + 0.42 * i, 4.36 + i * 0.36, 0, corner, 4.72 + i * 0.36, 0.08, stone)
+  }
+  wallPanel(f, l, 1, r, 3.55, 0.02, dark)
+  wallPanel(f, l + 0.08, 1, r - 0.08, 3.45, 0.03, 0xb47637)
+  wallPanel(f, w - 0.9, 1, w - 0.83, 3.45, 0.06, dark)
+  for (const y of [1.55, 2.15, 2.75]) wallPanel(f, l, y, r, y + 0.07, 0.05, 0x855026)
+
+  const x = w - 4
+  light(f, x, 2.56, 4.45, 0.54)
+  for (const y of [3.32, 4.09]) wallPanel(f, x - 0.54, y, x + 0.54, y + 0.05, 0.045, inset)
+}
+
+function wheel(f, x, y) {
+  roundel(f, { x, y, segments: 64, scaleX: 0.97 }, ({ disc, band }) => {
+    disc(1.5, 0.14, pane)
+    band(2, 0, 2, 0.17, inset)
+    band(2, 0.17, 1.9, 0.17, stone)
+    band(1.9, 0.17, 1.83, 0.22, edge)
+    band(1.83, 0.22, 1.5, 0.17, inset)
+    band(1.5, 0.17, 1.5, 0.14, dark)
+  })
+  roundel(f, { x, y, segments: 32 }, ({ band }) => {
+    band(0.49, 0.14, 0.49, 0.24, inset)
+    band(0.49, 0.24, 0.34, 0.24, stone)
+    band(0.34, 0.24, 0.25, 0.26, edge)
+    band(0.25, 0.26, 0.25, 0.14, inset)
+  })
+
+  // Each petal bridges two shafts. Its local y runs out along their bisector.
+  const step = Math.PI / 8, length = 1.25
+  const radius = length * Math.sin(step / 2), spring = length * Math.cos(step / 2)
+  function radial(a) {
+    const u = Math.cos(a), v = Math.sin(a)
+    const point = ([s, t, z]) => [x + 0.97 * (s * v + t * u), y + t * v - s * u, z]
+    return { face: (points, color) => f.face(points.map(point), color) }
+  }
+  for (let i = 0; i < 16; i++) {
+    const shaft = radial(i * step), head = radial((i + 0.5) * step)
+    traceryBar(shaft, [0, 0.45], [0, length], 0.085, 0.21, stone, { back: 0.14, shade: inset })
+    traceryBar(shaft, [-0.09, 1.21], [0.09, 1.21], 0.08, 0.225, edge)
+    archHead(head, { x: 0, spring, radius, segments: 6 }, ({ band }) => {
+      band(0.044, 0.21, -0.044, 0.21, stone)
+      band(-0.044, 0.21, -0.044, 0.14, inset)
+    })
+  }
+}
 
 // Only the street screen rises above the low outer shell. The interior
 // rectangle (including its roof) is a separate, retained map feature.
@@ -10,19 +89,20 @@ export function draw(m, { ring }) {
   // The broad portal screen steps forward from the aisle walls; estimate
   // its thickness separately from the deeper stepped entry.
   const dx = ring[1][0] - ring[0][0], dz = ring[1][1] - ring[0][1]
-  const offset = 0.61 * 4096 / (TILE * Math.hypot(dx, dz))
+  const offset = screenDepth * 4096 / (TILE * Math.hypot(dx, dz))
   const [a, b] = ring.map(([x, z]) => [x - dz * offset, z + dx * offset])
   const front = rowFrame(m, a, b, -0.68)
   const { face, box, length: width } = front
   const c = width / 2
   function panel(x, y, w, h, z, color) {
-    face([[x, y, z], [x + w, y, z], [x + w, y + h, z], [x, y + h, z]], color)
+    wallPanel(front, x, y, x + w, y + h, z, color)
   }
   const top = []
   ring.forEach(([x, z], i) => {
     const wall = rowFrame(m, ring[i], ring[(i + 1) % 4], -0.68)
     const w = wall.length
     wall.face([[0, -1.4, 0], [w, -1.4, 0], [w, 5.75, 0], [0, 5.75, 0]], brick)
+    if (i === 3) aisle(wall)
     top.push([x * TILE / 4096, 5.75 - 0.68, z * TILE / 4096])
     if (i === 1 || i === 3) {
       wall.box(0, 0, -0.04, w, 0.85, 0.06, stone)
@@ -44,10 +124,10 @@ export function draw(m, { ring }) {
     strip(2, 4.33, 1.87, 0.36, 0.07)
     strip(3.45, 6.66, 0.43, 0.32, 0.04)
   }
-  // Circular or elliptical face strips, also used for archivolts.
-  function arc(x, y, rx, ry, inner, d, color, full = false, n = 18) {
+  // Elliptical half discs and archivolts.
+  function arc(x, y, rx, ry, inner, d, color, n = 18) {
     const point = (i, scale) => {
-      const a = (full ? 2 : 1) * Math.PI * i / n
+      const a = Math.PI * i / n
       return [x + Math.cos(a) * rx * scale, y + Math.sin(a) * ry * scale, d]
     }
     for (let i = 0; i < n; i++) {
@@ -57,25 +137,10 @@ export function draw(m, { ring }) {
     }
   }
   for (const x of [c - 2.67, c + 2.67]) {
-    for (const [r, d, color] of [[0.46, 0.07, stone], [0.33, 0.08, inset], [0.21, 0.09, pane]]) {
-      panel(x - r, 8.21, 2 * r, 2.04, d, color)
-      arc(x, 10.25, r, r, 0, d, color)
-    }
-    box(x - 0.48, 8.07, 0, x + 0.48, 8.22, 0.19, edge)
+    light(front, x, 8.21, 10.21, 0.19)
+    box(x - 0.27, 7.75, 0, x + 0.27, 8.1, 0.14, stone)
   }
-  const rose = 9.08
-  arc(c, rose, 1.94, 2, 0, 0.14, pane, true, 64)
-  for (const [radius, inner, d, color] of [[1.94, 0.91, 0.17, stone], [1.85, 0.97, 0.21, edge],
-    [1.75, 0.94, 0.19, inset], [0.48, 0.52, 0.22, edge], [0.37, 0.84, 0.24, inset]]) {
-    arc(c, rose, radius, radius * 1.03, inner, d, color, true, 64)
-  }
-  for (let i = 0; i < 16; i++) {
-    const a = i * Math.PI / 8
-    const pt = (x, y) => [c + x * Math.cos(a) - y * Math.sin(a),
-      rose + (x * Math.sin(a) + y * Math.cos(a)) * 1.03, 0.2]
-    face([pt(0.4, -0.07), pt(1.34, -0.04), pt(1.34, 0.04), pt(0.4, 0.07)], stone)
-    face([pt(1.34, -0.04), pt(1.68, -0.16), pt(1.68, 0.16), pt(1.34, 0.04)], stone)
-  }
+  wheel(front, c, 9.08)
 
   box(0, -0.63, 0.02, width, 0.93, 0.22, stone)
   box(0, 0.94, 0.01, width, 3.72, 0.213, inset)
@@ -116,7 +181,7 @@ export function draw(m, { ring }) {
   for (let i = 0; i < 24; i++) {
     const x = c + (i - 11.5) * 0.41
     panel(x - 0.164, 12.07, 0.328, 0.87, 0.128, inset)
-    arc(x, 12.94, 0.164, 0.205, 0, 0.128, inset, false, 8)
+    arc(x, 12.94, 0.164, 0.205, 0, 0.128, inset, 8)
     box(x - 0.216, 12.09, 0.09, x - 0.158, 12.96, 0.19, edge)
   }
   box(1.4, 13.24, -0.42, width - 1.4, 13.39, 0.24, inset)

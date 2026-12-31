@@ -1,5 +1,7 @@
 import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
+import { panel } from '../../kit/panel.js'
+import { rectReveal } from '../../kit/sash.js'
 import { wallPlan } from '../../facades.js'
 import { TILE } from '../../geo.js'
 
@@ -98,44 +100,57 @@ function crown({ face, box }) {
   }
 }
 
-// In the south face the two inner openings almost touch; the outer
-// openings stand alone. Each glazed corner turns through about 45 degrees.
+// Centre the same section on a straight wall or on either chamfer.
+function bayFrame({ face }, x, z, angle = 0) {
+  const u = Math.cos(angle), v = Math.sin(angle)
+  return {
+    face(points, ...style) {
+      face(points.map(([s, y, d]) => [x + s*u - d*v, y, z + s*v + d*u]), ...style)
+    },
+  }
+}
+
+// The darker spandrels run between continuous narrow jambs. Line each
+// opening back to the glass, keeping the structural terrace behind it.
+function bay(f, bottom, top, openings) {
+  const front = 0.21
+  rectReveal(f, -0.75, bottom, 0.75, top, { to: front, color: dark, light: [0.65, 0.84, 1, 0.75] })
+  panel(f, -0.75, bottom, -0.615, top, front, light)
+  panel(f, 0.615, bottom, 0.75, top, front, light)
+  let start = bottom
+  for (const [y, h, tint] of openings) {
+    if (start < y) panel(f, -0.615, start, 0.615, y, front, 0xc48c63)
+    rectReveal(f, -0.615, y, 0.615, h, { from: front, to: 0.04, color: sill, light: [1.12, 0.82, 0.58, 0.7] })
+    panel(f, -0.615, y, 0.615, h, 0.04, recess)
+    panel(f, -0.535, y+0.1, 0.535, h-0.1, 0.061, tint, 9.375)
+    start = h
+  }
+  panel(f, -0.615, start, 0.615, top, front, buff)
+  // Paired narrow slots above the top light also turn the corners.
+  for (const c of [-0.224,0.224]) {
+    panel(f, c-0.125, top-1.72, c+0.125, top-0.99, 0.23, recess)
+    f.face([[c-0.125,top-0.99,0.23],[c+0.125,top-0.99,0.23],[c,top-0.84,0.23]],recess)
+    panel(f, c-0.07, top-1.72, c+0.07, top-1.04, 0.25, light)
+  }
+}
+
 function park(f) {
   const { face, box } = f
-  function panel(x, y, z, w, h, color, angle = 0, glass = false) {
-    const r = w * Math.cos(angle) / 2, t = w * Math.sin(angle) / 2
-    face([[x-r,y,z-t],[x+r,y,z+t],[x+r,y+h,z+t],[x-r,y+h,z-t]], color, glass ? 9.375 : 0)
-  }
-  function window(x, y, z, tint, angle = 0) {
-    function band(b, w, h, d, color, glass) {
-      panel(x - d*Math.sin(angle), y+b, z + d*Math.cos(angle), w, h, color, angle, glass)
-    }
-    band(0,1.23,1.97,0.032,recess)
-    band(0.1,1.07,1.77,0.061,tint,true)
-    band(0.13,0.03,1.73,0.088,sill)
-    band(-0.08,1.29,0.13,0.11,sill)
-    band(1.94,1.3,0.09,0.09,light)
-  }
-  function slitPair(x, top, z) {
-    for (const c of [x-0.224,x+0.224]) {
-      panel(c,top-1.3,z+0.05,0.25,0.73,sill)
-      face([[c-0.125,top-0.57,z+0.05],[c+0.125,top-0.57,z+0.05],
-        [c,top-0.42,z+0.05]],sill)
-      panel(c,top-1.3,z+0.08,0.14,0.68,light)
-    }
-  }
-  const bays = [8.51,12.01,13.64,17.16]
-  for (const x of bays) {
-    for (const u of [x-0.72,x+0.65]) box(u,67.99,-7.63,u+0.07,83.3,-7.47,dark)
-    slitPair(x,83.32,-7.6)
-  }
+  // Only heads of the lowest lights show above the nearer shoulder.
+  const rows = [[68,68.82,0x506269]]
   for (let i = 0; i < 4; i++) {
-    const y = 70.27+i*3.065
-    const tint = i === 2 ? 0x384357 : 0x779497
-    for (const x of bays) window(x,y,-7.6,tint)
-    window(5.42,y,-8.425,tint,Math.atan2(1.65,1.56))
-    window(20.4,y,-8.425,tint,-Math.atan2(1.65,1.6))
+    const y = 70.27 + i*3.065
+    rows.push([y, y+1.97, i === 2 ? 0x384357 : 0x779497])
   }
+  for (const x of [8.51,12.01,13.64,17.16]) bay(bayFrame(f,x,-7.6),67.98,83.32,rows)
+  bay(bayFrame(f,5.42,-8.425,Math.atan2(1.65,1.56)),67.98,83.32,rows)
+  bay(bayFrame(f,20.4,-8.425,-Math.atan2(1.65,1.6)),67.98,83.32,rows)
+
+  // Beyond the notch, only two whole windows can be read on the east end
+  // of the rear wing. The broader blue light sits one step further back.
+  bay(bayFrame(f,20.12,-23.19),75.92,83.32,rows.slice(-2))
+  panel(f,18.35,83.38,20.11,85.29,-23.41,recess)
+  panel(f,18.44,83.48,20.02,85.19,-23.39,0x6a889d,9.375)
   for (const x of [9.57,11.09,14.62,16.08]) {
     box(x-0.15,67.99,-7.68,x+0.15,83.38,-7.36,light)
     box(x-0.19,80.89,-7.43,x+0.19,84.14,-7.17,dark)
@@ -145,8 +160,7 @@ function park(f) {
   box(12.7,67.94,-7.7,12.97,84.65,-7.28,light)
   box(12.53,83.74,-7.32,13.14,84.47,-7.25,sill)
   for (const x of [8.41,12.01,13.55,16.89,19.26,22.53]) {
-    slitPair(x,67.98,-7.34)
-    for (const y of [60.49,63.57]) window(x,y,-7.34,0x506269)
+    bay(bayFrame(f,x,-7.34),60.4,67.98,[[60.49,62.46,0x506269],[63.57,65.54,0x506269]])
   }
   box(3.59,60.15,-7.41,23.86,60.4,-7.11,dark)
   for (let x = 3.66; x < 23.8; x += 0.27) box(x,60.4,-7.4,x+0.095,60.59,-7.06,sill)

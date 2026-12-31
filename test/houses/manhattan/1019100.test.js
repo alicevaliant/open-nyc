@@ -41,3 +41,23 @@ test('Three shuttered heads below a dotted frieze', () => {
   for (let i = -3; i <= 3; i++) near(front(center + 0.94*i + 0.02, 9.85).depth, -0.098)
   near(front(center + 0.5, 9.85).depth, -0.055)
 })
+
+test('Three recessed upper lights have lined jambs and broad framed shutter fields', () => {
+  const section = meshProbe(points, index, detail)
+  const center = span * TILE / 8192
+  for (const x of [center - 1.89, center, center + 1.89]) {
+    for (const dx of [-0.24, 0, 0.24]) {
+      const pane = front(x + dx, 9.05)
+      assert.equal(pane.kind, 9.375)
+      near(pane.depth, 0.14)
+    }
+    for (const h of [8.95, 8.7]) near(front(x, h).depth, 0.11)
+    for (const sign of [-1, 1]) {
+      // Look across the opening between the wall plane and the inset sash.
+      near(section([x, 9.05, 0.03], [sign, 0, 0]).x, x + sign * 0.42)
+      near(front(x + sign * 0.12, 9.05).depth, 0.12)
+      near(front(x + sign * 0.65, 8.95).depth, -0.073)
+      near(front(x + sign * 0.65, 8.7).depth, -0.112)
+    }
+  }
+})

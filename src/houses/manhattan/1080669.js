@@ -2,6 +2,8 @@ import earcut from 'earcut'
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
 import { wallPlan } from '../../facades.js'
+import { panel } from '../../kit/panel.js'
+import { rectReveal } from '../../kit/sash.js'
 
 // East 104th Street. The photograph only reaches the upper slab, above the wings.
 const brick = 0x926754, shade = 0x624a41, metal = 0xc2c2b8, tar = 0x655e5b
@@ -27,40 +29,71 @@ function podium(batch, ring) {
   for (const i of earcut(points.flat())) batch.indices.push(roof[i])
 }
 
+// Read across the eight south lights, counting each half of the center pairs.
+// Rows run down from the cap. The bright cases alternate sides of the mullions.
+const cases = [[4], [1,3,5], [2,3], [5,8], [6], [4], [5,8], [6,8], [], [8]]
+
+function windowCase(f, x, b) {
+  const l = x-0.35, r = x+0.35, t = b+0.5
+  // The sill supports the inner part; the outboard underside shows from below.
+  f.face([[l,b,0.085],[r,b,0.085],[r,b,0.32],[l,b,0.32]],metal,0,0.66)
+  f.face([[l,t,-0.14],[r,t,-0.14],[r,t,0.32],[l,t,0.32]],metal)
+  for (const s of [l,r]) f.face([[s,b,-0.14],[s,b,0.32],[s,t,0.32],[s,t,-0.14]],shade)
+  panel(f,l,b,r,t,0.32,metal)
+  panel(f,l+0.1,b+0.09,r-0.1,t-0.09,0.33,0x676766)
+}
+
+function southSash(f, l, b, r, t, tint, row, first) {
+  const x = (l+r)/2, y = (b+t)/2
+  rectReveal(f,l-0.04,b-0.08,r+0.04,b,{from:0.085,to:0,color:metal,light:[0.58,0.82,1,0.74]})
+  panel(f,l-0.04,b-0.08,r+0.04,b,0.085,metal)
+
+  // Lower light steps out under the meeting rail. Return both lips to the sash.
+  panel(f,l+0.067,b+0.06,r-0.067,y-0.04,-0.14,glass[2],9.375)
+  panel(f,l+0.067,y+0.04,r-0.067,t-0.075,-0.165,tint,9.375)
+  panel(f,l,y-0.04,r,y+0.04,-0.12,metal)
+  for (const h of [y-0.04,y+0.04]) f.face([[l,h,-0.18],[r,h,-0.18],[r,h,-0.12],[l,h,-0.12]],frame)
+
+  const pair = r-l > 1.4
+  if (pair) {
+    panel(f,x-0.047,b,x+0.047,t,-0.1,metal)
+    for (const a of [x-0.047,x+0.047]) f.face([[a,b,-0.18],[a,t,-0.18],[a,t,-0.1],[a,b,-0.1]],frame)
+  }
+  if (cases[row]?.includes(first)) windowCase(f,pair ? (l+x)/2 : x,b)
+  if (pair && cases[row]?.includes(first+1)) windowCase(f,(x+r)/2,b)
+}
+
 // Local depth zero is the face of the brickwork. Cut real reveals in the
 // two visible planes, using a common pitch but different stacks.
-function elevation(face, width, stacks, wall, coolers = []) {
-  const plane = (l,b,r,t,z,color,kind=0) =>
-    face([[l,b,z],[r,b,z],[r,t,z],[l,t,z]],color,kind)
+function elevation(face, width, stacks, wall) {
+  const f = { face }
   let top = 53.95
   for (let i=0; i<12; i++) {
     const y = 52.65 - i*2.6, b = y-0.74, t = y+0.74
-    plane(0,t,width,top,0,wall)
+    panel(f,0,t,width,top,0,wall)
     top = b
     let start = 0
-    for (const [j,[x,w]] of stacks.entries()) {
+    for (const [j,[x,w,first]] of stacks.entries()) {
       const l = x-w/2, r = x+w/2
-      plane(start,b,l,t,0,wall)
+      panel(f,start,b,l,t,0,wall)
       start = r
       for (const a of [l,r]) face([[a,b,0],[a,t,0],[a,t,-0.18],[a,b,-0.18]],reveal)
       face([[l,t,0],[r,t,0],[r,t,-0.18],[l,t,-0.18]],frame)
-      face([[l,b,0.085],[r,b,0.085],[r,b,-0.18],[l,b,-0.18]],metal)
-      plane(l-0.04,b-0.08,r+0.04,b,0.085,metal)
-      plane(l,b,r,t,-0.18,frame)
-      plane(l+0.067,b+0.06,r-0.067,t-0.075,-0.165,glass[(i*5+j)%3],9.375)
-      plane(l,y-0.025,r,y+0.025,-0.12,metal)
-      if (w>1.4) plane(x-0.047,b,x+0.047,t,-0.1,metal)
-      if (coolers[i]?.includes(j)) {
-        const a = w>1.4 ? l+0.08 : x-0.35
-        face([[a,b+0.4,-0.15],[a+0.7,b+0.4,-0.15],[a+0.7,b+0.4,0.32],[a,b+0.4,0.32]],metal)
-        plane(a,b,a+0.7,b+0.4,0.32,metal)
-        plane(a+0.1,b+0.08,a+0.6,b+0.32,0.33,0x676766)
-        for (const s of [a,a+0.7]) face([[s,b,-0.15],[s,b,0.32],[s,b+0.4,0.32],[s,b+0.4,-0.15]],shade)
+      panel(f,l,b,r,t,-0.18,frame)
+      const tint = glass[(i*5+j)%3]
+      if (first) {
+        face([[l,b,0],[r,b,0],[r,b,-0.18],[l,b,-0.18]],metal)
+        southSash(f,l,b,r,t,tint,i,first)
+      } else {
+        face([[l,b,0.085],[r,b,0.085],[r,b,-0.18],[l,b,-0.18]],metal)
+        panel(f,l-0.04,b-0.08,r+0.04,b,0.085,metal)
+        panel(f,l+0.067,b+0.06,r-0.067,t-0.075,-0.165,tint,9.375)
+        panel(f,l,y-0.025,r,y+0.025,-0.12,metal)
       }
     }
-    plane(start,b,width,t,0,wall)
+    panel(f,start,b,width,t,0,wall)
   }
-  plane(0,22.42,width,top,0,wall)
+  panel(f,0,22.42,width,top,0,wall)
 }
 
 function crown({box}) {
@@ -91,8 +124,8 @@ export function draw(batch,spec) {
   face([[l,22.42,back],[r,22.42,back],[r,53.95,back],[l,53.95,back]],brick)
   const south = (p,...args) => face(p.map(([x,y,z])=>[l+x,y,front+z]),...args)
   const east = (p,...args) => face(p.map(([x,y,z])=>[r+z,y,front-x]),...args)
-  elevation(south,r-l,[[2.36,1.01],[4.63,0.98],[8.06,1.78],[11.98,1.78],[15.54,1],[17.79,1]],brick,
-    [[2],[0,2,3],[1,2,5],[3],[3,5],[],[3,5],[],[],[5]])
+  // Center, opening width and first light. Only the south face resolves the sashes.
+  elevation(south,r-l,[[2.36,1.01,1],[4.63,0.98,2],[8.06,1.78,3],[11.98,1.78,5],[15.54,1,7],[17.79,1,8]],brick)
   elevation(east,front-back,[[3.7,1.12],[8.5,1.4],[12.9,1.38],[17.2,1.34],[21.85,1.07]],0xac8168)
   box(l,53.46,back,r,53.6,front,tar)
   for (const z of [back,front]) box(l-0.08,53.82,z-0.11,r+0.08,53.98,z+0.11,frame)

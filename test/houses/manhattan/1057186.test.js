@@ -51,3 +51,24 @@ test('three recessed arches below two tiers on the projecting bay', () => {
     assert.ok(hit.depth < -0.45 && hit.depth > -0.63)
   }
 })
+
+test('two divided lights cut into the setback, separated by banded wall rather than a rail', () => {
+  for (const x of [3.65, 6.23]) {
+    for (const u of [x - 0.35, x + 0.35]) {
+      const glass = front(u, 15.18)
+      assert.equal(glass.kind, 9.375)
+      near(glass.depth, 0.76)
+    }
+    near(front(x, 15.18).depth, 0.644) // central divider
+    near(front(x + 0.35, 16).depth, 0.565) // projecting head
+  }
+  for (const x of [1.7, 4.94, 7.35]) near(front(x, 15.18).depth, 0.61)
+})
+
+test('arcade frames return inside each round head above the recessed fans', () => {
+  for (const x of [1.37, 3.89, 6.47]) {
+    near(front(x, 4.84).depth, 0.19)
+    near(front(x, 4.9).depth, 0.106)
+    near(front(x, 4.95).depth, 0)
+  }
+})

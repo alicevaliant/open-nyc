@@ -8,7 +8,7 @@ import { studiesFor } from '../../../src/study.js'
 import { indexSurface } from '../../../src/surfaces.js'
 import spec from '../../../surveys/1008847.json' with { type: 'json' }
 
-test('1 Fifth Avenue: two recessed terraces and four glazed crown rows facing the park', () => {
+function parkMesh() {
   const tile = loadHouseTile('4824-6158')
   const f = [...features(tile.building)].find((item) => item.id === spec.feature)
   const select = studiesFor('4824,6158')
@@ -30,6 +30,11 @@ test('1 Fifth Avenue: two recessed terraces and four glazed crown rows facing th
     position.set([x, h, z], i)
     if (detail[i + 2] > 9.125) panes.push([x, h, z])
   }
+  return { position, index, detail, panes }
+}
+
+test('1 Fifth Avenue: two recessed terraces and four glazed crown rows facing the park', () => {
+  const { position, index, detail, panes } = parkMesh()
   const top = indexSurface(position, index)
   const near = (actual, expected) => assert.ok(Math.abs(actual - expected) < 0.05, `${actual} vs ${expected}`)
   near(top(13, -18), 106.72)
@@ -47,4 +52,31 @@ test('1 Fifth Avenue: two recessed terraces and four glazed crown rows facing th
       assert.equal(corners.length, 2)
     }
   }
+})
+
+test('1 Fifth Avenue: lined bays continue to the shoulder and reappear beyond the notch', () => {
+  const { position, index, panes } = parkMesh()
+  const heads = panes.filter(([, h]) => h > 68 && h < 69)
+  assert.equal(heads.filter(([, , z]) => z > -7.6).length, 4 * 4)
+  for (const corner of [heads.filter(([x]) => x < 6.2), heads.filter(([x]) => x > 19.6)]) {
+    assert.equal(corner.length, 4)
+    assert.equal(corner.filter(([, , z]) => Math.abs(z + 8) < 0.05).length, 2)
+    assert.equal(corner.filter(([, , z]) => Math.abs(z + 8.77) < 0.05).length, 2)
+  }
+  const rear = panes.filter(([x, , z]) => x > 18 && z < -23)
+  assert.equal(rear.filter(([, h]) => h < 83.32).length, 2 * 4)
+  assert.equal(rear.filter(([, h]) => h > 83.32).length, 4)
+
+  // Probe from the park instead of above: the glass sits behind both the
+  // light masonry at the edge and the darker strip between the windows.
+  for (let i = 0; i < position.length; i += 3) {
+    const y = position[i + 1]
+    position[i + 1] = position[i + 2]
+    position[i + 2] = y
+  }
+  const front = indexSurface(position, index)
+  const glass = front(17.16, 71)
+  assert.ok(glass > -7.6)
+  assert.ok(front(17.84, 71) - glass > 0.12)
+  assert.ok(front(17.16, 72.8) - glass > 0.12)
 })

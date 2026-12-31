@@ -37,17 +37,17 @@
         960,
         938
       ],
-      "observed": "At the gate: 152 on the left, 150 right. Behind foliage, a red brick parapet above a dark frieze with pale discs and dark rails; three dark lintels over gridded lights with paired shutter panels. The foreground portico is well forward of this upper wall."
+      "observed": "At the gate: 152 on the left, 150 right. Behind foliage, a red brick parapet above a dark frieze with pale discs and dark rails; three dark lintels over gridded lights with paired shutter panels. On the right, a dark strip below the lintel gives way to three panes across. A fine horizontal bar and a stronger one below it span the light. The adjacent shutter has a broad inset field between dark rails. The foreground portico is well forward of this upper wall."
     }
   ],
   "fit": {
     "scope": "Partial: heads and frieze of the upper garden elevation, with laser roof on feature 291853740.",
     "ground": "USGS NY_NewYorkCity: with x along the 6.288 m front and depth d inward, 78 class-2 points at 0.35 < x < 6 and −10 ≤ d < −1 have median elevation 15.675 m (10th–90th: 15.617–15.763). Use local court grade, not the distant roadway. Model deck −0.68 m.",
     "roof": "Median heights in the first and last metre strips are approximately 25.73 and 25.27 m. Model plane 25.75 − 0.054d m. At 0.35 < x < 6 and 0.1 < d < 10.65: 187 returns, in-sample median absolute error 0.059 m; 83.4% within 0.30 m. High rear clusters not resolved. Front parapet estimated from near-edge returns around 26.24 m.",
-    "projection": "Local approximation on the upper wall only: pixel u = 328 + 57.6x, v = 70 + 56(10.58 − height). Right edge hidden; span extrapolated from left seam and central disc. Packed overlay gives disc centres at (509,111), (563,111), (617,111) versus about (510,111), (564,111), (618,110). Head centres u ≈ 400,509,618 and v ≈ 141 versus observed 402,509,618 at 140–142. Reduced lintel and shutter extent after comparison."
+    "projection": "Local approximation on the upper wall only: pixel u = 328 + 57.6x, v = 70 + 56(10.58 − height). Right edge hidden; span extrapolated from left seam and central disc. Packed overlay gives disc centres at (509,111), (563,111), (617,111) versus about (510,111), (564,111), (618,110). Head centres u ≈ 400,509,618 and v ≈ 141 versus observed 402,509,618 at 140–142. At the right light the glass starts near v = 148, with bars at v ≈ 161 and 176; fitted at 147, 161 and 175. The shutter to its left spans u ≈ 569–595 (fit 568–594), with a lower rail at v ≈ 177 (fit 176)."
   },
   "caveats": [
-    "The photo is from 2012, not a present-day observation. Branches hide part of the frieze and most of the left light. Obscured discs repeat at the visible spacing. Sills, panel divisions, colors, depths and brick bond are approximate.",
+    "The photo is from 2012, not a present-day observation. Branches hide part of the frieze and most of the left light. Obscured discs repeat at the visible spacing. Only the first two pane rows and the top shutter field are clear enough to set the pitch. The repeats below them, sill heights, colors, recess depths and brick bond are inferred.",
     "The lower windows are illustrative repetitions of the three axes, not identified openings. No claim about an entrance in this plane. The garden gate, portico, trees and numbers are outside the nominated shell and not reconstructed; side and rear faces plain.",
     "The rear part 2653453420 stays generated. The aggregate outline 2658573442 is hidden by the map. No upper part added. The measured roof replaces the 11 m map height here only."
   ]

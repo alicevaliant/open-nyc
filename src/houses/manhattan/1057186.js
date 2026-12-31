@@ -1,11 +1,14 @@
 import { rowFrame } from '../../row-frame.js'
+import { archHead } from '../../kit/arches.js'
+import { rectReveal, sashFrame } from '../../kit/sash.js'
 import { panel } from '../../kit/panel.js'
 import { TILE } from '../../geo.js'
 import { bars } from '../../kit/bars.js'
 import { trimBands } from '../../kit/trim.js'
 
 // x follows the chord of the three mapped bow faces, d increases into the lot.
-function shell({ face, box, length: w }, ring, { brow, rim, strip, cap }) {
+function shell(f, ring, { brow, rim, strip, cap }) {
+  const { face, box, length: w } = f
   const [a, , , , , tail] = ring
   const k = TILE / 4096, u = (ring[3][0] - a[0]) * k / w, v = (ring[3][1] - a[1]) * k / w
   function local([x, z], h) {
@@ -21,7 +24,8 @@ function shell({ face, box, length: w }, ring, { brow, rim, strip, cap }) {
   for (let i = 1; i < sections.length; i++) {
     const [d, h] = sections[i - 1], [e, j] = sections[i]
     const [l, r] = run(d, h), [p, q] = run(e, j)
-    if (d === e) face([l, r, q, p], wall)
+    if (d === e && h === brow) setback(f, l[0], r[0], h, j, -d)
+    else if (d === e) face([l, r, q, p], wall)
     else {
       face([l, r, q, p], slate, 5)
       for (const side of [0, 1]) face([at(d, -0.64, side), at(e, -0.64, side),
@@ -36,6 +40,32 @@ function shell({ face, box, length: w }, ring, { brow, rim, strip, cap }) {
 const wall = 0x846357, slate = 0x807a76, stone = 0xddd5c4, pale = 0xf4ecdc,
   plinth = 0xb9ad9e, joint = 0x988a7a, iron = 0x292830, dark = 0x49434a, pane = 0x544f4e
 
+// Two separate dark heads and central dividers above the bow. The cornice
+// hides the lower edges; stop the lights short of the ledge.
+function setback(f, left, right, brow, rim, z) {
+  const b = 14.53, t = 16.05, cladding = 0xc6d3da, glass = z - 0.15
+  function pier(l, r) {
+    panel(f, l, brow, r, t, z, cladding)
+    for (const y of [14.95, 15.5]) panel(f, l, y, r, y + 0.04, z + 0.012, 0x798992)
+  }
+  let edge = left
+  for (const x of [3.65, 6.23]) {
+    const l = x - 0.79, r = x + 0.79
+    pier(edge, l)
+    panel(f, l, brow, r, b, z, cladding)
+    rectReveal(f, l, b, r, t, { from: z, to: z - 0.05, color: dark })
+    panel(f, l, b, r, t, glass, 0xbed6df, 9.375)
+    sashFrame(f, l, b + 0.07, r, t - 0.12, { stiles: [0.074, glass, z - 0.05, iron] })
+    f.box(x - 0.038, b + 0.07, glass, x + 0.038, t - 0.12, z - 0.034, iron)
+    f.box(l, t - 0.12, glass, r, t, z + 0.045, iron)
+    f.box(l, b, glass, r, b + 0.07, z + 0.049, iron)
+    edge = r
+  }
+  pier(edge, right)
+  panel(f, left, t, right, rim, z, cladding)
+  for (const y of [t, 16.6, 17.15, 17.7]) panel(f, left, y, right, y + 0.04, z + 0.012, 0x798992)
+}
+
 function arcade(f) {
   const { face, box, length } = f
   panel(f, 0, -0.64, length, 2.1, 0, plinth)
@@ -43,8 +73,8 @@ function arcade(f) {
   for (let i = 0; i < 7; i++) box(6 + i * 0.15, 0.12, 0, 6.032 + i * 0.15, 1.44, 0.064, dark)
   box(0, 2.06, -0.025, length, 2.14, 0.075, stone)
   let left = 0
-  const b = 2.14, y = 4.13, w = 0.71, t = 5.62
-  for (const x of [1.37, 3.89, 6.47]) {
+  const b = 2.14, y = 4.13, w = 0.71, rise = 0.8, t = 5.62, axes = [1.37, 3.89, 6.47]
+  for (const x of axes) {
     const l = x - w, r = x + w
     panel(f, left, b, l, t, 0, stone)
     panel(f, l, b, r, y, -0.19, pane, 9.375)
@@ -55,17 +85,13 @@ function arcade(f) {
     box(l, b - 0.056, -0.2, r, b, 0.082, dark)
     box(l, y - 0.043, -0.2, r, y + 0.024, -0.095, iron)
     box(x - 0.044, b, -0.19, x + 0.044, y, -0.086, iron)
-    const point = (i, scale, z) => [x + w * scale * Math.cos(i * Math.PI / 16),
-      y + 0.8 * scale * Math.sin(i * Math.PI / 16), z]
-    for (let i = 0; i < 16; i++) {
-      const p = point(i, 1, 0), q = point(i + 1, 1, 0)
-      const a = point(i, 1, -0.19), b = point(i + 1, 1, -0.19)
-      face([p, q, [q[0], t, 0], [p[0], t, 0]], stone)
-      face([a, b, q, p], joint)
-      face([[x, y, -0.19], a, b], 0x546567, 9.375)
-      face([point(i, 1.05, 0.014), point(i + 1, 1.05, 0.014),
-        point(i + 1, 1, 0.014), point(i, 1, 0.014)], plinth)
-    }
+    archHead(f, { x, spring: y, radius: w, rise, segments: 16 }, head => {
+      head.spandrel(t, stone)
+      head.band(0, 0, 0, -0.106, joint)
+      head.band(0, -0.106, -0.062, -0.106, iron)
+      head.band(-0.062, -0.106, -0.062, -0.19, dark)
+      head.fan(-0.19, 0x546567, 9.375)
+    })
     if (x > 2) {
       box(x - 0.53, 1.57, 0, x + 0.53, 1.83, 0.29, plinth)
       for (let j = 0; j < 3; j++) panel(f, x - 0.43, 1.62 + j * 0.065, x + 0.43,
@@ -76,8 +102,16 @@ function arcade(f) {
   panel(f, left, b, length, t, 0, stone)
   for (let i = 1; i <= 10; i++) {
     const h = b + 0.327 * i
-    for (const [l, r] of h > 4.98 ? [[0, length]] : [[0, 0.66], [2.08, 3.18], [4.6, 5.76], [7.18, length]])
-      panel(f, l, h, r, h + 0.028, 0.012, joint)
+    // Above the spring the joints reach further in as the arch narrows.
+    let start = 0
+    if (h < y + rise) {
+      const half = w * Math.sqrt(1 - (Math.max(0, h - y) / rise) ** 2)
+      for (const x of axes) {
+        panel(f, start, h, x - half, h + 0.044, 0.012, joint)
+        start = x + half
+      }
+    }
+    panel(f, start, h, length, h + 0.044, 0.012, joint)
   }
   for (const x of [1.37, 6.47]) {
     box(x - 0.058, 4.96, -0.01, x + 0.058, 5.58, 0.17, iron)
@@ -96,9 +130,13 @@ function arcade(f) {
 function facet(f, opening, left) {
   const { length: w, box } = f
   box(0, 5.62, 0, w, 6.02, 0.12, plinth)
-  for (const h of [5.65, 5.99, 6.78, 10.46, 12.94]) box(0, h, -0.014, w, h + 0.084, 0.174, pale)
+  for (const h of [5.65, 5.99, 6.78, 12.94]) box(0, h, -0.014, w, h + 0.084, 0.174, pale)
   if (opening) {
     const m = w / 2 - (left ? 0.12 : 0), l = m - 0.91, r = m + 0.91
+    // Narrow stepped upright runs past both openings at the outer fold.
+    const edge = left ? 0.19 : w - 0.19
+    box(edge - 0.18, 6.86, -0.012, edge + 0.18, 13.38, 0.068, stone)
+    box(edge - 0.082, 6.86, 0.05, edge + 0.082, 13.38, 0.132, pale)
     for (const [u, v] of [[0, l], [r, w]]) panel(f, u, 5.62, v, 13.38, 0, stone)
     for (const [b, t] of [[5.62, 6.91], [9.17, 10.6], [12.67, 13.38]]) panel(f, l, b, r, t, 0, stone)
     for (const [b, t] of [[6.91, 9.17], [10.6, 12.67]]) {
@@ -148,12 +186,4 @@ export function draw(batch, { ring, fit }) {
     box(x - 0.09, 5.37, -0.015, x + 0.09, 5.65, z, plinth)
     box(x - 0.12, 5.53, 0, x + 0.12, 5.63, z + 0.05, pale)
   }
-  // Light horizontal bands behind the darker open rail above the cornice.
-  panel(f, 0, fit.brow, w, fit.rim, -0.59, 0xc6d3da)
-  for (let i = 1; i < 6; i++) {
-    const y = fit.brow + i * 0.67
-    panel(f, 0, y, w, y + 0.04, -0.571, 0x798992)
-  }
-  box(0, 15.15, -0.21, w, 15.22, -0.13, iron)
-  bars(f, { x: 0.05, count: 7, span: w - 0.1, divisions: 6 }, [[0.028, 14.215, 15.21, -0.2, -0.14, iron]])
 }

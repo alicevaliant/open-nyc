@@ -1,6 +1,7 @@
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
 import { wallPlan } from '../../facades.js'
+import { panel } from '../../kit/panel.js'
 
 const deck = 156.29, cap = 160.09, grade = -0.68
 const pitch = 3.64, head = 153.88, rows = 30
@@ -24,18 +25,47 @@ function generated(batch, a, b, height, exposed) {
   batch.quad(point(b, -2, l), point(a, -2, r), point(a, height + grade, r), point(b, height + grade, l))
 }
 
-// The 6.35 m pale end strips read separately from the continuous blue face.
-function strip({ length: w, box, face }) {
-  face([[0,cutoff,0], [w,cutoff,0], [w,deck,0], [0,deck,0]], nickel)
-  for (const x of [0, w - 0.16]) box(x, cutoff, 0, x + 0.16, deck, 0.105, silver)
+// On the left return the last light, against the curve, is about half a
+// module. Mirror that reading on the foreshortened right end, not the rear.
+function strip(f, mirror) {
+  const { length: w, box, face } = f
+  const stations = [0.12, 0.35, 0.575, 0.8, 0.915].map(x => (mirror ? 1 - x : x) * w)
+  if (mirror) stations.reverse()
+  const l = stations[0], r = stations[4], divisions = stations.slice(1, 4)
+  box(0, cutoff, 0, l, deck, 0.14, silver)
+  box(r, cutoff, 0, w, deck, 0.14, silver)
+
+  // The light uprights line up with darker joints in the pale spandrels.
+  // Carry the folds behind the ribbons; only their ends need closing.
+  let start = l
+  for (const x of divisions) {
+    const a = x - 0.035, b = x + 0.035
+    panel(f, start, cutoff, a, deck, 0, nickel)
+    for (const p of [a, b]) {
+      face([[p,cutoff,0], [x,cutoff,-0.03], [x,deck,-0.03], [p,deck,0]], 0x9eabb4)
+    }
+    for (const y of [cutoff, deck]) face([[a,y,0], [b,y,0], [x,y,-0.03]], nickel)
+    start = b
+  }
+  panel(f, start, cutoff, r, deck, 0, nickel)
   for (let j = 0; j < rows; j++) {
     const h = head - j * pitch
     const lo = h - 0.84, hi = h + 0.84
-    face([[0.16,lo,0.02], [w-0.16,lo,0.02], [w-0.16,hi,0.02], [0.16,hi,0.02]], ink, 9.375)
-    for (const y of [lo - 0.084, hi]) box(0.16, y, 0, w - 0.16, y + 0.084, 0.095, silver)
-    for (let i = 1; i < 4; i++) {
-      const x = w * i / 4
-      face([[x,lo,0.05], [x+0.055,lo,0.05], [x+0.055,hi,0.05], [x,hi,0.05]], 0x8196a7)
+    panel(f, l, lo, r, hi, 0.02, ink, 9.375)
+    // Fold the sill and head from the glass to the cladding. The jambs
+    // close the ends, so these need no concealed back or end plates.
+    for (const y of [lo - 0.084, hi]) {
+      const top = y + 0.084
+      panel(f, l, y, r, top, 0.095, silver)
+      face([[l,y,0.095], [r,y,0.095], [r,y,-0.03], [l,y,-0.03]], silver, 0, 0.56)
+      face([[r,top,0.095], [l,top,0.095], [l,top,-0.03], [r,top,-0.03]], silver, 0, 1.06)
+    }
+    for (const x of divisions) {
+      // Open backs and ends meet glass and rails.
+      panel(f, x - 0.04, lo, x + 0.04, hi, 0.09, 0x99afc0)
+      for (const p of [x - 0.04, x + 0.04]) {
+        face([[p,lo,0.02], [p,lo,0.09], [p,hi,0.09], [p,hi,0.02]], ink)
+      }
     }
   }
 }
@@ -72,7 +102,7 @@ export function draw(batch, spec) {
     const f = rowFrame(batch, a, b, grade)
     const height = i === 0 || i === 7 ? cutoff : i < 7 ? 153 - grade : deck
     generated(batch, a, b, height, i < 6 || i === 9)
-    if (i === 0 || i === 7) strip(f)
+    if (i === 0 || i === 7) strip(f, i === 7)
     else if (i < 7) collar(f, i-1)
     const w = f.length
     f.face([[0,deck,0], [w,deck,0], [w,cap,0], [0,cap,0]], silver)

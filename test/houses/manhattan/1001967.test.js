@@ -6,7 +6,7 @@ import { indexSurface } from '../../../src/surfaces.js'
 import { draw } from '../../../src/houses/manhattan/1001967.js'
 import spec from '../../../surveys/1001967.json' with { type: 'json' }
 
-test('185 West Broadway: screened entrance and low court below stepped wings', () => {
+function localMesh() {
   const mesh = new Batch()
   draw(mesh, spec)
   const { position, index, detail } = mesh.pack()
@@ -22,6 +22,11 @@ test('185 West Broadway: screened entrance and low court below stepped wings', (
     position.set([x, y, z], i)
     if (detail[i + 2] > 9.125) panes.push([x, y, z])
   }
+  return { position, index, panes }
+}
+
+test('185 West Broadway: screened entrance and low court below stepped wings', () => {
+  const { position, index, panes } = localMesh()
   const at = indexSurface(position, index)
   const close = (actual, expected) => assert.ok(Math.abs(actual - expected) < 0.02, `${actual} vs ${expected}`)
   close(at(3, -22), 21.12)
@@ -34,4 +39,26 @@ test('185 West Broadway: screened entrance and low court below stepped wings', (
   const screen = panes.filter(([x, , z]) => x > 3.2 && x < 14.5 && Math.abs(z) < 0.001)
   assert.equal(screen.length, 7 * 23 * 4)
   assert.ok(screen.some(([x, y]) => Math.abs(x - 8.03) < 0.001 && Math.abs(y - 16.22) < 0.001))
+})
+
+test('185 West Broadway: inset door lights and top-weighted transoms at the left return', () => {
+  const { position, index } = localMesh()
+  // Look straight into the elevation: indexSurface now returns frontmost projection.
+  for (let i = 0; i < position.length; i += 3) {
+    const y = position[i + 1]
+    position[i + 1] = position[i + 2]
+    position[i + 2] = y
+  }
+  const face = indexSurface(position, index)
+  for (const start of [4.04, 5.06, 6.95, 7.97]) {
+    const glass = face(start + 0.51, 1.5)
+    assert.ok(glass > -0.6 && face(start + 0.05, 1.5) > glass + 0.08)
+    assert.ok(face(start + 0.51, 0.76) > glass + 0.08)
+  }
+  for (const [lower, upper] of [[7.22, 8.24], [11.8, 12.84], [16.4, 17.5]]) {
+    const glass = face(1.6, lower - 1)
+    assert.ok(glass < -0.25 && glass > -0.35)
+    assert.ok(face(1.6, lower) > glass + 0.1 && face(1.6, upper) > glass + 0.1)
+    assert.ok(face(0.7, lower) > face(0.7, lower - 1) + 0.15)
+  }
 })

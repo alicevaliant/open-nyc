@@ -66,6 +66,29 @@ test('1080606: central south wall has recessed glazing and two projecting ribs',
   near(wall(2.34,87.2).z,0)
 })
 
+test('1080606: three continuous channels step back between punched outer files', () => {
+  for (const row of [0, 9, 17]) {
+    const y = 22.55 + 3.57 * row
+    for (const x of [2.34, 11.73]) near(wall(x, y).z, 0)
+    for (const x of [4.48, 9.33]) near(wall(x, y).z, -0.15)
+    near(wall(6.72, y).z, -0.32)
+    // The dark sash head and sill sit inside the deep slot, not on the rib faces.
+    near(wall(6.72, y - 0.62).z, -0.47)
+    near(wall(6.72, y + 1.06).z, -0.25)
+  }
+})
+
+test('1080606: a pale stepped bridge closes the slot above the last sash', () => {
+  near(wall(6.72, 87).z, -0.32)
+  near(wall(6.72, 88).z, 0.38)
+  near(wall(6.72, 90.2).z, 0.65)
+  near(wall(6.72, -0.50, true).y, 90.31)
+  for (const x of [5.61, 7.94]) {
+    near(wall(x, 89.95).z, 0.81)
+    assert.ok(wall(x, 90.2).z < 0) // Beyond the fin tip, the ray reaches the rear stack.
+  }
+})
+
 test('1080606: roof remains low outside the two retained map stacks', () => {
   near(wall(5,2,true).y,88.15)
   near(wall(10.5,12,true).y,88.15)

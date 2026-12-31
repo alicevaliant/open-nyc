@@ -1,6 +1,9 @@
 import earcut from 'earcut'
 import { TILE } from '../../geo.js'
 import { rowFrame } from '../../row-frame.js'
+import { curtainGrid } from '../../kit/curtain.js'
+import { panel } from '../../kit/panel.js'
+import { sashFrame } from '../../kit/sash.js'
 
 const silver = 0xb2c0c5, trim = 0x677c87, steel = 0x344753, dark = 0x1e303c
 const limestone = 0xd7c7b5, shadow = 0x968f85, pane = 9.375
@@ -59,21 +62,41 @@ function curtain(f) {
   }
   box(3.24, 4.04, -0.19, 14.48, 4.9, 0.085, silver)
   for (const x of joints) box(x - 0.012, 4.04, 0.083, x + 0.012, 4.9, 0.096, trim)
-  // Narrow inset corner strip and the projecting blade at its left edge.
+}
+
+function corner(f) {
+  const { box } = f
   box(0.03, 3.6, -0.86, 3.25, 19.31, -0.36, steel)
   box(0.03, 19.31, -0.86, 3.25, 21.12, -0.8, 0x738795)
-  const levels = [3.6, 4.75, 8.93, 9.32, 13.22, 13.61, 17.74, 18.1, 19.31]
-  for (let i = 1; i < levels.length; i++) {
-    const y = levels[i - 1], t = levels[i]
-    if (t - y < 1.3) box(0.08, y, -0.37, 3.25, t, -0.14, silver)
-    else {
-      box(0.1, y, -0.37, 3.24, t, -0.3, 0x49779b, pane)
-      for (let j = 1; j <= 2; j++) box(0.12, y + j * 0.91, -0.36, 3.24, y + j * 0.91 + 0.065, -0.15, silver)
-    }
-  }
-  for (const x of [0.14, 1.35, 2.54]) box(x, 4.75, -0.36, x + 0.065, 19.31, -0.12, steel)
+  // The pale return stands ahead of the blue strip. Its dark horizontal
+  // members pick up the paired rails high in each tall light.
   box(0, 3.62, -0.79, 0.17, 22.15, 0.44, silver)
-  for (const y of levels) box(0, y, -0.79, 0.31, y + 0.09, 0.46, dark)
+  box(0.17, 3.6, -0.41, 1.27, 19.31, 0.13, 0x99a9ae)
+  box(0.52, 3.62, 0.11, 0.58, 19.31, 0.25, silver)
+  // Each of the three tall lights has two transoms. The last pale
+  // band is followed by a single, much shorter strip of glazing.
+  const bottom = 3.6
+  const levels = [
+    4.84, 7.22, 8.24, 8.98,
+    9.4, 11.8, 12.84, 13.6,
+    14.04, 16.4, 17.5, 18.12,
+    18.55, 19.31,
+  ]
+  curtainGrid(f, {
+    bays: [1.30, 2.16, 3.01, 3.25], bottom, levels, z: -0.3,
+    glass: () => 0x376ba0,
+    mullion: { half: 0.03, back: -0.07, front: 0.21, color: trim },
+    rail(y, row) {
+      if (row % 4 === 0) {
+        box(1.27, levels[row - 1] ?? bottom, -0.37, 3.25, y, -0.14, silver)
+        box(0.02, y - 0.09, -0.37, 1.30, y + 0.04, 0.46, dark)
+      } else {
+        box(1.27, y - 0.035, -0.36, 3.25, y + 0.035, -0.12, silver)
+        box(0.02, y - 0.05, -0.37, 1.30, y + 0.05, 0.46, dark)
+      }
+    },
+  })
+  box(1.27, 4.44, -0.16, 3.25, 4.49, -0.11, steel)
 }
 
 function entry(f) {
@@ -84,15 +107,21 @@ function entry(f) {
   }
   box(0.17, 0, -0.7, 14.44, 4.04, -0.65, 0x39536a, pane)
   for (const start of [4.04, 6.95]) {
+    box(start, 2.22, -0.67, start + 2.04, 2.35, -0.35, trim)
     for (let i = 0; i < 2; i++) {
       const x = start + i * 1.02
-      box(x, 0, -0.64, x + 1.02, 2.22, -0.37, silver)
-      box(x + 0.09, 0.17, -0.39, x + 0.93, 2.06, -0.34, 0x213343, pane)
-      const handle = x + (i ? 0.15 : 0.87)
-      box(handle, 0.78, -0.35, handle + 0.041, 1.27, -0.23, silver)
+      sashFrame(f, x, 0, x + 1.02, 2.22, {
+        stiles: [0.1, -0.66, -0.37, silver],
+        rails: [0.16, -0.66, -0.37, silver], at: [0, 2.06], inset: 0.1,
+      })
+      panel(f, x + 0.1, 0.16, x + 0.92, 2.06, -0.49, 0x213343, pane)
+      box(x + 0.1, 0.73, -0.5, x + 0.92, 0.79, -0.34, silver)
+      const pull = x + (i ? 0.065 : 0.955)
+      box(pull - 0.02, 0.6, -0.27, pull + 0.02, 0.94, -0.23, silver)
+      for (const y of [0.6, 0.9]) box(pull - 0.02, y, -0.38, pull + 0.02, y + 0.04, -0.27, steel)
     }
   }
-  for (const y of [2.27, 2.57, 3.96]) box(3.25, y, -0.67, 14.45, y + 0.068, -0.35, trim)
+  for (const y of [2.57, 3.96]) box(3.25, y, -0.67, 14.45, y + 0.068, -0.35, trim)
   // Slatted projecting canopy and round support under the corner strip.
   for (const x of [3.58, 6.3, 9.1, 11.88, 13.55]) box(x, 3.02, -0.79, x + 0.095, 3.27, 1.6, dark)
   for (let i = 0; i < 34; i++) box(3.55 + 0.3 * i, 3.26, -0.74, 3.65 + 0.3 * i, 3.44, 1.73, silver)
@@ -107,6 +136,7 @@ export function draw(batch, spec) {
   const f = rowFrame(batch, spec.ring[0], spec.ring[1], -0.68)
   masses(f, spec.ring)
   curtain(f)
+  corner(f)
   entry(f)
   const { box, length } = f
   box(14.45, -1.3, -0.86, length, 27.7, -0.18, 0x57798c)

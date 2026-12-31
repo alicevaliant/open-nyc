@@ -69,7 +69,7 @@
         960,
         720
       ],
-      "observed": "Telephoto view up Second Avenue. Above tree cover a brown brick wall with six opening stacks: singles, two wider paired lights, singles. Pale sills and several light boxes project below dark glass. Roughly five stacks on the foreshortened bright right wall. Thin dark cap and fine rail, higher brick mass with two dark slots between pale bands and a pale open structure cut off by the upper image edge."
+      "observed": "Telephoto view up Second Avenue. Above tree cover a brown brick wall with six opening stacks: singles, two wider paired lights, singles. Pale sills, mid-height sash bars and often darker lower panes. Small bright boxes sit low in individual lights: on the right half of the first wide opening at the top, then the left halves of both wide openings one row down. Roughly five stacks on the foreshortened bright right wall. Thin dark cap and fine rail, higher brick mass with two dark slots between pale bands and a pale open structure cut off by the upper image edge."
     }
   ],
   "fit": {
@@ -246,10 +246,11 @@
         138
       ]
     ],
-    "meshCheck": "Packed vertical rays within outline on all 2,621 class 1 and 17 returns: median absolute discrepancy 0.08 m, 1,710 within 0.5 m, none missed. Includes wall and other off-roof returns; not held out."
+    "southWindows": "The six stacks give eight lights across. Bright cases about 7 × 5 pixels fit one light each. Examples near (474,118), (465,143), (503,143), (503,193) and (511,218) place them on opposite sides of the two central mullions. The model repeats the sash split and stepped sill even where obscured.",
+    "meshCheck": "Packed vertical rays within outline on all 2,621 class 1 and 17 returns: median absolute discrepancy 0.08 m, 1,708 within 0.5 m, none missed. Two rays that formerly reached the front ledge now strike projecting window boxes. Includes wall and other off-roof returns; not held out."
   },
   "caveats": [
     "Partial upper elevation only. Foliage, vehicles and street furniture conceal the wings, ground floor and lower left stacks. Generated bays on the low walls are illustrative, not surveyed openings. No inferred entrance or shops.",
-    "The bottom row, side rhythm, recess depths, rail, light projecting boxes and upper frame are approximations. No rear opening study. Grade falls about 0.21 m between outer thirds."
+    "The bottom row, side rhythm, recess and sash depths, rail, projecting boxes and upper frame are approximations. The boxes are a partial reading, especially near the branches; the photo does not establish their projection or function. No rear opening study. Grade falls about 0.21 m between outer thirds."
   ]
 }

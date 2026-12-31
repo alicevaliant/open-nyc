@@ -45,7 +45,7 @@
         500,
         667
       ],
-      "observed": "Pale narrow house just before the gap and tall building at right. Three tall, dark-framed, round-headed openings in a scored base. Two small projecting boxes below the center and right sills. A low dark barred opening at right. Dark branching brackets at the ends and a row of pale supports under a projecting patterned belt. Two canted facets, each with a baluster-like panel below two superposed dark sash openings. Heavy black bracketed cornice. A lighter horizontally banded upper volume with a dark right return rises above. Vehicles obscure the foot and left approach."
+      "observed": "Pale narrow house just before the gap and tall building at right. Three tall openings in a scored base. Dark frames follow the round heads above straight transoms; the horizontal joints meet the curves. Two small projecting boxes below the center and right sills. A low dark barred opening at right. Dark branching brackets at the ends and a row of pale supports under a projecting patterned belt. Two canted facets, each with a baluster-like panel below two superposed dark sash openings. A narrow upright follows the outer fold beside the two right sashes. Above the heavy black bracketed cornice a lighter horizontally banded volume has a dark right return. Two separate dark heads over bright fields interrupt its bands, each with a central vertical division. The left group is mostly hidden by the cornice. Vehicles obscure the foot and left approach."
     }
   ],
   "fit": {
@@ -73,11 +73,11 @@
         573
       ]
     ],
-    "controls": "Approximate wall-plane corners from upper left, including estimated grade. Project canted facets with a second depth term; compare at native size. Arch crowns near (301,462), (331,454), (364,444); upper right sash heads near (334,357) and (328,290). Packed glass reprojection within the approximate chord frame (depth column −18, −14, −.030 for metres outward) prompted a 10 cm upward correction to the lower sills and a small shift of the left upper lights. Not a camera calibration."
+    "controls": "Approximate wall-plane corners from upper left, including estimated grade. Project canted facets with a second depth term; compare at native size. Arch crowns near (301,462), (331,454), (364,444); upper right sash heads near (334,357) and (328,290). Packed glass reprojection within the approximate chord frame (depth column −18, −14, −.030 for metres outward) prompted a 10 cm upward correction to the lower sills and a small shift of the left upper lights. At 0.61 m setback the two dark heads near (307,255)–(323,242) and (335,233)–(351,220) fit roughly 1.6 m wide groups around x 3.65 and 6.23, at a common height of about 16 m. Not a camera calibration."
   },
   "caveats": [
     "The 2018 image, USGS cloud and city records need not be contemporaneous. The city lists three floors and 16.4 m; the scan separates the 14.22 m ledge from a higher volume.",
-    "Upper bow approximated by two canted faces with flat margins over a straighter lower wall, rather than copying three coarse map edges down to grade. Exact angles, relief, sash divisions, hardware and repeated ornament are estimates. No entrance inferred behind the car or along the passage.",
+    "Upper bow approximated by two canted faces with flat margins over a straighter lower wall, rather than copying three coarse map edges down to grade. Exact angles, relief, sash divisions, hardware and repeated ornament are estimates. The left upright repeats the clearer right one. The divided fields above the cornice are read as recessed lights, not an open rail; depths, lower limits and the hidden left extent are uncertain. No entrance inferred behind the car or along the passage.",
     "Rear, roof equipment, other basement openings and side openings unresolved. Roof steps follow clusters, not measured breaklines."
   ]
 }
