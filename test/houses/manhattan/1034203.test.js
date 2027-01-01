@@ -1,6 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { packHouse, outwardPoints, assertTriangleAreas, meshProbe } from '../../../support/house-mesh.js'
+import { TILE } from '../../../src/geo.js'
+import { locationLabel, streetNames } from '../../../src/wayfinding.js'
+import { loadHouseTile, packHouse, outwardPoints, assertTriangleAreas, meshProbe } from '../../../support/house-mesh.js'
 import { draw } from '../../../src/houses/manhattan/1034203.js'
 import spec from '../../../surveys/1034203.json' with { type: 'json' }
 
@@ -17,13 +19,26 @@ test('44 West 44th Street: finite nondegenerate packed faces', () => {
   assertTriangleAreas(points, index, 1e-9, 'face')
 })
 
-test('West 44th: stepped cornice, two decks, rooftop masses and open notch', () => {
+test('44 West 44th Street: the first edge faces 43rd, opposite the address side', () => {
+  const tile = loadHouseTile(spec.tile.join('-'))
+  const streets = streetNames(tile, ...spec.tile)
+  const side = (i) => {
+    const [a, b] = spec.ring.slice(i, i + 2)
+    const unit = TILE / 4096
+    const x = (a[0] + b[0]) / 2 * unit, z = (a[1] + b[1]) / 2 * unit
+    return locationLabel([streets], { x, z })
+  }
+  assert.equal(side(0), 'West 43rd Street')
+  assert.equal(side(8), 'West 44th Street')
+})
+
+test('44 West 44th Street: stepped cornice, two decks, rooftop masses and open notch', () => {
   for (const [x, d, h] of [[7, 1, 39.1], [7, 1.8, 41.65], [4, 8, 42.47], [13, 52, 42.375],
     [6, 17, 53.11], [2.6, 30, 47.195]]) near(roof(x, d).h, h)
   assert.equal(roof(12, 31), undefined)
 })
 
-test('West 44th: columned entry, recessed triple middle tier, arched gallery', () => {
+test('44 West 44th Street: columned entry, recessed triple middle tier, arched gallery', () => {
   near(front(7.48, 1.71).z, -0.88)
   near(front(6.05, 2.3).z, 0.451)
   assert.ok(front(7.69, 8.94).z > 0.74)

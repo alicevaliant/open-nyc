@@ -49,7 +49,7 @@
   ],
   "bbl": 1012590011,
   "address": "44 West 44th Street, Manhattan",
-  "identity": "BIN 1034203 matches the through lot on block 1259. The photograph identifies the building by name and shows its recessed seven-bay entrance elevation; fitted on the addressed West 44th side, not the West 45th rear. Same feature in the east tile is a buffer cut at x=4032, not a second building.",
+  "identity": "BIN 1034203 matches the through lot on block 1259. The photograph identifies the building by name and shows its recessed seven-bay entrance elevation. The modeled entrance faces West 43rd Street (ring 0–1); the opposite wall faces West 44th Street (ring 8–9). Same feature in the east tile is a buffer cut at x=4032, not a second building.",
   "sources": [
     {
       "url": "https://commons.wikimedia.org/wiki/File:Royalton-hotel.jpg",
@@ -65,7 +65,7 @@
     }
   ],
   "fit": {
-    "source": "USGS NY_NewYorkCity EPT levels 0–8; x from southwest seam along West 44th, d inward in metres. Class 2 ground median of 85 returns at 0<x<15.388 and -6<d<-1, interquartile 20.15–20.29. Viewer datum −0.68.",
+    "source": "USGS NY_NewYorkCity EPT levels 0–8; model x from southwest seam along West 43rd Street, d inward in metres. Class 2 ground median of 85 returns at 0<x<15.388 and -6<d<-1, interquartile 20.15–20.29. Viewer datum −0.68.",
     "ground": 20.23,
     "main": 42.47,
     "rear": 42.375,
@@ -121,6 +121,7 @@
     "photo": "Planar rectification of preview, top-left pixels [111,91] [320,15] [448,443] [52,521], mapped to 15.388 m span between 39.1 m cornice and estimated 8.5 m belt. Upper wings read near x 1.85/3.7 and 11.7/13.55 m; sill pitch about 3.1 m. Recess and projections adjusted separately."
   },
   "caveats": [
+    "The original reading placed the entrance on West 44th Street, but the model puts it on West 43rd. The street shown in the photograph remains unverified.",
     "The photo predates the laser sample. Approximate plinth and door below crop, inferred depths, simplified carvings and no lettering.",
     "Rear and side walls are massing only. Roof pockets and equipment suggested by local returns; middle deck mixed, simplified, not a continuous level fit. East-tile sliver retained in Geometry only."
   ]
