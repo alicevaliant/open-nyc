@@ -5,7 +5,10 @@ import { neighborhood } from '../neighborhoods.js'
 import { property } from '../park-directory.js'
 import { rideLink } from '../ride.js'
 
+export const home = places.find((place) => place.walk === 'duffy')
+
 export function linkedPlace(hash, localOnly) {
+  if (!hash && !localOnly) return home
   if (hash.startsWith('#tour=')) return tours.find((t) => t.tour === hash.slice(6))
   const shop = storefronts.find((s) => s.hash === hash)
   if (shop) return shop.stop

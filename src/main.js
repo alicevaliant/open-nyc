@@ -24,7 +24,7 @@ import { placeLabels } from './ui/labels.js'
 import { search } from './search.js'
 import shops from 'virtual:shops'
 import './park-guide.css'
-import { linkedPlace, placeLink, mapLink, namedStop, subwayLink } from './ui/links.js'
+import { home, linkedPlace, placeLink, mapLink, namedStop, subwayLink } from './ui/links.js'
 import { minimap } from './map.js'
 import './linework.css'
 
@@ -178,7 +178,7 @@ function visit(place) {
     tour.start(place.tour)
   } else jump(place.view)
 }
-$('#home').onclick = () => visit(places[0])
+$('#home').onclick = () => destination(home)
 $('#reset').onclick = () => {
   if (rail?.below) {
     releaseControls()

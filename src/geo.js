@@ -168,7 +168,7 @@ const arenaRoof = rooftop('msg-roof', 'Madison Square Garden · Roof', 'Manhatta
 arenaRoof.landing = arena
 arena.returnView = arenaRoof.view
 export const places = [
-  place('Lower Manhattan', 'Manhattan', -74.0106, 40.7055, 21, 700, 1610, 0),
+  { ...place('Lower Manhattan', 'Manhattan', -74.0106, 40.7055, 21, 700, 1610, 0), slug: 'lower-manhattan' },
   garden('needle', 'Cleopatra’s Needle · Obelisk', 3265.06, -7312.71, 276, -27, 28.54),
   garden('hamilton', 'Alexander Hamilton · East Drive', 3324.62, -7466.5, 300, -9, 31.85),
   garden('untermyer', 'Conservatory Garden · Untermyer Fountain', 4389.61, -8940.76, -61, -1, 0.58),

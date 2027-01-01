@@ -5,6 +5,17 @@ import { areas } from '../src/neighborhoods.js'
 import { properties } from '../src/park-directory.js'
 import { linkedPlace, namedStop, placeLink } from '../src/ui/links.js'
 
+test('the public entrance faces the red steps; explicit views and local addresses take priority', () => {
+  const start = linkedPlace('', false)
+  assert.equal(start.walk, 'duffy')
+  assert.equal(start, linkedPlace('#walk=duffy', false))
+  assert.equal(linkedPlace('#walk=shubert-alley', false).walk, 'shubert-alley')
+  assert.equal(linkedPlace('', true), undefined)
+  const harbor = linkedPlace('#place=lower-manhattan', false)
+  assert.equal(harbor.name, 'Lower Manhattan')
+  assert.equal(placeLink(harbor), '#place=lower-manhattan')
+})
+
 test('a fitted storefront resolves to its authored view before the generic shop parser', () => {
   for (const shop of fitted) {
     if (!shop.hash) continue

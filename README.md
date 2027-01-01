@@ -2,11 +2,13 @@
 
 Search an address in any of the five boroughs and orbit a 3D model of the block. Try **350 5th Avenue, Manhattan** for a tower or **462 1st Street, Brooklyn** for a row house. The viewer is inspired by [Open Cambridge](https://github.com/burhanazeem/open-cambridge).
 
-**[Fly over New York City](https://alicevaliant.github.io/open-nyc/)**
+**[Open New York City](https://alicevaliant.github.io/open-nyc/)**
+
+Start at the red steps in Duffy Square, in the Theater District. Drag to look around, or press **Space** to fly. Select **OpenNYC** to return to the square.
 
 | Lower Manhattan at sunset | Central Park |
 | :---: | :---: |
-| [![The harbor, One World Trade Center and Brooklyn Bridge at sunset](docs/screenshots/lower-manhattan.webp)](https://alicevaliant.github.io/open-nyc/) | [![Looking north across the lake, Bow Bridge and the park canopy](docs/screenshots/central-park.webp)](https://alicevaliant.github.io/open-nyc/#place=central-park) |
+| [![The harbor, One World Trade Center and Brooklyn Bridge at sunset](docs/screenshots/lower-manhattan.webp)](https://alicevaliant.github.io/open-nyc/#place=lower-manhattan) | [![Looking north across the lake, Bow Bridge and the park canopy](docs/screenshots/central-park.webp)](https://alicevaliant.github.io/open-nyc/#place=central-park) |
 | **Apollo Theater at night** | **Union Square subway cutaway** |
 | [![The illuminated Apollo marquee and taxis on 125th Street](docs/screenshots/apollo.webp)](https://alicevaliant.github.io/open-nyc/#walk=apollo) | [![Three subway lines and their platforms under Union Square](docs/screenshots/union-square.webp)](https://alicevaliant.github.io/open-nyc/#subway=union-square) |
 
