@@ -5,7 +5,7 @@ export function plaza(flags, grade) {
   const { face } = flags
   const g = grade
 
-  function corners(cx, cd, w, dep, rot) {
+  function corners(cx, y, cd, w, dep, rot = 0) {
     const c = Math.cos(rot),
       s = Math.sin(rot)
     return [
@@ -13,18 +13,23 @@ export function plaza(flags, grade) {
       [w / 2, -dep / 2],
       [w / 2, dep / 2],
       [-w / 2, dep / 2],
-    ].map(([x, z]) => [cx + x * c - z * s, cd + x * s + z * c])
+    ].map(([x, z]) => [cx + x * c - z * s, y, cd + x * s + z * c])
   }
 
-  function box(cx, y, cd, w, h, dep, color, kind = 0, rot = 0) {
-    const b = corners(cx, cd, w, dep, rot)
-    const t = b.map(([x, d]) => [x, y + h, d])
-    const shade = [0.94, 1.03, 0.8, 0.9]
+  // Join two rectangular sections. A shifted top makes a folding leg;
+  // nested sections at one height leave the planter open in the middle.
+  function sides(b, t, color, shade = [0.94, 1.03, 0.8, 0.9]) {
     for (let i = 0; i < 4; i++) {
       const j = (i + 1) % 4
-      face([[b[i][0], y, b[i][1]], [b[j][0], y, b[j][1]], t[j], t[i]], color, kind, shade[i])
+      face([b[i], b[j], t[j], t[i]], color, 0, shade[i])
     }
-    face(t, color, kind, 1.08)
+  }
+
+  function box(cx, y, cd, w, h, dep, color, rot = 0) {
+    const b = corners(cx, y, cd, w, dep, rot)
+    const t = b.map(([x, , d]) => [x, y + h, d])
+    sides(b, t, color)
+    face(t, color, 0, 1.08)
   }
 
   function cyl(cx, y, cd, r0, r1, h, n, color, kind = 0, cap = true, phase = 0) {
@@ -48,9 +53,10 @@ export function plaza(flags, grade) {
   function table(cx, cd) {
     const metal = 0x9ea6ac,
       dark = 0x2c3137
-    cyl(cx, g + 0.015, cd, 0.23, 0.21, 0.025, 8, dark, 0, true, 0.2)
+    cyl(cx, g, cd, 0.23, 0.21, 0.04, 8, dark, 0, true, 0.2)
     box(cx, g + 0.04, cd, 0.06, 0.67, 0.06, dark)
-    cyl(cx, g + 0.705, cd, 0.415, 0.43, 0.035, 8, metal, 0, true, 0.2)
+    cyl(cx, g + 0.705, cd, 0.415, 0.43, 0.024, 8, 0x58636e, 0, false, 0.2)
+    cyl(cx, g + 0.729, cd, 0.43, 0.414, 0.011, 8, metal, 0, true, 0.2)
   }
 
   // Red folding chairs, rotated to face their table.
@@ -65,16 +71,24 @@ export function plaza(flags, grade) {
     const frame = 0xb81b2f,
       seat = 0xd62938,
       back = 0xc42032
-    for (const lx of [-0.185, 0.185]) {
-      const [fx, fd] = at(lx, 0.16)
-      box(fx, g, fd, 0.032, 0.45, 0.032, frame, 0, rot)
-      const [bx, bd] = at(lx, -0.175)
-      box(bx, g, bd, 0.032, 0.86, 0.032, frame, 0, rot)
+    // The two rails pass alongside each other at the fold. Keep their
+    // upper ends under the solid seat, inside its walk footprint.
+    function section(x, z, h, depth = 0.032) {
+      const [u, v] = at(x, z)
+      return corners(u, g + h, v, 0.028, depth, rot)
+    }
+    for (const side of [-1, 1]) {
+      const outer = side * 0.185,
+        inner = side * 0.156
+      sides(section(outer, 0.16, 0), section(outer, -0.175, 0.44), frame)
+      sides(section(inner, -0.175, 0), section(inner, 0.16, 0.44), frame)
+      sides(section(outer, -0.175, 0.478, 0.02), section(outer, -0.175, 0.81, 0.02), frame)
     }
     const [sx, sd] = at(0, 0.005)
-    box(sx, g + 0.44, sd, 0.43, 0.038, 0.4, seat, 0, rot)
+    box(sx, g + 0.44, sd, 0.43, 0.038, 0.4, seat, rot)
     const [kx, kd] = at(0, -0.175)
-    box(kx, g + 0.58, kd, 0.43, 0.29, 0.034, back, 0, rot)
+    box(kx, g + 0.58, kd, 0.43, 0.11, 0.034, back, rot)
+    box(kx, g + 0.74, kd, 0.43, 0.13, 0.034, back, rot)
   }
 
   function seatCluster(cx, cd, angles) {
@@ -105,24 +119,21 @@ export function plaza(flags, grade) {
     for (const d0 of [-12.2, -25.2]) {
       const px = side * 5.52
       box(px, g, d0, 1.18, 0.55, 2.42, granite)
-      box(px, g + 0.55, d0, 1.24, 0.055, 2.48, rim)
-      face(
-        [
-          [px - 0.48, g + 0.61, d0 - 1.06],
-          [px + 0.48, g + 0.61, d0 - 1.06],
-          [px + 0.48, g + 0.61, d0 + 1.06],
-          [px - 0.48, g + 0.61, d0 + 1.06],
-        ],
-        soil,
-      )
+      const lip = corners(px, g + 0.605, d0, 1.24, 2.48)
+      const opening = corners(px, g + 0.605, d0, 0.96, 2.12)
+      const bed = corners(px, g + 0.56, d0, 0.96, 2.12)
+      sides(corners(px, g + 0.55, d0, 1.24, 2.48), lip, rim)
+      sides(lip, opening, rim, [1.1, 1.1, 1.1, 1.1])
+      sides(opening, bed, granite, [0.65, 0.72, 0.68, 0.75])
+      face(bed, soil)
       const greens = [0x426b3c, 0x537f48, 0x3a6136]
       for (const [i, off] of [-0.72, 0, 0.72].entries()) {
-        cyl(px, g + 0.6, d0 + off, 0.36, 0.11, 0.34 + (i % 2) * 0.06, 6, greens[i], 0, true, i)
+        cyl(px, g + 0.56, d0 + off, 0.36, 0.11, 0.38 + (i % 2) * 0.06, 6, greens[i], 0, true, i)
       }
       // Timber seat on the inner edge, carried by two dark steel brackets.
       const bx = side * 4.8
       box(bx, g + 0.455, d0, 0.37, 0.055, 2.12, wood)
-      for (const off of [-0.76, 0.76]) box(side * 4.92, g, d0 + off, 0.055, 0.45, 0.07, iron)
+      for (const off of [-0.76, 0.76]) box(side * 4.92, g, d0 + off, 0.055, 0.455, 0.07, iron)
     }
   }
 
@@ -138,16 +149,9 @@ export function plaza(flags, grade) {
       box(armX, g + 4.19, d0, 0.82, 0.075, 0.085, pole)
       const hx = px - side * 0.72
       box(hx, g + 4.16, d0, 0.54, 0.13, 0.24, head)
-      face(
-        [
-          [hx - 0.2, g + 4.153, d0 - 0.085],
-          [hx + 0.2, g + 4.153, d0 - 0.085],
-          [hx + 0.2, g + 4.153, d0 + 0.085],
-          [hx - 0.2, g + 4.153, d0 + 0.085],
-        ],
-        0xfff1c8,
-        9,
-      )
+      const lens = corners(hx, g + 4.153, d0, 0.4, 0.17)
+      sides(corners(hx, g + 4.16, d0, 0.54, 0.24), lens, 0x64676a)
+      face(lens, 0xfff1c8, 9)
     }
   }
 
