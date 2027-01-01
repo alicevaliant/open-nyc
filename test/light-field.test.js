@@ -183,3 +183,25 @@ test('the Booth spill reaches both end rows, and the north marquees stop at the 
   field.update({ x: 1530, y: 1, z: -5184 }, [], true)
   assert.deepEqual(sample(field, 1530, -5184), [0, 0, 0, 0])
 })
+
+test('Duffy lamps pick out the seats without washing out the central aisle', () => {
+  const field = lightField()
+  field.update({ x: 1586, z: -5009, y: 1 }, [], true)
+  for (const [x, z] of [[1578.93, -4993.31], [1588.44, -4989.85], [1585.28, -5010.79], [1594.79, -5007.34]]) {
+    const [r, g, b] = sample(field, x, z)
+    assert.ok(g > 100 && Math.max(r, g, b) < 255)
+  }
+  for (const [x, z] of [[1583.68, -4991.58], [1590.04, -5009.06]]) {
+    assert.ok(sample(field, x, z)[1] < 50)
+  }
+})
+
+test('the west entrance lights and both ends of the Neil Simon soffit cast warm light', () => {
+  const field = lightField()
+  for (const [x, z] of [[855, -4991], [1037, -5378], [1644, -5478], [1655, -5472]]) {
+    field.update({ x, z, y: 1 }, [], true)
+    const [r, g, b] = sample(field, x, z)
+    assert.ok(r > 60 && r > g && g > b)
+    assert.deepEqual(sample(field, x, z - 9), [0, 0, 0, 0])
+  }
+})

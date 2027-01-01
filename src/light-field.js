@@ -153,9 +153,15 @@ export function lightField() {
       pool(1596, -5025, 25, 195, 25, 44) // red steps
       pool(1611, -5046, 27, 61, 133, 162)
       pool(1614, -4998, 34, 150, 68, 82)
+      // Four small pools directly under the LED arms on the Duffy apron.
+      // Preserve the reflected screen colour in the aisle between them.
+      pool(1578.93, -4993.31, 4.6, 113, 102, 79)
+      pool(1588.44, -4989.85, 4.6, 113, 102, 79)
+      pool(1585.28, -5010.79, 4.6, 113, 102, 79)
+      pool(1594.79, -5007.34, 4.6, 113, 102, 79)
     }
-    if (p.x > 1170 && p.x < 1740 && p.z > -5400 && p.z < -4490) {
-      // West 41st–49th: the undersides of the marquees light the pavement,
+    if (p.x > 1170 && p.x < 1800 && p.z > -5600 && p.z < -4490) {
+      // West 41st–52nd: the undersides of the marquees light the pavement,
       // not just their own bulbs. Sample along the modeled lamp runs, with
       // a short throw so the opposite side of Shubert Alley stays in shade.
       function marquee(x, z, endX, endZ, count, radius = 5) {
@@ -176,6 +182,13 @@ export function lightField() {
       marquee(1536.3, -5262.7, 1550.6, -5254.6, 4) // Eugene O’Neill
       marquee(1580.1, -5254.8, 1596.4, -5245.6, 5) // Ambassador
       marquee(1596.4, -5245.6, 1599.1, -5250.2, 2, 4)
+      marquee(1643, -5478.9, 1655.6, -5471.9, 4) // Neil Simon
+    }
+    if (p.x > 720 && p.x < 1190 && p.z > -5520 && p.z < -4840) {
+      // Curved canopy at 422 W 42nd and lantern over the ivy-framed door at 433 W 47th.
+      pool(853.6, -4991.7, 4, 100, 77, 47)
+      pool(856.8, -4989.9, 4, 100, 77, 47)
+      pool(1037.38, -5378.28, 3.2, 93, 68, 38)
     }
     // Book carts under the two runs of red canvas at Broadway and E 12th.
     pool(1089, -2156, 8, 159, 74, 39)
