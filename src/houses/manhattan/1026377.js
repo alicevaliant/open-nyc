@@ -4,6 +4,7 @@ import { cappedSteps } from '../../kit/entrances.js'
 import { sweptRail } from '../../kit/profiles.js'
 import { sashFrame } from '../../kit/sash.js'
 import { dividedLight } from '../../kit/windows.js'
+import { roundel } from '../../kit/roundels.js'
 import { panel } from '../../kit/panel.js'
 import { wallPlan } from '../../facades.js'
 import { lettering } from '../../lettering.js'
@@ -12,7 +13,7 @@ const unit = TILE / 4096, white = 0xf3f1ea, cream = 0xd3cec0, grey = 0x88857e
 const brick = 0xcc6846, stone = 0x977365, lintel = 0xb89785, iron = 0x28252a
 
 function front(m, ring, f, holes) {
-  const [a, b] = ring, w = f.length, { box } = f
+  const [a, b] = ring, w = f.length, { face } = f
   const bond = wallPlan(w, 9, 1, w, 1, 1858, 'blank')
   const u = (b[0] - a[0]) * unit / w, v = (b[1] - a[1]) * unit / w
   function masonry(l, y, r, h, z = 0, light = 1) {
@@ -22,28 +23,59 @@ function front(m, ring, f, holes) {
     )
     m.quad(vertex(l, y), vertex(r, y), vertex(r, h), vertex(l, h))
   }
-  const levels = new Set([8.94, ...holes.flatMap(([, y, , h]) => [y, h])])
+  const shafts = [0.48, 4.35, 8.18, 12.05]
+  const cuts = [...holes, ...shafts.map(x => [x - 0.472, 2.28, x + 0.49, 7.49])]
+  const levels = new Set([7.776, ...cuts.flatMap(([, y, , h]) => [y, h])])
   let y = -0.55
   for (const h of [...levels].sort((a, b) => a - b)) {
     const ends = [0, w]
-    for (const [l, s, r, t] of holes) if (s <= y && h <= t) ends.push(l, r)
+    for (const [l, s, r, t] of cuts) if (s <= y && h <= t) ends.push(l, r)
     ends.sort((a, b) => a - b)
     for (let i = 0; i < ends.length; i += 2) masonry(ends[i], y, ends[i + 1], h)
     y = h
   }
-  for (const x of [0.48, 4.35, 8.18, 12.05]) {
-    box(x - 0.43, 2.28, 0, x + 0.43, 7.49, 0.115, 0x9e4736)
-    masonry(x - 0.431, 2.28, x + 0.431, 7.49, 0.124, 1.04)
-    panel(f, x + 0.43, 2.28, Math.min(x + 0.493, w), 7.49, 0.009, 0x904534)
-    panel(f, x - 0.43, 7.42, x + 0.43, 7.49, 0.132, 0x743829)
-    box(x - 0.44, 7.49, 0, x + 0.44, 7.68, 0.155, stone)
-    box(x - 0.477, 7.68, 0, x + 0.477, 7.76, 0.211, grey)
-    box(x - 0.514, 7.76, 0, x + 0.514, 7.823, 0.26, lintel)
+  for (const x of shafts) {
+    const l = x - 0.43, r = x + 0.43
+    // Narrow shaded arrises where the brickwork turns out from the wall.
+    masonry(x - 0.472, 2.28, l, 7.49, 0, 0.73)
+    masonry(r, 2.28, x + 0.49, 7.49, 0, 0.6)
+    masonry(l, 2.28, r, 7.42, 0.124, 1.08)
+    masonry(l, 7.42, r, 7.49, 0.124, 0.63)
+    for (const edge of [l, r]) {
+      face([[edge, 2.28, 0], [edge, 2.28, 0.124], [edge, 7.49, 0.124], [edge, 7.49, 0]],
+        0x9e4736, 0, edge === l ? 0.84 : 0.62)
+    }
+    capital(f, x)
   }
-  box(0, 7.82, 0, w, 8.35, 0.082, 0x843f30)
-  masonry(0, 7.865, w, 8.35, 0.093)
-  panel(f, 0, 7.776, w, 7.82, 0.086, 0x703728)
+  // The continuous brick frieze shades the gaps between the four caps.
+  masonry(0, 7.776, w, 7.89, 0, 0.52)
+  face([[0, 7.89, 0], [w, 7.89, 0], [w, 7.89, 0.093], [0, 7.89, 0.093]], 0x703728)
+  masonry(0, 7.89, w, 8.316, 0.093)
+  for (const x of [0, w]) {
+    face([[x, 7.89, 0], [x, 7.89, 0.093], [x, 8.316, 0.093], [x, 8.316, 0]], stone)
+  }
+  masonry(0, 8.316, w, 8.94)
   return bond.code
+}
+
+// The flat neck flares out on three sides to the dark underside of a pale lip.
+function capital({ face, length }, x) {
+  const section = (y, half, z) => {
+    const l = Math.max(0, x - half), r = Math.min(length, x + half)
+    return [[l, y, 0], [l, y, z], [r, y, z], [r, y, 0]]
+  }
+  let a = section(7.49, 0.43, 0.124)
+  for (const [y, half, z, color] of [
+    [7.505, 0.448, 0.16, 0x533b32], [7.68, 0.448, 0.16, lintel],
+    [7.705, 0.468, 0.188, stone], [7.73, 0.468, 0.188, cream],
+    [7.79, 0.514, 0.26, 0x5a4942], [7.835, 0.534, 0.287, stone],
+    [7.89, 0.534, 0.287, cream],
+  ]) {
+    const b = section(y, half, z)
+    for (let i = 0; i < 3; i++) face([a[i], a[i + 1], b[i + 1], b[i]], color, 0, [0.78, 1, 0.64][i])
+    a = b
+  }
+  face([[a[0][0], 7.89, 0.093], a[1], a[2], [a[3][0], 7.89, 0.093]], cream)
 }
 
 function reveal({ face }, [l, y, r, h], z) {
@@ -80,7 +112,11 @@ function light(f, hole, columns, rows, shade = false) {
     const x = l + i * (r - l) / 5
     box(x - 0.015, y, -0.04, x + 0.015, h, 0.022, color)
   }
-  for (const t of [y + 0.31, h - 0.31]) box(l, t, -0.021, r, t + 0.024, 0.037, color)
+  // Three pale straps cross the grille and end at dark wall fixings.
+  for (const t of [3.75, 4.69, 5.64]) {
+    box(l - 0.045, t - 0.014, 0.008, r + 0.045, t + 0.014, 0.044, cream)
+    for (const a of [l - 0.03, r + 0.03]) box(a - 0.021, t - 0.025, 0, a + 0.021, t + 0.025, 0.063, grey)
+  }
 }
 
 function basement(f, hole) {
@@ -172,7 +208,7 @@ function entrance(f, hole, tablet) {
 }
 
 function steps(f) {
-  const { box, face } = f
+  const { box } = f
   // Break the projecting belt at the landing. Each lighter nosing caps,
   // rather than overlaps, the top of its dark riser.
   box(0, 2.05, 0, 4.86, 2.28, 0.192, stone)
@@ -199,11 +235,33 @@ function steps(f) {
       upright(z, y, i === 11 ? 0.035 : 0.019)
     }
   }
+  fence(f)
+}
+
+function fence(f) {
+  const { box, face } = f
+  function point(x, y, half, top) {
+    const base = [[x - half, y, 3.505 - half], [x + half, y, 3.505 - half],
+      [x + half, y, 3.505 + half], [x - half, y, 3.505 + half]]
+    for (let i = 0; i < 4; i++) face([base[i], base[(i + 1) % 4], [x, top, 3.505]], iron)
+  }
   for (const h of [0.22, 1.08]) box(0.03, h, 3.48, 4.87, h + 0.04, 3.53, iron)
   for (let i = 0; i < 32; i++) {
     const x = 0.056 + i * 0.154
     box(x - 0.013, -0.33, 3.49, x + 0.013, 1.24, 3.52, iron)
-    face([[x - 0.032, 1.24, 3.52], [x + 0.032, 1.24, 3.52], [x, 1.345, 3.52]], iron)
+    point(x, 1.24, 0.016, 1.345)
+    if (i === 31) break
+    // Short points between the long ones; paired bows beneath the rail.
+    point(x + 0.077, 1.12, 0.014, 1.2)
+    for (const offset of [0.04, 0.114]) {
+      roundel(f, { x: x + offset, y: 1.085, segments: 8, scaleX: 0.61 }, ({ band }, j) => {
+        if (j < 4) return
+        band(0.071, 3.516, 0.054, 3.516, iron)
+        band(0.054, 3.516, 0.054, 3.494, iron)
+        band(0.054, 3.494, 0.071, 3.494, iron)
+        band(0.071, 3.494, 0.071, 3.516, iron)
+      })
+    }
   }
 }
 

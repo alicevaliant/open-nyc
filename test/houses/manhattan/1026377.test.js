@@ -52,6 +52,42 @@ test('432 West 44th: double grid, pilaster caps and a recessed central tablet ab
   close(top(6.2, -3.74).y, 0.19)
 })
 
+test('straps stand off the grilles and return to fixings on the brickwork', () => {
+  for (const [l, r] of [[1.79, 3], [9.56, 10.71]]) {
+    for (const y of [3.75, 4.69, 5.64]) {
+      close(front((l + r) / 2, y).d, -0.044)
+      for (const x of [l - 0.03, r + 0.03]) {
+        close(front(x, y).d, -0.063)
+        close(front(x, y - 0.04).d, 0)
+      }
+    }
+  }
+})
+
+test('four pilaster necks flare toward the cap lips beneath the continuous brick frieze', () => {
+  for (const x of [0.48, 4.35, 8.18, 12.05]) {
+    close(front(x, 7.6).d, -0.16)
+    close(front(x, 7.76).d, -0.224)
+    close(front(x, 7.86).d, -0.287)
+    close(front(x, 7.95).d, -0.093)
+  }
+  close(front(3.84, 7.6).d, 0)
+  close(front(3.84, 7.86).d, -0.287)
+  close(front(3.5, 7.86).d, 0)
+})
+
+test('fence has alternating tapered points above, open iron bows below', () => {
+  const picket = 0.056 + 8 * 0.154
+  const fence = (x, y) => hit([x, y, -4], [0, 0, 1])
+  close(fence(picket, 1.2925).d, -3.513)
+  close(fence(picket + 0.077, 1.16).d, -3.512)
+  assert.ok(fence(picket + 0.077, 1.23).d > -1)
+  for (const offset of [0.04, 0.114]) {
+    close(fence(picket + offset, 1.022).d, -3.516)
+    assert.ok(fence(picket + offset, 1.06).d > -1)
+  }
+})
+
 test('each door row has four recessed fields with mitred lips and sloping head returns', () => {
   for (const [y, head] of [[2.8, 3.115], [3.7, 4.57], [5.1, 5.53]]) {
     for (const x of [5.53, 5.96, 6.53, 6.96]) {
@@ -92,4 +128,10 @@ test('finite nondegenerate packed faces and furniture clear of the curb', () => 
   assert.ok(index.length < 30000)
   for (const p of points) assert.ok(p.z > -3.91 && p.y >= -0.601 && p.y < 11.88)
   assertTriangleAreas(points, index, 1e-9, 'triangle')
+  const faces = new Set()
+  for (let i = 0; i < index.length; i += 3) {
+    const key = Array.from(index.subarray(i, i + 3), j => points[j].toArray().join(',')).sort().join(';')
+    assert.ok(!faces.has(key), `duplicate triangle ${i / 3}`)
+    faces.add(key)
+  }
 })
