@@ -21,13 +21,21 @@ export function draw(m, spec) {
   // The offset nave rises from a pair of low aisle decks; neither small
   // map part behind the west or east end belongs to this roof mesh.
   const rear = [[-0.137, -30.596], [23.555, -30.99]]
-  const plan = [[0, -0.55], [length, -0.55], rear[1], rear[0]]
+  // Stop the aisle shell behind the recessed bays, not across their lights.
+  const recess = -1.8
+  const plan = [[0, recess], [length, recess], rear[1], rear[0]]
   face(plan.map(([x, z]) => [x, 10.36, z]), slate)
-  for (let i = 0; i < 4; i++) {
+  for (let i = 1; i < 4; i++) {
     const [x, z] = plan[i], [r, d] = plan[(i + 1) % 4]
     face([[x, -0.5, z], [r, -0.5, d], [r, 10.36, d], [x, 10.36, z]], wall)
   }
-  box(0, 10.3, -26, 8.55, 11.62, -0.1, wall)
+  panel(0, -0.5, length, 8.58, -0.55, wall)
+  for (const x of [0, length]) {
+    face([[x, -0.5, 0], [x, -0.5, recess], [x, 8.58, recess], [x, 8.58, 0]], wall)
+  }
+  box(0, 10.3, -26, 8.55, 11.62, -5, wall)
+  box(12.4, 8.56, recess, 18.88, 10.36, -0.55, wall)
+  box(23.78, 8.56, recess, length, 10.36, -0.55, wall)
   box(11.9, 10.3, -30.8, 19.1, 11.18, -26, wall)
   const { ridge, axis, drift, slope } = spec.fit.nave
   const eave = ridge - slope * 3.25
@@ -86,7 +94,7 @@ export function draw(m, spec) {
   brick(x - 2.74, 8.58, x + 2.74, 17.65, -0.08)
   for (const [l, r] of [[0, x - 2.06], [x + 2.06, length]]) {
     box(l, -0.35, -0.3, r, 1.58, 0.045, stone)
-    box(l, 8.32, -0.2, r, 8.63, 0.077, stone)
+    box(l, 8.32, recess, r, 8.63, 0.077, stone)
   }
   arch(x, 0.78, 5.15, 7.72, 2.06, 0.17, shade, 0.22, stone, -0.32)
   arch(x, 0.78, 5.04, 7.43, 1.91, 0.04, glass, 0.15, pale, -0.3)
@@ -100,11 +108,16 @@ export function draw(m, spec) {
     for (const y of [1.06, 2.32]) panel(cx - 0.56, y, cx + 0.56, y + 1.1, -0.13, 0x653726)
     box(x + s * 0.18 - 0.035, 1.88, -0.13, x + s * 0.18 + 0.035, 2.5, -0.035, 0xd0a054)
     panel(cx - 0.57, 4.09, cx + 0.57, 4.41, -0.14, 0x736654, 9.375)
+    // Return the gablet to the recessed wall. Seat each ornament on the
+    // slope itself: a fixed horizontal pitch left the upper ones floating.
+    const outer = x + s * 2.3, inner = x + s * 2.13
+    face([[x, 9.56, 0.39], [outer, 5.2, 0.39], [inner, 5.2, 0.39], [x, 9.21, 0.39]], stone)
+    face([[x, 9.56, -0.39], [outer, 5.2, -0.39], [outer, 5.2, 0.39], [x, 9.56, 0.39]], stone)
+    face([[x, 9.21, -0.39], [inner, 5.2, -0.39], [inner, 5.2, 0.39], [x, 9.21, 0.39]], shade)
     for (let i = 0; i < 7; i++) {
-      const dx = s * (2.2 - 0.29 * i), y = 5.46 + 0.59 * i
-      box(x + dx - 0.09, y, 0.18, x + dx + 0.09, y + 0.22, 0.54, pale)
+      const y = 5.46 + 0.59 * i, cx = x + (outer - x) * (9.56 - y) / (9.56 - 5.2)
+      box(cx - 0.09, y, 0.18, cx + 0.09, y + 0.22, 0.54, pale)
     }
-    face([[x, 9.56, 0.39], [x + s * 2.3, 5.2, 0.39], [x + s * 2.13, 5.2, 0.39], [x, 9.21, 0.39]], stone)
   }
   for (let i = 0; i < 5; i++) box(x - 2, -0.26, -0.4, x + 2, 0.17 * (i + 1), 1.32 - i * 0.29, stone)
   trefoil(x, 8.32, 0.51, 0.21)
@@ -165,8 +178,8 @@ export function draw(m, spec) {
   for (let j = 0; j < 9; j++) box(7 + 0.25 * j, 5.32, 0.05, 7.11 + 0.25 * j, 5.51, 0.18, stone)
   // Front attic roofs above the recessed flanks. The two retained inner
   // map polygons intersect these at the back, not the opening planes.
-  for (const [l, r, z, y] of [[0, 7.65, -0.08, 11.55], [7.65, 12.4, -1.8, 11.6], [18.88, 23.78, -1.8, 11.6]]) {
-    if (l > 0) box(l, 8.56, -5, r, y, z, wall)
+  for (const [l, r, z, y] of [[0, 7.65, -0.08, 11.55], [7.65, 12.4, recess, 11.6], [18.88, 23.78, recess, 11.6]]) {
+    box(l, 8.56, -5, r, y, z, wall)
     box(l, y - 0.13, z - 0.3, r, y + 0.07, z + 0.2, stone)
     face([[l, y, z], [r, y, z], [r, 13.56, -3.43], [l, 13.56, -3.43]], slate)
     face([[l, 13.56, -3.43], [r, 13.56, -3.43], [r, y, -5.1], [l, y, -5.1]], slate)

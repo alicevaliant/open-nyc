@@ -138,7 +138,7 @@
   },
   "caveats": [
     "The file title says 239; the matched city footprint and tile address point give 241. The current caption and EXIF identify West 49th; an older transfer note mentions 48th. Date is camera EXIF; original upload was 16 March 2008.",
-    "Only the south elevation and main roof profile are fitted. Edge bays are foreshortened; door leaves, carved profiles, reveals, step run and heights of finials are approximations. Closed leaves stand for the dark open central doors. The upper left and recessed flanks are simplified. Rear, side and low roof transitions are schematic.",
+    "Only the south elevation and main roof profile are fitted. Edge bays are foreshortened; door leaves, carved profiles, reveals, step run and heights of finials are approximations. Closed leaves stand for the dark open central doors. The upper left and recessed flanks are simplified. Bay recess depths and the seating of the gablet ornaments are inferred. Rear, side and low roof transitions are schematic.",
     "Both inset rings of 524889980 remain generated. Their 5 m map heights are raised to the 18.2 m city height in the renderer and may protrude behind the lower wings. No other part of the shared feature is changed."
   ]
 }
