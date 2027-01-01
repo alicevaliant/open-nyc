@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { loadHouseTile, rotatedPoints, assertTriangleAreas } from '../../../support/house-mesh.js'
+import { loadHouseTile, rotatedPoints, assertTriangleAreas, meshProbe } from '../../../support/house-mesh.js'
 import { Ray, Vector3 } from 'three'
 import { Batch, features } from '../../../src/tiles.js'
 import { studiesFor } from '../../../src/study.js'
@@ -22,7 +22,7 @@ for (const f of features(tile.building)) {
 assert.equal(parts.length, 1)
 const batch = new Batch()
 parts[0](batch)
-const { index, position } = batch.pack()
+const { index, position, detail } = batch.pack()
 const points = rotatedPoints(position, spec.ring)
 
 function first(origin, direction) {
@@ -62,4 +62,39 @@ test('1015277 silver fins project past thin divisions and align with the photogr
     const scale = 1 + k*(dx*dx + dy*dy)/100000
     assert.ok(Math.hypot(165 + dx*scale - u, 314 + dy*scale - v) < 6)
   }
+})
+
+const probe = meshProbe(points, index, detail)
+const face = (x, y) => probe([x, y, 1], [0, 0, -1])
+
+test('1015277 lobby: warm full-height glass behind four bright blades, between two narrow end lights', () => {
+  for (const x of [1.7, 3.6, 6.3]) {
+    for (const y of [0.35, 1.6, 2.9, 3.8]) close(face(x, y).kind, 9.25)
+    close(face(x, 1.6).z, 0.021)
+    // The transom has an underside, not a floating stripe above the glass.
+    close(probe([x, 3, 0.032], [0, 1, 0]).y, 3.06)
+  }
+  for (const x of spec.fit.seams) close(face(x, 1.6).z, 0.19)
+  for (const x of [0.4, 7.9]) close(face(x, 1.6).kind, 9.375)
+})
+
+test('1015277 north crown: dark strip is set back with lined ends and head', () => {
+  close(face(0.3, 84).z, 0)
+  close(face(4, 84).z, -0.155)
+  close(face(4, 85.4).z, 0)
+  close(probe([4, 84, -0.08], [-1, 0, 0]).x, 0.62)
+  close(probe([4, 84, -0.08], [0, 1, 0]).y, spec.fit.rim - 1.11)
+})
+
+test('1015277 no repeated triangles in packed sections', () => {
+  const triangles = new Set()
+  for (let i = 0; i < index.length; i += 3) {
+    const vertices = []
+    for (let j = i; j < i + 3; j++) {
+      const offset = 3 * index[j]
+      vertices.push(position.subarray(offset, offset + 3).join(','))
+    }
+    triangles.add(vertices.sort().join('/'))
+  }
+  assert.equal(triangles.size, index.length / 3)
 })

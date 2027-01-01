@@ -23,6 +23,49 @@ function halfHeight(center, high, dark, front) {
 // First wide bay alone: the pale division falls on the second mullion.
 const splitRows = new Set([71.1, 82.3, 87.6, 93, 173.1, 176.6])
 
+// Pale patches in the rectified park view. Each row lists the vertical
+// portion of the light (bottom to top), then half-open pane runs counted
+// from the south. Only the exposed bays are read through the reflections.
+const lowerLights = [[16, 19], [21, 24], [26, 29], [31, 34], [36, 39]]
+const lightRuns = new Map([
+  [38.1, [0, 0.7, lowerLights]],
+  [43.6, [0, 0.7, lowerLights]],
+  [49.1, [0, 0.7, [[16, 19], [21, 24], [26, 29], [36, 39]]]],
+  [54.6, [0.64, 1, [[16, 19], [31, 33], [37, 39]]]],
+  [76.9, [0.26, 1, [[0, 2], [3, 4], [6, 9]]]],
+  [98, [0, 0.43, [[12, 14], [15, 18]]]],
+  [102.8, [0, 0.78, [[2, 5]]]],
+  [139.2, [0.24, 1, [[7, 8], [12, 15]]]],
+  [143.1, [0.25, 1, [[0, 3], [8, 10], [13, 17], [19, 20]]]],
+])
+
+function ribbon(frame, row, pitch, y, t, depth, glass, warm) {
+  const [bottom, top, runs] = lightRuns.get(row)
+  const low = y + bottom * (t - y), high = y + top * (t - y)
+  const step = depth - 0.08
+  let last = 0
+  for (const [a, b] of runs) {
+    const l = a * pitch / 5, r = b * pitch / 5
+    if (l > last) panel(frame, last, y, l, t, depth, glass, 9.375)
+    if (bottom > 0) panel(frame, l, y, r, low, depth, glass, 9.375)
+    if (top < 1) panel(frame, l, high, r, t, depth, glass, 9.375)
+    rectReveal(frame, l, low, r, high, { from: depth, to: step, color: joint })
+    panel(frame, l, low, r, high, step, row < 60 ? 0x6d999f : 0x9fc9c6, 9.375)
+    last = r
+  }
+  if (warm) {
+    panel(frame, pitch, y, frame.length, t, depth, 0xaf9171, 9.375)
+    // Fine divisions stand out light against the warm row, not the dark run above.
+    for (let i = 6; i < 40; i++) {
+      if (i % 5 === 0) continue
+      const x = i * pitch / 5
+      frame.box(x - 0.055, y, 0.04, x + 0.055, t, 0.105, rail)
+    }
+  } else {
+    panel(frame, last, y, frame.length, t, depth, glass, 9.375)
+  }
+}
+
 function curtain(frame, fit, bays, front) {
   const { box, length } = frame
   const pitch = length / bays
@@ -49,9 +92,8 @@ function curtain(frame, fit, bays, front) {
     if (depth) {
       rectReveal(frame, 0, y, length, t, { to: depth, color: joint, light: [1.1, 0.95, 0.95, 0.95] })
     }
-    if (front && warm) {
-      panel(frame, 0, y, pitch, t, depth, glass, 9.375)
-      panel(frame, pitch, y, length, t, depth, 0xaf9171, 9.375)
+    if (front && lightRuns.has(center)) {
+      ribbon(frame, center, pitch, y, t, depth, glass, warm)
     } else {
       panel(frame, 0, y, length, t, depth, glass, 9.375)
     }

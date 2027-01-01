@@ -98,7 +98,7 @@
     "reading": "Plane fit from corners and lower outer mullion crossings, with radial correction about (165,314) to approximate bowed lines. Raised lobby head from 3.9 to 4.15 m and adjusted outer post spacing. Interior post checks in preview pixels at (175,500), (173,412), (205,316). Upper rhythm regularized to the compressed rail pattern, not a floor survey."
   },
   "caveats": [
-    "Only the north elevation is photo-fitted. Return spacing, hidden faces, projected depths, tint and lobby divisions inferred. Not an interior study.",
+    "Only the north elevation is photo-fitted. Return spacing, hidden faces, projected depths (including the crown setback), tint and lobby divisions inferred. Warm lobby lighting at night is illustrative. Not an interior study.",
     "Only feature 2833537640. The 25 m base 2586461490 stays generated; envelope 18605670 is suppressed by the tile. Scan capture date not verified against the 2019 view."
   ]
 }

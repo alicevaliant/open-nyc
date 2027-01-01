@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { packHouse } from '../../../support/house-mesh.js'
+import { assertTriangleAreas, packHouse } from '../../../support/house-mesh.js'
 import { Ray, Vector3 } from 'three'
 import { TILE } from '../../../src/geo.js'
 import { draw } from '../../../src/houses/manhattan/1087119.js'
@@ -79,4 +79,30 @@ test('The roof spans the east strip and shoulders but not the separate center or
   for (const x of [4, 30, 57]) assert.equal(roof(x, 38), undefined)
   assert.equal(roof(30, 25), undefined)
   assert.ok(index.length < 12000 * 3 && position.every(Number.isFinite))
+  assertTriangleAreas(points, index, 1e-9)
+})
+
+test('Pale light groups: low dark heads reverse above, and the taller ribbon has a bright central triplet', () => {
+  const pane = span * unit / 40
+  const at = (i, y) => front((i + 0.5) * pane, y)
+  const depth = (i, y, z) => {
+    const p = at(i, y)
+    assert.equal(p.kind, 9.375)
+    assert.ok(Math.abs(p.z - z) < 0.002, `pane ${i} at ${y}: ${p.z}`)
+  }
+  for (const y of [38.1, 43.6, 49.1]) {
+    depth(22, y - 0.6, -0.2)
+    depth(22, y + 1.1, -0.12)
+    depth(20, y - 0.6, -0.12)
+  }
+  depth(17, 55.5, -0.2)
+  depth(17, 54, -0.12)
+  for (let i = 5; i < 10; i++) depth(i, 76.9, i > 5 && i < 9 ? -0.2 : -0.12)
+  depth(3, 102.8, -0.2)
+  depth(1, 102.8, -0.12)
+  assert.ok(front(8 * pane, 102.8).z > 0.1)
+  assert.ok(front(8 * pane, 165.8).z < 0.07)
+  depth(7, 139.2, -0.08)
+  depth(7, 143.1, 0)
+  depth(8, 143.1, -0.08)
 })
