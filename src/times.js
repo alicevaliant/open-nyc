@@ -131,6 +131,8 @@ function poster(f, x, y, w, h, title, bottom, top, accent) {
       )
     }
     screenText(f, title, x, y + h * 0.61, 0.87, w * 0.77, h * 0.3, white, 1.25)
+    // Center the optional night mark below the sharps on the fifth ivory key.
+    return () => eyeScreen(f, x - 6 * key, y + h * 0.065, key * 0.43)
   } else if (title === 'TIMES') {
     // The two-line masthead of the north tower. Radial fan of light.
     const cy = y + h * 0.73
@@ -147,7 +149,6 @@ function poster(f, x, y, w, h, title, bottom, top, accent) {
     disc(x, cy, 0.94, radius, 0xffffff)
     screenText(f, title, x, y + h * 0.306, 0.87, w * 0.9, h * 0.162, white, 1.3)
     screenText(f, 'SQUARE', x, y + h * 0.146, 0.87, w * 0.9, h * 0.12, accent)
-    return () => eyeScreen(f, x, cy, radius * 0.37)
   } else if (title === 'MOON' || title === 'CITY') {
     const cy = y + h * 0.45
     disc(x, cy, 0.83, r * 0.27, accent)
@@ -190,7 +191,7 @@ function poster(f, x, y, w, h, title, bottom, top, accent) {
 function northEnd(wall) {
   const f = wall(3553, 1083, 3591, 1099)
   const x = f.span / 2
-  const drawEye = poster(f, x, 19.7, 17.62, 19, 'TIMES', 0x581668, 0x151a77, aqua)
+  poster(f, x, 19.7, 17.62, 19, 'TIMES', 0x581668, 0x151a77, aqua)
   poster(f, x, 39.8, 17.62, 22.2, 'FIZZ', 0x0789b8, 0xa9f1e8)
   poster(f, x, 63.2, 17.09, 20, 'CITY', 0x3310ae, 0x061545, pink)
   for (const y of [18.4, 39, 62.3, 83.5]) {
@@ -236,9 +237,11 @@ function northEnd(wall) {
     }
   }
   const base = wall(3548, 1105, 3570, 1118)
-  for (const side of [base, wall(3557, 1085, 3548, 1105), wall(3570, 1118, 3584, 1096)]) {
+  const jazz = (side) =>
     poster(side, side.span / 2, 6.25, side.span - 0.35, 10.6, 'JAZZ', 0x400936, 0xf03c48, gold)
-  }
+  jazz(base)
+  const drawEye = jazz(wall(3557, 1085, 3548, 1105))
+  jazz(wall(3570, 1118, 3584, 1096))
   for (const y of [5.66, 17.16]) {
     base.panel(base.span / 2, y, 1.42, base.span + 1.12, 0.51, ink, 1.55)
     base.panel(base.span / 2, y + 0.15, 1.46, base.span + 1, 0.14, gold, 0, glow)

@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { gunzipSync } from 'node:zlib'
 import { Vector3 } from 'three'
-import { assertTriangleAreas } from '../support/house-mesh.js'
+import { assertTriangleAreas, depthHit } from '../support/house-mesh.js'
 import { walkSurface } from '../src/blocks.js'
 import { indexSurface } from '../src/surfaces.js'
 import { places, TILE } from '../src/geo.js'
@@ -234,7 +234,7 @@ test('plaza furniture has no stretched faces across the apron or suspended rails
   assert.ok(panels > 500)
 })
 
-test('only the night range adds the eye to the white sunburst over Duffy Square', () => {
+test('the night mark is around the corner, hidden from the Red Steps', () => {
   const points = []
   eyeScreen(
     {
@@ -255,20 +255,34 @@ test('only the night range adds the eye to the white sunburst over Duffy Square'
   const night = new Set(index.subarray(batch.dayCount))
   assert.equal(night.size, points.length)
   assert.ok(index.subarray(0, batch.dayCount).every((i) => !night.has(i)))
-  const cx = (Math.hypot(38, 16) * unit) / 2
+  const center = new Vector3(1608.202, 6.939, -5068.732)
   let width = 0
   for (let i = 0; i < position.length; i += 3) {
     const eye =
       detail[i + 2] === monitor && tint[i] === 131 && tint[i + 1] === 134 && tint[i + 2] === 158
     assert.equal(eye, night.has(i / 3))
     if (!eye) continue
-    assert.ok(position[i + 2] < -5060 && position[i] > 1610 && position[i] < 1620)
     close(detail[i + 1], position[i + 1])
-    assert.ok(Math.hypot(detail[i] - cx, detail[i + 1] - 33.57) < 0.7)
-    width = Math.max(width, 2 * Math.abs(detail[i] - cx))
+    const vertex = new Vector3().fromArray(position, i)
+    assert.ok(vertex.distanceTo(center) < 0.18)
+    width = Math.max(width, 2 * Math.hypot(vertex.x - center.x, vertex.z - center.z))
   }
-  // Still legible under magnification, but less than a third of the white disc.
-  assert.ok(width > 1.3 && width < 1.42)
+  assert.ok(width > 0.33 && width < 0.35)
+
+  // Test the opaque geometry, not just the direction of the starting camera.
+  const mesh = Array.from({ length: position.length / 3 }, (_, i) =>
+    new Vector3().fromArray(position, i * 3),
+  )
+  function visible(x, y, z) {
+    const origin = new Vector3(x, y, z)
+    const direction = center.clone().sub(origin).normalize().toArray()
+    const hit = depthHit(mesh, index.subarray(0, batch.dayCount), detail, [x, y, z], direction)
+    return !hit || hit.distance > origin.distanceTo(center)
+  }
+  assert.ok(visible(1599.85, 1.008, -5072.49))
+  assert.ok(!visible(1586.12, 1.008, -5009.87))
+  assert.ok(!visible(1596.41, 3.186, -5032.77))
+  assert.ok(!visible(3529 * unit, 5.91, (1143 - 12288) * unit))
   function close(a, b) {
     assert.ok(Math.abs(a - b) < 1e-5)
   }

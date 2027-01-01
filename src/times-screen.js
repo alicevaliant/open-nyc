@@ -5,7 +5,7 @@ export const monitor = 9.0625
 // across both axes, with a 52-unit stroke and round joins at the two tips.
 export function eyeScreen({ face }, x, y, radius) {
   const scale = radius / 455
-  const point = (a, b) => [x + a * scale, y + (b - 8) * scale, 0.99]
+  const point = (a, b) => [x + a * scale, y + (b - 8) * scale, 0.838]
   const draw = (points) => face(points, 0x83869e, monitor)
   for (const side of [-1, 1]) {
     for (const half of [-1, 1]) {
