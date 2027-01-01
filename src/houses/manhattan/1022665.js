@@ -1,6 +1,8 @@
 import earcut from 'earcut'
 import { rowFrame } from '../../row-frame.js'
 import { panel } from '../../kit/panel.js'
+import { roundel } from '../../kit/roundels.js'
+import { turned } from '../../kit/profiles.js'
 
 // Coordinates here are (across, depth) from the west corner on W 46th.
 function block({ face }, points, base, top, tint) {
@@ -65,18 +67,31 @@ function rose(f) {
   rim(f, x, y, 3.71, 3.86, 0.14, 0.27, shade)
   rim(f, x, y, 3.86, 3.98, 0.27, 0.28, cap)
   rim(f, x, y, 3.98, 4.1, 0.28, 0.1, stone)
-  rim(f, x, y, 1, 1.2, 0.16, 0.3, cap)
+  rim(f, x, y, 1, 1.2, 0.14, 0.3, cap)
+  rim(f, x, y, 1.2, 1.2, 0.3, 0.14, shade)
   for (let i = 0; i < 16; i++) {
     const a = i * Math.PI / 8
-    rim(f, x + 0.97 * Math.cos(a), y + 0.97 * Math.sin(a), 0, 0.09, 0.31, 0.31, stone)
+    roundel(f, { x: x + 0.97 * Math.cos(a), y: y + 0.97 * Math.sin(a), segments: 10 }, ring => {
+      ring.disc(0.09, 0.31, stone)
+      ring.band(0.09, 0.31, 0.09, 0.14, shade)
+    })
+  }
+  // Return both sides of each tapered spoke and scallop to the glass.
+  const back = ([u, v]) => [u, v, 0.14]
+  function rib(a, b, c, d, color) {
+    f.face([a, b, c, d], color)
+    f.face([a, b, back(b), back(a)], shade)
+    f.face([c, d, back(d), back(c)], shade)
   }
   for (let i = 0; i < 12; i++) {
     const theta = i * Math.PI / 6
     const p = (r, a, z) => [x + r * Math.cos(theta + a), y + r * Math.sin(theta + a), z]
-    f.face([p(1.14, -0.11, 0.28), p(3.78, -0.026, 0.32), p(3.78, 0.026, 0.32), p(1.14, 0.11, 0.28)], stone)
+    const a = p(3.78, -0.026, 0.32), b = p(3.78, 0.026, 0.32)
+    rib(p(1.14, -0.11, 0.28), a, b, p(1.14, 0.11, 0.28), stone)
+    f.face([a, b, back(b), back(a)], shade)
     for (let j = 0; j < 8; j++) {
       const arc = (k, dr) => p(3.7 - 0.81 * Math.sin(k * Math.PI / 8) + dr, Math.PI * k / 48, 0.26)
-      f.face([arc(j, 0), arc(j + 1, 0), arc(j + 1, -0.16), arc(j, -0.16)], cap)
+      rib(arc(j, 0), arc(j + 1, 0), arc(j + 1, -0.16), arc(j, -0.16), cap)
     }
   }
 }
@@ -92,23 +107,37 @@ function arch(f, y, half, rise, z, fill) {
       for (const [a, b, t, u, color] of [
         [0, 0.2, 0, 0.18, shade], [0.2, 0.32, 0.18, 0.24, cap], [0.32, 0.44, 0.24, 0.1, stone],
         [0.44, 0.62, 0.1, 0.29, shade], [0.62, 0.83, 0.29, 0.34, cap], [0.83, 0.94, 0.34, 0.1, shade],
-        [0.94, 1.08, 0.1, 0.42, cap],
+        [0.94, 1.08, 0.1, 0.42, cap], [1.08, 1.08, 0.42, (fill ? 0.35 : 0.08) - z, shade],
       ]) f.face([at(i, a, t), at(i + 1, a, t), at(i + 1, b, u), at(i, b, u)], color)
     }
     for (let j = 0; j < 4; j++) {
-      const x = center + s * (half + 0.11 + j * 0.26), base = fill ? 1.85 : 11.35, d = z + j * 0.065
-      f.box(x - 0.105, base, d - 0.12, x + 0.105, y, d + 0.2, j % 2 ? stone : cap)
+      const x = center + s * (half + 0.11 + j * 0.26), base = fill ? 1.85 : 11.29, d = z + j * 0.065
+      // Carry the shadow behind the narrow shafts, right up to the spring.
+      f.box(x - 0.13, base, 0.06, x + 0.13, y, d + 0.04, shade)
+      if (fill) f.box(x - 0.13, base, 0.48, x + 0.13, 2.05, d + 0.21, stone)
+      turned(f, x, d + 0.095, {
+        segments: 12, color: j % 2 ? stone : cap,
+        profile: [[base, 0.105], [y - 0.3, 0.105], [y - 0.16, 0.14]],
+      })
       f.box(x - 0.16, y - 0.18, d, x + 0.16, y + 0.06, d + 0.28, cap)
     }
   }
 }
 
-function pinnacle(f, x, y, z, w, h) {
+function pinnacle(f, x, y, z, w, h, open = false) {
   const p = (i, r, dy) => [x + w * r * Math.cos(i * Math.PI / 4), y + h * dy, z + w * r * Math.sin(i * Math.PI / 4)]
   for (let i = 0; i < 8; i++) {
     for (const [a, b, u, v, color] of [[0, 0.17, 1, 1, stone], [0.17, 0.23, 1, 0.84, cap],
-      [0.23, 0.54, 0.72, 0.72, shade], [0.54, 0.61, 0.72, 0.88, cap]])
+      [0.54, 0.61, 0.72, 0.88, cap]])
       f.face([p(i, u, a), p(i + 1, u, a), p(i + 1, v, b), p(i, v, b)], color)
+    // Only the two high pinnacles are recorded as openwork. Close the
+    // exposed ledges instead of filling the gaps between the uprights.
+    if (open) {
+      for (const [r, t] of [[0.84, 0.23], [0.72, 0.54]])
+        f.face([p(i, 0, t), p(i, r, t), p(i + 1, r, t)], shade)
+    } else {
+      f.face([p(i, 0.72, 0.23), p(i + 1, 0.72, 0.23), p(i + 1, 0.72, 0.54), p(i, 0.72, 0.54)], shade)
+    }
     f.face([p(i, 0.88, 0.61), p(i + 1, 0.88, 0.61), p(i, 0, 1)], stone)
     const [a, , b] = p(i, 0.82, 0)
     f.box(a - w * 0.09, y + h * 0.23, b - w * 0.09, a + w * 0.09, y + h * 0.64, b + w * 0.09, cap)
@@ -125,12 +154,12 @@ function portal(f) {
   for (let i = 0; i < 3; i++) {
     box(x - 2.78, i * 0.16, 0.48, x + 2.78, i * 0.16 + 0.16, 1.44 - i * 0.31, stone)
     const y = 5.19 + 0.97 * i, n = [12, 8, 4][i]
-    panel(f, x - n * 0.2, y - 0.08, x + n * 0.2, y + 0.02, 0.59, shade)
+    box(x - n * 0.2, y - 0.08, 0.55, x + n * 0.2, y + 0.02, 0.73, shade)
     for (let j = 0; j < n; j++) {
       const a = x + (j - (n - 1) / 2) * 0.4
-      panel(f, a - 0.15, y, a + 0.15, y + 0.66, 0.61, shade)
-      box(a - 0.11, y, 0.55, a + 0.11, y + 0.51, 0.65, cap)
-      box(a - 0.07, y + 0.51, 0.56, a + 0.07, y + 0.69, 0.63, cap)
+      box(a - 0.15, y, 0.55, a + 0.15, y + 0.66, 0.61, shade)
+      box(a - 0.11, y, 0.55, a + 0.11, y + 0.51, 0.71, cap)
+      box(a - 0.07, y + 0.51, 0.55, a + 0.07, y + 0.69, 0.69, cap)
     }
   }
   box(x - 2.72, 4.61, 0.49, x + 2.72, 4.98, 0.76, cap)
@@ -143,8 +172,18 @@ function portal(f) {
   }
   for (const a of [x - 4.38, x + 4.38, x]) {
     const z = 0.99, y = a === x ? 1.95 : 2.25
-    box(a - 0.25, y, 0.3, a + 0.25, y + 1.85, z, cap)
-    box(a - 0.16, y + 1.85, 0.3, a + 0.16, y + 2.23, z - 0.02, stone)
+    if (a === x) {
+      // Keep the sculptural pier within the width of the split between leaves.
+      turned(f, a, 0.84, {
+        segments: 12, color: cap,
+        profile: [[y, 0.25], [3.11, 0.17], [3.62, 0.25], [3.8, 0.12],
+          [3.96, 0.16], [4.18, 0.11]],
+      })
+      box(a - 0.27, 1.84, 0.74, a + 0.27, 1.98, 1.14, stone)
+    } else {
+      box(a - 0.25, y, 0.3, a + 0.25, y + 1.85, z, cap)
+      box(a - 0.16, y + 1.85, 0.3, a + 0.16, y + 2.23, z - 0.02, stone)
+    }
     pinnacle(f, a, y + 2.3, 0.74, 0.54, a === x ? 1.8 : 3.9)
   }
 }
@@ -173,7 +212,7 @@ function elevation(f) {
     box(u - 1.1, -0.38, -1.05, u + 1.1, 26.04, 0.65, stone)
     box(u - 0.67, 0, 0.61, u + 0.67, 25.72, 0.83, stone)
     for (const y of [1.88, 10.96, 19.14, 25.8]) box(u - 1.16, y, 0.47, u + 1.16, y + 0.18, 0.96, cap)
-    pinnacle(f, u, 26, -0.28, 1.16, 10.25)
+    pinnacle(f, u, 26, -0.28, 1.16, 10.25, true)
     pinnacle(f, u, 11.14, 0.95, 0.48, 4.42)
     pinnacle(f, x + s * 5.07, 11.21, 0.4, 0.33, 3.43)
     const slope = (k, h, z) => [x + k * s, 35.67 - k * 1.16 + h, z]
@@ -182,13 +221,19 @@ function elevation(f) {
       const [a, y] = slope(i * 0.7, 0, 0)
       box(a - 0.09, y - 0.23, -0.1, a + 0.09, y + 0.33, 0.2, cap)
     }
-    // Silhouettes on the three pedestals are simplified in low relief.
-    const a = x + s * 1.27
-    box(a - 0.21, 11.29, 0.04, a + 0.21, 13.72, 0.45, stone)
-    box(a - 0.39, 12.58, 0.32, a + 0.39, 12.78, 0.54, shade)
-    box(a - 0.36, 12.71, 0.14, a + 0.36, 14.24, 0.38, shade)
-    box(a - 0.27, 12.78, 0.27, a + 0.27, 13.99, 0.63, cap)
-    box(a - 0.18, 13.99, 0.28, a + 0.18, 14.36, 0.6, cap)
+  }
+  // Three figures above the band. Repeat the flanking silhouette on the
+  // centre pier in front of the cross; individual carvings are unresolved.
+  for (const a of [x - 1.27, x, x + 1.27]) {
+    const z = a === x ? 0.65 : 0.38
+    box(a - 0.21, 11.29, 0.04, a + 0.21, 12.61, z + 0.07, stone)
+    box(a - 0.39, 12.58, 0.04, a + 0.39, 12.78, z + 0.32, shade)
+    box(a - 0.36, 12.71, 0.04, a + 0.36, 14.24, z, shade)
+    turned(f, a, z, {
+      segments: 10, color: cap,
+      profile: [[12.77, 0.27], [13.55, 0.21], [13.84, 0.27], [13.99, 0.12],
+        [14.15, 0.18], [14.29, 0.145], [14.36, 0.04]],
+    })
   }
   for (const [y, h, w, z] of [[11.34, 15.72, 0.13, 0.64], [14.67, 14.86, 0.78, 0.68],
     [35.56, 37.81, 0.09, 0.11], [37.06, 37.19, 0.48, 0.14]]) box(x - w, y, z - 0.39, x + w, h, z, shade)

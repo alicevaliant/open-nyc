@@ -1,8 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { packHouse, assertTriangleAreas, meshProbe } from '../../../support/house-mesh.js'
+import { packHouse, assertTriangleAreas, meshProbe, outwardPoints } from '../../../support/house-mesh.js'
 import { Vector3 } from 'three'
 import { TILE } from '../../../src/geo.js'
+import { brickFace } from '../../../src/row-frame.js'
 import { draw } from '../../../src/houses/manhattan/1083731.js'
 import spec from '../../../surveys/1083731.json' with { type: 'json' }
 
@@ -35,6 +36,27 @@ test('Holy Cross: recessed blue lights, centre doors and metal louvers between p
   assert.ok(front(2.81, 17.53).z > -0.16)
   assert.ok(front(2.81, 17.62).z < -0.36)
   assert.ok(front(18, 13).z > -2.7)
+})
+
+test('Holy Cross: mouldings return to the entrance heads and the tracery meets the blue glass', () => {
+  const { axis, check } = spec.sources[0].planes.center
+  const x = check[0][0]
+  const section = meshProbe(outwardPoints(position, axis.map(i => spec.ring[i])), index, detail)
+  // Look straight up between the wall and the projecting edges, not at their fronts.
+  const underside = (u, y, z) => section([x + u, y, z], [0, 1, 0]).y
+  near(underside(0, 6, 0.072), 6.31)
+  near(underside(0, 6, 0.11), 6.48)
+  for (const u of [-6.15, 6.04]) near(underside(u, 5.6, 0.072), 6.06)
+  near(underside(1.4, 6.6, 0.21), 8.58 - 1.4 * 1.94 / 2.3)
+  near(underside(0, 17.45, 0.075), 17.81)
+  near(underside(0, 16.33, -0.3), 16.527) // horizontal chord of the six-point figure
+  near(underside(1.21, 15.58, -0.25), 15.93)
+  for (const [u, y] of [[0, 16.14], [1.21, 15.58]]) {
+    const glass = section([x + u, y, 1], [0, 0, -1])
+    near(glass.z, -0.42)
+    assert.equal(glass.kind, 9.375)
+  }
+  assert.equal(section([x + 3.5, 10.95, 1], [0, 0, -1]).kind, brickFace)
 })
 
 test('Holy Cross: steps to raised doors, three ridge directions and lantern above the crossing', () => {

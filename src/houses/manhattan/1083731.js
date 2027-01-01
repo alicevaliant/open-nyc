@@ -1,6 +1,9 @@
 import earcut from 'earcut'
 import { TILE } from '../../geo.js'
-import { rowFrame } from '../../row-frame.js'
+import { brickFace, rowFrame } from '../../row-frame.js'
+import { archHead } from '../../kit/arches.js'
+import { rakeBands, traceryBar } from '../../kit/rake.js'
+import { roundel } from '../../kit/roundels.js'
 
 const brick = 0xa55040, returnBrick = 0x843e32, red = 0xb75b4b
 const stone = 0xb6967f, shade = 0x765c54, trim = 0xd4bba1
@@ -82,21 +85,36 @@ function cupola({ face }, [high, fall, x, d]) {
   }
 }
 
-function strip({ face }, a, b, width, z, color) {
-  const u = b[0] - a[0], v = b[1] - a[1], k = width / (2 * Math.hypot(u, v))
-  const edge = ([x, y], s) => [x - s * v * k, y + s * u * k, z]
-  face([edge(a, 1), edge(a, -1), edge(b, -1), edge(b, 1)], color)
+// Match the opening chords exactly. Step the stone back between mouldings
+// and line both edges, including the underside seen from the stairs.
+function archivolt(f, x, spring, radius, courses, rise = radius, back = 0) {
+  archHead(f, { x, spring, radius, rise, segments: 16 }, ({ band }) => {
+    let offset = 0, depth = back
+    for (const [width, z, color] of courses) {
+      band(offset, depth, offset, z, shade)
+      band(offset, z, offset + width, z, color)
+      offset += width
+      depth = z
+    }
+    band(offset, depth, offset, back, shade)
+  })
 }
 
-function arc(f, x, y, r, w, z, color, full = false, rise = r) {
-  const n = full ? 24 : 14
-  const pt = (i, a) => {
-    const t = i * Math.PI * (full ? 2 : 1) / n
-    return [x + (r + a) * Math.cos(t), y + (rise + a) * Math.sin(t), z]
+function surround(f, x, bottom, spring, radius, rise, courses) {
+  archivolt(f, x, spring, radius, courses, rise)
+  let offset = radius
+  for (const [w, z, color] of courses) {
+    for (const l of [x - offset - w, x + offset]) f.box(l, bottom, 0, l + w, spring, z, color)
+    offset += w
   }
-  for (let i = 0; i < n; i++) {
-    f.face([pt(i, 0), pt(i + 1, 0), pt(i + 1, w), pt(i, w)], color)
-  }
+}
+
+function rim(f, x, y, r, w, z, color, back = 0) {
+  roundel(f, { x, y, segments: 24 }, ({ band }) => {
+    band(r, back, r, z, shade)
+    band(r, z, r + w, z, color)
+    band(r + w, z, r + w, back, shade)
+  })
 }
 
 // The two towers project in front of the middle wall. Cut openings in each
@@ -120,11 +138,11 @@ function screen(f, silhouette) {
     },
     round(x, y, r) {
       hole(Array.from({ length: 24 }, (_, i) => [x + r * Math.cos(i * tau / 24), y + r * Math.sin(i * tau / 24)]), -0.25, shade, 0)
-      arc(f, x, y, r, 0.21, 0.024, stone, true)
+      rim(f, x, y, r, 0.21, 0.024, stone)
     },
     finish() {
       const ids = earcut(wall.flat(), cuts)
-      for (let i = 0; i < ids.length; i += 3) f.face(ids.slice(i, i + 3).map(j => [...wall[j], 0]), brick)
+      for (let i = 0; i < ids.length; i += 3) f.face(ids.slice(i, i + 3).map(j => [...wall[j], 0]), brick, brickFace)
     },
   }
 }
@@ -135,7 +153,7 @@ function belfry(f) {
   for (const [y, b, r] of [[19.57, 17.36, 0.58], [14.43, 11.84, 0.57]]) {
     const vent = y > 17
     wall.arch(x, y, r, b, -0.35, vent ? lead : blue, vent ? 0 : 9.375)
-    arc(f, x, y, r, 0.17, 0.08, stone)
+    archivolt(f, x, y, r, [[0.17, 0.08, stone]])
     for (const a of [x - r - 0.12, x + r]) box(a, b, -0.1, a + 0.12, y, 0.1, stone)
     box(x - r - 0.17, b - 0.1, -0.13, x + r + 0.17, b, 0.15, trim)
     if (vent) {
@@ -151,7 +169,7 @@ function belfry(f) {
   for (const y of [14.35, 19.52]) {
     for (const l of [0, x + 0.78]) box(l, y, 0, l + x - 0.78, y + 0.13, 0.13, stone)
   }
-  arc(f, x, 19.55, 1.8, 0.27, 0.07, stone, false, 1.46)
+  archivolt(f, x, 19.55, 1.8, [[0.27, 0.07, stone]], 1.46)
   for (const y of [2, 9.62, 16.83, 22.18, 23.05]) {
     box(-0.03, y - 0.1, 0, w + 0.03, y + 0.06, 0.19, shade)
     box(-0.12, y + 0.06, 0, w + 0.12, y + 0.19, 0.29, trim)
@@ -163,10 +181,7 @@ function belfry(f) {
 function tracery(f, wall, x) {
   const { box } = f
   wall.arch(x, 15.66, 2, 10.31, -0.42, blue, 9.375, 2.15)
-  for (const [r, w, z, color] of [[2, 0.08, 0.09, trim], [2.08, 0.12, 0.05, shade], [2.2, 0.13, 0.12, stone]]) {
-    arc(f, x, 15.66, r, w, z, color, false, r + 0.15)
-    for (const l of [x - r - w, x + r]) box(l, 10.31, 0, l + w, 15.66, z, color)
-  }
+  surround(f, x, 10.31, 15.66, 2, 2.15, [[0.08, 0.09, trim], [0.12, 0.05, shade], [0.13, 0.12, stone]])
   // Pointed outer archivolt and alternating joints above the round opening.
   for (const sign of [-1, 1]) {
     const at = (i, outer) => {
@@ -178,7 +193,7 @@ function tracery(f, wall, x) {
     for (let i = 0; i < 12; i++) f.face([at(i, false), at(i + 1, false), at(i + 1, true), at(i, true)], i % 2 ? stone : 0xaf8c74)
   }
   for (const v of [x - 1.19, x, x + 1.19]) {
-    arc(f, v, 14.68, 0.525, 0.116, -0.165, stone)
+    archivolt(f, v, 14.68, 0.525, [[0.116, -0.165, stone]], 0.525, -0.42)
     for (let j = 1; j < 8; j++) {
       const y = 10.31 + j * 0.56
       box(v - 0.54, y, -0.37, v + 0.54, y + 0.038, -0.32, lead)
@@ -188,10 +203,12 @@ function tracery(f, wall, x) {
     box(x + v - 0.071, 10.31, -0.42, x + v + 0.071, 14.71, -0.13, stone)
     box(x + v - 0.11, 14.54, -0.18, x + v + 0.11, 14.68, -0.09, trim)
   }
-  for (const v of [x - 1.21, x + 1.21]) arc(f, v, 15.59, 0.34, 0.082, -0.15, stone, true)
-  arc(f, x, 16.14, 0.831, 0.116, -0.128, trim, true)
+  for (const v of [x - 1.21, x + 1.21]) rim(f, v, 15.59, 0.34, 0.082, -0.15, stone, -0.42)
+  rim(f, x, 16.14, 0.831, 0.116, -0.128, trim, -0.42)
   const spoke = i => [x + 0.84 * Math.sin(i * tau / 6), 16.14 + 0.84 * Math.cos(i * tau / 6)]
-  for (let i = 0; i < 6; i++) strip(f, spoke(i), spoke(i + 2), 0.066, -0.106, stone)
+  for (let i = 0; i < 6; i++) {
+    traceryBar(f, spoke(i), spoke(i + 2), 0.066, -0.106, stone, { back: -0.42, shade })
+  }
   box(x - 2.31, 10.18, -0.4, x + 2.31, 10.31, 0.18, trim)
 }
 
@@ -199,10 +216,7 @@ function doorway(f, wall, x, main) {
   const { box } = f
   const r = main ? 1.41 : 1, spring = main ? 4.78 : 4.94
   wall.arch(x, spring, r, 1.85, -0.43, wood, 0, r + 0.12)
-  for (const [lo, w, z, color] of [[0, 0.1, 0.1, stone], [0.1, 0.07, 0.05, shade], [0.17, main ? 0.34 : 0.14, 0.14, stone]]) {
-    arc(f, x, spring, r + lo, w, z, color, false, r + lo + 0.12)
-    for (const l of [x - r - lo - w, x + r + lo]) box(l, 1.85, 0, l + w, spring, z, color)
-  }
+  surround(f, x, 1.85, spring, r, r + 0.12, [[0.1, 0.1, stone], [0.07, 0.05, shade], [main ? 0.34 : 0.14, 0.14, stone]])
   for (const i of [-1, 1]) {
     const a = x + i * (r + 0.14)
     box(a - 0.098, 1.85, 0, a + 0.098, spring, 0.27, trim)
@@ -210,7 +224,7 @@ function doorway(f, wall, x, main) {
   }
   for (let i = 1; i < 6; i++) {
     const t = i * Math.PI / 6
-    strip(f, [x, spring], [x + r * Math.cos(t), spring + (r + 0.12) * Math.sin(t)], 0.035, -0.33, lead)
+    traceryBar(f, [x, spring], [x + r * Math.cos(t), spring + (r + 0.12) * Math.sin(t)], 0.035, -0.33, lead)
   }
   box(x - r, spring - 0.12, -0.41, x + r, spring + 0.05, -0.18, wood)
   const count = main ? 4 : 2, width = 2 * r / count
@@ -224,8 +238,16 @@ function doorway(f, wall, x, main) {
   for (const dir of [-1, 1]) {
     const end = x + dir * 2.3
     f.face([[x, 8.68, 0.026], [end, 6.74, 0.026], [x, 6.74, 0.026]], stone)
-    for (const [dy, z, color] of [[0, 0.24, trim], [-0.21, 0.18, shade], [-0.38, 0.16, stone]]) {
-      strip(f, [end, 6.74 + dy], [x, 8.68 + dy], 0.15, z, color)
+    // Plumb mitre at the peak; close the underside of each projecting step.
+    const rake = [[-0.48, -0.29, 0.16, stone], [-0.29, -0.1, 0.18, shade], [-0.1, 0.1, 0.24, trim]]
+    rakeBands(f, [end, 6.74], [x, 8.68], rake)
+    f.face([[end, 6.84, 0], [x, 8.78, 0], [x, 8.78, 0.24], [end, 6.84, 0.24]], trim)
+    let back = 0
+    for (const [low, high, z] of rake) {
+      const left = [end, 6.74 + low], right = [x, 8.68 + low]
+      f.face([[...left, back], [...right, back], [...right, z], [...left, z]], shade)
+      f.face([[...left, 0], [...left, z], [end, 6.74 + high, z], [end, 6.74 + high, 0]], stone)
+      back = z
     }
     const u = x + dir * 2.93
     box(u - 0.06, 5.04, 0, u + 0.06, 6.32, 0.67, metal)
@@ -243,8 +265,9 @@ function facade(f) {
     face([[...a, 0], [...b, 0], [...b, -0.81], [...a, -0.81]], slate, 5)
     if (a[0] === b[0]) continue
     face([[...a, -0.81], [...b, -0.81], [b[0], 15, -0.81], [a[0], 15, -0.81]], returnBrick)
-    strip(f, a, b, 0.38, 0.16, slate)
-    strip(f, [a[0], a[1] - 0.42], [b[0], b[1] - 0.42], 0.26, 0.24, metal)
+    const reveal = { back: 0, shade: lead }
+    traceryBar(f, a, b, 0.38, 0.16, slate, reveal)
+    traceryBar(f, [a[0], a[1] - 0.42], [b[0], b[1] - 0.42], 0.26, 0.24, metal, reveal)
     const n = Math.round(Math.abs(a[0] - b[0]) * 2)
     for (let j = 0; j < n; j++) {
       const t = (j + 0.5) / n, u = a[0] + t * (b[0] - a[0]), y = a[1] + t * (b[1] - a[1])
@@ -260,7 +283,7 @@ function facade(f) {
     const u = x + (dir < 0 ? -6.15 : 6.04)
     doorway(f, wall, u, false)
     wall.arch(u, 14.49, 0.5, 11.97, -0.38, returnBrick)
-    arc(f, u, 14.49, 0.5, 0.14, 0.01, stone)
+    archivolt(f, u, 14.49, 0.5, [[0.14, 0.01, stone]])
     wall.round(x + dir * 2.42, 18.84, 0.51)
     const v = x + dir * 4.39
     box(v - 0.46, 0, -0.43, v + 0.46, 23.89, 0.32, red)
