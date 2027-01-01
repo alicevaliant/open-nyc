@@ -194,9 +194,28 @@ function northEnd(wall) {
   poster(f, x, 39.8, 17.62, 22.2, 'FIZZ', 0x0789b8, 0xa9f1e8)
   poster(f, x, 63.2, 17.09, 20, 'CITY', 0x3310ae, 0x061545, pink)
   for (const y of [18.4, 39, 62.3, 83.5]) {
-    // Solid ledges and inset channels, with warm, individually spaced lamps.
-    f.panel(x, y, 1.1, f.span + 0.5, 0.44, steel, 1.2)
-    f.panel(x, y + 0.11, 1.15, f.span, 0.21, ink)
+    // Fold the steel back around the lamp trough. Both lips end behind
+    // the bulbs; the lower return darkens toward the wall.
+    const end = (u) => [
+      [u, y, -0.1], [u, y, 1.1], [u, y + 0.11, 1.1], [u, y + 0.11, 1.01],
+      [u, y + 0.32, 1.01], [u, y + 0.32, 1.1], [u, y + 0.44, 1.1], [u, y + 0.44, -0.1],
+    ]
+    const left = end(-0.25),
+      right = end(f.span + 0.25)
+    const fold = (a, b, color, light) => f.face([left[a], right[a], right[b], left[b]], color, 0, light)
+    fold(0, 1, [ink, ink, 0x8fa9bb, 0x8fa9bb], 0.76)
+    fold(1, 2, steel, 1.18)
+    fold(2, 3, steel, 0.84)
+    fold(3, 4, ink, 1)
+    fold(4, 5, ink, 0.55)
+    fold(5, 6, steel, 1.18)
+    fold(6, 7, steel, 1.12)
+    fold(7, 0, steel, 0.78)
+    for (const p of [left, right]) {
+      f.face([p[0], p[1], p[2], p[3]], steel, 0, 0.75)
+      f.face([p[0], p[3], p[4], p[7]], ink)
+      f.face([p[4], p[5], p[6], p[7]], steel, 0, 0.75)
+    }
     for (let j = 0; j < 28; j++)
       f.panel(((j + 0.5) * f.span) / 28, y + 0.16, 1.19, 0.34, 0.11, gold, 0, glow)
   }
@@ -308,6 +327,37 @@ function theater(wall) {
     f.panel(x, 7.65, 3.05, 12.8, 1.62, ink, 3.1, monitor)
     for (const y of [7.76, 9.04]) f.panel(x, y, 3.09, 12.71, 0.08, gold, 0, glow)
     screenText(f, 'LIVE ON BROADWAY', x, 8, 3.12, 10.38, 0.85, white)
+    // Taper the ribs into the projecting lip. The warm downlights sit
+    // between them, with a bevel returning to the underside of the apron.
+    for (let j = -2; j <= 2; j++) {
+      const u = x + j * 2.8
+      const web = (a) => [
+        [a, 7.65, 0.035],
+        [a, 6.85, 0.035],
+        [a, 7.65, 2.92],
+      ]
+      const l = web(u - 0.13),
+        r = web(u + 0.13)
+      f.face(l, steel)
+      f.face([r[2], r[1], r[0]], steel, 0, 0.78)
+      f.face([l[1], r[1], r[2], l[2]], [steel, steel, brass, brass])
+    }
+    for (let j = -1.5; j <= 1.5; j++) {
+      const u = x + j * 2.8
+      const lamp = (y, w) => [
+        [u - w, y, 1.15 - w],
+        [u + w, y, 1.15 - w],
+        [u + w, y, 2.25 + w],
+        [u - w, y, 2.25 + w],
+      ]
+      const rim = lamp(7.65, 0.28),
+        lens = lamp(7.53, 0.13)
+      f.face(lens, 0xffcd82, glow)
+      for (let k = 0; k < 4; k++) {
+        const next = (k + 1) % 4
+        f.face([rim[k], rim[next], lens[next], lens[k]], [steel, steel, brass, brass])
+      }
+    }
   }
   const crown = wall(3605, 1224, 3589, 1252)
   const x = crown.span / 2
@@ -326,8 +376,23 @@ function theater(wall) {
 // Broadway. Keep the soffits above the walk mesh and out of the poster art.
 function canopy(f) {
   const w = f.span
-  f.panel(w / 2, 5.62, 2.22, w, 0.43, ink, 2.32)
-  f.panel(w / 2, 5.76, 2.25, w, 0.11, gold, 0, glow)
+  // Fold the gold strip out toward the street and carry it around both ends.
+  const rim = (y, d) => [[0, y, -0.1], [0, y, d], [w, y, d], [w, y, -0.1]]
+  const base = rim(5.62, 1.87)
+  const lip = rim(5.76, 2.04)
+  const blade = rim(5.87, 2.23)
+  const cap = rim(6.05, 2.23)
+  function band(a, b, low, high, kind = 0) {
+    for (let i = 0; i < 3; i++) {
+      f.face([a[i], a[i + 1], b[i + 1], b[i]], [low, low, high, high], kind, i === 1 ? 1 : 0.78)
+    }
+    f.face([a[3], a[0], b[0], b[3]], ink)
+  }
+  f.face([base[3], base[2], base[1], base[0]], [ink, 0x76534b, 0x76534b, ink])
+  band(base, lip, steel, brass)
+  band(lip, blade, gold, 0xffdf89, glow)
+  band(blade, cap, steel, ink)
+  f.face(cap, steel)
   const n = Math.floor(w / 1.4)
   for (let i = 0; i < n; i++) {
     const x = ((i + 0.5) * w) / n
@@ -349,27 +414,48 @@ function canopy(f) {
 // each flank parallel to its own edge of polygon 149428383, leaving the
 // desire line to the red steps open. Recess the light below the stone lip.
 function seating(f) {
-  const x = f.span / 2
-  f.panel(x, -1.12, 0.37, f.span - 0.5, 0.73, 0x514c50, 0.74)
-  f.panel(x, -0.4, 0.56, f.span, 0.26, 0x888687, 1.12)
+  // Join rectangular courses without hidden caps. Darken the plinth at
+  // grade and let its upper edge pick up the warmth of the recessed strip.
+  function ring(y, inset, d) {
+    const l = inset,
+      r = f.span - inset
+    return [[l, y, d], [r, y, d], [r, y, -d], [l, y, -d]]
+  }
+  function course(low, high, bottom, top, luminous = false) {
+    for (let i = 0; i < 4; i++) {
+      const j = (i + 1) % 4
+      const points = [low[i], low[j], high[j], high[i]]
+      if (luminous && i % 2 === 0) f.face(points, 0xffbc72, glow)
+      else f.face(points, [bottom, bottom, top, top], 0, [1, 0.81, 0.78, 0.72][i])
+    }
+  }
+  const foot = ring(-1.12, 0.25, 0.37)
+  const neck = ring(-0.46, 0.25, 0.37)
+  const reveal = ring(-0.46, 0.22, 0.45)
+  const lip = ring(-0.4, 0, 0.56)
+  course(foot, neck, 0x211f29, 0x85695b)
+  course(neck, reveal, ink, steel)
+  course(reveal, ring(-0.4, 0.22, 0.45), ink, steel, true)
+  f.face(lip.slice().reverse(), 0x453d3e)
+  const shoulder = ring(-0.18, 0, 0.56)
+  course(lip, shoulder, 0x625d60, 0x99989a)
+  course(shoulder, ring(-0.14, 0.04, 0.52), 0xb4b3b2, 0xd1d0ca)
   for (const side of [-1, 1]) {
-    f.panel(x, -0.46, side * 0.39, f.span - 0.56, 0.06, 0xffbc72, 0, glow)
     for (const u of [1.1, f.span - 1.1]) {
       f.panel(u, -0.36, side * 0.57, 0.38, 0.18, steel)
       f.panel(u, -0.32, side * 0.58, 0.24, 0.1, ink)
     }
   }
-  for (let j = 1; j < 6; j++) {
+  // Flush joints instead of strips raised above the sitting surface.
+  function top(l, r, color) {
+    f.face([[l, -0.14, 0.52], [r, -0.14, 0.52], [r, -0.14, -0.52], [l, -0.14, -0.52]], color)
+  }
+  let l = 0.04
+  for (let j = 1; j <= 6; j++) {
     const u = (j * f.span) / 6
-    f.face(
-      [
-        [u - 0.012, -0.134, -0.56],
-        [u + 0.012, -0.134, -0.56],
-        [u + 0.012, -0.134, 0.56],
-        [u - 0.012, -0.134, 0.56],
-      ],
-      steel,
-    )
+    top(l, j === 6 ? f.span - 0.04 : u - 0.012, j % 2 ? 0xa19e9b : 0x97979a)
+    if (j < 6) top(u - 0.012, u + 0.012, steel)
+    l = u + 0.012
   }
 }
 
@@ -401,12 +487,27 @@ function marquees(m) {
     [3417, 1331],
     [3412, 1324],
   ]
+  // Each fin bridges two glass jambs (back and nose). At a bend these
+  // belong to different frames; the face across the noses forms a bevel.
+  function fin([a, b], [c, d]) {
+    const edge = [steel, steel, 0x9caec1, 0x9caec1]
+    for (const [l, r, color] of [[a, b, 0x253244], [b, d, edge], [d, c, steel]]) {
+      const side = frame(m, l, r)
+      side.panel(side.span / 2, -1.12, 0, side.span, 7.29, color)
+    }
+    m.flat([a, b, d, c], 6.17, steel)
+  }
+  let last
   for (let i = 1; i < arc.length; i++) {
     const f = frame(m, at(...arc[i - 1]), at(...arc[i]))
     const x = f.span / 2
-    // Faceted street window bays under the cylindrical ribbon. Set the
-    // transoms back behind the stainless fins and the projecting light strip.
-    f.panel(x, -0.94, 0.38, f.span + 0.12, 7.1, ink)
+    const jamb = (u, back = 0.38) => [f.point(u, back), f.point(u, 0.53)]
+    fin(last ?? jamb(0, 0), jamb(0.09))
+    fin(jamb(x - 0.09), jamb(x + 0.09))
+    last = jamb(f.span - 0.09)
+    if (i === arc.length - 1) fin(last, jamb(f.span, 0))
+    f.panel(x, -1.12, 0.38, f.span - 0.18, 7.29, ink)
+    f.panel(x, 3.15, 0.46, f.span - 0.18, 0.15, steel)
     for (const j of [-1, 1]) {
       const u = x + j * f.span * 0.25
       f.panel(u, -0.54, 0.42, f.span * 0.5 - 0.18, 3.71, 0x674339, 0, 9.25)
@@ -414,7 +515,6 @@ function marquees(m) {
       f.panel(u, 2.61, 0.45, f.span * 0.5 - 0.18, 0.048, brass)
       f.panel(u, 5.65, 0.44, f.span * 0.5 - 0.18, 0.08, white, 0, glow)
     }
-    f.panel(0.08, -0.9, 0.53, 0.15, 7.05, steel, 0.16)
     f.panel(x, 6.15, 0.41, f.span + 0.22, 31, ink, 0.5)
     for (let j = 0; j < 3; j++) {
       const y = 6.5 + j * 10.3
@@ -457,12 +557,46 @@ function marquees(m) {
 
   // Incandescent blade projecting from the narrow return by the Minskoff.
   const f = wall(3360, 1477, 3365, 1452)
-  for (const h of [6.9, 14, 21.1]) f.panel(5, h, 2.5, 0.28, 0.21, steel, 2.55)
-  f.panel(5, 6.2, 3.24, 0.65, 15.9, brass, 2.41)
+  for (const h of [6.9, 14, 21.1]) {
+    // Taper the steel web from the wall plate to the back of the cabinet.
+    f.panel(5, h - 0.56, 0.13, 0.56, 0.94, steel, 0.18)
+    const web = (x) => [
+      [x, h - 0.43, 0.12],
+      [x, h, 0.85],
+      [x, h + 0.21, 0.85],
+      [x, h + 0.21, 0.12],
+    ]
+    const l = web(4.86),
+      r = web(5.14)
+    f.face(l, steel)
+    f.face([r[3], r[2], r[1], r[0]], steel)
+    f.face([l[0], r[0], r[1], l[1]], ink)
+    f.face([l[2], r[2], r[3], l[3]], 0x657087)
+  }
+  // Turn the light onto the bevels of the narrow street-facing edge.
+  f.panel(5, 6.2, 3.16, 0.65, 15.9, brass, 2.33)
+  f.panel(5, 6.2, 3.24, 0.47, 15.9, 0x6a1126)
+  for (const y of [6.2, 22.1]) {
+    const cap = [
+      [4.675, y, 3.16],
+      [5.325, y, 3.16],
+      [5.235, y, 3.24],
+      [4.765, y, 3.24],
+    ]
+    f.face(y === 6.2 ? cap : cap.reverse(), brass)
+  }
   for (const side of [-1, 1]) {
     const x = 5 + side * 0.325
+    const edge = 5 + side * 0.235
+    const bevel = [
+      [x, 6.2, 3.16],
+      [edge, 6.2, 3.24],
+      [edge, 22.1, 3.24],
+      [x, 22.1, 3.16],
+    ]
+    f.face(side < 0 ? bevel : bevel.reverse(), [0xb54e19, gold, gold, 0xb54e19], glow)
     const b = frame(m, f.point(x, 2 + side), f.point(x, 2 - side))
-    b.panel(1, 6.28, 0.02, 2.23, 15.72, 0x6a1126)
+    b.panel(1, 6.28, 0.02, 2.23, 15.72, 0x6a1126, 0.03)
     for (const [i, ch] of [...'BROADWAY'].entries())
       text(b, ch, 1, 20.05 - 1.88 * i, 0.086, 1.53, 1.57, white, 1.25)
     for (const u of [0, 2])
@@ -479,14 +613,25 @@ function marquees(m) {
       b = (j * Math.PI) / 8
     return [1.9 * Math.cos(a) * Math.cos(b), 131 + 1.9 * Math.sin(b), 1.9 * Math.sin(a) * Math.cos(b)]
   }
+  // Sample opposite tips of each cut for a cool highlight above the square
+  // and a rose reflection underneath. Lamps take their shading from tint.
+  const crystal = ([x, y, z]) => {
+    const key = (0.68 * x + 0.12 * (y - 131) - 0.72 * z) / 1.9
+    const rose = (-0.46 * x - 0.71 * (y - 131) - 0.53 * z) / 1.9
+    if (key > 0.91) return [0x88eaff, white, 0xf2ffff]
+    if (rose > 0.92) return [0x924ab6, 0xffc6dc, pink]
+    if (key > 0.62) return [0x2874da, 0xc7faff, aqua]
+    if (key > 0.18) return [0x243e9b, 0x70e5ff, 0x4587ff]
+    return [0x282363, 0x9876e6, 0x4749b4]
+  }
   for (let j = -4; j < 4; j++) {
     for (let i = 0; i < 16; i++) {
       const a = point(i, j),
         b = point(i + 1, j),
         c = point(i + 1, j + 1),
         d = point(i, j + 1)
-      if (j > -4) ball.face([a, b, c], (i + j) % 2 ? aqua : white, glow)
-      if (j < 3) ball.face([a, c, d], (i + j) % 2 ? 0x4587ff : pink, glow)
+      if (j > -4) ball.face([a, b, c], crystal(b), glow)
+      if (j < 3) ball.face([a, c, d], crystal(d), glow)
     }
   }
   return drawEye
@@ -622,16 +767,30 @@ function monument(m, a, b, cross) {
     slab(0, 0, 2.94, 0.16, 2.43, rock)
     slab(0, 0.16, 2.55, 0.17, 2.24, rock)
     slab(0, 0.33, 1.63, 0.63, 1.61, 0x465354)
-    slab(0, 0.96, 1.48, 1.1, 1.48, rock)
-    slab(0, 0.34, 0.61, 5.35, 0.47, rock, -0.94)
+    slab(0, 0.96, 1.48, 0.88, 1.48, [rock, rock, 0x73807e, 0x73807e])
+    slab(0, 1.84, 1.4, 0.08, 1.4, 0x374546)
+    slab(0, 1.92, 1.62, 0.14, 1.6, 0x748180)
+    slab(0, 0.16, 0.61, 5.53, 0.47, rock, -0.94)
     slab(0, 4.23, 2.34, 0.58, 0.46, rock, -0.94)
-    for (let i = 0; i < 28; i++) {
-      const p = (i, r) => [
-        r * Math.sin((i * Math.PI) / 14),
-        grade + 4.52 + r * Math.cos((i * Math.PI) / 14),
-        -0.72,
-      ]
-      f.face([p(i, 0.73), p(i, 0.91), p(i + 1, 0.91), p(i + 1, 0.73)], rock)
+
+    // Recess the ring on both sides. The ends of each arc lie inside the arms.
+    const inside = [0.73, -0.74],
+      outside = [0.91, -0.74],
+      backOuter = [0.91, -1.14],
+      backInner = [0.73, -1.14]
+    const p = (i, [r, z]) => {
+      const angle = (i * Math.PI) / 10
+      return [r * Math.sin(angle), grade + 4.52 + r * Math.cos(angle), z]
+    }
+    for (let i = 0; i < 20; i++) {
+      if (i % 5 === 0 || i % 5 === 4) continue
+      const band = (u, v, color, light) =>
+        f.face([p(i, u), p(i + 1, u), p(i + 1, v), p(i, v)], color, 0, light)
+      const sun = 0.31 * Math.cos(((i + 0.5) * Math.PI) / 10)
+      band(inside, outside, [rock, rock, 0x798684, 0x798684], 1)
+      band(outside, backOuter, rock, 0.82 + sun)
+      band(backOuter, backInner, rock, 0.78)
+      band(backInner, inside, rock, 0.78 - sun)
     }
   } else {
     slab(0, 0, 2.21, 0.14, 2.21, 0x65686c)
@@ -640,59 +799,80 @@ function monument(m, a, b, cross) {
   }
   const y = cross ? 2.06 : 2.26,
     h = cross ? 2.28 : 2.61
-  // Rings are height as a fraction of the casting, then center and radii.
-  function casting(rings) {
-    const sample = ([t, x, z, w, d], i) => {
-      const angle = (i * Math.PI) / 5
-      return [x + Math.cos(angle) * w, grade + y + h * t, z + Math.sin(angle) * d]
+  const patina = 0x709482,
+    shadow = 0x33453e,
+    rubbed = 0x988b67
+  // Fraction of casting height, center, radii, finish and optional front relief.
+  // Legs and sleeves end inside the coat; close the visible hem and hands below.
+  function casting(rings, sides, bottom = false, top = false) {
+    const angle = (2 * Math.PI) / sides
+    const sample = ([t, x, z, w, d, , relief = 0], i) => [
+      x + Math.cos(i * angle) * w,
+      grade + y + h * t,
+      z + Math.sin(i * angle) * d + (i === sides / 4 ? relief : 0),
+    ]
+    function finish(ring, i) {
+      if (i === sides / 4 && ring[6]) return ring[6] < 0 ? shadow : rubbed
+      return ring[5]
     }
-    for (let i = 0; i < 10; i++) {
-      const light = 0.88 + 0.32 * Math.sin((i * Math.PI) / 5 - 0.8)
+    for (let i = 0; i < sides; i++) {
+      const nx = Math.cos((i + 0.5) * angle),
+        nz = Math.sin((i + 0.5) * angle)
       for (let j = 1; j < rings.length; j++) {
         const a = rings[j - 1],
           b = rings[j]
-        f.face([sample(a, i), sample(a, i + 1), sample(b, i + 1), sample(b, i)], bronze, 0, light)
+        const p = sample(a, i),
+          q = sample(b, i),
+          r = sample(a, i + 1),
+          s = sample(b, i + 1)
+        // Catch light from the left on the shoulders and lose it under the chin.
+        const slope =
+          ((p[0] + r[0] - q[0] - s[0]) * nx + (p[2] + r[2] - q[2] - s[2]) * nz) /
+          (2 * (q[1] - p[1]))
+        const light = 0.86 + (0.24 * (nz - nx) + 0.4 * slope) / Math.hypot(1, slope)
+        const tints = [finish(a, i), finish(a, i + 1), finish(b, i + 1), finish(b, i)]
+        f.face([p, r, s, q], tints, 0, light)
       }
-      const top = rings.at(-1)
-      f.face(
-        [[top[1], grade + y + h * top[0], top[2]], sample(top, i), sample(top, i + 1)],
-        bronze,
-        0,
-        1.28,
-      )
+      function cap(ring, light) {
+        const [t, x, z] = ring
+        f.face([[x, grade + y + h * t, z], sample(ring, i), sample(ring, i + 1)], ring[5], 0, light)
+      }
+      if (bottom) cap(rings[0], 0.51)
+      if (top) cap(rings.at(-1), 1.24)
     }
   }
   for (const side of [-1, 1]) {
     const x = side * 0.18,
       z = side * 0.16
     casting([
-      [0, x, z + 0.07, 0.125, 0.22],
-      [0.04, x, z + 0.06, 0.115, 0.2],
-      [0.07, x, z, 0.08, 0.1],
-      [0.24, x, z + 0.04, 0.1, 0.125],
-      [0.48, x * 0.8, 0, 0.14, 0.14],
-    ])
+      [0, x, z + 0.07, 0.125, 0.22, shadow],
+      [0.04, x, z + 0.06, 0.115, 0.2, patina],
+      [0.07, x, z, 0.08, 0.1, shadow],
+      [0.24, x, z + 0.04, 0.105, 0.13, patina],
+      [0.48, x * 0.8, 0, 0.14, 0.14, shadow],
+    ], 10)
     const hand = side === 1 && !cross ? 0.42 : 0.23
     casting([
-      [0.49, side * hand, 0.13, 0.065, 0.09],
-      [0.55, side * hand, 0.13, 0.084, 0.11],
-      [0.65, side * 0.38, 0.01, 0.095, 0.12],
-      [0.78, side * 0.31, 0, 0.13, 0.14],
-      [0.815, side * 0.26, 0, 0.06, 0.09],
-    ])
+      [0.49, side * hand, 0.13, 0.052, 0.07, rubbed],
+      [0.55, side * hand, 0.13, 0.084, 0.105, bronze],
+      [0.65, side * 0.38, 0.01, 0.088, 0.117, shadow],
+      [0.765, side * 0.315, 0, 0.125, 0.14, patina],
+      [0.805, side * 0.165, 0, 0.05, 0.07, patina],
+    ], 8, true)
   }
   casting([
-    [cross ? 0.27 : 0.4, 0, -0.03, 0.39, 0.31],
-    [0.52, 0, 0, 0.315, 0.24],
-    [0.61, 0, 0, 0.275, 0.19],
-    [0.78, 0, 0, 0.35, 0.21],
-    [0.825, 0, 0, 0.16, 0.14],
-    [0.855, 0, 0.045, 0.1, 0.115],
-    [0.88, 0, 0.08, 0.13, 0.15],
-    [0.94, -0.02, 0.06, 0.147, 0.16],
-    [0.985, -0.02, 0.045, 0.12, 0.13],
-    [1, -0.02, 0.04, 0.06, 0.08],
-  ])
+    [cross ? 0.27 : 0.4, 0, -0.03, 0.39, 0.31, bronze, -0.07],
+    [0.52, 0, 0, 0.32, 0.23, shadow, -0.04],
+    [0.61, 0, 0, 0.26, 0.19, bronze],
+    [0.765, 0, 0, 0.35, 0.22, patina, -0.045],
+    [0.825, 0, 0, 0.18, 0.14, patina, -0.055],
+    [0.855, 0, 0.04, 0.094, 0.105, shadow],
+    [0.875, 0, 0.083, 0.109, 0.145, bronze, 0.015],
+    [0.916, -0.01, 0.068, 0.141, 0.154, patina, 0.05],
+    [0.944, -0.02, 0.06, 0.146, 0.16, patina],
+    [0.985, -0.02, 0.045, 0.12, 0.13, bronze],
+    [1, -0.02, 0.04, 0.06, 0.08, patina],
+  ], 12, true, true)
   if (!cross) slab(0.43, y, 0.036, 1.41, 0.04, bronze, 0.14)
   text(
     f,

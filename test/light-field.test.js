@@ -205,3 +205,13 @@ test('the west entrance lights and both ends of the Neil Simon soffit cast warm 
     assert.deepEqual(sample(field, x, z - 9), [0, 0, 0, 0])
   }
 })
+
+test('both west canopies light the sidewalk separately from the pink ticker', () => {
+  const field = lightField()
+  field.update({ x: 1557, y: 1, z: -4964 }, [], true)
+  for (const [x, z] of [[1536.85, -4927.05], [1549.73, -4971.61]]) {
+    const [r, g, b] = sample(field, x, z)
+    assert.ok(g > 100 && Math.max(r, g, b) < 255)
+  }
+  assert.ok(sample(field, 1544, -4946)[1] < 55)
+})

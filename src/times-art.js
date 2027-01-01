@@ -697,7 +697,7 @@ function fizz(env) {
 
 // Atmospheric theatre poster: parted curtains, moon, staircase and drifting veil.
 function veil(env) {
-  const { w, h, X, Y, shape, poly, npoly, nstrip, rect, oval, disc, script, letter } = env
+  const { w, h, X, Y, shape, poly, npoly, rect, oval, disc, script, letter } = env
   const ivory = 0xfff2d4,
     gold = 0xe8ba6c
 
@@ -1046,7 +1046,10 @@ function veil(env) {
       top.push([u, v + lift + thick * taper])
       bot.push([u, v + lift - thick * taper])
     }
-    nstrip(top, bot, c, d)
+    // Each ribbon narrows to a single point at either end.
+    poly([top[0], top[1], bot[1]], c, d)
+    poly([top[1], top[2], bot[2], bot[1]], c, d)
+    poly([top[2], top[3], bot[2]], c, d)
   }
   mist(0.43, 0.034, 0.17, 0.83, 0x4e3c7d, 0.972)
   mist(0.405, 0.03, 0.08, 0.75, 0x8a73b4, 0.976)

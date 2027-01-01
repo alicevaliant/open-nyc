@@ -2,6 +2,8 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { gunzipSync } from 'node:zlib'
+import { Vector3 } from 'three'
+import { assertTriangleAreas } from '../support/house-mesh.js'
 import { walkSurface } from '../src/blocks.js'
 import { indexSurface } from '../src/surfaces.js'
 import { places, TILE } from '../src/geo.js'
@@ -32,6 +34,13 @@ test('the stone finish is confined to the top of the Duffy apron', () => {
     return Math.round(Math.hypot(x - u, z - v) * 10)
   })
   assert.deepEqual(sides, [128, 580, 128, 580])
+})
+
+test('folds, bevels and pointed ribbon ends have area after packing', () => {
+  const points = Array.from({ length: position.length / 3 }, (_, i) =>
+    new Vector3().fromArray(position, i * 3),
+  )
+  assertTriangleAreas(points, index, 1e-7, 'Times Square triangle')
 })
 
 test('Times Square fits one finite opaque batch with luminous artwork', () => {

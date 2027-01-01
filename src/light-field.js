@@ -159,6 +159,13 @@ export function lightField() {
       pool(1588.44, -4989.85, 4.6, 113, 102, 79)
       pool(1585.28, -5010.79, 4.6, 113, 102, 79)
       pool(1594.79, -5007.34, 4.6, 113, 102, 79)
+      // Recessed white strips under the two west canopies (times.js),
+      // 1.24 m out from each wall. Leave the curved ticker between them pink.
+      for (let i = 0; i < 5; i++) {
+        const t = (i + 0.5) / 5
+        pool(1535.04 + 3.62 * t, -4920.72 - 12.67 * t, 4, 72, 66, 48)
+        pool(1547.7 + 4.07 * t, -4965.05 - 13.13 * t, 4, 72, 66, 48)
+      }
     }
     if (p.x > 1170 && p.x < 1800 && p.z > -5600 && p.z < -4490) {
       // West 41st–52nd: the undersides of the marquees light the pavement,

@@ -154,10 +154,48 @@ export function countdown(wall) {
   // South-side exterior glass elevator and canopy tying into the deck.
   function elevator(f) {
     const cx = f.span * 0.68
-    f.panel(cx, 6.4, 1.95, 2.35, 65.2, 0x29485c, 1.82)
+    // Fold the brass jambs onto the returns so they catch light from
+    // either cross street. Keep the white strips on the flat front glass.
+    const low = 6.4,
+      high = 71.3,
+      front = 0.92,
+      side = 1.175
+    f.panel(cx, low, 1.95, front * 2, high - low, [glass, glass, 0x689ab0, 0x689ab0])
+    f.panel(cx, low, 0.13, side * 2, high - low, slate)
+    for (const y of [low, high]) {
+      f.face(
+        [
+          [cx - side, y, 0.13],
+          [cx + side, y, 0.13],
+          [cx + side, y, 1.7],
+          [cx - side, y, 1.7],
+        ],
+        steel,
+      )
+      f.face(
+        [
+          [cx - side, y, 1.7],
+          [cx + side, y, 1.7],
+          [cx + front, y, 1.95],
+          [cx - front, y, 1.95],
+        ],
+        brass,
+      )
+    }
+    for (const sign of [-1, 1]) {
+      const edge = cx + sign * side,
+        jamb = cx + sign * front
+      const fold = (a, d, b, e, color) =>
+        f.face([[a, low, d], [b, low, e], [b, high, e], [a, high, d]], color)
+      fold(jamb, 1.95, edge, 1.7, [0xffdda3, brass, brass, 0xffdda3])
+      fold(edge, 1.7, edge, 1.56, steel)
+      fold(edge, 1.56, edge, 0.48, [glassLight, dark, glass, 0x79b5c9])
+      fold(edge, 0.48, edge, 0.34, brass)
+      fold(edge, 0.34, edge, 0.13, steel)
+    }
     f.panel(cx, 71.25, 2.15, 2.78, 0.36, steel, 1.95)
-    for (const dx of [-1.08, 0, 1.08]) f.panel(cx + dx, 6.5, 1.98, 0.14, 64.8, brass)
-    for (let i = 0; i < 15; i++) f.panel(cx, 8.2 + i * 4.3, 1.985, 2.35, 0.13, steel)
+    f.panel(cx, 6.5, 1.98, 0.14, 64.8, brass)
+    for (let i = 0; i < 15; i++) f.panel(cx, 8.2 + i * 4.3, 1.985, front * 2, 0.13, steel)
     for (const dx of [-0.82, 0.82]) f.panel(cx + dx, 6.6, 2.0, 0.08, 64.5, white, 0, glow)
   }
 

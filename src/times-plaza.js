@@ -145,12 +145,21 @@ export function plaza(flags, grade) {
         head = 0x24282c
       box(px, g, d0, 0.26, 0.22, 0.26, 0x3c4248)
       box(px, g + 0.22, d0, 0.105, 4.02, 0.105, pole)
-      const armX = px - side * 0.4
-      box(armX, g + 4.19, d0, 0.82, 0.075, 0.085, pole)
+      // Taper the arm to a narrow underside without lowering its clearance.
+      const arm = corners(px - side * 0.4, g + 4.265, d0, 0.82, 0.085)
+      const brace = corners(px - side * 0.24, g + 4.19, d0, 0.5, 0.045)
+      sides(brace, arm, [pole, pole, 0x69737a, 0x69737a])
+      face(brace, head)
+      face(arm, 0x69737a)
+
+      // The dark hood flares over a warm reflector around the flat LED.
       const hx = px - side * 0.72
-      box(hx, g + 4.16, d0, 0.54, 0.13, 0.24, head)
+      const hood = corners(hx, g + 4.225, d0, 0.54, 0.24)
+      const rim = corners(hx, g + 4.19, d0, 0.49, 0.21)
       const lens = corners(hx, g + 4.153, d0, 0.4, 0.17)
-      sides(corners(hx, g + 4.16, d0, 0.54, 0.24), lens, 0x64676a)
+      box(hx, g + 4.225, d0, 0.54, 0.065, 0.24, head)
+      sides(hood, rim, 0x76818b)
+      sides(rim, lens, [0x998c76, 0x998c76, 0xffedc7, 0xffedc7])
       face(lens, 0xfff1c8, 9)
     }
   }
