@@ -83,6 +83,10 @@ export function draw(batch, { ring, fit }) {
   side(0, 0, offset, back, -1.32, cuts[0])
   side(w, 0, w + offset, back, -1.32, cuts[0])
   side(offset, back, w + offset, back, -1.32, cuts[0])
+  // The grille stops level with the middle rake, a floor below the west
+  // peak. Recess the higher deck behind both, not across the last rake.
+  const shelf = roof - pitch, setback = -8
+  const shift = offset * (setback + 3) / (back + 3)
   for (let i = 0; i < 3; i++) {
     const left = tiers[i][0], ends = [...tiers[i], w], z = -i - 1
     const low = cuts[i], high = cuts[i + 1]
@@ -92,22 +96,34 @@ export function draw(batch, { ring, fit }) {
     }
     // Low-contrast horizontal courses on the bright east return. Only the
     // upper lip reads as a strong line; individual panes are washed out.
-    const east = (a, b, color) => face([[left, a, z], [left + offset, a, back],
-      [left + offset, b, back], [left, b, z]], color, 9.375)
     for (let y = low; y < high - 0.1; y += pitch) {
       const end = Math.min(y + pitch, high)
-      east(y, end - 0.6, 0x7897b1)
-      east(end - 0.6, end, end === high ? 0x405c76 : 0x6887a3)
+      const x = y >= shelf ? left + shift : left, front = y >= shelf ? setback : z
+      const east = (a, b, color) => face([[x, a, front], [left + offset, a, back],
+        [left + offset, b, back], [x, b, front]], color, 9.375)
+      east(y, end - 0.6, 0xaac7df)
+      east(end - 0.6, end, end === high ? 0x405c76 : 0x98b5ce)
     }
     side(w, z, w + offset, back, low, high)
     side(left + offset, back, w + offset, back, low, high)
-    const end = tiers[i + 1]?.[0] ?? w
-    face([[left, high, z], [end, high, z], [end + offset, high, back], [left + offset, high, back]], 0x535f6c, 5)
+    const next = tiers[i + 1]
+    const end = next ? next[0] : w, front = next ? z : setback, skew = next ? 0 : shift
+    face([[left + skew, high, front], [end + skew, high, front],
+      [end + offset, high, back], [left + offset, high, back]], 0x535f6c, 5)
   }
   // Screen behind the short end of the crown. The map's separate 188 m
   // component, including its displaced plan position, is left untouched.
   const [left, middle, right] = tiers[2]
-  face([[left, roof - 8, -3], [right, roof - 8, -3], [right, roof, -3], [left, roof, -3]], dark)
-  for (let y = roof - 8; y < roof - 0.1; y += 0.55)
-    box(left, y, -3.02, middle, y + 0.17, -2.86, 0xadc2d4)
+  face([[left, shelf, -3], [right, shelf, -3], [right, shelf, setback], [left + shift, shelf, setback]], 0x535f6c, 5)
+  face([[right, roof, -3], [w, roof, -3], [w + shift, roof, setback], [right, roof, setback]], 0x535f6c, 5)
+  face([[left + shift, shelf, setback], [right, shelf, setback],
+    [right, roof, setback], [left + shift, roof, setback]], dark)
+  face([[right, shelf, -3], [right, shelf, setback], [right, roof, setback], [right, roof, -3]], dark)
+  face([[left, shelf - pitch, -3], [middle, shelf - pitch, -3], [middle, shelf, -3], [left, shelf, -3]], dark)
+  const post = left + 0.6 * (middle - left)
+  box(post - 0.08, shelf - pitch, -3.04, post + 0.08, shelf - 0.02, -2.81, rail)
+  for (let i = 1; i <= 8; i++) {
+    const y = shelf - pitch + i * pitch / 8
+    box(left + 0.02, y - 0.2, -3.02, middle - 0.02, y - 0.05, -2.86, zinc)
+  }
 }

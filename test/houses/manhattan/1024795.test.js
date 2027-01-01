@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { loadHouseTile, meshProbe, outwardPoints } from '../../../support/house-mesh.js'
+import { assertTriangleAreas, loadHouseTile, meshProbe, outwardPoints } from '../../../support/house-mesh.js'
 import { TILE } from '../../../src/geo.js'
 import { Batch, features } from '../../../src/tiles.js'
 import { studiesFor } from '../../../src/study.js'
@@ -15,6 +15,7 @@ test('750 Seventh: paired lights below the three north-facing rakes; fin remains
     for (const ring of feature.loadGeometry()) {
       const draw = match(feature, [ring], spec.bin)
       if (draw) {
+        assert.equal(match(feature, [ring], 0), undefined)
         chosen.push(feature.id)
         draw(batch)
       }
@@ -41,7 +42,9 @@ test('750 Seventh: paired lights below the three north-facing rakes; fin remains
   }
   // At photo x ≈ 163, the left crown rake has two transverse seams
   // (y ≈ 274 and 262) and three glazed courses, all on the same slope.
-  const probe = meshProbe(outwardPoints(position, spec.ring), index, detail)
+  const points = outwardPoints(position, spec.ring)
+  assertTriangleAreas(points, index, 0.00001)
+  const probe = meshProbe(points, index, detail)
   for (const [y, kind] of [[136.5, 9.375], [136.94, 0], [138.2, 9.375], [139.22, 0], [139.75, 9.375]]) {
     const hit = probe([8.2, y, 1], [0, 0, -1])
     assert.equal(hit.kind, kind)
@@ -53,7 +56,24 @@ test('750 Seventh: paired lights below the three north-facing rakes; fin remains
     assert.equal(hit.kind, 9.375)
     assert.ok(Math.abs(hit.x - x) < 0.01)
   }
+  // One grille course (photo y ≈ 257–235), not two. The deck steps back
+  // above both this screen and the middle rake, but not above the west end.
+  for (let i = 0; i < 8; i++) {
+    const y = 140.35 + i * 0.5
+    assert.ok(Math.abs(probe([8.2, y, 1], [0, 0, -1]).z + 3) < 0.002)
+    assert.ok(Math.abs(probe([8.2, y + 0.25, 1], [0, 0, -1]).z + 2.86) < 0.002)
+  }
+  for (const x of [8.2, 19]) {
+    assert.ok(Math.abs(probe([x, 146, 1], [0, 0, -1]).z + 8) < 0.002)
+  }
+  assert.ok(Math.abs(probe([10.35, 143, 1], [0, 0, -1]).z + 2.81) < 0.002)
+  for (const [d, x] of [[5, 27.15], [9, 4.9]]) {
+    assert.ok(Math.abs(probe([-1, 146, -d], [1, 0, 0]).x - x) < 0.01)
+  }
   const height = indexSurface(local, index)
+  for (const [x, h] of [[8, 144.2], [19, 144.2], [30, 148.2]]) {
+    assert.ok(Math.abs(height(x, -5) - h) < 0.01)
+  }
   for (const [x, h] of [[1, 76.2], [3, 108.2], [7, 148.2]]) {
     assert.ok(Math.abs(height(x, -10) - h) < 0.01)
   }
