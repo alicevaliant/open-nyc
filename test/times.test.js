@@ -19,6 +19,21 @@ const tile = readFileSync(new URL('../public/harbor/14-4824-6157.gz', import.met
 const buildings = [...features(decode(gunzipSync(tile)).building)]
 const unit = TILE / 4096
 
+test('the stone finish is confined to the top of the Duffy apron', () => {
+  const corners = []
+  for (let i = 0; i < detail.length; i += 3) {
+    if (detail[i + 2] !== -10) continue
+    assert.ok(Math.abs(position[i + 1] + 0.672) < 0.001)
+    corners.push([position[i], position[i + 2]])
+  }
+  assert.equal(corners.length, 4)
+  const sides = corners.map(([x, z], i) => {
+    const [u, v] = corners[(i + 1) % corners.length]
+    return Math.round(Math.hypot(x - u, z - v) * 10)
+  })
+  assert.deepEqual(sides, [128, 580, 128, 580])
+})
+
 test('Times Square fits one finite opaque batch with luminous artwork', () => {
   assert.ok(index.length > 0 && index.length < 20000 * 3)
   assert.equal(index.length % 3, 0)
@@ -30,7 +45,7 @@ test('Times Square fits one finite opaque batch with luminous artwork', () => {
     detail.every(
       (v, i) =>
         Number.isFinite(v) &&
-        (i % 3 !== 2 || v === 0 || v === 9 || v === monitor || v === 9.25 || v === 9.375),
+        (i % 3 !== 2 || v === -10 || v === 0 || v === 9 || v === monitor || v === 9.25 || v === 9.375),
     ),
   )
   for (let i = 0; i < position.length; i += 3) {

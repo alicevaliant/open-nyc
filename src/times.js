@@ -35,7 +35,7 @@ function frame(m, [x0, z0], [x1, z1]) {
     else m.indices.push(...ids)
   }
   // x center, y bottom, d front. Depth projects back into the facade.
-  function panel(x, y, d, w, h, color, depth = 0, kind = 0) {
+  function panel(x, y, d, w, h, color, depth = 0, kind = 0, topKind = 0) {
     const l = x - w / 2,
       r = x + w / 2
     const rect = (z) => [
@@ -51,7 +51,7 @@ function frame(m, [x0, z0], [x1, z1]) {
     face(back, color, 0, 0.78)
     for (let i = 0; i < 4; i++) {
       const j = (i + 1) % 4
-      face([front[i], front[j], back[j], back[i]], color, 0, [0.55, 0.81, 1.12, 0.72][i])
+      face([front[i], front[j], back[j], back[i]], color, i === 2 ? topKind : 0, [0.55, 0.81, 1.12, 0.72][i])
     }
   }
   return { face, panel, point, span }
@@ -499,7 +499,8 @@ function duffy(m) {
   // granite inlay lead from Cohan to the foot of the steps.
   const flags = frame(m, at(3497, 1265), at(3508, 1269))
   plaza(flags, grade)
-  flags.panel(0, -1.09, 1.65, 12.8, grade + 1.09, 0xb2b4b6, 58)
+  // Illustrative stone joints on the walking face only, below the inlay.
+  flags.panel(0, -1.09, 1.65, 12.8, grade + 1.09, 0xb2b4b6, 58, 0, -10)
   for (let i = 0; i < 37; i++) {
     const z = 1.58 - i * 1.57
     flags.face(
@@ -528,22 +529,43 @@ function duffy(m) {
   function band(a, b, i, j, h, k, color, kind) {
     ground.face([p(a, i, h), p(b, i, h), p(b, j, k), p(a, j, k)], color, kind)
   }
+  // The east end of the toe runs past the granite apron onto lower paving.
+  band(0, 1, 0, 0, -0.45, 0, ink)
+  // Model the light in the glass section, not an extra skin over the stair.
+  // The bright edge turns onto the tread and fades into the next riser's shadow.
   for (let i = 0; i < 27; i++) {
     const h = (i + 1) * rise
-    band(0, 1, i, i, h - rise, h - 0.027, 0xe70a21, glow)
-    band(0, 1, i, i, h - 0.027, h, 0xff653c, glow)
-    band(0, 1, i, i + 0.06, h, h, 0xff4332, glow)
-    band(0, 1, i + 0.06, i + 1, h, h, i % 2 ? 0xa30f21 : 0xba1322, glow)
+    band(0, 1, i, i, h - rise, h - 0.05, [0x9a0621, 0x9a0621, 0xfa1430, 0xfa1430], glow)
+    band(0, 1, i, i, h - 0.05, h - 0.027, [0xb00419, 0xb00419, 0x640c21, 0x640c21], glow)
+    band(0, 1, i, i, h - 0.027, h, [0xff4332, 0xff4332, 0xff9872, 0xff9872], glow)
+    band(0, 1, i, i + 0.06, h, h, [0xff9872, 0xff9872, 0xee1829, 0xee1829], glow)
+    band(0, 1, i + 0.06, i + 1, h, h, [0xd60a24, 0xd60a24, 0x750d21, 0x750d21], glow)
     for (let j = 1; j < 8; j++) {
       const u = j / 8
       band(u - 0.001, u + 0.001, i, i + 1, h + 0.004, h + 0.004, 0x700f19)
     }
+    // Run the reflection up the rake beneath the luminous sawtooth. Inlay
+    // each joint in the side instead of laying a fin across the riser.
     for (const u of [0, 1]) {
+      const a = i % 3 === 0 ? i + 0.06 : i
+      const b = i + 1
+      const side = (t) => p(u, t, t * rise - 0.05)
+      const horizon = (t) => p(u, t, t * rise * 0.43 - 0.12)
+      if (a > i)
+        ground.face([p(u, i, -0.45), p(u, a, -0.45), side(a), side(i)], [steel, white, white, steel])
       ground.face(
-        [p(u, i, -0.38), p(u, i + 1, -0.38), p(u, i + 1, h), p(u, i, h)],
-        [0x374259, 0x4c566c, 0xc67c83, 0xfcb39a],
+        [p(u, a, -0.45), p(u, b, -0.45), horizon(b), horizon(a)],
+        [0x142235, 0x142235, 0x435970, 0x60758b],
       )
-      if (i % 3 === 0) band(u - 0.004, u + 0.004, i, i, 0, h, white)
+      ground.face(
+        [horizon(a), horizon(b), side(b), side(a)],
+        [0xabccdc, 0x779fb9, 0x41344c, 0x7a526b],
+      )
+      ground.face(
+        [side(i), side(b), p(u, b, h), p(u, i, h)],
+        [0x640c21, 0x960c20, 0xff4332, 0xff7653],
+        glow,
+      )
     }
   }
   for (const u of [0, 0.5, 1]) {
@@ -551,15 +573,27 @@ function duffy(m) {
       const a = p(u, i, 0)
       ground.panel(a[0], a[1] + i * rise - 0.015, a[2] + 0.032, 0.065, 1.02, 0x9db3c9, 0.065)
     }
-    const rail = (x) =>
-      ground.face([p(x, 0, 0.95), p(x, 27, 5.85), p(x, 27, 5.93), p(x, 0, 1.03)], steel)
-    rail(u - 0.004)
-    rail(u + 0.004)
-    band(u - 0.004, u + 0.004, 0, 27, 1.03, 5.93, white)
-    if (u !== 0.5) band(u - 0.002, u + 0.002, 0, 27, 0.42, 5.32, white)
+    // Keep both top surfaces on their original lines. Give the lower rail
+    // depth too, so it remains visible from alongside the flight.
+    function rail(w, bottom, top) {
+      const l = u - w,
+        r = u + w
+      for (const x of [l, r])
+        ground.face(
+          [p(x, 0, bottom), p(x, 27, bottom + 4.9), p(x, 27, top + 4.9), p(x, 0, top)],
+          [steel, steel, 0xbcd3df, 0xbcd3df],
+        )
+      band(l, r, 0, 27, bottom, bottom + 4.9, ink)
+      band(l, r, 0, 27, top, top + 4.9, white)
+      band(l, r, 0, 0, bottom, top, steel)
+      // The upper handrail ends in the crossbar; the lower one ends free.
+      if (top < 0.95) band(l, r, 27, 27, bottom + 4.9, top + 4.9, steel)
+    }
+    rail(0.004, 0.95, 1.03)
+    if (u !== 0.5) rail(0.002, 0.375, 0.42)
   }
   band(0, 1, 27, 27, 0, 4.9, 0x324762)
-  band(0, 1, 27, 27, 5.85, 5.93, steel)
+  band(-0.004, 1.004, 27, 27, 5.85, 5.93, steel)
   band(0, 1, 26.61, 27, 5.93, 5.93, white)
   const booth = frame(m, endRight, endLeft)
   const x = booth.span / 2
