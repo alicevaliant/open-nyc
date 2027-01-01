@@ -59,6 +59,24 @@ function roofCode(feature, rim, y, bin) {
 
 const blind = (code) => 1 + (4096 + (Math.round(code * 65536) % 4096)) / 65536
 
+// Exposed sidewalk edges confirmed against the street and the fitted wall,
+// even where the generic use class leaves a blank base. A grouped feature
+// can include several buildings. Never extend the exception around a corner.
+function sidewalkEdge(bin, id, a, b) {
+  switch (bin) {
+    case 1024651: // 208 W 41st
+      return id === 2646519750 && a.x === 2892 && a.y === 2025 && b.x === 2957 && b.y === 2060
+    case 1076192: // 240 W 47th
+      return id === 2586192550 && a.x === 3244 && a.y === 984 && b.x === 3371 && b.y === 1055
+    case 1080939: // 433 W 47th
+      return id === 2646512220 && a.x === 2298 && a.y === 407 && b.x === 2287 && b.y === 401
+    case 1024820: // 250 W 52nd
+      return id === 2646512290 && a.x === 3592 && a.y === 170 && b.x === 3664 && b.y === 210
+    default:
+      return false
+  }
+}
+
 // One renderer per tile: all three batches share party walls and the planting mask.
 // A null batch stamps the footprint without emitting geometry.
 export function tilePolygons(x0, z0, plants, { aprons, uses, study }) {
@@ -132,10 +150,7 @@ export function tilePolygons(x0, z0, plants, { aprons, uses, study }) {
             const width =
               ring === rings[0] && len >= 4 ? roadWidth((x + X) / 2, (z + Z) / 2, dx / len, dz / len) : 0
             if (width) {
-              // The photographed doors at 208 W 41st open onto the sidewalk
-              // even though the generic use class assigns a blank base.
-              const entrance = bin === 1024651 && feature.id === 2646519750 &&
-                a.x === 2892 && a.y === 2025 && b.x === 2957 && b.y === 2060
+              const entrance = sidewalkEdge(bin, feature.id, a, b)
               aprons.add(m, x, z, X, Z, len, width, entrance)
             }
             const plan = wallPlan(

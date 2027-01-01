@@ -143,12 +143,32 @@ test('a walk stays below the theater canopies, not through walls, posts or traff
     [1393.04, -4903.33], // 1080842
     [1421.61, -4911.545], // alley
     [1204.757, -5100.138], // 1025009
+    [1652.34, -5473.76], // 1024820, outer lip
+    [856.58, -4989.47], // 1087184, east of the center post
+    [853.49, -4990.1], // west of the post
   ]) {
     at(x, z)
     assert.ok(surface(x, z) > 1.7, `roof at ${x}`)
     for (const previous of [-Infinity, -0.68]) {
       assert.ok(Math.abs(surface(x, z, previous) + 0.68) < 0.03, `sidewalk at ${x}`)
     }
+  }
+  assert.ok(surface(855.09, -4990.6, -0.68) > 4) // canopy post stays solid
+  // The two door banks and the wing on West 52nd. A click can reach each
+  // apron from the sidewalk while the flight surface still finds the roof.
+  at(1650, -5476)
+  for (const [x, z] of [[1653.07, -5475.07], [1646.47, -5478.74], [1639.76, -5482.47]]) {
+    const path = sightline({ x, z, y: 1 }, { x: -2.04, z: 3.67, y: -1.725 }, surface)
+    assert.ok(path && Math.abs(path.at(-1).y - (1.68 - 0.725)) < 0.001)
+  }
+  assert.ok(surface(1651.03, -5471.4) > 3)
+  for (const [x, z] of [
+    [1651.03, -5471.4], [1644.43, -5475.06], [1637.72, -5478.79],
+    [1525.17, -5085.1], [1497.23, -5100.71], [1469.3, -5116.33], // 240 W 47th
+    [1036.92, -5377.512], // 433 W 47th, in the 11 cm gap beyond its own paving
+  ]) {
+    at(x, z)
+    assert.ok(Math.abs(surface(x, z, -0.68) + 0.725) < 0.001, `apron at ${x}`)
   }
   at(1329, -4635)
   for (const [x, z] of [[1332.774, -4632.377], [1329.358, -4634.216], [1325.766, -4636.151], [1322.411, -4637.957]]) {
