@@ -99,6 +99,7 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
   }
   const resolution = adaptiveResolution(invalidate)
   let resizePending = false,
+    opening = false,
     walking = false,
     scale = 1
   function optics() {
@@ -209,18 +210,6 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
       (wet * pixelRatio(innerWidth, innerHeight, devicePixelRatio, grade.pixels)) ** 2
     const resting = !moving && !poseChanged
     const steady = resolution.sample(now, moving, poseChanged)
-    const eased = resting ? ease.rest(full) : Math.min(steady, ease.scale(full, 40))
-    const nextScale = eased * wet
-    clearTimeout(refine)
-    if (!resting) tries = 0
-    // Keep the sharp final frame even when a drag ends without another input event.
-    if (!moving && eased < 1 && tries++ < 6) refine = setTimeout(invalidate, resting ? 30 : 140)
-    // The frame loop has retired the previous submission before calling draw.
-    if (resizePending || nextScale !== scale) {
-      size = renderSize(innerWidth, innerHeight, devicePixelRatio, nextScale, grade.pixels)
-      resizePending = false
-      scale = nextScale
-    }
     position.set(p.x, p.y, p.z)
     sky.position.copy(position)
     rotation.set(-p.pitch, -p.yaw, roll, 'YXZ')
@@ -238,6 +227,27 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
       illustrated,
       puddles && mirror.aim(camera),
     )
+    // Drawing every intermediate skyline at rest quality starves the next
+    // tile on slow devices. Use the existing frame budget only during the
+    // initial fill. The first view, and the completed street, stay sharp.
+    const filling = opening && walking && resting && status.pending
+    let eased
+    if (!resting) eased = Math.min(steady, ease.scale(full, 40))
+    else if (filling) eased = Math.max(0.68, ease.scale(full, 120))
+    else if (opening && walking) eased = 1 // restore the pre-fill resolution
+    else eased = ease.rest(full)
+    opening &&= walking && status.pending
+    const nextScale = eased * wet
+    clearTimeout(refine)
+    if (!resting || filling) tries = 0
+    // Keep the sharp final frame even when a drag ends without another input event.
+    if (!filling && !moving && eased < 1 && tries++ < 6) refine = setTimeout(invalidate, resting ? 30 : 140)
+    // The frame loop has retired the previous submission before calling draw.
+    if (resizePending || nextScale !== scale) {
+      size = renderSize(innerWidth, innerHeight, devicePixelRatio, nextScale, grade.pixels)
+      resizePending = false
+      scale = nextScale
+    }
     const detail = nearby(p)
     street.update(p, status.streets, status.frustum, detail, status.streetNames, illustrated)
     const roofDetails = fronts(p, illustrated ? status.facades : [], detail.signs)
@@ -359,6 +369,15 @@ export function viewport(canvas, invalidate, localOnly = false, options = {}) {
     invalidate()
   }
   return {
+    // On a cold street opening there is no previous view to keep drawing.
+    // Admit one tile per frame as usual, and mount the authored walking
+    // surfaces before testing the landing. Leave flight-only work until ascent.
+    prepareStreet(target) {
+      opening = true
+      const pending = map.prepareStreet(target)
+      districts.update(target, null, illustrated)
+      return pending
+    },
     draw,
     setGrade,
     print: () => (room?.show() ? canvas : null),

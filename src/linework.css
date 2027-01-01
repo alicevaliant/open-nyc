@@ -121,13 +121,13 @@ body.line {
 .line #tools #labels[aria-pressed='true'] {
   color: var(--paper);
 }
-.line #message.warning {
+.line #message:is(.warning, .streaming) {
   top: calc(var(--top) + var(--rh) + 10px);
   transform: translateX(-50%);
   width: max-content;
   max-width: 85vw;
 }
-.line.walking #message.warning {
+.line.walking #message:is(.warning, .streaming) {
   top: calc(var(--top) + var(--rh) + 58px);
 }
 .line #street-name {

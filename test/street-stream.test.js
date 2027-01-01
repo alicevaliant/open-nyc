@@ -19,7 +19,7 @@ const hooks = registerHooks({
 const { stream } = await import('../src/world.js')
 hooks.deregister()
 
-function viewer(t, yaw) {
+function viewer(t, yaw, opening = false) {
   t.mock.method(TextureLoader.prototype, 'load', () => null)
   const sent = [],
     change = t.mock.fn()
@@ -49,6 +49,7 @@ function viewer(t, yaw) {
     const batch = { position: empty, detail: empty, tint: empty, index: empty, crowns: empty, roads: [] }
     tileWorker.onmessage({ data: { key, batches: [batch, batch, batch] } })
   }
+  if (opening) return { map, sent, reply, draw, x, z, change }
   assert.ok(draw(yaw).pending)
   assert.equal(sent.length, 2)
   for (let i = 0; i < maxTiles; i++) {
@@ -118,3 +119,25 @@ test('a failed replacement respects the normal cooldown and retries without anot
   reply()
   assert.equal(draw(67).pending, false)
 })
+
+for (const failed of [false, true]) {
+  test(`cold Duffy opens only its own block, then resumes streaming (failure: ${failed})`, (t) => {
+    const { map, sent, reply, draw, x, z, change } = viewer(t, 29.5, true)
+    const target = { x, z, y: 1 }
+    if (failed) t.mock.method(console, 'warn', () => {})
+    assert.equal(map.prepareStreet(target), true)
+    assert.equal(map.prepareStreet(target), true)
+    assert.deepEqual(sent.map((t) => t.key), ['4824,6157'])
+    assert.equal(map.tileAt(x, z), undefined)
+    reply(failed ? 'unavailable' : null)
+    assert.ok(change.mock.callCount())
+    assert.equal(map.prepareStreet(target), false)
+    assert.equal(!!map.tileAt(x, z), !failed)
+    assert.equal(sent.length, 0)
+    const status = draw(29.5)
+    assert.equal(status.failed, failed)
+    assert.ok(status.pending)
+    assert.equal(sent.length, 2)
+    assert.ok(sent.every((t) => t.key !== '4824,6157'))
+  })
+}

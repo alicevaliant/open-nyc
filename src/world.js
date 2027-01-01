@@ -271,6 +271,15 @@ export function stream(scene, material, onChange, localOnly = false) {
           }
         }
     },
+    // Cold start only: don't compete with the worker for the rest of the
+    // skyline before the landing block has supplied its collision mesh.
+    prepareStreet(point) {
+      const x = ORIGIN[0] + Math.floor(point.x / TILE)
+      const y = ORIGIN[1] + Math.floor(point.z / TILE)
+      if (localOnly && !bundled(14, x, y)) return false
+      wanted = [{ key: `${x},${y}`, x, y, distance: 0 }]
+      return update(point, false)
+    },
     updateView(p, vertical, aspect, target, camera, canopy = true, mirrored = null) {
       const previous = !target && p.y < 125 && tiles.size === maxTiles ? wanted : null
       wanted = visible(p, vertical, aspect)

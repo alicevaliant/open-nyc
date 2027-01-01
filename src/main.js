@@ -63,7 +63,8 @@ let locked = false,
   request,
   routeError = initial?.error
 const walker = pedestrian(view, p)
-let walking = false,
+let openingStreet, openingTimer,
+  walking = false,
   dropTarget = null,
   flight = null,
   walkNotice,
@@ -825,6 +826,17 @@ function frame(t, spent) {
   clearTimeout(settling)
   picture.hidden = true
   requested = false
+  if (openingStreet && openingStreet === dropTarget) {
+    // A worker reply (including failure) wakes the next frame. A successful
+    // landing or cancellation invalidates the view with its actual camera.
+    message.textContent = 'Finding a sidewalk…'
+    tryLanding(view.prepareStreet(dropTarget))
+    return
+  }
+  if (openingStreet) {
+    clearTimeout(openingTimer)
+    openingStreet = null
+  }
   const dt = Math.min(0.12, (t - last) / 1000)
   last = t
   if (travel) {
@@ -859,6 +871,7 @@ function frame(t, spent) {
     !status.studiesMissing &&
     (!status.missing || !!travel || moving)
   message.classList.toggle('warning', !!(failed || status.studiesMissing))
+  message.classList.toggle('streaming', walking && !!status.missing && !walkNotice && !routeError)
   message.textContent =
     (status.workerFailed && 'Map engine unavailable. Reload to try again.') ||
     walkNotice ||
@@ -873,7 +886,7 @@ function frame(t, spent) {
         ? 'Some city textures unavailable'
         : failed
           ? 'Some map tiles are unavailable. Retrying…'
-          : 'Loading New York…')
+          : walking ? 'Loading nearby streets…' : 'Loading New York…')
   if (walking) streetReadout()
   else $('#height span').textContent = Math.round(p.y) + ' m'
   $('#north b').style.transform = `rotate(${-p.yaw}rad)`
@@ -987,5 +1000,15 @@ if (initialMap) openPlan(initialMap)
 else if (initialStation) showSubway(initialStation.id, initialStation.platform, initialStation.ride)
 else if (initial && !initial.error) select(initial)
 else if (!initial && selected.tour) tour.start(selected.tour)
-else if (!initial && selected.walk) toggleWalk()
+else if (!initial && selected.walk) {
+  toggleWalk()
+  if (selected === home && dropTarget) {
+    openingStreet = dropTarget
+    // On a slow connection show the regular aerial approach while we wait.
+    openingTimer = setTimeout(() => {
+      openingStreet = null
+      invalidate()
+    }, 1800)
+  }
+}
 invalidate()
