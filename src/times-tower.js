@@ -85,55 +85,55 @@ export function countdown(wall) {
     }
   }
 
+  // At a shared corner the two slab edges meet on the angle bisector.
+  // For every metre out, extend each run by tan(half the turn angle).
+  function miter(a, b) {
+    const [x, z] = a.point(0, 0)
+    const [u, v] = a.point(1, 0)
+    const [p, q] = b.point(b.span - 1, 0)
+    const cos = (u - x) * (x - p) + (v - z) * (z - q)
+    return Math.sqrt((1 - cos) / (1 + cos))
+  }
+  const corners = [0, miter(east, south), miter(south, west), 0]
+
   function deck(f, index) {
-    const s = f.span,
-      x = s / 2,
-      a = 0.14,
-      b = s - 0.14
-    // Cantilevered 19th-floor wrap: steel soffit, glazed floor, glass rail.
-    f.face(
-      [
-        [a, 71.25, 0.16],
-        [b, 71.25, 0.16],
-        [b, 71.25, 1.52],
-        [a, 71.25, 1.52],
-      ],
-      steel,
-      0,
-      0.72,
-    )
-    f.face(
-      [
-        [a, 71.72, 1.52],
-        [b, 71.72, 1.52],
-        [b, 71.72, 0.16],
-        [a, 71.72, 0.16],
-      ],
-      0x46647a,
-    )
-    f.face(
-      [
-        [a, 71.25, 1.52],
-        [b, 71.25, 1.52],
-        [b, 71.72, 1.52],
-        [a, 71.72, 1.52],
-      ],
-      steel,
-    )
-    f.panel(x, 71.32, 1.555, s - 0.5, 0.16, [aqua, white, gold][index % 3], 0, glow)
-    f.face(
-      [
-        [a + 0.12, 71.72, 1.37],
-        [b - 0.12, 71.72, 1.37],
-        [b - 0.12, 73.12, 1.37],
-        [a + 0.12, 73.12, 1.37],
-      ],
-      0x6cb8c8,
-      0,
-      1.15,
-    )
-    f.panel(x, 73.08, 1.42, s - 0.42, 0.13, white, 0, glow)
-    f.panel(x, 71.72, 1.42, s - 0.44, 0.13, brass)
+    const s = f.span
+    const left = (d, y) => [corners[index + 1] ? -d * corners[index + 1] : 0.14, y, d]
+    const right = (d, y) => [corners[index] ? s + d * corners[index] : s - 0.14, y, d]
+    function strip(a, b, color, kind = 0) {
+      f.face([left(...a), right(...a), right(...b), left(...b)], color, kind)
+    }
+
+    // Illustrative section of the 19th-floor wrap. Turn the existing edge
+    // light down the bevel so it reads from the pavement. The soffit meets
+    // the curtain wall and sits just above the elevator canopy's lower face.
+    const root = [0.07, 71.28],
+      lip = [1.18, 71.28],
+      nose = [1.52, 71.48],
+      edge = [1.52, 71.72],
+      floor = [0.07, 71.72]
+    strip(root, lip, [ink, ink, 0x8297ab, 0x8297ab])
+    strip(lip, nose, [aqua, white, gold][index], glow)
+    strip(nose, edge, steel)
+    strip(edge, floor, 0x46647a)
+    // Close the exposed ends beside the north stack, not the shared miters.
+    if (f !== south) {
+      const cap = (points, color) => {
+        if (f === east) f.face(points.reverse().map((p) => right(...p)), color)
+        else f.face(points.map((p) => left(...p)), color)
+      }
+      cap([root, lip, nose, floor], slate)
+      cap([nose, edge, floor], steel)
+    }
+
+    // Reflect the sky in the opaque glass, tucked behind the brass shoe
+    // and the downturned white edge of the handrail.
+    strip([1.42, 71.72], [1.42, 71.85], brass)
+    strip([1.42, 71.85], [1.37, 71.85], steel)
+    strip([1.37, 71.85], [1.37, 73.08], [glassLight, glassLight, 0x97d8e3, 0x97d8e3])
+    strip([1.37, 73.08], [1.48, 73.08], white, glow)
+    strip([1.48, 73.08], [1.48, 73.21], white, glow)
+    strip([1.48, 73.21], [1.29, 73.21], steel)
     for (let i = 0; i < 5; i++) f.panel(0.62 + ((s - 1.24) * i) / 4, 71.72, 1.45, 0.1, 1.42, steel)
   }
 
