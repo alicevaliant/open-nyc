@@ -231,7 +231,7 @@ test('only the night range adds the eye to the white sunburst over Duffy Square'
     {
       face(vertices, color, kind) {
         assert.equal(kind, monitor)
-        assert.equal(color, 0x171717)
+        assert.equal(color, 0x83869e)
         points.push(...vertices)
       },
     },
@@ -247,14 +247,19 @@ test('only the night range adds the eye to the white sunburst over Duffy Square'
   assert.equal(night.size, points.length)
   assert.ok(index.subarray(0, batch.dayCount).every((i) => !night.has(i)))
   const cx = (Math.hypot(38, 16) * unit) / 2
+  let width = 0
   for (let i = 0; i < position.length; i += 3) {
-    const eye = detail[i + 2] === monitor && tint[i] === 23 && tint[i + 1] === 23 && tint[i + 2] === 23
+    const eye =
+      detail[i + 2] === monitor && tint[i] === 131 && tint[i + 1] === 134 && tint[i + 2] === 158
     assert.equal(eye, night.has(i / 3))
     if (!eye) continue
     assert.ok(position[i + 2] < -5060 && position[i] > 1610 && position[i] < 1620)
     close(detail[i + 1], position[i + 1])
-    assert.ok(Math.hypot(detail[i] - cx, detail[i + 1] - 33.57) < 2)
+    assert.ok(Math.hypot(detail[i] - cx, detail[i + 1] - 33.57) < 0.7)
+    width = Math.max(width, 2 * Math.abs(detail[i] - cx))
   }
+  // Still legible under magnification, but less than a third of the white disc.
+  assert.ok(width > 1.3 && width < 1.42)
   function close(a, b) {
     assert.ok(Math.abs(a - b) < 1e-5)
   }

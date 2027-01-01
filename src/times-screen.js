@@ -6,7 +6,7 @@ export const monitor = 9.0625
 export function eyeScreen({ face }, x, y, radius) {
   const scale = radius / 455
   const point = (a, b) => [x + a * scale, y + (b - 8) * scale, 0.99]
-  const draw = (points) => face(points, 0x171717, monitor)
+  const draw = (points) => face(points, 0x83869e, monitor)
   for (const side of [-1, 1]) {
     for (const half of [-1, 1]) {
       let last

@@ -147,7 +147,7 @@ function poster(f, x, y, w, h, title, bottom, top, accent) {
     disc(x, cy, 0.94, radius, 0xffffff)
     screenText(f, title, x, y + h * 0.306, 0.87, w * 0.9, h * 0.162, white, 1.3)
     screenText(f, 'SQUARE', x, y + h * 0.146, 0.87, w * 0.9, h * 0.12, accent)
-    return () => eyeScreen(f, x, cy, radius)
+    return () => eyeScreen(f, x, cy, radius * 0.37)
   } else if (title === 'MOON' || title === 'CITY') {
     const cy = y + h * 0.45
     disc(x, cy, 0.83, r * 0.27, accent)
