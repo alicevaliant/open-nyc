@@ -1,6 +1,33 @@
+import { recordAssets } from './scripts/record-tiles.js'
 import { housePages } from './scripts/house-pages.js'
 import { cityPlugin } from './scripts/city.js'
 import { relay } from './scripts/relay.js'
+
+// Pack the area directory's eager outlines as x/y offsets in tenths of a
+// metre. Leave the original data intact for Node tools and finer surveys.
+function neighborhoodDeltas() {
+  return {
+    name: 'neighborhood-deltas',
+    apply: 'build',
+    enforce: 'pre',
+    transform(source, id) {
+      if (!id.endsWith('/src/boroughs.json')) return
+      const rows = JSON.parse(source)
+      for (const row of rows) {
+        for (const ring of row[7].flat()) {
+          for (let i = ring.length - 1; i >= 0; i--) {
+            const value = ring[i] * 10
+            const delta = value - (i < 2 ? 0 : ring[i - 2] * 10)
+            if (!Number.isSafeInteger(value) || !Number.isSafeInteger(delta)) return
+            if (Object.is(value, -0) || value / 10 !== ring[i]) return
+            ring[i] = delta
+          }
+        }
+      }
+      return JSON.stringify({ deltas: rows })
+    },
+  }
+}
 
 function subway(server) {
   server.middlewares.use(relay())
@@ -26,7 +53,9 @@ export default {
     },
   },
   plugins: [
+    neighborhoodDeltas(),
     cityPlugin(),
+    recordAssets(),
     housePages(),
     { name: 'subway', configureServer: subway, configurePreviewServer: subway },
   ],

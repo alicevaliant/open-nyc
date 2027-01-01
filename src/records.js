@@ -63,6 +63,25 @@ export function footprintIndex(rows) {
   return { cells, rows }
 }
 
+// Offline inverse of the lookup below. Keep original encoded rows while
+// indexing copies. The extra cell includes the 64-unit vector tile gutter on
+// both sides, even when a sample falls exactly on the far bucket boundary.
+export function tileRows(rows) {
+  const encoded = new Map(rows.map((row) => [row.slice(), row]))
+  const { cells } = footprintIndex([...encoded.keys()])
+  return (x, y) => {
+    const left = (x - ORIGIN[0]) * (TILE / CELL)
+    const top = (y - ORIGIN[1]) * (TILE / CELL)
+    const found = new Set()
+    for (let j = top - 1; j <= top + TILE / CELL + 1; j++)
+      for (let i = left - 1; i <= left + TILE / CELL + 1; i++) {
+        const bucket = cells.get(key(i, j))
+        if (bucket) for (const row of bucket) found.add(encoded.get(row))
+      }
+    return [...found].sort((a, b) => a[0] - b[0])
+  }
+}
+
 function inside(row, x, y) {
   let odd = false
   for (let i = FIRST, j = row.length - 2; i < row.length; j = i, i += 2) {
@@ -156,9 +175,12 @@ function match(layers, rings, scale, x0, y0) {
 
 function records(base) {
   if (!cached || cached.base !== base) {
+    let primary
     cached = {
       base,
-      primary: index(base).catch(() => null),
+      get primary() {
+        return (primary ??= index(base).catch(() => null))
+      },
       shards: boroughRecords(async (name) => footprintIndex(await readRows(base, name))),
     }
   }
@@ -201,10 +223,22 @@ export function recordAt(cells, p, extra, describe = record) {
   return null
 }
 
-export async function loadRecords(base, x, y) {
-  if (x < 4811 || x > 4838 || y < 6145 || y > 6176) return empty
-  const { primary, shards } = records(base)
-  const [main, extra] = await Promise.all([primary, shards.tile(x, y)])
+export const recordBounds = { west: 4811, east: 4838, north: 6145, south: 6176 }
+
+export async function loadRecords(base, x, y, directory) {
+  const { west, east, north, south } = recordBounds
+  if (x < west || x > east || y < north || y > south) return empty
+  const source = records(base)
+  // Only production workers have local slices. Fall back to the full snapshot
+  // on a missing asset; lookups by address, BIN and atlas always use it.
+  let primary
+  if (!directory) primary = source.primary
+  else if (directory.has(`${x},${y}`)) {
+    primary = readRows(base, `blocks/${x}-${y}`)
+      .then(footprintIndex)
+      .catch(() => source.primary)
+  }
+  const [main, extra] = await Promise.all([primary, source.shards.tile(x, y)])
   if (!main && !extra) return empty
   return tileMatcher(main?.cells, x, y, extra?.cells)
 }

@@ -10,6 +10,7 @@ import { lotUses } from './uses.js'
 import { loadRecords } from './records.js'
 import { loadTile, bundled } from './data.js'
 import { inventory, shellFor, mergeTrees, outsidePlaza } from './inventory.js'
+const directory = typeof __RECORD_TILES__ === 'undefined' ? null : new Set(__RECORD_TILES__)
 const amenities = inventory('amenities')
 const parking = inventory('parking'),
   canopy = inventory('trees'),
@@ -30,10 +31,10 @@ self.onmessage = async ({ data: { x, y, key, base, localOnly, studyBin }, ports 
   }
   try {
     const local = bundled(14, x, y)
-    const [data, match, walls, uses, lots, trees, southern, additional, fixtures, cityTrees, complete] =
+    const [data, records, walls, uses, lots, trees, southern, additional, fixtures, cityTrees, complete] =
       await Promise.all([
         loadTile(base, 14, x, y, localOnly),
-        loadRecords(base, x, y),
+        loadRecords(base, x, y, directory),
         exteriors(base),
         lotUses(base),
         local ? parking(base, key) : null,
@@ -45,6 +46,20 @@ self.onmessage = async ({ data: { x, y, key, base, localOnly, studyBin }, ports 
         prepareStudies(key),
       ])
     const layers = decode(data)
+    // Bundled geometry is checked offline. A new remote extract may have
+    // wider buffers; don't silently lose matches beyond the local slice.
+    let match = records
+    if (directory && !local && layers.building) {
+      for (let i = 0; i < layers.building.length; i++) {
+        const feature = layers.building.feature(i)
+        const [l, t, r, b] = feature.bbox()
+        const pad = feature.extent / 64
+        if (l < -pad || t < -pad || r > feature.extent + pad || b > feature.extent + pad) {
+          match = await loadRecords(base, x, y)
+          break
+        }
+      }
+    }
     const batches = buildLayers(layers, x, y, match, walls, uses, {
       lots,
       replacement: shellFor(key),

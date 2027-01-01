@@ -1,5 +1,20 @@
-import rows from './boroughs.json' with { type: 'json' }
+import data from './boroughs.json' with { type: 'json' }
 import { clamp, constrain, rad } from './geo.js'
+
+// The production bundle carries offsets. Restore each ring independently
+// before directory, direct links, and map overlays share the same records.
+export function unpackAreas(data) {
+  if (!data.deltas) return data
+  const rows = data.deltas
+  for (const row of rows) {
+    for (const ring of row[7].flat()) {
+      for (let i = 2; i < ring.length; i++) ring[i] += ring[i - 2]
+      for (let i = 0; i < ring.length; i++) ring[i] /= 10
+    }
+  }
+  return rows
+}
+const rows = unpackAreas(data)
 
 // Interior points, not centroids. An NTA may include water, islands or
 // industrial land, so these are flight targets, never automatic landings.

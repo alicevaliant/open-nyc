@@ -1,6 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { areas, neighborhood } from '../src/neighborhoods.js'
+import config from '../vite.config.js'
+import { readFileSync } from 'node:fs'
+import { areas, neighborhood, unpackAreas } from '../src/neighborhoods.js'
 import { ORIGIN, TILE, constrain } from '../src/geo.js'
 import { bundled } from '../src/data.js'
 
@@ -19,4 +21,17 @@ test('each of the 262 NYC planning targets has local ground and an aimed city vi
     assert.ok(Math.hypot(a.x - x - r * Math.sin(yaw), a.z - z + r * Math.cos(yaw)) < 0.01, a.name)
   }
   assert.equal(neighborhood('unknown'), undefined)
+})
+
+test('the built directory restores every ring exactly and skips finer coordinates', () => {
+  const path = new URL('../src/boroughs.json', import.meta.url)
+  const source = readFileSync(path, 'utf8')
+  const plugin = config.plugins.find((p) => p.name === 'neighborhood-deltas')
+  const packed = plugin.transform(source, path.pathname)
+  assert.ok(packed.length < source.length * 0.75)
+  const rows = JSON.parse(source)
+  assert.deepEqual(unpackAreas(JSON.parse(packed)), rows)
+  rows[0][7][0][0][0] += 0.001
+  assert.equal(plugin.transform(JSON.stringify(rows), path.pathname), undefined)
+  assert.equal(unpackAreas(rows), rows)
 })
