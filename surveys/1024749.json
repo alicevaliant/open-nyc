@@ -1,0 +1,162 @@
+{
+  "bin": 1024749,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 2646565280,
+  "ring": [
+    [
+      3462,
+      -11132
+    ],
+    [
+      3466,
+      -11147
+    ],
+    [
+      3431,
+      -11167
+    ],
+    [
+      3424,
+      -11154
+    ]
+  ],
+  "bbl": 1010180139,
+  "address": "1565 Broadway, Manhattan",
+  "identity": "The Alliance gives 1565 Broadway. The narrow bay between the broad wall at 1557 and the hotel matches the 7.03 m front of this ring. City records give four floors and 14.6 m; the map gives 15 m. Feature 2646565280 contains multiple polygons. Only this ring abuts 1024741 at left and the hotel envelope at right.",
+  "sources": [
+    {
+      "url": "https://timessquarenyc.org/food-beverage/heytea",
+      "credit": "Times Square Alliance",
+      "date": "Capture unknown",
+      "dateNote": "The Alliance lists 1565 Broadway; compare the projecting box and adjacent shop edges in the 2018 photograph.",
+      "license": "Reference only · no reuse assumed",
+      "size": [
+        1192,
+        835
+      ],
+      "image": "https://cdn.prod.website-files.com/66164ec19113caaa1f66178a/68e57f586dde8a73c7d330a5_dining-heytea-exterior.avif",
+      "sha256": "35afa4c9462b015c7e939ccc6a2ee34e28f0e73535b6c9107052c1fc17ed1164",
+      "observed": "Narrow dark piers below a black hood. A bright soffit border turns the right corner; seven white points visible. No hanging mesh visible. The high glass has fine vertical joints. A pale band rolls outward at its top between dark horizontal edges. Below, paired glass leaves and narrow sidelights at left; at right, a broad lit window over a solid satin base. A dark shelf shows through the glass. The box top is cropped.",
+      "controlsPx": {
+        "outerJambsX": [
+          359,
+          960
+        ],
+        "lowerOpeningAndVerticalsX": [
+          420,
+          446,
+          502,
+          563,
+          600,
+          860
+        ],
+        "rightThresholdBaseHeadBandAndHighGlassY": [
+          780,
+          685,
+          455,
+          310,
+          115
+        ],
+        "leftThresholdHeadBandAndHighGlassY": [
+          717,
+          470,
+          362,
+          215
+        ],
+        "lightsX": [
+          365,
+          407,
+          457,
+          511,
+          571,
+          635,
+          705
+        ]
+      }
+    },
+    {
+      "url": "https://api.flickr.com/photos/incognito7nyc/47057956992/in/album-72157675693156168",
+      "credit": "incognito7nyc ✈️❤NewYorkCityofDreams✯♛ · Flickr",
+      "date": "2018-10-24",
+      "dateNote": "Flickr capture; uploaded 2019-02-16.",
+      "license": "https://creativecommons.org/licenses/by-nc/2.0/",
+      "size": [
+        683,
+        1024
+      ],
+      "image": "https://live.staticflickr.com/7860/47057956992_ea50da4974_b.jpg",
+      "sha256": "1cb4edd553b966fea8e7bba2757a917b5edf88b24ca384be5c64607aaf08cf84",
+      "observed": "Looking up from Broadway. Four narrow panes above a centered opening, bright silver jambs, two low green fittings at right. An uneven cloud of tiny hanging pieces crosses the lower edge of the projecting black box. The threshold and the right jamb are cut off at the bottom.",
+      "controlsPx": {
+        "upperPaneEdgesX": [
+          122,
+          187,
+          265,
+          358,
+          473
+        ]
+      }
+    },
+    {
+      "url": "https://www.envuehomburg.de/en/projekte/swarovski-new-york/",
+      "credit": "Laura Thiesbrummel · ENVUE HOMBURG LICHT",
+      "date": "2018 project · capture unknown",
+      "dateNote": "",
+      "license": "Reference only · no reuse assumed",
+      "size": [
+        719,
+        1080
+      ],
+      "image": "https://www.envuehomburg.de/wp-content/uploads/2018/02/ENVUE-HOMBURG-LICHT_Swarovski_New-York_04_Bildgroesse_744x1118px-719x1080.jpg",
+      "sha256": "40dbbb250ee49376f4185828ce1f345c8e56f87d219f42ec21183c744a90e593",
+      "observed": "Looking along Broadway at the narrow wall. The outer lower edge and deep right return of the tall black box stand clear of the glass below. The much wider front to the left has a separate edge. Bright cladding beyond the right pier belongs to another opening.",
+      "controlsPx": {
+        "lowerLeftToRightThenBack": [
+          [
+            324,
+            750
+          ],
+          [
+            514,
+            627
+          ],
+          [
+            640,
+            661
+          ]
+        ]
+      }
+    },
+    {
+      "url": "https://www.envuehomburg.de/en/projekte/swarovski-new-york/",
+      "credit": "Laura Thiesbrummel · ENVUE HOMBURG LICHT",
+      "date": "2018 project · capture unknown",
+      "dateNote": "",
+      "license": "Reference only · no reuse assumed",
+      "size": [
+        1623,
+        1080
+      ],
+      "image": "https://www.envuehomburg.de/wp-content/uploads/2019/05/ENVUE-HOMBURG-LICHT_Swarovski_New-York_02-1623x1080.jpg",
+      "sha256": "14ed7e62008c6e7ae9e1ec1c7c7a080edf19840510c67b2434ddb1f6c6249d9f",
+      "observed": "Close view under the older hood. Folded mesh hung with small drops at several heights; the three dark divisions in the glass behind it are distinct from the finer seams. Reflections obscure the depth of the installation."
+    }
+  ],
+  "fit": {
+    "frame": "Metres from the left corner on Broadway. x along the first edge to the right, d perpendicular into the lot. The rear corners shift 5.19 and 4.66 m to the right. Model sidewalk y = −0.68.",
+    "source": "USGS NY_NewYorkCity EPT levels 0–8. Roof samples are class 1 above the local datum.",
+    "grade": "38 class-2 points across the frontage, 0.5 to 6 m outside. Median absolute elevation 15.02 m.",
+    "roof": "With a 1 m inset and d between 4 and 13 m, 25 returns have median height 15.07 m, middle half 14.91–15.41. A level deck at the median gives 0.24 m median absolute error, 20/25 within 0.5 m (in-sample, not a holdout). With a 0.65 m inset and d > 13 m, all eight returns lie near the left party wall. Least squares gives h = 13.817 + 0.206d, maximum in-sample residual 0.07 m. Confine that rise to the sampled strip; its limits are estimates.",
+    "front": "With the 0.65 m inset and d < 3 m there are 48 mixed returns. The 24 between 19 and 21 m have median height 19.935 m. Use this as a working cap for the tall enclosure, not the roof of the entire building. Higher traces around 28 m continue across the neighboring frontage. Do not assign them or the high hotel-edge points to this building.",
+    "reading": "Approximate pixels from the upper left. The lower opening in the Alliance view spans 440 of 601 pixels. The center post at x = 600 divides the two sides about 41:59 before perspective correction. The right jamb spans about 1.45 times the pixel height of the left. Allowing for that magnification places the post near 3.46 m along the wall. The lower head is 49% and top lip 71% of the rise to the high glass head, consistent at both jambs. Scale the high glass to 6.30 m and allow 6.48 m under the case. Interpolating separately up both jambs, the 3.08 m head and 4.505 m lip are within 2 and 6 px of those controls. This checks ratios, not absolute height. The oblique shows a 131 px return against a 226 px front arris, not a metric ratio."
+  },
+  "inferred": "Use the undated dark-pier arrangement, not the silver opening and hanging installation seen in 2018. Estimate 2.24 m projection, shallow glass recesses, hardware and finishes. The high glass joints and interior tones are simplified. Leave the case and curved band unlettered.",
+  "caveats": [
+    "The Alliance capture date is unknown. The entrance, jambs and soffit differ from the dated 2018 view. The two arrangements are not combined.",
+    "The hood projection, heights over the doors and panel depths are estimates. The scan does not date the photographed enclosure or distinguish all its supports from nearby signs.",
+    "No roof view. The sparse rear returns support a local rise, not a full-width setback. Rear and party walls, internal layout and the full extent of the upper frame are unknown."
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "bin": 1022653,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 2646512220,
+  "ring": [
+    [
+      3527,
+      -10948
+    ],
+    [
+      3519,
+      -10933
+    ],
+    [
+      3581,
+      -10900
+    ],
+    [
+      3588,
+      -10914
+    ]
+  ],
+  "bbl": "1009980061",
+  "address": "1550 Broadway · 170 West 46th Street, Manhattan",
+  "identity": "The 7.694 m Broadway frontage is the short edge of the 1939 four-story city record at 170 West 46th Street. The 31.61 m left edge faces 46th. The opposite long edge is shared with the 1540 Broadway podium, not part of this study. The 16 m map feature contains other buildings; only this ring matches.",
+  "fit": {
+    "front": "At the head near y=325 in the 1,600 px view, outer edges and divisions at x≈225,310,704,1247,1455,1548. Linear scaling across the 7.694 m frontage gives 0,0.49,2.79,5.94,7.15,7.69 m. Central divider near x=914–968 below the head. Display toe near y=1020, recessed door base near 960. Estimated head height 3.70 m and recess 1.04 m, not a rectification of the different planes.",
+    "ground": "USGS NY_NewYorkCity EPT, levels 0–8. Local x along Broadway from the corner, d inward, metres. Median elevation 14.53 m from 47 class 2 points at x=0–7.694 and d=−6 to −1. Same median on 208 points at x=−6 to −1 and d=0–30. Model sidewalk −0.68 m.",
+    "roofCheck": "Class 1 points above this datum. Front deck h=15.60−0.06d, x=1.5–6.6: d=1–5 n=59, median absolute residual 0.157 m, 50 within 0.5 m; d=13.2–15 n=27, 0.060 m, 23 within 0.5 m. Rear h=11.83 at x=2–6.7 and d=16–30 (189, 0.05 m, 178 within 0.5 m). Step near d=15.6. Higher box h=20.06 at x=2–4.9, d=10.8–13 (20, 0.05 m). In-sample checks only.",
+    "structure": "Between d=5 and 10 and x=0–7.6, 30 class 1 points over 38 m absolute have median height 30.66 m above grade. Linear fit of depth against x gives d≈8.44−0.21x. Interpreted as the rooftop frame, not another floor. The skeleton, its bracing and the break in the side wall near d=8 are estimates."
+  },
+  "sources": [
+    {
+      "url": "https://timessquarenyc.org/retail/broadway-cameras",
+      "image": "https://cdn.prod.website-files.com/66164ec19113caaa1f66178a/673b76a8098a7cd69d6e38db_6668eefbd1d80529c62b1551_Shopping_Digital_Camera_%252526_Computers_1_DannyPerez.avif",
+      "credit": "Times Square Alliance · Danny Perez (file credit)",
+      "date": "Capture unknown",
+      "license": "Reference only · no reuse assumed",
+      "sha256": "689dd2fc01c3960e69950f1937cc790f78e5f318effc8718ef684e00860fbcf6",
+      "size": [
+        1600,
+        1067
+      ],
+      "dateNote": "The Alliance lists 1550 Broadway. Its page does not date the photograph.",
+      "observed": "The address runs across the two glazed entrances. A slender metal pier divides the recess; round downlights under the head and smaller directional lamps over the outer cases. The left display occupies much more of this view than the right. Glass turns in toward the doors above silver kick plates. A rack hides the foot of the pier."
+    },
+    {
+      "url": "https://landezine.com/times-square-redesign-by-snohetta-opens-today/",
+      "image": "https://landezine.com/wp-content/uploads/2017/04/Times-Square-redesign-snohetta-05.jpg",
+      "credit": "Michael Grimm · Snøhetta / Landezine",
+      "date": "2017-04-19",
+      "license": "Reference only · no reuse assumed",
+      "sha256": "e809cbec5f94a20632eed62bfe434d64687d4ea57e3adfba79ca71246bc7f9d4",
+      "size": [
+        1048,
+        1000
+      ],
+      "dateNote": "Publication date, not capture. View 05, lower left.",
+      "observed": "A tall framed face turns the corner above the low shop head. On its left, red masonry recedes along 46th. A narrow dark upper opening sits above two wider openings, with parts of a second bay beyond the vertical brick strip. Steel and a taller structure rise behind the roof edge."
+    },
+    {
+      "url": "https://landezine.com/times-square-redesign-by-snohetta-opens-today/",
+      "image": "https://landezine.com/wp-content/uploads/2017/04/Times-Square-redesign-snohetta-06.jpg",
+      "credit": "Michael Grimm · Snøhetta / Landezine",
+      "date": "2017-04-19",
+      "license": "Reference only · no reuse assumed",
+      "sha256": "502fa15163b78c90af89576b142f52f464deafac5a8648787e95c5caec4c8d17",
+      "size": [
+        2000,
+        1333
+      ],
+      "dateNote": "Publication date, not capture. View 06, elevated from the north.",
+      "observed": "The same corner viewed down the avenue, near (640,600) px. The long side of the frame has lamps along its upper rim and runs over illuminated glazing. There is daylight between the rooftop structures; the larger angled displays to the right belong to the next building."
+    }
+  ],
+  "caveats": [
+    "The photographs need not be contemporary. The shop head, glazing divisions, lighting, finishes and casing depths are estimates. The opening proportions are projected widths. Shop contents and lettering are omitted. Original playbills stand in for the two advertisements above.",
+    "The side windows are an interpretation of two partially visible bays, not a count down the block. The rear wing has only a massing and course study. No rear opening pattern, interior, exact rooftop equipment or current appearance is established."
+  ]
+}

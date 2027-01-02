@@ -7,7 +7,7 @@ import { assertTriangleAreas, depthHit } from '../support/house-mesh.js'
 import { walkSurface } from '../src/blocks.js'
 import { indexSurface } from '../src/surfaces.js'
 import { places, TILE } from '../src/geo.js'
-import { buildLayers, decode, features } from '../src/tiles.js'
+import { Batch, buildLayers, decode, features } from '../src/tiles.js'
 import { plaza } from '../src/times-plaza.js'
 import { monitor, eyeScreen } from '../src/times-screen.js'
 import { campaign } from '../src/times-art.js'
@@ -101,6 +101,40 @@ test('Uptown, downtown and both sides have lit screens flush to bundled OFM wall
     }
     assert.ok(count > 100 && max - min > 0.9 * length * unit, `screen on ${id}`)
   }
+})
+
+test('46th Street: both corner prints and the two recessed or raised gantries meet their mounts', async () => {
+  const houses = new Batch()
+  for (const bin of [1022653, 1022660, 1024741]) {
+    const { draw } = await import(`../src/houses/manhattan/${bin}.js`)
+    const spec = JSON.parse(readFileSync(new URL(`../surveys/${bin}.json`, import.meta.url)))
+    draw(houses, spec)
+  }
+  const { position, detail } = houses.pack()
+  // Project the packed luminous vertices back into each street wall. In
+  // particular, the upper Miller panel must not be on the rear party wall.
+  function board([x, z], [u, v], depth, left, right, bottom, top) {
+    const length = Math.hypot(u - x, v - z)
+    const c = (u - x) / length, s = (v - z) / length
+    const corners = new Set()
+    for (let i = 0; i < position.length; i += 3) {
+      if (detail[i + 2] !== monitor) continue
+      const dx = position[i] - x * unit, dz = position[i + 2] - (z - 12288) * unit
+      if (Math.abs(dz * c - dx * s - depth) > 0.002) continue
+      for (const edge of [left, right])
+        for (const y of [bottom, top])
+          if (Math.abs(dx * c + dz * s - edge) < 0.002 && Math.abs(position[i + 1] - y) < 0.002)
+            corners.add(`${edge},${y}`)
+    }
+    assert.equal(corners.size, 4, `board at ${x},${z} above ${bottom}`)
+  }
+  const side = Math.hypot(61, 34) * unit, center = Math.hypot(11, 43) * unit / 2
+  const mid = 17 * unit / 2
+  board([3527, 1340], [3519, 1355], 0.3, mid - 3.7, mid + 3.7, 5.6, 15.06)
+  board([3588, 1374], [3527, 1340], 0.3, side - 7.86, side - 0.14, 5.6, 15.06)
+  board([3559, 1282], [3546, 1306], 0.28, 0.31, 11.24, 6.92, 13.32)
+  board([3559, 1282], [3546, 1306], 0.77, 0.45, Math.hypot(13, 24) * unit - 0.45, 17.4, 36.4)
+  board([3451, 1199], [3462, 1156], -0.59, center - 8.5, center + 8.5, 17.58, 25.88)
 })
 
 test('Only the ticket booth ring is omitted; both lanes climb 27 risers to the back rail', () => {

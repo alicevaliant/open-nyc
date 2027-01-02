@@ -1,0 +1,125 @@
+{
+  "bin": 1024741,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 506037800,
+  "ring": [
+    [
+      3451,
+      -11089
+    ],
+    [
+      3462,
+      -11132
+    ],
+    [
+      3424,
+      -11154
+    ],
+    [
+      3403,
+      -11116
+    ]
+  ],
+  "bbl": 1010180028,
+  "address": "1557 Broadway, Manhattan",
+  "identity": "West side of Broadway, between the shared party lines with 1555 and 1565. The city footprint for BIN 1024741 and the four-corner map part agree on the long, slightly oblique front and the deeper southern end. Photographs of 1557 distinguish its broad opening from the narrower frontage to its right.",
+  "sources": [
+    {
+      "url": "https://www.untappedcities.com/remnants-of-nycs-first-automat-revealed-in-times-square/",
+      "credit": "Horn & Hardart (left) · Robyn Roth-Moise / Untapped New York (right)",
+      "date": "Historic / winter 2024 · published 2024-03-18",
+      "license": "Reference only · no reuse assumed",
+      "image": "https://storage.ghost.io/c/3e/3b/3e3b259f-e5a2-4287-97e8-4888d22daaef/content/images/size/w1000/wp-content/uploads/2024/03/featured-horn-hardart-times-square-manhattan-untapped-new-york1.jpg",
+      "kind": "comparison",
+      "sha256": "3ada31cd93b631db75f77629d3bb35abb08798dd9a14c1f2e856e3af106a5b81",
+      "size": [
+        1000,
+        523
+      ],
+      "observed": "Right half only, looking up from Broadway: a broad buff metal cap and dark bed below open steel. Two high crossed bays flank a single upright. Horizontal courses, interrupted rows of small fastenings, pale patches and a lower rectangular strip with vertical joints are exposed below. Temporary scaffolding partly obscures the opening. The left image is historical."
+    },
+    {
+      "url": "https://www.untappedcities.com/remnants-of-nycs-first-automat-revealed-in-times-square/",
+      "credit": "Robyn Roth-Moise · Untapped New York",
+      "date": "2024-03-15 · EXIF",
+      "license": "Reference only · no reuse assumed",
+      "image": "https://storage.ghost.io/c/3e/3b/3e3b259f-e5a2-4287-97e8-4888d22daaef/content/images/wp-content/uploads/2024/03/horn-hardart-automat-remants-times-square-manhattan-untapped-new-york4.jpg",
+      "sha256": "437b23540ac005ed23f364fe395b4d8b762f14a8d5f92526cf8a1671f050c1c6",
+      "size": [
+        800,
+        600
+      ],
+      "observed": "Inside the opening a pale band curves back on both sides of a central ceiling beam. Small lights dot the lower edge, with larger spotlights in two rows in the dark soffit. A stout square post stands behind the band. Displays hide much of the floor."
+    },
+    {
+      "url": "https://daytoninmanhattan.blogspot.com/2020/10/disfigured-1912-horn-hardart-building.html",
+      "credit": "Via MapQuest · Tom Miller / Daytonian in Manhattan",
+      "date": "Published 2020-10-31 · capture unknown",
+      "license": "Reference only · no reuse assumed",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgk5Z7bafiOapvsYFAtOS8gDwBSMAozXzRZMJAN-AHx0XMQqpvlYS2vQmyxBUxBrr209G1MS_wv_LRgLmcvn_F-nfcZvBUFMNjH3nyH1-00R4HDV3QUYVSJVMhorpF_2w5grkigxkYF4EA/w480-h640/1557+bway.png",
+      "sha256": "b8a0797d2b9cef1d3d520e214c1b41ac7104070793759cfd350abea541b4bd55",
+      "size": [
+        375,
+        500
+      ],
+      "observed": "A broad open base under paired boards. A second wider board and a higher narrow strip stand on open supports. The smaller canopy at right is next door."
+    },
+    {
+      "url": "https://hornandhardart.com/blogs/blog/1557-broadway-the-first-horn-hardart-automat-in-new-york-city",
+      "credit": "Horn & Hardart · historical photograph",
+      "date": "Historic · date unknown",
+      "license": "Reference only · no reuse assumed",
+      "image": "https://cdn.shopify.com/s/files/1/0711/3477/3564/files/1557_Broadway.jpg?v=1687197035",
+      "sha256": "b6ecf5ca263f7ed898c50efca432f307c22f6662fe4e16294457d17cd329fe4e",
+      "size": [
+        2612,
+        2075
+      ],
+      "observed": "Undated earlier state. Two windows to either side of six central windows. The broad glazed field beneath the six has a four-leaf entrance; the side bays have rounded glazing heads. A truck hides part of the right side. Not visible in the 2024 view."
+    },
+    {
+      "url": "https://www.elvision.com/nyc/ts_post/hotcorner.html",
+      "credit": "Duke University Libraries · via Hot Blocks / Elvision",
+      "date": "1937-01-13 · archive caption and stamp",
+      "license": "Reference only · no reuse assumed",
+      "image": "https://www.elvision.com/nyc/nyc_images/1937_01_13_tsd_Plant_Coca_CounterfeitLady-CanadianC.jpg",
+      "sha256": "5136358130c4f984ef5ab00e02abd311beea211b07da8cc16f38fec2bddd564a",
+      "size": [
+        1111,
+        901
+      ],
+      "observed": "At far left a projecting blade crosses the deep cornice. Metal letters stand on open steel above it. The much taller, broad steel framework immediately to the right rises above the neighboring premises."
+    },
+    {
+      "url": "https://www.untappedcities.com/remnants-of-nycs-first-automat-revealed-in-times-square/",
+      "credit": "Robyn Roth-Moise · Untapped New York",
+      "date": "Published 2024-03-18 · capture unknown",
+      "license": "Reference only · no reuse assumed",
+      "image": "https://storage.ghost.io/c/3e/3b/3e3b259f-e5a2-4287-97e8-4888d22daaef/content/images/wp-content/uploads/2024/03/horn-hardart-automat-remants-times-square-manhattan-untapped-new-york7.jpg",
+      "sha256": "0611477947fe1503bf00437eafdf76c7553d9b7aa4c5a80efde01dac86a98b5d",
+      "size": [
+        800,
+        600
+      ],
+      "observed": "Interior detail only. Painted floral ribs meet at clusters of yellow rosettes. Their location relative to the street opening is uncertain; not drawn."
+    }
+  ],
+  "fit": {
+    "frame": "Metres from the south end of the 20.088 m Broadway edge: x toward the north end, d into the lot, y above the street. Model grade −0.68. Rear corners (x,d) = (25.472,19.130) and (6.455,24.075).",
+    "photo": "Approximate controls in the full 1000 × 523 composite, pixels from top left. The cap spans about (555,205) to (879,205); its lower lip is at v≈218, the shadow ends near 229. Estimate grade v≈495. The upper steel corners fall at u≈654,687,757,792 near v≈86; central post u≈723. The long cross member passes v≈125. A row of low patches and the dark rectangular recess start near v≈294. The partly hidden entrance head is near v≈400.",
+    "section": "Approximate wall-plane check, not camera calibration. Extrapolate the two sides from u≈555 and 879 at v=205 to u≈512 and 926 at v=344. Their intersection is near v=−290. With the laser cap and estimated grade anchors, y≈16.11 × (495−v)/290 × 495/(v+290) puts the lower lip near 15.0 m and the entrance head near 3.8 m. Draw at 15.02 and 3.9. Perspective, projection of the cap and hidden grade limit this reading. Do not extend the wall fit to the set-back steel.",
+    "source": "USGS NY_NewYorkCity EPT, levels 0–8, low elevation band.",
+    "ground": "100 class 2 returns at 1 < x < 19, −8 < d < −2; median 14.80 m, median absolute deviation 0.06 m.",
+    "roof": "Deck sample: d > 4, 0.2681d + 1 < x < 19.0883 + 0.2814d, d < 24.754 − 0.2601x. Hold out 2 m squares where floor(x/2) + 2 floor(d/2) is a multiple of five. Training median 13.46 m (566 returns); 136 withheld returns, median absolute error 0.16 m, 80.1% within 0.50 m. All 702 have median 13.46 m. This tests one deck level, not the edges or raised volumes.",
+    "raised": "Three local groups (x range; d range; median above grade; count): 10.87–13.36; 4.38–7.08; 17.50 m; 17. 10.25–13.68; 11.88–14.78; 14.14 m; 25. 3.36–6.71; 9.20–11.94; 14.94 m; 24, mixed with some much higher returns. Approximate outlines and plain caps.",
+    "front": "Parapet at 2 < x < 18, 0.4 < d < 0.8: median 16.11 m, 16 of 19 within 0.5 m. In 1 < x < 19, −1 < d < 3.2, returns in the 17–18, 27–28 and 35–36 m bands have medians 17.26, 27.54 and 35.52 m (22, 32 and 20 points). Secondary groups near 28.11 and 34.72 m. These are selected height clusters, not independent tests or evidence of additional occupied floors."
+  },
+  "caveats": [
+    "The exposed wall follows a winter view published in March 2024. The inner entrance is dated March 15. The illustrated panels cover much of that wall. Their arrangement and the laser returns need not date to the same campaign as the photographs. No historic windows or lettering are restored.",
+    "Truss heights follow the laser scan; the narrower exposed upper bays follow the photograph. The steel spacing, section, support depths and rear braces are estimates. Plain side walls, roof equipment outlines, trim projections and colours are inferred.",
+    "The recessed entrance and its curved light band are seen from different positions. Depth, end piers, display glazing, spot spacing and the cutoff behind the central post are inferred, not an interior survey. Temporary scaffolding and merchandise are omitted. Current condition and concealed fabric are unknown."
+  ]
+}

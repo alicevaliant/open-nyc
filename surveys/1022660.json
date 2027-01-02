@@ -1,0 +1,197 @@
+{
+  "bin": 1022660,
+  "tile": [
+    4824,
+    6157
+  ],
+  "feature": 35651030,
+  "ring": [
+    [
+      3546,
+      -10982
+    ],
+    [
+      3595,
+      -10956
+    ],
+    [
+      3607,
+      -10979
+    ],
+    [
+      3559,
+      -11006
+    ]
+  ],
+  "bbl": 1009990001,
+  "address": "I. Miller Building, 1552 Broadway at West 46th Street, Manhattan",
+  "fit": {
+    "height": 14.145,
+    "axes": [
+      3.68,
+      8.35,
+      13.02,
+      17.69,
+      22.36
+    ],
+    "raised": [
+      [
+        7,
+        21,
+        2.5,
+        4,
+        16.675
+      ],
+      [
+        9,
+        18,
+        6.5,
+        8.8,
+        18.035
+      ]
+    ],
+    "west": [
+      18.33636,
+      -0.515326
+    ],
+    "frame": "Metres above a flat sidewalk. Origin at the avenue end of the map frontage. u along West 46th toward the east (49,26)/sqrt(3077), v inward (26,-49)/sqrt(3077). Map width 25.106 m; west chord 12.353 m.",
+    "front": "Top-left pixels on the TPG frontal photograph. Fit the 997 px stone width to u=1.06–25.106, leaving the west turn separate. At 0.02412 m/px the five fitted bay axes project to x≈407,600,794,988,1181. The crowns, sill and boss project to y≈421,653,700; lower arch molding to y≈719. A ratio check, not a calibrated camera. The overall frontage is about 0.72 m wider on the map than in the restoration drawing.",
+    "source": "USGS NY_NewYorkCity EPT, levels 0–8. Coordinates in local metres. Open bounds.",
+    "ground": 14.615,
+    "groundCount": 36,
+    "grade": "Median class 2 in 1<u<24, −4<v<−0.5. West to east the medians at u<5 and u>20 rise from 14.34 to 14.71 m. The adjoining avenue sample is sparse.",
+    "roof": "Class 1, rise below 20 m to separate the low structure from the sign frame and higher neighbor. The 65 returns in 2.8<u<23, 0.5<v<2 give median rise 14.145 m. Model this level under the screen, not the 17 m map extrusion. A separate check at 4<u<22, −1<v<0, rises 15–20 m gives 12 returns, median 15.55 m, consistent with a raised parapet.",
+    "patches": "Raised rectangles list u limits, v limits and median rise. 35 and 19 low returns respectively. West: least-squares rise = intercept + slope × u for 23 class 1 returns, 0.5<u<2.8, 1.5<v<7.9, rise 15–20 m. Model a sloping patch only at u=1.12–2.7.",
+    "validation": "Hold out each of five groups (floor(u/2) modulo 5) in turn. Median absolute prediction errors on the low roof, first and second raised patches: 0.03, 0.07 and 0.10 m; 65/65, 35/35 and 16/19 within 0.5 m. Refitting the western slope across four held-out depth bands 1.6 m wide gives 0.134 m median error, 23/23 within 0.5 m. Tests cover these selected returns only, not the full roof or the shapes of its equipment."
+  },
+  "identity": "The 1926 city footprint (BBL 1009990001, four floors, recorded height 16.9 m) and the ground-level 17 m part of OpenFreeMap feature 35651030 meet at the avenue corner. The worker assigns this ring to BIN 1022660. The taller 58 m part of feature 2646784710 along both rear and east boundaries belongs to BIN 1022661, not the low corner. The map rectangle simplifies the west end of the city outline.",
+  "sources": [
+    {
+      "url": "https://www.tpgarchitecture.com/portfolio/SL-Green-1552-1560-Broadway",
+      "image": "https://www.tpgarchitecture.com/archidata4/tpg/assets/src/project_338/SLGreen_1552-1560Broadway_pho_001_src.jpg",
+      "credit": "TPG Architecture · project page",
+      "date": "2014 project · capture unknown",
+      "license": "Reference only · no reuse assumed",
+      "size": [
+        1500,
+        1027
+      ],
+      "sha256": "6637735a01c2c7753e7482cab9385558fedb46c56a438a4ed471fe36a5b1426a",
+      "observed": "West 46th Street, looking across the street. Five broad, bronze-edged openings have cusped shoulders and shallow crowns. Four dark plinths under display glazing; the easternmost bay has a recessed door centered between narrower sidelights. Above, five round heads with divided lights, dark spandrels and fine rails alternate with four narrow recesses. Each holds a pale figure on a shelf, with a circular boss below. A stepped central tablet rises above the cornice.",
+      "controlsPx": {
+        "edgesX": [
+          298,
+          1295
+        ],
+        "pavementY": 960,
+        "bayCentersX": [
+          407,
+          602,
+          795,
+          989,
+          1183
+        ],
+        "nicheCentersX": [
+          504,
+          698,
+          891,
+          1085
+        ],
+        "lowCrownY": 715,
+        "bossY": 700,
+        "sillY": 653,
+        "railY": 627,
+        "spandrelY": [
+          535,
+          570
+        ],
+        "springY": 470,
+        "outerCrownY": 420,
+        "friezeY": 392,
+        "parapetY": 316,
+        "crestY": 295
+      }
+    },
+    {
+      "url": "https://www.tpgarchitecture.com/portfolio/SL-Green-1552-1560-Broadway",
+      "image": "https://www.tpgarchitecture.com/archidata4/tpg/assets/src/project_338/SLGreen_1552-1560Broadway_pho_002_src.jpg",
+      "credit": "TPG Architecture · project page",
+      "date": "2014 project · capture unknown",
+      "license": "Reference only · no reuse assumed",
+      "size": [
+        1288,
+        1500
+      ],
+      "sha256": "02d19b7ea90fb6c78dfef4a2ee389d49254ad86d6084ea5ea0c2a272e6985b3f",
+      "observed": "Looking west along 46th: the deep cornice extends beyond the wall. Exposed steel crosses the open space above it and behind the high screen. The nearer entrance is dark and set back without visible steps."
+    },
+    {
+      "url": "https://tpdarchitecture.com/i-miller-building-facade-restoration-historic",
+      "image": "https://images.squarespace-cdn.com/content/v1/55106830e4b0e0dc5c9a32dc/1428417670351-ROIUJT13UGSR45PZGO2P/I.+Miller+Facade.JPG",
+      "credit": "TPD Architecture · restoration portfolio",
+      "date": "2008-07-24 · EXIF capture",
+      "license": "Reference only · no reuse assumed",
+      "size": [
+        1046,
+        786
+      ],
+      "sha256": "40bd0cba9b51eedf1661915fb5b538f067b6b0b1c58fd71b720d74aac39da57d",
+      "observed": "Before conservation, the streaked upper wall already has four pale figures, individual shaped hoods, projecting sills and roundels. The oblique crop misses the window bases and doors."
+    },
+    {
+      "url": "https://evergreene.com/projects/imiller-building/",
+      "image": "https://evergreene.com/wp-content/uploads/2018/12/30blocks1-articlelarge-542a8961d3-detail.jpg",
+      "credit": "Conservation Solutions Inc. · EverGreene Architectural Arts project page",
+      "date": "After treatment · capture unknown",
+      "license": "Reference only · no reuse assumed",
+      "size": [
+        800,
+        517
+      ],
+      "sha256": "6fab76187a4abd5c81e379ffa5fdfe8314e32929f25f479a6095bdd2d251c41b",
+      "observed": "Four pale figures stand within darker shaped recesses between five high arched windows. The canopy lettering survives. Street furniture, a pole and containers block parts of the lower bays."
+    },
+    {
+      "url": "https://tpdarchitecture.com/i-miller-building-facade-restoration-historic",
+      "image": "https://images.squarespace-cdn.com/content/v1/55106830e4b0e0dc5c9a32dc/1428417671990-017JFAEY8GVJW0PUOKPC/I.+Miller+Elevation.jpg",
+      "credit": "TPD Architecture · restoration portfolio",
+      "date": "2010 file edit · issue date unknown",
+      "license": "Reference only · no reuse assumed",
+      "size": [
+        2500,
+        1583
+      ],
+      "kind": "drawing",
+      "sha256": "2f7f82bd43ba3ebfbc65f5cf1c367e73b6cde86bab5969d3890ddb7d98d9ba3e",
+      "observed": "Restoration elevation, not an as-built record. Five wide upper arches and four narrower alcoves. Overall width marked 80 ft (24.38 m), including the short western projection. Several door indications differ from the completed street view; follow the latter."
+    },
+    {
+      "url": "https://tpdarchitecture.com/i-miller-building-facade-restoration-historic",
+      "image": "https://images.squarespace-cdn.com/content/v1/55106830e4b0e0dc5c9a32dc/1428418260004-UQMF6ERBR25FIGR51Q4S/imiller+building+facade+restoration.jpg",
+      "credit": "TPD Architecture · restoration portfolio",
+      "date": "Historic / proposed · dates unknown",
+      "license": "Reference only · no reuse assumed",
+      "size": [
+        1200,
+        559
+      ],
+      "kind": "comparison",
+      "sha256": "fae2e0e52cb5a6189de46a8f37be5806f5b9d347b6bb99042ea4c60306003ce1",
+      "observed": "Paired historic and proposed views. The proposed curve and awnings do not establish what was built; neither panel is used for dimensions."
+    },
+    {
+      "url": "https://landezine.com/times-square-redesign-by-snohetta-opens-today/",
+      "image": "https://landezine.com/wp-content/uploads/2017/04/Times-Square-redesign-snohetta-01.jpg",
+      "credit": "Michael Grimm · Snøhetta / Landezine",
+      "date": "Published 2017-04-19 · capture unknown",
+      "license": "Reference only · no reuse assumed",
+      "size": [
+        1200,
+        800
+      ],
+      "sha256": "0f3fd8b0ff6ea286ac478fad22047c79e1dfc54f9322eb75248114915ab8d6f8",
+      "observed": "View across the square, published in 2017. A narrow glazed return curves beneath a low screen on Broadway, with a separate, higher screen on open braces. The taller masonry behind them is not the roof of the five-bay facade."
+    }
+  ],
+  "caveats": "The entrance setback (0.64 m), recess depth (0.48 m), rounded turn, mullion spacing on Broadway, sculptural poses, colors and lighting are estimates, not surveyed dimensions. The camera cannot see the roof or both party walls. The roof is extrapolated into occluded areas; the functions and exact outlines of the raised patches are unknown. Steel spacing and height are adapted to the illustrated screen. The views span different dates and do not document current occupancy."
+}
