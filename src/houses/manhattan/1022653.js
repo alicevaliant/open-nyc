@@ -99,14 +99,9 @@ function broadway(f) {
     for (const z of [-0.26, -0.76])
       for (let i = 0; i < count; i++) downlight(f, l + (i + 0.5) * (r - l) / count, z)
   }
-  box(0, head, -0.045, w, 5.08, 0.12, silver)
-  trimBands(f, 0, w, [
-    [head, 3.78, 0, 0.09, 0.19, nickel], [3.78, 3.9, 0, 0.08, 0.18, bronze], [4.95, 5.08, 0, 0.1, 0.2, steel],
-  ])
-  bars(f, { x: 0.23, count: 7, span: w - 0.46, divisions: 6 }, [[0.027, 3.9, 4.95, 0.11, 0.166, nickel]])
 }
 
-function west46(f) {
+function west46(batch, f) {
   const { length: w, box } = f
   const end = w - 8
   // The corner has continuous lower glazing. Beyond it only part of two
@@ -119,10 +114,12 @@ function west46(f) {
       sashFrame(f, x, 0.28, r, 3.63, { stiles: [0.046, z, z + 0.13, silver] })
       panel(f, x + 0.08, 3.4, r - 0.08, 3.435, z + 0.044, light, 9)
     }
-    trimBands(f, a, b, [
-      [3.6, 3.74, 0, z - 0.06, z + 0.27, bronze], [3.74, 4.86, 0, z - 0.04, z + 0.16, steel],
-      [4.86, 5.08, 0, z - 0.04, z + 0.25, silver],
-    ])
+    batch.overhang(() => {
+      trimBands(f, a, b, [
+        [3.6, 3.74, 0, z - 0.06, z + 0.27, bronze], [3.74, 4.86, 0, z - 0.04, z + 0.16, steel],
+        [4.86, 5.08, 0, z - 0.04, z + 0.25, silver],
+      ])
+    })
   }
   const start = w - 15.6
   for (const center of [start + 1.9, start + 5.7]) {
@@ -185,7 +182,7 @@ function rack(f) {
   for (let i = 0; i <= 8; i++) {
     const y = 17.34 + 1.71 * i
     traceryBar(frame, [0.94, y], [6.78, y], 0.123, 0.17, steel, { back: -0.16, shade: ink })
-    if (i % 2) continue
+    if (i % 2 || i === 8) continue
     const x = i % 4 ? 1.16 : 6.56
     traceryBar(frame, [x, y], [7.72 - x, y + 3.42], 0.13, 0.09, steel, { back: -0.06, shade: ink })
   }
@@ -225,19 +222,26 @@ export function draw(batch, { ring }) {
   const side = rowFrame(batch, ring[3], ring[0], -0.68)
   shell(front, ring)
   broadway(front)
-  west46(side)
-  casing(front, 0, front.length)
-  casing(side, side.length - 8, side.length)
-  // Fold the light rim across the gap between the two perpendicular frames.
-  const fold = y => [[0.013, y, 0.414], [-0.39, y, 0.016], [0.013, y, 0.016]]
-  const a = fold(5.08), b = fold(15.97)
-  front.face([a[0], a[1], b[1], b[0]], nickel)
-  front.face(a, bronze)
-  front.face(b, silver)
+  west46(batch, side)
   rack(front)
-
-  const print = ringFrame(batch, ring[0], ring[1])
-  const wrap = ringFrame(batch, ring[3], ring[0])
-  playbill(print, print.span / 2, 7.4, 0xdb214d, 0x380e49, 0xffbe39)
-  playbill(wrap, wrap.span - 4, 7.72, 0x088bb6, 0x151542, 0x40ffeb)
+  batch.overhang(() => {
+    const { box, length: w } = front
+    box(0, head, -0.045, w, 5.08, 0.12, silver)
+    trimBands(front, 0, w, [
+      [head, 3.78, 0, 0.09, 0.19, nickel], [3.78, 3.9, 0, 0.08, 0.18, bronze], [4.95, 5.08, 0, 0.1, 0.2, steel],
+    ])
+    bars(front, { x: 0.23, count: 7, span: w - 0.46, divisions: 6 }, [[0.027, 3.9, 4.95, 0.11, 0.166, nickel]])
+    casing(front, 0, front.length)
+    casing(side, side.length - 8, side.length)
+    // Fold the light rim across the gap between the two perpendicular frames.
+    const fold = y => [[0.013, y, 0.414], [-0.39, y, 0.016], [0.013, y, 0.016]]
+    const a = fold(5.08), b = fold(15.97)
+    front.face([a[0], a[1], b[1], b[0]], nickel)
+    front.face(a, bronze)
+    front.face(b, silver)
+    const print = ringFrame(batch, ring[0], ring[1])
+    const wrap = ringFrame(batch, ring[3], ring[0])
+    playbill(print, print.span / 2, 7.4, 0xdb214d, 0x380e49, 0xffbe39)
+    playbill(wrap, wrap.span - 4, 7.72, 0x088bb6, 0x151542, 0x40ffeb)
+  })
 }

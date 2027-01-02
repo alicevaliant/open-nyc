@@ -157,16 +157,6 @@ function entrance(f) {
     box(a, -0.11, 0.045, b, 0.37, 0.114, iron)
     for (const y of [0.4, 1.54, 2.68]) panel(f, a + 0.05, y, b - 0.05, y + 1.11, 0.103, silver)
   }
-  trimBands(f, 0.06, w - 0.06, [
-    [3.84, 3.98, 0, -0.035, 0.52, silver], [3.98, 4.18, 0, -0.02, 0.39, iron],
-    [4.18, 5.87, 0, -0.03, 0.34, 0x666c74], [5.87, 6.05, 0, -0.035, 0.48, zinc],
-    [6.05, 6.3, 0, -0.02, 0.29, iron],
-  ])
-  for (let i = 0; i < 10; i++) {
-    const x = 0.13 + i * 1.99
-    panel(f, x, 4.24, x + 1.953, 5.8, 0.353, i % 2 ? 0xb3afa5 : 0xaaa79f)
-    box(x + 0.86, 3.814, 0.15, x + 1.09, 3.85, 0.27, lamp, 9)
-  }
   // Shaded flanks and the receding planes behind them are a shallow
   // reading of the interior. Stop short of furnishing the store.
   for (const side of [-1, 1]) {
@@ -205,7 +195,20 @@ export function draw(m, { ring }) {
   const f = rowFrame(m, ring[0], ring[1], -0.68)
   shell(f, ring)
   entrance(f)
-  cladding(f)
+  m.overhang(() => {
+    const { box, length: w } = f
+    trimBands(f, 0.06, w - 0.06, [
+      [3.84, 3.98, 0, -0.035, 0.52, silver], [3.98, 4.18, 0, -0.02, 0.39, iron],
+      [4.18, 5.87, 0, -0.03, 0.34, 0x666c74], [5.87, 6.05, 0, -0.035, 0.48, zinc],
+      [6.05, 6.3, 0, -0.02, 0.29, iron],
+    ])
+    for (let i = 0; i < 10; i++) {
+      const x = 0.13 + i * 1.99
+      panel(f, x, 4.24, x + 1.953, 5.8, 0.353, i % 2 ? 0xb3afa5 : 0xaaa79f)
+      box(x + 0.86, 3.814, 0.15, x + 1.09, 3.85, 0.27, lamp, 9)
+    }
+    cladding(f)
+  })
   lattice(f)
 
   const automat = ringFrame(m, ring[0], ring[1])

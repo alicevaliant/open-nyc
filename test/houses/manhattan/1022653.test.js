@@ -50,5 +50,7 @@ test('raked front deck, rooftop box and open rack remain separate from the lower
   for (const d of [16.7, 29]) near(down(3.17, d).y, 11.83)
   for (const x of [1.16, 3.86, 6.56]) near(face(x, 26).z, 0.21 * x - 8.3)
   assert.equal(face(2.6, 26), undefined)
+  // No final diagonal may run past the top rail into empty space.
+  near(Math.max(...points.map(p => p.y)), 31.12)
   assert.equal(down(3, 32), undefined)
 })

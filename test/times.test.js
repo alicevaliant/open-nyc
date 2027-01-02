@@ -137,6 +137,31 @@ test('46th Street: both corner prints and the two recessed or raised gantries me
   board([3451, 1199], [3462, 1156], -0.59, center - 8.5, center + 8.5, 17.58, 25.88)
 })
 
+test('46th Street: walk under projecting trim and lights, but keep the same surfaces in flight', async () => {
+  for (const bin of [1022653, 1022660, 1024741, 1024749]) {
+    const { draw } = await import(`../src/houses/manhattan/${bin}.js`)
+    const spec = JSON.parse(readFileSync(new URL(`../surveys/${bin}.json`, import.meta.url)))
+    const mesh = new Batch()
+    draw(mesh, spec)
+    const { position, index, overhangs } = mesh.pack()
+    const sample = indexSurface(position, index, Infinity, overhangs)
+    // Both corner buildings have a return on edge 3. The other two are mid-block.
+    for (const edge of bin === 1022653 || bin === 1022660 ? [0, 3] : [0]) {
+      const [x, z] = spec.ring[edge], [u, v] = spec.ring[(edge + 1) % 4]
+      const span = Math.hypot(u - x, v - z), c = (u - x) / span, s = (v - z) / span
+      let overhead = 0
+      for (let along = 0.05; along < span * unit; along += 0.2) {
+        for (const out of [0.15, 0.25, 0.3, 0.5, 0.7, 0.8, 1.5]) {
+          const a = x * unit + c * along - s * out, b = z * unit + s * along + c * out
+          assert.equal(sample(a, b, -0.68, -0.68), -0.68, `${bin} edge ${edge} at ${along}, ${out}`)
+          if (sample(a, b) > 3) overhead++
+        }
+      }
+      assert.ok(overhead > 0, `${bin} edge ${edge} has no overhang`)
+    }
+  }
+})
+
 test('Only the ticket booth ring is omitted; both lanes climb 27 risers to the back rail', () => {
   const booth = buildings.find((f) => f.id === 2586192400)
   const building = { length: 1, feature: () => booth }

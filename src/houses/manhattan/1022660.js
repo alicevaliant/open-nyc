@@ -175,10 +175,10 @@ function niche(f, x, i) {
 
 // Work from the outside edges of the openings, not a backing wall behind
 // the whole elevation. The narrow middle panels contain real recesses.
-function street(f, fit) {
+function street(m, f, fit) {
   const end = f.length, midpoint = (corner + end) / 2
   const axes = fit.axes
-  let base = corner, top = corner
+  let base = corner
   function pier(l, r) {
     panel(f, l, -0.5, r, 0.54, 0, shade)
     panel(f, l, 0.54, r, sill, 0, stone)
@@ -199,28 +199,33 @@ function street(f, fit) {
     pier(base, x - 2)
     lower(f, x, i === 4)
     base = x + 2
-    blocks(top, x - 1.195)
-    upper(f, x)
-    top = x + 1.195
-    if (i === 4) break
-    const axis = (x + axes[i + 1]) / 2
-    blocks(top, axis - 0.41)
-    niche(f, axis, i)
-    top = axis + 0.41
   }
   pier(base, end)
-  blocks(top, end)
-  // Two light troughs, a deep cornice and a raised central parapet.
-  corniceBands(f, corner, end, frieze, [
-    [13.78, -0.24, 0.15, shade], [14.31, -0.24, 0.055, cream],
-    [14.4, -0.24, 0.2, shade], [14.55, -0.24, 0.27, stone],
-    [14.73, -0.24, 0.38, cream], [14.89, -0.24, 0.52, stone],
-    [15.01, -0.24, 0.56, cream], [15.55, -0.24, 0.04, stone],
-  ])
-  panel(f, corner, 13.79, end, 13.84, 0.063, 0xffc67c, 9)
-  panel(f, corner, 15.02, end, 15.08, 0.05, 0xffdaad, 9)
-  f.box(midpoint - 5.88, 15.55, -0.24, midpoint + 5.88, 16.01, 0.06, stone)
-  f.box(midpoint - 5.91, 15.98, -0.26, midpoint + 5.91, 16.06, 0.091, cream)
+  m.overhang(() => {
+    let top = corner
+    for (const [i, x] of axes.entries()) {
+      blocks(top, x - 1.195)
+      upper(f, x)
+      top = x + 1.195
+      if (i === 4) break
+      const axis = (x + axes[i + 1]) / 2
+      blocks(top, axis - 0.41)
+      niche(f, axis, i)
+      top = axis + 0.41
+    }
+    blocks(top, end)
+    // Two light troughs, a deep cornice and a raised central parapet.
+    corniceBands(f, corner, end, frieze, [
+      [13.78, -0.24, 0.15, shade], [14.31, -0.24, 0.055, cream],
+      [14.4, -0.24, 0.2, shade], [14.55, -0.24, 0.27, stone],
+      [14.73, -0.24, 0.38, cream], [14.89, -0.24, 0.52, stone],
+      [15.01, -0.24, 0.56, cream], [15.55, -0.24, 0.04, stone],
+    ])
+    panel(f, corner, 13.79, end, 13.84, 0.063, 0xffc67c, 9)
+    panel(f, corner, 15.02, end, 15.08, 0.05, 0xffdaad, 9)
+    f.box(midpoint - 5.88, 15.55, -0.24, midpoint + 5.88, 16.01, 0.06, stone)
+    f.box(midpoint - 5.91, 15.98, -0.26, midpoint + 5.91, 16.06, 0.091, cream)
+  })
 }
 
 // Quarter turn inside the map corner. The same stations carry both glazing
@@ -279,12 +284,7 @@ export function draw(m, { ring, fit }) {
   const [, end, east, west] = frontPlan(ring)
   const h = fit.height
   const side = broadway(f, west, h)
-  const avenue = rowFrame(m, ring[3], ring[0], -0.68)
-  avenue.box(0.21, 7.5, -0.085, 11.34, 14.1, 0.22, iron)
-  sashFrame(avenue, 0.21, 7.5, 11.34, 14.1, {
-    stiles: [0.075, 0.219, 0.265, steel], rails: [0.075, 0.219, 0.265, steel], at: [7.5, 14.025], inset: 0.075,
-  })
-  street(f, fit)
+  street(m, f, fit)
   for (const [[a, b], [c, d]] of [[end, east], [east, west]]) {
     f.face([[a, -0.5, b], [c, -0.5, d], [c, h, d], [a, h, b]], shade)
   }
@@ -300,11 +300,18 @@ export function draw(m, { ring, fit }) {
     const b = rim[(i + 1) % rim.length]
     f.face([a, b, [b[0], h, b[2]], [a[0], h, a[2]]], 0x666360)
   }
-  frame(f, h)
 
-  // The I. Miller board faces Broadway, not the party wall at the rear.
-  const miller = ringFrame(m, ring[3], ring[0])
-  miller.panel(5.775, 6.92, 0.28, 10.93, 6.4, [0x330954, 0x330954, 0xff217c, 0xff217c], 0, monitor)
-  screenText(miller, 'LIVE', 5.775, 8.5, 0.33, 8.5, 3.24, 0xfff6d7, 1.18)
-  poster(miller, miller.span / 2, 17.4, miller.span - 0.9, 19, 'NOVA', 0x251e77, 0xbe3199, 0xffbe39)
+  m.overhang(() => {
+    frame(f, h)
+    const avenue = rowFrame(m, ring[3], ring[0], -0.68)
+    avenue.box(0.21, 7.5, -0.085, 11.34, 14.1, 0.22, iron)
+    sashFrame(avenue, 0.21, 7.5, 11.34, 14.1, {
+      stiles: [0.075, 0.219, 0.265, steel], rails: [0.075, 0.219, 0.265, steel], at: [7.5, 14.025], inset: 0.075,
+    })
+    // The I. Miller board faces Broadway, not the party wall at the rear.
+    const miller = ringFrame(m, ring[3], ring[0])
+    miller.panel(5.775, 6.92, 0.28, 10.93, 6.4, [0x330954, 0x330954, 0xff217c, 0xff217c], 0, monitor)
+    screenText(miller, 'LIVE', 5.775, 8.5, 0.33, 8.5, 3.24, 0xfff6d7, 1.18)
+    poster(miller, miller.span / 2, 17.4, miller.span - 0.9, 19, 'NOVA', 0x251e77, 0xbe3199, 0xffbe39)
+  })
 }
